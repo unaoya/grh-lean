@@ -72,7 +72,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `rem_sites.py` | `data/rem-sites.md` | 誤差項 rem が関わる宣言が主不等式・上界・下界の閉包に入るか、例外的な素数の枝だけが使う宣言の数 |
 | `rebuild_cost.py` | `data/rebuild-cost.md` | ファイルを一つ直したときの作り直しの量と時間の見積もり（書き換えの計画に） |
 | `build_html.py` | `report/parts/<版>/index.html` | 版ごとの HTML（中間のもの） |
-| `build_html_combined.py` | `report/index.html` | 分析の HTML を一枚に。既定は grh だけで、部の並びは `notes/mainproof.pdf` の章立てに合わせ、各節に文書の対応する所を一行入れる（`build_html.py` も呼ぶ。`--no-build` で呼ばない。`--with-compact` で二つの版を並べる以前の形） |
+| `build_html_combined.py` | `report/index.html`、`report/ref.html` | 分析の HTML（grh だけ）。本体は、鍵となる主張とその依存／jet の評価の証明の構造／概念ごと／コードの構造。参照用の表は別のページ。重なる節は一つにまとめ、各節に文書 `notes/mainproof.pdf` の対応する所を一行入れる（`build_html.py` も呼ぶ。`--no-build` で呼ばない） |
 
 表の中の振り分け表・頂点の表・土台の名前の表（`data/parts/*.csv`）は AI の判断。
 

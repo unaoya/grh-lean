@@ -12,7 +12,7 @@ study/notes/*.toc
 study/notes/*.fls
 study/notes/*.fdb_latexmk
 study/notes/*.synctex.gz
-# 道具で作り直せる出力（大きいもの。report/ は二つの版を一枚にした index.html だけを残す）
+# 道具で作り直せる出力（大きいもの。report/ は index.html と ref.html だけを残す）
 study/report/*/
 study/data/**/*.tsv
 study/data/**/*.json
