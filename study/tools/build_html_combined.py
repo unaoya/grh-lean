@@ -1,12 +1,13 @@
-"""二つの版の HTML を一枚にまとめる。各節の見出しの下のボタンで、その節の表示を版ごとに切り替える。読むだけ（study/report にだけ書く）。
+"""分析の HTML を一枚にまとめる。読むだけ（study/report にだけ書く）。
 
-使い方：python3 -I study/tools/build_html_combined.py
-1. build_html.py で版ごとのページを study/report/parts/<版>/ に作る（そのまま開いても読めるが、読むのは一枚の方）。
-2. 二つのページを節（<section id=…>）ごとに分け、版ごとの中身を並べて study/report/index.html に書く。
-   - 要素の id には版ごとの接頭辞（grh-- ／ cmp--）を付け、各版の JavaScript もその id を探すように書き換えて、
-     版ごとに別々に動かす（表の絞り込み、主定理から下る木など）。
-   - 見えていない側の図（mermaid）は、初めて表示したときに描く。
-   - 片方の版にしか無い節（compact の概念の木）は、無い側に「この版には無い」と書く。
+使い方：python3 -I study/tools/build_html_combined.py [--no-build] [--with-compact]
+1. build_html.py で版ごとのページを study/report/parts/<版>/ に作る。
+2. ページを節（<section id=…>）ごとに分け、部（PARTS）の順に並べて study/report/index.html に書く。
+   - 既定は grh だけ（2026-11-28 から。compact は基本見ない）。部の並びは、文書 study/notes/mainproof.pdf の章立てに合わせる。
+   - 各節の最初に、文書のどこに対応するかを一行入れる（PDFREF）。文書は数学の流れ、この HTML は依存の図と数、という分担。
+   - --with-compact を付けると、二つの版を並べ、各節の見出しの下のボタンで切り替える（以前の形）。
+   - 要素の id には版ごとの接頭辞（grh-- ／ cmp--）を付け、各版の JavaScript もその id を探すように書き換える。
+   - 見えていない図（mermaid）は、初めて表示したときに描く。
 """
 import os
 import re
@@ -15,21 +16,56 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
-EDS = [("grh", "grh--"), ("grh-compact", "cmp--")]
+EDS = [("grh", "grh--"), ("grh-compact", "cmp--")] if "--with-compact" in sys.argv else [("grh", "grh--")]
+BOTH = len(EDS) > 1
+TITLE = "grh-lean 依存地図（grh と grh-compact）" if BOTH else "grh-lean 依存地図（grh）"
 
-# 節の並び：話の流れ（主不等式から下へ：主不等式 ← 上界・下界 ← jet の評価 ← 正規形）と、参照用の表。
-# ここに無い節は最後の部に足す。
+# 節の並び：文書 mainproof.pdf の章立て（テータ持ち上げ → jet の評価 → 上界 → 下界 → 主不等式）に合わせ、
+# そのあとにコードの構造（書き換えの検討につながる節）と、参照用の表を置く。ここに無い節は最後の部に足す。
 PARTS = [
-    ("はじめに", "見取り図と用語、依存の全体の形", ["overview", "levels", "new", "concept"]),
-    ("主不等式の組み立て", "主不等式 ← 上界・下界の不等式。主項と誤差項、数論幾何の入り口",
-     ["star", "parts", "deduction", "bounds", "mainsrc", "arith"]),
-    ("jet の評価", "上界・下界 ← jet の四つの評価（① ② ③ ④）", ["jet2bounds", "upper2e3", "upper2e1", "jetshape", "jetgraph", "e1proof", "sizediv"]),
-    ("正規形（⓪）", "③・④ ← 正規形 ← 一変数の正規形", ["nfproof", "nfhyp", "nfmulti", "nfto3", "e3parts", "dictionary", "nfto4"]),
-    ("下界の側：② と ④", "② ④ の証明の構造と、下界 C との間（① への二本の道、ガロア表現の入る所も）", ["e2proof", "e4proof", "lower2e24", "lower2e1", "galois"]),
-    ("道具の分布：ヤング図形とテータ持ち上げ", "重さの図形とテータ持ち上げの宣言が、どこにどう現れるか", ["young", "thetalift"]),
-    ("その他の調査", "choose、二つの版の比べ、文書から移した分析", ["choose", "editions", "moved"]),
-    ("参照：表と道具", "宣言・定義・モジュールの表と、材料", ["top", "cites", "decls", "defs", "modules", "sources"]),
+    ("はじめに", "見取り図と用語", ["overview"]),
+    ("テータ持ち上げ", "テータ持ち上げと重さの図形の宣言が、どこにどう現れるか", ["thetalift", "young"]),
+    ("jet の評価", "四つの評価 ① ② ③ ④ と、正規形 ⓪。証明の構造と依存",
+     ["jetshape", "jetgraph", "e1proof", "e2proof", "nfproof", "nfhyp", "nfmulti", "nfto3", "e3parts", "dictionary", "nfto4", "e4proof"]),
+    ("上界", "上界の不等式 ← ① ③", ["upper2e1", "upper2e3", "sizediv"]),
+    ("下界", "下界の不等式 ← ② ④ ①。ガロア表現の入る所", ["lower2e24", "lower2e1", "galois", "arith"]),
+    ("主不等式", "主不等式 ← 上界・下界の不等式。主項と誤差項", ["star", "parts", "deduction", "bounds", "mainsrc", "jet2bounds"]),
+    ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討につながる節", ["levels", "new", "concept", "choose", "modules", "moved"]),
+    ("参照：表と道具", "宣言・定義の表と、材料", ["top", "cites", "decls", "defs", "sources"]),
 ]
+# grh だけのときは出さない節（二つの版を比べる節）
+SKIP = set() if BOTH else {"editions"}
+# 文書 mainproof.pdf のどこに対応するか。文書は数学の流れ、この HTML は依存の図と数。
+DOC = "文書「主不等式の証明：テータ持ち上げを中心に」"
+PDFREF = {
+    "thetalift": "テータ持ち上げの章（一般論と、この証明で使う持ち上げ）",
+    "young": "テータ持ち上げの章の「この証明で使う重さ：ヤング図形と、長い行」（段落「ヤング図形が現れる所」）",
+    "jetshape": "jet の評価の章の「登場するテータ関数と、その関係」（四つの評価の表）",
+    "jetgraph": "jet の評価の章の「登場するテータ関数と、その関係」",
+    "e1proof": "jet の評価の章の「無限素点：① 大きさの上界」と、付録「① の証明：四つの段」",
+    "e2proof": "jet の評価の章の「無限素点：② 大きさ ＝ L 値」",
+    "nfproof": "jet の評価の章の「有限素点：⓪ 正規形」と、付録「⓪ 正規形：一変数の証明の流れ」",
+    "nfhyp": "付録「⓪ 正規形：一変数の証明の流れ」の「仮定の役割」",
+    "nfmulti": "jet の評価の章の「有限素点：⓪ 正規形」の「一変数から多変数へ」",
+    "nfto3": "jet の評価の章の「有限素点：③ 付値の下界」",
+    "e3parts": "jet の評価の章の「有限素点：③ 付値の下界」の「証明の組み立て」と、付録「③ の証明：辞書と勘定」",
+    "dictionary": "付録「③ の証明：辞書と勘定」の「辞書の構造」",
+    "nfto4": "jet の評価の章の「有限素点：④ 鋭さ」",
+    "e4proof": "jet の評価の章の「有限素点：④ 鋭さ」",
+    "upper2e1": "上界の章の「大きさの側：① から、合成持ち上げの大きさへ」",
+    "upper2e3": "上界の章の「整除性の側：③ から、合成持ち上げの整除性へ」",
+    "sizediv": "上界の章の「骨組み：上の鎖の値は jet の積の和で、それを二つの物差しで測る」",
+    "lower2e24": "下界の章の「主な組の L 値の比：四つの因子」",
+    "lower2e1": "下界の章の「部品と、① への二つの道」",
+    "galois": "下界の章の「良いひねりと、ガロア表現」",
+    "arith": "下界の章の「良いひねりと、ガロア表現」",
+    "star": "主不等式の章の「組み立て」",
+    "parts": "主不等式の章",
+    "deduction": "主不等式の章の「組み立て」",
+    "bounds": "上界の章と下界の章のゴールの節",
+    "mainsrc": "主不等式の章の「なぜ main が消えて、rem が残るか」",
+    "jet2bounds": "jet の評価の章の「四つの評価が、後の章のどこで使われるか」の表",
+}
 OPEN = {"overview"}
 
 
@@ -77,12 +113,12 @@ def main():
         page = open(os.path.join(STUDY, "report", "parts", ed, "index.html"), encoding="utf-8").read()
         parts[ed] = split(page)
     head = parts["grh"][0]
-    head = re.sub(r"<title>.*?</title>", "<title>grh-lean 依存地図（grh と grh-compact）</title>", head, count=1, flags=re.S)
+    head = re.sub(r"<title>.*?</title>", f"<title>{TITLE}</title>", head, count=1, flags=re.S)
     navs = sorted((p[2] for p in parts.values()), key=len)[-1]
     present = []
     for ed, _ in EDS:
         for sid in parts[ed][4]:
-            if sid not in present:
+            if sid not in present and sid not in SKIP:
                 present.append(sid)
     labels = dict(re.findall(r'<a href="#([\w-]+)">(.*?)</a>', navs))
     placed = {sid for _, _, ids in PARTS for sid in ids}
@@ -98,8 +134,9 @@ def main():
     for ed, P in EDS:
         out.append(prefix_ids(parts[ed][1], P))
     out.append('<div class="wrap">\n<nav aria-label="目次">')
-    out.append('<div class="edall" role="group" aria-label="全部の節の版"><span>全部の節：</span>'
-               '<button class="edb" data-all="grh">grh</button><button class="edb" data-all="grh-compact">compact</button></div>')
+    if BOTH:
+        out.append('<div class="edall" role="group" aria-label="全部の節の版"><span>全部の節：</span>'
+                   '<button class="edb" data-all="grh">grh</button><button class="edb" data-all="grh-compact">compact</button></div>')
     out.append(navs + "</nav>\n<main>")
     for k, (pt, pd, ids) in enumerate(parts_order):
       out.append(f'<div class="partbanner" id="part-{k + 1}"><span>{k + 1}</span><div><b>{pt}</b><small>{pd}</small></div></div>')
@@ -114,11 +151,14 @@ def main():
                 if m and not title:
                     title = re.sub(r'<a class="other"[^>]*>.*?</a>', "", m.group(0))
         if sid == "overview":
-            title = re.sub(r"(<h1[^>]*>).*?(</h1>)", r"\1grh-lean 依存地図（grh と grh-compact）\2", title, flags=re.S)
+            title = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: m.group(1) + TITLE + m.group(2), title, flags=re.S)
         out.append("<summary>" + title + "</summary>")
-        out.append(f'<div class="edbar" role="group" aria-label="この節の版">'
-                   f'<button class="edb" data-sec="{sid}" data-show="grh" aria-pressed="true">grh</button>'
-                   f'<button class="edb" data-sec="{sid}" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>')
+        if BOTH:
+            out.append(f'<div class="edbar" role="group" aria-label="この節の版">'
+                       f'<button class="edb" data-sec="{sid}" data-show="grh" aria-pressed="true">grh</button>'
+                       f'<button class="edb" data-sec="{sid}" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>')
+        if sid in PDFREF:
+            out.append(f'<p class="pdfref">数学の流れは、{DOC}の{PDFREF[sid]}。ここには、依存の図と数を置く。</p>')
         for i, (ed, P) in enumerate(EDS):
             inner = parts[ed][3].get(sid)
             hidden = "" if i == 0 else " hidden"
@@ -178,6 +218,7 @@ def main():
     style = """
 .edbar, .edall { display: flex; gap: .4em; align-items: center; margin: .3em 0 .8em; flex-wrap: wrap; }
 .edall { margin: 0 0 .8em; font-size: .85em; }
+.pdfref { margin: .2em 0 .8em; padding: .35em .7em; font-size: .9em; border-left: 3px solid var(--der); background: color-mix(in srgb, var(--der) 8%, transparent); border-radius: 3px; }
 /* 目次は本文と独立にスクロールする（広い画面だけ。狭い画面では目次は本文の上に並ぶ） */
 @media (min-width: 761px) {
   nav { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 1em; }
