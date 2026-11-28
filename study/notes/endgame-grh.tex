@@ -278,7 +278,7 @@ $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t
 この証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は段 6・7）。
 
 \begin{onesidedthm}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]
-$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $x$ でも
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。素数 $d$ は二次体 $K = \mathbb{Q}(\sqrt{-d})$ を決め、その指標 $\chi_K$ が、誤差項 $R_{q_0}$ の重み $\lambda_{d,q_0}$ に入っている。十分大きいどの実数 $x$ でも
 \[
   R_{q_0}(x) \le x^{-1/2+\varepsilon}.
 \]
@@ -571,7 +571,7 @@ $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 \end{remark}
 
 \begin{theorem}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]\label{thm:onesided}
-$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。素数 $d$ は二次体 $K = \mathbb{Q}(\sqrt{-d})$ を決め、その指標 $\chi_K$ が、誤差項 $R_{q_0}$ の重み $\lambda_{d,q_0}$ に入っている。十分大きいどの実数 $y$ でも
 \[
   R_{q_0}(y) \le y^{-1/2+\varepsilon}.
 \]
