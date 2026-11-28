@@ -374,20 +374,7 @@ theorem covolume_add_index_nonneg {n n' : ℕ} {y : Fin n → V} {z : Fin n' →
 
 定理~\ref{thm:Aa} の証明（\src{New/Reduction/ShortAndEnough.lean:254} 以下、30 行ほど）と、それが使う補題を読んだ。この節の主張と式はソースと docstring から写した。「\interp」の所は私の理解。
 
-\subsection{「短い」の意味}
-
-源の形式 $\varphi$ が\textbf{短い}（\lean{IsShort B}）とは、次の二つが成り立つこと。
-\begin{enumerate}[leftmargin=*]
-\item すべての素数 $p$ と $p$ 進の素点 $\iota : \mathbb{C} \to \mathbb{C}_p$ で整（値の $p$ 進の大きさ \lean{GaugeLe} が $1$ 以下）。
-\item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と $g$ で、共役 $\sigma\varphi(g)$ のグラム行列によるノルムの 2 乗が $B$ 以下。
-\end{enumerate}
-\leanat{New/UpperBound/Size/ShortColumns.lean:155}
-\begin{Verbatim}
-def IsShort (B : ℝ) (φ : AlgForm n κ e) : Prop :=
-  (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
-  ∀ (σ : ℂ ≃+* ℂ) (g : Gf E n), weylNormSq (σ ∘ φ.val g) ≤ B
-\end{Verbatim}
-定理~\ref{thm:Aa} の目標の側の主張も同じ形をしている。長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
+（「短い」の意味は、新しい文書の 5 章に移した。）
 
 \subsection{証明の組み立て}
 
@@ -550,21 +537,7 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDa
 \interp 1. と 3. は数の帳簿合わせで、実質的な数学は 2. の\textbf{長い行の整除性を、数式で決めた $s_{\mathrm{fin}}(a,\tau)$ どおりに、ほぼ損失なく得ること}にある。衝突（a-place どうしが $-p^e$ で移り合うこと）で失う分を誤差の予算 $fa(\log b)^3$ に収めないと、rem の評価の精度が保てない。例外的な素数のヘッケ作用素と単因子の議論（上界の閉包のかなりの部分）は、そのためにあると思われる。
 \end{remark}
 
-\subsection{定理 B の中身（ファイルの注釈から）}
-
-定理 B は、少数の平行移動 $s\mathfrak{p}$ が目標をほぼ張ることを、二次モーメントから示す。証明は読んでおらず、以下はファイル冒頭の注釈と題による。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{抽象的な補題}（\lean{isSpread_of_second_moment}、\src{New/Spanning/SecondMoment/FewTranslates.lean:320}）：有限群がユニタリに作用し、$e_0\mathcal{P}$ が平均でほぼ等長で、$\sum_s \|\mathcal{P}^* s \mathcal{P}\|^2$（ヒルベルト--シュミット）がコーシー--シュワルツの下限に近ければ、少数の平行移動で埋まる。線形代数（Welch の評価、貪欲法）。
-\item \textbf{二次モーメントの展開}（\src{Spanning/Unfolding}）：ポアンカレ級数を展開すると、二次モーメントはユニタリ群の有理点 $\gamma$（\textbf{項}）の和になる。項はブロック $(c, s, c')$（二つの類と剰余体の上の群の元）ごとにまとまり、各項の\textbf{振幅}は局所の量の積：実素点ではベッセル関数（離散系列の係数をベッセル部分群で積分したもの）の積分、有限素点では軌道積分（クルースターマン和、\src{MainTerm/KloostermanSum}）。\interp 相対跡公式（Kuznetsov 型）の幾何側。
-\item \textbf{主項}（\src{Spanning/MainTerm}）：開胞（big cell）の項。ジーゲルの質量公式による上界、片側のポアソン和、篩。主項の大きさは $(\dim\mathrm{src})^2 / (\text{形式的次数}\times\text{質量})$（\lean{mainSecondMoment}）。
-\item \textbf{残りの項}（\src{Spanning/RemainingTerms}、\src{Spanning/Frames}）：近い項の数え上げ。項ごとの枠（frame）と共通の格子、その判別式、ジーゲルの補題、余階数ごとの格子の和、Schur テスト。局所の評価は、二次曲面の上のプランシュレル、ハール測度、殻ごとの積分。
-\item \textbf{付録}（\src{Appendix/DiscreteSeries}）：離散系列の係数の周期の下界を、ラプラスの方法で。
-\end{enumerate}
-表現論（実素点の離散系列、有限素点の $\mathrm{GL}_r$ の Green の指標と良い射影 $e_0$）は対象と規格化を与える。評価の大部分は局所の積分の評価と格子の数え上げ。
-
-\subsection{上界が使う既知の理論}
-
-上界が使う既知の理論（Lib）は、主に、ヴェイユ表現（構成と模型、双対対、テータ持ち上げ、ベッセル周期）、アデールのユニタリ群の保型形式（ポアンカレ級数、トレースの比較）、$U(p,q)$ の離散系列（ベッセル関数、ハール測度、局所テータ対応）、$\mathrm{GL}(n)$ の多項式表現、CM 楕円曲線のテータ関数と形式群、素点と局所体、有限体の上の $\mathrm{GL}_n$ の表現、局所密度とジーゲルの質量公式（フォルダごとの数は HTML の節「文書から移したコードの分析」（\src{study/report/index.html}））。
+（「定理 B の中身」「上界が使う既知の理論」は、新しい文書の 5 章に移した。）
 
 \section{下界の中身：主項はどこから来るか}\label{sec:lower}
 
