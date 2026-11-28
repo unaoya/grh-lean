@@ -45,7 +45,7 @@ MAIN = [
      ["jets", "e1proof", "e2proof", "nf", "e3", "e4"]),
     ("概念ごとに見る", "テータ持ち上げ、ヤング図形、ガロア表現の宣言が、どこにどう現れるか", "テータ持ち上げ、下界",
      ["conceptmap", "thetalift", "young", "galoisarith"]),
-    ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討のための節", "（文書には無い）", ["borders", "levels", "new", "choose"]),
+    ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討のための節", "（文書には無い）", ["todo", "borders", "levels", "new", "choose"]),
 ]
 # 参照のページ
 REF = [
@@ -54,7 +54,7 @@ REF = [
     ("材料と道具", "", "", ["sources"]),
 ]
 SKIP = {"editions", "concept"}
-OPEN = {"overview", "sixparts", "keymap", "conceptmap", "borders"}
+OPEN = {"overview", "sixparts", "keymap", "conceptmap", "todo"}
 # ページごとに埋め込むデータ（表を出す節があるものだけ）
 BLOBS = {"index.html": {"d-choose"}, "ref.html": {"d-decls", "d-defs", "d-modules", "d-imports", "d-topdown", "d-steps"}}
 PDFREF = {
@@ -383,6 +383,34 @@ def keymap_sections():
 <ul class="how">
 <li><b>対象の定義のフォルダ</b>は、12 ファイルのうち 7 ファイル（降下の組、基底の添字、鎖、パラメータ、重さ、など）が、土台にしか依存していない。そのまま土台に移せる。残りの 5 ファイルは、シーソー恒等式のフォルダなどへの依存が数本ずつある。</li>
 </ul>'''
+    out["todo"] = '''<h2>調査の結果と、今後の課題</h2>
+<p class="lead">コードの整理に向けた調査（2026-11-28〜29）のまとめ。<b>調査だけで、Lean のコードはまだ変えていない</b>。詳しい記録は <code>study/notes/refactor-ideas.md</code>。</p>
+<h3>分かったこと</h3>
+<ul class="how">
+<li><b>全体は六つの部分</b>（<a href="#sixparts">全体の形</a>）。互いに独立な三つの塊（jet の評価、張る理論、数論幾何）を、テータ持ち上げの議論（上界の鎖、下界の体積の比）が主不等式につなぐ。これは理想の形で、実際のコードの依存はこれより多い。</li>
+<li><b>大きな塊への依存は、接点が一つのことが多い</b>（<a href="#conceptmap">概念と、鍵となる主張</a>）。下界が張る理論を使うのは「目標の空間は 0 でない」という補題一つ、数論幾何は良いひねりの族の存在定理一つを通して入る。宣言の数で測った依存は粗い。</li>
+<li><b>土台が独立していない</b>。みんなが使う定義と事実（体と素点、空間や降下の組といった対象の定義）が、jet の評価のフォルダと上界のフォルダの中にある（<a href="#borders">境目と合流点</a>）。</li>
+<li><b>New の宣言の 70% は、この証明のデータによらない</b>。張る理論は 95%。Lib と New の切り分けを考え直す材料。</li>
+<li><b>フォルダの輪は、少数の辺でできている</b>。35 個のフォルダが一つの輪だが、理想の並びに逆らう辺は 92 本だけで、そのうち本当の依存は 6 本。残りは、定義の置き場所（約 55 本）と、まとまりの置き場所（約 30 本）。</li>
+</ul>
+<h3>今後の課題</h3>
+<div class="tw"><table><thead><tr><th>課題</th><th>中身</th><th>種類</th><th>状態</th></tr></thead><tbody>
+<tr><td><b>choose で作った定義を分ける</b></td><td>存在定理から値を選ぶ定義を、データと性質に分ける。定義を通るだけの依存（B → シーソー恒等式、A(a) → 張る理論、データ → 真空の理論）が消える</td><td>機械的</td><td>別の作業で進行中</td></tr>
+<tr><td><b>定義を下の段に移す</b></td><td>素数の和の定義（主項、期待値、rem）、小さな補題など。約 55 本の逆向きの辺が消える</td><td>機械的</td><td>候補の一覧あり</td></tr>
+<tr><td><b>重複度の部分を、張る理論から出す</b></td><td>2 ファイル、59 宣言。張る理論のほかのファイルに依存していない。下界の側に置く</td><td>機械的</td><td>動かせることを確認</td></tr>
+<tr><td><b>土台を独立したフォルダにする</b></td><td>体と素点（3 ファイル）、対象の定義のうち土台にしか依存しない 7 ファイル。残りの 5 ファイルは一本ずつ見る</td><td>機械的（一部は判断が要る）</td><td>動かせることを確認</td></tr>
+<tr><td><b>接点が補題一つの所を切り離す</b></td><td>「目標の空間は 0 でない」を、張る理論を使わずに示せるか。示せなければ、名前で切り出して理由を注釈に書く</td><td>数学</td><td>未着手（軽い証明があるかは未確認）</td></tr>
+<tr><td><b>Lib と New の切り分け</b></td><td>データによらない宣言（70%）のうち、一般論として Lib に置くべきものはどれか</td><td>判断が要る</td><td>数だけ出した</td></tr>
+<tr><td><b>宣言のグループ分け</b></td><td>フォルダによる六つの部分は仮の物差し。数学の内容に沿った分け方を、機械的にどう作るか</td><td>方法の検討</td><td>課題として持つ</td></tr>
+<tr><td><b>共通している議論をまとめる</b></td><td>上界の大きさの側と整除性の側（骨組みは共通で、物差しだけが違う）、jet の評価の段のそろえ方、一般論とこの証明への当てはめの分け方。文書で整理した見方が、コードでどうなっているかを調べる</td><td>数学</td><td>未着手</td></tr>
+<tr><td><b>張る理論を読む</b></td><td>New で一番大きい部分（約 3,000 宣言）だが、文書ではほとんど読んでいない</td><td>数学</td><td>未着手</td></tr>
+</tbody></table></div>
+<h3>進めるときの決まり</h3>
+<ul class="how">
+<li>元のフォルダは触らない。作業用の写しで行う。一つの案ごとに一つのまとまり。</li>
+<li>書き換えの前後で、主張と公理が変わっていないことを、機械で確かめる。</li>
+<li>効果は、宣言の数ではなく、接点と、理想の並びに逆らう辺の数で測る。</li>
+</ul>'''
     return out
 
 
@@ -519,9 +547,9 @@ def title_of(inner):
 def block(sid, inner, lazy):
     """一つのもとの節の中身（見出しを除く）。図は、開いたときに描く。"""
     inner = prefix_ids(re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S))
-    if sid not in ("keymap", "conceptmap", "overview", "sixparts", "borders"):
+    if sid not in ("keymap", "conceptmap", "overview", "sixparts", "borders", "todo"):
         inner = concise(sid, inner)
-    if sid not in ("keymap", "conceptmap", "choose", "sixparts", "borders"):
+    if sid not in ("keymap", "conceptmap", "choose", "sixparts", "borders", "todo"):
         inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
