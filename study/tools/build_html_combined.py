@@ -234,6 +234,52 @@ def prefix_js(js):
     return "(() => {\n" + js + "\n})();"
 
 
+# 節ごとの、短い前書き。数学の説明は文書に任せ、ここは「何を数えた節か」と、分かったことだけを書く。
+SUMMARY = {
+    "jet2bounds": "四つの jet の評価の頂点から、上界・下界の不等式までの道にある宣言。どの評価がどの不等式に届くかを見る。",
+    "deduction": "主不等式の証明が直接使う宣言。定理 A(a)・A(b)・B・C とハダマールの補題を組み合わせるだけで、70 行ほど。",
+    "bounds": "上界の三つの定理と下界の定理の閉包を、フォルダごとに比べる。上界だけ、下界だけ、共通の宣言の数。",
+    "mainsrc": "上界で主項が出る補題と、下界で主項が出る補題の閉包が、どこで重なるか。重なるのは jet の評価の土台。",
+    "sizediv": "合成持ち上げの大きさ（① の側）と整除性（③ の側）の閉包を比べる。共有する道具と、両方に依存する極小の宣言（合流点は A(a)）。",
+    "upper2e1": "A(a) から ① までの道にある宣言。一本道で、4 宣言。",
+    "upper2e3": "上界の三つの定理から ③ までの道にある宣言 30 個。すべての道が、合成持ち上げの整除性の定理を通る。",
+    "lower2e24": "下界 C から ② と ④ までの道にある宣言。どちらも、体積の比 → 一本の持ち上げ → L 値の比、という高さの鎖を通る。",
+    "lower2e1": "下界 C から ① までの道。二本ある：補助の保型形式の大きさと、空の行を持つ組の核の値。",
+    "jetshape": "四つの評価と正規形の頂点の宣言、主張の形、互いの依存。",
+    "jetgraph": "四つの評価の閉包の大きさと重なり。正規形を使うのは ③ と ④ だけ。",
+    "e1proof": "① の頂点の証明を、四つの段に分けて測る。段ごとの宣言の数、段の間の依存、Lib のどのフォルダを使うか。",
+    "e2proof": "② の頂点の証明を、三つの部品（正規化、ガロア共役、L 値）に分けて測る。Lib の宣言が一番多い（内積公式）。",
+    "nfproof": "一変数の正規形の証明の依存。フロベニウス合同と、四つの段。",
+    "nfhyp": "一変数の正規形の仮定（d ≡ 7 mod 8、CM 格子の条件）を、どの宣言が直接使うか。",
+    "nfmulti": "多変数の正規形の証明の依存。一変数の正規形は箱として扱う。この段で新しく入る宣言。",
+    "nfto3": "③ の証明の依存を、正規形にたどり着く部分と、それ以外の入力に分ける。",
+    "e3parts": "③ ＝「標準データのテータ級数は正規形を持つ」＋「勘定」。二つの部品の閉包と、使う Lib。",
+    "dictionary": "辞書の証明の依存。三つの部品（真空の展開、平行移動、一つの曲線の整数性）。",
+    "nfto4": "④ の証明の依存を、正規形にたどり着く部分と、それ以外の入力に分ける。",
+    "e4proof": "④ の頂点の証明を、部品に分けて測る。閉包の大部分は、一つの曲線での鋭さ。",
+    "thetalift": "テータ持ち上げの定義（核、持ち上げ、テータ核）を、New のどの宣言が使うか。New の中で作られる核は少数で、型に出る形で広がる。",
+    "young": "重さのヤング図形（特定の図形 c と、一般の図形の理論）を、どの宣言が使うか。jet の評価は特定の図形を使わない。",
+    "galois": "ガロア表現、ガロアコホモロジー、合同とセルマー群の宣言が、主な部品の閉包にいくつ入るか。入るのは下界 C だけ。",
+    "arith": "主定理の閉包から良いひねりの存在定理を取り除くと、Lib の数論幾何のフォルダに届かなくなることの確認。",
+    "levels": "依存を、フォルダ・ファイル・宣言の三つの水準で見る。フォルダの間の行列、輪（強連結成分）、フォルダを一列に並べたときの逆向きの辺。",
+    "new": "New の中の構造。支配木（その宣言を通らないと届かない宣言）、主不等式の枝の中身、よく使われる宣言、New から Lib への出口。",
+    "choose": "存在定理から値を選んで（choose）作った定義の一覧と、選ばれた値が構成的に書けるかどうかの判定。",
+}
+
+
+def concise(sid, inner):
+    """長い前書きと説明の箇条書きを折りたたみ、短い前書きを置く。"""
+    def fold_first(m):
+        return (f'<p class="lead">{SUMMARY[sid]}</p><details class="bg"><summary>数え方と、分かったことの詳しい説明</summary>'
+                f'<p class="lead">{m.group(1)}</p>{m.group(2) or ""}</details>')
+    if sid in SUMMARY:
+        inner = re.sub(r'<p class="lead">(.*?)</p>\s*(<ul class="how">.*?</ul>)?', fold_first, inner, count=1, flags=re.S)
+    parts = re.split(r'(<details class="bg"><summary>数え方と、分かったことの詳しい説明</summary>.*?</details>)', inner, maxsplit=1, flags=re.S)
+    tail = parts[-1]
+    tail = re.sub(r'(<ul class="how">.*?</ul>)', r'<details class="bg"><summary>説明</summary>\1</details>', tail, flags=re.S)
+    return "".join(parts[:-1]) + tail
+
+
 NUM = re.compile(r"^[-+]?[\d,]+(\.\d+)?%?$")
 FOLD = {"場所", "モジュール", "docstring の最初の文"}
 
@@ -288,11 +334,13 @@ def title_of(inner):
 def block(sid, inner, lazy):
     """一つのもとの節の中身（見出しを除く）。図は、開いたときに描く。"""
     inner = prefix_ids(re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S))
+    if sid not in ("keymap", "conceptmap", "overview"):
+        inner = concise(sid, inner)
     if sid not in ("keymap", "conceptmap", "choose"):
         inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
-    ref = f'<p class="pdfref">数学の流れは、{DOC}の{PDFREF[sid]}。ここには、依存の図と数を置く。</p>' if sid in PDFREF else ""
+    ref = f'<p class="pdfref">数学の説明：{DOC}の{PDFREF[sid]}</p>' if sid in PDFREF else ""
     return ref + f'<div class="ed" id="{P}{sid}">{inner}</div>'
 
 
