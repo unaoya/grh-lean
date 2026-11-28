@@ -67,7 +67,7 @@ CONCEPTS = [
      ["Lib.Weil.Construction", "Lib.Weil.Fock", "Lib.Weil.MixedModel", "New.Derivatives.Vacuum"], "ヴェイユ表現、真空、テータ汎関数"),
     ("jet", "jet", "全体", ["New.jet", "New.schurJet", "New.Space.jetSeries"], [], "テイラー級数と、多項式による微分"),
     ("young", "ヤング図形（一般の図形）", "全体", ["New.WeylIndex", "New.schur"], ["Lib.GLn"], "ワイル加群、シューア行列"),
-    ("youngc", "ヤング図形（この証明の図形 c）", "全体", ["New.Data.columnCount"], [], "長い行と短い行を持つ特定の図形"),
+    ("youngc", "ヤング図形（Alpöge の証明の図形 c）", "全体", ["New.Data.columnCount"], [], "長い行と短い行を持つ特定の図形"),
     ("cm", "CM（虚数乗法）", "全体", ["New.CMLattice", "New.Parameters.cmCurve"], ["Lib.CM", "New.Derivatives.FormalGroup"], "CM 楕円曲線のテータ関数、形式群"),
     ("height", "格子と高さ", "全体", ["New.TwistedLattice", "New.HeightLe"], ["New.Reduction.Lattices"], "ひねり付きの格子、余体積と指数、積公式"),
     ("algform", "代数的保型形式", "全体", ["New.AlgForm"], ["Lib.Adelic.AutomorphicForms", "Lib.Adelic.Hecke"], "定値の群の上の、有限個の値で決まる保型形式"),
