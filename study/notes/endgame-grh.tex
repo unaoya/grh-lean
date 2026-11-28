@@ -9,6 +9,7 @@
 \ltjdefcharrange{100}{"2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
 \ltjsetparameter{jacharrange={-100}}
 \usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
 \usepackage{fvextra}
 \usepackage{booktabs}
 \usepackage{tikz}
@@ -29,14 +30,23 @@
 \DeclareMathOperator{\ord}{ord}
 \newcommand{\Rp}{\mathbb{R}}
 
-\theoremstyle{plain}
-\newtheorem{theorem}{定理}
-\newtheorem{proposition}[theorem]{命題}
-\newtheorem{lemma}[theorem]{補題}
-\newtheorem{corollary}[theorem]{系}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{定義}
-\newtheorem{remark}[theorem]{注意}
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は文書全体の通し
+\usepackage{sgkthm}
+\counterwithout{definition}{section}
+\renewcommand{\thedefinition}{\arabic{definition}}
+% 行番号（定理環境の中にも付ける）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 箱の中は \internallinenumbers で番号を振る。箱そのものも外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\sgk@skipLNfalse\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+\tcbset{sgkbar/.append style={before upper app=\internallinenumbers,
+  after upper app={\par\global\sgk@skipLNtrue}}}
+\makeatother
 
 \title{主不等式からリーマン予想まで\\[2pt]\large grh-lean（grh 版）の Lean のコードに沿った解説}
 \author{Naoya Umezaki \and Claude}
@@ -46,6 +56,7 @@
 \setcounter{secnumdepth}{0}
 \begin{document}
 \maketitle
+\linenumbers
 
 \begin{center}
 \fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
