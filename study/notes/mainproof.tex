@@ -916,8 +916,24 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:up
 \item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
 \item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からこの証明のデータ（素点の重さ $w$）が入っている。一般の図形についての主張ではない。
 \item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
-\item この章の ② と ④ の節には、この証明のデータに当てた結果（主な組の高さ、試験形式との対）まで書いてある。① と ③ の切り方にそろえるなら、その部分は \ref{ch:lower} 章に置くべきものである。
+\item ② と ④ を、この証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ を図形 $c$ に当てる所が \ref{ch:upper} 章にあるのと、同じ切り方である。
 \end{itemize}
+
+\paragraph{四つの評価が、後の章のどこで使われるか。}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+ & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
+\midrule
+① & 一般の図形のテータ核の行列（L1） & 上の鎖の一本の核（図形 $c$） & 上界の骨組み（\ref{sec:ubframe}）の段 2。\ref{ub:sec:bridge1} & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
+③′ & 一般の図形のテータ核の行列（L1） & 同じ核 & 上界の骨組みの段 2。\ref{ub:sec:bridge} & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
+② & 階数 $1$ の持ち上げ全体のノルム & 主な組のひねらない持ち上げ & 下界の骨組み（\ref{sec:lbframe}）の段 6。\ref{sec:mainpair} の因子 (1) & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
+④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & 下界の骨組みの段 6。\ref{sec:mainpair} の因子 (4) & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は、一本の核の評価（L1）を $m$ 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を $L$ 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。
 
 \paragraph{この節の後で。}② と ④ の対象 (A3)、(A4) は \ref{sec:e2}、\ref{sec:e4} で述べる。② の持ち上げと ④ の指示関数のデータは、下界の中で「試験形式との対」を通して結びつく（\ref{sec:e4} の最後）。
 
@@ -1382,7 +1398,7 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 
 \subsection{有限素点：③ 付値の下界}\label{sec:e3}
 
-分解しない素数 $p$ での、jet の $p$ 進の付値の下からの評価（整除性）。対象のベクトルは標準データ（\ref{sec:thetas} の (A2)）。辞書（関係 2）でテータ積に書き直し、正規形（\ref{sec:normalform}）を当てて数える。辞書と勘定の細部は付録~\ref{app:e3} に置く。
+分解しない素数 $p$ での、jet の $p$ 進の付値の下からの評価（整除性）。対象のベクトルは標準データ（\ref{sec:thetas} の (A2)）。「③」と呼ぶのは多項式一つの jet についての主張で、① と同じ段（核の行列についての主張）にあたるのは、その後の「③′」である（\ref{sec:thetas} の「評価の三つの段」）。辞書（関係 2）でテータ積に書き直し、正規形（\ref{sec:normalform}）を当てて数える。辞書と勘定の細部は付録~\ref{app:e3} に置く。
 
 \subsubsection{三段の形}
 
@@ -2531,7 +2547,124 @@ $\Xi$、$\Xi'$ は $\iota$ とその共役での試験形式、$\mathrm{pr}$ は
 % 抜き出す元：archive/mainineq-grh（組み立て）、archive/upperbound（rem がどこで出てくるか）、archive/thetalift-jets（なぜ main が打ち消し rem が残るか）
 
 上界と下界を比べて主不等式を出す。
-\todo{組み立て（定理 A・B・C とハダマール）。rem が式として現れる所と、その根拠。rem が誤差項 $R_q$ になる仕組み（素点の類と重さの選び方）。main が消える理由。}
+
+\subsection{主張}\label{sec:star}
+
+\begin{theorem}[主不等式]\label{thm:star}
+パラメータ $P = (q_0, d)$ の、任意の許容されるデータ $D$ について
+\[
+  m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
+\]
+\end{theorem}
+\leanat{New/Reduction/MainInequality.lean:87}
+\begin{Verbatim}
+theorem star_inequality {P : Parameters} (D : Data P) :
+    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
+\end{Verbatim}
+\begin{itemize}[leftmargin=*]
+\item $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ は、a-place の長い行で実際に得られる整除性（素数の和）と、その期待値の差（\ref{sec:rem}）。算術級数の中の素数の和の誤差項で書くと $\mathrm{rem} = a\bigl(\#\Phi_b(R_{q_0}(x) - R_{q_0}(x_1)) + \#\Phi_a R_1(x_1)\bigr)$。
+\item $m$（持ち上げの本数）、$f$（$E$ の無限素点の数）、$a = xb$（長い行の長さ）、$b$（b-place の重さ）は、証明のために選ぶ補助の数である。主不等式はどの許容されるデータでも成り立つので、後で $m \approx \sqrt x$ などと選ぶ。
+\item 誤差項について言っている中身は、およそ $R_{q_0}(x) \lesssim (\log b)^6/m + (\text{遠い点 } x_1 \text{ の項})$。$m$ を $\sqrt x$ まで取れることが、節約 $x^{-1/2}$ になる（文書「主不等式から GRH へ」）。
+\end{itemize}
+
+\subsection{組み立て}\label{sec:assemble}
+
+証明は 70 行ほどで、上界の定理 A(a)・A(b)・B（\ref{sec:ubgoal}）と、下界の定理 C（\ref{sec:lbgoal}）を組み合わせるだけである。
+
+\begin{lemma}[ハダマール]\label{lem:hadamard}
+すべての $i$ と $\sigma$ で $\|\Theta_1 z_i\|_\sigma^2 \le e^h$ なら、$z_1, \dots, z_n$ の余体積は $nh$ 以下。
+\end{lemma}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:317}（\lean{covolumeLe_of_normSqAt_le}）
+
+$\mathrm{loss} = fa(\log b)^4$ と置く。
+\begin{enumerate}[leftmargin=*]
+\item 定理 B の、有限群の元の集合 $t$ を取る。
+\item 定理 A(a) の短い保型形式の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な $y_1, \dots, y_n$ を $n \ge (1 - 4/b^2)\,d$ 本取る。
+\item ハダマールの補題で、余体積は $n(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ 以下。
+\item 定理 A(b) と、定理 B の $\#t$ の評価で、指数は $d\cdot 10\log(1 + 2b^2)\cdot fa(\log b)^3$ 以下。
+\item 定理 C で
+\[
+  d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\cdot(\text{指数}).
+\]
+\item $n \le d$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から、\textbf{主項 main が両辺で消え}、$n\cdot m\cdot\mathrm{rem} \le d\cdot(\text{誤差})$。$n \ge d/2$ で割ると、$m\cdot\mathrm{rem} \le 2\cdot(\text{誤差}) \le fa(\log b)^5$。
+\end{enumerate}
+
+\paragraph{一言で。}同じ格子（目標の保型形式の族）の余体積を、上と下から挟む。
+\begin{itemize}[leftmargin=*,nosep]
+\item 上から（A・B）：作った保型形式は短く、長さの二乗の対数は $\mathrm{main} - m\cdot\mathrm{rem}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
+\item 下から（C）：整な保型形式の族は短すぎることができず、余体積は少なくとも $d\cdot\mathrm{main}$。
+\end{itemize}
+比べると、$m\cdot\mathrm{rem}$ は、誤差を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、「整な保型形式の族は短すぎない」に反する。
+
+\paragraph{打ち消しは不等式で、誤差の範囲で。}main は等式で消えるのではなく、不等式どうしの比較で消える。
+\begin{align*}
+  \text{上界：}&\quad \log(\text{長さ}^2) \le \mathrm{main} - m\cdot\mathrm{rem} + (\text{誤差}),\\
+  \text{下界：}&\quad (\text{体積の対数}) \ge d\cdot\mathrm{main} - (\text{誤差}).
+\end{align*}
+\begin{itemize}[leftmargin=*]
+\item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
+\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（$fa(\log b)^4$ など）に入れてある。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m \approx \sqrt x$ で割るので、rem についての節約 $x^{-1/2}$ が出る。
+\end{itemize}
+
+\subsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
+
+\paragraph{四つの評価の向き。}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & 無限素点（大きさ） & 有限素点（付値） \\
+\midrule
+上界の材料 & ①：大きさは\textbf{高々}これだけ & ③：付値は\textbf{少なくとも}これだけ \\
+下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は「保型形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。
+
+\paragraph{上界と下界を並べる。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & 上界（A・B） & 下界（C） \\
+\midrule
+性格 & 短いベクトルを、ほぼ全次元ぶん作る（構成） & どの族についても、余体積を下から抑える（評価） \\
+対象 & 合成持ち上げの値。テータ関数の jet の積の和（シーソー恒等式の後） & 持ち上げの体積の比 $=$ $L$ 値の比 $=$ 階数 $1$ の持ち上げのノルムの比。その値が jet \\
+無限素点 & 上から：jet の大きさ $\le s_\infty$（①） & 下から：ひねらない $L$ 値の大きさ $= s_\infty + O(f)$（②） \\
+有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
+現れる行 & 長い行と短い行 & 短い行だけ \\
+素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
+結果 & 長さ $\le \mathrm{main} - m\cdot\mathrm{rem} + $ 誤差 & 余体積 $\ge d\cdot\mathrm{main} - $ 誤差 \\
+誤差を抑える仕組み & 衝突の処理、例外的な素数での単因子 & 良いひねり（合同、ガロア表現、セルマー群） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{main が消える理由。}\interp
+\begin{enumerate}[leftmargin=*]
+\item \textbf{同じものを測っている。}格子（目標の保型形式と、$Y_m$ への持ち上げ）は一つで、main は、その格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）である。上界も下界も、CM 楕円曲線のテータ関数から来る jet の、大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$ を数えている。下界で jet が出るのは、ヘッケ指標の $L$ 値が階数 $1$ のテータ持ち上げのノルムで、その値がテータ関数の微分だからである。
+\item \textbf{二つの評価が、両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。無限素点の側は等式（階乗と周期）、有限素点の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。main の中にも素数の和 $s_{\mathrm{fin}}(w(\tau), \tau)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。
+\item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の鎖だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
+\end{enumerate}
+同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
+
+\paragraph{rem の上からの評価だけが出ること。}\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから、不等式は $m\cdot\mathrm{rem} \lesssim 0$ の向きにしか出ない（\ref{sec:rem}）。
+
+\paragraph{類比。}\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
+
+\subsection{誤差の出どころ}\label{sec:errors}
+
+上の説明は、主項の勘定を追ったものである。証明としては、次の誤差が、すべて $fa(\log b)^5$ に収まることが要る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{上界の側}：持ち上げ一本ごとの大きさの余分（$\exp(x^{50})$ の因子）、類の数と係数、レベル $N$ で打ち消した後の残り、衝突による整除性の損失、例外的な素数の扱い、③ の予測からの損失。合わせて $fa(\log b)^4$ 以下（\ref{ch:upper} 章）。
+\item \textbf{下界の側}：良いひねりの選び方と射影の分母（合同）、補助の保型形式、積公式。合わせて $3fa(\log b)^4$ 以下（\ref{ch:lower} 章）。
+\item \textbf{保型形式の数}：短い保型形式が目標の空間のほとんど（$(1 - 4/b^2)\,d$ 次元以上）を張ること（定理 B）と、族の指数の評価（定理 A(b)）。
+\end{itemize}
+「短い行の寄与が上下で一致する」ことは、誤差の範囲でしか示されていない。その誤差が十分小さいことが、主不等式の中身である。
+
+\paragraph{主不等式の後。}主不等式から GRH へは、データの選び方（$m \approx \sqrt x$ など）と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。これは別の文書「主不等式から GRH へ」にまとめてある。rem を $R_q$ で書く恒等式（\ref{sec:rem}）は、そこで使う。
 
 % ---------------------------------------------------------------------------
 \section{道具の位置}\label{ch:tools}

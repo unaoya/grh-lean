@@ -207,19 +207,7 @@ lemma covolumeLe_of_normSqAt_le {n : ℕ} {z : Fin n → V} {h : ℝ}
     L.CovolumeLe z (n * h) :=
 \end{Verbatim}
 
-\subsection{組み立て}
-
-\begin{proof}[定理~\ref{thm:star} の証明（\srch{MainInequality.lean} の流れ）]
-$\mathrm{loss} = fa(\log b)^4$ とおく。
-(1) 定理~\ref{thm:B} の $t$ を取る。
-(2) 定理~\ref{thm:Aa} の短い形式の、$s \in t$ による像の中から、独立な $y_1,\dots,y_n$ を $n \ge (1-4/b^2)d$ 本取る（像の張る空間の基底）。
-(3) 補題~\ref{lem:hadamard} で、余体積 $\le n(\mathrm{main} - m\,\mathrm{rem} + \mathrm{loss})$。
-(4) 定理~\ref{thm:Ab} と (1) の $\#t$ の評価で、指数 $\le d\cdot 10\log(1+2b^2)\,fa(\log b)^3$。
-(5) 定理~\ref{thm:C} で $d(\mathrm{main} - 3\,\mathrm{loss}) \le n(\mathrm{main} - m\,\mathrm{rem} + \mathrm{loss}) + 2\cdot\text{指数}$。
-(6) $n \le d$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から\textbf{主項 main が両辺で消え}、$n\cdot m\,\mathrm{rem} \le d\cdot(\text{誤差})$。$n \ge d/2$ で割ると $m\,\mathrm{rem} \le 2\cdot(\text{誤差}) \le fa(\log b)^5$。
-\end{proof}
-
-\textbf{方針を一言で。}同じ格子（目標の形式の族）の余体積を上と下から挟む。上から（A・B）：作った形式は短く、長さの 2 乗の対数は $\mathrm{main} - m\,\mathrm{rem}$。素数の和が期待値より大きい（$\mathrm{rem}>0$）ほど、形式はさらに短い。下から（C）：整な形式の族は短すぎることができず、余体積は少なくとも $d\cdot\mathrm{main}$。比べると $m\,\mathrm{rem}$ はほぼ $0$ 以下。主不等式のファイルの docstring の言う「重み付けた非分解素数の上界」。
+（「組み立て」は、新しい文書の主不等式の章に移した。）
 
 （「ねじれた格子」「目標の格子」「下界の要」は、新しい文書の下界の章に移した。）
 
@@ -423,25 +411,7 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDa
 
 （骨格、体積の比の三段、部品、良いひねりと数論幾何は、新しい文書の下界の章に移した。compact 版の記述は移していない。）
 
-\subsection{上界と下界の対比}
-
-上界（節「\nameref{sec:upper}」）と下界を同じ観点で並べる。
-\begin{center}
-\small
-\begin{tabular}{p{0.2\linewidth}p{0.34\linewidth}p{0.36\linewidth}}
-\toprule
-観点 & 上界（A） & 下界（C） \\
-\midrule
-測る対象 & 合成持ち上げの値（テータ関数の jet） & ランク 1 の持ち上げのノルム $=$ ヘッケ L 値 \\
-アルキメデス的 & 大きさ $\le s_\infty$（jet のコーシー型の評価） & 大きさ $\ge s_\infty - 4f$（ひねらない L 値の大きさの等式） \\
-$p$ 進 & 付値 $\ge s_{\mathrm{fin}}$（jet の整除性） & 付値 $\le s_{\mathrm{fin}}$（鋭さ：試験形式との内積） \\
-結果 & 長さ $\approx \mathrm{main} - m\,\mathrm{rem}$ & 余体積 $\gtrsim d\cdot\mathrm{main}$ \\
-ひねりへの依存の処理 & シーソー恒等式 & 交換恒等式、正方形、Rallis の内積公式 \\
-誤差の制御 & 例外的な素数での単因子（有限体の上の数え上げ） & 良いひねり（合同、ガロア表現、Selmer 群） \\
-\bottomrule
-\end{tabular}
-\end{center}
-両側に同じ形の $s_\infty - s_{\mathrm{fin}}$ が現れて main が消える。上界では a-place の長い行で実際の素数の和が使われ、rem が残る。
+（「上界と下界の対比」は、新しい文書の主不等式の章に移した。）
 
 \section{主項の出どころ：なぜ同じ量が両側に出るか}\label{sec:mainsource}
 
@@ -449,32 +419,7 @@ $p$ 進 & 付値 $\ge s_{\mathrm{fin}}$（jet の整除性） & 付値 $\le s_{\
 
 （「二つの導出の合流点」「下界の主要な組の比：四つの因子」は、新しい文書の下界の章と、jet の評価の章の ②・④ の節に移した。）
 
-\subsection{結論：同じ jet を反対向きに抑える}
-
-上界と下界が使う評価を、向きをそろえて並べる。
-\begin{center}
-\small
-\begin{tabular}{p{0.16\linewidth}p{0.38\linewidth}p{0.38\linewidth}}
-\toprule
- 評価 & 上界（A） & 下界（C） \\
-\midrule
-対象 & 合成持ち上げの値 $=$ テータ関数の jet の結合（シーソーで） & ひねらない・ひねった L 値 $=$ ランク 1 の持ち上げのノルム。その核の値が jet \\
-アルキメデス的 & \textbf{上から}：jet の大きさ $\le s_\infty$（①） & \textbf{下から}：ひねらない L 値の大きさ $= s_\infty + O(f)$（補題~\ref{lem:Lsize}） \\
-$p$ 進 & \textbf{下から}：付値 $\ge s_{\mathrm{fin}}$（③ と \src{Derivatives/Vacuum/Divisibility}。compact は \src{Columns/LocalStatement}） & \textbf{上から}：付値 $\le s_{\mathrm{fin}}$（③ と鋭さ、定理~\ref{thm:sharp}） \\
-結果 & 長さ $\le \mathrm{main} - m\,\mathrm{rem} + $ 誤差 & 余体積 $\ge d\cdot\mathrm{main} - $ 誤差 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{remark}[証明のアイディアについて]
-\interp
-\begin{enumerate}[leftmargin=*]
-\item \textbf{同じものを測っている。}上界も下界も、CM テータ関数の jet の「大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$」を数える。下界で jet が出るのは、ヘッケ指標の L 値がランク 1 のテータ持ち上げのノルムで、その値がテータ関数の微分だから（CM 体の臨界 L 値の Damerell・Katz 型の性質）。
-\item \textbf{二つの評価が両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。アルキメデス的な側は等式（階乗と周期）、$p$ 進の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。
-\item \textbf{非対称なのは a-place の長い行だけ。}上界の合成持ち上げにだけ長さ $a$ の行があり、そこではレベル $N$ で大きさを期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（節「\nameref{sec:upper}」 のまとめの表）。下界にはこの行が無いので rem が出ない。
-\end{enumerate}
-「誤差項を含む上界の不等式に謎の項 main が付き、その謎の項が下界で別の仕方で説明される」という現象は、二つの不等式が同じ jet の大きさと整除性を反対向きに測っていて、その評価がどちらも鋭いこと、に帰着する。
-\end{remark}
+（「結論：同じ jet を反対向きに抑える」と注意「証明のアイディアについて」は、新しい文書の主不等式の章に移した。）
 
 \subsection{jet とは}
 
