@@ -239,6 +239,7 @@ def main(datadir, outdir):
         dicproof_md=rd("data", ed, "dictionary-proof.md"),
         upper2e3_md=rd("data", ed, "upper-to-e3.md"),
         contract_md=rd("data", ed, "contract-upper.md"),
+        young_md=rd("data", ed, "young-diagram.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -547,7 +548,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -697,6 +698,19 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <h3>縮約グラフ：① ③ と上界・下界・主不等式（辺の見方を変えて） {TAG['der']}</h3>
 <p class="lead">名前を挙げた宣言だけを残し、間の宣言を飛ばした依存（<code>study/tools/contract_graph.py</code>）。辺の見方は三つ：全部／存在を除く（定義の値の中で存在定理を choose する辺を除く）／定義の中の定理を除く。grh では、B → ③ は choose を除くと消えるが、A(a) → ③ は残る。A(a) は err_p の和の上界を、choose した値の性質（<code>choose_spec</code>）として取り出す<b>定理</b> <code>sum_divisibilityError_mul_log_le</code> を通るので、辺の見方では切れない。err_p は実際には明示的な定義 <code>allowedLoss</code> なので、書き換えれば外せるはず（未検証。<code>study/notes/refactor-ideas.md</code> の案 1 への追記 4）。compact では B は ① にも ③ にも届かない。</p>
 <div class="md">{md_block(c['contract_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="young"><h2>ヤング図形の位置</h2>
+<p class="lead">持ち上げで使う重さのヤング図形（素点 τ ごとに、高さ h の列の本数）が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/young_diagram.py</code>）。図形そのものは grh <code>New.Data.columnCount</code>（<code>UpperBound/Objects/Weights.lean:53</code>）、compact <code>Data.κ</code>（<code>Curve/LiveSum.lean:75</code>）。どちらも同じ式：高さ 1 の列は a 箇所の素点で a 本（長い行）、高さ k の列は κ_1(τ) − ⌊(k+t+1)/2⌋ 本、高さ h &gt; k で h ≡ k (mod t+1) の列は 𝗁 − (t+1) 本、ほかは 0。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
+<ul class="how">
+<li><b>二層になっている</b>：Lib の一般論 <code>Lib.GLn.SchurModule</code> は、ヤング図形を<b>任意の</b>関数 κ : Φ → ℕ → ℕ（素点ごとの、高さ h の列の本数）として受け取る（<code>Tableau N k</code>、<code>WeylIndex n κ</code>、<code>nablaBasis</code>、<code>hookNumber</code> など）。New の <code>columnCount</code>／<code>κ</code> は、この証明で使う<b>特定の</b>図形。</li>
+<li><b>jet の評価は特定の図形を使わない</b>：① ② ③ ④ と ⓪ 正規形は、一般の図形について述べた定理で、<code>columnCount</code> には依存しない（grh）。一般論にはすべて依存する（④ と ⓪ は compact では一般論にも依存しない）。特定の図形が入るのは、上界の組み立て（合成持ち上げ、「衝突だけが失う」、A(a)・A(b)・B）と下界 C から。compact は持ち上げ一本 ③′ <code>IsGoodDatum.mem_raises</code> が直接 <code>κ</code> を使う（grh の ③′ は一般の図形で述べる）。</li>
+<li><b>下界も図形を使う</b>：下界 C <code>integral_forms_long</code> は、Y 側の重さの列 <code>columnsY</code>（X の図形から一つ低い段への分岐）を通って図形に届く（両版）。</li>
+<li><b>分布</b>：図形を直接使う宣言は grh 243（主張・型に出るもの 200）、compact 85（68）。大半は型に出る。つまり図形は「どの空間の保型形式か」（重さ）を決める引数として現れ、証明の中で値として計算されることは少ない。中身で使う定義は、形式の空間（<code>SourceForm</code>・<code>FormX</code>／<code>Column</code>・<code>Stage</code>）、持ち上げと制限（<code>liftKernel</code>、<code>restrictToY</code>、<code>branching</code>）、箱の数え（<code>lowColumns</code>・<code>lowBoxes</code>、<code>divisibilityBound</code>／<code>jetExponent</code>）、行の長さ（<code>rowSizeSum</code>、<code>rowMainLength</code>）。</li>
+<li><b>依存する宣言は New の 4%</b>（grh 365／10305、compact 123／3105）で、上界のフォルダ（grh <code>UpperBound.Divisibility</code> 35%・<code>UpperBound.Size</code> 30%、compact <code>Columns</code>）と、上界・下界をまとめる段（<code>Reduction</code>／<code>Endgame</code>、<code>Main</code>）に集まる。一方、一般論を直接使う New の宣言は grh 854・compact 228 で、単因子、比較作用素、ヘッケ値、合同など、特定の図形と関係ない所にも広がる。</li>
+<li><b>解釈（推測を含む）</b>：図形の二つの役割（重さとしての図形と、jet の方向・次数としての図形）が、コードでは「特定の図形は上界の対象の型に、一般の図形は Lib の jet の理論に」と分かれている。jet の評価を一般の κ で証明しておき、上界で κ = <code>columnCount</code> と置く作り {TAG['ai']}。</li>
+</ul>
+<div class="md">{md_block(c['young_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>
