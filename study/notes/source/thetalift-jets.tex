@@ -1,0 +1,332 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean（\src{#1}）：}}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+
+\title{テータ持ち上げと jet の評価\\[2pt]\large 上界・下界・剰余項とのつながり（grh）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年11月28日}
+
+\setcounter{secnumdepth}{0}
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
+
+\medskip
+テータ持ち上げとは何か、テータ関数の jet（高階微分）の評価がそれとどう結びつくか、そこから主不等式の上界・下界・剰余項がどう出るかを、見取り図としてまとめる。対話での質問に答えた内容を整理したもの。
+
+\textbf{根拠の範囲。}grh（\src{grh/src}、コミット \lean{72fead1}）の宣言の docstring・注釈と、これまでの文書（\src{mainineq-grh.pdf}、\src{outline-jet.pdf}、\src{normalform.pdf}）による。\textbf{証明の中身は読んでいない所が多い}（最後の節）。「\interp」の所は私の理解で、確かめていない。
+
+\tableofcontents
+
+\section{持ち上げは有限和で、繰り返すと「jet の積の和」になる}
+
+\paragraph{jet の評価から、持ち上げの評価へ。}評価は「$f$ に対してどれだけ変わるか」の形になる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{大きさ}（無限素点）：一本の持ち上げで、値の共役のノルムは高々 $\exp(x^{50} + \mathrm{rowSizeSum}_j/2)$ 倍（\lean{sqrt_weylNormSq_jetMap_le}）。$m$ 本で倍率が掛け合わさる。
+\item \textbf{整除性}（有限素点）：一本ごとに $p$ 進の付値がおよそ \lean{divisibilityBound} だけ上がり、$m$ 本で足し合わさる。
+\end{itemize}
+
+\section{二つのテータ関数：保型形式の側と、テータ積の側}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{保型形式の側}：核に入るシュワルツ関数（標準データ）のテータ関数。$\mathbb{C}^{\Phi\times n}$ 上の関数で、評価したいのはこちらの jet。
+\item \textbf{テータ積の側}：CM 楕円曲線の $\theta$ の積 $\prod_j \theta(u_j^\dagger z)^{m_j}$。正規形があるので、$p$ 進の評価をしやすい。
+\item \textbf{つなぐもの}：「辞書」\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}（\src{New/Derivatives/Vacuum/StandardDataProducts.lean:478}）が、前者を後者の積と整な級数で書く。
+\end{itemize}
+流れ：
+\[
+  \text{持ち上げの鎖}
+  \xrightarrow{\ \text{核の成分}\ }
+  \text{標準データのテータ関数の jet}
+  \xrightarrow{\ \text{辞書}\ }
+  \theta\text{ 積の jet}
+  \xrightarrow{\ \text{正規形}\ }
+  p\text{ 進の付値}.
+\]
+どの jet を評価するかは、持ち上げの重さのヤング図形が決める。
+
+\section{枠組み：形式の「長さ」も「整」も、$\Theta(y)$ で測る}
+
+原型は「$0$ でない整数は絶対値が $1$ 以上」。格子で言えば、整で独立なベクトルの族は、体積が小さくなれない。
+
+この証明では、目標の保型形式 $y$ の空間を格子と見る（ねじれた格子 \lean{targetLattice}）。\textbf{$y$ の長さも、$y$ が整であることも、持ち上げた先で定義する。}
+\begin{itemize}[leftmargin=*]
+\item $\Theta_\xi$ は、テータ持ち上げを $m$ 回つなげた鎖を一つの写像にまとめたもの。添字 $\xi$ は\textbf{ひねり}（$U(1)$ のヘッケ指標。鎖の各段の核の指標を $\xi$ の冪でひねる）。$\Theta_1$ はひねらない鎖。どちらも、$y$ を定値群 $U(Y_m)$ 上の形式に送る。
+\item \textbf{長さ}：$\Theta_1(y)$ の値の有限和（ワイル加群の内積）。共役 $\sigma$ ごとに測る。
+\item \textbf{整}：許されるすべてのひねり $\xi$ で、$\Theta_\xi(y)$ の値が整。
+\end{itemize}
+だから、「入力と、持ち上げた出力の関係の評価」が、そのまま格子の長さと整数性の評価になる。
+
+\section{上界：作った形式は短い（①・③）}
+
+\paragraph{入力。}
+\begin{itemize}[leftmargin=*]
+\item $\varphi$：\textbf{源の形式}。定値群 $U(X_0)$ 上の整な形式（有限個の値で決まる）。
+\item $\mathfrak{p}$：ポアンカレ級数。$\varphi$ から目標の形式 $y = s\mathfrak{p}\varphi$ を作る（$s$ は有限群の元）。
+\item \textbf{シーソー恒等式}：$\Theta_1(s\mathfrak{p}\varphi)$ が、$\varphi$ の合成持ち上げ（定値空間の鎖の有限和）に書き換わる。
+\end{itemize}
+これで、前の節の「$\varphi$ の値を係数とする jet の積の和」の評価が、$\Theta_1(y)$ の長さの評価になる。
+
+\paragraph{主張（定理 A(a)）。}\lean{span_short_integralRamified_eq_top}（\src{New/Reduction/ShortAndEnough.lean:254}）：
+\[
+  \log\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le \mathrm{main} - m\cdot\mathrm{rem} + f a(\log b)^4 .
+\]
+右辺は「大きさ $-$ 整除性」の差し引き。
+\begin{itemize}[leftmargin=*]
+\item \textbf{大きさ}（①）：持ち上げ一本ごとに、jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$ の分だけ増える。
+\item \textbf{整除性}（③）：合成持ち上げの値は、分解しない素数 $p$ ごとに $p$ の冪で割り切れる。その分だけ割っても整のままなので、長さをその分だけ短くできる。
+\end{itemize}
+
+\paragraph{剰余項はここで出る。}整除性を、素数について $\log p$ の重みで足し合わせると、素数の和
+\[
+  s_{\mathrm{fin}}(y,\sigma) = \sum_{1\le\nu\le a} \Lambda_K(\nu)\,\bigl(y/\nu - \kappa(-\nu\sigma)\bigr)_+
+\]
+になる（\lean{primeSum}。$\Lambda_K(\nu) = \Lambda(\nu)(1 - \chi_K(\nu))$ は分解しない素数べきだけを数える。$(x)_+ = \max(x, 0)$）。正規形から来る「$a/p^e$」と「相手の素点 $-p^e\tau$」が、この和の形を作る。
+\begin{itemize}[leftmargin=*]
+\item 「ほかの行」の分は、期待値どおりで、大きさとの差が main になる。
+\item 「長い行」（a-place の、長さ $a$ の行）の分は、実際の素数の和 $s_{\mathrm{fin}}(a,\tau)$ と、その期待値 $s_{\mathrm{main}}$ の食い違いが残る。これが
+\[
+  \mathrm{rem} = \sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\bigr)
+\]
+（\lean{totalRemainder}）。
+\end{itemize}
+つまり剰余項は、「jet の整除性を素数について足したもの」と「その期待値」の差。
+
+\interp $\log n! = \sum_\nu \Lambda(\nu)\lfloor n/\nu\rfloor$（ルジャンドルの公式）と同じ仕組み。階乗の大きさと、素数ごとの割り切れ方の合計を比べると、素数の分布の情報が出る。
+
+\section{下界：整な形式の族は短すぎない（②・④）}
+
+\paragraph{主張（定理 C）。}\lean{integral_forms_long}（\src{New/Determinant/Twist/LongForms.lean:214}）：独立な目標の形式 $y_1,\dots,y_n$（$n \ge (1 - 4/b^2)d$）が指数 $\le\delta$、余体積 $\le c$ なら、
+\[
+  c + 2\delta \ge d\,\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
+\]
+
+\paragraph{テータ持ち上げの使い方。}上界は、特定の入力を持ち上げた\textbf{値}を評価した。下界は、持ち上げを\textbf{線形写像}として見て、それが体積を何倍にするかを使う。
+\begin{enumerate}[leftmargin=*]
+\item 「整」は、すべてのひねりで $\Theta_\xi(y)$ が整、という定義だった。素数 $\ell$ ごとに、都合のよいひねり $\xi_\ell$ を一つ選ぶ。
+\item 測りたいのは、$\Theta_1(y)$ の族の体積（グラム行列式）。これを二つに分ける。
+\[
+  \det\mathrm{Gram}(\Theta_1 y) = \det\mathrm{Gram}(\Theta_{\xi_\ell} y)\times\frac{Z(1)}{Z(\xi_\ell)} .
+\]
+一つ目は、$y$ が整なので $\ell$ で整。$Z(\xi)$ は「鎖 $\Theta_\xi$ が体積を何倍にするか」で、$y$ によらない。
+\item 体積の比 $Z(1)/Z(\xi_\ell)$ は、鎖の $m$ 本それぞれの比の積になる。一本の比は、\textbf{Rallis の内積公式}（持ち上げのノルムの 2 乗 $=$ L 値 $\times$ 元のノルムの 2 乗）によって、ヘッケ L 値の比になる。
+\item その L 値は、$U(1)$ からのランク 1 のテータ持ち上げのノルムで、値が jet で書ける。ここで②（大きさが等式で分かる）と④（付値は高々これだけ。③ と逆向きの評価で、鋭さ）を使う。
+\item 素数ごとの付値と、無限素点での大きさを、積公式で合わせると、体積の下界 $d\cdot\mathrm{main}$ が出る。
+\end{enumerate}
+つまり下界は、「ひねった持ち上げとひねらない持ち上げで、体積の倍率がどれだけ違うか」の評価。倍率が L 値で、L 値がまた小さな持ち上げの jet で計算できる、という二重の形でテータ持ち上げが出る。下界には、素数の実際の分布（rem）は入らない。
+
+\section{比べる：主不等式}
+
+上界で作った短い形式の族に、下界を当てる。
+\[
+  d\cdot\mathrm{main} \;\lesssim\; d\,\bigl(\mathrm{main} - m\cdot\mathrm{rem}\bigr).
+\]
+両辺の main が消えて、$m\cdot\mathrm{rem} \le fa(\log b)^5$ が残る（主不等式 \lean{star_inequality}）。素数の和が期待値より大きい（$\mathrm{rem} > 0$）と、作った形式が短くなりすぎて、「整な形式の族は短すぎない」に反する。
+
+\begin{center}
+\small
+\begin{tabular}{lp{0.3\linewidth}p{0.27\linewidth}p{0.2\linewidth}}
+\toprule
+ & 持ち上げの見方 & jet が出る所 & 素数の分布 \\
+\midrule
+上界 & 特定の入力 $s\mathfrak{p}\varphi$ を持ち上げた値（大きさ $-$ 整除性） & 鎖の核の成分（シーソーの後）。①・③ & 入る（rem はここで出る） \\
+下界 & 写像としての体積の倍率 $Z(1)/Z(\xi)$ & 倍率 $=$ L 値 $=$ ランク 1 の持ち上げのノルム。②・④ & 入らない（期待値 main だけ） \\
+比べる & \multicolumn{3}{l}{main が消え、rem が残る} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{持ち上げは一つではない：三種類と、共通の核}
+
+\paragraph{有限素点か無限素点か：持ち上げは同じ。}同じ持ち上げの値を、二通りの物差しで測っているだけ。無限素点では共役の絶対値（①）を、有限素点では $p$ 進の付値（③）を見る。核も、核に入るデータ（整な真空の平行移動）も共通。
+
+\paragraph{上界か下界か：三種類の持ち上げ。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{格子を定義する鎖 $\Theta_\vartheta$}（上界と下界で共通）。目標の形式（$Y_0$ の上の良い形式）を、$Y_m$ の上の代数的な形式に送る（\lean{New.Data.Θ}、\src{New/Determinant/Chain/NormOfChain.lean:90}。中身は \lean{lowerChainAtLevel}）。長さ（$\Theta_1$）と整（すべての $\Theta_\xi$）の定義に使う。ここが上界と下界で同じでないと、比べられない。
+\item \textbf{上界で評価に使う鎖}：定値空間 $X_0 \to X_1 \to \cdots \to X_m$。(1) を直接は評価せず、シーソー恒等式で $\Theta_1(s\mathfrak{p}\varphi)$ を合成持ち上げ \lean{compositeLift}（\src{New/UpperBound/Objects/Columns.lean:990}）に書き換える。源の形式 $\varphi$ を $X_j$ の鎖で持ち上げ、最後に $X_m$ から $Y_m$ に制限する。核は $\mathrm{Hom}(X_j, X_{j+1})$ の上の \lean{liftKernel}。①・③ を当てるのはこちら。
+\item \textbf{下界で使う持ち上げ}：一本ずつと、$U(1)$ からのランク 1。鎖 (1) の体積を、一本ずつの持ち上げ $W_j \to V_j$ の体積の積に分ける（\lean{singleLift}、\lean{goodLift}、\lean{liftDeterminant}）。一本の体積は Rallis の公式の級数で書け、ひねりとの比はヘッケ値（L 値）の比になる。その L 値を計算するのが、$U(1)$ の指標からランク 1 で持ち上げる小さなテータ持ち上げ（\lean{LValueData.trivialLift}、\src{New/OneLift/HeckeValues/CharacterLift.lean}。源 $W$ は定値の直線）。②・④ を当てるのはこちら。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.27\linewidth}p{0.25\linewidth}l}
+\toprule
+持ち上げ & 定義域 $\to$ 行き先 & 使う場面 & jet の評価 \\
+\midrule
+(1) 鎖 $\Theta_\vartheta$ & $Y_0$ の目標の形式 $\to$ $Y_m$ の形式 & 格子の定義（上界・下界で共通） & 直接は当てない \\
+(2) 合成持ち上げ & $X_0$ の源の形式 $\to$ $X_m$ の形式（最後に $Y_m$ へ制限） & 上界（シーソーで (1) と等しい） & ①・③ \\
+(3) 一本ずつと、$U(1)$ からのランク 1 & $W_j$ の形式 $\to$ $V_j$ の形式、$U(1)$ の指標 $\to$ $V$ の形式 & 下界（体積の比、L 値） & ②・④ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{同じ種類の核で、定義域と行き先が違う。}テータ核は、二つのエルミート空間の組 $(X, X')$ を決めるごとに、$\mathrm{Hom}(X, X')$ の上のヴェイユ表現から同じ手順で作れる。三種類の持ち上げは、この組の選び方の違い：(1) は $Y_0, \dots, Y_m$ を順につなぎ、(2) は $X_0, \dots, X_m$ を順につなぎ、(3) は $(W_j, V_j)$ と（直線, $V$）。組のほかに、次の三つも場面ごとに変わる。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{重さ}：ヤング図形が違うので、現れる jet の階数が違う。
+\item \textbf{指標のひねり}：$\vartheta$ の冪でひねるかどうか。
+\item \textbf{核に入れるデータ}：真空をどの点で平行移動するか。
+\end{itemize}
+どれも、成分が整な真空のテータ関数の jet で書ける核でできている。だから、jet についての一つの理論（大きさの評価、辞書、正規形）を、空間の組・重さ・データを変えて何度も使う形になっている。
+
+\section{なぜ main が打ち消し、rem が残るか}
+
+上界と下界で同じ道具（テータ持ち上げ）を使うと、主項 main がちょうど打ち消し合って剰余項だけが残る。これは偶然ではなく、構造から説明できる。確かめた事実と、そこからの解釈を分けて書く。
+
+\paragraph{確かめた事実。}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{main は「短い行」だけで書かれている。}$\mathrm{main} = mk\sum_\sigma\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma),\sigma)\bigr)$ で、出てくる jet の階数は重さ $\kappa(\sigma)$ だけ（\lean{directionAmount}、\lean{mainAmount}）。長い行の長さ $a$ は入らない。
+\item \textbf{格子の側（$Y_m$ の上の形式）には、長い行が無い。}$Y_m$ の重さ \lean{columnsY}（\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の重さの高さ $h+1$ の列を高さ $h$ の列に落とす形で定義されている。長い行は「高さ $1$ の列が $a$ 本」なので、$Y_m$ へ制限すると消える。
+\item \textbf{下界のファイルには、a-place も長い行も一度も出てこない}（\src{New/Determinant} と \src{New/OneLift} を検索）。依存グラフでも、rem に関わる宣言は下界の閉包に一つも入らない（\src{mainineq-grh.pdf}）。
+\item \textbf{長い行があるのは、上界の途中の鎖 $X_0 \to \cdots \to X_m$ だけ。}源の形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。
+\end{enumerate}
+
+\paragraph{四つの評価の向き。}
+\begin{center}
+\small
+\begin{tabular}{lp{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+ & 無限素点（大きさ） & 有限素点（付値） \\
+\midrule
+上界の材料 & ①：大きさは\textbf{高々}これだけ（上からの評価） & ③：付値は\textbf{少なくとも}これだけ（下からの評価） \\
+下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は「形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。\textbf{下界（定理 C）そのものは、誤差の項が付いた不等式}で、証明の途中にも積公式（高さは $0$ 以上）や、良いひねりの選び方から来る不等式が入る。等式や「ちょうど」なのは、材料の一部（②と、③・④ を合わせたもの）だけ。
+
+\paragraph{main が打ち消す理由。}\interp 格子（目標の形式と、$Y_m$ への持ち上げ）は一つで、main はその格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）。上界は、これを上から押さえ（①・③）、下界は下から押さえる（②・④）。②・④ は ①・③ がほぼ鋭いことを言っているので、同じ量が両側から同じ値に挟まれ、main は一致する。main の中にも素数の和 $s_{\mathrm{fin}}(\kappa,\sigma)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。\textbf{同じ道具を使うから打ち消すのではなく、同じ格子の同じ量を二つの向きから測るから打ち消す。}
+
+\paragraph{rem は「回り道」の費用の差として出る。}\interp 上界は、格子を直接は測らず、シーソー恒等式で別の鎖（$X$ の鎖）に書き換えて測る。この回り道の途中にだけ、長い行がある。長い行は、$a$ 階という非常に高い階数の jet を持ち込む。
+\begin{itemize}[leftmargin=*]
+\item その\textbf{大きさ}の超過は、レベル $N$ の選び方で打ち消すように設計されている。$N$ は期待値 $s_{\mathrm{main}}$ だけで決める（素数の実際の分布は入らない）。
+\item その\textbf{整除性}は、実際の素数で決まる：$\sum_\nu \Lambda_K(\nu)\bigl(a/\nu - \kappa(-\nu\tau)\bigr)_+$。
+\end{itemize}
+差し引きで、「実際の素数の和 $-$ 期待値」$=$ rem が残る。
+
+\paragraph{不等式の向きの必然性。}\interp 回り道でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$-m\cdot\mathrm{rem} \gtrsim 0$、つまり \textbf{rem の上からの評価だけ}が出る。分解しない素数が期待より多いと、整除性が増えて、作った形式が短くなりすぎる、という一方向の議論。素数が少ない方向は何も言えないが、片側の評価で足りる（Landau の補題。\src{endgame-grh.pdf}）。
+
+\paragraph{どの素数が数えられるか。}長い行は a-place（類が $1 \bmod q_0$）にだけ置く。整除性の式の「相手」$-\nu\tau$ が b-place（類が $-1$、重さが小さい $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}）。こうして「法 $q_0$ で $1$ の類の、分解しない素数べきで、$x$ まで」が選び出され、誤差項 $R_{q_0}(x)$ になる（\src{mainineq-grh.pdf} の節「rem が誤差項になる仕組み」）。
+
+\paragraph{類比。}\interp ゲルフォント・シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1,\dots,n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。
+
+「回り道」という読み方と、「②・④ は ①・③ の鋭さを言っている」という読み方は、定義と依存の事実からの解釈で、証明で確かめたものではない。
+
+\section{$X$ と $Y$：回り道の正体}
+
+\paragraph{空間。}
+\begin{itemize}[leftmargin=*]
+\item $X_0$：階数 $k$ の\textbf{定値}の空間。源の形式はこの上にある。
+\item $Y_0$：$X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足した、階数 $r$ の\textbf{不定値}の空間（\lean{shape}、\lean{RowIndex}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:256}。基底は $e_1,\dots,e_\varrho$、$X_0$ の基底、$z$、$e_1^*,\dots,e_\varrho^*$）。目標の形式はこの上にある。
+\item $X_j$：定値のまま、階数を $t+1$ ずつ増やす（\textbf{上の鎖}）。
+\item $Y_j$：$Y_0$ に $t$ 個ずつ基底を足す（\textbf{下の鎖}）。途中は不定値で、最後の $Y_m$ で定値になる（\lean{isStd_spaceY_last}）。
+\item $Y_m$ は、$X_m$ の、階数が一つ小さい部分（階数を数えると $n_m - 1$。この勘定は筆者の計算）。
+\end{itemize}
+
+\paragraph{四角形とシーソー恒等式。}
+\[
+\begin{array}{ccc}
+X_0 \text{ の形式} & \xrightarrow{\ \text{上の鎖（定値）}\ } & X_m \text{ の形式} \\[2pt]
+\Big\downarrow \mathcal{P}\ (\text{ポアンカレ級数}) & & \Big\downarrow \text{制限} \\[2pt]
+Y_0 \text{ の形式} & \xrightarrow{\ \text{下の鎖 } \Theta_\xi\ } & Y_m \text{ の形式}
+\end{array}
+\]
+シーソー恒等式は、この四角形が定数倍を除いて可換だという主張（\src{New/UpperBound/Seesaw/SeesawIdentity.lean} の注釈：源の形式 $\varphi$ の定値の鎖を制限したものは、$\varphi$ にもひねりにもよらない $0$ でない定数倍で、$\varphi$ のポアンカレ級数の不定値の鎖に等しい）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 格子を定義するのは、下の辺（$Y$ の鎖）。
+\item 「回り道」は、左下から右下へ直接行かずに、左上 $\to$ 右上 $\to$ 右下と回る道。
+\end{itemize}
+
+\paragraph{なぜ回り道をするか。}下の鎖は不定値の群の間の持ち上げで、保型形式は有限個の値では決まらず、持ち上げは本当の積分になる。「核の成分が jet で、有限和になる」という仕組みは、定値の群でしか使えない。だから上界では、定値の上の鎖に移してから jet で評価する。
+
+\paragraph{jet が出てくる仕組みは、上と下で違う。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{上の道}（$X$ の鎖）：有限和。核の行列の成分が jet で、鎖は行列の積。
+\item \textbf{下の鎖}（$Y$ の鎖）：積分。直接には jet にならない。下界は、鎖を写像として見たときの体積を Rallis の公式で L 値に直し、その L 値を、別の小さな定値の持ち上げ（$U(1)$ からのランク 1）の jet で計算する。
+\end{itemize}
+
+\paragraph{短い行と長い行。}重さのヤング図形の行のこと。行の長さが、その行から出る jet の階数になる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{短い行}：長さが重さ $\kappa(\tau)$ 程度の行。すべての無限素点にある。
+\item \textbf{長い行}：a-place にだけある、長さ $a$（$= xb$。$\kappa$ よりずっと大きい）の行。上の道の $X$ の鎖にだけある。
+\end{itemize}
+両側とも最後は jet の評価になるが、現れる jet が道によって違う。上の道には短い行と長い行の両方があり、下界の道には短い行しか無い。短い行の分は両側で同じ量（main）になり、長い行の分だけが上の道に余分に残る。その余分のうち、期待値の分はレベル $N$ で打ち消すように設計されていて、実際の素数とのずれが rem。つまり、\textbf{違う道で行くので jet の内容がずれ、そのずれ（上の道にだけある長い行の jet の、実際の整除性と期待値の差）が剰余項}。
+
+\paragraph{長い行はどこから来るか。}\interp 長い行は、源の形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。$Y_0$ の側の重さ（\lean{targetParameter}）には $a$ は入っていないので、$a$ は格子の側の量ではなく、源の形式の選び方の自由度と読める。同じ目標の形式の空間を、大きな $a = xb$ の源からポアンカレ級数で作ることで、$x$ までの素数が整除性の勘定に入ってくる、という仕組みと思われる。ポアンカレ級数の定義と定理 B の証明を読んで確かめる必要がある。
+
+\section{打ち消しは不等式で、誤差の範囲で}
+
+main は等式で消えるのではなく、不等式どうしの比較で消える。
+\begin{align*}
+  \text{上界：}&\quad \log(\text{長さ}^2) \le \mathrm{main} - m\cdot\mathrm{rem} + (\text{誤差}),\\
+  \text{下界：}&\quad (\text{体積の対数}) \ge d\cdot\mathrm{main} - (\text{誤差}).
+\end{align*}
+合わせると、main は同じ文字なので式の上では引き算で消え、
+\[
+  m\cdot\mathrm{rem} \le (\text{両側の誤差の合計}) \le fa(\log b)^5
+\]
+が残る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張を揃えてある。だから引き算は正確にできる。
+\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（$fa(\log b)^4$ など）に入れてある。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m \approx \sqrt{x}$ で割るので、rem についての節約 $x^{-1/2}$ が出る。
+\end{itemize}
+つまり、「短い行の寄与が上下で一致する」ことは、誤差の範囲でしか示されていない。その誤差が十分小さいことが、主不等式の中身。
+
+\section{大まかなまとめと、精密にするなら}
+
+\paragraph{大まかに。}
+\begin{itemize}[leftmargin=*]
+\item 構成要素は二つ：テータ持ち上げと、テータ関数の jet。
+\item テータ持ち上げの上の道（長い行）に、剰余項が出てくる仕組みがある。
+\item それ以外（短い行）は、上界と下界で打ち消し合うようになっている。
+\item それで、剰余項の不等式（主不等式）が出る。
+\end{itemize}
+
+\paragraph{精密にするなら要ること。}上の説明は、主項の勘定だけを追ったもの。証明としては、不等式の評価と、その鋭さが要る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{上界の側の誤差}：持ち上げ一本ごとの大きさの余分（$\exp(x^{50})$ の因子）、レベル $N$ で打ち消した後の残り、衝突による整除性の損失、例外的な素数の扱い、③ の予測される整除性からの損失。合わせて $fa(\log b)^4$ 以下に収める。
+\item \textbf{下界の側の誤差}：良いひねりの選び方と射影の分母（合同。ここで数論幾何を使う）、補助の形式、積公式。合わせて $3fa(\log b)^4$ 以下に収める。
+\item \textbf{鋭さ}：下界には、短い行の jet が「思ったより多くは割り切れない」こと（④）と、大きさが等式で分かること（②）が要る。①・③ だけでは、上界しか出ない。
+\item \textbf{形式の数}：短い形式が目標の空間のほとんど（$(1 - 4/b^2)d$ 次元以上）を張ること（定理 B）と、族の指数の評価（定理 A(b)）。
+\end{itemize}
+これらの誤差の出どころの一覧は、既存の文書（\src{mainineq-grh.pdf}、\src{upperbound.pdf}）の整理による。個々の評価の証明は、まだ読んでいない所が多い。
+
+\section{まだ読んでいないこと}
+\begin{itemize}[leftmargin=*]
+\item 核の成分が jet になることの証明（フォック模型の計算）と、有限和の正確な形（重み $c_g$ など）。
+\item シーソー恒等式の証明と、ポアンカレ級数の役割（目標の空間を張ること）。
+\item ヤング図形の行と素数の和 $s_{\mathrm{fin}}$ がどう対応するかの勘定（長い行、衝突、例外的な素数）。
+\item 下界の 2.--5. の証明（体積の分解、Rallis の内積公式、良いひねりの存在、積公式）。
+\item (1) と (2) が等しいこと（シーソー恒等式）と、(1) の体積が (3) の積に分かれることの証明。三種類の持ち上げの区別は、各宣言の定義と docstring、ファイル冒頭の注釈から読んだもの。
+\item 定理 A・C の証明そのもの。この文書の上界・下界の説明は、主張と注釈からの整理。
+\end{itemize}
+
+\end{document}
