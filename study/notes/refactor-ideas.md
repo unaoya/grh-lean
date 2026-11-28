@@ -57,6 +57,16 @@ choose で作る定義（上の一覧）とは別に、**定理の主張が ∃ 
 
 **案（記録だけ）**：`CMLattice.varpi`（ϖ を一つ選ぶ定義。選択はここだけ）、`exponentSeries`（既に定義）、`exponentLambda`（λ の式）を定義にし、性質を定理にする。そうすると、λ が「−1 × T^{p+1} の係数」のように主張から読める。**危ない所**：ϖ は q_p − 1 乗根の分だけ任意なので、定義にすると choose が一つ入る（今は ∃ の中に隠れている）。正規形は ϖ の取り方によらない（`HasNormalForm.exists_of_norm_eq`）ので、使う側には影響しないはず（推測）。
 
+### 案 1 への追記 3：整な真空の尺度 `vacuumScale`（辞書の閉包を膨らませている、2026-11-28、grh と compact）
+
+**どこにあるか**：grh `New.Parameters.vacuumScale`（`New/Derivatives/Vacuum/IntegralVacuum.lean:311`）と `vacuumBoundConst`（同 56 行目付近）。どちらも `exists_mul_vacElem_integral_bounded`（同 225 行）を choose する。compact は `Parameters.vacuumScale`（`New/Curve/IntegralVacuum.lean:43`）で、`exists_isJetConjugate_generator` を choose する。どちらも上の一覧（`study/data/choose/witness-summary.md`）には既に入っている。
+
+**何が問題か**：整な真空 `intVacuum`（= `vacuumScale ^ n • vacElem`）と標準データ `standardData` は、③・③′・上界の持ち上げの核で使われる基本の定義である。grh では `intVacuum` を直接使う宣言が 39、`vacuumScale` を直接使う宣言が 50 ある。定義が choose を含むので、存在定理の証明全体が定義の閉包に入る。辞書 `exists_jetSeries_map_eq_thetaProd_pow_mul` の調べ（`study/data/grh/dictionary-structure.md`、道具 `study/tools/dictionary_structure.py`）では、`intVacuum` の閉包は全部の辺で New 145・Lib 2336、定義の中の定理への辺を除くと New 32・Lib 338 だった。
+
+**値の作られ方**：grh の証明では、ζ^k/q₁ のフレームに沿った CM 楕円曲線のテータ関数の積のベクトル F（`exists_isThetaProduct_cmCurve`）を取り、フーリエ反転の式 c·vacElem = Σ（F の平行移動）（`IsThetaProduct.exists_smul_vacElem_eq_sum`）の定数 c を取り出している。つまり「取り出した値から構成」で、値そのものは F とフーリエ反転から具体的に決まる。
+
+**案（記録だけ。今は実施しない）**：c を与える式（または F とフーリエ反転の定数）を定義に起こし、「値が整」「共役が有界」を定理にする（型 12）。辞書は真空の展開の部品でも同じ θ の積（`exists_isResolutionProduct_of_isTightFrame`）を使うので、二つを共通の定義にまとめられるかも見る。**危ない所**：`vacuumBoundConst`（共役の上界の定数）は s によらない一つの定数として choose されている。定義に起こすときは、s ごとの c と、s によらない上界とを分けて扱う必要がある（推測）。
+
 ## 案 2　`Data.finrank_rows_ne_zero` を、filling 定理を使わずに証明する
 
 **根拠**

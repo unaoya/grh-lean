@@ -273,7 +273,7 @@ $\phi$ のテータ級数は正規形を持つ
 \]
 （\src{New/Derivatives/Vacuum/StandardDataProducts.lean:478}）。③ では $\delta = 1$、$N = 1$。
 
-\paragraph{辞書の道具。}ファイルの注釈によると証明は三段で、材料が二つある。
+\paragraph{辞書の道具。}（定義は節~\ref{sec:defs}、証明の組み立ては節「辞書の構造」。）ファイルの注釈によると証明は三段で、材料が二つある。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{真空の展開}（\lean{exists_isVacuumExpansion}）：フーリエ反転で、整な真空を、ある一つのベクトル $F$ の平行移動の一次結合として書く。$F$ のテータ関数は、タイトなフレームに沿った $\theta$ の積で、係数は $p$ で整（分母 $b$ は $p$ と素）。Lib のヴェイユ表現の構成（真空が直線のテータの積になること、フーリエ反転、テータの辞書。\src{Lib/Weil/Construction}）を使う。
 \item \textbf{平行移動}：$\theta$ の積の平行移動は、各因子を平行移動したものの積（ハイゼンベルク作用）。
@@ -343,6 +343,110 @@ $\phi$ のテータ級数は正規形を持つ
 \item 勘定の性格：データの設定（体と素点の定義）を除くと、勘定が使う Lib は 96 宣言（冪級数、$\pi_p$・$\rho_p$ などの記号の定義、シューア加群の小行列式）。中身は、図形の列の組み合わせ的な勘定と、整数環の上の線形代数（方向の取り替え）と、階乗の付値。\interp 算術の中身は正規形に集まっていて、勘定はその帳簿付け。
 \end{itemize}
 
+\section{辞書の材料：ヴェイユ表現、真空、タイトなフレーム}\label{sec:defs}
+
+辞書に出てくる対象の定義を、Lean の docstring から書く（grh。定義はほとんど Lib にある）。$E$ は CM 体、$\Phi$ はその CM 型（無限素点ごとの複素埋め込み）、$\mathbb{A}$ はアデール、$\mathbb{A}_f$ は有限アデール、$\hat\cO$ は整な有限アデール、$\psi = \psi_\infty\psi_f$ は加法指標。
+
+\subsection{エルミート空間と、ヴェイユのデータ}
+\begin{definition}[点付きのエルミート空間]
+\lean{Space}（\src{Lib/Adelic/Unitary/Defs.lean:496}）：$E$ の上の行列 $J$ と、$x \in GL_n(\mathbb{A})$ の組で、$x^H J x$ が無限素点で $\mathrm{diag}(s)$（$s$ は符号の列）、有限素点で $1$ になるもの。
+\begin{itemize}[nosep]
+\item 標準の空間 \lean{stdSpace}：$J = 1$、$x = 1$、符号はすべて $+1$。エルミート形式は座標のノルムの和 $\sum|z_i|^2$（定値）。
+\item \lean{Space.hom}：$\mathrm{Hom}(S, T)$、つまり $n' \times n$ 行列の空間。グラム行列は $J_T \otimes (J_S^{-1})^T$。③ で使うのは $\mathrm{Hom}(\text{標準}_n, \text{標準}_{n'})$。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[ヴェイユのデータ]
+\lean{WeilData}（\src{Lib/Weil/Construction/WeilData.lean:69}）：$E$（1 の原始 5040 乗根を含む）の上の次のものの組。
+\begin{itemize}[nosep]
+\item $\jmath \in E$ で $\bar\jmath = -\jmath$、各 $\tau$ で $\mathrm{Im}\,\tau(\jmath) > 0$、$(1 - \jmath^{-1})/2$ が整。
+\item 有限イデール $\alpha$ で、$\hat\cO$ が対 $(z, u) \mapsto \psi_f(\jmath\alpha\bar\alpha zu)$ について自己双対になるもの。
+\item 分解する指標 $\upsilon$（$w = \bar w$ の素点の素元で $-1$）。
+\end{itemize}
+格子 $\mathfrak{a}_0 = E \cap \alpha\hat\cO$（CM 型で $\mathbb{C}^\Phi$ の中の格子）。$E$ の元の族 $w$ の有限像 \lean{finiteImage} は $\alpha^{-1}w$。
+\end{definition}
+
+\subsection{ハイゼンベルク表現とヴェイユ表現}
+\begin{definition}[ハイゼンベルクのデータと真空関数]
+\begin{itemize}[nosep]
+\item アデールの $n$ 次元空間の上の双指標 $\beta(x, y) = \psi\bigl(\tfrac12\jmath\,h(y, x)\bigr)$。$h$ は符号 $s$ の標準のエルミート形式（\lean{adelicHeisenberg}）。
+\item \textbf{真空関数}（\lean{vacuumFn}、\src{WeilData.lean:139}）：アデールのベクトル $x = (x_\infty, x_f)$ について
+\[
+  e(x) = \exp\Bigl(-\pi\sum_{i,\tau}\mathrm{Im}(\tau\jmath)\,|x_{i,\tau}|^2\Bigr)\cdot
+  \begin{cases}\psi_f\bigl(\tfrac12 c_0\jmath\,x_f^*x_f\bigr) & (x_f \in \alpha\hat\cO^n)\\ 0 & (\text{それ以外})\end{cases}
+\]
+無限素点でガウス関数、有限素点で格子 $\alpha\hat\cO^n$ の（ひねった）指示関数。$c_0$ は $c_0 + \bar c_0 = 1$ の整な元。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[ヴェイユの模型 $\mathcal{S}(V)$]
+\lean{𝒮 V}（\src{Lib/Weil/Construction/AdelicRepresentation.lean}）：可積分な関数 $v$ で
+\[
+  v(x) = \int v(y)\,\beta(y, x)\,e(x - y)\,d\mu(y)
+\]
+を満たすものの空間（真空関数 $e$ を再生核とするハイゼンベルク表現の模型。\lean{Heisenberg.IsVacuum.Model}）。元をデータと呼ぶ。次のものを持つ。
+\begin{itemize}[nosep]
+\item \textbf{ハイゼンベルク作用素} $\varrho(y)$（$y$ はアデールのベクトル。\lean{Space.ϱ}）。有限アデールの $x$ には $\varrho_f(x) = \psi\bigl(\tfrac12 c_0\jmath\alpha\bar\alpha\,x^*x\bigr)\,\varrho(\alpha x)$（\lean{finHeisenbergOp}）。
+\item \textbf{ヴェイユ表現} $\omega(g)$：アデールのユニタリ群の元 $g$ について $\omega(g)c = \Delta(g)\int c(y)\,\varrho(gy)\,\mathrm{vac}\,dy$（$\Delta$ は乗数。\lean{Space.ω}）。$\omega(g)$ は $\varrho(x)$ を $\varrho(gx)$ に移す。
+\item \textbf{真空} $\mathrm{vac}$（\lean{vacElem}）：真空関数 $e$ を $\mathcal{S}(V)$ の元と見たもの。
+\item \textbf{有限部分} $\mathcal{S}_f$（\lean{finitePart}）：$\varrho_f(x)\,\mathrm{vac}$（$x$ は有限アデールのベクトル）で張られる部分空間。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[テータ汎関数とテータ関数]
+\begin{itemize}[nosep]
+\item \textbf{テータ汎関数} $\theta$（\lean{Space.θ}）：$\mathcal{S}(V)$ の上の有界な一次汎関数で、有理ベクトル $\gamma \in E^n$ の作用 $\varrho(\gamma)$ で不変で、正規化されたもの。存在し、定数倍を除いて一つ（Landherr の定理を通して標準の空間に移す）。$\theta$ はその一つの決まった選び方。
+\item $f$ の\textbf{テータ関数}：$x \mapsto \theta(\varrho(x)f)$。
+\item \textbf{整なテータ関数}（\lean{entireTheta}）：フォックの座標の実ベクトル $y$ について $\Theta_f(y) = \theta(\varrho(y)f)\,\exp(|y|^2/2)$。$\mathbb{C}^{\Phi\times n}$ の上の整関数として扱う。
+\item テータ級数（\lean{Space.jetSeries}）は $\Theta_f$ の $0$ でのテイラー級数（変数を $c$ 倍）で、$z^\alpha$ の係数は $c^{|\alpha|}/\alpha!\cdot\theta(v_\alpha \otimes f)$。
+\end{itemize}
+\end{definition}
+
+\subsection{整な真空と標準データ}
+\begin{definition}[整な真空と標準データ]
+\begin{itemize}[nosep]
+\item \textbf{整な真空}（\lean{intVacuum}）：$\mathrm{vacuumScale}^{\,n}\cdot\mathrm{vac}$。尺度 $\mathrm{vacuumScale}$ は、ランク $1$ の真空の有限点での値がすべての $p$ 進の埋め込みで整になり、$K$ の上の共役が有界になるように選んだ零でない複素数（\lean{exists_mul_vacElem_integral_bounded} から choose する）。
+\item \textbf{レベル $\delta$ の標準データ}（\lean{standardData}）：$\delta x$ が $p$ の上で整な有限アデールのベクトル $x$ による平行移動 $\varrho_f(x)\,(\text{整な真空})$ の、$\iota_p$ で整な複素数を係数とする一次結合の全体。
+\end{itemize}
+\end{definition}
+
+\subsection{タイトなフレームと恒等の分解}
+\begin{definition}[タイトなフレーム]
+\lean{IsTightFrame}（\src{Lib/General/LinearAlgebra/PolarDecomposition.lean:94}）：格子 $\mathfrak{a}_0$ の元 $w_i$ と重複度 $m_i$ で、すべての無限素点 $\sigma, \tau$ について
+\[
+  \sum_i m_i\,\Phi_\sigma(w_i)\,\overline{\Phi_\tau(w_i)} = M\,\delta_{\sigma\tau}
+\]
+となるもの。$M$ をフレームの長さと呼ぶ。言い換えると、$\mathbb{C}^\Phi$ で $\sum_i m_i\,(w_i^\dagger z)\,w_i = M z$。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item $\zeta^k$（$k < q_1$）は長さ $q_1$ のタイトなフレーム（\lean{isTightFrame_pow}）。
+\item 長さ $b^2$（$b$ は $p$ と素）のフレーム $w$ から、ベクトル $w_i/(bk)$ を $E^n$ の各座標に置くと、恒等の分解 $z = \sum k^2(u^\dagger z)\,u$ になる（\lean{IsTightFrame.isResolution}）。
+\item 長さを $q_1$ と素にするフレーム（\lean{exists_isTightFrame_coprime}、\src{Vacuum/ShortVectors.lean}）：$\beta = (1+\sqrt{-d})/2$、$2^j \ge q_1$ として、トレースについて $\zeta$ の冪に双対な基底に $\bar\beta^j$ を掛けたもの $e_i$ と、$\zeta^{-k}$、$\zeta^k\tau(e_i)$ の軌道から組み、一部の組を和に置き換えて、交差項 $\beta^j + \bar\beta^j$ で長さを $q_1$ と素にする。
+\end{itemize}
+
+\section{辞書の構造}
+
+辞書 \lean{exists_jetSeries_map_eq_thetaProd_pow_mul}（\src{Vacuum/StandardDataProducts.lean:478}、証明 71 行）の証明の組み立て。依存の図と部品ごとの表は HTML の節「辞書の構造」にある。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{帰納法の形}：標準データは「整な真空の平行移動」の $p$ 整な一次結合なので、生成元について、テータ級数が「$\theta$ の積の $N$ 乗 $\times$ 整な級数」になる元の加群（\lean{thetaMultiples}）に入ることを示せばよい。一次結合で閉じているので、全体に広がる。
+\item \textbf{真空の展開}（\lean{exists_isVacuumExpansion}）：長さ $b^2$（$b$ は $p$ と素）のタイトなフレーム $w$、ベクトル $F \in \mathcal{S}_f$、点 $y_j$（$b y_j$ が整）、$\iota_p$ で整な係数 $a_j$ があって、整な真空 $= \sum_j a_j\,\varrho(y_j)F$。さらに $F$ の有理ベクトルによる平行移動のテータ関数は、フレームに沿った $\theta$ の平行移動の積（\lean{IsVacuumExpansion}）。三つの段：
+  \begin{enumerate}[label=(\alph*),nosep]
+  \item 長さが $q_1$ と $p$ と素なタイトなフレームを作る（上の定義の節）。
+  \item 曲線の単項式の切断（$\theta^r(\sigma^2)^t G^u$、$G = y\cdot\theta^3$）をフレームに沿って引き戻した積が、値が整なベクトル $F$ のテータ関数になる（\lean{exists_isResolutionProduct_of_isTightFrame}、\src{TightFrames.lean:846}）。フーリエ反転で作る。
+  \item フーリエ反転で、整な真空を $F$ の平行移動の $p$ 整な一次結合で書く（\lean{exists_intVacuum_eq_sum_of_isThetaFunction}）。
+  \end{enumerate}
+\item \textbf{平行移動}：生成元 $\varrho_f(x)(\text{整な真空}) = \sum_j a_j\,\varrho_f(x)\varrho(y_j)F$。ハイゼンベルク作用素の合成（\lean{exists_finHeisenbergOp_rho_eq_smul}）で、各項は $F$ の平行移動の整数倍。アデールの平行移動を有理点の平行移動に直す（\lean{exists_rho_finiteImage_eq_and_coprime_mul_mem}）。
+\item \textbf{一つの曲線の整数性}：$F$ の平行移動のテータ級数は $\theta$ の平行移動の積で、平行移動の点に $k\delta$ を掛けると曲線の周期になる（\lean{mul_neg_sum_mul_conj_mem_cmCurve_lattice}）。そこで \lean{CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul}（$\theta$ を $\delta$ 等分点で平行移動して $\bar\delta z$ で見ると $\theta^N \times$ 整な級数）を当てて、\lean{thetaMultiples} に入る（\lean{mem_thetaMultiples_of_jetSeries_eq_prod}）。
+\item \textbf{テータ級数とテイラー級数}：フォックの座標のテータ級数が、整関数のテイラー級数の積になること（\lean{Space.jetSeries_eq_prod_of_entireTheta_smul}、\src{TightFrames.lean} の「直線に沿った jet series」）。
+\end{enumerate}
+
+\paragraph{大きさ。}辞書の閉包は New 218、Lib 2547。辞書が直接使う部品のうち、その部品だけが届く宣言は、真空の展開が New 47・Lib 276（\src{Lib/Weil/MixedModel} 157、\src{Lib/Weil/Construction} 40 など）、一つの曲線の整数性が New 3・Lib 63（\src{Lib/CM/Integrality} 44 など）。残りは部品どうしで共有する土台。
+\begin{itemize}[leftmargin=*]
+\item \textbf{定義が持ち込む分}：整な真空の尺度は存在定理から choose して作るので、その証明が定義の閉包に入る。整な真空の閉包は、全部の辺で New 145・Lib 2336、定義の中の定理への辺を除くと New 32・Lib 338。choose の書き換えの案は \texttt{refactor-ideas.md} の「案 1 への追記 3」に記録した（実施しない）。
+\item その尺度の存在定理も、$\zeta^k/q_1$ のフレームに沿った $\theta$ の積のベクトルとフーリエ反転で示されている。同じ道具（フレームに沿った $\theta$ の積）が二回使われる。
+\end{itemize}
+\interp 辞書の中身は二つに分かれる。(b)(c)（多変数のテータ関数を、一次形式に沿った一変数のテータ関数の積で作り直す。ヴェイユ表現の Lib が集中）と、一つの曲線の整数性（$p$ 進の整数性の保証）。前者が重く、同種の経路の候補が置き換えうるのもここと思われる。
+
 \section{compact 版}
 
 compact は勘定と③をまとめて、シューア行列の jet について述べる。
@@ -363,7 +467,7 @@ $\kappa$ が階数に合い（\lean{FitsRanks}）、$B$ 個の箱を持ち、$|\
 \section{この文書で扱わなかったこと}
 \begin{itemize}[leftmargin=*]
 \item 勘定の各段の中の証明（新しい方向の作り方の詳細、連鎖律の計算、\lean{mul_sum_deductionTerm_le} の計算）。
-\item 辞書（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}）の各段の中の証明と、同種を通す別の経路の検討。
+\item 辞書の各段の中の証明（フーリエ反転、フレームに沿った $\theta$ の積の整数性、タイトなフレームの構成）と、同種を通す別の経路の検討。
 \item ③′ を ③ から出す所の詳細（\lean{omega_mem_raises_of_jet_minorProd_le} の証明）。
 \item ① が $\theta$ の積への書き換えを使うかどうか。
 \item $D$ と、上界の $\mathrm{gain}_p$・素数の和 $s_{\mathrm{fin}}$ との正確な関係。

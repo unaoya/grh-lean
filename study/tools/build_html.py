@@ -235,6 +235,8 @@ def main(datadir, outdir):
         e3count_md=rd("data", ed, "count-proof.md"),
         e3jsnf_md=rd("data", ed, "jetseries-nf.md"),
         e3lib_md=rd("data", ed, "e3-lib-inputs.md"),
+        dicstruct_md=rd("data", ed, "dictionary-structure.md"),
+        dicproof_md=rd("data", ed, "dictionary-proof.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -543,7 +545,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -759,6 +761,20 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['e3count_md'].split(chr(10), 2)[-1])}</div>
 <h3>(1) 正規形を持つことの証明の依存 {TAG['der']}</h3>
 <div class="md">{md_block(c['e3jsnf_md'].split(chr(10), 2)[-1]) if c['e3jsnf_md'] else '<p>この版では、評価の頂点が多変数の正規形を直接使う（上の表）。</p>'}</div>
+</section>
+
+<section id="dictionary"><h2>辞書の構造：標準データのテータ級数 ＝ θ の積 × 整な級数</h2>
+<p class="lead">辞書 <code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>（<code>Derivatives/Vacuum/StandardDataProducts.lean:478</code>）の証明の依存 {TAG['der']}（<code>study/tools/dictionary_structure.py</code>、図は <code>decl_graph.py</code>）。grh だけ（compact は辞書を持たず、<code>norm_jetSeries_le</code> で jet の上界を一次結合として移す）。</p>
+<ul class="how">
+<li><b>証明本体の形</b>：標準データ f は「整な真空の平行移動」の p 整な一次結合なので、生成元についての帰納法で、「θ の積の N 乗の倍数（× 整な級数）」の加群 <code>thetaMultiples</code> に入ることを示す。生成元は、真空の展開で一つのベクトル F の平行移動の和に書き、F の平行移動ごとに、一つの曲線の整数性を当てる。</li>
+<li><b>真空の展開</b>（<code>exists_isVacuumExpansion</code>、一番大きい部品）：(a) 長さが q₁ と p と素なタイトなフレームを作る（<code>exists_isTightFrame_coprime</code>、<code>ShortVectors</code>。1 の冪根と双対基底、跡の計算）。(b) フレームに沿って曲線の単項式の切断（θ、σ²、y·θ³ の積）を引き戻したものが、値が整なベクトル F のテータ関数になる（<code>exists_isResolutionProduct_of_isTightFrame</code>、<code>TightFrames</code>）。(c) フーリエ反転で、整な真空を F の平行移動の p 整な一次結合で書く（<code>exists_intVacuum_eq_sum_of_isThetaFunction</code>）。ここにヴェイユ表現の Lib（<code>Lib.Weil.MixedModel</code>・<code>Construction</code>）が集中する。</li>
+<li><b>一つの曲線の整数性</b>（<code>mem_thetaMultiples_of_jetSeries_eq_prod</code> → <code>CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul</code>）：θ を δ 等分点で平行移動して δ̄z で見ると θ^N × 整な級数。Lib の CM の整数性（<code>Lib.CM.Integrality</code>）を使う。</li>
+<li><b>テータ級数とテイラー級数</b>（<code>TightFrames</code> の「直線に沿った jet series」）：フォックの座標のテータ級数を、整関数のテイラー級数の積として読む。</li>
+<li><b>定義が持ち込む分</b>：整な真空 <code>intVacuum</code> は尺度 <code>vacuumScale</code> を存在定理 <code>exists_mul_vacElem_integral_bounded</code> から choose して作るので、その証明が定義の閉包に入る（全部の辺で New 145・Lib 2336、定義の中の定理への辺を除くと New 32・Lib 338）。その存在定理自体も、タイトなフレームに沿った θ の積（<code>exists_isResolutionProduct_of_isTightFrame</code>）で示されている。</li>
+</ul>
+<div class="md">{md_block(c['dicstruct_md'].split(chr(10), 2)[-1]) if c['dicstruct_md'] else '<p>この版には辞書が無い。</p>'}</div>
+<h3>辞書の証明の依存 {TAG['der']}</h3>
+<div class="md">{md_block(c['dicproof_md'].split(chr(10), 2)[-1]) if c['dicproof_md'] else ''}</div>
 </section>
 
 <section id="nfto4"><h2>正規形から ④（付値 ≤ s_fin、鋭さ）へ</h2>

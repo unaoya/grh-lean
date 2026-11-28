@@ -49,10 +49,12 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `deduction_parts.py` | `data/deduction-parts.md` | その段の、上界・下界以外の部品の行数と閉包の大きさ |
 | `jet_estimates_graph.py` | `data/<版>/jet-estimates-graph.md` | jet の四つの評価それぞれの証明の依存（モジュール単位の図と、直接使う定理の表）。HTML の節「jet の評価の証明の依存」 |
 | `decl_graph.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明の依存（New の部分）を宣言ごとの図と表に。節の見出しで枠、`--min-lines` で短い補題を図から省く。例：正規形の一変数の場合（`normal-form-proof`） |
+| `dictionary_structure.py` | `data/grh/dictionary-structure.md` | 辞書（標準データのテータ級数 = θ の積 × 整な級数）の部品ごとの大きさと、その部品だけが届く Lib |
 | `e3_parts.py` | `data/<版>/e3-parts.md` | ③ の証明を「正規形を持つこと」と「勘定」に分け、大きさを数える |
 | `hypothesis_uses.py` | `data/<版>/nf-hypotheses.md` | 一変数の正規形の仮定（d ≡ 7 mod 8、CM 格子のフィールド）を直接使う宣言 |
 | `nf_multi_inputs.py` | `data/<版>/nf-multi-inputs.md` | 一変数から多変数への段で新しく入る New のモジュールと Lib |
 | `nf_to_estimate.py` | `data/<版>/nf-to-3.md`、`nf-to-4.md` | 正規形から ③・④ を出す段を、正規形にたどり着く議論とそれ以外の入力に分ける |
+| `dictionary_parts.py` | `data/grh/dictionary-parts.md` | 標準データのテータ級数の辞書（`exists_jetSeries_map_eq_thetaProd_pow_mul`）の証明を部品に分け、閉包、外したときに減る量、主張だけで要る量、使う側を数える（`notes/findings-dictionary-isogeny.md` の材料） |
 | `normal_form_users.py` | `data/<版>/normal-form-users.md` | 正規形（⓪）の宣言を jet の評価のどれが使うか |
 | `show_decl.py` | （標準出力） | 宣言の docstring と主張をソースから写す（`--proof` で証明まで） |
 | `jet_to_bounds.py` | `data/<版>/jet-to-bounds.md` | jet の四つの評価から上界・下界を出す段（根から評価の頂点への道の上の宣言）。HTML の節「jet から上界・下界へ」 |
