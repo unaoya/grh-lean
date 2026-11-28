@@ -1913,18 +1913,18 @@ $L_\tau$ は $S$ の外の a-place で $a$、ほかで $0$（\lean{longRow}）�
 \item \textbf{低い列の項}：$k\,s_p(w(\sigma), \sigma) \approx v(\pi_p)\sum_e(l_\sigma/p^e - l_{\sigma'})_+$（$l \approx kw$ から）。$-a'_\sigma/p^e$ の項は、除いた箱の $\gamma_p$ と合わせて小さい（\lean{gammaPrime_mul_lowColumns_le}：$\gamma_p\,a'_\sigma \le a/(pm)$）。
 \item \textbf{素点ごとにまとめる}（\lean{localPrimeSum_add_le_mul_tsum_partnerTerm_add}）：素点 $\tau$ の $\mathrm{gain}_p/m$ への寄与 $s_p(a, \tau) + k\,s_p(w(\tau), \tau)$ を、$D_p$ の $\tau$ の項（\lean{partnerTerm}）と衝突の和と小さな項で上から抑える。$p = d$ の補正は \lean{sub_le_predictedDivisibility}。誤差 $x^{60}$ などは $\mathrm{loss}$ の単位 $fa(\log b)^2/(mp)$ に収める。
 \end{enumerate}
-\interp 定理~\ref{ub:thm:only} は「図形をそう作ったので、図形の言葉の整除性が素数の和の言葉に一致する」という確認で、数学の中身は\textbf{図形の作り方}（a-place に長さ $a$ の長い行、ほかの行の長さを重さ $w$ にする）にある。素数の和 $s_p$ の $(y/p^e - w(-p^e\sigma))_+$ と、予測される整除性の $(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が同じ形になるのは、低い列の数が重さ $w$ を写すからである。
+\interp この定理は確認であって、数学の中身は\textbf{図形の作り方}（a-place に長さ $a$ の長い行、ほかの行の長さを重さ $w$ にする）にある。素数の和 $s_p$ の $(y/p^e - w(-p^e\sigma))_+$ と、予測される整除性の $(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が同じ形になるのは、低い列の数が重さ $w$ を写すからである。
 
 \paragraph{素数はどこから入るか：三段。}
-定理~\ref{ub:thm:only} は「jet と素数を結ぶ所」というより、\textbf{一つの素数 $p$ での整除性を、図形の言葉から重さの言葉に書き直す所}である。素数が入る所を三段に分ける。
+素数が入る所を三段に分ける。定理~\ref{ub:thm:only} は、その二段目である。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{③（正規形）で、素数 $p$ が入る（算術）}。予測される整除性 $D_p$ は最初から素数 $p$ での付値で、$p$ ごとに相手 $-p^e\tau$、指数 $e \in I_p$（惰性なら奇数）、付値 $v(\pi_p)$ が入っている。出どころは分解しない $p$ での正規形（フロベニウス合同から、結合 $\Gamma_e$ が $\tau$ と $-p^e\tau$ を結ぶ。\texttt{normalform.pdf}）。jet と素数 $p$ が出会うのはここ。ただし $D_p$ は、素点ごとのヤング図形の列の数で書かれている。
-\item \textbf{定理~\ref{ub:thm:only} で、図形の言葉から重さの言葉へ（組み合わせ）}。$p$ を一つ固定したまま、$D_p$（図形の列の数の量）を $s_p(y, \sigma) = v(\pi_p)\sum_{e\in I_p}(y/p^e - w(-p^e\sigma))_+$（重さ $w$ の量）に書き直す。使うのは、図形の作り方（低い列の数が重さを写し、a-place に長さ $a$ の長い行がある）と、どの素点が a-place かの組み合わせだけで、素数の分布は使わない。
+\item \textbf{定理~\ref{ub:thm:only} で、図形の言葉から重さの言葉へ（組み合わせ）}。$p$ を一つ固定したままの書き直しで、素数の分布は使わない。
 \item \textbf{$p$ について足すと、素数の和になる（等式）}。\lean{two_mul_sum_gain_mul_log}：
-\begin{gather*}
-  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau),\\
-  s_{\mathrm{fin}}(y, \sigma) = \sum_{\nu\le a}\Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\bigl(y/\nu - w(-\nu\sigma)\bigr)_+ .
-\end{gather*}
+\[
+  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)
+\]
+（$s_{\mathrm{fin}}$ の定義は \ref{sec:rem}）。
 $\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数なら $1 - \chi_K(p^e) = 2$（偶数なら $0$）、$p = d$ なら $1 - \chi_K = 1$ と $v(\pi_d) = 1/2$。どちらも $2\log p\cdot v(\pi_p)(y/p^e - w(-p^e\sigma))_+$ と一致する。フォン・マンゴルト関数 $\Lambda$ と $\chi_K$ の重みは、$p$ ごとの量を足し合わせたものとして現れる。
 \end{enumerate}
 
@@ -2093,26 +2093,12 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 \end{center}
 （\src{New/Reduction/Data/AdmissibleData.lean:251}、\src{New/Reduction/PrimeSums.lean:62}。）rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
 
-\paragraph{要約。}上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
-\toprule
- & 長い行（$\tau \in \Phi_a$、長さ $a$） & 短い行（長さ $w(\tau)$。勘定の上で各 $\tau$ に $k$ 本分） \\
-\midrule
-無限素点での大きさ（①） & $m\,s_{\mathrm{main}}$（レベル $N$ で調整した後） & $mk\,s_\infty(w(\tau))$ \\
-有限素点での整除性（③。その分だけ割る） & $m\,s_{\mathrm{fin}}(a, \tau)$ & $mk\,s_{\mathrm{fin}}(w(\tau), \tau)$ \\
-差 & $-m\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ & $mk\bigl(s_\infty - s_{\mathrm{fin}}\bigr)(w(\tau))$ \\
-素点について足す & $-m\cdot\mathrm{rem}$ & $\mathrm{main}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-短い行の差の和が main で、これは下界にも同じ形で現れて消える（\ref{ch:main} 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。
+\paragraph{要約。}上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べた表が、\ref{sec:ubshape} の最後（行ごとの差し引き）にある。短い行の差の和が main で、これは下界にも同じ形で現れて消える（\ref{ch:main} 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。以下、長い行の列を、大きさ、整除性、差し引きの順にたどる。
 
 \paragraph{(1) 大きさの側：長い行の大きさを、期待値にそろえる。}
 \begin{itemize}[leftmargin=*]
-\item 上の鎖の一本の持ち上げで、値の共役のノルムは、図形の行の長さ $\ell$ ごとの $s_\infty(\ell)$ の和（\lean{rowSizeSum}）で決まる倍率を超えない（jet の評価 ①。\ref{sec:kernel} の「微分の階数は図形で決まる」）。a-place の長い行は、一本ごとに $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$。鎖全体の大きさの主要部は $m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)$（\lean{chainSize}）。
-\item 最後に $X_m$ から $Y_m$ に制限すると、長い行は消える：$Y_m$ の側の図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の側の図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列は無くなる。このとき大きさは $N^{-\sum_\tau n_\tau}$ 倍になる（\lean{weylNormSq_restrictToY_le}。$n_\tau$ は二つの重さの成分の和の差）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、a-place 一つにつき、$a\log N$ だけ得をする。
+\item a-place の長い行は、持ち上げ一本ごとに大きさ $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$（段 2・3）。
+\item $Y_m$ に制限すると、長い行は消え、a-place 一つにつき $a\log N$ だけ得をする（段 4）。$Y_m$ の側の図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の側の図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列が無くなる。
 \item \textbf{レベル $N$ は、長い行の大きさの超過 $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ を、この得でちょうど打ち消すように選んである}：
 \[
   \#\Phi_a\Bigl(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N\Bigr) \le 32\,fa\log b
@@ -2126,19 +2112,9 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 
 \paragraph{(2) 整除性の側：長い行の、実際の整除性。}
 \begin{itemize}[leftmargin=*]
-\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性を
-\[
-  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a} s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)\Bigr),\qquad
-  s_p(y, \tau) = v(\pi_p)\sum_{e \in I_p}\bigl(y/p^e - w(-p^e\tau)\bigr)_+
-\]
-と定める（\lean{gain}、\lean{localPrimeSum}、\src{New/UpperBound/Size/ShortColumns.lean:83}。$v(\pi_p)$ は惰性で $1$、$p = d$ で $1/2$。$I_p$ は惰性で正の奇数、$p = d$ で $e \ge 1$ の全部）。最初の和が長い行の分、二つ目が短い行の分。
-\item $s_p$ は $s_{\mathrm{fin}}$ の素数 $p$ の部分である。素数について足すと
-\[
-  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)
-\]
-（\lean{two_mul_sum_gain_mul_log}、146 行）。
-\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることを示すのが、jet の評価 ③ と、この章の整除性の側の議論である（\lean{exists_err_gaugeLe_compositeLift}。失う分 $\mathrm{err}_p$ は $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ を満たす）。
-\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（\textbf{衝突}。\lean{IsCollision}）は、相手にも長い行があって整除性が失われる。その損失を $\mathrm{err}_p$ に収める議論が、上界の証明の大きな部分を占める（この章の後の節）。
+\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性が $\mathrm{gain}_p$ である（段 2 の定義）。その中の $m\sum_{\tau \in \Phi_a} s_p(a, \tau)$ が長い行の分、$mk\sum_\tau s_p(w(\tau), \tau)$ が短い行の分。素数について足すと、素数の和 $s_{\mathrm{fin}}$ になる（段 2 の「素数はどこから入るか」の三段目）。
+\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることが、整除性の側の結論である（定理~\ref{ub:thm:err}）。
+\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（衝突）の損失を $\mathrm{err}_p$ に収めるのが、段 5 の議論である。
 \end{itemize}
 
 \paragraph{(3) 差し引き。}定義を並べるだけで、次の恒等式が出る。
@@ -2148,7 +2124,7 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 （\lean{mainAmount_sub_add_two_mul_sum_gain}、178 行）。
 \begin{itemize}[leftmargin=*]
 \item 右辺が、(1) の大きさの評価の実体。
-\item 目標の保型形式は、合成持ち上げを定数 $c_B = \prod_l l^{-g_l}$（$g_l = \lfloor\mathrm{gain}_l - \mathrm{err}_l\rfloor$）で割るように正規化してある（\lean{invGainFactor}、\lean{normalizedPoincare}）。(2) の整除性により、割っても整のままである。割ると、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
+\item 目標の保型形式は、合成持ち上げを定数 $c_B$ で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
 \item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが定理 A(a) の指数 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$ である。
 \end{itemize}
 つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
@@ -2622,8 +2598,6 @@ $c$ に $-m\cdot\mathrm{rem}$ が入っているのが要である。作った�
 \item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の鎖だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
 \end{enumerate}
 同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
-
-\paragraph{rem の上からの評価だけが出ること。}\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから、不等式は $m\cdot\mathrm{rem} \lesssim 0$ の向きにしか出ない（\ref{sec:rem}）。
 
 \paragraph{類比。}\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
 
