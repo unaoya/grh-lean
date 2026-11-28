@@ -164,38 +164,6 @@
 \end{tabular}
 \end{center}
 
-\section{持ち上げは一つではない：三種類と、共通の核}
-
-\paragraph{有限素点か無限素点か：持ち上げは同じ。}同じ持ち上げの値を、二通りの物差しで測っているだけ。無限素点では共役の絶対値（①）を、有限素点では $p$ 進の付値（③）を見る。核も、核に入るデータ（整な真空の平行移動）も共通。
-
-\paragraph{上界か下界か：三種類の持ち上げ。}
-\begin{enumerate}[label=(\arabic*),leftmargin=*]
-\item \textbf{格子を定義する鎖 $\Theta_\vartheta$}（上界と下界で共通）。目標の形式（$Y_0$ の上の良い形式）を、$Y_m$ の上の代数的な形式に送る（\lean{New.Data.Θ}、\src{New/Determinant/Chain/NormOfChain.lean:90}。中身は \lean{lowerChainAtLevel}）。長さ（$\Theta_1$）と整（すべての $\Theta_\xi$）の定義に使う。ここが上界と下界で同じでないと、比べられない。
-\item \textbf{上界で評価に使う鎖}：定値空間 $X_0 \to X_1 \to \cdots \to X_m$。(1) を直接は評価せず、シーソー恒等式で $\Theta_1(s\mathfrak{p}\varphi)$ を合成持ち上げ \lean{compositeLift}（\src{New/UpperBound/Objects/Columns.lean:990}）に書き換える。源の形式 $\varphi$ を $X_j$ の鎖で持ち上げ、最後に $X_m$ から $Y_m$ に制限する。核は $\mathrm{Hom}(X_j, X_{j+1})$ の上の \lean{liftKernel}。①・③ を当てるのはこちら。
-\item \textbf{下界で使う持ち上げ}：一本ずつと、$U(1)$ からのランク 1。鎖 (1) の体積を、一本ずつの持ち上げ $W_j \to V_j$ の体積の積に分ける（\lean{singleLift}、\lean{goodLift}、\lean{liftDeterminant}）。一本の体積は Rallis の公式の級数で書け、ひねりとの比はヘッケ値（L 値）の比になる。その L 値を計算するのが、$U(1)$ の指標からランク 1 で持ち上げる小さなテータ持ち上げ（\lean{LValueData.trivialLift}、\src{New/OneLift/HeckeValues/CharacterLift.lean}。源 $W$ は定値の直線）。②・④ を当てるのはこちら。
-\end{enumerate}
-
-\begin{center}
-\small
-\begin{tabular}{p{0.24\linewidth}p{0.27\linewidth}p{0.25\linewidth}l}
-\toprule
-持ち上げ & 定義域 $\to$ 行き先 & 使う場面 & jet の評価 \\
-\midrule
-(1) 鎖 $\Theta_\vartheta$ & $Y_0$ の目標の形式 $\to$ $Y_m$ の形式 & 格子の定義（上界・下界で共通） & 直接は当てない \\
-(2) 合成持ち上げ & $X_0$ の源の形式 $\to$ $X_m$ の形式（最後に $Y_m$ へ制限） & 上界（シーソーで (1) と等しい） & ①・③ \\
-(3) 一本ずつと、$U(1)$ からのランク 1 & $W_j$ の形式 $\to$ $V_j$ の形式、$U(1)$ の指標 $\to$ $V$ の形式 & 下界（体積の比、L 値） & ②・④ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{同じ種類の核で、定義域と行き先が違う。}テータ核は、二つのエルミート空間の組 $(X, X')$ を決めるごとに、$\mathrm{Hom}(X, X')$ の上のヴェイユ表現から同じ手順で作れる。三種類の持ち上げは、この組の選び方の違い：(1) は $Y_0, \dots, Y_m$ を順につなぎ、(2) は $X_0, \dots, X_m$ を順につなぎ、(3) は $(W_j, V_j)$ と（直線, $V$）。組のほかに、次の三つも場面ごとに変わる。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{重さ}：ヤング図形が違うので、現れる jet の階数が違う。
-\item \textbf{指標のひねり}：$\vartheta$ の冪でひねるかどうか。
-\item \textbf{核に入れるデータ}：真空をどの点で平行移動するか。
-\end{itemize}
-どれも、成分が整な真空のテータ関数の jet で書ける核でできている。だから、jet についての一つの理論（大きさの評価、辞書、正規形）を、空間の組・重さ・データを変えて何度も使う形になっている。
-
 \section{なぜ main が打ち消し、rem が残るか}
 
 上界と下界で同じ道具（テータ持ち上げ）を使うと、主項 main がちょうど打ち消し合って剰余項だけが残る。これは偶然ではなく、構造から説明できる。確かめた事実と、そこからの解釈を分けて書く。
@@ -240,12 +208,6 @@
 「回り道」という読み方と、「②・④ は ①・③ の鋭さを言っている」という読み方は、定義と依存の事実からの解釈で、証明で確かめたものではない。
 
 \section{$X$ と $Y$：回り道の正体}
-
-\paragraph{jet が出てくる仕組みは、上と下で違う。}
-\begin{itemize}[leftmargin=*]
-\item \textbf{上の道}（$X$ の鎖）：有限和。核の行列の成分が jet で、鎖は行列の積。
-\item \textbf{下の鎖}（$Y$ の鎖）：積分。直接には jet にならない。下界は、鎖を写像として見たときの体積を Rallis の公式で L 値に直し、その L 値を、別の小さな定値の持ち上げ（$U(1)$ からのランク 1）の jet で計算する。
-\end{itemize}
 
 \paragraph{短い行と長い行。}重さのヤング図形の行のこと。行の長さが、その行から出る jet の階数になる。
 \begin{itemize}[leftmargin=*]
