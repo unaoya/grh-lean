@@ -38,7 +38,7 @@ MERGE = {
 }
 # 本体のページ
 MAIN = [
-    ("はじめに", "見取り図と用語", "目標と全体の形", ["overview"]),
+    ("はじめに", "見取り図と用語", "目標と全体の形", ["overview", "sixparts"]),
     ("鍵となる主張と、その依存", "主不等式 ← 上界・下界の不等式 ← 合成持ち上げ・L 値の比 ← jet の評価。間にある宣言の鎖",
      "上界、下界、主不等式", ["keymap", "jet2bounds", "keychain", "ubchain", "lbchain"]),
     ("一番下の主張（jet の評価）の証明の構造", "四つの評価 ① ② ③ ④ と、正規形 ⓪。部品と依存", "jet の評価、付録",
@@ -54,7 +54,7 @@ REF = [
     ("材料と道具", "", "", ["sources"]),
 ]
 SKIP = {"editions", "concept"}
-OPEN = {"overview", "keymap", "conceptmap"}
+OPEN = {"overview", "sixparts", "keymap", "conceptmap"}
 # ページごとに埋め込むデータ（表を出す節があるものだけ）
 BLOBS = {"index.html": {"d-choose"}, "ref.html": {"d-decls", "d-defs", "d-modules", "d-imports", "d-topdown", "d-steps"}}
 PDFREF = {
@@ -198,7 +198,60 @@ def keymap_sections():
 </ul>
 <details class="bg"><summary>概念の決め方（芯の宣言、フォルダ）と、属する New の宣言のフォルダ</summary>
 <div class="tw"><table><thead><tr><th>概念</th><th>芯の宣言</th><th>フォルダ</th><th>属する New の宣言（フォルダごと）</th></tr></thead><tbody>{defs}</tbody></table></div></details>'''
-    return {"keymap": keymap, "conceptmap": concept}
+    out = {"keymap": keymap, "conceptmap": concept}
+    if K.get("parts6"):
+        P6 = K["parts6"]
+        name = {p["id"]: p["label"] for p in P6}
+        top = max(p["size"] for p in P6)
+        rows = "".join(
+            f'<tr><td><b>{esc(p["label"])}</b><div class="dn">{"、".join(f"<code>{esc(x)}</code>" for x in p["prefixes"])}</div></td><td>{esc(p["note"])}</td>'
+            f'<td class="barc"><div class="bar"><i class="bn" style="width:{100 * p["size"] / top:.0f}%"></i></div><div class="dn">{p["size"]:,}</div></td>'
+            f'<td class="r">{p["lift_direct"]:,}</td></tr>' for p in sorted(P6, key=lambda p: -p["size"]))
+        mx = max(v for p in P6 for v in p["uses"].values()) or 1
+        mhead = "".join(f'<th class="vh"><span>{esc(p["label"])}</span></th>' for p in P6)
+        mrows = "".join(
+            f'<tr><td><b>{esc(p["label"])}</b></td>' + "".join(
+                f'<td class="hc" style="--a:{min(1.0, p["uses"][q["id"]] / mx):.2f}">{p["uses"][q["id"]] or ""}</td>' for q in P6) + "</tr>" for p in P6)
+        brows = ""
+        for b in K["borders"]:
+            ths = "、".join(f'<code>{esc(t["decl"].split(".")[-1])}</code>' for t in b["top_thm"]) or "—"
+            brows += (f'<tr><td>{esc(name[b["from"]])} → {esc(name[b["to"]])}</td><td class="r">{b["n_used"]}</td><td class="r">{b["n_thm"]}</td><td>{ths}</td></tr>')
+        out["sixparts"] = f'''<h2>全体の形：六つの部分</h2>
+<p class="lead">主不等式の証明が使う New の宣言（約 9,800）を、フォルダで六つの部分に分ける <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/key_map.py</code>）。
+互いに独立な三つの塊（jet の評価、張る理論、数論幾何）があり、テータ持ち上げの議論（上界の鎖、下界の体積の比）が、jet の評価を主不等式につなぐ。</p>
+<pre class="mermaid">flowchart LR
+  jets["jet の評価<br/>① ② ③ ④ と正規形"]
+  upper["上界の鎖<br/>（テータ持ち上げ）"]
+  lower["下界の体積の比<br/>（テータ持ち上げ）"]
+  sp["張る理論<br/>定理 B"]
+  ar["数論幾何<br/>良いひねりの族"]
+  A["上界 A(a)・A(b)"]
+  C["下界 C"]
+  star["主不等式"]
+  jets --> upper --> A --> star
+  jets --> lower --> C --> star
+  sp --> star
+  ar --> lower
+</pre>
+<div class="tw"><table class="keys"><thead><tr><th>部分</th><th>性格</th><th>宣言の数</th><th class="r">テータ持ち上げを直接使う宣言</th></tr></thead><tbody>{rows}</tbody></table></div>
+<ul class="how">
+<li><b>jet の評価は、数学の中心だが、コードの量では小さい</b>。量が大きいのは、張る理論と数論幾何。</li>
+<li><b>張る理論と数論幾何は、テータ持ち上げの理論を、証明の道具としては使わない</b>（直接使う宣言は 17 と 11 で、どれも同じフォルダにある小さな道具）。</li>
+<li><b>張る理論（定理 B）は、主不等式の所で初めて入る</b>。上界・下界の議論とは、対象（空間、パラメータ、保型形式の空間）の定義を共有するだけで、並列。</li>
+<li><b>数論幾何は、下界の途中に、定理一つ（良いひねりの族の存在）で入る</b>。その定理の主張は、テータ持ち上げで定義した対象（主な組、L 値の比、持ち上げへの射影の分母）についてのもので、数論幾何の側は、下界の側の定義を多く使う。証明は持ち上げと独立。</li>
+</ul>
+<h3>部分どうしの、直接の依存</h3>
+<p class="lead">行の部分の宣言のうち、列の部分の宣言を直接使うものの数。</p>
+<div class="tw"><table class="heat"><thead><tr><th>使う側 ＼ 使われる側</th>{mhead}</tr></thead><tbody>{mrows}</tbody></table></div>
+<h3>部分の境目：どの定理が使われるか</h3>
+<p class="lead">使われる宣言の数と、そのうちの定理の数。定義だけを共有しているのか、定理に依存しているのかを見る。</p>
+<div class="tw"><table><thead><tr><th>使う側 → 使われる側</th><th class="r">使われる宣言</th><th class="r">うち定理</th><th>よく使われる定理</th></tr></thead><tbody>{brows}</tbody></table></div>
+<ul class="how">
+<li>下界 → 数論幾何は、定理 4 個だけ（良いひねりの族の存在と、素点についての小さな補題）。</li>
+<li>下界 → 張る理論は、定理 7 個。「目標の空間が 0 でない」と、重複度についての定理（目標の次元 ＝ 一本ずつの持ち上げの源の空間の次元、など）。重複度の部分（2 ファイル）は、張る理論のフォルダにあるが、二次モーメントの議論とは別の内容に見える。</li>
+<li>組み立て → 張る理論は、定理 B の本体。</li>
+</ul>'''
+    return out
 
 
 def build_parts():
@@ -334,9 +387,9 @@ def title_of(inner):
 def block(sid, inner, lazy):
     """一つのもとの節の中身（見出しを除く）。図は、開いたときに描く。"""
     inner = prefix_ids(re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S))
-    if sid not in ("keymap", "conceptmap", "overview"):
+    if sid not in ("keymap", "conceptmap", "overview", "sixparts"):
         inner = concise(sid, inner)
-    if sid not in ("keymap", "conceptmap", "choose"):
+    if sid not in ("keymap", "conceptmap", "choose", "sixparts"):
         inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')

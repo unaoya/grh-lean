@@ -15,6 +15,9 @@
    - 概念 × 鍵となる主張の表：主張の閉包の中に、その概念に属する宣言がいくつあるか。
      全体に効く概念と、一か所にだけ入る概念が分かる。
    - 概念ごとに、属する New の宣言のフォルダごとの数。
+4. 六つの部分（PARTS6）：主不等式の閉包の New を、フォルダで六つに分ける。部分ごとの宣言の数、
+   テータ持ち上げ（概念 lift）の宣言を直接使う宣言の数、部分どうしの直接の辺（使う側の宣言の数）、
+   部分の間でよく使われる宣言（境目）。
 辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。
 """
 import collections
@@ -77,6 +80,18 @@ CONCEPTS = [
      ["Lib.GaloisRep", "Lib.Shimura", "Lib.Cohomology", "Lib.PadicHodge", "Lib.PadicComparison", "New.Congruences"], "良いひねりの存在"),
 ]
 
+
+# 六つの部分：（id、呼び名、フォルダ、性格）
+PARTS6 = [
+    ("jets", "jet の評価", ["New.Derivatives"], "①〜④ と正規形。CM 楕円曲線のテータ関数"),
+    ("upper", "上界の鎖", ["New.UpperBound"], "テータ持ち上げの議論。シーソー恒等式、合成持ち上げ、衝突と例外的な素数"),
+    ("lower", "下界の体積の比", ["New.Determinant", "New.OneLift"], "テータ持ち上げの議論。鎖を分ける、比較作用素、L 値の比"),
+    ("spanning", "張る理論（定理 B）", ["New.Spanning", "New.Appendix"], "独立した解析的な議論。ポアンカレ級数、二次モーメント"),
+    ("arith", "数論幾何（良いひねり）", ["New.Congruences"], "合同、セルマー群、ガロア表現"),
+    ("frame", "組み立て", ["New.Reduction", "New.Main"], "データ、格子と高さ、主不等式"),
+]
+# 境目を見る組（使う側、使われる側）
+BORDERS = [("lower", "arith"), ("arith", "lower"), ("arith", "upper"), ("spanning", "upper"), ("lower", "spanning"), ("upper", "spanning"), ("frame", "spanning")]
 
 # 入口を調べる組（主張の id、概念の id）
 ENTRY = [("C", "spanning"), ("C", "ds"), ("lift1", "spanning"), ("Aa", "spanning"), ("Aa", "periods"), ("seesaw", "periods"), ("seesaw", "ds"),
@@ -168,12 +183,30 @@ def main():
                  "path": [n.removeprefix("New.").split(".")[-1] for n in g.path(root, y)]} for y in top]
         entries.append({"key": kid, "key_label": lab, "concept": cid, "concept_label": con_of[cid], "members": len(mem),
                         "n_entries": len(ent), "top": rows})
+    star = clo["star"]
+    P6 = {pid: {x for x in star if g.module(x).startswith(tuple(pre))} for pid, _, pre, _ in PARTS6}
+    liftset = members["lift"]
+    parts6 = []
+    for pid, lab, pre, note in PARTS6:
+        row = {qid: (sum(1 for x in P6[pid] if any(y in P6[qid] for y in g.succ[x])) if qid != pid else 0) for qid, *_ in PARTS6}
+        parts6.append({"id": pid, "label": lab, "note": note, "prefixes": pre, "size": len(P6[pid]),
+                       "lift_direct": sum(1 for x in P6[pid] if any(y in liftset for y in g.succ[x])), "uses": row})
+    borders = []
+    for a, b in BORDERS:
+        cnt = collections.Counter()
+        for x in P6[a]:
+            for y in g.succ[x]:
+                if y in P6[b]:
+                    cnt[y] += 1
+        borders.append({"from": a, "to": b, "n_used": len(cnt), "n_thm": sum(1 for y in cnt if g.decls[y]["kind"] == "thm"),
+                        "top": [{"decl": y.removeprefix("New."), "kind": g.decls[y]["kind"], "n": n} for y, n in cnt.most_common(6)],
+                        "top_thm": [{"decl": y.removeprefix("New."), "n": n} for y, n in cnt.most_common() if g.decls[y]["kind"] == "thm"][:5]})
     out = {
         "keys": [{"id": kid, "label": lab, "decl": n.removeprefix("New."), "group": grp, "sec": sec, "note": note,
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "concepts": concepts, "entries": entries,
+        "edges": red, "edges_all": sorted(E), "concepts": concepts, "entries": entries, "parts6": parts6, "borders": borders,
     }
     path = os.path.join(STUDY, "data", "grh", "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
