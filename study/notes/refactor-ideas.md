@@ -39,6 +39,24 @@ Mathlib の存在定理に行き着くもの（巡回群の生成元、コンパ
 依存を膨らませていた定義（`besselForm`・`besselPoint`・`twistFactor`・`divisibilityError`・`filling`）は、どれも値そのものは具体的に作られていた。
 compact は道具の改良が要る（`match` の補助関数）。どちらも推測を含み、書き換えはしていない。
 
+### 案 1 への追記 2：定理の主張が「存在する」の形のもの（正規形の一変数、2026-11-28、grh）
+
+choose で作る定義（上の一覧）とは別に、**定理の主張が ∃ の形で、証明の中では値をほぼ具体的に作っているもの**がある。定義の中で choose されないので、上の集計（`decls.choose.tsv`）には出ない。使う側は `obtain` で取り出すだけ。整理するなら、値を定義にして性質を定理にする（型 12）候補。ソースを読んで調べた（道具は使っていない）。
+
+**例：`New.CMLattice.exists_exponent_tsum`**（`New/Derivatives/FormalGroup/Exponent.lean:702`、`normalform.tex` の命題（一つの曲線））。主張は「ϖ、Ξ、W、λ_{ej} が存在して、θ(ϖz) = W exp(c_ϖ Ξ)、Ξ ≡ Σ λ_{ej}(z^{p^e} z)^{p^j} (mod π_p)、…」。それぞれの値の出どころ：
+
+| 値 | 出どころ | 決まり方 |
+|---|---|---|
+| ϖ | Lib `exists_scaled_formalParam`（`Lib/CM/FormalGroup/FormalParameter.lean:224`）の ∃ | **本当の選択**。T(π_p z) = π_p T + b₁ T^{q_p} + ⋯ の b₁ について、ϖ^{q_p−1} = −π_p/b₁ の根を `IsAlgClosed.exists_pow_nat_eq` で一つ取る。q_p − 1 乗根の分だけ任意 |
+| Y | 同じ補題の ∃ | ϖ から決まる：Y = T(ϖz)/ϖ |
+| Ξ | 定義 `exponentSeries ϖ` = −g^♭(ϖz)/c_ϖ を、`seriesToCp` で 𝒪 係数に戻したもの | ϖ から決まる（`seriesToCp` は単射） |
+| W | `rescale_mem_range_seriesToCp`（∃ の形）で取り出す | ϖ から決まる：W = exp(g^♭ − g)(ϖz) |
+| λ_{ej} | 惰性：一つの λ。`exists_functional_equation_exponentSeries` の ∃ | ϖ から決まる：λ = u·λ′、λ′ は (q_p g(z) − g(π_p z))/π_p を T の級数に書いたときの T^{i₀} の係数、u = −π_p ϖ^{i₀}/(q_p c_ϖ)（惰性では u = −1）。分岐は λ/2、λ、2λ に振り分け |
+
+つまり、値は全部 ϖ の取り方一つから式で決まるが、主張と途中の補題（`exists_rescale_theta_eq_mul_expSubst`、`exists_smul_negLogThetaPart_sub_rescale_eq`、`exists_functional_equation_exponentSeries`、`exists_seriesToCp_eq_exponentSeries_of_inert` など）は全部 ∃ の形で、式が主張に出ていない。上に、多変数の `Parameters.exists_hasNormalForm`（`ThetaProducts.lean:443`）、③ の `exists_hasNormalForm_jetSeries`（`Vacuum/Divisibility.lean:170`）、④ の `exists_hasNormalForm_resolutionForms`（`Sharpness/Cases.lean:245`）が、同じく ∃ の形で積み重なる。
+
+**案（記録だけ）**：`CMLattice.varpi`（ϖ を一つ選ぶ定義。選択はここだけ）、`exponentSeries`（既に定義）、`exponentLambda`（λ の式）を定義にし、性質を定理にする。そうすると、λ が「−1 × T^{p+1} の係数」のように主張から読める。**危ない所**：ϖ は q_p − 1 乗根の分だけ任意なので、定義にすると choose が一つ入る（今は ∃ の中に隠れている）。正規形は ϖ の取り方によらない（`HasNormalForm.exists_of_norm_eq`）ので、使う側には影響しないはず（推測）。
+
 ## 案 2　`Data.finrank_rows_ne_zero` を、filling 定理を使わずに証明する
 
 **根拠**

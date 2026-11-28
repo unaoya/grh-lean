@@ -7321,6 +7321,9 @@ details.sec > summary > h2 { font-size: 1.15em; }
 <h3>choose の箇所ごと <span class="tag raw" title="Lean から機械で取った値">生</span></h3>
 <div class="tool"><input type="search" id="grh--q-choose" placeholder="定義・定理・分類で絞る" aria-label="choose を絞る"><span class="count" id="grh--c-choose"></span></div>
 <div class="tw"><table class="big" id="grh--t-choose"><thead><tr><th>定義</th><th>選ばれる定理</th><th>定理の閉包</th><th>分類</th><th>分類（詳細）</th><th>経路</th><th>関数</th></tr></thead><tbody></tbody></table></div>
+<h3>choose されない「存在する」の主張 <span class="tag ai" title="エージェントが読んで判断したもの">AI</span></h3>
+<p>上の表は、定義の中で choose される所だけ。定理の主張が ∃ の形で、使う側が <code>obtain</code> で取り出すだけのものは出てこない。その例が正規形の一変数 <code>CMLattice.exists_exponent_tsum</code>（<code>Exponent.lean:702</code>）。主張は「ϖ、Ξ、W、λ が存在する」だが、本当に選んでいるのは ϖ（ϖ<sup>q<sub>p</sub>−1</sup> = −π<sub>p</sub>/b₁ の根を一つ。Lib の <code>exists_scaled_formalParam</code>）だけで、Ξ = −g<sup>♭</sup>(ϖz)/c<sub>ϖ</sub>、W = exp(g<sup>♭</sup> − g)(ϖz)、λ（惰性では −1 × (q<sub>p</sub>g(z) − g(π<sub>p</sub>z))/π<sub>p</sub> の T<sup>p+1</sup> の係数）は ϖ から式で決まる。途中の補題も、上の多変数・③・④ の正規形も、全部 ∃ の形で積み重なる。値を定義に起こす案は <code>study/notes/refactor-ideas.md</code> の「案 1 への追記 2」（記録だけ。実施しない）。</p>
+
 </div>
 <div class="ed" data-ed="grh-compact" data-sec="choose" id="cmp--choose" hidden>
 <p class="lead">定義の値の中で <code>choose</code> される存在定理の証明を、Lean の証明の項からたどって分類した <span class="tag raw" title="Lean から機械で取った値">生</span>（<code>study/tools/choose_witness.lean</code>）。依存を大きく膨らませていた定義（grh の <code>besselForm</code>・<code>twistFactor</code>・<code>divisibilityError</code>・<code>filling</code> など）は、どれも値そのものは具体的に作られていて、重いのは性質の証明の方だった。書き換えの案は <code>study/notes/refactor-ideas.md</code> の案 1 <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>（記録だけ。実施しない）。</p>
@@ -7333,6 +7336,7 @@ details.sec > summary > h2 { font-size: 1.15em; }
 <h3>choose の箇所ごと <span class="tag raw" title="Lean から機械で取った値">生</span></h3>
 <div class="tool"><input type="search" id="cmp--q-choose" placeholder="定義・定理・分類で絞る" aria-label="choose を絞る"><span class="count" id="cmp--c-choose"></span></div>
 <div class="tw"><table class="big" id="cmp--t-choose"><thead><tr><th>定義</th><th>選ばれる定理</th><th>定理の閉包</th><th>分類</th><th>分類（詳細）</th><th>経路</th><th>関数</th></tr></thead><tbody></tbody></table></div>
+
 </div>
 </details></section>
 <section id="editions"><details class="sec">

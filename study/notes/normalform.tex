@@ -27,6 +27,7 @@
 \theoremstyle{plain}
 \newtheorem{theorem}{定理}
 \newtheorem{proposition}[theorem]{命題}
+\newtheorem*{proposition*}{命題}
 \newtheorem{lemma}[theorem]{補題}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{定義}
@@ -235,83 +236,157 @@ $p$ を分解しない素数とする。$|\varpi| = p^{-\rho_p}$、$|\pi| = p^{(
 
 \section{一変数の証明の流れ（命題~\ref{prop:one}）}
 
-grh の \src{New/Derivatives/FormalGroup/Exponent.lean} の証明を、ファイルの注釈と各補題の主張に沿ってまとめる。注釈は証明を四段に分けている。ここでは主に惰性の場合（$q_p = p^2$、$\pi_p = p$、$\rho_p = 1/(p^2-1)$）を書く。補題の中の証明（tactic）は読んでいない。依存の図は HTML の節「正規形（⓪）の証明：一変数の場合」（\src{study/report/index.html}）にある。閉包の New の部分は 59 宣言（930 行）で、\src{Exponent} と \src{FrobeniusCongruence} の二つのモジュールからなる。
+grh の \src{New/Derivatives/FormalGroup/Exponent.lean} と \src{FrobeniusCongruence.lean} の証明を、ファイルの注釈と各補題の主張と証明に沿ってまとめる。注釈は証明を四段に分けている。ここでは主に惰性の場合（$q_p = p^2$、$\pi_p = p$、$\rho_p = 1/(p^2-1)$）を書く。依存の図は HTML の節「正規形（⓪）の証明：一変数の場合」（\src{study/report/index.html}）にある。閉包の New の部分は 59 宣言（930 行）で、\src{Exponent} と \src{FrobeniusCongruence} の二つのモジュールからなる。
+
+\subsection{示すこと}
+
+\begin{proposition*}[一つの曲線。命題~\ref{prop:one} の再掲]
+$p$ を $K$ で分解しない素数とし、$\theta$ のテイラー級数を $\iota_p$ で $\Cp$ の係数に読む。次を満たす $\varpi \in \Cp$、整な級数 $\Xi$、$W$、$\lambda_{ej} \in \cO$ がある。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $|\varpi| = p^{-\rho_p}$、$\Xi(0) = 0$。
+\item $\theta(\varpi z) = W(z)\exp\bigl(c_\varpi\,\Xi(z)\bigr)$（$c_\varpi = \varpi^{p+1}/p$）。
+\item $\Xi(z) \equiv \sum_{e \in I_p^\circ}\sum_{j \ge 0} \lambda_{ej}\bigl(z^{p^e} z\bigr)^{p^j} \pmod{\pi_p}$。
+\item $p$ が惰性なら、奇数 $e$ について $\lambda_{e0}$ は単元。
+\end{enumerate}
+\end{proposition*}
+\leanat{New/Derivatives/FormalGroup/Exponent.lean:702}
+\begin{Verbatim}
+theorem CMLattice.exists_exponent_tsum (hp : chiK d p ≠ 1) :
+    ∃ (ϖ : ℂ_[p]) (Ξ W : (valRingCp p)⟦X⟧) (l : ℕ → ℕ → valRingCp p),
+      ‖ϖ‖ = p ^ (-varpiValuation d p) ∧
+      constantCoeff Ξ = 0 ∧
+      rescale ϖ (taylorVia ιₚ C.θ) = seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ) ∧
+      PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : partnerExponents d p × ℕ,
+        l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
+      (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0))
+\end{Verbatim}
+
+証明で作るものは次のとおり（詳しくは各段）。$g = -\log\theta$、$g^\flat$ はその次数 $\equiv p+1 \pmod{q_p-1}$ の部分として、
+\[
+  \Xi = \Xi_1 = -\,g^\flat(\varpi z)/c_\varpi,\qquad W = \exp\bigl(g^\flat - g\bigr)(\varpi z).
+\]
+実際、$\theta = \exp(-g) = \exp(g^\flat - g)\cdot\exp(-g^\flat)$ に $z \mapsto \varpi z$ を代入すると (ii) になる。惰性では $\lambda_{ej}$ はすべて同じ一つの数 $\lambda$ で、分岐では一つの $\lambda$ から $\lambda/2$、$\lambda$、$2\lambda$ に振り分ける。
+
+\paragraph{存在の形について。}Lean の主張は「存在する」の形だが、本当に選んでいるのは $\varpi$ だけ（次の小節。$\varpi^{q_p-1} = -\pi_p/b_1$ の根を一つ取る）で、$\Xi$、$W$、$\lambda$ は $\varpi$ から式で決まる（$\lambda$ の式は第 2 段）。途中の補題も ∃ の形で述べられていて、式が主張に出ない。値を定義に起こす案は \src{study/notes/refactor-ideas.md} の「案 1 への追記 2」に記録した（実施しない）。
 
 \subsection{材料：尺度 $\varpi$ と形式的なパラメータ（Lib）}
 
-$x(z) = \wp(z+t) - \wp(t)$、$y$ を曲線の座標とし、$T$（\lean{formalParam}）を $y$ のテイラー級数の次数 $\equiv 1 \pmod{q_p - 1}$ の部分とする（形式群のパラメータ）。Lib の補題 \lean{CMLattice.exists_scaled_formalParam}（\src{Lib/CM/FormalGroup/FormalParameter.lean:217}）が次を与える：$|\varpi| = p^{-\rho_p}$ の $\varpi$ と整な級数 $Y$ があって
+$x(z) = \wp(z+t) - \wp(t)$、$y$ を曲線の座標とし、$T$（\lean{formalParam}）を $y$ のテイラー級数の次数 $\equiv 1 \pmod{q_p - 1}$ の部分とする（形式群のパラメータ）。$\cO[[y]] = \cO[[T]]$（\lean{integralSeriesRing}）。この環の元の係数は、次数 $q_p$ 未満では整（\lean{norm_coeff_le_one_of_lt}）。Lib の補題 \lean{CMLattice.exists_scaled_formalParam}（\src{Lib/CM/FormalGroup/FormalParameter.lean:224}）が次を与える：$|\varpi| = p^{-\rho_p}$ の $\varpi$ と整な級数 $Y$ があって
 \[
   T(\varpi z) = \varpi\, Y(z),\qquad Y - Y^{q_p} \equiv z,\qquad Y \equiv \sum_{j \ge 0} z^{q_p^{\,j}} \pmod{\pi_p}.
 \]
-この文書の方針（Lib は既知の結果として扱う）では、ここは証明しない。
+$\varpi$ の取り方：$T(\pi_p z) = \pi_p T + b_1 T^{q_p} + \cdots$（$b_1$ は単元。\lean{exists_rescale_piPrime_formalParam_eq}）と書いて、$\varpi^{q_p - 1} = -\pi_p/b_1$ の根を一つ取る（代数閉体なので存在する）。$|\varpi^{q_p-1}| = |\pi_p|$ から $|\varpi| = p^{-\rho_p}$。根は $q_p - 1$ 乗根の分だけ任意。
+
+また、$|\varpi| \le p^{-\rho_p}$ なら、$\cO[[y]]$ の元 $h$ について $h(\varpi z)$ は整（\lean{rescale_mem_range_seriesToCp}）。$h$ を $T$ の整な級数に書き、$T(\varpi z) = \varpi Y$ が整だから。
+
+この文書の方針（Lib は既知の結果として扱う）では、Lib の補題の証明は扱わない。
 
 \subsection{フロベニウス合同（\textsf{FrobeniusCongruence.lean}）}
 
-$g = -\log\theta$ とおく。
+$g = -\log\theta$、$g_n$ をその $z^n$ の係数とおく。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{同種写像の変換公式}：$\theta(\pi_p z) = \theta(z)^{q_p}\, R(x(z))$、$R$ は次数 $< q_p/2$ の多項式（\lean{exists_rescale_theta_eq_pow_mul_aeval}）。$\pi_p$ 倍写像（次数 $q_p$ の同種写像）に対するテータ関数の変換。
-\item \textbf{低い次数の係数}：次数 $n < q_p$ では $|\pi_p|\,|g_n| \le 1$（\lean{norm_piPrime_mul_coeff_negLogTheta_le_one}）、$|(q_p - \pi_p^n) g_n| \le |\pi_p|$（\lean{norm_coeff_smul_negLogTheta_sub_rescale_le}）。
-\item \textbf{合同式}：$\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)$、$H$ は $y$ の整な級数（\lean{exists_rescale_theta_eq_pow_mul_one_add_smul}）。注釈：商 $R(x)$ は次数の低い $x$ の多項式なので、$q_p$ 未満の次数で確かめれば足りる。
-\item \textbf{log を取る}：$q_p\, g(z) - g(\pi_p z) = \pi_p H$、$H \in \cO[[y]]$（\lean{exists_negLogTheta_frobenius_congruence}）。
+\item \textbf{同種写像の変換公式}：$\theta(\pi_p z) = \theta(z)^{q_p}\, R(x(z))$、$R$ は次数 $< q_p/2$ の多項式（\lean{exists_rescale_theta_eq_pow_mul_aeval}）。$\pi_p$ 倍写像（次数 $q_p$ の同種写像）に対するテータ関数の変換：$\theta(\pi_p z)$ は次数 $q_p$ の偶な切断で、$\theta^{q_p}$ で割ると $x$ の多項式になる。
+\item \textbf{低い次数の係数}：$n < q_p$ では
+  \begin{itemize}[nosep]
+  \item $|\pi_p|\,|g_n| \le 1$（\lean{norm_piPrime_mul_coeff_negLogTheta_le_one}）。$g'' = g''(0) + x$ から $n(n-1)g_n = [z^{n-2}]x$ で、$x \in \cO[[y]]$ なので右辺は整。$n$、$n-1$ の一方は $p$ と素で、他方は $q_p$ 未満なので $|n(n-1)| \ge |\pi_p|$（惰性で $p^2$ 未満の数は $p$ で高々 1 回割れる）。$n = 2$ だけは別に扱う。
+  \item $|(q_p - \pi_p^n) g_n| \le |\pi_p|$（\lean{norm_coeff_smul_negLogTheta_sub_rescale_le}）。$|q_p - \pi_p^n| \le |\pi_p|^2$（$n \ge 2$）と上の評価から。
+  \end{itemize}
+\item \textbf{合同式}：$\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)$、$H \in \cO[[y]]$（\lean{exists_rescale_theta_eq_pow_mul_one_add_smul}）。証明：
+  \begin{itemize}[nosep]
+  \item 1 から $R(x) = \exp\bigl(q_p g(z) - g(\pi_p z)\bigr)$。指数の級数の係数は、次数 $q_p$ 未満では大きさ $\le |\pi_p| \le p^{-1/(p-1)}$（2 より）なので、$R(x) - 1$ の係数も次数 $q_p$ 未満では $\le |\pi_p|$。
+  \item $x = z^2 + \cdots$ なので、$x^i$ は $z^{2i}$ から始まり、$\deg R < q_p/2$ の $R$ の係数は、$R(x)$ の次数 $q_p$ 未満の係数から三角に決まる。よって $R - 1$ の係数は $\pi_p$ で割り切れる（\lean{norm_coeff_le_of_aeval}）。
+  \item $H = \pi_p^{-1}(R - 1)(x)$ は $x$ の整係数の多項式なので $\cO[[y]]$ に入る。
+  \end{itemize}
+  つまり、次数の低い多項式なので、$q_p$ 未満の次数で確かめれば足りる。
+\item \textbf{log を取る}：$q_p\, g(z) - g(\pi_p z) = \pi_p G$、$G \in \cO[[y]]$（\lean{exists_negLogTheta_frobenius_congruence}）。$G = \pi_p^{-1}\bigl(q_p g(z) - g(\pi_p z)\bigr)$ は具体的な級数で、$\exp(\pi_p G) = 1 + \pi_p H$ と $|\pi_p| \le p^{-1/(p-1)}$ から $G \in \cO[[y]]$（Lib の \lean{mem_of_expSubst_smul_eq}。$\log(1 + \pi_p H)/\pi_p$ が整になる）。
 \end{enumerate}
 
 \subsection{第 1 段：平均で悪い部分を取り出す}
 
-$g^\flat$ を $g$ の次数 $\equiv p+1 \pmod{q_p - 1}$ の部分とする（\lean{negLogThetaPart}。$1$ の $(q_p-1)$ 乗根 $\zeta$ について $\zeta^{-p-1} g(\zeta z)$ を平均したもの）。
+$g^\flat$ を $g$ の次数 $\equiv p+1 \pmod{q_p - 1}$ の部分とする（\lean{negLogThetaPart}）。$\zeta$ を 1 の原始 $(q_p-1)$ 乗根として
+\[
+  g^\flat(z) = \frac{1}{q_p - 1}\sum_{i=0}^{q_p-2} \zeta^{-i(p+1)}\, g(\zeta^i z).
+\]
 \begin{itemize}[leftmargin=*]
-\item 残りは整：$\exp(g^\flat - g) \in \cO[[y]]$（\lean{expSubst_negLogThetaPart_sub_mem}）。$g$ の整でない分母は $g^\flat$ にしか無い。
+\item \textbf{残りは整}：$\exp(g^\flat - g) \in \cO[[y]]$（\lean{expSubst_negLogThetaPart_sub_mem}）。$g$ の整でない分母は $g^\flat$ にしか無い。証明：
+  \begin{itemize}[nosep]
+  \item 上の式から $(q_p - 1)(g^\flat - g) = \sum_i \bigl(\zeta^{-i(p+1)} g(\zeta^i z) - g(z)\bigr)$。よって
+  \[
+    \exp(g^\flat - g)^{q_p - 1} = \prod_i \exp\bigl(\zeta^{-i(p+1)} g(\zeta^i z) - g(z)\bigr).
+  \]
+  \item 右辺の各因子は $\cO[[y]]$ に入る（Lib の \lean{expSubst_rescale_sub_mem_of_pow_eq_one}）。\interp $\zeta$ は $\cO_K/\pi_p = \mathbb{F}_{q_p}$ の乗法群のテイクミュラー代表で、形式群の自己準同型として働く。そのとき $\theta$ が $\zeta$ でどう変わるかを表す式と思われる。
+  \item $q_p - 1$ は $p$ と素なので、$(q_p-1)$ 乗根を取っても $\cO[[y]]$ に残る（Lib の \lean{expSubst_mem_of_pow_mem}。$(1 + u)^{1/m}$ の二項級数は、$m$ が $p$ と素なら整）。
+  \end{itemize}
+\item \textbf{$W$ は整}：$W = \exp(g^\flat - g)(\varpi z)$ は、$\cO[[y]]$ の元に $\varpi z$ を代入したものなので整（材料の小節の \lean{rescale_mem_range_seriesToCp}）。
 \item したがって、$\Xi_1 = -g^\flat(\varpi z)/c_\varpi$（\lean{exponentSeries}）とおくと
 \[
   \theta(\varpi z) = W(z)\,\exp\bigl(c_\varpi\, \Xi_1(z)\bigr),\qquad W\ \text{は整}
 \]
-（\lean{exists_rescale_theta_eq_mul_expSubst}）。$c_\varpi$ は、$-\log\theta(\varpi z)$ の最初の悪い項（次数 $p+1$、係数は $1/p$ 程度）の大きさで、それで割って $\Xi_1$ を整にする。
+（\lean{exists_rescale_theta_eq_mul_expSubst}）。$c_\varpi$ は、$-\log\theta(\varpi z)$ の最初の悪い項（次数 $p+1$、係数は $1/p$ 程度）の大きさで、それで割って $\Xi_1$ を整にする。この段ではまだ $\Xi_1$ が整であることは分からない（第 3 段で分かる）。
 \end{itemize}
 
 \subsection{第 2 段：指数の関数方程式}
 
 \begin{enumerate}[leftmargin=*]
-\item フロベニウス合同を $g^\flat$ に制限する（\lean{exists_smul_negLogThetaPart_sub_rescale_eq}）：$\lambda' \in \cO$、$H \in \cO[[T]]$ があって
+\item フロベニウス合同を $g^\flat$ に制限する（\lean{exists_smul_negLogThetaPart_sub_rescale_eq}）。$z \mapsto \pi_p z$ は次数を保つので、$q_p g - g(\pi_p z) = \pi_p G$ の両辺の次数 $\equiv p+1$ の部分を取れる。$G \in \cO[[T]]$ を $T$ の級数 $\sum_k a_k T^k$（$a_k \in \cO$）に書くと、$T$ は次数 $\equiv 1$ の部分だけを持つので、$T^k$ は次数 $\equiv k$ の部分だけを持つ。よって次数 $\equiv p+1 \equiv i_0$ の部分は $k \equiv i_0$ の項の和で、
 \[
-  q_p\, g^\flat(z) - g^\flat(\pi_p z) = \pi_p\bigl(\lambda' T^{p+1} + T^{p+1+(q_p-1)} H\bigr).
+  q_p\, g^\flat(z) - g^\flat(\pi_p z) = \pi_p\bigl(\lambda' T^{i_0} + T^{i_0+(q_p-1)} H\bigr),\qquad \lambda' = a_{i_0},\ H \in \cO[[T]].
 \]
+$i_0$（\lean{leastFlatDegree}）は $p+1$ と合同な最小の正の次数で、惰性では $p+1$、分岐では $2$。
 \item $z$ を $\varpi z$ にする（\lean{exists_smul_rescale_negLogThetaPart_sub_rescale_eq}）：$T(\varpi z) = \varpi Y$ から
 \[
-  q_p\, g^\flat(\varpi z) - g^\flat(\pi_p\varpi z) = \pi_p\varpi^{p+1}\bigl(\lambda' Y^{p+1} + \varpi^{q_p - 1} R\bigr),\qquad R\ \text{は整}.
+  q_p\, g^\flat(\varpi z) - g^\flat(\pi_p\varpi z) = \pi_p\varpi^{i_0}\bigl(\lambda' Y^{i_0} + \varpi^{q_p - 1} R\bigr),\qquad R = Y^{i_0 + q_p - 1} H(\varpi z)\ \text{は整}.
 \]
-\item 両辺を $c_\varpi q_p$ で割る。ここで $\varpi$ と $c_\varpi$ の大きさが効く。
-\begin{itemize}[nosep]
-\item $\rho_p = v(\pi_p)/(q_p - 1)$ なので $|\varpi^{q_p-1}| = |\pi_p|$。余りの項 $\varpi^{q_p-1}R$ は $\pi_p$ を法として消える。
-\item 惰性では $c_\varpi q_p = (\varpi^{p+1}/p)\,p^2 = \pi_p\varpi^{p+1}$。右辺の因子とちょうど打ち消し合う。
-\end{itemize}
-結果は、すべての $n$ について
+\item 両辺を $-q_p c_\varpi$ で割る（\lean{exists_functional_equation_exponentSeries}）。左辺は $z^n$ の係数で $(q_p - \pi_p^n)[z^n]g^\flat(\varpi z) = -q_p c_\varpi(1 - \pi_p^n/q_p)[z^n]\Xi_1$ なので、$(1 - \pi_p^n/q_p)[z^n]\Xi_1$ になる。右辺には
 \[
-  \Bigl(1 - \frac{\pi_p^{\,n}}{q_p}\Bigr)[z^n]\Xi_1 \equiv \lambda\,[z^n]Y^{p+1} \pmod{\pi_p}
+  u = -\frac{\pi_p\varpi^{i_0}}{q_p c_\varpi}
 \]
-（\lean{exists_functional_equation_exponentSeries}）。
+が掛かる。ここで $\varpi$ と $c_\varpi$ の大きさが効く。
+\begin{itemize}[nosep]
+\item $|u| = 1$（\lean{norm_piPrime_mul_pow_leastFlatDegree_div}）。惰性では $q_p c_\varpi = (\varpi^{p+1}/p)\,p^2 = \pi_p\varpi^{p+1}$ なので、ちょうど $u = -1$。分岐では $u = -\pi_p/\varpi^{p-1}$ で、$|\varpi^{p-1}| = |\pi_p|$ から $|u| = 1$。
+\item $|\varpi^{q_p-1}| = |\pi_p|$（$\rho_p = v(\pi_p)/(q_p - 1)$ だから）。余りの項 $u\varpi^{q_p-1}R$ は $\pi_p$ を法として消える。
+\end{itemize}
+$\lambda = u\lambda'$ とおくと、すべての $n$ について
+\[
+  \Bigl(1 - \frac{\pi_p^{\,n}}{q_p}\Bigr)[z^n]\Xi_1 \equiv \lambda\,[z^n]Y^{i_0} \pmod{\pi_p}.
+\]
 \end{enumerate}
-\interp $\varpi$ の大きさ $\rho_p$ と $c_\varpi = \varpi^{p+1}/p$ は、この割り算がちょうど合うように選ばれている（$\varpi^{q_p-1}$ が $\pi_p$ と同じ大きさ、$c_\varpi q_p$ が $\pi_p\varpi^{p+1}$ と同じ大きさ）と読める。分岐の場合も、大きさとしては同じ関係が成り立つ（$|\varpi^{p-1}| = p^{-1/2} = |\pi_p|$）。
+\textbf{$\lambda$ の式}：$\lambda = u\lambda'$、$\lambda'$ は $\pi_p^{-1}\bigl(q_p g(z) - g(\pi_p z)\bigr)$ を $T$ の級数に書いたときの $T^{i_0}$ の係数。惰性では $\lambda = -\lambda'$。
+
+\interp $\varpi$ の大きさ $\rho_p$ と $c_\varpi = \varpi^{p+1}/p$ は、この割り算がちょうど合うように選ばれている（$\varpi^{q_p-1}$ が $\pi_p$ と同じ大きさ、$q_p c_\varpi$ が $\pi_p\varpi^{i_0}$ と同じ大きさ）と読める。
 
 \subsection{第 3 段：関数方程式を解く}
 
 \begin{itemize}[leftmargin=*]
-\item $n > 2$ では $|\pi_p^n/q_p| < 1$ なので $1 - \pi_p^n/q_p \equiv 1$、よって $[z^n]\Xi_1 \equiv \lambda[z^n]Y^{p+1}$（\lean{norm_coeff_exponentSeries_sub_le}）。$n$ が最小の次数 $i_0$（惰性で $p+1$、分岐で $2$）より小さい項は、$\Xi_1$ に無い（\lean{coeff_exponentSeries_eq_zero_of_lt}）。
-\item 惰性：$\Xi_1$ は整で、$\Xi_1 \equiv \lambda Y^{p+1} \pmod{\pi_p}$（\lean{exists_seriesToCp_eq_exponentSeries_of_inert}）。
-\item 分岐：$n = 2$ では $1 - \pi_p^2/q_p = 1 - (-d)/d = 2$ となって特別に扱い、$\Xi_1 \equiv \lambda(Y^2 - z^2/2)$（\lean{exists_seriesToCp_eq_exponentSeries_of_ramified}）。
-\item 展開（惰性）：$Y \equiv \sum_j z^{p^{2j}}$ から $Y^{p+1} = Y^p Y \equiv \bigl(\sum_{i\ \text{奇数}} z^{p^i}\bigr)\bigl(\sum_{i\ \text{偶数}} z^{p^i}\bigr)$（\lean{C_dvd_pow_sub_primePowerSeries_odd_mul_even}）。積の各項 $z^{p^a}z^{p^b}$ は $(z^{p^e}z)^{p^j}$（$e = |a - b|$ は奇数、$j = \min(a,b)$）なので
+\item $n > 2$ では $|\pi_p^n/q_p| \le |\pi_p|$（惰性で $p^{n-2}$、分岐で $-\pi_p^{n-2}$。\lean{norm_piPrime_pow_div_le}）なので $1 - \pi_p^n/q_p \equiv 1$。よって、$[z^n]\Xi_1$ が整かどうかを知らなくても、$[z^n]\Xi_1 \equiv \lambda[z^n]Y^{i_0}$（\lean{norm_coeff_exponentSeries_sub_le}）。$n < i_0$ の項は $\Xi_1$ に無い（\lean{coeff_exponentSeries_eq_zero_of_lt}）。惰性では $i_0 = p + 1 > 2$ なので、これですべての $n$ が尽きる。
+\item 係数が整な級数と $\pi_p$ を法として合同なら、その級数も整（\lean{exists_seriesToCp_eq_and_C_dvd_sub}）。惰性：$\Xi_1$ は整で、$\Xi_1 \equiv \lambda Y^{p+1} \pmod{\pi_p}$（\lean{exists_seriesToCp_eq_exponentSeries_of_inert}）。
+\item 分岐：$n = 2$ では $1 - \pi_p^2/q_p = 1 - (-d)/d = 2$ となって特別に扱う。$[z^2]Y^2 \equiv 1$ から $2[z^2]\Xi_1 \equiv \lambda$、つまり $[z^2]\Xi_1 \equiv \lambda([z^2]Y^2 - 1/2)$。合わせて $\Xi_1 \equiv \lambda(Y^2 - z^2/2)$（\lean{exists_seriesToCp_eq_exponentSeries_of_ramified}）。
+\item 展開（惰性）：$Y \equiv \sum_j z^{p^{2j}}$ から $Y^{p+1} = Y^p Y \equiv \bigl(\sum_{i\ \text{奇数}} z^{p^i}\bigr)\bigl(\sum_{i\ \text{偶数}} z^{p^i}\bigr)$（\lean{C_dvd_pow_sub_primePowerSeries_odd_mul_even}。剰余体は標数 $p$ なので $Y^p \equiv \sum_j z^{p^{2j+1}}$）。積の各項 $z^{p^a}z^{p^b}$ は $(z^{p^e}z)^{p^j}$（$e = |a - b|$ は奇数、$j = \min(a,b)$）で、各 $(e, j)$ にちょうど一つずつ対応するので
 \[
   \Xi_1 \equiv \lambda \sum_{e\ \text{奇数}}\sum_{j \ge 0} \bigl(z^{p^e} z\bigr)^{p^j} \pmod{\pi_p}
 \]
 （\lean{exists_eq_exponentSeries_dvd_sub_tsum_of_inert}）。一変数では、\textbf{すべての $\lambda_{ej}$ が同じ $\lambda$}。
-\item 展開（分岐）：$Y^2 \equiv (\sum_i z^{p^i})^2$（\lean{C_dvd_sq_sub_primePowerSeries_univ_sq}）から、係数は $\lambda/2$（$e = j = 0$）、$\lambda$（$e = 0$、$j \ge 1$）、$2\lambda$（$e \ge 1$）。
+\item 展開（分岐）：$Y^2 \equiv (\sum_i z^{p^i})^2$（\lean{C_dvd_sq_sub_primePowerSeries_univ_sq}）。$a \ne b$ の項は $z^{p^a}z^{p^b}$ と $z^{p^b}z^{p^a}$ の二回現れ、$a = b$ の項は一回なので、$Y^2 - z^2/2$ の係数は $\lambda/2$（$e = j = 0$）、$\lambda$（$e = 0$、$j \ge 1$）、$2\lambda$（$e \ge 1$）。
 \end{itemize}
 
 \subsection{第 4 段：$\lambda$ は単元（惰性）}
 
-$\Xi_1$ の $z^{p+1}$ の係数は大きさ $1$（\lean{norm_coeff_exponentSeries_eq_one}）。注釈によると、これは $x(z)$ の $z^{p-1}$ の係数の単元倍で、その係数が単元であること（\lean{norm_coeff_taylorVia_translatedX_eq_one}、\src{FrobeniusCongruence.lean} の後半。$x$ の微分の漸化式による）から従う。$\lambda \equiv [z^{p+1}]\Xi_1$ なので $\lambda$ も単元（\lean{isUnit_of_piPrimeInt_dvd_sub}）。\interp 超特異であること（ハッセ不変量のような量）に当たる性質と思われる。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$\Xi_1$ の $z^{p+1}$ の係数}：定義から $[z^{p+1}]\Xi_1 = -(p/\varpi^{p+1})\,\varpi^{p+1} g_{p+1} = -p\,g_{p+1}$（$\varpi$ によらない）。
+\item \textbf{$x$ の係数と結ぶ}：$g'' = g''(0) + x$ の $z^{p-1}$ の係数を比べて $[z^{p-1}]x = (p+1)p\,g_{p+1}$。$p+1$ は単元なので、$|[z^{p+1}]\Xi_1| = |[z^{p-1}]x|$（\lean{norm_coeff_exponentSeries_eq_one}）。
+\item \textbf{$[z^{p-1}]x$ は単元}（\lean{norm_coeff_taylorVia_translatedX_eq_one}、\src{FrobeniusCongruence.lean} の後半）。$h_n = [z^{p-1}]x^n$ とおく。
+  \begin{itemize}[nosep]
+  \item 漸化式：曲線の式 $x'^2 = 4x^3 + a_1^2x^2 + 4x$ から $(x^n x')' = (4n+6)x^{n+2} + (n+1)a_1^2x^{n+1} + (4n+2)x^n$。左辺の $z^{p-1}$ の係数は $p\cdot[z^p](x^n x')$ で、$x^n x' \in \cO[[y]]$ の次数 $p < q_p$ の係数は整だから、$p$ で割り切れる。よって $(4n+6)h_{n+2} + (n+1)a_1^2h_{n+1} + (4n+2)h_n \equiv 0$（剰余体で）。
+  \item $p = 2m+1$ とする。$h_1$ が単元でないと仮定すると、$h_0 = 0$ から始めて、$n + 2 \le m$ の間は $4n + 6 = 2(2n+3)$ が単元（$2n+3 < p$）なので、帰納法で $h_2, \dots, h_m$ もすべて単元でない。
+  \item 一方 $x = z^2 + \cdots$ なので $h_m = [z^{2m}]x^m = 1$。矛盾。
+  \end{itemize}
+\item $\lambda \equiv [z^{p+1}]\Xi_1 \pmod{\pi_p}$（第 3 段の展開で $z^{p+1} = (z^{p}z)^{1}$ の係数は $\lambda$）なので、$\lambda$ も単元（\lean{isUnit_of_piPrimeInt_dvd_sub}）。
+\end{enumerate}
+\interp $[z^{p-1}]x$ が単元であることは、超特異であること（ハッセ不変量のような量）に当たる性質と思われる。
 
 \subsection{まとめ（命題~\ref{prop:one} の証明本体）}
 
-\lean{exists_scaled_formalParam} で $\varpi$、$Y$ を取り、第 1 段で $W$ と $\Xi_1$ を作る。惰性なら第 3・4 段で $\lambda_{ej} = \lambda$（単元）、分岐なら $\lambda_{ej}$ を $\lambda/2$、$\lambda$、$2\lambda$ に振り分ける（\lean{CMLattice.exists_exponent_tsum} の証明、55 行）。
+\lean{exists_scaled_formalParam} で $\varpi$、$Y$ を取り、第 1 段で $W$ と $\Xi_1$ を作る。$\Xi_1(0) = 0$ は、$0 < i_0$ だから。惰性なら第 3・4 段で $\lambda_{ej} = \lambda$（単元）、分岐なら $\lambda_{ej}$ を $\lambda/2$、$\lambda$、$2\lambda$ に振り分ける（\lean{CMLattice.exists_exponent_tsum} の証明、55 行）。
 
 \paragraph{compact との違い。}compact の対応する補題 \lean{CMLattice.exists_formal_parameter}（\src{New/Curve/FormalParameter.lean:125}、124 行）は、$p \ge 13$ を仮定し、$S - S^{q} \equiv X$（grh の $Y$ に当たる）と、三項の正規形 $\psi \equiv u_0X^2 + u_1S^{p+1} + u_2S^{p+q} \pmod\pi$（$u_1$ は惰性で単元）を一つの補題で述べる。New の部分は 4 宣言だけで、フロベニウス合同に当たるもの（\lean{rescale_translate_eq_theta_pow_mul}、\src{Lib/CM/LocalHeight/IsogenyIntegrality}）などは Lib にある。compact では、⓪ の数学的な中身の多くが既知（Lib）の側に入っている。
 
