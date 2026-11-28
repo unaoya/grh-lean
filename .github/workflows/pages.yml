@@ -1,0 +1,45 @@
+# study/ の HTML と PDF を GitHub Pages に公開する。
+# サイトの中身：入口のページ（study/site/index.html）、report/（コードの分析の HTML）、notes/（PDF）。
+name: Deploy study site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - study/site/**
+      - study/report/index.html
+      - study/notes/*.pdf
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/report _site/notes
+          cp -R study/site/. _site/
+          cp study/report/index.html _site/report/
+          cp study/notes/*.pdf _site/notes/
+          touch _site/.nojekyll
+          find _site -type f | sort
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

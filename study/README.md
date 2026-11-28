@@ -8,6 +8,8 @@
 
 ## まず読むもの
 
+ブラウザで読むなら <https://unaoya.github.io/grh-lean/>（下の PDF と HTML を置いたサイト。`main` にプッシュすると `.github/workflows/pages.yml` が作り直す）。
+
 | 目的 | ファイル |
 |---|---|
 | 証明の全体の筋（数学） | [notes/outline-jet.pdf](notes/outline-jet.pdf)：jet の評価を軸にした大枠（下書き）。付録に両版の Lean の場所 |
@@ -37,6 +39,7 @@
 | `data/editions/` | 二つの版の同じ名前の宣言の主張の比べ（型の指紋） |
 | `data/`（直下） | ビルドのログ（`build-*.log`）、公理の表示（`axioms-*.txt`）、二つの版の枝の対応、数論幾何への到達（`lib-arith-reach.txt`）、台帳（`reading-ledger.csv`、`questions.csv`） |
 | `tools/` | 道具（全部読むだけ）。一覧と使い方は [tools/README.md](tools/README.md)。調べるときは、まず `tools/dg.py`（両方の版で `both`） |
+| `site/` | 上のサイトの入口のページ（`index.html`）。サイトには、これと `report/index.html`、`notes/` の PDF を置く |
 | `tools/adhoc/` | 一度だけ実行した作業のスクリプト。今後も使えそうなものは `tools/` の道具にする |
 | `tools/vendor/` | ほかのプロジェクトから写した道具（`PROVENANCE.md`） |
 | `background/lessons-2026-11-27/` | 三つの形式化プロジェクトから洗い出した知見（考え方の出どころ） |
