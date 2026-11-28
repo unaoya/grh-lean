@@ -45,7 +45,7 @@ MAIN = [
      ["jets", "e1proof", "e2proof", "nf", "e3", "e4"]),
     ("概念ごとに見る", "テータ持ち上げ、ヤング図形、ガロア表現の宣言が、どこにどう現れるか", "テータ持ち上げ、下界",
      ["conceptmap", "thetalift", "young", "galoisarith"]),
-    ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討のための節", "（文書には無い）", ["levels", "new", "choose"]),
+    ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討のための節", "（文書には無い）", ["borders", "levels", "new", "choose"]),
 ]
 # 参照のページ
 REF = [
@@ -54,7 +54,7 @@ REF = [
     ("材料と道具", "", "", ["sources"]),
 ]
 SKIP = {"editions", "concept"}
-OPEN = {"overview", "sixparts", "keymap", "conceptmap"}
+OPEN = {"overview", "sixparts", "keymap", "conceptmap", "borders"}
 # ページごとに埋め込むデータ（表を出す節があるものだけ）
 BLOBS = {"index.html": {"d-choose"}, "ref.html": {"d-decls", "d-defs", "d-modules", "d-imports", "d-topdown", "d-steps"}}
 PDFREF = {
@@ -289,6 +289,67 @@ def keymap_sections():
 <li>下界 → 張る理論は、定理 7 個。「目標の空間が 0 でない」と、重複度についての定理（目標の次元 ＝ 一本ずつの持ち上げの源の空間の次元、など）。重複度の部分（2 ファイル）は、張る理論のフォルダにあるが、二次モーメントの議論とは別の内容に見える。</li>
 <li>組み立て → 張る理論は、定理 B の本体。</li>
 </ul>'''
+    bpath = os.path.join(STUDY, "data", ED, "borders.json")
+    if os.path.exists(bpath):
+        B = json.load(open(bpath, encoding="utf-8"))
+        sp = lambda x: esc(x.removeprefix("New."))
+        prow = ""
+        for p in B["parts"]:
+            tot = max(1, p["n_border"])
+            seg = "".join(f'<span class="chip">{esc(k)} {v}</span>' for k, v in p["merge"])
+            prow += (f'<tr><td><b>{esc(p["label"])}</b></td><td class="r">{p["n_thm"]:,}</td><td class="r">{p["n_border"]}</td>'
+                     f'<td class="r">{p["one_user"]}</td><td>{seg}</td></tr>')
+        F = B["foundation"]
+        frow = "".join(f'<tr><td><code>{esc(t["decl"])}</code><div class="dn">{sp(t["module"])}</div></td><td>{"定理" if t["kind"] == "thm" else "定義など"}</td>'
+                       f'<td class="r">{t["n"]}</td><td>{"、".join(esc(x) for x in t["parts"])}</td></tr>' for t in F["top"][:15])
+        fmod = "、".join(f'<code>{esc(m)}</code> {n}' for m, n in F["by_module"][:8])
+        M = B["misplaced"]
+        mpair = "".join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class="r">{n}</td></tr>' for a, b, n in M["pairs"][:10])
+        mrow = "".join(f'<tr><td><code>{esc(t["decl"])}</code><div class="dn">{sp(t["module"])}</div></td><td>{"定理" if t["kind"] == "thm" else "定義など"}</td>'
+                       f'<td class="r">{t["n"]}</td><td>{esc(t["to"])}</td></tr>' for t in M["top"][:15])
+        R = B["free"]
+        rpart = "".join(f'<tr><td>{esc(a)}</td><td class="barc"><div class="bar"><i class="bn" style="width:{100 * n / max(1, t):.0f}%"></i></div></td>'
+                        f'<td class="r">{n:,} / {t:,}（{100 * n / max(1, t):.0f}%）</td></tr>' for a, n, t in R["by_part"])
+        rfol = "".join(f'<tr><td><code>{esc(f)}</code></td><td class="r">{n:,} / {t:,}</td></tr>' for f, n, t in R["by_folder"][:12])
+        D = B["folders"]
+        brow = "".join(f'<tr><td><code>{sp(b["from"])}</code> → <code>{sp(b["to"])}</code></td><td class="r">{b["n"]}</td></tr>' for b in D["back_all"][:16])
+        out["borders"] = f'''<h2>境目と合流点：土台、置き場所、フォルダの輪</h2>
+<p class="lead">コードを整理する場所を探すための集計 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/borders.py</code>）。機械的に拾った候補で、数学の内容は見ていない。部分は「全体の形」の六つの部分。</p>
+<h3>1. 部分の境目の定理と、その合流点</h3>
+<p class="lead"><b>境目の定理</b>＝ある部分の定理で、ほかの部分から直接使われるもの。<b>合流点</b>＝その定理を使う道が全部通る、一番近い宣言（支配木）。宣言ごとに一つ決まるので、宣言のグループ分けに頼らずに「どこで合流するか」が言える。</p>
+<div class="tw"><table class="keys"><thead><tr><th>部分</th><th class="r">定理</th><th class="r">境目の定理</th><th class="r">使う宣言が 1 個だけ</th><th>合流点がある部分</th></tr></thead><tbody>{prow}</tbody></table></div>
+<ul class="how">
+<li>New の定理の 95% は、使う部分が一つだけ。境目の定理は全部で 470 個ほど。</li>
+<li><b>数論幾何と張る理論は、境目が小さい</b>（4 個と 21 個）。数論幾何の 4 個は、下界の一つの定理で合流する。</li>
+<li><b>上界の鎖と jet の評価の境目の定理は、合流点が「組み立て」（主不等式の側）まで上がるものが多い</b>。あちこちの部分から別々に使われている。これが、土台の候補。</li>
+<li>上界の鎖の境目の定理のうち 52 個は、合流点が下界にある。上界のフォルダにあるが、下界の側でまとめて使われている。</li>
+</ul>
+<h3>2. 土台の候補</h3>
+<p class="lead">自分の部分の外の、二つ以上の部分から使われ、合流点が「組み立て」まで上がる宣言：{F["n"]} 個。多いモジュール：{fmod}。</p>
+<div class="tw"><table><thead><tr><th>宣言</th><th>種類</th><th class="r">使う宣言</th><th>使う部分（自分の部分のほか）</th></tr></thead><tbody>{frow}</tbody></table></div>
+<p class="lead">対象の定義のフォルダ（<code>UpperBound.Objects</code>）と、体と素点のフォルダ（<code>Derivatives.Field</code>）に集まっている。「全体の形」で見た、土台が独立していないという点と合う。</p>
+<h3>3. 置き場所の候補</h3>
+<p class="lead">使う宣言が全部、置いてある部分とは別の一つの部分にある宣言：{M["n"]} 個。</p>
+<div class="two"><div><div class="tw"><table><thead><tr><th>置いてある部分</th><th>使う部分</th><th class="r">宣言</th></tr></thead><tbody>{mpair}</tbody></table></div></div>
+<div><div class="tw"><table><thead><tr><th>宣言</th><th>種類</th><th class="r">使う宣言</th><th>使う部分</th></tr></thead><tbody>{mrow}</tbody></table></div></div></div>
+<h3>4. データによらない宣言</h3>
+<p class="lead">New の宣言のうち、主張にも中身にも、パラメータ <code>Parameters</code> もデータ <code>Data</code> も（推移的にも）現れないもの：<b>{R["n"]:,} / {R["n_new"]:,}（{100 * R["n"] / R["n_new"]:.0f}%）</b>。「New にあるが、この証明のデータによらない一般の形で書かれている」ものの目安。Lib と New の切り分けを考える材料。</p>
+<div class="two"><div><div class="tw"><table class="keys"><thead><tr><th>部分</th><th>割合</th><th class="r">データによらない / 全部</th></tr></thead><tbody>{rpart}</tbody></table></div></div>
+<div><div class="tw"><table><thead><tr><th>フォルダ</th><th class="r">データによらない / 全部</th></tr></thead><tbody>{rfol}</tbody></table></div></div></div>
+<ul class="how">
+<li><b>張る理論は、95% がデータによらない</b>。二次モーメントの評価のほとんどは、一般の形で書かれていて、この証明のデータに当てるのは最後だけ。</li>
+<li>数論幾何（79%）、上界の鎖（60%）、下界（50%）にも、データによらない宣言が多い。例外的な素数の単因子の議論（<code>UpperBound.ElementaryDivisors</code>）は、全部がデータによらない。</li>
+<li>「データによらない」ことは、「既知の一般論である」ことを意味しない。この証明のために新しく書かれた、一般の形の補題も含む。</li>
+</ul>
+<h3>5. フォルダの輪と、理想の並びに逆らう辺</h3>
+<p class="lead">New のフォルダ（三段目まで。{D["n"]} 個）の間の依存を見ると、{len(D["sccs"][0]) if D["sccs"] else 0} 個のフォルダが一つの輪になっている。ところが、フォルダを理想の並び（土台 → jet の評価 → 上界 → 下界 → 張る理論 → 数論幾何 → 主不等式）に置くと、<b>並びに逆らう辺は {D["n_back_all"]} 組、宣言の辺で {D["back_all_total"]} 本だけ</b>（フォルダをまたぐ辺 {D["total_all"]:,} 本のうち。定理だけなら {D["n_back"]} 組、{D["back_total"]} 本）。輪は、少数の辺でできている。</p>
+<div class="tw"><table><thead><tr><th>逆らう辺（使う側 → 使われる側）</th><th class="r">宣言の辺</th></tr></thead><tbody>{brow}</tbody></table></div>
+<ul class="how">
+<li>ファイルの間には、もとから輪は無い（Lean が import の輪を許さない）。輪があるのは、フォルダの水準だけ。</li>
+<li><code>Reduction.Data → Derivatives.Field</code>：データの定義が、jet の評価のフォルダにある体と素点の事実を使う。体と素点は、土台に置くべきもの。</li>
+<li><code>Determinant.* → Spanning.Multiplicities</code>：下界が、張る理論のフォルダにある重複度の定理を使う。重複度の部分は、置き場所だけが張る理論になっている可能性がある。</li>
+<li><code>UpperBound.Size → Reduction.PrimeSums</code>、<code>Derivatives.Sharpness → UpperBound.Size</code>：素数の和の定義と性質が、主不等式の側と上界の側に分かれて置かれている。</li>
+</ul>'''
     return out
 
 
@@ -425,9 +486,9 @@ def title_of(inner):
 def block(sid, inner, lazy):
     """一つのもとの節の中身（見出しを除く）。図は、開いたときに描く。"""
     inner = prefix_ids(re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S))
-    if sid not in ("keymap", "conceptmap", "overview", "sixparts"):
+    if sid not in ("keymap", "conceptmap", "overview", "sixparts", "borders"):
         inner = concise(sid, inner)
-    if sid not in ("keymap", "conceptmap", "choose", "sixparts"):
+    if sid not in ("keymap", "conceptmap", "choose", "sixparts", "borders"):
         inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
@@ -561,6 +622,7 @@ table.heat td.hc { text-align: right; font-size: .78em; padding: 3px 4px; font-v
   background: color-mix(in srgb, var(--der) calc(var(--a) * 85%), transparent); }
 table.heat td:first-child { min-width: 14em; }
 table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
+.chip { display: inline-block; margin: 0 .4em .2em 0; padding: 0 .5em; border: 1px solid var(--line); border-radius: 999px; font-size: .85em; }
 .exmark { outline: 2px solid var(--ai); padding: 0 .3em; }
 """
 
