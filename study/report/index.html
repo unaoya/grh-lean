@@ -122,7 +122,7 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <div class="edall" role="group" aria-label="全部の節の版"><span>全部の節：</span><button class="edb" data-all="grh">grh</button><button class="edb" data-all="grh-compact">compact</button></div>
 
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  <a href="#concept">概念の木</a><a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  <a href="#concept">概念の木</a><a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -5229,6 +5229,164 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <div class="tw"><table class=""><thead><tr><th class="">フォルダ </th><th class="r">宣言 </th><th class="">主なモジュール </th><th class="r">入口の数 </th><th class="">主な入口（モジュール） </th></tr></thead><tbody><tr><td class="">Lib.GaloisRep</td><td class="r">246</td><td class="">Lib.GaloisRep.BaseChange.BaseChangePlaces 37、Lib.GaloisRep.Pseudocharacter.SemisimpleReps 19、Lib.GaloisRep.Pseudocharacter.FibreSum 17、Lib.GaloisRep.WeightCongruence.WeightCongruence 17</td><td class="r">36</td><td class=""><code>Data.occurringLabels_subsingleton</code>（New.GaloisRep.LabelUniqueness）、<code>isFiniteTypeAt_char</code>（Lib.PadicHodge.Characters.LocalCharacters）、<code>Model.exists_galois_rep</code>（Lib.Cohomology.PointClass.GaloisRep）、<code>local_clauses_twist</code>（Lib.PadicHodge.Characters.UnramifiedPeriods）、<code>local_clauses_of_trace_limit</code>（Lib.PadicHodge.Limit.LocalLimit）、<code>local_clauses_of_retract</code>（Lib.PadicHodge.Characters.UnramifiedPeriods）</td></tr><tr><td class="">Lib.PadicHodge</td><td class="r">555</td><td class="">Lib.PadicHodge.PeriodRings.AmaxStructure 75、Lib.PadicHodge.WachKisin.HodgeFrame 67、Lib.PadicHodge.PeriodRings.Ainf 47、Lib.PadicHodge.PeriodRings.ThetaKernel 47</td><td class="r">264</td><td class=""><code>ellAdicCohom.isCrystalline_and_linearFrob_rel</code>（Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology）、<code>exists_crysPeriodAlgebra</code>（Lib.PadicComparison.Crystalline.CrystallineEtale）、<code>exists_twist_algHeckeChar</code>（Lib.GaloisRep.Division.MultiplicityFreeSum）、<code>IsEigenQuotient.isCrystalline</code>（Lib.Shimura.Eigenspace.EigenQuotient）、<code>exists_rep_of_cuspidal_type</code>（Lib.GaloisRep.Main.SeedRepresentation）、<code>IsEigenQuotient.exists_word_kill_of_jump_eq_zero</code>（Lib.Shimura.Eigenspace.EigenQuotient）</td></tr><tr><td class="">Lib.PadicComparison</td><td class="r">337</td><td class="">Lib.PadicComparison.Descent.ReductionModP 58、Lib.PadicComparison.Completion.RootSystems 39、Lib.PadicComparison.HodgeTate.GenericFibreTests 37、Lib.PadicComparison.Duality.IntegrationOverLine 33</td><td class="r">100</td><td class=""><code>projSpace.exists_hodgeTateMap_pointClass_line</code>（Lib.Cohomology.PointClass.LinePointClass）、<code>projSpace.hodgeTateMap_pointClass_ne_zero</code>（Lib.Cohomology.PointClass.ProjectivePointClass）、<code>hodgeTateMap_symbolClass</code>（Lib.Cohomology.PointClass.LinePointClass）、<code>isCohomEquiv_gluing_generic</code>（Lib.Cohomology.ProjectiveLine.PerfectLine）、<code>CutsOutLocus.IsNoetherNormalization.pullback_injective</code>（Lib.Cohomology.ProjectiveLine.NormalizationPullback）、<code>thickeningOver.shortExact_oneSubMu</code>（Lib.Cohomology.PointClass.LinePointClass）</td></tr><tr><td class="">Lib.Cohomology</td><td class="r">788</td><td class="">Lib.Cohomology.ProperBaseChange.ValuativeDensity 79、Lib.Cohomology.Duality.Contraction 78、Lib.Cohomology.Hodge.CupProduct 56、Lib.Cohomology.Etale.Defs 51</td><td class="r">296</td><td class=""><code>finite_and_primitive_comparison</code>（Lib.PadicComparison.Primitive.PrimitiveComparison）、<code>IdealFamily.exists_move_kernel</code>（Lib.PadicComparison.Duality.MovingKernel）、<code>ComparedTheory.isGood_topPoints_of_surjective</code>（Lib.PadicComparison.Duality.IntegrationOverLine）、<code>HodgeTatePair.contractionPow_cup</code>（Lib.PadicComparison.HodgeTate.HodgeTateMap）、<code>ComparedTheory.isGood_of_integrate_params</code>（Lib.PadicComparison.Duality.IntegrationOverLine）、<code>exists_period_map</code>（Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology）</td></tr><tr><td class="">Lib.Shimura</td><td class="r">912</td><td class="">Lib.Shimura.Uniformisation.LieExponential 65、Lib.Shimura.ThetaModuli.ThetaTorus 54、Lib.Shimura.Uniformisation.HolomorphicFamily 54、Lib.Shimura.AbelianScheme.ThetaFamily 49</td><td class="r">160</td><td class=""><code>Model.isNullHecke_of_isNullFamily</code>（Lib.General.Geometry.Lefschetz）、<code>exists_rep_of_cuspidal_type</code>（Lib.GaloisRep.Main.SeedRepresentation）、<code>Space.exists_entireTheta_eq</code>（Lib.Weil.Construction.FockThetaFunctions）、<code>Model.exists_galois_rep</code>（Lib.Cohomology.PointClass.GaloisRep）、<code>IsAppellHumbert.exists_apply_ne_zero</code>（Lib.CM.Sigma.SigmaFunction）、<code>IsAppellHumbert.finrank_thetaSpace_nsmul</code>（Lib.CM.Sigma.SigmaFunction）</td></tr><tr><td class="">Lib.ClassField</td><td class="r">627</td><td class="">Lib.ClassField.Places.GaloisDefs 44、Lib.ClassField.HeckeL.EulerProduct 42、Lib.ClassField.HeckeCharacter.LineParabolic 40、Lib.ClassField.Places.CyclotomicCharacter 29</td><td class="r">567</td><td class=""><code>avatarCompatAt_of_stablyUnram</code>（Lib.GaloisRep.Main.AvatarCompatibility）、<code>Attached.local_global_of_eigencharacter</code>（Lib.GaloisRep.LocalGlobal.EigencharCompatibility）、<code>exists_quadratic_step</code>（Lib.GaloisRep.Main.AttachedDeterminant）、<code>sphericalCompat_of_odd</code>（Lib.GaloisRep.Main.AvatarCompatibility）、<code>IsWeakBaseChange.exists_attached_descent</code>（Lib.GaloisRep.Main.AttachedDeterminant）、<code>Attached.isLabelledAt</code>（Lib.GaloisRep.LocalGlobal.LabelCompatibility）</td></tr><tr><td class="">Lib.CM</td><td class="r">195</td><td class="">Lib.CM.Sigma.CurveTheta 71、Lib.CM.LocalHeight.IntegralParameter 39、Lib.CM.Sigma.SigmaFunction 27、Lib.CM.Sigma.PadicSeriesDefs 20</td><td class="r">40</td><td class=""><code>CMLattice.exists_formal_parameter</code>（New.Curve.FormalParameter）、<code>CMLattice.jet_theta_prod_integral</code>（New.Curve.FormalParameter）、<code>Parameters.exists_isJetConjugate_generator</code>（New.Curve.ConjugateGenerator）、<code>Parameters.exists_finitePart_of_isTightFrame</code>（New.Curve.FrameSections）、<code>Parameters.norm_jetSeries_le</code>（New.Curve.ConjugatesOfJets）、<code>Parameters.thetaProducts_normal_form</code>（New.Curve.ThetaProducts）</td></tr><tr><td class="">New.Selmer</td><td class="r">31</td><td class="">New.Selmer.FitTwists 30、New.Selmer.LevelPlacesChosen 1</td><td class="r">18</td><td class=""><code>Data.trace_heckeOnGood_eq</code>（New.Trace.GoodFormTransfer）、<code>Data.occurringLabels_subsingleton</code>（New.GaloisRep.LabelUniqueness）、<code>Data.auxLift_principalRep</code>（New.Exchange.CharacterLiftNorm）、<code>Data.inner_auxLift</code>（New.Exchange.CharacterLiftNorm）、<code>Data.exists_isSphericalWith_iota</code>（New.Exchange.CharacterLiftNorm）、<code>Data.hasRigidLabels_spaceW</code>（New.Trace.LabelRigidity）</td></tr></tbody></table></div></div></details>
 </div>
 </section>
+<section id="deduction">
+<h2>主不等式を出す段：上界と下界の不等式から </h2>
+<div class="edbar" role="group" aria-label="この節の版"><button class="edb" data-sec="deduction" data-show="grh" aria-pressed="true">grh</button><button class="edb" data-sec="deduction" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>
+<div class="ed" data-ed="grh" data-sec="deduction" id="grh--deduction">
+<p class="lead">上界と下界の不等式の証明は箱として扱い、その二つから主不等式を出す証明（推論の段）だけについて、使う宣言と依存を出した <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/deduction_layer.py</code>）。「推論の段だけ」は、主不等式の閉包のうち上界・下界のどちらの閉包にも入らない宣言。役割の「共有」は、上界・下界の閉包にも入る補題。</p>
+<div class="md"><p>主不等式 <code>New.star_inequality</code>（<code>New/Reduction/MainInequality.lean:87</code>）：m·rem ≤ fa(log b)⁵。</p>
+<ul><li>上界の不等式は<b>一つの宣言になっていない</b>。主不等式の証明の中で、A(a) <code>span_short_integralRamified_eq_top</code>（短い形式が張る）、A(b) <code>indexLe_normalizedPoincare</code>（指数）、B <code>enough_forms</code>（十分な数の形式）を組み合わせ、族を選び（Mathlib の <code>exists_fun_fin_finrank_span_eq</code>）、余体積と指数に直す（<code>TwistedLattice.covolumeLe_of_normSqAt_le</code>、<code>TwistedLattice.IndexLe.mono</code>）。</li><li>下界の不等式は <code>New.Data.integral_forms_long</code>（<code>New/Determinant/Twist/LongForms.lean:214</code>）：一次独立な族 y が n ≥ (1−4/b²)d、指数 ≤ δ、余体積 ≤ c を満たせば d(main − 3L) ≤ c + 2δ。</li><li>比べると main が消える。足りない次元の分 n(main+L) ≤ d(main+L) に main ≥ 0（<code>mainAmount_nonneg</code>）を使う。この段だけが使う宣言の多くは、その証明（素数の和の粗い評価）。</li></ul>
+<p>上界・下界の不等式の中には入らない。上界の側は下界の根を使わず、下界の側も上界の根を使わない</p>
+<p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。）</p>
+<h5>主不等式が直接使う定理</h5>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">モジュール </th><th class="">役割 </th></tr></thead><tbody><tr><td class=""><code>New.CMType.toIsCMField</code></td><td class="">Lib.Adelic.Adeles.Basic</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.CMType.toNumberField</code></td><td class="">Lib.Adelic.Adeles.Basic</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.HasLogBound.pos</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.enough_forms</code></td><td class="">New.Reduction.ShortAndEnough</td><td class="">上界の根</td></tr><tr><td class=""><code>New.Data.hasGap_signsY_paramW</code></td><td class="">New.UpperBound.Objects.Rows</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.hasLogBound_add</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.hasLogBound_f</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.hasLogBound_mul</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.indexLe_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough</td><td class="">上界の根</td></tr><tr><td class=""><code>New.Data.integral_forms_long</code></td><td class="">New.Determinant.Twist.LongForms</td><td class="">下界の根</td></tr><tr><td class=""><code>New.Data.le_constantBound</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.le_of_hasLogBound</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.mainAmount_nonneg</code></td><td class="">New.Reduction.PrimeSums</td><td class="">推論の段だけ</td></tr><tr><td class=""><code>New.Data.normSqAt_targetLattice</code></td><td class="">New.Reduction.IntegralTargetForms</td><td class="">共有（下界）</td></tr><tr><td class=""><code>New.Data.scale_inequalities</code></td><td class="">New.Reduction.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>New.Data.span_short_integralRamified_eq_top</code></td><td class="">New.Reduction.ShortAndEnough</td><td class="">上界の根</td></tr><tr><td class=""><code>New.TwistedLattice.IndexLe.mono</code></td><td class="">New.Reduction.Lattices.TwistedLattice</td><td class="">推論の段だけ</td></tr><tr><td class=""><code>New.TwistedLattice.covolumeLe_of_normSqAt_le</code></td><td class="">New.Reduction.Lattices.TwistedLattice</td><td class="">共有（下界）</td></tr><tr><td class=""><code>New.isIntegral_rat</code></td><td class="">Lib.Adelic.Adeles.Basic</td><td class="">共有（上界・下界）</td></tr></tbody></table></div>
+<h5>推論の段だけが使う宣言（上界・下界の閉包の外）</h5>
+<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">モジュール </th><th class="">種類 </th><th class="">使う（この中の） </th></tr></thead><tbody><tr><td class=""><code>New.Data.card_aPlaces</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>Parameters.card_placeClass_eq_one_eq_towerDeg</code></td></tr><tr><td class=""><code>New.Data.directionAmount_mem_Icc</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>card_aPlaces</code>、<code>jetSize_sub_primeSum_mem_Icc</code>、<code>towerDeg_le_card_bPlaces_mul</code></td></tr><tr><td class=""><code>New.Data.jetSize_sub_primeSum_mem_Icc</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>primeSum_mem_Icc</code></td></tr><tr><td class=""><code>New.Data.lambdaKResidueClass_mul_posPart_le_ite</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>lambdaKResidueClass_le_two_mul_vonMangoldt</code></td></tr><tr><td class=""><code>New.Data.le_mainAmount</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>card_aPlaces</code>、<code>directionAmount_mem_Icc</code></td></tr><tr><td class=""><code>New.Data.mainAmount_nonneg</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>le_mainAmount</code></td></tr><tr><td class=""><code>New.Data.primeSum_le</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>lambdaKResidueClass_mul_posPart_le_ite</code>、<code>sum_vonMangoldt_div_le</code></td></tr><tr><td class=""><code>New.Data.primeSum_mem_Icc</code></td><td class="">New.Reduction.PrimeSums</td><td class="">thm</td><td class=""><code>primeSum_le</code>、<code>lambdaKResidueClass_nonneg</code></td></tr><tr><td class=""><code>New.Data.towerDeg_le_card_bPlaces_mul</code></td><td class="">New.Reduction.Data.AdmissibleData</td><td class="">thm</td><td class="">—</td></tr><tr><td class=""><code>New.Parameters.card_placeClass_eq_one_eq_towerDeg</code></td><td class="">New.Reduction.Data.FieldsAndPlaces</td><td class="">thm</td><td class="">—</td></tr><tr><td class=""><code>New.TwistedLattice.IndexLe.mono</code></td><td class="">New.Reduction.Lattices.TwistedLattice</td><td class="">thm</td><td class="">—</td></tr><tr><td class=""><code>New.lambdaKResidueClass_le_two_mul_vonMangoldt</code></td><td class="">New.Reduction.Zeros.PrimeError</td><td class="">thm</td><td class=""><code>one_sub_chiK_mem_Icc</code></td></tr><tr><td class=""><code>New.lambdaKResidueClass_nonneg</code></td><td class="">New.Reduction.Zeros.PrimeError</td><td class="">thm</td><td class=""><code>one_sub_chiK_mem_Icc</code></td></tr><tr><td class=""><code>New.one_sub_chiK_mem_Icc</code></td><td class="">New.Reduction.Zeros.PrimeError</td><td class="">thm</td><td class="">—</td></tr><tr><td class=""><code>New.star_inequality</code></td><td class="">New.Reduction.MainInequality</td><td class="">thm</td><td class=""><code>mainAmount_nonneg</code>、<code>TwistedLattice.IndexLe.mono</code></td></tr><tr><td class=""><code>New.sum_vonMangoldt_div_le</code></td><td class="">New.Reduction.Zeros.PrimeError</td><td class="">thm</td><td class="">—</td></tr></tbody></table></div>
+<h5>図</h5>
+<p>主不等式（二重枠）から、上界の根・下界の根（台形）と、推論の段だけが使う補題へ。尺度の比較（<code>le_of_hasLogBound</code> など）とインスタンスは省いた（上の表にはある）。</p>
+<pre class="mermaid">flowchart TD
+  n0["card_aPlaces"]
+  n1["directionAmount_mem_Icc"]
+  n2[/"enough_forms"/]
+  n3["exp_logB"]
+  n4["hasGap_signsY_paramW"]
+  n5[/"indexLe_normalizedPoincare"/]
+  n6[\"integral_forms_long"\]
+  n7["jetSize_mem_Icc"]
+  n8["jetSize_sub_primeSum_mem_Icc"]
+  n9["lambdaKResidueClass_mul_posPart_le_ite"]
+  n10["le_mainAmount"]
+  n11["mainAmount_nonneg"]
+  n12["normSqAt_targetLattice"]
+  n13["primeSum_le"]
+  n14["primeSum_mem_Icc"]
+  n15[/"span_short_integralRamified_eq_top"/]
+  n16["towerDeg_le_card_bPlaces_mul"]
+  n17["weight_eq"]
+  n18["weight_le_b"]
+  n19["weight_mem_Icc"]
+  n20["Parameters.card_placeClass_eq_one_eq_towerDeg"]
+  n21["Parameters.numInfPlaces_E"]
+  n22["TwistedLattice.IndexLe.mono"]
+  n23["TwistedLattice.covolumeLe_of_normSqAt_le"]
+  n24["lambdaKResidueClass_le_two_mul_vonMangoldt"]
+  n25["lambdaKResidueClass_nonneg"]
+  n26["one_sub_chiK_mem_Icc"]
+  n27[["star_inequality"]]
+  n28["sum_vonMangoldt_div_le"]
+  n0 --&gt; n20
+  n1 --&gt; n0
+  n1 --&gt; n3
+  n1 --&gt; n8
+  n1 --&gt; n16
+  n1 --&gt; n17
+  n1 --&gt; n18
+  n8 --&gt; n7
+  n8 --&gt; n14
+  n9 --&gt; n19
+  n9 --&gt; n24
+  n10 --&gt; n0
+  n10 --&gt; n1
+  n11 --&gt; n10
+  n13 --&gt; n9
+  n13 --&gt; n28
+  n14 --&gt; n13
+  n14 --&gt; n25
+  n20 --&gt; n21
+  n24 --&gt; n26
+  n25 --&gt; n26
+  n27 --&gt; n2
+  n27 --&gt; n4
+  n27 --&gt; n5
+  n27 --&gt; n6
+  n27 --&gt; n11
+  n27 --&gt; n12
+  n27 --&gt; n15
+  n27 --&gt; n22
+  n27 --&gt; n23
+  class n0 ded
+  class n1 ded
+  class n2 up
+  class n3 shared
+  class n4 shared
+  class n5 up
+  class n6 lo
+  class n7 shared
+  class n8 ded
+  class n9 ded
+  class n10 ded
+  class n11 ded
+  class n12 shared
+  class n13 ded
+  class n14 ded
+  class n15 up
+  class n16 ded
+  class n17 shared
+  class n18 shared
+  class n19 shared
+  class n20 ded
+  class n21 shared
+  class n22 ded
+  class n23 shared
+  class n24 ded
+  class n25 ded
+  class n26 ded
+  class n27 star
+  class n28 ded
+  classDef star stroke-width:3px
+  classDef up stroke-dasharray:4 2
+  classDef lo stroke-dasharray:1 2
+  classDef shared opacity:0.7</pre></div>
+</div>
+<div class="ed" data-ed="grh-compact" data-sec="deduction" id="cmp--deduction" hidden>
+<p class="lead">上界と下界の不等式の証明は箱として扱い、その二つから主不等式を出す証明（推論の段）だけについて、使う宣言と依存を出した <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/deduction_layer.py</code>）。「推論の段だけ」は、主不等式の閉包のうち上界・下界のどちらの閉包にも入らない宣言。役割の「共有」は、上界・下界の閉包にも入る補題。</p>
+<div class="md"><p>主不等式 <code>star_inequality</code>（<code>New/Main.lean:121</code>）：m·rem ≤ (log b)²·fa(log b)³。</p>
+<ul><li>上界の不等式は <code>Data.exists_family_covolumeSq_le</code>（<code>New/Endgame/LongForms.lean:78</code>）：A（<code>Data.short_forms</code>）と B（<code>Data.enough_forms</code>）をまとめ、n ≥ (1−4/b²)d 個の一次独立な族で、指数 ≤ 5d log(1+b²)·fa log³b、余体積 ≤ exp(n(main − m·rem + L)) のものがある。</li><li>下界の不等式は <code>Data.integral_forms_long</code>（<code>New/Endgame/LongForms.lean:63</code>）：同じ形の族について d(main − 3L) ≤ V + 2δ。</li><li>主不等式の証明は算数だけ。足りない次元の分は、main ≥ 0 ではなく粗い評価 |main| + m|rem| ≤ b²x⁹⁹（<code>abs_mainHeight_add_remainder_le</code>）で処理する。</li></ul>
+<p>上界・下界の不等式の中には入らない。上界の側は下界の根を使わず、下界の側も上界の根を使わない</p>
+<p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。）</p>
+<h5>主不等式が直接使う定理</h5>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">モジュール </th><th class="">役割 </th></tr></thead><tbody><tr><td class=""><code>Data.HasLogBound.pos</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.abs_mainHeight_add_remainder_le</code></td><td class="">New.Endgame.ShortAndEnough</td><td class="">推論の段だけ</td></tr><tr><td class=""><code>Data.c_ge</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.exists_family_covolumeSq_le</code></td><td class="">New.Endgame.LongForms</td><td class="">上界の根</td></tr><tr><td class=""><code>Data.finrank_rows_ne_zero</code></td><td class="">New.Filling.FillingTheorem</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.hasGap_signsY_paramW</code></td><td class="">New.Trace.GoodIdempotent</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.hasLogBound_add</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.hasLogBound_f</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.hasLogBound_mul</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.integral_forms_long</code></td><td class="">New.Endgame.LongForms</td><td class="">下界の根</td></tr><tr><td class=""><code>Data.le_of_hasLogBound</code></td><td class="">New.Data.Magnitudes</td><td class="">共有（上界・下界）</td></tr><tr><td class=""><code>Data.scale</code></td><td class="">New.Data.AdmissibleData</td><td class="">共有（上界・下界）</td></tr></tbody></table></div>
+<h5>推論の段だけが使う宣言（上界・下界の閉包の外）</h5>
+<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">モジュール </th><th class="">種類 </th><th class="">使う（この中の） </th></tr></thead><tbody><tr><td class=""><code>Data.abs_mainHeight_add_remainder_le</code></td><td class="">New.Endgame.ShortAndEnough</td><td class="">thm</td><td class=""><code>lambdaClass_nonneg_and_abs_le</code></td></tr><tr><td class=""><code>lambdaClass_nonneg_and_abs_le</code></td><td class="">New.Endgame.PrimeError</td><td class="">thm</td><td class="">—</td></tr><tr><td class=""><code>star_inequality</code></td><td class="">New.Main</td><td class="">thm</td><td class=""><code>abs_mainHeight_add_remainder_le</code></td></tr></tbody></table></div>
+<h5>図</h5>
+<p>主不等式（二重枠）から、上界の根・下界の根（台形）と、推論の段だけが使う補題へ。尺度の比較（<code>le_of_hasLogBound</code> など）とインスタンスは省いた（上の表にはある）。</p>
+<pre class="mermaid-later">flowchart TD
+  n0["abs_mainHeight_add_remainder_le"]
+  n1[/"exists_family_covolumeSq_le"/]
+  n2["finrank_rows_ne_zero"]
+  n3["hasGap_signsY_paramW"]
+  n4[\"integral_forms_long"\]
+  n5["nominalWeight_nonneg"]
+  n6["scale"]
+  n7["Parameters.exists_isJetConjugate_generator"]
+  n8["lambdaClass_nonneg_and_abs_le"]
+  n9[["star_inequality"]]
+  n0 --&gt; n5
+  n0 --&gt; n6
+  n0 --&gt; n7
+  n0 --&gt; n8
+  n9 --&gt; n0
+  n9 --&gt; n1
+  n9 --&gt; n2
+  n9 --&gt; n3
+  n9 --&gt; n4
+  n9 --&gt; n6
+  class n0 ded
+  class n1 up
+  class n2 shared
+  class n3 shared
+  class n4 lo
+  class n5 shared
+  class n6 shared
+  class n7 shared
+  class n8 ded
+  class n9 star
+  classDef star stroke-width:3px
+  classDef up stroke-dasharray:4 2
+  classDef lo stroke-dasharray:1 2
+  classDef shared opacity:0.7</pre></div>
+</div>
+</section>
 <section id="arith">
 <h2>数論幾何はどこから届くか </h2>
 <div class="edbar" role="group" aria-label="この節の版"><button class="edb" data-sec="arith" data-show="grh" aria-pressed="true">grh</button><button class="edb" data-sec="arith" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>
@@ -5305,7 +5463,24 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <div class="md"><h4>余体積に関わる宣言の分布と依存（grh）</h4>
 <p><code>study/data/grh/slice-twisted-lattice.md</code>（<code>study/tools/slice_report.py</code>）による。</p>
 <ul><li>抽象的な道具は名前空間 <code>TwistedLattice</code> の 40 宣言（定義 18、定理 22）で、<b>全部が一つのファイル</b> <code>New/Reduction/Lattices/TwistedLattice.lean</code> に在る。</li><li>具体的な格子は <code>Data.targetLattice</code> 一つ（<code>New/Reduction/IntegralTargetForms.lean</code>）。</li><li>名前空間の外で、主張に余体積・指数・体積などが現れる宣言は 8 個だけ（<code>targetLattice</code> とその性質 4、定理 A(b) の側 3、定理 C）。</li></ul>
-<p>``<code> star_inequality ├─［上界・余体積］ covolumeLe_of_normSqAt_le（ハダマール。閉包 31） │      ← 材料：形式の長さ 定理 A(a) span_short_…（New 4,054） ├─［指数］ IndexLe.mono、定理 A(b) indexLe_normalizedPoincare（New 3,964） │      → indexLe_card_mul（閉包 26）→ indexLe_of_colengthDvd ├─ 定理 B enough_forms └─［下界］ 定理 C integral_forms_long（New 7,864） └─ covolume_add_index_nonneg（閉包 88）= 積公式の議論 ├─ CovolumeLe.norm_map_det_gram_le、CovolumeLe.sumElim ├─ heightLe_pow_mul_det_gram ← norm_pow_mul_det_gram_le │     ← exists_matrix_elim_mem_lattice、norm_det_mul_det_gram_le_one │          ← norm_inner_le_one（整なベクトルの内積は整） └─ volume_ne_zero C が渡す材料： ・補助の形式 z：exists_span_isAuxiliaryForm_eq_top（New 2,163） ・素数ごとのひねりと体積の比の高さ： exists_hasSmallRatios_heightLe_liftDeterminant_div（New 6,954） heightLe_chainDeterminant_one_div（New 1,321） </code>``</p>
+<pre>star_inequality
+├─［上界・余体積］ covolumeLe_of_normSqAt_le（ハダマール。閉包 31）
+│      ← 材料：形式の長さ 定理 A(a) span_short_…（New 4,054）
+├─［指数］ IndexLe.mono、定理 A(b) indexLe_normalizedPoincare（New 3,964）
+│      → indexLe_card_mul（閉包 26）→ indexLe_of_colengthDvd
+├─ 定理 B enough_forms
+└─［下界］ 定理 C integral_forms_long（New 7,864）
+       └─ covolume_add_index_nonneg（閉包 88）= 積公式の議論
+            ├─ CovolumeLe.norm_map_det_gram_le、CovolumeLe.sumElim
+            ├─ heightLe_pow_mul_det_gram ← norm_pow_mul_det_gram_le
+            │     ← exists_matrix_elim_mem_lattice、norm_det_mul_det_gram_le_one
+            │          ← norm_inner_le_one（整なベクトルの内積は整）
+            └─ volume_ne_zero
+       C が渡す材料：
+         ・補助の形式 z：exists_span_isAuxiliaryForm_eq_top（New 2,163）
+         ・素数ごとのひねりと体積の比の高さ：
+             exists_hasSmallRatios_heightLe_liftDeterminant_div（New 6,954）
+             heightLe_chainDeterminant_one_div（New 1,321）</pre>
 <p><b>観察。</b>余体積の議論そのもの（ハダマールの上界と積公式の下界）は 100 宣言ほどの軽い層で、普通の格子の「整数のグラム行列式は $1$ 以上」の一般化。<b>重いのは材料</b>：上界は形式が短いこと（A(a)）、下界は体積の比の高さ（C の大部分）。</p>
 <h4>上界と下界の性格（宣言の数つき、grh）</h4>
 <div class="tw"><table class=""><thead><tr><th class=""> </th><th class="">上界（A・B） </th><th class="">下界（C） </th></tr></thead><tbody><tr><td class="">性格</td><td class="">短いベクトルを作る（構成。ミンコフスキー型）</td><td class="">格子の余体積を下から抑える（評価）</td></tr><tr><td class="">余体積の扱い</td><td class="">ハダマールで機械的に（31 宣言）</td><td class="">積公式（88 宣言）＋体積の比の高さ</td></tr><tr><td class="">中身の重さ</td><td class="">形式が短いこと（A(a)、New 4,054）</td><td class="">ひねりとの体積の比（New 6,954）</td></tr><tr><td class="">主項 main の出どころ</td><td class="">合成持ち上げの大きさの評価（推測）</td><td class="">体積の比の高さ（推測）</td></tr></tbody></table></div>
@@ -5373,7 +5548,24 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <div class="md"><h4>余体積に関わる宣言の分布と依存（grh）</h4>
 <p><code>study/data/grh/slice-twisted-lattice.md</code>（<code>study/tools/slice_report.py</code>）による。</p>
 <ul><li>抽象的な道具は名前空間 <code>TwistedLattice</code> の 40 宣言（定義 18、定理 22）で、<b>全部が一つのファイル</b> <code>New/Reduction/Lattices/TwistedLattice.lean</code> に在る。</li><li>具体的な格子は <code>Data.targetLattice</code> 一つ（<code>New/Reduction/IntegralTargetForms.lean</code>）。</li><li>名前空間の外で、主張に余体積・指数・体積などが現れる宣言は 8 個だけ（<code>targetLattice</code> とその性質 4、定理 A(b) の側 3、定理 C）。</li></ul>
-<p>``<code> star_inequality ├─［上界・余体積］ covolumeLe_of_normSqAt_le（ハダマール。閉包 31） │      ← 材料：形式の長さ 定理 A(a) span_short_…（New 4,054） ├─［指数］ IndexLe.mono、定理 A(b) indexLe_normalizedPoincare（New 3,964） │      → indexLe_card_mul（閉包 26）→ indexLe_of_colengthDvd ├─ 定理 B enough_forms └─［下界］ 定理 C integral_forms_long（New 7,864） └─ covolume_add_index_nonneg（閉包 88）= 積公式の議論 ├─ CovolumeLe.norm_map_det_gram_le、CovolumeLe.sumElim ├─ heightLe_pow_mul_det_gram ← norm_pow_mul_det_gram_le │     ← exists_matrix_elim_mem_lattice、norm_det_mul_det_gram_le_one │          ← norm_inner_le_one（整なベクトルの内積は整） └─ volume_ne_zero C が渡す材料： ・補助の形式 z：exists_span_isAuxiliaryForm_eq_top（New 2,163） ・素数ごとのひねりと体積の比の高さ： exists_hasSmallRatios_heightLe_liftDeterminant_div（New 6,954） heightLe_chainDeterminant_one_div（New 1,321） </code>``</p>
+<pre>star_inequality
+├─［上界・余体積］ covolumeLe_of_normSqAt_le（ハダマール。閉包 31）
+│      ← 材料：形式の長さ 定理 A(a) span_short_…（New 4,054）
+├─［指数］ IndexLe.mono、定理 A(b) indexLe_normalizedPoincare（New 3,964）
+│      → indexLe_card_mul（閉包 26）→ indexLe_of_colengthDvd
+├─ 定理 B enough_forms
+└─［下界］ 定理 C integral_forms_long（New 7,864）
+       └─ covolume_add_index_nonneg（閉包 88）= 積公式の議論
+            ├─ CovolumeLe.norm_map_det_gram_le、CovolumeLe.sumElim
+            ├─ heightLe_pow_mul_det_gram ← norm_pow_mul_det_gram_le
+            │     ← exists_matrix_elim_mem_lattice、norm_det_mul_det_gram_le_one
+            │          ← norm_inner_le_one（整なベクトルの内積は整）
+            └─ volume_ne_zero
+       C が渡す材料：
+         ・補助の形式 z：exists_span_isAuxiliaryForm_eq_top（New 2,163）
+         ・素数ごとのひねりと体積の比の高さ：
+             exists_hasSmallRatios_heightLe_liftDeterminant_div（New 6,954）
+             heightLe_chainDeterminant_one_div（New 1,321）</pre>
 <p><b>観察。</b>余体積の議論そのもの（ハダマールの上界と積公式の下界）は 100 宣言ほどの軽い層で、普通の格子の「整数のグラム行列式は $1$ 以上」の一般化。<b>重いのは材料</b>：上界は形式が短いこと（A(a)）、下界は体積の比の高さ（C の大部分）。</p>
 <h4>上界と下界の性格（宣言の数つき、grh）</h4>
 <div class="tw"><table class=""><thead><tr><th class=""> </th><th class="">上界（A・B） </th><th class="">下界（C） </th></tr></thead><tbody><tr><td class="">性格</td><td class="">短いベクトルを作る（構成。ミンコフスキー型）</td><td class="">格子の余体積を下から抑える（評価）</td></tr><tr><td class="">余体積の扱い</td><td class="">ハダマールで機械的に（31 宣言）</td><td class="">積公式（88 宣言）＋体積の比の高さ</td></tr><tr><td class="">中身の重さ</td><td class="">形式が短いこと（A(a)、New 4,054）</td><td class="">ひねりとの体積の比（New 6,954）</td></tr><tr><td class="">主項 main の出どころ</td><td class="">合成持ち上げの大きさの評価（推測）</td><td class="">体積の比の高さ（推測）</td></tr></tbody></table></div>

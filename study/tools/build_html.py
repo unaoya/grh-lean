@@ -221,6 +221,7 @@ def main(datadir, outdir):
         fp_md=rd("data", "editions", "fingerprints-compare.md"),
         jetshape_md=rd("data", f"jet-estimates-shape-{ed}.md"),
         moved_md=rd("notes", "code-analysis.md"),
+        deduction_md=rd("data", ed, "deduction-layer.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -318,7 +319,17 @@ def md_block(md):
             para.clear()
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith(("<details", "</details")):
+        if ln.startswith("```"):
+            flush()
+            lang = ln[3:].strip()
+            body = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                body.append(lines[i])
+                i += 1
+            txt = html.escape("\n".join(body), quote=False)
+            out.append(f'<pre class="mermaid">{txt}</pre>' if lang == "mermaid" else f"<pre>{txt}</pre>")
+        elif ln.startswith(("<details", "</details")):
             flush()
             m = re.match(r"<details><summary>(.*)</summary>", ln)
             out.append(f"<details><summary>{md_inline(m.group(1))}</summary>" if m else ln)
@@ -519,7 +530,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -683,6 +694,11 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">上界の定理（A・B）と下界の定理（C）の閉包を、フォルダごとに比べた {TAG['der']}（<code>study/tools/bound_composition.py</code>）。誤差項の和 rem は上界の閉包にだけ入り、下界には主項 main だけが入る（両版で確かめた）。</p>
 <div class="md">{md_block(c['bounds_md'].split(chr(10), 3)[-1])}</div>
 <details><summary>辺の見方を変えた版</summary><div class="md">{md_block(c['bounds2_md'].split(chr(10), 3)[-1])}</div></details>
+</section>
+
+<section id="deduction"><h2>主不等式を出す段：上界と下界の不等式から</h2>
+<p class="lead">上界と下界の不等式の証明は箱として扱い、その二つから主不等式を出す証明（推論の段）だけについて、使う宣言と依存を出した {TAG['der']}（<code>study/tools/deduction_layer.py</code>）。「推論の段だけ」は、主不等式の閉包のうち上界・下界のどちらの閉包にも入らない宣言。役割の「共有」は、上界・下界の閉包にも入る補題。</p>
+<div class="md">{md_block(c['deduction_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="arith"><h2>数論幾何はどこから届くか</h2>

@@ -28,7 +28,10 @@ VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
 class Graph:
     """一つの版の、宣言の依存グラフ。succ[x] は x が使う宣言の集合。"""
 
-    def __init__(self, edition, view="全部"):
+    def __init__(self, edition, view="全部", drop_shared_proofs=False):
+        """drop_shared_proofs：ほかの宣言が作った補助の証明（`P._proof_N`）だけを通る辺 x → P を除く。
+        Lean は同じ型の入れ子の証明を一つの `_proof_N` にまとめて使い回すので、親に寄せると、
+        x が P の中身を使っていなくても x → P の辺ができる（例：compact の integralRamified → scaledInclusion）。"""
         self.edition = edition
         self.view = view
         pre = os.path.join(STUDY, "data", edition, "decls")
@@ -38,7 +41,27 @@ class Graph:
             self.succ = {n: (td[n] | vd[n]) & self.nodes for n in self.nodes}
         else:
             self.succ = self._view_succ(pre, td, vd, view)
+        if drop_shared_proofs:
+            self._drop_shared_proofs(pre)
         self._users = None
+
+    def _drop_shared_proofs(self, pre):
+        par = fold_parents({r["name"]: r for r in read_tsv(pre + ".decls.tsv")})
+        aux = re.compile(r"_proof_\d+$")
+        real = collections.defaultdict(set)
+        for r in read_tsv(pre + ".deps.tsv"):
+            u = par.get(r["name"])
+            if u not in self.nodes:
+                continue
+            for d in r["type_deps"].split() + r["value_deps"].split():
+                v = par.get(d)
+                if v is None or v == u or v not in self.nodes:
+                    continue
+                rest = d[len(v) + 1:] if d.startswith(v + ".") else ""
+                if not (rest and all(aux.match(c) for c in rest.split("."))):
+                    real[u].add(v)
+        self.dropped = sum(len(self.succ[n] - real[n]) for n in self.nodes)
+        self.succ = {n: self.succ[n] & real[n] for n in self.nodes}
 
     def _view_succ(self, pre, td, vd, view):
         raw = {r["name"]: r["value_deps"].split() + r["type_deps"].split() for r in read_tsv(pre + ".deps.tsv")}
