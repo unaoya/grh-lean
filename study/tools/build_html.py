@@ -234,6 +234,7 @@ def main(datadir, outdir):
         e3parts_md=rd("data", ed, "e3-parts.md"),
         e3count_md=rd("data", ed, "count-proof.md"),
         e3jsnf_md=rd("data", ed, "jetseries-nf.md"),
+        e3lib_md=rd("data", ed, "e3-lib-inputs.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -753,6 +754,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li>compact では、勘定 <code>norm_schurJet_le</code> の New の部分は 6 宣言で、中身はほとんど Lib にある。</li>
 </ul>
 <div class="md">{md_block(c['e3parts_md'].split(chr(10), 2)[-1])}</div>
+{('<h3>二つの部品が使う Lib と、辞書と正規形の関係 ' + TAG['der'] + '</h3><p class="lead">勘定はデータの設定（体と素点）を除くと Lib 96 宣言（冪級数、記号の定義、シューア加群）で、組み合わせと整数環の上の線形代数が主。正規形を持つことの部品の重さは、標準データのテータ級数を θ の積に書き直す辞書（ヴェイユ表現、アデール、CM のテータ）から来る。辞書は正規形を使わない（<code>study/tools/e3_lib_inputs.py</code>）。</p><div class="md">' + md_block(c['e3lib_md'].split(chr(10), 2)[-1]) + '</div>') if c['e3lib_md'] else ''}
 <h3>(2) 勘定の証明の依存 {TAG['der']}</h3>
 <div class="md">{md_block(c['e3count_md'].split(chr(10), 2)[-1])}</div>
 <h3>(1) 正規形を持つことの証明の依存 {TAG['der']}</h3>
