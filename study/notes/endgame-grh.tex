@@ -289,7 +289,9 @@ $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定
 \paragraph{違い 3：片側の評価から、零点が無いことへ。}
 上からの評価だけで足りるのは、重みが非負だからである（$\lambda_{d,q} \ge 0$、注意~\ref{rem:nonneg}）。非負の重みのディリクレ級数については、片側の評価から零点の無い領域が出る（定理~\ref{thm:criterion}。ランダウの定理の型の議論）：仮定 $R_{d,q}(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ にあたり、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。上の定理と合わせ、$\beta = 1/2+\varepsilon$ として GRH が出る。使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけで、逆は使わない。
 
-\section{この証明の設定：パラメータと許容データ}
+\section{この証明の設定と主不等式}
+
+\subsection{パラメータと許容データ}
 
 ここからが、この証明に固有の設定である。主不等式は、パラメータ $P$ と許容データ $D$ について述べられる。
 
@@ -335,6 +337,27 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 
 \begin{remark}
 \interp GUIDE の用語表によれば、$s_{\mathrm{fin}}$ の素数 $p$ の部分を $2\log p$ で割ったものは、合成持ち上げが $p$ で割り切れるべき指数（gain）である。$s_{\mathrm{fin}}$ は「整除性」の勘定から来る量で、主不等式は、大きさ（上界）と整除性（下界）の比較から $\mathrm{rem}$ を抑える（GUIDE の書き方。証明は読んでいない）。
+\end{remark}
+
+\subsection{主不等式（段 1）}
+
+以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。
+
+\begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star}
+パラメータ $P$ の任意の許容データ $D$ について
+\[
+  m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
+\]
+\end{theorem}
+\leanat{New/Reduction/MainInequality.lean:87}
+
+\begin{remark}
+ファイルの冒頭のコメントによれば、一つの格子の余体積（指数で補正したもの）を両側から評価する：
+$\mathrm{mainAmount} \le (V+2\delta)/\dim \le \mathrm{mainAmount} - (n/\dim)\,m\,\mathrm{rem}$（誤差を除く）。上の評価は定理 A（\lean{span_short_integralRamified_eq_top}、\lean{indexLe_normalizedPoincare}）と定理 B（\lean{enough_forms}）、下の評価は定理 C（\lean{integral_forms_long}）。主項が消えて $m\,\mathrm{rem}$ が誤差で抑えられる。本書は証明に立ち入らない。
+\end{remark}
+
+\begin{remark}[大きさ]
+一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均の誤差は $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
 \end{remark}
 
 \section{全体の流れ}
@@ -447,25 +470,6 @@ $\Downarrow$ \\
 \end{center}
 
 \textbf{既知の部品と新しい部品。}素数定理（定理~\ref{thm:pnt}）は、この重みと算術級数の版の既知の結果（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。データの存在（命題~\ref{prop:exists}）も既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。片側の判定法（定理~\ref{thm:criterion}）は Landau 型の古典的な議論。\textbf{新しい中身は定理~\ref{thm:star} の一か所だけ}で、次に読むのはその証明（定理 A・B・C）になる。
-
-\section{段 1：主不等式}
-
-\begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star}
-パラメータ $P$ の任意の許容データ $D$ について
-\[
-  m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
-\]
-\end{theorem}
-\leanat{New/Reduction/MainInequality.lean:87}
-
-\begin{remark}
-ファイルの冒頭のコメントによれば、一つの格子の余体積（指数で補正したもの）を両側から評価する：
-$\mathrm{mainAmount} \le (V+2\delta)/\dim \le \mathrm{mainAmount} - (n/\dim)\,m\,\mathrm{rem}$（誤差を除く）。上の評価は定理 A（\lean{span_short_integralRamified_eq_top}、\lean{indexLe_normalizedPoincare}）と定理 B（\lean{enough_forms}）、下の評価は定理 C（\lean{integral_forms_long}）。主項が消えて $m\,\mathrm{rem}$ が誤差で抑えられる。本書は証明に立ち入らない。
-\end{remark}
-
-\begin{remark}[大きさ]
-一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均の誤差は $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
-\end{remark}
 
 \section{段 2・3：総誤差を誤差項で書く}
 
