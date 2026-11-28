@@ -7,6 +7,9 @@
    - 主張ごとに、閉包の大きさ（New と Lib の宣言の数）。
    - 主張どうしの依存（縮約グラフ：X → Y は「X から、ほかの鍵となる主張を通らずに Y に届く」）。
      辺の見方は「定義の中の定理を除く」（choose で作った定義を使うだけで、存在定理の証明全体が依存に入るのを除く）。
+3. 入口（ENTRY）：大きな概念が、ある主張の閉包に「どこから」入るか。概念の外の宣言が直接使う、概念の中の宣言（入口）を、
+   そこから届く概念の宣言の数の大きい順に並べる。一つの入口が大部分を占めるなら、その主張は概念の全体ではなく、
+   その入口の主張だけを使っている。宣言の数で測った「依存」の粗さを見るためのもの。
 2. 概念（CONCEPTS）：概念ごとに、芯になる宣言（core）と、その概念のフォルダ（prefix）を決める。
    - 概念に属する宣言＝フォルダの中の宣言と、芯の宣言を直接使う宣言。
    - 概念 × 鍵となる主張の表：主張の閉包の中に、その概念に属する宣言がいくつあるか。
@@ -65,12 +68,27 @@ CONCEPTS = [
     ("cm", "CM（虚数乗法）", "全体", ["New.CMLattice", "New.Parameters.cmCurve"], ["Lib.CM", "New.Derivatives.FormalGroup"], "CM 楕円曲線のテータ関数、形式群"),
     ("height", "格子と高さ", "全体", ["New.TwistedLattice", "New.HeightLe"], ["New.Reduction.Lattices"], "ひねり付きの格子、余体積と指数、積公式"),
     ("algform", "代数的保型形式", "全体", ["New.AlgForm"], ["Lib.Adelic.AutomorphicForms", "Lib.Adelic.Hecke"], "定値の群の上の、有限個の値で決まる保型形式"),
-    ("lvalue", "L 値と内積公式", "一か所", [], ["Lib.SiegelWeil", "Lib.ClassField.HeckeL", "Lib.ClassField.HeckeCharacter"], "Rallis の内積公式、ヘッケ指標の L 関数"),
-    ("bessel", "離散系列・ベッセル周期・ポアンカレ写像", "一か所", ["New.Data.poincareAt", "New.Data.besselPeriod"],
-     ["Lib.DiscreteSeries", "Lib.Weil.Periods", "New.Spanning"], "定理 B と、シーソー恒等式"),
+    ("lvalue", "L 値と内積公式", "一か所", ["New.LValueData.trivialLift"],
+     ["Lib.SiegelWeil.RallisInner", "Lib.SiegelWeil.UnramifiedSeries", "Lib.SiegelWeil.Tower", "New.OneLift.HeckeValues"], "Rallis の内積公式、階数 1 の持ち上げのノルム"),
+    ("periods", "ベッセル周期と、周期の移り方", "一か所", ["New.Data.poincareAt", "New.Data.besselPeriod"], ["Lib.Weil.Periods"], "次数付きの空間、ベッセル群、展開の一段"),
+    ("ds", "離散系列", "一か所", [], ["Lib.DiscreteSeries"], "実の群の表現論。係数、ベッセル関数、最低 K 型"),
+    ("spanning", "張る理論（定理 B の側）", "一か所", [], ["New.Spanning"], "ポアンカレ級数、二次モーメント、重複度"),
     ("galois", "ガロア表現と数論幾何", "一か所", [],
      ["Lib.GaloisRep", "Lib.Shimura", "Lib.Cohomology", "Lib.PadicHodge", "Lib.PadicComparison", "New.Congruences"], "良いひねりの存在"),
 ]
+
+
+# 入口を調べる組（主張の id、概念の id）
+ENTRY = [("C", "spanning"), ("C", "ds"), ("lift1", "spanning"), ("Aa", "spanning"), ("Aa", "periods"), ("seesaw", "periods"), ("seesaw", "ds"),
+         ("B", "spanning"), ("C", "lvalue"), ("C", "galois"), ("Aa", "ds")]
+
+
+def first_sentence(g, n):
+    from decl_graph import first_sentence as fs
+    try:
+        return fs("grh", g.module(n), int(g.decls[n]["line"] or 0))
+    except Exception:
+        return ""
 
 
 def main():
@@ -120,12 +138,42 @@ def main():
         concepts.append({"id": cid, "label": lab, "scope": scope, "note": note, "core": [c.removeprefix("New.") for c in cores],
                          "prefixes": prefixes, "size": len(mem & clo["star"]), "row": row,
                          "new_folders": newfol.most_common(8)})
+    members = {}
+    for (cid, lab, scope, core, prefixes, note) in CONCEPTS:
+        mem = {x for x in g.nodes if g.module(x).startswith(tuple(prefixes))} if prefixes else set()
+        for c in core:
+            try:
+                r = g.resolve(c)
+                mem.add(r)
+                mem |= users.get(r, set())
+            except KeyError:
+                pass
+        members[cid] = mem
+    key_of = {kid: (lab, n) for kid, lab, n, _, _, _ in keys}
+    con_of = {c[0]: c[1] for c in CONCEPTS}
+    entries = []
+    for kid, cid in ENTRY:
+        lab, root = key_of[kid]
+        C = clo[kid]
+        mem = members[cid] & C
+        ent = collections.defaultdict(set)
+        for x in C - mem:
+            for y in g.succ[x]:
+                if y in mem:
+                    ent[y].add(x)
+        size = {y: len(g.closure([y]) & mem) for y in ent}
+        top = sorted(ent, key=lambda y: -size[y])[:4]
+        rows = [{"decl": y.removeprefix("New."), "module": g.module(y), "reach": size[y], "doc": first_sentence(g, y),
+                 "users": sorted(u.removeprefix("New.").split(".")[-1] for u in ent[y])[:3], "n_users": len(ent[y]),
+                 "path": [n.removeprefix("New.").split(".")[-1] for n in g.path(root, y)]} for y in top]
+        entries.append({"key": kid, "key_label": lab, "concept": cid, "concept_label": con_of[cid], "members": len(mem),
+                        "n_entries": len(ent), "top": rows})
     out = {
         "keys": [{"id": kid, "label": lab, "decl": n.removeprefix("New."), "group": grp, "sec": sec, "note": note,
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "concepts": concepts,
+        "edges": red, "edges_all": sorted(E), "concepts": concepts, "entries": entries,
     }
     path = os.path.join(STUDY, "data", "grh", "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -105,18 +105,30 @@ def keymap_sections():
         return {}
     K = json.load(open(path, encoding="utf-8"))
     keys = K["keys"]
-    # --- 図 ---
-    mer = ["flowchart TD"]
-    for grp in GROUPS:
-        mer.append(f'  subgraph g{GROUPS.index(grp)}["{grp}"]')
-        for k in keys:
-            if k["group"] == grp:
-                mer.append(f'    {k["id"]}["{k["label"]}"]')
-        mer.append("  end")
-    for a, b in K["edges"]:
-        mer.append(f"  {a} --> {b}")
-    for k in keys:
-        mer.append(f'  click {k["id"]} href "#{k["sec"]}"')
+    # --- 図：上界の側と下界の側の二枚 ---
+    lab = {k["id"]: k for k in keys}
+
+    def diagram(ids, rows):
+        """rows：上から下へ並べる段（id の並び）。段ごとに横一列にそろえる。"""
+        mer = ["flowchart TD"]
+        for n, row in enumerate(rows):
+            mer.append(f'  subgraph r{n}[" "]')
+            mer.append("    direction LR")
+            for i in row:
+                mer.append(f'    {i}["{lab[i]["label"]}"]')
+            mer.append("  end")
+        for a, b in K["edges"]:
+            if a in ids and b in ids:
+                mer.append(f"  {a} --> {b}")
+        for i in ids:
+            mer.append(f'  click {i} href "#{lab[i]["sec"]}"')
+        for n in range(len(rows)):
+            mer.append(f"  style r{n} fill:none,stroke:none")
+        return chr(10).join(mer)
+    up_rows = [["star"], ["Aa", "Ab", "B"], ["seesaw", "size", "div"], ["one1", "only", "e3p"], ["e1", "e3"], ["conj", "dict", "nf"]]
+    lo_rows = [["star"], ["C"], ["covol", "vol", "lift1", "aux", "twist"], ["ratio"], ["e2", "e4", "e1"], ["conj", "dict", "nf"]]
+    up = diagram({i for r in up_rows for i in r}, up_rows)
+    lo = diagram({i for r in lo_rows for i in r}, lo_rows)
     top = max(k["new"] + k["lib"] for k in keys)
     rows = ""
     for grp in GROUPS:
@@ -132,7 +144,7 @@ def keymap_sections():
     keymap = f'''<h2>鍵となる主張の地図</h2>
 <p class="lead">文書で名前を付けた主張 {len(keys)} 個と、その間の依存 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/key_map.py</code>）。
 矢印 X → Y は「X の証明が、ほかの鍵となる主張を通らずに Y に届く」。遠回りで説明できる矢印は省いてある。箱を選ぶと、その主張の節に飛ぶ。</p>
-<pre class="mermaid">{chr(10).join(mer)}</pre>
+<div class="two"><div><h3>上界の側</h3><pre class="mermaid">{up}</pre></div><div><h3>下界の側</h3><pre class="mermaid">{lo}</pre></div></div>
 <ul class="how"><li>辺の見方は「定義の中の定理を除く」：choose で作った定義を使うだけで、存在定理の証明の全体が依存に入るのを除いてある。</li>
 <li>上界の側は、A(a)・A(b) → シーソー恒等式と合成持ち上げ（大きさ・整除性）→ 持ち上げ一本 → ①・③。下界の側は、C → 体積の比・一本の持ち上げ → L 値の比 → ②・④。</li>
 <li>B（十分な数）は、この見方では、ほかの鍵となる主張に届かない。別の議論（張る理論）である。</li></ul>
@@ -153,6 +165,17 @@ def keymap_sections():
                 a = 0 if not c["size"] else min(1.0, v / c["size"])
                 cells += f'<td class="hc" style="--a:{a:.2f}" title="{esc(c["label"])} × {esc(k["label"])}：{v}">{v if v else ""}</td>'
             body += f'<tr><td><b>{esc(c["label"])}</b><div class="dn">{esc(c["note"])}</div></td><td class="r">{c["size"]:,}</td>{cells}</tr>'
+    erows = ""
+    for e in K.get("entries", []):
+        if not e["top"]:
+            continue
+        t = e["top"][0]
+        share = 100 * t["reach"] / max(1, e["members"])
+        erows += (f'<tr><td><b>{esc(e["key_label"])}</b></td><td>{esc(e["concept_label"])}</td><td class="r">{e["members"]:,}</td>'
+                  f'<td><code>{esc(t["decl"])}</code><div class="dn">{esc(t["doc"])}</div><div class="dn">使う側：{"、".join(esc(u) for u in t["users"])}'
+                  f'{"、ほか" if t["n_users"] > 3 else ""}</div></td>'
+                  f'<td class="barc"><div class="bar"><i class="bn" style="width:{share:.0f}%"></i></div><div class="dn">{share:.0f}%（{t["reach"]:,}）</div></td>'
+                  f'<td class="r">{e["n_entries"]}</td></tr>')
     defs = "".join(f'<tr><td>{esc(c["label"])}</td><td>{"、".join(f"<code>{esc(x)}</code>" for x in c["core"]) or "—"}</td>'
                    f'<td>{"、".join(f"<code>{esc(x)}</code>" for x in c["prefixes"]) or "—"}</td>'
                    f'<td>{"、".join(f"{esc(f)} {n}" for f, n in c["new_folders"]) or "—"}</td></tr>' for c in K["concepts"])
@@ -162,6 +185,17 @@ def keymap_sections():
 <div class="tw"><table class="heat"><thead><tr><th>概念</th><th class="r">宣言</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
 <ul class="how"><li>「宣言」は、主不等式の閉包の中で、その概念に属する宣言の数。属する宣言＝概念のフォルダの中の宣言と、芯の宣言を直接使う宣言（下の表）。</li>
 <li>フォルダで数えているので、概念の中心でない宣言も入る。数は目安で、見るのは「どの主張で使い、どの主張で使わないか」。</li></ul>
+<h3>大きな塊は、どこから入るか</h3>
+<p class="lead">上の表は、宣言の数で測っている。ある主張が概念の宣言を何千も「使う」ように見えても、実際には、補題一つを通してその全部が依存に入っているだけのことがある。
+概念の外の宣言が直接使う、概念の中の宣言を<b>入口</b>と呼ぶ。一番大きい入口と、そこから届く概念の宣言の割合を並べる <span class="tag der" title="生データから機械で計算した値">集計</span>。</p>
+<div class="tw"><table class="keys"><thead><tr><th>主張</th><th>概念</th><th class="r">閉包の中の、概念の宣言</th><th>一番大きい入口</th><th>その入口から届く割合</th><th class="r">入口の数</th></tr></thead><tbody>{erows}</tbody></table></div>
+<ul class="how">
+<li><b>下界 C が「張る理論」を使うのは、ほぼ補題一つを通して</b>：<code>finrank_targetForms_ne_zero</code>（目標の保型形式の空間が 0 でない）。張る理論の宣言 2,570 のうち 97% が、この一つの主張の証明として依存に入っている。下界の議論そのものは、張る理論を使っていない。</li>
+<li><b>A(a) が「張る理論」を使うのは、ポアンカレ写像の定義を通して</b>：<code>goodPoincare</code>。ポアンカレ写像の点と一次形式を、存在定理から選んで定義しているため。</li>
+<li><b>シーソー恒等式は、ベッセル周期の理論と離散系列を、本当に使う</b>：入口が 100 個以上あり、一つの入口に集まっていない。</li>
+<li><b>L 値と内積公式は、下界にだけ入る</b>。上界の主張（A(a)・A(b)・B、合成持ち上げ）と ①・③・④ には一つも入らない。② と、下界の体積の比・一本の持ち上げ・良いひねり・補助の保型形式に入る。</li>
+<li><b>ガロア表現と数論幾何は、良いひねりの族の存在定理一つを通して入る</b>（100%）。</li>
+</ul>
 <details class="bg"><summary>概念の決め方（芯の宣言、フォルダ）と、属する New の宣言のフォルダ</summary>
 <div class="tw"><table><thead><tr><th>概念</th><th>芯の宣言</th><th>フォルダ</th><th>属する New の宣言（フォルダごと）</th></tr></thead><tbody>{defs}</tbody></table></div></details>'''
     return {"keymap": keymap, "conceptmap": concept}
@@ -200,6 +234,52 @@ def prefix_js(js):
     return "(() => {\n" + js + "\n})();"
 
 
+NUM = re.compile(r"^[-+]?[\d,]+(\.\d+)?%?$")
+FOLD = {"場所", "モジュール", "docstring の最初の文"}
+
+
+def pretty_tables(html):
+    """道具が出した表を読みやすくする：場所と docstring は名前の下に小さく添える。数の列には棒を付ける。長い表は最初の 12 行だけ見せる。"""
+    def one(m):
+        cls, head, body = m.group(1), m.group(2), m.group(3)
+        ths = re.findall(r"<th[^>]*>(.*?)</th>", head, re.S)
+        names = [re.sub(r"<[^>]+>", "", t).strip() for t in ths]
+        rows = [re.findall(r"<td[^>]*>(.*?)</td>", r, re.S) for r in re.findall(r"<tr>(.*?)</tr>", body, re.S)]
+        if not rows or len(names) < 2 or any(len(r) != len(names) for r in rows):
+            return m.group(0)
+        fold = [i for i, n in enumerate(names) if n in FOLD and i > 0]
+        keep = [i for i in range(len(names)) if i not in fold]
+        plain = lambda c: re.sub(r"<[^>]+>", "", c).strip()
+        num = {i for i in keep if i > 0 and all(not plain(r[i]) or NUM.match(plain(r[i])) for r in rows) and any(plain(r[i]) for r in rows)}
+        mx = {}
+        for i in num:
+            vals = [float(plain(r[i]).replace(",", "").rstrip("%")) for r in rows if plain(r[i])]
+            mx[i] = max(vals) if vals and max(vals) > 0 and len(vals) > 1 else 0
+        out = [f'<div class="tw"><table class="{cls} pt"><thead><tr>']
+        out += [f'<th class="{"r" if i in num else ""}">{ths[i]}</th>' for i in keep]
+        out.append("</tr></thead><tbody>")
+        for n, r in enumerate(rows):
+            if n == 12 and len(rows) > 15:
+                out.append(f'</tbody><tbody class="more" hidden>')
+            cells = ""
+            for i in keep:
+                c = r[i]
+                if i == keep[0]:
+                    c += "".join(f'<div class="dn">{r[j]}</div>' for j in fold if plain(r[j]))
+                if i in num and mx[i] and plain(c):
+                    w = 100 * float(plain(c).replace(",", "").rstrip("%")) / mx[i]
+                    cells += f'<td class="r nb" style="--w:{w:.0f}%">{c}</td>'
+                else:
+                    cells += f'<td class="{"r" if i in num else ""}">{c}</td>'
+            out.append(f"<tr>{cells}</tr>")
+        out.append("</tbody></table>")
+        if len(rows) > 15:
+            out.append(f'<button class="edb morebtn" data-n="{len(rows) - 12}">残りの {len(rows) - 12} 行を見る</button>')
+        out.append("</div>")
+        return "".join(out)
+    return re.sub(r'<div class="tw"><table class="([^"]*)"><thead><tr>(.*?)</tr></thead><tbody>(.*?)</tbody></table></div>', one, html, flags=re.S)
+
+
 def title_of(inner):
     m = re.search(r"<h[12][^>]*>(.*?)</h[12]>", inner, re.S)
     return re.sub(r'<a class="other"[^>]*>.*?</a>', "", m.group(1)).strip() if m else ""
@@ -208,6 +288,8 @@ def title_of(inner):
 def block(sid, inner, lazy):
     """一つのもとの節の中身（見出しを除く）。図は、開いたときに描く。"""
     inner = prefix_ids(re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S))
+    if sid not in ("keymap", "conceptmap", "choose"):
+        inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
     ref = f'<p class="pdfref">数学の流れは、{DOC}の{PDFREF[sid]}。ここには、依存の図と数を置く。</p>' if sid in PDFREF else ""
@@ -279,6 +361,9 @@ def render(fname, layout, head, blobs, sections, scripts, labels, other):
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => openTarget(a.getAttribute("href").slice(1))));
   if (location.hash) openTarget(location.hash.slice(1));
   window.addEventListener("hashchange", () => openTarget(location.hash.slice(1)));
+  document.querySelectorAll(".morebtn").forEach(b => b.addEventListener("click", () => {
+    const tb = b.previousElementSibling.querySelector("tbody.more"); tb.hidden = !tb.hidden;
+    b.textContent = tb.hidden ? `残りの ${b.dataset.n} 行を見る` : "たたむ"; }));
   document.getElementById("open-all").addEventListener("click", () => document.querySelectorAll("details.sec").forEach(d => { d.open = true; }));
   document.getElementById("close-all").addEventListener("click", () => document.querySelectorAll("details.sec").forEach(d => { d.open = false; }));
 })();
@@ -318,6 +403,13 @@ details.sec > summary > h2 { font-size: 1.15em; }
 .edb[aria-pressed="true"] { opacity: 1; font-weight: bold; }
 .sub { margin: 1.2em 0 0; padding-top: .6em; border-top: 1px dashed var(--line); scroll-margin-top: 16px; }
 .subh { font-size: 1.05em; margin: 0 0 .4em; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.two h3 { margin: 0 0 .3em; font-size: 1em; }
+table.pt td { vertical-align: top; }
+table.pt td.nb { background: linear-gradient(to left, color-mix(in srgb, var(--accent) 22%, transparent) var(--w), transparent var(--w)); font-variant-numeric: tabular-nums; }
+table.pt td:first-child { min-width: 14em; }
+table.pt .dn { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.morebtn { margin: .4em 0 0; }
 .dn { font-size: .8em; color: var(--muted); overflow-wrap: anywhere; }
 tr.grp td { background: color-mix(in srgb, var(--fg) 7%, transparent); font-weight: bold; font-size: .9em; }
 table.keys td { vertical-align: top; }
