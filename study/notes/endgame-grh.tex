@@ -120,7 +120,6 @@ $\operatorname{Re}s>1$ で
 \end{definition}
 \par\smallskip\noindent{\small Lean の場所：$\psi(x)$ は Mathlib（\texttt{Mathlib/NumberTheory/Chebyshev.lean}）。}
 
-\paragraph{素数定理とリーマン予想。}
 素数定理は
 \[
   \psi(x) \sim x \qquad (x \to \infty)
@@ -130,7 +129,6 @@ $\operatorname{Re}s>1$ で
   \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
 \]
 
-\paragraph{算術級数の素数定理と GRH。}
 算術級数の素数定理は
 \[
   \psi(x;q,a) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
@@ -171,7 +169,9 @@ Alpöge の証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の�
 
 \subsection{Alpöge の証明の誤差項}
 
-\paragraph{体 $K$ と指標 $\chi_K$。}$d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。Alpöge の証明の $d$ はそうなっている）。
+\subsubsection{上の二つと同じ形の部分：重み、数え上げ、主項と零点}
+
+$d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。Alpöge の証明の $d$ はそうなっている）。
 
 \begin{definition}[重みと数え上げ、\lean{lambdaKResidueClass}]\label{def:lambda}
 正の整数 $q$ と $n$ に対し
@@ -192,15 +192,13 @@ $\lambda_{d,q}$ が $\Lambda$ に、$A_{d,q}$ が $\psi(x;q,a)$ にあたる（$
 $1-\chi_K(n) \in \{0,1,2\}$。したがって $\lambda_{d,q} \ge 0$。この非負性が定理~\ref{thm:criterion} で効く（違いの二点目）。
 \end{remark}
 
-\paragraph{対数微分。}
 $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ での
 \begin{equation}\label{eq:logderiv}
   \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} = \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\Bigl(\frac{L'}{L}(s,\chi\chi_K) - \frac{L'}{L}(s,\chi)\Bigr)
 \end{equation}
 である（指標の直交性で $n \equiv 1$ を取り出す）。$L(s,\chi)$ と、$\chi_K$ でひねった $L(s,\chi\chi_K)$ の二種類が現れる。
 
-\paragraph{主項と零点。}
-$\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る（$d$ が $q$ と素なら、$\chi\chi_K$ は主指標にならない）。だから重み $1-\chi_K$ の平均は $1$ で、算術級数の素数定理にあたるのは
+次に、主項と零点を見る。$\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る（$d$ が $q$ と素なら、$\chi\chi_K$ は主指標にならない）。だから重み $1-\chi_K$ の平均は $1$ で、算術級数の素数定理にあたるのは
 \[
   A_{d,q}(x) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
 \]
@@ -214,7 +212,8 @@ $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る�
 \]
 ここまでは、上の二つと同じ形である。
 
-\paragraph{数え上げの誤差から、その平均 $R_{d,q}$ へ。}
+\subsubsection{数え上げの誤差から、その平均 $R_{d,q}$ へ}
+
 上の二つにならえば、評価したいのは数え上げの誤差 $A_{d,q}(x) - x/\varphi(q)$（式~\eqref{eq:Aerr}）である。しかし、Alpöge の証明が実際に評価するのは、これではない。主不等式に現れる和は
 \[
   A_{d,q}(x) = \sum_{n \le x}\lambda_{d,q}(n)
@@ -244,8 +243,7 @@ Lean の $G_{d,q}$ の定義は、全平面で意味を持つ形
 \]
 である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。$d$ が奇数で $q$ と素なとき、$\operatorname{Re}s>1$ で定義の中の式と一致する（定義の docstring による）。
 
-\paragraph{$R_{d,q}$ は、誤差の平均である。}
-定義の三つの項を、順に積分で書く。
+$R_{d,q}$ が、数え上げの誤差の平均であることを確かめる。定義の三つの項を、順に積分で書く。
 \begin{itemize}[leftmargin=*]
   \item 第一項は、部分和の公式により $\int_1^x A_{d,q}(t)\,t^{-2}\,dt$。
   \item 第二項 $\log x/\varphi(q)$ は、主項 $t/\varphi(q)$ の同じ積分 $\int_1^x (t/\varphi(q))\,t^{-2}\,dt$。
@@ -267,14 +265,16 @@ $R_{d,q}(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み 
 
 この積分の形は、Lean の定義と部分和からの私の計算である。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。
 
-\paragraph{違い 1：指数が $1$ 下がる。}
+\subsubsection{違い 1：指数が $1$ 下がる}
+
 囲みの式から、$A_{d,q}(t) - t/\varphi(q) = O(t^\theta)$ なら $R_{d,q}(x) = O(x^{\theta-1})$ である（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
 \[
   R_{d,q}(x) = O(x^{-1/2+\varepsilon})
 \]
 である。
 
-\paragraph{違い 2：主不等式から出るのは、片側の評価。}
+\subsubsection{違い 2：主不等式から出るのは、片側の評価}
+
 Alpöge の証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は前半の段階 2・3）。
 
 \begin{onesidedthm}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]
@@ -286,7 +286,8 @@ $q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、
 
 $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定義の形で読めば、この定理は「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という評価である（主不等式の docstring の「重み付けた非分解素数の上界」）。下からの評価は示さない。
 
-\paragraph{違い 3：片側の評価から、零点が無いことへ。}
+\subsubsection{違い 3：片側の評価から、零点が無いことへ}
+
 上からの評価だけで足りるのは、重みが非負だからである（$\lambda_{d,q} \ge 0$、注意~\ref{rem:nonneg}）。非負の重みのディリクレ級数については、片側の評価から零点の無い領域が出る（定理~\ref{thm:criterion}。ランダウの定理の型の議論）：仮定 $R_{d,q}(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ にあたり、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。上の定理と合わせ、$\beta = 1/2+\varepsilon$ として GRH が出る。使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけで、逆は使わない。
 
 \section{Alpöge の証明の設定と主不等式}
@@ -430,8 +431,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \end{center}
 {\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う。}
 
-\paragraph{前半の構造。}
-主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
+前半の構造は、次のとおりである。主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
 \begin{enumerate}
   \item \textbf{主不等式（定理~\ref{thm:star}）から、系~\ref{cor:Rx} を出す。}
   定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると、系~\ref{cor:Rx}
@@ -503,8 +503,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 {\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、前半のグラフにある補題である。素数定理（定理~\ref{thm:pnt}）と、補題~\ref{lem:polar} の両方が使う。}
 
-\paragraph{後半の構造。}
-後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
+後半の構造は、次のとおりである。後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
 \begin{enumerate}
   \item \textbf{片側の判定法（定理~\ref{thm:criterion}）を示す。}
   誤差項と $L$ 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
@@ -753,7 +752,9 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 
 \subsubsection{片側の判定法の見方}
 
-\paragraph{明示公式との対応。}
+定理~\ref{thm:criterion} について、見方を五つ、注意として述べる。
+
+\begin{remark}[明示公式との対応]
 仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部が誤差の大きさを決める（だから $\psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
 \begin{center}
 \small
@@ -769,20 +770,25 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \end{tabular}
 \end{center}
 算術級数への制限は、ディリクレの算術級数定理と同じく、指標の直交性で $L$ 関数の和に分ける。平滑化 $(1/n-1/x)$ は変換の側で $1/(s(s-1))$ を与える。したがって $R_{d,q_0}(x) = O(x^{-1/2+\varepsilon})$ は、この $L$ 関数たちの GRH と（形式的には）同値な主張で、\textbf{主不等式は実質的に、この重み付きの素数の数え上げに $\sqrt x$ の節約を与える定理}である。（明示公式そのものは Lean のコードには無い。使うのは変換の極と留数、Landau の補題だけ。）
+\end{remark}
 
-\paragraph{片側の評価と実の零点。}
+\begin{remark}[片側の評価と実の零点]
 古典的な同値は両側の評価についてである。主不等式が与えるのは上からの評価だけなので、Landau の補題で補う：$x^{\beta-1} - R(x) \ge 0$ の変換は、実軸 $(\beta,\infty)$ に符号の悪い極が無ければ $\operatorname{Re}s>\beta$ まで延び、複素の零点も含めて $\operatorname{Re}s>\beta$ に零点は無い。古典的な片側版（Montgomery–Vaughan 15.1 など）では、ここで\textbf{実の零点}（ジーゲル零点のようなもの）が障害になり、「実の零点が無ければ」という条件が付く。Alpöge の証明では、重みに $1-\chi_K$ を掛けて $\lambda \ge 0$ にした結果、$L(s,\psi)$ の零点は正の（無害な）留数、ひねった $L(s,\psi\chi_K)$ の零点は負の（有害な）留数を与える。有害な側を、素数 $d$ の選び方（補題~\ref{lem:choose-d}、二次のひねりの零点密度）で箱の外へ追い出す。定理~\ref{thm:criterion} の仮定が $L$ の実の零点について何も言わないのは、このため。
+\end{remark}
 
-\paragraph{族の和から、個々の $L$ 関数へ。}
+\begin{remark}[族の和から、個々の $L$ 関数へ]
 誤差項は一つの $L$ 関数ではなく、法 $q_0$ の全部の $L(s,\psi)$（とそのひねり）の族に対応する。それでも個々の $L$ 関数についての結論が出るのは、\textbf{零点の位数が非負で、族の和では打ち消し合えない}からである。Landau の補題の結論 $r(\rho)=0$ は、ひねった側の位数が $0$ なので $\sum_\psi \ord_\rho E_\psi = 0$ と同じで、各項は非負の整数だから、どの $\psi$ でも $E_\psi(\rho) \ne 0$。
 
 \interp 打ち消し合わないのは、\textbf{類 $1$} で数えているから（重みは \lean{residueClass (1 : ZMod q)} で類 $1$ に制限されている。ここまではソースで確かめた）。類 $a$ への制限は $\mathbf{1}_{n\equiv a} = \frac{1}{\varphi(q)}\sum_\psi \bar\psi(a)\psi(n)$ で、変換の極では $L(s,\psi)$ の零点が係数 $\bar\psi(a)$ つきで現れる。$a = 1$ なら全部の係数が $1$ で正にそろう。$a \ne 1$ なら係数は $1$ の冪根で、異なる $\psi$ の零点が打ち消し合いうる。逆に、この方法では個々の $L$ 関数ごとの誤差項の評価は得られないが、零点の結論には要らない。
+\end{remark}
 
-\paragraph{誤差項を直接評価する、という向き。}
+\begin{remark}[誤差項を直接評価する、という向き]
 「誤差項を直接評価して、零点が無いことを出す」向きは、同値の片側として古典的で、リーマン予想への攻め方として昔からある：素数定理の初等的証明（Selberg、Erdős 1949）、ゲルフォント–シュニレルマンの方法（整数係数の多項式 $P$ について $\int_0^1 P$ の分母は $\mathrm{lcm}(1,\dots,n+1) = e^{\psi(n+1)}$ を割り、$0$ でなければ $|\int_0^1 P| \ge e^{-\psi(n+1)}$。大きさと整除性の比較からチェビシェフ型の評価）、有限体上の曲線のリーマン予想の Stepanov–Bombieri の証明（点の個数を補助多項式で直接評価）。\src{MainInequality.lean} の冒頭も、関連文献に Pritsker（ゲルフォント–シュニレルマンの方法と素数定理、2005）、Granville–Stark（2000）、Bombieri（Bourbaki 430、1973）、van Frankenhuijsen（2008）を挙げている。\interp 主不等式は「大きさ 対 整除性」の形で、定理 C と積公式（$0$ でない代数的数の高さは $0$ 以上）が整除性の側、定理 A・B が大きさの側にあたる。
+\end{remark}
 
-\paragraph{なぜゼータを直接評価しないか。}
+\begin{remark}[なぜゼータを直接評価しないか]
 \interp ゼータだけなら $\psi(x)-x \le x^\beta$ という片側の評価で（$\zeta$ は $(0,1)$ に実の零点を持たないので）原理的には足りる。それでも $K$ で分解しない素数の類 $1$ の数え上げを評価するのは、主不等式の整除性の側が CM 体 $E$ の算術（テータ関数、CM 楕円曲線の周期、ガロア表現）から来て、そこで自然に「割り切る」のが $K$ で分解しない素数で、法 $q_0$ の類への制限は $E$ の無限素点の選び方から来る（補題~\ref{lem:rem}）からだと思われる。この方法で直接評価できるのはこの数え上げだけだが、その代わり法 $q_0$ の全部の $L$ 関数を同時に含む。$\zeta$ は法 $1$ の自明な指標の $L$ 関数として、法 $18480$ に上げた族の中に入っている（定理~\ref{thm:grh}、系~\ref{cor:zeta}）。\textbf{$\zeta$ は特別扱いされず、全部のディリクレ $L$ 関数の GRH がまとめて示され、リーマン予想はその一例として出る。}
+\end{remark}
 
 \subsection{段階 2：$\operatorname{Re}s>1/2$ での非消滅}
 
