@@ -27,7 +27,7 @@
 % Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
 \DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
 \DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
-\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
 \newcommand{\interp}{\textbf{解釈}（推測を含む）：}
 \newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
 \newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}

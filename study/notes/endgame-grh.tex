@@ -25,7 +25,7 @@
 \makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.}\makeatother
 \DeclareUrlCommand\leanbr{\def\UrlFont{\ttfamily}}
 \newcommand{\src}[1]{{\small\textsf{\detokenize{#1}}}}
-\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
 \newcommand{\interp}{\textbf{解釈}（推測を含む）：}
 \DeclareMathOperator{\ord}{ord}
 \newcommand{\Rp}{\mathbb{R}}
@@ -58,7 +58,7 @@
 \author{Naoya Umezaki \and Claude}
 \date{2026年11月27日}
 
-% 節の番号は付けない（見出しの「段 n」と食い違わないように）。定理類は通し番号
+% 節の番号は付けない。定理類は通し番号
 \setcounter{secnumdepth}{0}
 \begin{document}
 \maketitle
@@ -221,7 +221,7 @@ $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る�
   \qquad\text{ではなく}\qquad
   \sum_{n \le x}\lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr)
 \]
-の形をしている。重み $\lambda_{d,q}$ は同じで、各項に係数 $1/n - 1/x$ が付く所が違う（主不等式の中での正確な形は $\sum_{n} \Lambda(n)(1-\chi_K(n))\,(y/n- \kappa)_+$。定義~\ref{def:rem}。$(\cdot)_+$ は正の部分。法 $q$ の類の条件は、段 2・3 で入る）。
+の形をしている。重み $\lambda_{d,q}$ は同じで、各項に係数 $1/n - 1/x$ が付く所が違う（主不等式の中での正確な形は $\sum_{n} \Lambda(n)(1-\chi_K(n))\,(y/n- \kappa)_+$。定義~\ref{def:rem}。$(\cdot)_+$ は正の部分。法 $q$ の類の条件は、前半の段階 1 で入る）。
 
 係数 $1/n - 1/x$ の付いた和は、$A_{d,q}$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_{d,q}(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_{d,q}(x)$ と名付ける。つまり、評価したいのは $A_{d,q}$ の誤差だが、この証明が実際に評価するのは $R_{d,q}$ である。
 
@@ -275,7 +275,7 @@ $R_{d,q}(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み 
 である。
 
 \paragraph{違い 2：主不等式から出るのは、片側の評価。}
-この証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は段 6・7）。
+この証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は前半の段階 2・3）。
 
 \begin{onesidedthm}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]
 $q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $x$ でも
@@ -339,7 +339,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \interp GUIDE の用語表によれば、$s_{\mathrm{fin}}$ の素数 $p$ の部分を $2\log p$ で割ったものは、合成持ち上げが $p$ で割り切れるべき指数（gain）である。$s_{\mathrm{fin}}$ は「整除性」の勘定から来る量で、主不等式は、大きさ（上界）と整除性（下界）の比較から $\mathrm{rem}$ を抑える（GUIDE の書き方。証明は読んでいない）。
 \end{remark}
 
-\subsection{主不等式（段 1）}
+\subsection{主不等式}
 
 以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである。
 
@@ -376,25 +376,25 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 \section{全体の流れ}
 
-主不等式（定理~\ref{thm:star}）からリーマン予想までは、片側の評価（定理~\ref{thm:onesided}）を境に、前半と後半に分かれる。前半は、主不等式から片側の評価を出す。後半は、片側の評価から零点が無いことを出す。
+主不等式（定理~\ref{thm:star}）からリーマン予想までは、片側の評価（定理~\ref{thm:onesided}）を境に、前半と後半に分かれる。前半は、主不等式から片側の評価を出す。後半は、片側の評価から零点が無いことを出す。\textbf{議論の新しい中身は、主不等式（定理~\ref{thm:star}）の一か所だけ}である。そこから先は、数十の宣言の、古典的な解析的整数論である。
 
 下の依存グラフは、番号を付けた定理・補題・命題・系の間の依存を、Lean の依存のデータから描いたものである。矢印 X $\to$ Y は「X の証明が、ほかの番号付きの主張を通らずに Y を使う」。上が結論、下が材料。遠回りで説明できる矢印は無い（前半と後半を合わせて 19 本で全部）。太い枠は、主不等式、片側の評価、GRH、リーマン予想。
 
-\subsection{前半：主不等式から片側の評価へ}
+\subsection{前半の見取り図}
 
 \begin{center}
 \small
 \begin{tabular}{rlll}
 \toprule
-段 & 番号 & Lean & 内容 \\
+段階 & 番号 & Lean & 内容 \\
 \midrule
-1 & 定理~\ref{thm:star} & \lean{New.star_inequality} & 主不等式 $m\,\mathrm{rem} \le f a (\log b)^5$ \\
-2 & 補題~\ref{lem:rem} & \lean{Data.totalRemainder_eq} & $\mathrm{rem}$ を $R_{d,q_0}(x), R_{d,q_0}(x_1), R_{d,1}(x_1)$ で書く \\
-3 & 系~\ref{cor:Rx} & \lean{Data.primeRemainder_le} & $R_{d,q_0}(x)$ の上からの評価 \\
-4 & 命題~\ref{prop:exists} & \lean{eventually_exists_data} & 大きいどの $x$ にも許容データ \\
-5 & 定理~\ref{thm:pnt} & \lean{eventually_abs_primeRemainder_le} & 素数定理 \\
-6 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
-7 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価 \\
+— & 定理~\ref{thm:star} & \lean{New.star_inequality} & 主不等式 $m\,\mathrm{rem} \le f a (\log b)^5$ \\
+1 & 補題~\ref{lem:rem} & \lean{Data.totalRemainder_eq} & $\mathrm{rem}$ を $R_{d,q_0}(x), R_{d,q_0}(x_1), R_{d,1}(x_1)$ で書く \\
+1 & 系~\ref{cor:Rx} & \lean{Data.primeRemainder_le} & $R_{d,q_0}(x)$ の上からの評価 \\
+2 & 命題~\ref{prop:exists} & \lean{eventually_exists_data} & 大きいどの $x$ にも許容データ \\
+2 & 定理~\ref{thm:pnt} & \lean{eventually_abs_primeRemainder_le} & 素数定理 \\
+2 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
+3 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -428,7 +428,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \draw[e] (lemlaplace) -- (lemlseries);
 \end{tikzpicture}
 \end{center}
-{\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う（本文では、今は段 8 の所に書いてある）。}
+{\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う。}
 
 \paragraph{前半の構造。}
 主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
@@ -442,29 +442,28 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
   \item \textbf{系~\ref{cor:Rx} から、整数 $x$ での評価（命題~\ref{prop:int}）を出す。}
   系~\ref{cor:Rx} を、具体的な $x$ についての評価 $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ にする。足りないものが二つあり、それを外から持ってくる。
   \begin{enumerate}
-    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}、段 4）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。
-    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}、段 5）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。素数定理の証明は、誤差項のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
+    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。
+    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。この重みと算術級数の版の、既知の結果である（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。証明は、誤差項のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
   \end{enumerate}
   残る第一項 $\varphi(q_0)(\log b)^6/m$ は、$m \ge \sqrt x$ と、データの大きさ $\log b \le 2x^{\varepsilon}$（系~\ref{cor:scales}）から、$x^{-1/2+6\varepsilon}$ 程度になる。
   \item \textbf{整数から実数へ（定理~\ref{thm:onesided}）。}
   命題~\ref{prop:int} は整数 $x$ についての評価で、定数 $C$ が付く。定理~\ref{thm:onesided} は、これを実数 $y$ についての $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$ に直すだけである（整数部分を取る簡単な評価）。新しい材料は入らない。
 \end{enumerate}
 
-段 2〜7 は \src{New/Reduction/OneSidedBound.lean} に在る。
 
 
-\subsection{後半：片側の評価からリーマン予想へ}
+\subsection{後半の見取り図}
 
 \begin{center}
 \small
 \begin{tabular}{rlll}
 \toprule
-段 & 番号 & Lean & 内容 \\
+段階 & 番号 & Lean & 内容 \\
 \midrule
-7 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価（前半の結論） \\
-8 & 定理~\ref{thm:criterion} & \lean{New.LFunction_ne_zero_of_primeRemainder_le} & 片側の判定法 \\
-9 & 定理~\ref{thm:grh} & \lean{New.grh} & $\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$ \\
-10 & 系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh} & \lean{New.zeros_on_line} ほか & 臨界線、リーマン予想 \\
+— & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価（前半の結論） \\
+1 & 定理~\ref{thm:criterion} & \lean{New.LFunction_ne_zero_of_primeRemainder_le} & 片側の判定法 \\
+2 & 定理~\ref{thm:grh} & \lean{New.grh} & $\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$ \\
+3 & 系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh} & \lean{New.zeros_on_line} ほか & 臨界線、リーマン予想 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -508,7 +507,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
 \begin{enumerate}
   \item \textbf{片側の判定法（定理~\ref{thm:criterion}）を示す。}
-  誤差項と $L$ 関数が結びつく所である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
+  誤差項と $L$ 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
   \begin{enumerate}
     \item \textbf{留数の式}（補題~\ref{lem:polar}）：誤差項のラプラス変換は、$L$ 関数の零点に極を持つ。補題~\ref{lem:Gres}（$G_{d,q}$ の留数）と、補題~\ref{lem:laplace}・\ref{lem:lseries}（ラプラス変換の式）から出る。
     \item \textbf{Landau の補題}（補題~\ref{lem:landau}）：非負の重みのラプラス変換について、片側の評価から、極の無い領域が出る。
@@ -520,13 +519,14 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
   関数等式により、$\operatorname{Re}s>1/2$ での非消滅から、零点が臨界線の上にあることが出る（系~\ref{cor:line}。ゼータの場合が系~\ref{cor:zeta}）。これを定理~\ref{thm:grh} と合わせたものが系~\ref{cor:rh} である。
 \end{enumerate}
 
-段 9 は \src{New/Reduction/OneSidedBound.lean}、段 8 は \src{New/Reduction/Zeros/Criterion.lean} に在る。
 
-\subsection{既知の部品と新しい部品}
+\section{前半：主不等式から片側の評価へ}
 
-素数定理（定理~\ref{thm:pnt}）は、この重みと算術級数の版の既知の結果（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。データの存在（命題~\ref{prop:exists}）も既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。片側の判定法（定理~\ref{thm:criterion}）は Landau 型の古典的な議論。\textbf{新しい中身は定理~\ref{thm:star} の一か所だけ}で、次に読むのはその証明（定理 A・B・C）になる。
+前半の構造で述べた三つの段階を、順に述べる。段階 1・2 と段階 3 は \src{New/Reduction/OneSidedBound.lean} に在る（素数定理と、その補題を除く）。
 
-\section{段 2・3：総誤差を誤差項で書く}
+\subsection{段階 1：主不等式から、一つのデータについての評価へ}
+
+主不等式の $\mathrm{rem}$ を誤差項で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。
 
 \begin{lemma}[\lean{totalRemainder_eq}]\label{lem:rem}
 許容データ $D$ について
@@ -566,7 +566,11 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 補題~\ref{lem:rem} より $R_{d,q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{d,q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$。定理~\ref{thm:star} より $\mathrm{rem} \le fa(\log b)^5/m$。$f = \varphi(q_0)\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を入れる。
 \end{proof}
 
-\section{段 4：許容データの存在}
+\subsection{段階 2：整数 $x$ での評価}
+
+系~\ref{cor:Rx} を、具体的な整数 $x$ での評価（命題~\ref{prop:int}）にする。外から持ってくるものが二つある：許容データの存在と、素数定理。
+
+\subsubsection{許容データの存在}
 
 \begin{proposition}[許容データの存在、\lean{eventually_exists_data}]\label{prop:exists}
 $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、パラメータ $P$ の許容データ $D$ で、$D$ のスケール $x$ が与えられた $x$ に等しく、
@@ -588,74 +592,9 @@ $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、ス�
 \end{corollary}
 \leanat{New/Reduction/OneSidedBound.lean:74}
 
-\section{段 5：素数定理}
+\subsubsection{素数定理}
 
-\begin{theorem}[素数定理、\lean{eventually_abs_primeRemainder_le}]\label{thm:pnt}
-$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然数 $B$ についても、十分大きい実数 $y$ で
-\[
-  |R_{d,q}(y)| \le (\log y)^{-B}.
-\]
-\end{theorem}
-\leanat{New/Reduction/Zeros/PrimeNumberTheorem.lean:217}
-docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
-
-\begin{lemma}[\lean{eventually_abs_primeRemainder_exp_le}]\label{lem:x1}
-$\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
-$|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
-\end{lemma}
-\leanat{New/Reduction/OneSidedBound.lean:95}
-\begin{proof}
-定理~\ref{thm:pnt} を $B \ge 24/\varepsilon$ で使う：$(\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}$。
-\end{proof}
-
-\section{段 6・7：片側の評価}
-
-\begin{proposition}[\lean{eventually_primeRemainder_natCast_le}]\label{prop:int}
-$0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
-\[
-  R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
-\]
-\end{proposition}
-\leanat{New/Reduction/OneSidedBound.lean:125}
-\begin{proof}
-系~\ref{cor:scales} のデータ $D$ に系~\ref{cor:Rx} を当て、$x_1 = e^{\log x_1}$ で補題~\ref{lem:x1} を使う：
-\[
-  R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
-  \qedhere
-\]
-\end{proof}
-
-\begin{remark}
-\textbf{指数 $-1/2$ は、主不等式の左辺の $m \ge \sqrt x$ から来る。}
-\end{remark}
-
-\begin{theorem}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]\label{thm:onesided}
-$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
-\[
-  R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
-\]
-\end{theorem}
-\leanat{New/Reduction/OneSidedBound.lean:200}
-\begin{proof}
-$q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\delta < 1/100$ の $\delta$ で命題~\ref{prop:int} を使い、整数から実数へは $R_{d,q_0}(y) - R_{d,q_0}(\lfloor y\rfloor) \le 26/y$（$y \ge 2$。\lean{primeRemainder_sub_primeRemainder_floor_le}）と $\lfloor y\rfloor^t \le 2y^t$（$-1\le t\le0$）で移る。
-\end{proof}
-
-\section{段 8：片側の判定法}
-
-\begin{definition}[極の型、\lean{IsPolar}]\label{def:polar}
-関数 $E : \Rp \to \Rp$ と $r : \mathbb{C} \to \mathbb{C}$ について、次が成り立つとき $E$ は\textbf{留数 $r$ の極の型}（\lean{IsPolar E r}）であるという：$E$ は可測で、定数 $C$ と $\mathbb{C}$ 上の有理型関数 $\Phi$ があって、
-(a) $v \ge 0$ で $|E(v)| \le Ce^v$、
-(b) $\operatorname{Re}s > 2$ で $\Phi(s) = \int_0^\infty E(v)\,e^{(1-s)v}\,dv$、
-(c) $\operatorname{Re}\rho > 0$ のどの $\rho$ でも $(z-\rho)\Phi(z) \to r(\rho)$（$z \to \rho$、$z \ne \rho$）。
-つまり変換は $\operatorname{Re}s>0$ で高々一位の極を持ち、$\rho$ での留数が $r(\rho)$（極で無ければ $0$）。
-\end{definition}
-\leanat{Lib/Analytic/EntireLFunction.lean:76}
-
-以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
-
-\subsection{誤差項のラプラス変換と $L$ 関数の零点}
-
-定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。次の三つの補題で示される（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+素数定理の証明は、誤差項 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
 
 \begin{lemma}[重みのディリクレ級数、\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}]\label{lem:lseries}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
@@ -684,6 +623,83 @@ $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 \end{lemma}
 \leanat{New/Reduction/Zeros/PrimeError.lean:293}
 重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_{d,q} = \operatorname{Re}G_{d,q}(1)$ は $s=1$ の極を打ち消す。右辺は $G_{d,q}$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
+
+\begin{theorem}[素数定理、\lean{eventually_abs_primeRemainder_le}]\label{thm:pnt}
+$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然数 $B$ についても、十分大きい実数 $y$ で
+\[
+  |R_{d,q}(y)| \le (\log y)^{-B}.
+\]
+\end{theorem}
+\leanat{New/Reduction/Zeros/PrimeNumberTheorem.lean:217}
+docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
+
+\begin{lemma}[\lean{eventually_abs_primeRemainder_exp_le}]\label{lem:x1}
+$\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
+$|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
+\end{lemma}
+\leanat{New/Reduction/OneSidedBound.lean:95}
+\begin{proof}
+定理~\ref{thm:pnt} を $B \ge 24/\varepsilon$ で使う：$(\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}$。
+\end{proof}
+
+\subsubsection{合わせる：整数 $x$ での評価}
+
+\begin{proposition}[\lean{eventually_primeRemainder_natCast_le}]\label{prop:int}
+$0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
+\[
+  R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
+\]
+\end{proposition}
+\leanat{New/Reduction/OneSidedBound.lean:125}
+\begin{proof}
+系~\ref{cor:scales} のデータ $D$ に系~\ref{cor:Rx} を当て、$x_1 = e^{\log x_1}$ で補題~\ref{lem:x1} を使う：
+\[
+  R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
+  \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+\textbf{指数 $-1/2$ は、主不等式の左辺の $m \ge \sqrt x$ から来る。}
+\end{remark}
+
+\subsection{段階 3：整数から実数へ}
+
+命題~\ref{prop:int} を、実数についての評価に直す。新しい材料は入らない。
+
+\begin{theorem}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]\label{thm:onesided}
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
+\[
+  R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
+\]
+\end{theorem}
+\leanat{New/Reduction/OneSidedBound.lean:200}
+\begin{proof}
+$q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\delta < 1/100$ の $\delta$ で命題~\ref{prop:int} を使い、整数から実数へは $R_{d,q_0}(y) - R_{d,q_0}(\lfloor y\rfloor) \le 26/y$（$y \ge 2$。\lean{primeRemainder_sub_primeRemainder_floor_le}）と $\lfloor y\rfloor^t \le 2y^t$（$-1\le t\le0$）で移る。
+\end{proof}
+
+\section{後半：片側の評価からリーマン予想へ}
+
+後半の構造で述べた三つの段階を、順に述べる。
+
+\subsection{段階 1：片側の判定法}
+
+\src{New/Reduction/Zeros/Criterion.lean} に在る。
+
+\begin{definition}[極の型、\lean{IsPolar}]\label{def:polar}
+関数 $E : \Rp \to \Rp$ と $r : \mathbb{C} \to \mathbb{C}$ について、次が成り立つとき $E$ は\textbf{留数 $r$ の極の型}（\lean{IsPolar E r}）であるという：$E$ は可測で、定数 $C$ と $\mathbb{C}$ 上の有理型関数 $\Phi$ があって、
+(a) $v \ge 0$ で $|E(v)| \le Ce^v$、
+(b) $\operatorname{Re}s > 2$ で $\Phi(s) = \int_0^\infty E(v)\,e^{(1-s)v}\,dv$、
+(c) $\operatorname{Re}\rho > 0$ のどの $\rho$ でも $(z-\rho)\Phi(z) \to r(\rho)$（$z \to \rho$、$z \ne \rho$）。
+つまり変換は $\operatorname{Re}s>0$ で高々一位の極を持ち、$\rho$ での留数が $r(\rho)$（極で無ければ $0$）。
+\end{definition}
+\leanat{Lib/Analytic/EntireLFunction.lean:76}
+
+以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
+
+\subsubsection{誤差項のラプラス変換と $L$ 関数の零点}
+
+定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
 \begin{lemma}[$G_{d,q}$ の留数、\lean{tendsto_sub_mul_logDerivMean}]\label{lem:Gres}
 どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
@@ -735,7 +751,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \interp 係数が非負のディリクレ級数（ラプラス変換）は収束座標の上の実の点に特異点を持つ、という Landau の定理の型の議論。$\lambda \ge 0$（注意~\ref{rem:nonneg}）と、ひねった側の零点を $d$ の選び方で避けることで留数の符号がそろう。そのため、仮定は一つの $d$ ではなく類の全部の素数 $d$ での評価になっている。ファイルの冒頭によれば、仮定は $L$ の実零点について何も要求しない（関連：Landau 1905、Montgomery–Vaughan §15.1–15.2、Suzuki arXiv 2411.07436）。
 \end{remark}
 
-\subsection{段 8 の見方}
+\subsubsection{片側の判定法の見方}
 
 \paragraph{明示公式との対応。}
 仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部が誤差の大きさを決める（だから $\psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
@@ -768,7 +784,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \paragraph{なぜゼータを直接評価しないか。}
 \interp ゼータだけなら $\psi(x)-x \le x^\beta$ という片側の評価で（$\zeta$ は $(0,1)$ に実の零点を持たないので）原理的には足りる。それでも $K$ で分解しない素数の類 $1$ の数え上げを評価するのは、主不等式の整除性の側が CM 体 $E$ の算術（テータ関数、CM 楕円曲線の周期、ガロア表現）から来て、そこで自然に「割り切る」のが $K$ で分解しない素数で、法 $q_0$ の類への制限は $E$ の無限素点の選び方から来る（補題~\ref{lem:rem}）からだと思われる。この方法で直接評価できるのはこの数え上げだけだが、その代わり法 $q_0$ の全部の $L$ 関数を同時に含む。$\zeta$ は法 $1$ の自明な指標の $L$ 関数として、法 $18480$ に上げた族の中に入っている（定理~\ref{thm:grh}、系~\ref{cor:zeta}）。\textbf{$\zeta$ は特別扱いされず、全部のディリクレ $L$ 関数の GRH がまとめて示され、リーマン予想はその一例として出る。}
 
-\section{段 9：$\operatorname{Re}s>1/2$ での非消滅}
+\subsection{段階 2：$\operatorname{Re}s>1/2$ での非消滅}
 
 一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/Reduction/OneSidedBound.lean:239}、29 行）。
 
@@ -804,7 +820,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 示したい零点 $\rho$（$\operatorname{Re}\rho>1/2$）$\to$ 境界 $\beta \in (1/2, \operatorname{Re}\rho)$ $\to$ 指数 $\varepsilon = \beta - 1/2$ $\to$ スケール $\log b \approx x^\varepsilon$、$x_1 \approx \exp(x^{\varepsilon/6})$（命題~\ref{prop:exists}）。$\operatorname{Re}\rho$ が $1/2$ に近いほど $\varepsilon$ は小さく、使うスケールは大きい。
 \end{remark}
 
-\section{段 10：臨界線と、リーマン予想}
+\subsection{段階 3：臨界線と、リーマン予想}
 
 定理~\ref{thm:grh} は「右半分」$\operatorname{Re}s>1/2$ の主張である。零点が臨界線の上に在ることには、「左半分」$\operatorname{Re}s<1/2$ に零点が無いことも要る。これを関数等式で右半分に折り返す。どちらの証明も、零点 $s$ を関数等式で $1-s$ と組にし、組の両方に定理~\ref{thm:grh} を当てる、という形である（\src{New/Main.lean}、それぞれ 20 行ほど）。
 
@@ -878,7 +894,7 @@ Mathlib の \lean{RiemannHypothesis} が成り立つ。
 compact 版（\src{grh-compact/}）も同じ骨格だが、
 \begin{itemize}[nosep]
   \item 補題~\ref{lem:x1} の素数定理の代わりに、\lean{IsPolar.exists_window_sub_mul_le}（\src{New/Endgame/OneSidedCriterion.lean}）で、$\log x_1$ を窓 $[t,t^2]$ の中の、$R_{d,N_0} - c\,R_{d,1} \le e^{-t}$ となる点に動かす。
-  \item 段 2〜6 を一つの補題 \lean{eventually_primeError_le_rpow}（\src{New/Main.lean}）にまとめている。主不等式の右辺は $(\log b)^2\cdot fa(\log b)^3$ の形（\lean{D.logB ^ 2 * D.budget}）。
+  \item 前半の段階 1・2 を一つの補題 \lean{eventually_primeError_le_rpow}（\src{New/Main.lean}）にまとめている。主不等式の右辺は $(\log b)^2\cdot fa(\log b)^3$ の形（\lean{D.logB ^ 2 * D.budget}）。
 \end{itemize}
 
 \section{読んでいない所}
