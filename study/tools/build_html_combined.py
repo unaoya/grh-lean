@@ -33,6 +33,8 @@ PARTS = [
     ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討につながる節", ["levels", "new", "concept", "choose", "modules", "moved"]),
     ("参照：表と道具", "宣言・定義の表と、材料", ["top", "cites", "decls", "defs", "sources"]),
 ]
+GUIDE = {"はじめに": "目標と全体の形", "テータ持ち上げ": "テータ持ち上げ", "jet の評価": "jet の評価、付録", "上界": "上界", "下界": "下界",
+         "主不等式": "主不等式", "コードの構造": "（文書には無い。コードの書き換えの検討のための節）", "参照：表と道具": "（文書には無い）"}
 # grh だけのときは出さない節（二つの版を比べる節）
 SKIP = set() if BOTH else {"editions"}
 # 文書 mainproof.pdf のどこに対応するか。文書は数学の流れ、この HTML は依存の図と数。
@@ -157,6 +159,11 @@ def main():
             out.append(f'<div class="edbar" role="group" aria-label="この節の版">'
                        f'<button class="edb" data-sec="{sid}" data-show="grh" aria-pressed="true">grh</button>'
                        f'<button class="edb" data-sec="{sid}" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>')
+        if sid == "overview" and not BOTH:
+            rows = "".join(f"<tr><td>{k + 1}. {t}</td><td>{d}</td><td>{GUIDE.get(t, '')}</td></tr>" for k, (t, d, _) in enumerate(parts_order))
+            out.append(f'''<div class="guide"><p><b>このページの読み方。</b>数学の流れは、{DOC}（<code>study/notes/mainproof.pdf</code>）に書いてある。
+このページは、その文書の章立てに沿って、Lean のコードの<b>依存の図と数</b>（どの宣言がどの宣言を使うか、閉包の大きさ、部品ごとの宣言の数）を置く。対象は grh 版だけ。</p>
+<div class="tw"><table><thead><tr><th>部</th><th>中身</th><th>文書の対応する章</th></tr></thead><tbody>{rows}</tbody></table></div></div>''')
         if sid in PDFREF:
             out.append(f'<p class="pdfref">数学の流れは、{DOC}の{PDFREF[sid]}。ここには、依存の図と数を置く。</p>')
         for i, (ed, P) in enumerate(EDS):
@@ -218,6 +225,8 @@ def main():
     style = """
 .edbar, .edall { display: flex; gap: .4em; align-items: center; margin: .3em 0 .8em; flex-wrap: wrap; }
 .edall { margin: 0 0 .8em; font-size: .85em; }
+.guide { margin: .4em 0 1em; padding: .6em .9em; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.guide p { margin: 0 0 .6em; }
 .pdfref { margin: .2em 0 .8em; padding: .35em .7em; font-size: .9em; border-left: 3px solid var(--der); background: color-mix(in srgb, var(--der) 8%, transparent); border-radius: 3px; }
 /* 目次は本文と独立にスクロールする（広い画面だけ。狭い画面では目次は本文の上に並ぶ） */
 @media (min-width: 761px) {
