@@ -2574,34 +2574,54 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 \leanat{New/Reduction/Lattices/TwistedLattice.lean:317}
 ここで $\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役 $\sigma$ でのノルムの 2 乗、余体積は \ref{sec:lattice} で定義したものである。Lean の補題は、一般のひねり付きの格子の載った空間のベクトルについて述べてある。主不等式の証明では、それを目標の保型形式の空間に使う。
 
-$\mathrm{loss} = fa(\log b)^4$ と置く。$d$ は目標の保型形式の空間の次元。
+\paragraph{記号。}$d$ は目標の保型形式の空間の次元。大きさはすべて対数で測る。
+\begin{itemize}[leftmargin=*,nosep]
+\item 目標の保型形式の族 $y_1, \dots, y_n$ の\textbf{余体積が $c$ 以下}とは、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、グラム行列式 $\det\bigl(\langle \sigma\Theta_1 y_i, \sigma\Theta_1 y_k\rangle\bigr)_{i,k}$ の絶対値が $\exp(c)$ 以下であること。$c$ は、グラム行列式の対数の上界である。
+\item 族の\textbf{指数が $\delta$ 以下}とは、族を整な保型形式に直すのに要る分母の大きさの対数（素数 $l$ ごとの $\delta_l\log l$ の和）が $\delta$ 以下であること。
+\item 誤差を表す量を二つ置く：$\mathrm{loss} = fa(\log b)^4$、$\mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3$（指数の、一次元あたりの上界）。
+\end{itemize}
+余体積と指数の正確な定義は \ref{sec:lattice} にある。
+
+\paragraph{証明の流れ。}一つの族 $y_1, \dots, y_n$ を作り（手順 1・2）、その余体積と指数を上から評価し（手順 3・4）、同じ族に下界を当てる（手順 5）。
 \begin{enumerate}[leftmargin=*]
-\item 定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
-\item 定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を $n \ge (1 - 4/b^2)\,d$ 本取る。
-\item 定理~\ref{ub:thm:Aa}（A(a)）の評価 $\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ と、補題~\ref{lem:hadamard}（$h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$）で、族 $y_1, \dots, y_n$ の余体積は $n(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ 以下。
-\item 定理~\ref{ub:thm:Ab}（A(b)）と、定理~\ref{ub:thm:B}（B）の $\#t$ の評価で、指数は $d\cdot 10\log(1 + 2b^2)\cdot fa(\log b)^3$ 以下。
-\item 定理~\ref{thm:C}（C）で
+\item \textbf{集合 $t$ を取る。}定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
+\item \textbf{族を作る。}定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
+\item \textbf{この族の余体積の上界。}定理~\ref{ub:thm:Aa}（A(a)）により、どの $y_i$ も $\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ を満たす。補題~\ref{lem:hadamard} を $h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で使うと、族の余体積は
 \[
-  d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\cdot(\text{指数}).
+  c = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
 \]
-\item $n \le d$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から、\textbf{主項 main が両辺で消え}、$n\cdot m\cdot\mathrm{rem} \le d\cdot(\text{誤差})$。$n \ge d/2$ で割ると、$m\cdot\mathrm{rem} \le 2\cdot(\text{誤差}) \le fa(\log b)^5$。
+以下である。
+\item \textbf{この族の指数の上界。}定理~\ref{ub:thm:Ab}（A(b)）と、定理~\ref{ub:thm:B}（B）の $\#t$ の評価により、族の指数は
+\[
+  \delta = d\cdot\mathrm{ipd}
+\]
+以下である。
+\item \textbf{同じ族に、下界を当てる。}定理~\ref{thm:C}（C）は、次の形の主張である：一次独立な目標の保型形式の族で、本数が $n \ge (1 - 4/b^2)\,d$ のものについて、その余体積が $c$ 以下、指数が $\delta$ 以下なら
+\[
+  d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; c + 2\delta .
+\]
+つまり、整な保型形式に近い族（指数が小さい族）は、余体積を小さくできない。左辺は、目標の空間の次元と main だけで決まり、族によらない。右辺は、入れた族の余体積と指数の上界である。これを、手順 2 の族と、手順 3・4 の $c$、$\delta$ に使うと
+\[
+  d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\,d\cdot\mathrm{ipd}.
+\]
+\item \textbf{main を消す。}$n \le d$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から $n(\mathrm{main} + \mathrm{loss}) \le d(\mathrm{main} + \mathrm{loss})$。これを手順 5 の式に入れると、\textbf{主項 main が両辺で消え}
+\[
+  n\cdot m\cdot\mathrm{rem} \;\le\; d\cdot\mathrm{err},\qquad \mathrm{err} = 4\,\mathrm{loss} + 2\,\mathrm{ipd}
+\]
+が残る。$n \ge d/2$ で割ると、$m\cdot\mathrm{rem} \le 2\,\mathrm{err} \le fa(\log b)^5$。
 \end{enumerate}
 
-\paragraph{一言で。}同じ格子（目標の保型形式の族）の余体積を、上と下から挟む。
+\paragraph{一言で。}一つの族の余体積を、上と下から挟む。
 \begin{itemize}[leftmargin=*,nosep]
-\item 上から（A・B）：作った保型形式は短く、長さの二乗の対数は $\mathrm{main} - m\cdot\mathrm{rem}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
-\item 下から（C）：整な保型形式の族は短すぎることができず、余体積は少なくとも $d\cdot\mathrm{main}$。
+\item 上から（手順 3・4）：作った保型形式は短い。一本あたりの長さの二乗の対数は、高々 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
+\item 下から（手順 5）：指数の小さい族の余体積は、小さくできない。
 \end{itemize}
-比べると、$m\cdot\mathrm{rem}$ は、誤差を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、「整な保型形式の族は短すぎない」に反する。
+比べると、$m\cdot\mathrm{rem}$ は、誤差 $2\,\mathrm{err}$ を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、手順 5 の下界に反する。
 
-\paragraph{打ち消しは不等式で、誤差の範囲で。}main は等式で消えるのではなく、不等式どうしの比較で消える。
-\begin{align*}
-  \text{上界：}&\quad \log(\text{長さ}^2) \le \mathrm{main} - m\cdot\mathrm{rem} + (\text{誤差}),\\
-  \text{下界：}&\quad (\text{体積の対数}) \ge d\cdot\mathrm{main} - (\text{誤差}).
-\end{align*}
+\paragraph{打ち消しは不等式で、誤差の範囲で。}main は等式で消えるのではなく、手順 3 の上界と手順 5 の下界という、二つの不等式の比較で消える。
 \begin{itemize}[leftmargin=*]
 \item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
-\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（$fa(\log b)^4$ など）に入れてある。
+\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（loss と ipd）に入れてある。
 \item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる（下の「主不等式の後」）。
 \end{itemize}
 
