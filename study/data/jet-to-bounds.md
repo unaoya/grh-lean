@@ -1,6 +1,6 @@
 ## grh
 
-jet の評価の頂点：① `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（大きさ ≤ s_∞）、② `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（大きさ = s_∞（L 値））、③a `exists_hasNormalForm`（正規形（フロベニウス合同））、③b `norm_jet_minorProd_jetSeries_le`（jet の付値 ≥ s_fin）、③c `mem_raises_predictedDivisibility`（持ち上げ一本の付値 ≥ s_fin）、④ `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（付値 ≤ s_fin（鋭さ））
+jet の評価の頂点：⓪ `exists_hasNormalForm`（準備：正規形（フロベニウス合同））、① `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（大きさ ≤ s_∞）、② `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（大きさ = s_∞（L 値））、③ `norm_jet_minorProd_jetSeries_le`（jet の付値 ≥ s_fin）、③′ `mem_raises_predictedDivisibility`（持ち上げ一本の付値 ≥ s_fin）、④ `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（付値 ≤ s_fin（鋭さ））
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。）
 
@@ -8,49 +8,49 @@ jet の評価の頂点：① `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
 
 | 評価 | 証明の中で使う評価 |
 |---|---:|
+| ⓪ | — |
 | ① | — |
 | ② | — |
-| ③a | — |
-| ③b | ③a |
-| ③c | ③a、③b |
-| ④ | ③a |
+| ③ | ⓪ |
+| ③′ | ⓪、③ |
+| ④ | ⓪ |
 
 ### 上界（根：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`enough_forms`）
 
-使う評価：①、③a、③b、③c（橋の段が直接使うのは ①、③c。③a、③b は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 33（定理 29）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、③、③′（橋の段が直接使うのは ①、③′。⓪、③ は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 33（定理 29）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
-| `norm_schurJet_jetSeries_le_of_charges` | New.Derivatives.Vacuum.Divisibility:228 | thm | 44 | ③a | 4 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `divisibilityError` | New.Reduction.ShortAndEnough:39 | def | 3 | ③a③b③c | 1 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `divisibilityError_eq_zero` | New.Reduction.ShortAndEnough:46 | thm | 7 | ③a③b③c | 1 | indexLe_normalizedPoincare |
-| `divisibilityError_nonneg` | New.Reduction.ShortAndEnough:43 | thm | 2 | ③a③b③c | 1 | indexLe_normalizedPoincare |
-| `enough_forms` | New.Reduction.ShortAndEnough:443 | thm | 11 | ③a③b③c | 1 | enough_forms |
-| `exists_colengthDvd_gaugeLe_divisibilityError` | New.Reduction.ShortAndEnough:61 | thm | 23 | ③a③b③c | 1 | indexLe_normalizedPoincare |
-| `exists_le_finrank_iSup_range_normalizedPoincare` | New.Reduction.ShortAndEnough:405 | thm | 37 | ③a③b③c | 28 | enough_forms |
-| `gainExponent` | New.Reduction.ShortAndEnough:87 | def | 3 | ③a③b③c | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough:370 | thm | 10 | ③a③b③c | 1 | indexLe_normalizedPoincare |
-| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.ShortAndEnough:338 | thm | 31 | ③a③b③c | 10 | indexLe_normalizedPoincare |
-| `invGainFactor` | New.Reduction.ShortAndEnough:91 | def | 3 | ③a③b③c | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `invGainFactor_pos` | New.Reduction.ShortAndEnough:106 | thm | 2 | ③a③b③c | 1 | span_short_integralRamified_eq_top、enough_forms |
-| `log_invGainFactor_le` | New.Reduction.ShortAndEnough:125 | thm | 25 | ③a③b③c | 9 | span_short_integralRamified_eq_top |
-| `normSqAt_normalizedPoincare` | New.Reduction.ShortAndEnough:227 | thm | 12 | ③a③b③c | 0 | span_short_integralRamified_eq_top |
-| `norm_invGainFactor` | New.Reduction.ShortAndEnough:151 | thm | 16 | ③a③b③c | 4 | indexLe_normalizedPoincare |
-| `normalizedPoincare` | New.Reduction.ShortAndEnough:183 | def | 4 | ③a③b③c | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `normalizedPoincare_mem_integralVectors` | New.Reduction.ShortAndEnough:298 | thm | 39 | ③a③b③c | 4 | indexLe_normalizedPoincare |
-| `range_normalizedPoincare` | New.Reduction.ShortAndEnough:383 | thm | 7 | ③a③b③c | 0 | enough_forms |
-| `span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough:242 | thm | 45 | ①③a③b③c | 16 | span_short_integralRamified_eq_top |
-| `sum_divisibilityError_mul_log_le` | New.Reduction.ShortAndEnough:54 | thm | 6 | ③a③b③c | 1 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare |
-| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:372 | thm | 27 | ③a③b③c | 7 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:218 | thm | 25 | ③a③b③c | 3 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:183 | thm | 34 | ③a③b③c | 9 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:244 | thm | 40 | ③a | 12 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `exists_colengthDvd_gaugeLe_compositeLift` | New.UpperBound.Divisibility.LocalDivisibility:402 | thm | 79 | ③a③b③c | 30 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `exists_err_gaugeLe_compositeLift` | New.UpperBound.Divisibility.LocalDivisibility:482 | thm | 45 | ③a③b③c | 4 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:292 | thm | 68 | ③a | 14 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:868 | thm | 106 | ③a | 14 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:975 | thm | 53 | ③a | 8 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
-| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:62 | thm | 13 | ③a③b③c | 7 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `norm_schurJet_jetSeries_le_of_charges` | New.Derivatives.Vacuum.Divisibility:228 | thm | 44 | ⓪ | 4 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `divisibilityError` | New.Reduction.ShortAndEnough:39 | def | 3 | ⓪③③′ | 1 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `divisibilityError_eq_zero` | New.Reduction.ShortAndEnough:46 | thm | 7 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
+| `divisibilityError_nonneg` | New.Reduction.ShortAndEnough:43 | thm | 2 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
+| `enough_forms` | New.Reduction.ShortAndEnough:443 | thm | 11 | ⓪③③′ | 1 | enough_forms |
+| `exists_colengthDvd_gaugeLe_divisibilityError` | New.Reduction.ShortAndEnough:61 | thm | 23 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
+| `exists_le_finrank_iSup_range_normalizedPoincare` | New.Reduction.ShortAndEnough:405 | thm | 37 | ⓪③③′ | 28 | enough_forms |
+| `gainExponent` | New.Reduction.ShortAndEnough:87 | def | 3 | ⓪③③′ | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough:370 | thm | 10 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
+| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.ShortAndEnough:338 | thm | 31 | ⓪③③′ | 10 | indexLe_normalizedPoincare |
+| `invGainFactor` | New.Reduction.ShortAndEnough:91 | def | 3 | ⓪③③′ | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `invGainFactor_pos` | New.Reduction.ShortAndEnough:106 | thm | 2 | ⓪③③′ | 1 | span_short_integralRamified_eq_top、enough_forms |
+| `log_invGainFactor_le` | New.Reduction.ShortAndEnough:125 | thm | 25 | ⓪③③′ | 9 | span_short_integralRamified_eq_top |
+| `normSqAt_normalizedPoincare` | New.Reduction.ShortAndEnough:227 | thm | 12 | ⓪③③′ | 0 | span_short_integralRamified_eq_top |
+| `norm_invGainFactor` | New.Reduction.ShortAndEnough:151 | thm | 16 | ⓪③③′ | 4 | indexLe_normalizedPoincare |
+| `normalizedPoincare` | New.Reduction.ShortAndEnough:183 | def | 4 | ⓪③③′ | 0 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `normalizedPoincare_mem_integralVectors` | New.Reduction.ShortAndEnough:298 | thm | 39 | ⓪③③′ | 4 | indexLe_normalizedPoincare |
+| `range_normalizedPoincare` | New.Reduction.ShortAndEnough:383 | thm | 7 | ⓪③③′ | 0 | enough_forms |
+| `span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough:242 | thm | 45 | ⓪①③③′ | 16 | span_short_integralRamified_eq_top |
+| `sum_divisibilityError_mul_log_le` | New.Reduction.ShortAndEnough:54 | thm | 6 | ⓪③③′ | 1 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare |
+| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:372 | thm | 27 | ⓪③③′ | 7 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:218 | thm | 25 | ⓪③③′ | 3 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:183 | thm | 34 | ⓪③③′ | 9 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:244 | thm | 40 | ⓪ | 12 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `exists_colengthDvd_gaugeLe_compositeLift` | New.UpperBound.Divisibility.LocalDivisibility:402 | thm | 79 | ⓪③③′ | 30 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `exists_err_gaugeLe_compositeLift` | New.UpperBound.Divisibility.LocalDivisibility:482 | thm | 45 | ⓪③③′ | 4 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:292 | thm | 68 | ⓪ | 14 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:868 | thm | 106 | ⓪ | 14 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:975 | thm | 53 | ⓪ | 8 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
+| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:62 | thm | 13 | ⓪③③′ | 7 | span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms |
 | `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ArchimedeanSize:217 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
 | `weylNormSq_compositeLift_le` | New.UpperBound.Size.ArchimedeanSize:426 | thm | 22 | ① | 3 | span_short_integralRamified_eq_top |
 | `weylNormSq_restrictedChain_le` | New.UpperBound.Size.ArchimedeanSize:347 | thm | 78 | ① | 32 | span_short_integralRamified_eq_top |
@@ -99,10 +99,10 @@ flowchart TD
     n31["weylNormSq_restrictedChain_le"]
   end
   subgraph gj["jet の評価"]
+    n32(["⓪ exists_hasNormalForm"])
     n36(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
-    n32(["③a exists_hasNormalForm"])
-    n34(["③b norm_jet_minorProd_jetSeries_le"])
-    n33(["③c mem_raises_predictedDivisibility"])
+    n34(["③ norm_jet_minorProd_jetSeries_le"])
+    n33(["③′ mem_raises_predictedDivisibility"])
   end
   n0 --> n3
   n0 --> n5
@@ -156,7 +156,7 @@ flowchart TD
 
 ### 下界（根：`integral_forms_long`）
 
-使う評価：①、②、③a、④（橋の段が直接使うのは ①、②、④。③a は別の評価の証明の中でだけ使う）。使わない評価：③b、③c。橋の段の宣言 15（定理 15）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、②、④（橋の段が直接使うのは ①、②、④。⓪ は別の評価の証明の中でだけ使う）。使わない評価：③、③′。橋の段の宣言 15（定理 15）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
@@ -164,17 +164,17 @@ flowchart TD
 | `exists_span_short_lifts_eq_top` | New.Determinant.AuxiliaryForms.SpanningForms:765 | thm | 28 | ① | 11 |
 | `norm_lastPathPeriod_le` | New.Determinant.AuxiliaryForms.SpanningForms:320 | thm | 65 | ① | 32 |
 | `sqrt_weylNormSq_lastPathKernel_le` | New.Determinant.AuxiliaryForms.SpanningForms:286 | thm | 33 | ① | 36 |
-| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.Determinant.Twist.LongForms:136 | thm | 16 | ①②③a④ | 5 |
+| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.Determinant.Twist.LongForms:136 | thm | 16 | ⓪①②④ | 5 |
 | `exists_span_isAuxiliaryForm_eq_top` | New.Determinant.Twist.LongForms:53 | thm | 49 | ① | 16 |
-| `integral_forms_long` | New.Determinant.Twist.LongForms:208 | thm | 41 | ①②③a④ | 25 |
+| `integral_forms_long` | New.Determinant.Twist.LongForms:208 | thm | 41 | ⓪①②④ | 25 |
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | New.OneLift.HeckeValues.AlgebraicPartSize:132 | thm | 28 | ① | 23 |
 | `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.OneLift.HeckeValues.AlgebraicPartSize:46 | thm | 32 | ① | 14 |
 | `heightLe_norm_trivialLift_sq` | New.OneLift.HeckeValues.AlgebraicPartSize:461 | thm | 61 | ② | 32 |
-| `exists_isTestForm_le_norm_inner_trivialLift` | New.OneLift.HeckeValues.TwistedValueHeights:691 | thm | 159 | ①③a④ | 30 |
+| `exists_isTestForm_le_norm_inner_trivialLift` | New.OneLift.HeckeValues.TwistedValueHeights:691 | thm | 159 | ⓪①④ | 30 |
 | `exists_root_prod_integralAlgebraicPart` | New.OneLift.HeckeValues.TwistedValueHeights:660 | thm | 30 | ① | 4 |
-| `heightLe_inv_heckeValueProd_div` | New.OneLift.HeckeValues.TwistedValueHeights:1057 | thm | 31 | ①②③a④ | 8 |
-| `heightLe_inv_ratio` | New.OneLift.HeckeValues.TwistedValueHeights:851 | thm | 114 | ①②③a④ | 45 |
-| `heightLe_liftDeterminant_ratio` | New.OneLift.LiftVolumeHeight:722 | thm | 58 | ①②③a④ | 34 |
+| `heightLe_inv_heckeValueProd_div` | New.OneLift.HeckeValues.TwistedValueHeights:1057 | thm | 31 | ⓪①②④ | 8 |
+| `heightLe_inv_ratio` | New.OneLift.HeckeValues.TwistedValueHeights:851 | thm | 114 | ⓪①②④ | 45 |
+| `heightLe_liftDeterminant_ratio` | New.OneLift.LiftVolumeHeight:722 | thm | 58 | ⓪①②④ | 34 |
 
 ```mermaid
 flowchart TD
@@ -202,9 +202,9 @@ flowchart TD
     n12["heightLe_liftDeterminant_ratio"]
   end
   subgraph gj["jet の評価"]
+    n17(["⓪ exists_hasNormalForm"])
     n18(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
     n0(["② CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"])
-    n17(["③a exists_hasNormalForm"])
     n7(["④ exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"])
   end
   n1 --> n2
@@ -232,7 +232,7 @@ flowchart TD
 
 ## grh-compact
 
-jet の評価の頂点：① `norm_jet_le_of_isAdmissibleComb`（大きさ ≤ s_∞）、② `Pair.log_norm_map_norm_sq_trivialLift`（大きさ = s_∞（L 値））、③a `thetaProducts_normal_form`（正規形）、③c `IsGoodDatum.mem_raises`（持ち上げ一本の付値 ≥ s_fin）、④ `depth_indicator_jet`（付値 ≤ s_fin（鋭さ））
+jet の評価の頂点：⓪ `thetaProducts_normal_form`（準備：正規形）、① `norm_jet_le_of_isAdmissibleComb`（大きさ ≤ s_∞）、② `Pair.log_norm_map_norm_sq_trivialLift`（大きさ = s_∞（L 値））、③′ `IsGoodDatum.mem_raises`（持ち上げ一本の付値 ≥ s_fin）、④ `depth_indicator_jet`（付値 ≤ s_fin（鋭さ））
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。）
 
@@ -240,27 +240,27 @@ jet の評価の頂点：① `norm_jet_le_of_isAdmissibleComb`（大きさ ≤ s
 
 | 評価 | 証明の中で使う評価 |
 |---|---:|
+| ⓪ | — |
 | ① | — |
 | ② | — |
-| ③a | — |
-| ③c | ③a |
-| ④ | ③a |
+| ③′ | ⓪ |
+| ④ | ⓪ |
 
 ### 上界（根：`exists_family_covolumeSq_le`）
 
-使う評価：①、③a、③c（橋の段が直接使うのは ①、③c。③a は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 9（定理 9）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、③′（橋の段が直接使うのは ①、③′。⓪ は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 9（定理 9）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
-| `IsGoodDatum.exists_move_markOperator` | New.Columns.LocalStatement:145 | thm | 35 | ③a③c | 8 |
-| `IsGoodDatum.gaugeLe_Bmu_of_isMarked` | New.Columns.LocalStatement:252 | thm | 9 | ③a③c | 13 |
-| `IsGoodDatum.gaugeLe_collisionSum` | New.Columns.LocalStatement:262 | thm | 7 | ③a③c | 7 |
-| `IsGoodDatum.gaugeLe_markOperator_pow` | New.Columns.LocalStatement:181 | thm | 14 | ③a③c | 7 |
-| `IsGoodDatum.gaugeLe_pow_jetCeil_smul` | New.Columns.LocalStatement:270 | thm | 7 | ③a③c | 3 |
-| `exists_indexDvd_Bmu_divisible` | New.Columns.LocalStatement:280 | thm | 28 | ③a③c | 31 |
+| `IsGoodDatum.exists_move_markOperator` | New.Columns.LocalStatement:145 | thm | 35 | ⓪③′ | 8 |
+| `IsGoodDatum.gaugeLe_Bmu_of_isMarked` | New.Columns.LocalStatement:252 | thm | 9 | ⓪③′ | 13 |
+| `IsGoodDatum.gaugeLe_collisionSum` | New.Columns.LocalStatement:262 | thm | 7 | ⓪③′ | 7 |
+| `IsGoodDatum.gaugeLe_markOperator_pow` | New.Columns.LocalStatement:181 | thm | 14 | ⓪③′ | 7 |
+| `IsGoodDatum.gaugeLe_pow_jetCeil_smul` | New.Columns.LocalStatement:270 | thm | 7 | ⓪③′ | 3 |
+| `exists_indexDvd_Bmu_divisible` | New.Columns.LocalStatement:280 | thm | 28 | ⓪③′ | 31 |
 | `weylNormSq_Bmu_le` | New.Columns.LocalStatement:198 | thm | 29 | ① | 70 |
-| `exists_family_covolumeSq_le` | New.Endgame.LongForms:75 | thm | 18 | ①③a③c | 9 |
-| `short_forms` | New.Endgame.ShortAndEnough:134 | thm | 35 | ①③a③c | 24 |
+| `exists_family_covolumeSq_le` | New.Endgame.LongForms:75 | thm | 18 | ⓪①③′ | 9 |
+| `short_forms` | New.Endgame.ShortAndEnough:134 | thm | 35 | ⓪①③′ | 24 |
 
 ```mermaid
 flowchart TD
@@ -280,9 +280,9 @@ flowchart TD
     n8["short_forms"]
   end
   subgraph gj["jet の評価"]
+    n11(["⓪ thetaProducts_normal_form"])
     n10(["① norm_jet_le_of_isAdmissibleComb"])
-    n11(["③a thetaProducts_normal_form"])
-    n5(["③c IsGoodDatum.mem_raises"])
+    n5(["③′ IsGoodDatum.mem_raises"])
   end
   n0 --> n5
   n1 --> n3
@@ -302,13 +302,13 @@ flowchart TD
 
 ### 下界（根：`integral_forms_long`）
 
-使う評価：①、②、③a、④（橋の段が直接使うのは ①、②、④。③a は別の評価の証明の中でだけ使う）。使わない評価：③c。橋の段の宣言 24（定理 22）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、②、④（橋の段が直接使うのは ①、②、④。⓪ は別の評価の証明の中でだけ使う）。使わない評価：③′。橋の段の宣言 24（定理 22）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
-| `heightLe_volume_ratio_sq` | New.Endgame.LongForms:16 | thm | 17 | ①②③a④ | 21 |
+| `heightLe_volume_ratio_sq` | New.Endgame.LongForms:16 | thm | 17 | ⓪①②④ | 21 |
 | `heightLe_volume_rows` | New.Endgame.LongForms:36 | thm | 23 | ① | 24 |
-| `integral_forms_long` | New.Endgame.LongForms:60 | thm | 12 | ①②③a④ | 14 |
+| `integral_forms_long` | New.Endgame.LongForms:60 | thm | 12 | ⓪①②④ | 14 |
 | `crude_rows` | New.Exchange.CrudeRows:186 | thm | 62 | ① | 48 |
 | `endPeriod_le` | New.Exchange.CrudeRows:153 | thm | 32 | ① | 47 |
 | `comparisonForm` | New.Rows.ComparisonForms:65 | def | 11 | ① | 4 |
@@ -319,9 +319,9 @@ flowchart TD
 | `lineScale` | New.Rows.ComparisonForms:56 | def | 4 | ① | 1 |
 | `normSqAt_comparisonForm_le` | New.Rows.ComparisonForms:128 | thm | 36 | ① | 51 |
 | `tableTheta_adjoint_eq_zero` | New.Rows.ComparisonForms:166 | thm | 27 | ① | 24 |
-| `heightLe_inv_heckeValueProd_div` | New.Rows.HeckeValueHeight:218 | thm | 20 | ①②③a④ | 22 |
-| `heightLe_inv_ratio` | New.Rows.HeckeValueHeight:149 | thm | 68 | ①②③a④ | 61 |
-| `heightLe_liftVolume_ratio` | New.Rows.LiftVolumeHeight:97 | thm | 31 | ①②③a④ | 36 |
+| `heightLe_inv_heckeValueProd_div` | New.Rows.HeckeValueHeight:218 | thm | 20 | ⓪①②④ | 22 |
+| `heightLe_inv_ratio` | New.Rows.HeckeValueHeight:149 | thm | 68 | ⓪①②④ | 61 |
+| `heightLe_liftVolume_ratio` | New.Rows.LiftVolumeHeight:97 | thm | 31 | ⓪①②④ | 36 |
 | `lineMultiplier_integral_and_small` | New.Rows.LineArithmetic:25 | thm | 81 | ① | 63 |
 | `exists_modKernel_integral_bound` | New.Rows.MemberKernels:138 | thm | 30 | ① | 35 |
 | `Pair.norm_conj_intAlgPart_le` | New.Rows.MonomialCoefficientVector:18 | thm | 19 | ① | 41 |
@@ -382,9 +382,9 @@ flowchart TD
     n20["exists_isFamily"]
   end
   subgraph gj["jet の評価"]
+    n15(["⓪ thetaProducts_normal_form"])
     n14(["① norm_jet_le_of_isAdmissibleComb"])
     n1(["② Pair.log_norm_map_norm_sq_trivialLift"])
-    n15(["③a thetaProducts_normal_form"])
     n4(["④ depth_indicator_jet"])
   end
   n0 --> n23

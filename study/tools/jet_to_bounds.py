@@ -17,16 +17,16 @@ from deduction_layer import LOWER, UPPER  # noqa: E402
 from depgraph import Graph, md_table  # noqa: E402
 
 HEADS = {
-    "grh": [("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "大きさ ≤ s_∞"),
+    "grh": [("⓪", "New.Parameters.exists_hasNormalForm", "準備：正規形（フロベニウス合同）"),
+            ("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "大きさ ≤ s_∞"),
             ("②", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "大きさ = s_∞（L 値）"),
-            ("③a", "New.Parameters.exists_hasNormalForm", "正規形（フロベニウス合同）"),
-            ("③b", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の付値 ≥ s_fin"),
-            ("③c", "New.Parameters.mem_raises_predictedDivisibility", "持ち上げ一本の付値 ≥ s_fin"),
+            ("③", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の付値 ≥ s_fin"),
+            ("③′", "New.Parameters.mem_raises_predictedDivisibility", "持ち上げ一本の付値 ≥ s_fin"),
             ("④", "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff", "付値 ≤ s_fin（鋭さ）")],
-    "grh-compact": [("①", "norm_jet_le_of_isAdmissibleComb", "大きさ ≤ s_∞"),
+    "grh-compact": [("⓪", "thetaProducts_normal_form", "準備：正規形"),
+                    ("①", "norm_jet_le_of_isAdmissibleComb", "大きさ ≤ s_∞"),
                     ("②", "Data.Pair.log_norm_map_norm_sq_trivialLift", "大きさ = s_∞（L 値）"),
-                    ("③a", "thetaProducts_normal_form", "正規形"),
-                    ("③c", "Data.IsGoodDatum.mem_raises", "持ち上げ一本の付値 ≥ s_fin"),
+                    ("③′", "Data.IsGoodDatum.mem_raises", "持ち上げ一本の付値 ≥ s_fin"),
                     ("④", "Data.depth_indicator_jet", "付値 ≤ s_fin（鋭さ）")],
 }
 

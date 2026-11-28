@@ -676,16 +676,17 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <details open><summary>読み方と、評価どうしの関係</summary>
 <ol class="how">
 <li><b>閉包</b>：頂点から依存をたどって届く宣言（New と Lib）。<b>New の中の最長の鎖</b>：頂点から New の葉までの最長の段数。<b>段ごとの幅</b>：頂点からの最短の段数ごとの New の宣言の数。<b>New から Lib へ出る辺</b>：New の宣言が直接使う Lib の宣言。</li>
-<li><b>③ は三段の鎖</b>（grh）：③a 正規形（<code>exists_hasNormalForm</code>）→ ③b jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③c 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。compact は独立した鎖を持たず、持ち上げ一本の付値（<code>Data.IsGoodDatum.mem_raises</code>、上界の組み立ての <code>Columns/LocalStatement</code>）で、正規形と一般的な jet の補題を直接組み合わせる。</li>
-<li><b>④ は正規形から横に分かれる</b>：④ は ③a（正規形）を使うが ③b は使わない（両版）。同じ正規形から、反対向きの評価として分かれる。</li>
+<li><b>⓪ 正規形は評価ではなく準備</b>：jet を計算しやすい形にする（フロベニウス合同から、テータ積を「整な級数 × 結合の級数の指数関数」に書く）。不等式ではなく、③ と ④ の両方の土台。</li>
+<li><b>③ は二段</b>（grh）：⓪ 正規形（<code>exists_hasNormalForm</code>）の上に、③ jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③′ 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。compact は独立した鎖を持たず、持ち上げ一本の付値（<code>Data.IsGoodDatum.mem_raises</code>、上界の組み立ての <code>Columns/LocalStatement</code>）で、正規形と一般的な jet の補題を直接組み合わせる。</li>
+<li><b>④ は正規形から横に分かれる</b>：④ は ⓪（正規形）を使うが ③ は使わない（両版）。同じ正規形から、反対向きの評価として分かれる。</li>
 <li><b>① と ② は正規形を使わない</b>：③・④ と共有するのは共通の土台（データ・CM 体・素点・整な真空。各閉包の New のうち grh で 160〜200）だけ。② には L 値を持ち上げのノルムとして書く橋（持ち上げの対象、ヘッケ値）が入り、Lib の量が一番多い。</li>
-<li><b>全体の形</b>：どの評価も New の中は浅く広く（頂点からの段数は grh 10〜16、compact 4〜9）、閉包の大部分は Lib。ステップ固有の宣言（上の「部とステップ」）は ①・③b・③c で 2 個ずつしかなく、頂点の主張は共通の土台の上の薄い仕上げ {TAG['ai']}。</li>
+<li><b>全体の形</b>：どの評価も New の中は浅く広く（頂点からの段数は grh 10〜16、compact 4〜9）、閉包の大部分は Lib。ステップ固有の宣言（上の「部とステップ」）は ①・③・③′ で 2 個ずつしかなく、頂点の主張は共通の土台の上の薄い仕上げ {TAG['ai']}。</li>
 </ol>
-<pre>         ③c 持ち上げ一本
+<pre>         ③′ 持ち上げ一本
            │
-         ③b jet の付値          ④ 鋭さ
+         ③ jet の付値           ④ 鋭さ
            │                     │
-           └──── ③a 正規形 ──────┘
+           └──── ⓪ 正規形（準備）──┘
                    │
    ①  ②       共通の土台：データ・CM 体・素点・整な真空</pre>
 </details>

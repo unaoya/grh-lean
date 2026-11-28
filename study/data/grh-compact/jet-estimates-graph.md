@@ -2,6 +2,42 @@
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。モジュール名は `New.` を省く。）
 
+### ⓪ 準備：正規形：`thetaProducts_normal_form`（New.Curve.ThetaProducts:79）
+
+閉包：New の宣言 80（定理 52、行数の合計 539）、Lib の宣言 1077、New のモジュール 5。別の評価は使わない。
+
+```mermaid
+flowchart TD
+  subgraph f0["Curve"]
+    m0["FormalParameter（5）"]
+    m1["PeriodDefs（1）"]
+    m2[["⓪ ThetaProducts（5）"]]
+  end
+  subgraph f1["Data"]
+    m3["Different（61）"]
+    m4["WeilDataOfE（8）"]
+  end
+  m1 --> m3
+  m2 --> m0
+  m2 --> m1
+  m2 --> m4
+  m4 --> m3
+```
+
+図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
+
+評価の証明が直接使う New の定理（閉包の大きい順）：
+
+| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
+|---|---:|---:|---:|---:|
+| `exists_frame_rows_frob` | Curve.ThetaProducts:53 | 25 | 69 |  |
+| `thirteen_le_of_chiK_ne_one` | Data.Different:60 | 2 | 12 |  |
+| `instNumberFieldE` | Data.Different:79 | 1 | 9 |  |
+| `CMLattice.exists_formal_parameter` | Curve.FormalParameter:125 | 124 | 4 |  |
+| `instHeegD` | Data.Different:36 | 2 | 4 |  |
+| `sum_pow_eq_zero_of_null` | Curve.ThetaProducts:16 | 10 | 1 |  |
+| `coeff_sum_frob_ne_zero_iff` | Curve.ThetaProducts:27 | 13 | 1 |  |
+
 ### ① 大きさ ≤ s_∞：`norm_jet_le_of_isAdmissibleComb`（New.Rows.MemberKernels:42）
 
 閉包：New の宣言 107（定理 70、行数の合計 646）、Lib の宣言 2147、New のモジュール 12。別の評価は使わない。
@@ -136,9 +172,9 @@ flowchart TD
 |---|---:|---:|---:|---:|
 | `twist_one_spec` | Exchange.LValueRatio:42 | 2 | 187 |  |
 | `LValueData.map_trivialLift` | Exchange.AlgebraicPartConjugates:8 | 40 | 148 |  |
-| `norm_map_star_piG_sq` | Columns.SizeEstimates:50 | 2 | 98 |  |
-| `instIsCMFieldE` | Data.AdmissibleData:62 | 1 | 98 |  |
 | `instNeZeroNatGProd` | Data.AdmissibleData:124 | 1 | 98 |  |
+| `instIsCMFieldE` | Data.AdmissibleData:62 | 1 | 98 |  |
+| `norm_map_star_piG_sq` | Columns.SizeEstimates:50 | 2 | 98 |  |
 | `instCharZeroE` | Data.AdmissibleData:62 | 1 | 97 |  |
 | `instNumberFieldE` | Data.AdmissibleData:62 | 1 | 96 |  |
 | `kappa₀_ne_zero` | Curve.IntegralVacuum:62 | 2 | 90 |  |
@@ -153,45 +189,9 @@ flowchart TD
 | `instHeegD` | Data.Different:36 | 2 | 4 |  |
 | `LValueData.one_lt_card` | Exchange.AlgebraicPartDefs:95 | 1 | 2 |  |
 
-### ③a 正規形：`thetaProducts_normal_form`（New.Curve.ThetaProducts:79）
+### ③′ 持ち上げ一本の付値 ≥ s_fin：`IsGoodDatum.mem_raises`（New.Columns.LocalStatement:103）
 
-閉包：New の宣言 80（定理 52、行数の合計 539）、Lib の宣言 1077、New のモジュール 5。別の評価は使わない。
-
-```mermaid
-flowchart TD
-  subgraph f0["Curve"]
-    m0["FormalParameter（5）"]
-    m1["PeriodDefs（1）"]
-    m2[["③a ThetaProducts（5）"]]
-  end
-  subgraph f1["Data"]
-    m3["Different（61）"]
-    m4["WeilDataOfE（8）"]
-  end
-  m1 --> m3
-  m2 --> m0
-  m2 --> m1
-  m2 --> m4
-  m4 --> m3
-```
-
-図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
-
-評価の証明が直接使う New の定理（閉包の大きい順）：
-
-| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
-|---|---:|---:|---:|---:|
-| `exists_frame_rows_frob` | Curve.ThetaProducts:53 | 25 | 69 |  |
-| `thirteen_le_of_chiK_ne_one` | Data.Different:60 | 2 | 12 |  |
-| `instNumberFieldE` | Data.Different:79 | 1 | 9 |  |
-| `instHeegD` | Data.Different:36 | 2 | 4 |  |
-| `CMLattice.exists_formal_parameter` | Curve.FormalParameter:125 | 124 | 4 |  |
-| `coeff_sum_frob_ne_zero_iff` | Curve.ThetaProducts:27 | 13 | 1 |  |
-| `sum_pow_eq_zero_of_null` | Curve.ThetaProducts:16 | 10 | 1 |  |
-
-### ③c 持ち上げ一本の付値 ≥ s_fin：`IsGoodDatum.mem_raises`（New.Columns.LocalStatement:103）
-
-閉包：New の宣言 380（定理 232、行数の合計 1826）、Lib の宣言 2332、New のモジュール 27。証明の中で使う別の評価：③a `thetaProducts_normal_form`。
+閉包：New の宣言 380（定理 232、行数の合計 1826）、Lib の宣言 2332、New のモジュール 27。証明の中で使う別の評価：⓪ `thetaProducts_normal_form`。
 
 ```mermaid
 flowchart TD
@@ -199,7 +199,7 @@ flowchart TD
     m0["ChainValuation（8）"]
     m1["ColumnDefs（8）"]
     m2["JetExponentBound（9）"]
-    m3[["③c LocalStatement（2）"]]
+    m3[["③′ LocalStatement（2）"]]
   end
   subgraph f1["Core"]
     m4["ModuleIndex（2）"]
@@ -213,7 +213,7 @@ flowchart TD
     m10["JetDivisibility（2）"]
     m11["LiveSum（8）"]
     m12["PeriodDefs（7）"]
-    m13(["③a ThetaProducts（5）"])
+    m13(["⓪ ThetaProducts（5）"])
     m14["TightFrameExists（8）"]
   end
   subgraph f3["Data"]
@@ -292,16 +292,16 @@ flowchart TD
 | `r_add_six_le_t` | Data.Magnitudes:207 | 1 | 97 |  |
 | `instNumberFieldE` | Data.AdmissibleData:62 | 1 | 96 |  |
 | `norm_star_piG_le_one` | Columns.ChainValuation:337 | 2 | 95 |  |
-| `thetaProducts_normal_form` | Curve.ThetaProducts:79 | 65 | 80 | ③a |
+| `thetaProducts_normal_form` | Curve.ThetaProducts:79 | 65 | 80 | ⓪ |
 | `norm_iota_periodFactor_eq_one` | Curve.TightFrameExists:52 | 4 | 66 |  |
-| `chiK_eq_one_of_dvd` | Data.Different:54 | 5 | 10 | ③a |
-| `instNumberFieldE` | Data.Different:79 | 1 | 9 | ③a |
+| `chiK_eq_one_of_dvd` | Data.Different:54 | 5 | 10 | ⓪ |
+| `instNumberFieldE` | Data.Different:79 | 1 | 9 | ⓪ |
 | `norm_schurJet_le` | Curve.JetDivisibility:58 | 54 | 6 |  |
-| `instHeegD` | Data.Different:36 | 2 | 4 | ③a |
+| `instHeegD` | Data.Different:36 | 2 | 4 | ⓪ |
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`depth_indicator_jet`（New.Rows.GluedFormTheta:27）
 
-閉包：New の宣言 240（定理 164、行数の合計 1430）、Lib の宣言 2000、New のモジュール 18。証明の中で使う別の評価：③a `thetaProducts_normal_form`。
+閉包：New の宣言 240（定理 164、行数の合計 1430）、Lib の宣言 2000、New のモジュール 18。証明の中で使う別の評価：⓪ `thetaProducts_normal_form`。
 
 ```mermaid
 flowchart TD
@@ -314,7 +314,7 @@ flowchart TD
     m5["KatzDivisibility（1）"]
     m6["LiveSum（3）"]
     m7["PeriodDefs（7）"]
-    m8(["③a ThetaProducts（5）"])
+    m8(["⓪ ThetaProducts（5）"])
     m9["TightFrameExists（9）"]
   end
   subgraph f1["Data"]
@@ -363,8 +363,8 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 | `exists_isFrobPacking` | Curve.DepthPairs:31 | 62 | 184 |  |
-| `nominalWeight_add_le` | Data.Weights:23 | 5 | 143 |  |
 | `instHasLogBoundNominalWeightHAddRealLogBIteEqBoolTrueOfNatNegLogX₁` | Data.Weights:18 | 2 | 143 |  |
+| `nominalWeight_add_le` | Data.Weights:23 | 5 | 143 |  |
 | `instHasLogBoundCastRealB₂HAddHSubLogBLogX₁LogXIteEqBoolTrueOfNat` | Data.Magnitudes:181 | 2 | 135 |  |
 | `instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg` | Data.Magnitudes:143 | 2 | 133 |  |
 | `hasLogBound_f` | Data.Magnitudes:154 | 3 | 125 |  |
@@ -375,47 +375,47 @@ flowchart TD
 | `instHasLogUpperCLogLogB` | Data.Magnitudes:135 | 1 | 101 |  |
 | `le_of_hasLogBound` | Data.Magnitudes:119 | 3 | 100 |  |
 | `piG_ne_zero` | Seesaw.IndexTypes:50 | 1 | 99 |  |
-| `instIsCMFieldE` | Data.AdmissibleData:62 | 1 | 98 |  |
 | `instNeZeroNatGProd` | Data.AdmissibleData:124 | 1 | 98 |  |
+| `instIsCMFieldE` | Data.AdmissibleData:62 | 1 | 98 |  |
+| `scale` | Data.AdmissibleData:29 | 1 | 97 |  |
 | `instHasLogUpperInvRealNegOfHasLogLower` | Data.Magnitudes:68 | 1 | 97 |  |
 | `instHasLogLowerInvRealNegOfHasLogUpper` | Data.Magnitudes:70 | 1 | 97 |  |
-| `scale` | Data.AdmissibleData:29 | 1 | 97 |  |
 | `norm_piG` | Data.AdmissibleData:43 | 1 | 96 |  |
-| `instHasLogBoundOfNatRealIteEqBoolTrue` | Data.Magnitudes:56 | 2 | 96 |  |
 | `instNumberFieldE` | Data.AdmissibleData:62 | 1 | 96 |  |
 | `instHasLogBoundCastRealCeilIteEqBoolTrueOfHasLogUpperHAddAbsOfNat` | Data.Magnitudes:84 | 1 | 96 |  |
+| `g_modEq_one` | Data.AdmissibleData:39 | 1 | 96 |  |
+| `instHasLogUpperLogHMulRealOfHAddAbs` | Data.Magnitudes:188 | 1 | 96 |  |
 | `instHasLogUpperAbsReal` | Data.Magnitudes:99 | 1 | 96 |  |
 | `instHasLogBoundHDivRealHAddOfInv` | Data.Magnitudes:72 | 1 | 96 |  |
-| `instHasLogUpperLogHMulRealOfHAddAbs` | Data.Magnitudes:188 | 1 | 96 |  |
+| `instHasLogBoundOfNatRealIteEqBoolTrue` | Data.Magnitudes:56 | 2 | 96 |  |
 | `instHasLogUpperLogHPowRealNatOfHMulCast` | Data.Magnitudes:190 | 1 | 96 |  |
-| `g_modEq_one` | Data.AdmissibleData:39 | 1 | 96 |  |
-| `instHasLogBoundOfNatReal` | Data.Magnitudes:59 | 1 | 95 |  |
-| `instHasLogBoundCastRealHMulNat` | Data.Magnitudes:78 | 1 | 95 |  |
-| `g_prime` | Data.AdmissibleData:38 | 1 | 95 |  |
-| `hasLogBound_add` | Data.Magnitudes:65 | 2 | 95 |  |
 | `hasLogBound_mul` | Data.Magnitudes:63 | 1 | 95 |  |
-| `instHasLogBoundHPowRealNatHMulCast` | Data.Magnitudes:74 | 1 | 95 |  |
-| `hasLogBound_natCast` | Data.Magnitudes:53 | 2 | 95 |  |
-| `instHasLogBoundCastRealHPowNat` | Data.Magnitudes:82 | 1 | 95 |  |
 | `instHasLogBoundExp` | Data.Magnitudes:61 | 1 | 95 |  |
+| `hasLogBound_natCast` | Data.Magnitudes:53 | 2 | 95 |  |
+| `instHasLogBoundOfNatReal` | Data.Magnitudes:59 | 1 | 95 |  |
+| `instHasLogBoundCastRealHPowNat` | Data.Magnitudes:82 | 1 | 95 |  |
+| `g_prime` | Data.AdmissibleData:38 | 1 | 95 |  |
+| `instHasLogBoundHPowRealNatHMulCast` | Data.Magnitudes:74 | 1 | 95 |  |
+| `hasLogBound_add` | Data.Magnitudes:65 | 2 | 95 |  |
+| `instHasLogBoundCastRealHMulNat` | Data.Magnitudes:78 | 1 | 95 |  |
 | `exists_intVacuum_ne_zero` | Curve.IntegralVacuum:97 | 2 | 93 |  |
 | `norm_intVacuum_le` | Curve.IntegralVacuum:74 | 7 | 92 |  |
-| `kappa₀_ne_zero` | Curve.IntegralVacuum:62 | 2 | 90 |  |
 | `c_ge` | Data.Magnitudes:21 | 2 | 90 |  |
+| `kappa₀_ne_zero` | Curve.IntegralVacuum:62 | 2 | 90 |  |
 | `exists_isJetConjugate_generator` | Curve.ConjugateGenerator:22 | 64 | 88 |  |
 | `exists_hasLargeSplit_of_pairs` | Curve.DepthPairs:96 | 51 | 82 |  |
 | `exists_isTightFrame` | Curve.TightFrameExists:87 | 62 | 71 |  |
-| `norm_iota_periodFactor_eq_one` | Curve.TightFrameExists:52 | 4 | 66 |  |
 | `norm_periodFactor_mul_conj_le_one` | Curve.TightFrameExists:45 | 4 | 66 |  |
+| `norm_iota_periodFactor_eq_one` | Curve.TightFrameExists:52 | 4 | 66 |  |
 | `exists_finitePart_of_isTightFrame` | Curve.FrameSections:83 | 44 | 65 |  |
 | `norm_map_psi₀` | Curve.FrameSections:79 | 3 | 59 |  |
-| `chiK_eq_one_of_dvd` | Data.Different:54 | 5 | 10 | ③a |
-| `instNumberFieldE` | Data.Different:79 | 1 | 9 | ③a |
+| `chiK_eq_one_of_dvd` | Data.Different:54 | 5 | 10 | ⓪ |
+| `instNumberFieldE` | Data.Different:79 | 1 | 9 | ⓪ |
 | `chiK_eq_one_of_modEq_one` | Data.WeilDataOfE:137 | 1 | 8 |  |
 | `omega₀_mem_cmCurve_lattice` | Curve.FrameSections:75 | 3 | 8 |  |
 | `latticeModule_cmCurve` | Curve.FrameSections:72 | 2 | 7 |  |
 | `exists_algEquiv_norm_eq` | Rows.MemberKernels:37 | 4 | 6 |  |
 | `CMLattice.katz_divisibility_limit` | Curve.KatzDivisibility:11 | 32 | 5 |  |
-| `instHeegD` | Data.Different:36 | 2 | 4 | ③a |
-| `instNeZeroNatN₀` | Data.Different:34 | 1 | 3 | ③a |
+| `instHeegD` | Data.Different:36 | 2 | 4 | ⓪ |
+| `instNeZeroNatN₀` | Data.Different:34 | 1 | 3 | ⓪ |
 

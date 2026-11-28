@@ -2,6 +2,57 @@
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。モジュール名は `New.` を省く。）
 
+### ⓪ 準備：正規形（フロベニウス合同）：`exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:435）
+
+閉包：New の宣言 161（定理 125、行数の合計 1847）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。
+
+```mermaid
+flowchart TD
+  subgraph f0["Derivatives.Divisibility"]
+    m0["NormalForm（9）"]
+  end
+  subgraph f1["Derivatives.Field"]
+    m1["PrimeDecomposition（22）"]
+  end
+  subgraph f2["Derivatives.FormalGroup"]
+    m2["Exponent（40）"]
+    m3["FrobeniusCongruence（20）"]
+    m4["Resolution（9）"]
+    m5[["⓪ ThetaProducts（17）"]]
+  end
+  subgraph f3["Derivatives.Vacuum"]
+    m6["TightFrames（1）"]
+  end
+  subgraph f4["Reduction.Data"]
+    m7["FieldsAndPlaces（43）"]
+  end
+  m1 --> m7
+  m2 --> m3
+  m5 --> m0
+  m5 --> m1
+  m5 --> m2
+  m5 --> m4
+  m5 --> m6
+  m6 --> m7
+```
+
+図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
+
+評価の証明が直接使う New の定理（閉包の大きい順）：
+
+| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
+|---|---:|---:|---:|---:|
+| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | Derivatives.FormalGroup.ThetaProducts:239 | 34 | 83 |  |
+| `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:693 | 55 | 59 |  |
+| `norm_daggerForms_le_one` | Derivatives.FormalGroup.ThetaProducts:230 | 8 | 29 |  |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 |  |
+| `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:140 | 25 | 8 |  |
+| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:400 | 30 | 8 |  |
+| `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:294 | 53 | 6 |  |
+| `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:110 | 21 | 5 |  |
+| `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | Derivatives.FormalGroup.ThetaProducts:373 | 26 | 5 |  |
+| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 |  |
+
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:856）
 
 閉包：New の宣言 225（定理 173、行数の合計 2577）、Lib の宣言 2967、New のモジュール 8。別の評価は使わない。
@@ -119,66 +170,15 @@ flowchart TD
 | `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:212 | 66 | 341 |  |
 | `exists_log_norm_inner_trivialLift_eq` | OneLift.HeckeValues.AlgebraicPartSize:279 | 50 | 300 |  |
 | `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:188 | 23 | 289 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:235 | 1 | 153 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:181 | 1 | 153 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:235 | 1 | 153 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:181 | 1 | 151 |  |
 | `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:355 | 2 | 146 |  |
 | `bigOmega_pos` | Derivatives.Vacuum.IntegralVacuum:449 | 4 | 15 |  |
 
-### ③a 正規形（フロベニウス合同）：`exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:435）
+### ③ jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:198）
 
-閉包：New の宣言 161（定理 125、行数の合計 1847）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。
-
-```mermaid
-flowchart TD
-  subgraph f0["Derivatives.Divisibility"]
-    m0["NormalForm（9）"]
-  end
-  subgraph f1["Derivatives.Field"]
-    m1["PrimeDecomposition（22）"]
-  end
-  subgraph f2["Derivatives.FormalGroup"]
-    m2["Exponent（40）"]
-    m3["FrobeniusCongruence（20）"]
-    m4["Resolution（9）"]
-    m5[["③a ThetaProducts（17）"]]
-  end
-  subgraph f3["Derivatives.Vacuum"]
-    m6["TightFrames（1）"]
-  end
-  subgraph f4["Reduction.Data"]
-    m7["FieldsAndPlaces（43）"]
-  end
-  m1 --> m7
-  m2 --> m3
-  m5 --> m0
-  m5 --> m1
-  m5 --> m2
-  m5 --> m4
-  m5 --> m6
-  m6 --> m7
-```
-
-図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
-
-評価の証明が直接使う New の定理（閉包の大きい順）：
-
-| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
-|---|---:|---:|---:|---:|
-| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | Derivatives.FormalGroup.ThetaProducts:239 | 34 | 83 |  |
-| `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:693 | 55 | 59 |  |
-| `norm_daggerForms_le_one` | Derivatives.FormalGroup.ThetaProducts:230 | 8 | 29 |  |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 |  |
-| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:400 | 30 | 8 |  |
-| `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:140 | 25 | 8 |  |
-| `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:294 | 53 | 6 |  |
-| `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:110 | 21 | 5 |  |
-| `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | Derivatives.FormalGroup.ThetaProducts:373 | 26 | 5 |  |
-| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 |  |
-
-### ③b jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:198）
-
-閉包：New の宣言 414（定理 312、行数の合計 5181）、Lib の宣言 2895、New のモジュール 16。証明の中で使う別の評価：③a `exists_hasNormalForm`。
+閉包：New の宣言 414（定理 312、行数の合計 5181）、Lib の宣言 2895、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -195,10 +195,10 @@ flowchart TD
     m5["Exponent（40）"]
     m6["FrobeniusCongruence（20）"]
     m7["Resolution（11）"]
-    m8(["③a ThetaProducts（17）"])
+    m8(["⓪ ThetaProducts（17）"])
   end
   subgraph f3["Derivatives.Vacuum"]
-    m9[["③b Divisibility（3）"]]
+    m9[["③ Divisibility（3）"]]
     m10["IntegralVacuum（28）"]
     m11["JetIntegrality（1）"]
     m12["ShortVectors（30）"]
@@ -236,12 +236,12 @@ flowchart TD
 |---|---:|---:|---:|---:|
 | `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:156 | 38 | 341 |  |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:690 | 28 | 117 |  |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ③a |
-| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 | ③a |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ⓪ |
+| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 | ⓪ |
 
-### ③c 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge:327）
+### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge:327）
 
-閉包：New の宣言 434（定理 330、行数の合計 5606）、Lib の宣言 3198、New のモジュール 18。証明の中で使う別の評価：③a `exists_hasNormalForm`、③b `norm_jet_minorProd_jetSeries_le`。
+閉包：New の宣言 434（定理 330、行数の合計 5606）、Lib の宣言 3198、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
 
 ```mermaid
 flowchart TD
@@ -258,10 +258,10 @@ flowchart TD
     m5["Exponent（40）"]
     m6["FrobeniusCongruence（20）"]
     m7["Resolution（11）"]
-    m8(["③a ThetaProducts（17）"])
+    m8(["⓪ ThetaProducts（17）"])
   end
   subgraph f3["Derivatives.Vacuum"]
-    m9(["③b Divisibility（3）"])
+    m9(["③ Divisibility（3）"])
     m10["IntegralVacuum（28）"]
     m11["JetIntegrality（7）"]
     m12["ShortVectors（30）"]
@@ -272,7 +272,7 @@ flowchart TD
     m15["FieldsAndPlaces（49）"]
   end
   subgraph f5["UpperBound.Kernels"]
-    m16[["③c ThetaLiftGauge（9）"]]
+    m16[["③′ ThetaLiftGauge（9）"]]
   end
   subgraph f6["UpperBound.Seesaw"]
     m17["AdmissibleCombinations（2）"]
@@ -305,15 +305,15 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:198 | 29 | 414 | ③b |
+| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:198 | 29 | 414 | ③ |
 | `omega_mem_raises_of_jet_minorProd_le` | UpperBound.Kernels.ThetaLiftGauge:245 | 42 | 164 |  |
 | `diagonalWeight_one` | UpperBound.Kernels.ThetaLiftGauge:134 | 4 | 11 |  |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ③a、③b |
-| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 | ③a、③b |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ⓪、③ |
+| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:82 | 6 | 4 | ⓪、③ |
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:371）
 
-閉包：New の宣言 676（定理 541、行数の合計 7373）、Lib の宣言 2989、New のモジュール 23。証明の中で使う別の評価：③a `exists_hasNormalForm`。
+閉包：New の宣言 676（定理 541、行数の合計 7373）、Lib の宣言 2989、New のモジュール 23。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -329,7 +329,7 @@ flowchart TD
     m4["Exponent（40）"]
     m5["FrobeniusCongruence（20）"]
     m6["Resolution（9）"]
-    m7(["③a ThetaProducts（17）"])
+    m7(["⓪ ThetaProducts（17）"])
   end
   subgraph f3["Derivatives.Sharpness"]
     m8[["④ BoundAttained（14）"]]
@@ -395,10 +395,10 @@ flowchart TD
 | `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:72 | 4 | 206 |  |
 | `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:272 | 50 | 187 |  |
 | `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:237 | 1 | 156 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:235 | 1 | 153 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:181 | 1 | 153 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:235 | 1 | 153 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:181 | 1 | 151 |  |
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:426 | 9 | 149 |  |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ③a |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:196 | 1 | 9 | ⓪ |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:118 | 7 | 1 |  |
 
