@@ -66,7 +66,9 @@
 
 この節は、一般の話である。この証明に固有の設定（パラメータ、許容データ）は使わない。要るのは、素数 $d$ と正の整数 $q$ だけ。設定は次の節で述べる。
 
-誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。三つを並べる。
+誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。はじめに、ゼータとディリクレ $L$ 関数の場合を復習する。そのあと、同じ型の三つ目の例として、この証明の誤差項 $R_q$ を定義する。
+
+\subsection{ゼータとディリクレ $L$ 関数の場合}
 
 \begin{definition}[フォン・マンゴルト関数、\lean{ArithmeticFunction.vonMangoldt}]\label{def:vonmangoldt}
 正の整数 $n$ に対し
@@ -125,36 +127,94 @@ $\operatorname{Re}s>1$ で
   \text{法 $q$ の GRH} \iff \text{すべての $a$ で}\ \ \psi(x;q,a) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
 \]
 
+\subsection{三つの比較}
+
+上の二つは、同じ型をしている。素数べきを、ある条件で数える。期待値（主項）がある。その差（誤差）の大きさは、対応する $L$ 関数の零点の位置で決まる。この証明の誤差項は、この型の三つ目の例である。
+
+\begin{center}
+\small
+\begin{tabular}{lllll}
+\toprule
+ & 重み & 数えるもの & 期待値 & 誤差を決める零点 \\
+\midrule
+ゼータ & $\Lambda(n)$ & 素数べき全体 $\psi(x)$ & $x$ & $\zeta$ \\
+ディリクレ & $\Lambda(n)$、$n \equiv a$ & 類 $a$ の素数べき $\psi(x;q,a)$ & $x/\varphi(q)$ & 法 $q$ の $L(s,\chi)$ \\
+この証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の、$K$ で分解しない\\素数べき $A_q(x)$\end{tabular} & $x/\varphi(q)$ & \begin{tabular}[t]{@{}l@{}}法 $q$ の $L(s,\chi)$ と\\$L(s,\chi\chi_K)$\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三つ目が上の二つと違うのは、次の三点である。
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{誤差そのものではなく、その平均を見る。}誤差項 $R_q(x)$ は、数え上げの誤差 $A_q(t) - t/\varphi(q)$ を、$x$ より先で重み $1/t^2$ で積分したものである。そのため指数が $1$ 下がる。
+  \item \textbf{片側の評価だけを使う。}上の二つは絶対値の評価 $O(\cdot)$ だが、主不等式から出るのは、上からの評価 $R_q(x) \le x^{-1/2+\varepsilon}$ だけである。片側だけで零点の無い領域が出るのは、重みが非負だから。
+  \item \textbf{使う向きは一方だけ。}上の二つは同値だが、この証明で使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけである。
+\end{enumerate}
+以下、上の二つと同じ順に述べる：重みと数え上げ（定義~\ref{def:vonmangoldt}、\ref{def:chebyshev} にあたる）、主項と零点（素数定理と GRH にあたる）、そのあとに違いの三点。
+
+\subsection{この証明の誤差項}
+
 \paragraph{体 $K$ と指標 $\chi_K$。}$d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。この証明の $d$ はそうなっている）。
 
-\begin{definition}[重みと誤差項、\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}]\label{def:R}
-正の整数 $q$ に対し
+\begin{definition}[重みと数え上げ、\lean{lambdaKResidueClass}]\label{def:lambda}
+正の整数 $q$ と $n$ に対し
 \[
   \lambda_{d,q}(n) = \begin{cases} \Lambda(n)\bigl(1-\chi_K(n)\bigr) & n \equiv 1 \pmod q,\\ 0 & \text{それ以外}\end{cases}
 \]
-とおく（$\Lambda$ は定義~\ref{def:vonmangoldt}）。$G_q(s) = \frac{1}{\varphi(q)}\bigl(\sum_{\psi \bmod q} (\tfrac{L'}{L}(s,\psi\chi_K) - \tfrac{L'}{L}(s,\psi)) - 1\bigr)$（$\operatorname{Re}s>1$ では $\sum_n \lambda_{d,q}(n)n^{-s} - s/(\varphi(q)(s-1))$）、$c_q = \operatorname{Re} G_q(1)$ として、\textbf{誤差項}を
+とおく。また、実数 $x \ge 1$ に対し
+\[
+  A_q(x) = \sum_{n\le x}\lambda_{d,q}(n)
+\]
+とおく。
+\end{definition}
+\leanat{New/Reduction/Zeros/PrimeError.lean:45}
+
+$\lambda_{d,q}$ が $\Lambda$ に、$A_q$ が $\psi(x;q,a)$ にあたる（$A_q$ という記号はこの文書だけのもので、Lean に名前は無い）。$A_q(x)$ は、法 $q$ で $1$ の類の素数べきのうち、$K$ で分解しないものの数え上げである。重みは、惰性の素数で $2$、分岐する $d$ で $1$、分解する素数で $0$。
+
+\begin{remark}\label{rem:nonneg}
+$1-\chi_K(n) \in \{0,1,2\}$。したがって $\lambda_{d,q} \ge 0$。この非負性が定理~\ref{thm:criterion} で効く（違いの二点目）。
+\end{remark}
+
+\paragraph{対数微分。}
+$-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ での
+\[
+  \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} = \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\Bigl(\frac{L'}{L}(s,\chi\chi_K) - \frac{L'}{L}(s,\chi)\Bigr)
+\]
+である（指標の直交性で $n \equiv 1$ を取り出す）。$L(s,\chi)$ と、$\chi_K$ でひねった $L(s,\chi\chi_K)$ の二種類が現れる。
+
+\paragraph{主項と零点。}
+$\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る（$d$ が $q$ と素なら、$\chi\chi_K$ は主指標にならない）。だから重み $1-\chi_K$ の平均は $1$ で、算術級数の素数定理にあたるのは
+\[
+  A_q(x) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
+\]
+である（$\psi(x;q,1)$ と同じ主項）。誤差は
+\[
+  A_q(x) - \frac{x}{\varphi(q)} = \Bigl[\psi(x;q,1) - \frac{x}{\varphi(q)}\Bigr] - \sum_{\substack{n\le x\\ n\equiv 1 \bmod q}}\chi_K(n)\Lambda(n)
+\]
+と分かれ、前半は $L(s,\chi)$ の零点、後半は $L(s,\chi\chi_K)$ の零点で決まる。補題~\ref{lem:polar} の留数に二種類の零点が現れるのはこのため。GRH にあたるのは、おおまかに
+\[
+  \text{法 $q$ の $L(s,\chi)$ と $L(s,\chi\chi_K)$ の零点が $\operatorname{Re}s \le \tfrac12$ にある} \iff A_q(x) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
+\]
+ここまでは、上の二つと同じ形である。
+
+\begin{definition}[誤差項、\lean{logDerivMean}、\lean{primeRemainder}]\label{def:R}
+$\operatorname{Re}s>1$ で
+\[
+  G_q(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)}
+\]
+とおく（$d$ が奇数で $q$ と素なとき）。Lean の定義は、全平面で意味を持つ形
+\[
+  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'}{E_{\chi\chi_K}}(s) - \frac{E_\chi'}{E_\chi}(s)\Bigr) - 1\Bigr)
+\]
+である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。上の式との一致は、定義の docstring による。$c_q = \operatorname{Re} G_q(1)$ として、\textbf{誤差項}を
 \[
   R_q(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_q
 \]
 と定める。$d$ が奇数で $q$ と素なら $R_q(x) \to 0$（$x \to \infty$）。
 \end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:45, 56, 65}
+\leanat{New/Reduction/Zeros/PrimeError.lean:56, 65}
 
-\begin{remark}\label{rem:nonneg}
-$1-\chi_K(n) \in \{0,1,2\}$。素数 $p$ が $K$ で分解すれば $0$、分解しなければ $2$。したがって $\lambda_{d,q} \ge 0$。この非負性が定理~\ref{thm:criterion} で効く。
-\end{remark}
-
-\paragraph{この文書の誤差項：類 $1$ の、$K$ で分解しない素数。}
-\[
-  A_q(x) = \sum_{n\le x}\lambda_{d,q}(n)
-\]
-は、法 $q$ で $1$ の類の素数べきのうち、$K = \mathbb{Q}(\sqrt{-d})$ で分解しないものの数え上げ（重みは惰性の素数で $2$、分岐する $d$ で $1$、分解する素数で $0$）。$\chi_K$ は法 $q$ の類とは独立にほぼ半々で $\pm1$ を取る（$\psi\chi_K$ は主指標にならない）ので、重み $1-\chi_K$ の平均は $1$ で、$A_q(x) \sim x/\varphi(q)$（$\psi(x;q,1)$ と同じ主項）。誤差は
-\[
-  A_q(x) - \frac{x}{\varphi(q)} = \Bigl[\psi(x;q,1) - \frac{x}{\varphi(q)}\Bigr] - \sum_{n\le x,\ n\equiv 1}\chi_K(n)\Lambda(n)
-\]
-で、前半は $L(s,\psi)$ の零点、後半はひねった $L(s,\psi\chi_K)$ の零点で決まる。補題~\ref{lem:polar} の留数に二種類の零点が現れるのはこのため。
-
-\paragraph{$R_q$ は、その誤差の平均。}
+\paragraph{違い 1：$R_q$ は、数え上げの誤差の平均。}
 部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$ により
 \[
   R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - c_q ,
@@ -165,21 +225,14 @@ $1-\chi_K(n) \in \{0,1,2\}$。素数 $p$ が $K$ で分解すれば $0$、分解
 \]
 すなわち $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}。（この式は Lean の定義と部分和からの私の計算。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。）
 
-\paragraph{指数の対応と、片側の向き。}
-$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$（重み $1/t^2$ で一つ下がる）。だから片側の評価 $R_q(x) \le x^{-1/2+\varepsilon}$（定理~\ref{thm:onesided}）は誤差の指数 $\theta = 1/2+\varepsilon$、つまり $\sqrt x$ 程度の誤差にあたり、判定法の仮定 $R \le x^{\beta-1}$ は誤差の指数 $\beta$ に、結論は「$\operatorname{Re}s>\beta$ に零点が無い」に対応する。定義の形で読めば、$R_q(x) \le x^{-1/2+\varepsilon}$ は「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という上からの評価（主不等式の docstring の「重み付けた非分解素数の上界」）。
+$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
+\[
+  R_q(x) = O(x^{-1/2+\varepsilon})
+\]
+である。
 
-\begin{center}
-\small
-\begin{tabular}{llll}
-\toprule
- & 数えるもの & 期待値 & 零点 \\
-\midrule
-ゼータ & 素数べき全体 $\psi(x)$ & $x$ & $\zeta$ \\
-ディリクレ & 類 $a$ の素数べき $\psi(x;q,a)$ & $x/\varphi(q)$ & 法 $q$ の $L(s,\chi)$ \\
-この文書の $R_q$ & 類 $1$ の、$K$ で分解しない素数べき & $x/\varphi(q)$ & 法 $q$ の $L(s,\psi)$ と $L(s,\psi\chi_K)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
+\paragraph{違い 2・3：片側の評価から、零点が無いことへ。}
+この証明が示すのは、上からの評価 $R_q(x) \le x^{-1/2+\varepsilon}$ だけである（定理~\ref{thm:onesided}）。定義の形で読めば、「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という評価（主不等式の docstring の「重み付けた非分解素数の上界」）。$\lambda_{d,q} \ge 0$（注意~\ref{rem:nonneg}）なので、片側の評価だけで零点の無い領域が出る（定理~\ref{thm:criterion}）：仮定 $R_q(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ に、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。使うのはこの向きだけである。
 
 \section{この証明の設定：パラメータと許容データ}
 
