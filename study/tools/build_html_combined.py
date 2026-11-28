@@ -313,6 +313,20 @@ def keymap_sections():
         rfol = "".join(f'<tr><td><code>{esc(f)}</code></td><td class="r">{n:,} / {t:,}</td></tr>' for f, n, t in R["by_folder"][:12])
         D = B["folders"]
         brow = "".join(f'<tr><td><code>{sp(b["from"])}</code> → <code>{sp(b["to"])}</code></td><td class="r">{b["n"]}</td></tr>' for b in D["back_all"][:16])
+        MV = B.get("move", {"pairs": [], "n_place": 0, "n_real": 0})
+        mvrow = ""
+        for m in MV["pairs"]:
+            us = ""
+            for u in m["used"][:6]:
+                tag = '<span class="chip ok">置き場所だけ</span>' if u["class"] == "置き場所だけ" else f'<span class="chip ng">上の段の {u["reach"]} 個に届く</span>'
+                us += f'<div><code>{esc(u["decl"].split(".")[-1] if len(u["decl"]) > 46 else u["decl"])}</code> <span class="dn" style="display:inline">{"定理" if u["kind"] == "thm" else "定義"}・{u["n"]} 回</span> {tag}</div>'
+            mvrow += f'<tr><td><code>{sp(m["from"])}</code> → <code>{sp(m["to"])}</code></td><td class="r">{m["n"]}</td><td>{us}</td></tr>'
+        blk = ""
+        for b in B.get("blocks", []):
+            fr = "".join(f'<tr><td><code>{esc(f["file"].split(".")[-1])}</code></td><td class="r">{f["n"]}</td>'
+                         f'<td>{"、".join(f"{esc(k)} {v}" for k, v in f["deps"]) or "—"}</td><td>{"、".join(f"{esc(k)} {v}" for k, v in f["users"]) or "—"}</td></tr>' for f in b["files"])
+            blk += (f'<details class="bg"><summary>{esc(b["label"])}（<code>{sp(b["prefix"])}</code>、宣言 {b["n"]}）：ファイルごとの、外への依存と外からの利用</summary>'
+                    f'<div class="tw"><table><thead><tr><th>ファイル</th><th class="r">宣言</th><th>外への依存（土台のフォルダを除く）</th><th>外から使う部分</th></tr></thead><tbody>{fr}</tbody></table></div></details>')
         out["borders"] = f'''<h2>境目と合流点：土台、置き場所、フォルダの輪</h2>
 <p class="lead">コードを整理する場所を探すための集計 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/borders.py</code>）。機械的に拾った候補で、数学の内容は見ていない。部分は「全体の形」の六つの部分。</p>
 <h3>1. 部分の境目の定理と、その合流点</h3>
@@ -349,6 +363,25 @@ def keymap_sections():
 <li><code>Reduction.Data → Derivatives.Field</code>：データの定義が、jet の評価のフォルダにある体と素点の事実を使う。体と素点は、土台に置くべきもの。</li>
 <li><code>Determinant.* → Spanning.Multiplicities</code>：下界が、張る理論のフォルダにある重複度の定理を使う。重複度の部分は、置き場所だけが張る理論になっている可能性がある。</li>
 <li><code>UpperBound.Size → Reduction.PrimeSums</code>、<code>Derivatives.Sharpness → UpperBound.Size</code>：素数の和の定義と性質が、主不等式の側と上界の側に分かれて置かれている。</li>
+</ul>
+<h3>6. 動かせるか</h3>
+<p class="lead">理想の並びに逆らう辺の一本一本について、使われる側の宣言を見た。その宣言の証明や中身が、使う側より上の段にほとんど届かなければ（2 個以下）、<b>置き場所だけ</b>の問題で、宣言を下に移せば辺が消える。届くなら、上の段の中身に本当に依存している。機械の判定：置き場所だけ {MV["n_place"]} 本、上の段に届く {MV["n_real"]} 本。</p>
+<div class="tw"><table class="keys"><thead><tr><th>逆らう辺</th><th class="r">本</th><th>使われる宣言</th></tr></thead><tbody>{mvrow}</tbody></table></div>
+<p class="lead">「上の段に届く」とされたものを、中身を見て分けると、三種類になる。</p>
+<ul class="how">
+<li><b>置き場所だけ（約 55 本）</b>：素数の和の定義（主項、期待値、rem、素数ごとの和）、小さな補題、定義の置き場所。使われる宣言は上の段の中身を使っていない。下の段に移すだけで辺が消える。機械の判定の 49 本に、<code>totalRemainder</code>（届く先は定義 3 個だけ）と、目標の格子の定義の周りを足したもの。</li>
+<li><b>まとまりごと動かせる（約 30 本）</b>：
+  <ul><li><b>重複度</b>（2 ファイル、59 宣言）：届く先は、自分のまとまりの中だけ。張る理論のほかのファイルには一つも依存していない。外への依存は、土台と、対象の定義と、下界の一つのファイルの 3 宣言。<b>張る理論から出して、下界の側に置ける</b>。</li>
+  <li><b>体と素点</b>（3 ファイル、155 宣言）：外への依存は、データの定義のフォルダだけ（と、真空のファイルへの 1 本）。<b>土台に置ける</b>。ただし、次の項の事情がある。</li></ul></li>
+<li><b>本当の依存（6 本）</b>：
+  <ul><li>データの定義 → 真空の理論（3 本、<code>vacuumBoundConst</code>）。データの定数 <code>constantBound</code> の定義が、「真空を整にできる」という定理から選んだ定数を使っている。その定理は CM の主定理を使う。<b>土台は、初等的なものだけではできていない</b>。</li>
+  <li>下界 → 張る理論（1 本、「目標の空間は 0 でない」）。接点が一つの所。</li>
+  <li>下界 → 数論幾何（1 本、良いひねりの族の存在）。理想の図にある矢印で、並びの置き方の問題。数論幾何を、下界の最後の段（定理 C）より前に置けばよい。</li>
+  <li>下界 → 離散系列の付録（1 本）。付録は一般の形の理論で、置く段を下げればよい。</li></ul></li>
+</ul>
+{blk}
+<ul class="how">
+<li><b>対象の定義のフォルダ</b>は、12 ファイルのうち 7 ファイル（降下の組、基底の添字、鎖、パラメータ、重さ、など）が、土台にしか依存していない。そのまま土台に移せる。残りの 5 ファイルは、シーソー恒等式のフォルダなどへの依存が数本ずつある。</li>
 </ul>'''
     return out
 
@@ -622,6 +655,7 @@ table.heat td.hc { text-align: right; font-size: .78em; padding: 3px 4px; font-v
   background: color-mix(in srgb, var(--der) calc(var(--a) * 85%), transparent); }
 table.heat td:first-child { min-width: 14em; }
 table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
+.chip.ok { border-color: var(--accent); color: var(--accent); } .chip.ng { border-color: var(--ai); color: var(--ai); }
 .chip { display: inline-block; margin: 0 .4em .2em 0; padding: 0 .5em; border: 1px solid var(--line); border-radius: 999px; font-size: .85em; }
 .exmark { outline: 2px solid var(--ai); padding: 0 .3em; }
 """

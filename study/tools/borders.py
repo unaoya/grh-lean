@@ -16,6 +16,10 @@
    （推移的にではなく、直接にも、型の閉包にも）現れないもの。「New にあるが、一般論として書かれている」ものの目安。
 4. フォルダの輪：New のフォルダ（三段目まで。例 New.UpperBound.Objects）の間の、定理への依存のグラフ。
    強連結成分（輪）と、理想の並び（土台 → jet の評価 → 上界 → 下界 → 張る理論 → 数論幾何 → 主不等式）に逆らう辺。
+5. 動かせるか：理想の並びに逆らう辺の一本一本について、使われる側の宣言を見る。
+   - その宣言の閉包が、使う側より上の段にほとんど届かない（2 個以下）→ 置き場所だけの問題。宣言を下に移せば辺が消える。
+   - 届く → 上の段の中身に本当に依存している。まとまりごと動かすか、依存そのものを見直す。
+   あわせて、まとまり（BLOCKS）ごとに、ファイル単位で、外への依存と外からの利用を出す。
 辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。
 """
 import collections
@@ -168,6 +172,57 @@ def main():
             if y in C and g.is_new(y) and part(y) and fol(x) != fol(y):
                 EA[(fol(x), fol(y))] += 1
     back_all = sorted(((n_, a, b) for (a, b), n_ in EA.items() if rank(a) < rank(b)), reverse=True)
+    # --- 5. 動かせるか ---
+    pairs = collections.defaultdict(list)
+    for x in new:
+        for y in g.succ[x]:
+            if y in C and g.is_new(y) and part(y) and fol(x) != fol(y) and rank(fol(x)) < rank(fol(y)):
+                pairs[(fol(x), fol(y))].append((x, y))
+    reach_cache = {}
+
+    def reach_up(y, r):
+        key = (y, r)
+        if key not in reach_cache:
+            cl = g.closure([y])
+            reach_cache[key] = collections.Counter(fol(z) for z in cl if z != y and g.is_new(z) and part(z) and rank(fol(z)) > r)
+        return reach_cache[key]
+    move = []
+    n_place = n_real = 0
+    for (a, b), ps in sorted(pairs.items(), key=lambda kv: -len(kv[1])):
+        used = collections.Counter(y for _, y in ps)
+        items = []
+        for y, n_ in used.most_common():
+            up = reach_up(y, rank(a))
+            tot = sum(up.values())
+            cls = "置き場所だけ" if tot <= 2 else "上の段に依存"
+            if cls == "置き場所だけ":
+                n_place += n_
+            else:
+                n_real += n_
+            items.append({"decl": short(y), "kind": kind(y), "n": n_, "class": cls, "reach": tot,
+                          "reach_top": [[k.removeprefix("New."), v] for k, v in up.most_common(2)]})
+        usr = collections.Counter(mod_ for mod_ in (g.module(x).removeprefix("New.") for x, _ in ps))
+        move.append({"from": a, "to": b, "n": len(ps), "used": items, "user_files": usr.most_common(3)})
+    BLOCKS = [("New.Derivatives.Field", "体と素点"), ("New.Spanning.Multiplicities", "重複度"), ("New.Reduction.PrimeSums", "素数の和"),
+              ("New.UpperBound.Objects", "対象の定義")]
+    BASE_OK = ("New.Reduction.Data", "New.Reduction.Lattices", "New.Derivatives.Field")
+    blocks = []
+    for pre, lab_ in BLOCKS:
+        files = []
+        for m in sorted({g.module(x) for x in new if g.module(x).startswith(pre)}):
+            xs = [x for x in new if g.module(x) == m]
+            dep = collections.Counter()
+            for x in xs:
+                for y in g.succ[x]:
+                    if y in C and g.is_new(y) and part(y) and not g.module(y).startswith(pre) and not g.module(y).startswith(BASE_OK):
+                        dep[".".join(g.module(y).split(".")[1:3])] += 1
+            ub = collections.Counter()
+            for x in xs:
+                for u in users.get(x, ()):
+                    if u in C and g.is_new(u) and part(u) and not g.module(u).startswith(pre):
+                        ub[g.module(u).split(".")[1]] += 1
+            files.append({"file": m.removeprefix("New."), "n": len(xs), "deps": dep.most_common(4), "users": ub.most_common(6)})
+        blocks.append({"prefix": pre, "label": lab_, "n": sum(f["n"] for f in files), "files": files})
     out = {
         "parts": parts_out,
         "foundation": {"n": len(found), "by_module": by_module(found),
@@ -177,6 +232,7 @@ def main():
                       "top": [{"decl": short(x), "kind": kind(x), "module": g.module(x), "n": n_, "to": label[to]} for n_, x, to in misplaced[:25]]},
         "free": {"n": len(free), "n_new": len(new), "by_part": [[label[p], free_part[p], len(P[p])] for p, _, _, _ in PARTS6],
                  "by_folder": [[f, n_, tot_by[f]] for f, n_ in free_by.most_common(20)]},
+        "move": {"pairs": move, "n_place": n_place, "n_real": n_real}, "blocks": blocks,
         "folders": {"n": len(F), "n_edges": len(E), "sccs": [sorted(c) for c in big],
                     "back": [{"from": a, "to": b, "n": n_} for n_, a, b in back[:20]], "n_back": len(back),
                     "back_total": sum(n_ for n_, _, _ in back), "total": sum(E.values()),
@@ -197,6 +253,7 @@ def main():
     print("定義も含めると：逆向きの辺", len(back_all), "重み", out["folders"]["back_all_total"], "/", out["folders"]["total_all"])
     for b in out["folders"]["back_all"][:14]:
         print("    ", b["n"], b["from"], "→", b["to"])
+    print("動かせるか：置き場所だけ", n_place, "本、上の段に依存", n_real, "本")
     for b in out["folders"]["back"][:0]:
         print("  ", b["n"], b["from"], "→", b["to"])
 
