@@ -2,6 +2,7 @@
 
 使い方：python3 -I study/tools/decl_graph.py <版> <宣言> <出力名> [--title 題] [--min-lines N]
   --min-lines N：図では N 行未満の定理を省き、それを通る依存はつなぎ直す（表には全部載せる）。
+  --stop 名前：その宣言は箱として扱い、中には入らない（図では丸）。例：多変数の正規形で、一変数の正規形を箱にする。
   study/data/<版>/<出力名>.md に書く（標準出力にも出す）。
 - New の部分は New の中の辺だけでたどる（Lib → New の辺は見かけだけ）。Lib は箱として、直接使う Lib の宣言を
   フォルダごとに数え、New の宣言の多くから使われるものを挙げる。
@@ -78,16 +79,18 @@ def main():
     g = Graph(ed, drop_shared_proofs=True)
     r = g.resolve(root_name)
     C = g.closure([r])
-    N = g.closure([r], ban={n for n in C if not g.is_new(n)})
+    stops = [g.resolve(sys.argv[i + 1]) for i, a in enumerate(sys.argv) if a == "--stop"]
+    N = g.closure([r], ban={n for n in C if not g.is_new(n)}, stop=set(stops))
     lines = lambda n: int(g.decls[n]["end_line"]) - int(g.decls[n]["line"]) + 1 if g.decls[n].get("end_line") else 0
     print(f"## {ed}：{title}\n")
     print(f"根 `{r}`（{g.module(r)}:{g.decls[r]['line']}）。閉包：New の宣言 {len(N)}（定理 {sum(g.decls[n]['kind'] == 'thm' for n in N)}、"
-          f"行数の合計 {sum(lines(n) for n in N)}）、Lib の宣言 {sum(1 for n in C if not g.is_new(n))}、"
+          f"行数の合計 {sum(lines(n) for n in N)}）、Lib の宣言 {sum(1 for n in g.closure([r], stop=set(stops)) if not g.is_new(n))}、"
           f"New のモジュール：" + "、".join(f"`{m.removeprefix('New.')}`" for m in sorted({g.module(n) for n in N})) + "。\n")
-    print("（辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）\n")
+    print("（辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。"
+          + ("箱として扱い中に入らない宣言：" + "、".join(f"`{x}`" for x in stops) + "。" if stops else "") + "）\n")
     # 図
     minl = int(sys.argv[sys.argv.index("--min-lines") + 1]) if "--min-lines" in sys.argv else 0
-    shown = {n for n in N if n == r or g.decls[n]["kind"] != "thm" or lines(n) >= minl}
+    shown = {n for n in N if n == r or n in stops or g.decls[n]["kind"] != "thm" or lines(n) >= minl}
     nodes = sorted(shown)
 
     def visible_succ(x):  # 省いた宣言を通り抜けて、見える宣言まで
@@ -118,13 +121,16 @@ def main():
         label = m.split(".")[-1] + (f"：{sec}" if sec else "")
         print(f'  subgraph s{k}["{label.replace(chr(34), "")}"]')
         for n in ms:
-            print(f'    {ids[n]}[["{short(n)}"]]' if n == r else f'    {ids[n]}["{short(n)}"]')
+            if n in stops:
+                print(f'    {ids[n]}(["箱：{short(n)}"])')
+            else:
+                print(f'    {ids[n]}[["{short(n)}"]]' if n == r else f'    {ids[n]}["{short(n)}"]')
         print("  end")
     for x in nodes:
         for y in sorted(red[x]):
             print(f"  {ids[x]} --> {ids[y]}")
     print("```\n")
-    print("図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。"
+    print("図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根" + ("、丸は箱" if stops else "") + "。"
           + (f"{minl} 行未満の定理（{len(N) - len(shown)} 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。" if minl else "") + "\n")
     # 表
     rows = []

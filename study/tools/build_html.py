@@ -226,6 +226,9 @@ def main(datadir, outdir):
         jetgraph_md=rd("data", ed, "jet-estimates-graph.md"),
         nfusers_md=rd("data", ed, "normal-form-users.md"),
         nfproof_md=rd("data", ed, "normal-form-proof.md"),
+        nfmulti_md=rd("data", ed, "nf-multi.md"),
+        nfto3_md=rd("data", ed, "nf-to-3.md"),
+        nfto4_md=rd("data", ed, "nf-to-4.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -534,7 +537,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -719,6 +722,21 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['nfproof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
+<section id="nfmulti"><h2>正規形：一変数から多変数へ</h2>
+<p class="lead">多変数の正規形（grh 定理 5 <code>exists_hasNormalForm</code>、compact <code>thetaProducts_normal_form</code>）の証明の依存。一変数の正規形は箱として扱い、中には入らない {TAG['der']}（<code>study/tools/decl_graph.py --stop</code>）。</p>
+<div class="md">{md_block(c['nfmulti_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="nfto3"><h2>正規形から ③（付値 ≥ s_fin）へ</h2>
+<p class="lead">③（grh は jet の付値 <code>norm_jet_minorProd_jetSeries_le</code>、compact は持ち上げ一本の付値 <code>Data.IsGoodDatum.mem_raises</code>）の証明の依存を、<b>正規形にたどり着く議論</b>（正規形の存在定理か定義に届く宣言）と、<b>それ以外の入力</b>に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。正規形の存在定理と定義は箱。「性質：」は、存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。</p>
+<div class="md">{md_block(c['nfto3_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="nfto4"><h2>正規形から ④（付値 ≤ s_fin、鋭さ）へ</h2>
+<p class="lead">④（grh <code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>、compact <code>Data.depth_indicator_jet</code>）の証明の依存を、前の節と同じく、正規形にたどり着く議論とそれ以外の入力に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。</p>
+<div class="md">{md_block(c['nfto4_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
 <section id="jet2bounds"><h2>jet の評価から上界・下界へ</h2>
 <p class="lead">jet の四つの評価（節「jet の四つの評価の形」）から上界・下界の不等式を出す段（橋の段）{TAG['der']}（<code>study/tools/jet_to_bounds.py</code>）。橋の段は、上界（下界）の根の閉包のうち、jet の評価の頂点のどれかを使う宣言、つまり根から頂点への道の上にある宣言。評価の中身と、jet を通らない材料（シーソー、ポアンカレ級数、ひねりの選び方など）は箱として扱い、表の「ほかの材料」に、直接使う橋の外の New の定理の数だけを出す。図は、根（二重枠）から評価の頂点（丸）へ。</p>
 <div class="md">{md_block(c['jet2bounds_md'].split(chr(10), 2)[-1])}</div>
@@ -735,6 +753,9 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <h3>choose の箇所ごと {TAG['raw']}</h3>
 <div class="tool"><input type="search" id="q-choose" placeholder="定義・定理・分類で絞る" aria-label="choose を絞る"><span class="count" id="c-choose"></span></div>
 <div class="tw"><table class="big" id="t-choose"><thead><tr><th>定義</th><th>選ばれる定理</th><th>定理の閉包</th><th>分類</th><th>分類（詳細）</th><th>経路</th><th>関数</th></tr></thead><tbody></tbody></table></div>
+{'''<h3>choose されない「存在する」の主張 ''' + TAG['ai'] + '''</h3>
+<p>上の表は、定義の中で choose される所だけ。定理の主張が ∃ の形で、使う側が <code>obtain</code> で取り出すだけのものは出てこない。その例が正規形の一変数 <code>CMLattice.exists_exponent_tsum</code>（<code>Exponent.lean:702</code>）。主張は「ϖ、Ξ、W、λ が存在する」だが、本当に選んでいるのは ϖ（ϖ<sup>q<sub>p</sub>−1</sup> = −π<sub>p</sub>/b₁ の根を一つ。Lib の <code>exists_scaled_formalParam</code>）だけで、Ξ = −g<sup>♭</sup>(ϖz)/c<sub>ϖ</sub>、W = exp(g<sup>♭</sup> − g)(ϖz)、λ（惰性では −1 × (q<sub>p</sub>g(z) − g(π<sub>p</sub>z))/π<sub>p</sub> の T<sup>p+1</sup> の係数）は ϖ から式で決まる。途中の補題も、上の多変数・③・④ の正規形も、全部 ∃ の形で積み重なる。値を定義に起こす案は <code>study/notes/refactor-ideas.md</code> の「案 1 への追記 2」（記録だけ。実施しない）。</p>
+''' if c['edition'] == 'grh' else ''}
 </section>
 
 <section id="editions"><h2>二つの版の主張の比べ</h2>

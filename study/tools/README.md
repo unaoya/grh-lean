@@ -49,6 +49,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `deduction_parts.py` | `data/deduction-parts.md` | その段の、上界・下界以外の部品の行数と閉包の大きさ |
 | `jet_estimates_graph.py` | `data/<版>/jet-estimates-graph.md` | jet の四つの評価それぞれの証明の依存（モジュール単位の図と、直接使う定理の表）。HTML の節「jet の評価の証明の依存」 |
 | `decl_graph.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明の依存（New の部分）を宣言ごとの図と表に。節の見出しで枠、`--min-lines` で短い補題を図から省く。例：正規形の一変数の場合（`normal-form-proof`） |
+| `nf_to_estimate.py` | `data/<版>/nf-to-3.md`、`nf-to-4.md` | 正規形から ③・④ を出す段を、正規形にたどり着く議論とそれ以外の入力に分ける |
 | `normal_form_users.py` | `data/<版>/normal-form-users.md` | 正規形（⓪）の宣言を jet の評価のどれが使うか |
 | `show_decl.py` | （標準出力） | 宣言の docstring と主張をソースから写す（`--proof` で証明まで） |
 | `jet_to_bounds.py` | `data/<版>/jet-to-bounds.md` | jet の四つの評価から上界・下界を出す段（根から評価の頂点への道の上の宣言）。HTML の節「jet から上界・下界へ」 |

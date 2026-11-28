@@ -125,19 +125,19 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 118。フォルダ
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:160 | 7 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:125 | 7 |
+| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:160 | 7 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:297 | 6 |
+| `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:366 | 4 |
 | `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:297 | 4 |
 | `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:287 | 4 |
-| `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:366 | 4 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:427 | 3 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:82 | 3 |
-| `coeff_seriesToCp` | Lib.CM.FormalGroup.IntegralParameter:63 | 3 |
-| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:915 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:164 | 3 |
+| `coeff_seriesToCp` | Lib.CM.FormalGroup.IntegralParameter:63 | 3 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:82 | 3 |
+| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:915 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:261 | 3 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:271 | 2 |
-| `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:51 | 2 |
-| `dvd_sub_smul_of_dvd_sub` | Lib.General.Algebra.SeriesCongruences:372 | 2 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:427 | 3 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:328 | 2 |
+| `coeff_one_negLogTheta` | Lib.CM.Integrality.LogTheta:171 | 2 |
+| `derivative_derivative_negLogTheta` | Lib.CM.Integrality.LogTheta:192 | 2 |
 
