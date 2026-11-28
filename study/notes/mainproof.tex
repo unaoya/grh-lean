@@ -698,21 +698,163 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
 % 抜き出す元：archive/estimate1（① の主張と四つの段、F と jet の意味、平行移動、σ = 1 の評価）、archive/estimate3（③、辞書、勘定）、archive/normalform（正規形）、HTML の節「② の証明の構造」「④ の証明の構造」
 
 持ち上げの核の成分であるテータ関数の jet を、無限素点と有限素点で、上からと下から評価する。
-\todo{設定：テータ関数、テイラー級数、jet、平行移動、二種類のテータ関数（ヴェイユ表現の側と、CM 楕円曲線のテータ関数の積）。四つの評価の表。}
+この章には、テータ関数がいくつも出てくる。四つの評価（①〜④）は、どれもテータ関数の jet を測るが、\textbf{どのテータ関数の jet を、どこで、どちら向きに測るか}が違う。最初の節で、登場するテータ関数を全部並べ、その間の関係を整理する。
 
-\subsection{無限素点：① 大きさの上界}
+\subsection{登場するテータ関数と、その関係}\label{sec:thetas}
+
+テータ関数は、大きく二つの種類に分かれる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{(A) ヴェイユ表現の側}：関数の空間 $\mathcal{S}(V)$ の元 $f$ のテータ関数（\ref{sec:weil}）。多変数。持ち上げの核の成分になるのは、こちらの jet である。
+\item \textbf{(B) CM 楕円曲線の側}：一変数の、CM 楕円曲線のテータ関数 $\theta_C$ と、それを一次形式に沿って並べた積。一変数なので、ガロア共役（CM の主定理）と $p$ 進の展開（フロベニウス合同）が分かる。
+\end{itemize}
+\textbf{評価したいのは、いつも (A) の jet である。}(B) は、(A) について何かを計算するための道具として現れる。
+
+\paragraph{(A) ヴェイユ表現の側のテータ関数。}$V$ を標準の定値空間（この章では、ほとんど $V = \mathrm{Hom}(X, X')$、つまり $n' \times n$ 行列の空間）とする。$f \in \mathcal{S}(V)$ について、
+\begin{itemize}[leftmargin=*,nosep]
+\item テータ関数：アデールのベクトル $x$ の関数 $x \mapsto \theta_V(\varrho(x)f)$。
+\item 整関数 $\Theta_f(y)$：無限素点の座標 $y \in \mathbb{C}^{\Phi \times n}$ に制限して、ガウス因子を掛けたもの（\lean{entireTheta}）。
+\item テイラー級数 $\mathrm{jetSeries}_V(c)\,f$：$z \mapsto \Theta_f(cz)$ の $0$ でのテイラー級数（$c$ は尺度）。
+\item jet：多項式 $Q$ について $Q(\partial)\bigl(\mathrm{jetSeries}_V(c)\,f\bigr)(0)$。
+\end{itemize}
+（定義は \ref{sec:weil}。）$f$ ごとにテータ関数が一つある。この証明に出てくる $f$ は、どれも\textbf{有限部分}（真空の、有限アデールの点による平行移動が張る部分空間。\lean{finitePart}）の元である。出てくる $f$ を並べる。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}l}
+\toprule
+ & ベクトル $f$ & 定義 & 出てくる所 \\
+\midrule
+(A0) & 整な真空 $\theta^\circ$ & 真空の定数倍 $c_P^{\,n}\cdot\mathrm{vac}$（\lean{intVacuum}） & 下の全部の材料 \\
+(A1) & 真空の組み合わせ & $\theta^\circ$ の有限の平行移動の、複素数を係数とする一次結合で、係数の共役の絶対値の和が抑えられたもの（\lean{IsVacuumCombination}） & ① \\
+(A2) & 標準データ & $p$ の上で整な点による $\theta^\circ$ の平行移動の、$p$ で整な係数の一次結合（\lean{standardData}） & ③、③′ \\
+(A3) & ブロックのデータ & 階数 $1$ の空間から $V$ への $\mathrm{Hom}$ の上で、レベルの素点ではブロックのデータ、ほかの有限素点では真空（\lean{blockDatum}） & ② \\
+(A4) & 指示関数のデータ & $\mathrm{Hom}(E, E^{12})$ の上で、無限素点ではガウス関数、$\pi_M$ を割る素点では剰余類の指示関数、ほかの有限素点では真空（\lean{indicatorDatum}） & ④ \\
+(A5) & テータ積のベクトル $F$ & テータ関数が、ちょうど (B) の積になるベクトル（\lean{IsThetaProduct}。下の「関係 1」） & ①、②、$\theta^\circ$ の定義 \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界の鎖の核に入るデータ（整な真空を有限アデールの行列で平行移動したもの。例~\ref{ex:liftkernel}）は、(A1) でも (A2) でもある。同じデータのテータ関数の jet を、① は無限素点で、③ は有限素点で測る。
+
+\paragraph{(B) CM 楕円曲線の側のテータ関数。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{曲線}：$\mathcal{E} = \mathbb{C}/\Omega_0\mathcal{O}_K$（\lean{cmCurve}、\src{New/Derivatives/Vacuum/TightFrames.lean:83}）。$K$ の整数環 $\mathcal{O}_K$ の複素数倍を周期の格子とする、CM を持つ楕円曲線。$\Omega_0$ はその周期。
+\item \textbf{一変数のテータ関数} $\theta_C$（\lean{CMLattice.θ}、Lib \src{Lib/CM/Sigma/Basic.lean:738}）：格子 $\Lambda$ のワイエルシュトラスのシグマ関数 $\sigma_\Lambda$ を、2 等分点 $t$ でひねって平行移動し、$0$ での値が $1$ になるように割ったもの
+\[
+  \theta_C(z) = \frac{(T_t\sigma_\Lambda)(z)}{(T_t\sigma_\Lambda)(0)}\qquad(z \in \mathbb{C}).
+\]
+楕円曲線の上の直線束の切断である。
+\item \textbf{恒等の分解}（\lean{IsResolution}、\src{New/Derivatives/FormalGroup/Resolution.lean:60}）：$E^n$ のベクトル $u_j$ と重複度 $m_j \in \mathbb{N}$ の組で、すべての $z \in \mathbb{C}^{\Phi \times n}$ について $z = \sum_j m_j\,(u_j^\dagger z)\,u_j$ となるもの。$u^\dagger z = \sum_{(\tau, c)}\overline{\tau(u_c)}\,z_{(\tau, c)}$ は $z$ の一次形式。
+\item \textbf{テータ積}（\lean{CMLattice.thetaProd}）：恒等の分解 $(u_j, m_j)$ について
+\[
+  \Theta(z) = \prod_j \theta_C\bigl(u_j^\dagger z\bigr)^{m_j}\qquad(z \in \mathbb{C}^{\Phi \times n}).
+\]
+一変数の $\theta_C$ を、一次形式 $u_j^\dagger z$ に合成して掛けた、多変数の関数。
+\end{itemize}
+
+\paragraph{関係 1：テータ積のベクトル（(A) の一つが、ちょうど (B) になる）。}
+\begin{itemize}[leftmargin=*]
+\item 標準の空間 $V$ には、テータ関数が\textbf{ちょうど}テータ積になるベクトル $F \in \mathcal{S}(V)$ がある（\lean{exists_isThetaProduct}、\src{New/Derivatives/Vacuum/IntegralVacuum.lean:165}）。積は、$\theta_C$ を $\zeta^k/q_1$（$k < q_1$）の方向に並べ、それぞれ $q_1$ 乗したもの。複素数の等式で、余りの因子は無い。
+\item $F$ は有限部分に入り、$F$ を有理ベクトルで平行移動したものの jet の級数も、一変数の級数の積になる。$F$ の平行移動は有限部分を張る。
+\item $F$ の有限の点での値は、すべての素数で整。
+\end{itemize}
+これにより、有限部分のどのベクトルのテータ関数の jet も、原理的には、一変数の $\theta_C$（を平行移動したもの）のテイラー係数の積の一次結合で書ける。使い道は二つある。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{ガロア共役の計算}：$\sigma \in \mathrm{Aut}\,\mathbb{C}$ を jet に当てたものを、また jet で書く。一変数の $\theta_C$ に CM の主定理を当て、積を通して有限部分全体に広げる（\lean{exists_isJetConjugate_translates}）。① と ② が使う。
+\item \textbf{整な真空の定義}：真空を定数倍して、値がすべての素数で整になり、共役の大きさが抑えられるようにできること（\lean{exists_mul_vacElem_integral_bounded}）の証明に使う。定数 $c_P$（\lean{vacuumScale}）は、この存在定理から choose する。だから (A0) の定義を通して、四つの評価の全部がこの関係に依存する。
+\end{itemize}
+
+\paragraph{関係 2：辞書（任意の標準データを、$p$ 進で、(B) $\times$ 整な級数 に書く）。}
+\begin{itemize}[leftmargin=*]
+\item 標準データ (A2) の $f$（レベル $\delta$、$N = \delta\bar\delta$）について、恒等の分解 $(u_j, m_j)$ があって、$f$ のテータ関数のテイラー級数は、$\iota_p : \mathbb{C} \to \mathbb{C}_p$ で読むと
+\[
+  \Bigl(\prod_j \theta_C(u_j^\dagger z)^{m_j}\Bigr)^N \times (\text{整な級数})
+\]
+と書ける（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}、\src{New/Derivatives/Vacuum/StandardDataProducts.lean:485}）。
+\item 関係 1 と違って、\textbf{任意の}標準データについての主張で、等式は $p$ 進の世界でのもの、余りの因子（整な級数）が付く。
+\item 使うのは ③ だけ。テータ積の部分に正規形（関係 4）を当てて、付値を数える。
+\end{itemize}
+
+\paragraph{関係 3：曲線への帰着（④ のためのもの）。}指示関数のデータ (A4) のテイラー係数の付値を、テータ積 $\times$ 整な級数の係数の付値に直す（\lean{exists_le_norm_coeff_indicatorDatum}、\src{New/Derivatives/Sharpness/BoundAttained.lean:288}）。辞書に似た形だが、別の宣言で、辞書も真空の展開も使わない。
+
+\paragraph{関係 4：正規形（(B) だけについての、$p$ 進の主張。⓪）。}$K$ で分解しない素数 $p$ では、$\theta_C$ がフロベニウス合同を満たし、そこから、テータ積の変数を縮めたものが「整な級数 $\times$ 明示的な指数関数」の形に書ける（\lean{exists_hasNormalForm}。\ref{sec:normalform}）。(A) は出てこない。③ と ④ が使う。
+
+\paragraph{共通の土台。}関係 1〜3 は、どれも次の二つを使う（\src{New/Derivatives/Vacuum/TightFrames.lean}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item タイトなフレームから、恒等の分解を作ること（\lean{exists_isResolutionProduct_of_isTightFrame}）。
+\item 「テータ関数が積なら、jet の級数も積」（\lean{Space.jetSeries_eq_prod_of_entireTheta_smul}）。
+\end{itemize}
+
+\paragraph{まとめの図。}
+\begin{center}
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt}, lab/.style={fill=white, inner sep=1.5pt, font=\footnotesize}, >=stealth]
+\node[box] (vac) at (0, 3.2) {(A0) 整な真空 $\theta^\circ$};
+\node[box] (a1) at (-6.0, 1.6) {(A1) 真空の組み合わせ\\{\footnotesize ① 無限素点・上から}};
+\node[box] (a2) at (-2.0, 1.6) {(A2) 標準データ\\{\footnotesize ③ 有限素点・下から}};
+\node[box] (a3) at (2.0, 1.6) {(A3) ブロックのデータ\\{\footnotesize ② 無限素点・等式}};
+\node[box] (a4) at (6.0, 1.6) {(A4) 指示関数のデータ\\{\footnotesize ④ 有限素点・上から}};
+\node[box] (b) at (0, -1.3) {(B) テータ積 $\prod_j\theta_C(u_j^\dagger z)^{m_j}$};
+\node[box] (c) at (0, -3.0) {一変数の $\theta_C$：CM の主定理（共役）、フロベニウス合同（$p$ 進）};
+\draw[->] (vac) -- (a1); \draw[->] (vac) -- (a2); \draw[->] (vac) -- (a3); \draw[->] (vac) -- (a4);
+\draw[->, dashed] (a1) -- node[lab, pos=0.3] {関係 1} (b);
+\draw[->] (a2) -- node[lab, pos=0.4] {関係 2} (b);
+\draw[->, dashed] (a3) -- node[lab, pos=0.4] {関係 1} (b);
+\draw[->] (a4) -- node[lab, pos=0.3] {関係 3} (b);
+\draw[->] (b) -- node[right, font=\footnotesize] {関係 4（③ ④ だけ）} (c);
+\end{tikzpicture}
+\end{center}
+関係 1 はテータ積のベクトル（共役の計算）、関係 2 は辞書、関係 3 は曲線への帰着、関係 4 は正規形。実線は「評価そのものを (B) の側で行う」、破線は「共役の計算にだけ (B) を使い、評価は (A) の側で行う」を表す。
+
+\paragraph{四つの評価。}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+ & ベクトル & 測る所 & 向き & (B) の使い方 \\
+\midrule
+① & (A1) & すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ での絶対値 & 大きさの上界 & 関係 1 を共役の計算にだけ。評価は (A) の側でガウス積分 \\
+② & (A3) の核の類の上の和（階数 $1$ の持ち上げ） & 共役の絶対値 & 大きさの等式（$L$ 値） & 関係 1 を共役の計算にだけ。大きさは Rallis の内積公式 \\
+③ & (A2) & $\iota_p$ での $p$ 進の絶対値 & 付値の下界（整除性） & 関係 2（辞書）と関係 4（正規形） \\
+④ & (A4) & $\iota_p$ での $p$ 進の絶対値 & 付値の上界（鋭さ） & 関係 3 と関係 4（正規形） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item 上界（5 章）は ① と ③ を使う：大きさは上から、整除性は下から押さえれば、「作った保型形式は短い」と言える。
+\item 下界（6 章）は ② と ④ を使う：逆向きの情報、つまり大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）が要る。
+\item ⓪（正規形）は不等式ではなく、③ と ④ の土台。① と ② は ⓪ を使わない（依存を調べて確かめた）。
+\end{itemize}
+
+\paragraph{① と ③ は、同じ jet を二つの側から測る。}上界では、① と ③ の対象は同じである：同じ空間 $V = \mathrm{Hom}(X_j, X_{j+1})$ の、同じ整な真空の平行移動の、同じテイラー級数 \lean{jetSeries} の jet。違いは次のとおり。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\toprule
+ & ① & ③ \\
+\midrule
+係数 & 複素数。すべての共役の和が抑えられている & $p$ で整な複素数。平行移動の点も $p$ の上で整 \\
+尺度 $c$ & 任意の複素数（共役の大きさ $|\sigma c|^2/\Omega$ が入る） & $p$ で整 \\
+微分する多項式 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+持ち上げの核の成分はシューア jet（例~\ref{ex:thetakernel}）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（\lean{exists_norm_schurJet_le_norm_jet_minorProd}）。\interp $p$ 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。
+
+\interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
+
+\paragraph{確かめていない所。}(A3) と (A4) については、定義の注釈を読んだだけである。(A4) が有限部分に入ること、② の持ち上げと ④ の指示関数のデータが下界の中でどう結びつくかは、この節では確かめていない（\ref{sec:e2}、\ref{sec:e4} と 6 章で扱う）。
+
+\subsection{無限素点：① 大きさの上界}\label{sec:e1}
 \todo{主張。四つの段（双対性、シューア行列の係数の増え方、平行移動一つのコーシーの評価、jet のガロア共役と真空の大きさ）。$\sigma = 1$ の評価と、一般の $\sigma$ への移し方。なぜ共役と CM 理論がいるか（積公式）。}
 
-\subsection{無限素点：② 大きさ ＝ $L$ 値}
+\subsection{無限素点：② 大きさ ＝ $L$ 値}\label{sec:e2}
 \todo{主張。正規化、ガロア共役、ラリスの内積公式。$s_\infty$ の出どころ（hook 数と尺度）。}
 
-\subsection{有限素点：⓪ 正規形}
+\subsection{有限素点：⓪ 正規形}\label{sec:normalform}
 \todo{主張（一変数と多変数）。各部分の $p$ 進の大きさ。証明の流れは付録。}
 
-\subsection{有限素点：③ 付値の下界}
+\subsection{有限素点：③ 付値の下界}\label{sec:e3}
 \todo{主張（勘定、標準データの jet、持ち上げ一本）。辞書と勘定。① と ③ のテータ関数の関係、シューア jet と小行列式の積。}
 
-\subsection{有限素点：④ 鋭さ}
+\subsection{有限素点：④ 鋭さ}\label{sec:e4}
 \todo{主張。曲線への帰着、一つの曲線での鋭さ。}
 
 % ---------------------------------------------------------------------------

@@ -89,20 +89,6 @@ grh-lean の主不等式の証明を、CM テータ関数の jet（テイラー�
 
 \paragraph{テータ関数と jet。}
 \begin{itemize}[leftmargin=*]
-\item \textbf{一変数のテータ関数}：$\Lambda \subset \mathbb{C}$ を、$K$ の整数環による CM を持つ格子（Lean の \lean{CMLattice} の周期格子）とし、$\sigma_\Lambda$ をそのワイエルシュトラスのシグマ関数とする。2 等分点 $t$ でひねった平行移動 $T_t$ をかけて $0$ で $1$ に正規化した
-\[
-  \theta_C(z) = \frac{(T_t\sigma_\Lambda)(z)}{(T_t\sigma_\Lambda)(0)}\qquad (z \in \mathbb{C})
-\]
-が、ここでのテータ関数（複素一変数。楕円曲線 $\mathbb{C}/\Lambda$ の上の直線束の切断。両版で同じ定義：grh \src{Lib/CM/Sigma/Basic.lean:738}、compact \src{Lib/CM/Sigma/CurveTheta.lean:112}）。
-\item \textbf{多変数のテータ積}：変数 $z$ は、$E$ の無限素点 $w$ と座標の添字 $c$ の組ごとに一つの複素変数を持つ：$z = (z_{(w,c)}) \in \mathbb{C}^{\Phi\times n}$（変数の数は $f \cdot n$）。ベクトル $u \in E^n$ に対して
-\[
-  u^\dagger z = \sum_{(w,c)} \overline{\Phi_w(u_c)}\, z_{(w,c)} \in \mathbb{C}
-\]
-（$\Phi_w : E \to \mathbb{C}$ は $w$ での埋め込み）は $z$ の一次式で、\textbf{テータ積}は一変数の $\theta_C$ をこれに合成して掛けたもの：
-\[
-  \Theta(z) = \prod_{j} \theta_C\bigl(u_j^\dagger z\bigr)^{m_j}.
-\]
-ベクトルの族は「単位の分解」$\sum_j m_j u_j u_j^\dagger = 1$ を満たすように取る（grh \lean{IsResolution}、compact は tight frame \lean{IsTightFrame}）。ヴェイユ表現の真空（標準的なシュワルツ関数）の平行移動から作ったテータ関数は、この形の積として書ける（grh \src{Derivatives/Vacuum/StandardDataProducts}）。
 \item \textbf{jet}：多項式 $P$ について $\mathrm{jet}_P(F) = \bigl(P(\partial)F\bigr)(0)$（Lean の \lean{jet}）。多変数の関数 $\Theta$ の偏微分を原点で評価したもので、テイラー係数を階乗倍したもの。「素点 $\sigma$ で $\kappa(\sigma)$ 階」は、素点 $\sigma$ に属する変数 $z_{(\sigma,c)}$ についての微分の階数のこと（a-place では $a$ 階）。
 \end{itemize}
 
@@ -133,46 +119,6 @@ $j$ 階の jet について、二つの量を定める（grh \src{Reduction/Data
 \[
   \mathrm{main} = mk\sum_\sigma\bigl(s_\infty - s_{\mathrm{fin}}\bigr)(\kappa(\sigma)).
 \]
-
-\section{第 1 部　jet の四つの評価}
-
-議論の中心。jet の大きさと整除性を、上からと下からの両方で評価する。
-\begin{center}
-\small
-\begin{tabular}{lll}
-\toprule
- & アルキメデス的（大きさ） & $p$ 進（整除性） \\
-\midrule
-上から & ① 大きさ $\le s_\infty$ & ④ 付値 $\le s_{\mathrm{fin}}$（鋭さ） \\
-下から & ② 大きさ $\ge s_\infty - O(f)$ & ③ 付値 $\ge s_{\mathrm{fin}}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-その前に、jet を計算しやすい形にする準備がある（⓪）。これは不等式ではなく、③と④の両方の土台になる。
-\begin{itemize}[leftmargin=*]
-\item \textbf{⓪ 準備：正規形}：$K$ で分解しない素数 $p$ では、CM 曲線のテータ関数がフロベニウス合同 $\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)$（$H$ は整な級数）を満たす。そこから、テータ積 $F$ は、変数を $\varpi$ 倍すると $F(\varpi z) = W\exp\bigl(c_\varpi \sum \lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整、$\Gamma_e$ は素点 $\tau$ とその相手 $-p^e\tau$ をつなぐ結合の級数）と書ける（\textbf{正規形}）。$F$ の整でない部分が、明示的な指数関数の因子に集まる。
-\item \textbf{①}：テータ関数の jet の共役の大きさを、コーシー型の評価で抑える。
-\item \textbf{②}：ヘッケ L 値の代数的部分（ランク 1 のテータ持ち上げのノルム）の共役の大きさは、階乗と周期の積として\textbf{等式で}与えられる。
-\item \textbf{③}：正規形（⓪）の指数関数の係数を数えると、jet は少なくとも $s_{\mathrm{fin}}$ だけ割り切れる。相手の素点 $-p^e\tau$、$e$ の範囲（惰性なら奇数）、ルジャンドル型の $a/p^e$ は、正規形から来る。grh では、jet の付値（③）から持ち上げ一本の付値（③′）を出す二段になっている。
-\item \textbf{④}：同じ正規形から、ある jet はそれ以上は割り切れないことも示せる（評価は鋭い）。
-\end{itemize}
-①と②は⓪を使わない。上界は⓪を③を通して、下界は④を通して使う。四つの評価に共通の土台は、データ・CM 体・素点と、真空の整数性である。
-
-\paragraph{⓪ を使う評価（依存グラフで確かめた）。}正規形を述べる宣言は、grh では \lean{exists_hasNormalForm}（定義は \lean{HasNormalForm}、土台のフロベニウス合同は \lean{exists_rescale_theta_eq_pow_mul_one_add_smul}）、compact では \lean{thetaProducts_normal_form}。正規形・フロベニウス合同のモジュールにある宣言を一つずつ見ても、①・②が使うものは無かった（両版）。
-\begin{center}
-\small
-\begin{tabular}{lccc}
-\toprule
-評価 & ⓪ を使うか & ⓪ の閉包（New）との共通部分（grh／compact） & 共通部分の中身 \\
-\midrule
-① 大きさ $\le s_\infty$ & 使わない & 54／61 & データ・体・素点の定義だけ \\
-② 大きさ $= s_\infty$ & 使わない & 65／69 & 同上 \\
-③・③′ 付値 $\ge s_{\mathrm{fin}}$ & 使う & ⓪ を丸ごと（161／80） & \\
-④ 付値 $\le s_{\mathrm{fin}}$ & 使う & ⓪ を丸ごと（161／80） & \\
-\bottomrule
-\end{tabular}
-\end{center}
-⓪ は分解しない素数での $p$ 進の主張なので、$p$ 進の整除性を数える③・④に要り、アルキメデス的な大きさを測る①・②には要らない（解釈）。正規形の正確な主張は、別の文書 \texttt{study/notes/normalform.pdf} にまとめた。
 
 \section{第 2 部　橋渡し：対象を jet に結びつける}
 

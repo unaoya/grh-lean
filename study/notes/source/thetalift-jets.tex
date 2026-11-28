@@ -54,25 +54,6 @@
 \item \textbf{整除性}（有限素点）：一本ごとに $p$ 進の付値がおよそ \lean{divisibilityBound} だけ上がり、$m$ 本で足し合わさる。
 \end{itemize}
 
-\section{二つのテータ関数：保型形式の側と、テータ積の側}
-
-\begin{itemize}[leftmargin=*]
-\item \textbf{保型形式の側}：核に入るシュワルツ関数（標準データ）のテータ関数。$\mathbb{C}^{\Phi\times n}$ 上の関数で、評価したいのはこちらの jet。
-\item \textbf{テータ積の側}：CM 楕円曲線の $\theta$ の積 $\prod_j \theta(u_j^\dagger z)^{m_j}$。正規形があるので、$p$ 進の評価をしやすい。
-\item \textbf{つなぐもの}：「辞書」\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}（\src{New/Derivatives/Vacuum/StandardDataProducts.lean:478}）が、前者を後者の積と整な級数で書く。
-\end{itemize}
-流れ：
-\[
-  \text{持ち上げの鎖}
-  \xrightarrow{\ \text{核の成分}\ }
-  \text{標準データのテータ関数の jet}
-  \xrightarrow{\ \text{辞書}\ }
-  \theta\text{ 積の jet}
-  \xrightarrow{\ \text{正規形}\ }
-  p\text{ 進の付値}.
-\]
-どの jet を評価するかは、持ち上げの重さのヤング図形が決める。
-
 \section{枠組み：形式の「長さ」も「整」も、$\Theta(y)$ で測る}
 
 原型は「$0$ でない整数は絶対値が $1$ 以上」。格子で言えば、整で独立なベクトルの族は、体積が小さくなれない。
