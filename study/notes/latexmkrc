@@ -8,7 +8,7 @@ $pdf_mode = 4;    # lualatex
 $lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
 $aux_dir = '.build';
 $emulate_aux = 1;
-@default_files = ('outline-jet.tex', 'mainineq-grh.tex', 'endgame-grh.tex', 'normalform.tex', 'estimate3.tex');
+@default_files = ('outline-jet.tex', 'mainineq-grh.tex', 'endgame-grh.tex', 'normalform.tex', 'estimate3.tex', 'understanding.tex');
 
 # 全部の PDF ができた時だけ、途中のファイルを消す。
 END {
