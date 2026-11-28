@@ -237,6 +237,7 @@ def main(datadir, outdir):
         e3lib_md=rd("data", ed, "e3-lib-inputs.md"),
         dicstruct_md=rd("data", ed, "dictionary-structure.md"),
         dicproof_md=rd("data", ed, "dictionary-proof.md"),
+        upper2e3_md=rd("data", ed, "upper-to-e3.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -545,7 +546,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -682,6 +683,16 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="mainsrc"><h2>主項の出どころ：上界と下界の合流点</h2>
 <p class="lead">上界で主項 main が出る補題と、下界で出る補題（主要な組の L 値の比）から依存をたどり、閉包の共通部分のうち極大なもの（二つの導出が合流する地点）を並べた {TAG['der']}（<code>study/tools/common_frontier.py</code>）。両版とも、合流点は CM テータ関数の jet の三つの部品（アルキメデス的な大きさ、標準データの持ち上げの付値、非分解素数でのテータ積の正規形）だった。上界は「大きさ ≤ s_∞、付値 ≥ s_fin」、下界は「大きさ ＝ s_∞（L 値の等式）、付値 ≤ s_fin（鋭さ）」と反対向きに使う。数学の説明は <code>study/notes/mainineq-grh.pdf</code> の節「主項の出どころ」{TAG['ai']}。</p>
 <div class="md">{md_block(c['frontier_md'].split(chr(10), 1)[-1])}</div>
+</section>
+
+<section id="upper2e3"><h2>上界の不等式と ③（標準データの jet の評価）の間</h2>
+<p class="lead">上界の不等式（grh：A(a) <code>span_short_integralRamified_eq_top</code>・A(b) <code>indexLe_normalizedPoincare</code>・B <code>enough_forms</code>、compact：<code>exists_family_covolumeSq_le</code>）から、標準データの jet の評価（grh：③ <code>norm_jet_minorProd_jetSeries_le</code> と目印・電荷付きの版 <code>norm_schurJet_jetSeries_le_of_charges</code>、compact：③′ <code>Data.IsGoodDatum.mem_raises</code>）までの道の上の宣言（橋）と、橋が使うそれ以外の入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。目標は箱。</p>
+<ul class="how">
+<li><b>grh の橋は 30 宣言で、一点を通る</b>：三つの根から目標への道は、すべて <code>exists_err_gaugeLe_compositeLift</code>（合成持ち上げの各素数での整除性と、失う分 err_p）を通る（これを除くと目標に届かない）。根の側では、それを choose した <code>divisibilityError</code> から c_B（<code>invGainFactor</code>）と <code>normalizedPoincare</code> を作り、A(a)（大きさ、<code>log_invGainFactor_le</code>）・A(b)（整数性と指数）・B（定義の中の c_B を経由）がそれを使う。</li>
+<li><b>その下で二本に分かれる</b>：普通の素数は衝突の勘定（<code>gaugeLe_restrictedChain_collisionSum</code>）から持ち上げ一本 ③′ を経て ③ へ。例外的な素数は印を付けた素点のヘッケ作用素（<code>ValuationAtNonSplitPrimes</code>）を経て、目印・電荷付きの版へ。</li>
+<li><b>ほかの入力</b>（下の表。入口から届く数は重なりを含む）：B の張る理論とポアンカレ級数（<code>Spanning</code>）、A(a) のアルキメデス的な大きさ（<code>UpperBound.Size</code>、①）、鎖と重さの対象（<code>UpperBound.Objects</code>）、整除性の基盤（<code>UpperBound.Divisibility</code>：鎖の付値、指数、印の作用素、単因子）、目標の格子（<code>Reduction.IntegralTargetForms</code>、<code>Determinant.Chain</code>）、主項と誤差項（<code>Reduction.PrimeSums</code>）、データ（<code>Reduction.Data</code>）。</li>
+</ul>
+<div class="md">{md_block(c['upper2e3_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>

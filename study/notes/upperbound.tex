@@ -1,0 +1,199 @@
+% 上界の不等式を jet の評価（① と ③）から出す所：③ の側を中心に
+% コンパイル：このフォルダで latexmk upperbound.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean（\src{#1}）：}}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+
+\title{上界の不等式：jet の評価から\\[2pt]\large ③（整除性）の側と、誤差項 rem の出どころ（grh）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年11月28日}
+
+\setcounter{secnumdepth}{0}
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
+
+\medskip
+上界の不等式（定理 A・B）を、jet の評価 ①（アルキメデス的な大きさ $\le s_\infty$）と ③（$p$ 進の付値 $\ge s_{\mathrm{fin}}$）から出す所を整理する。今は ③ の側（整除性）を中心に書き、特に誤差項 $\mathrm{rem}$ がどこで出てくるかを追う。① の側は \texttt{mainineq-grh.pdf} の上界の節に概要がある。③ そのものは \texttt{estimate3.pdf}、正規形は \texttt{normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写した。依存の図は HTML の節「上界の不等式と ③ の間」（\src{study/report/index.html}）。「\interp」の所は私の理解で、確かめていない。
+
+\tableofcontents
+
+\section{ゴール：上界の三つの不等式}
+
+記号：$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ、$s\mathfrak{p}$ は正規化したポアンカレ写像（源 $\to$ 目標）、$\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役のノルムの 2 乗。
+\[
+  \mathrm{main} = m k \sum_\tau\bigl(s_\infty(\kappa(\tau)) - s_{\mathrm{fin}}(\kappa(\tau), \tau)\bigr),\qquad
+  \mathrm{rem} = \sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr).
+\]
+
+\begin{theorem}[A(a)：短い形式]
+源は、すべての素数 $l$ と $l$ 進の埋め込みで整で、すべての $s$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\,\mathrm{rem} + f a(\log b)^4)$ を満たす形式 $\varphi$ で張られる。
+\end{theorem}
+\leanat{New/Reduction/ShortAndEnough.lean:242}
+\begin{Verbatim}
+theorem span_short_integralRamified_eq_top :
+    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
+      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤
+        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤
+\end{Verbatim}
+
+\begin{theorem}[A(b)：指数]
+$s \in t$ と整な源の形式 $\varphi$ からの目標の形式 $s\mathfrak{p}\,\varphi$ の有限族は、目標の格子の中で対数の指数が $\#t\cdot\dim(\text{源})\cdot 2fa(\log b)^3$ 以下。
+\end{theorem}
+\leanat{New/Reduction/ShortAndEnough.lean:370}（\lean{indexLe_normalizedPoincare}）
+
+\begin{theorem}[B：十分な形式]
+目標の次元 $d_T \ge 1$ で、$\#t\cdot\dim(\text{源}) \le 5 d_T\log(1 + 2b^2)$ を満たす $t$ があって、$s\mathfrak{p}(\text{源})$（$s \in t$）は $(1 - 4/b^2)d_T$ 次元以上を張る。
+\end{theorem}
+\leanat{New/Reduction/ShortAndEnough.lean:443}（\lean{enough_forms}）
+
+\section{全体の形：大きさと整除性の差し引き}
+
+正規化したポアンカレ写像には、整除性の分だけ割る定数 $c_B$ が掛かっている（\lean{normalizedPoincare}、\lean{invGainFactor}）：
+\[
+  s\mathfrak{p}\,\varphi = c_B\cdot c_{\mathrm{ss}}^{-1}\cdot\#\bar{\mathsf G}\cdot e_0\, s\,\mathcal{P}\varphi,\qquad
+  c_B = \prod_{l} l^{-g_l},\quad g_l = \lfloor \mathrm{gain}_l - \mathrm{err}_l\rfloor ,
+\]
+$l$ は $x_1$ より小さい分解しない素数とレベル $N$ を動く（\lean{gainExponent}）。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+ & ① の側（大きさ） & ③ の側（整除性） \\
+\midrule
+何を示すか & 合成持ち上げの大きさ $\le \exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ & 合成持ち上げは各 $p$ で $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れる \\
+効く所 & A(a)：$c_B$ で割ると大きさが $2\sum g_l\log l$ だけ減る & A(a)・A(b)：$c_B$ で割っても整のまま（失う分 $\mathrm{err}_p$ は指数に回る） \\
+誤差項との関係 & 長い行の大きさ $s_\infty(a)$ を、レベル $N$ で\textbf{期待値} $s_{\mathrm{main}}$ にそろえる & 長い行の\textbf{実際の}整除性 $s_{\mathrm{fin}}(a, \tau)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+差し引き（大きさ $-$ 整除性）で、ほかの行から $\mathrm{main}$、長い行から $-m\,\mathrm{rem}$ が残る（\lean{mainAmount_sub_add_two_mul_sum_gain}、節~\ref{sec:rem}）。
+
+\section{③ の側の橋}\label{sec:bridge}
+
+上界の三つの不等式から、標準データの jet の評価（③）までの道の上にある宣言は 30 個で、三つの根からの道は\textbf{すべて} \lean{exists_err_gaugeLe_compositeLift} を通る（これを除くと届かない。依存グラフで確かめた）。下から順に書く。
+
+\subsection{(1) 持ち上げ一本：③′}
+分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた $X_j \to X_{j+1}$ の持ち上げは、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（\lean{mem_raises_neg_divisibilityBound}、\src{UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:62}）。
+\begin{definition}[整除性の下界]
+$\mathrm{divisibilityBound}(p, j, S)$（\lean{divisibilityBound}、\src{JetExponent.lean:51}）：高さ $n_{j+1}$ 未満の重さの図形 \lean{columnCount} から、$S$ の素点の高さ $1$ の列（長い行）を除いたものの予測される整除性 $D$（\texttt{estimate3.pdf}）に、除いた箱ごとに $\gamma_p$ を足し、$f n^3(1 + \log_p\max(B, 1))$ を引いたもの。
+\end{definition}
+これは ③′（\lean{mem_raises_predictedDivisibility}）をこの持ち上げの核に当てたもの。核のデータ（整な真空の平行移動）は標準データに入る（\lean{IsWeakChainDatum.translateDatum_mem_standardData}）。
+
+\subsection{(2) 衝突だけが失う：jet の勘定から素数の和へ}
+\begin{theorem}[衝突だけが失う]\label{thm:only}
+$p < x_1$ が分解せず、$j < m$、$S$ を無限素点の集合とすると
+\[
+  \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{f a(\log b)^2}{m p}.
+\]
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/JetExponent.lean:493}
+\begin{Verbatim}
+lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
+    D.gain p / D.m - D.collisionSum p S +
+        piPrimeValuation P.d p * #(D.aPlaces ∩ S) * (D.a / D.x₁) -
+        D.f * D.logB ^ 2 * (D.a / p) / D.m ≤
+      D.divisibilityBound p j S
+\end{Verbatim}
+ここで
+\[
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau\in\Phi_a} s_p(a, \tau) + k\sum_\sigma s_p(\kappa(\sigma), \sigma)\Bigr),\qquad
+  s_p(y, \sigma) = v(\pi_p)\sum_{e \in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+
+\]
+（\lean{gain}、\lean{localPrimeSum}、\src{UpperBound/Size/ShortColumns.lean}）、$\mathrm{collisionSum}_p(S)$ は、$\tau$ と $-p^e\tau$ がどちらも $S$ の外の a-place である組 $(\tau, e)$ についての $a/p^e$ の和（\lean{collisionSum}）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{ここが、jet の勘定が素数の和に出会う所}。左辺の $D$ は「図形の列と相手の素点の列の数」で書かれ、右辺の $\mathrm{gain}_p$ は「重さ $\kappa$ と素数の冪 $p^e$」で書かれる。長い行（高さ $1$ の $a$ 本の列）の項 $(a_\tau/p^e - a_{\tau'} - \cdots)_+$ が、相手が a-place でなければ $(a/p^e - \kappa(-p^e\tau))_+$ になる。
+\item 相手も a-place なら、相手にも長い行があって $(a/p^e - a)_+ = 0$ になり、予測の $a/p^e - \kappa(\tau')$ だけ失う。これが衝突で、失う分が $\mathrm{collisionSum}$。
+\item \interp 予測される整除性は図形（表現論）の量、$\mathrm{gain}_p$ は素数の和（解析数論）の量で、この定理がその翻訳。誤差項 $\mathrm{rem}$ の「実際の素数の和」は、ここで長い行の項として入る。
+\end{itemize}
+
+\subsection{(3) 鎖：$m$ 本を足す}
+$p < x_1$ が分解しないとき、整な源の形式 $v$ について、$m$ 本の持ち上げの鎖の結合 $\mathrm{restrictedChain}(v)$ は付値 $\ge \mathrm{gain}_p - \mathrm{loss}_p - m\cdot\mathrm{collisionSum}_p(\emptyset)$ を持つ（\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\src{LocalDivisibility.lean:183}）。定理~\ref{thm:only} を $j = 0, \dots, m-1$ について足したもの。$\mathrm{loss}_p = fa(\log b)^2/p$（$p \equiv \pm1 \bmod m$ なら $m$ 倍）。
+
+\subsection{(4) 衝突の処理と、合成持ち上げの整除性}
+\begin{itemize}[leftmargin=*]
+\item \textbf{普通の素数}：衝突は大きな $e$ でしか起きず、$m\cdot\mathrm{collisionSum} \le \mathrm{loss}_p$ に収まる。
+\item \textbf{例外的な素数}（惰性、$p \not\equiv \pm1 \bmod m$、$-p$ の $q_0$ を法とする位数が奇数で小さい）：小さい $e$ で衝突が系統的に起きる。印を付けた素点の集合 $\Lambda$ のヘッケ作用素を源に $m$ 回掛けると、目印の素点の長い行を除いた形（\lean{divisibilityBound} の $S$、③ の目印・電荷付きの版 \lean{norm_schurJet_jetSeries_le_of_charges}）で整除性が取り戻せる：$Y^m M + p^{j_p}M$ の形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - 2\,\mathrm{loss}_p$（\lean{IsChainDatum.gaugeLe_compositeLift_of_isFullMark}、\src{LocalDivisibility.lean:372}）。代わりに源の格子の指数を失う（ヘッケ作用素の単因子、\src{UpperBound/ElementaryDivisors}）。
+\item まとめると（\lean{exists_colengthDvd_gaugeLe_compositeLift}）：各素数 $p$ について、指数が $p^l$（$l \le \mathrm{allowedLoss}_p\cdot\dim$）を割る部分加群 $S$ があって、$S$ の分岐した形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - \mathrm{allowedLoss}_p$。$\mathrm{allowedLoss}_p$ は、分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。
+\end{itemize}
+
+\subsection{(5) 合成持ち上げの整除性：まとめの定理}
+\begin{theorem}[合成持ち上げの整除性]\label{thm:err}
+実数 $\mathrm{err}_p$ があって：(a) $\mathrm{err}_p \ge 0$。(b) $p \ne N$ で、$p$ が分解するか $x_1 \le p$ なら $\mathrm{err}_p = 0$。(c) 有限和 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$。(d) 各素数 $p$ と $\iota_p$ について、整な分岐した源の形式の部分加群 $S$ で指数が $p^l$（$l \le \mathrm{err}_p\cdot\dim$）を割るものがあって、すべてのひねりと鎖のデータについて、$S$ の形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - \mathrm{err}_p$。
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:482}（\lean{exists_err_gaugeLe_compositeLift}）
+
+\subsection{(6) 上界の不等式へ}
+$\mathrm{err}_l$ を定理~\ref{thm:err} から choose したもの（\lean{divisibilityError}）から $g_l$ と $c_B$ を作り、$s\mathfrak{p}$ を定める。
+\begin{itemize}[leftmargin=*]
+\item A(a)：$c_B$ の大きさ（\lean{log_invGainFactor_le}）。$c_B$ で割ると大きさが $2\sum g_l\log l$ 減り、①の側の $2\sum\mathrm{gain}_p\log p$ と打ち消し合う。
+\item A(b)：$c_B s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
+\item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して橋に入る（B の数学は $c_B$ の値を使わない。\interp）。
+\end{itemize}
+
+\section{rem がどこで出てくるか}\label{sec:rem}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{③ の側（実際の素数）}：定理~\ref{thm:only} で、各持ち上げの整除性が $\mathrm{gain}_p/m$ 以上になる。$\mathrm{gain}_p$ の a-place の部分 $m\sum_{\tau\in\Phi_a}s_p(a, \tau)$ が長い行の整除性。素数について足すと
+\[
+  2\sum_{p} \mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(\kappa(\tau), \tau)
+\]
+（\lean{two_mul_sum_gain_mul_log}、\src{ArchimedeanSize.lean:139}）。$s_{\mathrm{fin}}(y, \sigma) = \sum_{\nu \le a}\Lambda(\nu)(1-\chi_K(\nu))(y/\nu - \kappa(-\nu\sigma))_+$。
+\item \textbf{① の側（期待値）}：長い行の大きさ $s_\infty(a)$ を、レベル $N$ の選び方で期待値 $s_{\mathrm{main}}$ にそろえる（$\#\Phi_a(m(s_\infty(a) - s_{\mathrm{main}}) - a\log N) \le 32 fa\log b$、\lean{card_aPlaces_mul_excess_le}）。ここでは実際の素数は入らない。
+\item \textbf{差し引き}：
+\[
+  \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\, s_{\mathrm{main}} + mk\sum_\tau s_\infty(\kappa(\tau))
+\]
+（\lean{mainAmount_sub_add_two_mul_sum_gain}）。左辺の $2\sum\mathrm{gain}_p\log p$ が $c_B$ で割る分で消え、$\mathrm{main} - m\,\mathrm{rem}$ が残る。
+\end{enumerate}
+つまり $\mathrm{rem}$ は、\textbf{③ の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ を得て、① の側では期待値 $s_{\mathrm{main}}$ しか払っていない}差である。$\mathrm{rem}$ を誤差項 $R_q(x)$ で書く恒等式（\lean{totalRemainder_eq}）は、主不等式の後で使う。
+
+\paragraph{rem の精度を守る所。}\interp 衝突（a-place どうしが $-p^e$ で移り合う）で失う分と、例外的な素数の処理で失う指数は、どれも $\mathrm{err}_p$（$\sum\mathrm{err}_p\log p \le fa(\log b)^3$）に収まる必要がある。そうでないと $m\,\mathrm{rem} \le fa(\log b)^5$ の評価が崩れる。ヘッケ作用素と単因子の議論（上界の閉包のかなりの部分）はそのためにあると思われる。
+
+\section{この文書で扱わなかったこと}
+\begin{itemize}[leftmargin=*]
+\item ① の側（合成持ち上げの大きさ、シーソー恒等式、レベル $N$）の詳細。\texttt{mainineq-grh.pdf} の上界の節に概要。
+\item 定理~\ref{thm:only} の証明（予測される整除性を素数の和に書き換える計算）。
+\item 例外的な素数の処理（ヘッケ作用素、単因子）の中身。
+\item compact 版（橋は 8 宣言：\lean{exists_family_covolumeSq_le} → \lean{short_forms} → \src{Columns/LocalStatement} の補題 → ③′）。
+\end{itemize}
+
+\end{document}

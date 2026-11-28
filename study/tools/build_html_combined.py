@@ -23,7 +23,7 @@ PARTS = [
     ("はじめに", "見取り図と用語、依存の全体の形", ["overview", "levels", "new", "concept"]),
     ("主不等式の組み立て", "主不等式 ← 上界・下界の不等式。主項と誤差項、数論幾何の入り口",
      ["star", "parts", "deduction", "bounds", "mainsrc", "arith"]),
-    ("jet の評価", "上界・下界 ← jet の四つの評価（① ② ③ ④）", ["jet2bounds", "jetshape", "jetgraph"]),
+    ("jet の評価", "上界・下界 ← jet の四つの評価（① ② ③ ④）", ["jet2bounds", "upper2e3", "jetshape", "jetgraph"]),
     ("正規形（⓪）", "③・④ ← 正規形 ← 一変数の正規形", ["nfproof", "nfhyp", "nfmulti", "nfto3", "e3parts", "dictionary", "nfto4"]),
     ("その他の調査", "choose、二つの版の比べ、文書から移した分析", ["choose", "editions", "moved"]),
     ("参照：表と道具", "宣言・定義・モジュールの表と、材料", ["top", "cites", "decls", "defs", "modules", "sources"]),
