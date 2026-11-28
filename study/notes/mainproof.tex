@@ -2582,13 +2582,14 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 \end{itemize}
 余体積と指数の正確な定義は \ref{sec:lattice} にある。
 
-\paragraph{証明の流れ。}一言でいえば、一つの族 $y_1, \dots, y_n$ の余体積を、上と下から挟む。
+\paragraph{証明の流れ。}議論の形は、次のとおりである。定理~\ref{thm:C}（C）は「一次独立な目標の保型形式の族で、本数が多く、余体積が $c$ 以下、指数が $\delta$ 以下のものがあれば、$d(\mathrm{main} - 3\,\mathrm{loss}) \le c + 2\delta$」という主張である。上界の三つの定理は、この仮定を満たす族を、具体的な $c$ と $\delta$ とともに与える。あとは初等的な計算である。
 \begin{itemize}[leftmargin=*,nosep]
-\item 族を作る（手順 1・2）。
-\item 上から（手順 3・4）：作った保型形式は短い。一本あたりの長さの二乗の対数は、高々 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
-\item 下から（手順 5）：指数の小さい族の余体積は、小さくできない。
-\item 比べる（手順 6）：$m\cdot\mathrm{rem}$ は、誤差を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、下界に反する。
+\item 定理 C の仮定を満たす族を作る（手順 1〜4）：本数が多いこと（手順 1・2）、余体積の上界 $c$（手順 3）、指数の上界 $\delta$（手順 4）。
+\item 定理 C を使う（手順 5）。
+\item 初等的な計算（手順 6）：main が消え、$m\cdot\mathrm{rem}$ が誤差で抑えられる。
 \end{itemize}
+$c$ に $-m\cdot\mathrm{rem}$ が入っているのが要である。作った保型形式は、素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど短い。短くなりすぎると、定理 C の結論に反する。
+
 \begin{enumerate}[leftmargin=*]
 \item \textbf{集合 $t$ を取る。}定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
 \item \textbf{族を作る。}定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
