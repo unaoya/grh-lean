@@ -65,7 +65,7 @@ $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $
 \leanat{New/Reduction/Data/FieldsAndPlaces.lean}
 構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
 
-\begin{definition}[フォン・マンゴルト関数]\label{def:vonmangoldt}
+\begin{definition}[フォン・マンゴルト関数、\lean{ArithmeticFunction.vonMangoldt}]\label{def:vonmangoldt}
 正の整数 $n$ に対し
 \[
   \Lambda(n) = \begin{cases} \log p & n = p^k\ (p \text{ は素数}、k \ge 1),\\ 0 & \text{それ以外}\end{cases}
@@ -73,7 +73,7 @@ $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $
 とおく。素因数分解から $\sum_{m \mid n}\Lambda(m) = \log n$、したがって $\operatorname{Re}s>1$ で
 $\sum_{n\ge1}\Lambda(n)n^{-s} = -\zeta'(s)/\zeta(s)$。指標 $\chi$ について同様に $\sum_n \chi(n)\Lambda(n)n^{-s} = -L'(s,\chi)/L(s,\chi)$。$\psi(x) = \sum_{n\le x}\Lambda(n)$ はチェビシェフ関数で、素数べき $p^k \le x$ を重み $\log p$ で数えたもの（素数定理は $\psi(x) \sim x$）。
 \end{definition}
-\par\smallskip\noindent{\small Lean（Mathlib）：}\lean{ArithmeticFunction.vonMangoldt}、記法は \lean{Λ}（\lean{open ArithmeticFunction} の下で）。
+\par\smallskip\noindent{\small Lean の場所：Mathlib。記法は \lean{Λ}（\texttt{open ArithmeticFunction} の下で）。}
 
 \begin{definition}[重みと誤差項、\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}]\label{def:R}
 正の整数 $q$ に対し

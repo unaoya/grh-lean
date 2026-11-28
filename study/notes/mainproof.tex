@@ -334,7 +334,7 @@ $\Gamma$ & \texttt{U V.J}、\lean{Space.Γ} & 有理点の群：$E$ に成分を
 
 定義の上では、データの空間 $S$ は何も指定されていない。複素数の上の線形空間で、$\omega$ と $\mathrm{jetMap}$ が条件を満たせば何でもよい。持ち上げ（\ref{sec:lift}）も、鎖（\ref{sec:finitesum}）も、一般の核について定義されている。
 
-\begin{example}[テータ核]\label{ex:thetakernel}
+\begin{example}[テータ核、\lean{thetaKernel}]\label{ex:thetakernel}
 Lean で実際に作られている核は、次の\textbf{テータ核} \lean{thetaKernel}（同じファイルの 374 行）である。
 
 入力：図形 $\kappa$、複素数 $c$（尺度）、ノルム 1 のアデールの保型指標 $a$、$b$（重さ $e_a$、$e_b$）。重さは、階数 $n$ の側が $(\kappa, e)$、$e(\tau) = e_b(\tau) + \kappa(\tau, |n|)$、階数 $n'$ の側が $(\kappa, e_a)$（\lean{IsLiftWeight}。$|n| < |n'|$ で、高さが $|n|$ と $|n'|$ の間の列が無いことも要る）。
@@ -659,7 +659,7 @@ $Y_j$ & $r + jt$ & $j = m$ で定値（標準の空間）。$j = 0$ は定値で
 \item 図形 $c$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
 \end{itemize}
 
-\begin{example}[上界で使う核と持ち上げ]\label{ex:liftkernel}
+\begin{example}[上界で使う核と持ち上げ、\lean{liftKernel}]\label{ex:liftkernel}
 上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:842}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\vartheta^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(c, e_j)$ の $X_j$ の上の保型形式を、重さ $(c, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
 \end{example}
 
@@ -1057,7 +1057,7 @@ $f \in \mathcal{S}(V)$ が大きさ $B$ の真空の組み合わせであると�
 となること。
 \end{definition}
 
-\begin{definition}[増え方の指数と大きさの因子]\label{e1:def:bounds}
+\begin{definition}[増え方の指数と大きさの因子、\lean{schurGrowthExponent}、\lean{jetSizeBound}]\label{e1:def:bounds}
 正の整数 $L$ と実数 $u$ について
 \[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < |n|} \Bigl( \frac{l_{\tau,i}}{L} + \log (l_{\tau,i})! + l_{\tau,i}\, u \Bigr), \]
 \[ l_{\tau,i} = \mathrm{diagramWeight}(|n'|, \kappa)(\tau, i). \]
@@ -1268,11 +1268,11 @@ $K$ で分解しない素数 $p$ での、テータ積（\ref{sec:thetas} の (B
 
 \subsubsection{正規形の材料}
 
-\begin{definition}[相手と指数の集合]
+\begin{definition}[相手と指数の集合、\lean{Parameters.partner}、\lean{partnerExponents}]
 $I_p^\circ$（\lean{partnerExponents}）は、$p$ が惰性なら奇数全体、$p = d$ ならすべての $e \ge 0$。素点 $\tau$ と $e \in I_p^\circ$ について、$\tau$ の\textbf{相手}は $\tau' = -p^e\tau$：$-p^e$ の $(\mathbb{Z}/q_1)^\times$ の類が名指す素点を $\tau$ に掛けたもの（\lean{Parameters.partner}）。
 \end{definition}
 
-\begin{definition}[結合と、その和]
+\begin{definition}[結合と、その和、\lean{coupling}、\lean{couplingSum}]
 \[
   \Gamma_e = \sum_{(\tau, c)} z_{(\tau,c)}^{\,p^e}\, z_{(\tau', c)}
   \qquad(\tau' = -p^e\tau),
@@ -1284,7 +1284,7 @@ $I_p^\circ$（\lean{partnerExponents}）は、$p$ が惰性なら奇数全体、
 （\lean{couplingSum}）。これも整な冪級数。
 \end{definition}
 
-\begin{definition}[$\varpi$ の大きさと、$c_\varpi$]
+\begin{definition}[$\varpi$ の大きさと、$c_\varpi$、\lean{varpiValuation}]
 $\rho_p = v(\pi_p)/(q_p - 1)$（\lean{varpiValuation}）：惰性なら $1/(p^2 - 1)$、$p = d$ なら $1/(2p - 2)$。$|\varpi| = p^{-\rho_p}$ を満たす $\varpi \in \Cp$ について
 \[
   c_\varpi = \varpi^{p+1}/p .
@@ -1487,12 +1487,12 @@ $D$（予測される整除性、\lean{predictedDivisibility}）と誤差は三�
 \item 標準的な詰め方 $i'$（\lean{WeylIndex}）：各素点 $\tau$ で、図形 $\kappa(\tau, \cdot)$ の各箱に $n'$ の元（行）を一つずつ入れる。
 \end{itemize}
 
-\begin{definition}[小行列式の積]
+\begin{definition}[小行列式の積、\lean{minorProd}]
 $y = (y_\tau)$ を、行が $n$ で添字づけられた整な行列（成分は $\cO$）とする。図形の高さ $h$ の列 $j$ ごとに、$z_\tau y_\tau$ の小行列式で、行は $i'$ がその列に入れた $h$ 個の行、列は最初の $h$ 個のものをとる。それらの全部の積を $P_y = $ \lean{minorProd} $i'\,y$ と書く（$z$ の成分の多項式）。
 \end{definition}
 \interp $P_y(\partial)$ は、図形 $\kappa$ のシューア関手に沿った微分（重さ $\kappa$ の表現の座標）を、小行列式の積で書いたもの。
 
-\begin{definition}[予測される整除性]
+\begin{definition}[予測される整除性、\lean{predictedDivisibility}]
 $\tau$ について、高さ $< N$ の列のうち、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、それらの箱の数を $l_\tau$ とする。
 \[
   D = v(\pi_p)\sum_{e \in I_p}\sum_{\tau \in \Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr),\qquad \tau' = -p^e\tau .
@@ -1527,7 +1527,7 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 
 \subsubsection{③：標準データの jet}
 
-\begin{definition}[標準データとそのテータ級数]
+\begin{definition}[標準データとそのテータ級数、\lean{standardData}]
 \begin{itemize}[leftmargin=*]
 \item \textbf{整な真空}（\lean{intVacuum}）：ヴェイユ表現の真空ベクトルに $(\text{尺度})^{\mathrm{rank}}$ を掛け、値が整で共役が有界になるようにしたもの。
 \item \textbf{標準データ}（\lean{standardData}、$\delta = 1$）：整な真空を、$p$ の上で整な有限アデールの点で平行移動したものの、$\iota_p$ で整になる複素数を係数とする一次結合の全体。
@@ -1913,7 +1913,7 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 
 \subsubsection{(1) 持ち上げ一本：③′}
 
-\begin{definition}[予測される整除性]\label{ub:def:D}
+\begin{definition}[予測される整除性、\lean{predictedDivisibility}]\label{ub:def:D}
 図形 $c$（高さ $N$ 未満で読む）と相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について（\lean{predictedDivisibility}、\src{New/Derivatives/Divisibility/Count.lean:415}）
 \begin{align*}
   D_p(c, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
@@ -1922,7 +1922,7 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 $[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。
 \end{definition}
 
-\begin{definition}[整除性の下界]\label{ub:def:divb}
+\begin{definition}[整除性の下界、\lean{divisibilityBound}]\label{ub:def:divb}
 $p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として（\lean{divisibilityBound}、\src{New/UpperBound/Divisibility/JetExponent.lean:51}）
 \[
   \mathrm{divisibilityBound}(p, j, S) = D_p(c^S, n) + \gamma_p\bigl(B(c) - B(c^S)\bigr) - f\,n^3\bigl(1 + \log_p\max(B(c), 1)\bigr).
@@ -1938,7 +1938,7 @@ $p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として
 
 \subsubsection{(2) 衝突だけが失う：図形の言葉から重さの言葉へ}
 
-\begin{definition}[衝突と、その和]
+\begin{definition}[衝突と、その和、\lean{IsCollision}、\lean{collisionSum}]
 $S \subset \Phi$ について、組 $(\tau, e)$ が \textbf{$S$ の外の衝突}（\lean{IsCollision}、\src{UpperBound/Size/ShortColumns.lean:121}）とは
 \[
   e \in I_p,\qquad \tau \in \Phi_a\setminus S,\qquad -p^e\tau \in \Phi_a\setminus S
@@ -1949,7 +1949,7 @@ $S \subset \Phi$ について、組 $(\tau, e)$ が \textbf{$S$ の外の衝突}
 \]
 \end{definition}
 
-\begin{definition}[素数の和の局所部分と利得]
+\begin{definition}[素数の和の局所部分と利得、\lean{localPrimeSum}、\lean{gain}]
 $y \ge 0$、$\sigma\in\Phi$ について（\lean{localPrimeSum}、\lean{gain}、\src{ShortColumns.lean}）
 \[
   s_p(y, \sigma) = v(\pi_p)\sum_{e\in I_p}\bigl(y/p^e - w(-p^e\sigma)\bigr)_+,\qquad
@@ -3325,7 +3325,7 @@ $\phi$ のテータ級数は正規形を持つ
 辞書に出てくる対象の定義を、Lean の docstring から書く（grh。定義はほとんど Lib にある）。$E$ は CM 体、$\Phi$ はその CM 型（無限素点ごとの複素埋め込み）、$\mathbb{A}$ はアデール、$\mathbb{A}_f$ は有限アデール、$\hat\cO$ は整な有限アデール、$\psi = \psi_\infty\psi_f$ は加法指標。
 
 \paragraph{タイトなフレームと恒等の分解。}
-\begin{definition}[タイトなフレーム]
+\begin{definition}[タイトなフレーム、\lean{IsTightFrame}]
 \lean{IsTightFrame}（\src{Lib/General/LinearAlgebra/PolarDecomposition.lean:94}）：格子 $\mathfrak{a}_0$ の元 $w_i$ と重複度 $m_i$ で、すべての無限素点 $\sigma, \tau$ について
 \[
   \sum_i m_i\,\Phi_\sigma(w_i)\,\overline{\Phi_\tau(w_i)} = M\,\delta_{\sigma\tau}
