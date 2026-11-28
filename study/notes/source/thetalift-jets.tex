@@ -241,15 +241,6 @@
 
 \section{$X$ と $Y$：回り道の正体}
 
-\paragraph{空間。}
-\begin{itemize}[leftmargin=*]
-\item $X_0$：階数 $k$ の\textbf{定値}の空間。源の形式はこの上にある。
-\item $Y_0$：$X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足した、階数 $r$ の\textbf{不定値}の空間（\lean{shape}、\lean{RowIndex}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:256}。基底は $e_1,\dots,e_\varrho$、$X_0$ の基底、$z$、$e_1^*,\dots,e_\varrho^*$）。目標の形式はこの上にある。
-\item $X_j$：定値のまま、階数を $t+1$ ずつ増やす（\textbf{上の鎖}）。
-\item $Y_j$：$Y_0$ に $t$ 個ずつ基底を足す（\textbf{下の鎖}）。途中は不定値で、最後の $Y_m$ で定値になる（\lean{isStd_spaceY_last}）。
-\item $Y_m$ は、$X_m$ の、階数が一つ小さい部分（階数を数えると $n_m - 1$。この勘定は筆者の計算）。
-\end{itemize}
-
 \paragraph{四角形とシーソー恒等式。}
 \[
 \begin{array}{ccc}

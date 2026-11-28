@@ -479,6 +479,52 @@ $\Gamma$ & \texttt{U V.J}、\lean{Space.Γ} & 有理点の群：$E$ に成分を
 % 抜き出す元：archive/thetalift-jets（三種類と共通の核、X と Y：回り道の正体）、archive/mainineq-grh（シーソー恒等式）、HTML の節「テータ持ち上げの位置」
 
 証明で使う持ち上げの種類と、その間の関係を述べる。
+
+\subsection{空間 $X_j$ と $Y_j$}\label{sec:spaces}
+
+二本の鎖の空間を述べる。どれも CM 体 $E$ 上のエルミート空間（\ref{sec:groups}）で、$j = 0, 1, \dots, m$。持ち上げの本数 $m$ は偶数で $m \ge 2$。
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+ & 階数 & 定値か & Lean \\
+\midrule
+$X_j$ & $n_j = k + j(t+1)$ & すべての $j$ で定値（標準の空間） & \texttt{stdSpace D.E (D.X j)} \\
+$Y_j$ & $r + jt$ & $j = m$ で定値（標準の空間）。$j = 0$ は定値でない & \texttt{D.spaceY j} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{上の鎖の空間 $X_j$。}階数 $n_j$ の標準の定値空間。$j$ が一つ増えると、階数が $t + 1$ 増える。源の保型形式は $X_0$（階数 $k$）の上にある。
+
+\paragraph{下の鎖の最初の空間 $Y_0$。}$X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足した空間（\lean{shape}、\lean{RowIndex}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:256}）。
+\begin{itemize}[leftmargin=*]
+\item $\varrho = m/2 - 1$（\lean{Data.ϱ}）。
+\item 基底は $e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 本）、$z$、$e_1^*, \dots, e_\varrho^*$。階数は $2\varrho + k + 1 = r$（\lean{card_rowIndex}。$k = r + 1 - m$ による）。
+\item エルミート形式は、$X_0$ の上では標準の形式、残りの $2\varrho + 1$ 本（$e_i$、$z$、$e_i^*$）の上では反対角の行列で、成分は $1$、ただし真ん中のベクトル $z$ の所だけ $-N$（\lean{spaceY_gram_eq} の $j = 0$ の場合。$N$ はデータの「レベル」と呼ばれる素数 \lean{D.N}）。$e_i$ と $e_i^*$ が双曲平面を張り、$z$ は長さの二乗が $-N$ のベクトル。
+\item 双曲平面と、長さの二乗が負のベクトルを含むので、$Y_0$ は定値でない。目標の保型形式は $Y_0$ の上にある。
+\end{itemize}
+
+\paragraph{下の鎖の空間 $Y_j$。}添字の集合は、$Y_0$ の基底の添字に、$t$ 個の添字の組を $j$ 個足したもの（\lean{Data.Y}）。$j$ が一つ増えると、階数が $t$ 増える。
+\begin{itemize}[leftmargin=*]
+\item $j < m$ のとき：グラム行列は、$X_j$ の上で単位行列、残りの $2\varrho + 1 - j$ 本のベクトルの上で反対角（成分は $1$、真ん中のベクトルがあればそこだけ $-N$）（\lean{spaceY_gram_eq}、\src{New/UpperBound/Objects/Rows.lean:254}）。つまり
+\[
+  Y_j = X_j \oplus (\text{反対角の形式を持つ } 2\varrho + 1 - j \text{ 本のベクトル}).
+\]
+階数を数えると $n_j + (2\varrho + 1 - j) = k + j(t+1) + (m - 1 - j) = r + jt$ で合う。
+\item 段が一つ進むごとに、$X$ の部分は $t + 1$ 大きくなり、反対角の部分は一本減る。
+\item $j = m$ のとき：$Y_m$ は標準の定値空間（\lean{isStd_spaceY_last}）で、階数は $n_m - 1$（\lean{card_Y_m}、\src{New/UpperBound/Objects/Columns.lean:661}）。
+\item $Y_j$ は、空間だけでなく格子（アデールの基底）も込みで選ばれている（\lean{spaceY}。存在定理 \lean{exists_space_isStd_of_le_and_gram_eq_of_lt} から choose する）。
+\end{itemize}
+
+\paragraph{$Y_m$ と $X_m$。}$Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ の最後の基底ベクトルを除いた部分と同一視する（\lean{lastIndexEquiv}）。群については、$g \mapsto \mathrm{diag}(g, 1)$ で $Y_m$ のユニタリ群が $X_m$ のユニタリ群に入る（\lean{borderU}）。$X_m$ の上の保型形式を $Y_m$ の上の保型形式に\textbf{制限}できるのは、このため（\lean{restrictToY}。\ref{sec:seesaw} で使う）。
+
+\interp 上の式から、下の鎖は「$X_j$ に、負の方向を持つ小さな部分を付けたもの」で、段が進むごとにその部分が一本ずつ減っていく、と読める。数えると $j = m - 1$ で反対角の部分は $0$ 本になり、$Y_{m-1}$ のグラム行列は単位行列になる（この勘定は筆者の計算。$j < m$ では格子は標準とは限らない）。符号の正確な値（\lean{signsY}）は読んでいない。
+
+\subsection{四角形とシーソー恒等式}\label{sec:seesaw}
+\todo{四角形の図、シーソー恒等式の主張、制限した鎖と合成持ち上げの定義。}
+
+\subsection{三種類の持ち上げ}\label{sec:threekinds}
 \todo{格子を定義する鎖（$Y_0 \to Y_m$）、上界で評価する鎖（$X_0 \to X_m$、定値）、下界で使う階数 1 の持ち上げ（$U(1)$ から。ノルムが $L$ 値）。空間 $X_j$、$Y_j$。シーソー恒等式（四角形の可換性）。なぜ上界は定値の側に回り道をするか。コードにあるほかの持ち上げ（補助形式の核など）。}
 
 % ---------------------------------------------------------------------------
