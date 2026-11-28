@@ -238,6 +238,7 @@ def main(datadir, outdir):
         dicstruct_md=rd("data", ed, "dictionary-structure.md"),
         dicproof_md=rd("data", ed, "dictionary-proof.md"),
         upper2e3_md=rd("data", ed, "upper-to-e3.md"),
+        contract_md=rd("data", ed, "contract-upper.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -693,6 +694,9 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>ほかの入力</b>（下の表。入口から届く数は重なりを含む）：B の張る理論とポアンカレ級数（<code>Spanning</code>）、A(a) のアルキメデス的な大きさ（<code>UpperBound.Size</code>、①）、鎖と重さの対象（<code>UpperBound.Objects</code>）、整除性の基盤（<code>UpperBound.Divisibility</code>：鎖の付値、指数、印の作用素、単因子）、目標の格子（<code>Reduction.IntegralTargetForms</code>、<code>Determinant.Chain</code>）、主項と誤差項（<code>Reduction.PrimeSums</code>）、データ（<code>Reduction.Data</code>）。</li>
 </ul>
 <div class="md">{md_block(c['upper2e3_md'].split(chr(10), 2)[-1])}</div>
+<h3>縮約グラフ：① ③ と上界・下界・主不等式（辺の見方を変えて） {TAG['der']}</h3>
+<p class="lead">名前を挙げた宣言だけを残し、間の宣言を飛ばした依存（<code>study/tools/contract_graph.py</code>）。辺の見方は三つ：全部／存在を除く（定義の値の中で存在定理を choose する辺を除く）／定義の中の定理を除く。grh では、B → ③ は choose を除くと消えるが、A(a) → ③ は残る。A(a) は err_p の和の上界を、choose した値の性質（<code>choose_spec</code>）として取り出す<b>定理</b> <code>sum_divisibilityError_mul_log_le</code> を通るので、辺の見方では切れない。err_p は実際には明示的な定義 <code>allowedLoss</code> なので、書き換えれば外せるはず（未検証。<code>study/notes/refactor-ideas.md</code> の案 1 への追記 4）。compact では B は ① にも ③ にも届かない。</p>
+<div class="md">{md_block(c['contract_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>

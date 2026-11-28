@@ -49,6 +49,8 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `deduction_parts.py` | `data/deduction-parts.md` | その段の、上界・下界以外の部品の行数と閉包の大きさ |
 | `jet_estimates_graph.py` | `data/<版>/jet-estimates-graph.md` | jet の四つの評価それぞれの証明の依存（モジュール単位の図と、直接使う定理の表）。HTML の節「jet の評価の証明の依存」 |
 | `decl_graph.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明の依存（New の部分）を宣言ごとの図と表に。節の見出しで枠、`--min-lines` で短い補題を図から省く。例：正規形の一変数の場合（`normal-form-proof`） |
+| `contract_graph.py` | `data/<版>/contract-upper.md` | 名前を挙げた宣言だけを残した縮約グラフを、辺の三つの見方（全部・存在を除く・定義の中の定理を除く）で比べる（① ③ と上界・下界・主不等式） |
+| `divisibility_error_experiment.py`・`divisibility_error_experiment_axioms.lean` | `data/grh-edit/divisibilityError-experiment/` の前後比較 | `divisibilityError` 実験の型指紋・公理・依存比較。実行手順は [実験報告](../notes/findings-divisibilityError-experiment.md) を参照。 |
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md` | 上界の不等式から標準データの jet の評価（③）までの橋と、橋が使うほかの入力 |
 | `dictionary_structure.py` | `data/grh/dictionary-structure.md` | 辞書（標準データのテータ級数 = θ の積 × 整な級数）の部品ごとの大きさと、その部品だけが届く Lib |
 | `e3_parts.py` | `data/<版>/e3-parts.md` | ③ の証明を「正規形を持つこと」と「勘定」に分け、大きさを数える |

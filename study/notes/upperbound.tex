@@ -54,7 +54,28 @@
 \medskip
 上界の不等式（定理 A・B）を、jet の評価 ①（アルキメデス的な大きさ $\le s_\infty$）と ③（$p$ 進の付値 $\ge s_{\mathrm{fin}}$）から出す所を整理する。今は ③ の側（整除性）を中心に書き、特に誤差項 $\mathrm{rem}$ がどこで出てくるかを追う。① の側は \texttt{mainineq-grh.pdf} の上界の節に概要がある。③ そのものは \texttt{estimate3.pdf}、正規形は \texttt{normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写した。依存の図は HTML の節「上界の不等式と ③ の間」（\src{study/report/index.html}）。「\interp」の所は私の理解で、確かめていない。
 
-\paragraph{要点。}③ と上界の間で一番大事なのは、定理「衝突だけが失う」（\lean{le_divisibilityBound}、節「③ の側の橋」の (2)）である。③ が与える予測される整除性 $D$ は、重さの図形の列と、相手の素点 $-p^e\tau$ の列の数で書かれた量（表現論の量）で、この定理がそれを素数の和の言葉の $\mathrm{gain}_p$（重さ $\kappa$ と素数の冪 $p^e$ で書かれた量）に翻訳する。誤差項 $\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この翻訳の長い行の項から来る。三つの上界の不等式から ③ への依存の道はすべて、この定理を使う合成持ち上げの整除性（\lean{exists_err_gaugeLe_compositeLift}）の一点を通る。ただし ③ の中身（整除性）を使うのは A(b) だけで、A(a) は $\mathrm{err}_p$ の大きさだけ、B は定義を経由するだけ（節「全体の形」の表）。
+\section*{要点：議論の流れ}
+
+上界の議論は、次の三本の流れを最後に組み合わせる形をしている（grh）。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}}
+\toprule
+流れ & 中身 \\
+\midrule
+③ $\to$ A(b) & ③（標準データの jet の付値）$\to$ 持ち上げ一本 $\to$ \textbf{衝突だけが失う}（定理 5。jet の勘定を素数の和 $\mathrm{gain}_p$ に翻訳する）$\to$ 鎖 $\to$ 衝突と例外的な素数の処理 $\to$ \textbf{合成持ち上げの整除性}（定理 6。中間点）$\to$ $c_B$ で割っても整 $\to$ A(b)（指数） \\
+① $\to$ A(a) & ①（jet の大きさ）$\to$ 合成持ち上げの大きさ $\to$ $c_B$ で割ると大きさが減る $\to$ A(a)（短い形式）。ここで $\mathrm{rem}$ が式として現れる \\
+B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメント）。① も ③ も使わない \\
+組み合わせ & A(a)・A(b)・B から、短く・整で・十分な数の形式の族を選び、余体積と指数の上界にする（上界の不等式）。下界と比べて主不等式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{中間点は定理 6（合成持ち上げの整除性、\lean{exists_err_gaugeLe_compositeLift}）}。③ の側の議論はすべてここに集まり、上界の側はここから先だけを使う。
+\item \textbf{一番の要は定理 5（衝突だけが失う、\lean{le_divisibilityBound}）}。③ が与える予測される整除性 $D$（図形の列と相手の素点の列の数。表現論の量）を、素数の和の $\mathrm{gain}_p$（重さと素数の冪。解析数論の量）に翻訳する。$\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この翻訳の長い行の項から来る。
+\item \textbf{$\mathrm{rem}$ の数値と根拠}：$\mathrm{rem}$ が式として現れるのは A(a)（① と $c_B$ の算数）で、その数値が意味を持つ（$c_B$ で割っても形式が格子の中に残る）根拠が A(b) の ③。
+\item \textbf{Lean の依存は、この流れより少し広い}：今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理 6 の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。節「依存の確認」）。
+\end{itemize}
 
 \tableofcontents
 
@@ -216,6 +237,32 @@ $\mathrm{err}_l$ を定理~\ref{thm:err} から choose したもの（\lean{divi
 つまり $\mathrm{rem}$ は、\textbf{③ の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ を得て、① の側では期待値 $s_{\mathrm{main}}$ しか払っていない}差である。$\mathrm{rem}$ を誤差項 $R_q(x)$ で書く恒等式（\lean{totalRemainder_eq}）は、主不等式の後で使う。
 
 \paragraph{rem の精度を守る所。}\interp 衝突（a-place どうしが $-p^e$ で移り合う）で失う分と、例外的な素数の処理で失う指数は、どれも $\mathrm{err}_p$（$\sum\mathrm{err}_p\log p \le fa(\log b)^3$）に収まる必要がある。そうでないと $m\,\mathrm{rem} \le fa(\log b)^5$ の評価が崩れる。ヘッケ作用素と単因子の議論（上界の閉包のかなりの部分）はそのためにあると思われる。
+
+\section{依存の確認：縮約グラフ}
+
+名前を挙げた宣言だけを残し、間の宣言を飛ばした依存のグラフ（X $\to$ Y は「X から、ほかの節点を通らずに Y に届く」）。辺の見方を三つ比べた：全部の辺、存在を除く（定義の値の中で存在定理を choose する辺を除く）、定義の中の定理を除く（定義の値の中から定理への辺を全部除く）。コードは変えずに、辺の選び方だけを変える（道具 \src{study/tools/contract_graph.py}、結果 \src{study/data/<版>/contract-upper.md}）。
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+grh：から $\to$ へ & 全部 & 存在を除く & 定義の中の定理を除く \\
+\midrule
+A(a) $\to$ ① & ○ & ○ & ○ \\
+A(a) $\to$ ③ & ○ & \textbf{○（残る）} & \textbf{○（残る）} \\
+A(b) $\to$ ③ & ○ & ○ & ○ \\
+B $\to$ ③ & ○ & \textbf{—（消える）} & \textbf{—（消える）} \\
+主不等式 $\to$ A(a)・A(b)・B・下界 C & ○ & ○ & ○ \\
+主不等式 $\to$ ③（直接） & ○ & — & — \\
+下界 C $\to$ ① & ○ & ○ & ○ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{B $\to$ ③ が消える理由}：B が ③ に届くのは、定理 B の主張に出る $s\mathfrak{p}$（\lean{normalizedPoincare}）の定義の中の $c_B$ が、choose した $\mathrm{err}_p$（\lean{divisibilityError}）を使うからだけ。
+\item \textbf{A(a) $\to$ ③ が残る理由}：道は A(a) $\to$ \lean{log_invGainFactor_le} $\to$ \lean{sum_divisibilityError_mul_log_le} $\to$ 定理 6 $\to \cdots \to$ ③。\lean{sum_divisibilityError_mul_log_le} は定理で、証明の中で \lean{exists_err_gaugeLe_compositeLift.choose_spec} から性質 (c) を取り出す。辺の見方で外せるのは「定義の中で choose する辺」だけで、「定理の証明の中で choose\_spec を使う辺」は普通の定理どうしの依存なので外れない。
+\item \textbf{外せるはずの依存}：定理 6 の証明は $\mathrm{err}_p$ として \lean{allowedLoss} を与え、性質 (c) は \lean{sum_allowedLoss_mul_log_le} として ③ を使わずに示されている。\lean{divisibilityError} を \lean{allowedLoss} に置き換えれば A(a) $\to$ ③ も外れるはず。コードを写した作業用のフォルダで確かめる（\texttt{refactor-ideas.md} の「案 1 への追記 4」）。
+\item compact は三つの見方で同じで、A（a と b をまとめた \lean{short_forms}）$\to$ ①・③′、上界の不等式（\lean{exists_family_covolumeSq_le}）$\to$ A・B、主不等式 $\to$ 上界の不等式・下界、下界 $\to$ ①。B は ① にも ③ にも届かない。
+\end{itemize}
 
 \section{この文書で扱わなかったこと}
 \begin{itemize}[leftmargin=*]
