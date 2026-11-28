@@ -99,6 +99,16 @@ jet の四つの評価のうち ①（jet の大きさ $\le s_\infty$）につ�
 \item \textbf{エルミート空間}：有限型 $n$ について \texttt{stdSpace E n} は階数 $|n|$ の標準のエルミート空間（無限素点での符号がすべて $+1$、点が単位行列。\lean{Space.IsStd}）。$V = $ \texttt{(stdSpace E n).hom (stdSpace E n')} は $n' \times n$ 行列の空間で、これも標準。
 \item \textbf{関数の空間と表現}：$\Sch(V)$ は $\A^{\dim}$ 上の可積分な関数のバナッハ空間で、ハイゼンベルク表現 $\varrho$ とヴェイユ表現 $\omega$ が作用する。\texttt{finVec x} は、有限アデールのベクトル $x$ から作る、有限部分が $\alpha x$（$\alpha$ はヴェイユのデータのイデール）、アルキメデス部分が 0 のアデールのベクトル。\texttt{finHeisenbergOp x} $= (\text{1 のべき根}) \cdot \varrho(\text{finVec}\,x)$。
 \item \textbf{真空}：\lean{vacElem} は、ガウス関数と格子のねじれた指示関数の積。\textbf{整な真空} $\theta^\circ = $ \texttt{intVacuum V} $= c_P^{|n|} \cdot$ \lean{vacElem}。$c_P$（\lean{vacuumScale}）は、階数 1 の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役を $\exp(C q_1^2)$ 以下にする 0 でない数（$C$ は \lean{vacuumBoundConst}）。\lean{finitePart} は $\varrho$ の有限の平行移動で真空を動かしたものの張る部分空間。
+\item \textbf{平行移動}：ハイゼンベルク表現の作用素 $\varrho(y)$（\lean{Space.ϱ}、Lib \src{Weil/Construction/AdelicRepresentation.lean:253}）。ベクトルを関数 $f(x) = \theta_V(\varrho(x)f)$ として読むと、文字どおり引数をずらす操作になる（\lean{rho_apply}）：
+\[ (\varrho(y)f)(x) = \beta(x,y)\cdot f(x+y). \]
+$\beta(x,y)$ は絶対値 1 の位相因子（ハイゼンベルク群の交換関係から来る指標の値）。二回ずらすと、足したものでずらすのと位相因子の違いしかない（\lean{rho_finVec_rho_finVec}：$\varrho(x)\varrho(y) = (\text{絶対値 1 の数})\cdot\varrho(x+y)$）。この証明で使うのは\textbf{有限の平行移動}だけ：有限アデールのベクトル $x$ から、アルキメデス部分が 0、有限部分が $\alpha x$ のアデールのベクトル \lean{finVec x} を作り（$\alpha$ はヴェイユのデータのイデール）、$\varrho(\mathrm{finVec}\,x)$ を考える。位相を整えたものが \lean{finHeisenbergOp x} $= (\text{1 のべき根})\cdot\varrho(\mathrm{finVec}\,x)$。出てくる所：
+\begin{itemize}
+\item ① の $f = \sum r_x\,\mathrm{finHeisenbergOp}(x)\,\theta^\circ$（真空の組み合わせ）は、整な真空を有限アデールの点 $x$ でずらしたものの一次結合。
+\item \lean{finitePart} は真空をずらしたもの全体が張る部分空間（① の第 4 段の $\Lambda$ はここで定義される）。
+\item ③ の標準データは、$\delta x$ が $p$ の上で整な点 $x$ でずらしたものの、$p$ で整な係数での一次結合。
+\item テータ積のベクトル $F$ の平行移動は \lean{finitePart} を張り、有理ベクトル $\gamma$ でずらした値は、一変数の CM テータ関数を $\gamma$ に応じてずらしたもの（\lean{twistedTranslate}）の 0 での値の積（\lean{IsThetaProduct.theta_translate}）。一変数では $\mathrm{twistedTranslate}\ u\ \theta(z) = \exp(-\pi(z\bar u + |u|^2/2)/A)\,\theta(z+u)$（引数を $u$ ずらし、指数の因子を掛ける）。
+\end{itemize}
+\interp 有限アデールでずらすのは、古典的にはテータ関数の指標（characteristic）を変える、つまり格子の上の和を格子をずらした剰余類の上の和に変えることにあたる。有理点でずらすと、複素変数の側では等分点だけ引数をずらすことに対応する（\lean{theta_translate} の形）。アルキメデス部分が 0 なのに複素変数がずれて見えるのは、有理点が格子の剰余類の代表になっているから。「平行移動の組み合わせ」は、いろいろな指標を持つテータ関数の一次結合と読める。
 \item \textbf{テータ関数と jet}：$\theta_V$ はテータ汎関数。\texttt{V.jetSeries a f} は、$f$ のテータ関数の、尺度 $a$ でのテイラー級数（変数は $\Phi \times (\text{行列の成分})$）。多項式 $Q$ について \texttt{jet ℂ Q G} は $Q(\partial)G$ の 0 での値。
 \item \textbf{保型指標}：$a, b$ はノルム 1 のアデールの保型指標で、重さ $e_a, e_b : \Phi \to \mathbb{Z}$ と、各剰余体の指標 $\psi, \psi'$ を持つ（\lean{AutChar.HasWeight}：有限部分が整な $u$ で $a(u) = \prod_v u_v^{e_a(v)} \prod_w \psi_w(u \bmod w)$）。\texttt{pairWeil n n' a b} は、双対対の、$a, b$ でねじったヴェイユ表現。$G_f(n)$（\lean{Gf}）は有限アデールのユニタリ群。
 \item \textbf{ヤング図形とシューア行列}：$\kappa : \Phi \to \mathbb{N} \to \mathbb{N}$ で、$\kappa(\tau, h)$ は素点 $\tau$ での高さ $h$ の列の本数（\textbf{一般の}図形。この証明で使う特定の図形 \lean{columnCount} ではない）。\texttt{WeylIndex n κ} はワイル加群の基底（表の族）の添字。\texttt{weylNormSq ξ} $= \operatorname{Re}(\xi^* G \xi)$（$G$ は正定値の整数のグラム行列）。\texttt{schur κ z} は行列 $z_\tau$ の成分を変数とするシューア行列。\texttt{schurJet κ F} は、成分 $(i', i)$ が $P_{i'i}(\partial) F$ の 0 での値の行列（$P_{i'i}$ はシューア行列の成分の多項式）。
@@ -360,6 +370,19 @@ $Q^\sigma$ は $Q(c\,\cdot)$ の係数に $\sigma$ を当て、変数を付け�
 \item 尺度について、$|t|^2 = 1/\Omega$ が $\sigma$ によらないので、$\|\sigma c\|^2/\Omega \le T$ の形が $\sigma$ で変わらない。
 \end{itemize}
 \interp Lean が $\sigma = 1$ でも $\Lambda$ を通るのは、場合分けを避けて、一様な定数を一度に得るためと思われる。
+
+\subsubsection*{命題~\ref{prop:sigma1} の仮定はどこで満たされるか}
+
+命題~\ref{prop:sigma1} は「仮定の二つの上界から、jet の上界を出す」形で、途中はガウス積分による表示（補題~\ref{lem:integral}）と積分の評価（補題~\ref{lem:gauss}）だけ。補題~\ref{lem:gauss} の仮定（被積分関数 $\le C e^{-|y|^2/a}$）は、命題~\ref{prop:sigma1} の二つの仮定と $|\mathrm{realVac}(y)| = e^{-|y|^2/2}$（\lean{norm_realVac}）を掛け合わせて出る（$C = A e^{M+w}$、$a = 2L+2$）。命題~\ref{prop:sigma1} の二つの仮定は、次のように上の段と下の段で満たされる（Lean の受け渡しで確かめた）。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \textbf{値の上界 $|G(\mathrm{realVec}\,y)| \le e^M$}（$G = \Lambda F$）：第 4 段の定理~\ref{thm:vacsize} が与える。その中身は二つ。
+\begin{itemize}
+\item 整な真空の値の共役の大きさ（補題~\ref{lem:galvac}）。これは整な真空の尺度 \lean{vacuumScale} を作るときに保証してある（\lean{IsVacuumScale} の \lean{norm_gal_le}）。尺度は存在定理 \lean{exists_mul_vacElem_integral_bounded} から choose したもので、その証明はテータ積と、CM の主定理から来る等分点での値の共役の評価（\lean{exists_norm_gal_torsion_value_le}）を使う。
+\item 動かした真空の値の評価（補題~\ref{lem:omegavac}）。値の絶対値の二乗を格子の上のガウス関数の和に書き、詰め込みの評価で抑える（解析）。
+\end{itemize}
+\item \textbf{多項式の増え方 $|P(t\bar y)| \le A\,e^{w + L|y|^2/(2L+2)}$}（$P = Q^\sigma$）：命題~\ref{prop:cauchy} の仮定 \texttt{HasConjugateGrowth σ Q T L w A} と $\|\sigma c\|^2/\Omega \le T$、$|t|^2 = 1/\Omega$（定理~\ref{thm:conj}）から出る（読み方の手順 3）。その \lean{HasConjugateGrowth} は、命題~\ref{prop:cauchy} → 命題~\ref{prop:b} と仮定のまま上に渡され、目標（定理~\ref{thm:goal}）の証明で命題~\ref{prop:a}（シューア行列の係数の増え方）が満たす（$T = e^u$、$u = \log(\|\sigma c\|^2/\Omega)$）。命題~\ref{prop:a} の仮定のうち、余ベクトル $y$ の条件は双対性（補題~\ref{lem:dual}）が与え、重さの条件 \lean{IsLiftWeight} は目標の仮定。
+\end{enumerate}
+目標の仮定（$f$ が大きさ $B$ の真空の組み合わせ、$\kappa$ が \lean{IsLiftWeight} を満たす）は、① を使う所で満たされる。上界の持ち上げ一本（\lean{sqrt_weylNormSq_jetMap_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean}）では、$f$ は真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}）、$\kappa$ は特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）、$c$ は $\bar\pi_M$（共役の絶対値の二乗が $M$）。
 
 使う三つの事実（Lean の宣言）：
 
