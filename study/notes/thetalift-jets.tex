@@ -281,6 +281,86 @@
 
 「回り道」という読み方と、「②・④ は ①・③ の鋭さを言っている」という読み方は、定義と依存の事実からの解釈で、証明で確かめたものではない。
 
+\section{$X$ と $Y$：回り道の正体}
+
+\paragraph{空間。}
+\begin{itemize}[leftmargin=*]
+\item $X_0$：階数 $k$ の\textbf{定値}の空間。源の形式はこの上にある。
+\item $Y_0$：$X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足した、階数 $r$ の\textbf{不定値}の空間（\lean{shape}、\lean{RowIndex}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:256}。基底は $e_1,\dots,e_\varrho$、$X_0$ の基底、$z$、$e_1^*,\dots,e_\varrho^*$）。目標の形式はこの上にある。
+\item $X_j$：定値のまま、階数を $t+1$ ずつ増やす（\textbf{上の鎖}）。
+\item $Y_j$：$Y_0$ に $t$ 個ずつ基底を足す（\textbf{下の鎖}）。途中は不定値で、最後の $Y_m$ で定値になる（\lean{isStd_spaceY_last}）。
+\item $Y_m$ は、$X_m$ の、階数が一つ小さい部分（階数を数えると $n_m - 1$。この勘定は筆者の計算）。
+\end{itemize}
+
+\paragraph{四角形とシーソー恒等式。}
+\[
+\begin{array}{ccc}
+X_0 \text{ の形式} & \xrightarrow{\ \text{上の鎖（定値）}\ } & X_m \text{ の形式} \\[2pt]
+\Big\downarrow \mathcal{P}\ (\text{ポアンカレ級数}) & & \Big\downarrow \text{制限} \\[2pt]
+Y_0 \text{ の形式} & \xrightarrow{\ \text{下の鎖 } \Theta_\xi\ } & Y_m \text{ の形式}
+\end{array}
+\]
+シーソー恒等式は、この四角形が定数倍を除いて可換だという主張（\src{New/UpperBound/Seesaw/SeesawIdentity.lean} の注釈：源の形式 $\varphi$ の定値の鎖を制限したものは、$\varphi$ にもひねりにもよらない $0$ でない定数倍で、$\varphi$ のポアンカレ級数の不定値の鎖に等しい）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 格子を定義するのは、下の辺（$Y$ の鎖）。
+\item 「回り道」は、左下から右下へ直接行かずに、左上 $\to$ 右上 $\to$ 右下と回る道。
+\end{itemize}
+
+\paragraph{なぜ回り道をするか。}下の鎖は不定値の群の間の持ち上げで、保型形式は有限個の値では決まらず、持ち上げは本当の積分になる。「核の成分が jet で、有限和になる」という仕組みは、定値の群でしか使えない。だから上界では、定値の上の鎖に移してから jet で評価する。
+
+\paragraph{jet が出てくる仕組みは、上と下で違う。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{上の道}（$X$ の鎖）：有限和。核の行列の成分が jet で、鎖は行列の積。
+\item \textbf{下の鎖}（$Y$ の鎖）：積分。直接には jet にならない。下界は、鎖を写像として見たときの体積を Rallis の公式で L 値に直し、その L 値を、別の小さな定値の持ち上げ（$U(1)$ からのランク 1）の jet で計算する。
+\end{itemize}
+
+\paragraph{短い行と長い行。}重さのヤング図形の行のこと。行の長さが、その行から出る jet の階数になる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{短い行}：長さが重さ $\kappa(\tau)$ 程度の行。すべての無限素点にある。
+\item \textbf{長い行}：a-place にだけある、長さ $a$（$= xb$。$\kappa$ よりずっと大きい）の行。上の道の $X$ の鎖にだけある。
+\end{itemize}
+両側とも最後は jet の評価になるが、現れる jet が道によって違う。上の道には短い行と長い行の両方があり、下界の道には短い行しか無い。短い行の分は両側で同じ量（main）になり、長い行の分だけが上の道に余分に残る。その余分のうち、期待値の分はレベル $N$ で打ち消すように設計されていて、実際の素数とのずれが rem。つまり、\textbf{違う道で行くので jet の内容がずれ、そのずれ（上の道にだけある長い行の jet の、実際の整除性と期待値の差）が剰余項}。
+
+\paragraph{長い行はどこから来るか。}\interp 長い行は、源の形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。$Y_0$ の側の重さ（\lean{targetParameter}）には $a$ は入っていないので、$a$ は格子の側の量ではなく、源の形式の選び方の自由度と読める。同じ目標の形式の空間を、大きな $a = xb$ の源からポアンカレ級数で作ることで、$x$ までの素数が整除性の勘定に入ってくる、という仕組みと思われる。ポアンカレ級数の定義と定理 B の証明を読んで確かめる必要がある。
+
+\section{打ち消しは不等式で、誤差の範囲で}
+
+main は等式で消えるのではなく、不等式どうしの比較で消える。
+\begin{align*}
+  \text{上界：}&\quad \log(\text{長さ}^2) \le \mathrm{main} - m\cdot\mathrm{rem} + (\text{誤差}),\\
+  \text{下界：}&\quad (\text{体積の対数}) \ge d\cdot\mathrm{main} - (\text{誤差}).
+\end{align*}
+合わせると、main は同じ文字なので式の上では引き算で消え、
+\[
+  m\cdot\mathrm{rem} \le (\text{両側の誤差の合計}) \le fa(\log b)^5
+\]
+が残る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張を揃えてある。だから引き算は正確にできる。
+\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（$fa(\log b)^4$ など）に入れてある。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m \approx \sqrt{x}$ で割るので、rem についての節約 $x^{-1/2}$ が出る。
+\end{itemize}
+つまり、「短い行の寄与が上下で一致する」ことは、誤差の範囲でしか示されていない。その誤差が十分小さいことが、主不等式の中身。
+
+\section{大まかなまとめと、精密にするなら}
+
+\paragraph{大まかに。}
+\begin{itemize}[leftmargin=*]
+\item 構成要素は二つ：テータ持ち上げと、テータ関数の jet。
+\item テータ持ち上げの上の道（長い行）に、剰余項が出てくる仕組みがある。
+\item それ以外（短い行）は、上界と下界で打ち消し合うようになっている。
+\item それで、剰余項の不等式（主不等式）が出る。
+\end{itemize}
+
+\paragraph{精密にするなら要ること。}上の説明は、主項の勘定だけを追ったもの。証明としては、不等式の評価と、その鋭さが要る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{上界の側の誤差}：持ち上げ一本ごとの大きさの余分（$\exp(x^{50})$ の因子）、レベル $N$ で打ち消した後の残り、衝突による整除性の損失、例外的な素数の扱い、③ の予測される整除性からの損失。合わせて $fa(\log b)^4$ 以下に収める。
+\item \textbf{下界の側の誤差}：良いひねりの選び方と射影の分母（合同。ここで数論幾何を使う）、補助の形式、積公式。合わせて $3fa(\log b)^4$ 以下に収める。
+\item \textbf{鋭さ}：下界には、短い行の jet が「思ったより多くは割り切れない」こと（④）と、大きさが等式で分かること（②）が要る。①・③ だけでは、上界しか出ない。
+\item \textbf{形式の数}：短い形式が目標の空間のほとんど（$(1 - 4/b^2)d$ 次元以上）を張ること（定理 B）と、族の指数の評価（定理 A(b)）。
+\end{itemize}
+これらの誤差の出どころの一覧は、既存の文書（\src{mainineq-grh.pdf}、\src{upperbound.pdf}）の整理による。個々の評価の証明は、まだ読んでいない所が多い。
+
 \section{まだ読んでいないこと}
 \begin{itemize}[leftmargin=*]
 \item 核の成分が jet になることの証明（フォック模型の計算）と、有限和の正確な形（重み $c_g$ など）。
