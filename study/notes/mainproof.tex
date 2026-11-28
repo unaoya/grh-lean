@@ -74,7 +74,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。対象は grh 版（\src{grh/src}、コミット \lean{72fead1}）だけ。主不等式からリーマン予想までは、別の文書「主不等式から GRH へ」にある。
+主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。もとの Lean の証明は Levent Alpöge によるもので、この文書では「Alpöge の証明」と呼ぶ（\src{grh/NOTICE} による）。対象は grh 版（\src{grh/src}、コミット \lean{72fead1}）だけ。主不等式からリーマン予想までは、別の文書「主不等式から GRH へ」にある。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{書き方}：本文は数学の言葉で流れが読めるように書き、定理・定義の見出しに、対応する Lean の宣言の名前を添え、その下に場所を書く。Lean のコードそのものは載せていない（証明の要の数行を引いた所が二か所だけある）。長い証明の流れは付録に回す。「\interp」の所は筆者の理解で、確かめていない。
@@ -99,7 +99,7 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
 
 証明の原型は、「$0$ でない整数は、絶対値が $1$ 以上」である。格子で言えば、\textbf{整で一次独立なベクトルの族は、体積が小さくなれない}。
 
-この証明では、ある保型形式の空間（\textbf{目標の保型形式}の空間）を格子と見る。
+Alpöge の証明では、ある保型形式の空間（\textbf{目標の保型形式}の空間）を格子と見る。
 \begin{itemize}[leftmargin=*]
 \item 保型形式の\textbf{長さ}も、保型形式が\textbf{整}であることも、保型形式そのものではなく、\textbf{テータ持ち上げの鎖で移した先}で定義する。移した先は定値のユニタリ群の上の保型形式で、値が有限個なので、内積と整数性を素朴に扱える。
 \item 鎖には、\textbf{ひねり}（指標）を掛けたものが、たくさんある。長さは、ひねらない鎖で測る。整は、素数ごとに、許されるすべてのひねりの鎖で測る。
@@ -145,7 +145,7 @@ jet の評価 & ① 大きさは高々、③ 整除性は少なくとも & ② �
 \subsection{章の案内}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：前半は一般論（定義、定値の場合の有限和と jet、定値でない場合の周期の移り方）。後半は、この証明で使う空間、重さ（ヤング図形と長い行）、シーソー恒等式、三種類の持ち上げ。
+\item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：前半は一般論（定義、定値の場合の有限和と jet、定値でない場合の周期の移り方）。後半は、Alpöge の証明で使う空間、重さ（ヤング図形と長い行）、シーソー恒等式、三種類の持ち上げ。
 \item \textbf{\ref{ch:jets} 章　jet の評価}：登場するテータ関数の整理と、四つの評価 ①〜④、その土台の正規形 ⓪。
 \item \textbf{\ref{ch:upper} 章　上界}：定理 A(a)・A(b)・B。骨組み（jet の積の和を、二つの物差しで測る）、大きさの側、整除性の側、二つを合わせる所、誤差項 rem。
 \item \textbf{\ref{ch:lower} 章　下界}：定理 C。ひねり付きの格子、骨組み（積公式と素数ごとのひねり）、体積の比、$L$ 値の比、良いひねりとガロア表現。
@@ -159,7 +159,7 @@ jet の評価 & ① 大きさは高々、③ 整除性は少なくとも & ② �
 \section{テータ持ち上げ}\label{ch:theta}
 % 抜き出す元：archive/upperbound（持ち上げとは何か）、archive/thetalift-jets（テータ持ち上げとは、核の成分は jet、有限和と繰り返し）、HTML の節「テータ持ち上げの位置」
 
-この証明の中心の道具であるテータ持ち上げを、Lean の定義に沿って述べる。上界も下界も、中心の対象はテータ持ち上げである。
+Alpöge の証明の中心の道具であるテータ持ち上げを、Lean の定義に沿って述べる。上界も下界も、中心の対象はテータ持ち上げである。
 \begin{itemize}[leftmargin=*]
 \item 目標の保型形式の「長さ」と「整」は、テータ持ち上げの鎖で移した先で測る（\ref{ch:goal} 章）。
 \item 上界は、別の鎖（定値の空間 $X_0 \to X_1 \to \cdots \to X_m$）の持ち上げの値を評価する（\ref{ch:upper} 章）。
@@ -167,7 +167,7 @@ jet の評価 & ① 大きさは高々、③ 整除性は少なくとも & ② �
 \end{itemize}
 どの持ち上げも、この章で述べる同じ種類の核から作る。定義は Lib の \src{Lib/Weil/CompactLift/ThetaKernelDefs.lean} と \src{Lib/Adelic/Unitary/Defs.lean}、上界で使う具体的な核は New の \src{New/UpperBound/Objects/Columns.lean} にある。
 
-この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。後半（\ref{sec:thisproof}）は、この証明のパラメータ $P$ とデータ $D$ に依存するもの：体と数の取り方、空間、重さ、核に入れるデータ、シーソー恒等式、三種類の持ち上げ。
+この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。後半（\ref{sec:thisproof}）は、Alpöge の証明のパラメータ $P$ とデータ $D$ に依存するもの：体と数の取り方、空間、重さ、核に入れるデータ、シーソー恒等式、三種類の持ち上げ。
 
 \subsection{一般論}\label{sec:general}
 
@@ -202,7 +202,7 @@ $\Phi \in \mathcal{S}(V)$ を一つ選ぶ（$\Phi$ は $\mathrm{Hom}(X, X')$ の
 
 持ち上げは、いくつもつなげた\textbf{鎖}として使える（\ref{sec:finitesum}）。
 
-一般論（\ref{sec:general}）の残りでは、定値の場合を Lean の定義に沿って述べる：空間と群（\ref{sec:groups}）、代数的保型形式（\ref{sec:algforms}）、ヴェイユ表現とテータ関数と jet（\ref{sec:weil}）、核（\ref{sec:kernel}）、持ち上げ（\ref{sec:lift}、\ref{sec:finitesum}）。最後に、定値の場合の定義が、最初に述べた一般の形のテータ持ち上げを計算していることを述べる（\ref{sec:istheta}）。そのあと \ref{sec:thisproof} で、この証明で使う空間、重さ、持ち上げを述べる。
+一般論（\ref{sec:general}）の残りでは、定値の場合を Lean の定義に沿って述べる：空間と群（\ref{sec:groups}）、代数的保型形式（\ref{sec:algforms}）、ヴェイユ表現とテータ関数と jet（\ref{sec:weil}）、核（\ref{sec:kernel}）、持ち上げ（\ref{sec:lift}、\ref{sec:finitesum}）。最後に、定値の場合の定義が、最初に述べた一般の形のテータ持ち上げを計算していることを述べる（\ref{sec:istheta}）。そのあと \ref{sec:thisproof} で、Alpöge の証明で使う空間、重さ、持ち上げを述べる。
 
 \subsubsection{体、エルミート空間、ユニタリ群}\label{sec:groups}
 
@@ -286,7 +286,7 @@ $\Gamma$ & \texttt{U V.J}、\lean{Space.Γ} & 有理点の群：$E$ に成分を
 \begin{itemize}[leftmargin=*]
 \item \textbf{真空} $\mathrm{vac}$（\lean{vacElem}）：真空関数 $e$ を $\mathcal{S}(V)$ の元と見たもの。$\mathcal{S}(V)$ の中の標準的な元で、無限素点ではガウス関数、有限素点では格子の（ひねった）指示関数。
 \item \textbf{平行移動}（ハイゼンベルク表現）：アデールのベクトル $y$ ごとに、$\mathcal{S}(V)$ の上の作用素 $\varrho(y)$ がある（\lean{Space.ϱ}）。関数の引数を $y$ だけずらし、絶対値 1 の因子を掛ける操作で、合成は $\varrho(x)\varrho(y) = \beta(x, y)\,\varrho(x + y)$。
-\item \textbf{有限の平行移動}：有限アデールのベクトル $x$ から、無限素点の部分が $0$、有限部分が $\alpha x$ のアデールのベクトル \texttt{finVec x} を作る。位相を整えた作用素が \texttt{finHeisenbergOp x} $= (\text{1 のべき根})\cdot\varrho(\mathrm{finVec}\,x)$。この証明で使う平行移動は、これだけ。
+\item \textbf{有限の平行移動}：有限アデールのベクトル $x$ から、無限素点の部分が $0$、有限部分が $\alpha x$ のアデールのベクトル \texttt{finVec x} を作る。位相を整えた作用素が \texttt{finHeisenbergOp x} $= (\text{1 のべき根})\cdot\varrho(\mathrm{finVec}\,x)$。Alpöge の証明で使う平行移動は、これだけ。
 \item \textbf{有限部分}（\lean{finitePart}）：真空の有限の平行移動 $\mathrm{finHeisenbergOp}(x)\,\mathrm{vac}$ が張る部分空間。テータ核のデータの空間は、これである（例~\ref{ex:thetakernel}）。
 \end{itemize}
 
@@ -444,7 +444,7 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 \end{proposition}
 \leanat{New/UpperBound/Objects/LiftChains.lean:296}
 
-「大きさ」の取り方は自由である。無限素点での共役のノルムにも、有限素点での $p$ 進のゲージにも取れる（この証明での使い方は \ref{sec:ubframe}）。
+「大きさ」の取り方は自由である。無限素点での共役のノルムにも、有限素点での $p$ 進のゲージにも取れる（Alpöge の証明での使い方は \ref{sec:ubframe}）。
 
 \subsubsection{代数的な持ち上げは、解析的なテータ持ち上げを計算している}\label{sec:istheta}
 
@@ -472,7 +472,7 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 
 \subsubsection{次数付きの空間、ベッセル群、周期の移り方}\label{sec:bessel}
 
-定値でない空間の間のテータ持ち上げについて、Lib にある一般論（\src{Lib/Weil/Periods}、\src{Lib/Weil/Seesaw.lean}）。この証明では、シーソー恒等式（\ref{sec:seesaw}）と下界で使う。主張と注釈を読んだだけで、証明の中身は読んでいない。
+定値でない空間の間のテータ持ち上げについて、Lib にある一般論（\src{Lib/Weil/Periods}、\src{Lib/Weil/Seesaw.lean}）。Alpöge の証明では、シーソー恒等式（\ref{sec:seesaw}）と下界で使う。主張と注釈を読んだだけで、証明の中身は読んでいない。
 
 \paragraph{次数付きの空間。}エルミート空間 $V$ が
 \[
@@ -506,13 +506,13 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 \item この持ち上げのノルムの二乗が、CM 体のヘッケ指標の $L$ 値で書ける（ファイルの注釈：``the known expression of critical Hecke $L$-values of CM fields as squared norms of theta lifts from $U(1)$''）。内積公式（Rallis）による。主張は \ref{sec:e2} に書く。
 \end{itemize}
 
-\subsection{この証明で使う持ち上げ}\label{sec:thisproof}
+\subsection{Alpöge の証明で使う持ち上げ}\label{sec:thisproof}
 
 証明で使う空間、重さ、持ち上げの種類と、その間の関係を述べる。
 
 \subsubsection{体、データ、ひねり}\label{sec:data}
 
-前半では $E$ は一般の CM 体だった。この証明では、$E$ と、空間の階数などの数を、次のように取る。
+前半では $E$ は一般の CM 体だった。Alpöge の証明では、$E$ と、空間の階数などの数を、次のように取る。
 
 \paragraph{体。}パラメータ $P$（\lean{Parameters}）は、$18480 = 16 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ を満たす素数 $d$ の組。$K = \mathbb{Q}(\sqrt{-d})$ は虚二次体。自然数 $s$ について $q_1 = 3^c 2^s q_0$（$c = \lfloor\log_3 s\rfloor + 5$）とし、$E = K(\zeta_{q_1})$ を、$K$ に 1 の原始 $q_1$ 乗根を添えた体とする。$E$ は CM 体である。$E$ の無限素点（すべて複素素点）の集合を $\Phi$、その数を $f$ と書く。
 
@@ -582,9 +582,9 @@ $Y_j$ & $r + jt$ & $j = m$ で定値（標準の空間）。$j = 0$ は定値で
 \end{itemize}
 どちらも、鎖に入れる側（入力）の保型形式である。目標の保型形式は鎖 $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は鎖 $X_0 \to \cdots \to X_m$ の入力。鎖の出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の鎖の関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、持ち上げの鎖で定値の群に移してから測るのは、このためである（\ref{ch:goal} 章）。
 
-\subsubsection{この証明で使う重さ：ヤング図形と、長い行}\label{sec:weight}
+\subsubsection{Alpöge の証明で使う重さ：ヤング図形と、長い行}\label{sec:weight}
 
-テータ持ち上げで動かす保型形式は、値の空間（表現）を決めないと定まらない。値の空間は既約な表現で、最高ウェイトがヤング図形で書けるので、\textbf{無限素点 $\tau$ ごとにヤング図形を一つ与えれば決まる}。この証明の上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、すべての段で同じ図形の族 $c = (c_\tau)_{\tau \in \Phi}$ を使う。
+テータ持ち上げで動かす保型形式は、値の空間（表現）を決めないと定まらない。値の空間は既約な表現で、最高ウェイトがヤング図形で書けるので、\textbf{無限素点 $\tau$ ごとにヤング図形を一つ与えれば決まる}。Alpöge の証明の上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、すべての段で同じ図形の族 $c = (c_\tau)_{\tau \in \Phi}$ を使う。
 
 \paragraph{図形を決めるデータ。}（\src{New/Reduction/Data/AdmissibleData.lean}）
 \begin{itemize}[leftmargin=*]
@@ -634,17 +634,17 @@ $Y_j$ & $r + jt$ & $j = m$ で定値（標準の空間）。$j = 0$ は定値で
 
 \subsubsection{核に入れるデータと、尺度}\label{sec:intdata}
 
-一般論のテータ核（例~\ref{ex:thetakernel}）に、この証明では次のデータと尺度を入れる。どれも、パラメータ $P$ から決まる。
+一般論のテータ核（例~\ref{ex:thetakernel}）に、Alpöge の証明では次のデータと尺度を入れる。どれも、パラメータ $P$ から決まる。
 \begin{itemize}[leftmargin=*]
 \item \textbf{整な真空} $\theta^\circ$（\lean{intVacuum}）：$c_P^{\,n}\cdot\mathrm{vac}$。$c_P$（\lean{vacuumScale}）は、階数 $1$ の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役の大きさを抑える、$0$ でない複素数（存在定理 \lean{exists_mul_vacElem_integral_bounded} から choose する）。
 \item \textbf{標準データ}（\lean{standardData}、レベル $\delta$）：$\delta x$ が素数 $p$ の上で整な有限アデールのベクトル $x$ による平行移動 $\mathrm{finHeisenbergOp}(x)\,\theta^\circ$ の、$p$ で整な複素数を係数とする一次結合の全体。
 \item テータ核で使う尺度は $c\cdot\mathrm{jetScale}$ の形。$\mathrm{jetScale}$（\lean{Parameters.jetScale}）は $0$ でない複素数で、周期の因子（Chowla--Selberg の単数が入る）$\times$ 面積の尺度 $/$ $K$ の周期 $\Omega_0$。大きさの評価には、正の実数 $\Omega = \exp(\gamma - \mathrm{Re}\,L'/L(1, \chi_K))\cdot 2\pi/\mathrm{rd}_E$（\lean{bigOmega}。$\gamma$ はオイラーの定数、$\mathrm{rd}_E$ は $E$ の根判別式）が入る。
 \end{itemize}
-この証明で核に入れる $\Phi$ は、整な真空を有限アデールの点で平行移動したものと、その一次結合である。
+Alpöge の証明で核に入れる $\Phi$ は、整な真空を有限アデールの点で平行移動したものと、その一次結合である。
 
-この証明で実際に作られる核は、テータ核 \lean{thetaKernel} だけである。上界の鎖の核、下界の補助形式の核、階数 1 の持ち上げの核は、どれもテータ核に図形・尺度・指標を入れたもの。
+Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel} だけである。上界の鎖の核、下界の補助形式の核、階数 1 の持ち上げの核は、どれもテータ核に図形・尺度・指標を入れたもの。
 
-\paragraph{ヤング図形が現れる所。}ヤング図形は、この文書のあちこちに出てくる。一般の図形 $\kappa$ についての話と、この証明の特定の図形 $c$ についての話を分けて並べる。
+\paragraph{ヤング図形が現れる所。}ヤング図形は、この文書のあちこちに出てくる。一般の図形 $\kappa$ についての話と、Alpöge の証明の特定の図形 $c$ についての話を分けて並べる。
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}}
@@ -797,7 +797,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item 鎖の体積の比は、一本ずつの体積の比の積に、ヘッケ値の比などのスカラーを掛けたものになる（\lean{exists_div_chainDeterminant_one_eq}。\ref{ch:lower} 章）。$Y_j \to Y_{j+1}$ の鎖と $W_j \to V_j$ の持ち上げがどう結びつくか（Lean の注釈では、持ち上げの「三角形」と交換の関係）は、まだ読んでいない。
 \end{itemize}
 
-\paragraph{(3b) $U(1)$ からの階数 $1$ の持ち上げ。}\ref{sec:rankone} で述べた、階数 $1$ の空間からの持ち上げ。両側が定値なので、値はテータ関数の jet の有限和。重さは短い行一本だけ。この証明では、主な組（\ref{sec:e2}）に当てる。ノルムの二乗が $L$ 値になり、jet の評価 ② と ④ は、この持ち上げについての主張である（\ref{ch:jets} 章）。(3a) の一本の持ち上げの体積が、どうやってこの $L$ 値に結びつくかは \ref{ch:lower} 章で述べる。
+\paragraph{(3b) $U(1)$ からの階数 $1$ の持ち上げ。}\ref{sec:rankone} で述べた、階数 $1$ の空間からの持ち上げ。両側が定値なので、値はテータ関数の jet の有限和。重さは短い行一本だけ。Alpöge の証明では、主な組（\ref{sec:e2}）に当てる。ノルムの二乗が $L$ 値になり、jet の評価 ② と ④ は、この持ち上げについての主張である（\ref{ch:jets} 章）。(3a) の一本の持ち上げの体積が、どうやってこの $L$ 値に結びつくかは \ref{ch:lower} 章で述べる。
 
 \paragraph{同じ種類の核で、空間と重さが違う。}テータ核は、二つのエルミート空間 $(X, X')$ を決めるごとに、$\mathrm{Hom}(X, X')$ のヴェイユ表現から同じ手順で作れる（\ref{sec:whatis}）。上の持ち上げで違うのは、次の三つである。
 \begin{itemize}[leftmargin=*,nosep]
@@ -818,7 +818,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item 上界の道には、短い行の jet と長い行の jet の両方が現れる。
 \item 下界の道には、短い行の jet しか現れない。
 \end{itemize}
-短い行の分は両側で同じ量（main）になり、長い行の分が、上界の評価の中で誤差項 rem になる。これがこの証明の要点の一つで、\ref{ch:upper} 章（rem がどこから来るか）と \ref{ch:main} 章（main が消えて rem が残ること）で述べる。
+短い行の分は両側で同じ量（main）になり、長い行の分が、上界の評価の中で誤差項 rem になる。これがAlpöge の証明の要点の一つで、\ref{ch:upper} 章（rem がどこから来るか）と \ref{ch:main} 章（main が消えて rem が残ること）で述べる。
 
 \paragraph{上界と下界の道筋。}
 \begin{center}
@@ -865,7 +865,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item テイラー級数 $\mathrm{jetSeries}_V(c)\,f$：$z \mapsto \Theta_f(cz)$ の $0$ でのテイラー級数（$c$ は尺度）。
 \item jet：多項式 $Q$ について $Q(\partial)\bigl(\mathrm{jetSeries}_V(c)\,f\bigr)(0)$。
 \end{itemize}
-（定義は \ref{sec:weil}。）$f$ ごとにテータ関数が一つある。この証明に出てくる $f$ は、(A4) を除いて、定義の上で\textbf{有限部分}（真空の、有限アデールの点による平行移動が張る部分空間。\lean{finitePart}）の元である（(A4) は別の作り方で定義されていて、有限部分に入るかどうかは確かめていない。\ref{sec:e4}）。出てくる $f$ を並べる。
+（定義は \ref{sec:weil}。）$f$ ごとにテータ関数が一つある。Alpöge の証明に出てくる $f$ は、(A4) を除いて、定義の上で\textbf{有限部分}（真空の、有限アデールの点による平行移動が張る部分空間。\lean{finitePart}）の元である（(A4) は別の作り方で定義されていて、有限部分に入るかどうかは確かめていない。\ref{sec:e4}）。出てくる $f$ を並べる。
 \begin{center}
 \small
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}l}
@@ -993,7 +993,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
 \item \textbf{段 L1（核の行列）}：一般の図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
-\item \textbf{段 L2（この証明の核）}：図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をこの証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
+\item \textbf{段 L2（Alpöge の証明の核）}：図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
 \end{itemize}
 ① と ③ では、名前の付き方がずれている。
 \begin{center}
@@ -1016,9 +1016,9 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:up
 ② と ④ には、この三つの段は無い。
 \begin{itemize}[leftmargin=*]
 \item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
-\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からこの証明のデータ（素点の重さ $w$）が入っている。一般の図形についての主張ではない。
+\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般の図形についての主張ではない。
 \item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
-\item ② と ④ を、この証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ を図形 $c$ に当てる所が \ref{ch:upper} 章にあるのと、同じ切り方である。
+\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ を図形 $c$ に当てる所が \ref{ch:upper} 章にあるのと、同じ切り方である。
 \end{itemize}
 
 \paragraph{四つの評価が、後の章のどこで使われるか。}
@@ -1870,7 +1870,7 @@ $\lambda_j(\tau, i)$ は持ち上げ $j$ の重さの図形の第 $i$ 行の長�
 \paragraph{① のどの仮定に何を入れるか。}定理~\ref{e1:thm:goal}（① の主張）を次のように使う。
 \begin{itemize}[leftmargin=*]
 \item ベクトル $f$：真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}。係数は 1 つだけで $B = 1$）。
-\item 図形 $\kappa$：この証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
+\item 図形 $\kappa$：Alpöge の証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
 \item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log l! + l\,u$ は $s_\infty(l)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
 \item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$l/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
 \end{itemize}
@@ -2093,7 +2093,7 @@ $\mathrm{err}_l$ を定理~\ref{ub:thm:err} から choose したもの（\lean{d
 
 \subsection{誤差項 rem はどこから来るか}\label{sec:rem}
 
-この証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（\ref{sec:weight}）からだけ出る。骨組み（\ref{sec:ubframe}）の段 6 の表の、長い行の列を詳しく述べる。前の三つの節（大きさの側、整除性の側、二つを合わせる）の中から、rem に関わる所だけを取り出して、一続きに並べたものである。
+Alpöge の証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（\ref{sec:weight}）からだけ出る。骨組み（\ref{sec:ubframe}）の段 6 の表の、長い行の列を詳しく述べる。前の三つの節（大きさの側、整除性の側、二つを合わせる）の中から、rem に関わる所だけを取り出して、一続きに並べたものである。
 
 \paragraph{量の定義。}$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$（$\Lambda$ はフォン・マンゴルトの関数、$\chi_K$ は $K$ の二次指標）。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。つまり、分解しない素数だけを数える重みである。$w(\tau)$ は素点の重さ（\ref{sec:weight}）、$-\nu\tau$ は素点 $\tau$ を $-\nu$ の類で動かした素点（\textbf{相手の素点}）。
 \begin{center}
