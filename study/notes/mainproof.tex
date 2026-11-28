@@ -721,7 +721,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
 \item テイラー級数 $\mathrm{jetSeries}_V(c)\,f$：$z \mapsto \Theta_f(cz)$ の $0$ でのテイラー級数（$c$ は尺度）。
 \item jet：多項式 $Q$ について $Q(\partial)\bigl(\mathrm{jetSeries}_V(c)\,f\bigr)(0)$。
 \end{itemize}
-（定義は \ref{sec:weil}。）$f$ ごとにテータ関数が一つある。この証明に出てくる $f$ は、どれも\textbf{有限部分}（真空の、有限アデールの点による平行移動が張る部分空間。\lean{finitePart}）の元である。出てくる $f$ を並べる。
+（定義は \ref{sec:weil}。）$f$ ごとにテータ関数が一つある。この証明に出てくる $f$ は、(A4) を除いて、定義の上で\textbf{有限部分}（真空の、有限アデールの点による平行移動が張る部分空間。\lean{finitePart}）の元である（(A4) は別の作り方で定義されていて、有限部分に入るかどうかは確かめていない。\ref{sec:e4}）。出てくる $f$ を並べる。
 \begin{center}
 \small
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}l}
@@ -845,7 +845,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
 
 \interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
 
-\paragraph{確かめていない所。}(A3) と (A4) については、定義の注釈を読んだだけである。(A4) が有限部分に入ること、② の持ち上げと ④ の指示関数のデータが下界の中でどう結びつくかは、この節では確かめていない（\ref{sec:e2}、\ref{sec:e4} と 6 章で扱う）。
+\paragraph{この節の後で。}② と ④ の対象 (A3)、(A4) は \ref{sec:e2}、\ref{sec:e4} で述べる。② の持ち上げと ④ の指示関数のデータは、下界の中で「試験形式との対」を通して結びつく（\ref{sec:e4} の最後）。
 
 \subsection{無限素点：① 大きさの上界}\label{sec:e1}
 
@@ -1496,7 +1496,90 @@ lemma mem_raises_predictedDivisibility {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
 
 
 \subsection{有限素点：④ 鋭さ}\label{sec:e4}
-\todo{主張。曲線への帰着、一つの曲線での鋭さ。}
+
+③ は「jet の付値は、予測される整除性\textbf{以上}」と言う。④ はその逆向きで、\textbf{短い行}の長さの次数について、「ある jet の付値は、予測される整除性\textbf{以下}」、つまり予測が達成されることを言う。下界で、ひねった持ち上げのノルムの付値を上から抑えるのに使う。この節も、古い文書に元が無いので、Lean の主張と注釈から書く（\src{New/Derivatives/Sharpness}）。証明の中身は読んでいない。
+
+\subsubsection{対象}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{空間}：$\mathrm{Hom}(E, E^{12})$、つまり $12 \times 1$ 行列の空間（\lean{twelveSpace}）。階数 $1$ の標準の空間から、階数 $12$ の標準の空間への $\mathrm{Hom}$。変数は、無限素点 $\tau$ と $b \in \{1, \dots, 12\}$ の組ごとに一つ。
+\item \textbf{テイラー級数}（\lean{twelveTaylor}、\src{BoundAttained.lean:142}）：この空間の上のベクトル $F$ のテータ関数の、尺度 $\pi_M\cdot\mathrm{jetScale}$ でのテイラー級数 $\mathrm{jetSeries}(\pi_M\cdot\mathrm{jetScale})\,F$。上界の鎖の核、② の持ち上げと同じ尺度。
+\item \textbf{指示関数のデータ}（\lean{indicatorDatum}、150 行。\ref{sec:thetas} の (A4)）：$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の剰余類 $y_0$ ごとに、無限素点ではガウス関数、$\mathfrak{m}$ を割る素点では $y_0$ の指示関数、ほかの有限素点では真空であるベクトル。真空の、$\mathfrak{m}$ を割る素点の部分を指示関数に取り替えたもの。
+\item \textbf{予測される整除性}：$S_p = \sum_\tau s_p\bigl(w(\tau), \tau\bigr)$（\lean{localPrimeSumTotal}。\ref{sec:rem} の $s_p$）。各素点 $\tau$ の、長さ $w(\tau)$ の行（短い行）一本の整除性を、素点について足したもの。上界の $\mathrm{gain}_p = m\bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\,S_p\bigr)$ の、短い行の部分にあたる。$p$ が分解すれば $S_p = 0$。
+\end{itemize}
+
+\subsubsection{主張}
+
+\begin{theorem}[④、鋭さ]\label{thm:e4}
+次数 $l = (l_\tau)_{\tau \in \Phi}$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすとする。このとき、$0$ でない複素数 $t$ で、すべての共役の絶対値が $\exp(fmb/k)$ 以下のものがあって、次が成り立つ：すべての素数 $p$ と埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、指数 $\gamma$（各 $\tau$ で $\sum_b \gamma_{(\tau, b)} = l_\tau$）と、$\mathfrak{m} = (\pi_M)$ を法とする類 $y_0$ があって
+\[
+  v_p\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_\tau l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(\mathrm{twelveTaylor}(\mathrm{indicatorDatum}(y_0))\bigr)\Bigr) \;\le\; S_p .
+\]
+\end{theorem}
+\leanat{New/Derivatives/Sharpness/BoundAttained.lean:381}
+\begin{Verbatim}
+theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
+    (hl : ∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l τ ∧ l τ ≤ (D.weight τ : ℝ) + D.x ^ 42) :
+    ∃ t : ℂ, t ≠ 0 ∧
+      (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k * D.b)) ∧
+      ∀ 𝔪 : Modulus D.E, 𝔪.ideal = .span {D.piM} → ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
+        ∃ (γ : D.Φ × Fin 12 × Unit →₀ ℕ) (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing),
+          (∀ τ : D.Φ, ∑ b : Fin 12, γ (τ, b, ()) = l τ) ∧
+          p ^ (-D.localPrimeSumTotal p) ≤ ‖ιₚ
+            (P.vacuumScale D.towerExp ^ 12 / t * (∏ τ : D.Φ, (l τ)!) *
+            coeff γ (D.twelveTaylor (D.indicatorDatum 𝔪 y₀)))‖ := by
+\end{Verbatim}
+\begin{itemize}[leftmargin=*]
+\item \textbf{テイラー係数 $\times$ 階乗 は jet。}次数 $l$ の係数に $\prod_\tau l_\tau!$ を掛けたものは、$\tau$ の変数について合わせて $l_\tau$ 階微分した jet（の定数倍）。$c_P^{\,12}$ は真空を整にする定数。だから左辺は「整な真空から作ったデータの、$l$ 階の jet」の付値である。
+\item \textbf{$t$ は素数によらない一つの数}（量化子の順番：$\exists t\ \forall p\ \forall\iota_p\ \exists\gamma, y_0$）。$t$ の付値の分だけ主張は弱くなるが、$t$ は一つの数で、すべての共役の大きさが抑えられているので、積公式により、付値をすべての素数について合わせた損は $\log$ で $fmb/k$ 程度に収まる。係数 $\gamma$ と類 $y_0$ は、素数ごとに選ぶ。
+\item \textbf{次数の範囲}は、② の主な組の行の長さの範囲（$w(\tau)$ と $w(\tau) + x^{42}$ の間）と同じ。長い行の次数 $a$ についての主張は無い。
+\item \textbf{③ との関係}：③ は「標準データのどの jet も、付値は（誤差を除いて）予測以上」。④ は「短い行の次数では、付値が予測 $S_p$ 以下の jet が、指示関数のデータの中に必ずある」。合わせると、短い行の jet の整除性の予測は、上にも下にも正しい。分解する素数では $S_p = 0$ なので、④ は「割り切れない jet がある」と言っている。
+\end{itemize}
+
+\subsubsection{証明の三つの部品}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{一つの曲線での鋭さ}（\lean{leastValLE_twelve}、\src{Cases.lean:672}）：テータ積の側（\ref{sec:thetas} の (B)）だけの主張。$\mathrm{val}_{12}(l)$ を、「$12$ 個の変数の組のそれぞれに (整な級数) $\times$ テータ積 $\Theta$ を置いて掛けた積」の、次数 $l$ の係数の付値の最小とする（\lean{LeastValLE}）。このとき、$w(\tau) \le l_\tau \le w(\tau) + x^{42}$ の次数 $l$ と、すべての素数 $p$ について
+\[
+  v_p(l!) + \mathrm{val}_{12}(l) \;\le\; S_p + 2\sum_\tau v_p(B_\tau)
+\]
+（$B_\tau$ は $l_\tau$ の近くの決まった個数の整数の積。\lean{lossProduct}）。証明は素数で場合を分ける：分解する場合（$S_p = 0$）、惰性で $p > k$ の場合（単元を主係数とする正規形を使う。\lean{exists_hasNormalForm_resolutionForms}）、$p \le k$ の場合。閉包の大部分はここにある（New の宣言 570）。
+\item \textbf{曲線への帰着}（\lean{exists_le_norm_coeff_indicatorDatum}、\src{BoundAttained.lean:288}。\ref{sec:thetas} の関係 3）：テータ積の側の係数の付値を、指示関数のデータのテイラー係数の付値に直す。二段。
+\begin{itemize}[nosep]
+\item タイトなフレームに沿って、「(曲線の座標 $y$ の単項式) $\times$ テータ積」を $12$ 個の変数の組について掛けたものは、ある\textbf{値が整なベクトル} $F$ のテイラー級数になる（\lean{exists_integral_isThetaFunction_twelveTaylor_eq}）。
+\item フーリエ反転で、$F$ を真空の平行移動に展開する。平行移動のそれぞれは、指示関数のデータに 1 のべき根を掛けたものの和。$p$ 進では和の付値は項の付値の最小以上なので、$F$ の係数の付値が小さければ、どれかの指示関数のデータの係数の付値も小さい（\lean{exists_norm_le_norm_indicatorDatum}）。このとき $M^{12f}$ と、整な真空の値 $c_0$ の分だけ失う。
+\end{itemize}
+\item \textbf{$t$ の共役の大きさ}（\lean{norm_map_mul_intVacuum_le}、332 行）：$t = M^{12f}\cdot c_0\cdot\prod_\tau B_\tau^2$。整な真空の値の共役の大きさ（\ref{sec:weil} の $c_P$ の性質）から、$|\sigma t| \le \exp(fmb/k)$。
+\end{enumerate}
+
+\paragraph{ほかの評価との関係（依存を調べて確かめた。HTML の節「④ の証明の構造」）。}
+\begin{itemize}[leftmargin=*,nosep]
+\item ④ の閉包には、正規形（多変数と一変数）が入る。
+\item ③ の辞書（\ref{sec:thetas} の関係 2）と真空の展開は入らない。曲線への帰着は、辞書と逆向きの仕事をする：辞書は「与えられた標準データのテータ関数を、テータ積 $\times$ 整な級数に書く」、曲線への帰着は「テータ積 $\times$ 整な級数を、整な値のベクトルのテータ関数として実現する」。
+\item テータ積のベクトル（関係 1）と、フレームから積の分解を作る補題は、①・② と共有する。
+\end{itemize}
+
+\paragraph{注釈による、文献との関係。}一つの曲線での鋭さ（傾き $p/(p^2 - 1)$ が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai--Kobayashi（2006、2016）、Bannai--Kobayashi--Yasuda（2017）、Schneider--Teitelbaum（2001）が挙げられている。
+
+\subsubsection{使われ方：試験形式との対}
+
+④ は、下界の中で、次のように使われる（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}）。
+\begin{itemize}[leftmargin=*]
+\item ② の持ち上げの行き先の階数 $2z$ の添字を、四つのブロック（$12$ 個、$4$ 個、$4$ 個、$2z - 20$ 個。\lean{RankOneIndex}）に分ける。
+\item \textbf{試験形式}（\lean{IsTestForm}）：$l$ の上で整で、「偽の持ち上げ」と直交する保型形式。四つのブロックの上の類の和から作る。
+\item 試験形式 $\Xi$ と、主な組の（ひねった）持ち上げ $\varphi$ の対 $\langle\Xi, \varphi\rangle$ は、\textbf{最初のブロック（$12$ 個）の上の微分の和}に、ほかの三つのブロックの上の、空の行を持つ組の値を掛けたものになる。最初のブロックの微分の付値を上から抑えるのが ④。空間が $\mathrm{Hom}(E, E^{12})$ なのは、このブロックのため。
+\item 結果（\lean{exists_isTestForm_le_norm_inner_trivialLift}、700 行）：すべての素数 $l$ と、モジュラスが $l$ と素なひねり $\vartheta$ について、$v_l\langle\Xi, \varphi\rangle \le v_l(c_0\cdot\rho) + S_l$ となる試験形式がある（$\rho$ は $L$ 値の比、$c_0$ は共役が抑えられた一つの数）。
+\item これと、$\varphi$ の直線への射影の分母の評価から、ひねった持ち上げのノルムの二乗の付値が上から抑えられ、$L$ 値の比の逆数の高さが $6\cdot fa(\log b)^3/(mk) - \mathrm{dir}$ 以下になる（\lean{heightLe_inv_ratio}、860 行。$\mathrm{dir} = \sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ は \lean{directionAmount}）。
+\end{itemize}
+つまり、主項の一方向分 $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（\ref{sec:e2}）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る。細部は 6 章で述べる。
+
+\paragraph{確かめていない所。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 三つの部品の証明の中身。
+\item 試験形式と持ち上げの対が、なぜ最初のブロックの微分の和になるか（Lean の証明の中の注釈を読んだだけ）。ブロックの大きさがなぜ $12$ か。
+\item 指示関数のデータが有限部分（真空の有限の平行移動が張る部分空間）に入るかどうか。定義は、無限素点のベクトルと有限素点の関数から直接作る形（\lean{modDatum}）で、有限部分の元としては与えられていない。
+\end{itemize}
+
 
 % ---------------------------------------------------------------------------
 \section{上界}
