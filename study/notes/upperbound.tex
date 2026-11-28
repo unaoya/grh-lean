@@ -52,7 +52,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-上界の不等式（定理 A・B）を、jet の評価 ①（アルキメデス的な大きさ $\le s_\infty$）と ③（$p$ 進の付値 $\ge s_{\mathrm{fin}}$）から出す所を整理する。今は ③ の側（整除性）を中心に書き、特に誤差項 $\mathrm{rem}$ がどこで出てくるかを追う。① の側は \texttt{mainineq-grh.pdf} の上界の節に概要がある。③ そのものは \texttt{estimate3.pdf}、正規形は \texttt{normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写した。依存の図は HTML の節「上界の不等式と ③ の間」（\src{study/report/index.html}）。「\interp」の所は私の理解で、確かめていない。
+上界の不等式（定理 A・B）を、jet の評価 ①（アルキメデス的な大きさ $\le s_\infty$）と ③（$p$ 進の付値 $\ge s_{\mathrm{fin}}$）から出す所を整理する。③ の側（整除性）と ① の側（大きさ）の橋をそれぞれ書き、誤差項 $\mathrm{rem}$ がどこで出てくるかを追う。③ そのものは \texttt{estimate3.pdf}、① そのものは \texttt{estimate1.pdf}、正規形は \texttt{normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写した。依存の図は HTML の節「上界の不等式と ③ の間」「上界の不等式 A(a) と ① の間」「上界での大きさの側（①）と整除性の側（③）」（\src{study/report/index.html}）。「\interp」の所は私の理解で、確かめていない。
 
 \section*{要点：議論の流れ}
 
@@ -64,7 +64,7 @@
 流れ & 中身 \\
 \midrule
 ③ $\to$ A(b) & ③（標準データの jet の付値）$\to$ 持ち上げ一本 $\to$ \textbf{衝突だけが失う}（定理~\ref{thm:only}。素数 $p$ での整除性を、図形の言葉から重さの言葉 $\mathrm{gain}_p$ に書き直す）$\to$ 鎖 $\to$ 衝突と例外的な素数の処理 $\to$ \textbf{合成持ち上げの整除性}（定理~\ref{thm:err}。中間点）$\to$ $c_B$ で割っても整 $\to$ A(b)（指数） \\
-① $\to$ A(a) & ①（jet の大きさ）$\to$ 合成持ち上げの大きさ $\to$ $c_B$ で割ると大きさが減る $\to$ A(a)（短い形式）。ここで $\mathrm{rem}$ が式として現れる \\
+① $\to$ A(a) & ①（jet の大きさ）$\to$ 持ち上げ一本（図形 \lean{columnCount}）$\to$ 鎖（$m$ 本の積、類の数、係数、$Y_m$ への制限）$\to$ 合成持ち上げの大きさ $\to$ $c_B$ で割ると大きさが減る $\to$ A(a)（短い形式）。ここで $\mathrm{rem}$ が式として現れる（節「① の側の橋」） \\
 B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメント）。① も ③ も使わない \\
 組み合わせ & A(a)・A(b)・B から、短く・整で・十分な数の形式の族を選び、余体積と指数の上界にする（上界の不等式）。下界と比べて主不等式 \\
 \bottomrule
@@ -157,6 +157,44 @@ A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{thm:err}
 
 \paragraph{rem の数値と、その根拠。}$\mathrm{rem}$ が式として現れるのは A(a)：① の大きさの評価 $\exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum\mathrm{gain}_p\log p + \cdots)$ を $c_B$ で割ると、$2\sum\mathrm{gain}_p\log p$ が消えて $\mathrm{main} - m\,\mathrm{rem}$ が残る。ここで使う $\mathrm{gain}_p$ は素数の和で書かれた\textbf{定義}。$c_B$ で割ってよい（形式が格子の中に残る）ことを保証するのは A(b) で、合成持ち上げが本当に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れること（③ と、定理「衝突だけが失う」）を使う。つまり \textbf{rem の数値は A(a)（① と $c_B$ の算数）に出て、その数値が意味を持つ根拠は A(b) の ③}。
 
+\section{持ち上げとは何か}\label{sec:lift}
+
+① の側でも ③ の側でも、上界の議論の対象は\textbf{テータ持ち上げ}とその合成。Lean の定義から書く（grh。Lib \src{Lib/Weil/CompactLift/ThetaKernelDefs.lean}、New \src{New/UpperBound/Objects/Columns.lean}、\src{LiftChains.lean}）。
+
+\paragraph{空間と形式。}$X_j$（$j = 0, 1, \dots, m$）は $E$ 上の階数 $n_j = k + j(t+1)$ の標準の定値エルミート空間（無限素点での符号がすべて $+1$）。$X_j$ の上の\textbf{代数的保型形式}（\lean{AlgForm}、\lean{FormX}）は、有限アデールのユニタリ群 $G_f(X_j)$ 上の関数
+\[
+  \varphi : G_f(X_j) \to V_{\kappa, e_j}
+\]
+で、有理点の群 $\Gamma$ について重さ $(\kappa, e_j)$ で変換するもの（$\varphi(\gamma g) = \rho_{\kappa, e_j}(\gamma)\varphi(g)$ の形）。値の空間 $V_{\kappa, e_j}$ は、素点ごとのヤング図形 $\kappa = $ \lean{columnCount}（高さ $h$ の列の本数）と行列式のべき $e_j$（\lean{lastEntry}）で決まるワイル加群で、座標は \lean{WeylIndex}（図形の詰め方）。定値なので、形式は有限個の類の上の値で決まる。源の形式（\lean{SourceForm}）は $X_0$ の上の、決まったレベルで不変な形式。
+
+\paragraph{テータ核。}持ち上げ $X_j \to X_{j+1}$ の核（\lean{Kernel}）は二つのものからなる。
+\begin{itemize}[leftmargin=*]
+\item データの空間 $S$（ここでは $\mathrm{Hom}(X_j, X_{j+1})$ の $\mathcal{S}$ の \lean{finitePart}）と、その上の $G_f(X_j) \times G_f(X_{j+1})$ の表現 $\omega$（ヴェイユ表現）。
+\item 線形写像 \lean{jetMap}：データ $\Phi \in S$ に、ワイル加群の間の線形写像 $V_{\kappa, e_j} \to V_{\kappa, e_{j+1}}$ を対応させる（有理点について同変）。
+\end{itemize}
+テータ核 \lean{thetaKernel} では、\lean{jetMap} の行列は
+\[
+  \mathrm{jetMap}(\Phi) = \mathrm{schurJet}\,\kappa\,\bigl(\mathrm{jetSeries}(c)\,\Phi\bigr),
+\]
+つまり $\Phi$ のテータ関数のテイラー級数（尺度 $c$）を、シューア行列の成分の多項式で微分したものの行列（シューア jet。\texttt{estimate1.pdf} の目標の左辺の行列）。
+
+\paragraph{持ち上げ。}データ $\Phi$ での持ち上げ（\lean{Kernel.lift}）は
+\[
+  (\theta_\Phi\varphi)(h) = \int_{\Gamma\backslash G_f(X_j)} \mathrm{jetMap}\bigl(\omega(g, h)\Phi\bigr)\bigl(\varphi(g)\bigr)\,dg \qquad (h \in G_f(X_{j+1})),
+\]
+で、重さ $(\kappa, e_j)$ の形式を重さ $(\kappa, e_{j+1})$ の形式に移す（積分はレベル $K$ の体積が 1 のハール測度。定値なので類の上の有限和）。
+
+\paragraph{上界で使う持ち上げ。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{核}：\texttt{liftKernel ϑ j} $=$ \lean{thetaKernel}（図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M\cdot\mathrm{jetScale}$、二つの指標はひねり $\vartheta^{j+1}$ を掛けた鎖の指標、レベル \texttt{levelX j}）。
+\item \textbf{データ}：\texttt{translateDatum x j} $=$ 整な真空を有限アデールの行列 $x_j$ で平行移動したもの（\lean{finHeisenbergOp}）。
+\item \textbf{鎖}（\lean{chain}）：$j$ 本の持ち上げの合成 $X_0 \to X_1 \to \cdots \to X_j$。\lean{chainCombination} は平行移動の組 $x$ についての $\sum_x\Psi(x)\cdot(\text{データ } x \text{ の鎖})$。
+\item \textbf{制限した鎖}（\lean{restrictedChain}）：$m$ 本の鎖の組み合わせのあと、$X_m$ から $Y_m$ に制限する（\lean{restrictToY}：点 $\mathrm{diag}(h, 1)$ に制限し、分岐の行列を当て、$\prod_\tau\tau(\bar\pi)^{-n_\tau}$ を掛ける）。
+\item \textbf{合成持ち上げ}（\lean{compositeLift}）：二重の持ち上げの鎖を、貼り合わせたテンソルをデータにして作り、$Y_m$ に制限したもの。弱い鎖のデータの制限した鎖に書き直せる（\lean{exists_isWeakChainDatum_compositeLift_eq}）。
+\item \textbf{シーソー}：下の鎖（$Y_0 \to Y_m$）の持ち上げをポアンカレ級数に当てたものが、合成持ち上げに等しい（\lean{exists_lowerChain_poincare_eq}）。A(a)・A(b) はこの等式で、目標の形式の大きさと整除性を合成持ち上げの言葉に直す。
+\end{itemize}
+\interp これは定値ユニタリ群の双対対 $U(X_j) \times U(X_{j+1})$ の古典的なテータ対応で、核の値をシューア jet にとるのは、ヴェイユ表現のアルキメデス成分から重さ $\kappa$ の部分を取り出す操作にあたると思われる（確かめていない）。
+
 \section{③ の側の橋}\label{sec:bridge}
 
 上界の三つの不等式から、標準データの jet の評価（③）までの道の上にある宣言は 30 個で、三つの根からの道は\textbf{すべて} \lean{exists_err_gaugeLe_compositeLift} を通る（これを除くと届かない。依存グラフで確かめた）。下から順に書く。
@@ -178,11 +216,11 @@ A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{thm:err}
 \paragraph{無限素点。}$\Phi$ は $E$ の無限素点の集合（$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される群）。$\Phi_a \subset \Phi$ は a-place の集合（類が $1 \bmod q_0$）。素点 $\tau$ と $e$ について、相手 $\tau' = -p^e\tau$ は $-p^e$ の類が名指す素点を $\tau$ に掛けたもの（\lean{Parameters.partner}、\lean{placeOfInt}）。重さ $\kappa(\tau)$（\lean{weight}）は b-place で $b = a/x$、それ以外で $a/x_1$。$S \subset \Phi$ は無限素点の有限集合（目印を付けて長い行を除く素点。普通の素数では $S = \emptyset$）。
 
 \paragraph{重さの図形（ヤング図形）。}持ち上げ $X_j \to X_{j+1}$ で使う代数的な表現の最高ウェイトを、素点 $\tau$ ごとのヤング図形で表し、高さ $h$ の列の数 $c_\tau(h)$（\lean{columnCount}）で与える（\texttt{mainineq-grh.pdf} の「言葉：a-place と長い行」）：
-\[
+\begin{gather*}
   c_\tau(1) = \begin{cases} a & (\tau\in\Phi_a)\\ 0 & (\tau\notin\Phi_a)\end{cases},\qquad
-  c_\tau(k) = \kappa_1(\tau) - \lfloor (k+t+1)/2\rfloor,\qquad
+  c_\tau(k) = \kappa_1(\tau) - \lfloor (k+t+1)/2\rfloor,\\
   c_\tau(h) = \Delta - (t+1)\ \ (h > k,\ h \equiv k \bmod t+1),
-\]
+\end{gather*}
 ほかの $h$ では $0$（$\kappa_1(\tau) = \kappa(\tau) + \tfrac32\Delta$、$\Delta$ は間隔）。高さ $1$ の $a$ 本の列が\textbf{長い行}（第 1 行だけにある長さ $a$ の部分）。図形を高さ $N$ 未満で読み、次の数を使う（\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}、\lean{boxes}）：
 \[
   a_\tau = c_\tau(1),\qquad a'_\tau = \sum_{\substack{h < N\\ h \ne 1}} c_\tau(h),\qquad l_\tau = \sum_{\substack{h < N\\ h \ne 1}} h\,c_\tau(h),\qquad B(c) = \sum_\tau\sum_{h<N} h\,c_\tau(h).
@@ -272,10 +310,10 @@ $L_\tau$ は $S$ の外の a-place で $a$、ほかで $0$（\lean{longRow}）�
 \item \textbf{③（正規形）で、素数 $p$ が入る（算術）}。予測される整除性 $D_p$ は最初から素数 $p$ での付値で、$p$ ごとに相手 $-p^e\tau$、指数 $e \in I_p$（惰性なら奇数）、付値 $v(\pi_p)$ が入っている。出どころは分解しない $p$ での正規形（フロベニウス合同から、結合 $\Gamma_e$ が $\tau$ と $-p^e\tau$ を結ぶ。\texttt{normalform.pdf}）。jet と素数 $p$ が出会うのはここ。ただし $D_p$ は、素点ごとのヤング図形の列の数で書かれている。
 \item \textbf{定理~\ref{thm:only} で、図形の言葉から重さの言葉へ（組み合わせ）}。$p$ を一つ固定したまま、$D_p$（図形の列の数の量）を $s_p(y, \sigma) = v(\pi_p)\sum_{e\in I_p}(y/p^e - \kappa(-p^e\sigma))_+$（重さ $\kappa$ の量）に書き直す。使うのは、図形の作り方（低い列の数が重さを写し、a-place に長さ $a$ の長い行がある）と、どの素点が a-place かの組み合わせだけで、素数の分布は使わない。
 \item \textbf{$p$ について足すと、素数の和になる（等式）}。\lean{two_mul_sum_gain_mul_log}：
-\[
-  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(\kappa(\tau), \tau),\qquad
+\begin{gather*}
+  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(\kappa(\tau), \tau),\\
   s_{\mathrm{fin}}(y, \sigma) = \sum_{\nu\le a}\Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\bigl(y/\nu - \kappa(-\nu\sigma)\bigr)_+ .
-\]
+\end{gather*}
 $\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数なら $1 - \chi_K(p^e) = 2$（偶数なら $0$）、$p = d$ なら $1 - \chi_K = 1$ と $v(\pi_d) = 1/2$。どちらも $2\log p\cdot v(\pi_p)(y/p^e - \kappa(-p^e\sigma))_+$ と一致する。フォン・マンゴルト関数 $\Lambda$ と $\chi_K$ の重みは、$p$ ごとの量を足し合わせたものとして現れる。
 \end{enumerate}
 
@@ -309,6 +347,123 @@ $\mathrm{err}_l$ を定理~\ref{thm:err} から choose したもの（\lean{divi
 \item A(b)：$c_B s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
 \item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して橋に入る（B の数学は $c_B$ の値を使わない。\interp）。
 \end{itemize}
+
+\section{① の側の橋}\label{sec:bridge1}
+
+上界の不等式のうち ① に届くのは A(a) だけで、橋は一本道（grh、HTML の節「上界の不等式 A(a) と ① の間」）：
+\[
+  \text{A(a)} \to \text{合成持ち上げの大きさ} \to \text{制限した鎖の大きさ} \to \text{持ち上げ一本の大きさ} \to \text{①}.
+\]
+compact は \lean{short_forms} $\to$ \lean{weylNormSq_Bmu_le} $\to$ ①（\lean{norm_jet_le_of_isAdmissibleComb}）。③ の側（約 900 宣言の整除性の道具）と違い、① の側だけの宣言は約 50 で、大部分は数の帳簿付け。枠組み（合成持ち上げ、鎖の展開、ヤング図形）は ③ の側と共有する（HTML の節「上界での大きさの側（①）と整除性の側（③）」）。下から順に書く。記号は前の節（「記号と変数」）と同じ。$s_\infty(j) = \log j! + j\log(M/\Omega)$（\lean{jetSize}）、$\mathrm{errorUnit} = fa(\log b)^3$。
+
+\subsection{(1) 持ち上げ一本：① を当てる}
+\begin{theorem}[持ち上げ一本の大きさ]\label{thm:onekernel}
+$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（図形 \lean{columnCount}）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
+\[
+  \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)},
+\]
+\[
+  \mathrm{rowSizeSum}(j) = \sum_{\tau\in\Phi}\sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr),
+\]
+$\lambda_j(\tau, i)$ は持ち上げ $j$ の重さの図形の第 $i$ 行の長さ（\lean{diagramWeight}。高さ $n_{j+1}$ 未満の列で読む）。
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:217}（\lean{sqrt_weylNormSq_jetMap_le}）
+
+\paragraph{① のどの仮定に何を入れるか。}\texttt{estimate1.pdf} の目標（① の主張）を次のように使う。
+\begin{itemize}[leftmargin=*]
+\item ベクトル $f$：真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}。係数は 1 つだけで $B = 1$）。
+\item 図形 $\kappa$：この証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
+\item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log l! + l\,u$ は $s_\infty(l)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
+\item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$l/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
+\end{itemize}
+① の $\sigma$ に依らない定数が、ここで $\sigma$ に依らない上界 $\exp(x^{50} + \mathrm{rowSizeSum}/2)$ になる。
+
+\subsection{(2) 行の大きさを足す}
+持ち上げ $j$ の図形の行は、第 0 行が長い行（a-place で長さ $a$、ほかで $0$）、次の $k-1$ 行が長さ $\kappa(\tau)$（重さ）、残りは $0$ で、それぞれに小さなはみ出し（slack）がある（\lean{rowMainLength}、\lean{rowSlack}、\lean{sum_range_jetSize_add_eq}）。はみ出しの箱一つあたり $25\log b$ 以下の損で、
+\[
+  \sum_{j<m}\mathrm{rowSizeSum}(j) \le \mathrm{chainSize} + \mathrm{errorUnit}/2,\qquad
+  \mathrm{chainSize} = m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(\kappa(\tau))\Bigr)
+\]
+（\lean{sum_rowSizeSum_le}、\lean{chainSize}）。$\#\Phi_a\,s_\infty(a)$ が長い行、$k\sum s_\infty(\kappa)$ がほかの行の大きさ。
+
+\subsection{(3) 鎖：$m$ 本を掛け、$Y_m$ に制限する}
+\begin{theorem}[制限した鎖の大きさ]\label{thm:chainsize}
+$\Psi$ がひねりの無い弱い鎖のデータ（\lean{IsWeakChainDatum}）、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、源の形式 $\varphi$ の値の共役のノルムの二乗がすべて $\exp B$ 以下なら、$Y_m$ のすべての点 $y$ で
+\[
+  \mathrm{weylNormSq}\bigl(\sigma\circ\mathrm{restrictedChain}(\Psi, \varphi)(y)\bigr) \le \exp\Bigl(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + \mathrm{errorUnit}\Bigr).
+\]
+（$p$ は $x_1$ より小さい分解しない素数を動く。）
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:359}（\lean{weylNormSq_restrictedChain_le}）
+
+\paragraph{証明は四つの因子の積。}鎖の値は、類の組と平行移動 $t$ についての和で、各項は $\Psi(t)$ と $m$ 個の核の積（\lean{chainCombination_eq_sum}、\lean{kernelProduct}）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{核の積}：定理~\ref{thm:onekernel} を $m$ 回（\lean{apply_kernelProduct_le_prod_mul}）。$\prod_j\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)\cdot\sqrt{e^B}$。
+\item \textbf{類の数}：各段の類の数は $\exp(x^{30})$ 以下（\lean{card_stdClasses_le_exp}）。
+\item \textbf{係数}：$\sum_t\|\sigma(\Psi(t))\| \le \exp(x^{60})$（弱い鎖のデータの条件）。
+\item \textbf{$Y_m$ への制限}：$\exp(x^{70})\,N^{-\sum_\tau n_\tau}$ 倍（\lean{weylNormSq_restrictToY_le}）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、ここで $\#\Phi_a\,a\log N$ だけ\textbf{得をする}（レベル $N$ の効果）。
+\end{enumerate}
+掛け合わせると、指数は $B + (\sum_j\mathrm{rowSizeSum}(j)) - \#\Phi_a\,a\log N + (\text{小さい項})$。(2) と次の算数で右辺の形になる。
+
+\paragraph{rem が式として現れる所。}
+\[
+  \mathrm{chainSize} - \#\Phi_a\,a\log N \le \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b
+\]
+（\lean{chainSize_sub_le}）。中身は二つ。
+\begin{itemize}[leftmargin=*]
+\item 長い行の大きさ $m\,s_\infty(a)$ と制限の得 $a\log N$ の差を、期待値 $m\,s_{\mathrm{main}}$ にそろえる：$\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log N\bigr) \le 32fa\log b$（\lean{card_aPlaces_mul_excess_le}。レベル $N$ の選び方）。
+\item 恒等式 $\mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(\kappa(\tau))$（\lean{mainAmount_sub_add_two_mul_sum_gain}）。
+\end{itemize}
+つまり ① の側では、長い行について期待値 $s_{\mathrm{main}}$ しか払っておらず、実際の素数の和（$\mathrm{gain}_p$、$\mathrm{rem}$）は恒等式で書き換えただけ（節「rem がどこで出てくるか」）。
+
+\subsection{(4) 合成持ち上げの大きさ}
+\begin{theorem}[合成持ち上げの大きさ]\label{thm:compsize}
+$\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定理~\ref{thm:chainsize} と同じ仮定と結論が、合成持ち上げ $\mathrm{compositeLift}(\Psi, \varphi)$ について成り立つ。
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:426}（\lean{weylNormSq_compositeLift_le}）
+
+証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{exists_isWeakChainDatum_compositeLift_eq}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{thm:err}）と共有する。
+
+\subsection{(5) A(a) へ}
+A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{短い形式が張る}（\lean{span_isShort_ramifiedSourceForms_eq_top}）：分岐した源の形式は、すべての素数で整で、値の共役のノルムの二乗がすべて $\exp(\mathrm{errorUnit})$ 以下の形式で張られる。だから $B = \mathrm{errorUnit}$ の形式だけ見ればよい。
+\item \textbf{シーソー恒等式}（\lean{exists_lowerChain_poincare_eq}）：下の鎖の持ち上げ $\iota_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は合成持ち上げ $\mathrm{compositeLift}(\Psi, \varphi)$ に等しい。そこに定理~\ref{thm:compsize}。
+\item \textbf{良い部分への射影}（\lean{normSqAt_goodProjTranslate_le}）：目標の形式 $\#\bar{\mathsf G}\,e_0\,s\,z$ に移ると、$x^{99}$ だけ増える。
+\item \textbf{$c_B$ を掛ける}（\lean{normSqAt_normalizedPoincare}）：ノルムの二乗が $\exp(2\log c_B)$ 倍。$\log c_B \le -\sum_l\mathrm{gain}_l\log l + \mathrm{errorUnit} + b$（\lean{log_invGainFactor_le}）なので、(3) の $2\sum\mathrm{gain}_p\log p$ が打ち消される（証明のコメント ``the gains cancel''）。
+\item 残りの誤差（$x^{99} + 4\,\mathrm{errorUnit} + 2b$）は $fa(\log b)^4$ 以下（\lean{le_of_hasLogBound}）。結論 $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\,\mathrm{rem} + fa(\log b)^4)$。
+\end{enumerate}
+
+\paragraph{① と ③ の噛み合い。}A(a) で ① の側の大きさと ③ の側の $c_B$ が出会う。$c_B$ の大きさに使うのは $\mathrm{err}_p$ の性質 (a)(c) だけ（節「全体の形」の表）。① の側は「$c_B$ を掛けると、すべての $\sigma$ で小さい」、③ の側（A(b)）は「$c_B$ を掛けても整」を示す。\interp 同じ因子 $c_B$ で、無限素点では小さく、有限素点では整、という積公式の形。
+
+\subsection{③ の側との共通点（持ち上げの議論）}
+① の側と ③ の側は、持ち上げの議論の骨組みを共有する（Lean の依存と主張で確かめた）。違うのは、一本の持ち上げで何を測るか（すべての共役でのノルムか、$p$ 進のゲージか）と、仕上げの道具。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\toprule
+ & ① の側（大きさ） & ③ の側（整除性） \\
+\midrule
+核 & \texttt{liftKernel 1 j}（ひねり無し） & \texttt{liftKernel ϑ j}（任意のひねり）。どちらも \lean{thetaKernel}、図形 \lean{columnCount}、尺度 $\bar\pi_M\cdot\mathrm{jetScale}$ \\
+核の行列 & シューア jet $\mathrm{schurJet}\,\kappa(\mathrm{jetSeries}\,c\,\Phi)$ & 同じ \\
+データ & 真空の平行移動 \lean{translateDatum} & 同じ。標準データに入る（\lean{translateDatum_mem_standardData}） \\
+尺度 $c = \bar\pi_M$ の使い方 & 共役の絶対値の二乗が $M$（\lean{norm_map_star_piMBar_sq}） & $p$ で整（\lean{norm_star_piMBar_le_one}） \\
+一本の評価 & 定理~\ref{thm:onekernel}：共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}/2)$ 倍（① を当てる） & \lean{mem_raises_neg_divisibilityBound}：$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}}$ 倍（③′ を当てる） \\
+鎖の評価 & \lean{apply_kernelProduct_le_prod_mul}（大きさ $=$ 共役のノルム） & 同じ補題（大きさ $=$ $p$ 進のゲージ）を \lean{gaugeLe_restrictedChain_of_mem_raises} の中で使う \\
+鎖の展開 & \lean{chainCombination_eq_sum}（類と平行移動の和、核の積 \lean{kernelProduct}） & 同じ \\
+$Y_m$ への制限 & \lean{weylNormSq_restrictToY_le}（$N^{-\sum n_\tau}$ で得をする） & ゲージの側の評価（\src{ChainValuation.lean}） \\
+合成持ち上げ & \lean{exists_isWeakChainDatum_compositeLift_eq} で制限した鎖に & 同じ \\
+仕上げ & 数の帳簿付け（類の数、係数、行の大きさ、rem の恒等式） & 衝突だけが失う、例外的な素数のヘッケ作用素、単因子 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{同じ核、同じデータ}：二つの側は、同じテータ核 \lean{liftKernel}（\lean{thetaKernel} に図形 \lean{columnCount} と尺度 $\bar\pi_M\cdot\mathrm{jetScale}$ を入れたもの）を、同じ真空の平行移動のデータに当てる。核の行列は、どちらも同じシューア jet。
+\item \textbf{同じ補題を、違う「大きさ」で使う}：核の積の評価 \lean{apply_kernelProduct_le_prod_mul}（\src{LiftChains.lean:296}）は、各段のベクトルの「大きさ」\texttt{size} を引数にとる一般の補題で、「各核が大きさを高々 $r_j$ 倍にし、源の形式の値の大きさが $B$ 以下なら、$m$ 個の核の積は $(\prod r_j)B$ 以下」と述べる。① の側は大きさを共役のノルム $\sqrt{\mathrm{weylNormSq}(\sigma\circ\cdot)}$ として、③ の側は $p$ 進のゲージ（\lean{weylGauge}）として使う。
+\item \textbf{一本の評価の形も対応する}：① の側は「核が共役のノルムを何倍にするか」、③ の側は「核が $p$ 進のゲージを何倍にするか」（\lean{Kernel.raises}）。どちらも核の作用素ノルムの評価で、アルキメデス的か $p$ 進かが違う。
+\item \textbf{違う所}：③ の側は非アルキメデス的なので、和の評価は項の最大で済む（ゲージは超距離的、\lean{Kernel.raises} の docstring）。① の側は和をとると損をするので、類の数と係数の大きさ（$\exp(x^{30})^m$、$\exp(x^{60})$）を掛ける。どちらも小さい項に収まる。
+\end{itemize}
+\interp 上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）が違う。
 
 \section{rem がどこで出てくるか}\label{sec:rem}
 
@@ -357,10 +512,10 @@ B $\to$ ③ & ○ & \textbf{—（消える）} & \textbf{—（消える）} \\
 
 \section{この文書で扱わなかったこと}
 \begin{itemize}[leftmargin=*]
-\item ① の側（合成持ち上げの大きさ、シーソー恒等式、レベル $N$）の詳細。\texttt{mainineq-grh.pdf} の上界の節に概要。
+\item ① の側の各段の証明の中（核の積の評価、類の数、$Y_m$ への制限の評価、シーソー恒等式、良い部分への射影）。主張と組み立ては節「① の側の橋」。
 \item 定理~\ref{thm:only} の証明（予測される整除性を素数の和に書き換える計算）。
 \item 例外的な素数の処理（ヘッケ作用素、単因子）の中身。
-\item compact 版（橋は 8 宣言：\lean{exists_family_covolumeSq_le} → \lean{short_forms} → \src{Columns/LocalStatement} の補題 → ③′）。
+\item compact 版（③ の側の橋は 8 宣言：\lean{exists_family_covolumeSq_le} → \lean{short_forms} → \src{Columns/LocalStatement} の補題 → ③′。① の側は 3 宣言：→ \lean{short_forms} → \lean{weylNormSq_Bmu_le} → ①）の詳細。
 \end{itemize}
 
 \end{document}
