@@ -129,6 +129,9 @@ def keymap_sections():
     lo_rows = [["star"], ["C"], ["covol", "vol", "lift1", "aux", "twist"], ["ratio"], ["e2", "e4", "e1"], ["conj", "dict", "nf"]]
     up = diagram({i for r in up_rows for i in r}, up_rows)
     lo = diagram({i for r in lo_rows for i in r}, lo_rows)
+    arrow = lambda e: f'{esc(lab[e[0]]["label"])} → {esc(lab[e[1]]["label"])}'
+    om = "、".join(arrow(e) for e in K.get("edges_omitted", [])) or "なし"
+    ex = "、".join(arrow(e) for e in K.get("edges_extra_full", [])) or "なし"
     top = max(k["new"] + k["lib"] for k in keys)
     rows = ""
     for grp in GROUPS:
@@ -148,6 +151,14 @@ def keymap_sections():
 <ul class="how"><li>辺の見方は「定義の中の定理を除く」：choose で作った定義を使うだけで、存在定理の証明の全体が依存に入るのを除いてある。</li>
 <li>上界の側は、A(a)・A(b) → シーソー恒等式と合成持ち上げ（大きさ・整除性）→ 持ち上げ一本 → ①・③。下界の側は、C → 体積の比・一本の持ち上げ → L 値の比 → ②・④。</li>
 <li>B（十分な数）は、この見方では、ほかの鍵となる主張に届かない。別の議論（張る理論）である。</li></ul>
+<h3>図と、実際の依存の差</h3>
+<p class="lead">この図は、依存のデータから機械で作ったものだが、見やすくするために省いたものがある。実際の依存は、これより多い。</p>
+<ul class="how">
+<li><b>名前を付けた主張 {len(keys)} 個だけを残している</b>。矢印一本は、「ほかの鍵となる主張を通らずに届く」という意味で、その間には名前を付けていない宣言がいくつもある（どれだけあるかは、下の閉包の大きさと、各節の「道にある宣言」の表）。</li>
+<li><b>遠回りで説明できる矢印を省いた</b>（{len(K.get("edges_omitted", []))} 本）：{om}。たとえば「合成持ち上げの整除性」は、③′ と ③ を通るほかに、辞書と正規形を直接も使う。</li>
+<li><b>定義を通るだけの依存を除いた</b>（{len(K.get("edges_extra_full", []))} 本）：{ex}。これらは、主張に出てくる定義（正規化したポアンカレ写像）の中で、存在定理から値を選んでいる（choose）ために生じる依存で、証明の議論としては使っていない。辺の見方を「全部」にすると現れる。</li>
+<li><b>上界の側と下界の側を、別の図に分けた</b>。両方に出てくる主張（①、辞書、正規形、jet のガロア共役）は、二枚に重ねて描いてある。</li>
+</ul>
 <h3>主張の一覧と、閉包の大きさ</h3>
 <p class="lead">棒は、その主張の証明が（推移的に）使う宣言の数。濃い所が New、薄い所が Lib。</p>
 <div class="tw"><table class="keys"><thead><tr><th>主張</th><th>一言</th><th>閉包</th><th class="r">New＋Lib</th></tr></thead><tbody>{rows}</tbody></table></div>'''

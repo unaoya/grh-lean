@@ -134,6 +134,10 @@ def main():
                 reach[a] |= new
                 changed = True
     red = sorted((a, b) for a, b in E if not any(b in reach[c] for c in {y for x, y in E if x == a} - {b}))
+    # 図に無い矢印：(a) 推移簡約で省いたもの、(b) 辺の見方を「全部」にすると増えるもの
+    E_full = {(name2id[x], name2id[y]) for x, y in contracted(g, nodes)}
+    omitted = sorted(E - set(red))
+    extra_full = sorted(E_full - E)
     # 概念
     users = g.users()
     concepts = []
@@ -212,7 +216,7 @@ def main():
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "concepts": concepts, "entries": entries, "parts6": parts6, "borders": borders,
+        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "entries": entries, "parts6": parts6, "borders": borders,
     }
     path = os.path.join(STUDY, "data", "grh", "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
