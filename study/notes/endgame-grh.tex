@@ -83,7 +83,7 @@
 
 この節は、一般の話である。この証明に固有の設定（パラメータ、許容データ）は使わない。要るのは、素数 $d$ と正の整数 $q$ だけ。設定は次の節で述べる。
 
-誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。はじめに、ゼータとディリクレ $L$ 関数の場合を復習する。そのあと、同じ型の三つ目の例として、この証明の誤差項 $R_q$ を定義する。
+誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。はじめに、ゼータとディリクレ $L$ 関数の場合を復習する。そのあと、同じ型の三つ目の例として、この証明の誤差項 $R_{d,q}$ を定義する。
 
 \subsection{ゼータとディリクレ $L$ 関数の場合}
 
@@ -156,15 +156,15 @@ $\operatorname{Re}s>1$ で
 \midrule
 ゼータ & $\Lambda(n)$ & 素数べき全体 $\psi(x)$ & $x$ & $\zeta$ \\
 ディリクレ & $\Lambda(n)$、$n \equiv a$ & 類 $a$ の素数べき $\psi(x;q,a)$ & $x/\varphi(q)$ & 法 $q$ の $L(s,\chi)$ \\
-この証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の、$K$ で分解しない\\素数べき $A_q(x)$\end{tabular} & $x/\varphi(q)$ & \begin{tabular}[t]{@{}l@{}}法 $q$ の $L(s,\chi)$ と\\$L(s,\chi\chi_K)$\end{tabular} \\
+この証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の、$K$ で分解しない\\素数べき $A_{d,q}(x)$\end{tabular} & $x/\varphi(q)$ & \begin{tabular}[t]{@{}l@{}}法 $q$ の $L(s,\chi)$ と\\$L(s,\chi\chi_K)$\end{tabular} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 三つ目が上の二つと違うのは、次の三点である。
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{誤差そのものではなく、その平均を見る。}誤差項 $R_q(x)$ は、数え上げの誤差 $A_q(t) - t/\varphi(q)$ を、$x$ より先で重み $1/t^2$ で積分したものである。そのため指数が $1$ 下がる。
-  \item \textbf{片側の評価だけを使う。}上の二つは絶対値の評価 $O(\cdot)$ だが、主不等式から出るのは、上からの評価 $R_q(x) \le x^{-1/2+\varepsilon}$ だけである。片側だけで零点の無い領域が出るのは、重みが非負だから。
+  \item \textbf{誤差そのものではなく、その平均を見る。}誤差項 $R_{d,q}(x)$ は、数え上げの誤差 $A_{d,q}(t) - t/\varphi(q)$ を、$x$ より先で重み $1/t^2$ で積分したものである。そのため指数が $1$ 下がる。
+  \item \textbf{片側の評価だけを使う。}上の二つは絶対値の評価 $O(\cdot)$ だが、主不等式から出るのは、上からの評価 $R_{d,q}(x) \le x^{-1/2+\varepsilon}$ だけである。片側だけで零点の無い領域が出るのは、重みが非負だから。
   \item \textbf{使う向きは一方だけ。}上の二つは同値だが、この証明で使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけである。
 \end{enumerate}
 以下、上の二つと同じ順に述べる：重みと数え上げ（定義~\ref{def:vonmangoldt}、\ref{def:chebyshev} にあたる）、主項と零点（素数定理と GRH にあたる）、そのあとに違いの三点。
@@ -180,13 +180,13 @@ $\operatorname{Re}s>1$ で
 \]
 とおく。また、実数 $x \ge 1$ に対し
 \[
-  A_q(x) = \sum_{n\le x}\lambda_{d,q}(n)
+  A_{d,q}(x) = \sum_{n\le x}\lambda_{d,q}(n)
 \]
 とおく。
 \end{definition}
 \leanat{New/Reduction/Zeros/PrimeError.lean:45}
 
-$\lambda_{d,q}$ が $\Lambda$ に、$A_q$ が $\psi(x;q,a)$ にあたる（$A_q$ という記号はこの文書だけのもので、Lean に名前は無い）。$A_q(x)$ は、法 $q$ で $1$ の類の素数べきのうち、$K$ で分解しないものの数え上げである。重みは、惰性の素数で $2$、分岐する $d$ で $1$、分解する素数で $0$。
+$\lambda_{d,q}$ が $\Lambda$ に、$A_{d,q}$ が $\psi(x;q,a)$ にあたる（$A_{d,q}$ という記号はこの文書だけのもので、Lean に名前は無い）。$A_{d,q}(x)$ は、法 $q$ で $1$ の類の素数べきのうち、$K$ で分解しないものの数え上げである。重みは、惰性の素数で $2$、分岐する $d$ で $1$、分解する素数で $0$。
 
 \begin{remark}\label{rem:nonneg}
 $1-\chi_K(n) \in \{0,1,2\}$。したがって $\lambda_{d,q} \ge 0$。この非負性が定理~\ref{thm:criterion} で効く（違いの二点目）。
@@ -202,75 +202,75 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 \paragraph{主項と零点。}
 $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る（$d$ が $q$ と素なら、$\chi\chi_K$ は主指標にならない）。だから重み $1-\chi_K$ の平均は $1$ で、算術級数の素数定理にあたるのは
 \[
-  A_q(x) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
+  A_{d,q}(x) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
 \]
 である（$\psi(x;q,1)$ と同じ主項）。誤差は
 \begin{equation}\label{eq:Aerr}
-  A_q(x) - \frac{x}{\varphi(q)} = \Bigl[\psi(x;q,1) - \frac{x}{\varphi(q)}\Bigr] - \sum_{\substack{n\le x\\ n\equiv 1 \bmod q}}\chi_K(n)\Lambda(n)
+  A_{d,q}(x) - \frac{x}{\varphi(q)} = \Bigl[\psi(x;q,1) - \frac{x}{\varphi(q)}\Bigr] - \sum_{\substack{n\le x\\ n\equiv 1 \bmod q}}\chi_K(n)\Lambda(n)
 \end{equation}
 と分かれ、前半は $L(s,\chi)$ の零点、後半は $L(s,\chi\chi_K)$ の零点で決まる。補題~\ref{lem:polar} の留数に二種類の零点が現れるのはこのため。GRH にあたるのは、おおまかに
 \[
-  \text{法 $q$ の $L(s,\chi)$ と $L(s,\chi\chi_K)$ の零点が $\operatorname{Re}s \le \tfrac12$ にある} \iff A_q(x) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
+  \text{法 $q$ の $L(s,\chi)$ と $L(s,\chi\chi_K)$ の零点が $\operatorname{Re}s \le \tfrac12$ にある} \iff A_{d,q}(x) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
 \]
 ここまでは、上の二つと同じ形である。
 
-\paragraph{数え上げの誤差から、その平均 $R_q$ へ。}
-上の二つにならえば、評価したいのは数え上げの誤差 $A_q(x) - x/\varphi(q)$（式~\eqref{eq:Aerr}）である。しかし、この証明が実際に評価するのは、これではない。主不等式に現れる和は
+\paragraph{数え上げの誤差から、その平均 $R_{d,q}$ へ。}
+上の二つにならえば、評価したいのは数え上げの誤差 $A_{d,q}(x) - x/\varphi(q)$（式~\eqref{eq:Aerr}）である。しかし、この証明が実際に評価するのは、これではない。主不等式に現れる和は
 \[
-  A_q(x) = \sum_{n \le x}\lambda_{d,q}(n)
+  A_{d,q}(x) = \sum_{n \le x}\lambda_{d,q}(n)
   \qquad\text{ではなく}\qquad
   \sum_{n \le x}\lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr)
 \]
 の形をしている。重み $\lambda_{d,q}$ は同じで、各項に係数 $1/n - 1/x$ が付く所が違う（主不等式の中での正確な形は $\sum_{n} \Lambda(n)(1-\chi_K(n))\,(y/n- \kappa)_+$。定義~\ref{def:rem}。$(\cdot)_+$ は正の部分。法 $q$ の類の条件は、段 2・3 で入る）。
 
-係数 $1/n - 1/x$ の付いた和は、$A_q$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_q(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_q(x)$ と名付ける。つまり、評価したいのは $A_q$ の誤差だが、この証明が実際に評価するのは $R_q$ である。
+係数 $1/n - 1/x$ の付いた和は、$A_{d,q}$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_{d,q}(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_{d,q}(x)$ と名付ける。つまり、評価したいのは $A_{d,q}$ の誤差だが、この証明が実際に評価するのは $R_{d,q}$ である。
 
 \begin{definition}[誤差項、\lean{primeRemainder}、\lean{logDerivMean}]\label{def:R}\label{def:G}
 実数 $x \ge 1$ に対し、\textbf{誤差項}を
 \[
-  R_q(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_q
+  R_{d,q}(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_{d,q}
 \]
-と定める。ここで $c_q$ は次の定数である。式~\eqref{eq:logderiv} の対数微分から、主項にあたる極を引いたもの
+と定める。ここで $c_{d,q}$ は次の定数である。式~\eqref{eq:logderiv} の対数微分から、主項にあたる極を引いたもの
 \[
-  G_q(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)} \qquad (\operatorname{Re}s>1)
+  G_{d,q}(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)} \qquad (\operatorname{Re}s>1)
 \]
-を $s = 1$ まで延ばし、$c_q = \operatorname{Re} G_q(1)$ とおく。
+を $s = 1$ まで延ばし、$c_{d,q} = \operatorname{Re} G_{d,q}(1)$ とおく。
 \end{definition}
 \leanat{New/Reduction/Zeros/PrimeError.lean:56, 65}
 
-Lean の $G_q$ の定義は、全平面で意味を持つ形
+Lean の $G_{d,q}$ の定義は、全平面で意味を持つ形
 \[
-  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'}{E_{\chi\chi_K}}(s) - \frac{E_\chi'}{E_\chi}(s)\Bigr) - 1\Bigr)
+  G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'}{E_{\chi\chi_K}}(s) - \frac{E_\chi'}{E_\chi}(s)\Bigr) - 1\Bigr)
 \]
 である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。$d$ が奇数で $q$ と素なとき、$\operatorname{Re}s>1$ で定義の中の式と一致する（定義の docstring による）。
 
-\paragraph{$R_q$ は、誤差の平均である。}
+\paragraph{$R_{d,q}$ は、誤差の平均である。}
 定義の三つの項を、順に積分で書く。
 \begin{itemize}[leftmargin=*]
-  \item 第一項は、部分和の公式により $\int_1^x A_q(t)\,t^{-2}\,dt$。
+  \item 第一項は、部分和の公式により $\int_1^x A_{d,q}(t)\,t^{-2}\,dt$。
   \item 第二項 $\log x/\varphi(q)$ は、主項 $t/\varphi(q)$ の同じ積分 $\int_1^x (t/\varphi(q))\,t^{-2}\,dt$。
-  \item 第三項 $c_q$ は、誤差の、$1$ から $\infty$ までの同じ積分である。実際、$\operatorname{Re}s>1$ で $\sum_n \lambda_{d,q}(n)n^{-s} = s\int_1^\infty A_q(t)\,t^{-s-1}\,dt$、$s/(\varphi(q)(s-1)) = s\int_1^\infty (t/\varphi(q))\,t^{-s-1}\,dt$ なので
+  \item 第三項 $c_{d,q}$ は、誤差の、$1$ から $\infty$ までの同じ積分である。実際、$\operatorname{Re}s>1$ で $\sum_n \lambda_{d,q}(n)n^{-s} = s\int_1^\infty A_{d,q}(t)\,t^{-s-1}\,dt$、$s/(\varphi(q)(s-1)) = s\int_1^\infty (t/\varphi(q))\,t^{-s-1}\,dt$ なので
   \[
-    G_q(s) = s\int_1^\infty \Bigl(A_q(t) - \frac{t}{\varphi(q)}\Bigr)\,t^{-s-1}\,dt ,
+    G_{d,q}(s) = s\int_1^\infty \Bigl(A_{d,q}(t) - \frac{t}{\varphi(q)}\Bigr)\,t^{-s-1}\,dt ,
   \]
-  $s = 1$ とおいて $c_q = \int_1^\infty (A_q(t) - t/\varphi(q))\,t^{-2}\,dt$（$s=1$ でも積分が収束するとして）。
+  $s = 1$ とおいて $c_{d,q} = \int_1^\infty (A_{d,q}(t) - t/\varphi(q))\,t^{-2}\,dt$（$s=1$ でも積分が収束するとして）。
 \end{itemize}
 合わせて
 \[
-  R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - \int_1^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt ,
+  R_{d,q}(x) = \int_1^x \frac{A_{d,q}(t) - t/\varphi(q)}{t^2}\,dt - \int_1^\infty \frac{A_{d,q}(t) - t/\varphi(q)}{t^2}\,dt ,
 \]
 すなわち
 \[
-  \boxed{\ R_q(x) = -\int_x^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt\ }
+  \boxed{\ R_{d,q}(x) = -\int_x^\infty \frac{A_{d,q}(t) - t/\varphi(q)}{t^2}\,dt\ }
 \]
-$R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}である。定数 $c_q$ は、ちょうど $R_q(x) \to 0$（$x \to \infty$）となる定数になっている（Lean では \lean{tendsto_primeRemainder}。$d$ が奇数で $q$ と素なとき）。
+$R_{d,q}(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}である。定数 $c_{d,q}$ は、ちょうど $R_{d,q}(x) \to 0$（$x \to \infty$）となる定数になっている（Lean では \lean{tendsto_primeRemainder}。$d$ が奇数で $q$ と素なとき）。
 
 この積分の形は、Lean の定義と部分和からの私の計算である。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。
 
 \paragraph{違い 1：指数が $1$ 下がる。}
-囲みの式から、$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$ である（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
+囲みの式から、$A_{d,q}(t) - t/\varphi(q) = O(t^\theta)$ なら $R_{d,q}(x) = O(x^{\theta-1})$ である（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
 \[
-  R_q(x) = O(x^{-1/2+\varepsilon})
+  R_{d,q}(x) = O(x^{-1/2+\varepsilon})
 \]
 である。
 
@@ -278,16 +278,16 @@ $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t
 この証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は段 6・7）。
 
 \begin{onesidedthm}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]
-$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。素数 $d$ は二次体 $K = \mathbb{Q}(\sqrt{-d})$ を決め、その指標 $\chi_K$ が、誤差項 $R_{q_0}$ の重み $\lambda_{d,q_0}$ に入っている。十分大きいどの実数 $x$ でも
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $x$ でも
 \[
-  R_{q_0}(x) \le x^{-1/2+\varepsilon}.
+  R_{d,q_0}(x) \le x^{-1/2+\varepsilon}.
 \]
 \end{onesidedthm}
 
 $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定義の形で読めば、この定理は「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という評価である（主不等式の docstring の「重み付けた非分解素数の上界」）。下からの評価は示さない。
 
 \paragraph{違い 3：片側の評価から、零点が無いことへ。}
-上からの評価だけで足りるのは、重みが非負だからである（$\lambda_{d,q} \ge 0$、注意~\ref{rem:nonneg}）。非負の重みのディリクレ級数については、片側の評価から零点の無い領域が出る（定理~\ref{thm:criterion}。ランダウの定理の型の議論）：仮定 $R_q(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ にあたり、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。上の定理と合わせ、$\beta = 1/2+\varepsilon$ として GRH が出る。使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけで、逆は使わない。
+上からの評価だけで足りるのは、重みが非負だからである（$\lambda_{d,q} \ge 0$、注意~\ref{rem:nonneg}）。非負の重みのディリクレ級数については、片側の評価から零点の無い領域が出る（定理~\ref{thm:criterion}。ランダウの定理の型の議論）：仮定 $R_{d,q}(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ にあたり、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。上の定理と合わせ、$\beta = 1/2+\varepsilon$ として GRH が出る。使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけで、逆は使わない。
 
 \section{この証明の設定：パラメータと許容データ}
 
@@ -326,7 +326,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$ として
 \begin{align*}
   s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- \kappa(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
-  s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log\kappa(\tau) + c_1 \Bigr),\\
+  s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log\kappa(\tau) + c_{d,1} \Bigr),\\
   \mathrm{rem} &= \sum_{\tau\in\Phi_a} \bigl( s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}} \bigr)
 \end{align*}
 とおく。$s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。
@@ -346,11 +346,11 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 段 & 番号 & Lean & 内容 \\
 \midrule
 1 & 定理~\ref{thm:star} & \lean{New.star_inequality} & 主不等式 $m\,\mathrm{rem} \le f a (\log b)^5$ \\
-2 & 補題~\ref{lem:rem} & \lean{Data.totalRemainder_eq} & $\mathrm{rem}$ を $R_{q_0}(x), R_{q_0}(x_1), R_1(x_1)$ で書く \\
-3 & 系~\ref{cor:Rx} & \lean{Data.primeRemainder_le} & $R_{q_0}(x)$ の上からの評価 \\
+2 & 補題~\ref{lem:rem} & \lean{Data.totalRemainder_eq} & $\mathrm{rem}$ を $R_{d,q_0}(x), R_{d,q_0}(x_1), R_{d,1}(x_1)$ で書く \\
+3 & 系~\ref{cor:Rx} & \lean{Data.primeRemainder_le} & $R_{d,q_0}(x)$ の上からの評価 \\
 4 & 命題~\ref{prop:exists} & \lean{eventually_exists_data} & 大きいどの $x$ にも許容データ \\
 5 & 定理~\ref{thm:pnt} & \lean{eventually_abs_primeRemainder_le} & 素数定理 \\
-6 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
+6 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
 7 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価 \\
 8 & 定理~\ref{thm:criterion} & \lean{New.LFunction_ne_zero_of_primeRemainder_le} & 片側の判定法 \\
 9 & 定理~\ref{thm:grh} & \lean{New.grh} & $\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$ \\
@@ -413,21 +413,21 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 
 \subsection{大まかな構造}
 
-主役は誤差項 $R_{q_0}(x)$（定義~\ref{def:R}）である。証明は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みに、主不等式を差し込む形をしている。
+主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。証明は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みに、主不等式を差し込む形をしている。
 
 \begin{enumerate}
   \item \textbf{誤差項から $L$ の非消滅へ（定理~\ref{thm:criterion}、段 8）。}
-  誤差項と $L$ 関数が結びつく所。類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$。証明は補題~\ref{lem:choose-d}（$d$ の選び方）、補題~\ref{lem:polar}（留数の式）、補題~\ref{lem:landau}（Landau の補題）。
+  誤差項と $L$ 関数が結びつく所。類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$。証明は補題~\ref{lem:choose-d}（$d$ の選び方）、補題~\ref{lem:polar}（留数の式）、補題~\ref{lem:landau}（Landau の補題）。
   \item \textbf{その仮定を満たす（定理~\ref{thm:onesided}）。}
-  $R_{q_0}(y) \le y^{-1/2+\varepsilon}$。示したい零点 $\rho$ に対し $1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とすれば定理~\ref{thm:criterion} の仮定になる（定理~\ref{thm:grh} の証明）。定理~\ref{thm:onesided} は、整数 $x$ での評価（命題~\ref{prop:int}）から、整数部分を取る簡単な評価で出る。
+  $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$。示したい零点 $\rho$ に対し $1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とすれば定理~\ref{thm:criterion} の仮定になる（定理~\ref{thm:grh} の証明）。定理~\ref{thm:onesided} は、整数 $x$ での評価（命題~\ref{prop:int}）から、整数部分を取る簡単な評価で出る。
   \item \textbf{整数 $x$ での評価（命題~\ref{prop:int}）の材料は三つ。}
   \begin{enumerate}
     \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}、段 4）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。
-    \item \textbf{主不等式からの評価}（系~\ref{cor:Rx}）：$R_{q_0}(x) \le \varphi(q_0)(\log b)^6/m + |R_{q_0}(x_1)| + \log b\,|R_1(x_1)|$。
+    \item \textbf{主不等式からの評価}（系~\ref{cor:Rx}）：$R_{d,q_0}(x) \le \varphi(q_0)(\log b)^6/m + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|$。
     \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}、段 5）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。
   \end{enumerate}
   \item \textbf{系~\ref{cor:Rx} は、主不等式からの計算。}
-  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{q_0}(x) - R_{q_0}(x_1)) + \#\Phi_a R_1(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると系~\ref{cor:Rx} が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。
+  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると系~\ref{cor:Rx} が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。
   \item \textbf{最後に}、定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$）から、関数等式で系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（臨界線、リーマン予想）。
 \end{enumerate}
 
@@ -472,7 +472,7 @@ $\mathrm{mainAmount} \le (V+2\delta)/\dim \le \mathrm{mainAmount} - (n/\dim)\,m\
 \begin{lemma}[\lean{totalRemainder_eq}]\label{lem:rem}
 許容データ $D$ について
 \[
-  \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1) \Bigr).
+  \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
 \]
 \end{lemma}
 \leanat{New/Reduction/PrimeSums.lean:177}
@@ -484,12 +484,12 @@ $\mathrm{mainAmount} \le (V+2\delta)/\dim \le \mathrm{mainAmount} - (n/\dim)\,m\
   \begin{cases} b\,(x/n- 1)_+ = a\,(1/n- 1/x)_+ & (-n\tau \in \Phi_b),\\
   (a/x_1)(x_1/n- 1)_+ = a\,(1/n- 1/x_1)_+ & (\text{それ以外}).\end{cases}
 \]
-$\tau \equiv 1$、$\Phi_b$ の元は $\equiv -1 \pmod{q_0}$ だから、$-n\tau \in \Phi_b$ となりうるのは $n\equiv 1 \pmod{q_0}$ のときだけ。そのとき $\tau$ が $\Phi_a$ を動くと $-n\tau$ は $\equiv -1$ の類の全体を一度ずつ動くので、ちょうど $\#\Phi_b$ 個の $\tau$ で $-n\tau \in \Phi_b$。（$n$ が $q_1$ と素でない場合、$n$ は $q_0$ の素因数のべきで、それらは $K$ で分解するので $\Lambda_K(n) = 0$。）よって $S_q(X) = \sum_{n\le X}\lambda_{d,q}(n)(1/n- 1/X)$ とおくと
+$\tau \equiv 1$、$\Phi_b$ の元は $\equiv -1 \pmod{q_0}$ だから、$-n\tau \in \Phi_b$ となりうるのは $n\equiv 1 \pmod{q_0}$ のときだけ。そのとき $\tau$ が $\Phi_a$ を動くと $-n\tau$ は $\equiv -1$ の類の全体を一度ずつ動くので、ちょうど $\#\Phi_b$ 個の $\tau$ で $-n\tau \in \Phi_b$。（$n$ が $q_1$ と素でない場合、$n$ は $q_0$ の素因数のべきで、それらは $K$ で分解するので $\Lambda_K(n) = 0$。）よって $S_{d,q}(X) = \sum_{n\le X}\lambda_{d,q}(n)(1/n- 1/X)$ とおくと
 \[
   \sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a,\tau) = a\Bigl( \#\Phi_b\bigl(S_{q_0}(x) - S_{q_0}(x_1)\bigr) + \#\Phi_a\,S_1(x_1) \Bigr).
 \]
 一方 \lean{card_aPlaces_mul_mainPrimeSum}（\src{New/Reduction/PrimeSums.lean}）によれば
-$\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b(\log x - \log x_1)/\varphi(q_0)\bigr)$。引き算して $R_q = S_q - \log X/\varphi(q) - c_q$ を使うと主張が出る。
+$\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\log x - \log x_1)/\varphi(q_0)\bigr)$。引き算して $R_{d,q} = S_{d,q} - \log X/\varphi(q) - c_{d,q}$ を使うと主張が出る。
 \end{proof}
 
 \begin{remark}
@@ -499,12 +499,12 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b(\log 
 \begin{corollary}[\lean{Data.primeRemainder_le}]\label{cor:Rx}
 許容データ $D$ について
 \[
-  R_{q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{q_0}(x_1)| + \log b\cdot|R_1(x_1)| .
+  R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .
 \]
 \end{corollary}
 \leanat{New/Reduction/OneSidedBound.lean:33}
 \begin{proof}
-補題~\ref{lem:rem} より $R_{q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_1(x_1)$。定理~\ref{thm:star} より $\mathrm{rem} \le fa(\log b)^5/m$。$f = \varphi(q_0)\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を入れる。
+補題~\ref{lem:rem} より $R_{d,q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{d,q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$。定理~\ref{thm:star} より $\mathrm{rem} \le fa(\log b)^5/m$。$f = \varphi(q_0)\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を入れる。
 \end{proof}
 
 \section{段 4：許容データの存在}
@@ -534,15 +534,15 @@ $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、ス�
 \begin{theorem}[素数定理、\lean{eventually_abs_primeRemainder_le}]\label{thm:pnt}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然数 $B$ についても、十分大きい実数 $y$ で
 \[
-  |R_q(y)| \le (\log y)^{-B}.
+  |R_{d,q}(y)| \le (\log y)^{-B}.
 \]
 \end{theorem}
 \leanat{New/Reduction/Zeros/PrimeNumberTheorem.lean:217}
-docstring によれば、$v \mapsto R_q(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
+docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
 
 \begin{lemma}[\lean{eventually_abs_primeRemainder_exp_le}]\label{lem:x1}
 $\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
-$|R_{q_0}(e^l)| \le x^{-2}$、$|R_1(e^l)| \le x^{-2}$。
+$|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
 \end{lemma}
 \leanat{New/Reduction/OneSidedBound.lean:95}
 \begin{proof}
@@ -554,14 +554,14 @@ $|R_{q_0}(e^l)| \le x^{-2}$、$|R_1(e^l)| \le x^{-2}$。
 \begin{proposition}[\lean{eventually_primeRemainder_natCast_le}]\label{prop:int}
 $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 \[
-  R_{q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
+  R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
 \]
 \end{proposition}
 \leanat{New/Reduction/OneSidedBound.lean:125}
 \begin{proof}
 系~\ref{cor:scales} のデータ $D$ に系~\ref{cor:Rx} を当て、$x_1 = e^{\log x_1}$ で補題~\ref{lem:x1} を使う：
 \[
-  R_{q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
+  R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
   \qedhere
 \]
 \end{proof}
@@ -571,14 +571,14 @@ $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 \end{remark}
 
 \begin{theorem}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]\label{thm:onesided}
-$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。素数 $d$ は二次体 $K = \mathbb{Q}(\sqrt{-d})$ を決め、その指標 $\chi_K$ が、誤差項 $R_{q_0}$ の重み $\lambda_{d,q_0}$ に入っている。十分大きいどの実数 $y$ でも
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
 \[
-  R_{q_0}(y) \le y^{-1/2+\varepsilon}.
+  R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
 \]
 \end{theorem}
 \leanat{New/Reduction/OneSidedBound.lean:200}
 \begin{proof}
-$q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\delta < 1/100$ の $\delta$ で命題~\ref{prop:int} を使い、整数から実数へは $R(y) - R(\lfloor y\rfloor) \le 26/y$（$y \ge 2$。\lean{primeRemainder_sub_primeRemainder_floor_le}）と $\lfloor y\rfloor^t \le 2y^t$（$-1\le t\le0$）で移る。
+$q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\delta < 1/100$ の $\delta$ で命題~\ref{prop:int} を使い、整数から実数へは $R_{d,q_0}(y) - R_{d,q_0}(\lfloor y\rfloor) \le 26/y$（$y \ge 2$。\lean{primeRemainder_sub_primeRemainder_floor_le}）と $\lfloor y\rfloor^t \le 2y^t$（$-1\le t\le0$）で移る。
 \end{proof}
 
 \section{段 8：片側の判定法}
@@ -596,14 +596,14 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 \subsection{誤差項のラプラス変換と $L$ 関数の零点}
 
-定理~\ref{thm:criterion} の要は、誤差項 $R_q$ のラプラス変換が $L$ 関数の零点に極を持つことである。次の三つの補題で示される（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。次の三つの補題で示される（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
 \begin{lemma}[重みのディリクレ級数、\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}]\label{lem:lseries}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
 \[
-  \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_q(s),
+  \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
   \qquad
-  G_q(s) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl(\frac{E_{\psi\chi_K}'}{E_{\psi\chi_K}}(s) - \frac{E_\psi'}{E_\psi}(s)\Bigr) - 1 \Bigr).
+  G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl(\frac{E_{\psi\chi_K}'}{E_{\psi\chi_K}}(s) - \frac{E_\psi'}{E_\psi}(s)\Bigr) - 1 \Bigr).
 \]
 \end{lemma}
 \leanat{New/Reduction/Zeros/PrimeError.lean:263}
@@ -614,20 +614,20 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 \[
   \sum_n \lambda_{d,q}(n)n^{-s} = \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\Bigl( -\frac{L'}{L}(s,\psi) + \frac{L'}{L}(s,\psi\chi_K) \Bigr).
 \]
-ひねった $\psi\chi_K$ は主指標にならない（\lean{quadTwist_ne_one}）ので、$s=1$ の極 $1/(s-1)$ は $\psi = 1$ の項だけから出る。それを分けたものが $G_q$。
+ひねった $\psi\chi_K$ は主指標にならない（\lean{quadTwist_ne_one}）ので、$s=1$ の極 $1/(s-1)$ は $\psi = 1$ の項だけから出る。それを分けたものが $G_{d,q}$。
 \end{proof}
 
 \begin{lemma}[誤差項のラプラス変換、\lean{integral_primeRemainder}]\label{lem:laplace}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 \[
-  \int_0^\infty R_q(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_q(s)}{s} - \operatorname{Re}G_q(1) \Bigr).
+  \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
 \]
 \end{lemma}
 \leanat{New/Reduction/Zeros/PrimeError.lean:293}
-重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_q = \operatorname{Re}G_q(1)$ は $s=1$ の極を打ち消す。右辺は $G_q$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
+重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_{d,q} = \operatorname{Re}G_{d,q}(1)$ は $s=1$ の極を打ち消す。右辺は $G_{d,q}$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
 
-\begin{lemma}[$G_q$ の留数、\lean{tendsto_sub_mul_logDerivMean}]\label{lem:Gres}
-どの $\rho$ でも $G_q$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
+\begin{lemma}[$G_{d,q}$ の留数、\lean{tendsto_sub_mul_logDerivMean}]\label{lem:Gres}
+どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
 \end{lemma}
 \leanat{New/Reduction/Zeros/PrimeError.lean:363}
 対数微分 $E'/E$ の $\rho$ での留数は零点の位数 $\ord_\rho E$ だから。
@@ -639,7 +639,7 @@ $\beta > 1/2$、$H \in \Rp$、$a \in (\mathbb{Z}/N)^\times$ とし、類 $a$ の
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 
 \begin{lemma}[留数、\lean{isPolar_primeRemainder}]\label{lem:polar}
-$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_q(e^v)$ は留数
+$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q}(e^v)$ は留数
 \[
   r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr)
 \]
@@ -647,11 +647,11 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_q(e^
 \end{lemma}
 \leanat{New/Reduction/Zeros/PrimeError.lean:414}
 \begin{proof}[証明の筋]
-補題~\ref{lem:laplace} の右辺の、$\rho \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $\rho(\rho-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_q$ の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
+補題~\ref{lem:laplace} の右辺の、$\rho \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $\rho(\rho-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$ の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
 \end{proof}
 
 \begin{remark}[誤差項と $L$ 関数が結びつく所]
-誤差項 $R_q$ のラプラス変換の\textbf{極は $L$ 関数の零点}で、\textbf{留数は}「$L(s,\psi)$ の零点の位数」から「ひねった $L(s,\psi\chi_K)$ の零点の位数」を引いたもの（を $\varphi(q)s(1-s)$ で割ったもの）。実軸の $0<x<1$ では $x(1-x)>0$ なので、$L(s,\psi)$ の零点は\textbf{正}の、ひねった $L$ の零点は\textbf{負}の留数を与える。
+誤差項 $R_{d,q}$ のラプラス変換の\textbf{極は $L$ 関数の零点}で、\textbf{留数は}「$L(s,\psi)$ の零点の位数」から「ひねった $L(s,\psi\chi_K)$ の零点の位数」を引いたもの（を $\varphi(q)s(1-s)$ で割ったもの）。実軸の $0<x<1$ では $x(1-x)>0$ なので、$L(s,\psi)$ の零点は\textbf{正}の、ひねった $L$ の零点は\textbf{負}の留数を与える。
 \end{remark}
 
 \begin{lemma}[Landau、\lean{IsPolar.landau}]\label{lem:landau}
@@ -661,15 +661,15 @@ $E$ が留数 $r$ の極の型で、$\beta > 0$、実数 $x > \beta$ で $\opera
 証明の注釈によれば：$K/(s-\beta) - \Phi(s)$ が測度のラプラス変換 $F$ を延ばす。$a$ を $\beta$ と $F$ の収束座標の大きい方とすると、$\operatorname{Re}s>a$ に極は無い。$\beta < a$ なら、$a$ での留数の符号のために $F$ が $a$ の左でも収束し、矛盾。
 
 \begin{theorem}[片側の判定法、\lean{LFunction_ne_zero_of_primeRemainder_le}]\label{thm:criterion}
-$q_0$ を $8$ の正の倍数、$d_0 \equiv 7 \pmod 8$ を $q_0$ と素な整数、$\beta > 1/2$ とする。$d \equiv d_0 \pmod{q_0}$ の\textbf{どの}素数 $d$ についても、十分大きい $x$ で $R_{q_0}(x) \le x^{\beta-1}$（$R$ は $d$ に関する誤差項）と仮定する。このとき、法 $q_0$ のどの指標 $\psi$ と、$\rho \ne 1$、$\operatorname{Re}\rho > \beta$ のどの $\rho$ についても $L(\rho,\psi) \ne 0$。
+$q_0$ を $8$ の正の倍数、$d_0 \equiv 7 \pmod 8$ を $q_0$ と素な整数、$\beta > 1/2$ とする。$d \equiv d_0 \pmod{q_0}$ の\textbf{どの}素数 $d$ についても、十分大きい $x$ で $R_{d,q_0}(x) \le x^{\beta-1}$と仮定する。このとき、法 $q_0$ のどの指標 $\psi$ と、$\rho \ne 1$、$\operatorname{Re}\rho > \beta$ のどの $\rho$ についても $L(\rho,\psi) \ne 0$。
 \end{theorem}
 \leanat{New/Reduction/Zeros/Criterion.lean}
 \begin{proof}
 (1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}\rho|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}\rho|$ で消えないものを取る。
-(2) 補題~\ref{lem:polar} より $v \mapsto R_{q_0}(e^v)$ は極の型で、その領域では
+(2) 補題~\ref{lem:polar} より $v \mapsto R_{d,q_0}(e^v)$ は極の型で、その領域では
 $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\chi \ge 0$。
 (3) 実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$：$x \le 1$ なら $x(1-x)\ge0$、$x \ge 1$ では $E_\chi(x) \ne 0$ なので $n(x)=0$。
-(4) 仮定から $R_{q_0}(e^v) \le e^{(\beta-1)v}$。補題~\ref{lem:landau} で $r(\rho) = 0$、よって $n(\rho) = 0$、$E_\psi(\rho) \ne 0$。$\rho \ne 1$ なので $L(\rho,\psi) \ne 0$。
+(4) 仮定から $R_{d,q_0}(e^v) \le e^{(\beta-1)v}$。補題~\ref{lem:landau} で $r(\rho) = 0$、よって $n(\rho) = 0$、$E_\psi(\rho) \ne 0$。$\rho \ne 1$ なので $L(\rho,\psi) \ne 0$。
 \end{proof}
 
 \begin{remark}
@@ -693,7 +693,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \bottomrule
 \end{tabular}
 \end{center}
-算術級数への制限は、ディリクレの算術級数定理と同じく、指標の直交性で $L$ 関数の和に分ける。平滑化 $(1/n-1/x)$ は変換の側で $1/(s(s-1))$ を与える。したがって $R_{q_0}(x) = O(x^{-1/2+\varepsilon})$ は、この $L$ 関数たちの GRH と（形式的には）同値な主張で、\textbf{主不等式は実質的に、この重み付きの素数の数え上げに $\sqrt x$ の節約を与える定理}である。（明示公式そのものは Lean のコードには無い。使うのは変換の極と留数、Landau の補題だけ。）
+算術級数への制限は、ディリクレの算術級数定理と同じく、指標の直交性で $L$ 関数の和に分ける。平滑化 $(1/n-1/x)$ は変換の側で $1/(s(s-1))$ を与える。したがって $R_{d,q_0}(x) = O(x^{-1/2+\varepsilon})$ は、この $L$ 関数たちの GRH と（形式的には）同値な主張で、\textbf{主不等式は実質的に、この重み付きの素数の数え上げに $\sqrt x$ の節約を与える定理}である。（明示公式そのものは Lean のコードには無い。使うのは変換の極と留数、Landau の補題だけ。）
 
 \paragraph{片側の評価と実の零点。}
 古典的な同値は両側の評価についてである。主不等式が与えるのは上からの評価だけなので、Landau の補題で補う：$x^{\beta-1} - R(x) \ge 0$ の変換は、実軸 $(\beta,\infty)$ に符号の悪い極が無ければ $\operatorname{Re}s>\beta$ まで延び、複素の零点も含めて $\operatorname{Re}s>\beta$ に零点は無い。古典的な片側版（Montgomery–Vaughan 15.1 など）では、ここで\textbf{実の零点}（ジーゲル零点のようなもの）が障害になり、「実の零点が無ければ」という条件が付く。この証明では、重みに $1-\chi_K$ を掛けて $\lambda \ge 0$ にした結果、$L(s,\psi)$ の零点は正の（無害な）留数、ひねった $L(s,\psi\chi_K)$ の零点は負の（有害な）留数を与える。有害な側を、素数 $d$ の選び方（補題~\ref{lem:choose-d}、二次のひねりの零点密度）で箱の外へ追い出す。定理~\ref{thm:criterion} の仮定が $L$ の実の零点について何も言わないのは、このため。
@@ -726,7 +726,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 
 (2) \textbf{法を上げる。}$q_0 = 18480\,q$、$d_0 = 9240\,q - 1$ とおく。$d_0 + 1 = 9240\,q$ なので $q_0 = 2(d_0+1)$、すなわち $d_0 = q_0/2 - 1$（定理~\ref{thm:onesided} の条件の形）。$9240q$ は偶数なので $d_0$ は奇数、$\gcd(d_0, 2(d_0+1)) = 1$ なので $d_0$ と $q_0$ は互いに素。$9240 = 8\cdot1155$ なので $d_0 \equiv -1 \equiv 7 \pmod 8$、$8 \mid q_0$（定理~\ref{thm:criterion} の条件）。$18480 \mid q_0$（定理~\ref{thm:onesided} の条件）。
 
-(3) \textbf{定理~\ref{thm:criterion} の仮定を、定理~\ref{thm:onesided} で満たす。}$d \equiv d_0 \pmod{q_0}$ の素数 $d$ を取ると $d \equiv q_0/2 - 1 \pmod{q_0}$。定理~\ref{thm:onesided} を $\varepsilon = \beta - 1/2 > 0$ で使うと、十分大きい $x$ で $R_{q_0}(x) \le x^{-1/2+\varepsilon} = x^{\beta-1}$。
+(3) \textbf{定理~\ref{thm:criterion} の仮定を、定理~\ref{thm:onesided} で満たす。}$d \equiv d_0 \pmod{q_0}$ の素数 $d$ を取ると $d \equiv q_0/2 - 1 \pmod{q_0}$。定理~\ref{thm:onesided} を $\varepsilon = \beta - 1/2 > 0$ で使うと、十分大きい $x$ で $R_{d,q_0}(x) \le x^{-1/2+\varepsilon} = x^{\beta-1}$。
 
 (4) \textbf{定理~\ref{thm:criterion} を当てる。}$\chi$ を法 $q_0$ に上げた指標 $\chi'$（\lean{χ.changeLevel}）について、$\rho \ne 1$、$\beta < \operatorname{Re}\rho$ だから $L(\rho,\chi') \ne 0$。
 
@@ -818,7 +818,7 @@ Mathlib の \lean{RiemannHypothesis} が成り立つ。
 
 compact 版（\src{grh-compact/}）も同じ骨格だが、
 \begin{itemize}[nosep]
-  \item 補題~\ref{lem:x1} の素数定理の代わりに、\lean{IsPolar.exists_window_sub_mul_le}（\src{New/Endgame/OneSidedCriterion.lean}）で、$\log x_1$ を窓 $[t,t^2]$ の中の、$R_{N_0} - c\,R_1 \le e^{-t}$ となる点に動かす。
+  \item 補題~\ref{lem:x1} の素数定理の代わりに、\lean{IsPolar.exists_window_sub_mul_le}（\src{New/Endgame/OneSidedCriterion.lean}）で、$\log x_1$ を窓 $[t,t^2]$ の中の、$R_{d,N_0} - c\,R_{d,1} \le e^{-t}$ となる点に動かす。
   \item 段 2〜6 を一つの補題 \lean{eventually_primeError_le_rpow}（\src{New/Main.lean}）にまとめている。主不等式の右辺は $(\log b)^2\cdot fa(\log b)^3$ の形（\lean{D.logB ^ 2 * D.budget}）。
 \end{itemize}
 
