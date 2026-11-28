@@ -212,6 +212,21 @@ def keymap_sections():
         mrows = "".join(
             f'<tr><td><b>{esc(p["label"])}</b></td>' + "".join(
                 f'<td class="hc" style="--a:{min(1.0, p["uses"][q["id"]] / mx):.2f}">{p["uses"][q["id"]] or ""}</td>' for q in P6) + "</tr>" for p in P6)
+        ideal = {("jets", "frame"), ("upper", "jets"), ("upper", "frame"), ("lower", "jets"), ("lower", "arith"), ("lower", "frame"),
+                 ("spanning", "frame"), ("arith", "frame"), ("frame", "upper"), ("frame", "lower"), ("frame", "spanning")}
+        tmx = max(v for p in P6 for v in p["thm"].values()) or 1
+        trows = ""
+        for p in P6:
+            cells = ""
+            for q in P6:
+                if p["id"] == q["id"]:
+                    cells += "<td></td>"
+                    continue
+                t, d = p["thm"][q["id"]], p["def"][q["id"]]
+                mark = "" if (p["id"], q["id"]) in ideal else (" extra" if t else "")
+                tip = "、".join(f"{m} {n}" for m, n in p["thm_mods"][q["id"]])
+                cells += f'<td class="hc{mark}" style="--a:{min(1.0, t / tmx):.2f}" title="{esc(tip)}">{t if t or d else ""}<span class="dn"> {("(" + str(d) + ")") if d else ""}</span></td>'
+            trows += f'<tr><td><b>{esc(p["label"])}</b></td>{cells}</tr>'
         brows = ""
         for b in K["borders"]:
             ths = "、".join(f'<code>{esc(t["decl"].split(".")[-1])}</code>' for t in b["top_thm"]) or "—"
@@ -219,6 +234,8 @@ def keymap_sections():
         out["sixparts"] = f'''<h2>全体の形：六つの部分</h2>
 <p class="lead">主不等式の証明が使う New の宣言（約 9,800）を、フォルダで六つの部分に分ける <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/key_map.py</code>）。
 互いに独立な三つの塊（jet の評価、張る理論、数論幾何）があり、テータ持ち上げの議論（上界の鎖、下界の体積の比）が、jet の評価を主不等式につなぐ。</p>
+<h3>理想の形（模式図）</h3>
+<p class="lead">この図は、<b>手で描いた模式図</b>で、機械で計算したものではない。数学の議論の形を表し、主な矢印だけを残してある。実際のコードの依存は、下の「実際の依存」のとおり、これより多い。この図の形に近づけることが、コードの整理の目標の一つになる。</p>
 <pre class="mermaid">flowchart LR
   jets["jet の評価<br/>① ② ③ ④ と正規形"]
   upper["上界の鎖<br/>（テータ持ち上げ）"]
@@ -240,9 +257,19 @@ def keymap_sections():
 <li><b>張る理論（定理 B）は、主不等式の所で初めて入る</b>。上界・下界の議論とは、対象（空間、パラメータ、保型形式の空間）の定義を共有するだけで、並列。</li>
 <li><b>数論幾何は、下界の途中に、定理一つ（良いひねりの族の存在）で入る</b>。その定理の主張は、テータ持ち上げで定義した対象（主な組、L 値の比、持ち上げへの射影の分母）についてのもので、数論幾何の側は、下界の側の定義を多く使う。証明は持ち上げと独立。</li>
 </ul>
-<h3>部分どうしの、直接の依存</h3>
+<h3>実際の依存：模式図で省略したもの</h3>
+<p class="lead">行の部分が、列の部分の<b>定理</b>をいくつ使っているか（括弧は、使っている定義の数）。<span class="exmark">枠で囲んだ枡</span>は、模式図に矢印が無いのに、定理への依存がある所。</p>
+<div class="tw"><table class="heat"><thead><tr><th>使う側 ＼ 使われる側</th>{mhead}</tr></thead><tbody>{trows}</tbody></table></div>
+<ul class="how">
+<li><b>「組み立て」は、全部の部分が使う土台</b>（データの定義と、その基本的な性質）。模式図では「主不等式」としてしか描いていない。</li>
+<li><b>下界は、上界のフォルダの定理を 100 個ほど使う</b>。模式図では上界と下界を並列に描いたが、実際には並列ではない。大半は、対象の定義のフォルダ（<code>UpperBound.Objects</code>）にある基本的な事実（鎖の本数、基底の添字の数、パラメータの間隔、降下の組の性質）。ほかに、jet の大きさの評価の周りの定理（<code>UpperBound.Kernels</code>）を使う。これが「下界が ① に依存する」道。</li>
+<li><b>張る理論と数論幾何も、上界のフォルダの定理を 30〜40 個使う</b>。これも、対象の定義のフォルダの基本的な事実。数論幾何は、下界の定理も 35 個使う（主な組の性質など）。</li>
+<li><b>張る理論と数論幾何が「jet の評価」から使う定理（9 と 15）は、jet の定理ではない</b>。jet の評価のフォルダに置かれている、体と素点の基本的な事実（<code>Derivatives.Field</code>）。①〜④ や正規形は使っていない。</li>
+<li><b>つまり、「三つの独立な塊」は、共通の土台の上で独立</b>、というのが正確。その土台（データ、体と素点、空間や降下の組といった対象の定義）は、いまは独立したフォルダになっておらず、組み立て・jet の評価・上界のフォルダに分かれて入っている。土台を独立させれば、模式図の形に近づく。</li>
+</ul>
+<details class="bg"><summary>宣言の数で見た、部分どうしの直接の依存</summary>
 <p class="lead">行の部分の宣言のうち、列の部分の宣言を直接使うものの数。</p>
-<div class="tw"><table class="heat"><thead><tr><th>使う側 ＼ 使われる側</th>{mhead}</tr></thead><tbody>{mrows}</tbody></table></div>
+<div class="tw"><table class="heat"><thead><tr><th>使う側 ＼ 使われる側</th>{mhead}</tr></thead><tbody>{mrows}</tbody></table></div></details>
 <h3>部分の境目：どの定理が使われるか</h3>
 <p class="lead">使われる宣言の数と、そのうちの定理の数。定義だけを共有しているのか、定理に依存しているのかを見る。</p>
 <div class="tw"><table><thead><tr><th>使う側 → 使われる側</th><th class="r">使われる宣言</th><th class="r">うち定理</th><th>よく使われる定理</th></tr></thead><tbody>{brows}</tbody></table></div>
@@ -522,6 +549,8 @@ table.heat th.vh span { writing-mode: vertical-rl; white-space: nowrap; font-wei
 table.heat td.hc { text-align: right; font-size: .78em; padding: 3px 4px; font-variant-numeric: tabular-nums;
   background: color-mix(in srgb, var(--der) calc(var(--a) * 85%), transparent); }
 table.heat td:first-child { min-width: 14em; }
+table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
+.exmark { outline: 2px solid var(--ai); padding: 0 .3em; }
 """
 
 

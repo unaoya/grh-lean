@@ -189,8 +189,14 @@ def main():
     parts6 = []
     for pid, lab, pre, note in PARTS6:
         row = {qid: (sum(1 for x in P6[pid] if any(y in P6[qid] for y in g.succ[x])) if qid != pid else 0) for qid, *_ in PARTS6}
+        used = {qid: ({y for x in P6[pid] for y in g.succ[x] if y in P6[qid]} if qid != pid else set()) for qid, *_ in PARTS6}
+        thm = {qid: sum(1 for y in used[qid] if g.decls[y]["kind"] == "thm") for qid in used}
+        dfn = {qid: len(used[qid]) - thm[qid] for qid in used}
+        mods = {qid: collections.Counter(".".join(g.module(y).split(".")[1:3]) for y in used[qid] if g.decls[y]["kind"] == "thm").most_common(3)
+                for qid in used}
         parts6.append({"id": pid, "label": lab, "note": note, "prefixes": pre, "size": len(P6[pid]),
-                       "lift_direct": sum(1 for x in P6[pid] if any(y in liftset for y in g.succ[x])), "uses": row})
+                       "lift_direct": sum(1 for x in P6[pid] if any(y in liftset for y in g.succ[x])), "uses": row,
+                       "thm": thm, "def": dfn, "thm_mods": mods})
     borders = []
     for a, b in BORDERS:
         cnt = collections.Counter()
