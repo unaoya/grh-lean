@@ -1583,7 +1583,7 @@ theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : D
 
 % ---------------------------------------------------------------------------
 \section{上界}
-% 抜き出す元：archive/upperbound（三つの不等式、全体の形、③ の側の橋、① の側の橋、共通点、rem）、archive/mainineq-grh（定理 B の中身）
+% 抜き出す元：archive/upperbound（三つの不等式、骨組み、大きさの側、整除性の側、二つを合わせる、rem）、archive/mainineq-grh（定理 B の中身）
 
 上の鎖の持ち上げの評価から、上界の不等式（定理 A(a)・A(b)・B）を出す。
 
@@ -1643,29 +1643,7 @@ def IsShort (B : ℝ) (φ : AlgForm n κ e) : Prop :=
 定理~\ref{ub:thm:Aa} の目標の側の主張も同じ形をしている。長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
 
 
-\subsubsection{議論の流れ}
-
-
-上界の議論は、次の三本の流れを最後に組み合わせる形をしている（grh）。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}}
-\toprule
-流れ & 中身 \\
-\midrule
-③ $\to$ A(b) & ③（標準データの jet の付値）$\to$ 持ち上げ一本 $\to$ \textbf{衝突だけが失う}（定理~\ref{ub:thm:only}。素数 $p$ での整除性を、図形の言葉から重さの言葉 $\mathrm{gain}_p$ に書き直す）$\to$ 鎖 $\to$ 衝突と例外的な素数の処理 $\to$ \textbf{合成持ち上げの整除性}（定理~\ref{ub:thm:err}。中間点）$\to$ $c_B$ で割っても整 $\to$ A(b)（指数） \\
-① $\to$ A(a) & ①（jet の大きさ）$\to$ 持ち上げ一本（図形 \lean{columnCount}）$\to$ 鎖（$m$ 本の積、類の数、係数、$Y_m$ への制限）$\to$ 合成持ち上げの大きさ $\to$ $c_B$ で割ると大きさが減る $\to$ A(a)（短い保型形式）。ここで $\mathrm{rem}$ が式として現れる（\ref{ub:sec:bridge1}） \\
-B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメント）。① も ③ も使わない \\
-組み合わせ & A(a)・A(b)・B から、短く・整で・十分な数の形式の族を選び、余体積と指数の上界にする（上界の不等式）。下界と比べて主不等式 \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*]
-\item \textbf{中間点は定理~\ref{ub:thm:err}（合成持ち上げの整除性、\lean{exists_err_gaugeLe_compositeLift}）}。③ の側の議論はすべてここに集まり、上界の側はここから先だけを使う。
-\item \textbf{一番の要は定理~\ref{ub:thm:only}（衝突だけが失う、\lean{le_divisibilityBound}）}。③ が与える素数 $p$ での予測される整除性 $D_p$（ヤング図形の列と相手の素点の列の数で書いた量）を、$p$ を固定したまま、重さの言葉の $s_p$・$\mathrm{gain}_p$ に書き直す。ここで、図形の量が素数の和の形 $(y/p^e - w(-p^e\sigma))_+$ にそろう。$\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この書き直しの長い行の項から来る。素数 $p$ そのものは、③（正規形）の段階ですでに入っている（\ref{ub:sec:bridge} の「素数はどこから入るか」）。
-\item \textbf{$\mathrm{rem}$ の数値と根拠}：$\mathrm{rem}$ が式として現れるのは A(a)（① と $c_B$ の算数）で、その数値が意味を持つ（$c_B$ で割っても保型形式が格子の中に残る）根拠が A(b) の ③。
-\item \textbf{Lean の依存は、この流れより少し広い}：今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理~\ref{ub:thm:err} の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。\ref{sec:ubdeps}）。
-\end{itemize}
+\paragraph{この章の進み方。}三つの定理のうち、A(a) と A(b) は、同じ一つの対象（源の保型形式の合成持ち上げ）を、無限素点と有限素点で測る議論である。その共通の骨組みを \ref{sec:ubframe} で先に述べ、大きさの側（\ref{ub:sec:bridge1}）、整除性の側（\ref{ub:sec:bridge}）、二つを合わせる所（\ref{sec:ubshape}）、誤差項 rem（\ref{sec:rem}）の順に細部を述べる。定理 B は別の議論（張る理論：ポアンカレ級数、ベッセル関数、二次モーメント）で、① も ③ も使わない（\ref{sec:thmB}）。
 
 \subsection{骨組み：上の鎖の値は jet の積の和で、それを二つの物差しで測る}\label{sec:ubframe}
 
@@ -1773,171 +1751,7 @@ $Y_m$ への制限 & \lean{weylNormSq_restrictToY_le}（$N^{-\sum n_\tau}$ で�
 
 \interp 上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）、そして仕上げ（段 5）が違う。
 
-この後の節は、次のように対応する：段 6 の正規化と、① と ③ がどの定理に効くかは \ref{sec:ubshape}。長い行と rem は \ref{sec:rem}。整除性の側の段 2〜5 の細部は \ref{ub:sec:bridge}。大きさの側の段 2〜5 の細部は \ref{ub:sec:bridge1}。
-
-\subsection{全体の形：大きさと整除性の差し引き}\label{sec:ubshape}
-
-
-正規化したポアンカレ写像には、整除性の分だけ割る定数 $c_B$ が掛かっている（\lean{normalizedPoincare}、\lean{invGainFactor}）：
-\[
-  s\mathfrak{p}\,\varphi = c_B\cdot c_{\mathrm{ss}}^{-1}\cdot\#\bar{\mathsf G}\cdot e_0\, s\,\mathcal{P}\varphi,\qquad
-  c_B = \prod_{l} l^{-g_l},\quad g_l = \lfloor \mathrm{gain}_l - \mathrm{err}_l\rfloor ,
-\]
-$l$ は $x_1$ より小さい分解しない素数とレベル $N$ を動く（\lean{gainExponent}）。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
-\toprule
- & ① の側（大きさ） & ③ の側（整除性） \\
-\midrule
-何を示すか & 合成持ち上げの大きさ $\le \exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ & 合成持ち上げは各 $p$ で $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れる \\
-効く所 & A(a)：$c_B$ で割ると大きさが $2\sum g_l\log l$ だけ減る & A(b)：$c_B$ で割っても整のまま（失う分 $\mathrm{err}_p$ は指数に回る） \\
-誤差項との関係 & 長い行の大きさ $s_\infty(a)$ を、レベル $N$ で\textbf{期待値} $s_{\mathrm{main}}$ にそろえる & 長い行の\textbf{実際の}整除性 $s_{\mathrm{fin}}(a, \tau)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-差し引き（大きさ $-$ 整除性）で、ほかの行から $\mathrm{main}$、長い行から $-m\,\mathrm{rem}$ が残る（\lean{mainAmount_sub_add_two_mul_sum_gain}、\ref{sec:rem}）。
-
-\paragraph{① と ③ は、どの定理に効くか（依存と証明で確かめた）。}
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
-\toprule
- & ①（大きさ） & ③（整除性） \\
-\midrule
-A(a) 短い保型形式 & \textbf{使う}：合成持ち上げの大きさ（\lean{weylNormSq_compositeLift_le}） & \textbf{中身は使わない}。$c_B$ の大きさ（\lean{log_invGainFactor_le}）で、$\mathrm{err}_p \ge 0$ と $\sum\mathrm{err}_p\log p \le fa(\log b)^3$（定理~\ref{ub:thm:err} の (a)(c)）だけを使う \\
-A(b) 指数 & 使わない & \textbf{使う}：$c_B$ で割っても整（\lean{normalizedPoincare_mem_integralVectors}）と、失う分による指数（定理~\ref{ub:thm:err} の (d)、\lean{exists_colengthDvd_gaugeLe_divisibilityError}） \\
-B 十分な保型形式 & 使わない & 使わない（定義の中の $c_B$ を経由して依存に入るだけ。定義の中の定理への辺を除くと届かない） \\
-\bottomrule
-\end{tabular}
-\end{center}
-A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{ub:thm:err} 全体から choose で取り出された値（\lean{divisibilityError}）なので、性質 (c) を使うだけでもその証明全体が依存に入るから。実際には、定理~\ref{ub:thm:err} の証明は $\mathrm{err}_p$ として明示的な定義 \lean{allowedLoss}（分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$）を与えていて、(a)(c) は ③ を使わずに示されている（\lean{allowedLoss_nonneg}、\lean{sum_allowedLoss_mul_log_le}）。$\mathrm{divisibilityError}$ を $\mathrm{allowedLoss}$ に置き換えれば、A(a) と B の依存から ③ が外れるはず。書き換えの案は \texttt{refactor-ideas.md} の「案 1 への追記 4」に記録した（実施しない）。
-
-
-\subsection{誤差項 rem はどこから来るか}\label{sec:rem}
-
-この証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（\ref{sec:weight}）からだけ出る。骨組み（\ref{sec:ubframe}）の段 6 の表の、長い行の列を詳しく述べる。
-
-\paragraph{量の定義。}$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$（$\Lambda$ はフォン・マンゴルトの関数、$\chi_K$ は $K$ の二次指標）。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。つまり、分解しない素数だけを数える重みである。$w(\tau)$ は素点の重さ（\ref{sec:weight}）、$-\nu\tau$ は素点 $\tau$ を $-\nu$ の類で動かした素点（\textbf{相手の素点}）。
-\begin{center}
-\small
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.5\linewidth}}
-\toprule
-記号 & Lean & 定義と意味 \\
-\midrule
-$s_\infty(j)$ & \lean{jetSize} & $\log j! + j\log(M/\Omega)$。$j$ 階の jet の大きさ（の対数）の目安 \\
-$s_{\mathrm{fin}}(y, \tau)$ & \lean{primeSum} & $\sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$。素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したもの（\textbf{素数の和}） \\
-$\mathrm{main}$ & \lean{mainAmount} & $mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。短い行だけで書かれている \\
-$s_{\mathrm{main}}$ & \lean{mainPrimeSum} & $a\bigl(\log(a/\bar w) + c_1\bigr)$。$s_{\mathrm{fin}}(a, \tau)$ の a-place での平均の\textbf{期待値}（主要部）。$\log\bar w$ は $\log w(\tau)$ の全素点での平均、$c_1$ は $L'/L(1, \chi_K)$ から来る定数 \\
-$\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-（\src{New/Reduction/Data/AdmissibleData.lean:251}、\src{New/Reduction/PrimeSums.lean:62}。）rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
-
-\paragraph{要約。}上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
-\toprule
- & 長い行（$\tau \in \Phi_a$、長さ $a$） & 短い行（長さ $w(\tau)$。勘定の上で各 $\tau$ に $k$ 本分） \\
-\midrule
-無限素点での大きさ（①） & $m\,s_{\mathrm{main}}$（レベル $N$ で調整した後） & $mk\,s_\infty(w(\tau))$ \\
-有限素点での整除性（③。その分だけ割る） & $m\,s_{\mathrm{fin}}(a, \tau)$ & $mk\,s_{\mathrm{fin}}(w(\tau), \tau)$ \\
-差 & $-m\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ & $mk\bigl(s_\infty - s_{\mathrm{fin}}\bigr)(w(\tau))$ \\
-素点について足す & $-m\cdot\mathrm{rem}$ & $\mathrm{main}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-短い行の差の和が main で、これは下界にも同じ形で現れて消える（7 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。
-
-\paragraph{(1) 大きさの側：長い行の大きさを、期待値にそろえる。}
-\begin{itemize}[leftmargin=*]
-\item 上の鎖の一本の持ち上げで、値の共役のノルムは、図形の行の長さ $\ell$ ごとの $s_\infty(\ell)$ の和（\lean{rowSizeSum}）で決まる倍率を超えない（jet の評価 ①。\ref{sec:kernel} の「微分の階数は図形で決まる」）。a-place の長い行は、一本ごとに $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$。鎖全体の大きさの主要部は $m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)$（\lean{chainSize}）。
-\item 最後に $X_m$ から $Y_m$ に制限すると、長い行は消える：$Y_m$ の側の図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の側の図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列は無くなる。このとき大きさは $N^{-\sum_\tau n_\tau}$ 倍になる（\lean{weylNormSq_restrictToY_le}。$n_\tau$ は二つの重さの成分の和の差）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、a-place 一つにつき、$a\log N$ だけ得をする。
-\item \textbf{レベル $N$ は、長い行の大きさの超過 $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ を、この得でちょうど打ち消すように選んである}：
-\[
-  \#\Phi_a\Bigl(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N\Bigr) \le 32\,fa\log b
-\]
-（\lean{card_aPlaces_mul_excess_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean:130}）。
-\item ここには、実際の素数の分布は入らない。$N$ の選び方は、期待値 $s_{\mathrm{main}}$ だけで決まる。
-\end{itemize}
-結果は次の定理になる。
-
-\begin{theorem}[合成持ち上げの大きさ]\label{thm:compositesize}
-$\Psi$ をひねり無しの鎖のデータ、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。源の保型形式 $\varphi$ の値の $\sigma$ 共役のノルムの二乗がすべて $e^B$ 以下なら、合成持ち上げの値の $\sigma$ 共役のノルムの二乗は、すべて
-\[
-  \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + fa(\log b)^3\Bigr)
-\]
-以下である。和は、$x_1$ より小さく $K$ で分解しない素数 $p$ を動く。
-\end{theorem}
-\leanat{New/UpperBound/Size/ArchimedeanSize.lean:436}（\lean{weylNormSq_compositeLift_le}）
-
-この定理の右辺に rem が書かれているが、ここでの rem は、次の (2)(3) の恒等式で書き直した結果として現れているだけで、証明が素数の分布を使っているわけではない。右辺の指数の実体は $m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))$（と誤差）である。
-
-\paragraph{(2) 整除性の側：長い行の、実際の整除性。}
-\begin{itemize}[leftmargin=*]
-\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性を
-\[
-  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a} s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)\Bigr),\qquad
-  s_p(y, \tau) = v(\pi_p)\sum_{e \in I_p}\bigl(y/p^e - w(-p^e\tau)\bigr)_+
-\]
-と定める（\lean{gain}、\lean{localPrimeSum}、\src{New/UpperBound/Size/ShortColumns.lean:83}。$v(\pi_p)$ は惰性で $1$、$p = d$ で $1/2$。$I_p$ は惰性で正の奇数、$p = d$ で $e \ge 1$ の全部）。最初の和が長い行の分、二つ目が短い行の分。
-\item $s_p$ は $s_{\mathrm{fin}}$ の素数 $p$ の部分である。素数について足すと
-\[
-  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)
-\]
-（\lean{two_mul_sum_gain_mul_log}、146 行）。
-\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることを示すのが、jet の評価 ③ と、この章の整除性の側の議論である（\lean{exists_err_gaugeLe_compositeLift}。失う分 $\mathrm{err}_p$ は $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ を満たす）。
-\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（\textbf{衝突}。\lean{IsCollision}）は、相手にも長い行があって整除性が失われる。その損失を $\mathrm{err}_p$ に収める議論が、上界の証明の大きな部分を占める（この章の後の節）。
-\end{itemize}
-
-\paragraph{(3) 差し引き。}定義を並べるだけで、次の恒等式が出る。
-\[
-  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))
-\]
-（\lean{mainAmount_sub_add_two_mul_sum_gain}、178 行）。
-\begin{itemize}[leftmargin=*]
-\item 右辺が、(1) の大きさの評価の実体。
-\item 目標の保型形式は、合成持ち上げを定数 $c_B = \prod_l l^{-g_l}$（$g_l = \lfloor\mathrm{gain}_l - \mathrm{err}_l\rfloor$）で割るように正規化してある（\lean{invGainFactor}、\lean{normalizedPoincare}）。(2) の整除性により、割っても整のままである。割ると、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
-\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが定理 A(a) の指数 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$ である。
-\end{itemize}
-つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
-
-\paragraph{どの素数が数えられるか：rem は素数の和の誤差項。}長い行は a-place（類が $1 \bmod q_0$）にだけある。整除性の式で失う分 $w(-\nu\tau)$ は、相手の素点の重さで決まる。
-\begin{itemize}[leftmargin=*]
-\item $\tau$ が a-place のとき、相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}、\src{New/Reduction/PrimeSums.lean:89}）。そのときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
-\item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
-\end{itemize}
-したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_q(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
-\[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr)
-\]
-が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式から GRH へ」）。
-
-\interp 測りたい誤差項 $R_{q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
-\begin{itemize}[leftmargin=*,nosep]
-\item 重み $(1/\nu - 1/x)$：長い行の長さ $a$ と、相手の b-place の行の長さ $b$ の比 $x = a/b$ から。
-\item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせから。
-\item 係数 $1 - \chi_K(\nu)$：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。4 章の正規形）から。
-\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_1(x_1)$ と $R_{q_0}(x_1)$ を作る。
-\end{itemize}
-
-\paragraph{長い行はどこから来るか。}
-\begin{itemize}[leftmargin=*]
-\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:weight}）。
-\item 格子の側（$Y_m$ の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。
-\item 下界のファイル（\src{New/Determinant}、\src{New/OneLift}、\src{New/Congruences}）には、a-place も rem も一度も出てこない（検索で確かめた）。
-\end{itemize}
-\interp $Y_0$ の側の重さには $a$ は入っていないので、$a$ は格子の側の量ではなく、源の保型形式の選び方の自由度と読める。同じ目標の保型形式の空間を、大きな $a = xb$ の源からポアンカレ写像で作ることで、$x$ までの素数が整除性の勘定に入ってくる。上界は、格子を直接は測らず、シーソー恒等式で上の鎖に書き換えて測る（\ref{sec:seesaw}）。この回り道の途中にだけ長い行があり、その大きさの超過は期待値でしか打ち消していないので、実際の素数とのずれが rem として残る。
-
-\paragraph{なぜ rem の上からの評価だけが出るか。}\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$m\cdot\mathrm{rem}$ が誤差の範囲を超えて大きくなることはできない（主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$。7 章）。分解しない素数が期待より多いと、整除性が増えて、作った保型形式が短くなりすぎる、という一方向の議論である。
-
-\paragraph{rem の精度を守る所。}\interp (1) と (3) は数の帳簿合わせで、実質的な数学は (2) の「長い行の整除性を、式で決めた $s_{\mathrm{fin}}(a, \tau)$ どおりに、ほぼ損失なく得ること」にある。衝突で失う分と、例外的な素数の処理で失う分が、誤差の予算 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ に収まらないと、主不等式の精度が保てない。
-
-\subsection{③ の側の橋}\label{ub:sec:bridge}
-
-上界の三つの不等式から、標準データの jet の評価（③）までの道の上にある宣言は 30 個で、三つの根からの道は\textbf{すべて} \lean{exists_err_gaugeLe_compositeLift} を通る（これを除くと届かない。依存グラフで確かめた）。下から順に書く。
+この後の節は、次のように対応する：大きさの側の段 2〜5 の細部は \ref{ub:sec:bridge1}。整除性の側の段 2〜5 の細部は \ref{ub:sec:bridge}。段 6 の正規化と、定理 A(a)・A(b) は \ref{sec:ubshape}。長い行と rem は \ref{sec:rem}。
 
 \subsubsection{記号と変数}
 
@@ -1959,6 +1773,85 @@ $\Psi$ をひねり無しの鎖のデータ、$\sigma \in \mathrm{Aut}\,\mathbb{
   a_\tau = c_\tau(1),\qquad a'_\tau = \sum_{\substack{h < N\\ h \ne 1}} c_\tau(h),\qquad l_\tau = \sum_{\substack{h < N\\ h \ne 1}} h\,c_\tau(h),\qquad B(c) = \sum_\tau\sum_{h<N} h\,c_\tau(h).
 \]
 $a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の数、$B$ は箱の総数。$S$ の素点の長い行を除いた図形を $c^S$ と書く（\lean{eraseHeightOne}：$c^S_\tau(1) = 0$（$\tau\in S$）、ほかは $c$ と同じ）。
+
+\subsection{大きさの側：① から、合成持ち上げの大きさへ}\label{ub:sec:bridge1}
+
+上界の不等式のうち ① に届くのは A(a) だけで、橋は一本道（HTML の節「上界の不等式 A(a) と ① の間」）：
+\[
+  \text{A(a)} \to \text{合成持ち上げの大きさ} \to \text{制限した鎖の大きさ} \to \text{持ち上げ一本の大きさ} \to \text{①}.
+\]
+③ の側（約 900 宣言の整除性の道具）と違い、① の側だけの宣言は約 50 で、大部分は数の帳簿付け。枠組み（合成持ち上げ、鎖の展開、ヤング図形）は ③ の側と共有する（HTML の節「上界での大きさの側（①）と整除性の側（③）」）。下から順に書く。記号は \ref{sec:ubframe} の「記号と変数」と同じ。$s_\infty(j) = \log j! + j\log(M/\Omega)$（\lean{jetSize}）、$\mathrm{errorUnit} = fa(\log b)^3$。
+
+\subsubsection{(1) 持ち上げ一本：① を当てる}
+\begin{theorem}[持ち上げ一本の大きさ]\label{ub:thm:onekernel}
+$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（図形 \lean{columnCount}）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
+\[
+  \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)},
+\]
+\[
+  \mathrm{rowSizeSum}(j) = \sum_{\tau\in\Phi}\sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr),
+\]
+$\lambda_j(\tau, i)$ は持ち上げ $j$ の重さの図形の第 $i$ 行の長さ（\lean{diagramWeight}。高さ $n_{j+1}$ 未満の列で読む）。
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:217}（\lean{sqrt_weylNormSq_jetMap_le}）
+
+\paragraph{① のどの仮定に何を入れるか。}定理~\ref{e1:thm:goal}（① の主張）を次のように使う。
+\begin{itemize}[leftmargin=*]
+\item ベクトル $f$：真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}。係数は 1 つだけで $B = 1$）。
+\item 図形 $\kappa$：この証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
+\item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log l! + l\,u$ は $s_\infty(l)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
+\item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$l/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
+\end{itemize}
+① の $\sigma$ に依らない定数が、ここで $\sigma$ に依らない上界 $\exp(x^{50} + \mathrm{rowSizeSum}/2)$ になる。
+
+\subsubsection{(2) 行の大きさを足す}
+持ち上げ $j$ の図形の行は、第 0 行が長い行（a-place で長さ $a$、ほかで $0$）、次の $k-1$ 行が長さ $w(\tau)$（重さ）、残りは $0$ で、それぞれに小さなはみ出し（slack）がある（\lean{rowMainLength}、\lean{rowSlack}、\lean{sum_range_jetSize_add_eq}）。はみ出しの箱一つあたり $25\log b$ 以下の損で、
+\[
+  \sum_{j<m}\mathrm{rowSizeSum}(j) \le \mathrm{chainSize} + \mathrm{errorUnit}/2,\qquad
+  \mathrm{chainSize} = m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\Bigr)
+\]
+（\lean{sum_rowSizeSum_le}、\lean{chainSize}）。$\#\Phi_a\,s_\infty(a)$ が長い行、$k\sum_\tau s_\infty(w(\tau))$ がほかの行の大きさ。
+
+\subsubsection{(3) 鎖：$m$ 本を掛け、$Y_m$ に制限する}
+\begin{theorem}[制限した鎖の大きさ]\label{ub:thm:chainsize}
+$\Psi$ がひねりの無い弱い鎖のデータ（\lean{IsWeakChainDatum}）、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、源の保型形式 $\varphi$ の値の共役のノルムの二乗がすべて $\exp B$ 以下なら、$Y_m$ のすべての点 $y$ で
+\[
+  \mathrm{weylNormSq}\bigl(\sigma\circ\mathrm{restrictedChain}(\Psi, \varphi)(y)\bigr) \le \exp\Bigl(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + \mathrm{errorUnit}\Bigr).
+\]
+（$p$ は $x_1$ より小さい分解しない素数を動く。）
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:359}（\lean{weylNormSq_restrictedChain_le}）
+
+\paragraph{証明は四つの因子の積。}鎖の値は、類の組と平行移動 $t$ についての和で、各項は $\Psi(t)$ と $m$ 個の核の積（\lean{chainCombination_eq_sum}、\lean{kernelProduct}）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{核の積}：定理~\ref{ub:thm:onekernel} を $m$ 回（\lean{apply_kernelProduct_le_prod_mul}）。$\prod_j\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)\cdot\sqrt{e^B}$。
+\item \textbf{類の数}：各段の類の数は $\exp(x^{30})$ 以下（\lean{card_stdClasses_le_exp}）。
+\item \textbf{係数}：$\sum_t\|\sigma(\Psi(t))\| \le \exp(x^{60})$（弱い鎖のデータの条件）。
+\item \textbf{$Y_m$ への制限}：$\exp(x^{70})\,N^{-\sum_\tau n_\tau}$ 倍（\lean{weylNormSq_restrictToY_le}）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、ここで $\#\Phi_a\,a\log N$ だけ\textbf{得をする}（レベル $N$ の効果）。
+\end{enumerate}
+掛け合わせると、指数は $B + (\sum_j\mathrm{rowSizeSum}(j)) - \#\Phi_a\,a\log N + (\text{小さい項})$。(2) と次の算数で右辺の形になる。
+
+\paragraph{rem が式として現れる所。}
+\[
+  \mathrm{chainSize} - \#\Phi_a\,a\log N \le \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b
+\]
+（\lean{chainSize_sub_le}）。中身は、レベル $N$ の選び方（長い行の大きさを期待値にそろえる）と、定義を並べるだけの恒等式の二つで、\ref{sec:rem} で述べる。大きさの側の証明は、素数の分布を使っていない。
+
+\subsubsection{(4) 合成持ち上げの大きさ}
+\begin{theorem}[合成持ち上げの大きさ]\label{ub:thm:compsize}
+$\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定理~\ref{ub:thm:chainsize} と同じ仮定と結論が、合成持ち上げ $\mathrm{compositeLift}(\Psi, \varphi)$ について成り立つ。
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:426}（\lean{weylNormSq_compositeLift_le}）
+
+証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{exists_isWeakChainDatum_compositeLift_eq}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{ub:thm:err}）と共有する。
+
+\subsection{整除性の側：③ から、合成持ち上げの整除性へ}\label{ub:sec:bridge}
+
+上界の三つの不等式から、標準データの jet の評価（③）までの道の上にある宣言は 30 個で、三つの根からの道は\textbf{すべて} \lean{exists_err_gaugeLe_compositeLift} を通る（これを除くと届かない。依存グラフで確かめた）。下から順に書く。
+\begin{itemize}[leftmargin=*]
+\item \textbf{中間点は定理~\ref{ub:thm:err}（合成持ち上げの整除性、\lean{exists_err_gaugeLe_compositeLift}）}。③ の側の議論はすべてここに集まり、上界の側はここから先だけを使う。
+\item \textbf{一番の要は定理~\ref{ub:thm:only}（衝突だけが失う、\lean{le_divisibilityBound}）}。③ が与える素数 $p$ での予測される整除性 $D_p$（ヤング図形の列と相手の素点の列の数で書いた量）を、$p$ を固定したまま、重さの言葉の $s_p$・$\mathrm{gain}_p$ に書き直す。ここで、図形の量が素数の和の形 $(y/p^e - w(-p^e\sigma))_+$ にそろう。$\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この書き直しの長い行の項から来る。素数 $p$ そのものは、③（正規形）の段階ですでに入っている（下の「素数はどこから入るか」）。
+\end{itemize}
 
 \subsubsection{(1) 持ち上げ一本：③′}
 
@@ -2073,92 +1966,47 @@ $p < x_1$ が分解しないとき、整な源の保型形式 $v$ について�
 \end{theorem}
 \leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:482}（\lean{exists_err_gaugeLe_compositeLift}）
 
-\subsubsection{(6) 上界の不等式へ}
-$\mathrm{err}_l$ を定理~\ref{ub:thm:err} から choose したもの（\lean{divisibilityError}）から $g_l$ と $c_B$ を作り、$s\mathfrak{p}$ を定める。
-\begin{itemize}[leftmargin=*]
-\item A(a)：$c_B$ の大きさ（\lean{log_invGainFactor_le}。$\mathrm{err}_p$ の (a)(c) だけを使う）。$c_B$ で割ると大きさが $2\sum g_l\log l$ 減り、①の側の $2\sum\mathrm{gain}_p\log p$ と打ち消し合う。
-\item A(b)：$c_B s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
-\item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して橋に入る（B の数学は $c_B$ の値を使わない。\interp）。
-\end{itemize}
+\subsection{二つを合わせる：正規化の定数 $c_B$ と、定理 A(a)・A(b)}\label{sec:ubshape}
+
+骨組み（\ref{sec:ubframe}）の段 6。大きさの側の結論（定理~\ref{ub:thm:compsize}）と、整除性の側の結論（定理~\ref{ub:thm:err}）を、正規化の定数 $c_B$ を通して合わせ、定理 A(a)・A(b) を出す。
 
 
-\subsection{① の側の橋}\label{ub:sec:bridge1}
-
-上界の不等式のうち ① に届くのは A(a) だけで、橋は一本道（HTML の節「上界の不等式 A(a) と ① の間」）：
+正規化したポアンカレ写像には、整除性の分だけ割る定数 $c_B$ が掛かっている（\lean{normalizedPoincare}、\lean{invGainFactor}）：
 \[
-  \text{A(a)} \to \text{合成持ち上げの大きさ} \to \text{制限した鎖の大きさ} \to \text{持ち上げ一本の大きさ} \to \text{①}.
+  s\mathfrak{p}\,\varphi = c_B\cdot c_{\mathrm{ss}}^{-1}\cdot\#\bar{\mathsf G}\cdot e_0\, s\,\mathcal{P}\varphi,\qquad
+  c_B = \prod_{l} l^{-g_l},\quad g_l = \lfloor \mathrm{gain}_l - \mathrm{err}_l\rfloor ,
 \]
-③ の側（約 900 宣言の整除性の道具）と違い、① の側だけの宣言は約 50 で、大部分は数の帳簿付け。枠組み（合成持ち上げ、鎖の展開、ヤング図形）は ③ の側と共有する（HTML の節「上界での大きさの側（①）と整除性の側（③）」）。下から順に書く。記号は \ref{ub:sec:bridge} の「記号と変数」と同じ。$s_\infty(j) = \log j! + j\log(M/\Omega)$（\lean{jetSize}）、$\mathrm{errorUnit} = fa(\log b)^3$。
+$l$ は $x_1$ より小さい分解しない素数とレベル $N$ を動く（\lean{gainExponent}）。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+ & ① の側（大きさ） & ③ の側（整除性） \\
+\midrule
+何を示すか & 合成持ち上げの大きさ $\le \exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ & 合成持ち上げは各 $p$ で $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れる \\
+効く所 & A(a)：$c_B$ で割ると大きさが $2\sum g_l\log l$ だけ減る & A(b)：$c_B$ で割っても整のまま（失う分 $\mathrm{err}_p$ は指数に回る） \\
+誤差項との関係 & 長い行の大きさ $s_\infty(a)$ を、レベル $N$ で\textbf{期待値} $s_{\mathrm{main}}$ にそろえる & 長い行の\textbf{実際の}整除性 $s_{\mathrm{fin}}(a, \tau)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+差し引き（大きさ $-$ 整除性）で、ほかの行から $\mathrm{main}$、長い行から $-m\,\mathrm{rem}$ が残る（\lean{mainAmount_sub_add_two_mul_sum_gain}、\ref{sec:rem}）。
 
-\subsubsection{(1) 持ち上げ一本：① を当てる}
-\begin{theorem}[持ち上げ一本の大きさ]\label{ub:thm:onekernel}
-$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（図形 \lean{columnCount}）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
-\[
-  \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)},
-\]
-\[
-  \mathrm{rowSizeSum}(j) = \sum_{\tau\in\Phi}\sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr),
-\]
-$\lambda_j(\tau, i)$ は持ち上げ $j$ の重さの図形の第 $i$ 行の長さ（\lean{diagramWeight}。高さ $n_{j+1}$ 未満の列で読む）。
-\end{theorem}
-\leanat{New/UpperBound/Size/ArchimedeanSize.lean:217}（\lean{sqrt_weylNormSq_jetMap_le}）
+\paragraph{① と ③ は、どの定理に効くか（依存と証明で確かめた）。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+ & ①（大きさ） & ③（整除性） \\
+\midrule
+A(a) 短い保型形式 & \textbf{使う}：合成持ち上げの大きさ（\lean{weylNormSq_compositeLift_le}） & \textbf{中身は使わない}。$c_B$ の大きさ（\lean{log_invGainFactor_le}）で、$\mathrm{err}_p \ge 0$ と $\sum\mathrm{err}_p\log p \le fa(\log b)^3$（定理~\ref{ub:thm:err} の (a)(c)）だけを使う \\
+A(b) 指数 & 使わない & \textbf{使う}：$c_B$ で割っても整（\lean{normalizedPoincare_mem_integralVectors}）と、失う分による指数（定理~\ref{ub:thm:err} の (d)、\lean{exists_colengthDvd_gaugeLe_divisibilityError}） \\
+B 十分な保型形式 & 使わない & 使わない（定義の中の $c_B$ を経由して依存に入るだけ。定義の中の定理への辺を除くと届かない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{ub:thm:err} 全体から choose で取り出された値（\lean{divisibilityError}）なので、性質 (c) を使うだけでもその証明全体が依存に入るから。実際には、定理~\ref{ub:thm:err} の証明は $\mathrm{err}_p$ として明示的な定義 \lean{allowedLoss}（分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$）を与えていて、(a)(c) は ③ を使わずに示されている（\lean{allowedLoss_nonneg}、\lean{sum_allowedLoss_mul_log_le}）。$\mathrm{divisibilityError}$ を $\mathrm{allowedLoss}$ に置き換えれば、A(a) と B の依存から ③ が外れるはず。書き換えの案は \texttt{refactor-ideas.md} の「案 1 への追記 4」に記録した（実施しない）。
 
-\paragraph{① のどの仮定に何を入れるか。}定理~\ref{e1:thm:goal}（① の主張）を次のように使う。
-\begin{itemize}[leftmargin=*]
-\item ベクトル $f$：真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}。係数は 1 つだけで $B = 1$）。
-\item 図形 $\kappa$：この証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
-\item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log l! + l\,u$ は $s_\infty(l)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
-\item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$l/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
-\end{itemize}
-① の $\sigma$ に依らない定数が、ここで $\sigma$ に依らない上界 $\exp(x^{50} + \mathrm{rowSizeSum}/2)$ になる。
-
-\subsubsection{(2) 行の大きさを足す}
-持ち上げ $j$ の図形の行は、第 0 行が長い行（a-place で長さ $a$、ほかで $0$）、次の $k-1$ 行が長さ $w(\tau)$（重さ）、残りは $0$ で、それぞれに小さなはみ出し（slack）がある（\lean{rowMainLength}、\lean{rowSlack}、\lean{sum_range_jetSize_add_eq}）。はみ出しの箱一つあたり $25\log b$ 以下の損で、
-\[
-  \sum_{j<m}\mathrm{rowSizeSum}(j) \le \mathrm{chainSize} + \mathrm{errorUnit}/2,\qquad
-  \mathrm{chainSize} = m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\Bigr)
-\]
-（\lean{sum_rowSizeSum_le}、\lean{chainSize}）。$\#\Phi_a\,s_\infty(a)$ が長い行、$k\sum_\tau s_\infty(w(\tau))$ がほかの行の大きさ。
-
-\subsubsection{(3) 鎖：$m$ 本を掛け、$Y_m$ に制限する}
-\begin{theorem}[制限した鎖の大きさ]\label{ub:thm:chainsize}
-$\Psi$ がひねりの無い弱い鎖のデータ（\lean{IsWeakChainDatum}）、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、源の保型形式 $\varphi$ の値の共役のノルムの二乗がすべて $\exp B$ 以下なら、$Y_m$ のすべての点 $y$ で
-\[
-  \mathrm{weylNormSq}\bigl(\sigma\circ\mathrm{restrictedChain}(\Psi, \varphi)(y)\bigr) \le \exp\Bigl(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + \mathrm{errorUnit}\Bigr).
-\]
-（$p$ は $x_1$ より小さい分解しない素数を動く。）
-\end{theorem}
-\leanat{New/UpperBound/Size/ArchimedeanSize.lean:359}（\lean{weylNormSq_restrictedChain_le}）
-
-\paragraph{証明は四つの因子の積。}鎖の値は、類の組と平行移動 $t$ についての和で、各項は $\Psi(t)$ と $m$ 個の核の積（\lean{chainCombination_eq_sum}、\lean{kernelProduct}）。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{核の積}：定理~\ref{ub:thm:onekernel} を $m$ 回（\lean{apply_kernelProduct_le_prod_mul}）。$\prod_j\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)\cdot\sqrt{e^B}$。
-\item \textbf{類の数}：各段の類の数は $\exp(x^{30})$ 以下（\lean{card_stdClasses_le_exp}）。
-\item \textbf{係数}：$\sum_t\|\sigma(\Psi(t))\| \le \exp(x^{60})$（弱い鎖のデータの条件）。
-\item \textbf{$Y_m$ への制限}：$\exp(x^{70})\,N^{-\sum_\tau n_\tau}$ 倍（\lean{weylNormSq_restrictToY_le}）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、ここで $\#\Phi_a\,a\log N$ だけ\textbf{得をする}（レベル $N$ の効果）。
-\end{enumerate}
-掛け合わせると、指数は $B + (\sum_j\mathrm{rowSizeSum}(j)) - \#\Phi_a\,a\log N + (\text{小さい項})$。(2) と次の算数で右辺の形になる。
-
-\paragraph{rem が式として現れる所。}
-\[
-  \mathrm{chainSize} - \#\Phi_a\,a\log N \le \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b
-\]
-（\lean{chainSize_sub_le}）。中身は二つ。
-\begin{itemize}[leftmargin=*]
-\item 長い行の大きさ $m\,s_\infty(a)$ と制限の得 $a\log N$ の差を、期待値 $m\,s_{\mathrm{main}}$ にそろえる：$\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log N\bigr) \le 32fa\log b$（\lean{card_aPlaces_mul_excess_le}。レベル $N$ の選び方）。
-\item 恒等式 $\mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))$（\lean{mainAmount_sub_add_two_mul_sum_gain}）。
-\end{itemize}
-つまり ① の側では、長い行について期待値 $s_{\mathrm{main}}$ しか払っておらず、実際の素数の和（$\mathrm{gain}_p$、$\mathrm{rem}$）は恒等式で書き換えただけ（\ref{sec:rem}）。
-
-\subsubsection{(4) 合成持ち上げの大きさ}
-\begin{theorem}[合成持ち上げの大きさ]\label{ub:thm:compsize}
-$\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定理~\ref{ub:thm:chainsize} と同じ仮定と結論が、合成持ち上げ $\mathrm{compositeLift}(\Psi, \varphi)$ について成り立つ。
-\end{theorem}
-\leanat{New/UpperBound/Size/ArchimedeanSize.lean:426}（\lean{weylNormSq_compositeLift_le}）
-
-証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{exists_isWeakChainDatum_compositeLift_eq}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{ub:thm:err}）と共有する。
-
-\subsubsection{(5) A(a) へ}
+\subsubsection{定理 A(a) の証明}
 A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{短い保型形式が張る}（\lean{span_isShort_ramifiedSourceForms_eq_top}）：分岐した源の保型形式は、すべての素数で整で、値の共役のノルムの二乗がすべて $\exp(\mathrm{errorUnit})$ 以下の形式で張られる。だから $B = \mathrm{errorUnit}$ の形式だけ見ればよい。
@@ -2169,6 +2017,126 @@ A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
 \end{enumerate}
 
 \paragraph{① と ③ の噛み合い。}A(a) で ① の側の大きさと ③ の側の $c_B$ が出会う。$c_B$ の大きさに使うのは $\mathrm{err}_p$ の性質 (a)(c) だけ（\ref{sec:ubshape} の表）。① の側は「$c_B$ を掛けると、すべての $\sigma$ で小さい」、③ の側（A(b)）は「$c_B$ を掛けても整」を示す。\interp 同じ因子 $c_B$ で、無限素点では小さく、有限素点では整、という積公式の形。
+
+\subsubsection{定理 A(b) と B}
+$\mathrm{err}_l$ を定理~\ref{ub:thm:err} から choose したもの（\lean{divisibilityError}）から $g_l$ と $c_B$ を作り、$s\mathfrak{p}$ を定める。
+\begin{itemize}[leftmargin=*]
+\item A(a)：$c_B$ の大きさ（\lean{log_invGainFactor_le}。$\mathrm{err}_p$ の (a)(c) だけを使う）。$c_B$ で割ると大きさが $2\sum g_l\log l$ 減り、①の側の $2\sum\mathrm{gain}_p\log p$ と打ち消し合う。
+\item A(b)：$c_B s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
+\item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して橋に入る（B の数学は $c_B$ の値を使わない。\interp）。
+\end{itemize}
+
+\subsection{誤差項 rem はどこから来るか}\label{sec:rem}
+
+この証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（\ref{sec:weight}）からだけ出る。骨組み（\ref{sec:ubframe}）の段 6 の表の、長い行の列を詳しく述べる。前の三つの節（大きさの側、整除性の側、二つを合わせる）の中から、rem に関わる所だけを取り出して、一続きに並べたものである。
+
+\paragraph{量の定義。}$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$（$\Lambda$ はフォン・マンゴルトの関数、$\chi_K$ は $K$ の二次指標）。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。つまり、分解しない素数だけを数える重みである。$w(\tau)$ は素点の重さ（\ref{sec:weight}）、$-\nu\tau$ は素点 $\tau$ を $-\nu$ の類で動かした素点（\textbf{相手の素点}）。
+\begin{center}
+\small
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\toprule
+記号 & Lean & 定義と意味 \\
+\midrule
+$s_\infty(j)$ & \lean{jetSize} & $\log j! + j\log(M/\Omega)$。$j$ 階の jet の大きさ（の対数）の目安 \\
+$s_{\mathrm{fin}}(y, \tau)$ & \lean{primeSum} & $\sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$。素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したもの（\textbf{素数の和}） \\
+$\mathrm{main}$ & \lean{mainAmount} & $mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。短い行だけで書かれている \\
+$s_{\mathrm{main}}$ & \lean{mainPrimeSum} & $a\bigl(\log(a/\bar w) + c_1\bigr)$。$s_{\mathrm{fin}}(a, \tau)$ の a-place での平均の\textbf{期待値}（主要部）。$\log\bar w$ は $\log w(\tau)$ の全素点での平均、$c_1$ は $L'/L(1, \chi_K)$ から来る定数 \\
+$\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+（\src{New/Reduction/Data/AdmissibleData.lean:251}、\src{New/Reduction/PrimeSums.lean:62}。）rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
+
+\paragraph{要約。}上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+ & 長い行（$\tau \in \Phi_a$、長さ $a$） & 短い行（長さ $w(\tau)$。勘定の上で各 $\tau$ に $k$ 本分） \\
+\midrule
+無限素点での大きさ（①） & $m\,s_{\mathrm{main}}$（レベル $N$ で調整した後） & $mk\,s_\infty(w(\tau))$ \\
+有限素点での整除性（③。その分だけ割る） & $m\,s_{\mathrm{fin}}(a, \tau)$ & $mk\,s_{\mathrm{fin}}(w(\tau), \tau)$ \\
+差 & $-m\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ & $mk\bigl(s_\infty - s_{\mathrm{fin}}\bigr)(w(\tau))$ \\
+素点について足す & $-m\cdot\mathrm{rem}$ & $\mathrm{main}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+短い行の差の和が main で、これは下界にも同じ形で現れて消える（7 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。
+
+\paragraph{(1) 大きさの側：長い行の大きさを、期待値にそろえる。}
+\begin{itemize}[leftmargin=*]
+\item 上の鎖の一本の持ち上げで、値の共役のノルムは、図形の行の長さ $\ell$ ごとの $s_\infty(\ell)$ の和（\lean{rowSizeSum}）で決まる倍率を超えない（jet の評価 ①。\ref{sec:kernel} の「微分の階数は図形で決まる」）。a-place の長い行は、一本ごとに $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$。鎖全体の大きさの主要部は $m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)$（\lean{chainSize}）。
+\item 最後に $X_m$ から $Y_m$ に制限すると、長い行は消える：$Y_m$ の側の図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の側の図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列は無くなる。このとき大きさは $N^{-\sum_\tau n_\tau}$ 倍になる（\lean{weylNormSq_restrictToY_le}。$n_\tau$ は二つの重さの成分の和の差）。$\sum_\tau n_\tau = \#\Phi_a\,a - fm\Delta/2$（\lean{sum_branchExponent}）なので、a-place 一つにつき、$a\log N$ だけ得をする。
+\item \textbf{レベル $N$ は、長い行の大きさの超過 $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ を、この得でちょうど打ち消すように選んである}：
+\[
+  \#\Phi_a\Bigl(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N\Bigr) \le 32\,fa\log b
+\]
+（\lean{card_aPlaces_mul_excess_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean:130}）。
+\item ここには、実際の素数の分布は入らない。$N$ の選び方は、期待値 $s_{\mathrm{main}}$ だけで決まる。
+\end{itemize}
+結果が、合成持ち上げの大きさの定理（定理~\ref{ub:thm:compsize}）である。その右辺の指数は $B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + fa(\log b)^3$ と書かれている。
+
+この定理の右辺に rem が書かれているが、ここでの rem は、次の (2)(3) の恒等式で書き直した結果として現れているだけで、証明が素数の分布を使っているわけではない。右辺の指数の実体は $m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))$（と誤差）である。
+
+\paragraph{(2) 整除性の側：長い行の、実際の整除性。}
+\begin{itemize}[leftmargin=*]
+\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性を
+\[
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a} s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)\Bigr),\qquad
+  s_p(y, \tau) = v(\pi_p)\sum_{e \in I_p}\bigl(y/p^e - w(-p^e\tau)\bigr)_+
+\]
+と定める（\lean{gain}、\lean{localPrimeSum}、\src{New/UpperBound/Size/ShortColumns.lean:83}。$v(\pi_p)$ は惰性で $1$、$p = d$ で $1/2$。$I_p$ は惰性で正の奇数、$p = d$ で $e \ge 1$ の全部）。最初の和が長い行の分、二つ目が短い行の分。
+\item $s_p$ は $s_{\mathrm{fin}}$ の素数 $p$ の部分である。素数について足すと
+\[
+  2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)
+\]
+（\lean{two_mul_sum_gain_mul_log}、146 行）。
+\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることを示すのが、jet の評価 ③ と、この章の整除性の側の議論である（\lean{exists_err_gaugeLe_compositeLift}。失う分 $\mathrm{err}_p$ は $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ を満たす）。
+\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（\textbf{衝突}。\lean{IsCollision}）は、相手にも長い行があって整除性が失われる。その損失を $\mathrm{err}_p$ に収める議論が、上界の証明の大きな部分を占める（この章の後の節）。
+\end{itemize}
+
+\paragraph{(3) 差し引き。}定義を並べるだけで、次の恒等式が出る。
+\[
+  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))
+\]
+（\lean{mainAmount_sub_add_two_mul_sum_gain}、178 行）。
+\begin{itemize}[leftmargin=*]
+\item 右辺が、(1) の大きさの評価の実体。
+\item 目標の保型形式は、合成持ち上げを定数 $c_B = \prod_l l^{-g_l}$（$g_l = \lfloor\mathrm{gain}_l - \mathrm{err}_l\rfloor$）で割るように正規化してある（\lean{invGainFactor}、\lean{normalizedPoincare}）。(2) の整除性により、割っても整のままである。割ると、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
+\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが定理 A(a) の指数 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$ である。
+\end{itemize}
+つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
+
+\paragraph{どの素数が数えられるか：rem は素数の和の誤差項。}長い行は a-place（類が $1 \bmod q_0$）にだけある。整除性の式で失う分 $w(-\nu\tau)$ は、相手の素点の重さで決まる。
+\begin{itemize}[leftmargin=*]
+\item $\tau$ が a-place のとき、相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}、\src{New/Reduction/PrimeSums.lean:89}）。そのときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
+\item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
+\end{itemize}
+したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_q(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
+\[
+  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr)
+\]
+が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式から GRH へ」）。
+
+\interp 測りたい誤差項 $R_{q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
+\begin{itemize}[leftmargin=*,nosep]
+\item 重み $(1/\nu - 1/x)$：長い行の長さ $a$ と、相手の b-place の行の長さ $b$ の比 $x = a/b$ から。
+\item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせから。
+\item 係数 $1 - \chi_K(\nu)$：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。4 章の正規形）から。
+\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_1(x_1)$ と $R_{q_0}(x_1)$ を作る。
+\end{itemize}
+
+\paragraph{長い行はどこから来るか。}
+\begin{itemize}[leftmargin=*]
+\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:weight}）。
+\item 格子の側（$Y_m$ の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。
+\item 下界のファイル（\src{New/Determinant}、\src{New/OneLift}、\src{New/Congruences}）には、a-place も rem も一度も出てこない（検索で確かめた）。
+\end{itemize}
+\interp $Y_0$ の側の重さには $a$ は入っていないので、$a$ は格子の側の量ではなく、源の保型形式の選び方の自由度と読める。同じ目標の保型形式の空間を、大きな $a = xb$ の源からポアンカレ写像で作ることで、$x$ までの素数が整除性の勘定に入ってくる。上界は、格子を直接は測らず、シーソー恒等式で上の鎖に書き換えて測る（\ref{sec:seesaw}）。この回り道の途中にだけ長い行があり、その大きさの超過は期待値でしか打ち消していないので、実際の素数とのずれが rem として残る。
+
+\paragraph{なぜ rem の上からの評価だけが出るか。}\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$m\cdot\mathrm{rem}$ が誤差の範囲を超えて大きくなることはできない（主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$。7 章）。分解しない素数が期待より多いと、整除性が増えて、作った保型形式が短くなりすぎる、という一方向の議論である。
+
+\paragraph{rem の精度を守る所。}\interp (1) と (3) は数の帳簿合わせで、実質的な数学は (2) の「長い行の整除性を、式で決めた $s_{\mathrm{fin}}(a, \tau)$ どおりに、ほぼ損失なく得ること」にある。衝突で失う分と、例外的な素数の処理で失う分が、誤差の予算 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ に収まらないと、主不等式の精度が保てない。
 
 \subsection{定理 B の中身（ファイルの注釈から）}\label{sec:thmB}
 
@@ -2185,6 +2153,8 @@ A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
 
 
 \subsection{依存の確認と、使う既知の理論}\label{sec:ubdeps}
+
+\paragraph{Lean の依存は、数学の流れより少し広い。}今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理~\ref{ub:thm:err} の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。下の表）。
 
 
 名前を挙げた宣言だけを残し、間の宣言を飛ばした依存のグラフ（X $\to$ Y は「X から、ほかの節点を通らずに Y に届く」）。辺の見方を三つ比べた：全部の辺、存在を除く（定義の値の中で存在定理を choose する辺を除く）、定義の中の定理を除く（定義の値の中から定理への辺を全部除く）。コードは変えずに、辺の選び方だけを変える（道具 \src{study/tools/contract_graph.py}、結果 \src{study/data/<版>/contract-upper.md}）。
