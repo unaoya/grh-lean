@@ -376,6 +376,12 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 \section{全体の流れ}
 
+主不等式（定理~\ref{thm:star}）からリーマン予想までは、片側の評価（定理~\ref{thm:onesided}）を境に、前半と後半に分かれる。前半は、主不等式から片側の評価を出す。後半は、片側の評価から零点が無いことを出す。
+
+下の依存グラフは、番号を付けた定理・補題・命題・系の間の依存を、Lean の依存のデータから描いたものである。矢印 X $\to$ Y は「X の証明が、ほかの番号付きの主張を通らずに Y を使う」。上が結論、下が材料。遠回りで説明できる矢印は無い（前半と後半を合わせて 19 本で全部）。太い枠は、主不等式、片側の評価、GRH、リーマン予想。
+
+\subsection{前半：主不等式から片側の評価へ}
+
 \begin{center}
 \small
 \begin{tabular}{rlll}
@@ -389,6 +395,50 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 5 & 定理~\ref{thm:pnt} & \lean{eventually_abs_primeRemainder_le} & 素数定理 \\
 6 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
 7 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.97, transform shape,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.5pt, text width=3.0cm, fill=white},
+  key/.style={box, line width=0.9pt, fill=gray!12},
+  other/.style={box, densely dotted},
+  e/.style={-{Stealth[length=2mm]}, thin}]
+\node[key] (thmonesided) at (5.5,0) {定理~\ref{thm:onesided}\\ \leanbr{eventually_primeRemainder_le_rpow}};
+\node[box] (propint) at (5.5,-1.7) {命題~\ref{prop:int}\\ \leanbr{eventually_primeRemainder_natCast_le}};
+\node[box] (corRx) at (1.65,-3.4) {系~\ref{cor:Rx}\\ \leanbr{Data.primeRemainder_le}};
+\node[box] (corscales) at (6.6,-3.4) {系~\ref{cor:scales}\\ \leanbr{eventually_exists_data_scales}};
+\node[box] (lemx1) at (9.9,-3.4) {補題~\ref{lem:x1}\\ \leanbr{eventually_abs_primeRemainder_exp_le}};
+\node[key] (thmstar) at (0,-5.1) {定理~\ref{thm:star}\\ \leanbr{star_inequality}};
+\node[box] (lemrem) at (3.3,-5.1) {補題~\ref{lem:rem}\\ \leanbr{totalRemainder_eq}};
+\node[box] (propexists) at (6.6,-5.1) {命題~\ref{prop:exists}\\ \leanbr{eventually_exists_data}};
+\node[box] (thmpnt) at (9.9,-5.1) {定理~\ref{thm:pnt}\\ \leanbr{eventually_abs_primeRemainder_le}};
+\node[other] (lemlaplace) at (9.9,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
+\node[other] (lemlseries) at (9.9,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
+\draw[e] (thmonesided) -- (propint);
+\draw[e] (propint) -- (corRx);
+\draw[e] (propint) -- (corscales);
+\draw[e] (propint) -- (lemx1);
+\draw[e] (corRx) -- (thmstar);
+\draw[e] (corRx) -- (lemrem);
+\draw[e] (corscales) -- (propexists);
+\draw[e] (lemx1) -- (thmpnt);
+\draw[e] (thmpnt) -- (lemlaplace);
+\draw[e] (lemlaplace) -- (lemlseries);
+\end{tikzpicture}
+\end{center}
+{\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、後半の段 8 で述べる補題である。素数定理（定理~\ref{thm:pnt}）の証明もこれを使う。}
+
+\subsection{後半：片側の評価からリーマン予想へ}
+
+\begin{center}
+\small
+\begin{tabular}{rlll}
+\toprule
+段 & 番号 & Lean & 内容 \\
+\midrule
+7 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価（前半の結論） \\
 8 & 定理~\ref{thm:criterion} & \lean{New.LFunction_ne_zero_of_primeRemainder_le} & 片側の判定法 \\
 9 & 定理~\ref{thm:grh} & \lean{New.grh} & $\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$ \\
 10 & 系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh} & \lean{New.zeros_on_line} ほか & 臨界線、リーマン予想 \\
@@ -396,55 +446,38 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \end{tabular}
 \end{center}
 
-\paragraph{宣言の依存グラフ。}番号を付けた定理・補題・命題・系の間の依存を、Lean の依存のデータから描いたもの。矢印 X $\to$ Y は「X の証明が、ほかの番号付きの主張を通らずに Y を使う」。上が結論、下が材料。遠回りで説明できる矢印は無い（19 本で全部）。
 \begin{center}
 \begin{tikzpicture}[scale=0.97, transform shape,
   box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.5pt, text width=3.0cm, fill=white},
   key/.style={box, line width=0.9pt, fill=gray!12},
+  other/.style={box, densely dotted},
   e/.style={-{Stealth[length=2mm]}, thin}]
-\node[key] (corrh) at (5.5,0) {系~\ref{cor:rh}\\ \leanbr{riemannHypothesis}};
-\node[box] (corline) at (11.55,0) {系~\ref{cor:line}\\ \leanbr{zeros_on_line}};
-\node[box] (corzeta) at (3.3,-1.7) {系~\ref{cor:zeta}\\ \leanbr{zeta_zeros_on_line}};
-\node[key] (thmgrh) at (7.7,-1.7) {定理~\ref{thm:grh}\\ \leanbr{grh}};
-\node[box] (thmonesided) at (3.3,-3.4) {定理~\ref{thm:onesided}\\ \leanbr{eventually_primeRemainder_le_rpow}};
-\node[box] (thmcriterion) at (11.55,-3.4) {定理~\ref{thm:criterion}\\ \leanbr{LFunction_ne_zero_of_primeRemainder_le}};
-\node[box] (propint) at (3.3,-5.1) {命題~\ref{prop:int}\\ \leanbr{eventually_primeRemainder_natCast_le}};
-\node[box] (lemchoosed) at (8.2,-5.1) {補題~\ref{lem:choose-d}\\ \leanbr{exists_entireL_quadTwist_ne_zero}};
+\node[key] (corrh) at (4,0) {系~\ref{cor:rh}\\ \leanbr{riemannHypothesis}};
+\node[box] (corline) at (10,0) {系~\ref{cor:line}\\ \leanbr{zeros_on_line}};
+\node[box] (corzeta) at (1.5,-1.7) {系~\ref{cor:zeta}\\ \leanbr{zeta_zeros_on_line}};
+\node[key] (thmgrh) at (7,-1.7) {定理~\ref{thm:grh}\\ \leanbr{grh}};
+\node[key] (thmonesided) at (3.5,-3.4) {定理~\ref{thm:onesided}\\ \leanbr{eventually_primeRemainder_le_rpow}};
+\node[box] (thmcriterion) at (10,-3.4) {定理~\ref{thm:criterion}\\ \leanbr{LFunction_ne_zero_of_primeRemainder_le}};
+\node[box] (lemchoosed) at (6.6,-5.1) {補題~\ref{lem:choose-d}\\ \leanbr{exists_entireL_quadTwist_ne_zero}};
+\node[box] (lempolar) at (10,-5.1) {補題~\ref{lem:polar}\\ \leanbr{isPolar_primeRemainder}};
 \node[box] (lemlandau) at (13.4,-5.1) {補題~\ref{lem:landau}\\ \leanbr{IsPolar.landau}};
-\node[box] (corRx) at (1.65,-6.8) {系~\ref{cor:Rx}\\ \leanbr{Data.primeRemainder_le}};
-\node[box] (corscales) at (4.95,-6.8) {系~\ref{cor:scales}\\ \leanbr{eventually_exists_data_scales}};
-\node[box] (lemx1) at (8.25,-6.8) {補題~\ref{lem:x1}\\ \leanbr{eventually_abs_primeRemainder_exp_le}};
-\node[box] (lempolar) at (11.55,-6.8) {補題~\ref{lem:polar}\\ \leanbr{isPolar_primeRemainder}};
-\node[key] (thmstar) at (0,-8.5) {定理~\ref{thm:star}\\ \leanbr{star_inequality}};
-\node[box] (lemrem) at (3.3,-8.5) {補題~\ref{lem:rem}\\ \leanbr{totalRemainder_eq}};
-\node[box] (propexists) at (6.6,-8.5) {命題~\ref{prop:exists}\\ \leanbr{eventually_exists_data}};
-\node[box] (thmpnt) at (9.9,-8.5) {定理~\ref{thm:pnt}\\ \leanbr{eventually_abs_primeRemainder_le}};
-\node[box] (lemGres) at (13.2,-8.5) {補題~\ref{lem:Gres}\\ \leanbr{tendsto_sub_mul_logDerivMean}};
-\node[box] (lemlaplace) at (11.55,-10.3) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
-\node[box] (lemlseries) at (11.55,-12.0) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
-\draw[e] (corRx) -- (lemrem);
-\draw[e] (corRx) -- (thmstar);
+\node[box] (lemGres) at (8.3,-6.8) {補題~\ref{lem:Gres}\\ \leanbr{tendsto_sub_mul_logDerivMean}};
+\node[box] (lemlaplace) at (11.7,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
+\node[box] (lemlseries) at (11.7,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
 \draw[e] (corrh) -- (corzeta);
 \draw[e] (corrh) -- (thmgrh);
-\draw[e] (corscales) -- (propexists);
-\draw[e] (lemlaplace) -- (lemlseries);
+\draw[e, dashed] (corline) -- (thmgrh);
+\draw[e] (thmgrh) -- (thmonesided);
+\draw[e] (thmgrh) -- (thmcriterion);
+\draw[e] (thmcriterion) -- (lemchoosed);
+\draw[e] (thmcriterion) -- (lempolar);
+\draw[e] (thmcriterion) -- (lemlandau);
 \draw[e] (lempolar) -- (lemGres);
 \draw[e] (lempolar) -- (lemlaplace);
-\draw[e] (lemx1) -- (thmpnt);
-\draw[e] (propint) -- (corRx);
-\draw[e] (propint) -- (corscales);
-\draw[e] (propint) -- (lemx1);
-\draw[e] (thmcriterion) -- (lemchoosed);
-\draw[e] (thmcriterion) -- (lemlandau);
-\draw[e] (thmcriterion) -- (lempolar);
-\draw[e] (thmgrh) -- (thmcriterion);
-\draw[e] (thmgrh) -- (thmonesided);
-\draw[e] (thmonesided) -- (propint);
-\draw[e] (thmpnt) -- (lemlaplace);
-\draw[e, dashed] (corline) -- (thmgrh);
+\draw[e] (lemlaplace) -- (lemlseries);
 \end{tikzpicture}
 \end{center}
-{\small 破線：系~\ref{cor:line} は「定理~\ref{thm:grh} の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理~\ref{thm:grh} を仮定として受け取る。Lean の依存としては定理~\ref{thm:grh} を使っておらず、二つを合わせるのは \src{Main.lean}（系~\ref{cor:zeta} も同じ形で、系~\ref{cor:rh} が定理~\ref{thm:grh} と合わせる）。太い枠は、主不等式、GRH、リーマン予想。}
+{\small 破線：系~\ref{cor:line} は「定理~\ref{thm:grh} の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理~\ref{thm:grh} を仮定として受け取る。Lean の依存としては定理~\ref{thm:grh} を使っておらず、二つを合わせるのは \src{Main.lean}（系~\ref{cor:zeta} も同じ形で、系~\ref{cor:rh} が定理~\ref{thm:grh} と合わせる）。}
 
 議論の新しい中身は段 1 だけで、段 2〜10 は数十の宣言の古典的な解析的整数論。段 2〜7 と段 9 は \src{New/Reduction/OneSidedBound.lean}、段 8 は \src{New/Reduction/Zeros/Criterion.lean} に在る。
 
