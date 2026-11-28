@@ -176,6 +176,10 @@ def main():
     style = """
 .edbar, .edall { display: flex; gap: .4em; align-items: center; margin: .3em 0 .8em; flex-wrap: wrap; }
 .edall { margin: 0 0 .8em; font-size: .85em; }
+/* 目次は本文と独立にスクロールする（広い画面だけ。狭い画面では目次は本文の上に並ぶ） */
+@media (min-width: 761px) {
+  nav { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 1em; }
+}
 .navpart { margin: .9em 0 .15em; padding: 0 8px; font-size: .75em; font-weight: bold; letter-spacing: .04em; color: var(--muted); }
 .navpart:first-child { margin-top: 0; }
 .navtools { display: flex; gap: .4em; margin-top: .9em; padding: 0 8px; font-size: .85em; }
