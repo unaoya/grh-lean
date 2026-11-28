@@ -1108,17 +1108,7 @@ lemma New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_j
 \item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
 \end{itemize}
 
-\paragraph{使い方：定数を消して、高さの上界にする。}下界で使うのは、\textbf{主な組}（\lean{IsMainPair}、\src{New/Determinant/Twist/FitTwists.lean:124}。鎖の $j$ 本目の持ち上げに対応する組で、$m < z \le r$、$w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$）である。
-\begin{itemize}[leftmargin=*]
-\item 主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にある（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。つまり \textbf{短い行}（\ref{sec:weight}）である。長い行（長さ $a$）は、ここには現れない。
-\item 定理の定数 $c_\sigma$ は未知だが、同じ階数の、空の行を持つ組と比べると消える。空の行を持つ組のほうは、整数性と、共役の大きさの上界（\lean{norm_map_integralAlgebraicPart_le}。一つの核の値の評価に ① を使う）が分かっている。
-\item 結果：主な組の $\|\varphi\|^2$ の高さ（\lean{HeightLe}。すべての共役の大きさと、すべての素数での付値を合わせた量）は
-\[
-  \frac{fa(\log b)^3}{mk} - \sum_\tau s_\infty\bigl(w(\tau)\bigr)
-\]
-以下（\lean{heightLe_norm_trivialLift_sq}、469 行）。
-\end{itemize}
-右辺の $-\sum_\tau s_\infty(w(\tau))$ が、主項 $\mathrm{main} = mk\sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ の大きさの部分 $s_\infty(w(\tau))$ を、下界の側で与える（$m$ 本の持ち上げ、$k$ 個の方向について集めると $mk$ 倍になる。\ref{ch:lower} 章）。なお、下界が ① に依存する道の一つは、ここ（空の行を持つ組の核の値の評価）である。
+\paragraph{使い方。}下界で使うのは、鎖の $j$ 本目の持ち上げに対応する\textbf{主な組}である。主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にあり、短い行である。定数 $c_\sigma$ を消して高さの上界にする所は、\ref{sec:mainpair} で述べる。
 
 \subsubsection{証明の三つの部品}
 
@@ -1635,17 +1625,7 @@ theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : D
 
 \paragraph{注釈による、文献との関係。}一つの曲線での鋭さ（傾き $p/(p^2 - 1)$ が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai--Kobayashi（2006、2016）、Bannai--Kobayashi--Yasuda（2017）、Schneider--Teitelbaum（2001）が挙げられている。
 
-\subsubsection{使われ方：試験形式との対}
-
-④ は、下界の中で、次のように使われる（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}）。
-\begin{itemize}[leftmargin=*]
-\item ② の持ち上げの行き先の階数 $2z$ の添字を、四つのブロック（$12$ 個、$4$ 個、$4$ 個、$2z - 20$ 個。\lean{RankOneIndex}）に分ける。
-\item \textbf{試験形式}（\lean{IsTestForm}）：$l$ の上で整で、「偽の持ち上げ」と直交する保型形式。四つのブロックの上の類の和から作る。
-\item 試験形式 $\Xi$ と、主な組の（ひねった）持ち上げ $\varphi$ の対 $\langle\Xi, \varphi\rangle$ は、\textbf{最初のブロック（$12$ 個）の上の微分の和}に、ほかの三つのブロックの上の、空の行を持つ組の値を掛けたものになる。最初のブロックの微分の付値を上から抑えるのが ④。空間が $\mathrm{Hom}(E, E^{12})$ なのは、このブロックのため。
-\item 結果（\lean{exists_isTestForm_le_norm_inner_trivialLift}、700 行）：すべての素数 $l$ と、モジュラスが $l$ と素なひねり $\vartheta$ について、$v_l\langle\Xi, \varphi\rangle \le v_l(c_0\cdot\rho) + S_l$ となる試験形式がある（$\rho$ は $L$ 値の比、$c_0$ は共役が抑えられた一つの数）。
-\item これと、$\varphi$ の直線への射影の分母の評価から、ひねった持ち上げのノルムの二乗の付値が上から抑えられ、$L$ 値の比の逆数の高さが $6\cdot fa(\log b)^3/(mk) - \mathrm{dir}$ 以下になる（\lean{heightLe_inv_ratio}、860 行。$\mathrm{dir} = \sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ は \lean{directionAmount}）。
-\end{itemize}
-つまり、主項の一方向分 $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（\ref{sec:e2}）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る。細部は \ref{ch:lower} 章で述べる。
+\paragraph{使われ方。}④ は、下界の中で、試験形式と主な組の持ち上げの対の付値を上から抑えるのに使う。\ref{sec:mainpair} で述べる。
 
 \paragraph{確かめていない所。}
 \begin{itemize}[leftmargin=*,nosep]
@@ -2265,7 +2245,286 @@ B $\to$ ③ & ○ & \textbf{—（消える）} & \textbf{—（消える）} \\
 % 抜き出す元：archive/mainineq-grh（下界の中身、主項の出どころ、良いひねり）、archive/thetalift-jets（下界）、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」「ガロア表現はどこから入るか」
 
 ひねり付きの格子の体積の下界（定理 C）を述べる。
-\todo{ひねり付きの格子。素数ごとにひねりを一つ（積公式）。四つの入力（補助形式、ひねりの族、単射性、比の高さ）。良いひねりの存在（ガロア表現、セルマー群）。$L$ 値の比の高さ：無限素点は ②、有限素点は ④（試験形式との対）。下界で ① を使う二つの道。}
+
+\subsection{ゴール：定理 C}\label{sec:lbgoal}
+
+\begin{theorem}[C：整な保型形式の族は、短すぎない]\label{thm:C}
+$y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,d$（$d$ は目標の保型形式の空間の次元）とし、目標の格子の中で、指数が $\delta$ 以下、余体積が $c$ 以下とする。このとき
+\[
+  c + 2\delta \;\ge\; d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
+\]
+\end{theorem}
+\leanat{New/Determinant/Twist/LongForms.lean:214}
+\begin{Verbatim}
+theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
+    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
+    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by
+\end{Verbatim}
+余体積、指数、目標の格子は次の節で定義する。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、下界は、どの族についても成り立つ主張で、実質的に、整な目標の保型形式の格子そのものの余体積の下界である。
+
+\subsection{ひねり付きの格子}\label{sec:lattice}
+
+\paragraph{普通の格子から。}$\mathbb{Z}^n \subset \mathbb{R}^n$ には、整の構造（どのベクトルが整か）と大きさ（内積）がある。整な一次独立なベクトルのグラム行列式は正の整数で、$1$ 以上である。分母 $D$ を持つベクトルなら $D^{-2n}$ 程度以上。この「整なベクトルの族は短すぎることができない」が、定理 C の原型である。
+
+\begin{definition}[ひねり付きの格子]\label{def:TL}
+複素線形空間 $V$ と、ひねりの集合 $T$（自明なひねり $1$ を含む）について、\textbf{ひねり付きの格子}とは、次の組である。
+\begin{enumerate}[nosep]
+  \item ひねり $\vartheta$ ごとに、内積空間 $H_\vartheta$ と線形写像 $\Theta_\vartheta : V \to H_\vartheta$（持ち上げ）。
+  \item 素数 $l$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組ごとに、$H_\vartheta$ の中の「$\iota$ で整なベクトル」の加群。素数ごとに別々に与える。
+  \item 各素数 $l$ について、「$l$ で許される」ひねりの指定。
+  \item 整の両立：$\vartheta$ が $\iota$ の素数で許されるなら、$\bar\iota$ で整なベクトルと $\iota$ で整なベクトルの内積は $\iota$ で整。
+  \item 自明なひねりの空間 $H_1$ に、内積が有理数の行列で書ける座標。
+\end{enumerate}
+$y \in V$ が $\iota$ で整とは、$\iota$ の素数で許されるすべての $\vartheta$ で $\Theta_\vartheta y$ が整なこと。$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1 y\|_\sigma^2$ は、$\Theta_1 y$ の座標に $\sigma$ を当てて、有理数のグラム行列で測った長さ。
+\end{definition}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:109}（\lean{TwistedLattice}）
+
+\begin{definition}[余体積と指数]\label{def:covol}
+族 $y = (y_i)$ について、
+\begin{itemize}[nosep]
+  \item \textbf{余体積が $c$ 以下}（\lean{CovolumeLe}）：すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\Theta_1 y$ のグラム行列式（座標に $\sigma$ を当てたもの）の絶対値が $e^c$ 以下。無限素点での大きさ。ひねらない $\Theta_1$ だけで測る。
+  \item \textbf{指数が $\delta$ 以下}（\lean{IndexLe}）：各 $\iota$（素数 $l$）で、整な成分の行列 $u$ が $y$ を $\iota$ で整なベクトルに移し、その損失 $e_l \ge 0$（行列式の付値）が $\sum_l e_l\log l \le \delta$ を満たす。有限素点での分母。行列はひねりによらない。
+\end{itemize}
+\end{definition}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:159, 275}
+
+\begin{definition}[目標の格子]\label{def:target}
+$V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\ref{sec:threekinds}）として、
+\begin{itemize}[nosep]
+  \item 持ち上げは、格子の持ち上げ $\Theta_\vartheta$（下の鎖。\ref{sec:threekinds} の (1)）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
+  \item $\vartheta$ が $l$ で許される $\iff$ $\vartheta$ のモジュラスのノルムが $l$ と素。
+  \item $\iota$ で整なベクトル：値が $\iota$ で整な保型形式。
+  \item 自明なひねりの座標：類の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。
+\end{itemize}
+\end{definition}
+\leanat{New/Reduction/IntegralTargetForms.lean:64}（\lean{targetLattice}）
+
+内積は、$\varphi = \Theta_1 y$ について $\|\varphi\|^2 = \sum_c\langle\varphi(g_c), \varphi(g_c)\rangle$。ペテルソン内積の有限版である（\ref{sec:finitesum}）。
+
+\paragraph{高さ。}この章の評価は、\textbf{高さ}の言葉で述べる（\lean{HeightLe}、\src{New/Reduction/Lattices/Heights.lean:41}）。$\iota$ ごとに複素数を一つ与えた族 $(y_\iota)$ の高さが $c$ 以下とは、$0$ でない数 $H$ と実数 $h_\infty$、$h_l \ge 0$ があって、
+\begin{itemize}[nosep]
+\item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\log|\sigma H| \le h_\infty$、
+\item すべての $\iota$（素数 $l$）で $v_\iota(H y_\iota) \ge -h_l$、
+\item $h_\infty + \sum_l h_l\log l \le c$
+\end{itemize}
+となること。無限素点での大きさと、有限素点での分母を、合わせて測る量である。$0$ でない代数的数の高さは $0$ 以上（積公式）。
+
+\interp 素数ごとの局所的な整の構造と、各共役でのエルミート計量を並べたもので、数の整数環の上の、計量付きの格子にあたる。ファイルの関連文献は Bost（2001）と Laurent（1994、補間行列式）。使うのは、高さと積公式だけである。
+
+\subsection{骨組み：積公式と、素数ごとのひねり}\label{sec:lbframe}
+
+下界の議論の骨組みを、上界の章（\ref{sec:ubframe}）と同じように、段ごとに並べる。
+
+\paragraph{段 0：積公式だけでは、下界は $0$。}ひねらないグラム行列式 $\mathrm{Gram}(1)$ の、無限素点での大きさが余体積 $c$ である。これが各素数で整であることしか分からなければ、積公式からは $c + 2\delta \ge 0$ しか出ない（「整数は $1$ 以上」）。
+
+\paragraph{段 1：素数ごとに、ひねりを一つ選ぶ。}各 $\iota$（素数 $l$）に、$l$ で許されるひねり $\vartheta_\iota$ を一つ選び、
+\[
+  \mathrm{Gram}(1) = \mathrm{Gram}(\vartheta_\iota)\cdot\frac{Z(1)}{Z(\vartheta_\iota)}\cdot(\text{基底に補う分の因子})
+\]
+と分ける。$Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta)$ は、持ち上げ $\Theta_\vartheta$ の\textbf{体積}（\lean{chainDeterminant}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item $\mathrm{Gram}(\vartheta_\iota)$ は、格子の定義により、$\iota$ で整（指数の分を除く）。
+\item だから、\textbf{体積の比 $Z(1)/Z(\vartheta_\iota)$ が $\iota$ で大きく割り切れれば}、$\mathrm{Gram}(1)$ も $\iota$ でそれだけ割り切れ、積公式から大きな下界が出る。
+\item $\vartheta_\iota = 1$ を選ぶと比は $1$ で、何も得られない。
+\end{itemize}
+\interp ひねりは、同じ保型形式を素数 $l$ で測る別の物差しである。ひねった物差しで整なら、ひねらない側の体積は、体積の比の分だけ $l$ で小さい。
+
+\begin{lemma}[素数ごとのひねり]\label{lem:covol}
+$L$ をひねり付きの格子（持ち上げは単射）、$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\vartheta_\iota$ を $\iota$ の素数で許されるひねりとする。
+\begin{itemize}[nosep]
+  \item $y$ の余体積が $c$ 以下、指数が $\delta$ 以下、
+  \item $\gamma(\vartheta) \ne 0$ で、$\gamma(\vartheta)\Theta_\vartheta z_i$ は、$\vartheta$ が許される素数の上のすべての $\iota$ で整、
+  \item $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$、
+  \item 族 $|\gamma(\vartheta_\iota)|^{-2}$ と $Z(1)/Z(\vartheta_\iota)$ の高さが、それぞれ $b_{\mathrm{denom}}$、$b_{\mathrm{volume}}$ 以下
+\end{itemize}
+とする。このとき
+\[
+  c + 2\delta + n'(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{volume}} \ge 0 .
+\]
+\end{lemma}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:477}（\lean{covolume_add_index_nonneg}）
+
+\paragraph{段 2：四つの材料を入れる。}定理 C は、この補題に次の四つを入れて出す。
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{補助の保型形式}（\lean{exists_span_isAuxiliaryForm_eq_top}、\src{New/Determinant/Twist/LongForms.lean:59}）：族 $y$ を基底に補う $z_i$。定数倍すればすべてのひねりで整で、ひねらない持ち上げの共役のノルムの二乗が $\exp(2x_1^2b^2)$ 以下。補う本数は $n' \le 4d/b^2$ と少ないので、その費用は誤差に収まる。
+\item \textbf{素数ごとのひねりの族}（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:517}）：\ref{sec:goodtwists} で述べる、良いひねりの族。
+\item \textbf{持ち上げの単射性}（\lean{injective_lift_targetLattice}）。
+\item \textbf{体積の比の高さ}（\lean{heightLe_chainDeterminant_one_div}）：$Z(1)/Z(\vartheta_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。\textbf{主項 main は、ここから出る。}
+\end{enumerate}
+
+\paragraph{段 3〜5：体積の比を、$L$ 値の比まで分ける。}体積の比の高さ（材料 4）は、三段で出す（\ref{sec:volratio}）。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}}
+\toprule
+段 & 何を何に分けるか & 使うもの \\
+\midrule
+3 & 鎖 $Y_0 \to \cdots \to Y_m$ の体積の比を、一本ずつの持ち上げ $W_j \to V_j$ の体積の比の積に & 持ち上げと逆向きの持ち上げ、交換の関係（\ref{sec:bessel}）。スカラーは $L$ 値の比 \\
+4 & 一本の持ち上げの体積の比を、ヘッケ値の積の比に & 比較作用素。良いひねりの分母の条件 \\
+5 & ヘッケ値の積の比を、主な組の $L$ 値の比（と、分岐した組の比）に & 階数 $1$ の持ち上げのノルム $=$ $L$ 値（\ref{sec:rankone}、②） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{段 6：主な組の $L$ 値の比を、jet の評価で測る。}主な組の $L$ 値の比の逆数の高さは、$6\cdot\mathrm{budget} - \mathrm{dir}$ 以下（補題~\ref{lem:mainpair}）。ここで
+\[
+  \mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr),\qquad
+  \mathrm{budget} = \frac{fa(\log b)^3}{mk}
+\]
+（\lean{directionAmount}、\lean{denominatorBudget}）。$\mathrm{dir}$ のうち、
+\begin{itemize}[leftmargin=*,nosep]
+\item 大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は、ひねらない $L$ 値の大きさから。\textbf{②}（\ref{sec:e2}）。
+\item 整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は、ひねった持ち上げと試験形式の対が、予測より多くは割り切れないことから。\textbf{④}（\ref{sec:e4}）。
+\end{itemize}
+
+\paragraph{段 7：数える。}$m$ 本の持ち上げ $\times$ $k/2$ 個の主な組 $\times$ 二乗で、$mk\cdot\mathrm{dir} = \mathrm{main}$ になる。
+
+\paragraph{上界の骨組みとの違い。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+ & 上界（\ref{sec:ubframe}） & 下界 \\
+\midrule
+対象 & 源の保型形式一つの、合成持ち上げの値 & 持ち上げを線形写像と見たときの体積（行列式） \\
+jet にたどり着く道 & 鎖の値を、核の行列の積の有限和に展開する（等式） & 体積 $\to$ 一本ずつの体積 $\to$ ヘッケ値 $\to$ $L$ 値 $\to$ 階数 $1$ の持ち上げのノルム \\
+$m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の積に分ける \\
+jet の評価 & ①（大きさは高々）、③（付値は少なくとも） & ②（大きさは等式）、④（付値は高々） \\
+現れる行 & 長い行と短い行 & 短い行だけ \\
+誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同が少ない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{体積の比を、三段に分ける}\label{sec:volratio}
+
+\begin{lemma}[体積の比]\label{lem:volratio}
+ひねりの族 $\vartheta_\iota$ が小さい比を持ち（\lean{HasSmallRatios}）、$1 \le j \le m$ で、一本の持ち上げの体積の比 $Z_j(1)/Z_j(\vartheta_\iota^j)$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下なら、$Z(1)/Z(\vartheta_\iota)$ の高さは $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。
+\end{lemma}
+\leanat{New/Determinant/Twist/LongForms.lean:180}（\lean{heightLe_chainDeterminant_one_div}）
+
+\paragraph{段 3：鎖を、一本ずつに分ける。}
+\[
+  \frac{Z(1)}{Z(\vartheta)} = (\text{スカラー})^{-d}\cdot\prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta^j)}
+\]
+（\lean{exists_chainDeterminant_one_div_eq}、162 行。材料は \src{New/Determinant/Chain/NormOfChain.lean}）。$Z_j$ は、一本の持ち上げ $W_j \to V_j$（\ref{sec:threekinds} の (3a)）を良い保型形式に制限したものの体積（\lean{liftDeterminant}）。スカラーは、$\vartheta$ のモジュラスのノルムの冪と、$1 \le i < j \le m$ についての $L$ 値の比の積（\lean{quotientRatio}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 鎖の $j$ 本目の持ち上げは $\vartheta^j$ でひねられるので、$j$ 番目の因子は $\vartheta^j$ での比になる。$m$ 重のひねり（$\vartheta, \dots, \vartheta^m$ がどれもひねり）が要るのは、このため。
+\item 使う道具（注釈から）：持ち上げと降下の「三角形」、正方形の可換性（上がって下がる $=$ 下がって上がる、$L$ 値の因子を除く）、交換の恒等式（Siegel--Weil 型）。中身は読んでいない。
+\end{itemize}
+
+\paragraph{段 4：一本の持ち上げ。}ひねりによらないテータ級数から\textbf{比較作用素} $U_\vartheta$ を作ると、ひねりによらない $C \ne 0$ で
+\[
+  Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = C\cdot(\text{ヘッケ値の積の比})^d
+\]
+となる。$\det(\mathrm{pr}\,U_\vartheta)$ は、$\vartheta = 1$ では無限素点で小さく、$\vartheta = \vartheta_\iota^j$ では $\iota$ で大きすぎない（持ち上げへの射影の分母で抑える。良いひねりの条件を使う）。結果が \lean{heightLe_liftDeterminant_ratio}（\src{New/OneLift/LiftVolumeHeight.lean:729}）。中身は読んでいない。
+
+\paragraph{段 5：ヘッケ値の比。}ヘッケ値の積は、$k/2$ 個の\textbf{主な組}（\ref{sec:e2}）の $L$ 値の比の二乗と、分岐した組の比に分かれる（\lean{exists_heckeValueProd_eq_mul_prod_ratio}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:1025}）。分岐した組の比は、良いひねりの条件で抑える。主な組の比が、次の節。
+
+\subsection{主な組の $L$ 値の比：四つの因子}\label{sec:mainpair}
+
+\begin{lemma}[主な組の比]\label{lem:mainpair}
+良いひねりの族 $\vartheta_\iota$ と、$j$ 本目の持ち上げの主な組 $p = (\nu, z)$ について、比 $|L(z, (\nu\vartheta)^{-1})|/|L(z, \nu^{-1})|$ の、$\vartheta = \vartheta_\iota^j$ での逆数の族は、高さが $6\cdot\mathrm{budget} - \mathrm{dir}$ 以下。
+\end{lemma}
+\leanat{New/OneLift/HeckeValues/TwistedValueHeights.lean:860}
+\begin{Verbatim}
+theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
+    (j : D.LiftIndex) (p : D.CriticalPair) (hp : p.IsMainPair j) :
+    HeightLe (6 * D.denominatorBudget - D.directionAmount) fun ι : PrimePadicIso ↦
+      (p.ratio ((θ ι).powTwist j))⁻¹ := by
+\end{Verbatim}
+
+$L$ 値は、階数 $1$ の持ち上げのノルムの二乗（\ref{sec:e2}）なので、比は $\|\varphi_1\|^2/\|\varphi\|^2$ の形（$\varphi_1$ はひねらない持ち上げ、$\varphi$ はひねった持ち上げ）。証明は、逆数の比を四つの因子に分けて、高さを足す。
+\[
+  \frac{L(z, \nu^{-1})}{L(z, (\nu\vartheta)^{-1})}
+  = N(Q)^{\ast}\cdot\underbrace{\|\varphi_1\|^2}_{(1)}\cdot\underbrace{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{(2)}\cdot\underbrace{\rho^{-2}}_{(3)}\cdot\underbrace{\frac{\rho^2}{\langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle}}_{(4)}
+\]
+$\Xi$、$\Xi'$ は $\iota$ とその共役での試験形式、$\mathrm{pr}$ は $\varphi$ の直線への射影、$\rho$ は分岐した組の比。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+因子 & 高さ & 何から & 補題 \\
+\midrule
+(1) & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & ひねらない $L$ 値は\textbf{大きい}（②） & \lean{heightLe_norm_trivialLift_sq} \\
+(2) & $\mathrm{budget}$ & 合同が少ない（良いひねり） & 良いひねりの分母の条件 \\
+(3) & $2x_1$ & 分岐した組の比（良いひねり） & 良いひねりの比の条件 \\
+(4) & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & 対は、予測\textbf{より多くは割り切れない}（④） & \lean{exists_isTestForm_le_norm_inner_trivialLift} \\
+\midrule
+和 & $6\cdot\mathrm{budget} - \mathrm{dir}$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+（和が合うのは、$2x_1 \le 2\cdot\mathrm{budget}$ として。）
+
+\paragraph{因子 (1)：② を、高さの上界にする。}使うのは、\textbf{主な組}（\lean{IsMainPair}、\src{New/Determinant/Twist/FitTwists.lean:124}。鎖の $j$ 本目の持ち上げに対応する組で、$m < z \le r$、$w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$）である。
+\begin{itemize}[leftmargin=*]
+\item 主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にある（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。つまり \textbf{短い行}（\ref{sec:weight}）である。長い行（長さ $a$）は、ここには現れない。
+\item 定理の定数 $c_\sigma$ は未知だが、同じ階数の、空の行を持つ組と比べると消える。空の行を持つ組のほうは、整数性と、共役の大きさの上界（\lean{norm_map_integralAlgebraicPart_le}。一つの核の値の評価に ① を使う）が分かっている。
+\item 結果：主な組の $\|\varphi\|^2$ の高さ（\lean{HeightLe}。すべての共役の大きさと、すべての素数での付値を合わせた量）は
+\[
+  \frac{fa(\log b)^3}{mk} - \sum_\tau s_\infty\bigl(w(\tau)\bigr)
+\]
+以下（\lean{heightLe_norm_trivialLift_sq}、469 行）。
+\end{itemize}
+右辺の $-\sum_\tau s_\infty(w(\tau))$ が、主項 $\mathrm{main} = mk\sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ の大きさの部分 $s_\infty(w(\tau))$ を、下界の側で与える。なお、下界が ① に依存する道の一つは、ここ（空の行を持つ組の核の値の評価）である。
+
+\paragraph{因子 (4)：④ と、試験形式との対。}④ は、次のように使われる（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}）。
+\begin{itemize}[leftmargin=*]
+\item ② の持ち上げの行き先の階数 $2z$ の添字を、四つのブロック（$12$ 個、$4$ 個、$4$ 個、$2z - 20$ 個。\lean{RankOneIndex}）に分ける。
+\item \textbf{試験形式}（\lean{IsTestForm}）：$l$ の上で整で、「偽の持ち上げ」と直交する保型形式。四つのブロックの上の類の和から作る。
+\item 試験形式 $\Xi$ と、主な組の（ひねった）持ち上げ $\varphi$ の対 $\langle\Xi, \varphi\rangle$ は、\textbf{最初のブロック（$12$ 個）の上の微分の和}に、ほかの三つのブロックの上の、空の行を持つ組の値を掛けたものになる。最初のブロックの微分の付値を上から抑えるのが ④。空間が $\mathrm{Hom}(E, E^{12})$ なのは、このブロックのため。
+\item 結果（\lean{exists_isTestForm_le_norm_inner_trivialLift}、700 行）：すべての素数 $l$ と、モジュラスが $l$ と素なひねり $\vartheta$ について、$v_l\langle\Xi, \varphi\rangle \le v_l(c_0\cdot\rho) + S_l$ となる試験形式がある（$\rho$ は $L$ 値の比、$c_0$ は共役が抑えられた一つの数）。
+\item これと、$\varphi$ の直線への射影の分母の評価から、ひねった持ち上げのノルムの二乗の付値が上から抑えられ、$L$ 値の比の逆数の高さが $6\cdot fa(\log b)^3/(mk) - \mathrm{dir}$ 以下になる（\lean{heightLe_inv_ratio}、860 行。$\mathrm{dir} = \sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ は \lean{directionAmount}）。
+\end{itemize}
+つまり、主項の一方向分 $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（\ref{sec:e2}）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る。
+
+\paragraph{② と ④ は、同じ対象を二つの側から測る。}因子 (1) は、ひねらない持ち上げ $\varphi_1$ のノルムを、無限素点で測る（②）。因子 (4) は、ひねった持ち上げ $\varphi$ と試験形式の対を、有限素点で測る（④）。上界で、同じ合成持ち上げを ① が無限素点で、③ が有限素点で測るのと、同じ形である。違いは、上界では「大きさは高々、付値は少なくとも」、下界では「大きさは少なくとも、付値は高々」と、向きが逆なことである。
+
+\subsection{良いひねりと、ガロア表現}\label{sec:goodtwists}
+
+\begin{definition}[良いひねりの族]
+各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$ を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\vartheta_\iota$ のモジュラスのノルムは $l$ と素。
+\item $1 \le j \le m$ と、すべての分岐した組について、$\vartheta_\iota^j$ とその逆での $L$ 値の比の逆数の族の高さが $x_1$ 以下。
+\item $1 \le j \le m$ について、$\vartheta_\iota^j$ での、持ち上げへの射影の分母（合同数）の対数の、素数についての和が $\mathrm{budget}$ 以内（\lean{IsDenominatorBound}）。
+\end{enumerate}
+(i) と (ii) だけを満たすとき、\textbf{小さい比を持つ}という（\lean{HasSmallRatios}）。
+\end{definition}
+\leanat{New/Determinant/Twist/FitTwists.lean:218, 229}
+
+良いひねりの族が存在すること（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:517}）が、下界のもう一つの柱である。四つの因子の表の (2) と (3) を与える。
+
+\paragraph{なぜガロア表現か（注釈とファイルの題から）。}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Ribet の方法}：ひねった持ち上げと、ほかの保型形式の、$l$ を法とする合同から、ガロア表現の拡大の類（セルマー群の元）が作れる。セルマー群が小さければ、合同数は小さい。そのために、保型形式に付くガロア表現と、$l$ でのクリスタリンの条件が要る（\src{New/Congruences}）。
+\item \textbf{ひねりでセルマー群を小さくする}：新しい素数で分岐するひねりで、$\vartheta, \dots, \vartheta^m$ のどれでもセルマー群を小さくし、$L$ 値の比も $l$ でほとんど割り切れないようにする（注釈は Mazur--Rubin、Kriz--Nordentoft、Hida を挙げる）。
+\end{enumerate}
+\interp $L$ 値・合同数・セルマー群の結びつきは、Bloch--Kato 型である。主項は $L$ 値の比から出て、合同の分母がその得を食わないことを保証するのが、ガロア表現の役割と読める。
+
+\paragraph{ガロア表現は、ここからだけ入る。}依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、$p$ 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に \lean{exists_isRegularFamily} 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、\textbf{良いひねりの族が存在することを示すためにだけ}使われている。
+
+\paragraph{使う既知の理論。}ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler--Shimura）、スキームのコホモロジー（エタール、底変換）、$p$ 進比較定理、$p$ 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。\interp これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが $l$ でクリスタリンであることを示すための土台である。
+
+\subsection{部品と、① への二つの道}\label{sec:lbparts}
+
+\paragraph{部品（注釈から）。}どの部品も、テータ対応の明示的な恒等式で、ひねりを変えたときの変化を $L$ 値に押し込める種類の議論である。中身は読んでいない。
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{鎖を分ける}（段 3）：持ち上げと降下の三角形、正方形の可換性、交換の恒等式、有限環の上の線形代数。
+\item \textbf{一本の持ち上げ}（段 4）：比較作用素 $U_\vartheta = \mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$。$Q$ の外で整、$\vartheta = 1$ で短い、偽の持ち上げに直交。
+\item \textbf{ヘッケ値の比}（段 5、6）：階数 $1$ の持ち上げのノルム $=$ $L$ 値、② と ④。
+\item \textbf{補助の保型形式}（材料 1）：二つのユニタリ群の格子の中の経路（\ref{sec:threekinds} の最後に挙げた、添字が三つの空間の族と、補助形式の核）。曲がり一回が正方形一つ（$L$ 値の比を一つ払う）にあたる。
+\item \textbf{まとめ}：積公式（補題~\ref{lem:covol}）。
+\end{enumerate}
+
+\paragraph{下界は、① にも依存する。}下界の定理 C の依存の閉包には、jet の評価 ①（大きさの上界）も入る。道は二つある（HTML の節「下界 C と ① の間」）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{補助の保型形式}：補助の保型形式のひねらない持ち上げが短いこと（材料 1 の、ノルムの上界）を示すのに、補助形式の核の値を ① で抑える。
+\item \textbf{空の行を持つ組}：② の定数を消すために比べる、空の行を持つ組の核の値を ① で抑える（上の因子 (1)）。
+\end{itemize}
+どちらも「何かが大きすぎないこと」を言う所で、主項を出す所ではない。主項の大きさの部分を下界で与えるのは ② である。
 
 % ---------------------------------------------------------------------------
 \section{主不等式}\label{ch:main}
