@@ -63,7 +63,7 @@
 \toprule
 流れ & 中身 \\
 \midrule
-③ $\to$ A(b) & ③（標準データの jet の付値）$\to$ 持ち上げ一本 $\to$ \textbf{衝突だけが失う}（定理 5。jet の勘定を素数の和 $\mathrm{gain}_p$ に翻訳する）$\to$ 鎖 $\to$ 衝突と例外的な素数の処理 $\to$ \textbf{合成持ち上げの整除性}（定理 6。中間点）$\to$ $c_B$ で割っても整 $\to$ A(b)（指数） \\
+③ $\to$ A(b) & ③（標準データの jet の付値）$\to$ 持ち上げ一本 $\to$ \textbf{衝突だけが失う}（定理~\ref{thm:only}。jet の勘定を素数の和 $\mathrm{gain}_p$ に翻訳する）$\to$ 鎖 $\to$ 衝突と例外的な素数の処理 $\to$ \textbf{合成持ち上げの整除性}（定理~\ref{thm:err}。中間点）$\to$ $c_B$ で割っても整 $\to$ A(b)（指数） \\
 ① $\to$ A(a) & ①（jet の大きさ）$\to$ 合成持ち上げの大きさ $\to$ $c_B$ で割ると大きさが減る $\to$ A(a)（短い形式）。ここで $\mathrm{rem}$ が式として現れる \\
 B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメント）。① も ③ も使わない \\
 組み合わせ & A(a)・A(b)・B から、短く・整で・十分な数の形式の族を選び、余体積と指数の上界にする（上界の不等式）。下界と比べて主不等式 \\
@@ -71,10 +71,10 @@ B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメ�
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item \textbf{中間点は定理 6（合成持ち上げの整除性、\lean{exists_err_gaugeLe_compositeLift}）}。③ の側の議論はすべてここに集まり、上界の側はここから先だけを使う。
-\item \textbf{一番の要は定理 5（衝突だけが失う、\lean{le_divisibilityBound}）}。③ が与える予測される整除性 $D$（図形の列と相手の素点の列の数。表現論の量）を、素数の和の $\mathrm{gain}_p$（重さと素数の冪。解析数論の量）に翻訳する。$\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この翻訳の長い行の項から来る。
+\item \textbf{中間点は定理~\ref{thm:err}（合成持ち上げの整除性、\lean{exists_err_gaugeLe_compositeLift}）}。③ の側の議論はすべてここに集まり、上界の側はここから先だけを使う。
+\item \textbf{一番の要は定理~\ref{thm:only}（衝突だけが失う、\lean{le_divisibilityBound}）}。③ が与える予測される整除性 $D$（図形の列と相手の素点の列の数。表現論の量）を、素数の和の $\mathrm{gain}_p$（重さと素数の冪。解析数論の量）に翻訳する。$\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この翻訳の長い行の項から来る。
 \item \textbf{$\mathrm{rem}$ の数値と根拠}：$\mathrm{rem}$ が式として現れるのは A(a)（① と $c_B$ の算数）で、その数値が意味を持つ（$c_B$ で割っても形式が格子の中に残る）根拠が A(b) の ③。
-\item \textbf{Lean の依存は、この流れより少し広い}：今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理 6 の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。節「依存の確認」）。
+\item \textbf{Lean の依存は、この流れより少し広い}：今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理~\ref{thm:err} の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。節「依存の確認」）。
 \end{itemize}
 
 \tableofcontents
@@ -161,16 +161,83 @@ A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{thm:err}
 
 上界の三つの不等式から、標準データの jet の評価（③）までの道の上にある宣言は 30 個で、三つの根からの道は\textbf{すべて} \lean{exists_err_gaugeLe_compositeLift} を通る（これを除くと届かない。依存グラフで確かめた）。下から順に書く。
 
+\subsection{記号と変数}
+
+この節と次の節で使う記号を、Lean の定義から式で書く（grh）。
+
+\paragraph{データの数。}データ $D$ から決まる次の数を使う。$m$（持ち上げの本数）、$k$（源の階数）、$t$、$n_j = k + j(t+1)$（$j$ 番目の定値空間 $X_j$ の階数）、$f = \#\Phi$（$E$ の無限素点の数）は自然数。$x$、$x_1$、$b$ は自然数の尺度で $a = xb$（長い行の長さ）。$\log b$ は実数。
+
+\paragraph{素数とその記号。}$p$ は素数。
+\begin{itemize}[nosep]
+\item $p$ が\textbf{小さく分解しない}（\lean{IsSmallNonsplit}）：$p < x_1$ かつ $\chi_K(p) \ne 1$（$K = \mathbb{Q}(\sqrt{-d})$ で惰性か分岐）。
+\item $\pi_p$：惰性なら $p$、$p = d$ なら $\sqrt{-d}$。$v(\pi_p)$（\lean{piPrimeValuation}）はその $p$ 進の付値（$v(p) = 1$）：惰性で $1$、$p = d$ で $1/2$。
+\item $I_p$（\lean{positivePartnerExponents}）：正の指数 $e$ の集合。惰性なら正の奇数、$p = d$ なら $e \ge 1$ のすべて、分解すれば空。
+\item $\rho_p$（\lean{varpiValuation}）：惰性で $1/(p^2-1)$、$p = d$ で $1/(2p-2)$。$\gamma_p = 1/(p-1) - \rho_p$（\lean{gammaPrime}）。惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。$\gamma_p = v(\pi_p)\sum_{e\in I_p}p^{-e}$ が成り立つ（惰性なら $\sum_{e\ \text{奇数}}p^{-e} = p/(p^2-1)$）。
+\end{itemize}
+
+\paragraph{無限素点。}$\Phi$ は $E$ の無限素点の集合（$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される群）。$\Phi_a \subset \Phi$ は a-place の集合（類が $1 \bmod q_0$）。素点 $\tau$ と $e$ について、相手 $\tau' = -p^e\tau$ は $-p^e$ の類が名指す素点を $\tau$ に掛けたもの（\lean{Parameters.partner}、\lean{placeOfInt}）。重さ $\kappa(\tau)$（\lean{weight}）は b-place で $b = a/x$、それ以外で $a/x_1$。$S \subset \Phi$ は無限素点の有限集合（目印を付けて長い行を除く素点。普通の素数では $S = \emptyset$）。
+
+\paragraph{重さの図形（ヤング図形）。}持ち上げ $X_j \to X_{j+1}$ で使う代数的な表現の最高ウェイトを、素点 $\tau$ ごとのヤング図形で表し、高さ $h$ の列の数 $c_\tau(h)$（\lean{columnCount}）で与える（\texttt{mainineq-grh.pdf} の「言葉：a-place と長い行」）：
+\[
+  c_\tau(1) = \begin{cases} a & (\tau\in\Phi_a)\\ 0 & (\tau\notin\Phi_a)\end{cases},\qquad
+  c_\tau(k) = \kappa_1(\tau) - \lfloor (k+t+1)/2\rfloor,\qquad
+  c_\tau(h) = \Delta - (t+1)\ \ (h > k,\ h \equiv k \bmod t+1),
+\]
+ほかの $h$ では $0$（$\kappa_1(\tau) = \kappa(\tau) + \tfrac32\Delta$、$\Delta$ は間隔）。高さ $1$ の $a$ 本の列が\textbf{長い行}（第 1 行だけにある長さ $a$ の部分）。図形を高さ $N$ 未満で読み、次の数を使う（\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}、\lean{boxes}）：
+\[
+  a_\tau = c_\tau(1),\qquad a'_\tau = \sum_{\substack{h < N\\ h \ne 1}} c_\tau(h),\qquad l_\tau = \sum_{\substack{h < N\\ h \ne 1}} h\,c_\tau(h),\qquad B(c) = \sum_\tau\sum_{h<N} h\,c_\tau(h).
+\]
+$a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の数、$B$ は箱の総数。$S$ の素点の長い行を除いた図形を $c^S$ と書く（\lean{eraseHeightOne}：$c^S_\tau(1) = 0$（$\tau\in S$）、ほかは $c$ と同じ）。
+
 \subsection{(1) 持ち上げ一本：③′}
-分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた $X_j \to X_{j+1}$ の持ち上げは、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（\lean{mem_raises_neg_divisibilityBound}、\src{UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:62}）。
-\begin{definition}[整除性の下界]
-$\mathrm{divisibilityBound}(p, j, S)$（\lean{divisibilityBound}、\src{JetExponent.lean:51}）：高さ $n_{j+1}$ 未満の重さの図形 \lean{columnCount} から、$S$ の素点の高さ $1$ の列（長い行）を除いたものの予測される整除性 $D$（\texttt{estimate3.pdf}）に、除いた箱ごとに $\gamma_p$ を足し、$f n^3(1 + \log_p\max(B, 1))$ を引いたもの。
+
+\begin{definition}[予測される整除性]\label{def:D}
+図形 $c$（高さ $N$ 未満で読む）と相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について（\lean{predictedDivisibility}、\src{New/Derivatives/Divisibility/Count.lean:415}）
+\begin{align*}
+  D_p(c, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
+  &\quad - [p = d]\,\frac12\sum_{\tau}\Bigl(\min(a_\tau, a_{-\tau} + a'_{-\tau}) + a'_\tau + \min(l_\tau, l_{-\tau})\Bigr).
+\end{align*}
+$[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。
 \end{definition}
-これは ③′（\lean{mem_raises_predictedDivisibility}）をこの持ち上げの核に当てたもの。核のデータ（整な真空の平行移動）は標準データに入る（\lean{IsWeakChainDatum.translateDatum_mem_standardData}）。
+
+\begin{definition}[整除性の下界]\label{def:divb}
+$p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として（\lean{divisibilityBound}、\src{New/UpperBound/Divisibility/JetExponent.lean:51}）
+\[
+  \mathrm{divisibilityBound}(p, j, S) = D_p(c^S, n) + \gamma_p\bigl(B(c) - B(c^S)\bigr) - f\,n^3\bigl(1 + \log_p\max(B(c), 1)\bigr).
+\]
+第 1 項は長い行を除いた図形の予測される整除性、第 2 項は除いた箱一つあたり $\gamma_p$、第 3 項は誤差。
+\end{definition}
+
+分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた $X_j \to X_{j+1}$ の持ち上げは、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（\lean{mem_raises_neg_divisibilityBound}、\src{UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:62}）。これは ③′（\lean{mem_raises_predictedDivisibility}）をこの持ち上げの核に当てたもの。核のデータ（整な真空の平行移動）は標準データに入る（\lean{IsWeakChainDatum.translateDatum_mem_standardData}）。
+
+\paragraph{jet はどこにいるか。}定義~\ref{def:divb} の数そのものには jet は出てこない。jet は「この数だけ割り切れる」という主張の中にいる：③ は、標準データのテータ級数の jet を、図形 $c$ の小行列式の積 $P_y$（\lean{minorProd}。図形の列ごとの小行列式。重さ $c$ の表現の座標に当たる）に沿って取ったものの付値が $D_p(c, n) - (\text{誤差})$ 以上だと言い、③′ はそれを持ち上げのゲージの言葉に直す。持ち上げの核の値は、こういう jet の行列（図形 $c$ の詰め方で添字づけた行列）だからである。
+
+\paragraph{なぜヤング図形が出てくるか。}\interp 上界で使う形式は、定値ユニタリ群の上の代数的保型形式で、値は既約な代数的表現にとる。その最高ウェイトがヤング図形 $c$ で、持ち上げの核はその表現の間の写像になる。jet をどの多項式に沿って取るか（図形の列ごとの小行列式）も、予測される整除性の形（列の数 $a_\tau$、$a'_\tau$ と箱の数 $l_\tau$）も、図形で決まる。長い行（a-place の高さ $1$ の $a$ 本の列）は、この図形の中で a-place にだけ置いた特別な部分で、jet の階数 $a$ と、$\mathrm{rem}$ の長さ $a$ に当たる。
 
 \subsection{(2) 衝突だけが失う：jet の勘定から素数の和へ}
+
+\begin{definition}[衝突と、その和]
+$S \subset \Phi$ について、組 $(\tau, e)$ が \textbf{$S$ の外の衝突}（\lean{IsCollision}、\src{UpperBound/Size/ShortColumns.lean:121}）とは
+\[
+  e \in I_p,\qquad \tau \in \Phi_a\setminus S,\qquad -p^e\tau \in \Phi_a\setminus S
+\]
+となること（$\tau$ も相手も、目印の外の a-place）。衝突の和（\lean{collisionSum}）は
+\[
+  \mathrm{collisionSum}_p(S) = \sum_{(\tau, e):\ S\ \text{の外の衝突}} \frac{a}{p^e}.
+\]
+\end{definition}
+
+\begin{definition}[素数の和の局所部分と利得]
+$y \ge 0$、$\sigma\in\Phi$ について（\lean{localPrimeSum}、\lean{gain}、\src{ShortColumns.lean}）
+\[
+  s_p(y, \sigma) = v(\pi_p)\sum_{e\in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+,\qquad
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau\in\Phi_a}s_p(a, \tau) + k\sum_{\sigma\in\Phi}s_p(\kappa(\sigma), \sigma)\Bigr).
+\]
+$s_p$ を $2\log p$ 倍して $p$ について足すと、素数の和 $s_{\mathrm{fin}}$ になる（\lean{two_mul_sum_gain_mul_log}）。
+\end{definition}
+
 \begin{theorem}[衝突だけが失う]\label{thm:only}
-$p < x_1$ が分解せず、$j < m$、$S$ を無限素点の集合とすると
+$p$ を素数で $p < x_1$、$\chi_K(p) \ne 1$ とし、$j < m$ を自然数、$S \subset \Phi$ を無限素点の有限集合とする。このとき
 \[
   \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{f a(\log b)^2}{m p}.
 \]
@@ -183,17 +250,20 @@ lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset
         D.f * D.logB ^ 2 * (D.a / p) / D.m ≤
       D.divisibilityBound p j S
 \end{Verbatim}
-ここで
+左辺は図形の言葉（列と箱の数、相手の素点の列の数）、右辺は素数の和の言葉（重さ $\kappa$ と $p^e$）。
+
+\paragraph{証明の道具（\textsf{JetExponent.lean} の補題の主張から）。}中身は図形の列の数と重さの比べだけの初等的な不等式で、jet も素数の分布も使わない。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{低い列は重さを写す}（\lean{lowColumns_lowBoxes_bounds}）：$j < m$ のとき、各素点 $\sigma$ で、低い列の箱の数 $l_\sigma$ は $k\,\kappa(\sigma)$ 以上 $k\,\kappa(\sigma) + x^{60}$ 以下、低い列の数 $a'_\sigma$ は $\kappa(\sigma) + x^{60}$ 以下。つまり図形は、ほかの行の長さが重さ $\kappa$ になるように作ってある。
+\item \textbf{長い行の項}（\lean{posPart_sub_weight_le_posPart_longRow}）：a-place $\tau$ と $e \in I_p$ について
 \[
-  \mathrm{gain}_p = m\Bigl(\sum_{\tau\in\Phi_a} s_p(a, \tau) + k\sum_\sigma s_p(\kappa(\sigma), \sigma)\Bigr),\qquad
-  s_p(y, \sigma) = v(\pi_p)\sum_{e \in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+
+  \bigl(a/p^e - \kappa(\tau')\bigr)_+ \le \bigl(L_\tau/p^e - L_{\tau'} - a'_{\tau'}\bigr)_+ + x^{60} + \bigl[\tau\in S\ \text{または}\ (\tau, e)\ \text{が衝突}\bigr]\,\frac{a}{p^e}.
 \]
-（\lean{gain}、\lean{localPrimeSum}、\src{UpperBound/Size/ShortColumns.lean}）、$\mathrm{collisionSum}_p(S)$ は、$\tau$ と $-p^e\tau$ がどちらも $S$ の外の a-place である組 $(\tau, e)$ についての $a/p^e$ の和（\lean{collisionSum}）。
-\begin{itemize}[leftmargin=*]
-\item \textbf{ここが、jet の勘定が素数の和に出会う所}。左辺の $D$ は「図形の列と相手の素点の列の数」で書かれ、右辺の $\mathrm{gain}_p$ は「重さ $\kappa$ と素数の冪 $p^e$」で書かれる。長い行（高さ $1$ の $a$ 本の列）の項 $(a_\tau/p^e - a_{\tau'} - \cdots)_+$ が、相手が a-place でなければ $(a/p^e - \kappa(-p^e\tau))_+$ になる。
-\item 相手も a-place なら、相手にも長い行があって $(a/p^e - a)_+ = 0$ になり、予測の $a/p^e - \kappa(\tau')$ だけ失う。これが衝突で、失う分が $\mathrm{collisionSum}$。
-\item \interp 予測される整除性は図形（表現論）の量、$\mathrm{gain}_p$ は素数の和（解析数論）の量で、この定理がその翻訳。誤差項 $\mathrm{rem}$ の「実際の素数の和」は、ここで長い行の項として入る。
-\end{itemize}
+$L_\tau$ は $S$ の外の a-place で $a$、ほかで $0$（\lean{longRow}）。相手が a-place でなければ $L_{\tau'} = 0$、$a'_{\tau'} \approx \kappa(\tau')$ で、左右がほぼ一致する。相手も a-place なら $L_{\tau'} = a$ で右の第 1 項は $0$ になり、その分 $a/p^e$ を失う（衝突）。
+\item \textbf{低い列の項}：$k\,s_p(\kappa(\sigma), \sigma) \approx v(\pi_p)\sum_e(l_\sigma/p^e - l_{\sigma'})_+$（$l \approx k\kappa$ から）。$-a'_\sigma/p^e$ の項は、除いた箱の $\gamma_p$ と合わせて小さい（\lean{gammaPrime_mul_lowColumns_le}：$\gamma_p\,a'_\sigma \le a/(pm)$）。
+\item \textbf{素点ごとにまとめる}（\lean{localPrimeSum_add_le_mul_tsum_partnerTerm_add}）：素点 $\tau$ の $\mathrm{gain}_p/m$ への寄与 $s_p(a, \tau) + k\,s_p(\kappa(\tau), \tau)$ を、$D_p$ の $\tau$ の項（\lean{partnerTerm}）と衝突の和と小さな項で上から抑える。$p = d$ の補正は \lean{sub_le_predictedDivisibility}。誤差 $x^{60}$ などは $\mathrm{loss}$ の単位 $fa(\log b)^2/(mp)$ に収める。
+\end{enumerate}
+\interp 定理~\ref{thm:only} は「図形をそう作ったので、図形の言葉の整除性が素数の和の言葉に一致する」という確認で、数学の中身は\textbf{図形の作り方}（a-place に長さ $a$ の長い行、ほかの行の長さを重さ $\kappa$ にする）にある。素数の和 $s_p$ の $(y/p^e - \kappa(-p^e\sigma))_+$ と、予測される整除性の $(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が同じ形になるのは、低い列の数が重さ $\kappa$ を写すからである。
 
 \subsection{(3) 鎖：$m$ 本を足す}
 $p < x_1$ が分解しないとき、整な源の形式 $v$ について、$m$ 本の持ち上げの鎖の結合 $\mathrm{restrictedChain}(v)$ は付値 $\ge \mathrm{gain}_p - \mathrm{loss}_p - m\cdot\mathrm{collisionSum}_p(\emptyset)$ を持つ（\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\src{LocalDivisibility.lean:183}）。定理~\ref{thm:only} を $j = 0, \dots, m-1$ について足したもの。$\mathrm{loss}_p = fa(\log b)^2/p$（$p \equiv \pm1 \bmod m$ なら $m$ 倍）。
@@ -259,8 +329,8 @@ B $\to$ ③ & ○ & \textbf{—（消える）} & \textbf{—（消える）} \\
 \end{center}
 \begin{itemize}[leftmargin=*]
 \item \textbf{B $\to$ ③ が消える理由}：B が ③ に届くのは、定理 B の主張に出る $s\mathfrak{p}$（\lean{normalizedPoincare}）の定義の中の $c_B$ が、choose した $\mathrm{err}_p$（\lean{divisibilityError}）を使うからだけ。
-\item \textbf{A(a) $\to$ ③ が残る理由}：道は A(a) $\to$ \lean{log_invGainFactor_le} $\to$ \lean{sum_divisibilityError_mul_log_le} $\to$ 定理 6 $\to \cdots \to$ ③。\lean{sum_divisibilityError_mul_log_le} は定理で、証明の中で \lean{exists_err_gaugeLe_compositeLift.choose_spec} から性質 (c) を取り出す。辺の見方で外せるのは「定義の中で choose する辺」だけで、「定理の証明の中で choose\_spec を使う辺」は普通の定理どうしの依存なので外れない。
-\item \textbf{外せるはずの依存}：定理 6 の証明は $\mathrm{err}_p$ として \lean{allowedLoss} を与え、性質 (c) は \lean{sum_allowedLoss_mul_log_le} として ③ を使わずに示されている。\lean{divisibilityError} を \lean{allowedLoss} に置き換えれば A(a) $\to$ ③ も外れるはず。コードを写した作業用のフォルダで確かめる（\texttt{refactor-ideas.md} の「案 1 への追記 4」）。
+\item \textbf{A(a) $\to$ ③ が残る理由}：道は A(a) $\to$ \lean{log_invGainFactor_le} $\to$ \lean{sum_divisibilityError_mul_log_le} $\to$ 定理~\ref{thm:err} $\to \cdots \to$ ③。\lean{sum_divisibilityError_mul_log_le} は定理で、証明の中で \lean{exists_err_gaugeLe_compositeLift.choose_spec} から性質 (c) を取り出す。辺の見方で外せるのは「定義の中で choose する辺」だけで、「定理の証明の中で choose\_spec を使う辺」は普通の定理どうしの依存なので外れない。
+\item \textbf{外せるはずの依存}：定理~\ref{thm:err} の証明は $\mathrm{err}_p$ として \lean{allowedLoss} を与え、性質 (c) は \lean{sum_allowedLoss_mul_log_le} として ③ を使わずに示されている。\lean{divisibilityError} を \lean{allowedLoss} に置き換えれば A(a) $\to$ ③ も外れるはず。コードを写した作業用のフォルダで確かめる（\texttt{refactor-ideas.md} の「案 1 への追記 4」）。
 \item compact は三つの見方で同じで、A（a と b をまとめた \lean{short_forms}）$\to$ ①・③′、上界の不等式（\lean{exists_family_covolumeSq_le}）$\to$ A・B、主不等式 $\to$ 上界の不等式・下界、下界 $\to$ ①。B は ① にも ③ にも届かない。
 \end{itemize}
 
