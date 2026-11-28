@@ -502,25 +502,6 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDa
 \item 失った分は誤差 $\mathrm{err}_p$ になり、$\sum_p \mathrm{err}_p \log p \le fa(\log b)^3$（\lean{exists_err_gaugeLe_compositeLift}）。\textbf{有限体の上の数え上げは、主項ではなく誤差を抑える部品}。
 \end{itemize}
 
-\subsection{まとめ：rem はどこで入るか}
-
-\begin{center}
-\small
-\begin{tabular}{lll}
-\toprule
- & a-place（$\tau\in\Phi_a$、長い行 $a$） & ほかの行（重さ $\kappa(\tau)$） \\
-\midrule
-アルキメデス的な大きさ & $m\,s_{\mathrm{main}}$（$N$ で調整した後） & $mk\,s_\infty(\kappa(\tau))$ \\
-$p$ 進の整除性（$c_B$ で割る分） & $m\,s_{\mathrm{fin}}(a,\tau)$ & $mk\,s_{\mathrm{fin}}(\kappa(\tau),\tau)$ \\
-差（長さの 2 乗の対数への寄与） & $-m\bigl(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\bigr)$ & $mk\bigl(s_\infty - s_{\mathrm{fin}}\bigr)(\kappa(\tau))$ \\
-和 & $-m\,\mathrm{rem}$ & main \\
-\bottomrule
-\end{tabular}
-\end{center}
-ほかの行の差の和が主項 main で、これは下界（定理~\ref{thm:C}）にも同じ形で現れて消える。a-place の差の和が $-m\,\mathrm{rem}$ で、\textbf{a-place で実際に得られる整除性（素数の和）が、その期待値より大きいほど形式は短い}。素数の和は $\lambda(n) = \Lambda(n)(1-\chi_K(n))$ の重み付きの和なので、ここで誤差項 $R_q(x)$ が入る（前の文書の補題 11）。
-
-\interp 高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論に似ている。
-
 \subsection{上界の中で rem が関わる議論の流れ}\label{sec:remflow}
 
 上の表のとおり、rem は a-place の長い行（節「\nameref{sec:words}」）からだけ出る。
@@ -567,76 +548,6 @@ $p$ 進の整除性（$c_B$ で割る分） & $m\,s_{\mathrm{fin}}(a,\tau)$ & $m
 
 \begin{remark}[rem に関わる数学の中心]
 \interp 1. と 3. は数の帳簿合わせで、実質的な数学は 2. の\textbf{長い行の整除性を、数式で決めた $s_{\mathrm{fin}}(a,\tau)$ どおりに、ほぼ損失なく得ること}にある。衝突（a-place どうしが $-p^e$ で移り合うこと）で失う分を誤差の予算 $fa(\log b)^3$ に収めないと、rem の評価の精度が保てない。例外的な素数のヘッケ作用素と単因子の議論（上界の閉包のかなりの部分）は、そのためにあると思われる。
-\end{remark}
-
-\subsection{rem が誤差項になる仕組み}\label{sec:remR}
-
-rem を誤差項 $R_q$ で書く恒等式は、データの素点の類と重さを、jet の整除性の勘定に誤差項がちょうど現れるように選んであることから出る。grh の \src{Reduction/PrimeSums.lean} と compact の \src{Endgame/ShortAndEnough.lean} で、同じ形の証明だった（compact では a-place を tops、b-place を thick、$q_0$ を $N_0$ と呼ぶ）。
-
-素点の類（a-place は $1$、b-place は $-1 \bmod q_0$）と重さ（b-place で $b = a/x$、ほかで $a/x_1$）は、節「\nameref{sec:words}」の定義のとおり。
-
-\begin{lemma}[相手が b-place になる条件]
-$-\nu\tau$ が b-place のとき、$\tau$ が a-place であることと $\nu \equiv 1 \pmod{q_0}$ は同値。したがって $\tau$ が a-place を動くとき、$-\nu\tau$ が b-place になる $\tau$ の数は、$\nu \equiv 1 \pmod{q_0}$ なら $\#\Phi_b$、そうでなければ $0$。
-\end{lemma}
-\leanat{New/Reduction/PrimeSums.lean:89, 101（grh）}
-\begin{Verbatim}
-lemma mem_aPlaces_iff_of_mul_mem_bPlaces {n : ℕ} {τ : D.Φ}
-    (hτ : D.placeOfInt (-n) * τ ∈ D.bPlaces) :
-    τ ∈ D.aPlaces ↔ (n : ZMod P.q₀) = 1 := by
-lemma card_filter_mem_bPlaces (n : ℕ) :
-    #{τ ∈ D.aPlaces | D.placeOfInt (-n) * τ ∈ D.bPlaces} =
-      if (n : ZMod P.q₀) = 1 then #D.bPlaces else 0 := by
-\end{Verbatim}
-
-\begin{lemma}[一つの $\nu$ の寄与]
-\[
-  \sum_{\tau\in\Phi_a} \Lambda_K(\nu)\bigl(a/\nu - \kappa(-\nu\tau)\bigr)_+
-  = \#\Phi_a\,\Lambda_K(\nu)\bigl(a/\nu - a/x_1\bigr)_+
-  + \#\Phi_b\,\lambda_{q_0}(\nu)\Bigl(\bigl(a/\nu - a/x\bigr)_+ - \bigl(a/\nu - a/x_1\bigr)_+\Bigr).
-\]
-ここで $\Lambda_K(\nu) = \Lambda(\nu)(1-\chi_K(\nu))$、$\lambda_{q_0}$ はそれを $\nu \equiv 1 \pmod{q_0}$ に制限したもの。
-\end{lemma}
-\leanat{New/Reduction/PrimeSums.lean:114（grh）}
-\begin{Verbatim}
-lemma sum_aPlaces_lambdaKResidueClass_mul_posPart (n : ℕ) :
-    ∑ τ ∈ D.aPlaces, lambdaKResidueClass P.d 1 n * (D.a / n - D.weight (D.placeOfInt (-n) * τ) : ℝ)⁺
-      =
-      #D.aPlaces * (lambdaKResidueClass P.d 1 n * (D.a / n - D.a / D.x₁ : ℝ)⁺) +
-        #D.bPlaces * (lambdaKResidueClass P.d P.q₀ n * (D.a / n - D.a / D.x : ℝ)⁺ -
-          lambdaKResidueClass P.d P.q₀ n * (D.a / n - D.a / D.x₁ : ℝ)⁺) := by
-\end{Verbatim}
-
-\begin{lemma}[切った和は誤差項]
-$0 < z \le A$（$A$ は整数）のとき、$\sum_{n \le A,\ n\equiv 1 (q)} \Lambda_K(n)(A/n - A/z)_+ = A\bigl(R_q(z) + \log z/\varphi(q) + c_q\bigr)$。
-\end{lemma}
-\leanat{New/Reduction/PrimeSums.lean:45（grh）}
-\begin{Verbatim}
-lemma sum_lambdaKResidueClass_mul_posPart [NeZero q] (A : ℕ) {z : ℝ} (hz : 0 < z) (hzA : z ≤ A) :
-    ∑ n ∈ Icc 1 A, lambdaKResidueClass d q n * (A / n - A / z : ℝ)⁺ =
-      A * (primeRemainder d q z + log z / q.totient + (logDerivMean d q 1).re) := by
-\end{Verbatim}
-
-\paragraph{組み立て。}$s_{\mathrm{fin}}(a,\tau)$ を a-place で足し、$\nu$ ごとに上の補題で分け、切った和を誤差項に書き換えると、
-\[
-  \sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a,\tau)
-  = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a R_1(x_1)\Bigr)
-  + a\Bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\,\tfrac{\log(x/x_1)}{\varphi(q_0)}\Bigr)
-\]
-（\lean{sum_aPlaces_primeSum}、177 行の前）。後ろの主要部はちょうど $\#\Phi_a\,s_{\mathrm{main}}$ に等しく（\lean{card_aPlaces_mul_mainPrimeSum}。重さの対数の平均の計算 \lean{sum_log_weight} を使う）、差が
-\[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr)
-\]
-（grh \lean{Data.totalRemainder_eq}、\src{PrimeSums.lean:177}。compact \lean{Data.remainder_eq}、\src{Endgame/ShortAndEnough.lean:86}。compact の注釈：「tops を動かすと、$\nu \equiv 1 \bmod N_0$ のときだけ $-\nu\tau$ がどの thick にも当たる」）。
-
-\begin{remark}[誤差項の各部分の出どころ]
-\interp
-\begin{itemize}[leftmargin=*]
-\item 重み $(1/n - 1/x)$：a-place の長い行（長さ $a$）と、相手の b-place の行（長さ $b = a/x$）の比 $x = a/b$。整除性の勘定 $(a/\nu - \kappa(-\nu\tau))_+$ の「相手の重さの分だけ失う」が、ちょうどこの切り方になる。
-\item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせ。
-\item 係数 $1-\chi_K(n)$：分解しない素数でだけ整除性が出ること（CM 曲線のフロベニウス合同）。
-\item 二つ目の切り口 $x_1$：相手が b-place でない場合の切り方で、$R_1(x_1)$ と $R_{q_0}(x_1)$ を作る。$x_1$ はとても大きいので、素数定理でほぼ $0$（前の文書）。
-\end{itemize}
-つまり、測りたい誤差項 $R_{q_0}(x)$ が整除性の勘定にちょうど現れるように、素点の類（$\pm 1 \bmod q_0$）と重さ（$a$、$b = a/x$、$a/x_1$）を選んでいる。b-place がまばらな集合でなければならない理由（GUIDE は Behrend の構成を挙げる）は確かめていない。
 \end{remark}
 
 \subsection{定理 B の中身（ファイルの注釈から）}

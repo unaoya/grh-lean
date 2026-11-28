@@ -201,40 +201,6 @@ rem が現れるのは a-place の長い行（長さ $a$）だけである。そ
 \]
 \end{itemize}
 
-\section{第 3 部への補足　a-place の長い行とレベル $N$：rem が入る場所}
-
-実際に評価したい量（誤差項）が議論に入るのは、ここだけである。
-\begin{itemize}[leftmargin=*]
-\item \textbf{a-place}：$E$ の無限素点のうち、$q_0$ を法として $1$ に当たるもの（$\#\Phi_a$ 個。compact は tops と呼ぶ）。合成持ち上げの重さのヤング図形は、a-place で長さ $a$（$= x b$）の長い行を持ち、ほかの素点では重さ $\kappa(\tau)$ の行だけを持つ。
-\item \textbf{アルキメデス的な大きさ}：長い行は、持ち上げ一本ごとに $s_\infty(a)$ だけ大きさに効く。$m$ 本で $m\,\#\Phi_a\,s_\infty(a)$。
-\item \textbf{レベル $N$ の選び方}：鎖を $Y_m$ に制限すると、大きさが $\#\Phi_a\,a\log N$ だけ減る。素数 $N$ は、この減り分が「長い行の大きさ $-$ 整除性の期待値」をちょうど打ち消すように選ぶ：
-\[
-  \#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log N\bigr) \le (\text{誤差}).
-\]
-ここで $s_{\mathrm{main}} = a\bigl(\log(a/\bar\kappa) + c_1\bigr)$ は、a-place での素数の和 $s_{\mathrm{fin}}(a,\tau)$ の期待値（$\bar\kappa$ は重さの幾何平均、$c_1$ は $L'/L(1,\chi_K)$ から来る定数）。こうして a-place の長い行の大きさは、期待値 $m\,s_{\mathrm{main}}$ にそろう。
-\item \textbf{整除性}：一方、長い行で実際に得られる整除性は $m\,s_{\mathrm{fin}}(a,\tau)$（素数の和そのもの）。
-\item \textbf{差}：長い行の寄与は $-m\bigl(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\bigr)$ で、a-place で足すと
-\[
-  -m\cdot\mathrm{rem},\qquad \mathrm{rem} = \sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\bigr).
-\]
-実際の素数の和が期待値より大きいほど、形式は短くなる。
-\item \textbf{誤差項との関係}：素数の和は $\Lambda(n)(1-\chi_K(n))$ の重み付きの和なので、rem は二つの切り口 $x$, $x_1$ での誤差項で書ける：
-\[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr).
-\]
-\end{itemize}
-
-\paragraph{誤差項が出てくる仕組み。}この恒等式は、データの素点の類と重さを、jet の整除性の勘定に誤差項がちょうど現れるように選んであることから出る（両版で同じ形）。
-\begin{enumerate}[leftmargin=*]
-\item a-place $\tau$ の長い行の jet は、分解しない素数のべき $\nu$ ごとにおよそ $a/\nu$ だけ割り切れるが、\textbf{相手の素点} $-\nu\tau$ の重さ $\kappa(-\nu\tau)$ の分だけ失う。これが $s_{\mathrm{fin}}(a,\tau) = \sum_\nu \Lambda(\nu)(1-\chi_K(\nu))\bigl(a/\nu - \kappa(-\nu\tau)\bigr)_+$ の形。
-\item 素点の類と重さ：a-place は $q_0$ を法として $1$ の類、b-place は $-1$ の類のまばらな集合で重さ $b = a/x$、そのほかの素点は重さ $a/x_1$。
-\item $\tau \equiv 1$ なので、相手 $-\nu\tau$ が b-place（類 $-1$）になるのは $\nu \equiv 1 \pmod{q_0}$ のときだけ。
-\item そのとき項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)$ で、$\nu \equiv 1 \pmod{q_0}$ について足すと $a\sum_{\nu\le x}\lambda(\nu)(1/\nu - 1/x)$、つまり $R_{q_0}(x)$ の定義の素数の和そのもの。ほかの相手では $(a/\nu - a/x_1)_+$ で、全部の $\nu$ について足すと $R_1(x_1)$ の和になる。
-\item 主要部 $\log z/\varphi(q) + c_q$ は期待値 $s_{\mathrm{main}}$ と打ち消し合い、差として rem が残る。
-\end{enumerate}
-\textbf{解釈}（推測を含む）：誤差項の重み $(1/n - 1/x)$ は長い行（長さ $a$）と b-place の行（長さ $b = a/x$）の比 $x = a/b$ から、法 $q_0$ で $1$ の類という条件は a-place と b-place の類（$\pm 1$）の組み合わせから、係数 $1-\chi_K(n)$ は分解しない素数でだけ整除性が出ること（CM のフロベニウス合同）から来る。Lean：grh \lean{Data.totalRemainder_eq}（\src{Reduction/PrimeSums.lean:177}）、compact \lean{Data.remainder_eq}（\src{Endgame/ShortAndEnough.lean:86}）。b-place がまばらな集合である理由（GUIDE は Behrend の構成を挙げる）は確かめていない。
-下界にはこの長い行が無いので、rem は現れない。主不等式で main が消えた後に残るのは、この長い行の分だけである。
-
 \section{第 4 部　誤差の制御}
 
 主項の勘定の外で、誤差を budget（$fa(\log b)^3$ 程度）に収める部分。

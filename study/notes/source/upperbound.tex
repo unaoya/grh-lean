@@ -424,25 +424,6 @@ $Y_m$ への制限 & \lean{weylNormSq_restrictToY_le}（$N^{-\sum n_\tau}$ で�
 \end{itemize}
 \interp 上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）が違う。
 
-\section{rem がどこで出てくるか}\label{sec:rem}
-
-\begin{enumerate}[leftmargin=*]
-\item \textbf{③ の側（実際の素数。A(b) で使う）}：定理~\ref{thm:only}（衝突だけが失う。\textbf{ここが要}）で、各持ち上げの整除性が $\mathrm{gain}_p/m$ 以上になる。素数 $p$ を固定したまま、図形の列の勘定が重さの言葉 $s_p$ に書き直される（素数 $p$ は ③ の正規形の段階で入っている）。$\mathrm{gain}_p$ の a-place の部分 $m\sum_{\tau\in\Phi_a}s_p(a, \tau)$ が長い行の整除性。素数について足すと
-\[
-  2\sum_{p} \mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(\kappa(\tau), \tau)
-\]
-（\lean{two_mul_sum_gain_mul_log}、\src{ArchimedeanSize.lean:139}）。$s_{\mathrm{fin}}(y, \sigma) = \sum_{\nu \le a}\Lambda(\nu)(1-\chi_K(\nu))(y/\nu - \kappa(-\nu\sigma))_+$。
-\item \textbf{① の側（期待値）}：長い行の大きさ $s_\infty(a)$ を、レベル $N$ の選び方で期待値 $s_{\mathrm{main}}$ にそろえる（$\#\Phi_a(m(s_\infty(a) - s_{\mathrm{main}}) - a\log N) \le 32 fa\log b$、\lean{card_aPlaces_mul_excess_le}）。ここでは実際の素数は入らない。
-\item \textbf{差し引き}：
-\[
-  \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\, s_{\mathrm{main}} + mk\sum_\tau s_\infty(\kappa(\tau))
-\]
-（\lean{mainAmount_sub_add_two_mul_sum_gain}）。左辺の $2\sum\mathrm{gain}_p\log p$ が $c_B$ で割る分で消え、$\mathrm{main} - m\,\mathrm{rem}$ が残る。
-\end{enumerate}
-つまり $\mathrm{rem}$ は、\textbf{③ の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ を得て、① の側では期待値 $s_{\mathrm{main}}$ しか払っていない}差である。$\mathrm{rem}$ を誤差項 $R_q(x)$ で書く恒等式（\lean{totalRemainder_eq}）は、主不等式の後で使う。
-
-\paragraph{rem の精度を守る所。}\interp 衝突（a-place どうしが $-p^e$ で移り合う）で失う分と、例外的な素数の処理で失う指数は、どれも $\mathrm{err}_p$（$\sum\mathrm{err}_p\log p \le fa(\log b)^3$）に収まる必要がある。そうでないと $m\,\mathrm{rem} \le fa(\log b)^5$ の評価が崩れる。ヘッケ作用素と単因子の議論（上界の閉包のかなりの部分）はそのためにあると思われる。
-
 \section{依存の確認：縮約グラフ}
 
 名前を挙げた宣言だけを残し、間の宣言を飛ばした依存のグラフ（X $\to$ Y は「X から、ほかの節点を通らずに Y に届く」）。辺の見方を三つ比べた：全部の辺、存在を除く（定義の値の中で存在定理を choose する辺を除く）、定義の中の定理を除く（定義の値の中から定理への辺を全部除く）。コードは変えずに、辺の選び方だけを変える（道具 \src{study/tools/contract_graph.py}、結果 \src{study/data/<版>/contract-upper.md}）。

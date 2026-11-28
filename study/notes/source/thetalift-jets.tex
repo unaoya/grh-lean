@@ -168,14 +168,6 @@
 
 上界と下界で同じ道具（テータ持ち上げ）を使うと、主項 main がちょうど打ち消し合って剰余項だけが残る。これは偶然ではなく、構造から説明できる。確かめた事実と、そこからの解釈を分けて書く。
 
-\paragraph{確かめた事実。}
-\begin{enumerate}[leftmargin=*]
-\item \textbf{main は「短い行」だけで書かれている。}$\mathrm{main} = mk\sum_\sigma\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma),\sigma)\bigr)$ で、出てくる jet の階数は重さ $\kappa(\sigma)$ だけ（\lean{directionAmount}、\lean{mainAmount}）。長い行の長さ $a$ は入らない。
-\item \textbf{格子の側（$Y_m$ の上の形式）には、長い行が無い。}$Y_m$ の重さ \lean{columnsY}（\src{New/UpperBound/Objects/Weights.lean:82}）は、$X_m$ の重さの高さ $h+1$ の列を高さ $h$ の列に落とす形で定義されている。長い行は「高さ $1$ の列が $a$ 本」なので、$Y_m$ へ制限すると消える。
-\item \textbf{下界のファイルには、a-place も長い行も一度も出てこない}（\src{New/Determinant} と \src{New/OneLift} を検索）。依存グラフでも、rem に関わる宣言は下界の閉包に一つも入らない（\src{mainineq-grh.pdf}）。
-\item \textbf{長い行があるのは、上界の途中の鎖 $X_0 \to \cdots \to X_m$ だけ。}源の形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。
-\end{enumerate}
-
 \paragraph{四つの評価の向き。}
 \begin{center}
 \small
@@ -192,31 +184,11 @@
 
 \paragraph{main が打ち消す理由。}\interp 格子（目標の形式と、$Y_m$ への持ち上げ）は一つで、main はその格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）。上界は、これを上から押さえ（①・③）、下界は下から押さえる（②・④）。②・④ は ①・③ がほぼ鋭いことを言っているので、同じ量が両側から同じ値に挟まれ、main は一致する。main の中にも素数の和 $s_{\mathrm{fin}}(\kappa,\sigma)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。\textbf{同じ道具を使うから打ち消すのではなく、同じ格子の同じ量を二つの向きから測るから打ち消す。}
 
-\paragraph{rem は「回り道」の費用の差として出る。}\interp 上界は、格子を直接は測らず、シーソー恒等式で別の鎖（$X$ の鎖）に書き換えて測る。この回り道の途中にだけ、長い行がある。長い行は、$a$ 階という非常に高い階数の jet を持ち込む。
-\begin{itemize}[leftmargin=*]
-\item その\textbf{大きさ}の超過は、レベル $N$ の選び方で打ち消すように設計されている。$N$ は期待値 $s_{\mathrm{main}}$ だけで決める（素数の実際の分布は入らない）。
-\item その\textbf{整除性}は、実際の素数で決まる：$\sum_\nu \Lambda_K(\nu)\bigl(a/\nu - \kappa(-\nu\tau)\bigr)_+$。
-\end{itemize}
-差し引きで、「実際の素数の和 $-$ 期待値」$=$ rem が残る。
-
-\paragraph{不等式の向きの必然性。}\interp 回り道でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$-m\cdot\mathrm{rem} \gtrsim 0$、つまり \textbf{rem の上からの評価だけ}が出る。分解しない素数が期待より多いと、整除性が増えて、作った形式が短くなりすぎる、という一方向の議論。素数が少ない方向は何も言えないが、片側の評価で足りる（Landau の補題。\src{endgame-grh.pdf}）。
-
-\paragraph{どの素数が数えられるか。}長い行は a-place（類が $1 \bmod q_0$）にだけ置く。整除性の式の「相手」$-\nu\tau$ が b-place（類が $-1$、重さが小さい $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}）。こうして「法 $q_0$ で $1$ の類の、分解しない素数べきで、$x$ まで」が選び出され、誤差項 $R_{q_0}(x)$ になる（\src{mainineq-grh.pdf} の節「rem が誤差項になる仕組み」）。
-
 \paragraph{類比。}\interp ゲルフォント・シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1,\dots,n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。
 
 「回り道」という読み方と、「②・④ は ①・③ の鋭さを言っている」という読み方は、定義と依存の事実からの解釈で、証明で確かめたものではない。
 
 \section{$X$ と $Y$：回り道の正体}
-
-\paragraph{短い行と長い行。}重さのヤング図形の行のこと。行の長さが、その行から出る jet の階数になる。
-\begin{itemize}[leftmargin=*]
-\item \textbf{短い行}：長さが重さ $\kappa(\tau)$ 程度の行。すべての無限素点にある。
-\item \textbf{長い行}：a-place にだけある、長さ $a$（$= xb$。$\kappa$ よりずっと大きい）の行。上の道の $X$ の鎖にだけある。
-\end{itemize}
-両側とも最後は jet の評価になるが、現れる jet が道によって違う。上の道には短い行と長い行の両方があり、下界の道には短い行しか無い。短い行の分は両側で同じ量（main）になり、長い行の分だけが上の道に余分に残る。その余分のうち、期待値の分はレベル $N$ で打ち消すように設計されていて、実際の素数とのずれが rem。つまり、\textbf{違う道で行くので jet の内容がずれ、そのずれ（上の道にだけある長い行の jet の、実際の整除性と期待値の差）が剰余項}。
-
-\paragraph{長い行はどこから来るか。}\interp 長い行は、源の形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。$Y_0$ の側の重さ（\lean{targetParameter}）には $a$ は入っていないので、$a$ は格子の側の量ではなく、源の形式の選び方の自由度と読める。同じ目標の形式の空間を、大きな $a = xb$ の源からポアンカレ級数で作ることで、$x$ までの素数が整除性の勘定に入ってくる、という仕組みと思われる。ポアンカレ級数の定義と定理 B の証明を読んで確かめる必要がある。
 
 \section{打ち消しは不等式で、誤差の範囲で}
 
