@@ -108,8 +108,29 @@ $\operatorname{Re}s>1$ で
 \]
 
 \paragraph{ディリクレ：算術級数の中の素数。}
-$\psi(x;q,a) = \sum_{n\le x,\ n\equiv a \bmod q}\Lambda(n) \sim x/\varphi(q)$（素数は既約な類に均等に分布する）。誤差は $\psi(x;q,a) - x/\varphi(q)$。指標の直交性で
-$\psi(x;q,a) = \frac{1}{\varphi(q)}\sum_\chi \bar\chi(a)\,\psi(x,\chi)$、$\psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)$ と分かれ、自明な指標が主項 $x/\varphi(q)$ を、ほかの $\chi$ が $L(s,\chi)$ の零点で決まる誤差を与える。おおまかに、法 $q$ の GRH $\iff$ すべての $a$ で $\psi(x;q,a) - x/\varphi(q) = O(x^{1/2+\varepsilon})$。
+
+\begin{definition}[算術級数のチェビシェフ関数]\label{def:chebyshev-ap}
+正の整数 $q$、$q$ と互いに素な整数 $a$、法 $q$ のディリクレ指標 $\chi$、実数 $x \ge 1$ に対し
+\[
+  \psi(x;q,a) = \sum_{\substack{n\le x\\ n\equiv a \bmod q}}\Lambda(n),
+  \qquad
+  \psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)
+\]
+とおく。
+\end{definition}
+
+算術級数の素数定理は
+\[
+  \psi(x;q,a) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
+\]
+と述べられる（素数は既約な類に均等に分布する）。誤差は $\psi(x;q,a) - x/\varphi(q)$。指標の直交性により
+\[
+  \psi(x;q,a) = \frac{1}{\varphi(q)}\sum_{\chi \bmod q} \bar\chi(a)\,\psi(x,\chi)
+\]
+と分かれ、自明な指標が主項 $x/\varphi(q)$ を、ほかの $\chi$ が $L(s,\chi)$ の零点で決まる誤差を与える。おおまかに
+\[
+  \text{法 $q$ の GRH} \iff \text{すべての $a$ で}\ \ \psi(x;q,a) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
+\]
 
 \paragraph{体 $K$ と指標 $\chi_K$。}$d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。この証明の $d$ はそうなっている）。
 
