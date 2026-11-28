@@ -227,6 +227,8 @@ def main(datadir, outdir):
         nfusers_md=rd("data", ed, "normal-form-users.md"),
         nfproof_md=rd("data", ed, "normal-form-proof.md"),
         nfmulti_md=rd("data", ed, "nf-multi.md"),
+        nfmultiin_md=rd("data", ed, "nf-multi-inputs.md"),
+        nfhyp_md=rd("data", ed, "nf-hypotheses.md"),
         nfto3_md=rd("data", ed, "nf-to-3.md"),
         nfto4_md=rd("data", ed, "nf-to-4.md"),
     )
@@ -537,7 +539,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -722,9 +724,17 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['nfproof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
+<section id="nfhyp"><h2>一変数の正規形の仮定の使われ方</h2>
+<p class="lead">一変数の正規形の仮定（d ≡ 7 (mod 8) と、CM 格子 <code>CMLattice</code> のフィールド）を、根の閉包の中でどの宣言が直接使うか {TAG['der']}（<code>study/tools/hypothesis_uses.py</code>）。要の補題の閉包には格子のフィールドが全部入る（θ や 𝒪[[y]] の定義が格子と t を通して全部に関わる）ので、効く所は「直接使う宣言」で見る。grh では d ≡ 7 (mod 8)（<code>mod_eight</code>）は <code>chiK_two</code>（2 は分解する）を通ってだけ届く。compact の一変数の補題の閉包には <code>mod_eight</code> が入らない（p ≥ 13 を仮定）。</p>
+<div class="md">{md_block(c['nfhyp_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
 <section id="nfmulti"><h2>正規形：一変数から多変数へ</h2>
 <p class="lead">多変数の正規形（grh 定理 5 <code>exists_hasNormalForm</code>、compact <code>thetaProducts_normal_form</code>）の証明の依存。一変数の正規形は箱として扱い、中には入らない {TAG['der']}（<code>study/tools/decl_graph.py --stop</code>）。</p>
 <div class="md">{md_block(c['nfmulti_md'].split(chr(10), 2)[-1])}</div>
+<h3>この段で新しく入るもの {TAG['der']}</h3>
+<p class="lead">一変数の正規形の閉包には無く、この段で新しく入る New のモジュールと Lib（<code>study/tools/nf_multi_inputs.py</code>）。grh では新しい Lib は 91 宣言で、ほとんどが円分拡大の素点とガロア群（<code>Lib.ClassField.Places</code>）と冪級数の補題。compact で多いのは、主張の型に出る E の Weil データのインスタンス <code>Parameters.instWeilDataE</code> を経由した設定の側の依存で、段の議論そのものではない。</p>
+<div class="md">{md_block(c['nfmultiin_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="nfto3"><h2>正規形から ③（付値 ≥ s_fin）へ</h2>

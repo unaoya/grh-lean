@@ -1,0 +1,14 @@
+## grh-compact：一変数の正規形 `exists_formal_parameter` の仮定の使われ方
+
+### 仮定を直接使う宣言（根の閉包の中）
+
+| 仮定 | Lean | 閉包に入るか | 直接使う宣言 |
+|---|---:|---:|---:|
+| d ≡ 7 (mod 8) | `PrimeSevenModEight.mod_eight` | — | — |
+| Λ は O_K で安定 | `mul_mem_of_quadInt` | ○ | `exists_formal_parameter`（New.Curve.FormalParameter）<br>`exists_latticeModule_eq_scaledIdeal`（Lib.CM.Sigma.CurveTheta）<br>`exists_log_theta`（Lib.CM.KroneckerLimit.LogTheta）<br>`latticeModule`（Lib.CM.Sigma.CurveTheta）<br>`multiplier_eq_canonicalMultiplier`（Lib.CM.Sigma.CurveTheta）<br>`multiplier_quadGen_mul`（Lib.CM.Sigma.CurveTheta）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter）<br>`one_le_norm_coeff_translatedWp_nonsplit`（Lib.CM.FormalGroup.FormalHeight） |
+| ωt, ω̄t ∉ Λ | `quadGen_mul_t_notMem` | ○ | `comp_mul_mem_sections`（Lib.CM.Sigma.CurveTheta）<br>`mul_mem_or_mul_sub_t_mem`（Lib.CM.Sigma.CurveTheta）<br>`multiplier_quadGen_mul`（Lib.CM.Sigma.CurveTheta）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter） |
+| 2t ∈ Λ | `two_t_mem` | ○ | `exists_eq_theta_pow_mul_of_norm_le`（Lib.CM.LocalHeight.IsogenyIntegrality）<br>`exists_unit_coeff_degree_le`（Lib.CM.FormalGroup.FormalHeight）<br>`mul_mem_or_mul_sub_t_mem`（Lib.CM.Sigma.CurveTheta）<br>`multiplier_eq_neg_sigmaSign`（Lib.CM.Sigma.CurveTheta）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter）<br>`phiThetaCube_spec`（Lib.CM.Sigma.CurveTheta）<br>`θ_neg`（Lib.CM.Sigma.CurveTheta） |
+| t ∉ Λ | `t_notMem` | ○ | `analyticAt_translatedWpDeriv_zero`（Lib.CM.Sigma.CurveTheta）<br>`analyticAt_translatedWp_zero`（Lib.CM.Sigma.CurveTheta）<br>`deriv_translatedWpDeriv_zero`（Lib.CM.Sigma.CurveTheta）<br>`multiplier_eq_neg_sigmaSign`（Lib.CM.Sigma.CurveTheta）<br>`naiveHeight_spec`（Lib.CM.LocalHeight.IntegralParameter）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter）<br>`phiThetaCube_spec`（Lib.CM.Sigma.CurveTheta）<br>`sections_le_span_monomialSection`（Lib.CM.Sigma.PadicSeriesDefs）<br>`taylorAtZero_congr`（Lib.CM.LocalHeight.IntegralParameter）<br>`theta_add_mul_theta_sub`（Lib.CM.Sigma.CurveTheta）<br>`θ_eq_zero_iff`（Lib.CM.Sigma.CurveTheta）<br>`θ_neg`（Lib.CM.Sigma.CurveTheta）<br>`θ_sq`（Lib.CM.Sigma.CurveTheta）<br>`θ_zero`（Lib.CM.Sigma.CurveTheta） |
+| ℘''(t) = 2（g₂ の式） | `g₂_eq` | ○ | `deriv_translatedWpDeriv_eq`（Lib.CM.Sigma.CurveTheta）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter）<br>`phiThetaCube_spec`（Lib.CM.Sigma.CurveTheta）<br>`phiThetaCube_sq_add`（Lib.CM.Sigma.CurveTheta）<br>`weierstrass_equation`（Lib.CM.Sigma.CurveTheta）<br>`σ_two_mul_sq`（Lib.CM.Sigma.CurveTheta） |
+| a₁² = 12℘(t) | `a₁_sq` | ○ | `deriv_translatedWpDeriv_eq`（Lib.CM.Sigma.CurveTheta）<br>`norm_disc_eq_one`（Lib.CM.LocalHeight.IntegralParameter）<br>`phiThetaCube_spec`（Lib.CM.Sigma.CurveTheta）<br>`weierstrass_equation`（Lib.CM.Sigma.CurveTheta）<br>`σ_two_mul_sq`（Lib.CM.Sigma.CurveTheta） |
+

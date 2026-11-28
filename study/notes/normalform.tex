@@ -162,6 +162,14 @@ $\varpi$（$|\varpi| = p^{-\rho_p}$）、$\Xi(0) = 0$ の整な級数 $\Xi$、�
 \]
 （\lean{norm_pow_sub_conj_partner_le}、\src{ThetaProducts.lean:132}）。これで $\sum_j m_j (u_j^\dagger z)^{p^e}(u_j^\dagger z) \equiv \Gamma_e \pmod{\pi_p}$ になる（\lean{piPrimeInt_dvd_sum_linearSeries_sub_coupling}、同 239 行）。
 
+\paragraph{曲線の CM と、$E$ の CM。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{曲線の CM が使われる所}：grh の New で CM 曲線（\lean{CMLattice}、\lean{cmCurve}）を使うのは、\src{Derivatives/FormalGroup}（この文書の正規形）、\src{Derivatives/Vacuum}（7 ファイル）、\src{Derivatives/Sharpness}（5 ファイル）。一変数の正規形の中では、$\pi_p$ 倍が同種写像であること（フロベニウス合同の 1）、$\pi_p$ 倍や 1 の $(q_p-1)$ 乗根倍が $\cO[[y]]$ を保つこと（Lib の形式群の材料。第 1 段の平均と $\varpi$ の取り方）、ねじれ点での値の整数性、で使う。Vacuum では、保型形式の側の「標準データ」のテータ関数を曲線の $\theta$ の積に書き直す所（\src{StandardDataProducts.lean}）で、$\delta \in \cO_K$ 倍の同種写像や、格子が $\cO_K$ で保たれることを使う。
+\item \textbf{$E$ との関係}：$E = K(\zeta_{q_1})$ の無限素点の集合 $\Phi$ は $\mathrm{Gal}(E/K)$ と同一視される。つまり $\Phi$ は $K \subset \mathbb{C}$ を固定して延びる埋め込みの全体で、$K$ の CM 型から誘導された $E$ の CM 型。保型形式の側では、$E$ 上のエルミート空間（ランク $n$）のヴェイユ表現のテータ関数を $\mathbb{C}^{\Phi \times n}$ 上の関数として扱い、タイトなフレーム（恒等の分解）で $\prod_j \theta(u_j^\dagger z)^{m_j}$ と整な級数の積に書く（曲線は $\mathbb{C}/\Omega_0\cO_K$）。\interp CM 型が $K$ から誘導されているので、$\mathbb{C}^{\Phi\times n}$ を $E$ の格子で割ったアーベル多様体は、$K$ で CM を持つ楕円曲線の冪と同種になる。だから多変数のテータ関数が一変数の $\theta$ の積に分解できる、と読める。
+\item \textbf{多変数にしたとき $E$ が効く所}：一変数から多変数への段（\src{ThetaProducts.lean}）では、曲線の CM はもう使わない。一変数の結果 $\theta(\varpi z) = W\exp(c_\varpi\Xi)$ に一次形式 $u_j^\dagger z$ を代入するだけ（\lean{rescale_thetaProd_eq_mul_expSubst}）。$E$ が効くのは、上の合同式 $\tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)}$ で、中身は $p$ のフロベニウスの $E$ への働き：$\zeta \mapsto \zeta^{p^e}$ と、$K$ の上では（$p$ が惰性なので）複素共役。$e$ が奇数なら $K$ の上でも共役のままで、相手 $\tau' = -p^e\tau$ の $-$ は共役の分、$p^e$ は $\zeta$ の冪の分。
+\item \textbf{二つの CM が出会う所}：どちらも「$p$ は $K$ で惰性」という同じ事実を使う。曲線の側では超特異になり、$q_p = p^2$、指数 $e$ は奇数（一変数の (iii)）。$E$ の側では、フロベニウスの奇数乗が $K$ の上で共役になり、相手の規則 $-p^e\tau$ が決まる。一変数の $z^{p^e}z$（$e$ 奇数）が、多変数では「素点 $\tau$ とその相手 $-p^e\tau$ の結合」になる。
+\end{itemize}
+
 \section{各部分の $p$ 進の大きさ}
 
 \begin{center}
@@ -193,6 +201,25 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 \end{itemize}
 
 \interp $|\varpi| = p^{-\rho_p}$、$\rho_p = v(\pi_p)/(q_p - 1)$ は、高さ 2 の形式群（超特異な CM 楕円曲線）の、零でない $\pi_p$ 等分点の付値と同じ形をしている。$\varpi$ は、その形式群の自然な尺度と思われる。
+
+\section{記号の意味（気持ち）}\label{sec:meaning}
+
+一変数の証明（節「一変数の証明の流れ」）を見ると、正規形の記号がどこから来るかが分かる。ここではそれをまとめる。惰性の場合（$q_p = p^2$、$\pi_p = p$）で書く。この節の多くは解釈を含む。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{$c_\varpi$：最初の悪い項の大きさ。}$g = -\log\theta$ のうち、整でない分母を持つのは次数 $\equiv p+1 \pmod{q_p-1}$ の部分 $g^\flat$ だけ（第 1 段）。$g^\flat$ の最初の項は $z^{p+1}$ で、その係数の大きさは $1/p$ 程度（$p$ 倍が単元。第 4 段）。$\varpi$ を入れると、この項は $(\varpi^{p+1}/p)\cdot(\text{単元})\cdot z^{p+1}$ になる。$c_\varpi = \varpi^{p+1}/p$ は、$-\log\theta(\varpi z)$ の最初の悪い項の大きさそのもので、それで割ると指数 $\Xi$ は整になり、最初の係数は単元になる。
+\item \textbf{$\varpi$：形式群のフロベニウスが見える尺度。}$|\varpi| = p^{-\rho_p}$ は、形式的なパラメータ $T$ について $T(\varpi z) = \varpi Y$、$Y \equiv \sum_j z^{q_p^j}$ となるように選ぶ（材料の小節）。また第 2 段で、$\varpi^{q_p-1}$ が $\pi_p$ と同じ大きさ、$q_p c_\varpi$ が $\pi_p\varpi^{p+1}$ と同じ大きさになり、関数方程式の割り算がちょうど合う。
+\item \textbf{$\lambda$：一変数では一つの数。}一変数では $\Xi \equiv \lambda Y^{p+1}$ で、展開するとすべての $\lambda_{ej}$ が同じ $\lambda$ になる（第 3 段）。主張で $\lambda_{ej}$ を一般の族にしているのは、分岐の場合に $\lambda/2$、$\lambda$、$2\lambda$ の三通りになることと、変数の尺度を変えると $\lambda_{ej}$ が $\alpha^{(p^e+1)p^j}$ 倍される（性質 (3)）ことのため。単元であることは、超特異であること（$x$ の $z^{p-1}$ の係数が単元）から来る。
+\item \textbf{$\Gamma_e$：フロベニウスでひねったエルミート形式。}一変数の $z^{p^e}\cdot z$ は「変数の $p^e$ 乗と、その変数自身の積」。多変数では、法 $\pi_p$ で「$p^e$ 乗 $=$ 相手の素点 $-p^e\tau$ での複素共役」になる（節「主張（grh）」の合同式）ので、$\Gamma_e = \sum z_{(\tau,c)}^{p^e} z_{(\tau',c)}$ は、エルミート形式 $\sum z\bar z$ のフロベニウス版と読める。テータ関数の $\log$ の二次の部分はエルミート形式と関係が深く、その $p$ 進の悪い部分が、このひねったエルミート形式の冪の和として現れている。次数 $p+1 = 1 + p$ も、$z\cdot z^p$、つまり $z\cdot(\text{$z$ のフロベニウス})$ の次数で、同じ成分を指している。「零錐の上で整」（性質 (1)）は、このひねったエルミート形式の零点の上で、という意味になる。
+\end{itemize}
+
+\paragraph{jet の付値の中での役割（③・④ の予告）。}次数 $p+1$ の部分を選ぶのは、$-\log\theta$ の係数そのものの性質（フロベニウス合同）で、微分とは関係しない。一方、jet の付値で $p$ が出てくるのは微分を通してである（\src{New/Derivatives/Divisibility/Count.lean} の注釈による）。
+\begin{itemize}[leftmargin=*]
+\item jet $(Q(\partial)G)(0)$ は、$l$ 次の係数に階乗を掛けたもの。$G$ の $l$ 次の係数が整なら、jet の付値は少なくとも $l/(p-1) - (\text{誤差})$（ルジャンドルの評価 \lean{norm_jet_le_of_isHomogeneous}）。\textbf{整除性の利得の源は、微分の階乗}。
+\item 正規形は $F(\varpi z)$ について述べるので、$l$ 次の係数は $\varpi^l$ 倍され、1 次あたり $\rho_p$ を失う。差し引きで箱一つあたり $\gamma_p = 1/(p-1) - \rho_p$ の利得（\lean{gammaPrime}。惰性で $p/(p^2-1)$）。
+\item $\exp(c_\varpi\Xi)$ は整でないので、そのままではルジャンドルの評価を使えない。jet の次数に効く結合 $\Gamma_e$ が $\pi_p$ で割り切れるように一次の代入をして、その次数で整にし（性質 (1)）、代入の連鎖律で出る因子の分を差し引く。差し引く量は、素点 $\tau$ と相手 $\tau'$ の列の数で決まり、ここに $s_{\mathrm{fin}}$ の「相手の重さの分だけ失う」形が出る。
+\end{itemize}
+つまり、利得の源は微分の階乗で、正規形の整な部分 $W$ はそれを保ち、悪い部分 $\exp(c_\varpi\Xi)$ が結合 $\Gamma_e$ を通して利得の一部を削る。③ は $\lambda_{ej}$ が整であることだけを、④ は $\lambda_{e0}$ が単元であることを使う（単元なので、最初の結合の項が法 $\pi_p$ で消えずに残り、整除性がそれ以上は増えない）。
 
 \section{正規形の性質と、それを使う評価}
 
@@ -311,7 +338,27 @@ $\varpi$ の取り方：$T(\pi_p z) = \pi_p T + b_1 T^{q_p} + \cdots$（$b_1$ �
 
 \subsection{フロベニウス合同（\textsf{FrobeniusCongruence.lean}）}
 
-$g = -\log\theta$、$g_n$ をその $z^n$ の係数とおく。
+\paragraph{示すことと、位置づけ。}示すのは $\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)$（$H \in \cO[[y]]$）と、その log $q_p g(z) - g(\pi_p z) \in \pi_p\cO[[y]]$。
+\begin{itemize}[leftmargin=*]
+\item \textbf{もともと知られている種類の事実}（推測）：$p$ が超特異（惰性）なら、$\pi_p$ 倍は形式群の上で法 $\pi_p$ のフロベニウスの持ち上げ（$[\pi_p](T) \equiv T^{q_p}$、ルビン・テイトの形式群）で、整で係数がフロベニウスで動かない級数 $f$ について $f(\pi_p z) \equiv f(z)^{q_p}$ が出る。楕円単数やコールマン級数の理論（de Shalit の本など）でおなじみの形。\src{Exponent.lean} の「文献との関係」は Bannai--Kobayashi、Bannai--Kobayashi--Yasuda などを挙げる。どの文献のどの命題と同じかは確かめていない。
+\item \textbf{Lean の証明は別の道}：$[\pi_p](T) \equiv T^{q_p}$ は使わない。外からの入力は下の 1（変換公式）だけで、2--4 はほぼ計算。
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{lp{0.38\linewidth}p{0.38\linewidth}}
+\toprule
+ & 中身 & 外からの入力 \\
+\midrule
+1 & $\theta(\pi_p z)/\theta^{q_p}$ が $x$ の次数 $< q_p/2$ の多項式 & 虚数乗法（$\pi_p$ が次数 $q_p$ の同種写像、$\pi_p\bar\pi_p = q_p$）と、テータ関数の空間の理論（Lib の \lean{exists_polynomial_of_even}） \\
+2 & 次数 $< q_p$ で $g$ の係数の分母は高々 $\pi_p$ & $x \in \cO[[y]]$（Lib）と、$g'' = g''(0) + x$ \\
+3 & $R \equiv 1$。$R$ は低次なので、次数 $< q_p$ で確かめれば足りる & exp の整数性（一般論） \\
+4 & log を取る & log の整数性（一般論） \\
+\bottomrule
+\end{tabular}
+\end{center}
+1 で Lib は「$R$ の係数は整」も与える（$\theta$ のねじれ点での値の整数性 \lean{hasIntegralValues_theta} から。Lib の注釈ではジーゲル関数の整数性（Ramachandra、Robert）の局所版）が、このファイルは次数の評価だけを使い、整数性は捨てている。鍵は 3 の考え方：形式群の全体を使う代わりに、「次数の低い所だけで勝負がつく」形にしている。
+
+\paragraph{各ステップ。}$g = -\log\theta$、$g_n$ をその $z^n$ の係数とおく。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{同種写像の変換公式}：$\theta(\pi_p z) = \theta(z)^{q_p}\, R(x(z))$、$R$ は次数 $< q_p/2$ の多項式（\lean{exists_rescale_theta_eq_pow_mul_aeval}）。$\pi_p$ 倍写像（次数 $q_p$ の同種写像）に対するテータ関数の変換：$\theta(\pi_p z)$ は次数 $q_p$ の偶な切断で、$\theta^{q_p}$ で割ると $x$ の多項式になる。
 \item \textbf{低い次数の係数}：$n < q_p$ では
@@ -455,15 +502,54 @@ $\Xi_1$ は第 1 段で定義した具体的な級数で、係数も $n \equiv p
 \end{enumerate}
 \interp $[z^{p-1}]x$ が単元であることは、超特異であること（ハッセ不変量のような量）に当たる性質と思われる。
 
+\subsection{仮定の役割}
+
+一変数の正規形の仮定は、$d$ が $8$ を法として $7$ と合同な素数であること（\lean{PrimeSevenModEight}）と、CM 格子 $C$（\lean{CMLattice}、\src{Lib/CM/Sigma/Basic.lean:690}）の条件、$p$ が分解しないこと。格子の条件は構造体のフィールドとして入っている。それぞれを直接使う補題から、役割は次のとおり（依存の表は HTML の節「一変数の正規形の仮定の使われ方」）。
+\begin{center}
+\small
+\begin{tabular}{p{0.22\linewidth}p{0.36\linewidth}p{0.34\linewidth}}
+\toprule
+仮定 & 直接使う主な補題 & 正規形のどこに効くか \\
+\midrule
+$\Lambda$ が $\cO_K$ で安定 & $\alpha \in \cO_K$ について $\theta(\alpha z) = \theta^{N(\alpha)} v$（$v \in \cO[[y]]$）、$\exp(\alpha\bar\alpha g - g(\alpha z))$ が整、$y(\alpha z)$ が整（Lib）；$\pi_p$ 倍の変換公式（New） & $\alpha = \pi_p$ でフロベニウス合同（$\lambda$ と関数方程式）。1 の冪根で第 1 段の「$\exp(g^\flat - g)$ は整」（$W$ が整） \\
+$t$ は位数 2、$\omega t, \bar\omega t \notin \Lambda$ & $\theta$ の乗数（変換則）の計算（Lib の \src{CM/Sigma}、\src{CM/GoodReduction}） & $\theta$ の変換則を決める。\interp $2$ は $K$ で分解するので、$t$ は $2$ の上のどちらの素イデアルの等分点でもない「三つ目の」2 等分点 \\
+$\wp''(t) = 2$、$a_1^2 = 12\wp(t)$ & $x, y$ の微分方程式；判別式 $= a_1^4 - 64$；その大きさが $1$（\lean{norm_disc_eq_one}。ジーゲル単数の単数性） & $a_1$ は整（\lean{norm_a₁_le_one}）、つまり良い還元のモデル。第 4 段の「$\lambda$ が単元」で使う \\
+$d \equiv 7 \pmod 8$ & \lean{QuadField.chiK_two}（$2$ は分解する）だけ & 分解しない $p$ は奇数。形式群の高さの評価と第 1 段の平均にも同じ道で届く \\
+$p$ は分解しない & ほとんどすべて & フロベニウス合同と、形式群の高さが $2$ 以下（Deuring の判定法の一部） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item $d \equiv 7 \pmod 8$ は、依存をたどると「$2$ が分解する $\Rightarrow$ 分解しない $p$ は奇数」の形でだけ効いている。ジーゲル単数の補題 \lean{norm_disc_eq_one} などは、docstring では $d \equiv 7 \pmod 8$ を仮定として書くが、依存の上では使っていない。
+\item compact の一変数の補題（\lean{CMLattice.exists_formal_parameter}）の閉包には $d \equiv 7 \pmod 8$ が入らない。代わりに $p \ge 13$ を仮定していて、$2$ の扱いが要らないのだと思われる。格子の条件は grh と同じく Lib の中で使われる。
+\end{itemize}
+
 \subsection{まとめ（命題~\ref{prop:one} の証明本体）}
 
 \lean{exists_scaled_formalParam} で $\varpi$、$Y$ を取り、第 1 段で $W$ と $\Xi_1$ を作る。$\Xi_1(0) = 0$ は、$0 < i_0$ だから。惰性なら第 3・4 段で $\lambda_{ej} = \lambda$（単元）、分岐なら $\lambda_{ej}$ を $\lambda/2$、$\lambda$、$2\lambda$ に振り分ける（\lean{CMLattice.exists_exponent_tsum} の証明、55 行）。
 
 \paragraph{compact との違い。}compact の対応する補題 \lean{CMLattice.exists_formal_parameter}（\src{New/Curve/FormalParameter.lean:125}、124 行）は、$p \ge 13$ を仮定し、$S - S^{q} \equiv X$（grh の $Y$ に当たる）と、三項の正規形 $\psi \equiv u_0X^2 + u_1S^{p+1} + u_2S^{p+q} \pmod\pi$（$u_1$ は惰性で単元）を一つの補題で述べる。New の部分は 4 宣言だけで、フロベニウス合同に当たるもの（\lean{rescale_translate_eq_theta_pow_mul}、\src{Lib/CM/LocalHeight/IsogenyIntegrality}）などは Lib にある。compact では、⓪ の数学的な中身の多くが既知（Lib）の側に入っている。
 
+\section{一変数から多変数へ（定理~\ref{thm:nf}）}
+
+\src{New/Derivatives/FormalGroup/ThetaProducts.lean} の \lean{exists_hasNormalForm} の証明の大まかな形。依存の図と、この段で新しく入る宣言の分析は HTML の節「正規形：一変数から多変数へ」にある。
+
+\paragraph{議論の形。}一変数の結果を、一次形式を代入して掛け合わせ、合同式で整理する計算型の証明である。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{代入して掛ける}：一変数の正規形 $\theta(\varpi z) = W\exp(c_\varpi\Xi)$ に $z = u_j^\dagger z$（一次形式。係数は $p$ の上で整）を代入し、重複度 $m_j$ で掛け合わせる。$\Theta(\varpi z) = (\text{整})\cdot\exp\bigl(c_\varpi \sum_j m_j \Xi(u_j^\dagger z)\bigr)$（\lean{rescale_thetaProd_eq_mul_expSubst}）。整な級数 $H \in \cO[[y(u_j^\dagger z)]]$ を掛けても、$\varpi z$ を代入すれば整のまま。
+\item \textbf{結合に書き換える}：法 $\pi_p$ で $\Xi \equiv \sum \lambda_{ej}(z^{p^e}z)^{p^j}$ なので、$\sum_j m_j\Xi(u_j^\dagger z) \equiv \sum \lambda_{ej}\bigl(\sum_j m_j(u_j^\dagger z)^{p^e}(u_j^\dagger z)\bigr)^{p^j}$（法 $\pi_p$ では $p^j$ 乗が和を保つ）。さらに、節「主張（grh）」の合同式 $\tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)}$ と恒等の分解 $z = \sum_j m_j(u_j^\dagger z)u_j$ から、$\sum_j m_j(u_j^\dagger z)^{p^e}(u_j^\dagger z) \equiv \Gamma_e \pmod{\pi_p}$（\lean{piPrimeInt_dvd_sum_linearSeries_sub_coupling}）。
+\item \textbf{法 $\pi_p$ で十分}：指数は $\Xi_\lambda = \sum\lambda_{ej}\Gamma_e^{p^j}$ と $\pi_p$ を法として合う。$|c_\varpi\pi_p| = p^{-1/(p-1)}$ なので、性質 (5)（\lean{HasNormalForm.of_dvd_sub}）で正規形になる。
+\end{enumerate}
+
+\paragraph{外からの入力。}この段で新しく入る外の数学は、円分体 $E = K(\zeta)$ での素数の分解とガロア作用という、初等的な代数的整数論だけである（$p$ のフロベニウスが $\zeta \mapsto \zeta^{p^e}$ と、$K$ の上の複素共役として働くこと。\src{New/Derivatives/Field/PrimeDecomposition.lean} と Lib の \src{ClassField/Places}）。大きな一般論は持ち込んでいない。一変数の段で入った CM 楕円曲線の理論（フロベニウス合同、形式群の尺度）に比べて軽い。
+\begin{itemize}[leftmargin=*]
+\item grh：この段の New の宣言 105。議論の本体（\src{ThetaProducts}、\src{Resolution}、\src{NormalForm}）が約 500 行、体と素点の準備（\src{Reduction/Data/FieldsAndPlaces}、\src{Field/PrimeDecomposition}）が約 380 行。新しく入る Lib は 91 宣言で、円分拡大の素点とガロア群、冪級数の補題。
+\item compact：この段の New の宣言 76。新しく入る Lib は 738 宣言と多いが、主張の型に出る $E$ の Weil データのインスタンスを経由した設定の側の依存（分解するヘッケ指標の存在、CM 体のノルム）で、この段の議論そのものではない。
+\end{itemize}
+
 \section{この文書で扱わなかったこと}
 \begin{itemize}[leftmargin=*]
-\item 一変数の形から、恒等の分解で多変数（定理~\ref{thm:nf}）に広げる所（\src{ThetaProducts.lean}）。
+\item 一変数から多変数への段の、各補題の中の証明（大まかな形だけ書いた）。
 \item 各補題の中の証明（tactic）と、Lib の \lean{exists_scaled_formalParam} の証明。
 \item 性質 (1)--(3) の証明と、③・④ での使い方（jet の付値の勘定）。
 \end{itemize}
