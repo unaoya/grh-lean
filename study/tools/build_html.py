@@ -242,6 +242,8 @@ def main(datadir, outdir):
         young_md=rd("data", ed, "young-diagram.md"),
         e1parts_md=rd("data", ed, "e1-parts.md"),
         e1proof_md=rd("data", ed, "e1-proof.md"),
+        e1layers_md=rd("data", ed, "e1-layers.md"),
+        thetalinks_md=rd("data", ed, "theta-links.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -716,6 +718,25 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>まとめ</b>：① は「代数の部分（jet のガロア共役が CM 理論で再び CM テータ関数の jet になる、真空の共役の大きさ）」の上に「解析の部分（ガウス積分によるコーシーの評価）」と「組合せの部分（シューア行列の係数の増え方、行の長さ）」を乗せた形。重いのは代数の部分で、解析と組合せは薄い。これが正しい読みかどうかは、数学の文書でまだ確かめていない {TAG['ai']}。</li>
 </ol>
 </details>
+<h3>層ごとの主な宣言と、その間の依存（縮約グラフ）</h3>
+<p class="lead">上の四つの層から主な宣言を選び、間の宣言を飛ばした依存 {TAG['der']}（<code>study/tools/e1_layers.py</code>）。X → Y は、X からほかの選んだ宣言を通らずに Y に届くこと。色は Claude が付けた種類（代数・解析・組合せ）。表には機械の判定として、閉包に入る Lib の宣言の数を出した。代数は <code>Lib.Shimura</code>（CM の一意化と複素テータ）で数える。データの土台（<code>Lib.ClassField</code>・<code>Lib.CM</code>）はどの宣言にも入るので、代数の目印にはならない。</p>
+<ul class="how">
+<li><b>組合せは、根で合流するだけの別の枝</b>：(a) の枝（<code>hasConjugateGrowth_schurCoeffPoly</code> → <code>weylNormSq_schur_le</code>）は、シューア加群の宣言（grh 151）だけを使う。CM 理論（Shimura 0）も、jet の積分表示も使わない。(b) の枝がシューア加群に届くのは、データの土台の数個（6〜7）だけ。二つの枝は一段目の根でだけ出会う。</li>
+<li><b>解析は代数の上に立つ</b>：三段目のコーシーの評価 <code>norm_jet_translate_le</code> は、四段目の二つを入力に使う。一つは jet のガロア共役が存在すること（<code>exists_isJetConjugation</code>）、もう一つは共役した真空の大きさ（<code>norm_map_intVacuum_le</code>）。順番は「代数（σ(jet) を Λ F の jet に置き換える）→ 解析（それをガウス積分で抑える）→ 組み立て（平行移動の和、(b)）」。だから四段目は三段目より「下」（先に要る土台）にある。</li>
+<li><b>CM 理論の本体は四段目からだけ入る</b>：<code>Lib.Shimura</code> の宣言 123 個は、すべて <code>exists_isJetConjugate_translates</code>（四段目、共役の存在）を通って入る。三段目の <code>map_jet_eq_integral</code> も 90 個に届くが、これは主張に出てくる尺度 <code>jetScale</code> の定義（CM 周期 <code>cmPeriod</code>、Chowla–Selberg の <code>periodFactor</code>）を通る道で、証明で CM 理論を使うのではない。</li>
+<li><b>四段目の中は、代数と解析が混ざる</b>：真空の大きさ <code>norm_map_intVacuum_le</code> は、ガロア則（<code>ScalesTranslations.map_omega</code>）、整な真空の共役（<code>norm_gal_intVacuum_le</code>）、定符号の空間での真空のガウス型の評価（<code>norm_omega_vac_le</code>、解析）を合わせる。</li>
+<li><b>jet を積分で書く基本の式</b>（<code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>、Lib）には、ほぼすべての節点が届く。jet とテータ関数の定義の土台だからで、図では三段目からの辺だけを描いた。</li>
+<li><b>compact</b>：同じ材料を使うが、New の宣言として分かれているのは四段目（<code>exists_semilinear_isJetConjugate</code>、<code>exists_isJetConjugate_generator</code>、<code>norm_intVacuum_le</code>）だけ。一段目から三段目は根の一つの補題（47 行）の中にあり、根が Lib の材料を直接使う。別の道ではなく、同じ組み立てを一つの補題に詰めた形。</li>
+</ul>
+<div class="md">{md_block(c['e1layers_md'].split(chr(10), 2)[-1])}</div>
+<h3>① と ③ の、二種類のテータ関数のつなぎ方 {TAG['der']}</h3>
+<p class="lead">(A) ヴェイユ表現の側のテータ関数（<code>Sch(V)</code> のベクトル、真空の平行移動の組み合わせ）と、(B) CM 楕円曲線のテータ関数の積。① も ③ も評価の対象は (A) で、同じ持ち上げの核を ① は無限素点で、③ は p で測る。(B) とのつなぎ方が違う（<code>study/tools/theta_links.py</code>、grh）。</p>
+<ul class="how">
+<li><b>③ は辞書を使う</b>：任意の標準データの (A) を、ℂ_p で (B)^N × 整な級数 と書き（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）、(B) に正規形を当てる。辞書・真空の展開・正規形は ① の閉包に入らない。</li>
+<li><b>① は辞書を使わない</b>：テータ関数がちょうど (B) になる一つのベクトル（<code>exists_isThetaProduct</code>）を使い、CM の主定理で共役を計算する（第 4 段）。評価そのもの（第 3 段）は (A) のままガウス積分で行う。</li>
+<li><b>共通の土台</b>：タイトなフレームから積の分解（<code>exists_isResolutionProduct_of_isTightFrame</code>）と「テータ関数が積なら jet の級数も積」（<code>jetSeries_eq_prod_of_entireTheta_smul</code>）。③ の閉包にある <code>exists_isThetaProduct</code> と CM の主定理は、整な真空の尺度の choose（θ° の定義）を通る道だけ。</li>
+</ul>
+<div class="md">{md_block(c['thetalinks_md'].split(chr(10), 2)[-1]) if c['thetalinks_md'] else '<p>（grh だけ）</p>'}</div>
 <h3>部品ごとの大きさ</h3>
 <p class="lead">「この部品だけ」は、同じ段のほかの部品の閉包に入らない宣言。</p>
 <div class="md">{md_block(c['e1parts_md'].split(chr(10), 2)[-1])}</div>

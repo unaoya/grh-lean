@@ -6868,6 +6868,148 @@ details.sec > summary > h2 { font-size: 1.15em; }
 <li><b>まとめ</b>：① は「代数の部分（jet のガロア共役が CM 理論で再び CM テータ関数の jet になる、真空の共役の大きさ）」の上に「解析の部分（ガウス積分によるコーシーの評価）」と「組合せの部分（シューア行列の係数の増え方、行の長さ）」を乗せた形。重いのは代数の部分で、解析と組合せは薄い。これが正しい読みかどうかは、数学の文書でまだ確かめていない <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>。</li>
 </ol>
 </details>
+<h3>層ごとの主な宣言と、その間の依存（縮約グラフ）</h3>
+<p class="lead">上の四つの層から主な宣言を選び、間の宣言を飛ばした依存 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/e1_layers.py</code>）。X → Y は、X からほかの選んだ宣言を通らずに Y に届くこと。色は Claude が付けた種類（代数・解析・組合せ）。表には機械の判定として、閉包に入る Lib の宣言の数を出した。代数は <code>Lib.Shimura</code>（CM の一意化と複素テータ）で数える。データの土台（<code>Lib.ClassField</code>・<code>Lib.CM</code>）はどの宣言にも入るので、代数の目印にはならない。</p>
+<ul class="how">
+<li><b>組合せは、根で合流するだけの別の枝</b>：(a) の枝（<code>hasConjugateGrowth_schurCoeffPoly</code> → <code>weylNormSq_schur_le</code>）は、シューア加群の宣言（grh 151）だけを使う。CM 理論（Shimura 0）も、jet の積分表示も使わない。(b) の枝がシューア加群に届くのは、データの土台の数個（6〜7）だけ。二つの枝は一段目の根でだけ出会う。</li>
+<li><b>解析は代数の上に立つ</b>：三段目のコーシーの評価 <code>norm_jet_translate_le</code> は、四段目の二つを入力に使う。一つは jet のガロア共役が存在すること（<code>exists_isJetConjugation</code>）、もう一つは共役した真空の大きさ（<code>norm_map_intVacuum_le</code>）。順番は「代数（σ(jet) を Λ F の jet に置き換える）→ 解析（それをガウス積分で抑える）→ 組み立て（平行移動の和、(b)）」。だから四段目は三段目より「下」（先に要る土台）にある。</li>
+<li><b>CM 理論の本体は四段目からだけ入る</b>：<code>Lib.Shimura</code> の宣言 123 個は、すべて <code>exists_isJetConjugate_translates</code>（四段目、共役の存在）を通って入る。三段目の <code>map_jet_eq_integral</code> も 90 個に届くが、これは主張に出てくる尺度 <code>jetScale</code> の定義（CM 周期 <code>cmPeriod</code>、Chowla–Selberg の <code>periodFactor</code>）を通る道で、証明で CM 理論を使うのではない。</li>
+<li><b>四段目の中は、代数と解析が混ざる</b>：真空の大きさ <code>norm_map_intVacuum_le</code> は、ガロア則（<code>ScalesTranslations.map_omega</code>）、整な真空の共役（<code>norm_gal_intVacuum_le</code>）、定符号の空間での真空のガウス型の評価（<code>norm_omega_vac_le</code>、解析）を合わせる。</li>
+<li><b>jet を積分で書く基本の式</b>（<code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>、Lib）には、ほぼすべての節点が届く。jet とテータ関数の定義の土台だからで、図では三段目からの辺だけを描いた。</li>
+<li><b>compact</b>：同じ材料を使うが、New の宣言として分かれているのは四段目（<code>exists_semilinear_isJetConjugate</code>、<code>exists_isJetConjugate_generator</code>、<code>norm_intVacuum_le</code>）だけ。一段目から三段目は根の一つの補題（47 行）の中にあり、根が Lib の材料を直接使う。別の道ではなく、同じ組み立てを一つの補題に詰めた形。</li>
+</ul>
+<div class="md"><pre class="mermaid-later">flowchart TD
+  subgraph L1["一段目：根"]
+    n0["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination&lt;br/&gt;（組み立て）"]
+    n1{{"sqrt_weylNormSq_le_of_dual&lt;br/&gt;（組合せ）"}}
+  end
+  subgraph L2["二段目：二つの部品"]
+    n2["hasConjugateGrowth_schurCoeffPoly&lt;br/&gt;（組合せ）"]
+    n3{{"weylNormSq_schur_le&lt;br/&gt;（組合せ）"}}
+    n4["sqrt_prod_pow_le_exp&lt;br/&gt;（初等的な不等式）"]
+    n5["norm_jet_le_of_isVacuumCombination&lt;br/&gt;（組み立て）"]
+    n6{{"pairWeil_apply&lt;br/&gt;（代数）"}}
+    n7{{"exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho&lt;br/&gt;（代数）"}}
+  end
+  subgraph L3["三段目：コーシーの評価"]
+    n8["norm_jet_translate_le&lt;br/&gt;（解析）"]
+    n9["map_jet_eq_integral&lt;br/&gt;（解析）"]
+    n10{{"jet_jetSeries_eq_theta&lt;br/&gt;（解析）"}}
+    n11{{"theta_integrated&lt;br/&gt;（解析）"}}
+    n12["norm_integral_normalizedVolume_le&lt;br/&gt;（解析）"]
+  end
+  subgraph L4["四段目：ガロア共役と真空の大きさ"]
+    n13["exists_isJetConjugation&lt;br/&gt;（代数）"]
+    n14["exists_isJetConjugate_translates&lt;br/&gt;（代数）"]
+    n15{{"ScalesTranslations.map_omega&lt;br/&gt;（代数）"}}
+    n16["IsJetConjugation.norm_map_intVacuum_le&lt;br/&gt;（代数）"]
+    n17["norm_gal_intVacuum_le&lt;br/&gt;（代数）"]
+    n18["norm_omega_vac_le&lt;br/&gt;（解析）"]
+  end
+  n0 --&gt; n1
+  n0 --&gt; n2
+  n0 --&gt; n5
+  n13 --&gt; n14
+  n16 --&gt; n15
+  n16 --&gt; n17
+  n16 --&gt; n18
+  n2 --&gt; n3
+  n2 --&gt; n4
+  n5 --&gt; n6
+  n5 --&gt; n7
+  n5 --&gt; n8
+  n8 --&gt; n10
+  n8 --&gt; n11
+  n8 --&gt; n12
+  n8 --&gt; n13
+  n8 --&gt; n16
+  n8 --&gt; n9
+  n9 --&gt; n10
+  n9 --&gt; n11
+  classDef k組 fill:#eeeeee,stroke:#888,color:#111
+  classDef k代 fill:#f6d6d6,stroke:#888,color:#111
+  classDef k解 fill:#d6e4f6,stroke:#888,color:#111
+  classDef k合 fill:#dcf0d6,stroke:#888,color:#111
+  classDef k初 fill:#f3f0d0,stroke:#888,color:#111
+  class n0 k組
+  class n1 k合
+  class n2 k合
+  class n3 k合
+  class n4 k初
+  class n5 k組
+  class n6 k代
+  class n7 k代
+  class n8 k解
+  class n9 k解
+  class n10 k解
+  class n11 k解
+  class n12 k解
+  class n13 k代
+  class n14 k代
+  class n15 k代
+  class n16 k代
+  class n17 k代
+  class n18 k解</pre>
+<p>図：四角が New、六角形が Lib。色は種類（灰：組み立て、赤：代数、青：解析、緑：組合せ、黄：初等的な不等式）。X → Y は、X から、ほかの節点を通らずに Y に届くこと。jet を積分で書く基本の式（<code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>）への辺は三段目からのものだけを描いた（ほかの節点からの辺：<code>IsJetConjugation.norm_map_intVacuum_le</code>、<code>exists_isJetConjugate_translates</code>、<code>exists_isJetConjugation</code>、<code>norm_gal_intVacuum_le</code>、<code>norm_jet_le_of_isVacuumCombination</code>、<code>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code>）。</p>
+<p>表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ <code>Lib.Shimura</code>、解析＝ <code>Lib.General.Measure</code>・<code>Lib.General.Analysis</code>・<code>Lib.Weil.Fock</code>・<code>Lib.Weil.MixedModel</code>、組合せ＝ <code>Lib.GLn.SchurModule</code>。</p>
+<div class="tw"><table class=""><thead><tr><th class="">層 </th><th class="">宣言 </th><th class=""> </th><th class="">場所 </th><th class="">Claude の分類 </th><th class="r">代数（Shimura） </th><th class="r">解析 </th><th class="r">組合せ（シューア加群） </th><th class="r">閉包 </th></tr></thead><tbody><tr><td class="">一段目</td><td class=""><code>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:856</td><td class="">組み立て</td><td class="r">123</td><td class="r">361</td><td class="r">159</td><td class="r">3192</td></tr><tr><td class="">一段目</td><td class=""><code>sqrt_weylNormSq_le_of_dual</code></td><td class="">Lib</td><td class="">General.LinearAlgebra.MatrixNormBounds:120</td><td class="">組合せ</td><td class="r">0</td><td class="r">0</td><td class="r">123</td><td class="r">132</td></tr><tr><td class="">二段目</td><td class=""><code>hasConjugateGrowth_schurCoeffPoly</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:820</td><td class="">組合せ</td><td class="r">0</td><td class="r">1</td><td class="r">151</td><td class="r">245</td></tr><tr><td class="">二段目</td><td class=""><code>weylNormSq_schur_le</code></td><td class="">Lib</td><td class="">GLn.SchurModule.SchurNorm:200</td><td class="">組合せ</td><td class="r">0</td><td class="r">0</td><td class="r">149</td><td class="r">163</td></tr><tr><td class="">二段目</td><td class=""><code>sqrt_prod_pow_le_exp</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:779</td><td class="">初等的な不等式</td><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">2</td></tr><tr><td class="">二段目</td><td class=""><code>norm_jet_le_of_isVacuumCombination</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:722</td><td class="">組み立て</td><td class="r">123</td><td class="r">360</td><td class="r">7</td><td class="r">3026</td></tr><tr><td class="">二段目</td><td class=""><code>pairWeil_apply</code></td><td class="">Lib</td><td class="">Weil.DualPair.WeilAction:239</td><td class="">代数</td><td class="r">0</td><td class="r">59</td><td class="r">0</td><td class="r">695</td></tr><tr><td class="">二段目</td><td class=""><code>exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho</code></td><td class="">Lib</td><td class="">Weil.Construction.VacuumProjections:125</td><td class="">代数</td><td class="r">0</td><td class="r">24</td><td class="r">0</td><td class="r">278</td></tr><tr><td class="">三段目</td><td class=""><code>norm_jet_translate_le</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:609</td><td class="">解析</td><td class="r">123</td><td class="r">359</td><td class="r">7</td><td class="r">3004</td></tr><tr><td class="">三段目</td><td class=""><code>map_jet_eq_integral</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:579</td><td class="">解析</td><td class="r">90</td><td class="r">130</td><td class="r">4</td><td class="r">2176</td></tr><tr><td class="">三段目</td><td class=""><code>jet_jetSeries_eq_theta</code></td><td class="">Lib</td><td class="">Weil.Construction.ThetaJets:95</td><td class="">解析</td><td class="r">0</td><td class="r">98</td><td class="r">3</td><td class="r">850</td></tr><tr><td class="">三段目</td><td class=""><code>theta_integrated</code></td><td class="">Lib</td><td class="">Weil.MixedModel.RealTheta:96</td><td class="">解析</td><td class="r">0</td><td class="r">83</td><td class="r">0</td><td class="r">831</td></tr><tr><td class="">三段目</td><td class=""><code>norm_integral_normalizedVolume_le</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:548</td><td class="">解析</td><td class="r">0</td><td class="r">5</td><td class="r">0</td><td class="r">7</td></tr><tr><td class="">四段目</td><td class=""><code>exists_isJetConjugation</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:138</td><td class="">代数</td><td class="r">123</td><td class="r">136</td><td class="r">6</td><td class="r">2514</td></tr><tr><td class="">四段目</td><td class=""><code>exists_isJetConjugate_translates</code></td><td class="">New</td><td class="">Derivatives.Vacuum.IntegralVacuum:587</td><td class="">代数</td><td class="r">123</td><td class="r">136</td><td class="r">6</td><td class="r">2507</td></tr><tr><td class="">四段目</td><td class=""><code>ScalesTranslations.map_omega</code></td><td class="">Lib</td><td class="">Weil.DualPair.GaloisLaw:371</td><td class="">代数</td><td class="r">2</td><td class="r">106</td><td class="r">0</td><td class="r">850</td></tr><tr><td class="">四段目</td><td class=""><code>IsJetConjugation.norm_map_intVacuum_le</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:438</td><td class="">代数</td><td class="r">123</td><td class="r">356</td><td class="r">6</td><td class="r">2976</td></tr><tr><td class="">四段目</td><td class=""><code>norm_gal_intVacuum_le</code></td><td class="">New</td><td class="">Derivatives.Vacuum.IntegralVacuum:375</td><td class="">代数</td><td class="r">123</td><td class="r">288</td><td class="r">6</td><td class="r">2619</td></tr><tr><td class="">四段目</td><td class=""><code>norm_omega_vac_le</code></td><td class="">New</td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:381</td><td class="">解析</td><td class="r">6</td><td class="r">103</td><td class="r">0</td><td class="r">1675</td></tr></tbody></table></div></div>
+<h3>① と ③ の、二種類のテータ関数のつなぎ方 <span class="tag der" title="生データから機械で計算した値">集計</span></h3>
+<p class="lead">(A) ヴェイユ表現の側のテータ関数（<code>Sch(V)</code> のベクトル、真空の平行移動の組み合わせ）と、(B) CM 楕円曲線のテータ関数の積。① も ③ も評価の対象は (A) で、同じ持ち上げの核を ① は無限素点で、③ は p で測る。(B) とのつなぎ方が違う（<code>study/tools/theta_links.py</code>、grh）。</p>
+<ul class="how">
+<li><b>③ は辞書を使う</b>：任意の標準データの (A) を、ℂ_p で (B)^N × 整な級数 と書き（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）、(B) に正規形を当てる。辞書・真空の展開・正規形は ① の閉包に入らない。</li>
+<li><b>① は辞書を使わない</b>：テータ関数がちょうど (B) になる一つのベクトル（<code>exists_isThetaProduct</code>）を使い、CM の主定理で共役を計算する（第 4 段）。評価そのもの（第 3 段）は (A) のままガウス積分で行う。</li>
+<li><b>共通の土台</b>：タイトなフレームから積の分解（<code>exists_isResolutionProduct_of_isTightFrame</code>）と「テータ関数が積なら jet の級数も積」（<code>jetSeries_eq_prod_of_entireTheta_smul</code>）。③ の閉包にある <code>exists_isThetaProduct</code> と CM の主定理は、整な真空の尺度の choose（θ° の定義）を通る道だけ。</li>
+</ul>
+<div class="md"><div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">名前 </th><th class="">場所 </th><th class="">① の閉包 </th><th class="">③ の閉包 </th></tr></thead><tbody><tr><td class="">① 第 4 段：平行移動の共役</td><td class=""><code>exists_isJetConjugate_translates</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:587</td><td class="">○</td><td class="">—</td></tr><tr><td class="">③ 正規形を持つこと</td><td class=""><code>exists_hasNormalForm_jetSeries</code></td><td class="">Derivatives.Vacuum.Divisibility:156</td><td class="">—</td><td class="">○</td></tr><tr><td class="">③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）</td><td class=""><code>exists_jetSeries_map_eq_thetaProd_pow_mul</code></td><td class="">Derivatives.Vacuum.StandardDataProducts:478</td><td class="">—</td><td class="">○</td></tr><tr><td class="">③ 多変数の正規形</td><td class=""><code>exists_hasNormalForm</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:435</td><td class="">—</td><td class="">○</td></tr><tr><td class="">③ 真空の展開</td><td class=""><code>exists_isVacuumExpansion</code></td><td class="">Derivatives.Vacuum.StandardDataProducts:362</td><td class="">—</td><td class="">○</td></tr><tr><td class="">① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）</td><td class=""><code>exists_isThetaProduct</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:163</td><td class="">○</td><td class="">定義を通る道だけ</td></tr><tr><td class="">θ° の尺度（choose）</td><td class=""><code>exists_mul_vacElem_integral_bounded</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:225</td><td class="">定義を通る道だけ</td><td class="">定義を通る道だけ</td></tr><tr><td class="">CM の主定理（Lib）</td><td class=""><code>complex_multiplication_theta</code></td><td class="">CM.ChowlaSelberg:354</td><td class="">○</td><td class="">定義を通る道だけ</td></tr><tr><td class="">フレームから積の分解</td><td class=""><code>exists_isResolutionProduct_of_isTightFrame</code></td><td class="">Derivatives.Vacuum.TightFrames:846</td><td class="">○</td><td class="">○</td></tr><tr><td class="">テータ関数が積なら jet の級数も積</td><td class=""><code>jetSeries_eq_prod_of_entireTheta_smul</code></td><td class="">Derivatives.Vacuum.TightFrames:568</td><td class="">○</td><td class="">○</td></tr></tbody></table></div>
+<p>「定義を通る道だけ」：整な真空 θ° の尺度を choose する存在定理 <code>exists_mul_vacElem_integral_bounded</code> を通る道でしか届かない（θ° の定義から入るだけで、証明では使わない）。</p>
+<pre class="mermaid-later">flowchart TD
+  t0["①&lt;br/&gt;sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
+  t1["③&lt;br/&gt;norm_jet_minorProd_jetSeries_le"]
+  t2["① 第 4 段：平行移動の共役&lt;br/&gt;exists_isJetConjugate_translates"]
+  t3["③ 正規形を持つこと&lt;br/&gt;exists_hasNormalForm_jetSeries"]
+  t4["③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）&lt;br/&gt;exists_jetSeries_map_eq_thetaProd_pow_mul"]
+  t5["③ 多変数の正規形&lt;br/&gt;exists_hasNormalForm"]
+  t6["③ 真空の展開&lt;br/&gt;exists_isVacuumExpansion"]
+  t7["① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）&lt;br/&gt;exists_isThetaProduct"]
+  t8["θ° の尺度（choose）&lt;br/&gt;exists_mul_vacElem_integral_bounded"]
+  t9["CM の主定理（Lib）&lt;br/&gt;complex_multiplication_theta"]
+  t10["フレームから積の分解&lt;br/&gt;exists_isResolutionProduct_of_isTightFrame"]
+  t11["テータ関数が積なら jet の級数も積&lt;br/&gt;jetSeries_eq_prod_of_entireTheta_smul"]
+  t0 --&gt; t2
+  t0 --&gt; t8
+  t1 --&gt; t3
+  t1 --&gt; t8
+  t2 --&gt; t7
+  t2 --&gt; t9
+  t3 --&gt; t4
+  t3 --&gt; t5
+  t3 --&gt; t8
+  t4 --&gt; t6
+  t4 --&gt; t8
+  t6 --&gt; t10
+  t6 --&gt; t11
+  t6 --&gt; t8
+  t7 --&gt; t10
+  t7 --&gt; t11
+  t8 --&gt; t7
+  t8 --&gt; t9
+  classDef kg fill:#eeeeee,stroke:#888,color:#111
+  classDef ka fill:#f6d6d6,stroke:#888,color:#111
+  classDef kb fill:#d6e4f6,stroke:#888,color:#111
+  classDef kc fill:#f3f0d0,stroke:#888,color:#111
+  class t0 kg
+  class t1 kg
+  class t2 ka
+  class t3 kb
+  class t4 kb
+  class t5 kb
+  class t6 kb
+  class t7 ka
+  class t8 kc
+  class t9 kc
+  class t10 kc
+  class t11 kc</pre>
+<p>図：選んだ宣言だけを残し、間を飛ばした依存。色は、灰：目標、赤：① だけが使う、青：③ だけが使う、黄：共通の土台。</p></div>
 <h3>部品ごとの大きさ</h3>
 <p class="lead">「この部品だけ」は、同じ段のほかの部品の閉包に入らない宣言。</p>
 <div class="md"><p>根 <code>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code>（UpperBound.Kernels.JetConjugatesAndBounds:856、39 行）。Size of Schur jets.</p>
@@ -7028,6 +7170,78 @@ details.sec > summary > h2 { font-size: 1.15em; }
 <li><b>まとめ</b>：① は「代数の部分（jet のガロア共役が CM 理論で再び CM テータ関数の jet になる、真空の共役の大きさ）」の上に「解析の部分（ガウス積分によるコーシーの評価）」と「組合せの部分（シューア行列の係数の増え方、行の長さ）」を乗せた形。重いのは代数の部分で、解析と組合せは薄い。これが正しい読みかどうかは、数学の文書でまだ確かめていない <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>。</li>
 </ol>
 </details>
+<h3>層ごとの主な宣言と、その間の依存（縮約グラフ）</h3>
+<p class="lead">上の四つの層から主な宣言を選び、間の宣言を飛ばした依存 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/e1_layers.py</code>）。X → Y は、X からほかの選んだ宣言を通らずに Y に届くこと。色は Claude が付けた種類（代数・解析・組合せ）。表には機械の判定として、閉包に入る Lib の宣言の数を出した。代数は <code>Lib.Shimura</code>（CM の一意化と複素テータ）で数える。データの土台（<code>Lib.ClassField</code>・<code>Lib.CM</code>）はどの宣言にも入るので、代数の目印にはならない。</p>
+<ul class="how">
+<li><b>組合せは、根で合流するだけの別の枝</b>：(a) の枝（<code>hasConjugateGrowth_schurCoeffPoly</code> → <code>weylNormSq_schur_le</code>）は、シューア加群の宣言（grh 151）だけを使う。CM 理論（Shimura 0）も、jet の積分表示も使わない。(b) の枝がシューア加群に届くのは、データの土台の数個（6〜7）だけ。二つの枝は一段目の根でだけ出会う。</li>
+<li><b>解析は代数の上に立つ</b>：三段目のコーシーの評価 <code>norm_jet_translate_le</code> は、四段目の二つを入力に使う。一つは jet のガロア共役が存在すること（<code>exists_isJetConjugation</code>）、もう一つは共役した真空の大きさ（<code>norm_map_intVacuum_le</code>）。順番は「代数（σ(jet) を Λ F の jet に置き換える）→ 解析（それをガウス積分で抑える）→ 組み立て（平行移動の和、(b)）」。だから四段目は三段目より「下」（先に要る土台）にある。</li>
+<li><b>CM 理論の本体は四段目からだけ入る</b>：<code>Lib.Shimura</code> の宣言 123 個は、すべて <code>exists_isJetConjugate_translates</code>（四段目、共役の存在）を通って入る。三段目の <code>map_jet_eq_integral</code> も 90 個に届くが、これは主張に出てくる尺度 <code>jetScale</code> の定義（CM 周期 <code>cmPeriod</code>、Chowla–Selberg の <code>periodFactor</code>）を通る道で、証明で CM 理論を使うのではない。</li>
+<li><b>四段目の中は、代数と解析が混ざる</b>：真空の大きさ <code>norm_map_intVacuum_le</code> は、ガロア則（<code>ScalesTranslations.map_omega</code>）、整な真空の共役（<code>norm_gal_intVacuum_le</code>）、定符号の空間での真空のガウス型の評価（<code>norm_omega_vac_le</code>、解析）を合わせる。</li>
+<li><b>jet を積分で書く基本の式</b>（<code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>、Lib）には、ほぼすべての節点が届く。jet とテータ関数の定義の土台だからで、図では三段目からの辺だけを描いた。</li>
+<li><b>compact</b>：同じ材料を使うが、New の宣言として分かれているのは四段目（<code>exists_semilinear_isJetConjugate</code>、<code>exists_isJetConjugate_generator</code>、<code>norm_intVacuum_le</code>）だけ。一段目から三段目は根の一つの補題（47 行）の中にあり、根が Lib の材料を直接使う。別の道ではなく、同じ組み立てを一つの補題に詰めた形。</li>
+</ul>
+<div class="md"><pre class="mermaid-later">flowchart TD
+  subgraph L1["一段目：根"]
+    n0["norm_jet_le_of_isAdmissibleComb&lt;br/&gt;（組み立て）"]
+    n1{{"sqrt_weylNormSq_le_of_dual&lt;br/&gt;（組合せ）"}}
+  end
+  subgraph L2["二段目：二つの部品"]
+    n2{{"weylNormSq_schur_le&lt;br/&gt;（組合せ）"}}
+    n3{{"pow_le_exp_log_factorial_add&lt;br/&gt;（初等的な不等式）"}}
+    n4{{"pairWeil_apply&lt;br/&gt;（代数）"}}
+  end
+  subgraph L3["三段目：コーシーの評価"]
+    n5{{"jet_jetSeries_eq_theta&lt;br/&gt;（解析）"}}
+    n6{{"theta_integrated&lt;br/&gt;（解析）"}}
+    n7{{"HasGaussianIntegral.integral_exp_eq&lt;br/&gt;（解析）"}}
+  end
+  subgraph L4["四段目：ガロア共役と真空の大きさ"]
+    n8["exists_semilinear_isJetConjugate&lt;br/&gt;（代数）"]
+    n9["exists_isJetConjugate_generator&lt;br/&gt;（代数）"]
+    n10{{"semilinear_intertwines_weil&lt;br/&gt;（代数）"}}
+    n11["norm_intVacuum_le&lt;br/&gt;（代数）"]
+  end
+  n0 --&gt; n1
+  n0 --&gt; n2
+  n0 --&gt; n3
+  n0 --&gt; n7
+  n0 --&gt; n8
+  n0 --&gt; n9
+  n11 --&gt; n7
+  n11 --&gt; n9
+  n8 --&gt; n10
+  n8 --&gt; n11
+  n8 --&gt; n7
+  n8 --&gt; n9
+  n9 --&gt; n7
+  classDef k組 fill:#eeeeee,stroke:#888,color:#111
+  classDef k代 fill:#f6d6d6,stroke:#888,color:#111
+  classDef k解 fill:#d6e4f6,stroke:#888,color:#111
+  classDef k合 fill:#dcf0d6,stroke:#888,color:#111
+  classDef k初 fill:#f3f0d0,stroke:#888,color:#111
+  class n0 k組
+  class n1 k合
+  class n2 k合
+  class n3 k初
+  class n4 k代
+  class n5 k解
+  class n6 k解
+  class n7 k解
+  class n8 k代
+  class n9 k代
+  class n10 k代
+  class n11 k代</pre>
+<p>図：四角が New、六角形が Lib。色は種類（灰：組み立て、赤：代数、青：解析、緑：組合せ、黄：初等的な不等式）。X → Y は、X から、ほかの節点を通らずに Y に届くこと。jet を積分で書く基本の式（<code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>）への辺は三段目からのものだけを描いた（ほかの節点からの辺：<code>exists_isJetConjugate_generator</code>、<code>exists_semilinear_isJetConjugate</code>、<code>norm_jet_le_of_isAdmissibleComb</code>）。</p>
+<p>表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ <code>Lib.Shimura</code>、解析＝ <code>Lib.General.Measure</code>・<code>Lib.General.Analysis</code>・<code>Lib.Weil.Fock</code>・<code>Lib.Weil.MixedModel</code>、組合せ＝ <code>Lib.GLn.SchurModule</code>。</p>
+<div class="tw"><table class=""><thead><tr><th class="">層 </th><th class="">宣言 </th><th class=""> </th><th class="">場所 </th><th class="">Claude の分類 </th><th class="r">代数（Shimura） </th><th class="r">解析 </th><th class="r">組合せ（シューア加群） </th><th class="r">閉包 </th></tr></thead><tbody><tr><td class="">一段目</td><td class=""><code>norm_jet_le_of_isAdmissibleComb</code></td><td class="">New</td><td class="">Rows.MemberKernels:42</td><td class="">組み立て</td><td class="r">98</td><td class="r">251</td><td class="r">84</td><td class="r">2254</td></tr><tr><td class="">一段目</td><td class=""><code>sqrt_weylNormSq_le_of_dual</code></td><td class="">Lib</td><td class="">Adelic.CuspForms.ClassReps:75</td><td class="">組合せ</td><td class="r">0</td><td class="r">0</td><td class="r">76</td><td class="r">124</td></tr><tr><td class="">二段目</td><td class=""><code>weylNormSq_schur_le</code></td><td class="">Lib</td><td class="">Adelic.CuspForms.DeltaForms:43</td><td class="">組合せ</td><td class="r">0</td><td class="r">0</td><td class="r">83</td><td class="r">130</td></tr><tr><td class="">二段目</td><td class=""><code>pow_le_exp_log_factorial_add</code></td><td class="">Lib</td><td class="">General.LinearAlgebra.HuaIntegral:101</td><td class="">初等的な不等式</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">1</td></tr><tr><td class="">二段目</td><td class=""><code>pairWeil_apply</code></td><td class="">Lib</td><td class="">Weil.DualPair.PairSplitting:162</td><td class="">代数</td><td class="r">0</td><td class="r">33</td><td class="r">0</td><td class="r">599</td></tr><tr><td class="">三段目</td><td class=""><code>jet_jetSeries_eq_theta</code></td><td class="">Lib</td><td class="">Weil.Construction.DataProduct:36</td><td class="">解析</td><td class="r">0</td><td class="r">69</td><td class="r">0</td><td class="r">735</td></tr><tr><td class="">三段目</td><td class=""><code>theta_integrated</code></td><td class="">Lib</td><td class="">Weil.Fock.RealData:18</td><td class="">解析</td><td class="r">0</td><td class="r">57</td><td class="r">0</td><td class="r">715</td></tr><tr><td class="">三段目</td><td class=""><code>HasGaussianIntegral.integral_exp_eq</code></td><td class="">Lib</td><td class="">General.LinearAlgebra.HuaIntegral:69</td><td class="">解析</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">2</td></tr><tr><td class="">四段目</td><td class=""><code>exists_semilinear_isJetConjugate</code></td><td class="">New</td><td class="">Curve.ConjugatesOfJets:157</td><td class="">代数</td><td class="r">98</td><td class="r">249</td><td class="r">0</td><td class="r">2097</td></tr><tr><td class="">四段目</td><td class=""><code>exists_isJetConjugate_generator</code></td><td class="">New</td><td class="">Curve.ConjugateGenerator:22</td><td class="">代数</td><td class="r">98</td><td class="r">100</td><td class="r">0</td><td class="r">1737</td></tr><tr><td class="">四段目</td><td class=""><code>semilinear_intertwines_weil</code></td><td class="">Lib</td><td class="">CM.Reciprocity.SemilinearWeilLaw:32</td><td class="">代数</td><td class="r">0</td><td class="r">96</td><td class="r">0</td><td class="r">744</td></tr><tr><td class="">四段目</td><td class=""><code>norm_intVacuum_le</code></td><td class="">New</td><td class="">Curve.IntegralVacuum:74</td><td class="">代数</td><td class="r">98</td><td class="r">206</td><td class="r">0</td><td class="r">1957</td></tr></tbody></table></div></div>
+<h3>① と ③ の、二種類のテータ関数のつなぎ方 <span class="tag der" title="生データから機械で計算した値">集計</span></h3>
+<p class="lead">(A) ヴェイユ表現の側のテータ関数（<code>Sch(V)</code> のベクトル、真空の平行移動の組み合わせ）と、(B) CM 楕円曲線のテータ関数の積。① も ③ も評価の対象は (A) で、同じ持ち上げの核を ① は無限素点で、③ は p で測る。(B) とのつなぎ方が違う（<code>study/tools/theta_links.py</code>、grh）。</p>
+<ul class="how">
+<li><b>③ は辞書を使う</b>：任意の標準データの (A) を、ℂ_p で (B)^N × 整な級数 と書き（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）、(B) に正規形を当てる。辞書・真空の展開・正規形は ① の閉包に入らない。</li>
+<li><b>① は辞書を使わない</b>：テータ関数がちょうど (B) になる一つのベクトル（<code>exists_isThetaProduct</code>）を使い、CM の主定理で共役を計算する（第 4 段）。評価そのもの（第 3 段）は (A) のままガウス積分で行う。</li>
+<li><b>共通の土台</b>：タイトなフレームから積の分解（<code>exists_isResolutionProduct_of_isTightFrame</code>）と「テータ関数が積なら jet の級数も積」（<code>jetSeries_eq_prod_of_entireTheta_smul</code>）。③ の閉包にある <code>exists_isThetaProduct</code> と CM の主定理は、整な真空の尺度の choose（θ° の定義）を通る道だけ。</li>
+</ul>
+<div class="md"><p>（grh だけ）</p></div>
 <h3>部品ごとの大きさ</h3>
 <p class="lead">「この部品だけ」は、同じ段のほかの部品の閉包に入らない宣言。</p>
 <div class="md"><p>根 <code>norm_jet_le_of_isAdmissibleComb</code>（Rows.MemberKernels:42、47 行）。Crude bounds for σ-conjugates of jets of ω(g,h)f, g, h finite, f a combination of translated vacua of size B: at most B_L·A·e^w along Q if ｜σQ(z)｜ ≤ A·e^{w+LR} on balls of squared radius (2L+2)R·e^u, u = log(｜σc｜²/Ω); likewise an operator b</p>

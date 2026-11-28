@@ -54,6 +54,8 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md` | 上界の不等式から標準データの jet の評価（③）までの橋と、橋が使うほかの入力 |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `decl_parts.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明を、直接使う New の定理（部品）ごとに測る（閉包、その部品だけが届く宣言、直接使う Lib の定理）。`--expand` で部品の部品。例：①（`e1-parts`） |
+| `e1_layers.py` | `data/<版>/e1-layers.md` | ① の証明の四つの層の主な宣言だけを残した縮約グラフ。種類（代数・解析・組合せ）の色と、閉包の Lib のフォルダの数 |
+| `theta_links.py` | `data/grh/theta-links.md` | ① と ③ が、ヴェイユ表現の側のテータ関数と CM 曲線のテータ関数の積をどうつなぐか（辞書を使うか、テータ積のベクトルを使うか）。閉包の表と縮約グラフ |
 | `dictionary_structure.py` | `data/grh/dictionary-structure.md` | 辞書（標準データのテータ級数 = θ の積 × 整な級数）の部品ごとの大きさと、その部品だけが届く Lib |
 | `e3_parts.py` | `data/<版>/e3-parts.md` | ③ の証明を「正規形を持つこと」と「勘定」に分け、大きさを数える |
 | `hypothesis_uses.py` | `data/<版>/nf-hypotheses.md` | 一変数の正規形の仮定（d ≡ 7 mod 8、CM 格子のフィールド）を直接使う宣言 |

@@ -1,0 +1,366 @@
+% ①（アルキメデス的な jet の大きさ）の主張と、証明の四つの段のゴール
+% コンパイル：このフォルダで latexmk estimate1.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean（\src{#1}）：}}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Af}{\mathbb{A}_f}
+\newcommand{\Sch}{\mathcal{S}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title{① アルキメデス的な jet の大きさ\\[2pt]\large 主張と、証明の四つの段のゴール（grh と grh-compact）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年11月28日}
+
+\setcounter{secnumdepth}{0}
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
+
+\medskip
+jet の四つの評価のうち ①（jet の大きさ $\le s_\infty$）について、まず目標の主張を、仮定と設定を省かずに書き、次に証明の四つの段（HTML の節「① の証明の構造」で分けたもの）のそれぞれのゴールを順に書く。各段の中の証明は扱わない。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写し、記号は docstring に従った。最後に grh-compact の主張を並べる。依存の分析（部品の大きさ、縮約グラフ）は HTML（\src{study/report/index.html}）の節「① の証明の構造：アルキメデス的な jet の大きさ」にある。「\interp」の所は私の理解で、確かめていない。
+
+\tableofcontents
+
+\section{問い：なぜ共役と CM 理論がいるのか}
+
+\textbf{問い}（人間の著者から）：① の証明に、ガロア共役と CM（虚数乗法）の話がいるのはなぜか。目的の量が、無限素点を走らせた和をとるからか。
+
+\textbf{答え}：そうだと読める。二つに分けて書く。前半はコードで確かめたこと、後半はその理由の説明（\interp の部分を含む）。
+
+\subsection{(1) 上界は積公式の議論で、すべての共役での大きさが要る（コードで確かめた）}
+
+\begin{itemize}[leftmargin=*]
+\item 上界の不等式は、代数的な数（整な保型形式の格子の体積、行列式）についての\textbf{積公式}（高さ）の議論になっている。0 でない有理数 $q$ について $\log|q| + \sum_p \log|q|_p = 0$（\lean{New.log_product_formula}、\src{New/Reduction/Lattices/Heights.lean}）。高さの条件 \lean{HeightLe} は「掛ける数 $H \ne 0$ の\textbf{すべての} $\sigma \in \Aut\mathbb{C}$ での共役が $e^{\alpha}$ 以下」と「各素数 $l$ での $l$ 進の付値」を合わせたもの。
+\item 体積の上界 \lean{CovolumeLe}（\src{New/Reduction/Lattices/TwistedLattice.lean}）は「\textbf{すべての} $\sigma \in \Aut\mathbb{C}$ について、$\sigma$ で共役した座標のグラム行列式の絶対値が $e^c$ 以下」と述べる。
+\item ① を使う所（\src{New/UpperBound/Size/ArchimedeanSize.lean}）の注釈には、「持ち上げの鎖は、すべての共役のノルムの二乗を高々明示的な倍にする。これが積公式の大きさの側を与える」（the size side of the product formula）とある。付値の側を与えるのが ③。
+\item $E$ の無限素点の集合 $\Phi$ の上の和は、$\sigma$ を動かすことと結びつく。$\sigma \in \Gal(\mathbb{C}/K)$ は $E$ の無限素点を置換し（\lean{placePerm}）、① の結論の指数 $w$ も、$\Phi$ 全体の行の長さについての和になっている。
+\end{itemize}
+つまり ① は「jet のある一つの複素数の値が小さい」ではなく、「jet の\textbf{すべての}ガロア共役が小さい」という主張で、これは積公式の無限素点の側（$E$ のすべての無限素点での大きさ）にあたる。
+
+\subsection{(2) 任意の共役は解析では直接抑えられないので、CM 理論で「共役もまたテータ関数の jet」に直す}
+
+\begin{itemize}[leftmargin=*]
+\item jet は（CM 理論により）代数的な数で、$\sigma \in \Aut\mathbb{C}$ はふつう連続でない。だから $\sigma(\text{jet})$ には、積分による表示も、コーシーの評価も、そのままでは使えない。
+\item CM の主定理の一つの場合（Lib \lean{CMLattice.complex_multiplication_theta}、\src{Lib/CM/ChowlaSelberg.lean}、Shimura 1971 の定理 5.4。相互法則は含まない）は、「$\sigma$ を CM 曲線のテータ関数の平行移動のテイラー級数に当てると、\textbf{共役な曲線}のテータ関数の平行移動のテイラー級数になる」と述べる。
+\item これを使うと、$\sigma(F \text{ の jet}) = (\Lambda F \text{ の jet})$ となる $\sigma$ 半線形な写像 $\Lambda$ ができる（第 4 段）。右辺は再びテータ関数の jet なので、ガウス積分による表示とコーシーの評価（第 3 段）が使える。$\Lambda F$ の値の大きさ（第 4 段）が、評価の定数になる。
+\item 任意の $\sigma \in \Aut\mathbb{C}$ は、絶対値を変えずに $K$ 上の自己同型に取り替えられる（$\sigma$ が $K$ を動かすなら複素共役と合成する。\lean{exists_algEquiv_norm_eq}）。だから $K$ 上の $\sigma$ だけ扱えばよい。
+\end{itemize}
+\interp CM 理論は「共役をとる」という代数の操作を、「別のテータ関数に取り替える」という解析で扱える操作に変える橋になっている。① の閉包の大部分が CM 理論とヴェイユ表現の Lib なのは、このため。
+
+\section{設定と記号（grh）}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{パラメータ} $P$（\lean{Parameters}）：$18480 = 16\cdot 3 \cdot 5 \cdot 7 \cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ となる素数 $d$。$K = \mathbb{Q}(\sqrt{-d})$。自然数 $s$ について $q_1 = q_1(s) = 3^c 2^s q_0$、$E = E(P,s) = K(\zeta)$（$\zeta$ は 1 の原始 $q_1$ 乗根、\texttt{P.E s}）。$\Phi = \Phi(P,s)$ は $E$ の無限素点の集合（\texttt{P.Φ s}）。
+\item \textbf{周期の定数}：$\Omega = $ \texttt{P.bigOmega s} $= \exp(\gamma - \operatorname{Re} L'/L(1,\chi_K)) \cdot 2\pi / \mathrm{rd}_E$（$\gamma$ はオイラーの定数、$\chi_K$ は $K$ の二次指標、$\mathrm{rd}_E$ は $E$ の根判別式）。正の実数。
+\item \textbf{尺度}：\texttt{P.jetScale s} $= (\text{周期の因子}) \cdot (\text{面積の尺度}) / \Omega_0$ は 0 でない複素数。$\Omega_0$（\lean{cmPeriod}）は $K$ の周期で、周期の因子（\lean{periodFactor}）には Chowla--Selberg の単数が入る。
+\item \textbf{エルミート空間}：有限型 $n$ について \texttt{stdSpace E n} は階数 $|n|$ の標準のエルミート空間（無限素点での符号がすべて $+1$、点が単位行列。\lean{Space.IsStd}）。$V = $ \texttt{(stdSpace E n).hom (stdSpace E n')} は $n' \times n$ 行列の空間で、これも標準。
+\item \textbf{関数の空間と表現}：$\Sch(V)$ は $\A^{\dim}$ 上の可積分な関数のバナッハ空間で、ハイゼンベルク表現 $\varrho$ とヴェイユ表現 $\omega$ が作用する。\texttt{finVec x} は、有限アデールのベクトル $x$ から作る、有限部分が $\alpha x$（$\alpha$ はヴェイユのデータのイデール）、アルキメデス部分が 0 のアデールのベクトル。\texttt{finHeisenbergOp x} $= (\text{1 のべき根}) \cdot \varrho(\text{finVec}\,x)$。
+\item \textbf{真空}：\lean{vacElem} は、ガウス関数と格子のねじれた指示関数の積。\textbf{整な真空} $\theta^\circ = $ \texttt{intVacuum V} $= c_P^{|n|} \cdot$ \lean{vacElem}。$c_P$（\lean{vacuumScale}）は、階数 1 の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役を $\exp(C q_1^2)$ 以下にする 0 でない数（$C$ は \lean{vacuumBoundConst}）。\lean{finitePart} は $\varrho$ の有限の平行移動で真空を動かしたものの張る部分空間。
+\item \textbf{テータ関数と jet}：$\theta_V$ はテータ汎関数。\texttt{V.jetSeries a f} は、$f$ のテータ関数の、尺度 $a$ でのテイラー級数（変数は $\Phi \times (\text{行列の成分})$）。多項式 $Q$ について \texttt{jet ℂ Q G} は $Q(\partial)G$ の 0 での値。
+\item \textbf{保型指標}：$a, b$ はノルム 1 のアデールの保型指標で、重さ $e_a, e_b : \Phi \to \mathbb{Z}$ と、各剰余体の指標 $\psi, \psi'$ を持つ（\lean{AutChar.HasWeight}：有限部分が整な $u$ で $a(u) = \prod_v u_v^{e_a(v)} \prod_w \psi_w(u \bmod w)$）。\texttt{pairWeil n n' a b} は、双対対の、$a, b$ でねじったヴェイユ表現。$G_f(n)$（\lean{Gf}）は有限アデールのユニタリ群。
+\item \textbf{ヤング図形とシューア行列}：$\kappa : \Phi \to \mathbb{N} \to \mathbb{N}$ で、$\kappa(\tau, h)$ は素点 $\tau$ での高さ $h$ の列の本数（\textbf{一般の}図形。この証明で使う特定の図形 \lean{columnCount} ではない）。\texttt{WeylIndex n κ} はワイル加群の基底（表の族）の添字。\texttt{weylNormSq ξ} $= \operatorname{Re}(\xi^* G \xi)$（$G$ は正定値の整数のグラム行列）。\texttt{schur κ z} は行列 $z_\tau$ の成分を変数とするシューア行列。\texttt{schurJet κ F} は、成分 $(i', i)$ が $P_{i'i}(\partial) F$ の 0 での値の行列（$P_{i'i}$ はシューア行列の成分の多項式）。
+\item \textbf{行の長さ}：\texttt{diagramWeight N κ (τ, i)} $= \sum_{i < h < N} \kappa(\tau, h)$ は、高さ $N$ 未満の列でできる図形の、第 $i$ 行（0 から数える）の長さ。
+\item \textbf{図形の条件}：\lean{FitsRanks}：各 $\tau$ で $|n| \le |n'|$ かつ $|n| < h < |n'|$ なら $\kappa(\tau, h) = 0$（高さ $|n'|$ 未満の列の図形は高々 $|n|$ 行）。\texttt{IsLiftWeight n n' κ eb e}：\lean{FitsRanks}、$|n| < |n'|$、$e(\tau) = e_b(\tau) + \kappa(\tau, |n|)$ の三つ。
+\end{itemize}
+
+\section{目標：① の主張（grh）}
+
+\begin{definition}[真空の組み合わせ、\lean{IsVacuumCombination}]
+$f \in \Sch(V)$ が大きさ $B$ の真空の組み合わせであるとは、有限台の係数 $r : (\text{有限アデールのベクトル}) \to \mathbb{C}$ があって、
+\[ f = \sum_{x} r(x) \cdot \mathrm{finHeisenbergOp}(x)\,\theta^\circ, \qquad \sum_{x} \|\sigma(r(x))\| \le B \quad (\text{すべての } \sigma \in \Aut\mathbb{C}) \]
+となること。
+\end{definition}
+
+\begin{definition}[増え方の指数と大きさの因子]
+正の整数 $L$ と実数 $u$ について
+\[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < |n|} \Bigl( \frac{l_{\tau,i}}{L} + \log (l_{\tau,i})! + l_{\tau,i}\, u \Bigr), \]
+\[ l_{\tau,i} = \mathrm{diagramWeight}(|n'|, \kappa)(\tau, i). \]
+\[ \mathrm{jetSizeBound}(B, L, w) = B \exp\Bigl( c_P\,(q_1 \cdot |n' \times n| + 1)^2 + |\Phi \times n' \times n| \log(2L+2) + w \Bigr). \]
+$c_P = $ \lean{P.constantBound} は $P$ だけによる実数（docstring では、\lean{vacuumBoundConst}、$2d+6$、非負の項の和）。
+\end{definition}
+
+\begin{theorem}[①、シューア jet の大きさ]\label{thm:goal}
+（Lean の名前：\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）
+設定は上のとおり（$P$、$s$、有限型 $n, n'$、$E = E(P,s)$、$V = \mathrm{Hom}(\mathrm{stdSpace}\,n,\allowbreak\ \mathrm{stdSpace}\,n')$）とし、次を仮定する。
+\begin{enumerate}[label=(\roman*)]
+\item $a, b$ は重さ $e_a, e_b$ と剰余体の指標 $\psi, \psi'$ を持つ保型指標。
+\item $f \in \Sch(V)$ は大きさ $B$ の真空の組み合わせ。
+\item $\sigma \in \Aut\mathbb{C}$、$c \in \mathbb{C}$、$g \in G_f(n)$、$h \in G_f(n')$、$L$ は正の整数。
+\item $\kappa$ と $e : \Phi \to \mathbb{Z}$ は \texttt{IsLiftWeight n n' κ eb e} を満たす。
+\item $\xi$ は \texttt{WeylIndex n κ} 上の複素数のベクトル。
+\end{enumerate}
+$F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)((1,g),1,h)\, f\bigr)$ とおく。このとき
+\begin{align*} &\sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ (\mathrm{schurJet}\,\kappa\, F \cdot \xi)\bigr)} \\ &\qquad\le \mathrm{jetSizeBound}\Bigl(B, L, w\bigl(\kappa, L, \log(\|\sigma c\|^2 / \Omega)\bigr)\Bigr) \cdot \sqrt{\mathrm{weylNormSq}(\sigma \circ \xi)}. \end{align*}
+\end{theorem}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:876}
+\begin{Verbatim}
+lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
+    {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ']
+    {B : ℝ} {f : 𝒮 ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n'))}
+    (hf : P.IsVacuumCombination ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) B f)
+    {σ : ℂ ≃+* ℂ} {c : ℂ} (g : Gf (P.E s) n) (h : Gf (P.E s) n') (L : ℕ+)
+    {κ : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ} (hκ : IsLiftWeight n n' κ eb e) (ξ : WeylIndex n κ → ℂ) :
+    √(weylNormSq (σ ∘ (schurJet κ
+        (jetSeries ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) (c * P.jetScale s)
+          (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h) f)) *ᵥ ξ))) ≤
+      P.jetSizeBound s n n' B L (schurGrowthExponent n n' κ L (log (‖σ c‖ ^ 2 / P.bigOmega s))) *
+        √(weylNormSq (σ ∘ ξ))
+\end{Verbatim}
+
+\begin{remark}
+$\log(l!) + l \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(l) = \log l! + l \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、図形の各行についての和が、すべての無限素点での大きさの和になっている。
+\end{remark}
+
+\section{各段のゴール}
+
+証明は四つの段に分かれる（HTML の節「① の証明の構造」）。上の段は下の段を使う。第 1 段のゴールは目標（定理~\ref{thm:goal}）そのもの。
+
+\subsection{第 1 段：根（行列の評価を、多項式一つの jet の評価に直す）}
+
+目標の証明は 39 行で、次の双対性の補題で、行列の評価を「係数の多項式 $Q = \mathrm{schurCoeffPoly}(y, \xi)$（$y^{\mathsf T} \cdot \mathrm{schur}\,\kappa(z) \cdot \xi$）の jet の評価」に直し、第 2 段の二つの部品を合わせる。
+
+\begin{lemma}[双対性、Lib \lean{sqrt_weylNormSq_le_of_dual}]
+$\sigma \in \Aut\mathbb{C}$、$v$ は \texttt{WeylIndex n κ} 上のベクトル、$C \in \mathbb{R}$ とする。$\|\sigma(c \cdot w)\| \le \sqrt{\mathrm{weylNormSq}(\sigma\circ w)}$（すべての $w$）を満たすすべての $c$ について $\|\sigma(c \cdot v)\| \le C$ なら、$\sqrt{\mathrm{weylNormSq}(\sigma \circ v)} \le C$。
+\end{lemma}
+\leanat{grh/src/Lib/General/LinearAlgebra/MatrixNormBounds.lean:120}
+
+\subsection{第 2 段 (a)：シューア行列の係数の増え方（組合せ）}
+
+\begin{definition}[共役の増え方、\lean{HasConjugateGrowth}]
+$\sigma : \mathbb{C} \to \mathbb{C}$、多項式 $Q$、実数 $T, w, A$、自然数 $L$ について、\texttt{HasConjugateGrowth σ Q T L w A} とは、すべての $z$ と実数 $R$ について
+\[ \sum_i \|\sigma(z_i)\|^2 \le T (2L+2) R \;\Longrightarrow\; \|\sigma(Q(z))\| \le A \exp(w + LR). \]
+\end{definition}
+
+\begin{proposition}[シューア行列の係数の増え方、\lean{Parameters.hasConjugateGrowth_schurCoeffPoly}]
+$\kappa, e_b, e$ は \texttt{IsLiftWeight n n' κ eb e} を満たし、$\sigma \in \Aut\mathbb{C}$、$y$ は \texttt{WeylIndex n' κ} 上の余ベクトルで、すべての $\eta$ について $\|\sigma(y \cdot \eta)\| \le \sqrt{\mathrm{weylNormSq}(\sigma \circ \eta)}$ とする。$\xi$ は \texttt{WeylIndex n κ} 上のベクトル、$L$ は正の整数、$u \in \mathbb{R}$ とする。このとき
+\[ \mathrm{HasConjugateGrowth}\Bigl(\sigma,\ \mathrm{schurCoeffPoly}(y,\xi),\ e^u,\ L,\ w(\kappa, L, u),\ \sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)}\Bigr). \]
+\end{proposition}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:828}
+
+使う二つの事実：
+
+\begin{lemma}[シューア行列のノルム、Lib \lean{weylNormSq_schur_le}]
+$z_\tau$ は複素 $n' \times n$ 行列、\texttt{FitsRanks n n' κ} を仮定する。このとき $\rho(\tau, i) \ge 0$ があって、(a) $\sum_{i < |n|} \rho(\tau,i) \le \sum_{a,b} |z_{\tau,ab}|^2$、(b) すべての $\xi$ について
+\[ \mathrm{weylNormSq}(\mathrm{schur}\,\kappa(z)\,\xi) \le \Bigl(\prod_\tau \prod_{i < |n|} \rho(\tau,i)^{\lambda(\tau,i)}\Bigr) \mathrm{weylNormSq}(\xi), \]
+\[ \lambda(\tau, i) = \mathrm{diagramWeight}(|n'|, \kappa)(\tau, i). \]
+（証明の中では $\rho$ は $z_\tau$ の特異値の二乗を並べたもの。）
+\end{lemma}
+\leanat{grh/src/Lib/GLn/SchurModule/SchurNorm.lean:200}
+
+\begin{lemma}[初等的な不等式、\lean{sqrt_prod_pow_le_exp}]
+$L > 0$、$u, R \in \mathbb{R}$、$\rho(\tau, i) \ge 0$（$\tau \in \Phi$、$i \in I$）で $\sum \rho \le e^u (2L+2) R$ なら、すべての指数 $l(\tau,i) \in \mathbb{N}$ について
+\[ \sqrt{\textstyle\prod \rho^{l}} \le \exp\Bigl( \tfrac12 \textstyle\sum (l/L + \log l! + l u) + LR \Bigr). \]
+\end{lemma}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:783}
+
+ヤング図形が入るのはこの段だけ（行の長さ $\lambda(\tau, i)$）。
+
+\subsection{第 2 段 (b)：一般の多項式の jet の評価（組み立て）}
+
+\begin{proposition}[jet の大きさ、\lean{Parameters.norm_jet_le_of_isVacuumCombination}]
+目標の (i)(ii) と、$\sigma \in \Aut\mathbb{C}$、$c \in \mathbb{C}$、$g \in G_f(n)$、$h \in G_f(n')$ を仮定する。$Q$ は $\Phi \times n' \times n$ を変数とする複素係数の多項式、$L \in \mathbb{N}$、$w, A, T \in \mathbb{R}$ で、$0 \le A$、$\|\sigma c\|^2 / \Omega \le T$、\texttt{HasConjugateGrowth σ Q T L w A} とする。$F$ は目標と同じとする。このとき
+\[ \bigl\|\sigma\bigl(\mathrm{jet}\,Q\, F\bigr)\bigr\| \le \mathrm{jetSizeBound}(B, L, w) \cdot A. \]
+\end{proposition}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:731}
+
+証明は、$f$ を平行移動の和に展開し、$\sigma$ を絶対値を変えずに $K$ 上の自己同型に取り替え、有限の点でのヴェイユ作用を「1 のべき根倍 × 平行移動」に直して（Lib \lean{pairWeil_apply}、\lean{exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho}。指標の値の共役は絶対値 1、\lean{norm_map_pairChar}）、各項に第 3 段を当てる。和の係数の大きさが $B$。
+
+\subsection{第 3 段：平行移動一つのコーシーの評価（解析）}
+
+\begin{proposition}[コーシーの評価、\lean{Parameters.norm_jet_translate_le}]
+$V$ は $\Phi$ の上の $n' \times n$ 行列の、符号がすべて $+1$ の標準の空間、$\sigma \in \Gal(\mathbb{C}/K)$、$c \in \mathbb{C}$、$Q$ は多項式、$L \in \mathbb{N}$、$w, A, T \in \mathbb{R}$ で、$0 \le A$、$\|\sigma c\|^2 / \Omega \le T$、\texttt{HasConjugateGrowth σ Q T L w A} とする。有限アデールのベクトル $x$ と $g \in G_f(n' \times n)$ について
+\begin{align*} &\Bigl\| \sigma\Bigl( \mathrm{jet}\,Q\; \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr) \Bigr) \Bigr\| \\ &\qquad\le \exp\bigl(c_P (q_1 |n' \times n| + 1)^2 + w\bigr) (2L+2)^{|\Phi \times n' \times n|} \cdot A. \end{align*}
+\end{proposition}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:615}
+
+使う三つの事実：
+
+\begin{lemma}[共役した jet のガウス積分の表示、\lean{Parameters.map_jet_eq_integral}]
+$\sigma \in \Gal(\mathbb{C}/K)$、$t \in \mathbb{C}$、$F, F' \in \Sch(V)$ で、\texttt{IsJetConjugate σ (placePerm s σ) (jetScale) t F F'}（$F$ の尺度 jetScale での jet の $\sigma$ 共役が、$F'$ の尺度 $t$ での jet で、素点の名前を $\sigma$ で付け替えたもの）とする。このとき多項式 $Q$ について
+\[ \sigma\bigl(\mathrm{jet}\,Q\,\mathrm{jetSeries}_V(\mathrm{jetScale})\,F\bigr) = \int Q'(t\,\bar y)\; \mathrm{realVac}(y)\; F'(\mathrm{realVec}\,y)\; d\mu(y). \]
+ここで $Q'$ は $Q$ の係数に $\sigma$ を当て変数を付け替えた多項式、$\mathrm{realVac}(y) = \exp(-y^* y/2)$、$\mu$ はルベーグ測度を $\pi^{\dim}$ で割ったもの（\lean{normalizedVolume}）。（Lib の \lean{jet_jetSeries_eq_theta}、\lean{theta_integrated}：jet はフォック模型のベクトルとのテータ汎関数で、それは積分で書ける。）
+\end{lemma}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:586}
+
+\begin{lemma}[ガウス型の関数の積分、\lean{norm_integral_normalizedVolume_le}]
+$a > 0$ で $|f(y)| \le C \exp(-|y|^2/a)$（すべての $y$）なら $\bigl|\int f\, d\mu\bigr| \le C a^{\dim}$。
+\end{lemma}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:551}
+
+証明の要点：被積分関数は、多項式の増え方 $e^{LR}$（$R = |y|^2/(2L+2)$）と真空の $e^{-|y|^2/2}$ を掛けて $e^{-R}$ 以下、$F' = \Lambda F$ の値は第 4 段で $e^{M}$ 以下。
+
+\subsection{第 4 段：jet のガロア共役と、真空の大きさ（代数）}
+
+\begin{definition}[jet の共役写像、\lean{IsJetConjugation}]
+$V$ は $E$ 上の空間、$\sigma \in \Gal(\mathbb{C}/K)$、$t \in \mathbb{C}$、$b$ は有限アデール、$\Lambda : \Sch(V) \to \Sch(V)$ は $\sigma$ 半線形とする。\texttt{IsJetConjugation V σ t b Λ} とは次の三つ。
+\begin{enumerate}[label=(\alph*)]
+\item $|t|^2 = 1/\Omega$。
+\item $\Lambda$ は \lean{finitePart} を保ち、そこで有限の $x$ による平行移動を $b x$ による平行移動に変える。また $\sigma(\text{自己双対な加法指標}(z)) = (\text{同じ指標})(b\bar b z)$（\lean{ScalesTranslations}）。
+\item \lean{finitePart} の $f$ について、$\Lambda f$ の尺度 $t$ での jet は、$f$ の尺度 jetScale での jet の $\sigma$ 共役（素点は \texttt{placePerm s σ} で付け替え）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[jet のガロア共役、\lean{Parameters.exists_isJetConjugation}]
+$V$ は $E$ 上の標準の空間（符号がすべて $+1$、点が単位行列）、$\sigma \in \Gal(\mathbb{C}/K)$ とする。このとき $t$、$b$、$\Lambda$ があって \texttt{IsJetConjugation V σ t b Λ}。
+\end{theorem}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:149}
+
+これは次から来る。
+
+\begin{proposition}[平行移動の共役、\lean{Parameters.exists_isJetConjugate_translates}]
+各 $\sigma \in \Gal(\mathbb{C}/K)$ に有限アデール $B(\sigma)$ があって、すべての標準の空間 $V$ について、\lean{finitePart} の $F$ で、$\theta_V(F) = 1$、$F$ の平行移動 $\varrho(\mathrm{finVec}\,x)F$ が \lean{finitePart} を張り、さらに各 $\sigma$ について \lean{finitePart} の $F'$ と $|t|^2 = 1/\Omega$ の $t$ があって、すべての $x$ で $\varrho(\mathrm{finVec}\,x)F$ の（尺度 jetScale の）jet の $\sigma$ 共役が $\varrho(\mathrm{finVec}(B(\sigma)x))F'$ の（尺度 $t$ の）jet になるものがある。
+\end{proposition}
+\leanat{grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean:595}
+
+\begin{theorem}[CM の主定理の一つの場合、Lib \lean{CMLattice.complex_multiplication_theta}]
+$d$ は $d \equiv 7 \pmod 8$ の素数、$K = \mathbb{Q}(\sqrt{-d})$、CM 格子 $C$ の格子は $\Omega_0 \mathcal{O}_K$、$\sigma \in \Gal(\mathbb{C}/K)$ とする。このとき数 $\Omega$、0 でない整イデアル $\mathfrak{c}$、$K$ の有限アデール $\beta$ があって、共役な曲線の格子は $\Omega \mathfrak{c}^2/N(\mathfrak{c})$、その面積は $|\Omega|^2\sqrt d/2$、$\Omega$ の正の整数倍を含み、各 $x \in K$ と、有限アデールで $\beta x$ に十分近い $x' \in K$ について、$\sigma$ は $\theta$ の $x\Omega_0$ による平行移動のテイラー級数を、共役な曲線のテータ関数の $x'\Omega$ による平行移動のテイラー級数に移す。（Shimura 1971 の定理 5.4。相互法則は含まない。）
+\end{theorem}
+\leanat{grh/src/Lib/CM/ChowlaSelberg.lean:364}
+
+\begin{theorem}[共役した真空の大きさ、\lean{IsJetConjugation.norm_map_intVacuum_le}]
+$V$ は $E$ 上の階数 $|n|$ の標準の空間、\texttt{IsJetConjugation V σ t b Λ} とする。有限アデールのベクトル $x$、$g \in G_f(n)$、アデールのベクトル $y$ について
+\[ \bigl| \Lambda\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr)(y) \bigr| \le \exp\bigl(c_P (q_1 |n| + 1)^2\bigr). \]
+\end{theorem}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:446}
+
+これは次の二つ（と、$\Lambda$ が真空をスカラー倍の単位の真空に移すこと、\lean{exists_map_schrodingerOp}）から来る。
+
+\begin{lemma}[整な真空の共役、\lean{norm_gal_intVacuum_le}]
+$\sigma \in \Gal(\mathbb{C}/K)$ と有限アデールのベクトル $x$ について $|\sigma(\theta^\circ(\mathrm{finVec}\,x))| \le \exp(C q_1^2)^{|n|}$（$C$ は \lean{vacuumBoundConst}）。
+\end{lemma}
+\leanat{grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean:377}
+
+\begin{lemma}[動かした真空の値（解析）、\lean{Parameters.norm_omega_vac_le}]
+定符号（符号がすべて $+1$）の空間 $V$、そのアデールのユニタリ群の点 $g$、アデールのベクトル $y$ について $|\omega(g)\,\mathrm{vacElem}(y)| \le \exp\bigl((2d+6)(q_1|n|+1)^2\bigr)$。（証明は、値の絶対値の二乗を格子の上のガウス関数の和に書き、詰め込みの評価で抑える。）
+\end{lemma}
+\leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:386}
+
+\section{問い：① のテータ関数と ③ のテータ関数は同じか}
+
+\textbf{問い}（人間の著者から）：① ではテータ関数の jet を評価しているはずだが、① に出てくるテータ関数と ③ に出てくるテータ関数は同じか違うか。違うとしても関係はあるか。
+
+\textbf{答え}：二種類のテータ関数を区別する。(A) ヴェイユ表現の側のテータ関数：$\Sch(V)$ のベクトル（整な真空の平行移動の組み合わせ）のテータ関数。多変数（変数は行列 $z_\tau$ の成分）。(B) CM 楕円曲線（\lean{cmCurve}、格子 $\Omega_0\mathcal{O}_K$）のテータ関数を一次形式に沿って並べた積。① も ③ も、評価の対象は \textbf{(A) の種類の、同じ空間のテータ関数}で、上界では\textbf{同じ持ち上げの核}を、① はすべての無限素点で、③ は素数 $p$ で測る。(B) は、どちらでも道具として出てくるが、使い方が違う。③ は辞書（(A) を (B) で書く対応）を使うが、① は辞書を使わず、別の、もっと簡単な対応（ある一つのベクトルの (A) がちょうど (B) になる）を、共役の計算のためだけに使う。以下、前半はコードで確かめたこと。
+
+\subsection{同じ所}
+\begin{itemize}[leftmargin=*]
+\item \textbf{空間}：どちらも $V = \mathrm{Hom}(\mathrm{stdSpace}\,n,\ \mathrm{stdSpace}\,n')$（$n' \times n$ 行列の空間）の上の $\Sch(V)$ のベクトル $f$。
+\item \textbf{材料}：どちらの $f$ も、同じ整な真空 $\theta^\circ = $ \lean{intVacuum} の平行移動の組み合わせ。
+\item \textbf{級数}：どちらも同じ \lean{jetSeries}（尺度 $c \cdot \mathrm{jetScale}$ でのテイラー級数。変数 $(\tau, b, a)$ は行列 $z_\tau$ の成分）。
+\item \textbf{上界での使われ方}：① は、持ち上げの核 \lean{liftKernel} をヴェイユ作用 $\omega(g, g')$ で動かした平行移動のデータに当てる所（\lean{sqrt_weylNormSq_jetMap_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean}）で使われる。③ は持ち上げ一本 ③′ \lean{mem_raises_predictedDivisibility}（テータ核 \lean{thetaKernel} を標準データに当てる）を通して使われる。どちらも合成持ち上げの鎖の一本の持ち上げ。
+\end{itemize}
+
+\subsection{違う所}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & ①（\lean{sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}） & ③（\lean{norm_jet_minorProd_jetSeries_le}） \\
+\midrule
+$f$ の係数 & 複素数で、すべての共役の和が $B$ 以下（\lean{IsVacuumCombination}） & $p$ で整な複素数（\lean{embValRing}）、平行移動の点も $p$ の上で整（\lean{standardData}、$\delta = 1$） \\
+動かし方 & 有限の点 $g, h$ でヴェイユ表現 \lean{pairWeil}（指標 $a, b$ でねじる）で動かす & 動かさない（③′ で核に入れる） \\
+尺度 $c$ & 任意の複素数（共役の大きさ $\|\sigma c\|^2/\Omega$ が入る） & $p$ で整 \\
+測る所 & すべての $\sigma \in \Aut\mathbb{C}$ での絶対値（無限素点） & $\iota_p : \mathbb{C} \to \mathbb{C}_p$ での $p$ 進の絶対値 \\
+微分の方向 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
+評価の向き & 大きさの上界 & 付値の下界（整除性） \\
+\bottomrule
+\end{tabular}
+\end{center}
+微分の方向は、どちらもヤング図形 $\kappa$ とワイル加群の添字で決まる多項式（\interp 小行列式の積は、シューア行列の成分を作る部品にあたるはずだが、確かめていない）。
+
+\subsection{関係：(A) と (B) のつなぎ方（Lean の依存で確かめた）}
+\begin{itemize}[leftmargin=*]
+\item \textbf{③ は辞書を使う}：辞書 \lean{exists_jetSeries_map_eq_thetaProd_pow_mul}（\src{StandardDataProducts.lean:478}）は、\textbf{任意の}標準データの (A) を、$\mathbb{C}_p$ で読んで $\bigl(\prod_j \theta(u_j^\dagger z)^{m_j}\bigr)^N \times (\text{整な級数})$ と書く（$u_j$ は恒等の分解、\lean{CMLattice.thetaProd}）。その (B) の部分に正規形を当てて付値を数える。目的は\textbf{$p$ 進の展開}。辞書の部品（真空の展開 \lean{exists_isVacuumExpansion}、フレームからの恒等の分解、θ の積の倍数）と正規形は、\textbf{① の閉包に入らない}。
+\item \textbf{① は辞書を使わない}：代わりに \lean{exists_isThetaProduct}（\src{IntegralVacuum.lean:163}）を使う。これは、テータ関数が \textbf{ちょうど} (B)（CM 曲線のテータ関数を $\zeta^k/q_1$, $k < q_1$ の方向に並べた積。複素数で、余りの因子なし）になる\textbf{一つの}ベクトル $F$ があり（\lean{IsThetaProduct}）、その平行移動が \lean{finitePart} を張る、という主張。CM の主定理（一変数）を積の各因子に当てて、$\sigma$ の作用を \lean{finitePart} 全体の jet に広げる（\lean{exists_isJetConjugate_translates}、第 4 段）。目的は\textbf{共役の計算}だけ。大きさの評価そのもの（第 3 段）は、(B) を使わず、(A) の側でガウス積分（フォック模型）で行う。
+\item \textbf{共通の土台}：どちらの対応も、タイトなフレームから積の分解を作る補題（\lean{exists_isResolutionProduct_of_isTightFrame}）と、「テータ関数が積なら jet の級数も積」（\lean{Space.jetSeries_eq_prod_of_entireTheta_smul}）を使う（\src{New/Derivatives/Vacuum/TightFrames.lean}）。① と辞書の閉包（データの設定を除く New）が共有する 43 宣言は、ほぼこのモジュール。
+\item \textbf{定義を通る道}：整な真空 $\theta^\circ$ の尺度 \lean{vacuumScale} は存在定理 \lean{exists_mul_vacElem_integral_bounded} から choose したもので、その証明は \lean{exists_isThetaProduct} と CM の主定理を使う。だから ③ の閉包にも両方が入るが、それは $\theta^\circ$ の\textbf{定義}を通る道だけ。① では、それに加えて\textbf{証明}の中（第 4 段）で使う。
+\item 使う一変数のテータ関数は、どちらも同じ CM 曲線 \lean{cmCurve} のもの。
+\end{itemize}
+依存の図（選んだ宣言だけを残した縮約グラフ）は HTML の節「① の証明の構造」にある（\src{study/tools/theta_links.py}）。
+
+\interp 積公式で言えば、同じ一つの代数的な量（持ち上げの核の jet、(A)）の、無限素点の側を ① が、有限素点 $p$ の側を ③ が測っている。どちらも (B)（一変数の CM テータ関数の積）に頼るのは、一変数なら分かることがあるから：① では共役をとる操作（CM の主定理）、③ では $p$ 進の展開（正規形）。ただし ① で (B) に頼るのは共役の計算の所だけで、評価そのものは (A) のまま行う。③ は評価そのものを (B) の側（正規形）で行うので、任意の標準データを (B) で書く辞書が要る。
+
+\section{四つの段のつながり}
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+段 & ゴール & 種類 \\
+\midrule
+1 & 目標（シューア jet の大きさ） & 組み立て（双対性） \\
+2(a) & シューア行列の係数の増え方 & 組合せ（ヤング図形の行の長さ） \\
+2(b) & 一般の多項式の jet の大きさ & 組み立て（平行移動の和） \\
+3 & 平行移動一つのコーシーの評価 & 解析（ガウス積分） \\
+4 & jet のガロア共役、共役した真空の大きさ & 代数（CM 理論）と解析（真空の評価） \\
+\bottomrule
+\end{tabular}
+\end{center}
+依存の向きは、4 → 3 → 2(b) → 1 ← 2(a)。2(a) は CM 理論を使わず、根でだけ 2(b) と出会う。第 3 段は第 4 段の $\Lambda$ と真空の大きさを入力にとる。
+
+\section{grh-compact の主張}
+
+compact では、一つの補題 \lean{Parameters.norm_jet_le_of_isAdmissibleComb}（\src{grh-compact/src/New/Rows/MemberKernels.lean:42}、47 行）が、grh の第 2 段 (b)（一般の多項式）と目標（シューア jet）を $\wedge$ で両方述べる。$f$ の仮定は「許容的な組み合わせ」（\lean{IsAdmissibleComb}、大きさ $B$）、定数は $M_{L,w} = B \exp\bigl(c\,(N_1 |n'\times n| + 1)^2 + |\Phi \times n' \times n| \log(2L+2) + w\bigr)$（$c = $ \lean{P.c}、$N_1 = $ \texttt{P.N₁ s}）。$u = \log(\|\sigma c\|^2/\Omega)$ とおくと：
+\begin{enumerate}[label=(\alph*)]
+\item すべての多項式 $Q$、$L$、$w$、$A \ge 0$ について、$\sum \|\sigma z_i\|^2 \le e^u(2L+2)R \Rightarrow \|\sigma Q(z)\| \le A e^{w+LR}$ なら、$\|\sigma(\mathrm{jet}\,Q\,F)\| \le M_{L,w} \cdot A$。
+\item すべての正の整数 $L$ と、\texttt{IsLiftWeight n n' κ eb e} を満たす $\kappa, e$、$\xi$ について、
+\[ \sqrt{\mathrm{weylNormSq}(\sigma \circ (\mathrm{schurJet}\,\kappa\,F\,\xi))} \le M_{L, w} \sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)}, \]、$w$ は grh と同じ行の長さの式。
+\end{enumerate}
+\begin{Verbatim}
+lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n'] {ea eb a b ψ ψ'}
+  [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ'] {B f} (H :
+  IsAdmissibleComb (finHeisOp _ · (intVacuum _)) .univ 0 0 True B f) {σ : ℂ ≃+* ℂ} {c}
+  g h : let u := log (‖σ c‖ ^ 2 / P.bigOmega s)
+  let M L w := B * exp (P.c * (P.N₁ s * card (n' × n) + 1) ^ 2 +
+    card (P.Φ s × n' × n) * log (2 * L + 2) + w)
+  let F := jetSeries _ (c * P.jetScale s)
+    (pairWeil (stdSpace (P.E s) n) (stdSpace _ n') a b ((1, g), 1, h) f)
+  (∀ Q (L : ℕ) w {A}, 0 ≤ A → (∀ z R, ∑ i, ‖σ (z i)‖ ^ 2 ≤ exp u * (2 * L + 2) * R → ‖σ (eval z Q)‖
+    ≤ A * exp (w + L * R)) → ‖σ (jet ℂ Q F)‖ ≤ M L w * A) ∧ ∀ (L : ℕ+) {κ e}, IsLiftWeight n n' κ eb
+    e → ∀ ξ, √(weylNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ Finset.range (card n),
+    (diagramWeight (rankAt n') κ (τ, i) / L + log (diagramWeight (rankAt n') κ (τ, i)).factorial +
+    diagramWeight (rankAt n') κ (τ, i) * u)) / 2) * √(weylNormSq (σ ∘ ξ))
+\end{Verbatim}
+第 3 段（ガウス積分）は補題の中に書き込まれ、第 4 段は \lean{Parameters.exists_semilinear_isJetConjugate}（\src{New/Curve/ConjugatesOfJets.lean:157}。Lib \lean{Space.semilinear_intertwines_weil}、\src{Lib/CM/Reciprocity/SemilinearWeilLaw.lean}）と \lean{Parameters.norm_intVacuum_le}（\src{New/Curve/IntegralVacuum.lean:74}）にまとめてある。
+
+\end{document}
