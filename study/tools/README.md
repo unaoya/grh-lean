@@ -47,6 +47,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `star_split.py` | `data/star-split.md` | 主不等式が直接使う宣言を上界・下界に分け、二つの閉包の大きさと共通部分を数える |
 | `deduction_layer.py` | `data/<版>/deduction-layer.md` | 主不等式を上界・下界の不等式から出す段の宣言と依存（mermaid の図。HTML の節「主不等式を出す段」） |
 | `deduction_parts.py` | `data/deduction-parts.md` | その段の、上界・下界以外の部品の行数と閉包の大きさ |
+| `jet_estimates_graph.py` | `data/<版>/jet-estimates-graph.md` | jet の四つの評価それぞれの証明の依存（モジュール単位の図と、直接使う定理の表）。HTML の節「jet の評価の証明の依存」 |
 | `jet_to_bounds.py` | `data/<版>/jet-to-bounds.md` | jet の四つの評価から上界・下界を出す段（根から評価の頂点への道の上の宣言）。HTML の節「jet から上界・下界へ」 |
 | `rem_sites.py` | `data/rem-sites.md` | 誤差項 rem が関わる宣言が主不等式・上界・下界の閉包に入るか、例外的な素数の枝だけが使う宣言の数 |
 | `rebuild_cost.py` | `data/rebuild-cost.md` | ファイルを一つ直したときの作り直しの量と時間の見積もり（書き換えの計画に） |

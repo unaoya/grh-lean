@@ -122,7 +122,7 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <div class="edall" role="group" aria-label="全部の節の版"><span>全部の節：</span><button class="edb" data-all="grh">grh</button><button class="edb" data-all="grh-compact">compact</button></div>
 
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  <a href="#concept">概念の木</a><a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  <a href="#concept">概念の木</a><a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -5385,6 +5385,586 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
   classDef up stroke-dasharray:4 2
   classDef lo stroke-dasharray:1 2
   classDef shared opacity:0.7</pre></div>
+</div>
+</section>
+<section id="jetgraph">
+<h2>jet の評価の証明の依存 </h2>
+<div class="edbar" role="group" aria-label="この節の版"><button class="edb" data-sec="jetgraph" data-show="grh" aria-pressed="true">grh</button><button class="edb" data-sec="jetgraph" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>
+<div class="ed" data-ed="grh" data-sec="jetgraph" id="grh--jetgraph">
+<p class="lead">jet の四つの評価それぞれの証明の依存（New の部分）<span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/jet_estimates_graph.py</code>）。閉包の New の宣言が 80〜676 個あり、宣言ごとの図では読めないので、モジュール単位の図（推移的な辺を省き、フォルダで枠をまとめた）と、評価の証明が直接使う定理の表にした。図の二重枠は評価そのもののモジュール、丸は証明の中で使う別の評価のモジュール、括弧の数はモジュールの中で閉包に入る宣言の数。Lib は数だけ。</p>
+<div class="md"><p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。モジュール名は <code>New.</code> を省く。）</p>
+<h5>① 大きさ ≤ s_∞：<code>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code>（New.UpperBound.Kernels.JetConjugatesAndBounds:856）</h5>
+<p>閉包：New の宣言 225（定理 173、行数の合計 2577）、Lib の宣言 2967、New のモジュール 8。別の評価は使わない。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Field"]
+    m0["PrimeDecomposition（40）"]
+    m1["WeilData（25）"]
+  end
+  subgraph f1["Derivatives.Vacuum"]
+    m2["IntegralVacuum（36）"]
+    m3["ShortVectors（2）"]
+    m4["TightFrames（42）"]
+  end
+  subgraph f2["Reduction.Data"]
+    m5["AdmissibleData（1）"]
+    m6["FieldsAndPlaces（46）"]
+  end
+  subgraph f3["UpperBound.Kernels"]
+    m7[["① JetConjugatesAndBounds（33）"]]
+  end
+  m0 --&gt; m6
+  m1 --&gt; m0
+  m2 --&gt; m4
+  m4 --&gt; m1
+  m5 --&gt; m2
+  m7 --&gt; m3
+  m7 --&gt; m5</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>norm_jet_le_of_isVacuumCombination</code></td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:722</td><td class="r">56</td><td class="r">221</td><td class=""></td></tr><tr><td class=""><code>hasConjugateGrowth_schurCoeffPoly</code></td><td class="">UpperBound.Kernels.JetConjugatesAndBounds:820</td><td class="r">35</td><td class="r">27</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.FieldsAndPlaces:196</td><td class="r">1</td><td class="r">9</td><td class=""></td></tr></tbody></table></div>
+<h5>② 大きさ = s_∞（L 値）：<code>CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize</code>（New.OneLift.HeckeValues.AlgebraicPartSize:330）</h5>
+<p>閉包：New の宣言 448（定理 296、行数の合計 4890）、Lib の宣言 5108、New のモジュール 20。別の評価は使わない。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Field"]
+    m0["ChosenPlaces（18）"]
+    m1["PrimeDecomposition（59）"]
+    m2["WeilData（27）"]
+  end
+  subgraph f1["Derivatives.Vacuum"]
+    m3["IntegralVacuum（32）"]
+    m4["TightFrames（42）"]
+  end
+  subgraph f2["Determinant.Norms"]
+    m5["AdjointThetaLift（17）"]
+    m6["VectorKernel（9）"]
+  end
+  subgraph f3["OneLift.HeckeValues"]
+    m7[["② AlgebraicPartSize（5）"]]
+    m8["CharacterLift（39）"]
+    m9["CharacterLiftNorm（24）"]
+  end
+  subgraph f4["Reduction.Data"]
+    m10["AdmissibleData（26）"]
+    m11["FieldsAndPlaces（55）"]
+    m12["LevelAndTwists（13）"]
+    m13["Magnitudes（1）"]
+  end
+  subgraph f5["UpperBound.Kernels"]
+    m14["JetConjugatesAndBounds（7）"]
+  end
+  subgraph f6["UpperBound.Objects"]
+    m15["AuxiliaryPair（66）"]
+    m16["LabelsAndIndexTypes（2）"]
+    m17["LiftChains（3）"]
+    m18["Rows（2）"]
+  end
+  subgraph f7["UpperBound.Size"]
+    m19["Estimates（1）"]
+  end
+  m0 --&gt; m13
+  m1 --&gt; m11
+  m2 --&gt; m1
+  m3 --&gt; m4
+  m4 --&gt; m2
+  m5 --&gt; m6
+  m6 --&gt; m15
+  m7 --&gt; m9
+  m7 --&gt; m19
+  m8 --&gt; m6
+  m8 --&gt; m14
+  m9 --&gt; m5
+  m9 --&gt; m8
+  m9 --&gt; m18
+  m10 --&gt; m3
+  m12 --&gt; m10
+  m13 --&gt; m10
+  m14 --&gt; m3
+  m16 --&gt; m0
+  m17 --&gt; m16
+  m18 --&gt; m12
+  m18 --&gt; m17
+  m19 --&gt; m10</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>CriticalPair.exists_norm_map_inner_trivialLift_eq_mul</code></td><td class="">OneLift.HeckeValues.AlgebraicPartSize:212</td><td class="r">66</td><td class="r">341</td><td class=""></td></tr><tr><td class=""><code>exists_log_norm_inner_trivialLift_eq</code></td><td class="">OneLift.HeckeValues.AlgebraicPartSize:279</td><td class="r">50</td><td class="r">300</td><td class=""></td></tr><tr><td class=""><code>CriticalPair.norm_trivialLift_sq_eq_mul_inner</code></td><td class="">OneLift.HeckeValues.AlgebraicPartSize:188</td><td class="r">23</td><td class="r">289</td><td class=""></td></tr><tr><td class=""><code>instNeZeroNatM</code></td><td class="">Reduction.Data.AdmissibleData:235</td><td class="r">1</td><td class="r">153</td><td class=""></td></tr><tr><td class=""><code>instIsCMFieldE</code></td><td class="">Reduction.Data.AdmissibleData:181</td><td class="r">1</td><td class="r">153</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.AdmissibleData:181</td><td class="r">1</td><td class="r">151</td><td class=""></td></tr><tr><td class=""><code>vacuumScale_ne_zero</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:355</td><td class="r">2</td><td class="r">146</td><td class=""></td></tr><tr><td class=""><code>bigOmega_pos</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:449</td><td class="r">4</td><td class="r">15</td><td class=""></td></tr></tbody></table></div>
+<h5>③a 正規形（フロベニウス合同）：<code>exists_hasNormalForm</code>（New.Derivatives.FormalGroup.ThetaProducts:435）</h5>
+<p>閉包：New の宣言 161（定理 125、行数の合計 1847）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Divisibility"]
+    m0["NormalForm（9）"]
+  end
+  subgraph f1["Derivatives.Field"]
+    m1["PrimeDecomposition（22）"]
+  end
+  subgraph f2["Derivatives.FormalGroup"]
+    m2["Exponent（40）"]
+    m3["FrobeniusCongruence（20）"]
+    m4["Resolution（9）"]
+    m5[["③a ThetaProducts（17）"]]
+  end
+  subgraph f3["Derivatives.Vacuum"]
+    m6["TightFrames（1）"]
+  end
+  subgraph f4["Reduction.Data"]
+    m7["FieldsAndPlaces（43）"]
+  end
+  m1 --&gt; m7
+  m2 --&gt; m3
+  m5 --&gt; m0
+  m5 --&gt; m1
+  m5 --&gt; m2
+  m5 --&gt; m4
+  m5 --&gt; m6
+  m6 --&gt; m7</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>piPrimeInt_dvd_sum_linearSeries_sub_coupling</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:239</td><td class="r">34</td><td class="r">83</td><td class=""></td></tr><tr><td class=""><code>CMLattice.exists_exponent_tsum</code></td><td class="">Derivatives.FormalGroup.Exponent:693</td><td class="r">55</td><td class="r">59</td><td class=""></td></tr><tr><td class=""><code>norm_daggerForms_le_one</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:230</td><td class="r">8</td><td class="r">29</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.FieldsAndPlaces:196</td><td class="r">1</td><td class="r">9</td><td class=""></td></tr><tr><td class=""><code>CMLattice.rescale_thetaProd_eq_mul_expSubst</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:400</td><td class="r">30</td><td class="r">8</td><td class=""></td></tr><tr><td class=""><code>HasNormalForm.of_dvd_sub</code></td><td class="">Derivatives.Divisibility.NormalForm:140</td><td class="r">25</td><td class="r">8</td><td class=""></td></tr><tr><td class=""><code>dvd_sum_subst_sub_couplingSum</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:294</td><td class="r">53</td><td class="r">6</td><td class=""></td></tr><tr><td class=""><code>norm_pow_succ_div_mul_piPrimeInt</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:110</td><td class="r">21</td><td class="r">5</td><td class=""></td></tr><tr><td class=""><code>CMLattice.rescale_mem_range_of_mem_multiSeriesRing</code></td><td class="">Derivatives.FormalGroup.ThetaProducts:373</td><td class="r">26</td><td class="r">5</td><td class=""></td></tr><tr><td class=""><code>instPrimeSevenModEight</code></td><td class="">Reduction.Data.FieldsAndPlaces:82</td><td class="r">6</td><td class="r">4</td><td class=""></td></tr></tbody></table></div>
+<h5>③b jet の付値 ≥ s_fin：<code>norm_jet_minorProd_jetSeries_le</code>（New.Derivatives.Vacuum.Divisibility:198）</h5>
+<p>閉包：New の宣言 414（定理 312、行数の合計 5181）、Lib の宣言 2895、New のモジュール 16。証明の中で使う別の評価：③a <code>exists_hasNormalForm</code>。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Divisibility"]
+    m0["Count（37）"]
+    m1["NormalForm（18）"]
+    m2["NullFrames（32）"]
+  end
+  subgraph f1["Derivatives.Field"]
+    m3["PrimeDecomposition（34）"]
+    m4["WeilData（22）"]
+  end
+  subgraph f2["Derivatives.FormalGroup"]
+    m5["Exponent（40）"]
+    m6["FrobeniusCongruence（20）"]
+    m7["Resolution（11）"]
+    m8(["③a ThetaProducts（17）"])
+  end
+  subgraph f3["Derivatives.Vacuum"]
+    m9[["③b Divisibility（3）"]]
+    m10["IntegralVacuum（28）"]
+    m11["JetIntegrality（1）"]
+    m12["ShortVectors（30）"]
+    m13["StandardDataProducts（26）"]
+    m14["TightFrames（46）"]
+  end
+  subgraph f4["Reduction.Data"]
+    m15["FieldsAndPlaces（49）"]
+  end
+  m0 --&gt; m2
+  m0 --&gt; m8
+  m3 --&gt; m15
+  m4 --&gt; m3
+  m5 --&gt; m6
+  m8 --&gt; m1
+  m8 --&gt; m5
+  m8 --&gt; m7
+  m8 --&gt; m14
+  m9 --&gt; m0
+  m9 --&gt; m13
+  m10 --&gt; m14
+  m11 --&gt; m10
+  m12 --&gt; m14
+  m13 --&gt; m7
+  m13 --&gt; m11
+  m13 --&gt; m12
+  m14 --&gt; m4</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>exists_hasNormalForm_jetSeries</code></td><td class="">Derivatives.Vacuum.Divisibility:156</td><td class="r">38</td><td class="r">341</td><td class=""></td></tr><tr><td class=""><code>norm_jet_minorProd_le_of_hasNormalForm</code></td><td class="">Derivatives.Divisibility.Count:690</td><td class="r">28</td><td class="r">117</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.FieldsAndPlaces:196</td><td class="r">1</td><td class="r">9</td><td class="">③a</td></tr><tr><td class=""><code>instPrimeSevenModEight</code></td><td class="">Reduction.Data.FieldsAndPlaces:82</td><td class="r">6</td><td class="r">4</td><td class="">③a</td></tr></tbody></table></div>
+<h5>③c 持ち上げ一本の付値 ≥ s_fin：<code>mem_raises_predictedDivisibility</code>（New.UpperBound.Kernels.ThetaLiftGauge:327）</h5>
+<p>閉包：New の宣言 434（定理 330、行数の合計 5606）、Lib の宣言 3198、New のモジュール 18。証明の中で使う別の評価：③a <code>exists_hasNormalForm</code>、③b <code>norm_jet_minorProd_jetSeries_le</code>。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Divisibility"]
+    m0["Count（40）"]
+    m1["NormalForm（18）"]
+    m2["NullFrames（32）"]
+  end
+  subgraph f1["Derivatives.Field"]
+    m3["PrimeDecomposition（34）"]
+    m4["WeilData（22）"]
+  end
+  subgraph f2["Derivatives.FormalGroup"]
+    m5["Exponent（40）"]
+    m6["FrobeniusCongruence（20）"]
+    m7["Resolution（11）"]
+    m8(["③a ThetaProducts（17）"])
+  end
+  subgraph f3["Derivatives.Vacuum"]
+    m9(["③b Divisibility（3）"])
+    m10["IntegralVacuum（28）"]
+    m11["JetIntegrality（7）"]
+    m12["ShortVectors（30）"]
+    m13["StandardDataProducts（26）"]
+    m14["TightFrames（46）"]
+  end
+  subgraph f4["Reduction.Data"]
+    m15["FieldsAndPlaces（49）"]
+  end
+  subgraph f5["UpperBound.Kernels"]
+    m16[["③c ThetaLiftGauge（9）"]]
+  end
+  subgraph f6["UpperBound.Seesaw"]
+    m17["AdmissibleCombinations（2）"]
+  end
+  m0 --&gt; m2
+  m0 --&gt; m8
+  m3 --&gt; m15
+  m4 --&gt; m3
+  m5 --&gt; m6
+  m8 --&gt; m1
+  m8 --&gt; m5
+  m8 --&gt; m7
+  m8 --&gt; m14
+  m9 --&gt; m0
+  m9 --&gt; m13
+  m10 --&gt; m14
+  m11 --&gt; m10
+  m11 --&gt; m17
+  m12 --&gt; m14
+  m13 --&gt; m7
+  m13 --&gt; m11
+  m13 --&gt; m12
+  m14 --&gt; m4
+  m16 --&gt; m9</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>norm_jet_minorProd_jetSeries_le</code></td><td class="">Derivatives.Vacuum.Divisibility:198</td><td class="r">29</td><td class="r">414</td><td class="">③b</td></tr><tr><td class=""><code>omega_mem_raises_of_jet_minorProd_le</code></td><td class="">UpperBound.Kernels.ThetaLiftGauge:245</td><td class="r">42</td><td class="r">164</td><td class=""></td></tr><tr><td class=""><code>diagonalWeight_one</code></td><td class="">UpperBound.Kernels.ThetaLiftGauge:134</td><td class="r">4</td><td class="r">11</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.FieldsAndPlaces:196</td><td class="r">1</td><td class="r">9</td><td class="">③a、③b</td></tr><tr><td class=""><code>instPrimeSevenModEight</code></td><td class="">Reduction.Data.FieldsAndPlaces:82</td><td class="r">6</td><td class="r">4</td><td class="">③a、③b</td></tr></tbody></table></div>
+<h5>④ 付値 ≤ s_fin（鋭さ）：<code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>（New.Derivatives.Sharpness.BoundAttained:371）</h5>
+<p>閉包：New の宣言 676（定理 541、行数の合計 7373）、Lib の宣言 2989、New のモジュール 23。証明の中で使う別の評価：③a <code>exists_hasNormalForm</code>。</p>
+<pre class="mermaid">flowchart TD
+  subgraph f0["Derivatives.Divisibility"]
+    m0["NormalForm（26）"]
+  end
+  subgraph f1["Derivatives.Field"]
+    m1["ChosenPlaces（4）"]
+    m2["PrimeDecomposition（44）"]
+    m3["WeilData（22）"]
+  end
+  subgraph f2["Derivatives.FormalGroup"]
+    m4["Exponent（40）"]
+    m5["FrobeniusCongruence（20）"]
+    m6["Resolution（9）"]
+    m7(["③a ThetaProducts（17）"])
+  end
+  subgraph f3["Derivatives.Sharpness"]
+    m8[["④ BoundAttained（14）"]]
+    m9["Cases（36）"]
+    m10["Couplings（33）"]
+    m11["LeastValuation（36）"]
+    m12["NearPairs（45）"]
+    m13["OneCurve（20）"]
+  end
+  subgraph f4["Derivatives.Vacuum"]
+    m14["IntegralVacuum（30）"]
+    m15["ShortVectors（47）"]
+    m16["TightFrames（48）"]
+  end
+  subgraph f5["Reduction.Data"]
+    m17["AdmissibleData（56）"]
+    m18["FieldsAndPlaces（59）"]
+    m19["LevelAndTwists（3）"]
+    m20["Magnitudes（64）"]
+    m21["Sizes（1）"]
+  end
+  subgraph f6["UpperBound.Size"]
+    m22["ShortColumns（2）"]
+  end
+  m1 --&gt; m20
+  m2 --&gt; m18
+  m3 --&gt; m2
+  m4 --&gt; m5
+  m7 --&gt; m0
+  m7 --&gt; m4
+  m7 --&gt; m6
+  m7 --&gt; m16
+  m8 --&gt; m9
+  m8 --&gt; m15
+  m9 --&gt; m10
+  m9 --&gt; m12
+  m10 --&gt; m11
+  m11 --&gt; m13
+  m12 --&gt; m7
+  m12 --&gt; m19
+  m12 --&gt; m21
+  m12 --&gt; m22
+  m13 --&gt; m7
+  m14 --&gt; m16
+  m15 --&gt; m1
+  m16 --&gt; m3
+  m17 --&gt; m14
+  m19 --&gt; m20
+  m20 --&gt; m17
+  m21 --&gt; m17
+  m22 --&gt; m17</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>leastValLE_twelve</code></td><td class="">Derivatives.Sharpness.Cases:669</td><td class="r">18</td><td class="r">570</td><td class=""></td></tr><tr><td class=""><code>exists_isTightFrame</code></td><td class="">Derivatives.Vacuum.ShortVectors:780</td><td class="r">26</td><td class="r">286</td><td class=""></td></tr><tr><td class=""><code>norm_map_mul_intVacuum_le</code></td><td class="">Derivatives.Sharpness.BoundAttained:323</td><td class="r">45</td><td class="r">267</td><td class=""></td></tr><tr><td class=""><code>weight_add_x_pow_le_two_mul_b</code></td><td class="">Reduction.Data.LevelAndTwists:72</td><td class="r">4</td><td class="r">206</td><td class=""></td></tr><tr><td class=""><code>exists_le_norm_coeff_indicatorDatum</code></td><td class="">Derivatives.Sharpness.BoundAttained:272</td><td class="r">50</td><td class="r">187</td><td class=""></td></tr><tr><td class=""><code>lossProduct_ne_zero</code></td><td class="">Derivatives.Sharpness.NearPairs:237</td><td class="r">1</td><td class="r">156</td><td class=""></td></tr><tr><td class=""><code>instNeZeroNatM</code></td><td class="">Reduction.Data.AdmissibleData:235</td><td class="r">1</td><td class="r">153</td><td class=""></td></tr><tr><td class=""><code>instIsCMFieldE</code></td><td class="">Reduction.Data.AdmissibleData:181</td><td class="r">1</td><td class="r">153</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.AdmissibleData:181</td><td class="r">1</td><td class="r">151</td><td class=""></td></tr><tr><td class=""><code>exists_intVacuum_ne_zero</code></td><td class="">Derivatives.Vacuum.IntegralVacuum:426</td><td class="r">9</td><td class="r">149</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Reduction.Data.FieldsAndPlaces:196</td><td class="r">1</td><td class="r">9</td><td class="">③a</td></tr><tr><td class=""><code>norm_natCast_prod_eq_rpow_neg_sum</code></td><td class="">Derivatives.Sharpness.BoundAttained:118</td><td class="r">7</td><td class="r">1</td><td class=""></td></tr></tbody></table></div></div>
+</div>
+<div class="ed" data-ed="grh-compact" data-sec="jetgraph" id="cmp--jetgraph" hidden>
+<p class="lead">jet の四つの評価それぞれの証明の依存（New の部分）<span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/jet_estimates_graph.py</code>）。閉包の New の宣言が 80〜676 個あり、宣言ごとの図では読めないので、モジュール単位の図（推移的な辺を省き、フォルダで枠をまとめた）と、評価の証明が直接使う定理の表にした。図の二重枠は評価そのもののモジュール、丸は証明の中で使う別の評価のモジュール、括弧の数はモジュールの中で閉包に入る宣言の数。Lib は数だけ。</p>
+<div class="md"><p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。モジュール名は <code>New.</code> を省く。）</p>
+<h5>① 大きさ ≤ s_∞：<code>norm_jet_le_of_isAdmissibleComb</code>（New.Rows.MemberKernels:42）</h5>
+<p>閉包：New の宣言 107（定理 70、行数の合計 646）、Lib の宣言 2147、New のモジュール 12。別の評価は使わない。</p>
+<pre class="mermaid-later">flowchart TD
+  subgraph f0["Curve"]
+    m0["ConjugateGenerator（3）"]
+    m1["ConjugatesOfJets（1）"]
+    m2["FrameSections（7）"]
+    m3["IntegralVacuum（7）"]
+    m4["PeriodDefs（7）"]
+    m5["TightFrameExists（3）"]
+  end
+  subgraph f1["Data"]
+    m6["AdmissibleData（1）"]
+    m7["Different（66）"]
+    m8["WeilDataOfE（6）"]
+  end
+  subgraph f2["Rows"]
+    m9[["① MemberKernels（2）"]]
+  end
+  subgraph f3["Seesaw"]
+    m10["AdmissibleComb（1）"]
+    m11["LatticeAndTorsionDefs（3）"]
+  end
+  m0 --&gt; m2
+  m1 --&gt; m3
+  m1 --&gt; m6
+  m2 --&gt; m4
+  m2 --&gt; m5
+  m3 --&gt; m0
+  m4 --&gt; m8
+  m5 --&gt; m8
+  m6 --&gt; m0
+  m8 --&gt; m7
+  m9 --&gt; m1
+  m9 --&gt; m10
+  m10 --&gt; m11</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>exists_semilinear_isJetConjugate</code></td><td class="">Curve.ConjugatesOfJets:157</td><td class="r">69</td><td class="r">101</td><td class=""></td></tr><tr><td class=""><code>norm_map_psi₀</code></td><td class="">Curve.FrameSections:79</td><td class="r">3</td><td class="r">59</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.Different:79</td><td class="r">1</td><td class="r">9</td><td class=""></td></tr><tr><td class=""><code>exists_algEquiv_norm_eq</code></td><td class="">Rows.MemberKernels:37</td><td class="r">4</td><td class="r">6</td><td class=""></td></tr><tr><td class=""><code>IsAdmissibleCoeffs.size_le</code></td><td class="">Seesaw.LatticeAndTorsionDefs:38</td><td class="r">1</td><td class="r">3</td><td class=""></td></tr></tbody></table></div>
+<h5>② 大きさ = s_∞（L 値）：<code>Pair.log_norm_map_norm_sq_trivialLift</code>（New.Exchange.AlgebraicPartConjugates:49）</h5>
+<p>閉包：New の宣言 333（定理 188、行数の合計 1385）、Lib の宣言 3094、New のモジュール 22。別の評価は使わない。</p>
+<pre class="mermaid-later">flowchart TD
+  subgraph f0["Columns"]
+    m0["SizeEstimates（1）"]
+  end
+  subgraph f1["Curve"]
+    m1["ConjugateGenerator（3）"]
+    m2["ConjugatesOfJets（1）"]
+    m3["FrameSections（7）"]
+    m4["IntegralVacuum（7）"]
+    m5["PeriodDefs（7）"]
+    m6["TightFrameExists（3）"]
+  end
+  subgraph f2["Data"]
+    m7["AdmissibleData（42）"]
+    m8["ChosenPlaceLevels（3）"]
+    m9["Different（75）"]
+    m10["Magnitudes（44）"]
+    m11["Weights（2）"]
+    m12["WeilDataOfE（18）"]
+  end
+  subgraph f3["Exchange"]
+    m13[["② AlgebraicPartConjugates（2）"]]
+    m14["AlgebraicPartDefs（30）"]
+    m15["CharacterLiftNorm（3）"]
+    m16["LValueRatio（4）"]
+  end
+  subgraph f4["Forms"]
+    m17["AuxiliaryPair（8）"]
+  end
+  subgraph f5["Rows"]
+    m18["StackedDeterminants（30）"]
+  end
+  subgraph f6["Seesaw"]
+    m19["GradingsOfY（3）"]
+    m20["IndexTypes（38）"]
+  end
+  subgraph f7["Trace"]
+    m21["GoodIdempotent（2）"]
+  end
+  m0 --&gt; m7
+  m1 --&gt; m3
+  m2 --&gt; m4
+  m2 --&gt; m7
+  m3 --&gt; m5
+  m3 --&gt; m6
+  m4 --&gt; m1
+  m5 --&gt; m12
+  m6 --&gt; m12
+  m7 --&gt; m1
+  m8 --&gt; m20
+  m10 --&gt; m7
+  m11 --&gt; m10
+  m12 --&gt; m9
+  m13 --&gt; m0
+  m13 --&gt; m2
+  m13 --&gt; m15
+  m13 --&gt; m16
+  m14 --&gt; m4
+  m14 --&gt; m17
+  m14 --&gt; m21
+  m15 --&gt; m14
+  m15 --&gt; m19
+  m16 --&gt; m20
+  m17 --&gt; m18
+  m20 --&gt; m11
+  m21 --&gt; m8</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>twist_one_spec</code></td><td class="">Exchange.LValueRatio:42</td><td class="r">2</td><td class="r">187</td><td class=""></td></tr><tr><td class=""><code>LValueData.map_trivialLift</code></td><td class="">Exchange.AlgebraicPartConjugates:8</td><td class="r">40</td><td class="r">148</td><td class=""></td></tr><tr><td class=""><code>norm_map_star_piG_sq</code></td><td class="">Columns.SizeEstimates:50</td><td class="r">2</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>instIsCMFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>instNeZeroNatGProd</code></td><td class="">Data.AdmissibleData:124</td><td class="r">1</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>instCharZeroE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">97</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>kappa₀_ne_zero</code></td><td class="">Curve.IntegralVacuum:62</td><td class="r">2</td><td class="r">90</td><td class=""></td></tr><tr><td class=""><code>LValueData.inner_trivialLift_self_eq_L</code></td><td class="">Exchange.CharacterLiftNorm:186</td><td class="r">67</td><td class="r">68</td><td class=""></td></tr><tr><td class=""><code>placePerm_spec</code></td><td class="">Data.Different:226</td><td class="r">6</td><td class="r">26</td><td class=""></td></tr><tr><td class=""><code>LValueData.hookNumber_eq_prod_factorial</code></td><td class="">Exchange.AlgebraicPartDefs:216</td><td class="r">7</td><td class="r">15</td><td class=""></td></tr><tr><td class=""><code>bigOmega_pos</code></td><td class="">Curve.ConjugateGenerator:13</td><td class="r">3</td><td class="r">13</td><td class=""></td></tr><tr><td class=""><code>instIsTotallyComplexE</code></td><td class="">Data.Different:114</td><td class="r">1</td><td class="r">12</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.Different:79</td><td class="r">1</td><td class="r">9</td><td class=""></td></tr><tr><td class=""><code>LValueData.hasWeight</code></td><td class="">Exchange.AlgebraicPartDefs:94</td><td class="r">1</td><td class="r">5</td><td class=""></td></tr><tr><td class=""><code>LValueData.unramified</code></td><td class="">Exchange.AlgebraicPartDefs:96</td><td class="r">1</td><td class="r">4</td><td class=""></td></tr><tr><td class=""><code>instHeegD</code></td><td class="">Data.Different:36</td><td class="r">2</td><td class="r">4</td><td class=""></td></tr><tr><td class=""><code>LValueData.one_lt_card</code></td><td class="">Exchange.AlgebraicPartDefs:95</td><td class="r">1</td><td class="r">2</td><td class=""></td></tr></tbody></table></div>
+<h5>③a 正規形：<code>thetaProducts_normal_form</code>（New.Curve.ThetaProducts:79）</h5>
+<p>閉包：New の宣言 80（定理 52、行数の合計 539）、Lib の宣言 1077、New のモジュール 5。別の評価は使わない。</p>
+<pre class="mermaid-later">flowchart TD
+  subgraph f0["Curve"]
+    m0["FormalParameter（5）"]
+    m1["PeriodDefs（1）"]
+    m2[["③a ThetaProducts（5）"]]
+  end
+  subgraph f1["Data"]
+    m3["Different（61）"]
+    m4["WeilDataOfE（8）"]
+  end
+  m1 --&gt; m3
+  m2 --&gt; m0
+  m2 --&gt; m1
+  m2 --&gt; m4
+  m4 --&gt; m3</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>exists_frame_rows_frob</code></td><td class="">Curve.ThetaProducts:53</td><td class="r">25</td><td class="r">69</td><td class=""></td></tr><tr><td class=""><code>thirteen_le_of_chiK_ne_one</code></td><td class="">Data.Different:60</td><td class="r">2</td><td class="r">12</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.Different:79</td><td class="r">1</td><td class="r">9</td><td class=""></td></tr><tr><td class=""><code>instHeegD</code></td><td class="">Data.Different:36</td><td class="r">2</td><td class="r">4</td><td class=""></td></tr><tr><td class=""><code>CMLattice.exists_formal_parameter</code></td><td class="">Curve.FormalParameter:125</td><td class="r">124</td><td class="r">4</td><td class=""></td></tr><tr><td class=""><code>coeff_sum_frob_ne_zero_iff</code></td><td class="">Curve.ThetaProducts:27</td><td class="r">13</td><td class="r">1</td><td class=""></td></tr><tr><td class=""><code>sum_pow_eq_zero_of_null</code></td><td class="">Curve.ThetaProducts:16</td><td class="r">10</td><td class="r">1</td><td class=""></td></tr></tbody></table></div>
+<h5>③c 持ち上げ一本の付値 ≥ s_fin：<code>IsGoodDatum.mem_raises</code>（New.Columns.LocalStatement:103）</h5>
+<p>閉包：New の宣言 380（定理 232、行数の合計 1826）、Lib の宣言 2332、New のモジュール 27。証明の中で使う別の評価：③a <code>thetaProducts_normal_form</code>。</p>
+<pre class="mermaid-later">flowchart TD
+  subgraph f0["Columns"]
+    m0["ChainValuation（8）"]
+    m1["ColumnDefs（8）"]
+    m2["JetExponentBound（9）"]
+    m3[["③c LocalStatement（2）"]]
+  end
+  subgraph f1["Core"]
+    m4["ModuleIndex（2）"]
+  end
+  subgraph f2["Curve"]
+    m5["ConjugateGenerator（1）"]
+    m6["ConjugatesOfJets（7）"]
+    m7["FormalParameter（5）"]
+    m8["FrameSections（6）"]
+    m9["IntegralVacuum（6）"]
+    m10["JetDivisibility（2）"]
+    m11["LiveSum（8）"]
+    m12["PeriodDefs（7）"]
+    m13(["③a ThetaProducts（5）"])
+    m14["TightFrameExists（8）"]
+  end
+  subgraph f3["Data"]
+    m15["AdmissibleData（51）"]
+    m16["ChosenPlaceLevels（3）"]
+    m17["Different（79）"]
+    m18["Magnitudes（55）"]
+    m19["Weights（2）"]
+    m20["WeilDataOfE（25）"]
+  end
+  subgraph f4["Exchange"]
+    m21["CrudeModularData（13）"]
+    m22["LValueRatio（2）"]
+  end
+  subgraph f5["Seesaw"]
+    m23["IndexTypes（50）"]
+    m24["IntegralAway（2）"]
+    m25["LatticeAndTorsionDefs（5）"]
+    m26["NamesAtSplitLevel（9）"]
+  end
+  m0 --&gt; m21
+  m0 --&gt; m25
+  m1 --&gt; m16
+  m1 --&gt; m26
+  m2 --&gt; m21
+  m3 --&gt; m0
+  m3 --&gt; m2
+  m3 --&gt; m6
+  m3 --&gt; m10
+  m5 --&gt; m8
+  m6 --&gt; m9
+  m6 --&gt; m13
+  m6 --&gt; m24
+  m8 --&gt; m14
+  m9 --&gt; m5
+  m10 --&gt; m4
+  m10 --&gt; m7
+  m10 --&gt; m11
+  m11 --&gt; m15
+  m12 --&gt; m20
+  m13 --&gt; m7
+  m13 --&gt; m12
+  m14 --&gt; m12
+  m15 --&gt; m5
+  m16 --&gt; m23
+  m18 --&gt; m15
+  m19 --&gt; m18
+  m20 --&gt; m17
+  m21 --&gt; m1
+  m21 --&gt; m9
+  m21 --&gt; m11
+  m21 --&gt; m22
+  m22 --&gt; m23
+  m23 --&gt; m19</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>IsGoodDatum.translateDatum_mem_standardData</code></td><td class="">Columns.ChainValuation:314</td><td class="r">6</td><td class="r">311</td><td class=""></td></tr><tr><td class=""><code>IsMarked.not_dvd_gProd_mul_N</code></td><td class="">Columns.JetExponentBound:73</td><td class="r">3</td><td class="r">192</td><td class=""></td></tr><tr><td class=""><code>isLiftWeight_kappa</code></td><td class="">Exchange.CrudeModularData:25</td><td class="r">7</td><td class="r">168</td><td class=""></td></tr><tr><td class=""><code>IsMarked.sum_inducedPlace_sub_star_eq_zero</code></td><td class="">Columns.JetExponentBound:86</td><td class="r">7</td><td class="r">150</td><td class=""></td></tr><tr><td class=""><code>card_X</code></td><td class="">Columns.ColumnDefs:64</td><td class="r">1</td><td class="r">139</td><td class=""></td></tr><tr><td class=""><code>k_pos</code></td><td class="">Data.Magnitudes:197</td><td class="r">1</td><td class="r">134</td><td class=""></td></tr><tr><td class=""><code>inducedPlace_neg_pow_mul_of_odd</code></td><td class="">Columns.JetExponentBound:49</td><td class="r">5</td><td class="r">119</td><td class=""></td></tr><tr><td class=""><code>IsMarked.valuation_p</code></td><td class="">Columns.JetExponentBound:96</td><td class="r">2</td><td class="r">118</td><td class=""></td></tr><tr><td class=""><code>IsMarked.star_notMem</code></td><td class="">Exchange.CrudeModularData:78</td><td class="r">1</td><td class="r">113</td><td class=""></td></tr><tr><td class=""><code>IsMarked.nonsplit</code></td><td class="">Exchange.CrudeModularData:81</td><td class="r">1</td><td class="r">113</td><td class=""></td></tr><tr><td class=""><code>norm_jetSeries_le</code></td><td class="">Curve.ConjugatesOfJets:52</td><td class="r">33</td><td class="r">103</td><td class=""></td></tr><tr><td class=""><code>mem_raises_of_jet_bound</code></td><td class="">Curve.ConjugatesOfJets:118</td><td class="r">16</td><td class="r">100</td><td class=""></td></tr><tr><td class=""><code>instIsCMFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>r_add_six_le_t</code></td><td class="">Data.Magnitudes:207</td><td class="r">1</td><td class="r">97</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>norm_star_piG_le_one</code></td><td class="">Columns.ChainValuation:337</td><td class="r">2</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>thetaProducts_normal_form</code></td><td class="">Curve.ThetaProducts:79</td><td class="r">65</td><td class="r">80</td><td class="">③a</td></tr><tr><td class=""><code>norm_iota_periodFactor_eq_one</code></td><td class="">Curve.TightFrameExists:52</td><td class="r">4</td><td class="r">66</td><td class=""></td></tr><tr><td class=""><code>chiK_eq_one_of_dvd</code></td><td class="">Data.Different:54</td><td class="r">5</td><td class="r">10</td><td class="">③a</td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.Different:79</td><td class="r">1</td><td class="r">9</td><td class="">③a</td></tr><tr><td class=""><code>norm_schurJet_le</code></td><td class="">Curve.JetDivisibility:58</td><td class="r">54</td><td class="r">6</td><td class=""></td></tr><tr><td class=""><code>instHeegD</code></td><td class="">Data.Different:36</td><td class="r">2</td><td class="r">4</td><td class="">③a</td></tr></tbody></table></div>
+<h5>④ 付値 ≤ s_fin（鋭さ）：<code>depth_indicator_jet</code>（New.Rows.GluedFormTheta:27）</h5>
+<p>閉包：New の宣言 240（定理 164、行数の合計 1430）、Lib の宣言 2000、New のモジュール 18。証明の中で使う別の評価：③a <code>thetaProducts_normal_form</code>。</p>
+<pre class="mermaid-later">flowchart TD
+  subgraph f0["Curve"]
+    m0["ConjugateGenerator（1）"]
+    m1["DepthPairs（6）"]
+    m2["FormalParameter（5）"]
+    m3["FrameSections（6）"]
+    m4["IntegralVacuum（7）"]
+    m5["KatzDivisibility（1）"]
+    m6["LiveSum（3）"]
+    m7["PeriodDefs（7）"]
+    m8(["③a ThetaProducts（5）"])
+    m9["TightFrameExists（9）"]
+  end
+  subgraph f1["Data"]
+    m10["AdmissibleData（42）"]
+    m11["Different（76）"]
+    m12["Magnitudes（54）"]
+    m13["Weights（4）"]
+    m14["WeilDataOfE（10）"]
+  end
+  subgraph f2["Rows"]
+    m15[["④ GluedFormTheta（1）"]]
+    m16["MemberKernels（1）"]
+  end
+  subgraph f3["Seesaw"]
+    m17["IndexTypes（2）"]
+  end
+  m0 --&gt; m3
+  m1 --&gt; m6
+  m1 --&gt; m8
+  m1 --&gt; m13
+  m3 --&gt; m9
+  m4 --&gt; m0
+  m5 --&gt; m2
+  m6 --&gt; m10
+  m7 --&gt; m14
+  m8 --&gt; m2
+  m8 --&gt; m7
+  m9 --&gt; m7
+  m10 --&gt; m0
+  m12 --&gt; m10
+  m13 --&gt; m12
+  m14 --&gt; m11
+  m15 --&gt; m1
+  m15 --&gt; m4
+  m15 --&gt; m5
+  m15 --&gt; m16
+  m15 --&gt; m17
+  m16 --&gt; m11
+  m17 --&gt; m10</pre>
+<p>図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。</p>
+<p>評価の証明が直接使う New の定理（閉包の大きい順）：</p>
+<div class="tw"><table class=""><thead><tr><th class="">定理 </th><th class="">場所 </th><th class="r">行数 </th><th class="r">閉包（New） </th><th class="">その定理を含む別の評価 </th></tr></thead><tbody><tr><td class=""><code>exists_isFrobPacking</code></td><td class="">Curve.DepthPairs:31</td><td class="r">62</td><td class="r">184</td><td class=""></td></tr><tr><td class=""><code>nominalWeight_add_le</code></td><td class="">Data.Weights:23</td><td class="r">5</td><td class="r">143</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundNominalWeightHAddRealLogBIteEqBoolTrueOfNatNegLogX₁</code></td><td class="">Data.Weights:18</td><td class="r">2</td><td class="r">143</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealB₂HAddHSubLogBLogX₁LogXIteEqBoolTrueOfNat</code></td><td class="">Data.Magnitudes:181</td><td class="r">2</td><td class="r">135</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg</code></td><td class="">Data.Magnitudes:143</td><td class="r">2</td><td class="r">133</td><td class=""></td></tr><tr><td class=""><code>hasLogBound_f</code></td><td class="">Data.Magnitudes:154</td><td class="r">3</td><td class="r">125</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealTowerDegSHAddHMulOfNatLogXIteEqBoolTrueHDivLogLogB</code></td><td class="">Data.Magnitudes:151</td><td class="r">2</td><td class="r">121</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperLogHAddRealMaxOfNatLogBHSubNegHMul</code></td><td class="">Data.Magnitudes:104</td><td class="r">3</td><td class="r">109</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealGProdHMulIteEqBoolTrueOfNatLogB</code></td><td class="">Data.Magnitudes:165</td><td class="r">1</td><td class="r">107</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue</code></td><td class="">Data.Magnitudes:131</td><td class="r">1</td><td class="r">105</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperCLogLogB</code></td><td class="">Data.Magnitudes:135</td><td class="r">1</td><td class="r">101</td><td class=""></td></tr><tr><td class=""><code>le_of_hasLogBound</code></td><td class="">Data.Magnitudes:119</td><td class="r">3</td><td class="r">100</td><td class=""></td></tr><tr><td class=""><code>piG_ne_zero</code></td><td class="">Seesaw.IndexTypes:50</td><td class="r">1</td><td class="r">99</td><td class=""></td></tr><tr><td class=""><code>instIsCMFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>instNeZeroNatGProd</code></td><td class="">Data.AdmissibleData:124</td><td class="r">1</td><td class="r">98</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperInvRealNegOfHasLogLower</code></td><td class="">Data.Magnitudes:68</td><td class="r">1</td><td class="r">97</td><td class=""></td></tr><tr><td class=""><code>instHasLogLowerInvRealNegOfHasLogUpper</code></td><td class="">Data.Magnitudes:70</td><td class="r">1</td><td class="r">97</td><td class=""></td></tr><tr><td class=""><code>scale</code></td><td class="">Data.AdmissibleData:29</td><td class="r">1</td><td class="r">97</td><td class=""></td></tr><tr><td class=""><code>norm_piG</code></td><td class="">Data.AdmissibleData:43</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundOfNatRealIteEqBoolTrue</code></td><td class="">Data.Magnitudes:56</td><td class="r">2</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.AdmissibleData:62</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealCeilIteEqBoolTrueOfHasLogUpperHAddAbsOfNat</code></td><td class="">Data.Magnitudes:84</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperAbsReal</code></td><td class="">Data.Magnitudes:99</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundHDivRealHAddOfInv</code></td><td class="">Data.Magnitudes:72</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperLogHMulRealOfHAddAbs</code></td><td class="">Data.Magnitudes:188</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogUpperLogHPowRealNatOfHMulCast</code></td><td class="">Data.Magnitudes:190</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>g_modEq_one</code></td><td class="">Data.AdmissibleData:39</td><td class="r">1</td><td class="r">96</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundOfNatReal</code></td><td class="">Data.Magnitudes:59</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealHMulNat</code></td><td class="">Data.Magnitudes:78</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>g_prime</code></td><td class="">Data.AdmissibleData:38</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>hasLogBound_add</code></td><td class="">Data.Magnitudes:65</td><td class="r">2</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>hasLogBound_mul</code></td><td class="">Data.Magnitudes:63</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundHPowRealNatHMulCast</code></td><td class="">Data.Magnitudes:74</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>hasLogBound_natCast</code></td><td class="">Data.Magnitudes:53</td><td class="r">2</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundCastRealHPowNat</code></td><td class="">Data.Magnitudes:82</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>instHasLogBoundExp</code></td><td class="">Data.Magnitudes:61</td><td class="r">1</td><td class="r">95</td><td class=""></td></tr><tr><td class=""><code>exists_intVacuum_ne_zero</code></td><td class="">Curve.IntegralVacuum:97</td><td class="r">2</td><td class="r">93</td><td class=""></td></tr><tr><td class=""><code>norm_intVacuum_le</code></td><td class="">Curve.IntegralVacuum:74</td><td class="r">7</td><td class="r">92</td><td class=""></td></tr><tr><td class=""><code>kappa₀_ne_zero</code></td><td class="">Curve.IntegralVacuum:62</td><td class="r">2</td><td class="r">90</td><td class=""></td></tr><tr><td class=""><code>c_ge</code></td><td class="">Data.Magnitudes:21</td><td class="r">2</td><td class="r">90</td><td class=""></td></tr><tr><td class=""><code>exists_isJetConjugate_generator</code></td><td class="">Curve.ConjugateGenerator:22</td><td class="r">64</td><td class="r">88</td><td class=""></td></tr><tr><td class=""><code>exists_hasLargeSplit_of_pairs</code></td><td class="">Curve.DepthPairs:96</td><td class="r">51</td><td class="r">82</td><td class=""></td></tr><tr><td class=""><code>exists_isTightFrame</code></td><td class="">Curve.TightFrameExists:87</td><td class="r">62</td><td class="r">71</td><td class=""></td></tr><tr><td class=""><code>norm_iota_periodFactor_eq_one</code></td><td class="">Curve.TightFrameExists:52</td><td class="r">4</td><td class="r">66</td><td class=""></td></tr><tr><td class=""><code>norm_periodFactor_mul_conj_le_one</code></td><td class="">Curve.TightFrameExists:45</td><td class="r">4</td><td class="r">66</td><td class=""></td></tr><tr><td class=""><code>exists_finitePart_of_isTightFrame</code></td><td class="">Curve.FrameSections:83</td><td class="r">44</td><td class="r">65</td><td class=""></td></tr><tr><td class=""><code>norm_map_psi₀</code></td><td class="">Curve.FrameSections:79</td><td class="r">3</td><td class="r">59</td><td class=""></td></tr><tr><td class=""><code>chiK_eq_one_of_dvd</code></td><td class="">Data.Different:54</td><td class="r">5</td><td class="r">10</td><td class="">③a</td></tr><tr><td class=""><code>instNumberFieldE</code></td><td class="">Data.Different:79</td><td class="r">1</td><td class="r">9</td><td class="">③a</td></tr><tr><td class=""><code>chiK_eq_one_of_modEq_one</code></td><td class="">Data.WeilDataOfE:137</td><td class="r">1</td><td class="r">8</td><td class=""></td></tr><tr><td class=""><code>omega₀_mem_cmCurve_lattice</code></td><td class="">Curve.FrameSections:75</td><td class="r">3</td><td class="r">8</td><td class=""></td></tr><tr><td class=""><code>latticeModule_cmCurve</code></td><td class="">Curve.FrameSections:72</td><td class="r">2</td><td class="r">7</td><td class=""></td></tr><tr><td class=""><code>exists_algEquiv_norm_eq</code></td><td class="">Rows.MemberKernels:37</td><td class="r">4</td><td class="r">6</td><td class=""></td></tr><tr><td class=""><code>CMLattice.katz_divisibility_limit</code></td><td class="">Curve.KatzDivisibility:11</td><td class="r">32</td><td class="r">5</td><td class=""></td></tr><tr><td class=""><code>instHeegD</code></td><td class="">Data.Different:36</td><td class="r">2</td><td class="r">4</td><td class="">③a</td></tr><tr><td class=""><code>instNeZeroNatN₀</code></td><td class="">Data.Different:34</td><td class="r">1</td><td class="r">3</td><td class="">③a</td></tr></tbody></table></div></div>
 </div>
 </section>
 <section id="jet2bounds">
