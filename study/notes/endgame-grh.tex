@@ -34,18 +34,17 @@
 \usepackage{sgkthm}
 \counterwithout{definition}{section}
 \renewcommand{\thedefinition}{\arabic{definition}}
-% 行番号（定理環境の中にも付ける）
+% 行番号（定理環境の中には付けない）
 \usepackage{lineno}% mathlines は fvextra より前で渡してある
 \setlength{\linenumbersep}{2.5em}
 \renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
-% 箱の中は \internallinenumbers で番号を振る。箱そのものも外側で一行と数えられるので、その一回分を飛ばす
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
 \makeatletter
 \newif\ifsgk@skipLN
 \let\sgk@origMakeLineNo\MakeLineNo
 \def\MakeLineNo{\ifsgk@skipLN\global\sgk@skipLNfalse\global\advance\c@linenumber\m@ne
   \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
-\tcbset{sgkbar/.append style={before upper app=\internallinenumbers,
-  after upper app={\par\global\sgk@skipLNtrue}}}
+\tcbset{sgkbar/.append style={after upper app={\par\global\sgk@skipLNtrue}}}
 \makeatother
 
 \title{主不等式からリーマン予想まで\\[2pt]\large grh-lean（grh 版）の Lean のコードに沿った解説}
