@@ -302,7 +302,7 @@ $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $
 構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
 
 \begin{definition}[体 $E$ と無限素点、\lean{q₁}、\lean{E}、\lean{f}、ほか]\label{def:E}
-$s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき、$\mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s$、$q_1 = q_0\cdot\mathrm{towerDeg}(s)$ とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ は CM 体で、無限素点の集合 $\Phi$ は（$K$ 上のガロア群を通して）$(\mathbb{Z}/q_1)^\times$ と同一視され、群になる。$f = \#\Phi$（$E$ の無限素点の数）、
+$s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき、$\mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s$、$q_1 = q_0\cdot\mathrm{towerDeg}(s)$ とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ は CM 体で、無限素点の集合 $\Phi$ は（$K$ 上のガロア群を通して）$(\mathbb{Z}/q_1)^\times$ と同一視され、群になる。\textbf{$f = \#\Phi$}（$E$ の無限素点の数）、
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
 \]
@@ -313,8 +313,8 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \begin{definition}[許容データ、\lean{Data}]\label{def:data}
 パラメータ $P$ の\textbf{許容データ} $D$ とは、次の組である。
 \begin{enumerate}[nosep]
-  \item 整数のスケール $x, x_1, b$ で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}\,c_P$（$c_P$ は $P$ だけで決まる定数）。$q_1 x_1 \mid b$。$a = xb$ とおく。
-  \item 持ち上げの数 $m$：$2$ のべきで $m \in [\sqrt x, 2\sqrt x]$。階数 $r$：$3$ のべきで $r \in [x^5, 3x^5]$。指数 $s$：$2^s = m^{22}$、$s \le 32\log x$。体 $E$ と $\Phi, \Phi_a$ は $s$ から定義~\ref{def:E} で決まる。
+  \item 整数のスケール $x, x_1$、\textbf{$b$} で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}\,c_P$（$c_P$ は $P$ だけで決まる定数）。$q_1 x_1 \mid b$。\textbf{$a = xb$} とおく。
+  \item 持ち上げの数 \textbf{$m$}：$2$ のべきで $m \in [\sqrt x, 2\sqrt x]$。階数 $r$：$3$ のべきで $r \in [x^5, 3x^5]$。指数 $s$：$2^s = m^{22}$、$s \le 32\log x$。体 $E$ と $\Phi, \Phi_a$ は $s$ から定義~\ref{def:E} で決まる。
   \item b-places $\Phi_b \subset \Phi$：どの元も $\equiv -1 \pmod{q_0}$、$\#\Phi_a \le \#\Phi_b\cdot\log b$、かつ素数 $\ell \le (r+1-m)\cdot 5r$ について疎（\lean{IsSparse}）。
   \item 重み $\kappa : \Phi \to \mathbb{N}$：$\kappa(\tau) = b$（$\tau \in \Phi_b$）、$a/x_1$（それ以外）。
   \item 素数 $p_0 \ne p_1$：$\equiv 1 \pmod{q_2^2}$（$q_2 = (q_0 d)^{s+6}$）、$[b^{10}, b^{11}]$ の中、$p_0p_1 = \alpha\bar\alpha$ となる $\alpha \in \mathcal{O}_K$。
@@ -341,7 +341,24 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 
 \subsection{主不等式（段 1）}
 
-以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。
+以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである。
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+記号 & 何か & 定義 & Lean \\
+\midrule
+$b$ & 一番大きいスケール（整数） & 定義~\ref{def:data} の 1 & \lean{natB} \\
+$a$ & $a = xb$（$x$ は小さい方のスケール） & 定義~\ref{def:data} の 1 & \lean{a} \\
+$m$ & 持ち上げの数。$2$ のべきで $\sqrt x \le m \le 2\sqrt x$ & 定義~\ref{def:data} の 2 & \lean{m} \\
+$f$ & 体 $E$ の無限素点の数。$f = \#\Phi = \varphi(q_0)\,\#\Phi_a$ & 定義~\ref{def:E} & \lean{f} \\
+$\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}$ の和 & 定義~\ref{def:rem} & \lean{totalRemainder} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+スケールの大きさの順は $x \ll x_1 \ll b$ で、$x \ge (\log b)^{100}$ である。
 
 \begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star}
 パラメータ $P$ の任意の許容データ $D$ について
