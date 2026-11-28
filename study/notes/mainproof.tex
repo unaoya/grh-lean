@@ -2582,7 +2582,13 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 \end{itemize}
 余体積と指数の正確な定義は \ref{sec:lattice} にある。
 
-\paragraph{証明の流れ。}一つの族 $y_1, \dots, y_n$ を作り（手順 1・2）、その余体積と指数を上から評価し（手順 3・4）、同じ族に下界を当てる（手順 5）。
+\paragraph{証明の流れ。}一言でいえば、一つの族 $y_1, \dots, y_n$ の余体積を、上と下から挟む。
+\begin{itemize}[leftmargin=*,nosep]
+\item 族を作る（手順 1・2）。
+\item 上から（手順 3・4）：作った保型形式は短い。一本あたりの長さの二乗の対数は、高々 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
+\item 下から（手順 5）：指数の小さい族の余体積は、小さくできない。
+\item 比べる（手順 6）：$m\cdot\mathrm{rem}$ は、誤差を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、下界に反する。
+\end{itemize}
 \begin{enumerate}[leftmargin=*]
 \item \textbf{集合 $t$ を取る。}定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
 \item \textbf{族を作る。}定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
@@ -2610,13 +2616,6 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 \]
 が残る。$n \ge d/2$ で割ると、$m\cdot\mathrm{rem} \le 2\,\mathrm{err} \le fa(\log b)^5$。
 \end{enumerate}
-
-\paragraph{一言で。}一つの族の余体積を、上と下から挟む。
-\begin{itemize}[leftmargin=*,nosep]
-\item 上から（手順 3・4）：作った保型形式は短い。一本あたりの長さの二乗の対数は、高々 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$。素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど、さらに短い。
-\item 下から（手順 5）：指数の小さい族の余体積は、小さくできない。
-\end{itemize}
-比べると、$m\cdot\mathrm{rem}$ は、誤差 $2\,\mathrm{err}$ を除いて $0$ 以下。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、手順 5 の下界に反する。
 
 \paragraph{打ち消しは不等式で、誤差の範囲で。}main は等式で消えるのではなく、手順 3 の上界と手順 5 の下界という、二つの不等式の比較で消える。
 \begin{itemize}[leftmargin=*]
