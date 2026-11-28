@@ -5394,51 +5394,62 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
 <p class="lead">jet の四つの評価（節「jet の四つの評価の形」）から上界・下界の不等式を出す段（橋の段）<span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/jet_to_bounds.py</code>）。橋の段は、上界（下界）の根の閉包のうち、jet の評価の頂点のどれかを使う宣言、つまり根から頂点への道の上にある宣言。評価の中身と、jet を通らない材料（シーソー、ポアンカレ級数、ひねりの選び方など）は箱として扱い、表の「ほかの材料」に、直接使う橋の外の New の定理の数だけを出す。図は、根（二重枠）から評価の頂点（丸）へ。</p>
 <div class="md"><p>jet の評価の頂点：① <code>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code>（大きさ ≤ s_∞）、② <code>CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize</code>（大きさ = s_∞（L 値））、③a <code>exists_hasNormalForm</code>（正規形（フロベニウス合同））、③b <code>norm_jet_minorProd_jetSeries_le</code>（jet の付値 ≥ s_fin）、③c <code>mem_raises_predictedDivisibility</code>（持ち上げ一本の付値 ≥ s_fin）、④ <code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>（付値 ≤ s_fin（鋭さ））</p>
 <p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。）</p>
+<h6>評価どうしの依存</h6>
+<div class="tw"><table class=""><thead><tr><th class="">評価 </th><th class="">証明の中で使う評価 </th></tr></thead><tbody><tr><td class="">①</td><td class="">—</td></tr><tr><td class="">②</td><td class="">—</td></tr><tr><td class="">③a</td><td class="">—</td></tr><tr><td class="">③b</td><td class="">③a</td></tr><tr><td class="">③c</td><td class="">③a、③b</td></tr><tr><td class="">④</td><td class="">③a</td></tr></tbody></table></div>
 <h5>上界（根：<code>span_short_integralRamified_eq_top</code>、<code>indexLe_normalizedPoincare</code>、<code>enough_forms</code>）</h5>
-<p>使う評価：①、③a、③b、③c。使わない評価：②、④。橋の段の宣言 34（定理 30）。</p>
-<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>exists_hasNormalForm_jetSeries</code></td><td class="">New.Derivatives.Vacuum.Divisibility:156</td><td class="">thm</td><td class="r">38</td><td class="">③a</td><td class="r">9</td></tr><tr><td class=""><code>norm_schurJet_jetSeries_le_of_charges</code></td><td class="">New.Derivatives.Vacuum.Divisibility:228</td><td class="">thm</td><td class="r">44</td><td class="">③a</td><td class="r">4</td></tr><tr><td class=""><code>divisibilityError</code></td><td class="">New.Reduction.ShortAndEnough:39</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>divisibilityError_eq_zero</code></td><td class="">New.Reduction.ShortAndEnough:46</td><td class="">thm</td><td class="r">7</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>divisibilityError_nonneg</code></td><td class="">New.Reduction.ShortAndEnough:43</td><td class="">thm</td><td class="r">2</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>enough_forms</code></td><td class="">New.Reduction.ShortAndEnough:443</td><td class="">thm</td><td class="r">11</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>exists_colengthDvd_gaugeLe_divisibilityError</code></td><td class="">New.Reduction.ShortAndEnough:61</td><td class="">thm</td><td class="r">23</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>exists_le_finrank_iSup_range_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:405</td><td class="">thm</td><td class="r">37</td><td class="">③a③b③c</td><td class="r">28</td></tr><tr><td class=""><code>gainExponent</code></td><td class="">New.Reduction.ShortAndEnough:87</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">0</td></tr><tr><td class=""><code>indexLe_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:370</td><td class="">thm</td><td class="r">10</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>indexLe_of_mem_image_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:338</td><td class="">thm</td><td class="r">31</td><td class="">③a③b③c</td><td class="r">10</td></tr><tr><td class=""><code>invGainFactor</code></td><td class="">New.Reduction.ShortAndEnough:91</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">0</td></tr><tr><td class=""><code>invGainFactor_pos</code></td><td class="">New.Reduction.ShortAndEnough:106</td><td class="">thm</td><td class="r">2</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>log_invGainFactor_le</code></td><td class="">New.Reduction.ShortAndEnough:125</td><td class="">thm</td><td class="r">25</td><td class="">③a③b③c</td><td class="r">9</td></tr><tr><td class=""><code>normSqAt_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:227</td><td class="">thm</td><td class="r">12</td><td class="">③a③b③c</td><td class="r">0</td></tr><tr><td class=""><code>norm_invGainFactor</code></td><td class="">New.Reduction.ShortAndEnough:151</td><td class="">thm</td><td class="r">16</td><td class="">③a③b③c</td><td class="r">4</td></tr><tr><td class=""><code>normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:183</td><td class="">def</td><td class="r">4</td><td class="">③a③b③c</td><td class="r">0</td></tr><tr><td class=""><code>normalizedPoincare_mem_integralVectors</code></td><td class="">New.Reduction.ShortAndEnough:298</td><td class="">thm</td><td class="r">39</td><td class="">③a③b③c</td><td class="r">4</td></tr><tr><td class=""><code>range_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:383</td><td class="">thm</td><td class="r">7</td><td class="">③a③b③c</td><td class="r">0</td></tr><tr><td class=""><code>span_short_integralRamified_eq_top</code></td><td class="">New.Reduction.ShortAndEnough:242</td><td class="">thm</td><td class="r">45</td><td class="">①③a③b③c</td><td class="r">16</td></tr><tr><td class=""><code>sum_divisibilityError_mul_log_le</code></td><td class="">New.Reduction.ShortAndEnough:54</td><td class="">thm</td><td class="r">6</td><td class="">③a③b③c</td><td class="r">1</td></tr><tr><td class=""><code>IsChainDatum.gaugeLe_compositeLift_of_isFullMark</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:372</td><td class="">thm</td><td class="r">27</td><td class="">③a③b③c</td><td class="r">7</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:218</td><td class="">thm</td><td class="r">25</td><td class="">③a③b③c</td><td class="r">3</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:183</td><td class="">thm</td><td class="r">34</td><td class="">③a③b③c</td><td class="r">9</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:244</td><td class="">thm</td><td class="r">40</td><td class="">③a</td><td class="r">12</td></tr><tr><td class=""><code>exists_colengthDvd_gaugeLe_compositeLift</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:402</td><td class="">thm</td><td class="r">79</td><td class="">③a③b③c</td><td class="r">30</td></tr><tr><td class=""><code>exists_err_gaugeLe_compositeLift</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:482</td><td class="">thm</td><td class="r">45</td><td class="">③a③b③c</td><td class="r">4</td></tr><tr><td class=""><code>IsMarked.ω_ofSplitPlaces_mem_raises</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:292</td><td class="">thm</td><td class="r">68</td><td class="">③a</td><td class="r">14</td></tr><tr><td class=""><code>IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:868</td><td class="">thm</td><td class="r">106</td><td class="">③a</td><td class="r">14</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:975</td><td class="">thm</td><td class="r">53</td><td class="">③a</td><td class="r">8</td></tr><tr><td class=""><code>mem_raises_neg_divisibilityBound</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:62</td><td class="">thm</td><td class="r">13</td><td class="">③a③b③c</td><td class="r">7</td></tr><tr><td class=""><code>sqrt_weylNormSq_jetMap_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:217</td><td class="">thm</td><td class="r">42</td><td class="">①</td><td class="r">32</td></tr><tr><td class=""><code>weylNormSq_compositeLift_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:426</td><td class="">thm</td><td class="r">22</td><td class="">①</td><td class="r">3</td></tr><tr><td class=""><code>weylNormSq_restrictedChain_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:347</td><td class="">thm</td><td class="r">78</td><td class="">①</td><td class="r">32</td></tr></tbody></table></div>
+<p>使う評価：①、③a、③b、③c（橋の段が直接使うのは ①、③c。③a、③b は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 33（定理 29）。評価の証明の中にある宣言は橋に数えない。</p>
+<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th><th class="">使う根 </th></tr></thead><tbody><tr><td class=""><code>norm_schurJet_jetSeries_le_of_charges</code></td><td class="">New.Derivatives.Vacuum.Divisibility:228</td><td class="">thm</td><td class="r">44</td><td class="">③a</td><td class="r">4</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>divisibilityError</code></td><td class="">New.Reduction.ShortAndEnough:39</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">1</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>divisibilityError_eq_zero</code></td><td class="">New.Reduction.ShortAndEnough:46</td><td class="">thm</td><td class="r">7</td><td class="">③a③b③c</td><td class="r">1</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>divisibilityError_nonneg</code></td><td class="">New.Reduction.ShortAndEnough:43</td><td class="">thm</td><td class="r">2</td><td class="">③a③b③c</td><td class="r">1</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>enough_forms</code></td><td class="">New.Reduction.ShortAndEnough:443</td><td class="">thm</td><td class="r">11</td><td class="">③a③b③c</td><td class="r">1</td><td class="">enough_forms</td></tr><tr><td class=""><code>exists_colengthDvd_gaugeLe_divisibilityError</code></td><td class="">New.Reduction.ShortAndEnough:61</td><td class="">thm</td><td class="r">23</td><td class="">③a③b③c</td><td class="r">1</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>exists_le_finrank_iSup_range_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:405</td><td class="">thm</td><td class="r">37</td><td class="">③a③b③c</td><td class="r">28</td><td class="">enough_forms</td></tr><tr><td class=""><code>gainExponent</code></td><td class="">New.Reduction.ShortAndEnough:87</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">0</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>indexLe_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:370</td><td class="">thm</td><td class="r">10</td><td class="">③a③b③c</td><td class="r">1</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>indexLe_of_mem_image_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:338</td><td class="">thm</td><td class="r">31</td><td class="">③a③b③c</td><td class="r">10</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>invGainFactor</code></td><td class="">New.Reduction.ShortAndEnough:91</td><td class="">def</td><td class="r">3</td><td class="">③a③b③c</td><td class="r">0</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>invGainFactor_pos</code></td><td class="">New.Reduction.ShortAndEnough:106</td><td class="">thm</td><td class="r">2</td><td class="">③a③b③c</td><td class="r">1</td><td class="">span_short_integralRamified_eq_top、enough_forms</td></tr><tr><td class=""><code>log_invGainFactor_le</code></td><td class="">New.Reduction.ShortAndEnough:125</td><td class="">thm</td><td class="r">25</td><td class="">③a③b③c</td><td class="r">9</td><td class="">span_short_integralRamified_eq_top</td></tr><tr><td class=""><code>normSqAt_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:227</td><td class="">thm</td><td class="r">12</td><td class="">③a③b③c</td><td class="r">0</td><td class="">span_short_integralRamified_eq_top</td></tr><tr><td class=""><code>norm_invGainFactor</code></td><td class="">New.Reduction.ShortAndEnough:151</td><td class="">thm</td><td class="r">16</td><td class="">③a③b③c</td><td class="r">4</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:183</td><td class="">def</td><td class="r">4</td><td class="">③a③b③c</td><td class="r">0</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>normalizedPoincare_mem_integralVectors</code></td><td class="">New.Reduction.ShortAndEnough:298</td><td class="">thm</td><td class="r">39</td><td class="">③a③b③c</td><td class="r">4</td><td class="">indexLe_normalizedPoincare</td></tr><tr><td class=""><code>range_normalizedPoincare</code></td><td class="">New.Reduction.ShortAndEnough:383</td><td class="">thm</td><td class="r">7</td><td class="">③a③b③c</td><td class="r">0</td><td class="">enough_forms</td></tr><tr><td class=""><code>span_short_integralRamified_eq_top</code></td><td class="">New.Reduction.ShortAndEnough:242</td><td class="">thm</td><td class="r">45</td><td class="">①③a③b③c</td><td class="r">16</td><td class="">span_short_integralRamified_eq_top</td></tr><tr><td class=""><code>sum_divisibilityError_mul_log_le</code></td><td class="">New.Reduction.ShortAndEnough:54</td><td class="">thm</td><td class="r">6</td><td class="">③a③b③c</td><td class="r">1</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare</td></tr><tr><td class=""><code>IsChainDatum.gaugeLe_compositeLift_of_isFullMark</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:372</td><td class="">thm</td><td class="r">27</td><td class="">③a③b③c</td><td class="r">7</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:218</td><td class="">thm</td><td class="r">25</td><td class="">③a③b③c</td><td class="r">3</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:183</td><td class="">thm</td><td class="r">34</td><td class="">③a③b③c</td><td class="r">9</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:244</td><td class="">thm</td><td class="r">40</td><td class="">③a</td><td class="r">12</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>exists_colengthDvd_gaugeLe_compositeLift</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:402</td><td class="">thm</td><td class="r">79</td><td class="">③a③b③c</td><td class="r">30</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>exists_err_gaugeLe_compositeLift</code></td><td class="">New.UpperBound.Divisibility.LocalDivisibility:482</td><td class="">thm</td><td class="r">45</td><td class="">③a③b③c</td><td class="r">4</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsMarked.ω_ofSplitPlaces_mem_raises</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:292</td><td class="">thm</td><td class="r">68</td><td class="">③a</td><td class="r">14</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:868</td><td class="">thm</td><td class="r">106</td><td class="">③a</td><td class="r">14</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:975</td><td class="">thm</td><td class="r">53</td><td class="">③a</td><td class="r">8</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>mem_raises_neg_divisibilityBound</code></td><td class="">New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:62</td><td class="">thm</td><td class="r">13</td><td class="">③a③b③c</td><td class="r">7</td><td class="">span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms</td></tr><tr><td class=""><code>sqrt_weylNormSq_jetMap_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:217</td><td class="">thm</td><td class="r">42</td><td class="">①</td><td class="r">32</td><td class="">span_short_integralRamified_eq_top</td></tr><tr><td class=""><code>weylNormSq_compositeLift_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:426</td><td class="">thm</td><td class="r">22</td><td class="">①</td><td class="r">3</td><td class="">span_short_integralRamified_eq_top</td></tr><tr><td class=""><code>weylNormSq_restrictedChain_le</code></td><td class="">New.UpperBound.Size.ArchimedeanSize:347</td><td class="">thm</td><td class="r">78</td><td class="">①</td><td class="r">32</td><td class="">span_short_integralRamified_eq_top</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart TD
-  n0["IsChainDatum.gaugeLe_compositeLift_of_isFullMark"]
-  n1["IsMarked.ω_ofSplitPlaces_mem_raises"]
-  n2["IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator"]
-  n3["IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul"]
-  n4["IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"]
-  n5["IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"]
-  n6["IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow"]
-  n7["divisibilityError"]
-  n8["divisibilityError_eq_zero"]
-  n9["divisibilityError_nonneg"]
-  n10[["enough_forms"]]
-  n11["exists_colengthDvd_gaugeLe_compositeLift"]
-  n12["exists_colengthDvd_gaugeLe_divisibilityError"]
-  n13["exists_err_gaugeLe_compositeLift"]
-  n14["exists_le_finrank_iSup_range_normalizedPoincare"]
-  n15["gainExponent"]
-  n16[["indexLe_normalizedPoincare"]]
-  n17["indexLe_of_mem_image_normalizedPoincare"]
-  n18["invGainFactor"]
-  n19["invGainFactor_pos"]
-  n20["log_invGainFactor_le"]
-  n21["mem_raises_neg_divisibilityBound"]
-  n22["normSqAt_normalizedPoincare"]
-  n23["norm_invGainFactor"]
-  n24["normalizedPoincare"]
-  n25["normalizedPoincare_mem_integralVectors"]
-  n26["range_normalizedPoincare"]
-  n27[["span_short_integralRamified_eq_top"]]
-  n28["sqrt_weylNormSq_jetMap_le"]
-  n29["sum_divisibilityError_mul_log_le"]
-  n30["weylNormSq_compositeLift_le"]
-  n31["weylNormSq_restrictedChain_le"]
-  n32(["③a exists_hasNormalForm"])
-  n33["exists_hasNormalForm_jetSeries"]
-  n34(["③c mem_raises_predictedDivisibility"])
-  n35(["③b norm_jet_minorProd_jetSeries_le"])
-  n36["norm_schurJet_jetSeries_le_of_charges"]
-  n37(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+  subgraph g0["Derivatives.Vacuum"]
+    n35["norm_schurJet_jetSeries_le_of_charges"]
+  end
+  subgraph g1["Reduction.ShortAndEnough"]
+    n7["divisibilityError"]
+    n8["divisibilityError_eq_zero"]
+    n9["divisibilityError_nonneg"]
+    n10[["enough_forms"]]
+    n12["exists_colengthDvd_gaugeLe_divisibilityError"]
+    n14["exists_le_finrank_iSup_range_normalizedPoincare"]
+    n15["gainExponent"]
+    n16[["indexLe_normalizedPoincare"]]
+    n17["indexLe_of_mem_image_normalizedPoincare"]
+    n18["invGainFactor"]
+    n19["invGainFactor_pos"]
+    n20["log_invGainFactor_le"]
+    n22["normSqAt_normalizedPoincare"]
+    n23["norm_invGainFactor"]
+    n24["normalizedPoincare"]
+    n25["normalizedPoincare_mem_integralVectors"]
+    n26["range_normalizedPoincare"]
+    n27[["span_short_integralRamified_eq_top"]]
+    n29["sum_divisibilityError_mul_log_le"]
+  end
+  subgraph g2["UpperBound.Divisibility"]
+    n0["IsChainDatum.gaugeLe_compositeLift_of_isFullMark"]
+    n1["IsMarked.ω_ofSplitPlaces_mem_raises"]
+    n2["IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator"]
+    n3["IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul"]
+    n4["IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"]
+    n5["IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"]
+    n6["IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow"]
+    n11["exists_colengthDvd_gaugeLe_compositeLift"]
+    n13["exists_err_gaugeLe_compositeLift"]
+    n21["mem_raises_neg_divisibilityBound"]
+  end
+  subgraph g3["UpperBound.Size"]
+    n28["sqrt_weylNormSq_jetMap_le"]
+    n30["weylNormSq_compositeLift_le"]
+    n31["weylNormSq_restrictedChain_le"]
+  end
+  subgraph gj["jet の評価"]
+    n36(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+    n32(["③a exists_hasNormalForm"])
+    n34(["③b norm_jet_minorProd_jetSeries_le"])
+    n33(["③c mem_raises_predictedDivisibility"])
+  end
   n0 --&gt; n3
   n0 --&gt; n5
-  n1 --&gt; n36
+  n1 --&gt; n35
   n2 --&gt; n1
   n3 --&gt; n4
   n4 --&gt; n21
@@ -5446,185 +5457,202 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
   n6 --&gt; n2
   n7 --&gt; n13
   n8 --&gt; n7
-  n8 --&gt; n13
   n9 --&gt; n7
-  n9 --&gt; n13
   n10 --&gt; n14
-  n10 --&gt; n24
   n11 --&gt; n0
-  n11 --&gt; n4
   n12 --&gt; n7
-  n12 --&gt; n13
   n13 --&gt; n11
-  n14 --&gt; n24
   n14 --&gt; n26
   n15 --&gt; n7
   n16 --&gt; n17
-  n16 --&gt; n24
-  n17 --&gt; n7
   n17 --&gt; n9
   n17 --&gt; n12
-  n17 --&gt; n24
   n17 --&gt; n25
   n17 --&gt; n29
   n18 --&gt; n15
-  n19 --&gt; n15
   n19 --&gt; n18
-  n20 --&gt; n7
-  n20 --&gt; n15
   n20 --&gt; n18
   n20 --&gt; n29
-  n21 --&gt; n34
-  n22 --&gt; n18
+  n21 --&gt; n33
   n22 --&gt; n19
   n22 --&gt; n24
-  n23 --&gt; n7
   n23 --&gt; n8
-  n23 --&gt; n15
   n23 --&gt; n18
   n24 --&gt; n18
-  n25 --&gt; n7
-  n25 --&gt; n15
-  n25 --&gt; n18
   n25 --&gt; n23
   n25 --&gt; n24
-  n26 --&gt; n18
   n26 --&gt; n19
   n26 --&gt; n24
-  n27 --&gt; n18
   n27 --&gt; n20
   n27 --&gt; n22
-  n27 --&gt; n24
   n27 --&gt; n30
-  n28 --&gt; n37
+  n28 --&gt; n36
   n29 --&gt; n7
-  n29 --&gt; n13
   n30 --&gt; n31
   n31 --&gt; n28
-  n33 --&gt; n32
-  n36 --&gt; n33</pre>
+  n33 --&gt; n34
+  n34 --&gt; n32
+  n35 -.-&gt;|"中の exists_hasNormalForm_jetSeries"| n34</pre>
+<p>図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。</p>
 <h5>下界（根：<code>integral_forms_long</code>）</h5>
-<p>使う評価：①、②、③a、④。使わない評価：③b、③c。橋の段の宣言 20（定理 20）。</p>
-<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>exists_hasNormalForm_resolutionForms</code></td><td class="">New.Derivatives.Sharpness.Cases:237</td><td class="">thm</td><td class="r">29</td><td class="">③a</td><td class="r">9</td></tr><tr><td class=""><code>leastValLE_six_of_isNearPair</code></td><td class="">New.Derivatives.Sharpness.Cases:585</td><td class="">thm</td><td class="r">28</td><td class="">③a</td><td class="r">7</td></tr><tr><td class=""><code>leastValLE_twelve</code></td><td class="">New.Derivatives.Sharpness.Cases:669</td><td class="">thm</td><td class="r">18</td><td class="">③a</td><td class="r">10</td></tr><tr><td class=""><code>leastValLE_twelve_localPrimeSumTotal_of_le</code></td><td class="">New.Derivatives.Sharpness.Cases:614</td><td class="">thm</td><td class="r">54</td><td class="">③a</td><td class="r">10</td></tr><tr><td class=""><code>leastValLE_twelve_of_lt</code></td><td class="">New.Derivatives.Sharpness.Cases:540</td><td class="">thm</td><td class="r">39</td><td class="">③a</td><td class="r">11</td></tr><tr><td class=""><code>exists_lowerChain_integral_and_weylNormSq_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:659</td><td class="">thm</td><td class="r">78</td><td class="">①</td><td class="r">10</td></tr><tr><td class=""><code>exists_span_short_lifts_eq_top</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:765</td><td class="">thm</td><td class="r">28</td><td class="">①</td><td class="r">11</td></tr><tr><td class=""><code>norm_lastPathPeriod_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:320</td><td class="">thm</td><td class="r">65</td><td class="">①</td><td class="r">32</td></tr><tr><td class=""><code>sqrt_weylNormSq_lastPathKernel_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:286</td><td class="">thm</td><td class="r">33</td><td class="">①</td><td class="r">36</td></tr><tr><td class=""><code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code></td><td class="">New.Determinant.Twist.LongForms:136</td><td class="">thm</td><td class="r">16</td><td class="">①②③a④</td><td class="r">5</td></tr><tr><td class=""><code>exists_span_isAuxiliaryForm_eq_top</code></td><td class="">New.Determinant.Twist.LongForms:53</td><td class="">thm</td><td class="r">49</td><td class="">①</td><td class="r">16</td></tr><tr><td class=""><code>integral_forms_long</code></td><td class="">New.Determinant.Twist.LongForms:208</td><td class="">thm</td><td class="r">41</td><td class="">①②③a④</td><td class="r">25</td></tr><tr><td class=""><code>CriticalPair.norm_map_integralAlgebraicPart_le</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:132</td><td class="">thm</td><td class="r">28</td><td class="">①</td><td class="r">23</td></tr><tr><td class=""><code>CriticalPair.sqrt_weylNormSq_pointKernel_le</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:46</td><td class="">thm</td><td class="r">32</td><td class="">①</td><td class="r">14</td></tr><tr><td class=""><code>heightLe_norm_trivialLift_sq</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:461</td><td class="">thm</td><td class="r">61</td><td class="">②</td><td class="r">32</td></tr><tr><td class=""><code>exists_isTestForm_le_norm_inner_trivialLift</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:691</td><td class="">thm</td><td class="r">159</td><td class="">①③a④</td><td class="r">30</td></tr><tr><td class=""><code>exists_root_prod_integralAlgebraicPart</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:660</td><td class="">thm</td><td class="r">30</td><td class="">①</td><td class="r">4</td></tr><tr><td class=""><code>heightLe_inv_heckeValueProd_div</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:1057</td><td class="">thm</td><td class="r">31</td><td class="">①②③a④</td><td class="r">8</td></tr><tr><td class=""><code>heightLe_inv_ratio</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:851</td><td class="">thm</td><td class="r">114</td><td class="">①②③a④</td><td class="r">45</td></tr><tr><td class=""><code>heightLe_liftDeterminant_ratio</code></td><td class="">New.OneLift.LiftVolumeHeight:722</td><td class="">thm</td><td class="r">58</td><td class="">①②③a④</td><td class="r">34</td></tr></tbody></table></div>
+<p>使う評価：①、②、③a、④（橋の段が直接使うのは ①、②、④。③a は別の評価の証明の中でだけ使う）。使わない評価：③b、③c。橋の段の宣言 15（定理 15）。評価の証明の中にある宣言は橋に数えない。</p>
+<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>exists_lowerChain_integral_and_weylNormSq_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:659</td><td class="">thm</td><td class="r">78</td><td class="">①</td><td class="r">10</td></tr><tr><td class=""><code>exists_span_short_lifts_eq_top</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:765</td><td class="">thm</td><td class="r">28</td><td class="">①</td><td class="r">11</td></tr><tr><td class=""><code>norm_lastPathPeriod_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:320</td><td class="">thm</td><td class="r">65</td><td class="">①</td><td class="r">32</td></tr><tr><td class=""><code>sqrt_weylNormSq_lastPathKernel_le</code></td><td class="">New.Determinant.AuxiliaryForms.SpanningForms:286</td><td class="">thm</td><td class="r">33</td><td class="">①</td><td class="r">36</td></tr><tr><td class=""><code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code></td><td class="">New.Determinant.Twist.LongForms:136</td><td class="">thm</td><td class="r">16</td><td class="">①②③a④</td><td class="r">5</td></tr><tr><td class=""><code>exists_span_isAuxiliaryForm_eq_top</code></td><td class="">New.Determinant.Twist.LongForms:53</td><td class="">thm</td><td class="r">49</td><td class="">①</td><td class="r">16</td></tr><tr><td class=""><code>integral_forms_long</code></td><td class="">New.Determinant.Twist.LongForms:208</td><td class="">thm</td><td class="r">41</td><td class="">①②③a④</td><td class="r">25</td></tr><tr><td class=""><code>CriticalPair.norm_map_integralAlgebraicPart_le</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:132</td><td class="">thm</td><td class="r">28</td><td class="">①</td><td class="r">23</td></tr><tr><td class=""><code>CriticalPair.sqrt_weylNormSq_pointKernel_le</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:46</td><td class="">thm</td><td class="r">32</td><td class="">①</td><td class="r">14</td></tr><tr><td class=""><code>heightLe_norm_trivialLift_sq</code></td><td class="">New.OneLift.HeckeValues.AlgebraicPartSize:461</td><td class="">thm</td><td class="r">61</td><td class="">②</td><td class="r">32</td></tr><tr><td class=""><code>exists_isTestForm_le_norm_inner_trivialLift</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:691</td><td class="">thm</td><td class="r">159</td><td class="">①③a④</td><td class="r">30</td></tr><tr><td class=""><code>exists_root_prod_integralAlgebraicPart</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:660</td><td class="">thm</td><td class="r">30</td><td class="">①</td><td class="r">4</td></tr><tr><td class=""><code>heightLe_inv_heckeValueProd_div</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:1057</td><td class="">thm</td><td class="r">31</td><td class="">①②③a④</td><td class="r">8</td></tr><tr><td class=""><code>heightLe_inv_ratio</code></td><td class="">New.OneLift.HeckeValues.TwistedValueHeights:851</td><td class="">thm</td><td class="r">114</td><td class="">①②③a④</td><td class="r">45</td></tr><tr><td class=""><code>heightLe_liftDeterminant_ratio</code></td><td class="">New.OneLift.LiftVolumeHeight:722</td><td class="">thm</td><td class="r">58</td><td class="">①②③a④</td><td class="r">34</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart TD
-  n0(["② CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"])
-  n1["CriticalPair.norm_map_integralAlgebraicPart_le"]
-  n2["CriticalPair.sqrt_weylNormSq_pointKernel_le"]
-  n3["exists_hasNormalForm_resolutionForms"]
-  n4["exists_hasSmallRatios_heightLe_liftDeterminant_div"]
-  n5["exists_isTestForm_le_norm_inner_trivialLift"]
-  n6["exists_lowerChain_integral_and_weylNormSq_le"]
-  n7["exists_root_prod_integralAlgebraicPart"]
-  n8(["④ exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"])
-  n9["exists_span_isAuxiliaryForm_eq_top"]
-  n10["exists_span_short_lifts_eq_top"]
-  n11["heightLe_inv_heckeValueProd_div"]
-  n12["heightLe_inv_ratio"]
-  n13["heightLe_liftDeterminant_ratio"]
-  n14["heightLe_norm_trivialLift_sq"]
-  n15[["integral_forms_long"]]
-  n16["leastValLE_six_of_isNearPair"]
-  n17["leastValLE_twelve"]
-  n18["leastValLE_twelve_localPrimeSumTotal_of_le"]
-  n19["leastValLE_twelve_of_lt"]
-  n20["norm_lastPathPeriod_le"]
-  n21["sqrt_weylNormSq_lastPathKernel_le"]
-  n22(["③a exists_hasNormalForm"])
-  n23(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+  subgraph g0["Determinant.AuxiliaryForms"]
+    n5["exists_lowerChain_integral_and_weylNormSq_le"]
+    n9["exists_span_short_lifts_eq_top"]
+    n15["norm_lastPathPeriod_le"]
+    n16["sqrt_weylNormSq_lastPathKernel_le"]
+  end
+  subgraph g1["Determinant.Twist"]
+    n3["exists_hasSmallRatios_heightLe_liftDeterminant_div"]
+    n8["exists_span_isAuxiliaryForm_eq_top"]
+    n14[["integral_forms_long"]]
+  end
+  subgraph g2["OneLift.HeckeValues"]
+    n1["CriticalPair.norm_map_integralAlgebraicPart_le"]
+    n2["CriticalPair.sqrt_weylNormSq_pointKernel_le"]
+    n4["exists_isTestForm_le_norm_inner_trivialLift"]
+    n6["exists_root_prod_integralAlgebraicPart"]
+    n10["heightLe_inv_heckeValueProd_div"]
+    n11["heightLe_inv_ratio"]
+    n13["heightLe_norm_trivialLift_sq"]
+  end
+  subgraph g3["OneLift.LiftVolumeHeight"]
+    n12["heightLe_liftDeterminant_ratio"]
+  end
+  subgraph gj["jet の評価"]
+    n18(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+    n0(["② CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"])
+    n17(["③a exists_hasNormalForm"])
+    n7(["④ exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"])
+  end
   n1 --&gt; n2
-  n2 --&gt; n23
-  n3 --&gt; n22
-  n4 --&gt; n13
-  n5 --&gt; n1
-  n5 --&gt; n7
-  n5 --&gt; n8
-  n6 --&gt; n20
-  n7 --&gt; n1
-  n9 --&gt; n10
-  n10 --&gt; n6
-  n11 --&gt; n12
-  n12 --&gt; n5
-  n12 --&gt; n14
-  n13 --&gt; n11
-  n14 --&gt; n0
-  n15 --&gt; n4
-  n15 --&gt; n9
-  n16 --&gt; n3
-  n17 --&gt; n18
-  n17 --&gt; n19
-  n18 --&gt; n16
-  n19 --&gt; n3
-  n20 --&gt; n21
-  n21 --&gt; n23</pre></div>
+  n2 --&gt; n18
+  n3 --&gt; n12
+  n4 --&gt; n6
+  n4 --&gt; n7
+  n5 --&gt; n15
+  n6 --&gt; n1
+  n7 --&gt; n17
+  n8 --&gt; n9
+  n9 --&gt; n5
+  n10 --&gt; n11
+  n11 --&gt; n4
+  n11 --&gt; n13
+  n12 --&gt; n10
+  n13 --&gt; n0
+  n14 --&gt; n3
+  n14 --&gt; n8
+  n15 --&gt; n16
+  n16 --&gt; n18</pre>
+<p>図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。</p></div>
 </div>
 <div class="ed" data-ed="grh-compact" data-sec="jet2bounds" id="cmp--jet2bounds" hidden>
 <p class="lead">jet の四つの評価（節「jet の四つの評価の形」）から上界・下界の不等式を出す段（橋の段）<span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/jet_to_bounds.py</code>）。橋の段は、上界（下界）の根の閉包のうち、jet の評価の頂点のどれかを使う宣言、つまり根から頂点への道の上にある宣言。評価の中身と、jet を通らない材料（シーソー、ポアンカレ級数、ひねりの選び方など）は箱として扱い、表の「ほかの材料」に、直接使う橋の外の New の定理の数だけを出す。図は、根（二重枠）から評価の頂点（丸）へ。</p>
 <div class="md"><p>jet の評価の頂点：① <code>norm_jet_le_of_isAdmissibleComb</code>（大きさ ≤ s_∞）、② <code>Pair.log_norm_map_norm_sq_trivialLift</code>（大きさ = s_∞（L 値））、③a <code>thetaProducts_normal_form</code>（正規形）、③c <code>IsGoodDatum.mem_raises</code>（持ち上げ一本の付値 ≥ s_fin）、④ <code>depth_indicator_jet</code>（付値 ≤ s_fin（鋭さ））</p>
 <p>（辺は、共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。）</p>
+<h6>評価どうしの依存</h6>
+<div class="tw"><table class=""><thead><tr><th class="">評価 </th><th class="">証明の中で使う評価 </th></tr></thead><tbody><tr><td class="">①</td><td class="">—</td></tr><tr><td class="">②</td><td class="">—</td></tr><tr><td class="">③a</td><td class="">—</td></tr><tr><td class="">③c</td><td class="">③a</td></tr><tr><td class="">④</td><td class="">③a</td></tr></tbody></table></div>
 <h5>上界（根：<code>exists_family_covolumeSq_le</code>）</h5>
-<p>使う評価：①、③a、③c。使わない評価：②、④。橋の段の宣言 9（定理 9）。</p>
+<p>使う評価：①、③a、③c（橋の段が直接使うのは ①、③c。③a は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 9（定理 9）。評価の証明の中にある宣言は橋に数えない。</p>
 <div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>IsGoodDatum.exists_move_markOperator</code></td><td class="">New.Columns.LocalStatement:145</td><td class="">thm</td><td class="r">35</td><td class="">③a③c</td><td class="r">8</td></tr><tr><td class=""><code>IsGoodDatum.gaugeLe_Bmu_of_isMarked</code></td><td class="">New.Columns.LocalStatement:252</td><td class="">thm</td><td class="r">9</td><td class="">③a③c</td><td class="r">13</td></tr><tr><td class=""><code>IsGoodDatum.gaugeLe_collisionSum</code></td><td class="">New.Columns.LocalStatement:262</td><td class="">thm</td><td class="r">7</td><td class="">③a③c</td><td class="r">7</td></tr><tr><td class=""><code>IsGoodDatum.gaugeLe_markOperator_pow</code></td><td class="">New.Columns.LocalStatement:181</td><td class="">thm</td><td class="r">14</td><td class="">③a③c</td><td class="r">7</td></tr><tr><td class=""><code>IsGoodDatum.gaugeLe_pow_jetCeil_smul</code></td><td class="">New.Columns.LocalStatement:270</td><td class="">thm</td><td class="r">7</td><td class="">③a③c</td><td class="r">3</td></tr><tr><td class=""><code>exists_indexDvd_Bmu_divisible</code></td><td class="">New.Columns.LocalStatement:280</td><td class="">thm</td><td class="r">28</td><td class="">③a③c</td><td class="r">31</td></tr><tr><td class=""><code>weylNormSq_Bmu_le</code></td><td class="">New.Columns.LocalStatement:198</td><td class="">thm</td><td class="r">29</td><td class="">①</td><td class="r">70</td></tr><tr><td class=""><code>exists_family_covolumeSq_le</code></td><td class="">New.Endgame.LongForms:75</td><td class="">thm</td><td class="r">18</td><td class="">①③a③c</td><td class="r">9</td></tr><tr><td class=""><code>short_forms</code></td><td class="">New.Endgame.ShortAndEnough:134</td><td class="">thm</td><td class="r">35</td><td class="">①③a③c</td><td class="r">24</td></tr></tbody></table></div>
 <pre class="mermaid-later">flowchart TD
-  n0["IsGoodDatum.exists_move_markOperator"]
-  n1["IsGoodDatum.gaugeLe_Bmu_of_isMarked"]
-  n2["IsGoodDatum.gaugeLe_collisionSum"]
-  n3["IsGoodDatum.gaugeLe_markOperator_pow"]
-  n4["IsGoodDatum.gaugeLe_pow_jetCeil_smul"]
-  n5(["③c IsGoodDatum.mem_raises"])
-  n6[["exists_family_covolumeSq_le"]]
-  n7["exists_indexDvd_Bmu_divisible"]
-  n8["short_forms"]
-  n9["weylNormSq_Bmu_le"]
-  n10(["① norm_jet_le_of_isAdmissibleComb"])
-  n11(["③a thetaProducts_normal_form"])
+  subgraph g0["Columns.LocalStatement"]
+    n0["IsGoodDatum.exists_move_markOperator"]
+    n1["IsGoodDatum.gaugeLe_Bmu_of_isMarked"]
+    n2["IsGoodDatum.gaugeLe_collisionSum"]
+    n3["IsGoodDatum.gaugeLe_markOperator_pow"]
+    n4["IsGoodDatum.gaugeLe_pow_jetCeil_smul"]
+    n7["exists_indexDvd_Bmu_divisible"]
+    n9["weylNormSq_Bmu_le"]
+  end
+  subgraph g1["Endgame.LongForms"]
+    n6[["exists_family_covolumeSq_le"]]
+  end
+  subgraph g2["Endgame.ShortAndEnough"]
+    n8["short_forms"]
+  end
+  subgraph gj["jet の評価"]
+    n10(["① norm_jet_le_of_isAdmissibleComb"])
+    n11(["③a thetaProducts_normal_form"])
+    n5(["③c IsGoodDatum.mem_raises"])
+  end
   n0 --&gt; n5
   n1 --&gt; n3
   n2 --&gt; n3
   n3 --&gt; n0
   n4 --&gt; n2
+  n5 --&gt; n11
   n6 --&gt; n8
   n7 --&gt; n1
-  n7 --&gt; n2
   n7 --&gt; n4
   n8 --&gt; n7
   n8 --&gt; n9
   n9 --&gt; n10</pre>
+<p>図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。</p>
 <h5>下界（根：<code>integral_forms_long</code>）</h5>
-<p>使う評価：①、②、③a、④。使わない評価：③c。橋の段の宣言 25（定理 23）。</p>
-<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>exists_hasLargeSplit_of_pairs</code></td><td class="">New.Curve.DepthPairs:96</td><td class="">thm</td><td class="r">51</td><td class="">③a</td><td class="r">3</td></tr><tr><td class=""><code>heightLe_volume_ratio_sq</code></td><td class="">New.Endgame.LongForms:16</td><td class="">thm</td><td class="r">17</td><td class="">①②③a④</td><td class="r">21</td></tr><tr><td class=""><code>heightLe_volume_rows</code></td><td class="">New.Endgame.LongForms:36</td><td class="">thm</td><td class="r">23</td><td class="">①</td><td class="r">24</td></tr><tr><td class=""><code>integral_forms_long</code></td><td class="">New.Endgame.LongForms:60</td><td class="">thm</td><td class="r">12</td><td class="">①②③a④</td><td class="r">14</td></tr><tr><td class=""><code>crude_rows</code></td><td class="">New.Exchange.CrudeRows:186</td><td class="">thm</td><td class="r">62</td><td class="">①</td><td class="r">48</td></tr><tr><td class=""><code>endPeriod_le</code></td><td class="">New.Exchange.CrudeRows:153</td><td class="">thm</td><td class="r">32</td><td class="">①</td><td class="r">47</td></tr><tr><td class=""><code>comparisonForm</code></td><td class="">New.Rows.ComparisonForms:65</td><td class="">def</td><td class="r">11</td><td class="">①</td><td class="r">4</td></tr><tr><td class=""><code>comparisonForm_apply</code></td><td class="">New.Rows.ComparisonForms:70</td><td class="">thm</td><td class="r">1</td><td class="">①</td><td class="r">2</td></tr><tr><td class=""><code>comparisonForm_mem_integralForms</code></td><td class="">New.Rows.ComparisonForms:113</td><td class="">thm</td><td class="r">14</td><td class="">①</td><td class="r">8</td></tr><tr><td class=""><code>exists_comparison_forms</code></td><td class="">New.Rows.ComparisonForms:194</td><td class="">thm</td><td class="r">34</td><td class="">①</td><td class="r">11</td></tr><tr><td class=""><code>inner_adjoint_comparisonForm</code></td><td class="">New.Rows.ComparisonForms:77</td><td class="">thm</td><td class="r">35</td><td class="">①</td><td class="r">13</td></tr><tr><td class=""><code>lineScale</code></td><td class="">New.Rows.ComparisonForms:56</td><td class="">def</td><td class="r">4</td><td class="">①</td><td class="r">1</td></tr><tr><td class=""><code>normSqAt_comparisonForm_le</code></td><td class="">New.Rows.ComparisonForms:128</td><td class="">thm</td><td class="r">36</td><td class="">①</td><td class="r">51</td></tr><tr><td class=""><code>tableTheta_adjoint_eq_zero</code></td><td class="">New.Rows.ComparisonForms:166</td><td class="">thm</td><td class="r">27</td><td class="">①</td><td class="r">24</td></tr><tr><td class=""><code>heightLe_inv_heckeValueProd_div</code></td><td class="">New.Rows.HeckeValueHeight:218</td><td class="">thm</td><td class="r">20</td><td class="">①②③a④</td><td class="r">22</td></tr><tr><td class=""><code>heightLe_inv_ratio</code></td><td class="">New.Rows.HeckeValueHeight:149</td><td class="">thm</td><td class="r">68</td><td class="">①②③a④</td><td class="r">61</td></tr><tr><td class=""><code>heightLe_liftVolume_ratio</code></td><td class="">New.Rows.LiftVolumeHeight:97</td><td class="">thm</td><td class="r">31</td><td class="">①②③a④</td><td class="r">36</td></tr><tr><td class=""><code>lineMultiplier_integral_and_small</code></td><td class="">New.Rows.LineArithmetic:25</td><td class="">thm</td><td class="r">81</td><td class="">①</td><td class="r">63</td></tr><tr><td class=""><code>exists_modKernel_integral_bound</code></td><td class="">New.Rows.MemberKernels:138</td><td class="">thm</td><td class="r">30</td><td class="">①</td><td class="r">35</td></tr><tr><td class=""><code>Pair.norm_conj_intAlgPart_le</code></td><td class="">New.Rows.MonomialCoefficientVector:18</td><td class="">thm</td><td class="r">19</td><td class="">①</td><td class="r">41</td></tr><tr><td class=""><code>heightLe_norm_trivialLift_sq</code></td><td class="">New.Rows.Separation:80</td><td class="">thm</td><td class="r">16</td><td class="">②</td><td class="r">38</td></tr><tr><td class=""><code>exists_isFitFamily</code></td><td class="">New.Selmer.FitTwistsExist:20</td><td class="">thm</td><td class="r">46</td><td class="">①</td><td class="r">71</td></tr><tr><td class=""><code>exists_mFoldTwist_selmerLengthLe</code></td><td class="">New.Selmer.TwistForRows:8</td><td class="">thm</td><td class="r">52</td><td class="">①</td><td class="r">26</td></tr><tr><td class=""><code>Pair.exists_isIntegralMeasure</code></td><td class="">New.Selmer.ValueFamilies:23</td><td class="">thm</td><td class="r">58</td><td class="">①</td><td class="r">34</td></tr><tr><td class=""><code>exists_isFamily</code></td><td class="">New.Selmer.ValueFamilies:108</td><td class="">thm</td><td class="r">46</td><td class="">①</td><td class="r">18</td></tr></tbody></table></div>
+<p>使う評価：①、②、③a、④（橋の段が直接使うのは ①、②、④。③a は別の評価の証明の中でだけ使う）。使わない評価：③c。橋の段の宣言 24（定理 22）。評価の証明の中にある宣言は橋に数えない。</p>
+<div class="tw"><table class=""><thead><tr><th class="">宣言 </th><th class="">場所 </th><th class="">種類 </th><th class="r">行数 </th><th class="">届く評価 </th><th class="r">ほかの材料（New の定理、直接） </th></tr></thead><tbody><tr><td class=""><code>heightLe_volume_ratio_sq</code></td><td class="">New.Endgame.LongForms:16</td><td class="">thm</td><td class="r">17</td><td class="">①②③a④</td><td class="r">21</td></tr><tr><td class=""><code>heightLe_volume_rows</code></td><td class="">New.Endgame.LongForms:36</td><td class="">thm</td><td class="r">23</td><td class="">①</td><td class="r">24</td></tr><tr><td class=""><code>integral_forms_long</code></td><td class="">New.Endgame.LongForms:60</td><td class="">thm</td><td class="r">12</td><td class="">①②③a④</td><td class="r">14</td></tr><tr><td class=""><code>crude_rows</code></td><td class="">New.Exchange.CrudeRows:186</td><td class="">thm</td><td class="r">62</td><td class="">①</td><td class="r">48</td></tr><tr><td class=""><code>endPeriod_le</code></td><td class="">New.Exchange.CrudeRows:153</td><td class="">thm</td><td class="r">32</td><td class="">①</td><td class="r">47</td></tr><tr><td class=""><code>comparisonForm</code></td><td class="">New.Rows.ComparisonForms:65</td><td class="">def</td><td class="r">11</td><td class="">①</td><td class="r">4</td></tr><tr><td class=""><code>comparisonForm_apply</code></td><td class="">New.Rows.ComparisonForms:70</td><td class="">thm</td><td class="r">1</td><td class="">①</td><td class="r">2</td></tr><tr><td class=""><code>comparisonForm_mem_integralForms</code></td><td class="">New.Rows.ComparisonForms:113</td><td class="">thm</td><td class="r">14</td><td class="">①</td><td class="r">8</td></tr><tr><td class=""><code>exists_comparison_forms</code></td><td class="">New.Rows.ComparisonForms:194</td><td class="">thm</td><td class="r">34</td><td class="">①</td><td class="r">11</td></tr><tr><td class=""><code>inner_adjoint_comparisonForm</code></td><td class="">New.Rows.ComparisonForms:77</td><td class="">thm</td><td class="r">35</td><td class="">①</td><td class="r">13</td></tr><tr><td class=""><code>lineScale</code></td><td class="">New.Rows.ComparisonForms:56</td><td class="">def</td><td class="r">4</td><td class="">①</td><td class="r">1</td></tr><tr><td class=""><code>normSqAt_comparisonForm_le</code></td><td class="">New.Rows.ComparisonForms:128</td><td class="">thm</td><td class="r">36</td><td class="">①</td><td class="r">51</td></tr><tr><td class=""><code>tableTheta_adjoint_eq_zero</code></td><td class="">New.Rows.ComparisonForms:166</td><td class="">thm</td><td class="r">27</td><td class="">①</td><td class="r">24</td></tr><tr><td class=""><code>heightLe_inv_heckeValueProd_div</code></td><td class="">New.Rows.HeckeValueHeight:218</td><td class="">thm</td><td class="r">20</td><td class="">①②③a④</td><td class="r">22</td></tr><tr><td class=""><code>heightLe_inv_ratio</code></td><td class="">New.Rows.HeckeValueHeight:149</td><td class="">thm</td><td class="r">68</td><td class="">①②③a④</td><td class="r">61</td></tr><tr><td class=""><code>heightLe_liftVolume_ratio</code></td><td class="">New.Rows.LiftVolumeHeight:97</td><td class="">thm</td><td class="r">31</td><td class="">①②③a④</td><td class="r">36</td></tr><tr><td class=""><code>lineMultiplier_integral_and_small</code></td><td class="">New.Rows.LineArithmetic:25</td><td class="">thm</td><td class="r">81</td><td class="">①</td><td class="r">63</td></tr><tr><td class=""><code>exists_modKernel_integral_bound</code></td><td class="">New.Rows.MemberKernels:138</td><td class="">thm</td><td class="r">30</td><td class="">①</td><td class="r">35</td></tr><tr><td class=""><code>Pair.norm_conj_intAlgPart_le</code></td><td class="">New.Rows.MonomialCoefficientVector:18</td><td class="">thm</td><td class="r">19</td><td class="">①</td><td class="r">41</td></tr><tr><td class=""><code>heightLe_norm_trivialLift_sq</code></td><td class="">New.Rows.Separation:80</td><td class="">thm</td><td class="r">16</td><td class="">②</td><td class="r">38</td></tr><tr><td class=""><code>exists_isFitFamily</code></td><td class="">New.Selmer.FitTwistsExist:20</td><td class="">thm</td><td class="r">46</td><td class="">①</td><td class="r">71</td></tr><tr><td class=""><code>exists_mFoldTwist_selmerLengthLe</code></td><td class="">New.Selmer.TwistForRows:8</td><td class="">thm</td><td class="r">52</td><td class="">①</td><td class="r">26</td></tr><tr><td class=""><code>Pair.exists_isIntegralMeasure</code></td><td class="">New.Selmer.ValueFamilies:23</td><td class="">thm</td><td class="r">58</td><td class="">①</td><td class="r">34</td></tr><tr><td class=""><code>exists_isFamily</code></td><td class="">New.Selmer.ValueFamilies:108</td><td class="">thm</td><td class="r">46</td><td class="">①</td><td class="r">18</td></tr></tbody></table></div>
 <pre class="mermaid-later">flowchart TD
-  n0["Pair.exists_isIntegralMeasure"]
-  n1(["② Pair.log_norm_map_norm_sq_trivialLift"])
-  n2["Pair.norm_conj_intAlgPart_le"]
-  n3["crude_rows"]
-  n4(["④ depth_indicator_jet"])
-  n5["endPeriod_le"]
-  n6["heightLe_inv_heckeValueProd_div"]
-  n7["heightLe_inv_ratio"]
-  n8["heightLe_liftVolume_ratio"]
-  n9["heightLe_norm_trivialLift_sq"]
-  n10["heightLe_volume_ratio_sq"]
-  n11["heightLe_volume_rows"]
-  n12[["integral_forms_long"]]
-  n13["lineMultiplier_integral_and_small"]
-  n14(["① norm_jet_le_of_isAdmissibleComb"])
-  n15(["③a thetaProducts_normal_form"])
-  n16["comparisonForm"]
-  n17["comparisonForm_apply"]
-  n18["comparisonForm_mem_integralForms"]
-  n19["exists_comparison_forms"]
-  n20["exists_hasLargeSplit_of_pairs"]
-  n21["exists_isFamily"]
-  n22["exists_isFitFamily"]
-  n23["exists_mFoldTwist_selmerLengthLe"]
-  n24["exists_modKernel_integral_bound"]
-  n25["inner_adjoint_comparisonForm"]
-  n26["lineScale"]
-  n27["normSqAt_comparisonForm_le"]
-  n28["tableTheta_adjoint_eq_zero"]
-  n0 --&gt; n24
+  subgraph g0["Endgame.LongForms"]
+    n10["heightLe_volume_ratio_sq"]
+    n11["heightLe_volume_rows"]
+    n12[["integral_forms_long"]]
+  end
+  subgraph g1["Exchange.CrudeRows"]
+    n3["crude_rows"]
+    n5["endPeriod_le"]
+  end
+  subgraph g2["Rows.ComparisonForms"]
+    n16["comparisonForm"]
+    n17["comparisonForm_apply"]
+    n18["comparisonForm_mem_integralForms"]
+    n19["exists_comparison_forms"]
+    n24["inner_adjoint_comparisonForm"]
+    n25["lineScale"]
+    n26["normSqAt_comparisonForm_le"]
+    n27["tableTheta_adjoint_eq_zero"]
+  end
+  subgraph g3["Rows.HeckeValueHeight"]
+    n6["heightLe_inv_heckeValueProd_div"]
+    n7["heightLe_inv_ratio"]
+  end
+  subgraph g4["Rows.LiftVolumeHeight"]
+    n8["heightLe_liftVolume_ratio"]
+  end
+  subgraph g5["Rows.LineArithmetic"]
+    n13["lineMultiplier_integral_and_small"]
+  end
+  subgraph g6["Rows.MemberKernels"]
+    n23["exists_modKernel_integral_bound"]
+  end
+  subgraph g7["Rows.MonomialCoefficientVector"]
+    n2["Pair.norm_conj_intAlgPart_le"]
+  end
+  subgraph g8["Rows.Separation"]
+    n9["heightLe_norm_trivialLift_sq"]
+  end
+  subgraph g9["Selmer.FitTwistsExist"]
+    n21["exists_isFitFamily"]
+  end
+  subgraph g10["Selmer.TwistForRows"]
+    n22["exists_mFoldTwist_selmerLengthLe"]
+  end
+  subgraph g11["Selmer.ValueFamilies"]
+    n0["Pair.exists_isIntegralMeasure"]
+    n20["exists_isFamily"]
+  end
+  subgraph gj["jet の評価"]
+    n14(["① norm_jet_le_of_isAdmissibleComb"])
+    n1(["② Pair.log_norm_map_norm_sq_trivialLift"])
+    n15(["③a thetaProducts_normal_form"])
+    n4(["④ depth_indicator_jet"])
+  end
+  n0 --&gt; n23
   n2 --&gt; n14
   n3 --&gt; n5
+  n4 --&gt; n15
   n5 --&gt; n14
   n6 --&gt; n7
   n7 --&gt; n2
@@ -5637,35 +5665,24 @@ h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-spa
   n11 --&gt; n3
   n12 --&gt; n10
   n12 --&gt; n11
-  n12 --&gt; n22
-  n13 --&gt; n24
-  n16 --&gt; n26
+  n12 --&gt; n21
+  n13 --&gt; n23
+  n16 --&gt; n25
   n17 --&gt; n16
-  n17 --&gt; n26
-  n18 --&gt; n16
   n18 --&gt; n17
-  n18 --&gt; n26
-  n19 --&gt; n16
   n19 --&gt; n18
-  n19 --&gt; n25
+  n19 --&gt; n24
   n19 --&gt; n26
   n19 --&gt; n27
-  n19 --&gt; n28
-  n20 --&gt; n15
-  n21 --&gt; n0
-  n22 --&gt; n23
-  n23 --&gt; n21
-  n24 --&gt; n14
-  n25 --&gt; n16
-  n25 --&gt; n17
-  n25 --&gt; n26
-  n26 --&gt; n13
-  n27 --&gt; n16
-  n27 --&gt; n17
-  n27 --&gt; n26
-  n28 --&gt; n16
-  n28 --&gt; n17
-  n28 --&gt; n26</pre></div>
+  n20 --&gt; n0
+  n21 --&gt; n22
+  n22 --&gt; n20
+  n23 --&gt; n14
+  n24 --&gt; n17
+  n25 --&gt; n13
+  n26 --&gt; n17
+  n27 --&gt; n17</pre>
+<p>図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。</p></div>
 </div>
 </section>
 <section id="arith">
