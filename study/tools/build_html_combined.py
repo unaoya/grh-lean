@@ -24,6 +24,7 @@ STUDY = os.path.dirname(HERE)
 ED, P = "grh", "grh--"
 TITLE = "grh-lean 依存地図（grh）"
 DOC = "文書「主不等式の証明：テータ持ち上げを中心に」"
+PDF = "../notes/mainproof.pdf"  # study/report から見た場所。公開ページでも同じ並び（report/ と notes/）
 
 # まとめる節：新しい id → （題、もとの節の id の並び）
 MERGE = {
@@ -553,7 +554,7 @@ def block(sid, inner, lazy):
         inner = pretty_tables(inner)
     if lazy:
         inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
-    ref = f'<p class="pdfref">数学の説明：{DOC}の{PDFREF[sid]}</p>' if sid in PDFREF else ""
+    ref = f'<p class="pdfref">数学の説明：<a href="{PDF}">{DOC}</a>の{PDFREF[sid]}</p>' if sid in PDFREF else ""
     return ref + f'<div class="ed" id="{P}{sid}">{inner}</div>'
 
 
@@ -593,7 +594,7 @@ def render(fname, layout, head, blobs, sections, scripts, labels, other):
                 out.append("<summary>" + h + "</summary>")
                 if sid == "overview":
                     rows = "".join(f"<tr><td>{n + 1}. {t}</td><td>{d}</td><td>{doc}</td></tr>" for n, (t, d, doc, _) in enumerate(parts_order))
-                    out.append(f'''<div class="guide"><p><b>このページの読み方。</b>数学の流れは、{DOC}（<code>study/notes/mainproof.pdf</code>）に書いてある。
+                    out.append(f'''<div class="guide"><p><b>このページの読み方。</b>数学の流れは、<a href="{PDF}">{DOC}</a>（<code>study/notes/mainproof.pdf</code>）に書いてある。
 このページは、Lean のコードの<b>依存の図と数</b>（どの宣言がどの宣言を使うか、閉包の大きさ、部品ごとの宣言の数）を置く。対象は grh 版だけ。見方は二つある。</p>
 <ul><li><b>鍵となる主張と、その依存</b>（部 2、部 3）：主不等式から下へ、鍵となる主張をたどる。一番下の主張（jet の評価）は証明の構造を、その間は、途中にある宣言の鎖を見る。</li>
 <li><b>概念ごと</b>（部 4）：テータ持ち上げ、ヤング図形、ガロア表現といった概念の宣言が、どこにどう現れるかを見る。</li></ul>

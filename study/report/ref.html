@@ -388,7 +388,7 @@ table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 <div class="partbanner" id="part-2"><span>2</span><div><b>大きな集計と、古い切り方の集計</b><small>主定理の枝ごとのグラフ、古い文書の部への振り分け、古い文書の付録</small></div></div>
 <section id="star"><details class="sec">
 <summary><h2><code>star_inequality</code> から Lib まで </h2></summary>
-<p class="pdfref">数学の説明：文書「主不等式の証明：テータ持ち上げを中心に」の主不等式の章の「組み立て」</p><div class="ed" id="grh--star">
+<p class="pdfref">数学の説明：<a href="../notes/mainproof.pdf">文書「主不等式の証明：テータ持ち上げを中心に」</a>の主不等式の章の「組み立て」</p><div class="ed" id="grh--star">
 <p class="lead">主不等式 <code>star_inequality</code> から、New の宣言だけを New の辺でたどり、Lib に入った所で止める <span class="tag der" title="生データから機械で計算した値">集計</span>。Lib は New を使わないので、New の宣言は全部 New の道で届く。枝は支配木で <code>star_inequality</code> の直下にあるもの。太線は <code>star_inequality</code> が直接使う枝、細い実線は枝から枝へ（推移的に簡約した到達関係）、点線は枝から共有の部分へ（その共有の宣言に届く枝）。枝の役割の名前は GUIDE と <code>New/Main.lean</code> の冒頭による。</p>
 <details open><summary>枝の中と外、支配木の読み方</summary>
 <ol class="how">
@@ -4012,8 +4012,8 @@ table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 </details></section>
 <section id="parts"><details class="sec">
 <summary><h2>部とステップ：主不等式の宣言の振り分け </h2></summary>
-<p class="pdfref">数学の説明：文書「主不等式の証明：テータ持ち上げを中心に」の主不等式の章</p><div class="ed" id="grh--parts">
-<p class="lead">大枠の文書（<code>study/notes/outline-jet.pdf</code>：jet の評価を軸にした証明の整理）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>、数は <span class="tag der" title="生データから機械で計算した値">集計</span>。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
+<p class="pdfref">数学の説明：<a href="../notes/mainproof.pdf">文書「主不等式の証明：テータ持ち上げを中心に」</a>の主不等式の章</p><div class="ed" id="grh--parts">
+<p class="lead">古い大枠の文書（<code>study/notes/archive/outline-jet.pdf</code>：jet の評価を軸にした証明の整理。いまの文書 <code>mainproof.pdf</code> の前のもの）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>、数は <span class="tag der" title="生データから機械で計算した値">集計</span>。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
 <details open><summary>やり方</summary>
 <ol class="how">
 <li><b>部への振り分け</b>（モジュール単位）：0 設定 < 0b 対象 < 1 jet の評価 < 2 橋渡し・4 誤差の制御と定理 B < 3 上界・下界の組み立て < 3主 格子と主不等式。下の部が上の部を使う辺を「逆向き」と数える（<code>study/tools/parts_assign.py</code>）。</li>
@@ -4054,7 +4054,7 @@ table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 <section id="moved"><details class="sec">
 <summary><h2>文書から移したコードの分析 </h2></summary>
 <div class="ed" id="grh--moved">
-<p class="lead">数学の文書（<code>study/notes/mainineq-grh.pdf</code>、<code>study/notes/outline-jet.pdf</code>）にあった Lean のコードの分析（依存の閉包、フォルダの集計、各部の Lean での場所の表）を移したもの <span class="tag der" title="生データから機械で計算した値">集計</span><span class="tag ai" title="エージェントが読んで判断したもの">AI</span>。両版を並べた表が多いので、二つの版のページで同じ内容。元の文面は <code>study/notes/code-analysis.md</code>。</p>
+<p class="lead">古い数学の文書（<code>study/notes/archive/mainineq-grh.pdf</code>、<code>study/notes/archive/outline-jet.pdf</code>。いまの文書 <code>mainproof.pdf</code> の前のもの）にあった Lean のコードの分析（依存の閉包、フォルダの集計、各部の Lean での場所の表）を移したもの <span class="tag der" title="生データから機械で計算した値">集計</span><span class="tag ai" title="エージェントが読んで判断したもの">AI</span>。両版を並べた表が多いので、二つの版のページで同じ内容。元の文面は <code>study/notes/code-analysis.md</code>。</p>
 <div class="md"><h4>余体積に関わる宣言の分布と依存（grh）</h4>
 <p><code>study/data/grh/slice-twisted-lattice.md</code>（<code>study/tools/slice_report.py</code>）による。</p>
 <ul><li>抽象的な道具は名前空間 <code>TwistedLattice</code> の 40 宣言（定義 18、定理 22）で、<b>全部が一つのファイル</b> <code>New/Reduction/Lattices/TwistedLattice.lean</code> に在る。</li><li>具体的な格子は <code>Data.targetLattice</code> 一つ（<code>New/Reduction/IntegralTargetForms.lean</code>）。</li><li>名前空間の外で、主張に余体積・指数・体積などが現れる宣言は 8 個だけ（<code>targetLattice</code> とその性質 4、定理 A(b) の側 3、定理 C）。</li></ul>

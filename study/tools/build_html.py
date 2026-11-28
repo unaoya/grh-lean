@@ -680,7 +680,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="parts"><h2>部とステップ：主不等式の宣言の振り分け</h2>
-<p class="lead">大枠の文書（<code>study/notes/outline-jet.pdf</code>：jet の評価を軸にした証明の整理）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は {TAG['ai']}、数は {TAG['der']}。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
+<p class="lead">古い大枠の文書（<code>study/notes/archive/outline-jet.pdf</code>：jet の評価を軸にした証明の整理。いまの文書 <code>mainproof.pdf</code> の前のもの）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は {TAG['ai']}、数は {TAG['der']}。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
 <details open><summary>やり方</summary>
 <ol class="how">
 <li><b>部への振り分け</b>（モジュール単位）：0 設定 < 0b 対象 < 1 jet の評価 < 2 橋渡し・4 誤差の制御と定理 B < 3 上界・下界の組み立て < 3主 格子と主不等式。下の部が上の部を使う辺を「逆向き」と数える（<code>study/tools/parts_assign.py</code>）。</li>
@@ -699,7 +699,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="mainsrc"><h2>主項の出どころ：上界と下界の合流点</h2>
-<p class="lead">上界で主項 main が出る補題と、下界で出る補題（主要な組の L 値の比）から依存をたどり、閉包の共通部分のうち極大なもの（二つの導出が合流する地点）を並べた {TAG['der']}（<code>study/tools/common_frontier.py</code>）。両版とも、合流点は CM テータ関数の jet の三つの部品（アルキメデス的な大きさ、標準データの持ち上げの付値、非分解素数でのテータ積の正規形）だった。上界は「大きさ ≤ s_∞、付値 ≥ s_fin」、下界は「大きさ ＝ s_∞（L 値の等式）、付値 ≤ s_fin（鋭さ）」と反対向きに使う。数学の説明は <code>study/notes/mainineq-grh.pdf</code> の節「主項の出どころ」{TAG['ai']}。</p>
+<p class="lead">上界で主項 main が出る補題と、下界で出る補題（主要な組の L 値の比）から依存をたどり、閉包の共通部分のうち極大なもの（二つの導出が合流する地点）を並べた {TAG['der']}（<code>study/tools/common_frontier.py</code>）。両版とも、合流点は CM テータ関数の jet の三つの部品（アルキメデス的な大きさ、標準データの持ち上げの付値、非分解素数でのテータ積の正規形）だった。上界は「大きさ ≤ s_∞、付値 ≥ s_fin」、下界は「大きさ ＝ s_∞（L 値の等式）、付値 ≤ s_fin（鋭さ）」と反対向きに使う。数学の説明は <code>study/notes/mainproof.pdf</code> の主不等式の章「なぜ main が消えて、rem が残るか」{TAG['ai']}。</p>
 <div class="md">{md_block(c['frontier_md'].split(chr(10), 1)[-1])}</div>
 </section>
 
@@ -871,7 +871,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="thetalift"><h2>テータ持ち上げの位置</h2>
-<p class="lead">テータ持ち上げに関係する定義と定理が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/theta_lift.py</code>。節「ヤング図形の位置」と同じ角度）。中心は Lib の三つ：抽象的なテータ核 <code>Kernel</code>（データの上のヴェイユ表現 ω と、データにワイル加群の間の写像を対応させる <code>jetMap</code> の組）、持ち上げ <code>Kernel.lift</code>（(θ<sub>Φ</sub>φ)(h) = ∫ jetMap(ω(g,h)Φ)(φ(g)) dg）、定値の対のテータ核 <code>thetaKernel</code>（jetMap の行列がシューア jet）。数学の説明は <code>study/notes/upperbound.pdf</code> の節「持ち上げとは何か」。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
+<p class="lead">テータ持ち上げに関係する定義と定理が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/theta_lift.py</code>。節「ヤング図形の位置」と同じ角度）。中心は Lib の三つ：抽象的なテータ核 <code>Kernel</code>（データの上のヴェイユ表現 ω と、データにワイル加群の間の写像を対応させる <code>jetMap</code> の組）、持ち上げ <code>Kernel.lift</code>（(θ<sub>Φ</sub>φ)(h) = ∫ jetMap(ω(g,h)Φ)(φ(g)) dg）、定値の対のテータ核 <code>thetaKernel</code>（jetMap の行列がシューア jet）。数学の説明は <code>study/notes/mainproof.pdf</code> のテータ持ち上げの章。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
 <ul class="how">
 <li><b>Lib の一般論は小さい</b>：<code>Lib.Weil.CompactLift</code> は grh で 34 宣言（<code>ThetaKernelDefs</code> と <code>DefiniteThetaLift</code>）。ヴェイユ表現そのもの（<code>Lib.Weil.DualPair</code>、<code>Lib.Weil.Construction</code> など）は別のフォルダにあり、そちらが大きい。</li>
 <li><b>jet の評価そのものは核を使わない</b>：① ③ ④ ⓪ の頂点は <code>Kernel</code> に依存しない（シューア jet や小行列式の積の jet として述べる）。核に入れて「持ち上げの評価」にするのは ③′（持ち上げ一本）と、上界の ① の側の持ち上げ一本 <code>sqrt_weylNormSq_jetMap_le</code>。② は階数 1 の持ち上げのノルム（L 値）なので核に依存する。</li>
@@ -883,7 +883,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>
-<p class="lead">大枠の文書（<code>study/notes/outline-jet.pdf</code>）の第 1 部の四つの評価（① jet の大きさ ≤ s_∞、② L 値の大きさ ＝ s_∞、③ 付値 ≥ s_fin、④ 付値 ≤ s_fin（鋭さ））の頂点の宣言から依存をたどり、グラフの形を測った {TAG['der']}（<code>study/tools/dg.py shape</code>、結果 <code>study/data/jet-estimates-shape-{c['edition']}.md</code>）。</p>
+<p class="lead">文書（<code>study/notes/mainproof.pdf</code>）の jet の評価の章の四つの評価（① jet の大きさ ≤ s_∞、② L 値の大きさ ＝ s_∞、③ 付値 ≥ s_fin、④ 付値 ≤ s_fin（鋭さ））の頂点の宣言から依存をたどり、グラフの形を測った {TAG['der']}（<code>study/tools/dg.py shape</code>、結果 <code>study/data/jet-estimates-shape-{c['edition']}.md</code>）。</p>
 <details open><summary>読み方と、評価どうしの関係</summary>
 <ol class="how">
 <li><b>閉包</b>：頂点から依存をたどって届く宣言（New と Lib）。<b>New の中の最長の鎖</b>：頂点から New の葉までの最長の段数。<b>段ごとの幅</b>：頂点からの最短の段数ごとの New の宣言の数。<b>New から Lib へ出る辺</b>：New の宣言が直接使う Lib の宣言。</li>
@@ -919,12 +919,12 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">jet の四つの評価それぞれの証明の依存（New の部分）{TAG['der']}（<code>study/tools/jet_estimates_graph.py</code>）。閉包の New の宣言が 80〜676 個あり、宣言ごとの図では読めないので、モジュール単位の図（推移的な辺を省き、フォルダで枠をまとめた）と、評価の証明が直接使う定理の表にした。図の二重枠は評価そのもののモジュール、丸は証明の中で使う別の評価のモジュール、括弧の数はモジュールの中で閉包に入る宣言の数。Lib は数だけ。</p>
 <div class="md">{md_block(c['jetgraph_md'].split(chr(10), 2)[-1])}</div>
 <h3>⓪ 正規形を使う評価 {TAG['der']}</h3>
-<p class="lead">正規形・フロベニウス合同のモジュールにある宣言ごとに、それを閉包に含む評価を調べた（<code>study/tools/normal_form_users.py</code>）。①・②は正規形の宣言を一つも使わず、⓪ と共有するのはデータ・体・素点の定義だけ。③・③′・④ は ⓪ の閉包を丸ごと含む（両版）。⓪ は分解しない素数での p 進の主張なので、p 進の整除性を数える ③・④ に要り、アルキメデス的な大きさを測る ①・② には要らない {TAG['ai']}。正規形の正確な主張は <code>study/notes/normalform.pdf</code>。</p>
+<p class="lead">正規形・フロベニウス合同のモジュールにある宣言ごとに、それを閉包に含む評価を調べた（<code>study/tools/normal_form_users.py</code>）。①・②は正規形の宣言を一つも使わず、⓪ と共有するのはデータ・体・素点の定義だけ。③・③′・④ は ⓪ の閉包を丸ごと含む（両版）。⓪ は分解しない素数での p 進の主張なので、p 進の整除性を数える ③・④ に要り、アルキメデス的な大きさを測る ①・② には要らない {TAG['ai']}。正規形の正確な主張は <code>study/notes/mainproof.pdf</code> の jet の評価の章「有限素点：⓪ 正規形」。</p>
 <div class="md">{md_block(c['nfusers_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="nfproof"><h2>正規形（⓪）の証明：一変数の場合</h2>
-<p class="lead">正規形の主張（<code>study/notes/normalform.pdf</code>）は、まず一つの曲線（一変数）で示し、恒等の分解で多変数に広げる。ここは一変数の場合の依存 {TAG['der']}（<code>study/tools/decl_graph.py</code>）。grh では命題 6 <code>CMLattice.exists_exponent_tsum</code>（<code>Derivatives/FormalGroup/Exponent.lean</code>）で、証明はファイルの注釈どおり四段：(1) 平均で −log θ の次数 ≡ p+1 (mod q_p−1) の部分 g♭ を取り出し、残りの exp は整、(2) フロベニウス合同から指数 Ξ₁ = −g♭(ϖz)/c_ϖ の関数方程式、(3) それを次数ごとに解いて Ξ₁ ≡ λY<sup>p+1</sup>（惰性）、(4) λ が単元。尺度 ϖ と Y ≡ Σ z<sup>q<sup>j</sup></sup> は Lib の <code>exists_scaled_formalParam</code> から来る。</p>
+<p class="lead">正規形の主張（<code>study/notes/mainproof.pdf</code> の jet の評価の章「有限素点：⓪ 正規形」）は、まず一つの曲線（一変数）で示し、恒等の分解で多変数に広げる。ここは一変数の場合の依存 {TAG['der']}（<code>study/tools/decl_graph.py</code>）。grh では命題 6 <code>CMLattice.exists_exponent_tsum</code>（<code>Derivatives/FormalGroup/Exponent.lean</code>）で、証明はファイルの注釈どおり四段：(1) 平均で −log θ の次数 ≡ p+1 (mod q_p−1) の部分 g♭ を取り出し、残りの exp は整、(2) フロベニウス合同から指数 Ξ₁ = −g♭(ϖz)/c_ϖ の関数方程式、(3) それを次数ごとに解いて Ξ₁ ≡ λY<sup>p+1</sup>（惰性）、(4) λ が単元。尺度 ϖ と Y ≡ Σ z<sup>q<sup>j</sup></sup> は Lib の <code>exists_scaled_formalParam</code> から来る。</p>
 <div class="md">{md_block(c['nfproof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
@@ -1006,7 +1006,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="moved"><h2>文書から移したコードの分析</h2>
-<p class="lead">数学の文書（<code>study/notes/mainineq-grh.pdf</code>、<code>study/notes/outline-jet.pdf</code>）にあった Lean のコードの分析（依存の閉包、フォルダの集計、各部の Lean での場所の表）を移したもの {TAG['der']}{TAG['ai']}。両版を並べた表が多いので、二つの版のページで同じ内容。元の文面は <code>study/notes/code-analysis.md</code>。</p>
+<p class="lead">古い数学の文書（<code>study/notes/archive/mainineq-grh.pdf</code>、<code>study/notes/archive/outline-jet.pdf</code>。いまの文書 <code>mainproof.pdf</code> の前のもの）にあった Lean のコードの分析（依存の閉包、フォルダの集計、各部の Lean での場所の表）を移したもの {TAG['der']}{TAG['ai']}。両版を並べた表が多いので、二つの版のページで同じ内容。元の文面は <code>study/notes/code-analysis.md</code>。</p>
 <div class="md">{md_block(c['moved_md'].split(chr(10), 3)[-1])}</div>
 </section>
 
