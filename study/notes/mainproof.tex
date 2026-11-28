@@ -969,89 +969,17 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \begin{itemize}[leftmargin=*]
 \item 上界（\ref{ch:upper} 章）は ① と ③ を使う：大きさは上から、整除性は下から押さえれば、「作った保型形式は短い」と言える。
 \item 下界（\ref{ch:lower} 章）は ② と ④ を使う：逆向きの情報、つまり大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）が要る。
-\item ⓪（正規形）は不等式ではなく、③ と ④ の土台。① と ② は ⓪ を使わない（依存を調べて確かめた）。
+\item ⓪（正規形）は不等式ではなく、③ と ④ の土台。① と ② は ⓪ を使わない。
 \end{itemize}
 
-\paragraph{① と ③ は、同じ jet を二つの側から測る。}上界では、① と ③ の対象は同じである：同じ空間 $V = \mathrm{Hom}(X_j, X_{j+1})$ の、同じ整な真空の平行移動の、同じテイラー級数 \lean{jetSeries} の jet。違いは次のとおり。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
-\toprule
- & ① & ③ \\
-\midrule
-係数 & 複素数。すべての共役の和が抑えられている & $p$ で整な複素数。平行移動の点も $p$ の上で整 \\
-尺度 $c$ & 任意の複素数（共役の大きさ $|\sigma c|^2/\Omega$ が入る） & $p$ で整 \\
-微分する多項式 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
-\bottomrule
-\end{tabular}
-\end{center}
-持ち上げの核の成分はシューア jet（例~\ref{ex:thetakernel}）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（\lean{exists_norm_schurJet_le_norm_jet_minorProd}）。\interp $p$ 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。
-
-\interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
-
-\paragraph{評価の三つの段と、章の切り方。}jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
-\item \textbf{段 L1（核の行列）}：一般の図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
-\item \textbf{段 L2（Alpöge の証明の核）}：図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
-\end{itemize}
-① と ③ では、名前の付き方がずれている。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
-\toprule
- & 大きさ（無限素点） & 整除性（有限素点） \\
-\midrule
-L0 & ① の証明の第 2 段 (b)（命題~\ref{e1:prop:b}。付録） & \textbf{「③」と呼んでいる主張}（定理~\ref{e3:thm:3}）。多項式は小行列式の積 \\
-L1 & \textbf{「①」と呼んでいる主張}（定理~\ref{e1:thm:goal}） & 「③′」と呼んでいる主張（定理~\ref{e3:thm:3p}。持ち上げ一本） \\
-L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:upper} 章） & \lean{mem_raises_neg_divisibilityBound} と「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{ch:upper} 章） \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*]
-\item \textbf{章の切り方はそろっている}：どちらの側も、L0 と L1 がこの章、L2 が \ref{ch:upper} 章。\ref{ch:upper} 章の骨組み（\ref{sec:ubframe}）の段 2 が使うのは、どちらの側も L1 の主張である。
-\item \textbf{ずれているのは名前}：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。
-\item \textbf{評価の書き方も違う}：L1 の ① は、評価を図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、図形 $c$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
-\end{itemize}
-② と ④ には、この三つの段は無い。
-\begin{itemize}[leftmargin=*]
-\item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
-\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般の図形についての主張ではない。
-\item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
-\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ を図形 $c$ に当てる所が \ref{ch:upper} 章にあるのと、同じ切り方である。
-\end{itemize}
-
-\paragraph{四つの評価が、後の章のどこで使われるか。}
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
-\toprule
- & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
-\midrule
-① & 一般の図形のテータ核の行列（L1） & 上の鎖の一本の核（図形 $c$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
-③′ & 一般の図形のテータ核の行列（L1） & 同じ核 & 上界の段 2（\ref{ub:sec:bridge}） & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
-② & 階数 $1$ の持ち上げ全体のノルム & 主な組のひねらない持ち上げ & 下界の骨組み（\ref{sec:lbframe}）の段 6。\ref{sec:mainpair} の因子 (1) & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
-④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & 下界の骨組みの段 6。\ref{sec:mainpair} の因子 (4) & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
-\bottomrule
-\end{tabular}
-\end{center}
-上界は、一本の核の評価（L1）を $m$ 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を $L$ 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。
-
-\paragraph{この節の後で。}② と ④ の対象 (A3)、(A4) は \ref{sec:e2}、\ref{sec:e4} で述べる。② の持ち上げと ④ の指示関数のデータは、下界の中で「試験形式との対」を通して結びつく（\ref{sec:e4} の最後）。
+\paragraph{この節の後で。}四つの評価どうしの比較（① と ③ は同じ jet を二つの側から測ること、評価の三つの段）と、後の章での使われ方は、章の最後の \ref{sec:jetsummary} にまとめる。② と ④ の対象 (A3)、(A4) は \ref{sec:e2}、\ref{sec:e4} で述べる。② の持ち上げと ④ の指示関数のデータは、下界の中で「試験形式との対」を通して結びつく（\ref{sec:e4} の最後）。
 
 \subsection{無限素点：① 大きさの上界}\label{sec:e1}
 
 持ち上げの核の成分（シューア jet）の、\textbf{すべてのガロア共役}の大きさを、上から抑える。対象のベクトルは、真空の組み合わせ（\ref{sec:thetas} の (A1)）。上界で、鎖の一本の持ち上げが値のノルムを何倍にするかを与える（\ref{ch:upper} 章）。証明の細部は付録~\ref{app:e1} に置き、ここでは主張と、証明の形を述べる。
 
-\paragraph{なぜ、すべての共役の大きさが要るか：上界は積公式の議論。}
-
-\begin{itemize}[leftmargin=*]
-\item 上界の不等式は、代数的な数（整な保型形式の格子の体積、行列式）についての\textbf{積公式}（高さ）の議論になっている。0 でない有理数 $q$ について $\log|q| + \sum_p \log|q|_p = 0$（\lean{New.log_product_formula}、\src{New/Reduction/Lattices/Heights.lean}）。高さの条件 \lean{HeightLe} は「掛ける数 $H \ne 0$ の\textbf{すべての} $\sigma \in \mathrm{Aut}\,\mathbb{C}$ での共役が $e^{\alpha}$ 以下」と「各素数 $l$ での $l$ 進の付値」を合わせたもの。
-\item 体積の上界 \lean{CovolumeLe}（\src{New/Reduction/Lattices/TwistedLattice.lean}）は「\textbf{すべての} $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\sigma$ で共役した座標のグラム行列式の絶対値が $e^c$ 以下」と述べる。
-\item ① を使う所（\src{New/UpperBound/Size/ArchimedeanSize.lean}）の注釈には、「持ち上げの鎖は、すべての共役のノルムの二乗を高々明示的な倍にする。これが積公式の大きさの側を与える」（the size side of the product formula）とある。付値の側を与えるのが ③。
-\item $E$ の無限素点の集合 $\Phi$ の上の和は、$\sigma$ を動かすことと結びつく。$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ は $E$ の無限素点を置換し（\lean{placePerm}）、① の結論の指数 $w$ も、$\Phi$ 全体の行の長さについての和になっている。
-\end{itemize}
-つまり ① は「jet のある一つの複素数の値が小さい」ではなく、「jet の\textbf{すべての}ガロア共役が小さい」という主張で、これは積公式の無限素点の側（$E$ のすべての無限素点での大きさ）にあたる。
+\paragraph{なぜ、すべての共役の大きさが要るか。}
+① は「jet のある一つの複素数の値が小さい」ではなく、「jet の\textbf{すべての}ガロア共役が小さい」という主張である。これが要るのは、上界が積公式の形の議論だからである。余体積の上界（定義~\ref{def:covol}）は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、共役した座標のグラム行列式を抑える、という条件になっている。① はその無限素点の側（$E$ のすべての無限素点での大きさ）を与え、有限素点の側（付値）は ③ が与える。$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ は $E$ の無限素点を置換するので（\lean{placePerm}）、① の結論の指数も、$\Phi$ 全体の行の長さについての和になっている。上界での使い方は \ref{ch:upper} 章で述べる。
 
 \paragraph{任意の共役は解析では直接抑えられないので、CM 理論で「共役もまたテータ関数の jet」に直す。}
 
@@ -1164,7 +1092,10 @@ $\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1|n'\times n|+1)^
 
 \subsection{無限素点：② 大きさ ＝ $L$ 値}\label{sec:e2}
 
-$U(1)$ からの階数 $1$ の持ち上げ（\ref{sec:threekinds} の (3b)）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。この節は、古い文書に元が無いので、Lean の主張と注釈から書く（\src{New/OneLift/HeckeValues}）。証明の中身は読んでいない。
+$U(1)$ からの階数 $1$ の持ち上げ（\ref{sec:threekinds} の (3b)）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/OneLift/HeckeValues}）。}}
+
 
 \subsubsection{対象：組 $(\nu, z)$ の持ち上げ}
 
@@ -1207,17 +1138,17 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\si
 
 主張の証明は、次の三つを合わせる（同じファイル）。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{正規化}（\lean{norm_trivialLift_sq_eq_mul_inner}、193 行）：$A = \mathrm{jetScale}^J\cdot\varphi_0$ と置くと
+\item \textbf{正規化}（\lean{norm_trivialLift_sq_eq_mul_inner}）：$A = \mathrm{jetScale}^J\cdot\varphi_0$ と置くと
 \[
   \|\varphi\|^2 = \bigl|c_P^{\,n}\bigr|^2\cdot M^J\cdot\langle A, A\rangle .
 \]
 $M^J$ は、$\bar\pi_M$ の絶対値の二乗が $M$ であることから出る。
-\item \textbf{ガロア共役}（\lean{exists_norm_map_inner_trivialLift_eq_mul}、220 行）：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ について、正の定数 $a$ があって
+\item \textbf{ガロア共役}（\lean{exists_norm_map_inner_trivialLift_eq_mul}）：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ について、正の定数 $a$ があって
 \[
   \bigl|\sigma\langle A, A\rangle\bigr| = \Omega^{-J}\cdot a\cdot\|\varphi_0'\|^2 .
 \]
 $\varphi_0'$ は、\textbf{共役な指標}（有限の点での値が $\sigma(\nu)$ で、行の長さを $\sigma$ による素点の置換で並べ替えたもの）の、正規化していない持ち上げ。中身は「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}、\src{CharacterLift.lean:733}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。
-\item \textbf{$L$ 値}（\lean{exists_log_norm_inner_trivialLift_eq}、284 行）：ひねり無しのとき、定数 $c$ があって
+\item \textbf{$L$ 値}（\lean{exists_log_norm_inner_trivialLift_eq}）：ひねり無しのとき、定数 $c$ があって
 \[
   \log\|\varphi_0\|^2 = c + r + \sum_\tau\log(\ell_\tau!),\qquad -4f \le r\ \ (\text{行がすべて空なら } r \le 4f).
 \]
@@ -1417,24 +1348,7 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 \item \textbf{法 $\pi$ で十分}（\lean{HasNormalForm.of_dvd_sub}）：$|c_\varpi\pi| \le p^{-1/(p-1)}$ のとき、$F(\varpi z) = W\exp(c_\varpi\Xi)$（$W$、$\Xi$ は整、$\Xi(0) = 0$）で $\Xi \equiv \Xi_\lambda \pmod \pi$ なら、$F$ は正規形を持つ。
 \end{enumerate}
 
-依存グラフで、どの jet の評価がどれを使うかを調べた（grh。\src{study/tools/normal_form_users.py}）。
-\begin{center}
-\small
-\begin{tabular}{lcccc}
-\toprule
- & ③ jet の付値 $\ge s_{\mathrm{fin}}$ & ③′ 持ち上げ一本 & ④ 鋭さ & ①・② \\
-\midrule
-定理~\ref{nf:thm:nf}（正規形の存在） & ○ & ○ & ○ & \\
-\quad (b) $\lambda_{e0}$ が単元 & & & ○ & \\
-(1) 零錐の上の整数性 & ○ & ○ & & \\
-(2) 代入 & ○ & ○ & ○ & \\
-(3) 尺度の変更 & ○ & ○ & ○ & \\
-(4) $\varpi$ の取り方 & & & & \\
-(5) 法 $\pi$ で十分 & \multicolumn{3}{c}{定理~\ref{nf:thm:nf} の証明の中で使う} & \\
-\bottomrule
-\end{tabular}
-\end{center}
-(b) は、③が使う所（\src{Derivatives/Vacuum/Divisibility.lean:180}）では捨てられ、④が使う所（\src{Derivatives/Sharpness/Cases.lean:253}）で使われる。(4) は主定理の閉包のどこでも使われていない。
+どの評価がどの性質を使うか：③ と ③′ は、正規形の存在と性質 (1)(2)(3) を使う。④ は、正規形の存在（$\lambda_{e0}$ が単元であることを含む）と性質 (2)(3) を使う。①・② は正規形を使わない。性質 (5) は、定理~\ref{nf:thm:nf} の証明の中で使う。（依存の表は、HTML の節「⓪ 正規形を使う評価」。）
 
 
 \subsubsection{一変数から多変数へ（定理~\ref{nf:thm:nf}）}
@@ -1449,15 +1363,13 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 \end{enumerate}
 
 \paragraph{外からの入力。}この段で新しく入る外の数学は、円分体 $E = K(\zeta)$ での素数の分解とガロア作用という、初等的な代数的整数論だけである（$p$ のフロベニウスが $\zeta \mapsto \zeta^{p^e}$ と、$K$ の上の複素共役として働くこと。\src{New/Derivatives/Field/PrimeDecomposition.lean} と Lib の \src{ClassField/Places}）。大きな一般論は持ち込んでいない。一変数の段で入った CM 楕円曲線の理論（フロベニウス合同、形式群の尺度）に比べて軽い。
-\begin{itemize}[leftmargin=*]
-\item grh：この段の New の宣言 105。議論の本体（\src{ThetaProducts}、\src{Resolution}、\src{NormalForm}）が約 500 行、体と素点の準備（\src{Reduction/Data/FieldsAndPlaces}、\src{Field/PrimeDecomposition}）が約 380 行。新しく入る Lib は 91 宣言で、円分拡大の素点とガロア群、冪級数の補題。
-\end{itemize}
+
 
 
 
 \subsection{有限素点：③ 付値の下界}\label{sec:e3}
 
-分解しない素数 $p$ での、jet の $p$ 進の付値の下からの評価（整除性）。対象のベクトルは標準データ（\ref{sec:thetas} の (A2)）。「③」と呼ぶのは多項式一つの jet についての主張で、① と同じ段（核の行列についての主張）にあたるのは、その後の「③′」である（\ref{sec:thetas} の「評価の三つの段」）。辞書（関係 2）でテータ積に書き直し、正規形（\ref{sec:normalform}）を当てて数える。辞書と勘定の細部は付録~\ref{app:e3} に置く。
+分解しない素数 $p$ での、jet の $p$ 進の付値の下からの評価（整除性）。対象のベクトルは標準データ（\ref{sec:thetas} の (A2)）。「③」と呼ぶのは多項式一つの jet についての主張で、① と同じ段（核の行列についての主張）にあたるのは、その後の「③′」である（\ref{sec:jetsummary} の「評価の三つの段」）。辞書（関係 2）でテータ積に書き直し、正規形（\ref{sec:normalform}）を当てて数える。辞書と勘定の細部は付録~\ref{app:e3} に置く。
 
 \subsubsection{三段の形}
 
@@ -1478,23 +1390,16 @@ $D$（予測される整除性、\lean{predictedDivisibility}）と誤差は三�
 
 \subsubsection{③ の位置づけ：なぜ標準データか}
 
-③ は上界（短い形式を作る側）で使う。上界の対象と、標準データの関係は次のとおり（grh。Lean で確かめた）。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{上界の対象}：目標の保型形式を、シーソー恒等式で「定値空間の持ち上げの鎖の有限結合」（合成持ち上げ）に書き換える（\ref{sec:seesaw}）。
-\item \textbf{持ち上げの核は標準データ}：鎖の一本一本の持ち上げ $X_j \to X_{j+1}$ はヴェイユ表現の核で与えられ、核のデータ \lean{Data.translateDatum} は「$\mathrm{Hom}(X_j, X_{j+1})$ の整な真空を、有限ハイゼンベルク作用素で平行移動したもの」（\src{UpperBound/Objects/Columns.lean:869}）。鎖のデータの台の点では、これは標準データに入る（\lean{IsWeakChainDatum.translateDatum_mem_standardData}、\src{UpperBound/Divisibility/ChainValuation.lean:168}）。
-\item \textbf{評価したいもの}：持ち上げが $p$ 進のゲージ（整除性）をどれだけ上げるか。③′ がそれで、鎖の $m$ 本に足して上界の利得 $\mathrm{gain}_p$ になる。
-\end{enumerate}
-\paragraph{なぜ二種類のテータ関数が出るか。}本来評価したいのは、保型形式の側のテータ関数（持ち上げの核＝標準データのテータ級数）の jet の $p$ 進の付値である。ヴェイユ表現のテータ関数のままでは $p$ 進の構造（フロベニウス合同）が見えないので、辞書（\ref{sec:thetas} の関係 2、付録~\ref{app:e3}）で「CM 楕円曲線のテータ関数 $\theta$ の積 $\times$ 整な級数」に書き換え、曲線の側でフロベニウス合同から正規形を出し、正規形から勘定で jet の付値を出す。
+③ は上界で使う。上界の鎖の一本一本の核に入れるデータ（整な真空の平行移動）は、標準データに入る（\ref{ch:upper} 章の段 2）。だから、標準データについて示せば足りる。評価したいのはヴェイユ表現の側のテータ関数の jet の付値だが、そのままでは $p$ 進の構造（フロベニウス合同）が見えない。そこで、辞書（\ref{sec:thetas} の関係 2、付録~\ref{app:e3}）で「CM 楕円曲線のテータ関数の積 $\times$ 整な級数」に書き換え、曲線の側の正規形から、勘定で jet の付値を出す。
 \[
   \text{上界の合成持ち上げ} \;\leftarrow\; \text{持ち上げの鎖（核＝標準データ）} \;\leftarrow\; \text{③′} \;\leftarrow\; \text{③} \;\leftarrow\; \text{辞書} + \text{正規形} + \text{勘定}.
 \]
-下界では ③ を使わず、④（鋭さ）を使う。④ が正規形を当てる相手は試験形式の側の級数（\lean{exists_hasNormalForm_resolutionForms}）で、標準データではない。アルキメデス的な大きさ ① も真空のテータ関数の jet を評価するが、正規形は使わず、$\theta$ の積への書き換えを ① でも使うかは確かめていない。
 
 \subsubsection{設定と記号}
 
 \begin{itemize}[leftmargin=*]
 \item $K = \mathbb{Q}(\sqrt{-d})$、$E = K(\zeta_{q_1})$、$\Phi$ は $E$ の無限素点の集合（$f = \#\Phi$）。$p$ は $K$ で分解しない素数、$\iota_p : \mathbb{C} \to \Cp$ は固定した埋め込み、$\cO$ は $\Cp$ の整数環。
-\item $v(\pi_p)$（\lean{piPrimeValuation}）：惰性なら $1$、$p = d$ なら $1/2$。$\rho_p$（\lean{varpiValuation}）：惰性なら $1/(p^2-1)$、$p = d$ なら $1/(2p-2)$。
+\item $v(\pi_p)$（\lean{piPrimeValuation}）：惰性なら $1$、$p = d$ なら $1/2$。$\rho_p$ は \ref{sec:normalform} で定義したもの。
 \item 正の指数の集合 $I_p$（\lean{positivePartnerExponents}）：惰性なら奇数、$p = d$ なら $e \ge 1$ のすべて。相手 $\tau' = -p^e\tau$（\lean{Parameters.partner}）。
 \item 変数：大きさ $n' \times n$ の行列 $z_\tau$（$\tau \in \Phi$）の成分 $z_{(\tau, b, a)}$。$N = \#n'$（行の数）。
 \item 重さの図形 $\kappa$：$\kappa(\tau, h)$ は素点 $\tau$ での高さ $h$ の列の数。高さ $< N$ の列だけを数える。$B$（\lean{boxes}）はそれらの列の箱の総数。
@@ -1506,13 +1411,15 @@ $y = (y_\tau)$ を、行が $n$ で添字づけられた整な行列（成分は
 \end{definition}
 \interp $P_y(\partial)$ は、図形 $\kappa$ のシューア関手に沿った微分（重さ $\kappa$ の表現の座標）を、小行列式の積で書いたもの。
 
-\begin{definition}[予測される整除性、\lean{predictedDivisibility}]
-$\tau$ について、高さ $< N$ の列のうち、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、それらの箱の数を $l_\tau$ とする。
-\[
-  D = v(\pi_p)\sum_{e \in I_p}\sum_{\tau \in \Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr),\qquad \tau' = -p^e\tau .
-\]
-$p = d$ のときは、さらに $\tfrac12\sum_\tau\bigl(\min(a_\tau, a_{\tau'} + a'_{\tau'}) + a'_\tau + \min(l_\tau, l_{\tau'})\bigr)$（$\tau' = -\tau$、$e = 0$ の分）を引く（\lean{predictedDivisibility}、\src{New/Derivatives/Divisibility/Count.lean:415}）。
+\begin{definition}[予測される整除性、\lean{predictedDivisibility}]\label{ub:def:D}
+図形 $\kappa$ を高さ $N$ 未満で読む。素点 $\tau$ について、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、それらの箱の数を $l_\tau$ とする。相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について
+\begin{align*}
+  D_p(\kappa, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
+  &\quad - [p = d]\,\frac12\sum_{\tau}\Bigl(\min(a_\tau, a_{-\tau} + a'_{-\tau}) + a'_\tau + \min(l_\tau, l_{-\tau})\Bigr)
+\end{align*}
+と置く。$[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。以下、$D$ と略す。
 \end{definition}
+\leanat{New/Derivatives/Divisibility/Count.lean:415}
 \begin{itemize}[leftmargin=*]
 \item $a_\tau$ は長い行の長さ（a-place で $a$、ほかで $0$）。第一項は、長い行の整除性が相手の素点の列に食われる形：相手が a-place なら $a_{\tau'} = a$ で消える（衝突）。
 \item \interp $\sum_e a/p^e$ はルジャンドルの公式の形で、$e$ を奇数に限ることと $v(\pi_p)$ の因子が、素数の和 $s_{\mathrm{fin}}$ の $(1 - \chi_K)$ に当たる。上界の $\mathrm{gain}_p$ との正確な関係は、この文書では確かめていない。
@@ -1583,25 +1490,16 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 \item \textbf{標準データのテータ級数は正規形を持つ}（\lean{exists_hasNormalForm_jetSeries}、同じファイル 156 行）。
 \item \textbf{勘定}（定理~\ref{e3:thm:count}）を、この級数に当てる。
 \end{enumerate}
-勘定は正規形の\textbf{定義}だけを仮定にとり、正規形の\textbf{存在}（定理~\ref{nf:thm:nf}、多変数の正規形）には依存しない。依存グラフで確かめた大きさ（多変数の正規形は箱として数えた）：
-\begin{center}
-\small
-\begin{tabular}{lrrrc}
-\toprule
-部品 & New の宣言 & 行数 & Lib の宣言 & 正規形の存在定理を使うか \\
-\midrule
-(1) 正規形を持つこと & 250 & 2662 & 2654 & 使う \\
-(2) 勘定 & 117 & 1295 & 151 & 使わない \\
-\bottomrule
-\end{tabular}
-\end{center}
-二つの部品が共有する New の宣言は 43 で、データの設定（体と素点）など。
+勘定は正規形の\textbf{定義}だけを仮定にとり、正規形の\textbf{存在}（定理~\ref{nf:thm:nf}、多変数の正規形）には依存しない。（部品ごとの大きさは、HTML の節「③ の組み立て：正規形を持つことと勘定」。）
 
 
 
 \subsection{有限素点：④ 鋭さ}\label{sec:e4}
 
-③ は「jet の付値は、予測される整除性\textbf{以上}」と言う。④ はその逆向きで、\textbf{短い行}の長さの次数について、「ある jet の付値は、予測される整除性\textbf{以下}」、つまり予測が達成されることを言う。下界で、ひねった持ち上げのノルムの付値を上から抑えるのに使う。この節も、古い文書に元が無いので、Lean の主張と注釈から書く（\src{New/Derivatives/Sharpness}）。証明の中身は読んでいない。
+③ は「jet の付値は、予測される整除性\textbf{以上}」と言う。④ はその逆向きで、\textbf{短い行}の長さの次数について、「ある jet の付値は、予測される整除性\textbf{以下}」、つまり予測が達成されることを言う。下界で、ひねった持ち上げのノルムの付値を上から抑えるのに使う。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/Derivatives/Sharpness}）。}}
+
 
 \subsubsection{対象}
 
@@ -1641,10 +1539,10 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 \item タイトなフレームに沿って、「(曲線の座標 $y$ の単項式) $\times$ テータ積」を $12$ 個の変数の組について掛けたものは、ある\textbf{値が整なベクトル} $F$ のテイラー級数になる（\lean{exists_integral_isThetaFunction_twelveTaylor_eq}）。
 \item フーリエ反転で、$F$ を真空の平行移動に展開する。平行移動のそれぞれは、指示関数のデータに 1 のべき根を掛けたものの和。$p$ 進では和の付値は項の付値の最小以上なので、$F$ の係数の付値が小さければ、どれかの指示関数のデータの係数の付値も小さい（\lean{exists_norm_le_norm_indicatorDatum}）。このとき $M^{12f}$ と、整な真空の値 $c_0$ の分だけ失う。
 \end{itemize}
-\item \textbf{$t$ の共役の大きさ}（\lean{norm_map_mul_intVacuum_le}、332 行）：$t = M^{12f}\cdot c_0\cdot\prod_\tau B_\tau^2$。整な真空の値の共役の大きさ（\ref{sec:intdata} の $c_P$ の性質）から、$|\sigma t| \le \exp(fmb/k)$。
+\item \textbf{$t$ の共役の大きさ}（\lean{norm_map_mul_intVacuum_le}）：$t = M^{12f}\cdot c_0\cdot\prod_\tau B_\tau^2$。整な真空の値の共役の大きさ（\ref{sec:intdata} の $c_P$ の性質）から、$|\sigma t| \le \exp(fmb/k)$。
 \end{enumerate}
 
-\paragraph{ほかの評価との関係（依存を調べて確かめた。HTML の節「④ の証明の構造」）。}
+\paragraph{ほかの評価との関係。}
 \begin{itemize}[leftmargin=*,nosep]
 \item ④ の閉包には、正規形（多変数と一変数）が入る。
 \item ③ の辞書（\ref{sec:thetas} の関係 2）と真空の展開は入らない。曲線への帰着は、辞書と逆向きの仕事をする：辞書は「与えられた標準データのテータ関数を、テータ積 $\times$ 整な級数に書く」、曲線への帰着は「テータ積 $\times$ 整な級数を、整な値のベクトルのテータ関数として実現する」。
@@ -1661,6 +1559,76 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 \item 試験形式と持ち上げの対が、なぜ最初のブロックの微分の和になるか（Lean の証明の中の注釈を読んだだけ）。ブロックの大きさがなぜ $12$ か。
 \item 指示関数のデータが有限部分（真空の有限の平行移動が張る部分空間）に入るかどうか。定義は、無限素点のベクトルと有限素点の関数から直接作る形（\lean{modDatum}）で、有限部分の元としては与えられていない。
 \end{itemize}
+
+
+\subsection{まとめ：四つの評価の比較と、後の章での使われ方}\label{sec:jetsummary}
+
+四つの評価を述べ終えたので、互いの関係と、後の章での使われ方を並べる。
+
+\paragraph{① と ③ は、同じ jet を二つの側から測る。}上界では、① と ③ の対象は同じである：同じ空間 $V = \mathrm{Hom}(X_j, X_{j+1})$ の、同じ整な真空の平行移動の、同じテイラー級数 \lean{jetSeries} の jet。違いは次のとおり。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\toprule
+ & ① & ③ \\
+\midrule
+係数 & 複素数。すべての共役の和が抑えられている & $p$ で整な複素数。平行移動の点も $p$ の上で整 \\
+尺度 $c$ & 任意の複素数（共役の大きさ $|\sigma c|^2/\Omega$ が入る） & $p$ で整 \\
+微分する多項式 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+持ち上げの核の成分はシューア jet（例~\ref{ex:thetakernel}）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（\lean{exists_norm_schurJet_le_norm_jet_minorProd}）。\interp $p$ 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。
+
+\interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
+
+\paragraph{評価の三つの段と、章の切り方。}jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
+\item \textbf{段 L1（核の行列）}：一般の図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
+\item \textbf{段 L2（Alpöge の証明の核）}：図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
+\end{itemize}
+① と ③ では、名前の付き方がずれている。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
+\toprule
+ & 大きさ（無限素点） & 整除性（有限素点） \\
+\midrule
+L0 & ① の証明の第 2 段 (b)（命題~\ref{e1:prop:b}。付録） & \textbf{「③」と呼んでいる主張}（定理~\ref{e3:thm:3}）。多項式は小行列式の積 \\
+L1 & \textbf{「①」と呼んでいる主張}（定理~\ref{e1:thm:goal}） & 「③′」と呼んでいる主張（定理~\ref{e3:thm:3p}。持ち上げ一本） \\
+L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:upper} 章） & \lean{mem_raises_neg_divisibilityBound} と「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{ch:upper} 章） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{章の切り方はそろっている}：どちらの側も、L0 と L1 がこの章、L2 が \ref{ch:upper} 章。\ref{ch:upper} 章の骨組み（\ref{sec:ubframe}）の段 2 が使うのは、どちらの側も L1 の主張である。
+\item \textbf{ずれているのは名前}：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。
+\item \textbf{評価の書き方も違う}：L1 の ① は、評価を図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、図形 $c$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
+\end{itemize}
+② と ④ には、この三つの段は無い。
+\begin{itemize}[leftmargin=*]
+\item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
+\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般の図形についての主張ではない。
+\item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
+\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ を図形 $c$ に当てる所が \ref{ch:upper} 章にあるのと、同じ切り方である。
+\end{itemize}
+
+\paragraph{四つの評価が、後の章のどこで使われるか。}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+ & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
+\midrule
+① & 一般の図形のテータ核の行列（L1） & 上の鎖の一本の核（図形 $c$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
+③′ & 一般の図形のテータ核の行列（L1） & 同じ核 & 上界の段 2（\ref{ub:sec:bridge}） & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
+② & 階数 $1$ の持ち上げ全体のノルム & 主な組のひねらない持ち上げ & 下界の骨組み（\ref{sec:lbframe}）の段 6。\ref{sec:mainpair} の因子 (1) & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
+④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & 下界の骨組みの段 6。\ref{sec:mainpair} の因子 (4) & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は、一本の核の評価（L1）を $m$ 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を $L$ 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。
 
 
 % ---------------------------------------------------------------------------
@@ -1801,11 +1769,11 @@ $s \in t$ と整な源の保型形式 $\varphi$ からの目標の保型形式 $
 \begin{itemize}[nosep]
 \item $p$ が\textbf{小さく分解しない}（\lean{IsSmallNonsplit}）：$p < x_1$ かつ $\chi_K(p) \ne 1$（$K = \mathbb{Q}(\sqrt{-d})$ で惰性か分岐）。
 \item $\pi_p$：惰性なら $p$、$p = d$ なら $\sqrt{-d}$。$v(\pi_p)$（\lean{piPrimeValuation}）はその $p$ 進の付値（$v(p) = 1$）：惰性で $1$、$p = d$ で $1/2$。
-\item $I_p$（\lean{positivePartnerExponents}）：正の指数 $e$ の集合。惰性なら正の奇数、$p = d$ なら $e \ge 1$ のすべて、分解すれば空。
-\item $\rho_p$（\lean{varpiValuation}）：惰性で $1/(p^2-1)$、$p = d$ で $1/(2p-2)$。$\gamma_p = 1/(p-1) - \rho_p$（\lean{gammaPrime}）。惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。$\gamma_p = v(\pi_p)\sum_{e\in I_p}p^{-e}$ が成り立つ（惰性なら $\sum_{e\ \text{奇数}}p^{-e} = p/(p^2-1)$）。
+\item $I_p$（正の指数の集合）、相手 $\tau' = -p^e\tau$、$v(\pi_p)$ は \ref{sec:e3} の「設定と記号」、$\rho_p$ は \ref{sec:normalform} で定義したもの。
+\item $\gamma_p = 1/(p-1) - \rho_p$（\lean{gammaPrime}）。惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。$\gamma_p = v(\pi_p)\sum_{e\in I_p}p^{-e}$ が成り立つ（惰性なら $\sum_{e\ \text{奇数}}p^{-e} = p/(p^2-1)$）。
 \end{itemize}
 
-\paragraph{無限素点。}$\Phi$ は $E$ の無限素点の集合（$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される群）。$\Phi_a \subset \Phi$ は a-place の集合（類が $1 \bmod q_0$）。素点 $\tau$ と $e$ について、相手 $\tau' = -p^e\tau$ は $-p^e$ の類が名指す素点を $\tau$ に掛けたもの（\lean{Parameters.partner}、\lean{placeOfInt}）。重さ $w(\tau)$（\lean{weight}）は b-place で $b = a/x$、それ以外で $a/x_1$。$S \subset \Phi$ は無限素点の有限集合（目印を付けて長い行を除く素点。普通の素数では $S = \emptyset$）。
+\paragraph{無限素点。}$\Phi$ は $E$ の無限素点の集合（$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される群）。$\Phi_a \subset \Phi$ は a-place の集合（類が $1 \bmod q_0$）。重さ $w(\tau)$（\lean{weight}）は b-place で $b = a/x$、それ以外で $a/x_1$。$S \subset \Phi$ は無限素点の有限集合（目印を付けて長い行を除く素点。普通の素数では $S = \emptyset$）。
 
 \paragraph{重さの図形から読む数。}図形 $c$ は定義~\ref{def:columncount}。図形を高さ $N$ 未満で読み、次の数を使う（\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}、\lean{boxes}）：
 \[
@@ -1864,14 +1832,7 @@ $\lambda_j(\tau, i)$ は持ち上げ $j$ の重さの図形の第 $i$ 行の長�
 （\lean{sum_rowSizeSum_le}、\lean{chainSize}）。$\#\Phi_a\,s_\infty(a)$ が長い行、$k\sum_\tau s_\infty(w(\tau))$ がほかの行の大きさ。
 
 \paragraph{整除性の側：③′ を当てる。}
-\begin{definition}[予測される整除性、\lean{predictedDivisibility}]\label{ub:def:D}
-図形 $c$（高さ $N$ 未満で読む）と相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について（\lean{predictedDivisibility}、\src{New/Derivatives/Divisibility/Count.lean:415}）
-\begin{align*}
-  D_p(c, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
-  &\quad - [p = d]\,\frac12\sum_{\tau}\Bigl(\min(a_\tau, a_{-\tau} + a'_{-\tau}) + a'_\tau + \min(l_\tau, l_{-\tau})\Bigr).
-\end{align*}
-$[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。
-\end{definition}
+予測される整除性 $D_p(c, N)$ は、定義~\ref{ub:def:D} のもの（図形 $c$ を高さ $N$ 未満で読む）。
 
 \begin{definition}[整除性の下界、\lean{divisibilityBound}]\label{ub:def:divb}
 $p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として（\lean{divisibilityBound}、\src{New/UpperBound/Divisibility/JetExponent.lean:51}）
