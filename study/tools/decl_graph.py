@@ -3,6 +3,8 @@
 使い方：python3 -I study/tools/decl_graph.py <版> <宣言> <出力名> [--title 題] [--min-lines N]
   --min-lines N：図では N 行未満の定理を省き、それを通る依存はつなぎ直す（表には全部載せる）。
   --stop 名前：その宣言は箱として扱い、中には入らない（図では丸）。例：多変数の正規形で、一変数の正規形を箱にする。
+  --hide モジュールの接頭辞：そのモジュールの宣言を図から省く（データの設定など。表には載せる）。
+  --theorems-only：図には定理だけを描く（定義・構造体は省き、それを通る依存はつなぎ直す）。
   study/data/<版>/<出力名>.md に書く（標準出力にも出す）。
 - New の部分は New の中の辺だけでたどる（Lib → New の辺は見かけだけ）。Lib は箱として、直接使う Lib の宣言を
   フォルダごとに数え、New の宣言の多くから使われるものを挙げる。
@@ -90,7 +92,11 @@ def main():
           + ("箱として扱い中に入らない宣言：" + "、".join(f"`{x}`" for x in stops) + "。" if stops else "") + "）\n")
     # 図
     minl = int(sys.argv[sys.argv.index("--min-lines") + 1]) if "--min-lines" in sys.argv else 0
-    shown = {n for n in N if n == r or n in stops or g.decls[n]["kind"] != "thm" or lines(n) >= minl}
+    hides = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--hide"]
+    only_thm = "--theorems-only" in sys.argv
+    shown = {n for n in N if n == r or n in stops or
+             ((g.decls[n]["kind"] != "thm" and not only_thm or g.decls[n]["kind"] == "thm" and lines(n) >= minl)
+              and not g.module(n).startswith(tuple(hides)))}
     nodes = sorted(shown)
 
     def visible_succ(x):  # 省いた宣言を通り抜けて、見える宣言まで
@@ -131,7 +137,8 @@ def main():
             print(f"  {ids[x]} --> {ids[y]}")
     print("```\n")
     print("図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根" + ("、丸は箱" if stops else "") + "。"
-          + (f"{minl} 行未満の定理（{len(N) - len(shown)} 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。" if minl else "") + "\n")
+          + (f"{minl} 行未満の定理" + ("、定義と構造体" if only_thm else "") + ("と、モジュール " + "・".join(f"`{h}`" for h in hides) + " の宣言" if hides else "")
+             + f"（合わせて {len(N) - len(shown)} 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。" if minl or hides else "") + "\n")
     # 表
     rows = []
     for n in sorted(nodes, key=lambda n: (g.module(n), int(g.decls[n]["line"] or 0))):

@@ -51,7 +51,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-jet の四つの評価のうち ③（分解しない素数 $p$ での、jet の $p$ 進の付値の\textbf{下からの}評価。付値 $\ge s_{\mathrm{fin}}$）の\textbf{主張だけ}をまとめる。③ は上界（短い形式を作る側）で、整除性の利得 $\mathrm{gain}_p$ を与える（\texttt{study/notes/mainineq-grh.pdf}）。正規形（⓪）からこれを出す証明は、まだ扱わない。正規形は \texttt{study/notes/normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写し、記号は docstring に従った。依存の分析は HTML の節「正規形から ③ へ」（\src{study/report/index.html}）にある。「\interp」の所は私の理解で、確かめていない。
+jet の四つの評価のうち ③（分解しない素数 $p$ での、jet の $p$ 進の付値の\textbf{下からの}評価。付値 $\ge s_{\mathrm{fin}}$）の主張と、証明の組み立て（どの部品をどう組み合わせるか）をまとめる。③ は上界（短い形式を作る側）で、整除性の利得 $\mathrm{gain}_p$ を与える（\texttt{study/notes/mainineq-grh.pdf}）。各部品の中の証明は、まだ大まかにしか扱わない。正規形は \texttt{study/notes/normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写し、記号は docstring に従った。依存の分析は HTML の節「正規形から ③ へ」（\src{study/report/index.html}）にある。「\interp」の所は私の理解で、確かめていない。
 
 \tableofcontents
 
@@ -188,6 +188,67 @@ lemma mem_raises_predictedDivisibility {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
 \end{Verbatim}
 上界では、これを持ち上げの鎖の $m$ 本に足して、合成持ち上げの付値を出す（\texttt{mainineq-grh.pdf} の「$p$ 進の側：整除性」）。
 
+\section{証明の組み立て（grh）}
+
+\subsection{③ = 正規形を持つこと + 勘定}
+
+定理~\ref{thm:3} の証明本体は 2 行で、次の二つを組み合わせる（\src{New/Derivatives/Vacuum/Divisibility.lean:198}）。
+\begin{Verbatim}
+  obtain ⟨ϖ, l, hϖ, h_form⟩ := exists_hasNormalForm_jetSeries hp_nonsplit hf hc
+  exact P.norm_jet_minorProd_le_of_hasNormalForm s hp_nonsplit hϖ h_form i' y
+\end{Verbatim}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{標準データのテータ級数は正規形を持つ}（\lean{exists_hasNormalForm_jetSeries}、同じファイル 156 行）。
+\item \textbf{勘定}（定理~\ref{thm:count}）を、この級数に当てる。
+\end{enumerate}
+勘定は正規形の\textbf{定義}だけを仮定にとり、正規形の\textbf{存在}（\texttt{normalform.pdf} の定理 5）には依存しない。依存グラフで確かめた大きさ（多変数の正規形は箱として数えた）：
+\begin{center}
+\small
+\begin{tabular}{lrrrc}
+\toprule
+部品 & New の宣言 & 行数 & Lib の宣言 & 正規形の存在定理を使うか \\
+\midrule
+(1) 正規形を持つこと & 250 & 2662 & 2654 & 使う \\
+(2) 勘定 & 117 & 1295 & 151 & 使わない \\
+\bottomrule
+\end{tabular}
+\end{center}
+二つの部品が共有する New の宣言は 43 で、データの設定（体と素点）など。
+
+\subsection{(1) 標準データのテータ級数は正規形を持つ}
+
+次の三つを組み合わせる。
+\begin{itemize}[leftmargin=*]
+\item 多変数の正規形（\lean{exists_hasNormalForm}）：恒等の分解 $(u_j, m_j)$（$p$ の上で整）と整な級数 $H$ について、$\prod_j\theta(u_j^\dagger z)^{m_j}\cdot H$ は正規形を持つ。
+\item \textbf{標準データのテータ級数はテータ積に分解する}（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}、\src{New/Derivatives/Vacuum/StandardDataProducts.lean:478}）：レベル $\delta$ の標準データ $\phi$ について、$p$ の上で整な恒等の分解 $(u_j, m_j)$ と、整な級数 $H \in \cO[[y(u_j^\dagger z)]]$ があって、$\phi$ のテータ級数（変数を $\bar\delta\cdot\mathrm{areaScale}/\Omega_0$ 倍）は $\bigl(\prod_j\theta(u_j^\dagger z)^{m_j}\bigr)^{N}\cdot H$（$N = \delta\bar\delta$）。ここでは $\delta = 1$。
+\item 尺度の変更（\lean{HasNormalForm.rescale}）：$\mathrm{jetScale} = \mathrm{periodFactor}\cdot\mathrm{areaScale}/\Omega_0$ の残りの因子 $c\cdot\mathrm{periodFactor}$ は $p$ 進で整（$\mathrm{periodFactor}$ の大きさは $1$）なので、正規形は保たれる。
+\end{itemize}
+重いのは二つ目（テータ積への分解）で、整な恒等の分解（タイトなフレーム）を作る \src{Vacuum/TightFrames}・\src{ShortVectors}、整な真空 \src{Vacuum/IntegralVacuum}、体と素点の \src{Derivatives/Field} などを使う。
+
+\subsection{(2) 勘定の三段}
+
+勘定の中心は、目印と電荷を入れた一般形 \lean{norm_jet_minorProd_le_of_isChargeExponent}（\src{Count.lean}）で、その証明の注釈は三段に分ける。目印なし・電荷 $1$ の場合が定理~\ref{thm:count}。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{新しい方向と連鎖律。}
+  \begin{itemize}[nosep]
+  \item 各素点 $\tau$・各高さ $h$ について整な行列 $g_{\tau,h}$ を取り、方向 $y$ を $g y$ に変えて、新しい方向での結合 $\sum_a\beta_a^{p^e}\beta'_a$（素点とその相手の組）が $\pi_p$ で割り切れるようにする。$e \le \log_p B$ の $e \in I_p^\circ$ について。行列式の付値の和は、差し引き分 $v(\pi_p)\sum_e\sum_\tau \mathrm{deductionTerm}(\tau, \tau', e)$ 以下（\lean{exists_newDirection_dvd}、\src{New/Derivatives/Divisibility/NullFrames.lean}）。中身は、$\cO$ の上の掃き出し：有限個の合同条件を、法の積の分の行列式で満たす。
+  \item 連鎖律（\lean{norm_jet_columnDetProd_subst}）：$F$ に一次の代入 $z = \varpi\cdot(\text{新しい方向と電荷の式})$ をした級数を $G$ とすると、小行列式の積 $P_y$ に沿った $F$ の jet と、列ごとの行列式の積に沿った $G$ の jet の大きさの比は、箱ごとに $|\varpi|$ と電荷の因子、列ごとに $|\det g_{\tau,h}|$。
+  \end{itemize}
+\item \textbf{正規形の性質を使う。}新しい方向では結合が $\pi_p$ で割り切れるので、正規形の「零錐の上の整数性」（\lean{HasNormalForm.norm_coeff_subst_le_one}。$|c_\varpi\pi_p| = p^{-1/(p-1)}$ が効く）から、$G$ の次数 $B$ の係数は整。\textbf{正規形を使うのはここだけ}。
+\item \textbf{ルジャンドルの評価。}整な級数の、次数 $B$ の整な斉次多項式に沿った jet の付値は $\ge B/(p-1) - f N^3(\lfloor\log_p B\rfloor + 1)$（\lean{norm_jet_le_of_isHomogeneous}。微分で出る階乗の付値 $v_p(m!) \ge m/(p-1) - (1 + \lfloor\log_p m\rfloor)$ から）。
+\end{enumerate}
+\textbf{合わせると}、連鎖律の比の分（$\varpi$ の分 $\rho_p B$、電荷、行列式の分）を引いて
+\[
+  v\bigl(P_y(\partial)F(0)\bigr) + (\text{電荷}) \;\ge\; \gamma_p B - v(\pi_p)\sum_{e}\sum_\tau \mathrm{deductionTerm} - f N^3(\lfloor\log_p B\rfloor + 1),\qquad \gamma_p = \frac{1}{p-1} - \rho_p .
+\]
+\textbf{予測される整除性の形にする}：\lean{mul_sum_deductionTerm_le}（\src{Count.lean:541}）
+\[
+  v(\pi_p)\sum_{e}\sum_\tau \mathrm{deductionTerm} \;\le\; \gamma_p B - D
+\]
+（目印のある素点では高さ $1$ の列を除いた図形で）から、右辺は $D - (\text{誤差})$ 以上になる（\lean{norm_jet_minorProd_le_of_charges}）。
+
+\interp 付値の利得の源は微分の階乗（箱一つあたり $1/(p-1)$）で、尺度 $\varpi$ の分 $\rho_p$ を引いた $\gamma_p$ が箱あたりの利得。正規形の悪い部分 $\exp(c_\varpi\Xi)$ は、結合を割り切れるようにする方向の取り替えの「費用」（行列式の付値）として、相手の素点の列の数に応じて利得を削る。その費用が $\mathrm{deductionTerm}$ で、$D$ の $(a_\tau/p^e - a_{\tau'} - \cdots)_+$ の形になる。
+
 \section{compact 版}
 
 compact は勘定と③をまとめて、シューア行列の jet について述べる。
@@ -201,14 +262,14 @@ $\kappa$ が階数に合い（\lean{FitsRanks}）、$B$ 個の箱を持ち、$|\
 \leanat{New/Curve/JetDivisibility.lean:58}（\lean{norm_schurJet_le}）
 
 \begin{itemize}[leftmargin=*]
-\item compact の形は「箱一つあたり $\gamma = 1/(p-1) - \rho$ の利得、から結合の分を差し引く」で、grh の勘定の注釈（\lean{deductionTerm} が \lean{couplingCount} と同じ式）と同じ形。grh の最終の主張は $D$（\lean{predictedDivisibility}）で書かれる。二つの形の関係は、この文書では確かめていない。
+\item compact の形は「箱一つあたり $\gamma = 1/(p-1) - \rho$ の利得、から結合の分を差し引く」で、grh の勘定の注釈（\lean{deductionTerm} が \lean{couplingCount} と同じ式）と同じ形。grh の最終の主張は $D$（\lean{predictedDivisibility}）で書かれ、二つの形は \lean{mul_sum_deductionTerm_le} でつながる（節「証明の組み立て」）。compact の勘定 \lean{norm_schurJet_le} は New の部分が 6 宣言だけで、中身のほとんどは Lib にある。
 \item 持ち上げ一本の形（③′ に当たる）は \lean{Data.IsGoodDatum.mem_raises}（\src{New/Columns/LocalStatement.lean:103}）。こちらは上界の鎖の中の命題で、目印付きの素点 $\Lambda$ の分の指数 \lean{markExponent} と、損失 \lean{liftLoss}（\lean{jetExponent} から作る）でゲージの倍率を書く。grh の一般形（目印・電荷付き）に当たる。
 \end{itemize}
 
 \section{この文書で扱わなかったこと}
 \begin{itemize}[leftmargin=*]
-\item 勘定（定理~\ref{thm:count}）の証明：一次の代入、零錐の上の整数性、ルジャンドルの評価、連鎖律の差し引き。
-\item ③ で標準データのテータ級数が正規形を持つこと（\lean{exists_hasNormalForm_jetSeries}）と、③′ を ③ から出す所。
+\item 勘定の各段の中の証明（新しい方向の作り方の詳細、連鎖律の計算、\lean{mul_sum_deductionTerm_le} の計算）。
+\item 標準データのテータ級数がテータ積に分解すること（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}）の証明と、③′ を ③ から出す所。
 \item $D$ と、上界の $\mathrm{gain}_p$・素数の和 $s_{\mathrm{fin}}$ との正確な関係。
 \end{itemize}
 

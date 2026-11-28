@@ -231,6 +231,9 @@ def main(datadir, outdir):
         nfhyp_md=rd("data", ed, "nf-hypotheses.md"),
         nfto3_md=rd("data", ed, "nf-to-3.md"),
         nfto4_md=rd("data", ed, "nf-to-4.md"),
+        e3parts_md=rd("data", ed, "e3-parts.md"),
+        e3count_md=rd("data", ed, "count-proof.md"),
+        e3jsnf_md=rd("data", ed, "jetseries-nf.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -539,7 +542,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -740,6 +743,20 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="nfto3"><h2>正規形から ③（付値 ≥ s_fin）へ</h2>
 <p class="lead">③（grh は jet の付値 <code>norm_jet_minorProd_jetSeries_le</code>、compact は持ち上げ一本の付値 <code>Data.IsGoodDatum.mem_raises</code>）の証明の依存を、<b>正規形にたどり着く議論</b>（正規形の存在定理か定義に届く宣言）と、<b>それ以外の入力</b>に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。正規形の存在定理と定義は箱。「性質：」は、存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。</p>
 <div class="md">{md_block(c['nfto3_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="e3parts"><h2>③ の組み立て：正規形を持つことと勘定</h2>
+<p class="lead">③ の証明を二つの部品に分けた {TAG['der']}（<code>study/tools/e3_parts.py</code>、図は <code>decl_graph.py</code>）。grh の ③ <code>norm_jet_minorProd_jetSeries_le</code> の証明本体は 2 行で、(1) 標準データのテータ級数が正規形を持つ（<code>exists_hasNormalForm_jetSeries</code>）を取り出し、(2) 勘定（<code>norm_jet_minorProd_le_of_hasNormalForm</code>。正規形の<b>定義</b>だけを仮定にとる）を当てる。勘定の閉包には正規形の存在定理が入らない（両版）。</p>
+<ul class="how">
+<li><b>(1) 正規形を持つこと</b>（grh）：多変数の正規形 <code>exists_hasNormalForm</code> と、標準データのテータ級数が「テータ積の N 乗 × 整な級数」になること（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>、<code>Vacuum/StandardDataProducts</code>。タイトなフレーム＝整な恒等の分解を作る <code>Vacuum/TightFrames</code>・<code>ShortVectors</code> を使う）と、尺度の変更（<code>HasNormalForm.rescale</code>）を組み合わせる。</li>
+<li><b>(2) 勘定</b>（grh、<code>norm_jet_minorProd_le_of_isChargeExponent</code> の証明の注釈の三段）：<b>段 1</b> 新しい方向（<code>exists_newDirection_dvd</code>、<code>Divisibility/NullFrames</code>）：各素点・各高さで整な行列 g を取り、新しい方向の結合 Γ_e が π_p で割り切れるようにする。行列式の付値は差し引き分（v(π_p)·Σ <code>deductionTerm</code>）以下。連鎖律（<code>norm_jet_columnDetProd_subst</code>）で、元の jet と新しい変数での jet の比を出す。<b>段 2</b> 正規形の性質「零錐の上の整数性」（<code>HasNormalForm.norm_coeff_subst_le_one</code>）で、代入した級数が次数 B で整。<b>段 3</b> ルジャンドルの評価（<code>norm_jet_le_of_isHomogeneous</code>）で付値 ≥ B/(p−1) − 誤差。合わせて γ_p·B − v(π_p)·Σ deductionTerm − 誤差。最後に <code>mul_sum_deductionTerm_le</code>（差し引き分 ≤ γ_p·B − D）で、予測される整除性 D の形にする。</li>
+<li>compact では、勘定 <code>norm_schurJet_le</code> の New の部分は 6 宣言で、中身はほとんど Lib にある。</li>
+</ul>
+<div class="md">{md_block(c['e3parts_md'].split(chr(10), 2)[-1])}</div>
+<h3>(2) 勘定の証明の依存 {TAG['der']}</h3>
+<div class="md">{md_block(c['e3count_md'].split(chr(10), 2)[-1])}</div>
+<h3>(1) 正規形を持つことの証明の依存 {TAG['der']}</h3>
+<div class="md">{md_block(c['e3jsnf_md'].split(chr(10), 2)[-1]) if c['e3jsnf_md'] else '<p>この版では、評価の頂点が多変数の正規形を直接使う（上の表）。</p>'}</div>
 </section>
 
 <section id="nfto4"><h2>正規形から ④（付値 ≤ s_fin、鋭さ）へ</h2>
