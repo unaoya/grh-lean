@@ -431,18 +431,23 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 {\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う（本文では、今は段 8 の所に書いてある）。}
 
 \paragraph{前半の構造。}
-主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。グラフを上からたどる。
+主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
 \begin{enumerate}
-  \item \textbf{片側の評価（定理~\ref{thm:onesided}）は、整数 $x$ での評価（命題~\ref{prop:int}）から出る。}
-  $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$。整数部分を取る簡単な評価で、整数から実数へ移る。
-  \item \textbf{整数 $x$ での評価（命題~\ref{prop:int}）の材料は三つ。}
+  \item \textbf{主不等式（定理~\ref{thm:star}）から、系~\ref{cor:Rx} を出す。}
+  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると、系~\ref{cor:Rx}
+  \[
+    R_{d,q_0}(x) \le \varphi(q_0)\frac{(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|
+  \]
+  が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。この段階は、一つの許容データ $D$ についての話である。
+  \item \textbf{系~\ref{cor:Rx} から、整数 $x$ での評価（命題~\ref{prop:int}）を出す。}
+  系~\ref{cor:Rx} を、具体的な $x$ についての評価 $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ にする。足りないものが二つあり、それを外から持ってくる。
   \begin{enumerate}
     \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}、段 4）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。
-    \item \textbf{主不等式からの評価}（系~\ref{cor:Rx}）：$R_{d,q_0}(x) \le \varphi(q_0)(\log b)^6/m + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|$。
     \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}、段 5）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。素数定理の証明は、誤差項のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
   \end{enumerate}
-  \item \textbf{系~\ref{cor:Rx} は、主不等式からの計算。}
-  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると系~\ref{cor:Rx} が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。
+  残る第一項 $\varphi(q_0)(\log b)^6/m$ は、$m \ge \sqrt x$ と、データの大きさ $\log b \le 2x^{\varepsilon}$（系~\ref{cor:scales}）から、$x^{-1/2+6\varepsilon}$ 程度になる。
+  \item \textbf{整数から実数へ（定理~\ref{thm:onesided}）。}
+  命題~\ref{prop:int} は整数 $x$ についての評価で、定数 $C$ が付く。定理~\ref{thm:onesided} は、これを実数 $y$ についての $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$ に直すだけである（整数部分を取る簡単な評価）。新しい材料は入らない。
 \end{enumerate}
 
 \begin{center}
