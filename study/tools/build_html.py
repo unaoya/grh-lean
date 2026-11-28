@@ -240,6 +240,8 @@ def main(datadir, outdir):
         upper2e3_md=rd("data", ed, "upper-to-e3.md"),
         contract_md=rd("data", ed, "contract-upper.md"),
         young_md=rd("data", ed, "young-diagram.md"),
+        e1parts_md=rd("data", ed, "e1-parts.md"),
+        e1proof_md=rd("data", ed, "e1-proof.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -548,7 +550,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -698,6 +700,27 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <h3>縮約グラフ：① ③ と上界・下界・主不等式（辺の見方を変えて） {TAG['der']}</h3>
 <p class="lead">名前を挙げた宣言だけを残し、間の宣言を飛ばした依存（<code>study/tools/contract_graph.py</code>）。辺の見方は三つ：全部／存在を除く（定義の値の中で存在定理を choose する辺を除く）／定義の中の定理を除く。grh では、B → ③ は choose を除くと消えるが、A(a) → ③ は残る。A(a) は err_p の和の上界を、choose した値の性質（<code>choose_spec</code>）として取り出す<b>定理</b> <code>sum_divisibilityError_mul_log_le</code> を通るので、辺の見方では切れない。err_p は実際には明示的な定義 <code>allowedLoss</code> なので、書き換えれば外せるはず（未検証。<code>study/notes/refactor-ideas.md</code> の案 1 への追記 4）。compact では B は ① にも ③ にも届かない。</p>
 <div class="md">{md_block(c['contract_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="e1proof"><h2>① の証明の構造：アルキメデス的な jet の大きさ</h2>
+<p class="lead">jet の四つの評価のうち ①（jet の大きさ ≤ s_∞）の頂点の宣言の証明を、部品に分けて測った {TAG['der']}（<code>study/tools/decl_parts.py</code> と <code>study/tools/decl_graph.py</code>）。頂点は grh <code>Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code>（<code>UpperBound/Kernels/JetConjugatesAndBounds.lean:876</code>）、compact <code>Parameters.norm_jet_le_of_isAdmissibleComb</code>（<code>Rows/MemberKernels.lean:42</code>）。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
+<details open><summary>主張と、証明の四つの層</summary>
+<ol class="how">
+<li><b>主張</b>（grh）：f は整な真空の平行移動の有限和 f = Σ r_x ϱ(x) θ° で、すべての σ ∈ Aut ℂ について Σ ‖σ(r_x)‖ ≤ B（<code>IsVacuumCombination</code>）。これを有限アデールの点 g, h でヴェイユ表現 <code>pairWeil</code> で動かし、テータ関数のテイラー級数 F（尺度 c · <code>jetScale</code>）をとる。重さ κ のシューア行列の成分 Q で Q(∂)F(0) を並べた <code>schurJet κ F</code> は、どの共役 σ についても、ベクトルのグラムのノルムを高々 <code>jetSizeBound</code>(B, L, w) 倍にする。w = <code>schurGrowthExponent</code> は、図形の行の長さ l についての (l/L + log l! + l log t) の和の半分で、t = ‖σc‖²/Ω。<b>すべての共役 σ</b> について言うので、代数的な数の、すべての無限素点での大きさの評価になっている。</li>
+<li><b>一段目（根）</b>：双対性（Lib <code>sqrt_weylNormSq_le_of_dual</code>）で、行列の評価を、多項式 Q = <code>schurCoeffPoly y ξ</code> の jet のスカラーの評価に直す。二つの部品を合わせるだけで、39 行。</li>
+<li><b>二段目、部品 (a)：シューア行列の係数の増え方</b> <code>hasConjugateGrowth_schurCoeffPoly</code>。閉包は New 27・Lib 218 と小さく、Lib はほぼ <code>Lib.GLn.SchurModule</code>（シューア行列のノルム <code>weylNormSq_schur_le</code>：ノルムの二乗 ≤ ∏ ρ<sup>l</sup>、l は行の長さ）。あとは初等的な不等式 <code>sqrt_prod_pow_le_exp</code>（ρ<sup>l</sup> ≤ l! e<sup>…</sup>）。<b>ヤング図形が入るのはここ</b>（行の長さ <code>diagramWeight</code>）。図形は一般の κ（節「ヤング図形の位置」）。</li>
+<li><b>二段目、部品 (b)：一般の多項式の jet の評価</b> <code>norm_jet_le_of_isVacuumCombination</code>。Q の共役が指数的にしか増えない（<code>HasConjugateGrowth</code>）なら jet は小さい。f を平行移動の和に展開し、有限の点でのヴェイユ作用は「1 のべき根倍 × 平行移動」（Lib <code>pairWeil_apply</code> など）なので、平行移動一つの評価に帰着する。閉包の大部分（New 221・Lib 2805）はこちら。</li>
+<li><b>三段目：コーシーの評価</b> <code>norm_jet_translate_le</code>。共役した jet をガウス積分で書き（<code>map_jet_eq_integral</code>、Lib のフォック模型 <code>jet_jetSeries_eq_theta</code>・<code>theta_integrated</code>）、多項式の増え方 e<sup>LR</sup> と真空の e<sup>−|y|²/2</sup> を掛けて e<sup>−R</sup> にして積分する。解析の部分そのものは小さい（この部品だけの New は数個）。</li>
+<li><b>四段目：jet のガロア共役と真空の大きさ</b>（閉包の大部分はここ）。<code>exists_isJetConjugation</code>：σ について σ 半線形な写像 Λ があって、σ(F の jet) = (ΛF の jet)（素点の名前を付け替え、尺度を t に）。CM 理論（Lib <code>Shimura.Uniformisation</code>、<code>CM.ConjugateCurve</code>、<code>Weil.DualPair.GaloisLaw</code>）から、<code>exists_isJetConjugate_translates</code>（<code>Derivatives/Vacuum/IntegralVacuum</code>）を通して来る。<code>IsJetConjugation.norm_map_intVacuum_le</code>：整な真空の平行移動の Λ による像は e<sup>M</sup> 以下（M = <code>constantBound</code> · (q₁ · 階数 + 1)²）。整な真空の共役の大きさ <code>norm_gal_intVacuum_le</code> と、定符号の空間での真空の評価 <code>norm_omega_vac_le</code> から。</li>
+<li><b>compact</b>：一つの補題（47 行）が、一般の多項式の jet の評価とシューア jet の評価を ∧ で両方述べ、grh の (a)(b)、三段目を中に書き込む。ガロア共役と真空の大きさは <code>exists_semilinear_isJetConjugate</code>（<code>Curve/ConjugatesOfJets.lean:157</code>、Lib <code>CM.Reciprocity.SemilinearWeilLaw</code> の <code>semilinear_intertwines_weil</code>）にまとめてある。閉包は New 107・Lib 2147。</li>
+<li><b>まとめ</b>：① は「代数の部分（jet のガロア共役が CM 理論で再び CM テータ関数の jet になる、真空の共役の大きさ）」の上に「解析の部分（ガウス積分によるコーシーの評価）」と「組合せの部分（シューア行列の係数の増え方、行の長さ）」を乗せた形。重いのは代数の部分で、解析と組合せは薄い。これが正しい読みかどうかは、数学の文書でまだ確かめていない {TAG['ai']}。</li>
+</ol>
+</details>
+<h3>部品ごとの大きさ</h3>
+<p class="lead">「この部品だけ」は、同じ段のほかの部品の閉包に入らない宣言。</p>
+<div class="md">{md_block(c['e1parts_md'].split(chr(10), 2)[-1])}</div>
+<h3>New の部分の依存の図</h3>
+<div class="md">{md_block(c['e1proof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="young"><h2>ヤング図形の位置</h2>
