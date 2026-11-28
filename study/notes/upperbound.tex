@@ -54,6 +54,8 @@
 \medskip
 上界の不等式（定理 A・B）を、jet の評価 ①（アルキメデス的な大きさ $\le s_\infty$）と ③（$p$ 進の付値 $\ge s_{\mathrm{fin}}$）から出す所を整理する。今は ③ の側（整除性）を中心に書き、特に誤差項 $\mathrm{rem}$ がどこで出てくるかを追う。① の側は \texttt{mainineq-grh.pdf} の上界の節に概要がある。③ そのものは \texttt{estimate3.pdf}、正規形は \texttt{normalform.pdf}。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写した。依存の図は HTML の節「上界の不等式と ③ の間」（\src{study/report/index.html}）。「\interp」の所は私の理解で、確かめていない。
 
+\paragraph{要点。}③ と上界の間で一番大事なのは、定理「衝突だけが失う」（\lean{le_divisibilityBound}、節「③ の側の橋」の (2)）である。③ が与える予測される整除性 $D$ は、重さの図形の列と、相手の素点 $-p^e\tau$ の列の数で書かれた量（表現論の量）で、この定理がそれを素数の和の言葉の $\mathrm{gain}_p$（重さ $\kappa$ と素数の冪 $p^e$ で書かれた量）に翻訳する。誤差項 $\mathrm{rem}$ に入る「実際の素数の和」$s_{\mathrm{fin}}(a, \tau)$ は、この翻訳の長い行の項から来る。三つの上界の不等式から ③ への依存の道はすべて、この定理を使う合成持ち上げの整除性（\lean{exists_err_gaugeLe_compositeLift}）の一点を通る。ただし ③ の中身（整除性）を使うのは A(b) だけで、A(a) は $\mathrm{err}_p$ の大きさだけ、B は定義を経由するだけ（節「全体の形」の表）。
+
 \tableofcontents
 
 \section{ゴール：上界の三つの不等式}
@@ -85,6 +87,16 @@ $s \in t$ と整な源の形式 $\varphi$ からの目標の形式 $s\mathfrak{p
 \end{theorem}
 \leanat{New/Reduction/ShortAndEnough.lean:443}（\lean{enough_forms}）
 
+\paragraph{上界は一つの不等式で、三つの定理はその材料。}数学としては、上界は次の一つの主張である。
+\begin{quote}
+目標の空間の次元 $d$ について、一次独立な $n \ge (1 - 4/b^2)\,d$ 個の整な目標の形式があって、余体積 $\le \exp\bigl(n(\mathrm{main} - m\,\mathrm{rem} + \text{誤差})\bigr)$、指数 $\le \delta$（$\delta$ は小さい）。
+\end{quote}
+A(a)（一本一本が短い。ハダマールで余体積の上界になる）、A(b)（指数が小さい）、B（十分な本数がとれる）は、その三つの材料。これを下界 $d(\mathrm{main} - 3\cdot\text{誤差}) \le \text{余体積} + 2\cdot\text{指数}$ と比べて $\mathrm{main}$ が消え、$m\,\mathrm{rem} \le \text{誤差}$（主不等式）が出る。
+\begin{itemize}[leftmargin=*]
+\item compact では、この一つの不等式が補題 \lean{Data.exists_family_covolumeSq_le}（\src{New/Endgame/LongForms.lean:78}）になっていて、主不等式の証明はそれと下界を比べるだけ。
+\item grh では一つの宣言になっていない。主不等式 \lean{star_inequality} の証明の中で、A(a)・A(b)・B を使って族を選び、余体積と指数に直す（\lean{covolumeLe_of_normSqAt_le} など）。三つへの分け方は、材料の違い（① を使う A(a)、③ を使う A(b)、張る理論の B）に沿っている。
+\end{itemize}
+
 \section{全体の形：大きさと整除性の差し引き}
 
 正規化したポアンカレ写像には、整除性の分だけ割る定数 $c_B$ が掛かっている（\lean{normalizedPoincare}、\lean{invGainFactor}）：
@@ -100,12 +112,29 @@ $l$ は $x_1$ より小さい分解しない素数とレベル $N$ を動く（\
  & ① の側（大きさ） & ③ の側（整除性） \\
 \midrule
 何を示すか & 合成持ち上げの大きさ $\le \exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ & 合成持ち上げは各 $p$ で $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れる \\
-効く所 & A(a)：$c_B$ で割ると大きさが $2\sum g_l\log l$ だけ減る & A(a)・A(b)：$c_B$ で割っても整のまま（失う分 $\mathrm{err}_p$ は指数に回る） \\
+効く所 & A(a)：$c_B$ で割ると大きさが $2\sum g_l\log l$ だけ減る & A(b)：$c_B$ で割っても整のまま（失う分 $\mathrm{err}_p$ は指数に回る） \\
 誤差項との関係 & 長い行の大きさ $s_\infty(a)$ を、レベル $N$ で\textbf{期待値} $s_{\mathrm{main}}$ にそろえる & 長い行の\textbf{実際の}整除性 $s_{\mathrm{fin}}(a, \tau)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-差し引き（大きさ $-$ 整除性）で、ほかの行から $\mathrm{main}$、長い行から $-m\,\mathrm{rem}$ が残る（\lean{mainAmount_sub_add_two_mul_sum_gain}、節~\ref{sec:rem}）。
+差し引き（大きさ $-$ 整除性）で、ほかの行から $\mathrm{main}$、長い行から $-m\,\mathrm{rem}$ が残る（\lean{mainAmount_sub_add_two_mul_sum_gain}、節「rem がどこで出てくるか」）。
+
+\paragraph{① と ③ は、どの定理に効くか（依存と証明で確かめた）。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+ & ①（大きさ） & ③（整除性） \\
+\midrule
+A(a) 短い形式 & \textbf{使う}：合成持ち上げの大きさ（\lean{weylNormSq_compositeLift_le}） & \textbf{中身は使わない}。$c_B$ の大きさ（\lean{log_invGainFactor_le}）で、$\mathrm{err}_p \ge 0$ と $\sum\mathrm{err}_p\log p \le fa(\log b)^3$（定理~\ref{thm:err} の (a)(c)）だけを使う \\
+A(b) 指数 & 使わない & \textbf{使う}：$c_B$ で割っても整（\lean{normalizedPoincare_mem_integralVectors}）と、失う分による指数（定理~\ref{thm:err} の (d)、\lean{exists_colengthDvd_gaugeLe_divisibilityError}） \\
+B 十分な形式 & 使わない & 使わない（定義の中の $c_B$ を経由して依存に入るだけ。定義の中の定理への辺を除くと届かない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{thm:err} 全体から choose で取り出された値（\lean{divisibilityError}）なので、性質 (c) を使うだけでもその証明全体が依存に入るから。実際には、定理~\ref{thm:err} の証明は $\mathrm{err}_p$ として明示的な定義 \lean{allowedLoss}（分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$）を与えていて、(a)(c) は ③ を使わずに示されている（\lean{allowedLoss_nonneg}、\lean{sum_allowedLoss_mul_log_le}）。$\mathrm{divisibilityError}$ を $\mathrm{allowedLoss}$ に置き換えれば、A(a) と B の依存から ③ が外れるはず。書き換えの案は \texttt{refactor-ideas.md} の「案 1 への追記 4」に記録した（実施しない）。
+
+\paragraph{rem の数値と、その根拠。}$\mathrm{rem}$ が式として現れるのは A(a)：① の大きさの評価 $\exp(B + \mathrm{main} - m\,\mathrm{rem} + 2\sum\mathrm{gain}_p\log p + \cdots)$ を $c_B$ で割ると、$2\sum\mathrm{gain}_p\log p$ が消えて $\mathrm{main} - m\,\mathrm{rem}$ が残る。ここで使う $\mathrm{gain}_p$ は素数の和で書かれた\textbf{定義}。$c_B$ で割ってよい（形式が格子の中に残る）ことを保証するのは A(b) で、合成持ち上げが本当に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れること（③ と、定理「衝突だけが失う」）を使う。つまり \textbf{rem の数値は A(a)（① と $c_B$ の算数）に出て、その数値が意味を持つ根拠は A(b) の ③}。
 
 \section{③ の側の橋}\label{sec:bridge}
 
@@ -164,7 +193,7 @@ $p < x_1$ が分解しないとき、整な源の形式 $v$ について、$m$ �
 \subsection{(6) 上界の不等式へ}
 $\mathrm{err}_l$ を定理~\ref{thm:err} から choose したもの（\lean{divisibilityError}）から $g_l$ と $c_B$ を作り、$s\mathfrak{p}$ を定める。
 \begin{itemize}[leftmargin=*]
-\item A(a)：$c_B$ の大きさ（\lean{log_invGainFactor_le}）。$c_B$ で割ると大きさが $2\sum g_l\log l$ 減り、①の側の $2\sum\mathrm{gain}_p\log p$ と打ち消し合う。
+\item A(a)：$c_B$ の大きさ（\lean{log_invGainFactor_le}。$\mathrm{err}_p$ の (a)(c) だけを使う）。$c_B$ で割ると大きさが $2\sum g_l\log l$ 減り、①の側の $2\sum\mathrm{gain}_p\log p$ と打ち消し合う。
 \item A(b)：$c_B s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
 \item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して橋に入る（B の数学は $c_B$ の値を使わない。\interp）。
 \end{itemize}
@@ -172,7 +201,7 @@ $\mathrm{err}_l$ を定理~\ref{thm:err} から choose したもの（\lean{divi
 \section{rem がどこで出てくるか}\label{sec:rem}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{③ の側（実際の素数）}：定理~\ref{thm:only} で、各持ち上げの整除性が $\mathrm{gain}_p/m$ 以上になる。$\mathrm{gain}_p$ の a-place の部分 $m\sum_{\tau\in\Phi_a}s_p(a, \tau)$ が長い行の整除性。素数について足すと
+\item \textbf{③ の側（実際の素数。A(b) で使う）}：定理~\ref{thm:only}（衝突だけが失う。\textbf{ここが要}）で、各持ち上げの整除性が $\mathrm{gain}_p/m$ 以上になる。図形の列の勘定が、ここで素数の和に翻訳される。$\mathrm{gain}_p$ の a-place の部分 $m\sum_{\tau\in\Phi_a}s_p(a, \tau)$ が長い行の整除性。素数について足すと
 \[
   2\sum_{p} \mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(\kappa(\tau), \tau)
 \]

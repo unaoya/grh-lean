@@ -67,6 +67,16 @@ choose で作る定義（上の一覧）とは別に、**定理の主張が ∃ 
 
 **案（記録だけ。今は実施しない）**：c を与える式（または F とフーリエ反転の定数）を定義に起こし、「値が整」「共役が有界」を定理にする（型 12）。辞書は真空の展開の部品でも同じ θ の積（`exists_isResolutionProduct_of_isTightFrame`）を使うので、二つを共通の定義にまとめられるかも見る。**危ない所**：`vacuumBoundConst`（共役の上界の定数）は s によらない一つの定数として choose されている。定義に起こすときは、s ごとの c と、s によらない上界とを分けて扱う必要がある（推測）。
 
+### 案 1 への追記 4：`divisibilityError`（A(a) が ③ に依存して見える原因、2026-11-28、grh）
+
+**どこにあるか**：`New.Data.divisibilityError`（`New/Reduction/ShortAndEnough.lean:39`）は、`exists_err_gaugeLe_compositeLift`（`New/UpperBound/Divisibility/LocalDivisibility.lean:482`、合成持ち上げの整除性）を choose した err_p。そこから c_B の指数 `gainExponent`、c_B `invGainFactor`、正規化したポアンカレ写像 `normalizedPoincare` を作る。
+
+**何が問題か**：上界の三つの定理 A(a)・A(b)・B のうち、③（標準データの jet の評価）の中身（整除性、定理の性質 (d)）を使うのは A(b) だけ。A(a) は c_B の大きさ（`log_invGainFactor_le`）で err_p ≥ 0 と Σ err_p log p ≤ fa(log b)³（性質 (a)(c)）しか使わず、B は定義の中の c_B を経由するだけ。それでも err が定理全体から choose されるので、依存の上では A(a) と B も ③ に届く（`study/data/grh/upper-to-e3.md`、`study/notes/upperbound.pdf`）。
+
+**値の作られ方**：`exists_err_gaugeLe_compositeLift` の証明は err として明示的な定義 `allowedLoss`（`New/UpperBound/Size/Estimates.lean:316`。分解しない p < x₁ で 2·loss p、レベル N で 2mfb、ほかで 0）を与えている（`refine ⟨D.allowedLoss, D.allowedLoss_nonneg, …, D.sum_allowedLoss_mul_log_le, …⟩`、注釈「The errors are the allowed losses」）。性質 (a)(c) は `allowedLoss_nonneg`・`sum_allowedLoss_mul_log_le`（同じファイル 322・342 行）で、③ を使わない。
+
+**案（記録だけ。今は実施しない）**：`divisibilityError` を `allowedLoss` に置き換える（定義の choose をやめる）。定理は「err = allowedLoss で (d) が成り立つ」形に書き直す。そうすると、A(a) と B の依存から ③（とその下の正規形・辞書・勘定）が外れ、「① は A(a)、③ は A(b)、B はどちらも使わない」が依存グラフでも見えるはず（推測。書き換えていない）。
+
 ## 案 2　`Data.finrank_rows_ne_zero` を、filling 定理を使わずに証明する
 
 **根拠**
