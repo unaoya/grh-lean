@@ -225,6 +225,7 @@ def main(datadir, outdir):
         jet2bounds_md=rd("data", ed, "jet-to-bounds.md"),
         jetgraph_md=rd("data", ed, "jet-estimates-graph.md"),
         nfusers_md=rd("data", ed, "normal-form-users.md"),
+        nfproof_md=rd("data", ed, "normal-form-proof.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -533,7 +534,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -711,6 +712,11 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <h3>⓪ 正規形を使う評価 {TAG['der']}</h3>
 <p class="lead">正規形・フロベニウス合同のモジュールにある宣言ごとに、それを閉包に含む評価を調べた（<code>study/tools/normal_form_users.py</code>）。①・②は正規形の宣言を一つも使わず、⓪ と共有するのはデータ・体・素点の定義だけ。③・③′・④ は ⓪ の閉包を丸ごと含む（両版）。⓪ は分解しない素数での p 進の主張なので、p 進の整除性を数える ③・④ に要り、アルキメデス的な大きさを測る ①・② には要らない {TAG['ai']}。正規形の正確な主張は <code>study/notes/normalform.pdf</code>。</p>
 <div class="md">{md_block(c['nfusers_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="nfproof"><h2>正規形（⓪）の証明：一変数の場合</h2>
+<p class="lead">正規形の主張（<code>study/notes/normalform.pdf</code>）は、まず一つの曲線（一変数）で示し、恒等の分解で多変数に広げる。ここは一変数の場合の依存 {TAG['der']}（<code>study/tools/decl_graph.py</code>）。grh では命題 6 <code>CMLattice.exists_exponent_tsum</code>（<code>Derivatives/FormalGroup/Exponent.lean</code>）で、証明はファイルの注釈どおり四段：(1) 平均で −log θ の次数 ≡ p+1 (mod q_p−1) の部分 g♭ を取り出し、残りの exp は整、(2) フロベニウス合同から指数 Ξ₁ = −g♭(ϖz)/c_ϖ の関数方程式、(3) それを次数ごとに解いて Ξ₁ ≡ λY<sup>p+1</sup>（惰性）、(4) λ が単元。尺度 ϖ と Y ≡ Σ z<sup>q<sup>j</sup></sup> は Lib の <code>exists_scaled_formalParam</code> から来る。compact では対応する補題 <code>CMLattice.exists_formal_parameter</code>（<code>Curve/FormalParameter.lean</code>）の New の部分は 4 宣言だけで、フロベニウス合同などは Lib（<code>Lib.CM.LocalHeight</code>）にある。</p>
+<div class="md">{md_block(c['nfproof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jet2bounds"><h2>jet の評価から上界・下界へ</h2>
