@@ -9,6 +9,7 @@ on:
       - study/site/**
       - study/report/index.html
       - study/notes/*.pdf
+      - study/notes/archive/*.pdf
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -31,10 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble the site
         run: |
-          mkdir -p _site/report _site/notes
+          mkdir -p _site/report _site/notes/archive
           cp -R study/site/. _site/
           cp study/report/index.html _site/report/
           cp study/notes/*.pdf _site/notes/
+          cp study/notes/archive/*.pdf _site/notes/archive/
           touch _site/.nojekyll
           find _site -type f | sort
       - uses: actions/configure-pages@v5

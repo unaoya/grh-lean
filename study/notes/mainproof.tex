@@ -1,0 +1,147 @@
+% 主不等式の証明：テータ持ち上げを中心に（grh 版）。構成を決めてから、章ごとに少しずつ加筆する。
+% コンパイル：このフォルダで latexmk mainproof.tex
+% 元にする古い文書は archive/ にある（各章の冒頭のコメントに、抜き出す元を書いた）。
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean（\src{#1}）：}}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+
+\title{主不等式の証明\\[2pt]\large テータ持ち上げを中心に（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年11月28日から}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
+
+\medskip
+主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。対象は grh 版（\src{grh/src}、コミット \lean{72fead1}）だけ。主不等式からリーマン予想までは別の文書 \texttt{endgame-grh.pdf}。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{書き方}：本文は数学の言葉で流れが読めるように書き、Lean は宣言の名前と場所を添える。Lean のコードを引くのは主な定理だけ。長い証明の流れは付録に回す。「\interp」の所は筆者の理解で、確かめていない。
+\item \textbf{書いている途中}：構成を先に決めて、章ごとに少しずつ加筆している。枠で「これから書く」とある所は、まだ書いていない。
+\item \textbf{元の文書}：これまでの文書（大枠、主不等式の仕組み、正規形、① と ③ の主張、上界、テータ持ち上げと jet の評価）は \src{study/notes/archive/} に移した。この文書は、そこから内容を抜き出して書き直す。Lean のコードの分析（依存の図と表）は HTML（\src{study/report/index.html}）にある。
+\end{itemize}
+
+\tableofcontents
+
+% ---------------------------------------------------------------------------
+\section{目標と全体の形}
+% 抜き出す元：archive/thetalift-jets（枠組み、比べる、打ち消しは不等式で）、archive/mainineq-grh（主不等式、定理 A・B・C、ねじれた格子、組み立て）
+
+主不等式の主張と、証明の全体の形を述べる。
+\todo{主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$ の主張と記号。目標の形式の空間を格子と見ること（長さも整も、テータ持ち上げで移した先で測る）。上界（作った形式は短い）と下界（整な形式の族は短すぎない）を比べると、主項 main が消えて rem が残ること。後の章への案内。}
+
+% ---------------------------------------------------------------------------
+\section{テータ持ち上げ}
+% 抜き出す元：archive/upperbound（持ち上げとは何か）、archive/thetalift-jets（テータ持ち上げとは、核の成分は jet、有限和と繰り返し）、HTML の節「テータ持ち上げの位置」
+
+この証明の中心の道具であるテータ持ち上げを、Lean の定義に沿って述べる。
+\todo{定値ユニタリ群の代数的保型形式（有限個の値で決まる、ワイル加群に値を取る関数）。テータ核（データの空間とヴェイユ表現、\lean{jetMap}）。核の行列がシューア jet であること。持ち上げ（有限和。行列の掛け算の形）。鎖、ひねり。核の持ち上げが本物のテータ持ち上げであること（Lib の定理）。}
+
+% ---------------------------------------------------------------------------
+\section{三種類の持ち上げと四角形}
+% 抜き出す元：archive/thetalift-jets（三種類と共通の核、X と Y：回り道の正体）、archive/mainineq-grh（シーソー恒等式）、HTML の節「テータ持ち上げの位置」
+
+証明で使う持ち上げの種類と、その間の関係を述べる。
+\todo{格子を定義する鎖（$Y_0 \to Y_m$）、上界で評価する鎖（$X_0 \to X_m$、定値）、下界で使う階数 1 の持ち上げ（$U(1)$ から。ノルムが $L$ 値）。空間 $X_j$、$Y_j$。シーソー恒等式（四角形の可換性）。なぜ上界は定値の側に回り道をするか。コードにあるほかの持ち上げ（補助形式の核など）。}
+
+% ---------------------------------------------------------------------------
+\section{jet の評価}
+% 抜き出す元：archive/estimate1（① の主張と四つの段、F と jet の意味、平行移動、σ = 1 の評価）、archive/estimate3（③、辞書、勘定）、archive/normalform（正規形）、HTML の節「② の証明の構造」「④ の証明の構造」
+
+持ち上げの核の成分であるテータ関数の jet を、無限素点と有限素点で、上からと下から評価する。
+\todo{設定：テータ関数、テイラー級数、jet、平行移動、二種類のテータ関数（ヴェイユ表現の側と、CM 楕円曲線のテータ関数の積）。四つの評価の表。}
+
+\subsection{無限素点：① 大きさの上界}
+\todo{主張。四つの段（双対性、シューア行列の係数の増え方、平行移動一つのコーシーの評価、jet のガロア共役と真空の大きさ）。$\sigma = 1$ の評価と、一般の $\sigma$ への移し方。なぜ共役と CM 理論がいるか（積公式）。}
+
+\subsection{無限素点：② 大きさ ＝ $L$ 値}
+\todo{主張。正規化、ガロア共役、ラリスの内積公式。$s_\infty$ の出どころ（hook 数と尺度）。}
+
+\subsection{有限素点：⓪ 正規形}
+\todo{主張（一変数と多変数）。各部分の $p$ 進の大きさ。証明の流れは付録。}
+
+\subsection{有限素点：③ 付値の下界}
+\todo{主張（勘定、標準データの jet、持ち上げ一本）。辞書と勘定。① と ③ のテータ関数の関係、シューア jet と小行列式の積。}
+
+\subsection{有限素点：④ 鋭さ}
+\todo{主張。曲線への帰着、一つの曲線での鋭さ。}
+
+% ---------------------------------------------------------------------------
+\section{上界}
+% 抜き出す元：archive/upperbound（三つの不等式、全体の形、③ の側の橋、① の側の橋、共通点、rem）、archive/mainineq-grh（定理 B の中身）
+
+上の鎖の持ち上げの評価から、上界の不等式（定理 A(a)・A(b)・B）を出す。
+\todo{持ち上げ一本 → 鎖 → 合成持ち上げ。大きさの側（①）と整除性の側（③）の共通の骨組み。ヤング図形と長い行。衝突だけが失う。例外的な素数。正規化の因子 $c_B$。A(a)・A(b)。B（張る理論）の概要。}
+
+% ---------------------------------------------------------------------------
+\section{下界}
+% 抜き出す元：archive/mainineq-grh（下界の中身、主項の出どころ、良いひねり）、archive/thetalift-jets（下界）、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」「ガロア表現はどこから入るか」
+
+ひねり付きの格子の体積の下界（定理 C）を述べる。
+\todo{ひねり付きの格子。素数ごとにひねりを一つ（積公式）。四つの入力（補助形式、ひねりの族、単射性、比の高さ）。良いひねりの存在（ガロア表現、セルマー群）。$L$ 値の比の高さ：無限素点は ②、有限素点は ④（試験形式との対）。下界で ① を使う二つの道。}
+
+% ---------------------------------------------------------------------------
+\section{主不等式}
+% 抜き出す元：archive/mainineq-grh（組み立て）、archive/upperbound（rem がどこで出てくるか）、archive/thetalift-jets（なぜ main が打ち消し rem が残るか）
+
+上界と下界を比べて主不等式を出す。
+\todo{組み立て（定理 A・B・C とハダマール）。rem が式として現れる所と、その根拠。rem が誤差項 $R_q$ になる仕組み（素点の類と重さの選び方）。main が消える理由。}
+
+% ---------------------------------------------------------------------------
+\section{道具の位置}
+% 抜き出す元：HTML の節「ヤング図形の位置」「テータ持ち上げの位置」「ガロア表現はどこから入るか」、archive/mainineq-grh（上界が使う既知の理論、数論幾何の塔）
+
+証明の中で、主な道具と既知の理論がどこで使われるかをまとめる。
+\todo{ヤング図形（特定の図形と一般の図形）。テータ持ち上げの種類。既知の理論（Lib）：ヴェイユ表現、CM 理論、ラリスの内積公式、ガロア表現など。choose で作られた定義。}
+
+% ---------------------------------------------------------------------------
+\section{まだ読んでいない所}
+
+\todo{章ごとの、読んでいない証明と確かめていない解釈の一覧。}
+
+\appendix
+\section{付録：長い証明の流れ}
+\todo{正規形の一変数の証明の流れ、辞書の構造、③ の勘定の三段など、本文に入れると長いもの。}
+
+\end{document}
