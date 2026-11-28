@@ -304,7 +304,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
 \]
-（a-places）とする。$\#\Phi_a = \mathrm{towerDeg}(s) = q_1/q_0$、$f = \varphi(q_0)\,\#\Phi_a$。整数 $n$ の類の素点を $n$ と書き、$n\sigma$ は群 $\Phi$ での積（$n$ が $q_1$ と素でなければ単位元）。
+とする。Lean の名前は \lean{aPlaces}（a-places）。添字の $a$ は名前の一部で、あとで出てくる数 $a = xb$ とは別である（$\Phi_a$ は $a$ によらない。同じく、定義~\ref{def:data} の $\Phi_b$ の $b$ も名前）。$\#\Phi_a = \mathrm{towerDeg}(s) = q_1/q_0$、$f = \varphi(q_0)\,\#\Phi_a$。整数 $n$ の類の素点を $n$ と書き、$n\sigma$ は群 $\Phi$ での積（$n$ が $q_1$ と素でなければ単位元）。
 \end{definition}
 \leanat{New/Reduction/Data/FieldsAndPlaces.lean:110, 195; New/Reduction/Data/AdmissibleData.lean:191, 238}
 
@@ -323,7 +323,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 構造体 \lean{New.Data P}（フィールド \lean{natX}、\lean{natX₁}、\lean{natB}、\lean{m}、\lean{r}、\lean{towerExp}、\lean{bPlaces}、\lean{weight}、\lean{levelPrime}、\lean{piMBar}、\lean{N}、\lean{piN} と、その条件）。
 
 \begin{definition}[素数の和と総誤差、\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}]\label{def:rem}
-許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$ として
+許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- \kappa(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
   s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log\kappa(\tau) + c_{d,1} \Bigr),\\
