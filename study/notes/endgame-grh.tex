@@ -351,10 +351,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \end{theorem}
 \leanat{New/Reduction/MainInequality.lean:87}
 
-\begin{remark}
-ファイルの冒頭のコメントによれば、一つの格子の余体積（指数で補正したもの）を両側から評価する：
-$\mathrm{mainAmount} \le (V+2\delta)/\dim \le \mathrm{mainAmount} - (n/\dim)\,m\,\mathrm{rem}$（誤差を除く）。上の評価は定理 A（\lean{span_short_integralRamified_eq_top}、\lean{indexLe_normalizedPoincare}）と定理 B（\lean{enough_forms}）、下の評価は定理 C（\lean{integral_forms_long}）。主項が消えて $m\,\mathrm{rem}$ が誤差で抑えられる。本書は証明に立ち入らない。
-\end{remark}
+主不等式の証明は、別の文書「主不等式の証明——テータ持ち上げを中心に」で解説する。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
 
 \begin{remark}[大きさ]
 一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均の誤差は $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
