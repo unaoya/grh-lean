@@ -1720,8 +1720,21 @@ $V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\
 \item 指数が $\delta$ 以下：$\delta$ は、族を整な保型形式に直すのに要る分母の大きさの対数（素数 $l$ ごとの $e_l\log l$ の和）の上界である。族が整な保型形式に近ければ、小さく取れる。
 \end{itemize}
 
+\paragraph{有限群 $\bar{\mathsf G}$ と、正規化したポアンカレ写像 $s\mathfrak{p}$。}\label{sec:finitegroup}
+上界の三つの定理には、有限群の元 $s$ が出てくる。この有限群は
+\[
+  \bar{\mathsf G} = \prod_{w} \mathrm{GL}_r(\mathbb{F}_w)
+\]
+である（\lean{chosenGL}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:341}）。$w$ は、データの二つのレベルの素数 $p_0$、$p_1$ の上にある $E$ の有限素点のうち、選んだもの（$\pi_M$ を割るもの。\lean{ChosenPlace}）を動く。$\mathbb{F}_w$ は $w$ の剰余体、$r$ は目標の階数である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{作用}：$\bar{\mathsf G}$ は、$Y_0$ の上の保型形式のうち、これらの素点で主合同部分群のレベルを持つものの空間に作用する（\lean{principalRep}）。元 $s$ は、整な持ち上げによる右平行移動で作用する。
+\item \textbf{良い部分}：群環 $\mathbb{C}[\bar{\mathsf G}]$ のべき等元 $e_0$ の像を、良い保型形式という（\lean{goodForms}）。\textbf{目標の保型形式}とは、$Y_0$ の上の良い保型形式のことである（\lean{targetForms}）。
+\item \textbf{正規化したポアンカレ写像}：源の保型形式 $\varphi$ に対し、$\mathfrak{p}\varphi = c_B\,c_{ss}^{-1}\,\#\bar{\mathsf G}\cdot e_0\,\mathcal{P}\varphi$ と置く（$\mathcal{P}$ はポアンカレ写像、$c_{ss}$ はシーソー恒等式の定数、$c_B$ は整除性の分だけ割る定数。\ref{sec:ubshape}）。$s\mathfrak{p}\varphi$ は、これを $s \in \bar{\mathsf G}$ で平行移動した目標の保型形式である（\lean{normalizedPoincare}、\lean{coe_normalizedPoincare}）。
+\end{itemize}
+この群が要るのは、定理 B のためである。一つの写像 $\mathfrak{p}$ の像だけでは、目標の空間を張れない。$\bar{\mathsf G}$ の少数の元 $s \in t$ による平行移動 $s\mathfrak{p}$ の像を合わせて、目標の空間のほとんどを張る。
+
 \paragraph{「短い」の意味。}\label{sec:short}
-上界で作るのは、短い保型形式である。源の保型形式 $\varphi$ が\textbf{短い}とは、$\varphi$ が整で（すべての素数 $l$ と $l$ 進の埋め込みで）、\emph{すべての}像 $s\mathfrak{p}\varphi$（$s$ は有限群のすべての元、$s\mathfrak{p}$ は正規化したポアンカレ写像）と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+上界で作るのは、短い保型形式である。源の保型形式 $\varphi$ が\textbf{短い}とは、$\varphi$ が整で（すべての素数 $l$ と $l$ 進の埋め込みで）、\emph{すべての}像 $s\mathfrak{p}\varphi$（$s$ は有限群 $\bar{\mathsf G}$ のすべての元）と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
   \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)
 \]
