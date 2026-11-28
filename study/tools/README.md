@@ -56,6 +56,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `decl_parts.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明を、直接使う New の定理（部品）ごとに測る（閉包、その部品だけが届く宣言、直接使う Lib の定理）。`--expand` で部品の部品。例：①（`e1-parts`） |
 | `e1_layers.py` | `data/<版>/e1-layers.md` | ① の証明の四つの層の主な宣言だけを残した縮約グラフ。種類（代数・解析・組合せ）の色と、閉包の Lib のフォルダの数 |
 | `theta_links.py` | `data/grh/theta-links.md` | ① と ③ が、ヴェイユ表現の側のテータ関数と CM 曲線のテータ関数の積をどうつなぐか（辞書を使うか、テータ積のベクトルを使うか）。閉包の表と縮約グラフ |
+| `size_vs_div.py` | `data/<版>/size-vs-div.md` | 上界で ① を使う大きさの側と ③ を使う整除性の側が共有する道具、片方だけの道具、合流点、縮約グラフ |
 | `dictionary_structure.py` | `data/grh/dictionary-structure.md` | 辞書（標準データのテータ級数 = θ の積 × 整な級数）の部品ごとの大きさと、その部品だけが届く Lib |
 | `e3_parts.py` | `data/<版>/e3-parts.md` | ③ の証明を「正規形を持つこと」と「勘定」に分け、大きさを数える |
 | `hypothesis_uses.py` | `data/<版>/nf-hypotheses.md` | 一変数の正規形の仮定（d ≡ 7 mod 8、CM 格子のフィールド）を直接使う宣言 |

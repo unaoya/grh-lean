@@ -244,6 +244,7 @@ def main(datadir, outdir):
         e1proof_md=rd("data", ed, "e1-proof.md"),
         e1layers_md=rd("data", ed, "e1-layers.md"),
         thetalinks_md=rd("data", ed, "theta-links.md"),
+        sizediv_md=rd("data", ed, "size-vs-div.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -552,7 +553,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -742,6 +743,18 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['e1parts_md'].split(chr(10), 2)[-1])}</div>
 <h3>New の部分の依存の図</h3>
 <div class="md">{md_block(c['e1proof_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="sizediv"><h2>上界での大きさの側（①）と整除性の側（③）：共有する道具と合流点</h2>
+<p class="lead">① と ③ は、同じ合成持ち上げの、すべての無限素点での大きさと、各素数での整除性に使われる。上界の不等式に至るまでに、二つの側が同じ道具を使うのか、違う道具を使うのかを比べた {TAG['der']}（<code>study/tools/size_vs_div.py</code>）。大きさの側は grh <code>weylNormSq_compositeLift_le</code>（compact <code>weylNormSq_Bmu_le</code>）、整除性の側は grh <code>exists_err_gaugeLe_compositeLift</code>（compact <code>exists_indexDvd_Bmu_divisible</code>）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。</p>
+<ul class="how">
+<li><b>対象は同じ</b>：シーソー恒等式（<code>exists_lowerChain_poincare_eq</code>）で、下の鎖の持ち上げ（ポアンカレ級数を通したもの）が合成持ち上げ <code>compositeLift ϑ Ψ φ</code> に等しくなる。大きさも整除性も、この合成持ち上げについて述べる。</li>
+<li><b>枠組みの道具は共有</b>（grh：大きさの側 233 宣言のうち 182）：合成持ち上げの対象（鎖 <code>chain</code>、貼り合わせ、Y への制限、分岐）、鎖のデータを真空の平行移動の和に展開する部分（<code>ChainDatumExpansion</code>）、鎖を持ち上げの核の積の和に書く <code>sum_chain_eq_sum_kernelProduct</code>、ヤング図形 <code>columnCount</code> と重さ。どちらも「合成持ち上げを一本ずつの核の積の和に展開し、各核に一本の評価（① か ③′）を当てる」形。</li>
+<li><b>仕上げの道具は違う</b>：大きさの側だけのもの（約 50）は数の帳簿付け（核の評価を掛け合わせる、類数、Stirling で行の大きさを整理）。整除性の側だけのもの（約 900）は、単因子の理論（<code>ElementaryDivisors</code>）、印を付けた素数でのヘッケ作用素、持ち上げの法則の mod N 版、衝突の勘定で、例外的な素数と衝突を扱うために大きい。</li>
+<li><b>合流点は A(a)</b>（grh <code>span_short_integralRamified_eq_top</code>、compact <code>short_forms</code>）：両方の側に依存する極小の宣言。写像 𝔭 = <code>normalizedPoincare</code> は正規化の因子 c_B = <code>invGainFactor</code>（対数はおおよそ −Σ (gain_l − err_l) log l）を掛けたもの。A(b) は c_B を掛けても整であること（整除性の側）、A(a) は c_B を掛けるとすべての σ で小さいこと（大きさの側。大きさの評価の +2 Σ gain_l log l が log c_B と打ち消し合う、証明のコメント "the gains cancel"）。grh の B は整除性の側だけを使う（c_B の定義を通る。節「上界と ③ の間」の縮約グラフ）。</li>
+<li>{TAG['ai']} 同じ因子 c_B で、有限素点では「整」、無限素点では「小さい」を両立させる、積公式の形。</li>
+</ul>
+<div class="md">{md_block(c['sizediv_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="young"><h2>ヤング図形の位置</h2>
