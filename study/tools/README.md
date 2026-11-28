@@ -72,6 +72,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `rem_sites.py` | `data/rem-sites.md` | 誤差項 rem が関わる宣言が主不等式・上界・下界の閉包に入るか、例外的な素数の枝だけが使う宣言の数 |
 | `rebuild_cost.py` | `data/rebuild-cost.md` | ファイルを一つ直したときの作り直しの量と時間の見積もり（書き換えの計画に） |
 | `build_html.py` | `report/parts/<版>/index.html` | 版ごとの HTML（中間のもの） |
+| `key_map.py` | `data/grh/key-map.json` | 鍵となる主張（24 個）の閉包の大きさと、主張どうしの依存（縮約グラフ）。概念（テータ持ち上げ、テータ関数、jet、ヤング図形、CM、格子と高さ、代数的保型形式など）ごとに、属する宣言が各主張の閉包にいくつあるか。HTML の「鍵となる主張の地図」「概念と、鍵となる主張」の材料 |
 | `build_html_combined.py` | `report/index.html`、`report/ref.html` | 分析の HTML（grh だけ）。本体は、鍵となる主張とその依存／jet の評価の証明の構造／概念ごと／コードの構造。参照用の表は別のページ。重なる節は一つにまとめ、各節に文書 `notes/mainproof.pdf` の対応する所を一行入れる（`build_html.py` も呼ぶ。`--no-build` で呼ばない） |
 
 表の中の振り分け表・頂点の表・土台の名前の表（`data/parts/*.csv`）は AI の判断。

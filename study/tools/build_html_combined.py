@@ -13,6 +13,7 @@
    - 各節（小見出し）の最初に、文書 study/notes/mainproof.pdf のどこに対応するかを一行入れる（PDFREF）。
      文書は数学の流れ、この HTML は依存の図と数、という分担。
 """
+import json
 import os
 import re
 import subprocess
@@ -39,11 +40,11 @@ MERGE = {
 MAIN = [
     ("はじめに", "見取り図と用語", "目標と全体の形", ["overview"]),
     ("鍵となる主張と、その依存", "主不等式 ← 上界・下界の不等式 ← 合成持ち上げ・L 値の比 ← jet の評価。間にある宣言の鎖",
-     "上界、下界、主不等式", ["jet2bounds", "keychain", "ubchain", "lbchain"]),
+     "上界、下界、主不等式", ["keymap", "jet2bounds", "keychain", "ubchain", "lbchain"]),
     ("一番下の主張（jet の評価）の証明の構造", "四つの評価 ① ② ③ ④ と、正規形 ⓪。部品と依存", "jet の評価、付録",
      ["jets", "e1proof", "e2proof", "nf", "e3", "e4"]),
     ("概念ごとに見る", "テータ持ち上げ、ヤング図形、ガロア表現の宣言が、どこにどう現れるか", "テータ持ち上げ、下界",
-     ["thetalift", "young", "galoisarith"]),
+     ["conceptmap", "thetalift", "young", "galoisarith"]),
     ("コードの構造", "依存の水準、フォルダの構造、choose。コードの書き換えの検討のための節", "（文書には無い）", ["levels", "new", "choose"]),
 ]
 # 参照のページ
@@ -53,7 +54,7 @@ REF = [
     ("材料と道具", "", "", ["sources"]),
 ]
 SKIP = {"editions", "concept"}
-OPEN = {"overview"}
+OPEN = {"overview", "keymap", "conceptmap"}
 # ページごとに埋め込むデータ（表を出す節があるものだけ）
 BLOBS = {"index.html": {"d-choose"}, "ref.html": {"d-decls", "d-defs", "d-modules", "d-imports", "d-topdown", "d-steps"}}
 PDFREF = {
@@ -85,6 +86,85 @@ PDFREF = {
     "mainsrc": "主不等式の章の「なぜ main が消えて、rem が残るか」",
     "jet2bounds": "jet の評価の章の「四つの評価が、後の章のどこで使われるか」の表",
 }
+
+
+SHORT = {"star": "主不等式", "Aa": "A(a)", "Ab": "A(b)", "B": "B", "seesaw": "シーソー", "size": "鎖の大きさ", "div": "鎖の整除性",
+         "only": "衝突", "one1": "一本の大きさ", "C": "C", "covol": "積公式", "vol": "体積の比", "lift1": "一本の体積", "ratio": "L 値の比",
+         "twist": "良いひねり", "aux": "補助", "e1": "①", "e2": "②", "e3p": "③′", "e3": "③", "dict": "辞書", "e4": "④", "nf": "⓪", "conj": "共役"}
+GROUPS = ["主不等式", "上界", "下界", "jet の評価"]
+
+
+def esc(x):
+    return str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def keymap_sections():
+    """key_map.py の出力から、二つの節（鍵となる主張の地図、概念と主張の表）を作る。"""
+    path = os.path.join(STUDY, "data", ED, "key-map.json")
+    if not os.path.exists(path):
+        return {}
+    K = json.load(open(path, encoding="utf-8"))
+    keys = K["keys"]
+    # --- 図 ---
+    mer = ["flowchart TD"]
+    for grp in GROUPS:
+        mer.append(f'  subgraph g{GROUPS.index(grp)}["{grp}"]')
+        for k in keys:
+            if k["group"] == grp:
+                mer.append(f'    {k["id"]}["{k["label"]}"]')
+        mer.append("  end")
+    for a, b in K["edges"]:
+        mer.append(f"  {a} --> {b}")
+    for k in keys:
+        mer.append(f'  click {k["id"]} href "#{k["sec"]}"')
+    top = max(k["new"] + k["lib"] for k in keys)
+    rows = ""
+    for grp in GROUPS:
+        rows += f'<tr class="grp"><td colspan="4">{grp}</td></tr>'
+        for k in keys:
+            if k["group"] != grp:
+                continue
+            wn, wl = 100 * k["new"] / top, 100 * k["lib"] / top
+            rows += (f'<tr><td><a href="#{k["sec"]}"><b>{esc(k["label"])}</b></a><div class="dn"><code>{esc(k["decl"])}</code></div></td>'
+                     f'<td>{esc(k["note"])}</td>'
+                     f'<td class="barc"><div class="bar"><i class="bn" style="width:{wn:.1f}%"></i><i class="bl" style="width:{wl:.1f}%"></i></div></td>'
+                     f'<td class="r">{k["new"]:,}＋{k["lib"]:,}</td></tr>')
+    keymap = f'''<h2>鍵となる主張の地図</h2>
+<p class="lead">文書で名前を付けた主張 {len(keys)} 個と、その間の依存 <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/key_map.py</code>）。
+矢印 X → Y は「X の証明が、ほかの鍵となる主張を通らずに Y に届く」。遠回りで説明できる矢印は省いてある。箱を選ぶと、その主張の節に飛ぶ。</p>
+<pre class="mermaid">{chr(10).join(mer)}</pre>
+<ul class="how"><li>辺の見方は「定義の中の定理を除く」：choose で作った定義を使うだけで、存在定理の証明の全体が依存に入るのを除いてある。</li>
+<li>上界の側は、A(a)・A(b) → シーソー恒等式と合成持ち上げ（大きさ・整除性）→ 持ち上げ一本 → ①・③。下界の側は、C → 体積の比・一本の持ち上げ → L 値の比 → ②・④。</li>
+<li>B（十分な数）は、この見方では、ほかの鍵となる主張に届かない。別の議論（張る理論）である。</li></ul>
+<h3>主張の一覧と、閉包の大きさ</h3>
+<p class="lead">棒は、その主張の証明が（推移的に）使う宣言の数。濃い所が New、薄い所が Lib。</p>
+<div class="tw"><table class="keys"><thead><tr><th>主張</th><th>一言</th><th>閉包</th><th class="r">New＋Lib</th></tr></thead><tbody>{rows}</tbody></table></div>'''
+    # --- 概念 × 主張 ---
+    head = "".join(f'<th class="vh" title="{esc(k["label"])}"><span>{SHORT.get(k["id"], k["id"])}</span></th>' for k in keys)
+    body = ""
+    for scope, cap in (("全体", "全体に効く概念"), ("一か所", "入る所が限られると見ていた概念")):
+        body += f'<tr class="grp"><td colspan="{len(keys) + 2}">{cap}</td></tr>'
+        for c in K["concepts"]:
+            if c["scope"] != scope:
+                continue
+            cells = ""
+            for k in keys:
+                v = c["row"][k["id"]]
+                a = 0 if not c["size"] else min(1.0, v / c["size"])
+                cells += f'<td class="hc" style="--a:{a:.2f}" title="{esc(c["label"])} × {esc(k["label"])}：{v}">{v if v else ""}</td>'
+            body += f'<tr><td><b>{esc(c["label"])}</b><div class="dn">{esc(c["note"])}</div></td><td class="r">{c["size"]:,}</td>{cells}</tr>'
+    defs = "".join(f'<tr><td>{esc(c["label"])}</td><td>{"、".join(f"<code>{esc(x)}</code>" for x in c["core"]) or "—"}</td>'
+                   f'<td>{"、".join(f"<code>{esc(x)}</code>" for x in c["prefixes"]) or "—"}</td>'
+                   f'<td>{"、".join(f"{esc(f)} {n}" for f, n in c["new_folders"]) or "—"}</td></tr>' for c in K["concepts"])
+    concept = f'''<h2>概念と、鍵となる主張</h2>
+<p class="lead">概念ごとに、その概念に属する宣言が、鍵となる主張の閉包（証明が推移的に使う宣言）の中にいくつあるか <span class="tag der" title="生データから機械で計算した値">集計</span>（<code>study/tools/key_map.py</code>）。
+色が濃いほど、その概念の宣言の多くを使っている。空の枡は、まったく使っていない。</p>
+<div class="tw"><table class="heat"><thead><tr><th>概念</th><th class="r">宣言</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
+<ul class="how"><li>「宣言」は、主不等式の閉包の中で、その概念に属する宣言の数。属する宣言＝概念のフォルダの中の宣言と、芯の宣言を直接使う宣言（下の表）。</li>
+<li>フォルダで数えているので、概念の中心でない宣言も入る。数は目安で、見るのは「どの主張で使い、どの主張で使わないか」。</li></ul>
+<details class="bg"><summary>概念の決め方（芯の宣言、フォルダ）と、属する New の宣言のフォルダ</summary>
+<div class="tw"><table><thead><tr><th>概念</th><th>芯の宣言</th><th>フォルダ</th><th>属する New の宣言（フォルダごと）</th></tr></thead><tbody>{defs}</tbody></table></div></details>'''
+    return {"keymap": keymap, "conceptmap": concept}
 
 
 def build_parts():
@@ -238,6 +318,17 @@ details.sec > summary > h2 { font-size: 1.15em; }
 .edb[aria-pressed="true"] { opacity: 1; font-weight: bold; }
 .sub { margin: 1.2em 0 0; padding-top: .6em; border-top: 1px dashed var(--line); scroll-margin-top: 16px; }
 .subh { font-size: 1.05em; margin: 0 0 .4em; }
+.dn { font-size: .8em; color: var(--muted); overflow-wrap: anywhere; }
+tr.grp td { background: color-mix(in srgb, var(--fg) 7%, transparent); font-weight: bold; font-size: .9em; }
+table.keys td { vertical-align: top; }
+.barc { min-width: 180px; }
+.bar { display: flex; height: 12px; width: 100%; background: color-mix(in srgb, var(--fg) 5%, transparent); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; } .bar .bn { background: var(--accent); } .bar .bl { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+table.heat th.vh { vertical-align: bottom; padding: 4px 2px; min-width: 2.1em; }
+table.heat th.vh span { writing-mode: vertical-rl; white-space: nowrap; font-weight: normal; font-size: .85em; }
+table.heat td.hc { text-align: right; font-size: .78em; padding: 3px 4px; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--der) calc(var(--a) * 85%), transparent); }
+table.heat td:first-child { min-width: 14em; }
 """
 
 
@@ -247,6 +338,7 @@ def main():
     page = open(os.path.join(STUDY, "report", "parts", ED, "index.html"), encoding="utf-8").read()
     head, blobs, nav, sections, scripts = split(page)
     sections = {k: v for k, v in sections.items() if k not in SKIP}
+    sections.update(keymap_sections())
     labels = dict(re.findall(r'<a href="#([\w-]+)">(.*?)</a>', nav))
     used = set()
     for layout in (MAIN, REF):
