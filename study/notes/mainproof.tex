@@ -74,7 +74,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は grh 版（\src{grh/src}、コミット \lean{72fead1}）だけ。主不等式からリーマン予想までは、別の文書「主不等式から GRH へ」にある。
+主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は grh 版（\src{grh/src}、コミット \lean{72fead1}）だけ。主不等式からリーマン予想までは、別の文書「主不等式からリーマン予想まで」にある。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{書き方}：本文は数学の言葉で流れが読めるように書き、定理・定義の見出しに、対応する Lean の宣言の名前を添え、その下に場所を書く。Lean のコードそのものは載せていない（証明の要の数行を引いた所が二か所だけある）。長い証明の流れは付録に回す。「\interp」の所は筆者の理解で、確かめていない。
@@ -93,7 +93,7 @@
 \[
   m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
 \]
-$\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。$m$、$f$、$a$、$b$ は証明のために選ぶ補助の数で、$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式から GRH へ」にある。
+$\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。$m$、$f$、$a$、$b$ は証明のために選ぶ補助の数で、$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
 
 \subsection{原型：整数は $1$ 以上}
 
@@ -1683,12 +1683,12 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 \end{theorem}
 \leanat{New/Reduction/ShortAndEnough.lean:242}
 
-\begin{theorem}[A(b)：指数、\lean{indexLe_normalizedPoincare}]
+\begin{theorem}[A(b)：指数、\lean{indexLe_normalizedPoincare}]\label{ub:thm:Ab}
 $s \in t$ と整な源の保型形式 $\varphi$ からの目標の保型形式 $s\mathfrak{p}\,\varphi$ の有限族は、目標の格子の中で対数の指数が $\#t\cdot\dim(\text{源})\cdot 2fa(\log b)^3$ 以下。
 \end{theorem}
 \leanat{New/Reduction/ShortAndEnough.lean:370}
 
-\begin{theorem}[B：十分な保型形式、\lean{enough_forms}]
+\begin{theorem}[B：十分な保型形式、\lean{enough_forms}]\label{ub:thm:B}
 目標の次元 $d_T \ge 1$ で、$\#t\cdot\dim(\text{源}) \le 5 d_T\log(1 + 2b^2)$ を満たす $t$ があって、$s\mathfrak{p}(\text{源})$（$s \in t$）は $(1 - 4/b^2)d_T$ 次元以上を張る。
 \end{theorem}
 \leanat{New/Reduction/ShortAndEnough.lean:443}
@@ -2177,18 +2177,18 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 \item $\tau$ が a-place のとき、相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}、\src{New/Reduction/PrimeSums.lean:89}）。そのときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
 \item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
 \end{itemize}
-したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_q(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
+したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_{d,q}(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
 \[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr)
+  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1)\Bigr)
 \]
-が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式から GRH へ」）。
+が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式からリーマン予想まで」）。
 
-\interp 測りたい誤差項 $R_{q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
+\interp 測りたい誤差項 $R_{d,q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
 \begin{itemize}[leftmargin=*,nosep]
 \item 重み $(1/\nu - 1/x)$：長い行の長さ $a$ と、相手の b-place の行の長さ $b$ の比 $x = a/b$ から。
 \item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせから。
 \item 係数 $1 - \chi_K(\nu)$：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。\ref{ch:jets} 章の正規形）から。
-\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_1(x_1)$ と $R_{q_0}(x_1)$ を作る。
+\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_{d,1}(x_1)$ と $R_{d,q_0}(x_1)$ を作る。
 \end{itemize}
 
 \paragraph{長い行はどこから来るか。}
@@ -2540,28 +2540,47 @@ $\Xi$、$\Xi'$ は $\iota$ とその共役での試験形式、$\mathrm{pr}$ は
 \]
 \end{theorem}
 \leanat{New/Reduction/MainInequality.lean:87}
+\paragraph{rem の復習。}左辺の $\mathrm{rem}$ は、\ref{sec:rem} で定義した量である。定義を並べ直す。$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$（$\Lambda$ はフォン・マンゴルトの関数、$\chi_K$ は $K$ の二次指標）、$w(\tau)$ を素点 $\tau$ の重さとして
+\begin{align*}
+  s_{\mathrm{fin}}(y, \tau) &= \sum_{1 \le \nu \le a}\Lambda_K(\nu)\Bigl(\frac{y}{\nu} - w(-\nu\tau)\Bigr)_+ ,\\
+  s_{\mathrm{main}} &= a\Bigl(\log\frac{a}{\bar w} + c_1\Bigr),\\
+  \mathrm{rem} &= \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr).
+\end{align*}
 \begin{itemize}[leftmargin=*]
-\item $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ は、a-place の長い行で実際に得られる整除性（素数の和）と、その期待値の差（\ref{sec:rem}）。算術級数の中の素数の和の誤差項で書くと $\mathrm{rem} = a\bigl(\#\Phi_b(R_{q_0}(x) - R_{q_0}(x_1)) + \#\Phi_a R_1(x_1)\bigr)$。
-\item $m$（持ち上げの本数）、$f$（$E$ の無限素点の数）、$a = xb$（長い行の長さ）、$b$（b-place の重さ）は、証明のために選ぶ補助の数である。主不等式はどの許容されるデータでも成り立つので、後で $m \approx \sqrt x$ などと選ぶ。
-\item 誤差項について言っている中身は、およそ $R_{q_0}(x) \lesssim (\log b)^6/m + (\text{遠い点 } x_1 \text{ の項})$。$m$ を $\sqrt x$ まで取れることが、節約 $x^{-1/2}$ になる（文書「主不等式から GRH へ」）。
+\item $s_{\mathrm{fin}}(y, \tau)$ は、素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したもの（素数の和）。
+\item $s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、a-place での平均の期待値。$\log\bar w$ は $\log w(\tau)$ の全素点での平均、$c_1$ は定数。
+\item $\mathrm{rem}$ は、a-place の長い行で実際に得られる整除性（素数の和）と、その期待値の差を、a-place $\tau \in \Phi_a$ について足したもの。
+\end{itemize}
+
+\paragraph{$m$、$f$、$a$、$b$。}どれも、データ $D$ に入っている、証明のために選ぶ補助の数である。主不等式は、どの許容されるデータでも成り立つ。
+\begin{itemize}[leftmargin=*,nosep]
+\item $m$：持ち上げの本数。
+\item $f$：体 $E$ の無限素点の数。
+\item $a = xb$：長い行の長さ。
+\item $b$：b-place の重さ。
 \end{itemize}
 
 \subsection{組み立て}\label{sec:assemble}
 
-証明は 70 行ほどで、上界の定理 A(a)・A(b)・B（\ref{sec:ubgoal}）と、下界の定理 C（\ref{sec:lbgoal}）を組み合わせるだけである。
+証明は 70 行ほどで、上界の三つの定理（定理~\ref{ub:thm:Aa}：A(a)、定理~\ref{ub:thm:Ab}：A(b)、定理~\ref{ub:thm:B}：B）と、下界の定理（定理~\ref{thm:C}：C）を組み合わせるだけである。もう一つ使うのは、次の補題である。
 
 \begin{lemma}[ハダマール、\lean{covolumeLe_of_normSqAt_le}]\label{lem:hadamard}
-すべての $i$ と $\sigma$ で $\|\Theta_1 z_i\|_\sigma^2 \le e^h$ なら、$z_1, \dots, z_n$ の余体積は $nh$ 以下。
+$n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式とする。すべての $i \in \{1, \dots, n\}$ と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$（$\mathbb{C}$ の体としての自己同型）について
+\[
+  \|\Theta_1 z_i\|_\sigma^2 \le \exp(h)
+\]
+なら、族 $z_1, \dots, z_n$ の余体積は $nh$ 以下である。
 \end{lemma}
 \leanat{New/Reduction/Lattices/TwistedLattice.lean:317}
+ここで $\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役 $\sigma$ でのノルムの 2 乗、余体積は \ref{sec:lattice} で定義したものである。Lean の補題は、一般のひねり付きの格子の載った空間のベクトルについて述べてある。主不等式の証明では、それを目標の保型形式の空間に使う。
 
-$\mathrm{loss} = fa(\log b)^4$ と置く。
+$\mathrm{loss} = fa(\log b)^4$ と置く。$d$ は目標の保型形式の空間の次元。
 \begin{enumerate}[leftmargin=*]
-\item 定理 B の、有限群の元の集合 $t$ を取る。
-\item 定理 A(a) の短い保型形式の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な $y_1, \dots, y_n$ を $n \ge (1 - 4/b^2)\,d$ 本取る。
-\item ハダマールの補題で、余体積は $n(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ 以下。
-\item 定理 A(b) と、定理 B の $\#t$ の評価で、指数は $d\cdot 10\log(1 + 2b^2)\cdot fa(\log b)^3$ 以下。
-\item 定理 C で
+\item 定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
+\item 定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を $n \ge (1 - 4/b^2)\,d$ 本取る。
+\item 定理~\ref{ub:thm:Aa}（A(a)）の評価 $\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ と、補題~\ref{lem:hadamard}（$h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$）で、族 $y_1, \dots, y_n$ の余体積は $n(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ 以下。
+\item 定理~\ref{ub:thm:Ab}（A(b)）と、定理~\ref{ub:thm:B}（B）の $\#t$ の評価で、指数は $d\cdot 10\log(1 + 2b^2)\cdot fa(\log b)^3$ 以下。
+\item 定理~\ref{thm:C}（C）で
 \[
   d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\cdot(\text{指数}).
 \]
@@ -2583,7 +2602,7 @@ $\mathrm{loss} = fa(\log b)^4$ と置く。
 \begin{itemize}[leftmargin=*]
 \item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
 \item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（$fa(\log b)^4$ など）に入れてある。
-\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m \approx \sqrt x$ で割るので、rem についての節約 $x^{-1/2}$ が出る。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる（下の「主不等式の後」）。
 \end{itemize}
 
 \subsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
@@ -2643,7 +2662,11 @@ $\mathrm{loss} = fa(\log b)^4$ と置く。
 \end{itemize}
 「短い行の寄与が上下で一致する」ことは、誤差の範囲でしか示されていない。その誤差が十分小さいことが、主不等式の中身である。
 
-\paragraph{主不等式の後。}主不等式から GRH へは、データの選び方（$m \approx \sqrt x$ など）と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。これは別の文書「主不等式から GRH へ」にまとめてある。rem を $R_q$ で書く恒等式（\ref{sec:rem}）は、そこで使う。
+\paragraph{主不等式の後。}主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
+\[
+  R_{d,q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + (\text{遠い点 } x_1 \text{ の項})
+\]
+である。ここから GRH へは、データの選び方と、誤差項 $R_{d,q}$ の評価から零点の位置を出す議論で進む。これは別の文書「主不等式からリーマン予想まで」にまとめてある。rem を $R_{d,q}$ で書く恒等式（\ref{sec:rem}）は、そこで使う。
 
 % ---------------------------------------------------------------------------
 \section{まだ読んでいない所}\label{ch:unread}
