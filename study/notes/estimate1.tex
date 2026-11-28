@@ -156,6 +156,35 @@ lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
 $\log(l!) + l \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(l) = \log l! + l \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、図形の各行についての和が、すべての無限素点での大きさの和になっている。
 \end{remark}
 
+\subsection{記号の意味：$F$ と jet}\label{sec:Fjet}
+
+\textbf{$F$ はテータ関数のテイラー級数}。三段で作る（Lib の定義から確かめた）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{ベクトル}：$f \in \Sch(V)$ は整な真空 $\theta^\circ$ の平行移動の組み合わせ（定義~\ref{def:vaccomb}）。それを有限アデールの点 $g, h$ でヴェイユ表現で動かしたものが $\varphi = \mathrm{pairWeil}(a,b)((1,g),1,h)\,f \in \Sch(V)$。
+\item \textbf{そのテータ関数}：テータ汎関数 $\theta_V$（\lean{Space.θ}、Lib \src{Weil/Construction/AdelicRepresentation.lean:931}。有理点で不変になるように選んだ汎関数）で、$\varphi$ をアデールのベクトル $x$ の関数 $\varphi(x) = \theta_V(\varrho(x)\varphi)$ と読む（Lean でベクトルを関数として読む約束）。有限部分が 0 の実ベクトル $y$（変数は $\Phi \times n' \times n$、各無限素点での $n' \times n$ 行列）に制限し、ガウス因子を掛けたものを $\Theta_\varphi(y) = \varphi(\mathrm{realVec}\,y)\,e^{|y|^2/2}$ とする（\lean{entireTheta}）。
+\item \textbf{テイラー級数}：$F = \mathrm{jetSeries}_V(c\cdot\mathrm{jetScale})\,\varphi$ は、$z^\alpha$ の係数が $(c\cdot\mathrm{jetScale})^{|\alpha|}/\alpha! \cdot \theta_V(v_{z^\alpha} \otimes \varphi)$（$v_{z^\alpha}$ はフォック模型のベクトル）の冪級数。標準の空間で $\varphi$ が \lean{finitePart} に入るとき、これは $z \mapsto \Theta_\varphi(c\cdot\mathrm{jetScale}\cdot z)$ の 0 でのテイラー級数（\lean{jetSeries} の docstring）。
+\end{enumerate}
+\interp $\theta_V$ は古典的には有理点の上の和にあたる。$F$ は行列の変数 $z$ の多変数テータ関数を、尺度 $c\cdot\mathrm{jetScale}$ で 0 のまわりに展開したもの。
+
+\textbf{jet}：Lib \src{GLn/SchurModule/Basic.lean:88} の \lean{jet}。多項式 $Q$ と冪級数 $G$ について
+\[ \mathrm{jet}\,Q\,G = Q(\partial)G\big|_{0} = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G). \]
+
+\textbf{右辺の記号と左辺の関係}：左辺は $f, g, h, a, b, c, \sigma$（と第 2 段では多項式 $Q$）で決まる。仮定がそれぞれを右辺の記号に結びつける。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}}
+\toprule
+右辺の記号 & 左辺のどれと & どの仮定で \\
+\midrule
+$B$ & $f$（$F$ の材料） & 定義~\ref{def:vaccomb}：$f = \sum r_x \cdot (\text{平行移動})\,\theta^\circ$ で、すべての $\sigma'$ について $\sum\|\sigma'(r_x)\| \le B$ \\
+$T$（目標では $e^u$） & $c$（$F$ の尺度） & $\|\sigma c\|^2/\Omega \le T$。目標では $u = \log(\|\sigma c\|^2/\Omega)$ とおいて等号 \\
+$L, w, A$ & $Q$ & 定義~\ref{def:growth}（\lean{HasConjugateGrowth}）：$\sum\|\sigma z_i\|^2 \le T(2L+2)R$ なら $\|\sigma Q(z)\| \le A e^{w+LR}$。$Q$ が $L$ 次の同次式なら、$A e^{w}$ は $T^{L/2}\|\sigma Q(y)\| e^{-L|y|^2/(2L+2)}$ の上界（docstring）。目標では命題~\ref{prop:a} がこれを $Q = \mathrm{schurCoeffPoly}(y,\xi)$ について与える \\
+（なし） & $g, h, a, b$ & 評価は $g, h$ によらない。有限の点でのヴェイユ作用は「1 のべき根倍 × 平行移動」で、指標の値の共役は絶対値 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1|n'\times n|+1)^2$（共役した真空の大きさ、定理~\ref{thm:vacsize}）と $(2L+2)^{\dim}$（ガウス積分、補題~\ref{lem:gauss}）が入る。
+
 \section{主張どうしの関係}
 
 下の図は、この文書の主張（番号は本文の番号）の間の依存を描いたもの。矢印 X → Y は「X の証明が Y を使う」。矢印の記号 [1]〜[14] は、何を受け渡すかを下の表に書いた。上の段は下の段を使う（段の番号は次の節）。色は種類：灰は組み立て、緑は組合せ、青は解析、赤は代数。
@@ -289,11 +318,11 @@ $L > 0$、$u, R \in \mathbb{R}$、$\rho(\tau, i) \ge 0$（$\tau \in \Phi$、$i \
 \leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:731}
 \rel{定義~\ref{def:vaccomb}（$f$ の展開と $B$）、命題~\ref{prop:cauchy}（各項）、有限の点でのヴェイユ作用（Lib）}{定理~\ref{thm:goal}（$Q = \mathrm{schurCoeffPoly}(y,\xi)$、$A = \sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)}$、$w = w(\kappa, L, u)$ として当てる）}
 
-証明は、$f$ を平行移動の和に展開し、$\sigma$ を絶対値を変えずに $K$ 上の自己同型に取り替え、有限の点でのヴェイユ作用を「1 のべき根倍 × 平行移動」に直して（Lib \lean{pairWeil_apply}、\lean{exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho}。指標の値の共役は絶対値 1、\lean{norm_map_pairChar}）、各項に第 3 段を当てる。和の係数の大きさが $B$。
+証明は、$f$ を平行移動の和に展開し、$\sigma$ を絶対値を変えずに $K$ 上の自己同型に取り替え、有限の点でのヴェイユ作用を「1 のべき根倍 × 平行移動」に直して（Lib \lean{pairWeil_apply}、\lean{exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho}。指標の値の共役は絶対値 1、\lean{norm_map_pairChar}）、各項に第 3 段を当てる。和の係数の大きさが $B$。右辺の $B, L, w, A$ と左辺の $f, Q, c$ の関係は節「記号の意味：$F$ と jet」の表のとおり。
 
 \subsection{第 3 段：平行移動一つのコーシーの評価（解析）}
 
-\io{$\Lambda$ と $t$（第 4 段、定理~\ref{thm:conj}）、$\Lambda F$ の値の上界（第 4 段、定理~\ref{thm:vacsize}）、多項式の増え方、ガウス積分の表示と評価（補題~\ref{lem:integral}、\ref{lem:gauss}）}{平行移動一つの jet の共役の上界（命題~\ref{prop:cauchy}）→ 第 2 段 (b) へ}
+\io{$\Lambda$ と $t$（第 4 段、定理~\ref{thm:conj}）、$\Lambda F$ の値の上界（第 4 段、定理~\ref{thm:vacsize}）、多項式の増え方、ガウス積分の表示と評価（補題~\ref{lem:integral}、\ref{lem:gauss}）。読み方としては、$\sigma = 1$ の評価（命題~\ref{prop:sigma1}、解析）と、一般の $\sigma$ をそれに移す手順（代数）の二つ}{平行移動一つの jet の共役の上界（命題~\ref{prop:cauchy}）→ 第 2 段 (b) へ}
 
 \begin{proposition}[コーシーの評価、\lean{Parameters.norm_jet_translate_le}]\label{prop:cauchy}
 $V$ は $\Phi$ の上の $n' \times n$ 行列の、符号がすべて $+1$ の標準の空間、$\sigma \in \Gal(\mathbb{C}/K)$、$c \in \mathbb{C}$、$Q$ は多項式、$L \in \mathbb{N}$、$w, A, T \in \mathbb{R}$ で、$0 \le A$、$\|\sigma c\|^2 / \Omega \le T$、\texttt{HasConjugateGrowth σ Q T L w A} とする。有限アデールのベクトル $x$ と $g \in G_f(n' \times n)$ について
@@ -302,19 +331,56 @@ $V$ は $\Phi$ の上の $n' \times n$ 行列の、符号がすべて $+1$ の�
 \leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:615}
 \rel{定理~\ref{thm:conj}（$\Lambda$ と $t$）、補題~\ref{lem:integral}（共役した jet を積分に）、定理~\ref{thm:vacsize}（$\Lambda F$ の値）、補題~\ref{lem:gauss}（積分の評価）}{命題~\ref{prop:b}（平行移動一つずつに当てる。$Q, T, L, w, A$ はそのまま渡す）}
 
-使う三つの事実：
+\subsubsection*{読み方：$\sigma = 1$ の評価と、一般の $\sigma$ への移し方}
+
+命題~\ref{prop:cauchy} の主張は最初から「任意の $\sigma$ について」で、Lean には $\sigma = 1$ の場合を別に扱う補題はない（$\sigma = 1$ のときも、定理~\ref{thm:conj} で $\Lambda$ をとり、定理~\ref{thm:vacsize} で $\Lambda F$ の値を抑える同じ道を通る）。しかし証明の中身は、次の二つに分けて読める。下の命題~\ref{prop:sigma1} は Lean の宣言ではなく、命題~\ref{prop:cauchy} の証明から取り出した形（\interp の整理。証明の各段は Lean のとおり）。
+
+\begin{proposition}[$\sigma = 1$ の評価（解析だけ）]\label{prop:sigma1}
+$V$ は命題~\ref{prop:cauchy} と同じ標準の空間、$G \in \Sch(V)$、$t \in \mathbb{C}$、$M, w, A \in \mathbb{R}$（$A \ge 0$）、$L \in \mathbb{N}$、$P$ は多項式で、すべての実ベクトル $y$（Fock 座標）について
+\[ |G(\mathrm{realVec}\,y)| \le e^{M}, \qquad |P(t\,\bar y)| \le A\,\exp\Bigl(w + L\,\frac{|y|^2}{2L+2}\Bigr) \]
+とする。このとき
+\[ \bigl|\mathrm{jet}\,P\;\mathrm{jetSeries}_V(t)\,G\bigr| \le A\,e^{M+w}\,(2L+2)^{\dim}. \]
+\end{proposition}
+\noindent\textit{証明の流れ}（補題~\ref{lem:integral} の $\sigma = 1$ の場合と補題~\ref{lem:gauss}）：jet をガウス積分で書くと $\mathrm{jet}\,P\,\mathrm{jetSeries}_V(t)\,G = \int P(t\bar y)\,e^{-|y|^2/2}\,G(\mathrm{realVec}\,y)\,d\mu(y)$。被積分関数は $A e^{M+w} e^{-|y|^2/(2L+2)}$ 以下なので、補題~\ref{lem:gauss}（$a = 2L+2$）で積分は $A e^{M+w}(2L+2)^{\dim}$ 以下。ここには $\sigma$ も、$G$ がどこから来たかも出てこない。
+
+\textbf{一般の $\sigma$ を $\sigma = 1$ に移す（代数）}：$F = \varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ$ とする。
+\begin{enumerate}[leftmargin=*]
+\item 尺度の $c$ を多項式に移す：$\mathrm{jet}\,Q\,\mathrm{jetSeries}(c\cdot\mathrm{jetScale})F = \mathrm{jet}\,Q(c\,\cdot)\,\mathrm{jetSeries}(\mathrm{jetScale})F$（\lean{jet_jetSeries_mul}）。
+\item 定理~\ref{thm:conj} の $\Lambda, t$ をとる。定義~\ref{def:conj} (c) により $\sigma(F \text{ の尺度 jetScale での jet}) = (\Lambda F \text{ の尺度 } t \text{ での jet})$（素点の名前は $\sigma$ で付け替え）。したがって
+\[ \sigma\bigl(\mathrm{jet}\,Q\,\mathrm{jetSeries}(c\cdot\mathrm{jetScale})F\bigr) = \mathrm{jet}\,Q^\sigma\;\mathrm{jetSeries}_V(t)\,\Lambda F. \]
+$Q^\sigma$ は $Q(c\,\cdot)$ の係数に $\sigma$ を当て、変数を付け替えた多項式。
+\item 命題~\ref{prop:sigma1} を $G = \Lambda F$、$P = Q^\sigma$ に当てる。$|G(\mathrm{realVec}\,y)| \le e^M$（$M = c_P(q_1|n'\times n|+1)^2$）は定理~\ref{thm:vacsize}。$P$ の増え方は、$Q$ の仮定 \texttt{HasConjugateGrowth σ Q T L w A} から出る。$z = c\,\sigma^{-1}(t\bar y)$（変数を付け替えて）とおくと、$|t|^2 = 1/\Omega$ から $\sum|\sigma z_i|^2 = (\|\sigma c\|^2/\Omega)\,|y|^2 \le T\,|y|^2 = T(2L+2)R$、$R = |y|^2/(2L+2)$。
+\end{enumerate}
+
+\textbf{この見方で、主張の形が読める}：
+\begin{itemize}[leftmargin=*]
+\item 増え方の仮定が「$\sigma Q$ の増え方」なのは、手順 2 で多項式が $Q^\sigma$ に変わり、命題~\ref{prop:sigma1} ではそれの増え方が要るから。$\sigma = 1$ ならただの $Q$ の増え方。
+\item 係数の仮定が「すべての $\sigma'$ で $\sum\|\sigma'(r_x)\| \le B$」なのは、$\sigma$ が和の係数 $r_x$ にも当たるから（命題~\ref{prop:b}）。
+\item 定数が $\sigma$ によらないのは、手順 3 の $e^M$ が $\sigma$ について一様だから（定理~\ref{thm:vacsize}）。積公式の議論では、すべての $\sigma$ で同じ上界が要る。
+\item 尺度について、$|t|^2 = 1/\Omega$ が $\sigma$ によらないので、$\|\sigma c\|^2/\Omega \le T$ の形が $\sigma$ で変わらない。
+\end{itemize}
+\interp Lean が $\sigma = 1$ でも $\Lambda$ を通るのは、場合分けを避けて、一様な定数を一度に得るためと思われる。
+
+使う三つの事実（Lean の宣言）：
 
 \begin{lemma}[共役した jet のガウス積分の表示、\lean{Parameters.map_jet_eq_integral}]\label{lem:integral}
 $\sigma \in \Gal(\mathbb{C}/K)$、$t \in \mathbb{C}$、$F, F' \in \Sch(V)$ で、\texttt{IsJetConjugate σ (placePerm s σ) (jetScale) t F F'}（$F$ の尺度 jetScale での jet の $\sigma$ 共役が、$F'$ の尺度 $t$ での jet で、素点の名前を $\sigma$ で付け替えたもの）とする。このとき多項式 $Q$ について
 \[ \sigma\bigl(\mathrm{jet}\,Q\,\mathrm{jetSeries}_V(\mathrm{jetScale})\,F\bigr) = \int Q'(t\,\bar y)\; \mathrm{realVac}(y)\; F'(\mathrm{realVec}\,y)\; d\mu(y). \]
-ここで $Q'$ は $Q$ の係数に $\sigma$ を当て変数を付け替えた多項式、$\mathrm{realVac}(y) = \exp(-y^* y/2)$、$\mu$ はルベーグ測度を $\pi^{\dim}$ で割ったもの（\lean{normalizedVolume}）。（Lib の \lean{jet_jetSeries_eq_theta}、\lean{theta_integrated}：jet はフォック模型のベクトルとのテータ汎関数で、それは積分で書ける。）
-\end{lemma}
+ここで $Q'$ は $Q$ の係数に $\sigma$ を当て変数を付け替えた多項式、$\mathrm{realVac}(y) = \exp(-y^* y/2)$、$\mu$ はルベーグ測度を $\pi^{\dim}$ で割ったもの（\lean{normalizedVolume}）。\end{lemma}
+\noindent 中身は三段：
+\begin{enumerate}[leftmargin=*]
+\item $\mathrm{jet}\,Q\,(\mathrm{jetSeries}_V(a)\,\varphi) = \theta_V(v_{Q(a\,\cdot)} \otimes \varphi)$（Lib \lean{jet_jetSeries_eq_theta}）。jetSeries の係数の定義で、階乗が打ち消し合うだけ。
+\item $\theta_V(v \otimes \varphi) = \int v(y)\,\varphi(\mathrm{realVec}\,y)\,d\mu(y)$（Lib \lean{theta_integrated}）。フォック模型のベクトルは $v_P(y) = P(\bar y)\,e^{-|y|^2/2}$（\lean{polyVector}）。1 と合わせると $Q(\partial)\Theta_\varphi(a\,\cdot)|_0 = \int Q(a\bar y)\,\Theta_\varphi(y)\,e^{-|y|^2}\,d\mu(y)$。\interp 正則関数の微分をガウスの重みでの積分で取り出す式（バーグマン・フォック模型版のコーシーの積分公式）。
+\item 共役：仮定 \lean{IsJetConjugate} で、$\sigma(\text{jet})$ を $F'$ の jet に置き換えて 1, 2 を当てる。
+\end{enumerate}
+$\sigma = 1$ なら 3 は不要で、1, 2 だけ（命題~\ref{prop:sigma1} で使う形）。補題~\ref{lem:integral} は解析の式だが、テータの構造（フォック模型とハイゼンベルク表現）の上に立つ。
 \leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:586}
 \rel{Lib のフォック模型（\lean{jet_jetSeries_eq_theta}、\lean{theta_integrated}）}{命題~\ref{prop:cauchy}。仮定 \lean{IsJetConjugate} は、定義~\ref{def:conj} (c) を $F = \varrho(x)\omega(g)\theta^\circ$、$F' = \Lambda F$ に当てて得る}
 
 \begin{lemma}[ガウス型の関数の積分、\lean{norm_integral_normalizedVolume_le}]\label{lem:gauss}
 $a > 0$ で $|f(y)| \le C \exp(-|y|^2/a)$（すべての $y$）なら $\bigl|\int f\, d\mu\bigr| \le C a^{\dim}$。
 \end{lemma}
+\noindent テータ関数にもデータにも関係しない、$\mathbb{C}^N$ の上の関数の積分の評価。
 \leanat{grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:551}
 \rel{ガウス積分（Lib）}{命題~\ref{prop:cauchy}（$a = 2L+2$、$C = A e^{M+w}$）}
 
@@ -418,6 +484,45 @@ $f$ の係数 & 複素数で、すべての共役の和が $B$ 以下（\lean{Is
 
 \interp 積公式で言えば、同じ一つの代数的な量（持ち上げの核の jet、(A)）の、無限素点の側を ① が、有限素点 $p$ の側を ③ が測っている。どちらも (B)（一変数の CM テータ関数の積）に頼るのは、一変数なら分かることがあるから：① では共役をとる操作（CM の主定理）、③ では $p$ 進の展開（正規形）。ただし ① で (B) に頼るのは共役の計算の所だけで、評価そのものは (A) のまま行う。③ は評価そのものを (B) の側（正規形）で行うので、任意の標準データを (B) で書く辞書が要る。
 
+\section{問い：① と ③ が評価する jet は同じか。③ でシューア jet は出てくるか}
+
+\textbf{問い}（人間の著者から）：③ では jet の付値を、① ではシューア jet の大きさを評価している。① でもその手前で（一般の多項式の）jet の大きさを評価している。その jet と ③ で付値を評価している jet は同じものか（大きさと付値の違いはあるが、何を評価しているか）。また、③（有限素点の話）ではシューア jet の話をしているのか、していないのか。
+
+\subsection{(1) 評価している jet は同じ種類の量}
+どちらも、同じ空間 $V = \mathrm{Hom}(\mathrm{stdSpace}\,n,\ \mathrm{stdSpace}\,n')$ の、ヴェイユ表現の側のベクトル（節「問い：① のテータ関数と ③ のテータ関数は同じか」の (A)）のテータ関数について、テイラー級数 $F = \mathrm{jetSeries}_V(c\cdot\mathrm{jetScale})(\text{ベクトル})$ を多項式 $Q$ で微分した $\mathrm{jet}\,Q\,F$ の大きさを測る（コードで確かめた）。③ の主張（\lean{norm_jet_minorProd_jetSeries_le}）が付値を評価しているのも \textbf{ヴェイユ表現の側の jet} で、辞書はそれを計算するためにテータ積 $\times$ 整な級数 に書き直す道具。評価の対象がテータ積の側に移るのではない。
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+ & ① & ③ \\
+\midrule
+ベクトル & 真空の組み合わせ（複素係数）を有限の点でヴェイユ作用で動かしたもの & 標準データ（$p$ で整な係数）。動かすのは ③′ で核に入れるとき \\
+多項式 $Q$ & 増え方の条件を満たす任意の $Q$（命題~\ref{prop:b}）。目標ではシューア行列の成分 $y^{\mathsf T}\,\mathrm{schur}\,\kappa(z)\,\xi$ & 小行列式の積 \lean{minorProd}（$y$ は $p$ で整） \\
+測り方 & すべての $\sigma \in \Aut\mathbb{C}$ での絶対値 & $\iota_p$ での $p$ 進の絶対値 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{(2) ③ でもシューア jet は出てくる}
+\begin{itemize}[leftmargin=*]
+\item \textbf{grh}：③ の主張そのものは小行列式の積の jet で述べるが、③′（持ち上げ一本、\lean{mem_raises_predictedDivisibility}）でシューア jet が出てくる（\src{New/UpperBound/Kernels/ThetaLiftGauge.lean}）。
+\begin{enumerate}
+\item 持ち上げの核 \lean{thetaKernel} の jet の行列は $\mathrm{schurJet}\,\kappa\,(\mathrm{jetSeries}\,c\,f)$。これは ① で評価しているのと\textbf{同じシューア jet の行列}。
+\item 核の $p$ 進のゲージ（\lean{weylGauge}）の評価を、シューア jet の行列の成分の評価に帰着する（\lean{omega_mem_raises_of_schurJet_le}）。
+\item 各成分を、小行列式の積の jet に取り替える（\lean{exists_norm_schurJet_le_norm_jet_minorProd}、\src{New/Derivatives/Divisibility/Count.lean:794}）：シューア行列の $(i', i)$ 成分の多項式 $P$ について、$p$ で整な行列 $y_\tau$ があって $\|(P(\partial)F)(0)\| \le \|(P_y(\partial)F)(0)\|$（$P_y = \mathrm{minorProd}\,i'\,y$）。
+\item そこに ③ を当てる（\lean{omega_mem_raises_of_jet_minorProd_le}）。
+\end{enumerate}
+\item \textbf{grh-compact}：③ の勘定 \lean{norm_schurJet_le}（\src{New/Curve/JetDivisibility.lean:58}）が、最初から「jet の行列（$S_\kappa$ に沿ったもの）の各成分の付値 $\ge \ldots$」として、シューア jet で述べられている。
+\end{itemize}
+
+\subsection{(3) 同じシューア jet を、二つの側で違うやり方で成分に落とす}
+\begin{itemize}[leftmargin=*]
+\item \textbf{① の側（無限素点）}：双対性（補題~\ref{lem:dual}）で余ベクトル $y$ をとり、成分の多項式 $y^{\mathsf T}\,\mathrm{schur}\,\kappa(z)\,\xi$ の増え方を、シューア行列のノルム（補題~\ref{lem:schurnorm}：特異値と行の長さで書ける）で抑える。
+\item \textbf{③ の側（$p$ 進）}：各成分を、小行列式の積の jet で上から抑える。
+\end{itemize}
+\interp $p$ 進では非アルキメデス的な不等式（和は項の最大で抑えられる）があり、小行列式の積はワイル加群の整な基底になる（Lib \src{Lib/GLn/SchurModule/MinorBasis.lean}）。だから成分をどれか一つの小行列式の積に取り替えても損をしない。無限素点では和をとると損をするので、代わりに行列全体のノルム（特異値）で抑えている、と読める。
+
 \section{問い：① の書き換えと、共役の計算と大きさの評価}
 
 \textbf{問い}（人間の著者から）：① でも別のテータ関数に書き換える話はするが、それは ③ とは違うやり方で、書き換えた結果も別のものか。jet の評価と共役の計算の両方をしなければならず、大きさの評価は書き換えずに行う。自己同型で写したものの共役の計算とは、それと元のものとの関係を計算することか。共役したものの大きさも評価する必要があり、その関係が CM を使って書ける、ということか。
@@ -448,7 +553,7 @@ $f$ の係数 & 複素数で、すべての共役の和が $B$ 以下（\lean{Is
 \item だから「$F$ の平行移動の jet」の $\sigma$ 共役は「$F'$ の平行移動の jet」（$F'$ は共役な曲線のテータ積、平行移動の点は $B(\sigma)$ 倍）になる（\lean{exists_isJetConjugate_translates}）。
 \item $F$ の平行移動は \lean{finitePart} を張るので、線形に延ばして $\sigma$ 半線形な $\Lambda$ が決まる。
 \end{itemize}
-\item \textbf{大きさの評価＝書き換えずに行う}（第 3 段、\lean{norm_jet_translate_le}）：右辺の $\Lambda f$ の jet は本物のテータ関数の jet なので、ガウス積分（フォック模型）によるコーシーの評価が使える。(B) の形は使わない。
+\item \textbf{大きさの評価＝書き換えずに行う}（第 3 段、\lean{norm_jet_translate_le}）：右辺の $\Lambda f$ の jet は本物のテータ関数の jet なので、ガウス積分（フォック模型）によるコーシーの評価が使える。(B) の形は使わない。これが $\sigma = 1$ の評価（命題~\ref{prop:sigma1}）で、(i) は一般の $\sigma$ をそれに移す手順にあたる。
 \end{enumerate}
 
 \subsection{(3) 共役したものの大きさも評価が要る}
