@@ -62,13 +62,11 @@
 
 \tableofcontents
 
-\section{記号}
+\section{誤差項とは何か}
 
-\begin{definition}[パラメータ、\lean{Parameters}]\label{def:param}
-$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$ をパラメータという。$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号）とおく。
-\end{definition}
-\leanat{New/Reduction/Data/FieldsAndPlaces.lean}
-構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
+この節は、一般の話である。この証明に固有の設定（パラメータ、許容データ）は使わない。要るのは、素数 $d$ と正の整数 $q$ だけ。設定は次の節で述べる。
+
+誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。三つを並べる。
 
 \begin{definition}[フォン・マンゴルト関数、\lean{ArithmeticFunction.vonMangoldt}]\label{def:vonmangoldt}
 正の整数 $n$ に対し
@@ -79,6 +77,18 @@ $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $
 $\sum_{n\ge1}\Lambda(n)n^{-s} = -\zeta'(s)/\zeta(s)$。指標 $\chi$ について同様に $\sum_n \chi(n)\Lambda(n)n^{-s} = -L'(s,\chi)/L(s,\chi)$。$\psi(x) = \sum_{n\le x}\Lambda(n)$ はチェビシェフ関数で、素数べき $p^k \le x$ を重み $\log p$ で数えたもの（素数定理は $\psi(x) \sim x$）。
 \end{definition}
 \par\smallskip\noindent{\small Lean の場所：Mathlib。記法は \lean{Λ}（\texttt{open ArithmeticFunction} の下で）。}
+
+\paragraph{ゼータ：素数全体。}
+$\psi(x) = \sum_{n\le x}\Lambda(n)$（素数べき $p^k \le x$ を重み $\log p$ で数えたもの）。素数定理により $\psi(x) \sim x$。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
+\[
+  \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
+\]
+
+\paragraph{ディリクレ：算術級数の中の素数。}
+$\psi(x;q,a) = \sum_{n\le x,\ n\equiv a \bmod q}\Lambda(n) \sim x/\varphi(q)$（素数は既約な類に均等に分布する）。誤差は $\psi(x;q,a) - x/\varphi(q)$。指標の直交性で
+$\psi(x;q,a) = \frac{1}{\varphi(q)}\sum_\chi \bar\chi(a)\,\psi(x,\chi)$、$\psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)$ と分かれ、自明な指標が主項 $x/\varphi(q)$ を、ほかの $\chi$ が $L(s,\chi)$ の零点で決まる誤差を与える。おおまかに、法 $q$ の GRH $\iff$ すべての $a$ で $\psi(x;q,a) - x/\varphi(q) = O(x^{1/2+\varepsilon})$。
+
+\paragraph{体 $K$ と指標 $\chi_K$。}$d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。この証明の $d$ はそうなっている）。
 
 \begin{definition}[重みと誤差項、\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}]\label{def:R}
 正の整数 $q$ に対し
@@ -97,21 +107,7 @@ $\sum_{n\ge1}\Lambda(n)n^{-s} = -\zeta'(s)/\zeta(s)$。指標 $\chi$ につい�
 $1-\chi_K(n) \in \{0,1,2\}$。素数 $p$ が $K$ で分解すれば $0$、分解しなければ $2$。したがって $\lambda_{d,q} \ge 0$。この非負性が定理~\ref{thm:criterion} で効く。
 \end{remark}
 
-\subsection{誤差項とは何か}
-
-誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。三つを並べる。
-
-\paragraph{ゼータ：素数全体。}
-$\psi(x) = \sum_{n\le x}\Lambda(n)$（素数べき $p^k \le x$ を重み $\log p$ で数えたもの）。素数定理により $\psi(x) \sim x$。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
-\[
-  \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
-\]
-
-\paragraph{ディリクレ：算術級数の中の素数。}
-$\psi(x;q,a) = \sum_{n\le x,\ n\equiv a \bmod q}\Lambda(n) \sim x/\varphi(q)$（素数は既約な類に均等に分布する）。誤差は $\psi(x;q,a) - x/\varphi(q)$。指標の直交性で
-$\psi(x;q,a) = \frac{1}{\varphi(q)}\sum_\chi \bar\chi(a)\,\psi(x,\chi)$、$\psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)$ と分かれ、自明な指標が主項 $x/\varphi(q)$ を、ほかの $\chi$ が $L(s,\chi)$ の零点で決まる誤差を与える。おおまかに、法 $q$ の GRH $\iff$ すべての $a$ で $\psi(x;q,a) - x/\varphi(q) = O(x^{1/2+\varepsilon})$。
-
-\paragraph{この証明：類 $1$ の、$K$ で分解しない素数。}
+\paragraph{この文書の誤差項：類 $1$ の、$K$ で分解しない素数。}
 \[
   A_q(x) = \sum_{n\le x}\lambda_{d,q}(n)
 \]
@@ -143,10 +139,20 @@ $A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$（重み
 \midrule
 ゼータ & 素数べき全体 $\psi(x)$ & $x$ & $\zeta$ \\
 ディリクレ & 類 $a$ の素数べき $\psi(x;q,a)$ & $x/\varphi(q)$ & 法 $q$ の $L(s,\chi)$ \\
-この証明 & 類 $1$ の、$K$ で分解しない素数べき & $x/\varphi(q)$ & 法 $q$ の $L(s,\psi)$ と $L(s,\psi\chi_K)$ \\
+この文書の $R_q$ & 類 $1$ の、$K$ で分解しない素数べき & $x/\varphi(q)$ & 法 $q$ の $L(s,\psi)$ と $L(s,\psi\chi_K)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\section{この証明の設定：パラメータと許容データ}
+
+ここからが、この証明に固有の設定である。主不等式は、パラメータ $P$ と許容データ $D$ について述べられる。
+
+\begin{definition}[パラメータ、\lean{Parameters}]\label{def:param}
+$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$をパラメータという。前の節の $d$ をこの素数に取り、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$ とする。誤差項は、主に法 $q = q_0$ と $q = 1$ で使う。
+\end{definition}
+\leanat{New/Reduction/Data/FieldsAndPlaces.lean}
+構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
 
 \begin{definition}[体 $E$ と無限素点、\lean{q₁}、\lean{E}、\lean{f}、ほか]\label{def:E}
 $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき、$\mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s$、$q_1 = q_0\cdot\mathrm{towerDeg}(s)$ とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ は CM 体で、無限素点の集合 $\Phi$ は（$K$ 上のガロア群を通して）$(\mathbb{Z}/q_1)^\times$ と同一視され、群になる。$f = \#\Phi$（$E$ の無限素点の数）、
