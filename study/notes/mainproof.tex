@@ -1587,7 +1587,7 @@ theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : D
 
 上の鎖の持ち上げの評価から、上界の不等式（定理 A(a)・A(b)・B）を出す。
 
-\subsubsection{ゴール：上界の三つの不等式}\label{sec:ubgoal}
+\subsection{ゴール：上界の三つの不等式}\label{sec:ubgoal}
 
 
 記号：$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ、$s\mathfrak{p}$ は正規化したポアンカレ写像（源 $\to$ 目標）、$\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役のノルムの 2 乗。
@@ -1667,7 +1667,7 @@ B & 張る理論（ポアンカレ級数、ベッセル関数、二次モーメ�
 \item \textbf{Lean の依存は、この流れより少し広い}：今のコードでは、A(a) と B も依存の上で ③ に届く。B は定義の中の choose を通るだけで、choose の辺を除く見方では消える。A(a) は $\mathrm{err}_p$ の和の上界（定理~\ref{ub:thm:err} の性質 (c)）を、choose した値の性質として取り出す定理を通るので、辺の見方を変えても消えない。数学としては A(a) は ③ を使わず、$\mathrm{err}_p$ は明示的な定義 \lean{allowedLoss} なので、書き換えれば外せるはず（未検証。\ref{sec:ubdeps}）。
 \end{itemize}
 
-\subsubsection{全体の形：大きさと整除性の差し引き}\label{sec:ubshape}
+\subsection{全体の形：大きさと整除性の差し引き}\label{sec:ubshape}
 
 
 正規化したポアンカレ写像には、整除性の分だけ割る定数 $c_B$ が掛かっている（\lean{normalizedPoincare}、\lean{invGainFactor}）：
@@ -2091,7 +2091,7 @@ $Y_m$ への制限 & \lean{weylNormSq_restrictToY_le}（$N^{-\sum n_\tau}$ で�
 \interp 上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）が違う。
 
 
-\subsubsection{定理 B の中身（ファイルの注釈から）}\label{sec:thmB}
+\subsection{定理 B の中身（ファイルの注釈から）}\label{sec:thmB}
 
 
 定理 B は、少数の平行移動 $s\mathfrak{p}$ が目標をほぼ張ることを、二次モーメントから示す。証明は読んでおらず、以下はファイル冒頭の注釈と題による。
@@ -2105,7 +2105,7 @@ $Y_m$ への制限 & \lean{weylNormSq_restrictToY_le}（$N^{-\sum n_\tau}$ で�
 表現論（実素点の離散系列、有限素点の $\mathrm{GL}_r$ の Green の指標と良い射影 $e_0$）は対象と規格化を与える。評価の大部分は局所の積分の評価と格子の数え上げ。
 
 
-\subsubsection{依存の確認と、使う既知の理論}\label{sec:ubdeps}
+\subsection{依存の確認と、使う既知の理論}\label{sec:ubdeps}
 
 
 名前を挙げた宣言だけを残し、間の宣言を飛ばした依存のグラフ（X $\to$ Y は「X から、ほかの節点を通らずに Y に届く」）。辺の見方を三つ比べた：全部の辺、存在を除く（定義の値の中で存在定理を choose する辺を除く）、定義の中の定理を除く（定義の値の中から定理への辺を全部除く）。コードは変えずに、辺の選び方だけを変える（道具 \src{study/tools/contract_graph.py}、結果 \src{study/data/<版>/contract-upper.md}）。
