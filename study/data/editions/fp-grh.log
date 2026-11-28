@@ -1,0 +1,1 @@
+lake env lean --run ../study/tools/type_fingerprints.lean     14.22s user 22.68s system 51% cpu 1:12.25 total

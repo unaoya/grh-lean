@@ -1,0 +1,45 @@
+# grh-compact：左 ['Data.short_forms']／右 ['Data.heightLe_inv_ratio']
+閉包 左 6296、右 4681、共通 4229、極大 136（表示 41）
+| 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
+|---|---|---|---:|---:|---:|
+| `Parameters.mem_raises_of_standardData` | New.Curve.ConjugatesOfJets | thm | 3 | 5 | 2357 |
+| `Parameters.norm_jet_le_of_isAdmissibleComb` | New.Rows.MemberKernels | thm | 2 | 2 | 2256 |
+| `Data.isCuspKernel_paramW` | New.Trace.GoodIdempotent | thm | 3 | 4 | 2100 |
+| `Data.auxPair` | New.Trace.GoodIdempotent | def | 4 | 1 | 2059 |
+| `Data.goodForms` | New.Trace.GoodIdempotent | def | 2 | 1 | 2024 |
+| `Data.card_stdClasses_le_exp` | New.Columns.SizeEstimates | thm | 2 | 2 | 1977 |
+| `Data.classAut_eq_bot_of_le_chosenLevel` | New.Data.ChosenPlaceLevels | thm | 3 | 1 | 1900 |
+| `Data.𝔪` | New.Trace.GoodIdempotent | def | 3 | 1 | 1897 |
+| `Data.instOneTws` | New.Exchange.LValueRatio | def | 1 | 1 | 1857 |
+| `Data.hasGap_signsY_paramW` | New.Trace.GoodIdempotent | thm | 3 | 4 | 1856 |
+| `Data.paramW_lt_iff` | New.Exchange.AlgebraicPartDefs | thm | 4 | 5 | 1850 |
+| `Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX` | New.Data.ChosenPlaceLevels | thm | 2 | 2 | 1848 |
+| `Data.TameChar.one` | New.Seesaw.IndexTypes | def | 1 | 1 | 1842 |
+| `Data.MFoldTwist.toTwist` | New.Exchange.LValueRatio | def | 1 | 1 | 1839 |
+| `Data.primeSum_eq_sum_localAsk` | New.Columns.SizeEstimates | thm | 2 | 1 | 1809 |
+| `Data.w_le_two_mul_b` | New.Data.Weights | thm | 3 | 3 | 1809 |
+| `Data.instHasLogBoundCastRealCardRowIndexOfR` | New.Seesaw.IndexTypes | thm | 2 | 5 | 1806 |
+| `Data.summable_localAsk` | New.Curve.DepthPairs | thm | 4 | 3 | 1804 |
+| `span_piGBar` | New.Exchange.CrudeModularData | thm | 3 | 2 | 1803 |
+| `Data.jetSize_le_add` | New.Columns.SizeEstimates | thm | 2 | 2 | 1801 |
+| `Data.instHasLogBoundCastRealB₂HAddHSubLogBLogX₁LogXIteEqBoolTrueOfNat` | New.Data.Magnitudes | thm | 2 | 2 | 1789 |
+| `Data.dirCost` | New.Data.AdmissibleData | def | 2 | 1 | 1776 |
+| `Data.principalLevel_le_chosenLevel` | New.Data.ChosenPlaceLevels | thm | 3 | 2 | 1769 |
+| `Data.instNeZeroNatChosenGroupOrder` | New.Data.ChosenPlaceLevels | thm | 2 | 1 | 1768 |
+| `Data.forcedPart` | New.Curve.LiveSum | def | 2 | 1 | 1766 |
+| `Data.card_GL_dvd_chosenGroupOrder` | New.Data.ChosenPlaceLevels | thm | 2 | 4 | 1765 |
+| `Data.budget` | New.Data.AdmissibleData | def | 1 | 1 | 1759 |
+| `Data.ne_d_of_placeClass_eq` | New.Curve.DepthPairs | thm | 4 | 3 | 1755 |
+| `Data.instHasLogUpperCLogLogB` | New.Data.Magnitudes | thm | 2 | 2 | 1755 |
+| `Data.norm_map_star_piG_sq` | New.Columns.SizeEstimates | thm | 2 | 3 | 1752 |
+| `Data.placeClass_of_thick` | New.Data.Magnitudes | thm | 4 | 3 | 1751 |
+| `Data.norm_star_piG_le_one` | New.Columns.ChainValuation | thm | 4 | 4 | 1750 |
+| `Data.instHasLogUpperLogHPowRealNatOfHMulCast` | New.Data.Magnitudes | thm | 2 | 2 | 1750 |
+| `Parameters.thetaProducts_normal_form` | New.Curve.ThetaProducts | thm | 6 | 3 | 1161 |
+| `pairWeilFinite_scalarFin` | New.Seesaw.NamesAtSplitLevel | thm | 5 | 3 | 852 |
+| `isAdmissibleComb_name` | New.Curve.IntegralVacuum | thm | 3 | 3 | 828 |
+| `Kernel.smul_mem_raises` | New.Curve.ConjugatesOfJets | thm | 4 | 5 | 288 |
+| `algFormCentralRep` | New.Columns.ChainValuation | def | 4 | 2 | 200 |
+| `AuxPair.tame_eq_one` | New.Rows.StackedDeterminants | thm | 4 | 3 | 96 |
+| `firstBlockHom` | New.Rows.StackedDeterminants | def | 3 | 2 | 22 |
+| `IsAdmissibleComb.smul_mem` | New.Seesaw.AdmissibleComb | thm | 4 | 5 | 9 |

@@ -1,5 +1,24 @@
 # GRH for Dirichlet L-functions, in Lean 4
 
+> **About this fork.** This fork adds [`study/`](study/README.md): Japanese reading
+> notes and analysis tools for the two editions at upstream commit `72fead1`, by
+> Naoya Umezaki with Claude. It studies the structure of the existing Lean
+> formalization. We built both editions and checked the axioms printed for the
+> five main theorems; we did not run Comparator. The notes include readings and
+> classifications by AI, and make no claim that the proof is correct. This fork
+> is not affiliated with the upstream authors. Everything it changes relative to
+> upstream `72fead1` is in its commit history. The text below this note is the
+> upstream README, and describes the upstream code.
+>
+> **このフォークについて。** このリポジトリでは、上流コミット `72fead1` の二つの版を
+> 対象に、日本語の読解ノートと分析の道具を [`study/`](study/README.md) に加えています
+> （Naoya Umezaki と Claude による）。既存の Lean の形式化の構造を調べた読解資料です。
+> 上流 `72fead1` の両版のビルドと、五つの主定理の公理の出力を確かめました。Comparator は
+> 走らせていません。解説には AI による読解と分類を含み、証明が正しいとは主張しません。
+> このフォークは上流の作者とは関係がありません。上流 `72fead1` からの変更は、すべて
+> このフォークのコミット履歴にあります。この節より下は上流の README で、上流のコードに
+> ついての記述です。
+
 Research artifact. Not maintained and not accepting contributions.
 
 A Lean 4 proof of the Riemann Hypothesis and of the Generalized Riemann

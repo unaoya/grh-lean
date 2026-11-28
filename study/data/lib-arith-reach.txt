@@ -1,0 +1,42 @@
+## grh  （主定理 New.grh、除くもの1 ['exists_isRegularFamily']）
+| Lib フォルダ | 主定理の閉包 | 上界 A・B の閉包 | C の閉包 | よいひねりの存在を除いて届く |
+|---|---:|---:|---:|---:|
+| Lib.Adelic | 1897 | 1759 | 1882 | 1873 |
+| Lib.Analytic | 151 | 6 | 10 | 149 |
+| Lib.Base | 1 | 1 | 1 | 1 |
+| Lib.CM | 595 | 581 | 595 | 595 |
+| Lib.ClassField | 1198 | 667 | 1198 | 736 |
+| Lib.Cohomology | 1048 | 6 | 1048 | 6 |
+| Lib.Cyclotomic | 143 | 0 | 143 | 0 |
+| Lib.DiscreteSeries | 1386 | 1318 | 1370 | 1384 |
+| Lib.GLn | 424 | 332 | 420 | 424 |
+| Lib.GaloisRep | 746 | 53 | 746 | 54 |
+| Lib.General | 1957 | 1034 | 1934 | 1112 |
+| Lib.LocalGL | 422 | 211 | 422 | 219 |
+| Lib.PadicComparison | 556 | 1 | 556 | 1 |
+| Lib.PadicHodge | 1034 | 5 | 1034 | 6 |
+| Lib.Shimura | 1459 | 144 | 1459 | 144 |
+| Lib.SiegelWeil | 699 | 173 | 695 | 698 |
+| Lib.Speed | 2 | 2 | 2 | 2 |
+| Lib.Weil | 2007 | 1610 | 1782 | 1999 |
+
+## grh-compact  （主定理 New.grh、除くもの1 ['exists_isFitFamily']、除くもの2 ['exists_isFitFamily', 'Data.occurringLabels_subsingleton']）
+| Lib フォルダ | 主定理の閉包 | 上界 A・B の閉包 | C の閉包 | よいひねりの存在を除いて届く | ＋ラベルの剛性も除いて届く |
+|---|---:|---:|---:|---:|---:|
+| Lib.Adelic | 1112 | 1037 | 1112 | 1056 | 1010 |
+| Lib.Analytic | 42 | 4 | 4 | 42 | 42 |
+| Lib.CM | 198 | 195 | 198 | 198 | 198 |
+| Lib.ClassField | 773 | 632 | 773 | 641 | 569 |
+| Lib.Cohomology | 791 | 791 | 791 | 791 | 5 |
+| Lib.Cyclotomic | 36 | 0 | 36 | 0 | 0 |
+| Lib.DiscreteSeries | 724 | 707 | 724 | 724 | 722 |
+| Lib.GLn | 197 | 176 | 196 | 197 | 197 |
+| Lib.GaloisRep | 248 | 246 | 248 | 246 | 29 |
+| Lib.General | 1442 | 1355 | 1434 | 1371 | 936 |
+| Lib.LocalGL | 276 | 245 | 276 | 247 | 193 |
+| Lib.PadicComparison | 341 | 341 | 341 | 341 | 1 |
+| Lib.PadicHodge | 808 | 556 | 808 | 556 | 11 |
+| Lib.Shimura | 915 | 914 | 915 | 915 | 138 |
+| Lib.SiegelWeil | 160 | 156 | 160 | 160 | 160 |
+| Lib.Weil | 1222 | 1178 | 1221 | 1222 | 1208 |
+

@@ -1,0 +1,19 @@
+# study/notes の TeX から PDF を作る設定。このフォルダで `latexmk` と打つと、三つとも作る。
+# 一つだけなら `latexmk outline-jet.tex`。
+#
+# TeX と PDF はこのフォルダの直下に置く。途中のファイル（.aux・.log・.toc など）は .build/ に出し、
+# PDF ができたら .build/ ごと消す。失敗した時は .build/ を残す（原因は .build/<名前>.log を見る）。
+
+$pdf_mode = 4;    # lualatex
+$lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
+$aux_dir = '.build';
+$emulate_aux = 1;
+@default_files = ('outline-jet.tex', 'mainineq-grh.tex', 'endgame-grh.tex');
+
+# 全部の PDF ができた時だけ、途中のファイルを消す。
+END {
+    if ($? == 0 && !$cleanup_mode && -d $aux_dir) {
+        use File::Path qw(remove_tree);
+        remove_tree($aux_dir);
+    }
+}

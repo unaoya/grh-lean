@@ -1,0 +1,144 @@
+"""二つの版の HTML を一枚にまとめる。各節の見出しの下のボタンで、その節の表示を版ごとに切り替える。読むだけ（study/report にだけ書く）。
+
+使い方：python3 -I study/tools/build_html_combined.py
+1. build_html.py で版ごとのページを study/report/parts/<版>/ に作る（そのまま開いても読めるが、読むのは一枚の方）。
+2. 二つのページを節（<section id=…>）ごとに分け、版ごとの中身を並べて study/report/index.html に書く。
+   - 要素の id には版ごとの接頭辞（grh-- ／ cmp--）を付け、各版の JavaScript もその id を探すように書き換えて、
+     版ごとに別々に動かす（表の絞り込み、主定理から下る木など）。
+   - 見えていない側の図（mermaid）は、初めて表示したときに描く。
+   - 片方の版にしか無い節（compact の概念の木）は、無い側に「この版には無い」と書く。
+"""
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDY = os.path.dirname(HERE)
+EDS = [("grh", "grh--"), ("grh-compact", "cmp--")]
+
+
+def build_parts():
+    for ed, _ in EDS:
+        out = os.path.join(STUDY, "report", "parts", ed)
+        os.makedirs(os.path.join(out, "data"), exist_ok=True)
+        subprocess.run([sys.executable, "-I", os.path.join(HERE, "build_html.py"), os.path.join(STUDY, "data", ed), out], check=True)
+
+
+def split(page):
+    head = page[:page.index("<div class=\"wrap\">")]
+    body_start = page.index("</head><body>") + len("</head><body>")
+    blobs = page[body_start:page.index("<div class=\"wrap\">")]
+    head = page[:page.index("</head><body>")]
+    nav = re.search(r"<nav aria-label=\"目次\">(.*?)</nav>", page, re.S).group(1)
+    main = page[page.index("<main>") + len("<main>"):page.index("</main>")]
+    sections = {}
+    order = []
+    for m in re.finditer(r'<section id="([\w-]+)"[^>]*>(.*?)</section>', main, re.S):
+        sections[m.group(1)] = m.group(2)
+        order.append(m.group(1))
+    scripts = re.findall(r"<script>(.*?)</script>", page[page.index("</main>"):], re.S)
+    return head, blobs, nav, sections, order, scripts
+
+
+def prefix_ids(html, P):
+    html = re.sub(r'<a class="other"[^>]*>.*?</a>', "", html)
+    return re.sub(r'\bid="([^"]+)"', lambda m: f'id="{P}{m.group(1)}"', html)
+
+
+def prefix_js(js, P, key):
+    js = js.replace('getElementById("', f'getElementById("{P}')
+    js = js.replace('querySelector("#t-"', f'querySelector("#{P}t-"')
+    js = js.replace('document.querySelectorAll(".tab")', f'document.querySelectorAll("#{P}top .tab")')
+    js = js.replace('document.querySelectorAll("details.bg")', f'document.querySelectorAll("[data-ed=\'{key}\'] details.bg")')
+    return "(() => {\n" + js + "\n})();"
+
+
+def main():
+    if "--no-build" not in sys.argv:
+        build_parts()
+    parts = {}
+    for ed, P in EDS:
+        page = open(os.path.join(STUDY, "report", "parts", ed, "index.html"), encoding="utf-8").read()
+        parts[ed] = split(page)
+    head = parts["grh"][0]
+    head = re.sub(r"<title>.*?</title>", "<title>grh-lean 依存地図（grh と grh-compact）</title>", head, count=1, flags=re.S)
+    navs = sorted((p[2] for p in parts.values()), key=len)[-1]
+    order = []
+    for ed, _ in EDS:
+        for sid in parts[ed][4]:
+            if sid not in order:
+                order.append(sid)
+    out = [head, "</head><body>"]
+    for ed, P in EDS:
+        out.append(prefix_ids(parts[ed][1], P))
+    out.append('<div class="wrap">\n<nav aria-label="目次">')
+    out.append('<div class="edall" role="group" aria-label="全部の節の版"><span>全部の節：</span>'
+               '<button class="edb" data-all="grh">grh</button><button class="edb" data-all="grh-compact">compact</button></div>')
+    out.append(navs + "</nav>\n<main>")
+    for sid in order:
+        out.append(f'<section id="{sid}">')
+        title = ""
+        for ed, P in EDS:
+            inner = parts[ed][3].get(sid)
+            if inner:
+                m = re.search(r"<h[12][^>]*>.*?</h[12]>", inner, re.S)
+                if m and not title:
+                    title = re.sub(r'<a class="other"[^>]*>.*?</a>', "", m.group(0))
+        if sid == "overview":
+            title = re.sub(r"(<h1[^>]*>).*?(</h1>)", r"\1grh-lean 依存地図（grh と grh-compact）\2", title, flags=re.S)
+        out.append(title)
+        out.append(f'<div class="edbar" role="group" aria-label="この節の版">'
+                   f'<button class="edb" data-sec="{sid}" data-show="grh" aria-pressed="true">grh</button>'
+                   f'<button class="edb" data-sec="{sid}" data-show="grh-compact" aria-pressed="false">grh-compact</button></div>')
+        for i, (ed, P) in enumerate(EDS):
+            inner = parts[ed][3].get(sid)
+            hidden = "" if i == 0 else " hidden"
+            if inner is None:
+                out.append(f'<div class="ed" data-ed="{ed}" data-sec="{sid}"{hidden}><p class="lead">この版には、この節は無い。</p></div>')
+                continue
+            inner = re.sub(r"<h[12][^>]*>.*?</h[12]>", "", inner, count=1, flags=re.S)
+            inner = prefix_ids(inner, P)
+            if i > 0:
+                inner = inner.replace('class="mermaid"', 'class="mermaid-later"')
+            out.append(f'<div class="ed" data-ed="{ed}" data-sec="{sid}" id="{P}{sid}"{hidden}>{inner}</div>')
+        out.append("</section>")
+    out.append("</main></div>")
+    out.append('<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>')
+    # mermaid の初期化（grh の版の最初のスクリプト）は一度だけ
+    out.append("<script>" + parts["grh"][5][0] + "</script>")
+    for ed, P in EDS:
+        for js in parts[ed][5][1:]:
+            out.append("<script>" + prefix_js(js, P, ed) + "</script>")
+    out.append("""<script>
+(() => {
+  async function show(sec, ed) {
+    document.querySelectorAll(`.ed[data-sec="${sec}"]`).forEach(d => { d.hidden = d.dataset.ed !== ed; });
+    document.querySelectorAll(`.edb[data-sec="${sec}"]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === ed)));
+    const vis = document.querySelector(`.ed[data-sec="${sec}"][data-ed="${ed}"]`);
+    if (vis) {
+      const pend = [...vis.querySelectorAll("pre.mermaid-later")];
+      if (pend.length) { pend.forEach(p => p.className = "mermaid"); try { await mermaid.run({ nodes: pend }); } catch (e) {} }
+    }
+  }
+  document.querySelectorAll(".edb[data-sec]").forEach(b => b.addEventListener("click", () => show(b.dataset.sec, b.dataset.show)));
+  document.querySelectorAll(".edb[data-all]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("section[id]").forEach(s => show(s.id, b.dataset.all));
+  }));
+})();
+</script>""")
+    out.append("</body></html>\n")
+    page = "\n".join(out)
+    style = """
+.edbar, .edall { display: flex; gap: .4em; align-items: center; margin: .3em 0 .8em; flex-wrap: wrap; }
+.edall { margin: 0 0 .8em; font-size: .85em; }
+.edb { font: inherit; font-size: .85em; padding: .15em .7em; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; opacity: .65; }
+.edb[aria-pressed="true"] { opacity: 1; font-weight: bold; }
+"""
+    page = page.replace("</style>", style + "</style>", 1)
+    open(os.path.join(STUDY, "report", "index.html"), "w", encoding="utf-8").write(page)
+    print("wrote", os.path.join(STUDY, "report", "index.html"), f"{len(page) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+.DS_Store
+study/tools/adhoc/session-*
+study/tools/__pycache__/
+study/background/
+study/tools/vendor/
+# TeX の途中ファイル（latexmk は study/notes/.build/ に出して、終わったら消す）
+study/notes/.build/
+study/notes/*.aux
+study/notes/*.log
+study/notes/*.out
+study/notes/*.toc
+study/notes/*.fls
+study/notes/*.fdb_latexmk
+study/notes/*.synctex.gz
+# 道具で作り直せる出力（大きいもの。report/ は二つの版を一枚にした index.html だけを残す）
+study/report/*/
+study/data/**/*.tsv
+study/data/**/*.json
+# 例外：AI に渡した入力（作り直せない）
+!study/data/grh-compact/concept/input-new-*.tsv

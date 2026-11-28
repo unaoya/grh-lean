@@ -1,0 +1,1045 @@
+definition,concept,subconcept,confidence,note,agent,agent_concept
+detKernel,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,テータ関数とテータ核,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+detPeriod,ポアンカレ級数,行列式周期（類和）,確か,,1,周期とポアンカレ級数（展開・行列式周期）
+IsShort,高さと整性（積公式・ℂ ≅ ℚ̄_l）,短い形式（整かつ共役のノルムが小さい）,確か,代数的保型形式との関係,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+algFormCentralRep,列：定値ユニタリ群上の代数的保型形式（columns）,中心の作用と分岐した列,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.centralGen,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.centralRep,列：定値ユニタリ群上の代数的保型形式（columns）,中心の作用と分岐した列,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.ramifyingOp,列：定値ユニタリ群上の代数的保型形式（columns）,中心の作用と分岐した列,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.ramifiedColumns,列：定値ユニタリ群上の代数的保型形式（columns）,中心の作用と分岐した列,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.pairTranslates,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,平行移動和 τ_N,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Data.admissibleTranslations,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,許容される平行移動,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Data.IsGoodDatum,テータ持ち上げ（テータ核・連鎖）,持ち上げの連鎖のデータ,推測,許容な平行移動の結合（C12）と持ち上げの連鎖の等式の両方を含む；連鎖の側を主とした,1,テータ持ち上げとその連鎖（lifts）
+Data.piPlaces,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,レベル N と π,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.columnLevel,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.lastIndexEquiv,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.branching,列：定値ユニタリ群上の代数的保型形式（columns）,分岐則（GL_{n+1} から GL_n への制限）,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.Column,列：定値ユニタリ群上の代数的保型形式（columns）,列の空間,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.Stage,列：定値ユニタリ群上の代数的保型形式（columns）,列の空間,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.branchExp,列：定値ユニタリ群上の代数的保型形式（columns）,分岐則（GL_{n+1} から GL_n への制限）,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.borderU,列：定値ユニタリ群上の代数的保型形式（columns）,分岐則（GL_{n+1} から GL_n への制限）,推測,"主張は群の埋め込み g↦diag(g,1)のみ；分岐則のための埋め込みとして",1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.restrictToY,列：定値ユニタリ群上の代数的保型形式（columns）,分岐則（GL_{n+1} から GL_n への制限）,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.IsMarked.markOperator,ヘッケ代数と固有系,列上のスケールしたヘッケ作用素,確か,列との関係,1,ヘッケ代数と固有系
+Data.jetExponent,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,ジェット指数と結合数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.liftLoss,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,ジェット指数と結合数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.heightPerRow,高さの主項と誤差予算（h_main・余り・budget）,主項と余り,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.nonsplitPrimes,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,非分解素数・短い素数・served な素数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.allowedLoss,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,要求と損失（ask・gain・loss）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+IndexDvd,部分加群の指数（index）,部分加群の指数,確か,,1,部分加群の指数（index）
+HasType,部分加群の指数（index）,部分加群の指数,確か,,1,部分加群の指数（index）
+Kernel.raises,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,テータ核の p 進ゲージ,推測,核（ヴェイユ表現の核）と p 進ゲージ；CM 曲線のジェットの章で使うが内容は核の評価,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+IsFrobPacking,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,対の選び方（depth pairs）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.depthLossInt,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,対の選び方（depth pairs）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+IsIntegralOnNullCone,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,テータ級数の p 進整性,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.vacuumScale,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,整な真空と標準データ,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Parameters.intVacuum,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,整な真空と標準データ,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Parameters.integralAfter,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,整な真空と標準データ,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Parameters.standardData,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,整な真空と標準データ,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Data.localAsk,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,要求と損失（ask・gain・loss）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.forcedPart,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,要求と損失（ask・gain・loss）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.gain,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,要求と損失（ask・gain・loss）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.IsSmallNonsplit,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,非分解素数・短い素数・served な素数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.IsShortPrime,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,非分解素数・短い素数・served な素数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.loss,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,要求と損失（ask・gain・loss）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.ceilLogM,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,素数ごとの補助的な整数（𝔯・δ_p・j_p・o₀）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.deltaP,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,素数ごとの補助的な整数（𝔯・δ_p・j_p・o₀）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.jetCeil,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,素数ごとの補助的な整数（𝔯・δ_p・j_p・o₀）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.o₀,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,素数ごとの補助的な整数（𝔯・δ_p・j_p・o₀）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.IsServed,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,非分解素数・短い素数・served な素数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.IsCollision,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,衝突（collision）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.collisionSum,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,衝突（collision）,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+couplingCount,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）,ジェット指数と結合数,確か,,1,素数 p ごとの整除性の勘定（ask・gain・loss・served・collision）
+Data.κ,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,ヤング図形（高さ h の列の数）,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.lastEntry,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,行列式指数,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.keptColumns,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,分岐での重みの変化,確か,分岐則との関係,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.columnsY,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,分岐での重みの変化,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Parameters.vacuumRoot,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,周期とスケール,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.cmCurve,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,CM 楕円曲線,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.Ω₀,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,CM 楕円曲線,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.areaScale,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,周期とスケール,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.periodFactor,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,周期とスケール,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.jetScale,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,周期とスケール,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.thetaProducts,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,テータ積,確か,,1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Data.ctorIdx,許容データとスケール（x・x₁・b・m・r・k・t・a）,許容データの構造,確か,Lean の構造体の付属定義,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Parameters.c,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,定数 c,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Data,許容データとスケール（x・x₁・b・m・r・k・t・a）,許容データの構造,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.logB,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.logX,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.logX₁,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.m,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.r,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.s,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,E の指数 s,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.thick,E の無限素点とガロア群（Φ・CM 型・tops・thick）,tops と thick,確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Data.g,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.piG,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.x,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.x₁,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.b,許容データとスケール（x・x₁・b・m・r・k・t・a）,スケール x・x₁・b,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.E,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Data.Φ,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Data.N₁,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Data.f,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Data.cycloConductor,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Data.rootDisc,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,判別式,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Data.k,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.t,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.roundUp,許容データとスケール（x・x₁・b・m・r・k・t・a）,長さ a,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.h₂,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,重みの間隔（gap）,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.h,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,重みの間隔（gap）,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.reducedHalfGap,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,重みの間隔（gap）,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.a,許容データとスケール（x・x₁・b・m・r・k・t・a）,長さ a,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.b₁,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,各無限素点での重み,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.b₂,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,各無限素点での重み,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.placeOfInt,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Data.n,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.posRank,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,符号（signature）,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.gProd,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.tops,E の無限素点とガロア群（Φ・CM 型・tops・thick）,tops と thick,確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Data.w,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,各無限素点での重み,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.nominalWeight,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,各無限素点での重み,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.primeSum,高さの主項と誤差予算（h_main・余り・budget）,素数和 Ask,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.budget,高さの主項と誤差予算（h_main・余り・budget）,誤差予算,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.jetSize,高さの主項と誤差予算（h_main・余り・budget）,ジェットの大きさと方向のコスト,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.dirCost,高さの主項と誤差予算（h_main・余り・budget）,ジェットの大きさと方向のコスト,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.chosenEquiv,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.chosenGroupOrder,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.chosenLevel,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Parameters.ctorIdx,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,固定パラメータ N₀・d,確か,Lean の構造体の付属定義,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,固定パラメータ N₀・d,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.N₀,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,固定パラメータ N₀・d,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.d,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,固定パラメータ N₀・d,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+towerDeg,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,E の次数を決める数 3^c 2^s,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.N₁,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.K,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.Mω,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,剰余指標 ω,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Parameters.E,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.Φ,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.bigOmega,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）,周期とスケール,推測,"L′/L(1,χ_K) と根判別式で決まる定数 Ω；ジェットの大きさ（C6）のスケールとして",1,CM 楕円曲線とテータ関数のジェット（周期・Chowla–Selberg）
+Parameters.toCycloField,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,体 K・E と円分体,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.galOfPlace,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.placeMulEquiv,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.placeOfInt,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.placeClass,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.ζ,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,E の特別な整数（ζ・√−d）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.placePerm,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.zetaInt,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,E の特別な整数（ζ・√−d）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.c₀InE,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,E の特別な整数（ζ・√−d）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.sqrtNegDInE,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,E の特別な整数（ζ・√−d）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.relDifferentGen,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,差積（different）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+Parameters.ϖ,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,差積（different）,確か,,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+_private.New.Data.Magnitudes.0._auto_101,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_104,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_107,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_110,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_91,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_94,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+_private.New.Data.Magnitudes.0._auto_97,添字と記法,自動生成の構文,確か,,1,添字と記法（自動生成の定義）
+Data.HasLogBound,許容データとスケール（x・x₁・b・m・r・k・t・a）,対数尺度での大きさの比較,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.HasLogUpper,許容データとスケール（x・x₁・b・m・r・k・t・a）,対数尺度での大きさの比較,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.HasLogLower,許容データとスケール（x・x₁・b・m・r・k・t・a）,対数尺度での大きさの比較,確か,,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Parameters.galOfPlaceInt,E の無限素点とガロア群（Φ・CM 型・tops・thick）,無限素点の群 Φ ≅ Gal(E/K),確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.frobElem,E の無限素点とガロア群（Φ・CM 型・tops・thick）,フロベニウス元,確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+Parameters.α,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）,差積（different）,確か,差積の生成元から作るイデール α,1,固定パラメータと体 E（N₀・d・K・E=K(ζ)・差積）
+lambdaClass,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,素数和の誤差項 R_M,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+lambdaSum,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,素数和の誤差項 R_M,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+logDerivMean,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,素数和の誤差項 R_M,確か,L′/L の平均,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+primeError,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,素数和の誤差項 R_M,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+Data.mainHeight,高さの主項と誤差予算（h_main・余り・budget）,主項と余り,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.mainAsk,高さの主項と誤差予算（h_main・余り・budget）,主項と余り,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.remainder,高さの主項と誤差予算（h_main・余り・budget）,主項と余り,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.scaledInclusion,列：定値ユニタリ群上の代数的保型形式（columns）,中心の作用と分岐した列,確か,シーソー恒等式の定数を掛ける,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.projectedPoincare,ポアンカレ級数,ポアンカレ級数,確か,列・行との関係,1,周期とポアンカレ級数（展開・行列式周期）
+Data.integralRamified,列：定値ユニタリ群上の代数的保型形式（columns）,列の整性,確か,整性（C22）との関係,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.IndexLe,部分加群の指数（index）,持ち上げの整性の指数,確か,行・テータ持ち上げとの関係,1,部分加群の指数（index）
+LevelPlaces.TwistGL,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,剰余体上の GL の積,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+LevelPlaces.twistLift,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,剰余体上の GL の積,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+AuxPair.levelIndicator,補助対（auxiliary pair）とその上の代数的保型形式,補助対の有限データ,確か,,1,補助対（auxiliary pair）上の形式
+AuxPair.paramV,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,ハリシュ＝チャンドラパラメータ,確か,補助対との関係,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+AuxPair.FitsParams,補助対（auxiliary pair）とその上の代数的保型形式,補助対とパラメータの適合,確か,パラメータ（C4）との関係,1,補助対（auxiliary pair）上の形式
+PrimePadicIso,高さと整性（積公式・ℂ ≅ ℚ̄_l）,ℂ と ℚ̄_l の同型,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+HeightLe,高さと整性（積公式・ℂ ≅ ℚ̄_l）,高さ,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+dyadSum,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,線形代数（テンソル・行列）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+IsSpread,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,線形代数（テンソル・行列）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+Lift.IsInJumpWindow,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ジャンプ集合の窓,推測,主張は整数の有限集合の条件のみ；doc の jump の用語で,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.raisedAtE,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.twoWindows,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ジャンプ集合の窓,推測,主張は整数の有限集合のみ,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.NoMultipleNear,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ジャンプ集合の窓,推測,主張は整数の整除条件のみ,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.constantAt,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.liftIdeal,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,余核を殺す元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.KillsCokernel,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,余核を殺す元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.ctorIdx,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,Lean の構造体の付属定義,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.kerLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.C,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.α,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.extLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.trivLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.projTriv,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.wittFst,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ヴィット環 W(C^♭) 係数への拡張,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.tensorLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.Pairing.thirdSide,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ペアリングとカップ積,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.Pairing.wittPairing,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ペアリングとカップ積,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.Pairing.IsSafe,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ペアリングとカップ積,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.Pairing.ScaledCupBounds,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ペアリングとカップ積,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.cost,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.withExponents,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数を指定した Kisin 格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.locLetterPart,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数を指定した Kisin 格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.coordRetract,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数を指定した Kisin 格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.IsTameType,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.letterJumps,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ジャンプ集合の窓,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.universalSide,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.deepConstants,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.locKisinPart,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数を指定した Kisin 格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.invariantsMod,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.improvedExponent,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.wittPairing,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ヴィット環 W(C^♭) 係数への拡張,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.frobExponent,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.tateLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,テイト捻り O(1),1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.inclKer,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.projTrivLoc,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,対の片側と拡大格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.deepElements,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.kerWithExponents,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.Reaches,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.SidePairing,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ペアリングとカップ積,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.pointsOver,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.PairingSide.HasDeepPoint,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.raiseExponent,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.shiftedStd,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,指数系,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.KummerChart.JumpLattice.constantsModE,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,深い元,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.TameChart.ctorIdx,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,Lean の構造体の付属定義,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.TameChart,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.TameChart.tameGen,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.TameChart.zetaE,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+Lift.TameChart.ϖ,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,馴分岐の型（tame chart）,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+weightedSum,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,群の指標・表現の一般的操作,推測,主張は一般の群環の和；Patching の一素数の議論のため,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+BaseLevel.traceElem,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ヘッケ代数との関係（トレース）,推測,ガロア表現のトレースで作るヘッケ代数の元；ヘッケ代数を基礎側とした,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+IsAdmissibleComb,高さと整性（積公式・ℂ ≅ ℚ̄_l）,整性と大きさを制御した一次結合,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+selfOrConj,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,推測,有限アデールとその共役を並べた関数；一般のアデールの操作,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+IsNeighbourVector,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,許容される平行移動,推測,アデール上のベクトルの整性条件；近傍ベクトル,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+IsAdmissibleEval,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,許容評価,確か,整性（C22）との関係,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Data.columnCoords,列：定値ユニタリ群上の代数的保型形式（columns）,列の座標,確か,,1,列：定値ユニタリ群上の代数的保型形式（columns）
+Data.goodProjTranslate,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,よい冪等元 e₀ と 𝖦,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+ArrowPair.ctorIdx,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,Lean の構造体の付属定義,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+GradeZeroPart.ctorIdx,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,Lean の構造体の付属定義,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+zeroTermFin,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,零項（定数項）,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+GradeZeroPart,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+GradeZeroPart.index,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+GradeZeroPart.incl,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+GradeZeroPart.splitting,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+GradeZeroPart.hom,次数付けと格子基底（grading・旗・次数 0 の部分）,次数 0 の部分,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+stackedT,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+stackedTFin,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.zeroPart,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.embX,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.gradeOne,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.homZeroPart,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.splitting,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+ArrowPair.finEval,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+middlePair,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+lastPair,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+flagOrder,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Grading.IsAdaptedBasis,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Grading.IsAdaptedAt,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Grading.HasNearLines,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Data.inclY,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.levelY,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.upsilonY,テータ持ち上げ（テータ核・連鎖）,持ち上げのテータデータ,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.thetaKernelY,テータ持ち上げ（テータ核・連鎖）,持ち上げのテータデータ,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.liftTame,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,持ち上げの指標とその tame 部分,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+blockNumber,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.FormY,テータ持ち上げ（テータ核・連鎖）,持ち上げの各段の形式空間,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.datumY,テータ持ち上げ（テータ核・連鎖）,持ち上げのテータデータ,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.liftY,テータ持ち上げ（テータ核・連鎖）,行の側の持ち上げの連鎖（Y_j）,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.lastResLevel,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.liftChainY,テータ持ち上げ（テータ核・連鎖）,行の側の持ち上げの連鎖（Y_j）,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.ι,テータ持ち上げ（テータ核・連鎖）,行の側の持ち上げの連鎖（Y_j）,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.lastLevelChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,レベル上の指標,推測,有限群（レベルの剰余）上の指標；指標の tame 部分から作る,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.iotaAtLevel,テータ持ち上げ（テータ核・連鎖）,行の側の持ち上げの連鎖（Y_j）,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.groupLift,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,推測,K₀ の元の選択；𝖦（C17）との関係,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.gradingY,次数付けと格子基底（grading・旗・次数 0 の部分）,空間 Y_k の次数付け,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Data.lastGrading,次数付けと格子基底（grading・旗・次数 0 の部分）,空間 Y_k の次数付け,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Data.pairEvalY,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.cutBound,高さの主項と誤差予算（h_main・余り・budget）,誤差予算,推測,g^{f𝗇²} という整数の上界；何の上界かは型から読めない,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.translatedUpsilon,テータ持ち上げ（テータ核・連鎖）,持ち上げのテータデータ,確か,,1,テータ持ち上げとその連鎖（lifts）
+Data.evaluatedDatum,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,連続する二つの持ち上げ（arrow pair）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.Pair.ctorIdx,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,Lean の構造体の付属定義,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.ctorIdx,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,Lean の構造体の付属定義,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Twist.ctorIdx,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,Lean の構造体の付属定義,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.piGBar,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.IsChosen,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.ChosenPlace,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.ω,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,剰余指標 ω,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.muFlat,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,固定した指標 μ♭・χ・μ_j⁰,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.χ,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,固定した指標 μ♭・χ・μ_j⁰,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair.ν,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair.c,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair.z,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair.ψ,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.rowParameter,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,行パラメータ,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.logLevelTarget,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,レベル N と π,推測,log N の目標値の実数；大きさの勘定（C6）との関係,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.N,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,レベル N と π,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.π,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,レベル N と π,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.TameChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.toAutChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.Q,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.ψ,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.levelNorm,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Twist,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Twist.toTameChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.TameChar.one,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.μ₀,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,固定した指標 μ♭・χ・μ_j⁰,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.liftChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,持ち上げの指標とその tame 部分,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.liftTamePart,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,持ち上げの指標とその tame 部分,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.LiftIndex,テータ持ち上げ（テータ核・連鎖）,持ち上げの添字,確か,,1,テータ持ち上げとその連鎖（lifts）
+BlockIndex,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+BlockIndex.firstBlock,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+BlockIndex.equivSum,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.ϱ,許容データとスケール（x・x₁・b・m・r・k・t・a）,個数と階数（m・r・k・t・n_j）,確か,ϱ = ⌊m/2⌋ − 1,1,許容データとスケール（x・x₁・b・m・r・k・t・a）
+Data.InitIndex,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.X,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.shape,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,Y₀ の形（双曲平面の数）,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.RowIndex,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.Y,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.basisNumber,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.paramW,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）,行パラメータ,確か,,1,重みとパラメータ（無限素点での重み・ヤング図形・行パラメータ）
+Data.entrySign,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,符号（signature）,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.signsW,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,符号（signature）,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.chosen,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.G,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,よい冪等元 e₀ と 𝖦,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.goodTupleFamilies,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベル（有限体上の多項式）,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.e₀,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,よい冪等元 e₀ と 𝖦,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+coverMultiplicity,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,群の指標・表現の一般的操作,推測,主張は一般の群の剰余類の数え上げ；周期を有限和にする議論のため,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+gradedLatticeBasis,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+Grading.SpansLattice,次数付けと格子基底（grading・旗・次数 0 の部分）,旗に適合した格子基底,確か,,1,次数付けと格子基底（grading・旗・次数 0 の部分）
+integralAway,高さと整性（積公式・ℂ ≅ ℚ̄_l）,整性と大きさを制御した一次結合,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+IsAdmissibleCoeffs,高さと整性（積公式・ℂ ≅ ℚ̄_l）,整性と大きさを制御した一次結合,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+weightedTranslations,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,許容される平行移動,推測,主張は一般の有限アデールのベクトルの部分群,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+translations,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,許容される平行移動,推測,主張は一般の有限アデールのベクトルの部分群,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+IsSplitSquarefree,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,分裂レベルの条件,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+Data.nonInducedPlaces,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,分裂レベルの条件,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+Data.diagPointN,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+Data.conjEmbedGL,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+Data.nonInducedRep,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所表現,確か,列の段の形式との関係,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+_private.New.Seesaw.NamesAtSplitLevel.0.compUpTo.match_1.splitter,添字と記法,自動生成の補助関数,確か,,1,添字と記法（自動生成の定義）
+IsSplitLevel,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,分裂レベルの条件,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+residueOverN,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.diagN,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.residueEquiv,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.reduction,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.inclGL,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.reductionGL,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.liftGL,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.diagNInv,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.psiN,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,ガウス和作用素とミラボリック,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.lastBasisVector,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,剰余と還元,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.fourierOp,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,ガウス和作用素とミラボリック,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.mirabolic,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,ガウス和作用素とミラボリック,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.ramified,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所表現,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.liftFn,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,行列上の有限データ,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.lastRowDatum,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,行列上の有限データ,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.lastColDatum,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,行列上の有限データ,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.charDatum,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,行列上の有限データ,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.LiftLaw,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,持ち上げ則（lift law）,確か,テータ持ち上げとの関係,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+chain,テータ持ち上げ（テータ核・連鎖）,一般の持ち上げの連鎖,確か,,1,テータ持ち上げとその連鎖（lifts）
+chain₂,テータ持ち上げ（テータ核・連鎖）,一般の持ち上げの連鎖,確か,,1,テータ持ち上げとその連鎖（lifts）
+twoKernelAction,テータ持ち上げ（テータ核・連鎖）,一般の持ち上げの連鎖,確か,,1,テータ持ち上げとその連鎖（lifts）
+IsJointlyInvariant,テータ持ち上げ（テータ核・連鎖）,一般の持ち上げの連鎖,確か,,1,テータ持ち上げとその連鎖（lifts）
+translateSum,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,平行移動和 τ_N,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Space.projOnFinPart,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,有限部分への射影,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+IsSplitLevel.detCharAt,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,ヘッケ指標から作る GL_n の指標,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.embedGL,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）,局所群の元と埋め込み,確か,,1,分裂素数 N での局所理論（GL_n・ミラボリック・ガウス和作用素）
+IsSplitLevel.name,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,名付け（関数から作用素へ）,確か,分裂レベルとの関係,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+Data.gridSpace,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.gridKernel,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.GridForm,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.gridChar,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の指標,確か,指標（C9）との関係,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.gridTamePart,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の指標,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.triangleOrder,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上のレベルと位数,推測,剰余環上の GL の位数という数,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.Node,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.NodeIndex,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.nodeLevel,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上のレベルと位数,確か,レベル（C8）との関係,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.levelIndex,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上のレベルと位数,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.gridLevelForms,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子状の空間（grid）,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.pointDescent,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の持ち上げと降下,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.iotaPlus,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の持ち上げと降下,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.descentMove,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の持ち上げと降下,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.liftMove,シーソー（seesaw）：連続する持ち上げの対と格子状の空間,格子上の持ち上げと降下,確か,,1,シーソー（seesaw）：連続する持ち上げの対と格子状の空間
+Data.reducedVacuum,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）,平行移動和 τ_N,確か,,1,ヴェイユ表現と有限データ（真空・平行移動・零項・名付け）
+_private.New.Seesaw.UnfoldingStages.0.Data.unfoldStage.match_1.splitter,添字と記法,自動生成の補助関数,確か,,1,添字と記法（自動生成の定義）
+Data.unfoldStage,ポアンカレ級数,展開（unfolding）,確か,,1,周期とポアンカレ級数（展開・行列式周期）
+IsConjSelfDual,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,共役自己双対性,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+crudeUnit,高さの主項と誤差予算（h_main・余り・budget）,ℓ での損失の単位,推測,有限群の位数の ℓ 進付値；セルマー群の長さの評価に使う数,1,高さの主項と誤差予算（h_main・余り・budget）
+SelmerLengthLe,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,セルマー群の長さ,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsColumn,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,行と列のガロア表現,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+IsRow,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,行と列のガロア表現,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+chiOneInv,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ヘッケ指標の ℓ 進化身と正規化,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+normalisedRep,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ヘッケ指標の ℓ 進化身と正規化,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+twistedLabel,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベル（有限体上の多項式）,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+IsApt,補助対（auxiliary pair）とその上の代数的保型形式,適切な補助対（apt）,確か,ラベル・ひねりとの関係,1,補助対（auxiliary pair）上の形式
+tupleProj,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベルの冪等元,確か,補助対との関係,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+HasRow,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,行と列のガロア表現,確か,補助対上の固有形式との関係,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+IsLabelledColumn,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,行と列のガロア表現,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+obeyingCocycles,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,コサイクルの関係式,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+RowBlockIndex,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ブロック（行＋紐）,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+blockRep,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ブロック（行＋紐）,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+AuxPrimeData.ctorIdx,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,Lean の構造体の付属定義,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+AuxPrimeData,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+AuxPrimeData.place,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+AuxPrimeData.h,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+AuxPrimeData.γ,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+AuxPrimeData.φ,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsAnticyclotomicAt,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,反円分指標,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsAuxiliary,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsFamily,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,L 値の族,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+evenClasses,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,偶類（even classes）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsNewPlaces,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+withConjInv,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,推測,ガロア群の元の族を共役で倍にするだけ,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsPrimeTriangle,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,偶類（even classes）,確か,三角形の補助素数系,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsAuxTwist,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,反円分指標,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+unionWithConj,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,補助素数（Taylor–Wiles 型）,推測,有限素点の集合とその共役の和集合のみ,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+pointChar,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,群の指標・表現の一般的操作,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+twistAtPoint,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,群の指標・表現の一般的操作,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+reduceModPow,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,群の指標・表現の一般的操作,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+IsBalanced,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,釣り合った表現と結び（ties）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsPencil,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,釣り合った表現と結び（ties）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+tieRelations,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,釣り合った表現と結び（ties）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+matrixLattice,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）,ガロア格子,確か,,1,p 進ホッジ理論（Kisin 格子・ジャンプ格子・カップ積）
+coeffEmb,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,係数環と埋め込み,推測,係数環から ℂ_ℓ への埋め込み；p 進埋め込み（C22）とも言える,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+ZfAt,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,クリスタリン条件（Bloch–Kato）,確か,p 進ホッジ理論との関係,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+crysRels,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,クリスタリン条件（Bloch–Kato）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+blockLoss,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,クリスタリン条件（Bloch–Kato）,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+cmSign,E の無限素点とガロア群（Φ・CM 型・tops・thick）,CM 型,確か,,1,E の無限素点とガロア群（Φ・CM 型・tops・thick）
+complexEmbOf,高さと整性（積公式・ℂ ≅ ℚ̄_l）,ℂ と ℚ̄_l の同型,確か,,1,高さと整性（積公式・ℂ ≅ ℚ̄_l）
+IsRowType,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ジャンプ（ホッジ＝テイト重み）,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+lambdaLoss,高さの主項と誤差予算（h_main・余り・budget）,ℓ での損失の単位,推測,階乗の積の ℓ 進付値という数,1,高さの主項と誤差予算（h_main・余り・budget）
+loss,高さの主項と誤差予算（h_main・余り・budget）,ℓ での損失の単位,確か,,1,高さの主項と誤差予算（h_main・余り・budget）
+AuxPair.groupAlgAction,補助対（auxiliary pair）とその上の代数的保型形式,補助対上の形式と作用,確か,,1,補助対（auxiliary pair）上の形式
+AuxPair.IsTested,合同の分母とひねりの族（test form・fit family）,テスト形式,確か,,1,合同の分母とひねりの族（test form・fit family）
+AuxPair.IsTestForm,合同の分母とひねりの族（test form・fit family）,テスト形式,確か,,1,合同の分母とひねりの族（test form・fit family）
+DenominatorLe,合同の分母とひねりの族（test form・fit family）,分母の評価,確か,,1,合同の分母とひねりの族（test form・fit family）
+Data.IsSplitOffLevel,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.heckeAlgebra,ヘッケ代数と固有系,ヘッケ代数,確か,,1,ヘッケ代数と固有系
+Data.heckeOperator,ヘッケ代数と固有系,ヘッケ代数,確か,,1,ヘッケ代数と固有系
+Data.eigenPart,ヘッケ代数と固有系,固有系と固有部分,確か,,1,ヘッケ代数と固有系
+Data.occurringLabels,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベルの剛性,確か,ヘッケ固有系との関係,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.heckeOnGood,ヘッケ代数と固有系,ヘッケ代数,確か,,1,ヘッケ代数と固有系
+Data.auxLift,テータ持ち上げ（テータ核・連鎖）,補助対への持ち上げ,確か,補助対との関係,1,テータ持ち上げとその連鎖（lifts）
+Data.RankOneIndex,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,推測,U(2z) の添字集合；ブロックの大きさだけが書かれている,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.goodLift,テータ持ち上げ（テータ核・連鎖）,補助対への持ち上げ,確か,補助対との関係,1,テータ持ち上げとその連鎖（lifts）
+Data.Pair.IsRamified,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.Pair.IsRankOne,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,pair（整数 z と指標 ν）,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+Data.B₀,高さの主項と誤差予算（h_main・余り・budget）,誤差予算,確か,合同の予算 B₀,1,高さの主項と誤差予算（h_main・余り・budget）
+Data.IsFitFamily,合同の分母とひねりの族（test form・fit family）,fit なひねりの族,確か,,1,合同の分母とひねりの族（test form・fit family）
+AbsGal,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,絶対ガロア群,確か,,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+placesAboveG,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+badPlaces,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.TameChar.invAvatar,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）,ヘッケ指標の ℓ 進化身と正規化,確か,ひねり ϑ との関係,1,ℓ 進ガロア表現（行・列・自己双対性・ジャンプ）
+_private.New.Selmer.OnePlaceDefect.0.List.filter.match_1.splitter,添字と記法,自動生成の補助関数,確か,,1,添字と記法（自動生成の定義）
+_private.New.Selmer.OnePlaceDefect.0.List.range.loop.match_1.splitter,添字と記法,自動生成の補助関数,確か,,1,添字と記法（自動生成の定義）
+_private.New.Selmer.OnePlaceDefect.0.Nat.ble.match_1.splitter,添字と記法,自動生成の補助関数,確か,,1,添字と記法（自動生成の定義）
+LValueData.centralRep,補助対（auxiliary pair）とその上の代数的保型形式,補助対上の形式と作用,確か,,1,補助対（auxiliary pair）上の形式
+LValueData.twistedCentralOp,補助対（auxiliary pair）とその上の代数的保型形式,補助対上の形式と作用,確か,,1,補助対（auxiliary pair）上の形式
+IsSplitPlace,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,相互法則,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+primeBelowPlus,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,相互法則,推測,E の素点の下の E⁺ の素点という一般の操作,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+IsLaw,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,相互法則,確か,,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+blockFlattenAlgEquiv,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,線形代数（テンソル・行列）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+ribetNormaliser,リベの方法（合同ブロック・フィッティングイデアル）,リベの元,確か,,1,リベの方法（合同ブロック・フィッティングイデアル）
+rowBudget,高さの主項と誤差予算（h_main・余り・budget）,ℓ での損失の単位,推測,ℓ での階数あたりの予算という数,1,高さの主項と誤差予算（h_main・余り・budget）
+HasTriangleCost,リベの方法（合同ブロック・フィッティングイデアル）,三角形のコスト,確か,,1,リベの方法（合同ブロック・フィッティングイデアル）
+IsTraceIdeal,リベの方法（合同ブロック・フィッティングイデアル）,トレースイデアル,確か,,1,リベの方法（合同ブロック・フィッティングイデアル）
+IsRibetElement,リベの方法（合同ブロック・フィッティングイデアル）,リベの元,確か,,1,リベの方法（合同ブロック・フィッティングイデアル）
+evalConjPair,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）,コサイクルの関係式,推測,関数 z の g と g^{−c} での値の組；コサイクルの評価,1,セルマー群とガロアコホモロジー（コサイクル・補助素数・反円分指標）
+tameCharOfAuxiliary,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,tame 指標とひねり ϑ,確か,,1,U(1) の保型指標とひねり（tame 指標・twist ϑ・pair）
+IsPrimitiveLabel,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベル（有限体上の多項式）,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+goodTuples,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベル（有限体上の多項式）,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Shape.besselIndexEquiv,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.levelPlaces,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,素数 g₀・g₁ と選ばれた素点,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.𝔪,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,合同部分群（レベル）,確か,モジュラス,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.chosenIdele,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.ideleA,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.piIdele,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,確か,,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.latticeScale,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,選んだイデール,確か,格子のスケール,1,有限素点・レベル・イデール（g・N・π・選ばれた素点・合同部分群）
+Data.indexEquivY,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,基底の添字と対応,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.spaceY,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,エルミート空間 Y_j・W_j,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.spaceW,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）,エルミート空間 Y_j・W_j,確か,,1,エルミート空間と基底の添字（X_j・Y_j・W_j・符号）
+Data.principalForms,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,主レベルの形式,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.principalRep,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,主レベルの形式,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.goodForms,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,よい冪等元 e₀ と 𝖦,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.rows,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,行の空間と次元,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.rowDim,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,行の空間と次元,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+Data.auxPair,補助対（auxiliary pair）とその上の代数的保型形式,補助対上の形式と作用,確か,,1,補助対（auxiliary pair）上の形式
+Data.HasRigidLabels,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）,ラベルの剛性,確か,,1,行：よい形式と有限群 𝖦 の冪等元・ラベル（rows）
+ClassMean.conjSubst,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,多項式とフィルトレーション,推測,一般の行列の多項式への共役代入；ひねったヘッケ作用素の章のため,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+TwistingData.excessCone,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+HeckeSizes,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,大きさの条件,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.frobGenericMatrix,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,フロベニウス因子,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.frobOperator,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,フロベニウス因子,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.letterConj,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,文字の輪（letters）と行列,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.indexWeight,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+permStep,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,凸錐（インターレース錐）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+slab,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,凸錐（インターレース錐）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+pieriCone,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,凸錐（インターレース錐）,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+IsRealFiltration,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,多項式とフィルトレーション,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+adicFiltration,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,多項式とフィルトレーション,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+gaussFiltration,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）,多項式とフィルトレーション,確か,,1,一般の代数・線形代数・凸幾何（フィルトレーション・凸錐・群環）
+TwistingData.ctorIdx,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,Lean の構造体の付属定義,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+twoBlock,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,深さ（depth）,推測,添字を 0/1 に分けるだけの関数,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.o₀,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.p,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.ι,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.isEven,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.w,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.P,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.q,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.map,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,ひねりのデータ（twisting data）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.letterMatrix,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,文字の輪（letters）と行列,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.polyAction,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,文字の輪（letters）と行列,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.letterRep,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,文字の輪（letters）と行列,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.deepIndicator,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,深さ（depth）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.depth,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,深さ（depth）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.rootVar,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.excessWeight,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.translatesIn,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.excessCond,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,超過（excess）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+TwistingData.deepForms,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）,深さ（depth）,確か,,1,フロベニウスでひねったヘッケ作用素（twisted Hecke：文字・深さ・超過）
+RiemannZetaZerosOnLine,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,定理の主張（RH・GRH）,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+DirichletLNonvanishingRightOfHalf,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,定理の主張（RH・GRH）,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+DirichletLZerosOnLine,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,定理の主張（RH・GRH）,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+PrimitiveDirichletLZerosOnLine,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）,定理の主張（RH・GRH）,確か,,1,ディリクレ L 関数と素数の誤差項（GRH の主張・R_M）
+Frame.ctorIdx,エルミート空間の形とベッセル部分群 S = H𝖴,フレームと符号,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Frame,エルミート空間の形とベッセル部分群 S = H𝖴,フレームと符号,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Filling.IsBessel,ベッセル関数（ホイッタカー型関数）とその切断（cut）,型（離散系列との関係）,推測,Weyl 次元公式と dsKernel による型付け。離散系列との関係,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Shape.besselGraph,エルミート空間の形とベッセル部分群 S = H𝖴,ベッセル部分群 S とその測度,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Shape.besselGraphChart,エルミート空間の形とベッセル部分群 S = H𝖴,ベッセル部分群 S とその測度,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Shape.besselGraphMeasure,エルミート空間の形とベッセル部分群 S = H𝖴,ベッセル部分群 S とその測度,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+besselPairHom,エルミート空間の形とベッセル部分群 S = H𝖴,ベッセル部分群 S とその測度,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+HasPeakAt,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル関数の定義（局所）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+gapWeightedNormSq,離散系列表現とラプラス法,行列の重み付きノルム,推測,主張は一般の行列の量。ラプラス法での使用から置いた,2,離散系列表現とラプラス法
+HCParam.phase,離散系列表現とラプラス法,Harish-Chandra パラメータの位相,確か,,2,離散系列表現とラプラス法
+IsSteep,離散系列表現とラプラス法,ラプラス法の仮定,確か,,2,離散系列表現とラプラス法
+subOnePair,離散系列表現とラプラス法,Harish-Chandra パラメータの位相,確か,,2,離散系列表現とラプラス法
+HCParam.laplaceIntegrand,離散系列表現とラプラス法,Harish-Chandra パラメータの位相,確か,,2,離散系列表現とラプラス法
+IsTwoFactor,離散系列表現とラプラス法,ラプラス法の仮定,確か,,2,離散系列表現とラプラス法
+LValueData.ctorIdx,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+chosenIndexEmb,添字と記法,基底の添字の選択,確か,一点集合の埋め込み（一つの添字の選択）,2,添字と記法
+LValueData,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.toLevelPlaces,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.jetDeg,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.μ,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.ψ,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.auxPair,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.kernelValue,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+LValueData.liftKernel,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+LValueData.kernelForm,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+LValueData.chosenLevel,U(1) からのリフトと L 値,L 値データ,確か,,2,U(1) からのリフトと L 値
+LValueData.trivialLift,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+Data.Pair.HasLiftRank,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.Pair.IsFlat,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.Pair.denomBound,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.Pair.lValueData,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.Pair.trivialLift,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+Data.Pair.intAlgPart,U(1) からのリフトと L 値,代数的部分と L 値の比,確か,,2,U(1) からのリフトと L 値
+localSection,有限環上の行列関数の平方則（局所の交換）,半局所体上の対応する組,確か,,2,有限環上の行列関数の平方則（局所の交換）
+matchingPairs,有限環上の行列関数の平方則（局所の交換）,半局所体上の対応する組,確か,,2,有限環上の行列関数の平方則（局所の交換）
+AuxPair.gramFactor,U(1) からのリフトと L 値,リフトのノルム（Rallis 内積公式）,確か,,2,U(1) からのリフトと L 値
+Data.rallisTerm,U(1) からのリフトと L 値,リフトのノルム（Rallis 内積公式）,確か,,2,U(1) からのリフトと L 値
+Data.CostsSquares,テータリフトの鎖と行の体積（covolume）,平方の代価（高さとの関係）,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.homX,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.liftKernel,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.Translations,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.translateDatum,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.chainComb,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.Bμ,テータリフトの鎖と行の体積（covolume）,鎖の空間と核,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.inducedPlace,p 進埋め込みと印（marks）・整な列,誘導される素イデアル,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.IsMarked,p 進埋め込みと印（marks）・整な列,印,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.IsFullMark,p 進埋め込みと印（marks）・整な列,印,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.integralColumns,p 進埋め込みと印（marks）・整な列,整な列,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.evenPlaces,p 進埋め込みと印（marks）・整な列,誘導される素イデアル,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.markExponent,p 進埋め込みと印（marks）・整な列,誘導される素イデアル,確か,,2,p 進埋め込みと印（marks）・整な列
+Data.lowColumns,テータリフトの鎖と行の体積（covolume）,鎖の重み（列の数）,推測,鎖のリフトの重み κ_τ(h) の列の数。重みの計数と読んだ,2,テータリフトの鎖と行の体積（covolume）
+Data.lowBoxes,テータリフトの鎖と行の体積（covolume）,鎖の重み（列の数）,推測,同上（箱の数）,2,テータリフトの鎖と行の体積（covolume）
+Data.HasRoute,グリッドデータ（行列の組上の汎関数）と周期,整ったデータ（tidy data）,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+posCoordMatrix,フォック多項式と行列式の多項式（調和多項式）,行列式ベクトル,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+detVectorFn,フォック多項式と行列式の多項式（調和多項式）,行列式ベクトル,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+detVectors,フォック多項式と行列式の多項式（調和多項式）,行列式ベクトル,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+thetaSmall,交換恒等式（テータ積分の比較）,交換恒等式,確か,,2,交換恒等式（テータ積分の比較）
+_private.New.Exchange.GridFirstColumns.0.Data.exists_isTidy_diagonalPeriodForm_eq.match_1_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+Data.nStar,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,推測,数 N_* = 2ft³。グリッドの定数と読んだ,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.orderW,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.conjHolWeight,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.kernelWeight,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridLevelGen,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+Data.gridModulus,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+Data.triangleModulus,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+Data.reduceToTriangle,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,剰余環の間の簡約,確か,,2,法（modulus）・剰余環と合同部分群
+_private.New.Exchange.GridMove.0.Data.gridPathMap.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+Data.EdgeTuple,グリッドデータ（行列の組上の汎関数）と周期,辺の行列の組とデータ,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.GridDatum,グリッドデータ（行列の組上の汎関数）と周期,辺の行列の組とデータ,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.IsMuEdge,グリッドデータ（行列の組上の汎関数）と周期,辺の指標,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.edgeChar,グリッドデータ（行列の組上の汎関数）と周期,辺の指標,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.IsAdmissibleFamily,グリッドデータ（行列の組上の汎関数）と周期,整ったデータ（tidy data）,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.tupleAction,グリッドデータ（行列の組上の汎関数）と周期,辺の行列の組とデータ,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.edgeCharProd,グリッドデータ（行列の組上の汎関数）と周期,辺の指標,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.tupleBound,グリッドデータ（行列の組上の汎関数）と周期,辺の行列の組とデータ,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.LeftInvOnMuEdges,グリッドデータ（行列の組上の汎関数）と周期,辺の指標,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.IsShortSum,グリッドデータ（行列の組上の汎関数）と周期,整ったデータ（tidy data）,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.GridDatum.bind,グリッドデータ（行列の組上の汎関数）と周期,辺の行列の組とデータ,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.IsTidy,グリッドデータ（行列の組上の汎関数）と周期,整ったデータ（tidy data）,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.IsLevelTidy,グリッドデータ（行列の組上の汎関数）と周期,整ったデータ（tidy data）,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.verticalEdge,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.rowEdge,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.legEdges,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.gridPath,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.path,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.legDescents,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.gridPathMap,グリッドデータ（行列の組上の汎関数）と周期,辺と道,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.diagonalPeriodForm,グリッドデータ（行列の組上の汎関数）と周期,周期,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.gridPeriod,グリッドデータ（行列の組上の汎関数）と周期,周期,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+Data.EndIndex,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endWeightData,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endDetExp,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endLevel,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endKernel,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endBranching,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endPairing,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endBlockPoint,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endToAlgForm,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.FixedByEndLevels,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endDatum,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endChain,テータリフトのグリッド：節点の空間・符号・重み,"端の節点 (j, m) と定値群間の鎖",確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.endPeriod,グリッドデータ（行列の組上の汎関数）と周期,周期,確か,,2,グリッドデータ（行列の組上の汎関数）と周期
+_private.New.Exchange.GridParameters.0.Data.entrySign.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+_private.New.Exchange.GridParameters.0.Data.entrySign.match_1.splitter._sparseCasesOn_2,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+_private.New.Exchange.GridParameters.0.Data.gridDiagEquiv.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+Data.GridIndex,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridNumber,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridBlockEquiv,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridSigns,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridParam,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.signsY,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.paramY,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridWeight,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridHarmonic,テータリフトのグリッド：節点の空間・符号・重み,パラメータと重み,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.gridDiagEquiv,テータリフトのグリッド：節点の空間・符号・重み,節点の添字と符号,確か,,2,テータリフトのグリッド：節点の空間・符号・重み
+Data.MFoldTwist.ctorIdx,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,m 重ツイスト,確か,,2,tame 指標と m 重ツイスト
+Data.TameChar.pow,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,m 重ツイスト,確か,,2,tame 指標と m 重ツイスト
+Data.MFoldTwist,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,m 重ツイスト,確か,,2,tame 指標と m 重ツイスト
+Data.MFoldTwist.toTwist,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,m 重ツイスト,確か,,2,tame 指標と m 重ツイスト
+Data.chainChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,鎖の指標,確か,,2,tame 指標と m 重ツイスト
+Data.MFoldTwist.powTwist,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,m 重ツイスト,確か,,2,tame 指標と m 重ツイスト
+Data.Pair.ratio,U(1) からのリフトと L 値,代数的部分と L 値の比,確か,,2,U(1) からのリフトと L 値
+thetaOnRealData,交換恒等式（テータ積分の比較）,交換恒等式,確か,,2,交換恒等式（テータ積分の比較）
+equalRankThetaRatio,交換恒等式（テータ積分の比較）,交換恒等式,確か,,2,交換恒等式（テータ積分の比較）
+StdExchange,交換恒等式（テータ積分の比較）,交換恒等式,確か,,2,交換恒等式（テータ積分の比較）
+SquareLaw,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+inclusionDatum,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+nextDatum,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+swapFirstTwo,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+blockInlGL,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+graphKernel,有限環上の行列関数の平方則（局所の交換）,平方則,確か,,2,有限環上の行列関数の平方則（局所の交換）
+formNegEquiv,三角形図式（内積空間の図式）とノルム,三角形の形式空間とリフト,確か,,2,三角形図式（内積空間の図式）とノルム
+Data.TriForm,三角形図式（内積空間の図式）とノルム,三角形の形式空間とリフト,確か,,2,三角形図式（内積空間の図式）とノルム
+Data.triLift,三角形図式（内積空間の図式）とノルム,三角形の形式空間とリフト,確か,,2,三角形図式（内積空間の図式）とノルム
+Data.triNegEquiv,三角形図式（内積空間の図式）とノルム,三角形の形式空間とリフト,確か,,2,三角形図式（内積空間の図式）とノルム
+Data.triBase,三角形図式（内積空間の図式）とノルム,三角形の形式空間とリフト,確か,,2,三角形図式（内積空間の図式）とノルム
+Data.TameChar.IsIntegralMeasure,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,整な測度,確か,,2,tame 指標と m 重ツイスト
+Data.Pair.pointDatum,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+Data.Pair.pointKernel,U(1) からのリフトと L 値,自明指標のリフト Ξ,確か,,2,U(1) からのリフトと L 値
+Data.Pair.lowerPoint,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+_private.New.Exchange.TriangleNorms.0.compUpTo.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+IsTriangle,三角形図式（内積空間の図式）とノルム,抽象的な三角形,確か,,2,三角形図式（内積空間の図式）とノルム
+weightedChain,三角形図式（内積空間の図式）とノルム,抽象的な三角形,確か,,2,三角形図式（内積空間の図式）とノルム
+BesselSystem.ctorIdx,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Side.ctorElimType,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Side.ctorIdx,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Shape.openCellConst,開胞（open cell）の座標とグラム切断 γ_Z,開胞の定数 c_G,推測,体積比の定数。開胞上の測度の正規化と読んだ,2,開胞（open cell）の座標とグラム切断 γ_Z
+Shape.bandConst,ふるい系と帯域制限（band limits）,帯域制限,推測,定数 Θ。帯域制限の評価に現れると読んだ,2,ふるい系と帯域制限（band limits）
+besselSize,ベッセル関数（ホイッタカー型関数）とその切断（cut）,切断の台と大きさ,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+InCut,ベッセル関数（ホイッタカー型関数）とその切断（cut）,切断の台と大きさ,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+frameBox,エルミート空間の形とベッセル部分群 S = H𝖴,フレームの箱と体積,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+gramDiscReal,開胞（open cell）の座標とグラム切断 γ_Z,フレーム行列の判別式と質量,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+cellMass,開胞（open cell）の座標とグラム切断 γ_Z,フレーム行列の判別式と質量,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+besselCorrelation,ベッセル関数（ホイッタカー型関数）とその切断（cut）,相関テンソル,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+SchurLe,ベッセル関数（ホイッタカー型関数）とその切断（cut）,Schur 評価,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+HasSchurBound,ベッセル関数（ホイッタカー型関数）とその切断（cut）,Schur 評価,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+normCorrelation,ベッセル関数（ホイッタカー型関数）とその切断（cut）,相関テンソル,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+HasBandLimits,ふるい系と帯域制限（band limits）,帯域制限,確か,,2,ふるい系と帯域制限（band limits）
+Side,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Side.ctorElim,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Side.cut.elim,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Side.full.elim,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+IsCutPair,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem.I,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem.W,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem.deg,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem.rep,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル系（full と cut の組）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+BesselSystem.bandLimit,ふるい系と帯域制限（band limits）,帯域制限,確か,,2,ふるい系と帯域制限（band limits）
+Filling.linkMetric,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+Filling.linkDiscSq,リンク（link）と部分格子の判別式,部分格子の判別式,確か,,2,リンク（link）と部分格子の判別式
+Filling.HasIntegralLifts,リンク（link）と部分格子の判別式,部分格子の判別式,確か,,2,リンク（link）と部分格子の判別式
+Filling.IndexBelow,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム行列の部分行列,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.xRows,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム行列の部分行列,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.paddedLeading,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム行列の部分行列,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.frameMiddle,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム行列の部分行列,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.latticeDisc,リンク（link）と部分格子の判別式,部分格子の判別式,確か,,2,リンク（link）と部分格子の判別式
+Filling.frameValueIndex,リンク（link）と部分格子の判別式,指数,確か,,2,リンク（link）と部分格子の判別式
+Filling.xRowsIndex,リンク（link）と部分格子の判別式,指数,確か,,2,リンク（link）と部分格子の判別式
+Filling.saturationIndex,リンク（link）と部分格子の判別式,指数,確か,,2,リンク（link）と部分格子の判別式
+Filling.pairInvariant,リンク（link）と部分格子の判別式,指数,確か,,2,リンク（link）と部分格子の判別式
+Filling.termElem,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,項の位置と集合,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.minorNorm,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.classGauge,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.IsNearRep,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,近い項と代表元,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.invPowWeight,振幅・エネルギーと Schur の判定法,項の重み,推測,内容が二つの概念にまたがる,2,振幅・エネルギーと Schur の判定法
+Filling.termWeight,振幅・エネルギーと Schur の判定法,項の重み,推測,内容が二つの概念にまたがる,2,振幅・エネルギーと Schur の判定法
+Filling.pairWeight,振幅・エネルギーと Schur の判定法,項の重み,推測,内容が二つの概念にまたがる,2,振幅・エネルギーと Schur の判定法
+Filling.IsLabelledTerm,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,近い項と代表元,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.Fits.weylBesselEquiv,ポアンカレ級数,列の座標,確か,,2,ポアンカレ級数
+Filling.Fits.columnCoords,ポアンカレ級数,列の座標,確か,,2,ポアンカレ級数
+Filling.vectorFixer,ユニタリ群の有理点・アデール点、格子と合同部分群,有限群 𝖦 の元の固定ベクトル,推測,𝖦 の元が法 w でフレームのベクトルを固定する条件,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.FixesNormAtLeast,ユニタリ群の有理点・アデール点、格子と合同部分群,有限群 𝖦 の元の固定ベクトル,推測,同上,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.fixingSet,ユニタリ群の有理点・アデール点、格子と合同部分群,有限群 𝖦 の元の固定ベクトル,推測,同上,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.zFormPair,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+commonLink,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+HasCommonFlagVector,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,旗の正規形と項の水準,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+IsNormalForm,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,旗の正規形と項の水準,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.ratGram,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.linkForm,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+Filling.classCoord,ユニタリ群の有理点・アデール点、格子と合同部分群,類（二重剰余類）と代表元,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.classCoordX₀,ユニタリ群の有理点・アデール点、格子と合同部分群,類（二重剰余類）と代表元,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.countWeight,振幅・エネルギーと Schur の判定法,項の重み,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.HasLevel,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,旗の正規形と項の水準,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.CongruentTerms,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,項の位置と集合,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.termDiscNorm,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.boxedPoints,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,近い項と代表元,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.IsNear,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,近い項と代表元,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.CharsAgree,ポアンカレ級数,冪単部分群の指標,確か,,2,ポアンカレ級数
+latMiddleGram,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+middleBaseChange,ユニタリ群の有理点・アデール点、格子と合同部分群,格子基底と基底変換,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+besselLatticeBasis,ユニタリ群の有理点・アデール点、格子と合同部分群,格子基底と基底変換,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+frameDisc,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+framePair,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+isotropicFramePair,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+linkMatrix,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+link,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+dampedPower,ふるい系と帯域制限（band limits）,ふるい系,確か,,2,ふるい系と帯域制限（band limits）
+headWeight,ふるい系と帯域制限（band limits）,ふるい系,確か,,2,ふるい系と帯域制限（band limits）
+SieveSystem,ふるい系と帯域制限（band limits）,ふるい系,確か,,2,ふるい系と帯域制限（band limits）
+finHeadWeight,ふるい系と帯域制限（band limits）,ふるい系,確か,,2,ふるい系と帯域制限（band limits）
+Data.filling,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Data.poincare,ポアンカレ級数,ポアンカレ級数,確か,,2,ポアンカレ級数
+Filling.charOnPlaces,ふるい系と帯域制限（band limits）,大域ふるい（周波数）,確か,,2,ふるい系と帯域制限（band limits）
+Filling.frequencyGain,ふるい系と帯域制限（band limits）,大域ふるい（周波数）,確か,,2,ふるい系と帯域制限（band limits）
+Filling.ratPoint,ふるい系と帯域制限（band limits）,大域ふるい（周波数）,確か,,2,ふるい系と帯域制限（band limits）
+Filling.IsIntegralOff,ユニタリ群の有理点・アデール点、格子と合同部分群,大域から局所へ,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.cosetAmplitude,振幅・エネルギーと Schur の判定法,振幅,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.toPlaces,ユニタリ群の有理点・アデール点、格子と合同部分群,大域から局所へ,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.IsFillingLevel,ユニタリ群の有理点・アデール点、格子と合同部分群,大域から局所へ,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.finAdeleMat,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.sublatticeBasis,リンク（link）と部分格子の判別式,部分格子の判別式,確か,,2,リンク（link）と部分格子の判別式
+Filling.sublatticeDisc,リンク（link）と部分格子の判別式,部分格子の判別式,確か,,2,リンク（link）と部分格子の判別式
+Filling.classBasis,ユニタリ群の有理点・アデール点、格子と合同部分群,類（二重剰余類）と代表元,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.idOrInvAdjoint,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.reduceAboveG,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.Fits,ポアンカレ級数,当てはまり（Fits）と同型,確か,,2,ポアンカレ級数
+Filling.stdPrincipalLevel,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.Fits.ratEquiv,ポアンカレ級数,当てはまり（Fits）と同型,確か,,2,ポアンカレ級数
+Filling.Fits.adelicEquiv,ポアンカレ級数,当てはまり（Fits）と同型,確か,,2,ポアンカレ級数
+Filling.Fits.realHomeo,ポアンカレ級数,当てはまり（Fits）と同型,確か,,2,ポアンカレ級数
+Filling.Fits.finiteEquiv,ポアンカレ級数,当てはまり（Fits）と同型,確か,,2,ポアンカレ級数
+Filling.Fits.cutBessel,ポアンカレ級数,ポアンカレ級数,確か,,2,ポアンカレ級数
+Filling.Fits.poincare,ポアンカレ級数,ポアンカレ級数,確か,,2,ポアンカレ級数
+Filling.Fits.poincareMap,ポアンカレ級数,ポアンカレ級数,確か,,2,ポアンカレ級数
+Filling.energy,振幅・エネルギーと Schur の判定法,エネルギー,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.linkEnergy,振幅・エネルギーと Schur の判定法,エネルギー,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.classSize,振幅・エネルギーと Schur の判定法,エネルギー,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.boxCutoff,振幅・エネルギーと Schur の判定法,Schur の判定法,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.schurWeight,振幅・エネルギーと Schur の判定法,Schur の判定法,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.schurIntegral,振幅・エネルギーと Schur の判定法,Schur の判定法,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.ctorIdx,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.N,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.b,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.chosenPlaces,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.levelPrime,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.piBar,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.ϖ,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.columnLevel,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.besselSys,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.g,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.ratMiddle,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.latMiddle,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.G,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.GFin,ユニタリ群の有理点・アデール点、格子と合同部分群,ユニタリ群とグラム行列,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.GRes,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.BesselCoord,ポアンカレ級数,列の座標,確か,,2,ポアンカレ級数
+Filling.Classes,ユニタリ群の有理点・アデール点、格子と合同部分群,類（二重剰余類）と代表元,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.frameProducts,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.latStabilizer,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.reduction,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.principalLevel,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.reducedImage,ユニタリ群の有理点・アデール点、格子と合同部分群,整数点と合同部分群・有限群 𝖦,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.kappa,充填データ（Filling）と実の場所の尺度,実の場所の尺度,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.basisScale,充填データ（Filling）と実の場所の尺度,実の場所の尺度,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.selfDualChar,充填データ（Filling）と実の場所の尺度,自己双対な加法指標,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.frameScaleSq,充填データ（Filling）と実の場所の尺度,実の場所の尺度,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.frameScaleProd,充填データ（Filling）と実の場所の尺度,実の場所の尺度,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.unipCovolume,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.siegelConst,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.termDisc,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,フレーム積 Z(γ) と 𝗀(γ),確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.basisScaleGL,充填データ（Filling）と実の場所の尺度,実の場所の尺度,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.latBasis,ユニタリ群の有理点・アデール点、格子と合同部分群,格子基底と基底変換,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.toLatBasis,ユニタリ群の有理点・アデール点、格子と合同部分群,格子基底と基底変換,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.ratToAdelic,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.adelicToInf,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.adelicToFin,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.ratToInf,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.ratToFin,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.inclHFin,ユニタリ群の有理点・アデール点、格子と合同部分群,有理・アデール・無限・有限への写像,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.h,ユニタリ群の有理点・アデール点、格子と合同部分群,類（二重剰余類）と代表元,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.termPosition,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,項の位置と集合,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.termsOver,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,項の位置と集合,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.classUnip,ユニタリ群の有理点・アデール点、格子と合同部分群,冪単部分群,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.classUnip₀,ユニタリ群の有理点・アデール点、格子と合同部分群,冪単部分群,確か,,2,ユニタリ群の有理点・アデール点、格子と合同部分群
+Filling.boxSize,ポアンカレ級数,切断関数（box partition）,確か,,2,ポアンカレ級数
+Filling.IsBoxPartition,ポアンカレ級数,切断関数（box partition）,確か,,2,ポアンカレ級数
+Filling.besselFn,ポアンカレ級数,大域ベッセル関数,確か,,2,ポアンカレ級数
+Filling.besselKernel,ポアンカレ級数,大域ベッセル関数,確か,,2,ポアンカレ級数
+Filling.columnDim,ポアンカレ級数,列の座標,確か,,2,ポアンカレ級数
+Filling.besselDegree,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.mainEnergy,振幅・エネルギーと Schur の判定法,エネルギー,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.unipOrder,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.packetConst,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.besselEnergy,振幅・エネルギーと Schur の判定法,エネルギー,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.tailScale,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.codimFactor,振幅・エネルギーと Schur の判定法,体積と定数,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.IsAdmissible,充填データ（Filling）と実の場所の尺度,標準仮定,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.classCutoff,ポアンカレ級数,切断関数（box partition）,確か,,2,ポアンカレ級数
+Filling.amplitude,振幅・エネルギーと Schur の判定法,振幅,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.amplitudeAbs,振幅・エネルギーと Schur の判定法,振幅,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.amplitudeSum,振幅・エネルギーと Schur の判定法,振幅,確か,,2,振幅・エネルギーと Schur の判定法
+Filling.gIdele,充填データ（Filling）と実の場所の尺度,充填データの成分,確か,,2,充填データ（Filling）と実の場所の尺度
+Filling.unipotentChar,ポアンカレ級数,冪単部分群の指標,確か,,2,ポアンカレ級数
+Filling.Agrees,ポアンカレ級数,冪単部分群の指標,確か,,2,ポアンカレ級数
+Filling.IsStable,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準,項の位置と集合,確か,,2,ポアンカレ級数の項：フレーム積 Z(γ) と項の水準
+Filling.termsOfLink,リンク（link）と部分格子の判別式,リンク,確か,,2,リンク（link）と部分格子の判別式
+tailVector,局所の水準（level）とフロアの測度,標準水準（格子の水準）,推測,X₀⊕Az のベクトルを格子基底で書く。標準水準の構成に使うと読んだ,2,局所の水準（level）とフロアの測度
+Level.congGroup,局所の水準（level）とフロアの測度,標準水準（格子の水準）,確か,,2,局所の水準（level）とフロアの測度
+IntegralPlace.IsLatticeLevel,局所の水準（level）とフロアの測度,標準水準（格子の水準）,確か,,2,局所の水準（level）とフロアの測度
+IntegralPlace.IsStdLevel,局所の水準（level）とフロアの測度,標準水準（格子の水準）,確か,,2,局所の水準（level）とフロアの測度
+IntegralPlace.IsStdLevel.gauge,大きさ（size）とゲージ（gauge）,具体的なゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+IntegralPlace.phase,ベッセル関数（ホイッタカー型関数）とその切断（cut）,有限の場所のベッセルベクトル,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Level.IntermediateGroup,局所の水準（level）とフロアの測度,中間群 K(g) ≤ Z ≤ K,確か,,2,局所の水準（level）とフロアの測度
+Level.unipotentMass,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.floorZeroForm,局所定理：平均化されたペアリング核とフロア形式,最上階（top floor）,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.IntermediateGroup.Cosets,局所の水準（level）とフロアの測度,中間群 K(g) ≤ Z ≤ K,確か,,2,局所の水準（level）とフロアの測度
+Level.IntermediateGroup.massRatio,局所の水準（level）とフロアの測度,中間群 K(g) ≤ Z ≤ K,確か,,2,局所の水準（level）とフロアの測度
+Level.IntermediateGroup.besselVector,ベッセル関数（ホイッタカー型関数）とその切断（cut）,有限の場所のベッセルベクトル,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Level.correlation,局所定理：平均化されたペアリング核とフロア形式,最上階（top floor）,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.topKernel,局所定理：平均化されたペアリング核とフロア形式,最上階（top floor）,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.energy,局所定理：平均化されたペアリング核とフロア形式,最上階（top floor）,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+sieveVector,ふるい系と帯域制限（band limits）,帯域制限,確か,,2,ふるい系と帯域制限（band limits）
+_private.New.RealPlace.CellNeighbourhood.0.openCellChart.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+openCellChart,開胞（open cell）の座標とグラム切断 γ_Z,開胞のチャートと接写像,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+chartCoords,開胞（open cell）の座標とグラム切断 γ_Z,開胞のチャートと接写像,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+besselTangent,開胞（open cell）の座標とグラム切断 γ_Z,開胞のチャートと接写像,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+RealPlaceSizes,局所の水準（level）とフロアの測度,実・複素の場所の水準,確か,,2,局所の水準（level）とフロアの測度
+RealPlaceSizes.complexLevel,局所の水準（level）とフロアの測度,実・複素の場所の水準,確か,,2,局所の水準（level）とフロアの測度
+RealPlaceSizes.haarRatio,局所の水準（level）とフロアの測度,実・複素の場所の水準,確か,,2,局所の水準（level）とフロアの測度
+RealPlaceSizes.gauge,大きさ（size）とゲージ（gauge）,具体的なゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+IsCutBessel,ベッセル関数（ホイッタカー型関数）とその切断（cut）,切断の台と大きさ,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+IsCutBessel.formConst,ベッセル関数（ホイッタカー型関数）とその切断（cut）,切断の台と大きさ,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Gauge.HasFibreBound,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+gramSection,開胞（open cell）の座標とグラム切断 γ_Z,グラム切断 γ_Z,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+invCorner,開胞（open cell）の座標とグラム切断 γ_Z,開胞と角の量 ξ,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+Shape.openCell,開胞（open cell）の座標とグラム切断 γ_Z,開胞と角の量 ξ,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+cornerDefect,開胞（open cell）の座標とグラム切断 γ_Z,開胞と角の量 ξ,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+IsBoundedInCell,開胞（open cell）の座標とグラム切断 γ_Z,開胞と角の量 ξ,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+diagLast,開胞（open cell）の座標とグラム切断 γ_Z,開胞と角の量 ξ,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+sectionCoeff,開胞（open cell）の座標とグラム切断 γ_Z,グラム切断 γ_Z,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+sectionFrame,開胞（open cell）の座標とグラム切断 γ_Z,グラム切断 γ_Z,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+sectionMatrix,開胞（open cell）の座標とグラム切断 γ_Z,グラム切断 γ_Z,確か,,2,開胞（open cell）の座標とグラム切断 γ_Z
+Gauge.ctorIdx,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+Level.ctorIdx,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+_private.New.RealPlace.LevelGauge.0.descConv.match_1.splitter,添字と記法,Lean の自動生成（match の splitter）,確か,元の定義名は名前に見えるが主張は一般の match,2,添字と記法
+Level,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.toHyperbolicBasis,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.g,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.measureH,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.θ,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.𝔅,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.boxSet,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.positions,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.floorMeasure,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.stackMeasure,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.groupMeasure,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.upperMeasure,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.IsNear,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.orthonormalPart,局所の水準（level）とフロアの測度,水準の構造,確か,,2,局所の水準（level）とフロアの測度
+Level.closePairs,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.floorValues,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.volumeExponent,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.floorWeight,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.floorModulus,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.FloorMassLe,局所の水準（level）とフロアの測度,フロアの測度と畳み込み,確か,,2,局所の水準（level）とフロアの測度
+Level.upperPairing,局所定理：平均化されたペアリング核とフロア形式,平均化された核,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.IsPairingKernel,局所定理：平均化されたペアリング核とフロア形式,平均化された核,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.invWeight,局所の水準（level）とフロアの測度,近さとフロアの重み,確か,,2,局所の水準（level）とフロアの測度
+Level.pivotModulus,局所定理：平均化されたペアリング核とフロア形式,平均化された核,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.weightedSquare,局所定理：平均化されたペアリング核とフロア形式,重み付き二乗と自己ノルム,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.weightedSquareSum,局所定理：平均化されたペアリング核とフロア形式,重み付き二乗と自己ノルム,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.selfNorm,局所定理：平均化されたペアリング核とフロア形式,重み付き二乗と自己ノルム,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Gauge,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+Gauge.toSize,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+Gauge.Λ,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+Gauge.positionsOfSize,大きさ（size）とゲージ（gauge）,ゲージ,確か,,2,大きさ（size）とゲージ（gauge）
+Level.headDensity,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+translatePairing,ベッセル関数（ホイッタカー型関数）とその切断（cut）,相関テンソル,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Place.IsBessel,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル関数の定義（局所）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Level.IsCut,ベッセル関数（ホイッタカー型関数）とその切断（cut）,ベッセル関数の定義（局所）,確か,,2,ベッセル関数（ホイッタカー型関数）とその切断（cut）
+Level.pairingNorm,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.formIntegrandOne,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.formIntegrand,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.floorForm,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.formModulus,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Level.formMajorant,局所定理：平均化されたペアリング核とフロア形式,フロア形式 𝓘_j,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Gauge.selfNormProduct,局所定理：平均化されたペアリング核とフロア形式,重み付き二乗と自己ノルム,確か,,2,局所定理：平均化されたペアリング核とフロア形式
+Size.ctorIdx,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+Size,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+Size.ofSize,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+weylRatio,エルミート空間の形とベッセル部分群 S = H𝖴,ワイル元,推測,一般の環 A 上のワイル元 w_q⁻¹w_p。大きさ（Size）の枠組みで使うが主張はワイル元,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Size.vecsOfSize,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+Size.HasMatSize,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+Size.IsHead,大きさ（size）とゲージ（gauge）,大きさ,確か,,2,大きさ（size）とゲージ（gauge）
+frameVolume,エルミート空間の形とベッセル部分群 S = H𝖴,フレームの箱と体積,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+frameX₀Part,エルミート空間の形とベッセル部分群 S = H𝖴,フレームの箱と体積,確か,,2,エルミート空間の形とベッセル部分群 S = H𝖴
+Gauge.floorConst,大きさ（size）とゲージ（gauge）,ゲージの定数,確か,,2,大きさ（size）とゲージ（gauge）
+Gauge.globalConst,大きさ（size）とゲージ（gauge）,ゲージの定数,確か,,2,大きさ（size）とゲージ（gauge）
+DividedSplitting.loss,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+smallHookNumber,フォック多項式と行列式の多項式（調和多項式）,フォック多項式と調和多項式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+SmallFormValues,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,表と比較形式,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.Tables,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,表と比較形式,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+splittingV,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,分割と貼り合わせの選択,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+glueLattice,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,分割と貼り合わせの選択,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+lineScale,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,F♮ と線乗数,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+comparisonForm,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,表と比較形式,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+DividedLattice.ctorIdx,分割と貼り合わせ格子（divided splitting / lattice）,分割された格子,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedLattice,分割と貼り合わせ格子（divided splitting / lattice）,分割された格子,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedLattice.γ,分割と貼り合わせ格子（divided splitting / lattice）,分割された格子,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedLattice.reducedInverse,分割と貼り合わせ格子（divided splitting / lattice）,分割された格子,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedLattice.weilScalar,分割と貼り合わせ格子（divided splitting / lattice）,分割された格子,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.stackOverGenScalar,分割と貼り合わせ格子（divided splitting / lattice）,貼り合わせと積形式,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.congruenceGroup,分割と貼り合わせ格子（divided splitting / lattice）,貼り合わせと積形式,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.IsGlued,分割と貼り合わせ格子（divided splitting / lattice）,貼り合わせと積形式,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.productForm,分割と貼り合わせ格子（divided splitting / lattice）,貼り合わせと積形式,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+Data.Pair.xiSum,U(1) からのリフトと L 値,代数的部分と L 値の比,確か,,2,U(1) からのリフトと L 値
+Data.compressedGramOp,三角形図式（内積空間の図式）とノルム,内積空間の作用素,推測,主張は一般の内積空間の作用素 k·pr_L(gl gl*)。規則 4 で一般の線形代数に,2,三角形図式（内積空間の図式）とノルム
+Data.untwistedModulus,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+Data.CarrierIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.FlatIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.SmallIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.SmallClasses,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,選択と短い基底,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.basisVec,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.LineChoice,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,選択と短い基底,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.shortRows,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,選択と短い基底,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.twistedChi,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,鎖の指標,確か,,2,tame 指標と m 重ツイスト
+Data.PadIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.BigIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.padSigns,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.negIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.posRowIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.untwistedAuxPair,補助対（auxiliary pair）とその上の代数的保型形式,鎖の補助対,推測,自明なツイストでの j 番目の補助対,2,補助対（auxiliary pair）とその代数的保型形式
+Data.DetIndex,フォック多項式と行列式の多項式（調和多項式）,線座標の多項式（比較形式との関係）,推測,行列式の添字集合,2,フォック多項式と行列式の多項式（調和多項式）
+Data.linePoly,フォック多項式と行列式の多項式（調和多項式）,線座標の多項式（比較形式との関係）,推測,行列式の積の多項式。比較形式との関係,2,フォック多項式と行列式の多項式（調和多項式）
+Data.bigCharExp,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,鎖の指標,確か,,2,tame 指標と m 重ツイスト
+Data.carrierChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,鎖の指標,確か,,2,tame 指標と m 重ツイスト
+Data.bigChar,U(1) の保型指標とひねり（tame 指標・twist ϑ・m 重ひねり）,鎖の指標,確か,,2,tame 指標と m 重ツイスト
+Data.MemberIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,選択と短い基底,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.fNatural,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,F♮ と線乗数,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.LPlusIndex,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.regroupEquiv,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.posEquiv,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,空間の添字集合,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.detRows,フォック多項式と行列式の多項式（調和多項式）,線座標の多項式（比較形式との関係）,推測,同上,2,フォック多項式と行列式の多項式（調和多項式）
+Data.linePolyCoords,フォック多項式と行列式の多項式（調和多項式）,線座標の多項式（比較形式との関係）,推測,同上,2,フォック多項式と行列式の多項式（調和多項式）
+Data.forgetTwist,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,剰余環の間の簡約,確か,,2,法（modulus）・剰余環と合同部分群
+Data.lPlusDatum,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,F♮ と線乗数,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+Data.lineMultiplier,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,F♮ と線乗数,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+pointForm,テータ持ち上げ（テータ核・連鎖）,核のベクトルと類和,確か,,2,テータ核とテータリフトの有限データ
+kernelVector,テータ持ち上げ（テータ核・連鎖）,核のベクトルと類和,確か,,2,テータ核とテータリフトの有限データ
+rowFixingLevel,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,行・列を固定する部分群,確か,,2,法（modulus）・剰余環と合同部分群
+cosetKernelSum,テータ持ち上げ（テータ核・連鎖）,核のベクトルと類和,確か,,2,テータ核とテータリフトの有限データ
+FixesColsOff,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,行・列を固定する部分群,確か,,2,法（modulus）・剰余環と合同部分群
+rowStabilizer,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,行・列を固定する部分群,確か,,2,法（modulus）・剰余環と合同部分群
+columnDatum,テータ持ち上げ（テータ核・連鎖）,有限データ（シュワルツ・ブリュア関数）,確か,,2,テータ核とテータリフトの有限データ
+blockSigns,フォック多項式と行列式の多項式（調和多項式）,実の場所での一致（正負ブロック）,推測,内容が二つの概念にまたがる,2,フォック多項式と行列式の多項式（調和多項式）
+posBlockEmb,フォック多項式と行列式の多項式（調和多項式）,実の場所での一致（正負ブロック）,推測,内容が二つの概念にまたがる,2,フォック多項式と行列式の多項式（調和多項式）
+matchedPoly,フォック多項式と行列式の多項式（調和多項式）,実の場所での一致（正負ブロック）,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+posFockVector,フォック多項式と行列式の多項式（調和多項式）,実の場所での一致（正負ブロック）,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+Data.liftVolume,テータリフトの鎖と行の体積（covolume）,体積,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.Θ,テータリフトの鎖と行の体積（covolume）,体積,確か,,2,テータリフトの鎖と行の体積（covolume）
+Data.𝔷,テータリフトの鎖と行の体積（covolume）,体積,確か,,2,テータリフトの鎖と行の体積（covolume）
+HasWeightNormLe,フォック多項式と行列式の多項式（調和多項式）,フォック多項式と調和多項式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+Data.eSign,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.heckeCount,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.linePair,U(1) からのリフトと L 値,"対 (ν, z)",確か,,2,U(1) からのリフトと L 値
+Data.heckeValueProd,U(1) からのリフトと L 値,代数的部分と L 値の比,確か,,2,U(1) からのリフトと L 値
+Data.tableTheta,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,表と比較形式,確か,,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+AuxPair.ctorIdx,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+DividedSplitting.ctorIdx,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+LevelPlaces.ChosenGL,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+firstBlockHom,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+auxLevel,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.toLevelPlaces,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.signs,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.W,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.incl,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.ord,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.colsMinus,補助対（auxiliary pair）とその上の代数的保型形式,重み（列の高さの数）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.colsPlus,補助対（auxiliary pair）とその上の代数的保型形式,重み（列の高さの数）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.μ,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.weight,補助対（auxiliary pair）とその上の代数的保型形式,重み（列の高さの数）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.ψ,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.levelGroup,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.resDetDatum,テータ持ち上げ（テータ核・連鎖）,有限データ（シュワルツ・ブリュア関数）,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.κ,補助対（auxiliary pair）とその上の代数的保型形式,重み（列の高さの数）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.detExp,補助対（auxiliary pair）とその上の代数的保型形式,重み（列の高さの数）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.auxLevelChar,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.levelChar,補助対（auxiliary pair）とその上の代数的保型形式,水準と水準の指標,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.FormV,補助対（auxiliary pair）とその上の代数的保型形式,形式の空間と GL_r の作用,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.chosenGLRep,補助対（auxiliary pair）とその上の代数的保型形式,形式の空間と GL_r の作用,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.formAction,補助対（auxiliary pair）とその上の代数的保型形式,形式の空間と GL_r の作用,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.tensorPoly,フォック多項式と行列式の多項式（調和多項式）,フォック多項式と調和多項式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+AuxPair.harmonicPoly,フォック多項式と行列式の多項式（調和多項式）,フォック多項式と調和多項式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+AuxPair.a,補助対（auxiliary pair）とその上の代数的保型形式,"指標 a, b",確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.b,補助対（auxiliary pair）とその上の代数的保型形式,"指標 a, b",確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.pairThetaKernel,テータ持ち上げ（テータ核・連鎖）,補助対のテータ核,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.auxDatum,テータ持ち上げ（テータ核・連鎖）,有限データ（シュワルツ・ブリュア関数）,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.fockDatum,テータ持ち上げ（テータ核・連鎖）,有限データ（シュワルツ・ブリュア関数）,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.conjKernel,テータ持ち上げ（テータ核・連鎖）,補助対のテータ核,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.θ,テータ持ち上げ（テータ核・連鎖）,補助対のテータ核,確か,,2,テータ核とテータリフトの有限データ
+AuxPair.heckePolyOnForms,補助対（auxiliary pair）とその上の代数的保型形式,ヘッケ作用素（不分岐の場所）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.rankDiff,補助対（auxiliary pair）とその上の代数的保型形式,補助対の成分,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.testValue,補助対（auxiliary pair）とその上の代数的保型形式,ヘッケ作用素（不分岐の場所）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+AuxPair.Lifts,補助対（auxiliary pair）とその上の代数的保型形式,ヘッケ作用素（不分岐の場所）,確か,,2,補助対（auxiliary pair）とその代数的保型形式
+LevelPlaces.chosenModulusSq,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+reduceToR₀,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,剰余環の間の簡約,確か,,2,法（modulus）・剰余環と合同部分群
+DividedSplitting,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.ε,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.dividedEmb,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+DividedSplitting.fixedEmb,分割と貼り合わせ格子（divided splitting / lattice）,分割,確か,,2,分割と貼り合わせ格子（divided splitting / lattice）
+AuxPair.genIdele,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法を生成するイデール,確か,,2,法（modulus）・剰余環と合同部分群
+AuxPair.genIntAdele,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法を生成するイデール,確か,,2,法（modulus）・剰余環と合同部分群
+DividedSplitting.genResidue,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法を生成するイデール,確か,,2,法（modulus）・剰余環と合同部分群
+stackedDet,フォック多項式と行列式の多項式（調和多項式）,重ねた行列式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+unitModulus,有限素点・レベル・合同部分群（g・N・π・選ばれた素点・法）,法,確か,,2,法（modulus）・剰余環と合同部分群
+carrierForm,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,キャリア,推測,内容が二つの概念にまたがる,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+carrierXi,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標,キャリア,推測,内容が二つの概念にまたがる,2,比較形式：V_j = V″ ⊕ V° 上のテータ積分と線座標
+twoSidedSubst,フォック多項式と行列式の多項式（調和多項式）,重ねた行列式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+inFirstCols,フォック多項式と行列式の多項式（調和多項式）,重ねた行列式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+stackedDetProd,フォック多項式と行列式の多項式（調和多項式）,重ねた行列式,確か,,2,フォック多項式と行列式の多項式（調和多項式）
+firstColsCoord,フォック多項式と行列式の多項式（調和多項式）,重ねた行列式,確か,,2,フォック多項式と行列式の多項式（調和多項式）

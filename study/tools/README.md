@@ -1,0 +1,63 @@
+# 道具の一覧
+
+grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh-compact/` は書き換えない。出力は `study/data/`（生と集計）、`study/report/`（HTML）、`study/notes/`（文書）。決まりは `study/04-new-tools-spec.md` の「全部に共通の決まり」。
+
+**調べるときは、まず `dg.py`**。その場でスクリプトを書く前に、ここのサブコマンドで足りるかを見る。足りなければ、部品を `depgraph.py` に足してから使う（その場で書いたスクリプトが今後も使えそうなら、道具にする）。
+
+## 1. Lean から取り出す（生）
+
+各版のフォルダ（`grh/` か `grh-compact/`）で `lake env lean --run ../study/tools/<道具>.lean …` として実行する。ビルド済みであること。
+
+| 道具 | 出すもの | 仕様の道具 |
+|---|---|---|
+| `dump_decls.lean` | 宣言の表と依存（`data/<版>/decls.*.tsv`） | 道具 1 |
+| `extract_defs.lean` | 定義の読み札（名前・型・docstring） | 道具 4 の材料 |
+| `choose_uses.lean` | 定義の値の中で choose される存在定理（`decls.choose.tsv`） | 道具 1 の `uses_choice_def` |
+| `choose_witness.lean` | choose される存在定理の証明が構成的か（`data/choose/`） | — |
+| `type_fingerprints.lean` | 宣言の主張の指紋（`data/editions/`） | 道具 8 |
+
+## 2. 依存グラフを調べる（共通の部品とコマンド）
+
+| 道具 | 中身 |
+|---|---|
+| `depgraph.py` | 共通の部品：読み込み（辺の見方つき）、名前の解決、閉包（除く・止まる頂点つき）、最短の道、フォルダごとの数、合流点、入口の辺、名前の検索。ほかの道具もこれを使う（`bound_composition.edges` 経由を含む） |
+| `dg.py` | 調べるコマンド。`python3 -I study/tools/dg.py <grh｜grh-compact｜both> [--view 見方] <search｜info｜closure｜path｜compare｜frontier｜entries> …`。`both` で両方の版。使い方は先頭の注釈 |
+| `summarize_decls.py` | 宣言の表の集計、自動生成の宣言を親に寄せる `fold_parents`、`resolve`（道具 2） |
+| `concept_tree.py` | 概念の木と、宣言の表の読み込み `load`（ほかの道具の土台） |
+
+## 3. 報告を作る道具（`data/` に結果を書く）
+
+一度決めた問いの結果を作り直すためのもの。結果のファイル名は各道具の先頭の注釈にある。
+
+| 道具 | 結果 | 問い |
+|---|---|---|
+| `graph_new.py` | `new-graph.md`、支配木 | New の構造 |
+| `deps_levels.py` | `deps-levels.*` | ディレクトリ・ファイル・宣言の依存の対応 |
+| `folder_order.py` | `folder-order.*` | フォルダを一列に並べると |
+| `cite_counts.py` | `cites.md`、`topdown.json` | 引用数と主定理から下る構造 |
+| `star_structure.py`、`branch_layout.py`、`edge_kinds.py`、`edition_map.py` | `star-structure.*` ほか | star_inequality の枝、辺の種類、二つの版の枝の対応 |
+| `slice_report.py` | `slice-*.md` | 一つの名前空間の宣言の分布 |
+| `bound_composition.py` | `bound-composition*.md` | 上界と下界の閉包の比べ |
+| `common_frontier.py` | `main-term-frontier.md` | 上界と下界の主項の合流点 |
+| `lib_arith_reach.py` | `data/lib-arith-reach.txt` | 数論幾何はどこから届くか |
+| `parts_assign.py` | `data/parts/parts-*.md` | 大枠の文書の部への振り分け |
+| `step_owners.py` | `data/parts/steps-*` | ステップ固有の宣言と共通の土台 |
+| `choose_summary.py` | `data/choose/witness-summary.*` | choose は構成的か |
+| `compare_fingerprints.py` | `data/editions/fingerprints-compare.*` | 二つの版の主張の比べ |
+| `rem_sites.py` | `data/rem-sites.md` | 誤差項 rem が関わる宣言が主不等式・上界・下界の閉包に入るか、例外的な素数の枝だけが使う宣言の数 |
+| `rebuild_cost.py` | `data/rebuild-cost.md` | ファイルを一つ直したときの作り直しの量と時間の見積もり（書き換えの計画に） |
+| `build_html.py` | `report/parts/<版>/index.html` | 版ごとの HTML（中間のもの） |
+| `build_html_combined.py` | `report/index.html` | 二つの版を一枚の HTML に。節ごとに版を切り替えるボタン（`build_html.py` も呼ぶ。`--no-build` で呼ばない） |
+
+表の中の振り分け表・頂点の表・土台の名前の表（`data/parts/*.csv`）は AI の判断。
+
+## 4. 記録
+
+| 道具 | 中身 |
+|---|---|
+| `adhoc/` | 一度だけ実行した作業のスクリプト（`adhoc/README.md`）。今後も使えそうなものは、ここではなく道具にする |
+| `vendor/` | 以前のプロジェクトから写した道具（`vendor/PROVENANCE.md`） |
+
+## 仕様の道具でまだ無いもの
+
+道具 3（骨組みの表示）、道具 4（定義を開く）の全体、道具 5（仮定を外して試す）、道具 6（読むページの生成）、道具 7（台帳）、道具 9（Lib の出口と標準の定理の対照表）。

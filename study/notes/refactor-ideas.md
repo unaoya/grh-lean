@@ -1,0 +1,98 @@
+# Lean のコードの整理の案（記録だけ。実施しない）
+
+書いたのは Claude。2026-11-27 時点の `grh-compact`（コミット 72fead1）の調査から。**ユーザーの決定（2026-11-27）：当面、Lean のコードは整理しない。案を記録するにとどめる。** 元の `grh/`・`grh-compact/` は書き換えない。
+
+各案には、根拠（どの集計・どのソース）、期待する効果、危ない所、受け入れの条件を書く。整理の型の番号は `background/lessons-2026-11-27/part_refactoring.md` 3 章。
+
+---
+
+## 案 1　存在定理を `choose` して作る定義を、データと性質に分ける（型 12）
+
+**根拠**
+- `Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype`（`New/Endgame/ShortAndEnough.lean`）。シーソー恒等式 `Data.seesaw` は「0 でない c が存在して…」の存在定理で、その c を `choose` で取り出して定義に埋め込んでいる。
+- `Data.filling`（`New/Filling/FillingData.lean`）は `D.exists_besselSystem · |>.choose` で作られ、ポアンカレ級数 `Data.poincare := D.filling_fits.poincareMap.1 ∘ₗ D.columnCoords`（`New/Filling/FillingTheorem.lean`）はその上にある。
+- その結果、定理 C（`Data.integral_forms_long`）の主張に現れる `IndexLe` → `integralRamified` → `scaledInclusion` → `poincare` が、依存グラフの上でシーソー恒等式とベッセルの系の証明の全体に依存する。
+- 定義の中身から定理への辺を外して測ると、C からシーソー恒等式へは届かなくなる（`star_structure` の追加の集計、会話の記録）。
+
+**案**
+- `Data.seesawConst : ℂ`（シーソーの定数）を定義にし、`Data.seesawConst_ne_zero` と、恒等式そのもの `Data.seesaw_eq` を定理にする。`scaledInclusion` は `seesawConst` で書く。
+- ベッセルの系を、データの構造体（`BesselSystem` など）と、その存在定理に分ける。`Data.filling` は、選んだデータを引数に取るか、データを返す定義の上に作る。ポアンカレ級数は、データの上の定義にする。
+
+**候補の一覧**：`study/data/grh-compact/edge-kinds.md` の 2 節（Lean の環境から拾った、定義の値の中で `choose` される本体の定理。New で 15 本）。
+
+**期待する効果**：主張の閉包（定義の中身はたどり、定理の証明はたどらない）から、シーソー恒等式とベッセルの系の証明が外れる。支配木で、シーソー恒等式が A＋B だけの枝になる。
+
+**危ない所**
+- `Data.poincare` は多くの主張に現れる。作り直した後、使う側の `rfl`・定義的な計算が落ちうる（失敗 3）。
+- 存在の証明は残るので、全体の閉包の大きさはほとんど変わらない。変わるのは辺の向きと、主張の閉包。
+
+**受け入れの条件**：五つの定理と `New.grh` の主張と公理が不変。枝の頂点（`integral_forms_long`、`exists_family_covolumeSq_le`、`short_forms`、`enough_forms`）の主張が不変。整理の後、定義の中身 → 定理の辺を外さなくても、C からシーソー恒等式に届かない。
+
+---
+
+### 案 1 への追記：書き換えられるかの調査（2026-11-28）
+
+`study/data/choose/witness-summary.md`（道具 `study/tools/choose_witness.lean`）。grh の New の choose 59 か所のうち、
+「構成的」4 と「任意の元（Nonempty）」8 はそのまま書き換えられる見込み（値を定義にする、`default` などを使う）。
+「取り出した値から構成」24 は、取り出し元の存在定理から順に値を定義に起こしていけば書き換えられる見込みだが、鎖が深いもの（`Rows.firstFactorScale` は 6 段以上）がある。
+Mathlib の存在定理に行き着くもの（巡回群の生成元、コンパクト集合の有界性、位数を持つ指標）は、その Mathlib の事実だけを choose し、残りを補題にする形にできる。
+依存を膨らませていた定義（`besselForm`・`besselPoint`・`twistFactor`・`divisibilityError`・`filling`）は、どれも値そのものは具体的に作られていた。
+compact は道具の改良が要る（`match` の補助関数）。どちらも推測を含み、書き換えはしていない。
+
+## 案 2　`Data.finrank_rows_ne_zero` を、filling 定理を使わずに証明する
+
+**根拠**
+- `Data.finrank_rows_ne_zero : finrank ℂ D.rows ≠ 0`（`New/Filling/FillingTheorem.lean`）は、filling 定理 `Data.ramifiedColumns_fill_rows` を F = ⊤ に当てた背理法で証明されている。
+- C が filling の枝に入る入口は、これ一つ（`star_structure` の追加の集計）。`star_inequality` も直接使う（行の次元で割る所）。
+
+**案**：行の空間が 0 でないことを、より軽い議論で示せるかを調べる（例えば、具体的な良い形式を一つ作る）。示せなければ、今の形のまま、filling の枝の外に「行は 0 でない」を名前で立てて、依存の理由を docstring に書く。
+
+**期待する効果**：C が filling の枝に依存しなくなる。filling は B（`enough_forms`）だけの道具になる。案 1 と合わせて仮に当てた集計（`study/data/grh-compact/edge-kinds.md` の「仮に整理の案 2 も」）では、C から filling・シーソー恒等式・ベッセルの系に届かなくなり、`star_inequality` の直下は A＋B 1,212、C 791、交換恒等式 42、ラプラス法 20 になる。
+
+**危ない所**：軽い証明があるかは未確認。無いなら、効果は docstring だけ。**grh でも同じ形**：`New.Data.finrank_targetForms_ne_zero`（目標の形式の空間 ≠ 0）を、ポアンカレ級数のほぼ等長性（二次モーメント）から示していて、C が Spanning の道具に入る道は全部これを通る（2026-11-27 の集計）。二つの独立した書き直しが同じ形を採っているので、行の空間が 0 でないこと（与えられたレベルと重みのカスプ形式の存在）は、ポアンカレ級数が消えないことから示す古典的な手法による、本当に重い事実かもしれない（推測。filling の節の参考文献に Muić 2010 が在る）。その場合、この案は「依存の理由を名前と docstring で明示する」に縮む。
+
+**受け入れの条件**：`finrank_rows_ne_zero` の主張と公理が不変。整理の後、C から `ramifiedColumns_fill_rows` に届かない。
+
+---
+
+## 案 3　フォルダを層にする（ファイルの移動、型 16・17）
+
+**根拠**
+- Lib の 16 フォルダ、New の 18 フォルダが、import でも宣言でも、それぞれ一つの輪（`deps-levels.md`）。
+- フォルダを一列に並べると、逆向きの辺の重みは Lib 6.2%、New 5.4%。逆向きの辺を持つファイルは Lib 162 / 573、New 62 / 219（`folder-order.md`。近似）。
+- Lib は New を使わない（import も宣言も 0）。New と Lib は別々に整えられる。
+
+**案**：ファイルを動かすだけ（`git mv` と import の書き換え。名前空間と主張は変えない）で、フォルダを一方向に並べる。New は、議論の枝（A＋B、C、filling、シーソー、交換恒等式、ベッセル・ラプラス）と共有の土台（データ・スケール・体 E・レベル・ひねり・格子）で切る案。Lib は、ユーザーの方針で当面触らない。
+
+**期待する効果**：フォルダが読む単位になる。
+
+**危ない所**：モジュール名が変わると、使う側が全部建て直し（compact の全体のビルドは 3 時間 44 分）。ファイルの中で層が混ざっている所は、ファイルの移動だけでは解けず、宣言の移動（型 18）が要る。
+
+**受け入れの条件**：全宣言の名前・型・公理が不変（`dump_decls.lean` に型のハッシュを足して前後を比べる）。フォルダの間の輪が無い。
+
+---
+
+## 案 4　要らない import を外す（型 19）
+
+**根拠**：直接の import 1,398 本のうち、宣言の依存からは要らない候補が 138 本（`deps-levels.md`）。
+
+**案**：`lake shake` で確かめてから外す。
+
+**期待する効果**：ファイルの依存が、宣言の依存に近づく。フォルダの輪には効かない（輪は宣言の水準で本物）。
+
+**危ない所**：記法・属性・`simp` の集合・インスタンスのための import を誤って外す。古い成果物での誤検出（SerrePositivity2 で取り込みを三回止めた）。
+
+---
+
+## 案 5　compact：B の次元の等式を、ガロア表現を通さずに示す（記録のみ、2026-11-27）
+
+- 観察（`study/tools/bound_composition.py`、`study/data/grh-compact/bound-composition-hyp.md`）：compact の B（`Data.enough_forms`）の閉包には、エタール 788・p 進ホッジ 555・比較定理 337・ガロア表現 245 が入る。道は `finrank_rows_le_mass` → `finrank_rows_eq_finrank_goodForms`（`New/Trace/GoodFormTransfer`）→ `hasRigidLabels_spaceW` → `occurringLabels_subsingleton`（ラベルの剛性）。
+- grh の同じ形の等式 `targetDim_eq_finrank_goodForms_spaceW`（`New/Spanning/Multiplicities/EqualMultiplicities.lean:406`）は、トレースの比較から示し、閉包にガロア表現は 48、p 進ホッジ・エタールは 0。
+- 案：compact の等式を grh の議論に置き換えるか、B が使う不等号の向き（目標の次元 ≤ 主レベルの形式の次元）だけを直接示す。上界と下界の依存が分かれ、「数論幾何は C だけ」が compact でも依存で見えるようになる。
+- 注意：B で本当に不等号だけで足りるかは未確認（推測）。
+
+## 共通の注意
+
+- 実施するなら、元のフォルダではなく git の別の枝か作業木で。一つの案ごとに一つのまとまり。
+- 受け入れは、主張と公理の機械の指紋で（part_refactoring 5.5）。「ロジックは変わっていない」の主張では受け入れない。
+- 実施の前に、ユーザーの承認を取る。

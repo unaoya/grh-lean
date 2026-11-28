@@ -1,0 +1,34 @@
+prefix,name
+New.Data,データ・CM 体・素点
+New.Core,データ・CM 体・素点
+New.Curve.LiveSum,データ・CM 体・素点
+New.Curve.PeriodDefs,データ・CM 体・素点
+New.Heights,高さと格子の一般論
+New.Seesaw.IndexTypes,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Columns.ColumnDefs,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Trace.GoodIdempotent,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Rows.StackedDeterminants,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Exchange.AlgebraicPartDefs,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Exchange.GridParameters,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Exchange.CrudeModularData,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Selmer.FitTwists,対象と記号（持ち上げ・ラベル・補助の対・格子の経路）
+New.Curve,jet の土台：真空・正規形・整除性
+New.Rows.MemberKernels,jet の土台：真空・正規形・整除性
+New.Rows.GluedFormTheta,jet の土台：真空・正規形・整除性
+New.Seesaw,シーソーの部品
+New.Columns,上界の大きさと整除性の部品
+New.TwistedHecke,上界の大きさと整除性の部品
+New.Filling,ポアンカレ級数とベッセル関数の機構
+New.RealPlace,ポアンカレ級数とベッセル関数の機構
+New.DiscreteSeries,離散系列の周期（ラプラス法）
+New.Exchange,交換恒等式・鎖・L 値の部品
+New.Rows,比較形式の部品
+New.Forms,補助の対と降下
+New.SiegelWeil,補助の対と降下
+New.Weil,補助の対と降下
+New.Trace,良い形式とトレース
+New.Selmer,合同とガロア表現
+New.GaloisRep,合同とガロア表現
+New.Lift,合同とガロア表現
+New.Patching,合同とガロア表現
+New.Endgame,主不等式の組み立ての補題

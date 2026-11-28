@@ -1,0 +1,25 @@
+prefix,name
+New.Reduction,データ・CM 体・素点
+New.Derivatives.Field,データ・CM 体・素点
+New.Reduction.Lattices,高さと格子の一般論
+New.UpperBound.Objects,対象：持ち上げの鎖と形式の空間
+New.UpperBound.Kernels,jet の土台：真空・正規形・整除性
+New.Derivatives,jet の土台：真空・正規形・整除性
+New.UpperBound.Seesaw,シーソーの部品
+New.UpperBound.Size,上界の大きさと整除性の部品
+New.UpperBound.Divisibility,上界の大きさと整除性の部品
+New.UpperBound.ElementaryDivisors,上界の大きさと整除性の部品
+New.Spanning,ポアンカレ級数とベッセル関数の機構
+New.Spanning.Multiplicities,ヘッケ固有系と重複度
+New.Appendix.DiscreteSeries,離散系列の周期（ラプラス法）
+New.Determinant.Chain,持ち上げの鎖のノルム
+New.Determinant.Norms,持ち上げの鎖のノルム
+New.Determinant.Exchange,交換恒等式の部品
+New.Determinant.AuxiliaryForms,格子の経路（補助の形式）
+New.Determinant.Twist,ひねりの条件
+New.OneLift.FalseLifts,偽の持ち上げと試験形式
+New.OneLift.TestedForms,偽の持ち上げと試験形式
+New.OneLift.ComparisonOperator,比較作用素の部品
+New.OneLift.LiftVolumeHeight,比較作用素の部品
+New.OneLift.HeckeValues,ヘッケ L 値（ランク 1 の持ち上げ）
+New.Congruences,合同とガロア表現

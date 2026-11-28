@@ -1,0 +1,913 @@
+"""study のデータを一つの HTML（と横に置く JSON）にまとめる。読むだけ（study/report/ にだけ書く）。
+
+使い方：python3 -I study/tools/build_html.py <版のデータのフォルダ> <出力のフォルダ>
+例：python3 -I study/tools/build_html.py study/data/grh-compact study/report/grh-compact
+
+出どころの印：
+- 生（raw）：Lean から機械で取った値（dump_decls.lean・extract_defs.lean・PrintAxioms・ビルドのログ）
+- 集計（derived）：生データから機械で計算した値（summarize_decls.py・graph_new.py・deps_levels.py・concept_tree.py の機械の部分）
+- AI（agent）：エージェントが読んで判断したもの（concept/agent/ の CSV と Markdown）
+"""
+import collections
+import csv
+import html
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from summarize_decls import read_tsv, fold_parents  # noqa: E402
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def md_table_to_rows(md, header_prefix):
+    """Markdown の中の、header_prefix で始まる表を [行] で返す。"""
+    lines = md.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith(header_prefix):
+            rows = []
+            for ln2 in lines[i:]:
+                if not ln2.startswith("|"):
+                    break
+                if re.match(r"^\|[-:| ]+\|$", ln2):
+                    continue
+                rows.append([c.strip() for c in ln2.strip("|").split("|")])
+            return rows
+    return []
+
+
+def main(datadir, outdir):
+    os.makedirs(os.path.join(outdir, "data"), exist_ok=True)
+    pre = os.path.join(datadir, "decls")
+    rows = {r["name"]: r for r in read_tsv(pre + ".decls.tsv")}
+    parent = fold_parents(rows)
+    closure = {r["name"]: r for r in read_tsv(pre + ".closure.tsv")}
+    dom = {r["name"]: r for r in read_tsv(pre + ".domtree.tsv")} if os.path.exists(pre + ".domtree.tsv") else {}
+    concept_dir = os.path.join(datadir, "concept")
+    tree = {}
+    tree_path = os.path.join(concept_dir, "tree.tsv")
+    if os.path.exists(tree_path):
+        tree = {r["name"]: r for r in read_tsv(tree_path)}
+
+    # 宣言の表（親に寄せた後）
+    cites = {r["name"]: r for r in read_tsv(pre + ".cites.tsv")} if os.path.exists(pre + ".cites.tsv") else {}
+    decl_rows = []
+    for n, c in closure.items():
+        r = rows.get(n, {})
+        d = dom.get(n, {})
+        t = tree.get(n, {})
+        decl_rows.append([n, c["module"], c["kind"], r.get("line", ""), r.get("doc_len", ""),
+                          c["distance"], d.get("new_idom", ""), d.get("dominated_new", ""), d.get("height", ""),
+                          t.get("concept", ""), t.get("subconcept", ""), t.get("how", ""), t.get("branch", ""),
+                          cites.get(n, {}).get("users", ""), cites.get(n, {}).get("users_type", ""),
+                          cites.get(n, {}).get("users_value", ""), cites.get(n, {}).get("dependents", "")])
+    json.dump(decl_rows, open(os.path.join(outdir, "data", "decls.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    # 定義の読み札
+    defs = []
+    defs_path = os.path.join(datadir, "defs.tsv")
+    agent_assign = {}
+    agent_dir = os.path.join(concept_dir, "agent")
+    if os.path.isdir(agent_dir):
+        for f in sorted(os.listdir(agent_dir)):
+            if f.startswith("assign-") and f.endswith(".csv"):
+                for r in csv.DictReader(open(os.path.join(agent_dir, f), encoding="utf-8")):
+                    agent_assign[r["definition"]] = r
+    if os.path.exists(defs_path):
+        for r in read_tsv(defs_path):
+            a = agent_assign.get(r["name"], {})
+            defs.append([r["name"], r["module"], r["kind"], r["line"], r["doc"], r["type"],
+                         a.get("concept", ""), a.get("subconcept", ""), a.get("confidence", ""), a.get("note", "")])
+    json.dump(defs, open(os.path.join(outdir, "data", "defs.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    # モジュールと import（依存の三つの水準）
+    lv = json.load(open(os.path.join(datadir, "deps-levels.json"), encoding="utf-8"))
+    json.dump(lv["imports"], open(os.path.join(outdir, "data", "imports.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    mod_rows = []
+    decl_count = collections.Counter(c["module"] for c in closure.values())
+    in_clos = collections.Counter(c["module"] for c in closure.values() if c["distance"] != "")
+    imports = collections.defaultdict(list)
+    importers = collections.Counter()
+    for r in lv["imports"]:
+        imports[r["from"]].append(r)
+        importers[r["to"]] += 1
+    for line in open(pre + ".modules.tsv", encoding="utf-8"):
+        m, _, imps = line.rstrip("\n").partition("\t")
+        k = collections.Counter(r["kind"] for r in imports[m])
+        mod_rows.append([m, ".".join(m.split(".")[:2]), decl_count[m], in_clos[m], len(imps.split()), importers[m],
+                         k["直接使う"], k["経由で要る"], k["要らない候補"]])
+    json.dump(mod_rows, open(os.path.join(outdir, "data", "modules.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+    # フォルダの行列（import の本数と、宣言の辺の本数）
+    fe = lv["folder_edges"]
+    folders = sorted({e["from"] for e in fe} | {e["to"] for e in fe})
+    fsize = collections.Counter(".".join(c["module"].split(".")[:2]) for c in closure.values())
+
+    # 概要の数字
+    summary_md = open(os.path.join(datadir, "summary.md"), encoding="utf-8").read()
+    graph_md = open(os.path.join(datadir, "new-graph.md"), encoding="utf-8").read()
+    edition = os.path.basename(os.path.normpath(datadir))
+    ax_path = os.path.join(os.path.dirname(datadir), f"axioms-{edition}.txt")
+    axioms_txt = open(ax_path, encoding="utf-8").read() if os.path.exists(ax_path) else ""
+    build_log = os.path.join(os.path.dirname(datadir), f"build-{edition}.log")
+    build_info = ""
+    if os.path.exists(build_log):
+        txt = open(build_log, encoding="utf-8", errors="replace").read()
+        m = re.search(r"Build completed successfully \((\d+) jobs\)", txt)
+        warns = len(re.findall(r"^warning:", txt, re.M))
+        errs = len(re.findall(r"^error", txt, re.M))
+        build_info = f"{'成功' if m else '失敗または未完'}（ジョブ {m.group(1) if m else '?'}、警告 {warns}、エラー {errs}）"
+
+    # 支配木（Markdown のコードブロック）
+    dtree = re.search(r"## 3\. 支配木.*?```\n(.*?)```", graph_md, re.S)
+    dtree_lines = dtree.group(1).rstrip("\n").split("\n") if dtree else []
+    hub_rows = md_table_to_rows(graph_md, "| 宣言 | 種類 | 使う New の宣言 |")
+    branch_rows = md_table_to_rows(graph_md, "| 枝 | 宣言 | 主なフォルダ")
+    folder_order_rows = md_table_to_rows(graph_md, "| フォルダ | 宣言 | 高さの中央値 |")
+    lib_exit_rows = md_table_to_rows(graph_md, "| Lib のフォルダ | 出口の宣言 |")
+    folder_summary_rows = md_table_to_rows(summary_md, "| フォルダ | モジュール | 宣言 |")
+
+    # 概念（AI の結果と機械の割り当て）
+    concept_md = ""
+    for f in sorted(os.listdir(os.path.join(concept_dir, "agent"))) if os.path.isdir(os.path.join(concept_dir, "agent")) else []:
+        if f.startswith("concepts-") and f.endswith(".md"):
+            concept_md += f"\n\n# エージェントの一覧：{f}\n\n" + open(os.path.join(concept_dir, "agent", f), encoding="utf-8").read()
+    merge_rows = []
+    mp = os.path.join(concept_dir, "merge-map.csv")
+    if os.path.exists(mp):
+        merge_rows = [[r["source"], r["old_concept"], r["new_concept"], r["reason"]] for r in csv.DictReader(open(mp, encoding="utf-8"))]
+    tree_md = open(os.path.join(concept_dir, "tree.md"), encoding="utf-8").read() if os.path.exists(os.path.join(concept_dir, "tree.md")) else ""
+    concept_level_rows = md_table_to_rows(tree_md, "| 段 | 概念 | 定義 |")
+    concept_branch_rows = md_table_to_rows(tree_md, "| 概念 | ")
+
+    cites_md = open(os.path.join(datadir, "cites.md"), encoding="utf-8").read() if os.path.exists(os.path.join(datadir, "cites.md")) else ""
+    fo_path = os.path.join(datadir, "folder-order.md")
+    folder_order_md = open(fo_path, encoding="utf-8").read() if os.path.exists(fo_path) else ""
+    notes_path = os.path.join(os.path.dirname(os.path.dirname(datadir)), "notes", "findings-" + os.path.basename(datadir) + ".md")
+    findings_md = open(notes_path, encoding="utf-8").read() if os.path.exists(notes_path) else ""
+    ss_md = open(os.path.join(datadir, "star-structure.md"), encoding="utf-8").read() if os.path.exists(os.path.join(datadir, "star-structure.md")) else ""
+    ss = json.load(open(os.path.join(datadir, "star-structure.json"), encoding="utf-8")) if os.path.exists(os.path.join(datadir, "star-structure.json")) else None
+    mer = ""
+    if ss:
+        lines = ["flowchart TB", f'  R["{ss["root"]}<br/>New の宣言 {ss["size"]}"]']
+        bid = {}
+        for i, b in enumerate(ss["branches"]):
+            bid[b["head"]] = f"B{i}"
+            libs = "、".join(f"{k.split('.')[1]}" for k in list(b["lib"])[:3])
+            lines.append(f'  B{i}["{b["label"] or b["head"]}<br/><small>{b["head"]}</small><br/>{b["size"]} 宣言・深さ {b["depth"]}<br/><small>Lib：{libs}</small>"]')
+
+        for h in ss.get("root_uses", []):
+            lines.append(f"  R ==> {bid[h]}")
+        for a, b in ss.get("head_edges", []):
+            lines.append(f"  {bid[a]} --> {bid[b]}")
+        for j, g in enumerate([g for g in ss["shared"] if g["size"] >= 20]):
+            top = "、".join(list(g["concepts"])[:2])
+            lines.append(f'  S{j}[("共有 {g["size"]}<br/><small>{top}</small>")]')
+            for h in g["branches"]:
+                if h in bid:
+                    lines.append(f"  {bid[h]} -.-> S{j}")
+        mer = "\n".join(lines)
+    branch_graphs = []
+    if ss and ss.get("graphs"):
+        palette = ["#2f6b55", "#5b5fa8", "#b0571f", "#8a6d1d", "#2b7a8c", "#9a3d6b", "#55753a", "#7a5230", "#4a5d9b", "#a14646"]
+        for b in ss["branches"]:
+            g = ss["graphs"][b["head"]]
+            fols = sorted({".".join(m.split(".")[:2]) for m in g["modules"].values()})
+            color = {f: palette[i % len(palette)] for i, f in enumerate(fols)}
+            ids = {n: f"n{i}" for i, n in enumerate(g["nodes"])}
+            lines = ["flowchart TB"]
+            for n in g["nodes"]:
+                lab = n.rsplit(".", 1)[-1] if n.count(".") else n
+                if len(lab) > 34:
+                    lab = lab[:32] + "…"
+                extra = f"<br/><small>{g['sizes'][n]}</small>" if g["kind"] == "domtree" else ""
+                shape = ("[", "]") if g["kinds"][n] == "thm" else ("([", "])")
+                lines.append(f'  {ids[n]}{shape[0]}"{lab}{extra}"{shape[1]}')
+            for u, v in g["edges"]:
+                lines.append(f"  {ids[u]} --> {ids[v]}")
+            for f in fols:
+                cls = "c" + str(fols.index(f))
+                lines.append(f"  classDef {cls} fill:{color[f]}22,stroke:{color[f]},color:inherit")
+                members_f = [ids[n] for n in g["nodes"] if ".".join(g["modules"][n].split(".")[:2]) == f]
+                if members_f:
+                    lines.append(f"  class {','.join(members_f)} {cls}")
+            lines.append(f"  style {ids[b['head']]} stroke-width:3px")
+            legend = "、".join(f'<span style="color:{color[f]}">■</span> {f}' for f in fols)
+            note = (f"枝の中の宣言 {len(g['nodes'])} と、枝の中の辺（推移的に冗長な辺を除いた {len(g['edges'])} 本）。矢印は「使う」。"
+                    if g["kind"] == "full" else
+                    f"枝の中の支配木の骨組み：支配する宣言が {g['threshold']} 以上のもの {len(g['nodes'])} 個（数はそれぞれが支配する宣言の数）。矢印は「親が子を使い、子は親のためだけにある」。")
+            branch_graphs.append((b, "\n".join(lines), note + " 四角は定理、丸は定義。色はフォルダ：" + legend))
+    bl_path = os.path.join(datadir, "branch-layout.md")
+    bl_md = open(bl_path, encoding="utf-8").read() if os.path.exists(bl_path) else ""
+    ek_path = os.path.join(datadir, "edge-kinds.md")
+    ek_md = open(ek_path, encoding="utf-8").read() if os.path.exists(ek_path) else ""
+    # 2026-11-28 に加えた調査（部とステップ、主項の出どころ、上界と下界、数論幾何への到達、choose、二つの版）
+    sd = os.path.dirname(os.path.dirname(datadir))  # study/
+    ed = os.path.basename(datadir.rstrip("/"))
+
+    def rd(*parts):
+        q = os.path.join(sd, *parts)
+        return open(q, encoding="utf-8").read() if os.path.exists(q) else ""
+    extra = dict(
+        parts_md=rd("data", "parts", f"parts-{ed}.md"),
+        steps_md=rd("data", "parts", f"steps-{ed}-def.md"),
+        frontier_md=rd("data", ed, "main-term-frontier.md"),
+        bounds_md=rd("data", ed, "bound-composition.md"),
+        bounds2_md=rd("data", ed, "bound-composition-def.md" if ed == "grh" else "bound-composition-hyp.md"),
+        fp_md=rd("data", "editions", "fingerprints-compare.md"),
+        jetshape_md=rd("data", f"jet-estimates-shape-{ed}.md"),
+        moved_md=rd("notes", "code-analysis.md"),
+    )
+    reach = rd("data", "lib-arith-reach.txt")
+    extra["reach_md"] = ""
+    for blk in reach.split("## ")[1:]:
+        if blk.startswith(ed + " ") or blk.startswith(ed + "\u3000") or blk.split()[0] == ed:
+            extra["reach_md"] = "## " + blk
+    wsum = rd("data", "choose", "witness-summary.md")
+    extra["choose_md"] = ""
+    if wsum:
+        head_, *secs = wsum.split("\n## ")
+        for sec in secs:
+            if sec.startswith(ed + "（"):
+                extra["choose_md"] = "\n".join(head_.split("\n")[2:]) + "\n## " + sec
+    sj = os.path.join(sd, "data", "parts", f"steps-{ed}-def.json")
+    if os.path.exists(sj):
+        st_ = json.load(open(sj, encoding="utf-8"))
+        json.dump([[r["name"], r["module"], r["kind"], r["owner"], r["heads"], r["foundation"]] for r in st_["rows"]],
+                  open(os.path.join(outdir, "data", "steps.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        extra["step_labels"] = st_["labels"]
+    else:
+        extra["step_labels"] = []
+    cj = os.path.join(sd, "data", "choose", "witness-summary.json")
+    if os.path.exists(cj):
+        cw = json.load(open(cj, encoding="utf-8")).get(ed, [])
+        json.dump([[r["definition"], r["theorem"], r["closure"], r["short"], r["category"], r["path"], r["function"]] for r in cw],
+                  open(os.path.join(outdir, "data", "choose.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    S = lv["summary"]
+    ctx = dict(cites_md=cites_md, ss_md=ss_md, mer=mer, ek_md=ek_md, bgraphs=branch_graphs, bl_md=bl_md, folder_order_md=folder_order_md, findings_md=findings_md,
+        S=S, build_info=build_info, axioms=axioms_txt, folders=folders, fe=fe, fsize=fsize,
+        dtree=dtree_lines, hubs=hub_rows, branches=branch_rows, forder=folder_order_rows, libexit=lib_exit_rows,
+        fsum=folder_summary_rows, concept_md=concept_md, clevel=concept_level_rows, cbranch=concept_branch_rows,
+        n_decls=len(closure), n_in=sum(1 for c in closure.values() if c["distance"] != ""), n_defs=len(defs),
+        n_agent=len(agent_assign), n_modules=len(mod_rows), merge=merge_rows, edition=edition, **extra,
+    )
+    page = render(ctx)
+    # ローカルで開けるように、データをページに埋め込む（file:// からは fetch できないため）
+    blobs = []
+    td = os.path.join(datadir, "topdown.json")
+    if os.path.exists(td):
+        open(os.path.join(outdir, "data", "topdown.json"), "w", encoding="utf-8").write(open(td, encoding="utf-8").read())
+    for name in ("decls", "defs", "modules", "imports", "topdown", "steps", "choose"):
+        if not os.path.exists(os.path.join(outdir, "data", name + ".json")):
+            continue
+        txt = open(os.path.join(outdir, "data", name + ".json"), encoding="utf-8").read().replace("</", "<\\/")
+        blobs.append(f'<script type="application/json" id="d-{name}">{txt}</script>')
+    head = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
+    page = page.replace("<style>", "<style>\n:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }\nbody { margin: 0; }", 1)
+    page = head + page.replace("<div class=\"wrap\">", "</head><body>" + "".join(blobs) + "<div class=\"wrap\">", 1) + "</body></html>\n"
+    other = "grh-compact" if edition == "grh" else "grh"
+    page = re.sub(r'(<section id="([\w-]+)"[^>]*><h2>)(.*?)(</h2>)',
+                  lambda m: f'{m.group(1)}{m.group(3)} <a class="other" href="../{other}/index.html#{m.group(2)}">{other} の同じ節 →</a>{m.group(4)}',
+                  page)
+    page = page.replace("</style>", "h2 a.other { font-size: .62em; font-weight: normal; margin-left: .6em; white-space: nowrap; }\n</style>", 1)
+    open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(page)
+    print("wrote", os.path.join(outdir, "index.html"))
+
+
+TAG = {"raw": '<span class="tag raw" title="Lean から機械で取った値">生</span>',
+       "der": '<span class="tag der" title="生データから機械で計算した値">集計</span>',
+       "ai": '<span class="tag ai" title="エージェントが読んで判断したもの">AI</span>'}
+
+
+def table(head, rows, tags=None, cls=""):
+    tags = tags or [""] * len(head)
+    numre = re.compile(r"^[-+]?[\d,]+(\.\d+)?%?$")
+    numeric = [bool(rows) and all((not r[i]) or numre.match(r[i]) for r in rows if i < len(r)) and any(i < len(r) and r[i] for r in rows)
+               for i in range(len(head))]
+    out = [f'<div class="tw"><table class="{cls}"><thead><tr>']
+    for i, (h, t) in enumerate(zip(head, tags)):
+        out.append(f'<th class="{"r" if numeric[i] else ""}">{esc(h)} {TAG.get(t, "")}</th>')
+    out.append("</tr></thead><tbody>")
+    for r in rows:
+        r = (list(r) + [""] * len(head))[:len(head)] if len(r) != len(head) else r
+        out.append("<tr>" + "".join(f'<td class="{"r" if numeric[i] else ""}">{md_inline(c)}</td>' for i, c in enumerate(r)) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "".join(out)
+
+
+def md_inline(s):
+    s = esc(s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    return s
+
+
+def md_block(md):
+    """簡単な Markdown → HTML（見出し・箇条・表・段落）。"""
+    out, para, i = [], [], 0
+    lines = md.splitlines()
+
+    def flush():
+        if para:
+            out.append("<p>" + md_inline(" ".join(para)) + "</p>")
+            para.clear()
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith(("<details", "</details")):
+            flush()
+            m = re.match(r"<details><summary>(.*)</summary>", ln)
+            out.append(f"<details><summary>{md_inline(m.group(1))}</summary>" if m else ln)
+        elif ln.startswith("#"):
+            flush()
+            k = len(ln) - len(ln.lstrip("#"))
+            out.append(f"<h{min(k + 2, 6)}>{md_inline(ln[k:].strip())}</h{min(k + 2, 6)}>")
+        elif ln.startswith("|"):
+            flush()
+            tbl = []
+            while i < len(lines) and lines[i].startswith("|"):
+                if not re.match(r"^\|[-:| ]+\|$", lines[i]):
+                    tbl.append([c.strip() for c in lines[i].strip("|").split("|")])
+                i += 1
+            out.append(table(tbl[0], tbl[1:]))
+            continue
+        elif re.match(r"^\s*[-*] ", ln):
+            flush()
+            items = []
+            while i < len(lines) and re.match(r"^\s*[-*] ", lines[i]):
+                items.append("<li>" + md_inline(re.sub(r"^\s*[-*] ", "", lines[i])) + "</li>")
+                i += 1
+            out.append("<ul>" + "".join(items) + "</ul>")
+            continue
+        elif not ln.strip():
+            flush()
+        else:
+            para.append(ln.strip())
+        i += 1
+    flush()
+    return "\n".join(out)
+
+
+def render(c):
+    S = c["S"]
+    kinds = S["import_kinds"]
+    n_imp = S["imports"]
+    # フォルダの行列
+    fe = {(e["from"], e["to"]): e for e in c["fe"]}
+    folders = sorted(c["folders"], key=lambda f: (not f.startswith("New"), f))
+    short = {f: f.replace("Lib.", "L.").replace("New.", "N.") for f in folders}
+    mat = ['<div class="tw"><table class="matrix"><thead><tr><th>使う側 ＼ 使われる側</th>']
+    mat += [f'<th class="v"><span>{esc(short[f])}</span></th>' for f in folders]
+    mat.append("</tr></thead><tbody>")
+    for a in folders:
+        mat.append(f"<tr><th>{esc(short[a])}</th>")
+        for b in folders:
+            e = fe.get((a, b))
+            if a == b:
+                mat.append('<td class="diag"></td>')
+            elif not e:
+                mat.append("<td></td>")
+            else:
+                imp, dec = e["imports"], e["decl_edges"]
+                cls = "both" if imp and dec else ("imp" if imp else "dec")
+                tip = f"{a} → {b}：直接の import {imp} 本、宣言の辺 {dec} 本"
+                mat.append(f'<td class="{cls}" title="{esc(tip)}">{imp or ""}<small>{dec if dec else ""}</small></td>')
+        mat.append("</tr>")
+    mat.append("</tbody></table></div>")
+
+    dtree_html = []
+    for ln in c["dtree"]:
+        depth = (len(ln) - len(ln.lstrip(" "))) // 2
+        m = re.match(r"\s*(\S+)\s+\[(\d+)\]\s+\((.*)\)", ln)
+        if m:
+            name, size, mod = m.groups()
+            dtree_html.append(f'<div class="dn" style="--d:{depth}"><span class="bar" style="--w:{min(100, int(size) / 30)}"></span>'
+                              f'<code>{esc(name)}</code> <b>{size}</b> <span class="mod">{esc(mod)}</span></div>')
+
+    concept_section = ""
+    if c["concept_md"] or c["clevel"]:
+        concept_section = f"""
+<section id="concept"><h2>概念の木（New）</h2>
+<p class="lead">New の定義 {c['n_agent']} 個を、エージェントが主張（型と docstring）を読んで概念に分けた {TAG['ai']}。
+定義でない宣言（定理など）は、主張に現れる定義の概念から機械で割り当てた {TAG['der']}。Lib の定義はまだ読んでいないので、仮に Lib のフォルダを概念にしている。</p>
+<ol class="how">
+<li><b>定義の分類</b> {TAG['ai']}：New の定義 1,044 個を、エージェント二人が主張（型と docstring）を読んで、概念と小概念に分けた。ファイル・名前では分けない。</li>
+<li><b>土台</b> {TAG['der']}：概念 A の定義のうち、概念 B の定義を（型か中身で）使うものが 5% 以上あり、その割合が逆向きの割合の 2 倍を超えるとき、B を A の土台とする。推移的に閉じる。</li>
+<li><b>段</b> {TAG['der']}：土台をたどって一番下（段 0）まで下る最長の段数。Lib の仮の概念も土台に数える。</li>
+<li><b>定理などの割り当て</b> {TAG['der']}：主張に現れる定義の概念を集め、他の概念の土台になっているものを除く。一つ残ればその概念（小概念は、主張に現れる定義のうち一番高いものの小概念）。二つ以上残れば、段の一番高い概念に入れ、小概念を「〈残りの概念〉との関係」とする。主張に本体の定義が無ければ証明の中身で同じことをし、それも無ければ「Mathlib の概念だけ」。</li>
+</ol>
+<h3>概念の段と土台 {TAG['der']}（概念名は {TAG['ai']}）</h3>
+{table(c['clevel'][0], c['clevel'][1:]) if c['clevel'] else ''}
+<h3>概念と議論の枝 {TAG['der']}</h3>
+{table(c['cbranch'][0], c['cbranch'][1:], cls='num') if c['cbranch'] else ''}
+<h3>二人のエージェントの語彙の統合 {TAG['ai']}</h3>
+<p>エージェント 1 は数論側（Data・Seesaw・Columns・TwistedHecke・Curve・Trace・Selmer・Lift など 510 定義、31 概念）、エージェント 2 は解析側（Filling・RealPlace・DiscreteSeries・Exchange・Rows の 534 定義、30 概念）を、互いに見ずに分類した。同じ対象を別に立てたものだけを、Claude がまとめた（55 概念）。エージェントの生の分類は「定義の読み札」の表にそのまま出している。</p>
+{table(["担当", "エージェントの概念", "統合後の概念", "理由"], c['merge']) if c['merge'] else ''}
+<details><summary>エージェントの概念の一覧（生のまま） {TAG['ai']}</summary><div class="md">{md_block(c['concept_md'])}</div></details>
+</section>"""
+
+    return f"""<title>{c['edition']} 依存地図</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 調査ノートの道具：左に目次、右に節。表は横スクロールの箱に。出どころは色の印で */
+:root {{
+  --bg: #f6f7f5; --panel: #ffffff; --fg: #1d2420; --muted: #5d6a63; --line: #d9dfdb;
+  --accent: #2f6b55; --raw: #2f6b55; --der: #5b5fa8; --ai: #b0571f;
+  --imp: #e6eef7; --dec: #fbeee2; --both: #e4f1ea;
+  --sans: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{
+  --bg: #141917; --panel: #1b211e; --fg: #e3e9e5; --muted: #98a59e; --line: #2e3833;
+  --accent: #7cc4a5; --raw: #7cc4a5; --der: #a3a6ef; --ai: #f0a26c;
+  --imp: #1e2a36; --dec: #35281d; --both: #1f3329; color-scheme: dark; }} }}
+:root[data-theme="dark"] {{
+  --bg: #141917; --panel: #1b211e; --fg: #e3e9e5; --muted: #98a59e; --line: #2e3833;
+  --accent: #7cc4a5; --raw: #7cc4a5; --der: #a3a6ef; --ai: #f0a26c;
+  --imp: #1e2a36; --dec: #35281d; --both: #1f3329; color-scheme: dark; }}
+body {{ background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.6; }}
+.wrap {{ display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; max-width: 1400px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }}
+nav {{ position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; display: grid; gap: 4px; }}
+nav a {{ color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 4px; }}
+nav a:hover, nav a:focus-visible {{ color: var(--fg); background: var(--panel); outline: none; }}
+html, body {{ overflow-x: clip; }}
+main {{ min-width: 0; display: grid; gap: 40px; overflow-wrap: anywhere; }}
+main > section {{ min-width: 0; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }}
+.tw, .dtree, pre {{ overflow-wrap: normal; }}
+h1 {{ font-size: 24px; margin: 0; text-wrap: balance; }}
+h2 {{ font-size: 19px; margin: 0 0 8px; text-wrap: balance; border-bottom: 1px solid var(--line); padding-bottom: 6px; }}
+h3 {{ font-size: 15px; margin: 20px 0 8px; }}
+h4, h5, h6 {{ font-size: 14px; margin: 14px 0 6px; }}
+p, li {{ max-width: 72ch; }}
+ol.how {{ padding-left: 1.4em; display: grid; gap: 4px; }}
+.lead {{ color: var(--muted); }}
+code {{ font-family: var(--mono); font-size: 12.5px; }}
+.tag {{ display: inline-block; font-size: 10.5px; letter-spacing: .04em; padding: 0 5px; border-radius: 3px; border: 1px solid; vertical-align: 1px; font-weight: 500; }}
+.tag.raw {{ color: var(--raw); }} .tag.der {{ color: var(--der); }} .tag.ai {{ color: var(--ai); }}
+.legend {{ display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }}
+.stats {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }}
+.stat {{ background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }}
+.stat b {{ display: block; font-size: 20px; font-variant-numeric: tabular-nums; }}
+.stat span {{ color: var(--muted); font-size: 12.5px; }}
+.tw {{ overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }}
+table {{ border-collapse: collapse; width: auto; font-variant-numeric: tabular-nums; }}
+table.big {{ width: 100%; }}
+th.r, td.r {{ text-align: right; }}
+.tw {{ width: fit-content; }}
+.tw:has(table.big), .tw:has(table.matrix) {{ width: auto; }}
+th, td {{ text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }}
+thead th {{ position: sticky; top: 0; background: var(--panel); font-weight: 500; white-space: nowrap; }}
+table.num th, table.num td {{ text-align: right; }} table.num th:first-child, table.num td:first-child {{ text-align: left; }}
+#t-mods th:nth-child(2), #t-mods td:nth-child(2) {{ text-align: left; }}
+table.matrix {{ width: auto; font-size: 11.5px; }}
+table.matrix td {{ text-align: center; min-width: 30px; padding: 2px 3px; line-height: 1.15; }}
+table.matrix td small {{ display: block; color: var(--muted); font-size: 10px; }}
+table.matrix th.v {{ height: 110px; vertical-align: bottom; padding: 2px; }}
+table.matrix th.v span {{ writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }}
+table.matrix tbody th {{ white-space: nowrap; font-weight: 400; position: sticky; left: 0; background: var(--panel); }}
+td.imp {{ background: var(--imp); }} td.dec {{ background: var(--dec); }} td.both {{ background: var(--both); }}
+td.diag {{ background: var(--line); }}
+.key {{ display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 8px 0; }}
+.key i {{ display: inline-block; width: 14px; height: 14px; vertical-align: -2px; border: 1px solid var(--line); margin-right: 4px; }}
+.dtree {{ background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; }}
+.dn {{ padding-left: calc(var(--d) * 18px); white-space: nowrap; position: relative; line-height: 1.9; }}
+.dn .bar {{ display: inline-block; height: 8px; width: calc(var(--w) * 1px + 2px); background: var(--accent); opacity: .55; border-radius: 2px; margin-right: 6px; }}
+.dn .mod {{ color: var(--muted); font-size: 12px; }}
+.tool {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }}
+input[type=search], select {{ font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--fg); min-width: 0; }}
+input[type=search] {{ flex: 1 1 260px; }}
+input:focus-visible, select:focus-visible, summary:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 1px; }}
+.count {{ color: var(--muted); font-size: 12.5px; }}
+.big td {{ font-size: 12.5px; }} .big td.t {{ font-family: var(--mono); font-size: 11.5px; max-width: 60ch; }}
+.big td.d {{ max-width: 50ch; color: var(--muted); }}
+details {{ background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin-top: 12px; }}
+summary {{ cursor: pointer; font-weight: 500; }}
+.gloss {{ display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; }}
+.gloss dt {{ font-weight: 500; }} .gloss dd {{ margin: 0; color: var(--muted); max-width: 80ch; }}
+@media (max-width: 600px) {{ .gloss {{ grid-template-columns: minmax(0, 1fr); }} .gloss dd {{ margin-bottom: 6px; }} }}
+.tabs {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }}
+.tab {{ font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--fg); cursor: pointer; }}
+.tab[aria-selected="true"] {{ border-color: var(--accent); color: var(--accent); font-weight: 500; }}
+.tab:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 1px; }}
+.chk {{ color: var(--muted); font-size: 12.5px; margin-left: 8px; }}
+.tree {{ background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; }}
+.tree ul {{ list-style: none; margin: 0; padding-left: 20px; }}
+.tree > ul {{ padding-left: 0; }}
+.tree li {{ white-space: nowrap; line-height: 1.85; }}
+.tree li p {{ display: none; }}
+.tree .tg {{ font: inherit; width: 22px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }}
+.tree .tg:disabled {{ color: var(--line); cursor: default; }}
+.tree .tg:focus-visible {{ outline: 2px solid var(--accent); }}
+.tree .meta {{ color: var(--muted); font-size: 12px; margin-left: 6px; font-variant-numeric: tabular-nums; }}
+.tree .k {{ display: inline-block; min-width: 3.2em; font-size: 11px; color: var(--muted); }}
+.tree .seen {{ color: var(--ai); font-size: 11.5px; margin-left: 6px; }}
+.findings {{ background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--ai); border-radius: 6px; padding: 4px 16px 12px; }}
+pre.mermaid-lazy {{ white-space: pre; overflow-x: auto; }}
+details.bg pre {{ max-height: none; }}
+pre.mermaid {{ background: var(--panel); text-align: center; font-family: var(--sans); }}
+pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; }}
+@media (max-width: 760px) {{ .wrap {{ grid-template-columns: minmax(0, 1fr); }} nav {{ position: static; display: flex; flex-wrap: wrap; }} }}
+@media (prefers-reduced-motion: reduce) {{ * {{ scroll-behavior: auto !important; }} }}
+</style>
+<div class="wrap">
+<nav aria-label="目次">
+  <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+</nav>
+<main>
+<section id="overview">
+<h1>{c['edition']} 依存地図</h1>
+<p class="lead">リポジトリ grh-lean の {'compact 版' if c['edition'] == 'grh-compact' else '読みやすい版'}（コミット 72fead1）を、Lean の環境から機械で取り出した依存と、その集計、エージェントの読みで整理したもの。理解のための見取り図で、数字だけを根拠に何かを決めない。</p>
+<div class="legend">{TAG['raw']} Lean から機械で取った値 {TAG['der']} 生データから機械で計算した値 {TAG['ai']} エージェントが読んで判断したもの</div>
+<h3>用語</h3>
+<dl class="gloss">
+<dt>ファイル ＝ モジュール</dt><dd>Lean では一つの <code>.lean</code> ファイルが一つのモジュール。<code>src/Lib/Adelic/Adeles/AdeleTopology.lean</code> がモジュール <code>Lib.Adelic.Adeles.AdeleTopology</code>。</dd>
+<dt>ディレクトリ（フォルダ）</dt><dd>このページでは 2 段目まで（<code>Lib.Adelic</code>、<code>New.Filling</code> など）。</dd>
+<dt>宣言</dt><dd>名前の付いた定数の全部：定理、定義、構造体・帰納型、instance。自動で作られる補助の宣言（等式補題、構造体の構成子、<code>_proof_1</code> など）は、親の宣言に寄せて一つに数える。</dd>
+<dt>定義</dt><dd>宣言のうち、定理でも instance でもないもの（<code>def</code>、構造体、帰納型）。宣言の中の部分ではなく、宣言の種類の一つ。</dd>
+<dt>本体／本体の外</dt><dd>本体＝このリポジトリの <code>Lib</code>・<code>New</code>・<code>Main</code>・<code>Statements</code>。本体の外＝Mathlib、Batteries、Lean の標準ライブラリ。</dd>
+<dt>支配・支配木</dt><dd>根（ここでは主定理 <code>New.grh</code> か主不等式 <code>star_inequality</code>）から依存をたどるとき、宣言 w へのどの道も宣言 v を通るなら、「v が w を支配する」という。w を支配する宣言のうち w に一番近いもの（直接の支配者）を親にすると、全部の宣言が一本の木になる。これが支配木（グラフ理論とコンパイラの用語。dominator tree）。v の下の部分木は、根から見ると v を通らないと届かない宣言、つまり v の証明か中身のためだけにある宣言の集まり。</dd>
+<dt>枝・枝の中と外</dt><dd>支配木で根の直下にある宣言を頂点として、その下の部分木を「枝」と呼ぶ。枝の中＝頂点に支配される宣言（頂点を含む）。枝の外＝頂点を通らずに根から届く宣言（共有の土台や、ほかの枝）。</dd>
+<dt>依存（宣言の）</dt><dd>宣言 A の主張（型）か証明・中身（値）に、宣言 B が現れること。暗黙の引数やインスタンスとして入ったものも含む（カーネルが検査した項に現れるもの）。</dd>
+</dl>
+<h3>調査の要約 {TAG['ai']}</h3>
+<p class="lead">Claudeが、下の集計とソースの主張・docstring を読んでまとめたもの。数字は集計から写した。<code>study/notes/findings-{c['edition']}.md</code>。二つの版の比較は <code>study/notes/editions-overview.md</code>。</p>
+<div class="md findings">{md_block(c['findings_md'].split(chr(10), 3)[-1])}</div>
+<h3>検査 {TAG['raw']}</h3>
+<p>ビルド：{esc(c['build_info'])}</p>
+<pre>{esc(c['axioms'])}</pre>
+<h3>規模 {TAG['der']}</h3>
+<div class="stats">
+<div class="stat"><b>{c['n_modules']}</b><span>モジュール</span></div>
+<div class="stat"><b>{c['n_decls']:,}</b><span>宣言（自動生成を親に寄せた後）</span></div>
+<div class="stat"><b>{c['n_in']:,}</b><span>New.grh の閉包に入る宣言（{c['n_in'] / c['n_decls']:.1%}）</span></div>
+<div class="stat"><b>{c['n_defs']:,}</b><span>定義（instance を除く）</span></div>
+</div>
+<h3>フォルダごと {TAG['der']}</h3>
+{table(c['fsum'][0], c['fsum'][1:], cls='num') if c['fsum'] else ''}
+</section>
+
+<section id="levels"><h2>依存の三つの水準</h2>
+<p class="lead">ディレクトリ（2 段目のフォルダ）、ファイル（モジュールの import）、宣言（型と値が使う宣言）の依存を突き合わせた {TAG['der']}。材料は Lean の環境 {TAG['raw']}。</p>
+<ol class="how">
+<li><b>宣言の依存</b>：ビルド済みの環境から、宣言ごとに型と値に現れる本体の宣言を読む。カーネルが検査した項そのものなので、取りこぼしが無い。</li>
+<li><b>ファイルの依存</b>：各ファイルの <code>import</code>。宣言の依存を、宣言の属するファイルどうしの辺にまとめて比べる。Lean では、使う宣言のファイルは import を推移的にたどって必ず届く。これが成り立つかを最初に確かめる（材料の検査）。</li>
+<li><b>直接の import の分類</b>：A が B を直接 import するとき、A の宣言が B の宣言を使えば「直接使う」。使わなくても、A が使う宣言のどれかが B を通らないと届かなければ「経由で要る」。どちらでもなければ「要らない候補」。</li>
+<li><b>ディレクトリの依存</b>：ファイルの import と宣言の依存の両方を、フォルダどうしの辺にまとめて比べる。フォルダの間の輪も比べる。</li>
+</ol>
+<div class="stats">
+<div class="stat"><b>{S['outside']}</b><span>宣言の依存のうち import の推移閉包の外を指す組（同名の private 定義による 1 件。下の注）</span></div>
+<div class="stat"><b>{S['module_pairs_used']:,} / {S['module_pairs_closure']:,}</b><span>import の推移閉包のうち、宣言で実際に使われるモジュールの組（{S['module_pairs_used'] / S['module_pairs_closure']:.1%}）</span></div>
+<div class="stat"><b>{kinds.get('直接使う', 0)} / {n_imp}</b><span>直接の import のうち、宣言を直接使うもの</span></div>
+<div class="stat"><b>{kinds.get('経由で要る', 0)}</b><span>直接は使わないが、その import を通らないと届かない宣言を使うもの</span></div>
+<div class="stat"><b>{kinds.get('要らない候補', 0)}</b><span>宣言の依存からは要らない import（記法・属性・simp・インスタンスのためかもしれない候補）</span></div>
+<div class="stat"><b>{S['folder_edges_import']} / {S['folder_edges_decl']}</b><span>フォルダの辺：import から / 宣言から</span></div>
+</div>
+<h3>フォルダの間の行列 {TAG['der']}</h3>
+<p>数字は上が直接の import の本数、下（小さい字）が宣言の辺の本数。宣言の辺は、直接の import が無くても、推移的に届けば現れる。</p>
+<div class="key"><span><i style="background:var(--both)"></i>両方ある</span><span><i style="background:var(--imp)"></i>import だけ（その import を通って宣言を直接は使わない）</span><span><i style="background:var(--dec)"></i>宣言だけ（推移的に届いて使う）</span></div>
+{''.join(mat)}
+<h3>輪（強連結成分） {TAG['der']}</h3>
+<ul>{''.join(f"<li>import の水準：{len(x)} フォルダ（{esc('、'.join(x))}）</li>" for x in S['scc_import'])}
+{''.join(f"<li>宣言の水準：{len(x)} フォルダ（{esc('、'.join(x))}）</li>" for x in S['scc_decl'])}</ul>
+<p>Lib の 16 フォルダと New の 18 フォルダが、どちらの水準でもそれぞれ一つの輪になっている。モジュール（ファイル）の水準では Lean が輪を許さないので、輪はフォルダに分けた所でだけ生じている。</p>
+<h3>フォルダを一列に並べると {TAG['der']}</h3>
+<p>フォルダの輪を、ファイルを動かすだけで解くとどれくらいになるかの目安。並びは近似（貪欲に並べてから隣どうしを入れ替えて改善）。Lib は New を使わないので、別々に並べる。</p>
+<div class="md">{md_block(c['folder_order_md'].split(chr(10), 3)[-1])}</div>
+<details><summary>注：閉包の外の 1 件と、補助の定理の扱い</summary>
+<p>Lean が必要になった時に作る補助の定理（等式補題 <code>eq_1</code>、simp の補助 <code>_simp_1</code>、<code>hcongr_5</code> など）は、最初に作ったモジュールに属して表に出る。Mathlib などの外の定数のものは本体の宣言として数えず、本体の定数のものは親の宣言に寄せた。使う側は、実際に作られたモジュールで数えた。残る 1 件は、二つのモジュールが同じ名前の private な定義 <code>compUpTo</code> を持ち、後から作られた <code>compUpTo.eq_def</code> が別のファイルの補助を指すもの。</p></details>
+</section>
+
+<section id="new"><h2>New の構造</h2>
+<p class="lead">ノードは自動生成を親に寄せた宣言、辺は「型か値が使う」。New.grh の閉包だけ {TAG['der']}。</p>
+<ol class="how">
+<li><b>閉包</b>：New.grh から依存をたどって届く宣言。届かない宣言は証明に使われていない。</li>
+<li><b>支配木</b>：宣言 v が w を支配する ＝ New.grh から w への依存の道が全部 v を通る。各宣言を、一番近い支配者の子にすると一本の木になる（冒頭の用語を参照）。w は v の証明（か中身）のためだけにある。v の下にぶら下がる宣言の数は「v を読めば、その下は v の部品として後回しにできる量」。</li>
+<li><b>高さ</b>：その宣言から依存を下って、本体の外（Mathlib など）だけを使う宣言に着くまでの最長の段数。補題一つ・定義一つが一段。議論の段数ではなく、定義と補題の積み重ねの深さ。</li>
+<li><b>ハブ</b>：New の中で、何個の New の宣言から直接使われるか（型と値の両方。証明の中に現れるものも数える）。</li>
+<li><b>出口</b>：New の宣言が直接使う Lib の宣言。</li>
+</ol>
+<h3>支配木（議論の関所） {TAG['der']}</h3>
+<p>v が w を支配する ＝ New.grh から w への依存の道は、どれも v を通る。数は v が支配する New の宣言の数。支配される宣言は、v の証明のためだけにある。棒の長さはその数。</p>
+<div class="dtree">{''.join(dtree_html)}</div>
+<h3><code>star_inequality</code> の枝の中身 {TAG['der']}</h3>
+{table(c['branches'][0], c['branches'][1:]) if c['branches'] else ''}
+<h3>フォルダの高さ {TAG['der']}</h3>
+<p>高さ＝葉（本体の外だけを使う宣言）までの最長の段数。フォルダの順は高さの中央値。</p>
+{table(c['forder'][0], c['forder'][1:], cls='num') if c['forder'] else ''}
+<h3>ハブ：New の中で多く使われる宣言 {TAG['der']}</h3>
+{table(c['hubs'][0], c['hubs'][1:]) if c['hubs'] else ''}
+<h3>New から直接使われる Lib の宣言（出口） {TAG['der']}</h3>
+{table(c['libexit'][0], c['libexit'][1:], cls='num') if c['libexit'] else ''}
+</section>
+{concept_section}
+<section id="star"><h2><code>star_inequality</code> から Lib まで</h2>
+<p class="lead">主不等式 <code>star_inequality</code> から、New の宣言だけを New の辺でたどり、Lib に入った所で止める {TAG['der']}。Lib は New を使わないので、New の宣言は全部 New の道で届く。枝は支配木で <code>star_inequality</code> の直下にあるもの。太線は <code>star_inequality</code> が直接使う枝、細い実線は枝から枝へ（推移的に簡約した到達関係）、点線は枝から共有の部分へ（その共有の宣言に届く枝）。枝の役割の名前は GUIDE と <code>New/Main.lean</code> の冒頭による。</p>
+<details open><summary>枝の中と外、支配木の読み方</summary>
+<ol class="how">
+<li><b>支配</b>：<code>star_inequality</code> から New の宣言だけをたどるとき、宣言 w へのどの道も宣言 h を通るなら、h が w を支配する。h を取り除くと、<code>star_inequality</code> から w には届かない。</li>
+<li><b>支配木</b>：各宣言を、それを支配する宣言のうち一番近いもの（直接の支配者）の子にした木。依存のグラフ（輪の無い有向グラフ）から一本の木が決まる。</li>
+<li><b>枝</b>：支配木で <code>star_inequality</code> の直下にある宣言 h（頂点）と、その下の部分木。<b>枝の中</b>は h の証明か中身のためだけにある宣言。<b>枝の外</b>は h を通らずに届く宣言で、ほかの枝や <code>star_inequality</code> 自身からも使われる（共有の土台など）。</li>
+<li><b>このことから</b>：枝の外から枝の中へ入る辺は、頂点への辺しかない（主定理から使われる宣言の中では）。枝の中から外へは自由に出る（共有の土台や Lib を使う）。だから、枝の中を読むには、頂点の主張と、枝が使う外の宣言（共有の土台と Lib）の主張があれば足りる。外を読むには、枝の中を知らなくてよい。</li>
+<li><b>例</b>：ベッセルの系の枝の 59 宣言は、どれも <code>exists_besselSystem</code> を通らないと届かない。この枝は、枝の外の New の宣言 226 個（filling やシーソーとも共有するもの）と、Lib の宣言 382 個を使う。</li>
+<li><b>注意</b>：中か外かは、どの辺でたどるかで変わる。表とグラフは全部の辺の見方。下の「辺の種類で見直す」のとおり、存在定理を <code>choose</code> する辺と <code>finrank_rows_ne_zero</code> の辺を除くと、filling・シーソー・ベッセルの系は A＋B の枝の中に入る（A＋B は 256 → 1,212 宣言）。外に見える宣言の一部は、数学としての共有ではなく、この二種類の辺のために外に出ている。</li>
+<li><b>支配木は依存の全部ではない</b>：支配木の親子は「子は親のためだけにある」ことを示すが、子が使う他の宣言（枝の外のもの）への辺は木には出ない。</li>
+</ol>
+</details>
+<pre class="mermaid">{esc(c['mer'])}</pre>
+<div class="md">{md_block(c['ss_md'].split(chr(10), 3)[-1])}</div>
+<h3>枝ごとの宣言のグラフ {TAG['der']}</h3>
+<p>開くと描く。枝の外（共有の土台）と Lib への辺は描かない。</p>
+{''.join(f'<details class="bg"><summary>{esc(b["label"])}：<code>{esc(b["head"])}</code>（{b["size"]} 宣言）</summary><p class="count">{note}</p><pre class="mermaid-lazy">{esc(m)}</pre></details>' for b, m, note in c['bgraphs'])}
+<h3>枝の形と、ファイル・フォルダへの配置 {TAG['der']}</h3>
+<p>枝の形は、支配木の一本道を「→」で縮め、枝分かれの点で一段下げたもの。各点に、その宣言のファイルを添える。ファイルの表は、そのファイルの宣言がどの枝に属するか（純度＝一番多い枝の割合）。<code>study/tools/branch_layout.py</code>。</p>
+<div class="md">{md_block(c['bl_md'].split(chr(10), 3)[-1])}</div>
+<h3>辺の種類で見直す {TAG['der']}</h3>
+<p>Lean の依存の辺には、数学的な依存の強さが違うものが混ざっている。定義の値の中で存在定理が <code>choose</code> で選ばれる辺は、数学的には「その命題が成り立つこと」だけを使う（証明の無関係性）が、Lean の項は定理の証明を参照するので、依存グラフでは「定義 → 証明の全体」の辺になる。選ばれている所は Lean の環境から拾った {TAG['raw']}（<code>study/tools/choose_uses.lean</code>）。「仮に整理の案 2 も」は、実際のコードではなく、整理の案（<code>study/notes/refactor-ideas.md</code>）を仮に当てた見方。</p>
+<div class="md">{md_block(c['ek_md'].split(chr(10), 3)[-1])}</div>
+</section>
+
+<section id="parts"><h2>部とステップ：主不等式の宣言の振り分け</h2>
+<p class="lead">大枠の文書（<code>study/notes/outline-jet.pdf</code>：jet の評価を軸にした証明の整理）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は {TAG['ai']}、数は {TAG['der']}。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
+<details open><summary>やり方</summary>
+<ol class="how">
+<li><b>部への振り分け</b>（モジュール単位）：0 設定 < 0b 対象 < 1 jet の評価 < 2 橋渡し・4 誤差の制御と定理 B < 3 上界・下界の組み立て < 3主 格子と主不等式。下の部が上の部を使う辺を「逆向き」と数える（<code>study/tools/parts_assign.py</code>）。</li>
+<li><b>ステップ固有と共通の土台</b>（宣言単位）：議論のステップの頂点（主張）から依存をたどり、ほかの頂点に着いたら止める。ちょうど一つの頂点から届く宣言はそのステップ固有、二つ以上から届く宣言は共通の土台。土台にはモジュールで名前を付けた {TAG['ai']}（<code>study/tools/step_owners.py</code>）。</li>
+<li><b>辺の見方</b>：定義の値の中の定理への辺（choose で作る定義など）はたどらない。たどると、定義を使うだけで存在定理の証明全体が依存に入るため（下の「choose は構成的か」）。「目標の空間は 0 でない」は定理 B の機構全体で示されているので、定理 B と同じステップとして扱った。</li>
+</ol></details>
+<h3>部への振り分け {TAG['der']}</h3>
+<div class="md">{md_block(c['parts_md'].split(chr(10), 3)[-1])}</div>
+<h3>ステップ固有の宣言と共通の土台 {TAG['der']}</h3>
+<div class="md">{md_block(c['steps_md'].split(chr(10), 3)[-1])}</div>
+<h3>宣言ごとの振り分け {TAG['der']}</h3>
+<div class="tool"><input type="search" id="q-steps" placeholder="名前・モジュール・頂点・土台で絞る（空白区切りで AND）" aria-label="振り分けを絞る">
+<select id="f-steps" aria-label="範囲"><option value="">全部</option><option value="共通">共通の土台</option>{''.join(f'<option value="{esc(l)}">{esc(l)} の固有</option>' for l in c['step_labels'])}</select>
+<span class="count" id="c-steps"></span></div>
+<div class="tw"><table class="big" id="t-steps"><thead><tr><th>宣言</th><th>モジュール</th><th>種類</th><th>持ち主（頂点か共通）</th><th>届く頂点</th><th>土台の名前</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="mainsrc"><h2>主項の出どころ：上界と下界の合流点</h2>
+<p class="lead">上界で主項 main が出る補題と、下界で出る補題（主要な組の L 値の比）から依存をたどり、閉包の共通部分のうち極大なもの（二つの導出が合流する地点）を並べた {TAG['der']}（<code>study/tools/common_frontier.py</code>）。両版とも、合流点は CM テータ関数の jet の三つの部品（アルキメデス的な大きさ、標準データの持ち上げの付値、非分解素数でのテータ積の正規形）だった。上界は「大きさ ≤ s_∞、付値 ≥ s_fin」、下界は「大きさ ＝ s_∞（L 値の等式）、付値 ≤ s_fin（鋭さ）」と反対向きに使う。数学の説明は <code>study/notes/mainineq-grh.pdf</code> の節「主項の出どころ」{TAG['ai']}。</p>
+<div class="md">{md_block(c['frontier_md'].split(chr(10), 1)[-1])}</div>
+</section>
+
+<section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>
+<p class="lead">大枠の文書（<code>study/notes/outline-jet.pdf</code>）の第 1 部の四つの評価（① jet の大きさ ≤ s_∞、② L 値の大きさ ＝ s_∞、③ 付値 ≥ s_fin、④ 付値 ≤ s_fin（鋭さ））の頂点の宣言から依存をたどり、グラフの形を測った {TAG['der']}（<code>study/tools/dg.py shape</code>、結果 <code>study/data/jet-estimates-shape-{c['edition']}.md</code>）。</p>
+<details open><summary>読み方と、評価どうしの関係</summary>
+<ol class="how">
+<li><b>閉包</b>：頂点から依存をたどって届く宣言（New と Lib）。<b>New の中の最長の鎖</b>：頂点から New の葉までの最長の段数。<b>段ごとの幅</b>：頂点からの最短の段数ごとの New の宣言の数。<b>New から Lib へ出る辺</b>：New の宣言が直接使う Lib の宣言。</li>
+<li><b>③ は三段の鎖</b>（grh）：③a 正規形（<code>exists_hasNormalForm</code>）→ ③b jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③c 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。compact は独立した鎖を持たず、持ち上げ一本の付値（<code>Data.IsGoodDatum.mem_raises</code>、上界の組み立ての <code>Columns/LocalStatement</code>）で、正規形と一般的な jet の補題を直接組み合わせる。</li>
+<li><b>④ は正規形から横に分かれる</b>：④ は ③a（正規形）を使うが ③b は使わない（両版）。同じ正規形から、反対向きの評価として分かれる。</li>
+<li><b>① と ② は正規形を使わない</b>：③・④ と共有するのは共通の土台（データ・CM 体・素点・整な真空。各閉包の New のうち grh で 160〜200）だけ。② には L 値を持ち上げのノルムとして書く橋（持ち上げの対象、ヘッケ値）が入り、Lib の量が一番多い。</li>
+<li><b>全体の形</b>：どの評価も New の中は浅く広く（頂点からの段数は grh 10〜16、compact 4〜9）、閉包の大部分は Lib。ステップ固有の宣言（上の「部とステップ」）は ①・③b・③c で 2 個ずつしかなく、頂点の主張は共通の土台の上の薄い仕上げ {TAG['ai']}。</li>
+</ol>
+<pre>         ③c 持ち上げ一本
+           │
+         ③b jet の付値          ④ 鋭さ
+           │                     │
+           └──── ③a 正規形 ──────┘
+                   │
+   ①  ②       共通の土台：データ・CM 体・素点・整な真空</pre>
+</details>
+<div class="md">{md_block(c['jetshape_md'].split(chr(10), 1)[-1])}</div>
+</section>
+
+<section id="bounds"><h2>上界と下界の依存閉包</h2>
+<p class="lead">上界の定理（A・B）と下界の定理（C）の閉包を、フォルダごとに比べた {TAG['der']}（<code>study/tools/bound_composition.py</code>）。誤差項の和 rem は上界の閉包にだけ入り、下界には主項 main だけが入る（両版で確かめた）。</p>
+<div class="md">{md_block(c['bounds_md'].split(chr(10), 3)[-1])}</div>
+<details><summary>辺の見方を変えた版</summary><div class="md">{md_block(c['bounds2_md'].split(chr(10), 3)[-1])}</div></details>
+</section>
+
+<section id="arith"><h2>数論幾何はどこから届くか</h2>
+<p class="lead">主定理の閉包から、良いひねりの存在の定理（grh <code>exists_isRegularFamily</code>、compact <code>exists_isFitFamily</code>）を取り除いてたどり直し、Lib の各フォルダにどれだけ届くかを数えた {TAG['der']}（<code>study/tools/lib_arith_reach.py</code>）。grh では、ガロア表現・p 進ホッジ・p 進比較・スキームのコホモロジー・円分体・志村多様体の数論的な部分には、良いひねりの存在からしか届かない。compact では、ラベルの剛性（<code>Data.occurringLabels_subsingleton</code>。B と C のトレースの比較）からも届く。</p>
+<div class="md">{md_block(c['reach_md'])}</div>
+</section>
+
+<section id="choose"><h2>choose は構成的か</h2>
+<p class="lead">定義の値の中で <code>choose</code> される存在定理の証明を、Lean の証明の項からたどって分類した {TAG['raw']}（<code>study/tools/choose_witness.lean</code>）。依存を大きく膨らませていた定義（grh の <code>besselForm</code>・<code>twistFactor</code>・<code>divisibilityError</code>・<code>filling</code> など）は、どれも値そのものは具体的に作られていて、重いのは性質の証明の方だった。書き換えの案は <code>study/notes/refactor-ideas.md</code> の案 1 {TAG['ai']}（記録だけ。実施しない）。</p>
+<div class="md">{md_block(c['choose_md'])}</div>
+<h3>choose の箇所ごと {TAG['raw']}</h3>
+<div class="tool"><input type="search" id="q-choose" placeholder="定義・定理・分類で絞る" aria-label="choose を絞る"><span class="count" id="c-choose"></span></div>
+<div class="tw"><table class="big" id="t-choose"><thead><tr><th>定義</th><th>選ばれる定理</th><th>定理の閉包</th><th>分類</th><th>分類（詳細）</th><th>経路</th><th>関数</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="editions"><h2>二つの版の主張の比べ</h2>
+<p class="lead">grh と grh-compact で名前が同じ宣言（先頭の <code>New.</code> を外して突き合わせ）の主張（型）を比べた {TAG['raw']}（<code>study/tools/type_fingerprints.lean</code>、<code>compare_fingerprints.py</code>）。二つの版は独立した書き直しで、Lib も中身まで同じファイルは無い。Lib の同じ名前の宣言の約 7 割は、主張が同じ（名前空間の修飾とインスタンス引数を除けば）。</p>
+<div class="md">{md_block(c['fp_md'].split(chr(10), 3)[-1])}</div>
+</section>
+
+<section id="moved"><h2>文書から移したコードの分析</h2>
+<p class="lead">数学の文書（<code>study/notes/mainineq-grh.pdf</code>、<code>study/notes/outline-jet.pdf</code>）にあった Lean のコードの分析（依存の閉包、フォルダの集計、各部の Lean での場所の表）を移したもの {TAG['der']}{TAG['ai']}。両版を並べた表が多いので、二つの版のページで同じ内容。元の文面は <code>study/notes/code-analysis.md</code>。</p>
+<div class="md">{md_block(c['moved_md'].split(chr(10), 3)[-1])}</div>
+</section>
+
+<section id="top"><h2>主定理から下る</h2>
+<p class="lead">主定理 <code>New.grh</code> から、直接使うものを一段ずつ開く {TAG['der']}。▸ を押すと、その下に直接使うものが出る。ファイルとディレクトリは、宣言の辺をまとめた辺でたどる（数はまとめた宣言の辺の本数）。「上にも出る」は、根からもっと近い所にも現れるもの。</p>
+<div class="tabs" role="tablist">
+<button role="tab" class="tab" data-level="decl" aria-selected="true">宣言</button>
+<button role="tab" class="tab" data-level="mod" aria-selected="false">ファイル</button>
+<button role="tab" class="tab" data-level="fol" aria-selected="false">ディレクトリ</button>
+<input type="search" id="root-name" list="root-list" placeholder="根にする宣言・ファイル・フォルダの名前" aria-label="根にする名前" style="flex:1 1 260px">
+<datalist id="root-list"></datalist>
+<button class="tab" id="root-reset">主定理に戻す</button>
+<label class="chk"><input type="checkbox" id="only-new" checked> New と Main だけ（Lib を出さない）</label>
+<label class="chk"><input type="checkbox" id="hide-inst" checked> instance を出さない</label>
+</div>
+<div class="tree" id="tree"></div>
+</section>
+
+<section id="cites"><h2>引用数と背骨</h2>
+<p class="lead">宣言ごとに、それを直接使う宣言の数（主張で使うか、証明で使うか）と、推移的に依存する宣言の数 {TAG['der']}。全部の宣言の値は「宣言の表」で並べ替えられる。</p>
+<div class="md">{md_block(c['cites_md'].split('\n', 3)[-1])}</div>
+</section>
+
+<section id="decls"><h2>宣言の表</h2>
+<p class="lead">自動生成を親に寄せた全宣言。名前・モジュール・種類は {TAG['raw']}、距離・支配・高さは {TAG['der']}、概念は {TAG['ai']}（定義）と {TAG['der']}（定理など。決め方の欄）。</p>
+<div class="tool"><input type="search" id="q-decls" placeholder="名前・モジュール・概念で絞る（空白区切りで AND）" aria-label="宣言を絞る">
+<select id="f-decls" aria-label="範囲"><option value="">全部</option><option value="New">New と Main</option><option value="Lib">Lib</option><option value="out">閉包の外</option></select>
+<select id="s-decls" aria-label="並べ方"><option value="">名前の順</option><option value="13">直接使う宣言の多い順</option><option value="16">推移的に依存する宣言の多い順</option><option value="5">根から近い順</option></select>
+<span class="count" id="c-decls"></span></div>
+<div class="tw"><table class="big" id="t-decls"><thead><tr>
+<th>名前 {TAG['raw']}</th><th>モジュール {TAG['raw']}</th><th>種類 {TAG['raw']}</th><th>行 {TAG['raw']}</th><th>根からの距離 {TAG['der']}</th>
+<th>直接使う宣言 {TAG['der']}</th><th>うち主張で</th><th>うち証明で</th><th>推移的に依存 {TAG['der']}</th>
+<th>New の直接の支配者 {TAG['der']}</th><th>支配する New の宣言 {TAG['der']}</th><th>高さ {TAG['der']}</th><th>概念 {TAG['ai']}/{TAG['der']}</th><th>小概念</th><th>決め方</th><th>枝 {TAG['der']}</th>
+</tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="defs"><h2>定義の読み札</h2>
+<p class="lead">instance を除く定義の、型（整形）と docstring {TAG['raw']}、エージェントの分類 {TAG['ai']}。概念の木の材料。</p>
+<div class="tool"><input type="search" id="q-defs" placeholder="名前・型・docstring・概念で絞る" aria-label="定義を絞る">
+<select id="f-defs" aria-label="範囲"><option value="">全部</option><option value="New">New</option><option value="Lib">Lib</option><option value="guess">エージェントが「推測」としたもの</option></select>
+<span class="count" id="c-defs"></span></div>
+<div class="tw"><table class="big" id="t-defs"><thead><tr>
+<th>名前 {TAG['raw']}</th><th>モジュール {TAG['raw']}</th><th>型 {TAG['raw']}</th><th>docstring {TAG['raw']}</th><th>概念 {TAG['ai']}</th><th>小概念 {TAG['ai']}</th><th>確かさ {TAG['ai']}</th><th>注 {TAG['ai']}</th>
+</tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="modules"><h2>モジュールと import</h2>
+<p class="lead">モジュールごとの宣言の数 {TAG['der']}、直接の import と、その分類 {TAG['der']}（材料 {TAG['raw']}）。</p>
+<div class="tool"><input type="search" id="q-mods" placeholder="モジュール名で絞る" aria-label="モジュールを絞る"><span class="count" id="c-mods"></span></div>
+<div class="tw"><table class="big num" id="t-mods"><thead><tr>
+<th>モジュール</th><th>フォルダ</th><th>宣言</th><th>閉包に入る</th><th>import する</th><th>import される</th><th>直接使う</th><th>経由で要る</th><th>要らない候補</th>
+</tr></thead><tbody></tbody></table></div>
+<h3>直接の import {TAG['der']}</h3>
+<div class="tool"><input type="search" id="q-imps" placeholder="モジュール名で絞る" aria-label="import を絞る">
+<select id="f-imps" aria-label="分類"><option value="">全部</option><option>直接使う</option><option>経由で要る</option><option>要らない候補</option></select>
+<span class="count" id="c-imps"></span></div>
+<div class="tw"><table class="big" id="t-imps"><thead><tr><th>import する側</th><th>import される側</th><th>分類</th><th>宣言の辺</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="sources"><h2>材料と道具</h2>
+<ul>
+<li>{TAG['raw']} <code>study/data/{c['edition']}/decls.*.tsv</code>（<code>study/tools/dump_decls.lean</code>）、<code>defs.tsv</code>（<code>extract_defs.lean</code>）、<code>study/data/axioms-{c['edition']}.txt</code>、<code>build-{c['edition']}.log</code></li>
+<li>{TAG['der']} 2026-11-28 に加えた調査：<code>study/data/parts/</code>（<code>parts_assign.py</code>・<code>step_owners.py</code>）、<code>study/data/{c['edition']}/main-term-frontier.md</code>（<code>common_frontier.py</code>）、<code>study/data/jet-estimates-shape-*.md</code>（<code>dg.py shape</code>）、<code>bound-composition*.md</code>（<code>bound_composition.py</code>）、<code>study/data/lib-arith-reach.txt</code>（<code>lib_arith_reach.py</code>）、<code>study/data/choose/</code>（<code>choose_witness.lean</code>・<code>choose_summary.py</code>）、<code>study/data/editions/</code>（<code>type_fingerprints.lean</code>・<code>compare_fingerprints.py</code>）。一回限りの調査のスクリプトは <code>study/tools/adhoc/</code></li>
+<li>{TAG['der']} <code>summary.md</code>・<code>decls.closure.tsv</code>（<code>summarize_decls.py</code>）、<code>new-graph.md</code>・<code>decls.domtree.tsv</code>（<code>graph_new.py</code>）、<code>deps-levels.*</code>（<code>deps_levels.py</code>）、<code>concept/tree.*</code>（<code>concept_tree.py</code>）</li>
+<li>{TAG['ai']} <code>concept/agent/</code>（エージェントの分類 CSV と概念の一覧）</li>
+<li>{TAG['ai']} 調査の要約 <code>study/notes/findings-grh-compact.md</code>、Lean のコードの整理の案（記録だけ。実施しない）<code>study/notes/refactor-ideas.md</code></li>
+<li>このページ：<code>study/tools/build_html.py</code> で作り直せる</li>
+</ul>
+</section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+try {{ mermaid.initialize({{ startOnLoad: true, securityLevel: "loose", theme: (matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light") || document.documentElement.dataset.theme === "dark" ? "dark" : "neutral", flowchart: {{ htmlLabels: true }} }}); }} catch (e) {{}}
+</script>
+<script>
+document.querySelectorAll("details.bg").forEach(d => d.addEventListener("toggle", async () => {{
+  const pre = d.querySelector("pre.mermaid-lazy"); if (!d.open || !pre || pre.dataset.done) return;
+  pre.dataset.done = "1"; pre.classList.add("mermaid");
+  try {{ await mermaid.run({{ nodes: [pre] }}); }} catch (e) {{ pre.textContent = "図を描けなかった：" + e; }}
+}}));
+</script>
+<script>
+const LIMIT = 300;
+function esc(s) {{ return String(s ?? "").replace(/[&<>"]/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]); }}
+async function load(name) {{ try {{ return JSON.parse(document.getElementById("d-" + name.replace(".json", "")).textContent); }} catch (e) {{ return null; }} }}
+function setup(id, data, keyFn, filterFn, rowFn) {{
+  const q = document.getElementById("q-" + id), f = document.getElementById("f-" + id), so = document.getElementById("s-" + id);
+  const tb = document.querySelector("#t-" + id + " tbody"), cnt = document.getElementById("c-" + id);
+  if (!data) {{ cnt.textContent = "データを読めなかった"; return; }}
+  const keys = data.map(r => keyFn(r).toLowerCase());
+  function draw() {{
+    const terms = (q.value || "").toLowerCase().split(/\\s+/).filter(Boolean);
+    let order = data.map((_, i) => i);
+    if (so && so.value) {{ const c = +so.value; const num = v => (v === "" || v == null) ? Infinity : +v;
+      order.sort((a, b) => c === 5 ? num(data[a][c]) - num(data[b][c]) : (+(data[b][c] || 0)) - (+(data[a][c] || 0))); }}
+    const fv = f ? f.value : "";
+    const out = [];
+    let n = 0;
+    for (const i of order) {{
+      if (fv && !filterFn(data[i], fv)) continue;
+      if (terms.length && !terms.every(t => keys[i].includes(t))) continue;
+      n++;
+      if (out.length < LIMIT) out.push(rowFn(data[i]));
+    }}
+    tb.innerHTML = out.join("");
+    cnt.textContent = n.toLocaleString() + " 件" + (n > LIMIT ? "（先頭 " + LIMIT + " 件を表示）" : "");
+  }}
+  q.addEventListener("input", draw); if (f) f.addEventListener("change", draw); if (so) so.addEventListener("change", draw); draw();
+}}
+const isNew = m => m.startsWith("New") || m === "Main" || m === "Statements";
+(async () => {{
+  const decls = await load("decls.json");
+  setup("decls", decls, r => r[0] + " " + r[1] + " " + r[9] + " " + r[10],
+    (r, v) => v === "out" ? r[5] === "" : (v === "New" ? isNew(r[1]) : !isNew(r[1])),
+    r => `<tr><td><code>${{esc(r[0])}}</code></td><td>${{esc(r[1])}}</td><td>${{esc(r[2])}}</td><td class="r">${{esc(r[3])}}</td><td class="r">${{esc(r[5])}}</td><td class="r">${{esc(r[13])}}</td><td class="r">${{esc(r[14])}}</td><td class="r">${{esc(r[15])}}</td><td class="r">${{esc(r[16])}}</td><td><code>${{esc(r[6])}}</code></td><td class="r">${{esc(r[7])}}</td><td class="r">${{esc(r[8])}}</td><td>${{esc(r[9])}}</td><td>${{esc(r[10])}}</td><td>${{esc(r[11])}}</td><td>${{esc(r[12])}}</td></tr>`);
+  const defs = await load("defs.json");
+  setup("defs", defs, r => r[0] + " " + r[1] + " " + r[4] + " " + r[5] + " " + r[6] + " " + r[7],
+    (r, v) => v === "guess" ? r[8] === "推測" : (v === "New" ? isNew(r[1]) : !isNew(r[1])),
+    r => `<tr><td><code>${{esc(r[0])}}</code></td><td>${{esc(r[1])}}</td><td class="t">${{esc(r[5])}}</td><td class="d">${{esc(r[4])}}</td><td>${{esc(r[6])}}</td><td>${{esc(r[7])}}</td><td>${{esc(r[8])}}</td><td>${{esc(r[9])}}</td></tr>`);
+  const steps = await load("steps.json");
+  if (steps) setup("steps", steps, r => r.join(" "),
+    (r, v) => v === "共通" ? r[3] === "共通" : r[3] === v,
+    r => `<tr><td><code>${{esc(r[0])}}</code></td><td>${{esc(r[1])}}</td><td>${{esc(r[2])}}</td><td>${{esc(r[3])}}</td><td>${{esc(r[4])}}</td><td>${{esc(r[5])}}</td></tr>`);
+  const chs = await load("choose.json");
+  if (chs) setup("choose", chs, r => r.join(" "), null,
+    r => `<tr><td><code>${{esc(r[0])}}</code></td><td><code>${{esc(r[1])}}</code></td><td class="r">${{esc(r[2])}}</td><td>${{esc(r[3])}}</td><td>${{esc(r[4])}}</td><td class="d">${{esc(r[5])}}</td><td>${{esc(r[6])}}</td></tr>`);
+  const mods = await load("modules.json");
+  setup("mods", mods, r => r[0], null,
+    r => `<tr><td><code>${{esc(r[0])}}</code></td><td>${{esc(r[1])}}</td>` + r.slice(2).map(x => `<td>${{esc(x)}}</td>`).join("") + "</tr>");
+  const TD = await load("topdown.json");
+  if (TD) {{
+    const dinfo = new Map(); if (decls) for (const r of decls) dinfo.set(r[0], r);
+    const inst = new Set(); if (decls) for (const r of decls) if (/^inst/.test(r[0].split(".").pop())) inst.add(r[0]);
+    const treeEl = document.getElementById("tree");
+    const onlyNew = document.getElementById("only-new"), hideInst = document.getElementById("hide-inst");
+    let level = "decl";
+    let customRoot = null;
+    const rootIn = document.getElementById("root-name"), rootList = document.getElementById("root-list");
+    const nameIndex = {{ decl: new Map(TD.decl_nodes.map((n, i) => [n[0], i])), mod: new Map(TD.mod_nodes.map((n, i) => [n[0], i])), fol: new Map(TD.fol_nodes.map((n, i) => [n[0], i])) }};
+    function fillList() {{ const src = level === "decl" ? TD.decl_nodes.filter(n => isNewName(n[1])) : level === "mod" ? TD.mod_nodes : TD.fol_nodes;
+      rootList.innerHTML = src.slice(0, 4000).map(n => `<option value="${{esc(n[0])}}">`).join(""); }}
+    const isNewName = m => m.startsWith("New") || m === "Main" || m === "Statements";
+    const L = {{
+      decl: {{
+        roots: () => TD.decl_roots,
+        label: i => {{ const n = TD.decl_nodes[i], d = dinfo.get(n[0]) || [];
+          return `<span class="k">${{esc(n[2])}}</span><code>${{esc(n[0])}}</code><span class="meta">${{esc(n[1])}}・距離 ${{n[3]}}・使われる ${{n[4]}}・依存される ${{n[5]}}${{d[7] ? "・支配 " + d[7] : ""}}</span>`; }},
+        kids: i => TD.decl_succ[i].filter(j => {{ const n = TD.decl_nodes[j];
+            return (!onlyNew.checked || isNewName(n[1])) && (!hideInst.checked || !inst.has(n[0])); }})
+          .sort((a, b) => (TD.decl_nodes[a][3] - TD.decl_nodes[b][3]) || (TD.decl_nodes[b][5] - TD.decl_nodes[a][5])),
+        dist: i => TD.decl_nodes[i][3], weight: () => "" }},
+      mod: {{
+        roots: () => [TD.mod_root],
+        label: i => {{ const n = TD.mod_nodes[i]; return `<code>${{esc(n[0])}}</code><span class="meta">宣言 ${{n[1]}}・距離 ${{n[2]}}</span>`; }},
+        kids: i => TD.mod_succ[i].filter(([j]) => !onlyNew.checked || isNewName(TD.mod_nodes[j][0])).map(([j, w]) => j),
+        weightOf: (i, j) => (TD.mod_succ[i].find(x => x[0] === j) || [0, 0])[1],
+        dist: i => TD.mod_nodes[i][2] }},
+      fol: {{
+        roots: () => [TD.fol_root],
+        label: i => {{ const n = TD.fol_nodes[i]; return `<code>${{esc(n[0])}}</code><span class="meta">宣言 ${{n[1]}}・距離 ${{n[2]}}</span>`; }},
+        kids: i => TD.fol_succ[i].filter(([j]) => !onlyNew.checked || isNewName(TD.fol_nodes[j][0])).map(([j, w]) => j),
+        weightOf: (i, j) => (TD.fol_succ[i].find(x => x[0] === j) || [0, 0])[1],
+        dist: i => TD.fol_nodes[i][2] }},
+    }};
+    function li(i, parent) {{
+      const S = L[level], k = S.kids(i);
+      const w = parent != null && S.weightOf ? `<span class="meta">← 宣言の辺 ${{S.weightOf(parent, i)}}</span>` : "";
+      const seen = parent != null && S.dist(i) <= S.dist(parent) ? '<span class="seen">上にも出る</span>' : "";
+      return `<li data-i="${{i}}"><button class="tg" aria-expanded="false" aria-label="開く" ${{k.length ? "" : "disabled"}}>${{k.length ? "▸" : "・"}}</button>${{S.label(i)}}${{w}}${{seen}}</li>`;
+    }}
+    function draw() {{
+      const S = L[level];
+      const roots = customRoot != null ? [customRoot] : S.roots();
+      treeEl.innerHTML = "<ul>" + roots.map(i => li(i, null)).join("") + "</ul>";
+      // 根は一段開いておく
+      treeEl.querySelectorAll(":scope > ul > li > .tg").forEach(b => {{ if (!b.disabled) toggle(b); }});
+    }}
+    function toggle(btn) {{
+      const item = btn.parentElement, i = +item.dataset.i, open = btn.getAttribute("aria-expanded") === "true";
+      if (open) {{ item.querySelector(":scope > ul")?.remove(); btn.setAttribute("aria-expanded", "false"); btn.textContent = "▸"; return; }}
+      const ks = L[level].kids(i);
+      const ul = document.createElement("ul");
+      ul.innerHTML = ks.slice(0, 400).map(j => li(j, i)).join("") + (ks.length > 400 ? `<li class="meta">ほか ${{ks.length - 400}}</li>` : "");
+      item.appendChild(ul); btn.setAttribute("aria-expanded", "true"); btn.textContent = "▾";
+    }}
+    treeEl.addEventListener("click", e => {{ const b = e.target.closest(".tg"); if (b && !b.disabled) toggle(b); }});
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {{
+      document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === t)));
+      level = t.dataset.level; customRoot = null; rootIn.value = ""; fillList(); draw(); }}));
+    onlyNew.addEventListener("change", draw); hideInst.addEventListener("change", draw);
+    rootIn.addEventListener("change", () => {{ const i = nameIndex[level].get(rootIn.value.trim());
+      if (i != null) {{ customRoot = i; draw(); }} }});
+    document.getElementById("root-reset").addEventListener("click", () => {{ customRoot = null; rootIn.value = ""; draw(); }});
+    fillList();
+    draw();
+  }}
+  const imps = await load("imports.json");
+  setup("imps", imps, r => r.from + " " + r.to, (r, v) => r.kind === v,
+    r => `<tr><td><code>${{esc(r.from)}}</code></td><td><code>${{esc(r.to)}}</code></td><td>${{esc(r.kind)}}</td><td>${{esc(r.decl_edges)}}</td></tr>`);
+}})();
+</script>
+"""
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
