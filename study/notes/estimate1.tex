@@ -320,6 +320,48 @@ $f$ の係数 & 複素数で、すべての共役の和が $B$ 以下（\lean{Is
 
 \interp 積公式で言えば、同じ一つの代数的な量（持ち上げの核の jet、(A)）の、無限素点の側を ① が、有限素点 $p$ の側を ③ が測っている。どちらも (B)（一変数の CM テータ関数の積）に頼るのは、一変数なら分かることがあるから：① では共役をとる操作（CM の主定理）、③ では $p$ 進の展開（正規形）。ただし ① で (B) に頼るのは共役の計算の所だけで、評価そのものは (A) のまま行う。③ は評価そのものを (B) の側（正規形）で行うので、任意の標準データを (B) で書く辞書が要る。
 
+\section{問い：① の書き換えと、共役の計算と大きさの評価}
+
+\textbf{問い}（人間の著者から）：① でも別のテータ関数に書き換える話はするが、それは ③ とは違うやり方で、書き換えた結果も別のものか。jet の評価と共役の計算の両方をしなければならず、大きさの評価は書き換えずに行う。自己同型で写したものの共役の計算とは、それと元のものとの関係を計算することか。共役したものの大きさも評価する必要があり、その関係が CM を使って書ける、ということか。
+
+\textbf{答え}：その理解でよいと読める（コードの依存と主張で確かめた。言い換えの部分は \interp を含む）。
+
+\subsection{(1) 書き換えのやり方と結果は ③ と違う}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & ③（辞書） & ①（\lean{exists_isThetaProduct}） \\
+\midrule
+書き換えるもの & 評価したい標準データそのもの（任意のもの） & 全体（\lean{finitePart}）を平行移動で張る、生成元の一つのベクトル $F$ だけ \\
+結果 & $\mathbb{C}_p$ で、テータ積 $\times$ 整な級数 & $\mathbb{C}$ で、ちょうど CM テータ関数の積（余りの因子なし） \\
+その後 & テータ積の側で付値を数える（正規形） & 評価したい $f$ 自身は書き換えない。$F$ の積の形は共役の計算にだけ使う \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{(2) ① の二つの仕事：共役の計算（関係）と、大きさの評価}
+① で欲しいのは、すべての $\sigma$ について $|\sigma(f \text{ の jet})|$ の上界。
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \textbf{共役の計算＝関係を求める}（第 4 段、\lean{exists_isJetConjugation}）：$\sigma(f \text{ の jet}) = (\Lambda f \text{ の jet})$ という関係を作る。$\Lambda f$ はまた (A) の種類のベクトル（平行移動の点を $b$ 倍し、尺度を jetScale から $t$ に変える）。この関係を作るのに CM を使う。
+\begin{itemize}
+\item $F$ のテータ関数は CM 曲線のテータ関数の積（\lean{IsThetaProduct}）。
+\item CM の主定理（\lean{complex_multiplication_theta}）：$\sigma$ は CM テータ関数の平行移動のテイラー級数を、\textbf{共役な曲線}のテータ関数の平行移動のテイラー級数に移す。
+\item だから「$F$ の平行移動の jet」の $\sigma$ 共役は「$F'$ の平行移動の jet」（$F'$ は共役な曲線のテータ積、平行移動の点は $B(\sigma)$ 倍）になる（\lean{exists_isJetConjugate_translates}）。
+\item $F$ の平行移動は \lean{finitePart} を張るので、線形に延ばして $\sigma$ 半線形な $\Lambda$ が決まる。
+\end{itemize}
+\item \textbf{大きさの評価＝書き換えずに行う}（第 3 段、\lean{norm_jet_translate_le}）：右辺の $\Lambda f$ の jet は本物のテータ関数の jet なので、ガウス積分（フォック模型）によるコーシーの評価が使える。(B) の形は使わない。
+\end{enumerate}
+
+\subsection{(3) 共役したものの大きさも評価が要る}
+コーシーの評価では、被積分関数に $\Lambda f$ の値が入るので、その大きさが要る。これが第 4 段の \lean{IsJetConjugation.norm_map_intVacuum_le}（$|\Lambda(\varrho(x)\,\omega(g)\,\theta^\circ)(y)| \le \exp(c_P(q_1|n|+1)^2)$）で、二つを組み合わせる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{スカラーの大きさ（代数）}：$\Lambda$ は整な真空 $\theta^\circ$ を「スカラー $a$ $\times$ 動かした単位の真空」に移す（\lean{exists_map_schrodingerOp}）。$\Lambda\theta^\circ$ の有限点での値は $\theta^\circ$ の値の $\sigma$ 共役（\lean{map_apply_finVec}）なので、$|a|$ は $\theta^\circ$ の値の共役の大きさ（\lean{norm_gal_intVacuum_le}）で抑えられる。$\theta^\circ$ の値は代数的な数で、共役が $\exp(C q_1^2)$ 以下であることは、$\theta^\circ$ の尺度 \lean{vacuumScale} を作るときに保証してある（\lean{IsVacuumScale}）。その証明にもテータ積と CM が使われる（\lean{exists_mul_vacElem_integral_bounded}）。
+\item \textbf{真空の値の大きさ（解析）}：動かした真空の値は、格子の上のガウス関数の和に書いて、詰め込みの評価で抑える（\lean{norm_omega_vac_le}）。
+\end{itemize}
+
+\interp まとめると、CM は「$\sigma$ をかけたもの」と「元と同じ種類の別のテータ関数」を結ぶ関係を与える。その関係のおかげで、任意の（連続でない）$\sigma$ についても、元のときと同じ解析の評価（ガウス積分）が使える。共役したものの大きさは、関係の中に現れるスカラー（代数：値の共役）と真空の評価（解析）で抑える。$\sigma$ が恒等写像なら $\Lambda$ は恒等で、評価はガウス積分だけになる。
+
 \section{四つの段のつながり}
 
 \begin{center}
