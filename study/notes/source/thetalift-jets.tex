@@ -241,22 +241,6 @@
 
 \section{$X$ と $Y$：回り道の正体}
 
-\paragraph{四角形とシーソー恒等式。}
-\[
-\begin{array}{ccc}
-X_0 \text{ の形式} & \xrightarrow{\ \text{上の鎖（定値）}\ } & X_m \text{ の形式} \\[2pt]
-\Big\downarrow \mathcal{P}\ (\text{ポアンカレ級数}) & & \Big\downarrow \text{制限} \\[2pt]
-Y_0 \text{ の形式} & \xrightarrow{\ \text{下の鎖 } \Theta_\xi\ } & Y_m \text{ の形式}
-\end{array}
-\]
-シーソー恒等式は、この四角形が定数倍を除いて可換だという主張（\src{New/UpperBound/Seesaw/SeesawIdentity.lean} の注釈：源の形式 $\varphi$ の定値の鎖を制限したものは、$\varphi$ にもひねりにもよらない $0$ でない定数倍で、$\varphi$ のポアンカレ級数の不定値の鎖に等しい）。
-\begin{itemize}[leftmargin=*,nosep]
-\item 格子を定義するのは、下の辺（$Y$ の鎖）。
-\item 「回り道」は、左下から右下へ直接行かずに、左上 $\to$ 右上 $\to$ 右下と回る道。
-\end{itemize}
-
-\paragraph{なぜ回り道をするか。}下の鎖は不定値の群の間の持ち上げで、保型形式は有限個の値では決まらず、持ち上げは本当の積分になる。「核の成分が jet で、有限和になる」という仕組みは、定値の群でしか使えない。だから上界では、定値の上の鎖に移してから jet で評価する。
-
 \paragraph{jet が出てくる仕組みは、上と下で違う。}
 \begin{itemize}[leftmargin=*]
 \item \textbf{上の道}（$X$ の鎖）：有限和。核の行列の成分が jet で、鎖は行列の積。

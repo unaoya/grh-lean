@@ -929,22 +929,6 @@ GUIDE の用語集では、jet は「$P(\partial)F(0)$、テータ関数のテ�
 上界も下界も、目標の形式 $y$ そのものではなく、テータの鎖で\textbf{定値群に移したもの} $\Theta y$ について述べる（格子の定義がそうなっている）。目標の形式の空間は「添字の空間」で、測るのはいつも移した先。
 
 
-\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-$t$ を $X_0$ 上の形式の値の線形形式、$g$ を $U(Y_0)$ のアルキメデス的な点とする。$0$ でない数 $c$ があって、どのひねり $\vartheta$ にも鎖のデータ $\Psi$ があり、すべての分岐した源の形式 $\varphi$ について
-\[
-  \Theta_\vartheta^{\mathrm{lower}}(\mathcal{P}\varphi) = c\cdot \mathrm{compositeLift}_\vartheta^\Psi(\varphi) .
-\]
-ここで $\mathcal{P}$ は $X_0$ 上の形式から $Y_0$ 上の形式へのポアンカレ写像、右辺は定値空間の鎖 $X_0 \to X_1 \to \dots \to X_m$（データ $\Psi$）を $Y_m$ に制限したもの。
-\end{theorem}
-\leanat{New/UpperBound/Seesaw/SeesawIdentity.lean:624}
-\begin{Verbatim}
-theorem seesaw_identity {P : Parameters} {D : Data P}
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
-    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
-      ∀ φ : D.ramifiedSourceForms,
-        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by
-\end{Verbatim}
-
 \begin{center}
 \small
 \begin{tabular}{lll}

@@ -160,12 +160,7 @@ A(a) の依存に ③ が入るのは、$\mathrm{err}_p$ が定理~\ref{thm:err}
 \section{持ち上げとは何か}\label{sec:lift}
 
 
-\paragraph{上界で使う持ち上げ。}
-\begin{itemize}[leftmargin=*]
-\item \textbf{制限した鎖}（\lean{restrictedChain}）：$m$ 本の鎖の組み合わせのあと、$X_m$ から $Y_m$ に制限する（\lean{restrictToY}：点 $\mathrm{diag}(h, 1)$ に制限し、分岐の行列を当て、$\prod_\tau\tau(\bar\pi)^{-n_\tau}$ を掛ける）。
-\item \textbf{合成持ち上げ}（\lean{compositeLift}）：二重の持ち上げの鎖を、貼り合わせたテンソルをデータにして作り、$Y_m$ に制限したもの。弱い鎖のデータの制限した鎖に書き直せる（\lean{exists_isWeakChainDatum_compositeLift_eq}）。
-\item \textbf{シーソー}：下の鎖（$Y_0 \to Y_m$）の持ち上げをポアンカレ級数に当てたものが、合成持ち上げに等しい（\lean{exists_lowerChain_poincare_eq}）。A(a)・A(b) はこの等式で、目標の形式の大きさと整除性を合成持ち上げの言葉に直す。
-\end{itemize}
+（この節の内容は、新しい文書の 2 章と 3 章に移した。）
 
 \section{③ の側の橋}\label{sec:bridge}
 
