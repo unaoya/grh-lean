@@ -986,7 +986,118 @@ $\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1|n'\times n|+1)^
 
 
 \subsection{無限素点：② 大きさ ＝ $L$ 値}\label{sec:e2}
-\todo{主張。正規化、ガロア共役、ラリスの内積公式。$s_\infty$ の出どころ（hook 数と尺度）。}
+
+$U(1)$ からの階数 $1$ の持ち上げ（\ref{sec:threekinds} の (3b)）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。この節は、古い文書に元が無いので、Lean の主張と注釈から書く（\src{New/OneLift/HeckeValues}）。証明の中身は読んでいない。
+
+\subsubsection{対象：組 $(\nu, z)$ の持ち上げ}
+
+\begin{definition}[組]\label{def:pair}
+\textbf{組} $p = (\nu, z)$ とは、整数 $z$（$1 \le z \le t$）と、$U(1)$ のアデールの保型指標 $\nu$ の組で、$\nu$ の重さが $-c$（$c : \Phi \to \mathbb{N}$、各無限素点 $\tau$ で $z \le c(\tau) \le 4b$）、tame な部分が選んだ素点（$\pi_M$ を割る素点）の外で自明なもの。
+\end{definition}
+\leanat{New/Derivatives/Field/ChosenPlaces.lean:272}（\lean{CriticalPair}。$c$ は \lean{negWeight}）
+\begin{itemize}[leftmargin=*]
+\item \textbf{持ち上げる先}：階数 $n = 2z$ の標準の定値空間。$z \ge 2$ を仮定する（\lean{HasLiftRank}）。
+\item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本だけの図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $J = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
+\item \textbf{正規化していない持ち上げ} $\varphi_0$（\lean{LValueData.trivialLift}、\src{CharacterLift.lean:248}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのデータ（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
+\item \textbf{正規化した持ち上げ} $\varphi$（\lean{CriticalPair.trivialLift}、\src{CharacterLiftNorm.lean:100}）：
+\[
+  \varphi = c_P^{\,n}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{J}\cdot\varphi_0 .
+\]
+$c_P^{\,n}$ は真空を整にする定数（\ref{sec:weil}）、$\bar\pi_M\cdot\mathrm{jetScale}$ は微分の尺度（上界の鎖の核の尺度と同じ。例~\ref{ex:liftkernel}）で、微分の階数の和 $J$ だけ掛ける。
+\item \textbf{空の行を持つ組}（\lean{HasEmptyRow}）：すべての $\tau$ で $c(\tau) = z$、つまり行の長さがすべて $0$ の組。微分を取らない場合。
+\end{itemize}
+$\varphi$ の値は、ワイル加群（各素点で対称冪 $\mathrm{Sym}^{\ell_\tau}$）のベクトルで、成分は、ブロックのデータのテータ関数を、素点 $\tau$ の変数について $\ell_\tau$ 階微分した jet の、類の上の有限和である。
+
+\subsubsection{主張}
+
+\begin{theorem}[②、階数 $1$ の持ち上げのノルムの共役の大きさ]\label{thm:e2}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$n = 2z \ge 4$ のすべての組 $p = (\nu, z)$ について、ひねり無しの正規化した持ち上げ $\varphi$ は
+\[
+  \log\bigl|\sigma\bigl(\|\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
+\]
+を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
+\end{theorem}
+\leanat{New/OneLift/HeckeValues/AlgebraicPartSize.lean:338}
+\begin{Verbatim}
+lemma New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize
+    {P : Parameters} (D : Data P) (n : Type)
+    [Fintype n] [DecidableEq n] (σ : Gal(ℂ/K P)) :
+    ∃ c : ℝ, ∀ (p : D.CriticalPair) (H : p.HasLiftRank n), ∃ r : ℝ,
+      -(4 * D.f) ≤ r ∧
+      (p.HasEmptyRow n → r ≤ 4 * D.f) ∧
+      log ‖σ (‖trivialLift H TameChar.one‖ ^ 2)‖ = c + r + ∑ τ : D.Φ,
+        D.jetSize (p.negWeight τ - p.z) := by
+\end{Verbatim}
+\begin{itemize}[leftmargin=*]
+\item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
+\item 右辺の主な項は、行の長さ $\ell_\tau = c(\tau) - z$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
+\item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
+\end{itemize}
+
+\paragraph{使い方：定数を消して、高さの上界にする。}下界で使うのは、\textbf{主な組}（\lean{IsMainPair}、\src{New/Determinant/Twist/FitTwists.lean:124}。鎖の $j$ 本目の持ち上げに対応する組で、$m < z \le r$、$w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$）である。
+\begin{itemize}[leftmargin=*]
+\item 主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にある（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。つまり \textbf{短い行}（\ref{sec:weight}）である。長い行（長さ $a$）は、ここには現れない。
+\item 定理の定数 $c_\sigma$ は未知だが、同じ階数の、空の行を持つ組と比べると消える。空の行を持つ組のほうは、整数性と、共役の大きさの上界（\lean{norm_map_integralAlgebraicPart_le}。一つの核の値の評価に ① を使う）が分かっている。
+\item 結果：主な組の $\|\varphi\|^2$ の高さ（\lean{HeightLe}。すべての共役の大きさと、すべての素数での付値を合わせた量）は
+\[
+  \frac{fa(\log b)^3}{mk} - \sum_\tau s_\infty\bigl(w(\tau)\bigr)
+\]
+以下（\lean{heightLe_norm_trivialLift_sq}、469 行）。
+\end{itemize}
+右辺の $-\sum_\tau s_\infty(w(\tau))$ が、主項 $\mathrm{main} = mk\sum_\tau(s_\infty - s_{\mathrm{fin}})(w(\tau))$ の大きさの部分 $s_\infty(w(\tau))$ を、下界の側で与える（$m$ 本の持ち上げ、$k$ 個の方向について集めると $mk$ 倍になる。6 章）。なお、下界が ① に依存する道の一つは、ここ（空の行を持つ組の核の値の評価）である。
+
+\subsubsection{証明の三つの部品}
+
+主張の証明は、次の三つを合わせる（同じファイル）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{正規化}（\lean{norm_trivialLift_sq_eq_mul_inner}、193 行）：$A = \mathrm{jetScale}^J\cdot\varphi_0$ と置くと
+\[
+  \|\varphi\|^2 = \bigl|c_P^{\,n}\bigr|^2\cdot M^J\cdot\langle A, A\rangle .
+\]
+$M^J$ は、$\bar\pi_M$ の絶対値の二乗が $M$ であることから出る。
+\item \textbf{ガロア共役}（\lean{exists_norm_map_inner_trivialLift_eq_mul}、220 行）：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ について、正の定数 $a$ があって
+\[
+  \bigl|\sigma\langle A, A\rangle\bigr| = \Omega^{-J}\cdot a\cdot\|\varphi_0'\|^2 .
+\]
+$\varphi_0'$ は、\textbf{共役な指標}（有限の点での値が $\sigma(\nu)$ で、行の長さを $\sigma$ による素点の置換で並べ替えたもの）の、正規化していない持ち上げ。中身は「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}、\src{CharacterLift.lean:733}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。
+\item \textbf{$L$ 値}（\lean{exists_log_norm_inner_trivialLift_eq}、284 行）：ひねり無しのとき、定数 $c$ があって
+\[
+  \log\|\varphi_0\|^2 = c + r + \sum_\tau\log(\ell_\tau!),\qquad -4f \le r\ \ (\text{行がすべて空なら } r \le 4f).
+\]
+\end{enumerate}
+合わせると、$\log j!$ は 3 から、$j\log M$ は 1 から、$-j\log\Omega$ は 2 から出て、$s_\infty(j) = \log j! + j\log(M/\Omega)$ になる。
+
+\paragraph{3 の中身：Rallis の内積公式。}持ち上げのノルムの二乗は、六つの因子の積である（\lean{LValueData.inner_trivialLift_self_eq_L}、\src{CharacterLiftNorm.lean:569}）。階数を $n = 2k$（$k > 1$）として
+\[
+  \|\varphi_0\|^2 = C\cdot\prod_{w\,:\,\text{選んだ素点}}(q_w - 1)\cdot\mathrm{hook}\cdot\dim\cdot L(k)\cdot N(Q)^{n-1}.
+\]
+\begin{itemize}[leftmargin=*]
+\item $C$：二つの群の体積の積を、$\zeta_F(2k)$（$F$ は $E$ の最大の実部分体）で割ったもの。$0$ でない。
+\item $\mathrm{hook}$：重さの\textbf{フック数}（最高ウェイトの多項式の、フォック模型での自分自身との対）。一本の行だけの重さでは $\prod_\tau \ell_\tau!$（\lean{hookNumber_eq_prod_factorial}）。\textbf{$\log j!$ はここから来る。}
+\item $\dim$：値の空間（ワイル加群）の次元。
+\item $L(k)$：ヘッケ指標 $x \mapsto \nu(x/\bar x)^{-1}$ の $L$ 関数の、$s = k$ での値（選んだ素点とひねりの素点、その共役での因子を除く）。
+\item $N(Q)$：ひねりの素点のノルムの積（ひねり無しなら $1$）。
+\end{itemize}
+$L$ 値は $k \ge 2$、つまりオイラー積が絶対収束する所でだけ使う。そこではオイラー積の対数の絶対値が抑えられ（Lib \lean{eulerProd_ne_zero_and_abs_log_norm_le}）、それが有界な項 $r$ になる。関数等式や解析接続は、ここでは使わない。$r$ の上からの評価が空の行のときだけなのは、次元 $\dim$ の対数が、行が空でなければ有界でないから。
+
+\paragraph{使っている既知の結果（注釈による）。}
+\begin{itemize}[leftmargin=*]
+\item 内積公式：Lib \lean{SiegelWeil.IsSharp.petersson_lift_eq_integral}（\src{Lib/SiegelWeil/RallisInner/SharpData.lean}。二重化による Rallis の内積公式。注釈の出典は Rallis 1987、J.-S.~Li 1992）。持ち上げのペテルソンノルムを、局所の積分の積で書く。
+\item 階数 $1$ での局所の積分の和が、$L$ 値をオイラー積で割ったものになること（Lib \lean{vacuumSum_eq_L_div_eulerProd}）。
+\item 注釈は全体を「CM 体の臨界的なヘッケ $L$ 値は、$U(1)$ からのテータ持ち上げのノルムの二乗」という既知の型の結果とし、出典に Shimura 1975、方法に T.~Yang 1997、Harris--Li--Skinner 2005、Finis 2006 を挙げる。この形式化が文献の主張と正確に一致するかは、確かめていない。
+\end{itemize}
+
+\subsubsection{テータ関数との関係、① との違い}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{どのテータ関数か}：ヴェイユ表現の側（\ref{sec:thetas} の (A)）。階数 $1$ の空間から階数 $n$ の空間への $\mathrm{Hom}$ の上の、ブロックのデータ (A3) のテータ関数。持ち上げの値は、その jet の有限和。
+\item \textbf{(B) の使い方}：部品 2 のガロア共役の計算にだけ使う（関係 1）。② の依存の閉包には、① の第 4 段の jet のガロア共役（\lean{exists_isJetConjugation}）と CM の主定理が入り、辞書と正規形は入らない（依存を調べて確かめた。HTML の節「② の証明の構造」）。
+\item \textbf{① との違い}：① は、一つの核の一つの値について、ガウス積分で上から抑える。② は、持ち上げ全体のノルム（類の上の和の、内積）について、内積公式で値そのものを求める。一つ一つの jet の大きさの下界ではない。
+\item \textbf{jet と $L$ 値の結びつき}：左辺 $\|\varphi\|^2$ は jet の有限和の内積で、右辺は $L$ 値と階乗と周期。これが、下界で「体積の比を $L$ 値に直し、$L$ 値を jet の大きさと比べる」ことを可能にする（6 章）。
+\end{itemize}
+
+\interp ① と ② を合わせると、短い行の長さ $\ell$ について、$\ell$ 階の jet の大きさの目安 $s_\infty(\ell)$ は、上からも（①）、持ち上げのノルムの形では下からも（②）正しい。主項 main の大きさの部分 $mk\sum_\tau s_\infty(w(\tau))$ が上界と下界で同じ値になって消えるのは、このためと読める（7 章）。
+
 
 \subsection{有限素点：⓪ 正規形}\label{sec:normalform}
 
