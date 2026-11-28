@@ -86,31 +86,12 @@ $\operatorname{Re}s>1$ で
   \sum_{n\ge1}\frac{\chi(n)\Lambda(n)}{n^{s}} = -\frac{L'(s,\chi)}{L(s,\chi)}.
 \]
 
-\begin{definition}[チェビシェフ関数、\lean{Chebyshev.psi}]\label{def:chebyshev}
+\begin{definition}[チェビシェフ関数と、算術級数のチェビシェフ関数、\lean{Chebyshev.psi}]\label{def:chebyshev}\label{def:chebyshev-ap}
 実数 $x \ge 1$ に対し
 \[
   \psi(x) = \sum_{n\le x}\Lambda(n)
 \]
-とおく。素数べき $p^k \le x$ を、重み $\log p$ で数えたものである。
-\end{definition}
-\par\smallskip\noindent{\small Lean の場所：Mathlib（\texttt{Mathlib/NumberTheory/Chebyshev.lean}）。}
-
-素数定理は
-\[
-  \psi(x) \sim x \qquad (x \to \infty)
-\]
-と述べられる。
-
-\paragraph{ゼータ：素数全体。}
-素数定理により、$\psi(x)$ の主項は $x$。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
-\[
-  \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
-\]
-
-\paragraph{ディリクレ：算術級数の中の素数。}
-
-\begin{definition}[算術級数のチェビシェフ関数]\label{def:chebyshev-ap}
-正の整数 $q$、$q$ と互いに素な整数 $a$、法 $q$ のディリクレ指標 $\chi$、実数 $x \ge 1$ に対し
+とおく。素数べき $p^k \le x$ を、重み $\log p$ で数えたものである。また、正の整数 $q$、$q$ と互いに素な整数 $a$、法 $q$ のディリクレ指標 $\chi$ に対し
 \[
   \psi(x;q,a) = \sum_{\substack{n\le x\\ n\equiv a \bmod q}}\Lambda(n),
   \qquad
@@ -118,7 +99,19 @@ $\operatorname{Re}s>1$ で
 \]
 とおく。
 \end{definition}
+\par\smallskip\noindent{\small Lean の場所：$\psi(x)$ は Mathlib（\texttt{Mathlib/NumberTheory/Chebyshev.lean}）。}
 
+\paragraph{素数定理とリーマン予想。}
+素数定理は
+\[
+  \psi(x) \sim x \qquad (x \to \infty)
+\]
+と述べられる。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
+\[
+  \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
+\]
+
+\paragraph{算術級数の素数定理と GRH。}
 算術級数の素数定理は
 \[
   \psi(x;q,a) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
