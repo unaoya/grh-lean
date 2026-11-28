@@ -224,6 +224,7 @@ def main(datadir, outdir):
         deduction_md=rd("data", ed, "deduction-layer.md"),
         jet2bounds_md=rd("data", ed, "jet-to-bounds.md"),
         jetgraph_md=rd("data", ed, "jet-estimates-graph.md"),
+        nfusers_md=rd("data", ed, "normal-form-users.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -707,6 +708,9 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="jetgraph"><h2>jet の評価の証明の依存</h2>
 <p class="lead">jet の四つの評価それぞれの証明の依存（New の部分）{TAG['der']}（<code>study/tools/jet_estimates_graph.py</code>）。閉包の New の宣言が 80〜676 個あり、宣言ごとの図では読めないので、モジュール単位の図（推移的な辺を省き、フォルダで枠をまとめた）と、評価の証明が直接使う定理の表にした。図の二重枠は評価そのもののモジュール、丸は証明の中で使う別の評価のモジュール、括弧の数はモジュールの中で閉包に入る宣言の数。Lib は数だけ。</p>
 <div class="md">{md_block(c['jetgraph_md'].split(chr(10), 2)[-1])}</div>
+<h3>⓪ 正規形を使う評価 {TAG['der']}</h3>
+<p class="lead">正規形・フロベニウス合同のモジュールにある宣言ごとに、それを閉包に含む評価を調べた（<code>study/tools/normal_form_users.py</code>）。①・②は正規形の宣言を一つも使わず、⓪ と共有するのはデータ・体・素点の定義だけ。③・③′・④ は ⓪ の閉包を丸ごと含む（両版）。⓪ は分解しない素数での p 進の主張なので、p 進の整除性を数える ③・④ に要り、アルキメデス的な大きさを測る ①・② には要らない {TAG['ai']}。正規形の正確な主張は <code>study/notes/normalform.pdf</code>。</p>
+<div class="md">{md_block(c['nfusers_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jet2bounds"><h2>jet の評価から上界・下界へ</h2>

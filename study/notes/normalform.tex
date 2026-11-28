@@ -1,0 +1,242 @@
+% 正規形（⓪）の主張：テータ積を、分解しない素数で「整な級数 × 結合の級数の指数関数」に書く
+% コンパイル：このフォルダで latexmk normalform.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean（\src{#1}）：}}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+
+\title{テータ積の正規形\\[2pt]\large 分解しない素数での主張（grh と grh-compact）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年11月28日}
+
+\setcounter{secnumdepth}{0}
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
+
+\medskip
+jet の評価の準備 ⓪（\texttt{study/notes/outline-jet.pdf} の第 1 部）である「テータ積の正規形」の\textbf{主張だけ}をまとめる。証明はこの文書では扱わない。主張は grh（\src{grh/src}、コミット \lean{72fead1}）の Lean のコードから写し、記号は docstring に従った。compact 版の主張は最後の節で比べる。「\interp」の所は私の理解で、確かめていない。
+
+\tableofcontents
+
+\section{設定と記号}
+
+\begin{itemize}[leftmargin=*]
+\item $d \equiv 7 \pmod 8$ は素数、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K(n) = (n/d)$（ルジャンドル記号）。$E = K(\zeta_{q_1})$ は 1 の $q_1$ 乗根を添えた CM 体で、$E$ の無限素点の集合 $\Phi$ は $\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される。
+\item $p$ は $K$ で\textbf{分解しない}素数（$\chi_K(p) \ne 1$）：惰性（$\chi_K(p) = -1$）か分岐（$p = d$）。
+\item $\pi_p$：惰性なら $p$、$p = d$ なら $\sqrt{-d}$（\lean{piPrime}）。$q_p$：惰性なら $p^2$、分岐なら $p$（\lean{primeNorm}。$p$ の上の $K$ の素イデアルのノルム）。
+\item $\iota_p : \mathbb{C} \to \Cp$ は固定した埋め込み（\lean{PadicPlace p}）。$\cO = \{x \in \Cp : |x| \le 1\}$ は $\Cp$ の整数環（\lean{valRingCp p}）。$|p| = p^{-1}$ と正規化する。係数が $\cO$ に入る冪級数を\textbf{整}と言う。
+\item $C$ は $K$ の整数環で CM を持つ複素格子、$\theta$ はその\textbf{テータ関数}：シグマ関数を位数 2 の点 $t$ でひねって平行移動し、$\theta(0) = 1$ と正規化したもの。$y$ は曲線の座標 $y(z) = (\wp'(z+t) - a_1 x(z))/2$（$x(z) = \wp(z+t) - \wp(t)$）。$\theta$ のテイラー級数を $\iota_p$ で $\Cp$ の係数に読む（\lean{taylorVia}）。
+\item 変数は $z = (z_{(\tau, c)})$、$(\tau, c) \in \Phi \times n$（$n$ は有限集合）。
+\item \textbf{恒等の分解}（\lean{IsResolution}）：$E^n$ のベクトル $u_j$（$j \in J$）と重複度 $m_j \in \mathbb{N}$ で、$z = \sum_j m_j\,(u_j^\dagger z)\,u_j$。ここで $u^\dagger z = \sum_{(\tau,c)} \overline{\tau(u_c)}\, z_{(\tau,c)}$ は一次形式。$u_j$ の成分は $p$ の上のすべての素点で整（\lean{IsIntegralAbove}）とする。
+\item \textbf{テータ積}（\lean{thetaProd}）：$\Theta(z) = \prod_j \theta(u_j^\dagger z)^{m_j}$。$\cO[[y(u_j^\dagger z)]]$ は、$y(u_j^\dagger z)$ たちの整な冪級数の環（\lean{multiSeriesRing}）。
+\end{itemize}
+
+\section{正規形の材料}
+
+\begin{definition}[相手と指数の集合]
+$I_p^\circ$（\lean{partnerExponents}）は、$p$ が惰性なら奇数全体、$p = d$ ならすべての $e \ge 0$。素点 $\tau$ と $e \in I_p^\circ$ について、$\tau$ の\textbf{相手}は $\tau' = -p^e\tau$：$-p^e$ の $(\mathbb{Z}/q_1)^\times$ の類が名指す素点を $\tau$ に掛けたもの（\lean{Parameters.partner}）。
+\end{definition}
+
+\begin{definition}[結合と、その和]
+\[
+  \Gamma_e = \sum_{(\tau, c)} z_{(\tau,c)}^{\,p^e}\, z_{(\tau', c)}
+  \qquad(\tau' = -p^e\tau),
+\]
+（\lean{coupling}）。整数係数の多項式。整な数の族 $\lambda = (\lambda_{e j})_{e, j \ge 0}$（$\lambda_{ej} \in \cO$）について
+\[
+  \Xi_\lambda = \sum_{e \in I_p^\circ} \sum_{j \ge 0} \lambda_{e j}\, \Gamma_e^{\,p^j}
+\]
+（\lean{couplingSum}）。これも整な冪級数。
+\end{definition}
+
+\begin{definition}[$\varpi$ の大きさと、$c_\varpi$]
+$\rho_p = v(\pi_p)/(q_p - 1)$（\lean{varpiValuation}）：惰性なら $1/(p^2 - 1)$、$p = d$ なら $1/(2p - 2)$。$|\varpi| = p^{-\rho_p}$ を満たす $\varpi \in \Cp$ について
+\[
+  c_\varpi = \varpi^{p+1}/p .
+\]
+\end{definition}
+
+\begin{definition}[正規形]\label{def:nf}
+冪級数 $F$ が、$I_p^\circ$、相手の規則、$\varpi$、$\lambda$ について\textbf{正規形を持つ}（\lean{HasNormalForm}）とは、整な冪級数 $W$ があって
+\[
+  F(\varpi z) = W(z)\cdot \exp\bigl(c_\varpi\, \Xi_\lambda(z)\bigr)
+\]
+となること。
+\end{definition}
+\leanat{New/Derivatives/Divisibility/NormalForm.lean:47}
+\begin{Verbatim}
+def HasNormalForm (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p]) (l : ℕ → ℕ → valRingCp p)
+    (F : MvPowerSeries (Φ × c) ℂ_[p]) : Prop :=
+  ∃ W : MvPowerSeries (Φ × c) (valRingCp p),
+    F.rescale (fun _ : Φ × c ↦ ϖ) =
+      seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l))
+\end{Verbatim}
+
+\section{主張（grh）}
+
+\begin{theorem}[テータ積の正規形]\label{thm:nf}
+$p$ を $K$ で分解しない素数とする。次を満たす $\varpi \in \Cp$ と $\lambda_{ej} \in \cO$ がある。
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $|\varpi| = p^{-\rho_p}$。
+\item $p$ が惰性なら、奇数 $e$ について $\lambda_{e 0}$ は $\cO$ の単元。
+\item 任意の恒等の分解 $(u_j, m_j)$（$u_j$ は $p$ の上で整）と、任意の $H \in \cO[[y(u_j^\dagger z)]]$ について、$\Theta \cdot H = \prod_j \theta(u_j^\dagger z)^{m_j} \cdot H$ は（$I_p^\circ$、相手 $-p^e\tau$、$\varpi$、$\lambda$ について）正規形を持つ：
+\[
+  (\Theta H)(\varpi z) = W(z)\,\exp\Bigl(c_\varpi \sum_{e \in I_p^\circ}\sum_{j} \lambda_{ej}\,\Gamma_e(z)^{p^j}\Bigr),\qquad W\ \text{は整}.
+\]
+\end{enumerate}
+$\varpi$ と $\lambda$ は $p$（とデータ）だけで決まり、恒等の分解にも $H$ にもよらない。
+\end{theorem}
+\leanat{New/Derivatives/FormalGroup/ThetaProducts.lean:435}
+\begin{Verbatim}
+lemma exists_hasNormalForm (P : Parameters) (s : ℕ) [PadicPlace p] (hp : chiK P.d p ≠ 1) :
+    ∃ (ϖ : ℂ_[p]) (l : ℕ → ℕ → valRingCp p),
+    ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
+    (chiK P.d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) ∧
+    ∀ {n J : Type} [Fintype n] [DecidableEq n] [Fintype J] (u : J → n → P.E s) (m : J → ℕ),
+      IsResolution u m → (∀ (j : J) (i : n), IsIntegralAbove p (u j i)) →
+        ∀ H ∈ P.cmCurve.multiSeriesRing (daggerForms u),
+          HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l
+            (P.cmCurve.thetaProd (daggerForms u) m * H)
+\end{Verbatim}
+
+\paragraph{一変数の形。}定理~\ref{thm:nf} は、まず一つの曲線（一変数）で次を示してから、恒等の分解で多変数に広げる。
+\begin{proposition}[一つの曲線]\label{prop:one}
+$\varpi$（$|\varpi| = p^{-\rho_p}$）、$\Xi(0) = 0$ の整な級数 $\Xi$、整な級数 $W$、$\lambda_{ej} \in \cO$ があって、
+\[
+  \theta(\varpi z) = W(z)\exp\bigl(c_\varpi\, \Xi(z)\bigr),\qquad
+  \Xi(z) \equiv \sum_{e \in I_p^\circ}\sum_j \lambda_{ej}\bigl(z^{p^e} z\bigr)^{p^j} \pmod{\pi_p}.
+\]
+惰性なら、奇数 $e$ について $\lambda_{e0}$ は単元。
+\end{proposition}
+\leanat{New/Derivatives/FormalGroup/Exponent.lean:693} \lean{CMLattice.exists_exponent_tsum}
+
+一変数の $z^{p^e} z$ が、多変数では結合 $\Gamma_e$ になる。そのもとは次の合同式：$e \in I_p^\circ$ と $\alpha \in \cO_E$ について
+\[
+  \tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)} \pmod{\pi_p}\qquad(\tau' = -p^e\tau)
+\]
+（\lean{norm_pow_sub_conj_partner_le}、\src{ThetaProducts.lean:132}）。これで $\sum_j m_j (u_j^\dagger z)^{p^e}(u_j^\dagger z) \equiv \Gamma_e \pmod{\pi_p}$ になる（\lean{piPrimeInt_dvd_sum_linearSeries_sub_coupling}、同 239 行）。
+
+\section{各部分の $p$ 進の大きさ}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+もの & 主張 & 惰性（$q_p = p^2$） & 分岐（$p = d$） \\
+\midrule
+$\pi_p$ & & $|p| = p^{-1}$ & $|\sqrt{-d}| = p^{-1/2}$ \\
+$\varpi$ & $|\varpi| = p^{-\rho_p}$ & $p^{-1/(p^2-1)}$ & $p^{-1/(2p-2)}$ \\
+$c_\varpi = \varpi^{p+1}/p$ & & $p^{\,1 - 1/(p-1)}$（$> 1$） & $p^{\,(p-3)/(2p-2)}$ \\
+$c_\varpi\,\pi_p$ & $= p^{-1/(p-1)}$（\lean{norm_pow_succ_div_mul_piPrimeInt}） & $p^{-1/(p-1)}$ & $p^{-1/(p-1)}$ \\
+$\lambda_{ej}$ & 整（$\in \cO$） & 奇数 $e$ の $\lambda_{e0}$ は単元 & 主張に無い \\
+$\Gamma_e$ & 整数係数の多項式 & $e$ は奇数 & $e$ はすべて \\
+$W$ & 整な冪級数 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの（惰性なら $|\varpi^{p+1}| = p^{-(p+1)/(p^2-1)} = p^{-1/(p-1)}$、これを $|p| = p^{-1}$ で割る）。
+
+\paragraph{大きさが表すこと。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$W$ は整}。$F(\varpi z)$ の整でない部分は、すべて $\exp(c_\varpi \Xi_\lambda)$ に集まっている。
+\item \textbf{$c_\varpi$ は整でない}（$|c_\varpi| > 1$、$p \ge 3$ の惰性の場合）。だから $\exp(c_\varpi \Xi_\lambda)$ は一般には整でない。
+\item \textbf{$c_\varpi\pi_p$ は、指数関数の収束の境目にちょうどある}：$|c_\varpi\pi_p| = p^{-1/(p-1)}$。$|x| \le p^{-1/(p-1)}$ なら、$v_p(k!) \le (k-1)/(p-1)$ から $|x^k/k!| \le p^{-1/(p-1)} < 1$（$k \ge 1$）となり、$\exp(x\,G)$（$G$ は定数項の無い整な級数）は整になる。したがって、\textbf{$\Gamma_e$ の値が $\pi_p$ で割り切れる所では}、$\exp(c_\varpi\Xi_\lambda)$ は整になる。これが次の節の (1) の中身と思われる（解釈。証明は読んでいない）。
+\item \textbf{指数の中は $\pi_p$ を法として決まれば十分}：$\Xi$ を $\Xi + \pi_p G$ に変えても、$\exp(c_\varpi\pi_p G)$ は整なので $W$ に吸収できる。主張で $\Xi$ を $\pi_p$ を法としてしか決めていない（命題~\ref{prop:one}）のは、このため（次の節の (5)）。
+\item \textbf{$\lambda_{e0}$ が単元}であることは、整除性が実際に失われる（評価が鋭い）ことを示すのに使う（④）。
+\end{itemize}
+
+\interp $|\varpi| = p^{-\rho_p}$、$\rho_p = v(\pi_p)/(q_p - 1)$ は、高さ 2 の形式群（超特異な CM 楕円曲線）の、零でない $\pi_p$ 等分点の付値と同じ形をしている。$\varpi$ は、その形式群の自然な尺度と思われる。
+
+\section{正規形の性質と、それを使う評価}
+
+正規形から、次の性質が示されている（\src{New/Derivatives/Divisibility/NormalForm.lean}）。$S = I_p^\circ$ とする。
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{零錐の上の整数性}（\lean{HasNormalForm.norm_coeff_subst_le_one}）：$|c_\varpi\pi| \le p^{-1/(p-1)}$ とし、$Z_x$ を定数項の無い整な級数で、$e \le \log_p B$ の $e \in S$ について $\Gamma_e(Z)$ が $\pi$ で割り切れるとする。このとき $F(\varpi Z)$ の $B$ 次以下の係数は整。
+\item \textbf{代入}（\lean{HasNormalForm.exists_subst_eq_mul_expSubst}）：定数項の無い整な $Z$ について、$F(\varpi Z) = W'\cdot\exp\bigl(c_\varpi\,\Xi_\lambda(Z)\bigr)$（$W'$ は整）。
+\item \textbf{尺度の変更}（\lean{HasNormalForm.rescale}）：整な $\alpha$ について、$F(\alpha z)$ も同じ $\varpi$ で正規形を持ち、$\lambda_{ej}$ は $\alpha^{(p^e+1)p^j}\lambda_{ej}$ に変わる。
+\item \textbf{$\varpi$ の取り方}（\lean{HasNormalForm.exists_of_norm_eq}）：$|\varpi'| = |\varpi|$ なら、$\varpi'$ でも（別の $\lambda'$ で）正規形を持つ。
+\item \textbf{法 $\pi$ で十分}（\lean{HasNormalForm.of_dvd_sub}）：$|c_\varpi\pi| \le p^{-1/(p-1)}$ のとき、$F(\varpi z) = W\exp(c_\varpi\Xi)$（$W$、$\Xi$ は整、$\Xi(0) = 0$）で $\Xi \equiv \Xi_\lambda \pmod \pi$ なら、$F$ は正規形を持つ。
+\end{enumerate}
+
+依存グラフで、どの jet の評価がどれを使うかを調べた（grh。\src{study/tools/normal_form_users.py}）。
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & ③ jet の付値 $\ge s_{\mathrm{fin}}$ & ③′ 持ち上げ一本 & ④ 鋭さ & ①・② \\
+\midrule
+定理~\ref{thm:nf}（正規形の存在） & ○ & ○ & ○ & \\
+\quad (b) $\lambda_{e0}$ が単元 & & & ○ & \\
+(1) 零錐の上の整数性 & ○ & ○ & & \\
+(2) 代入 & ○ & ○ & ○ & \\
+(3) 尺度の変更 & ○ & ○ & ○ & \\
+(4) $\varpi$ の取り方 & & & & \\
+(5) 法 $\pi$ で十分 & \multicolumn{3}{c}{定理~\ref{thm:nf} の証明の中で使う} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+(b) は、③が使う所（\src{Derivatives/Vacuum/Divisibility.lean:180}）では捨てられ、④が使う所（\src{Derivatives/Sharpness/Cases.lean:253}）で使われる。(4) は主定理の閉包のどこでも使われていない。
+
+\section{compact 版の主張}
+
+compact では、正規形を一つの補題 \lean{thetaProducts_normal_form}（\src{New/Curve/ThetaProducts.lean:79}）にまとめ、grh の定理~\ref{thm:nf} と性質 (1) を合わせた形で述べる。
+\begin{theorem}[compact]
+$p$ を分解しない素数とする。$|\varpi| = p^{-\rho_p}$、$|\pi| = p^{(\chi_K(p) - 1)/2}$（つまり $|\pi| = |\pi_p|$）を満たす $\varpi$、$\pi$ があって、$r \le 1$ と、テータ積の族 \lean{Parameters.thetaProducts}（タイトなフレームに沿ったテータ関数の平行移動の積）のどの $\Theta$ についても：
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item すべての $B$ で、$\Theta$ は\textbf{零錐の上で整}（\lean{IsIntegralOnNullCone}）：定数項の無い整な $Z$ で、結合 $\sum Z_{(\sigma,c)}^{p^j} Z_{(-p^j\sigma, c)}$（$j \le \log_p B$、$j$ は奇数か $p = d$）が $p$ と $\pi$ を法として消えるなら、$\Theta(\varpi Z)$ の $B$ 次以下の係数は整。
+\item $p$ が惰性で $r = 1$ なら、$\Theta(\varpi z) = \exp(\kappa\Psi)\,V$ と書ける。ここで $|\kappa| = p^{1 - 1/(p-1)}$、$\Psi$、$V$ は整、$\Psi(0) = 0$。さらに $\Psi$ を剰余体に落としたものの偏微分 $\partial_x\Psi$ は、ちょうど単項式 $z_y^{p^j}$（$j$ は奇数、$-p^j y = x$）で単元の係数を持つ。
+\end{enumerate}
+\end{theorem}
+\paragraph{grh との対応。}
+\begin{itemize}[leftmargin=*]
+\item (a) は grh の性質 (1)（零錐の上の整数性）に当たる。compact は、正規形そのものではなく、その帰結を主張にしている。
+\item (b) の $\kappa$ は grh の $c_\varpi$ と同じ大きさ（惰性で $|c_\varpi| = p^{1-1/(p-1)}$）。$\Psi$ は $\Xi_\lambda$ に当たり、「$\partial_x\Psi$ が $z_y^{p^j}$ で単元の係数を持つ」は、grh の「$\lambda_{e0}$ が単元」と、結合 $\Gamma_e$ の形を合わせたものに当たる（解釈）。これは④（鋭さ）で使う。
+\item compact の $\pi$ は、grh の $\pi_p$ と同じ大きさで、存在だけを述べる。
+\end{itemize}
+
+\section{この文書で扱わなかったこと}
+\begin{itemize}[leftmargin=*]
+\item 証明：フロベニウス合同 $\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)$（\lean{exists_rescale_theta_eq_pow_mul_one_add_smul}）から一つの曲線の形（命題~\ref{prop:one}）を出す所、恒等の分解で多変数に広げる所。
+\item 性質 (1)--(3) の証明と、③・④ での使い方（jet の付値の勘定）。
+\end{itemize}
+
+\end{document}
