@@ -2599,8 +2599,12 @@ $c$ に $-m\cdot\mathrm{rem}$ が入っているのが要である。作った�
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{集合 $t$ を取る。}定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
-\item \textbf{族を作る。}定理~\ref{ub:thm:Aa}（A(a)）の短い保型形式 $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
-\item \textbf{この族の余体積の上界。}定理~\ref{ub:thm:Aa}（A(a)）により、どの $y_i$ も $\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ を満たす。補題~\ref{lem:hadamard} を $h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で使うと、族の余体積は
+\item \textbf{族を作る。}源の保型形式 $\varphi$ が\textbf{短い}とは、$\varphi$ が整で、\emph{すべての}像 $s\mathfrak{p}\varphi$（$s$ は有限群のすべての元）と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
+\]
+が成り立つことをいう。「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）である。定理~\ref{ub:thm:Aa}（A(a)）は、短い $\varphi$ が源の空間を張る、という主張である。そこで、短い $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
+\item \textbf{この族の余体積の上界。}どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で使うと、族の余体積は
 \[
   c = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
 \]
