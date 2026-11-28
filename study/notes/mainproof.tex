@@ -104,7 +104,7 @@ Alpöge の証明では、ある保型形式の空間（\textbf{目標の保型�
 \item 保型形式の\textbf{長さ}も、保型形式が\textbf{整}であることも、保型形式そのものではなく、\textbf{テータ持ち上げの鎖で移した先}で定義する。移した先は定値のユニタリ群の上の保型形式で、値が有限個なので、内積と整数性を素朴に扱える。
 \item 鎖には、\textbf{ひねり}（指標）を掛けたものが、たくさんある。長さは、ひねらない鎖で測る。整は、素数ごとに、許されるすべてのひねりの鎖で測る。
 \end{itemize}
-こうして作った格子（ひねり付きの格子。\ref{sec:lattice}）の体積を、上と下から挟む。
+こうして作った格子（ひねり付きの格子。定義~\ref{def:TL}）の体積を、上と下から挟む。
 \begin{itemize}[leftmargin=*]
 \item \textbf{上界}：短くて整な保型形式を、空間のほとんどを張るだけ作る。体積は小さい。
 \item \textbf{下界}：整な保型形式の族は、短すぎることができない。体積は大きい。
@@ -1669,14 +1669,75 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 
 上の鎖の持ち上げの評価から、上界の不等式（定理 A(a)・A(b)・B）を出す。
 
-\subsection{ゴール：上界の三つの不等式}\label{sec:ubgoal}
+\subsection{準備：目標の格子、余体積と指数、短い保型形式}\label{sec:ubprep}
 
+上界の三つの定理は、目標の保型形式の族の、大きさ（余体積）と分母（指数）についての主張である。先に、その言葉を定義する。同じ言葉を、下界の定理 C（\ref{ch:lower} 章）と主不等式の証明（\ref{ch:main} 章）でも使う。大きさは、すべて対数で測る。
 
-記号：$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ、$s\mathfrak{p}$ は正規化したポアンカレ写像（源 $\to$ 目標）、$\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役のノルムの 2 乗。
+\paragraph{記号。}$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ、$s\mathfrak{p}$ は正規化したポアンカレ写像（源 $\to$ 目標）、$\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役のノルムの 2 乗。
 \[
   \mathrm{main} = m k \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr),\qquad
   \mathrm{rem} = \sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr).
 \]
+
+\begin{definition}[ひねり付きの格子、\lean{TwistedLattice}]\label{def:TL}
+複素線形空間 $V$ と、ひねりの集合 $T$（自明なひねり $1$ を含む）について、\textbf{ひねり付きの格子}とは、次の組である。
+\begin{enumerate}[nosep]
+  \item ひねり $\vartheta$ ごとに、内積空間 $H_\vartheta$ と線形写像 $\Theta_\vartheta : V \to H_\vartheta$（持ち上げ）。
+  \item 素数 $l$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組ごとに、$H_\vartheta$ の中の「$\iota$ で整なベクトル」の加群。素数ごとに別々に与える。
+  \item 各素数 $l$ について、「$l$ で許される」ひねりの指定。
+  \item 整の両立：$\vartheta$ が $\iota$ の素数で許されるなら、$\bar\iota$ で整なベクトルと $\iota$ で整なベクトルの内積は $\iota$ で整。
+  \item 自明なひねりの空間 $H_1$ に、内積が有理数の行列で書ける座標。
+\end{enumerate}
+$y \in V$ が $\iota$ で整とは、$\iota$ の素数で許されるすべての $\vartheta$ で $\Theta_\vartheta y$ が整なこと。$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1 y\|_\sigma^2$ は、$\Theta_1 y$ の座標に $\sigma$ を当てて、有理数のグラム行列で測った長さ。
+\end{definition}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:109}
+
+\begin{definition}[余体積と指数、\lean{CovolumeLe}、\lean{IndexLe}]\label{def:covol}
+族 $y = (y_i)$ について、
+\begin{itemize}[nosep]
+  \item \textbf{余体積が $c$ 以下}（\lean{CovolumeLe}）：すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\Theta_1 y$ のグラム行列式（座標に $\sigma$ を当てたもの）の絶対値が $e^c$ 以下。無限素点での大きさ。ひねらない $\Theta_1$ だけで測る。
+  \item \textbf{指数が $\delta$ 以下}（\lean{IndexLe}）：各 $\iota$（素数 $l$）で、整な成分の行列 $u$ が $y$ を $\iota$ で整なベクトルに移し、その損失 $e_l \ge 0$（行列式の付値）が $\sum_l e_l\log l \le \delta$ を満たす。有限素点での分母。行列はひねりによらない。
+\end{itemize}
+\end{definition}
+\leanat{New/Reduction/Lattices/TwistedLattice.lean:159, 275}
+
+\begin{definition}[目標の格子、\lean{targetLattice}]\label{def:target}
+$V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\ref{sec:threekinds}）として、
+\begin{itemize}[nosep]
+  \item 持ち上げは、格子の持ち上げ $\Theta_\vartheta$（下の鎖。\ref{sec:threekinds} の (1)）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
+  \item $\vartheta$ が $l$ で許される $\iff$ $\vartheta$ のモジュラスのノルムが $l$ と素。
+  \item $\iota$ で整なベクトル：値が $\iota$ で整な保型形式。
+  \item 自明なひねりの座標：類の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。
+\end{itemize}
+\end{definition}
+\leanat{New/Reduction/IntegralTargetForms.lean:64}
+
+内積は、$\varphi = \Theta_1 y$ について $\|\varphi\|^2 = \sum_c\langle\varphi(g_c), \varphi(g_c)\rangle$。ペテルソン内積の有限版である（\ref{sec:finitesum}）。
+
+\paragraph{余体積と指数の読み方。}どちらも、族についての上界で、対数で測ってある。
+\begin{itemize}[leftmargin=*,nosep]
+\item 余体積が $c$ 以下：$c$ は、グラム行列式 $\det\bigl(\langle \sigma\Theta_1 y_i, \sigma\Theta_1 y_k\rangle\bigr)_{i,k}$ の絶対値の対数の上界である。族が短いベクトルからなれば、小さく取れる。
+\item 指数が $\delta$ 以下：$\delta$ は、族を整な保型形式に直すのに要る分母の大きさの対数（素数 $l$ ごとの $e_l\log l$ の和）の上界である。族が整な保型形式に近ければ、小さく取れる。
+\end{itemize}
+
+\paragraph{「短い」の意味。}\label{sec:short}
+上界で作るのは、短い保型形式である。源の保型形式 $\varphi$ が\textbf{短い}とは、$\varphi$ が整で（すべての素数 $l$ と $l$ 進の埋め込みで）、\emph{すべての}像 $s\mathfrak{p}\varphi$（$s$ は有限群のすべての元、$s\mathfrak{p}$ は正規化したポアンカレ写像）と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)
+\]
+が成り立つことをいう。「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）である。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2$ の評価が成り立つ。
+
+この形は、一般の述語 \texttt{IsShort B} にならったものである。保型形式 $\varphi$ が \texttt{IsShort B} を満たすとは、次の二つが成り立つこと。
+\begin{enumerate}[leftmargin=*]
+\item すべての素数 $p$ と $p$ 進の素点 $\iota : \mathbb{C} \to \mathbb{C}_p$ で整（値の $p$ 進の大きさ \lean{GaugeLe} が $1$ 以下）。
+\item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と $g$ で、共役 $\sigma\varphi(g)$ のグラム行列によるノルムの 2 乗が $B$ 以下。
+\end{enumerate}
+\leanat{New/UpperBound/Size/ShortColumns.lean:155}
+
+長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
+
+\subsection{ゴール：上界の三つの不等式}\label{sec:ubgoal}
+
 
 \begin{theorem}[A(a)：短い保型形式、\lean{span_short_integralRamified_eq_top}]\label{ub:thm:Aa}
 源は、すべての素数 $l$ と $l$ 進の埋め込みで整で、すべての $s$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\,\mathrm{rem} + f a(\log b)^4)$ を満たす保型形式 $\varphi$ で張られる。
@@ -1692,28 +1753,6 @@ $s \in t$ と整な源の保型形式 $\varphi$ からの目標の保型形式 $
 目標の次元 $d_T \ge 1$ で、$\#t\cdot\dim(\text{源}) \le 5 d_T\log(1 + 2b^2)$ を満たす $t$ があって、$s\mathfrak{p}(\text{源})$（$s \in t$）は $(1 - 4/b^2)d_T$ 次元以上を張る。
 \end{theorem}
 \leanat{New/Reduction/ShortAndEnough.lean:443}
-
-\paragraph{上界は一つの不等式で、三つの定理はその材料。}数学としては、上界は次の一つの主張である。
-\begin{quote}
-目標の空間の次元 $d$ について、一次独立な $n \ge (1 - 4/b^2)\,d$ 個の整な目標の保型形式があって、余体積 $\le \exp\bigl(n(\mathrm{main} - m\,\mathrm{rem} + \text{誤差})\bigr)$、指数 $\le \delta$（$\delta$ は小さい）。
-\end{quote}
-A(a)（一本一本が短い。ハダマールで余体積の上界になる）、A(b)（指数が小さい）、B（十分な本数がとれる）は、その三つの材料。これを下界 $d(\mathrm{main} - 3\cdot\text{誤差}) \le \text{余体積} + 2\cdot\text{指数}$ と比べて $\mathrm{main}$ が消え、$m\,\mathrm{rem} \le \text{誤差}$（主不等式）が出る。
-\begin{itemize}[leftmargin=*]
-\item grh では一つの宣言になっていない。主不等式 \lean{star_inequality} の証明の中で、A(a)・A(b)・B を使って族を選び、余体積と指数に直す（\lean{covolumeLe_of_normSqAt_le} など）。三つへの分け方は、材料の違い（① を使う A(a)、③ を使う A(b)、張る理論の B）に沿っている。
-\end{itemize}
-
-
-\paragraph{「短い」の意味。}
-
-源の保型形式 $\varphi$ が\textbf{短い}（\texttt{IsShort B}）とは、次の二つが成り立つこと。
-\begin{enumerate}[leftmargin=*]
-\item すべての素数 $p$ と $p$ 進の素点 $\iota : \mathbb{C} \to \mathbb{C}_p$ で整（値の $p$ 進の大きさ \lean{GaugeLe} が $1$ 以下）。
-\item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と $g$ で、共役 $\sigma\varphi(g)$ のグラム行列によるノルムの 2 乗が $B$ 以下。
-\end{enumerate}
-\leanat{New/UpperBound/Size/ShortColumns.lean:155}（\lean{IsShort}）
-
-定理~\ref{ub:thm:Aa} の目標の側の主張も同じ形をしている。長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
-
 
 \paragraph{この章の進み方。}三つの定理のうち、A(a) と A(b) は、同じ一つの対象（源の保型形式の合成持ち上げ）を、無限素点と有限素点で測る議論である。その共通の骨組みを \ref{sec:ubframe} で先に述べ、大きさの側（\ref{ub:sec:bridge1}）、整除性の側（\ref{ub:sec:bridge}）、二つを合わせる所（\ref{sec:ubshape}）、誤差項 rem（\ref{sec:rem}）の順に細部を述べる。定理 B は別の議論（張る理論：ポアンカレ級数、ベッセル関数、二次モーメント）で、① も ③ も使わない（\ref{sec:thmB}）。
 
@@ -2272,40 +2311,7 @@ $y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,
 
 \paragraph{普通の格子から。}$\mathbb{Z}^n \subset \mathbb{R}^n$ には、整の構造（どのベクトルが整か）と大きさ（内積）がある。整な一次独立なベクトルのグラム行列式は正の整数で、$1$ 以上である。分母 $D$ を持つベクトルなら $D^{-2n}$ 程度以上。この「整なベクトルの族は短すぎることができない」が、定理 C の原型である。
 
-\begin{definition}[ひねり付きの格子、\lean{TwistedLattice}]\label{def:TL}
-複素線形空間 $V$ と、ひねりの集合 $T$（自明なひねり $1$ を含む）について、\textbf{ひねり付きの格子}とは、次の組である。
-\begin{enumerate}[nosep]
-  \item ひねり $\vartheta$ ごとに、内積空間 $H_\vartheta$ と線形写像 $\Theta_\vartheta : V \to H_\vartheta$（持ち上げ）。
-  \item 素数 $l$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組ごとに、$H_\vartheta$ の中の「$\iota$ で整なベクトル」の加群。素数ごとに別々に与える。
-  \item 各素数 $l$ について、「$l$ で許される」ひねりの指定。
-  \item 整の両立：$\vartheta$ が $\iota$ の素数で許されるなら、$\bar\iota$ で整なベクトルと $\iota$ で整なベクトルの内積は $\iota$ で整。
-  \item 自明なひねりの空間 $H_1$ に、内積が有理数の行列で書ける座標。
-\end{enumerate}
-$y \in V$ が $\iota$ で整とは、$\iota$ の素数で許されるすべての $\vartheta$ で $\Theta_\vartheta y$ が整なこと。$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1 y\|_\sigma^2$ は、$\Theta_1 y$ の座標に $\sigma$ を当てて、有理数のグラム行列で測った長さ。
-\end{definition}
-\leanat{New/Reduction/Lattices/TwistedLattice.lean:109}
-
-\begin{definition}[余体積と指数、\lean{CovolumeLe}、\lean{IndexLe}]\label{def:covol}
-族 $y = (y_i)$ について、
-\begin{itemize}[nosep]
-  \item \textbf{余体積が $c$ 以下}（\lean{CovolumeLe}）：すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\Theta_1 y$ のグラム行列式（座標に $\sigma$ を当てたもの）の絶対値が $e^c$ 以下。無限素点での大きさ。ひねらない $\Theta_1$ だけで測る。
-  \item \textbf{指数が $\delta$ 以下}（\lean{IndexLe}）：各 $\iota$（素数 $l$）で、整な成分の行列 $u$ が $y$ を $\iota$ で整なベクトルに移し、その損失 $e_l \ge 0$（行列式の付値）が $\sum_l e_l\log l \le \delta$ を満たす。有限素点での分母。行列はひねりによらない。
-\end{itemize}
-\end{definition}
-\leanat{New/Reduction/Lattices/TwistedLattice.lean:159, 275}
-
-\begin{definition}[目標の格子、\lean{targetLattice}]\label{def:target}
-$V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\ref{sec:threekinds}）として、
-\begin{itemize}[nosep]
-  \item 持ち上げは、格子の持ち上げ $\Theta_\vartheta$（下の鎖。\ref{sec:threekinds} の (1)）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
-  \item $\vartheta$ が $l$ で許される $\iff$ $\vartheta$ のモジュラスのノルムが $l$ と素。
-  \item $\iota$ で整なベクトル：値が $\iota$ で整な保型形式。
-  \item 自明なひねりの座標：類の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。
-\end{itemize}
-\end{definition}
-\leanat{New/Reduction/IntegralTargetForms.lean:64}
-
-内積は、$\varphi = \Theta_1 y$ について $\|\varphi\|^2 = \sum_c\langle\varphi(g_c), \varphi(g_c)\rangle$。ペテルソン内積の有限版である（\ref{sec:finitesum}）。
+ひねり付きの格子、余体積と指数、目標の格子の定義は、上界の章の \ref{sec:ubprep} で述べた（定義~\ref{def:TL}、\ref{def:covol}、\ref{def:target}）。定理 C は、この言葉で述べてある。
 
 \paragraph{高さ。}この章の評価は、\textbf{高さ}の言葉で述べる（\lean{HeightLe}、\src{New/Reduction/Lattices/Heights.lean:41}）。$\iota$ ごとに複素数を一つ与えた族 $(y_\iota)$ の高さが $c$ 以下とは、$0$ でない数 $H$ と実数 $h_\infty$、$h_l \ge 0$ があって、
 \begin{itemize}[nosep]
@@ -2572,7 +2578,7 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 なら、族 $z_1, \dots, z_n$ の余体積は $nh$ 以下である。
 \end{lemma}
 \leanat{New/Reduction/Lattices/TwistedLattice.lean:317}
-ここで $\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役 $\sigma$ でのノルムの 2 乗、余体積は \ref{sec:lattice} で定義したものである。Lean の補題は、一般のひねり付きの格子の載った空間のベクトルについて述べてある。主不等式の証明では、それを目標の保型形式の空間に使う。
+ここで $\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役 $\sigma$ でのノルムの 2 乗、余体積は定義~\ref{def:covol} のものである。Lean の補題は、一般のひねり付きの格子の載った空間のベクトルについて述べてある。主不等式の証明では、それを目標の保型形式の空間に使う。
 
 \paragraph{記号。}大きさはすべて対数で測る。
 \begin{itemize}[leftmargin=*,nosep]
@@ -2583,11 +2589,9 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
   \mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)
 \]
 である（\ref{sec:rem}。$k = r + 1 - m$ は源の階数、和は $E$ のすべての無限素点、$s_\infty(j) = \log j! + j\log(M/\Omega)$ は $j$ 階の jet の大きさの目安）。短い行の「大きさ $-$ 整除性」を足したもので、保型形式一本あたりの、長さの二乗の対数の主項にあたる。
-\item 目標の保型形式の族 $y_1, \dots, y_n$ の\textbf{余体積が $c$ 以下}とは、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、グラム行列式 $\det\bigl(\langle \sigma\Theta_1 y_i, \sigma\Theta_1 y_k\rangle\bigr)_{i,k}$ の絶対値が $\exp(c)$ 以下であること。$c$ は、グラム行列式の対数の上界である。
-\item 族の\textbf{指数が $\delta$ 以下}とは、族を整な保型形式に直すのに要る分母の大きさの対数（素数 $l$ ごとの $\delta_l\log l$ の和）が $\delta$ 以下であること。
+\item 族 $y_1, \dots, y_n$ の\textbf{余体積}と\textbf{指数}は、定義~\ref{def:covol} のもの。余体積が $c$ 以下とは、グラム行列式の絶対値の対数が $c$ 以下、指数が $\delta$ 以下とは、整な保型形式に直すのに要る分母の対数が $\delta$ 以下、ということである。
 \item 誤差を表す量を二つ置く：$\mathrm{loss} = fa(\log b)^4$、$\mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3$（指数の、一次元あたりの上界）。
 \end{itemize}
-余体積と指数の正確な定義は \ref{sec:lattice} にある。
 
 \paragraph{証明の流れ。}議論の形は、次のとおりである。定理~\ref{thm:C}（C）は「一次独立な目標の保型形式の族で、本数が多く、余体積が $c$ 以下、指数が $\delta$ 以下のものがあれば、$d(\mathrm{main} - 3\,\mathrm{loss}) \le c + 2\delta$」という主張である。上界の三つの定理は、この仮定を満たす族を、具体的な $c$ と $\delta$ とともに与える。あとは初等的な計算である。
 \begin{itemize}[leftmargin=*,nosep]
@@ -2599,11 +2603,7 @@ $c$ に $-m\cdot\mathrm{rem}$ が入っているのが要である。作った�
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{集合 $t$ を取る。}定理~\ref{ub:thm:B}（B）の、有限群の元の集合 $t$ を取る。
-\item \textbf{族を作る。}源の保型形式 $\varphi$ が\textbf{短い}とは、$\varphi$ が整で、\emph{すべての}像 $s\mathfrak{p}\varphi$（$s$ は有限群のすべての元）と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
-\[
-  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
-\]
-が成り立つことをいう。「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）である。定理~\ref{ub:thm:Aa}（A(a)）は、短い $\varphi$ が源の空間を張る、という主張である。そこで、短い $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
+\item \textbf{族を作る。}定理~\ref{ub:thm:Aa}（A(a)）は、短い保型形式 $\varphi$（\ref{sec:ubprep}）が源の空間を張る、という主張である。そこで、短い $\varphi$ の、$s \in t$ による像 $s\mathfrak{p}\varphi$ の中から、一次独立な目標の保型形式 $y_1, \dots, y_n$ を取る。定理~\ref{ub:thm:B}（B）により、本数は $n \ge (1 - 4/b^2)\,d$ にできる。
 \item \textbf{この族の余体積の上界。}どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で使うと、族の余体積は
 \[
   c = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
