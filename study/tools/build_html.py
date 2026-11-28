@@ -249,6 +249,8 @@ def main(datadir, outdir):
         upper2e1_md=rd("data", ed, "upper-to-e1.md"),
         e2parts_md=rd("data", ed, "e2-parts.md"),
         e2proof_md=rd("data", ed, "e2-proof.md"),
+        e2lib_md=rd("data", ed, "e2-lib-inputs.md"),
+        galois_md=rd("data", ed, "galois-entry.md"),
         e4parts_md=rd("data", ed, "e4-parts.md"),
         e4proof_md=rd("data", ed, "e4-proof.md"),
         lower2e2_md=rd("data", ed, "lower-to-e2.md"),
@@ -562,7 +564,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#e2proof">② の証明の構造</a><a href="#e4proof">④ の証明の構造</a><a href="#lower2e24">下界と ②・④ の間</a><a href="#lower2e1">下界と ① の間</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#upper2e1">上界と ① の間</a><a href="#young">ヤング図形の位置</a><a href="#thetalift">テータ持ち上げの位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#e2proof">② の証明の構造</a><a href="#e4proof">④ の証明の構造</a><a href="#lower2e24">下界と ②・④ の間</a><a href="#lower2e1">下界と ① の間</a><a href="#galois">ガロア表現はどこから入るか</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#upper2e1">上界と ① の間</a><a href="#young">ヤング図形の位置</a><a href="#thetalift">テータ持ち上げの位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -774,6 +776,19 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>① との関係</b>：② の閉包には ① の第 4 段の <code>exists_isJetConjugation</code>（jet のガロア共役）と CM の主定理が入る。共役を計算するのに同じ道具を使う。③ の辞書と正規形は使わない。</li>
 <li><b>大きさ</b>：閉包は grh New 448・Lib 5108、compact New 333・Lib 3094。四つの評価の中で Lib が一番多い（ラリスの内積公式の Lib）。</li>
 </ul>
+<h3>外部からの入力：L 値に関する Lib の定理 {TAG['der']}</h3>
+<p class="lead">② の閉包の New の宣言が直接使う、L 値・ジーゲル–ヴェイユ・保型形式の Lib の定理（<code>study/tools/lib_inputs.py</code>、フォルダ <code>Lib.SiegelWeil</code>・<code>Lib.ClassField.HeckeL</code>・<code>Lib.DiscreteSeries</code>・<code>Lib.Adelic.AutomorphicForms</code>・<code>Lib.Weil.CompactLift.RallisFormula</code>）。</p>
+<ul class="how">
+<li><b>中心はラリスの内積公式</b>（ジーゲル–ヴェイユ公式から来る、二重化の形）：grh <code>SiegelWeil.IsSharp.petersson_lift_eq_integral</code>（「Inner product formula」、閉包 2658、<code>Lib/SiegelWeil/RallisInner/SharpData</code>）、compact <code>inner_product_formula</code>（「Rallis inner product formula, doubling form」）。持ち上げのペーターソンノルムを局所積分の積で書く。局所の積分を「鋭いデータ」（<code>IsSharp</code>）について計算する補題群も同じ所。</li>
+<li><b>局所積分の和 = L 値 / オイラー積</b>：grh <code>vacuumSum_eq_L_div_eulerProd</code>（「The Euler product in rank one」）。階数 1 の場合に、真空の係数の和を L 値をオイラー積で割ったものとして書く。</li>
+<li><b>オイラー積の評価</b>（<code>Lib/ClassField/HeckeL/EulerProduct</code>）：|a_v| ≤ 1、s ≥ σ ≥ 2 でオイラー積は 0 でなく、|log| ≤ 2[K:ℚ]·2<sup>2−σ</sup>（grh <code>eulerProd_ne_zero_and_abs_log_norm_le</code>、compact <code>abs_log_norm_eulerProd_le</code>）。有限個の素点を除く補正（<code>eulerProd_erase</code>）。<b>L 値は s = k ≥ 2（絶対収束する所）でだけ使う</b>（証明のコメント「The L-value is taken at k ≥ 2, where the Euler product is bounded」）。関数等式や解析接続はここでは使わない。</li>
+<li><b>ヘッケ指標</b>：U(1) の保型指標 ν から x ↦ ν(x/x̄) がタイプ 2e のヘッケ指標になる（<code>AutChar.HasWeight.isHeckeOfType</code>）、係数の大きさ（<code>norm_heckeCoeff_le</code>）。</li>
+<li><b>保型形式と代数的な形式の行き来</b>（<code>Lib/Adelic/AutomorphicForms</code>）：ペーターソン内積 = 類の上のグラム形式の和（<code>classSum_gramForm_eq_mul_petersson</code>）、保型形式と代数的保型形式の同型（<code>toAlgForm</code>・<code>ofAlgForm</code>）、内積のガロア共役（<code>LevelPlaces.map_inner_self_eq</code>）。</li>
+<li><b>アルキメデス成分</b>（<code>Lib/DiscreteSeries</code>）：フォック模型の結合調和多項式と最低 K 型（<code>IsJointHarmonic</code>、<code>lowestKType_eq</code>）。</li>
+<li><b>L 値と jet を結ぶ議論は、既知の型のもの</b>（注釈の文献の記述による。この形式化が文献の主張と正確に一致するかは確かめていない）：Lib <code>SiegelWeil/RallisInner/SharpData.lean</code> の注釈は「CM 体の臨界的なヘッケ L 値は、U(1) からのテータ持ち上げのノルムの二乗」とし、出典に Shimura 1975、方法に T. Yang 1997、Harris–Li–Skinner 2005、Finis 2006 を挙げる。二重化によるラリスの内積公式の出典は Rallis 1987、J.-S. Li 1992（<code>Doubling.lean</code>）。Lib にあるのは内積公式と、局所の和・オイラー積。ノルムの公式そのものは New の <code>LValueData.inner_trivialLift_self_eq_L</code>（<code>OneLift/HeckeValues/CharacterLiftNorm.lean:569</code>）：階数 2k（k &gt; 1）で、持ち上げのノルムの二乗 = 体積から来る定数 × 選んだ素点の因子 × <b>hook 数</b> × 次元 × L(k) × N(Q)<sup>n−1</sup>。</li>
+<li><b>jet の大きさ s_∞(j) = log j! + j log(M/Ω) の出どころ</b>：log j! は hook 数（jet の方向の多項式のフォックのノルム = Π (行の長さ)!、<code>hookNumber_eq_prod_factorial</code>）から。j log(M/Ω) は正規化から：持ち上げは尺度 (π̄·jetScale)<sup>J</sup> を掛けて定義され、共役の絶対値の二乗が M、ガロア共役で Ω<sup>−J</sup> が出る（<code>norm_trivialLift_sq_eq_mul_inner</code>、<code>exists_norm_map_inner_trivialLift_eq_mul</code>）。</li>
+</ul>
+<div class="md">{md_block(c['e2lib_md'].split(chr(10), 2)[-1])}</div>
 <h3>部品ごとの大きさ</h3>
 <div class="md">{md_block(c['e2parts_md'].split(chr(10), 2)[-1])}</div>
 <h3>New の部分の依存の図</h3>
@@ -798,6 +813,12 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <ul class="how">
 <li><b>どちらも高さの鎖を通る</b>：grh では C → <code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>（良いひねりの族で、比 Z_j(1)/Z_j(ξ<sup>j</sup>) の高さが小さい）→ <code>heightLe_liftDeterminant_ratio</code>（持ち上げ一本の費用）→ <code>heightLe_inv_heckeValueProd_div</code> → <code>heightLe_inv_ratio</code>（L 値の比の逆数の高さ）。そこから ② へは <code>heightLe_norm_trivialLift_sq</code>（ひねりなしの持ち上げのノルムの二乗の高さ）、④ へは <code>exists_isTestForm_le_norm_inner_trivialLift</code>（対が小さい形式）。compact も同じ形（<code>heightLe_volume_ratio_sq</code> → <code>heightLe_liftVolume_ratio</code> → … → <code>heightLe_inv_ratio</code>）。</li>
 <li>{TAG['ai']} 高さ（<code>HeightLe</code>）は、無限素点での大きさ（②：L 値で正確に）と、有限素点での付値（④：ある係数で付値が小さい）を合わせたもの。上界で ①（大きさ ≤）と ③（付値 ≥）を合わせたのと、反対向きの組。</li>
+<li><b>L 値と jet の結び方は、無限素点と有限素点で違う</b>（主張で確かめた）。共通の出発点は、持ち上げ φ（値はテータ関数の jet）のノルムの二乗が L 値であること。目標は L 値の比の逆数の高さ（<code>heightLe_inv_ratio</code>）。
+<ul>
+<li><b>無限素点（②）：公式で正確に書く</b>。ノルムの公式（ラリスの内積公式）で ‖φ‖² を L 値 × hook 数 × 定数と等式で書き、大きさの等式 log|σ‖φ‖²| = c + r + Σ s_∞ を得る。ひねりなしの持ち上げのノルムの二乗の高さ（<code>heightLe_norm_trivialLift_sq</code>：高さ ≤ denominatorBudget − Σ_τ jetSize(κ τ)）に入る。</li>
+<li><b>有限素点（④）：試験形式との対で押さえる</b>。ノルムの公式を p 進的に評価するのではない。<code>exists_isTestForm_le_norm_inner_trivialLift</code>（「A form with small pairing」）：各素数 l と ι_l、法が l と素なひねり ϑ について、試験形式 Ξ があって、対 ⟨Ξ, φ⟩ の付値が v(c₀·比) + S_l 以下（S_l = <code>localPrimeSumTotal l</code>、c₀ は共役が小さい 0 でない数）。φ の値は jet なので、④ により、ある係数の付値は S_l + v(t) 以下（割り切れすぎない）。それを対の付値に直す。</li>
+</ul>
+{TAG['ai']} 無限素点では L 値の大きさが公式から正確に分かるので等式で済む。有限素点では L 値の付値を直接計算する公式がないので、「持ち上げの jet がある係数で下界を達成する」という鋭さを、対を通して L 値の付値に移している、と読める。試験形式 <code>IsTestForm</code> の中身と、対の付値から比の高さに移る計算は、まだ読んでいない。</li>
 </ul>
 <h3>下界から ② へ</h3>
 <div class="md">{md_block(c['lower2e2_md'].split(chr(10), 2)[-1])}</div>
@@ -814,6 +835,19 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li>{TAG['ai']} ① は「すべての共役での大きさ」の評価なので、高さ（積公式）の議論があればどこでも使われる。上界では A(a) の一か所だけだが、下界では L 値の代数的部分の高さと、補助形式の整で小さい持ち上げの二か所で使われる。</li>
 </ul>
 <div class="md">{md_block(c['lower2e1_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="galois"><h2>ガロア表現はどこから入るか</h2>
+<p class="lead">ガロア表現・ガロアコホモロジー・セルマー群が、② ④ と下界のどこで使われるかを、主な部品の閉包に入る宣言の数と、下界 C から New の合同・セルマーのフォルダへの入口で調べた {TAG['der']}（<code>study/tools/galois_entry.py</code>）。</p>
+<ul class="how">
+<li><b>② でも ④ でもなく、下界 C で入る</b>：grh で C の閉包には Lib のガロア表現 746、New の合同・セルマー（<code>New.Congruences</code>）1644 が入るが、② は 53・0、④ は 47・0。② ④（と ① ③）に入る数十のガロア表現（<code>Lib.GaloisRep.Hilbert90</code> など）とガロアコホモロジー 115 は、体 E と素点の設定（ヒルベルト 90 など）の土台で、どの部品にも同じくらい入る。</li>
+<li><b>入口はほぼ一か所</b>（grh）：C → <code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>（良いひねりの族で比の高さが小さい）→ <code>exists_isRegularFamily</code>（<b>合同の少ないひねり</b>：各素数 ℓ と ι : ℂ ≃ ℚ̄<sub>ℓ</sub> に m 重のひねり θ_ι があって、その最初の m 乗で、L 値の比の逆数の高さが x₁ 以下、持ち上げへの射影の分母の対数の和が予算以下）。閉包 16645。ほかの入口は選んだ素点の性質の小さい補題。</li>
+<li><b>中身</b>：<code>New/Congruences/FitTwistsExist.lean</code> の注釈によれば「セルマー群の議論の結論」。持ち上げへの射影の分母はセルマー類を与え、ひねるとセルマー階数が下がる（関連：Prasanna 2006、Klosin 2009、Mazur–Rubin 2010）。フォルダは一次の合同（<code>FirstOrder</code> 473）、持ち上げ（<code>Lifting</code> 444）、セルマー（<code>Selmer</code> 441）、ガロア表現（<code>GaloisRepresentations</code> 159）、局所の損失（<code>LocalLoss</code> 108）。</li>
+<li><b>② ④ との関係</b>：「良いひねりの族」の定理（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）が、三つを並べて使う。ひねりの族がある（ガロア表現、合同）／その比の高さの無限素点の側（②）／有限素点の側（④）。ガロア表現は ② と ④ の<b>間</b>に入るのではなく、二つと並ぶ第三の入力として、同じ定理で合わさる（節「下界 C と ②・④ の間」）。</li>
+<li><b>良いひねりは何のために要るか</b>（下界 C <code>integral_forms_long</code> の証明と注釈から）：目標の形式は「ひねり付きの格子」（<code>TwistedLattice</code>）：ひねり ξ ごとに持ち上げ Θ_ξ（ひねった指標での持ち上げの鎖）があり、ξ の法のノルムが素数 l と素なとき、Θ_ξ の像の中で l での整数性が意味を持つ。中心の補題は <code>TwistedLattice.covolume_add_index_nonneg</code>（「A twist for each prime」）：各素数 l と ι にひねり ξ_ι を一つ選び、その素数での整数性は Θ_{{ξ_ι}} で、無限素点での大きさはひねりのない Θ₁ で測る。代わりに、比 Z(1)/Z(ξ_ι)（持ち上げの行列式の比）の高さが費用として入る。C の入力は四つ：補助形式（基底に延ばす。節「下界 C と ① の間」の道 2）、ひねりの族 ξ_ι、持ち上げ Θ_ξ の単射性、比の高さ。比の高さを小さくするために、各 (ℓ, ι) で「合同の少ない」ひねり（L 値の比の逆数の高さと、持ち上げへの射影の分母が小さい）が要り、その存在が <code>exists_isRegularFamily</code>。{TAG['ai']} ひねりなしの持ち上げだけでは、ある素数で L 値が余分に割り切れる（合同）ことがあり、整数性の評価で損をする。素数ごとに合同の少ないひねりに取り替えて測り、取り替えの費用を ② と ④ で抑えている、と読める。</li>
+<li><b>compact</b>：入口は 150 本の辺に分かれる（セルマーのフォルダに定義が多く置かれているため）。さらに B（十分な形式）にもガロア表現 246 が入る：目標の形式の次元を数える所で、ラベルが一意であること（<code>occurringLabels_subsingleton</code>）を局所大域の両立性（<code>Lib.GaloisRep.LocalGlobal</code>）で示す。</li>
+</ul>
+<div class="md">{md_block(c['galois_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="young"><h2>ヤング図形の位置</h2>

@@ -25,7 +25,7 @@ PARTS = [
      ["star", "parts", "deduction", "bounds", "mainsrc", "arith"]),
     ("jet の評価", "上界・下界 ← jet の四つの評価（① ② ③ ④）", ["jet2bounds", "upper2e3", "upper2e1", "jetshape", "jetgraph", "e1proof", "sizediv"]),
     ("正規形（⓪）", "③・④ ← 正規形 ← 一変数の正規形", ["nfproof", "nfhyp", "nfmulti", "nfto3", "e3parts", "dictionary", "nfto4"]),
-    ("下界の側：② と ④", "② ④ の証明の構造と、下界 C との間（① への二本の道も）", ["e2proof", "e4proof", "lower2e24", "lower2e1"]),
+    ("下界の側：② と ④", "② ④ の証明の構造と、下界 C との間（① への二本の道、ガロア表現の入る所も）", ["e2proof", "e4proof", "lower2e24", "lower2e1", "galois"]),
     ("道具の分布：ヤング図形とテータ持ち上げ", "重さの図形とテータ持ち上げの宣言が、どこにどう現れるか", ["young", "thetalift"]),
     ("その他の調査", "choose、二つの版の比べ、文書から移した分析", ["choose", "editions", "moved"]),
     ("参照：表と道具", "宣言・定義・モジュールの表と、材料", ["top", "cites", "decls", "defs", "modules", "sources"]),
