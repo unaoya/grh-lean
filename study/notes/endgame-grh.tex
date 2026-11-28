@@ -194,9 +194,9 @@ $1-\chi_K(n) \in \{0,1,2\}$。したがって $\lambda_{d,q} \ge 0$。この非�
 
 \paragraph{対数微分。}
 $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ での
-\[
+\begin{equation}\label{eq:logderiv}
   \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} = \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\Bigl(\frac{L'}{L}(s,\chi\chi_K) - \frac{L'}{L}(s,\chi)\Bigr)
-\]
+\end{equation}
 である（指標の直交性で $n \equiv 1$ を取り出す）。$L(s,\chi)$ と、$\chi_K$ でひねった $L(s,\chi\chi_K)$ の二種類が現れる。
 
 \paragraph{主項と零点。}
@@ -205,9 +205,9 @@ $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る�
   A_q(x) \sim \frac{x}{\varphi(q)} \qquad (x \to \infty)
 \]
 である（$\psi(x;q,1)$ と同じ主項）。誤差は
-\[
+\begin{equation}\label{eq:Aerr}
   A_q(x) - \frac{x}{\varphi(q)} = \Bigl[\psi(x;q,1) - \frac{x}{\varphi(q)}\Bigr] - \sum_{\substack{n\le x\\ n\equiv 1 \bmod q}}\chi_K(n)\Lambda(n)
-\]
+\end{equation}
 と分かれ、前半は $L(s,\chi)$ の零点、後半は $L(s,\chi\chi_K)$ の零点で決まる。補題~\ref{lem:polar} の留数に二種類の零点が現れるのはこのため。GRH にあたるのは、おおまかに
 \[
   \text{法 $q$ の $L(s,\chi)$ と $L(s,\chi\chi_K)$ の零点が $\operatorname{Re}s \le \tfrac12$ にある} \iff A_q(x) - \frac{x}{\varphi(q)} = O(x^{1/2+\varepsilon}).
@@ -215,41 +215,57 @@ $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る�
 ここまでは、上の二つと同じ形である。
 
 \paragraph{数え上げの誤差から、その平均 $R_q$ へ。}
-上の二つにならえば、次は誤差 $A_q(x) - x/\varphi(q)$ を評価することになる。しかし、主不等式が与えるのは、この誤差そのものの評価ではない。主不等式に現れるのは、$\sum_{\nu} \Lambda(\nu)(1-\chi_K(\nu))\,(y/\nu - \kappa)_+$ の形の和である（定義~\ref{def:rem}。$(\cdot)_+$ は正の部分）。これは $y\sum_{\nu \le y/\kappa}\Lambda(\nu)(1-\chi_K(\nu))(1/\nu - \kappa/y)$ で、重み $1/n - 1/x$ を付けた和の形をしている。この形の和から出るのは、誤差を $x$ より先で平均した量の評価である。そこで、この平均を $R_q(x)$ と名付け、以後は $A_q$ の誤差の代わりに $R_q$ を扱う。先に関係を書いておく：
+上の二つにならえば、評価したいのは数え上げの誤差 $A_q(x) - x/\varphi(q)$（式~\eqref{eq:Aerr}）である。しかし、この証明が実際に評価するのは、これではない。主不等式に現れる和は
 \[
-  \boxed{\ R_q(x) = -\int_x^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt\ }
+  A_q(x) = \sum_{n \le x}\lambda_{d,q}(n)
+  \qquad\text{ではなく}\qquad
+  \sum_{n \le x}\lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr)
 \]
-つまり $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}である。Lean の定義は、積分ではなく、次の和の形をしている。
+の形をしている。重み $\lambda_{d,q}$ は同じで、各項に係数 $1/n - 1/x$ が付く所が違う（主不等式の中での正確な形は $\sum_{\nu} \Lambda(\nu)(1-\chi_K(\nu))\,(y/\nu - \kappa)_+$。定義~\ref{def:rem}。$(\cdot)_+$ は正の部分。法 $q$ の類の条件は、段 2・3 で入る）。
 
-\begin{definition}[誤差項、\lean{primeRemainder}]\label{def:R}
+係数 $1/n - 1/x$ の付いた和は、$A_q$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_q(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_q(x)$ と名付ける。つまり、評価したいのは $A_q$ の誤差だが、この証明が実際に評価するのは $R_q$ である。
+
+\begin{definition}[誤差項、\lean{primeRemainder}、\lean{logDerivMean}]\label{def:R}\label{def:G}
 実数 $x \ge 1$ に対し、\textbf{誤差項}を
 \[
   R_q(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_q
 \]
-と定める。$c_q$ は定数で、下の定義~\ref{def:G} で定める。
+と定める。ここで $c_q$ は次の定数である。式~\eqref{eq:logderiv} の対数微分から、主項にあたる極を引いたもの
+\[
+  G_q(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)} \qquad (\operatorname{Re}s>1)
+\]
+を $s = 1$ まで延ばし、$c_q = \operatorname{Re} G_q(1)$ とおく。
 \end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:65}
+\leanat{New/Reduction/Zeros/PrimeError.lean:56, 65}
 
-和の形と積分の形は、次のようにつながる。部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$ により、定義の第一項は $\int_1^x A_q(t)\,t^{-2}\,dt$ である。第二項 $\log x/\varphi(q)$ は、主項 $t/\varphi(q)$ の同じ積分である。だから
-\[
-  R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - c_q .
-\]
-定数 $c_q$ は、$R_q(x) \to 0$（$x \to \infty$）となるように選んである（$d$ が奇数で $q$ と素なとき）。すなわち $c_q = \int_1^\infty (A_q(t) - t/\varphi(q))\,t^{-2}\,dt$ で、これを引くと上の囲みの式になる。（この積分の形は、Lean の定義と部分和からの私の計算である。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。）
-
-\begin{definition}[定数 $c_q$、\lean{logDerivMean}]\label{def:G}
-$\operatorname{Re}s>1$ で
-\[
-  G_q(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)}
-\]
-とおき（$d$ が奇数で $q$ と素なとき）、$c_q = \operatorname{Re} G_q(1)$ と定める。Lean の定義は、全平面で意味を持つ形
+Lean の $G_q$ の定義は、全平面で意味を持つ形
 \[
   G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'}{E_{\chi\chi_K}}(s) - \frac{E_\chi'}{E_\chi}(s)\Bigr) - 1\Bigr)
 \]
-である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。上の式との一致は、定義の docstring による。
-\end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:56}
+である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。$d$ が奇数で $q$ と素なとき、$\operatorname{Re}s>1$ で定義の中の式と一致する（定義の docstring による）。
 
-$G_q$ は、対数微分の式から、主項にあたる極 $s/(\varphi(q)(s-1))$ を引いたものである。この定義の役目は、定数 $c_q$ を与えることだけである。
+\paragraph{$R_q$ は、誤差の平均である。}
+定義の三つの項を、順に積分で書く。
+\begin{itemize}[leftmargin=*]
+  \item 第一項は、部分和の公式により $\int_1^x A_q(t)\,t^{-2}\,dt$。
+  \item 第二項 $\log x/\varphi(q)$ は、主項 $t/\varphi(q)$ の同じ積分 $\int_1^x (t/\varphi(q))\,t^{-2}\,dt$。
+  \item 第三項 $c_q$ は、誤差の、$1$ から $\infty$ までの同じ積分である。実際、$\operatorname{Re}s>1$ で $\sum_n \lambda_{d,q}(n)n^{-s} = s\int_1^\infty A_q(t)\,t^{-s-1}\,dt$、$s/(\varphi(q)(s-1)) = s\int_1^\infty (t/\varphi(q))\,t^{-s-1}\,dt$ なので
+  \[
+    G_q(s) = s\int_1^\infty \Bigl(A_q(t) - \frac{t}{\varphi(q)}\Bigr)\,t^{-s-1}\,dt ,
+  \]
+  $s = 1$ とおいて $c_q = \int_1^\infty (A_q(t) - t/\varphi(q))\,t^{-2}\,dt$（$s=1$ でも積分が収束するとして）。
+\end{itemize}
+合わせて
+\[
+  R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - \int_1^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt ,
+\]
+すなわち
+\[
+  \boxed{\ R_q(x) = -\int_x^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt\ }
+\]
+$R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}である。定数 $c_q$ は、ちょうど $R_q(x) \to 0$（$x \to \infty$）となる定数になっている（Lean では \lean{tendsto_primeRemainder}。$d$ が奇数で $q$ と素なとき）。
+
+この積分の形は、Lean の定義と部分和からの私の計算である。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。
 
 \paragraph{違い 1：指数が $1$ 下がる。}
 囲みの式から、$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$ である（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
