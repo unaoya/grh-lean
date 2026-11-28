@@ -42,9 +42,16 @@
 \makeatletter
 \newif\ifsgk@skipLN
 \let\sgk@origMakeLineNo\MakeLineNo
-\def\MakeLineNo{\ifsgk@skipLN\global\sgk@skipLNfalse\global\advance\c@linenumber\m@ne
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
   \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
-\tcbset{sgkbar/.append style={after upper app={\par\global\sgk@skipLNtrue}}}
+% 片側の評価の再掲（番号は元の定理のもの）
+\theoremstyle{colthm}
+\newtheorem*{onesidedthm}{定理~\ref{thm:onesided}（再掲）}
+\tcolorboxenvironment{onesidedthm}{sgkbar={1.6pt}{thmcol}}
+\theoremstyle{plain}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
 \makeatother
 
 \title{主不等式からリーマン予想まで\\[2pt]\large grh-lean（grh 版）の Lean のコードに沿った解説}
@@ -207,42 +214,64 @@ $\chi_K$ は、法 $q$ の類とは独立に、ほぼ半々で $\pm1$ を取る�
 \]
 ここまでは、上の二つと同じ形である。
 
-\begin{definition}[誤差項、\lean{logDerivMean}、\lean{primeRemainder}]\label{def:R}
+\paragraph{数え上げの誤差から、その平均 $R_q$ へ。}
+上の二つにならえば、次は誤差 $A_q(x) - x/\varphi(q)$ を評価することになる。しかし、主不等式が与えるのは、この誤差そのものの評価ではない。主不等式に現れるのは、$\sum_{\nu} \Lambda(\nu)(1-\chi_K(\nu))\,(y/\nu - \kappa)_+$ の形の和である（定義~\ref{def:rem}。$(\cdot)_+$ は正の部分）。これは $y\sum_{\nu \le y/\kappa}\Lambda(\nu)(1-\chi_K(\nu))(1/\nu - \kappa/y)$ で、重み $1/n - 1/x$ を付けた和の形をしている。この形の和から出るのは、誤差を $x$ より先で平均した量の評価である。そこで、この平均を $R_q(x)$ と名付け、以後は $A_q$ の誤差の代わりに $R_q$ を扱う。先に関係を書いておく：
+\[
+  \boxed{\ R_q(x) = -\int_x^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt\ }
+\]
+つまり $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}である。Lean の定義は、積分ではなく、次の和の形をしている。
+
+\begin{definition}[誤差項、\lean{primeRemainder}]\label{def:R}
+実数 $x \ge 1$ に対し、\textbf{誤差項}を
+\[
+  R_q(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_q
+\]
+と定める。$c_q$ は定数で、下の定義~\ref{def:G} で定める。
+\end{definition}
+\leanat{New/Reduction/Zeros/PrimeError.lean:65}
+
+和の形と積分の形は、次のようにつながる。部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$ により、定義の第一項は $\int_1^x A_q(t)\,t^{-2}\,dt$ である。第二項 $\log x/\varphi(q)$ は、主項 $t/\varphi(q)$ の同じ積分である。だから
+\[
+  R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - c_q .
+\]
+定数 $c_q$ は、$R_q(x) \to 0$（$x \to \infty$）となるように選んである（$d$ が奇数で $q$ と素なとき）。すなわち $c_q = \int_1^\infty (A_q(t) - t/\varphi(q))\,t^{-2}\,dt$ で、これを引くと上の囲みの式になる。（この積分の形は、Lean の定義と部分和からの私の計算である。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。）
+
+\begin{definition}[定数 $c_q$、\lean{logDerivMean}]\label{def:G}
 $\operatorname{Re}s>1$ で
 \[
   G_q(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)}
 \]
-とおく（$d$ が奇数で $q$ と素なとき）。Lean の定義は、全平面で意味を持つ形
+とおき（$d$ が奇数で $q$ と素なとき）、$c_q = \operatorname{Re} G_q(1)$ と定める。Lean の定義は、全平面で意味を持つ形
 \[
   G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'}{E_{\chi\chi_K}}(s) - \frac{E_\chi'}{E_\chi}(s)\Bigr) - 1\Bigr)
 \]
-である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。上の式との一致は、定義の docstring による。$c_q = \operatorname{Re} G_q(1)$ として、\textbf{誤差項}を
-\[
-  R_q(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_q
-\]
-と定める。$d$ が奇数で $q$ と素なら $R_q(x) \to 0$（$x \to \infty$）。
+である。ここで $E_\chi$ は $L(s,\chi)$ に対応する整関数（Lean の \lean{entireL}。主指標のときの $s=1$ の極を除いたもの）。上の式との一致は、定義の docstring による。
 \end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:56, 65}
+\leanat{New/Reduction/Zeros/PrimeError.lean:56}
 
-\paragraph{違い 1：$R_q$ は、数え上げの誤差の平均。}
-部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$ により
-\[
-  R_q(x) = \int_1^x \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt - c_q ,
-\]
-（主項 $t/\varphi(q)$ の積分が $\log x/\varphi(q)$）。$R_q(x) \to 0$ となるよう $c_q = \int_1^\infty (A_q(t) - t/\varphi(q))\,t^{-2}\,dt$ なので
-\[
-  \boxed{\ R_q(x) = -\int_x^\infty \frac{A_q(t) - t/\varphi(q)}{t^2}\,dt\ }
-\]
-すなわち $R_q(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/t^2$ で平均したもの}。（この式は Lean の定義と部分和からの私の計算。コードには \lean{primeRemainder_eq_sum_posPart} などの書き換えが在るが、この積分の形の補題は確かめていない。）
+$G_q$ は、対数微分の式から、主項にあたる極 $s/(\varphi(q)(s-1))$ を引いたものである。この定義の役目は、定数 $c_q$ を与えることだけである。
 
-$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
+\paragraph{違い 1：指数が $1$ 下がる。}
+囲みの式から、$A_q(t) - t/\varphi(q) = O(t^\theta)$ なら $R_q(x) = O(x^{\theta-1})$ である（重み $1/t^2$ で指数が一つ下がる）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
 \[
   R_q(x) = O(x^{-1/2+\varepsilon})
 \]
 である。
 
-\paragraph{違い 2・3：片側の評価から、零点が無いことへ。}
-この証明が示すのは、上からの評価 $R_q(x) \le x^{-1/2+\varepsilon}$ だけである（定理~\ref{thm:onesided}）。定義の形で読めば、「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という評価（主不等式の docstring の「重み付けた非分解素数の上界」）。$\lambda_{d,q} \ge 0$（注意~\ref{rem:nonneg}）なので、片側の評価だけで零点の無い領域が出る（定理~\ref{thm:criterion}）：仮定 $R_q(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ に、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。使うのはこの向きだけである。
+\paragraph{違い 2：主不等式から出るのは、片側の評価。}
+この証明が示すのは、この $O(\cdot)$ の評価のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理~\ref{thm:onesided} の再掲。証明は段 6・7）。
+
+\begin{onesidedthm}[片側の評価、\lean{eventually_primeRemainder_le_rpow}]
+$q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $x$ でも
+\[
+  R_{q_0}(x) \le x^{-1/2+\varepsilon}.
+\]
+\end{onesidedthm}
+
+$q_0$ と $d$ の条件は、次の節のパラメータの条件である。定義の形で読めば、この定理は「$x$ までの、重み付きの非分解素数の数え上げが、期待値を大きく超えない」という評価である（主不等式の docstring の「重み付けた非分解素数の上界」）。下からの評価は示さない。
+
+\paragraph{違い 3：片側の評価から、零点が無いことへ。}
+上からの評価だけで足りるのは、重みが非負だからである（$\lambda_{d,q} \ge 0$、注意~\ref{rem:nonneg}）。非負の重みのディリクレ級数については、片側の評価から零点の無い領域が出る（定理~\ref{thm:criterion}。ランダウの定理の型の議論）：仮定 $R_q(x) \le x^{\beta-1}$ は誤差の指数 $\beta$ にあたり、結論は「$\operatorname{Re}s>\beta$ に、法 $q$ の $L(s,\chi)$ の零点が無い」である（ひねった $L(s,\chi\chi_K)$ の零点は、素数 $d$ をうまく選んで避ける。補題~\ref{lem:choose-d}）。上の定理と合わせ、$\beta = 1/2+\varepsilon$ として GRH が出る。使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけで、逆は使わない。
 
 \section{この証明の設定：パラメータと許容データ}
 

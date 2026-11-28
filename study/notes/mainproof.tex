@@ -50,9 +50,11 @@
 \makeatletter
 \newif\ifsgk@skipLN
 \let\sgk@origMakeLineNo\MakeLineNo
-\def\MakeLineNo{\ifsgk@skipLN\global\sgk@skipLNfalse\global\advance\c@linenumber\m@ne
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
   \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
-\tcbset{sgkbar/.append style={after upper app={\par\global\sgk@skipLNtrue}}}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
 \makeatother
 
 \title{主不等式の証明\\[2pt]\large テータ持ち上げを中心に（grh-lean の grh 版）}
