@@ -414,8 +414,8 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \node[box] (lemrem) at (3.3,-5.1) {補題~\ref{lem:rem}\\ \leanbr{totalRemainder_eq}};
 \node[box] (propexists) at (6.6,-5.1) {命題~\ref{prop:exists}\\ \leanbr{eventually_exists_data}};
 \node[box] (thmpnt) at (9.9,-5.1) {定理~\ref{thm:pnt}\\ \leanbr{eventually_abs_primeRemainder_le}};
-\node[other] (lemlaplace) at (9.9,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
-\node[other] (lemlseries) at (9.9,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
+\node[box] (lemlaplace) at (9.9,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
+\node[box] (lemlseries) at (9.9,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
 \draw[e] (thmonesided) -- (propint);
 \draw[e] (propint) -- (corRx);
 \draw[e] (propint) -- (corscales);
@@ -428,7 +428,36 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \draw[e] (lemlaplace) -- (lemlseries);
 \end{tikzpicture}
 \end{center}
-{\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、後半の段 8 で述べる補題である。素数定理（定理~\ref{thm:pnt}）の証明もこれを使う。}
+{\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う（本文では、今は段 8 の所に書いてある）。}
+
+\paragraph{前半の構造。}
+主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。グラフを上からたどる。
+\begin{enumerate}
+  \item \textbf{片側の評価（定理~\ref{thm:onesided}）は、整数 $x$ での評価（命題~\ref{prop:int}）から出る。}
+  $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$。整数部分を取る簡単な評価で、整数から実数へ移る。
+  \item \textbf{整数 $x$ での評価（命題~\ref{prop:int}）の材料は三つ。}
+  \begin{enumerate}
+    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}、段 4）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。
+    \item \textbf{主不等式からの評価}（系~\ref{cor:Rx}）：$R_{d,q_0}(x) \le \varphi(q_0)(\log b)^6/m + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|$。
+    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}、段 5）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。素数定理の証明は、誤差項のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
+  \end{enumerate}
+  \item \textbf{系~\ref{cor:Rx} は、主不等式からの計算。}
+  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると系~\ref{cor:Rx} が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{c}
+定理~\ref{thm:star}（主不等式）$+$ 補題~\ref{lem:rem}（$\mathrm{rem}$ の書き直し）$+$ データの性質 \\
+$\Downarrow$ \\
+系~\ref{cor:Rx} \quad $+$ \quad 系~\ref{cor:scales}（データの存在、段 4）\quad $+$ \quad 補題~\ref{lem:x1}（素数定理、段 5）\\
+$\Downarrow$ \\
+命題~\ref{prop:int}（整数 $x$）$\Rightarrow$ 定理~\ref{thm:onesided}（片側の評価）
+\end{tabular}
+\end{center}
+
+段 2〜7 は \src{New/Reduction/OneSidedBound.lean} に在る。
+
 
 \subsection{後半：片側の評価からリーマン予想へ}
 
@@ -462,8 +491,8 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \node[box] (lempolar) at (10,-5.1) {補題~\ref{lem:polar}\\ \leanbr{isPolar_primeRemainder}};
 \node[box] (lemlandau) at (13.4,-5.1) {補題~\ref{lem:landau}\\ \leanbr{IsPolar.landau}};
 \node[box] (lemGres) at (8.3,-6.8) {補題~\ref{lem:Gres}\\ \leanbr{tendsto_sub_mul_logDerivMean}};
-\node[box] (lemlaplace) at (11.7,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
-\node[box] (lemlseries) at (11.7,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
+\node[other] (lemlaplace) at (11.7,-6.8) {補題~\ref{lem:laplace}\\ \leanbr{integral_primeRemainder}};
+\node[other] (lemlseries) at (11.7,-8.5) {補題~\ref{lem:lseries}\\ \leanbr{LSeries_lambdaKResidueClass_eq_add_logDerivMean}};
 \draw[e] (corrh) -- (corzeta);
 \draw[e] (corrh) -- (thmgrh);
 \draw[e, dashed] (corline) -- (thmgrh);
@@ -479,44 +508,34 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \end{center}
 {\small 破線：系~\ref{cor:line} は「定理~\ref{thm:grh} の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理~\ref{thm:grh} を仮定として受け取る。Lean の依存としては定理~\ref{thm:grh} を使っておらず、二つを合わせるのは \src{Main.lean}（系~\ref{cor:zeta} も同じ形で、系~\ref{cor:rh} が定理~\ref{thm:grh} と合わせる）。}
 
-議論の新しい中身は段 1 だけで、段 2〜10 は数十の宣言の古典的な解析的整数論。段 2〜7 と段 9 は \src{New/Reduction/OneSidedBound.lean}、段 8 は \src{New/Reduction/Zeros/Criterion.lean} に在る。
+{\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、前半のグラフにある補題である。素数定理（定理~\ref{thm:pnt}）と、補題~\ref{lem:polar} の両方が使う。}
 
-\subsection{大まかな構造}
-
-主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。証明は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みに、主不等式を差し込む形をしている。
-
+\paragraph{後半の構造。}
+後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。
 \begin{enumerate}
   \item \textbf{誤差項から $L$ の非消滅へ（定理~\ref{thm:criterion}、段 8）。}
   誤差項と $L$ 関数が結びつく所。類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$。証明は補題~\ref{lem:choose-d}（$d$ の選び方）、補題~\ref{lem:polar}（留数の式）、補題~\ref{lem:landau}（Landau の補題）。
-  \item \textbf{その仮定を満たす（定理~\ref{thm:onesided}）。}
-  $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$。示したい零点 $\rho$ に対し $1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とすれば定理~\ref{thm:criterion} の仮定になる（定理~\ref{thm:grh} の証明）。定理~\ref{thm:onesided} は、整数 $x$ での評価（命題~\ref{prop:int}）から、整数部分を取る簡単な評価で出る。
-  \item \textbf{整数 $x$ での評価（命題~\ref{prop:int}）の材料は三つ。}
-  \begin{enumerate}
-    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}、段 4）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。
-    \item \textbf{主不等式からの評価}（系~\ref{cor:Rx}）：$R_{d,q_0}(x) \le \varphi(q_0)(\log b)^6/m + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|$。
-    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}、段 5）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。
-  \end{enumerate}
-  \item \textbf{系~\ref{cor:Rx} は、主不等式からの計算。}
-  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると系~\ref{cor:Rx} が出る。計算の要は補題~\ref{lem:rem} の恒等式（b-places の重みが、$x$ までの非分解素数を選び出す仕掛け）。
-  \item \textbf{最後に}、定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$）から、関数等式で系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（臨界線、リーマン予想）。
+  \item \textbf{その仮定を、片側の評価（定理~\ref{thm:onesided}）が満たす（定理~\ref{thm:grh}、段 9）。}
+  示したい零点 $\rho$ に対し $1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とすれば、定理~\ref{thm:onesided} が定理~\ref{thm:criterion} の仮定になる。
+  \item \textbf{最後に}、定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$）から、関数等式で系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（臨界線、リーマン予想、段 10）。
 \end{enumerate}
 
 \begin{center}
 \small
 \begin{tabular}{c}
-定理~\ref{thm:star}（主不等式）$+$ 補題~\ref{lem:rem}（$\mathrm{rem}$ の書き直し）$+$ データの性質 \\
+定理~\ref{thm:onesided}（片側の評価）\quad $+$ \quad 定理~\ref{thm:criterion}（片側の判定法、段 8）\\
 $\Downarrow$ \\
-系~\ref{cor:Rx} \quad $+$ \quad 系~\ref{cor:scales}（データの存在、段 4）\quad $+$ \quad 補題~\ref{lem:x1}（素数定理、段 5）\\
-$\Downarrow$ \\
-命題~\ref{prop:int}（整数 $x$）$\Rightarrow$ 定理~\ref{thm:onesided}（片側の評価）\\
-$\Downarrow$ \quad（定理~\ref{thm:criterion} の仮定） \\
-定理~\ref{thm:criterion}（片側の判定法、段 8）\\
-$\Downarrow$ \\
-定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で非消滅）$\Rightarrow$ 系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（リーマン予想）
+定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で非消滅）\\
+$\Downarrow$ \quad（関数等式）\\
+系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（リーマン予想）
 \end{tabular}
 \end{center}
 
-\textbf{既知の部品と新しい部品。}素数定理（定理~\ref{thm:pnt}）は、この重みと算術級数の版の既知の結果（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。データの存在（命題~\ref{prop:exists}）も既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。片側の判定法（定理~\ref{thm:criterion}）は Landau 型の古典的な議論。\textbf{新しい中身は定理~\ref{thm:star} の一か所だけ}で、次に読むのはその証明（定理 A・B・C）になる。
+段 9 は \src{New/Reduction/OneSidedBound.lean}、段 8 は \src{New/Reduction/Zeros/Criterion.lean} に在る。
+
+\subsection{既知の部品と新しい部品}
+
+素数定理（定理~\ref{thm:pnt}）は、この重みと算術級数の版の既知の結果（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。データの存在（命題~\ref{prop:exists}）も既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。片側の判定法（定理~\ref{thm:criterion}）は Landau 型の古典的な議論。\textbf{新しい中身は定理~\ref{thm:star} の一か所だけ}で、次に読むのはその証明（定理 A・B・C）になる。
 
 \section{段 2・3：総誤差を誤差項で書く}
 
