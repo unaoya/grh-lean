@@ -240,6 +240,7 @@ def main(datadir, outdir):
         upper2e3_md=rd("data", ed, "upper-to-e3.md"),
         contract_md=rd("data", ed, "contract-upper.md"),
         young_md=rd("data", ed, "young-diagram.md"),
+        thetalift_md=rd("data", ed, "theta-lift.md"),
         e1parts_md=rd("data", ed, "e1-parts.md"),
         e1proof_md=rd("data", ed, "e1-proof.md"),
         e1layers_md=rd("data", ed, "e1-layers.md"),
@@ -561,7 +562,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#e2proof">② の証明の構造</a><a href="#e4proof">④ の証明の構造</a><a href="#lower2e24">下界と ②・④ の間</a><a href="#lower2e1">下界と ① の間</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#upper2e1">上界と ① の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#e2proof">② の証明の構造</a><a href="#e4proof">④ の証明の構造</a><a href="#lower2e24">下界と ②・④ の間</a><a href="#lower2e1">下界と ① の間</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#upper2e1">上界と ① の間</a><a href="#young">ヤング図形の位置</a><a href="#thetalift">テータ持ち上げの位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -837,6 +838,18 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>合成持ち上げと A(a)</b>：合成持ち上げを鎖の和に展開して鎖の評価を当て、A(a) で正規化の因子 c_B を掛けて gain を打ち消す。</li>
 </ul>
 <div class="md">{md_block(c['upper2e1_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="thetalift"><h2>テータ持ち上げの位置</h2>
+<p class="lead">テータ持ち上げに関係する定義と定理が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/theta_lift.py</code>。節「ヤング図形の位置」と同じ角度）。中心は Lib の三つ：抽象的なテータ核 <code>Kernel</code>（データの上のヴェイユ表現 ω と、データにワイル加群の間の写像を対応させる <code>jetMap</code> の組）、持ち上げ <code>Kernel.lift</code>（(θ<sub>Φ</sub>φ)(h) = ∫ jetMap(ω(g,h)Φ)(φ(g)) dg）、定値の対のテータ核 <code>thetaKernel</code>（jetMap の行列がシューア jet）。数学の説明は <code>study/notes/upperbound.pdf</code> の節「持ち上げとは何か」。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
+<ul class="how">
+<li><b>Lib の一般論は小さい</b>：<code>Lib.Weil.CompactLift</code> は grh で 34 宣言（<code>ThetaKernelDefs</code> と <code>DefiniteThetaLift</code>）。ヴェイユ表現そのもの（<code>Lib.Weil.DualPair</code>、<code>Lib.Weil.Construction</code> など）は別のフォルダにあり、そちらが大きい。</li>
+<li><b>jet の評価そのものは核を使わない</b>：① ③ ④ ⓪ の頂点は <code>Kernel</code> に依存しない（シューア jet や小行列式の積の jet として述べる）。核に入れて「持ち上げの評価」にするのは ③′（持ち上げ一本）と、上界の ① の側の持ち上げ一本 <code>sqrt_weylNormSq_jetMap_le</code>。② は階数 1 の持ち上げのノルム（L 値）なので核に依存する。</li>
+<li><b>New の中の持ち上げは四系統</b>（grh）：(1) 上界の鎖の核 <code>Data.liftKernel</code>（<code>UpperBound/Objects/Columns</code>）と、鎖 <code>chain</code>・核の積 <code>kernelProduct</code>・二重の持ち上げ（<code>UpperBound/Objects/LiftChains</code>）、合成持ち上げ <code>compositeLift</code>、下の鎖 <code>lowerChain</code>。(2) ② の階数 1 の核 <code>LValueData.liftKernel</code> と持ち上げ <code>trivialLift</code>（<code>OneLift/HeckeValues</code>）。(3) 下界の補助形式の最後の道の核 <code>lastPathKernel</code>（<code>Determinant/AuxiliaryForms</code>。節「下界 C と ① の間」の道 2）。(4) 行列式の側の <code>DescentPair.thetaLift</code>（<code>Determinant/Norms</code>）は <code>Kernel</code> を使わない別の構成（フォック模型の最高ベクトルのデータでの持ち上げ）。compact は (1)(2) と <code>endKernel</code>（<code>Exchange/GridMove</code>）。</li>
+<li><b>分布</b>：中心を直接使う New の宣言は grh 55（主張・型に出る 39）、compact 28（18）。推移的に依存する New の宣言は grh 243（New の 2%）、compact 136（4%）で、② の側 <code>OneLift.HeckeValues</code>（36%）、上界の <code>UpperBound.Divisibility</code>（15%）・<code>UpperBound.Objects</code>、まとめの <code>Reduction.ShortAndEnough</code>（80%）、下界の <code>Determinant</code> に集まる。ヤング図形（New の 4%）と同じく、少数の宣言の型に出て、上界・下界のまとめに広がる形。</li>
+<li><b>核の持ち上げが本物のテータ持ち上げであること</b>：Lib <code>isThetaLift_thetaKernel</code>（grh <code>DefiniteThetaLift.lean:273</code>、compact <code>RallisFormula.lean:89</code>）は、jet の核の持ち上げがテータ積分（<code>IsThetaLift</code>）を計算していると述べる（docstring：Howe の (GL n′, GL n) 双対性の帰結）。これを直接使う New の宣言はシーソーの展開の一か所だけ（grh <code>exists_unfoldStage_eq_algFormCoeff_of_sourceFn</code>、compact <code>unfoldStage_even</code>）で、依存するのは A(a)・A(b)・B（とその上）。① ③ と下界 C は使わない。{TAG['ai']} jet の評価と持ち上げの評価は「jet の核」として閉じた形で行い、それが本当のテータ対応であることは、シーソー恒等式（下の鎖のポアンカレ級数 = 合成持ち上げ）を示す所でだけ要る。</li>
+</ul>
+<div class="md">{md_block(c['thetalift_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>
