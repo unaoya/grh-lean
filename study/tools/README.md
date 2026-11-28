@@ -51,7 +51,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `decl_graph.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明の依存（New の部分）を宣言ごとの図と表に。節の見出しで枠、`--min-lines` で短い補題を図から省く。例：正規形の一変数の場合（`normal-form-proof`） |
 | `contract_graph.py` | `data/<版>/contract-upper.md` | 名前を挙げた宣言だけを残した縮約グラフを、辺の三つの見方（全部・存在を除く・定義の中の定理を除く）で比べる（① ③ と上界・下界・主不等式） |
 | `divisibility_error_experiment.py`・`divisibility_error_experiment_axioms.lean` | `data/grh-edit/divisibilityError-experiment/` の前後比較 | `divisibilityError` 実験の型指紋・公理・依存比較。実行手順は [実験報告](../notes/findings-divisibilityError-experiment.md) を参照。 |
-| `upper_to_e3.py` | `data/<版>/upper-to-e3.md` | 上界の不等式から標準データの jet の評価（③）までの橋と、橋が使うほかの入力 |
+| `upper_to_e3.py` | `data/<版>/upper-to-e3.md`、`--out` で `upper-to-e1.md`・`lower-to-e1.md`・`lower-to-e2.md`・`lower-to-e4.md` など | 根（上界・下界の不等式）から目標（jet の評価）までの橋と、橋が使うほかの入力。既定は上界から ③。`--edition`・`--roots`・`--targets` で任意の根と目標に使える |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `decl_parts.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明を、直接使う New の定理（部品）ごとに測る（閉包、その部品だけが届く宣言、直接使う Lib の定理）。`--expand` で部品の部品。例：①（`e1-parts`） |
 | `e1_layers.py` | `data/<版>/e1-layers.md` | ① の証明の四つの層の主な宣言だけを残した縮約グラフ。種類（代数・解析・組合せ）の色と、閉包の Lib のフォルダの数 |

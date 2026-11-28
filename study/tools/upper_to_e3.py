@@ -2,6 +2,8 @@
 
 使い方：python3 -I study/tools/upper_to_e3.py [grh|grh-compact ...]
   版ごとに study/data/<版>/upper-to-e3.md に書く（標準出力にも出す）。
+または：python3 -I study/tools/upper_to_e3.py --edition 版 --roots 宣言 ... --targets 宣言 ... --out 出力名 [--title 題]
+  任意の根から任意の目標への橋を、同じやり方で study/data/<版>/<出力名>.md に書く（例：上界から ①、下界から ②）。
 
 - 根 ROOTS：上界の不等式（grh は A(a)・A(b)・B の三つ、compact は A と B をまとめた補題）。
 - 目標 TARGETS：標準データの jet の評価（grh は ③ と、目印・電荷付きの版。compact は持ち上げ一本 ③′。
@@ -39,7 +41,18 @@ def short(n):
 
 
 def main():
-    for ed in sys.argv[1:] or ["grh", "grh-compact"]:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("eds", nargs="*")
+    ap.add_argument("--edition")
+    ap.add_argument("--roots", nargs="*")
+    ap.add_argument("--targets", nargs="*")
+    ap.add_argument("--out", default="upper-to-e3")
+    ap.add_argument("--title", default="上界の不等式から標準データの jet の評価へ")
+    a = ap.parse_args()
+    jobs = [(a.edition, dict(roots=a.roots, targets=a.targets))] if a.edition else \
+        [(ed, CFG[ed]) for ed in (a.eds or ["grh", "grh-compact"])]
+    for ed, cfg in jobs:
         buf = []
 
         def print(*a):  # noqa: A001
@@ -47,8 +60,8 @@ def main():
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
         us = g.users()
-        roots = [g.resolve(x) for x in CFG[ed]["roots"]]
-        targets = [g.resolve(x) for x in CFG[ed]["targets"]]
+        roots = [g.resolve(x) for x in cfg["roots"]]
+        targets = [g.resolve(x) for x in cfg["targets"]]
         tset = set(targets)
         lines = lambda n: int(g.decls[n]["end_line"]) - int(g.decls[n]["line"]) + 1 if g.decls[n].get("end_line") else 0
         C = g.closure(roots, stop=tset)
@@ -62,7 +75,7 @@ def main():
                     st.append(y)
         B = (anc & N) - tset
         rcl = {r: g.closure([r], stop=tset) for r in roots}
-        print(f"## {ed}：上界の不等式から標準データの jet の評価へ\n")
+        print(f"## {ed}：{a.title}\n")
         print("根（上界の不等式）：" + "、".join(f"`{short(r)}`" for r in roots) + "。目標（箱）：" +
               "、".join(f"`{short(t)}`（{g.module(t).removeprefix('New.')}:{g.decls[t]['line']}）" for t in targets) + "。\n")
         print(f"根の閉包（New の中の辺、目標は箱）：New の宣言 {len(N)}。そのうち**橋**（根から目標への道の上）{len(B)}"
@@ -105,7 +118,7 @@ def main():
             for n in ms:
                 print(f'    {ids[n]}[["{short(n)}"]]' if n in roots else f'    {ids[n]}["{short(n)}"]')
             print("  end")
-        print('  subgraph tg["目標：標準データの jet の評価"]')
+        print('  subgraph tg["目標"]')
         for t in targets:
             print(f'    {ids[t]}(["{short(t)}"])')
         print("  end")
@@ -133,7 +146,7 @@ def main():
                          first_sentence(ed, g.module(n), int(g.decls[n]["line"] or 0))])
         print("### 橋の宣言\n")
         print(md_table(["宣言", "場所", "種類", "行数", "届く目標", "docstring の最初の文"], rows) + "\n")
-        open(os.path.join(ROOT_DIR, "study", "data", ed, "upper-to-e3.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
+        open(os.path.join(ROOT_DIR, "study", "data", ed, a.out + ".md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
 
 
 if __name__ == "__main__":

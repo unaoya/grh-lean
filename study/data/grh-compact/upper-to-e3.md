@@ -16,7 +16,7 @@ flowchart TD
     b2[["exists_family_covolumeSq_le"]]
     b4["short_forms"]
   end
-  subgraph tg["目標：標準データの jet の評価"]
+  subgraph tg["目標"]
     b1(["IsGoodDatum.mem_raises"])
   end
   b0 --> b1

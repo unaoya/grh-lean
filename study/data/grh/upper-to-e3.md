@@ -33,7 +33,7 @@ flowchart TD
   subgraph s2["UpperBound.Kernels"]
     b18["mem_raises_predictedDivisibility"]
   end
-  subgraph tg["目標：標準データの jet の評価"]
+  subgraph tg["目標"]
     b19(["norm_jet_minorProd_jetSeries_le"])
     b20(["norm_schurJet_jetSeries_le_of_charges"])
   end

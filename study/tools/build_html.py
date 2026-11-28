@@ -245,6 +245,14 @@ def main(datadir, outdir):
         e1layers_md=rd("data", ed, "e1-layers.md"),
         thetalinks_md=rd("data", ed, "theta-links.md"),
         sizediv_md=rd("data", ed, "size-vs-div.md"),
+        upper2e1_md=rd("data", ed, "upper-to-e1.md"),
+        e2parts_md=rd("data", ed, "e2-parts.md"),
+        e2proof_md=rd("data", ed, "e2-proof.md"),
+        e4parts_md=rd("data", ed, "e4-parts.md"),
+        e4proof_md=rd("data", ed, "e4-proof.md"),
+        lower2e2_md=rd("data", ed, "lower-to-e2.md"),
+        lower2e4_md=rd("data", ed, "lower-to-e4.md"),
+        lower2e1_md=rd("data", ed, "lower-to-e1.md"),
     )
     reach = rd("data", "lib-arith-reach.txt")
     extra["reach_md"] = ""
@@ -553,7 +561,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="wrap">
 <nav aria-label="目次">
   <a href="#overview">概要</a><a href="#levels">依存の三つの水準</a><a href="#new">New の構造</a>
-  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
+  {'<a href="#concept">概念の木</a>' if concept_section else ''}<a href="#star">star_inequality から Lib まで</a><a href="#parts">部とステップ</a><a href="#mainsrc">主項の出どころ</a><a href="#jetshape">jet の四つの評価の形</a><a href="#bounds">上界と下界の閉包</a><a href="#deduction">主不等式を出す段</a><a href="#jetgraph">jet の評価の証明の依存</a><a href="#e1proof">① の証明の構造</a><a href="#sizediv">上界での ① と ③ の道具</a><a href="#e2proof">② の証明の構造</a><a href="#e4proof">④ の証明の構造</a><a href="#lower2e24">下界と ②・④ の間</a><a href="#lower2e1">下界と ① の間</a><a href="#nfproof">正規形の証明（一変数）</a><a href="#nfhyp">一変数の正規形の仮定</a><a href="#nfmulti">一変数から多変数へ</a><a href="#nfto3">正規形から ③ へ</a><a href="#e3parts">③ の組み立て</a><a href="#dictionary">辞書の構造</a><a href="#nfto4">正規形から ④ へ</a><a href="#jet2bounds">jet から上界・下界へ</a><a href="#upper2e3">上界と ③ の間</a><a href="#upper2e1">上界と ① の間</a><a href="#young">ヤング図形の位置</a><a href="#arith">数論幾何はどこから</a><a href="#choose">choose は構成的か</a><a href="#editions">二つの版の主張</a><a href="#moved">文書から移したコードの分析</a><a href="#top">主定理から下る</a><a href="#cites">引用数</a><a href="#decls">宣言の表</a><a href="#defs">定義の読み札</a><a href="#modules">モジュールと import</a><a href="#sources">材料と道具</a>
 </nav>
 <main>
 <section id="overview">
@@ -757,6 +765,56 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['sizediv_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
+<section id="e2proof"><h2>② の証明の構造：大きさ ＝ L 値</h2>
+<p class="lead">jet の四つの評価のうち ②（大きさ ＝ s_∞、L 値の等式）の頂点の証明を部品に分けて測った {TAG['der']}（<code>study/tools/decl_parts.py</code>、<code>study/tools/decl_graph.py</code>）。頂点は grh <code>CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize</code>（<code>OneLift/HeckeValues/AlgebraicPartSize.lean:330</code>）、compact <code>Pair.log_norm_map_norm_sq_trivialLift</code>（<code>Exchange/AlgebraicPartConjugates.lean:49</code>）。</p>
+<ul class="how">
+<li><b>主張</b>（grh）：σ ∈ Aut(ℂ/K) ごとに定数 c があって、組 p = (ν, z)（|n| = 2z ≥ 4、ν の重さ −negWeight）の、ひねりなしの正規化した持ち上げ φ について log |σ‖φ‖²| = c + r + Σ_τ jetSize(negWeight τ − z)、−4f ≤ r（行がすべて空なら r ≤ 4f も）。jetSize j = log j! + j log(M/Ω)。</li>
+<li><b>三つの部品</b>：(1) <b>正規化</b> <code>norm_trivialLift_sq_eq_mul_inner</code>：‖φ‖² = |真空の尺度|² · M<sup>J</sup> · ⟨A, A⟩（J は行の長さの和）。(2) <b>ガロア共役</b> <code>exists_norm_map_inner_trivialLift_eq_mul</code>：σ⟨A, A⟩ = Ω<sup>−J</sup> · a · ‖（共役な指標の持ち上げ）‖²。中身は <code>LValueData.map_trivialLift</code>（持ち上げの σ 共役は、共役な指標の持ち上げの定数倍）。(3) <b>L 値</b> <code>exists_log_norm_inner_trivialLift_eq</code>：ラリスの内積公式 <code>LValueData.inner_trivialLift_self_eq_L</code>（Lib の離散系列・Flensted-Jensen・ジーゲル–ヴェイユ）で ⟨φ, φ⟩ を L 値と hook 数（Π (行の長さ)!、<code>hookNumber_eq_prod_factorial</code>）で書き、k ≥ 2 でのオイラー積の評価で r を抑える。</li>
+<li><b>① との関係</b>：② の閉包には ① の第 4 段の <code>exists_isJetConjugation</code>（jet のガロア共役）と CM の主定理が入る。共役を計算するのに同じ道具を使う。③ の辞書と正規形は使わない。</li>
+<li><b>大きさ</b>：閉包は grh New 448・Lib 5108、compact New 333・Lib 3094。四つの評価の中で Lib が一番多い（ラリスの内積公式の Lib）。</li>
+</ul>
+<h3>部品ごとの大きさ</h3>
+<div class="md">{md_block(c['e2parts_md'].split(chr(10), 2)[-1])}</div>
+<h3>New の部分の依存の図</h3>
+<div class="md">{md_block(c['e2proof_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="e4proof"><h2>④ の証明の構造：鋭さ</h2>
+<p class="lead">④（付値 ≤ s_fin、鋭さ）の頂点の証明を部品に分けて測った {TAG['der']}。頂点は grh <code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>（<code>Derivatives/Sharpness/BoundAttained.lean:371</code>）、compact <code>Data.depth_indicator_jet</code>（<code>Rows/GluedFormTheta.lean:27</code>）。</p>
+<ul class="how">
+<li><b>主張</b>（grh）：重さ κ ≤ l ≤ κ + x<sup>42</sup> の次数 l について、共役がすべて exp(f m b / k) 以下の 0 でない数 t があって、すべての素数 p と ι<sub>p</sub> について、指標のデータ <code>indicatorDatum</code> のテイラー級数の次数 l のある係数 × 真空の尺度<sup>12</sup> × Π l! の付値が S_p + v(t) 以下（S_p = <code>localPrimeSumTotal</code>）。③ の「付値 ≥」に対する「付値 ≤」で、ある係数で下界が達成されることを言う。</li>
+<li><b>部品</b>：(1) <b>タイトなフレームの存在</b> <code>exists_isTightFrame</code>。(2) <b>曲線への帰着</b> <code>exists_le_norm_coeff_indicatorDatum</code>：テータ積 × 整な級数 の積の係数を、整な値のベクトル（フーリエ反転で真空の平行移動に展開）のテイラー係数に直す。(3) <b>一つの曲線での鋭さ</b> <code>leastValLE_twelve</code>（閉包の大部分、New 570）：素数が分解する場合・小さい場合・それ以外に分けて（<code>Sharpness/Cases</code>）、形式群（Lib <code>CM.FormalGroup</code>）で最小の付値を数える。(4) <b>t の共役の大きさ</b> <code>norm_map_mul_intVacuum_le</code>。</li>
+<li><b>ほかの評価との関係</b>：④ の閉包には正規形（多変数 <code>exists_hasNormalForm</code>、一変数 <code>exists_exponent_tsum</code>）が入るが、③ の辞書（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）と真空の展開は入らない。曲線への帰着は辞書に似た形だが別の宣言。テータ積のベクトル <code>exists_isThetaProduct</code> とフレームからの積の分解は ①・② と共有。</li>
+</ul>
+<h3>部品ごとの大きさ</h3>
+<div class="md">{md_block(c['e4parts_md'].split(chr(10), 2)[-1])}</div>
+<h3>New の部分の依存の図</h3>
+<div class="md">{md_block(c['e4proof_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="lower2e24"><h2>下界 C と ②・④ の間</h2>
+<p class="lead">下界の不等式 C（grh・compact <code>integral_forms_long</code>）から ② と ④ の頂点までの橋 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。</p>
+<ul class="how">
+<li><b>どちらも高さの鎖を通る</b>：grh では C → <code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>（良いひねりの族で、比 Z_j(1)/Z_j(ξ<sup>j</sup>) の高さが小さい）→ <code>heightLe_liftDeterminant_ratio</code>（持ち上げ一本の費用）→ <code>heightLe_inv_heckeValueProd_div</code> → <code>heightLe_inv_ratio</code>（L 値の比の逆数の高さ）。そこから ② へは <code>heightLe_norm_trivialLift_sq</code>（ひねりなしの持ち上げのノルムの二乗の高さ）、④ へは <code>exists_isTestForm_le_norm_inner_trivialLift</code>（対が小さい形式）。compact も同じ形（<code>heightLe_volume_ratio_sq</code> → <code>heightLe_liftVolume_ratio</code> → … → <code>heightLe_inv_ratio</code>）。</li>
+<li>{TAG['ai']} 高さ（<code>HeightLe</code>）は、無限素点での大きさ（②：L 値で正確に）と、有限素点での付値（④：ある係数で付値が小さい）を合わせたもの。上界で ①（大きさ ≤）と ③（付値 ≥）を合わせたのと、反対向きの組。</li>
+</ul>
+<h3>下界から ② へ</h3>
+<div class="md">{md_block(c['lower2e2_md'].split(chr(10), 2)[-1])}</div>
+<h3>下界から ④ へ</h3>
+<div class="md">{md_block(c['lower2e4_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="lower2e1"><h2>下界 C と ① の間：二本の道</h2>
+<p class="lead">下界の依存のグラフでは C が ① にも依存し、しかも二本の道を通る。その道を橋として取り出した {TAG['der']}（<code>study/tools/upper_to_e3.py</code>、根 C、目標 ①）。</p>
+<ul class="how">
+<li><b>道 1：L 値の比の高さ</b>（grh）：C → 良いひねりの族（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）→ … → <code>heightLe_inv_ratio</code> → 対が小さい形式 <code>exists_isTestForm_le_norm_inner_trivialLift</code> → 代数的部分の積の根 <code>exists_root_prod_integralAlgebraicPart</code> → 平坦な組の代数的部分のすべての共役の評価 <code>norm_map_integralAlgebraicPart_le</code> → 平坦な組のテータ核の値の評価 <code>sqrt_weylNormSq_pointKernel_le</code> → ①。高さを抑えるには、L 値の代数的部分（代数的な数）のすべての共役が小さいことが要り、その評価にテータ核の値の大きさとして ① を使う（重さ 0、平坦な組）。② と ④ に届く鎖と同じ道の途中から分かれる。</li>
+<li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>exists_span_isAuxiliaryForm_eq_top</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>exists_span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>exists_lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
+<li><b>compact</b>：道は二系統以上に分かれる（橋 23 宣言）。L 値の比の高さから代数的部分の共役（<code>Pair.norm_conj_intAlgPart_le</code>）へ行く道と、行の体積（<code>heightLe_volume_rows</code> → <code>crude_rows</code> → <code>endPeriod_le</code>）や比較形式（<code>exists_comparison_forms</code> → … → <code>exists_modKernel_integral_bound</code>）を通る道。</li>
+<li>{TAG['ai']} ① は「すべての共役での大きさ」の評価なので、高さ（積公式）の議論があればどこでも使われる。上界では A(a) の一か所だけだが、下界では L 値の代数的部分の高さと、補助形式の整で小さい持ち上げの二か所で使われる。</li>
+</ul>
+<div class="md">{md_block(c['lower2e1_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
 <section id="young"><h2>ヤング図形の位置</h2>
 <p class="lead">持ち上げで使う重さのヤング図形（素点 τ ごとに、高さ h の列の本数）が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/young_diagram.py</code>）。図形そのものは grh <code>New.Data.columnCount</code>（<code>UpperBound/Objects/Weights.lean:53</code>）、compact <code>Data.κ</code>（<code>Curve/LiveSum.lean:75</code>）。どちらも同じ式：高さ 1 の列は a 箇所の素点で a 本（長い行）、高さ k の列は κ_1(τ) − ⌊(k+t+1)/2⌋ 本、高さ h &gt; k で h ≡ k (mod t+1) の列は 𝗁 − (t+1) 本、ほかは 0。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
 <ul class="how">
@@ -768,6 +826,17 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>解釈（推測を含む）</b>：図形の二つの役割（重さとしての図形と、jet の方向・次数としての図形）が、コードでは「特定の図形は上界の対象の型に、一般の図形は Lib の jet の理論に」と分かれている。jet の評価を一般の κ で証明しておき、上界で κ = <code>columnCount</code> と置く作り {TAG['ai']}。</li>
 </ul>
 <div class="md">{md_block(c['young_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="upper2e1"><h2>上界の不等式 A(a) と ①（アルキメデス的な jet の大きさ）の間</h2>
+<p class="lead">上界の不等式から ① の頂点までの道の上の宣言（橋）と、橋が使うほかの入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code> を <code>--roots</code>・<code>--targets</code> で使った）。根は grh A(a) <code>span_short_integralRamified_eq_top</code>、compact <code>exists_family_covolumeSq_le</code>。① に届く上界の不等式は grh では A(a) だけ（節「上界での ① と ③ の道具」）。</p>
+<ul class="how">
+<li><b>橋は一本道</b>（grh 4 宣言、compact 3 宣言）：A(a) → 合成持ち上げの大きさ <code>weylNormSq_compositeLift_le</code> → 制限した鎖の大きさ <code>weylNormSq_restrictedChain_le</code> → 持ち上げ一本の大きさ <code>sqrt_weylNormSq_jetMap_le</code> → ①。compact は <code>short_forms</code> → <code>weylNormSq_Bmu_le</code> → ①。</li>
+<li><b>持ち上げ一本</b>（<code>sqrt_weylNormSq_jetMap_le</code>）：① を、重さ κ = <code>columnCount</code>（特定のヤング図形、<code>isLiftWeight_columnCount</code>）、尺度 c = π̄_M（共役の絶対値の二乗が M）、増え方 L = a + 1 で使う。結論の指数のうち行の大きさの和 <code>rowSizeSum</code> 以外は x<sup>50</sup> 以下にまとめる。</li>
+<li><b>鎖</b>（<code>weylNormSq_restrictedChain_le</code>）：m 本の核の評価、類の数、係数の大きさ、Y への制限の評価の四つを掛ける。結論は exp(B + β)、β = 主項 − m·rem + 2 Σ gain_p log p + 小さい項。行の大きさの和を主項と rem に直すのは <code>chainSize_sub_le</code>（数の計算、<code>Reduction.PrimeSums</code>）。</li>
+<li><b>合成持ち上げと A(a)</b>：合成持ち上げを鎖の和に展開して鎖の評価を当て、A(a) で正規化の因子 c_B を掛けて gain を打ち消す。</li>
+</ul>
+<div class="md">{md_block(c['upper2e1_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="jetshape"><h2>jet の四つの評価の依存グラフ</h2>
