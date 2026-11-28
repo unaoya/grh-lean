@@ -2574,8 +2574,15 @@ $n$ を自然数、$h$ を実数、$z_1, \dots, z_n$ を目標の保型形式と
 \leanat{New/Reduction/Lattices/TwistedLattice.lean:317}
 ここで $\Theta_1$ はひねり無しの持ち上げの鎖、$\|\cdot\|_\sigma^2$ は共役 $\sigma$ でのノルムの 2 乗、余体積は \ref{sec:lattice} で定義したものである。Lean の補題は、一般のひねり付きの格子の載った空間のベクトルについて述べてある。主不等式の証明では、それを目標の保型形式の空間に使う。
 
-\paragraph{記号。}$d$ は目標の保型形式の空間の次元。大きさはすべて対数で測る。
+\paragraph{記号。}大きさはすべて対数で測る。
 \begin{itemize}[leftmargin=*,nosep]
+\item $d$ は、目標の保型形式の空間（$Y_0$ の上の保型形式の空間。\lean{targetForms}）の複素次元である（\lean{targetDim}）。データ $D$ だけで決まる数で、族によらない。
+\item $n$ は、族の本数である。$n \le d$。
+\item $\mathrm{main}$ は、データ $D$ だけで決まる実数で
+\[
+  \mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)
+\]
+である（\ref{sec:rem}。$k = r + 1 - m$ は源の階数、和は $E$ のすべての無限素点、$s_\infty(j) = \log j! + j\log(M/\Omega)$ は $j$ 階の jet の大きさの目安）。短い行の「大きさ $-$ 整除性」を足したもので、保型形式一本あたりの、長さの二乗の対数の主項にあたる。
 \item 目標の保型形式の族 $y_1, \dots, y_n$ の\textbf{余体積が $c$ 以下}とは、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、グラム行列式 $\det\bigl(\langle \sigma\Theta_1 y_i, \sigma\Theta_1 y_k\rangle\bigr)_{i,k}$ の絶対値が $\exp(c)$ 以下であること。$c$ は、グラム行列式の対数の上界である。
 \item 族の\textbf{指数が $\delta$ 以下}とは、族を整な保型形式に直すのに要る分母の大きさの対数（素数 $l$ ごとの $\delta_l\log l$ の和）が $\delta$ 以下であること。
 \item 誤差を表す量を二つ置く：$\mathrm{loss} = fa(\log b)^4$、$\mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3$（指数の、一次元あたりの上界）。
@@ -2607,7 +2614,7 @@ $c$ に $-m\cdot\mathrm{rem}$ が入っているのが要である。作った�
 \[
   d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; c + 2\delta .
 \]
-つまり、整な保型形式に近い族（指数が小さい族）は、余体積を小さくできない。左辺は、目標の空間の次元と main だけで決まり、族によらない。右辺は、入れた族の余体積と指数の上界である。これを、手順 2 の族と、手順 3・4 の $c$、$\delta$ に使うと
+つまり、整な保型形式に近い族（指数が小さい族）は、余体積を小さくできない。左辺は、データ $D$ だけで決まり（$d$、main、loss）、族によらない。右辺は、入れた族の余体積と指数の上界である。本数 $n$ は、仮定 $n \ge (1 - 4/b^2)\,d$ にだけ現れ、結論の式には出てこない。結論の左辺が $n$ ではなく $d$ なのは、証明の中で、族を補助の保型形式で $d$ 本の基底に延ばすからである（\ref{ch:lower} 章）。これを、手順 2 の族と、手順 3・4 の $c$、$\delta$ に使うと
 \[
   d\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\,d\cdot\mathrm{ipd}.
 \]
