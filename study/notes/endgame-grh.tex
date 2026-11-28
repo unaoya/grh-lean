@@ -450,17 +450,6 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
   命題~\ref{prop:int} は整数 $x$ についての評価で、定数 $C$ が付く。定理~\ref{thm:onesided} は、これを実数 $y$ についての $R_{d,q_0}(y) \le y^{-1/2+\varepsilon}$ に直すだけである（整数部分を取る簡単な評価）。新しい材料は入らない。
 \end{enumerate}
 
-\begin{center}
-\small
-\begin{tabular}{c}
-定理~\ref{thm:star}（主不等式）$+$ 補題~\ref{lem:rem}（$\mathrm{rem}$ の書き直し）$+$ データの性質 \\
-$\Downarrow$ \\
-系~\ref{cor:Rx} \quad $+$ \quad 系~\ref{cor:scales}（データの存在、段 4）\quad $+$ \quad 補題~\ref{lem:x1}（素数定理、段 5）\\
-$\Downarrow$ \\
-命題~\ref{prop:int}（整数 $x$）$\Rightarrow$ 定理~\ref{thm:onesided}（片側の評価）
-\end{tabular}
-\end{center}
-
 段 2〜7 は \src{New/Reduction/OneSidedBound.lean} に在る。
 
 
@@ -516,25 +505,20 @@ $\Downarrow$ \\
 {\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、前半のグラフにある補題である。素数定理（定理~\ref{thm:pnt}）と、補題~\ref{lem:polar} の両方が使う。}
 
 \paragraph{後半の構造。}
-後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。
+後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
 \begin{enumerate}
-  \item \textbf{誤差項から $L$ の非消滅へ（定理~\ref{thm:criterion}、段 8）。}
-  誤差項と $L$ 関数が結びつく所。類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$。証明は補題~\ref{lem:choose-d}（$d$ の選び方）、補題~\ref{lem:polar}（留数の式）、補題~\ref{lem:landau}（Landau の補題）。
-  \item \textbf{その仮定を、片側の評価（定理~\ref{thm:onesided}）が満たす（定理~\ref{thm:grh}、段 9）。}
-  示したい零点 $\rho$ に対し $1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とすれば、定理~\ref{thm:onesided} が定理~\ref{thm:criterion} の仮定になる。
-  \item \textbf{最後に}、定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$）から、関数等式で系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（臨界線、リーマン予想、段 10）。
+  \item \textbf{片側の判定法（定理~\ref{thm:criterion}）を示す。}
+  誤差項と $L$ 関数が結びつく所である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
+  \begin{enumerate}
+    \item \textbf{留数の式}（補題~\ref{lem:polar}）：誤差項のラプラス変換は、$L$ 関数の零点に極を持つ。補題~\ref{lem:Gres}（$G_{d,q}$ の留数）と、補題~\ref{lem:laplace}・\ref{lem:lseries}（ラプラス変換の式）から出る。
+    \item \textbf{Landau の補題}（補題~\ref{lem:landau}）：非負の重みのラプラス変換について、片側の評価から、極の無い領域が出る。
+    \item \textbf{素数 $d$ の選び方}（補題~\ref{lem:choose-d}）：ひねった $L(s,\psi\chi_K)$ の零点を避けるように、$d$ を選ぶ。仮定が「すべての $d$ について」なのは、このためである。
+  \end{enumerate}
+  \item \textbf{片側の評価（定理~\ref{thm:onesided}）と片側の判定法（定理~\ref{thm:criterion}）を合わせて、定理~\ref{thm:grh} を出す。}
+  示したい零点 $\rho$（$\operatorname{Re}\rho > 1/2$）に対し、$1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とする。すると定理~\ref{thm:onesided} の結論が、定理~\ref{thm:criterion} の仮定になる。結論は、$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$。
+  \item \textbf{定理~\ref{thm:grh} から、リーマン予想（系~\ref{cor:rh}）へ。}
+  関数等式により、$\operatorname{Re}s>1/2$ での非消滅から、零点が臨界線の上にあることが出る（系~\ref{cor:line}。ゼータの場合が系~\ref{cor:zeta}）。これを定理~\ref{thm:grh} と合わせたものが系~\ref{cor:rh} である。
 \end{enumerate}
-
-\begin{center}
-\small
-\begin{tabular}{c}
-定理~\ref{thm:onesided}（片側の評価）\quad $+$ \quad 定理~\ref{thm:criterion}（片側の判定法、段 8）\\
-$\Downarrow$ \\
-定理~\ref{thm:grh}（$\operatorname{Re}s>1/2$ で非消滅）\\
-$\Downarrow$ \quad（関数等式）\\
-系~\ref{cor:line}・\ref{cor:zeta}・\ref{cor:rh}（リーマン予想）
-\end{tabular}
-\end{center}
 
 段 9 は \src{New/Reduction/OneSidedBound.lean}、段 8 は \src{New/Reduction/Zeros/Criterion.lean} に在る。
 
