@@ -1,7 +1,9 @@
 """鍵となる主張の地図と、概念の分布。読むだけ。
 
 使い方：python3 -I study/tools/key_map.py
-  study/data/grh/key-map.json に書く（build_html_combined.py が読む）。標準出力には要約を出す。
+  study/data/<版>/key-map.json に書く（build_html_combined.py が読む）。標準出力には要約を出す。
+  python3 -I study/tools/key_map.py <版> --cell <主張の呼び名> <概念の呼び名>
+    一つのます目（その主張で新しく入る、その概念の宣言）の一覧と、見かけか本物かの分類だけを出す（ファイルは書かない）。
 
 1. 鍵となる主張（KEYS）：主不等式から正規形までの、文書 mainproof.pdf で名前を付けた主張。
    - 主張ごとに、閉包の大きさ（New と Lib の宣言の数）。
@@ -170,17 +172,20 @@ def main():
         concepts.append({"id": cid, "label": lab, "scope": scope, "note": note, "core": [c.removeprefix("New.") for c in cores],
                          "prefixes": prefixes, "size": len(mem & clo["star"]), "row": row, "own_row": own_row,
                          "new_folders": newfol.most_common(8)})
-    members = {}
+    members, cores_of = {}, {}
     for (cid, lab, scope, core, prefixes, note) in CONCEPTS:
         mem = {x for x in g.nodes if g.module(x).startswith(tuple(prefixes))} if prefixes else set()
+        cs = set()
         for c in core:
             try:
                 r = g.resolve(c)
+                cs.add(r)
                 mem.add(r)
                 mem |= users.get(r, set())
             except KeyError:
                 pass
         members[cid] = mem
+        cores_of[cid] = cs
     key_of = {kid: (lab, n) for kid, lab, n, _, _, _ in keys}
     con_of = {c[0]: c[1] for c in CONCEPTS}
     entries = []
@@ -231,6 +236,51 @@ def main():
                           "top3": [t.removeprefix("New.").split(".")[-1] for t in top],
                           "users": sorted(u.removeprefix("New.").split(".")[-1] for u in ent[y])[:3], "n_users": len(ent[y])})
     focus.sort(key=lambda f: -f["members"])
+    # 少ないが 0 でない所：その主張で新しく入る概念の宣言が、期待より少ない（半分未満）のに 0 でない所。
+    # 宣言ごとに、依存が見かけか本物かを機械的に分ける。
+    #   本物：概念の芯の宣言である、または芯の宣言に（推移的に）依存する。
+    #   置き場所（独立）：芯に依存せず、概念のほかの宣言も 3 個以下しか使わない。概念のフォルダに置かれているだけ。
+    #   置き場所（道具）：芯に依存しないが、概念のほかの宣言を 4 個以上使う。概念の理論が用意した補題で、芯とは独立に使えるもの。
+    def cell(kid, cid):
+        M, cs = members[cid], cores_of[cid]
+        root = key_of[kid][1]
+        rows = []
+        for y in sorted(M & own[kid]):
+            cy = g.closure([y])
+            inside = len(cy & M) - 1
+            if y in cs:
+                kind = "本物（芯）"
+            elif cy & cs:
+                kind = "本物"
+            elif inside <= 3:
+                kind = "置き場所（独立）"
+            else:
+                kind = "置き場所（道具）"
+            us = sorted(u for u in users.get(y, ()) if u in clo[kid] and u not in M)
+            rows.append({"decl": y.removeprefix("New."), "module": g.module(y), "kind": g.decls[y]["kind"], "class": kind, "inside": inside,
+                         "doc": first_sentence(g, y), "users": [u.removeprefix("New.").split(".")[-1] for u in us[:3]], "n_users": len(us)})
+        return rows
+    thin = []
+    U = len(clo["star"])
+    for c in concepts:
+        cid = c["id"]
+        for kid in key_of:
+            v = c["own_row"][kid]
+            exp = c["size"] * len(own[kid]) / U
+            if 0 < v <= 30 and exp >= 3 and v < 0.5 * exp:
+                rows = cell(kid, cid)
+                cnt = collections.Counter(r["class"].split("（")[0] for r in rows)
+                thin.append({"key": kid, "key_label": key_of[kid][0], "concept": cid, "concept_label": c["label"], "n": v, "expected": round(exp, 1),
+                             "real": cnt["本物"], "placed": cnt["置き場所"], "rows": rows})
+    if "--cell" in sys.argv:
+        i = sys.argv.index("--cell")
+        kid, cid = sys.argv[i + 1], sys.argv[i + 2]
+        rows = cell(kid, cid)
+        print(f"## {ED}：{key_of[kid][0]} × {con_of[cid]}（新しく入る宣言 {len(rows)}）\n")
+        print("| 宣言 | 種類 | 分類 | 概念の中で使う数 | 概念の外から直接使う宣言 |\n|---|---|---|---:|---|")
+        for r in rows:
+            print(f"| `{r['decl']}` | {r['kind']} | {r['class']} | {r['inside']} | {'、'.join(r['users'])}{' ほか' if r['n_users'] > 3 else ''} |")
+        return
     star = clo["star"]
     P6 = {pid: {x for x in star if g.module(x).startswith(tuple(pre))} for pid, _, pre, _ in PARTS6}
     liftset = members["lift"]
@@ -260,7 +310,7 @@ def main():
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "focus": focus, "key_sizes": key_sizes, "universe": len(clo["star"]), "entries": entries, "parts6": parts6, "borders": borders,
+        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "focus": focus, "thin": thin, "key_sizes": key_sizes, "universe": len(clo["star"]), "entries": entries, "parts6": parts6, "borders": borders,
     }
     path = os.path.join(STUDY, "data", ED, "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

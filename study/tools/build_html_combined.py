@@ -212,6 +212,22 @@ def keymap_sections():
     frows = "".join(frow(f) for f in tight)
     lrows = "".join(frow(f) for f in loose)
     n_self = sum(1 for f in K.get("focus", []) if f["self"])
+    # 少ないが 0 でない所
+    def trow(t):
+        def one(r):
+            cls = "ok" if r["class"].startswith("本物") else "ng"
+            tip = f'{r["class"]}／{r["kind"]}／{r["module"]}／概念の中で使う数 {r["inside"]}' + (f'／使う側：{"、".join(r["users"])}' if r["users"] else "")
+            return f'<span class="chip {cls}" title="{esc(tip)}"><code>{esc(r["decl"].split(".0.")[-1].split(".")[-1])}</code></span>'
+        return (f'<tr><td><b>{esc(t["concept_label"])}</b></td><td>{esc(t["key_label"])}</td><td class="r">{t["n"]}</td><td class="r">{t["expected"]:.0f}</td>'
+                f'<td class="r">{t["real"]}</td><td class="r">{t["placed"]}</td><td>{" ".join(one(r) for r in t["rows"])}</td></tr>')
+    TH = K.get("thin", [])
+    placed_only = sorted((t for t in TH if t["real"] == 0), key=lambda t: (t["concept_label"], t["n"]))
+    with_real = sorted((t for t in TH if t["real"] > 0), key=lambda t: (t["concept_label"], t["n"]))
+    prow = "".join(trow(t) for t in placed_only)
+    rrow = "".join(trow(t) for t in with_real)
+    n_placed = len({r["decl"] for t in TH for r in t["rows"] if not r["class"].startswith("本物")})
+    n_real = len({r["decl"] for t in TH for r in t["rows"] if r["class"].startswith("本物")})
+    thead = '<thead><tr><th>概念</th><th>主張</th><th class="r">数</th><th class="r">期待</th><th class="r">本物</th><th class="r">置き場所</th><th>宣言（触れると、分類と場所と使う側が出る）</th></tr></thead>'
     defs = "".join(f'<tr><td>{esc(c["label"])}</td><td>{"、".join(f"<code>{esc(x)}</code>" for x in c["core"]) or "—"}</td>'
                    f'<td>{"、".join(f"<code>{esc(x)}</code>" for x in c["prefixes"]) or "—"}</td>'
                    f'<td>{"、".join(f"{esc(f)} {n}" for f, n in c["new_folders"]) or "—"}</td></tr>' for c in K["concepts"])
@@ -232,6 +248,17 @@ def keymap_sections():
 <li>入口が一つに集まっていない所は、その主張の証明が、概念の宣言をあちこちで直接使っている所である。</li></ul>
 <details class="bg"><summary>集中していない所（{len(loose)} 個）</summary>
 <div class="tw"><table class="keys"><thead><tr><th>主張</th><th>概念</th><th class="r">新しく入る宣言</th><th class="r">入口の数</th><th>一番大きい入口</th><th>届く割合</th></tr></thead><tbody>{lrows}</tbody></table></div></details>
+<h3>少ないが 0 でない所：切れる依存か、本物の依存か</h3>
+<p class="lead">上の表で、青い（期待の半分未満）のに 0 でないます目（数が 30 以下のもの）を全部並べ、宣言ごとに、依存が見かけか本物かを機械的に分けた <span class="tag der" title="生データから機械で計算した値">集計</span>。全部で {len(TH)} 個のます目。</p>
+<ul class="how">
+<li><span class="chip ok">本物</span>：概念の芯の宣言である、または芯の宣言に（推移的に）依存する。置き場所を変えても消えない依存で、数学として確かめる対象。</li>
+<li><span class="chip ng">置き場所</span>：芯の宣言に依存しない。概念のフォルダに置かれているために、その概念に数えられているだけ。フォルダやファイルを直せば、このます目は 0 になる。概念のほかの宣言を 3 個以下しか使わないものを「独立」、4 個以上使うものを「道具」と呼ぶ（触れると出る）。</li>
+<li>概念の線引き（芯の宣言とフォルダ）は、人が決めた規則である（下の「概念の決め方」）。分類はその規則を機械的に当てはめたもので、目安である。芯の宣言を持たない概念（張る理論、ガロア表現と数論幾何など、フォルダだけで決めた概念）では、すべて「置き場所」になる。そこでは、概念の中で使う数が大きい宣言は、本物の依存かもしれない。</li>
+<li>重複を除くと、置き場所の宣言は {n_placed} 個、本物の宣言は {n_real} 個。</li></ul>
+<h4>全部が置き場所のます目（{len(placed_only)} 個）：置き場所を直せば 0 になる候補</h4>
+<div class="tw"><table class="keys">{thead}<tbody>{prow}</tbody></table></div>
+<h4>本物の依存を含むます目（{len(with_real)} 個）：数学として確かめる所</h4>
+<div class="tw"><table class="keys">{thead}<tbody>{rrow}</tbody></table></div>
 <details class="bg"><summary>概念の決め方（芯の宣言、フォルダ）と、属する New の宣言のフォルダ</summary>
 <div class="tw"><table><thead><tr><th>概念</th><th>芯の宣言</th><th>フォルダ</th><th>属する New の宣言（フォルダごと）</th></tr></thead><tbody>{defs}</tbody></table></div></details>'''
     out = {"keymap": keymap, "conceptmap": concept}
