@@ -793,6 +793,48 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
 \end{center}
 つまり、\textbf{素点の重さ $w(\tau)$ は、持ち上げに使う指標の重さ}であり、短い行は、その指標の重さが、持ち上げの規則でヤング図形の列になったものである。行が $k$ 本あるのは、列の高さが源の階数 $k$ だからである。
 
+\subsection{ヤング図形 $c$ の性質は、どこに効くか}\label{sec:youngprops}
+
+図~\ref{fig:young} で見える性質が、それぞれ、後のどの議論の仮定になるかを並べる。Lean には、ヤング図形 $c$ の性質を述べる補題が $166$ 個ある。下の対応は、その補題の主張と、それを使う宣言から読んだもので、証明の中での使われ方までは追っていない。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.03\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+ & 図で見える性質 & Lean の補題 & 何に効くか \\
+\midrule
+1 & 列の高さは $1$、$k$、$n_1$、$n_2$、\dots{} だけ（$n_j$ と $n_{j+1}$ の間の高さの列が無い） & \lean{columnCount_eq_zero_of_mem_Ioo}、\lean{isLiftWeight_columnCount} & \textbf{持ち上げが存在すること。}テータ核を作る条件（定義~\ref{def:liftweight}）そのもの。鎖の $m$ 本の持ち上げすべてで、同じヤング図形が使える \\
+2 & 高さ $n_j$ の列の本数が、行列式のべきと指標の重さの差に合っている & 同じ補題の等式の部分、\lean{weightX_eq} & 持ち上げた先の重さが、また同じヤング図形 $c$ で書けること。鎖が閉じる \\
+3 & 高さ $1$ の列は a-place にだけ、ちょうど $a$ 本 & \lean{columnCount_one} & 長い行。大きさでは $\#\Phi_a\cdot s_\infty(a)$、整除性では $s_p(a, \tau)$ と衝突、そして rem。源の保型形式の重さが $a$ 次の対称冪になる \\
+4 & 高さ $k$ の列が約 $w(\tau)$ 本（高さ $1$ 以外の列の箱の数は $k\,w(\tau)$ 以上 $k\,w(\tau) + x^{60}$ 以下、列の数は $w(\tau) + x^{60}$ 以下） & \lean{lowColumns_lowBoxes_bounds} & 短い行。「衝突だけが失う」（定理~\ref{thm:claim3}）の証明の中心。列と箱の数を、重さ $w(\tau)$ に直せる。main が出る \\
+5 & 行の長さを、主な長さ（第 $0$ 行が $a$ か $0$、次の $k-1$ 行が $w(\tau)$）と余りに分けられる & \lean{diagramWeight_le_rowMainLength_add_rowSlack}、\lean{sum_range_jetSize_add_eq} & 大きさの勘定。行ごとの $s_\infty$ の和が、主要部と余りに分かれる \\
+6 & 高い列は、各高さに $\Delta - (t+1)$ 本で、少ない & \lean{columnCount_le}、\lean{cast_columnCount_n_succ} & 余りが小さいこと。大きさでは余りの費用、整除性では誤差に収まる \\
+7 & 箱の総数が抑えられている & \lean{sum_height_mul_columnCount_le} など & ① と ③ の誤差の項（箱の数の対数、階数の三乗）が小さいこと \\
+8 & $X_m$ から $Y_m$ への制限で、高さを保つ列と、一つ下がる列に分かれる & \lean{keptColumns_le_columnCount}、\lean{columnsY} & 上の鎖の値を $Y_m$ に制限した先の重さが決まる。シーソー恒等式の両側が同じ重さになる \\
+\bottomrule
+\end{tabular}
+\end{center}
+性質は、二種類に分かれる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{持ち上げが成り立つための性質}（1、2、8）：列の\textbf{高さ}についての条件である。高さが、鎖の空間の階数にちょうど合っていること。これが無いと、テータ核が定義できず、鎖が閉じない。ヤング図形を選ぶ自由は、ここでほとんど無くなる。
+\item \textbf{評価が合うための性質}（3〜7）：列の\textbf{本数}についての条件である。長い行が a-place にだけあること、短い行の長さが重さ $w(\tau)$ であること、残りが小さいこと。main と rem の定義（短い行に $s_\infty(w(\tau))$ と $s_{\mathrm{fin}}(w(\tau), \tau)$、長い行に $s_\infty(a)$ と $s_{\mathrm{fin}}(a, \tau)$）は、この本数に合わせて作ってある。
+\end{itemize}
+評価のための性質は、大きさの側と整除性の側で、対になって効く。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+性質 & 大きさの側（①） & 整除性の側（③） \\
+\midrule
+長い行（3） & $\#\Phi_a\cdot s_\infty(a)$ & $s_p(a, \tau)$、衝突 \\
+短い行（4、5） & $k\sum_\tau s_\infty(w(\tau))$ & $k\sum_\tau s_p(w(\tau), \tau)$ \\
+余り（6、7） & 余りの費用 & 誤差の項 \\
+\bottomrule
+\end{tabular}
+\end{center}
+同じ性質が、一方では\textbf{行}の長さについての和（$s_\infty$）として、もう一方では\textbf{列}と箱の数についての式（予測 $D_p$）として読まれる。① が行の言葉、③ が列の言葉で書かれている、という違いに対応する。
+
+定理 B の側にも、入口が一つある。ヤング図形 $c$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
+
 \subsection{間隔 $\Delta$ は何のためにあるか}\label{sec:younggap}
 
 データから決まる数 $\Delta = 2r^8$（\lean{gap}。大きさは $x^{40}$ 程度）は、持ち上げの指標の重さ $w_j = w + (j + \tfrac12)\Delta$ を、$j$ ごとに $\Delta$ ずつ離す。Lean で $\Delta$ を使う宣言を読むと、役割は次のとおりである。
