@@ -179,6 +179,41 @@ def keymap_sections():
                 a = 0 if not c["size"] else min(1.0, v / c["size"])
                 cells += f'<td class="hc" style="--a:{a:.2f}" title="{esc(c["label"])} × {esc(k["label"])}：{v}">{v if v else ""}</td>'
             body += f'<tr><td><b>{esc(c["label"])}</b><div class="dn">{esc(c["note"])}</div></td><td class="r">{c["size"]:,}</td>{cells}</tr>'
+    # --- 同じ表を、二つの数え方で（色は、独立だった場合の期待値との比） ---
+    import math
+    U = K.get("universe", 0)
+    KS = K.get("key_sizes", {})
+
+    def ratio_table(field, size_field):
+        hrow = "".join(f'<td class="hc">{KS[k["id"]][size_field]:,}</td>' for k in keys)
+        out = f'<tr class="grp"><td colspan="2">主張ごとの大きさ（この数え方での宣言の数）</td>{hrow}</tr>'
+        for scope, cap in (("全体", "全体に効く概念"), ("一か所", "入る所が限られると見ていた概念")):
+            out += f'<tr class="grp"><td colspan="{len(keys) + 2}">{cap}</td></tr>'
+            for c in K["concepts"]:
+                if c["scope"] != scope:
+                    continue
+                cells = ""
+                for k in keys:
+                    v = c[field][k["id"]]
+                    exp = c["size"] * KS[k["id"]][size_field] / U if U else 0
+                    cls, a_, shown = "", 0.0, (v if v else "")
+                    if exp >= 3 or v >= 3:
+                        r = (v / exp) if exp > 0 else float("inf")
+                        if v == 0:
+                            cls, a_, shown = " lo", 1.0, "0"
+                        elif r >= 1:
+                            cls, a_ = " hi", min(1.0, math.log2(r) / 3) if r != float("inf") else 1.0
+                        else:
+                            cls, a_ = " lo", min(1.0, -math.log2(r) / 3)
+                    tip = f'{c["label"]} × {k["label"]}：実際 {v}、独立なら {exp:.1f}' + (f'、比 {v / exp:.2f}' if exp > 0 else "")
+                    cells += f'<td class="hc{cls}" style="--a:{a_:.2f}" title="{esc(tip)}">{shown}</td>'
+                out += f'<tr><td><b>{esc(c["label"])}</b></td><td class="r">{c["size"]:,}</td>{cells}</tr>'
+        return out
+    if KS:
+        body_ratio = ratio_table("row", "clo")
+        body_own = ratio_table("own_row", "own")
+    else:
+        body_ratio = body_own = ""
     erows = ""
     for e in K.get("entries", []):
         if not e["top"]:
@@ -199,6 +234,14 @@ def keymap_sections():
 <div class="tw"><table class="heat"><thead><tr><th>概念</th><th class="r">宣言</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
 <ul class="how"><li>「宣言」は、主不等式の閉包の中で、その概念に属する宣言の数。属する宣言＝概念のフォルダの中の宣言と、芯の宣言を直接使う宣言（下の表）。</li>
 <li>フォルダで数えているので、概念の中心でない宣言も入る。数は目安で、見るのは「どの主張で使い、どの主張で使わないか」。</li></ul>
+<h3>比べるための二つの表（色は、期待値との比）</h3>
+<p class="lead">上の表の色は、行ごとの割合である。閉包の大きい主張（主不等式、下界 C など）は、どの概念でも濃くなる。これを避ける数え方を二つ並べる <span class="tag der" title="生データから機械で計算した値">集計</span>。
+どちらも、ます目の数字は実際の数で、色は「概念と主張が無関係だった場合に入るはずの数」との比である。<b>橙</b>は期待より多い（濃いほど多い。8 倍以上で最も濃い）、<b>青</b>は期待より少ない（0 と書いたます目は、期待が 3 以上あるのに一つも無い）。期待も実際も 3 未満のます目には、色を付けない。ます目に触れると、期待値と比が出る。</p>
+<h4>表 A：閉包のまま、期待値との比で色を付ける（どこに偏って多いか）</h4>
+<div class="tw"><table class="heat"><thead><tr><th>概念</th><th class="r">宣言</th>{head}</tr></thead><tbody>{body_ratio}</tbody></table></div>
+<h4>表 B：その主張で新しく入る分だけを数える（どこで初めて入るか）</h4>
+<p class="lead">各主張について、その閉包から、閉包の中にあるほかの鍵となる主張の閉包を引いた残りだけを数える。積み重なりが無くなるので、「この概念は、この主張の所で初めて使われる」が見える。</p>
+<div class="tw"><table class="heat"><thead><tr><th>概念</th><th class="r">宣言</th>{head}</tr></thead><tbody>{body_own}</tbody></table></div>
 <h3>大きな塊は、どこから入るか</h3>
 <p class="lead">上の表は、宣言の数で測っている。ある主張が概念の宣言を何千も「使う」ように見えても、実際には、補題一つを通してその全部が依存に入っているだけのことがある。
 概念の外の宣言が直接使う、概念の中の宣言を<b>入口</b>と呼ぶ。一番大きい入口と、そこから届く概念の宣言の割合を並べる <span class="tag der" title="生データから機械で計算した値">集計</span>。</p>
@@ -687,6 +730,8 @@ table.heat th.vh { vertical-align: bottom; padding: 4px 2px; min-width: 2.1em; }
 table.heat th.vh span { writing-mode: vertical-rl; white-space: nowrap; font-weight: normal; font-size: .85em; }
 table.heat td.hc { text-align: right; font-size: .78em; padding: 3px 4px; font-variant-numeric: tabular-nums;
   background: color-mix(in srgb, var(--der) calc(var(--a) * 85%), transparent); }
+table.heat td.hc.hi { background: color-mix(in srgb, #e8590c calc(var(--a) * 75%), transparent); }
+table.heat td.hc.lo { background: color-mix(in srgb, #1c7ed6 calc(var(--a) * 55%), transparent); }
 table.heat td:first-child { min-width: 14em; }
 table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 .chip.ok { border-color: var(--accent); color: var(--accent); } .chip.ng { border-color: var(--ai); color: var(--ai); }

@@ -140,6 +140,16 @@ def main():
     E_full = {(name2id[x], name2id[y]) for x, y in contracted(g, nodes)}
     omitted = sorted(E - set(red))
     extra_full = sorted(E_full - E)
+    # 各主張で新しく入る分：その主張の閉包から、閉包の中にあるほかの鍵となる主張の閉包を引いた残り
+    name_of = {kid: n for kid, _, n, _, _, _ in keys}
+    own = {}
+    for kid in clo:
+        below = set()
+        for j in clo:
+            if j != kid and name_of[j] in clo[kid] and name_of[kid] not in clo[j]:
+                below |= clo[j]
+        own[kid] = clo[kid] - below
+    key_sizes = {kid: {"clo": len(clo[kid]), "own": len(own[kid])} for kid in clo}
     # 概念
     users = g.users()
     concepts = []
@@ -155,9 +165,10 @@ def main():
             mem.add(c)
             mem |= users.get(c, set())
         row = {kid: len(mem & clo[kid]) for kid, *_ in keys}
+        own_row = {kid: len(mem & own[kid]) for kid, *_ in keys}
         newfol = collections.Counter(".".join(g.module(x).split(".")[1:3]) for x in mem & clo["star"] if g.is_new(x))
         concepts.append({"id": cid, "label": lab, "scope": scope, "note": note, "core": [c.removeprefix("New.") for c in cores],
-                         "prefixes": prefixes, "size": len(mem & clo["star"]), "row": row,
+                         "prefixes": prefixes, "size": len(mem & clo["star"]), "row": row, "own_row": own_row,
                          "new_folders": newfol.most_common(8)})
     members = {}
     for (cid, lab, scope, core, prefixes, note) in CONCEPTS:
@@ -218,7 +229,7 @@ def main():
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "entries": entries, "parts6": parts6, "borders": borders,
+        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "key_sizes": key_sizes, "universe": len(clo["star"]), "entries": entries, "parts6": parts6, "borders": borders,
     }
     path = os.path.join(STUDY, "data", ED, "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
