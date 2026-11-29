@@ -134,7 +134,7 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
 読み方を添える。
 \begin{itemize}[leftmargin=*,nosep]
 \item $\Lambda_K$ は、$K$ で分解しない素数だけを数える重みである。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。
-\item $s_\infty(j)$ は、$j$ 階の jet（テータ関数の微分）の大きさの対数の目安。$s_{\mathrm{fin}}(y, \tau)$ は、素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したものである。
+\item $s_\infty(j)$ は、$j$ 階の jet（テータ関数の微分）の大きさの対数の目安である（注意~\ref{rem:jetsize}）。$s_{\mathrm{fin}}(y, \tau)$ は、「素点 $\tau$ の図形の、長さ $y$ の行に対応する jet の整除性を、素数について足したもの」と呼ぶ。この呼び名の中身（行と微分の関係、jet の付値との関係を与える四つの主張）は、\ref{sec:sfinjet} で述べる。行一本についての定理があるわけではない。
 \item \textbf{行}とは、ヤング図形の行のことである。保型形式の重さ（値の空間の表現）は、\textbf{無限素点 $\tau$ ごとに}ヤング図形を一つ与えて決める（\ref{sec:weight}、定義~\ref{def:columncount}）。図形の行の長さが、その素点で取る jet の微分の階数になる。Alpöge の証明の図形には、行が二種類ある。\textbf{短い行}は長さが素点の重さ $w(\tau)$（と小さな余り）の行で、どの素点にも、各段に約 $k$ 本ある。\textbf{長い行}は長さ $a$ の行で、a-place $\tau \in \Phi_a$ にだけ、一本ある。
 \item $\mathrm{main}$ は、短い行の「大きさ $-$ 整除性」$s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)$ を、素点 $\tau$、行（$k$ 本）、持ち上げ（$m$ 本）について足したものである。上界にも下界にも同じ形で現れ、打ち消す。
 \item $s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、a-place での平均の期待値（主要部）である。$\mathrm{rem}$ は、\textbf{a-place の長い行（長さ $a$）で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
@@ -167,6 +167,155 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
 となる（\lean{jetSize_sub_mainPrimeSum_le}）。無限素点の側の定数（周期）と、有限素点の側の定数（素数の和の主要部）が、同じ $L'/L(1, \chi_K)$ で書けていて、長い行の「大きさ $-$ 期待される整除性」から消える。残る $a\log(\cdots)$ を打ち消すのが、レベル $N$ である。
 \end{enumerate}
 \end{remark}
+
+\subsection{素数の和 $s_{\mathrm{fin}}$ と jet の整除性：行、微分、四つの主張}\label{sec:sfinjet}
+
+定義~\ref{def:mainrem} の $s_{\mathrm{fin}}(y, \tau)$ は、フォン・マンゴルト関数を使った素数についての和で、式の中に jet も保型形式も出てこない。一方で、この文書では「$s_{\mathrm{fin}}(y, \tau)$ は、素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したもの」と読んでいる。この節は、その読み方の中身を述べる。先に結論を書く。
+\begin{itemize}[leftmargin=*,nosep]
+\item 「長さ $y$ の行の jet は、$p$ でこれだけ割り切れる」という、行一本についての定理は、Lean には\textbf{無い}。
+\item あるのは四つの主張で、それらをつなぐと上の読み方になる（\ref{sec:fourclaims}）。そのうち jet が実際に出てくるのは二つ（jet の評価 ③ と ④）である。
+\end{itemize}
+この節は、後の章の内容を先取りしている。詳しい定義は \ref{ch:theta} 章、\ref{ch:jets} 章、\ref{ch:upper} 章にある。
+
+\subsubsection{ヤング図形：何に、いくつ付いているか}
+
+\textbf{図形の与え方。}Lean では、ヤング図形を、列の高さごとの本数で与える。無限素点 $\tau \in \Phi$ と自然数 $h$ について、$\kappa_\tau(h)$ を、素点 $\tau$ の図形の、高さ $h$ の列の本数とする。つまり $\kappa : \Phi \times \mathbb{N} \to \mathbb{N}$ が、\textbf{無限素点ごとに一つずつのヤング図形}を与える。第 $i$ 行（$0$ から数える）の長さは、高さが $i$ より大きい列の本数
+\[
+  \lambda(\tau, i) = \sum_{h > i}\kappa_\tau(h)
+\]
+である（\lean{diagramWeight}。実際には、空間の階数より低い列だけで数える）。
+
+\textbf{図形は、テータ核ごとに一つ。}図形は、論文全体で一つだけ決まっているのではない。保型形式の\textbf{重さ}（値の空間であるワイル加群。$\tau$ ごとの図形と、行列式のべきで決まる）であり、テータ持ち上げの核（定義~\ref{def:kernel}）は、両側の保型形式に共通の図形 $\kappa$ を一つ持つ。だから、図形は「どの持ち上げか」ごとに決まる。Alpöge の証明に出てくる持ち上げと、その図形は次のとおりである。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}}
+\toprule
+持ち上げ & 図形（Lean） & 中身 \\
+\midrule
+上の鎖 $X_0 \to \cdots \to X_m$（上界） & 図形 $c$（\lean{columnCount}） & $m$ 本の持ち上げで\textbf{同じ図形}。$j$ 本目は、高さ $n_{j+1}$ 未満の列だけで読む。持ち上げるごとに図形が取り替わるのではなく、同じ図形の、より高い列までが見えてくる \\
+下の鎖 $Y_0 \to \cdots \to Y_m$ & \lean{columnsY} & 図形 $c$ から決まる \\
+一本の持ち上げ $W_j \to V_j$（下界） & \lean{DescentPair.columnCount} & $j$ ごとに決まる \\
+階数 $1$ の持ち上げ（組 $(\nu, z)$。下界） & 行が一本の図形（\lean{rowLength}） & 素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本。組ごとに決まる \\
+jet の評価 ①・③ & 任意の図形 $\kappa$ & 一般の図形についての主張。上の図形に当てはめて使う \\
+\bottomrule
+\end{tabular}
+\end{center}
+どの場合も、データ $D$（と $j$、組）から図形が一つに決まり、$\tau$ に対応させる図形を途中で取り替えることはない。定義~\ref{def:mainrem} の「短い行」「長い行」は、上の鎖の図形 $c$ の行のことである：a-place では第 $0$ 行に長さ $a$ の部分（長い行）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（短い行。定義~\ref{def:columncount}）。下界の階数 $1$ の持ち上げでは、主な組の行の長さが $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下で、これも短い行である。
+
+\subsubsection{「$\tau$ の変数」とは何か}
+
+階数 $n$ と $n'$ の二つのエルミート空間の間の持ち上げを考える。テータ関数は、$E$ 上の $n' \times n$ 行列の空間 $V = \mathrm{Hom}$ に付く（\ref{sec:weil}）。$E$ は CM 体なので
+\[
+  V \otimes_{\mathbb{Q}}\mathbb{R} \;\cong\; \prod_{\tau \in \Phi} M_{n' \times n}(\mathbb{C})
+\]
+で、$V$ のアデールの点の無限素点の成分は、\textbf{無限素点 $\tau$ ごとに、複素数の $n' \times n$ 行列 $z_\tau$ を一つ}並べたものになる。データ $\Phi$ のテータ関数を、有限部分を $0$ にして無限素点の成分の関数と見て、ガウス因子を掛けると、変数 $z = (z_{\tau, b, a})$（$\tau \in \Phi$、$1 \le b \le n'$、$1 \le a \le n$）の整関数になる（\lean{entireTheta}）。「$\tau$ の変数」とは、行列 $z_\tau$ の $n'n$ 個の成分のことである。jet は、この整関数の、$z = 0$ でのテイラー係数（に階乗を掛けたもの）である。
+
+\subsubsection{行の長さは、微分の階数である}
+
+\begin{theorem}[テータ核の成分は jet で、微分の階数は行の長さ。\lean{thetaKernel}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}]\label{thm:rowjet}
+$\kappa$ を、階数 $n < n'$ の持ち上げの重さの条件を満たす図形（\lean{FitsRanks}）とし、$S_\kappa(z)$ を、行列の族 $z = (z_\tau)_{\tau \in \Phi}$ のシューア行列（$z$ がワイル加群の間に引き起こす写像の行列。\lean{schur}）、$P_{i'i}(z)$ をその成分の多項式とする。
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{核の成分は jet}（テータ核の定義）：データ $\Phi$ のテータ関数のテイラー級数を $F$（変数を尺度 $c$ 倍して取る）とすると、テータ核の値は
+\[
+  \mathrm{jetMap}(\Phi)_{i'i} = P_{i'i}(\partial)F\,\big|_{z = 0} .
+\]
+多項式 $P_{i'i}$ を、変数 $z_{\tau, b, a}$ についての微分作用素として $F$ に当て、$0$ での値を取ったものである。
+\item \textbf{微分の階数の合計は、箱の数}：$P_{i'i}$ は斉次で、次数は図形の箱の総数 $B = \sum_\tau\sum_i\lambda(\tau, i)$ である。すなわち $P_{i'i}(cz) = c^{B}P_{i'i}(z)$。
+\item \textbf{行ごとの階数は、行の長さ}：複素行列の族 $z$ について、数 $\rho_{\tau, i} \ge 0$（$z_\tau$ の特異値の二乗を大きい順に並べたもの）があって、$\sum_i\rho_{\tau, i} \le \sum_{a, b}|z_{\tau, b, a}|^2$ で、すべてのベクトル $\xi$ について
+\[
+  \bigl\|S_\kappa(z)\,\xi\bigr\|^2 \;\le\; \prod_{\tau \in \Phi}\prod_{i}\rho_{\tau, i}^{\;\lambda(\tau, i)}\cdot\|\xi\|^2 .
+\]
+\end{enumerate}
+\end{theorem}
+\leanat{Lib/Weil/CompactLift/ThetaKernelDefs.lean:378, 312、Lib/GLn/SchurModule/SchurNorm.lean:211}
+読み方：
+\begin{itemize}[leftmargin=*]
+\item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向（$i$ 番目の特異値の方向）について、次数 $\lambda(\tau, i)$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\lambda(\tau, i)$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
+\item 一番分かりやすいのは、行が一本の場合である。素点 $\tau$ の図形が長さ $\ell$ の行一本なら、ワイル加群は対称冪 $\mathrm{Sym}^\ell$ で、$S_\kappa(z)$ の成分は $z_\tau$ の成分の $\ell$ 次の単項式の一次結合になる。核の成分は、テータ関数を $z_\tau$ について合わせて $\ell$ 階微分したものである。下界の階数 $1$ の持ち上げ（組）がこの場合で、Lean の \lean{rowLength} の注釈は「素点 $\tau$ での重さの一本の行の長さ。取る微分の階数」と書いている。
+\item 上の鎖の図形 $c$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる。
+\item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容である。\interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。Kashiwara--Vergne、Howe の理論にあたる。
+\end{itemize}
+
+以上から、「素点 $\tau$ の長さ $y$ の行の jet」とは、\textbf{テータ関数を、素点 $\tau$ の変数 $z_\tau$ について $y$ 階微分したもの}（で、図形の長さ $y$ の行に対応する成分）である。その「整除性」とは、この jet の値（代数的数）を、$\mathbb{C}$ を $\mathbb{C}_p$ に埋め込んで見たときの $p$ 進の付値である。
+
+\subsubsection{$s_{\mathrm{fin}}$ と jet を結ぶ四つの主張}\label{sec:fourclaims}
+
+$p$ を素数とする。$v(\pi_p)$ を、$p = d$ のとき $1/2$、ほかで $1$ とし（$p$ の上の $K$ の素元の付値）、$I_p$ を、$p$ が $K$ で惰性のとき正の奇数の全体、$p = d$ のとき正の整数の全体、$p$ が分解するとき空集合とする。
+\begin{definition}[素数ごとの素数の和、\lean{localPrimeSum}、\lean{localPrimeSumTotal}、\lean{gain}]\label{def:localsum}
+実数 $y$ と $\tau \in \Phi$ について
+\begin{align*}
+  s_p(y, \tau) &= v(\pi_p)\sum_{e \in I_p}\Bigl(\frac{y}{p^e} - w(-p^e\tau)\Bigr)_+ ,\\
+  S_p &= \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr),\qquad
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\cdot S_p\Bigr).
+\end{align*}
+\end{definition}
+\leanat{New/UpperBound/Size/ShortColumns.lean:76, 82, 87}
+$s_p(y, \tau)$ の形を読む。$\sum_e y/p^e$ は、$y!$ の $p$ 進の付値を与えるルジャンドルの公式 $\sum_e\lfloor y/p^e\rfloor$ と同じ形で、「$y$ 階の微分は、階乗の分だけ $p$ で割り切れる」ことに対応する。そこから、\textbf{相手の素点} $-p^e\tau$ の重さ $w(-p^e\tau)$ を引き、負になる項は捨てる。$e$ を奇数に限ること（惰性の素数の場合）は、主張 1 で、$\Lambda_K(p^e) = \Lambda(p^e)(1 - \chi_K(p^e))$ が $e$ が偶数のとき $0$ になることと合っている。\interp jet の側では、CM 楕円曲線の形式群で $p$ 倍の写像がフロベニウスの冪になること（正規形。\ref{sec:normalform}）から、この形が出ると読めるが、ここでは確かめていない。
+
+\begin{theorem}[主張 1：$s_{\mathrm{fin}}$ は、素数ごとの和に分かれる。\lean{primeSum_eq_sum_localPrimeSum}]\label{thm:claim1}
+$y \le a$、$U \ge x_1$ のとき、すべての $\tau \in \Phi$ で
+\[
+  s_{\mathrm{fin}}(y, \tau) = \sum_{p < U,\ p \text{ は素数}}2\,s_p(y, \tau)\log p .
+\]
+\end{theorem}
+\leanat{New/UpperBound/Size/Estimates.lean:111}
+フォン・マンゴルト関数の和を、素数べき $\nu = p^e$ ごとにまとめ直しただけの、初等的な等式である。$\Lambda_K(p^e) = \log p\cdot(1 - \chi_K(p^e))$ が、惰性の素数で $e$ が奇数のとき $2\log p$、$p = d$ で $\log p$、ほかで $0$ であることによる。jet は出てこない。この等式で、$s_{\mathrm{fin}}$ についての話は、素数 $p$ ごとの $s_p$ についての話になる。因子 $2$ は、惰性の素数での $1 - \chi_K(p^e) = 2$ から来る（$p = d$ では $1 - \chi_K = 1$ で、$v(\pi_p) = 1/2$ と合う）。
+
+\begin{theorem}[主張 2：jet の付値は、図形で書いた予測以上（jet の評価 ③）。\lean{norm_jet_minorProd_jetSeries_le}]\label{thm:claim2}
+$p$ を $K$ で分解しない素数、$\kappa$ を図形、$N$ を行き先の階数とする。標準データのテータ級数 $F$ の jet を、図形 $\kappa$ の小行列式の積 $P_y$ に沿って取ったものは
+\[
+  v_p\bigl(P_y(\partial)F(0)\bigr) \;\ge\; D_p(\kappa, N) - fN^3\bigl(1 + \log_p\max(B, 1)\bigr)
+\]
+を満たす。$D_p(\kappa, N)$ は、図形 $\kappa$ の\textbf{予測される整除性}（定義~\ref{ub:def:D}）である。
+\end{theorem}
+\leanat{New/Derivatives/Vacuum/Divisibility.lean:202}
+jet が出てくるのは、ここである（正確な主張は定理~\ref{e3:thm:3}）。ただし、$D_p(\kappa, N)$ は\textbf{図形全体}の列の数と箱の数で書いた式で、行一本ごとの量ではない。
+
+\begin{theorem}[主張 3：図形 $c$ の予測は、素数ごとの素数の和以上。\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}]\label{thm:claim3}
+$p < x_1$ を $K$ で分解しない素数、$j < m$ とする。上の鎖の $j$ 本目の持ち上げの図形（図形 $c$ を高さ $n_{j+1}$ 未満で読んだもの）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$ は
+\[
+  \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp}
+\]
+を満たす（$S$ は、長い行を除く素点の集合。定理~\ref{ub:thm:only}）。また、$p$ について足すと
+\[
+  2\sum_{p}\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr).
+\]
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/JetExponent.lean:497、New/UpperBound/Size/ArchimedeanSize.lean:150}
+\textbf{「長さ $y$ の行 $\leftrightarrow$ $s_p(y, \tau)$」の対応が現れるのは、ここである。}$\mathrm{gain}_p/m = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)$ は、図形 $c$ の行に合わせた形をしている：a-place の長い行（長さ $a$）一本ごとに $s_p(a, \tau)$、各素点の短い行（長さ $w(\tau)$）$k$ 本ごとに $s_p(w(\tau), \tau)$。ただし、これは図形全体について足した形の\textbf{不等式}で、中身は図形の列の数と重さの比べだけである（jet は使わない）。$\mathrm{collisionSum}$ は、長い行の相手の素点がまた a-place になる場合（衝突）に失う分である。
+
+\begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:claim4}
+次数 $l = (l_\tau)$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすとする。共役がすべて $\exp(fmb/k)$ 以下の数 $t \ne 0$ があって、すべての素数 $p$ と埋め込み $\mathbb{C} \to \mathbb{C}_p$ について、$\tau$ の変数について合わせて $l_\tau$ 階の jet で
+\[
+  v_p\bigl(t^{-1}\cdot(\text{その jet})\bigr) \;\le\; S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr)
+\]
+となるものがある。
+\end{theorem}
+\leanat{New/Derivatives/Sharpness/BoundAttained.lean:385}
+主張 2・3 と逆向き（付値は\textbf{高々}）である。正確な主張は定理~\ref{thm:e4}。素点 $\tau$ について足した形で、行一本ごとの主張ではない。$S_p$ を素数について足すと、$\sum_p 2S_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（\lean{sum_localPrimeSumTotal_mul_log_le}。主張 1 から）。
+
+\subsubsection{四つを合わせると}
+
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.4\linewidth}l>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+ & 述べていること & 向き & jet は出るか \\
+\midrule
+主張 1 & $s_{\mathrm{fin}} = \sum_p 2s_p\log p$ & 等式 & 出ない（初等的） \\
+主張 2（③） & jet の付値と、図形全体の予測 $D_p$ & 付値 $\ge$ & 出る \\
+主張 3 & 図形 $c$ の $D_p$ と、行ごとの $s_p$ の和 & $D_p \ge$ & 出ない（図形の勘定） \\
+主張 4（④） & 短い行の jet の付値と、$\sum_\tau s_p(w(\tau), \tau)$ & 付値 $\le$ & 出る \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{上界}は 1・2・3 を使う。図形 $c$ の持ち上げの核の値は、$p$ で少なくとも $\mathrm{gain}_p/m$（から衝突と誤差を引いた分）割り切れる。素数について足すと、長い行から $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$、短い行から $k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ が出る。
+\item \textbf{下界}は 1・4 を使う。短い行の jet は、$p$ で高々 $S_p$ しか割り切れない。素数について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下。
+\item \textbf{短い行については、上からも下からも押さえてある。}$s_{\mathrm{fin}}(w(\tau), \tau)$ は、上界では「少なくともこれだけ割り切れる」、下界では「高々これだけ」として現れ、これが main の整除性の部分になって打ち消す。
+\item \textbf{長い行については、下からの評価（少なくともこれだけ割り切れる）しか無い。}だから長い行の側は打ち消す相手が無く、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ がそのまま上界に残る。これと期待値 $s_{\mathrm{main}}$ の差が rem である。
+\item 「長さ $y$ の行の jet の付値は、ちょうど $s_p(y, \tau)$」という、行一本・素点一つについての等式は、Lean には無く、証明も使っていない。$s_{\mathrm{fin}}(y, \tau)$ を「長さ $y$ の行の jet の整除性」と呼ぶのは、主張 3 の右辺が行ごとの和の形をしていることと、主張 4 が短い行でその和を達成することからの、\textbf{呼び名}である。
+\end{itemize}
 
 \subsection{原型：整数は $1$ 以上}
 
@@ -1610,7 +1759,7 @@ $y = (y_\tau)$ を、行が $n$ で添字づけられた整な行列（成分は
 \leanat{New/Derivatives/Divisibility/Count.lean:419}
 \begin{itemize}[leftmargin=*]
 \item $a_\tau$ は長い行の長さ（a-place で $a$、ほかで $0$）。第一項は、長い行の整除性が相手の素点の列に食われる形：相手が a-place なら $a_{\tau'} = a$ で消える（衝突）。
-\item \interp $\sum_e a/p^e$ はルジャンドルの公式の形で、$e$ を奇数に限ることと $v(\pi_p)$ の因子が、素数の和 $s_{\mathrm{fin}}$ の $(1 - \chi_K)$ に当たる。上界の $\mathrm{gain}_p$ との正確な関係は、この文書では確かめていない。
+\item $\sum_e a/p^e$ はルジャンドルの公式の形で、$e$ を奇数に限ることと $v(\pi_p)$ の因子が、素数の和 $s_{\mathrm{fin}}$ の $(1 - \chi_K)$ に当たる（主張 1、定理~\ref{thm:claim1}）。上界の $\mathrm{gain}_p$ との関係は、定理~\ref{ub:thm:only}（主張 3、定理~\ref{thm:claim3}）が与える。
 \end{itemize}
 
 三段とも、$D$ から $f N^3\bigl(1 + \log_p\max(B, 1)\bigr)$ を引いたものが付値の下界になる。
