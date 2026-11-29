@@ -27,7 +27,7 @@ unsafe def main (args : List String) : IO Unit := do
   let want := (← IO.FS.lines args[1]!).toList.filter (· ≠ "") |>.map String.toName
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let env ← importModules (mods.toArray.map fun m => {module := m}) {} (loadExts := true)
+  let env ← importModules (mods.toArray.map fun m => {module := m, importAll := true}) {} (loadExts := true)
   let h ← IO.FS.Handle.mk args[2]! .write
   h.putStrLn "name\tmodule\tkind\tfingerprint\ttype"
   let clean (s : String) : String := (s.replace "\n" " ").replace "\t" " "

@@ -23,7 +23,7 @@ unsafe def main (args : List String) : IO Unit := do
   let pre := args[1]!
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let env ← importModules (mods.toArray.map fun m => {module := m}) {} (loadExts := true)
+  let env ← importModules (mods.toArray.map fun m => {module := m, importAll := true}) {} (loadExts := true)
   let names := env.header.moduleNames
   let own (m : Name) : Bool := ownRoots.contains m.getRoot
   let hm ← IO.FS.Handle.mk (pre ++ ".modules.tsv") .write

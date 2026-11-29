@@ -41,7 +41,7 @@ unsafe def main (args : List String) : IO Unit := do
   let mods := (← IO.FS.lines args[0]!).toList.filter (· ≠ "") |>.map String.toName
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let env ← importModules (mods.toArray.map fun m => {module := m}) {} (loadExts := true)
+  let env ← importModules (mods.toArray.map fun m => {module := m, importAll := true}) {} (loadExts := true)
   let names := env.header.moduleNames
   let modOf (n : Name) : Name := (env.getModuleIdxFor? n).map (names[·.toNat]!) |>.getD .anonymous
   let own (n : Name) : Bool := ownRoots.contains (modOf n).getRoot

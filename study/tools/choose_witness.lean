@@ -31,7 +31,7 @@ unsafe def main (args : List String) : IO Unit := do
   let defSet : NameSet := defs.foldl (·.insert ·) {}
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let env ← importModules (mods.toArray.map fun m => {module := m}) {} (loadExts := true)
+  let env ← importModules (mods.toArray.map fun m => {module := m, importAll := true}) {} (loadExts := true)
   let h ← IO.FS.Handle.mk args[3]! .write
   h.putStrLn "name\tstatement\tcategory\tchain_length\tchain\textra"
   let clean (s : String) : String := (s.replace "\n" " ").replace "\t" " "

@@ -68,6 +68,14 @@ def fold_parents(decls):
     parent = {}
     for name, row in decls.items():
         p = name
+        # module system の版では、補助の宣言の名前が `_private.<モジュール>.0.<もとの名前>` になる。
+        # 補助の宣言なら、頭を外して、もとの名前の親をたどる（元の版と同じ寄せ方になる）。
+        if name.startswith("_private.") and ".0." in name and is_auto(name, row):
+            rest = name.split(".0.", 1)[1]
+            while rest not in decls and "." in rest:
+                rest = rest.rsplit(".", 1)[0]
+            if rest in decls:
+                p = rest
         while p in decls and is_auto(p, decls[p]) and "." in p:
             q = p.rsplit(".", 1)[0]
             if q not in decls:
