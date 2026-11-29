@@ -90,6 +90,9 @@ run single-inputs $PY $T/direct_inputs.py $ED New.Data.exists_hasSmallRatios_hei
 run cost-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out cost-inputs
 run aux-inputs $PY $T/direct_inputs.py $ED New.Data.exists_span_isAuxiliaryForm_eq_top --marks $MK --min-closure 500 --out aux-inputs
 
+# 主要な量が主張に現れる宣言（量と注記は quantities.json）
+run quantities $PY $T/quantity_uses.py $ED
+
 if [ "$HTML" = 1 ]; then
   run html $PY $T/build_html_combined.py --edition $ED
 fi

@@ -259,6 +259,7 @@ def main(datadir, outdir):
         lower2e2_md=rd("data", ed, "lower-to-e2.md"),
         lower2e4_md=rd("data", ed, "lower-to-e4.md"),
         lower2e1_md=rd("data", ed, "lower-to-e1.md"),
+        quantities_md=rd("data", ed, "quantities.md"),
         cinputs_md=rd("data", ed, "c-inputs.md"),
         singleinputs_md=rd("data", ed, "single-inputs.md"),
         costinputs_md=rd("data", ed, "cost-inputs.md"),
@@ -812,6 +813,18 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['e4parts_md'].split(chr(10), 2)[-1])}</div>
 <h3>New の部分の依存の図</h3>
 <div class="md">{md_block(c['e4proof_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="quantities"><h2>五つの量が、どの主張に、どう現れるか</h2>
+<p class="lead">主不等式 m·rem ≤ f·a·(log b)<sup>5</sup> は、実数 rem についての不等式で、証明は main、s<sub>∞</sub>、s<sub>fin</sub>、s<sub>main</sub> という実数を経由する。これらの量が<b>主張に現れる</b>宣言を全部拾い、一つずつ Lean の主張を読んで、式と役割を書いた {TAG['der']}（<code>study/tools/quantity_uses.py</code>。宣言の一覧・依存・使う側は機械で、「主張（式）」と「役割」は <code>study/tools/quantities.json</code> の注記）。証明は読んでいない（注記したものを除く）。</p>
+<ul class="how">
+<li><b>量が主張に現れる定理は、全部で 30 個ほど</b>で、四つの組に分かれる：式についての初等的な評価、上界の側（A(a) へ）、下界の側（C へ）、主不等式の後（GRH へ）。</li>
+<li><b>上界の側</b>：s<sub>∞</sub> は、① を一本の核に当てた指数（行の長さについての和）として入る。それを足した chainSize（s<sub>∞</sub> だけの式）を、等式 <code>mainAmount_sub_add_two_mul_sum_gain</code> で main − m·rem + 2Σ gain<sub>p</sub> log p の形に書き直す。<b>この等式が、五つの量が全部現れるただ一つの主張</b>で、main と rem がこの形で定義されている理由にあたる。素数の和 s<sub>fin</sub> は、gain（③ の側の整除性）を通して入り、等式の中で打ち消す。</li>
+<li><b>下界の側</b>：s<sub>∞</sub> は ②（持ち上げのノルムの大きさ）から、s<sub>fin</sub> は ④（素数ごとの S<sub>p</sub>）を足したものとして入り、一つの組について dir になる。それが k 倍、d 倍、m 倍されて main になる。<b>下界の側には rem も s<sub>main</sub> も現れない</b>（長い行が無いので）。</li>
+<li><b>rem が現れるのは、上界の側の四つの定理と、主不等式、rem を素数の和の誤差で書く等式（<code>totalRemainder_eq</code>）だけ</b>。最後の等式は主不等式の証明には入らず、主不等式から GRH への側で使う。</li>
+<li><b>上界と下界の両方が使う補題は、二つだけ</b>：<code>jetSize_le_add</code>（行の長さがずれたときの s<sub>∞</sub>）と <code>primeSum_eq_sum_localPrimeSum</code>（s<sub>fin</sub> を素数ごとに分ける）。量そのものの定義のほかには、上界と下界は、量についての事実をほとんど共有していない。</li>
+</ul>
+<div class="md">{md_block(c['quantities_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="lower2e24"><h2>下界 C と ②・④ の間</h2>
