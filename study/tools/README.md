@@ -21,7 +21,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | 道具 | 中身 |
 |---|---|
 | `depgraph.py` | 共通の部品：読み込み（辺の見方つき）、名前の解決、閉包（除く・止まる頂点つき）、最短の道、フォルダごとの数、合流点、入口の辺、名前の検索。ほかの道具もこれを使う（`bound_composition.edges` 経由を含む） |
-| `dg.py` | 調べるコマンド。`python3 -I study/tools/dg.py <grh｜grh-compact｜both> [--view 見方] <search｜info｜closure｜path｜compare｜frontier｜entries> …`。`both` で両方の版。使い方は先頭の注釈 |
+| `dg.py` | 調べるコマンド。`python3 -I study/tools/dg.py <grh｜grh-compact｜both> [--view 見方] <search｜info｜closure｜path｜compare｜frontier｜entries｜graph｜names> …`。`both` で両方の版。使い方は先頭の注釈。`graph` は依存の図（辺の種類の描き分け、`--elide` で入りも出も一本の節点を省く、`--nodes` で挙げた宣言だけの縮約）。`names` は呼び名の表 |
 | `summarize_decls.py` | 宣言の表の集計、自動生成の宣言を親に寄せる `fold_parents`、`resolve`（道具 2） |
 | `concept_tree.py` | 概念の木と、宣言の表の読み込み `load`（ほかの道具の土台） |
 
@@ -54,6 +54,8 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md`、`--out` で `upper-to-e1.md`・`lower-to-e1.md`・`lower-to-e2.md`・`lower-to-e4.md` など | 根（上界・下界の不等式）から目標（jet の評価）までの橋と、橋が使うほかの入力。既定は上界から ③。`--edition`・`--roots`・`--targets` で任意の根と目標に使える |
 | `check_doc_refs.py` | （標準出力） | 文書（TeX）が名前を挙げている宣言が、ある版のソースに在るか。`--diff` で監視の差分の表と突き合わせる。使い方：`<版のフォルダ> <文書.tex>…` |
 | `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…` |
+| `rename_refs.py` | （標準出力。`--apply` で文書を書き換える） | 文書の `\lean{…}` の名前を、監視の差分の表（`renamed.tsv`）に沿って付け替える。決まらないものは候補を並べる。使い方：`<renamed.tsv> <文書.tex>… [--apply]` |
+| `names.json` | — | 呼び名の表：呼び名（`star`、`Aa`、`e1` など）→ 日本語の名前、宣言の名前、版ごとの違い。`depgraph.Graph.resolve` と `dg.py` が読む。宣言の名前が変わったら、ここだけ直す |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |
 | `lib_inputs.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明が、決まった Lib のフォルダから直接使う定理（外部の入力）。例：② が使う L 値の Lib（`e2-lib-inputs`） |

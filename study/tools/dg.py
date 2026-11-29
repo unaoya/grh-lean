@@ -20,7 +20,17 @@
                                         頂点どうしの道（どの頂点がどの頂点を使うか）も出す
   entries ROOT --into PREFIX [--ban X,..] [--top 10]
                                         ROOT の閉包の中で、PREFIX のモジュールの外から中へ入る辺を、入った先の閉包の大きい順に
+  graph (--roots R.. [--targets T..] | --nodes N..) [--contract] [--elide] [--new] [--keep N..] [--format mermaid|md]
+                                        依存の図。--roots と --targets なら、その間の道の上の宣言の図（--targets が無ければ閉包）。
+                                        --nodes なら、挙げた宣言だけの図（間の宣言は飛ばす）。
+                                        --contract：--roots/--targets のとき、呼び名の表にある宣言だけを残して間を飛ばす。
+                                        --elide：入る辺も出る辺も一本だけの節点（通り道）を省く。辺に省いた数を書く。
+                                        辺は種類で描き分ける（主張＝太線、証明＝実線、定義の値など＝点線）。
+  names [--missing]                     呼び名の表（names.json）と、この版での宣言。--missing は、この版に無いものだけ
+名前には、呼び名の表の呼び名（star、Aa、e1 など）も使える。ほかの版での名前を書いても、この版の名前に直す。
 例：
+  python3 -I study/tools/dg.py grh-snapshot graph --roots Aa --targets e1 --new --elide
+  python3 -I study/tools/dg.py grh-snapshot graph --nodes star Aa Ab B C e1 e3 --format md
   python3 -I study/tools/dg.py both closure Data.integral_forms_long --level 2 --new
   python3 -I study/tools/dg.py grh-compact path Data.enough_forms --to-folder Lib.PadicHodge
   python3 -I study/tools/dg.py grh compare --a Data.enough_forms --b Data.integral_forms_long
@@ -108,6 +118,75 @@ def cmd_entries(g, a):
                    [(k, f"`{u}`〔{g.module(u)}〕", f"`{v}`〔{g.module(v)}〕") for k, u, v in rows]))
 
 
+STYLE = {"主張": "==>", "証明": "-->", "定義の値": "-.->", "定義の中の証明": "-.->", "存在を構成に": "-.->"}
+ORDER = ["主張", "証明", "定義の値", "定義の中の証明", "存在を構成に"]
+
+
+def short(n):
+    for pre in ("New.Data.", "New.Parameters.", "New."):
+        if n.startswith(pre):
+            return n[len(pre):]
+    return n
+
+
+def cmd_graph(g, a):
+    keep = set(g.resolve(x) for x in (a.keep or []))
+    if a.nodes:
+        nodes = {g.resolve(x) for x in a.nodes}
+        edges = g.contracted(nodes)
+        keep |= nodes if not a.elide else set()
+    else:
+        roots = [g.resolve(x) for x in a.roots]
+        targets = [g.resolve(x) for x in (a.targets or [])]
+        nodes = g.between(roots, targets) if targets else g.closure(roots)
+        if a.new:
+            nodes = {n for n in nodes if g.is_new(n)}
+        keep |= set(roots) | set(targets)
+        if a.contract:
+            named = {name for name in (g._alias[k] for k in g.names) if name in nodes} | keep
+            nodes, edges = named, g.contracted(named)
+            edges = {e: v for e, v in edges.items() if e[0] in nodes and e[1] in nodes}
+        else:
+            edges = g.induced(nodes)
+    total = len(nodes)
+    gone = []
+    if a.elide:
+        nodes, edges, gone = g.elide_chains(nodes, edges, keep)
+    kinds = lambda e: [k for k in ORDER if k in e["kinds"]]  # noqa: E731
+    print(f"節点 {len(nodes)}（省く前 {total}、通り道として省いた {len(gone)}）、辺 {len(edges)}\n")
+    if a.format == "md":
+        rows = [(f"`{short(u)}`", f"`{short(v)}`", "・".join(kinds(e)), e["skipped"] or "") for (u, v), e in sorted(edges.items())]
+        print(md_table(["から", "へ", "辺の種類", "飛ばした数"], rows))
+    else:
+        ids = {n: f"n{i}" for i, n in enumerate(sorted(nodes))}
+        print("```mermaid\nflowchart TD")
+        for n in sorted(nodes):
+            lab = g.label(n)
+            text = (lab + "<br/>" if lab else "") + short(n)
+            print(f'  {ids[n]}["{text}"]')
+        for (u, v), e in sorted(edges.items()):
+            arrow = STYLE[kinds(e)[0]]
+            lab = f"|+{e['skipped']}|" if e["skipped"] else ""
+            print(f"  {ids[u]} {arrow}{lab} {ids[v]}")
+        print("```")
+    if gone:
+        print(f"\n省いた通り道（{len(gone)}）：" + "、".join(f"`{short(x)}`" for x in sorted(gone)[:40]) + (" …" if len(gone) > 40 else ""))
+    c = __import__("collections").Counter(k for e in edges.values() for k in e["kinds"])
+    print("\n辺の種類：" + "、".join(f"{k} {c[k]}" for k in ORDER if c[k]))
+
+
+def cmd_names(g, a):
+    rows = []
+    for alias, e in g.names.items():
+        n = g._alias.get(alias, "")
+        ok = n in g.nodes
+        if a.missing and ok:
+            continue
+        rows.append((alias, e.get("label", ""), f"`{n}`" if n else "（未定）", "○" if ok else "無い"))
+    print(md_table(["呼び名", "名前", "この版での宣言", "在るか"], rows))
+    print(f"\n{len(rows)} 件")
+
+
 def cmd_shape(g, a):
     import collections
     roots = [g.resolve(x) for x in a.roots]
@@ -167,6 +246,10 @@ def main():
     s.add_argument("--new", action="store_true"); s.add_argument("--top", type=int, default=40)
     s = sp.add_parser("shape"); s.add_argument("roots", nargs="+"); s.add_argument("--level", type=int, default=3)
     s = sp.add_parser("entries"); s.add_argument("root"); s.add_argument("--into", required=True); s.add_argument("--ban"); s.add_argument("--top", type=int, default=10)
+    s = sp.add_parser("graph"); s.add_argument("--roots", nargs="+"); s.add_argument("--targets", nargs="+"); s.add_argument("--nodes", nargs="+")
+    s.add_argument("--contract", action="store_true"); s.add_argument("--elide", action="store_true"); s.add_argument("--new", action="store_true")
+    s.add_argument("--keep", nargs="+"); s.add_argument("--format", default="mermaid", choices=["mermaid", "md"])
+    s = sp.add_parser("names"); s.add_argument("--missing", action="store_true")
     a = p.parse_args()
     for ed in editions(a.edition):
         print(f"## {ed}（見方：{a.view}）\n")

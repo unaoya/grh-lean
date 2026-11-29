@@ -1,0 +1,386 @@
+{
+ "star": {
+  "label": "主不等式",
+  "name": "New.star_inequality",
+  "group": "主不等式"
+ },
+ "Aa": {
+  "label": "A(a) 短い保型形式",
+  "name": "New.Data.span_short_integralRamified_eq_top",
+  "group": "上界"
+ },
+ "Ab": {
+  "label": "A(b) 指数",
+  "name": "New.Data.indexLe_normalizedPoincare",
+  "group": "上界"
+ },
+ "B": {
+  "label": "B 十分な数",
+  "name": "New.Data.enough_forms",
+  "group": "上界"
+ },
+ "seesaw": {
+  "label": "シーソー恒等式",
+  "name": "New.Data.seesaw_identity",
+  "group": "上界"
+ },
+ "size": {
+  "label": "合成持ち上げの大きさ",
+  "name": "New.Data.weylNormSq_compositeLift_le",
+  "group": "上界"
+ },
+ "div": {
+  "label": "合成持ち上げの整除性",
+  "name": "New.Data.allowedLoss_gaugeLe_compositeLift",
+  "group": "上界",
+  "editions": {
+   "grh": "New.Data.exists_err_gaugeLe_compositeLift"
+  },
+  "note": "置き換えの候補：New.Data.allowedLoss_gaugeLe_compositeLift"
+ },
+ "only": {
+  "label": "衝突だけが失う",
+  "name": "New.Data.le_divisibilityBound",
+  "group": "上界"
+ },
+ "one1": {
+  "label": "持ち上げ一本の大きさ",
+  "name": "New.Data.sqrt_weylNormSq_jetMap_le",
+  "group": "上界"
+ },
+ "C": {
+  "label": "下界 C",
+  "name": "New.Data.integral_forms_long",
+  "group": "下界"
+ },
+ "covol": {
+  "label": "素数ごとのひねり（積公式）",
+  "name": "New.TwistedLattice.covolume_add_index_nonneg",
+  "group": "下界"
+ },
+ "vol": {
+  "label": "体積の比",
+  "name": "New.Data.heightLe_chainDeterminant_one_div",
+  "group": "下界"
+ },
+ "lift1": {
+  "label": "一本の持ち上げの体積の比",
+  "name": "New.Data.heightLe_liftDeterminant_ratio",
+  "group": "下界"
+ },
+ "ratio": {
+  "label": "主な組の L 値の比",
+  "name": "New.Data.heightLe_inv_ratio",
+  "group": "下界"
+ },
+ "twist": {
+  "label": "良いひねりの族",
+  "name": "New.exists_isRegularFamily",
+  "group": "下界"
+ },
+ "aux": {
+  "label": "補助の保型形式",
+  "name": "New.Data.exists_span_isAuxiliaryForm_eq_top",
+  "group": "下界"
+ },
+ "e1": {
+  "label": "① 大きさの上界",
+  "name": "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination",
+  "group": "jet の評価"
+ },
+ "e2": {
+  "label": "② 大きさ ＝ L 値",
+  "name": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize",
+  "group": "jet の評価"
+ },
+ "e3p": {
+  "label": "③′ 持ち上げ一本の付値",
+  "name": "New.Parameters.mem_raises_predictedDivisibility",
+  "group": "jet の評価"
+ },
+ "e3": {
+  "label": "③ 付値の下界",
+  "name": "New.Parameters.norm_jet_minorProd_jetSeries_le",
+  "group": "jet の評価"
+ },
+ "dict": {
+  "label": "辞書",
+  "name": "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul",
+  "group": "jet の評価"
+ },
+ "e4": {
+  "label": "④ 鋭さ",
+  "name": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
+  "group": "jet の評価"
+ },
+ "nf": {
+  "label": "⓪ 正規形（多変数）",
+  "name": "New.Parameters.exists_hasNormalForm",
+  "group": "jet の評価"
+ },
+ "conj": {
+  "label": "jet のガロア共役",
+  "name": "New.Parameters.exists_isJetConjugation",
+  "group": "jet の評価"
+ },
+ "AlgForm": {
+  "label": "",
+  "name": "New.AlgForm"
+ },
+ "CMLattice": {
+  "label": "",
+  "name": "New.CMLattice"
+ },
+ "exists_prod_twistedTranslate_eq_thetaProd_mul": {
+  "label": "",
+  "name": "New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul"
+ },
+ "Data": {
+  "label": "",
+  "name": "New.Data"
+ },
+ "gluedTensor_eq_sum_translates": {
+  "label": "",
+  "name": "New.Data.IsChainDatum.gluedTensor_eq_sum_translates"
+ },
+ "IsCollision": {
+  "label": "",
+  "name": "New.Data.IsCollision"
+ },
+ "IsExceptional": {
+  "label": "",
+  "name": "New.Data.IsExceptional"
+ },
+ "isOntoUpToColength_prod_scaledHeckeOperator_pow": {
+  "label": "",
+  "name": "New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow"
+ },
+ "gaugeLe_restrictedChain_collisionSum": {
+  "label": "",
+  "name": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"
+ },
+ "gaugeLe_restrictedChain_of_isFullMark": {
+  "label": "",
+  "name": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"
+ },
+ "besselPeriod": {
+  "label": "",
+  "name": "New.Data.besselPeriod"
+ },
+ "card_aPlaces_mul_excess_le": {
+  "label": "",
+  "name": "New.Data.card_aPlaces_mul_excess_le"
+ },
+ "chainSize_sub_le": {
+  "label": "",
+  "name": "New.Data.chainSize_sub_le"
+ },
+ "columnCount": {
+  "label": "",
+  "name": "New.Data.columnCount"
+ },
+ "compositeLift": {
+  "label": "",
+  "name": "New.Data.compositeLift"
+ },
+ "exists_lowerChain_poincare_eq": {
+  "label": "",
+  "name": "New.Data.exists_lowerChain_poincare_eq"
+ },
+ "gain": {
+  "label": "",
+  "name": "New.Data.gain"
+ },
+ "jetSize_sub_mainPrimeSum_le": {
+  "label": "",
+  "name": "New.Data.jetSize_sub_mainPrimeSum_le"
+ },
+ "liftKernel": {
+  "label": "",
+  "name": "New.Data.liftKernel"
+ },
+ "log_invGainFactor_le": {
+  "label": "",
+  "name": "New.Data.log_invGainFactor_le"
+ },
+ "lowerChain": {
+  "label": "",
+  "name": "New.Data.lowerChain"
+ },
+ "mainAmount_sub_add_two_mul_sum_gain": {
+  "label": "",
+  "name": "New.Data.mainAmount_sub_add_two_mul_sum_gain"
+ },
+ "mainPrimeSum": {
+  "label": "",
+  "name": "New.Data.mainPrimeSum"
+ },
+ "poincareAt": {
+  "label": "",
+  "name": "New.Data.poincareAt"
+ },
+ "sum_aPlaces_primeSum": {
+  "label": "",
+  "name": "New.Data.sum_aPlaces_primeSum"
+ },
+ "totalRemainder": {
+  "label": "",
+  "name": "New.Data.totalRemainder"
+ },
+ "totalRemainder_eq": {
+  "label": "",
+  "name": "New.Data.totalRemainder_eq"
+ },
+ "two_mul_sum_gain_mul_log": {
+  "label": "",
+  "name": "New.Data.two_mul_sum_gain_mul_log"
+ },
+ "weylNormSq_restrictToY_le": {
+  "label": "",
+  "name": "New.Data.weylNormSq_restrictToY_le"
+ },
+ "thetaLift": {
+  "label": "",
+  "name": "New.DescentPair.thetaLift"
+ },
+ "elementary_divisors": {
+  "label": "",
+  "name": "New.FrobeniusCycle.elementary_divisors"
+ },
+ "HeightLe": {
+  "label": "",
+  "name": "New.HeightLe"
+ },
+ "sum_chain_eq_sum_kernelProduct": {
+  "label": "",
+  "name": "New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"
+ },
+ "isResolution": {
+  "label": "",
+  "name": "New.IsTightFrame.isResolution"
+ },
+ "Kernel": {
+  "label": "",
+  "name": "New.Kernel"
+ },
+ "lift": {
+  "label": "",
+  "name": "New.Kernel.lift"
+ },
+ "LValueData.liftKernel": {
+  "label": "",
+  "name": "New.LValueData.liftKernel"
+ },
+ "trivialLift": {
+  "label": "",
+  "name": "New.LValueData.trivialLift"
+ },
+ "Parameters": {
+  "label": "",
+  "name": "New.Parameters"
+ },
+ "cmCurve": {
+  "label": "",
+  "name": "New.Parameters.cmCurve"
+ },
+ "exists_coprime_isTightFrame_sq": {
+  "label": "",
+  "name": "New.Parameters.exists_coprime_isTightFrame_sq"
+ },
+ "exists_finHeisenbergOp_rho_eq_smul": {
+  "label": "",
+  "name": "New.Parameters.finHeisenbergOp_rho_eq_smul",
+  "editions": {
+   "grh": "New.Parameters.exists_finHeisenbergOp_rho_eq_smul"
+  },
+  "note": "置き換えの候補：New.Parameters.finHeisenbergOp_rho_eq_smul、New.Parameters.heisenbergTranslationPhase"
+ },
+ "exists_hasNormalForm_jetSeries": {
+  "label": "",
+  "name": "New.Parameters.exists_hasNormalForm_jetSeries"
+ },
+ "exists_intVacuum_eq_sum_of_isThetaFunction": {
+  "label": "",
+  "name": "New.Parameters.exists_intVacuum_eq_sum_of_isThetaFunction"
+ },
+ "exists_isResolutionProduct_of_isTightFrame": {
+  "label": "",
+  "name": "New.Parameters.exists_isResolutionProduct_of_isTightFrame"
+ },
+ "exists_rho_finiteImage_eq_and_coprime_mul_mem": {
+  "label": "",
+  "name": "New.Parameters.exists_rho_finiteImage_eq_and_coprime_mul_mem"
+ },
+ "finiteImage_resolutionVectors_mem": {
+  "label": "",
+  "name": "New.Parameters.finiteImage_resolutionVectors_mem"
+ },
+ "intVacuum": {
+  "label": "",
+  "name": "New.Parameters.intVacuum"
+ },
+ "mem_thetaMultiples_of_jetSeries_eq_prod": {
+  "label": "",
+  "name": "New.Parameters.mem_thetaMultiples_of_jetSeries_eq_prod"
+ },
+ "mul_neg_sum_mul_conj_mem_cmCurve_lattice": {
+  "label": "",
+  "name": "New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice"
+ },
+ "norm_jet_minorProd_le_of_hasNormalForm": {
+  "label": "",
+  "name": "New.Parameters.norm_jet_minorProd_le_of_hasNormalForm"
+ },
+ "entireTheta": {
+  "label": "",
+  "name": "New.Space.entireTheta"
+ },
+ "jetSeries": {
+  "label": "",
+  "name": "New.Space.jetSeries"
+ },
+ "Space.lift": {
+  "label": "",
+  "name": "New.Space.lift"
+ },
+ "vacElem": {
+  "label": "",
+  "name": "New.Space.vacElem"
+ },
+ "TwistedLattice": {
+  "label": "",
+  "name": "New.TwistedLattice"
+ },
+ "WeylIndex": {
+  "label": "",
+  "name": "New.WeylIndex"
+ },
+ "chain": {
+  "label": "",
+  "name": "New.chain"
+ },
+ "grh": {
+  "label": "",
+  "name": "New.grh"
+ },
+ "jet": {
+  "label": "",
+  "name": "New.jet"
+ },
+ "kernelProduct": {
+  "label": "",
+  "name": "New.kernelProduct"
+ },
+ "schur": {
+  "label": "",
+  "name": "New.schur"
+ },
+ "schurJet": {
+  "label": "",
+  "name": "New.schurJet"
+ },
+ "thetaKernel": {
+  "label": "",
+  "name": "New.thetaKernel"
+ }
+}

@@ -12,6 +12,7 @@
   定義の中の定理を除く  定義の値の中の定理への辺を全部除く（choose で作る定義を使うだけで存在定理の証明全体が入るのを避ける）
 """
 import collections
+import json
 import os
 import re
 import sys
@@ -21,8 +22,20 @@ from concept_tree import load  # noqa: E402
 from summarize_decls import fold_parents, read_tsv  # noqa: E402
 
 STUDY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EDITIONS = ["grh", "grh-compact"]
+EDITIONS = ["grh", "grh-compact"]  # both で回す版。ほかの版（grh-snapshot など）は名前を直接渡す
 VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
+KINDS = ["主張", "証明", "定義の値", "定義の中の証明", "存在を構成に"]
+
+
+def load_names():
+    """呼び名の表（study/tools/names.json）。呼び名 → {label, name, editions?, group?}。
+    name は今の調査用の写しでの宣言の名前。版ごとに違う名前は editions に書く。"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "names.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
+def name_for(entry, edition):
+    return entry.get("editions", {}).get(edition, entry["name"])
 
 
 class Graph:
@@ -44,6 +57,120 @@ class Graph:
         if drop_shared_proofs:
             self._drop_shared_proofs(pre)
         self._users = None
+        self._pre = pre
+        self._chosen = None
+        self.names = load_names()
+        # どの版の名前からでも、この版の名前に直せるようにする
+        self._alias = {}
+        for alias, e in self.names.items():
+            here = name_for(e, edition)
+            for k in [alias, e["name"], *e.get("editions", {}).values()]:
+                if k:
+                    self._alias.setdefault(k, here)
+
+    def label(self, n):
+        """呼び名の表にあれば、その日本語の名前。"""
+        for e in self.names.values():
+            if name_for(e, self.edition) == n and e.get("label"):
+                return e["label"]
+        return ""
+
+    # ---- 辺の種類 ----
+    def edge_kind(self, u, v):
+        """辺 u → v の種類。
+        主張：v が u の主張（型）に現れる。証明：u は定理で、v は証明の中にだけ現れる。
+        定義の値：u は定義で、v（定理でない）は値の中にだけ現れる。
+        定義の中の証明：u は定義で、値の中に定理 v が現れる。存在を構成に：そのうち、v を choose して値を作っているもの。"""
+        if v in self.type_deps[u]:
+            return "主張"
+        if self.decls[u]["kind"] == "thm":
+            return "証明"
+        if self.decls[v]["kind"] != "thm":
+            return "定義の値"
+        if self._chosen is None:
+            self._chosen = set()
+            path = self._pre + ".choose.tsv"
+            if os.path.exists(path):
+                par = fold_parents({r["name"]: r for r in read_tsv(self._pre + ".decls.tsv")})
+                for r in read_tsv(path):
+                    a, b = par.get(r["definition"]), par.get(r["theorem"])
+                    if a and b:
+                        self._chosen.add((a, b))
+        return "存在を構成に" if (u, v) in self._chosen else "定義の中の証明"
+
+    # ---- 部分グラフ ----
+    def between(self, roots, targets, ban=()):
+        """roots から targets へのどれかの道の上にある宣言（roots と targets を含む）。"""
+        down = self.closure(roots, ban)
+        up, st = set(targets), list(targets)
+        users = self.users()
+        while st:
+            x = st.pop()
+            for y in users.get(x, ()):
+                if y in down and y not in up:
+                    up.add(y)
+                    st.append(y)
+        return down & up
+
+    def induced(self, nodes):
+        """nodes の中の辺。{(u, v): {"kinds": 種類の集合, "skipped": 0}}。"""
+        nodes = set(nodes)
+        return {(u, v): {"kinds": {self.edge_kind(u, v)}, "skipped": 0}
+                for u in nodes for v in self.succ[u] if v in nodes}
+
+    def contracted(self, nodes):
+        """nodes だけを残した縮約グラフ。u → v は「u から、ほかの節点を通らずに v に届く」。
+        kinds は、u から出る最初の一歩の種類。skipped は、飛ばした宣言の数の最小（直接の辺なら 0）。"""
+        nodes = set(nodes)
+        edges = {}
+        for u in nodes:
+            for first in self.succ[u]:
+                k = self.edge_kind(u, first)
+                d = {first: 0}
+                q = collections.deque([first])
+                while q:
+                    y = q.popleft()
+                    if y in nodes:
+                        if y != u:
+                            e = edges.setdefault((u, y), {"kinds": set(), "skipped": d[y]})
+                            e["kinds"].add(k)
+                            e["skipped"] = min(e["skipped"], d[y])
+                        continue
+                    for z in self.succ[y]:
+                        if z not in d:
+                            d[z] = d[y] + 1
+                            q.append(z)
+        return edges
+
+    @staticmethod
+    def elide_chains(nodes, edges, keep=()):
+        """入る辺も出る辺も一本だけの節点（通り道）を省く。keep の節点は省かない。
+        省いた節点の数は、つないだ辺の skipped に足す。省いた節点の一覧も返す。"""
+        nodes, edges, keep = set(nodes), dict(edges), set(keep)
+        gone = []
+        changed = True
+        while changed:
+            changed = False
+            ins, outs = collections.defaultdict(list), collections.defaultdict(list)
+            for (u, v) in edges:
+                outs[u].append(v)
+                ins[v].append(u)
+            for x in sorted(nodes - keep):
+                if len(ins[x]) == 1 and len(outs[x]) == 1:
+                    a, b = ins[x][0], outs[x][0]
+                    if a == b:
+                        continue
+                    e1, e2 = edges.pop((a, x)), edges.pop((x, b))
+                    new = {"kinds": set(e1["kinds"]), "skipped": e1["skipped"] + e2["skipped"] + 1}
+                    if (a, b) in edges:
+                        new["kinds"] |= edges[(a, b)]["kinds"]
+                        new["skipped"] = min(new["skipped"], edges[(a, b)]["skipped"])
+                    edges[(a, b)] = new
+                    nodes.discard(x)
+                    gone.append(x)
+                    changed = True
+                    break
+        return nodes, edges, gone
 
     def _drop_shared_proofs(self, pre):
         par = fold_parents({r["name"]: r for r in read_tsv(pre + ".decls.tsv")})
@@ -98,6 +225,8 @@ class Graph:
     # ---- 名前 ----
     def resolve(self, name):
         """New. の有無を問わず名前を解決する。名前空間を省いた名前でも、末尾が一致する宣言が一つならそれ。決まらなければ候補を挙げて止まる。"""
+        if name in self._alias and self._alias[name] in self.nodes:
+            return self._alias[name]
         for c in (name, "New." + name, name.removeprefix("New.")):
             if c in self.nodes:
                 return c
