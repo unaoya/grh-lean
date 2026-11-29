@@ -1893,7 +1893,12 @@ $m$ 重のひねり $\vartheta$ によらない整数 $e$ があって、すべ�
 
 残りの二段は、\ref{ch:lower} 章の定理である。
 \begin{itemize}[leftmargin=*]
-\item \textbf{段 $\to$ 組}（定理~\ref{br:thm:lambda}、\lean{heightLe_inv_heckeValueProd_div}）：段 $j$ の比は、組の $L$ 値の比の積で、高さは高々 $10\,m\,x_1 + k\,(6\cdot\text{予算} - \mathrm{dir})$。
+\item \textbf{段 $\to$ $L$ 値の積}（\lean{heightLe_liftDeterminant_ratio}、\src{New/OneLift/LiftVolumeHeight.lean:753}）：段 $j$ のグラム行列式 $Z_j(\vartheta)$ は、定値でない空間 $W_j$（階数 $r$）の上の良い形式から、定値の空間 $V_j$（階数 $r + t$）の上の形式への持ち上げのもの（\lean{liftDeterminant}）。比較の作用素 $U_\vartheta$（\lean{comparisonOp}。持ち上げを、偽の持ち上げに直交する形式に移す）を使うと、$Z_j(\vartheta)\det(\mathrm{pr}\,U_\vartheta)$ は、$\vartheta$ には $L$ 値の積 $\Gamma_j(\vartheta)$ を通してしか依らない（ファイルの冒頭の注釈による）。だから
+\[
+  \frac{Z_j(1)}{Z_j(\vartheta)} = \frac{\det(\mathrm{pr}\,U_\vartheta)}{\det(\mathrm{pr}\,U_1)}\cdot\Bigl(\frac{\Gamma_j(\vartheta)}{\Gamma_j(1)}\Bigr)^{-d}
+\]
+で、第一因子は固有値と分母の評価（予算の範囲）、第二因子が $L$ 値の比である。$\Gamma_j$ が現れるのは、交換の恒等式を三回使って、ひねりを数だけに押し込めるからである（\textsf{ThreeExchanges.lean} の注釈による）。
+\item \textbf{$L$ 値の積 $\to$ 組}（定理~\ref{br:thm:lambda}、\lean{heightLe_inv_heckeValueProd_div}）：$L$ 値の積の比は、組の $L$ 値の比の積で、その逆の高さは高々 $10\,m\,x_1 + k\,(6\cdot\text{予算} - \mathrm{dir})$。
 \item \textbf{組 $\to$ 行}（補題~\ref{lem:mainpair}、\lean{heightLe_inv_ratio}）：主な組一つの $L$ 値の比の高さは、高々 $6\cdot\text{予算} - \mathrm{dir}$。
 \end{itemize}
 積み上げると、段一つで $k\cdot\mathrm{dir}$（定理~\ref{br:thm:single}）、$m$ 段で $m\,k\,\mathrm{dir} = \mathrm{main}$（補題~\ref{lem:volratio}）になる。
@@ -1905,7 +1910,16 @@ $m$ 重のひねり $\vartheta$ によらない整数 $e$ があって、すべ�
   2\cdot\#A = k,\qquad \#B = 5\,m .
 \]
 \end{theorem}
-添字は $k/2$ 個であるが、費用は $k$ 個ぶん（$k\,(6\cdot\text{予算} - \mathrm{dir})$）である。添字一つが、因子二つを出していることになる。段の $L$ 値の積（\lean{heckeValueProd}）は「$\vartheta$ またはその逆でひねった」組の積なので、その二つだと思われるが、確かめていない。
+同じ補題が、因子への分け方も与える：すべてのひねり $\vartheta$ について
+\[
+  \Gamma_j(\vartheta) = N(Q_\vartheta)^{e}\,\Bigl(\prod_{a \in A}\mathrm{ratio}_{p_a}(\vartheta)\cdot\prod_{b \in B}\mathrm{ratio}_{q_b}(\vartheta)\Bigr)^{2}\,\Gamma_j(1)
+\]
+（$\Gamma_j$ は段 $j$ の $L$ 値の積 \lean{heckeValueProd}、$p_a$ は主な組、$q_b$ は分岐した組）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{主な組は、一つの指標の、$k/2$ 個の続いた点である。}$A$ は整数の区間 $7\lfloor m/2\rfloor < z \le z_*$、$z_* = 7\lfloor m/2\rfloor + k/2$（\lean{mainPairPoint}）で、主な組は $p_z = (\nu_j, z)$（$z \in A$）。指標 $\nu_j$ は、$j$ 本目の持ち上げの指標から決まる一つの指標（\lean{exchangePair} の三つ目）で、点 $z$ だけが動く。
+\item \textbf{二乗が、$k/2$ を $k$ にする。}$L$ 値の積は $\prod_{1 \le z \le e}|L(z, \nu)|^2$ の形（\lean{lValueProd}）なので、比が二乗で入る。だから、添字は $k/2$ 個で、費用は $k$ 個ぶん（$k\,(6\cdot\text{予算} - \mathrm{dir})$）になる。
+\end{itemize}
+つまり、上界で「ヤング図形 $c$ の短い行 $k$ 本」だったものは、下界では「一つのヘッケ $L$ 関数の、$k/2$ 個の続いた臨界点での値の絶対値の二乗」である。点 $z$ ごとに、階数 $2z$ の群への持ち上げ（行一本、長さ $c(\tau) - z$）がある。
 
 上界と下界を並べると、次のとおりである。
 \begin{center}
@@ -1931,7 +1945,11 @@ $s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSi
 \textbf{二つの量の出どころ。}主な組一つの比は、$\|\varphi_1\|^2/\|\varphi\|^2$（$\varphi_1$ はひねらない持ち上げ、$\varphi$ はひねった持ち上げ）を四つの因子に分けて評価される（\lean{heightLe_inv_ratio} の証明の注釈による）。
 \begin{itemize}[leftmargin=*]
 \item $s_\infty$：因子 $\|\varphi_1\|^2$ の高さが、高々 $\text{予算} - \sum_\tau s_\infty(w(\tau))$ である（定理~\ref{br:thm:norm}、\lean{heightLe_norm_trivialLift_sq}）。② から出る。掛ける数 $H$ は「整な数$/\|\varphi_1\|^2$」で、$H\|\varphi_1\|^2$ はどの素数でも整なので $h_l = 0$、$\|\varphi_1\|^2$ が大きい（②）ので $H$ の共役は小さく、$h_\infty = \text{予算} - \sum_\tau s_\infty$ である。
-\item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。④ は、次数 $l(\tau)$（$w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下）のテイラー係数で、付値が高々 $S_p +$ 小さい補正となるものがある、という主張で、試験形式と持ち上げの内積の因子に使われる（\textsf{TwistedValueHeights.lean}）。
+\item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。使われ方は次のとおり（\lean{exists_isTestForm_le_norm_inner_trivialLift}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:747}）：主な組 $p$ と、空の行を持つ組 $q_2 = (\nu_2, 2)$ について、共役の小さい数 $c_0 \ne 0$ があって、すべての素数 $l$、埋め込み $\iota$、法が $l$ と素なひねり $\vartheta$ について、$U(2z)$ の上の試験形式 $\Xi$（$l$ の上で整で、偽の持ち上げに直交する。\lean{IsTestForm}）で
+\[
+  v_\iota\bigl(\langle\Xi, \varphi\rangle\bigr) \;\le\; v_\iota\bigl(c_0\cdot\mathrm{ratio}_{q_2}(\vartheta)\bigr) + S_l
+\]
+となるものがある（$S_l$ は \lean{localPrimeSumTotal}）。試験形式は、階数 $2z$ の添字を四つの塊に分けて作る。その一つ目の塊（$12$ 個の添字）が、次数 $l(\tau)$ の微分を担い、④ の $12$ 変数のテイラー係数（\lean{twelveTaylor}）がそこに入る。
 \end{itemize}
 ② は「行一本の jet は、これだけ大きい」、④ は「行一本の jet は、これ以上は割れない」で、どちらも行一本についての主張である。
 
