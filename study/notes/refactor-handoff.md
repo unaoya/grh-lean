@@ -101,6 +101,7 @@
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの。
 - PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替え 2（`exists_besselGroup_proj` → `leviPart`、`exists_polynomial_of_even` → `sectionPolynomials_integralEvenExpansion`）。無くなった宣言を引いていた所 2（`lowColumns_lowBoxes_bounds` は元の三つの補題 `mul_weight_le_lowBoxes`・`lowBoxes_le`・`lowColumns_le` に、`coe_normalizedPoincare` は参照を外した）。行番号の付け直し 250 か所。見出しの宣言は、どれも写しに在る。定理環境の様式を変えた（見出しは言葉だけ、宣言と場所は `\leanhead{宣言}{場所}` で環境の先頭に置く）。
 - HTML：図と数は、この印から作り直した。失敗した道具は無い。
+- 文書と道具が名前で引いている宣言の一覧：`study/data/cited-decls.txt`（完全な名前を一行に一つ。690 個）。`study/tools/cited_decls.py` で作り、`rebuild_data.sh` が取り込みのたびに作り直す。監視が「消さない宣言」として使う。文書は名前の最後の成分で引くことが多いので、末尾が合う宣言を全部入れてある（多めに入る）。
 - 下界 C の閉包は New の宣言 8366（snap-6 では 8,350）。
 - 文書が中身を引いているもの：述語の構造体 `IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`。データの構造体 `New.Data` の成分と条件の全部（文書の 1 章の定義「許容されるデータ」）。Lib の定理では、`CMLattice.chowla_selberg`、`weylNormSq_schur_le`、`aeval_smul_X_schur`、`thetaKernel`、`CMLattice.complex_multiplication_theta`、`isThetaLift_thetaKernel` など。Hermite・Smith の標準形（`hermite`、`smith_normal_form`、`IsValuationPair`）は、文書では引いていない。
 
