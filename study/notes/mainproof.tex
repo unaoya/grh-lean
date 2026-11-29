@@ -74,7 +74,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。もとにしたのは grh 版（\src{grh/src}、コミット \lean{72fead1}）である。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261129-3}（コミット \lean{aeafcc8}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。五つの主定理の型と公理は、grh 版と同じであることが確かめられている。主不等式からリーマン予想までは、別の文書「主不等式からリーマン予想まで」にある。
+主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。もとにしたのは grh 版（\src{grh/src}、コミット \lean{72fead1}）である。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261129-4}（コミット \lean{d51492a}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。五つの主定理の型と公理は、grh 版と同じであることが確かめられている。主不等式からリーマン予想までは、別の文書「主不等式からリーマン予想まで」にある。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{書き方}：本文は数学の言葉で流れが読めるように書き、定理・定義の見出しに、対応する Lean の宣言の名前を添え、その下に場所を書く。Lean のコードそのものは載せていない（証明の要の数行を引いた所が二か所だけある）。長い証明の流れは付録に回す。「\interp」の所は筆者の理解で、確かめていない。
@@ -752,7 +752,7 @@ Y_0 \text{ の上の保型形式} & \xrightarrow{\ \text{下の鎖（積分）}\
   \mathrm{restrictedChain}_\Psi(\varphi) = \text{制限}\Bigl(\sum_x \Psi(x)\cdot\mathrm{chain}(\Phi_x)_m\,\varphi\Bigr).
 \]
 \item \textbf{合成持ち上げ}（\lean{compositeLift}、992 行）：$m = 2\varrho + 2$ 本の鎖を、二本ずつの組 $X_{2i} \to X_{2i+1} \to X_{2i+2}$（$\varrho + 1$ 組）に分ける。$\Psi$ から、各組のデータを「貼り合わせた」テンソル（\lean{gluedTensor}）を作り、それをデータにした鎖を $Y_m$ に制限したもの。
-\item 合成持ち上げは、係数を取り替えれば、制限した鎖の形に書ける（\lean{IsChainDatum.exists_isWeakChainDatum_compositeLift_eq}）。評価（\ref{ch:upper} 章）は、制限した鎖の形で行う。
+\item 合成持ち上げは、係数を取り替えれば、制限した鎖の形に書ける（\lean{expandedChainDatum_spec}）。評価（\ref{ch:upper} 章）は、制限した鎖の形で行う。
 \end{itemize}
 
 上界の鎖 $X_0 \to \cdots \to X_m$ では、データを平行移動の組 $x$ のデータ、係数を $\Psi(x)$ として、鎖は核の積の有限和に展開される。定理~\ref{thm:chainsum} の形の式である（\lean{chainCombination_eq_sum}、\src{New/UpperBound/Divisibility/ChainValuation.lean:158}）：
@@ -766,14 +766,14 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
   \mathrm{lowerChain}_\vartheta(\mathcal{P}\varphi) = c\cdot\mathrm{compositeLift}_{\vartheta, \Psi}(\varphi).
 \]
 \end{theorem}
-\leanat{New/UpperBound/Seesaw/SeesawIdentity.lean:629}
+\leanat{New/UpperBound/Seesaw/SeesawIdentity.lean:669}
 \begin{itemize}[leftmargin=*]
 \item \textbf{定数 $c$ は、$\varphi$ にもひねり $\vartheta$ にもよらない}（量化子の順番：$\exists c\ \forall\vartheta\ \exists\Psi\ \forall\varphi$）。データ $\Psi$ はひねりごとに選ぶ。
 \item \textbf{分岐した源の保型形式}（\lean{ramifiedSourceForms}、\src{New/UpperBound/Size/ShortColumns.lean:779}）：源の保型形式のうち、$\pi$ を割る各素点 $w$ で、選んだスカラー $z_w$ の冪 $z_w^i$（$0 \le i < N - 1$）による平行移動の和が $0$ になるもの。
 \item \textbf{鎖のデータ}（\lean{IsChainDatum}、960 行）：$q$ を $\vartheta$ の $Q$ の素点のノルムの積、$M$ を主レベルとして、(i) $\Psi$ の台の平行移動は $Mq$ と素な素点で $0$ で、許容される範囲に入る、(ii) $\Psi$ の値は $q$ の外で整、(iii) ひねり無し（$Q$ が空）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\sum_x |\sigma(\Psi(x))| \le M^{3fmn_m^2}$、(iv) 貼り合わせたテンソルが各段のレベルで不変。つまり、恒等式は等式だけでなく、右辺のデータの\textbf{整数性と大きさの制御}を一緒に与える。
 \end{itemize}
 
-実際に使う形を述べる。Lean では、$t$ と $g$ を一つ選んで固定し（\lean{besselForm}、\lean{besselPoint}）、そのときの定数を $c_{ss}$（\lean{seesawConst}）と書く。$z = c_{ss}^{-1}\mathcal{P}\varphi$ と置くと、定数の無い形になる（\lean{exists_lowerChain_poincare_eq}、\src{New/Reduction/ShortAndEnough.lean:231}）：どのひねり $\vartheta$ にも鎖のデータ $\Psi$ があって、すべての分岐した $\varphi$ について
+実際に使う形を述べる。Lean では、$t$ と $g$ を一つ選んで固定し（\lean{besselForm}、\lean{besselPoint}）、そのときの定数を $c_{ss}$（\lean{seesawConst}）と書く。$z = c_{ss}^{-1}\mathcal{P}\varphi$ と置くと、定数の無い形になる（\lean{exists_lowerChain_poincare_eq}、\src{New/Reduction/ShortAndEnough.lean:239}）：どのひねり $\vartheta$ にも鎖のデータ $\Psi$ があって、すべての分岐した $\varphi$ について
 \[
   \mathrm{lowerChain}_\vartheta(z) = \mathrm{compositeLift}_{\vartheta,\Psi}(\varphi).
 \]
@@ -1263,7 +1263,7 @@ $K$ で分解しない素数 $p$ での、テータ積（\ref{sec:thetas} の (B
 正規形についての議論は、すべて、分解しない素数 $p$ を一つと、環準同型 $\iota_p : \mathbb{C} \to \Cp$ を一つ固定した上で行う。$\iota_p$ は型クラス \texttt{PadicPlace p}（\src{Lib/General/Algebra/AdicCompletion.lean:80}）で与えられ、中身は準同型 \texttt{ιₚ : ℂ →+* ℂ\_[p]} だけである（同型や特別な性質は仮定しない）。正規形の補題は \texttt{[PadicPlace p]} を引数に取るので、どの $p$、どの $\iota_p$ についても成り立つ。出てくる $\varpi$、$\lambda_{ej}$ は存在の形で取り出され、$p$ と $\iota_p$ ごとに違ってよい。
 \begin{itemize}[leftmargin=*,nosep]
 \item 使う側の jet の評価（③・④）でも \texttt{[PadicPlace p]} を引数に取ったままで、主張は「すべての素数 $p$ とすべての $\iota_p$ について」の形（例：\texttt{∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], …}、形式の整数性 \texttt{∀ j : PadicPlace l, Ξ ∈ integralForms j}）。
-\item 高さの段（\lean{HeightLe}、\src{New/Reduction/Lattices/Heights.lean}）では、素数 $l$ と体の同型 $\mathbb{C} \simeq \overline{\mathbb{Q}}_l$ の組 \lean{PrimePadicIso} を使い、すべての組について評価する。そこから \lean{PadicPlace} を作るときは、同型に $\overline{\mathbb{Q}}_l \subset \mathbb{C}_l$ を合成する（\src{New/OneLift/LiftVolumeHeight.lean:668}、\lean{PadicPlace.ofIso}）。同型が要るのはこの段だけ。
+\item 高さの段（\lean{HeightLe}、\src{New/Reduction/Lattices/Heights.lean}）では、素数 $l$ と体の同型 $\mathbb{C} \simeq \overline{\mathbb{Q}}_l$ の組 \lean{PrimePadicIso} を使い、すべての組について評価する。そこから \lean{PadicPlace} を作るときは、同型に $\overline{\mathbb{Q}}_l \subset \mathbb{C}_l$ を合成する（\src{New/OneLift/LiftVolumeHeight.lean:687}、\lean{PadicPlace.ofIso}）。同型が要るのはこの段だけ。
 \item ひねりの族 \texttt{θ : PrimePadicIso → D.MFoldTwist}（\lean{IsRegularFamily}）は、組ごとに違うひねりを選んでよい形になっている（どう効くかは未読）。
 \end{itemize}
 \end{remark}
@@ -1327,7 +1327,7 @@ $\varpi$（$|\varpi| = p^{-\rho_p}$）、$\Xi(0) = 0$ の整な級数 $\Xi$、�
 \]
 惰性なら、奇数 $e$ について $\lambda_{e0}$ は単元。
 \end{proposition}
-\leanat{New/Derivatives/FormalGroup/Exponent.lean:718}
+\leanat{New/Derivatives/FormalGroup/Exponent.lean:766}
 
 一変数の $z^{p^e} z$ が、多変数では結合 $\Gamma_e$ になる。そのもとは次の合同式：$e \in I_p^\circ$ と $\alpha \in \cO_E$ について
 \[
@@ -1403,7 +1403,7 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 正規形から、次の性質が示されている（\src{New/Derivatives/Divisibility/NormalForm.lean}）。$S = I_p^\circ$ とする。
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
 \item \textbf{零錐の上の整数性}（\lean{HasNormalForm.norm_coeff_subst_le_one}）：$|c_\varpi\pi| \le p^{-1/(p-1)}$ とし、$Z_x$ を定数項の無い整な級数で、$e \le \log_p B$ の $e \in S$ について $\Gamma_e(Z)$ が $\pi$ で割り切れるとする。このとき $F(\varpi Z)$ の $B$ 次以下の係数は整。
-\item \textbf{代入}（\lean{HasNormalForm.exists_subst_eq_mul_expSubst}）：定数項の無い整な $Z$ について、$F(\varpi Z) = W'\cdot\exp\bigl(c_\varpi\,\Xi_\lambda(Z)\bigr)$（$W'$ は整）。
+\item \textbf{代入}（\lean{substFactor_spec}）：定数項の無い整な $Z$ について、$F(\varpi Z) = W'\cdot\exp\bigl(c_\varpi\,\Xi_\lambda(Z)\bigr)$（$W'$ は整）。
 \item \textbf{尺度の変更}（\lean{HasNormalForm.rescale}）：整な $\alpha$ について、$F(\alpha z)$ も同じ $\varpi$ で正規形を持ち、$\lambda_{ej}$ は $\alpha^{(p^e+1)p^j}\lambda_{ej}$ に変わる。
 \item \textbf{法 $\pi$ で十分}（\lean{HasNormalForm.of_dvd_sub}）：$|c_\varpi\pi| \le p^{-1/(p-1)}$ のとき、$F(\varpi z) = W\exp(c_\varpi\Xi)$（$W$、$\Xi$ は整、$\Xi(0) = 0$）で $\Xi \equiv \Xi_\lambda \pmod \pi$ なら、$F$ は正規形を持つ。
 \end{enumerate}
@@ -1792,17 +1792,17 @@ $V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\
 \begin{theorem}[A(a)：短い保型形式、\lean{span_short_integralRamified_eq_top}]\label{ub:thm:Aa}
 源は、すべての素数 $l$ と $l$ 進の埋め込みで整で、すべての $s$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\,\mathrm{rem} + f a(\log b)^4)$ を満たす保型形式 $\varphi$ で張られる。
 \end{theorem}
-\leanat{New/Reduction/ShortAndEnough.lean:256}
+\leanat{New/Reduction/ShortAndEnough.lean:264}
 
 \begin{theorem}[A(b)：指数、\lean{indexLe_normalizedPoincare}]\label{ub:thm:Ab}
 $s \in t$ と整な源の保型形式 $\varphi$ からの目標の保型形式 $s\mathfrak{p}\,\varphi$ の有限族は、目標の格子の中で対数の指数が $\#t\cdot\dim(\text{源})\cdot 2fa(\log b)^3$ 以下。
 \end{theorem}
-\leanat{New/Reduction/ShortAndEnough.lean:384}
+\leanat{New/Reduction/ShortAndEnough.lean:393}
 
 \begin{theorem}[B：十分な保型形式、\lean{enough_forms}]\label{ub:thm:B}
 目標の次元 $d_T \ge 1$ で、$\#t\cdot\dim(\text{源}) \le 5 d_T\log(1 + 2b^2)$ を満たす $t$ があって、$s\mathfrak{p}(\text{源})$（$s \in t$）は $(1 - 4/b^2)d_T$ 次元以上を張る。
 \end{theorem}
-\leanat{New/Reduction/ShortAndEnough.lean:457}
+\leanat{New/Reduction/ShortAndEnough.lean:466}
 
 三つの定理のうち、A(a) と A(b) は、同じ一つの対象（源の保型形式の合成持ち上げ）を、無限素点と有限素点で測る議論である。\ref{sec:ubframe} で、その議論を段ごとに、大きさの側と整除性の側を並べて述べる。誤差項 rem は \ref{sec:rem}。定理 B は別の議論（張る理論：ポアンカレ級数、ベッセル関数、二次モーメント）で、① も ③ も使わない（\ref{sec:thmB}）。
 
@@ -2045,7 +2045,7 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 \end{theorem}
 \leanat{New/UpperBound/Size/ArchimedeanSize.lean:430}
 
-証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{exists_isWeakChainDatum_compositeLift_eq}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{ub:thm:err}）と共有する。
+証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{expandedChainDatum_spec}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{ub:thm:err}）と共有する。
 
 整除性の側は、衝突の処理である。ここに実質的な数学がある。一本の核の評価 $\mathrm{divisibilityBound}$ が、式どおりの $\mathrm{gain}_p/m$ に届かないのは、a-place どうしの\textbf{衝突}の分だけである（定理~\ref{ub:thm:only}）。衝突で失う分を、普通の素数では損失 $\mathrm{loss}_p$ に収め、例外的な素数ではヘッケ作用素で取り戻す。
 \begin{itemize}[leftmargin=*]
@@ -2054,12 +2054,14 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 \item どちらの場合も、失う分は $\mathrm{allowedLoss}_p$ に収まる。まとめたものが、次の定理である。
 \end{itemize}
 
-\begin{theorem}[合成持ち上げの整除性、\lean{exists_colengthDvd_gaugeLe_compositeLift}]\label{ub:thm:err}
-$p$ を素数、$\iota_p$ を $\mathbb{C}$ の $\mathbb{C}_p$ への埋め込みとする。自然数 $l \le \mathrm{err}_p\cdot\dim$（$\dim$ は源の保型形式の空間の次元）と、源の保型形式の部分加群 $S$ で、整な源の保型形式の中での指数が $p^l$ を割るものがあって、次が成り立つ：レベルが $p$ と素なすべてのひねり $\vartheta$ と、すべての鎖のデータ $\Psi$ について、$S$ に入る分岐した源の保型形式の合成持ち上げは、付値が $\mathrm{gain}_p - \mathrm{err}_p$ 以上である。
+\begin{theorem}[合成持ち上げの整除性、\lean{localSourceModule_spec}]\label{ub:thm:err}
+$p$ を素数、$\iota_p$ を $\mathbb{C}$ の $\mathbb{C}_p$ への埋め込みとする。自然数 $l = l_p$（\lean{localSourceExponent}）と、源の保型形式の部分加群 $S = S_p$（\lean{localSourceModule}）を、下の式で決める。このとき、$l \le \mathrm{err}_p\cdot\dim$（$\dim$ は源の保型形式の空間の次元）で、$S$ の、整な源の保型形式の中での指数は $p^l$ を割り、次が成り立つ：レベルが $p$ と素なすべてのひねり $\vartheta$ と、すべての鎖のデータ $\Psi$ について、$S$ に入る分岐した源の保型形式の合成持ち上げは、付値が $\mathrm{gain}_p - \mathrm{err}_p$ 以上である。
 \end{theorem}
-\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:409}
+\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:431}
 
-ここで $\mathrm{err}_p$ は、失う分の上界で、式で与えられている（\lean{allowedLoss}。\lean{divisibilityError} はこれに等しい）：分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。次の三つの性質を持つ。定理の主張と合わせて、(a)〜(d) と呼ぶ。
+$l_p$ と $S_p$ は、素数の種類ごとに式で与えられている（印 \texttt{snap-20261129-4} で、存在の主張から書き換わった）：$p < x_1$ で分解せず例外的な素数では、$l_p = \lfloor\mathrm{loss}_p\cdot\dim\rfloor$、$S_p$ は（整な源の保型形式のヘッケ作用素の積による像）$+$ $p^{(\text{衝突の指数})}\cdot$（整な源の保型形式）。レベル $p = N$ では、$U$ 作用素についての整な保型形式から決まる。ほかの素数では $l_p = 0$、$S_p$ は整な源の保型形式の全体。
+
+$\mathrm{err}_p$ は、失う分の上界で、式で与えられている（\lean{allowedLoss}。\lean{divisibilityError} はこれに等しい）：分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。次の三つの性質を持つ。定理の主張と合わせて、(a)〜(d) と呼ぶ。
 \begin{itemize}[leftmargin=*,nosep]
 \item (a) $\mathrm{err}_p \ge 0$（\lean{divisibilityError_nonneg}）。
 \item (b) $p \ne N$ で、$p$ が分解するか $x_1 \le p$ なら、$\mathrm{err}_p = 0$（\lean{divisibilityError_eq_zero}）。
@@ -2088,12 +2090,12 @@ $l$ は $x_1$ より小さい分解しない素数とレベル $N$ を動く（\
  & ①（大きさ） & ③（整除性） \\
 \midrule
 A(a) 短い保型形式 & \textbf{使う}：合成持ち上げの大きさ（\lean{weylNormSq_compositeLift_le}） & \textbf{中身は使わない}。$c_B$ の大きさ（\lean{log_invGainFactor_le}）で、$\mathrm{err}_p \ge 0$ と $\sum\mathrm{err}_p\log p \le fa(\log b)^3$（定理~\ref{ub:thm:err} の (a)(c)）だけを使う \\
-A(b) 指数 & 使わない & \textbf{使う}：$c_B$ で割っても整（\lean{normalizedPoincare_mem_integralVectors}）と、失う分による指数（定理~\ref{ub:thm:err} の (d)、\lean{exists_colengthDvd_gaugeLe_divisibilityError}） \\
+A(b) 指数 & 使わない & \textbf{使う}：$c_B$ で割っても整（\lean{normalizedPoincare_mem_integralVectors}）と、失う分による指数（定理~\ref{ub:thm:err} の (d)、\lean{localRamifiedSourceModule_spec}） \\
 B 十分な保型形式 & 使わない & 使わない（定義の中の $c_B$ を経由して依存に入るだけ。定義の中の定理への辺を除くと届かない） \\
 \bottomrule
 \end{tabular}
 \end{center}
-A(a) が使うのは、$c_B$ の大きさと、$\mathrm{err}_p$ の性質 (a)(c) だけである。どちらも ③ を使わない。だから、A(a) は ③ の中身に依らない。依存のデータでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 \lean{snap-20261129-3}）。元の grh 版では、$\mathrm{err}_p$ を、(a)〜(d) を一つにまとめた存在定理から choose で取り出していたので、依存の上では A(a) にも ③ が入っていた。
+A(a) が使うのは、$c_B$ の大きさと、$\mathrm{err}_p$ の性質 (a)(c) だけである。どちらも ③ を使わない。だから、A(a) は ③ の中身に依らない。依存のデータでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 \lean{snap-20261129-4}）。元の grh 版では、$\mathrm{err}_p$ を、(a)〜(d) を一つにまとめた存在定理から choose で取り出していたので、依存の上では A(a) にも ③ が入っていた。
 
 \begin{proof}[定理~\ref{ub:thm:Aa}（A(a)）の証明の順]
 A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
@@ -2108,7 +2110,7 @@ A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。
 
 定理 A(b) と B については、次のとおりである。
 \begin{itemize}[leftmargin=*,nosep]
-\item A(b)：$c_B$ を掛けた $s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{exists_colengthDvd_gaugeLe_divisibilityError}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
+\item A(b)：$c_B$ を掛けた $s\mathfrak{p}\varphi$ が整であること（\lean{normalizedPoincare_mem_integralVectors}）と、失う分 $\mathrm{err}_p$ による指数（\lean{localRamifiedSourceModule_spec}、\lean{indexLe_of_mem_image_normalizedPoincare}）。
 \item B：定理 B の主張には $s\mathfrak{p}$ が出るので、定義の中の $c_B$ を経由して依存に入る。B の数学は $c_B$ の値を使わない（\ref{sec:thmB}）。
 \end{itemize}
 
@@ -2155,7 +2157,7 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 \bottomrule
 \end{tabular}
 \end{center}
-（\src{New/Reduction/Data/AdmissibleData.lean:255}、\src{New/Reduction/PrimeSums.lean:66}。）rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
+（\src{New/Reduction/Data/AdmissibleData.lean:263}、\src{New/Reduction/PrimeSums.lean:66}。）rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
 
 \subsubsection{長い行の列を、大きさ、整除性、差し引きの順にたどる}
 
@@ -2259,7 +2261,7 @@ $\mathrm{rem}$ & \lean{totalRemainder} & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm
 \section{下界}\label{ch:lower}
 % 抜き出す元：archive/mainineq-grh（下界の中身、主項の出どころ、良いひねり）、archive/thetalift-jets（下界）、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」「ガロア表現はどこから入るか」
 
-ひねり付きの格子の体積の下界（定理 C）を述べる。章は、定理 C の証明が jet の評価 ②、④、① を使う道（Lean の宣言の依存）に沿って並べてある：準備（\ref{sec:lattice}、\ref{sec:bridgehow}）、定理 C から ② への道（\ref{sec:CtoE2}。定理 C の証明の形と、主項の出どころは、ここに書く）、④ への道（\ref{sec:CtoE4}）、① への道（\ref{sec:CtoE1}）、良いひねり（\ref{sec:goodtwists}）。
+ひねり付きの格子の体積の下界（定理 C）を述べる。章は、定理 C の証明が jet の評価 ②、④、① を使う道（Lean の宣言の依存）に沿って並べてある：準備（\ref{sec:lattice}、\ref{sec:bridgehow}）、三つの道に共通の部分（\ref{sec:common}。定理 C の証明の形と、主項の出どころは、ここに書く）、② に特有の部分（\ref{sec:CtoE2}）、④ に特有の部分（\ref{sec:CtoE4}）、① に特有の部分（\ref{sec:CtoE1}）、まとめと入力（\ref{sec:Cinputs}）、良いひねり（\ref{sec:goodtwists}）。
 
 \subsection{ゴール：定理 C}\label{sec:lbgoal}
 
@@ -2269,7 +2271,7 @@ $y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,
   c + 2\delta \;\ge\; d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
 \]
 \end{theorem}
-\leanat{New/Determinant/Twist/LongForms.lean:218}
+\leanat{New/Determinant/Twist/LongForms.lean:217}
 余体積、指数、目標の格子は次の節で述べる。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、下界は、どの族についても成り立つ主張で、実質的に、整な目標の保型形式の格子そのものの余体積の下界である。
 
 \subsection{準備：ひねり付きの格子と、高さ}\label{sec:lattice}
@@ -2348,9 +2350,9 @@ $\nu$ を $U(1)(\mathbb{A})$ の保型指標、$S$ を $E$ の有限素点の集
 \end{itemize}
 \textbf{枠の意味。}二重の枠は根（定理 C）、角の丸い枠は目標（②、④、①）、ふつうの四角い枠は橋の定理である。矢印 $A \to B$ は「$A$ の証明が $B$ を使う」。四角い枠の一つ一つが、下の定理の環境の一つ一つに当たる。
 
-\textbf{ほかの入力。}橋の定理は、目標のほかにも多くの宣言を使う。橋の定理が直接使う、橋の外の宣言を、フォルダごとに数えたものを「ほかの入力」と呼び、各節の終わりに、大きいものを挙げる。橋は「目標がどこで使われるか」を示し、ほかの入力は「その場所で、ほかに何が要るか」を示す。
+\textbf{ほかの入力。}橋の定理は、目標のほかにも多くの宣言を使う。橋の定理が直接使う、橋の外の宣言を、フォルダごとに数えたものを「ほかの入力」と呼ぶ。橋は「目標がどこで使われるか」を示し、ほかの入力は「その場所で、ほかに何が要るか」を示す。\ref{sec:Cinputs} にまとめる。
 
-\textbf{三つの図に共通の部分。}定理 C から主な組の比（補題~\ref{lem:mainpair}）までの五つは、②、④、① のどの図でも同じである。\ref{sec:CtoE2} で、定理 C の証明の形から順に述べ、後の二つの節では引用する。
+\textbf{章の並べ方。}三つの図には、共通の部分がある（定理 C から主な組の比までの五つ）。先に共通の部分を述べ（\ref{sec:common}。定理 C の証明の形もここ）、そのあと、②、④、① のそれぞれに特有の部分を一節ずつ述べる。最後に、入力をまとめる（\ref{sec:Cinputs}）。
 
 \textbf{記号。}$\vartheta_\iota$ は $\iota$ ごとに選んだ $m$ 重のひねり、$d$ は目標の保型形式の空間の次元、$Z_j$ は $j$ 本目の一本の持ち上げの体積、$\Lambda_j$ は $L$ 値の積（どれも \ref{sec:volratio} で述べる）。主項と誤差の単位は
 \[
@@ -2360,30 +2362,44 @@ $\nu$ を $U(1)(\mathbb{A})$ の保型指標、$S$ を $E$ の有限素点の集
 \]
 （\lean{denominatorBudget}、\lean{directionAmount}）。$\sigma$ は $\mathrm{Aut}\,\mathbb{C}$ の元、$x$ は素数の和の長さ、$x_1$ は良いひねりの定義に出てくる尺度である。
 
-\subsection{定理 C から ② へ}\label{sec:CtoE2}
+\subsection{共通の部分：定理 C から、主な組の比まで}\label{sec:common}
 
+三つの図（定理 C から ②、④、① へ）を一つに重ねると、次のようになる。灰色の五つが、三つの図のどれにも出てくる定理である。
 \begin{center}
-\begin{tikzpicture}[font=\small, >=stealth, node distance=7mm,
-  th/.style={draw, align=center, inner sep=3pt, minimum width=62mm},
+\begin{tikzpicture}[font=\footnotesize, >=stealth, node distance=5mm,
+  th/.style={draw, align=center, inner sep=3pt, minimum width=58mm},
   root/.style={th, double, double distance=1.2pt},
-  goal/.style={th, rounded corners=6pt},
-  lab/.style={font=\footnotesize, align=left, anchor=west}]
-\node[root] (c) {定理 C（定理~\ref{thm:C}）};
-\node[th, below=of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
-\node[th, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
-\node[th, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
-\node[th, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
-\node[th, below=of r] (n) {ひねらない持ち上げのノルムの高さ（定理~\ref{br:thm:norm}）};
-\node[goal, below=of n] (g) {②（定理~\ref{thm:e2}）};
-\draw[->] (c) -- node[lab, right=2mm] {補題~\ref{lem:covol}、\ref{lem:volratio}：体積の比を一本ずつに} (a);
-\draw[->] (a) -- node[lab, right=2mm] {良いひねりの族に当てはめる} (b);
-\draw[->] (b) -- node[lab, right=2mm] {比較作用素：体積の比を $L$ 値の積の比に} (l);
-\draw[->] (l) -- node[lab, right=2mm] {主な組の比と、分岐した組の比に} (r);
-\draw[->] (r) -- node[lab, right=2mm] {四つの因子のうち (1)} (n);
-\draw[->] (n) -- node[lab, right=2mm] {二つの組に ② を使い、定数を消す} (g);
+  goal/.style={th, rounded corners=6pt, minimum width=20mm},
+  com/.style={th, fill=black!8}]
+\node[root, fill=black!8] (c) {定理 C（定理~\ref{thm:C}）};
+\node[com, below left=7mm and -24mm of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
+\node[com, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
+\node[com, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
+\node[com, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
+\node[th, below=of r] (t) {割り切れすぎない試験形式（定理~\ref{br:thm:test}）};
+\node[th, below=of t] (m) {空の行を持つ組の値の平均（定理~\ref{br:thm:mean}）};
+\node[th, below=of m] (f) {空の行を持つ組の値の大きさ（定理~\ref{br:thm:flat}）};
+\node[th, below=of f] (k) {空の行を持つ組の核の大きさ（定理~\ref{br:thm:pointkernel}）};
+\node[th, below right=7mm and -24mm of c] (x) {補助の保型形式（定理~\ref{br:thm:aux}）};
+\node[th, below=of x] (s) {短い持ち上げを持つ保型形式が張る（定理~\ref{br:thm:shortspan}）};
+\node[th, below=of s] (i) {下の鎖の整数性と大きさ（定理~\ref{br:thm:lowerchain}）};
+\node[th, below=of i] (p) {最後の経路の周期の大きさ（定理~\ref{br:thm:period}）};
+\node[th, below=of p] (e) {最後の経路の核の大きさ（定理~\ref{br:thm:lastkernel}）};
+\node[goal] (g4) at (x |- m) {④（定理~\ref{thm:e4}）};
+\node[th] (n) at (x |- f) {ひねらない持ち上げのノルムの高さ（定理~\ref{br:thm:norm}）};
+\node[goal] (g2) at (x |- k) {②（定理~\ref{thm:e2}）};
+\node[goal] (g1) at ($(k.south)!0.5!(k.south -| g2.south)+(0,-10mm)$) {①（定理~\ref{e1:thm:goal}）};
+\draw[->] (c) -- (a); \draw[->] (c) -- (x);
+\draw[->] (a) -- (b); \draw[->] (b) -- (l); \draw[->] (l) -- (r); \draw[->] (r) -- (t);
+\draw[->] (r.east) -- ++(6mm,0) |- (n.west);
+\draw[->] (n) -- (g2);
+\draw[->] (t.east) -- ++(3mm,0) |- (g4.west);
+\draw[->] (t) -- (m); \draw[->] (m) -- (f); \draw[->] (f) -- (k);
+\draw[->] (x) -- (s); \draw[->] (s) -- (i); \draw[->] (i) -- (p); \draw[->] (p) -- (e);
+\draw[->] (k) -- (g1); \draw[->] (e.east) -- ++(3mm,0) |- (g1.east);
 \end{tikzpicture}
 \end{center}
-橋の定理は $6$ 個（根を含む。Lean で合わせて $331$ 行）。分かれ道の無い一本の鎖である。
+灰色の部分は一本の鎖で、主な組の比（補題~\ref{lem:mainpair}）のところで、② への道と ④ への道に分かれる。① へは、④ の側の試験形式の定理の先と、定理 C から直接出る補助の保型形式の側の、二つの道がある。この節は、灰色の五つを、上から順に述べる。それぞれの道に特有の定理は、\ref{sec:CtoE2}（②）、\ref{sec:CtoE4}（④）、\ref{sec:CtoE1}（①）で述べる。
 
 \subsubsection{定理 C の証明の形：積公式と、素数ごとのひねり}\label{sec:lbframe}
 
@@ -2444,14 +2460,37 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 
 結論の式を読む。$b_{\mathrm{volume}}$ が大きく負（体積の比がよく割り切れる）なら、$c + 2\delta$ はその分だけ大きくなければならない。これが定理 C の形である。
 
-\textbf{補題の仮定を満たす。}定理 C は、補題~\ref{lem:covol} の仮定を、次の材料で満たして出す。族 $y$ は定理 C の仮定で与えられている（(a)）。
+\textbf{定理 C の証明が直接使う五つの定理。}Lean の証明（\src{New/Determinant/Twist/LongForms.lean:218}。約 $40$ 行）を読むと、定理 C は、次の五つの定理を組み合わせて出している。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\toprule
+ & 定理 & 与えるもの & 補題~\ref{lem:covol} の仮定 \\
+\midrule
+(I) & 素数ごとのひねり（補題~\ref{lem:covol}） & 積公式によるまとめ & （結論を与える） \\
+(II) & 良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}） & ひねりの族 $\vartheta_\iota$ と、一本ずつの体積の比の高さ & $\vartheta_\iota$ の選び方。(III) の仮定 \\
+(III) & 体積の比（補題~\ref{lem:volratio}） & 鎖の体積の比 $Z(1)/Z(\vartheta_\iota)$ の高さ & (d) の後半、$b_{\mathrm{volume}}$ \\
+(IV) & 補助の保型形式（定理~\ref{br:thm:aux}） & 基底に補う $z_i$ と定数 $\gamma$ & (b)、(c)、(d) の前半 \\
+(V) & 持ち上げの単射性（定理~\ref{br:thm:inj}） & $\Theta_\vartheta$ は単射 & 冒頭の仮定 \\
+\bottomrule
+\end{tabular}
+\end{center}
+族 $y$ についての仮定 (a) は、定理 C の仮定そのものである。組み合わせ方は次のとおり。
 \begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{素数ごとのひねりの族 $\vartheta_\iota$}（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:535}）：\ref{sec:goodtwists} で述べる、良いひねりの族。補題の「各 $\iota$ で $\vartheta_\iota$ を選ぶ」にあたる。
-\item \textbf{補助の保型形式 $z_i$ と定数 $\gamma$}（\lean{exists_span_isAuxiliaryForm_eq_top}、\src{New/Determinant/Twist/LongForms.lean:63}）：族 $y$ を基底に補う $z_i$ と、定数 $\gamma$。(b)、(c)（$b_{\mathrm{short}} = 2x_1^2b^2$）を与える。主張は定理~\ref{br:thm:aux}。$\gamma$ の分母の高さは $b$ 以下（(d) の前半、$b_{\mathrm{denom}} = b$）。補う本数は $n' \le 4d/b^2$ と少ないので、費用 $n'(b_{\mathrm{short}} + b_{\mathrm{denom}})$ は $d\cdot b$ 以下で、誤差に収まる。
-\item \textbf{持ち上げの単射性}（\lean{injective_lift_targetLattice}）：補題の仮定。
-\item \textbf{体積の比の高さ}（\lean{heightLe_chainDeterminant_one_div}）：$Z(1)/Z(\vartheta_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下（(d) の後半、$b_{\mathrm{volume}}$）。\textbf{主項 main は、ここから出る。}この節の残りは、これを示す定理を、上から順に述べる。
+\item (II) で、小さい比を持つ族 $\vartheta_\iota$ と、$1 \le j \le m$ での $Z_j(1)/Z_j(\vartheta_\iota^{\,j})$ の高さの上界を取る。
+\item (IV) で、$V$ を張る補助的な保型形式と定数 $\gamma$ を取り、族 $y$ を基底に補う $z_1, \dots, z_{n'}$ をその中から選ぶ（線形代数。\lean{exists_extend_basis_of_span_eq_top}）。(b) と (c)（$b_{\mathrm{short}} = 2x_1^2b^2$）が成り立つ。$|\gamma(\vartheta_\iota)|^{-2}$ の高さは、$\gamma$ の絶対値の式と小さい比の条件から $b$ 以下（$b_{\mathrm{denom}} = b$。\lean{heightLe_inv_rpow_mul_prod_turnRatio}）。
+\item (III) に、1 の族と高さを入れて、$Z(1)/Z(\vartheta_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下（$b_{\mathrm{volume}}$）。\textbf{主項 main は、ここから出る。}
+\item (V) と合わせて (I) に入れると、$c + 2\delta + n'(2x_1^2b^2 + b) + d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) \ge 0$。
+\item 補う本数は $n' \le 4d/b^2$ と少ないので、$n'(2x_1^2b^2 + b) \le d\cdot b$（\lean{mul_completion_cost_le}）。$2b \le 2fa(\log b)^4$ なので、$c + 2\delta \ge d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr)$。これが定理 C である。
 \end{enumerate}
-代入すると、$c + 2\delta + d\,b + d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) \ge 0$。$2b \le 2fa(\log b)^4$ なので、$c + 2\delta \ge d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr)$。これが定理 C である。
+
+\begin{theorem}[持ち上げの単射性、\lean{injective_lift_targetLattice}]\label{br:thm:inj}
+すべての $m$ 重のひねり $\vartheta$ について、目標の格子の持ち上げ $\Theta_\vartheta : V \to H_\vartheta$（下の鎖を、目標の保型形式に制限したもの）は単射である。
+\end{theorem}
+\leanat{New/Reduction/IntegralTargetForms.lean:117}
+下の鎖そのものの単射性（\lean{lowerChainAtLevel_injective}）を、目標の保型形式に制限しただけである。補題~\ref{lem:covol} では、$\mathrm{Gram}(1) \ne 0$ と $Z(\vartheta_\iota) \ne 0$ に使う。
+
+五つのうち、jet の評価 ②・④ と、数論の理論（良いひねりの存在）が入るのは (II) だけである。① は (II) と (IV) の二つから入る。(III) は、(II) の結果を\textbf{仮定として受け取る}形の補題で、(III) 自身の証明は jet の評価を使わない。入力ごとの依存の大きさは \ref{sec:Cinputs} にまとめる。この節の残りは、(III)、(II) の順に、(II) の下の定理を上から述べる。(IV) の下の定理は \ref{sec:CtoE1} で述べる。
 
 \subsubsection{体積の比を、一本ずつに分ける}\label{sec:volratio}
 
@@ -2470,7 +2509,7 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \begin{lemma}[体積の比、\lean{heightLe_chainDeterminant_one_div}]\label{lem:volratio}
 ひねりの族 $\vartheta_\iota$ が小さい比を持ち（\lean{HasSmallRatios}）、$1 \le j \le m$ で、一本の持ち上げの体積の比 $Z_j(1)/Z_j(\vartheta_\iota^j)$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下なら、$Z(1)/Z(\vartheta_\iota)$ の高さは $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。
 \end{lemma}
-\leanat{New/Determinant/Twist/LongForms.lean:184}
+\leanat{New/Determinant/Twist/LongForms.lean:183}
 
 補題のもとになる等式は
 \begin{equation}\label{eq:chainsplit}
@@ -2500,7 +2539,7 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 以下である。
 \end{enumerate}
 \end{theorem}
-\leanat{New/Determinant/Twist/LongForms.lean:143}
+\leanat{New/Determinant/Twist/LongForms.lean:142}
 定理 C は、この族を補題~\ref{lem:volratio}（体積の比）に入れて $Z(1)/Z(\vartheta_\iota)$ の高さを出し、補題~\ref{lem:covol}（素数ごとのひねり）に入れる。証明は短く、良いひねりの族の存在（\lean{exists_isRegularFamily}）で族を取り、次の定理を当てはめる。$k\cdot\log b\cdot\mathrm{budget} = fa(\log b)^4/m$ なので、(b) の式になる。
 
 \subsubsection{一本の持ち上げ：比較作用素と、$L$ 値の積}
@@ -2512,7 +2551,7 @@ $\vartheta_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le 
 \]
 以下である。
 \end{theorem}
-\leanat{New/OneLift/LiftVolumeHeight.lean:734}
+\leanat{New/OneLift/LiftVolumeHeight.lean:753}
 証明の形は次のとおり（主張と注釈から）。\textbf{比較作用素} $U_\vartheta$ は、$V_j$ の上の保型形式の空間の上の線形作用素（自分自身への線形写像）で、貼り合わせの写像 $\mathrm{glue}_\vartheta$（$V^\circ$ の上の保型形式の組 $\to$ $V_j$ の上の保型形式）から $U_\vartheta = (\text{定数})\cdot\mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$ と作る。線形代数の恒等式
 \[
   Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = \det(u_j^*\,U_\vartheta\,u_j)
@@ -2606,8 +2645,18 @@ $\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ �
 （和が合うのは、$2x_1 \le 2\cdot\mathrm{budget}$ として。）
 
 (2) は、射影 $\mathrm{pr}$ の分母（$\varphi$ の直線と、その直交補空間の間の合同）が、すべての素数にわたって足しても $\mathrm{budget}$ 以下であること。(3) は、分岐した組の比 $\rho$ の逆数の高さが $x_1$ 以下であること。どちらも、良いひねりの族の定義に入っている条件で、そういう族が在ることが \ref{sec:goodtwists} の主張である。
-(1) が次の定理、(4) が \ref{sec:CtoE4} の定理~\ref{br:thm:test} である。
+(1) は \ref{sec:CtoE2} の定理~\ref{br:thm:norm}、(4) は \ref{sec:CtoE4} の定理~\ref{br:thm:test} である。道は、ここで ② と ④ に分かれる。
 
+\subsubsection{数え方：主項 main になるまで}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{数え方}：主項の一方向分 $\mathrm{dir}$ は、主な組一つについて出て（補題~\ref{lem:mainpair}）、上にさかのぼるごとに掛け算される。高さは積について足し算なので、数えるのは「主な組の比が、全部で何個掛かるか」である。$\Lambda_j$ の比は $k/2$ 個の主な組の比の二乗の積なので $k$ 倍（定理~\ref{br:thm:lambda}）、一本の持ち上げの体積の比はその $d$ 乗なので $d$ 倍（定理~\ref{br:thm:cost}）、鎖は $m$ 本なので $m$ 倍（補題~\ref{lem:volratio}）。合わせて $d\cdot mk\cdot\mathrm{dir} = d\cdot\mathrm{main}$。
+\item $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（因子 (1)）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る（因子 (4)。\ref{sec:CtoE4}）。
+\end{itemize}
+
+\subsection{② に特有の部分：ひねらない持ち上げのノルム}\label{sec:CtoE2}
+
+共通の部分の先で、② への道に特有の定理は一つである：主な組の比（補題~\ref{lem:mainpair}）$\to$ 次の定理 $\to$ ②（定理~\ref{thm:e2}）。四つの因子の (1) を与える。
 
 \begin{theorem}[ひねらない持ち上げのノルムの高さ、\lean{heightLe_norm_trivialLift_sq}]\label{br:thm:norm}
 $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$\varphi_1$ を、$\nu$ のひねらない階数 $1$ の持ち上げ（$U(2z)$ の上の保型形式）とする。$\iota$ によらない定数の族 $\iota \mapsto \|\varphi_1\|^2$ の高さは
@@ -2639,58 +2688,16 @@ $\ell_\tau \ge w(\tau)$（主な組）と、$\log n_q \le x^{33}$ を使った�
 \end{proof}
 高さが大きく負とは、「共役がすべて小さい数 $H$ を掛けると整になる」ということで、$\|\varphi_1\|^2$ が算術的に大きいことを意味する。$s_\infty(\ell)$ は、階数 $\ell$ の jet の大きさの目安だった（\ref{sec:e1}、\ref{sec:e2}）。持ち上げの値が階数 $\ell_\tau$ の jet なので、行の長さがここに出てくる。
 
-\subsubsection{この道から分かること}
-
+\textbf{この部分から分かること。}
 \begin{itemize}[leftmargin=*]
 \item ② が使われるのは、一か所だけである（定理~\ref{br:thm:norm} の証明の中で、$p$ と $q$ に一回ずつ）。② の定数 $c_\sigma$ は値が分からないが、$p$ によらないので、引き算で消える。② が「$\forall\sigma\ \exists c_\sigma\ \forall p$」の順で述べてあるのは、このためである。
 \item ② の誤差 $r$ は、主な組については下からだけ、空の行を持つ組については上からも抑えてある。使うのは、ちょうどその二つである。
-\item \textbf{数え方}：主項の一方向分 $\mathrm{dir}$ は、主な組一つについて出て（補題~\ref{lem:mainpair}）、上にさかのぼるごとに掛け算される。高さは積について足し算なので、数えるのは「主な組の比が、全部で何個掛かるか」である。$\Lambda_j$ の比は $k/2$ 個の主な組の比の二乗の積なので $k$ 倍（定理~\ref{br:thm:lambda}）、一本の持ち上げの体積の比はその $d$ 乗なので $d$ 倍（定理~\ref{br:thm:cost}）、鎖は $m$ 本なので $m$ 倍（補題~\ref{lem:volratio}）。合わせて $d\cdot mk\cdot\mathrm{dir} = d\cdot\mathrm{main}$。
-\item $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（因子 (1)）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る（因子 (4)。\ref{sec:CtoE4}）。
-\item 定理~\ref{br:thm:norm} の証明は、① を使わない。空の行を持つ組について使うのは、$A_q$ が整であることと、$n_q$ の大きさだけである。
+\item この定理の証明は、① を使わない。空の行を持つ組について使うのは、$A_q$ が整であることと、$n_q$ の大きさだけである。
 \end{itemize}
 
-\textbf{ほかの入力}（橋の $6$ 個が直接使う、橋の外の宣言。入口から届く New の宣言の数が大きい順）。
-\begin{center}
-\small
-\begin{tabular}{lrr>{\raggedright\arraybackslash}p{0.42\linewidth}}
-\toprule
-フォルダ & 入口 & 届く宣言 & 中身 \\
-\midrule
-\src{OneLift/LiftVolumeHeight} & $9$ & $4837$ & 比較作用素と、その行列式の評価（定理~\ref{br:thm:cost} と同じファイル） \\
-\src{Congruences/FitTwistsExist} & $1$ & $3215$ & 良いひねりの族の存在（\lean{exists_isRegularFamily}）。ガロア表現はここから \\
-\src{Determinant/Twist} & $28$ & $2545$ & 補題~\ref{lem:volratio}、補助の保型形式、良いひねりの定義 \\
-\src{OneLift/HeckeValues} & $30$ & $1622$ & $L$ 値と持ち上げのノルムの関係、試験形式（因子 (4)） \\
-\src{Reduction/IntegralTargetForms} & $3$ & $1079$ & 目標の格子、持ち上げの単射性 \\
-\src{Determinant/Chain} & $2$ & $625$ & 鎖を一本ずつに分ける等式（式~\eqref{eq:chainsplit}） \\
-\bottomrule
-\end{tabular}
-\end{center}
-（ほかに $11$ フォルダ、届く宣言はそれぞれ $450$ 以下。）根の閉包は New の宣言 $8180$ 個で、橋はそのうち $6$ 個である。② の上に乗っている部分は細く、定理 C の証明の量のほとんどは、ほかの入力の側（比較作用素、良いひねりの存在、補助の保型形式）にある。
+\subsection{④ に特有の部分：割り切れすぎない試験形式}\label{sec:CtoE4}
 
-\subsection{定理 C から ④ へ}\label{sec:CtoE4}
-
-\begin{center}
-\begin{tikzpicture}[font=\small, >=stealth, node distance=7mm,
-  th/.style={draw, align=center, inner sep=3pt, minimum width=62mm},
-  root/.style={th, double, double distance=1.2pt},
-  goal/.style={th, rounded corners=6pt},
-  lab/.style={font=\footnotesize, align=left, anchor=west}]
-\node[root] (c) {定理 C（定理~\ref{thm:C}）};
-\node[th, below=of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
-\node[th, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
-\node[th, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
-\node[th, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
-\node[th, below=of r] (n) {割り切れすぎない試験形式（定理~\ref{br:thm:test}）};
-\node[goal, below=of n] (g) {④（定理~\ref{thm:e4}）};
-\draw[->] (c) -- (a);
-\draw[->] (a) -- (b);
-\draw[->] (b) -- (l);
-\draw[->] (l) -- (r);
-\draw[->] (r) -- node[lab, right=2mm] {四つの因子のうち (4)} (n);
-\draw[->] (n) -- node[lab, right=2mm] {最初のブロックの jet に ④ を使う} (g);
-\end{tikzpicture}
-\end{center}
-橋の定理は $6$ 個（Lean で合わせて $429$ 行）。上の五つは \ref{sec:CtoE2} と同じで、最後の一つだけが違う。② への道と ④ への道は、補題~\ref{lem:mainpair}（主な組の比）で分かれる。
+共通の部分の先で、④ への道に特有の定理は一つである：主な組の比（補題~\ref{lem:mainpair}）$\to$ 次の定理 $\to$ ④（定理~\ref{thm:e4}）。四つの因子の (4) を与える。
 
 \begin{theorem}[割り切れすぎない試験形式、\lean{exists_isTestForm_le_norm_inner_trivialLift}]\label{br:thm:test}
 $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_2 = (\nu_2, 2)$ を、階数 $4$ の、空の行を持つ組とする。このとき、$0$ でない複素数 $c_0$ で
@@ -2734,7 +2741,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 \]
 掛ける数を $H = c_0\bar c_0$ とすれば、無限素点の側は $2\cdot\mathrm{budget}$ 以下、有限素点の側は $\sum_l 2S_l\log l \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ で、四つの因子の表の (4) の高さになる。
 
-\subsubsection{この道から分かること}
+\textbf{この部分から分かること。}
 
 \begin{itemize}[leftmargin=*]
 \item ④ が使われるのは、一か所だけである。④ は、テイラー係数（jet）一つの付値についての主張で、それを保型形式の対 $\langle\Xi, \varphi_\vartheta\rangle$ についての主張に直すのが、この定理である。直すために、添字を四つのブロックに分け、jet を最初のブロック（$12$ 個）に集める。④ の空間が $\mathrm{Hom}(E, E^{12})$ なのは、このためである。
@@ -2745,42 +2752,11 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 
 ② と ④ は、同じ対象を二つの側から測る。因子 (1) は、ひねらない持ち上げ $\varphi_1$ のノルムを、無限素点で測る（②）。因子 (4) は、ひねった持ち上げ $\varphi$ と試験形式の対を、有限素点で測る（④）。上界で、同じ合成持ち上げを ① が無限素点で、③ が有限素点で測るのと、同じ形である。違いは、上界では「大きさは高々、付値は少なくとも」、下界では「大きさは少なくとも、付値は高々」と、向きが逆なことである。
 
-\textbf{ほかの入力。}大きい順に、\src{OneLift/LiftVolumeHeight}（入口 $9$、届く宣言 $4837$）、\src{Congruences/FitTwistsExist}（$1$、$3215$）、\src{Determinant/Twist}（$28$、$2545$）、\src{OneLift/HeckeValues}（$44$、$1300$）、\src{Reduction/IntegralTargetForms}（$3$、$1079$）、\src{Determinant/Chain}（$2$、$625$）。上の五つの定理が共通なので、② の場合とほとんど同じである。違いは、\src{OneLift/HeckeValues} の入口が $30$ から $44$ に増えること（試験形式の構成）、\src{OneLift/TestedForms}（試験形式の定義）と \src{Congruences/GaloisRepresentations} からの入口があることである。根の閉包は New の宣言 $7866$ 個、橋は $6$ 個。
+\subsection{① に特有の部分：二つの道}\label{sec:CtoE1}\label{sec:lbparts}
 
-\subsection{定理 C から ① へ}\label{sec:CtoE1}\label{sec:lbparts}
-
-\begin{center}
-\begin{tikzpicture}[font=\footnotesize, >=stealth, node distance=5mm,
-  th/.style={draw, align=center, inner sep=3pt, minimum width=58mm},
-  root/.style={th, double, double distance=1.2pt},
-  goal/.style={th, rounded corners=6pt}]
-\node[root] (c) {定理 C（定理~\ref{thm:C}）};
-\node[th, below left=7mm and -24mm of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
-\node[th, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
-\node[th, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
-\node[th, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
-\node[th, below=of r] (t) {割り切れすぎない試験形式（定理~\ref{br:thm:test}）};
-\node[th, below=of t] (m) {空の行を持つ組の値の平均（定理~\ref{br:thm:mean}）};
-\node[th, below=of m] (f) {空の行を持つ組の値の大きさ（定理~\ref{br:thm:flat}）};
-\node[th, below=of f] (k) {空の行を持つ組の核の大きさ（定理~\ref{br:thm:pointkernel}）};
-\node[th, below right=7mm and -24mm of c] (x) {補助の保型形式（定理~\ref{br:thm:aux}）};
-\node[th, below=of x] (s) {短い持ち上げを持つ保型形式が張る（定理~\ref{br:thm:shortspan}）};
-\node[th, below=of s] (i) {下の鎖の整数性と大きさ（定理~\ref{br:thm:lowerchain}）};
-\node[th, below=of i] (p) {最後の経路の周期の大きさ（定理~\ref{br:thm:period}）};
-\node[th, below=of p] (e) {最後の経路の核の大きさ（定理~\ref{br:thm:lastkernel}）};
-\node[goal] (g) at ($(k.south)!0.5!(k.south -| e.south)+(0,-12mm)$) {①（定理~\ref{e1:thm:goal}）};
-\draw[->] (c) -- (a);
-\draw[->] (c) -- (x);
-\draw[->] (a) -- (b); \draw[->] (b) -- (l); \draw[->] (l) -- (r); \draw[->] (r) -- (t);
-\draw[->] (t) -- (m); \draw[->] (m) -- (f); \draw[->] (f) -- (k);
-\draw[->] (x) -- (s); \draw[->] (s) -- (i); \draw[->] (i) -- (p); \draw[->] (p) -- (e);
-\draw[->] (k) -- (g);
-\draw[->] (e) -- (g);
-\end{tikzpicture}
-\end{center}
-橋の定理は $14$ 個（Lean で合わせて $780$ 行）。定理 C のところで二つに分かれ、① で合う。二つの道は、途中で交わらない。
+① への道に特有の定理は八つで、二つの道に分かれる。二つの道は、途中で交わらない。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{左の道（空の行を持つ組）}：\ref{sec:CtoE4} の道を、試験形式の定理（定理~\ref{br:thm:test}）まで下り、そこから、定数 $c_0$ の大きさを抑えるために ① へ行く。
+\item \textbf{左の道（空の行を持つ組）}：共通の部分と \ref{sec:CtoE4} の試験形式の定理（定理~\ref{br:thm:test}）を通り、そこから、定数 $c_0$ の大きさを抑えるために ① へ行く。
 \item \textbf{右の道（補助の保型形式）}：補題~\ref{lem:covol} の仮定 (c)、つまり補助の保型形式のひねらない持ち上げが短いことを示すために ① へ行く。
 \end{itemize}
 ① を使う定理は、左の道の一番下（定理~\ref{br:thm:pointkernel}）と、右の道の一番下（定理~\ref{br:thm:lastkernel}）の二つである。どちらも、① を「核の値一つは、ベクトルのノルムを高々これだけ倍にする」という形で、一つの核に当てはめたものである。
@@ -2852,15 +2828,15 @@ $m$ 重のひねりごとの数 $c(\vartheta) \ne 0$ で、$\vartheta$ によら
 \item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と、$U(Y_m)$ の有限の点 $g$ で、$\mathrm{weylNormSq}\bigl(\sigma \circ (\Theta_1 y)(g)\bigr) \le \exp\bigl(x^{202}b^2\bigr)$。
 \end{enumerate}
 \end{theorem}
-\leanat{New/Determinant/AuxiliaryForms/SpanningForms.lean:813}
+\leanat{New/Determinant/AuxiliaryForms/SpanningForms.lean:819}
 定理~\ref{br:thm:aux} は、これを目標の保型形式に制限し、$\gamma(\vartheta) = c(\vartheta)/c(1)$ と置いたものである。値ごとの上界 (b) が、ノルムの上界 $\exp(2x_1^2b^2)$ になる。
 
 \begin{theorem}[下の鎖の整数性と大きさ、\lean{exists_lowerChain_integral_and_weylNormSq_le}]\label{br:thm:lowerchain}
-定理~\ref{br:thm:shortspan} と同じ形の数 $c(\vartheta) \ne 0$、\textbf{全射}な線形写像
+定理~\ref{br:thm:shortspan} と同じ形の数 $c(\vartheta) \ne 0$ と、数 $s \ne 0$ があって、制限の写像
 \[
   r : \bigl(\text{節点 } \tilde Y^m_0 \text{ の上の、レベル } J(\mathfrak{b}) \text{ の保型形式}\bigr) \longrightarrow \bigl(Y_0 \text{ の上の、主レベルの保型形式}\bigr)
 \]
-（左辺は \lean{gridLevelForms}）、数 $s \ne 0$ があって、次の二つが成り立つ。$\varphi$ は左辺の保型形式、$\varphi^{\mathrm{alg}}$ は、それを代数的保型形式と見たもの（\lean{lastPathToAlgForm}）である。
+（左辺は \lean{gridLevelForms}。$r$ は、決まった実の点での制限 \lean{flatRestriction} で、全射である：\lean{flatRestriction_range_eq_top}）について、次の二つが成り立つ。$\varphi$ は左辺の保型形式、$\varphi^{\mathrm{alg}}$ は、それを代数的保型形式と見たもの（\lean{lastPathToAlgForm}）である。
 \begin{enumerate}[label=(\alph*),nosep]
 \item $\vartheta$ を $m$ 重のひねり、$p$ を $N(Q_\vartheta)$ と素な素数とする。$\varphi^{\mathrm{alg}}$ の値が $p$ で整なら、$\dfrac{c(\vartheta)}{c(1)}\,\Theta_\vartheta\bigl(s\cdot r\varphi\bigr)$ は $p$ で整。
 \item $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B$ を実数とする。すべての点 $g$ で $\mathrm{weylNormSq}\bigl(\sigma \circ \varphi^{\mathrm{alg}}(g)\bigr) \le B$ なら、すべての点 $g$ で
@@ -2869,7 +2845,7 @@ $m$ 重のひねりごとの数 $c(\vartheta) \ne 0$ で、$\vartheta$ によら
 \]
 \end{enumerate}
 \end{theorem}
-\leanat{New/Determinant/AuxiliaryForms/SpanningForms.lean:704}
+\leanat{New/Determinant/AuxiliaryForms/SpanningForms.lean:703}
 源の側（節点 $\tilde Y^m_0$）の保型形式 $\varphi$ が整で短ければ、$s\cdot r\varphi$ の下の鎖による持ち上げも（定数倍すれば）整で短い、という主張である。$r$ が全射で、源の側は整で短い保型形式で張られるので、定理~\ref{br:thm:shortspan} が出る（$2x^{201}b^2$ と $B$ の分を合わせて $x^{202}b^2$）。(b) の証明が、次の定理を使う。
 
 ここで、\textbf{最後の経路}について述べておく。補助の保型形式の構成には、二つのユニタリ群の族の格子（節点 $(z, i, j)$、$z$ は二つの半分のどちらか。空間は $Y^i_j$ と $\tilde Y^j_i$）を使う（\ref{sec:threekinds}）。曲がり一回が、正方形一つ（$L$ 値の比 $\mathrm{turn}_{ij}$ を一つ払う）にあたる。最後の経路は、節点 $(z, j, m)$、$0 \le j \le m$ を結ぶ辺からなる経路で、その上の空間はすべて定値である。だから、その上の持ち上げは代数的で、核の値の有限和になる（\src{New/Determinant/AuxiliaryForms/LastPath.lean} の注釈）。
@@ -2900,7 +2876,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 ① を $L = 1$、$c = 1$、$B = 1$ として当てはめる。データは、行列一つの指示関数で、大きさ $1$ の真空の組み合わせである。① の右辺の増え方の指数 $w$ は、行の長さ $l_{\tau,i}$ についての和で、各行の長さは箱の総数以下、箱の総数は $b\cdot r^4$ 以下（\lean{boxes_lastPathColumns_le_natB_mul}）。これと階数の上界から、右辺は $\exp(x^{99}b^2)$ 以下になる。
 \end{proof}
 
-\subsubsection{この二つの道から分かること}
+\subsubsection{この部分から分かること}
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{① は、下界では二か所で、同じ形で使われる。}どちらも「一つの核の値は、共役を取っても、ベクトルのノルムを高々これだけ倍にする」という作用素の評価で、上界の段 2（定理~\ref{ub:thm:onekernel}）と同じ使い方である。違うのは核とデータだけである。
@@ -2922,9 +2898,97 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 \item \textbf{整数性は、① と別の道で運ばれる。}右の道の定理は、どれも (a) 整数性と (b) 大きさの二つを並べて述べる。図の辺が ① に届くのは (b) の側だけである。
 \end{itemize}
 
-\textbf{ほかの入力。}② や ④ の場合に比べて、\src{Determinant/AuxiliaryForms} からの入口が $1$ から $56$ に増える（届く宣言 $2139$）。右の道の定理四つがこのフォルダにあり、格子の経路、分岐の対、周期の比例の議論を直接使うからである。ほかは、\src{OneLift/LiftVolumeHeight}（入口 $9$、届く宣言 $4837$）、\src{Congruences/FitTwistsExist}（$1$、$3215$）、\src{Determinant/Twist}（$27$、$1366$）、\src{OneLift/HeckeValues}（$55$、$1262$）、\src{Reduction/IntegralTargetForms}（$3$、$1079$）、\src{Derivatives/Sharpness}（$4$、$763$。④ の側。試験形式の定理が橋に入るため）。根の閉包は New の宣言 $8193$ 個、橋は $14$ 個。
+\subsection{三つの道のまとめと、入力}\label{sec:Cinputs}
 
-\textbf{三つの図を合わせると。}定理 C から jet の評価への道は、補題~\ref{lem:mainpair}（主な組の比）までは一本で、そこで ②（因子 (1)）と ④（因子 (4)）に分かれる。① へは、因子 (4) の先と、補助の保型形式の側の二つから届く。③ へは届かない（下界は ③ を使わない）。jet の評価に届く橋の定理は、三つの図を合わせても $16$ 個で、定理 C の閉包（New の宣言が約 $8000$ 個）のごく一部である。
+数は、写しの印 \texttt{snap-20261129-4} で数えた。「New の宣言」は、New の中の依存だけでたどったものである。
+
+\subsubsection{三つの道を合わせると}
+
+定理 C から jet の評価への道は、主な組の比（補題~\ref{lem:mainpair}）までは一本で、そこで ②（因子 (1)）と ④（因子 (4)）に分かれる。① へは、因子 (4) の先と、補助の保型形式の側の二つから届く。③ へは届かない（下界は ③ を使わない）。
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & ② へ & ④ へ & ① へ \\
+\midrule
+橋の定理（根を含む） & $6$ & $6$ & $14$ \\
+うち共通の部分 & $5$ & $5$ & $5$ \\
+特有の定理 & $1$ & $1$ & $8$（と、④ の $1$） \\
+橋の Lean の行数 & $329$ & $427$ & $784$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+三つを合わせた橋の定理は $16$ 個で、定理 C の閉包（New の宣言 $8268$ 個）のごく一部である。
+
+\subsubsection{定理 C の五つの入力：下にあるものの大きさ}
+
+定理 C の証明が直接使う五つの定理（\ref{sec:lbframe} の (I)〜(V)）について、その下にある New の宣言を数える（道具 \texttt{direct\_inputs.py}）。「閉包」は、その定理から届く New の宣言の数。「この入力だけ」は、そのうち、ほかの直接の入力からは届かないものの数である。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.33\linewidth}rrcccc}
+\toprule
+ & 入力 & 閉包 & この入力だけ & ① & ② & ④ & 良いひねりの存在 \\
+\midrule
+(II) & 良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}） & $7288$ & $5695$ & ○ & ○ & ○ & ○ \\
+(IV) & 補助の保型形式（定理~\ref{br:thm:aux}） & $2286$ & $508$ & ○ & & & \\
+(III) & 体積の比（補題~\ref{lem:volratio}） & $1317$ & $96$ & & & & \\
+(V) & 持ち上げの単射性（定理~\ref{br:thm:inj}） & $1089$ & $1$ & & & & \\
+(I) & 素数ごとのひねり（補題~\ref{lem:covol}） & $54$ & $24$ & & & & \\
+\midrule
+ & 定理 C（全体） & $8268$ & & ○ & ○ & ○ & ○ \\
+\bottomrule
+\end{tabular}
+\end{center}
+定理 C はほかに、定義（目標の格子、鎖 $\Theta$、体積 $Z_j$ など）と小さな補題を直接使う。どの入力の閉包にも、データの定義（\lean{Data} と尺度の不等式。約 $320$ 個）が共通に入っている。
+
+分かること：
+\begin{itemize}[leftmargin=*]
+\item \textbf{定理 C の中身の九割近くは、(II) の下にある}（$8268$ のうち $7288$）。(II) だけが運ぶ部分が $5695$ ある。
+\item \textbf{体積の比の補題 (III) の下は小さい}（$1317$。この補題だけが運ぶのは $96$）。(III) は、鎖を一本ずつに分ける等式（\lean{exists_chainDeterminant_one_div_eq}。閉包 $1292$。式~\eqref{eq:chainsplit} の比の形）と、スカラーの高さだけからなる。一本ずつの体積の比の評価は仮定なので、(III) の下には jet の評価も、数論の理論も無い。「体積の比を調べる」仕事の大部分は、(III) ではなく、仮定を満たす側の (II) にある。
+\item (IV) の閉包は (II) と大きく重なる（共通部分 $1463$）。(IV) だけが運ぶ $508$ が、補助の保型形式に固有の部分（格子の経路、最後の経路の周期）である。
+\end{itemize}
+
+(II) の下を、もう二段たどる。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >=stealth, th/.style={draw, align=center, inner sep=3pt}]
+\node[th] (ii) at (0,0) {(II) 良いひねりでの一本の持ち上げ\\閉包 $7288$};
+\node[th] (cost) at (-3.4,-1.7) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）\\閉包 $5493$、これだけ $3991$\\①②④ に届く};
+\node[th] (reg) at (3.6,-1.7) {良いひねりの族の存在（定理~\ref{thm:regular}）\\閉包 $3244$、これだけ $1794$\\①②④ に届かない};
+\node[th] (cmp) at (-5.2,-3.9) {比較作用素の性質\\\lean{isComparisonOperator_comparisonOp}\\閉包 $4814$、これだけ $3467$\\①②④ に届かない};
+\node[th] (lam) at (0.6,-3.9) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）\\閉包 $1702$、これだけ $557$\\①②④ に届く};
+\draw[->] (ii) -- (cost); \draw[->] (ii) -- (reg); \draw[->] (cost) -- (cmp); \draw[->] (cost) -- (lam);
+\end{tikzpicture}
+\end{center}
+（「これだけ」は、同じ親の直接の入力の中で数えた。）
+\begin{itemize}[leftmargin=*]
+\item \textbf{一番大きい塊は、比較作用素である}（閉包 $4814$）。一本の持ち上げの体積の比を $L$ 値の積の比に直すのに使う作用素 $U_\vartheta$ が、求める性質（$Q$ の外で整、ひねらないとき短い、偽の持ち上げに直交、$L$ 値との関係）を持つことの証明で、中身の半分以上はフォルダ \src{New/Spanning}（$2620$ 個）にある。この $2620$ 個は、すべて、上界の定理 B（十分な保型形式。定理~\ref{ub:thm:B}）の閉包にも入っている（定理 B の側の \src{New/Spanning} は $3037$ 個）。つまり、\textbf{下界の一番大きい塊は、上界の定理 B と土台を共有している。}jet の評価 ①②④ には届かない。
+\item \textbf{次が、良いひねりの族の存在}（閉包 $3244$。うち \src{New/Congruences} が $1731$ 個）。数論の理論の出口で、これも ①②④ には届かない。
+\item \textbf{jet の評価に届くのは、$L$ 値の積の比（定理~\ref{br:thm:lambda}）の下だけ}（閉包 $1702$。うち \src{New/Derivatives} が $694$ 個）。② と ④、① への左の道は、すべてこの下にある。
+\item つまり、定理 C の証明は、依存の大きさで見ると、\textbf{比較作用素}、\textbf{良いひねりの存在}、\textbf{jet の評価に届く部分}、\textbf{補助の保型形式}の四つの塊に分かれ、それらを、小さな補題（体積の比、積公式）がつないでいる。主項 main を出すのは三つ目の塊で、大きさでは一番小さい方である。
+\end{itemize}
+
+\subsubsection{橋から見た、ほかの入力}
+
+橋の定理が直接使う、橋の外の宣言を、フォルダごとに数える（\ref{sec:bridgehow}）。三つの道で、ほとんど同じである。各欄は「入口の数／入口から届く New の宣言の数」。
+\begin{center}
+\small
+\begin{tabular}{lrrr>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+フォルダ & ② へ & ④ へ & ① へ & 中身 \\
+\midrule
+\src{OneLift/LiftVolumeHeight} & $10$／$4878$ & $10$／$4878$ & $10$／$4878$ & 比較作用素と、その行列式の評価 \\
+\src{Congruences/FitTwistsExist} & $1$／$3244$ & $1$／$3244$ & $1$／$3244$ & 良いひねりの族の存在 \\
+\src{Determinant/Twist} & $28$／$2573$ & $28$／$2573$ & $27$／$1385$ & 体積の比の補題、補助の保型形式、良いひねりの定義 \\
+\src{Determinant/AuxiliaryForms} & $1$／$327$ & $1$／$327$ & $59$／$2165$ & 格子の経路、分岐の対、周期（① の右の道） \\
+\src{OneLift/HeckeValues} & $30$／$1659$ & $44$／$1321$ & $55$／$1283$ & $L$ 値と持ち上げのノルム、試験形式 \\
+\src{Reduction/IntegralTargetForms} & $3$／$1096$ & $3$／$1096$ & $3$／$1096$ & 目標の格子、持ち上げの単射性 \\
+\src{Derivatives/Sharpness} & — & $3$／$326$ & $4$／$841$ & ④ の側（試験形式の定理が橋に入るとき） \\
+\src{Determinant/Chain} & $2$／$631$ & $2$／$631$ & $8$／$665$ & 鎖を一本ずつに分ける等式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+道ごとの違いは二つだけである：① への道では \src{Determinant/AuxiliaryForms} からの入口が $1$ から $59$ に増える（右の道の定理四つがこのフォルダにある）。④ と ① への道では、試験形式の構成のために \src{OneLift/HeckeValues} の入口が増える。上の二行（比較作用素、良いひねりの存在）は、どの道でも同じ大きさで、前の小節の二つの大きな塊にあたる。
+
 
 \subsection{ほかの入力のうち一番大きいもの：良いひねりと、ガロア表現}\label{sec:goodtwists}
 
@@ -3519,7 +3583,7 @@ $p$ を $K$ で分解しない素数とし、$\theta$ のテイラー級数を $
 \item $p$ が惰性なら、奇数 $e$ について $\lambda_{e0}$ は単元。
 \end{enumerate}
 \end{proposition*}
-\leanat{New/Derivatives/FormalGroup/Exponent.lean:727}
+\leanat{New/Derivatives/FormalGroup/Exponent.lean:775}
 
 証明で作るものは次のとおり（詳しくは各段）。$g = -\log\theta$、$g^\flat$ はその次数 $\equiv p+1 \pmod{q_p-1}$ の部分として、
 \[
@@ -3625,7 +3689,7 @@ $g^\flat$ を $g$ の次数 $\equiv p+1 \pmod{q_p - 1}$ の部分とする（\le
 \[
   \theta(\varpi z) = W(z)\,\exp\bigl(c_\varpi\, \Xi_1(z)\bigr),\qquad W\ \text{は整}
 \]
-（\lean{exists_rescale_theta_eq_mul_expSubst}）。$c_\varpi$ は、$-\log\theta(\varpi z)$ の最初の悪い項（次数 $p+1$、係数は $1/p$ 程度）の大きさで、それで割って $\Xi_1$ を整にする。この段ではまだ $\Xi_1$ が整であることは分からない（第 3 段で分かる）。
+（\lean{integralThetaFactor_spec}）。$c_\varpi$ は、$-\log\theta(\varpi z)$ の最初の悪い項（次数 $p+1$、係数は $1/p$ 程度）の大きさで、それで割って $\Xi_1$ を整にする。この段ではまだ $\Xi_1$ が整であることは分からない（第 3 段で分かる）。
 \end{itemize}
 
 \subsubsection{第 2 段：$\Xi_1$ の関数方程式}

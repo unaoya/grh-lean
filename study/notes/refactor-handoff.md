@@ -97,11 +97,12 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：`snap-20261129-3`（コミット `aeafcc8`。2026-11-29 に取り込んだ。二つ目の印は飛ばした）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261129-4`（コミット `d51492a`。2026-11-29 に取り込んだ）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの。
-- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替え 3 か所、消えた補題に当たる項目（正規形の性質「ϖ の取り方」）を外した、行番号の付け直し。見出しの宣言は、どれも写しに在る。
-- HTML：図と数は、この印から作り直した（`sh study/tools/rebuild_data.sh grh-snapshot grh-snapshot --lean --html`）。説明の文はまだ元の grh 版のもの。
-- 主不等式の閉包は 25,637 宣言（うち New 10,246）。一つ目の印では 25,397（New 10,006）。
+- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替え 7 か所、行番号の付け直し 171 か所。主張が変わった定理二つを直した：合成持ち上げの整除性（`exists_colengthDvd_gaugeLe_compositeLift` → `localSourceModule_spec`。指数と加群が式になった）、下の鎖の整数性と大きさ（`exists_lowerChain_integral_and_weylNormSq_le`。制限の写像が式になり、全射性は別の補題になった）。見出しの宣言は、どれも写しに在る。
+- HTML：図と数は、この印から作り直した。節「下界 C の直接の入力：体積の比と、その下」を足した。説明の文はまだ元の grh 版のもの。
+- 下界 C の閉包は New の宣言 8,268。
+- 文書が中身を引いている述語の構造体（三巡目で変わりうるもの）：`IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`（`mainproof` の下界の章）。三巡目の対象の一覧には入っていないように見えるが、これらの引数や主張が変わるなら、差分のメモに書いてほしい。
 
 ## 監視からの五つの点への返事（2026-11-29）
 

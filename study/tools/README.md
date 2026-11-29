@@ -60,6 +60,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `folder_backrefs.py` | `data/<版>/backrefs-<接頭辞>.tsv`・`.md` | フォルダの輪を解くための材料：逆向きに使われている宣言と、動かすときに一緒に動く宣言の数。使い方：`<版> [--prefix Lib] [--level 2]` |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |
+| `direct_inputs.py` | （標準出力。`--out` で `data/<版>/<出力名>.md`） | 一つの宣言が直接使う宣言（入力）ごとに、閉包（New）の大きさ、その入力だけが運ぶ数、決めた目印に届くか、入力どうしの重なり。使い方：`<版> <宣言> [--marks 宣言…] [--out 名] [--min-closure N]`。例：下界 C の五つの入力（`c-inputs`） |
 | `lib_inputs.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明が、決まった Lib のフォルダから直接使う定理（外部の入力）。例：② が使う L 値の Lib（`e2-lib-inputs`） |
 | `galois_entry.py` | `data/<版>/galois-entry.md` | ガロア表現・ガロアコホモロジー・合同とセルマーが、主な部品のどこに入るかの数と、下界 C からの入口 |
 | `decl_parts.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明を、直接使う New の定理（部品）ごとに測る（閉包、その部品だけが届く宣言、直接使う Lib の定理）。`--expand` で部品の部品。例：①（`e1-parts`） |

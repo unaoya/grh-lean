@@ -31,12 +31,12 @@
  },
  "div": {
   "label": "合成持ち上げの整除性",
-  "name": "New.Data.exists_colengthDvd_gaugeLe_compositeLift",
+  "name": "New.Data.localSourceModule_spec",
   "group": "上界",
   "editions": {
    "grh": "New.Data.exists_err_gaugeLe_compositeLift"
   },
-  "note": "元の grh では、(a)〜(d) をまとめた存在定理（exists_err_gaugeLe_compositeLift）が要だった。写しでは、まとめの定理（allowedLoss_gaugeLe_compositeLift）は誰にも使われず、素数一つの補題が使われる"
+  "note": "元の grh では、(a)〜(d) をまとめた存在定理（exists_err_gaugeLe_compositeLift）が要だった。写しでは、まとめの定理（allowedLoss_gaugeLe_compositeLift）は誰にも使われず、素数一つの補題が使われる。印 snap-20261129-4 で、その補題（exists_colengthDvd_gaugeLe_compositeLift）が、指数と加群を式で与えた localSourceModule_spec に書き換わった"
  },
  "only": {
   "label": "衝突だけが失う",

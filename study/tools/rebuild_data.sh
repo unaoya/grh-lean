@@ -82,6 +82,14 @@ run lo-e1 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A1 --out lo
 run lo-e2 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A2 --out lower-to-e2 --title '下界 C から ②（大きさ＝L 値）へ'
 run lo-e4 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A4 --out lower-to-e4 --title '下界 C から ④（鋭さ）へ'
 
+# 根の直接の入力と、その下の大きさ（下界 C と、その下の定理）
+MK="e1 e2 e4 New.exists_isRegularFamily"
+run c-inputs $PY $T/direct_inputs.py $ED $LO --marks $MK --min-closure 500 --out c-inputs
+run volratio-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_chainDeterminant_one_div --marks $MK --min-closure 500 --out volratio-inputs
+run single-inputs $PY $T/direct_inputs.py $ED New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div --marks $MK --min-closure 500 --out single-inputs
+run cost-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out cost-inputs
+run aux-inputs $PY $T/direct_inputs.py $ED New.Data.exists_span_isAuxiliaryForm_eq_top --marks $MK --min-closure 500 --out aux-inputs
+
 if [ "$HTML" = 1 ]; then
   run html $PY $T/build_html_combined.py --edition $ED
 fi
