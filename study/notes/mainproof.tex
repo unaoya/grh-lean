@@ -18,7 +18,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
 \fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
 \usepackage{url}
 \makeatletter
@@ -214,11 +214,63 @@ $D$ を、パラメータ $P$ の許容されるデータとする（定義~\ref
 \begin{itemize}[leftmargin=*,nosep]
 \item $\Lambda_K$ は、$K$ で分解しない素数だけを数える重みである。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。
 \item $s_\infty(j)$ は、$j$ 階の jet（テータ関数の微分）の大きさの対数の目安である（注意~\ref{rem:jetsize}）。$s_{\mathrm{fin}}(y, \tau)$ は、「素点 $\tau$ の図形の、長さ $y$ の行に対応する jet の整除性を、素数について足したもの」と呼ぶ。この呼び名の中身（行と微分の関係、jet の付値との関係を与える四つの主張）は、\ref{sec:sfinjet} で述べる。行一本についての定理があるわけではない。
-\item \textbf{行}とは、ヤング図形の行のことである。保型形式の重さ（値の空間の表現）は、\textbf{無限素点 $\tau$ ごとに}ヤング図形を一つ与えて決める（\ref{sec:weight}、定義~\ref{def:columncount}）。図形の行の長さが、その素点で取る jet の微分の階数になる。Alpöge の証明の図形には、行が二種類ある。\textbf{短い行}は長さが素点の重さ $w(\tau)$（と小さな余り）の行で、どの素点にも、各段に約 $k$ 本ある。\textbf{長い行}は長さ $a$ の行で、a-place $\tau \in \Phi_a$ にだけ、一本ある。
+\item \textbf{行}とは、ヤング図形の行のことである。図形の形と、短い行・長い行は、下の図~\ref{fig:young} で説明する。
 \item $\mathrm{main}$ は、短い行の「大きさ $-$ 整除性」$s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)$ を、素点 $\tau$、行（$k$ 本）、持ち上げ（$m$ 本）について足したものである。上界にも下界にも同じ形で現れ、打ち消す。
 \item $s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、a-place での平均の期待値（主要部）である。$\mathrm{rem}$ は、\textbf{a-place の長い行（長さ $a$）で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
 \end{itemize}
 この文書では、$\mathrm{main}$、$\mathrm{rem}$、$s_\infty$、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$w$ は、いつもこの定義のものを指す。
+
+\textbf{ヤング図形と、短い行・長い行。}保型形式の重さ（値の空間の表現）は、\textbf{無限素点 $\tau$ ごとに}ヤング図形を一つ与えて決める。上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、どの段でも同じ図形 $c$ を使う（定義~\ref{def:columncount}）。素点 $\tau$ の図形は、次の形をしている。
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+% ---- a-place
+\begin{scope}
+\node[anchor=west] at (0,15) {\textbf{a-place}（$\tau \in \Phi_a$）};
+% tall columns
+\draw[fill=black!18] (0,0) rectangle (5,-46);
+\draw[fill=black!10] (5,0) rectangle (10,-34);
+% height-k block
+\draw[fill=blue!10] (10,0) rectangle (34,-18);
+% long row
+\draw[fill=red!15] (34,0) rectangle (62,-4);
+\draw[fill=red!15] (66,0) rectangle (78,-4);
+\node at (64,-2) {$\cdots$};
+% row lines inside height-k block
+\foreach \y in {-4,-8,-14} \draw[black!40] (10,\y) -- (34,\y);
+\node at (22,-11) {$\vdots$};
+% braces / labels
+\draw[decorate, decoration={brace, amplitude=3pt}] (34,1.5) -- (78,1.5) node[midway, above=3pt] {高さ $1$ の列が $a$ 本};
+\draw[decorate, decoration={brace, amplitude=3pt}] (10,1.5) -- (34,1.5) node[midway, above=3pt] {高さ $k$ の列。約 $w(\tau)$ 本};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}] (0,-47.5) -- (10,-47.5) node[midway, below=3pt] {高さ $n_1, n_2, \dots$ の列};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}] (-1.5,0) -- (-1.5,-18) node[midway, left=3pt] {$k$ 行};
+\draw[<-] (72,-4.5) -- (72,-9) node[below, align=center] {\textbf{長い行}：第 $0$ 行だけ\\にある、長さ $a$ の部分};
+\draw[<-] (30,-16) -- (38,-25) node[right, align=left] {\textbf{短い行}：長さがおよそ\\$w(\tau)$ の行。$k$ 本ある};
+\draw[<-] (5,-41) -- (14,-41) node[right, align=left] {高い列。本数は少ない\\（各高さに $\Delta - (t+1)$ 本）};
+\end{scope}
+% ---- other place
+\begin{scope}[xshift=98mm]
+\node[anchor=west] at (0,15) {\textbf{a-place でない素点}};
+\draw[fill=black!18] (0,0) rectangle (5,-46);
+\draw[fill=black!10] (5,0) rectangle (10,-34);
+\draw[fill=blue!10] (10,0) rectangle (34,-18);
+\foreach \y in {-4,-8,-14} \draw[black!40] (10,\y) -- (34,\y);
+\node at (22,-11) {$\vdots$};
+\node[align=left, anchor=west] at (12,-26) {高さ $1$ の列は無い。\\長い行は無く、\\短い行だけ};
+\end{scope}
+\end{tikzpicture}
+\caption{図形 $c$（模式図。縮尺は合っていない）。列の高さごとの本数で決まる。箱は、上から第 $0$ 行、第 $1$ 行、…、左から列を並べてある。}\label{fig:young}
+\end{figure}
+\begin{itemize}[leftmargin=*]
+\item \textbf{列で与える。}図形は、「高さ $h$ の列が何本あるか」で決めてある。列の高さは $1$、$k$、$n_1$、$n_2$、\dots{}（$n_j = k + j(t+1)$ は鎖の空間 $X_j$ の階数）だけである。
+\item \textbf{行の長さ。}第 $i$ 行（上から $0, 1, 2, \dots$ と数える）の長さは、高さが $i$ より大きい列の本数である。図で、横に並んだ箱の数にあたる。
+\item \textbf{短い行}（青）：高さ $k$ の列が約 $w(\tau)$ 本あるので、第 $0$ 行から第 $k-1$ 行までの $k$ 本の行は、どれも長さがおよそ $w(\tau)$ の部分を持つ。$w(\tau)$ は素点の重さで、b-place で $b$、ほかで $a/x_1$。短い行の長さは、素点 $\tau$ によって違う。
+\item \textbf{長い行}（赤）：a-place では、高さ $1$ の列がちょうど $a$ 本ある。高さ $1$ の列は第 $0$ 行にしか箱を持たないので、第 $0$ 行だけが、ほかの行より $a$ だけ長くなる。この長さ $a$ の部分が長い行である。$a = xb$ は $w(\tau) \le b$ よりずっと大きい。a-place でない素点には、長い行は無い。
+\item \textbf{高い列}（灰色）：高さ $n_1, n_2, \dots$ の列。鎖の $j$ 本目の持ち上げ $X_j \to X_{j+1}$ では、高さ $n_{j+1}$ 未満の列だけで図形を読む。持ち上げが進むと、図形が取り替わるのではなく、同じ図形の、より高い列までが見えてくる。本数が少ないので、評価の上では余り（誤差）として扱う。
+\item \textbf{行の長さと微分。}行の長さは、その素点の変数についての jet の微分の階数になる（定理~\ref{thm:rowjet}）。短い行は $w(\tau)$ 階、長い行は $a$ 階の微分を持ち込む。$s_\infty(w(\tau))$、$s_{\mathrm{fin}}(w(\tau), \tau)$ が短い行一本の大きさと整除性、$s_\infty(a)$、$s_{\mathrm{fin}}(a, \tau)$ が長い行一本の大きさと整除性である。
+\item \textbf{勘定のしかた。}Lean の勘定（\lean{rowMainLength}）では、第 $0$ 行の主な長さを $a$（a-place）または $0$（ほか）、次の $k-1$ 行の主な長さを $w(\tau)$ とし、残り（第 $0$ 行の短い部分や、高い列の分）を余り（\lean{rowSlack}）として数える。
+\end{itemize}
+下界で使う階数 $1$ の持ち上げ（組）では、図形はもっと簡単で、各素点に、長さ $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下の行が一本あるだけである（短い行だけ）。
 
 \begin{remark}[なぜ「jet の大きさ」と呼ぶか。$\Omega$ は何か]\label{rem:jetsize}
 定義の式 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、jet は出てこない。名前は、この式が何の大きさを表すかから来ている。
