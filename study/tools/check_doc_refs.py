@@ -32,6 +32,9 @@ for doc in docs:
     heads=set()
     for m in re.finditer(r'\\begin\{(?:theorem|lemma|proposition|corollary|definition)\}\[([^\n]*)\]',s):
         heads|={last(x) for x in re.findall(r'\\lean\{([^}]*)\}',m.group(1))}
+    # 新しい様式：環境の先頭の \leanhead{宣言}{場所} の宣言も、見出しの名前として数える
+    for m in re.finditer(r'\\leanhead\{((?:[^{}]|\{[^{}]*\})*)\}',s):
+        heads|={last(x) for x in re.findall(r'\\lean\{([^}]*)\}',m.group(1))}
     miss=sorted(n for n in names if n not in have)
     print('==',os.path.basename(doc),'：名前',len(names),'／版に在る',len(names)-len(miss),'／無い',len(miss))
     print('  見出しの名前で、版に無いもの:',[n for n in miss if n in heads])
