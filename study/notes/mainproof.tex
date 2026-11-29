@@ -552,7 +552,7 @@ $n_j$ & \texttt{D.n j} & $j$ 番目の空間の階数。$n_j = k + j(t+1)$（$j 
 \end{tabular}
 \end{center}
 
-持ち上げの指標には、指標 $\vartheta$ の冪を掛ける（\ref{sec:lift} の例~\ref{ex:liftkernel}）。$\vartheta$ は $U(1)$ の重さ $0$ の保型指標で、有限個の素点の集合 $Q$ の外で tame な部分が自明なもの（\lean{TameChar}）。$Q$ のどの素点でも tame な部分が自明でないとき、\textbf{ひねり}という（\lean{Twist}、\src{New/Reduction/Data/LevelAndTwists.lean:285}）。$\vartheta = 1$（$Q$ が空）が、ひねり無しの場合。下の鎖も上の鎖も、$\vartheta$ ごとに一つずつある。
+持ち上げの指標には、指標 $\vartheta$ の冪を掛ける（\ref{sec:lift} の例~\ref{ex:liftkernel}）。この $\vartheta$ を\textbf{ひねり}という。$U(1)$ の重さ $0$ の保型指標で、有限個の素点の集合 $Q$（モジュラス）でだけ分岐するものである。定義は、定義~\ref{def:twist} に書いた。$\vartheta = 1$（$Q$ が空）が、ひねり無しの場合。下の鎖も上の鎖も、$\vartheta$ ごとに一つずつある。
 
 \subsubsection{空間 $X_j$ と $Y_j$}\label{sec:spaces}
 
@@ -2299,6 +2299,43 @@ $\iota$ ごとに複素数を一つ与えた族 $(y_\iota)$ の高さが $c$ 以
 
 \interp 素数ごとの局所的な整の構造と、各共役でのエルミート計量を並べたもので、数の整数環の上の、計量付きの格子にあたる。ファイルの関連文献は Bost（2001）と Laurent（1994、補間行列式）。使うのは、高さと積公式だけである。
 
+\begin{definition}[ひねり、\lean{TameChar}、\lean{Twist}、\lean{MFoldTwist}]\label{def:twist}
+$E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{分岐が有限個の素点に収まる指標}（\lean{TameChar}）とは、次の組 $\vartheta$ である。
+  \begin{itemize}[nosep]
+  \item $U(1)(\mathbb{A})$ の保型指標 $\vartheta$ で、重さが $0$（無限素点で自明）のもの。
+  \item $E$ の有限素点の有限集合 $Q$（\textbf{モジュラス}）。
+  \item 各有限素点 $w$ での、剰余体の指標 $\psi_w : \mathbb{F}_w^\times \to \mathbb{C}^\times$（\textbf{分岐の部分}。$\vartheta$ の $w$ での単数への制限が、$\psi_w$ を通る）。
+  \end{itemize}
+  条件は三つ：$w \notin Q$ では $\psi_w = 1$。$Q$ は複素共役 $\bar Q$ と交わらない。$Q$ の素点のノルムは $M\cdot N$ と素（$M$ はデータの数、$N$ はレベル）。
+\item \textbf{モジュラスのノルム}は $N(Q) = \prod_{w \in Q} q_w$（$q_w$ は剰余体の元の数。\lean{TameChar.normQ}）。
+\item \textbf{ひねり}（\lean{Twist}）とは、(1) のうち、$Q$ のすべての素点で $\psi_w \ne 1$ のもの。つまり、$Q$ はちょうど $\vartheta$ が分岐する素点の集合である。
+\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）とは、ひねりのうち、$1 \le n \le m$ と $w \in Q$ のすべてで $\psi_w^{\,n} \ne 1$ のもの。このとき、冪 $\vartheta^n$（$1 \le n \le m$。モジュラスは同じ $Q$、分岐の部分は $\psi_w^{\,n}$）もひねりになる（\lean{MFoldTwist.powTwist}）。
+\item \textbf{自明なひねり} $1$ は、自明な指標で、$Q = \emptyset$。
+\end{enumerate}
+\end{definition}
+\leanat{New/Reduction/Data/LevelAndTwists.lean:264, 285, 376}
+ひねりは、保型形式そのものを変えるのではなく、\textbf{持ち上げに使う指標を変える}。鎖の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う（\ref{sec:data}）。ひねり $\vartheta$ の鎖 $\Theta_\vartheta$ は、これを $\mu_j\vartheta^j$ に取り替えたものである（\lean{chainChar}）。$j$ 本目に $j$ 乗が掛かるので、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも $Q$ で分岐していること、つまり $m$ 重であることを求める。目標の格子（定義~\ref{def:target}）のひねりの集合 $T$ は、$m$ 重のひねりの全体で、$\vartheta$ が素数 $l$ で許されるとは、$N(Q)$ が $l$ と素なことである。以下 $\vartheta_\iota^{\,j}$ は、$\iota$ のために選んだ一つのひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
+
+\begin{definition}[$L$ 値、\lean{AutChar.L}、\lean{CriticalPair.ratio}]\label{def:Lvalue}
+$\nu$ を $U(1)(\mathbb{A})$ の保型指標、$S$ を $E$ の有限素点の集合とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\nu$ の底変換 $\nu^{E}(x) = \nu(x/\bar x)$ は、$E$ のヘッケ指標である。$S \cup \bar S$ の外のオイラー積
+\[
+  L^S(s, \nu) = \prod_{w \notin S \cup \bar S}\bigl(1 - \nu^{E}(\varpi_w)\,q_w^{-s}\bigr)^{-1}
+\]
+を、$\nu$ の（部分）$L$ 関数という（$\varpi_w$ は $w$ の素元）。$S \cup \bar S$ が分岐する素点を含むとき、ヘッケの $L$ 関数の、$S \cup \bar S$ の因子を除いたものである。整数 $z$ での値 $L^S(z, \nu)$ を\textbf{$L$ 値}という。
+\item 組 $p = (\nu, z)$（定義~\ref{def:pair}）と、(分岐が有限個の素点に収まる) 指標 $\vartheta$、符号 $s = \pm 1$ について、\textbf{$L$ 値の比}を
+\[
+  \mathrm{ratio}_p(\vartheta^{s}) = \frac{\bigl|L^{S_0 \cup Q}\bigl(z, (\nu\vartheta^{s})^{-1}\bigr)\bigr|}{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}
+\]
+とする。$S_0$ は選んだ素点（レベルの素点）の集合、$Q$ は $\vartheta$ のモジュラス。分母がひねらない側、分子がひねった側である。
+\end{enumerate}
+\end{definition}
+\leanat{Lib/ClassField/Avatar/HeckeBaseChange.lean:75、New/Determinant/Twist/FitTwists.lean:82}
+この章に出てくる $L$ 値は、すべてこの種類のものである。Lean の注釈はこれを Hecke value と呼ぶが、この文書では $L$ 値と書く。ヘッケ作用素の固有値ではない。オイラー積の式は、定義の注釈と名前から書いた（係数の定義 \lean{heckeCoeff} の中身は読んでいない）。以下、$S_0$ や $Q$ を省いて $L(z, \nu^{-1})$ のように書くことがある。
+
 \subsection{定理 C から jet の評価への道：図の読み方}\label{sec:bridgehow}
 
 この章の残りは、定理 C の証明が、jet の評価 ②、④、① を\textbf{どの定理を通って}使うかを、Lean の宣言の依存に沿って書く。もとにしたのは、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」の図である。図に出てくる宣言は、すべて定理で、ここでは一つずつ、定理の環境で主張を述べる。主張は Lean の主張と注釈から書いた。証明は、注記した所を除いて読んでいない。
@@ -2421,11 +2458,9 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 材料 4 は、次の補題に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。登場するものを先に並べる。
 \begin{itemize}[leftmargin=*]
 \item \textbf{鎖の体積 $Z(\vartheta)$}：鎖 $\Theta_\vartheta : Y_0 \to Y_1 \to \cdots \to Y_m$（$m$ 本のテータ持ち上げの合成を、目標の保型形式に制限したもの）の体積 $\det(\Theta_\vartheta^*\Theta_\vartheta)$。添字の無い $Z$ は、合成した全体の体積である。
-\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）：ひねりは、$U(1)$ の指標 $\vartheta$ 一つである。鎖の $j$ 本目の持ち上げには、その $j$ 乗 $\vartheta^j$ を掛けた指標を使う（\lean{chainChar}）。$m$ 重のひねりとは、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも自明でない（$Q$ の各素点で）ひねりのことである。$\vartheta_\iota^j$ は、$\iota$ のために選んだひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
 \item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（\ref{sec:threekinds} の (3a)）：鎖の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。鎖の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、鎖を一本ずつ調べるために用意したものである。
 \item \textbf{一本の持ち上げの体積 $Z_j(\vartheta^j)$}：$u_j$ を良い保型形式に制限したものの体積 $\det(u_j^* u_j)$（\lean{liftDeterminant}）。
-\item \textbf{$L$ 値}：ここに出てくる $L$ 値は、すべて同じ種類のものである。$U(1)$ の指標 $\nu$（ヘッケ指標）の $L$ 関数の、整数 $z$ での値 $L^S(z, \nu)$ である。$S$ は有限素点の集合で、$L^S$ は $S$ の外のオイラー積（部分 $L$ 関数。\lean{AutChar.L}）。Lean の注釈はこれを Hecke value と呼ぶが、この文書では $L$ 値と書く。ヘッケ作用素の固有値ではない。
-\item \textbf{$L$ 値の積 $L_*$}（\lean{lValueProd}）：指標 $\nu$ と自然数 $e$ について
+\item \textbf{$L$ 値の積 $L_*$}（\lean{lValueProd}）：指標 $\nu$ と自然数 $e$ について、$L$ 値（定義~\ref{def:Lvalue}）から
 \[
   L_*(e, \nu) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2}\prod_{1 \le z \le e}|L^S(z, \nu)|^2
 \]
@@ -2513,11 +2548,7 @@ $\Lambda_j$ の比は、$k/2$ 個の主な組の $L$ 値の比の二乗と、分
 \item \textbf{組 $p = (\nu, z)$}（定義~\ref{def:pair}）：$U(1)$ の指標 $\nu$ と整数 $z$ の組。重さ $c(\tau)$ を持つ。\textbf{行の長さ}は $\ell_\tau = c(\tau) - z$ で、これが、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。
 \item \textbf{主な組}（\lean{IsMainPair}）：鎖の $j$ 本目の持ち上げに対応する組。行の長さが $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。つまり \textbf{短い行}（\ref{sec:weight}）で、長い行（長さ $a$）は現れない。
 \item \textbf{階数 $1$ の持ち上げ $\varphi_\vartheta$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\vartheta$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\vartheta$ ごとに一つある。$\varphi_1$ はひねらないもの（$\vartheta = 1$）、$\varphi = \varphi_\vartheta$ はひねったものである。両側が定値なので、$\varphi_\vartheta$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
-\item \textbf{$L$ 値の比}（\lean{CriticalPair.ratio}）：
-\[
-  \mathrm{ratio}_p(\vartheta) = \frac{|L(z, (\nu\vartheta)^{-1})|}{|L(z, \nu^{-1})|}
-\]
-（レベルの素点のオイラー因子を除いた $L$ 値）。分母がひねらない側である。
+\item \textbf{$L$ 値の比} $\mathrm{ratio}_p(\vartheta) = |L(z, (\nu\vartheta)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
 \end{itemize}
 
 \begin{lemma}[主な組の比、\lean{heightLe_inv_ratio}]\label{lem:mainpair}
@@ -2899,18 +2930,48 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 
 三つの図のどれでも、「ほかの入力」の上位に \src{Congruences/FitTwistsExist} がある。良いひねりの族の存在である。定理~\ref{br:thm:single} が族を取る所で使う。
 
-\begin{definition}[良いひねりの族、\lean{IsRegularFamily}、\lean{HasSmallRatios}]
-各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$ を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
-\begin{enumerate}[label=(\roman*),nosep]
-\item $\vartheta_\iota$ のモジュラスのノルムは $l$ と素。
-\item $1 \le j \le m$ と、すべての分岐した組について、$\vartheta_\iota^j$ とその逆での $L$ 値の比の逆数の族の高さが $x_1$ 以下。
-\item $1 \le j \le m$ について、$\vartheta_\iota^j$ での、持ち上げへの射影の分母（合同数）の対数の、素数についての和が $\mathrm{budget}$ 以内（\lean{IsDenominatorBound}）。
+\begin{definition}[分岐した組、\lean{CriticalPair.IsRamified}]\label{def:ramified}
+組 $p = (\nu, z)$ が\textbf{分岐した組}であるとは、$\nu$ の分岐の部分 $\psi_w$ が、選んだ素点（$K$ の整数 $\pi_M$ を割る素点）でちょうど自明でないこと：$\psi_w \ne 1 \iff w$ は選んだ素点。
+\end{definition}
+\leanat{New/Determinant/Twist/FitTwists.lean:119}
+
+\begin{definition}[良いひねりの族、\lean{IsRegularFamily}、\lean{HasSmallRatios}]\label{def:regular}
+各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$（モジュラス $Q_\iota$）を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{素数と素}：すべての $\iota$ で、$N(Q_\iota)$ は $l$ と素。
+\item \textbf{$L$ 値の比が小さい}：$1 \le j \le m$、分岐した組 $p = (\nu, z)$、符号 $s = \pm 1$ のすべてについて、族
+\[
+  \iota \;\longmapsto\; \mathrm{ratio}_p\bigl(\vartheta_\iota^{\,sj}\bigr)^{-1}
+  = \frac{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}{\bigl|L^{S_0 \cup Q_\iota}\bigl(z, (\nu\vartheta_\iota^{\,sj})^{-1}\bigr)\bigr|}
+\]
+の高さ（定義~\ref{def:height}）が $x_1$ 以下。
+\item \textbf{射影の分母が小さい}（\lean{IsDenominatorBound}）：$1 \le j \le m$ ごとに、素数ごとの実数 $\gamma_l$ があって、
+\[
+  \sum_{l \in T}\gamma_l \;\le\; \mathrm{budget}\qquad(\text{素数のどの有限集合 } T \text{ についても})
+\]
+で、すべての $\iota$（素数 $l$）で、ひねり $\vartheta = \vartheta_\iota^{\,j}$ について次の二つが成り立つ（\lean{HasDenominatorsLe}）。
+  \begin{enumerate}[label=(\alph*),nosep]
+  \item $Z$ を、$W_j$ からの持ち上げ $u_j$ の像、$\mathrm{pr}$ を $Z$ への直交射影とする。$Z$ の上の作用素 $\Lambda$ で
+  \[
+    \bigl|\iota(\det\Lambda)\bigr|_l \;\ge\; \exp\bigl(-\dim Z\cdot r\cdot\gamma_l\bigr)
+  \]
+  を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について $\Lambda(\mathrm{pr}\,y)$ が $\iota$ で整となるものがある（\lean{ClearsProjection}）。
+  \item $j$ 本目の持ち上げの主な組 $p$ と、$l$ での試験形式 $\Xi$、$\Xi'$ のすべてについて、$\mathrm{pr}$ を直線 $\mathbb{C}\varphi_\vartheta$ への直交射影として
+  \[
+    \bigl|\iota\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle\bigr|_l \;\le\; \exp(\gamma_l) .
+  \]
+  \end{enumerate}
 \end{enumerate}
 (i) と (ii) だけを満たすとき、\textbf{小さい比を持つ}という（\lean{HasSmallRatios}）。
 \end{definition}
 \leanat{New/Determinant/Twist/FitTwists.lean:222, 233}
+(iii) の $\gamma_l$ は、素数 $l$ での「合同の多さ」の対数である。持ち上げの像 $Z$ と、その直交補空間の間に、$l$ を法とする合同があると、整な保型形式を $Z$ に射影したものは分母を持つ。(a) は一本の持ち上げの体積の比（定理~\ref{br:thm:cost}）に、(b) は四つの因子の表（\ref{sec:mainpair}）の (2) に、(ii) は (3) と、定理~\ref{br:thm:lambda} の分岐した組の比に使う。
 
-良いひねりの族が存在すること（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:535}）が、下界のもう一つの柱である。四つの因子の表（\ref{sec:mainpair}）の (2) と (3) を与える。
+\begin{theorem}[良いひねりの族の存在、\lean{exists_isRegularFamily}]\label{thm:regular}
+どのデータ $D$ についても、良いひねりの族 $(\vartheta_\iota)_\iota$ が存在する。
+\end{theorem}
+\leanat{New/Congruences/FitTwistsExist.lean:535}
+\textbf{数論の理論（ガロア表現など）の出口は、この定理一つである。}定理 C の側からは、定理~\ref{br:thm:single} が、この定理で族を取る。下界のもう一つの柱である。
 
 \begin{remark}[なぜガロア表現か（注釈とファイルの題から）]\leavevmode
 \begin{enumerate}[leftmargin=*]
