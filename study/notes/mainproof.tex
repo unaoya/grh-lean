@@ -1938,6 +1938,71 @@ $s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSi
 \end{tabular}
 \end{center}
 
+\subsection{段から $L$ 値、$L$ 値から行一本の持ち上げへ}\label{sec:steptoL}
+
+\ref{sec:lowersteps} の「段 $\to$ $L$ 値の積 $\to$ 組」を、もう一段細かく見る。段 $j$ の持ち上げ $\Theta_{j,\vartheta}$ は、定値でない空間 $W_j$（階数 $r$）の上の良い形式から、定値の空間 $V_j$（階数 $r + t$）の上の形式への写像である（\lean{goodLift}）。そのグラム行列式 $Z_j(\vartheta) = \det(\Theta_{j,\vartheta}^*\Theta_{j,\vartheta})$ が、どうやって行一本の持ち上げのノルムに行き着くかを、主張を並べて示す。証明は読んでいない。
+
+\textbf{(1) 貼り合わせ：ひねりを、一つの数に押し込める。}$V_j$ を二つの部分 $V^\circ$、$V''$ に分ける。$V''$ の上の形式（一つ目の因子 $\varphi''_{\vartheta,i}$。\lean{firstFactor}）と、$V^\circ$ の上の形式の組を貼り合わせて、$V_j$ の上の形式を作る写像を $\mathrm{glue}_\vartheta$ と書く（\lean{glue}）。
+\begin{theorem}[貼り合わせの随伴は、持ち上げを、ひねりによらない写像の定数倍に移す]\label{thm:glue}
+\leanhead{\lean{adjoint_glue_goodLift}、\lean{twistFactor}、\lean{periodLift}、\lean{periodLift_injective}、\lean{heckeValueProd_div_eq}}{New/OneLift/LiftVolumeHeight.lean:229, 218、New/OneLift/ComparisonOperator/GluingMaps.lean:308, 1028, 1063}
+$1 \le j \le m$ とする。$0$ でない数 $c'_\vartheta$（ひねり $\vartheta$ ごとに一つ。\lean{twistFactor}）と、ひねりによらない単射な線形写像 $\Theta^\circ$（$W_j$ の上の良い形式から、$V^\circ$ の上の形式の組へ。\lean{periodLift}）があって、すべてのひねり $\vartheta$ と良い形式 $y$ について
+\[
+  \mathrm{glue}_\vartheta^*\bigl(\Theta_{j,\vartheta}\,y\bigr) = (c'_\vartheta)^{-1}\,\Theta^\circ y,
+  \qquad
+  \frac{\Gamma_j(\vartheta)}{\Gamma_j(1)} = \frac{|c'_1|^2}{|c'_\vartheta|^2}
+\]
+が成り立つ。$\Gamma_j$ は段 $j$ の $L$ 値の積（\lean{heckeValueProd}）。
+\end{theorem}
+つまり、ひねった持ち上げ $\Theta_{j,\vartheta}$ は $\vartheta$ ごとに違う写像であるが、$\mathrm{glue}_\vartheta^*$ を通して見ると、同じ写像 $\Theta^\circ$ の定数倍で、ひねりは数 $c'_\vartheta$ にしか残らない。その数の絶対値が、$L$ 値の積である。
+
+\textbf{(2) 比較の作用素：グラム行列式を、$L$ 値の積に直す。}
+\begin{definition}[比較の作用素]\label{def:comparison}
+\leanhead{\lean{comparisonOp}、\lean{IsComparisonOperator}、\lean{isComparisonOperator_comparisonOp}}{New/OneLift/LiftVolumeHeight.lean:211, 182, 566}
+$U_\vartheta = n_{\mathrm{Aut}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$（$V_j$ の上の形式の空間の作用素。$n_{\mathrm{Aut}}$ は固定群の位数の倍数、$\mathrm{hk}$ は $V^\circ$ の重さのヤング図形 $\mu^-$ のフック数）。これは、次の性質を持つ（\lean{IsComparisonOperator}）。
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+\item $\langle\Theta_{j,\vartheta}y',\ U_\vartheta\Theta_{j,\vartheta}y\rangle = \dfrac{\Gamma_j(\vartheta)}{\Gamma_j(1)}\,\langle y',\ U^\circ y\rangle$。$U^\circ$ は、ひねりによらない正定値の作用素。
+\item $U_\vartheta$ は、持ち上げを、偽の持ち上げに直交する形式に移す（\lean{IsOrthogonalToFalseLifts}）。
+\item $U_\vartheta$ は、$\vartheta$ の法を割らない素数の上で、整な形式を整な形式に移す。
+\item $U_1$ は、すべての $\sigma$ で、ノルムを高々 $\exp(3\,f\,m\,b\log^2 b)$ 倍にする。
+\end{enumerate}
+\end{definition}
+\begin{theorem}[グラム行列式と、比較の作用素の行列式の積は、$L$ 値の積の比の冪]\label{thm:comparisondet}
+\leanhead{\lean{IsComparisonOperator.comparisonDet_spec}、\lean{heightLe_liftDeterminant_ratio}}{New/OneLift/LiftVolumeHeight.lean:645, 753}
+$U$ を比較の作用素、$d$ を $W_j$ の上の良い形式の空間の次元、$\mathrm{pr}\,U_\vartheta$ を、$U_\vartheta$ を持ち上げの像に射影して制限したもの（\lean{liftCompression}）とする。ひねりによらない定数 $C \ne 0$ があって、すべての $\vartheta$ について
+\[
+  Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = C\,\Bigl(\frac{\Gamma_j(\vartheta)}{\Gamma_j(1)}\Bigr)^{d} .
+\]
+したがって、正則な族 $\theta$ について、$Z_j(1)/Z_j(\theta(\iota)^j)$ の高さは、高々 $d\,k\,(\log b\cdot\text{予算} - \mathrm{dir})$。
+\end{theorem}
+性質 (iii)(iv) が、$\det(\mathrm{pr}\,U_\vartheta)$ の $\iota$ での分母と、$\det(\mathrm{pr}\,U_1)$ の共役の大きさを抑えるのに使われる（\lean{norm_padic_det_liftCompression_le}、\lean{norm_map_det_liftCompression_le}）。性質 (ii) は、偽の持ち上げ（持ち上げと同じヘッケ作用素の条件を満たすが、持ち上げでない形式）を除くためのもので、その周期が消えること（\lean{stdClassSum_gramForm_eq_zero}）を使う。
+
+\textbf{(3) 交換の恒等式：数 $c'_\vartheta$ が、$L$ 値の積になる。}$|c'_\vartheta|^{-2}$ が $\Gamma_j(\vartheta)$ の定数倍であること（\lean{norm_twistFactor_sq_eq}）は、交換の恒等式（\lean{exists_mul_stdClassSum_eq_integral_modKernel}）を三回使って示される（\textsf{ThreeExchanges.lean} の冒頭の注釈による）。交換の恒等式は、定値の空間 $E^n$ の上のテータ核の類の和を、$[U(V')]$ の上の積分と比べるもので、$W = E^b \oplus W'$ と分けたとき、ひねりを、\textbf{階数の等しい}二つの空間 $(V', E^b)$ の核に閉じ込める（\textsf{OneExchange.lean} の注釈）。三回使うと、ひねりは数だけになり、その絶対値が、三つの組 $(\nu, z)$ の $L$ 値の積 $\prod_{1 \le z' \le z}|L(z', \nu)|^2$（\lean{lValueProd}）の積になる。
+
+\textbf{(4) $L$ 値は、行一本の持ち上げのノルムである。}
+\begin{theorem}[$U(1)$ からの持ち上げのノルムの二乗は、ヘッケ $L$ 値]\label{thm:normL}
+\leanhead{\lean{CriticalPair.algPartMultiplier_spec}、\lean{CriticalPair.ratio_eq_algPart_div}、\lean{LValueData.inner_thetaLift_constForm_self}}{New/OneLift/HeckeValues/TwistedRatio.lean:202, 241、New/OneLift/HeckeValues/CharacterLiftNorm.lean:450}
+$p = (\nu, z)$ を組（$z \ge 2$）、$n$ を $2z$ 個の元を持つ添字の集合とする。穏やかな指標 $\vartheta$（法 $Q$）について、$\varphi_\vartheta$ を、$\nu\vartheta$ の、$U(1)$ から定値の $U(2z)$ への持ち上げ（行一本、長さ $c(\tau) - z$。尺度を付けたもの。\lean{trivialLift}）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\vartheta$ にも $Q$ にもよらない定数 $A \ne 0$ があって、すべての $\vartheta$ について
+\[
+  \frac{\|\varphi_\vartheta\|^2}{N(Q)^{2z - 1}} = A\cdot L^S(z, \nu\vartheta) .
+\]
+$L^S$ は、選んだ素点と $Q$ とその共役でのオイラー因子を除いたヘッケ $L$ 関数。
+\item $\displaystyle\frac{|L^S(z, (\nu\vartheta)^{-1})|}{|L^S(z, \nu^{-1})|} = \frac{\|\varphi_\vartheta\|^2/N(Q)^{2z-1}}{\|\varphi_1\|^2}$。
+\end{enumerate}
+\end{theorem}
+(a) は、定数関数 $1$ のテータ持ち上げについての Rallis の内積公式（\lean{inner_thetaLift_constForm_self}）から出る。
+
+\textbf{一続きに並べると。}
+\[
+  Z_j(\vartheta)
+  \ \xrightarrow{\ \text{比較の作用素}\ }\ \Gamma_j(\vartheta) = \text{定数}\cdot|c'_\vartheta|^{-2}
+  \ \xrightarrow{\ \text{交換}\ \times 3\ }\ \prod_{z}|L(z, \nu\vartheta)|^2
+  \ \xrightarrow{\ \text{Rallis}\ }\ \prod_z\|\varphi_{\nu\vartheta, z}\|^4
+  \ \xrightarrow{\ \text{②、④}\ }\ s_\infty,\ s_{\mathrm{fin}} .
+\]
+ヤング図形の側から見ると、段の持ち上げの重さ（混ざった重さ、定義~\ref{def:descentpair}）は、この道の途中では $L$ 値という数に置き換わり、最後に、点 $z$ ごとの行一本のヤング図形（長さ $c(\tau) - z$）として戻ってくる。行の長さが $c(\tau) - z$ になるのは、持ち上げ先の階数が $2z$ で、指標の重さ $-c(\tau)$ が $-(\ell_\tau + \lfloor 2z/2\rfloor)$ と書けるからである（定義~\ref{def:onerow}）。
+
 \subsection{下界での $s_\infty$ と $s_{\mathrm{fin}}$：高さにまとめることについて}\label{sec:lowerheight}
 
 下界では、$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ が、最初から「大きさ $-$ 整除性」の形で、高さ（定義~\ref{def:height}）の中に一つの数として現れる。
