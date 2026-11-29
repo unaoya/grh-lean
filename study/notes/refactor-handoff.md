@@ -127,6 +127,36 @@
 - 一緒に動かす宣言が 2〜5 個のものが 306 個。
 - フォルダの切り方そのものの話（`General` が `Adelic` や `Cohomology` を使っている、など）は、まだ手を付けていない。
 
+### 候補：`mainAmount` を無くして、`m * k * directionAmount` に統一する（2026-11-29、人の考え）
+
+**まだ依頼ではない。候補として書く。実施するか、いつ行うかは、人が決める。** 今進めている Lib の存在定理の書き換えとは別の話で、New の中だけの小さな書き換えである。
+
+**考え**：`mainAmount`（main）は `m * k * directionAmount`（dir）と定義されているだけで、量としては dir 一つで足りる。主張を dir で統一して書きたい。
+
+**今の使い分け**（印 `snap-20261129-5` で調べた）：
+
+- `directionAmount`：定義は `Reduction/Data/AdmissibleData.lean`。主張に現れるのは、下界の「持ち上げ一本以下」の定理五つ（`heightLe_inv_ratio`、`heightLe_inv_heckeValueProd_div`、`heightLe_liftDeterminant_ratio`、`exists_hasSmallRatios_heightLe_liftDeterminant_div`、`heightLe_chainDeterminant_one_div` の仮定）と、初等的な評価 `directionAmount_mem_Icc`。
+- `mainAmount`：定義は `Reduction/PrimeSums.lean`。直接使う宣言は 10 個。主張に現れるのは 9 個：
+  - 下界の鎖全体：`heightLe_chainDeterminant_one_div`（結論）、`integral_forms_long`（定理 C）
+  - 上界：`chainSize_sub_le`、`weylNormSq_restrictedChain_le`、`weylNormSq_compositeLift_le`、`mainAmount_sub_add_two_mul_sum_gain`、`span_short_integralRamified_eq_top`（A(a)）
+  - 初等的な評価：`le_mainAmount`、`mainAmount_nonneg`
+  - 証明の中だけ：`star_inequality`
+- dir が main に替わるのは、`heightLe_chainDeterminant_one_div` 一か所（仮定が dir、結論が main）。上界の主張には dir は一度も現れない。
+
+**書き換えの中身**：
+
+1. 上の 9 個の主張で、`D.mainAmount` を `D.m * D.k * D.directionAmount` に置き換える。証明も合わせる。
+2. `mainAmount_nonneg` は、dir についての主張（`0 ≤ D.directionAmount`。`directionAmount_mem_Icc` から出る）に替えるか、`0 ≤ D.m * D.k * D.directionAmount` にする。`le_mainAmount` も同じ。
+3. 定義 `mainAmount` を消す。
+4. docstring と、ファイルの冒頭の説明（`MainInequality.lean` の「What cancels, and where」など）で、main を使って打ち消しを説明している所を書き直す。
+
+**確かめておくこと**：
+
+- 五つの主定理の型には `mainAmount` は現れない（`star_inequality` の主張は `m * rem ≤ f * a * log^5 b`）。型は変わらないはず。検査で確かめる。
+- 上界の四つの定理は、指数が `main - m * rem + …` の形。置き換えると `m * k * dir - m * rem + …` になる。`m * (k * dir - rem)` とくくるかどうかは任せる（くくると、主項と誤差項が同じ係数 m を持つことが見える）。
+
+**メインの側への影響**：文書（`mainproof`）は、定義「主項 main と誤差項 rem」で main と dir の両方を書き、下界の章では dir、上界と主不等式の章では main を使っている。書き換えが入ったら、取り込みのときに文書を dir に合わせる。HTML の道具の注記（`study/tools/quantities.json`）も直す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
