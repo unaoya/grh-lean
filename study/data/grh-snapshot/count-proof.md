@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:694）。閉包：New の宣言 118（定理 65、行数の合計 1318）、Lib の宣言 151、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NormalForm`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:694）。閉包：New の宣言 122（定理 67、行数の合計 1348）、Lib の宣言 152、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NormalForm`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -22,8 +22,8 @@ flowchart TD
     d21["summable_deductionAt"]
   end
   subgraph s1["NormalForm：準備"]
-    d0["HasNormalForm.exists_subst_eq_mul_expSubst"]
-    d1["HasNormalForm.norm_coeff_subst_le_one"]
+    d0["HasNormalForm.norm_coeff_subst_le_one"]
+    d1["HasNormalForm.substFactor_spec"]
     d7["dvd_coeff_subst_couplingSum"]
   end
   subgraph s2["NullFrames：Changing the directions"]
@@ -36,12 +36,12 @@ flowchart TD
   subgraph s3["ThetaProducts：Partners of places and couplings"]
     d5["norm_pow_succ_div_mul_piPrimeInt"]
   end
-  d1 --> d0
-  d1 --> d7
+  d0 --> d1
+  d0 --> d7
   d2 --> d4
   d2 --> d15
   d3 --> d2
-  d4 --> d1
+  d4 --> d0
   d4 --> d5
   d4 --> d10
   d4 --> d13
@@ -59,7 +59,7 @@ flowchart TD
   d18 --> d19
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 96 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 100 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -76,9 +76,9 @@ flowchart TD
 | `norm_jet_minorProd_le_of_isChargeExponent` | Derivatives.Divisibility.Count:571 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
 | `norm_jet_minorProd_le_of_charges` | Derivatives.Divisibility.Count:649 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:694 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
-| `HasNormalForm.exists_subst_eq_mul_expSubst` | Derivatives.Divisibility.NormalForm:169 | thm | 19 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:218 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
-| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.Divisibility.NormalForm:238 | thm | 27 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `HasNormalForm.substFactor_spec` | Derivatives.Divisibility.NormalForm:199 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:254 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
+| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.Divisibility.NormalForm:274 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `exists_det_dvd_and_dvd_mulVec` | Derivatives.Divisibility.NullFrames:42 | thm | 35 | One step of elimination over the integers `valRingCp p` of `ℂ_p`. |
 | `exists_det_dvd_prod_and_dvd_mulVec` | Derivatives.Divisibility.NullFrames:78 | thm | 21 | For finitely many linear forms with coefficient vectors `A i` and moduli `α i` over the integers `valRingCp p` of `ℂ_p`, there is a square matrix `g`, with determinant dividing the product of the moduli, such that `α i` divides the value of |
 | `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:250 | thm | 52 | Specification of the expression from `exists_congruenceChoice_cost_eq_and_covers`. |
@@ -86,23 +86,23 @@ flowchart TD
 | `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 92 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 75。フォルダごと：`Lib.General.Algebra`（20）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（14）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（7）、`Lib.Cohomology.Etale`（2）、`Lib.Adelic.Adeles`（1）、`Lib.CM.Sigma`（1）、`Lib.Weil.Construction`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（21）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（14）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（7）、`Lib.Cohomology.Etale`（2）、`Lib.Adelic.Adeles`（1）、`Lib.CM.Sigma`（1）、`Lib.Weil.Construction`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
+| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:329 | 2 |
 | `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:93 | 2 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:98 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:329 | 2 |
 | `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:84 | 1 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:137 | 1 |
-| `Variety.IsAbsIntegrallyClosed.exists_pow_eq` | Lib.General.Algebra.AbsIntegrallyClosed:86 | 1 |
-| `Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn` | Lib.General.Algebra.AbsIntegrallyClosed:64 | 1 |
-| `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:64 | 1 |
-| `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
-| `dvd_of_hasSum` | Lib.General.Algebra.SeriesCongruences:342 | 1 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 1 |
 | `hasSum_div_pow_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:253 | 1 |
 | `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:174 | 1 |
+| `mem_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:177 | 1 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:333 | 1 |
+| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
+| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:227 | 1 |
+| `padicValNat_factorial_mem_Icc` | Lib.General.Algebra.IntegralPowerSeries:232 | 1 |
+| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:137 | 1 |
+| `Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn` | Lib.General.Algebra.AbsIntegrallyClosed:64 | 1 |
 

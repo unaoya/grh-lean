@@ -94,23 +94,23 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（51）、`Lib.General.NumberTheory`（33）、`Lib.CM.Sigma`（26）、`Lib.Shimura.ComplexTheta`（18）、`Lib.ClassField.Places`（11）、`Lib.Weil.Fock`（8）、`Lib.General.Algebra`（7）、`Lib.Adelic.Unitary`（7）、`Lib.CM.Integrality`（6）
+Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（51）、`Lib.General.NumberTheory`（33）、`Lib.CM.Sigma`（26）、`Lib.Shimura.ComplexTheta`（18）、`Lib.ClassField.Places`（11）、`Lib.Weil.Fock`（8）、`Lib.Adelic.Unitary`（7）、`Lib.General.Algebra`（7）、`Lib.CM.Integrality`（6）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:105 | 6 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:103 | 6 |
-| `mem_Ô` | Lib.Adelic.Adeles.Basic:185 | 5 |
+| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:105 | 6 |
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 5 |
+| `mem_Ô` | Lib.Adelic.Adeles.Basic:185 | 5 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:707 | 4 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1022 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:186 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1022 | 3 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:106 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 3 |
-| `Heisenberg.Rep.rho_zero_apply` | Lib.Weil.Construction.HeisenbergModel:177 | 2 |
-| `finVec_zero` | Lib.Weil.MixedModel.NamedData:368 | 2 |
-| `theta_zero` | Lib.CM.Sigma.ThetaSections:85 | 2 |
+| `coe_mem_Ô` | Lib.Adelic.Adeles.Basic:642 | 2 |
+| `thetaShift_prod` | Lib.Shimura.ComplexTheta.DimensionFormula:724 | 2 |
 | `thetaShift_zero` | Lib.Shimura.ComplexTheta.AppellHumbertData:199 | 2 |
+| `theta_zero` | Lib.CM.Sigma.ThetaSections:85 | 2 |
 

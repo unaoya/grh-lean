@@ -4,7 +4,7 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：14433。import の推移閉包の組：95514（宣言で実際に使われる組の割合 15.1%）
+- 宣言の辺から作ったモジュールの組：14437。import の推移閉包の組：95514（宣言で実際に使われる組の割合 15.1%）
 - 閉包の外の組：3（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
@@ -43,20 +43,20 @@ import にだけある辺（上位 20。数は import の本数）：
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
-- `New.OneLift` → `New.Reduction`：17855
-- `New.Congruences` → `Lib.Adelic`：8339
-- `New.Spanning` → `New.Reduction`：6794
-- `New.Determinant` → `Lib.ClassField`：2241
+- `New.OneLift` → `New.Reduction`：17967
+- `New.Congruences` → `Lib.Adelic`：8350
+- `New.Spanning` → `New.Reduction`：6808
+- `New.Determinant` → `Lib.ClassField`：2283
 - `New.OneLift` → `Lib.GLn`：1675
-- `New.Reduction` → `Lib.Adelic`：1473
-- `New.OneLift` → `Lib.ClassField`：1467
+- `New.Reduction` → `Lib.Adelic`：1565
+- `New.OneLift` → `Lib.ClassField`：1469
 - `New.Determinant` → `New.Derivatives`：665
-- `New.Determinant` → `Lib.DiscreteSeries`：594
-- `New.Congruences` → `New.Derivatives`：587
+- `New.Determinant` → `Lib.DiscreteSeries`：609
+- `New.Congruences` → `New.Derivatives`：589
 - `Lib.Cohomology` → `Lib.PadicHodge`：432
 - `Lib.Weil` → `Lib.GLn`：394
+- `New.Congruences` → `Lib.Cohomology`：200
 - `New.Congruences` → `Lib.GLn`：199
-- `New.Congruences` → `Lib.Cohomology`：198
 - `Lib.DiscreteSeries` → `Lib.Shimura`：195
 - `New.Derivatives` → `Lib.GLn`：187
 - `New.Spanning` → `New.Derivatives`：160

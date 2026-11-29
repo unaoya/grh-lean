@@ -24,13 +24,13 @@
 | `isOpen_ker_cyclotomicCharMod` | Lib.ClassField.Places.DecompositionCyclotomic | 8 | `Parameters.irreducible_cyclotomic` |
 | `isEquiv_placeOfEmb` | Lib.ClassField.Places.ValuationSubrings | 7 | `IsIntegralAbove.norm_le_one` |
 | `instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 6 | `Parameters.irreducible_cyclotomic` |
-| `map_star_CM` | Lib.Adelic.Adeles.Basic | 4 | `Parameters.star_sqrtNegDInE` |
-| `CMLattice.hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta | 4 | `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` |
 | `CMType.toIsCMField` | Lib.Adelic.Adeles.Basic | 4 | `Parameters.norm_conj_pow_sub_partner_le`、`Parameters.norm_pow_sub_conj_partner_le`、`Parameters.star_sqrtNegDInE` |
 | `instIsGaloisGroupRingOfIntegers_lib` | Lib.ClassField.Places.ValuationSubrings | 4 | `Parameters.forall_map_galOfPlaceInt_eq_pow_iff` |
-| `CMType.toNumberField` | Lib.Adelic.Adeles.Basic | 3 | `IsIntegralAbove`、`IsIntegralAbove.exists_mul_eq`、`IsIntegralAbove.norm_le_one` |
-| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds | 3 | `norm_coeff_expSubst_smul_le_one` |
+| `map_star_CM` | Lib.Adelic.Adeles.Basic | 4 | `Parameters.star_sqrtNegDInE` |
+| `CMLattice.hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta | 4 | `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` |
 | `jet_monomial` | Lib.GLn.SchurModule.Basic | 3 | `coeff_subst_linearSeries` |
 | `instIsAlgClosedΩ` | Lib.ClassField.Places.GaloisDefs | 3 | `Parameters.irreducible_cyclotomic` |
 | `instCharZeroΩ` | Lib.ClassField.Places.GaloisDefs | 3 | `Parameters.instIsAbelianGaloisRatE`、`Parameters.irreducible_cyclotomic`、`Parameters.toCycloField` |
+| `CMType.toNumberField` | Lib.Adelic.Adeles.Basic | 3 | `IsIntegralAbove`、`IsIntegralAbove.exists_mul_eq`、`IsIntegralAbove.norm_le_one` |
+| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds | 3 | `norm_coeff_expSubst_smul_le_one` |
 

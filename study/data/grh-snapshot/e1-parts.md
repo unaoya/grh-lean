@@ -9,7 +9,7 @@
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `norm_jet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:730 | 57 | 231 | 2530 | 2960 | 207 | 2812 | `Lib.Weil.Construction`（501）、`Lib.Adelic.Adeles`（268）、`Lib.ClassField.Places`（220）、`Lib.Weil.MixedModel`（196） | Size of jets. |
-| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 70 | `Lib.GLn.SchurModule`（63）、`Lib.Weil.CompactLift`（3）、`Lib.General.LinearAlgebra`（3）、`Lib.General.Analysis`（1） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 70 | `Lib.GLn.SchurModule`（63）、`Lib.General.LinearAlgebra`（3）、`Lib.Weil.CompactLift`（3）、`Lib.General.Analysis`（1） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsVacuumCombination`、`Parameters`、`bigOmega`、`jetScale`、`jetSizeBound`、`schurGrowthExponent`、`Φ`
 
@@ -76,12 +76,12 @@
 | `IsJetConjugation.map_apply_finVec` | UpperBound.Kernels.JetConjugatesAndBounds:235 | 19 | 96 | 653 | 2287 | 1 | 1 | `Lib.Weil.Construction`（1） | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
 | `IsJetConjugation.scalesTranslations` | UpperBound.Kernels.JetConjugatesAndBounds:89 | 1 | 94 | 633 | 2231 | 0 | 0 |  |  |
 | `norm_omega_vac_le` | UpperBound.Kernels.JetConjugatesAndBounds:389 | 54 | 102 | 830 | 1751 | 11 | 15 | `Lib.General.Measure`（5）、`Lib.Weil.Construction`（3）、`Lib.Adelic.Reduction`（3）、`Lib.General.Analysis`（2） | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
-| `norm_dataInner_self_le` | Derivatives.Vacuum.IntegralVacuum:428 | 20 | 84 | 596 | 1718 | 1 | 2 | `Lib.Weil.Construction`（1）、`Lib.Adelic.QuotientMeasure`（1） | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
+| `norm_dataInner_self_le` | Derivatives.Vacuum.IntegralVacuum:428 | 20 | 84 | 596 | 1718 | 1 | 2 | `Lib.Adelic.QuotientMeasure`（1）、`Lib.Weil.Construction`（1） | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
 | `norm_multiplierRatio` | UpperBound.Kernels.JetConjugatesAndBounds:212 | 8 | 84 | 584 | 1251 | 1 | 39 | `Lib.ClassField.HeckeCharacter`（22）、`Lib.Weil.DualPair`（8）、`Lib.GaloisRep.Hilbert90`（5）、`Lib.Weil.Construction`（3） | For an automorphism `σ` of `ℂ` over `K` and a finite unitary matrix `g`, the number `multiplierRatio σ g = σ (Δ g) / Δ g` has modulus `1`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsJetConjugation`、`K`、`Parameters`、`constantBound`、`d`、`intVacuum`、`q₀`、`q₁`、`towerDeg`、`vacuumBoundConst`、`vacuumScale`
 
-直接使う Lib の定理（閉包の大きい順）：`New.Space.ScalesTranslations.map_omega`（Weil.DualPair.GaloisLaw、閉包 1035）、`New.Space.omega_mem_finitePart`（Weil.Construction.VacuumProjections、閉包 1003）、`New.Space.smul_apply`（Weil.Construction.AdelicRepresentation、閉包 953）、`New.Space.rho_apply`（Weil.Construction.AdelicRepresentation、閉包 953）、`New.Space.vacElem_mem_finitePart`（Weil.Construction.VacuumProjections、閉包 882）、`New.Space.ScalesTranslations.isUnit`（Weil.DualPair.GaloisLaw、閉包 876）、`New.Space.ScalesTranslations.map_rho`（Weil.DualPair.GaloisLaw、閉包 870）、`New.Space.dataInner_omega`（Weil.Construction.AdelicRepresentation、閉包 868）
+直接使う Lib の定理（閉包の大きい順）：`New.Space.ScalesTranslations.map_omega`（Weil.DualPair.GaloisLaw、閉包 1035）、`New.Space.omega_mem_finitePart`（Weil.Construction.VacuumProjections、閉包 1003）、`New.Space.rho_apply`（Weil.Construction.AdelicRepresentation、閉包 953）、`New.Space.smul_apply`（Weil.Construction.AdelicRepresentation、閉包 953）、`New.Space.vacElem_mem_finitePart`（Weil.Construction.VacuumProjections、閉包 882）、`New.Space.ScalesTranslations.isUnit`（Weil.DualPair.GaloisLaw、閉包 876）、`New.Space.ScalesTranslations.map_rho`（Weil.DualPair.GaloisLaw、閉包 870）、`New.Space.dataInner_omega`（Weil.Construction.AdelicRepresentation、閉包 868）
 
 ### 部品 `hasConjugateGrowth_schurCoeffPoly` の部品
 
@@ -111,7 +111,7 @@
 | `Lib.Shimura.ComplexTheta` | 99 |
 | `Lib.CM.Integrality` | 98 |
 | `Lib.General.Groups` | 82 |
-| `Lib.General.NumberTheory` | 73 |
 | `Lib.ClassField.HeckeL` | 73 |
+| `Lib.General.NumberTheory` | 73 |
 | `Lib.General.Analysis` | 66 |
 

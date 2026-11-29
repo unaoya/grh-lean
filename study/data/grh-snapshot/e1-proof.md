@@ -166,12 +166,12 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 380。フォルダ
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:86 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.Adelic.Adeles.Basic:73 | 4 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:186 | 3 |
-| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:869 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 3 |
 | `Space.vacElem_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:811 | 3 |
-| `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:97 | 3 |
-| `Space.jet_jetSeries_eq_theta` | Lib.Weil.Construction.ThetaJets:99 | 3 |
+| `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:854 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1022 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 3 |
 | `v_conjLoc` | Lib.Adelic.Adeles.Basic:494 | 3 |
-| `toAdele_apply_snd` | Lib.Adelic.Adeles.Basic:110 | 3 |
+| `Space.jet_jetSeries_eq_theta` | Lib.Weil.Construction.ThetaJets:99 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 3 |
+| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:869 | 3 |
 

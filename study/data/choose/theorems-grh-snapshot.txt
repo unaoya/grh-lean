@@ -14,7 +14,7 @@ New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen
 New.Data.exists_poincareAt_eq_poincareMap_comp
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
 New.Data.lastPathBranching._proof_2
-New.Data.seesawConst._proof_7
+New.Data.seesawConst._proof_2
 New.Data.shortRows._proof_6
 New.Exchange.ReadsAt.lift._proof_1
 New.Exchange.vacuumFactor._proof_5

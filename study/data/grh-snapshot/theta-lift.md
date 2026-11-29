@@ -35,26 +35,26 @@
 | `tensorChainEvaluation` | UpperBound.Objects.LiftChains:161 | Fix `φ` and `g`. |
 | `twoKernelAction` | UpperBound.Objects.LiftChains:154 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：237（New 全体 10730 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：237（New 全体 10859 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
 | `OneLift.HeckeValues` | 67 | 197 | 34% |
-| `UpperBound.Divisibility` | 44 | 303 | 15% |
-| `UpperBound.Objects` | 36 | 632 | 6% |
-| `Determinant.AuxiliaryForms` | 18 | 467 | 4% |
-| `Reduction.ShortAndEnough` | 15 | 30 | 50% |
+| `UpperBound.Divisibility` | 44 | 310 | 14% |
+| `UpperBound.Objects` | 36 | 636 | 6% |
+| `Determinant.AuxiliaryForms` | 18 | 471 | 4% |
+| `Reduction.ShortAndEnough` | 15 | 31 | 48% |
 | `Determinant.Twist` | 12 | 43 | 28% |
-| `UpperBound.Seesaw` | 11 | 469 | 2% |
+| `UpperBound.Seesaw` | 11 | 492 | 2% |
 | `UpperBound.Kernels` | 8 | 76 | 11% |
-| `Congruences.Selmer` | 7 | 480 | 1% |
+| `Congruences.Selmer` | 7 | 482 | 1% |
 | `Main` | 5 | 5 | 100% |
-| `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `Congruences.FitTwistsExist` | 4 | 20 | 20% |
+| `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `UpperBound.Size` | 3 | 109 | 3% |
-| `Congruences.GaloisRepresentations` | 1 | 175 | 1% |
+| `OneLift.LiftVolumeHeight` | 1 | 36 | 3% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
-| `OneLift.LiftVolumeHeight` | 1 | 34 | 3% |
+| `Congruences.GaloisRepresentations` | 1 | 175 | 1% |
 
 ### 3. New の中の具体的な持ち上げ
 
@@ -67,7 +67,7 @@
 | 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:179 | 19 | 60 | A(a)、A(b)、B、下界 C、主不等式 |
 | ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:196 | 2 | 98 | ② 大きさ＝L 値、下界 C、主不等式 |
 | ② の持ち上げ | `LValueData.trivialLift` | OneLift.HeckeValues.CharacterLift:249 | 30 | 86 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | Determinant.Norms.AdjointThetaLift:159 | 18 | 129 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | Determinant.Norms.AdjointThetaLift:159 | 18 | 131 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 
@@ -81,7 +81,7 @@
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 18 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
-| 合成持ち上げの整除性 | `exists_colengthDvd_gaugeLe_compositeLift` | ○ | 27 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 27 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 23 |
 | A(a) | `span_short_integralRamified_eq_top` | ○ | 29 |
 | A(b) | `indexLe_normalizedPoincare` | ○ | 33 |

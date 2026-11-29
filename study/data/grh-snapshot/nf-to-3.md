@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）。閉包（New の部分。正規形の存在定理と定義は箱）：352 宣言。そのうち**正規形の側** 10（箱を含む）、**ほかの入力** 342。正規形の側が直接使うほかの入力（入口）59。
+評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）。閉包（New の部分。正規形の存在定理と定義は箱）：356 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 344。正規形の側が直接使うほかの入力（入口）61。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -8,20 +8,22 @@
 flowchart TD
   subgraph NF["正規形の側"]
     a0(["箱：HasNormalForm"])
-    a1["性質：HasNormalForm.exists_subst_eq_mul_expSubst"]
-    a2["性質：HasNormalForm.norm_coeff_subst_le_one"]
+    a1["性質：HasNormalForm.norm_coeff_subst_le_one"]
+    a2["性質：HasNormalForm.prefactor_integral"]
     a3["性質：HasNormalForm.rescale"]
-    a4(["箱：exists_hasNormalForm"])
-    a5["exists_hasNormalForm_jetSeries"]
-    a6[["norm_jet_minorProd_jetSeries_le"]]
-    a7["性質：norm_jet_minorProd_le_of_charges"]
-    a8["性質：norm_jet_minorProd_le_of_hasNormalForm"]
-    a9["性質：norm_jet_minorProd_le_of_isChargeExponent"]
+    a4["性質：HasNormalForm.substFactor"]
+    a5["性質：HasNormalForm.substFactor_spec"]
+    a6(["箱：exists_hasNormalForm"])
+    a7["exists_hasNormalForm_jetSeries"]
+    a8[["norm_jet_minorProd_jetSeries_le"]]
+    a9["性質：norm_jet_minorProd_le_of_charges"]
+    a10["性質：norm_jet_minorProd_le_of_hasNormalForm"]
+    a11["性質：norm_jet_minorProd_le_of_isChargeExponent"]
   end
   subgraph OT["ほかの入力（入口のモジュール）"]
     subgraph f0["Derivatives.Divisibility"]
       o0[/"Count（18、39）"/]
-      o1[/"NormalForm（7、13）"/]
+      o1[/"NormalForm（9、15）"/]
       o2[/"NullFrames（4、33）"/]
     end
     subgraph f1["Derivatives.Field"]
@@ -41,17 +43,19 @@ flowchart TD
       o10[/"FieldsAndPlaces（11、29）"/]
     end
   end
-  a1 --> a0
-  a2 --> a1
-  a3 --> a1
-  a4 --> a0
-  a5 --> a3
+  a1 --> a5
+  a2 --> a0
+  a3 --> a5
+  a4 --> a2
   a5 --> a4
-  a6 --> a5
-  a6 --> a8
-  a7 --> a9
+  a6 --> a0
+  a7 --> a3
+  a7 --> a6
   a8 --> a7
-  a9 --> a2
+  a8 --> a10
+  a9 --> a11
+  a10 --> a9
+  a11 --> a1
   NF -.-> o0
   NF -.-> o1
   NF -.-> o2
@@ -75,9 +79,11 @@ flowchart TD
 | `norm_jet_minorProd_le_of_charges` | Derivatives.Divisibility.Count:649 | 性質（定義だけ） | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:694 | 性質（定義だけ） | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
 | `HasNormalForm` | Derivatives.Divisibility.NormalForm:50 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `HasNormalForm.exists_subst_eq_mul_expSubst` | Derivatives.Divisibility.NormalForm:169 | 性質（定義だけ） | 19 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.rescale` | Derivatives.Divisibility.NormalForm:189 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.Divisibility.NormalForm:238 | 性質（定義だけ） | 27 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `HasNormalForm.prefactor_integral` | Derivatives.Divisibility.NormalForm:186 | 性質（定義だけ） | 5 |  |
+| `HasNormalForm.substFactor` | Derivatives.Divisibility.NormalForm:192 | 性質（定義だけ） | 6 | The integral factor after substituting the series `Z`. |
+| `HasNormalForm.substFactor_spec` | Derivatives.Divisibility.NormalForm:199 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.rescale` | Derivatives.Divisibility.NormalForm:225 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.Divisibility.NormalForm:274 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `exists_hasNormalForm` | Derivatives.FormalGroup.ThetaProducts:439 | 箱 | 39 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | 存在定理を使う | 38 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
 | `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:202 | 評価の頂点 | 29 | **Divisibility at non-split primes.** Let `f` be standard data of level one on the space of `n' × n` matrices (`hom` of the spaces `stdSpace`, whose forms are sums of norms of coordinates). |
@@ -104,13 +110,15 @@ flowchart TD
 | `norm_jet_columnDetProd_subst` | Derivatives.Divisibility.Count:364 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
 | `norm_jet_le_of_isHomogeneous` | Derivatives.Divisibility.Count:95 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
 | `predictedDivisibility` | Derivatives.Divisibility.Count:419 | def | 4 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
-| `constantCoeff_couplingSum` | Derivatives.Divisibility.NormalForm:98 | thm | 5 | HasNormalForm.exists_subst_eq_mul_expSubst、HasNormalForm.norm_coeff_subst_le_one |
+| `HasNormalForm.prefactor_eq` | Derivatives.Divisibility.NormalForm:175 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
+| `constantCoeff_couplingSum` | Derivatives.Divisibility.NormalForm:98 | thm | 5 | HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.substFactor_spec |
 | `coupling` | Derivatives.Divisibility.NormalForm:39 | def | 1 | HasNormalForm.norm_coeff_subst_le_one |
-| `couplingSum` | Derivatives.Divisibility.NormalForm:44 | def | 2 | HasNormalForm、HasNormalForm.exists_subst_eq_mul_expSubst、HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.rescale、exists_hasNormalForm |
-| `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:218 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
+| `couplingSum` | Derivatives.Divisibility.NormalForm:44 | def | 2 | HasNormalForm、HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.prefactor_integral、HasNormalForm.rescale、HasNormalForm.substFactor_spec、exists_hasNormalForm |
+| `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:254 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
 | `norm_coeff_expSubst_smul_le_one` | Derivatives.Divisibility.NormalForm:131 | thm | 1 | HasNormalForm.norm_coeff_subst_le_one |
+| `normalPrefactor` | Derivatives.Divisibility.NormalForm:169 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
 | `rescale_couplingSum` | Derivatives.Divisibility.NormalForm:117 | thm | 8 | HasNormalForm.rescale |
-| `subst_expSubst` | Derivatives.Divisibility.NormalForm:62 | thm | 1 | HasNormalForm.exists_subst_eq_mul_expSubst |
+| `subst_expSubst` | Derivatives.Divisibility.NormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
 | `IsExemptPair` | Derivatives.Divisibility.NullFrames:136 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
 | `deductionTerm` | Derivatives.Divisibility.NullFrames:123 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
 | `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 33 | norm_jet_minorProd_le_of_isChargeExponent |

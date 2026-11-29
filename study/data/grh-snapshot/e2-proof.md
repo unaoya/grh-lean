@@ -1,134 +1,142 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 545（定理 352、行数の合計 5369）、Lib の宣言 5158、New のモジュール：`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.ComparisonOperator.ExchangeData`、`OneLift.ComparisonOperator.ThreeExchanges`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.Columns`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
+根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 623（定理 399、行数の合計 6013）、Lib の宣言 5164、New のモジュール：`Appendix.DiscreteSeries.SteepParameters`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.AuxiliaryForms.DeepLevelPoincarePeriod`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.ComparisonOperator.ExchangeData`、`OneLift.ComparisonOperator.ThreeExchanges`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.Columns`、`UpperBound.Objects.InsertBlock`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Parameters`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["IntegralVacuum：The integral vacuum in rank one"]
-    d33["exists_smul_vac_eq_sum"]
-    d36["vacuumBoundConst_spec"]
+    d37["exists_smul_vac_eq_sum"]
+    d40["vacuumBoundConst_spec"]
   end
   subgraph s1["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
-    d29["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
-    d30["exists_isJetConjugate_translates"]
+    d33["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
+    d34["exists_isJetConjugate_translates"]
   end
   subgraph s2["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
-    d34["sum_mul_conj_mem_quadInt"]
+    d38["sum_mul_conj_mem_quadInt"]
   end
   subgraph s3["TightFrames：Jet series as Taylor series along lines"]
-    d37["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d38["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d40["Space.taylor_line_eq_subst_jetSeries"]
+    d41["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d42["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d44["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s4["TightFrames：Vectors built from sections along a tight frame"]
-    d27["IsResolutionProduct.jetSeries_translate"]
-    d28["IsResolutionProduct.norm_iota_apply_le_one"]
-    d32["exists_isResolutionProduct_of_isTightFrame"]
-    d35["sum_pullForm_resolutionLinearForm_apply"]
+    d31["IsResolutionProduct.jetSeries_translate"]
+    d32["IsResolutionProduct.norm_iota_apply_le_one"]
+    d36["exists_isResolutionProduct_of_isTightFrame"]
+    d39["sum_pullForm_resolutionLinearForm_apply"]
   end
-  subgraph s5["AdjointThetaLift：Formulas for lift and descent, and the block datum"]
-    d5["DescentPair.blockFn_normSq"]
-    d7["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
-    d8["DescentPair.isSharpFn_blockFn"]
+  subgraph s5["DeepLevelPoincarePeriod：Steepness of the discrete series parameters at infinite places"]
+    d2["Data.abs_targetParameter_sub_lowestKType_le_and_eq"]
+    d4["Data.steepNumbering_spec"]
   end
-  subgraph s6["VectorKernel：準備"]
-    d12["DescentPair.vectorKernel_equivariant"]
+  subgraph s6["AdjointThetaLift：Formulas for lift and descent, and the block datum"]
+    d9["DescentPair.blockFn_normSq"]
+    d11["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
+    d12["DescentPair.isSharpFn_blockFn"]
   end
-  subgraph s7["AlgebraicPartSize：Galois conjugates of the squared norm of the lift"]
+  subgraph s7["VectorKernel：準備"]
+    d16["DescentPair.vectorKernel_equivariant"]
+  end
+  subgraph s8["AlgebraicPartSize：Galois conjugates of the squared norm of the lift"]
     d0[["Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"]]
     d1["Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul"]
-    d2["Data.trivialLiftLogConstant_spec"]
+    d5["Data.trivialLiftLogConstant_spec"]
   end
-  subgraph s8["CharacterLift：The lift and the descent"]
-    d17["LValueData.fockPoly_eq_schurCoeffPoly"]
-    d23["LValueData.theta_pairThetaKernel_omega_fockDatum"]
-    d25["LValueData.trivialLift_eq_stdClassSum_translate"]
-    d26["LevelPlaces.LevelForm.inner_eq_petersson"]
+  subgraph s9["CharacterLift：The lift and the descent"]
+    d21["LValueData.fockPoly_eq_schurCoeffPoly"]
+    d27["LValueData.theta_pairThetaKernel_omega_fockDatum"]
+    d29["LValueData.trivialLift_eq_stdClassSum_translate"]
+    d30["LevelPlaces.LevelForm.inner_eq_petersson"]
   end
-  subgraph s9["CharacterLift：Galois conjugates of the lift"]
-    d21["LValueData.map_pairWeilFinite_blockDatum"]
-    d22["LValueData.map_trivialLift"]
+  subgraph s10["CharacterLift：Galois conjugates of the lift"]
+    d25["LValueData.map_pairWeilFinite_blockDatum"]
+    d26["LValueData.map_trivialLift"]
   end
-  subgraph s10["CharacterLiftNorm：The lift of the constant function and the squared norm"]
-    d13["LValueData.blockMass_eq_blockMeanSquare_div"]
-    d14["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
-    d15["LValueData.eulerProd_indicator_placeSign"]
-    d16["LValueData.fockPairing_fockPoly_highestVector"]
-    d18["LValueData.inner_thetaLift_constForm_self"]
-    d19["LValueData.inner_trivialLift_self_eq_L"]
-    d20["LValueData.integral_fockInner_realPairWeil"]
-    d24["LValueData.trivialLift_eq_smul_thetaLift"]
+  subgraph s11["CharacterLiftNorm：The lift of the constant function and the squared norm"]
+    d17["LValueData.blockMass_eq_blockMeanSquare_div"]
+    d18["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
+    d19["LValueData.eulerProd_indicator_placeSign"]
+    d20["LValueData.fockPairing_fockPoly_highestVector"]
+    d22["LValueData.inner_thetaLift_constForm_self"]
+    d23["LValueData.inner_trivialLift_self_eq_L"]
+    d24["LValueData.integral_fockInner_realPairWeil"]
+    d28["LValueData.trivialLift_eq_smul_thetaLift"]
   end
-  subgraph s11["JetConjugatesAndBounds：Galois conjugation of jets as a semilinear map"]
-    d31["exists_isJetConjugation"]
-    d39["Space.map_selfDualAddChar_of_isJetConjugate"]
+  subgraph s12["JetConjugatesAndBounds：Galois conjugation of jets as a semilinear map"]
+    d35["exists_isJetConjugation"]
+    d43["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
-  subgraph s12["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
-    d10["DescentPair.omega_blockDatum_eq_smul"]
-    d11["DescentPair.residueBlockDatum_inv_mul_mul"]
+  subgraph s13["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
+    d14["DescentPair.omega_blockDatum_eq_smul"]
+    d15["DescentPair.residueBlockDatum_inv_mul_mul"]
   end
-  subgraph s13["AuxiliaryPair：The real datum and the normalized descent"]
-    d3["DescentPair.FitsParams.isJointHighest_productOfMinors"]
-    d4["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
-    d6["DescentPair.conjKernel_equivariant"]
-    d9["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
+  subgraph s14["AuxiliaryPair：The real datum and the normalized descent"]
+    d7["DescentPair.FitsParams.isJointHighest_productOfMinors"]
+    d8["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
+    d10["DescentPair.conjKernel_equivariant"]
+    d13["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
+  end
+  subgraph s15["Parameters：準備"]
+    d3["Data.gridParam_injective"]
+    d6["Data.two_mul_gap_le_abs_gridParam_sub"]
   end
   d0 --> d1
-  d0 --> d2
-  d0 --> d36
-  d1 --> d22
-  d2 --> d19
-  d4 --> d3
-  d6 --> d10
-  d8 --> d5
+  d0 --> d5
+  d0 --> d40
+  d1 --> d26
+  d5 --> d23
   d8 --> d7
-  d8 --> d10
-  d9 --> d6
-  d10 --> d11
-  d12 --> d6
-  d18 --> d4
-  d18 --> d8
-  d18 --> d13
-  d18 --> d20
-  d18 --> d26
-  d19 --> d14
-  d19 --> d15
-  d19 --> d18
-  d19 --> d24
-  d20 --> d16
-  d20 --> d17
-  d22 --> d21
-  d22 --> d25
-  d22 --> d31
-  d23 --> d10
-  d23 --> d17
-  d24 --> d4
-  d24 --> d9
-  d24 --> d12
-  d24 --> d23
-  d24 --> d25
-  d25 --> d10
-  d27 --> d38
-  d28 --> d34
-  d30 --> d27
-  d30 --> d29
-  d30 --> d32
-  d30 --> d33
-  d31 --> d30
-  d31 --> d39
-  d32 --> d28
-  d32 --> d35
-  d36 --> d27
+  d10 --> d14
+  d12 --> d9
+  d12 --> d11
+  d12 --> d14
+  d13 --> d10
+  d14 --> d15
+  d16 --> d10
+  d22 --> d8
+  d22 --> d12
+  d22 --> d17
+  d22 --> d24
+  d22 --> d30
+  d23 --> d18
+  d23 --> d19
+  d23 --> d22
+  d23 --> d28
+  d24 --> d20
+  d24 --> d21
+  d26 --> d25
+  d26 --> d29
+  d26 --> d35
+  d27 --> d14
+  d27 --> d21
+  d28 --> d8
+  d28 --> d13
+  d28 --> d16
+  d28 --> d27
+  d28 --> d29
+  d29 --> d14
+  d31 --> d42
+  d32 --> d38
+  d34 --> d31
+  d34 --> d33
+  d34 --> d36
+  d34 --> d37
+  d35 --> d34
+  d35 --> d43
   d36 --> d32
-  d36 --> d33
-  d38 --> d40
-  d39 --> d40
+  d36 --> d39
+  d40 --> d31
+  d40 --> d36
   d40 --> d37
+  d42 --> d44
+  d43 --> d44
+  d44 --> d41
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 504 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 578 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -144,6 +152,8 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `Data.abs_targetParameter_sub_lowestKType_le_and_eq` | Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:59 | thm | 47 | At an infinite place `τ`, let `ν` number the indices `D.GridIndex z 0 0` of the node `(0, 0)` of the grid `Y` (`z = false`) or `Ỹ`, sending an index `y` to `i = ν y`. |
+| `Data.steepNumbering_spec` | Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:121 | thm | 43 | Specification of the expression from `exists_isSteep`. |
 | `DescentPair.blockFn_normSq` | Determinant.Norms.AdjointThetaLift:481 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | Determinant.Norms.AdjointThetaLift:530 | thm | 35 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | Determinant.Norms.AdjointThetaLift:566 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |
@@ -173,24 +183,26 @@ flowchart TD
 | `DescentPair.FitsParams.lowestKType_eq_staircaseWeight` | UpperBound.Objects.AuxiliaryPair:914 | thm | 33 | If l fits O, the lowest K-type of −l_w on W is `New.staircaseWeight`, the column weight of the staircase, that is, of the product over both signs and all p < n of the leading p × p minors to the powers k⁺(p) = `O.colsPlus w p` (sign 1) and  |
 | `DescentPair.conjKernel_equivariant` | UpperBound.Objects.AuxiliaryPair:1020 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
 | `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | UpperBound.Objects.AuxiliaryPair:1046 | thm | 43 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
+| `Data.gridParam_injective` | UpperBound.Objects.Parameters:720 | thm | 46 | At an infinite place `τ` the doubled parameter of the node `(i, j)` of grid `z` with offset `o` takes distinct values at distinct indices. |
+| `Data.two_mul_gap_le_abs_gridParam_sub` | UpperBound.Objects.Parameters:782 | thm | 30 | At the infinite place `τ`, two entries of the doubled parameter at a node whose signs differ are at least `2 * D.gap = 4 * D.halfGap` apart. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 685。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（69）、`Lib.GLn.SchurModule`（67）、`Lib.Weil.DualPair`（46）、`Lib.Adelic.Unitary`（42）、`Lib.General.NumberTheory`（36）、`Lib.CM.Sigma`（25）、`Lib.ClassField.HeckeCharacter`（21）、`Lib.General.LinearAlgebra`（19）
+Lib の入り口：New の宣言が直接使う Lib の宣言 695。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（69）、`Lib.GLn.SchurModule`（67）、`Lib.Weil.DualPair`（46）、`Lib.Adelic.Unitary`（42）、`Lib.General.NumberTheory`（36）、`Lib.CM.Sigma`（25）、`Lib.ClassField.HeckeCharacter`（21）、`Lib.General.LinearAlgebra`（19）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 9 |
-| `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:147 | 6 |
 | `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:252 | 6 |
 | `card_ResField` | Lib.Adelic.Adeles.Basic:566 | 6 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
+| `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:147 | 6 |
 | `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:254 | 4 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:86 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.Adelic.Adeles.Basic:73 | 4 |
-| `relIndex_levelOf` | Lib.Adelic.Unitary.CongruenceLevels:351 | 3 |
-| `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:97 | 3 |
-| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:163 | 3 |
-| `map_star_CM` | Lib.Adelic.Adeles.Basic:390 | 3 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:106 | 3 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 3 |
+| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:869 | 3 |
 | `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 3 |
-| `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:122 | 3 |
+| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:163 | 3 |
+| `pairTheta_mul` | Lib.Weil.DualPair.WeilAction:283 | 3 |
+| `star_highestVector` | Lib.GLn.SchurModule.SchurOrthogonality:164 | 3 |
+| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:850 | 3 |
 

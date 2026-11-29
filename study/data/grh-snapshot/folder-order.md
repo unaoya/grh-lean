@@ -47,14 +47,14 @@
 
 - フォルダ 9、ファイル 306
 - 並び（土台 → 上）：`Reduction` < `Derivatives` < `UpperBound` < `Determinant` < `OneLift` < `Appendix` < `Spanning` < `Congruences` < `Main`
-- フォルダの間の宣言の辺の重み 115225、うち逆向き 1337（1.2%）
+- フォルダの間の宣言の辺の重み 116749、うち逆向き 1392（1.2%）
 - 逆向きの辺を持つファイル：36 / 306
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
-| `New.Reduction` | `New.UpperBound` | 1048 |
+| `New.Reduction` | `New.UpperBound` | 1097 |
 | `New.Determinant` | `New.OneLift` | 116 |
 | `New.Reduction` | `New.Spanning` | 42 |
 | `New.Reduction` | `New.Derivatives` | 30 |
@@ -62,8 +62,8 @@
 | `New.Determinant` | `New.Spanning` | 25 |
 | `New.UpperBound` | `New.Spanning` | 14 |
 | `New.Reduction` | `New.Determinant` | 13 |
+| `New.Determinant` | `New.Appendix` | 11 |
 | `New.UpperBound` | `New.OneLift` | 6 |
-| `New.Determinant` | `New.Appendix` | 5 |
 | `New.OneLift` | `New.Spanning` | 4 |
 | `New.OneLift` | `New.Congruences` | 4 |
 
@@ -71,7 +71,7 @@
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
-| `New.Reduction.ShortAndEnough` | 832 |
+| `New.Reduction.ShortAndEnough` | 881 |
 | `New.Reduction.IntegralTargetForms` | 247 |
 | `New.Determinant.Twist.FitTwists` | 41 |
 | `New.Determinant.Exchange.ExplicitMatching` | 33 |
@@ -81,6 +81,6 @@
 | `New.Reduction.Data.LevelAndTwists` | 18 |
 | `New.Determinant.Chain.Moduli` | 14 |
 | `New.UpperBound.Size.ArchimedeanSize` | 12 |
+| `New.Determinant.AuxiliaryForms.DeepLevelVanishing` | 9 |
 | `New.Determinant.Norms.AdjointThetaLift` | 9 |
-| `New.Determinant.Twist.LongForms` | 7 |
 

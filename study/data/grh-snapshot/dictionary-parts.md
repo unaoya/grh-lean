@@ -27,7 +27,7 @@
 
 | 部品 | 減る New | 減る Lib | 減る Lib の主なモジュール |
 |---|---:|---:|---:|
-| A 枠から θ の積の引き戻し | 7 | 7 | Lib.CM.Integrality 3、Lib.Shimura.ComplexTheta 3、Lib.Weil.Construction 1 |
+| A 枠から θ の積の引き戻し | 7 | 7 | Lib.Shimura.ComplexTheta 3、Lib.CM.Integrality 3、Lib.Weil.Construction 1 |
 | B 真空の展開（フーリエ反転） | 9 | 263 | Lib.Weil.MixedModel 152、Lib.Weil.Construction 40、Lib.Adelic.Unitary 26、Lib.Adelic.Landherr 12、Lib.Adelic.Adeles 10 |
 | C 一つの曲線の整数性 | 1 | 62 | Lib.CM.Integrality 43、Lib.CM.FormalGroup 14、Lib.General.Algebra 3、Lib.CM.Sigma 2 |
 | D フレームの存在（p と素な長さ） | 36 | 2 | Lib.PadicComparison.Descent 1、Lib.General.NumberTheory 1 |
@@ -62,13 +62,13 @@ A と B を両方外すと：New 16、Lib 271 減る（主な Lib：Lib.Weil.Mix
 | New.OneLift.HeckeValues.AlgebraicPartIntegrality | 6 |
 | Main | 5 |
 | New.Derivatives.Vacuum.Divisibility | 5 |
-| New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
-| New.Congruences.Selmer.ClassSums | 4 |
-| New.Reduction.OneSidedBound | 4 |
 | New.Determinant.AuxiliaryForms.SpanningForms | 4 |
-| New.UpperBound.Divisibility.ValuationAtLevel | 3 |
+| New.Congruences.Selmer.ClassSums | 4 |
+| New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
+| New.Reduction.OneSidedBound | 4 |
 | New.Congruences.FitTwistsExist | 3 |
 | New.Reduction.ShortAndEnough | 3 |
+| New.UpperBound.Divisibility.ValuationAtLevel | 3 |
 | New.Determinant.Twist.LongForms | 3 |
 
 直接の利用者を使う宣言：

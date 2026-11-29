@@ -4,7 +4,7 @@
 
 ### ⓪ 準備：正規形（フロベニウス合同）：`exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）
 
-閉包：New の宣言 164（定理 126、行数の合計 1865）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。
+閉包：New の宣言 172（定理 128、行数の合計 1904）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -15,7 +15,7 @@ flowchart TD
     m1["PrimeDecomposition（22）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
-    m2["Exponent（43）"]
+    m2["Exponent（51）"]
     m3["FrobeniusCongruence（20）"]
     m4["Resolution（9）"]
     m5[["⓪ ThetaProducts（17）"]]
@@ -43,7 +43,7 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 | `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | Derivatives.FormalGroup.ThetaProducts:243 | 34 | 83 |  |
-| `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:718 | 55 | 62 |  |
+| `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | 54 | 70 |  |
 | `norm_daggerForms_le_one` | Derivatives.FormalGroup.ThetaProducts:234 | 8 | 29 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 |  |
 | `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | 30 | 8 |  |
@@ -96,69 +96,77 @@ flowchart TD
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）
 
-閉包：New の宣言 545（定理 352、行数の合計 5369）、Lib の宣言 5158、New のモジュール 23。別の評価は使わない。
+閉包：New の宣言 623（定理 399、行数の合計 6013）、Lib の宣言 5164、New のモジュール 27。別の評価は使わない。
 
 ```mermaid
 flowchart TD
-  subgraph f0["Derivatives.Field"]
-    m0["ChosenPlaces（30）"]
-    m1["PrimeDecomposition（58）"]
-    m2["WeilData（30）"]
+  subgraph f0["Appendix.DiscreteSeries"]
+    m0["SteepParameters（1）"]
   end
-  subgraph f1["Derivatives.Vacuum"]
-    m3["IntegralVacuum（33）"]
-    m4["TightFrames（43）"]
+  subgraph f1["Derivatives.Field"]
+    m1["ChosenPlaces（30）"]
+    m2["PrimeDecomposition（58）"]
+    m3["WeilData（30）"]
   end
-  subgraph f2["Determinant.Norms"]
-    m5["AdjointThetaLift（17）"]
-    m6["VectorKernel（9）"]
+  subgraph f2["Derivatives.Vacuum"]
+    m4["IntegralVacuum（33）"]
+    m5["TightFrames（43）"]
   end
-  subgraph f3["OneLift.ComparisonOperator"]
-    m7["ExchangeData（3）"]
-    m8["ThreeExchanges（1）"]
+  subgraph f3["Determinant.AuxiliaryForms"]
+    m6["DeepLevelPoincarePeriod（3）"]
   end
-  subgraph f4["OneLift.HeckeValues"]
-    m9[["② AlgebraicPartSize（9）"]]
-    m10["CharacterLift（39）"]
-    m11["CharacterLiftNorm（24）"]
+  subgraph f4["Determinant.Norms"]
+    m7["AdjointThetaLift（17）"]
+    m8["VectorKernel（9）"]
   end
-  subgraph f5["Reduction.Data"]
-    m12["AdmissibleData（53）"]
-    m13["FieldsAndPlaces（58）"]
-    m14["LevelAndTwists（15）"]
-    m15["Magnitudes（40）"]
+  subgraph f5["OneLift.ComparisonOperator"]
+    m9["ExchangeData（3）"]
+    m10["ThreeExchanges（1）"]
   end
-  subgraph f6["UpperBound.Kernels"]
-    m16["JetConjugatesAndBounds（7）"]
+  subgraph f6["OneLift.HeckeValues"]
+    m11[["② AlgebraicPartSize（9）"]]
+    m12["CharacterLift（39）"]
+    m13["CharacterLiftNorm（24）"]
   end
-  subgraph f7["UpperBound.Objects"]
-    m17["AuxiliaryPair（66）"]
-    m18["Columns（1）"]
-    m19["LabelsAndIndexTypes（3）"]
-    m20["LiftChains（3）"]
-    m21["Rows（2）"]
+  subgraph f7["Reduction.Data"]
+    m14["AdmissibleData（61）"]
+    m15["FieldsAndPlaces（58）"]
+    m16["LevelAndTwists（21）"]
+    m17["Magnitudes（56）"]
   end
-  subgraph f8["UpperBound.Size"]
-    m22["Estimates（1）"]
+  subgraph f8["UpperBound.Kernels"]
+    m18["JetConjugatesAndBounds（7）"]
   end
-  m1 --> m13
-  m2 --> m1
-  m3 --> m4
-  m4 --> m2
-  m5 --> m6
-  m6 --> m17
-  m8 --> m12
-  m9 --> m11
-  m9 --> m22
-  m10 --> m6
-  m10 --> m16
-  m11 --> m5
-  m11 --> m10
-  m11 --> m21
-  m15 --> m12
-  m16 --> m3
-  m21 --> m20
-  m22 --> m12
+  subgraph f9["UpperBound.Objects"]
+    m19["AuxiliaryPair（66）"]
+    m20["Columns（1）"]
+    m21["InsertBlock（3）"]
+    m22["LabelsAndIndexTypes（16）"]
+    m23["LiftChains（3）"]
+    m24["Parameters（28）"]
+    m25["Rows（2）"]
+  end
+  subgraph f10["UpperBound.Size"]
+    m26["Estimates（1）"]
+  end
+  m2 --> m15
+  m3 --> m2
+  m4 --> m5
+  m5 --> m3
+  m7 --> m8
+  m8 --> m19
+  m10 --> m14
+  m11 --> m13
+  m11 --> m26
+  m12 --> m8
+  m12 --> m18
+  m13 --> m7
+  m13 --> m12
+  m13 --> m25
+  m17 --> m14
+  m18 --> m4
+  m25 --> m23
+  m26 --> m14
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -167,24 +175,24 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 427 |  |
-| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 388 |  |
-| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 385 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:239 | 1 | 240 |  |
-| `instIsCMFieldE` | Reduction.Data.AdmissibleData:185 | 1 | 239 |  |
-| `instNumberFieldE` | Reduction.Data.AdmissibleData:185 | 1 | 239 |  |
+| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 505 |  |
+| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 467 |  |
+| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 463 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 319 |  |
+| `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 318 |  |
+| `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 318 |  |
 | `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 152 |  |
 | `bigOmega_pos` | Derivatives.Vacuum.IntegralVacuum:472 | 4 | 16 |  |
 
 ### ③ jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）
 
-閉包：New の宣言 443（定理 315、行数の合計 5332）、Lib の宣言 3043、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 455（定理 319、行数の合計 5401）、Lib の宣言 3043、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
   subgraph f0["Derivatives.Divisibility"]
     m0["Count（37）"]
-    m1["NormalForm（18）"]
+    m1["NormalForm（22）"]
     m2["NullFrames（33）"]
   end
   subgraph f1["Derivatives.Field"]
@@ -192,7 +200,7 @@ flowchart TD
     m4["WeilData（25）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
-    m5["Exponent（43）"]
+    m5["Exponent（51）"]
     m6["FrobeniusCongruence（20）"]
     m7["Resolution（11）"]
     m8(["⓪ ThetaProducts（17）"])
@@ -234,20 +242,20 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | 38 | 369 |  |
-| `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:694 | 28 | 118 |  |
+| `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | 38 | 381 |  |
+| `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:694 | 28 | 122 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | 6 | 6 | ⓪ |
 
 ### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge:331）
 
-閉包：New の宣言 463（定理 333、行数の合計 5757）、Lib の宣言 3258、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
+閉包：New の宣言 475（定理 337、行数の合計 5826）、Lib の宣言 3258、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
 
 ```mermaid
 flowchart TD
   subgraph f0["Derivatives.Divisibility"]
     m0["Count（40）"]
-    m1["NormalForm（18）"]
+    m1["NormalForm（22）"]
     m2["NullFrames（33）"]
   end
   subgraph f1["Derivatives.Field"]
@@ -255,7 +263,7 @@ flowchart TD
     m4["WeilData（25）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
-    m5["Exponent（43）"]
+    m5["Exponent（51）"]
     m6["FrobeniusCongruence（20）"]
     m7["Resolution（11）"]
     m8(["⓪ ThetaProducts（17）"])
@@ -305,7 +313,7 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:202 | 29 | 443 | ③ |
+| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:202 | 29 | 455 | ③ |
 | `omega_mem_raises_of_jet_minorProd_le` | UpperBound.Kernels.ThetaLiftGauge:249 | 42 | 171 |  |
 | `diagonalWeight_one` | UpperBound.Kernels.ThetaLiftGauge:138 | 4 | 11 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪、③ |
@@ -313,79 +321,86 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）
 
-閉包：New の宣言 763（定理 573、行数の合計 7911）、Lib の宣言 3275、New のモジュール 27。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 841（定理 610、行数の合計 8593）、Lib の宣言 3291、New のモジュール 31。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
-  subgraph f0["Derivatives.Divisibility"]
-    m0["NormalForm（26）"]
+  subgraph f0["Appendix.DiscreteSeries"]
+    m0["SteepParameters（1）"]
   end
-  subgraph f1["Derivatives.Field"]
-    m1["ChosenPlaces（22）"]
-    m2["PrimeDecomposition（52）"]
-    m3["WeilData（26）"]
+  subgraph f1["Derivatives.Divisibility"]
+    m1["NormalForm（30）"]
   end
-  subgraph f2["Derivatives.FormalGroup"]
-    m4["Exponent（43）"]
-    m5["FrobeniusCongruence（20）"]
-    m6["Resolution（9）"]
-    m7(["⓪ ThetaProducts（17）"])
+  subgraph f2["Derivatives.Field"]
+    m2["ChosenPlaces（22）"]
+    m3["PrimeDecomposition（52）"]
+    m4["WeilData（26）"]
   end
-  subgraph f3["Derivatives.Sharpness"]
-    m8[["④ BoundAttained（14）"]]
-    m9["Cases（36）"]
-    m10["Couplings（34）"]
-    m11["LeastValuation（38）"]
-    m12["NearPairs（45）"]
-    m13["OneCurve（20）"]
+  subgraph f3["Derivatives.FormalGroup"]
+    m5["Exponent（51）"]
+    m6["FrobeniusCongruence（20）"]
+    m7["Resolution（9）"]
+    m8(["⓪ ThetaProducts（17）"])
   end
-  subgraph f4["Derivatives.Vacuum"]
-    m14["IntegralVacuum（33）"]
-    m15["ShortVectors（70）"]
-    m16["TightFrames（49）"]
+  subgraph f4["Derivatives.Sharpness"]
+    m9[["④ BoundAttained（14）"]]
+    m10["Cases（36）"]
+    m11["Couplings（38）"]
+    m12["LeastValuation（38）"]
+    m13["NearPairs（45）"]
+    m14["OneCurve（20）"]
   end
-  subgraph f5["OneLift.ComparisonOperator"]
-    m17["ExchangeData（3）"]
-    m18["ThreeExchanges（1）"]
+  subgraph f5["Derivatives.Vacuum"]
+    m15["IntegralVacuum（33）"]
+    m16["ShortVectors（70）"]
+    m17["TightFrames（49）"]
   end
-  subgraph f6["Reduction.Data"]
-    m19["AdmissibleData（61）"]
-    m20["FieldsAndPlaces（62）"]
-    m21["LevelAndTwists（11）"]
-    m22["Magnitudes（66）"]
-    m23["Sizes（1）"]
+  subgraph f6["Determinant.AuxiliaryForms"]
+    m18["DeepLevelPoincarePeriod（3）"]
   end
-  subgraph f7["UpperBound.Objects"]
-    m24["Columns（1）"]
-    m25["LabelsAndIndexTypes（1）"]
+  subgraph f7["OneLift.ComparisonOperator"]
+    m19["ExchangeData（3）"]
+    m20["ThreeExchanges（1）"]
   end
-  subgraph f8["UpperBound.Size"]
-    m26["ShortColumns（2）"]
+  subgraph f8["Reduction.Data"]
+    m21["AdmissibleData（64）"]
+    m22["FieldsAndPlaces（62）"]
+    m23["LevelAndTwists（16）"]
+    m24["Magnitudes（72）"]
+    m25["Sizes（1）"]
   end
-  m2 --> m20
-  m3 --> m2
-  m4 --> m5
-  m7 --> m0
-  m7 --> m4
-  m7 --> m6
-  m7 --> m16
-  m8 --> m9
-  m8 --> m15
+  subgraph f9["UpperBound.Objects"]
+    m26["Columns（1）"]
+    m27["InsertBlock（3）"]
+    m28["LabelsAndIndexTypes（14）"]
+    m29["Parameters（28）"]
+  end
+  subgraph f10["UpperBound.Size"]
+    m30["ShortColumns（2）"]
+  end
+  m3 --> m22
+  m4 --> m3
+  m5 --> m6
+  m8 --> m1
+  m8 --> m5
+  m8 --> m7
+  m8 --> m17
   m9 --> m10
-  m9 --> m12
+  m9 --> m16
   m10 --> m11
-  m11 --> m13
-  m12 --> m7
-  m12 --> m23
-  m12 --> m26
-  m13 --> m7
-  m14 --> m16
-  m16 --> m3
-  m18 --> m19
-  m22 --> m19
-  m23 --> m19
-  m25 --> m19
-  m26 --> m19
+  m10 --> m13
+  m11 --> m12
+  m12 --> m14
+  m13 --> m8
+  m13 --> m25
+  m13 --> m30
+  m14 --> m8
+  m15 --> m17
+  m17 --> m4
+  m20 --> m21
+  m24 --> m21
+  m25 --> m21
+  m30 --> m21
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -394,15 +409,15 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `leastValLE_twelve` | Derivatives.Sharpness.Cases:680 | 18 | 580 |  |
-| `levelFrame_spec` | Derivatives.Vacuum.ShortVectors:890 | 29 | 367 |  |
-| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | 45 | 350 |  |
-| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | 50 | 323 |  |
-| `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:76 | 4 | 256 |  |
-| `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:241 | 1 | 243 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:239 | 1 | 240 |  |
-| `instIsCMFieldE` | Reduction.Data.AdmissibleData:185 | 1 | 239 |  |
-| `instNumberFieldE` | Reduction.Data.AdmissibleData:185 | 1 | 239 |  |
+| `leastValLE_twelve` | Derivatives.Sharpness.Cases:680 | 18 | 659 |  |
+| `levelFrame_spec` | Derivatives.Vacuum.ShortVectors:890 | 29 | 442 |  |
+| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | 45 | 413 |  |
+| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | 50 | 402 |  |
+| `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:241 | 1 | 321 |  |
+| `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:76 | 4 | 320 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 319 |  |
+| `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 318 |  |
+| `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 318 |  |
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:449 | 9 | 155 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪ |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:122 | 7 | 1 |  |

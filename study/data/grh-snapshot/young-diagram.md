@@ -4,29 +4,30 @@
 
 一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 331、モジュール 10）。
 
-### 1. 図形を直接使う宣言：239（主張・型に出る 200、中身だけ 39）
+### 1. 図形を直接使う宣言：242（主張・型に出る 202、中身だけ 40）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 70 | 14 |
+| `UpperBound.Divisibility` | 71 | 15 |
 | `UpperBound.Objects` | 49 | 6 |
 | `UpperBound.Size` | 25 | 4 |
 | `UpperBound.Seesaw` | 27 | 1 |
-| `Reduction.ShortAndEnough` | 16 | 1 |
+| `Reduction.ShortAndEnough` | 17 | 1 |
 | `Spanning.Unfolding` | 6 | 8 |
 | `Spanning.SecondMoment` | 3 | 3 |
 | `Spanning.Bessel` | 4 | 1 |
 | `Reduction.MainInequality` | 0 | 1 |
 
-図形を中身に使う定義（48）：
+図形を中身に使う定義（51）：
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
-| `integralRamified` | Reduction.ShortAndEnough:220 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
-| `normalizedPoincare` | Reduction.ShortAndEnough:197 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
-| `projectedPoincare` | Reduction.ShortAndEnough:191 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
-| `scaledInclusion` | Reduction.ShortAndEnough:186 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
-| `seesawConst` | Reduction.ShortAndEnough:182 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
+| `integralRamified` | Reduction.ShortAndEnough:228 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
+| `localRamifiedSourceModule` | Reduction.ShortAndEnough:68 | Integral ramified forms in the local source module. |
+| `normalizedPoincare` | Reduction.ShortAndEnough:205 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
+| `projectedPoincare` | Reduction.ShortAndEnough:199 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
+| `scaledInclusion` | Reduction.ShortAndEnough:194 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
+| `seesawConst` | Reduction.ShortAndEnough:190 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
 | `filling` | Spanning.Bessel.FillingData:463 | The filling data `New.Filling` attached to the admissible data D. |
 | `goodPoincare` | Spanning.SecondMoment.SpanningTheorem:127 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
 | `scaledPoincare` | Spanning.SecondMoment.SpanningTheorem:161 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
@@ -39,10 +40,12 @@
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:55 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `lowBoxes` | UpperBound.Divisibility.JetExponent:50 | The number of boxes in the columns counted by `New.Data.lowColumns` j τ: the sum of h·`columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `lowColumns` | UpperBound.Divisibility.JetExponent:45 | The number of columns at τ of height below n_{j+1} and different from 1: the sum of `columnCount τ h` over h < n_{j+1}, h ≠ 1. |
-| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:500 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
-| `integralSourceForms` | UpperBound.Divisibility.MarkedPrimes:77 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
+| `localSourceExponent` | UpperBound.Divisibility.LocalDivisibility:402 | Exponent in the local source module bound. |
+| `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:409 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
+| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:531 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
+| `integralSourceForms` | UpperBound.Divisibility.MarkedPrimes:78 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
 | `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:89 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
-| `upIntegralForms` | UpperBound.Divisibility.SetupAtLevel:328 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
+| `upIntegralForms` | UpperBound.Divisibility.SetupAtLevel:329 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
 | `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:303 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
 | `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:877 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
@@ -71,26 +74,26 @@
 | `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：362（New 362、New 全体 10730 の 3%）
+### 2. 図形に依存する宣言（推移的）：365（New 365、New 全体 10859 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 101 | 303 | 33% |
-| `UpperBound.Objects` | 67 | 632 | 11% |
-| `Spanning.Unfolding` | 37 | 950 | 4% |
+| `UpperBound.Divisibility` | 103 | 310 | 33% |
+| `UpperBound.Objects` | 67 | 636 | 11% |
+| `Spanning.Unfolding` | 37 | 951 | 4% |
 | `UpperBound.Size` | 33 | 109 | 30% |
-| `UpperBound.Seesaw` | 28 | 469 | 6% |
+| `UpperBound.Seesaw` | 28 | 492 | 6% |
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
-| `Reduction.ShortAndEnough` | 18 | 30 | 60% |
-| `Determinant.Chain` | 13 | 220 | 6% |
+| `Reduction.ShortAndEnough` | 19 | 31 | 61% |
+| `Determinant.Chain` | 13 | 222 | 6% |
 | `Determinant.Twist` | 8 | 43 | 19% |
-| `Determinant.AuxiliaryForms` | 8 | 467 | 2% |
-| `OneLift.LiftVolumeHeight` | 6 | 34 | 18% |
+| `Determinant.AuxiliaryForms` | 8 | 471 | 2% |
 | `Spanning.Bessel` | 6 | 408 | 1% |
-| `Main` | 5 | 5 | 100% |
+| `OneLift.LiftVolumeHeight` | 6 | 36 | 17% |
 | `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
+| `Main` | 5 | 5 | 100% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `OneLift.ComparisonOperator` | 2 | 396 | 1% |
+| `OneLift.ComparisonOperator` | 2 | 403 | 0% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
@@ -105,7 +108,7 @@
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 111 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | ○ | 97 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
-| 合成持ち上げの整除性 | `exists_colengthDvd_gaugeLe_compositeLift` | ○ | ○ | 257 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 257 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 244 |
 | A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 284 |
 | A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 280 |
@@ -113,14 +116,14 @@
 | 下界 C | `integral_forms_long` | ○ | ○ | 316 |
 | 主不等式 | `star_inequality` | ○ | ○ | 320 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：859
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：866
 
 | フォルダ | 数 |
 |---|---:|
-| `UpperBound.ElementaryDivisors` | 141 |
+| `UpperBound.ElementaryDivisors` | 145 |
 | `OneLift.ComparisonOperator` | 104 |
 | `UpperBound.Objects` | 80 |
-| `UpperBound.Divisibility` | 68 |
+| `UpperBound.Divisibility` | 70 |
 | `Determinant.AuxiliaryForms` | 63 |
 | `OneLift.HeckeValues` | 58 |
 | `Congruences.FirstOrder` | 49 |
@@ -131,12 +134,12 @@
 | `UpperBound.Kernels` | 23 |
 | `Spanning.Unfolding` | 23 |
 | `OneLift.FalseLifts` | 21 |
-| `Reduction.ShortAndEnough` | 17 |
+| `Reduction.ShortAndEnough` | 18 |
 | `Derivatives.Divisibility` | 16 |
 | `OneLift.TestedForms` | 14 |
 | `OneLift.LiftVolumeHeight` | 12 |
 | `Derivatives.Vacuum` | 9 |
 | `Spanning.SecondMoment` | 8 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（2132）、`SchurOrthogonality`（206）、`SchurMatrix`（123）、`GramMatrix`（113）、`WeylKernel`（54）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（2142）、`SchurOrthogonality`（206）、`SchurMatrix`（123）、`GramMatrix`（113）、`WeylKernel`（54）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
 

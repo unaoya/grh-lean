@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 986）、Lib の宣言 754、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 985）、Lib の宣言 754、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exists_exponent_tsum`。）
 
@@ -178,8 +178,8 @@ flowchart TD
 | `galOfPlaceInt` | Derivatives.Field.PrimeDecomposition:445 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
 | `IsIdOrConjWithSign` | Derivatives.Field.PrimeDecomposition:472 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
 | `forall_map_galOfPlaceInt_eq_pow_iff` | Derivatives.Field.PrimeDecomposition:508 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
-| `reducePiPrime` | Derivatives.FormalGroup.Exponent:519 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
-| `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:718 | thm | 55 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
+| `reducePiPrime` | Derivatives.FormalGroup.Exponent:567 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | thm | 54 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
 | `dagger` | Derivatives.FormalGroup.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:85 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
@@ -225,18 +225,18 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダ
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:333 | 4 |
-| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:90 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:86 | 3 |
+| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:90 | 3 |
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 3 |
-| `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:218 | 2 |
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:129 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:98 | 2 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:98 | 2 |
+| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:218 | 2 |
 | `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:129 | 2 |
 | `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:242 | 2 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 1 |
-| `map_star_CM` | Lib.Adelic.Adeles.Basic:390 | 1 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:186 | 1 |
-| `coeff_seriesToCp` | Lib.CM.FormalGroup.IntegralParameter:67 | 1 |
+| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:301 | 1 |
+| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds:210 | 1 |
+| `differentIdeal_eq_span_of_dvd` | Lib.General.NumberTheory.EmbeddingsAndDifferent:44 | 1 |
+| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
 

@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（OneLift.HeckeValues.AlgebraicPartSize:362）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8180。そのうち**橋**（根から目標への道の上）6（行数 331）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8253。そのうち**橋**（根から目標への道の上）6（行数 329）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,20 +37,20 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.LiftVolumeHeight` | 9 | 4837 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3215 | integral_forms_long |
-| `Determinant.Twist` | 28 | 2545 | integral_forms_long |
-| `OneLift.HeckeValues` | 30 | 1622 | integral_forms_long |
-| `Reduction.IntegralTargetForms` | 3 | 1079 | integral_forms_long |
-| `Determinant.Chain` | 2 | 625 | integral_forms_long |
-| `UpperBound.Objects` | 34 | 449 | integral_forms_long |
-| `Spanning.Multiplicities` | 1 | 422 | integral_forms_long |
-| `UpperBound.Size` | 3 | 306 | integral_forms_long |
-| `Reduction.Data` | 72 | 285 | integral_forms_long |
-| `OneLift.ComparisonOperator` | 1 | 281 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 1 | 248 | integral_forms_long |
-| `Derivatives.Field` | 12 | 246 | integral_forms_long |
-| `Reduction.PrimeSums` | 1 | 246 | integral_forms_long |
+| `OneLift.LiftVolumeHeight` | 10 | 4878 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3244 | integral_forms_long |
+| `Determinant.Twist` | 28 | 2573 | integral_forms_long |
+| `OneLift.HeckeValues` | 30 | 1659 | integral_forms_long |
+| `Reduction.IntegralTargetForms` | 3 | 1096 | integral_forms_long |
+| `Determinant.Chain` | 2 | 631 | integral_forms_long |
+| `UpperBound.Objects` | 34 | 455 | integral_forms_long |
+| `Spanning.Multiplicities` | 1 | 428 | integral_forms_long |
+| `UpperBound.Size` | 3 | 368 | integral_forms_long |
+| `Reduction.Data` | 72 | 352 | integral_forms_long |
+| `OneLift.ComparisonOperator` | 1 | 340 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 1 | 327 | integral_forms_long |
+| `Reduction.PrimeSums` | 1 | 325 | integral_forms_long |
+| `Derivatives.Field` | 12 | 324 | integral_forms_long |
 | `Derivatives.Vacuum` | 4 | 155 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
 | `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
@@ -59,10 +59,10 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | Determinant.Twist.LongForms:140 | thm | 16 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
-| `integral_forms_long` | Determinant.Twist.LongForms:212 | thm | 41 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
+| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | Determinant.Twist.LongForms:139 | thm | 16 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
+| `integral_forms_long` | Determinant.Twist.LongForms:211 | thm | 41 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
 | `heightLe_norm_trivialLift_sq` | OneLift.HeckeValues.AlgebraicPartSize:495 | thm | 63 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank of the target and `t = 5 r`. |
 | `heightLe_inv_ratio` | OneLift.HeckeValues.TwistedValueHeights:900 | thm | 116 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:727 | thm | 58 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:746 | thm | 56 | CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 
