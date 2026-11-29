@@ -365,6 +365,47 @@ jet の評価 ──→ 下界の体積の比（テータ持ち上げ）──�
 
 **保留 2　同じ名前が別のものに使われている。**`columnCount`（上界のヤング図形 c と、降下のデータの混ざった重さ）、`liftKernel`、`descentPair`（上界・下界の鎖のものと、組の持ち上げのもの）。数学の議論に関わるので、保留。
 
+### E. 洗い出し（2026-11-30）：これまで挙げていなかった候補
+
+これまでの議論、文書（`mainproof`）、分析のデータを見直し、ソース（印 `snap-20261129-8`）を機械的に走査して拾った。書いたのは Claude。どれも「候補」で、やるかどうかは決めていない。数は `grep` と宣言の表で数えたもので、一つずつ中身を読んで確かめたものではない。
+
+**数学の内容に関わるもの**
+
+- **E1　同じ量に、名前が複数ある。**
+  - 長い行の長さ a_τ：`firstRowExcess`（a-place で a、ほかで 0）、`longRow`（印を付けた素点を除いたもの、実数）、`heightOneColumns`（一般のヤング図形の高さ 1 の列の本数）、`columnCount τ 1`。つなぐ補題は `columnCount_one`。
+  - 低い列：一般の定義 `lowColumnCount`、`lowBoxCount`（`Derivatives/Divisibility/Count.lean`）と、データについての定義 `lowColumns`、`lowBoxes`（`UpperBound/Divisibility/JetExponent.lean`）。後者は前者を c に当てたものに見えるが、別の定義として書かれている。
+- **E2　同じ名前が、意味の違う二つの数に使われている。**`twistFactor`：`Rows.twistFactor`（貼り合わせの数 c′_ϑ。絶対値が L 値の積）と、`DescentPair.twistFactor`（ひねりの法だけで決まる数 c_Q）。保留 2（`columnCount`、`liftKernel`、`descentPair`）と同じ種類だが、こちらは仕組みが同じなのではなく、意味が違う。
+- **E3　重さとパラメータの表し方が多い。**`weight`、`liftWeight`、`shiftedWeight`、`weightX`、`weightY`、`paramX`、`paramW`、`targetParameter`、`gridParam`、`sortedParamY`、`lastEntry`、`liftDiagram`。「2 倍したパラメータ」と「そのままの重さ」が混ざっている。どれが基本で、どれがそこから決まるかの整理（C1 と同じ考え）。
+- **E4　真偽値や符号で、対象を選んでいる。**
+  - 旗 `z : Bool`：下の鎖（`false`）と、もう一本の鎖（`true`）を選ぶ。引数に取る宣言が 127 個、`false`・`true` を直に書いた所が 168 か所。
+  - `Option ℤˣ`：三回の交換の三つの組を、`none`、`+1`、`−1` で添字づけている（13 か所）。
+  - 名前の付いた型（二つ、三つの場合を持つ帰納型）にすると、主張が読める。
+- **E5　主張の先頭が `let` の定理が 176 個ある。**存在定理を「値の定義と性質の補題」に分けた結果の `_spec` の補題に多い（例：`comparisonDet_spec`、`heckeValueRatioFactors_spec`）。`let C := …; C ≠ 0 ∧ ∀ ϑ, …` の形で、性質がいくつも一つの主張に束ねてある。性質ごとの補題に分けると、引く側が読みやすい。
+- **E6　主張に、具体的な数が直に書かれている**（`mainproof` の検討の章、D2 と同じ話の、数えた結果）。
+  - x のべき：x^30（32 か所）、x^42（21）、x^60（25）、x^99（17）、x^999（12）、x^34（9）、x^70（7）、x^200（7）、ほかに x^2000、x^4000 など。
+  - b のべき：b^2（90）から b^60 まで 17 通り。log b のべき：2（39）、4（12）、5（6）、3、6、10、11。
+  - そのほか：500·(n+n′)^3（隙間の条件。21 か所）、10^30（18）、10^12（9）、`Fin 12`（④ の 12 変数。56 か所）、`Fin 4`。
+  - データの条件の中の数：`1e6 * logX₁ ≤ logB`、2^s = m^22、t = 5r、Δ = 2r^8。
+- **E7　下界の対象が、上界のフォルダに定義されている。**`spaceY`、`spaceW`、`signsW`、`lowerChain`、`lowerChainUpTo`、`liftY`、`Data.descentPair`、`targetForms`、`goodForms`、`principalForms` は、`New/UpperBound/Objects/`（`Rows.lean`、`RowChain.lean`、`LabelsAndIndexTypes.lean`）にある。上界と下界の両方が使う対象なので、フォルダの名前（`UpperBound`）と中身が合っていない。C5（置き場所）の一例。
+- **E8　共役の型が二通りある。**`σ : ℂ ≃+* ℂ`（103 か所）と `σ : ℂ →+* ℂ`（31 か所）。D1 の (a)（埋め込みと同型）と同じ種類の話が、無限素点の側にもある。そろえるか、関係を主張にするか。
+- **E9　データの尺度が、自然数、実数、対数の三通りで持たれている。**`natX`・`natX₁`・`natB`、`logX`・`logX₁`・`logB`、条件 `exp_logX` など、それに `x`・`b`（実数）と `cast_natB` など。C1 の一部。
+- **E10　ひねりの型が三段ある。**`TameChar`（穏やかな指標）、`Twist`（法のすべての素点で分岐）、`MFoldTwist`（m 乗まで分岐）。べきの取り方も `TameChar.pow`、`MFoldTwist.powTwist`、`toAutChar ^` の三通り。指標の型も `AutChar`（U(1) の指標）と `HeckeChar`（イデールの指標）がある。使い分けの理由は主張から読めるが、関係を示す説明が要る。
+- **E11　三角形のもう一本の鎖の役割が、名前から分からない。**旗 `z = true` の鎖（ひねり無し、塊の長さ t − 1、Y_0 に直線を足した空間から始まる）。E4 と合わせて。
+
+**コードの実装に関わるもの**
+
+- **F1　docstring に、書き換えの経過の注記が残っている。**「Rewritten from …」「Rewritten using …」が、`New` に 1,062 か所、`Lib` に 196 か所。数学の説明ではない。監視の差分の道具が、名前の付け替え先を読むのに使っているので、書き換えが落ち着いたら消す。
+- **F2　docstring が無い、または名前を繰り返すだけのもの。**`New` の公開の定理 8,670 個のうち 1,215 個、定義 3,024 個のうち 579 個に docstring が無い。名前を繰り返すだけのもの（「heckeMainIndices in `heckeValueRatioFactors`.」の形）が 5 個。
+- **F3　証明の技術的な回避策。**`seal` が 136 か所、`set_option backward.isDefEq.respectTransparency false` が 32 か所、`maxHeartbeats` が 6 か所。定義の展開が重い所の印。
+- **F4　名前空間が、Lib と New の区別になっていない。**`Lib` のモジュールの公開の宣言 18,027 個のうち 17,799 個が、名前空間 `New` にある。名前から、一般の理論（Lib）か、この証明のためのもの（New）かが分からない。
+- **F5　`choose` で作る定義。**`New` に、値が直接 `.choose` の定義が 6 個、`.choose` などの出現が 86 か所。`Lib` に 175 か所。案 1（監視の側で進行中）の残り。
+- **F6　大きさ。**1,500 行を超えるファイルは `New` に 1 個（`BottomOfTower.lean`、1,592 行）。一番長い証明は 161 行。ここは問題が小さい。
+- **F7　前に記録した案で、まだ残っているもの。**案 2（`finrank_rows_ne_zero` を filling 定理を使わずに示す）、案 3（フォルダを層にする）、案 4（要らない import を外す）。
+
+**見ていない所**
+
+走査は名前と文字列の形によるもので、定義の中身が重複しているか（たとえば同じ式が別の名前で何度も定義されていないか）、補題が重複していないか、は機械では見ていない。`Lib` の中の数学（一般の理論の述べ方）も、この洗い出しでは見ていない。
+
 ### メインの側で直したこと（コードではなく、道具）
 
 - `summarize_decls.fold_parents`：private な補題（`_private.<モジュール>.0.New.Data.…`）を、名前空間の親の構造体（`New.Data`）に寄せて数えていた誤りを直した。`snap-20261129-5` で、`Data` の名前空間に Spanning の側の private な補題が増えて、閉包が約 1,200 個ふくらんで見えたことで気づいた。コードの依存が増えたのではない。
