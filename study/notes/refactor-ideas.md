@@ -406,6 +406,49 @@ jet の評価 ──→ 下界の体積の比（テータ持ち上げ）──�
 
 走査は名前と文字列の形によるもので、定義の中身が重複しているか（たとえば同じ式が別の名前で何度も定義されていないか）、補題が重複していないか、は機械では見ていない。`Lib` の中の数学（一般の理論の述べ方）も、この洗い出しでは見ていない。
 
+### F. 洗い出しの続き（2026-11-30）：道具による重複の検査と、フォルダごとの読み取り
+
+E の「見ていない所」を埋めるために、(1) 式の指紋で重複を機械的に調べ、(2) フォルダごとにサブエージェント（Claude）にコードを読ませた。`Lib` は対象外。書いたのは Claude。どれも候補で、やるかどうかは決めていない。
+
+**(1) 道具による検査**（`study/tools/dup_fingerprints.lean`、`dup_decls.py`。結果は `study/data/grh-snapshot/dup-decls.md`）
+
+`New` の定理 8,137 個、定義 2,483 個について、式が一字一句同じものを探した。文字どおりの重複は、ごく少ない。
+
+- 主張の式が同じ定理が 3 組：`CriticalPair.L_mul_inv` と `L_inv_mul`、`targetParameter_k_sub_one_add` と `targetParameter_sub_one_add`、`realFrameGram_eq_conjTranspose_mul` と `realFrameGram_eq`。どれも別のファイルにある。
+- 型も値も同じ定義が 1 組：`triangleAdjointSquareFactor` と `weightedChainStepFactor`。
+- ほかの定義の別名でしかない定義：`divisibilityError`（= `allowedLoss`）。
+- この検査で分かるのは、式が同じ重複だけである。同じ量を別の書き方で定義しているものは、拾えない。
+
+**(2) フォルダごとの読み取り**（報告の全文は `study/notes/refactor-survey/` の五つのファイル）
+
+| 報告 | 対象 | 候補の数 | 候補のほかに出したもの |
+|---|---|---:|---|
+| `reduction-derivatives.md` | Reduction、Derivatives（40 ファイル。全部を、証明を落とした抜き書きで読んだ） | 25 | — |
+| `upperbound.md` | UpperBound（55 ファイル。Objects、Size、Divisibility が中心。Seesaw、Kernels、ElementaryDivisors はほぼ読んでいない） | 25 | 重さとパラメータ 19 個の関係の表 |
+| `determinant-onelift.md` | Determinant、OneLift（57 ファイル。冒頭は全部、主張は鎖・ひねり・L 値の側が中心。Exchange、FalseLifts はほぼ読んでいない） | 25 | 定数と正規化の因子 30 個の表、三角形のもう一本の鎖の使われ方 |
+| `congruences.md` | Congruences（54 ファイル。出口の側が中心。Lifting、FirstOrder の内部はほぼ読んでいない） | 23 | 述語の含み合いの表、p 進との行き来の整理 |
+| `spanning.md` | Spanning（91 ファイル。冒頭は全部、定義は主な構造体。証明は読んでいない） | 25 | フォルダ全体の筋のまとめ |
+
+各報告は、候補ごとに「コードを読んで確かめた」か「名前や docstring からの推測」かを書いている。読んでいない範囲も、各報告の末尾にある。**報告は Claude のサブエージェントの出力で、メインのチャットが一つずつ確かめ直したものではない。**使う前に、該当の定義を見て確かめること。
+
+**五つの報告に共通して現れた型**
+
+- **F1　具体的な数の直書き**（`mainproof` の検討の章、D2、E6）。どのフォルダでも一番多い。同じ値が別の意味で使われている例（`x^60`：係数の大きさと、ヤング図形の列の数の誤差）、段ごとに積み上がる例（`x^99` → `x^200` → `x^201` → `x^202`、`exp(f m b log²b)` の 1 倍・2 倍・3 倍）、誤差の単位があるのに使われていない例（`errorUnit`）が挙がった。出どころの推測もある：`x^42` は (4m+1)·r^8 を押さえる数、`Fin 6` は二乗の和が 0 になる p 進整数の個数、`10·m·x₁` は分岐する組 5m 個 × 2 乗。
+- **F2　定数が名無しのまま `∃` で出てくる**（下界の側に多い）。鎖の行列式の分解は、ほぼ同じ主張が 4 本あり、指数 e が毎回 `∃` なので、同じ数だと主張から分からない。`HasAbsUpToNormPower` は定数と指数を存在の中に隠し、指数を後から対数で復元している。C7（高さ）と同じ型。
+- **F3　真偽値・符号・`Option` で場合を選ぶ**（E4 の続き）。旗 `z`（二つの格子。ここからひねり、指数、塊の長さ、始まりの階数など 7 つが決まる）、辺の種類の旗 `c`、`FullOrCut`、`Option ℤˣ`（三回の交換）、`HasLogBound` の上界か下界かの旗、`CongruenceChoice`（`ℕ → Bool` が四つ）、`idOrConjInv`（Congruences に 109 回）、素数の種類（惰性か分岐か。小さい非分解・例外的・レベル N の四つの場合分けが三つの定義に別々に書かれている）。
+- **F4　構造体に、証明用のデータ・ほかから決まる量・結論が入っている**（C1 と同じ型）。`Filling`（42 フィールド、うち大きさの条件 19）、`BesselSystem`（`deg` と `bandLimit`）、`LinkSplitting`（結論の不等式がフィールド）、`IsComparisonOperator`（大きさの上界がフィールド）、`IsMainPair`（試験形式のための添字の型が入っている）、`SelmerDatum`（20 フィールド）、データの構造体が四つあること。
+- **F5　同じ対象が、別の名前で何度も定義されている**（E1 の続き）。X_j の重さの二系統（`columnCount`・`lastEntry` と、`paramX`・`weightX`・`liftDiagram`。後者はファイルの外で使われない）、枠の一次形式（五つ）、セルマー群と長さの上界（層ごと）、U(1) からの持ち上げのノルムの定数（三回）、「射影の分母を払う」（`ClearsProjection` と `DenominatorLe`。二つの報告が独立に指摘）、L 値の比（`lRatioProd` と `ratio`）、`logLevelTarget` と `logLevelMin`、ポアンカレ写像（五段）。
+- **F6　同じ語が、別の意味で使われている**（E2 の続き）。weight（少なくとも六つ）、gauge、near、stable、cut、flat、`twistFactor`、`resolutionVectors`、`trivialLift`、β、loss。記号もファイルごとに違う（`liftWeight` が κ_j と w_j、`gap` が Δ と h）。
+- **F7　存在を、「最小の添字（無ければ 0）」や `_spec` の束に置き換えた跡**（案 1 の書き換えの副作用）。数学の条件は「ある j で…」なのに、定義は最小の j を取り、無いときは意味のない値になる。主張は `let … ; A ∧ B ∧ C` の形で束ねてある（E5）。
+- **F8　数の型の行き来**。同じ種類の量が `ℕ`・`NNReal`・`ENNReal`・`ℝ` を行き来する（Congruences）、同じ数が複素数と自然数で二度定義され、切り捨てで戻す（Derivatives の枠の長さ）。
+
+**これまでの議論に効く、新しく分かったこと**（報告による。メインは確かめ直していない）
+
+- 三角形のもう一本の鎖（旗 `z = true`）は、行列式の公式には入らない。補助の形式を、正定値の空間から Y_0 へ運ぶ道の前半として使われる（定理 C で、族を基底に補うため）。
+- 重さとパラメータの基本は、`weight`、`halfGap`、`k`、`t`、`a`、a-place の集合だけで、ほかは全部そこから決まる（E3 への答え）。
+- 出口の述語（`IsRegularFamily` など）は、同型 ℂ ≅ ℚ̄_ℓ の順方向しか使っていない。逆写像が本当に要るのは、ℓ 進の側で作ったひねりや作用素を複素数の側に戻す所で、埋め込みだけで足りそうな所もある（D1 の (a) の材料）。
+- 「短い行」の条件（κ ≤ l ≤ κ + x^42）は、すでに `IsNearWeights` という構造体になっているが、④ の仮定は同じ条件を直に書いている（D2 の出発点）。
+
 ### メインの側で直したこと（コードではなく、道具）
 
 - `summarize_decls.fold_parents`：private な補題（`_private.<モジュール>.0.New.Data.…`）を、名前空間の親の構造体（`New.Data`）に寄せて数えていた誤りを直した。`snap-20261129-5` で、`Data` の名前空間に Spanning の側の private な補題が増えて、閉包が約 1,200 個ふくらんで見えたことで気づいた。コードの依存が増えたのではない。
