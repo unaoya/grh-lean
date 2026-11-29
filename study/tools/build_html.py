@@ -260,6 +260,7 @@ def main(datadir, outdir):
         lower2e4_md=rd("data", ed, "lower-to-e4.md"),
         lower2e1_md=rd("data", ed, "lower-to-e1.md"),
         quantities_md=rd("data", ed, "quantities.md"),
+        dataroles_md=rd("data", ed, "data-roles.md"),
         cinputs_md=rd("data", ed, "c-inputs.md"),
         singleinputs_md=rd("data", ed, "single-inputs.md"),
         costinputs_md=rd("data", ed, "cost-inputs.md"),
@@ -825,6 +826,18 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>上界と下界の両方が使う補題は、二つだけ</b>：<code>jetSize_le_add</code>（行の長さがずれたときの s<sub>∞</sub>）と <code>primeSum_eq_sum_localPrimeSum</code>（s<sub>fin</sub> を素数ごとに分ける）。量そのものの定義のほかには、上界と下界は、量についての事実をほとんど共有していない。</li>
 </ul>
 <div class="md">{md_block(c['quantities_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="dataroles"><h2>データ D の成分は、何のためにあるか</h2>
+<p class="lead">主不等式は「任意の許容されるデータ D について」の主張で、D は 40 個ほどの成分（尺度、本数と階数、体、素点の集合、重さ、レベルの素数と、それらの間の条件）を持つ構造体である（<code>New.Data</code>、<code>New/Reduction/Data/AdmissibleData.lean</code>）。成分ごとに、直接使う宣言の数、フォルダごとの数、jet の評価と主な定理の閉包に入るかを数えた {TAG['der']}（<code>study/tools/decl_usage.py</code>）。「役割」は、定義の注釈と、使う宣言の名前・主張を見て書いた注記である（<code>study/tools/data-roles.json</code>）。{TAG['ai']} の所は推測を含む。</p>
+<ul class="how">
+<li><b>成分は、使われ方で三種類に分かれる</b>。(1) どこにでも現れるもの：体 E、無限素点 Φ、本数 m、階数 r・k・t。対象の型そのものに入っている。(2) 特定の場所でだけ働くもの：a-place とレベル N は上界、b-place の疎さは ④ と良いひねりの存在、など。(3) 条件：尺度の不等式や合同条件。直接使う宣言は数個で、フォルダ <code>Reduction/Data</code> の中で使いやすい形に直してから全体に配る。</li>
+<li><b>a-place とレベル N は、上界のためにある</b>。a-place は長い行を置く素点で、rem の和の範囲。N は、長い行の大きさの超過を打ち消す大きさに選んである。π<sub>N</sub> と a-place は、② と ④ の閉包に入らない。</li>
+<li><b>b-place には、条件が三つ付いている</b>：類が −1 mod q₀、疎である、十分多い。それぞれ使い手が違う。類が −1 であることから、rem の式に算術級数（法 q₀）の素数の和が出る。疎であることは、④ と良いひねりの存在の二か所でだけ使う。十分多いことは、main が大きいことと、主不等式の後の片側評価で使う。</li>
+<li><b>jet の評価 ① と ③ は、データ D を使わない</b>。閉包に入るのはパラメータ P（q₀、d、K）だけで、D の成分は一つも入らない。① と ③ は一般の重さと階数についての主張で、D の重さ（図形）に当てはめるのは上界の章の側である。② と ④ は、D の言葉（組、短い行の範囲）で述べてある。</li>
+<li><b>尺度は、対数の形で使う宣言の方が多い</b>。尺度の間の不等式を、対数の一次式の比較として処理する仕組み（<code>HasLogBound</code>）を通すためで、数学の中身ではなく、書き方の都合である。</li>
+</ul>
+<div class="md">{md_block(c['dataroles_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="lower2e24"><h2>下界 C と ②・④ の間</h2>
