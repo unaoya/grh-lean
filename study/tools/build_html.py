@@ -825,6 +825,23 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>rem が現れるのは、上界の側の四つの定理と、主不等式、rem を素数の和の誤差で書く等式（<code>totalRemainder_eq</code>）だけ</b>。最後の等式は主不等式の証明には入らず、主不等式から GRH への側で使う。</li>
 <li><b>上界と下界の両方が使う補題は、二つだけ</b>：<code>jetSize_le_add</code>（行の長さがずれたときの s<sub>∞</sub>）と <code>primeSum_eq_sum_localPrimeSum</code>（s<sub>fin</sub> を素数ごとに分ける）。量そのものの定義のほかには、上界と下界は、量についての事実をほとんど共有していない。</li>
 </ul>
+<h3>s<sub>∞</sub> を「jet の大きさ」と呼ぶ理由と、Ω の出どころ</h3>
+<ul class="how">
+<li><b>定義の式に jet は出てこない</b>：s<sub>∞</sub>(j) = log j! + j·log(M/Ω)。名前は、この式が何の大きさを表すかから来ている（Lean の主張で確かめた）。</li>
+<li><b>jet の尺度</b>：テータ関数のテイラー級数を、変数を c₀ = π̄<sub>M</sub>·jetScale 倍して取る。|c₀|² = M/Ω（<code>norm_conj_piMBar_mul_jetScale_sq</code>）。</li>
+<li><b>階数 l の jet の大きさ</b>：① は、階数 l の jet の共役のノルムの二乗が、定数倍を除いて l!·(M/Ω)<sup>l</sup> = exp(s<sub>∞</sub>(l)) 以下であることを言う。l! は l 回の微分から、(M/Ω)<sup>l</sup> は変数の尺度から出る。② は、持ち上げのノルムについては等式であることを言う。上界で、持ち上げ一本の核の大きさの指数が、行の長さについての s<sub>∞</sub> の和（<code>rowSizeSum</code>）になるのは、このため。</li>
+<li><b>Ω は CM 楕円曲線の周期から来る</b>：jetScale = （周期の因子）·√(2π/√d)/Ω₀ で、Ω₀ は K に虚数乗法を持つ楕円曲線の周期（<code>cmPeriod</code>）。|jetScale|² = 1/Ω が、どの共役についても成り立つ（<code>norm_jetScale_sq</code>）。値を与えるのは Chowla–Selberg の公式（<code>CMLattice.chowla_selberg</code>）：共役した CM 格子の面積は、p 進の単数倍を除いて π·exp(γ − Re L′/L(1, χ<sub>K</sub>))·2π/√d。</li>
+<li><b>記号</b>：γ はオイラーの定数。rd<sub>E</sub> は E の根判別式（root discriminant）|d<sub>E</sub>|<sup>1/[E:ℚ]</sup>（Mathlib の <code>NumberField.rootDiscr</code>）。{TAG['ai']} 公式の √d が Ω で rd<sub>E</sub> に替わるのは、真空を E の上で正規化する因子（<code>vacuumRoot</code>）のためと読めるが、確かめていない。</li>
+<li><b>同じ定数が s<sub>main</sub> にもある</b>：c₁ = −1 − (γ − Re L′/L(1, χ<sub>K</sub>))（<code>re_logDerivMean_one</code>）。s<sub>∞</sub>(a) − s<sub>main</sub> でこの定数が打ち消し、a·( log w̄ + log(M·rd<sub>E</sub>/2π) ) 程度が残る（<code>jetSize_sub_mainPrimeSum_le</code>）。残りを打ち消すのがレベル N。無限素点の側の定数（周期）と、有限素点の側の定数（素数の和の主要部）が、同じ L′/L(1, χ<sub>K</sub>) で書けている。</li>
+</ul>
+<h3>行とヤング図形：量の評価のどこに出るか</h3>
+<ul class="how">
+<li><b>ヤング図形は、無限素点ごとに一つ</b>。保型形式の重さ（値の空間の表現）を、素点 τ ごとに図形を一つ与えて決める。「素点 τ の行」は、τ の図形の中の行のこと。行の長さが、その素点で取る jet の微分の階数になる。</li>
+<li><b>図形はデータから一つに決まる</b>（図形 c、<code>columnCount</code>）。列の高さは 1、k、n₁、n₂、… だけ。高さ 1 の列は a-place にだけ a 本あり、これが<b>長い行</b>（長さ a）。高さ k の列が、長さ約 w(τ) の<b>短い行</b>を作り、各素点に約 k 本ある。短い行の長さは素点の重さ w(τ) で決まり、長い行の長さは尺度 a = x·b そのもの。この図形は、鎖のどの段でも持ち上げの重さの条件を満たす（<code>isLiftWeight_columnCount</code>）。列の本数がなぜその値なのかは、読んでいない。</li>
+<li><b>大きさ（上界）</b>：核一本の大きさの指数は、図形の行についての s<sub>∞</sub>(行の長さ) の和。足すと、長い行から #Φ<sub>a</sub>·s<sub>∞</sub>(a)、短い行から k·Σ<sub>τ</sub> s<sub>∞</sub>(w(τ)) が出る（<code>sum_range_jetSize_add_eq</code>、<code>chainSize</code>）。main = m·k·dir の k は、短い行の本数である。</li>
+<li><b>整除性（上界）</b>：③ の予測される整除性は図形の言葉で書かれていて、それを素数の和 s<sub>fin</sub> に直す（<code>le_divisibilityBound</code>、<code>two_mul_sum_gain_mul_log</code>）。</li>
+<li><b>下界</b>：主な組の持ち上げは、各素点で行が一本だけの図形（対称冪）で、長さは w(τ) 以上 w(τ) + x<sup>42</sup> 以下。長い行は無い。だから下界には rem も s<sub>main</sub> も現れない。</li>
+</ul>
 <div class="md">{md_block(c['quantities_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
