@@ -1959,7 +1959,21 @@ $s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSi
 \item \textbf{途中は、足しているだけである。}途中で使う高さの計算は、積と冪（\lean{HeightLe.mul}、\lean{HeightLe.pow}）で、掛ける数 $H$ どうしを掛け、$h_\infty$ どうし、$h_l$ どうしを足す。無限素点の分と有限素点の分が、途中で入れ替わることは無い。だから、数学としては、$h_\infty$ と $(h_l)_l$ を分けたまま最後まで運び、最後に足すことができる。
 \item \textbf{ただし、上界のように「同じ数の大きさと整除性」と分けることはできない。}下界の因子は、$\iota$ ごとに違う数である（素数ごとに違うひねり $\theta(\iota)$ を使うから）。族 $(y_\iota)$ には「無限素点での大きさ」が無い。無限素点の情報を持つのは、$\iota$ によらない掛ける数 $H$ だけである。分けて持てるのは「$y$ の大きさと $y$ の整除性」ではなく、「$H$ の大きさ $h_\infty$」と「$H y_\iota$ の分母 $h_l$」である。
 \end{itemize}
-\interp Lean の定義 \lean{HeightLe} は、$h_\infty$ と $h_l$ を存在の中に入れて、和 $c$ だけを外に出している。そのため、主張を読んでも、$c$ のうちどれだけが無限素点の分（$s_\infty$）で、どれだけが有限素点の分（$s_{\mathrm{fin}}$）かは見えない。$h_\infty$ と $(h_l)_l$ を引数に出した形に書き換えれば、下界でも $s_\infty$ と $s_p$ が別々に見えるようになるはずである（リファクタリングの候補）。実際の証明で、$h_\infty$ がちょうど $s_\infty$ の側、$h_l$ がちょうど $s_p$ の側に対応しているかは、因子 $\|\varphi_1\|^2$ については上のとおり確かめたが、ほかの因子については確かめていない。
+\interp Lean の定義 \lean{HeightLe} は、$h_\infty$ と $h_l$ を存在の中に入れて、和 $c$ だけを外に出している。そのため、主張を読んでも、$c$ のうちどれだけが無限素点の分（$s_\infty$）で、どれだけが有限素点の分（$s_{\mathrm{fin}}$）かは見えない。$h_\infty$ と $(h_l)_l$ を引数に出した形に書き換えれば、下界でも $s_\infty$ と $s_p$ が別々に見えるようになるはずである（リファクタリングの候補）。
+
+\textbf{実際の証明での割り振り。}主な組の比（\lean{heightLe_inv_ratio}）の証明では、高さを作るときに、掛ける数 $H$、無限素点の分 $\alpha = h_\infty$、有限素点の分 $e_l = h_l\log l$ を、はっきり指定している（\lean{HeightLe.of_mul_le}）。四つの因子のうち、主な量が入る二つは、次のとおりである。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+因子 & 掛ける数 $H$ & 無限素点の分 $h_\infty$ & 有限素点の分 $h_l\log l$ \\
+\midrule
+ひねらない持ち上げのノルム $\|\varphi_1\|^2$ & 整な数$/\|\varphi_1\|^2$ & $\text{予算} - \sum_\tau s_\infty(w(\tau))$ & $0$ \\
+試験形式との内積（の逆） & $c_0\bar c_0$ & $2\cdot\text{予算}$ & $2\,S_l\log l$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\sum_l 2\,S_l\log l \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（\lean{sum_localPrimeSumTotal_mul_log_le}）。つまり、\textbf{$s_\infty$ は一つ目の因子の無限素点の分にだけ、$s_{\mathrm{fin}}$ は試験形式の因子の有限素点の分にだけ}入っている。証明の中では、二つは混ざっていない。混ざるのは、高さ \lean{HeightLe} の主張にした時（和だけを外に出す時）である。
 
 \subsection{下界に長い行が無いこと}\label{sec:nolongrow}
 
@@ -1968,7 +1982,19 @@ $s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSi
 \item \textbf{目標のパラメータに、$a$ は入っていない。}$\varsigma_\tau$（定義~\ref{def:descentpair}）は、$k$ と、ずらした重さ $\kappa_s = w(\tau) + (s + \frac12)\Delta$ だけでできている。
 \item \textbf{$a$ は、源の保型形式の重さにだけ入っている。}高さ $1$ の列の本数は $c_\tau(1) = a_\tau$（a-place で $a$、ほかで $0$。\lean{columnCount_one}、\lean{firstRowExcess}）で、これは上の鎖の出発点 $X_0$ の上の形式の重さである。
 \end{itemize}
-\interp 長い行は、目標の保型形式（$Y_0$ の上）の性質ではなく、上界を作るために選んだ源の保型形式（$X_0$ の上）の重さの自由度である、と読める。だから下界には現れない。$X_0$ の重さの $a$ が、シーソーを通して $Y$ の側でどう見えるのかは、まだ読んでいない。
+
+\textbf{二つのパラメータを並べる。}源の空間 $X_0$（階数 $k$、定値）と、目標の空間 $Y_0$（階数 $r$、定値でない）の、素点 $\tau$ でのハリッシュ＝チャンドラ・パラメータは、Lean では次のように定義されている（\lean{paramX}、\lean{targetParameter}。$[n]$ は、$(\frac{n-1}{2}, \frac{n-3}{2}, \dots, \frac{1-n}{2})$）。
+\begin{align*}
+  \lambda^X_\tau &= [k] + (a_\tau, 0, \dots, 0) = \Bigl(\tfrac{k-1}{2} + a_\tau,\ \tfrac{k-3}{2},\ \dots,\ \tfrac{1-k}{2}\Bigr), \\
+  \lambda^Y_\tau &= \bigl([k-1]\ ;\ -\kappa_{1/2},\ -\kappa_{3/2},\ \dots\bigr) = \Bigl(\tfrac{k}{2} - 1,\ \tfrac k2 - 2,\ \dots,\ 1 - \tfrac k2\ ;\ -\kappa_{1/2},\ \dots\Bigr) .
+\end{align*}
+$a_\tau$ は、$\lambda^X$ の\textbf{一番上の成分にだけ}足されている。$X_0$ の上の形式の値の空間は、$k$ 次元の空間の、次数 $a_\tau$ 以下の対称冪にあたる（\lean{card_besselSystem_le_add_pow} の注釈）。
+
+\interp $\lambda^Y$ の最初の $k - 1$ 個 $[k-1]$ は、$\lambda^X$ の $[k]$ の成分の間に、互い違いに入る：
+\[
+  \tfrac{k-1}{2} + a_\tau \;>\; \tfrac k2 - 1 \;>\; \tfrac{k-3}{2} \;>\; \tfrac k2 - 2 \;>\; \cdots \;>\; 1 - \tfrac k2 \;>\; \tfrac{1-k}{2} .
+\]
+この互い違いの条件は、$\lambda^X$ の一番上の成分を、上からは縛らない。だから、一番上の成分はいくらでも大きくできて、その自由度が $a_\tau$ である、と読める。部分群 $U(X_0) \subset U(Y_0)$ への制限（ベッセル周期。\ref{sec:bessel}）で、どの表現が現れるかを決める分岐則（Gan--Gross--Prasad の型の条件）にあたると思われる。長い行は、目標の保型形式（$Y_0$ の上）の性質ではなく、それを測るために選ぶ源の保型形式（$X_0$ の上）の重さの自由度で、a-place でだけ $a$、ほかで $0$ と選んである（\lean{firstRowExcess}）。だから下界には現れない。互い違いの条件そのものを述べた Lean の宣言は、$\lambda^X$ と $\lambda^Y$ については見つけていない（鎖の先の節点 $(m, m)$ については \lean{gridParam_interlace} がある）。
 
 \subsection{なぜ、長い行が誤差項になるか}
 
