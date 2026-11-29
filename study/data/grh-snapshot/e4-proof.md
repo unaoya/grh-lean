@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 730（定理 569、行数の合計 7755）、Lib の宣言 3275、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`OneLift.ComparisonOperator.ExchangeData`、`OneLift.ComparisonOperator.ThreeExchanges`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Objects.Columns`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Size.ShortColumns`。
+根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 763（定理 573、行数の合計 7911）、Lib の宣言 3275、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`OneLift.ComparisonOperator.ExchangeData`、`OneLift.ComparisonOperator.ThreeExchanges`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Objects.Columns`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Size.ShortColumns`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -26,34 +26,34 @@ flowchart TD
     d12["norm_coeff_pow_taylorVia_translatedX_lt_one"]
   end
   subgraph s5["ThetaProducts：Partners of places and couplings"]
-    d34["norm_conj_pow_sub_partner_le"]
-    d37["norm_pow_sub_conj_partner_le"]
+    d33["norm_conj_pow_sub_partner_le"]
+    d36["norm_pow_sub_conj_partner_le"]
     d38["piPrimeInt_dvd_sum_linearSeries_sub_coupling"]
   end
   subgraph s6["ThetaProducts：The normal form of products of theta functions"]
     d14["rescale_thetaProd_eq_mul_expSubst"]
-    d30["exists_hasNormalForm"]
-    d43["dvd_sum_subst_sub_couplingSum"]
+    d29["exists_hasNormalForm"]
+    d44["dvd_sum_subst_sub_couplingSum"]
   end
   subgraph s7["BoundAttained：準備"]
     d15["Data.exists_integral_isThetaFunction_twelveTaylor_eq"]
     d16["Data.exists_le_norm_coeff_indicatorDatum"]
     d17["Data.exists_norm_le_norm_indicatorDatum"]
     d18[["Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"]]
-    d23["Data.norm_map_mul_intVacuum_le"]
+    d22["Data.norm_map_mul_intVacuum_le"]
   end
   subgraph s8["Cases：The valuation bound on twelve copies"]
-    d20["Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add"]
-    d21["Data.leastValLE_twelve_localPrimeSumTotal_of_le"]
-    d22["Data.leastValLE_twelve_of_lt"]
-    d24["Data.padicValNat_factorial_sub_min_le"]
-    d25["Data.powerDegree_add_partnerDegree_le_of_isNearPair"]
+    d19["Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add"]
+    d20["Data.leastValLE_twelve_localPrimeSumTotal_of_le"]
+    d21["Data.leastValLE_twelve_of_lt"]
+    d23["Data.padicValNat_factorial_sub_min_le"]
+    d24["Data.powerDegree_add_partnerDegree_le_of_isNearPair"]
   end
   subgraph s9["Couplings：The coefficient of a product of couplings in a product of copies"]
     d9["leastValLE_partnerDegree_of_isCouplingFamily"]
     d10["leastValLE_six_of_isCouplingFamily"]
-    d26["IsCouplingFamily.norm_coeff_pairExponent"]
-    d27["IsCouplingFamily.norm_coeff_powerDegree"]
+    d25["IsCouplingFamily.norm_coeff_pairExponent"]
+    d26["IsCouplingFamily.norm_coeff_powerDegree"]
   end
   subgraph s10["LeastValuation：Least valuations of coefficients of theta products"]
     d8["leastValLE_of_unit_coefficients"]
@@ -61,30 +61,31 @@ flowchart TD
     d13["prod_rescale_theta_mem"]
   end
   subgraph s11["OneCurve：準備"]
-    d44["exists_monomial_max_norm_coeff"]
-    d45["pow_le_of_submultiplicative"]
+    d45["exists_monomial_max_norm_coeff"]
+    d46["pow_le_of_submultiplicative"]
   end
   subgraph s12["IntegralVacuum：The integral vacuum in rank one"]
-    d39["vacuumBoundConst_spec"]
+    d40["vacuumBoundConst_spec"]
   end
   subgraph s13["ShortVectors：準備"]
-    d19["Data.exists_short_isTightFrame_coprime"]
-    d28["IsTightFrame.replace_pairs"]
-    d32["exists_isTightFrame_factor_eq_add"]
+    d27["IsTightFrame.pairedFrameLength_spec"]
+    d32["frameCopies_spec"]
+    d37["pairedOrbitVector_spec"]
+    d39["unitLinearVector_spec"]
   end
   subgraph s14["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
-    d33["exists_norm_adeleExtension_alpha_mul_eq_one"]
-    d35["norm_iota_periodFactor_eq_one"]
-    d36["norm_iota_vacuumRoot"]
+    d31["exists_norm_adeleExtension_alpha_mul_eq_one"]
+    d34["norm_iota_periodFactor_eq_one"]
+    d35["norm_iota_vacuumRoot"]
   end
   subgraph s15["TightFrames：Jet series as Taylor series along lines"]
-    d40["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d41["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d42["Space.taylor_line_eq_subst_jetSeries"]
+    d41["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d42["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d43["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s16["TightFrames：Vectors built from sections along a tight frame"]
-    d29["IsResolutionProduct.norm_iota_apply_le_one"]
-    d31["exists_isResolutionProduct_of_isTightFrame"]
+    d28["IsResolutionProduct.norm_iota_apply_le_one"]
+    d30["exists_isResolutionProduct_of_isTightFrame"]
   end
   d0 --> d3
   d0 --> d12
@@ -96,54 +97,55 @@ flowchart TD
   d6 --> d4
   d7 --> d6
   d8 --> d13
-  d8 --> d44
   d8 --> d45
+  d8 --> d46
   d9 --> d13
-  d9 --> d26
+  d9 --> d25
   d10 --> d9
-  d15 --> d31
-  d15 --> d41
+  d15 --> d30
+  d15 --> d42
   d16 --> d15
   d16 --> d17
-  d16 --> d39
-  d16 --> d44
+  d16 --> d40
+  d16 --> d45
   d18 --> d16
-  d18 --> d19
+  d18 --> d20
   d18 --> d21
   d18 --> d22
-  d18 --> d23
-  d19 --> d32
-  d19 --> d36
-  d21 --> d8
+  d18 --> d32
+  d18 --> d37
+  d18 --> d39
+  d20 --> d8
+  d20 --> d10
+  d20 --> d19
+  d20 --> d24
+  d20 --> d29
+  d20 --> d34
   d21 --> d10
-  d21 --> d20
-  d21 --> d25
-  d21 --> d30
-  d21 --> d35
-  d22 --> d10
-  d22 --> d11
-  d22 --> d24
-  d22 --> d30
-  d22 --> d35
-  d23 --> d39
-  d26 --> d27
-  d30 --> d2
-  d30 --> d14
-  d30 --> d38
-  d30 --> d43
-  d31 --> d29
-  d32 --> d28
-  d34 --> d37
-  d35 --> d33
-  d35 --> d36
-  d38 --> d34
-  d39 --> d31
-  d39 --> d41
-  d41 --> d42
-  d42 --> d40
+  d21 --> d11
+  d21 --> d23
+  d21 --> d29
+  d21 --> d34
+  d22 --> d40
+  d25 --> d26
+  d29 --> d2
+  d29 --> d14
+  d29 --> d38
+  d29 --> d44
+  d30 --> d28
+  d33 --> d36
+  d34 --> d31
+  d34 --> d35
+  d37 --> d27
+  d38 --> d33
+  d39 --> d35
+  d40 --> d30
+  d40 --> d42
+  d42 --> d43
+  d43 --> d41
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 684 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 716 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -166,7 +168,7 @@ flowchart TD
 | `Data.exists_norm_le_norm_indicatorDatum` | Derivatives.Sharpness.BoundAttained:220 | thm | 55 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
 | `Data.exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | thm | 50 | Reduction to the curve. |
 | `Data.norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | thm | 45 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, whose `f = D.f` infinite places form `D.Φ`. |
-| `Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:375 | thm | 73 | Sharpness. |
+| `Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:375 | thm | 77 | Sharpness. |
 | `Data.padicValNat_factorial_sub_min_le` | Derivatives.Sharpness.Cases:345 | thm | 30 | Let `p > D.k` be a prime that is inert in `ℚ(√-d)` and let the degrees `l_τ` lie between the weights `κ(τ) = D.weight τ` and `κ(τ) + D.x ^ 42`. |
 | `Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | Derivatives.Sharpness.Cases:395 | thm | 45 | Comparison with the predicted valuation `S_p = D.localPrimeSumTotal p`, the sum over the places `τ` of `v(π_p) ∑ (κ(τ) / p ^ e - κ(-p ^ e τ))₊` over `e ∈ I_p`, where `κ = D.weight` and `v(π_p)` is `1/2` for `p = d` and `1` otherwise. |
 | `Data.powerDegree_add_partnerDegree_le_of_isNearPair` | Derivatives.Sharpness.Cases:460 | thm | 38 | Let `p ≤ k = D.k` be a prime that does not split in `ℚ(√-d)` and `l` a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`, `x = D.x`. |
@@ -177,22 +179,23 @@ flowchart TD
 | `leastValLE_partnerDegree_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:502 | thm | 74 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
 | `leastValLE_six_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:579 | thm | 52 | Couplings. |
 | `prod_rescale_theta_mem` | Derivatives.Sharpness.LeastValuation:390 | thm | 33 | Let `θ` and `y` be the Taylor series of `C.θ` and `C.translatedY`, read in `ℂ_p` through the place `ιₚ`, for a lattice `C` with multiplication by the integers of `ℚ(√-d)`: `C.θ` is its normalized sigma function translated by the marked poin |
-| `leastValLE_of_unit_coefficients` | Derivatives.Sharpness.LeastValuation:507 | thm | 39 | If one of the forms `μ_j` has unit coefficients, then `val₆(ν) ≤ γ_p ｜ν｜ - v(ν!)`: some coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)` over six copies `z_c` of the variables, with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_ |
-| `leastValLE_zero_of_span` | Derivatives.Sharpness.LeastValuation:547 | thm | 38 | If each coordinate `z_x`, up to a unit `s`, is a combination `∑ a x j • μ_j z` with coefficients in the ring `valRingCp p` of integers of `ℂ_p`, then `val₆(ν) ≤ 0` in every degree `ν`: some coefficient of degree `ν` in some product `∏ (H_c  |
+| `leastValLE_of_unit_coefficients` | Derivatives.Sharpness.LeastValuation:524 | thm | 41 | If one of the forms `μ_j` has unit coefficients, then `val₆(ν) ≤ γ_p ｜ν｜ - v(ν!)`: some coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)` over six copies `z_c` of the variables, with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_ |
+| `leastValLE_zero_of_span` | Derivatives.Sharpness.LeastValuation:566 | thm | 38 | If each coordinate `z_x`, up to a unit `s`, is a combination `∑ a x j • μ_j z` with coefficients in the ring `valRingCp p` of integers of `ℂ_p`, then `val₆(ν) ≤ 0` in every degree `ν`: some coefficient of degree `ν` in some product `∏ (H_c  |
 | `exists_monomial_max_norm_coeff` | Derivatives.Sharpness.OneCurve:45 | thm | 30 | Let the `f i` be finitely many series over `ℂ_p` without constant term (`HasSubst f`), and let `s` be a series. |
 | `pow_le_of_submultiplicative` | Derivatives.Sharpness.OneCurve:84 | thm | 33 | Let `0 < b ≤ 1`, and let `c` be a submultiplicative sequence in `[0, 1]` with `c 0 = 1`. |
 | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:238 | thm | 52 | The fixed vacuum bound admits a nonzero scale in each rank-one space. |
-| `IsTightFrame.replace_pairs` | Derivatives.Vacuum.ShortVectors:92 | thm | 39 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
-| `exists_isTightFrame_factor_eq_add` | Derivatives.Vacuum.ShortVectors:464 | thm | 39 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `Data.exists_short_isTightFrame_coprime` | Derivatives.Vacuum.ShortVectors:752 | thm | 31 | Let `D` be data for the parameters `P` (a `Data P`), with weight `b = D.b` and field `E = D.E = K(ζ)`. |
+| `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:95 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
+| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:524 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `unitLinearVector_spec` | Derivatives.Vacuum.ShortVectors:618 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |
+| `frameCopies_spec` | Derivatives.Vacuum.ShortVectors:664 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
 | `exists_norm_adeleExtension_alpha_mul_eq_one` | Derivatives.Vacuum.TightFrames:159 | thm | 30 | Let `φ : E →+* ℂ_[p]` be an embedding of the CM field `E = P.E s`, and let `adeleExtension φ` be its extension to the finite adeles. |
-| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:264 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
-| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:343 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:438 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:475 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:572 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:749 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:850 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:270 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
+| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:349 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:444 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:481 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:578 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（65）、`Lib.Adelic.Adeles`（62）、`Lib.General.Algebra`（47）、`Lib.General.NumberTheory`（45）、`Lib.CM.Sigma`（41）、`Lib.CM.Integrality`（25）、`Lib.ClassField.Places`（22）、`Lib.Shimura.ComplexTheta`（18）、`Lib.Weil.DualPair`（9）
 
@@ -204,13 +207,13 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダ
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:90 | 9 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:86 | 8 |
-| `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:103 | 7 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:301 | 7 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:432 | 6 |
+| `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:103 | 7 |
 | `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:880 | 6 |
 | `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:168 | 6 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:432 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:105 | 6 |
-| `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:227 | 5 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:106 | 5 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 5 |
+| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:227 | 5 |
 

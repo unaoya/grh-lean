@@ -165,10 +165,10 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `coupling` | Derivatives.Divisibility.NormalForm:40 | def | 4 | The coupling `Γ_e = ∑ z_(τ,i) ^ p ^ e * z_(τ',i)`, summed over all `(τ, i) : Φ × c`, where `τ' = pr e τ` is the partner of `τ`. |
-| `couplingSum` | Derivatives.Divisibility.NormalForm:45 | def | 5 | The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the coupling for the partner rule `pr`. |
-| `HasNormalForm` | Derivatives.Divisibility.NormalForm:51 | def | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:144 | thm | 25 | To prove that `F` has the normal form `F(ϖ z) = W exp (c_ϖ Ξ₀)`, where `W` is integral, `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ₀ = couplingSum S pr l`, it is enough to know the exponent modulo a `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`: it suffices t |
+| `coupling` | Derivatives.Divisibility.NormalForm:39 | def | 4 | The coupling `Γ_e = ∑ z_(τ,i) ^ p ^ e * z_(τ',i)`, summed over all `(τ, i) : Φ × c`, where `τ' = pr e τ` is the partner of `τ`. |
+| `couplingSum` | Derivatives.Divisibility.NormalForm:44 | def | 5 | The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the coupling for the partner rule `pr`. |
+| `HasNormalForm` | Derivatives.Divisibility.NormalForm:50 | def | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:143 | thm | 25 | To prove that `F` has the normal form `F(ϖ z) = W exp (c_ϖ Ξ₀)`, where `W` is integral, `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ₀ = couplingSum S pr l`, it is enough to know the exponent modulo a `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`: it suffices t |
 | `zetaInt` | Derivatives.Field.PrimeDecomposition:86 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
 | `betaKInE` | Derivatives.Field.PrimeDecomposition:96 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
 | `sqrtNegDInE` | Derivatives.Field.PrimeDecomposition:99 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
@@ -220,23 +220,23 @@ flowchart TD
 | `ζ` | Reduction.Data.FieldsAndPlaces:299 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
 | `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（25）、`Lib.CM.FormalGroup`（23）、`Lib.General.Algebra`（21）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（13）、`Lib.CM.Sigma`（7）、`Lib.GLn.SchurModule`（3）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.Cohomology.Etale`（2）
+Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（25）、`Lib.CM.FormalGroup`（23）、`Lib.General.Algebra`（21）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（13）、`Lib.CM.Sigma`（7）、`Lib.CM.GoodReduction`（3）、`Lib.GLn.SchurModule`（3）、`Lib.Cohomology.Etale`（2）、`Lib.CM.Integrality`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:333 | 4 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:90 | 3 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:86 | 3 |
-| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:218 | 2 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 3 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:242 | 2 |
+| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:218 | 2 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:129 | 2 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:98 | 2 |
-| `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
-| `expSubst_add` | Lib.General.Algebra.IntegralPowerSeries:195 | 1 |
-| `QuadField.sqrtNegDInt_sq` | Lib.General.NumberTheory.ImaginaryQuadraticField:239 | 1 |
-| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:168 | 1 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:242 | 2 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 1 |
+| `map_star_CM` | Lib.Adelic.Adeles.Basic:390 | 1 |
+| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:186 | 1 |
+| `coeff_seriesToCp` | Lib.CM.FormalGroup.IntegralParameter:67 | 1 |
 

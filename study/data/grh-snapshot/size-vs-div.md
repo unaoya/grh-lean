@@ -1,18 +1,18 @@
 ## grh-snapshot：上界での大きさの側（①）と整除性の側（③）
 
-大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.ArchimedeanSize:430）。整除性の側：`exists_colengthDvd_gaugeLe_compositeLift`（UpperBound.Divisibility.LocalDivisibility:406）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
+大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.ArchimedeanSize:430）。整除性の側：`exists_colengthDvd_gaugeLe_compositeLift`（UpperBound.Divisibility.LocalDivisibility:403）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
 
 |  | 宣言の数 |
 |---|---:|
 | 大きさの側 | 238 |
-| 整除性の側 | 1131 |
+| 整除性の側 | 1152 |
 | 共有する道具 | 187 |
 | 大きさの側だけ | 51 |
-| 整除性の側だけ | 944 |
+| 整除性の側だけ | 965 |
 
 ### 共有する道具
 
-モジュール：`UpperBound.Objects.Columns`（55）、`UpperBound.Objects.Weights`（49）、`UpperBound.Objects.LiftChains`（22）、`UpperBound.Divisibility.ChainDatumExpansion`（18）、`UpperBound.Objects.LabelsAndIndexTypes`（15）、`UpperBound.Seesaw.AdmissibleCombinations`（12）、`UpperBound.Size.ShortColumns`（4）、`UpperBound.Size.Estimates`（4）、`UpperBound.Objects.LiftLawsModuloN`（3）、`OneLift.ComparisonOperator.ExchangeData`（3）、`OneLift.ComparisonOperator.ThreeExchanges`（1）、`UpperBound.Divisibility.ChainValuation`（1）
+モジュール：`UpperBound.Objects.Columns`（55）、`UpperBound.Objects.Weights`（49）、`UpperBound.Objects.LiftChains`（22）、`UpperBound.Divisibility.ChainDatumExpansion`（18）、`UpperBound.Objects.LabelsAndIndexTypes`（15）、`UpperBound.Seesaw.AdmissibleCombinations`（12）、`UpperBound.Size.Estimates`（4）、`UpperBound.Size.ShortColumns`（4）、`UpperBound.Objects.LiftLawsModuloN`（3）、`OneLift.ComparisonOperator.ExchangeData`（3）、`UpperBound.Divisibility.ChainValuation`（1）、`OneLift.ComparisonOperator.ThreeExchanges`（1）
 
 定義：`BlockIndex`、`BlockIndex.equivSum`、`ChainTensor`、`ChainTensor.IsInvariant`、`FormX`、`GluingClasses`、`InitIndex`、`IsBranchingMap`、`IsChainDatum`、`IsJointlyInvariant`、`IsSplitLevel`、`IsWeakChainDatum`、`RowIndex`、`Seesaw.IsAdmissibleCoeffs`、`Seesaw.IsAdmissibleCombination`、`Seesaw.doubleLiftGluing`、`Seesaw.integralAway`、`Seesaw.poleColumn`、`Seesaw.poleRow`、`Seesaw.translations`、`Seesaw.weightedTranslations`、`SourceForm`、`Translations`、`X`、`Y`、`admissibleTranslations`、`borderU`、`branchExponent`、`branching`、`carrierChar`、`chain`、`chainCombination`、`chainOfTensor`、`chosenEquiv`、`chosenLevel`、`chosenPlace`、`classPoints`、`columnCount`、`columnsY`、`compositeLift`、`firstFactorCharExp`、`firstRowExcess`、`gain`、`gluedDoubleLiftDatum`、`gluedTensor`、`gluedVacuum`、`gluingTuple`、`homX`、`keptColumns`、`kernelProduct`、`lastEntry`、`lastIndexEquiv`、`levelX`、`liftDiagram`、`liftKernel`、`localPrimeSum`、`localPrimeSumTotal`、`mainPairPoint`、`paramX`、`piNPlaces`、`plainTensor`、`residueOverN`、`restrictToY`、`restrictToYOfEq`、`restrictedChain`、`shape`、`smallNonsplitPrimes`、`sortedParamY`、`supportedTranslations`、`tallColumnBoxBound`、`tensorChainEvaluation`、`translateDatum`、`twiceBlockEntry`、`twistedChiMPow`、`twoKernelAction`、`ungluedVacuum`、`weightX`、`weightY`、`ϱ`
 
@@ -20,9 +20,9 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（15）、`UpperBound.Objects.Weights`（9）、`UpperBound.Size.Estimates`（9）、`UpperBound.Size.ClassCount`（5）、`Reduction.Zeros.PrimeError`（4）、`Reduction.PrimeSums`（4）、`UpperBound.Objects.Columns`（2）、`Spanning.RemainingTerms.Box`（1）
+大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（15）、`UpperBound.Size.Estimates`（9）、`UpperBound.Objects.Weights`（9）、`UpperBound.Size.ClassCount`（5）、`Reduction.PrimeSums`（4）、`Reduction.Zeros.PrimeError`（4）、`UpperBound.Objects.Columns`（2）、`UpperBound.Kernels.JetConjugatesAndBounds`（1）
 
-整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.Objects.LiftLawsModuloN`（76）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（75）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`UpperBound.ElementaryDivisors.TwistingData`（51）、`UpperBound.Divisibility.MarkedPrimes`（51）、`UpperBound.Divisibility.HeckeEdges`（48）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（41）、`UpperBound.ElementaryDivisors.DefectCount`（37）、`UpperBound.ElementaryDivisors.Edges`（35）、`UpperBound.ElementaryDivisors.Depth`（35）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（34）
+整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.Objects.LiftLawsModuloN`（76）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（75）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`UpperBound.Divisibility.MarkedPrimes`（54）、`UpperBound.ElementaryDivisors.TwistingData`（51）、`UpperBound.Divisibility.HeckeEdges`（48）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（43）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（41）、`UpperBound.ElementaryDivisors.DefectCount`（37）、`UpperBound.ElementaryDivisors.Depth`（36）、`UpperBound.ElementaryDivisors.Edges`（35）
 
 ### 合流点と、根がどちらの側を使うか
 

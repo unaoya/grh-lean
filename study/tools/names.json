@@ -285,7 +285,11 @@
  },
  "exists_coprime_isTightFrame_sq": {
   "label": "",
-  "name": "New.Parameters.exists_coprime_isTightFrame_sq"
+  "name": "New.Parameters.squareFrameVector_spec",
+  "editions": {
+   "grh": "New.Parameters.exists_coprime_isTightFrame_sq"
+  },
+  "note": "置き換えの候補：squareFrameBase、squareFrameIndex、squareFrameVector、squareFrameVector_spec"
  },
  "exists_finHeisenbergOp_rho_eq_smul": {
   "label": "",

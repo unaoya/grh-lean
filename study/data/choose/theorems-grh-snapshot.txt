@@ -19,7 +19,7 @@ New.Data.shortRows._proof_6
 New.Exchange.ReadsAt.lift._proof_1
 New.Exchange.vacuumFactor._proof_5
 New.Filling.Fits.exists_weylBesselEquiv
-New.Filling.classCutoff._proof_2
+New.Filling.classFixerCutoff._proof_2
 New.Floors.Place.normFiberMeasure._proof_1
 New.Grading.exists_besselGroup_proj
 New.HeckeChar.IsSplitting.autChar._proof_1

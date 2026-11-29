@@ -22,9 +22,9 @@
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
-| `lastPathKernel` | Determinant.AuxiliaryForms.LastPath:636 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
+| `lastPathKernel` | Determinant.AuxiliaryForms.LastPath:656 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:196 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:275 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `Kernel.raises` | UpperBound.Kernels.ThetaLiftGauge:73 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `chainOfTensor` | UpperBound.Objects.Columns:1020 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
 | `liftKernel` | UpperBound.Objects.Columns:878 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
@@ -35,24 +35,24 @@
 | `tensorChainEvaluation` | UpperBound.Objects.LiftChains:161 | Fix `φ` and `g`. |
 | `twoKernelAction` | UpperBound.Objects.LiftChains:154 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：235（New 全体 10493 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：237（New 全体 10730 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `OneLift.HeckeValues` | 66 | 192 | 34% |
-| `UpperBound.Divisibility` | 43 | 287 | 15% |
-| `UpperBound.Objects` | 36 | 633 | 6% |
-| `Determinant.AuxiliaryForms` | 18 | 454 | 4% |
+| `OneLift.HeckeValues` | 67 | 197 | 34% |
+| `UpperBound.Divisibility` | 44 | 303 | 15% |
+| `UpperBound.Objects` | 36 | 632 | 6% |
+| `Determinant.AuxiliaryForms` | 18 | 467 | 4% |
 | `Reduction.ShortAndEnough` | 15 | 30 | 50% |
 | `Determinant.Twist` | 12 | 43 | 28% |
-| `UpperBound.Seesaw` | 11 | 460 | 2% |
-| `UpperBound.Kernels` | 8 | 75 | 11% |
-| `Congruences.Selmer` | 7 | 464 | 2% |
+| `UpperBound.Seesaw` | 11 | 469 | 2% |
+| `UpperBound.Kernels` | 8 | 76 | 11% |
+| `Congruences.Selmer` | 7 | 480 | 1% |
 | `Main` | 5 | 5 | 100% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `Congruences.FitTwistsExist` | 4 | 19 | 21% |
-| `UpperBound.Size` | 3 | 105 | 3% |
-| `Congruences.GaloisRepresentations` | 1 | 165 | 1% |
+| `Congruences.FitTwistsExist` | 4 | 20 | 20% |
+| `UpperBound.Size` | 3 | 109 | 3% |
+| `Congruences.GaloisRepresentations` | 1 | 175 | 1% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 | `OneLift.LiftVolumeHeight` | 1 | 34 | 3% |
 
@@ -60,14 +60,14 @@
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:878 | 57 | 102 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
-| 鎖 | `chain` | UpperBound.Objects.LiftChains:67 | 16 | 55 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | UpperBound.Objects.LiftChains:194 | 8 | 41 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1025 | 13 | 32 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
+| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:878 | 57 | 103 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
+| 鎖 | `chain` | UpperBound.Objects.LiftChains:67 | 16 | 54 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | UpperBound.Objects.LiftChains:194 | 8 | 40 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1025 | 12 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
 | 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:179 | 19 | 60 | A(a)、A(b)、B、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:196 | 2 | 97 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.trivialLift` | OneLift.HeckeValues.CharacterLift:249 | 32 | 85 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | Determinant.Norms.AdjointThetaLift:159 | 19 | 129 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:196 | 2 | 98 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.trivialLift` | OneLift.HeckeValues.CharacterLift:249 | 30 | 86 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | Determinant.Norms.AdjointThetaLift:159 | 18 | 129 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 
@@ -81,7 +81,7 @@
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 18 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
-| 合成持ち上げの整除性 | `allowedLoss_gaugeLe_compositeLift` | ○ | 27 |
+| 合成持ち上げの整除性 | `exists_colengthDvd_gaugeLe_compositeLift` | ○ | 27 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 23 |
 | A(a) | `span_short_integralRamified_eq_top` | ○ | 29 |
 | A(b) | `indexLe_normalizedPoincare` | ○ | 33 |
@@ -95,7 +95,7 @@ Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` a
 
 これに依存する New の宣言：33。フォルダ：`Reduction.ShortAndEnough`（14）、`UpperBound.Seesaw`（9）、`Main`（5）、`Reduction.OneSidedBound`（4）、`Reduction.MainInequality`（1）
 
-直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:753）
+直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:771）
 
 主な部品のうち依存するもの：A(a)、A(b)、B、主不等式
 

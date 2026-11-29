@@ -128,7 +128,7 @@ flowchart TD
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:380 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:417 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 117。フォルダごと：`Lib.CM.FormalGroup`（37）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（18）、`Lib.CM.Integrality`（17）、`Lib.General.NumberTheory`（10）、`Lib.Cohomology.Etale`（3）、`Lib.General.Analysis`（1）、`Lib.CM.GoodReduction`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 117。フォルダごと：`Lib.CM.FormalGroup`（37）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（18）、`Lib.CM.Integrality`（17）、`Lib.General.NumberTheory`（10）、`Lib.Cohomology.Etale`（3）、`Lib.CM.GoodReduction`（1）、`Lib.General.Analysis`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -138,13 +138,13 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 117。フォルダ
 | `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:291 | 4 |
 | `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:301 | 4 |
 | `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
-| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:919 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:265 | 3 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:432 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:86 | 3 |
+| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:919 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:168 | 3 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 2 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:432 | 3 |
+| `coeff_two_taylorVia_translatedX` | Lib.CM.Integrality.LogTheta:261 | 2 |
+| `expSubst_smul_negLogTheta_sub_rescale_eq` | Lib.CM.Integrality.LogTheta:238 | 2 |
 | `piPrime_ne_zero` | Lib.CM.FormalGroup.PrimeNotation:269 | 2 |
-| `constantCoeff_smul_sub_rescale` | Lib.General.Algebra.SeriesBounds:137 | 2 |
+| `X_sq_dvd_taylorVia_translatedX` | Lib.CM.Integrality.LogTheta:249 | 2 |
 

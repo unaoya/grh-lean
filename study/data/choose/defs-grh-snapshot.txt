@@ -19,7 +19,7 @@ New.Data.spaceY
 New.Exchange.ReadsAt.lift
 New.Exchange.vacuumFactor
 New.Filling.Fits.weylBesselEquiv
-New.Filling.classCutoff
+New.Filling.classFixerCutoff
 New.Floors.Place.normFiberMeasure
 New.Grading.leviPart
 New.HeckeChar.IsSplitting.autChar

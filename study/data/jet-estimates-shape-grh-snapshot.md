@@ -2,19 +2,19 @@
 
 ### `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds）
 
-- 閉包 3262：New 225、Lib 3037、その他 0
-- New の部分：辺 1991、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
-- 段ごとの幅（New）：0:1 1:14 2:29 3:37 4:29 5:42 6:29 7:22 8:14 9:5 10:3
-- New から Lib へ出る辺 1818（Lib の宣言 382、出口の New の宣言 173）
-- New のフォルダ：New.Derivatives.Vacuum 81、New.Derivatives.Field 64、New.Reduction.Data 47、New.UpperBound.Kernels 33
+- 閉包 3272：New 235、Lib 3037、その他 0
+- New の部分：辺 2050、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
+- 段ごとの幅（New）：0:1 1:14 2:31 3:39 4:30 5:43 6:30 7:23 8:15 9:5 10:4
+- New から Lib へ出る辺 1823（Lib の宣言 382、出口の New の宣言 176）
+- New のフォルダ：New.Derivatives.Vacuum 86、New.Derivatives.Field 67、New.Reduction.Data 48、New.UpperBound.Kernels 34
 
 ### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize）
 
-- 閉包 5719：New 548、Lib 5171、その他 0
-- New の部分：辺 4754、高さ 45（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
-- 段ごとの幅（New）：0:1 1:50 2:107 3:104 4:97 5:69 6:60 7:33 8:16 9:9 10:2
-- New から Lib へ出る辺 4797（Lib の宣言 693、出口の New の宣言 378）
-- New のフォルダ：New.Reduction.Data 166、New.Derivatives.Field 114、New.UpperBound.Objects 81、New.Derivatives.Vacuum 75、New.OneLift.HeckeValues 72、New.Determinant.Norms 26、New.UpperBound.Kernels 7、New.OneLift.ComparisonOperator 6
+- 閉包 5725：New 554、Lib 5171、その他 0
+- New の部分：辺 4804、高さ 43（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
+- 段ごとの幅（New）：0:1 1:50 2:108 3:104 4:101 5:69 6:60 7:33 8:16 9:9 10:3
+- New から Lib へ出る辺 4798（Lib の宣言 693、出口の New の宣言 380）
+- New のフォルダ：New.Reduction.Data 167、New.Derivatives.Field 118、New.UpperBound.Objects 81、New.Derivatives.Vacuum 76、New.OneLift.HeckeValues 72、New.Determinant.Norms 26、New.UpperBound.Kernels 7、New.OneLift.ComparisonOperator 6
 
 ### `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts）
 
@@ -26,38 +26,38 @@
 
 ### `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility）
 
-- 閉包 3474：New 423、Lib 3051、その他 0
-- New の部分：辺 2793、高さ 43（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 14 段
-- 段ごとの幅（New）：0:1 1:18 2:46 3:66 4:80 5:89 6:51 7:29 8:17 9:9 10:9 11:2 12:3 13:2 14:1
-- New から Lib へ出る辺 2662（Lib の宣言 429、出口の New の宣言 315）
-- New のフォルダ：New.Derivatives.Vacuum 136、New.Derivatives.FormalGroup 91、New.Derivatives.Divisibility 88、New.Derivatives.Field 58、New.Reduction.Data 50
+- 閉包 3497：New 446、Lib 3051、その他 0
+- New の部分：辺 2992、高さ 43（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 14 段
+- 段ごとの幅（New）：0:1 1:18 2:47 3:66 4:87 5:95 6:57 7:30 8:19 9:9 10:9 11:2 12:3 13:2 14:1
+- New から Lib へ出る辺 2675（Lib の宣言 429、出口の New の宣言 324）
+- New のフォルダ：New.Derivatives.Vacuum 155、New.Derivatives.FormalGroup 91、New.Derivatives.Divisibility 88、New.Derivatives.Field 61、New.Reduction.Data 51
 
 ### `New.Parameters.mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge）
 
-- 閉包 3799：New 443、Lib 3356、その他 0
-- New の部分：辺 2942、高さ 44（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 15 段
-- 段ごとの幅（New）：0:1 1:20 2:33 3:49 4:57 5:89 6:78 7:47 8:29 9:15 10:8 11:9 12:2 13:3 14:2 15:1
-- New から Lib へ出る辺 3101（Lib の宣言 520、出口の New の宣言 335）
-- New のフォルダ：New.Derivatives.Vacuum 142、New.Derivatives.Divisibility 91、New.Derivatives.FormalGroup 91、New.Derivatives.Field 58、New.Reduction.Data 50、New.UpperBound.Kernels 9、New.UpperBound.Seesaw 2
+- 閉包 3822：New 466、Lib 3356、その他 0
+- New の部分：辺 3141、高さ 44（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 15 段
+- 段ごとの幅（New）：0:1 1:20 2:34 3:49 4:60 5:93 6:84 7:53 8:30 9:17 10:8 11:9 12:2 13:3 14:2 15:1
+- New から Lib へ出る辺 3114（Lib の宣言 520、出口の New の宣言 344）
+- New のフォルダ：New.Derivatives.Vacuum 161、New.Derivatives.Divisibility 91、New.Derivatives.FormalGroup 91、New.Derivatives.Field 61、New.Reduction.Data 51、New.UpperBound.Kernels 9、New.UpperBound.Seesaw 2
 
 ### `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained）
 
-- 閉包 4035：New 742、Lib 3293、その他 0
-- New の部分：辺 5703、高さ 48（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 16 段
-- 段ごとの幅（New）：0:1 1:43 2:109 3:132 4:136 5:118 6:79 7:40 8:36 9:15 10:11 11:8 12:6 13:2 14:3 15:2 16:1
-- New から Lib へ出る辺 3203（Lib の宣言 487、出口の New の宣言 455）
-- New のフォルダ：New.Reduction.Data 203、New.Derivatives.Sharpness 185、New.Derivatives.Vacuum 126、New.Derivatives.Field 97、New.Derivatives.FormalGroup 89、New.Derivatives.Divisibility 26、New.UpperBound.Objects 8、New.OneLift.ComparisonOperator 6
+- 閉包 4068：New 775、Lib 3293、その他 0
+- New の部分：辺 5982、高さ 48（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 16 段
+- 段ごとの幅（New）：0:1 1:52 2:118 3:148 4:148 5:114 6:72 7:42 8:32 9:15 10:11 11:8 12:6 13:2 14:3 15:2 16:1
+- New から Lib へ出る辺 3230（Lib の宣言 487、出口の New の宣言 468）
+- New のフォルダ：New.Reduction.Data 204、New.Derivatives.Sharpness 187、New.Derivatives.Vacuum 152、New.Derivatives.Field 101、New.Derivatives.FormalGroup 89、New.Derivatives.Divisibility 26、New.UpperBound.Objects 8、New.OneLift.ComparisonOperator 6
 
 ### 閉包（New）の重なり：行の閉包のうち列の閉包にも入る数
 
 |  | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_hasNormalForm | norm_jet_minorProd_jetSeries | mem_raises_predictedDivisibi | exists_rpow_neg_localPrimeSu |
 |---|---:|---:|---:|---:|---:|---:|
-| sqrt_weylNormSq_schurJet_le_ | 225 | 191 | 57 | 158 | 158 | 170 |
-| exists_log_norm_map_norm_sq_ | 191 | 548 | 68 | 167 | 167 | 325 |
+| sqrt_weylNormSq_schurJet_le_ | 235 | 196 | 57 | 165 | 165 | 179 |
+| exists_log_norm_map_norm_sq_ | 196 | 554 | 68 | 172 | 172 | 331 |
 | exists_hasNormalForm | 57 | 68 | 167 | 167 | 167 | 167 |
-| norm_jet_minorProd_jetSeries | 158 | 167 | 167 | 423 | 423 | 313 |
-| mem_raises_predictedDivisibi | 158 | 167 | 167 | 423 | 443 | 313 |
-| exists_rpow_neg_localPrimeSu | 170 | 325 | 167 | 313 | 313 | 742 |
+| norm_jet_minorProd_jetSeries | 165 | 172 | 167 | 446 | 446 | 332 |
+| mem_raises_predictedDivisibi | 165 | 172 | 167 | 446 | 466 | 332 |
+| exists_rpow_neg_localPrimeSu | 179 | 331 | 167 | 332 | 332 | 775 |
 
 ### 頂点どうし：行の頂点の閉包に列の頂点が入るか
 

@@ -8,9 +8,9 @@
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 71 | 14 |
+| `UpperBound.Divisibility` | 70 | 14 |
 | `UpperBound.Objects` | 49 | 6 |
-| `UpperBound.Size` | 24 | 4 |
+| `UpperBound.Size` | 25 | 4 |
 | `UpperBound.Seesaw` | 27 | 1 |
 | `Reduction.ShortAndEnough` | 16 | 1 |
 | `Spanning.Unfolding` | 6 | 8 |
@@ -18,34 +18,34 @@
 | `Spanning.Bessel` | 4 | 1 |
 | `Reduction.MainInequality` | 0 | 1 |
 
-図形を中身に使う定義（47）：
+図形を中身に使う定義（48）：
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
-| `integralRamified` | Reduction.ShortAndEnough:221 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
-| `normalizedPoincare` | Reduction.ShortAndEnough:198 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
-| `projectedPoincare` | Reduction.ShortAndEnough:192 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
-| `scaledInclusion` | Reduction.ShortAndEnough:187 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
-| `seesawConst` | Reduction.ShortAndEnough:183 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
+| `integralRamified` | Reduction.ShortAndEnough:220 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
+| `normalizedPoincare` | Reduction.ShortAndEnough:197 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
+| `projectedPoincare` | Reduction.ShortAndEnough:191 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
+| `scaledInclusion` | Reduction.ShortAndEnough:186 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
+| `seesawConst` | Reduction.ShortAndEnough:182 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
 | `filling` | Spanning.Bessel.FillingData:463 | The filling data `New.Filling` attached to the admissible data D. |
 | `goodPoincare` | Spanning.SecondMoment.SpanningTheorem:127 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
 | `scaledPoincare` | Spanning.SecondMoment.SpanningTheorem:161 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:127 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
-| `besselForm` | Spanning.Unfolding.SeriesPeriod:755 | A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented by the Poincaré series. |
-| `besselPoint` | Spanning.Unfolding.SeriesPeriod:750 | A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ` that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel function. |
-| `poincare` | Spanning.Unfolding.SeriesPeriod:760 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
+| `besselForm` | Spanning.Unfolding.SeriesPeriod:766 | A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented by the Poincaré series. |
+| `besselPoint` | Spanning.Unfolding.SeriesPeriod:761 | A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ` that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel function. |
+| `poincare` | Spanning.Unfolding.SeriesPeriod:771 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
 | `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:79 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
 | `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:709 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:55 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `lowBoxes` | UpperBound.Divisibility.JetExponent:50 | The number of boxes in the columns counted by `New.Data.lowColumns` j τ: the sum of h·`columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `lowColumns` | UpperBound.Divisibility.JetExponent:45 | The number of columns at τ of height below n_{j+1} and different from 1: the sum of `columnCount τ h` over h < n_{j+1}, h ≠ 1. |
-| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:473 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
+| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:500 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
 | `integralSourceForms` | UpperBound.Divisibility.MarkedPrimes:77 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
 | `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:89 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
 | `upIntegralForms` | UpperBound.Divisibility.SetupAtLevel:328 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:275 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
-| `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:264 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
-| `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:819 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
+| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:303 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
+| `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:877 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
 | `ChainTensor.IsInvariant` | UpperBound.Objects.Columns:965 | A tensor is jointly invariant if the levels of `X_0, …, X_{m-1}` fix it under the Weil actions for `ϑ`, with the identity on `X_m`. |
 | `FormX` | UpperBound.Objects.Columns:798 | The space of smooth algebraic forms on X_j of weight (`D.columnCount`, `D.lastEntry j`): column numbers and determinant exponents. |
 | `SourceForm` | UpperBound.Objects.Columns:794 | The space of source forms: algebraic forms on X_0 of weight (`D.columnCount`, `D.lastEntry 0`) (column numbers, determinant exponents) fixed by the level `New.Data.levelX` of stage 0. |
@@ -62,34 +62,35 @@
 | `columnsY` | UpperBound.Objects.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 | `restrictToFormY` | UpperBound.Seesaw.SeesawIdentity:68 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
 | `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:271 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
-| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:621 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
-| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:612 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
+| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:639 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
+| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:630 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
 | `rowSizeSum` | UpperBound.Size.ArchimedeanSize:208 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `rowMainLength` | UpperBound.Size.Estimates:177 | The main length of row `i` of a lift diagram at the place `τ`: the number `D.columnCount τ 1` of columns of height `1` for the first row (`i = 0`), the weight `κ(τ) = D.weight τ` for the next `k - 1` rows, and `0` for the others. |
-| `centralRep` | UpperBound.Size.ShortColumns:727 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
-| `ramifiedSourceForms` | UpperBound.Size.ShortColumns:761 | The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers `z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. |
-| `ramifyingOp` | UpperBound.Size.ShortColumns:769 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
+| `centralRep` | UpperBound.Size.ShortColumns:743 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
+| `ramifiedSourceForms` | UpperBound.Size.ShortColumns:777 | The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers `z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. |
+| `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
+| `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：357（New 357、New 全体 10493 の 3%）
+### 2. 図形に依存する宣言（推移的）：362（New 362、New 全体 10730 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 100 | 287 | 35% |
-| `UpperBound.Objects` | 67 | 633 | 11% |
-| `Spanning.Unfolding` | 37 | 930 | 4% |
-| `UpperBound.Size` | 32 | 105 | 30% |
-| `UpperBound.Seesaw` | 28 | 460 | 6% |
+| `UpperBound.Divisibility` | 101 | 303 | 33% |
+| `UpperBound.Objects` | 67 | 632 | 11% |
+| `Spanning.Unfolding` | 37 | 950 | 4% |
+| `UpperBound.Size` | 33 | 109 | 30% |
+| `UpperBound.Seesaw` | 28 | 469 | 6% |
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
 | `Reduction.ShortAndEnough` | 18 | 30 | 60% |
-| `Determinant.Chain` | 10 | 201 | 5% |
-| `Determinant.AuxiliaryForms` | 8 | 454 | 2% |
+| `Determinant.Chain` | 13 | 220 | 6% |
 | `Determinant.Twist` | 8 | 43 | 19% |
-| `Spanning.Bessel` | 6 | 399 | 2% |
+| `Determinant.AuxiliaryForms` | 8 | 467 | 2% |
 | `OneLift.LiftVolumeHeight` | 6 | 34 | 18% |
-| `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
+| `Spanning.Bessel` | 6 | 408 | 1% |
 | `Main` | 5 | 5 | 100% |
+| `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `OneLift.ComparisonOperator` | 2 | 395 | 1% |
+| `OneLift.ComparisonOperator` | 2 | 396 | 1% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
@@ -112,23 +113,23 @@
 | 下界 C | `integral_forms_long` | ○ | ○ | 316 |
 | 主不等式 | `star_inequality` | ○ | ○ | 320 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：857
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：859
 
 | フォルダ | 数 |
 |---|---:|
 | `UpperBound.ElementaryDivisors` | 141 |
 | `OneLift.ComparisonOperator` | 104 |
 | `UpperBound.Objects` | 80 |
-| `UpperBound.Divisibility` | 69 |
-| `Determinant.AuxiliaryForms` | 62 |
-| `OneLift.HeckeValues` | 59 |
+| `UpperBound.Divisibility` | 68 |
+| `Determinant.AuxiliaryForms` | 63 |
+| `OneLift.HeckeValues` | 58 |
 | `Congruences.FirstOrder` | 49 |
-| `UpperBound.Size` | 39 |
+| `UpperBound.Size` | 40 |
 | `Congruences.GaloisRepresentations` | 31 |
-| `Determinant.Norms` | 29 |
+| `Determinant.Norms` | 30 |
 | `UpperBound.Seesaw` | 28 |
-| `Spanning.Unfolding` | 23 |
 | `UpperBound.Kernels` | 23 |
+| `Spanning.Unfolding` | 23 |
 | `OneLift.FalseLifts` | 21 |
 | `Reduction.ShortAndEnough` | 17 |
 | `Derivatives.Divisibility` | 16 |
@@ -137,5 +138,5 @@
 | `Derivatives.Vacuum` | 9 |
 | `Spanning.SecondMoment` | 8 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（2123）、`SchurOrthogonality`（208）、`SchurMatrix`（123）、`GramMatrix`（113）、`WeylKernel`（54）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（2132）、`SchurOrthogonality`（206）、`SchurMatrix`（123）、`GramMatrix`（113）、`WeylKernel`（54）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
 

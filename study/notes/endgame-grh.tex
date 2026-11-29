@@ -73,7 +73,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261129-1}（コミット \lean{85a140c}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言は、名前も主張も grh 版から変わっていない。変わったのは行の番号だけである。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261129-3}（コミット \lean{aeafcc8}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
 
 各命題は、普通の数学の言葉で定理環境に書き、見出しに、対応する Lean の宣言の名前を添えた。その下に、場所（\src{grh/src} からの相対パス）を書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
@@ -580,10 +580,10 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 \end{itemize}
 となるものが在る。このとき $x^{\varepsilon/6} - 1 \le \log x_1$、$x^\varepsilon \le \log b \le x^\varepsilon + 1$。
 \end{proposition}
-\leanat{New/Reduction/Data/Existence.lean:997}
+\leanat{New/Reduction/Data/Existence.lean:1083}
 
 \begin{remark}[構成]
-ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。b-places は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{exists_three_term_free}、Shapira 2006）の形の素点。素数 $p_0, p_1, N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$p_0p_1 = \alpha\bar\alpha$ の $\alpha$ は $K$ の類群での鳩の巣論法から、$N = \beta\bar\beta$ の $\beta$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
+ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。b-places は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{behrendExponents_spec}、Shapira 2006）の形の素点。素数 $p_0, p_1, N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$p_0p_1 = \alpha\bar\alpha$ の $\alpha$ は $K$ の類群での鳩の巣論法から、$N = \beta\bar\beta$ の $\beta$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
 \end{remark}
 
 \begin{corollary}[\lean{eventually_exists_data_scales}]\label{cor:scales}

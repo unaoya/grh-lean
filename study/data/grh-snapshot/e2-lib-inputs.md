@@ -46,9 +46,9 @@
 | `levelSpace_smoothFormRep_apply` | Adelic.AutomorphicForms.HeckeEigenforms | 8 | `normalizedDescent_eq_smul_star_lift_swap` | Let `φ : G → W` be a smooth form (left equivariant for `e` and `ρ`, with open right stabiliser) on which `K` acts by right translation through `χ`. |
 | `isHCParam_hcParameter` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 7 | `isHCParam_paramV` | Index the entries of the decreasing sequence `hcParameter κ e (card n) w` by `n` through the enumeration `Fintype.equivFin n`. |
 | `IsBlockRule.hasGap_left` | DiscreteSeries.Theta.BlockRule | 6 | `isJointHighest_productOfMinors` |  |
-| `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
-| `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
 | `mem_blockDiagAlg_one` | DiscreteSeries.Holomorphic.MaximalCompactMinors | 5 | `realPairWeil_one_polyVector` | For the constant signs `1` there is one block, so every matrix is block diagonal. |
+| `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
+| `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
 | `Exchange.negCount_one_and_neg_one` | DiscreteSeries.FlenstedJensen.Defs | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
 | `HCParam.HasGap.injective` | DiscreteSeries.FlenstedJensen.Defs | 3 | `isJointHighest_productOfMinors` |  |
 
