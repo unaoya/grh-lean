@@ -1582,6 +1582,156 @@ jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & 
 \item だから、長い行は「a-place の変数について $a$ 階微分する」こと、短い行は「各素点の変数について、およそ $w(\tau)$ 階微分する」ことを指定している。
 \end{itemize}
 
+\subsection{一つのヤング図形が、表現と微分を同時に決める}\label{sec:onediagram}
+
+ヤング図形は、ユニタリ群の有限次元表現を決めるものでもあり、テータ関数の微分のしかたを決めるものでもある。この二つは、\textbf{同じヤング図形}である。
+
+\begin{theorem}[テータ核は、同じヤング図形の二つの表現の間の写像で、その行列がシューア jet。\lean{thetaKernel}、\lean{Kernel}]\label{thm:samekappa}
+$E$ を CM 体、$n < n'$ を階数、$\kappa$ を無限素点ごとのヤング図形（$\kappa_\tau(h)$ が、素点 $\tau$ での高さ $h$ の列の本数）、$e_b$、$e$、$e_a$ を無限素点ごとの整数（行列式のべき）とし、持ち上げの重さの条件（定義~\ref{def:liftweight}。$e = e_b + \kappa(n)$）を仮定する。$a$、$b$ を重さ $e_a$、$e_b$ の指標、$c$ を複素数（微分の尺度）とする。このとき、テータ核は、核（定義~\ref{def:kernel}）
+\[
+  \mathrm{jetMap} : S \longrightarrow \mathrm{Hom}_{\mathbb{C}}\bigl(V^{(n)}_{\kappa, e},\ V^{(n')}_{\kappa, e_a}\bigr),\qquad
+  \mathrm{jetMap}(\Phi) = \text{行列 } \mathrm{schurJet}_\kappa\bigl(F_{\Phi, c}\bigr)
+\]
+である。ここで
+\begin{itemize}[leftmargin=*]
+\item $S$ は、$n' \times n$ 行列の空間 $\mathrm{Hom}(X, X')$ のシュワルツ関数の有限部分、
+\item $V^{(n)}_{\kappa, e}$ は、階数 $n$ のユニタリ群の、ヤング図形 $\kappa$ と行列式のべき $e$ で決まる有限次元表現（ワイル加群。座標は \lean{WeylIndex}）、$V^{(n')}_{\kappa, e_a}$ は、階数 $n'$ の群の、\textbf{同じ} $\kappa$ とべき $e_a$ で決まる表現、
+\item $F_{\Phi, c}$ は、データ $\Phi$ のテータ関数のテイラー級数（変数を $c$ 倍して取る。\lean{jetSeries}）、
+\item $\mathrm{schurJet}_\kappa(F)$ は、$\kappa$ のシューア行列 $S_\kappa(z)$ の成分の多項式 $P_{i'i}$ で $F$ を微分して $0$ での値を取った行列 $\bigl(P_{i'i}(\partial)F|_{z=0}\bigr)$（\lean{schurJet}）
+\end{itemize}
+である。この写像は、有理点 $\gamma \in \Gamma$、$\delta \in \Gamma'$ について同変である：
+\[
+  \mathrm{jetMap}\bigl(\omega(\gamma, \delta)\Phi\bigr)\bigl(\rho^{(n)}_{\kappa, e}(\gamma)v\bigr) = \rho^{(n')}_{\kappa, e_a}(\delta)\bigl(\mathrm{jetMap}(\Phi)\,v\bigr) .
+\]
+\end{theorem}
+\leanat{Lib/Weil/CompactLift/ThetaKernelDefs.lean:378, 137、Lib/Weil/Construction/ThetaJets.lean:125}
+つまり、一つの $\kappa$ が、次の三つを同時に決めている。
+\begin{enumerate}[leftmargin=*]
+\item 持ち上げる前の形式の値の空間（階数 $n$ の群の表現）。
+\item 持ち上げた後の形式の値の空間（階数 $n'$ の群の表現）。
+\item テータ関数を微分する多項式（シューア行列の成分）。
+\end{enumerate}
+二つの表現で違うのは、行列式のべき（$e$ と $e_a$）だけである。高さ $n$ の列は、階数 $n$ では行列式のべきになるので、その本数 $\kappa(n)$ が $e$ に足される。
+
+\textbf{鎖の $m$ 本の持ち上げは、同じ一つのヤング図形を使う。}ヤング図形は、無限素点ごとには別であるが、持ち上げごとに別なのではない。鎖のどの段 $j$ でも、ヤング図形は $c$（定義~\ref{def:columncount}、\lean{columnCount}）で、$c$ は各段で持ち上げの重さの条件を満たす（定理~\ref{thm:cliftweight}、\lean{isLiftWeight_columnCount}）。$j$ 本目の持ち上げ $X_j \to X_{j+1}$ は、$c$ のうち\textbf{高さが $n_{j+1}$ 未満の列}を読む（下の定義~\ref{def:rowsizesum}、定義~\ref{ub:def:divb} が、そう読んでいる）。段が進むと、高さ $n_j$ の列が $\Delta - (t+1)$ 本ずつ加わる（\lean{liftDiagram_succ}）。
+
+\subsection{持ち上げ一本ごとの大きさ}\label{sec:perliftsize}
+
+$s_\infty(l)$ は、長さ $l$ の行一本についての量である。鎖の大きさは、まず持ち上げ一本ごとに、その持ち上げが読むヤング図形の行について $s_\infty$ を足し、それを $m$ 本について足して得られる。
+
+\begin{definition}[持ち上げ一本の行の大きさの和、行の主な長さ、行の余り。\lean{rowSizeSum}、\lean{rowMainLength}、\lean{rowSlack}、\lean{chainSize}]\label{def:rowsizesum}
+$j < m$、$\tau$ を無限素点、$i \ge 0$ を行の番号とする。$\lambda_j(\tau, i)$ を、ヤング図形 $c_\tau$ を高さ $n_{j+1}$ 未満の列で読んだときの、第 $i$ 行の長さとする（\lean{diagramWeight}）。
+\begin{align*}
+  \mathrm{rowSizeSum}(j) &= \sum_{\tau \in \Phi}\ \sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr), \\
+  \mathrm{rowMainLength}(\tau, i) &= \begin{cases} c_\tau(1) & (i = 0) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k), \end{cases} \\
+  \mathrm{rowSlack}(i) &= \begin{cases} b + \lfloor a/\lfloor x_1\rfloor\rfloor + r^{16} & (i = 0) \\ r^{16} & (i > 0), \end{cases} \\
+  \mathrm{chainSize} &= m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi} s_\infty\bigl(w(\tau)\bigr)\Bigr) .
+\end{align*}
+$c_\tau(1)$ は高さ $1$ の列の本数で、a-place で $a$、ほかで $0$ である。
+\end{definition}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:211, 218、New/UpperBound/Size/Estimates.lean:180, 186}
+
+\begin{theorem}[持ち上げ一本の大きさ、\lean{sqrt_weylNormSq_jetMap_le}]\label{ub:thm:onekernel}
+$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（ヤング図形 $c$）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
+\[
+  \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)} .
+\]
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:230}
+これは、jet の評価 ①（定理~\ref{e1:thm:goal}）を、この核に当てたものである。① の指数は、行ごとに $\log l! + l\log(M/\Omega) = s_\infty(l)$ を足したものなので、$\mathrm{rowSizeSum}(j)$ になる。
+
+\begin{theorem}[行の長さの上界、\lean{diagramWeight_le_rowMainLength_add_rowSlack}]\label{thm:rowmainslack}
+$j < m$、無限素点 $\tau$、行の番号 $i$ について
+\[
+  \lambda_j(\tau, i) \;\le\; \mathrm{rowMainLength}(\tau, i) + \mathrm{rowSlack}(i) .
+\]
+\end{theorem}
+\leanat{New/UpperBound/Size/Estimates.lean:196}
+
+\begin{theorem}[一つの素点の行についての和。\lean{sum_range_jetSize_add_eq}]\label{thm:rowsum}
+無限素点 $\tau$ と $j$ について
+\begin{multline*}
+  \sum_{i < n_j}\Bigl(s_\infty\bigl(\mathrm{rowMainLength}(\tau, i)\bigr) + 25\log b\cdot\mathrm{rowSlack}(i)\Bigr) \\
+  = s_\infty\bigl(c_\tau(1)\bigr) + (k - 1)\,s_\infty\bigl(w(\tau)\bigr) + 25\log b\,\Bigl(b + \lfloor a/\lfloor x_1\rfloor\rfloor + n_j\,r^{16}\Bigr) .
+\end{multline*}
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:274}
+右辺の第一項が長い行（a-place で $s_\infty(a)$、ほかで $s_\infty(0) = 0$）、第二項が短い行 $k - 1$ 本、第三項が余りの費用である。
+
+\begin{theorem}[$m$ 本の和は、鎖の大きさ。\lean{sum_rowSizeSum_le}]\label{thm:sumrowsize}
+\[
+  \sum_{j < m}\mathrm{rowSizeSum}(j) \;\le\; \mathrm{chainSize} + \tfrac12\,f\,a\,(\log b)^3 .
+\]
+\end{theorem}
+\leanat{New/UpperBound/Size/ArchimedeanSize.lean:294}
+まとめると、大きさの側は「行一本 $\to$ 持ち上げ一本（$\mathrm{rowSizeSum}(j)$）$\to$ 鎖（$\mathrm{chainSize}$）」と、足し算で組み上がる。定理~\ref{thm:rowsum} の短い行は $k - 1$ 本であるが、$\mathrm{chainSize}$ では $k$ 本と数えている。不等式の向きには合う（$s_\infty \ge 0$ なので、多く数えるぶんには上界として正しい）。なぜ $k$ 本と数えるか（main の形 $m\,k\,\mathrm{dir}$ に合わせるためだと思われる）は、証明を読んで確かめていない。
+
+\subsection{持ち上げ一本ごとの整除性}\label{sec:perliftdiv}
+
+整除性の側も、持ち上げ一本ごとの主張があり、それを $m$ 本について足して鎖の整除性になる。$s_p(y, \tau)$ は、長さ $y$ の行一本と素点 $\tau$ についての量、$\mathrm{gain}_p$ は鎖全体の量である（定義~\ref{def:localsum}）。
+
+\begin{theorem}[持ち上げ一本の整除性、\lean{mem_raises_neg_divisibilityBound}]\label{thm:oneliftdiv}
+$p$ を $K$ で分解しない素数（$\chi_K(p) \ne 1$）、$\vartheta$ をひねり、$j$ を段、$\phi$ を $\mathrm{Hom}(X_j, X_{j+1})$ の上の、レベル $1$ の標準データ（\lean{standardData}）とする。このとき、ひねり $\vartheta$ の持ち上げ $X_j \to X_{j+1}$ の核に $\phi$ を入れたものは、$p$ 進のゲージを高々
+\[
+  p^{-\mathrm{divisibilityBound}(p,\, j,\, \emptyset)}
+\]
+倍にする（\lean{Kernel.raises}）。すなわち、付値を少なくとも $\mathrm{divisibilityBound}(p, j, \emptyset)$ だけ上げる。$\mathrm{divisibilityBound}$ は定義~\ref{ub:def:divb} のもので、$S = \emptyset$ のときは
+\[
+  \mathrm{divisibilityBound}(p, j, \emptyset) = D_p(c, n_{j+1}) - f\,n_{j+1}^3\bigl(1 + \log_p\max(B, 1)\bigr)
+\]
+である（$D_p$ は予測される整除性、定義~\ref{ub:def:D}。$B$ は、$c$ の高さ $n_{j+1}$ 未満の列の箱の総数）。
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:70}
+これは、jet の評価 ③（定理~\ref{thm:claim2}）を、この核に当てたものである。
+
+予測 $D_p(c, n_{j+1})$ の式（定義~\ref{ub:def:D}）は、素点ごとに、ヤング図形の三つの数だけを使う。
+\begin{itemize}[leftmargin=*]
+\item $a_\tau$：高さ $1$ の列の本数。長い行が飛び出している分である（\lean{heightOneColumns}）。
+\item $a'_\tau$：それ以外の列の本数。第 $1$ 行（二行目）の長さにあたる（\lean{lowColumns}）。
+\item $l_\tau$：それ以外の列の箱の総数。短い行の長さの合計にあたる（\lean{lowBoxes}）。
+\end{itemize}
+
+\begin{theorem}[低い列の本数と箱の数は、重さで決まる。\lean{lowColumns_lowBoxes_bounds}]\label{thm:lowbounds}
+$j < m$、無限素点 $\sigma$ について、$w = w(\sigma)$ として
+\[
+  k\,w \;\le\; l_\sigma \;\le\; k\,w + x^{60},\qquad a'_\sigma \;\le\; w + x^{60} .
+\]
+ここで $a'_\sigma = \mathrm{lowColumns}(j, \sigma)$、$l_\sigma = \mathrm{lowBoxes}(j, \sigma)$ は、$c_\sigma$ の、高さが $n_{j+1}$ 未満で $1$ でない列の本数と、その箱の数である。
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/JetExponent.lean:240}
+
+この定理で、予測の式の $(l_\tau/p^e - l_{\tau'})_+$ が $k\,(w(\tau)/p^e - w(\tau'))_+$ に、$(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が長い行の項になる。その結果が定理~\ref{thm:claim3}（\lean{le_divisibilityBound}）で、持ち上げ一本について
+\[
+  \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{f\,a\,(\log b)^2}{m\,p},
+\]
+\[
+  \frac{\mathrm{gain}_p}{m} = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\sigma \in \Phi}s_p\bigl(w(\sigma), \sigma\bigr)
+\]
+である。一本あたりが $\mathrm{gain}_p/m$ である。
+
+\begin{theorem}[$m$ 本の和は、鎖の整除性。\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\lean{IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises}]\label{thm:sumdiv}
+$\Psi$ をひねり $\vartheta$ の弱い鎖のデータ（\lean{IsWeakChainDatum}）、$p < x_1$ を $K$ で分解しない素数（\lean{IsSmallNonsplit}）で、$\vartheta$ のレベルのノルムと素なもの、$v$ を整な源の保型形式とする。
+\begin{enumerate}[label=(\alph*)]
+\item（一般の形）実数 $r_j$（$j < m$）があって、$\Psi$ の台のすべての平行移動 $x$ とすべての $j$ について、$j$ 本目の核がゲージを高々 $p^{r_j}$ 倍にするなら、鎖 $\mathrm{restrictedChain}(\vartheta, \Psi)$ による $v$ の像のゲージは、高々 $p^{\sum_{j < m} r_j}$ である。
+\item（定理~\ref{thm:oneliftdiv} と定理~\ref{thm:claim3} を入れた形）鎖による $v$ の像のゲージは、高々
+\[
+  p^{\,m\cdot\mathrm{collisionSum}_p(\emptyset) + \mathrm{loss}_p - \mathrm{gain}_p}
+\]
+である。
+\end{enumerate}
+\end{theorem}
+\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:147, 191}
+(a) が「一本ごとの付値の上がり方を足す」という主張で、(b) は $r_j = -\mathrm{divisibilityBound}(p, j, \emptyset)$ として $m$ 本足したものである。整除性の側も「行 $\to$ 持ち上げ一本（$\mathrm{gain}_p/m$）$\to$ 鎖（$\mathrm{gain}_p$）」と、足し算で組み上がる。
+
+\subsection{大きさの側と、整除性の側の違い}
+
+どちらの側も、同じヤング図形 $c$（の、$j$ 本目が読む部分）から計算される。違いは、ヤング図形の読み方にある。
+\begin{itemize}[leftmargin=*]
+\item \textbf{大きさ}は、行一本ずつに $s_\infty$ を当てて足す（定義~\ref{def:rowsizesum}）。$s_\infty(l) = \log l! + l\log(M/\Omega)$ は、$l$ について線型でないので、行ごとに分けて数える必要がある。
+\item \textbf{整除性}は、短い行については、箱の総数 $l_\tau$ と列の本数 $a'_\tau$ しか見ない（定義~\ref{ub:def:D}）。行一本ずつの長さは使わない。
+\end{itemize}
+\interp 整除性の予測の式は、正の部分 $(\cdot)_+$ を除けば長さについて線型なので、短い行をまとめて箱の総数で数えられる、と読める。なぜ整除性が箱の総数だけで決まるのかは、③ の証明の中身で、まだ読んでいない。
+
 \subsection{主な量との対応}
 
 五つの量（定義~\ref{def:mainrem}）は、長い行と短い行に分かれて対応する。
@@ -2981,17 +3131,7 @@ $a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の�
 一つの行列 $\mathrm{jetMap}_j(\cdots)$ が、ベクトルの「大きさ」を何倍にするかを評価する。どちらの側でも、評価は\textbf{ヤング図形の行ごとの量の和}になる。行の長さが jet の階数だからである（\ref{sec:kernel}）。
 
 大きさの側では、① を当てる。
-\begin{theorem}[持ち上げ一本の大きさ、\lean{sqrt_weylNormSq_jetMap_le}]\label{ub:thm:onekernel}
-$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（ヤング図形 \lean{columnCount}）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
-\[
-  \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)},
-\]
-\[
-  \mathrm{rowSizeSum}(j) = \sum_{\tau\in\Phi}\sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr),
-\]
-$\lambda_j(\tau, i)$ は持ち上げ $j$ の重さのヤング図形の第 $i$ 行の長さ（\lean{diagramWeight}。高さ $n_{j+1}$ 未満の列で読む）。
-\end{theorem}
-\leanat{New/UpperBound/Size/ArchimedeanSize.lean:221}
+持ち上げ一本の大きさは、定理~\ref{ub:thm:onekernel}（\ref{ch:rows} 章。\lean{sqrt_weylNormSq_jetMap_le}）で述べた：核一本は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする。
 
 定理~\ref{e1:thm:goal}（① の主張）を次のように使う。
 \begin{itemize}[leftmargin=*]
