@@ -92,14 +92,23 @@
 主不等式は「パラメータ $P$ の、任意の許容されるデータ $D$ について」の主張である。先に、$P$ と $D$ が何かを書く。$P$ は初めに一度決める数の組で、$D$ は、素数の和の長さ $x$ とともに大きくなる数と対象の組である。
 
 \begin{definition}[パラメータ、\lean{Parameters}]\label{def:params}
-\textbf{パラメータ} $P = (q_0, d)$ とは、$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ を満たす素数 $d$ の組である。$P$ から次が決まる。
+\textbf{パラメータ} $P = (q_0, d)$ とは、$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ を満たす素数 $d$ の組である。
+
+\textbf{$P$ だけで決まるもの}（一つに決まる）：
 \begin{itemize}[nosep]
 \item 虚二次体 $K = \mathbb{Q}(\sqrt{-d})$ と、その二次指標 $\chi_K$。
-\item 自然数 $s$ ごとに、$q_1 = q_0\cdot 3l_0\cdot 2^s$（$l_0$ は $27s$ を超える最小の $3$ の冪）と、体 $E = E_s = K(\zeta_{q_1})$（$K$ に $1$ の原始 $q_1$ 乗根を添えた体）。$E$ は CM 体である。
-\item $E$ の無限素点の集合 $\Phi$。すべて複素素点で、$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視でき、群になる。$f = \#\Phi$。無限素点の\textbf{類}とは、対応する $(\mathbb{Z}/q_1)^\times$ の元を $q_0$ を法として見たもの。
-\item $q_2 = (q_0d)^{s+6}$ と、$q_0$、$d$ だけで決まる定数の上界 $c_P$（\lean{constantBound}）。
+\item 実数 $c_P$（\lean{constantBound}）：$q_0$ と $d$ だけで決まるいくつかの定数をまとめた上界。
+\end{itemize}
+
+\textbf{$P$ と自然数 $s$ で決まるもの}（$s$ ごとに一つずつある。$s$ を動かすと変わる）：
+\begin{itemize}[nosep]
+\item $q_1 = q_1(s) = q_0\cdot 3l_0\cdot 2^s$（$l_0$ は $27s$ を超える最小の $3$ の冪）。
+\item 体 $E = E_s = K(\zeta_{q_1})$（$K$ に $1$ の原始 $q_1$ 乗根を添えた体）。CM 体である。$s$ が大きいほど、大きい体になる。
+\item $E_s$ の無限素点の集合 $\Phi = \Phi_s$ と、その個数 $f = f_s$。無限素点はすべて複素素点で、$\Phi_s$ は $\mathrm{Gal}(E_s/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視でき、群になる。無限素点の\textbf{類}とは、対応する $(\mathbb{Z}/q_1)^\times$ の元を $q_0$ を法として見たもの。
+\item $q_2 = q_2(s) = (q_0d)^{s+6}$。
 \end{itemize}
 \end{definition}
+パラメータ $P$ そのものは、二つの数 $q_0$、$d$ だけである。体 $E$ は、$P$ から一つに決まるのではなく、\textbf{$s$ ごとに一つずつある体の列} $E_1, E_2, \dots$ として決まる。Lean でも、$E$、$\Phi$、$q_1$、$q_2$ は「$P$ と $s$ の関数」として定義されている（\texttt{P.E s} など）。どの $s$ を使うかは、次のデータ $D$ が決める：$D$ の成分 $m$（持ち上げの本数）について $2^s = m^{22}$ となる $s$ である。だから、$D$ を一つ決めると、$s$ も体 $E$ も $\Phi$ も $f$ も一つに決まる。$s$ が動くのは、$D$ を動かすとき、つまり尺度 $x$ を大きくするとき（$m \approx \sqrt x$ なので、$s \approx 11\log_2 x$）である。主不等式の証明の中では、$D$ を一つ固定するので、$s$ も $E$ も動かない。
 
 \begin{definition}[許容されるデータ、\lean{Data}]\label{def:data}
 パラメータ $P$ の\textbf{許容されるデータ} $D$ とは、次のものの組で、書いてある条件をすべて満たすものである。
@@ -110,7 +119,7 @@
 \]
 と、$b$ が $q_1x_1$ の倍数であること。$a = x\,b$ と置く。
 \item \textbf{本数と階数}：自然数 $m$（持ち上げの本数）と $r$（目標の階数）。条件は $\sqrt x \le m \le 2\sqrt x$、$x^5 \le r \le 3x^5$、$m$ は $2$ の冪、$r$ は $3$ の冪。$k = r + 1 - m$（源の階数）、$t = 5r$ と置く。
-\item \textbf{体}：自然数 $s$ で $2^s = m^{22}$ となるもの。これで体 $E = E_s$ が決まる（定義~\ref{def:params}）。$m$ が大きくなると、体も大きくなる。
+\item \textbf{体}：自然数 $s$ で $2^s = m^{22}$ となるもの。これで、定義~\ref{def:params} の $s$ ごとに決まるもの（$q_1$、体 $E = E_s$、無限素点の集合 $\Phi$、個数 $f$、$q_2$）が、一つに決まる。以下の成分は、この $E$ と $\Phi$ について述べる。$m$ が大きくなると、体も大きくなる。
 \item \textbf{b-place}：$\Phi$ の部分集合 $\Phi_b$。条件は三つ：どの元も類が $-1 \bmod q_0$。$\#\Phi_b\cdot\log b \ge \#\Phi_a$。$kt$ 以下の素数について\textbf{疎}である（\lean{IsSparse}：小さい素数の冪による関係が、$\Phi_b$ の中に二つ同時には無い）。ここで $\Phi_a$（\textbf{a-place}）は、類が $1 \bmod q_0$ の無限素点の全体で、データではなく $P$ と $s$ から決まる。
 \item \textbf{重さ}：$w : \Phi \to \mathbb{N}$ で、$\tau \in \Phi_b$ なら $w(\tau) = b$、それ以外なら $w(\tau) = a/x_1$。
 \item \textbf{主レベル}：相異なる素数 $p_0$、$p_1$。条件は $b^{10} \le p_i \le b^{11}$、$p_i \equiv 1 \pmod{q_2^2}$。$M = p_0p_1$ と置く。さらに、$K$ の整数 $\bar\pi_M$ で、ノルムが $M$ のもの。
