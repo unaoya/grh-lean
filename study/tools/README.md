@@ -53,6 +53,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `divisibility_error_experiment.py`・`divisibility_error_experiment_axioms.lean` | `data/grh-edit/divisibilityError-experiment/` の前後比較 | `divisibilityError` 実験の型指紋・公理・依存比較。実行手順は [実験報告](../notes/findings-divisibilityError-experiment.md) を参照。 |
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md`、`--out` で `upper-to-e1.md`・`lower-to-e1.md`・`lower-to-e2.md`・`lower-to-e4.md` など | 根（上界・下界の不等式）から目標（jet の評価）までの橋と、橋が使うほかの入力。既定は上界から ③。`--edition`・`--roots`・`--targets` で任意の根と目標に使える |
 | `check_doc_refs.py` | （標準出力） | 文書（TeX）が名前を挙げている宣言が、ある版のソースに在るか。`--diff` で監視の差分の表と突き合わせる。使い方：`<版のフォルダ> <文書.tex>…` |
+| `cited_decls.py` | `study/data/cited-decls.txt`（ほかに `.missing.txt`、`.ambiguous.txt`） | 文書（TeX）と道具の設定（JSON）が名前で引いている宣言を、完全な名前の一覧にする（一行に一つ）。リファクタリングで「消さない宣言」を確かめるのに使う。`rebuild_data.sh` が作り直す。使い方：`<版> <出力.txt> <文書や設定のファイル>…` |
 | `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…` |
 | `rename_refs.py` | （標準出力。`--apply` で文書を書き換える） | 文書の `\lean{…}` の名前を、監視の差分の表（`renamed.tsv`）に沿って付け替える。決まらないものは候補を並べる。使い方：`<renamed.tsv> <文書.tex>… [--apply]` |
 | `names.json` | — | 呼び名の表：呼び名（`star`、`Aa`、`e1` など）→ 日本語の名前、宣言の名前、版ごとの違い。`depgraph.Graph.resolve` と `dg.py` が読む。宣言の名前が変わったら、ここだけ直す |

@@ -9,7 +9,7 @@
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `norm_jet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:730 | 57 | 233 | 2535 | 2879 | 209 | 2819 | `Lib.Weil.Construction`（513）、`Lib.Adelic.Adeles`（273）、`Lib.ClassField.Places`（209）、`Lib.Weil.MixedModel`（202） | Size of jets. |
-| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（147）、`Lib.General.LinearAlgebra`（3）、`Lib.Weil.CompactLift`（3）、`Lib.Adelic.Hecke`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（147）、`Lib.Adelic.Hecke`（3）、`Lib.General.LinearAlgebra`（3）、`Lib.Weil.CompactLift`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsVacuumCombination`、`Parameters`、`bigOmega`、`jetScale`、`jetSizeBound`、`schurGrowthExponent`、`Φ`
 
@@ -38,7 +38,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `IsJetConjugation.norm_map_intVacuum_le` | UpperBound.Kernels.JetConjugatesAndBounds:446 | 52 | 204 | 1984 | 2856 | 36 | 448 | `Lib.Weil.MixedModel`（193）、`Lib.Weil.Construction`（78）、`Lib.Adelic.Unitary`（31）、`Lib.Weil.DualPair`（28） | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
 | `exists_isJetConjugation` | UpperBound.Kernels.JetConjugatesAndBounds:142 | 69 | 180 | 1808 | 2408 | 13 | 0 |  | Galois conjugates of jets. |
-| `map_jet_eq_integral` | UpperBound.Kernels.JetConjugatesAndBounds:587 | 29 | 94 | 644 | 2161 | 1 | 3 | `Lib.Weil.Fock`（1）、`Lib.General.Algebra`（1）、`Lib.GLn.SchurModule`（1） | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
+| `map_jet_eq_integral` | UpperBound.Kernels.JetConjugatesAndBounds:587 | 29 | 94 | 644 | 2161 | 1 | 3 | `Lib.GLn.SchurModule`（1）、`Lib.General.Algebra`（1）、`Lib.Weil.Fock`（1） | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
 | `IsJetConjugation.isJetConjugate` | UpperBound.Kernels.JetConjugatesAndBounds:92 | 1 | 96 | 638 | 2135 | 0 | 0 |  |  |
 | `IsJetConjugation.norm_scale_sq` | UpperBound.Kernels.JetConjugatesAndBounds:86 | 1 | 96 | 638 | 2135 | 1 | 0 |  |  |
 | `jet_jetSeries_mul` | UpperBound.Kernels.JetConjugatesAndBounds:574 | 12 | 86 | 593 | 1639 | 1 | 0 |  | A factor `c` in the scale of the Taylor series can be moved into the differential operator: the jet along `Q` at scale `c * a` is the jet along `Q (c z)` at scale `a`. |
@@ -71,12 +71,12 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norm_gal_intVacuum_le` | Derivatives.Vacuum.IntegralVacuum:385 | 7 | 156 | 1406 | 2538 | 58 | 425 | `Lib.Weil.MixedModel`（159）、`Lib.Weil.Construction`（126）、`Lib.Adelic.Unitary`（28）、`Lib.General.Groups`（16） | The conjugates over `K` of the values of the integral vacuum of rank `n` have modulus at most `exp (C q₁² n)`, with the constant `C = vacuumBoundConst` of the case of rank one. |
+| `norm_gal_intVacuum_le` | Derivatives.Vacuum.IntegralVacuum:385 | 7 | 156 | 1406 | 2538 | 58 | 425 | `Lib.Weil.MixedModel`（159）、`Lib.Weil.Construction`（126）、`Lib.Adelic.Unitary`（28）、`Lib.CM.ConjugateCurve`（16） | The conjugates over `K` of the values of the integral vacuum of rank `n` have modulus at most `exp (C q₁² n)`, with the constant `C = vacuumBoundConst` of the case of rank one. |
 | `IsJetConjugation.exists_map_schrodingerOp` | UpperBound.Kernels.JetConjugatesAndBounds:255 | 23 | 122 | 944 | 2352 | 23 | 96 | `Lib.Weil.MixedModel`（33）、`Lib.Weil.Construction`（23）、`Lib.Weil.Fock`（20）、`Lib.Weil.DualPair`（12） | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
 | `IsJetConjugation.map_apply_finVec` | UpperBound.Kernels.JetConjugatesAndBounds:235 | 19 | 98 | 658 | 2191 | 1 | 1 | `Lib.Weil.Construction`（1） | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
 | `IsJetConjugation.scalesTranslations` | UpperBound.Kernels.JetConjugatesAndBounds:89 | 1 | 96 | 638 | 2135 | 0 | 0 |  |  |
 | `norm_omega_vac_le` | UpperBound.Kernels.JetConjugatesAndBounds:389 | 54 | 104 | 835 | 1649 | 11 | 15 | `Lib.General.Measure`（5）、`Lib.Weil.Construction`（3）、`Lib.Adelic.Reduction`（3）、`Lib.General.Analysis`（2） | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
-| `norm_dataInner_self_le` | Derivatives.Vacuum.IntegralVacuum:428 | 20 | 86 | 601 | 1622 | 1 | 2 | `Lib.Weil.Construction`（1）、`Lib.Adelic.QuotientMeasure`（1） | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
+| `norm_dataInner_self_le` | Derivatives.Vacuum.IntegralVacuum:428 | 20 | 86 | 601 | 1622 | 1 | 2 | `Lib.Adelic.QuotientMeasure`（1）、`Lib.Weil.Construction`（1） | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
 | `norm_multiplierRatio` | UpperBound.Kernels.JetConjugatesAndBounds:212 | 8 | 86 | 589 | 1279 | 1 | 41 | `Lib.ClassField.HeckeCharacter`（23）、`Lib.Weil.DualPair`（8）、`Lib.GaloisRep.Hilbert90`（4）、`Lib.Weil.Construction`（3） | For an automorphism `σ` of `ℂ` over `K` and a finite unitary matrix `g`, the number `multiplierRatio σ g = σ (Δ g) / Δ g` has modulus `1`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsJetConjugation`、`K`、`Parameters`、`constantBound`、`d`、`intVacuum`、`q₀`、`q₁`、`towerDeg`、`vacuumBoundConst`、`vacuumScale`

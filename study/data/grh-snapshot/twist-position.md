@@ -18,8 +18,8 @@
 | `OneLift.ComparisonOperator` | 109 | 82 |
 | `Determinant.Chain` | 106 | 100 |
 | `UpperBound.Seesaw` | 79 | 79 |
-| `UpperBound.Divisibility` | 62 | 62 |
 | `UpperBound.Objects` | 62 | 62 |
+| `UpperBound.Divisibility` | 62 | 62 |
 | `OneLift.HeckeValues` | 60 | 56 |
 | `Congruences.GaloisRepresentations` | 48 | 46 |
 | `Congruences.Selmer` | 30 | 28 |
@@ -55,16 +55,16 @@
 | `TameChar.one` | Reduction.Data.LevelAndTwists:304 | def | 73 | The trivial character, as a tame character with empty set Q and trivial tame part. |
 | `triangleModulus` | Determinant.AuxiliaryForms.PathData:95 | def | 61 | The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.nat |
 | `levelY` | UpperBound.Objects.Rows:422 | def | 58 | The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level place: the chosen places and the places of the modulus Q of ϑ. |
-| `TameChar.pow` | Reduction.Data.LevelAndTwists:363 | def | 56 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `liftKernel` | UpperBound.Objects.Columns:878 | def | 56 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `TameChar.pow` | Reduction.Data.LevelAndTwists:363 | def | 56 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `gridChar` | Determinant.AuxiliaryForms.PathData:169 | def | 55 | The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. |
 | `liftTamePart` | Reduction.Data.LevelAndTwists:338 | def | 53 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
 | `chainChar` | Reduction.Data.LevelAndTwists:380 | def | 52 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ^j of U(1)(𝔸), used for lift j of a chain. |
 | `Selmer.IsLiftSetting` | Congruences.GaloisRepresentations.SelmerHypotheses:661 | inductive | 51 | The descent pair `O` with the labels `c` is a lift setting for the twist `ϑ`. |
 | `CriticalPair.lValueData` | OneLift.HeckeValues.CharacterLiftNorm:86 | def | 48 | The lift data `New.LValueData` for the pair `p = (ν, z)` twisted by the tame character `ϑ`, when `n` has `2 z ≥ 4` elements: the chosen places together with the set `Q` of `ϑ`, the row lengths `c τ - z` and the character `ν ϑ`. |
 | `liftChar` | Reduction.Data.LevelAndTwists:335 | def | 41 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ of U(1)(𝔸). |
-| `lastResidueLevel` | UpperBound.Objects.RowChain:129 | def | 39 | The group of reductions that cuts out the level on Y_m: the families in ∏_w GL(Y_m mod w), w over the level places, that are 1 at the chosen places above p₀, p₁ (the left summand) and block upper triangular at the places of Q (the right sum |
 | `goodLift` | Determinant.Twist.FitTwists:107 | def | 39 | The theta lift `New.Data.singleLift` for the tame character `ϑ` and index `j`, restricted to the good forms. |
+| `lastResidueLevel` | UpperBound.Objects.RowChain:129 | def | 39 | The group of reductions that cuts out the level on Y_m: the families in ∏_w GL(Y_m mod w), w over the level places, that are 1 at the chosen places above p₀, p₁ (the left summand) and block upper triangular at the places of Q (the right sum |
 | `TameChar.invAvatar` | Congruences.GaloisRepresentations.SelmerHypotheses:138 | def | 38 | The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute Galois group of E with values in ℚ̄_ℓ. |
 | `NodeFamily` | Determinant.AuxiliaryForms.PathData:463 | def | 36 | An invertible matrix modulo `𝔪` for each node. |
 | `Corner.IsTurn` | Determinant.AuxiliaryForms.Turns:122 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
@@ -92,27 +92,27 @@
 | `Spanning.Multiplicities` | 73 | 11 | 15 |
 | `Congruences.FitTwistsExist` | 20 | 9 | 45 |
 | `UpperBound.Size` | 109 | 7 | 6 |
-| `Spanning.Frames` | 792 | 0 | 0 |
-| `Spanning.Unfolding` | 945 | 0 | 0 |
-| `Appendix.DiscreteSeries` | 326 | 0 | 0 |
 | `UpperBound.ElementaryDivisors` | 528 | 0 | 0 |
-| `Derivatives.Vacuum` | 231 | 0 | 0 |
+| `Spanning.Frames` | 792 | 0 | 0 |
 | `Spanning.RemainingTerms` | 671 | 0 | 0 |
-| `UpperBound.Kernels` | 76 | 0 | 0 |
-| `Spanning.Bessel` | 411 | 0 | 0 |
-| `Derivatives.Divisibility` | 115 | 0 | 0 |
-| `Determinant.Exchange` | 342 | 0 | 0 |
-| `Congruences.Lifting` | 474 | 0 | 0 |
-| `OneLift.TestedForms` | 39 | 0 | 0 |
-| `Derivatives.Field` | 169 | 0 | 0 |
-| `Reduction.Zeros` | 36 | 0 | 0 |
-| `OneLift.FalseLifts` | 146 | 0 | 0 |
 | `Derivatives.FormalGroup` | 103 | 0 | 0 |
-| `Spanning.MainTerm` | 257 | 0 | 0 |
+| `Spanning.Unfolding` | 945 | 0 | 0 |
+| `Congruences.Lifting` | 474 | 0 | 0 |
+| `Spanning.Bessel` | 411 | 0 | 0 |
 | `Derivatives.Sharpness` | 193 | 0 | 0 |
+| `Spanning.MainTerm` | 257 | 0 | 0 |
+| `Determinant.Exchange` | 342 | 0 | 0 |
+| `Derivatives.Vacuum` | 231 | 0 | 0 |
+| `OneLift.FalseLifts` | 146 | 0 | 0 |
+| `Appendix.DiscreteSeries` | 326 | 0 | 0 |
+| `Derivatives.Field` | 169 | 0 | 0 |
+| `Derivatives.Divisibility` | 115 | 0 | 0 |
 | `Spanning.SecondMoment` | 63 | 0 | 0 |
 | `Reduction.Lattices` | 82 | 0 | 0 |
 | `Congruences.LocalLoss` | 124 | 0 | 0 |
+| `Reduction.Zeros` | 36 | 0 | 0 |
+| `UpperBound.Kernels` | 76 | 0 | 0 |
+| `OneLift.TestedForms` | 39 | 0 | 0 |
 | `Reduction.PrimeSums` | 22 | 0 | 0 |
 
 ### 5. 主な部品とひねり

@@ -174,23 +174,23 @@ flowchart TD
 | `DescentPair.conjKernel_equivariant` | UpperBound.Objects.AuxiliaryPair:1016 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
 | `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | UpperBound.Objects.AuxiliaryPair:1042 | thm | 43 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（64）、`Lib.GLn.SchurModule`（60）、`Lib.General.NumberTheory`（45）、`Lib.Adelic.Unitary`（44）、`Lib.Weil.DualPair`（44）、`Lib.CM.Sigma`（21）、`Lib.General.LinearAlgebra`（20）、`Lib.General.Algebra`（19）
+Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（64）、`Lib.GLn.SchurModule`（60）、`Lib.General.NumberTheory`（45）、`Lib.Weil.DualPair`（44）、`Lib.Adelic.Unitary`（44）、`Lib.CM.Sigma`（21）、`Lib.General.LinearAlgebra`（20）、`Lib.Adelic.Hecke`（19）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 9 |
-| `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:129 | 6 |
+| `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `card_ResField` | Lib.Adelic.Adeles.Basic:608 | 5 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
 | `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
-| `Modulus.matrix_eq_iff_map_modulusResidue_eq` | Lib.General.Algebra.LevelModulus:130 | 3 |
-| `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:125 | 3 |
-| `LevelPlaces.ideal_levelModulus_one` | Lib.General.Algebra.LevelModulus:94 | 3 |
-| `Rows.places_levelModulus` | Lib.General.Algebra.LevelModulus:107 | 3 |
-| `Exchange.negCount_one_and_neg_one` | Lib.DiscreteSeries.FlenstedJensen.Defs:211 | 3 |
-| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:870 | 3 |
+| `star_highestVector` | Lib.GLn.SchurModule.SchurOrthogonality:163 | 3 |
+| `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:98 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
+| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
+| `relIndex_ne_zero_of_isLevel` | Lib.Adelic.Unitary.CongruenceLevels:324 | 3 |
 | `relIndex_levelOf` | Lib.Adelic.Unitary.CongruenceLevels:364 | 3 |
+| `Exchange.negCount_one_and_neg_one` | Lib.DiscreteSeries.FlenstedJensen.Defs:211 | 3 |
 

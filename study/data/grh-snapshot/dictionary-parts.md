@@ -17,7 +17,7 @@
 | A 枠から θ の積の引き戻し | (a) 恒等式：タイトなフレームの一次写像で θ の積を引き戻し、テータ関数にして、ヴェイユのモデルのベクトル F を作る | `exists_isResolutionProduct_of_isTightFrame` | 106 | 2121 | 0 | 0 |  |
 | B 真空の展開（フーリエ反転） | (a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く | `exists_intVacuum_eq_sum_of_isThetaFunction` | 163 | 2540 | 42 | 365 | Lib.Weil.MixedModel 161、Lib.Weil.Construction 52、Lib.CM.ConjugateCurve 31、Lib.Adelic.Unitary 29 |
 | C 一つの曲線の整数性 | (b) 整数性：θ の平行移動を δ̄ 倍した点で読むと θ^N × 整な級数 | `exists_prod_twistedTranslate_eq_thetaProd_mul` | 2 | 486 | 0 | 0 |  |
-| D フレームの存在（p と素な長さ） | (c) と前提：長さが p と素なタイトなフレーム | `exists_coprime_isTightFrame_sq` | 152 | 1079 | 54 | 2 | Lib.General.LinearAlgebra 1、Lib.General.NumberTheory 1 |
+| D フレームの存在（p と素な長さ） | (c) と前提：長さが p と素なタイトなフレーム | `exists_coprime_isTightFrame_sq` | 152 | 1079 | 54 | 2 | Lib.General.NumberTheory 1、Lib.General.LinearAlgebra 1 |
 | E 分解の整数性 | (c) 恒等の分解 u_j が p の上で整 | `finiteImage_resolutionVectors_mem`, `isResolution` | 95 | 1066 | 4 | 0 |  |
 | F つなぎ | 有理点への置き換え、周期への写り、thetaMultiples への所属 | `exists_rho_finiteImage_eq_and_coprime_mul_mem`, `mul_neg_sum_mul_conj_mem_cmCurve_lattice`, `mem_thetaMultiples_of_jetSeries_eq_prod`, `exists_finHeisenbergOp_rho_eq_smul` | 112 | 2059 | 7 | 2 | Lib.CM.Integrality 2 |
 
@@ -27,10 +27,10 @@
 
 | 部品 | 減る New | 減る Lib | 減る Lib の主なモジュール |
 |---|---:|---:|---:|
-| A 枠から θ の積の引き戻し | 7 | 7 | Lib.CM.Integrality 3、Lib.Shimura.ComplexTheta 3、Lib.Weil.Construction 1 |
+| A 枠から θ の積の引き戻し | 7 | 7 | Lib.Shimura.ComplexTheta 3、Lib.CM.Integrality 3、Lib.Weil.Construction 1 |
 | B 真空の展開（フーリエ反転） | 9 | 278 | Lib.Weil.MixedModel 160、Lib.Weil.Construction 42、Lib.Adelic.Unitary 29、Lib.General.Groups 14、Lib.Adelic.Landherr 12 |
 | C 一つの曲線の整数性 | 1 | 69 | Lib.CM.Integrality 50、Lib.CM.FormalGroup 13、Lib.General.Algebra 4、Lib.CM.Sigma 2 |
-| D フレームの存在（p と素な長さ） | 36 | 2 | Lib.General.LinearAlgebra 1、Lib.General.NumberTheory 1 |
+| D フレームの存在（p と素な長さ） | 36 | 2 | Lib.General.NumberTheory 1、Lib.General.LinearAlgebra 1 |
 | E 分解の整数性 | 2 | 0 |  |
 | F つなぎ | 7 | 70 | Lib.CM.Integrality 51、Lib.CM.FormalGroup 13、Lib.General.Algebra 4、Lib.CM.Sigma 2 |
 
@@ -57,19 +57,19 @@ A と B を両方外すと：New 16、Lib 286 減る（主な Lib：Lib.Weil.Mix
 |---|---:|
 | New.OneLift.ComparisonOperator.GluingMaps | 11 |
 | New.OneLift.LiftVolumeHeight | 8 |
-| New.UpperBound.Divisibility.LocalDivisibility | 6 |
-| New.OneLift.HeckeValues.AlgebraicPartIntegrality | 6 |
 | New.OneLift.HeckeValues.TwistedValueHeights | 6 |
+| New.OneLift.HeckeValues.AlgebraicPartIntegrality | 6 |
+| New.UpperBound.Divisibility.LocalDivisibility | 6 |
 | New.Derivatives.Vacuum.Divisibility | 5 |
 | Main | 5 |
-| New.Reduction.OneSidedBound | 4 |
-| New.Determinant.AuxiliaryForms.SpanningForms | 4 |
-| New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
 | New.Congruences.Selmer.ClassSums | 4 |
-| New.Determinant.Twist.LongForms | 3 |
-| New.Congruences.FitTwistsExist | 3 |
+| New.Reduction.OneSidedBound | 4 |
+| New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
+| New.Determinant.AuxiliaryForms.SpanningForms | 4 |
 | New.UpperBound.Divisibility.ValuationAtLevel | 3 |
+| New.Congruences.FitTwistsExist | 3 |
 | New.Reduction.ShortAndEnough | 3 |
+| New.Determinant.Twist.LongForms | 3 |
 
 直接の利用者を使う宣言：
 

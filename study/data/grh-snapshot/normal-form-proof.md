@@ -159,13 +159,13 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 121。フォルダ
 | `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:282 | 4 |
 | `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:301 | 4 |
 | `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 3 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 3 |
-| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:920 | 3 |
-| `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 3 |
-| `derivative_derivative_negLogTheta` | Lib.CM.Integrality.LogTheta:196 | 2 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:55 | 2 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 3 |
+| `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
+| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:920 | 3 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 3 |
+| `piPrime_ne_zero` | Lib.CM.FormalGroup.PrimeNotation:283 | 2 |
+| `expSubst_smul_negLogTheta_sub_rescale_eq` | Lib.CM.Integrality.LogTheta:238 | 2 |
+| `constantCoeff_smul_sub_rescale` | Lib.General.Algebra.SeriesBounds:137 | 2 |
 

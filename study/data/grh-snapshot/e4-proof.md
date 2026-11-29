@@ -197,23 +197,23 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:741 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 465。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（66）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（51）、`Lib.Adelic.Adeles`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.Weil.DualPair`（8）
+Lib の入り口：New の宣言が直接使う Lib の宣言 465。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（66）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（51）、`Lib.Adelic.Adeles`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Analysis`（8）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 15 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 10 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 10 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 9 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 9 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 9 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 7 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 7 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
 | `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 6 |
 | `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 6 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 5 |
+| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 5 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 5 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 5 |
-| `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 5 |
 

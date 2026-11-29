@@ -25,9 +25,9 @@
 | `Space.IsForm.toIsAutomorphic` | Adelic.AutomorphicForms.Basic | 138 | `trivialLift_eq_smul_thetaLift` |  |
 | `LevelPlaces.instFactEventuallyEqSubtypeGfMemSubgroupLevelOfSumChosenIndexTwistIndexPlaceAtComplexNhdsOfNatCoeMonoidHomCompForallGeneralLinearGroupResFieldReductionForall` | Adelic.AutomorphicForms.PAdicGauge | 129 | `kernelForm`、`vectorKernelForm` |  |
 | `Space.IsAutomorphic.conj` | Adelic.AutomorphicForms.Basic | 118 | `normalizedDescent_eq_smul_star_lift_swap` |  |
-| `Space.IsAutomorphic.rat_mul` | Adelic.AutomorphicForms.Basic | 117 | `trivialLift_eq_smul_thetaLift` |  |
-| `Space.IsAutomorphic.continuous` | Adelic.AutomorphicForms.Basic | 117 | `trivialLift_eq_smul_thetaLift` |  |
 | `Space.isAutomorphic_const` | Adelic.AutomorphicForms.Basic | 117 | `inner_thetaLift_constForm_self` |  |
+| `Space.IsAutomorphic.continuous` | Adelic.AutomorphicForms.Basic | 117 | `trivialLift_eq_smul_thetaLift` |  |
+| `Space.IsAutomorphic.rat_mul` | Adelic.AutomorphicForms.Basic | 117 | `trivialLift_eq_smul_thetaLift` |  |
 | `IsJointHarmonic.exists_eq_smul_of_row_weight` | DiscreteSeries.Theta.FockJointHarmonics | 111 | `lowestKType_eq_staircaseWeight` | Let `Φ` be a joint harmonic for `T`, `l`, `l'`: a nonzero polynomial, with `l` and `l'` matching, that is `K`-highest for the row and column actions with the weights of the two lowest `K`-types, and termwise harmonic for `T` and `T.swap`. |
 | `LevelPlaces.isOfFinOrder_level_char` | Adelic.AutomorphicForms.PAdicGauge | 106 | `conjKernel_equivariant`、`vectorKernel_equivariant` | The character `χ` of the finite group `H`, read on the level, has values of finite order. |
 | `IsHeckeOfType.norm_heckeCoeff_le` | ClassField.HeckeL.ContinuationAtOne | 87 | `trivialLiftLogConstant_spec` |  |
@@ -47,8 +47,8 @@
 | `isHCParam_hcParameter` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 7 | `isHCParam_paramV` | Index the entries of the decreasing sequence `hcParameter κ e (card n) w` by `n` through the enumeration `Fintype.equivFin n`. |
 | `IsBlockRule.hasGap_left` | DiscreteSeries.Theta.BlockRule | 6 | `isJointHighest_productOfMinors` |  |
 | `mem_blockDiagAlg_one` | DiscreteSeries.Holomorphic.MaximalCompactMinors | 5 | `realPairWeil_one_polyVector` | For the constant signs `1` there is one block, so every matrix is block diagonal. |
-| `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
 | `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
+| `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
 | `Exchange.negCount_one_and_neg_one` | DiscreteSeries.FlenstedJensen.Defs | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
 | `HCParam.HasGap.injective` | DiscreteSeries.FlenstedJensen.Defs | 3 | `isJointHighest_productOfMinors` |  |
 

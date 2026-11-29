@@ -220,23 +220,23 @@ flowchart TD
 | `ζ` | Reduction.Data.FieldsAndPlaces:299 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
 | `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（29）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（9）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.Cohomology.Etale`（1）、`Lib.GLn.SchurModule`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（29）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（9）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.GLn.SchurModule`（1）、`Lib.Cohomology.Etale`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
-| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
 | `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
+| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `jet_monomial` | Lib.GLn.SchurModule.Basic:283 | 1 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 1 |
-| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:188 | 1 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
+| `constantCoeff_rescale` | Lib.General.Algebra.IntegralPowerSeries:309 | 1 |
+| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 1 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 1 |
+| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 1 |
 

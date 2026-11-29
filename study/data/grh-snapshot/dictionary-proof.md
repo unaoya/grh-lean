@@ -94,7 +94,7 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.ClassField.Places`（11）、`Lib.General.Algebra`（11）、`Lib.Adelic.Unitary`（7）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）
+Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Algebra`（11）、`Lib.ClassField.Places`（11）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）、`Lib.Adelic.Unitary`（7）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -103,14 +103,14 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダ
 | `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 5 |
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 5 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
 | `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
-| `QuadField.betaK_mul_one_sub` | Lib.General.NumberTheory.ImaginaryQuadraticField:229 | 2 |
-| `v_conjLoc` | Lib.Adelic.Adeles.Basic:465 | 2 |
-| `Space.exists_fourier_coefficients` | Lib.Weil.Construction.FourierInversion:425 | 2 |
-| `Space.theta_rho` | Lib.Weil.Construction.AdelicRepresentation:1060 | 2 |
+| `QuadField.area_eq_of_eq_scaledIdeal` | Lib.CM.GoodReduction:271 | 2 |
+| `v_algebraMap_eq_one` | Lib.Adelic.Adeles.Basic:201 | 2 |
+| `exists_forall_mul_mem_Ô` | Lib.Adelic.Adeles.Basic:718 | 2 |
+| `hasSubst_linearSeries` | Lib.CM.Integrality.LogTheta:417 | 2 |
 

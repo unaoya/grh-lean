@@ -70,8 +70,8 @@ flowchart TD
 | `OneLift.ComparisonOperator` | 4 | 309 | integral_forms_long |
 | `Spanning.Unfolding` | 1 | 298 | integral_forms_long |
 | `Reduction.Data` | 96 | 219 | integral_forms_long |
-| `Derivatives.Field` | 14 | 187 | integral_forms_long |
 | `UpperBound.Kernels` | 6 | 187 | integral_forms_long |
+| `Derivatives.Field` | 14 | 187 | integral_forms_long |
 | `Derivatives.Vacuum` | 2 | 154 | integral_forms_long |
 | `Congruences.GaloisRepresentations` | 1 | 130 | integral_forms_long |
 | `Reduction.PrimeSums` | 1 | 66 | integral_forms_long |
