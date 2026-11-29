@@ -42,3 +42,10 @@
 - HTML の説明の文は、元の grh 版について書いたもののまま。図と数だけが写しのもの。分析の内容を決め直すときに、文も書き直す。
 - 道具は、問いごとのスクリプトを減らし、汎用のコマンドに、対象（版、根、目標、節点）を引数やデータで渡す形にする。
 - 調査用の写しは、分析の内容と道具の整理が済むまで、印 `snap-20261129-1` のままにする（二つ目の印 `snap-20261129-2` は用意されているが、まだ取り込んでいない）。
+
+## 4. 次の印で無くなる宣言（2026-11-29、監視からの知らせ）
+
+人の判断で、使われなくなった 9 個の宣言を消す：`allowedLoss_gaugeLe_compositeLift`、`BlockIndex.nonempty_equiv_sum`、`HasWeightNormSqLe.prod`、`Data.gridSpace_subdiag`、`Filling.reducedImageBesselHEquiv_reduction_inclHFin`、`trivialLiftScale_spec`、`stableProductsIdeal_spec`、`rescaledCouplingCoeff_spec`、`discriminant_of_not_isLatticeOfRank`。連鎖で使われなくなる定義・補題も消える。
+
+文書への影響：主不等式の証明の文書は、正規形の性質 (4)「ϖ の取り方」として `exists_of_norm_eq` を挙げている（3 章と付録に一回ずつ）。二つ目の印でこれは `rescaledCouplingCoeff_spec` に書き換わり、その次の印で消える。文書はもともと「(4) は主定理の閉包のどこでも使われていない」と書いている。次に取り込むとき、性質 (4) の項目そのものを文書から外す。
+

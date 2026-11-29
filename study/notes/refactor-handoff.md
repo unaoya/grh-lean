@@ -115,6 +115,5 @@
 
 開いている依頼だけを書く。
 
-- **使われなくなった定理を消してほしい（2026-11-29、人の指示）。** `New.Data.allowedLoss_gaugeLe_compositeLift`（`New/UpperBound/Divisibility/LocalDivisibility.lean`。元の `exists_err_gaugeLe_compositeLift` を書き換えたもの）は、印 `snap-20261129-1` の時点で、どの宣言からも使われていない（直接使う宣言 0、主不等式の閉包にも入らない）。元の版では、誤差 `divisibilityError` をこの定理から choose で取り出していたので要だったが、誤差を式（`allowedLoss`）で定義したので、役目が無くなった。整除性の中身は、一つ手前の `exists_colengthDvd_gaugeLe_compositeLift` を通って使われている。ファイルの冒頭の注釈にも、この定理の名前が挙がっているので、合わせて直してほしい。
-- **同じ形がほかに無いかを調べてほしい。** 存在定理を「値の定義＋性質の補題」に分けた結果、もとの定理（または、それをまとめ直した定理）が誰にも使われなくなっているもの。調べ方の一つ：New の定理のうち、五つの主定理の閉包に入らないもの（元の版では入っていたもの）。こちらの道具では `python3 -I study/tools/dg.py <版> info <名前>` で、直接使われる数と閉包が見られる。消すかどうかは、一覧を人に見せて決めてほしい。
+- 今は無い。使われなくなった定理を消す件（`allowedLoss_gaugeLe_compositeLift` と、同じ形の 8 個）は、監視の側で Codex への依頼になった（2026-11-29）。次の印で無くなる。
 - 次の印は、メインか人が求めた時に付けてほしい。
