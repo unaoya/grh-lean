@@ -834,7 +834,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item \textbf{空間 $V_j$}：階数 $r + t = 6r$ の標準の定値空間。
 \item \textbf{一本の持ち上げ} $\Theta_{j,\vartheta}$（\lean{singleLift}、\src{New/Determinant/Norms/AdjointThetaLift.lean:260}）：$W_j$ の上の主レベルの保型形式を、$V_j$ の上の代数的保型形式に送るテータ持ち上げ。組 $(W_j, V_j)$ と指標、素点をまとめたものを\textbf{降下の組}という（\lean{descentPair}）。$W_j$ は $j < m$ で定値でないので、\ref{sec:whatis} の一般の形の持ち上げである。
 \item 良い保型形式（冪等元 $e_0$ の像）への制限が \lean{goodLift}、その体積 $\det(u^* u)$ が \lean{liftDeterminant}。
-\item 鎖の体積の比は、一本ずつの体積の比の積に、ヘッケ値の比などのスカラーを掛けたものになる（\lean{exists_div_chainDeterminant_one_eq}。\ref{ch:lower} 章）。$Y_j \to Y_{j+1}$ の鎖と $W_j \to V_j$ の持ち上げがどう結びつくか（Lean の注釈では、持ち上げの「三角形」と交換の関係）は、まだ読んでいない。
+\item 鎖の体積の比は、一本ずつの体積の比の積に、ヘッケ値の比などのスカラーを掛けたものになる（\lean{exists_div_chainDeterminant_one_eq}。\ref{ch:lower} 章）。$Y_j \to Y_{j+1}$ の鎖と $W_j \to V_j$ の持ち上げの結びつきは、主張の形だけを \ref{sec:volratio} の段 3 に書いた（証明は読んでいない）。
 \end{itemize}
 
 \item[(3b) $U(1)$ からの階数 $1$ の持ち上げ]
@@ -2439,32 +2439,73 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 
 \subsection{体積の比を、三段に分ける}\label{sec:volratio}
 
+この節の中身は、Lean の主張と注釈から書いた。証明は読んでいない。
+
+\paragraph{登場するもの。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{鎖の体積 $Z(\vartheta)$}：鎖 $\Theta_\vartheta : Y_0 \to Y_1 \to \cdots \to Y_m$（$m$ 本のテータ持ち上げの合成を、目標の保型形式に制限したもの）の体積 $\det(\Theta_\vartheta^*\Theta_\vartheta)$。添字の無い $Z$ は、合成した全体の体積である。
+\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）：ひねりは、$U(1)$ の指標 $\vartheta$ 一つである。鎖の $j$ 本目の持ち上げには、その $j$ 乗 $\vartheta^j$ を掛けた指標を使う（\lean{chainChar}）。$m$ 重のひねりとは、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも自明でない（$Q$ の各素点で）ひねりのことである。$\vartheta_\iota^j$ は、$\iota$ のために選んだひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
+\item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（\ref{sec:threekinds} の (3a)）：鎖の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。鎖の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、鎖を一本ずつ調べるために用意したものである。
+\item \textbf{一本の持ち上げの体積 $Z_j(\vartheta^j)$}：$u_j$ を良い保型形式に制限したものの体積 $\det(u_j^* u_j)$（\lean{liftDeterminant}）。
+\item \textbf{ヘッケ値}：ヘッケ指標の $L$ 関数の、整数点での値（部分 $L$ 値）のこと。ヘッケ作用素の固有値ではない。ヘッケ値の積（\lean{heckeValueProd}）は、三つの指標についての「素点のノルム $\times$ 部分 $L$ 値の絶対値の二乗」の積である。
+\end{itemize}
+
 \begin{lemma}[体積の比、\lean{heightLe_chainDeterminant_one_div}]\label{lem:volratio}
 ひねりの族 $\vartheta_\iota$ が小さい比を持ち（\lean{HasSmallRatios}）、$1 \le j \le m$ で、一本の持ち上げの体積の比 $Z_j(1)/Z_j(\vartheta_\iota^j)$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下なら、$Z(1)/Z(\vartheta_\iota)$ の高さは $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。
 \end{lemma}
 \leanat{New/Determinant/Twist/LongForms.lean:184}
 
-\begin{description}[leftmargin=2em,style=nextline]
-\item[段 3：鎖を、一本ずつに分ける]
-\[
-  \frac{Z(1)}{Z(\vartheta)} = (\text{スカラー})^{-d}\cdot\prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta^j)}
-\]
-（\lean{exists_chainDeterminant_one_div_eq}、162 行。材料は \src{New/Determinant/Chain/NormOfChain.lean}）。$Z_j$ は、一本の持ち上げ $W_j \to V_j$（\ref{sec:threekinds} の (3a)）を良い保型形式に制限したものの体積（\lean{liftDeterminant}）。スカラーは、$\vartheta$ のモジュラスのノルムの冪と、$1 \le i < j \le m$ についての $L$ 値の比の積（\lean{quotientRatio}）。
-\begin{itemize}[leftmargin=*,nosep]
-\item 鎖の $j$ 本目の持ち上げは $\vartheta^j$ でひねられるので、$j$ 番目の因子は $\vartheta^j$ での比になる。$m$ 重のひねり（$\vartheta, \dots, \vartheta^m$ がどれもひねり）が要るのは、このため。
-\item 使う道具（注釈から）：持ち上げと降下の「三角形」、正方形の可換性（上がって下がる $=$ 下がって上がる、$L$ 値の因子を除く）、交換の恒等式（Siegel--Weil 型）。中身は読んでいない。
+この補題が段 3 である。仮定（一本の持ち上げの体積の比の高さ）を示すのが、段 4・5・6 である。
+
+\subsubsection{段 3：鎖を、一本ずつに分ける}
+
+等式は
+\begin{equation}\label{eq:chainsplit}
+  Z(\vartheta) = \Bigl(C\cdot N(Q)^{e/2}\prod_{1 \le i < j \le m} q_{ij}(\vartheta)\Bigr)^{d}\cdot\prod_{j=1}^m Z_j(\vartheta^j)
+\end{equation}
+である（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}、\src{New/Determinant/Chain/NormOfChain.lean}）。$C > 0$ と整数 $e$ は $\vartheta$ によらない。$N(Q)$ は $\vartheta$ のモジュラスのノルム、$q_{ij}(\vartheta)$ はヘッケ値の比の積（\lean{quotientRatio}）、$d$ は目標の空間の次元である。$\vartheta = 1$ の場合と割り算すれば、$Z(1)/Z(\vartheta)$ は、スカラーの $d$ 乗と、$Z_j(1)/Z_j(\vartheta^j)$ の積になる。
+
+「線形写像を合成したから、体積は掛け算になる」という単純な話ではない。合成 $A \circ B$ の体積は、一般には $A$ と $B$ の体積の積にならない（$A$ を $B$ の像に制限した体積が要る）。ここでは、次の二つの事実から掛け算の形が出る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{一本の持ち上げ}：$u_j^* u_j$ の行列式は、定数の $d$ 乗 $\times$ $\det R_j$ に等しい。$R_j$ は、$j$ 本目の持ち上げの Rallis の内積公式に現れる級数で、目標の保型形式の空間の上のヘッケ作用素として働く（\lean{exists_normDet_goodLift_sq_eq}）。
+\item \textbf{鎖}：目標の保型形式の上で、$\Theta_\vartheta^*\Theta_\vartheta = c(\vartheta)\cdot c_Q^{\,m}\cdot R_1 R_2\cdots R_m$。つまり、鎖の「長さの二乗」を与える作用素は、$m$ 個のヘッケ作用素の積のスカラー倍である（\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）。$|c(\vartheta)|$ が、式~\eqref{eq:chainsplit} のスカラーである。
 \end{itemize}
+行列式を取ると、$\det(R_1\cdots R_m) = \prod_j\det R_j$ なので、式~\eqref{eq:chainsplit} が出る。掛け算になっているのは、同じ空間（目標の保型形式）の上の作用素 $R_j$ の積である。
 
-\item[段 4：一本の持ち上げ]
-ひねりによらないテータ級数から\textbf{比較作用素} $U_\vartheta$ を作ると、ひねりによらない $C \ne 0$ で
+鎖の式を示すのに使う道具（注釈から）：持ち上げと降下の「三角形」、正方形の可換性（上がって下がる $=$ 下がって上がる、$L$ 値の因子を除く）、交換の恒等式（Siegel--Weil 型）。スカラー $c(\vartheta)$ の中のヘッケ値の比 $q_{ij}$ は、この可換性の定数から来る。
+
+高さについては、式~\eqref{eq:chainsplit} のスカラーの部分の高さが $d\cdot b$ 以下であること（良いひねりの「小さい比」の条件 \lean{HasSmallRatios}）と、一本ずつの比の高さ（仮定）を足せば、補題~\ref{lem:volratio} になる。
+
+\subsubsection{段 4：一本の持ち上げの体積の比を、ヘッケ値の比にする}
+
+\textbf{比較作用素} $U_\vartheta$ は、$V_j$ の上の保型形式の空間の上の線形作用素（自分自身への線形写像）で、貼り合わせの写像 $\mathrm{glue}_\vartheta$（$V^\circ$ の上の保型形式の組 $\to$ $V_j$ の上の保型形式）から $U_\vartheta = (\text{定数})\cdot\mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$ と作る。線形代数の恒等式
 \[
-  Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = C\cdot(\text{ヘッケ値の積の比})^d
+  Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = \det(u_j^*\,U_\vartheta\,u_j)
 \]
-となる。$\det(\mathrm{pr}\,U_\vartheta)$ は、$\vartheta = 1$ では無限素点で小さく、$\vartheta = \vartheta_\iota^j$ では $\iota$ で大きすぎない（持ち上げへの射影の分母で抑える。良いひねりの条件を使う）。結果が \lean{heightLe_liftDeterminant_ratio}（\src{New/OneLift/LiftVolumeHeight.lean:734}）。中身は読んでいない。
+（$\mathrm{pr}$ は持ち上げの像への直交射影。\lean{normDet_sq_mul_det_compression}）の右辺が、ひねり $\vartheta$ にはヘッケ値を通してだけ依存する：
+\[
+  Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = C\cdot(\text{ヘッケ値の積})^d .
+\]
+だから、体積の比 $Z_j(1)/Z_j(\vartheta)$ は、ヘッケ値の積の比の $d$ 乗に、$\det(\mathrm{pr}\,U_\vartheta)/\det(\mathrm{pr}\,U_1)$ を掛けたものになる。この余分な因子は、次のように抑える。
+\begin{itemize}[leftmargin=*,nosep]
+\item $\det(\mathrm{pr}\,U_1)$ は、無限素点で小さい（$U_1$ は短い）。
+\item $\det(\mathrm{pr}\,U_{\vartheta})$ は、$\vartheta = \vartheta_\iota^j$ で、$\iota$ で大きすぎない（射影 $\mathrm{pr}$ の分母で抑える。良いひねりの条件を使う）。
+\end{itemize}
+結果が \lean{heightLe_liftDeterminant_ratio}（\src{New/OneLift/LiftVolumeHeight.lean:734}）である。
 
-\item[段 5：ヘッケ値の比]
-ヘッケ値の積は、$k/2$ 個の\textbf{主な組}（\ref{sec:e2}）の $L$ 値の比の二乗と、分岐した組の比に分かれる（\lean{heckeValueRatioFactors_spec}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:1056}）。分岐した組の比は、良いひねりの条件で抑える。主な組の比が、次の節。
-\end{description}
+\subsubsection{段 5：ヘッケ値の比を、主な組の $L$ 値の比にする}
+
+ヘッケ値の積は、$k/2$ 個の\textbf{主な組}（\ref{sec:e2}）の $L$ 値の比の二乗と、分岐した組の比に分かれる（\lean{heckeValueRatioFactors_spec}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:1056}）。分岐した組の比は、良いひねりの条件で抑える。主な組の比が、次の節である。
+
+\paragraph{段のつながり。}
+\[
+  \frac{Z(1)}{Z(\vartheta)}
+  \;\xrightarrow{\text{段 3}}\; \prod_j\frac{Z_j(1)}{Z_j(\vartheta^j)}
+  \;\xrightarrow{\text{段 4}}\; (\text{ヘッケ値の積の比})^d
+  \;\xrightarrow{\text{段 5}}\; \prod_{\text{主な組}}\Bigl(\frac{L(z, \nu^{-1})}{L(z, (\nu\vartheta)^{-1})}\Bigr)^{2d}
+  \;\xrightarrow{\text{段 6}}\; \text{jet の評価（②、④）}
+\]
+各段で落ちる因子（段 3 のスカラー、段 4 の比較作用素の行列式、段 5 の分岐した組の比）は、良いひねりの条件で、誤差の範囲に抑える。段 3 と段 4 をつなぐのは、一本の持ち上げの体積 $Z_j$ である：段 3 が鎖の体積を $Z_j$ に分け、段 4 がその $Z_j$ をヘッケ値で書く。
 
 \subsection{主な組の $L$ 値の比：四つの因子}\label{sec:mainpair}
 
