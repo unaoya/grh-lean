@@ -131,11 +131,17 @@
 
 \subsection{主張}
 
-この文書の目標は、次の不等式（主不等式。定理~\ref{thm:star}）の証明の形を理解することである。
+この文書の目標は、次の不等式（主不等式。定理~\ref{thm:star}）の証明の形を理解することである：パラメータ $P$ の、任意の許容されるデータ $D$ について
 \[
-  m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
+  m_D\cdot\mathrm{rem}(D) \;\le\; f_D\,a_D\,(\log b_D)^5 .
 \]
-$\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である（定義~\ref{def:mainrem}）。$m$、$f$、$a$、$b$ は証明のために選ぶ補助の数で、$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
+\textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は、$D$ の成分（定義~\ref{def:data}：持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$）で、$\mathrm{rem}(D)$ は、$D$ から決まる実数である（定義~\ref{def:mainrem}）。$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量で、$D$ への依存を具体的に書くと
+\[
+  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr)
+\]
+となる（\lean{totalRemainder_eq}）。$R_q(y)$ は、法 $q$ の算術級数についての素数の和の誤差で、$D$ によらない一変数の関数である（\lean{primeRemainder}）。つまり、$\mathrm{rem}(D)$ が $D$ に依存するのは、\textbf{尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数}を通してだけである。主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
+
+以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。どれも $D$ に依存することは、いつも同じである。
 
 \begin{definition}[主項 main と誤差項 rem、\lean{mainAmount}、\lean{totalRemainder}]\label{def:mainrem}
 $D$ を、パラメータ $P$ の許容されるデータとする（定義~\ref{def:params}、\ref{def:data}）。記号 $K$、$E$、$\Phi$、$f$、$\Phi_a$、$\Phi_b$、$x$、$x_1$、$b$、$a = xb$、$m$、$r$、$k = r + 1 - m$、$M = p_0p_1$ は、そこで決めたものである。このとき
@@ -3376,10 +3382,11 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 \subsection{主張}\label{sec:star}
 
 \begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star}
-パラメータ $P = (q_0, d)$ の、任意の許容されるデータ $D$ について
+パラメータ $P = (q_0, d)$ の、任意の許容されるデータ $D$（定義~\ref{def:data}）について
 \[
   m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
 \]
+$m = m_D$、$f = f_D$、$a = a_D$、$b = b_D$、$\mathrm{rem} = \mathrm{rem}(D)$ は、どれもデータ $D$ から決まる数である。
 \end{theorem}
 \leanat{New/Reduction/MainInequality.lean:91}
 左辺の $\mathrm{rem}$ は、定義~\ref{def:mainrem} の誤差項である：a-place の長い行で実際に得られる整除性（素数の和）と、その期待値の差を、a-place について足したもの。
