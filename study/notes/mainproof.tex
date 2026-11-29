@@ -808,6 +808,33 @@ $E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
 \leanat{New/Reduction/Data/LevelAndTwists.lean:264, 285, 376}
 ひねりは、保型形式そのものを変えるのではなく、\textbf{持ち上げに使う指標を変える}。鎖の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う（\ref{sec:data}）。ひねり $\vartheta$ の鎖 $\Theta_\vartheta$ は、これを $\mu_j\vartheta^j$ に取り替えたものである（\lean{chainChar}）。$j$ 本目に $j$ 乗が掛かるので、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも $Q$ で分岐していること、つまり $m$ 重であることを求める。目標の格子（定義~\ref{def:target}）のひねりの集合 $T$ は、$m$ 重のひねりの全体で、$\vartheta$ が素数 $l$ で許されるとは、$N(Q)$ が $l$ と素なことである。以下 $\vartheta_\iota^{\,j}$ は、$\iota$ のために選んだ一つのひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
 
+\begin{remark}[ひねりは何で、どこで使われるか]\label{rem:twistuse}
+\leavevmode
+\begin{enumerate}[leftmargin=*]
+\item \textbf{ヘッケ指標との関係。}Lean で、ひねり、持ち上げの指標 $\mu_j$、組 $(\nu, z)$ の $\nu$ は、どれも同じ型の指標である：$E$ のノルム $1$ のアデール $U(1)(\mathbb{A})$ の、$E$ の元の上で自明な連続指標（\lean{AutChar}）。$E$ のヘッケ指標（イデール類群の指標。\lean{HeckeChar}）そのものではなく、底変換 $x \mapsto \vartheta(x/\bar x)$ でヘッケ指標になる（\lean{AutChar.baseChange}）。$L$ 値は、この底変換の $L$ 関数の値である（定義~\ref{def:Lvalue}）。
+\item \textbf{組とひねりは別のもの。}組 $(\nu, z)$ の $\nu$ は、重さ $-c$（$c(\tau) \ge z$）の指標で、分岐は選んだ素点（レベル $M$ の素点）にある。ひねり $\vartheta$ は、重さ $0$ で、分岐は別の素点の集合 $Q$ にある。ひねりは、$\nu$ に後から掛ける：指標 $\nu\vartheta$ の持ち上げ、$L$ 値 $L(z, (\nu\vartheta)^{-1})$。
+\item \textbf{ひねりが変えるものは二つ。}(i) \textbf{核の指標}：鎖の $j$ 本目の持ち上げの指標 $\mu_j$ が $\mu_j\vartheta^j$ になる（\lean{chainChar}）。一本の持ち上げ $W_j \to V_j$、階数 $1$ の持ち上げでも同じ。(ii) \textbf{レベル}：$\vartheta$ のモジュラス $Q$ の素点が、レベルの素点に加わる（\lean{levelPlaces}）。保型形式（鎖の入力）は変えない。
+\item \textbf{どこで使われるか。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}}
+\toprule
+場所 & ひねりの現れ方 \\
+\midrule
+上界 A(a)（大きさ） & 自明なひねりだけ。ノルムは $\Theta_1$ で測る \\
+上界 A(b)（指数、整除性） & \textbf{すべてのひねり}。合成持ち上げが、レベルが $p$ と素なすべてのひねりで、同じだけ割り切れることを言う（定理~\ref{ub:thm:err}） \\
+シーソー恒等式 & ひねりごとに成り立つ（定理~\ref{thm:seesaw}） \\
+下界 C & 素数ごとに良いひねり $\vartheta_\iota$ を選ぶ。鎖、一本の持ち上げ、階数 $1$ の持ち上げ、補助の保型形式のどれにも、ひねりが掛かる \\
+jet の評価 ①、③、正規形 & ひねりは出ない（依存の閉包に入らない） \\
+jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
+\bottomrule
+\end{tabular}
+\end{center}
+ひねりは、階数 $1$ の持ち上げだけのものではなく、上界にも現れる。ひねりの型を直接使う宣言は約 $950$ 個で、下界の鎖と補助の保型形式（\src{New/Determinant}）に約 $380$、一本の持ち上げと $L$ 値（\src{New/OneLift}）に約 $200$、上界（\src{New/UpperBound}）に約 $210$、良いひねりの存在（\src{New/Congruences}）に約 $110$ である（HTML の節「ひねりの位置」）。
+\item \textbf{上界で全部のひねりが要る理由。}\interp 下界は、素数 $l$ ごとに都合のよいひねり $\vartheta_\iota$ を選び、$\Theta_{\vartheta_\iota}y$ が整であることを使う（\ref{sec:lbframe}）。そのために、上界で作る保型形式が、どのひねりで持ち上げても整であること（A(b)）を、先に示しておく。大きさ（A(a)）は、ひねらない持ち上げだけで測るので、ひねりは要らない。「整」をすべてのひねりで要求し、「大きさ」をひねり無しで測る、という非対称が、ひねり付きの格子（定義~\ref{def:TL}）の定義に入っている。
+\end{enumerate}
+\end{remark}
+
 \subsubsection{空間 $X_j$ と $Y_j$}\label{sec:spaces}
 
 二本の鎖の空間を述べる。どれも CM 体 $E$ 上のエルミート空間（\ref{sec:groups}）で、$j = 0, 1, \dots, m$。持ち上げの本数 $m$ は偶数で $m \ge 2$。

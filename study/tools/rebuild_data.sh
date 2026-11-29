@@ -92,6 +92,8 @@ run aux-inputs $PY $T/direct_inputs.py $ED New.Data.exists_span_isAuxiliaryForm_
 
 # 主要な量が主張に現れる宣言（量と注記は quantities.json）
 run quantities $PY $T/quantity_uses.py $ED
+# 概念の位置（対象は JSON。ひねり）
+run twist-position $PY $T/concept_position.py $ED --spec $T/twist-position.json
 # データ D の成分の使われ方（成分と注記は data-roles.json）
 run data-roles $PY $T/decl_usage.py $ED --spec $T/data-roles.json
 

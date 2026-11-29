@@ -243,6 +243,7 @@ def main(datadir, outdir):
         upper2e3_md=rd("data", ed, "upper-to-e3.md"),
         contract_md=rd("data", ed, "contract-upper.md"),
         young_md=rd("data", ed, "young-diagram.md"),
+        twist_md=rd("data", ed, "twist-position.md"),
         thetalift_md=rd("data", ed, "theta-lift.md"),
         e1parts_md=rd("data", ed, "e1-parts.md"),
         e1proof_md=rd("data", ed, "e1-proof.md"),
@@ -918,6 +919,19 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>良いひねりは何のために要るか</b>（下界 C <code>integral_forms_long</code> の証明と注釈から）：目標の形式は「ひねり付きの格子」（<code>TwistedLattice</code>）：ひねり ξ ごとに持ち上げ Θ_ξ（ひねった指標での持ち上げの鎖）があり、ξ の法のノルムが素数 l と素なとき、Θ_ξ の像の中で l での整数性が意味を持つ。中心の補題は <code>TwistedLattice.covolume_add_index_nonneg</code>（「A twist for each prime」）：各素数 l と ι にひねり ξ_ι を一つ選び、その素数での整数性は Θ_{{ξ_ι}} で、無限素点での大きさはひねりのない Θ₁ で測る。代わりに、比 Z(1)/Z(ξ_ι)（持ち上げの行列式の比）の高さが費用として入る。C の入力は四つ：補助形式（基底に延ばす。節「下界 C と ① の間」の道 2）、ひねりの族 ξ_ι、持ち上げ Θ_ξ の単射性、比の高さ。比の高さを小さくするために、各 (ℓ, ι) で「合同の少ない」ひねり（L 値の比の逆数の高さと、持ち上げへの射影の分母が小さい）が要り、その存在が <code>exists_isRegularFamily</code>。{TAG['ai']} ひねりなしの持ち上げだけでは、ある素数で L 値が余分に割り切れる（合同）ことがあり、整数性の評価で損をする。素数ごとに合同の少ないひねりに取り替えて測り、取り替えの費用を ② と ④ で抑えている、と読める。</li>
 </ul>
 <div class="md">{md_block(c['galois_md'].split(chr(10), 2)[-1])}</div>
+</section>
+
+<section id="twist"><h2>ひねりの位置</h2>
+<p class="lead">ひねり（テータ持ち上げに使う指標を取り替える、U(1) の指標）が、証明のどこに、どう現れるかを数えた {TAG['der']}（<code>study/tools/concept_position.py</code>、対象は <code>study/tools/twist-position.json</code>）。下の箇条書きは、定義の注釈と、使う宣言の主張を見て書いた。</p>
+<ul class="how">
+<li><b>ひねりは何か</b>：CM 体 E のノルム 1 のアデール U(1)(𝔸) の指標で、E の元の上で自明なもの（<code>AutChar</code>）のうち、重さが 0 で、有限個の素点の集合 Q（モジュラス）でだけ分岐するもの。E のヘッケ指標（イデール類群の指標）そのものではなく、底変換 x ↦ ϑ(x/x̄) でヘッケ指標になる。組 (ν, z) の ν や、持ち上げの指標 μ<sub>j</sub> も同じ型の指標だが、ひねりとは別のもの（重さが 0 でない）。</li>
+<li><b>ひねりが変えるものは二つ</b>（下の 3 の表）：(1) <b>核の指標</b>。鎖の j 本目の持ち上げの指標 μ<sub>j</sub> を μ<sub>j</sub>·ϑ<sup>j</sup> に替える（<code>chainChar</code>、<code>liftKernel</code>、<code>descentPair</code>、<code>lValueData</code>）。(2) <b>レベル</b>。ひねりのモジュラス Q の素点が、レベルの素点に加わる（<code>levelPlaces</code>、<code>twistModulus</code>、<code>gridModulus</code>、<code>levelY</code>）。保型形式（入力）は変えない。</li>
+<li><b>ひねりは、上界にも下界にも現れる</b>。上界：シーソー恒等式はひねりごとに成り立ち、合成持ち上げの整除性（A(b) の側）は、レベルが p と素なすべてのひねりについて述べる。大きさ（A(a) の側）は自明なひねりだけ（主張に現れるのは、自明なひねり 1 として）。下界：素数ごとに良いひねりを選び、鎖、一本の持ち上げ、階数 1 の持ち上げ、補助の保型形式のどれにもひねりが掛かる。</li>
+<li><b>上界で全部のひねりが要るのは、下界のため</b>：下界は、素数 l ごとに都合のよいひねり ϑ<sub>ι</sub> を選び、Θ<sub>ϑ<sub>ι</sub></sub> y が整であることを使う。そのために、上界で作る保型形式が、どのひねりで持ち上げても整であることを、先に示しておく。{TAG['ai']}</li>
+<li><b>jet の評価 ①・③・正規形には、ひねりは入らない</b>（閉包に入らない）。② と ④ は閉包には入るが、主張には現れない。積公式の補題（素数ごとのひねり）は、ひねりの集合を一般の集合 T として述べてあり、ひねりの型は使わない。</li>
+<li><b>m 重のひねり</b>（<code>MFoldTwist</code>）を使うのは、ほとんどが下界の鎖の側（Determinant）。上界と一本の持ち上げは、ふつうのひねり（<code>Twist</code>、<code>TameChar</code>）で述べてある。</li>
+</ul>
+<div class="md">{md_block(c['twist_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="young"><h2>ヤング図形の位置</h2>

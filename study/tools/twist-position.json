@@ -1,0 +1,11 @@
+{
+ "title": "ひねりの位置",
+ "name": "ひねり",
+ "core": ["New.Data.TameChar", "New.Data.Twist", "New.Data.MFoldTwist"],
+ "core_notes": {
+  "New.Data.TameChar": "U(1) のアデールの、重さ 0 の保型指標で、有限個の素点の集合 Q の外で分岐の部分が自明なもの。自明な指標を含む",
+  "New.Data.Twist": "そのうち、Q のどの素点でも実際に分岐しているもの（ひねり）",
+  "New.Data.MFoldTwist": "そのうち、1 ≤ n ≤ m の冪がどれも Q で分岐しているもの（m 重のひねり）。鎖の j 本目に ϑ^j を使うため"
+ },
+ "keys": ["star", "Aa", "Ab", "B", "seesaw", "size", "div", "C", "covol", "vol", "lift1", "ratio", "twist", "aux", "e1", "e2", "nf", "e3", "e4"]
+}
