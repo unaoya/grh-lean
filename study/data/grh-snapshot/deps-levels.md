@@ -4,22 +4,22 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：15748。import の推移閉包の組：104423（宣言で実際に使われる組の割合 15.1%）
+- 宣言の辺から作ったモジュールの組：15778。import の推移閉包の組：106623（宣言で実際に使われる組の割合 14.8%）
 - 閉包の外の組：0（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：1986
+直接の import（本体どうし）：2013
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 1862 | 93.8% |
+| 直接使う | 1888 | 93.8% |
 | 経由で要る | 26 | 1.3% |
-| 要らない候補 | 98 | 4.9% |
+| 要らない候補 | 99 | 4.9% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`Lib.General` 22、`Lib.Adelic` 10、`Lib.DiscreteSeries` 8、`Lib.Weil` 7、`Lib.Shimura` 7、`New.Spanning` 7、`Lib.ClassField` 6、`Lib.GaloisRep` 5、`Lib.GLn` 4、`Lib.Cohomology` 4
+要らない候補の多いフォルダ（import する側）：`Lib.General` 22、`Lib.Adelic` 11、`Lib.DiscreteSeries` 8、`Lib.Weil` 7、`Lib.Shimura` 7、`New.Spanning` 7、`Lib.ClassField` 6、`Lib.GaloisRep` 5、`Lib.GLn` 4、`Lib.Cohomology` 4
 
 ## 3. ディレクトリの水準
 
@@ -50,24 +50,24 @@ import にだけある辺（上位 20。数は import の本数）：
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
-- `New.OneLift` → `New.Reduction`：17981
+- `New.OneLift` → `New.Reduction`：17914
 - `New.Congruences` → `Lib.Adelic`：8785
-- `New.Spanning` → `New.Reduction`：6889
-- `New.Determinant` → `Lib.ClassField`：2362
-- `New.OneLift` → `Lib.ClassField`：1481
-- `New.OneLift` → `Lib.GLn`：1473
-- `New.Reduction` → `Lib.Adelic`：1465
-- `New.Determinant` → `New.Derivatives`：669
+- `New.Spanning` → `New.Reduction`：6733
+- `New.Determinant` → `Lib.ClassField`：2345
+- `New.OneLift` → `Lib.ClassField`：1471
+- `New.OneLift` → `Lib.GLn`：1467
+- `New.Reduction` → `Lib.Adelic`：1431
+- `New.Determinant` → `New.Derivatives`：658
 - `New.Congruences` → `New.Derivatives`：593
 - `New.Congruences` → `Lib.Cohomology`：550
 - `New.Determinant` → `Lib.DiscreteSeries`：396
 - `Lib.Cohomology` → `Lib.PadicHodge`：382
-- `Lib.Weil` → `Lib.GLn`：344
+- `Lib.Weil` → `Lib.GLn`：337
 - `New.Congruences` → `Lib.GLn`：194
-- `New.Spanning` → `New.Derivatives`：160
+- `New.Spanning` → `New.Derivatives`：156
 - `New.Derivatives` → `Lib.GLn`：124
 - `Lib.PadicComparison` → `Lib.ClassField`：118
 - `Lib.CM` → `Lib.Weil`：110
 - `Lib.Cyclotomic` → `Lib.Adelic`：81
-- `New.Reduction` → `Lib.GLn`：81
+- `Lib.CM` → `Lib.Adelic`：79
 

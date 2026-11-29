@@ -4,8 +4,8 @@
 
 ## 1. 名前空間の宣言
 
-- 宣言 41（定義 19、定理 22）
-- ファイル：`New.Reduction.Lattices.TwistedLattice` 41
+- 宣言 38（定義 19、定理 19）
+- ファイル：`New.Reduction.Lattices.TwistedLattice` 38
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IndexLe`、`·IsAllowed`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·eliminationMatrix`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·integralVectors`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -23,19 +23,16 @@
 | 186 | `·indexLe_of_colengthDvd` | ★ |  | `Data.indexLe_of_mem_image_normalizedPoincare` |
 | 209 | `·IndexLe.sumElim` | ★ |  |  |
 | 221 | `·indexLe_card_mul` | ★ | `·IndexLe.of_comp_equiv`、`·IndexLe.sumElim` | `Data.indexLe_normalizedPoincare` |
-| 253 | `·toBlocks₁₁_formGram_sumElim` |  |  |  |
-| 257 | `·toBlocks₂₂_formGram_sumElim` |  |  |  |
-| 284 | `·map_inner_lift_one` | ★ | `·inner_eq` |  |
-| 292 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` |  |
-| 315 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
-| 326 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` |  |
-| 361 | `·volume_eq_det_adjoint_comp` |  |  |  |
-| 367 | `·volume_ne_zero` | ★ |  |  |
-| 374 | `·norm_det_mul_det_gram_le_one` | ★ | `·norm_inner_le_one` |  |
-| 397 | `·eliminationMatrix_spec` | ★ | `·mem_integralVectors` |  |
-| 417 | `·norm_pow_mul_det_gram_le` | ★ | `·eliminationMatrix_spec`、`·norm_det_mul_det_gram_le_one` |  |
-| 458 | `·heightLe_pow_mul_det_gram` | ★ | `·norm_pow_mul_det_gram_le` |  |
-| 481 | `·covolume_add_index_nonneg` | ★ | `·CovolumeLe.norm_map_det_gram_le`、`·CovolumeLe.sumElim`、`·heightLe_pow_mul_det_gram`、`·volume_ne_zero` | `Data.integral_forms_long` |
+| 276 | `·map_inner_lift_one` | ★ | `·inner_eq` |  |
+| 284 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` |  |
+| 307 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
+| 318 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` |  |
+| 353 | `·volume_ne_zero` | ★ |  |  |
+| 360 | `·norm_det_mul_det_gram_le_one` | ★ | `·norm_inner_le_one` |  |
+| 383 | `·eliminationMatrix_spec` | ★ | `·mem_integralVectors` |  |
+| 403 | `·norm_pow_mul_det_gram_le` | ★ | `·eliminationMatrix_spec`、`·norm_det_mul_det_gram_le_one` |  |
+| 444 | `·heightLe_pow_mul_det_gram` | ★ | `·norm_pow_mul_det_gram_le` |  |
+| 467 | `·covolume_add_index_nonneg` | ★ | `·CovolumeLe.norm_map_det_gram_le`、`·CovolumeLe.sumElim`、`·heightLe_pow_mul_det_gram`、`·volume_ne_zero` | `Data.integral_forms_long` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 
@@ -52,7 +49,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 26181 | 10455 |
-| `Data.integral_forms_long` | 23796 | 8357 |
-| `Data.span_short_integralRamified_eq_top` | 9854 | 3127 |
+| `star_inequality` | 26352 | 10477 |
+| `Data.integral_forms_long` | 23953 | 8373 |
+| `Data.span_short_integralRamified_eq_top` | 9970 | 3132 |
 

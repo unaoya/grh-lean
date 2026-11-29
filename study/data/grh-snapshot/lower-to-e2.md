@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（OneLift.HeckeValues.AlgebraicPartSize:362）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8335。そのうち**橋**（根から目標への道の上）6（行数 329）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8351。そのうち**橋**（根から目標への道の上）6（行数 329）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,11 +37,11 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.LiftVolumeHeight` | 10 | 4920 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3267 | integral_forms_long |
-| `Determinant.Twist` | 29 | 2593 | integral_forms_long |
+| `OneLift.LiftVolumeHeight` | 10 | 4937 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3279 | integral_forms_long |
+| `Determinant.Twist` | 29 | 2599 | integral_forms_long |
 | `OneLift.HeckeValues` | 30 | 1664 | integral_forms_long |
-| `Reduction.IntegralTargetForms` | 3 | 1093 | integral_forms_long |
+| `Reduction.IntegralTargetForms` | 3 | 1100 | integral_forms_long |
 | `Determinant.Chain` | 2 | 625 | integral_forms_long |
 | `UpperBound.Objects` | 34 | 446 | integral_forms_long |
 | `Spanning.Multiplicities` | 1 | 399 | integral_forms_long |

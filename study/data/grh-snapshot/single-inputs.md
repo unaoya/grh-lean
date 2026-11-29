@@ -1,11 +1,11 @@
 ## grh-snapshot：exists_hasSmallRatios_heightLe_liftDeterminant_div の直接の入力
 
-根 `exists_hasSmallRatios_heightLe_liftDeterminant_div`（Determinant.Twist.LongForms:139）。根の閉包（New の中の辺）：New の宣言 7359。直接使う New の宣言 29、Lib・Mathlib の宣言 0。
+根 `exists_hasSmallRatios_heightLe_liftDeterminant_div`（Determinant.Twist.LongForms:139）。根の閉包（New の中の辺）：New の宣言 7376。直接使う New の宣言 29、Lib・Mathlib の宣言 0。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:746 | thm | 5545 | 4039 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
-| `exists_isRegularFamily` | Congruences.FitTwistsExist:536 | thm | 3267 | 1813 |  |  |  | ○ | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. |
+| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:746 | thm | 5562 | 4044 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `exists_isRegularFamily` | Congruences.FitTwistsExist:536 | thm | 3279 | 1813 |  |  |  | ○ | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. |
 | `IsRegularFamily.toHasSmallRatios` | Determinant.Twist.FitTwists:241 | thm | 546 | 1 |  |  |  |  |  |
 | `IsRegularFamily` | Determinant.Twist.FitTwists:238 | inductive | 545 | 59 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
 
@@ -17,8 +17,8 @@
 
 |  | 1 | 2 | 3 | 4 |
 |---|---:|---:|---:|---:|
-| 1 `heightLe_liftDeterminant_ratio` | — | 1454 | 546 | 545 |
-| 2 `exists_isRegularFamily` | 1454 | — | 545 | 545 |
+| 1 `heightLe_liftDeterminant_ratio` | — | 1466 | 546 | 545 |
+| 2 `exists_isRegularFamily` | 1466 | — | 545 | 545 |
 | 3 `toHasSmallRatios` | 546 | 545 | — | 545 |
 | 4 `IsRegularFamily` | 545 | 545 | 545 | — |
 

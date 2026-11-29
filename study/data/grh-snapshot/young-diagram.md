@@ -2,18 +2,18 @@
 
 図形そのもの：`columnCount`（New.UpperBound.Objects.Weights:52）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
 
-一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 327、モジュール 10）。
+一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 326、モジュール 10）。
 
-### 1. 図形を直接使う宣言：243（主張・型に出る 202、中身だけ 41）
+### 1. 図形を直接使う宣言：236（主張・型に出る 197、中身だけ 39）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 71 | 15 |
-| `UpperBound.Objects` | 49 | 6 |
+| `UpperBound.Divisibility` | 70 | 15 |
+| `UpperBound.Objects` | 47 | 6 |
 | `UpperBound.Size` | 25 | 4 |
-| `UpperBound.Seesaw` | 27 | 1 |
-| `Reduction.ShortAndEnough` | 17 | 1 |
-| `Spanning.Unfolding` | 6 | 9 |
+| `UpperBound.Seesaw` | 26 | 1 |
+| `Reduction.ShortAndEnough` | 16 | 1 |
+| `Spanning.Unfolding` | 6 | 7 |
 | `Spanning.SecondMoment` | 3 | 3 |
 | `Spanning.Bessel` | 4 | 1 |
 | `Reduction.MainInequality` | 0 | 1 |
@@ -22,7 +22,7 @@
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
-| `integralRamified` | Reduction.ShortAndEnough:228 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
+| `integralRamified` | Reduction.ShortAndEnough:210 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
 | `localRamifiedSourceModule` | Reduction.ShortAndEnough:68 | Integral ramified forms in the local source module. |
 | `normalizedPoincare` | Reduction.ShortAndEnough:205 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
 | `projectedPoincare` | Reduction.ShortAndEnough:199 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
@@ -31,11 +31,11 @@
 | `filling` | Spanning.Bessel.FillingData:463 | The filling data `New.Filling` attached to the admissible data D. |
 | `goodPoincare` | Spanning.SecondMoment.SpanningTheorem:127 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
 | `scaledPoincare` | Spanning.SecondMoment.SpanningTheorem:161 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
-| `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:129 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
+| `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:110 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
 | `besselForm` | Spanning.Unfolding.SeriesPeriod:767 | A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented by the Poincaré series. |
 | `besselPoint` | Spanning.Unfolding.SeriesPeriod:762 | A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ` that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel function. |
 | `poincare` | Spanning.Unfolding.SeriesPeriod:772 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
-| `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:79 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
+| `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:44 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
 | `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:709 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:55 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `lowBoxes` | UpperBound.Divisibility.JetExponent:50 | The number of boxes in the columns counted by `New.Data.lowColumns` j τ: the sum of h·`columnCount τ h` over h < n_{j+1}, h ≠ 1. |
@@ -74,26 +74,26 @@
 | `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：368（New 368、New 全体 10979 の 3%）
+### 2. 図形に依存する宣言（推移的）：359（New 359、New 全体 10935 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 104 | 312 | 33% |
-| `UpperBound.Objects` | 67 | 645 | 10% |
-| `Spanning.Unfolding` | 38 | 961 | 4% |
+| `UpperBound.Divisibility` | 102 | 308 | 33% |
+| `UpperBound.Objects` | 65 | 636 | 10% |
+| `Spanning.Unfolding` | 35 | 945 | 4% |
 | `UpperBound.Size` | 33 | 109 | 30% |
-| `UpperBound.Seesaw` | 29 | 499 | 6% |
+| `UpperBound.Seesaw` | 28 | 501 | 6% |
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
-| `Reduction.ShortAndEnough` | 19 | 31 | 61% |
-| `Determinant.Chain` | 13 | 228 | 6% |
+| `Reduction.ShortAndEnough` | 18 | 30 | 60% |
+| `Determinant.Chain` | 13 | 226 | 6% |
+| `Determinant.AuxiliaryForms` | 8 | 481 | 2% |
 | `Determinant.Twist` | 8 | 44 | 18% |
-| `Determinant.AuxiliaryForms` | 8 | 486 | 2% |
 | `OneLift.LiftVolumeHeight` | 6 | 36 | 17% |
 | `Spanning.Bessel` | 6 | 411 | 1% |
-| `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
 | `Main` | 5 | 5 | 100% |
+| `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `OneLift.ComparisonOperator` | 2 | 410 | 0% |
+| `OneLift.ComparisonOperator` | 2 | 415 | 0% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
@@ -116,24 +116,24 @@
 | 下界 C | `integral_forms_long` | ○ | ○ | 307 |
 | 主不等式 | `star_inequality` | ○ | ○ | 311 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：835
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：822
 
 | フォルダ | 数 |
 |---|---:|
-| `UpperBound.ElementaryDivisors` | 139 |
-| `OneLift.ComparisonOperator` | 97 |
-| `UpperBound.Objects` | 80 |
-| `UpperBound.Divisibility` | 70 |
+| `UpperBound.ElementaryDivisors` | 135 |
+| `OneLift.ComparisonOperator` | 96 |
+| `UpperBound.Objects` | 77 |
+| `UpperBound.Divisibility` | 67 |
 | `Determinant.AuxiliaryForms` | 61 |
 | `OneLift.HeckeValues` | 58 |
 | `Congruences.FirstOrder` | 49 |
 | `UpperBound.Size` | 37 |
 | `Congruences.GaloisRepresentations` | 31 |
 | `Determinant.Norms` | 30 |
-| `UpperBound.Seesaw` | 28 |
+| `UpperBound.Seesaw` | 27 |
 | `Spanning.Unfolding` | 23 |
 | `OneLift.FalseLifts` | 21 |
-| `Reduction.ShortAndEnough` | 18 |
+| `Reduction.ShortAndEnough` | 17 |
 | `UpperBound.Kernels` | 16 |
 | `Derivatives.Divisibility` | 15 |
 | `OneLift.TestedForms` | 14 |
@@ -141,5 +141,5 @@
 | `Spanning.SecondMoment` | 7 |
 | `Derivatives.Vacuum` | 6 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1791）、`SchurOrthogonality`（197）、`SchurMatrix`（123）、`GramMatrix`（112）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1762）、`SchurOrthogonality`（197）、`SchurMatrix`（121）、`GramMatrix`（109）、`WeylKernel`（47）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
 

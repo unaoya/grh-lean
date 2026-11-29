@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 2994、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Size.ShortColumns`。
+根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 3063、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Size.ShortColumns`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -194,26 +194,26 @@ flowchart TD
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:444 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:481 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:578 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:741 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 463。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（65）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（51）、`Lib.Adelic.Adeles`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（25）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.Weil.Fock`（8）
+Lib の入り口：New の宣言が直接使う Lib の宣言 465。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（66）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（51）、`Lib.Adelic.Adeles`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.Weil.DualPair`（8）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 15 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 10 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 10 |
-| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 9 |
+| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 10 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 9 |
+| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 9 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 7 |
-| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:303 | 7 |
-| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 6 |
-| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 6 |
+| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 7 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
-| `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
+| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 6 |
+| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 6 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 5 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:276 | 5 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 5 |
+| `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
 | `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 5 |
 

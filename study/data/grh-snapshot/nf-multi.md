@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 985）、Lib の宣言 754、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 985）、Lib の宣言 763、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exists_exponent_tsum`。）
 
@@ -182,11 +182,11 @@ flowchart TD
 | `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | thm | 54 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
 | `dagger` | Derivatives.FormalGroup.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
-| `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:85 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
-| `IsIntegralAbove.exists_mul_eq` | Derivatives.FormalGroup.Resolution:93 | thm | 26 | Let `E` be a CM number field with a CM type (`CMType E`) and `p` a prime number. |
-| `daggerForms` | Derivatives.FormalGroup.Resolution:131 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
-| `IsResolution.sum_smul_linearSeries` | Derivatives.FormalGroup.Resolution:136 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
-| `thetaProd` | Derivatives.FormalGroup.Resolution:153 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
+| `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
+| `IsIntegralAbove.exists_mul_eq` | Derivatives.FormalGroup.Resolution:76 | thm | 26 | Let `E` be a CM number field with a CM type (`CMType E`) and `p` a prime number. |
+| `daggerForms` | Derivatives.FormalGroup.Resolution:114 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
+| `IsResolution.sum_smul_linearSeries` | Derivatives.FormalGroup.Resolution:119 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
+| `thetaProd` | Derivatives.FormalGroup.Resolution:136 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
 | `coeff_subst_linearSeries` | Derivatives.FormalGroup.ThetaProducts:56 | thm | 17 | The coefficient of `z ^ D` in `g(∑ c_x z_x)` is `c ^ D g⁽ⁿ⁾(0) / D!` with `n = ｜D｜`, where `c ^ D = ∏ c_x ^ D_x`, `D! = ∏ D_x!` and `g⁽ⁿ⁾(0)` is `n!` times the `n`-th coefficient of `g`. |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:106 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
@@ -220,23 +220,23 @@ flowchart TD
 | `ζ` | Reduction.Data.FieldsAndPlaces:299 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
 | `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（29）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（9）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.GLn.SchurModule`（1）、`Lib.Cohomology.Etale`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（29）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（9）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.Cohomology.Etale`（1）、`Lib.GLn.SchurModule`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:335 | 4 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
-| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
+| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
 | `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
-| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:83 | 1 |
-| `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:65 | 1 |
-| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:119 | 1 |
-| `piPrimeValuation_of_ne` | Lib.CM.FormalGroup.PrimeNotation:84 | 1 |
+| `jet_monomial` | Lib.GLn.SchurModule.Basic:283 | 1 |
+| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 1 |
+| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:188 | 1 |
 

@@ -97,11 +97,11 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：`snap-20261129-6`（コミット `e3f27eb`。2026-11-29 に取り込んだ）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261129-8`（コミット `9060db1`。2026-11-30 に取り込んだ。snap-7 は取り込みが中断したので、6 から 8 へまとめて取り込んだ）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの。
-- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替えは無し（文書が引いている宣言に、変わったものは無かった）。行番号の付け直し 187 か所。見出しの宣言は、どれも写しに在る。
+- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替え 2（`exists_besselGroup_proj` → `leviPart`、`exists_polynomial_of_even` → `sectionPolynomials_integralEvenExpansion`）。無くなった宣言を引いていた所 2（`lowColumns_lowBoxes_bounds` は元の三つの補題 `mul_weight_le_lowBoxes`・`lowBoxes_le`・`lowColumns_le` に、`coe_normalizedPoincare` は参照を外した）。行番号の付け直し 250 か所。見出しの宣言は、どれも写しに在る。定理環境の様式を変えた（見出しは言葉だけ、宣言と場所は `\leanhead{宣言}{場所}` で環境の先頭に置く）。
 - HTML：図と数は、この印から作り直した。失敗した道具は無い。
-- 下界 C の閉包は New の宣言 8,350（前の印では 8,338）。
+- 下界 C の閉包は New の宣言 8366（snap-6 では 8,350）。
 - 文書が中身を引いているもの：述語の構造体 `IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`。データの構造体 `New.Data` の成分と条件の全部（文書の 1 章の定義「許容されるデータ」）。Lib の定理では、`CMLattice.chowla_selberg`、`weylNormSq_schur_le`、`aeval_smul_X_schur`、`thetaKernel`、`CMLattice.complex_multiplication_theta`、`isThetaLift_thetaKernel` など。Hermite・Smith の標準形（`hermite`、`smith_normal_form`、`IsValuationPair`）は、文書では引いていない。
 
 ## 監視からの五つの点への返事（2026-11-29）

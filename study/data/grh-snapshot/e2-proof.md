@@ -1,6 +1,6 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5117、New のモジュール：`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
+根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5216、New のモジュール：`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -140,10 +140,10 @@ flowchart TD
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:444 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:481 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:578 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:729 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:715 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:741 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 | `DescentPair.blockFn_normSq` | Determinant.Norms.AdjointThetaLift:481 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | Determinant.Norms.AdjointThetaLift:530 | thm | 35 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | Determinant.Norms.AdjointThetaLift:566 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |
@@ -167,12 +167,12 @@ flowchart TD
 | `LValueData.inner_trivialLift_self_eq_L` | OneLift.HeckeValues.CharacterLiftNorm:536 | thm | 42 | The squared norm of the lift `X.trivialLift`. |
 | `Space.map_selfDualAddChar_of_isJetConjugate` | UpperBound.Kernels.JetConjugatesAndBounds:94 | thm | 47 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
 | `exists_isJetConjugation` | UpperBound.Kernels.JetConjugatesAndBounds:142 | thm | 69 | Galois conjugates of jets. |
-| `DescentPair.residueBlockDatum_inv_mul_mul` | UpperBound.Objects.AuxiliaryPair:578 | thm | 41 | Here M and Q are the families of places indexed by `O.ChosenIndex` and `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
-| `DescentPair.omega_blockDatum_eq_smul` | UpperBound.Objects.AuxiliaryPair:620 | thm | 49 | Here M and Q are the places `O.chosenPlace` and those indexed by `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
-| `DescentPair.FitsParams.isJointHighest_productOfMinors` | UpperBound.Objects.AuxiliaryPair:869 | thm | 44 | If l fits O, consider the standard Fock dual pair on the variables n × r with signs 1 on the rows and `O.signs` on the columns and weights r₋ (the number of minus signs) and −(⌊n/2⌋ + `O.weight w`). |
-| `DescentPair.FitsParams.lowestKType_eq_staircaseWeight` | UpperBound.Objects.AuxiliaryPair:914 | thm | 33 | If l fits O, the lowest K-type of −l_w on W is `New.staircaseWeight`, the column weight of the staircase, that is, of the product over both signs and all p < n of the leading p × p minors to the powers k⁺(p) = `O.colsPlus w p` (sign 1) and  |
-| `DescentPair.conjKernel_equivariant` | UpperBound.Objects.AuxiliaryPair:1020 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
-| `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | UpperBound.Objects.AuxiliaryPair:1046 | thm | 43 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
+| `DescentPair.residueBlockDatum_inv_mul_mul` | UpperBound.Objects.AuxiliaryPair:574 | thm | 41 | Here M and Q are the families of places indexed by `O.ChosenIndex` and `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
+| `DescentPair.omega_blockDatum_eq_smul` | UpperBound.Objects.AuxiliaryPair:616 | thm | 49 | Here M and Q are the places `O.chosenPlace` and those indexed by `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
+| `DescentPair.FitsParams.isJointHighest_productOfMinors` | UpperBound.Objects.AuxiliaryPair:865 | thm | 44 | If l fits O, consider the standard Fock dual pair on the variables n × r with signs 1 on the rows and `O.signs` on the columns and weights r₋ (the number of minus signs) and −(⌊n/2⌋ + `O.weight w`). |
+| `DescentPair.FitsParams.lowestKType_eq_staircaseWeight` | UpperBound.Objects.AuxiliaryPair:910 | thm | 33 | If l fits O, the lowest K-type of −l_w on W is `New.staircaseWeight`, the column weight of the staircase, that is, of the product over both signs and all p < n of the leading p × p minors to the powers k⁺(p) = `O.colsPlus w p` (sign 1) and  |
+| `DescentPair.conjKernel_equivariant` | UpperBound.Objects.AuxiliaryPair:1016 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
+| `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | UpperBound.Objects.AuxiliaryPair:1042 | thm | 43 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（64）、`Lib.GLn.SchurModule`（60）、`Lib.General.NumberTheory`（45）、`Lib.Adelic.Unitary`（44）、`Lib.Weil.DualPair`（44）、`Lib.CM.Sigma`（21）、`Lib.General.LinearAlgebra`（20）、`Lib.General.Algebra`（19）
 
@@ -182,15 +182,15 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダ
 | `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:129 | 6 |
 | `card_ResField` | Lib.Adelic.Adeles.Basic:608 | 5 |
-| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
 | `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
-| `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
+| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
 | `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
-| `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:125 | 3 |
+| `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
 | `Modulus.matrix_eq_iff_map_modulusResidue_eq` | Lib.General.Algebra.LevelModulus:130 | 3 |
+| `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:125 | 3 |
 | `LevelPlaces.ideal_levelModulus_one` | Lib.General.Algebra.LevelModulus:94 | 3 |
+| `Rows.places_levelModulus` | Lib.General.Algebra.LevelModulus:107 | 3 |
+| `Exchange.negCount_one_and_neg_one` | Lib.DiscreteSeries.FlenstedJensen.Defs:211 | 3 |
 | `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:870 | 3 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
-| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
-| `map_star_CM` | Lib.Adelic.Adeles.Basic:363 | 3 |
+| `relIndex_levelOf` | Lib.Adelic.Unitary.CongruenceLevels:364 | 3 |
 

@@ -4,9 +4,9 @@
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：10450
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：10472
 - New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1215
-- Lib を直接使う New の宣言：8386（80%）。Lib との境は下の端ではなく、全体に広がっている
+- Lib を直接使う New の宣言：8402（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 64
 
 ## 2. 枝
@@ -17,19 +17,19 @@
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long` | C：整な形式は長い | 4176 | 24299 | 24565／592 | 66787／3240 | 63 |  | Adelic 21682、PadicHodge 11384、General 10235、ClassField 9431 |
+| `New.Data.integral_forms_long` | C：整な形式は長い | 4189 | 24356 | 24569／592 | 66969／3253 | 63 |  | Adelic 21712、PadicHodge 11384、General 10275、ClassField 9432 |
 | `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 949 | 4570 | 4986／420 | 4693／480 | 55 |  | Adelic 2548、General 903、Weil 546、GLn 449 |
-| `New.Data.seesaw_identity` | シーソー恒等式 | 455 | 1801 | 3318／204 | 7635／710 | 47 |  | Adelic 4210、Weil 2696、General 608、ClassField 50 |
-| `New.Data.enough_forms` | B：十分な形式 | 422 | 1059 | 3281／467 | 6883／462 | 59 |  | General 3234、Adelic 2800、DiscreteSeries 414、SiegelWeil 363 |
+| `New.Data.seesaw_identity` | シーソー恒等式 | 457 | 1810 | 3318／204 | 7677／714 | 47 |  | Adelic 4225、Weil 2712、General 619、ClassField 50 |
+| `New.Data.enough_forms` | B：十分な形式 | 426 | 1071 | 3281／467 | 6883／462 | 59 |  | General 3234、Adelic 2800、DiscreteSeries 414、SiegelWeil 363 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 348 | 1063 | 1499／238 | 4848／306 | 40 |  | General 3403、DiscreteSeries 977、Adelic 464、Cohomology 4 |
-| `New.Data.exists_besselSystem` | ベッセルの系 | 241 | 744 | 1107／272 | 4174／394 | 36 |  | General 2755、DiscreteSeries 1198、Adelic 92、Weil 87 |
+| `New.Data.exists_besselSystem` | ベッセルの系 | 244 | 753 | 1107／272 | 4198／394 | 36 |  | General 2776、DiscreteSeries 1201、Adelic 92、Weil 87 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 400、DiscreteSeries 211、Adelic 18 |
 | `New.Filling.sum_termSize_mul_le` |  | 186 | 398 | 1279／184 | 2499／191 | 41 |  | General 1459、Adelic 1004、DiscreteSeries 34、SiegelWeil 2 |
-| `New.Parameters.exists_hasNormalForm` |  | 88 | 199 | 103／41 | 779／149 | 24 |  | General 458、CM 297、Adelic 19、Cohomology 4 |
-| `New.Data.exists_poincareAt_eq_poincareMap_comp` |  | 72 | 173 | 827／163 | 2187／256 | 46 |  | Adelic 863、General 844、Weil 313、DiscreteSeries 143 |
+| `New.Parameters.exists_hasNormalForm` |  | 88 | 199 | 103／41 | 781／151 | 24 |  | General 458、CM 299、Adelic 19、Cohomology 4 |
+| `New.Data.exists_poincareAt_eq_poincareMap_comp` |  | 72 | 173 | 827／163 | 2186／256 | 46 |  | Adelic 863、General 844、Weil 312、DiscreteSeries 143 |
 | `New.Filling.nonempty_linkSplitting` |  | 72 | 130 | 689／162 | 1048／105 | 33 |  | General 646、Adelic 393、DiscreteSeries 9 |
-| `New.Data.instIsAdmissibleEFilling` |  | 52 | 100 | 1241／201 | 476／108 | 45 |  | Adelic 221、General 207、DiscreteSeries 18、GLn 15 |
 | `New.DiscreteSeries.IsSteep.stationaryMatrices_spec` |  | 52 | 141 | 76／18 | 34／12 | 8 |  | General 19、DiscreteSeries 13、Shimura 2 |
+| `New.Data.instIsAdmissibleEFilling` |  | 52 | 100 | 1241／201 | 476／108 | 45 |  | Adelic 221、General 207、DiscreteSeries 18、GLn 15 |
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 44 |  | General 488、Adelic 179、DiscreteSeries 28、Cohomology 1 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 409／112 | 872／108 | 23 |  | General 724、DiscreteSeries 147、Base 1 |
 | `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／208 | 683／144 | 55 |  | General 317、Adelic 288、LocalGL 23、DiscreteSeries 20 |
@@ -46,14 +46,14 @@
 | `New.Parameters.norm_jet_jetSeries_le_one` |  | 18 | 28 | 41／26 | 192／84 | 41 |  | CM 88、General 69、Adelic 17、ClassField 8 |
 | `New.Data.IsChainDatum.expandedChainDatum_spec` |  | 16 | 23 | 377／121 | 145／49 | 42 |  | Adelic 71、Weil 55、General 18、GLn 1 |
 | `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` |  | 15 | 19 | 127／55 | 338／80 | 17 |  | General 245、DiscreteSeries 92、Adelic 1 |
-| `New.Filling.HasCellRank.finrank_linkedX₀_add_sub` |  | 12 | 12 | 87／36 | 166／23 | 29 |  | General 122、Adelic 43、DiscreteSeries 1 |
 | `New.Filling.isBoxPartitionOfUnity_reducedIndicator` |  | 12 | 12 | 110／57 | 212／74 | 27 |  | General 136、Adelic 57、DiscreteSeries 19 |
 | `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` |  | 12 | 12 | 182／80 | 241／57 | 34 |  | General 173、Adelic 62、DiscreteSeries 6 |
+| `New.Filling.HasCellRank.finrank_linkedX₀_add_sub` |  | 12 | 12 | 87／36 | 166／23 | 29 |  | General 122、Adelic 43、DiscreteSeries 1 |
 | `New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` |  | 11 | 14 | 113／42 | 151／26 | 11 |  | General 139、DiscreteSeries 12 |
 | `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` |  | 10 | 11 | 174／77 | 263／72 | 20 |  | General 182、DiscreteSeries 80、Adelic 1 |
+| `New.Data.trace_heckeOnGood_eq` |  | 10 | 13 | 215／65 | 115／50 | 37 |  | Adelic 95、DiscreteSeries 8、LocalGL 5、General 5 |
 | `New.Parameters.exists_isJetConjugation` |  | 10 | 9 | 139／42 | 168／74 | 34 |  | Weil 85、Adelic 45、General 21、CM 17 |
 | `New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` |  | 10 | 12 | 128／54 | 197／38 | 16 |  | General 172、DiscreteSeries 25 |
-| `New.Data.trace_heckeOnGood_eq` |  | 10 | 13 | 215／65 | 115／50 | 37 |  | Adelic 95、DiscreteSeries 8、LocalGL 5、General 5 |
 
 **`New.Data.integral_forms_long`**（New.Determinant.Twist.LongForms）：**Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with `∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value. Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`.
 
@@ -77,9 +77,9 @@
 
 **`New.Filling.nonempty_linkSplitting`**（New.Spanning.RemainingTerms.Cut）：**The splitting.** Let `γ` be a term of cell rank `j` over the classes `c`, `c'` with reduction `s`, where `s` is compatible with the unipotent character (`S.Agrees s`). Let `x` be a natural number that is at most the norm `S.meetNorm s` of the product of the places with `S.MeetsAt s`, and that is `1` unless `j = ϱ + 1` and the links of `γ` and `γ'` are equal. Then there is a `LinkSplitting`, which consists of the following. Its `complCols` are a basis of a complement of the intersection of the two links in the link of `γ`, of rank `S.linkCorank γ γ'`, the codimension of the intersection. Its `complLattice` is a lattice in the complement whose basis vectors have integral lifts modulo the intersection. The part `S.commonPart c c' γ γ'` of the lattice `L_γ` of the term that is common to the two links is a full lattice in `commonLink γ γ'`. Finally `(t * d * x) ^ 2 * D ≤ 𝗀* ^ 2`. Here `t` is the torsion index `S.torsionIndex` of the matrix of `γ` in the bases of the lattices of `c` and `c'`, `d` is the discriminant of the common part, `D` is the squared discriminant of the lattice in the complement, and the gauge `𝗀* = S.levelGauge j c c' γ` is a power of the congruence level `M` times `S.minorGauge j c c' γ / (S.N ^ f * S.minorNorm j γ)` times the larger of `S.termDiscNorm γ` and `S.N ^ f * S.minorNorm j γ`, with `f` the number of infinite places.
 
-**`New.Data.instIsAdmissibleEFilling`**（New.Spanning.Unfolding.FillingAdmissible）：The filling data of `D` satisfy the standing hypotheses `New.Filling.IsAdmissible`: the level is the preimage of the principal level, reduction is onto, and the size inequalities hold.
-
 **`New.DiscreteSeries.IsSteep.stationaryMatrices_spec`**（New.Appendix.DiscreteSeries.StationaryPosition）：**The stationary position.** Let `l` be steep for `(X, L, B)` with `B ≥ 1`: on `X` the signs `ε` are `+1` and the weight `μ` of its lowest `K`-type is `0`, and on the other `L` coordinates the signs are `+, -, …` and `μ` decreases strictly in `[-3 B, -B]`. Let the weight `μ'` of the lowest `K`-type of `k` vanish on `X`, where the signs `η` are `+1`, and increase strictly in `[0, B']` on the other `L'` coordinates, where the signs are `+, -, …`. Let `B' ≥ 0` and `L = L' + 2 d + 1`. Then there is a stationary position `(v, i₀)` with `j₀ = d + 1` vectors. Moreover `v_{j₀}` has the norm `(-1) ^ L'`, and the entries of the `v_j`, of `i₀` and of `μ ^ a v₁` for `a ≤ 2 d` have modulus at most `(3 B + B') ^ L`. Rewritten from `IsSteep.exists_isStationary` for the two explicit matrices.
+
+**`New.Data.instIsAdmissibleEFilling`**（New.Spanning.Unfolding.FillingAdmissible）：The filling data of `D` satisfy the standing hypotheses `New.Filling.IsAdmissible`: the level is the preimage of the principal level, reduction is onto, and the size inequalities hold.
 
 **`New.Filling.sqrt_secondMoment_compl_besselS_le`**（New.Spanning.Unfolding.SquareExpansion）：Let `E` contain a primitive `5040`-th root of unity, let the filling `S` be admissible (`IsAdmissible`), and let `Ω` avoid the cosets of the reduction of the Bessel subgroup by the roots of unity `ζ ≠ 1`. For each block over `Ω` and each link, sum the amplitudes for the cut Bessel function of the terms with that link and nonzero `termDisc`; let the squared norms of these sums (`linkSecondMoment`) add up to at most `C unipotentCovolume²`, with `C ≥ 0` and the positive constant `unipotentCovolume` that stands for the covolume of the unipotent lattice at a class. Then the second moment over `Ω` of the terms off the Bessel subgroup, for the full Bessel function, has square root at most `C^(1/2) + b⁻¹⁵ 𝒟_id^(1/2)`, where `b = S.b` and `𝒟_id = identitySecondMoment` is the order of the reduction of the Bessel subgroup times the number `sourceDim` of pairs of a class and a coordinate.
 
@@ -113,21 +113,21 @@
 
 **`New.Floors.Gauge.lintegral_mul_invDepthWeight_le`**（New.Spanning.Frames.Depth）：Let the head p of length j ≤ ϱ be adapted, x a position and j ≤ b. Let Φ be measurable, left invariant under `partialUnitriangularGroup b` and zero off the points near at b. Integrate Φ(g) times the inverse weight at `weylElem j p * g` against the convolution of the Heisenberg measures of the floors below j with a measure ρ. The result is at most the product over a < j of the `F.floorModulus a (p a)⁻¹`, times `Γ.floorsConst`, times the integral of Φ against ρ.
 
-**`New.Filling.HasCellRank.finrank_linkedX₀_add_sub`**（New.Spanning.Unfolding.TermStructure）：If `γ` has the cell rank `j`, then `finrank E (linkedX₀ γ) + (j - ϱ) = 𝔰.k`, the dimension of `X₀`. So `X₀^γ` has corank `1` in `X₀` for `j = ϱ + 1` and corank `0` otherwise.
-
 **`New.Filling.isBoxPartitionOfUnity_reducedIndicator`**（New.Spanning.Unfolding.Packing）：The indicator of the reduced points for the chosen set of representatives is a partition of unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`. Rewritten using `isResidueDomain_residueDomain`.
 
 **`New.Filling.isLatticeOfRank_and_pairDiscriminant_le`**（New.Spanning.RemainingTerms.Gain）：Let `γ`, `γ'` lie in `S.termsOver c s c'` and have cell ranks `j`, `j'` (`S.HasCellRank`), where `s` agrees (`S.Agrees`, a condition on the unipotent character). Then `L₁₂ = S.pairLattice c c' γ γ'`, the part of `L_γ ∩ L_γ'` in `commonLink γ γ'`, is a full lattice in that subspace, and its discriminant `S.pairDiscriminant` is at most that of `S.commonPart`, the part of `L_γ` there, times the torsion index of `γ'`, the index of `Λ ∩ A + k (Λ ∩ A)` in `Λ ∩ (A + k A)` for `k = S.translateByClassReps c c' γ'`.
+
+**`New.Filling.HasCellRank.finrank_linkedX₀_add_sub`**（New.Spanning.Unfolding.TermStructure）：If `γ` has the cell rank `j`, then `finrank E (linkedX₀ γ) + (j - ϱ) = 𝔰.k`, the dimension of `X₀`. So `X₀^γ` has corank `1` in `X₀` for `j = ϱ + 1` and corank `0` otherwise.
 
 **`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts`**（New.Spanning.Frames.Depth）：Let j ≤ `𝔰.ϱ` and let the heads p, q of length j be adapted to the gauge S. If j ≠ 0, let the inverse of the level M = `F.levelUnit` have size 1 for S (`hM`), and let the numbers of size 10 `𝔰.n` for S have size 1 for Γ (`hS`). Let u x and v x y lie in the box `F.boxSet` for some u, v in the Bessel unipotent group `T.besselU`, with (v x y - u x) / M of size 2. Let w_p⁻¹ x and w_q⁻¹ x y be near at j (`F.IsNear`), where w_p = `weylElem j p` and w_q = `weylElem j q`. If each 𝔡_a = `F.stableProducts a x y` with a ≥ j contains a unit whose inverse has size 1, then (y - 1) / M has size 99 `𝔰.n`. Sizes refer to Γ unless S is named.
 
 **`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads`**（New.Spanning.Frames.Gains）：Let `W` be a cut Bessel function, `p` a head of length j = i + 1 ≤ ϱ, `q` a second sequence of units, `x` a position and `F.groupMeasure` a Haar measure, and let `ξ = (1 / p_i - 1 / q_i) / F.levelUnit` be a unit. Then the square of the L¹ norm `F.formIntegrandL1Norm j p q W x 1` of the form integrand with weight `1` at `x` is at most `(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex` times `Γ.weightedSquareProduct j p q W x`, the product of the second moments of the two correlations with `Γ.floorsConst ^ 3` and the squares of the `F.floorModulus a (p a)⁻¹` over a < j.
 
+**`New.Data.trace_heckeOnGood_eq`**（New.Spanning.Multiplicities.EqualMultiplicities）：Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. Then a spherical Hecke operator away from `M` has the same trace on the good forms of `V` and of `V'`.
+
 **`New.Parameters.exists_isJetConjugation`**（New.UpperBound.Kernels.JetConjugatesAndBounds）：Galois conjugates of jets. Let `V` be a hermitian space over `E P s` that is standard: its signs `ε` at the infinite places are `+1` and its point, an adelic basis that diagonalizes the form, is the identity matrix. Let `σ` be an automorphism of `ℂ` over `K`. Then there are a scale `t`, a finite adele `b` and a `σ`-semilinear map `L` with the laws of `New.Parameters.IsJetConjugation`. First, `｜t｜² = 1/Ω` for `Ω = P.bigOmega s = exp (γ - Re L'/L(1, χ_K)) * 2π / rd_E`, with `γ` Euler's constant, `χ_K` the quadratic character of `K` and `rd_E` the root discriminant of `E`. Next, `L` keeps the span `V.finitePart` of the finite translates of the vacuum; there it takes translation by `x` to translation by `b x`, and the jets of `L f` at scale `t` are the `σ`-conjugates of those of `f` at scale `P.jetScale s`. Finally `σ (selfDualAddChar z) = selfDualAddChar (b b̄ z)`.
 
 **`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep`**（New.Spanning.Frames.Gains）：**Gain from a deep vector.** Let `x` be a position and `k` a pairing kernel (`F.IsPairingKernel`), and suppose that for each `σ` in `floorGroup l` with k(σ g, σ g x) ≠ 0 some vector from floor `l` on has depth at least `ε⁻¹` at `σ g`. Then the square of `F.pivotL1Norm`, the integral over floor `l` of the modulus of the correlation from floor `l + 1` on, is at most `ε ^ F.volumeExponent` times `Γ.floorsConst` times the sum of the weighted squared correlations from floor `l` on, divided by the weight `F.depthWeight` of length `l`.
-
-**`New.Data.trace_heckeOnGood_eq`**（New.Spanning.Multiplicities.EqualMultiplicities）：Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. Then a spherical Hecke operator away from `M` has the same trace on the good forms of `V` and of `V'`.
 
 ## 3. 共有の部分
 
@@ -148,22 +148,22 @@
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 55 |  | General 6 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・ | 53 |  | General 417、Adelic 125、DiscreteSeries 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る） | 50 |  | General 570、DiscreteSeries 173、Weil 10 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・ | 47 |  | General 620、DiscreteSeries 47、Base 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・ | 46 |  | General 756、DiscreteSeries 199、Base 2 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・ | 47 |  | General 620、DiscreteSeries 47、Adelic 1 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る） | 46 |  | General 11、DiscreteSeries 6、Weil 4 |
-| C：整な形式は長い・B：十分な形式・・・・ | 44 |  | General 289、Adelic 128、DiscreteSeries 17 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・ | 46 |  | General 756、DiscreteSeries 199、Base 2 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・ | 44 |  | General 677、DiscreteSeries 114、Adelic 3 |
+| C：整な形式は長い・B：十分な形式・・・・ | 44 |  | General 289、Adelic 128、DiscreteSeries 17 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る） | 43 |  | General 77、DiscreteSeries 5 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・ | 43 |  | General 274、Adelic 102、DiscreteSeries 34 |
 | C：整な形式は長い・A：短い形式（張る） | 42 |  | Adelic 262、General 95、GLn 85 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・ | 41 |  | Weil 206、General 133、Adelic 104 |
+| C：整な形式は長い・B：十分な形式・・・・・・・・ | 41 |  | General 387、Adelic 130 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・A：短い形式（張る） | 41 |  | Adelic 285、General 278、DiscreteSeries 37 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・・ | 41 |  | General 339、DiscreteSeries 5 |
 | C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る） | 41 |  | Adelic 354、General 61、Weil 49 |
-| C：整な形式は長い・B：十分な形式・・・・・・・・ | 41 |  | General 387、Adelic 130 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・ | 41 |  | Weil 206、General 133、Adelic 104 |
 | A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・ | 40 |  | Adelic 88、Weil 67、GLn 39 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る） | 38 |  | General 423、Adelic 188、DiscreteSeries 68 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る） | 38 |  | Adelic 141、General 25、Weil 20 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る） | 38 |  | General 423、Adelic 188、DiscreteSeries 68 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・ | 38 |  | Adelic 32、General 26 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・A：短い形式（張る） | 37 |  | Adelic 531、General 445、DiscreteSeries 62 |
 | A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 36 |  | Adelic 327、Weil 23、General 22 |
@@ -184,106 +184,106 @@
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・ | 17 |  | General 225、DiscreteSeries 22 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・ | 17 |  | General 238、DiscreteSeries 32 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・ | 15 |  | General 62、Adelic 60、DiscreteSeries 2 |
-| C：整な形式は長い・B：十分な形式・ | 15 |  | Adelic 127、Weil 2 |
 | C：整な形式は長い・B：十分な形式 | 15 |  | Adelic 20、DiscreteSeries 10、General 9 |
 | （どの枝からも届かない：star_inequality が直接使う） | 15 |  | General 7 |
+| C：整な形式は長い・B：十分な形式・ | 15 |  | Adelic 127、Weil 2 |
 | C：整な形式は長い・A：短い形式（指数）・ | 14 |  | General 30、CM 8、Adelic 5 |
 | A：短い形式（指数）・A：短い形式（張る）・ | 13 |  | Adelic 32、Weil 21、General 14 |
-| A：短い形式（指数）・A：短い形式（張る） | 13 |  | Adelic 55、Weil 13、General 13 |
+| A：短い形式（指数）・A：短い形式（張る） | 13 |  | Adelic 55、General 13、Weil 13 |
+| C：整な形式は長い・B：十分な形式・・ | 13 |  | Adelic 141、General 116、DiscreteSeries 6 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・ベッセルの系・・・・・・A：短い形式（張る）・・ | 13 |  | General 94、DiscreteSeries 29、Adelic 1 |
 | C：整な形式は長い・A：短い形式（張る）・ | 13 |  | Weil 64、Adelic 43、General 6 |
-| C：整な形式は長い・B：十分な形式・・ | 13 |  | Adelic 141、General 116、DiscreteSeries 6 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・・ | 12 |  | General 116、DiscreteSeries 24、Adelic 22 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・ | 11 |  | Adelic 14、General 10 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 11 |  | General 110、Adelic 54、DiscreteSeries 10 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・・ | 11 |  | Adelic 25、General 16 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・ | 11 |  | Adelic 14、General 10 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る） | 11 |  | Adelic 137、General 29、Weil 26 |
 | C：整な形式は長い・B：十分な形式・・・・ | 11 |  | General 104、Adelic 56 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・・ | 11 |  | Adelic 25、General 16 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・・A：短い形式（張る） | 10 |  | DiscreteSeries 9、General 6 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・ | 10 |  | General 12、ClassField 2、Adelic 2 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・ | 10 |  | General 75、Adelic 62、DiscreteSeries 3 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る） | 10 |  | General 85、Adelic 63、DiscreteSeries 1 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・ | 10 |  | General 12、Adelic 2、ClassField 2 |
 | C：整な形式は長い | 10 |  | Adelic 25、General 4、GLn 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・・ | 10 |  | General 52、Adelic 15 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る） | 9 |  | DiscreteSeries 7 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る） | 10 |  | General 85、Adelic 63、DiscreteSeries 1 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・ | 9 |  | Adelic 22、DiscreteSeries 4、Weil 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・ | 9 |  | General 66、DiscreteSeries 14 |
 | A：短い形式（指数）・B：十分な形式 | 9 |  | Adelic 131、General 35、GLn 14 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 9 |  | Adelic 58、General 9 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る） | 9 |  | DiscreteSeries 7 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 9 |  | General 115、DiscreteSeries 23 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・ | 9 |  | Adelic 22、DiscreteSeries 4、General 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・A：短い形式（張る）・ | 8 |  | Adelic 27、LocalGL 4 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・A：短い形式（張る） | 7 |  | Adelic 80、General 21、GLn 4 |
-| C：整な形式は長い・B：十分な形式・・・ | 7 |  | General 89、Adelic 31、SiegelWeil 19 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・ | 7 |  | Weil 32、Adelic 22、CM 16 |
+| C：整な形式は長い・B：十分な形式・・・ | 7 |  | General 89、Adelic 31、SiegelWeil 19 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・・・ | 6 |  | General 80、DiscreteSeries 6 |
-| A：短い形式（張る） | 6 |  | General 3 |
-| C：整な形式は長い・B：十分な形式・・・・・ | 6 |  | General 30、Adelic 20 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・A：短い形式（張る） | 6 |  | CM 3、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・ | 6 |  | Adelic 32、General 19、CM 7 |
+| C：整な形式は長い・B：十分な形式・・・・・ | 6 |  | General 30、Adelic 20 |
+| A：短い形式（張る） | 6 |  | General 3 |
 | C：整な形式は長い・A：短い形式（指数）・ | 6 |  | General 22、Adelic 21、Weil 16 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・ | 6 |  | Adelic 32、General 19、CM 7 |
+| C：整な形式は長い・B：十分な形式・・・ | 5 |  | General 34、Adelic 21 |
+| C：整な形式は長い・A：短い形式（張る）・・ | 5 |  | Weil 19、Adelic 9、General 9 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る） | 5 |  | General 29、Adelic 23、DiscreteSeries 5 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・・・・ | 5 |  | CM 2、General 1 |
-| C：整な形式は長い・A：短い形式（張る）・・ | 5 |  | Weil 19、Adelic 9、General 9 |
-| C：整な形式は長い・B：十分な形式・・・ | 5 |  | General 34、Adelic 21 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 4 |  | General 15、Adelic 4 |
 | C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・・・・ | 4 |  | General 26、Shimura 2 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 4 |  | Adelic 9、General 5 |
-| C：整な形式は長い・A：短い形式（指数）・・・ | 4 |  | General 8、Adelic 5、CM 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・ | 4 |  | General 52、DiscreteSeries 6 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 4 |  | General 15、Adelic 4 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・ | 3 |  | General 21 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・ | 3 |  | Adelic 4 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・・ | 3 |  | General 33、Adelic 24 |
+| C：整な形式は長い・A：短い形式（指数）・・・ | 4 |  | General 8、Adelic 5、CM 3 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 3 |  | General 4 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 3 |  | General 17、Adelic 15 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・ | 3 |  | General 29 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・ベッセルの系・・・・・・A：短い形式（張る） | 3 |  | General 27、DiscreteSeries 7 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・ | 3 |  | Weil 1、Adelic 1、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・ | 3 |  | General 26、Adelic 14 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・ | 3 |  | General 34、Adelic 17、DiscreteSeries 2 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 2 |  | General 18、Adelic 15 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・ | 2 |  | General 26 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・ | 2 |  | General 5、Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・ | 3 |  | Adelic 4 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・ | 3 |  | General 29 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・ | 3 |  | General 21 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・ベッセルの系・・・・・・A：短い形式（張る） | 3 |  | General 27、DiscreteSeries 7 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・ | 3 |  | General 26、Adelic 14 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・・ | 3 |  | General 33、Adelic 24 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・ | 3 |  | Weil 1、General 1、Adelic 1 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 3 |  | General 17、Adelic 15 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・ | 2 |  | Weil 8、Adelic 8、General 4 |
-| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・ | 2 |  | Adelic 12、Weil 4、General 3 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・・・ | 2 |  | Adelic 21、General 9 |
-| C：整な形式は長い・B：十分な形式・・・・・ | 2 |  | General 19、Adelic 8 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 13、General 2、GLn 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 2 |  | General 11、Adelic 8 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・ | 2 |  | General 15、DiscreteSeries 3 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 30、DiscreteSeries 2 |
-| C：整な形式は長い・A：短い形式（指数）・・ | 2 |  | Adelic 9、Weil 5、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・・A：短い形式（張る） | 2 |  | Adelic 14、General 13 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・A：短い形式（張る）・ | 2 |  | Adelic 1 |
+| C：整な形式は長い・A：短い形式（指数）・・ | 2 |  | Adelic 9、Weil 5、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・ | 2 |  | Adelic 12、Weil 4、General 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る） | 2 |  | Adelic 3、General 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 2 |  | Adelic 11、General 2 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・・・ | 2 |  | Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 30、DiscreteSeries 2 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・ | 2 |  | General 15、DiscreteSeries 3 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・・・ | 2 |  | Adelic 21、General 9 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・ | 2 |  | Adelic 6、General 2 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・ | 2 |  | General 26 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・ | 2 |  | General 5、Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 2 |  | General 18、Adelic 15 |
+| C：整な形式は長い・B：十分な形式・・・・・ | 2 |  | General 19、Adelic 8 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・・・ | 2 |  | Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・・A：短い形式（張る） | 2 |  | Adelic 14、General 13 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・・・・ | 2 |  | General 20、Adelic 6 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・A：短い形式（張る）・ | 1 |  | General 2 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・ | 2 |  | General 11、Adelic 8 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 13、General 2、GLn 1 |
+| C：整な形式は長い・B：十分な形式・・・・・ | 1 |  | General 3、Adelic 1 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・・ | 1 |  | Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・・・ | 1 |  | CM 4、General 1 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 1 |  |  |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・A：短い形式（張る）・ | 1 |  | General 10、Adelic 8 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・ | 1 |  | Adelic 2、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 1 |  | General 11、Adelic 1 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・A：短い形式（張る）・ | 1 |  | Adelic 3、LocalGL 1、General 1 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ | 1 |  |  |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・・・・・ | 1 |  | CM 4、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・ | 1 |  | Adelic 2、Weil 1、General 1 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・・ | 1 |  |  |
-| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・・・ | 1 |  | Weil 16、Adelic 15、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 1 |  | Adelic 4、General 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・ | 1 |  | General 11、Adelic 1 |
-| C：整な形式は長い・B：十分な形式・・・・・ | 1 |  | General 3、Adelic 1 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・A：短い形式（張る）・ | 1 |  | Adelic 3、General 1、LocalGL 1 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・・A：短い形式（張る）・・・・・・ | 1 |  | CM 4、General 1 |
-| C：整な形式は長い・B：十分な形式・・・・ | 1 |  | Adelic 2、General 2 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・・・・・・ | 1 |  |  |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・ | 1 |  | Adelic 2、Weil 1、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・A：短い形式（張る）・ | 1 |  | General 2 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 1 |  | Adelic 3、General 2 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・・ | 1 |  | Adelic 4、General 1 |
 | C：整な形式は長い・B：十分な形式・・・・ | 1 |  | General 5、Adelic 3 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・・・ | 1 |  |  |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 1 |  |  |
-| B：十分な形式・A：短い形式（張る） | 1 |  |  |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・・・・・・ | 1 |  |  |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 1 |  | General 20、DiscreteSeries 5 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・・・ | 1 |  |  |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・・・ | 1 |  | Shimura 2、General 2 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・A：短い形式（張る）・ | 1 |  | General 10、Adelic 8 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・・ | 1 |  | Adelic 3 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 1 |  | Adelic 4、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る）・・・・ | 1 |  | Adelic 4、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・・・ | 1 |  | Weil 16、Adelic 15、General 1 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・ベッセルの系・・・・A：短い形式（張る）・ | 1 |  |  |
+| C：整な形式は長い・B：十分な形式・・・・ | 1 |  | Adelic 2、General 2 |
+| B：十分な形式・A：短い形式（張る） | 1 |  |  |
 
 ## 4. 枝と共有の部分の間の辺
 
@@ -291,7 +291,7 @@
 
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
-| C：整な形式は長い | 24555 | 10 |
+| C：整な形式は長い | 24559 | 10 |
 | A：短い形式（指数） | 4982 | 4 |
 | シーソー恒等式 | 3318 | 0 |
 | B：十分な形式 | 3272 | 9 |
@@ -302,8 +302,8 @@
 |  | 103 | 0 |
 |  | 825 | 2 |
 |  | 686 | 3 |
-|  | 1240 | 1 |
 |  | 76 | 0 |
+|  | 1240 | 1 |
 |  | 544 | 2 |
 |  | 409 | 0 |
 |  | 656 | 2 |
@@ -320,14 +320,14 @@
 |  | 40 | 1 |
 |  | 377 | 0 |
 |  | 127 | 0 |
-|  | 87 | 0 |
 |  | 110 | 0 |
 |  | 181 | 1 |
+|  | 87 | 0 |
 |  | 113 | 0 |
 |  | 172 | 2 |
+|  | 215 | 0 |
 |  | 139 | 0 |
 |  | 128 | 0 |
-|  | 215 | 0 |
 
 ## 5. 枝の頂点どうしの関係
 
@@ -337,7 +337,7 @@
 | 枝の頂点 | この頂点を直接使う宣言 | その枝から届く他の枝の頂点（推移的に簡約） |
 |---|---|---|
 | C：整な形式は長い | `New.star_inequality` | 、、、、 |
-| A：短い形式（指数） | `New.star_inequality` | シーソー恒等式、、、、 |
+| A：短い形式（指数） | `New.star_inequality` | 、、、、シーソー恒等式 |
 | シーソー恒等式 | `New.Data.exists_lowerChain_poincare_eq`、`New.Data.seesawConst` |  |
 | B：十分な形式 | `New.star_inequality` | 、、シーソー恒等式 |
 |  | `New.Filling.enorm_amplitudeSum_sq_le`、`New.Filling.linkSecondMoment_le_of_le_meetNorm` | 、 |
@@ -347,12 +347,12 @@
 |  | `New.Data.exists_hasNormalForm_resolutionForms`、`New.Parameters.exists_hasNormalForm_jetSeries` |  |
 |  | `New.Data.besselForm`、`New.Data.besselPoint`、`New.Data.poincare_eq_poincareMap_comp` | 、 |
 |  | `New.Filling.isLatticeOfRank_and_pairDiscriminant_le`、`New.Filling.torsionIndex_mul_discriminant_commonPart_le` | 、 |
-|  | `New.Data.besselForm`、`New.Data.besselPoint`、`New.Data.exists_poincareAt_eq_poincareMap_comp`、`New.Data.hasAmplitudeBlocks_scaledPoincare`、`New.Data.isNearIsometry_e₀_comp_scaledPoincare`、`New.Data.poincare_eq_poincareMap_comp` ほか | 、ベッセルの系 |
 |  | `New.DiscreteSeries.IsSteep.exists_stationary_point`、`New.DiscreteSeries.IsSteep.stationaryMatrices_even` |  |
+|  | `New.Data.besselForm`、`New.Data.besselPoint`、`New.Data.exists_poincareAt_eq_poincareMap_comp`、`New.Data.hasAmplitudeBlocks_scaledPoincare`、`New.Data.isNearIsometry_e₀_comp_scaledPoincare`、`New.Data.poincare_eq_poincareMap_comp` ほか | 、ベッセルの系 |
 |  | `New.Filling.secondMoment_compl_besselS_le`、`New.Filling.secondMoment_fixer_isOpenElement_le`、`New.Filling.secondMoment_fixer_univ_le` | 、 |
 |  | `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le`、`New.Floors.IsCutBessel.formConst_mul_lintegral_le` | 、 |
 |  | `New.Data.finrank_targetForms_ne_zero`、`New.Data.isSpread_goodPoincare` | 、、、 |
-| A：短い形式（張る） | `New.star_inequality` | 、シーソー恒等式、、 |
+| A：短い形式（張る） | `New.star_inequality` | 、、、シーソー恒等式 |
 |  | `New.Filling.integral_classCutoff_eq_unipotentCovolume`、`New.Filling.lintegral_classCutoff_mul_prod` |  |
 |  | `New.Parameters.exists_hasNormalForm_jetSeries`、`New.Parameters.norm_jet_jetSeries_le_one` |  |
 |  | `New.Filling.IsNearPairOverAgreeingBlock.pairDiscriminant_sq_le`、`New.Filling.sum_termSize_mul_inSameLinkClass_le` |  |
@@ -365,33 +365,33 @@
 |  | `New.Parameters.norm_jet_jetSeries_le_pow`、`New.Rows.norm_modKernelScale_mul_modKernelStdSpace_le_one` |  |
 |  | `New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark`、`New.Data.localSourceModule_spec`、`New.Data.weylNormSq_compositeLift_le` |  |
 |  | `New.Floors.Gauge.lintegral_indicator_le_of_section`、`New.Floors.Gauge.sq_lintegral_le_mul_lintegral`、`New.Floors.Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section` |  |
-|  | `New.Filling.HasCellRank.finrank_link_inf_eq_add_two`、`New.Filling.HasCellRank.finrank_link_inf_le`、`New.Filling.le_finrank_commonLink_add`、`New.Filling.termDisc_eq_zero_iff_of_link_eq` |  |
 |  | `New.Filling.enorm_amplitudeSum_le_orbitBound_top`、`New.Filling.lintegral_boxCutoff_le_of_average`、`New.Filling.measurable_classCutoff`、`New.Filling.mem_frameBox_of_classCutoff_ne_zero`、`New.Filling.tsum_classCutoff_eq_one` |  |
 |  | `New.Filling.isLatticeOfRank_pairLattice`、`New.Filling.pairDiscriminant_sq_le` |  |
-|  | `New.Floors.IntegralPlace.IsLargeLatticeData.exists_volume_stableProducts_le`、`New.Floors.IntegralPlace.IsLargeLatticeData.hasDeepVector_of_notMem_congruenceSubgroup`、`New.Floors.IsCutBessel.exists_sq_le_realDepth` |  |
+|  | `New.Filling.HasCellRank.finrank_link_inf_eq_add_two`、`New.Filling.HasCellRank.finrank_link_inf_le`、`New.Filling.le_finrank_commonLink_add`、`New.Filling.termDisc_eq_zero_iff_of_link_eq` |  |
+|  | `New.Floors.IntegralPlace.IsLargeLatticeData.exists_volume_stableProducts_le`、`New.Floors.IntegralPlace.IsLargeLatticeData.hasDeepVector_of_notMem_congruenceSubgroup`、`New.Floors.IsCutBessel.realDepthIndices_nonempty` |  |
 |  | `New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_formIntegrandL1Norm_sq_le`、`New.Floors.IsCutBessel.norm_floorForm_heads_le` |  |
+|  | `New.Data.charpoly_heckeOnGood_eq`、`New.Data.finrank_goodForms_inf_eigenPart_eq`、`New.Data.targetDim_eq_finrank_goodForms_spaceW` |  |
 |  | `New.LValueData.map_trivialLift`、`New.Parameters.norm_jet_translate_le` |  |
 |  | `New.Floors.Gauge.formMajorant_sq_le_of_hasDeepVector`、`New.Floors.Gauge.formMajorant_zero_sq_le_of_hasDeepVector` |  |
-|  | `New.Data.charpoly_heckeOnGood_eq`、`New.Data.finrank_goodForms_inf_eigenPart_eq`、`New.Data.targetDim_eq_finrank_goodForms_spaceW` |  |
 
 ## 6. 大きい枝の中（支配木で二段下まで）
 
 各行は、その枝の中で支配する宣言が 10 以上のもの。数は支配する New の宣言の数（自身を含む）。主張は docstring の先頭。
 
-### C：整な形式は長い：`New.Data.integral_forms_long`（4176）
+### C：整な形式は長い：`New.Data.integral_forms_long`（4189）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 2951 | Determinant.Twist.LongForms | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at m… |
+| 1 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 2958 | Determinant.Twist.LongForms | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at m… |
 | 2 | `New.exists_isRegularFamily` | 1798 | Congruences.FitTwistsExist | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. The modulus of `θ κ` is prime to `ℓ`. |
-| 2 | `New.Data.heightLe_liftDeterminant_ratio` | 895 | OneLift.LiftVolumeHeight | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. Here `d = D.targetDim` is the … |
-| 2 | `New.Rows.exists_mul_stdClassSum_eq_integral_modKernel` | 21 | Determinant.Exchange.ExplicitMatching | Index types stand for their cardinalities. Let `W` of rank `n` and `V'` of rank `b` both have `l` negative signs, let `I_a` be the positive definite standard space, and let `n = b + a` (by `σ`), `a = b + 2 d` and `2 l + … |
+| 2 | `New.Data.heightLe_liftDeterminant_ratio` | 897 | OneLift.LiftVolumeHeight | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. Here `d = D.targetDim` is the … |
+| 2 | `New.Rows.exists_mul_stdClassSum_eq_integral_modKernel` | 26 | Determinant.Exchange.ExplicitMatching | Index types stand for their cardinalities. Let `W` of rank `n` and `V'` of rank `b` both have `l` negative signs, let `I_a` be the positive definite standard space, and let `n = b + a` (by `σ`), `a = b + 2 d` and `2 l + … |
 | 2 | `New.LValueData.inner_trivialLift_self_eq_L` | 16 | OneLift.HeckeValues.CharacterLiftNorm | The squared norm of the lift `X.trivialLift`. Here `X` consists of chosen and twist places, row lengths, and a character `μ = X.u1Char` of `U(1)(𝔸)` of weight `-(X.rowLength τ + k)` at each infinite place `τ`, whose tame… |
 | 2 | `New.Rows.modKernelScale_spec` | 11 | UpperBound.Kernels.DefiniteKernelSize | Integrality and size of the theta kernels `modKernelStdSpace` of the standard definite spaces `I_L`, `I_N` over the field `D.E` of the data `D`, built from a function `Ψ` on matrices modulo `𝔪` and a polynomial `Q` homog… |
-| 1 | `New.Data.exists_span_isAuxiliaryForm_eq_top` | 486 | Determinant.Twist.LongForms | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times th… |
-| 2 | `New.Data.exists_span_short_lifts_eq_top` | 485 | Determinant.AuxiliaryForms.SpanningForms | The space of forms on `Y₀` of principal level at the chosen places is spanned by auxiliary forms with integral and small lifts. There are constants `c ϑ`, whose modulus is, up to a constant and a fixed power of the norm … |
-| 1 | `New.Exchange.exchange_identity` | 233 | Determinant.Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e`, `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜ ≤ 2 μ + 2q`, and let `v` be a real Schwartz ve… |
-| 2 | `New.Exchange.exchange_theorem` | 232 | Determinant.Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e` and `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜`. Let the weights satisfy `｜n｜ ≤ 2 μ + 2q`,… |
+| 1 | `New.Data.exists_span_isAuxiliaryForm_eq_top` | 485 | Determinant.Twist.LongForms | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times th… |
+| 2 | `New.Data.exists_span_short_lifts_eq_top` | 484 | Determinant.AuxiliaryForms.SpanningForms | The space of forms on `Y₀` of principal level at the chosen places is spanned by auxiliary forms with integral and small lifts. There are constants `c ϑ`, whose modulus is, up to a constant and a fixed power of the norm … |
+| 1 | `New.Exchange.exchange_identity` | 240 | Determinant.Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e`, `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜ ≤ 2 μ + 2q`, and let `v` be a real Schwartz ve… |
+| 2 | `New.Exchange.exchange_theorem` | 239 | Determinant.Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e` and `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜`. Let the weights satisfy `｜n｜ ≤ 2 μ + 2q`,… |
 | 1 | `New.Data.heightLe_chainDeterminant_one_div` | 97 | Determinant.Twist.LongForms | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_l`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quoti… |
 | 2 | `New.Data.exists_chainDeterminant_one_div_eq` | 91 | Determinant.Twist.LongForms | The inverted factorisation of the Gram determinant `D.chainDeterminant ϑ` of the lift `D.Θ ϑ`: for an integer `e` independent of the `m`-fold twist `ϑ`, the quotient `D.chainDeterminant 1 / D.chainDeterminant ϑ` is the p… |
 | 1 | `New.Data.exists_isTriangle` | 70 | Determinant.Chain.ChainNorms | There are linear maps `d`, the descents, from `(i, n + 1)` to `(i + 1, n)` with the following properties. With the theta lifts `triangleLift` from `(i, n)` to `(i, n + 1)`, the group orders `triangleGLCard` as weights an… |
@@ -414,26 +414,26 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：1 個（計 4 宣言）。
 
-### シーソー恒等式：`New.Data.seesaw_identity`（455）
+### シーソー恒等式：`New.Data.seesaw_identity`（457）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.gluedVacuumScale_seesawDatum_spec` | 167 | UpperBound.Seesaw.SeesawIdentity | The tensor `φ_ξ = seesawDatum ϑ` of data for the upper chain is a combination of translated vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q` be its modulus, a finite se… |
-| 2 | `New.Data.gluedVacuumScale_spec` | 158 | UpperBound.Seesaw.GoodDatum | The chain of spaces `Y j = D.spaceY j` ends at `j = D.m = 2 D.ϱ + 2`. There is a constant `C` with the following property. Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places `ϑ… |
+| 1 | `New.Data.gluedVacuumScale_seesawDatum_spec` | 168 | UpperBound.Seesaw.SeesawIdentity | The tensor `φ_ξ = seesawDatum ϑ` of data for the upper chain is a combination of translated vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q` be its modulus, a finite se… |
+| 2 | `New.Data.gluedVacuumScale_spec` | 159 | UpperBound.Seesaw.GoodDatum | The chain of spaces `Y j = D.spaceY j` ends at `j = D.m = 2 D.ϱ + 2`. There is a constant `C` with the following property. Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places `ϑ… |
 | 1 | `New.Data.exists_lowerChainUpTo_poincareAt_eq` | 139 | UpperBound.Seesaw.SeesawIdentity | Fix an archimedean point `g` of `U(Y_0)` and a linear form `t`, and let `m = 2 ϱ + 2`. There is a number `c₀` such that, for every tame character `ϑ` and every ramified source form `φ` on `X_0`, the `m` lifts along `Y_0,… |
 | 2 | `New.Data.lowerChainCutScale_spec` | 101 | UpperBound.Seesaw.SeesawIdentity | The outer integrals of the seesaw, one at a time. Let `t` be a linear form on the values of forms on `X_0`, `g` an archimedean point of `U(Y_0)`, `k ≤ 2 ϱ + 1`, `Y` a grading of `Y_{k+1}` with a string of `s = 2 ϱ + 1 - … |
 | 2 | `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn` | 19 | UpperBound.Seesaw.UnfoldingStages | A double unfolding step. Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with a grading `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear map that turns finite data… |
 | 1 | `New.Data.isInvariant_seesawDatum` | 12 | UpperBound.Seesaw.SeesawIdentity | The tensor `φ_ξ = seesawDatum ϑ` of finite data for the chain of lifts `X_0 → ⋯ → X_m`, where `ϑ` is a tame character and `m = 2 ϱ + 2`, is jointly invariant for `ϑ` (`IsInvariant`): it is fixed by every tuple `b` with `… |
 | 2 | `New.Data.cutSum_comp_smul` | 11 | UpperBound.Seesaw.Cut | Let `S` be a function on tuples of classes modulo the levels `levelY ϑ i` with values in a complex vector space `M`. The sum `cutSum` of `S` over `Ω_0 × ⋯ × Ω_{k-1}`, `Ω_i = cutPoints ϑ i`, weighted by the inverses of th… |
 
-頂点の直下のうち、支配する宣言が 10 未満のもの：109 個（計 136 宣言）。
+頂点の直下のうち、支配する宣言が 10 未満のもの：110 個（計 137 宣言）。
 
-### B：十分な形式：`New.Data.enough_forms`（422）
+### B：十分な形式：`New.Data.enough_forms`（426）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.exists_le_finrank_iSup_range_normalizedPoincare` | 420 | Reduction.ShortAndEnough | There is a set `t` of elements of the finite group `D.chosenGL = ∏ GL_r(𝔽_w)` (product over the chosen places `w` above the two level primes) with `#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s … |
-| 2 | `New.Data.isSpread_goodPoincare` | 411 | Spanning.SecondMoment.SpanningTheorem | **One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is `#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to the forms on `Y₀`, then the… |
+| 1 | `New.Data.exists_le_finrank_iSup_range_normalizedPoincare` | 424 | Reduction.ShortAndEnough | There is a set `t` of elements of the finite group `D.chosenGL = ∏ GL_r(𝔽_w)` (product over the chosen places `w` above the two level primes) with `#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s … |
+| 2 | `New.Data.isSpread_goodPoincare` | 415 | Spanning.SecondMoment.SpanningTheorem | **One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is `#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to the forms on `Y₀`, then the… |
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：1 個（計 1 宣言）。
 
@@ -446,15 +446,15 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：0 個（計 0 宣言）。
 
-### ベッセルの系：`New.Data.exists_besselSystem`（241）
+### ベッセルの系：`New.Data.exists_besselSystem`（244）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Floors.cutBesselLocalCorrelation_spec` | 131 | Spanning.Frames.RealBandLimits | Specification of the expression from `exists_hasLocalBounds_of_isCutBessel`. |
+| 1 | `New.Floors.cutBesselLocalCorrelation_spec` | 134 | Spanning.Frames.RealBandLimits | Specification of the expression from `exists_hasLocalBounds_of_isCutBessel`. |
 | 2 | `New.Floors.RealPlaceSizes.gauge` | 24 | Spanning.Frames.RealPlaceGauge | The gauge of scale `L ≥ ρ` for the place datum at `ℂ`: a number has size `j` if its modulus is at most `L ^ j`, and the constant whose powers bound moduli and volumes is the field `loss`, equal to `L²`. |
+| 2 | `New.Floors.IsCutBessel.hasDeepVector_of_notMem` | 19 | Spanning.Frames.RealShells | Far means deep at a real place. Let `F` be a cut Bessel function and `p`, `q` heads of length `j ≤ ϱ` for the gauge of size `L`. A point `y` is active if `⟪F y, F (y x)⟫ ≠ 0` and `w_p⁻¹ y`, `w_q⁻¹ y x` are near at `j`. I… |
 | 2 | `New.Floors.IsCutBessel.norm_floorForm_zero_le` | 17 | Spanning.Frames.RealBandLimits | The mass at a real place. Let `F` be the cut of `W` in degree `f ≥ 4000 n`, and `deg > 0`. Suppose that the matrix coefficient `quotientPairing W W` has squared `L²` norm at most `(card I) ^ 2 / deg`, that `deg * scaledV… |
 | 2 | `New.Floors.RealPlaceSizes.haarRatio_ne_zero_and_groupMeasure_eq_smul` | 17 | Spanning.Frames.RealPlaceGauge | Assume the numerical hypotheses `hF` on the ranks and the box radius. The measure `groupMeasure` of the place datum `complexData` at `ℂ` is a number `haarRatio`, neither `0` nor `∞`, times the Haar measure `volume` of `G… |
-| 2 | `New.Floors.IsCutBessel.hasDeepVector_of_notMem` | 16 | Spanning.Frames.RealShells | Far means deep at a real place. Let `F` be a cut Bessel function and `p`, `q` heads of length `j ≤ ϱ` for the gauge of size `L`. A point `y` is active if `⟪F y, F (y x)⟫ ≠ 0` and `w_p⁻¹ y`, `w_q⁻¹ y x` are near at `j`. I… |
 | 2 | `New.Floors.IsCutBessel.formConst_mul_lintegral_le` | 13 | Spanning.Frames.RealShells | Let `F` be a cut Bessel function, `p`, `q` heads of length `j ≤ ϱ` for the gauge of size `L`, and `1 ≤ t`. Let `φ` lie below the majorant of the form of floor `j` and, if `1 < t`, have a square at most `((π ρ ^ 24) ^ k ρ… |
 | 1 | `New.normalizedBesselAverage_spec` | 23 | Spanning.Bessel.CutTailBound | The Bessel function and its cut. Fix a unitary matrix that takes the form of G₁ to the diagonal form with signs `ε` (the instance `UnitarySignFrame 𝔰 ε`). Let `l = 2λ` be a parameter for `ε` of gap `500 r ^ 3 + A` with e… |
 | 1 | `New.DiscreteSeries.IsSteep.exists_stationary_point` | 20 | Spanning.Bessel.LargeFunction | Split the coordinates of `G₁` into `X` and `2 n` more (by `e`), and those of `H` into `X` and one more (by `τ`). Let the parameter `l` of `U(ε)` be steep with bound `B ≥ 1` (its lowest `K`-type has weight `0` on `X` and … |

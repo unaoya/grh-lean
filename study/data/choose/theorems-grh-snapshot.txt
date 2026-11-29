@@ -16,11 +16,9 @@ New.Data.lastPathBranching._proof_2
 New.Data.seesawConst._proof_2
 New.Data.shortRows._proof_6
 New.Exchange.ReadsAt.lift._proof_1
-New.Exchange.vacuumFactor._proof_5
 New.Filling.Fits.exists_weylBesselEquiv
 New.Filling.classFixerCutoff._proof_2
 New.Floors.Place.normFiberMeasure._proof_1
-New.Grading.exists_besselGroup_proj
 New.HeckeChar.IsSplitting.autChar._proof_1
 New.IsLargeLevel.SplitPlaces.liftToSubgroup._proof_25
 New.IsPlaceOver.exists_tameGenerator
@@ -53,7 +51,7 @@ New.Rows.twistFactor._proof_1
 New.Seesaw.zeroTermFin._proof_16
 New.Selmer.localChart._proof_1
 New.Selmer.localChart._proof_3
-New.Space.Splitting.IsAdapted.mixedModel._proof_17
+New.Space.Splitting.IsAdapted.mixedModel._proof_18
 New.Space.Splitting.exists_zeroTerm
 New.Space.exists_isThetaFunctional
 New.Space.exists_isUnitary_formTranslation

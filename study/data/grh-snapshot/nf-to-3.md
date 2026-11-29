@@ -124,12 +124,12 @@ flowchart TD
 | `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 33 | norm_jet_minorProd_le_of_isChargeExponent |
 | `newDirection` | Derivatives.Divisibility.NullFrames:376 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
 | `instWeilDataE` | Derivatives.Field.WeilData:442 | def | 85 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
-| `thetaProd` | Derivatives.FormalGroup.Resolution:153 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
-| `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:85 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
+| `thetaProd` | Derivatives.FormalGroup.Resolution:136 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
+| `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
-| `Space.jetSeries_mul_eq_rescale` | Derivatives.FormalGroup.Resolution:194 | thm | 1 | exists_hasNormalForm_jetSeries |
-| `daggerForms` | Derivatives.FormalGroup.Resolution:131 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
-| `map_rescale` | Derivatives.FormalGroup.Resolution:185 | thm | 1 | exists_hasNormalForm_jetSeries |
+| `Space.jetSeries_mul_eq_rescale` | Derivatives.FormalGroup.Resolution:177 | thm | 1 | exists_hasNormalForm_jetSeries |
+| `daggerForms` | Derivatives.FormalGroup.Resolution:114 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
+| `map_rescale` | Derivatives.FormalGroup.Resolution:168 | thm | 1 | exists_hasNormalForm_jetSeries |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 7 | exists_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:106 | def | 33 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `isIntegralAbove_of_finiteImage_mem` | Derivatives.Vacuum.Divisibility:139 | thm | 89 | exists_hasNormalForm_jetSeries |

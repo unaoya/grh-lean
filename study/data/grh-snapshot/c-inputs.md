@@ -1,13 +1,13 @@
 ## grh-snapshot：integral_forms_long の直接の入力
 
-根 `integral_forms_long`（Determinant.Twist.LongForms:211）。根の閉包（New の中の辺）：New の宣言 8350。直接使う New の宣言 85、Lib・Mathlib の宣言 14。
+根 `integral_forms_long`（Determinant.Twist.LongForms:211）。根の閉包（New の中の辺）：New の宣言 8366。直接使う New の宣言 85、Lib・Mathlib の宣言 14。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | Determinant.Twist.LongForms:139 | thm | 7359 | 5767 | ○ | ○ | ○ | ○ | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
-| `exists_span_isAuxiliaryForm_eq_top` | Determinant.Twist.LongForms:57 | thm | 2295 | 515 | ○ |  |  |  | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
-| `heightLe_chainDeterminant_one_div` | Determinant.Twist.LongForms:177 | thm | 1315 | 97 |  |  |  |  | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_l`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determi |
-| `injective_lift_targetLattice` | Reduction.IntegralTargetForms:115 | thm | 1086 | 1 |  |  |  |  | For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms `D.targetForms`. |
+| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | Determinant.Twist.LongForms:139 | thm | 7376 | 5777 | ○ | ○ | ○ | ○ | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
+| `exists_span_isAuxiliaryForm_eq_top` | Determinant.Twist.LongForms:57 | thm | 2301 | 514 | ○ |  |  |  | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
+| `heightLe_chainDeterminant_one_div` | Determinant.Twist.LongForms:177 | thm | 1322 | 97 |  |  |  |  | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_l`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determi |
+| `injective_lift_targetLattice` | Reduction.IntegralTargetForms:115 | thm | 1093 | 1 |  |  |  |  | For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms `D.targetForms`. |
 | `normSqAt_targetLattice` | Reduction.IntegralTargetForms:99 | thm | 596 | 1 |  |  |  |  | Let `y` be a target form, `σ ∈ Aut ℂ`, and `φ = Θ₁ y` the lift of `y` to an algebraic form on `Y_m` for the trivial twist, of level `K`. |
 | `targetLattice` | Reduction.IntegralTargetForms:60 | def・主張 | 585 | 4 |  |  |  |  | The target forms `D.targetForms` as a twisted lattice. |
 | `IsAuxiliaryForm.normSqAt_lift_le` | Determinant.Twist.LongForms:54 | thm | 555 | 1 |  |  |  |  |  |
@@ -23,10 +23,10 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 `exists_hasSmallRatios_heightLe_liftDeterminant_div` | — | 1462 | 902 | 767 | 479 | 479 | 455 | 455 | 455 | 450 |
-| 2 `exists_span_isAuxiliaryForm_eq_top` | 1462 | — | 1083 | 1071 | 578 | 578 | 554 | 554 | 554 | 547 |
-| 3 `heightLe_chainDeterminant_one_div` | 902 | 1083 | — | 1067 | 571 | 571 | 552 | 552 | 552 | 547 |
-| 4 `injective_lift_targetLattice` | 767 | 1071 | 1067 | — | 589 | 585 | 553 | 553 | 553 | 547 |
+| 1 `exists_hasSmallRatios_heightLe_liftDeterminant_div` | — | 1469 | 909 | 774 | 479 | 479 | 455 | 455 | 455 | 450 |
+| 2 `exists_span_isAuxiliaryForm_eq_top` | 1469 | — | 1090 | 1078 | 578 | 578 | 554 | 554 | 554 | 547 |
+| 3 `heightLe_chainDeterminant_one_div` | 909 | 1090 | — | 1074 | 571 | 571 | 552 | 552 | 552 | 547 |
+| 4 `injective_lift_targetLattice` | 774 | 1078 | 1074 | — | 589 | 585 | 553 | 553 | 553 | 547 |
 | 5 `normSqAt_targetLattice` | 479 | 578 | 571 | 589 | — | 585 | 553 | 553 | 553 | 547 |
 | 6 `targetLattice` | 479 | 578 | 571 | 585 | 585 | — | 553 | 553 | 553 | 547 |
 | 7 `normSqAt_lift_le` | 455 | 554 | 552 | 553 | 553 | 553 | — | 554 | 554 | 547 |

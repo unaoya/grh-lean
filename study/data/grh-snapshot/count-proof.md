@@ -91,18 +91,18 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダ�
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
-| `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
-| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:331 | 2 |
+| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:343 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
+| `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
+| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
+| `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:98 | 1 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 1 |
+| `Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn` | Lib.General.Algebra.AbsIntegrallyClosed:76 | 1 |
+| `Variety.IsAbsIntegrallyClosed.exists_pow_eq` | Lib.General.Algebra.AbsIntegrallyClosed:98 | 1 |
 | `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
 | `dvd_of_hasSum` | Lib.General.Algebra.SeriesCongruences:342 | 1 |
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:335 | 1 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 1 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
-| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:83 | 1 |
-| `padicValNat_factorial_mem_Icc` | Lib.General.Algebra.IntegralPowerSeries:244 | 1 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 1 |
-| `expSubst_add` | Lib.General.Algebra.IntegralPowerSeries:207 | 1 |
-| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
+| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds:210 | 1 |
+| `jet_monomial` | Lib.GLn.SchurModule.Basic:283 | 1 |
 

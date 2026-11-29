@@ -1,6 +1,6 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）。閉包：New の宣言 237（定理 174、行数の合計 2648）、Lib の宣言 2974、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`UpperBound.Kernels.JetConjugatesAndBounds`。
+根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）。閉包：New の宣言 237（定理 174、行数の合計 2648）、Lib の宣言 3041、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`UpperBound.Kernels.JetConjugatesAndBounds`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -135,11 +135,11 @@ flowchart TD
 | `Space.eq_zero_of_jetSeries_eq_zero` | Derivatives.Vacuum.TightFrames:519 | thm | 15 | For `V : Space E n 1` (all signs `1`), `f` in `V.finitePart` and `a ≠ 0`: if `V.jetSeries a f`, the Taylor series at `0` of `z ↦ V.entireTheta f (a • z)`, vanishes, then `f = 0`. |
 | `mvPowerSeries_eq_of_forall_line` | Derivatives.Vacuum.TightFrames:546 | thm | 20 | Two power series over `ℂ` in finitely many variables are equal if their restrictions `rename (fun _ ↦ ()) (rescale v S)` to the line spanned by `v` agree for every vector `v`. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:578 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:729 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `normalizedShift_prod_comp_of_mem_lattice` | Derivatives.Vacuum.TightFrames:829 | thm | 24 | Let each `f i` be a section of degree `m i.1` of `C`: twisted translation `C.twistedTranslate (m i.1) l` by a period `l` multiplies it by `C.multiplier l ^ m i.1`. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:715 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:741 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `normalizedShift_prod_comp_of_mem_lattice` | Derivatives.Vacuum.TightFrames:815 | thm | 24 | Let each `f i` be a section of degree `m i.1` of `C`: twisted translation `C.twistedTranslate (m i.1) l` by a period `l` multiplies it by `C.multiplier l ^ m i.1`. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 | `Space.map_selfDualAddChar_of_isJetConjugate` | UpperBound.Kernels.JetConjugatesAndBounds:94 | thm | 47 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
 | `exists_isJetConjugation` | UpperBound.Kernels.JetConjugatesAndBounds:142 | thm | 69 | Galois conjugates of jets. |
 | `IsJetConjugation.map_apply_finVec` | UpperBound.Kernels.JetConjugatesAndBounds:235 | thm | 19 | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
@@ -155,23 +155,23 @@ flowchart TD
 | `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:865 | thm | 39 | Size of Schur jets. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 380。フォルダごと：`Lib.Weil.Construction`（101）、`Lib.Adelic.Adeles`（55）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（16）、`Lib.General.Analysis`（12）、`Lib.Shimura.ComplexTheta`（12）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 380。フォルダごと：`Lib.Weil.Construction`（101）、`Lib.Adelic.Adeles`（55）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（16）、`Lib.General.Analysis`（12）、`Lib.Shimura.ComplexTheta`（12）、`Lib.GLn.SchurModule`（11）、`Lib.ClassField.Places`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 6 |
 | `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 6 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 6 |
 | `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:851 | 5 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 5 |
-| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:870 | 3 |
-| `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:98 | 3 |
+| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
 | `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:855 | 3 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
-| `v_conjLoc` | Lib.Adelic.Adeles.Basic:465 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1029 | 3 |
-| `Space.vacElem_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:812 | 3 |
+| `Space.jet_jetSeries_eq_theta` | Lib.Weil.Construction.ThetaJets:99 | 3 |
+| `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:98 | 3 |
+| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:870 | 3 |
+| `Heisenberg.norm_eq_one` | Lib.Weil.Construction.HeisenbergModel:95 | 3 |
 | `toAdele_apply_snd` | Lib.Adelic.Adeles.Basic:92 | 3 |
+| `toAdele_apply_fst` | Lib.Adelic.Adeles.Basic:92 | 3 |
+| `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 3 |
 

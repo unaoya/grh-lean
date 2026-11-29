@@ -4,7 +4,7 @@
 
 ### ⓪ 準備：正規形（フロベニウス合同）：`exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）
 
-閉包：New の宣言 172（定理 128、行数の合計 1904）、Lib の宣言 831、New のモジュール 8。別の評価は使わない。
+閉包：New の宣言 172（定理 128、行数の合計 1904）、Lib の宣言 840、New のモジュール 8。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ flowchart TD
 
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）
 
-閉包：New の宣言 237（定理 174、行数の合計 2648）、Lib の宣言 2974、New のモジュール 8。別の評価は使わない。
+閉包：New の宣言 237（定理 174、行数の合計 2648）、Lib の宣言 3041、New のモジュール 8。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -96,7 +96,7 @@ flowchart TD
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）
 
-閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5117、New のモジュール 20。別の評価は使わない。
+閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5216、New のモジュール 20。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -171,14 +171,14 @@ flowchart TD
 | `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 299 |  |
 | `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 252 |  |
 | `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 154 |  |
-| `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 50 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
-| `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 48 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:248 | 1 | 50 |  |
+| `instIsCMFieldE` | Reduction.Data.AdmissibleData:194 | 1 | 50 |  |
+| `instNumberFieldE` | Reduction.Data.AdmissibleData:194 | 1 | 48 |  |
 | `bigOmega_pos` | Derivatives.Vacuum.IntegralVacuum:472 | 4 | 16 |  |
 
 ### ③ jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）
 
-閉包：New の宣言 457（定理 320、行数の合計 5406）、Lib の宣言 2900、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 457（定理 320、行数の合計 5406）、Lib の宣言 2969、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -241,7 +241,7 @@ flowchart TD
 
 ### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge:331）
 
-閉包：New の宣言 477（定理 338、行数の合計 5831）、Lib の宣言 3203、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
+閉包：New の宣言 477（定理 338、行数の合計 5831）、Lib の宣言 3272、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
 
 ```mermaid
 flowchart TD
@@ -313,7 +313,7 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）
 
-閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 2994、New のモジュール 23。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 3063、New のモジュール 23。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -396,9 +396,9 @@ flowchart TD
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:449 | 9 | 157 |  |
 | `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:76 | 4 | 102 |  |
 | `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:241 | 1 | 53 |  |
-| `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 50 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
-| `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 48 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:248 | 1 | 50 |  |
+| `instIsCMFieldE` | Reduction.Data.AdmissibleData:194 | 1 | 50 |  |
+| `instNumberFieldE` | Reduction.Data.AdmissibleData:194 | 1 | 48 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪ |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:122 | 7 | 1 |  |
 

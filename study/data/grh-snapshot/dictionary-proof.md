@@ -1,6 +1,6 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:516）。閉包：New の宣言 245（定理 167、行数の合計 2403）、Lib の宣言 2552、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:516）。閉包：New の宣言 245（定理 167、行数の合計 2403）、Lib の宣言 2619、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -89,28 +89,28 @@ flowchart TD
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:444 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:481 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:578 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:729 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:715 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:741 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:842 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Algebra`（11）、`Lib.ClassField.Places`（11）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）、`Lib.Adelic.Unitary`（7）
+Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.ClassField.Places`（11）、`Lib.General.Algebra`（11）、`Lib.Adelic.Unitary`（7）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 5 |
 | `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 5 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 5 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1029 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
-| `conj_mem_quadInt` | Lib.General.NumberTheory.SUnitsAndClassNumber:118 | 2 |
-| `QuadField.area_eq_of_eq_scaledIdeal` | Lib.CM.GoodReduction:271 | 2 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
+| `QuadField.betaK_mul_one_sub` | Lib.General.NumberTheory.ImaginaryQuadraticField:229 | 2 |
+| `v_conjLoc` | Lib.Adelic.Adeles.Basic:465 | 2 |
 | `Space.exists_fourier_coefficients` | Lib.Weil.Construction.FourierInversion:425 | 2 |
-| `Space.theta_rho` | Lib.Weil.Construction.AdelicRepresentation:1062 | 2 |
+| `Space.theta_rho` | Lib.Weil.Construction.AdelicRepresentation:1060 | 2 |
 

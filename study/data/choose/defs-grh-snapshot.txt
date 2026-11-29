@@ -17,11 +17,9 @@ New.Data.seesawConst
 New.Data.shortRows
 New.Data.spaceY
 New.Exchange.ReadsAt.lift
-New.Exchange.vacuumFactor
 New.Filling.Fits.weylBesselEquiv
 New.Filling.classFixerCutoff
 New.Floors.Place.normFiberMeasure
-New.Grading.leviPart
 New.HeckeChar.IsSplitting.autChar
 New.IsLargeLevel.SplitPlaces.liftToSubgroup
 New.IsPlaceOver.tameGenerator

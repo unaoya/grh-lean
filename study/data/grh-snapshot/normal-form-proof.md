@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数の正規形（命題 6）
 
-根 `New.CMLattice.exists_exponent_tsum`（New.Derivatives.FormalGroup.Exponent:766）。閉包：New の宣言 70（定理 58、行数の合計 987）、Lib の宣言 740、New のモジュール：`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`。
+根 `New.CMLattice.exists_exponent_tsum`（New.Derivatives.FormalGroup.Exponent:766）。閉包：New の宣言 70（定理 58、行数の合計 987）、Lib の宣言 749、New のモジュール：`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -138,8 +138,8 @@ flowchart TD
 | `exists_eq_exponentSeries_dvd_sub_tsum_of_inert` | Derivatives.FormalGroup.Exponent:691 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
 | `exists_exponentSeries_tsum_of_ramified` | Derivatives.FormalGroup.Exponent:730 | thm | 35 | The exponent modulo `π_p` at the ramified prime. |
 | `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | thm | 54 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
-| `norm_piPrime_le_norm_natCast` | Derivatives.FormalGroup.FrobeniusCongruence:109 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
-| `exists_rescale_theta_eq_pow_mul_aeval` | Derivatives.FormalGroup.FrobeniusCongruence:147 | thm | 24 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `norm_piPrime_le_norm_natCast` | Derivatives.FormalGroup.FrobeniusCongruence:108 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
+| `exists_rescale_theta_eq_pow_mul_aeval` | Derivatives.FormalGroup.FrobeniusCongruence:146 | thm | 25 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
 | `norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:172 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
 | `norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:201 | thm | 23 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
 | `exists_rescale_theta_eq_pow_mul_one_add_smul` | Derivatives.FormalGroup.FrobeniusCongruence:225 | thm | 33 | The Frobenius congruence. |
@@ -149,23 +149,23 @@ flowchart TD
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:380 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:417 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 119。フォルダごと：`Lib.CM.FormalGroup`（37）、`Lib.General.Algebra`（34）、`Lib.CM.Sigma`（17）、`Lib.CM.Integrality`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）、`Lib.CM.GoodReduction`（1）、`Lib.Cohomology.Etale`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 121。フォルダごと：`Lib.CM.FormalGroup`（38）、`Lib.General.Algebra`（34）、`Lib.CM.Integrality`（18）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）、`Lib.Cohomology.Etale`（1）、`Lib.CM.GoodReduction`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 7 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 7 |
-| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:303 | 6 |
-| `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:302 | 4 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 7 |
+| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 6 |
 | `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:282 | 4 |
+| `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:301 | 4 |
 | `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 3 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:276 | 3 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 3 |
 | `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:920 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 3 |
-| `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:55 | 2 |
+| `derivative_derivative_negLogTheta` | Lib.CM.Integrality.LogTheta:196 | 2 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `constantCoeff_formalParam` | Lib.CM.FormalGroup.FormalParameter:126 | 2 |
+| `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:55 | 2 |
 

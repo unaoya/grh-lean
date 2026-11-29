@@ -22,10 +22,10 @@ jet の評価の頂点：⓪ `exists_hasNormalForm`（準備：正規形（フ�
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges` | New.Derivatives.Vacuum.Divisibility:232 | thm | 44 | ⓪ | 4 | indexLe_normalizedPoincare |
-| `indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough:393 | thm | 10 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
-| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.ShortAndEnough:360 | thm | 32 | ⓪③③′ | 13 | indexLe_normalizedPoincare |
+| `indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough:375 | thm | 10 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
+| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.ShortAndEnough:342 | thm | 32 | ⓪③③′ | 13 | indexLe_normalizedPoincare |
 | `localRamifiedSourceModule_spec` | New.Reduction.ShortAndEnough:74 | thm | 32 | ⓪③③′ | 1 | indexLe_normalizedPoincare |
-| `span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough:264 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
+| `span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough:246 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:373 | thm | 25 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:219 | thm | 25 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:184 | thm | 34 | ⓪③③′ | 9 | indexLe_normalizedPoincare |

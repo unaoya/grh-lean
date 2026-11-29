@@ -6,10 +6,10 @@
 |---|---:|---:|---:|---:|---:|---:|
 | main | 主項 | `mainAmount` | Reduction.PrimeSums:63 | main = m·k·dir = m·k·Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 9 | 1 |
 | rem | 誤差項 | `totalRemainder` | Reduction.PrimeSums:75 | rem = Σ_{τ∈Φ_a} ( s_fin(a, τ) − s_main ) | 7 | 1 |
-| s_∞ | jet の大きさ | `jetSize` | Reduction.Data.AdmissibleData:269 | s_∞(j) = log j! + j·log(M/Ω) | 11 | 8 |
-| s_fin | 素数の和 | `primeSum` | Reduction.Data.AdmissibleData:260 | s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν)) | 7 | 6 |
+| s_∞ | jet の大きさ | `jetSize` | Reduction.Data.AdmissibleData:270 | s_∞(j) = log j! + j·log(M/Ω) | 11 | 8 |
+| s_fin | 素数の和 | `primeSum` | Reduction.Data.AdmissibleData:261 | s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν)) | 7 | 6 |
 | s_main | 素数の和の期待値 | `mainPrimeSum` | Reduction.PrimeSums:68 | s_main = a·( log a − (1/f)·Σ_{τ∈Φ} log w(τ) + c₁ ) | 5 | 3 |
-| dir | 一方向分（main = m·k·dir） | `directionAmount` | Reduction.Data.AdmissibleData:273 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 6 | 4 |
+| dir | 一方向分（main = m·k·dir） | `directionAmount` | Reduction.Data.AdmissibleData:274 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 6 | 4 |
 
 関係する量（定義の値に、上の量や同じ材料を使うもの）：
 
@@ -120,7 +120,7 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `le_mainAmount` | Reduction.PrimeSums:289 | thm | 式についての初等的な評価 | x⁴·f·a ≤ main | main は誤差の単位 f·a·(log b)^5 よりずっと大きい（x ≥ (log b)^100）。符号の評価へ | `mainAmount_nonneg` | 主不等式 |
 | `mainAmount_nonneg` | Reduction.PrimeSums:298 | thm | 式についての初等的な評価 | 0 ≤ main | 主不等式の最後の初等計算が直接使う：族の本数 n ≤ d から n·(main + loss) ≤ d·(main + loss) を出す所 | `star_inequality` | 主不等式 |
-| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:264 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
+| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:246 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
 | `mainAmount_sub_add_two_mul_sum_gain` | UpperBound.Size.ArchimedeanSize:173 | thm | 上界の側（A(a) へ） | main − m·rem + 2·Σ_p gain_p·log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(w(τ))（等式） | 五つの量が全部現れる、ただ一つの等式。左辺の素数の和 s_fin は、main・rem・gain の中で打ち消し、右辺には s_∞ と s_main だけが残る。main と rem が「この形」で定義されている理由にあたる | `chainSize_sub_le` | 主不等式、A(a) |
 | `chainSize_sub_le` | UpperBound.Size.ArchimedeanSize:335 | thm | 上界の側（A(a) へ） | chainSize − #Φ_a·a·log N ≤ main − m·rem + 2·Σ_p gain_p·log p + 32·f·a·log b | 大きさの主要部 chainSize（s_∞ だけの式）を、main と rem の形に書き直す。レベル N による節約を引いておく。次の等式と、長い行の超過の評価を合わせる | `weylNormSq_restrictedChain_le` | 主不等式、A(a) |
 | `weylNormSq_restrictedChain_le` | UpperBound.Size.ArchimedeanSize:351 | thm | 上界の側（A(a) へ） | 制限した鎖について、同じ形の評価：指数は B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 | 鎖の値を核の積の有限和に展開し、一本ずつ ① で抑えて足す。s_∞ はここで ① の指数（rowSizeSum）から入る | `weylNormSq_compositeLift_le` | 主不等式、A(a) |
@@ -138,7 +138,7 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:264 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
+| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:246 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
 | `mainAmount_sub_add_two_mul_sum_gain` | UpperBound.Size.ArchimedeanSize:173 | thm | 上界の側（A(a) へ） | main − m·rem + 2·Σ_p gain_p·log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(w(τ))（等式） | 五つの量が全部現れる、ただ一つの等式。左辺の素数の和 s_fin は、main・rem・gain の中で打ち消し、右辺には s_∞ と s_main だけが残る。main と rem が「この形」で定義されている理由にあたる | `chainSize_sub_le` | 主不等式、A(a) |
 | `chainSize_sub_le` | UpperBound.Size.ArchimedeanSize:335 | thm | 上界の側（A(a) へ） | chainSize − #Φ_a·a·log N ≤ main − m·rem + 2·Σ_p gain_p·log p + 32·f·a·log b | 大きさの主要部 chainSize（s_∞ だけの式）を、main と rem の形に書き直す。レベル N による節約を引いておく。次の等式と、長い行の超過の評価を合わせる | `weylNormSq_restrictedChain_le` | 主不等式、A(a) |
 | `weylNormSq_restrictedChain_le` | UpperBound.Size.ArchimedeanSize:351 | thm | 上界の側（A(a) へ） | 制限した鎖について、同じ形の評価：指数は B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 | 鎖の値を核の積の有限和に展開し、一本ずつ ① で抑えて足す。s_∞ はここで ① の指数（rowSizeSum）から入る | `weylNormSq_compositeLift_le` | 主不等式、A(a) |
@@ -150,7 +150,7 @@ flowchart TD
 
 ### s_∞（jet の大きさ）：`jetSize`
 
-定義（Reduction.Data.AdmissibleData:269）：s_∞(j) = log j! + j·log(M/Ω)
+定義（Reduction.Data.AdmissibleData:270）：s_∞(j) = log j! + j·log(M/Ω)
 
 **主張に s_∞ が現れる宣言（11）**
 
@@ -172,7 +172,7 @@ flowchart TD
 
 ### s_fin（素数の和）：`primeSum`
 
-定義（Reduction.Data.AdmissibleData:260）：s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν))
+定義（Reduction.Data.AdmissibleData:261）：s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν))
 
 **主張に s_fin が現れる宣言（7）**
 
@@ -206,7 +206,7 @@ flowchart TD
 
 ### dir（一方向分（main = m·k·dir））：`directionAmount`
 
-定義（Reduction.Data.AdmissibleData:273）：dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) )
+定義（Reduction.Data.AdmissibleData:274）：dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) )
 
 **主張に dir が現れる宣言（6）**
 
