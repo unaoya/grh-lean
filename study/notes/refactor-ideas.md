@@ -449,6 +449,73 @@ E の「見ていない所」を埋めるために、(1) 式の指紋で重複�
 - 出口の述語（`IsRegularFamily` など）は、同型 ℂ ≅ ℚ̄_ℓ の順方向しか使っていない。逆写像が本当に要るのは、ℓ 進の側で作ったひねりや作用素を複素数の側に戻す所で、埋め込みだけで足りそうな所もある（D1 の (a) の材料）。
 - 「短い行」の条件（κ ≤ l ≤ κ + x^42）は、すでに `IsNearWeights` という構造体になっているが、④ の仮定は同じ条件を直に書いている（D2 の出発点）。
 
+### G. 洗い出しの二巡目（2026-11-30）：読めていなかった範囲を、全部読ませた
+
+F で読めていなかった範囲を 14 に分け、サブエージェント（Claude）に、担当の全ファイルの定義と、定理・補題の docstring と主張を、省略せずに読ませた。まだ誰も読んでいなかった `Appendix` も加えた。`Lib` は対象外。書いたのは Claude。
+
+報告の全文は `study/notes/refactor-survey/` の、名前が `2-` で始まる 14 個のファイル。各報告は、冒頭に「数学的な筋のまとめ」、次に候補、最後に「ファイルごとに、どこまで読んだか」を書いている。
+
+| 報告 | 対象 | 候補の数 |
+|---|---|---:|
+| `2-upperbound-seesaw.md` | UpperBound/Seesaw（15 ファイル） | 61 |
+| `2-upperbound-kernels-elementarydivisors.md` | UpperBound/Kernels、ElementaryDivisors（13） | 51 |
+| `2-upperbound-objects-divisibility.md` | UpperBound/Objects と Divisibility の残り（18） | 57 |
+| `2-determinant-exchange.md` | Determinant/Exchange（12） | 37 |
+| `2-determinant-auxforms-chain-norms.md` | Determinant/AuxiliaryForms、Chain の残り、Norms（16） | 47 |
+| `2-onelift.md` | OneLift の残り（約 20） | 106 |
+| `2-congruences-firstorder.md` | Congruences/FirstOrder（15） | 25（項目。場所は複数） |
+| `2-congruences-lifting-localloss.md` | Congruences/Lifting、LocalLoss（16） | 22（項目。細目は 100 か所以上） |
+| `2-congruences-selmer-galoisreps.md` | Congruences/Selmer、GaloisRepresentations（21） | 25 |
+| `2-spanning-bessel-mainterm.md` | Spanning/Bessel、MainTerm、Multiplicities、SecondMoment（27） | 40 |
+| `2-spanning-frames.md` | Spanning/Frames（22） | 48 |
+| `2-spanning-remainingterms.md` | Spanning/RemainingTerms（23） | 31 |
+| `2-spanning-unfolding.md` | Spanning/Unfolding（19） | 42 |
+| `2-appendix-derivatives.md` | Appendix（9）、Derivatives の読み直し（23） | 97 |
+
+合わせて約 690。一巡目（F）の 123 と重なるものもある。
+
+**確かさについて**
+
+- どの担当も「定義と主張は全部読んだ」と報告している。証明の本体は、数の出どころを確かめるための一部だけである（担当ごとに 4〜12 か所）。
+- 各候補に「コードを読んで確かめた」か「推測」かが書いてある。
+- `2-onelift.md` と `2-appendix-derivatives.md` は、担当がさらに下請けを使って分けて読んでいる。下請けの分は、担当が全部は検算していない。ほかの報告より一段、確かさが落ちる。
+- **メインのチャットは、報告を一つずつ確かめ直していない。**使う前に、該当の定義を見て確かめること。
+
+**F の八つの型について、二巡目で分かったこと**
+
+- **F1（具体的な数の直書き）：証明まで見て、出どころを確かめた例が出た。**
+  - 指数そのものに意味が無い例：`x^98 → x^99 → x^200 → x^201 → x^202` は、どれも自動の比較（`le_of_hasLogBound`）一回ぶんの余裕で、中身は「項の数 × 類数 × 核のノルム × 分岐する組の上界」（Determinant/AuxiliaryForms）。`x^99` は 5 か所にあり、意味は別々。
+  - 丸めの例：欠損の閾値 `3kc` は実際の誤差 `2c + 2` の丸めで、k に数学的な理由は無い。`5Nc₀` は「`4Nc₀ + 2` 以上」の丸め（ElementaryDivisors）。N での損失は、本当の指数 `2 f n_{j+1} n_j` を、証明の最後に `f b` に丸めている（Divisibility）。
+  - 足し算の例：`6 = 4 + 2`、`16 = 6 + 10`（RemainingTerms）、篩の `2403 = 2002 + 400 + 1`（MainTerm）、`halfGap^22` の 22 は「試験点 2y^20 個 → 総数 y^21 → 一つの費用 y·h」（FirstOrder）、`twistError` の `4f + 3` は「大域 1 + 局所 4f + 行列式 2」（Selmer）、`M^(3 f m n_m²)` は「分母 B^(2m) と切り口の和 B^m」（Seesaw）。
+  - 広がる元：`99·n` は一つの述語の条件に、`9n`・`1200n²`・`400n²` は別の述語の条件に直に入っていて、そこから全体に広がっている（Frames）。
+  - 「仮定の誤差 → 結論の誤差」の形に直せると担当が判断した所：「ほぼ等長」までの誤差の鎖（Unfolding。証明を読んで全部たどれた）、ヘッケ値の高さの評価（OneLift）、大きさの評価の積み上げ（UpperBound/Size）。すでにその形で書かれている補題も一つある（`densitySum_le`）。
+- **F2（名無しの定数）：いちばん濃いのは交換の恒等式。**定数が 10 か所で別々に `∃` され、大きさの書き方が 5 通りある。正の定数が「`C ≤ 0` なら 1 に取り替える」という場合分けで作られている所、定数が「0 かもしれない」まま主張に出て、0 でないことを最後の単射性から逆算している所がある。
+- **F4（構造体）：数学の定義ではなく、別の述語から証明される帰結の一覧になっている構造体がある**（`IsMainSummandLike`、13 フィールド）。使われるのが一か所で、全部の値が決まっている「大きさの束」もある（`HasDeepLevelSizes`）。
+- **F7（存在を定義に置き換えた跡）：「定義 + `_spec`」の対が、Frames に 29、Unfolding に 26、Divisibility に約 20、Selmer・GaloisRepresentations に約 25。**定理の名前から内容が消え（「p₀p₁ の上の分岐」の定理が `levelInertiaExponent_spec`）、定義の docstring に元の存在定理の文が残っている。「どれか一つ」の選択が、入れ子のリストの辞書式順序の最小元に置き換えてある所もある。
+- **名前が中身と逆の例**：`cutBessel` の中身は切っていない方（`.full`）。`crystallineLoss` は加群の長さではなく、証明に要る二つの性質を持つように作った算術の関数。
+
+**数学の理解に効く、新しく分かったこと**（報告による。メインは確かめ直していない。【推】は担当が推測と断っているもの）
+
+- **シーソー恒等式の「0 でない定数 c」**：`seesaw_identity` の c は、0 でないと示して得たものではない。元の定数 c₀·C を規格化して作り、0 の場合は c = 1 と置く（そのとき両辺は 0）。c₀ ≠ 0 も C ≠ 0 も、Seesaw フォルダには主張が無い。メインも、証明の注釈で確かめた。
+- **四角形**：「四角形の法則」（`SquareLaw`）は写像の等式ではなく、「対応するデータの組すべてについて、行列の和が定数倍で一致する」という形。写像としての定数倍の可換性（`SquareCommutes`）は、三角形の側。L 値の比は二系統ある（鎖のノルムの `quotientRatio` と、補助の形式の `turnRatio`）。
+- **固有値の組の重複度**：Y_0 と W_j で等しいことは、跡公式の比較で示されている（Lib の定理。ある素点で尖点的という条件のもと）。その先は線形代数。
+- **もう一本の鎖の塊の長さ**：t − 1 なのは、対角線上で階数が Y よりちょうど 1 大きく、一つ隣で一致するため（担当が階数の式から確かめた）。
+- **L 値が続いた点で出る理由**【推】：交換の定数の実体は、階数の等しい空間のテータ積分の値。双曲平面を一枚外すごとに、Tate の積分が一点で評価され、L 値が一つ落ちる。
+- **予測される整除性の式**：`predictedDivisibility` は「γ_p × 箱の数 − v(π_p) × 合同条件の値段」を開いた式。正の部分は `u − min(u, u′)` から、p = d のときの `1/2 × …` は v(π_d) と e = 0 の控除から来る。ただし、これは一つの補題（`mul_tsum_deductionAt`）の証明の中でしか読めない。
+- **12 と 6**：6 個の写し = 1 + 4（二乗和が −1）+ 1（詰め物。要るのは 5）。12 = 6 + 6 は補題一つを一回使うことから。一巡目の推測を訂正。
+- **データの入り方**：重さ w_j(σ) と隙間 Δ は、Congruences では、ホッジ・テイトの跳びの「遠い窓の位置」として入る。
+- **ベッセル系は定義にできる**：`exists_besselSystem` の `choose` に入っている存在は三つだけ（停留点、表現と単位ベクトル、もう一つ）。
+- **① の主定理の場所**：Derivatives ではなく `UpperBound/Kernels/JetConjugatesAndBounds.lean` にある。
+- **同型の逆写像**：Congruences/FirstOrder の 33 行を分類した。主張に出るのは 9 か所で、5 か所は複素数の量を直に書けば要らなさそう、4 か所は本当に要る（D1 の材料）。
+- **使われていない宣言の候補**（検索による）：RemainingTerms の 1 ファイル全体と定理 4 つ、Selmer の「位数が ℓ 冪」という性質。
+
+**文書（`mainproof`）で直す所**
+
+- 6 章「四角形とシーソー恒等式」：「0 でない定数倍を除いて可換」は言い過ぎ。c は 0 でないが、両辺が共に 0 の場合を、この定理は排除していない。
+- 4 章「等式は、段ごとに分かれるか」：「四角形が定数倍を除いて可換」と書いた所で、四角形の法則と、三角形の可換性を区別していない。
+- 3 章：N での損失 `2 m f b` が丸めた値であること、`predictedDivisibility` の式の出どころ。
+- 4 章「読んでいない所」：重複度が等しいことの証明（跡公式）、もう一本の鎖の役割と塊の長さ。
+
 ### メインの側で直したこと（コードではなく、道具）
 
 - `summarize_decls.fold_parents`：private な補題（`_private.<モジュール>.0.New.Data.…`）を、名前空間の親の構造体（`New.Data`）に寄せて数えていた誤りを直した。`snap-20261129-5` で、`Data` の名前空間に Spanning の側の private な補題が増えて、閉包が約 1,200 個ふくらんで見えたことで気づいた。コードの依存が増えたのではない。
