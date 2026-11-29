@@ -114,7 +114,7 @@
 \end{itemize}
 \emph{ここから決まるもの：}
 \begin{itemize}[nosep]
-\item $a = x\,b$、$k = r + 1 - m$（源の階数）、$t = 5r$。
+\item $a = x\,b$、$k = r + 1 - m$（源の階数）、$t = 5r$、$n_j = k + j(t+1)$（$j = 0, 1, \dots, m$。鎖の $j$ 番目の空間の階数。隣り合う階数の差が $t + 1$）。
 \item 自然数 $s$ で $2^s = m^{22}$ となるもの（$m$ が $2$ の冪なので、ちょうど一つある）。
 \item $q_1 = q_0\cdot 3l_0\cdot 2^s$（$l_0$ は $27s$ を超える最小の $3$ の冪）と、$q_2 = (q_0d)^{s+6}$。
 \item \textbf{体} $E = K(\zeta_{q_1})$（$K$ に $1$ の原始 $q_1$ 乗根を添えた体）。CM 体である。
@@ -223,6 +223,34 @@ $D$ を、パラメータ $P$ の許容されるデータとする（定義~\ref
 \textbf{ヤング図形と、短い行・長い行。}保型形式の重さは、無限素点 $\tau$ ごとにヤング図形を一つ与えて決める。Alpöge の証明のヤング図形 $c$ では、a-place の第 $0$ 行に長さ $a$ の部分（\textbf{長い行}）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（\textbf{短い行}）。行の長さは、その素点の変数についての jet の微分の階数になる。図と説明は \ref{ch:young} 章（図~\ref{fig:young}、定理~\ref{thm:rowjet}）にある。
 
 
+$s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ、jet の大きさの評価 ①・② は、\ref{sec:sinfjet} で述べる。
+
+
+\subsection{主張}\label{sec:claim}
+
+この文書の目標は、次の定理の証明の形を理解することである。
+\begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star1}
+パラメータ $P$ の、任意の許容されるデータ $D$（定義~\ref{def:data}）について
+\[
+  m_D\cdot\mathrm{rem}(D) \;\le\; f_D\,a_D\,(\log b_D)^5
+\]
+が成り立つ。ここで $m_D$、$f_D$、$a_D$、$b_D$ は $D$ の持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$ で、$\mathrm{rem}(D)$ は $D$ の誤差項（定義~\ref{def:mainrem}）である。
+\end{theorem}
+\leanat{New/Reduction/MainInequality.lean:91}
+証明の組み立ては \ref{ch:main} 章にある（定理~\ref{thm:star} として、もう一度述べる）。
+
+\textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は、$D$ の成分（定義~\ref{def:data}：持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$）で、$\mathrm{rem}(D)$ は、$D$ から決まる実数である（定義~\ref{def:mainrem}）。$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量で、$D$ への依存を具体的に書くと
+\[
+  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr)
+\]
+となる（\lean{totalRemainder_eq}）。$R_q(y)$ は、法 $q$ の算術級数についての素数の和の誤差で、$D$ によらない一変数の関数である（\lean{primeRemainder}）。つまり、$\mathrm{rem}(D)$ が $D$ に依存するのは、\textbf{尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数}を通してだけである。主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
+
+以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。どれも $D$ に依存することは、いつも同じである。
+
+\subsection{$s_\infty$ と jet の大きさ：名前の理由、$\Omega$、評価 ①・②}\label{sec:sinfjet}
+
+定義~\ref{def:mainrem} の $s_\infty(j) = \log j! + j\log(M/\Omega)$ は、テータ関数の $j$ 階の jet の、無限素点での大きさを表す。この節は、その中身を述べる：なぜそう呼ぶか（注意~\ref{rem:jetsize}）、大きさを上から抑える定理 ①、持ち上げのノルムについては等式であることを言う定理 ②。有限素点の側（$s_{\mathrm{fin}}$ と、整除性の評価 ③・④）は、次の \ref{sec:sfinjet} で述べる。証明の構造は、\ref{ch:jets} 章と付録にある。
+
 \begin{remark}[なぜ「jet の大きさ」と呼ぶか。$\Omega$ は何か]\label{rem:jetsize}
 定義の式 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、jet は出てこない。名前は、この式が何の大きさを表すかから来ている。
 \begin{enumerate}[leftmargin=*]
@@ -263,27 +291,77 @@ $\mathrm{jetScale}$ について使われるのは、絶対値の二乗が $1/\O
 \end{enumerate}
 \end{remark}
 
+\subsubsection{① 大きさの上界}
 
-\subsection{主張}\label{sec:claim}
+\begin{definition}[真空の組み合わせ、\lean{IsVacuumCombination}]\label{e1:def:vaccomb}
+$f \in \mathcal{S}(V)$ が大きさ $B$ の真空の組み合わせであるとは、有限台の係数 $r : (\text{有限アデールのベクトル}) \to \mathbb{C}$ があって、
+\[ f = \sum_{x} r(x) \cdot \mathrm{finHeisenbergOp}(x)\,\theta^\circ, \qquad \sum_{x} \|\sigma(r(x))\| \le B \quad (\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C}) \]
+となること。
+\end{definition}
 
-この文書の目標は、次の定理の証明の形を理解することである。
-\begin{theorem}[主不等式、\lean{star_inequality}]\label{thm:star1}
-パラメータ $P$ の、任意の許容されるデータ $D$（定義~\ref{def:data}）について
-\[
-  m_D\cdot\mathrm{rem}(D) \;\le\; f_D\,a_D\,(\log b_D)^5
-\]
-が成り立つ。ここで $m_D$、$f_D$、$a_D$、$b_D$ は $D$ の持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$ で、$\mathrm{rem}(D)$ は $D$ の誤差項（定義~\ref{def:mainrem}）である。
+\begin{definition}[増え方の指数と大きさの因子、\lean{schurGrowthExponent}、\lean{jetSizeBound}]\label{e1:def:bounds}
+正の整数 $L$ と実数 $u$ について
+\[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < |n|} \Bigl( \frac{l_{\tau,i}}{L} + \log (l_{\tau,i})! + l_{\tau,i}\, u \Bigr), \]
+\[ l_{\tau,i} = \mathrm{diagramWeight}(|n'|, \kappa)(\tau, i). \]
+\[ \mathrm{jetSizeBound}(B, L, w) = B \exp\Bigl( c_P\,(q_1 \cdot |n' \times n| + 1)^2 + |\Phi \times n' \times n| \log(2L+2) + w \Bigr). \]
+$c_P = $ \lean{P.constantBound} は $P$ だけによる実数（docstring では、\lean{vacuumBoundConst}、$2d+6$、非負の項の和）。
+\end{definition}
+
+\begin{theorem}[①、シューア jet の大きさ、\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}]\label{e1:thm:goal}
+（Lean の名前：\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）
+設定は \ref{sec:groups}、\ref{sec:weil} のとおり（パラメータ $P$、自然数 $s$、階数 $n$、$n'$ の添字の有限集合、$E = K(\zeta_{q_1})$、$V = \mathrm{Hom}(\mathrm{stdSpace}\,n,\allowbreak\ \mathrm{stdSpace}\,n')$）とし、次を仮定する。
+\begin{enumerate}[label=(\roman*)]
+\item $a, b$ は重さ $e_a, e_b$ と剰余体の指標 $\psi, \psi'$ を持つ保型指標。
+\item $f \in \mathcal{S}(V)$ は大きさ $B$ の真空の組み合わせ。
+\item $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c \in \mathbb{C}$、$g \in G_f(n)$、$h \in G_f(n')$、$L$ は正の整数。
+\item $\kappa$ と $e : \Phi \to \mathbb{Z}$ は \texttt{IsLiftWeight n n' κ eb e} を満たす。
+\item $\xi$ は \texttt{WeylIndex n κ} 上の複素数のベクトル。
+\end{enumerate}
+$F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)((1,g),1,h)\, f\bigr)$ とおく。このとき
+\begin{align*} &\sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ (\mathrm{schurJet}\,\kappa\, F \cdot \xi)\bigr)} \\ &\qquad\le \mathrm{jetSizeBound}\Bigl(B, L, w\bigl(\kappa, L, \log(\|\sigma c\|^2 / \Omega)\bigr)\Bigr) \cdot \sqrt{\mathrm{weylNormSq}(\sigma \circ \xi)}. \end{align*}
 \end{theorem}
-\leanat{New/Reduction/MainInequality.lean:91}
-証明の組み立ては \ref{ch:main} 章にある（定理~\ref{thm:star} として、もう一度述べる）。
+\leanat{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:885}
 
-\textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は、$D$ の成分（定義~\ref{def:data}：持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$）で、$\mathrm{rem}(D)$ は、$D$ から決まる実数である（定義~\ref{def:mainrem}）。$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量で、$D$ への依存を具体的に書くと
+\begin{remark}
+$\log(l!) + l \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(l) = \log l! + l \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、ヤング図形の各行についての和が、すべての無限素点での大きさの和になっている。
+\end{remark}
+
+右辺の記号と、左辺との関係を説明する。
+
+\textbf{右辺の記号と左辺の関係}：左辺は $f, g, h, a, b, c, \sigma$（と第 2 段では多項式 $Q$）で決まる。仮定がそれぞれを右辺の記号に結びつける。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}}
+\toprule
+右辺の記号 & 左辺のどれと & どの仮定で \\
+\midrule
+$B$ & $f$（$F$ の材料） & 定義~\ref{e1:def:vaccomb}：$f = \sum r_x \cdot (\text{平行移動})\,\theta^\circ$ で、すべての $\sigma'$ について $\sum\|\sigma'(r_x)\| \le B$ \\
+$T$（目標では $e^u$） & $c$（$F$ の尺度） & $\|\sigma c\|^2/\Omega \le T$。目標では $u = \log(\|\sigma c\|^2/\Omega)$ とおいて等号 \\
+$L, w, A$ & $Q$ & 定義~\ref{e1:def:growth}（\lean{HasConjugateGrowth}）：$\sum\|\sigma z_i\|^2 \le T(2L+2)R$ なら $\|\sigma Q(z)\| \le A e^{w+LR}$。$Q$ が $L$ 次の同次式なら、$A e^{w}$ は $T^{L/2}\|\sigma Q(y)\| e^{-L|y|^2/(2L+2)}$ の上界（docstring）。目標では命題~\ref{e1:prop:a} がこれを $Q = \mathrm{schurCoeffPoly}(y,\xi)$ について与える \\
+（なし） & $g, h, a, b$ & 評価は $g, h$ によらない。有限の点でのヴェイユ作用は「1 のべき根倍 × 平行移動」で、指標の値の共役は絶対値 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1|n'\times n|+1)^2$（共役した真空の大きさ、定理~\ref{e1:thm:vacsize}）と $(2L+2)^{\dim}$（ガウス積分、補題~\ref{e1:lem:gauss}）が入る。
+
+\subsubsection{② 大きさ ＝ $L$ 値}
+
+対象は、組 $p = (\nu, z)$（定義~\ref{def:pair}）の、ひねり無しの正規化した持ち上げ $\varphi$（\ref{sec:e2}）である。
+\begin{theorem}[②、階数 $1$ の持ち上げのノルムの共役の大きさ、\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}]\label{thm:e2}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$n = 2z \ge 4$ のすべての組 $p = (\nu, z)$ について、ひねり無しの正規化した持ち上げ $\varphi$ は
 \[
-  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr)
+  \log\bigl|\sigma\bigl(\|\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
 \]
-となる（\lean{totalRemainder_eq}）。$R_q(y)$ は、法 $q$ の算術級数についての素数の和の誤差で、$D$ によらない一変数の関数である（\lean{primeRemainder}）。つまり、$\mathrm{rem}(D)$ が $D$ に依存するのは、\textbf{尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数}を通してだけである。主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
+を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
+\end{theorem}
+\leanat{New/OneLift/HeckeValues/AlgebraicPartSize.lean:371}
+\begin{itemize}[leftmargin=*]
+\item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
+\item 右辺の主な項は、行の長さ $\ell_\tau = c(\tau) - z$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
+\item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
+\end{itemize}
 
-以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。どれも $D$ に依存することは、いつも同じである。
+下界で使うのは、鎖の $j$ 本目の持ち上げに対応する\textbf{主な組}である。主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にあり、短い行である。定数 $c_\sigma$ を消して高さの上界にする所は、\ref{sec:mainpair} で述べる。
 
 \subsection{素数の和 $s_{\mathrm{fin}}$ と jet の整除性：行、微分、四つの主張}\label{sec:sfinjet}
 
@@ -327,7 +405,26 @@ $y \le a$、$U \ge x_1$ のとき、すべての $\tau \in \Phi$ で
 \end{itemize}
 項 $(y/\nu - w(-\nu\tau))_+$ が $0$ でないのは、$y/\nu > w \ge a/x_1$、つまり $\nu < y\,x_1/a$ のときだけである。$y \le a$ なら、残るのは $\nu < x_1$ の項だけになる。$x_1 \le a$ なので、$s_{\mathrm{fin}}$ の「$\nu \le a$ で切る」は何も捨てておらず、切っていない $s_p$ の和と一致する（$y > a$ だと、$\nu > a$ の項が $s_p$ の側にだけ残り、等式が崩れる）。$U \ge x_1$ は、右辺の素数の和を $p < U$ で切っても、効く素数（$p \le \nu < x_1$）をすべて含むための条件である。つまり、二つの条件は「左辺と右辺で和の切り方が違っても、同じ値になる範囲」を言っているだけで、中身は「効くのは $x_1$ より小さい素数べきだけ」という一点である。
 
-\begin{theorem}[主張 2：jet の付値は、ヤング図形で書いた予測以上（jet の評価 ③）。\lean{norm_jet_minorProd_jetSeries_le}]\label{thm:claim2}
+主張 2 に出てくる「予測される整除性」を、先に定義する。
+\begin{definition}[予測される整除性、\lean{predictedDivisibility}]\label{ub:def:D}
+ヤング図形 $\kappa$ を高さ $N$ 未満で読む。素点 $\tau$ について、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、それらの箱の数を $l_\tau$ とする。相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について
+\begin{align*}
+  D_p(\kappa, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
+  &\quad - [p = d]\,\frac12\sum_{\tau}\Bigl(\min(a_\tau, a_{-\tau} + a'_{-\tau}) + a'_\tau + \min(l_\tau, l_{-\tau})\Bigr)
+\end{align*}
+と置く。$[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。以下、$D$ と略す。
+\end{definition}
+\leanat{New/Derivatives/Divisibility/Count.lean:419}
+\begin{itemize}[leftmargin=*]
+\item $a_\tau$ は長い行の長さ（a-place で $a$、ほかで $0$）。第一項は、長い行の整除性が相手の素点の列に食われる形：相手が a-place なら $a_{\tau'} = a$ で消える（衝突）。
+\item $\sum_e a/p^e$ はルジャンドルの公式の形で、$e$ を奇数に限ることと $v(\pi_p)$ の因子が、素数の和 $s_{\mathrm{fin}}$ の $(1 - \chi_K)$ に当たる（主張 1、定理~\ref{thm:claim1}）。上界の $\mathrm{gain}_p$ との関係は、定理~\ref{ub:thm:only}（主張 3、定理~\ref{thm:claim3}）が与える。
+\end{itemize}
+
+三段とも、$D$ から $f N^3\bigl(1 + \log_p\max(B, 1)\bigr)$ を引いたものが付値の下界になる。
+
+\subsubsection{勘定（正規形を仮定にとる）}
+
+\begin{theorem}[主張 2：jet の付値は、ヤング図形で書いた予測以上（jet の評価 ③）。\lean{norm_jet_minorProd_jetSeries_le}]\label{thm:claim2}\label{e3:thm:3}
 設定は次のとおり。この定理は、データ $D$ を使わない一般の主張で、Alpöge の証明の特定の持ち上げに限らない。
 \begin{itemize}[nosep]
 \item \textbf{二つの空間と、テータ持ち上げ}：体 $E$ の上の、階数 $n$ と階数 $N$ の標準の定値エルミート空間を取り、階数 $n$ の側から階数 $N$ の側へのテータ持ち上げを考える。階数は空間の次元で、それぞれのユニタリ群 $U(n)$、$U(N)$ を決める。$N$ は\textbf{テータ持ち上げの行き先の空間の階数}である。
@@ -338,11 +435,7 @@ $y \le a$、$U \ge x_1$ のとき、すべての $\tau \in \Phi$ で
 \]
 を、変数 $z_{\tau, b, a}$ についての微分作用素と見る（\lean{minorProd}）。高さ $h$ の列一本ごとに $h$ 次の小行列式が一つ掛かるので、$P_y$ の次数は、次の $B$ である。$P_y$ は、$\kappa$、$N$、$i'$、$y$ で決まる。
 \item \textbf{箱の数 $B$}：$B = \sum_\tau\sum_{h < N}h\cdot\kappa_\tau(h)$。ヤング図形 $\kappa$ の、高さ $N$ 未満の列の箱の総数である（\lean{boxes}）。微分の階数の合計にあたる。
-\item \textbf{予測される整除性 $D_p(\kappa, N)$}：ヤング図形 $\kappa$ と $N$ と素数 $p$ だけで決まる実数。素点 $\tau$ ごとに、高さ $N$ 未満の列のうち、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、ほかの列の箱の数を $l_\tau$ として
-\[
-  D_p(\kappa, N) = v(\pi_p)\sum_{e \in I_p}\sum_{\tau \in \Phi}\Bigl(\bigl(\tfrac{a_\tau}{p^e} - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(\tfrac{l_\tau}{p^e} - l_{\tau'}\bigr)_+ - \tfrac{a'_\tau}{p^e}\Bigr),\qquad \tau' = -p^e\tau
-\]
-（$p = d$ のときは、さらに補正の項を引く。定義~\ref{ub:def:D}。\lean{predictedDivisibility}）。
+\item \textbf{予測される整除性 $D_p(\kappa, N)$}：ヤング図形 $\kappa$ と $N$ と素数 $p$ だけで決まる実数（定義~\ref{ub:def:D}）。
 \end{itemize}
 このとき、$K$ で分解しない素数 $p$ について
 \[
@@ -367,7 +460,7 @@ jet が出てくるのは、ここである（証明の構造は \ref{sec:e3}、
 $D_p(\kappa, N)$ は\textbf{ヤング図形全体}の列の数と箱の数で書いた式で、行一本ごとの量ではない。上界では、この定理を、鎖の $j$ 本目の持ち上げ（$n = n_j$、$N = n_{j+1}$、$\kappa = $ ヤング図形 $c$）に当てはめる。
 
 主張 3 には、新しい言葉が三つ出てくる：衝突、衝突の和、整除性の下界。先に定義する。
-\begin{definition}[衝突、衝突の和、整除性の下界。\lean{IsCollision}、\lean{collisionSum}、\lean{divisibilityBound}]\label{def:collision}
+\begin{definition}[衝突、衝突の和、整除性の下界。\lean{IsCollision}、\lean{collisionSum}、\lean{divisibilityBound}]\label{def:collision}\label{ub:def:divb}
 $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、長い行を別に扱う素点の集合。ふつうは空集合）。
 \begin{enumerate}[label=(\arabic*)]
 \item 素点 $\tau$ と自然数 $e$ の組 $(\tau, e)$ が、$p$ での、\textbf{$S$ の外の衝突}であるとは、
@@ -389,7 +482,7 @@ $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、�
 \end{definition}
 \leanat{New/UpperBound/Size/ShortColumns.lean:127, 134、New/UpperBound/Divisibility/JetExponent.lean:60}
 
-\begin{theorem}[主張 3：ヤング図形 $c$ の予測は、素数ごとの素数の和以上。\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}]\label{thm:claim3}
+\begin{theorem}[主張 3：ヤング図形 $c$ の予測は、素数ごとの素数の和以上。\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}]\label{thm:claim3}\label{ub:thm:only}
 $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。上の鎖の $j$ 本目の持ち上げのヤング図形（ヤング図形 $c$ を高さ $n_{j+1}$ 未満で読んだもの）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$ は
 \[
   \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp}
@@ -449,7 +542,7 @@ $o_0(p)$ & \lean{o₀} & $22$ & 衝突の条件、例外的な素数、印の付
 \end{center}
 使う宣言は、すべて上界の整除性の側（フォルダ \src{New/UpperBound/Divisibility} と、定義のある \src{New/UpperBound/Size}）にある。\textbf{衝突は、長い行があることから起きる現象なので、下界には現れない}（下界の持ち上げには短い行しか無い）。大きさの側（①、$s_\infty$）にも現れない。
 
-\begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:claim4}
+\begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:claim4}\label{thm:e4}
 $D$ を許容されるデータとする。設定は次のとおり。
 \begin{itemize}[nosep]
 \item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
@@ -482,6 +575,7 @@ $t$ は、素数によらない一つの数である（次数 $l$ にはよる�
 \item \textbf{$x^{42}$ について。}$x$ は、データ $D$ の一番小さい尺度（素数の和の長さ）である。Alpöge の証明では、小さな余りや誤差の大きさを、どれも $x$ の冪で測る（$x^{34}$、$x^{42}$、$x^{60}$ など）。ここの $x^{42}$ は「行の長さが、重さ $w(\tau)$ からずれてよい幅」で、$w(\tau) \ge a/x_1$ に比べてずっと小さい。この幅が要るのは、下界で使う主な組の行の長さが、ちょうど $w(\tau)$ ではなく、$w(\tau)$ と $w(\tau) + x^{42}$ の間にあるからである（定義~\ref{def:pair}）。つまり、「次数が短い行の長さの範囲にある」という条件である。
 \item \textbf{共役の条件。}$t$ の条件は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ についてのものである。$t$ は一つの数なので、すべての共役が小さければ、積公式から、$t$ の付値をすべての素数について合わせた損は、対数で $fmb/k$ 程度に収まる。
 \item \textbf{埋め込みの記号。}この定理と主張 2 では、Lean に合わせて、素数を $p$、埋め込みを $\iota_p : \mathbb{C} \to \mathbb{C}_p$ と書いた（\lean{PadicPlace}）。下界の章では、素数 $l$ と同型 $\mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組を $\iota$ と書く（\lean{PrimePadicIso}）。どちらも「複素数を $p$ 進の世界で見る見方を一つ決める」もので、付値 $v_{\iota_p}$ は、その見方での $p$ 進の付値である。
+\item \textbf{③ との関係}：③ は「標準データのどの jet も、付値は（誤差を除いて）予測以上」。④ は「短い行の次数では、付値が予測 $S_p$ 以下の jet が、指示関数のデータの中に必ずある」。合わせると、短い行の jet の整除性の予測は、上にも下にも正しい。分解する素数では $S_p = 0$ なので、④ は「割り切れない jet がある」と言っている。
 \item \textbf{向き。}主張 2・3 と逆向き（付値は\textbf{高々}）である。素点 $\tau$ について足した形で、行一本ごとの主張ではない。$S_p$ を素数について足すと、$\sum_p 2S_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（\lean{sum_localPrimeSumTotal_mul_log_le}。主張 1 から）。証明の構造は \ref{sec:e4}（定理~\ref{thm:e4}）。
 \end{itemize}
 
@@ -507,6 +601,90 @@ $t$ は、素数によらない一つの数である（次数 $l$ にはよる�
 \item \textbf{長い行については、下からの評価（少なくともこれだけ割り切れる）しか無い。}だから長い行の側は打ち消す相手が無く、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ がそのまま上界に残る。これと期待値 $s_{\mathrm{main}}$ の差が rem である。
 \item 「長さ $y$ の行の jet の付値は、ちょうど $s_p(y, \tau)$」という、行一本・素点一つについての等式は、Lean には無く、証明も使っていない。$s_{\mathrm{fin}}(y, \tau)$ を「長さ $y$ の行の jet の整除性」と呼ぶのは、主張 3 の右辺が行ごとの和の形をしていることと、主張 4 が短い行でその和を達成することからの、\textbf{呼び名}である。
 \end{itemize}
+
+\subsection{誤差項 rem はどこから来るか}\label{sec:rem}
+
+Alpöge の証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（図~\ref{fig:young}）からだけ出る。上界の骨組み（\ref{sec:ubframe}）の各段の中から、rem に関わる所だけを取り出して、一続きに並べる。以下「段 $N$」は、その骨組みの段を指す。
+
+量 $s_\infty$、$s_{\mathrm{fin}}$、$\mathrm{main}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ の定義は、定義~\ref{def:mainrem} にある。rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものだった。
+
+\subsubsection{長い行の列を、大きさ、整除性、差し引きの順にたどる}
+
+上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べた表が、\ref{sec:ubshape} の最後（行ごとの差し引き）にある。短い行の差の和が main で、これは下界にも同じ形で現れて消える（\ref{ch:main} 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。以下、長い行の列を、大きさ、整除性、差し引きの順にたどる。
+
+\begin{description}[leftmargin=2em,style=nextline]
+\item[(1) 大きさの側：長い行の大きさを、期待値にそろえる]\mbox{}
+\begin{itemize}[leftmargin=*]
+\item a-place の長い行は、持ち上げ一本ごとに大きさ $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$（段 2・3）。
+\item $Y_m$ に制限すると、長い行は消え、a-place 一つにつき $a\log N$ だけ得をする（段 4）。$Y_m$ の側のヤング図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:86}）は、$X_m$ の側のヤング図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列が無くなる。
+\item \textbf{レベル $N$ は、長い行の大きさの超過 $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ を、この得でちょうど打ち消すように選んである}：
+\[
+  \#\Phi_a\Bigl(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N\Bigr) \le 32\,fa\log b
+\]
+（\lean{card_aPlaces_mul_excess_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean:134}）。
+\item ここには、実際の素数の分布は入らない。$N$ の選び方は、期待値 $s_{\mathrm{main}}$ だけで決まる。
+\end{itemize}
+結果が、合成持ち上げの大きさの定理（定理~\ref{ub:thm:compsize}）である。その右辺の指数は $B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + fa(\log b)^3$ と書かれている。
+
+この定理の右辺に rem が書かれているが、ここでの rem は、次の (2)(3) の恒等式で書き直した結果として現れているだけで、証明が素数の分布を使っているわけではない。右辺の指数の実体は $m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))$（と誤差）である。
+
+\item[(2) 整除性の側：長い行の、実際の整除性]\mbox{}
+\begin{itemize}[leftmargin=*]
+\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性が $\mathrm{gain}_p$ である（段 2 の定義）。その中の $m\sum_{\tau \in \Phi_a} s_p(a, \tau)$ が長い行の分、$mk\sum_\tau s_p(w(\tau), \tau)$ が短い行の分。素数について足すと、素数の和 $s_{\mathrm{fin}}$ になる（段 2 の「素数はどこから入るか」の三段目）。
+\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることが、整除性の側の結論である（定理~\ref{ub:thm:err}）。
+\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（衝突）の損失を $\mathrm{err}_p$ に収めるのが、段 5 の議論である。
+\end{itemize}
+
+\item[(3) 差し引き]
+定義を並べるだけで、次の恒等式が出る。
+\[
+  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))
+\]
+（\lean{mainAmount_sub_add_two_mul_sum_gain}、178 行）。
+\begin{itemize}[leftmargin=*]
+\item 右辺が、(1) の大きさの評価の実体。
+\item 目標の保型形式は、合成持ち上げを定数 $c_B$ で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
+\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが定理 A(a) の指数 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$ である。
+\end{itemize}
+つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
+\end{description}
+
+\subsubsection{どの素数が数えられるか：rem は素数の和の誤差項}
+
+長い行は a-place（類が $1 \bmod q_0$）にだけある。整除性の式で失う分 $w(-\nu\tau)$ は、相手の素点の重さで決まる。
+\begin{itemize}[leftmargin=*]
+\item $\tau$ が a-place のとき、相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}、\src{New/Reduction/PrimeSums.lean:93}）。そのときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
+\item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
+\end{itemize}
+したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_{d,q}(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
+\[
+  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1)\Bigr)
+\]
+が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式からリーマン予想まで」）。
+
+\interp 測りたい誤差項 $R_{d,q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
+\begin{itemize}[leftmargin=*,nosep]
+\item 重み $(1/\nu - 1/x)$：長い行の長さ $a$ と、相手の b-place の行の長さ $b$ の比 $x = a/b$ から。
+\item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせから。
+\item 係数 $1 - \chi_K(\nu)$：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。\ref{ch:jets} 章の正規形）から。
+\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_{d,1}(x_1)$ と $R_{d,q_0}(x_1)$ を作る。
+\end{itemize}
+
+\subsubsection{長い行はどこから来るか}
+\begin{itemize}[leftmargin=*]
+\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:weight}）。
+\item 格子の側（$Y_m$ の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。
+\item 下界のファイル（\src{New/Determinant}、\src{New/OneLift}、\src{New/Congruences}）には、a-place も rem も一度も出てこない（検索で確かめた）。
+\end{itemize}
+\interp $Y_0$ の側の重さには $a$ は入っていないので、$a$ は格子の側の量ではなく、源の保型形式の選び方の自由度と読める。同じ目標の保型形式の空間を、大きな $a = xb$ の源からポアンカレ写像で作ることで、$x$ までの素数が整除性の勘定に入ってくる。上界は、格子を直接は測らず、シーソー恒等式で上の鎖に書き換えて測る（\ref{sec:seesaw}）。この回り道の途中にだけ長い行があり、その大きさの超過は期待値でしか打ち消していないので、実際の素数とのずれが rem として残る。
+
+\begin{remark}[なぜ rem の上からの評価だけが出るか]
+\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$m\cdot\mathrm{rem}$ が誤差の範囲を超えて大きくなることはできない（主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$。\ref{ch:main} 章）。分解しない素数が期待より多いと、整除性が増えて、作った保型形式が短くなりすぎる、という一方向の議論である。
+\end{remark}
+
+\begin{remark}[rem の精度を守る所]
+\interp (1) と (3) は数の帳簿合わせで、実質的な数学は (2) の「長い行の整除性を、式で決めた $s_{\mathrm{fin}}(a, \tau)$ どおりに、ほぼ損失なく得ること」にある。衝突で失う分と、例外的な素数の処理で失う分が、誤差の予算 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ に収まらないと、主不等式の精度が保てない。
+\end{remark}
 
 \subsection{原型：整数は $1$ 以上}
 
@@ -554,6 +732,74 @@ jet の評価 & ① 大きさは高々、③ 整除性は少なくとも & ② �
 \item 長い行の整除性の式に、相手の素点の重さが入る。a-place と、重さの小さい素点（b-place）の選び方によって、ちょうど「算術級数の中の、分解しない素数の和」が取り出される。だから $\mathrm{rem}$ は、その誤差項になる。
 \end{itemize}
 比べた結果、main が消えて、$m\cdot\mathrm{rem} \le (\text{誤差})$ が残る（\ref{ch:main} 章）。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、「整な保型形式の族は短すぎない」に反する、という議論である。
+
+\subsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
+
+四つの評価の向きを並べる。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & 無限素点（大きさ） & 有限素点（付値） \\
+\midrule
+上界の材料 & ①：大きさは\textbf{高々}これだけ & ③：付値は\textbf{少なくとも}これだけ \\
+下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は「保型形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。
+
+上界と下界を並べる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & 上界（A・B） & 下界（C） \\
+\midrule
+性格 & 短いベクトルを、ほぼ全次元ぶん作る（構成） & どの族についても、余体積を下から抑える（評価） \\
+対象 & 合成持ち上げの値。テータ関数の jet の積の和（シーソー恒等式の後） & 持ち上げの体積の比 $=$ $L$ 値の比 $=$ 階数 $1$ の持ち上げのノルムの比。その値が jet \\
+無限素点 & 上から：jet の大きさ $\le s_\infty$（①） & 下から：ひねらない $L$ 値の大きさ $= s_\infty + O(f)$（②） \\
+有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
+現れる行 & 長い行と短い行 & 短い行だけ \\
+素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
+結果 & 長さ $\le \mathrm{main} - m\cdot\mathrm{rem} + $ 誤差 & 余体積 $\ge d\cdot\mathrm{main} - $ 誤差 \\
+誤差を抑える仕組み & 衝突の処理、例外的な素数での単因子 & 良いひねり（合同、ガロア表現、セルマー群） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[main が消える理由]
+\interp
+\begin{enumerate}[leftmargin=*]
+\item \textbf{同じものを測っている。}格子（目標の保型形式と、$Y_m$ への持ち上げ）は一つで、main は、その格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）である。上界も下界も、CM 楕円曲線のテータ関数から来る jet の、大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$ を数えている。下界で jet が出るのは、ヘッケ指標の $L$ 値が階数 $1$ のテータ持ち上げのノルムで、その値がテータ関数の微分だからである。
+\item \textbf{二つの評価が、両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。無限素点の側は等式（階乗と周期）、有限素点の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。main の中にも素数の和 $s_{\mathrm{fin}}(w(\tau), \tau)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。
+\item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の鎖だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
+\end{enumerate}
+同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
+\end{remark}
+
+\begin{remark}[類比]
+\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
+\end{remark}
+
+\textbf{骨組みの違い。}\label{sec:lbvsub}上界（\ref{sec:ubframe}）と下界（\ref{sec:common}）の議論の骨組みを並べる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+ & 上界（\ref{sec:ubframe}） & 下界 \\
+\midrule
+対象 & 源の保型形式一つの、合成持ち上げの値 & 持ち上げを線形写像と見たときの体積（行列式） \\
+jet にたどり着く道 & 鎖の値を、核の行列の積の有限和に展開する（等式） & 体積 $\to$ 一本ずつの体積 $\to$ $L$ 値 $\to$ $L$ 値 $\to$ 階数 $1$ の持ち上げのノルム \\
+$m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の積に分ける \\
+jet の評価 & ①（大きさは高々）、③（付値は少なくとも） & ②（大きさは等式）、④（付値は高々） \\
+現れる行 & 長い行と短い行 & 短い行だけ \\
+誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同が少ない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
 
 \subsection{章の案内}
 
@@ -654,6 +900,19 @@ Lean には、テータ持ち上げが二種類ある。ヤング図形の入り
 
 \subsection{jet：ヤング図形で決まる微分}\label{sec:youngjet}
 
+\begin{definition}[テイラー級数と jet、\lean{Space.jetSeries}、\lean{jet}、\lean{schurJet}]\label{def:jets}\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}、\src{Lib/Weil/Construction/ThetaJets.lean:89}）：複素数 $c$（\textbf{尺度}）について、$\mathrm{jetSeries}_V(c)\,f$ は、変数 $z = (z_{(\tau, i)})$、$(\tau, i) \in \Phi \times n$ の冪級数で、$z^\alpha$ の係数が $c^{|\alpha|}/\alpha!\cdot\theta_V(v_\alpha \otimes f)$（$v_\alpha$ は単項式 $z^\alpha$ のフォック模型のベクトル）のもの。標準の空間で $f$ が有限部分に入るとき、$z \mapsto \Theta_f(c z)$ の $0$ でのテイラー級数になる。
+\item \textbf{jet}（\lean{jet}、\src{Lib/General/Algebra/PolynomialOperators.lean:44}）：多項式 $Q$ と冪級数 $G$ について
+\[
+  \mathrm{jet}\,Q\,G = Q(\partial)G\big|_0 = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
+\]
+多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの。
+\item \textbf{シューア jet}（\lean{schurJet}）：$V = \mathrm{Hom}(X, X')$（変数は無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分）の上の冪級数 $F$ について、$\mathrm{schurJet}\,\kappa\,F$ は、成分 $(i', i)$ が $\mathrm{jet}\,P_{i'i}\,F$ の行列。$P_{i'i}$ はシューア行列 $S_\kappa(z)$ の $(i', i)$ 成分の多項式で、添字 $i'$、$i$ は階数 $n'$、$n$ の側の値の空間の座標（\lean{WeylIndex}）。
+\end{itemize}
+\end{definition}
+（テータ関数、真空、ヴェイユ表現の定義は \ref{sec:weil} にある。）
+
 \textbf{$\tau$ の変数。}階数 $n$ と $n'$ の二つのエルミート空間の間の持ち上げを考える。テータ関数は、$E$ 上の $n' \times n$ 行列の空間 $V = \mathrm{Hom}$ に付く（\ref{sec:weil}）。$E$ は CM 体なので
 \[
   V \otimes_{\mathbb{Q}}\mathbb{R} \;\cong\; \prod_{\tau \in \Phi} M_{n' \times n}(\mathbb{C})
@@ -685,6 +944,13 @@ $\kappa$ を、階数 $n < n'$ の持ち上げの重さの条件を満たすヤ�
 \item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容である。\interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。Kashiwara--Vergne、Howe の理論にあたる。
 \end{itemize}
 
+\begin{remark}[なぜ jet（微分）が出てくるか]\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{微分が出てくるのは、保型形式が重さを持つから。}$\mathrm{jetMap}(\Phi)$ の行列の成分は、$\Phi$ のテータ関数のテイラー級数 $F$ に、多項式 $P$ を微分作用素として当てたもの $P(\partial)F(0)$ である。$P$ は\textbf{シューア行列} $S_\kappa(z)$（\lean{schur}。変数は無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分）の成分で、$S_\kappa(z)$ は、行列 $z$ がワイル加群の間に引き起こす写像の行列（\lean{schur} の docstring）。重さ $\kappa$ が、どの多項式で微分するかを決める。
+\item \textbf{ヤング図形の二つの役割。}ヤング図形は、保型形式の重さ（値の空間のワイル加群）として現れ、同時に、jet の方向と階数（どの多項式で、何階微分するか）として現れる。二つは同じヤング図形である。
+\end{itemize}
+\end{remark}
+
 jet 一般（多項式 $Q$ で冪級数を微分して $0$ での値を取る。\lean{jet}）には、ヤング図形は入っていない。入るのは、$Q$ として、ヤング図形から決まる多項式（シューア行列の成分、列ごとの小行列式の積）を取る所である。
 
 \subsection{Alpöge の証明のヤング図形}\label{sec:youngc}
@@ -711,6 +977,23 @@ jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング
 \end{tabular}
 \end{center}
 どの場合も、データ $D$（と $j$、組）からヤング図形が一つに決まり、$\tau$ に対応させるヤング図形を途中で取り替えることはない。定義~\ref{def:mainrem} の「短い行」「長い行」は、上の鎖のヤング図形 $c$ の行のことである：a-place では第 $0$ 行に長さ $a$ の部分（長い行）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（短い行。定義~\ref{def:columncount}）。下界の階数 $1$ の持ち上げでは、主な組の行の長さが $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下で、これも短い行である。
+
+\textbf{定義。}上界の鎖で使うヤング図形 $c$ は、次のものである。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ は最初の持ち上げの指標の重さ、$\Delta = 2r^8$ は間隔（\ref{sec:younggap}）。
+\begin{definition}[ヤング図形 $c$、\lean{columnCount}]\label{def:columncount}
+無限素点 $\tau$ と高さ $h$ について、高さ $h$ の列の本数を
+\[
+  c_\tau(h) =
+  \begin{cases}
+    a & (h = 1,\ \tau \in \Phi_a) \\
+    0 & (h = 1,\ \tau \notin \Phi_a) \\
+    w_1(\tau) - \lfloor (k+t+1)/2 \rfloor & (h = k \ne 1) \\
+    \Delta - (t+1) & (h > k,\ h \equiv k \bmod t+1) \\
+    0 & (\text{それ以外})
+  \end{cases}
+\]
+と定める（引き算は自然数の引き算）。
+\end{definition}
+\leanat{New/UpperBound/Objects/Weights.lean:57}
 
 \textbf{ヤング図形 $c$ の形。}上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、どの段でも同じヤング図形 $c$ を使う（定義~\ref{def:columncount}）。素点 $\tau$ のヤング図形は、次の形をしている。
 \begin{figure}[ht]
@@ -903,6 +1186,13 @@ jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & 
 \end{center}
 \textbf{重さを持つ保型形式は、テータ持ち上げと切り離しても現れる。}重さを持つ保型形式の型が主張に現れる宣言のうち、同じ主張に持ち上げ（核、鎖、一本の持ち上げなど）も現れるものは、定値の保型形式で $143$ 個のうち $61$ 個、値の空間の添字で $710$ 個のうち $96$ 個、定値でない空間の保型形式で $308$ 個のうち $80$ 個である。持ち上げを伴わない所は、保型形式とヘッケ作用素の一般論、ガロア表現（$127$ 個。持ち上げを伴うもの $0$）、良いひねりの存在（$60$ 個、$0$）、定理 B の側（$70$ 個、$0$）である。上界のフォルダでは、$71$ 個のうち $48$ 個が持ち上げを伴う。数えたのは、主張に直接現れるものだけである。
 
+依存を調べた結果（HTML の節「ヤング図形の位置」）：
+\begin{itemize}[leftmargin=*,nosep]
+\item jet の評価 ⓪〜④ は、特定のヤング図形 $c$ に依存しない。一般のヤング図形についての理論（Lib の \src{Lib/GLn/SchurModule}）だけを使う。
+\item ヤング図形 $c$ に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。
+\item ヤング図形 $c$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
+\end{itemize}
+
 \section{テータ持ち上げ}\label{ch:theta}
 % 抜き出す元：archive/upperbound（持ち上げとは何か）、archive/thetalift-jets（テータ持ち上げとは、核の成分は jet、有限和と繰り返し）、HTML の節「テータ持ち上げの位置」
 
@@ -1062,25 +1352,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 \end{itemize}
 \end{definition}
 
-\begin{definition}[テイラー級数と jet、\lean{Space.jetSeries}、\lean{jet}、\lean{schurJet}]\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}、\src{Lib/Weil/Construction/ThetaJets.lean:89}）：複素数 $c$（\textbf{尺度}）について、$\mathrm{jetSeries}_V(c)\,f$ は、変数 $z = (z_{(\tau, i)})$、$(\tau, i) \in \Phi \times n$ の冪級数で、$z^\alpha$ の係数が $c^{|\alpha|}/\alpha!\cdot\theta_V(v_\alpha \otimes f)$（$v_\alpha$ は単項式 $z^\alpha$ のフォック模型のベクトル）のもの。標準の空間で $f$ が有限部分に入るとき、$z \mapsto \Theta_f(c z)$ の $0$ でのテイラー級数になる。
-\item \textbf{jet}（\lean{jet}、\src{Lib/General/Algebra/PolynomialOperators.lean:44}）：多項式 $Q$ と冪級数 $G$ について
-\[
-  \mathrm{jet}\,Q\,G = Q(\partial)G\big|_0 = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
-\]
-多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの。
-\item \textbf{シューア jet}（\lean{schurJet}）：$V = \mathrm{Hom}(X, X')$（変数は無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分）の上の冪級数 $F$ について、$\mathrm{schurJet}\,\kappa\,F$ は、成分 $(i', i)$ が $\mathrm{jet}\,P_{i'i}\,F$ の行列。$P_{i'i}$ はシューア行列 $S_\kappa(z)$ の $(i', i)$ 成分の多項式で、添字 $i'$、$i$ は階数 $n'$、$n$ の側の値の空間の座標（\lean{WeylIndex}）。
-\end{itemize}
-\end{definition}
-
-\begin{definition}[ヤング図形が二つの階数に合うこと、\lean{FitsRanks}、\lean{IsLiftWeight}]
-階数 $n < n'$ の間の持ち上げで、ヤング図形 $\kappa$ に次の条件を付ける。
-\begin{itemize}[leftmargin=*,nosep]
-\item \lean{FitsRanks}：各 $\tau$ で、高さが $|n|$ と $|n'|$ の間（両端を除く）の列が無い。高さ $|n'|$ 未満の列でできるヤング図形は、高々 $|n|$ 行。
-\item \lean{IsLiftWeight}（$n$、$n'$、$\kappa$、$e_b$、$e$）：\lean{FitsRanks}、$|n| < |n'|$、$e(\tau) = e_b(\tau) + \kappa(\tau, |n|)$ の三つ。階数 $n$ の側では、高さ $|n|$ の列は行列式のべきになるので、その本数を行列式のべきに足す。
-\end{itemize}
-\end{definition}
+テイラー級数、jet、シューア jet の定義と、持ち上げの重さの条件（\lean{FitsRanks}、\lean{IsLiftWeight}）は、\ref{ch:young} 章に置いた（定義~\ref{def:jets}、定義~\ref{def:liftweight}）。
 
 \subsubsection{テータ核}\label{sec:kernel}
 
@@ -1126,15 +1398,6 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 同変性 (i) は、テータ汎関数が有理点で不変であることから出る。
 \end{example}
 \textbf{テータ核の成分は、テータ関数の jet である。}テータ核による持ち上げのデータの空間 $S$ は、持ち上げる二つの空間の間の $\mathrm{Hom}$ のヴェイユ表現の空間の有限部分である。
-
-\begin{remark}[なぜ jet（微分）が出てくるか]\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{微分が出てくるのは、保型形式が重さを持つから。}$\mathrm{jetMap}(\Phi)$ の行列の成分は、$\Phi$ のテータ関数のテイラー級数 $F$ に、多項式 $P$ を微分作用素として当てたもの $P(\partial)F(0)$ である。$P$ は\textbf{シューア行列} $S_\kappa(z)$（\lean{schur}。変数は無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分）の成分で、$S_\kappa(z)$ は、行列 $z$ がワイル加群の間に引き起こす写像の行列（\lean{schur} の docstring）。重さ $\kappa$ が、どの多項式で微分するかを決める。
-\item \textbf{微分の階数はヤング図形で決まる。}シューア行列の成分は斉次の多項式で、次数はヤング図形 $\kappa$ の箱の数（高さ $|n'|$ 未満の列の箱の総数。\lean{aeval_smul_X_schur}）。行ごとに見ると、ヤング図形の長さ $\ell$ の行ごとに、$\ell$ 階の微分が現れる。
-\item \textbf{ヤング図形の二つの役割。}ヤング図形は、保型形式の重さ（値の空間のワイル加群）として現れ、同時に、jet の方向と階数（どの多項式で、何階微分するか）として現れる。二つは同じヤング図形である。
-\end{itemize}
-\interp ヴェイユ表現の無限素点の部分をフォック模型で書くと、重さを持つ成分を取り出すことが、多項式（微分作用素）を当てることになる。だから、重さを持つ保型形式の間のテータ持ち上げの核に、テータ関数の高階微分が出る、と読める。
-\end{remark}
 
 \subsubsection{持ち上げ}\label{sec:lift}
 
@@ -1283,21 +1546,7 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 
 パラメータ $P = (q_0, d)$、体 $K$、$E = K(\zeta_{q_1})$、無限素点の集合 $\Phi$、許容されるデータ $D$ は、\ref{sec:setting} で定義した（定義~\ref{def:params}、\ref{def:data}）。
 
-データ $D$ から決まる自然数を使う（\src{New/Reduction/Data/AdmissibleData.lean}）。
-\begin{center}
-\small
-\begin{tabular}{lll}
-\toprule
-記号 & Lean & 意味 \\
-\midrule
-$m$ & \lean{D.m} & 鎖の中の持ち上げの本数 \\
-$r$ & \lean{D.r} & 目標の側の空間の階数 \\
-$k$ & \lean{D.k} & 源の空間の階数。$k = r + 1 - m$ \\
-$t$ & \lean{D.t} & $t = 5r$。鎖の隣り合う空間の階数の差が $t + 1$ になる \\
-$n_j$ & \texttt{D.n j} & $j$ 番目の空間の階数。$n_j = k + j(t+1)$（$j = 0, 1, \dots, m$） \\
-\bottomrule
-\end{tabular}
-\end{center}
+持ち上げの本数 $m$、目標の階数 $r$、源の階数 $k = r + 1 - m$、$t = 5r$、鎖の $j$ 番目の空間の階数 $n_j = k + j(t+1)$ は、定義~\ref{def:data} のものである。
 
 持ち上げの指標には、指標 $\vartheta$ の冪を掛ける（\ref{sec:lift} の例~\ref{ex:liftkernel}）。この $\vartheta$ を\textbf{ひねり}という。$\vartheta = 1$ が、ひねり無しの場合で、下の鎖も上の鎖も、$\vartheta$ ごとに一つずつある。
 
@@ -1407,54 +1656,7 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 
 \subsubsection{Alpöge の証明で使う重さ：ヤング図形と、長い行}\label{sec:weight}
 
-テータ持ち上げで動かす保型形式は、値の空間（表現）を決めないと定まらない。値の空間は既約な表現で、最高ウェイトがヤング図形で書けるので、\textbf{無限素点 $\tau$ ごとにヤング図形を一つ与えれば決まる}。Alpöge の証明の上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、すべての段で同じヤング図形の族 $c = (c_\tau)_{\tau \in \Phi}$ を使う。
-
-ヤング図形を決めるデータは、次のとおりである。（\src{New/Reduction/Data/AdmissibleData.lean}）
-\begin{itemize}[leftmargin=*]
-\item $\Phi$ は $\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される。$q_0$ は $q_1$ の約数で、無限素点 $\tau$ の\textbf{類}とは、対応する $(\mathbb{Z}/q_1)^\times$ の元を $q_0$ を法として見たもの。
-\item \textbf{a-place}：類が $1 \bmod q_0$ の無限素点。その集合を $\Phi_a$ と書く（\lean{aPlaces}）。
-\item \textbf{b-place}：類が $-1 \bmod q_0$ の無限素点のうち、データで選んだ集合 $\Phi_b$（\lean{bPlaces}）。
-\item 自然数の尺度 $x$、$x_1$、$b$ と $a = xb$。
-\item \textbf{素点の重さ} $w(\tau)$（\lean{weight}。自然数）：b-place で $b = a/x$、それ以外の素点（a-place を含む）で $a/x_1$。Lean の注釈ではこの数を $\kappa(\tau)$ と書くが、この文書では一般のヤング図形を $\kappa$ と書くので、$w(\tau)$ と書く。
-\item \textbf{間隔} $\Delta = 2r^8$（\lean{gap}）と、持ち上げの指標の重さ $w_j(\tau) = w(\tau) + (j + \tfrac12)\Delta$（\lean{liftWeight}）。
-\end{itemize}
-
-\begin{definition}[ヤング図形 $c$、\lean{columnCount}]\label{def:columncount}
-無限素点 $\tau$ と高さ $h$ について、高さ $h$ の列の本数を
-\[
-  c_\tau(h) =
-  \begin{cases}
-    a & (h = 1,\ \tau \in \Phi_a) \\
-    0 & (h = 1,\ \tau \notin \Phi_a) \\
-    w_1(\tau) - \lfloor (k+t+1)/2 \rfloor & (h = k \ne 1) \\
-    \Delta - (t+1) & (h > k,\ h \equiv k \bmod t+1) \\
-    0 & (\text{それ以外})
-  \end{cases}
-\]
-と定める（引き算は自然数の引き算）。
-\end{definition}
-\leanat{New/UpperBound/Objects/Weights.lean:57}
-
-ヤング図形は、次のように読む。
-\begin{itemize}[leftmargin=*]
-\item ヤング図形を、列の高さごとの本数で与えている。第 $i$ 行（$0$ から数える）の長さは、高さが $i$ より大きい列の本数である。高さ $N$ 未満の列だけで読むときは $\sum_{i < h < N} c_\tau(h)$（\lean{diagramWeight}）。
-\item 列の高さは $1$、$k$、$k + (t+1)$、$k + 2(t+1)$、\dots{} だけ。$n_j = k + j(t+1)$ なので、高さ $k$ より上の列の高さは、ちょうど鎖の空間の階数 $n_1, n_2, \dots$ である。
-\item \textbf{段 $j$ の重さ}：$X_j$（階数 $n_j$）の上の保型形式の重さは $(c, e_j)$。ヤング図形は高さ $n_j$ 未満の列で読み、行列式のべきは $e_0 = 0$、$j \ge 1$ で $e_j(\tau) = \lfloor n_{j-1}/2 \rfloor - w_j(\tau)$（\lean{lastEntry}）。最高ウェイトの第 $p$ 成分（$p < n_j$）は $e_j(\tau) + \sum_{p < h < n_j} c_\tau(h)$（\lean{weightX_eq}）。同じヤング図形 $c$ を、段が上がるごとに、より高い列まで読んでいく。
-\end{itemize}
-
-ヤング図形 $c$ は、鎖の各段の階数に合う。ヤング図形 $c$（定義~\ref{def:columncount}）は、鎖の各段 $X_j \to X_{j+1}$ で、持ち上げの重さの条件（\ref{sec:weil} の \lean{IsLiftWeight}）を満たす（\lean{isLiftWeight_columnCount}）。列の高さが $1$、$k$、$n_1$、$n_2$、\dots{} だけなので、$n_j$ と $n_{j+1}$ の間の高さの列が無い。
-
-\begin{definition}[長い行と、短い行]\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{長い行}：$\tau \in \Phi_a$ なら、高さ $1$ の列がちょうど $a$ 本ある。高さ $1$ の列は第 $0$ 行にしか箱を持たないので、第 $0$ 行は次の行よりちょうど $a$ だけ長い。この、第 $0$ 行だけにある長さ $a$ の部分を\textbf{長い行}と呼ぶ（\lean{longRow} の docstring：``the $a$ columns of height one at an $a$-place''）。$\tau \notin \Phi_a$ には長い行は無い。つまり、長い行があるかないかは、$\tau$ が a-place かどうかで決まる。
-\item \textbf{短い行}：持ち上げ $X_j \to X_{j+1}$ で使うヤング図形（高さ $n_{j+1}$ 未満で読む）の行の長さの主な部分は、第 $0$ 行が $c_\tau(1)$（a-place で $a$、ほかで $0$）、次の $k - 1$ 行が素点の重さ $w(\tau)$、残りの行が $0$（\lean{rowMainLength}）。実際の行の長さは、これを小さな量（\lean{rowSlack}）だけ超えてよい（\lean{diagramWeight_le_rowMainLength_add_rowSlack}）。長さが $w(\tau)$ 程度の行を\textbf{短い行}と呼ぶ。$a = xb$ は $w(\tau) \le b$ よりずっと大きい。
-\item \textbf{源の保型形式}：源の空間 $X_0$（階数 $k$）では、高さ $k$ の列は行列式のべきにすぎない。だから、値の空間は、a-place では行列式のべきと $a$ 次の対称冪 $\mathrm{Sym}^a$ のテンソル積、それ以外の素点では行列式のべきだけになる（\src{New/UpperBound/Divisibility/HeckeEdges.lean:609} の docstring：``At an a-place the weight is one row of length $a$''）。源の保型形式は、a-place でだけ大きなベクトル値（$a$ 次の多項式の空間に値を取る）を持つ。
-\end{itemize}
-行の長さは、あとで jet の階数になる（\ref{sec:kernel}）。長い行は、a-place でだけ、$a$ 階という高い階数の jet を持ち込む。長い行があるのは上界で使う鎖だけで（\ref{sec:threekinds}）、これが上界の評価の中で誤差項 rem になる（\ref{ch:upper} 章）。
-
-上界で使うのは、$X_j$ の上の、重さ $(c, e_j)$ の保型形式（\lean{FormX}）。源の保型形式（\lean{SourceForm}）は、$X_0$ の上の重さ $(c, e_0)$ の保型形式のうち、決まったレベルで不変なもの。ヤング図形 $c$ の列の本数（高さ $k$ の列や、間隔 $\Delta$ の列）がなぜその値なのかは、まだ読んでいない。
-\end{definition}
-
+上界の鎖で使うヤング図形 $c$ の定義、形の理由、長い行と短い行は、\ref{ch:young} 章（定義~\ref{def:columncount}、図~\ref{fig:young}、\ref{sec:youngc}、\ref{sec:youngprops}）で述べた。データ（a-place、b-place、重さ $w$、間隔 $\Delta$）は定義~\ref{def:data} と \ref{sec:younggap} にある。上界で使うのは、$X_j$ の上の、重さ $(c, e_j)$ の保型形式（\lean{FormX}）。源の保型形式（\lean{SourceForm}）は、$X_0$ の上の重さ $(c, e_0)$ の保型形式のうち、決まったレベルで不変なもの。
 
 \subsubsection{核に入れるデータと、尺度}\label{sec:intdata}
 
@@ -1462,40 +1664,11 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 \begin{itemize}[leftmargin=*]
 \item \textbf{整な真空} $\theta^\circ$（\lean{intVacuum}）：$c_P^{\,n}\cdot\mathrm{vac}$。$c_P$（\lean{vacuumScale}）は、階数 $1$ の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役の大きさを抑える、$0$ でない複素数（存在の主張 \lean{vacuumBoundConst_spec} から choose する。共役の大きさを抑える定数は \lean{vacuumBoundConst} という式になっている）。
 \item \textbf{標準データ}（\lean{standardData}、レベル $\delta$）：$\delta x$ が素数 $p$ の上で整な有限アデールのベクトル $x$ による平行移動 $\mathrm{finHeisenbergOp}(x)\,\theta^\circ$ の、$p$ で整な複素数を係数とする一次結合の全体。
-\item テータ核で使う尺度は $c\cdot\mathrm{jetScale}$ の形。$\mathrm{jetScale}$（\lean{Parameters.jetScale}）は $0$ でない複素数で、周期の因子（Chowla--Selberg の単数が入る）$\times$ 面積の尺度 $/$ $K$ の周期 $\Omega_0$。大きさの評価には、正の実数 $\Omega = \exp(\gamma - \mathrm{Re}\,L'/L(1, \chi_K))\cdot 2\pi/\mathrm{rd}_E$（\lean{bigOmega}。$\gamma$ はオイラーの定数、$\mathrm{rd}_E$ は $E$ の根判別式）が入る。
+\item テータ核で使う尺度は $c\cdot\mathrm{jetScale}$ の形。$\mathrm{jetScale}$ と、正の実数 $\Omega$（$|\mathrm{jetScale}|^2 = 1/\Omega$）は、注意~\ref{rem:jetsize} で述べた。
 \end{itemize}
 Alpöge の証明で核に入れる $\Phi$ は、整な真空を有限アデールの点で平行移動したものと、その一次結合である。
 
 Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel} だけである。上界の鎖の核、下界の補助形式の核、階数 1 の持ち上げの核は、どれもテータ核にヤング図形・尺度・指標を入れたもの。
-
-ヤング図形は、この文書のあちこちに出てくる。一般のヤング図形 $\kappa$ についての話と、Alpöge の証明の特定のヤング図形 $c$ についての話を分けて並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}}
-\toprule
-場所 & ヤング図形 & 何として現れるか \\
-\midrule
-代数的保型形式（\ref{sec:algforms}） & 一般 $\kappa$ & 保型形式の重さ（値の空間のワイル加群） \\
-テータ核（\ref{sec:kernel}） & 一般 $\kappa$ & jet の方向と階数。シューア行列の成分で微分する。行の長さが微分の階数 \\
-①（\ref{sec:e1}） & 一般 $\kappa$ & 評価が、行の長さ $l$ ごとの $\log l! + l\,u$ の和になる \\
-②（\ref{sec:e2}） & 行一本 & 行の長さが微分の階数。フック数が行の長さの階乗の積 \\
-③、③′（\ref{sec:e3}） & 一般 $\kappa$ & 微分する多項式が、列ごとの小行列式の積。予測される整除性が、列の数と、相手の素点の列の数で書かれる \\
-この節 & 特定 $c$ & 列の高さが鎖の空間の階数に合う。長い行と短い行 \\
-合成持ち上げと制限（\ref{sec:seesaw}、\ref{sec:rem}） & 特定 $c$ & $Y_m$ への制限で、高さ $1$ の列（長い行）が消える \\
-上界の骨組み（\ref{sec:ubframe}） & 特定 $c$ & 一本の核の評価が、長い行と短い行に分かれる \\
-上界の段 2 の大きさの側（\ref{ub:sec:bridge1}） & 特定 $c$ & 行の長さの和 \lean{rowSizeSum}。主な長さとはみ出し \\
-上界の段 2 の整除性の側（\ref{ub:sec:bridge}） & 特定 $c$ & 「衝突だけが失う」：列の言葉の整除性を、行の言葉（素点の重さと $p^e$）に書き直す。ヤング図形の作り方がここで効く \\
-誤差項 rem（\ref{sec:rem}） & 特定 $c$ & 長い行の、大きさと整除性の食い違い \\
-下界（\ref{sec:mainpair}） & 行一本 & 短い行だけ。長さは $w(\tau)$ と $w(\tau) + x^{42}$ の間 \\
-\bottomrule
-\end{tabular}
-\end{center}
-依存を調べた結果（HTML の節「ヤング図形の位置」）：
-\begin{itemize}[leftmargin=*,nosep]
-\item jet の評価 ⓪〜④ は、特定のヤング図形 $c$ に依存しない。一般のヤング図形についての理論（Lib の \src{Lib/GLn/SchurModule}）だけを使う。
-\item ヤング図形 $c$ に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。
-\item ヤング図形 $c$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
-\end{itemize}
 
 \begin{example}[上界で使う核と持ち上げ、\lean{liftKernel}]\label{ex:liftkernel}
 上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:878}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：ヤング図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\vartheta^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(c, e_j)$ の $X_j$ の上の保型形式を、重さ $(c, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
@@ -1878,56 +2051,7 @@ $K$ で分解しない素数 $p$ では、$\theta_C$ がフロベニウス合同
 
 \subsubsection{主張}
 
-\begin{definition}[真空の組み合わせ、\lean{IsVacuumCombination}]\label{e1:def:vaccomb}
-$f \in \mathcal{S}(V)$ が大きさ $B$ の真空の組み合わせであるとは、有限台の係数 $r : (\text{有限アデールのベクトル}) \to \mathbb{C}$ があって、
-\[ f = \sum_{x} r(x) \cdot \mathrm{finHeisenbergOp}(x)\,\theta^\circ, \qquad \sum_{x} \|\sigma(r(x))\| \le B \quad (\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C}) \]
-となること。
-\end{definition}
-
-\begin{definition}[増え方の指数と大きさの因子、\lean{schurGrowthExponent}、\lean{jetSizeBound}]\label{e1:def:bounds}
-正の整数 $L$ と実数 $u$ について
-\[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < |n|} \Bigl( \frac{l_{\tau,i}}{L} + \log (l_{\tau,i})! + l_{\tau,i}\, u \Bigr), \]
-\[ l_{\tau,i} = \mathrm{diagramWeight}(|n'|, \kappa)(\tau, i). \]
-\[ \mathrm{jetSizeBound}(B, L, w) = B \exp\Bigl( c_P\,(q_1 \cdot |n' \times n| + 1)^2 + |\Phi \times n' \times n| \log(2L+2) + w \Bigr). \]
-$c_P = $ \lean{P.constantBound} は $P$ だけによる実数（docstring では、\lean{vacuumBoundConst}、$2d+6$、非負の項の和）。
-\end{definition}
-
-\begin{theorem}[①、シューア jet の大きさ、\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}]\label{e1:thm:goal}
-（Lean の名前：\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）
-設定は \ref{sec:groups}、\ref{sec:weil} のとおり（パラメータ $P$、自然数 $s$、階数 $n$、$n'$ の添字の有限集合、$E = K(\zeta_{q_1})$、$V = \mathrm{Hom}(\mathrm{stdSpace}\,n,\allowbreak\ \mathrm{stdSpace}\,n')$）とし、次を仮定する。
-\begin{enumerate}[label=(\roman*)]
-\item $a, b$ は重さ $e_a, e_b$ と剰余体の指標 $\psi, \psi'$ を持つ保型指標。
-\item $f \in \mathcal{S}(V)$ は大きさ $B$ の真空の組み合わせ。
-\item $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c \in \mathbb{C}$、$g \in G_f(n)$、$h \in G_f(n')$、$L$ は正の整数。
-\item $\kappa$ と $e : \Phi \to \mathbb{Z}$ は \texttt{IsLiftWeight n n' κ eb e} を満たす。
-\item $\xi$ は \texttt{WeylIndex n κ} 上の複素数のベクトル。
-\end{enumerate}
-$F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)((1,g),1,h)\, f\bigr)$ とおく。このとき
-\begin{align*} &\sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ (\mathrm{schurJet}\,\kappa\, F \cdot \xi)\bigr)} \\ &\qquad\le \mathrm{jetSizeBound}\Bigl(B, L, w\bigl(\kappa, L, \log(\|\sigma c\|^2 / \Omega)\bigr)\Bigr) \cdot \sqrt{\mathrm{weylNormSq}(\sigma \circ \xi)}. \end{align*}
-\end{theorem}
-\leanat{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:885}
-
-\begin{remark}
-$\log(l!) + l \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(l) = \log l! + l \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、ヤング図形の各行についての和が、すべての無限素点での大きさの和になっている。
-\end{remark}
-
-右辺の記号と、左辺との関係を説明する。
-
-\textbf{右辺の記号と左辺の関係}：左辺は $f, g, h, a, b, c, \sigma$（と第 2 段では多項式 $Q$）で決まる。仮定がそれぞれを右辺の記号に結びつける。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}}
-\toprule
-右辺の記号 & 左辺のどれと & どの仮定で \\
-\midrule
-$B$ & $f$（$F$ の材料） & 定義~\ref{e1:def:vaccomb}：$f = \sum r_x \cdot (\text{平行移動})\,\theta^\circ$ で、すべての $\sigma'$ について $\sum\|\sigma'(r_x)\| \le B$ \\
-$T$（目標では $e^u$） & $c$（$F$ の尺度） & $\|\sigma c\|^2/\Omega \le T$。目標では $u = \log(\|\sigma c\|^2/\Omega)$ とおいて等号 \\
-$L, w, A$ & $Q$ & 定義~\ref{e1:def:growth}（\lean{HasConjugateGrowth}）：$\sum\|\sigma z_i\|^2 \le T(2L+2)R$ なら $\|\sigma Q(z)\| \le A e^{w+LR}$。$Q$ が $L$ 次の同次式なら、$A e^{w}$ は $T^{L/2}\|\sigma Q(y)\| e^{-L|y|^2/(2L+2)}$ の上界（docstring）。目標では命題~\ref{e1:prop:a} がこれを $Q = \mathrm{schurCoeffPoly}(y,\xi)$ について与える \\
-（なし） & $g, h, a, b$ & 評価は $g, h$ によらない。有限の点でのヴェイユ作用は「1 のべき根倍 × 平行移動」で、指標の値の共役は絶対値 1 \\
-\bottomrule
-\end{tabular}
-\end{center}
-$\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1|n'\times n|+1)^2$（共役した真空の大きさ、定理~\ref{e1:thm:vacsize}）と $(2L+2)^{\dim}$（ガウス積分、補題~\ref{e1:lem:gauss}）が入る。
+① の主張（真空の組み合わせ、増え方の指数と大きさの因子の定義を含む）は、\ref{sec:sinfjet} に置いた（定理~\ref{e1:thm:goal}）。
 
 \subsubsection{証明の形：四つの段}
 
@@ -2001,21 +2125,7 @@ $\varphi$ の値は、ワイル加群（各素点で対称冪 $\mathrm{Sym}^{\el
 
 \subsubsection{主張}
 
-\begin{theorem}[②、階数 $1$ の持ち上げのノルムの共役の大きさ、\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}]\label{thm:e2}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$n = 2z \ge 4$ のすべての組 $p = (\nu, z)$ について、ひねり無しの正規化した持ち上げ $\varphi$ は
-\[
-  \log\bigl|\sigma\bigl(\|\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
-\]
-を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
-\end{theorem}
-\leanat{New/OneLift/HeckeValues/AlgebraicPartSize.lean:371}
-\begin{itemize}[leftmargin=*]
-\item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
-\item 右辺の主な項は、行の長さ $\ell_\tau = c(\tau) - z$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
-\item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
-\end{itemize}
-
-下界で使うのは、鎖の $j$ 本目の持ち上げに対応する\textbf{主な組}である。主な組の行の長さは、素点の重さ $w(\tau)$ と $w(\tau) + x^{42}$ の間にあり、短い行である。定数 $c_\sigma$ を消して高さの上界にする所は、\ref{sec:mainpair} で述べる。
+② の主張は、\ref{sec:sinfjet} に置いた（定理~\ref{thm:e2}）。
 
 \subsubsection{証明の三つの部品}
 
@@ -2300,23 +2410,7 @@ $y = (y_\tau)$ を、行が $n$ で添字づけられた整な行列（成分は
 \end{definition}
 \interp $P_y(\partial)$ は、ヤング図形 $\kappa$ のシューア関手に沿った微分（重さ $\kappa$ の表現の座標）を、小行列式の積で書いたもの。
 
-\begin{definition}[予測される整除性、\lean{predictedDivisibility}]\label{ub:def:D}
-ヤング図形 $\kappa$ を高さ $N$ 未満で読む。素点 $\tau$ について、高さ $1$ の列の数を $a_\tau$、ほかの列の数を $a'_\tau$、それらの箱の数を $l_\tau$ とする。相手の規則 $\tau \mapsto \tau' = -p^e\tau$ について
-\begin{align*}
-  D_p(\kappa, N) &= v(\pi_p)\sum_{e\in I_p}\sum_{\tau\in\Phi}\Bigl( \bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+ + \bigl(l_\tau/p^e - l_{\tau'}\bigr)_+ - a'_\tau/p^e \Bigr)\\
-  &\quad - [p = d]\,\frac12\sum_{\tau}\Bigl(\min(a_\tau, a_{-\tau} + a'_{-\tau}) + a'_\tau + \min(l_\tau, l_{-\tau})\Bigr)
-\end{align*}
-と置く。$[p = d]$ は $p = d$ のとき $1$、ほかで $0$。最後の項の相手は $e = 0$ の $-\tau$。以下、$D$ と略す。
-\end{definition}
-\leanat{New/Derivatives/Divisibility/Count.lean:419}
-\begin{itemize}[leftmargin=*]
-\item $a_\tau$ は長い行の長さ（a-place で $a$、ほかで $0$）。第一項は、長い行の整除性が相手の素点の列に食われる形：相手が a-place なら $a_{\tau'} = a$ で消える（衝突）。
-\item $\sum_e a/p^e$ はルジャンドルの公式の形で、$e$ を奇数に限ることと $v(\pi_p)$ の因子が、素数の和 $s_{\mathrm{fin}}$ の $(1 - \chi_K)$ に当たる（主張 1、定理~\ref{thm:claim1}）。上界の $\mathrm{gain}_p$ との関係は、定理~\ref{ub:thm:only}（主張 3、定理~\ref{thm:claim3}）が与える。
-\end{itemize}
-
-三段とも、$D$ から $f N^3\bigl(1 + \log_p\max(B, 1)\bigr)$ を引いたものが付値の下界になる。
-
-\subsubsection{勘定（正規形を仮定にとる）}
+予測される整除性 $D_p(\kappa, N)$ は、定義~\ref{ub:def:D} で定義した。
 
 \begin{theorem}[勘定、\lean{norm_jet_minorProd_le_of_hasNormalForm}]\label{e3:thm:count}
 $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$（$z$ の成分の、$\Cp$ 係数の級数）が正規形を持つとする：整な $W$ と整な $\lambda_{ej}$ があって
@@ -2345,13 +2439,8 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 \end{itemize}
 \end{definition}
 
-\begin{theorem}[③ 分解しない素数での整除性、\lean{norm_jet_minorProd_jetSeries_le}]\label{e3:thm:3}
-$\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式とする定値空間の hom）の上の、レベル $1$ の標準データとし（Lean では \lean{f}）、$c$ を $|\iota_p(c)| \le 1$ の複素数とする。$F$ を $\phi$ のテータ級数（変数を $c\cdot\mathrm{jetScale}$ 倍、係数を $\iota_p$ で $\Cp$ に読む）とすると、任意の $i'$、整な $y$ について
-\[
-  v\bigl(P_y(\partial)F(0)\bigr) \;\ge\; D - f N^3\bigl(1 + \log_p\max(B, 1)\bigr).
-\]
-\end{theorem}
-\leanat{New/Derivatives/Vacuum/Divisibility.lean:202}
+③ の主張は、定理~\ref{e3:thm:3}（\ref{sec:fourclaims} の主張 2。\lean{norm_jet_minorProd_jetSeries_le}）で述べた：標準データのテータ級数 $F$ の jet を、ヤング図形の小行列式の積 $P_y$ に沿って取ったものは、$v(P_y(\partial)F(0)) \ge D - fN^3(1 + \log_p\max(B, 1))$ を満たす。
+
 定理~\ref{e3:thm:count} との違いは、$F$ が具体的な級数（標準データのテータ級数）になったことだけ。この $F$ が正規形を持つこと（\lean{exists_hasNormalForm_jetSeries}、同じファイル 156 行）を、多変数の正規形（定理~\ref{nf:thm:nf}）から示して、定理~\ref{e3:thm:count} を当てる、という形と思われる（証明は読んでいない）。
 
 \subsubsection{③′：持ち上げ一本}
@@ -2400,19 +2489,7 @@ $\phi$ を $n' \times n$ 行列の空間（座標のノルムの和を形式と�
 
 \subsubsection{主張}
 
-\begin{theorem}[④、鋭さ、\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:e4}
-次数 $l = (l_\tau)_{\tau \in \Phi}$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすとする。このとき、$0$ でない複素数 $t$ で、すべての共役の絶対値が $\exp(fmb/k)$ 以下のものがあって、次が成り立つ：すべての素数 $p$ と埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、指数 $\gamma$（各 $\tau$ で $\sum_b \gamma_{(\tau, b)} = l_\tau$）と、$\mathfrak{m} = (\pi_M)$ を法とする類 $y_0$ があって
-\[
-  v_p\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_\tau l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(\mathrm{twelveTaylor}(\mathrm{indicatorDatum}(y_0))\bigr)\Bigr) \;\le\; S_p .
-\]
-\end{theorem}
-\leanat{New/Derivatives/Sharpness/BoundAttained.lean:385}
-\begin{itemize}[leftmargin=*]
-\item \textbf{テイラー係数 $\times$ 階乗 は jet。}次数 $l$ の係数に $\prod_\tau l_\tau!$ を掛けたものは、$\tau$ の変数について合わせて $l_\tau$ 階微分した jet（の定数倍）。$c_P^{\,12}$ は真空を整にする定数。だから左辺は「整な真空から作ったデータの、$l$ 階の jet」の付値である。
-\item \textbf{$t$ は素数によらない一つの数}（量化子の順番：$\exists t\ \forall p\ \forall\iota_p\ \exists\gamma, y_0$）。$t$ の付値の分だけ主張は弱くなるが、$t$ は一つの数で、すべての共役の大きさが抑えられているので、積公式により、付値をすべての素数について合わせた損は $\log$ で $fmb/k$ 程度に収まる。係数 $\gamma$ と類 $y_0$ は、素数ごとに選ぶ。
-\item \textbf{次数の範囲}は、② の主な組の行の長さの範囲（$w(\tau)$ と $w(\tau) + x^{42}$ の間）と同じ。長い行の次数 $a$ についての主張は無い。
-\item \textbf{③ との関係}：③ は「標準データのどの jet も、付値は（誤差を除いて）予測以上」。④ は「短い行の次数では、付値が予測 $S_p$ 以下の jet が、指示関数のデータの中に必ずある」。合わせると、短い行の jet の整除性の予測は、上にも下にも正しい。分解する素数では $S_p = 0$ なので、④ は「割り切れない jet がある」と言っている。
-\end{itemize}
+④ の主張は、定理~\ref{thm:e4}（\ref{sec:fourclaims} の主張 4。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}）で、設定と量化子の順を含めて述べた。
 
 \subsubsection{証明の三つの部品}
 
@@ -2751,13 +2828,7 @@ $\lambda_j(\tau, i)$ は持ち上げ $j$ の重さのヤング図形の第 $i$ �
 整除性の側では、③′ を当てる。
 予測される整除性 $D_p(c, N)$ は、定義~\ref{ub:def:D} のもの（ヤング図形 $c$ を高さ $N$ 未満で読む）。
 
-\begin{definition}[整除性の下界、\lean{divisibilityBound}]\label{ub:def:divb}
-$p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として（\lean{divisibilityBound}、\src{New/UpperBound/Divisibility/JetExponent.lean:55}）
-\[
-  \mathrm{divisibilityBound}(p, j, S) = D_p(c^S, n) + \gamma_p\bigl(B(c) - B(c^S)\bigr) - f\,n^3\bigl(1 + \log_p\max(B(c), 1)\bigr).
-\]
-第 1 項は長い行を除いたヤング図形の予測される整除性、第 2 項は除いた箱一つあたり $\gamma_p$、第 3 項は誤差。
-\end{definition}
+整除性の下界 $\mathrm{divisibilityBound}(p, j, S)$ は、定義~\ref{ub:def:divb} で定義した。
 
 分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた $X_j \to X_{j+1}$ の持ち上げは、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（\lean{mem_raises_neg_divisibilityBound}、\src{UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:66}）。これは ③′（\lean{mem_raises_predictedDivisibility}）をこの持ち上げの核に当てたもの。核のデータ（整な真空の平行移動）は標準データに入る（\lean{IsWeakChainDatum.translateDatum_mem_standardData}）。
 
@@ -2768,22 +2839,10 @@ $p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として
 整除性の側の要は、定理「衝突だけが失う」である。ヤング図形の言葉を、重さの言葉に書き直す。
 衝突（$\tau$ も、相手の素点 $-p^e\tau$ も a-place であること）と、衝突の和 $\mathrm{collisionSum}_p(S)$ は、定義~\ref{def:collision} で定義した。衝突が何で、いつ起き、どう扱うかの説明も、そこ（\ref{sec:fourclaims}）にある。
 
-\begin{definition}[素数の和の局所部分と利得、\lean{localPrimeSum}、\lean{gain}]
-$y \ge 0$、$\sigma\in\Phi$ について（\lean{localPrimeSum}、\lean{gain}、\src{ShortColumns.lean}）
+素数ごとの量 $s_p$、$\mathrm{gain}_p$ は定義~\ref{def:localsum} で定義した。定理「衝突だけが失う」は、定理~\ref{ub:thm:only}（\ref{sec:fourclaims} の主張 3。\lean{le_divisibilityBound}）で述べた：
 \[
-  s_p(y, \sigma) = v(\pi_p)\sum_{e\in I_p}\bigl(y/p^e - w(-p^e\sigma)\bigr)_+,\qquad
-  \mathrm{gain}_p = m\Bigl(\sum_{\tau\in\Phi_a}s_p(a, \tau) + k\sum_{\sigma\in\Phi}s_p(w(\sigma), \sigma)\Bigr).
+  \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp} .
 \]
-$s_p$ を $2\log p$ 倍して $p$ について足すと、素数の和 $s_{\mathrm{fin}}$ になる（\lean{two_mul_sum_gain_mul_log}）。
-\end{definition}
-
-\begin{theorem}[衝突だけが失う、\lean{le_divisibilityBound}]\label{ub:thm:only}
-$p$ を素数で $p < x_1$、$\chi_K(p) \ne 1$ とし、$j < m$ を自然数、$S \subset \Phi$ を無限素点の有限集合とする。このとき
-\[
-  \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{f a(\log b)^2}{m p}.
-\]
-\end{theorem}
-\leanat{New/UpperBound/Divisibility/JetExponent.lean:497}
 左辺はヤング図形の言葉（列と箱の数、相手の素点の列の数）、右辺は重さの言葉（素点の重さ $w$ と $p^e$。素数 $p$ での素数の和の局所部分 $s_p$）。どちらも同じ一つの素数 $p$ についての量。
 
 \begin{remark}[証明の道具（\textsf{JetExponent.lean} の補題の主張から）]
@@ -2886,12 +2945,7 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 
 証明は、合成持ち上げを弱い鎖のデータの制限した鎖に書き直す（\lean{expandedChainDatum_spec}：貼り合わせたテンソルを真空の平行移動の和に展開する）だけ。この書き直しは ③ の側（定理~\ref{ub:thm:err}）と共有する。
 
-整除性の側は、衝突の処理である。ここに実質的な数学がある。一本の核の評価 $\mathrm{divisibilityBound}$ が、式どおりの $\mathrm{gain}_p/m$ に届かないのは、a-place どうしの\textbf{衝突}の分だけである（定理~\ref{ub:thm:only}）。衝突で失う分を、普通の素数では損失 $\mathrm{loss}_p$ に収め、例外的な素数ではヘッケ作用素で取り戻す。
-\begin{itemize}[leftmargin=*]
-\item \textbf{普通の素数}：衝突は大きな $e$ でしか起きず、$m\cdot\mathrm{collisionSum} \le \mathrm{loss}_p$ に収まる。
-\item \textbf{例外的な素数}（惰性、$p \not\equiv \pm1 \bmod m$、$-p$ の $q_0$ を法とする位数が奇数で小さい）：小さい $e$ で衝突が系統的に起きる。印を付けた素点の集合 $\Lambda$ のヘッケ作用素を源に $m$ 回掛けると、目印の素点の長い行を除いた形（\lean{divisibilityBound} の $S$、③ の目印・電荷付きの版 \lean{norm_schurJet_jetSeries_le_of_charges}）で整除性が取り戻せる：$Y^m M + p^{j_p}M$ の形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - 2\,\mathrm{loss}_p$（\lean{IsChainDatum.gaugeLe_compositeLift_of_isFullMark}、\src{LocalDivisibility.lean:373}）。代わりに源の格子の指数を失う（ヘッケ作用素の単因子、\src{UpperBound/ElementaryDivisors}）。
-\item どちらの場合も、失う分は $\mathrm{allowedLoss}_p$ に収まる。まとめたものが、次の定理である。
-\end{itemize}
+整除性の側は、衝突の処理である。ここに実質的な数学がある。衝突とは何か、いつ起きるか、普通の素数と例外的な素数でどう扱うかは、\ref{sec:fourclaims}（定義~\ref{def:collision} の後）で述べた。どちらの場合も、失う分は $\mathrm{allowedLoss}_p$ に収まる。まとめたものが、次の定理である。
 
 \begin{theorem}[合成持ち上げの整除性、\lean{localSourceModule_spec}]\label{ub:thm:err}
 $p$ を素数、$\iota_p$ を $\mathbb{C}$ の $\mathbb{C}_p$ への埋め込みとする。自然数 $l = l_p$（\lean{localSourceExponent}）と、源の保型形式の部分加群 $S = S_p$（\lean{localSourceModule}）を、下の式で決める。このとき、$l \le \mathrm{err}_p\cdot\dim$（$\dim$ は源の保型形式の空間の次元）で、$S$ の、整な源の保型形式の中での指数は $p^l$ を割り、次が成り立つ：レベルが $p$ と素なすべてのひねり $\vartheta$ と、すべての鎖のデータ $\Psi$ について、$S$ に入る分岐した源の保型形式の合成持ち上げは、付値が $\mathrm{gain}_p - \mathrm{err}_p$ 以上である。
@@ -2975,89 +3029,7 @@ $m$ 本の合計 & 長い行（a-place $\tau$ ごと） & 短い行（素点 $\t
 
 \interp 上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）、そして仕上げ（段 5）が違う。
 
-\subsection{誤差項 rem はどこから来るか}\label{sec:rem}
-
-Alpöge の証明の要点の一つは、\textbf{上の鎖の評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（\ref{sec:weight}）からだけ出る。前の節（\ref{sec:ubframe}）の段 6 の表の、長い行の列を詳しく述べる。前の節の各段の中から、rem に関わる所だけを取り出して、一続きに並べたものである。
-
-量 $s_\infty$、$s_{\mathrm{fin}}$、$\mathrm{main}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ の定義は、定義~\ref{def:mainrem} にある。rem は、\textbf{長い行で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものだった。
-
-\subsubsection{長い行の列を、大きさ、整除性、差し引きの順にたどる}
-
-上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べた表が、\ref{sec:ubshape} の最後（行ごとの差し引き）にある。短い行の差の和が main で、これは下界にも同じ形で現れて消える（\ref{ch:main} 章）。長い行の差の和が $-m\cdot\mathrm{rem}$ で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。以下、長い行の列を、大きさ、整除性、差し引きの順にたどる。
-
-\begin{description}[leftmargin=2em,style=nextline]
-\item[(1) 大きさの側：長い行の大きさを、期待値にそろえる]\mbox{}
-\begin{itemize}[leftmargin=*]
-\item a-place の長い行は、持ち上げ一本ごとに大きさ $s_\infty(a)$ を持ち込む。$m$ 本で $m\,s_\infty(a)$（段 2・3）。
-\item $Y_m$ に制限すると、長い行は消え、a-place 一つにつき $a\log N$ だけ得をする（段 4）。$Y_m$ の側のヤング図形（\lean{columnsY}、\src{New/UpperBound/Objects/Weights.lean:86}）は、$X_m$ の側のヤング図形の高さ $h + 1$ の列を高さ $h$ の列に落とす形で、高さ $1$ の列が無くなる。
-\item \textbf{レベル $N$ は、長い行の大きさの超過 $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ を、この得でちょうど打ち消すように選んである}：
-\[
-  \#\Phi_a\Bigl(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N\Bigr) \le 32\,fa\log b
-\]
-（\lean{card_aPlaces_mul_excess_le}、\src{New/UpperBound/Size/ArchimedeanSize.lean:134}）。
-\item ここには、実際の素数の分布は入らない。$N$ の選び方は、期待値 $s_{\mathrm{main}}$ だけで決まる。
-\end{itemize}
-結果が、合成持ち上げの大きさの定理（定理~\ref{ub:thm:compsize}）である。その右辺の指数は $B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + fa(\log b)^3$ と書かれている。
-
-この定理の右辺に rem が書かれているが、ここでの rem は、次の (2)(3) の恒等式で書き直した結果として現れているだけで、証明が素数の分布を使っているわけではない。右辺の指数の実体は $m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))$（と誤差）である。
-
-\item[(2) 整除性の側：長い行の、実際の整除性]\mbox{}
-\begin{itemize}[leftmargin=*]
-\item 分解しない素数 $p < x_1$ ごとに、鎖に求める整除性が $\mathrm{gain}_p$ である（段 2 の定義）。その中の $m\sum_{\tau \in \Phi_a} s_p(a, \tau)$ が長い行の分、$mk\sum_\tau s_p(w(\tau), \tau)$ が短い行の分。素数について足すと、素数の和 $s_{\mathrm{fin}}$ になる（段 2 の「素数はどこから入るか」の三段目）。
-\item 合成持ち上げの値が、実際に $p^{\mathrm{gain}_p - \mathrm{err}_p}$ でほぼ割り切れることが、整除性の側の結論である（定理~\ref{ub:thm:err}）。
-\item 整除性の式の中の $\bigl(a/p^e - w(-p^e\tau)\bigr)_+$ は、「長い行はおよそ $a/p^e$ だけ割り切れるが、相手の素点の行の長さの分だけ失う」という形をしている。相手の素点も a-place のとき（衝突）の損失を $\mathrm{err}_p$ に収めるのが、段 5 の議論である。
-\end{itemize}
-
-\item[(3) 差し引き]
-定義を並べるだけで、次の恒等式が出る。
-\[
-  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))
-\]
-（\lean{mainAmount_sub_add_two_mul_sum_gain}、178 行）。
-\begin{itemize}[leftmargin=*]
-\item 右辺が、(1) の大きさの評価の実体。
-\item 目標の保型形式は、合成持ち上げを定数 $c_B$ で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は $2\sum_l g_l\log l$ だけ減る。
-\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが定理 A(a) の指数 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$ である。
-\end{itemize}
-つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
-\end{description}
-
-\subsubsection{どの素数が数えられるか：rem は素数の和の誤差項}
-
-長い行は a-place（類が $1 \bmod q_0$）にだけある。整除性の式で失う分 $w(-\nu\tau)$ は、相手の素点の重さで決まる。
-\begin{itemize}[leftmargin=*]
-\item $\tau$ が a-place のとき、相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）になるのは、ちょうど $\nu \equiv 1 \pmod{q_0}$ のとき（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}、\src{New/Reduction/PrimeSums.lean:93}）。そのときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
-\item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
-\end{itemize}
-したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差項 $R_{q}(z)$（$\sum_{n \le z,\ n \equiv 1\,(q)}\Lambda_K(n)(1/n - 1/z) = R_{d,q}(z) + \log z/\varphi(q) + c_q$ で定める）の定義の左辺の形である。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
-\[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1)\Bigr)
-\]
-が出る（\lean{totalRemainder_eq}、177 行）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式からリーマン予想まで」）。
-
-\interp 測りたい誤差項 $R_{d,q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
-\begin{itemize}[leftmargin=*,nosep]
-\item 重み $(1/\nu - 1/x)$：長い行の長さ $a$ と、相手の b-place の行の長さ $b$ の比 $x = a/b$ から。
-\item 法 $q_0$ で $1$ の類という条件：a-place（類 $1$）と b-place（類 $-1$）の組み合わせから。
-\item 係数 $1 - \chi_K(\nu)$：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。\ref{ch:jets} 章の正規形）から。
-\item 二つ目の切り口 $x_1$：相手が b-place でない場合の重さ $a/x_1$ から。$R_{d,1}(x_1)$ と $R_{d,q_0}(x_1)$ を作る。
-\end{itemize}
-
-\subsubsection{長い行はどこから来るか}
-\begin{itemize}[leftmargin=*]
-\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:weight}）。
-\item 格子の側（$Y_m$ の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。
-\item 下界のファイル（\src{New/Determinant}、\src{New/OneLift}、\src{New/Congruences}）には、a-place も rem も一度も出てこない（検索で確かめた）。
-\end{itemize}
-\interp $Y_0$ の側の重さには $a$ は入っていないので、$a$ は格子の側の量ではなく、源の保型形式の選び方の自由度と読める。同じ目標の保型形式の空間を、大きな $a = xb$ の源からポアンカレ写像で作ることで、$x$ までの素数が整除性の勘定に入ってくる。上界は、格子を直接は測らず、シーソー恒等式で上の鎖に書き換えて測る（\ref{sec:seesaw}）。この回り道の途中にだけ長い行があり、その大きさの超過は期待値でしか打ち消していないので、実際の素数とのずれが rem として残る。
-
-\begin{remark}[なぜ rem の上からの評価だけが出るか]
-\interp 上の鎖でどう評価しても、それは同じベクトルの長さの上界である。一方、本当の体積は下界で押さえられている。だから「回り道の評価は、本当の値を下回れない」となり、$m\cdot\mathrm{rem}$ が誤差の範囲を超えて大きくなることはできない（主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$。\ref{ch:main} 章）。分解しない素数が期待より多いと、整除性が増えて、作った保型形式が短くなりすぎる、という一方向の議論である。
-\end{remark}
-
-\begin{remark}[rem の精度を守る所]
-\interp (1) と (3) は数の帳簿合わせで、実質的な数学は (2) の「長い行の整除性を、式で決めた $s_{\mathrm{fin}}(a, \tau)$ どおりに、ほぼ損失なく得ること」にある。衝突で失う分と、例外的な素数の処理で失う分が、誤差の予算 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ に収まらないと、主不等式の精度が保てない。
-\end{remark}
+誤差項 rem が上の鎖の評価のどこから出てくるか（長い行の列を、大きさ、整除性、差し引きの順にたどる説明）は、\ref{sec:rem} に置いた。
 
 \subsection{定理 B の中身（ファイルの注釈から）}\label{sec:thmB}
 
@@ -3815,24 +3787,6 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler--Shimura）、スキームのコホモロジー（エタール、底変換）、$p$ 進比較定理、$p$ 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。\interp これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが $l$ でクリスタリンであることを示すための土台である。
 \end{remark}
 
-\subsection{上界の章との違い}\label{sec:lbvsub}
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
-\toprule
- & 上界（\ref{sec:ubframe}） & 下界 \\
-\midrule
-対象 & 源の保型形式一つの、合成持ち上げの値 & 持ち上げを線形写像と見たときの体積（行列式） \\
-jet にたどり着く道 & 鎖の値を、核の行列の積の有限和に展開する（等式） & 体積 $\to$ 一本ずつの体積 $\to$ $L$ 値 $\to$ $L$ 値 $\to$ 階数 $1$ の持ち上げのノルム \\
-$m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の積に分ける \\
-jet の評価 & ①（大きさは高々）、③（付値は少なくとも） & ②（大きさは等式）、④（付値は高々） \\
-現れる行 & 長い行と短い行 & 短い行だけ \\
-誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同が少ない） \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-% ---------------------------------------------------------------------------
 \section{主不等式}\label{ch:main}
 % 抜き出す元：archive/mainineq-grh（組み立て）、archive/upperbound（rem がどこで出てくるか）、archive/thetalift-jets（なぜ main が打ち消し rem が残るか）
 
@@ -3848,15 +3802,7 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 $m = m_D$、$f = f_D$、$a = a_D$、$b = b_D$、$\mathrm{rem} = \mathrm{rem}(D)$ は、どれもデータ $D$ から決まる数である。
 \end{theorem}
 \leanat{New/Reduction/MainInequality.lean:91}
-左辺の $\mathrm{rem}$ は、定義~\ref{def:mainrem} の誤差項である：a-place の長い行で実際に得られる整除性（素数の和）と、その期待値の差を、a-place について足したもの。
-
-$m$、$f$、$a$、$b$ は、どれも、データ $D$ に入っている、証明のために選ぶ補助の数である。主不等式は、どの許容されるデータでも成り立つ。
-\begin{itemize}[leftmargin=*,nosep]
-\item $m$：持ち上げの本数。
-\item $f$：体 $E$ の無限素点の数。
-\item $a = xb$：長い行の長さ。
-\item $b$：b-place の重さ。
-\end{itemize}
+定理~\ref{thm:star1} の再掲である。量の定義は定義~\ref{def:mainrem}、データの成分は定義~\ref{def:data} にある。主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。
 
 \subsection{組み立て}\label{sec:assemble}
 
@@ -3928,54 +3874,7 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 \end{itemize}
 \end{remark}
 
-\subsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
-
-四つの評価の向きを並べる。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
-\toprule
- & 無限素点（大きさ） & 有限素点（付値） \\
-\midrule
-上界の材料 & ①：大きさは\textbf{高々}これだけ & ③：付値は\textbf{少なくとも}これだけ \\
-下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
-\bottomrule
-\end{tabular}
-\end{center}
-上界は「保型形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。
-
-上界と下界を並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
-\toprule
- & 上界（A・B） & 下界（C） \\
-\midrule
-性格 & 短いベクトルを、ほぼ全次元ぶん作る（構成） & どの族についても、余体積を下から抑える（評価） \\
-対象 & 合成持ち上げの値。テータ関数の jet の積の和（シーソー恒等式の後） & 持ち上げの体積の比 $=$ $L$ 値の比 $=$ 階数 $1$ の持ち上げのノルムの比。その値が jet \\
-無限素点 & 上から：jet の大きさ $\le s_\infty$（①） & 下から：ひねらない $L$ 値の大きさ $= s_\infty + O(f)$（②） \\
-有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
-現れる行 & 長い行と短い行 & 短い行だけ \\
-素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
-結果 & 長さ $\le \mathrm{main} - m\cdot\mathrm{rem} + $ 誤差 & 余体積 $\ge d\cdot\mathrm{main} - $ 誤差 \\
-誤差を抑える仕組み & 衝突の処理、例外的な素数での単因子 & 良いひねり（合同、ガロア表現、セルマー群） \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{remark}[main が消える理由]
-\interp
-\begin{enumerate}[leftmargin=*]
-\item \textbf{同じものを測っている。}格子（目標の保型形式と、$Y_m$ への持ち上げ）は一つで、main は、その格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）である。上界も下界も、CM 楕円曲線のテータ関数から来る jet の、大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$ を数えている。下界で jet が出るのは、ヘッケ指標の $L$ 値が階数 $1$ のテータ持ち上げのノルムで、その値がテータ関数の微分だからである。
-\item \textbf{二つの評価が、両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。無限素点の側は等式（階乗と周期）、有限素点の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。main の中にも素数の和 $s_{\mathrm{fin}}(w(\tau), \tau)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。
-\item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の鎖だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
-\end{enumerate}
-同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
-\end{remark}
-
-\begin{remark}[類比]
-\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
-\end{remark}
+なぜ main が消えて rem が残るか（四つの評価の向き、上界と下界の比較の表）は、\ref{sec:whycancel} に置いた。
 
 \subsection{誤差の出どころ}\label{sec:errors}
 
