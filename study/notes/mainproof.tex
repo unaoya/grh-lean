@@ -1996,6 +1996,17 @@ $a_\tau$ は、$\lambda^X$ の\textbf{一番上の成分にだけ}足されて�
 \]
 この互い違いの条件は、$\lambda^X$ の一番上の成分を、上からは縛らない。だから、一番上の成分はいくらでも大きくできて、その自由度が $a_\tau$ である、と読める。部分群 $U(X_0) \subset U(Y_0)$ への制限（ベッセル周期。\ref{sec:bessel}）で、どの表現が現れるかを決める分岐則（Gan--Gross--Prasad の型の条件）にあたると思われる。長い行は、目標の保型形式（$Y_0$ の上）の性質ではなく、それを測るために選ぶ源の保型形式（$X_0$ の上）の重さの自由度で、a-place でだけ $a$、ほかで $0$ と選んである（\lean{firstRowExcess}）。だから下界には現れない。互い違いの条件そのものを述べた Lean の宣言は、$\lambda^X$ と $\lambda^Y$ については見つけていない（鎖の先の節点 $(m, m)$ については \lean{gridParam_interlace} がある）。
 
+\textbf{Lean で、$a$ の自由度を保証している主張。}互い違いの条件は Lean に無いが、「$Y_0$ の離散系列と、$X_0$ の重さ $c$ の表現の組について、ベッセル関数がある」という主張がある。源の保型形式から目標の保型形式を作る（ポアンカレ級数。定理 B の側）のに使うのは、これである。
+\begin{theorem}[実素点でのベッセル関数がある]\label{thm:besselsystem}
+\leanhead{\lean{exists_besselSystem}、\lean{exists_lowestKType_eq_ite}、\lean{IsSteep.exists_stationary_point}}{New/Spanning/Bessel/FillingData.lean:344, 235、New/Spanning/Bessel/LargeFunction.lean:404}
+\begin{enumerate}[label=(\alph*)]
+\item データ $D$ の各無限素点 $v$ について、$Y_0$ の形の群 $G_1$ の上のベッセル系（ベッセル関数と、それを切ったものの組。\lean{BesselSystem}）で、型が $(\texttt{paramW}\ v,\ c_v)$ のものがある（\lean{IsDiscreteSeriesBessel}）。すなわち、パラメータ $2\varsigma_v$ の離散系列のベッセル関数で、値が、$U(X_0)$ の、ヤング図形 $c_v$ の表現に入るものである。
+\item その $U(X_0)$ の表現の最高の重さは、一つの添字で $c_v(1) = a_v$、ほかの添字で $0$ である。すなわち、$k$ 次元の空間の $a_v$ 次の対称冪である（a-place で次数 $a$、ほかの素点では自明な表現）。
+\item (a) の元になる一般の主張：離散系列のパラメータ $l$ が「急」（\lean{IsSteep}：最低の $K$ 型の重さが、$X$ の上で $0$、ほかで $[-3B, -B]$ の中を減っていく）で、$U(X_0)$ の表現の最低の $K$ 型の重さが、最後の座標で $a$、ほかで $0$ なら、長さが $b^{5n}$ 以下の点 $x$ で、ベッセル周期（離散系列の係数と、表現の係数の共役と、指標の積の積分）が、小さくない（単位球の体積が、周期の絶対値の $\beta^{20(r+k)^2}$ 倍以下）ものがある。仮定は、大きさの条件 $3B + a \le b^2$、$8nr \le b$ などと、パラメータの隙間の条件だけである。
+\end{enumerate}
+\end{theorem}
+(c) の仮定に、$a$ についての条件は、大きさ $3B + a \le b^2$ しか無い。データでは $3\,w_0(v) + a_v \le b^2$ として満たされる（\lean{liftWeight_add_columnCount_le}）。つまり、Lean が $a$ の自由度を保証しているのは、分岐則の一般論によってではなく、\textbf{対称冪の型に限って、ベッセル周期が消えない点を、解析（停留点）で直接見つける}ことによってである。上の互い違いの読みは、この主張と矛盾しないが、Lean が使っているものではない。
+
 \subsection{長い行 $a$ は、なぜ必要か}\label{sec:whya}
 
 長い行は、下界には無く（\ref{sec:nolongrow}）、源の側で自由に選べる。では、なぜ入れるのか。役割は四つある。rem がどう出るかを段を追ってたどる説明は \ref{sec:rem} にある。ここでは、$a$ の側から見てまとめる。
