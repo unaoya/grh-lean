@@ -473,6 +473,29 @@ jet が出てくるのは、ここである（証明の構造は \ref{sec:e3}、
 \end{center}
 $D_p(\kappa, N)$ は\textbf{ヤング図形全体}の列の数と箱の数で書いた式で、行一本ごとの量ではない。上界では、この定理を、鎖の $j$ 本目の持ち上げ（$n = n_j$、$N = n_{j+1}$、$\kappa = $ ヤング図形 $c$）に当てはめる。
 
+主張 3 には、新しい言葉が三つ出てくる：衝突、衝突の和、整除性の下界。先に定義する。
+\begin{definition}[衝突、衝突の和、整除性の下界。\lean{IsCollision}、\lean{collisionSum}、\lean{divisibilityBound}]\label{def:collision}
+$p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、長い行を別に扱う素点の集合。ふつうは空集合）。
+\begin{enumerate}[label=(\arabic*)]
+\item 素点 $\tau$ と自然数 $e$ の組 $(\tau, e)$ が、$p$ での、\textbf{$S$ の外の衝突}であるとは、
+\[
+  e \in I_p,\qquad \tau \in \Phi_a \setminus S,\qquad -p^e\tau \in \Phi_a \setminus S
+\]
+となることである（\lean{IsCollision}）。つまり、$\tau$ も、その相手の素点 $-p^e\tau$ も、a-place であること。
+\item \textbf{衝突の和}は
+\[
+  \mathrm{collisionSum}_p(S) = \sum_{(\tau, e) \text{ が } S \text{ の外の衝突}}\frac{a}{p^e}
+\]
+（\lean{collisionSum}）。
+\item 鎖の $j$ 本目の持ち上げ（$j < m$。行き先の階数 $N = n_{j+1}$）の\textbf{整除性の下界}は
+\[
+  \mathrm{divisibilityBound}(p, j, S) = D_p\bigl(c^{S}, N\bigr) + \gamma_p\cdot\bigl(B(c) - B(c^{S})\bigr) - f\,N^3\bigl(1 + \log_p\max(B(c), 1)\bigr)
+\]
+（\lean{divisibilityBound}）。$c^{S}$ は、ヤング図形 $c$ から、$S$ の素点の高さ $1$ の列（長い行）を取り除いたヤング図形、$D_p$ は予測される整除性（定理~\ref{thm:claim2}）、$B$ は箱の数、$\gamma_p$ は $p$ だけで決まる数（惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。\lean{gammaPrime}）。$S = \emptyset$ のとき、これは定理~\ref{thm:claim2} の右辺を、ヤング図形 $c$ について書いたものにほかならない。
+\end{enumerate}
+\end{definition}
+\leanat{New/UpperBound/Size/ShortColumns.lean:127, 134、New/UpperBound/Divisibility/JetExponent.lean:60}
+
 \begin{theorem}[主張 3：ヤング図形 $c$ の予測は、素数ごとの素数の和以上。\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}]\label{thm:claim3}
 $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。上の鎖の $j$ 本目の持ち上げのヤング図形（ヤング図形 $c$ を高さ $n_{j+1}$ 未満で読んだもの）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$ は
 \[
@@ -485,6 +508,53 @@ $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。上の鎖の $j
 \end{theorem}
 \leanat{New/UpperBound/Divisibility/JetExponent.lean:497、New/UpperBound/Size/ArchimedeanSize.lean:150}
 \textbf{「長さ $y$ の行 $\leftrightarrow$ $s_p(y, \tau)$」の対応が現れるのは、ここである。}$\mathrm{gain}_p/m = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)$ は、ヤング図形 $c$ の行に合わせた形をしている：a-place の長い行（長さ $a$）一本ごとに $s_p(a, \tau)$、各素点の短い行（長さ $w(\tau)$）$k$ 本ごとに $s_p(w(\tau), \tau)$。ただし、これはヤング図形全体について足した形の\textbf{不等式}で、中身はヤング図形の列の数と重さの比べだけである（jet は使わない）。$\mathrm{collisionSum}$ は、長い行の相手の素点がまた a-place になる場合（衝突）に失う分である。
+
+\textbf{衝突とは何か。}長い行の整除性が、消えてしまう現象である。順に説明する。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{長い行が受け取るはずの整除性。}a-place $\tau$ の長い行（長さ $a$）は、素数 $p$ について、$e \in I_p$ ごとに
+\[
+  \Bigl(\frac{a}{p^e} - w(-p^e\tau)\Bigr)_+
+\]
+だけの整除性を受け取るはずである。これを $e$ について足したものが $s_p(a, \tau)$ だった（定義~\ref{def:localsum}）。$a/p^e$ は、$a!$ の $p$ 進の付値を与えるルジャンドルの公式 $\sum_e\lfloor a/p^e\rfloor$ の項と同じ形で、そこから、\textbf{相手の素点} $\tau' = -p^e\tau$ の重さを引く。相手の素点の行が、整除性を「食う」。
+\item \textbf{相手の素点に、実際にあるもの。}予測される整除性 $D_p$ の中で、長い行の項は
+\[
+  \Bigl(\frac{a_\tau}{p^e} - a_{\tau'} - a'_{\tau'}\Bigr)_+
+\]
+である（定理~\ref{thm:claim2}）。引かれるのは、相手の素点 $\tau'$ の\textbf{列の本数}で、高さ $1$ の列 $a_{\tau'}$ と、ほかの列 $a'_{\tau'}$ である。ヤング図形 $c$ では、$a'_{\tau'}$ はおよそ重さ $w(\tau')$ で、$a_{\tau'}$ は、$\tau'$ が a-place なら $a$、そうでなければ $0$ である（図~\ref{fig:young}）。
+\item \textbf{相手が a-place でないとき。}$a_{\tau'} = 0$ なので、項は $(a/p^e - w(\tau'))_+$ 程度で、(1) の「受け取るはずの整除性」と合う。
+\item \textbf{相手も a-place のとき：衝突。}$a_{\tau'} = a$ なので、項は $(a/p^e - a - \cdots)_+ = 0$ になる。相手の素点にも長さ $a$ の長い行があり、それが $\tau$ の長い行の整除性 $a/p^e$ をすべて食ってしまう。一方、(1) の式では、a-place の重さは $w(\tau') = a/x_1$ と小さいので、$a/p^e$ のほぼ全部を受け取るはずだった。この差、およそ $a/p^e$ が、衝突一つで失う分である。衝突の和は、それを足したものである。
+\end{enumerate}
+つまり、\textbf{衝突とは、長い行を持つ素点（a-place）の相手の素点が、また長い行を持つ素点になること}である。式で決めた整除性 $s_p(a, \tau)$ は、相手の素点の「重さ」しか見ていないが、実際の整除性は、相手の素点の「列の本数（長い行を含む）」で決まる。両者が食い違うのが、衝突の場合である。主張 3 は、食い違いがこれだけであること（衝突だけが失う）を言っている。
+
+\textbf{衝突はいつ起きるか。}a-place は、類が $1 \bmod q_0$ の素点だった。$\tau$ が a-place のとき、相手 $-p^e\tau$ が a-place になるのは、$-p^e \equiv 1 \pmod{q_0}$ のとき、つまり $e$ が、$-p$ の $(\mathbb{Z}/q_0)^\times$ での位数 $o_0(p)$ の倍数のときである。$e \in I_p$（惰性なら $e$ は奇数）と合わせると：
+\begin{itemize}[leftmargin=*,nosep]
+\item 衝突 $(\tau, e)$ があるなら、$p \ne d$ で、$e$ は奇数で、$o_0(p)$ の倍数（\lean{IsCollision.ne_and_odd_and_dvd}）。$o_0(p)$ が偶数なら、衝突は起きない。
+\item 衝突がすべて $e \ge o$ で起きるなら、$\mathrm{collisionSum}_p(S) \le 2fa/p^{o}$（\lean{collisionSum_le}）。一番小さい衝突 $e = o_0(p)$ が、失う分の大きさを決める。
+\end{itemize}
+
+\textbf{衝突で失う分を、どう扱うか。}上界の章（\ref{ch:upper} 章）の内容を、先に書く。
+\begin{itemize}[leftmargin=*]
+\item \textbf{例外的でない素数}：$m\cdot\mathrm{collisionSum}_p(\emptyset) \le \mathrm{loss}_p$（\lean{mul_collisionSum_le_loss}）。$\mathrm{loss}_p = fa(\log b)^2/p$（$p \equiv \pm 1 \bmod m$ のときは、その $m$ 倍）は、許される損失で、素数について足しても誤差に収まる。鎖の値は、$p$ で $\mathrm{gain}_p - \mathrm{loss}_p - m\cdot\mathrm{collisionSum}_p(\emptyset)$ 以上割り切れる（\lean{gaugeLe_restrictedChain_collisionSum}）。
+\item \textbf{例外的な素数}（\lean{IsExceptional}）：$p$ が惰性で、$p \not\equiv \pm 1 \bmod m$ で、$o_0(p)$ が奇数で小さい（$p^{o_0(p)}$ が $m$ 程度以下）素数。小さい $e$ で衝突が起き、失う分 $a/p^{o_0}$ が大きすぎて、損失に収まらない。ここでは、$S$ を使う：ヘッケ作用素で印を付けた素点の集合 $S$ について、長い行を取り除いたヤング図形 $c^S$ で評価する（定義の (3) の $S$）。印が a-place を尽くせば、$S$ の外の衝突は無くなる（\lean{IsFullMark.collisionSum_placesInducing_eq_zero}）。代わりに、源の保型形式を、ヘッケ作用素の像と $p^{j_p}$ 倍（$j_p = \lceil 2mfa/p\rceil$。\lean{collisionExponent}）の和に制限する。これが、定理~\ref{ub:thm:err} の部分加群 $S_p$ である。
+\end{itemize}
+
+\textbf{Lean での現れ方。}衝突に関わる定義を直接使う宣言は、次のとおりである（印 \texttt{snap-20261129-6}）。
+\begin{center}
+\small
+\begin{tabular}{llr>{\raggedright\arraybackslash}p{0.45\linewidth}}
+\toprule
+定義 & Lean & 使う宣言 & 現れる所 \\
+\midrule
+衝突 & \lean{IsCollision} & $9$ & 主張 3 とその補題、衝突の和の評価、例外的な素数の処理 \\
+衝突の和 & \lean{collisionSum} & $8$ & 主張 3、損失との比較、鎖の整除性、印を尽くすと $0$ になること \\
+整除性の下界 & \lean{divisibilityBound} & $6$ & 主張 3、持ち上げ一本の整除性（③′ を当てた形）、鎖の整除性 \\
+例外的な素数 & \lean{IsExceptional} & $16$ & 印と、ヘッケ作用素の議論 \\
+$j_p$ & \lean{collisionExponent} & $6$ & 源の部分加群の定義と、その評価 \\
+$o_0(p)$ & \lean{o₀} & $22$ & 衝突の条件、例外的な素数、印の付け方 \\
+\bottomrule
+\end{tabular}
+\end{center}
+使う宣言は、すべて上界の整除性の側（フォルダ \src{New/UpperBound/Divisibility} と、定義のある \src{New/UpperBound/Size}）にある。\textbf{衝突は、長い行があることから起きる現象なので、下界には現れない}（下界の持ち上げには短い行しか無い）。大きさの側（①、$s_\infty$）にも現れない。
 
 \begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:claim4}
 次数 $l = (l_\tau)$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすとする。共役がすべて $\exp(fmb/k)$ 以下の数 $t \ne 0$ があって、すべての素数 $p$ と埋め込み $\mathbb{C} \to \mathbb{C}_p$ について、$\tau$ の変数について合わせて $l_\tau$ 階の jet で
@@ -2443,16 +2513,7 @@ $p$、$j$（$j < m$）、$S \subset \Phi$ について、$n = n_{j+1}$ として
 \end{remark}
 
 整除性の側の要は、定理「衝突だけが失う」である。ヤング図形の言葉を、重さの言葉に書き直す。
-\begin{definition}[衝突と、その和、\lean{IsCollision}、\lean{collisionSum}]
-$S \subset \Phi$ について、組 $(\tau, e)$ が \textbf{$S$ の外の衝突}（\lean{IsCollision}、\src{UpperBound/Size/ShortColumns.lean:125}）とは
-\[
-  e \in I_p,\qquad \tau \in \Phi_a\setminus S,\qquad -p^e\tau \in \Phi_a\setminus S
-\]
-となること（$\tau$ も相手も、目印の外の a-place）。衝突の和（\lean{collisionSum}）は
-\[
-  \mathrm{collisionSum}_p(S) = \sum_{(\tau, e):\ S\ \text{の外の衝突}} \frac{a}{p^e}.
-\]
-\end{definition}
+衝突（$\tau$ も、相手の素点 $-p^e\tau$ も a-place であること）と、衝突の和 $\mathrm{collisionSum}_p(S)$ は、定義~\ref{def:collision} で定義した。衝突が何で、いつ起き、どう扱うかの説明も、そこ（\ref{sec:fourclaims}）にある。
 
 \begin{definition}[素数の和の局所部分と利得、\lean{localPrimeSum}、\lean{gain}]
 $y \ge 0$、$\sigma\in\Phi$ について（\lean{localPrimeSum}、\lean{gain}、\src{ShortColumns.lean}）
