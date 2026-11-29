@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contract_graph import contracted  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {
@@ -61,7 +61,7 @@ def short(n):
 
 def main():
     for ed in sys.argv[1:] or ["grh", "grh-compact"]:
-        cf = CFG[ed]
+        cf = CFG[base(ed)]
         buf = []
 
         def print(*a):  # noqa: A001

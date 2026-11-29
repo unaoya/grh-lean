@@ -56,6 +56,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…` |
 | `rename_refs.py` | （標準出力。`--apply` で文書を書き換える） | 文書の `\lean{…}` の名前を、監視の差分の表（`renamed.tsv`）に沿って付け替える。決まらないものは候補を並べる。使い方：`<renamed.tsv> <文書.tex>… [--apply]` |
 | `names.json` | — | 呼び名の表：呼び名（`star`、`Aa`、`e1` など）→ 日本語の名前、宣言の名前、版ごとの違い。`depgraph.Graph.resolve` と `dg.py` が読む。宣言の名前が変わったら、ここだけ直す |
+| `rebuild_data.sh` | `data/<版>/` の集計の全部、`--html` で `report/index.html`・`ref.html` | 一つの版について、HTML の材料を全部作り直す。使い方：`sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]`。失敗した道具は最後に一覧で出る（記録は `data/<版>/rebuild.log`） |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |
 | `lib_inputs.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明が、決まった Lib のフォルダから直接使う定理（外部の入力）。例：② が使う L 値の Lib（`e2-lib-inputs`） |

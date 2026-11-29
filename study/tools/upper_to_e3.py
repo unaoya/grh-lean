@@ -21,7 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decl_graph import first_sentence  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from jet_estimates_graph import reduce_edges  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--title", default="上界の不等式から標準データの jet の評価へ")
     a = ap.parse_args()
     jobs = [(a.edition, dict(roots=a.roots, targets=a.targets))] if a.edition else \
-        [(ed, CFG[ed]) for ed in (a.eds or ["grh", "grh-compact"])]
+        [(ed, CFG[base(ed)]) for ed in (a.eds or ["grh", "grh-compact"])]
     for ed, cfg in jobs:
         buf = []
 

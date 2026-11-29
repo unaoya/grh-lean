@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {"grh": ("CMLattice.exists_exponent_tsum", "Parameters.exists_hasNormalForm"),
@@ -29,7 +29,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        one, multi = (g.resolve(x) for x in CFG[ed])
+        one, multi = (g.resolve(x) for x in CFG[base(ed)])
         lines = lambda n: int(g.decls[n]["end_line"]) - int(g.decls[n]["line"]) + 1 if g.decls[n].get("end_line") else 0
         Cone = g.closure([one])
         Cm = g.closure([multi], stop={one})

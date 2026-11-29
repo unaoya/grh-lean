@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from jet_to_bounds import HEADS, short  # noqa: E402
 
 MODULES = {
@@ -29,12 +29,12 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        heads = {lab: g.resolve(h) for lab, h, _ in HEADS[ed]}
+        heads = {lab: g.resolve(h) for lab, h, _ in HEADS[base(ed)]}
         full = {lab: g.closure([h]) for lab, h in heads.items()}
         newcl = {lab: g.closure([h], ban={n for n in full[lab] if not g.is_new(n)}) for lab, h in heads.items()}
         print(f"## {ed}\n")
         rows = []
-        for m in MODULES[ed]:
+        for m in MODULES[base(ed)]:
             for n in sorted(x for x in g.nodes if g.module(x) == m and g.decls[x]["kind"] in ("thm", "def")):
                 rows.append([f"`{short(n)}`", f"{m.removeprefix('New.')}:{g.decls[n]['line']}", g.decls[n]["kind"],
                              "".join(lab for lab in heads if n in full[lab]) or "—"])

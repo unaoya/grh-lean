@@ -12,6 +12,8 @@ import builtins
 import os
 import sys
 
+ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contract_graph import contracted  # noqa: E402
 from depgraph import Graph, md_table  # noqa: E402
@@ -47,7 +49,7 @@ def main():
     def print(*a):  # noqa: A001
         builtins.print(*a)
         buf.append(" ".join(str(x) for x in a))
-    g = Graph("grh", drop_shared_proofs=True)
+    g = Graph(ED, drop_shared_proofs=True)
     nodes = [(lab, k, g.resolve(n)) for lab, k, n in NODES]
     e1, e3 = nodes[0][2], nodes[1][2]
     sc = g.resolve(SCALE)
@@ -75,7 +77,7 @@ def main():
         print(f"  class {ids[n]} k{COLORS[k][0]}")
     print("```\n")
     print("図：選んだ宣言だけを残し、間を飛ばした依存。色は、灰：目標、赤：① だけが使う、青：③ だけが使う、黄：共通の土台。\n")
-    open(os.path.join(ROOT_DIR, "study", "data", "grh", "theta-links.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
+    open(os.path.join(ROOT_DIR, "study", "data", ED, "theta-links.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
 
 
 if __name__ == "__main__":

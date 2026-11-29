@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decl_graph import first_sentence  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from young_diagram import KEYS  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -99,14 +99,14 @@ def main():
                        [[f"`{f.removeprefix('New.')}`", k, tot[f], f"{100 * k / tot[f]:.0f}%"] for f, k in c2.most_common(30)]) + "\n")
         # 3. 具体的な持ち上げ
         keys = []
-        for lab, name in KEYS[ed]:
+        for lab, name in KEYS[base(ed)]:
             try:
                 keys.append((lab, g.resolve(name)))
             except KeyError:
                 pass
         kcl = {x: g.closure([x]) for _, x in keys}
         rows = []
-        for lab, name in INSTANCES[ed]:
+        for lab, name in INSTANCES[base(ed)]:
             x = g.resolve(name)
             rows.append([lab, f"`{short(x)}`", loc(x), len([y for y in us.get(x, ()) if g.is_new(y)]),
                          len({y for y in anc([x]) if g.is_new(y)}),

@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
@@ -27,9 +27,9 @@ LOWER = {"grh": ["New.Data.integral_forms_long"], "grh-compact": ["Data.integral
 def main():
     for ed in sys.argv[1:] or ["grh", "grh-compact"]:
         g = Graph(ed)
-        star = g.resolve(STAR[ed])
-        up = [g.resolve(x) for x in UPPER[ed]]
-        lo = [g.resolve(x) for x in LOWER[ed]]
+        star = g.resolve(STAR[base(ed)])
+        up = [g.resolve(x) for x in UPPER[base(ed)]]
+        lo = [g.resolve(x) for x in LOWER[base(ed)]]
         U, L = g.closure(up), g.closure(lo)
         print(f"## {ed}\n")
         print(f"主不等式 `{star}`（{g.module(star)}）。上界の根：" + "、".join(f"`{x}`" for x in up)

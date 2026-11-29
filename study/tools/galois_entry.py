@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decl_graph import first_sentence  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from young_diagram import KEYS  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -42,7 +42,7 @@ def main():
         g = Graph(ed, drop_shared_proofs=True)
         print(f"## {ed}：ガロア表現はどこから入るか\n")
         rows = []
-        for lab, name in KEYS[ed]:
+        for lab, name in KEYS[base(ed)]:
             try:
                 r = g.resolve(name)
             except KeyError:
@@ -51,7 +51,7 @@ def main():
             rows.append([lab, f"`{short(r)}`"] + [sum(1 for x in c if g.module(x).startswith(p)) for _, p in GROUPS])
         print("### 主な部品の閉包に入る宣言の数\n")
         print(md_table(["部品", "宣言"] + [l for l, _ in GROUPS], rows) + "\n")
-        C = g.resolve(LOWER[ed])
+        C = g.resolve(LOWER[base(ed)])
         cc = g.closure([C])
         cong = {x for x in cc if g.module(x).startswith(CONG)}
         ent = sorted({(x, y) for x in cc if g.is_new(x) and not g.module(x).startswith(CONG)

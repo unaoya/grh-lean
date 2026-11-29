@@ -19,7 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decl_graph import first_sentence  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from jet_estimates_graph import reduce_edges  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -41,7 +41,7 @@ def main():
     for ed in sys.argv[1:] or ["grh", "grh-compact"]:
         g = Graph(ed, drop_shared_proofs=True)
         us = g.users()
-        multi_name, def_names, heads = CFG[ed]
+        multi_name, def_names, heads = CFG[base(ed)]
         multi = g.resolve(multi_name)
         defs = [g.resolve(d) for d in def_names]
         nf = {multi, *defs}

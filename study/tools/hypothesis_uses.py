@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HYP = [("d ≡ 7 (mod 8)", "PrimeSevenModEight.mod_eight"), ("Λ は O_K で安定", "CMLattice.mul_mem_of_quadInt"),
@@ -41,7 +41,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        root_name, keys = CFG[ed]
+        root_name, keys = CFG[base(ed)]
         root = g.resolve(root_name)
         C = g.closure([root])
         print(f"## {ed}：一変数の正規形 `{short(root)}` の仮定の使われ方\n")

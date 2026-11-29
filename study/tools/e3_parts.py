@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {
@@ -34,7 +34,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        c = CFG[ed]
+        c = CFG[base(ed)]
         head, multi = g.resolve(c["head"]), g.resolve(c["multi"])
         lines = lambda n: int(g.decls[n]["end_line"]) - int(g.decls[n]["line"]) + 1 if g.decls[n].get("end_line") else 0
 

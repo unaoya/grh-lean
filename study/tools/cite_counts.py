@@ -183,15 +183,19 @@ def main(pre, out_md, out_json):
         w(f"- 距離 {d}：" + "、".join(f"`{f}`" for f in sorted(fdist, key=lambda f: -fcount[f]) if fdist[f] == d))
     w("")
     # 4. 背骨：根から、閉包の一番大きい子をたどり、各段で新しく加わる宣言を出す
+    memo = {}
+
     def clos(r):
-        seen, st = {r}, [r]
-        while st:
-            x = st.pop()
-            for y in succ[x]:
-                if y not in seen:
-                    seen.add(y)
-                    st.append(y)
-        return seen
+        if r not in memo:
+            seen, st = {r}, [r]
+            while st:
+                x = st.pop()
+                for y in succ[x]:
+                    if y not in seen:
+                        seen.add(y)
+                        st.append(y)
+            memo[r] = seen
+        return memo[r]
     w("## 4. 背骨：根から、閉包の一番大きい子をたどる\n")
     w("各段の「新しく加わる」は、その宣言の閉包から、一つ下の段（閉包の一番大きい子）の閉包を引いたもの。"
       "その段の証明が、主な材料のほかに新しく持ち込むもの。\n")
@@ -203,7 +207,8 @@ def main(pre, out_md, out_json):
         kids = sorted(succ[cur], key=lambda x: -len(clos(x)))
         main_kid = kids[0] if kids else None
         mc = clos(main_kid) if main_kid else set()
-        if not main_kid or len(mc) < 0.5 * len(cc):
+        # 輪（互いに使い合う宣言）に入ると同じ所を回り続けるので、一度通った宣言に戻ったら止める
+        if not main_kid or len(mc) < 0.5 * len(cc) or main_kid in {r[0] for r in rows_md} or main_kid == cur:
             rows_md.append((cur, len(cc), None, cc - {cur}))
             break
         rows_md.append((cur, len(cc), main_kid, cc - mc - {cur}))

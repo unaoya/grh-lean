@@ -1,0 +1,150 @@
+## grh-snapshot：一変数の正規形（命題 6）
+
+根 `New.CMLattice.exists_exponent_tsum`（New.Derivatives.FormalGroup.Exponent:718）。閉包：New の宣言 62（定理 56、行数の合計 948）、Lib の宣言 740、New のモジュール：`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`。
+
+（辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
+
+```mermaid
+flowchart TD
+  subgraph s0["Exponent：準備"]
+    d23["congruencePart_eq_smul_X_pow_add"]
+    d24["congruenceTail"]
+    d25["integralCoeffSeries"]
+    d26["leastFlatDegree"]
+    d28["norm_piPrime_mul_pow_leastFlatDegree_div"]
+    d29["norm_piPrime_pow_div_le"]
+  end
+  subgraph s1["Exponent：Step 1: averaging"]
+    d7["exists_rescale_theta_eq_mul_expSubst"]
+    d14["expSubst_negLogThetaPart_sub_mem"]
+    d15["exponentSeries"]
+    d16["negLogThetaPart"]
+  end
+  subgraph s2["Exponent：Step 2: the functional equation"]
+    d1["exists_congruencePart_eq_smul_formalParam_pow_add"]
+    d5["exists_functional_equation_exponentSeries"]
+    d12["exists_smul_negLogThetaPart_sub_rescale_eq"]
+    d13["exists_smul_rescale_negLogThetaPart_sub_rescale_eq"]
+  end
+  subgraph s3["Exponent：Step 3: solving the functional equation"]
+    d10["exists_seriesToCp_eq_exponentSeries_of_inert"]
+    d11["exists_seriesToCp_eq_exponentSeries_of_ramified"]
+    d30["reducePiPrime"]
+  end
+  subgraph s4["Exponent：Step 4: the unit"]
+    d2["exists_eq_exponentSeries_dvd_sub_tsum_of_inert"]
+    d3["exists_exponentSeries_tsum_of_ramified"]
+    d4[["exists_exponent_tsum"]]
+    d17["norm_coeff_exponentSeries_eq_one"]
+  end
+  subgraph s5["FrobeniusCongruence：The Frobenius congruence for `θ`"]
+    d6["exists_negLogTheta_frobenius_congruence"]
+    d8["exists_rescale_theta_eq_pow_mul_aeval"]
+    d9["exists_rescale_theta_eq_pow_mul_one_add_smul"]
+    d20["norm_coeff_smul_negLogTheta_sub_rescale_le"]
+    d22["norm_piPrime_mul_coeff_negLogTheta_le_one"]
+    d27["norm_piPrime_le_norm_natCast"]
+  end
+  subgraph s6["FrobeniusCongruence：The coefficient of `z ^ (p - 1)` in `x` at an inert prime"]
+    d0["derivative_pow_mul_derivative_taylorVia_translatedX"]
+    d18["norm_coeff_pow_taylorVia_translatedX_lt_one"]
+    d19["norm_coeff_pow_taylorVia_translatedX_recursion_lt_one"]
+    d21["norm_coeff_taylorVia_translatedX_eq_one"]
+  end
+  d1 --> d23
+  d2 --> d10
+  d2 --> d17
+  d2 --> d30
+  d3 --> d11
+  d3 --> d30
+  d4 --> d2
+  d4 --> d3
+  d4 --> d7
+  d5 --> d13
+  d5 --> d15
+  d5 --> d28
+  d6 --> d9
+  d7 --> d14
+  d7 --> d15
+  d9 --> d8
+  d9 --> d20
+  d10 --> d5
+  d10 --> d25
+  d10 --> d29
+  d11 --> d5
+  d11 --> d25
+  d11 --> d29
+  d12 --> d1
+  d12 --> d6
+  d12 --> d16
+  d12 --> d26
+  d13 --> d12
+  d14 --> d16
+  d15 --> d16
+  d17 --> d15
+  d17 --> d21
+  d18 --> d19
+  d19 --> d0
+  d20 --> d22
+  d21 --> d18
+  d22 --> d27
+  d23 --> d24
+  d28 --> d26
+```
+
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理（合わせて 31 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+
+| 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
+|---|---:|---:|---:|---:|
+| `leastFlatDegree` | Derivatives.FormalGroup.Exponent:54 | def | 3 | The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and `p + 1` if `p` is inert. |
+| `congruenceTail` | Derivatives.FormalGroup.Exponent:61 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
+| `congruencePart_eq_smul_X_pow_add` | Derivatives.FormalGroup.Exponent:66 | thm | 23 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
+| `integralCoeffSeries` | Derivatives.FormalGroup.Exponent:96 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
+| `norm_piPrime_mul_pow_leastFlatDegree_div` | Derivatives.FormalGroup.Exponent:159 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
+| `norm_piPrime_pow_div_le` | Derivatives.FormalGroup.Exponent:184 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
+| `negLogThetaPart` | Derivatives.FormalGroup.Exponent:209 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
+| `exponentSeries` | Derivatives.FormalGroup.Exponent:215 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `expSubst_negLogThetaPart_sub_mem` | Derivatives.FormalGroup.Exponent:224 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `exists_rescale_theta_eq_mul_expSubst` | Derivatives.FormalGroup.Exponent:257 | thm | 17 | Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. |
+| `exists_congruencePart_eq_smul_formalParam_pow_add` | Derivatives.FormalGroup.Exponent:277 | thm | 20 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
+| `exists_smul_negLogThetaPart_sub_rescale_eq` | Derivatives.FormalGroup.Exponent:298 | thm | 33 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `exists_smul_rescale_negLogThetaPart_sub_rescale_eq` | Derivatives.FormalGroup.Exponent:332 | thm | 34 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exists_functional_equation_exponentSeries` | Derivatives.FormalGroup.Exponent:367 | thm | 42 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `exists_seriesToCp_eq_exponentSeries_of_inert` | Derivatives.FormalGroup.Exponent:439 | thm | 25 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
+| `exists_seriesToCp_eq_exponentSeries_of_ramified` | Derivatives.FormalGroup.Exponent:465 | thm | 48 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `reducePiPrime` | Derivatives.FormalGroup.Exponent:519 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `norm_coeff_exponentSeries_eq_one` | Derivatives.FormalGroup.Exponent:588 | thm | 26 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and `p` a prime that is inert there. |
+| `exists_eq_exponentSeries_dvd_sub_tsum_of_inert` | Derivatives.FormalGroup.Exponent:643 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
+| `exists_exponentSeries_tsum_of_ramified` | Derivatives.FormalGroup.Exponent:682 | thm | 35 | The exponent modulo `π_p` at the ramified prime. |
+| `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:718 | thm | 55 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
+| `norm_piPrime_le_norm_natCast` | Derivatives.FormalGroup.FrobeniusCongruence:109 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
+| `exists_rescale_theta_eq_pow_mul_aeval` | Derivatives.FormalGroup.FrobeniusCongruence:147 | thm | 24 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:172 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:201 | thm | 23 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `exists_rescale_theta_eq_pow_mul_one_add_smul` | Derivatives.FormalGroup.FrobeniusCongruence:225 | thm | 33 | The Frobenius congruence. |
+| `exists_negLogTheta_frobenius_congruence` | Derivatives.FormalGroup.FrobeniusCongruence:259 | thm | 20 | The logarithm of the Frobenius congruence. |
+| `derivative_pow_mul_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:324 | thm | 17 | `(xⁿ x')' = (4 n + 6) xⁿ⁺² + (n + 1) a₁² xⁿ⁺¹ + (4 n + 2) xⁿ` for the Taylor series `x` of `℘(z + t) - ℘(t)`, with coefficients mapped to `K` by `ι`. |
+| `norm_coeff_pow_taylorVia_translatedX_recursion_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:347 | thm | 21 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
+| `norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:380 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
+| `norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:417 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
+
+Lib の入り口：New の宣言が直接使う Lib の宣言 117。フォルダごと：`Lib.CM.FormalGroup`（37）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（18）、`Lib.CM.Integrality`（17）、`Lib.General.NumberTheory`（10）、`Lib.Cohomology.Etale`（3）、`Lib.General.Analysis`（1）、`Lib.CM.GoodReduction`（1）
+
+| よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
+|---|---:|---:|
+| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 7 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:129 | 7 |
+| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:301 | 6 |
+| `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:291 | 4 |
+| `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:301 | 4 |
+| `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
+| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:919 | 3 |
+| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:265 | 3 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:432 | 3 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:86 | 3 |
+| `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:168 | 3 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 2 |
+| `piPrime_ne_zero` | Lib.CM.FormalGroup.PrimeNotation:269 | 2 |
+| `constantCoeff_smul_sub_rescale` | Lib.General.Algebra.SeriesBounds:137 | 2 |
+

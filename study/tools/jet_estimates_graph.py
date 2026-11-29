@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 from jet_to_bounds import HEADS, short  # noqa: E402
 
 
@@ -40,7 +40,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        heads = [(lab, g.resolve(h), what) for lab, h, what in HEADS[ed]]
+        heads = [(lab, g.resolve(h), what) for lab, h, what in HEADS[base(ed)]]
         hcl = {lab: g.closure([h]) for lab, h, _ in heads}
         print(f"## {ed}\n")
         print("（辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。モジュール名は `New.` を省く。）\n")

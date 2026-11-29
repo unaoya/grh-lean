@@ -38,6 +38,11 @@ def name_for(entry, edition):
     return entry.get("editions", {}).get(edition, entry["name"])
 
 
+def base(edition):
+    """版ごとの設定（NODES["grh"] など）を引くときの鍵。grh をもとにした写し（grh-snapshot など）は "grh" の設定を使う。"""
+    return "grh-compact" if edition.startswith("grh-compact") else "grh"
+
+
 class Graph:
     """一つの版の、宣言の依存グラフ。succ[x] は x が使う宣言の集合。"""
 
@@ -63,15 +68,15 @@ class Graph:
         # どの版の名前からでも、この版の名前に直せるようにする
         self._alias = {}
         for alias, e in self.names.items():
-            here = name_for(e, edition)
-            for k in [alias, e["name"], *e.get("editions", {}).values()]:
-                if k:
-                    self._alias.setdefault(k, here)
+            known = [x for x in [name_for(e, edition), e["name"], *e.get("editions", {}).values()] if x]
+            here = next((x for x in known if x in self.nodes), known[0] if known else "")
+            for k in [alias, *known, *(x.removeprefix("New.") for x in known), *(x.split(".")[-1] for x in known)]:
+                self._alias.setdefault(k, here)
 
     def label(self, n):
         """呼び名の表にあれば、その日本語の名前。"""
         for e in self.names.values():
-            if name_for(e, self.edition) == n and e.get("label"):
+            if e.get("label") and n in (e["name"], *e.get("editions", {}).values()):
                 return e["label"]
         return ""
 
@@ -225,8 +230,9 @@ class Graph:
     # ---- 名前 ----
     def resolve(self, name):
         """New. の有無を問わず名前を解決する。名前空間を省いた名前でも、末尾が一致する宣言が一つならそれ。決まらなければ候補を挙げて止まる。"""
-        if name in self._alias and self._alias[name] in self.nodes:
-            return self._alias[name]
+        for c in (name, "New." + name):
+            if c in self._alias and self._alias[c] in self.nodes:
+                return self._alias[c]
         for c in (name, "New." + name, name.removeprefix("New.")):
             if c in self.nodes:
                 return c

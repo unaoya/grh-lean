@@ -28,6 +28,8 @@ import json
 import os
 import sys
 
+ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from depgraph import Graph  # noqa: E402
 from key_map import PARTS6  # noqa: E402
@@ -36,10 +38,10 @@ STUDY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
-    g = Graph("grh", drop_shared_proofs=True)
+    g = Graph(ED, drop_shared_proofs=True)
     C = g.closure([g.resolve("New.star_inequality")])
     users = g.users()
-    dom = {r["name"]: r["new_idom"] for r in csv.DictReader(open(os.path.join(STUDY, "data", "grh", "decls.domtree.tsv"), encoding="utf-8"), delimiter="\t")}
+    dom = {r["name"]: r["new_idom"] for r in csv.DictReader(open(os.path.join(STUDY, "data", ED, "decls.domtree.tsv"), encoding="utf-8"), delimiter="\t")}
     label = {pid: lab for pid, lab, _, _ in PARTS6}
 
     def part(x):
@@ -239,7 +241,7 @@ def main():
                     "back_all": [{"from": a, "to": b, "n": n_} for n_, a, b in back_all[:25]], "n_back_all": len(back_all),
                     "back_all_total": sum(n_ for n_, _, _ in back_all), "total_all": sum(EA.values())},
     }
-    path = os.path.join(STUDY, "data", "grh", "borders.json")
+    path = os.path.join(STUDY, "data", ED, "borders.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote", path)
     for p in parts_out:

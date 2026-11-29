@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deduction_layer import LOWER, STAR, UPPER  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 
 def lines(g, n):
@@ -25,9 +25,9 @@ def lines(g, n):
 def main():
     for ed in sys.argv[1:] or ["grh", "grh-compact"]:
         g = Graph(ed, drop_shared_proofs=True)
-        star = g.resolve(STAR[ed])
-        up = [g.resolve(x) for x in UPPER[ed]]
-        lo = [g.resolve(x) for x in LOWER[ed]]
+        star = g.resolve(STAR[base(ed)])
+        up = [g.resolve(x) for x in UPPER[base(ed)]]
+        lo = [g.resolve(x) for x in LOWER[base(ed)]]
         UL = g.closure(up) | g.closure(lo)
         rows = []
         for y in sorted(g.succ[star]):

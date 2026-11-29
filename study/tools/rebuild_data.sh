@@ -1,0 +1,88 @@
+#!/bin/sh
+# 一つの版について、HTML の材料（study/data/<版>/ の集計）を全部作り直す。読むだけ（study/data と study/report にだけ書く）。
+#
+# 使い方（リポジトリの直下で）：sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]
+# 例：sh study/tools/rebuild_data.sh grh-snapshot grh-snapshot --lean --html
+#   <版>          study/data/<版>/ の名前（grh、grh-snapshot など）
+#   <版のフォルダ>  Lake のプロジェクトのフォルダ（ビルド済みであること）
+#   --lean        Lean から取り出す所（宣言の表、choose の表）もやり直す。数分かかる
+#   --html        最後に study/report/index.html と ref.html を作る
+# 失敗した道具は止めずに先へ進み、最後に一覧を出す（記録は study/data/<版>/rebuild.log）。
+ED="$1"; DIR="$2"; shift 2
+LEAN=0; HTML=0
+for a in "$@"; do [ "$a" = "--lean" ] && LEAN=1; [ "$a" = "--html" ] && HTML=1; done
+T=study/tools; D=study/data/$ED; PRE=$D/decls
+mkdir -p "$D"
+LOG=$D/rebuild.log; : > "$LOG"; FAIL=""
+run() { name="$1"; shift; echo "== $name" >> "$LOG"; if "$@" >> "$LOG" 2>&1; then :; else FAIL="$FAIL $name"; echo "FAILED: $name"; fi; }
+PY="python3 -I"
+
+if [ "$LEAN" = 1 ]; then
+  [ -f "$D/module-list.txt" ] || cp study/data/grh/module-list.txt "$D/module-list.txt"
+  ( cd "$DIR" && lake env lean --run ../$T/dump_decls.lean ../$D/module-list.txt ../$PRE ) >> "$LOG" 2>&1 || FAIL="$FAIL dump_decls"
+  ( cd "$DIR" && lake env lean --run ../$T/choose_uses.lean ../$D/module-list.txt ../$PRE.choose.tsv ) >> "$LOG" 2>&1 || FAIL="$FAIL choose_uses"
+  # choose される存在定理の証明が構成的か（定理と定義の名前の一覧は、choose の表から作る）
+  C=study/data/choose
+  tail -n +2 $PRE.choose.tsv | cut -f3 | sort -u > $C/theorems-$ED.txt
+  tail -n +2 $PRE.choose.tsv | cut -f1 | sort -u > $C/defs-$ED.txt
+  ( cd "$DIR" && lake env lean --run ../$T/choose_witness.lean ../$D/module-list.txt ../$C/theorems-$ED.txt ../$C/defs-$ED.txt ../$C/witness-$ED.tsv ) >> "$LOG" 2>&1 || FAIL="$FAIL choose_witness"
+fi
+
+A1=New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
+A2=New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize
+A4=New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff
+UP=New.Data.span_short_integralRamified_eq_top,New.Data.indexLe_normalizedPoincare,New.Data.enough_forms
+LO=New.Data.integral_forms_long
+
+# 宣言の表の集計（接頭辞を受け取る道具）
+run summarize_decls $PY $T/summarize_decls.py $PRE $D/summary.md
+run cite_counts     $PY $T/cite_counts.py $PRE $D/cites.md $D/topdown.json
+run deps_levels     $PY $T/deps_levels.py $PRE $D/deps-levels.md $D/deps-levels.json
+run folder_order    $PY $T/folder_order.py $PRE $D/folder-order.md $D/folder-order.json
+run graph_new       $PY $T/graph_new.py $PRE $D/new-graph.md
+run star_structure  $PY $T/star_structure.py $D $DIR/src $D/star-structure.md $D/star-structure.json
+run branch_layout   $PY $T/branch_layout.py $D $D/branch-layout.md $D/branch-layout.json
+run edge_kinds      $PY $T/edge_kinds.py $D $D/edge-kinds.md $D/edge-kinds.json
+run bound_comp      $PY $T/bound_composition.py $D 全部 $UP $LO $D/bound-composition.md
+run bound_comp_def  $PY $T/bound_composition.py $D 定義の中の定理を除く $UP $LO $D/bound-composition-def.md
+run slice           $PY $T/slice_report.py $D New.TwistedLattice New.TwistedLattice.CovolumeLe,New.TwistedLattice.IndexLe,New.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long,New.Data.span_short_integralRamified_eq_top $D/slice-twisted-lattice.md
+echo "== main-term-frontier" >> "$LOG"
+$PY $T/common_frontier.py $D 全部 Data.weylNormSq_compositeLift_le,Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum Data.heightLe_inv_ratio new > $D/main-term-frontier.md 2>> "$LOG" || FAIL="$FAIL main-term-frontier"
+
+# 版の名前を受け取る道具
+for t in contract_graph deduction_layer e1_layers e3_parts galois_entry hypothesis_uses jet_estimates_graph jet_to_bounds \
+         nf_multi_inputs nf_to_estimate normal_form_users size_vs_div theta_lift upper_to_e3 young_diagram dictionary_structure \
+         borders key_map dictionary_parts e3_lib_inputs theta_links; do
+  run $t $PY $T/$t.py $ED
+done
+
+# 一つの宣言の証明の図と部品（題つき）
+HIDE='--hide New.Reduction.Data --hide New.Derivatives.Field --theorems-only'
+run e1-proof $PY $T/decl_graph.py $ED $A1 e1-proof --title '① の証明（New の部分）' --min-lines 15 $HIDE
+run e1-parts $PY $T/decl_parts.py $ED $A1 e1-parts --title '① アルキメデス的な jet の大きさの部品' --expand norm_jet_le_of_isVacuumCombination norm_jet_translate_le exists_isJetConjugation IsJetConjugation.norm_map_intVacuum_le hasConjugateGrowth_schurCoeffPoly
+run e2-proof $PY $T/decl_graph.py $ED $A2 e2-proof --title '② の証明（New の部分）' --min-lines 25 $HIDE
+run e2-parts $PY $T/decl_parts.py $ED $A2 e2-parts --title '② 大きさ＝L 値の部品' --expand exists_log_norm_inner_trivialLift_eq CriticalPair.exists_norm_map_inner_trivialLift_eq_mul
+run e4-proof $PY $T/decl_graph.py $ED $A4 e4-proof --title '④ の証明（New の部分）' --min-lines 30 $HIDE
+run e4-parts $PY $T/decl_parts.py $ED $A4 e4-parts --title '④ 鋭さの部品' --expand leastValLE_twelve exists_le_norm_coeff_indicatorDatum
+run e2-lib   $PY $T/lib_inputs.py $ED $A2 e2-lib-inputs --prefix Lib.SiegelWeil Lib.ClassField.HeckeL Lib.DiscreteSeries Lib.Adelic.AutomorphicForms Lib.Weil.CompactLift.RallisFormula --title '② が使う L 値・保型形式の Lib の定理'
+run nf-one   $PY $T/decl_graph.py $ED CMLattice.exists_exponent_tsum normal-form-proof --title '一変数の正規形（命題 6）' --min-lines 15
+run nf-multi $PY $T/decl_graph.py $ED Parameters.exists_hasNormalForm nf-multi --title '一変数から多変数へ（定理 5）' --stop CMLattice.exists_exponent_tsum --min-lines 15
+run count    $PY $T/decl_graph.py $ED Parameters.norm_jet_minorProd_le_of_hasNormalForm count-proof --title '勘定（正規形 ⇒ jet の付値）' --min-lines 15 --hide New.Reduction.Data --theorems-only
+run jetnf    $PY $T/decl_graph.py $ED Parameters.exists_hasNormalForm_jetSeries jetseries-nf --title '標準データのテータ級数は正規形を持つ' --stop Parameters.exists_hasNormalForm --min-lines 25 --hide New.Reduction.Data --hide New.Derivatives.Field --theorems-only
+run dict     $PY $T/decl_graph.py $ED Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul dictionary-proof --title '辞書（標準データのテータ級数 = θ の積 × 整な級数）' --min-lines 25 --hide New.Reduction.Data --hide New.Derivatives.Field --theorems-only
+
+# 四つの評価の、依存グラフの形
+echo "== jet-estimates-shape" >> "$LOG"
+$PY $T/dg.py $ED shape e1 e2 nf e3 e3p e4 > study/data/jet-estimates-shape-$ED.md 2>> "$LOG" || FAIL="$FAIL jet-estimates-shape"
+[ -f study/data/choose/witness-$ED.tsv ] && run choose_summary $PY $T/choose_summary.py $ED
+
+# 根から目標への橋
+run up-e1 $PY $T/upper_to_e3.py --edition $ED --roots New.Data.span_short_integralRamified_eq_top --targets $A1 --out upper-to-e1 --title '上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ'
+run lo-e1 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A1 --out lower-to-e1 --title '下界 C から ①（アルキメデス的な jet の大きさ）へ'
+run lo-e2 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A2 --out lower-to-e2 --title '下界 C から ②（大きさ＝L 値）へ'
+run lo-e4 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A4 --out lower-to-e4 --title '下界 C から ④（鋭さ）へ'
+
+if [ "$HTML" = 1 ]; then
+  run html $PY $T/build_html_combined.py --edition $ED
+fi
+echo "失敗した道具：${FAIL:- なし}"

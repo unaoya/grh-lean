@@ -16,6 +16,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from depgraph import base  # noqa: E402
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from summarize_decls import read_tsv, fold_parents  # noqa: E402
 
@@ -217,7 +220,7 @@ def main(datadir, outdir):
         steps_md=rd("data", "parts", f"steps-{ed}-def.md"),
         frontier_md=rd("data", ed, "main-term-frontier.md"),
         bounds_md=rd("data", ed, "bound-composition.md"),
-        bounds2_md=rd("data", ed, "bound-composition-def.md" if ed == "grh" else "bound-composition-hyp.md"),
+        bounds2_md=rd("data", ed, "bound-composition-def.md" if not ed.startswith("grh-compact") else "bound-composition-hyp.md"),
         fp_md=rd("data", "editions", "fingerprints-compare.md"),
         jetshape_md=rd("data", f"jet-estimates-shape-{ed}.md"),
         moved_md=rd("notes", "code-analysis.md"),

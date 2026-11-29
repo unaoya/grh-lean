@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
@@ -64,7 +64,7 @@ def main():
         lab_of = None
         for view in VIEWS:
             g = Graph(ed, view=view, drop_shared_proofs=(view == "全部"))
-            nodes = [(lab, g.resolve(n)) for lab, n in NODES[ed]]
+            nodes = [(lab, g.resolve(n)) for lab, n in NODES[base(ed)]]
             lab_of = {n: lab for lab, n in nodes}
             res[view] = contracted(g, nodes)
         allE = sorted(set().union(*res.values()), key=lambda e: (lab_of[e[0]], lab_of[e[1]]))
@@ -72,9 +72,9 @@ def main():
         print(md_table(["から", "へ"] + VIEWS, rows) + "\n")
         print("（「全部」は共有の補助の証明 `_proof_N` だけを通る辺も除いた見方。ほかの二つは depgraph の view の定義どおり。）\n")
         for view in VIEWS:
-            ids = {n: f"n{i}" for i, (_, n) in enumerate(NODES[ed])}
+            ids = {n: f"n{i}" for i, (_, n) in enumerate(NODES[base(ed)])}
             g = Graph(ed)
-            nodes = [(lab, g.resolve(n)) for lab, n in NODES[ed]]
+            nodes = [(lab, g.resolve(n)) for lab, n in NODES[base(ed)]]
             idm = {n: f"n{i}" for i, (_, n) in enumerate(nodes)}
             print(f"### 見方：{view}\n")
             print("```mermaid\nflowchart TD")

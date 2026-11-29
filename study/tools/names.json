@@ -382,5 +382,21 @@
  "thetaKernel": {
   "label": "",
   "name": "New.thetaKernel"
+ },
+ "vacuumScaleExists": {
+  "label": "整な真空の尺度の存在",
+  "name": "New.Parameters.vacuumBoundConst_spec",
+  "editions": {
+   "grh": "New.Parameters.exists_mul_vacElem_integral_bounded"
+  },
+  "note": "置き換えの候補：torsionValueBound、vacuumBoundConst_spec"
+ },
+ "trivialLiftLValue": {
+  "label": "ひねらない持ち上げのノルムと L 値",
+  "name": "New.Data.trivialLiftLogConstant_spec",
+  "editions": {
+   "grh": "New.Data.exists_log_norm_inner_trivialLift_eq"
+  },
+  "note": "置き換えの候補：trivialLiftLogConstant、trivialLiftLogConstant_spec、trivialLiftVolumeFactor"
  }
 }

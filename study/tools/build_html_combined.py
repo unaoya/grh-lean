@@ -21,7 +21,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
-ED, P = "grh", "grh--"
+# 版：--edition <版> で変える（既定は grh）。P は節の id に付ける頭で、前のページとリンクが切れないよう変えない
+ED = sys.argv[sys.argv.index("--edition") + 1] if "--edition" in sys.argv else "grh"
+P = "grh--"
 TITLE = "grh-lean 依存地図（grh）"
 DOC = "文書「主不等式の証明：テータ持ち上げを中心に」"
 PDF = "../notes/mainproof.pdf"  # study/report から見た場所。公開ページでも同じ並び（report/ と notes/）
@@ -594,6 +596,9 @@ def render(fname, layout, head, blobs, sections, scripts, labels, other):
                 out.append("<summary>" + h + "</summary>")
                 if sid == "overview":
                     rows = "".join(f"<tr><td>{n + 1}. {t}</td><td>{d}</td><td>{doc}</td></tr>" for n, (t, d, doc, _) in enumerate(parts_order))
+                    if ED != "grh":
+                        out.append(f'<div class="guide"><p><b>どの時点のコードか。</b>図と数は、grh 版をリファクタリングしている作業用の写しの、ある時点（データの名前 <code>{ED}</code>。印は <code>study/notes/refactor-handoff.md</code> の「今の状態」）から取り直した。'
+                                   '説明の文は、元の grh 版について書いたもののままで、まだ見直していない。文の中の宣言の名前や数が、図や表と食い違う所がある。</p></div>')
                     out.append(f'''<div class="guide"><p><b>このページの読み方。</b>数学の流れは、<a href="{PDF}">{DOC}</a>（<code>study/notes/mainproof.pdf</code>）に書いてある。
 このページは、Lean のコードの<b>依存の図と数</b>（どの宣言がどの宣言を使うか、閉包の大きさ、部品ごとの宣言の数）を置く。対象は grh 版だけ。見方は二つある。</p>
 <ul><li><b>鍵となる主張と、その依存</b>（部 2、部 3）：主不等式から下へ、鍵となる主張をたどる。一番下の主張（jet の評価）は証明の構造を、その間は、途中にある宣言の鎖を見る。</li>

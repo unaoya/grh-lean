@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deduction_layer import LOWER, UPPER  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 HEADS = {
     "grh": [("⓪", "New.Parameters.exists_hasNormalForm", "準備：正規形（フロベニウス合同）"),
@@ -44,7 +44,7 @@ def main():
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
         us = g.users()
-        heads = [(lab, g.resolve(h), what) for lab, h, what in HEADS[ed]]
+        heads = [(lab, g.resolve(h), what) for lab, h, what in HEADS[base(ed)]]
         hset = {h for _, h, _ in heads}
         # 各頂点を使う宣言（祖先）
         anc = {}
@@ -65,7 +65,7 @@ def main():
         print("#### 評価どうしの依存\n")
         hh = [[lab, "、".join(l2 for l2, h2, _ in heads if h2 != h and h2 in hcl[lab]) or "—"] for lab, h, _ in heads]
         print(md_table(["評価", "証明の中で使う評価"], hh) + "\n")
-        for side, roots in (("上界", UPPER[ed]), ("下界", LOWER[ed])):
+        for side, roots in (("上界", UPPER[base(ed)]), ("下界", LOWER[base(ed)])):
             rs = [g.resolve(r) for r in roots]
             C = g.closure(rs)
             used = [lab for lab, h, _ in heads if h in C]

@@ -25,6 +25,8 @@ import json
 import os
 import sys
 
+ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contract_graph import contracted  # noqa: E402
 from depgraph import Graph  # noqa: E402
@@ -101,14 +103,14 @@ ENTRY = [("C", "spanning"), ("C", "ds"), ("lift1", "spanning"), ("Aa", "spanning
 def first_sentence(g, n):
     from decl_graph import first_sentence as fs
     try:
-        return fs("grh", g.module(n), int(g.decls[n]["line"] or 0))
+        return fs(ED, g.module(n), int(g.decls[n]["line"] or 0))
     except Exception:
         return ""
 
 
 def main():
-    g = Graph("grh", drop_shared_proofs=True)
-    gv = Graph("grh", view="定義の中の定理を除く", drop_shared_proofs=True)
+    g = Graph(ED, drop_shared_proofs=True)
+    gv = Graph(ED, view="定義の中の定理を除く", drop_shared_proofs=True)
     keys, miss = [], []
     for kid, lab, name, grp, sec, note in KEYS:
         try:
@@ -218,7 +220,7 @@ def main():
                  for kid, lab, n, grp, sec, note in keys],
         "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "entries": entries, "parts6": parts6, "borders": borders,
     }
-    path = os.path.join(STUDY, "data", "grh", "key-map.json")
+    path = os.path.join(STUDY, "data", ED, "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote", path)
     print("主張", len(keys), "辺（簡約後）", len(red), "／", len(E))

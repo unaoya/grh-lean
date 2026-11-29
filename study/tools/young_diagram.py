@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from decl_graph import first_sentence  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DIAGRAM = {"grh": "New.Data.columnCount", "grh-compact": "Data.κ"}
@@ -72,7 +72,7 @@ def main():
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
         us = g.users()
-        dg = g.resolve(DIAGRAM[ed])
+        dg = g.resolve(DIAGRAM[base(ed)])
         theory = {n for n in g.nodes if g.module(n).startswith(THEORY)}
         print(f"## {ed}：ヤング図形の位置\n")
         print(f"図形そのもの：`{short(dg)}`（{g.module(dg)}:{g.decls[dg]['line']}）。{first_sentence(ed, g.module(dg), int(g.decls[dg]['line']))}\n")
@@ -113,7 +113,7 @@ def main():
         print(md_table(["フォルダ（New）", "図形に依存", "フォルダの宣言", "割合"], rows) + "\n")
         # 3. 主な部品
         rows = []
-        for lab, name in KEYS[ed]:
+        for lab, name in KEYS[base(ed)]:
             try:
                 x = g.resolve(name)
             except KeyError:

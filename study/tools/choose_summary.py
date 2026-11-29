@@ -26,7 +26,8 @@ HEAD = ["# choose で作る定義：選ばれる存在定理の証明は構成�
 def main():
     L = list(HEAD)
     J = {}
-    for ed in ["grh", "grh-compact"]:
+    # 版は引数で足せる（既定の二つに加える）。例：python3 -I study/tools/choose_summary.py grh-snapshot
+    for ed in ["grh", "grh-compact"] + [x for x in __import__("sys").argv[1:] if x not in ("grh", "grh-compact")]:
         decls, nodes, succ = edges("study/data/" + ed, "全部")
         W = {r["name"]: r for r in csv.DictReader(open(f"study/data/choose/witness-{ed}.tsv", encoding="utf-8"),
                                                    delimiter="\t", quoting=csv.QUOTE_NONE)}

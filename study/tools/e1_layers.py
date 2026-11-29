@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contract_graph import contracted  # noqa: E402
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base as cfg_key, Graph, md_table  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KINDS = {"組": "組み立て", "代": "代数", "解": "解析", "合": "組合せ", "初": "初等的な不等式"}
@@ -79,7 +79,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         g = Graph(ed, drop_shared_proofs=True)
-        nodes = [(lay, k, g.resolve(n)) for lay, k, n in NODES[ed]]
+        nodes = [(lay, k, g.resolve(n)) for lay, k, n in NODES[cfg_key(ed)]]
         base = {g.resolve(n) for n in BASE}
         layer = {n: lay for lay, _, n in nodes}
         E = contracted(g, [(short(n), n) for _, _, n in nodes])

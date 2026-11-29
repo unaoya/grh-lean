@@ -9,6 +9,8 @@ import collections
 import os
 import sys
 
+ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from depgraph import Graph, md_table, STUDY  # noqa: E402
 
@@ -35,7 +37,7 @@ PARTS = collections.OrderedDict([
 
 
 def main():
-    g = Graph("grh", drop_shared_proofs=True)
+    g = Graph(ED, drop_shared_proofs=True)
     root = g.resolve(ROOT)
     total = g.closure([root])
     clos = {k: g.closure([g.resolve(r) for r in v[1]]) for k, v in PARTS.items()}
@@ -106,7 +108,7 @@ def main():
     out += ["", "直接の利用者を使う宣言：", ""]
     for d in direct:
         out.append(f"- `{d}` ← " + "、".join(f"`{u}`" for u in sorted(users.get(d, ()))))
-    path = os.path.join(STUDY, "data", "grh", "dictionary-parts.md")
+    path = os.path.join(STUDY, "data", ED, "dictionary-parts.md")
     open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("wrote", path)
 

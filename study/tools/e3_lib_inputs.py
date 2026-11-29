@@ -11,6 +11,8 @@ import builtins
 import os
 import sys
 
+ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from depgraph import Graph, md_table  # noqa: E402
 
@@ -23,7 +25,7 @@ def main():
     def print(*a):  # noqa: A001
         builtins.print(*a)
         buf.append(" ".join(str(x) for x in a))
-    g = Graph("grh", drop_shared_proofs=True)
+    g = Graph(ED, drop_shared_proofs=True)
     nf = g.resolve("Parameters.exists_hasNormalForm")
     parts = [("勘定", g.resolve("Parameters.norm_jet_minorProd_le_of_hasNormalForm")),
              ("正規形を持つこと", g.resolve("Parameters.exists_hasNormalForm_jetSeries"))]
@@ -64,7 +66,7 @@ def main():
     print(md_table(["宣言", "辞書の閉包", "正規形を持つことの閉包"], rows) + "\n")
     print("辞書は正規形（一変数・多変数・定義）もフロベニウス合同も使わない。正規形を持つことの部品は、辞書と多変数の正規形を組み合わせ、"
           "一変数の正規形は多変数の正規形を経由してだけ使う。\n")
-    open(os.path.join(ROOT, "study", "data", "grh", "e3-lib-inputs.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
+    open(os.path.join(ROOT, "study", "data", ED, "e3-lib-inputs.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
 
 
 if __name__ == "__main__":

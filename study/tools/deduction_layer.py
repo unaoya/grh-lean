@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
@@ -50,9 +50,9 @@ def short(n):
 def main():
     for ed in sys.argv[1:] or ["grh", "grh-compact"]:
         g = Graph(ed, drop_shared_proofs=True)
-        star = g.resolve(STAR[ed])
-        up = [g.resolve(x) for x in UPPER[ed]]
-        lo = [g.resolve(x) for x in LOWER[ed]]
+        star = g.resolve(STAR[base(ed)])
+        up = [g.resolve(x) for x in UPPER[base(ed)]]
+        lo = [g.resolve(x) for x in LOWER[base(ed)]]
         U, L = g.closure(up), g.closure(lo)
         only = g.closure([star]) - U - L  # 推論の段だけが使う
         thm = lambda n: g.decls[n]["kind"] == "thm" and not short(n).split(".")[-1].startswith("inst")
@@ -72,7 +72,7 @@ def main():
             builtins.print(*a)
             buf.append(" ".join(str(x) for x in a))
         print(f"## {ed}\n")
-        print(INTRO[ed] + "\n")
+        print(INTRO[base(ed)] + "\n")
         print("上界・下界の不等式の中には入らない。上界の側は下界の根を使わず、下界の側も上界の根を使わない" if
               not any(x in U for x in lo) and not any(x in L for x in up) else "（上界と下界が互いを使う）")
         print("\n（辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。）\n")

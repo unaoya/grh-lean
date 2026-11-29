@@ -10,7 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from depgraph import Graph, md_table  # noqa: E402
+from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOTS = {
     "grh": {"主": "New.star_inequality", "上界": "New.Data.span_short_integralRamified_eq_top",
@@ -57,10 +57,10 @@ def main():
     eds = sys.argv[1:] or ["grh", "grh-compact"]
     for ed in eds:
         g = Graph(ed)
-        roots = {k: g.resolve(v) for k, v in ROOTS[ed].items()}
+        roots = {k: g.resolve(v) for k, v in ROOTS[base(ed)].items()}
         cl = {k: g.closure([r]) for k, r in roots.items()}
         rows = []
-        for step, a in ANCHORS[ed]:
+        for step, a in ANCHORS[base(ed)]:
             try:
                 n = g.resolve(a)
             except Exception as e:  # 名前が見つからない
@@ -72,7 +72,7 @@ def main():
         print(f"## {ed}\n")
         print("根：" + "、".join(f"{k} = `{v}`" for k, v in roots.items()) + "\n")
         print(md_table(["段", "宣言", "モジュール", "主の閉包", "上界の閉包", "下界の閉包", "主からの段数"], rows))
-        ban = [g.resolve(x) for x in EXCEPTIONAL[ed]]
+        ban = [g.resolve(x) for x in EXCEPTIONAL[base(ed)]]
         rest = g.closure([roots["上界"]], ban=ban)
         only = {n for n in cl["上界"] - rest if g.is_new(n)}
         newup = {n for n in cl["上界"] if g.is_new(n)}
