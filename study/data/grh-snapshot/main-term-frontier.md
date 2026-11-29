@@ -1,16 +1,16 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 4819、右 7895、共通 4383、極大 73（表示 50）
+閉包 左 4828、右 7906、共通 4392、極大 73（表示 50）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
-| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.UpperBound.Kernels.ThetaLiftGauge | thm | 4 | 8 | 3207 |
-| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.UpperBound.Kernels.JetConjugatesAndBounds | thm | 3 | 4 | 3204 |
-| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.Derivatives.Vacuum.StandardDataProducts | thm | 5 | 10 | 2868 |
-| `New.Parameters.norm_iota_periodFactor_eq_one` | New.Derivatives.Vacuum.TightFrames | thm | 5 | 8 | 1699 |
-| `New.Data.hasWeight_liftChar` | New.Reduction.Data.LevelAndTwists | thm | 2 | 5 | 1467 |
+| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.UpperBound.Kernels.ThetaLiftGauge | thm | 4 | 8 | 3216 |
+| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.UpperBound.Kernels.JetConjugatesAndBounds | thm | 3 | 4 | 3213 |
+| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.Derivatives.Vacuum.StandardDataProducts | thm | 5 | 10 | 2877 |
+| `New.Parameters.norm_iota_periodFactor_eq_one` | New.Derivatives.Vacuum.TightFrames | thm | 5 | 8 | 1706 |
+| `New.Data.hasWeight_liftChar` | New.Reduction.Data.LevelAndTwists | thm | 2 | 5 | 1474 |
 | `New.Parameters.exists_hasNormalForm` | New.Derivatives.FormalGroup.ThetaProducts | thm | 5 | 6 | 1009 |
-| `New.Data.card_stdClasses_le_exp` | New.UpperBound.Size.Estimates | thm | 2 | 4 | 929 |
-| `New.Space.jetSeries_mul_eq_rescale` | New.Derivatives.FormalGroup.Resolution | thm | 5 | 9 | 855 |
-| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.UpperBound.Objects.LiftChains | thm | 3 | 2 | 664 |
+| `New.Data.card_stdClasses_le_exp` | New.UpperBound.Size.Estimates | thm | 2 | 4 | 934 |
+| `New.Space.jetSeries_mul_eq_rescale` | New.Derivatives.FormalGroup.Resolution | thm | 5 | 9 | 859 |
+| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.UpperBound.Objects.LiftChains | thm | 3 | 2 | 666 |
 | `New.Data.jetSize_le_add` | New.UpperBound.Size.Estimates | thm | 3 | 2 | 460 |
 | `New.Data.principalLevel_le_chosenLevel` | New.UpperBound.Objects.LiftChains | thm | 3 | 4 | 457 |
 | `New.Data.TameChar.pow` | New.Reduction.Data.LevelAndTwists | def | 2 | 2 | 453 |

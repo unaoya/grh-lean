@@ -17,8 +17,8 @@
 | A(a) | `span_short_integralRamified_eq_top` | 50 | 114 | 0 | 99 | 80 |
 | A(b) | `indexLe_normalizedPoincare` | 50 | 114 | 0 | 99 | 80 |
 | B | `enough_forms` | 50 | 114 | 0 | 171 | 80 |
-| 下界 C | `integral_forms_long` | 778 | 161 | 1757 | 686 | 84 |
-| 主不等式 | `star_inequality` | 778 | 161 | 1757 | 690 | 84 |
+| 下界 C | `integral_forms_long` | 779 | 161 | 1757 | 686 | 84 |
+| 主不等式 | `star_inequality` | 779 | 161 | 1757 | 690 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：6 本の辺
 
@@ -37,7 +37,7 @@
 - `Selmer.frequently_isSplit_notMem_places`：Infinitely many places of `E` are split and are, with their conjugates, outside the places of the descent pair `O`.
 - `exists_isRegularFamily`：**Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`.
 
-閉包が一番大きい入口 `exists_isRegularFamily`（閉包 16943）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
+閉包が一番大きい入口 `exists_isRegularFamily`（閉包 16958）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
 
 合同・セルマーの New のフォルダ（C の閉包の中）：`Congruences.FirstOrder`（509）、`Congruences.Selmer`（472）、`Congruences.Lifting`（458）、`Congruences.GaloisRepresentations`（178）、`Congruences.LocalLoss`（116）、`Congruences.FitTwistsExist`（20）、`Congruences.ClearingBound`（4）
 

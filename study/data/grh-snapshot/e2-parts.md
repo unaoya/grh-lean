@@ -2,16 +2,16 @@
 
 根 `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（OneLift.HeckeValues.AlgebraicPartSize:362、57 行）。Size of the conjugates of `‖φ‖²`, where `φ = trivialLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist.
 
-閉包：New の宣言 459（行数 4974）、Lib の宣言 5108。
+閉包：New の宣言 461（行数 4979）、Lib の宣言 5117。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 250 | 2639 | 4515 | 98 | 1797 | `Lib.DiscreteSeries.FlenstedJensen`（202）、`Lib.Adelic.AutomorphicForms`（183）、`Lib.DiscreteSeries.Theta`（172）、`Lib.DiscreteSeries.Haar`（120） | Uniform bound and identity of `exists_log_norm_inner_trivialLift_eq` for this constant. |
-| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 341 | 3245 | 3299 | 51 | 68 | `Lib.Weil.DualPair`（26）、`Lib.ClassField.HeckeCharacter`（21）、`Lib.Weil.Construction`（4）、`Lib.GaloisRep.Hilbert90`（4） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
-| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 297 | 2406 | 3220 | 3 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
-| `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 152 | 1388 | 2200 | 4 | 0 |  |  |
+| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 252 | 2644 | 4524 | 98 | 1799 | `Lib.DiscreteSeries.FlenstedJensen`（202）、`Lib.Adelic.AutomorphicForms`（183）、`Lib.DiscreteSeries.Theta`（172）、`Lib.DiscreteSeries.Haar`（120） | Uniform bound and identity of `exists_log_norm_inner_trivialLift_eq` for this constant. |
+| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 343 | 3250 | 3306 | 51 | 68 | `Lib.Weil.DualPair`（26）、`Lib.ClassField.HeckeCharacter`（21）、`Lib.Weil.Construction`（4）、`Lib.GaloisRep.Hilbert90`（4） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
+| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 299 | 2411 | 3227 | 3 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
+| `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 154 | 1393 | 2204 | 4 | 0 |  |  |
 | `bigOmega_pos` | Derivatives.Vacuum.IntegralVacuum:472 | 4 | 16 | 49 | 16 | 0 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
 
 主張の材料（直接使う定義・構造体）：`CriticalPair`、`CriticalPair.HasEmptyRow`、`CriticalPair.HasLiftRank`、`CriticalPair.lValueData`、`CriticalPair.negWeight`、`CriticalPair.rowLengthSum`、`CriticalPair.trivialLift`、`CriticalPair.z`、`Data`、`DescentPair.FormV`、`DescentPair.columnCount`、`DescentPair.detExp`、`DescentPair.incl`、`DescentPair.residueLevelChar`、`DescentPair.toLevelPlaces`、`E`、`E`、`K`、`LValueData`、`LValueData.descentPair`、`LValueData.rowLength`、`LValueData.toLevelPlaces`、`LValueData.trivialLift`、`M`、`Parameters`、`TameChar.Q`、`TameChar.one`、`bigOmega`、`descentResidueLevel`、`f`、`jetScale`、`jetSize`、`levelPlaces`、`placePerm`、`towerExp`、`trivialLiftLogConstant`、`trivialLiftLogError`、`vacuumScale`、`Φ`
@@ -20,11 +20,11 @@
 
 ### 部品 `trivialLiftLogConstant_spec` の部品
 
-（OneLift.HeckeValues.AlgebraicPartSize:314、47 行。閉包：New 250、Lib 4515）
+（OneLift.HeckeValues.AlgebraicPartSize:314、47 行。閉包：New 252、Lib 4524）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `LValueData.inner_trivialLift_self_eq_L` | OneLift.HeckeValues.CharacterLiftNorm:536 | 42 | 143 | 1831 | 4225 | 128 | 4114 | `Lib.Weil.Construction`（445）、`Lib.Weil.MixedModel`（226）、`Lib.GLn.SchurModule`（222）、`Lib.ClassField.Places`（221） | The squared norm of the lift `X.trivialLift`. |
+| `LValueData.inner_trivialLift_self_eq_L` | OneLift.HeckeValues.CharacterLiftNorm:536 | 42 | 143 | 1831 | 4234 | 128 | 4123 | `Lib.Weil.Construction`（448）、`Lib.Weil.MixedModel`（227）、`Lib.GLn.SchurModule`（222）、`Lib.ClassField.Places`（221） | The squared norm of the lift `X.trivialLift`. |
 | `LValueData.hookNumber_eq_prod_factorial` | OneLift.HeckeValues.CharacterLift:456 | 11 | 16 | 100 | 116 | 1 | 5 | `Lib.GLn.SchurModule`（5） | The hook number (the Fock pairing of the highest weight polynomial with itself) of the weight `κ` of `X.descentPair`, in rank `card n` at every place, is the product of the `(rowLength τ)!`. |
 | `LValueData.hasWeight` | OneLift.HeckeValues.CharacterLift:131 | 1 | 5 | 22 | 89 | 0 | 0 |  |  |
 
@@ -34,11 +34,11 @@
 
 ### 部品 `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` の部品
 
-（OneLift.HeckeValues.AlgebraicPartSize:224、67 行。閉包：New 341、Lib 3299）
+（OneLift.HeckeValues.AlgebraicPartSize:224、67 行。閉包：New 343、Lib 3306）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `LValueData.map_trivialLift` | OneLift.HeckeValues.CharacterLift:716 | 101 | 239 | 2528 | 3179 | 203 | 3042 | `Lib.Weil.Construction`（502）、`Lib.ClassField.Places`（209）、`Lib.Weil.MixedModel`（207）、`Lib.Adelic.Adeles`（204） | Conjugates of the lift. |
+| `LValueData.map_trivialLift` | OneLift.HeckeValues.CharacterLift:716 | 101 | 241 | 2533 | 3186 | 205 | 3049 | `Lib.Weil.Construction`（504）、`Lib.ClassField.Places`（209）、`Lib.Weil.MixedModel`（208）、`Lib.Adelic.Adeles`（207） | Conjugates of the lift. |
 | `LValueData.hasWeight` | OneLift.HeckeValues.CharacterLift:131 | 1 | 5 | 22 | 89 | 0 | 0 |  |  |
 | `LValueData.unramified` | OneLift.HeckeValues.CharacterLift:136 | 1 | 4 | 34 | 89 | 0 | 0 |  |  |
 | `LValueData.one_lt_card` | OneLift.HeckeValues.CharacterLift:134 | 1 | 2 | 19 | 89 | 0 | 0 |  |  |
@@ -53,15 +53,15 @@
 
 | フォルダ | 宣言 |
 |---|---:|
-| `Lib.Weil.Construction` | 551 |
-| `Lib.Adelic.Adeles` | 292 |
+| `Lib.Weil.Construction` | 554 |
+| `Lib.Adelic.Adeles` | 295 |
 | `Lib.GLn.SchurModule` | 236 |
 | `Lib.ClassField.Places` | 233 |
-| `Lib.Weil.MixedModel` | 231 |
+| `Lib.Weil.MixedModel` | 232 |
 | `Lib.Adelic.AutomorphicForms` | 224 |
 | `Lib.Adelic.Unitary` | 211 |
 | `Lib.DiscreteSeries.FlenstedJensen` | 209 |
-| `Lib.Weil.DualPair` | 176 |
+| `Lib.Weil.DualPair` | 177 |
 | `Lib.DiscreteSeries.Theta` | 172 |
 | `Lib.CM.Sigma` | 151 |
 | `Lib.General.LinearAlgebra` | 139 |

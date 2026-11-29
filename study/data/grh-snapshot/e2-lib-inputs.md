@@ -4,15 +4,15 @@
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `SiegelWeil.IsSharp.petersson_lift_eq_integral` | SiegelWeil.RallisInner.SharpData | 2658 | `inner_thetaLift_constForm_self` | Inner product formula. |
+| `SiegelWeil.IsSharp.petersson_lift_eq_integral` | SiegelWeil.RallisInner.SharpData | 2667 | `inner_thetaLift_constForm_self` | Inner product formula. |
 | `Space.classSum_gramForm_eq_mul_petersson` | Adelic.AutomorphicForms.AutomorphicAsAlgebraic | 995 | `inner_eq_petersson` | Let `V` be standard (all signs `+1`, point the identity), `l` twice the Harish-Chandra parameter of `(κ, e)`, `K` a level and `χ` a character of `K` whose values have finite order. |
-| `SiegelWeil.IsSharpFn.isSharp` | SiegelWeil.RallisInner.SharpData | 983 | `isSharp_blockDatum` | The coefficient of a sharp datum. |
+| `SiegelWeil.IsSharpFn.isSharp` | SiegelWeil.RallisInner.SharpData | 987 | `isSharp_blockDatum` | The coefficient of a sharp datum. |
 | `Space.toAlgForm_formRep` | Adelic.AutomorphicForms.AutomorphicAsAlgebraic | 934 | `thetaLift` | For `l` twice the Harish-Chandra parameter of `(κ, e)`, the isomorphism `New.Space.toAlgForm` from forms of type `typeKernel l s` on a standard space to smooth algebraic forms of weight `(κ, e)` commutes with right translation by `G_f`. |
 | `Space.ofAlgForm_toAlgForm` | Adelic.AutomorphicForms.AutomorphicAsAlgebraic | 927 | `ofAlgForm_thetaLift` | Let `V` be a standard space and `l` twice the Harish-Chandra parameter of `(κ, e)`. |
 | `Space.isForm_ofAlgForm` | Adelic.AutomorphicForms.AutomorphicAsAlgebraic | 892 | `isForm_const_one`、`isForm_normalizedDescent` | Let `V` be standard (all its signs `s` are +1 and its point is the identity matrix) and `l` twice the Harish-Chandra parameter of `(κ, e)`. |
 | `Space.integral_mul_eq_classIntegral` | Adelic.AutomorphicForms.AutomorphicAsAlgebraic | 731 | `normalizedDescent_eq_smul_star_lift_swap` | Let `V` be standard, `l` twice the Harish-Chandra parameter of `(κ, e)`, `φ` an algebraic form, `K` a level and `Φ` automorphic. |
 | `LevelPlaces.map_inner_self_eq` | Adelic.AutomorphicForms.PAdicGauge | 574 | `exists_norm_map_inner_trivialLift_eq_mul` | Let φ, ψ be forms of the level cut out by H, σ ∈ Aut ℂ, p a permutation of the infinite places carrying the diagrams κ of φ to those of ψ, and write p also for the induced bijection of the coordinate indices. |
-| `vacuumSum_eq_L_div_eulerProd` | SiegelWeil.RallisInner.SharpData | 556 | `inner_trivialLift_self_eq_L` | The Euler product in rank one. |
+| `vacuumSum_eq_L_div_eulerProd` | SiegelWeil.RallisInner.SharpData | 559 | `inner_trivialLift_self_eq_L` | The Euler product in rank one. |
 | `LevelPlaces.LevelForm.innerAt_eq_stdClassSum` | Adelic.AutomorphicForms.PAdicGauge | 532 | `inner_eq_petersson`、`normalizedDescent_eq_inner_vectorKernelForm` | For a CM field `E`, level places `S`, a subgroup `H` of the product of the groups `GL n` over the residue fields at the places of `S`, a character `χ` and weight `(κ, e)`, let `φ φ'` be level forms and `σ` an automorphism of `ℂ`. |
 | `Space.IsForm.memLp` | Adelic.AutomorphicForms.Basic | 486 | `integrable_smul_vectorKernelForm` |  |
 | `LevelPlaces.instFiniteDimensionalComplexLevelForm` | Adelic.AutomorphicForms.PAdicGauge | 466 | `integrable_smul_vectorKernelForm`、`thetaLift_eq_integral`、`trivialLift_eq_smul_thetaLift` |  |
@@ -47,8 +47,8 @@
 | `isHCParam_hcParameter` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 7 | `isHCParam_paramV` | Index the entries of the decreasing sequence `hcParameter κ e (card n) w` by `n` through the enumeration `Fintype.equivFin n`. |
 | `IsBlockRule.hasGap_left` | DiscreteSeries.Theta.BlockRule | 6 | `isJointHighest_productOfMinors` |  |
 | `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
-| `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
 | `mem_blockDiagAlg_one` | DiscreteSeries.Holomorphic.MaximalCompactMinors | 5 | `realPairWeil_one_polyVector` | For the constant signs `1` there is one block, so every matrix is block diagonal. |
+| `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
 | `Exchange.negCount_one_and_neg_one` | DiscreteSeries.FlenstedJensen.Defs | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
 | `HCParam.HasGap.injective` | DiscreteSeries.FlenstedJensen.Defs | 3 | `isJointHighest_productOfMinors` |  |
 

@@ -172,12 +172,12 @@ flowchart TD
 | `zetaInt` | Derivatives.Field.PrimeDecomposition:86 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
 | `betaKInE` | Derivatives.Field.PrimeDecomposition:96 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
 | `sqrtNegDInE` | Derivatives.Field.PrimeDecomposition:99 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
-| `map_differentIdeal_adjoin_eq_span` | Derivatives.Field.PrimeDecomposition:164 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `span_derivative_cyclotomic_dvd_differentIdeal` | Derivatives.Field.PrimeDecomposition:190 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
-| `differentIdeal_eq_span_and_adjoin_eq_top` | Derivatives.Field.PrimeDecomposition:208 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `galOfPlaceInt` | Derivatives.Field.PrimeDecomposition:445 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
-| `IsIdOrConjWithSign` | Derivatives.Field.PrimeDecomposition:472 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | Derivatives.Field.PrimeDecomposition:508 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `map_differentIdeal_adjoin_eq_span` | Derivatives.Field.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `span_derivative_cyclotomic_dvd_differentIdeal` | Derivatives.Field.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
+| `differentIdeal_eq_span_and_adjoin_eq_top` | Derivatives.Field.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `galOfPlaceInt` | Derivatives.Field.PrimeDecomposition:452 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
+| `IsIdOrConjWithSign` | Derivatives.Field.PrimeDecomposition:479 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | Derivatives.Field.PrimeDecomposition:515 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
 | `reducePiPrime` | Derivatives.FormalGroup.Exponent:567 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
 | `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | thm | 54 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
 | `dagger` | Derivatives.FormalGroup.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
@@ -225,18 +225,18 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダ
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:335 | 4 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
-| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
-| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
-| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
 | `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
+| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
-| `jet_monomial` | Lib.GLn.SchurModule.Basic:283 | 1 |
-| `QuadField.eq_map_betaK_pow_iff` | Lib.General.NumberTheory.ImaginaryQuadraticField:410 | 1 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 1 |
+| `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
+| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:83 | 1 |
+| `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:65 | 1 |
+| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:119 | 1 |
+| `piPrimeValuation_of_ne` | Lib.CM.FormalGroup.PrimeNotation:84 | 1 |
 

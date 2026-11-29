@@ -97,13 +97,12 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：`snap-20261129-5`（コミット `9ec69c2`。2026-11-29 に取り込んだ）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261129-6`（コミット `e3f27eb`。2026-11-29 に取り込んだ）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの。
-- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替えは無し。行番号の付け直し 184 か所。Lib の移動で場所が変わった宣言 2 個（`jet`、`quadInt`）の場所を直した。良いひねりの族（`IsRegularFamily`）の条件 (iii) を、式で決まる `regularDenominatorBound` についての主張に書き直した。見出しの宣言は、どれも写しに在る。
-- HTML：図と数は、この印から作り直した。
-- Lib の逆向きの依存（`folder_backrefs.py` で取り直した）：逆向きの辺 6,259 → 4,525 本（28% 減）。逆向きに使われている宣言 1,219 → 950 個。そのまま下ろせるものは、まだ 130 個ある（見送りの 34 個と、移動で新しく「そのまま下ろせる」になったもの）。表は `study/data/grh-snapshot/backrefs-Lib.md`・`.tsv`。
-- 道具の誤りを一つ直した（`summarize_decls.fold_parents`）：private な補題（`_private.<モジュール>.0.New.Data.…`）を、名前空間の親（構造体 `New.Data` など）に寄せて数えていた。この印で `Data` の名前空間に private な補題が増えて、すべての閉包が約 1,200 個ふくらんで見えたので気づいた。直した後は、private な補題は一つの宣言として数える。前の印までの数（閉包の大きさ）は、この誤りの分だけ少し大きく出ていた。
-- 文書が中身を引いている述語の構造体：`IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`。データの構造体 `New.Data` の成分と条件も、文書の 1 章に全部書いてある（定義「許容されるデータ」）。これらが変わるときは、差分のメモに書いてほしい。
+- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替えは無し（文書が引いている宣言に、変わったものは無かった）。行番号の付け直し 187 か所。見出しの宣言は、どれも写しに在る。
+- HTML：図と数は、この印から作り直した。失敗した道具は無い。
+- 下界 C の閉包は New の宣言 8,350（前の印では 8,338）。
+- 文書が中身を引いているもの：述語の構造体 `IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`。データの構造体 `New.Data` の成分と条件の全部（文書の 1 章の定義「許容されるデータ」）。Lib の定理では、`CMLattice.chowla_selberg`、`weylNormSq_schur_le`、`aeval_smul_X_schur`、`thetaKernel`、`CMLattice.complex_multiplication_theta`、`isThetaLift_thetaKernel` など。Hermite・Smith の標準形（`hermite`、`smith_normal_form`、`IsValuationPair`）は、文書では引いていない。
 
 ## 監視からの五つの点への返事（2026-11-29）
 
@@ -127,9 +126,27 @@
 - 一緒に動かす宣言が 2〜5 個のものが 306 個。
 - フォルダの切り方そのものの話（`General` が `Adelic` や `Cohomology` を使っている、など）は、まだ手を付けていない。
 
-### 候補：`mainAmount` を無くして、`m * k * directionAmount` に統一する（2026-11-29、人の考え）
+### 候補：主な量（main、rem、s_fin、s_p）の定義と置き場所を見直す（2026-11-29、人の考え）
 
-**まだ依頼ではない。候補として書く。実施するか、いつ行うかは、人が決める。** 今進めている Lib の存在定理の書き換えとは別の話で、New の中だけの小さな書き換えである。
+**まだ依頼ではない。候補として書く。実施するか、いつ行うかは、人が決める。** 考えの筋は一つ：主な量の定義を、証明が実際に使う単位（素数ごと、持ち上げ一本ごと）に合わせる。数を減らすことが目的ではなく、何を足して何になっているかが、定義から読めるようにしたい。三つの部分からなる。下の「`mainAmount` を無くす」は、その三つ目である。
+
+**(1) s_p と、定理「s_fin は素数ごとの和」を、s_fin の定義の隣に置く（移動だけ）。**
+
+- 今の場所：s_fin（`Data.primeSum`）は `Reduction/Data/AdmissibleData.lean`。素数ごとの量 s_p（`Data.localPrimeSum`）、S_p（`Data.localPrimeSumTotal`）は `UpperBound/Size/ShortColumns.lean`。等式 `primeSum_eq_sum_localPrimeSum`（s_fin(y, τ) = Σ_p 2·s_p(y, τ)·log p）は `UpperBound/Size/Estimates.lean`。
+- s_p の定義が使うのは、重さ `weight`、相手の素点 `placeOfInt`、Lib の `piPrimeValuation`・`positivePartnerExponents` だけで、上界の対象（鎖、ヤング図形、保型形式）は使っていない。等式も、内容は初等的（フォン・マンゴルト関数の和を素数べきごとにまとめ直すだけ）。
+- だから、s_p、S_p の定義と、この等式は、s_fin の定義のすぐ後（データのフォルダ）に置ける。名前も主張も変えない。Lib のフォルダについての依頼（使う側より上のフォルダにある宣言を下ろす）と同じ種類の話が、New の中にもある、という例である。
+
+**(2) s_fin の定義そのものを見直す。**
+
+- p 進の付値についての主張（上界の整除性、jet の評価 ④、試験形式の定理）は、どれも素数ごとの量（s_p、S_p、`gain`）で述べてあり、s_fin は現れない。s_fin を直接使う宣言は 13 個だけで、役割は、(a) dir と rem の定義、(b) 素数ごとの量を素数について足したものとつなぐ定理三つ（上の等式、`two_mul_sum_gain_mul_log`、`sum_localPrimeSumTotal_mul_log_le`）、(c) 素数の和の理論につなぐ所（大きさの初等的な評価 `primeSum_le`・`primeSum_mem_Icc`、rem を算術級数の素数の和の誤差で書く `sum_aPlaces_primeSum`・`totalRemainder_eq`）。
+- 検討の向きは二通り。(i) s_fin を残すが、定義を素数ごとの和 Σ_p 2·s_p·log p にする。フォン・マンゴルト関数の形は定理として、(c) の所に置く。こうすると (b) の後の二つは定義からほぼ自明になる。(ii) s_fin という名前を無くし、dir と rem を素数ごとの量から直接定義する。
+- どちらでも、フォン・マンゴルト関数の形が要るのは (c) だけになる。(c) のうち大きさの評価は、main ≥ 0 を通して主不等式の証明の中でも使うので、「主不等式の後だけ」にはならない。
+- 主不等式の主張 `m * rem ≤ f * a * log^5 b` の文面は変わらない（rem の定義の中身が変わる）。五つの主定理の型は変わらないはずだが、検査で確かめる。
+
+**(3) `mainAmount` を無くして、`m * k * directionAmount` に統一する。**
+
+
+今進めている Lib の存在定理の書き換えとは別の話で、New の中だけの小さな書き換えである。
 
 **考え**：`mainAmount`（main）は `m * k * directionAmount`（dir）と定義されているだけで、量としては dir 一つで足りる。主張を dir で統一して書きたい。
 

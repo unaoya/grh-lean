@@ -9,7 +9,6 @@ New.Data.cutPoints._proof_2
 New.Data.dualPairing._proof_1
 New.Data.exists_besselSystem
 New.Data.exists_isBranchingMap
-New.Data.exists_isIntegralAndSmall_leftSideSeries
 New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen
 New.Data.exists_poincareAt_eq_poincareMap_comp
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
@@ -90,7 +89,6 @@ New.exists_mem_basicDoubleCoset_residueKer_eq
 New.exists_odd_mem_thetaSpace_deriv_eq_one
 New.exists_placeOfEmb_extension
 New.exists_reduceFamily_eq
-New.exists_theta_negSource
 New.faithfulChar._proof_1
 New.jointHarmonicAt._proof_1
 New.lineTheta._proof_5

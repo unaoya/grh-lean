@@ -35,26 +35,26 @@
 | `tensorChainEvaluation` | UpperBound.Objects.LiftChains:161 | Fix `φ` and `g`. |
 | `twoKernelAction` | UpperBound.Objects.LiftChains:154 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：239（New 全体 10963 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：239（New 全体 10979 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
 | `OneLift.HeckeValues` | 67 | 198 | 34% |
 | `UpperBound.Divisibility` | 44 | 312 | 14% |
 | `UpperBound.Objects` | 36 | 645 | 6% |
-| `Determinant.AuxiliaryForms` | 20 | 484 | 4% |
+| `Determinant.AuxiliaryForms` | 20 | 486 | 4% |
 | `Reduction.ShortAndEnough` | 15 | 31 | 48% |
 | `Determinant.Twist` | 12 | 44 | 27% |
 | `UpperBound.Seesaw` | 11 | 499 | 2% |
 | `UpperBound.Kernels` | 8 | 76 | 11% |
 | `Congruences.Selmer` | 7 | 485 | 1% |
 | `Main` | 5 | 5 | 100% |
-| `Congruences.FitTwistsExist` | 4 | 20 | 20% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
+| `Congruences.FitTwistsExist` | 4 | 20 | 20% |
 | `UpperBound.Size` | 3 | 109 | 3% |
+| `OneLift.LiftVolumeHeight` | 1 | 36 | 3% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 | `Congruences.GaloisRepresentations` | 1 | 183 | 1% |
-| `OneLift.LiftVolumeHeight` | 1 | 36 | 3% |
 
 ### 3. New の中の具体的な持ち上げ
 
@@ -95,7 +95,7 @@ Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` a
 
 これに依存する New の宣言：33。フォルダ：`Reduction.ShortAndEnough`（14）、`UpperBound.Seesaw`（9）、`Main`（5）、`Reduction.OneSidedBound`（4）、`Reduction.MainInequality`（1）
 
-直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:771）
+直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:773）
 
 主な部品のうち依存するもの：A(a)、A(b)、B、主不等式
 

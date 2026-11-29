@@ -65,8 +65,8 @@
 | `columnsY` | UpperBound.Objects.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 | `restrictToFormY` | UpperBound.Seesaw.SeesawIdentity:68 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
 | `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:271 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
-| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:639 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
-| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:630 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
+| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:641 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
+| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:632 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
 | `rowSizeSum` | UpperBound.Size.ArchimedeanSize:208 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `rowMainLength` | UpperBound.Size.Estimates:177 | The main length of row `i` of a lift diagram at the place `τ`: the number `D.columnCount τ 1` of columns of height `1` for the first row (`i = 0`), the weight `κ(τ) = D.weight τ` for the next `k - 1` rows, and `0` for the others. |
 | `centralRep` | UpperBound.Size.ShortColumns:743 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
@@ -74,26 +74,26 @@
 | `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：368（New 368、New 全体 10963 の 3%）
+### 2. 図形に依存する宣言（推移的）：368（New 368、New 全体 10979 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
 | `UpperBound.Divisibility` | 104 | 312 | 33% |
 | `UpperBound.Objects` | 67 | 645 | 10% |
-| `Spanning.Unfolding` | 38 | 958 | 4% |
+| `Spanning.Unfolding` | 38 | 961 | 4% |
 | `UpperBound.Size` | 33 | 109 | 30% |
 | `UpperBound.Seesaw` | 29 | 499 | 6% |
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
 | `Reduction.ShortAndEnough` | 19 | 31 | 61% |
-| `Determinant.Chain` | 13 | 227 | 6% |
-| `Determinant.AuxiliaryForms` | 8 | 484 | 2% |
+| `Determinant.Chain` | 13 | 228 | 6% |
 | `Determinant.Twist` | 8 | 44 | 18% |
+| `Determinant.AuxiliaryForms` | 8 | 486 | 2% |
 | `OneLift.LiftVolumeHeight` | 6 | 36 | 17% |
 | `Spanning.Bessel` | 6 | 411 | 1% |
 | `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
 | `Main` | 5 | 5 | 100% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `OneLift.ComparisonOperator` | 2 | 407 | 0% |
+| `OneLift.ComparisonOperator` | 2 | 410 | 0% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
@@ -116,12 +116,12 @@
 | 下界 C | `integral_forms_long` | ○ | ○ | 307 |
 | 主不等式 | `star_inequality` | ○ | ○ | 311 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：836
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：835
 
 | フォルダ | 数 |
 |---|---:|
 | `UpperBound.ElementaryDivisors` | 139 |
-| `OneLift.ComparisonOperator` | 98 |
+| `OneLift.ComparisonOperator` | 97 |
 | `UpperBound.Objects` | 80 |
 | `UpperBound.Divisibility` | 70 |
 | `Determinant.AuxiliaryForms` | 61 |
@@ -141,5 +141,5 @@
 | `Spanning.SecondMoment` | 7 |
 | `Derivatives.Vacuum` | 6 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1793）、`SchurOrthogonality`（197）、`SchurMatrix`（123）、`GramMatrix`（112）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1791）、`SchurOrthogonality`（197）、`SchurMatrix`（123）、`GramMatrix`（112）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
 

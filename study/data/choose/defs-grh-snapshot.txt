@@ -44,7 +44,6 @@ New.Period.instAlgebraPadicAlgClBdRPlus
 New.Period.linearFrob
 New.Period.tPeriodAmax
 New.Period.thetaAmax
-New.Rows.firstFactorScale
 New.Rows.glueLattice
 New.Rows.liftMod
 New.Rows.mixedCartanLeftInv
@@ -52,7 +51,6 @@ New.Rows.pointLift
 New.Rows.twistFactor
 New.Seesaw.zeroTermFin
 New.Selmer.localChart
-New.SiegelWeil.negSourceFactor
 New.Space.Splitting.IsAdapted.mixedModel
 New.Space.Splitting.zeroTerm
 New.Space.invariantForm

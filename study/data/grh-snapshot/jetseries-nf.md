@@ -1,6 +1,6 @@
 ## grh-snapshot：標準データのテータ級数は正規形を持つ
 
-根 `New.Parameters.exists_hasNormalForm_jetSeries`（New.Derivatives.Vacuum.Divisibility:160）。閉包：New の宣言 280（定理 191、行数の合計 2843）、Lib の宣言 2653、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.Divisibility`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_hasNormalForm_jetSeries`（New.Derivatives.Vacuum.Divisibility:160）。閉包：New の宣言 282（定理 192、行数の合計 2848）、Lib の宣言 2660、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.Divisibility`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.Parameters.exists_hasNormalForm`。）
 
@@ -86,7 +86,7 @@ flowchart TD
   d29 --> d27
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 250 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 252 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -121,7 +121,7 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 300。フォルダごと：`Lib.Weil.Construction`（70）、`Lib.Adelic.Adeles`（48）、`Lib.General.NumberTheory`（43）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（19）、`Lib.ClassField.Places`（18）、`Lib.Shimura.ComplexTheta`（12）、`Lib.Adelic.Unitary`（7）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）
+Lib の入り口：New の宣言が直接使う Lib の宣言 300。フォルダごと：`Lib.Weil.Construction`（70）、`Lib.Adelic.Adeles`（48）、`Lib.General.NumberTheory`（43）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（19）、`Lib.ClassField.Places`（18）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Analysis`（7）、`Lib.Adelic.Unitary`（7）、`Lib.Weil.Fock`（7）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -130,14 +130,14 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 300。フォルダ
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 6 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1019 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:664 | 3 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
-| `idem_of_mem` | Lib.Adelic.Adeles.Basic:958 | 3 |
-| `idem_of_notMem` | Lib.Adelic.Adeles.Basic:961 | 3 |
+| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
 | `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:550 | 3 |
+| `finAdele_mul_apply` | Lib.Adelic.Adeles.Basic:743 | 3 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
+| `idem_of_notMem` | Lib.Adelic.Adeles.Basic:972 | 3 |
+| `idem_of_mem` | Lib.Adelic.Adeles.Basic:969 | 3 |
 | `v_algebraMap_eq_one` | Lib.Adelic.Adeles.Basic:201 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
 

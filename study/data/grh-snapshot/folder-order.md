@@ -6,7 +6,7 @@
 
 - フォルダ 18、ファイル 511
 - 並び（土台 → 上）：`General` < `Adelic` < `ClassField` < `Cohomology` < `Weil` < `PadicHodge` < `GLn` < `LocalGL` < `Shimura` < `GaloisRep` < `DiscreteSeries` < `Analytic` < `Base` < `CM` < `Cyclotomic` < `PadicComparison` < `SiegelWeil` < `Speed`
-- フォルダの間の宣言の辺の重み 224801、うち逆向き 8980（4.0%）
+- フォルダの間の宣言の辺の重み 225353、うち逆向き 8988（4.0%）
 - 逆向きの辺を持つファイル：149 / 511
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
@@ -15,7 +15,7 @@
 |---|---|---:|
 | `Lib.Cohomology` | `Lib.PadicComparison` | 1296 |
 | `Lib.Adelic` | `Lib.GLn` | 797 |
-| `Lib.General` | `Lib.Adelic` | 753 |
+| `Lib.General` | `Lib.Adelic` | 761 |
 | `Lib.General` | `Lib.Cohomology` | 735 |
 | `Lib.ClassField` | `Lib.Weil` | 688 |
 | `Lib.ClassField` | `Lib.PadicHodge` | 537 |
@@ -47,7 +47,7 @@
 
 - フォルダ 9、ファイル 307
 - 並び（土台 → 上）：`Reduction` < `Derivatives` < `UpperBound` < `Determinant` < `OneLift` < `Appendix` < `Spanning` < `Congruences` < `Main`
-- フォルダの間の宣言の辺の重み 117652、うち逆向き 1399（1.2%）
+- フォルダの間の宣言の辺の重み 117759、うち逆向き 1404（1.2%）
 - 逆向きの辺を持つファイル：36 / 307
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
@@ -57,8 +57,8 @@
 | `New.Reduction` | `New.UpperBound` | 1097 |
 | `New.Determinant` | `New.OneLift` | 116 |
 | `New.Reduction` | `New.Spanning` | 42 |
+| `New.Reduction` | `New.Derivatives` | 35 |
 | `New.Derivatives` | `New.UpperBound` | 35 |
-| `New.Reduction` | `New.Derivatives` | 30 |
 | `New.Determinant` | `New.Spanning` | 25 |
 | `New.UpperBound` | `New.Spanning` | 14 |
 | `New.Reduction` | `New.Determinant` | 13 |

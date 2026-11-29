@@ -12,7 +12,7 @@
 
 ### 共有する道具
 
-モジュール：`UpperBound.Objects.Columns`（55）、`UpperBound.Objects.Weights`（49）、`UpperBound.Objects.LiftChains`（22）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`UpperBound.Objects.LabelsAndIndexTypes`（15）、`UpperBound.Seesaw.AdmissibleCombinations`（11）、`UpperBound.Size.Estimates`（4）、`UpperBound.Size.ShortColumns`（4）、`UpperBound.Objects.LiftLawsModuloN`（3）、`UpperBound.Divisibility.ChainValuation`（1）
+モジュール：`UpperBound.Objects.Columns`（55）、`UpperBound.Objects.Weights`（49）、`UpperBound.Objects.LiftChains`（22）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`UpperBound.Objects.LabelsAndIndexTypes`（15）、`UpperBound.Seesaw.AdmissibleCombinations`（11）、`UpperBound.Size.ShortColumns`（4）、`UpperBound.Size.Estimates`（4）、`UpperBound.Objects.LiftLawsModuloN`（3）、`UpperBound.Divisibility.ChainValuation`（1）
 
 定義：`BlockIndex`、`BlockIndex.equivSum`、`ChainTensor`、`ChainTensor.IsInvariant`、`FormX`、`GluingClasses`、`InitIndex`、`IsBranchingMap`、`IsChainDatum`、`IsJointlyInvariant`、`IsSplitLevel`、`IsWeakChainDatum`、`RowIndex`、`Seesaw.IsAdmissibleCoeffs`、`Seesaw.IsAdmissibleCombination.bindCoeffs`、`Seesaw.doubleLiftGluing`、`Seesaw.integralAway`、`Seesaw.poleColumn`、`Seesaw.poleRow`、`Seesaw.translations`、`Seesaw.weightedTranslations`、`SourceForm`、`Translations`、`X`、`Y`、`admissibleTranslations`、`borderU`、`branchExponent`、`branching`、`chain`、`chainCombination`、`chainOfTensor`、`chosenEquiv`、`chosenLevel`、`chosenPlace`、`classPoints`、`columnCount`、`columnsY`、`compositeLift`、`expandedChainDatum`、`firstRowExcess`、`gain`、`gluedDoubleLiftDatum`、`gluedTensor`、`gluedVacuum`、`gluingClassCoeffs`、`gluingTuple`、`homX`、`keptColumns`、`kernelProduct`、`lastEntry`、`lastIndexEquiv`、`levelX`、`liftDiagram`、`liftKernel`、`localPrimeSum`、`localPrimeSumTotal`、`paramX`、`piNPlaces`、`plainTensor`、`residueOverN`、`restrictToY`、`restrictToYOfEq`、`restrictedChain`、`shape`、`smallNonsplitPrimes`、`sortedParamY`、`supportedTranslations`、`tallColumnBoxBound`、`tensorChainEvaluation`、`translateDatum`、`twiceBlockEntry`、`twoKernelAction`、`ungluedVacuum`、`weightX`、`weightY`、`ϱ`
 
@@ -20,7 +20,7 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（15）、`UpperBound.Objects.Weights`（9）、`UpperBound.Size.Estimates`（9）、`UpperBound.Size.ClassCount`（5）、`Reduction.PrimeSums`（4）、`Reduction.Zeros.PrimeError`（4）、`UpperBound.Objects.Columns`（2）、`UpperBound.Kernels.JetConjugatesAndBounds`（1）
+大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（15）、`UpperBound.Size.Estimates`（9）、`UpperBound.Objects.Weights`（9）、`UpperBound.Size.ClassCount`（5）、`Reduction.Zeros.PrimeError`（4）、`Reduction.PrimeSums`（4）、`UpperBound.Objects.Columns`（2）、`UpperBound.Divisibility.ChainValuation`（1）
 
 整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.Objects.LiftLawsModuloN`（80）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（75）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`UpperBound.Divisibility.MarkedPrimes`（57）、`UpperBound.ElementaryDivisors.TwistingData`（51）、`UpperBound.Divisibility.HeckeEdges`（48）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（44）、`UpperBound.ElementaryDivisors.DefectCount`（43）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（41）、`UpperBound.ElementaryDivisors.Depth`（40）、`UpperBound.ElementaryDivisors.Edges`（35）
 

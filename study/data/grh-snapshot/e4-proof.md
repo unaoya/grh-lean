@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 726（定理 548、行数の合計 7690）、Lib の宣言 2987、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Size.ShortColumns`。
+根 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 2994、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`Reduction.Data.Sizes`、`UpperBound.Size.ShortColumns`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -145,7 +145,7 @@ flowchart TD
   d43 --> d41
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 679 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 681 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -197,7 +197,7 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:755 | thm | 40 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 463。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（65）、`Lib.General.Algebra`（54）、`Lib.Adelic.Adeles`（51）、`Lib.General.NumberTheory`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（25）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Analysis`（8）
+Lib の入り口：New の宣言が直接使う Lib の宣言 463。フォルダごと：`Lib.Weil.Construction`（76）、`Lib.CM.FormalGroup`（65）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（51）、`Lib.Adelic.Adeles`（51）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（25）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（12）、`Lib.Weil.Fock`（8）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -209,11 +209,11 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 463。フォルダ
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 7 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:303 | 7 |
+| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 6 |
 | `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
-| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 6 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 5 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 5 |
 | `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 5 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:276 | 5 |
+| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 5 |
 

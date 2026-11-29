@@ -1,6 +1,6 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 459（定理 295、行数の合計 4974）、Lib の宣言 5108、New のモジュール：`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
+根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）。閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5117、New のモジュール：`Derivatives.Field.ChosenPlaces`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.TightFrames`、`Determinant.Norms.AdjointThetaLift`、`Determinant.Norms.VectorKernel`、`OneLift.HeckeValues.AlgebraicPartSize`、`OneLift.HeckeValues.CharacterLift`、`OneLift.HeckeValues.CharacterLiftNorm`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.LevelAndTwists`、`Reduction.Data.Magnitudes`、`UpperBound.Kernels.JetConjugatesAndBounds`、`UpperBound.Objects.AuxiliaryPair`、`UpperBound.Objects.LabelsAndIndexTypes`、`UpperBound.Objects.LiftChains`、`UpperBound.Objects.Rows`、`UpperBound.Size.Estimates`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -128,7 +128,7 @@ flowchart TD
   d40 --> d37
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 418 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 420 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -174,23 +174,23 @@ flowchart TD
 | `DescentPair.conjKernel_equivariant` | UpperBound.Objects.AuxiliaryPair:1020 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
 | `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | UpperBound.Objects.AuxiliaryPair:1046 | thm | 43 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（64）、`Lib.GLn.SchurModule`（60）、`Lib.General.NumberTheory`（45）、`Lib.Weil.DualPair`（44）、`Lib.Adelic.Unitary`（44）、`Lib.CM.Sigma`（21）、`Lib.General.LinearAlgebra`（20）、`Lib.ClassField.HeckeCharacter`（19）
+Lib の入り口：New の宣言が直接使う Lib の宣言 682。フォルダごと：`Lib.Weil.Construction`（84）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.Adelic.Adeles`（64）、`Lib.GLn.SchurModule`（60）、`Lib.General.NumberTheory`（45）、`Lib.Adelic.Unitary`（44）、`Lib.Weil.DualPair`（44）、`Lib.CM.Sigma`（21）、`Lib.General.LinearAlgebra`（20）、`Lib.General.Algebra`（19）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 9 |
 | `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:129 | 6 |
-| `card_ResField` | Lib.Adelic.Adeles.Basic:597 | 5 |
-| `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
-| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
+| `card_ResField` | Lib.Adelic.Adeles.Basic:608 | 5 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
+| `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
+| `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 4 |
 | `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:125 | 3 |
-| `LevelPlaces.ideal_levelModulus_one` | Lib.General.Algebra.LevelModulus:94 | 3 |
-| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
 | `Modulus.matrix_eq_iff_map_modulusResidue_eq` | Lib.General.Algebra.LevelModulus:130 | 3 |
-| `pairTheta_mul` | Lib.Weil.DualPair.WeilAction:284 | 3 |
+| `LevelPlaces.ideal_levelModulus_one` | Lib.General.Algebra.LevelModulus:94 | 3 |
 | `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:870 | 3 |
-| `levelOf_le_stdLevel` | Lib.Adelic.Unitary.CongruenceLevels:280 | 3 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
+| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
+| `map_star_CM` | Lib.Adelic.Adeles.Basic:363 | 3 |
 

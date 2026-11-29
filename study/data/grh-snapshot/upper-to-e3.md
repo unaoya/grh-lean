@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`enough_forms`。目標（箱）：`norm_jet_minorProd_jetSeries_le`（Derivatives.Vacuum.Divisibility:202）、`norm_schurJet_jetSeries_le_of_charges`（Derivatives.Vacuum.Divisibility:232）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6055。そのうち**橋**（根から目標への道の上）13（行数 560）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6060。そのうち**橋**（根から目標への道の上）13（行数 560）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -51,15 +51,15 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2962 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 62 | 1713 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Reduction.IntegralTargetForms` | 1 | 583 | indexLe_normalizedPoincare |
-| `UpperBound.Objects` | 34 | 534 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Reduction.Data` | 58 | 291 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.ShortAndEnough` | 8 | 2967 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 62 | 1715 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.IntegralTargetForms` | 1 | 585 | indexLe_normalizedPoincare |
+| `UpperBound.Objects` | 34 | 536 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.Data` | 58 | 293 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 13 | 221 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Kernels` | 6 | 173 | indexLe_normalizedPoincare |
-| `Derivatives.Vacuum` | 2 | 155 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Derivatives.Field` | 1 | 83 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Kernels` | 6 | 175 | indexLe_normalizedPoincare |
+| `Derivatives.Vacuum` | 2 | 157 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Derivatives.Field` | 1 | 85 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.FormalGroup` | 1 | 33 | indexLe_normalizedPoincare |
 | `Reduction.Lattices` | 14 | 31 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.Divisibility` | 4 | 7 | indexLe_normalizedPoincare |

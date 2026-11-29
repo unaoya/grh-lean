@@ -160,11 +160,11 @@
 | `Data.gridDiagEquiv` | `Data.gridDiagEquiv._proof_1` | 0 | 構成的 | exists_equiv_of_card_neg |
 | `Parameters.periodFactor` | `Parameters.periodFactor._proof_6` | 0 | Mathlib などの定理（IsAlgClosed.exists_pow_nat_eq） | CMLattice.chowla_selberg → Exists.imp |
 
-## grh-snapshot（New の choose の箇所 36）
+## grh-snapshot（New の choose の箇所 35）
 
 | 分類 | 箇所 |
 |---|---:|
-| 取り出した値から構成 | 16 |
+| 取り出した値から構成 | 15 |
 | 任意の元（Nonempty） | 5 |
 | その他（要確認） | 4 |
 | choose の性質 | 3 |
@@ -176,13 +176,12 @@
 
 | 定義 | 選ばれる定理 | 定理の閉包 | 分類 | 経路 |
 |---|---|---:|---|---|
-| `New.Data.besselForm` | `New.Data.exists_poincareAt_eq_poincareMap_comp` | 6704 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：構成的）））、New.Filling.Fits.exists_integral_poincareSeries_eq_period → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値の性質）、New.Filling. |
-| `New.Data.besselPoint` | `New.Data.exists_poincareAt_eq_poincareMap_comp` | 6704 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：構成的）））、New.Filling.Fits.exists_integral_poincareSeries_eq_period → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値の性質）、New.Filling. |
-| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6294 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
-| `New.Rows.firstFactorScale` | `New.Data.exists_isIntegralAndSmall_leftSideSeries` | 4453 | 取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（LinearMap.surjective_of_ne_zero）））））））） | And.casesOn［取り出し元：Mathlib などの定理（And.intro）、Eq.mp → Eq.mp → New.Data.stackedMinorDegreeAndDenominator_spec］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元：Mathlib などの |
+| `New.Data.besselForm` | `New.Data.exists_poincareAt_eq_poincareMap_comp` | 6716 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：構成的）））、New.Filling.Fits.exists_integral_poincareSeries_eq_period → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値の性質）、New.Filling. |
+| `New.Data.besselPoint` | `New.Data.exists_poincareAt_eq_poincareMap_comp` | 6716 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：構成的）））、New.Filling.Fits.exists_integral_poincareSeries_eq_period → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値の性質）、New.Filling. |
+| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 5756 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Data.filling` | `New.Data.exists_besselSystem` | 3169 | 構成：値に choose で作る定義 | Exists.casesOn［取り出し元：構成的］ → Exists.casesOn［取り出し元：取り出した値の性質、New.Data.exists_unitary_schur_rep → Exists.casesOn［取り出し元：Mathlib などの定理（Matrix.PosDef.isStrictlyPositive）、Iff.mp］ → And.casesOn［取り出し元：取り出した値の性 |
-| `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2485 | 取り出した値から構成（取り出し元：取り出した値の性質） | Eq.mpr → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Eq.refl））、New.Parameters.exists_isThetaProduct_cmCurve → New.Parameters.exists_isThetaProduct → Exists.casesOn［取り出し元：Mathlib などの定理（Eq.refl） |
-| `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1636 | 場合分け・古典（dite） |  |
+| `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2491 | 取り出した値から構成（取り出し元：取り出した値の性質） | Eq.mpr → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Eq.refl））、New.Parameters.exists_isThetaProduct_cmCurve → New.Parameters.exists_isThetaProduct → Exists.casesOn［取り出し元：Mathlib などの定理（Eq.refl） |
+| `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1643 | 場合分け・古典（dite） |  |
 | `New.Data.branching` | `New.Data.exists_isBranchingMap` | 790 | 取り出した値から構成（取り出し元：仮定から） | Exists.casesOn［取り出し元：仮定から、New.exists_branching_matrix → Eq.ndrec］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Filling.Fits.weylBesselEquiv` | `New.Filling.Fits.exists_weylBesselEquiv` | 468 | その他（要確認） |  |
 | `New.Data.chiMLocalRoot` | `New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen` | 454 | Mathlib などの定理（MulChar.exists_mulChar_orderOf） |  |

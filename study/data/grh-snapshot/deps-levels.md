@@ -4,7 +4,7 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：15746。import の推移閉包の組：104423（宣言で実際に使われる組の割合 15.1%）
+- 宣言の辺から作ったモジュールの組：15748。import の推移閉包の組：104423（宣言で実際に使われる組の割合 15.1%）
 - 閉包の外の組：0（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
@@ -50,14 +50,14 @@ import にだけある辺（上位 20。数は import の本数）：
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
-- `New.OneLift` → `New.Reduction`：17961
-- `New.Congruences` → `Lib.Adelic`：8784
+- `New.OneLift` → `New.Reduction`：17981
+- `New.Congruences` → `Lib.Adelic`：8785
 - `New.Spanning` → `New.Reduction`：6889
-- `New.Determinant` → `Lib.ClassField`：2348
+- `New.Determinant` → `Lib.ClassField`：2362
 - `New.OneLift` → `Lib.ClassField`：1481
-- `New.OneLift` → `Lib.GLn`：1475
-- `New.Reduction` → `Lib.Adelic`：1462
-- `New.Determinant` → `New.Derivatives`：665
+- `New.OneLift` → `Lib.GLn`：1473
+- `New.Reduction` → `Lib.Adelic`：1465
+- `New.Determinant` → `New.Derivatives`：669
 - `New.Congruences` → `New.Derivatives`：593
 - `New.Congruences` → `Lib.Cohomology`：550
 - `New.Determinant` → `Lib.DiscreteSeries`：396

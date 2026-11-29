@@ -6,10 +6,10 @@
 
 枝の頂点から支配木を下る。支配する宣言が 5 以上の子が一つだけで、ほかの子が小さい（合わせて 3 以下）間は、一本道として「→」でつなぐ。枝分かれの点で一段下げる。［］は支配する New の宣言の数、｛｝はその一本道の宣言のファイル。
 
-### C：`New.Data.integral_forms_long`（4173）
+### C：`New.Data.integral_forms_long`（4180）
 
-- `New.Data.integral_forms_long` ［4173］ ｛Determinant.Twist.LongForms｝
-  - `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` ［2948］ ｛Determinant.Twist.LongForms｝
+- `New.Data.integral_forms_long` ［4180］ ｛Determinant.Twist.LongForms｝
+  - `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` ［2951］ ｛Determinant.Twist.LongForms｝
     - `New.exists_isRegularFamily` ［1798］ ｛Congruences.FitTwistsExist｝
       - `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` ［1782］ ｛Congruences.FitTwistsExist｝
         - `New.Selmer.denominatorLe_clearingBound` → `New.Selmer.exists_operator_det_clearingBound` ［1075］ ｛Congruences.FirstOrder.DenominatorBound ×2｝
@@ -246,7 +246,7 @@
       - `New.Selmer.sum_clearingBound_add_padicValNat_le` ［9］ ｛Congruences.FitTwistsExist｝
         - （小さい子 3、計 8 宣言）
       - （小さい子 5、計 6 宣言）
-    - `New.Data.heightLe_liftDeterminant_ratio` ［892］ ｛OneLift.LiftVolumeHeight｝
+    - `New.Data.heightLe_liftDeterminant_ratio` ［895］ ｛OneLift.LiftVolumeHeight｝
       - `New.Data.heightLe_inv_heckeValueProd_div` ［319］ ｛OneLift.HeckeValues.TwistedValueHeights｝
         - `New.Data.heightLe_inv_ratio` ［307］ ｛OneLift.HeckeValues.TwistedValueHeights｝
           - `New.Data.exists_isTestForm_le_norm_inner_trivialLift` ［275］ ｛OneLift.HeckeValues.TwistedValueHeights｝
@@ -293,9 +293,9 @@
                 - （小さい子 7、計 8 宣言）
               - （小さい子 20、計 21 宣言）
             - `New.Data.monomialKernelTestForm_spec` ［22］ ｛OneLift.HeckeValues.TwistedValueHeights｝
-              - `New.Data.isTestForm_trivialLiftClassSum_pointForm` ［7］ ｛OneLift.HeckeValues.TwistedValueHeights｝
-                - （小さい子 3、計 6 宣言）
               - `New.Data.inner_pointForm_kernelForm` ［7］ ｛OneLift.HeckeValues.TwistedValueHeights｝
+                - （小さい子 3、計 6 宣言）
+              - `New.Data.isTestForm_trivialLiftClassSum_pointForm` ［7］ ｛OneLift.HeckeValues.TwistedValueHeights｝
                 - （小さい子 3、計 6 宣言）
               - （小さい子 5、計 7 宣言）
             - （小さい子 22、計 26 宣言）
@@ -305,7 +305,7 @@
             - （小さい子 4、計 4 宣言）
           - （小さい子 13、計 14 宣言）
         - （小さい子 8、計 11 宣言）
-      - `New.Data.isComparisonOperator_comparisonOp` ［238］ ｛OneLift.LiftVolumeHeight｝
+      - `New.Data.isComparisonOperator_comparisonOp` ［293］ ｛OneLift.LiftVolumeHeight｝
         - `New.Rows.periodLift_injective` → `New.Data.eq_zero_of_integral_choiceFn_thetaKernelPairing` ［89］ ｛OneLift.ComparisonOperator.GluingMaps、OneLift.ComparisonOperator.ProductsSpan｝
           - `New.Data.exists_choiceFn_approx` ［39］ ｛OneLift.ComparisonOperator.ProductsSpan｝
             - `New.Data.averagedKernelDatum_error_le` → `New.Rows.averagedKernelDatum_spec` ［14］ ｛OneLift.ComparisonOperator.ProductsSpan、OneLift.ComparisonOperator.ThetaKernelEstimates｝
@@ -314,6 +314,10 @@
           - `New.Data.integrable_mul_holMinorsPi` ［5］ ｛OneLift.ComparisonOperator.ThetaKernelEstimates｝
             - （小さい子 1、計 4 宣言）
           - （小さい子 34、計 41 宣言）
+        - `New.Data.leftSideSeriesScale_spec` ［28］ ｛OneLift.ComparisonOperator.FirstFactors｝
+          - `New.Data.weylGauge_modKernelBilin_stackedDetProdCoords_le_one` ［7］ ｛OneLift.ComparisonOperator.FirstFactors｝
+            - （小さい子 4、計 6 宣言）
+          - （小さい子 16、計 20 宣言）
         - `New.Rows.twistFactor_mul_inner_adjoint_glue` → `New.Rows.inner_adjoint_glue_goodLift_eq_sum_integral` ［21］ ｛OneLift.ComparisonOperator.GluingMaps ×2｝
           - `New.Rows.conj_normalizedDescent_glue` → `New.Rows.DividedSplitting.normalizedDescent_stdClassSum_productForm` → `New.Rows.DividedSplitting.normalizedDescent_productForm` ［12］ ｛OneLift.ComparisonOperator.GluingMaps、OneLift.ComparisonOperator.GluedForms ×2｝
             - （小さい子 4、計 8 宣言）
@@ -326,6 +330,11 @@
           - `New.Rows.normSqAt_glue_le` ［6］ ｛OneLift.ComparisonOperator.GluingMaps｝
             - （小さい子 3、計 5 宣言）
           - （小さい子 5、計 9 宣言）
+        - `New.Data.hasWeightNormSqLeIf_stackedDetProd` ［16］ ｛OneLift.ComparisonOperator.LineCoordinates｝
+          - `New.Data.hasWeightNormSqLeIf_stackedDet` ［9］ ｛OneLift.ComparisonOperator.LineCoordinates｝
+            - （小さい子 5、計 8 宣言）
+          - `New.HasWeightNormSqLeIf.prod` ［6］ ｛OneLift.ComparisonOperator.LineCoordinates｝
+            - （小さい子 5、計 5 宣言）
         - `New.Data.thirdExchangeLeftSide_eq_kernelClassSum` → `New.Data.stdClassSum_thirdExchangeKernel_eq_productDatum` → `New.Rows.stdClassSum_rowStabilizer_eq` ［12］ ｛OneLift.ComparisonOperator.ThreeExchanges ×2、OneLift.ComparisonOperator.OneExchange｝
           - （小さい子 3、計 6 宣言）
         - `New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn` ［8］ ｛OneLift.ComparisonOperator.ThreeExchanges｝
@@ -334,7 +343,7 @@
           - （小さい子 2、計 5 宣言）
         - `New.Data.coe_adjoint_singleLift` ［5］ ｛Determinant.Norms.AdjointThetaLift｝
           - （小さい子 2、計 4 宣言）
-        - （小さい子 53、計 62 宣言）
+        - （小さい子 62、計 73 宣言）
       - `New.Rows.stdClassSum_gramForm_kernelVector_eq_zero` → `New.Rows.stdClassSum_gramForm_eq_zero` → `New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero` ［127］ ｛OneLift.FalseLifts.PeriodsOfFalseLifts ×3｝
         - `New.Rows.descentsVanish_hyperbolicSum` ［120］ ｛OneLift.FalseLifts.PeriodsOfFalseLifts｝
           - `New.DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate` ［103］ ｛OneLift.FalseLifts.BottomOfTower｝
@@ -359,22 +368,13 @@
             - （小さい子 3、計 7 宣言）
           - （小さい子 1、計 1 宣言）
         - （小さい子 4、計 4 宣言）
-      - `New.Data.exists_isIntegralAndSmall_leftSideSeries` ［30］ ｛OneLift.ComparisonOperator.FirstFactors｝
-        - `New.Data.weylGauge_modKernelBilin_stackedDetProdCoords_le_one` ［7］ ｛OneLift.ComparisonOperator.FirstFactors｝
-          - （小さい子 4、計 6 宣言）
-        - （小さい子 18、計 22 宣言）
       - `New.Data.IsComparisonOperator.norm_map_det_liftCompression_le` → `New.Data.normSqAt_starProjection_range_goodLift_le` → `New.DescentPair.normSqAt_starProjection_le` ［16］ ｛OneLift.LiftVolumeHeight ×2、OneLift.TestedForms｝
         - （小さい子 5、計 7 宣言）
-      - `New.Data.hasWeightNormSqLeIf_stackedDetProd` ［16］ ｛OneLift.ComparisonOperator.LineCoordinates｝
-        - `New.Data.hasWeightNormSqLeIf_stackedDet` ［9］ ｛OneLift.ComparisonOperator.LineCoordinates｝
-          - （小さい子 5、計 8 宣言）
-        - `New.HasWeightNormSqLeIf.prod` ［6］ ｛OneLift.ComparisonOperator.LineCoordinates｝
-          - （小さい子 5、計 5 宣言）
       - `New.Rows.DividedSplitting.exists_isGlued` ［12］ ｛OneLift.ComparisonOperator.GluedLattices｝
         - （小さい子 9、計 11 宣言）
       - `New.Rows.splittingV` ［6］ ｛OneLift.ComparisonOperator.GluingMaps｝
         - （小さい子 5、計 5 宣言）
-      - （小さい子 115、計 127 宣言）
+      - （小さい子 110、計 121 宣言）
     - `New.Rows.exists_mul_stdClassSum_eq_integral_modKernel` → `New.Rows.exists_stdClassSum_eq_mul_integral_modKernel` → `New.Rows.standardMatchedPolynomial_classSum` ［21］ ｛Determinant.Exchange.ExplicitMatching ×3｝
       - `New.Rows.standardMatchedPolynomial_spec` ［12］ ｛Determinant.Exchange.ExplicitMatching｝
         - （小さい子 6、計 11 宣言）
@@ -391,18 +391,18 @@
       - （小さい子 4、計 6 宣言）
     - `New.Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one` ［6］ ｛OneLift.ComparisonOperator.ThreeExchanges｝
       - （小さい子 2、計 5 宣言）
-    - `New.DescentPair.chosenGLRep` ［5］ ｛UpperBound.Objects.AuxiliaryPair｝
-      - （小さい子 3、計 4 宣言）
     - `New.Data.heckeOperator` ［5］ ｛Spanning.Multiplicities.HeckeEigensystems｝
       - （小さい子 1、計 4 宣言）
+    - `New.DescentPair.chosenGLRep` ［5］ ｛UpperBound.Objects.AuxiliaryPair｝
+      - （小さい子 3、計 4 宣言）
     - （小さい子 161、計 184 宣言）
-  - `New.Data.exists_span_isAuxiliaryForm_eq_top` → `New.Data.exists_span_short_lifts_eq_top` ［484］ ｛Determinant.Twist.LongForms、Determinant.AuxiliaryForms.SpanningForms｝
-    - `New.Data.exists_lowerChain_integral_and_weylNormSq_le` ［358］ ｛Determinant.AuxiliaryForms.SpanningForms｝
-      - `New.Data.exists_dualPairing_eq_mul_lastPathPeriod` → `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod` ［221］ ｛Determinant.AuxiliaryForms.SpanningForms ×2｝
-        - `New.Data.exists_transfersPeriods_first_last` ［154］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
-          - `New.Data.exists_transfersPeriods_of_turn` ［123］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
-            - `New.Data.exists_transfersPeriods_diagonal` ［31］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
-              - （小さい子 24、計 30 宣言）
+  - `New.Data.exists_span_isAuxiliaryForm_eq_top` → `New.Data.exists_span_short_lifts_eq_top` ［486］ ｛Determinant.Twist.LongForms、Determinant.AuxiliaryForms.SpanningForms｝
+    - `New.Data.exists_lowerChain_integral_and_weylNormSq_le` ［360］ ｛Determinant.AuxiliaryForms.SpanningForms｝
+      - `New.Data.exists_dualPairing_eq_mul_lastPathPeriod` → `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod` ［223］ ｛Determinant.AuxiliaryForms.SpanningForms ×2｝
+        - `New.Data.exists_transfersPeriods_first_last` ［156］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
+          - `New.Data.exists_transfersPeriods_of_turn` ［125］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
+            - `New.Data.exists_transfersPeriods_diagonal` ［33］ ｛Determinant.AuxiliaryForms.DiagonalTurns｝
+              - （小さい子 26、計 32 宣言）
             - `New.Data.Corner.IsTurn.isPathDatum_turned` ［28］ ｛Determinant.AuxiliaryForms.Turns｝
               - `New.Data.Corner.IsTurn.turned_tupleAction` ［8］ ｛Determinant.AuxiliaryForms.Turns｝
                 - （小さい子 7、計 7 宣言）
@@ -434,10 +434,10 @@
         - （小さい子 8、計 8 宣言）
       - `New.Exchange.exists_isBranchingPairing` ［8］ ｛Determinant.AuxiliaryForms.LastPath｝
         - （小さい子 6、計 7 宣言）
-      - `New.GridPath` ［7］ ｛Determinant.AuxiliaryForms.GridPaths｝
-        - （小さい子 5、計 6 宣言）
       - `New.Data.lastPathPeriodDenominator_spec` → `New.Data.lastPathPairingDenominator_spec` ［7］ ｛Determinant.AuxiliaryForms.SpanningForms ×2｝
         - （小さい子 2、計 4 宣言）
+      - `New.GridPath` ［7］ ｛Determinant.AuxiliaryForms.GridPaths｝
+        - （小さい子 5、計 6 宣言）
       - `New.Data.norm_lastPathPeriod_le` ［6］ ｛Determinant.AuxiliaryForms.SpanningForms｝
         - （小さい子 3、計 5 宣言）
       - （小さい子 84、計 86 宣言）
@@ -454,8 +454,8 @@
         - （小さい子 7、計 7 宣言）
       - （小さい子 10、計 10 宣言）
     - （小さい子 50、計 61 宣言）
-  - `New.Exchange.exchange_identity` → `New.Exchange.exchange_theorem` ［236］ ｛Determinant.Exchange.TheoremForPartners ×2｝
-    - `New.Exchange.exchange_of_matches` ［73］ ｛Determinant.Exchange.TheoremForPartners｝
+  - `New.Exchange.exchange_identity` → `New.Exchange.exchange_theorem` ［237］ ｛Determinant.Exchange.TheoremForPartners ×2｝
+    - `New.Exchange.exchange_of_matches` ［74］ ｛Determinant.Exchange.TheoremForPartners｝
       - `New.Exchange.exists_rowColExchangeIdentity_of_even_rank` ［64］ ｛Determinant.Exchange.TheoremForPartners｝
         - `New.Exchange.exists_rowColExchangeIdentity_sum` ［47］ ｛Determinant.Exchange.RealVectors｝
           - `New.Exchange.IsWittBump.isPeriodIdentity` ［16］ ｛Determinant.Exchange.RealVectors｝
@@ -464,7 +464,7 @@
         - `New.Exchange.exists_rowColExchangeIdentity_removing_planes` → `New.Exchange.exists_rowColExchangeIdentity_removing_plane` → `New.Exchange.removePlaneVector_spec` → `New.Exchange.RowColExchangeIdentity.of_planeConstantTerm_eq` ［13］ ｛Determinant.Exchange.RemovingPlanes ×4｝
           - （小さい子 1、計 4 宣言）
         - （小さい子 3、計 3 宣言）
-      - （小さい子 5、計 8 宣言）
+      - （小さい子 6、計 9 宣言）
     - `New.Exchange.exists_thetaLarge_eq_smul_of_isPeriodIdentity` ［55］ ｛Determinant.Exchange.LargeTriple｝
       - `New.Exchange.exists_centreCoeff_eq_mul_of_isPeriodIdentity` ［45］ ｛Determinant.Exchange.LargeTriple｝
         - `New.Exchange.centreCoeff_eq_zero_of_not_representedBy` → `New.Exchange.exists_isometry_fock_functional_eq_zero` ［17］ ｛Determinant.Exchange.NegativeIndices ×2｝
@@ -514,11 +514,11 @@
         - （小さい子 4、計 6 宣言）
       - （小さい子 23、計 28 宣言）
     - （小さい子 3、計 5 宣言）
-  - `New.Data.exists_isTriangle` ［69］ ｛Determinant.Chain.ChainNorms｝
-    - `New.Data.exists_triangleTransposedLift_adjoint_comm` ［30］ ｛Determinant.Chain.ChainNorms｝
+  - `New.Data.exists_isTriangle` ［70］ ｛Determinant.Chain.ChainNorms｝
+    - `New.Data.exists_triangleTransposedLift_adjoint_comm` ［31］ ｛Determinant.Chain.ChainNorms｝
       - `New.Data.exists_triangleLift_triangleReversedLift_comm` ［11］ ｛Determinant.Chain.ChainNorms｝
         - （小さい子 6、計 10 宣言）
-      - （小さい子 13、計 18 宣言）
+      - （小さい子 14、計 19 宣言）
     - （小さい子 28、計 38 宣言）
   - `New.Exchange.one_square_identity_of_isEdgeFamily` → `New.Exchange.equivariant_and_exists_sum_eq_of_areMatched` ［41］ ｛Determinant.Exchange.OneSquare ×2｝
     - `New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul` ［24］ ｛Determinant.Exchange.OneSquare｝
@@ -693,10 +693,10 @@
           - （小さい子 5、計 8 宣言）
         - `New.Grading.smul_map_stringMapFin_latticePlus_le` ［11］ ｛UpperBound.Seesaw.Frequency｝
           - （小さい子 6、計 10 宣言）
-        - `New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt` → `New.Grading.SpansLattice.odd_and_exists_place_of_notMem_latticeMinus` ［9］ ｛UpperBound.Seesaw.Sandwich、UpperBound.Seesaw.StandardLines｝
-          - （小さい子 6、計 6 宣言）
         - `New.Data.unfoldStage_eq_zero_of_scalingGenerator` → `New.Data.doubleLiftChain_eq_zero_of_ramified` ［9］ ｛UpperBound.Seesaw.UnfoldingStages、UpperBound.Objects.CharactersAtLevel｝
           - （小さい子 1、計 4 宣言）
+        - `New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt` → `New.Grading.SpansLattice.odd_and_exists_place_of_notMem_latticeMinus` ［9］ ｛UpperBound.Seesaw.Sandwich、UpperBound.Seesaw.StandardLines｝
+          - （小さい子 6、計 6 宣言）
         - `New.Grading.SpansLattice.mem_lattice_iff` ［6］ ｛UpperBound.Seesaw.StandardLines｝
           - （小さい子 2、計 5 宣言）
         - `New.Data.unfoldStage_eq_zero_of_latticeSplitsAt` ［5］ ｛UpperBound.Seesaw.UnfoldingStages｝
@@ -718,10 +718,10 @@
     - （小さい子 4、計 6 宣言）
   - `New.Data.exists_isStageCut` ［7］ ｛UpperBound.Seesaw.Cut｝
     - （小さい子 3、計 6 宣言）
-  - `New.Seesaw.GradeZeroPart.splitting` ［6］ ｛UpperBound.Seesaw.EdgePairEvaluation｝
-    - （小さい子 4、計 5 宣言）
   - `New.Seesaw.DoubleLiftData.zeroTerm_splitting_tripleWeil` ［6］ ｛UpperBound.Seesaw.EdgePairEvaluation｝
     - （小さい子 5、計 5 宣言）
+  - `New.Seesaw.GradeZeroPart.splitting` ［6］ ｛UpperBound.Seesaw.EdgePairEvaluation｝
+    - （小さい子 4、計 5 宣言）
   - `New.Data.isScalingAtM_of_eq_one_or_eq` ［5］ ｛UpperBound.Seesaw.GoodDatum｝
     - （小さい子 4、計 4 宣言）
   - （小さい子 105、計 112 宣言）
@@ -839,9 +839,9 @@
             - （小さい子 6、計 7 宣言）
           - （小さい子 14、計 18 宣言）
         - （小さい子 8、計 11 宣言）
-      - `New.Filling.lintegral_boxCutoff_le_of_average` ［7］ ｛Spanning.RemainingTerms.SchurTest｝
-        - （小さい子 5、計 6 宣言）
       - `New.Filling.exists_isAddFundamentalDomain_columnLattice` ［7］ ｛Spanning.RemainingTerms.ColumnLattice｝
+        - （小さい子 5、計 6 宣言）
+      - `New.Filling.lintegral_boxCutoff_le_of_average` ［7］ ｛Spanning.RemainingTerms.SchurTest｝
         - （小さい子 5、計 6 宣言）
       - `New.Filling.tsum_orbit_le_of_isLatticeTranslate` ［6］ ｛Spanning.RemainingTerms.SchurOrbit｝
         - （小さい子 5、計 5 宣言）
@@ -901,9 +901,9 @@
         - `New.DiscreteSeries.gaussianAmplitude_spec` ［99］ ｛Appendix.DiscreteSeries.GaussianShape｝
           - `New.DiscreteSeries.weightMinors_neg_paramAddRho_eq_cexp` → `New.DiscreteSeries.weightMinors_conj_reducedExp_eq_cexp` → `New.DiscreteSeries.principalMinor_conj_reducedExp_eq_cexp` ［66］ ｛Appendix.DiscreteSeries.GaussianShape ×2、Appendix.DiscreteSeries.OneMinor｝
             - `New.DiscreteSeries.det_one_add_proj_mul_eq_exp` ［42］ ｛Appendix.DiscreteSeries.MinorSecondOrder｝
-              - `New.DiscreteSeries.expMinorError_spec` ［16］ ｛Appendix.DiscreteSeries.MinorSecondOrder｝
-                - （小さい子 10、計 15 宣言）
               - `New.DiscreteSeries.norm_logMinorRemainder_le` ［16］ ｛Appendix.DiscreteSeries.MinorSecondOrder｝
+                - （小さい子 10、計 15 宣言）
+              - `New.DiscreteSeries.expMinorError_spec` ［16］ ｛Appendix.DiscreteSeries.MinorSecondOrder｝
                 - （小さい子 10、計 15 宣言）
               - （小さい子 7、計 9 宣言）
             - `New.DiscreteSeries.norm_crossTraceSum_sub_le` ［5］ ｛Appendix.DiscreteSeries.OneMinor｝
@@ -983,6 +983,17 @@
     - （小さい子 2、計 4 宣言）
   - （小さい子 12、計 14 宣言）
 
+### New.Data.exists_poincareAt_eq_poincareMap_comp：`New.Data.exists_poincareAt_eq_poincareMap_comp`（72）
+
+- `New.Data.exists_poincareAt_eq_poincareMap_comp` → `New.Filling.Fits.exists_integral_poincareSeries_eq_period` ［72］ ｛Spanning.Unfolding.SeriesPeriod ×2｝
+  - `New.Filling.Fits.exists_dotProduct_besselFn_eq_integral` → `New.Filling.Fits.exists_besselFn_eq_integral` ［29］ ｛Spanning.Unfolding.SeriesPeriod、Spanning.Unfolding.BesselFormula｝
+    - `New.Filling.Fits.besselRealEquiv` ［8］ ｛Spanning.Unfolding.BesselFormula｝
+      - （小さい子 5、計 7 宣言）
+    - （小さい子 12、計 18 宣言）
+  - `New.Filling.Fits.exists_integral_besselMeasure_eq_sum` ［7］ ｛Spanning.Unfolding.SeriesPeriod｝
+    - （小さい子 3、計 6 宣言）
+  - （小さい子 26、計 34 宣言）
+
 ### New.Filling.nonempty_linkSplitting：`New.Filling.nonempty_linkSplitting`（72）
 
 - `New.Filling.nonempty_linkSplitting` ［72］ ｛Spanning.RemainingTerms.Cut｝
@@ -999,17 +1010,6 @@
   - `New.Filling.exists_hasLevelLifts_linkDiscSq_le` ［7］ ｛Spanning.RemainingTerms.LinkLattice｝
     - （小さい子 2、計 6 宣言）
   - （小さい子 14、計 16 宣言）
-
-### New.Data.exists_poincareAt_eq_poincareMap_comp：`New.Data.exists_poincareAt_eq_poincareMap_comp`（72）
-
-- `New.Data.exists_poincareAt_eq_poincareMap_comp` → `New.Filling.Fits.exists_integral_poincareSeries_eq_period` ［72］ ｛Spanning.Unfolding.SeriesPeriod ×2｝
-  - `New.Filling.Fits.exists_dotProduct_besselFn_eq_integral` → `New.Filling.Fits.exists_besselFn_eq_integral` ［29］ ｛Spanning.Unfolding.SeriesPeriod、Spanning.Unfolding.BesselFormula｝
-    - `New.Filling.Fits.besselRealEquiv` ［8］ ｛Spanning.Unfolding.BesselFormula｝
-      - （小さい子 5、計 7 宣言）
-    - （小さい子 12、計 18 宣言）
-  - `New.Filling.Fits.exists_integral_besselMeasure_eq_sum` ［7］ ｛Spanning.Unfolding.SeriesPeriod｝
-    - （小さい子 3、計 6 宣言）
-  - （小さい子 26、計 34 宣言）
 
 ### New.Data.instIsAdmissibleEFilling：`New.Data.instIsAdmissibleEFilling`（52）
 
@@ -1118,13 +1118,6 @@
     - （小さい子 4、計 4 宣言）
   - （小さい子 8、計 8 宣言）
 
-### New.Filling.card_reducedImage_besselU：`New.Filling.card_reducedImage_besselU`（22）
-
-- `New.Filling.card_reducedImage_besselU` ［22］ ｛Spanning.Unfolding.ReducedGroups｝
-  - `New.Filling.mem_reducedImage_besselU` ［16］ ｛Spanning.Unfolding.ReducedGroups｝
-    - （小さい子 11、計 15 宣言）
-  - （小さい子 4、計 5 宣言）
-
 ### New.Filling.exists_isFillingData：`New.Filling.exists_isFillingData`（22）
 
 - `New.Filling.exists_isFillingData` ［22］ ｛Spanning.MainTerm.FillingLevel｝
@@ -1136,6 +1129,20 @@
     - （小さい子 6、計 6 宣言）
   - （小さい子 2、計 2 宣言）
 
+### New.Filling.card_reducedImage_besselU：`New.Filling.card_reducedImage_besselU`（22）
+
+- `New.Filling.card_reducedImage_besselU` ［22］ ｛Spanning.Unfolding.ReducedGroups｝
+  - `New.Filling.mem_reducedImage_besselU` ［16］ ｛Spanning.Unfolding.ReducedGroups｝
+    - （小さい子 11、計 15 宣言）
+  - （小さい子 4、計 5 宣言）
+
+### New.Parameters.norm_jet_le_of_isVacuumCombination：`New.Parameters.norm_jet_le_of_isVacuumCombination`（20）
+
+- `New.Parameters.norm_jet_le_of_isVacuumCombination` → `New.Parameters.norm_jet_translate_le` ［20］ ｛UpperBound.Kernels.JetConjugatesAndBounds ×2｝
+  - `New.Parameters.IsJetConjugation.norm_map_intVacuum_le` → `New.Parameters.norm_omega_vac_le` ［10］ ｛UpperBound.Kernels.JetConjugatesAndBounds ×2｝
+    - （小さい子 4、計 6 宣言）
+  - （小さい子 5、計 6 宣言）
+
 ### New.Parameters.pairedOrbitLength_spec：`New.Parameters.pairedOrbitLength_spec`（20）
 
 - `New.Parameters.pairedOrbitLength_spec` ［20］ ｛Derivatives.Vacuum.ShortVectors｝
@@ -1144,13 +1151,6 @@
       - （小さい子 2、計 5 宣言）
     - （小さい子 3、計 5 宣言）
   - （小さい子 6、計 7 宣言）
-
-### New.Parameters.norm_jet_le_of_isVacuumCombination：`New.Parameters.norm_jet_le_of_isVacuumCombination`（20）
-
-- `New.Parameters.norm_jet_le_of_isVacuumCombination` → `New.Parameters.norm_jet_translate_le` ［20］ ｛UpperBound.Kernels.JetConjugatesAndBounds ×2｝
-  - `New.Parameters.IsJetConjugation.norm_map_intVacuum_le` → `New.Parameters.norm_omega_vac_le` ［10］ ｛UpperBound.Kernels.JetConjugatesAndBounds ×2｝
-    - （小さい子 4、計 6 宣言）
-  - （小さい子 5、計 6 宣言）
 
 ### New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le：`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le`（19）
 
@@ -1182,15 +1182,15 @@
 - `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` → `New.Floors.Gauge.lintegral_invDepthWeight_le` → `New.Floors.Gauge.lintegral_invDepthWeight_succ_le` → `New.Floors.Gauge.lintegral_depth_pow_section_le` ［15］ ｛Spanning.Frames.Depth ×4｝
   - （小さい子 10、計 11 宣言）
 
-### New.Filling.isBoxPartitionOfUnity_reducedIndicator：`New.Filling.isBoxPartitionOfUnity_reducedIndicator`（12）
-
-- `New.Filling.isBoxPartitionOfUnity_reducedIndicator` → `New.Filling.IsResidueDomain.isBoxPartitionOfUnity` → `New.Filling.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset` ［12］ ｛Spanning.Unfolding.Packing、Spanning.Unfolding.ReducedPoints ×2｝
-  - （小さい子 6、計 9 宣言）
-
 ### New.Filling.HasCellRank.finrank_linkedX₀_add_sub：`New.Filling.HasCellRank.finrank_linkedX₀_add_sub`（12）
 
 - `New.Filling.HasCellRank.finrank_linkedX₀_add_sub` → `New.Filling.finrank_linkedX₀_add_one` ［12］ ｛Spanning.Unfolding.TermStructure ×2｝
   - （小さい子 5、計 10 宣言）
+
+### New.Filling.isBoxPartitionOfUnity_reducedIndicator：`New.Filling.isBoxPartitionOfUnity_reducedIndicator`（12）
+
+- `New.Filling.isBoxPartitionOfUnity_reducedIndicator` → `New.Filling.IsResidueDomain.isBoxPartitionOfUnity` → `New.Filling.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset` ［12］ ｛Spanning.Unfolding.Packing、Spanning.Unfolding.ReducedPoints ×2｝
+  - （小さい子 6、計 9 宣言）
 
 ### New.Filling.isLatticeOfRank_and_pairDiscriminant_le：`New.Filling.isLatticeOfRank_and_pairDiscriminant_le`（12）
 
@@ -1204,11 +1204,6 @@
     - （小さい子 5、計 5 宣言）
   - （小さい子 3、計 4 宣言）
 
-### New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads：`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads`（10）
-
-- `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` ［10］ ｛Spanning.Frames.Gains｝
-  - （小さい子 4、計 9 宣言）
-
 ### New.Floors.Gauge.pivotL1Norm_sq_le_of_deep：`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep`（10）
 
 - `New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` → `New.Floors.Gauge.lintegral_deepModulus_sq_le` ［10］ ｛Spanning.Frames.Gains ×2｝
@@ -1219,6 +1214,11 @@
 - `New.Data.trace_heckeOnGood_eq` → `New.Data.trace_mul_tupleIdem_eq` ［10］ ｛Spanning.Multiplicities.EqualMultiplicities ×2｝
   - （小さい子 6、計 7 宣言）
 
+### New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads：`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads`（10）
+
+- `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` ［10］ ｛Spanning.Frames.Gains｝
+  - （小さい子 4、計 9 宣言）
+
 ### New.Parameters.exists_isJetConjugation：`New.Parameters.exists_isJetConjugation`（10）
 
 - `New.Parameters.exists_isJetConjugation` → `New.Parameters.exists_isJetConjugate_translates` ［10］ ｛UpperBound.Kernels.JetConjugatesAndBounds、Derivatives.Vacuum.IntegralVacuum｝
@@ -1228,7 +1228,7 @@
 
 そのファイルの New の宣言のうち、主定理の閉包に入るものを、どの枝に属するかで数える。純度＝一番多い枝の割合。純度が低いファイルは、複数の枝の宣言が同じファイルに置かれている。
 
-| ファイル | 宣言 | 純度 | 主な枝 | C | A | シーソー恒等式 | B | New.Filling.enorm_amplitudeSum_mul_le | ベッセルの系 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Filling.sum_termSize_mul_le | New.Parameters.exists_hasNormalForm | New.Filling.nonempty_linkSplitting | New.Data.exists_poincareAt_eq_poincareMap_comp | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | A | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Filling.pairDiscriminant_sq_le | New.Filling.exists_lifts_linkDiscSq_le | New.Filling.card_reducedImage_besselU | New.Filling.exists_isFillingData | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Parameters.norm_jet_jetSeries_le_one | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | New.Data.trace_heckeOnGood_eq | New.Parameters.exists_isJetConjugation | 共有 | 骨格より上 |
+| ファイル | 宣言 | 純度 | 主な枝 | C | A | シーソー恒等式 | B | New.Filling.enorm_amplitudeSum_mul_le | ベッセルの系 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Filling.sum_termSize_mul_le | New.Parameters.exists_hasNormalForm | New.Data.exists_poincareAt_eq_poincareMap_comp | New.Filling.nonempty_linkSplitting | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | A | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Filling.pairDiscriminant_sq_le | New.Filling.exists_lifts_linkDiscSq_le | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.pairedOrbitLength_spec | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Parameters.norm_jet_jetSeries_le_one | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Parameters.exists_isJetConjugation | 共有 | 骨格より上 |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `Appendix.DiscreteSeries.GaussianShape` | 18 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Appendix.DiscreteSeries.Localization` | 41 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1297,7 +1297,7 @@
 | `Derivatives.Divisibility.NormalForm` | 33 | 55% | 共有 | 11 | 3 |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |
 | `Derivatives.Divisibility.NullFrames` | 33 | 100% | A |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Derivatives.Field.ChosenPlaces` | 44 | 68% | 共有 | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 30 |  |
-| `Derivatives.Field.PrimeDecomposition` | 79 | 73% | 共有 |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 58 | 19 |
+| `Derivatives.Field.PrimeDecomposition` | 81 | 73% | 共有 |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 59 | 20 |
 | `Derivatives.Field.WeilData` | 38 | 92% | 共有 | 2 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 35 |  |
 | `Derivatives.FormalGroup.Exponent` | 51 | 100% | New.Parameters.exists_hasNormalForm |  |  |  |  |  |  |  |  | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Derivatives.FormalGroup.FrobeniusCongruence` | 20 | 100% | New.Parameters.exists_hasNormalForm |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1313,12 +1313,12 @@
 | `Derivatives.Vacuum.IntegralVacuum` | 47 | 70% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 | 33 | 2 |
 | `Derivatives.Vacuum.JetIntegrality` | 18 | 61% | New.Parameters.norm_jet_jetSeries_le_one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  | 7 |  |
 | `Derivatives.Vacuum.Scale` | 4 | 50% | New.Parameters.norm_jet_jetSeries_le_one | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `Derivatives.Vacuum.ShortVectors` | 70 | 37% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  | 24 |  |
+| `Derivatives.Vacuum.ShortVectors` | 70 | 37% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  | 24 |  |
 | `Derivatives.Vacuum.StandardDataProducts` | 31 | 100% | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Derivatives.Vacuum.TightFrames` | 51 | 94% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 48 | 2 |
 | `Determinant.AuxiliaryForms.DeepLevelPoincarePeriod` | 28 | 89% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
 | `Determinant.AuxiliaryForms.DeepLevelVanishing` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant.AuxiliaryForms.DiagonalTurns` | 34 | 100% | C | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Determinant.AuxiliaryForms.DiagonalTurns` | 36 | 100% | C | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.AuxiliaryForms.FirstPath` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.AuxiliaryForms.GridFirstColumns` | 40 | 100% | C | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.AuxiliaryForms.GridPaths` | 51 | 100% | C | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1327,7 +1327,7 @@
 | `Determinant.AuxiliaryForms.RegularParameters` | 13 | 69% | 共有 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
 | `Determinant.AuxiliaryForms.SpanningForms` | 31 | 100% | C | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.AuxiliaryForms.Turns` | 79 | 100% | C | 79 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant.Chain.ChainNorms` | 31 | 100% | C | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Determinant.Chain.ChainNorms` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Chain.Moduli` | 35 | 100% | C | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Chain.NormOfChain` | 28 | 96% | C | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | `Determinant.Chain.SquareLaw` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1343,7 +1343,7 @@
 | `Determinant.Exchange.RealVectors` | 47 | 100% | C | 47 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.RemovingPlanes` | 23 | 100% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.StableSpacesStandardData` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant.Exchange.TheoremForPartners` | 29 | 100% | C | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Determinant.Exchange.TheoremForPartners` | 30 | 100% | C | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.VanishingDescends` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Norms.AdjointThetaLift` | 57 | 100% | C | 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Norms.VectorKernel` | 9 | 100% | C | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1351,7 +1351,7 @@
 | `Determinant.Twist.LongForms` | 10 | 100% | C | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.DeterminantProducts` | 7 | 100% | C | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.ExchangeData` | 68 | 99% | C | 67 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `OneLift.ComparisonOperator.FirstFactors` | 21 | 100% | C | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `OneLift.ComparisonOperator.FirstFactors` | 23 | 100% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.GluedForms` | 13 | 100% | C | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.GluedLattices` | 60 | 100% | C | 60 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.GluingMaps` | 69 | 100% | C | 69 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1359,7 +1359,7 @@
 | `OneLift.ComparisonOperator.OneExchange` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.ProductsSpan` | 27 | 100% | C | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.ComparisonOperator.ThetaKernelEstimates` | 29 | 100% | C | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `OneLift.ComparisonOperator.ThreeExchanges` | 43 | 100% | C | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `OneLift.ComparisonOperator.ThreeExchanges` | 44 | 100% | C | 44 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.FalseLifts.BottomOfTower` | 114 | 100% | C | 114 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.FalseLifts.HyperbolicPlaneStep` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.FalseLifts.PeriodsOfFalseLifts` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1374,11 +1374,11 @@
 | `OneLift.LiftVolumeHeight` | 36 | 100% | C | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.TestedForms` | 37 | 100% | C | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Reduction.Data.AdmissibleData` | 85 | 62% | 骨格より上 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 30 | 53 |
-| `Reduction.Data.Existence` | 108 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 108 |
+| `Reduction.Data.Existence` | 112 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 112 |
 | `Reduction.Data.FieldsAndPlaces` | 66 | 83% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 | 55 |
 | `Reduction.Data.LevelAndTwists` | 51 | 90% | 共有 | 3 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 46 |  |
 | `Reduction.Data.Magnitudes` | 86 | 52% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 45 | 38 |
-| `Reduction.Data.Sizes` | 12 | 42% | 共有 | 2 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 5 |  |
+| `Reduction.Data.Sizes` | 12 | 42% | 共有 | 2 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 5 |  |
 | `Reduction.IntegralTargetForms` | 6 | 67% | 共有 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
 | `Reduction.Lattices.Colength` | 13 | 100% | A |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Reduction.Lattices.Heights` | 16 | 81% | C | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
@@ -1391,11 +1391,11 @@
 | `Reduction.Zeros.PrimeError` | 23 | 87% | 骨格より上 |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 20 |
 | `Reduction.Zeros.PrimeNumberTheorem` | 11 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |
 | `Spanning.Bessel.Average` | 18 | 94% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 17 |  |
-| `Spanning.Bessel.Basic` | 106 | 85% | 共有 |  |  |  | 2 | 7 | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  | 90 |  |
+| `Spanning.Bessel.Basic` | 106 | 85% | 共有 |  |  |  | 2 | 7 | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  | 90 |  |
 | `Spanning.Bessel.CutTailBound` | 28 | 100% | ベッセルの系 |  |  |  |  |  | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Bessel.FillingData` | 21 | 67% | ベッセルの系 |  |  |  |  |  | 14 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
 | `Spanning.Bessel.GramSection` | 55 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.Bessel.LargeFunction` | 44 | 84% | ベッセルの系 |  |  |  |  |  | 37 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `Spanning.Bessel.LargeFunction` | 44 | 84% | ベッセルの系 |  |  |  |  |  | 37 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
 | `Spanning.Bessel.MeanValue` | 35 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Bessel.OpenCellBound` | 39 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Bessel.OpenCellPairing` | 10 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1405,28 +1405,28 @@
 | `Spanning.Frames.BesselVector` | 38 | 79% | 共有 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  | 30 |  |
 | `Spanning.Frames.Correlations` | 59 | 92% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  | 54 |  |
 | `Spanning.Frames.Densities` | 33 | 97% | 共有 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 |  |
-| `Spanning.Frames.Depth` | 45 | 42% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  | 6 |  | 2 |  |  | 19 |  |
+| `Spanning.Frames.Depth` | 45 | 42% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  | 6 | 2 |  |  |  | 19 |  |
 | `Spanning.Frames.FiberMeasures` | 19 | 100% | B |  |  |  | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.FiniteDepth` | 17 | 47% | B |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
 | `Spanning.Frames.FiniteShells` | 22 | 41% | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
 | `Spanning.Frames.FixedLines` | 40 | 88% | B |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `Spanning.Frames.Gains` | 21 | 38% | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 | 5 |  |  | 7 |  |
+| `Spanning.Frames.Gains` | 21 | 38% | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  | 8 |  | 7 |  |
 | `Spanning.Frames.Lengths` | 66 | 95% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  | 63 |  |
 | `Spanning.Frames.Levels` | 71 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 67 |  |
-| `Spanning.Frames.OneFrame` | 31 | 58% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 10 |  |
-| `Spanning.Frames.QuadricPlancherel` | 10 | 80% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  | 8 |  |
+| `Spanning.Frames.OneFrame` | 31 | 58% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 10 |  |
+| `Spanning.Frames.QuadricPlancherel` | 10 | 80% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  | 8 |  |
 | `Spanning.Frames.QuadricVolumes` | 25 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  | 15 |  |
 | `Spanning.Frames.RealBandLimits` | 27 | 100% | ベッセルの系 |  |  |  |  |  | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.RealPlaceGauge` | 71 | 100% | ベッセルの系 |  |  |  |  |  | 71 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.RealShells` | 37 | 100% | ベッセルの系 |  |  |  |  |  | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.Shells` | 12 | 83% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `Spanning.Frames.StandardLevel` | 52 | 69% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 36 |  |
+| `Spanning.Frames.StandardLevel` | 52 | 69% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 36 |  |
 | `Spanning.Frames.TopCorrelation` | 33 | 100% | B |  |  |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.TopFloor` | 31 | 100% | B |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Frames.TwoGauges` | 11 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
 | `Spanning.MainTerm.BadTypes` | 6 | 100% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.MainTerm.EnergyEstimate` | 17 | 100% | B |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.FillingLevel` | 34 | 44% | 共有 |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
+| `Spanning.MainTerm.FillingLevel` | 34 | 44% | 共有 |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
 | `Spanning.MainTerm.FiniteSieveSystem` | 9 | 100% | B |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.MainTerm.Frequencies` | 18 | 100% | B |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.MainTerm.GlobalSieve` | 64 | 97% | B |  |  |  | 62 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
@@ -1434,13 +1434,13 @@
 | `Spanning.MainTerm.KloostermanSum` | 13 | 100% | B |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.MainTerm.SiegelTopBound` | 26 | 100% | B |  |  |  | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.MainTerm.SieveSystem` | 23 | 83% | B |  |  |  | 19 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `Spanning.Multiplicities.EqualMultiplicities` | 28 | 82% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 1 |  |
-| `Spanning.Multiplicities.HeckeEigensystems` | 45 | 56% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  | 15 |  |
-| `Spanning.RemainingTerms.BorderedDeterminant` | 49 | 88% | 共有 |  |  |  |  | 2 |  |  | 1 |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 43 |  |
+| `Spanning.Multiplicities.EqualMultiplicities` | 28 | 82% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  | 1 |  |
+| `Spanning.Multiplicities.HeckeEigensystems` | 45 | 56% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  | 15 |  |
+| `Spanning.RemainingTerms.BorderedDeterminant` | 49 | 88% | 共有 |  |  |  |  | 2 |  |  | 1 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 43 |  |
 | `Spanning.RemainingTerms.Box` | 17 | 88% | 共有 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
 | `Spanning.RemainingTerms.ColumnLattice` | 13 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.RemainingTerms.Count` | 15 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.RemainingTerms.Cut` | 30 | 50% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
+| `Spanning.RemainingTerms.Cut` | 30 | 50% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
 | `Spanning.RemainingTerms.Data` | 16 | 94% | 共有 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
 | `Spanning.RemainingTerms.Discriminants` | 50 | 58% | 共有 |  |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 29 |  |
 | `Spanning.RemainingTerms.FrameCount` | 32 | 97% | New.Filling.sum_termSize_mul_le |  |  |  |  |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
@@ -1448,37 +1448,37 @@
 | `Spanning.RemainingTerms.FramesOverLattice` | 26 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  |  |  | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.RemainingTerms.Gain` | 33 | 52% | New.Filling.pairDiscriminant_sq_le |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  | 6 |  |
 | `Spanning.RemainingTerms.LatticesOfCorank` | 30 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  |  |  | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.RemainingTerms.LinkLattice` | 31 | 39% | New.Filling.exists_lifts_linkDiscSq_le |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 8 |  |
-| `Spanning.RemainingTerms.LinkVectors` | 19 | 89% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
+| `Spanning.RemainingTerms.LinkLattice` | 31 | 39% | New.Filling.exists_lifts_linkDiscSq_le |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 8 |  |
+| `Spanning.RemainingTerms.LinkVectors` | 19 | 89% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
 | `Spanning.RemainingTerms.OneRealPlace` | 72 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 72 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.RemainingTerms.OrbitSize` | 15 | 67% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `Spanning.RemainingTerms.OrthogonalLifts` | 24 | 50% | 共有 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |
+| `Spanning.RemainingTerms.OrthogonalLifts` | 24 | 50% | 共有 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |
 | `Spanning.RemainingTerms.SchurOrbit` | 38 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.RemainingTerms.SchurTest` | 15 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.RemainingTerms.SiegelLemma` | 34 | 41% | 共有 |  |  |  |  |  |  |  | 12 |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
+| `Spanning.RemainingTerms.SiegelLemma` | 34 | 41% | 共有 |  |  |  |  |  |  |  | 12 |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
 | `Spanning.RemainingTerms.Size` | 23 | 57% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  | 1 | 13 |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
 | `Spanning.RemainingTerms.Sum` | 26 | 35% | 共有 |  |  |  |  | 1 |  |  | 8 |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
 | `Spanning.SecondMoment.FewTranslates` | 33 | 61% | 共有 |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |
 | `Spanning.SecondMoment.PositiveType` | 8 | 100% | B |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.SecondMoment.SpanningTheorem` | 22 | 36% | 共有 | 1 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |
 | `Spanning.Unfolding.AmplitudeSums` | 38 | 97% | 共有 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 37 |  |
-| `Spanning.Unfolding.BesselFormula` | 25 | 100% | New.Data.exists_poincareAt_eq_poincareMap_comp |  |  |  |  |  |  |  |  |  |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.Unfolding.BesselFormula` | 25 | 100% | New.Data.exists_poincareAt_eq_poincareMap_comp |  |  |  |  |  |  |  |  |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Spanning.Unfolding.BesselLevelStructure` | 66 | 95% | 共有 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 63 |  |
-| `Spanning.Unfolding.Climbing` | 75 | 59% | 共有 |  |  |  | 10 |  |  |  |  |  | 18 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 44 |  |
+| `Spanning.Unfolding.Climbing` | 75 | 59% | 共有 |  |  |  | 10 |  |  |  |  |  |  | 18 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 44 |  |
 | `Spanning.Unfolding.CutoffIntegral` | 39 | 90% | New.Filling.lintegral_classCutoff_eq_unipotentCovolume |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
 | `Spanning.Unfolding.FillingAdmissible` | 27 | 85% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
 | `Spanning.Unfolding.FrameMass` | 20 | 100% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.Unfolding.Link` | 75 | 93% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 70 |  |
+| `Spanning.Unfolding.Link` | 75 | 93% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 70 |  |
 | `Spanning.Unfolding.MomentBounds` | 16 | 88% | B |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
 | `Spanning.Unfolding.Moments` | 42 | 55% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `Spanning.Unfolding.Packing` | 16 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 15 |  |
-| `Spanning.Unfolding.PoincareSeries` | 66 | 79% | 共有 |  |  |  |  |  |  |  |  |  |  | 12 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 52 |  |
-| `Spanning.Unfolding.ReducedGroups` | 28 | 79% | New.Filling.card_reducedImage_besselU |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `Spanning.Unfolding.ReducedPoints` | 17 | 47% | 共有 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  | 8 |  |
-| `Spanning.Unfolding.SeriesPeriod` | 38 | 89% | New.Data.exists_poincareAt_eq_poincareMap_comp |  |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `Spanning.Unfolding.Setup` | 149 | 95% | 共有 |  |  |  | 3 | 2 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 141 |  |
+| `Spanning.Unfolding.Packing` | 16 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 15 |  |
+| `Spanning.Unfolding.PoincareSeries` | 66 | 79% | 共有 |  |  |  |  |  |  |  |  |  | 12 |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 52 |  |
+| `Spanning.Unfolding.ReducedGroups` | 28 | 79% | New.Filling.card_reducedImage_besselU |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `Spanning.Unfolding.ReducedPoints` | 20 | 55% | 共有 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  | 11 |  |
+| `Spanning.Unfolding.SeriesPeriod` | 38 | 89% | New.Data.exists_poincareAt_eq_poincareMap_comp |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `Spanning.Unfolding.Setup` | 149 | 95% | 共有 |  |  |  | 3 | 2 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 141 |  |
 | `Spanning.Unfolding.SquareExpansion` | 39 | 49% | 共有 |  |  |  | 5 |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19 |  |
-| `Spanning.Unfolding.TermStructure` | 72 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  | 43 |  |
+| `Spanning.Unfolding.TermStructure` | 72 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  | 43 |  |
 | `Spanning.Unfolding.Terms` | 57 | 88% | 共有 |  |  |  |  | 5 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 50 |  |
 | `UpperBound.Divisibility.ChainDatumExpansion` | 25 | 56% | New.Data.IsChainDatum.expandedChainDatum_spec |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  | 6 |  |
 | `UpperBound.Divisibility.ChainValuation` | 13 | 62% | A |  | 8 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
@@ -1502,7 +1502,7 @@
 | `UpperBound.ElementaryDivisors.RootLemma` | 98 | 100% | A |  | 98 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 98 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `UpperBound.ElementaryDivisors.TwistingData` | 51 | 100% | A |  | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `UpperBound.Kernels.DefiniteKernelSize` | 17 | 100% | C | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Kernels.JetConjugatesAndBounds` | 37 | 54% | New.Parameters.norm_jet_le_of_isVacuumCombination | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  | 2 | 13 |  |
+| `UpperBound.Kernels.JetConjugatesAndBounds` | 37 | 54% | New.Parameters.norm_jet_le_of_isVacuumCombination | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 13 |  |
 | `UpperBound.Kernels.ThetaLiftGauge` | 22 | 45% | C | 10 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |
 | `UpperBound.Objects.AuxiliaryPair` | 88 | 93% | C | 82 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
 | `UpperBound.Objects.CharactersAtLevel` | 6 | 67% | シーソー恒等式 |  | 1 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
@@ -1536,26 +1536,26 @@
 | `UpperBound.Size.Estimates` | 20 | 70% | 共有 | 2 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
 | `UpperBound.Size.ShortColumns` | 65 | 88% | 共有 |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 57 |  |
 
-ファイル 305。純度 100% のファイル 184、80% 以上 240、50% 未満 16。
+ファイル 305。純度 100% のファイル 184、80% 以上 240、50% 未満 15。
 
 ## 3. フォルダ × 枝（宣言の数）
 
-| フォルダ | 宣言 | C | A | シーソー恒等式 | B | New.Filling.enorm_amplitudeSum_mul_le | ベッセルの系 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Filling.sum_termSize_mul_le | New.Parameters.exists_hasNormalForm | New.Filling.nonempty_linkSplitting | New.Data.exists_poincareAt_eq_poincareMap_comp | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | A | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Filling.pairDiscriminant_sq_le | New.Filling.exists_lifts_linkDiscSq_le | New.Filling.card_reducedImage_besselU | New.Filling.exists_isFillingData | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Parameters.norm_jet_jetSeries_le_one | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | New.Data.trace_heckeOnGood_eq | New.Parameters.exists_isJetConjugation | 共有 | 骨格より上 |
+| フォルダ | 宣言 | C | A | シーソー恒等式 | B | New.Filling.enorm_amplitudeSum_mul_le | ベッセルの系 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Filling.sum_termSize_mul_le | New.Parameters.exists_hasNormalForm | New.Data.exists_poincareAt_eq_poincareMap_comp | New.Filling.nonempty_linkSplitting | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | A | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Filling.pairDiscriminant_sq_le | New.Filling.exists_lifts_linkDiscSq_le | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.pairedOrbitLength_spec | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Parameters.norm_jet_jetSeries_le_one | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Parameters.exists_isJetConjugation | 共有 | 骨格より上 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Spanning` | 3112 | 49 |  |  | 417 | 348 | 239 |  | 186 |  | 72 | 72 | 48 |  | 48 | 47 | 41 |  | 35 |  | 30 | 23 | 22 | 22 |  |  | 19 |  |  | 15 | 12 | 12 | 12 | 11 | 10 | 10 | 9 |  | 1303 |  |
-| `UpperBound` | 2108 | 164 | 870 | 454 |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 870 |  |  |  |  |  |  |  | 20 |  |  | 16 |  |  |  |  |  |  |  |  | 2 | 581 |  |
+| `Spanning` | 3115 | 49 |  |  | 417 | 348 | 239 |  | 186 |  | 72 | 72 | 48 |  | 48 | 47 | 41 |  | 35 |  | 30 | 23 | 22 | 22 |  |  | 19 |  |  | 15 | 12 | 12 | 12 | 11 | 10 | 9 | 10 |  | 1306 |  |
+| `UpperBound` | 2108 | 164 | 870 | 454 |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 870 |  |  |  |  |  |  | 20 |  |  |  | 16 |  |  |  |  |  |  |  |  | 2 | 581 |  |
 | `Congruences` | 1757 | 1757 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant` | 1117 | 1103 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
-| `OneLift` | 806 | 805 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `Derivatives` | 788 | 246 | 82 | 1 |  |  |  |  |  | 88 |  |  |  |  |  |  |  | 82 |  | 33 |  |  |  |  | 20 |  |  | 18 |  |  |  |  |  |  |  |  |  | 8 | 269 | 23 |
-| `Reduction` | 588 | 37 | 37 |  | 5 |  |  |  |  |  |  |  | 4 |  |  |  | 1 | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 195 | 308 |
+| `Determinant` | 1121 | 1107 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
+| `OneLift` | 809 | 808 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `Derivatives` | 790 | 246 | 82 | 1 |  |  |  |  |  | 88 |  |  |  |  |  |  |  | 82 |  | 33 |  |  |  |  |  | 20 |  | 18 |  |  |  |  |  |  |  |  |  | 8 | 270 | 24 |
+| `Reduction` | 592 | 37 | 37 |  | 5 |  |  |  |  |  |  |  | 4 |  |  |  | 1 | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 195 | 312 |
 | `Appendix` | 323 | 12 |  |  |  |  | 2 | 195 |  |  |  |  |  | 52 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 62 |  |
 
 ## 4. 枝ごとの、ファイルとフォルダの広がり
 
 | 枝 | 宣言 | ファイル | フォルダ | 主なフォルダ（宣言） |
 |---|---:|---:|---:|---|
-| C | 4173 | 145 | 8 | Congruences 1757、Determinant 1103、OneLift 805、Derivatives 246 |
+| C | 4180 | 145 | 8 | Congruences 1757、Determinant 1107、OneLift 808、Derivatives 246 |
 | A | 949 | 38 | 3 | UpperBound 837、Derivatives 82、Reduction 30 |
 | シーソー恒等式 | 455 | 23 | 2 | UpperBound 454、Derivatives 1 |
 | B | 422 | 31 | 2 | Spanning 417、Reduction 5 |
@@ -1564,32 +1564,32 @@
 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 195 | 8 | 1 | Appendix 195 |
 | New.Filling.sum_termSize_mul_le | 186 | 14 | 1 | Spanning 186 |
 | New.Parameters.exists_hasNormalForm | 88 | 5 | 1 | Derivatives 88 |
-| New.Filling.nonempty_linkSplitting | 72 | 7 | 1 | Spanning 72 |
 | New.Data.exists_poincareAt_eq_poincareMap_comp | 72 | 4 | 1 | Spanning 72 |
+| New.Filling.nonempty_linkSplitting | 72 | 7 | 1 | Spanning 72 |
 | New.Data.instIsAdmissibleEFilling | 52 | 7 | 2 | Spanning 48、Reduction 4 |
 | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 52 | 1 | 1 | Appendix 52 |
 | New.Filling.sqrt_secondMoment_compl_besselS_le | 48 | 5 | 1 | Spanning 48 |
 | New.Floors.Gauge.lintegral_le_of_shells | 47 | 5 | 1 | Spanning 47 |
-| New.Data.isNearIsometry_e₀_comp_scaledPoincare | 43 | 7 | 3 | Spanning 41、UpperBound 1、Reduction 1 |
+| New.Data.isNearIsometry_e₀_comp_scaledPoincare | 43 | 7 | 3 | Spanning 41、Reduction 1、UpperBound 1 |
 | A | 40 | 10 | 2 | UpperBound 33、Reduction 7 |
 | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | 35 | 1 | 1 | Spanning 35 |
 | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | 33 | 2 | 1 | Derivatives 33 |
 | New.Filling.pairDiscriminant_sq_le | 30 | 2 | 1 | Spanning 30 |
 | New.Filling.exists_lifts_linkDiscSq_le | 23 | 2 | 1 | Spanning 23 |
-| New.Filling.card_reducedImage_besselU | 22 | 1 | 1 | Spanning 22 |
 | New.Filling.exists_isFillingData | 22 | 2 | 1 | Spanning 22 |
-| New.Parameters.pairedOrbitLength_spec | 20 | 1 | 1 | Derivatives 20 |
+| New.Filling.card_reducedImage_besselU | 22 | 1 | 1 | Spanning 22 |
 | New.Parameters.norm_jet_le_of_isVacuumCombination | 20 | 1 | 1 | UpperBound 20 |
+| New.Parameters.pairedOrbitLength_spec | 20 | 1 | 1 | Derivatives 20 |
 | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | 19 | 3 | 1 | Spanning 19 |
 | New.Parameters.norm_jet_jetSeries_le_one | 18 | 4 | 1 | Derivatives 18 |
 | New.Data.IsChainDatum.expandedChainDatum_spec | 16 | 2 | 1 | UpperBound 16 |
 | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | 15 | 2 | 1 | Spanning 15 |
-| New.Filling.isBoxPartitionOfUnity_reducedIndicator | 12 | 4 | 1 | Spanning 12 |
 | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | 12 | 2 | 1 | Spanning 12 |
+| New.Filling.isBoxPartitionOfUnity_reducedIndicator | 12 | 4 | 1 | Spanning 12 |
 | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | 12 | 4 | 1 | Spanning 12 |
 | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | 11 | 3 | 1 | Spanning 11 |
-| New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | 10 | 2 | 1 | Spanning 10 |
 | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | 10 | 3 | 1 | Spanning 10 |
 | New.Data.trace_heckeOnGood_eq | 10 | 3 | 2 | Spanning 9、Reduction 1 |
+| New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | 10 | 2 | 1 | Spanning 10 |
 | New.Parameters.exists_isJetConjugation | 10 | 2 | 2 | Derivatives 8、UpperBound 2 |
 

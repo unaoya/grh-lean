@@ -46,8 +46,8 @@ flowchart TD
 | `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | 54 | 70 |  |
 | `norm_daggerForms_le_one` | Derivatives.FormalGroup.ThetaProducts:234 | 8 | 29 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 |  |
-| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | 30 | 8 |  |
 | `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:143 | 25 | 8 |  |
+| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | 30 | 8 |  |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | 21 | 7 |  |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | 6 | 6 |  |
 | `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:298 | 53 | 6 |  |
@@ -55,12 +55,12 @@ flowchart TD
 
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）
 
-閉包：New の宣言 235（定理 173、行数の合計 2643）、Lib の宣言 2967、New のモジュール 8。別の評価は使わない。
+閉包：New の宣言 237（定理 174、行数の合計 2648）、Lib の宣言 2974、New のモジュール 8。別の評価は使わない。
 
 ```mermaid
 flowchart TD
   subgraph f0["Derivatives.Field"]
-    m0["PrimeDecomposition（39）"]
+    m0["PrimeDecomposition（41）"]
     m1["WeilData（28）"]
   end
   subgraph f1["Derivatives.Vacuum"]
@@ -90,19 +90,19 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:730 | 57 | 231 |  |
+| `norm_jet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:730 | 57 | 233 |  |
 | `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 |  |
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:362）
 
-閉包：New の宣言 459（定理 295、行数の合計 4974）、Lib の宣言 5108、New のモジュール 20。別の評価は使わない。
+閉包：New の宣言 461（定理 296、行数の合計 4979）、Lib の宣言 5117、New のモジュール 20。別の評価は使わない。
 
 ```mermaid
 flowchart TD
   subgraph f0["Derivatives.Field"]
     m0["ChosenPlaces（19）"]
-    m1["PrimeDecomposition（58）"]
+    m1["PrimeDecomposition（60）"]
     m2["WeilData（30）"]
   end
   subgraph f1["Derivatives.Vacuum"]
@@ -167,18 +167,18 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 341 |  |
-| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 297 |  |
-| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 250 |  |
-| `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 152 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
+| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 67 | 343 |  |
+| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 299 |  |
+| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:314 | 47 | 252 |  |
+| `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:365 | 2 | 154 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 50 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 48 |  |
 | `bigOmega_pos` | Derivatives.Vacuum.IntegralVacuum:472 | 4 | 16 |  |
 
 ### ③ jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）
 
-閉包：New の宣言 455（定理 319、行数の合計 5401）、Lib の宣言 2893、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 457（定理 320、行数の合計 5406）、Lib の宣言 2900、New のモジュール 16。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -188,7 +188,7 @@ flowchart TD
     m2["NullFrames（33）"]
   end
   subgraph f1["Derivatives.Field"]
-    m3["PrimeDecomposition（34）"]
+    m3["PrimeDecomposition（36）"]
     m4["WeilData（25）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
@@ -234,14 +234,14 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | 38 | 381 |  |
+| `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | 38 | 383 |  |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:694 | 28 | 122 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | 6 | 6 | ⓪ |
 
 ### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.UpperBound.Kernels.ThetaLiftGauge:331）
 
-閉包：New の宣言 475（定理 337、行数の合計 5826）、Lib の宣言 3196、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
+閉包：New の宣言 477（定理 338、行数の合計 5831）、Lib の宣言 3203、New のモジュール 18。証明の中で使う別の評価：⓪ `exists_hasNormalForm`、③ `norm_jet_minorProd_jetSeries_le`。
 
 ```mermaid
 flowchart TD
@@ -251,7 +251,7 @@ flowchart TD
     m2["NullFrames（33）"]
   end
   subgraph f1["Derivatives.Field"]
-    m3["PrimeDecomposition（34）"]
+    m3["PrimeDecomposition（36）"]
     m4["WeilData（25）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
@@ -305,15 +305,15 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:202 | 29 | 455 | ③ |
-| `omega_mem_raises_of_jet_minorProd_le` | UpperBound.Kernels.ThetaLiftGauge:249 | 42 | 171 |  |
+| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:202 | 29 | 457 | ③ |
+| `omega_mem_raises_of_jet_minorProd_le` | UpperBound.Kernels.ThetaLiftGauge:249 | 42 | 173 |  |
 | `diagonalWeight_one` | UpperBound.Kernels.ThetaLiftGauge:138 | 4 | 11 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪、③ |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | 6 | 6 | ⓪、③ |
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）
 
-閉包：New の宣言 726（定理 548、行数の合計 7690）、Lib の宣言 2987、New のモジュール 23。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
+閉包：New の宣言 728（定理 549、行数の合計 7695）、Lib の宣言 2994、New のモジュール 23。証明の中で使う別の評価：⓪ `exists_hasNormalForm`。
 
 ```mermaid
 flowchart TD
@@ -322,7 +322,7 @@ flowchart TD
   end
   subgraph f1["Derivatives.Field"]
     m1["ChosenPlaces（5）"]
-    m2["PrimeDecomposition（43）"]
+    m2["PrimeDecomposition（45）"]
     m3["WeilData（25）"]
   end
   subgraph f2["Derivatives.FormalGroup"]
@@ -389,15 +389,15 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `leastValLE_twelve` | Derivatives.Sharpness.Cases:680 | 18 | 538 |  |
-| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | 45 | 272 |  |
-| `levelFrame_spec` | Derivatives.Vacuum.ShortVectors:890 | 29 | 268 |  |
-| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | 50 | 194 |  |
-| `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:449 | 9 | 155 |  |
+| `leastValLE_twelve` | Derivatives.Sharpness.Cases:680 | 18 | 540 |  |
+| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | 45 | 274 |  |
+| `levelFrame_spec` | Derivatives.Vacuum.ShortVectors:890 | 29 | 270 |  |
+| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | 50 | 196 |  |
+| `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:449 | 9 | 157 |  |
 | `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:76 | 4 | 102 |  |
 | `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:241 | 1 | 53 |  |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 50 |  |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:247 | 1 | 50 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:193 | 1 | 48 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | 1 | 9 | ⓪ |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:122 | 7 | 1 |  |

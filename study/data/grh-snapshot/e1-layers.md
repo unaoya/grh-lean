@@ -81,23 +81,23 @@ flowchart TD
 
 | 層 | 宣言 |  | 場所 | Claude の分類 | 代数（Shimura） | 解析 | 組合せ（シューア加群） | 閉包 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 一段目 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New | UpperBound.Kernels.JetConjugatesAndBounds:865 | 組み立て | 112 | 363 | 152 | 3202 |
+| 一段目 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New | UpperBound.Kernels.JetConjugatesAndBounds:865 | 組み立て | 112 | 364 | 152 | 3211 |
 | 一段目 | `sqrt_weylNormSq_le_of_dual` | Lib | General.LinearAlgebra.MatrixNormBounds:125 | 組合せ | 0 | 0 | 118 | 132 |
 | 二段目 | `hasConjugateGrowth_schurCoeffPoly` | New | UpperBound.Kernels.JetConjugatesAndBounds:829 | 組合せ | 0 | 1 | 147 | 245 |
 | 二段目 | `weylNormSq_schur_le` | Lib | GLn.SchurModule.SchurNorm:205 | 組合せ | 0 | 0 | 145 | 163 |
 | 二段目 | `sqrt_prod_pow_le_exp` | New | UpperBound.Kernels.JetConjugatesAndBounds:788 | 初等的な不等式 | 0 | 1 | 0 | 2 |
-| 二段目 | `norm_jet_le_of_isVacuumCombination` | New | UpperBound.Kernels.JetConjugatesAndBounds:730 | 組み立て | 112 | 362 | 5 | 3036 |
-| 二段目 | `pairWeil_apply` | Lib | Weil.DualPair.WeilAction:244 | 代数 | 0 | 61 | 0 | 702 |
+| 二段目 | `norm_jet_le_of_isVacuumCombination` | New | UpperBound.Kernels.JetConjugatesAndBounds:730 | 組み立て | 112 | 363 | 5 | 3045 |
+| 二段目 | `pairWeil_apply` | Lib | Weil.DualPair.WeilAction:244 | 代数 | 0 | 61 | 0 | 706 |
 | 二段目 | `exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho` | Lib | Weil.Construction.VacuumProjections:130 | 代数 | 0 | 24 | 0 | 279 |
-| 三段目 | `norm_jet_translate_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:617 | 解析 | 112 | 361 | 5 | 3012 |
-| 三段目 | `map_jet_eq_integral` | New | UpperBound.Kernels.JetConjugatesAndBounds:587 | 解析 | 81 | 135 | 3 | 2185 |
-| 三段目 | `jet_jetSeries_eq_theta` | Lib | Weil.Construction.ThetaJets:99 | 解析 | 0 | 100 | 2 | 857 |
-| 三段目 | `theta_integrated` | Lib | Weil.MixedModel.RealTheta:101 | 解析 | 0 | 85 | 0 | 838 |
+| 三段目 | `norm_jet_translate_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:617 | 解析 | 112 | 362 | 5 | 3021 |
+| 三段目 | `map_jet_eq_integral` | New | UpperBound.Kernels.JetConjugatesAndBounds:587 | 解析 | 81 | 135 | 3 | 2191 |
+| 三段目 | `jet_jetSeries_eq_theta` | Lib | Weil.Construction.ThetaJets:99 | 解析 | 0 | 100 | 2 | 861 |
+| 三段目 | `theta_integrated` | Lib | Weil.MixedModel.RealTheta:101 | 解析 | 0 | 85 | 0 | 842 |
 | 三段目 | `norm_integral_normalizedVolume_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:556 | 解析 | 0 | 5 | 0 | 7 |
-| 四段目 | `exists_isJetConjugation` | New | UpperBound.Kernels.JetConjugatesAndBounds:142 | 代数 | 112 | 140 | 4 | 2518 |
-| 四段目 | `exists_isJetConjugate_translates` | New | Derivatives.Vacuum.IntegralVacuum:610 | 代数 | 112 | 140 | 4 | 2511 |
-| 四段目 | `ScalesTranslations.map_omega` | Lib | Weil.DualPair.GaloisLaw:375 | 代数 | 0 | 107 | 0 | 856 |
-| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:446 | 代数 | 112 | 357 | 4 | 2984 |
-| 四段目 | `norm_gal_intVacuum_le` | New | Derivatives.Vacuum.IntegralVacuum:385 | 代数 | 112 | 289 | 4 | 2625 |
-| 四段目 | `norm_omega_vac_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:389 | 解析 | 6 | 106 | 0 | 1690 |
+| 四段目 | `exists_isJetConjugation` | New | UpperBound.Kernels.JetConjugatesAndBounds:142 | 代数 | 112 | 140 | 4 | 2524 |
+| 四段目 | `exists_isJetConjugate_translates` | New | Derivatives.Vacuum.IntegralVacuum:610 | 代数 | 112 | 140 | 4 | 2517 |
+| 四段目 | `ScalesTranslations.map_omega` | Lib | Weil.DualPair.GaloisLaw:375 | 代数 | 0 | 107 | 0 | 860 |
+| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:446 | 代数 | 112 | 358 | 4 | 2993 |
+| 四段目 | `norm_gal_intVacuum_le` | New | Derivatives.Vacuum.IntegralVacuum:385 | 代数 | 112 | 290 | 4 | 2634 |
+| 四段目 | `norm_omega_vac_le` | New | UpperBound.Kernels.JetConjugatesAndBounds:389 | 解析 | 6 | 106 | 0 | 1696 |
 

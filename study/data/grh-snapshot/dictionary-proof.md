@@ -1,6 +1,6 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:516）。閉包：New の宣言 243（定理 166、行数の合計 2398）、Lib の宣言 2545、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:516）。閉包：New の宣言 245（定理 167、行数の合計 2403）、Lib の宣言 2552、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -66,7 +66,7 @@ flowchart TD
   d22 --> d20
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 220 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 222 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -94,23 +94,23 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:799 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:856 | thm | 84 | Let `V` be a standard space (signs `1`, point the identity). |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Algebra`（11）、`Lib.ClassField.Places`（11）、`Lib.Adelic.Unitary`（7）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）
+Lib の入り口：New の宣言が直接使う Lib の宣言 273。フォルダごと：`Lib.Weil.Construction`（68）、`Lib.Adelic.Adeles`（45）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（22）、`Lib.Shimura.ComplexTheta`（12）、`Lib.General.Algebra`（11）、`Lib.ClassField.Places`（11）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）、`Lib.Adelic.Unitary`（7）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:104 | 6 |
-| `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 5 |
+| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:106 | 6 |
 | `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 5 |
+| `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 5 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1029 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:675 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:664 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1019 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
 | `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 3 |
-| `QuadField.coe_star_eq_conj` | Lib.General.NumberTheory.ImaginaryQuadraticField:183 | 2 |
-| `QuadField.betaK_mul_one_sub` | Lib.General.NumberTheory.ImaginaryQuadraticField:229 | 2 |
-| `thetaShift_prod` | Lib.Shimura.ComplexTheta.DimensionFormula:724 | 2 |
-| `v_conjLoc` | Lib.Adelic.Adeles.Basic:454 | 2 |
+| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
+| `conj_mem_quadInt` | Lib.General.NumberTheory.SUnitsAndClassNumber:118 | 2 |
+| `QuadField.area_eq_of_eq_scaledIdeal` | Lib.CM.GoodReduction:271 | 2 |
+| `Space.exists_fourier_coefficients` | Lib.Weil.Construction.FourierInversion:425 | 2 |
+| `Space.theta_rho` | Lib.Weil.Construction.AdelicRepresentation:1062 | 2 |
 
