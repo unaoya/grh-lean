@@ -97,7 +97,7 @@ run twist-position $PY $T/concept_position.py $ED --spec $T/twist-position.json
 # データ D の成分の使われ方（成分と注記は data-roles.json）
 run data-roles $PY $T/decl_usage.py $ED --spec $T/data-roles.json
 
-# 文書と道具の設定が名前で引いている宣言の一覧（リファクタリングで「消さない宣言」を確かめるのに使う）
+# 文書と道具の設定が名前で引いている宣言の一覧（監視が、印ごとの差分で、この一覧の宣言の変化を別に出すのに使う）
 run cited-decls $PY $T/cited_decls.py $ED study/data/cited-decls.txt study/notes/mainproof.tex study/notes/endgame-grh.tex $T/names.json $T/quantities.json $T/data-roles.json $T/twist-position.json
 
 if [ "$HTML" = 1 ]; then
