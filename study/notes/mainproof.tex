@@ -2195,7 +2195,7 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item 上の鎖と下の鎖は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）で、この章では扱わない。
+\item 上の鎖と下の鎖は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）で、この章では扱わない。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを $m$ 回くり返す形になっている（注意~\ref{rem:seesawsteps}）。
 \item 補助の持ち上げ $W_j \to V_j$ は、\textbf{下の鎖の一部ではない。}$W_j$ から $W_{j+1}$ への写像は無い。$j$ ごとに別々の、一本きりの持ち上げである。
 \item 添字 $j$ は、下の鎖の $j$ 段目 $Y_{j-1} \to Y_j$ に対応する。下の鎖の $j$ 段目は、指標 $\mu_j$（重さ $-w_j$）を使って、長さ $t$ の\textbf{塊}（$t$ 個の基底ベクトル）を一つ足す。補助の持ち上げ $W_j \to V_j$ は、同じ指標 $\mu_j$ を使って、階数 $r$ の空間に、同じ塊を一つだけ足す。
 \end{itemize}
@@ -2801,6 +2801,16 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item 途中で、定値の空間 $X$ の間の解析的なテータ積分を、代数的な持ち上げと同一視する。定理~\ref{thm:istheta} を使うのは、ここ（\ref{sec:istheta}）。
 \item 注釈は、一本のテータ持ち上げでベッセル周期やフーリエ--ヤコビ周期がどう移るかは、局所でも大域でも既知とし、関連する文献に B.~Wang（2025）、Gomez--Zhu（2014）、Gan--Ichino（2016）を挙げる。右辺の係数に導手の外で新しい分母が出ないことについては、Gross（1999）、Hsieh--Namikawa（2015）、X.~Zhang（2022）を挙げる。
 \item 証明の中身は読んでいない。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[全体の等式か、段ごとの等式か]\label{rem:seesawsteps}\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{主張は、全体の等式一つである。}定理（\lean{seesaw_identity}）は、「ポアンカレ写像のあと下の鎖 $m$ 本」と「上の鎖 $m$ 本のあと $Y_m$ への制限」が、定数倍を除いて等しいと言う。「$Y_{j-1} \to Y_j$ と $X_{j-1} \to X_j$ が対応する」という段ごとの等式は、定理の主張には無い。
+\item \textbf{証明は、一段ずつである。}一段ぶんの道具は、Lib の一般の補題 \lean{Exchange.seesaw_periods}（\src{Lib/Weil/Seesaw.lean:657}）で、二組の持ち上げ（$S \to T$ と $T' \to S'$）について、周期を一方の持ち上げから他方の持ち上げに移す。これを、下の鎖に沿って $m$ 回使う。
+\item \textbf{途中の段で保たれているもの}（\textsf{UnfoldingStages.lean}、\textsf{SeesawIdentity.lean} の冒頭の注釈による）：下の鎖の空間は $Y_j = X_j \oplus (\text{長さ } 2\varrho + 1 - j \text{ の列})$ という次数付きの形（定義「下の鎖の空間 $Y_j$」）で、$U(Y_j)$ の中にベッセル群 $R_j$ がある。証明は、$\Theta_\xi\mathcal{P}\varphi$ を $Y_m$ の上の形式と組にして、ベッセル周期を、下の鎖に沿って持ち上げ一本ずつ動かす。一段動かすごとに、次の群 $R_{j+1}$ の上の同変な関数 $\mathcal{W}_{j+1}$（\lean{unfoldStage}）が残る。最初は、源の保型形式から作った $\mathcal{W}_\varphi$（\ref{sec:bessel}）である。一段は、「定値の二つのユニタリ群の上の二重のテータ積分は、持ち上げ二本の合成の係数である」という形の展開（\lean{DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq}）で、下の鎖の持ち上げ一本を、定値の空間 $X$ の間の持ち上げ一本に置き換える。
+\item つまり、段ごとに対応しているのは、「$Y_j$ の上の形式のベッセル周期」と「$X_j$ の上の形式から作った関数 $\mathcal{W}_j$」である。列が一段ごとに一本短くなり、最後に $Y_m$ は $X_m$ から直線を一本除いた定値の空間になって、ベッセル周期が「制限との内積」になる。
+\item 途中の段の主張（\lean{exists_unfoldStage_eq_algFormCoeff}、\lean{exists_lowerChainUpTo_poincareAt_eq}）の中身は、確かめていない。
 \end{itemize}
 \end{remark}
 
