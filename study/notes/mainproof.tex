@@ -87,6 +87,48 @@
 % 抜き出す元：archive/thetalift-jets（枠組み、比べる、打ち消しは不等式で）、archive/mainineq-grh（主不等式、定理 A・B・C、ねじれた格子、組み立て）
 
 主不等式の主張と、証明の全体の形を述べる。
+\subsection{設定：パラメータ、体、許容されるデータ}\label{sec:setting}
+
+主不等式は「パラメータ $P$ の、任意の許容されるデータ $D$ について」の主張である。先に、$P$ と $D$ が何かを書く。$P$ は初めに一度決める数の組で、$D$ は、素数の和の長さ $x$ とともに大きくなる数と対象の組である。
+
+\begin{definition}[パラメータ、\lean{Parameters}]\label{def:params}
+\textbf{パラメータ} $P = (q_0, d)$ とは、$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ を満たす素数 $d$ の組である。$P$ から次が決まる。
+\begin{itemize}[nosep]
+\item 虚二次体 $K = \mathbb{Q}(\sqrt{-d})$ と、その二次指標 $\chi_K$。
+\item 自然数 $s$ ごとに、$q_1 = q_0\cdot 3l_0\cdot 2^s$（$l_0$ は $27s$ を超える最小の $3$ の冪）と、体 $E = E_s = K(\zeta_{q_1})$（$K$ に $1$ の原始 $q_1$ 乗根を添えた体）。$E$ は CM 体である。
+\item $E$ の無限素点の集合 $\Phi$。すべて複素素点で、$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視でき、群になる。$f = \#\Phi$。無限素点の\textbf{類}とは、対応する $(\mathbb{Z}/q_1)^\times$ の元を $q_0$ を法として見たもの。
+\item $q_2 = (q_0d)^{s+6}$ と、$q_0$、$d$ だけで決まる定数の上界 $c_P$（\lean{constantBound}）。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[許容されるデータ、\lean{Data}]\label{def:data}
+パラメータ $P$ の\textbf{許容されるデータ} $D$ とは、次のものの組で、書いてある条件をすべて満たすものである。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{尺度}：自然数 $x$、$x_1$、$b$。条件は
+\[
+  (\log b)^{100} \le x,\qquad x^{10^6} \le x_1,\qquad x_1^{10^6} \le b,\qquad (\log x_1)^6 \le \log b,\qquad \log\log b \ge 10^{12}c_P,
+\]
+と、$b$ が $q_1x_1$ の倍数であること。$a = x\,b$ と置く。
+\item \textbf{本数と階数}：自然数 $m$（持ち上げの本数）と $r$（目標の階数）。条件は $\sqrt x \le m \le 2\sqrt x$、$x^5 \le r \le 3x^5$、$m$ は $2$ の冪、$r$ は $3$ の冪。$k = r + 1 - m$（源の階数）、$t = 5r$ と置く。
+\item \textbf{体}：自然数 $s$ で $2^s = m^{22}$ となるもの。これで体 $E = E_s$ が決まる（定義~\ref{def:params}）。$m$ が大きくなると、体も大きくなる。
+\item \textbf{b-place}：$\Phi$ の部分集合 $\Phi_b$。条件は三つ：どの元も類が $-1 \bmod q_0$。$\#\Phi_b\cdot\log b \ge \#\Phi_a$。$kt$ 以下の素数について\textbf{疎}である（\lean{IsSparse}：小さい素数の冪による関係が、$\Phi_b$ の中に二つ同時には無い）。ここで $\Phi_a$（\textbf{a-place}）は、類が $1 \bmod q_0$ の無限素点の全体で、データではなく $P$ と $s$ から決まる。
+\item \textbf{重さ}：$w : \Phi \to \mathbb{N}$ で、$\tau \in \Phi_b$ なら $w(\tau) = b$、それ以外なら $w(\tau) = a/x_1$。
+\item \textbf{主レベル}：相異なる素数 $p_0$、$p_1$。条件は $b^{10} \le p_i \le b^{11}$、$p_i \equiv 1 \pmod{q_2^2}$。$M = p_0p_1$ と置く。さらに、$K$ の整数 $\bar\pi_M$ で、ノルムが $M$ のもの。
+\item \textbf{レベル}：素数 $N$。条件は $N \equiv 1 \pmod{q_2^2}$ と
+\[
+  \log N_- \le \log N \le \log N_- + \sqrt{\log b},\qquad N_- = \bar w^{\,m}\Bigl(\frac{M\cdot\mathrm{rd}_E}{2\pi}\Bigr)^{m-1}b^{-15/2}
+\]
+（$\bar w$ は重さ $w(\tau)$ の相乗平均、$\mathrm{rd}_E$ は $E$ の根判別式）。さらに、$E$ の整数 $\pi_N$ で、$\pi_N\bar\pi_N = N$ となるもの。
+\end{enumerate}
+\end{definition}
+\leanat{New/Reduction/Data/AdmissibleData.lean:85}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$D$ は一つではない。}尺度と $m$、$r$ は範囲で決めてあるだけで、b-place やレベルの素数にも選ぶ余地がある。主不等式は、条件を満たすどの $D$ でも成り立つ。
+\item \textbf{$D$ は存在する。}十分大きいどの整数 $x$ にも、その $x$ を尺度に持つ許容されるデータがある（\lean{eventually_exists_data}、\src{New/Reduction/Data/Existence.lean}）。$x_1$、$b$、$m$、$r$ は $x$ から具体的に決め、b-place は Behrend 型の集合から、素数 $p_0$、$p_1$、$N$ は算術級数の素数の定理（ジーゲル--ウォルフィッツ）から取る。この文書では扱わない（文書「主不等式からリーマン予想まで」にある）。
+\item \textbf{大きさの順。}$\log b \ll x \ll x_1 \ll b \ll a = xb$、$m \approx \sqrt x$、$r \approx x^5$、$p_i \approx b^{10}$。証明の中の誤差は $f\,a\,(\log b)^k$ の形で、主項は $x^4fa$ 以上である（$x \ge (\log b)^{100}$ なので、主項の方がずっと大きい）。
+\item \textbf{それぞれの成分が何のためにあるか}は、HTML の節「データ $D$ の成分は、何のためにあるか」に、Lean での使われ方を数えてまとめてある。要点だけ書く。$m$、$r$、$k$、$t$ は鎖の形を決める（\ref{sec:data}）。$E$ と $\Phi$ は、すべての対象の土台。a-place は長い行を置く素点で、レベル $N$ は長い行の大きさの超過を打ち消すためにあり、どちらも上界のためのもの。b-place の三つの条件は、使い手がそれぞれ違う：類が $-1$ であることから、rem の式に法 $q_0$ の算術級数の素数の和が出る。疎であることは、jet の評価 ④ と、良いひねりの存在で使う。十分多いことは、主項が大きいことと、主不等式の後で使う。主レベル $M$ は、保型形式のレベル、指標の分岐、jet の尺度を決める。
+\end{itemize}
+
 \subsection{主張}
 
 この文書の目標は、次の不等式（主不等式。定理~\ref{thm:star}）の証明の形を理解することである。
@@ -96,7 +138,7 @@
 $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である（定義~\ref{def:mainrem}）。$m$、$f$、$a$、$b$ は証明のために選ぶ補助の数で、$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
 
 \begin{definition}[主項 main と誤差項 rem、\lean{mainAmount}、\lean{totalRemainder}]\label{def:mainrem}
-データ $D$ から、次のものが決まっている（詳しくは \ref{sec:data}、\ref{sec:weight}）：虚二次体 $K$ と、その上の円分拡大 $E = K(\zeta_{q_1})$。$E$ の無限素点の集合 $\Phi$（$f$ 個。$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視する）。その部分集合 $\Phi_a$（a-place：類が $1 \bmod q_0$ のもの）と $\Phi_b$（b-place）。自然数 $x$、$x_1$、$b$、$a = xb$。持ち上げの本数 $m$、階数 $r$、$k = r + 1 - m$。このとき
+$D$ を、パラメータ $P$ の許容されるデータとする（定義~\ref{def:params}、\ref{def:data}）。記号 $K$、$E$、$\Phi$、$f$、$\Phi_a$、$\Phi_b$、$x$、$x_1$、$b$、$a = xb$、$m$、$r$、$k = r + 1 - m$、$M = p_0p_1$ は、そこで決めたものである。このとき
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{素点の重さ}（\lean{weight}）：
 \[
@@ -769,7 +811,7 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 
 前半では $E$ は一般の CM 体だった。Alpöge の証明では、$E$ と、空間の階数などの数を、次のように取る。
 
-パラメータ $P$（\lean{Parameters}）は、$18480 = 16 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ の倍数 $q_0$ と、$d \equiv q_0/2 - 1 \pmod{q_0}$ を満たす素数 $d$ の組。$K = \mathbb{Q}(\sqrt{-d})$ は虚二次体。自然数 $s$ について $q_1 = 3^c 2^s q_0$（$c = \lfloor\log_3 s\rfloor + 5$）とし、$E = K(\zeta_{q_1})$ を、$K$ に 1 の原始 $q_1$ 乗根を添えた体とする。$E$ は CM 体である。$E$ の無限素点（すべて複素素点）の集合を $\Phi$、その数を $f$ と書く。
+パラメータ $P = (q_0, d)$、体 $K$、$E = K(\zeta_{q_1})$、無限素点の集合 $\Phi$、許容されるデータ $D$ は、\ref{sec:setting} で定義した（定義~\ref{def:params}、\ref{def:data}）。
 
 データ $D$ から決まる自然数を使う（\src{New/Reduction/Data/AdmissibleData.lean}）。
 \begin{center}
