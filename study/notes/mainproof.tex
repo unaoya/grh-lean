@@ -701,11 +701,19 @@ $Y_j$ & $r + jt$ & $j = m$ で定値（標準の空間）。$j = 0$ は定値で
 \end{tabular}
 \end{center}
 
-\begin{definition}[上の鎖の空間 $X_j$]
-階数 $n_j$ の標準の定値空間。$j$ が一つ増えると、階数が $t + 1$ 増える。源の保型形式は $X_0$（階数 $k$）の上にある。Lean では \texttt{D.X j} は $n_j$ 個の元を持つ添字の集合で、空間は \texttt{stdSpace D.E (D.X j)}。
-\end{definition}
+\begin{definition}[上の鎖の空間 $X_j$、\lean{Data.X}、\lean{stdSpace}]
+階数 $n_j = k + j(t+1)$ の標準の定値空間。$j$ が一つ増えると、階数が $t + 1$ 増える。源の保型形式は $X_0$（階数 $k$）の上にある。
 
-\begin{definition}[下の鎖の最初の空間 $Y_0$]
+Lean では、「空間 $X_j$」という一つの宣言は無く、二つの宣言の組み合わせで表される。
+\begin{itemize}[leftmargin=*]
+\item \lean{Data.X}（$j$ を取る）：$X_j$ の\textbf{基底の添字の集合}（型）。$n_j - 1$ 個の添字と、最後の基底ベクトルのための一点を合わせたもので、元の数は $n_j$（\lean{card_X}）。空間そのものではない。
+\item \lean{stdSpace}：体 $E$ と添字の集合 $n$ から決まる\textbf{標準の定値空間}（グラム行列が単位行列、アデールの基底も標準のもの。座標のノルムの和で決まるエルミート形式）。Lib の一般の定義である。
+\end{itemize}
+空間 $X_j$ は \texttt{stdSpace D.E (D.X j)} と書かれる。群は \texttt{Gf D.E (D.X j)}、保型形式は \texttt{AlgForm (D.X j) …} のように、添字の集合 \texttt{D.X j} を引数にして書かれる。
+\end{definition}
+\leanat{New/UpperBound/Objects/LabelsAndIndexTypes.lean:247、Lib/Adelic/Unitary/Defs.lean:565、New/UpperBound/Objects/Columns.lean:688}
+
+\begin{definition}[下の鎖の最初の空間 $Y_0$、\lean{shape}、\lean{RowIndex}]
 $X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足した空間（\lean{shape}、\lean{RowIndex}、\src{New/UpperBound/Objects/LabelsAndIndexTypes.lean:249}）。
 \begin{itemize}[leftmargin=*]
 \item $\varrho = m/2 - 1$（\lean{Data.ϱ}）。
@@ -715,7 +723,7 @@ $X_0$ に、双曲平面を $\varrho$ 枚と、ベクトル $z$ を一本足し�
 \end{itemize}
 \end{definition}
 
-\begin{definition}[下の鎖の空間 $Y_j$]
+\begin{definition}[下の鎖の空間 $Y_j$、\lean{Data.Y}、\lean{spaceY}]
 添字の集合は、$Y_0$ の基底の添字に、$t$ 個の添字の組を $j$ 個足したもの（\lean{Data.Y}）。$j$ が一つ増えると、階数が $t$ 増える。
 \begin{itemize}[leftmargin=*]
 \item $j < m$ のとき：グラム行列は、$X_j$ の上で単位行列、残りの $2\varrho + 1 - j$ 本のベクトルの上で反対角（成分は $1$、真ん中のベクトルがあればそこだけ $-N$）（\lean{spaceY_gram_eq}、\src{New/UpperBound/Objects/Rows.lean:262}）。つまり
@@ -735,7 +743,7 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 \interp 上の式から、下の鎖は「$X_j$ に、負の方向を持つ小さな部分を付けたもの」で、段が進むごとにその部分が一本ずつ減っていく、と読める。数えると $j = m - 1$ で反対角の部分は $0$ 本になり、$Y_{m-1}$ のグラム行列は単位行列になる（この勘定は筆者の計算。$j < m$ では格子は標準とは限らない）。符号の正確な値（\lean{signsY}）は読んでいない。
 \end{remark}
 
-\begin{definition}[目標の保型形式と、源の保型形式]\label{def:targetforms}
+\begin{definition}[目標の保型形式と、源の保型形式。\lean{targetForms}、\lean{SourceForm}]\label{def:targetforms}
 二本の鎖の出発点にある保型形式に、名前を付ける。
 \begin{itemize}[leftmargin=*]
 \item \textbf{目標の保型形式}：定値でない鎖の出発点の空間 $Y_0$ の上の保型形式のうち、選んだ素点 $p_0$、$p_1$ で主レベルを持ち、決まった冪等元の像に入るもの（Lean の \lean{targetForms}。$Y_0$ の上の \lean{goodForms}。\src{New/UpperBound/Objects/Rows.lean:361}）。その全体は有限次元の複素線形空間。主不等式は、この空間についての主張から出る：この空間を格子と見て、上界と下界を比べる（\ref{ch:goal} 章）。「目標」は、証明が調べたい対象、という意味。
@@ -1844,7 +1852,7 @@ CM 体 $E$ 上のエルミート空間とは、$E$ 上の有限次元の線形�
 \end{itemize}
 \end{definition}
 
-\begin{definition}[ユニタリ群]
+\begin{definition}[ユニタリ群、\lean{Gf}、\lean{GInf}、\lean{G}、\lean{Space.Γ}]
 階数 $n$、符号 $s$ の空間について、次の群を使う。
 \begin{center}
 \small
@@ -2088,7 +2096,7 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 
 定値でない空間の間のテータ持ち上げについて、Lib にある一般論（\src{Lib/Weil/Periods}、\src{Lib/Weil/Seesaw.lean}）。Alpöge の証明では、シーソー恒等式（\ref{sec:seesaw}）と下界で使う。主張と注釈を読んだだけで、証明の中身は読んでいない。
 
-\begin{definition}[次数付きの空間]
+\begin{definition}[次数付きの空間、\lean{Grading}]
 エルミート空間 $V$ が
 \[
   V = X \oplus J_s
@@ -2101,7 +2109,7 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 \end{itemize}
 \end{definition}
 
-\begin{definition}[ベッセル周期]
+\begin{definition}[ベッセル周期、\lean{Grading.sourceFn}]
 $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ をその値の空間の上の一次形式とする。
 \begin{itemize}[leftmargin=*,nosep]
 \item $\varphi$ と $t$ から、ベッセル群のアデールの点の上の関数 $\mathcal{W}_\varphi$ を作る（\lean{Grading.sourceFn}、\src{Lib/Weil/Periods/Equivariant.lean:297}）。連続で、有理点について左不変で、べき単な部分については決まった指標（生成的な指標）で変換する。
@@ -4336,7 +4344,9 @@ $V$ は $\Phi$ の上の $n' \times n$ 行列の、符号がすべて $+1$ の�
 
 命題~\ref{e1:prop:cauchy} の主張は最初から「任意の $\sigma$ について」で、Lean には $\sigma = 1$ の場合を別に扱う補題はない（$\sigma = 1$ のときも、定理~\ref{e1:thm:conj} で $\Lambda$ をとり、定理~\ref{e1:thm:vacsize} で $\Lambda F$ の値を抑える同じ道を通る）。しかし証明の中身は、次の二つに分けて読める。下の命題~\ref{e1:prop:sigma1} は Lean の宣言ではなく、命題~\ref{e1:prop:cauchy} の証明から取り出した形（\interp の整理。証明の各段は Lean のとおり）。
 
-\begin{proposition}[$\sigma = 1$ の評価（解析だけ）]\label{e1:prop:sigma1}
+\textbf{次の命題には、対応する Lean の宣言が無い。}Lean は最初から任意の $\sigma$ について証明しており、$\sigma = 1$ の場合を別に述べた補題は無い。それでも、① の証明の解析の部分（ガウス積分による評価）だけを取り出して見るために、理解のための主張として、ここに置く。Lean で検証された主張ではなく、Lean の補題（補題~\ref{e1:lem:integral}、補題~\ref{e1:lem:gauss}）を $\sigma = 1$ に特殊化して、この文書が組み立てたものである。
+
+\begin{proposition}[$\sigma = 1$ の評価（解析だけ）。Lean の宣言は無い。理解のための主張]\label{e1:prop:sigma1}
 $V$ は命題~\ref{e1:prop:cauchy} と同じ標準の空間、$G \in \mathcal{S}(V)$、$t \in \mathbb{C}$、$M, w, A \in \mathbb{R}$（$A \ge 0$）、$L \in \mathbb{N}$、$P$ は多項式で、すべての実ベクトル $y$（Fock 座標）について
 \[ |G(\mathrm{realVec}\,y)| \le e^{M}, \qquad |P(t\,\bar y)| \le A\,\exp\Bigl(w + L\,\frac{|y|^2}{2L+2}\Bigr) \]
 とする。このとき
