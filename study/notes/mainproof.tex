@@ -135,7 +135,8 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
 \begin{itemize}[leftmargin=*,nosep]
 \item $\Lambda_K$ は、$K$ で分解しない素数だけを数える重みである。素数べき $\nu = p^e$ について、$p$ が $K$ で分解すれば $0$、惰性で $e$ が奇数なら $2\log p$、惰性で $e$ が偶数なら $0$、$p = d$ なら $\log p$。
 \item $s_\infty(j)$ は、$j$ 階の jet（テータ関数の微分）の大きさの対数の目安。$s_{\mathrm{fin}}(y, \tau)$ は、素点 $\tau$ の長さ $y$ の行の jet の整除性を、素数について足したものである。
-\item $\mathrm{main}$ は、短い行（長さ $w(\tau)$）の「大きさ $-$ 整除性」を足したもので、上界にも下界にも同じ形で現れ、打ち消す。
+\item \textbf{行}とは、ヤング図形の行のことである。保型形式の重さ（値の空間の表現）は、\textbf{無限素点 $\tau$ ごとに}ヤング図形を一つ与えて決める（\ref{sec:weight}、定義~\ref{def:columncount}）。図形の行の長さが、その素点で取る jet の微分の階数になる。Alpöge の証明の図形には、行が二種類ある。\textbf{短い行}は長さが素点の重さ $w(\tau)$（と小さな余り）の行で、どの素点にも、各段に約 $k$ 本ある。\textbf{長い行}は長さ $a$ の行で、a-place $\tau \in \Phi_a$ にだけ、一本ある。
+\item $\mathrm{main}$ は、短い行の「大きさ $-$ 整除性」$s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)$ を、素点 $\tau$、行（$k$ 本）、持ち上げ（$m$ 本）について足したものである。上界にも下界にも同じ形で現れ、打ち消す。
 \item $s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、a-place での平均の期待値（主要部）である。$\mathrm{rem}$ は、\textbf{a-place の長い行（長さ $a$）で実際に得られる整除性（素数の和）と、その期待値の差}を、a-place について足したものである。
 \end{itemize}
 この文書では、$\mathrm{main}$、$\mathrm{rem}$、$s_\infty$、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$w$ は、いつもこの定義のものを指す。
