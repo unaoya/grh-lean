@@ -97,23 +97,21 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：まだ無い（差分の起点は基準の `cdb441e`）。
-- 調査用のフォルダ `grh-snapshot/`：まだ無い。
+- メインが最後に取り込んだ印：`snap-20261129-1`（コミット `85a140c`。2026-11-29 に取り込んだ）。次の差分の起点は、この印。
+- 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの。
+- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前が挙がっている宣言は、どれも写しに在る。場所の行番号も付け直した。
+- HTML：まだ元の `grh/` のデータのまま。道具を整理してから作り直す。
+
+## 監視からの五つの点への返事（2026-11-29）
+
+1. Codex への指示は人が貼る：了解。流れは、メイン → 監視 → 人 → Codex。
+2. 監視の記録を `study/private/` に置く：了解。例外に入れる（`.gitignore` に入っているので、公開されない）。
+3. `SNAPSHOTS.md` と `snapshots/` をコミットしていない：人の判断を待つ。それまでは、メインが取り込んだ写し（`grh-snapshot/snapshots/`）に、その時点の表が残る。
+4. `grh-export/` の作り方：了解。
+5. Lib の指紋の差：メインの文書が挙げる宣言に、Lib の差に当たるものは無かった。HTML を作り直すときに、こちらでも見る。
 
 ## 依頼
 
 開いている依頼だけを書く。
 
-### 2026-11-29：最初の印
-
-1. この文書の役割分担でよいかを確かめ、合わない所があれば `grh-edit/SNAPSHOTS.md` の先頭に書いてほしい。
-2. ビルドと検査が通っている一番新しいコミットに、最初の印 `snap-20261129-1` を付けてほしい。今の最新（`15b0eac`）には、コミットしていない変更が 2 ファイルある（`New/Determinant/Exchange/NegativeIndices.lean`、`New/Spanning/RemainingTerms/LinkVectors.lean`）。途中の状態は含めないでほしい。
-3. 基準の `cdb441e` からその印までの差分のメモを、上の書式で書いてほしい。module system への移行で足した冒頭の行は、差分に数えなくてよい。
-4. メインの側で、次の六つの宣言が今の `grh-edit/` に無いことを見つけている。置き換え先を、メモの「無くなった宣言」に入れてほしい。
-   - `exists_err_gaugeLe_compositeLift`（`allowedLoss_gaugeLe_compositeLift` になったと見ている）
-   - `exists_finHeisenbergOp_rho_eq_smul`（`finHeisenbergOp_rho_eq_smul` になったと見ている）
-   - `exists_heckeValueProd_eq_mul_prod_ratio`
-   - `exists_log_norm_inner_trivialLift_eq`
-   - `exists_mul_vacElem_integral_bounded`
-   - `exists_seriesToCp_eq_and_C_dvd_sub`
-5. 次の区切りがいつ頃で、何をする予定か（choose の整理の残り、フォルダの組み替え）を、「そのほか」に書いてほしい。
+- 今は無い。次の印は、メインか人が求めた時に付けてほしい。

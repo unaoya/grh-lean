@@ -52,6 +52,8 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `contract_graph.py` | `data/<版>/contract-upper.md` | 名前を挙げた宣言だけを残した縮約グラフを、辺の三つの見方（全部・存在を除く・定義の中の定理を除く）で比べる（① ③ と上界・下界・主不等式） |
 | `divisibility_error_experiment.py`・`divisibility_error_experiment_axioms.lean` | `data/grh-edit/divisibilityError-experiment/` の前後比較 | `divisibilityError` 実験の型指紋・公理・依存比較。実行手順は [実験報告](../notes/findings-divisibilityError-experiment.md) を参照。 |
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md`、`--out` で `upper-to-e1.md`・`lower-to-e1.md`・`lower-to-e2.md`・`lower-to-e4.md` など | 根（上界・下界の不等式）から目標（jet の評価）までの橋と、橋が使うほかの入力。既定は上界から ③。`--edition`・`--roots`・`--targets` で任意の根と目標に使える |
+| `check_doc_refs.py` | （標準出力） | 文書（TeX）が名前を挙げている宣言が、ある版のソースに在るか。`--diff` で監視の差分の表と突き合わせる。使い方：`<版のフォルダ> <文書.tex>…` |
+| `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…` |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |
 | `lib_inputs.py` | `data/<版>/<出力名>.md` | 一つの宣言の証明が、決まった Lib のフォルダから直接使う定理（外部の入力）。例：② が使う L 値の Lib（`e2-lib-inputs`） |

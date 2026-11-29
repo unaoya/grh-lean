@@ -73,7 +73,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261129-1}（コミット \lean{85a140c}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言は、名前も主張も grh 版から変わっていない。変わったのは行の番号だけである。
 
 各命題は、普通の数学の言葉で定理環境に書き、見出しに、対応する Lean の宣言の名前を添えた。その下に、場所（\src{grh/src} からの相対パス）を書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
@@ -184,7 +184,7 @@ $d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ル�
 \]
 とおく。
 \end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:45}
+\leanat{New/Reduction/Zeros/PrimeError.lean:49}
 
 $\lambda_{d,q}$ が $\Lambda$ に、$A_{d,q}$ が $\psi(x;q,a)$ にあたる（$A_{d,q}$ という記号はこの文書だけのもので、Lean に名前は無い）。$A_{d,q}(x)$ は、法 $q$ で $1$ の類の素数べきのうち、$K$ で分解しないものの数え上げである。重みは、惰性の素数で $2$、分岐する $d$ で $1$、分解する素数で $0$。
 
@@ -235,7 +235,7 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 \]
 を $s = 1$ まで延ばし、$c_{d,q} = \operatorname{Re} G_{d,q}(1)$ とおく。
 \end{definition}
-\leanat{New/Reduction/Zeros/PrimeError.lean:56, 65}
+\leanat{New/Reduction/Zeros/PrimeError.lean:60, 69}
 
 Lean の $G_{d,q}$ の定義は、全平面で意味を持つ形
 \[
@@ -309,7 +309,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \]
 とする。Lean の名前は \lean{aPlaces}（a-places）。添字の $a$ は名前の一部で、あとで出てくる数 $a = xb$ とは別である（$\Phi_a$ は $a$ によらない。同じく、定義~\ref{def:data} の $\Phi_b$ の $b$ も名前）。$\#\Phi_a = \mathrm{towerDeg}(s) = q_1/q_0$、$f = \varphi(q_0)\,\#\Phi_a$。整数 $n$ の類の素点を $n$ と書き、$n\sigma$ は群 $\Phi$ での積（$n$ が $q_1$ と素でなければ単位元）。
 \end{definition}
-\leanat{New/Reduction/Data/FieldsAndPlaces.lean:110, 195; New/Reduction/Data/AdmissibleData.lean:191, 238}
+\leanat{New/Reduction/Data/FieldsAndPlaces.lean:114, 199; New/Reduction/Data/AdmissibleData.lean:195, 242}
 
 \begin{definition}[許容データ、\lean{Data}]\label{def:data}
 パラメータ $P$ の\textbf{許容データ} $D$ とは、次の組である。
@@ -334,7 +334,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \end{align*}
 とおく。$s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。
 \end{definition}
-\leanat{New/Reduction/Data/AdmissibleData.lean:251; New/Reduction/PrimeSums.lean:68, 73}
+\leanat{New/Reduction/Data/AdmissibleData.lean:255; New/Reduction/PrimeSums.lean:72, 77}
 
 \begin{remark}
 \interp GUIDE の用語表によれば、$s_{\mathrm{fin}}$ の素数 $p$ の部分を $2\log p$ で割ったものは、合成持ち上げが $p$ で割り切れるべき指数（gain）である。$s_{\mathrm{fin}}$ は「整除性」の勘定から来る量で、主不等式は、大きさ（上界）と整除性（下界）の比較から $\mathrm{rem}$ を抑える（GUIDE の書き方。証明は読んでいない）。
@@ -367,7 +367,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
 \]
 \end{theorem}
-\leanat{New/Reduction/MainInequality.lean:87}
+\leanat{New/Reduction/MainInequality.lean:91}
 
 主不等式の証明は、別の文書「主不等式の証明——テータ持ち上げを中心に」で解説する。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
 
@@ -533,7 +533,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
   \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
 \]
 \end{lemma}
-\leanat{New/Reduction/PrimeSums.lean:177}
+\leanat{New/Reduction/PrimeSums.lean:181}
 
 \begin{proof}[計算の筋]
 （定義からの私の計算。補題の主張と合うことは確かめたが、Lean の証明の各行とは照らし合わせていない。）$\tau \in \Phi_a$、$1 \le n\le a$ とする。$a = xb$ なので
@@ -560,7 +560,7 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
   R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .
 \]
 \end{corollary}
-\leanat{New/Reduction/OneSidedBound.lean:33}
+\leanat{New/Reduction/OneSidedBound.lean:37}
 \begin{proof}
 補題~\ref{lem:rem} より $R_{d,q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{d,q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$。定理~\ref{thm:star} より $\mathrm{rem} \le fa(\log b)^5/m$。$f = \varphi(q_0)\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を入れる。
 \end{proof}
@@ -580,7 +580,7 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 \end{itemize}
 となるものが在る。このとき $x^{\varepsilon/6} - 1 \le \log x_1$、$x^\varepsilon \le \log b \le x^\varepsilon + 1$。
 \end{proposition}
-\leanat{New/Reduction/Data/Existence.lean:898}
+\leanat{New/Reduction/Data/Existence.lean:997}
 
 \begin{remark}[構成]
 ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。b-places は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{exists_three_term_free}、Shapira 2006）の形の素点。素数 $p_0, p_1, N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$p_0p_1 = \alpha\bar\alpha$ の $\alpha$ は $K$ の類群での鳩の巣論法から、$N = \beta\bar\beta$ の $\beta$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
@@ -589,7 +589,7 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 \begin{corollary}[\lean{eventually_exists_data_scales}]\label{cor:scales}
 $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、スケール $x$ の許容データで $\log b \le 2x^\varepsilon$、$\sqrt x \le m$、$x^{\varepsilon/12} \le \log x_1$ のものが在る。
 \end{corollary}
-\leanat{New/Reduction/OneSidedBound.lean:74}
+\leanat{New/Reduction/OneSidedBound.lean:78}
 
 \subsubsection{素数定理}
 
@@ -603,7 +603,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
   G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl(\frac{E_{\psi\chi_K}'}{E_{\psi\chi_K}}(s) - \frac{E_\psi'}{E_\psi}(s)\Bigr) - 1 \Bigr).
 \]
 \end{lemma}
-\leanat{New/Reduction/Zeros/PrimeError.lean:263}
+\leanat{New/Reduction/Zeros/PrimeError.lean:267}
 \begin{proof}[証明の筋（証明の注釈による）]
 指標の直交性 $\mathbf{1}_{n \equiv 1 \bmod q} = \frac{1}{\varphi(q)}\sum_\psi \psi(n)$ から
 $\lambda_{d,q}(n) = \frac{1}{\varphi(q)}\sum_\psi\bigl(\psi(n)\Lambda(n) - \psi\chi_K(n)\Lambda(n)\bigr)$。
@@ -620,7 +620,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
   \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
 \]
 \end{lemma}
-\leanat{New/Reduction/Zeros/PrimeError.lean:293}
+\leanat{New/Reduction/Zeros/PrimeError.lean:297}
 重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_{d,q} = \operatorname{Re}G_{d,q}(1)$ は $s=1$ の極を打ち消す。右辺は $G_{d,q}$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
 
 \begin{theorem}[素数定理、\lean{eventually_abs_primeRemainder_le}]\label{thm:pnt}
@@ -629,14 +629,14 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然�
   |R_{d,q}(y)| \le (\log y)^{-B}.
 \]
 \end{theorem}
-\leanat{New/Reduction/Zeros/PrimeNumberTheorem.lean:217}
+\leanat{New/Reduction/Zeros/PrimeNumberTheorem.lean:221}
 docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
 
 \begin{lemma}[\lean{eventually_abs_primeRemainder_exp_le}]\label{lem:x1}
 $\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
 $|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
 \end{lemma}
-\leanat{New/Reduction/OneSidedBound.lean:95}
+\leanat{New/Reduction/OneSidedBound.lean:99}
 \begin{proof}
 定理~\ref{thm:pnt} を $B \ge 24/\varepsilon$ で使う：$(\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}$。
 \end{proof}
@@ -649,7 +649,7 @@ $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
   R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
 \]
 \end{proposition}
-\leanat{New/Reduction/OneSidedBound.lean:125}
+\leanat{New/Reduction/OneSidedBound.lean:129}
 \begin{proof}
 系~\ref{cor:scales} のデータ $D$ に系~\ref{cor:Rx} を当て、$x_1 = e^{\log x_1}$ で補題~\ref{lem:x1} を使う：
 \[
@@ -672,7 +672,7 @@ $q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、
   R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
 \]
 \end{theorem}
-\leanat{New/Reduction/OneSidedBound.lean:200}
+\leanat{New/Reduction/OneSidedBound.lean:204}
 \begin{proof}
 $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\delta < 1/100$ の $\delta$ で命題~\ref{prop:int} を使い、整数から実数へは $R_{d,q_0}(y) - R_{d,q_0}(\lfloor y\rfloor) \le 26/y$（$y \ge 2$。\lean{primeRemainder_sub_primeRemainder_floor_le}）と $\lfloor y\rfloor^t \le 2y^t$（$-1\le t\le0$）で移る。
 \end{proof}
@@ -692,7 +692,7 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 (c) $\operatorname{Re}\rho > 0$ のどの $\rho$ でも $(z-\rho)\Phi(z) \to r(\rho)$（$z \to \rho$、$z \ne \rho$）。
 つまり変換は $\operatorname{Re}s>0$ で高々一位の極を持ち、$\rho$ での留数が $r(\rho)$（極で無ければ $0$）。
 \end{definition}
-\leanat{Lib/Analytic/EntireLFunction.lean:76}
+\leanat{Lib/Analytic/EntireLFunction.lean:80}
 
 以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
 
@@ -703,13 +703,13 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 \begin{lemma}[$G_{d,q}$ の留数、\lean{tendsto_sub_mul_logDerivMean}]\label{lem:Gres}
 どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
 \end{lemma}
-\leanat{New/Reduction/Zeros/PrimeError.lean:363}
+\leanat{New/Reduction/Zeros/PrimeError.lean:367}
 対数微分 $E'/E$ の $\rho$ での留数は零点の位数 $\ord_\rho E$ だから。
 
 \begin{lemma}[素数 $d$ の選び方、\lean{exists_entireL_quadTwist_ne_zero}]\label{lem:choose-d}
 $\beta > 1/2$、$H \in \Rp$、$a \in (\mathbb{Z}/N)^\times$ とし、類 $a$ のどの素数も $\equiv 7 \pmod 8$ で $N$ と素とする。このとき類 $a$ の素数 $d$ で、法 $N$ のどの指標 $\xi$ についても $L(s,\xi\cdot(\cdot/d))$ が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le H$ で消えないものが在る。
 \end{lemma}
-\leanat{Lib/Analytic/QuadraticTwist.lean:796}
+\leanat{Lib/Analytic/QuadraticTwist.lean:800}
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 
 \begin{lemma}[留数、\lean{isPolar_primeRemainder}]\label{lem:polar}
@@ -719,7 +719,7 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q
 \]
 の極の型である。
 \end{lemma}
-\leanat{New/Reduction/Zeros/PrimeError.lean:414}
+\leanat{New/Reduction/Zeros/PrimeError.lean:418}
 \begin{proof}[証明の筋]
 補題~\ref{lem:laplace} の右辺の、$\rho \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $\rho(\rho-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$ の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
 \end{proof}
@@ -731,7 +731,7 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q
 \begin{lemma}[Landau、\lean{IsPolar.landau}]\label{lem:landau}
 $E$ が留数 $r$ の極の型で、$\beta > 0$、実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$、十分大きい $v$ で $E(v) \le e^{(\beta-1)v}$ とする。このとき $\operatorname{Re}\rho > \beta$ なら $r(\rho) = 0$。
 \end{lemma}
-\leanat{Lib/Analytic/Landau.lean:217}
+\leanat{Lib/Analytic/Landau.lean:221}
 証明の注釈によれば：$K/(s-\beta) - \Phi(s)$ が測度のラプラス変換 $F$ を延ばす。$a$ を $\beta$ と $F$ の収束座標の大きい方とすると、$\operatorname{Re}s>a$ に極は無い。$\beta < a$ なら、$a$ での留数の符号のために $F$ が $a$ の左でも収束し、矛盾。
 
 \begin{theorem}[片側の判定法、\lean{LFunction_ne_zero_of_primeRemainder_le}]\label{thm:criterion}
@@ -792,12 +792,12 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 
 \subsection{段階 2：$\operatorname{Re}s>1/2$ での非消滅}
 
-一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/Reduction/OneSidedBound.lean:239}、29 行）。
+一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/Reduction/OneSidedBound.lean:243}、29 行）。
 
 \begin{theorem}[\lean{grh}]\label{thm:grh}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
-\leanat{New/Reduction/OneSidedBound.lean:239}
+\leanat{New/Reduction/OneSidedBound.lean:243}
 \begin{proof}
 $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 
@@ -833,7 +833,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 \begin{corollary}[\lean{zeros_on_line}]\label{cor:line}
 どの法 $N$ のどの指標 $\chi$ についても、$0 < \operatorname{Re}s < 1$ で $L(s,\chi) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
-\leanat{New/Main.lean:28}
+\leanat{New/Main.lean:32}
 \begin{proof}
 (1) $0<\operatorname{Re}s<1$ なので $s \ne 1$、また $\operatorname{Re}(1-s) > 0$ なので $s \ne 0$（$1-s \ne 1$）。
 
@@ -855,7 +855,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 \begin{corollary}[\lean{zeta_zeros_on_line}]\label{cor:zeta}
 $s \notin \{1,-2,-4,\dots\}$ で $\zeta(s) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
-\leanat{New/Main.lean:47}
+\leanat{New/Main.lean:51}
 \begin{proof}
 (1) $\zeta(0) = -1/2 \ne 0$ なので $s \ne 0$。
 
