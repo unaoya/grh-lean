@@ -140,6 +140,33 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
 \end{itemize}
 この文書では、$\mathrm{main}$、$\mathrm{rem}$、$s_\infty$、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$w$ は、いつもこの定義のものを指す。
 
+\begin{remark}[なぜ「jet の大きさ」と呼ぶか。$\Omega$ は何か]\label{rem:jetsize}
+定義の式 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、jet は出てこない。名前は、この式が何の大きさを表すかから来ている。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{jet と、その尺度。}jet は、テータ関数のテイラー係数に階乗を掛けたもの、つまり微分である（\ref{sec:weil}）。Alpöge の証明では、テイラー級数を、変数を複素数 $c_0 = \bar\pi_M\cdot\mathrm{jetScale}$ 倍して取る。この尺度は
+\[
+  |c_0|^2 = \frac{M}{\Omega}
+\]
+を満たす（\lean{norm_conj_piMBar_mul_jetScale_sq}）。$M = |\pi_M|^2$ はレベル、$1/\Omega = |\mathrm{jetScale}|^2$ である。
+\item \textbf{$j$ 階の jet の大きさ。}jet の評価 ①（定理~\ref{e1:thm:goal}）は、階数 $l$ の jet の、共役のノルムの二乗が、定数倍を除いて
+\[
+  l!\cdot\Bigl(\frac{M}{\Omega}\Bigr)^{l} = \exp\bigl(s_\infty(l)\bigr)
+\]
+以下であることを言う。$l!$ は $l$ 回微分することから（テイラー係数そのものは $1$ 程度の大きさ）、$(M/\Omega)^l$ は変数の尺度 $c_0$ を $l$ 回掛けることから出る。つまり $s_\infty(l)$ は、\textbf{階数 $l$ の jet の大きさ（ノルムの二乗の対数）の上界}である。jet の評価 ②（定理~\ref{thm:e2}）は、持ち上げのノルムについては、これが等式であることを言う。上界の章で、持ち上げ一本の核の大きさの指数が、行の長さ $l$ についての $s_\infty(l)$ の和になる（\lean{rowSizeSum}）のは、このためである。
+\item \textbf{$\Omega$ の出どころ：CM 楕円曲線の周期。}$\mathrm{jetScale} = (\text{周期の因子})\cdot\sqrt{2\pi/\sqrt d}\,/\,\Omega_0$ で、$\Omega_0$ は、$K$ に虚数乗法を持つ楕円曲線の周期（格子が $\Omega_0\mathcal{O}_K$ になる数。\lean{cmPeriod}）である。テータ関数の微分が代数的な数になるように、変数を周期で割っている。$|\mathrm{jetScale}|^2 = 1/\Omega$ は、\textbf{どの共役についても}成り立つ（\lean{norm_jetScale_sq}、\lean{norm_gal_periodFactor_div_mul_areaScale_sq}）。その値を与えるのが、Chowla--Selberg の公式である（\lean{CMLattice.chowla_selberg}）：共役した CM 格子の面積は、$p$ 進の単数倍を除いて、どれも
+\[
+  \pi\cdot\exp\Bigl(\gamma - \mathrm{Re}\,\frac{L'}{L}(1, \chi_K)\Bigr)\cdot\frac{2\pi}{\sqrt d}
+\]
+に等しい。$\gamma$ はオイラーの定数（$0.577\ldots$）で、$\gamma - \mathrm{Re}\,L'/L(1, \chi_K)$ を Lean では \lean{chowlaSelbergConst} と呼ぶ。
+\item \textbf{$\mathrm{rd}_E$。}$E$ の根判別式（root discriminant）、つまり $E$ の判別式の絶対値の $[E:\mathbb{Q}]$ 乗根 $|d_E|^{1/[E:\mathbb{Q}]}$ である（Mathlib の \lean{NumberField.rootDiscr}）。Chowla--Selberg の公式の $\sqrt d$（$K$ の根判別式）が、$\Omega$ では $\mathrm{rd}_E$ に替わっている。\interp 真空を体 $E$ の上で正規化する因子（\lean{vacuumRoot}。$E$ の差積から来る）が jetScale に入っているためと読めるが、確かめていない。
+\item \textbf{同じ定数が $s_{\mathrm{main}}$ にもある。}$c_1 = -1 - \bigl(\gamma - \mathrm{Re}\,L'/L(1, \chi_K)\bigr)$ である（\lean{re_logDerivMean_one}）。$s_\infty(a)$ の中の $\Omega$ の定数と、$s_{\mathrm{main}}$ の中の $c_1$ は打ち消し、スターリングの公式 $\log a! \approx a\log a - a$ と合わせて
+\[
+  s_\infty(a) - s_{\mathrm{main}} \;\le\; a\Bigl(\frac1f\sum_{\tau}\log w(\tau) + \log\frac{M\cdot\mathrm{rd}_E}{2\pi}\Bigr) + 1 + \frac{\log a}{2}
+\]
+となる（\lean{jetSize_sub_mainPrimeSum_le}）。無限素点の側の定数（周期）と、有限素点の側の定数（素数の和の主要部）が、同じ $L'/L(1, \chi_K)$ で書けていて、長い行の「大きさ $-$ 期待される整除性」から消える。残る $a\log(\cdots)$ を打ち消すのが、レベル $N$ である。
+\end{enumerate}
+\end{remark}
+
 \subsection{原型：整数は $1$ 以上}
 
 証明の原型は、「$0$ でない整数は、絶対値が $1$ 以上」である。格子で言えば、\textbf{整で一次独立なベクトルの族は、体積が小さくなれない}。

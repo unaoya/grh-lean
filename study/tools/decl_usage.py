@@ -5,7 +5,10 @@
 - 対象の宣言、記号、役割の注記、組分けは、--spec の JSON に書く（例：data-roles.json。データ D の成分）。
   "also" に書いた宣言（同じ量の別の形。自然数と対数など）は、使う宣言を合わせて数える。
 - 機械で出すもの：直接使う宣言の数（全部／主張に現れるもの）、フォルダごとの数、主な定理の閉包に入るか、
-  使う宣言が少ないとき（--list 個以下。既定 8）はその名前。docstring の最初の文。
+  使う宣言が少ないとき（--list 個以下。既定 8）はその名前。
+- JSON の成分に "with"（区分の名前と、定義の一覧）があれば、成分が主張に現れる宣言のうち、同じ主張にその定義も現れるものを数える。
+- 最後に「成分 × 概念」の表：成分を直接使う宣言のうち、各概念（key_map.py の CONCEPTS。概念のフォルダの宣言と、
+  芯の宣言を直接使う宣言）に属するものの数。成分が、どの概念の宣言の中で使われているかが分かる。
 辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。
 """
 import argparse
@@ -74,6 +77,56 @@ def main():
             print(f"- {sym} を直接使う宣言（{len(U)}）：" + "、".join(f"`{short(u)}`（{'.'.join(g.module(u).split('.')[1:3])}）" for u in U))
         if few:
             print("")
+    # 一緒に現れるもの：成分が、どういう対象を通して主張に入るか
+    rows = []
+    for grp in spec["groups"]:
+        for it in grp["items"]:
+            if not it.get("with") or it["name"] not in g.nodes:
+                continue
+            n = it["name"]
+            T = {u for u in us[n] if n in g.type_deps[u]}
+            seen = set()
+            for w in it["with"]:
+                ds = {x for x in w["decls"] if x in g.nodes}
+                hit = {u for u in T if g.type_deps[u] & ds}
+                seen |= hit
+                rows.append([it["symbol"], len(T), w["label"], f"{len(hit)}（{round(100 * len(hit) / max(len(T), 1))}）"])
+            rows.append([it["symbol"], len(T), "どれとも一緒でない", f"{len(T - seen)}（{round(100 * len(T - seen) / max(len(T), 1))}）"])
+    if rows:
+        print("### 成分は、何を通して主張に入るか\n")
+        print("成分が主張（型）に現れる宣言について、同じ主張に、決めた対象（かっこ内の定義のどれか）も現れるものを数えた。一つの宣言が、いくつもの区分に入ることがある。かっこ内は割合（%）。\n")
+        print(md_table(["成分", "主張に現れる宣言", "一緒に現れるもの", "数"], rows) + "\n")
+
+    # 成分 × 概念
+    from key_map import CONCEPTS  # noqa: E402
+    mem = {}
+    for cid, lab, scope, core, prefixes, note in CONCEPTS:
+        m = {x for x in g.nodes if g.module(x).startswith(tuple(prefixes))} if prefixes else set()
+        for c in core:
+            try:
+                r = g.resolve(c)
+            except KeyError:
+                continue
+            m.add(r)
+            m |= us.get(r, set())
+        mem[lab] = m
+    labs = list(mem)
+    print("### 成分 × 概念：成分を使う宣言は、どの概念の宣言か\n")
+    print("成分を直接使う宣言のうち、各概念に属するものの数。概念に属する宣言とは、その概念のフォルダの宣言と、芯の宣言を直接使う宣言である（一つの宣言が、いくつもの概念に属することがある）。"
+          "「どれでもない」は、どの概念にも属さない宣言の数。かっこ内は、使う宣言全体に対する割合（%）。\n")
+    rows = []
+    for grp in spec["groups"]:
+        for it in grp["items"]:
+            names = [n for n in [it["name"], *it.get("also", [])] if n in g.nodes]
+            if not names:
+                continue
+            U = set().union(*(us[n] for n in names)) - set(names)
+            if len(U) < 30:
+                continue
+            none = [u for u in U if not any(u in mem[lab] for lab in labs)]
+            pct = lambda k: f"{k}（{round(100 * k / len(U))}）" if k else ""  # noqa: E731
+            rows.append([it["symbol"], len(U)] + [pct(len(U & mem[lab])) for lab in labs] + [pct(len(none))])
+    print(md_table(["成分", "使う宣言"] + labs + ["どれでもない"], rows) + "\n")
     open(os.path.join(ROOT_DIR, "study", "data", a.ed, out + ".md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
 
 
