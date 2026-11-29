@@ -2293,48 +2293,84 @@ $\mathbb{Z}^n \subset \mathbb{R}^n$ には、整の構造（どのベクトル�
 
 下界の議論の骨組みを、上界の章（\ref{sec:ubframe}）と同じように、段ごとに並べる。
 
-\subsubsection{段 0：積公式だけでは、下界は $0$}
+\subsubsection{段 0：何を測るか。積公式だけでは、下界は $0$}
 
-ひねらないグラム行列式 $\mathrm{Gram}(1)$ の、無限素点での大きさが余体積 $c$ である。これが各素数で整であることしか分からなければ、積公式からは $c + 2\delta \ge 0$ しか出ない（「整数は $1$ 以上」）。
+登場するものを、先に並べる。$V$ は目標の保型形式の空間（$Y_0$ の上）、$\Theta_\vartheta : V \to H_\vartheta$ はひねり $\vartheta$ の格子の持ち上げ（下の鎖。定義~\ref{def:target}）、$H_\vartheta$ はその行き先の内積空間（$Y_m$ の上の保型形式の空間）である。
+\begin{itemize}[leftmargin=*]
+\item \textbf{グラム行列式 $\mathrm{Gram}(\vartheta)$}：$V$ の基底 $v_1, \dots, v_d$ を一つ決めたとき、持ち上げた先のベクトルの内積を並べた行列の行列式
+\[
+  \mathrm{Gram}(\vartheta) = \det\bigl(\langle\Theta_\vartheta v_i, \Theta_\vartheta v_k\rangle\bigr)_{i,k}.
+\]
+内積は、行き先 $H_\vartheta$ の内積（保型形式のペテルソン内積の有限版）である。基底は、族 $y_1, \dots, y_n$ に補助の保型形式 $z_1, \dots, z_{n'}$ を足したものを取る（$n + n' = d$）。
+\item \textbf{体積 $Z(\vartheta)$}：$Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta)$（\lean{volume}、\lean{chainDeterminant}）。$V$ の正規直交基底を持ち上げたもののグラム行列式で、線形写像 $\Theta_\vartheta$ が体積を何倍にするか（の二乗）を表す。基底によらない、持ち上げだけで決まる数である。
+\item \textbf{二つの関係}：どの $\vartheta$ でも
+\begin{equation}\label{eq:gramZ}
+  \mathrm{Gram}(\vartheta) = Z(\vartheta)\cdot G_V,
+\end{equation}
+ここで $G_V$ は、基底 $v_i$ の $V$ の中でのグラム行列式で、$\vartheta$ によらない（\lean{det_gram_comp}）。
+\item \textbf{$\iota$ と素数 $l$}：$\iota$ は、素数 $l$ と、体の同型 $\mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組である（\lean{PrimePadicIso}）。複素数の「$l$ で割り切れる度合い」は、$\mathbb{C}$ を $l$ 進の世界に埋め込んで初めて決まるので、埋め込みを込みで考える。一つの素数 $l$ の上に、$\iota$ はたくさんある。「$\iota$ で整」「$\iota$ で割り切れる」は、$\iota$ の同型で移した先の $l$ 進の付値についての話である。
+\end{itemize}
+
+\textbf{測りたいのは、ひねらないグラム行列式 $\mathrm{Gram}(1)$ の、無限素点での大きさである。}族 $y$ の余体積が $c$ 以下とは、$y$ の部分の $\mathrm{Gram}(1)$ の、すべての共役の絶対値が $e^c$ 以下、ということだった（定義~\ref{def:covol}）。定理 C は $c$ を下から抑える主張なので、「$\mathrm{Gram}(1)$ は、無限素点で小さくなれない」と言えばよい。
+
+道具は積公式である。$0$ でない代数的な数は、すべての素点での大きさ（の対数）を足すと $0$ になる。だから、\textbf{有限素点でよく割り切れる数は、無限素点で大きい}。$\mathrm{Gram}(1)$ が各素数で整であることしか分からなければ、積公式から出るのは $c + 2\delta \ge 0$ だけである（「整数は $1$ 以上」）。main を出すには、$\mathrm{Gram}(1)$ が各素数で\textbf{大きく割り切れる}ことを言う必要がある。
 
 \subsubsection{段 1：素数ごとに、ひねりを一つ選ぶ}
 
-各 $\iota$（素数 $l$）に、$l$ で許されるひねり $\vartheta_\iota$ を一つ選び、
+割り切れることを言うために、各 $\iota$（素数 $l$）に、$l$ で許されるひねり $\vartheta_\iota$ を一つ選ぶ。関係~\eqref{eq:gramZ} を $\vartheta = 1$ と $\vartheta = \vartheta_\iota$ で使って割ると
 \[
-  \mathrm{Gram}(1) = \mathrm{Gram}(\vartheta_\iota)\cdot\frac{Z(1)}{Z(\vartheta_\iota)}\cdot(\text{基底に補う分の因子})
+  \mathrm{Gram}(1) = \mathrm{Gram}(\vartheta_\iota)\cdot\frac{Z(1)}{Z(\vartheta_\iota)} .
 \]
-と分ける。$Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta)$ は、持ち上げ $\Theta_\vartheta$ の\textbf{体積}（\lean{chainDeterminant}）。
 \begin{itemize}[leftmargin=*,nosep]
-\item $\mathrm{Gram}(\vartheta_\iota)$ は、格子の定義により、$\iota$ で整（指数の分を除く）。
-\item だから、\textbf{体積の比 $Z(1)/Z(\vartheta_\iota)$ が $\iota$ で大きく割り切れれば}、$\mathrm{Gram}(1)$ も $\iota$ でそれだけ割り切れ、積公式から大きな下界が出る。
-\item $\vartheta_\iota = 1$ を選ぶと比は $1$ で、何も得られない。
+\item $\mathrm{Gram}(\vartheta_\iota)$ は、$\iota$ で整である（格子の定義により、整な保型形式の持ち上げは整。族 $y$ が整でない分は指数 $\delta$ で、補助の $z$ が整でない分は定数 $\gamma$ で測る）。整なので、割り切れる分を打ち消すことはない。
+\item だから、\textbf{体積の比 $Z(1)/Z(\vartheta_\iota)$ が $\iota$ で大きく割り切れれば}、$\mathrm{Gram}(1)$ も $\iota$ でそれだけ割り切れる。割り切れることの証明を、体積の比に押し付ける、という戦略である。
+\item $\vartheta_\iota = 1$ を選ぶと比は $1$ で、何も得られない。うまいひねりを選ぶことが要る。
+\item ひねり $\vartheta_\iota$ は、データだけから決める。族 $y$ にも、補助の $z$ にもよらない。
 \end{itemize}
+記号の注意：$\Theta_\vartheta$ は持ち上げ（線形写像）、$\vartheta_\iota$ は $\iota$ のために選んだひねりで、$\Theta_{\vartheta_\iota}$ がそのひねりの持ち上げである。
+
 \interp ひねりは、同じ保型形式を素数 $l$ で測る別の物差しである。ひねった物差しで整なら、ひねらない側の体積は、体積の比の分だけ $l$ で小さい。
 
+\paragraph{高さ。}「すべての $\iota$ で、どれだけ割り切れるか」と「無限素点で、どれだけ大きいか」を、一つの数にまとめたものが高さである（\ref{sec:lattice}）。族 $(x_\iota)$ の高さが $h$ 以下とは、おおよそ「$x_\iota$ の、無限素点での大きさの対数と、有限素点での分母の対数を合わせたものが $h$ 以下」ということである。$h$ が大きく負なら、族は有限素点でよく割り切れる。積公式は、高さの言葉では次の形になる（\lean{HeightLe.neg_le_of_norm_map_le}）：
+\begin{quote}
+$0$ でない数 $x$（$\iota$ によらない族と見る）の高さが $h$ 以下で、すべての共役の絶対値が $e^B$ 以下なら、$B + h \ge 0$。
+\end{quote}
+高さは、積について足し算になる。
+
 \begin{lemma}[素数ごとのひねり、\lean{covolume_add_index_nonneg}]\label{lem:covol}
-$L$ をひねり付きの格子（持ち上げは単射）、$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\vartheta_\iota$ を $\iota$ の素数で許されるひねりとする。
-\begin{itemize}[nosep]
-  \item $y$ の余体積が $c$ 以下、指数が $\delta$ 以下、
-  \item $\gamma(\vartheta) \ne 0$ で、$\gamma(\vartheta)\Theta_\vartheta z_i$ は、$\vartheta$ が許される素数の上のすべての $\iota$ で整、
-  \item $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$、
-  \item 族 $|\gamma(\vartheta_\iota)|^{-2}$ と $Z(1)/Z(\vartheta_\iota)$ の高さが、それぞれ $b_{\mathrm{denom}}$、$b_{\mathrm{volume}}$ 以下
-\end{itemize}
-とする。このとき
+$L$ をひねり付きの格子とし、どの持ち上げ $\Theta_\vartheta$ も単射とする。$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\vartheta_\iota$ を $\iota$ の素数で許されるひねりとする。次の (a)〜(d) を仮定する。
+\begin{enumerate}[label=(\alph*),nosep]
+  \item 族 $y$ の余体積が $c$ 以下、指数が $\delta$ 以下。
+  \item $0$ でない数 $\gamma(\vartheta)$ があって、$\gamma(\vartheta)\Theta_\vartheta z_i$ は、$\vartheta$ が許される素数の上のすべての $\iota$ で整。
+  \item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$。
+  \item 族 $|\gamma(\vartheta_\iota)|^{-2}$ の高さが $b_{\mathrm{denom}}$ 以下、族 $Z(1)/Z(\vartheta_\iota)$ の高さが $b_{\mathrm{volume}}$ 以下。
+\end{enumerate}
+このとき
 \[
   c + 2\delta + n'(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{volume}} \ge 0 .
 \]
 \end{lemma}
 \leanat{New/Reduction/Lattices/TwistedLattice.lean:491}
+\begin{proof}[証明の形]
+$\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
+\[
+  \mathrm{Gram}(1) = \bigl(|\gamma(\vartheta_\iota)|^{2n'}\,\mathrm{Gram}(\vartheta_\iota)\bigr)\cdot|\gamma(\vartheta_\iota)|^{-2n'}\cdot\frac{Z(1)}{Z(\vartheta_\iota)} .
+\]
+一つ目の因子の高さは $2\delta$ 以下（(a) の指数と (b) の整数性）、二つ目は $n' b_{\mathrm{denom}}$ 以下、三つ目は $b_{\mathrm{volume}}$ 以下（(d)）。だから $\mathrm{Gram}(1)$ の高さは $2\delta + n' b_{\mathrm{denom}} + b_{\mathrm{volume}}$ 以下。一方、$\mathrm{Gram}(1)$ の共役の絶対値は $\exp(c + n' b_{\mathrm{short}})$ 以下（(a) の余体積と (c)）。持ち上げが単射なので $\mathrm{Gram}(1) \ne 0$ で、積公式から主張が出る。単射性は、$Z(\vartheta_\iota) \ne 0$（割り算ができる）にも使う。
+\end{proof}
 
-\subsubsection{段 2：四つの材料を入れる}
+結論の式を読む。$b_{\mathrm{volume}}$ が大きく負（体積の比がよく割り切れる）なら、$c + 2\delta$ はその分だけ大きくなければならない。これが定理 C の形である。
 
-定理 C は、この補題に次の四つを入れて出す。
+\subsubsection{段 2：補題の仮定を満たす}
+
+定理 C は、補題~\ref{lem:covol} の仮定を、次の材料で満たして出す。族 $y$ は定理 C の仮定で与えられている（(a)）。
 \begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{補助の保型形式}（\lean{exists_span_isAuxiliaryForm_eq_top}、\src{New/Determinant/Twist/LongForms.lean:63}）：族 $y$ を基底に補う $z_i$。定数倍すればすべてのひねりで整で、ひねらない持ち上げの共役のノルムの二乗が $\exp(2x_1^2b^2)$ 以下。補う本数は $n' \le 4d/b^2$ と少ないので、その費用は誤差に収まる。
-\item \textbf{素数ごとのひねりの族}（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:526}）：\ref{sec:goodtwists} で述べる、良いひねりの族。
-\item \textbf{持ち上げの単射性}（\lean{injective_lift_targetLattice}）。
-\item \textbf{体積の比の高さ}（\lean{heightLe_chainDeterminant_one_div}）：$Z(1)/Z(\vartheta_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。\textbf{主項 main は、ここから出る。}
+\item \textbf{素数ごとのひねりの族 $\vartheta_\iota$}（\lean{exists_isRegularFamily}、\src{New/Congruences/FitTwistsExist.lean:526}）：\ref{sec:goodtwists} で述べる、良いひねりの族。補題の「各 $\iota$ で $\vartheta_\iota$ を選ぶ」にあたる。
+\item \textbf{補助の保型形式 $z_i$ と定数 $\gamma$}（\lean{exists_span_isAuxiliaryForm_eq_top}、\src{New/Determinant/Twist/LongForms.lean:63}）：族 $y$ を基底に補う $z_i$。定数倍すればすべてのひねりで整（(b)）で、ひねらない持ち上げの共役のノルムの二乗が $\exp(2x_1^2b^2)$ 以下（(c)、$b_{\mathrm{short}} = 2x_1^2b^2$）。$\gamma$ の分母の高さは $b$ 以下（(d) の前半、$b_{\mathrm{denom}} = b$）。補う本数は $n' \le 4d/b^2$ と少ないので、費用 $n'(b_{\mathrm{short}} + b_{\mathrm{denom}})$ は $d\cdot b$ 以下で、誤差に収まる。
+\item \textbf{持ち上げの単射性}（\lean{injective_lift_targetLattice}）：補題の仮定。
+\item \textbf{体積の比の高さ}（\lean{heightLe_chainDeterminant_one_div}）：$Z(1)/Z(\vartheta_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下（(d) の後半、$b_{\mathrm{volume}}$）。\textbf{主項 main は、ここから出る。}段 3〜7 は、これを示す。
 \end{enumerate}
+代入すると、$c + 2\delta + d\,b + d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) \ge 0$。$2b \le 2fa(\log b)^4$ なので、$c + 2\delta \ge d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr)$。これが定理 C である。
 
 \subsubsection{段 3〜5：体積の比を、$L$ 値の比まで分ける}
 
@@ -2354,20 +2390,35 @@ $L$ をひねり付きの格子（持ち上げは単射）、$y_1, \dots, y_n, z
 
 \subsubsection{段 6：主な組の $L$ 値の比を、jet の評価で測る}
 
-主な組の $L$ 値の比の逆数の高さは、$6\cdot\mathrm{budget} - \mathrm{dir}$ 以下（補題~\ref{lem:mainpair}）。ここで
+段 3〜5 で、体積の比は、主な組 $p = (\nu, z)$ の $L$ 値の比
+\[
+  \frac{L(z, \nu^{-1})}{L(z, (\nu\vartheta)^{-1})}\qquad(\text{分子がひねらない側、分母がひねった側})
+\]
+の積に（誤差を除いて）直る。段 6 は、この比の高さを抑える：$\vartheta = \vartheta_\iota^j$ での、この比の族の高さは
+\[
+  6\cdot\mathrm{budget} - \mathrm{dir}
+\]
+以下である（補題~\ref{lem:mainpair}）。ここで
 \[
   \mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr),\qquad
   \mathrm{budget} = \frac{fa(\log b)^3}{mk}
 \]
-（\lean{directionAmount}、\lean{denominatorBudget}）。$\mathrm{dir}$ のうち、
+（\lean{directionAmount}、\lean{denominatorBudget}）。$L$ 値は、階数 $1$ の持ち上げのノルムの二乗なので（\ref{sec:rankone}）、比は $\|\varphi_1\|^2/\|\varphi\|^2$ の形をしている（$\varphi_1$ はひねらない持ち上げ、$\varphi$ はひねった持ち上げ）。$\mathrm{dir}$ のうち、
 \begin{itemize}[leftmargin=*,nosep]
-\item 大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は、ひねらない $L$ 値の大きさから。\textbf{②}（\ref{sec:e2}）。
-\item 整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は、ひねった持ち上げと試験形式の対が、予測より多くは割り切れないことから。\textbf{④}（\ref{sec:e4}）。
+\item 大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は、分子 $\|\varphi_1\|^2$、つまりひねらない $L$ 値の大きさから。\textbf{②}（\ref{sec:e2}）。
+\item 整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は、分母 $\|\varphi\|^2$、つまりひねった持ち上げが、予測より多くは割り切れないことから。\textbf{④}（\ref{sec:e4}）。
 \end{itemize}
+細部は \ref{sec:mainpair}。
 
 \subsubsection{段 7：数える}
 
-$m$ 本の持ち上げ $\times$ $k/2$ 個の主な組 $\times$ 二乗で、$mk\cdot\mathrm{dir} = \mathrm{main}$ になる。
+段 6 の評価を、段 5、4、3 の順にさかのぼって足し合わせ、体積の比の高さにする。高さは積について足し算になるので、数えるのは「主な組の比が、全部で何個掛かるか」である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一本の持ち上げ}：ヘッケ値の積の比は、$k/2$ 個の主な組の $L$ 値の比の\textbf{二乗}の積である（段 5）。主な組の比が $k$ 個分掛かるので、高さは $k(6\cdot\mathrm{budget} - \mathrm{dir})$ 以下。
+\item \textbf{次元の分}：一本の持ち上げの体積の比は、これの $d$ 乗である（段 4。$d$ は目標の空間の次元）。高さは $d\,k(6\cdot\mathrm{budget} - \mathrm{dir})$ 以下。$6k\cdot\mathrm{budget} = 6fa(\log b)^3/m \le fa(\log b)^4/m$ なので、$d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下（補題~\ref{lem:volratio} の仮定の形）。
+\item \textbf{$m$ 本の鎖}：鎖の体積の比は、$m$ 本の持ち上げの体積の比の積である（段 3）。高さは $d\bigl(fa(\log b)^4 - mk\cdot\mathrm{dir}\bigr)$ 以下。スカラーの因子の分 $d\cdot b$ を足して、$d\bigl(b + fa(\log b)^4 - mk\cdot\mathrm{dir}\bigr)$ 以下。
+\end{itemize}
+$mk\cdot\mathrm{dir} = \mathrm{main}$ なので、これが段 2 の材料 4、$Z(1)/Z(\vartheta_\iota)$ の高さの上界 $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ である。
 
 \subsubsection{上界の骨組みとの違い}
 \begin{center}
