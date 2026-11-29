@@ -2034,6 +2034,46 @@ $R_q(y)$ は、法 $q$ の算術級数の素数の和の誤差（\lean{primeRema
 \end{theorem}
 $\#\Phi_a\,a\log N$ は、鎖の最後に $Y_m$ へ制限するときの得である（Lean の注釈は「制限による節約」と書いている。\ref{sec:rem}）。長い行の大きさ $s_\infty(a)$ は、期待値 $s_{\mathrm{main}}$ とこの得で、ほぼ相殺される。$N$ の大きさは、そうなるように選んである。残るのは「実際の整除性 $-$ 期待値」、すなわち rem だけである。
 
+\textbf{「制限による得 $a\log N$」の中身。}鎖の最後に、$X_m$（階数 $n_m$）の上の形式を、$Y_m$（階数 $n_m - 1$）に制限する。この制限の定義に、$N$ のべきが入っている。
+\begin{definition}[$Y_m$ への制限と、分岐の指数]\label{def:restrictY}
+\leanhead{\lean{restrictToY}、\lean{branchExponent}、\lean{columnsY}}{New/UpperBound/Objects/Columns.lean:815、New/UpperBound/Objects/Weights.lean:566, 86}
+$X_m$ の上の形式 $\varphi$（重さ $c$）の、$Y_m$ への制限とは、次の三つを続けて行ったものである。
+\begin{enumerate}[leftmargin=*,nosep]
+\item 点 $\mathrm{diag}(h, 1)$（$h \in G_f(Y_m)$）での値を取る。
+\item 整数成分の分岐の行列（\lean{branching}）を掛けて、値を $Y_m$ の重さ（\lean{columnsY}）の表現に移す。
+\item 数 $\prod_\tau \tau(\bar\pi_N)^{-n_\tau}$ を掛ける。$\pi_N$ は $\pi_N\bar\pi_N = N$ となる $K$ の整数、$n_\tau$ は\textbf{分岐の指数}
+\[
+  n_\tau = |\mu(X_m)_\tau| - |\mu(Y_m)_\tau|
+\]
+（$|\mu|$ は重さの成分の和。箱の数の差にあたる）。
+\end{enumerate}
+\end{definition}
+\begin{theorem}[分岐の指数は、長い行の長さ]\label{thm:branchexp}
+\leanhead{\lean{branchExponent_eq}、\lean{sum_branchExponent}、\lean{weylNormSq_restrictToY_le}}{New/UpperBound/Objects/Weights.lean:621, 653、New/UpperBound/Divisibility/ChainValuation.lean:371}
+\begin{enumerate}[label=(\alph*)]
+\item $n_\tau = a_\tau - m\,\Delta/2$。したがって $\sum_\tau n_\tau = \#\Phi_a\,a - f\,m\,\Delta/2$。
+\item すべての $\sigma$、$X_m$ の上の形式 $\varphi$、$h \in G_f(Y_m)$ について
+\[
+  \bigl\|\sigma\bigl((\varphi|_{Y_m})(h)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(x^{70} - \Bigl(\sum_\tau n_\tau\Bigr)\log N\Bigr)\cdot\bigl\|\sigma\bigl(\varphi(\mathrm{diag}(h, 1))\bigr)\bigr\|^2 .
+\]
+\end{enumerate}
+\end{theorem}
+つまり、$Y_m$ へ制限すると、a-place の長い行の $a$ 個の箱が無くなり（$Y_m$ の重さには高さ $1$ の列が無い）、無くなった箱一つにつき $\bar\pi_N$ で一回割る。$|\bar\pi_N|^2 = N$ なので、大きさが $N^{-\#\Phi_a a}$ 倍になる。これが「制限による得」である。
+
+$\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、別に確かめてある：$N$ 以外の素数ではゲージは変わらず（\lean{GaugeLe.restrictToY}）、$N$ では、鎖全体で失う $N$ のべきが高々 $2\,m\,f\,b$（\textsf{ValuationAtLevel.lean} の冒頭の注釈）。\interp 長い行の箱は、素数 $N$ で「ちょうど割り切れる」分として取り出されている。分解しない素数での整除性（③。予測の式）とは別の仕組みで、分解する素数 $N = \pi_N\bar\pi_N$ 一つを使った、正確な整除性である。
+
+\textbf{期待値 $s_{\mathrm{main}}$ の中身。}
+\begin{theorem}[長い行の素数の和の、a-place についての和]\label{thm:smain}
+\leanhead{\lean{sum_aPlaces_primeSum}、\lean{card_aPlaces_mul_mainPrimeSum}、\lean{mainPrimeSum}}{New/Reduction/PrimeSums.lean:139, 169, 72}
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a R_1(x_1)\Bigr) + a\Bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\,\frac{\log(x/x_1)}{\varphi(q_0)}\Bigr)$。
+\item $\displaystyle\#\Phi_a\cdot s_{\mathrm{main}} = a\Bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\,\frac{\log(x/x_1)}{\varphi(q_0)}\Bigr)$。ここで $s_{\mathrm{main}} = a\bigl(\log a - \frac1f\sum_\tau\log w(\tau) + c_1\bigr)$。
+\end{enumerate}
+\end{theorem}
+(a) の第二項が主要項（素数が算術級数に均等に分布するとしたときの値）、第一項が誤差である。(b) は、$s_{\mathrm{main}}$ が、その主要項を a-place 一つあたりに直したものであることを言う。$s_{\mathrm{main}} = a(\log(a/\bar\kappa) + c_1)$（$\bar\kappa$ は重さの幾何平均）という形は、重さだけで書けている。定理~\ref{thm:remformula} は、(a) から (b) を引いたものである。
+
+レベル $N$ は、$\log N$ が $m\log\bar\kappa + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \frac{15}{2}\log b$（\lean{logLevelTarget}）から $\sqrt{\log b}$ 以内になるように選んである（\lean{log_N_mem_Icc_logLevelTarget}）。$\bar\kappa$ が $s_{\mathrm{main}}$ にも $\log N$ にも入っていて、定理~\ref{thm:levelpays} (a) で打ち消す。
+
 まとめると、次のとおり。
 \begin{center}
 \small
