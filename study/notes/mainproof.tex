@@ -2052,13 +2052,22 @@ $\Psi$ がひねりの無い鎖のデータ（\lean{IsChainDatum}）なら、定
 \begin{itemize}[leftmargin=*]
 \item \textbf{普通の素数}：衝突は大きな $e$ でしか起きず、$m\cdot\mathrm{collisionSum} \le \mathrm{loss}_p$ に収まる。
 \item \textbf{例外的な素数}（惰性、$p \not\equiv \pm1 \bmod m$、$-p$ の $q_0$ を法とする位数が奇数で小さい）：小さい $e$ で衝突が系統的に起きる。印を付けた素点の集合 $\Lambda$ のヘッケ作用素を源に $m$ 回掛けると、目印の素点の長い行を除いた形（\lean{divisibilityBound} の $S$、③ の目印・電荷付きの版 \lean{norm_schurJet_jetSeries_le_of_charges}）で整除性が取り戻せる：$Y^m M + p^{j_p}M$ の形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - 2\,\mathrm{loss}_p$（\lean{IsChainDatum.gaugeLe_compositeLift_of_isFullMark}、\src{LocalDivisibility.lean:376}）。代わりに源の格子の指数を失う（ヘッケ作用素の単因子、\src{UpperBound/ElementaryDivisors}）。
-\item まとめると（\lean{exists_colengthDvd_gaugeLe_compositeLift}）：各素数 $p$ について、指数が $p^l$（$l \le \mathrm{allowedLoss}_p\cdot\dim$）を割る部分加群 $S$ があって、$S$ の分岐した保型形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - \mathrm{allowedLoss}_p$。$\mathrm{allowedLoss}_p$ は、分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。
+\item どちらの場合も、失う分は $\mathrm{allowedLoss}_p$ に収まる。まとめたものが、次の定理である。
 \end{itemize}
 
-\begin{theorem}[合成持ち上げの整除性、\lean{allowedLoss_gaugeLe_compositeLift}]\label{ub:thm:err}
-$\mathrm{err}_p = \mathrm{allowedLoss}_p$（分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。\lean{allowedLoss}）と置く。このとき：(a) $\mathrm{err}_p \ge 0$。(b) $p \ne N$ で、$p$ が分解するか $x_1 \le p$ なら $\mathrm{err}_p = 0$。(c) 有限和 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$。(d) 各素数 $p$ と $\iota_p$ について、整な分岐した源の保型形式の部分加群 $S$ で指数が $p^l$（$l \le \mathrm{err}_p\cdot\dim$）を割るものがあって、すべてのひねりと鎖のデータについて、$S$ の形式の合成持ち上げは付値 $\ge \mathrm{gain}_p - \mathrm{err}_p$。
+\begin{theorem}[合成持ち上げの整除性、\lean{exists_colengthDvd_gaugeLe_compositeLift}]\label{ub:thm:err}
+$p$ を素数、$\iota_p$ を $\mathbb{C}$ の $\mathbb{C}_p$ への埋め込みとする。自然数 $l \le \mathrm{err}_p\cdot\dim$（$\dim$ は源の保型形式の空間の次元）と、源の保型形式の部分加群 $S$ で、整な源の保型形式の中での指数が $p^l$ を割るものがあって、次が成り立つ：レベルが $p$ と素なすべてのひねり $\vartheta$ と、すべての鎖のデータ $\Psi$ について、$S$ に入る分岐した源の保型形式の合成持ち上げは、付値が $\mathrm{gain}_p - \mathrm{err}_p$ 以上である。
 \end{theorem}
-\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:499}
+\leanat{New/UpperBound/Divisibility/LocalDivisibility.lean:412}
+
+ここで $\mathrm{err}_p$ は、失う分の上界で、式で与えられている（\lean{allowedLoss}。\lean{divisibilityError} はこれに等しい）：分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$。次の三つの性質を持つ。定理の主張と合わせて、(a)〜(d) と呼ぶ。
+\begin{itemize}[leftmargin=*,nosep]
+\item (a) $\mathrm{err}_p \ge 0$（\lean{divisibilityError_nonneg}）。
+\item (b) $p \ne N$ で、$p$ が分解するか $x_1 \le p$ なら、$\mathrm{err}_p = 0$（\lean{divisibilityError_eq_zero}）。
+\item (c) 有限和 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$（\lean{sum_divisibilityError_mul_log_le}）。
+\item (d) 定理~\ref{ub:thm:err} の主張。
+\end{itemize}
+(a)〜(c) は、式についての初等的な主張で、③ を使わない。③ を使うのは (d) だけである。
 
 \subsubsection{段 6：二つを合わせる。正規化の定数 $c_B$ と、定理 A(a)・A(b)}\label{sec:ubshape}
 
@@ -2085,7 +2094,7 @@ B 十分な保型形式 & 使わない & 使わない（定義の中の $c_B$ �
 \bottomrule
 \end{tabular}
 \end{center}
-$\mathrm{err}_p$（\lean{divisibilityError}）は、明示的な式 \lean{allowedLoss}（分解しない $p < x_1$ で $2\,\mathrm{loss}_p$、レベル $N$ で $2mfb$、ほかで $0$）で定義されている。性質 (a)(c) は、③ を使わずに示されている（\lean{allowedLoss_nonneg}、\lean{sum_allowedLoss_mul_log_le}）。だから、A(a) が使うのは $c_B$ の大きさだけで、③ の中身には依らない。（元の grh 版では、$\mathrm{err}_p$ を定理~\ref{ub:thm:err} から choose で取り出していたので、依存の上では A(a) にも ③ が入っていた。作業用の写しで、式で与える形に書き換えられた。依存のデータでは、まだ確かめ直していない。）
+A(a) が使うのは、$c_B$ の大きさと、$\mathrm{err}_p$ の性質 (a)(c) だけである。どちらも ③ を使わない。だから、A(a) は ③ の中身に依らない。依存のデータでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 \lean{snap-20261129-1}）。元の grh 版では、$\mathrm{err}_p$ を、(a)〜(d) を一つにまとめた存在定理から choose で取り出していたので、依存の上では A(a) にも ③ が入っていた。
 
 \begin{proof}[定理~\ref{ub:thm:Aa}（A(a)）の証明の順]
 A(a)（\lean{span_short_integralRamified_eq_top}）の証明は次の順。

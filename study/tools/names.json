@@ -31,12 +31,12 @@
  },
  "div": {
   "label": "合成持ち上げの整除性",
-  "name": "New.Data.allowedLoss_gaugeLe_compositeLift",
+  "name": "New.Data.exists_colengthDvd_gaugeLe_compositeLift",
   "group": "上界",
   "editions": {
    "grh": "New.Data.exists_err_gaugeLe_compositeLift"
   },
-  "note": "置き換えの候補：New.Data.allowedLoss_gaugeLe_compositeLift"
+  "note": "元の grh では、(a)〜(d) をまとめた存在定理（exists_err_gaugeLe_compositeLift）が要だった。写しでは、まとめの定理（allowedLoss_gaugeLe_compositeLift）は誰にも使われず、素数一つの補題が使われる"
  },
  "only": {
   "label": "衝突だけが失う",

@@ -82,12 +82,12 @@
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
 | `Reduction.ShortAndEnough` | 18 | 30 | 60% |
 | `Determinant.Chain` | 10 | 201 | 5% |
-| `Determinant.Twist` | 8 | 43 | 19% |
 | `Determinant.AuxiliaryForms` | 8 | 454 | 2% |
+| `Determinant.Twist` | 8 | 43 | 19% |
 | `Spanning.Bessel` | 6 | 399 | 2% |
 | `OneLift.LiftVolumeHeight` | 6 | 34 | 18% |
-| `Main` | 5 | 5 | 100% |
 | `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
+| `Main` | 5 | 5 | 100% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `OneLift.ComparisonOperator` | 2 | 395 | 1% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
@@ -104,7 +104,7 @@
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 111 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | ○ | 97 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
-| 合成持ち上げの整除性 | `allowedLoss_gaugeLe_compositeLift` | ○ | ○ | 257 |
+| 合成持ち上げの整除性 | `exists_colengthDvd_gaugeLe_compositeLift` | ○ | ○ | 257 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 244 |
 | A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 284 |
 | A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 280 |
@@ -127,8 +127,8 @@
 | `Congruences.GaloisRepresentations` | 31 |
 | `Determinant.Norms` | 29 |
 | `UpperBound.Seesaw` | 28 |
-| `UpperBound.Kernels` | 23 |
 | `Spanning.Unfolding` | 23 |
+| `UpperBound.Kernels` | 23 |
 | `OneLift.FalseLifts` | 21 |
 | `Reduction.ShortAndEnough` | 17 |
 | `Derivatives.Divisibility` | 16 |

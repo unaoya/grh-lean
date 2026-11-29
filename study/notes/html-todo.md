@@ -29,7 +29,9 @@
 - 整除性の中身（性質 (d)）は、今は一つ手前の補題を通って使われている：
   A(b) → `indexLe_of_mem_image_normalizedPoincare` → `exists_colengthDvd_gaugeLe_divisibilityError` → **`exists_colengthDvd_gaugeLe_compositeLift`** → `gaugeLe_restrictedChain_collisionSum` → … → ③。
 
-**やること**：
+**済んだこと（2026-11-29）**：呼び名の表の `div` を、実際に使われている補題に替えた。地図では、A(b) → 合成持ち上げの整除性 → ③ とつながるようになった。文書の定理も、この補題に替えた（誤差の性質 (a)〜(c) は、定理の外に、式についての補題として書いた）。監視の側に、使われなくなった定理を消すことと、同じ形がほかに無いかを調べることを頼んだ（`refactor-handoff.md` の依頼）。
+
+**もとの「やること」（記録）**：
 
 - 地図の節点「合成持ち上げの整除性」を、実際に使われている `exists_colengthDvd_gaugeLe_compositeLift`（素数一つについての主張）に替える。呼び名の表（`study/tools/names.json`）の `div` を直す。
 - 文書（主不等式の証明の、上界の章の段 5）は、まとめの定理 `allowedLoss_gaugeLe_compositeLift` を「合成持ち上げの整除性」として見出しに挙げている。この定理は、今は主不等式の証明に使われていない。見出しの宣言を替えるか、「まとめの形。証明が実際に使うのは次の補題」と書き足す。
