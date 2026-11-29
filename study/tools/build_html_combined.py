@@ -198,17 +198,20 @@ def keymap_sections():
                 out += f'<tr><td><b>{esc(c["label"])}</b></td><td class="r">{c["size"]:,}</td>{cells}</tr>'
         return out
     body_own = ratio_table("own_row", "own") if KS else ""
-    erows = ""
-    for e in K.get("entries", []):
-        if not e["top"]:
-            continue
-        t = e["top"][0]
-        share = 100 * t["reach"] / max(1, e["members"])
-        erows += (f'<tr><td><b>{esc(e["key_label"])}</b></td><td>{esc(e["concept_label"])}</td><td class="r">{e["members"]:,}</td>'
-                  f'<td><code>{esc(t["decl"])}</code><div class="dn">{esc(t["doc"])}</div><div class="dn">使う側：{"、".join(esc(u) for u in t["users"])}'
-                  f'{"、ほか" if t["n_users"] > 3 else ""}</div></td>'
-                  f'<td class="barc"><div class="bar"><i class="bn" style="width:{share:.0f}%"></i></div><div class="dn">{share:.0f}%（{t["reach"]:,}）</div></td>'
-                  f'<td class="r">{e["n_entries"]}</td></tr>')
+    # 集中している所：新しく入る概念の宣言が、少ない入口を通して入っている所
+    def frow(f):
+        s1, s3 = 100 * f["top_reach"] / f["members"], 100 * f["top3_reach"] / f["members"]
+        others = "、".join(f"<code>{esc(x)}</code>" for x in f["top3"][1:])
+        return (f'<tr><td><b>{esc(f["key_label"])}</b></td><td>{esc(f["concept_label"])}</td><td class="r">{f["members"]:,}</td><td class="r">{f["n_entries"]}</td>'
+                f'<td><code>{esc(f["top"])}</code>（{esc(f["top_kind"])}）<div class="dn">{esc(f["top_doc"])}</div>'
+                + (f'<div class="dn">次に大きい入口：{others}</div>' if others else "") +
+                f'</td><td class="barc"><div class="bar"><i class="bn" style="width:{s1:.0f}%"></i></div><div class="dn">一つで {s1:.0f}%、三つで {s3:.0f}%</div></td></tr>')
+    F = [f for f in K.get("focus", []) if not f["self"]]
+    tight = [f for f in F if f["n_entries"] <= 25 and f["top3_reach"] >= 0.9 * f["members"]]
+    loose = [f for f in F if f not in tight]
+    frows = "".join(frow(f) for f in tight)
+    lrows = "".join(frow(f) for f in loose)
+    n_self = sum(1 for f in K.get("focus", []) if f["self"])
     defs = "".join(f'<tr><td>{esc(c["label"])}</td><td>{"、".join(f"<code>{esc(x)}</code>" for x in c["core"]) or "—"}</td>'
                    f'<td>{"、".join(f"<code>{esc(x)}</code>" for x in c["prefixes"]) or "—"}</td>'
                    f'<td>{"、".join(f"{esc(f)} {n}" for f, n in c["new_folders"]) or "—"}</td></tr>' for c in K["concepts"])
@@ -220,17 +223,15 @@ def keymap_sections():
 <li><b>色</b>は、「概念と主張が無関係だった場合に入るはずの数」との比。<b>橙</b>は期待より多い（濃いほど多い。8 倍以上で最も濃い）、<b>青</b>は期待より少ない。0 と書いたます目は、期待が 3 以上あるのに一つも無い所。期待も実際も 3 未満のます目には、色を付けない。ます目に触れると、期待値と比が出る。行（概念）の大きさにも、列（主張）の大きさにも左右されない。</li>
 <li>「宣言」の列は、主不等式の閉包の中で、その概念に属する宣言の数。属する宣言＝概念のフォルダの中の宣言と、芯の宣言を直接使う宣言（下の表）。フォルダで数えているので、概念の中心でない宣言も入る。</li>
 <li><b>注意</b>：引いているのは、地図で下にある主張の閉包だけである。横に並ぶ主張（たとえば辞書、正規形、jet の共役）に共通の土台は、それぞれの列に数えられる。また、下に鍵となる主張が無い列（シーソー恒等式、体積の比など）は、閉包がそのまま残る。地図に入れる主張を変えると、数も変わる。</li></ul>
-<h3>大きな塊は、どこから入るか</h3>
-<p class="lead">上の表は、宣言の数で測っている。ある主張が概念の宣言を何千も「使う」ように見えても、実際には、補題一つを通してその全部が依存に入っているだけのことがある。
-概念の外の宣言が直接使う、概念の中の宣言を<b>入口</b>と呼ぶ。一番大きい入口と、そこから届く概念の宣言の割合を並べる <span class="tag der" title="生データから機械で計算した値">集計</span>。</p>
-<div class="tw"><table class="keys"><thead><tr><th>主張</th><th>概念</th><th class="r">閉包の中の、概念の宣言</th><th>一番大きい入口</th><th>その入口から届く割合</th><th class="r">入口の数</th></tr></thead><tbody>{erows}</tbody></table></div>
-<ul class="how">
-<li><b>下界 C が「張る理論」を使うのは、ほぼ補題一つを通して</b>：<code>finrank_targetForms_ne_zero</code>（目標の保型形式の空間が 0 でない）。張る理論の宣言 2,570 のうち 97% が、この一つの主張の証明として依存に入っている。下界の議論そのものは、張る理論を使っていない。</li>
-<li><b>A(a) が「張る理論」を使うのは、ポアンカレ写像の定義を通して</b>：<code>goodPoincare</code>。ポアンカレ写像の点と一次形式を、存在定理から選んで定義しているため。</li>
-<li><b>シーソー恒等式は、ベッセル周期の理論と離散系列を、本当に使う</b>：入口が 100 個以上あり、一つの入口に集まっていない。</li>
-<li><b>L 値と内積公式は、下界にだけ入る</b>。上界の主張（A(a)・A(b)・B、合成持ち上げ）と ①・③・④ には一つも入らない。② と、下界の体積の比・一本の持ち上げ・良いひねり・補助の保型形式に入る。</li>
-<li><b>ガロア表現と数論幾何は、良いひねりの族の存在定理一つを通して入る</b>（100%）。</li>
-</ul>
+<h3>少ない入口に集中している所</h3>
+<p class="lead">上の表で、ある主張の所で新しく入る概念の宣言が 100 個以上ある所について、それが<b>少ない入口</b>を通して入っているかを調べた <span class="tag der" title="生データから機械で計算した値">集計</span>。
+<b>入口</b>とは、主張から依存をたどって、最初に当たる概念の宣言である（概念の宣言を通らずに届く宣言が、直接使っているもの）。入口が 25 個以下で、大きい方から三つの入口だけで、新しく入る宣言の 90% 以上に届く所を並べる。
+こういう所は、宣言の数は多いが、主張との接点は補題や定義の一つ二つである。</p>
+<div class="tw"><table class="keys"><thead><tr><th>主張</th><th>概念</th><th class="r">新しく入る宣言</th><th class="r">入口の数</th><th>一番大きい入口</th><th>届く割合</th></tr></thead><tbody>{frows}</tbody></table></div>
+<ul class="how"><li>調べた所は {len(F) + n_self} 個。そのうち {n_self} 個は、主張そのものが概念に属するので、入口の話にならない（表から除いた）。残り {len(F)} 個のうち、集中している所が {len(tight)} 個、そうでない所が {len(loose)} 個。</li>
+<li>入口が一つに集まっていない所は、その主張の証明が、概念の宣言をあちこちで直接使っている所である。</li></ul>
+<details class="bg"><summary>集中していない所（{len(loose)} 個）</summary>
+<div class="tw"><table class="keys"><thead><tr><th>主張</th><th>概念</th><th class="r">新しく入る宣言</th><th class="r">入口の数</th><th>一番大きい入口</th><th>届く割合</th></tr></thead><tbody>{lrows}</tbody></table></div></details>
 <details class="bg"><summary>概念の決め方（芯の宣言、フォルダ）と、属する New の宣言のフォルダ</summary>
 <div class="tw"><table><thead><tr><th>概念</th><th>芯の宣言</th><th>フォルダ</th><th>属する New の宣言（フォルダごと）</th></tr></thead><tbody>{defs}</tbody></table></div></details>'''
     out = {"keymap": keymap, "conceptmap": concept}

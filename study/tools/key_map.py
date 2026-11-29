@@ -200,6 +200,37 @@ def main():
                  "path": [n.removeprefix("New.").split(".")[-1] for n in g.path(root, y)]} for y in top]
         entries.append({"key": kid, "key_label": lab, "concept": cid, "concept_label": con_of[cid], "members": len(mem),
                         "n_entries": len(ent), "top": rows})
+    # 集中している所：ある主張で新しく入る概念の宣言が、少ない入口を通して入っているか。
+    # 入口＝主張から、概念の宣言を通らずにたどって、最初に当たる概念の宣言（最初の接点）。
+    # 主張そのものが概念に属するときは、入口はその主張一つ。入口から届く割合が大きく、入口が少なければ、集中している。
+    focus = []
+    for kid, (lab, root) in key_of.items():
+        for cid in members:
+            M = members[cid]
+            mem = M & own[kid]
+            if len(mem) < 100:
+                continue
+            if root in M:
+                ent = {root: {root}}
+            else:
+                outside = g.closure([root], ban=M)          # 概念に入らずに届く宣言
+                ent = collections.defaultdict(set)
+                for x in outside:
+                    for y in g.succ[x]:
+                        if y in M:
+                            ent[y].add(x)
+            if not ent:
+                continue
+            reach = {y: g.closure([y]) & mem for y in ent}
+            top = sorted(ent, key=lambda y: -len(reach[y]))[:3]
+            cover3 = len(set().union(*(reach[y] for y in top)))
+            y = top[0]
+            focus.append({"key": kid, "key_label": lab, "concept": cid, "concept_label": con_of[cid], "members": len(mem),
+                          "n_entries": len(ent), "self": root in M, "top": y.removeprefix("New."), "top_kind": g.decls[y]["kind"],
+                          "top_doc": first_sentence(g, y), "top_reach": len(reach[y]), "top3_reach": cover3,
+                          "top3": [t.removeprefix("New.").split(".")[-1] for t in top],
+                          "users": sorted(u.removeprefix("New.").split(".")[-1] for u in ent[y])[:3], "n_users": len(ent[y])})
+    focus.sort(key=lambda f: -f["members"])
     star = clo["star"]
     P6 = {pid: {x for x in star if g.module(x).startswith(tuple(pre))} for pid, _, pre, _ in PARTS6}
     liftset = members["lift"]
@@ -229,7 +260,7 @@ def main():
                   "module": g.module(n), "line": g.decls[n]["line"],
                   "new": sum(1 for x in clo[kid] if g.is_new(x)), "lib": sum(1 for x in clo[kid] if not g.is_new(x))}
                  for kid, lab, n, grp, sec, note in keys],
-        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "key_sizes": key_sizes, "universe": len(clo["star"]), "entries": entries, "parts6": parts6, "borders": borders,
+        "edges": red, "edges_all": sorted(E), "edges_omitted": omitted, "edges_extra_full": extra_full, "concepts": concepts, "focus": focus, "key_sizes": key_sizes, "universe": len(clo["star"]), "entries": entries, "parts6": parts6, "borders": borders,
     }
     path = os.path.join(STUDY, "data", ED, "key-map.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
