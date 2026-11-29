@@ -149,18 +149,31 @@ $\mathrm{rem}$ は、算術級数の中の、ある種の素数（虚二次体 $
   |c_0|^2 = \frac{M}{\Omega}
 \]
 を満たす（\lean{norm_conj_piMBar_mul_jetScale_sq}）。$M = |\pi_M|^2$ はレベル、$1/\Omega = |\mathrm{jetScale}|^2$ である。
-\item \textbf{$j$ 階の jet の大きさ。}jet の評価 ①（定理~\ref{e1:thm:goal}）は、階数 $l$ の jet の、共役のノルムの二乗が、定数倍を除いて
+\item \textbf{$j$ 階の jet の大きさ。}jet の評価 ①（定理~\ref{e1:thm:goal}）を、式で書く。$\kappa$ を図形、$l_{\tau, i}$ をその行の長さ（素点 $\tau$ の第 $i$ 行）、$F$ をデータ $\phi$ のテータ関数のテイラー級数（変数を $c\cdot\mathrm{jetScale}$ 倍して取る）、$\xi$ を値の空間のベクトル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。核の値 $\mathrm{schurJet}_\kappa(F)\,\xi$（定理~\ref{thm:rowjet} の (a)。成分は jet）の共役のノルムの二乗は
 \[
-  l!\cdot\Bigl(\frac{M}{\Omega}\Bigr)^{l} = \exp\bigl(s_\infty(l)\bigr)
+  \bigl\|\sigma\bigl(\mathrm{schurJet}_\kappa(F)\,\xi\bigr)\bigr\|^2
+  \;\le\; C^2\cdot\prod_{\tau, i}\Bigl(e^{\,l_{\tau, i}/L}\cdot l_{\tau, i}!\cdot\Bigl(\frac{|\sigma c|^2}{\Omega}\Bigr)^{l_{\tau, i}}\Bigr)\cdot\|\sigma\xi\|^2
 \]
-以下であることを言う。$l!$ は $l$ 回微分することから（テイラー係数そのものは $1$ 程度の大きさ）、$(M/\Omega)^l$ は変数の尺度 $c_0$ を $l$ 回掛けることから出る。つまり $s_\infty(l)$ は、\textbf{階数 $l$ の jet の大きさ（ノルムの二乗の対数）の上界}である。jet の評価 ②（定理~\ref{thm:e2}）は、持ち上げのノルムについては、これが等式であることを言う。上界の章で、持ち上げ一本の核の大きさの指数が、行の長さ $l$ についての $s_\infty(l)$ の和になる（\lean{rowSizeSum}）のは、このためである。
-\item \textbf{$\Omega$ の出どころ：CM 楕円曲線の周期。}$\mathrm{jetScale} = (\text{周期の因子})\cdot\sqrt{2\pi/\sqrt d}\,/\,\Omega_0$ で、$\Omega_0$ は、$K$ に虚数乗法を持つ楕円曲線の周期（格子が $\Omega_0\mathcal{O}_K$ になる数。\lean{cmPeriod}）である。テータ関数の微分が代数的な数になるように、変数を周期で割っている。$|\mathrm{jetScale}|^2 = 1/\Omega$ は、\textbf{どの共役についても}成り立つ（\lean{norm_jetScale_sq}、\lean{norm_gal_periodFactor_div_mul_areaScale_sq}）。その値を与えるのが、Chowla--Selberg の公式である（\lean{CMLattice.chowla_selberg}）：共役した CM 格子の面積は、$p$ 進の単数倍を除いて、どれも
+を満たす。ここで $\|\cdot\|^2$ は値の空間（ワイル加群）のノルムの二乗（\lean{weylNormSq}）、$L$ は好きに選べる正の整数、$C$ は行の長さによらない因子（データの大きさ $B$、階数、$L$ で決まる。\lean{jetSizeBound}）である。$c = \bar\pi_M$ と取ると $|\sigma c|^2 = M$ なので、右辺の主な部分は
+\[
+  \prod_{\tau, i}l_{\tau, i}!\,\Bigl(\frac{M}{\Omega}\Bigr)^{l_{\tau, i}} = \exp\Bigl(\sum_{\tau, i}s_\infty(l_{\tau, i})\Bigr)
+\]
+である。つまり、\textbf{長さ $l$ の行一本ごとに、ノルムの二乗に高々 $\exp(s_\infty(l))$ の因子が掛かる。}$l!$ は $l$ 回微分することから（テイラー係数そのものは $1$ 程度の大きさ）、$(M/\Omega)^l$ は変数の尺度を $l$ 回掛けることから出る。これが、$s_\infty(l)$ を「階数 $l$ の jet の大きさ」と呼ぶ理由である。
+
+この式で動くもの：テータ関数はデータ $\phi$ と群の点によって変わり、図形 $\kappa$、ベクトル $\xi$、共役 $\sigma$ も動く。動かないもの：$M$ と $\Omega$（したがって $s_\infty$）は、データ $D$ だけで決まる。jet の評価 ②（定理~\ref{thm:e2}）は、持ち上げのノルムについては、$\exp(\sum_\tau s_\infty(\ell_\tau))$ が（誤差を除いて）等式で成り立つことを言う。上界の章で、持ち上げ一本の核の大きさの指数が、行の長さについての $s_\infty$ の和になる（\lean{rowSizeSum}）のは、上の式による。
+\item \textbf{$\Omega$ の出どころ：CM 楕円曲線の周期。}$\mathrm{jetScale}$ は一つの複素数で、パラメータ $P$ と体 $E$ だけで決まる（テータ関数や図形にはよらない。\lean{jetScale}）。$\mathrm{jetScale} = (\text{周期の因子})\cdot\sqrt{2\pi/\sqrt d}\,/\,\Omega_0$ で、$\Omega_0$ は、$K$ に虚数乗法を持つ楕円曲線の周期（格子が $\Omega_0\mathcal{O}_K$ になる数。\lean{cmPeriod}）である。テータ関数の微分が代数的な数になるように、変数を周期で割っている。$|\mathrm{jetScale}|^2 = 1/\Omega$ は、\textbf{どの共役についても}成り立つ（\lean{norm_jetScale_sq}、\lean{norm_gal_periodFactor_div_mul_areaScale_sq}）。その値を与えるのが、Chowla--Selberg の公式である（\lean{CMLattice.chowla_selberg}）：共役した CM 格子の面積は、$p$ 進の単数倍を除いて、どれも
 \[
   \pi\cdot\exp\Bigl(\gamma - \mathrm{Re}\,\frac{L'}{L}(1, \chi_K)\Bigr)\cdot\frac{2\pi}{\sqrt d}
 \]
 に等しい。$\gamma$ はオイラーの定数（$0.577\ldots$）で、$\gamma - \mathrm{Re}\,L'/L(1, \chi_K)$ を Lean では \lean{chowlaSelbergConst} と呼ぶ。
+
+$\mathrm{jetScale}$ について使われるのは、絶対値の二乗が $1/\Omega$ であることだけではない。Lean で $\mathrm{jetScale}$ を直接使う宣言（$55$ 個）を見ると、役割は三つある。(i) \textbf{無限素点の側}：すべての共役で絶対値の二乗が $1/\Omega$（①、②）。(ii) \textbf{有限素点の側}：この尺度で取った jet が $p$ 進的に整で、正規形を持つ（③、④。\lean{norm_jet_jetSeries_le_one}、\lean{exists_hasNormalForm_jetSeries}）。「周期の因子」の中の単数（\lean{chowlaSelbergUnit}）がすべての素数で単数であることが、これを支える。(iii) \textbf{共役}：$\sigma$ で共役した jet が、また同じ種類のテータ関数の jet になる（\lean{IsJetConjugation}）。つまり、$\mathrm{jetScale}$ は「絶対値がこの値の、何か一つの数」ではなく、\textbf{テータ関数の微分を、整で、共役で閉じた代数的数にする尺度}で、その絶対値が $\Omega$ で与えられる。
 \item \textbf{$\mathrm{rd}_E$。}$E$ の根判別式（root discriminant）、つまり $E$ の判別式の絶対値の $[E:\mathbb{Q}]$ 乗根 $|d_E|^{1/[E:\mathbb{Q}]}$ である（Mathlib の \lean{NumberField.rootDiscr}）。Chowla--Selberg の公式の $\sqrt d$（$K$ の根判別式）が、$\Omega$ では $\mathrm{rd}_E$ に替わっている。\interp 真空を体 $E$ の上で正規化する因子（\lean{vacuumRoot}。$E$ の差積から来る）が jetScale に入っているためと読めるが、確かめていない。
-\item \textbf{同じ定数が $s_{\mathrm{main}}$ にもある。}$c_1 = -1 - \bigl(\gamma - \mathrm{Re}\,L'/L(1, \chi_K)\bigr)$ である（\lean{re_logDerivMean_one}）。$s_\infty(a)$ の中の $\Omega$ の定数と、$s_{\mathrm{main}}$ の中の $c_1$ は打ち消し、スターリングの公式 $\log a! \approx a\log a - a$ と合わせて
+\item \textbf{同じ定数が $s_{\mathrm{main}}$ にもある。}「同じ定数」とは、$\gamma - \mathrm{Re}\,L'/L(1, \chi_K)$ のことである。これは $\Omega$ の中にあり（上の式）、$s_{\mathrm{main}}$ の中の $c_1$ にもある。$c_1$ の\textbf{定義}は別にある：法 $q$ の指標の $L$ 関数の対数微分の平均 $G_q$（$\mathrm{Re}\,s > 1$ で $G_q(s) = \sum_n\lambda(n)n^{-s} - s/(\varphi(q)(s-1))$。\lean{logDerivMean}）について、$c_1 = \mathrm{Re}\,G_1(1)$ である。つまり $c_1$ は、素数の和の側（$\Lambda_K$ のディリクレ級数の、$s = 1$ での定数項）から定義される。それが
+\[
+  c_1 = -1 - \Bigl(\gamma - \mathrm{Re}\,\frac{L'}{L}(1, \chi_K)\Bigr)
+\]
+に等しいことは、\textbf{定理}である（\lean{re_logDerivMean_one}）。$s_\infty(a)$ の中の $\Omega$ の定数と、$s_{\mathrm{main}}$ の中の $c_1$ は打ち消し、スターリングの公式 $\log a! \approx a\log a - a$ と合わせて
 \[
   s_\infty(a) - s_{\mathrm{main}} \;\le\; a\Bigl(\frac1f\sum_{\tau}\log w(\tau) + \log\frac{M\cdot\mathrm{rd}_E}{2\pi}\Bigr) + 1 + \frac{\log a}{2}
 \]
