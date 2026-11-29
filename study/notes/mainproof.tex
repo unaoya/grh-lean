@@ -1792,6 +1792,166 @@ Lean で、この対応が見える所は三つある。
 \]
 \end{enumerate}
 
+\subsection{下界の側のヤング図形：二種類}\label{sec:lowerdiagrams}
+
+ここまでの「持ち上げ一本ごと」の話は、上界の側（定値の群の間の鎖 $X_0 \to \cdots \to X_m$）のものである。下界の側にもヤング図形は現れるが、上界のヤング図形 $c$ ではない。別のヤング図形が、二種類現れる。
+
+\textbf{数えた結果}（印 \texttt{snap-20261129-8}）：上界のヤング図形 $c$（\lean{Data.columnCount}）を使うのは、フォルダ \textsf{UpperBound} と \textsf{Spanning} だけで、下界のフォルダ（\textsf{Determinant}、\textsf{OneLift}、\textsf{Congruences}）では一か所も使われない。長い行の宣言（\lean{longRow}、\lean{firstRowExcess}、\lean{heightOneColumns}）を使うファイルは、\textsf{UpperBound} と \textsf{Derivatives}（③ の予測の式）だけである。
+
+\subsubsection*{一つ目：組の持ち上げのヤング図形（行が一本）}
+
+組 $p = (\nu, z)$（定義~\ref{def:pair}）から、$U(1)$ から階数 $2z$ の定値の群への持ち上げを作る。この持ち上げの重さは、行が一本のヤング図形である。これが「短い行」にあたる。
+
+\begin{definition}[$L$ 値のデータと、行が一本の重さ]\label{def:onerow}
+\leanhead{\lean{LValueData}、\lean{LValueData.descentPair}、\lean{CriticalPair.rowLengthSum}}{New/OneLift/HeckeValues/CharacterLift.lean:123, 146、New/OneLift/HeckeValues/CharacterLiftNorm.lean:76}
+$L$ 値のデータとは、選んだ素点とひねりの素点、無限素点ごとの自然数 $\ell_\tau$（\textbf{行の長さ}。\lean{rowLength}）、$U(1)$ の指標で重さが $-(\ell_\tau + \lfloor n/2\rfloor)$ のもの、の組である（$n$ は持ち上げ先の階数）。その重さは、各素点 $\tau$ で、\textbf{高さ $1$ の列が $\ell_\tau$ 本}のヤング図形、すなわち長さ $\ell_\tau$ の行一本である。持ち上げる前の側は、標準の定値の直線（階数 $1$）である。
+
+組 $p = (\nu, z)$（$\nu$ の重さが $-c(\tau)$）から作るデータでは、行の長さは $\ell_\tau = c(\tau) - z$ である。その和を $\sum_\tau(c(\tau) - z)$ と書く（\lean{rowLengthSum}）。
+\end{definition}
+
+\begin{theorem}[組の持ち上げの核は、上界と同じテータ核]\label{thm:pairkernel}
+\leanhead{\lean{LValueData.liftKernel}、\lean{LValueData.isLiftWeight}、\lean{LValueData.kernelValue}}{New/OneLift/HeckeValues/CharacterLift.lean:201, 177, 166}
+$L$ 値のデータ $X$ について、
+\begin{enumerate}[label=(\alph*)]
+\item 行が一本のヤング図形（高さ $1$ の列が $\ell_\tau$ 本）は、階数 $1$ から階数 $n$ への持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たす。持ち上げる前の行列式のべきは $0$、指標の側のべきは $-\ell_\tau$ である。
+\item 持ち上げの核は、定理~\ref{thm:samekappa} のテータ核 \lean{thetaKernel} を、階数 $1$ と $n$ の標準の定値空間、このヤング図形、微分の尺度 $c = 1$ で作ったものである。その値は、データのテータ関数のテイラー級数を、このヤング図形のシューア行列で微分したもの（\lean{schurJet}）である。
+\end{enumerate}
+\end{theorem}
+上界の鎖の一本と比べると、次のとおりである。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+ & 上界の鎖の一本（定理~\ref{ub:thm:onekernel}） & 組の持ち上げ \\
+\midrule
+核 & \lean{thetaKernel} & 同じ \lean{thetaKernel} \\
+持ち上げる前 & 階数 $n_j$ の群の、ヤング図形 $c$ の表現 & $U(1)$ の自明な表現（指標だけ） \\
+ヤング図形 & $c$（長い行、短い行 $k$ 本、高い列） & 行一本、長さ $c(\tau) - z$ \\
+微分の尺度 & $\bar\pi_M \times$ 周期（\lean{jetScale}） & $1$ \\
+測るもの & 核がベクトルを何倍にするか（上からの評価） & 持ち上げた形式のノルム $\|\varphi\|^2$（$L$ 値。等式、定理~\ref{thm:e2}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[主な組の行は、短い]\label{thm:mainpairrow}
+\leanhead{\lean{CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc}、\lean{CriticalPair.IsMainPair}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:481、New/Determinant/Twist/FitTwists.lean:129}
+$p = (\nu, z)$ を、$j$ についての主な組とする（\lean{IsMainPair}：$m < z \le r$、$1 \le j \le m$、$\nu$ の穏やかな部分が $\omega^j$、すべての無限素点で $w_j + r - t \le c \le w_j$。$w_j$ は $j$ 本目の持ち上げの指標の重さ \lean{liftWeight}）。このとき、すべての無限素点 $\tau$ で
+\[
+  w(\tau) \;\le\; c(\tau) - z \;\le\; w(\tau) + x^{42} .
+\]
+\end{theorem}
+つまり、下界に現れる行は、長さが $w(\tau)$ 程度の行一本である。
+
+\subsubsection*{二つ目：下の鎖の、段ごとのヤング図形}
+
+下の鎖 $Y_0 \to \cdots \to Y_m$ の空間は、定値でない。定値でない群には有限次元の表現による重さが無いので、ヤング図形は、定値でない群の上には無い。段ごとのデータは、\textbf{定値でない空間と定値の空間の組}で、ヤング図形は定値の側にある。
+
+\begin{definition}[降下のデータと、混ざった重さ]\label{def:descentpair}
+\leanhead{\lean{DescentPair}、\lean{DescentPair.columnCount}、\lean{mixedWeight}、\lean{Data.descentPair}、\lean{targetParameter}}{New/UpperBound/Objects/AuxiliaryPair.lean:172, 225、Lib/GLn/Dual.lean:548、New/UpperBound/Objects/Rows.lean:374、New/Reduction/Data/LevelAndTwists.lean:164}
+降下のデータ（階数 $r < n$）とは、次の組である。
+\begin{itemize}[leftmargin=*]
+\item 階数 $r$ のエルミート空間 $W$（符号つき。定値とは限らない）と、$W$ の基底の添字の、階数 $n$ の標準の定値空間 $V = I_n$ の基底の添字への埋め込み。
+\item 無限素点 $\tau$ と高さ $i$ ごとの、二組の列の数 $k^+(\tau, i)$（符号 $+$ の側。\lean{colsPlus}）、$k^-(\tau, i)$（符号 $-$ の側。\lean{colsMinus}）。
+\item $U(1)$ の指標 $\mu$ と、素点の集合。
+\end{itemize}
+$V$ の上の形式の重さは、ヤング図形
+\[
+  \kappa_\tau(i) = k^+(\tau, i) + k^-(\tau, n - i)
+\]
+（\lean{mixedWeight}）で与える。符号 $-$ の側は、高さを $n - i$ に裏返して入れる。
+
+下の鎖の段 $j$ のデータ（\lean{Data.descentPair}）は、$W = W_j$（階数 $r$）、$V = I_{r+t}$、指標は重さ $-w_j$ のもので、列の数は、目標のパラメータ $\varsigma_\tau$ と $w_j(\tau)$ から
+\begin{align*}
+  k^+(\tau, i) &= \bigl(\varsigma_\tau(i - 1) - \max\bigl(\varsigma_\tau(i),\ \tfrac{t-1}{2} - w_j(\tau)\bigr) - 1\bigr)_+, \\
+  k^-(\tau, i) &= \bigl(\min\bigl(\varsigma_\tau(r - i - 1),\ -w_j(\tau) - \tfrac{t-1}{2}\bigr) - \varsigma_\tau(r - i) - 1\bigr)_+
+\end{align*}
+と決める。目標のパラメータ（\lean{targetParameter}）は、数列
+\[
+  \varsigma_\tau = \bigl(\tfrac k2 - 1,\ \tfrac k2 - 2,\ \dots,\ 1 - \tfrac k2\ ;\ -\kappa_{1/2},\ -\kappa_{3/2},\ \dots\bigr),\qquad \kappa_s = w(\tau) + (s + \tfrac12)\Delta
+\]
+で、鎖の各段のユニタリ群のハリッシュ＝チャンドラ・パラメータを、ここから読み取る。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item 定値でない側 $W$ の上の形式の「重さ」は、ヤング図形ではなく、離散系列のパラメータ（\lean{typeKernel}、\lean{hcParameter}。定義~\ref{def:hcparam}）で指定する。
+\item 「符号ごとに二つ」とは、定値の群 $U(n)$ の一つの表現を、$W$ の符号 $+$ の部分から来る成分 $k^+$ と、符号 $-$ の部分から来る成分 $k^-$（双対として入る）に分けて書いている、ということである。
+\item \interp $U(p, q) \times U(n)$ のハウ対応で、$U(p, q)$ の離散系列に対応する $U(n)$ の表現が「正の部分の表現 $\otimes$ 負の部分の表現の双対」の形になる、という一般論にあたると思われる。
+\item 下界のフォルダに現れる \texttt{O.columnCount}（\textsf{Determinant} $55$、\textsf{OneLift} $93$、\textsf{Congruences} $97$ か所）は、この混ざった重さである。
+\end{itemize}
+
+\subsection{下界は、段ごと・組ごとに分かれる}\label{sec:lowersteps}
+
+上界は足し算で組み上がった（\ref{sec:perliftsize}、\ref{sec:perliftdiv}）。下界は、積（高さの足し算）で組み上がる。三段ある。
+
+\begin{theorem}[鎖 $\to$ 段：鎖のグラム行列式の比は、段ごとの比の積]\label{thm:chainfactor}
+\leanhead{\lean{exists_chainDeterminant_one_div_eq}}{New/Determinant/Twist/LongForms.lean:165}
+$m$ 重のひねり $\vartheta$ によらない整数 $e$ があって、すべての $\vartheta$ について
+\[
+  \frac{Z(1)}{Z(\vartheta)} \;=\; \Bigl(N(Q_\vartheta)^{e/2}\prod_{1 \le i < j \le m}\rho_{ij}(\vartheta)\Bigr)^{-d}\ \prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\vartheta)} .
+\]
+ここで $Z(\vartheta)$ は鎖全体の持ち上げのグラム行列式（\lean{chainDeterminant}）、$Z_j(\vartheta)$ は $j$ 本目の持ち上げ一本のグラム行列式（\lean{liftDeterminant}）、$d$ は目標の保型形式の空間の次元、$N(Q_\vartheta)$ は $\vartheta$ の法のノルム、$\rho_{ij}(\vartheta)$ は、$t$ 個のヘッケ $L$ 値の比の積（\lean{quotientRatio}）である。
+\end{theorem}
+
+残りの二段は、\ref{ch:lower} 章の定理である。
+\begin{itemize}[leftmargin=*]
+\item \textbf{段 $\to$ 組}（定理~\ref{br:thm:lambda}、\lean{heightLe_inv_heckeValueProd_div}）：段 $j$ の比は、組の $L$ 値の比の積で、高さは高々 $10\,m\,x_1 + k\,(6\cdot\text{予算} - \mathrm{dir})$。
+\item \textbf{組 $\to$ 行}（補題~\ref{lem:mainpair}、\lean{heightLe_inv_ratio}）：主な組一つの $L$ 値の比の高さは、高々 $6\cdot\text{予算} - \mathrm{dir}$。
+\end{itemize}
+積み上げると、段一つで $k\cdot\mathrm{dir}$（定理~\ref{br:thm:single}）、$m$ 段で $m\,k\,\mathrm{dir} = \mathrm{main}$（補題~\ref{lem:volratio}）になる。
+
+\begin{theorem}[主な組の添字は $k/2$ 個]\label{thm:mainpaircount}
+\leanhead{\lean{heckeValueRatioFactors_spec}、\lean{heckeMainIndices}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:1101, 1081}
+段 $j$ の $L$ 値の積の比を因子に分けたとき、主な組の添字の集合 $A$（\lean{heckeMainIndices}）と、分岐した組の添字の集合 $B$ について
+\[
+  2\cdot\#A = k,\qquad \#B = 5\,m .
+\]
+\end{theorem}
+添字は $k/2$ 個であるが、費用は $k$ 個ぶん（$k\,(6\cdot\text{予算} - \mathrm{dir})$）である。添字一つが、因子二つを出していることになる。段の $L$ 値の積（\lean{heckeValueProd}）は「$\vartheta$ またはその逆でひねった」組の積なので、その二つだと思われるが、確かめていない。
+
+上界と下界を並べると、次のとおりである。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+ & 上界 & 下界 \\
+\midrule
+ヤング図形 & $c$ 一つ & 組ごとに行一本。鎖の段ごとに、混ざった重さ \\
+長い行 & ある（a-place） & 宣言が現れない \\
+組み上げ方 & 行 $\to$ 持ち上げ一本 $\to$ 鎖（足し算） & 行（組）$\to$ 段 $\to$ 鎖（積。高さの足し算） \\
+$s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSizeSum}(j)$ & 組一つごとに $\sum_\tau s_\infty(c(\tau) - z)$（②） \\
+短い行の本数 & ヤング図形 $c$ の行として $k$ 本 & 主な組の因子として $k$ 個（添字は $k/2$ 個） \\
+大きさと整除性 & 別々の主張（ノルムと、ゲージ） & 「高さ」一つにまとめて述べる \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{下界での $s_\infty$ と $s_{\mathrm{fin}}$：高さにまとめることについて}\label{sec:lowerheight}
+
+下界では、$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ が、最初から「大きさ $-$ 整除性」の形で、高さ（定義~\ref{def:height}）の中に一つの数として現れる。
+
+\textbf{二つの量の出どころ。}主な組一つの比は、$\|\varphi_1\|^2/\|\varphi\|^2$（$\varphi_1$ はひねらない持ち上げ、$\varphi$ はひねった持ち上げ）を四つの因子に分けて評価される（\lean{heightLe_inv_ratio} の証明の注釈による）。
+\begin{itemize}[leftmargin=*]
+\item $s_\infty$：因子 $\|\varphi_1\|^2$ の高さが、高々 $\text{予算} - \sum_\tau s_\infty(w(\tau))$ である（定理~\ref{br:thm:norm}、\lean{heightLe_norm_trivialLift_sq}）。② から出る。掛ける数 $H$ は「整な数$/\|\varphi_1\|^2$」で、$H\|\varphi_1\|^2$ はどの素数でも整なので $h_l = 0$、$\|\varphi_1\|^2$ が大きい（②）ので $H$ の共役は小さく、$h_\infty = \text{予算} - \sum_\tau s_\infty$ である。
+\item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。④ は、次数 $l(\tau)$（$w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下）のテイラー係数で、付値が高々 $S_p +$ 小さい補正となるものがある、という主張で、試験形式と持ち上げの内積の因子に使われる（\textsf{TwistedValueHeights.lean}）。
+\end{itemize}
+② は「行一本の jet は、これだけ大きい」、④ は「行一本の jet は、これ以上は割れない」で、どちらも行一本についての主張である。
+
+\textbf{まとめる必然性はあるか。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{無限素点と有限素点を本当に突き合わせるのは、最後の一回だけである。}積公式（\lean{HeightLe.neg_le_of_norm_map_le}）を使う所は、\textsf{New} の中で一か所、補題~\ref{lem:covol}（\lean{covolume_add_index_nonneg}）の最後だけである。そこでは、ひねりの無いグラム行列式 $\mathrm{Gram}(1)$（$\iota$ によらない、$0$ でない一つの数）を、$\iota$ ごとに三つの因子の積に書き、因子の高さを足して、$\mathrm{Gram}(1)$ の共役の大きさと比べる。
+\item \textbf{途中は、足しているだけである。}途中で使う高さの計算は、積と冪（\lean{HeightLe.mul}、\lean{HeightLe.pow}）で、掛ける数 $H$ どうしを掛け、$h_\infty$ どうし、$h_l$ どうしを足す。無限素点の分と有限素点の分が、途中で入れ替わることは無い。だから、数学としては、$h_\infty$ と $(h_l)_l$ を分けたまま最後まで運び、最後に足すことができる。
+\item \textbf{ただし、上界のように「同じ数の大きさと整除性」と分けることはできない。}下界の因子は、$\iota$ ごとに違う数である（素数ごとに違うひねり $\theta(\iota)$ を使うから）。族 $(y_\iota)$ には「無限素点での大きさ」が無い。無限素点の情報を持つのは、$\iota$ によらない掛ける数 $H$ だけである。分けて持てるのは「$y$ の大きさと $y$ の整除性」ではなく、「$H$ の大きさ $h_\infty$」と「$H y_\iota$ の分母 $h_l$」である。
+\end{itemize}
+\interp Lean の定義 \lean{HeightLe} は、$h_\infty$ と $h_l$ を存在の中に入れて、和 $c$ だけを外に出している。そのため、主張を読んでも、$c$ のうちどれだけが無限素点の分（$s_\infty$）で、どれだけが有限素点の分（$s_{\mathrm{fin}}$）かは見えない。$h_\infty$ と $(h_l)_l$ を引数に出した形に書き換えれば、下界でも $s_\infty$ と $s_p$ が別々に見えるようになるはずである（リファクタリングの候補）。実際の証明で、$h_\infty$ がちょうど $s_\infty$ の側、$h_l$ がちょうど $s_p$ の側に対応しているかは、因子 $\|\varphi_1\|^2$ については上のとおり確かめたが、ほかの因子については確かめていない。
+
+\subsection{下界に長い行が無いこと}\label{sec:nolongrow}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{主な組の行は、必ず短い}（定理~\ref{thm:mainpairrow}）。
+\item \textbf{目標のパラメータに、$a$ は入っていない。}$\varsigma_\tau$（定義~\ref{def:descentpair}）は、$k$ と、ずらした重さ $\kappa_s = w(\tau) + (s + \frac12)\Delta$ だけでできている。
+\item \textbf{$a$ は、源の保型形式の重さにだけ入っている。}高さ $1$ の列の本数は $c_\tau(1) = a_\tau$（a-place で $a$、ほかで $0$。\lean{columnCount_one}、\lean{firstRowExcess}）で、これは上の鎖の出発点 $X_0$ の上の形式の重さである。
+\end{itemize}
+\interp 長い行は、目標の保型形式（$Y_0$ の上）の性質ではなく、上界を作るために選んだ源の保型形式（$X_0$ の上）の重さの自由度である、と読める。だから下界には現れない。$X_0$ の重さの $a$ が、シーソーを通して $Y$ の側でどう見えるのかは、まだ読んでいない。
+
 \subsection{なぜ、長い行が誤差項になるか}
 
 \begin{itemize}[leftmargin=*]
