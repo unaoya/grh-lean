@@ -1156,6 +1156,7 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 \begin{itemize}[leftmargin=*]
 \item \textbf{この章}：設定（パラメータ、許容されるデータ）、主要な量（main、rem）、主不等式の主張、jet の大きさと評価 ①・②、素数の和と評価 ③・④（衝突を含む）、rem の出どころ、鎖の空間と保型形式、ひねり、組と $L$ 値、ひねり付きの格子と高さ、四つの定理 A(a)・A(b)・B・C、主不等式の組み立て、全体の見取り図（原型、道具、二本の鎖、なぜ main が消えて rem が残るか）。
 \item \textbf{\ref{ch:young} 章　ヤング図形}：重さ（ヤング図形と行列式のべき）、定値と定値でない場合の保型形式の重さ、テータ持ち上げが重さを動かす規則、jet（行の長さは微分の階数）、Alpöge の証明のヤング図形 $c$ とその形の理由、間隔 $\Delta$、同じ重さの四通りの読み方。
+\item \textbf{\ref{ch:rows} 章　長い行と短い行}：二つの言葉が Lean の何を指すか、ヤング図形・微分との関係、主な量（main は短い行、rem は長い行）との対応、長い行が誤差項になる理由。
 \item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：一般論（エルミート空間、ヴェイユ表現、テータ核、持ち上げ、定値の場合の有限和、周期の移り方）と、Alpöge の証明で使う核、シーソー恒等式、三種類の持ち上げ。
 \item \textbf{\ref{ch:jets} 章　jet の評価}：登場するテータ関数の整理と、四つの評価 ①〜④ とその土台の正規形 ⓪ の、証明の構造。
 \item \textbf{\ref{ch:upper} 章　上界}：定理 A(a)・A(b)・B の証明の形。骨組み（jet の積の和を、二つの物差しで測る）、大きさの側、整除性の側、二つを合わせる所。
@@ -1541,6 +1542,93 @@ jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & 
 \item jet の評価 ⓪〜④ は、特定のヤング図形 $c$ に依存しない。一般のヤング図形についての理論（Lib の \src{Lib/GLn/SchurModule}）だけを使う。
 \item ヤング図形 $c$ に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。
 \item ヤング図形 $c$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
+\end{itemize}
+
+\section{長い行と短い行}\label{ch:rows}
+
+主な量 main と rem は、ヤング図形の「短い行」と「長い行」に対応している。この章は、その二つの言葉が Lean の何を指すか、ヤング図形・微分とどう関係するか、主な量とどう対応するかをまとめる。Lean の定義と主張を読んで書いた。
+
+\subsection{Lean の宣言}
+
+\textbf{「長い行」は、Lean に名前がある。「短い行」という名前の宣言は無い。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+言葉 & Lean の宣言 & 中身 & 使う宣言 \\
+\midrule
+長い行 & \lean{longRow} & 素点 $\tau$ での長い行の長さ。a-place で $a$、ほかで $0$（印を付けた素点を除く） & $7$（上界の整除性） \\
+長い行 & \lean{firstRowExcess} & 同じ数 $a_\tau$。第 $0$ 行が、ほかの行より長い分 & $15$（上界の対象の定義と大きさ） \\
+長い行（列で数える） & \lean{heightOneColumns} & 高さ $1$ の列の本数。③ の予測の式の $a_\tau$ & $9$（③ と上界の整除性） \\
+長い行を取り除く & \lean{eraseHeightOne} & 印を付けた素点の、高さ $1$ の列を消したヤング図形 & $15$（例外的な素数の処理） \\
+行の主な長さ & \lean{rowMainLength} & 第 $0$ 行は高さ $1$ の列の本数（$a$ か $0$）、次の $k-1$ 行は重さ $w(\tau)$、残りは $0$ & $5$（上界の大きさ） \\
+行の余り & \lean{rowSlack} & 行が主な長さを超えてよい箱の数 & $5$（上界の大きさ） \\
+長い行以外の列 & \lean{lowColumns}、\lean{lowBoxes} & 高さ $1$ 以外の列の本数と、その箱の数 & $17$、$13$（上界の整除性） \\
+下界の行 & \lean{rowLength} & 組の持ち上げの「一本の行の長さ」。注釈に「取る微分の階数」とある & $34$（下界の $L$ 値） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{長い行}は、「高さ $1$ の列が $a$ 本あること」で、Lean で名前の付いた量である（\lean{longRow}、\lean{firstRowExcess}）。a-place にだけある。
+\item \textbf{短い行}は、Lean では名前が無い。「行の主な長さが重さ $w(\tau)$ である、次の $k-1$ 行」（\lean{rowMainLength}）、あるいは「高さ $1$ 以外の列」（\lean{lowColumns}）として現れる。下界では「一本の行の長さ」（\lean{rowLength}）である。「短い行」は、この文書が説明のために付けた呼び名で、Lean の注釈には出てこない。
+\item \lean{shortRows} という名前の定義があるが、別のものである（格子の短い基底を並べた行列で、ヤング図形の行ではない）。
+\end{itemize}
+
+\subsection{ヤング図形、微分との関係}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{ヤング図形}：保型形式の重さは、無限素点ごとにヤング図形を一つ与えて決める（定義~\ref{def:weight}）。行は、そのヤング図形の行である。上界の鎖のヤング図形 $c$ の形は、図~\ref{fig:young} のとおり。
+\item \textbf{微分のしかた}：テータ持ち上げの核の成分は、テータ関数を、ヤング図形で決まる多項式で微分したものである。素点 $\tau$ の第 $i$ 行の長さが、$\tau$ の変数についての、その方向の微分の階数になる（定理~\ref{thm:rowjet}）。
+\item だから、長い行は「a-place の変数について $a$ 階微分する」こと、短い行は「各素点の変数について、およそ $w(\tau)$ 階微分する」ことを指定している。
+\end{itemize}
+
+\subsection{主な量との対応}
+
+五つの量（定義~\ref{def:mainrem}）は、長い行と短い行に分かれて対応する。
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+量 & 行 & 意味 \\
+\midrule
+$s_\infty(w(\tau))$ & 短い行 & 短い行一本の jet の大きさ \\
+$s_{\mathrm{fin}}(w(\tau), \tau)$。素数ごとには $s_p(w(\tau), \tau)$ & 短い行 & 短い行一本の jet の整除性 \\
+$s_\infty(a)$ & 長い行 & 長い行一本の jet の大きさ \\
+$s_{\mathrm{fin}}(a, \tau)$。素数ごとには $s_p(a, \tau)$ & 長い行 & 長い行一本の jet の整除性 \\
+$s_{\mathrm{main}}$ & 長い行 & 長い行の整除性の、期待値 \\
+\bottomrule
+\end{tabular}
+\end{center}
+そして、
+\begin{itemize}[leftmargin=*]
+\item $\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ は、\textbf{短い行だけ}でできている。持ち上げ $m$ 本、各素点の短い行 $k$ 本について、「大きさ $-$ 整除性」を足したものである。
+\item $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ は、\textbf{長い行だけ}でできている。a-place の長い行の、実際の整除性と期待値の差である。
+\end{itemize}
+Lean で、この対応が見える所は三つある。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{大きさの側}：鎖の大きさの主要部
+\[
+  \mathrm{chainSize} = m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_\tau s_\infty\bigl(w(\tau)\bigr)\Bigr)
+\]
+（\lean{chainSize}）。第一項が長い行、第二項が短い行である。行を主な長さと余りに分ける補題（\lean{sum_range_jetSize_add_eq}）から出る。
+\item \textbf{整除性の側}：鎖に求める整除性
+\[
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p\bigl(w(\tau), \tau\bigr)\Bigr)
+\]
+（\lean{gain}、定義~\ref{def:localsum}）。やはり第一項が長い行、第二項が短い行である。ヤング図形の列の数を重さに直す定理（定理~\ref{thm:claim3}）で、\lean{longRow}、\lean{lowColumns}、\lean{lowBoxes} が使われる。
+\item \textbf{二つを合わせる等式}（\lean{mainAmount_sub_add_two_mul_sum_gain}）：
+\[
+  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty\bigl(w(\tau)\bigr) .
+\]
+\end{enumerate}
+
+\subsection{なぜ、長い行が誤差項になるか}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{短い行}は、上界にも下界にも現れる。上界では「大きさは高々、整除性は少なくとも」、下界では「大きさは少なくとも、整除性は高々」と、両側から押さえられる。だから、main として両側に同じ形で現れて、打ち消す。
+\item \textbf{長い行}は、上界の鎖にしか無い。下界の持ち上げは行が一本で、その長さは $w(\tau)$ 程度（短い行）だからである。長い行については、「少なくともこれだけ割り切れる」という片側の評価しか無く、打ち消す相手がいない。それが rem として残る。
+\item 長い行には、\textbf{衝突}がある（定義~\ref{def:collision}）。a-place の相手の素点がまた a-place だと、相手にも長い行があり、整除性が消える。衝突は長い行どうしの現象なので、短い行にも、下界にも現れない。
+\item 長い行の整除性 $s_{\mathrm{fin}}(a, \tau)$ の中身（相手の素点の重さを引く形）から、a-place と b-place の選び方によって、算術級数の素数の和が出てくる。これが、rem が素数の分布の誤差項になる仕組みである（\ref{sec:rem}）。
 \end{itemize}
 
 \section{テータ持ち上げ}\label{ch:theta}
