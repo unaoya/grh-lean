@@ -1,0 +1,60 @@
+module
+
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Weil.Construction.WeilData
+
+/-! # Conjugation on semilocal adelic components -/
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Exchange
+
+open NumberField
+
+variable {E : Type} [Field E] [CMType E]
+
+/-- The idele with archimedean component `a` and finite component `1`. -/
+abbrev realIdele (a : (InfinitePlace E → ℂ)ˣ) : (𝔸 E)ˣ :=
+  a.map (MonoidHom.inl (InfinitePlace E → ℂ) (𝔸f E))
+
+end New.Exchange
+
+end
+
+namespace New
+
+variable {ι : Type*}
+
+@[simp]
+lemma piUnits_val_apply_ne_zero (a : (ι → ℂ)ˣ) (x : ι) : a.val x ≠ 0 := (a.isUnit.apply x).ne_zero
+
+end New
+
+noncomputable section
+
+namespace New.Exchange
+
+open AddSubgroup Matrix Circle RingHom NumberField WeilData G Gf Prod
+
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+  {s : n → ℤˣ} {S : Set (FinPlace E)}
+
+/-- The endomorphism of the adelic unitary group that keeps the components on S ∪ S̄ and
+replaces all others by 1. -/
+def closurePart {E : Type} [Field E] [NumberField E] [IsCMField E] (S : Set (FinPlace E)) :
+    G E s →* G E s :=
+  MonoidHom.prodMap 1 (componentOn n S)
+
+@[simp]
+lemma star_idemAdele_conjClosure : star (idemAdele S.conjClosure) = idemAdele S.conjClosure := by
+  aesop
+
+/-- The idele ȷκκ̄, with κ = `New.WeilData.scaleIdele`; its finite part is ȷαᾱ. -/
+def invDifferentIdele (E : Type) [Field E] [CMType E] [WeilData E] : (𝔸 E)ˣ :=
+  Units.map (toAdele (E := E)) (Units.mk0 (j : E) j_ne_zero) * scaleIdele E * star (scaleIdele E)
+
+end New.Exchange
+
+end
