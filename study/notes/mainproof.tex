@@ -557,14 +557,40 @@ $o_0(p)$ & \lean{o₀} & $22$ & 衝突の条件、例外的な素数、印の付
 使う宣言は、すべて上界の整除性の側（フォルダ \src{New/UpperBound/Divisibility} と、定義のある \src{New/UpperBound/Size}）にある。\textbf{衝突は、長い行があることから起きる現象なので、下界には現れない}（下界の持ち上げには短い行しか無い）。大きさの側（①、$s_\infty$）にも現れない。
 
 \begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）。\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}]\label{thm:claim4}
-次数 $l = (l_\tau)$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすとする。共役がすべて $\exp(fmb/k)$ 以下の数 $t \ne 0$ があって、すべての素数 $p$ と埋め込み $\mathbb{C} \to \mathbb{C}_p$ について、$\tau$ の変数について合わせて $l_\tau$ 階の jet で
+$D$ を許容されるデータとする。設定は次のとおり。
+\begin{itemize}[nosep]
+\item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
+\item \textbf{微分のしかた}：指数 $\gamma = (\gamma_{\tau, b})$（$\tau \in \Phi$、$1 \le b \le 12$。自然数）を取り、$F_{y_0}$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数 $\mathrm{coeff}_\gamma(F_{y_0})$ を見る。これは、$F_{y_0}$ を変数 $z_{\tau, b}$ について $\gamma_{\tau, b}$ 回ずつ微分して $0$ での値を取り、$\gamma!$ で割ったものである。
+\item \textbf{次数} $l = (l_\tau)_{\tau \in \Phi}$：無限素点ごとの自然数。指数 $\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となること、つまり、素点 $\tau$ の $12$ 個の変数について、合わせて $l_\tau$ 回微分することである。$l_\tau$ は、素点 $\tau$ での微分の階数で、ヤング図形の言葉では、行が一本の図形の、行の長さにあたる。
+\end{itemize}
+次数 $l$ が、すべての $\tau \in \Phi$ で
 \[
-  v_p\bigl(t^{-1}\cdot(\text{その jet})\bigr) \;\le\; S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr)
+  w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
 \]
-となるものがある。
+を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。このとき、複素数 $t \ne 0$ で
+\[
+  |\sigma(t)| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
+\]
+を満たすものがあって、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
+\[
+  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
+\]
+（$c_P$ は真空を整にする定数。\lean{vacuumScale}。）
 \end{theorem}
 \leanat{New/Derivatives/Sharpness/BoundAttained.lean:385}
-主張 2・3 と逆向き（付値は\textbf{高々}）である。正確な主張は定理~\ref{thm:e4}。素点 $\tau$ について足した形で、行一本ごとの主張ではない。$S_p$ を素数について足すと、$\sum_p 2S_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（\lean{sum_localPrimeSumTotal_mul_log_le}。主張 1 から）。
+読み方：
+\begin{itemize}[leftmargin=*]
+\item \textbf{何について「ある」と言っているか。}jet は、微分する関数と、微分のしかたの二つで決まる。この定理では、\textbf{両方}を、素数ごとに選ぶ：関数は類 $y_0$ で（データ $\phi_{y_0}$ のテータ関数）、微分のしかたは指数 $\gamma$ で決まり、主張は「次数 $l$ の指数 $\gamma$ と類 $y_0$ の組で、付値が小さいものが、少なくとも一つある」である。量化子の順は
+\[
+  \forall l\quad \exists t\quad \forall p\ \forall\iota_p\quad \exists\gamma\ \exists y_0 .
+\]
+$t$ は、素数によらない一つの数である（次数 $l$ にはよる）。$\gamma$ と $y_0$ は、素数 $p$ と埋め込み $\iota_p$ ごとに選ぶ。微分の\textbf{階数} $l$ は固定で、選べるのは、$l_\tau$ 回の微分を $12$ 個の変数にどう配るか（$\gamma$）と、どの類の関数か（$y_0$）である。
+\item \textbf{$\prod l_\tau!\cdot\mathrm{coeff}_\gamma$ は jet。}テイラー係数に階乗を掛けたものは微分（jet）である（$\gamma!$ ではなく $\prod_\tau l_\tau!$ を掛けているので、jet の自然数倍）。左辺は、「整な真空から作ったデータのテータ関数を、各素点で $l_\tau$ 階微分したもの」の $p$ 進の付値である。
+\item \textbf{$x^{42}$ について。}$x$ は、データ $D$ の一番小さい尺度（素数の和の長さ）である。Alpöge の証明では、小さな余りや誤差の大きさを、どれも $x$ の冪で測る（$x^{34}$、$x^{42}$、$x^{60}$ など）。ここの $x^{42}$ は「行の長さが、重さ $w(\tau)$ からずれてよい幅」で、$w(\tau) \ge a/x_1$ に比べてずっと小さい。この幅が要るのは、下界で使う主な組の行の長さが、ちょうど $w(\tau)$ ではなく、$w(\tau)$ と $w(\tau) + x^{42}$ の間にあるからである（定義~\ref{def:pair}）。つまり、「次数が短い行の長さの範囲にある」という条件である。
+\item \textbf{共役の条件。}$t$ の条件は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ についてのものである。$t$ は一つの数なので、すべての共役が小さければ、積公式から、$t$ の付値をすべての素数について合わせた損は、対数で $fmb/k$ 程度に収まる。
+\item \textbf{埋め込みの記号。}この定理と主張 2 では、Lean に合わせて、素数を $p$、埋め込みを $\iota_p : \mathbb{C} \to \mathbb{C}_p$ と書いた（\lean{PadicPlace}）。下界の章では、素数 $l$ と同型 $\mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組を $\iota$ と書く（\lean{PrimePadicIso}）。どちらも「複素数を $p$ 進の世界で見る見方を一つ決める」もので、付値 $v_{\iota_p}$ は、その見方での $p$ 進の付値である。
+\item \textbf{向き。}主張 2・3 と逆向き（付値は\textbf{高々}）である。素点 $\tau$ について足した形で、行一本ごとの主張ではない。$S_p$ を素数について足すと、$\sum_p 2S_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（\lean{sum_localPrimeSumTotal_mul_log_le}。主張 1 から）。証明の構造は \ref{sec:e4}（定理~\ref{thm:e4}）。
+\end{itemize}
 
 \subsubsection{四つを合わせると}
 
