@@ -2,9 +2,9 @@
 
 図形そのもの：`columnCount`（New.UpperBound.Objects.Weights:52）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
 
-一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 331、モジュール 10）。
+一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 327、モジュール 10）。
 
-### 1. 図形を直接使う宣言：242（主張・型に出る 202、中身だけ 40）
+### 1. 図形を直接使う宣言：243（主張・型に出る 202、中身だけ 41）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
@@ -13,7 +13,7 @@
 | `UpperBound.Size` | 25 | 4 |
 | `UpperBound.Seesaw` | 27 | 1 |
 | `Reduction.ShortAndEnough` | 17 | 1 |
-| `Spanning.Unfolding` | 6 | 8 |
+| `Spanning.Unfolding` | 6 | 9 |
 | `Spanning.SecondMoment` | 3 | 3 |
 | `Spanning.Bessel` | 4 | 1 |
 | `Reduction.MainInequality` | 0 | 1 |
@@ -31,10 +31,10 @@
 | `filling` | Spanning.Bessel.FillingData:463 | The filling data `New.Filling` attached to the admissible data D. |
 | `goodPoincare` | Spanning.SecondMoment.SpanningTheorem:127 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
 | `scaledPoincare` | Spanning.SecondMoment.SpanningTheorem:161 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
-| `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:127 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
-| `besselForm` | Spanning.Unfolding.SeriesPeriod:766 | A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented by the Poincaré series. |
-| `besselPoint` | Spanning.Unfolding.SeriesPeriod:761 | A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ` that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel function. |
-| `poincare` | Spanning.Unfolding.SeriesPeriod:771 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
+| `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:129 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
+| `besselForm` | Spanning.Unfolding.SeriesPeriod:767 | A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented by the Poincaré series. |
+| `besselPoint` | Spanning.Unfolding.SeriesPeriod:762 | A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ` that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel function. |
+| `poincare` | Spanning.Unfolding.SeriesPeriod:772 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
 | `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:79 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
 | `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:709 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:55 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
@@ -74,72 +74,72 @@
 | `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：365（New 365、New 全体 10859 の 3%）
+### 2. 図形に依存する宣言（推移的）：368（New 368、New 全体 10963 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 103 | 310 | 33% |
-| `UpperBound.Objects` | 67 | 636 | 11% |
-| `Spanning.Unfolding` | 37 | 951 | 4% |
+| `UpperBound.Divisibility` | 104 | 312 | 33% |
+| `UpperBound.Objects` | 67 | 645 | 10% |
+| `Spanning.Unfolding` | 38 | 958 | 4% |
 | `UpperBound.Size` | 33 | 109 | 30% |
-| `UpperBound.Seesaw` | 28 | 492 | 6% |
+| `UpperBound.Seesaw` | 29 | 499 | 6% |
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
 | `Reduction.ShortAndEnough` | 19 | 31 | 61% |
-| `Determinant.Chain` | 13 | 222 | 6% |
-| `Determinant.Twist` | 8 | 43 | 19% |
-| `Determinant.AuxiliaryForms` | 8 | 471 | 2% |
-| `Spanning.Bessel` | 6 | 408 | 1% |
+| `Determinant.Chain` | 13 | 227 | 6% |
+| `Determinant.AuxiliaryForms` | 8 | 484 | 2% |
+| `Determinant.Twist` | 8 | 44 | 18% |
 | `OneLift.LiftVolumeHeight` | 6 | 36 | 17% |
+| `Spanning.Bessel` | 6 | 411 | 1% |
 | `Reduction.IntegralTargetForms` | 5 | 7 | 71% |
 | `Main` | 5 | 5 | 100% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
-| `OneLift.ComparisonOperator` | 2 | 403 | 0% |
+| `OneLift.ComparisonOperator` | 2 | 407 | 0% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
 
 | 部品 | 宣言 | 図形に依存 | 一般論に依存 | 一般論の宣言の数（閉包の中） |
 |---|---:|---:|---:|---:|
-| ⓪ 正規形（多変数） | `exists_hasNormalForm` | — | ○ | 6 |
-| ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | — | ○ | 162 |
-| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | — | ○ | 243 |
-| ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | ○ | 97 |
-| ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | ○ | 16 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 111 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | ○ | 97 |
+| ⓪ 正規形（多変数） | `exists_hasNormalForm` | — | ○ | 4 |
+| ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | — | ○ | 152 |
+| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | — | ○ | 236 |
+| ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | ○ | 12 |
+| ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | ○ | 12 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 105 |
+| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | ○ | 4 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 257 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 244 |
-| A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 284 |
-| A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 280 |
-| B | `enough_forms` | ○ | ○ | 272 |
-| 下界 C | `integral_forms_long` | ○ | ○ | 316 |
-| 主不等式 | `star_inequality` | ○ | ○ | 320 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 249 |
+| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 236 |
+| A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 275 |
+| A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 271 |
+| B | `enough_forms` | ○ | ○ | 263 |
+| 下界 C | `integral_forms_long` | ○ | ○ | 307 |
+| 主不等式 | `star_inequality` | ○ | ○ | 311 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：866
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：836
 
 | フォルダ | 数 |
 |---|---:|
-| `UpperBound.ElementaryDivisors` | 145 |
-| `OneLift.ComparisonOperator` | 104 |
+| `UpperBound.ElementaryDivisors` | 139 |
+| `OneLift.ComparisonOperator` | 98 |
 | `UpperBound.Objects` | 80 |
 | `UpperBound.Divisibility` | 70 |
-| `Determinant.AuxiliaryForms` | 63 |
+| `Determinant.AuxiliaryForms` | 61 |
 | `OneLift.HeckeValues` | 58 |
 | `Congruences.FirstOrder` | 49 |
-| `UpperBound.Size` | 40 |
+| `UpperBound.Size` | 37 |
 | `Congruences.GaloisRepresentations` | 31 |
 | `Determinant.Norms` | 30 |
 | `UpperBound.Seesaw` | 28 |
-| `UpperBound.Kernels` | 23 |
 | `Spanning.Unfolding` | 23 |
 | `OneLift.FalseLifts` | 21 |
 | `Reduction.ShortAndEnough` | 18 |
-| `Derivatives.Divisibility` | 16 |
+| `UpperBound.Kernels` | 16 |
+| `Derivatives.Divisibility` | 15 |
 | `OneLift.TestedForms` | 14 |
 | `OneLift.LiftVolumeHeight` | 12 |
-| `Derivatives.Vacuum` | 9 |
-| `Spanning.SecondMoment` | 8 |
+| `Spanning.SecondMoment` | 7 |
+| `Derivatives.Vacuum` | 6 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（2142）、`SchurOrthogonality`（206）、`SchurMatrix`（123）、`GramMatrix`（113）、`WeylKernel`（54）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1793）、`SchurOrthogonality`（197）、`SchurMatrix`（123）、`GramMatrix`（112）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（14）、`Polarisation`（3）
 

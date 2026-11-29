@@ -70,11 +70,28 @@ def fold_parents(decls):
         p = name
         # module system の版では、補助の宣言の名前が `_private.<モジュール>.0.<もとの名前>` になる。
         # 補助の宣言なら、頭を外して、もとの名前の親をたどる（元の版と同じ寄せ方になる）。
-        if name.startswith("_private.") and ".0." in name and is_auto(name, row):
-            rest = name.split(".0.", 1)[1]
-            while rest not in decls and "." in rest:
+        if name.startswith("_private.") and ".0." in name:
+            pre, rest = name.split(".0.", 1)
+            pre += ".0."
+            last = rest.rsplit(".", 1)[-1]
+            aux = (row["kind"] in ("ctor", "rec") or last in AUTO_SUFFIXES or bool(REALIZED.match(last))
+                   or last.startswith(("match_", "proof_", "_")))
+            if not aux:
+                # private な本物の宣言（補題・定義）。そのまま一つの宣言として数える。
+                # （内部名の印が付いているので、下の一般の寄せ方に回すと、名前空間の親に誤って寄る。）
+                parent[name] = name
+                continue
+            # 補助の宣言：頭を外して、もとの名前の親をたどる。親は、公開の宣言か、同じモジュールの private な宣言。
+            rest = rest.rsplit(".", 1)[0]
+            while rest not in decls and pre + rest not in decls and "." in rest:
                 rest = rest.rsplit(".", 1)[0]
-            if rest in decls:
+            if pre + rest in decls:
+                p = pre + rest
+                last = rest.rsplit(".", 1)[-1]
+                if not (last in AUTO_SUFFIXES or bool(REALIZED.match(last)) or last.startswith(("match_", "proof_", "_"))):
+                    parent[name] = p
+                    continue
+            elif rest in decls:
                 p = rest
         while p in decls and is_auto(p, decls[p]) and "." in p:
             q = p.rsplit(".", 1)[0]

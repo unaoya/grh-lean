@@ -78,8 +78,8 @@
 | 評価 | 閉包（New） | ⓪ と共通 | 共通部分のフォルダ |
 |---|---:|---:|---:|
 | ① | 235 | 54 | New.Reduction.Data（39）、New.Derivatives.Field（14）、New.Derivatives.Vacuum（1） |
-| ② | 623 | 65 | New.Reduction.Data（43）、New.Derivatives.Field（21）、New.Derivatives.Vacuum（1） |
+| ② | 459 | 65 | New.Reduction.Data（43）、New.Derivatives.Field（21）、New.Derivatives.Vacuum（1） |
 | ③ | 455 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
 | ③′ | 475 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
-| ④ | 841 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
+| ④ | 726 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
 

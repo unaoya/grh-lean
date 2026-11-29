@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:865）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 3005。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2999。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -31,17 +31,17 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2861 | span_short_integralRamified_eq_top |
-| `Spanning.Unfolding` | 1 | 2015 | span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 16 | 757 | span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 4 | 630 | span_short_integralRamified_eq_top |
-| `UpperBound.Objects` | 46 | 626 | span_short_integralRamified_eq_top |
-| `Determinant.Chain` | 1 | 553 | span_short_integralRamified_eq_top |
-| `Reduction.Data` | 79 | 375 | span_short_integralRamified_eq_top |
-| `Reduction.PrimeSums` | 2 | 330 | span_short_integralRamified_eq_top |
+| `Reduction.ShortAndEnough` | 8 | 2855 | span_short_integralRamified_eq_top |
+| `Spanning.Unfolding` | 1 | 1982 | span_short_integralRamified_eq_top |
+| `UpperBound.Size` | 16 | 748 | span_short_integralRamified_eq_top |
+| `UpperBound.Objects` | 46 | 617 | span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 4 | 582 | span_short_integralRamified_eq_top |
+| `Determinant.Chain` | 1 | 545 | span_short_integralRamified_eq_top |
+| `Reduction.Data` | 79 | 307 | span_short_integralRamified_eq_top |
 | `UpperBound.Kernels` | 3 | 154 | span_short_integralRamified_eq_top |
 | `Derivatives.Vacuum` | 2 | 153 | span_short_integralRamified_eq_top |
 | `Derivatives.Field` | 1 | 83 | span_short_integralRamified_eq_top |
+| `Reduction.PrimeSums` | 2 | 71 | span_short_integralRamified_eq_top |
 | `Reduction.Lattices` | 3 | 4 | span_short_integralRamified_eq_top |
 | `UpperBound.Seesaw` | 1 | 3 | span_short_integralRamified_eq_top |
 

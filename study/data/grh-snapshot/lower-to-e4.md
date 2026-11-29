@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（Derivatives.Sharpness.BoundAttained:375）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 7923。そのうち**橋**（根から目標への道の上）6（行数 427）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 7993。そのうち**橋**（根から目標への道の上）6（行数 427）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,23 +37,23 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.LiftVolumeHeight` | 10 | 4878 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3244 | integral_forms_long |
-| `Determinant.Twist` | 28 | 2573 | integral_forms_long |
-| `OneLift.HeckeValues` | 44 | 1321 | integral_forms_long |
-| `Reduction.IntegralTargetForms` | 3 | 1096 | integral_forms_long |
-| `Determinant.Chain` | 2 | 631 | integral_forms_long |
-| `UpperBound.Objects` | 39 | 481 | integral_forms_long |
-| `Spanning.Multiplicities` | 1 | 428 | integral_forms_long |
-| `OneLift.ComparisonOperator` | 3 | 367 | integral_forms_long |
-| `Reduction.Data` | 72 | 352 | integral_forms_long |
-| `Congruences.GaloisRepresentations` | 1 | 334 | integral_forms_long |
-| `UpperBound.Size` | 2 | 331 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 1 | 327 | integral_forms_long |
-| `Derivatives.Sharpness` | 3 | 326 | integral_forms_long |
-| `Derivatives.Field` | 14 | 325 | integral_forms_long |
-| `Reduction.PrimeSums` | 1 | 325 | integral_forms_long |
+| `OneLift.LiftVolumeHeight` | 10 | 4911 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3264 | integral_forms_long |
+| `Determinant.Twist` | 29 | 2587 | integral_forms_long |
+| `OneLift.HeckeValues` | 44 | 1324 | integral_forms_long |
+| `Reduction.IntegralTargetForms` | 3 | 1089 | integral_forms_long |
+| `Determinant.Chain` | 2 | 623 | integral_forms_long |
+| `UpperBound.Objects` | 39 | 470 | integral_forms_long |
+| `Spanning.Multiplicities` | 1 | 397 | integral_forms_long |
+| `OneLift.ComparisonOperator` | 3 | 306 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 1 | 196 | integral_forms_long |
+| `Derivatives.Field` | 14 | 185 | integral_forms_long |
+| `Reduction.Data` | 72 | 161 | integral_forms_long |
 | `Derivatives.Vacuum` | 2 | 152 | integral_forms_long |
+| `Congruences.GaloisRepresentations` | 1 | 130 | integral_forms_long |
+| `UpperBound.Size` | 2 | 118 | integral_forms_long |
+| `Derivatives.Sharpness` | 3 | 110 | integral_forms_long |
+| `Reduction.PrimeSums` | 1 | 66 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
 | `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
 

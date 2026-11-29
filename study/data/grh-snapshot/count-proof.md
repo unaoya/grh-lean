@@ -86,23 +86,23 @@ flowchart TD
 | `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 92 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（21）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（14）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（7）、`Lib.Cohomology.Etale`（2）、`Lib.Adelic.Adeles`（1）、`Lib.CM.Sigma`（1）、`Lib.Weil.Construction`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（4）、`Lib.Cohomology.Etale`（1）、`Lib.Weil.Construction`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
-| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:329 | 2 |
-| `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:93 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:98 | 2 |
+| `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
+| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:331 | 2 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:84 | 1 |
-| `hasSum_div_pow_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:253 | 1 |
-| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:174 | 1 |
-| `mem_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:177 | 1 |
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:333 | 1 |
-| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:227 | 1 |
-| `padicValNat_factorial_mem_Icc` | Lib.General.Algebra.IntegralPowerSeries:232 | 1 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:137 | 1 |
-| `Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn` | Lib.General.Algebra.AbsIntegrallyClosed:64 | 1 |
+| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:119 | 1 |
+| `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:82 | 1 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 1 |
+| `piPrimeValuation_of_ne` | Lib.CM.FormalGroup.PrimeNotation:84 | 1 |
+| `varpiValuation_of_inert` | Lib.CM.FormalGroup.PrimeNotation:114 | 1 |
+| `jet_monomial` | Lib.GLn.SchurModule.Basic:283 | 1 |
+| `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:65 | 1 |
+| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds:210 | 1 |
+| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:176 | 1 |
+| `mem_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:179 | 1 |
 

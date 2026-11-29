@@ -35,33 +35,33 @@
 | `tensorChainEvaluation` | UpperBound.Objects.LiftChains:161 | Fix `φ` and `g`. |
 | `twoKernelAction` | UpperBound.Objects.LiftChains:154 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：237（New 全体 10859 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：239（New 全体 10963 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `OneLift.HeckeValues` | 67 | 197 | 34% |
-| `UpperBound.Divisibility` | 44 | 310 | 14% |
-| `UpperBound.Objects` | 36 | 636 | 6% |
-| `Determinant.AuxiliaryForms` | 18 | 471 | 4% |
+| `OneLift.HeckeValues` | 67 | 198 | 34% |
+| `UpperBound.Divisibility` | 44 | 312 | 14% |
+| `UpperBound.Objects` | 36 | 645 | 6% |
+| `Determinant.AuxiliaryForms` | 20 | 484 | 4% |
 | `Reduction.ShortAndEnough` | 15 | 31 | 48% |
-| `Determinant.Twist` | 12 | 43 | 28% |
-| `UpperBound.Seesaw` | 11 | 492 | 2% |
+| `Determinant.Twist` | 12 | 44 | 27% |
+| `UpperBound.Seesaw` | 11 | 499 | 2% |
 | `UpperBound.Kernels` | 8 | 76 | 11% |
-| `Congruences.Selmer` | 7 | 482 | 1% |
+| `Congruences.Selmer` | 7 | 485 | 1% |
 | `Main` | 5 | 5 | 100% |
 | `Congruences.FitTwistsExist` | 4 | 20 | 20% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `UpperBound.Size` | 3 | 109 | 3% |
-| `OneLift.LiftVolumeHeight` | 1 | 36 | 3% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
-| `Congruences.GaloisRepresentations` | 1 | 175 | 1% |
+| `Congruences.GaloisRepresentations` | 1 | 183 | 1% |
+| `OneLift.LiftVolumeHeight` | 1 | 36 | 3% |
 
 ### 3. New の中の具体的な持ち上げ
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
 | 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:878 | 57 | 103 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
-| 鎖 | `chain` | UpperBound.Objects.LiftChains:67 | 16 | 54 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 鎖 | `chain` | UpperBound.Objects.LiftChains:67 | 16 | 56 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 核の積 | `kernelProduct` | UpperBound.Objects.LiftChains:194 | 8 | 40 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1025 | 12 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
 | 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:179 | 19 | 60 | A(a)、A(b)、B、下界 C、主不等式 |

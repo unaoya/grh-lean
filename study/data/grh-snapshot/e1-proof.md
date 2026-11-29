@@ -1,6 +1,6 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）。閉包：New の宣言 235（定理 173、行数の合計 2643）、Lib の宣言 3034、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`UpperBound.Kernels.JetConjugatesAndBounds`。
+根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.UpperBound.Kernels.JetConjugatesAndBounds:865）。閉包：New の宣言 235（定理 173、行数の合計 2643）、Lib の宣言 2967、New のモジュール：`Derivatives.Field.PrimeDecomposition`、`Derivatives.Field.WeilData`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`UpperBound.Kernels.JetConjugatesAndBounds`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -155,23 +155,23 @@ flowchart TD
 | `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:865 | thm | 39 | Size of Schur jets. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 380。フォルダごと：`Lib.Weil.Construction`（101）、`Lib.Adelic.Adeles`（59）、`Lib.General.NumberTheory`（33）、`Lib.CM.Sigma`（25）、`Lib.Weil.DualPair`（21）、`Lib.Shimura.ComplexTheta`（18）、`Lib.Adelic.Unitary`（16）、`Lib.GLn.SchurModule`（15）、`Lib.ClassField.Places`（13）、`Lib.General.Analysis`（10）
+Lib の入り口：New の宣言が直接使う Lib の宣言 380。フォルダごと：`Lib.Weil.Construction`（101）、`Lib.Adelic.Adeles`（55）、`Lib.General.NumberTheory`（42）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（16）、`Lib.General.Analysis`（12）、`Lib.Shimura.ComplexTheta`（12）、`Lib.GLn.SchurModule`（11）、`Lib.ClassField.Places`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `Space.IsStd.signs_eq_one` | Lib.Weil.Construction.ThetaJets:75 | 6 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:385 | 6 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:106 | 5 |
-| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:850 | 5 |
-| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:86 | 4 |
-| `PlaceEmbedding.mk_Φ` | Lib.Adelic.Adeles.Basic:73 | 4 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:186 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:633 | 3 |
-| `Space.vacElem_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:811 | 3 |
-| `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:854 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1022 | 3 |
-| `v_conjLoc` | Lib.Adelic.Adeles.Basic:494 | 3 |
+| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 6 |
+| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:851 | 5 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:107 | 5 |
+| `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
+| `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:63 | 4 |
+| `toAdele_apply_fst` | Lib.Adelic.Adeles.Basic:92 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:664 | 3 |
+| `toAdele_apply_snd` | Lib.Adelic.Adeles.Basic:92 | 3 |
+| `mem_Ô` | Lib.Adelic.Adeles.Basic:167 | 3 |
+| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:187 | 3 |
+| `Heisenberg.norm_eq_one` | Lib.Weil.Construction.HeisenbergModel:95 | 3 |
 | `Space.jet_jetSeries_eq_theta` | Lib.Weil.Construction.ThetaJets:99 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:164 | 3 |
-| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:869 | 3 |
+| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
+| `Space.vacElem_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:812 | 3 |
 

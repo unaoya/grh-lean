@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:865）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8266。そのうち**橋**（根から目標への道の上）14（行数 784）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8336。そのうち**橋**（根から目標への道の上）14（行数 784）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -56,25 +56,25 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.LiftVolumeHeight` | 10 | 4878 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3244 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 59 | 2165 | integral_forms_long |
-| `Determinant.Twist` | 27 | 1385 | integral_forms_long |
-| `OneLift.HeckeValues` | 55 | 1283 | integral_forms_long |
-| `Reduction.IntegralTargetForms` | 3 | 1096 | integral_forms_long |
-| `Derivatives.Sharpness` | 4 | 841 | integral_forms_long |
-| `Determinant.Chain` | 8 | 665 | integral_forms_long |
-| `UpperBound.Size` | 5 | 645 | integral_forms_long |
-| `UpperBound.Objects` | 59 | 610 | integral_forms_long |
-| `Spanning.Multiplicities` | 1 | 428 | integral_forms_long |
-| `Spanning.Unfolding` | 1 | 391 | integral_forms_long |
-| `Reduction.Data` | 96 | 385 | integral_forms_long |
-| `OneLift.ComparisonOperator` | 4 | 368 | integral_forms_long |
-| `Congruences.GaloisRepresentations` | 1 | 334 | integral_forms_long |
-| `Derivatives.Field` | 14 | 325 | integral_forms_long |
-| `Reduction.PrimeSums` | 1 | 325 | integral_forms_long |
+| `OneLift.LiftVolumeHeight` | 10 | 4911 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3264 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 59 | 2168 | integral_forms_long |
+| `Determinant.Twist` | 28 | 1390 | integral_forms_long |
+| `OneLift.HeckeValues` | 55 | 1286 | integral_forms_long |
+| `Reduction.IntegralTargetForms` | 3 | 1089 | integral_forms_long |
+| `Derivatives.Sharpness` | 4 | 726 | integral_forms_long |
+| `Determinant.Chain` | 8 | 657 | integral_forms_long |
+| `UpperBound.Size` | 5 | 636 | integral_forms_long |
+| `UpperBound.Objects` | 59 | 599 | integral_forms_long |
+| `Spanning.Multiplicities` | 1 | 397 | integral_forms_long |
+| `OneLift.ComparisonOperator` | 4 | 307 | integral_forms_long |
+| `Spanning.Unfolding` | 1 | 296 | integral_forms_long |
+| `Reduction.Data` | 96 | 219 | integral_forms_long |
+| `Derivatives.Field` | 14 | 185 | integral_forms_long |
 | `UpperBound.Kernels` | 6 | 185 | integral_forms_long |
 | `Derivatives.Vacuum` | 2 | 152 | integral_forms_long |
+| `Congruences.GaloisRepresentations` | 1 | 130 | integral_forms_long |
+| `Reduction.PrimeSums` | 1 | 66 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
 | `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
 
