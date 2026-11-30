@@ -577,4 +577,6 @@ F と G の報告 19 本の候補を、一行ずつ抜き出して、主題（�
 11. **名前の無い空間。**上の鎖のレベル付きの空間（`levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)` を、その場で書いている）、W の側の形式の空間（`FormV` に対応する `FormW` が無い）、比較の作用素の V°・V″ の側。
 12. **名前の付け方と置き場所。**`…Form`（単数）と `…Forms`（複数）が混ざる。`LevelPlaces`・`LevelForm` が、p 進の尺度のファイル（`PAdicGauge.lean`）にある。`LevelForm.inner_eq_petersson`（Lib の事実）が `New/Determinant/Norms/LiftPairings.lean` にある。右からの平行移動の定義が四つ、重さの書き方が三つある。
 
-まだ依頼にしていない。9 は主題として、10〜12 はその中で、または小さい直しとして、相談する。
+2026-12-01 の追記：依頼にした（`refactor-handoff.md`「保型形式の空間の、名前と書き方を揃える」）。10〜12 と、名前を全部単数に揃えることを頼み、9 は案だけ出してもらう。人の決定：解析的な書き方と代数的な書き方は二つとも残す、名前は全部を単数に。
+
+同じ日の追記：定理 ② の証明の部品 1（正規化を外す式）を、文書で、定理から、定義からすぐ出る式（`eq:e2part1`）に直した。Lean の側は、補題 `norm_trivialLift_sq_eq_mul_inner`（十行ほど）のままでよい（直す所は無い）。

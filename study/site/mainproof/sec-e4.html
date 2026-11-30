@@ -10,7 +10,7 @@
 <p>③ は「jet の付値は、予測される整除性<strong>以上</strong>」と言う。④ はその逆向きで、<strong>短い行</strong>の長さの次数について、「ある jet の付値は、予測される整除性<strong>以下</strong>」、つまり予測が達成されることを言う。下界で、ひねった持ち上げのノルムの付値を上から抑えるのに使う。</p>
 <p class="note"><strong>この節の証明は読んでいない。</strong>主張は Lean の定理から、証明の形は Lean の注釈から書いた（<span class="src">New/Derivatives/Sharpness</span>）。</p>
 <p>この節のゴールは、次の定理である（<a class="ref" href="sec-sfinjet.html#sec:sfinjet">1.6</a> に述べた主張 4 の再掲）。</p>
-<div class="env thm" data-num="8.24" id="e4:thm:goalagain"><p class="env-head"><span class="env-name">定理 8.24</span><span class="env-title">（主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理 <a href="#thm:claim4" data-reference-type="ref" data-reference="thm:claim4">[thm:claim4]</a> の再掲））</span></p>
+<div class="env thm" data-num="8.23" id="e4:thm:goalagain"><p class="env-head"><span class="env-name">定理 8.23</span><span class="env-title">（主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理 <a href="#thm:claim4" data-reference-type="ref" data-reference="thm:claim4">[thm:claim4]</a> の再掲））</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L526"><code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L528"><span class="src">New/Derivatives/Sharpness/BoundAttained.lean:528</span></a></p>
 <p><span class="math inline">\(D\)</span> を許容されるデータとする。設定は次のとおり。</p>
@@ -38,18 +38,18 @@
 </ul></li>
 <li><p><strong><span class="math inline">\(t\)</span> の共役の大きさ</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L390"><code>norm_map_mul_intVacuum_le</code></a>）：<span class="math inline">\(t = M^{12f}\cdot c_0\cdot\prod_\tau B_\tau^2\)</span>。整な真空の値の共役の大きさ（<a class="ref" href="sec-general.html#sec:intdata">7.1.7</a> の <span class="math inline">\(c_P\)</span> の性質）から、<span class="math inline">\(|\sigma t| \le \exp(fmb/k)\)</span>。</p></li>
 </ol>
-<div class="env ex" data-num="8.25"><p class="env-head"><span class="env-name">注意 8.25</span><span class="env-title">（ほかの評価との関係）</span></p>
+<div class="env ex" data-num="8.24"><p class="env-head"><span class="env-name">注意 8.24</span><span class="env-title">（ほかの評価との関係）</span></p>
 <ul>
 <li><p>④ の閉包には、正規形（多変数と一変数）が入る。</p></li>
 <li><p>③ の辞書（<a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の関係 2）と真空の展開は入らない。曲線への帰着は、辞書と逆向きの仕事をする：辞書は「与えられた標準データのテータ関数を、テータ積 <span class="math inline">\(\times\)</span> 整な級数に書く」、曲線への帰着は「テータ積 <span class="math inline">\(\times\)</span> 整な級数を、整な値のベクトルのテータ関数として実現する」。</p></li>
 <li><p>テータ積のベクトル（関係 1）と、フレームから積の分解を作る補題は、①・② と共有する。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="8.26"><p class="env-head"><span class="env-name">注意 8.26</span><span class="env-title">（文献との関係（注釈による））</span></p>
+<div class="env ex" data-num="8.25"><p class="env-head"><span class="env-name">注意 8.25</span><span class="env-title">（文献との関係（注釈による））</span></p>
 <p>一つの曲線での鋭さ（傾き <span class="math inline">\(p/(p^2 - 1)\)</span> が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai–Kobayashi（2006、2016）、Bannai–Kobayashi–Yasuda（2017）、Schneider–Teitelbaum（2001）が挙げられている。</p>
 </div>
 <p>④ は、下界の中で、試験形式と主な組の持ち上げの対の付値を上から抑えるのに使う。<a class="ref" href="sec-common.html#sec:mainpair">12.4.3</a> で述べる。</p>
-<div class="env ex" data-num="8.27"><p class="env-head"><span class="env-name">注意 8.27</span><span class="env-title">（確かめていない所）</span></p>
+<div class="env ex" data-num="8.26"><p class="env-head"><span class="env-name">注意 8.26</span><span class="env-title">（確かめていない所）</span></p>
 <ul>
 <li><p>三つの部品の証明の中身。</p></li>
 <li><p>試験形式と持ち上げの対が、なぜ最初のブロックの微分の和になるか（Lean の証明の中の注釈を読んだだけ）。ブロックの大きさがなぜ <span class="math inline">\(12\)</span> か。</p></li>

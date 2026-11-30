@@ -353,6 +353,36 @@
 
 **誰が、いつ行うか。**交換のフォルダはレーン D の範囲。いま D は「積分が 0 なら 1」を外す作業をしているので、その後でよい。割り当てと時期は、監視が決めてほしい。
 
+### 依頼：保型形式の空間の、名前と書き方を揃える（2026-12-01、人が決めた）
+
+対象は、保型形式の空間を表す宣言の全体。文書では、記号を 𝒜(S, λ)^{K,χ}（空間、重さ、レベル、レベルの指標）に決めた（7 章の `sec:formspaces`、定義 `def:formspace`）。Lean の側を、印 `snap-20261201-1` で、コードを通して調べた（Lib の定義は本体、D に付く空間は定義を読んだ）。分け方と順番（組の依頼との前後を含む）は、監視が決めてほしい。
+
+**分かったこと。**
+- 空間の作り方は二つ：任意の（点つきの）空間の上の解析的な書き方 `Space.Form V e`（`Lib/Adelic/AutomorphicForms/Basic.lean`）と、標準の定値空間だけの代数的な書き方 `AlgForm n κ e`（`SmoothAlgebraicForms.lean`）。標準の定値空間の上では、`Space.toAlgForm` で同型。
+- レベルと指標は、どこでも `levelSpace π K χ`（`Lib/Adelic/Hecke/Basic.lean`）で付けている。ここは揃っている。
+- 重さ・レベル・指標を束ねた型は `LevelPlaces.LevelForm`（`PAdicGauge.lean`）の一つだけで、標準の定値空間に限る。
+- 「空間 S の上の、重さ λ、レベル K、指標 χ の形式の空間」の書き方が、七通りある：型として定義（`Space.Form`、`LevelForm`）、関数の空間の部分加群（`AlgForm`、`FormX`）、`levelSpace` をその場で書いたもの（`SourceForm`、`principalForms` と、名前を付けずに書いた多くの所）、冪等元の像（`goodForms`、`targetForms`）、束ねたデータから読む略記（`FormV`、`FormY`、`TriangleForm`、`GridForm`）、類の上の値の表（`FormTuples`）、ただの関数。
+
+**決めたこと（人）。**
+- 解析的な書き方と、代数的な書き方は、**二つとも残す**（定値の側は、有限和で書けることが証明の要なので）。
+- 名前は、**全部を単数に揃える**。型の名前は、その元を一つ指す言葉にする（Mathlib の `ModularForm`、`CuspForm` と同じ流儀。`y : D.TargetForm` は「y は目標の保型形式である」と読める）。直す対象は、`principalForms`、`goodForms`、`targetForms`、`gridLevelForms`、`integralForms`、`ramifiedSourceForms`、`integralSourceForms`、`upIntegralForms`、`Space.forms`、`rapidFunctions` のうち形式の空間にあたるもの、など。部分空間を、型としてではなく部分空間そのものとして使う所（張る空間の等式、次元の式）で、単数にすると読みにくくなる所があれば、直す前に知らせてほしい。
+
+**お願いすること。**
+
+1. **名前を、単数に揃える**（上のとおり）。名前を変えた宣言の表を出してほしい。
+2. **同じ空間の二通りの式を、一つに寄せるか、結ぶ補題に名前を付ける。**目安は、そのために要っている `erw` や、定義を開く `simp`・`rw` が要らなくなること。
+   - (a) Y₀ の上の主レベルの形式：`D.principalForms (D.spaceY 0)`（重さ `paramW`、レベル `levelOf D.chosenPlace ⊥`）と、`levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) D.chosenLevel`（`GridFirstColumns.lean` の 203 行あたり、`FirstPath.lean` の 336・403 行あたり）。メインが確かめた：`gridSpace` の定義の場合分けに `| 0, false, 0, j => D.spaceY j` があり、開けば同じだが、結ぶ補題は見つからなかった。述語 `IsFlatRestriction`（`FirstPath.lean`）は、一つの主張の中で、行き先を一つ目の書き方で、量化する形式を二つ目の書き方で書いている。`ChainNorms.lean` の 867 行あたりには「`erw`：鎖の空間 `gridSpace 0 false 0 D.m` は、開かないと `spaceY D.m` にならない」という注釈がある。
+   - (b) Y_m の上の形式の三通り：`D.FormY D.m`、`AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m)`、`LevelForm (D.levelPlaces ϑ) (lastResidueLevel ϑ) (lastLevelChar ϑ) D.columnsY (D.lastEntry D.m)`。
+   - (c) `AlgForm n κ e` と `(stdSpace E n).forms (κ, e)`（中身が同じ定義が二つ。重さを束ねるかどうかの違い）。
+   - (d) レベルの二通りの書き方：`levelOf D.chosenPlace ⊥` と `D.chosenLevel`。自明な指標の二通りの書き方：`MonoidHom.comp 1 (levelOf.reduction …)` と、既定の `1`。
+3. **名前の無い空間に、名前を付ける。**上の鎖のレベル付きの空間（`levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)` を、`ShortColumns.lean` などで、その場で書いている。`SourceForm` はその j = 0 の場合）。降下のデータの W の側の形式の空間（`FormV` に対応する名前が無く、`O.W.Form (typeKernel l O.signs)` と書いている）。
+4. **置き場所。**`LevelPlaces` と `LevelForm` が、p 進の尺度のファイル `PAdicGauge.lean` にある。`LevelForm.inner_eq_petersson`（Lib の事実）が `New/Determinant/Norms/LiftPairings.lean` にある。動かせるなら動かす。
+5. **案だけ出してほしいもの。**「重さ・レベル・指標つきの形式の空間」を言う型を一つに決めて（解析的な側にも `LevelForm` にあたるものを置く、など）、D に付く空間を全部それで述べる、という直し。影響が広いので、1〜4 の結果を見てから、人が決める。右からの平行移動の定義が四つ（`formRep`、`algFormRep`、`formTranslation`、`smoothFormRep`）、重さの書き方が三つ（`(κ, e)`、`Weight E`、`l`）あることも、この案の中で見てほしい。
+
+**変えないこと。**主張の中身。解析的な書き方と代数的な書き方の二本立て。レベルと指標を `levelSpace` で付けること。
+
+**知らせてほしいこと。**名前を変えた宣言の表、寄せた式と残した式（残した理由）、足した補題、外れた `erw` の数、5 の案。文書は、こちらで合わせる（文書の記号は 𝒜(S, λ)^{K,χ} で、Lean の名前とは独立に決めてある）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
