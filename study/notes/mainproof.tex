@@ -2859,18 +2859,28 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 
 以下、段ごとのゴールを、一つずつの定理として、主定理（定理~\ref{thm:exchange}）と同じ形「大きい側 $= c\cdot$ 小さい側、$|c|^2 = \cdots$」で述べる。先に、段の途中で使う関数と記号を定める。
 
-\begin{definition}[標準の組、段の途中での持ち上げの記号]\label{def:ex-standard}
-\leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}、\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136、New/Determinant/Exchange/Setup.lean:66、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
-$W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$n = \dim W$、$a = \dim V$、$b = \dim V'$ と書く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標 $O^\times \to \{|z| = 1\}$ として読む。
-\begin{itemize}[leftmargin=*]
-\item \textbf{標準の組。}行列 $z \in M_{b \times n}(F)$ について、二つの関数
+\begin{definition}[標準の組]\label{def:ex-standard}
+\leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136}
+$a$、$b$ を自然数、$n = a + b$ とする。$F$ を、非アルキメデス的な局所体の有限個の積、$O \subset F$ をその整数環、$\chi : O^\times \to \mathbb{C}^\times$ を指標とする。行列 $z \in M_{b \times n}(F)$ について、二つの関数
 \begin{align*}
   \Phi_z &: M_{a \times n}(F) \to \mathbb{C}, &
   \Phi_z(x) &= \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr), \\
   \Psi_z &: M_{n \times b}(F) \to \mathbb{C}, &
   \Psi_z(y) &= \chi^{-1}\bigl(\det(z\,y)\bigr)
 \end{align*}
-を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側。Lean は「標準のデータ」と呼ぶ）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $n \times n$ 行列が $GL_n(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。$z$ が整なら、$(\Phi_z, \Psi_z)$ は、対応する組である（定義~\ref{def:ex-matched}。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$）。
+を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $n \times n$ 行列が $GL_n(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{標準の組は、対応する組の、具体的な作り方の一つである。}$z$ が整なら、$(\Phi_z, \Psi_z)$ は、$\chi$ について対応する組である（定義~\ref{def:ex-matched}。\lean{areMatched_stdRowDatum_stdColDatum}）。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$ である。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。
+\item \textbf{Lean でも、式で定義した関数である}（「…があって」で取ったものではない）。\lean{stdColDatum} は「$y$ が整なら $\chi^{-1}(\det(z\,y))$（行列式が単数のとき。ほかでは $0$）、整でなければ $0$」という \texttt{def} で、\lean{stdRowDatum} は、$z$ と $x$ を並べた正方行列に、$z = 1$ の \lean{stdColDatum} を当てたものとして定義してある。Lean は、これを「標準のデータ」「標準の関数」と呼ぶ。
+\item \textbf{Lean の書き方との違い。}Lean では、$a$、$b$、$n$ は、自然数ではなく、有限の添字の集合で、$n = a + b$ は、全単射 $b \sqcup a \simeq n$ として与える（行を並べる順を決める）。$F$ は「局所体の有限個の積が満たす条件」を仮定した環（\lean{SemilocalField}）である。空間 $W$、$V$、$V'$ は、定義には出てこない。
+\item \textbf{使われる所}：この章の証明（段 1、段 2）と、それが使う Lib のファイル（定数項、テイトの積分、混合模型）だけである。主定理と二つの出口の主張、それを使う側には、出てこない。段 3 が、標準の組についての等式を、対応する組の全部に広げるからである。
+\end{itemize}
+
+\begin{definition}[段の途中での持ち上げの記号]\label{def:ex-stagelifts}
+\leanhead{\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/Setup.lean:66、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
+$W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$n = \dim W$、$a = \dim V$、$b = \dim V'$ と置く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標として読む。標準の組（定義~\ref{def:ex-standard}）は、この $a$、$b$、$n$、$F$、$\chi$ についてのものを使う。
+\begin{itemize}[leftmargin=*]
 \item \textbf{段の途中での、二つの持ち上げ。}フォックのベクトル $x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ について、関数 $\mathcal{L}^\circ_x(\Phi),\ \mathcal{S}^\circ_y(\Psi) : U(W)(\mathbb{A}) \to \mathbb{C}$ を
 \begin{align*}
   \mathcal{L}^\circ_x(\Phi) &= I^{W,V}_{\beta,\beta}(x \otimes \Phi), & \beta &= \nu^{-1}\upsilon^{\lfloor n/2\rfloor}, \\
