@@ -2193,9 +2193,14 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \item 長い行の整除性 $s_{\mathrm{fin}}(a, \tau)$ の中身（相手の素点の重さを引く形）から、a-place と b-place の選び方によって、算術級数の素数の和が出てくる。これが、rem が素数の分布の誤差項になる仕組みである（\ref{sec:rem}）。
 \end{itemize}
 
-\section{テータ持ち上げたちの関係：下の鎖と、補助の持ち上げ}\label{ch:relations}
+\section{テータ持ち上げたちの関係：シーソーと、三角形}\label{ch:relations}
 
-証明には、テータ持ち上げが四つの系列で現れる。この章は、その関係、とくに下界の側の二つ（下の鎖 $Y_0 \to \cdots \to Y_m$ と、補助の持ち上げ $W_j \to V_j$）の関係を整理する。Lean の定義と主張、ファイルの冒頭の注釈を読んで書いた。証明は読んでいない。
+証明には、テータ持ち上げが四つの系列で現れる。この章は、その関係を整理する。関係は二つある。
+\begin{itemize}[leftmargin=*,nosep]
+\item 上の鎖 $X_0 \to \cdots \to X_m$ と、下の鎖 $Y_0 \to \cdots \to Y_m$：\textbf{シーソー恒等式}（\ref{sec:seesaw}）。上界で使う。
+\item 下の鎖と、補助の持ち上げ $W_j \to V_j$：\textbf{三角形}（定理~\ref{thm:triangle}）。下界で使う。
+\end{itemize}
+Lean の定義と主張、ファイルの冒頭の注釈を読んで書いた。証明は読んでいない。
 
 \subsection{四つの系列}\label{sec:threekinds}
 
@@ -2213,7 +2218,7 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item \textbf{上の鎖と下の鎖}は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）で、この章では扱わない。源の保型形式 $\varphi$ を上の鎖で $X_m$ に送り、$Y_m$ に制限したものは、目標の保型形式 $c^{-1}\mathcal{P}\varphi$ を下の鎖で送ったものに等しい。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを $m$ 回くり返す形になっている（注意~\ref{rem:seesawsteps}）。
+\item \textbf{上の鎖と下の鎖}は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）である。源の保型形式 $\varphi$ を上の鎖で $X_m$ に送り、$Y_m$ に制限したものは、目標の保型形式 $c^{-1}\mathcal{P}\varphi$ を下の鎖で送ったものに等しい。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを $m$ 回くり返す形になっている（注意~\ref{rem:seesawsteps}）。
 \item \textbf{下の鎖}を、目標の保型形式に制限したものを $\Theta_\vartheta$ と書く（\lean{Data.Θ}。\textbf{格子の持ち上げ}）。$\vartheta$ は $m$ 重のひねり（\lean{MFoldTwist}。定義~\ref{def:twist}）で、鎖の $j$ 本目の持ち上げが $\vartheta^j$ でひねられる。Lean の定義は $\Theta_\vartheta = \mathrm{lowerChainAtLevel}_\vartheta \circ (\text{目標の保型形式の空間の包含})$。\lean{lowerChainAtLevel} は、下の鎖 \lean{lowerChain} の行き先を、$Y_m$ の上の決まったレベルと指標を持つ代数的保型形式の空間に取り直したもの。だから、格子の持ち上げと、シーソー恒等式の左辺の下の鎖は、同じ写像である。
 \item \textbf{補助の持ち上げ} $W_j \to V_j$ は、\textbf{下の鎖の一部ではない。}$W_j$ から $W_{j+1}$ への写像は無い。$j$ ごとに別々の、一本きりの持ち上げである。$W_j$ は $j < m$ で定値でないので、\ref{sec:whatis} の一般の形（積分）の持ち上げである。
 \item 添字 $j$ は、下の鎖の $j$ 段目 $Y_{j-1} \to Y_j$ に対応する。下の鎖の $j$ 段目は、指標 $\mu_j$（重さ $-w_j$）を使って、長さ $t$ の\textbf{塊}（$t$ 個の基底ベクトル）を一つ足す。補助の持ち上げ $W_j \to V_j$ は、同じ指標 $\mu_j$ を使って、階数 $r$ の空間に、同じ塊を一つだけ足す。
@@ -2238,7 +2243,7 @@ $1 \le j \le m$ とする。
 \item $Z_j(\vartheta) = \det(\Theta_{j,\vartheta^j}^*\Theta_{j,\vartheta^j})$：補助の持ち上げ $W_j \to V_j$（ひねりは $\vartheta^j$）を、$W_j$ の上の良い形式に制限したものの体積。
 \end{itemize}
 \end{definition}
-下界の定理 C は、$Z(1)/Z(\vartheta)$ の高さの評価から出る（\ref{ch:lower} 章）。この章の主題は、$Z$ を $Z_j$ の積に直す所である。
+下界の定理 C は、$Z(1)/Z(\vartheta)$ の高さの評価から出る（\ref{ch:lower} 章）。下界の側でこの章が扱うのは、$Z$ を $Z_j$ の積に直す所である（\ref{sec:chainrallis} から）。
 
 \subsection{核は同じ種類：違うのは、重さ・ひねり・データ}\label{sec:samekernels}
 
@@ -2283,7 +2288,117 @@ jet が出てくる所は、上界と下界で違う。
 \end{remark}
 
 
-\subsection{下の鎖のグラム作用素は、段ごとの Rallis の級数の積}
+\subsection{上の鎖と下の鎖：四角形とシーソー恒等式}\label{sec:seesaw}
+
+
+二本の鎖は、次の四角形で結びつく。
+\[
+\begin{array}{ccc}
+X_0 \text{ の上の保型形式} & \xrightarrow{\ \text{上の鎖（定値。有限和）}\ } & X_m \text{ の上の保型形式} \\[4pt]
+\Big\downarrow \mathcal{P}\ (\text{ポアンカレ写像}) & & \Big\downarrow \text{制限} \\[4pt]
+Y_0 \text{ の上の保型形式} & \xrightarrow{\ \text{下の鎖（積分）}\ } & Y_m \text{ の上の保型形式}
+\end{array}
+\]
+\textbf{シーソー恒等式}は、この四角形が、定数倍を除いて可換だという主張である。定数は $0$ でない数として述べられているが、その意味には注意が要る（注意~\ref{rem:seesawconst}）。四つの辺を順に定義してから、定理を述べる。
+
+
+下の辺は、下の鎖である。（\src{New/UpperBound/Objects/RowChain.lean}）
+\begin{itemize}[leftmargin=*]
+\item 一本の持ち上げ $Y_j \to Y_{j+1}$（\lean{liftY}）：データ \lean{datumY} によるテータ持ち上げ（\ref{sec:whatis} の一般の形。積分）に、レベルの指数を掛けたもの。
+\item \textbf{下の鎖}（\lean{lowerChain}。Lean の注釈では $\iota_\mu$、$\Theta_\xi$ とも書く）：$m$ 本を合成した写像。$Y_0$ の上の、選んだ素点で主レベルを持つ保型形式を、$Y_m$ の上の保型形式に送る。$Y_m$ は定値なので、行き先は代数的保型形式（重さはヤング図形 \lean{columnsY} と $e_m$）として読む。
+\item 目標の保型形式の「長さ」と「整」を定義するのは、この鎖である（格子の持ち上げ $\Theta_\vartheta$。\ref{ch:goal} 章）。
+\end{itemize}
+
+左の辺は、ポアンカレ写像である。（\src{New/UpperBound/Objects/PoincareMap.lean:192}）
+\begin{itemize}[leftmargin=*]
+\item $Y_0 = X_0 \oplus J_{2\varrho+1}$ は次数付きの空間で、そのユニタリ群 $G_0$ の中にベッセル群 $R_0$ がある（\ref{sec:bessel}）。源の保型形式 $\varphi$ と、その値の空間の上の一次形式 $t$ から、$R_0$ のアデールの点の上の関数 $\mathcal{W}_\varphi$ を作る。
+\item \textbf{ベッセル周期}（\lean{besselPeriod}）：$Y_0$ の上の保型形式 $y$ と、$G_0$ の無限素点の点 $g$ について
+\[
+  \int_{[R_0]} \mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr .
+\]
+\item \textbf{ポアンカレ写像} $\mathcal{P} = $ \texttt{D.poincareAt g t}：源の保型形式 $\varphi$ を、$Y_0$ の上の保型形式 $\mathcal{P}\varphi$ で、ベッセル周期を内積で表すものに送る。つまり、すべての $y$ について
+\[
+  \langle y,\ \mathcal{P}\varphi\rangle = \int_{[R_0]} \mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr
+\]
+（\lean{inner_poincareAt}。左辺はペテルソン内積）。Lean では、リースの表現定理で定義する（\lean{rieszMap}）。級数を書いて定義するのではない。
+\end{itemize}
+
+上の辺と右の辺は、上の鎖と、制限である。（\src{New/UpperBound/Objects/Columns.lean}）
+\begin{itemize}[leftmargin=*]
+\item \textbf{平行移動の組}（\lean{Translations}）：各段 $j$ について、有限アデールに成分を持つ $n_{j+1} \times n_j$ 行列 $x_j$ を一つずつ並べた組 $x = (x_j)$。段 $j$ のデータは、整な真空を $x_j$ で平行移動したもの $\Phi_{x, j}$（\lean{translateDatum}）。
+\item \textbf{上の鎖}：核 \texttt{liftKernel ϑ j} とデータ $\Phi_{x,j}$ による持ち上げの鎖（\ref{sec:finitesum}）。
+\item \textbf{制限}（\lean{restrictToY}、779 行）：$X_m$ の上の保型形式を、点 $\mathrm{diag}(h, 1)$（$h$ は $Y_m$ の群の元）に制限し、値に分岐の行列（$X_m$ の側の値の空間から $Y_m$ の側の値の空間への行列）を当て、定数 $\prod_\tau \tau(\bar\pi)^{-n_\tau}$ を掛ける。
+\item \textbf{制限した鎖}（\lean{restrictedChain}、883 行）：平行移動の組の上の、有限個を除いて $0$ の関数 $\Psi$ について
+\[
+  \mathrm{restrictedChain}_\Psi(\varphi) = \text{制限}\Bigl(\sum_x \Psi(x)\cdot\mathrm{chain}(\Phi_x)_m\,\varphi\Bigr).
+\]
+\item \textbf{合成持ち上げ}（\lean{compositeLift}、992 行）：$m = 2\varrho + 2$ 本の鎖を、二本ずつの組 $X_{2i} \to X_{2i+1} \to X_{2i+2}$（$\varrho + 1$ 組）に分ける。$\Psi$ から、各組のデータを「貼り合わせた」テンソル（\lean{gluedTensor}）を作り、それをデータにした鎖を $Y_m$ に制限したもの。
+\item 合成持ち上げは、係数を取り替えれば、制限した鎖の形に書ける（\lean{expandedChainDatum_spec}）。評価（\ref{ch:upper} 章）は、制限した鎖の形で行う。
+\end{itemize}
+
+上界の鎖 $X_0 \to \cdots \to X_m$ では、データを平行移動の組 $x$ のデータ、係数を $\Psi(x)$ として、鎖は核の積の有限和に展開される。定理~\ref{thm:chainsum} の形の式である（\lean{chainCombination_eq_sum}、\src{New/UpperBound/Divisibility/ChainValuation.lean:158}）：
+\[
+  \bigl(\text{鎖の組み合わせの値}\bigr)(g_m) = \sum_{c_0, \dots, c_{m-1}}\ \sum_{x} \Psi(x)\cdot\mathrm{kernelProduct}\bigl(\Phi_x, \varphi, (g_{c_0}, \dots, g_{c_{m-1}}, g_m)\bigr)_m .
+\]
+
+\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
+\leanhead{\lean{seesaw_identity}}{New/UpperBound/Seesaw/SeesawIdentity.lean:696}
+$t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$ のユニタリ群の無限素点の点とし、$\mathcal{P}$ をそれらから決まるポアンカレ写像とする。このとき、$0$ でない複素数 $c$ があって、どのひねり $\vartheta$ についても、鎖のデータ $\Psi$ があり、すべての\textbf{分岐した}源の保型形式 $\varphi$ について
+\[
+  \mathrm{lowerChain}_\vartheta(\mathcal{P}\varphi) = c\cdot\mathrm{compositeLift}_{\vartheta, \Psi}(\varphi).
+\]
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{定数 $c$ は、$\varphi$ にもひねり $\vartheta$ にもよらない}（量化子の順番：$\exists c\ \forall\vartheta\ \exists\Psi\ \forall\varphi$）。データ $\Psi$ はひねりごとに選ぶ。
+\item \textbf{分岐した源の保型形式}（\lean{ramifiedSourceForms}、\src{New/UpperBound/Size/ShortColumns.lean:779}）：源の保型形式のうち、$\pi$ を割る各素点 $w$ で、選んだスカラー $z_w$ の冪 $z_w^i$（$0 \le i < N - 1$）による平行移動の和が $0$ になるもの。
+\item \textbf{鎖のデータ}（\lean{IsChainDatum}、960 行）：$q$ を $\vartheta$ の $Q$ の素点のノルムの積、$M$ を主レベルとして、(i) $\Psi$ の台の平行移動は $Mq$ と素な素点で $0$ で、許容される範囲に入る、(ii) $\Psi$ の値は $q$ の外で整、(iii) ひねり無し（$Q$ が空）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\sum_x |\sigma(\Psi(x))| \le M^{3fmn_m^2}$、(iv) 貼り合わせたテンソルが各段のレベルで不変。つまり、恒等式は等式だけでなく、右辺のデータの\textbf{整数性と大きさの制御}を一緒に与える。
+\end{itemize}
+
+実際に使う形を述べる。Lean では、$t$ と $g$ を一つ選んで固定し（\lean{besselForm}、\lean{besselPoint}）、そのときの定数を $c_{ss}$（\lean{seesawConst}）と書く。$z = c_{ss}^{-1}\mathcal{P}\varphi$ と置くと、定数の無い形になる（\lean{exists_lowerChain_poincare_eq}、\src{New/Reduction/ShortAndEnough.lean:221}）：どのひねり $\vartheta$ にも鎖のデータ $\Psi$ があって、すべての分岐した $\varphi$ について
+\[
+  \mathrm{lowerChain}_\vartheta(z) = \mathrm{compositeLift}_{\vartheta,\Psi}(\varphi).
+\]
+上界で長さを測る目標の保型形式は、この $z$ を、良い部分への射影 $e_0$ と有限群の元 $s$ と定数で整えたもの $s\mathfrak{p}\varphi$（\lean{normalizedPoincare}）である（\ref{ch:upper} 章）。
+
+\begin{remark}[証明について（ファイルの注釈から）]\leavevmode
+\begin{itemize}[leftmargin=*]
+\item 方針：$\Theta_\xi\mathcal{P}\varphi$ を $Y_m$ の上の保型形式と対にし、ベッセル周期を下の鎖に沿って一本ずつ上に動かす。外側の積分は、実数の積分と、類の上の重み付きの和の積になる。残るのが、上の鎖である。
+\item 途中で、定値の空間 $X$ の間の解析的なテータ積分を、代数的な持ち上げと同一視する。定理~\ref{thm:istheta} を使うのは、ここ（\ref{sec:istheta}）。
+\item 注釈は、一本のテータ持ち上げでベッセル周期やフーリエ--ヤコビ周期がどう移るかは、局所でも大域でも既知とし、関連する文献に B.~Wang（2025）、Gomez--Zhu（2014）、Gan--Ichino（2016）を挙げる。右辺の係数に導手の外で新しい分母が出ないことについては、Gross（1999）、Hsieh--Namikawa（2015）、X.~Zhang（2022）を挙げる。
+\item 証明の中身は読んでいない。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[定数 $c$ が $0$ でない、の意味]\label{rem:seesawconst}\leavevmode
+\begin{itemize}[leftmargin=*]
+\item 定理（\lean{seesaw_identity}）の $c$ は、$0$ でない数（単数）として与えられる。しかし、証明は「$c \ne 0$ であること」を示しているのではない。証明は、展開で得た定数 $c_0$ と、貼り合わせた真空の尺度 $C$ から、数 $c_0C/d$（$d$ は分母）を作り、それを単数に規格化したもの $u$ の逆を $c$ とする。$c_0C = 0$ のときは $u = 1$ と置く。そのとき、等式の両辺は共に $0$ である（証明の中の注釈が、そう書いている）。
+\item だから、この定理だけからは、「下の鎖と上の鎖が、本当に $0$ でない定数倍で結びつく」とは言えない。「$c_0C \ne 0$」という主張は、シーソーのフォルダ（\textsf{UpperBound/Seesaw}）には無い（調査の報告による。メインは、証明の注釈を確かめた）。
+\item 下の鎖がポアンカレ写像の像の上で消えないことは、別の定理（下の鎖の単射性 \lean{lowerChainAtLevel_injective} と、定理 B）から来るはずである。どの定理が、どこでそれを保証しているかは、確かめていない。
+\item 同じ形は、下界の側にもある。貼り合わせの数 $c'_\vartheta$（定理~\ref{thm:glue}）も、存在と選択で取られ、$0$ でないことは後から示される（\lean{twistFactor_ne_zero}）。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[全体の等式か、段ごとの等式か]\label{rem:seesawsteps}\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{主張は、全体の等式一つである。}定理（\lean{seesaw_identity}）は、「ポアンカレ写像のあと下の鎖 $m$ 本」と「上の鎖 $m$ 本のあと $Y_m$ への制限」が、定数倍を除いて等しいと言う。「$Y_{j-1} \to Y_j$ と $X_{j-1} \to X_j$ が対応する」という段ごとの等式は、定理の主張には無い。
+\item \textbf{証明は、一段ずつである。}一段ぶんの道具は、Lib の一般の補題 \lean{Exchange.seesaw_periods}（\src{Lib/Weil/Seesaw.lean:662}）で、二組の持ち上げ（$S \to T$ と $T' \to S'$）について、周期を一方の持ち上げから他方の持ち上げに移す。これを、下の鎖に沿って $m$ 回使う。
+\item \textbf{途中の段で保たれているもの}（\textsf{UnfoldingStages.lean}、\textsf{SeesawIdentity.lean} の冒頭の注釈による）：下の鎖の空間は $Y_j = X_j \oplus (\text{長さ } 2\varrho + 1 - j \text{ の列})$ という次数付きの形（定義「下の鎖の空間 $Y_j$」）で、$U(Y_j)$ の中にベッセル群 $R_j$ がある。証明は、$\Theta_\xi\mathcal{P}\varphi$ を $Y_m$ の上の形式と組にして、ベッセル周期を、下の鎖に沿って持ち上げ一本ずつ動かす。一段動かすごとに、次の群 $R_{j+1}$ の上の同変な関数 $\mathcal{W}_{j+1}$（\lean{unfoldStage}）が残る。最初は、源の保型形式から作った $\mathcal{W}_\varphi$（\ref{sec:bessel}）である。一段は、「定値の二つのユニタリ群の上の二重のテータ積分は、持ち上げ二本の合成の係数である」という形の展開（\lean{doubleBesselMeanFactor_spec}）で、下の鎖の持ち上げ一本を、定値の空間 $X$ の間の持ち上げ一本に置き換える。
+\item つまり、段ごとに対応しているのは、「$Y_j$ の上の形式のベッセル周期」と「$X_j$ の上の形式から作った関数 $\mathcal{W}_j$」である。列が一段ごとに一本短くなり、最後に $Y_m$ は $X_m$ から直線を一本除いた定値の空間になって、ベッセル周期が「制限との内積」になる。
+\item 途中の段の主張（\lean{exists_unfoldStage_eq_algFormCoeff}、\lean{exists_lowerChainUpTo_poincareAt_eq}）の中身は、確かめていない。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[どこで要るか]
+依存を調べると、定理~\ref{thm:istheta} を直接使う New の宣言は一つだけで、シーソー恒等式の展開の一段（\lean{exists_unfoldStage_eq_algFormCoeff_of_sourceFn}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean:807}）である（HTML の節「テータ持ち上げの位置」）。これに依存するのは、上界の定理 A(a)・A(b)・B と、その上だけ。jet の評価（① ③）、鎖の評価（\ref{ch:upper} 章）、下界の定理 C は、これを使わない。
+
+\interp シーソー恒等式は、定値でない空間 $Y$ の間の積分による持ち上げの鎖と、定値の空間 $X$ の間の代数的な持ち上げの鎖が等しい、という主張である（\ref{sec:seesaw}）。下の鎖の積分を展開すると、定値の空間 $X$ の間の解析的なテータ積分が出てきて、それを代数的な持ち上げ (A) と同一視する所で、この定理が要る、と読める。評価の議論は計算しやすい (A) の中だけで行い、(A) が古典的なテータ対応 (B) と同じものであることは、二本の鎖を結びつける所でだけ使う。この流れは宣言の docstring から読んだもので、証明の中身は追っていない。
+\end{remark}
+
+\begin{remark}[なぜ上の道に回るか]
+格子を定義するのは下の辺である。しかし下の鎖は定値でない群の間の持ち上げで、積分であり、「核の成分が jet で、鎖は行列の積の有限和」という仕組み（\ref{sec:finitesum}）が直接は使えない。そこで上界では、目標の保型形式として $\mathcal{P}\varphi$ の形のものを取り、左下から右下へ直接行く代わりに、左上 $\to$ 右上 $\to$ 右下と回って、定値の上の鎖で jet の評価を使う。この回り道ができるのは、ポアンカレ写像の像に入る保型形式についてだけである。
+\end{remark}
+
+\subsection{下の鎖と補助の持ち上げ：下の鎖のグラム作用素は、段ごとの Rallis の級数の積}\label{sec:chainrallis}
 
 \begin{theorem}[鎖のノルム]\label{thm:chainnorm}
 \leanhead{\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}、\lean{rallisProduct}、\lean{rallisOnGood}}{New/Determinant/Chain/NormOfChain.lean:310、New/Determinant/Chain/NormOfChain.lean:143、New/Spanning/Multiplicities/EqualMultiplicities.lean:380}
@@ -2466,7 +2581,7 @@ Alpöge の証明の中心の道具であるテータ持ち上げを、Lean の�
 \end{itemize}
 どの持ち上げも、この章で述べる同じ種類の核から作る。定義は Lib の \src{Lib/Weil/CompactLift/ThetaKernelDefs.lean} と \src{Lib/Adelic/Unitary/Defs.lean}、上界で使う具体的な核は New の \src{New/UpperBound/Objects/Columns.lean} にある。
 
-この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。一般のテータ核に、Alpöge の証明で何を入れるか（データと尺度）も、ここに書く（\ref{sec:intdata}）。後半（\ref{sec:seesaw}）は、Alpöge の証明の二本の鎖を結ぶシーソー恒等式である。体とデータ、ひねり、鎖の空間、組と $L$ 値は \ref{ch:goal} 章に、重さとヤング図形は \ref{ch:young} 章に、持ち上げの系列とその関係は \ref{ch:relations} 章にある。
+この章は一般論である。CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。一般のテータ核に、Alpöge の証明で何を入れるか（データと尺度）も、ここに書く（\ref{sec:intdata}）。体とデータ、ひねり、鎖の空間、組と $L$ 値は \ref{ch:goal} 章に、重さとヤング図形は \ref{ch:young} 章に、持ち上げの系列とその関係（シーソー恒等式、三角形）は \ref{ch:relations} 章にある。
 
 \subsection{一般論}\label{sec:general}
 
@@ -2501,7 +2616,7 @@ $\Phi \in \mathcal{S}(V)$ を一つ選ぶ（$\Phi$ は $\mathrm{Hom}(X, X')$ の
 
 持ち上げは、いくつもつなげた\textbf{鎖}として使える（\ref{sec:finitesum}）。
 
-一般論（\ref{sec:general}）の残りでは、定値の場合を Lean の定義に沿って述べる：空間と群（\ref{sec:groups}）、代数的保型形式（\ref{sec:algforms}）、ヴェイユ表現とテータ関数と jet（\ref{sec:weil}）、核（\ref{sec:kernel}）、持ち上げ（\ref{sec:lift}、\ref{sec:finitesum}）。最後に、定値の場合の定義が、最初に述べた一般の形のテータ持ち上げを計算していることを述べる（\ref{sec:istheta}）。そのあと \ref{sec:seesaw} で、Alpöge の証明で使う空間、重さ、持ち上げを述べる。
+この節の残りでは、定値の場合を Lean の定義に沿って述べる：空間と群（\ref{sec:groups}）、代数的保型形式（\ref{sec:algforms}）、ヴェイユ表現とテータ関数と jet（\ref{sec:weil}）、核（\ref{sec:kernel}）、持ち上げ（\ref{sec:lift}、\ref{sec:finitesum}）。最後に、定値の場合の定義が、最初に述べた一般の形のテータ持ち上げを計算していることを述べる（\ref{sec:istheta}）。
 
 \subsubsection{体、エルミート空間、ユニタリ群}\label{sec:groups}
 
@@ -2828,119 +2943,6 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 \item この持ち上げのノルムの二乗が、CM 体のヘッケ指標の $L$ 値で書ける（ファイルの注釈：``the known expression of critical Hecke $L$-values of CM fields as squared norms of theta lifts from $U(1)$''）。内積公式（Rallis）による。主張は \ref{sec:e2} に書く。
 \end{itemize}
 
-\subsection{四角形とシーソー恒等式}\label{sec:seesaw}
-
-ここまでは、$E$ は一般の CM 体だった。ここからは、$E$、階数、重さは、Alpöge の証明のもの（定義~\ref{def:data}、\ref{sec:spaces}、\ref{sec:youngc}）である。
-
-
-二本の鎖は、次の四角形で結びつく。
-\[
-\begin{array}{ccc}
-X_0 \text{ の上の保型形式} & \xrightarrow{\ \text{上の鎖（定値。有限和）}\ } & X_m \text{ の上の保型形式} \\[4pt]
-\Big\downarrow \mathcal{P}\ (\text{ポアンカレ写像}) & & \Big\downarrow \text{制限} \\[4pt]
-Y_0 \text{ の上の保型形式} & \xrightarrow{\ \text{下の鎖（積分）}\ } & Y_m \text{ の上の保型形式}
-\end{array}
-\]
-\textbf{シーソー恒等式}は、この四角形が、定数倍を除いて可換だという主張である。定数は $0$ でない数として述べられているが、その意味には注意が要る（注意~\ref{rem:seesawconst}）。四つの辺を順に定義してから、定理を述べる。
-
-
-下の辺は、下の鎖である。（\src{New/UpperBound/Objects/RowChain.lean}）
-\begin{itemize}[leftmargin=*]
-\item 一本の持ち上げ $Y_j \to Y_{j+1}$（\lean{liftY}）：データ \lean{datumY} によるテータ持ち上げ（\ref{sec:whatis} の一般の形。積分）に、レベルの指数を掛けたもの。
-\item \textbf{下の鎖}（\lean{lowerChain}。Lean の注釈では $\iota_\mu$、$\Theta_\xi$ とも書く）：$m$ 本を合成した写像。$Y_0$ の上の、選んだ素点で主レベルを持つ保型形式を、$Y_m$ の上の保型形式に送る。$Y_m$ は定値なので、行き先は代数的保型形式（重さはヤング図形 \lean{columnsY} と $e_m$）として読む。
-\item 目標の保型形式の「長さ」と「整」を定義するのは、この鎖である（格子の持ち上げ $\Theta_\vartheta$。\ref{ch:goal} 章）。
-\end{itemize}
-
-左の辺は、ポアンカレ写像である。（\src{New/UpperBound/Objects/PoincareMap.lean:192}）
-\begin{itemize}[leftmargin=*]
-\item $Y_0 = X_0 \oplus J_{2\varrho+1}$ は次数付きの空間で、そのユニタリ群 $G_0$ の中にベッセル群 $R_0$ がある（\ref{sec:bessel}）。源の保型形式 $\varphi$ と、その値の空間の上の一次形式 $t$ から、$R_0$ のアデールの点の上の関数 $\mathcal{W}_\varphi$ を作る。
-\item \textbf{ベッセル周期}（\lean{besselPeriod}）：$Y_0$ の上の保型形式 $y$ と、$G_0$ の無限素点の点 $g$ について
-\[
-  \int_{[R_0]} \mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr .
-\]
-\item \textbf{ポアンカレ写像} $\mathcal{P} = $ \texttt{D.poincareAt g t}：源の保型形式 $\varphi$ を、$Y_0$ の上の保型形式 $\mathcal{P}\varphi$ で、ベッセル周期を内積で表すものに送る。つまり、すべての $y$ について
-\[
-  \langle y,\ \mathcal{P}\varphi\rangle = \int_{[R_0]} \mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr
-\]
-（\lean{inner_poincareAt}。左辺はペテルソン内積）。Lean では、リースの表現定理で定義する（\lean{rieszMap}）。級数を書いて定義するのではない。
-\end{itemize}
-
-上の辺と右の辺は、上の鎖と、制限である。（\src{New/UpperBound/Objects/Columns.lean}）
-\begin{itemize}[leftmargin=*]
-\item \textbf{平行移動の組}（\lean{Translations}）：各段 $j$ について、有限アデールに成分を持つ $n_{j+1} \times n_j$ 行列 $x_j$ を一つずつ並べた組 $x = (x_j)$。段 $j$ のデータは、整な真空を $x_j$ で平行移動したもの $\Phi_{x, j}$（\lean{translateDatum}）。
-\item \textbf{上の鎖}：核 \texttt{liftKernel ϑ j} とデータ $\Phi_{x,j}$ による持ち上げの鎖（\ref{sec:finitesum}）。
-\item \textbf{制限}（\lean{restrictToY}、779 行）：$X_m$ の上の保型形式を、点 $\mathrm{diag}(h, 1)$（$h$ は $Y_m$ の群の元）に制限し、値に分岐の行列（$X_m$ の側の値の空間から $Y_m$ の側の値の空間への行列）を当て、定数 $\prod_\tau \tau(\bar\pi)^{-n_\tau}$ を掛ける。
-\item \textbf{制限した鎖}（\lean{restrictedChain}、883 行）：平行移動の組の上の、有限個を除いて $0$ の関数 $\Psi$ について
-\[
-  \mathrm{restrictedChain}_\Psi(\varphi) = \text{制限}\Bigl(\sum_x \Psi(x)\cdot\mathrm{chain}(\Phi_x)_m\,\varphi\Bigr).
-\]
-\item \textbf{合成持ち上げ}（\lean{compositeLift}、992 行）：$m = 2\varrho + 2$ 本の鎖を、二本ずつの組 $X_{2i} \to X_{2i+1} \to X_{2i+2}$（$\varrho + 1$ 組）に分ける。$\Psi$ から、各組のデータを「貼り合わせた」テンソル（\lean{gluedTensor}）を作り、それをデータにした鎖を $Y_m$ に制限したもの。
-\item 合成持ち上げは、係数を取り替えれば、制限した鎖の形に書ける（\lean{expandedChainDatum_spec}）。評価（\ref{ch:upper} 章）は、制限した鎖の形で行う。
-\end{itemize}
-
-上界の鎖 $X_0 \to \cdots \to X_m$ では、データを平行移動の組 $x$ のデータ、係数を $\Psi(x)$ として、鎖は核の積の有限和に展開される。定理~\ref{thm:chainsum} の形の式である（\lean{chainCombination_eq_sum}、\src{New/UpperBound/Divisibility/ChainValuation.lean:158}）：
-\[
-  \bigl(\text{鎖の組み合わせの値}\bigr)(g_m) = \sum_{c_0, \dots, c_{m-1}}\ \sum_{x} \Psi(x)\cdot\mathrm{kernelProduct}\bigl(\Phi_x, \varphi, (g_{c_0}, \dots, g_{c_{m-1}}, g_m)\bigr)_m .
-\]
-
-\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-\leanhead{\lean{seesaw_identity}}{New/UpperBound/Seesaw/SeesawIdentity.lean:696}
-$t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$ のユニタリ群の無限素点の点とし、$\mathcal{P}$ をそれらから決まるポアンカレ写像とする。このとき、$0$ でない複素数 $c$ があって、どのひねり $\vartheta$ についても、鎖のデータ $\Psi$ があり、すべての\textbf{分岐した}源の保型形式 $\varphi$ について
-\[
-  \mathrm{lowerChain}_\vartheta(\mathcal{P}\varphi) = c\cdot\mathrm{compositeLift}_{\vartheta, \Psi}(\varphi).
-\]
-\end{theorem}
-\begin{itemize}[leftmargin=*]
-\item \textbf{定数 $c$ は、$\varphi$ にもひねり $\vartheta$ にもよらない}（量化子の順番：$\exists c\ \forall\vartheta\ \exists\Psi\ \forall\varphi$）。データ $\Psi$ はひねりごとに選ぶ。
-\item \textbf{分岐した源の保型形式}（\lean{ramifiedSourceForms}、\src{New/UpperBound/Size/ShortColumns.lean:779}）：源の保型形式のうち、$\pi$ を割る各素点 $w$ で、選んだスカラー $z_w$ の冪 $z_w^i$（$0 \le i < N - 1$）による平行移動の和が $0$ になるもの。
-\item \textbf{鎖のデータ}（\lean{IsChainDatum}、960 行）：$q$ を $\vartheta$ の $Q$ の素点のノルムの積、$M$ を主レベルとして、(i) $\Psi$ の台の平行移動は $Mq$ と素な素点で $0$ で、許容される範囲に入る、(ii) $\Psi$ の値は $q$ の外で整、(iii) ひねり無し（$Q$ が空）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\sum_x |\sigma(\Psi(x))| \le M^{3fmn_m^2}$、(iv) 貼り合わせたテンソルが各段のレベルで不変。つまり、恒等式は等式だけでなく、右辺のデータの\textbf{整数性と大きさの制御}を一緒に与える。
-\end{itemize}
-
-実際に使う形を述べる。Lean では、$t$ と $g$ を一つ選んで固定し（\lean{besselForm}、\lean{besselPoint}）、そのときの定数を $c_{ss}$（\lean{seesawConst}）と書く。$z = c_{ss}^{-1}\mathcal{P}\varphi$ と置くと、定数の無い形になる（\lean{exists_lowerChain_poincare_eq}、\src{New/Reduction/ShortAndEnough.lean:221}）：どのひねり $\vartheta$ にも鎖のデータ $\Psi$ があって、すべての分岐した $\varphi$ について
-\[
-  \mathrm{lowerChain}_\vartheta(z) = \mathrm{compositeLift}_{\vartheta,\Psi}(\varphi).
-\]
-上界で長さを測る目標の保型形式は、この $z$ を、良い部分への射影 $e_0$ と有限群の元 $s$ と定数で整えたもの $s\mathfrak{p}\varphi$（\lean{normalizedPoincare}）である（\ref{ch:upper} 章）。
-
-\begin{remark}[証明について（ファイルの注釈から）]\leavevmode
-\begin{itemize}[leftmargin=*]
-\item 方針：$\Theta_\xi\mathcal{P}\varphi$ を $Y_m$ の上の保型形式と対にし、ベッセル周期を下の鎖に沿って一本ずつ上に動かす。外側の積分は、実数の積分と、類の上の重み付きの和の積になる。残るのが、上の鎖である。
-\item 途中で、定値の空間 $X$ の間の解析的なテータ積分を、代数的な持ち上げと同一視する。定理~\ref{thm:istheta} を使うのは、ここ（\ref{sec:istheta}）。
-\item 注釈は、一本のテータ持ち上げでベッセル周期やフーリエ--ヤコビ周期がどう移るかは、局所でも大域でも既知とし、関連する文献に B.~Wang（2025）、Gomez--Zhu（2014）、Gan--Ichino（2016）を挙げる。右辺の係数に導手の外で新しい分母が出ないことについては、Gross（1999）、Hsieh--Namikawa（2015）、X.~Zhang（2022）を挙げる。
-\item 証明の中身は読んでいない。
-\end{itemize}
-\end{remark}
-
-\begin{remark}[定数 $c$ が $0$ でない、の意味]\label{rem:seesawconst}\leavevmode
-\begin{itemize}[leftmargin=*]
-\item 定理（\lean{seesaw_identity}）の $c$ は、$0$ でない数（単数）として与えられる。しかし、証明は「$c \ne 0$ であること」を示しているのではない。証明は、展開で得た定数 $c_0$ と、貼り合わせた真空の尺度 $C$ から、数 $c_0C/d$（$d$ は分母）を作り、それを単数に規格化したもの $u$ の逆を $c$ とする。$c_0C = 0$ のときは $u = 1$ と置く。そのとき、等式の両辺は共に $0$ である（証明の中の注釈が、そう書いている）。
-\item だから、この定理だけからは、「下の鎖と上の鎖が、本当に $0$ でない定数倍で結びつく」とは言えない。「$c_0C \ne 0$」という主張は、シーソーのフォルダ（\textsf{UpperBound/Seesaw}）には無い（調査の報告による。メインは、証明の注釈を確かめた）。
-\item 下の鎖がポアンカレ写像の像の上で消えないことは、別の定理（下の鎖の単射性 \lean{lowerChainAtLevel_injective} と、定理 B）から来るはずである。どの定理が、どこでそれを保証しているかは、確かめていない。
-\item 同じ形は、下界の側にもある。貼り合わせの数 $c'_\vartheta$（定理~\ref{thm:glue}）も、存在と選択で取られ、$0$ でないことは後から示される（\lean{twistFactor_ne_zero}）。
-\end{itemize}
-\end{remark}
-
-\begin{remark}[全体の等式か、段ごとの等式か]\label{rem:seesawsteps}\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{主張は、全体の等式一つである。}定理（\lean{seesaw_identity}）は、「ポアンカレ写像のあと下の鎖 $m$ 本」と「上の鎖 $m$ 本のあと $Y_m$ への制限」が、定数倍を除いて等しいと言う。「$Y_{j-1} \to Y_j$ と $X_{j-1} \to X_j$ が対応する」という段ごとの等式は、定理の主張には無い。
-\item \textbf{証明は、一段ずつである。}一段ぶんの道具は、Lib の一般の補題 \lean{Exchange.seesaw_periods}（\src{Lib/Weil/Seesaw.lean:662}）で、二組の持ち上げ（$S \to T$ と $T' \to S'$）について、周期を一方の持ち上げから他方の持ち上げに移す。これを、下の鎖に沿って $m$ 回使う。
-\item \textbf{途中の段で保たれているもの}（\textsf{UnfoldingStages.lean}、\textsf{SeesawIdentity.lean} の冒頭の注釈による）：下の鎖の空間は $Y_j = X_j \oplus (\text{長さ } 2\varrho + 1 - j \text{ の列})$ という次数付きの形（定義「下の鎖の空間 $Y_j$」）で、$U(Y_j)$ の中にベッセル群 $R_j$ がある。証明は、$\Theta_\xi\mathcal{P}\varphi$ を $Y_m$ の上の形式と組にして、ベッセル周期を、下の鎖に沿って持ち上げ一本ずつ動かす。一段動かすごとに、次の群 $R_{j+1}$ の上の同変な関数 $\mathcal{W}_{j+1}$（\lean{unfoldStage}）が残る。最初は、源の保型形式から作った $\mathcal{W}_\varphi$（\ref{sec:bessel}）である。一段は、「定値の二つのユニタリ群の上の二重のテータ積分は、持ち上げ二本の合成の係数である」という形の展開（\lean{doubleBesselMeanFactor_spec}）で、下の鎖の持ち上げ一本を、定値の空間 $X$ の間の持ち上げ一本に置き換える。
-\item つまり、段ごとに対応しているのは、「$Y_j$ の上の形式のベッセル周期」と「$X_j$ の上の形式から作った関数 $\mathcal{W}_j$」である。列が一段ごとに一本短くなり、最後に $Y_m$ は $X_m$ から直線を一本除いた定値の空間になって、ベッセル周期が「制限との内積」になる。
-\item 途中の段の主張（\lean{exists_unfoldStage_eq_algFormCoeff}、\lean{exists_lowerChainUpTo_poincareAt_eq}）の中身は、確かめていない。
-\end{itemize}
-\end{remark}
-
-\begin{remark}[どこで要るか]
-依存を調べると、定理~\ref{thm:istheta} を直接使う New の宣言は一つだけで、シーソー恒等式の展開の一段（\lean{exists_unfoldStage_eq_algFormCoeff_of_sourceFn}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean:807}）である（HTML の節「テータ持ち上げの位置」）。これに依存するのは、上界の定理 A(a)・A(b)・B と、その上だけ。jet の評価（① ③）、鎖の評価（\ref{ch:upper} 章）、下界の定理 C は、これを使わない。
-
-\interp シーソー恒等式は、定値でない空間 $Y$ の間の積分による持ち上げの鎖と、定値の空間 $X$ の間の代数的な持ち上げの鎖が等しい、という主張である（\ref{sec:seesaw}）。下の鎖の積分を展開すると、定値の空間 $X$ の間の解析的なテータ積分が出てきて、それを代数的な持ち上げ (A) と同一視する所で、この定理が要る、と読める。評価の議論は計算しやすい (A) の中だけで行い、(A) が古典的なテータ対応 (B) と同じものであることは、二本の鎖を結びつける所でだけ使う。この流れは宣言の docstring から読んだもので、証明の中身は追っていない。
-\end{remark}
-
-\begin{remark}[なぜ上の道に回るか]
-格子を定義するのは下の辺である。しかし下の鎖は定値でない群の間の持ち上げで、積分であり、「核の成分が jet で、鎖は行列の積の有限和」という仕組み（\ref{sec:finitesum}）が直接は使えない。そこで上界では、目標の保型形式として $\mathcal{P}\varphi$ の形のものを取り、左下から右下へ直接行く代わりに、左上 $\to$ 右上 $\to$ 右下と回って、定値の上の鎖で jet の評価を使う。この回り道ができるのは、ポアンカレ写像の像に入る保型形式についてだけである。
-\end{remark}
-
-% ---------------------------------------------------------------------------
 \section{jet の評価}\label{ch:jets}
 % 抜き出す元：archive/estimate1（① の主張と四つの段、F と jet の意味、平行移動、σ = 1 の評価）、archive/estimate3（③、辞書、勘定）、archive/normalform（正規形）、HTML の節「② の証明の構造」「④ の証明の構造」
 
