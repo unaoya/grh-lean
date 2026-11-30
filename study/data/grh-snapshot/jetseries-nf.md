@@ -154,38 +154,38 @@ flowchart TD
 | `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:434 | thm | 55 | The integral vacuum `intVacuum V` of a standard space `V` has an expansion along a tight frame, `IsVacuumExpansion p V b w F y a`. |
 | `mem_thetaMultiples_of_jetSeries_eq_prod` | Derivatives.Vacuum.StandardDataProducts:528 | thm | 29 | Let `δ ≠ 0` have norm `N`. |
 | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:558 | thm | 72 | Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. |
-| `vacuumRootRepresentative_spec` | Derivatives.Vacuum.TightFrames:151 | thm | 42 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
-| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:232 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
-| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:274 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
-| `span_vacuumRoot_eq` | Derivatives.Vacuum.TightFrames:305 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
-| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:355 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:450 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:487 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:576 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:713 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:739 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:842 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
+| `vacuumRootRepresentative_spec` | Derivatives.Vacuum.TightFrames:152 | thm | 42 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
+| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:233 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
+| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:275 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
+| `span_vacuumRoot_eq` | Derivatives.Vacuum.TightFrames:306 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
+| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:356 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:451 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:488 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:714 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:740 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:786 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:843 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
 | `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:393 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダごと：`Lib.Weil.Construction`（86）、`Lib.General.NumberTheory`（55）、`Lib.Adelic.Adeles`（42）、`Lib.CM.FormalGroup`（28）、`Lib.CM.Sigma`（28）、`Lib.General.Algebra`（27）、`Lib.CM.Integrality`（23）、`Lib.ClassField.Places`（20）、`Lib.Shimura.ComplexTheta`（11）、`Lib.Adelic.Unitary`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダごと：`Lib.Weil.Construction`（80）、`Lib.General.NumberTheory`（55）、`Lib.Adelic.FiniteAdeles`（41）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（28）、`Lib.General.Algebra`（27）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Unitary`（12）、`Lib.Shimura.ComplexTheta`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 8 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 7 |
-| `mem_Ô` | Lib.Adelic.Adeles.Basic:142 | 7 |
+| `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:142 | 7 |
 | `IsTightFrame.finiteImage_mem` | Lib.Weil.Construction.TightFrames:35 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.Weil.Construction.TightFrames:37 | 6 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 5 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 4 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 3 |
-| `minimumCommonDenominator_spec` | Lib.Adelic.Adeles.Basic:621 | 3 |
+| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:621 | 3 |
 | `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:558 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
-| `idem_of_mem` | Lib.Adelic.Adeles.Basic:970 | 3 |
-| `idem_of_notMem` | Lib.Adelic.Adeles.Basic:973 | 3 |
+| `idem_of_mem` | Lib.Adelic.FiniteAdeles.Basic:970 | 3 |
+| `idem_of_notMem` | Lib.Adelic.FiniteAdeles.Basic:973 | 3 |
 

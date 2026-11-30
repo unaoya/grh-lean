@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.Unitary.StrongApproximation
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Measure.HaarModulus
 public import Lib.Shimura.ComplexTheta.AppellHumbertData

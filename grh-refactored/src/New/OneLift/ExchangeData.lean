@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.DualPair.HolomorphicData
+public import Lib.Weil.HolomorphicTheta.HolomorphicData
 public import New.UpperBound.Objects.Rows
 public import New.UpperBound.Objects.LiftChainIdeals
 

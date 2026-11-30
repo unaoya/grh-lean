@@ -2,9 +2,10 @@ module
 
 public import Lib.ClassField.Places.Ideles
 public import Lib.Adelic.Unitary.MatrixConstructions
-public import Lib.Adelic.Adeles.IdeleMaps
+public import Lib.Adelic.FiniteAdeles.IdeleMaps
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
-public import Lib.Adelic.Adeles.LocalIdeleComponents
+public import Lib.Adelic.FiniteAdeles.LocalIdeleComponents
+public import Lib.Adelic.FiniteAdeles.Norm
 
 /-!
 # The module of an idele, Haar measure scaling and the norm map on finite adeles
@@ -434,14 +435,6 @@ open Module Algebra NumberField Units
 namespace New
 
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-
-instance : Free (𝔸f K) (𝔸f L) := .of_basis (adeleBasis (finBasis K L))
-
-instance : Module.Finite (𝔸f K) (𝔸f L) := .of_basis (adeleBasis (finBasis K L))
-
-/-- For an extension L/K of number fields, the algebra norm from the finite adeles of L to the
-finite adeles of K, as a multiplicative map. -/
-noncomputable abbrev adeleNorm : 𝔸f L →* 𝔸f K := Algebra.norm (S := 𝔸f L) (𝔸f K)
 
 /-- The norm map from the finite adeles of `L` to those of `K` is continuous. -/
 @[fun_prop]

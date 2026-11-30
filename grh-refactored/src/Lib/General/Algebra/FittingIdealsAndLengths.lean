@@ -249,35 +249,95 @@ lemma addVal_prod (f : m → O) : addVal O (∏ i : m, f i) = ∑ i : m, addVal 
   | empty => simp
   | cons i s hi ih => simp [ih]
 
+/-- An injective square matrix over a DVR has diagonal factors by the full-rank submodule
+theorem over a principal ideal domain. The two changes of basis give invertible matrices. -/
+lemma exists_pid_diagonal_factors (M : Matrix n n O) (h_det : M.det ≠ 0) :
+    ∃ (Q P : GL n O) (d : n → O), M = Q.val * diagonal d * P.val := by
+  let f := M.mulVecLin
+  have h_inj : Function.Injective f := by
+    rw [← LinearMap.ker_eq_bot]
+    by_contra h
+    obtain ⟨v, hv, hv₀⟩ := (Submodule.ne_bot_iff _).1 h
+    exact h_det (Matrix.exists_mulVec_eq_zero_iff.1 ⟨v, hv₀, LinearMap.mem_ker.1 hv⟩)
+  let e : (n → O) ≃ₗ[O] f.range := LinearEquiv.ofInjective f h_inj
+  obtain ⟨b, d, bD, hb⟩ := f.range.exists_smith_normal_form_of_rank_eq
+    (Pi.basisFun O n) e.finrank_eq.symm
+  let Q : GL n O :=
+    Matrix.GeneralLinearGroup.toLin.symm (LinearMap.GeneralLinearGroup.ofLinearEquiv b.equivFun.symm)
+  let P : GL n O :=
+    Matrix.GeneralLinearGroup.toLin.symm
+      (LinearMap.GeneralLinearGroup.ofLinearEquiv (e.trans bD.equivFun))
+  refine ⟨Q, P, d, ?_⟩
+  apply Matrix.toLin'.injective
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_mul]
+  have hQ : Q.val.mulVecLin = b.equivFun.symm.toLinearMap :=
+    congrArg Units.val (Matrix.GeneralLinearGroup.toLin.apply_symm_apply _)
+  have hP : P.val.mulVecLin = (e.trans bD.equivFun).toLinearMap :=
+    congrArg Units.val (Matrix.GeneralLinearGroup.toLin.apply_symm_apply _)
+  rw [hQ, hP]
+  apply (bD.map e.symm).ext
+  intro i
+  simp only [Basis.map_apply]
+  change f (e.symm (bD i)) =
+    b.equivFun.symm (diagonal d *ᵥ bD.equivFun (e (e.symm (bD i))))
+  rw [e.apply_symm_apply]
+  have h_coord : bD.equivFun (bD i) = Pi.single i 1 := by
+    ext j
+    simp [Pi.single_apply, eq_comm]
+  rw [h_coord]
+  have h_image : f (e.symm (bD i)) = (bD i : n → O) :=
+    congrArg Subtype.val (e.apply_symm_apply (bD i))
+  rw [h_image, hb i]
+  apply b.equivFun.injective
+  ext j
+  simp [Pi.single_apply, eq_comm]
+
 /-- For a square matrix M over a discrete valuation ring O and p in O, the kernel of M acting on
 (O/p)^n (the endomorphism `M • 1`) has O-length at most the valuation of det M, normalised so that a
 uniformiser has valuation 1. It is a consequence of the theorem on elementary divisors. -/
 lemma length_ker_le_addVal_det (M : Matrix n n O) (p : O) :
     length O (ker (M • 1 : End O (n → QuotSpan p))) ≤ addVal O M.det := by
-  -- In Smith normal form `M = Q * diagonal a * P`, with `P` and `Q` invertible, the kernel lies in
-  -- the image under `P⁻¹` of the product of the `a i`-torsion submodules of `O ⧸ p`, each of which
-  -- is cyclic, so a quotient of `O ⧸ a i`.
-  obtain ⟨Q, -, P, -, a, rfl⟩ := isValuationPair_top.smith_normal_form M
-  have h_cyclic : ∀ i : n, ∃ g : QuotSpan p, torsionBy O (QuotSpan p) (a i) = O ∙ g := fun i ↦
-    (IsPrincipal.of_comap _ (span {p}).mkQ_surjective _).1
-  choose g hg using h_cyclic
-  let ψ : (∀ i : n, QuotSpan (a i)) →ₗ[O] n → QuotSpan p :=
-    P⁻¹ • piMap fun i ↦ liftQSpanSingleton _ (toSpanSingleton O _ (g i))
-      (show g i ∈ torsionBy O (QuotSpan p) (a i) by simp [hg i])
-  have h_ker : ker ((Q.1 * diagonal a * P.1) • 1 : End O (n → QuotSpan p)) ≤ .map ψ ⊤ :=
-    fun w hw ↦ by
-      -- Cancelling `Q` shows that `a i` kills the coordinate `i` of `P • w`.
-      have h_coord : ∀ i : n, ∃ t : O, t • g i = (P.1 • w) i := by
-        simpa [mul_smul, funext_iff, diagonal, ← mem_torsionBy_iff, Submodule.mem_span_singleton,
-          hg] using hw
-      choose t ht using h_coord
-      exact ⟨fun i ↦ mkQ _ (t i), mem_top, ((smul_eq_iff_eq_inv_smul P).1 (funext ht).symm).symm⟩
-  calc length O (ker ((Q.1 * diagonal a * P.1) • 1 : End O (n → QuotSpan p)))
-    _ ≤ length O (⊤ : Submodule O (∀ i : n, QuotSpan (a i))) := length_le_of_le_map _ ⊤ h_ker
-    _ = addVal O (∏ i : n, a i) := by simp [addVal_prod]
-    -- `det M = det Q * (∏ i, a i) * det P`, so its valuation is no smaller than that of the
-    -- product.
-    _ ≤ addVal O (Q.1 * diagonal a * P.1).det := by simp [le_add_right]
+  by_cases h_det : M.det = 0
+  · simp [h_det]
+  obtain ⟨Q, P, d, rfl⟩ := exists_pid_diagonal_factors M h_det
+  let K := ker ((Q.val * diagonal d * P.val) • 1 : End O (n → QuotSpan p))
+  let T (i : n) := torsionBy O (QuotSpan p) (d i)
+  have h_coord (w : K) (i : n) : (P • (w : n → QuotSpan p)) i ∈ T i := by
+    have hw := LinearMap.mem_ker.1 w.property
+    have h_all : ∀ j, d j • (P.val • (w : n → QuotSpan p)) j = 0 := by
+      simpa [mul_smul, funext_iff, diagonal] using hw
+    exact (mem_torsionBy_iff _ _).2 (h_all i)
+  let g : K →ₗ[O] (∀ i, T i) :=
+    LinearMap.pi fun i ↦ ((LinearMap.proj i) ∘ₗ
+      (DistribMulAction.toLinearEquiv O (n → QuotSpan p) P).toLinearMap ∘ₗ K.subtype).codRestrict
+        (T i) fun w ↦ h_coord w i
+  have hg : Function.Injective g := by
+    intro x y h
+    apply Subtype.ext
+    apply (DistribMulAction.toLinearEquiv O (n → QuotSpan p) P).injective
+    exact funext fun i ↦ congrArg (fun v : ∀ i, T i ↦ (v i : QuotSpan p)) h
+  have h_len (i : n) : length O (T i) ≤ addVal O (d i) := by
+    obtain ⟨t, ht⟩ : ∃ t : QuotSpan p, T i = O ∙ t :=
+      (IsPrincipal.of_comap _ (span {p}).mkQ_surjective _).1
+    let t' : T i := ⟨t, by rw [ht]; exact subset_span (Set.mem_singleton t)⟩
+    let φ : QuotSpan (d i) →ₗ[O] T i :=
+      liftQSpanSingleton _ (toSpanSingleton O _ t')
+        (Subtype.ext ((mem_torsionBy_iff _ _).1 t'.property))
+    rw [← length_quot_span_eq_addVal]
+    apply length_le_of_surjective φ
+    intro x
+    obtain ⟨a, ha⟩ : ∃ a : O, a • t = (x : QuotSpan p) := by
+      simpa only [ht, Submodule.mem_span_singleton] using x.property
+    exact ⟨Submodule.Quotient.mk a, Subtype.ext ha⟩
+  calc length O K
+    _ ≤ length O (∀ i, T i) := length_le_of_injective g hg
+    _ ≤ ∑ i, addVal O (d i) := by
+      rw [length_pi_of_fintype]
+      exact Finset.sum_le_sum fun i _ ↦ h_len i
+    _ ≤ addVal O (Q.val * diagonal d * P.val).det := by
+      have h_unit (U : GL n O) : addVal O U.val.det = 0 :=
+        addVal_eq_zero_iff.2 ((Matrix.isUnit_iff_isUnit_det _).1 U.isUnit)
+      simp [h_unit, addVal_prod]
 
 /-- Let `O` be a discrete valuation ring, `B ≅ O/p` a cyclic `O`-module and `Z` an `O`-module of
 functions from `Γ` to `B`. If `n i • z (q i) = 0` for all `z ∈ Z`, and only `0` vanishes at all

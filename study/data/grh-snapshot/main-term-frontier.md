@@ -1,11 +1,11 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 5181、右 8418、共通 4720、極大 73（表示 50）
+閉包 左 5181、右 8410、共通 4720、極大 73（表示 50）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
 | `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.UpperBound.Kernels.JetConjugatesAndBounds | thm | 3 | 4 | 3468 |
 | `New.Parameters.omega_mem_raises_of_schurJet_le` | New.UpperBound.Kernels.ThetaLiftGauge | thm | 4 | 8 | 3429 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.Derivatives.Vacuum.StandardDataProducts | thm | 5 | 10 | 3105 |
-| `New.Parameters.norm_iota_periodFactor_eq_one` | New.Derivatives.Vacuum.TightFrames | thm | 5 | 7 | 1835 |
+| `New.Parameters.norm_iota_periodFactor_eq_one` | New.Derivatives.Vacuum.TightFrames | thm | 5 | 7 | 1827 |
 | `New.Data.hasWeight_liftChar` | New.Foundation.Fields.LevelAndTwists | thm | 2 | 5 | 1595 |
 | `New.Parameters.hasNormalForm_atRoot` | New.Derivatives.FormalGroup.ThetaProducts | thm | 5 | 6 | 1087 |
 | `New.Data.card_stdClasses_le_exp` | New.UpperBound.Size.Estimates | thm | 2 | 4 | 974 |

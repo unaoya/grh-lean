@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.ClassField.Places.KummerCyclicClasses
 public import Lib.ClassField.Places.Ideles
 public import Lib.GaloisRep.Hilbert90.UnitaryGroups
 

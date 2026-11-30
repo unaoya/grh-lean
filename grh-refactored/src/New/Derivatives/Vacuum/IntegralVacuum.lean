@@ -1,7 +1,7 @@
 module
 
 public import Lib.CM.FiniteLattices
-public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.Derivatives.Vacuum.TightFrames
 
 /-!

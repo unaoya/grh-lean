@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Combinatorics
 public import Lib.Shimura.HeckeTower.Model
-public import Lib.Shimura.Transfer.MarkedPairs
+public import Lib.Shimura.TraceFormula.MarkedPairs
 
 /-!
 # h-null Hecke elements and the Lefschetz formula as a sum over marked pairs

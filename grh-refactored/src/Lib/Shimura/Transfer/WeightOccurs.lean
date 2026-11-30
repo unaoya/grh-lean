@@ -6,7 +6,7 @@ public import Lib.Shimura.TraceFormula.DefiniteTrace
 public import Lib.Shimura.TraceFormula.MarkedDefiniteSums
 public import Lib.Shimura.TraceFormula.TestFunction
 public import Lib.Shimura.Transfer.Lefschetz
-public import Lib.GaloisRep.Main.Defs
+public import Lib.Adelic.Hecke.HeckePolynomialCoefficients
 
 /-!
 # Coefficient systems from weights and the degrees where Hecke eigensystems occur

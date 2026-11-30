@@ -2,9 +2,9 @@ module
 
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.Weil.MixedModel.AdelicInvolutions
-public import Lib.SiegelWeil.Tower.LineTerms
-public import Lib.Weil.MixedModel.Slices
-public import Lib.Weil.DualPair.MixedModel
+public import Lib.SiegelWeil.LineParabolics.LineTerms
+public import Lib.Weil.LineSlices.Slices
+public import Lib.Weil.DualPairIntegrals.MixedModel
 
 /-!
 # Zero terms of the mixed models of the Weil representation at the real places

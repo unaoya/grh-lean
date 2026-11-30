@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.Cohomology.Etale.Basic
 public import Lib.Adelic.AutomorphicForms.HeckePolynomials

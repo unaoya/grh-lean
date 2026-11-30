@@ -1,7 +1,7 @@
 module
 
 public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 
 /-!
 # Siegel sets and the Siegel–Weil formula in Weil's range

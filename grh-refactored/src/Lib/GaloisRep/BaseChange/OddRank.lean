@@ -2,7 +2,7 @@ module
 
 public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
 public import Lib.GaloisRep.Main.SplitCase
-public import Lib.GaloisRep.Main.QuadraticStep
+public import Lib.GaloisRep.QuadraticDescent.QuadraticStep
 
 /-!
 # Attached Galois representations in odd rank and their descent along weak base change

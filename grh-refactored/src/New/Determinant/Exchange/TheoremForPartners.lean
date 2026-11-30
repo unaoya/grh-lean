@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.OppositeSigns
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.Weil.DualPair.Flip
 public import New.Determinant.Exchange.RealVectors
@@ -248,7 +249,7 @@ lemma adjointIntegralPhase_spec (W : Space E n s) (V' : Space E b u)
   have h_neg (F : G E (-u) → ℂ) :
       ∫ h : G E (-u), F h ∂(flipSpace V').quotMeasure =
         ∫ h : G E u, F (G.neg h) ∂V'.quotMeasure :=
-    (isForm_neg_iff_and_integral_neg V' (flipSpace V') (neg_mem_flipSpace_Gamma_iff V')).2 F
+    (Space.isForm_neg_iff_and_integral_neg V' (flipSpace V') (neg_mem_flipSpace_Gamma_iff V')).2 F
   rw [conjugateRamifiedThetaIntegral, thetaIntegral, h_datum Φ Ψ hΨ hΦΨ, h_neg, ← integral_const_mul,
     ← integral_const_mul]
   congr with h
@@ -584,29 +585,10 @@ lemma ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero {μ : InfiniteP
   rw [h_eq z hz, zero_smul, Pi.zero_apply]
 
 omit [WeilData E] in
-/-- Let `V'` be a hermitian space over the CM field `E` of rank zero (`b` is empty), with signs `t`
-at the infinite places. The quotient of its adelic unitary group `G E t` by the rational points,
-with the measure `quotMeasure`, has volume `1`. -/
-lemma integral_one_quotMeasure_of_isEmpty {b : Type} [Fintype b] [DecidableEq b] [IsEmpty b] {t : b → ℤˣ} (V' : Space E b t) :
-    ∫ _ : G E t, (1 : ℂ) ∂V'.quotMeasure = 1 := by
-  -- The space is definite, so the volume is a class sum; the group is trivial, so there is one
-  -- class, with one automorphism.
-  obtain rfl : t = 1 := Subsingleton.elim t 1
-  have h_sub : Subsingleton (DoubleCoset.Quotient (V'.Γf : Set (Gf E b)) (stdLevel E b)) :=
-    Quotient.mk''_surjective.subsingleton
-  have h_class : Unique (DoubleCoset.Quotient (V'.Γf : Set (Gf E b)) (stdLevel E b)) :=
-    uniqueOfSubsingleton (DoubleCoset.mk V'.Γf (stdLevel E b) 1)
-  have h_left : V'.Γ.FixesLeft (fun _ : G E (1 : b → ℤˣ) ↦ (1 : ℂ)) := fun _ _ _ ↦ rfl
-  have h_level : stdLevel E b ≤ rightStabilizer fun _ : Gf E b ↦ (1 : ℂ) := fun _ _ _ ↦ rfl
-  rw [integral_quotMeasure_eq_classSum h_left (by simp) (stdLevel E b) h_level
-    continuous_const, classSum, finsum_unique, Nat.card_unique]
-  simp
-
-omit [WeilData E] in
 /-- The real volume of the trivial adelic unitary quotient is one. -/
 lemma quotMeasure_real_univ_eq_one_of_isEmpty {b : Type} [Fintype b] [DecidableEq b] [IsEmpty b]
     {t : b → ℤˣ} (V : Space E b t) : V.quotMeasure.real Set.univ = 1 := by
-  have h := integral_one_quotMeasure_of_isEmpty V
+  have h := V.integral_one_quotMeasure_of_isEmpty
   simpa [integral_const, Complex.real_smul] using congrArg Complex.re h
 
 /-- Non-vanishing: let `J = stdSpace E m` be the positive definite space of rank `2 k` and let

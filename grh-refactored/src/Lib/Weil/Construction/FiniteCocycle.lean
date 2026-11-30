@@ -2,7 +2,7 @@ module
 
 public import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.Weil.Construction.FiniteMultiplier
-public import Lib.Weil.Construction.WeilOperators
+public import Lib.Weil.HeisenbergRepresentation.WeilOperators
 
 /-!
 # The finite cocycle as a finite Gauss sum, and its triviality

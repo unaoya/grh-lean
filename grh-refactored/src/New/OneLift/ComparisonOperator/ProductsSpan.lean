@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.OneLift.ComparisonOperator.ThetaKernelEstimates
 public import New.OneLift.ComparisonOperator.ThreeExchanges
 

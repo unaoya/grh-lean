@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.UpperBound.Divisibility.ChainValuation
 public import New.UpperBound.Seesaw.Cut
 public import New.UpperBound.Seesaw.GoodDatum

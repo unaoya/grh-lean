@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.Construction.WeilData
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.Adelic.Adeles.LocalFactors

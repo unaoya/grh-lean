@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.DualPair.WeilAction
 public import Lib.Weil.DualPair.Flip
 
 /-!

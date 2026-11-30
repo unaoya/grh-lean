@@ -4,7 +4,7 @@ public import Lib.Weil.DualPair.AutomorphicFunctions
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.DualPair.KernelDecay
-public import Lib.Weil.DualPair.MixedModel
+public import Lib.Weil.DualPairIntegrals.MixedModel
 public import Lib.ClassField.Local.AdelesAtPlaces
 
 /-!

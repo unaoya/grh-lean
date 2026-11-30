@@ -1,6 +1,6 @@
 module
 
-public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.LocalGL.Shintani.LabelCharacters
 public import Lib.LocalGL.Green.TauFunctions
 
 /-!

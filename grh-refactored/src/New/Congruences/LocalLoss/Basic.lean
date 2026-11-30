@@ -1,5 +1,6 @@
 module
 
+public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Reduction.Data.AdmissibleData

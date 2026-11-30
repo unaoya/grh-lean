@@ -363,7 +363,7 @@ flowchart TD
 | `ζ` | Reduction.Data.FieldsAndPlaces:303 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
 | `instCMTypeE` | Reduction.Data.FieldsAndPlaces:306 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダごと：`Lib.CM.FormalGroup`（53）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（38）、`Lib.CM.Integrality`（18）、`Lib.ClassField.Places`（15）、`Lib.CM.Sigma`（15）、`Lib.Adelic.Adeles`（10）、`Lib.CM.GoodReduction`（3）、`Lib.General.Analysis`（2）
+Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダごと：`Lib.CM.FormalGroup`（40）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（38）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（15）、`Lib.ClassField.Places`（11）、`Lib.Adelic.FiniteAdeles`（10）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.Analysis`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -372,7 +372,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダ
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 6 |
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:463 | 4 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 4 |
+| `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 4 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 4 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
 | `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 3 |

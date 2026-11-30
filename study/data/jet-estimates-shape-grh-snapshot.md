@@ -10,7 +10,7 @@
 
 ### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize）
 
-- 閉包 5957：New 470、Lib 5487、その他 0
+- 閉包 5956：New 470、Lib 5486、その他 0
 - New の部分：辺 4125、高さ 38（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
 - 段ごとの幅（New）：0:1 1:50 2:90 3:74 4:80 5:60 6:53 7:34 8:16 9:9 10:3
 - New から Lib へ出る辺 4782（Lib の宣言 716、出口の New の宣言 362）
@@ -26,7 +26,7 @@
 
 ### `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility）
 
-- 閉包 3638：New 493、Lib 3145、その他 0
+- 閉包 3630：New 493、Lib 3137、その他 0
 - New の部分：辺 3244、高さ 43（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
 - 段ごとの幅（New）：0:1 1:21 2:52 3:80 4:106 5:101 6:65 7:31 8:22 9:9 10:5
 - New から Lib へ出る辺 2989（Lib の宣言 460、出口の New の宣言 367）
@@ -42,7 +42,7 @@
 
 ### `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained）
 
-- 閉包 4024：New 773、Lib 3251、その他 0
+- 閉包 4017：New 773、Lib 3244、その他 0
 - New の部分：辺 5736、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 13 段
 - 段ごとの幅（New）：0:1 1:28 2:63 3:93 4:140 5:134 6:120 7:79 8:48 9:31 10:16 11:11 12:7 13:2
 - New から Lib へ出る辺 3478（Lib の宣言 490、出口の New の宣言 473）

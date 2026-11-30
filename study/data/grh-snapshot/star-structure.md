@@ -4,9 +4,9 @@
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：10966
-- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1264
-- Lib を直接使う New の宣言：8809（80%）。Lib との境は下の端ではなく、全体に広がっている
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：10961
+- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1262
+- Lib を直接使う New の宣言：8804（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 67
 
 ## 2. 枝
@@ -17,25 +17,25 @@
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long` | C：整な形式は長い | 4387 | 25239 | 25043／601 | 68396／3356 | 66 |  | Adelic 17442、General 15507、PadicHodge 11270、ClassField 10050 |
-| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 987 | 4731 | 5065／425 | 4832／506 | 59 |  | General 1811、Adelic 1769、Weil 537、GLn 457 |
-| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1994 | 3649／208 | 8181／731 | 52 |  | Adelic 3139、Weil 2896、General 2019、GLn 55 |
-| `New.Data.enough_forms` | B：十分な形式 | 448 | 1157 | 3404／471 | 7273／476 | 59 |  | General 4266、Adelic 2124、DiscreteSeries 429、SiegelWeil 389 |
+| `New.Data.integral_forms_long` | C：整な形式は長い | 4382 | 25230 | 25043／601 | 68282／3354 | 66 |  | Adelic 17240、General 15470、PadicHodge 11267、ClassField 10182 |
+| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 987 | 4731 | 5065／425 | 4835／507 | 59 |  | General 1811、Adelic 1725、Weil 539、GLn 501 |
+| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1994 | 3649／208 | 8182／731 | 52 |  | Adelic 3141、Weil 2864、General 2019、GLn 85 |
+| `New.Data.enough_forms` | B：十分な形式 | 448 | 1157 | 3404／471 | 7273／476 | 59 |  | General 4266、Adelic 2116、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5080／310 | 40 |  | General 3892、DiscreteSeries 1020、Adelic 168 |
 | `New.Filling.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 433、DiscreteSeries 187、Adelic 9 |
 | `New.Data.besselSystem` |  | 168 | 583 | 655／205 | 2813／313 | 38 |  | General 1886、DiscreteSeries 846、Adelic 43、Weil 31 |
-| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1326／222 | 2638／279 | 50 |  | General 1269、Adelic 898、Weil 275、DiscreteSeries 164 |
+| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1326／222 | 2639／279 | 50 |  | General 1269、Adelic 894、Weil 273、DiscreteSeries 164 |
 | `New.Filling.nonempty_linkSplitting` |  | 74 | 132 | 718／171 | 1070／107 | 32 |  | General 852、Adelic 207、DiscreteSeries 11 |
 | `New.Parameters.hasNormalForm_atRoot` |  | 55 | 90 | 179／61 | 500／106 | 24 |  | General 306、CM 188、Adelic 6 |
-| `New.Data.instIsAdmissibleEFilling` |  | 53 | 101 | 1247／202 | 489／107 | 47 |  | General 280、Adelic 161、DiscreteSeries 19、GLn 14 |
+| `New.Data.instIsAdmissibleEFilling` |  | 53 | 101 | 1247／202 | 489／107 | 47 |  | General 280、Adelic 158、DiscreteSeries 19、GLn 17 |
 | `New.DiscreteSeries.IsSteep.stationaryMatrices_spec` |  | 52 | 141 | 76／18 | 34／12 | 8 |  | General 21、DiscreteSeries 13 |
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 43 |  | General 611、Adelic 57、DiscreteSeries 28 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 408／112 | 876／111 | 23 |  | General 725、DiscreteSeries 150、Base 1 |
 | `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／208 | 685／146 | 51 |  | General 424、Adelic 188、LocalGL 23、DiscreteSeries 20 |
-| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 40 | 56 | 1038／252 | 311／109 | 58 |  | Adelic 158、General 85、GLn 43、Weil 24 |
+| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 40 | 56 | 1038／252 | 311／109 | 58 |  | Adelic 150、General 85、GLn 51、Weil 24 |
 | `New.Filling.lintegral_classCutoff_eq_unipotentCovolume` |  | 38 | 103 | 244／48 | 686／105 | 30 |  | General 553、DiscreteSeries 50、Adelic 50、Shimura 31 |
-| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` |  | 36 | 72 | 297／60 | 390／114 | 40 |  | Weil 149、General 110、Adelic 82、CM 45 |
+| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` |  | 36 | 72 | 297／60 | 390／114 | 40 |  | Weil 148、General 111、Adelic 82、CM 45 |
 | `New.Data.besselAveragePoint_spec` |  | 32 | 45 | 299／131 | 576／129 | 37 |  | General 369、DiscreteSeries 154、Weil 25、Adelic 21 |
 | `New.Filling.pairDiscriminant_sq_le` |  | 30 | 58 | 252／78 | 372／44 | 36 |  | General 335、Adelic 36、Base 1 |
 | `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` |  | 27 | 54 | 270／84 | 598／76 | 24 |  | General 369、Adelic 119、SiegelWeil 81、DiscreteSeries 29 |
@@ -47,7 +47,7 @@
 | `New.Parameters.norm_jet_le_of_isVacuumCombination` |  | 20 | 20 | 178／46 | 370／156 | 40 |  | Weil 166、Adelic 109、General 80、ClassField 14 |
 | `New.Parameters.norm_jet_jetSeries_le_one` |  | 18 | 28 | 41／26 | 192／84 | 41 |  | CM 88、General 78、Adelic 11、ClassField 8 |
 | `New.Filling.isBoxPartitionOfUnity_reducedIndicator` |  | 17 | 24 | 126／62 | 263／79 | 27 |  | General 209、Adelic 35、DiscreteSeries 19 |
-| `New.Data.IsChainDatum.expandedChainDatum_spec` |  | 16 | 23 | 377／121 | 145／49 | 45 |  | General 55、Weil 55、Adelic 34、GLn 1 |
+| `New.Data.IsChainDatum.expandedChainDatum_spec` |  | 16 | 23 | 377／121 | 145／49 | 45 |  | General 55、Weil 55、Adelic 33、GLn 2 |
 | `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` |  | 15 | 19 | 127／55 | 338／80 | 17 |  | General 245、DiscreteSeries 92、Adelic 1 |
 | `New.Parameters.exists_isJetConjugation` |  | 15 | 17 | 180／47 | 206／85 | 34 |  | Weil 106、Adelic 40、General 36、CM 24 |
 | `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` |  | 14 | 15 | 201／84 | 265／56 | 33 |  | General 229、Adelic 30、DiscreteSeries 6 |
@@ -147,15 +147,15 @@
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 109 |  | Adelic 203、Weil 179、General 121 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 109 |  | Adelic 202、Weil 182、General 121 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・ | 100 |  | Adelic 87、General 74、ClassField 42 |
 | C：整な形式は長い・B：十分な形式・ | 95 |  | General 973、Adelic 303、DiscreteSeries 121 |
-| A：短い形式（指数）・B：十分な形式・A：短い形式（張る） | 82 |  | Adelic 240、General 231、GLn 20 |
+| A：短い形式（指数）・B：十分な形式・A：短い形式（張る） | 82 |  | General 231、Adelic 225、GLn 35 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・ | 77 |  | General 20 |
 | C：整な形式は長い・B：十分な形式・・・・・・ | 73 |  | General 395、Adelic 134 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・ | 63 |  | General 547、Adelic 39、DiscreteSeries 3 |
 | C：整な形式は長い・B：十分な形式・・・・ | 62 |  | General 860、DiscreteSeries 134、Adelic 121 |
-| C：整な形式は長い・A：短い形式（指数） | 61 |  | Adelic 217、General 173、Weil 86 |
+| C：整な形式は長い・A：短い形式（指数） | 61 |  | Adelic 215、General 173、Weil 86 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・ | 58 |  | General 90、Adelic 36 |
 | C：整な形式は長い・B：十分な形式・・・ | 53 |  | General 649、Adelic 52、DiscreteSeries 35 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・ | 51 |  | General 12、Adelic 8、DiscreteSeries 6 |
@@ -163,25 +163,25 @@
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・・ | 47 |  | General 620、DiscreteSeries 47、Base 1 |
 | C：整な形式は長い・A：短い形式（指数）・ | 46 |  | General 183、CM 93、ClassField 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・ | 46 |  | General 756、DiscreteSeries 198、Base 2 |
-| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・A：短い形式（張る） | 45 |  | General 530、Adelic 313、Weil 100 |
+| C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・A：短い形式（張る） | 45 |  | General 530、Adelic 313、Weil 98 |
 | C：整な形式は長い・B：十分な形式・・・・ | 44 |  | General 383、Adelic 31、DiscreteSeries 17 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・ | 44 |  | General 677、DiscreteSeries 114、Adelic 3 |
 | C：整な形式は長い・B：十分な形式・・ | 44 |  | General 691、Adelic 204、SiegelWeil 146 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・ | 43 |  | General 77、DiscreteSeries 5 |
-| C：整な形式は長い・A：短い形式（張る） | 42 |  | Adelic 216、General 150、GLn 82 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・ | 41 |  | Weil 234、General 162、CM 86 |
+| C：整な形式は長い・A：短い形式（張る） | 42 |  | Adelic 212、General 150、GLn 86 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・ | 41 |  | Weil 229、General 167、CM 86 |
 | C：整な形式は長い・B：十分な形式・・・・・・・ | 41 |  | General 325、DiscreteSeries 33、Adelic 24 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・ | 41 |  | General 506、Adelic 11 |
-| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る） | 41 |  | Adelic 314、General 102、Weil 49 |
-| A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・ | 40 |  | Weil 67、Adelic 65、General 54 |
+| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る） | 41 |  | Adelic 307、General 102、Weil 49 |
+| A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・ | 40 |  | Weil 67、Adelic 63、General 54 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・ | 38 |  | General 52、Adelic 6 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る） | 38 |  | Adelic 91、General 80、Weil 15 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・・ | 37 |  | General 515、DiscreteSeries 177、Weil 26 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・・・ | 36 |  | General 292、DiscreteSeries 4 |
-| A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 36 |  | Adelic 240、General 112、Weil 23 |
+| A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 36 |  | Adelic 234、General 112、Weil 23 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・・ | 35 |  | General 379、Adelic 16、DiscreteSeries 1 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・・A：短い形式（張る）・・・・・・・・ | 34 |  | General 36、ClassField 21 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・・・・・・ | 33 |  | General 68、Adelic 25、ClassField 14 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・・・・・・ | 33 |  | General 68、Adelic 25、ClassField 16 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 30 |  | General 114、GLn 59、DiscreteSeries 37 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・A：短い形式（張る） | 29 |  | General 273、Adelic 116、DiscreteSeries 56 |
 | C：整な形式は長い・B：十分な形式・・・・・・・ | 28 |  | General 272、Adelic 28、DiscreteSeries 1 |
@@ -204,15 +204,15 @@
 | C：整な形式は長い・B：十分な形式・・・・・・・・・・・ | 15 |  | General 156、Adelic 55、DiscreteSeries 8 |
 | C：整な形式は長い・B：十分な形式・・・ | 14 |  | General 188、Adelic 53、SiegelWeil 43 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・・A：短い形式（張る）・・・・・・・・ | 14 |  | General 76、DiscreteSeries 20 |
-| A：短い形式（指数）・A：短い形式（張る）・ | 13 |  | General 28、Weil 21、Adelic 18 |
-| A：短い形式（指数）・A：短い形式（張る） | 13 |  | Adelic 45、General 23、Weil 13 |
+| A：短い形式（指数）・A：短い形式（張る）・ | 13 |  | General 28、Weil 21、Adelic 17 |
+| A：短い形式（指数）・A：短い形式（張る） | 13 |  | Adelic 42、General 23、Weil 13 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・ | 12 |  | General 88、Adelic 24、DiscreteSeries 2 |
 | C：整な形式は長い・B：十分な形式・・・・・ | 12 |  | General 151、Adelic 21、DiscreteSeries 10 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・・・ | 11 |  | General 22、Adelic 15、Weil 4 |
 | C：整な形式は長い・B：十分な形式・・・・ | 11 |  | General 124、Adelic 27 |
 | C：整な形式は長い・A：短い形式（張る）・ | 11 |  | Weil 40、Adelic 28、General 9 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・・ | 11 |  | General 24 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る） | 11 |  | Adelic 119、General 47、Weil 26 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る） | 11 |  | Adelic 112、General 47、Weil 26 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・・・・ | 10 |  | General 101、Adelic 36、DiscreteSeries 3 |
 | C：整な形式は長い・B：十分な形式・・・・・ | 10 |  | General 119、Adelic 29、DiscreteSeries 1 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・ | 10 |  | General 14、ClassField 2 |
@@ -224,7 +224,7 @@
 | C：整な形式は長い・B：十分な形式・・・・・・・・・ | 9 |  | General 42、Adelic 25 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・A：短い形式（張る）・ | 9 |  | General 115、DiscreteSeries 24 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・・ | 9 |  | General 66、DiscreteSeries 14 |
-| A：短い形式（指数）・B：十分な形式 | 9 |  | Adelic 114、General 59、GLn 14 |
+| A：短い形式（指数）・B：十分な形式 | 9 |  | Adelic 108、General 59、GLn 20 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・ | 9 |  | DiscreteSeries 7 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・・・・ | 8 |  | Weil 42、Adelic 21、General 20 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・・A：短い形式（張る）・・・・・・・・・ | 8 |  | General 54、DiscreteSeries 10 |
@@ -238,12 +238,12 @@
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・ | 6 |  | General 1 |
 | A：短い形式（張る） | 6 |  | General 3 |
 | C：整な形式は長い・B：十分な形式・・・・ | 6 |  | General 85、Adelic 27、SiegelWeil 16 |
-| C：整な形式は長い・B：十分な形式・・ | 6 |  | Adelic 55、General 48、GLn 3 |
+| C：整な形式は長い・B：十分な形式・・ | 6 |  | Adelic 52、General 48、GLn 6 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・・・・・ | 6 |  | General 80、DiscreteSeries 6 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・A：短い形式（張る） | 6 |  | CM 3、General 1 |
 | C：整な形式は長い・A：短い形式（指数）・・・ | 6 |  | General 18、Adelic 9、CM 3 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・A：短い形式（張る） | 6 |  | General 45、DiscreteSeries 12 |
-| C：整な形式は長い・A：短い形式（指数）・ | 6 |  | General 29、Weil 16、Adelic 14 |
+| C：整な形式は長い・A：短い形式（指数）・ | 6 |  | General 29、Weil 17、Adelic 14 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・A：短い形式（張る）・・・・・・ | 5 |  | General 47、DiscreteSeries 1 |
 | C：整な形式は長い・B：十分な形式・・・・・・ | 5 |  | General 40、Adelic 12、DiscreteSeries 5 |
 | C：整な形式は長い・B：十分な形式・・・ | 5 |  | General 48、Adelic 7 |
@@ -271,7 +271,7 @@
 | C：整な形式は長い・B：十分な形式・・・・・ | 2 |  | General 25、Adelic 2 |
 | C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る）・ | 2 |  | General 9、Adelic 6、Weil 4 |
 | C：整な形式は長い・A：短い形式（指数）・B：十分な形式・・・・・・・・A：短い形式（張る）・・・・・・・・ | 2 |  | General 17、Adelic 13 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 11、General 4、GLn 1 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・A：短い形式（張る）・ | 2 |  | Adelic 10、General 4、GLn 2 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・・ | 2 |  | General 16、Adelic 3 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・・ | 2 |  | Adelic 7、General 6 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・・A：短い形式（張る） | 2 |  | General 18、Adelic 9 |
@@ -426,7 +426,7 @@
 
 各行は、その枝の中で支配する宣言が 10 以上のもの。数は支配する New の宣言の数（自身を含む）。主張は docstring の先頭。
 
-### C：整な形式は長い：`New.Data.integral_forms_long`（4387）
+### C：整な形式は長い：`New.Data.integral_forms_long`（4382）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
@@ -455,7 +455,7 @@
 | 1 | `New.Data.fitsParams_descentPair` | 11 | UpperBound.Objects.Rows | The doubled parameter 2ς = `D.paramW` on W_j fits the j-th descent pair (W_j, V_j), that is: * it corresponds to the doubled parameter `paramV` on V_j; * at every infinite place, `numbering c` is the position, counted fr… |
 | 2 | `New.Data.paramsCorrespond_descentPair` | 10 | UpperBound.Objects.Rows | Let `ϑ` be a tame character and 1 ≤ j ≤ m. The doubled parameter 2ς = `D.paramW` on W_j (signs `D.signsW j`) and the doubled parameter `paramV` of the j-th descent pair `D.descentPair ϑ j` on V_j (all signs +) correspond… |
 
-頂点の直下のうち、支配する宣言が 10 未満のもの：218 個（計 257 宣言）。
+頂点の直下のうち、支配する宣言が 10 未満のもの：215 個（計 252 宣言）。
 
 ### A：短い形式（指数）：`New.Data.indexLe_normalizedPoincare`（987）
 

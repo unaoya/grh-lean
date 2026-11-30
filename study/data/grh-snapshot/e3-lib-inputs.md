@@ -3,13 +3,13 @@
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
 | 勘定 | 156 | 99 | `Lib.General.Algebra`（49）、`Lib.CM.FormalGroup`（29）、`Lib.General.NumberTheory`（11）、`Lib.GLn.SchurModule`（7）、`Lib.Adelic.Hecke`（2）、`Lib.Weil.Construction`（1） |
-| 正規形を持つこと | 3054 | 3051 | `Lib.Weil.Construction`（483）、`Lib.ClassField.Places`（283）、`Lib.Adelic.Adeles`（264）、`Lib.Weil.MixedModel`（181）、`Lib.CM.Integrality`（154）、`Lib.CM.Sigma`（152）、`Lib.ClassField.GaloisCohomology`（148）、`Lib.CM.FormalGroup`（130）、`Lib.General.NumberTheory`（126）、`Lib.Adelic.Unitary`（118） |
+| 正規形を持つこと | 3054 | 3051 | `Lib.Weil.Construction`（365）、`Lib.CM.Integrality`（258）、`Lib.ClassField.Places`（257）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.Weil.MixedModel`（171）、`Lib.CM.Sigma`（152）、`Lib.Adelic.Unitary`（144）、`Lib.General.NumberTheory`（127）、`Lib.Weil.HeisenbergRepresentation`（123）、`Lib.ClassField.GaloisCohomology`（120） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 |
 |---|---:|---:|---:|
-| `Space.vacElem_apply_eq_prod_lineTheta` | Lib.Weil.Construction.CanonicalTheta | 1934 | `intVacuum_finVec_eq_prod` |
+| `Space.vacElem_apply_eq_prod_lineTheta` | Lib.Weil.ThetaFunctionals.CanonicalTheta | 1934 | `intVacuum_finVec_eq_prod` |
 | `Space.thetaFourierReconstruction_spec` | Lib.Weil.Construction.FourierInversion | 1205 | `exists_isResolutionProduct_of_fourierRepresentatives` |
 | `Space.weilFourierCoefficient_spec` | Lib.Weil.Construction.FourierInversion | 1198 | `exists_intVacuum_eq_sum_of_fourierRepresentatives`、`exists_smul_vac_eq_sum_of_fourierRepresentatives` |
 | `Cohomology.upsilon_atUniformizer_eq_neg_one` | Lib.ClassField.Global.CMSplittingCharacters | 1009 | `instWeilDataE` |
@@ -21,7 +21,7 @@
 | `Space.jetSeries_apply` | Lib.Weil.Construction.ThetaJets | 943 | `jetSeries_mul_eq_rescale` |
 | `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.Construction.ThetaDictionary | 938 | `exists_isVacuumExpansion`、`exists_isThetaProduct_cmCurve_and_vacuumExpansion` |
 | `entireTheta_translate_finiteImage` | Lib.Weil.Construction.ThetaJets | 937 | `exists_isResolutionProduct_of_fourierRepresentatives` |
-| `Space.entireTheta_eq_integral` | Lib.Weil.MixedModel.RealTheta | 937 | `taylor_line_eq_subst_jetSeries` |
+| `Space.entireTheta_eq_integral` | Lib.Weil.Construction.RealThetaFunctions | 937 | `taylor_line_eq_subst_jetSeries` |
 | `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.Construction.FourierInversion | 936 | `vacuumBounds_of_fourierExpansion` |
 | `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.Construction.FourierInversion | 931 | `vacuumBounds_of_fourierExpansion` |
 

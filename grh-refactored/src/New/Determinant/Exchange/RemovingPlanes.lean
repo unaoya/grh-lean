@@ -12,9 +12,6 @@ any number of planes there is a space with an adapted splitting over a given spa
 
 ## Main definitions and results
 
-* `New.Exchange.isForm_neg_iff_and_integral_neg`: passing to the opposite signs (`G.neg`, the
-  identity on matrices) preserves forms of a given type and integrals over the quotient, if it
-  matches the rational points of the two spaces.
 * `New.Exchange.exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs`: triples of spaces with the same signs
   have the same integrals `ramifiedThetaIntegral` and `conjugateRamifiedThetaIntegral`, up to one translation and numbers of
   modulus one.
@@ -57,50 +54,6 @@ open Matrix MeasureTheory Space G
 
 variable {E : Type} [Field E] [CMType E] {n a : Type} [Fintype n] [DecidableEq n]
   [Fintype a] [DecidableEq a] {s : n → ℤˣ} {t : a → ℤˣ}
-
-attribute [mk_iff] IsForm Space.IsAutomorphic
-
-/-- `G.neg` carries the rational points of `W` onto those of the opposite space `W.neg`, whose point
-is a scalar multiple of that of `W`. -/
-lemma neg_mem_neg_Gamma_iff [WeilData E]
-    (W : Space E n s) (g : G E s) : G.neg g ∈ W.neg.Γ ↔ g ∈ W.Γ := by
-  simp [Space.neg, Space.mem_Gamma_iff_range]
-
-/-- Let `W` and `S` be Hermitian spaces with opposite signs `s`, `-s`, and let `G.neg` carry the
-rational points `W.Γ` onto `S.Γ`. Let `typeKernel l s` be the product over the infinite places `w`
-of the discrete series kernels with doubled parameters `l w`. Then `F` is a form of type
-`typeKernel l (-s)` on `S` if and only if its pull-back along `G.neg` is a form of type
-`typeKernel l s` on `W`, and integrals over the two quotients agree under this pull-back. -/
-lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
-    (hΓ : ∀ g : G E s, G.neg g ∈ S.Γ ↔ g ∈ W.Γ) :
-    -- (a) forms correspond under `G.neg`
-    (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ),
-      W.IsForm (typeKernel l s) (fun g : G E s ↦ F (G.neg g)) ↔ S.IsForm (typeKernel l (-s)) F) ∧
-    -- (b) so do the measures on the quotients
-    ∀ F : G E (-s) → ℂ,
-      ∫ g : G E (-s), F g ∂S.quotMeasure = ∫ g : G E s, F (G.neg g) ∂W.quotMeasure := by
-  -- `U (signMatrix (-s))` is the same subgroup as `U (signMatrix s)`, with the same Haar measure.
-  have h_group : U (signMatrix s : Matrix n n ℂ) = U (signMatrix (-s)) := by simp [U]
-  -- This is stated for any proof `h_mem` that the subgroups agree, as that proof changes below.
-  have h_haar (h_mem : ∀ g : GL n ℂ, g ∈ U (signMatrix s) ↔ g ∈ U (signMatrix (-s))) :
-      MeasurePreserving (Equiv.subtypeEquivRight h_mem : USign s ≃ USign (-s)) :=
-    measurePreserving_haarU 1 1 (-1) _ (by simp) (by simp)
-  -- Both claims hold by definition once the subgroup and its measure are identified. To see this,
-  -- unfold the notions that mention `s` until it enters only through these two and the relation
-  -- `s i = s j`, which is the same for `-s`. Some occurrences are in types, so `delta` is used.
-  simp_rw [isForm_iff, isAutomorphic_iff, quotMeasure]
-  generalize W.Γ = Γ' at *
-  delta HasLevel realConv typeKernel dsKernel formalDegree dsCoeff blockDiagPart flenstedJensen
-    kTypeNormSq lowestKType haarK maxCompactU G.neg USign G GInf measureSpaceU at *
-  simp_rw [Pi.neg_apply, neg_inj]
-  -- The group occurs in types, so it is made a variable `H` (with the instance proofs about it)
-  -- before it is replaced by the group for `-s`; then `G.neg` is the identity.
-  generalize_proofs at *
-  generalize U (signMatrix s) = H, haarU (signMatrix s) = μ' at *
-  subst h_group
-  obtain rfl : S.Γ = Γ' := Subgroup.ext hΓ
-  obtain rfl : μ' = haarU (signMatrix (-s)) := Measure.map_id.symm.trans (h_haar (by simp)).map_eq
-  exact ⟨fun _ _ ↦ Iff.rfl, fun _ ↦ rfl⟩
 
 /-- Let the points `W.x`, `W₁.x` differ by a rational matrix `c` on the left and an adelic unitary
 element `k` on the right, and likewise those of `V` and `V₁` by `c'` and `k'`. Then the rational

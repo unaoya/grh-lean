@@ -1,22 +1,17 @@
 module
 
-public import Lib.ClassField.Global.ExistenceTheorem
-public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.PadicHodge.HeckeAvatars.Characters
+public import Lib.GaloisRep.Main.GoodReductionCriterion
 public import Lib.General.NumberTheory.PadicLimitsValuation
 
 /-!
-# p-adic avatars of Hecke characters and local conditions for twists and characters
+# Local conditions for p-adic twists and characters
 
-The file constructs the `p`-adic avatar of an algebraic Hecke character of a totally complex field
-`K`. This is a continuous character of the absolute Galois group `Γ`, defined after fixing
-`ι : ℂ ≃ ℚ̄_p`. The file then studies local conditions on a Galois representation `r` at a place `A`
-of `Ω`: finite type, good, Hodge–Tate jumps, and polynomials killing an element.
+The file studies finite type, good reduction, Hodge–Tate jumps and the polynomials that
+kill local Galois elements for a representation `r` and its twist `r ⊗ χ`.
 
 ## Main definitions and results
 
-* `New.AlgHeckeChar.avatar`: the continuous character of `Γ` obtained from an algebraic Hecke
-  character `(θ, n)` by correcting `ι ∘ θ` at the places above `p`. It is multiplicative in
-  `(θ, n)`.
 * `New.GaloisRep.localConditions_twist`: how the local conditions `New.GaloisRep.IsFiniteTypeAt`
   (finite type), `New.GaloisRep.IsGoodAt` (unramified, or crystalline above `ℓ`),
   `New.GaloisRep.JumpsRelAt` (Hodge–Tate jumps) and `New.GaloisRep.PolyKillsAt` (a polynomial kills
@@ -63,129 +58,7 @@ See also `Lib.ClassField.Avatar.LocalGlobalCompatibility` and
 `Lib.PadicHodge.Crystalline.Regularity`.
 -/
 
-/-!
-## p-adic avatars of algebraic Hecke characters
-
-Let `K` be a totally complex number field with absolute Galois group `Γ`, and fix `ι : ℂ ≃ ℚ̄_p`. An
-algebraic Hecke character (`New.AlgHeckeChar`) is a pair `(θ, n)`: a character of the finite ideles
-with open kernel (`θ.character` in the code) and integers `n σ` (`θ.infinityType σ`), with
-`θ x = ∏ σ, σ x ^ (-n σ)` on `Kˣ`. Correcting `ι ∘ θ` at the places above `p` gives a character that
-is trivial on `Kˣ`, so it comes from `Γ` by `New.artinMapLiftOfPrincipal`.
--/
-
 @[expose] public section
-
-namespace New
-
-open NumberField Subgroup Finset
-
-variable {K : Type} [Field K] [EmbeddedNumberField K] {p : ℕ} [Fact p.Prime] [PadicIso p]
-  [IsTotallyComplex K] (θ : AlgHeckeChar K)
-
-/-- There is a homomorphism `av` from algebraic Hecke characters `(θ, n)` to characters of `Γ` with
-values in `ℚ̄_pˣ` such that (a) `av θ` is continuous and (b) if `g` maps to the Artin symbol of the
-finite idele `x`, then `av θ g = ι (θ x) * ∏ σ, (ι σ x) ^ n σ`. Here `Γ = Gal(Ω/K)` with `Ω` an
-algebraic closure of `K`, and `ι` is the fixed isomorphism `ιℓ : ℂ ≃ ℚ̄_p`, `θ x` is
-`θ.character x`, `n σ` is `θ.infinityType σ`, and `ι σ x` (written with `adeleExtension`) is the
-image of the component of `x` at the prime induced by `ι ∘ σ`.
-
-A case of Weil's construction of Galois characters attached to algebraic Hecke characters, for `K`
-totally complex. -/
-lemma exists_avatar :
-    ∃ av : AlgHeckeChar K →* Gal(Ω/K) →* (PadicAlgCl p)ˣ, ∀ θ : AlgHeckeChar K,
-      -- (a) the avatar is continuous
-      Continuous (av θ) ∧
-      -- (b) its value on the Artin symbol of an idele `x`
-      ∀ (x : (𝔸f K)ˣ) (g : Gal(Ω/K)), artinMap Gal(Ω/K) x = ⟦g⟧ →
-        (av θ g).val = ιℓ (θ.character x) *
-          ∏ σ : K →+* ℂ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.infinityType σ := by
-  -- The right-hand side `ψ θ` is a continuous character of the ideles, trivial on `Kˣ`, so it
-  -- factors through the Artin map by `artinMapLiftOfPrincipal`.
-  let ψ (θ : AlgHeckeChar K) : (𝔸f K)ˣ →* (PadicAlgCl p)ˣ :=
-    (Units.map ιℓ).comp θ.character * ∏ σ : K →+* ℂ,
-      Units.map (adeleExtension (ιℓ.toRingHom.comp σ)).toMonoidHom ^ θ.infinityType σ
-  have hψ_cont (θ : AlgHeckeChar K) : Continuous (ψ θ) := by
-    -- `θ` has open kernel, and the embeddings `adeleExtension` are continuous.
-    refine .mul (.of_isOpen_ker _ (isOpen_mono (fun x hx ↦ ?_) θ.property.1)) ?_
-    · simp [MonoidHom.mem_ker.1 hx]
-    · simp only [MonoidHom.coe_finsetProd, Finset.prod_fn]
-      exact continuous_finsetProd _ fun σ _ ↦ (continuous_adeleExtension _).units_map.zpow _
-  have hψ_rat (θ : AlgHeckeChar K) (x : Kˣ) : ψ θ (principalIdele x) = 1 := by
-    -- `θ x = ∏ σ, σ x ^ (-n σ)` cancels the product.
-    have h_rat : (θ.character (principalIdele x)).val = ∏ σ : K →+* ℂ, σ x ^ (-θ.infinityType σ) :=
-      θ.property.2 x
-    simp [ψ, Units.ext_iff, h_rat, prod_eq_zero_iff, zpow_ne_zero]
-  let μ (θ : AlgHeckeChar K) := artinMapLiftOfPrincipal Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)
-  have hμ_cont (θ : AlgHeckeChar K) :=
-    (artinMapLiftOfPrincipal_spec Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)).1
-  have hμ (θ : AlgHeckeChar K) (x : (𝔸f K)ˣ) (g : Gal(Ω/K))
-      (hg : artinMap Gal(Ω/K) x = g) : μ θ g = ψ θ x :=
-    (artinMapLiftOfPrincipal_spec Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)).2 x g hg
-  -- The Artin map is onto, so `μ θ` is determined by `ψ θ`, which is multiplicative in `θ`.
-  have hμ_mul (θ θ' : AlgHeckeChar K) : μ (θ * θ') = μ θ * μ θ' := by
-    ext g : 1
-    obtain ⟨x, hx⟩ := artinMap_surjective Gal(Ω/K) ⟦g⟧
-    have hψ_mul : ψ (θ * θ') x = ψ θ x * ψ θ' x := by
-      simp [ψ, AlgHeckeChar.character, AlgHeckeChar.infinityType, zpow_add, prod_mul_distrib,
-        mul_mul_mul_comm]
-    rw [MonoidHom.mul_apply, hμ _ x g hx, hμ θ x g hx, hμ θ' x g hx, hψ_mul]
-  exact ⟨.mk' μ hμ_mul, fun θ ↦ ⟨hμ_cont θ, fun x g hg ↦ by simp [ψ, hμ θ x g hg]⟩⟩
-
-namespace AlgHeckeChar
-
-/-- The p-adic avatar: a chosen homomorphism sending the algebraic Hecke character (θ, n) to the
-continuous character μ of Γ with μ(Art x) = ι(θ(x)) ∏_σ (ισ)(x)^{n_σ}. Here ι is `ιℓ` and (ισ)(x) is
-the image under ισ of the component of x at the prime induced by ισ. Its defining properties are
-`continuous_avatar` and `avatar_apply_of_artinMap_eq`. -/
-noncomputable def avatar : AlgHeckeChar K →* Gal(Ω/K) →* (PadicAlgCl p)ˣ :=
-  (exists_avatar (K := K)).choose
-
-/-- Let `θ` be an algebraic Hecke character of the totally complex number field `K`, with infinity
-type `n`. Its `p`-adic avatar `avatar θ` is the Galois character `μ` with
-`μ(Art x) = ι(θ(x)) ∏_σ (ισ)(x)^{n_σ}`, where `ι` is the chosen isomorphism `ℂ ≅ ℚ̄_p`. This lemma
-states that `avatar θ` is continuous. -/
-@[fun_prop]
-lemma continuous_avatar : Continuous (avatar θ) :=
-  (exists_avatar.choose_spec θ).1
-
-/-- The defining formula of the avatar of `(θ, n)`. If the class of `g` is the Artin symbol of the
-finite idele `x`, then `avatar θ g = ι (θ x) * ∏ σ, (ι σ x) ^ n σ`. Here `ι` is `ιℓ : ℂ ≃ ℚ̄_p`,
-`θ x` and `n σ` are `θ.character x` and `θ.infinityType σ`, and `ι σ x`, written with
-`adeleExtension`, is the image under `ι ∘ σ` of the component of `x` at the prime induced by
-`ι ∘ σ`. -/
-lemma avatar_apply_of_artinMap_eq {x : (𝔸f K)ˣ} {g : Gal(Ω/K)} (hg : artinMap Gal(Ω/K) x = ⟦g⟧) :
-    (avatar θ g).val = ιℓ (θ.character x) *
-      ∏ σ : K →+* ℂ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.infinityType σ :=
-  (exists_avatar.choose_spec θ).2 x g hg
-
-/-- Let `A` lie over the place `v`, and suppose that `v ∤ p`, or that the exponent
-`n σ = θ.infinityType σ` is zero for every `σ` such that `ι ∘ σ` induces `v`. If `g` lies in the
-decomposition group of `A` and its class is the local Artin symbol of `x` at `v`, then the avatar of
-`(θ, n)` takes at `g` the value `ι (θ x)`, where `x` is viewed as the idele `locIdele v x` supported
-at `v`. -/
-lemma avatar_localArtin {A : ValuationSubring Ω} {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)}
-    (hA : IsPlaceOver A v)
-    (hv : ↑p ∉ v.asIdeal ∨ ∀ σ : K →+* ℂ, inducedPrime σ = v → θ.infinityType σ = 0)
-    {x : (v.adicCompletion K)ˣ} {g : decompGroup Gal(Ω/K) A}
-    (hg : localArtin Gal(Ω/K) A v x = ⟦g⟧) :
-    (avatar θ g).val = ιℓ (θ.character (locIdele v x)) := by
-  -- The global Artin symbol of `locIdele v x` is the local symbol of `x`.
-  have h_artin : artinMap Gal(Ω/K) (locIdele v x) = ⟦g.val⟧ := by
-    simp [hA.artinAt_eq_of_localArtin_eq hg]
-  -- Each factor of the product in `avatar_apply_of_artinMap_eq` is `1`.
-  have h_factor (σ : K →+* ℂ) :
-      adeleExtension (ιℓ.toRingHom.comp σ) (locIdele v x) ^ θ.infinityType σ = 1 := by
-    rcases eq_or_ne (inducedPrime σ) v with rfl | hσ
-    · -- The place induced by `σ` lies above `p`, so the exponent is zero.
-      rw [hv.resolve_left (not_not.2 (natCast_mem_placeOfEmb _)) σ rfl, zpow_zero]
-    · -- At the place induced by `σ` the idele has component `1`.
-      -- (Without excluding the last simp lemma `adeleExtension` does not unfold.)
-      simp [adeleExtension, locIdele_apply_of_ne hσ, -RingEquiv.toRingHom_eq_coe]
-  rw [θ.avatar_apply_of_artinMap_eq h_artin, prod_eq_one fun σ _ ↦ h_factor σ, mul_one]
-
-end AlgHeckeChar
-
-end New
 
 /-!
 ## Local conditions at a place and closure properties of killing polynomials
@@ -250,33 +123,6 @@ lemma PolyKillsAt.of_dvd {s : Gal(Ω/E)} {P Q : (PadicAlgCl ℓ)[X]} (hP : PolyK
   -- `linearFrob` commutes with the coefficients, so evaluation at it is multiplicative.
   refine ⟨h_pcr, ?_⟩
   rw [eval₂_mul_noncomm _ _ fun _ ↦ commute_coeffEnd_linearFrob h_pcr hk _, h_kill, zero_mul]
-
-/-- At a place `A`, `r` is good (unramified away from `ℓ`, crystalline above `ℓ`) exactly when it is
-of finite type (trivial on inertia near `1` away from `ℓ`, potentially crystalline above `ℓ`) and
-`X - 1` kills every element of inertia.
-
-A case of the Weil–Deligne criterion for unramified, resp. crystalline, representations (Fontaine;
-Brinon–Conrad). Here finite type replaces vanishing monodromy, and `X - 1` killing each inertial
-element replaces trivial inertia action. -/
-lemma isGoodAt_iff : IsGoodAt r A ↔
-    IsFiniteTypeAt r A ∧ ∀ s ∈ inertiaGroup Gal(Ω/E) A, PolyKillsAt r A s (X - 1) := by
-  refine ⟨fun ⟨h_unr, h_crys⟩ ↦ ?_, fun ⟨h_fin, h_kill⟩ ↦ ?_⟩
-  · refine ⟨⟨fun hℓ ↦ .of_forall (h_unr hℓ), h_crys.isPotentiallyCrystalline⟩, fun s hs ↦ ?_⟩
-    refine ⟨fun hℓ ↦ by simp [h_unr hℓ s hs], fun {L} hsD k hk ↦
-      ⟨h_crys.isPotentiallyCrystalline, ?_⟩⟩
-    -- An element of inertia has degree `0`, where `linearFrob` is the identity on a crystalline
-    -- `r`.
-    have h_pow : ℓ ^ 0 = ℓ ^ k := hk.eq_pow_of_isFrob (isWeilPair_zero_iff.2 hs)
-    obtain rfl : 0 = k := (ℓ.pow_right_inj Fact.out).1 h_pow
-    have h_frob : linearFrob (decompRep r A) ⟨s, hsD⟩ 0 = 1 := h_crys.linearFrob_eq_one hk
-    simp [h_frob]
-  · refine ⟨fun hℓ s hs ↦ ?_, h_fin.2.isCrystalline_of_inertia_fixes fun s hs ↦ ?_⟩
-    · have h_eval : aeval (r s).val (X - 1 : (PadicAlgCl ℓ)[X]) = 0 := (h_kill s hs).1 hℓ
-      exact Units.ext (by simpa [sub_eq_zero] using h_eval)
-    · -- Descent: a potentially crystalline `r` with `linearFrob = 1` on inertia is crystalline.
-      obtain ⟨-, h_eval⟩ : IsKilledBy (decompRep r A) s 0 (X - 1) :=
-        (h_kill _ (isWeilPair_zero_iff.1 hs)).2 hs
-      simpa [sub_eq_zero] using h_eval
 
 end New.GaloisRep
 
@@ -1035,28 +881,6 @@ def AvatarCompatAt : Prop :=
         Valued.v x.val = .exp (-m) ∧
         localArtin Gal(Ω/E) A w x = (⟨s, inv_mem h.1⟩ : decompGroup Gal(Ω/E) A) ∧
         PolyKillsAt r A s (X - C (ιℓ (θ.character (locIdele w x))))
-
-/-- If w ∤ ℓ and θ is unramified at w, the ℓ-adic avatar of θ at a geometric Frobenius at A over
-w equals ι of the value of θ at the local idele of the chosen uniformiser at w. -/
-lemma _root_.New.AlgHeckeChar.avatar_frob (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal)
-    (h_unr : New.CharUnramifiedAt θ.character w) {s : Gal(Ω/E)} (hs : IsFrob A w.q s⁻¹) :
-    (avatar θ s).val = ιℓ (heckeCoeff θ.character ∅ w) := by
-  -- The class of `s` is the local Artin symbol of an `x` with the valuation of a uniformiser.
-  obtain ⟨x, hx, hxs⟩ := hA.exists_localArtin_eq_of_isFrob hs
-  -- Off `ℓ` the avatar at `s` is `ιℓ (θ x)`, and `θ x` depends only on the valuation of `x`.
-  simp [hx, h_unr.apply_locIdele_eq_zpow x, heckeCoeff, θ.avatar_localArtin hA (.inl hℓ) hxs]
-
-/-- For most geometric Frobenius elements s at places w (the filter `New.mostFrobenii`), the avatar
-of θ at s is ι of the value of θ at the chosen uniformiser at w. -/
-lemma _root_.New.AlgHeckeChar.eventually_avatar_frob :
-    ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
-      (avatar θ y.frob).val = ιℓ (heckeCoeff θ.character ∅ y.place) := by
-  -- Almost all places are unramified for `θ` and prime to `ℓ`.
-  obtain ⟨h_open, -⟩ := θ.property
-  have h_good : ∀ᶠ w : FinPlace E in .cofinite, CharUnramifiedAt θ.character w ∧ ↑ℓ ∉ w.asIdeal :=
-    (eventually_unramified _ h_open).and (finite_natCast_mem ℓ).compl_mem_cofinite
-  exact eventually_mostFrobenii h_good fun y ⟨h_unr, hℓ⟩ ↦
-    θ.avatar_frob y.isPlaceOver hℓ h_unr y.isFrob_inv
 
 /-- Local-global compatibility `New.GaloisRep.AvatarCompatAt` holds at w for the ℓ-adic avatar r of
 an algebraic Hecke character θ of a totally complex E whose exponent n_σ vanishes for every σ with

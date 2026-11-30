@@ -1,6 +1,6 @@
 module
 
-public import Lib.GaloisRep.BaseChange.IwahoriEigenforms
+public import Lib.GaloisRep.LocalGlobal.IwahoriEigenforms
 public import Lib.Adelic.Hecke.IntegralLatticeFunctions
 public import Lib.General.Algebra.PositiveDegreeDescent
 public import Lib.GaloisRep.Main.AllRanks

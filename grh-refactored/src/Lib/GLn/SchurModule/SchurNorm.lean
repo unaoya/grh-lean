@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.GLn.SchurModule.WeightRepresentation
 public import Lib.Cohomology.Etale.Basic
 
 /-!

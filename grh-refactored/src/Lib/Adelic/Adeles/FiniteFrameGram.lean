@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.Unitary.StrongApproximation
 
 /-!
 # The finite Gram matrix of an adelic frame

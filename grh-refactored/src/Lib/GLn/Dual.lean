@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.General.LinearAlgebra.MatrixNormBounds

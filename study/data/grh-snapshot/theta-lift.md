@@ -1,7 +1,7 @@
 ## grh-snapshot：テータ持ち上げの位置
 
-中心（Lib）：`Kernel`（Lib.Weil.CompactLift.ThetaKernelDefs:132）、`Kernel.lift`（Lib.Weil.CompactLift.ThetaKernelDefs:190）、`thetaKernel`（Lib.Weil.CompactLift.ThetaKernelDefs:372）。
-一般論：Lib のフォルダ `Lib.Weil.CompactLift`（宣言 37、モジュール 2）。
+中心（Lib）：`Kernel`（Lib.Weil.CompactLift.ThetaKernelDefs:114）、`Kernel.lift`（Lib.Weil.CompactLift.ThetaKernelDefs:172）、`thetaKernel`（Lib.Weil.CompactLift.ThetaKernelDefs:354）。
+一般論：Lib のフォルダ `Lib.Weil.CompactLift`（宣言 35、モジュール 2）。
 
 - `Kernel`：An abstract theta kernel with data in S.
 - `Kernel.lift`：The theta lift with datum Φ.
@@ -36,7 +36,7 @@
 | `chainOfTensor` | UpperBound.Objects.Columns:1019 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
 | `liftKernel` | UpperBound.Objects.Columns:877 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 
-### 2. 中心に依存する New の宣言（推移的）：237（New 全体 11376 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：237（New 全体 11371 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -78,19 +78,19 @@
 |---|---:|---:|---:|
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` | — | 0 |
 | ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | — | 4 |
-| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | ○ | 20 |
+| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | ○ | 18 |
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | 0 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | 0 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 18 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 16 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 27 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 23 |
-| A(a) | `span_short_integralRamified_eq_top` | ○ | 32 |
-| A(b) | `indexLe_normalizedPoincare` | ○ | 36 |
-| B | `enough_forms` | ○ | 32 |
-| 下界 C | `integral_forms_long` | ○ | 32 |
-| 主不等式 | `star_inequality` | ○ | 36 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 25 |
+| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 21 |
+| A(a) | `span_short_integralRamified_eq_top` | ○ | 30 |
+| A(b) | `indexLe_normalizedPoincare` | ○ | 34 |
+| B | `enough_forms` | ○ | 30 |
+| 下界 C | `integral_forms_long` | ○ | 30 |
+| 主不等式 | `star_inequality` | ○ | 34 |
 
 ### 5. jet の核の持ち上げが本物のテータ持ち上げを計算すること（`isThetaLift_thetaKernel`、Lib.Weil.CompactLift.DefiniteThetaLift:358）
 

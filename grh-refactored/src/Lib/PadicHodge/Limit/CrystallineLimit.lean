@@ -3,7 +3,7 @@ module
 public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import Lib.PadicHodge.Kisin.PeriodMatrixFrame
-public import Lib.PadicHodge.RadiusLemma
+public import Lib.PadicHodge.Kisin.RadiusLemma
 public import Lib.ClassField.GaloisCohomology.PadicRepresentations
 
 /-!

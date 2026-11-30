@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Unitary.GramMatrix
 public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.General.Topology
 public import Lib.Adelic.Adeles.IdeleModulus

@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.Places.ValuationSubrings
-public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.FiniteAdeles.AdditiveCharacter
 public import New.Reduction.Data.FieldsAndPlaces
 
 /-!

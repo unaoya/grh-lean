@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cohomology.SmoothBaseChange
+public import Lib.Cohomology.SmoothBaseChange.Theorem
 public import Lib.Cohomology.Etale.ChartedSchemes
 
 /-!

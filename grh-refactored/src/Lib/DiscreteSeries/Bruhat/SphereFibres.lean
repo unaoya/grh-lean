@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
 public import Mathlib.Probability.Kernel.WithDensity
 

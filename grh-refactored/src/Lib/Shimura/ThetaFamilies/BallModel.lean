@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.ThetaModuli.PELThetaTori
-public import Lib.Shimura.Transfer.MarkedPairs
+public import Lib.Shimura.TraceFormula.MarkedPairs
 
 /-!
 # Period signatures, analytic families of theta tori and the ball chart of moduli points

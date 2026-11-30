@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.General.Measure.HaarModulus
 
 /-! # Maps of ideles and total positivity -/

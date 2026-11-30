@@ -97,13 +97,13 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：`snap-20261130-3`（コミット `9721527`。2026-11-30 に取り込んだ。`snap-20261130-2` は飛ばし、起点 `snap-20261130-1` からまとめて取り込んだ）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261201-1`（コミット `caf2c82`。2026-12-01 に取り込んだ。起点は `snap-20261130-3`）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの（ビルドの成果物は無い。Lean の表は `grh-export/snapshots/<印>/tables/` を `rebuild_data.sh --tables` で取り込む）。
-- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替え 37 か所（存在定理が値の定義と性質の補題に分かれたもの、交換の恒等式の名前の付け替え）。場所の付け直しは、ファイルごと移ったものを含む。見出しの宣言で写しに無いものは、前から無い 2 個だけ。章「交換の恒等式」は、書き直された主張（段ごとの定理、言葉と文字の表、定数の運ばれ方）に合わせて書き直した。
-- `grh-refactored/`：この印で取り出し直した（935 ファイル）。`CONTENTS.md` の行数 343・題 21 を合わせ、無くなったファイル 44 行を消し、新しいファイル 102 行を足した（うち 9 行は、新しい四つのフォルダ `Determinant/Multiplicities`、`OneLift/ComparisonHeights`・`TwistRatios`、`Congruences/Auxiliary`、`Spanning/Archimedean` で、場所を手で決めた）。`README.md`・`INDEX.md` の数（コード約 317,000 行、Lib 574 ファイル、New 342 ファイル）を直し、`GUIDE.md`・`INDEX.md`・`CONTENTS.md` の中の、動いたファイルのパス 31 か所を付け替えた。`GUIDE.md` のフォルダの表には、新しい小フォルダの名前をまだ足していない。
-- HTML：図と数は、この印から作り直した。失敗した道具は無い。道具の中の古い名前（16 ファイル）を、新しい名前に直した。
+- PDF（`mainproof`、`endgame-grh`）：この印に合わせた。名前の付け替えは 0（名前が変わった 3 個は、文書に出てこない）。場所の付け直しは `mainproof.tex` で 23 行。5 章の「フォルダの外から使われる宣言」は 31 個から 28 個（一般の事実 3 個が Lib へ移った）。
+- `grh-refactored/`：この印で取り出し直した（949 ファイル）。`CONTENTS.md` は、行数 50・題 2 を合わせ、無くなったファイル 50 行を消し、新しいファイル 34 行を足し、新しい二段めのフォルダ 21 個（30 ファイル）の見出しと一言の説明を足した（説明は、ファイルの題から、メインが書いた）。`INDEX.md` は、動いたファイルのパス 39 か所を付け替え、決まらなかった 3 か所（`Adeles/Basic` → `FiniteAdeles/Basic`、`Adeles/StrongApproximation` → `Unitary/StrongApproximation`、`ThetaModuli/UniversalFamily` → `GoodReduction/UniversalFamily`）を、`moved.tsv` で確かめて手で直した。
+- HTML：図と数は、この印から作り直した。失敗した道具は無い。道具の中の名前の直しは無い。
 - 道具の変更：`relocate_refs.py` は、ファイルごと移った場合も、宣言の名前で追う。新しい道具 `fix_edition_paths.py`（版の説明の文書の中の、動いたファイルのパスを付け替える）。
-- 文書と道具が名前で引いている宣言の一覧：`study/data/cited-decls.txt`（完全な名前を一行に一つ。842 個）。`study/tools/cited_decls.py` で作り、`rebuild_data.sh` が取り込みのたびに作り直す。監視は、印を付けるたびに、この一覧の宣言のうち、名前が変わったもの・消えたもの・主張が変わったものを、差分メモの別の節に出す（一覧は「消さない宣言」ではない。コードの整理が優先で、文書の側が後から追う）。文書は名前の最後の成分で引くことが多いので、末尾が合う宣言を全部入れてある（多めに入る）。
+- 文書と道具が名前で引いている宣言の一覧：`study/data/cited-decls.txt`（完全な名前を一行に一つ。910 個）。`study/tools/cited_decls.py` で作り、`rebuild_data.sh` が取り込みのたびに作り直す。監視は、印を付けるたびに、この一覧の宣言のうち、名前が変わったもの・消えたもの・主張が変わったものを、差分メモの別の節に出す（一覧は「消さない宣言」ではない。コードの整理が優先で、文書の側が後から追う）。文書は名前の最後の成分で引くことが多いので、末尾が合う宣言を全部入れてある（多めに入る）。
 - 下界 C の閉包は New の宣言 8366（snap-6 では 8,350）。
 - 文書が中身を引いているもの：述語の構造体 `IsRegularFamily`、`HasSmallRatios`、`IsDenominatorBound`、`HasDenominatorsLe`、`ClearsProjection`、`IsAuxiliaryForm`、`IsTestForm`、`IsMainPair`、`IsRamified`。データの構造体 `New.Data` の成分と条件の全部（文書の 1 章の定義「許容されるデータ」）。Lib の定理では、`CMLattice.chowla_selberg`、`weylNormSq_schur_le`、`aeval_smul_X_schur`、`thetaKernel`、`CMLattice.exists_complexMultiplicationData`、`isThetaLift_thetaKernel` など。Hermite・Smith の標準形（`hermite`、`smith_normal_form`、`IsValuationPair`）は、文書では引いていない。
 

@@ -2,7 +2,7 @@
 
 図形そのもの：`columnCount`（New.Foundation.Objects.Weights:52）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
 
-一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 326、モジュール 10）。
+一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 328、モジュール 11）。
 
 ### 1. 図形を直接使う宣言：251（主張・型に出る 208、中身だけ 43）
 
@@ -83,7 +83,7 @@
 | `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
 
-### 2. 図形に依存する宣言（推移的）：378（New 378、New 全体 11376 の 3%）
+### 2. 図形に依存する宣言（推移的）：378（New 378、New 全体 11371 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -110,19 +110,19 @@
 |---|---:|---:|---:|---:|
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` | — | — | 0 |
 | ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | — | ○ | 144 |
-| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | — | ○ | 226 |
+| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | — | ○ | 228 |
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | ○ | 7 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | ○ | 7 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 96 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 97 |
 | ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 248 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 233 |
-| A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 266 |
-| A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 271 |
-| B | `enough_forms` | ○ | ○ | 258 |
-| 下界 C | `integral_forms_long` | ○ | ○ | 307 |
-| 主不等式 | `star_inequality` | ○ | ○ | 316 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 249 |
+| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 234 |
+| A(a) | `span_short_integralRamified_eq_top` | ○ | ○ | 267 |
+| A(b) | `indexLe_normalizedPoincare` | ○ | ○ | 272 |
+| B | `enough_forms` | ○ | ○ | 259 |
+| 下界 C | `integral_forms_long` | ○ | ○ | 309 |
+| 主不等式 | `star_inequality` | ○ | ○ | 318 |
 
 ### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：831
 
@@ -149,5 +149,5 @@
 | `OneLift.FalseLifts` | 11 |
 | `Spanning.SecondMoment` | 7 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1746）、`SchurOrthogonality`（193）、`SchurMatrix`（123）、`GramMatrix`（120）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1746）、`WeightRepresentation`（304）、`SchurOrthogonality`（193）、`SchurMatrix`（123）、`GramMatrix`（120）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

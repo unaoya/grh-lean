@@ -1,7 +1,7 @@
 module
 
 public import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
-public import Lib.PadicComparison.Duality.LineIntegration
+public import Lib.Cohomology.ChernClasses.LineComparison
 
 /-!
 # The projective line formula for locally constant ℤ/ℓ coefficients

@@ -1,7 +1,7 @@
 module
 
-public import Lib.GaloisRep.Main.OddRank
-public import Lib.GaloisRep.Main.QuadraticStep
+public import Lib.GaloisRep.BaseChange.OddRank
+public import Lib.GaloisRep.QuadraticDescent.QuadraticStep
 
 /-!
 # Local-global compatibility for the ℓ-adic avatar of an algebraic Hecke character

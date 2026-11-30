@@ -1,8 +1,8 @@
 module
 
 public import Lib.Adelic.Unitary.GramMatrix
-public import Lib.ClassField.HeckeCharacter.Basic
-public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.ClassField.SplittingCharacters.Defs
+public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 
 /-!
 # Splitting characters, Weil data, and the adelic Heisenberg cocycle and vacuum
@@ -55,20 +55,6 @@ section WeilData
 open MulEquiv NumberField Valued
 
 variable (E : Type*) [Field E] [CMType E]
-
-/-- A splitting character: a unitary Hecke character `υ` of `E` with `υ x̄ = (υ x)⁻¹` that equals
-`∏ x_τ / |x_τ|` (over the infinite places) when the finite part of the idele `x` is a unit of
-`Ô`, that is, when the finite parts of `x` and of `x⁻¹` both lie in `Ô`. -/
-class SplittingChar where
-  /-- The unitary Hecke character υ of E. -/
-  υ : HeckeChar E
-  /-- If the finite part of the idele x is a unit of Ô, then υ(x) = ∏ x_τ / |x_τ| over the infinite
-  places τ, where x_τ = `(x : 𝔸 E).fst τ` is the component of x at τ. -/
-  υ_unit (x : (𝔸 E)ˣ) :
-      x.map (MonoidHom.snd (InfinitePlace E → ℂ) (𝔸f E)) ∈ (Ô E).units →
-        υ.1 x = ∏ w : InfinitePlace E, (x : 𝔸 E).fst w / ‖(x : 𝔸 E).fst w‖
-  /-- Complex conjugation inverts υ: υ(x̄) = υ(x)⁻¹. -/
-  υ_star (x : (𝔸 E)ˣ) : υ.1 (star x) = (υ.1 x)⁻¹
 
 /-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
 then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,

@@ -1,7 +1,11 @@
 module
 
-public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.ClassField.Places.KummerCyclicClasses
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.PadicRootsOfUnity
+public import Lib.ClassField.GaloisCohomology.PadicRepresentations
+public import Lib.General.NumberTheory.PrimePowerRootNorms
 public import Lib.General.NumberTheory.PrimePowerArithmetic
 
 /-!

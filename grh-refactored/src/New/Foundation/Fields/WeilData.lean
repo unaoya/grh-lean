@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.Global.CMSplittingCharacters
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.Weil.Construction.AlgebraicMultiplier
 public import New.Foundation.Fields.PrimeDecomposition
 
 /-!

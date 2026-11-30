@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.Local.InvariantMap
+public import Lib.ClassField.LocalDuality.InvariantMap
 public import Lib.ClassField.GaloisCohomology.CartanMap
 
 /-!

@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（Derivatives.Sharpness.BoundAttained:526）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8764。そのうち**橋**（根から目標への道の上）0（行数 0）。目標に届く根：。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8759。そのうち**橋**（根から目標への道の上）0（行数 0）。目標に届く根：。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 

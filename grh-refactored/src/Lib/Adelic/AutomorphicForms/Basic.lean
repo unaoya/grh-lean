@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Reduction.DefiniteClassSums
-public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.HarishChandra.Parameters
 
 /-!
 # Automorphic forms on adelic unitary groups, the Petersson product and rapid decay

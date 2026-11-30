@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Character.WeylCharacterFormula
-public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.DiscreteSeries.FlenstedJensen.KernelFixes
 
 /-!
 # K-type multiplicities of the discrete series and orbital integrals as Laurent polynomials

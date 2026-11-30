@@ -4,7 +4,7 @@
 
 | 部品 | モジュール | 種類 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | 役割 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts | thm | 224 | 2156 | 2676 | 65 | 315 | `Lib.Weil.MixedModel`（172）、`Lib.Weil.Construction`（43）、`Lib.Adelic.Unitary`（31）、`Lib.Adelic.Landherr`（28） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
+| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts | thm | 224 | 2156 | 2676 | 65 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Adelic.Unitary`（33）、`Lib.Weil.Construction`（31）、`Lib.Adelic.Landherr`（28） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
 | `IsVacuumExpansion.coprime` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
 | `IsVacuumExpansion.intVacuum_eq_sum` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
 | `IsVacuumExpansion.isTightFrame` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
@@ -13,9 +13,9 @@
 | `IsVacuumExpansion.nsmul_mem_stdLattice` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
 | `standardData` | Derivatives.Vacuum.IntegralVacuum | def | 154 | 1428 | 2361 | 1 | 0 |  | Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ` makes integral above `p`. |
 | `intVacuum` | Derivatives.Vacuum.IntegralVacuum | def | 152 | 1414 | 2360 | 0 | 0 |  | The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. |
-| `mem_thetaMultiples_of_jetSeries_eq_prod` | Derivatives.Vacuum.StandardDataProducts | thm | 96 | 708 | 2132 | 4 | 71 | `Lib.CM.Integrality`（52）、`Lib.CM.FormalGroup`（13）、`Lib.General.Algebra`（4）、`Lib.CM.Sigma`（2） | 平行移動したものが θ の積の倍数に入る（一つの曲線の整数性を当てる） |
+| `mem_thetaMultiples_of_jetSeries_eq_prod` | Derivatives.Vacuum.StandardDataProducts | thm | 96 | 708 | 2132 | 4 | 71 | `Lib.CM.Integrality`（65）、`Lib.General.Algebra`（4）、`Lib.CM.Sigma`（2） | 平行移動したものが θ の積の倍数に入る（一つの曲線の整数性を当てる） |
 | `thetaMultiples` | Derivatives.Vacuum.StandardDataProducts | def | 87 | 604 | 1885 | 0 | 0 |  | θ の積の倍数の加群（帰納法で使う） |
-| `exists_rho_finiteImage_eq_and_mem_integralAfter` | Derivatives.Vacuum.StandardDataProducts | thm | 94 | 686 | 1349 | 7 | 6 | `Lib.Adelic.Adeles`（6） | アデールの平行移動を有理点の平行移動に直す |
+| `exists_rho_finiteImage_eq_and_mem_integralAfter` | Derivatives.Vacuum.StandardDataProducts | thm | 94 | 686 | 1349 | 7 | 6 | `Lib.Adelic.FiniteAdeles`（6） | アデールの平行移動を有理点の平行移動に直す |
 | `mul_neg_sum_mul_conj_mem_cmCurve_lattice` | Derivatives.Vacuum.StandardDataProducts | thm | 96 | 684 | 1313 | 1 | 0 |  | 平行移動の点が曲線の格子の点になる |
 | `finHeisenbergOp_rho_eq_smul` | Derivatives.Vacuum.StandardDataProducts | thm | 88 | 605 | 1317 | 0 | 0 |  | Let `V` be a hermitian space over `E = P.E s` with signs `ε`, and `F` a vector of its Weil model `𝒮 V`. |
 | `heisenbergTranslationPhase` | Derivatives.Vacuum.StandardDataProducts | def | 87 | 593 | 1168 | 0 | 0 |  | The integral phase of the finite Heisenberg operator on a translate. |

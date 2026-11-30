@@ -1,11 +1,11 @@
 module
 
-public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.FiniteAdeles.AdditiveCharacter
 public import Lib.Adelic.QuotientMeasure.PeriodicFourier
 public import Lib.General.Topology
-public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 public import Lib.General.FullRankLattices
-public import Lib.Weil.Construction.RealComplexForms
+public import Lib.General.Analysis.RealComplexForms
 
 /-!
 # Theta functions on complex tori: Appell–Humbert data and factors of automorphy

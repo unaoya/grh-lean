@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.Construction.AdelicRepresentation
 public import Lib.Weil.Fock.PolynomialVectors
-public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Lib.Weil.Construction.SchwartzBruhat
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 
 /-!

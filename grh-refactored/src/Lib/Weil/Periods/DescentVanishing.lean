@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
-public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 public import Lib.Weil.MixedModel.AdelicInvolutions
 
 /-!

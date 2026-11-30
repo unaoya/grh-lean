@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 
 /-!
 # Heisenberg cocycles, vacua, the reproducing model and Schur's lemma

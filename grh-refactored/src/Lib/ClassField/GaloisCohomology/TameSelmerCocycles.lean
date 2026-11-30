@@ -1,5 +1,7 @@
 module
 
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.ClassField.GaloisCohomology.SelmerModules
 public import Lib.ClassField.Global.CMSplittingCharacters
 
 /-!

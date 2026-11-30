@@ -37,4 +37,23 @@ def mostFrobenii : Filter (FrobeniusDatum E) where
     filter_upwards [hX_ev, hY_ev] with w hwX hwY A s hp hA hs hsO'
     exact ⟨hwX A s hp hA hs (hO'O hsO'), hwY A s hp hA hs hsO'⟩
 
+variable {E}
+
+/-- Along most Frobenius data the place leaves every finite set: a property of all but finitely
+many places holds at the place of most Frobenius data. -/
+lemma tendsto_place_mostFrobenii :
+    Tendsto (fun x : FrobeniusDatum E ↦ x.place) (mostFrobenii E) cofinite := by
+  -- any nonempty open set serves as its own small open set
+  intro S hS V hV hV_ne
+  refine ⟨V, subset_rfl, hV, hV_ne, ?_⟩
+  filter_upwards [hS] with w hw A s hp hA hs _ using hw
+
+/-- If `p` holds at all but finitely many places, and `p` at the place of a Frobenius datum
+implies `q` of the datum, then `q` holds for most Frobenius data. When `q x` is `p x.place`, pass
+`fun _ ↦ id` as `h_imp`. -/
+lemma eventually_mostFrobenii {p : FinPlace E → Prop} {q : FrobeniusDatum E → Prop}
+    (hp : ∀ᶠ w : FinPlace E in cofinite, p w) (h_imp : ∀ x : FrobeniusDatum E, p x.place → q x) :
+    ∀ᶠ x : FrobeniusDatum E in mostFrobenii E, q x :=
+  (tendsto_place_mostFrobenii.eventually hp).mono h_imp
+
 end New

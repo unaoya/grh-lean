@@ -1,7 +1,7 @@
 module
 
-public import Lib.Adelic.Unitary.RationalPoints
-public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.Adelic.Unitary.RationalCoordinates
+public import Lib.DiscreteSeries.FlenstedJensen.KernelFixes
 public import Lib.Adelic.Adeles.FiniteFrameGram
 
 /-!
@@ -88,13 +88,6 @@ abbrev gradedBlocks (A : Matrix X' X R) (B : Matrix (Fin s') (Fin s) R) : Matrix
 a + b = s − 1 pair to 1, or to −N if a = b. -/
 def gradedGram (N : R) : Matrix ι ι R :=
   gradedBlocks e e 1 (of fun a b : Fin s ↦ if a = b.rev then (if a = b then -N else 1) else 0)
-
-/-- For a space (J, x) and g in G, the adelic matrix x g x⁻¹ of g in rational coordinates. This is
-the matrix of an element of U(J)(𝔸), and it is multiplicative in g. -/
-def Space.ratCoordMatrix : G E ε →* Matrix ι ι (𝔸 E) where
-  toFun g := V.toRatCoords g
-  map_one' := by simp
-  map_mul' := by simp
 
 /-- A presentation of `V` as `X ⊕ J_s`: an indexing of the basis by `X` and a string of `s` vectors
 for which the Gram matrix is `New.gradedGram`, with `N = N̄ ≠ 0`. It also carries a constant
@@ -233,12 +226,6 @@ lemma Space.isEmbedding_ratCoordMatrix : Topology.IsEmbedding V.ratCoordMatrix :
   -- The map is `G.adeleMatrix` followed by conjugation with the point `V.x`.
   change Topology.IsEmbedding ((ConjAct.toConjAct V.x • ·) ∘ fun g : G E ε ↦ g.adeleMatrix)
   exact (isHomeomorph_smul _).isEmbedding.comp G.isClosedEmbedding_adeleMatrix.toIsEmbedding
-
-/-- An adelic point lies in the group `V.Γ` of rational points if and only if all entries of its
-matrix in rational coordinates come from `E` under the diagonal embedding `New.toAdele`. -/
-lemma Space.mem_Gamma_iff_ratCoordMatrix {g : G E ε} :
-    g ∈ V.Γ ↔ ∀ i k : ι, V.ratCoordMatrix g i k ∈ toAdele.range :=
-  mem_Gamma_iff_range _
 
 @[simp]
 lemma ratCoordMatrix_stdSpace (g : G E (1 : X → ℤˣ)) :
@@ -401,11 +388,6 @@ open Matrix Fintype Space
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
   [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X'] {s s' : ℕ} {ε : ι → ℤˣ}
   {ε' : ι' → ℤˣ} {N : E} (V : Space E ι ε) (V' : Space E ι' ε')
-
-/-- The adjoint J⁻¹yᴴJ' of an adelic map y from the space with Gram matrix J to the space with
-Gram matrix J'. -/
-noncomputable def Space.formAdjoint (y : Matrix ι' ι (𝔸 E)) : Matrix ι ι' (𝔸 E) :=
-  V.J⁻¹.map toAdele * yᴴ * V'.J.map toAdele
 
 lemma Space.formAdjoint_formAdjoint (x : Matrix ι' ι (𝔸 E)) :
     V'.formAdjoint V (V.formAdjoint V' x) = x := by
@@ -650,8 +632,6 @@ namespace New.Space
 
 /-- For g in G_f, the matrix x_f g x_f⁻¹ of g in rational coordinates. -/
 def ratCoordMatrixFin (g : Gf E ι) : Matrix ι ι (𝔸f E) := V.xFin.val * g * V.xFin⁻¹
-
-lemma ratCoordMatrix_eq (g : G E ε) : V.ratCoordMatrix g = V.x * g.adeleMatrix * V.x⁻¹ := rfl
 
 /-- The finite part of the matrix of g in rational coordinates is the matrix of the finite component
 of g in rational coordinates. -/

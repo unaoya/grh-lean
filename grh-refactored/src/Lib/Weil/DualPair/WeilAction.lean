@@ -5,7 +5,8 @@ public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.Adelic.Witt.IwasawaDecomposition
 public import Lib.Weil.Fock.OscillatorPair
 public import Lib.Weil.MixedModel.ThetaInvariance
-public import Lib.Weil.Periods.Grading
+public import Lib.Adelic.Unitary.RationalCoordinates
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Lib.Adelic.Unitary.Kronecker
 public import Lib.ClassField.Local.AdelesAtPlaces
 
@@ -830,5 +831,37 @@ def IsThetaLift {O : Type*} (κ : NumberField.InfinitePlace E → ℕ → ℕ)
       algFormCoeff 1 t' (k o Φ φ) h
 
 end New.Space
+
+section FiniteWeilRepresentation
+
+namespace New
+
+open NumberField Matrix Space G Fintype
+
+variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+  [DecidableEq n] [Fintype n'] [DecidableEq n']
+  {s : n → ℤˣ} {s' : n' → ℤˣ} (V : Space E n s) (T : Space E n' s') (a b : AutChar E)
+
+/-- The Weil representation `pairWeil V T a b` at the finite points, restricted to the finite part
+of 𝒮(Hom(V, T)). -/
+@[simps! apply_apply_coe]
+def pairWeilFinite : Gf E n × Gf E n' →* Module.End ℂ (V.hom T).finitePart where
+  toFun p :=
+    LinearMap.restrict (pairWeil V T a b ((1, p.1), 1, p.2)).1 fun f hf ↦ by
+      -- Up to a scalar, `pairWeil` is `ω` at a point whose infinite part is trivial (`onHom_fin`).
+      refine (finitePart _).smul_mem _ ?_
+      erw [onHom_fin]
+      exact omega_mem_finitePart _ hf
+  map_one' := by
+    ext
+    simp [Prod.mk_one_one]
+  map_mul' p q := by
+    ext f : 2
+    change _ = pairWeil V T a b _ (pairWeil V T a b _ f)
+    simp [rep_apply_apply]
+
+end New
+
+end FiniteWeilRepresentation
 
 end

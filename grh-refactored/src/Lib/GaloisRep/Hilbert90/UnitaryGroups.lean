@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.Hilbert90.TameActions
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 
 /-!
 # Hilbert 90 for unitary groups over profinite rings and for finite ideles

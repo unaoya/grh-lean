@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import Lib.Weil.DualPair.WeilAction
 
 /-!

@@ -1,7 +1,7 @@
 module
 
-public import Lib.SiegelWeil.Tower.LineTerms
-public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.SiegelWeil.LineParabolics.LineTerms
+public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 public import Lib.Weil.MixedModel.FockSections
 public import Lib.Weil.TameGaussSum
 

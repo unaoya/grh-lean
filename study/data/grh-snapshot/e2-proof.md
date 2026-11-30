@@ -178,14 +178,14 @@ flowchart TD
 | `exists_rational_translate_eq` | Derivatives.Vacuum.IntegralVacuum:650 | thm | 27 | Let `F` be a vector of the finite part, `β` a finite adele of `K` and, for each `x ∈ K`, `U x` a neighbourhood of `β x`. |
 | `IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` | Derivatives.Vacuum.IntegralVacuum:678 | thm | 28 | Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for the conjugate curve by `σ` with period `Ω` and level `e'`. |
 | `exists_isJetConjugate_translates` | Derivatives.Vacuum.IntegralVacuum:714 | thm | 60 | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
-| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:232 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:450 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:487 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:576 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:713 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:739 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:785 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:842 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
+| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:233 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:451 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:488 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:714 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:740 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:786 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:843 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
 | `DescentPair.blockFn_normSq` | Determinant.Norms.AdjointThetaLift:481 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | Determinant.Norms.AdjointThetaLift:530 | thm | 35 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | Determinant.Norms.AdjointThetaLift:566 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |
@@ -222,14 +222,14 @@ flowchart TD
 | `Space.map_selfDualAddChar_of_isJetConjugate` | UpperBound.Kernels.JetConjugatesAndBounds:94 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
 | `exists_isJetConjugation` | UpperBound.Kernels.JetConjugatesAndBounds:168 | thm | 65 | Galois conjugates of jets. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 714。フォルダごと：`Lib.Weil.Construction`（96）、`Lib.Adelic.AutomorphicForms`（70）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（56）、`Lib.Adelic.Adeles`（56）、`Lib.GLn.SchurModule`（53）、`Lib.Adelic.Unitary`（49）、`Lib.Adelic.Hecke`（25）、`Lib.ClassField.HeckeCharacter`（23）、`Lib.CM.Sigma`（21）
+Lib の入り口：New の宣言が直接使う Lib の宣言 714。フォルダごと：`Lib.Weil.Construction`（93）、`Lib.Adelic.AutomorphicForms`（68）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（57）、`Lib.GLn.SchurModule`（55）、`Lib.Adelic.Unitary`（51）、`Lib.Adelic.FiniteAdeles`（48）、`Lib.Adelic.Hecke`（25）、`Lib.CM.Sigma`（21）、`Lib.ClassField.HeckeCharacter`（20）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 9 |
 | `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `FinPlace.q_bounds` | Lib.General.NumberTheory.FinitePlaces:43 | 6 |
-| `card_ResField` | Lib.Adelic.Adeles.Basic:481 | 5 |
+| `card_ResField` | Lib.Adelic.FiniteAdeles.Basic:481 | 5 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 4 |
 | `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:67 | 4 |

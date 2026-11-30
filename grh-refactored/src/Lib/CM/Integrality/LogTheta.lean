@@ -1,7 +1,7 @@
 module
 
 public import Lib.CM.Integrality.IsogenyIntegrality
-public import Lib.CM.FormalGroup.SeriesGeneratorBounds
+public import Lib.CM.Integrality.SeriesGeneratorBounds
 public import Lib.General.NumberTheory.PadicLimitsValuation
 
 /-!

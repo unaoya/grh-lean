@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.DiscreteSeries.FlenstedJensen.KernelFixes
 public import Lib.DiscreteSeries.Theta.CasimirComparison
 public import Lib.DiscreteSeries.Theta.FockJointHarmonics
 public import Lib.Weil.Fock.OscillatorPair

@@ -71,7 +71,7 @@
 | `Corner.IsTurn` | Determinant.AuxiliaryForms.Turns:123 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
 | `triangleGLCard` | Determinant.Chain.PathData:182 | def | 31 | The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. |
 
-### 4. ひねりに依存する宣言（推移的）：1095（New 1095、New 全体 11376 の 10%）
+### 4. ひねりに依存する宣言（推移的）：1095（New 1095、New 全体 11371 の 10%）
 
 | フォルダ | フォルダの宣言 | うち依存する | 割合（%） |
 |---|---:|---:|---:|
@@ -104,7 +104,7 @@
 | `Spanning.RemainingTerms` | 669 | 0 | 0 |
 | `Spanning.MainTerm` | 318 | 0 | 0 |
 | `Derivatives.Sharpness` | 213 | 0 | 0 |
-| `Determinant.Exchange` | 370 | 0 | 0 |
+| `Determinant.Exchange` | 365 | 0 | 0 |
 | `Reduction.Lattices` | 84 | 0 | 0 |
 | `Foundation.Objects` | 440 | 0 | 0 |
 | `UpperBound.Kernels` | 80 | 0 | 0 |

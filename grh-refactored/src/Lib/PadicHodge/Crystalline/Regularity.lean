@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.Crystalline.FixedRatios
+public import Lib.PadicHodge.PeriodRatios.FixedRatios
 
 /-!
 # Regularity of B_max, closure of admissibility, and crystalline descent from inertia

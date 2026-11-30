@@ -2,7 +2,7 @@ module
 
 public import Lib.Cohomology.Hodge.DepthVanishing
 public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.PadicComparison.HodgeTate.ExtCocycles
+public import Lib.Cohomology.Hodge.ExtSigns
 
 /-!
 # Grothendieck's symbol [dT/T], cut-out loci and Hodge classes of points

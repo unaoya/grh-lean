@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.Defs
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 
 /-! # Galois action on the finite adelic unitary group -/
 

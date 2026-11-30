@@ -1,6 +1,6 @@
 ## grh-snapshot：② が使う L 値・保型形式の Lib の定理
 
-根 `Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`。閉包の New の宣言が直接使う、`Lib.SiegelWeil`・`Lib.ClassField.HeckeL`・`Lib.DiscreteSeries`・`Lib.Adelic.AutomorphicForms`・`Lib.Weil.CompactLift.RallisFormula` の定理：47。閉包の大きい順。
+根 `Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`。閉包の New の宣言が直接使う、`Lib.SiegelWeil`・`Lib.ClassField.HeckeL`・`Lib.DiscreteSeries`・`Lib.Adelic.AutomorphicForms`・`Lib.Weil.CompactLift.RallisFormula` の定理：46。閉包の大きい順。
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -19,7 +19,6 @@
 | `Space.IsAutomorphic.mem_rapidFunctions` | Adelic.AutomorphicForms.Basic | 303 | `inner_thetaLift_constForm_self` | On a definite space (all signs `s i` are equal) every automorphic function F (continuous, left Γ-invariant, with a level) has rapid decay (｜F｜·ht^B is bounded for every B), so it lies in `rapidFunctions`. |
 | `SiegelWeil.rallisSeries_const` | SiegelWeil.UnramifiedSeries.RallisSeries | 224 | `inner_thetaLift_constForm_self` | Translations fix a constant function, so its series is the constant times the sum of the coefficients of the vacuum. |
 | `algFormCoeff_apply` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 223 | `isForm_const_one` |  |
-| `Space.weightRep_apply` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 212 | `conjKernel_equivariant`、`vectorKernel_equivariant` |  |
 | `instIsProbabilityMeasureSubtypeGeneralLinearGroupComplexMemSubgroupUSignMatrixOfNatForallUnitsIntVolume` | DiscreteSeries.Haar.TotalMass | 185 | `integral_fockInner_realPairWeil`、`trivialLift_eq_smul_thetaLift` | For all signs equal to one, the unitary group of the sign matrix `signMatrix 1`, which equals `1` by `signMatrix_one`, has total mass one. |
 | `Space.IsForm.smul_add_smul` | Adelic.AutomorphicForms.Basic | 171 | `isForm_normalizedDescent` | A linear combination aF + bF' of two forms F, F' of type e (bounded automorphic functions on G fixed by convolution with e if e is integrable) is a form of type e. |
 | `Space.IsForm.toIsAutomorphic` | Adelic.AutomorphicForms.Basic | 140 | `trivialLift_eq_smul_thetaLift` |  |
@@ -32,8 +31,8 @@
 | `LevelPlaces.isOfFinOrder_level_char` | Adelic.AutomorphicForms.PAdicGauge | 108 | `conjKernel_equivariant`、`vectorKernel_equivariant` | The character `χ` of the finite group `H`, read on the level, has values of finite order. |
 | `IsHeckeOfType.norm_heckeCoeff_le` | ClassField.HeckeL.ContinuationAtOne | 95 | `trivialLiftLogConstant_spec` |  |
 | `IsMatch.exists_isJointHarmonic` | DiscreteSeries.Theta.LocalCorrespondence | 86 | `lowestKType_eq_staircaseWeight` | If the parameters `l = 2λ`, `l' = 2λ'` match, there is a joint harmonic. |
-| `IsJointHarmonic.isJointHighest` | DiscreteSeries.Theta.FockDualPair | 40 | `lowestKType_eq_staircaseWeight` |  |
-| `FockDualPair.IsJointHighest.isKHighest_cols` | DiscreteSeries.Theta.FockDualPair | 32 | `lowestKType_eq_staircaseWeight` |  |
+| `IsJointHarmonic.isJointHighest` | DiscreteSeries.OscillatorActions.FockDualPair | 40 | `lowestKType_eq_staircaseWeight` |  |
+| `FockDualPair.IsJointHighest.isKHighest_cols` | DiscreteSeries.OscillatorActions.FockDualPair | 32 | `lowestKType_eq_staircaseWeight` |  |
 | `eulerProd_ne_zero_and_abs_log_norm_le` | ClassField.HeckeL.EulerProduct | 22 | `trivialLiftLogConstant_spec` | If `‖a v‖ ≤ 1` for all `v` and `s ≥ σ ≥ 2` are real, the Euler product with coefficients `a` is nonzero at `s`, and the logarithm of its modulus has absolute value at most `2 * [K : ℚ] * 2 ^ (2 - σ)`. |
 | `eulerProd_erase` | ClassField.HeckeL.EulerProduct | 21 | `eulerProd_indicator_placeSign` | For `‖a v‖ ≤ 1`, a finite set `Q` of primes and `P s = ∏ w ∈ Q, (1 - a w * q_w ^ (-s))`: `P` is analytic at the real point `1`, `P 1 ≠ 0`, and for real `s > 1` setting the coefficients at `Q` to zero multiplies the Euler product by `P s`. |
 | `eulerProd_eq_exp_neg_tsum_log_of_norm_le_one` | ClassField.HeckeL.EulerProduct | 18 | `eulerProd_placeSign_ne_zero` | For `‖a v‖ ≤ 1` and real `s > 1`, `New.eulerProd a s` is the exponential of minus the sum of the logarithms of the Euler factors `1 - a v * q ^ (-s)`. |
@@ -49,6 +48,6 @@
 | `mem_smoothFunctions_of_eigen` | Adelic.AutomorphicForms.HeckeEigenforms | 5 | `kernelForm`、`vectorKernelForm` | Let `K` be an open subgroup of `G` and `χ` a character of `K` that is trivial near `1` (given as a `Fact`). |
 | `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
 | `mem_blockDiagAlg_one` | DiscreteSeries.Holomorphic.MaximalCompactMinors | 5 | `realPairWeil_one_polyVector` | For the constant signs `1` there is one block, so every matrix is block diagonal. |
-| `Exchange.negCount_one_and_neg_one` | DiscreteSeries.FlenstedJensen.Defs | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
-| `HCParam.HasGap.injective` | DiscreteSeries.FlenstedJensen.Defs | 3 | `isJointHighest_productOfMinors` |  |
+| `Exchange.negCount_one_and_neg_one` | DiscreteSeries.HarishChandra.Parameters | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
+| `HCParam.HasGap.injective` | DiscreteSeries.HarishChandra.Parameters | 3 | `isJointHighest_productOfMinors` |  |
 

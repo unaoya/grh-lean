@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.Algebra.ValuationSubringCoercion
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 
 /-!
@@ -21,6 +22,10 @@ open Valued
 lemma Selmer.valuation_intQpBar_le_iff (x y : PadicAlgCl p) :
     (intQpBar p).valuation x ≤ (intQpBar p).valuation y ↔ ‖x‖ ≤ ‖y‖ :=
   v.isEquiv_valuation_valuationSubring.symm x y
+
+@[simp]
+lemma Selmer.valuation_intQpBar_lt_one_iff {z : PadicAlgCl p} : intQpBar p z < 1 ↔ ‖z‖ < 1 := by
+  simpa using (valuation_intQpBar_le_iff 1 z).not
 
 instance : IsIsometricSMul (Gp p) (PadicAlgCl p) where
   isometry_smul g :=

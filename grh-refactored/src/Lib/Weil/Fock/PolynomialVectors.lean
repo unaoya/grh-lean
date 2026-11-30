@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.DiscreteSeries.OscillatorActions.FockDualPair
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 public import Lib.Weil.Fock.WeightedNorms
 

@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.GaloisAction
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.General.Groups.TwistedNorm
 public import Lib.LocalGL.Iwahori.ParahoricStructure
 

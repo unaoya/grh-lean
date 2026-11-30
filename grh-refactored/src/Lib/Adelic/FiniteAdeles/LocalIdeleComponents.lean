@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.IdeleMaps
+public import Lib.Adelic.FiniteAdeles.IdeleMaps
 
 /-!
 # Local components of ideles

@@ -10,8 +10,8 @@
 | ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | Derivatives.Vacuum.IntegralVacuum:236 | ○ | — |
 | θ° の尺度（choose） | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:379 | 定義を通る道だけ | 定義を通る道だけ |
 | CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:389 | ○ | — |
-| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:923 | — | — |
-| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:576 | ○ | ○ |
+| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:924 | — | — |
+| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | ○ | ○ |
 
 「定義を通る道だけ」：整な真空 θ° の尺度を choose する存在定理 `vacuumBoundConst_spec` を通る道でしか届かない（θ° の定義から入るだけで、証明では使わない）。
 

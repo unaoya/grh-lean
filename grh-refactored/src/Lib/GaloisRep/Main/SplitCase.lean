@@ -2,8 +2,8 @@ module
 
 public import Lib.GaloisRep.Main.AttachedRepresentations
 public import Lib.GaloisRep.Main.SeedRepresentation
-public import Lib.GaloisRep.WeightCongruence
-public import Lib.GaloisRep.Main.QuadraticStep
+public import Lib.GaloisRep.Main.WeightCongruence
+public import Lib.GaloisRep.QuadraticDescent.QuadraticStep
 
 /-!
 # Attached Galois representations in odd rank: the split case

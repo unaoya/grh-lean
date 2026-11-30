@@ -6,9 +6,9 @@
 
 枝の頂点から支配木を下る。支配する宣言が 5 以上の子が一つだけで、ほかの子が小さい（合わせて 3 以下）間は、一本道として「→」でつなぐ。枝分かれの点で一段下げる。［］は支配する New の宣言の数、｛｝はその一本道の宣言のファイル。
 
-### C：`New.Data.integral_forms_long`（4391）
+### C：`New.Data.integral_forms_long`（4386）
 
-- `New.Data.integral_forms_long` ［4391］ ｛Determinant.Twist.LongForms｝
+- `New.Data.integral_forms_long` ［4386］ ｛Determinant.Twist.LongForms｝
   - `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` ［3083］ ｛Determinant.Twist.LongForms｝
     - `New.exists_isRegularFamily` ［1883］ ｛Congruences.FitTwistsExist｝
       - `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` ［1867］ ｛Congruences.FitTwistsExist｝
@@ -567,7 +567,7 @@
     - （小さい子 4、計 8 宣言）
   - `New.Data.CriticalPair.isTameFor_inv_mul_pow` → `New.Data.CriticalPair.isTameFor_mul_and_lValueProd_eq` ［6］ ｛Determinant.Chain.Moduli ×2｝
     - （小さい子 3、計 4 宣言）
-  - （小さい子 216、計 242 宣言）
+  - （小さい子 213、計 237 宣言）
 
 ### A：`New.Data.indexLe_normalizedPoincare`（987）
 
@@ -1403,11 +1403,11 @@
 | `Determinant.Exchange.NegativeIndices` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.OneSquare` | 46 | 100% | C | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.RealVectors` | 55 | 100% | C | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant.Exchange.RemovingPlanes` | 25 | 100% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Determinant.Exchange.RemovingPlanes` | 21 | 100% | C | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.Setup` | 6 | 100% | C | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.SquareLaw` | 35 | 100% | C | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.StableSpacesStandardData` | 24 | 100% | C | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Determinant.Exchange.TheoremForPartners` | 33 | 100% | C | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Determinant.Exchange.TheoremForPartners` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Exchange.VanishingDescends` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Determinant.Multiplicities.EqualMultiplicities` | 28 | 82% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 1 |  |
 | `Determinant.Multiplicities.HeckeEigensystems` | 46 | 57% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  | 15 |  |
@@ -1629,7 +1629,7 @@
 | `Spanning` | 3221 | 1 |  |  | 441 | 368 | 197 |  | 168 | 82 | 74 |  | 49 |  | 48 | 47 | 41 |  | 38 |  | 30 | 30 | 27 | 26 | 23 | 22 | 22 |  |  |  | 17 |  | 15 |  | 14 | 13 | 12 | 11 |  | 10 |  | 10 | 1385 |  |
 | `Congruences` | 1839 | 1839 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `UpperBound` | 1785 | 49 | 827 | 491 |  |  |  |  |  |  |  |  |  |  |  |  |  | 827 |  |  |  |  |  |  |  |  |  | 20 |  |  |  | 16 |  | 5 |  |  |  |  |  |  |  |  | 364 | 13 |
-| `Determinant` | 1246 | 1202 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  | 34 |  |
+| `Determinant` | 1241 | 1197 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  | 34 |  |
 | `OneLift` | 866 | 866 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Derivatives` | 682 | 250 | 86 |  |  |  |  |  |  |  |  | 55 |  |  |  |  |  | 86 |  | 36 |  |  |  |  |  |  |  |  | 20 | 18 |  |  |  | 10 |  |  |  |  | 11 |  |  |  | 192 | 4 |
 | `Foundation` | 670 | 142 | 78 | 2 |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 | 78 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 423 | 20 |
@@ -1640,7 +1640,7 @@
 
 | 枝 | 宣言 | ファイル | フォルダ | 主なフォルダ（宣言） |
 |---|---:|---:|---:|---|
-| C | 4391 | 154 | 9 | Congruences 1839、Determinant 1202、OneLift 866、Derivatives 250 |
+| C | 4386 | 154 | 9 | Congruences 1839、Determinant 1197、OneLift 866、Derivatives 250 |
 | A | 987 | 38 | 5 | UpperBound 800、Derivatives 86、Foundation 71、Reduction 29 |
 | シーソー恒等式 | 493 | 24 | 2 | UpperBound 491、Foundation 2 |
 | B | 448 | 31 | 2 | Spanning 441、Reduction 7 |

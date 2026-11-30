@@ -8,7 +8,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:445 | 80 | 766 | 8165 | 3235 | 612 | 874 | `Lib.Weil.MixedModel`（206）、`Lib.CM.FormalGroup`（164）、`Lib.CM.Integrality`（110）、`Lib.General.Algebra`（60） | Sharpness. |
+| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:445 | 80 | 766 | 8165 | 3235 | 612 | 874 | `Lib.Weil.MixedModel`（178）、`Lib.CM.Integrality`（169）、`Lib.CM.FormalGroup`（107）、`Lib.Weil.Construction`（75） | Sharpness. |
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:549 | 9 | 158 | 1464 | 2363 | 4 | 2 | `Lib.Weil.Construction`（1）、`Lib.Adelic.QuotientMeasure`（1） | For a standard space `V`, there is a finite adelic vector `x` such that the integral vacuum `intVacuum V` is nonzero at the point `finVec x`. |
 
 主張の材料（直接使う定義・構造体）：`Data`、`E`、`E`、`Parameters`、`b`、`f`、`indicatorDatum`、`intVacuum`、`k`、`localPrimeSumTotal`、`m`、`piM`、`sharpnessVacuumScale`、`towerExp`、`twelveSpace`、`twelveTaylor`、`vacuumScale`、`weight`、`x`、`Φ`
@@ -41,8 +41,8 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_integral_isThetaFunction_twelveTaylor_eq` | Derivatives.Sharpness.BoundAttained:209 | 59 | 157 | 1399 | 2480 | 43 | 394 | `Lib.CM.Integrality`（106）、`Lib.CM.Sigma`（78）、`Lib.CM.GoodReduction`（43）、`Lib.CM.KroneckerLimit`（24） | Let `D` be admissible data for the parameters `P`, with `K = P.K = ℚ(√-d)` and `E = D.E` the cyclotomic extension `P.E D.towerExp` of `K`; `D.Φ` is the set of its infinite places `τ`. |
-| `norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:269 | 62 | 119 | 843 | 2186 | 4 | 93 | `Lib.Weil.DualPair`（33）、`Lib.Weil.MixedModel`（30）、`Lib.Weil.Construction`（24）、`Lib.General.Analysis`（5） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
+| `exists_integral_isThetaFunction_twelveTaylor_eq` | Derivatives.Sharpness.BoundAttained:209 | 59 | 157 | 1399 | 2480 | 43 | 394 | `Lib.CM.Integrality`（165）、`Lib.CM.Sigma`（78）、`Lib.CM.KroneckerLimit`（24）、`Lib.General.NumberTheory`（22） | Let `D` be admissible data for the parameters `P`, with `K = P.K = ℚ(√-d)` and `E = D.E` the cyclotomic extension `P.E D.towerExp` of `K`; `D.Φ` is the set of its infinite places `τ`. |
+| `norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:269 | 62 | 119 | 843 | 2186 | 4 | 93 | `Lib.Weil.Construction`（48）、`Lib.Weil.DualPair`（33）、`Lib.Weil.MixedModel`（6）、`Lib.General.Analysis`（5） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
 | `indicatorDatumMaximizer_spec` | Derivatives.Sharpness.BoundAttained:179 | 23 | 108 | 788 | 1519 | 2 | 0 |  | An order containing all residue classes gives a maximizer. |
 | `CMLattice.LeastValLE.exists_monomial` | Derivatives.Sharpness.LeastValuation:443 | 34 | 11 | 145 | 206 | 10 | 4 | `Lib.CM.Integrality`（4） | Let `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j`. |
 | `coeff_prod_rename_copyEmbedding` | Derivatives.Sharpness.BoundAttained:73 | 24 | 4 | 37 | 0 | 1 | 0 |  | The coefficient at `copyExponent α` of a product of series, each in the variables of its own copy, is the product of the coefficients at the exponents `α b` of the copies. |
@@ -56,19 +56,19 @@
 
 | フォルダ | 宣言 |
 |---|---:|
-| `Lib.Weil.Construction` | 499 |
-| `Lib.ClassField.Places` | 283 |
-| `Lib.Adelic.Adeles` | 262 |
-| `Lib.Weil.MixedModel` | 215 |
-| `Lib.CM.Integrality` | 165 |
-| `Lib.CM.FormalGroup` | 164 |
+| `Lib.Weil.Construction` | 407 |
+| `Lib.CM.Integrality` | 275 |
+| `Lib.ClassField.Places` | 257 |
+| `Lib.Adelic.FiniteAdeles` | 187 |
+| `Lib.Weil.MixedModel` | 179 |
 | `Lib.CM.Sigma` | 152 |
-| `Lib.ClassField.GaloisCohomology` | 148 |
-| `Lib.General.NumberTheory` | 129 |
-| `Lib.Adelic.Unitary` | 120 |
+| `Lib.Adelic.Unitary` | 146 |
+| `Lib.General.NumberTheory` | 130 |
+| `Lib.Weil.HeisenbergRepresentation` | 123 |
+| `Lib.ClassField.GaloisCohomology` | 120 |
+| `Lib.CM.FormalGroup` | 107 |
 | `Lib.General.LinearAlgebra` | 99 |
 | `Lib.ClassField.Global` | 95 |
 | `Lib.General.Algebra` | 92 |
 | `Lib.Shimura.ComplexTheta` | 86 |
-| `Lib.ClassField.HeckeL` | 76 |
 

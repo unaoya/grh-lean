@@ -171,6 +171,13 @@ lemma mem_Gamma_iff_range {g : G E s} :
     U.mem_range_map (by simp) (toAdele (E := E)).injective V.isUnit_J rfl hM_map
   exact ⟨γ, V.toRatCoords.symm_apply_eq.2 hγ⟩
 
+/-- `G.neg g ∈ W.neg.Γ ↔ g ∈ W.Γ`: reversing the signs preserves rational points.
+Rewritten from `New.Exchange.neg_mem_neg_Gamma_iff`. -/
+lemma neg_mem_Gamma_iff [HasPrimitiveRoot5040 E] (W : Space E n s) (g : G E s) :
+    G.neg g ∈ W.neg.Γ ↔ g ∈ W.Γ := by
+  rw [mem_Gamma_iff_range, mem_Gamma_iff_range]
+  simp [Space.neg]
+
 /-- Use the form of the space in the ordered Witt transport.
 Rewritten from `New.Space.witt`. -/
 protected noncomputable def wittTransport {X Y : Matrix n m E} (z : E)

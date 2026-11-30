@@ -2,7 +2,7 @@ module
 
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
 public import Lib.SiegelWeil.Tower.PrincipalIdeles
-public import Lib.Weil.MixedModel.Slices
+public import Lib.Weil.LineSlices.Slices
 public import Lib.Weil.MixedModel.AdelicInvolutions
 
 /-!

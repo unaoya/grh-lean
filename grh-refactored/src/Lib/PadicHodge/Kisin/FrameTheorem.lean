@@ -2,7 +2,7 @@ module
 
 public import Lib.PadicHodge.Kisin.Modules
 public import Lib.PadicHodge.Kisin.PeriodMatrixFrame
-public import Lib.PadicHodge.RadiusLemma
+public import Lib.PadicHodge.Kisin.RadiusLemma
 
 /-!
 # The frame theorem for Kisin modules and stability under normalising Galois elements

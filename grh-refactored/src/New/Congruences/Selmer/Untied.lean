@@ -1,5 +1,6 @@
 module
 
+public import Lib.GaloisRep.Main.SelmerModules
 public import New.Congruences.Selmer.OneSystem
 
 /-!

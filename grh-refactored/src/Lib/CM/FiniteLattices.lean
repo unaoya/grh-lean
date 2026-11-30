@@ -1,6 +1,6 @@
 module
 
-public import Lib.CM.GoodReduction
+public import Lib.CM.Integrality.GoodReduction
 
 /-!
 # Finitely many CM lattices

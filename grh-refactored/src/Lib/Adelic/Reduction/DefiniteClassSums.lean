@@ -375,6 +375,23 @@ lemma integral_quotMeasure_eq_classSum {V : Space E n 1} {F : G E (1 : n → ℤ
         rw [classSum, finsum_eq_sum_of_fintype, Finset.mul_sum]
         exact Finset.sum_congr rfl fun c _ ↦ by rw [mul_smul_comm, inv_natCast_smul_eq ℝ ℚ]
 
+/-- For a hermitian space `V` of rank zero, `∫ _ : G E t, (1 : ℂ) ∂V.quotMeasure = 1`.
+Rewritten from `New.Exchange.integral_one_quotMeasure_of_isEmpty`. -/
+lemma integral_one_quotMeasure_of_isEmpty [IsEmpty n] {t : n → ℤˣ} (V : Space E n t) :
+    ∫ _ : G E t, (1 : ℂ) ∂V.quotMeasure = 1 := by
+  -- The space is definite, so the volume is a class sum; the group is trivial, so there is one
+  -- class, with one automorphism.
+  obtain rfl : t = 1 := Subsingleton.elim t 1
+  have h_sub : Subsingleton (DoubleCoset.Quotient (V.Γf : Set (Gf E n)) (stdLevel E n)) :=
+    Quotient.mk''_surjective.subsingleton
+  have h_class : Unique (DoubleCoset.Quotient (V.Γf : Set (Gf E n)) (stdLevel E n)) :=
+    uniqueOfSubsingleton (DoubleCoset.mk V.Γf (stdLevel E n) 1)
+  have h_left : V.Γ.FixesLeft (fun _ : G E (1 : n → ℤˣ) ↦ (1 : ℂ)) := fun _ _ _ ↦ rfl
+  have h_level : stdLevel E n ≤ rightStabilizer fun _ : Gf E n ↦ (1 : ℂ) := fun _ _ _ ↦ rfl
+  rw [integral_quotMeasure_eq_classSum h_left (by simp) (stdLevel E n) h_level
+    continuous_const, classSum, finsum_unique, Nat.card_unique]
+  simp
+
 /-- Let `V` be a space with all signs `1`. Write `V.Γ` for its rational points `x⁻¹γx`
 (`γ ∈ U(J)(E)`) in `G = G_∞ × G_f` and `V.Γf` for their finite parts, and let `K` be a level, an
 open subgroup of `K₀ = stdLevel E n = G_f ∩ GL_n(Ô)`. Let `y` on `G_f` be left `V.Γf`-invariant with

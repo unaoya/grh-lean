@@ -212,10 +212,6 @@ variable {p : ℕ} [Fact p.Prime] (g : Gp p)
 
 open UniformSpace.Completion Variety IsLocalization
 
-@[simp]
-lemma Selmer.valuation_intQpBar_lt_one_iff {z : PadicAlgCl p} : intQpBar p z < 1 ↔ ‖z‖ < 1 := by
-  simpa using (valuation_intQpBar_le_iff 1 z).not
-
 instance : UniformContinuousConstSMul (Gp p) (PadicAlgCl p) :=
   ⟨fun g ↦ (isometry_smul _ g).uniformContinuous⟩
 

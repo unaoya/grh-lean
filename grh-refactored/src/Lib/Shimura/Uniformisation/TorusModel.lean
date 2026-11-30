@@ -2,9 +2,9 @@ module
 
 public import Lib.Shimura.AbelianScheme.IsogenyFlatness
 public import Lib.Shimura.Uniformisation.ArcExtension
-public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.Shimura.ThetaFamilies.ThetaFamilyRigidity
 public import Lib.Shimura.Uniformisation.AppellHumbert
-public import Lib.Shimura.Uniformisation.BallModel
+public import Lib.Shimura.ThetaFamilies.BallModel
 public import Lib.Shimura.Uniformisation.LieExponential
 
 /-!

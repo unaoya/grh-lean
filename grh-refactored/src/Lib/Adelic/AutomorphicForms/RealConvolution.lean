@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.Basic
 public import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
-public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.DiscreteSeries.FlenstedJensen.KernelFixes
 
 /-!
 # Convolution over real points, cusp kernels, the Petersson product and Poincaré series

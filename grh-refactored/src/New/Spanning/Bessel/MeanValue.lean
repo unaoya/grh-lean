@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bessel.FrameFibre
-public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.Spanning.Bessel.GramSection
 
 /-!

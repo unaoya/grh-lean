@@ -2,7 +2,7 @@ module
 
 public import Lib.Shimura.AbelianScheme.IsogenyFlatness
 public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.Shimura.ThetaFamilies.ThetaFamilyRigidity
 public import Lib.Shimura.Uniformisation.LieExponential
 public import Lib.Weil.Unramified.SplitHecke
 

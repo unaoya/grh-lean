@@ -1,0 +1,32 @@
+module
+
+public import Lib.Adelic.FiniteAdeles.Basic
+
+/-!
+# Algebra norm of finite adeles
+
+The finite adeles `𝔸f L` form a finite free module over `𝔸f K`.
+The map `adeleNorm K L : 𝔸f L →* 𝔸f K` is the corresponding algebra norm.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open Module Algebra NumberField Units
+
+namespace New
+
+variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+
+instance : Free (𝔸f K) (𝔸f L) := .of_basis (adeleBasis (finBasis K L))
+
+instance : Module.Finite (𝔸f K) (𝔸f L) := .of_basis (adeleBasis (finBasis K L))
+
+/-- For an extension L/K of number fields, the algebra norm from the finite adeles of L to the
+finite adeles of K, as a multiplicative map. -/
+noncomputable abbrev adeleNorm : 𝔸f L →* 𝔸f K := Algebra.norm (S := 𝔸f L) (𝔸f K)
+
+end New
+
+end

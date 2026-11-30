@@ -1,11 +1,11 @@
 ## grh-snapshot：exists_span_isAuxiliaryForm_eq_top の直接の入力
 
-根 `exists_span_isAuxiliaryForm_eq_top`（Determinant.Twist.LongForms:57）。根の閉包（New の中の辺）：New の宣言 2401。直接使う New の宣言 77、Lib・Mathlib の宣言 26。
+根 `exists_span_isAuxiliaryForm_eq_top`（Determinant.Twist.LongForms:57）。根の閉包（New の中の辺）：New の宣言 2396。直接使う New の宣言 77、Lib・Mathlib の宣言 26。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `span_short_lifts_eq_top` | Determinant.AuxiliaryForms.SpanningForms:826 | thm | 2333 | 819 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
-| `exists_firstPathPeriodTransfer` | Determinant.AuxiliaryForms.SpanningForms:441 | thm | 1405 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
+| `span_short_lifts_eq_top` | Determinant.AuxiliaryForms.SpanningForms:826 | thm | 2328 | 818 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| `exists_firstPathPeriodTransfer` | Determinant.AuxiliaryForms.SpanningForms:441 | thm | 1401 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
 | `IsFirstPathPeriodTransfer` | Determinant.AuxiliaryForms.SpanningForms:434 | def | 771 | 310 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
 | `normSqAt_goodProjTranslate_le` | UpperBound.Size.ArchimedeanSize:402 | thm | 641 | 25 |  |  |  |  | Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. |
 | `IsAuxiliaryForm` | Determinant.Twist.LongForms:44 | inductive・主張 | 568 | 2 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
@@ -20,8 +20,8 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 `span_short_lifts_eq_top` | — | 1394 | 771 | 603 | 555 | 548 | 548 |
-| 2 `exists_firstPathPeriodTransfer` | 1394 | — | 771 | 487 | 459 | 452 | 452 |
+| 1 `span_short_lifts_eq_top` | — | 1390 | 771 | 603 | 555 | 548 | 548 |
+| 2 `exists_firstPathPeriodTransfer` | 1390 | — | 771 | 487 | 459 | 452 | 452 |
 | 3 `IsFirstPathPeriodTransfer` | 771 | 771 | — | 457 | 454 | 447 | 447 |
 | 4 `normSqAt_goodProjTranslate_le` | 603 | 487 | 457 | — | 556 | 561 | 548 |
 | 5 `IsAuxiliaryForm` | 555 | 459 | 454 | 556 | — | 553 | 548 |

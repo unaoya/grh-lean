@@ -189,7 +189,7 @@ flowchart TD
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:397 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:434 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダごと：`Lib.CM.FormalGroup`（47）、`Lib.General.Algebra`（30）、`Lib.CM.Integrality`（18）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）、`Lib.CM.GoodReduction`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダごと：`Lib.CM.FormalGroup`（33）、`Lib.CM.Integrality`（33）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -198,13 +198,13 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダ
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 6 |
 | `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 4 |
-| `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:282 | 4 |
+| `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.Integrality.IntegralParameter:282 | 4 |
 | `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:411 | 4 |
-| `integralCoefficients_spec` | Lib.CM.FormalGroup.IntegralParameter:603 | 3 |
+| `integralCoefficients_spec` | Lib.CM.Integrality.IntegralParameter:603 | 3 |
 | `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:928 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:463 | 3 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 3 |
+| `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 2 |
 | `subst_inverseFormalParameter_mem_range` | Lib.CM.FormalGroup.FormalParameter:212 | 2 |
 | `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:55 | 2 |

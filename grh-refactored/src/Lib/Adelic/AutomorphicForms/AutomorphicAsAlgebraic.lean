@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.Adelic.AutomorphicForms.RealConvolution
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.Weil.Unramified.SplitHecke

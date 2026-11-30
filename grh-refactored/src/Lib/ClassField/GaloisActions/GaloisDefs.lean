@@ -1,6 +1,6 @@
 module
 
-public import Lib.Base
+public import Lib.General.Algebra.ValuationSubringCoercion
 
 /-!
 # Vocabulary of Galois theory: places, decomposition, Frobenius elements and inertia
@@ -73,9 +73,6 @@ class IsProGalois [TopologicalSpace Γ] extends IsGaloisGroup Γ K Ω, IsGalois 
   IsTopologicalGroup Γ, CompactSpace Γ, TotallyDisconnectedSpace Γ where
   /-- The stabiliser of every element of `Ω` is open in `Γ`. -/
   isOpen_stabilizer (x : Ω) : IsOpen (stabilizer Γ x : Set Γ)
-
-/-- A place `A` of `Ω` is read as its valuation: `A x`. -/
-scoped instance : CoeFun (ValuationSubring Ω) (Ω → ·.ValueGroup) := ⟨(·.valuation)⟩
 
 variable {Ω} (A : ValuationSubring Ω)
 

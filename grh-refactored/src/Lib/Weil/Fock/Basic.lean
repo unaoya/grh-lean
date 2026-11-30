@@ -3,7 +3,7 @@ module
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Measure.HaarModulus
 public import Lib.General.Measure.IntegralOperators
-public import Lib.Weil.Construction.WeilOperators
+public import Lib.Weil.HeisenbergRepresentation.WeilOperators
 public import Lib.General.Analysis.GaussianIntegral
 
 /-!

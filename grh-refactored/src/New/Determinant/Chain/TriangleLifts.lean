@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.OppositeSigns
 public import Lib.SiegelWeil.RallisInner.SharpData
 public import New.Determinant.Chain.PathData
 public import New.Determinant.Exchange.RemovingPlanes
@@ -63,7 +64,7 @@ variable {E N N' : Type} [Field E] [CMType E] [WeilData E] [Fintype N] [Decidabl
 that of `S`, after pull-back along the identification `G.neg` of the two unitary groups. -/
 lemma integral_neg_quotMeasure (F : G E (-s) → ℂ) :
     ∫ g : G E (-s), F g ∂S.neg.quotMeasure = ∫ g : G E s, F (G.neg g) ∂S.quotMeasure :=
-  (isForm_neg_iff_and_integral_neg S S.neg (neg_mem_neg_Gamma_iff S)).right F
+  (Space.isForm_neg_iff_and_integral_neg S S.neg S.neg_mem_Gamma_iff).right F
 
 /-- The linear isometry from forms of parameter `l` on `S` to forms of parameter `l` on the opposite
 space `S.neg`, by the identification `G.neg` of the two unitary groups. -/
@@ -73,7 +74,7 @@ def formNegEquiv (l : NumberField.InfinitePlace E → N → ℤ) :
   LinearIsometryEquiv.symm <| LinearEquiv.isometryOfInner
     -- a function is a form on `S.neg` if and only if its pull-back is a form on `S`
     (LinearEquiv.ofEq _ _ (Submodule.ext fun F ↦ by
-        exact ((isForm_neg_iff_and_integral_neg S S.neg (neg_mem_neg_Gamma_iff S)).left l F).symm)
+        exact ((Space.isForm_neg_iff_and_integral_neg S S.neg S.neg_mem_Gamma_iff).left l F).symm)
           ≪≫ₗ
       LinearEquiv.ofSubmodule' (LinearEquiv.funCongrLeft ℂ ℂ G.neg.toEquiv) _)
     -- the integrals defining the two inner products agree under the pull-back

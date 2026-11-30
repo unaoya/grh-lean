@@ -1,6 +1,6 @@
 module
 
-public import Lib.CM.GoodReduction
+public import Lib.CM.Integrality.GoodReduction
 
 /-!
 # Galois conjugates of CM curves: conjugate sections, isogenies and translates of θ

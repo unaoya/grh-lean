@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:894）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8762。そのうち**橋**（根から目標への道の上）14（行数 782）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8757。そのうち**橋**（根から目標への道の上）14（行数 782）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -56,10 +56,10 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.ComparisonHeights` | 10 | 5167 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3418 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 48 | 2277 | integral_forms_long |
-| `Determinant.Twist` | 31 | 1478 | integral_forms_long |
+| `OneLift.ComparisonHeights` | 10 | 5163 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3414 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 48 | 2272 | integral_forms_long |
+| `Determinant.Twist` | 31 | 1473 | integral_forms_long |
 | `OneLift.HeckeValues` | 48 | 1169 | integral_forms_long |
 | `Derivatives.Sharpness` | 5 | 766 | integral_forms_long |
 | `OneLift.TwistRatios` | 7 | 740 | integral_forms_long |

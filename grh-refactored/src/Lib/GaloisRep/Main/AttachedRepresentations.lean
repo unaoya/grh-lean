@@ -1,7 +1,8 @@
 module
 
 public import Lib.GLn.SchurModule.SchurNorm
-public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.HeckeAvatars.Characters
+public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.Weil.DualPair.FiniteAction
 
 /-!

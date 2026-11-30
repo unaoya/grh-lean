@@ -5,9 +5,7 @@ public import Lib.General.Topology
 /-!
 # Continuous real-complex forms
 
-This module defines complex-valued continuous forms that are real-linear in their first variable
-and complex-linear in their second. The theta-function dictionary and Appell–Humbert theory use
-this type for forms on finite-dimensional complex spaces.
+A real-complex form on `V` is an element of `V →L[ℝ] V →L[ℂ] ℂ`.
 -/
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Geometry.SerreTheorem
-public import Lib.Shimura.ThetaNormality.RiemannRelation
+public import Lib.Shimura.ThetaModuli.RiemannRelation
 public import Lib.Shimura.Uniformisation.TorusModel
 
 /-!

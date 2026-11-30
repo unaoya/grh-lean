@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.HarishChandra.Parameters
 
 /-!
 # Steep parameters for discrete series

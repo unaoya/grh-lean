@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.IntegralLattices
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 
 /-! # Explicit pair splitting over valued fields and finite adeles -/
 

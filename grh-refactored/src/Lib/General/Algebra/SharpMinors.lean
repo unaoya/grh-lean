@@ -180,13 +180,41 @@ lemma mem_span_row_mul_diagonal_mul_iff {U V : GL k O} {d v : k → O} :
 a square matrix `N` has the valuation of `det N` as its length. -/
 lemma length_quotient_span_row (N : Matrix k k O) :
     length O ((k → O) ⧸ span O (Set.range N.row)) = addVal O N.det := by
-  -- The Smith normal form is stated for the classical decidable equality on `k`.
-  obtain rfl : ‹DecidableEq k› = Classical.decEq k := Subsingleton.elim _ _
-  let : DecidableEq k := Classical.decEq k
-  -- For `N = Q * diagonal d * P` the rows span the kernel of the surjection onto the product of
-  -- the `O / d i` that sends `v` to the classes of the coordinates of `v P⁻¹`.
-  obtain ⟨Q, -, P, -, d, rfl⟩ : ∃ᵉ (Q ∈ intGL k (⊤ : Subring O)) (P ∈ intGL k (⊤ : Subring O))
-      (d : k → O), N = Q.val * diagonal d * P.val := isValuationPair_top.smith_normal_form N
+  by_cases h_det : N.det = 0
+  · -- A nonzero right-kernel vector gives a functional killing every row.
+    obtain ⟨v, hv, hNv⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h_det
+    obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := by
+      by_contra! h
+      exact hv (funext h)
+    let L := span O (Set.range N.row)
+    let f : (k → O) →ₗ[O] O := ∑ j, v j • LinearMap.proj j
+    have hf (x : k → O) : f x = x ⬝ᵥ v := by
+      simp [f, dotProduct, mul_comm]
+    have hL : L ≤ f.ker := by
+      apply span_le.2
+      rintro _ ⟨j, rfl⟩
+      change N.row j ∈ f.ker
+      rw [LinearMap.mem_ker, hf]
+      exact congrFun hNv j
+    let g := L.liftQ f hL
+    let e : O →ₗ[O] (k → O) ⧸ L :=
+      LinearMap.toSpanSingleton O _ (L.mkQ (Pi.single i 1))
+    have he (a : O) : g (e a) = a * v i := by
+      change g (a • L.mkQ (Pi.single i 1)) = _
+      rw [map_smul, Submodule.mkQ_apply, Submodule.liftQ_apply, hf]
+      simp
+    have h_inj : Function.Injective e := fun x y h ↦
+      mul_right_cancel₀ hi (by simpa only [he] using congrArg g h)
+    have h_len : length O O = ⊤ := by
+      have h_zero : length O (O ⧸ (⊥ : Ideal O)) = ⊤ := by
+        rw [← Ideal.span_singleton_zero, length_quot_span_eq_addVal, addVal_zero]
+      exact (AlgEquiv.quotientBot O O).toLinearEquiv.length_eq.symm.trans h_zero
+    rw [h_det, addVal_zero]
+    refine le_antisymm le_top ?_
+    rw [← h_len]
+    exact length_le_of_injective e h_inj
+  -- The full-rank submodule theorem gives diagonal factors.
+  obtain ⟨Q, P, d, rfl⟩ := exists_pid_diagonal_factors N h_det
   let π : (k → O) →ₗ[O] ∀ i, QuotSpan (d i) :=
     LinearMap.piMap (fun i ↦ (Ideal.span {d i}).mkQ) ∘ₗ P⁻¹.1.vecMulLinear
   have h_surj : Function.Surjective π :=

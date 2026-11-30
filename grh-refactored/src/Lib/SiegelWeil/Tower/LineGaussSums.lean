@@ -2,8 +2,8 @@ module
 
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
-public import Lib.Weil.MixedModel.Slices
-public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Lib.Weil.LineSlices.Slices
+public import Lib.Weil.Construction.SchwartzBruhat
 
 /-!
 # Standard partners, shear invariance, Gauss sums along lines and coefficients of lifts

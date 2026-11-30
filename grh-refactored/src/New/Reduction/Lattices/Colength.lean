@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.Algebra.FittingIdealsAndLengths
+import Lib.General.Algebra.SharpMinors
 
 /-!
 # Colength of modules, and endomorphisms surjective up to a bounded colength
@@ -238,36 +239,28 @@ into `N` by a square matrix whose determinant divides `z`, then `relLength M N`,
 lemma ColengthDvd.relLength_le [IsDomain O] [IsDiscreteValuationRing O]
     (hMN : ColengthDvd M N z) (hM : M.FG) :
     relLength M N ≤ length O (O ⧸ Ideal.span {z}) := by
-  -- For generators `Φ` of `M` the hypothesis gives a matrix `m` with `det m ∣ z` and `m Φ` in `N`.
-  -- Write `m = Q * diagonal a * P` in Smith normal form. The vectors `Ψ = P Φ` still generate `M`
-  -- and `a j • Ψ j ∈ N`, so the quotient is an image of the product of the `O / a j`.
-  -- `DVR O` bundles the two instances above; it is assumed by the imported lemmas on lengths.
   have : DVR O := {}
   obtain ⟨n, Φ, rfl⟩ := fg_iff_exists_fin_generating_family.1 hM
   obtain ⟨m, hm_det, hm_mem⟩ := hMN n Φ fun i ↦ subset_span ⟨i, rfl⟩
-  obtain ⟨Q, -, P, -, a, rfl⟩ := isValuationPair_top.smith_normal_form m
-  let Ψ : Fin n → V := P.val • Φ
-  have h_comb : diagonal a • Ψ = Q⁻¹.val • (Q.val * diagonal a * P.val) • Φ := by
-    simp only [Ψ, smul_smul, mul_assoc, Units.inv_mul_cancel_left]
-  have h_kill (j : Fin n) : a j • N.mkQ (Ψ j) = 0 := by
-    rw [← map_smul, mkQ_apply, Quotient.mk_eq_zero,
-      show a j • Ψ j = (diagonal a • Ψ) j by simp [diagonal], h_comb]
-    exact N.sum_mem fun i _ ↦ N.smul_mem (Q⁻¹.val j i) (hm_mem i)
-  let π : (∀ j : Fin n, O ⧸ Ideal.span {a j}) →ₗ[O] V ⧸ N :=
-    ∑ j, liftQSpanSingleton (a j) (.toSpanSingleton O _ (N.mkQ (Ψ j))) (h_kill j) ∘ₗ .proj j
-  have h_onto : (span O (Set.range Φ)).map N.mkQ ≤ .map π ⊤ := by
-    rw [map_le_iff_le_comap, span_le]
+  -- Each row of the matrix is a relation on the images of the generators in `V ⧸ N`.
+  let L := span O (Set.range m.row)
+  let f : (Fin n → O) →ₗ[O] V ⧸ N := N.mkQ ∘ₗ Fintype.linearCombination O Φ
+  have h_rel : L ≤ f.ker := by
+    apply span_le.2
     rintro _ ⟨i, rfl⟩
-    refine ⟨fun j ↦ Submodule.Quotient.mk (P⁻¹.val i j), mem_top, ?_⟩
-    have h_back : P⁻¹.val • Ψ = Φ := by simp [Ψ, smul_smul]
-    -- The classes stay `Submodule.Quotient.mk`, the form on which `π` evaluates.
-    simp [π, ← h_back, -Ideal.Quotient.mk_eq_mk]
-  have h_dvd : ∏ j, a j ∣ z := .trans (by simp) hm_det
+    change m.row i ∈ f.ker
+    rw [LinearMap.mem_ker, LinearMap.comp_apply, Fintype.linearCombination_apply,
+      mkQ_apply, Quotient.mk_eq_zero]
+    exact hm_mem i
+  let g := L.liftQ f h_rel
+  have h_image : g.range = (span O (Set.range Φ)).map N.mkQ := by
+    rw [Submodule.range_liftQ, LinearMap.range_comp, Fintype.range_linearCombination]
   calc relLength (span O (Set.range Φ)) N
-    _ ≤ length O (⊤ : Submodule O (∀ j : Fin n, O ⧸ Ideal.span {a j})) :=
-      (relLength_eq_length_map_mkQ _ _).trans_le (length_le_of_le_map π ⊤ h_onto)
-    _ = IsDiscreteValuationRing.addVal O (∏ j, a j) := by simp [addVal_prod]
-    _ ≤ IsDiscreteValuationRing.addVal O z := IsDiscreteValuationRing.addVal_le_iff_dvd.2 h_dvd
+    _ = length O g.range := by rw [relLength_eq_length_map_mkQ, h_image]
+    _ ≤ length O ((Fin n → O) ⧸ L) :=
+      length_le_of_surjective g.rangeRestrict (LinearMap.range_eq_top.1 g.range_rangeRestrict)
+    _ = IsDiscreteValuationRing.addVal O m.det := Selmer.length_quotient_span_row m
+    _ ≤ IsDiscreteValuationRing.addVal O z := IsDiscreteValuationRing.addVal_le_iff_dvd.2 hm_det
     _ = length O (O ⧸ Ideal.span {z}) := length_quot_span_eq_addVal.symm
 
 /-- Largest natural exponent allowed by a real colength bound.

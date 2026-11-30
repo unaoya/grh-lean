@@ -4,7 +4,7 @@ public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.Adelic.Hecke.IntegralLatticeFunctions
 public import Lib.Weil.Unramified.HeckeGL
 public import Lib.Adelic.Unitary.Defs
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.Adelic.Unitary.SphericalVectors
 
 /-!

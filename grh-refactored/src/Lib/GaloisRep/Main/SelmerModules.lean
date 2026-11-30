@@ -1,12 +1,12 @@
 module
 
 public import Lib.Adelic.Adeles.LocalFactors
-public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.ClassField.Global.CMConjugation
 public import Lib.General.Algebra.FittingIdealsAndLengths
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 public import Lib.ClassField.Places.Ideles
 public import Lib.ClassField.GaloisCohomology.SelmerModules
-public import Lib.ClassField.HeckeCharacter.NormOneCharacters
+public import Lib.ClassField.Global.NormOneCharacters
 
 /-!
 # Selmer modules, Tate twists, components of cocycles and places above a prime
@@ -83,36 +83,7 @@ contains a primitive root of unity of order `7! = 5040` (`New.HasPrimitiveRoot50
 class CMFieldWithRoot5040 (E : Type*) [Field E] extends EmbeddedNumberField E,
   NumberField.IsCMField E, HasPrimitiveRoot5040 E
 
-/-! ### Valuation, places and complex conjugation -/
-
-/-- Here `Ω` is the fixed algebraic closure of ℚ into which `E` is embedded, and `cmConj` is the
-chosen element of Gal(Ω/ℚ). The lemma says `cmConj` is a complex conjugation: for some embedding
-`j : Ω → ℂ`, `j (cmConj x)` is the complex conjugate of `j x` for all `x`. -/
-lemma isComplexConj_cmConj : IsComplexConj cmConj :=
-  (exists_isComplexConj Gal(Ω/ℚ) Rat.isReal_infinitePlace).choose_spec
-
 variable {E} {G O O' n : Type _} [CommRing O] [CommRing O'] [Fintype n] [DecidableEq n] [Monoid G]
-
-/-- The chosen complex conjugation `cmConj` of `Ω` is an involution. -/
-@[simp]
-lemma cmConj_cmConj (x : Ω) : cmConj (cmConj x) = x := by
-  rw [← AlgEquiv.mul_apply, isComplexConj_cmConj.mul_self, AlgEquiv.one_apply]
-
-/-- On the CM field `E ⊆ Ω`, the chosen complex conjugation `cmConj` of `Ω` restricts to the complex
-conjugation `star` of `E`. -/
-@[simp]
-lemma cmConj_algebraMap (x : E) : cmConj (algebraMap E Ω x) = algebraMap E Ω (star x) := by
-  -- Compare both sides under a complex embedding `j` that turns `cmConj` into complex conjugation.
-  obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ y : Ω, j (cmConj y) = star (j y) := isComplexConj_cmConj
-  have h_star : j (algebraMap E Ω (star x)) = star (j (algebraMap E Ω x)) :=
-    map_star_complex (j.comp (algebraMap E Ω)) x
-  exact j.injective (by rw [hj, h_star])
-
-/-- The endomorphism `g ↦ c g c` of `Gal(Ω/E)`, where `c` is the chosen complex conjugation
-`New.cmConj`. -/
-def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
-  MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
-    (by aesop)
 
 /-! ### Twists and Selmer modules -/
 

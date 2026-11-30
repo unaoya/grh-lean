@@ -3,7 +3,7 @@ module
 public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Algebra.MultivariatePolynomials
-public import Lib.Weil.Fock.DualPairOperations
+public import Lib.Weil.OscillatorData.DualPairOperations
 
 /-!
 # Fock space oscillator actions, joint harmonics and Fischer decomposition

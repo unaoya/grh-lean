@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
-public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.GaloisActions.GaloisDefs
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 
 /-! # Representations over p-adic fields and restriction of scalars -/

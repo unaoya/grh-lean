@@ -231,29 +231,29 @@ flowchart TD
 | `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:524 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
 | `unitLinearVector_spec` | Derivatives.Vacuum.ShortVectors:618 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |
 | `frameCopies_spec` | Derivatives.Vacuum.ShortVectors:664 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
-| `vacuumRootRepresentative_spec` | Derivatives.Vacuum.TightFrames:151 | thm | 42 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
-| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:274 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
-| `span_vacuumRoot_eq` | Derivatives.Vacuum.TightFrames:305 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
-| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:355 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:450 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:487 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:576 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:739 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:842 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
-| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:923 | thm | 33 | Let `V` be a standard space (signs `1`, point the identity). |
+| `vacuumRootRepresentative_spec` | Derivatives.Vacuum.TightFrames:152 | thm | 42 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
+| `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:275 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
+| `span_vacuumRoot_eq` | Derivatives.Vacuum.TightFrames:306 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
+| `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:356 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:451 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:488 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:740 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:843 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
+| `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:924 | thm | 33 | Let `V` be a standard space (signs `1`, point the identity). |
 | `differentCyclotomicFactor_spec` | Foundation.Fields.ChosenPlaces:457 | thm | 36 | At every infinite place `v` of `E = P.E s`, the generator `δ = P.deltaE s` of the different has `｜δ｜_v = A * towerDeg s * √d` for some `A > 0` with `｜log A｜ ≤ P.constantBound`. |
 | `zetaFactorPhase_spec` | Foundation.Fields.PrimeDecomposition:315 | thm | 38 | Each explicitly phased factor is real and its phase has norm one. |
 | `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:516 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 488。フォルダごと：`Lib.Weil.Construction`（90）、`Lib.CM.FormalGroup`（76）、`Lib.General.NumberTheory`（61）、`Lib.General.Algebra`（54）、`Lib.Adelic.Adeles`（42）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（22）、`Lib.Shimura.ComplexTheta`（11）、`Lib.Adelic.Unitary`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 488。フォルダごと：`Lib.Weil.Construction`（81）、`Lib.General.NumberTheory`（61）、`Lib.CM.FormalGroup`（56）、`Lib.General.Algebra`（54）、`Lib.CM.Integrality`（52）、`Lib.Adelic.FiniteAdeles`（40）、`Lib.CM.Sigma`（37）、`Lib.ClassField.Places`（18）、`Lib.Adelic.Unitary`（13）、`Lib.Shimura.ComplexTheta`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 16 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 12 |
+| `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 12 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 10 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 9 |
-| `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 8 |
+| `IsSeriesGenerator.generator_mem` | Lib.CM.Integrality.IntegralParameter:159 | 8 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 8 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 7 |

@@ -8,37 +8,37 @@
 |---|---|---:|
 | `Data.span_short_integralRamified_eq_top` | 上界 | 7684 |
 | `Data.indexLe_normalizedPoincare` | 上界 | 9243 |
-| `Data.enough_forms` | 上界 | 10083 |
+| `Data.enough_forms` | 上界 | 10078 |
 | `Data.integral_forms_long` | 下界 | 24366 |
 
-上界の合併 14468、下界の合併 24366、上界だけ 2526、下界だけ 12424、共通 11942。
+上界の合併 14468、下界の合併 24366、上界だけ 2527、下界だけ 12425、共通 11941。
 
 ## 2. フォルダごと
 
 | フォルダ | `span_short_integralRamified_eq_top` | `indexLe_normalizedPoincare` | `enough_forms` | `integral_forms_long` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1152 | 1214 | 1763 | 2091 | 19 | 198 | 1893 |
+| Lib.Adelic | 1154 | 1216 | 1765 | 2097 | 19 | 202 | 1895 |
 | Lib.Analytic | 3 | 3 | 3 | 10 | 0 | 4 | 6 |
 | Lib.Base | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | Lib.CM | 434 | 609 | 19 | 635 | 0 | 14 | 621 |
-| Lib.ClassField | 639 | 651 | 655 | 1419 | 0 | 698 | 721 |
-| Lib.Cohomology | 0 | 0 | 0 | 1055 | 0 | 1055 | 0 |
+| Lib.ClassField | 640 | 651 | 659 | 1425 | 0 | 704 | 721 |
+| Lib.Cohomology | 0 | 0 | 0 | 1061 | 0 | 1061 | 0 |
 | Lib.Cyclotomic | 0 | 0 | 0 | 147 | 0 | 147 | 0 |
 | Lib.DiscreteSeries | 696 | 696 | 1044 | 1263 | 27 | 68 | 1195 |
-| Lib.GLn | 317 | 322 | 201 | 423 | 12 | 99 | 324 |
-| Lib.GaloisRep | 71 | 71 | 67 | 819 | 0 | 748 | 71 |
-| Lib.General | 783 | 894 | 951 | 2053 | 28 | 931 | 1122 |
+| Lib.GLn | 318 | 323 | 202 | 425 | 12 | 100 | 325 |
+| Lib.GaloisRep | 71 | 71 | 67 | 814 | 0 | 743 | 71 |
+| Lib.General | 785 | 896 | 948 | 2055 | 29 | 932 | 1123 |
 | Lib.LocalGL | 201 | 201 | 201 | 412 | 0 | 211 | 201 |
-| Lib.PadicComparison | 0 | 0 | 0 | 557 | 0 | 557 | 0 |
-| Lib.PadicHodge | 1 | 1 | 1 | 1033 | 0 | 1032 | 1 |
+| Lib.PadicComparison | 0 | 0 | 0 | 551 | 0 | 551 | 0 |
+| Lib.PadicHodge | 0 | 0 | 0 | 1031 | 0 | 1031 | 0 |
 | Lib.Shimura | 108 | 108 | 32 | 1396 | 0 | 1281 | 115 |
 | Lib.SiegelWeil | 0 | 0 | 173 | 698 | 5 | 530 | 168 |
 | Lib.Speed | 2 | 2 | 2 | 2 | 0 | 0 | 2 |
-| Lib.Weil | 1528 | 1565 | 943 | 1891 | 238 | 475 | 1416 |
+| Lib.Weil | 1523 | 1561 | 935 | 1887 | 238 | 475 | 1412 |
 | New.Appendix | 13 | 13 | 300 | 312 | 0 | 12 | 300 |
 | New.Congruences | 0 | 0 | 0 | 1823 | 0 | 1823 | 0 |
 | New.Derivatives | 96 | 409 | 16 | 592 | 85 | 252 | 340 |
-| New.Determinant | 3 | 5 | 29 | 1229 | 1 | 1197 | 32 |
+| New.Determinant | 3 | 5 | 29 | 1224 | 1 | 1192 | 32 |
 | New.Foundation | 409 | 466 | 259 | 539 | 111 | 143 | 396 |
 | New.OneLift | 0 | 0 | 0 | 856 | 0 | 856 | 0 |
 | New.Reduction | 247 | 278 | 226 | 290 | 57 | 40 | 250 |
@@ -52,8 +52,7 @@
 | フォルダ | 宣言 | 主なモジュール | 入口の数 | 主な入口（モジュール） |
 |---|---:|---|---:|---|
 | Lib.GaloisRep | 71 | Lib.GaloisRep.Hilbert90.TameActions 53、Lib.GaloisRep.Hilbert90.UnitaryGroups 17、Lib.GaloisRep.BaseChange.Defs 1 | 3 | `exists_isRootChoice`（Lib.LocalGL.Shintani.CosetRootChoice）、`exists_orthonormal_frame_Ô`（Lib.Adelic.Witt.WittTheorem）、`exists_snd_div_divStar_finIdeleIncl_eq_one`（Lib.ClassField.HeckeCharacter.Basic） |
-| Lib.PadicHodge | 1 | Lib.PadicHodge.PeriodRings.AxTheorem 1 | 3 | `valuation_comap_intQpBar_lt_one`（Lib.ClassField.Places.DecompositionCompletion）、`IsPlaceOver.valuation_sub_lt_one_iff_of_localArtin_eq`（Lib.ClassField.Local.ArtinMap）、`isPlaceOver_placeOfEmb`（Lib.ClassField.Places.DecompositionCompletion） |
 | Lib.Shimura | 115 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28、Lib.Shimura.Uniformisation.AdelicFrames 21、Lib.Shimura.HeckeTower.HeckeData 8 | 142 | `instIsFullRankLatticeForallProdInfinitePlaceComplexRealLattice`（Lib.Weil.Construction.ThetaDictionary）、`CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`Filling.rowCoords_fst_mem_freeLattice`（New.Spanning.Unfolding.CutoffIntegral）、`existsUnique_mul_toRealVectors_add_mem`（Lib.Adelic.Reduction.LatticeCovolumes）、`classLatticeDomain_spec`（Lib.Adelic.Reduction.LatticeCovolumes）、`Filling.exists_rowCoords_fst_eq`（New.Spanning.Unfolding.CutoffIntegral） |
-| Lib.ClassField | 721 | Lib.ClassField.GaloisCohomology.ContinuousCocycles 65、Lib.ClassField.Places.ValuationSubrings 54、Lib.ClassField.Places.LocalFields 51、Lib.ClassField.Places.DecompositionCompletion 46 | 331 | `Data.norm_detCharAt_diagN_le`（New.UpperBound.Divisibility.ValuationAtLevel）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.UpperBound.Objects.AdmissibleCombinations）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.UpperBound.Divisibility.ValuationAtNonSplitPrimes）、`Parameters.irreducible_cyclotomic`（New.Reduction.Data.FieldsAndPlaces）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer）、`SiegelWeil.hasHeckePolynomial_of_apply_eq_smul_det`（Lib.Weil.Unramified.HeckeTransfer） |
-| Lib.CM | 621 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.GoodReduction 53、Lib.CM.FormalGroup.IntegralParameter 52 | 174 | `CMLattice.rescaledThetaPolynomial_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.thetaFrobeniusRemainder_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.Derivatives.Vacuum.StandardDataProducts）、`Parameters.exists_isJetConjugate_translates`（New.Derivatives.Vacuum.IntegralVacuum）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.Derivatives.Vacuum.JetIntegrality）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.Derivatives.FormalGroup.ThetaProducts） |
+| Lib.ClassField | 721 | Lib.ClassField.GaloisCohomology.ContinuousCocycles 65、Lib.ClassField.Places.ValuationSubrings 54、Lib.ClassField.Places.LocalFields 51、Lib.ClassField.Places.DecompositionCompletion 46 | 332 | `Data.norm_detCharAt_diagN_le`（New.UpperBound.Divisibility.ValuationAtLevel）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.UpperBound.Objects.AdmissibleCombinations）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.UpperBound.Divisibility.ValuationAtNonSplitPrimes）、`Parameters.irreducible_cyclotomic`（New.Reduction.Data.FieldsAndPlaces）、`SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum`（Lib.SiegelWeil.Formula.LagrangianZeroTerms）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer） |
+| Lib.CM | 621 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.Integrality.GoodReduction 53、Lib.CM.Integrality.IntegralParameter 52 | 174 | `CMLattice.rescaledThetaPolynomial_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.thetaFrobeniusRemainder_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.Derivatives.Vacuum.StandardDataProducts）、`Parameters.exists_isJetConjugate_translates`（New.Derivatives.Vacuum.IntegralVacuum）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.Derivatives.Vacuum.JetIntegrality）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.Derivatives.FormalGroup.ThetaProducts） |
 

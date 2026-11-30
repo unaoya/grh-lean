@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import Lib.Weil.DualPair.WeilAction
 

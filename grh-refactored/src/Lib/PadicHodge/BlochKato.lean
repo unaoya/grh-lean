@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.Crystalline.FixedRatios
+public import Lib.PadicHodge.PeriodRatios.FixedRatios
 public import Lib.PadicHodge.Crystalline.HodgeTateJumps
 public import Lib.General.Measure.HaarModulus
 public import Lib.ClassField.Places.PadicRootsOfUnity

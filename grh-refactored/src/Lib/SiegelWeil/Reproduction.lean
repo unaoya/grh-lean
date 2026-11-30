@@ -2,7 +2,7 @@ module
 
 public import Lib.DiscreteSeries.Holomorphic.ModelFunction
 public import Lib.SiegelWeil.RallisInner.SharpData
-public import Lib.Weil.DualPair.HolomorphicData
+public import Lib.Weil.HolomorphicTheta.HolomorphicData
 public import Lib.Adelic.Unitary.Kronecker
 
 /-!

@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.Polarisation
 public import New.Determinant.Exchange.TheoremForPartners
 public import New.OneLift.ComparisonOperator.DeterminantProducts
@@ -1024,7 +1025,7 @@ lemma integral_modKernel_signedBlockDeterminantPoly_of_isEmpty [IsEmpty b] {s : 
   have h_integrand (x : G E (blockSigns f)) : (α.val x.det : ℂ)⁻¹ *
       modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 1 (signedBlockDeterminantPoly f σW η) x g = 1 := by
     simp [signedBlockDeterminantPoly_of_isEmpty, modKernel_one_of_isEmpty, Subsingleton.eq_one x]
-  simpa only [h_integrand] using integral_one_quotMeasure_of_isEmpty V'
+  simpa only [h_integrand] using V'.integral_one_quotMeasure_of_isEmpty
 
 end New.Exchange
 

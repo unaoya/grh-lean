@@ -1,6 +1,6 @@
 module
 
-public import Lib.CM.FormalGroup.IntegralParameter
+public import Lib.CM.Integrality.IntegralParameter
 public import Lib.General.Algebra.SeriesBounds
 
 /-!

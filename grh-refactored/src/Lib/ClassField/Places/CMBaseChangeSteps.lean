@@ -1,6 +1,8 @@
 module
 
-public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.FiniteAdeles.Norm
+public import Lib.Adelic.FiniteAdeles.IdeleMaps
+public import Lib.General.Topology
 
 /-! # Prime-degree CM base change with a norm character -/
 

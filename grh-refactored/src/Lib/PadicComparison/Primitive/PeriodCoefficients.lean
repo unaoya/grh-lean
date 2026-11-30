@@ -2,8 +2,8 @@ module
 
 public import Lib.Cohomology.TorsionTheories
 public import Lib.PadicComparison.Descent.AlmostDescent
-public import Lib.PadicComparison.HodgeTate.GenericFibre
-public import Lib.PadicHodge.ArtinSchreierSequence
+public import Lib.PadicComparison.Primitive.GenericFibre
+public import Lib.PadicHodge.Kisin.ArtinSchreierSequence
 public import Lib.Cohomology.Etale.Basic
 public import Lib.Cohomology.Hodge.CupProduct
 

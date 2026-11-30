@@ -5,20 +5,20 @@
 | 部品 | 宣言 | Lib のガロア表現 | Lib のガロアコホモロジー | New の合同・セルマー | Lib のジーゲル–ヴェイユ | Lib のヘッケの L 関数 |
 |---|---:|---:|---:|---:|---:|---:|
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` | 0 | 2 | 0 | 0 | 0 |
-| ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | 72 | 148 | 0 | 0 | 76 |
-| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | 72 | 148 | 0 | 220 | 80 |
-| ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | 67 | 148 | 0 | 0 | 76 |
+| ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | 72 | 120 | 0 | 0 | 76 |
+| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | 72 | 120 | 0 | 220 | 80 |
+| ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | 67 | 120 | 0 | 0 | 76 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | 0 | 2 | 0 | 0 | 0 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | 72 | 148 | 0 | 0 | 76 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | 67 | 148 | 0 | 0 | 76 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | 72 | 120 | 0 | 0 | 76 |
+| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | 67 | 120 | 0 | 0 | 76 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | 0 | 2 | 0 | 0 | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | 72 | 149 | 0 | 0 | 78 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 72 | 149 | 0 | 0 | 76 |
-| A(a) | `span_short_integralRamified_eq_top` | 72 | 149 | 0 | 0 | 78 |
-| A(b) | `indexLe_normalizedPoincare` | 72 | 149 | 0 | 0 | 78 |
-| B | `enough_forms` | 72 | 149 | 0 | 180 | 80 |
-| 下界 C | `integral_forms_long` | 822 | 242 | 1839 | 710 | 84 |
-| 主不等式 | `star_inequality` | 822 | 242 | 1839 | 714 | 84 |
+| 合成持ち上げの整除性 | `localSourceModule_spec` | 72 | 120 | 0 | 0 | 78 |
+| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 72 | 120 | 0 | 0 | 76 |
+| A(a) | `span_short_integralRamified_eq_top` | 72 | 120 | 0 | 0 | 78 |
+| A(b) | `indexLe_normalizedPoincare` | 72 | 120 | 0 | 0 | 78 |
+| B | `enough_forms` | 72 | 120 | 0 | 180 | 80 |
+| 下界 C | `integral_forms_long` | 817 | 202 | 1839 | 710 | 84 |
+| 主不等式 | `star_inequality` | 817 | 202 | 1839 | 714 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：2 本の辺
 

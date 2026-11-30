@@ -1,5 +1,6 @@
 module
 
+public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.ClassField.GreenbergWiles.Relations
 public import New.Congruences.Selmer.SelmerData
 

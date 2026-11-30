@@ -1,6 +1,6 @@
 module
 
-public import Lib.CM.FormalGroup.IntegralParameter
+public import Lib.CM.Integrality.IntegralParameter
 
 /-!
 # The integrality principle in one variable

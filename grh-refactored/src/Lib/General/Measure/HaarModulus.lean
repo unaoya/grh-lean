@@ -401,9 +401,20 @@ of `O`). Then `g : GL n R` scales Haar measure on `n → R` by the same factor a
 HANDOFF: use `inv_distribHaarChar_GL_eq_genIndex_det_of_ops` with supplied valuation pair operations. -/
 lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
     (hO_compact : IsCompact (O : Set R)) (hO_val : IsValuationPair O) (g : GL n R) :
-    (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det :=
-  inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g
-    (hO_val.smith_normal_form g.val)
+    (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det := by
+  have h_step (a b : R) : Nonempty (PairStep O a b) := by
+    obtain ⟨e, he, h_le⟩ := hO_val a b
+    obtain ⟨x, hx⟩ := Submodule.mem_span_singleton.1
+      (h_le (Submodule.mem_sup_left (Submodule.subset_span (Set.mem_singleton a))))
+    obtain ⟨z, hz⟩ := Submodule.mem_span_singleton.1
+      (h_le (Submodule.mem_sup_right (Submodule.subset_span (Set.mem_singleton b))))
+    exact ⟨⟨e, x, z, Subtype.ext he, by simpa [Subring.smul_def, mul_comm] using hx.symm,
+      by simpa [Subring.smul_def, mul_comm] using hz.symm⟩⟩
+  -- The modulus is a proposition, so the operations can be opened from a nonemptiness proof.
+  obtain ⟨split⟩ : Nonempty (ValuationPairOps O) :=
+    Classical.nonempty_pi.2 fun a ↦ Classical.nonempty_pi.2 (h_step a)
+  exact inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g
+    (split.exists_smith g.val)
 
 /-- Compute the modulus via the Smith factors for the supplied valuation pair operations.
 Rewritten from `New.inv_distribHaarChar_GL_eq_genIndex_det`. -/

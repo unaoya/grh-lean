@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 
 /-!
 # Matrices over the finite adeles

@@ -1,9 +1,10 @@
 module
 
 public import Lib.ClassField.Global.NormTheorems
-public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.ClassField.Global.CMConjugation
+public import Lib.ClassField.Global.NormOneCharacters
 public import Lib.Adelic.Adeles.IdeleModulus
-public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.ClassField.Places.CMExtensions
 public import Lib.ClassField.Global.AlbertBrauerHasseNoether
 

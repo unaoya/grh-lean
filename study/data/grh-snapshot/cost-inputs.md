@@ -1,10 +1,10 @@
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（OneLift.ComparisonHeights.LiftVolumeHeight:772）。根の閉包（New の中の辺）：New の宣言 5830。直接使う New の宣言 101、Lib・Mathlib の宣言 13。
+根 `heightLe_liftDeterminant_ratio`（OneLift.ComparisonHeights.LiftVolumeHeight:772）。根の閉包（New の中の辺）：New の宣言 5826。直接使う New の宣言 101、Lib・Mathlib の宣言 13。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `isComparisonOperator_comparisonOp` | OneLift.ComparisonHeights.LiftVolumeHeight:582 | thm | 5103 | 3788 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
+| `isComparisonOperator_comparisonOp` | OneLift.ComparisonHeights.LiftVolumeHeight:582 | thm | 5099 | 3784 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
 | `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1141 | thm | 1778 | 595 | ○ | ○ |  |  | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `IsComparisonOperator.norm_map_det_liftCompression_le` | OneLift.ComparisonHeights.LiftVolumeHeight:739 | thm | 622 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
 | `IsComparisonOperator.norm_padic_det_liftCompression_le` | OneLift.ComparisonHeights.LiftVolumeHeight:694 | thm | 562 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_l` for a prime `l` that does not divide `ϑ.normQ`. |

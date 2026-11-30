@@ -2,7 +2,7 @@ module
 
 public import Lib.Shimura.IntegralModel.UniversalFamily
 public import Lib.Shimura.TraceFormula.DefiniteTrace
-public import Lib.Shimura.Uniformisation.ModelExists
+public import Lib.Shimura.HeckeTower.ModelExists
 
 /-!
 # Balls immerse; holomorphy, arcs and complex points of the covers

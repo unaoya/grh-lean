@@ -110,24 +110,6 @@ restricted to the finite part 𝒮_f of 𝒮(V). -/
 def Space.heisenbergFinPart (x : n → 𝔸f E) : Module.End ℂ V.finitePart :=
   LinearMap.restrict (V.finHeisenbergOp x) fun _ ↦ finHeisenbergOp_mem_finitePart x
 
-/-- The Weil representation `pairWeil V T a b` at the finite points, restricted to the finite part
-of 𝒮(Hom(V, T)). -/
-@[simps! apply_apply_coe]
-def pairWeilFinite : Gf E n × Gf E n' →* Module.End ℂ (V.hom T).finitePart where
-  toFun p :=
-    LinearMap.restrict (pairWeil V T a b ((1, p.1), 1, p.2)).1 fun f hf ↦ by
-      -- Up to a scalar, `pairWeil` is `ω` at a point whose infinite part is trivial (`onHom_fin`).
-      refine (finitePart _).smul_mem _ ?_
-      erw [onHom_fin]
-      exact omega_mem_finitePart _ hf
-  map_one' := by
-    ext
-    simp [Prod.mk_one_one]
-  map_mul' p q := by
-    ext f : 2
-    change _ = pairWeil V T a b _ (pairWeil V T a b _ f)
-    simp [rep_apply_apply]
-
 variable (n n' κ e) in
 /-- An abstract theta kernel with data in S. It consists of a representation ω of G_f × G'_f on S,
 and a linear map `jetMap` from S to linear maps from functions on `WeylIndex n κ` to functions on

@@ -1,9 +1,12 @@
 module
 
+public import Lib.Adelic.Unitary.CongruenceLevels
 public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.ClassField.Local.ArtinMap
 public import Lib.Cohomology.Etale.Basic
-public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.ClassField.Places.ValuationSubrings
 
 /-!
 # Values of algebraic Hecke characters
@@ -12,8 +15,7 @@ An algebraic Hecke character of a number field `K` is a character of the finite 
 kernel that is `∏ τ, τ x ^ (-n τ)` on `Kˣ`, for integers `n τ` indexed by the complex embeddings of
 `K`. Over a CM field, a unitary Hecke character of suitable type becomes algebraic after a twist by
 a half-integral power of the absolute value. This is applied to the base change `y ↦ μ (y / ȳ)` of a
-character `μ` of `U(1)(𝔸)` with a weight, and to `υ |·| ^ (-1 / 2)`, with `υ` the splitting
-character of the Weil data.
+character `μ` of `U(1)(𝔸)` with a weight.
 
 ## Main definitions and results
 
@@ -28,7 +30,6 @@ character of the Weil data.
   `u` of `U(1)(𝔸)` with archimedean part `1`, the conjugates of the value `μ u` of a character of
   weight `e` have modulus `1`, and its absolute value under `ι : ℂ →+* ℂ_[p]` is
   `∏ τ, ‖u_τ‖ ^ (-e τ)`, with `u_τ` the component of `u` at the prime induced by `ι ∘ Φ τ`.
-* `New.WeilData.chiFinAlgebraic`: the character `υ |·|^{-1/2}` as an algebraic Hecke character.
 
 Notions from other files:
 * `New.IsHeckeOfType`: The character ψ of the finite ideles is the finite part of a Hecke character
@@ -431,88 +432,6 @@ lemma norm_padic_eq_prod {p : ℕ} [Fact p.Prime] (h : μ.HasWeight e ψ) (ι : 
   rw [map_mul, h_star, norm_mul, norm_inv, mul_zpow, inv_zpow', h_pos, h_neg]
 
 end AutChar.HasWeight
-
-/-! ## The character `υ |·| ^ (-1 / 2)` on finite ideles -/
-
-namespace WeilData
-
-open NumberField Finset Variety
-
-variable {E : Type} [Field E] [CMType E] [WeilData E]
-
-open scoped Classical in
-/-- The character `υ |·| ^ (-1 / 2)` of the finite ideles, with `υ` the splitting character, as an
-algebraic Hecke character: its exponents are `0` on the CM type and `-1` on its conjugate. -/
-def chiFinAlgebraic : AlgHeckeChar E :=
-  IsHeckeOfType.toAlgebraic (k := -1)
-    (m := fun σ : E →+* ℂ ↦ if σ = Φ (InfinitePlace.mk σ) then 0 else -1)
-    (by simp)
-    ((υ : HeckeChar E).isHeckeOfType_finPart fun z ↦ by
-      simpa using υ_unit (z.map (MonoidHom.inl (InfinitePlace E → ℂ) (𝔸f E)))
-        ⟨one_mem _, one_mem _⟩)
-
-/-- Let `E` be a CM field with a chosen CM type and Weil data, and let `υ` be the splitting
-character. For every finite idele `x`, the finite-idele character underlying the algebraic Hecke
-character `chiFinAlgebraic`, evaluated at `x` and read in `ℂ`, equals
-`chiFin x = υ(x)|x|^(-1/2)`. -/
-lemma chiFinAlgebraic_apply (x : (𝔸f E)ˣ) :
-    (chiFinAlgebraic.val.fst x : ℂ) = chiFin x := by
-  simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic, HeckeChar.finPart, chiFin, chiAdelic,
-    finIdeleAbs]
-
-/-- The algebraic Hecke character `υ |·| ^ (-1 / 2)` has the exponent `0` at the embedding `Φ w` of
-the CM type and `-1` at its conjugate. -/
-lemma chiFinAlgebraic_exponent (w : InfinitePlace E) :
-    chiFinAlgebraic.val.snd.toAdd (Φ w) = 0 ∧
-    chiFinAlgebraic.val.snd.toAdd (star (Φ w)) = -1 := by
-  simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic]
-
-/-- Specialize the product formula to the CM type and the specified principal factor.
-Rewritten from `New.WeilData.exists_chiFin_pow_eq_prod`. -/
-lemma chiFin_pow_eq_prod_of_principalFactor (x : (𝔸f E)ˣ) (y : Eˣ)
-    (h_y : x ^ (chiFinAlgebraic (E := E)).principalUnitExponent / principalIdele y ∈
-      (chiFinAlgebraic (E := E)).val.fst.ker ⊓ idelesUnitOff ∅) :
-    let n := (chiFinAlgebraic (E := E)).principalUnitExponent
-    (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
-      chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
-  intro n
-  have h_unit := h_y.2
-  have h_pow := chiFinAlgebraic.pow_eq_prod_of_principalFactor x y h_y
-  refine ⟨fun w ↦ ?_, ?_⟩
-  · have h_one : Valued.v ((x ^ n / principalIdele y).val w) = 1 :=
-      mem_idelesUnitOff.1 h_unit w id
-    rw [← div_mul_cancel (x ^ n) (principalIdele y), Units.val_mul]
-    simp [h_one]
-  · -- The exponents are `0` on the CM type and `-1` on its conjugate.
-    rw [← chiFinAlgebraic_apply, h_pow, prod_embeddings_eq_prod_pairs]
-    refine prod_congr rfl fun v _ ↦ ?_
-    simp [chiFinAlgebraic_exponent v, starRingEnd_apply (R := E), map_star_complex]
-
-/-- For Weil data on `E` and a finite idele `x`, there are `n > 0` and `y` in `Eˣ` such that `x ^ n`
-and `y` have the same valuation at every finite place and
-`(υ(x) |x| ^ (-1 / 2)) ^ n = ∏ v, Φ v ȳ`, over the embeddings `Φ v` of the CM type. -/
-lemma exists_chiFin_pow_eq_prod (x : (𝔸f E)ˣ) :
-    ∃ n > (0 : ℕ), ∃ y : Eˣ,
-      (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
-      chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
-  obtain ⟨y, hy⟩ := (chiFinAlgebraic (E := E)).exists_principalUnitFactor x
-  exact ⟨(chiFinAlgebraic (E := E)).principalUnitExponent,
-    chiFinAlgebraic.principalUnitExponent_pos, y, chiFin_pow_eq_prod_of_principalFactor x y hy⟩
-
-/-- For an embedding `ι` of `ℂ` into `ℂ_[p]`, the `p`-adic absolute value of
-`υ(x) |x| ^ (-1 / 2)` is the product over the infinite places `v` of the absolute values of `x`
-under the extension to the finite adeles of `y ↦ ι (Φ v ȳ)`, the embedding `weightEmbedding ι v`. -/
-lemma norm_map_chiFin {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (x : (𝔸f E)ˣ) :
-    ‖ι (chiFin x)‖ = ∏ v : InfinitePlace E, ‖adeleExtension (weightEmbedding ι v) x.val‖ := by
-  rw [← chiFinAlgebraic_apply, chiFinAlgebraic.norm_padic_eq_prod, prod_embeddings_eq_prod_pairs]
-  refine prod_congr rfl fun v _ ↦ ?_
-  -- The exponents are `0` on the CM type and `-1` on its conjugate.
-  have h_emb : ι.comp (star (Φ v)) = weightEmbedding ι v := by
-    ext y
-    simp [starRingEnd_apply (R := E), map_star_complex]
-  simp [chiFinAlgebraic_exponent v, h_emb]
-
-end WeilData
 
 end New
 

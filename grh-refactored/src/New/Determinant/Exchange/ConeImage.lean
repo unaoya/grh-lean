@@ -3,7 +3,7 @@ module
 public import New.Determinant.Exchange.Setup
 public import Lib.Adelic.Witt.SmoothWitt
 public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
-public import Lib.Weil.MixedModel.TargetZeroTerm
+public import Lib.Weil.LineSlices.TargetZeroTerm
 
 /-!
 # The image of the cone integral

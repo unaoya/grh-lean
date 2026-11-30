@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.Construction.AlgebraicMultiplier
 public import New.Derivatives.FormalGroup.Resolution
 public import New.Derivatives.Vacuum.IntegralVacuum
 

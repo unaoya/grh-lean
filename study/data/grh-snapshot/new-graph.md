@@ -2,8 +2,8 @@
 
 生成：`study/tools/graph_new.py`。ノードは自動生成の宣言を親に寄せた宣言、辺は「型か値が使う」。New.grh の閉包だけ。機械の集計。
 
-- 閉包のノード：27773。うち New（と Main・Statements）：11144
-- New → New の辺：112504。New → Lib の辺：140791
+- 閉包のノード：27774。うち New（と Main・Statements）：11139
+- New → New の辺：112495。New → Lib の辺：140683
 - 輪（2 つ以上のノードの強連結成分）：48
     - 17 ノード：`New.Exchange.IntegralFrame`、`New.Exchange.IntegralFrame.BlockRelations`、`New.Exchange.IntegralFrame.BlockRelations.dualK_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.dualL_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_dualK` …
     - 13 ノード：`New.Heisenberg.IsVacuum`、`New.Heisenberg.IsVacuum.Model`、`New.Heisenberg.IsVacuum.apply_neg`、`New.Heisenberg.IsVacuum.apply_zero`、`New.Heisenberg.IsVacuum.conj_apply`、`New.Heisenberg.IsVacuum.cont` …
@@ -20,11 +20,11 @@
 
 行が使う側、列が使われる側。数は宣言の間の辺の本数。対角（同じフォルダの中）は除く。フォルダは、宣言の高さ（2 節）の中央値の大きい順（上ほど議論の上の段）。対角より左下の数は「上の段が下の段を使う」順向きの辺、右上の数は逆向きの辺。
 
-順向きの辺 27637、逆向きの辺 20819（43.0%）。
+順向きの辺 27637、逆向きの辺 20818（43.0%）。
 
 | フォルダ | 宣言 | 高さの中央値 |
 |---|---:|---:|
-| Determinant | 1246 | 56 |
+| Determinant | 1241 | 56 |
 | OneLift | 866 | 51 |
 | Reduction | 516 | 40 |
 | Congruences | 1839 | 33 |
@@ -38,7 +38,7 @@
 | 使う側 \ 使われる側 | Determinant | OneLift | Reduction | Congruences | UpperBound | Foundation | Spanning | Derivatives | Appendix | Statements |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Determinant** |  | 45 | 5319 | 2 | 590 | 4721 |  | 11 | 2 |  |
-| **OneLift** | 188 |  | 4808 |  | 454 | 4917 | 1 | 49 |  |  |
+| **OneLift** | 187 |  | 4808 |  | 454 | 4917 | 1 | 49 |  |  |
 | **Reduction** | 11 |  |  |  | 186 | 255 | 26 | 2 |  | 2 |
 | **Congruences** | 99 | 112 | 3691 |  | 81 | 1786 | 1 |  |  |  |
 | **UpperBound** | 1 |  | 8132 |  |  | 4156 |  | 159 |  |  |
@@ -87,23 +87,23 @@
 | 20 | 113 |
 | 21 | 112 |
 | 22 | 104 |
-| 23 | 123 |
-| 24 | 129 |
+| 23 | 124 |
+| 24 | 128 |
 | 25 | 130 |
-| 26 | 110 |
+| 26 | 108 |
 | 27 | 108 |
-| 28 | 156 |
+| 28 | 154 |
 | 29 | 156 |
 | 30 | 140 |
-| 31 | 164 |
-| 32 | 158 |
-| 33 | 124 |
-| 34 | 96 |
-| 35 | 63 |
+| 31 | 163 |
+| 32 | 151 |
+| 33 | 129 |
+| 34 | 98 |
+| 35 | 64 |
 | 36 | 82 |
 | 37 | 77 |
 | 38 | 105 |
-| 39 | 109 |
+| 39 | 108 |
 | 40 | 131 |
 | 41 | 123 |
 | 42 | 162 |
@@ -207,12 +207,12 @@
 v が w を支配する ＝ New.grh から w への依存の道は、どれも v を通る。数は v が支配する New の宣言の数（v を含む）。支配される宣言は、v の証明のためだけにある。New の宣言だけを残して描き、支配する数が 15 以上のものを出す。
 
 ```
-New.grh  [11144]  (Reduction.OneSidedBound)
-  New.eventually_primeRemainder_le_rpow  [11122]  (Reduction.OneSidedBound)
-    New.eventually_primeRemainder_natCast_le  [11106]  (Reduction.OneSidedBound)
-      New.Data.primeRemainder_le  [10866]  (Reduction.OneSidedBound)
-        New.star_inequality  [10795]  (Reduction.MainInequality)
-          New.Data.integral_forms_long  [4391]  (Determinant.Twist.LongForms)
+New.grh  [11139]  (Reduction.OneSidedBound)
+  New.eventually_primeRemainder_le_rpow  [11117]  (Reduction.OneSidedBound)
+    New.eventually_primeRemainder_natCast_le  [11101]  (Reduction.OneSidedBound)
+      New.Data.primeRemainder_le  [10861]  (Reduction.OneSidedBound)
+        New.star_inequality  [10790]  (Reduction.MainInequality)
+          New.Data.integral_forms_long  [4386]  (Determinant.Twist.LongForms)
             New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div  [3083]  (Determinant.Twist.LongForms)
               New.exists_isRegularFamily  [1883]  (Congruences.FitTwistsExist)
                 New.Selmer.exists_mFoldTwist_hasDenominatorsLe  [1867]  (Congruences.FitTwistsExist)
@@ -596,11 +596,11 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 
 ### `New.star_inequality` の枝の中身
 
-`New.star_inequality` が支配する New の宣言 10795（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8209、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2585。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
+`New.star_inequality` が支配する New の宣言 10790（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8204、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2585。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
 
 | 枝 | 宣言 | 主なフォルダ（宣言の数） |
 |---|---:|---|
-| `New.Data.integral_forms_long` | 4391 | Congruences 1839、Determinant 1202、OneLift 866、Derivatives 250、Foundation 142 |
+| `New.Data.integral_forms_long` | 4386 | Congruences 1839、Determinant 1197、OneLift 866、Derivatives 250、Foundation 142 |
 | `New.Data.indexLe_normalizedPoincare` | 987 | UpperBound 800、Derivatives 86、Foundation 71、Reduction 29、Determinant 1 |
 | `New.Data.seesaw_identity` | 493 | UpperBound 491、Foundation 2 |
 | `New.Data.enough_forms` | 448 | Spanning 441、Reduction 7 |
@@ -692,7 +692,7 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 105 | 57 | New.Congruences.FitTwistsExist |
 | `New.Data.heightLe_norm_trivialLift_sq` | 104 | 17 | New.OneLift.HeckeValues.AlgebraicPartSize |
 | `New.Data.heightLe_liftDeterminant_ratio` | 101 | 13 | New.OneLift.ComparisonHeights.LiftVolumeHeight |
-| `New.Data.norm_lastPathPeriod_le` | 101 | 35 | New.Determinant.AuxiliaryForms.SpanningForms |
+| `New.Data.norm_lastPathPeriod_le` | 101 | 34 | New.Determinant.AuxiliaryForms.SpanningForms |
 | `New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn` | 100 | 46 | New.OneLift.ComparisonOperator.ThreeExchanges |
 | `New.Data.IsChainDatum.expandedChainDatum_spec` | 99 | 30 | New.UpperBound.Divisibility.ChainDatumExpansion |
 | `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` | 98 | 22 | New.OneLift.ComparisonOperator.GluingMaps |
@@ -707,20 +707,20 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 
 ## 5. New から直接使われる Lib の宣言（出口）
 
-出口の宣言：4977（Lib の閉包 16629 のうち）
+出口の宣言：4978（Lib の閉包 16635 のうち）
 
 | Lib のフォルダ | 出口の宣言 |
 |---|---:|
-| `Lib.Weil` | 1033 |
-| `Lib.General` | 911 |
-| `Lib.Adelic` | 909 |
-| `Lib.DiscreteSeries` | 481 |
-| `Lib.ClassField` | 464 |
-| `Lib.PadicHodge` | 431 |
+| `Lib.Weil` | 1031 |
+| `Lib.General` | 913 |
+| `Lib.Adelic` | 912 |
+| `Lib.DiscreteSeries` | 479 |
+| `Lib.ClassField` | 469 |
+| `Lib.PadicHodge` | 429 |
 | `Lib.CM` | 171 |
 | `Lib.SiegelWeil` | 168 |
-| `Lib.GLn` | 166 |
-| `Lib.GaloisRep` | 149 |
+| `Lib.GLn` | 168 |
+| `Lib.GaloisRep` | 144 |
 | `Lib.LocalGL` | 43 |
 | `Lib.Shimura` | 25 |
 | `Lib.Analytic` | 16 |

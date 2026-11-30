@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.BlockPeriods
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Weil.DualPair.MixedModel
+public import Lib.Weil.DualPairIntegrals.MixedModel
 public import Lib.Weil.Periods.BesselIntegral
 public import Lib.Weil.Periods.Equivariant
 

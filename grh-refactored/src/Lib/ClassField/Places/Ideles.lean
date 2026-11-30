@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.Unitary.StrongApproximation
 public import Lib.ClassField.GaloisCohomology.ProfiniteCharacters
 public import Lib.General.Measure.HaarModulus
-public import Lib.Adelic.Adeles.LocalIdeleComponents
+public import Lib.Adelic.FiniteAdeles.LocalIdeleComponents
 
 /-!
 # Finite ideles, principal ideles and the class group; finite index of open subgroups

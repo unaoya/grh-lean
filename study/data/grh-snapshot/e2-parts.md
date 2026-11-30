@@ -8,8 +8,8 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:315 | 47 | 252 | 2644 | 4821 | 98 | 1901 | `Lib.DiscreteSeries.FlenstedJensen`（198）、`Lib.Adelic.AutomorphicForms`（190）、`Lib.DiscreteSeries.Theta`（168）、`Lib.DiscreteSeries.Haar`（117） | Uniform bound and identity of `exists_log_norm_inner_trivialLift_eq` for this constant. |
-| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 68 | 351 | 3355 | 3560 | 59 | 111 | `Lib.Weil.DualPair`（36）、`Lib.ClassField.HeckeCharacter`（36）、`Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.Adeles`（8） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
+| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:315 | 47 | 252 | 2644 | 4821 | 98 | 1901 | `Lib.Adelic.AutomorphicForms`（189）、`Lib.DiscreteSeries.FlenstedJensen`（142）、`Lib.DiscreteSeries.Haar`（117）、`Lib.DiscreteSeries.Theta`（112） | Uniform bound and identity of `exists_log_norm_inner_trivialLift_eq` for this constant. |
+| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 68 | 351 | 3355 | 3560 | 59 | 111 | `Lib.Weil.DualPair`（36）、`Lib.ClassField.HeckeCharacter`（33）、`Lib.CM.ChowlaSelberg`（10）、`Lib.Weil.Construction`（8） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
 | `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 300 | 2451 | 3443 | 3 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
 | `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:465 | 2 | 155 | 1433 | 2360 | 4 | 0 |  |  |
 | `bigOmega_pos` | Reduction.Data.FieldsAndPlaces:253 | 4 | 16 | 49 | 16 | 0 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
@@ -24,7 +24,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `LValueData.inner_trivialLift_self_eq_L` | OneLift.HeckeValues.CharacterLiftNorm:537 | 42 | 143 | 1831 | 4526 | 128 | 4413 | `Lib.Weil.Construction`（451）、`Lib.ClassField.Places`（262）、`Lib.Weil.MixedModel`（247）、`Lib.Adelic.AutomorphicForms`（222） | The squared norm of the lift `X.trivialLift`. |
+| `LValueData.inner_trivialLift_self_eq_L` | OneLift.HeckeValues.CharacterLiftNorm:537 | 42 | 143 | 1831 | 4526 | 128 | 4413 | `Lib.Weil.Construction`（344）、`Lib.Adelic.Unitary`（242）、`Lib.ClassField.Places`（232）、`Lib.Adelic.AutomorphicForms`（220） | The squared norm of the lift `X.trivialLift`. |
 | `LValueData.hookNumber_eq_prod_factorial` | OneLift.HeckeValues.CharacterLift:428 | 11 | 16 | 100 | 118 | 1 | 5 | `Lib.GLn.SchurModule`（5） | The hook number (the Fock pairing of the highest weight polynomial with itself) of the weight `κ` of `X.descentPair`, in rank `card n` at every place, is the product of the `(rowLength τ)!`. |
 | `LValueData.hasWeight` | OneLift.HeckeValues.CharacterLift:103 | 1 | 5 | 22 | 91 | 0 | 0 |  |  |
 
@@ -38,7 +38,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `LValueData.map_trivialLift` | OneLift.HeckeValues.CharacterLift:666 | 110 | 249 | 2637 | 3427 | 213 | 3288 | `Lib.Weil.Construction`（515）、`Lib.ClassField.Places`（254）、`Lib.Weil.MixedModel`（225）、`Lib.Adelic.Adeles`（212） | Conjugates of the lift. |
+| `LValueData.map_trivialLift` | OneLift.HeckeValues.CharacterLift:666 | 110 | 249 | 2637 | 3427 | 213 | 3288 | `Lib.Weil.Construction`（427）、`Lib.ClassField.Places`（240）、`Lib.Adelic.Unitary`（200）、`Lib.Weil.MixedModel`（185） | Conjugates of the lift. |
 | `LValueData.hasWeight` | OneLift.HeckeValues.CharacterLift:103 | 1 | 5 | 22 | 91 | 0 | 0 |  |  |
 | `LValueData.unramified` | OneLift.HeckeValues.CharacterLift:108 | 1 | 4 | 34 | 91 | 0 | 0 |  |  |
 | `LValueData.one_lt_card` | OneLift.HeckeValues.CharacterLift:106 | 1 | 2 | 19 | 91 | 0 | 0 |  |  |
@@ -53,19 +53,19 @@
 
 | フォルダ | 宣言 |
 |---|---:|
-| `Lib.Weil.Construction` | 568 |
-| `Lib.Adelic.Adeles` | 286 |
-| `Lib.ClassField.Places` | 278 |
-| `Lib.Weil.MixedModel` | 252 |
-| `Lib.Adelic.AutomorphicForms` | 231 |
-| `Lib.GLn.SchurModule` | 226 |
-| `Lib.Adelic.Unitary` | 222 |
+| `Lib.Weil.Construction` | 467 |
+| `Lib.Adelic.Unitary` | 253 |
+| `Lib.ClassField.Places` | 252 |
+| `Lib.Adelic.AutomorphicForms` | 229 |
+| `Lib.GLn.SchurModule` | 228 |
 | `Lib.General.LinearAlgebra` | 216 |
-| `Lib.DiscreteSeries.FlenstedJensen` | 203 |
-| `Lib.Weil.DualPair` | 202 |
-| `Lib.DiscreteSeries.Theta` | 168 |
+| `Lib.Weil.MixedModel` | 209 |
+| `Lib.Adelic.FiniteAdeles` | 205 |
+| `Lib.Weil.DualPair` | 188 |
+| `Lib.CM.Integrality` | 174 |
 | `Lib.CM.Sigma` | 152 |
-| `Lib.ClassField.GaloisCohomology` | 148 |
+| `Lib.DiscreteSeries.FlenstedJensen` | 144 |
+| `Lib.Weil.HeisenbergRepresentation` | 135 |
 | `Lib.Adelic.Reduction` | 135 |
-| `Lib.Weil.Fock` | 129 |
+| `Lib.General.NumberTheory` | 126 |
 

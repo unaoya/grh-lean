@@ -1,5 +1,6 @@
 module
 
+public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Congruences.Selmer.AuxiliaryPrimes

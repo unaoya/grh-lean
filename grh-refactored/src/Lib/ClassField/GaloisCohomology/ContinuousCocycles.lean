@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.GaloisActions.GaloisDefs
 
 /-!
 # Continuous cohomology of discrete modules: cocycles, H², cyclic classes, local Artin map

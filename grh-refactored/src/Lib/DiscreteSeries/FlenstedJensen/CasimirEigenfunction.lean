@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.FlenstedJensen.FlagDensities
+public import Lib.DiscreteSeries.FlagIntegrals.FlagDensities
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 
 /-!

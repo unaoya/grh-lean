@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.DualPair.MixedModel
+public import Lib.Weil.DualPairIntegrals.MixedModel
 public import Lib.Weil.Unramified.HeckeTransfer
 
 /-!

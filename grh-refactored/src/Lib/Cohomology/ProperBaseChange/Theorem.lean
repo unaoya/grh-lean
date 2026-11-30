@@ -1,7 +1,7 @@
 module
 
 public import Lib.Cohomology.ProperBaseChange.ProperFunctors
-public import Lib.Cohomology.ProjectiveLine.ChernClass
+public import Lib.Cohomology.ChernClasses.ChernClass
 public import Lib.Cohomology.ProperBaseChange.SubringSplitting
 
 /-!

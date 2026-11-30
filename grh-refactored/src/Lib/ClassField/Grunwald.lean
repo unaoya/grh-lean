@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.Construction.WeilData
 public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.ClassField.Global.Chebotarev
 public import Lib.ClassField.Global.ExistenceTheorem

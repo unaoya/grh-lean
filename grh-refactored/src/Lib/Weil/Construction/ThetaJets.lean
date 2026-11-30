@@ -3,9 +3,11 @@ module
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.Weil.Construction.TightFrames
 public import Lib.Shimura.ComplexTheta.DimensionFormula
-public import Lib.Weil.Construction.RealComplexForms
+public import Lib.General.Analysis.RealComplexForms
 public import Lib.Weil.DualPair.Defs
-public import Lib.Weil.MixedModel.RealTheta
+public import Lib.Weil.Construction.RealThetaFunctions
+public import Lib.General.Algebra.FockPolynomialOperations
+public import Lib.GLn.SchurModule.Basic
 public import Lib.Adelic.Unitary.StandardSpaces
 
 /-!

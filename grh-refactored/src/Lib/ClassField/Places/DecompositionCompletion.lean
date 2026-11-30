@@ -1,7 +1,8 @@
 module
 
 public import Lib.ClassField.Places.LocalFields
-public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.General.NumberTheory.PadicGaloisIsometry
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 
 /-!

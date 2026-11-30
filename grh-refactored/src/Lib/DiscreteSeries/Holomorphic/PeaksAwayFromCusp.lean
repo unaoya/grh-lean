@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.DualPair.HolomorphicData
+public import Lib.Weil.HolomorphicTheta.HolomorphicData
 
 /-!
 # The peaks of a bounded holomorphic form lie away from the cusps

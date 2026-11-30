@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.FiniteAdeles.AdditiveCharacter
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Topology
 

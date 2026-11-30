@@ -2,9 +2,10 @@ module
 
 public import Lib.General.FullRankLattices
 public import Lib.Shimura.Uniformisation.AdelicFrames
-public import Lib.Weil.Construction.RealComplexForms
+public import Lib.General.Analysis.RealComplexForms
 public import Lib.Weil.Construction.ThetaJets
-public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.RealThetaFunctions
+public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 
 /-!
 # The dictionary between vectors and theta functions
