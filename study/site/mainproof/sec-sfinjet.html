@@ -14,7 +14,7 @@
 </ul>
 <p>証明の構造は、<a class="ref" href="ch-jets.html#ch:jets">8</a> 章と <a class="ref" href="ch-upper.html#ch:upper">11</a> 章にある。</p>
 <p>ヤング図形が何に付いているか、「<span class="math inline">\(\tau\)</span> の変数」とは何か、行の長さが微分の階数であること（定理 <a class="ref" href="sec-youngjet.html#thm:rowjet">2.6</a>）は、<a class="ref" href="ch-young.html#ch:young">2</a> 章で述べる。ここでは結論だけ使う：「素点 <span class="math inline">\(\tau\)</span> の長さ <span class="math inline">\(y\)</span> の行の jet」とは、テータ関数を、素点 <span class="math inline">\(\tau\)</span> の変数 <span class="math inline">\(z_\tau\)</span> について <span class="math inline">\(y\)</span> 階微分したもの（で、ヤング図形の長さ <span class="math inline">\(y\)</span> の行に対応する成分）である。その「整除性」とは、この jet の値（代数的数）を、<span class="math inline">\(\mathbb{C}\)</span> を <span class="math inline">\(\mathbb{C}_p\)</span> に埋め込んで見たときの <span class="math inline">\(p\)</span> 進の付値である。</p>
-<h3 id="zztok138zz-s_mathrmfin-と-jet-を結ぶ四つの主張"><span class="secno" data-lv="2">1.5.1</span> <span class="math inline">\(s_{\mathrm{fin}}\)</span> と jet を結ぶ四つの主張</h3>
+<h3 id="zztok142zz-s_mathrmfin-と-jet-を結ぶ四つの主張"><span class="secno" data-lv="2">1.5.1</span> <span class="math inline">\(s_{\mathrm{fin}}\)</span> と jet を結ぶ四つの主張</h3>
 <p><span class="anchor" id="sec:fourclaims"></span></p>
 <p><span class="math inline">\(p\)</span> を素数とする。<span class="math inline">\(v(\pi_p)\)</span> を、<span class="math inline">\(p = d\)</span> のとき <span class="math inline">\(1/2\)</span>、ほかで <span class="math inline">\(1\)</span> とし（<span class="math inline">\(p\)</span> の上の <span class="math inline">\(K\)</span> の素元の付値）、<span class="math inline">\(I_p\)</span> を、<span class="math inline">\(p\)</span> が <span class="math inline">\(K\)</span> で惰性のとき正の奇数の全体、<span class="math inline">\(p = d\)</span> のとき正の整数の全体、<span class="math inline">\(p\)</span> が分解するとき空集合とする。</p>
 <div class="env def" data-num="1.11" id="def:localsum"><p class="env-head"><span class="env-name">定義 1.11</span><span class="env-title">（素数ごとの素数の和）</span></p>
@@ -51,7 +51,7 @@
 <li><p><span class="math inline">\(\sum_e a/p^e\)</span> はルジャンドルの公式の形で、<span class="math inline">\(e\)</span> を奇数に限ることと <span class="math inline">\(v(\pi_p)\)</span> の因子が、素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> の <span class="math inline">\((1 - \chi_K)\)</span> に当たる（主張 1、定理 <a class="ref" href="#thm:claim1">1.12</a>）。上界の <span class="math inline">\(\mathrm{gain}_p\)</span> との関係は、定理 <a class="ref" href="#ub:thm:only">1.16</a>（主張 3、定理 <a class="ref" href="#thm:claim3">1.16</a>）が与える。</p></li>
 </ul>
 <p>三段とも、<span class="math inline">\(D\)</span> から <span class="math inline">\(f N^3\bigl(1 + \log_p\max(B, 1)\bigr)\)</span> を引いたものが付値の下界になる。</p>
-<h3 id="zztok155zz-勘定正規形を仮定にとる"><span class="secno" data-lv="2">1.5.2</span> 勘定（正規形を仮定にとる）</h3>
+<h3 id="zztok159zz-勘定正規形を仮定にとる"><span class="secno" data-lv="2">1.5.2</span> 勘定（正規形を仮定にとる）</h3>
 <div class="env thm" data-num="1.14" id="thm:claim2"><p class="env-head"><span class="env-name">定理 1.14</span><span class="env-title">（主張 2：jet の付値は、ヤング図形で書いた予測以上（jet の評価 ③））</span></p>
 <p><span class="anchor" id="e3:thm:3"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/Divisibility.lean#L212"><code>norm_jet_minorProd_jetSeries_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/Divisibility.lean#L212"><span class="src">New/Derivatives/Vacuum/Divisibility.lean:212</span></a></p>
@@ -205,7 +205,7 @@
 <li><p><strong>③ との関係</strong>：③ は「標準データのどの jet も、付値は（誤差を除いて）予測以上」。④ は「短い行の次数では、付値が予測 <span class="math inline">\(S_p\)</span> 以下の jet が、指示関数のデータの中に必ずある」。合わせると、短い行の jet の整除性の予測は、上にも下にも正しい。分解する素数では <span class="math inline">\(S_p = 0\)</span> なので、④ は「割り切れない jet がある」と言っている。</p></li>
 <li><p><strong>向き。</strong>主張 2・3 と逆向き（付値は<strong>高々</strong>）である。素点 <span class="math inline">\(\tau\)</span> について足した形で、行一本ごとの主張ではない。<span class="math inline">\(S_p\)</span> を素数について足すと、<span class="math inline">\(\sum_p 2S_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/Estimates.lean#L151"><code>sum_localPrimeSumTotal_mul_log_le</code></a>。主張 1 から）。証明の構造は <a class="ref" href="sec-e4.html#sec:e4">8.7</a>（定理 <a class="ref" href="#thm:e4">1.17</a>）。</p></li>
 </ul>
-<h3 id="zztok224zz-四つを合わせると"><span class="secno" data-lv="2">1.5.3</span> 四つを合わせると</h3>
+<h3 id="zztok228zz-四つを合わせると"><span class="secno" data-lv="2">1.5.3</span> 四つを合わせると</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:60%;">
 <colgroup>

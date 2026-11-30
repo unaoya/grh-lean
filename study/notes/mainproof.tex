@@ -358,11 +358,13 @@ $\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1 n n'+1)^2$（�
 対象は、組 $p = (\nu, z)$（定義~\ref{def:pair}）の、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:e2}）である。
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ]\label{thm:e2}
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:372}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$n = 2z \ge 4$ のすべての組 $p = (\nu, z)$ について、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$ は
-\[
-  \log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
-\]
-を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $p = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+\begin{enumerate}[label=(\alph*),nosep]
+\item $-4f \le r$。
+\item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
+\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
+\end{enumerate}
+ここで、$\widehat\varphi_1$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}）、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
@@ -4184,13 +4186,27 @@ $F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)
 
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ（定理~\ref{thm:e2} の再掲）]\label{thm:e2goal}
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:363}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$z \ge 2$ のすべての組 $p = (\nu, z)$ について、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:pairlift}）は
-\[
-  \log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau),\qquad \ell_\tau = c(\tau) - z
-\]
-を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $p = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+\begin{enumerate}[label=(\alph*),nosep]
+\item $-4f \le r$。
+\item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
+\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
+\end{enumerate}
+ここで、$\widehat\varphi_1$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}）、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。
+
+\textbf{$c_\sigma$ と $r$ は、証明の中で、式で与えられている}（証明の本文を読んだ）。主張は「$c_\sigma$ があって」「$r$ があって」の形だが、証明は、次の二つを差し出す。
+\begin{align*}
+  c_\sigma &= \log\bigl|\sigma\bigl(|c_P^{\,n}|^2\bigr)\bigr| + \log a + c_S, \\
+  r &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, \mu_Y^{-1}\bigr)\bigr| .
+\end{align*}
+\begin{itemize}[leftmargin=*]
+\item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（定理~\ref{thm:e2part3}。式で定義してある）。
+\item $a$ と、持ち上げのデータ $Y$（指標 $\mu_Y$）は、部品 2（定理~\ref{thm:e2part2}）が「あって」で渡すもの：$a$ は $\sigma$ だけで決まる正の実数、$Y$ は、組 $p$ のデータを $\sigma$ で共役にしたものである。
+\item $r$ は、$Y$ の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。$r$ が組 $p$ による、というのは、$Y$ を通してである。
+\item だから、$c_\sigma$ と $r$ のうち、式になっていないのは、部品 2 の $a$ と $Y$ だけである。部品 2 の主張を、$a$ と $Y$ を式で与える形にできれば、この定理も、「あって」の無い形で述べられる（Lean の書き換えの候補として記録した）。
+\end{itemize}
 
 \subsubsection{証明の三つの部品}
 
@@ -4235,7 +4251,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があっ�
 \end{theorem}
 $c_S$ は、行の長さにも指標にもよらない。$r$ は、定理~\ref{thm:pairrallis} の右辺のうち、次元 $\dim(\ell)$ と $L$ 値の対数である。
 
-\textbf{三つの合わせ方。}部品 1 を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（合わせ方は、三つの主張から、メインが読んだもの。定理~\ref{thm:e2goal} の証明の本文は読んでいない）。
+\textbf{三つの合わせ方。}部品 1 を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
 
 部品 3 の中身は、Rallis の内積公式である。
 \begin{theorem}[組の持ち上げについての、Rallis の内積公式：ノルムの二乗は、六つの因子の積]\label{thm:pairrallis}
