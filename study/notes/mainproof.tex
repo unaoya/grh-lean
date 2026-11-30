@@ -4875,7 +4875,7 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 
 この節のゴールは、次の定理である（\ref{sec:sfinjet} に述べた主張 4 の再掲）。
 \begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理~\ref{thm:claim4} の再掲）]\label{e4:thm:goalagain}
-\leanhead{\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}}{New/Derivatives/Sharpness/BoundAttained.lean:528}
+\leanhead{\lean{Data.sharpnessVacuumScale_spec}、\lean{Data.sharpnessVacuumScale}、\lean{Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}}{New/Derivatives/Sharpness/BoundAttained.lean:445、New/Derivatives/Sharpness/BoundAttained.lean:438、New/Derivatives/Sharpness/BoundAttained.lean:526}
 $D$ を許容されるデータとする。設定は次のとおり。
 \begin{itemize}[nosep]
 \item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
@@ -4886,16 +4886,24 @@ $D$ を許容されるデータとする。設定は次のとおり。
 \[
   w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
 \]
-を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。このとき、複素数 $t \ne 0$ で
+を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。$y$ を、整な真空の値 $c_0 = \mathrm{intVacuum}(y)$ が $0$ でない、有限の点とし（そういう点はある。\lean{exists_intVacuum_ne_zero}）
+\[
+  t \;=\; M^{12f}\cdot\prod_{\tau \in \Phi}B_\tau^{\,2}\cdot c_0
+\]
+と置く（\lean{sharpnessVacuumScale}。$B_\tau$ は、$l_\tau$ の近くの決まった個数の整数の積。\lean{lossProduct}）。このとき、$t \ne 0$ で
 \[
   |\sigma(t)| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
 \]
-を満たすものがあって、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
+であり、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
 \[
   v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
 \]
 （$c_P$ は真空を整にする定数。\lean{vacuumScale}。）
 \end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$t$ は式で与えられている。}Lean には、同じ内容の定理が二つある：$t$ を上の式で置いた形（\lean{sharpnessVacuumScale_spec}。点 $y$ を引数に取る）と、「$t$ があって」の形（\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}。前者に、$c_0 \ne 0$ となる点 $y$ を一つ入れただけ）。使う側（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}）は、前者を直接使っている。後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。
+\item \textbf{「あって」で残るのは、三つ。}点 $y$（$c_0 \ne 0$ となる点。どれでもよい）、指数 $\gamma$、類 $y_0$。$\gamma$ と $y_0$ は、素数 $p$ と埋め込み $\iota_p$ ごとに変わる：「付値の最小は、どれかの項で達成される」という形の主張なので、どの項かは、式では与えられない。
+\end{itemize}
 
 \subsubsection{対象}
 
