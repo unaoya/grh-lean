@@ -274,6 +274,37 @@
 
 これで、このフォルダの外から使われる宣言は 28 個になる：`SquareLaw.lean` の 22 個（有限環の上の行列についての「四角形の法則」の道具）、定理の出口 2 個（`exchange_identity`、`one_square_identity_of_isEdgeFamily`）、行列式から作る対応する組 3 個、範囲の条件 `ExchangeRange` 1 個。`SquareLaw.lean` を、交換の側・使う側・独立したまとまり、のどれに置くかは、まだ決めていない（次に考える）。
 
+### 依頼：交換の係数 c が生まれる補題で、c を名前の付いた定義にして、主張に式で書く（2026-12-01、人が決めた）
+
+対象は、交換の恒等式の出発点の補題 `New.Exchange.exists_centreCoeff_eq_mul_of_isPeriodIdentity`（`New/Determinant/Exchange/LargeTriple.lean`）と、それを使う `exists_standardExchangeAt_of_periodIdentity`。文書では定理「段 1 の中：係数 c が生まれる所」（`thm:ex-s1c`）。印 `snap-20261130-3` と、いまの `grh-edit` で読んだ（同じ形だった）。
+
+**いまの形。**主張は「正の実数 `periodScale` があって、すべての指標 `𝔠` と複素数 `I₀` について、周期の恒等式が成り立つなら、複素数 `c` があって、`‖c‖ = periodScale * ‖I₀‖`、かつ、フーリエ係数が `c` 倍で一致する」。証明は、`c` と `periodScale` を、式でそのまま差し出している：
+
+- `ρ'`：重み `ρ` を、有限素点で切ったもの（証明の中の `let`）。
+- `R := unfoldingInStagesFactor volume volume volume G.sum ρ'`（名前の付いた定義。Lib）。
+- `d₀ := (scaleIdele E • V'.x).det`（証明の中の `let`）。
+- `κ₀ := vacuumFactor (…(V'.sum W₁)) / vacuumFactor (… V') * √(ideleAbs d₀) ^ card n`（証明の中の `let`）。
+- `ε := (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ'`（名前の付いた定義）。
+- `periodScale = ‖R * κ₀‖`、`c = R * (κ₀ * ε * 𝔠.character.baseChange.val d₀ * I₀)`。
+
+`d₀` と `κ₀` の同じ `let` は、同じファイルの 860 行あたりの補題の主張にも、もう一度書いてある。
+
+**お願いすること。**
+
+1. **証明の中の `let` を、名前の付いた定義にする。**`ρ'`（切った重み）、`d₀`、`κ₀`、そして係数 `c` そのもの（`𝔠` と `I₀` と `ρ` の関数として）と、その大きさの定数 `‖R * κ₀‖`。名前は任せる。二か所に同じ `let` があるものは、一つの定義を両方から使う。
+2. **主張を、存在ではなく、式で書く。**「`c` があって」「`periodScale` があって」をやめ、結論を「フーリエ係数が、（定義した係数）倍で一致する」という等式にする。`‖c‖ = periodScale * ‖I₀‖` と `0 < periodScale` は、定義についての別の補題にする（いまの主張の、大きさの節は無くなる）。次の補題 `exists_standardExchangeAt_of_periodIdentity` も、同じ係数を名指しした形（`StandardExchangeAt … (定義した係数)`）にする。その先の `rowColExchangeIdentity_of_periods`、`exists_rowColExchangeIdentity_sum`（述語 `RowColExchangeIdentity` の中の「`c` があって」）は、今回は変えなくてよい。式で書いた主張から出せばよい。
+3. **`unfoldingInStagesFactor` の「積分が 0 なら 1」を、どう書くか決める。**定義は `let r := ∫ ρ ∂cosetMeasure …; if r = 0 then 1 else r`。読んだ範囲では、これは、補題 `integral_stages_eq_mul` の結論「`R ≠ 0`、かつ `∫ F = R * c`」を、`ρ` の可積分性を仮定せずに述べるための置き方である：`c ≠ 0` なら、内側の積分の可積分性から `ρ` が可積分で `∫ ρ ≠ 0` と分かり、`c = 0` なら `R` は何でもよいので `1` にしてある。主張に `R` を式で出すと、この場合分けが、交換の係数の定義の中に見える形で入る。次のどちらかにしてほしい。
+   - (i) 使う場面（`exists_rowColExchangeIdentity_sum` が作る `ρ` は、隆起関数から作った重み）で、`ρ'` が商の上で可積分であることを示せるなら、可積分性を仮定に加えて、`R` を、場合分けの無い `∫ ρ'` にする。
+   - (ii) 示せない、または、仮定を増やすと使う側が重くなるなら、いまの定義のままにして、「`1` は、`ρ` が可積分でないときの値で、そのときは等式の両辺が `0` になる」ことを、定義の注釈と、交換の係数の定義の注釈に書く。
+
+   どちらにしたか、(i) が無理だったなら理由を、知らせてほしい。メインは、(i) ができるならその方が読みやすいと考えている。
+
+**変えないこと。**主張の中身（どの関数の、どの点での、どのフーリエ係数が一致するか）、仮定（`ρ ≥ 0`、`1` の近くで `0` でない、切り口の条件）、周期の恒等式の述語 `IsPeriodIdentity`。`I₀` は引数のままでよい。
+
+**知らせてほしいこと。**新しい定義の名前と場所、変わった主張（差分のメモでよい）、3 の結果。文書は、名前が決まったら、こちらで合わせる（コード優先、文書は追随）。
+
+**誰が行うか。**交換の恒等式のフォルダはレーン D の範囲、`unfoldingInStagesFactor` は Lib（`Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean`）にある。割り当てと時期は、監視が決めてほしい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
