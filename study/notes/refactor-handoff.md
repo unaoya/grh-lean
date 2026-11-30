@@ -305,6 +305,33 @@
 
 **誰が行うか。**交換の恒等式のフォルダはレーン D の範囲、`unfoldingInStagesFactor` は Lib（`Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean`）にある。割り当てと時期は、監視が決めてほしい。
 
+### 依頼：組（`CriticalPair`）と、組の持ち上げに関するものを、まとめて整える（2026-12-01、人が決めた）
+
+対象は、下界で $L$ 値を番号付ける「組」と、その持ち上げ（文書の 1.9 節。定義 `def:pair`〜`def:pairdata`、小節 `sec:pairliftwhere`）。印 `snap-20261201-1` で調べた。文書の側では、呼び名と記号を二つに揃えた：組の持ち上げ φ_ϑ（`LValueData.trivialLift`）と、正規化された組の持ち上げ φ̂_ϑ（`CriticalPair.trivialLift`）。
+
+**いまの配置。**
+- 持ち上げの側（`LValueData.`。65 個）は、`New/OneLift/HeckeValues` の三つのファイル（`CharacterLift`、`CharacterLiftNorm`、`CentralAction`）にまとまっている。
+- 組の側（`CriticalPair.`。111 個）は、10 個のファイルに散っている：定義は `New/Foundation/Fields/ChosenPlaces.lean`（選んだ素点のファイルの末尾）、行の長さ・空の行・階数の条件は `OneLift/HeckeValues/CharacterLiftNorm`、分岐した組・主な組・`ratio` は `Determinant/Twist/FitTwists`、指標の商の組は `Determinant/Chain/Moduli`、`lowerPoint` は `OneLift/TwistRatios/TwistedRatio`。
+
+**二つの層は、分けたままにする**（人とメインで確かめた）。`LValueData` は、一般の CM 体 `E` の上の、データ `D` を使わない層で、ガロア共役で閉じている（共役な指標と、並べ替えた行の長さのデータを、組からではなく直接作る：`CharacterLift.lean` の `map_trivialLift`、`AlgebraicPartSize.lean` の 260 行あたり）。`CriticalPair` は、`D` に付く有限個の番号で、範囲の条件（`z ≤ t`、`c ≤ 4b`）と、`P`・`D` から決まる正規化の定数を持つ。この分け方には意味があるので、一つにまとめない。
+
+**お願いすること。**
+
+1. **組の定義と、基本の言葉を、一つのファイルに集める。**`CriticalPair`（構造体）、`finite_criticalPair`、行の長さ（`rowLengthSum`）、`HasEmptyRow`、`HasLiftRank`、`IsRamified`、`IsMainPair`、`quotientPair`、`lowerPoint`。置き場所とファイル名は任せる（`New/Foundation` の下が自然と考える）。読み込みの都合で動かせないもの（`IsMainPair` が使う `liftWeight`・`RankOneIndex`、`quotientPair` が使う指標など）は、動かせる所まででよい。動かせなかったものと理由を、記録に書く。`ratio`（$L$ 値だけで定義してある）を一緒に置くかどうかも、任せる。
+2. **二つの `trivialLift` に、別の名前を付ける。**`LValueData.trivialLift`（組の持ち上げ）と `CriticalPair.trivialLift`（正規化された組の持ち上げ）が、同じ短い名前である。名前は任せる（正規化された方に、それと分かる語を入れてほしい）。関連する補題の名前（`inner_trivialLift_self_eq_L`、`trivialLift_apply`、`heightLe_norm_trivialLift_sq` など）も、合わせて直す。
+3. **名前の無い物に、名前を付ける。**「定数関数 1 のテータ持ち上げ」（いまは式 `X.descentPair.thetaLift X.fitsParams_descentPair X.constForm`）を定義にし、`trivialLift_eq_smul_thetaLift` をそれで述べる。
+4. **`HasEmptyRow` の束ね方。**いまは「行の長さがすべて 0」と、階数の条件 `HasLiftRank`（添字の数が `2z`、`z ≥ 2`）を、一つにしてある。組の性質（行が空）と、行き先の階数の条件を分けられるなら、分ける。使う側の仮定が増えて読みにくくなるなら、いまのままにして、注釈に書く。どちらにしたかを知らせてほしい。
+5. **`@[simp]` を、基準に合わせる**（`code-quality.md` の 3.1）。`CriticalPair.algPart`（$L$ 値の代数的な部分）は、定義そのものに `@[simp]` が付いていて、`simp` がいつも中身に開く。これは「理論の対象」なので、定義の `@[simp]` を外し、要る性質の補題を置く。`rowLengthSum`（`@[simp] abbrev`）は、「包みと読み替え」にあたるかを見て、決める。
+6. **`LValueData.liftKernel` と、持ち上げの関係。**`liftKernel` から作る一般の持ち上げ（`Kernel.lift`）と、`trivialLift` を結ぶ定理が見当たらない。結ぶ定理を足せるなら足す。足さないなら、`liftKernel` が何のためにあるか（同変性の法則を使うため）を、注釈に書く。
+7. **核の二通りの書き方**（尺度 1 とブロックのデータの `kernelForm`、微分の尺度と点のデータの `pointKernel`）の関係を、ファイルの冒頭の説明に書く。コードは変えなくてよい。
+8. **`TwistedValueHeights.lean`（1,181 行）**は、試験形式、シーソーの分解、空の行を持つ組の平均、高さの評価が同居している。役目ごとに分ける案があれば、出してほしい（案だけでよい）。
+
+**変えないこと。**主張の中身。二つの層（`LValueData` と `CriticalPair`）の分け方。$L$ 値の代数的な部分を、正規化された組の持ち上げのノルムとして定義していること。
+
+**知らせてほしいこと。**名前を変えた宣言の表（古い名前 → 新しい名前）、動いた宣言の置き場所、1 で動かせなかったもの、4・5・6 の結果、8 の案。文書は、名前が決まったら、こちらで合わせる。
+
+**時期について。**人は、いま下界（この概念を含む）を読んでいる。名前と置き場所が大きく動くので、始める時期は、人が決める。割り当て（`New/OneLift` と `New/Determinant`、`New/Foundation` にまたがる）は、監視が決めてほしい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
