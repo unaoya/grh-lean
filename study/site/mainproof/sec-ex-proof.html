@@ -7,7 +7,57 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-exchange.html">5 交換の恒等式</a></div>
 <h2 id="sec:ex-proof"><span class="secno" data-lv="1">5.4</span> 証明の段：段ごとの定理</h2>
 <p><span class="anchor"></span></p>
-<p>主定理は、六つの段で組み上がる。段ごとのゴールが、一つずつの定理になっている。先に、段をつなぐ二つの言葉を定義する。</p>
+<p><strong>証明の方針。</strong>主定理は「<span class="math inline">\(U(W)(\mathbb{A})\)</span> の上の関数として、<span class="math inline">\(\mathcal{L}_x(\Phi) = c\cdot\mathcal{S}_v(\Psi)\)</span>。すべての対応する組 <span class="math inline">\((\Phi, \Psi)\)</span> について、同じ <span class="math inline">\(c\)</span> で」という主張である。証明は、これを、一番狭い所で示してから、少しずつ広げる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 44%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">何を広げるか</th>
+<th style="text-align: left;">中身</th>
+<th style="text-align: left;">係数 <span class="math inline">\(c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">出発点（定理 <a class="ref" href="#thm:ex-s1c">5.11</a>）</td>
+<td style="text-align: left;">塔の頂上（次元の大きい空間）で、標準の組の<strong>一つの枠</strong> <span class="math inline">\(z_0\)</span> について、両辺の<strong>フーリエ係数</strong>が <span class="math inline">\(c\)</span> 倍で一致する。両辺の係数を、テータ核の一つの項の積分として計算して比べる</td>
+<td style="text-align: left;">ここで生まれる。<span class="math inline">\(c = R\,\kappa_0\,\varepsilon\,\nu^{E}(d_0)\,I_0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">フーリエ係数 <span class="math inline">\(\to\)</span> 関数、一つの枠 <span class="math inline">\(\to\)</span> 標準の組の全部（定理 <a class="ref" href="#thm:ex-s1">5.10</a>）</td>
+<td style="text-align: left;">両辺の差は、小さい側の関数についての同変な線形写像である。それが、一つの標準の関数の所で（フーリエ係数を見て）消えるなら、標準の関数の全部で、関数として消える</td>
+<td style="text-align: left;">同じ <span class="math inline">\(c\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">次元を下げる（定理 <a class="ref" href="#thm:ex-s2">5.12</a>）</td>
+<td style="text-align: left;">両辺の、等方的な直線に沿った定数項を取る。定数項は、平面を一枚除いた空間の、同じ種類の関数の定数倍になる。これを繰り返して、頂上から、欲しい次元まで下りる</td>
+<td style="text-align: left;">一枚ごとに <span class="math inline">\(c \mapsto c\,\kappa_0/\gamma\)</span>。<span class="math inline">\(|\gamma|^2\)</span> が <span class="math inline">\(L\)</span> 値一個</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">標準の組 <span class="math inline">\(\to\)</span> 対応する組の全部（定理 <a class="ref" href="#thm:ex-s3">5.14</a>）</td>
+<td style="text-align: left;">標準の組についての等式から、対応するすべての <span class="math inline">\((\Phi, \Psi)\)</span> についての等式を出す</td>
+<td style="text-align: left;">同じ <span class="math inline">\(c\)</span>（絶対値 <span class="math inline">\(1\)</span> の位相が掛かることがある）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">頂上の周期の大きさ（定理 <a class="ref" href="#thm:ex-s4">5.15</a>）</td>
+<td style="text-align: left;">出発点の <span class="math inline">\(c\)</span> に入っている周期 <span class="math inline">\(I_0\)</span>（等しい階数の、指標の持ち上げの値）の大きさが、指標によらない正の数 <span class="math inline">\(\times\)</span> <span class="math inline">\(L\)</span> 値の積であることを示す。消滅を下ろす定理（定理 <a class="ref" href="#thm:ex-s2v">5.13</a>）を使う</td>
+<td style="text-align: left;"><span class="math inline">\(|I_0|^2 = C_0\,L_*\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">まとめ（定理 <a class="ref" href="#thm:ex-s5">5.16</a>、<a class="ref" href="sec-ex-use.html#thm:exchange">5.6</a>）</td>
+<td style="text-align: left;">上を合わせて、<span class="math inline">\(c \ne 0\)</span> と <span class="math inline">\(|c|^2 = K\,L_*(e)\)</span> を得る。核の指標を、一般の <span class="math inline">\(\alpha\)</span>、<span class="math inline">\(\alpha&#39;\)</span> に広げる</td>
+<td style="text-align: left;"><span class="math inline">\(|c|^2 = K\,L_*(e)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>つまり、等式そのものは、頂上での一回のフーリエ係数の計算から来て、あとは、それを広げる（係数から関数へ、一つの枠から全部の関数へ、大きい次元から小さい次元へ）議論である。<span class="math inline">\(L\)</span> 値は、二か所から入る：次元を下げるたびに出る <span class="math inline">\(\gamma\)</span>（テイトの積分）と、頂上の周期 <span class="math inline">\(I_0\)</span> である。表の「中身」の列は、主張と、証明の冒頭の注釈から書いた。証明の本文を読んだのは、<span class="math inline">\(c\)</span> を置く所だけである。</p>
+<p>以下、段ごとのゴールを、一つずつの定理として述べる。先に、段をつなぐ二つの言葉を定義する。</p>
 <div class="env def" data-num="5.9" id="def:ex-standard"><p class="env-head"><span class="env-name">定義 5.9</span><span class="env-title">（標準のデータの交換、分母つきの交換）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L441"><code>Exchange.StandardExchangeAt</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L448"><code>Exchange.RowColExchangeIdentity</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L432"><code>Exchange.normalizedEqualRankPeriod</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L441"><span class="src">New/Determinant/Exchange/LargeTriple.lean:441</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L448"><span class="src">New/Determinant/Exchange/LargeTriple.lean:448</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L432"><span class="src">New/Determinant/Exchange/LargeTriple.lean:432</span></a></p>

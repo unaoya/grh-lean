@@ -2839,7 +2839,25 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 
 \subsection{証明の段：段ごとの定理}\label{sec:ex-proof}
 
-主定理は、六つの段で組み上がる。段ごとのゴールが、一つずつの定理になっている。先に、段をつなぐ二つの言葉を定義する。
+\textbf{証明の方針。}主定理は「$U(W)(\mathbb{A})$ の上の関数として、$\mathcal{L}_x(\Phi) = c\cdot\mathcal{S}_v(\Psi)$。すべての対応する組 $(\Phi, \Psi)$ について、同じ $c$ で」という主張である。証明は、これを、一番狭い所で示してから、少しずつ広げる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+何を広げるか & 中身 & 係数 $c$ \\
+\midrule
+出発点（定理~\ref{thm:ex-s1c}） & 塔の頂上（次元の大きい空間）で、標準の組の\textbf{一つの枠} $z_0$ について、両辺の\textbf{フーリエ係数}が $c$ 倍で一致する。両辺の係数を、テータ核の一つの項の積分として計算して比べる & ここで生まれる。$c = R\,\kappa_0\,\varepsilon\,\nu^{E}(d_0)\,I_0$ \\
+フーリエ係数 $\to$ 関数、一つの枠 $\to$ 標準の組の全部（定理~\ref{thm:ex-s1}） & 両辺の差は、小さい側の関数についての同変な線形写像である。それが、一つの標準の関数の所で（フーリエ係数を見て）消えるなら、標準の関数の全部で、関数として消える & 同じ $c$ \\
+次元を下げる（定理~\ref{thm:ex-s2}） & 両辺の、等方的な直線に沿った定数項を取る。定数項は、平面を一枚除いた空間の、同じ種類の関数の定数倍になる。これを繰り返して、頂上から、欲しい次元まで下りる & 一枚ごとに $c \mapsto c\,\kappa_0/\gamma$。$|\gamma|^2$ が $L$ 値一個 \\
+標準の組 $\to$ 対応する組の全部（定理~\ref{thm:ex-s3}） & 標準の組についての等式から、対応するすべての $(\Phi, \Psi)$ についての等式を出す & 同じ $c$（絶対値 $1$ の位相が掛かることがある） \\
+頂上の周期の大きさ（定理~\ref{thm:ex-s4}） & 出発点の $c$ に入っている周期 $I_0$（等しい階数の、指標の持ち上げの値）の大きさが、指標によらない正の数 $\times$ $L$ 値の積であることを示す。消滅を下ろす定理（定理~\ref{thm:ex-s2v}）を使う & $|I_0|^2 = C_0\,L_*$ \\
+まとめ（定理~\ref{thm:ex-s5}、\ref{thm:exchange}） & 上を合わせて、$c \ne 0$ と $|c|^2 = K\,L_*(e)$ を得る。核の指標を、一般の $\alpha$、$\alpha'$ に広げる & $|c|^2 = K\,L_*(e)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり、等式そのものは、頂上での一回のフーリエ係数の計算から来て、あとは、それを広げる（係数から関数へ、一つの枠から全部の関数へ、大きい次元から小さい次元へ）議論である。$L$ 値は、二か所から入る：次元を下げるたびに出る $\gamma$（テイトの積分）と、頂上の周期 $I_0$ である。表の「中身」の列は、主張と、証明の冒頭の注釈から書いた。証明の本文を読んだのは、$c$ を置く所だけである。
+
+以下、段ごとのゴールを、一つずつの定理として述べる。先に、段をつなぐ二つの言葉を定義する。
 \begin{definition}[標準のデータの交換、分母つきの交換]\label{def:ex-standard}
 \leanhead{\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
 $\mathfrak{c}$ を穏やかな指標、$x$、$y$ を無限素点のフォックのベクトル、$c$ を複素数とする。
