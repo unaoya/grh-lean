@@ -2466,7 +2466,7 @@ Alpöge の証明の中心の道具であるテータ持ち上げを、Lean の�
 \end{itemize}
 どの持ち上げも、この章で述べる同じ種類の核から作る。定義は Lib の \src{Lib/Weil/CompactLift/ThetaKernelDefs.lean} と \src{Lib/Adelic/Unitary/Defs.lean}、上界で使う具体的な核は New の \src{New/UpperBound/Objects/Columns.lean} にある。
 
-この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。後半（\ref{sec:thisproof}）は、Alpöge の証明のパラメータ $P$ とデータ $D$ に依存するもの：核に入れるデータ、シーソー恒等式、三種類の持ち上げ。体とデータ、ひねり、鎖の空間、組と $L$ 値は \ref{ch:goal} 章に、重さとヤング図形は \ref{ch:young} 章にある。
+この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。一般のテータ核に、Alpöge の証明で何を入れるか（データと尺度）も、ここに書く（\ref{sec:intdata}）。後半（\ref{sec:seesaw}）は、Alpöge の証明の二本の鎖を結ぶシーソー恒等式である。体とデータ、ひねり、鎖の空間、組と $L$ 値は \ref{ch:goal} 章に、重さとヤング図形は \ref{ch:young} 章に、持ち上げの系列とその関係は \ref{ch:relations} 章にある。
 
 \subsection{一般論}\label{sec:general}
 
@@ -2671,6 +2671,23 @@ Lean で実際に作られている核は、次の\textbf{テータ核} \lean{th
 \end{example}
 \textbf{テータ核の成分は、テータ関数の jet である。}テータ核による持ち上げのデータの空間 $S$ は、持ち上げる二つの空間の間の $\mathrm{Hom}$ のヴェイユ表現の空間の有限部分である。
 
+\subsubsection{Alpöge の証明で、核に入れるデータと尺度}\label{sec:intdata}
+
+一般論のテータ核（例~\ref{ex:thetakernel}）に、Alpöge の証明では次のデータと尺度を入れる。どれも、パラメータ $P$ から決まる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{整な真空} $\theta^\circ$（\lean{intVacuum}）：$c_P^{\,n}\cdot\mathrm{vac}$。$c_P$（\lean{vacuumScale}）は、階数 $1$ の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役の大きさを抑える、$0$ でない複素数（存在の主張 \lean{vacuumBoundConst_spec} から choose する。共役の大きさを抑える定数は \lean{vacuumBoundConst} という式になっている）。
+\item \textbf{標準データ}（\lean{standardData}、レベル $\delta$）：$\delta x$ が素数 $p$ の上で整な有限アデールのベクトル $x$ による平行移動 $\mathrm{finHeisenbergOp}(x)\,\theta^\circ$ の、$p$ で整な複素数を係数とする一次結合の全体。
+\item テータ核で使う尺度は $c\cdot\mathrm{jetScale}$ の形。$\mathrm{jetScale}$ と、正の実数 $\Omega$（$|\mathrm{jetScale}|^2 = 1/\Omega$）は、注意~\ref{rem:jetsize} で述べた。
+\end{itemize}
+Alpöge の証明で核に入れる $\Phi$ は、整な真空を有限アデールの点で平行移動したものと、その一次結合である。
+
+Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel} だけである。上界の鎖の核、下界の補助形式の核、階数 1 の持ち上げの核は、どれもテータ核にヤング図形・尺度・指標を入れたもの。
+
+\begin{example}[上界で使う核と持ち上げ]\label{ex:liftkernel}
+\leanhead{\lean{liftKernel}}{New/UpperBound/Objects/Columns.lean:878}
+上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:878}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：ヤング図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\vartheta^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(c, e_j)$ の $X_j$ の上の保型形式を、重さ $(c, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
+\end{example}
+
 \subsubsection{持ち上げ}\label{sec:lift}
 
 \begin{definition}[テータ持ち上げ]
@@ -2811,28 +2828,10 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 \item この持ち上げのノルムの二乗が、CM 体のヘッケ指標の $L$ 値で書ける（ファイルの注釈：``the known expression of critical Hecke $L$-values of CM fields as squared norms of theta lifts from $U(1)$''）。内積公式（Rallis）による。主張は \ref{sec:e2} に書く。
 \end{itemize}
 
-\subsection{Alpöge の証明で使う持ち上げ}\label{sec:thisproof}
+\subsection{四角形とシーソー恒等式}\label{sec:seesaw}
 
-核に入れるデータ、持ち上げの種類と、その間の関係を述べる。前半では $E$ は一般の CM 体だった。ここからは、$E$、階数、重さは、Alpöge の証明のもの（定義~\ref{def:data}、\ref{sec:spaces}、\ref{sec:youngc}）である。
+ここまでは、$E$ は一般の CM 体だった。ここからは、$E$、階数、重さは、Alpöge の証明のもの（定義~\ref{def:data}、\ref{sec:spaces}、\ref{sec:youngc}）である。
 
-\subsubsection{核に入れるデータと、尺度}\label{sec:intdata}
-
-一般論のテータ核（例~\ref{ex:thetakernel}）に、Alpöge の証明では次のデータと尺度を入れる。どれも、パラメータ $P$ から決まる。
-\begin{itemize}[leftmargin=*]
-\item \textbf{整な真空} $\theta^\circ$（\lean{intVacuum}）：$c_P^{\,n}\cdot\mathrm{vac}$。$c_P$（\lean{vacuumScale}）は、階数 $1$ の真空の有限点での値を、すべての素数で整にし、$K$ 上の共役の大きさを抑える、$0$ でない複素数（存在の主張 \lean{vacuumBoundConst_spec} から choose する。共役の大きさを抑える定数は \lean{vacuumBoundConst} という式になっている）。
-\item \textbf{標準データ}（\lean{standardData}、レベル $\delta$）：$\delta x$ が素数 $p$ の上で整な有限アデールのベクトル $x$ による平行移動 $\mathrm{finHeisenbergOp}(x)\,\theta^\circ$ の、$p$ で整な複素数を係数とする一次結合の全体。
-\item テータ核で使う尺度は $c\cdot\mathrm{jetScale}$ の形。$\mathrm{jetScale}$ と、正の実数 $\Omega$（$|\mathrm{jetScale}|^2 = 1/\Omega$）は、注意~\ref{rem:jetsize} で述べた。
-\end{itemize}
-Alpöge の証明で核に入れる $\Phi$ は、整な真空を有限アデールの点で平行移動したものと、その一次結合である。
-
-Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel} だけである。上界の鎖の核、下界の補助形式の核、階数 1 の持ち上げの核は、どれもテータ核にヤング図形・尺度・指標を入れたもの。
-
-\begin{example}[上界で使う核と持ち上げ]\label{ex:liftkernel}
-\leanhead{\lean{liftKernel}}{New/UpperBound/Objects/Columns.lean:878}
-上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:878}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：ヤング図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\vartheta^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(c, e_j)$ の $X_j$ の上の保型形式を、重さ $(c, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
-\end{example}
-
-\subsubsection{四角形とシーソー恒等式}\label{sec:seesaw}
 
 二本の鎖は、次の四角形で結びつく。
 \[
