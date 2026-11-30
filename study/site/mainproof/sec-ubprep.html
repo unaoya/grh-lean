@@ -14,13 +14,13 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Lattices/TwistedLattice.lean#L109"><code>TwistedLattice</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Lattices/TwistedLattice.lean#L113"><span class="src">New/Reduction/Lattices/TwistedLattice.lean:113</span></a></p>
 <p>複素線形空間 <span class="math inline">\(V\)</span> と、ひねりの集合 <span class="math inline">\(T\)</span>（自明なひねり <span class="math inline">\(1\)</span> を含む）について、<strong>ひねり付きの格子</strong>とは、次の組である。</p>
 <ol class="ol-plain">
-<li><p>ひねり <span class="math inline">\(\vartheta\)</span> ごとに、内積空間 <span class="math inline">\(H_\vartheta\)</span> と線形写像 <span class="math inline">\(\Theta_\vartheta : V \to H_\vartheta\)</span>（持ち上げ）。</p></li>
-<li><p>素数 <span class="math inline">\(l\)</span> と同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_l\)</span> の組ごとに、<span class="math inline">\(H_\vartheta\)</span> の中の「<span class="math inline">\(\iota\)</span> で整なベクトル」の加群。素数ごとに別々に与える。</p></li>
+<li><p>ひねり <span class="math inline">\(\psi\)</span> ごとに、内積空間 <span class="math inline">\(H_\psi\)</span> と線形写像 <span class="math inline">\(\Theta_\psi : V \to H_\psi\)</span>（持ち上げ）。</p></li>
+<li><p>素数 <span class="math inline">\(l\)</span> と同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_l\)</span> の組ごとに、<span class="math inline">\(H_\psi\)</span> の中の「<span class="math inline">\(\iota\)</span> で整なベクトル」の加群。素数ごとに別々に与える。</p></li>
 <li><p>各素数 <span class="math inline">\(l\)</span> について、「<span class="math inline">\(l\)</span> で許される」ひねりの指定。</p></li>
-<li><p>整の両立：<span class="math inline">\(\vartheta\)</span> が <span class="math inline">\(\iota\)</span> の素数で許されるなら、<span class="math inline">\(\bar\iota\)</span> で整なベクトルと <span class="math inline">\(\iota\)</span> で整なベクトルの内積は <span class="math inline">\(\iota\)</span> で整。</p></li>
+<li><p>整の両立：<span class="math inline">\(\psi\)</span> が <span class="math inline">\(\iota\)</span> の素数で許されるなら、<span class="math inline">\(\bar\iota\)</span> で整なベクトルと <span class="math inline">\(\iota\)</span> で整なベクトルの内積は <span class="math inline">\(\iota\)</span> で整。</p></li>
 <li><p>自明なひねりの空間 <span class="math inline">\(H_1\)</span> に、内積が有理数の行列で書ける座標。</p></li>
 </ol>
-<p><span class="math inline">\(y \in V\)</span> が <span class="math inline">\(\iota\)</span> で整とは、<span class="math inline">\(\iota\)</span> の素数で許されるすべての <span class="math inline">\(\vartheta\)</span> で <span class="math inline">\(\Theta_\vartheta y\)</span> が整なこと。<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> について <span class="math inline">\(\|\Theta_1 y\|_\sigma^2\)</span> は、<span class="math inline">\(\Theta_1 y\)</span> の座標に <span class="math inline">\(\sigma\)</span> を当てて、有理数のグラム行列で測った長さ。</p>
+<p><span class="math inline">\(y \in V\)</span> が <span class="math inline">\(\iota\)</span> で整とは、<span class="math inline">\(\iota\)</span> の素数で許されるすべての <span class="math inline">\(\psi\)</span> で <span class="math inline">\(\Theta_\psi y\)</span> が整なこと。<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> について <span class="math inline">\(\|\Theta_1 y\|_\sigma^2\)</span> は、<span class="math inline">\(\Theta_1 y\)</span> の座標に <span class="math inline">\(\sigma\)</span> を当てて、有理数のグラム行列で測った長さ。</p>
 </div>
 <div class="env def" data-num="1.37" id="def:covol"><p class="env-head"><span class="env-name">定義 1.37</span><span class="env-title">（余体積と指数）</span></p>
 
@@ -36,8 +36,8 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/TargetLattice.lean#L60"><code>targetLattice</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/TargetLattice.lean#L68"><span class="src">New/Determinant/Twist/TargetLattice.lean:68</span></a></p>
 <p><span class="math inline">\(V\)</span> を目標の保型形式の空間、<span class="math inline">\(T\)</span> を <span class="math inline">\(m\)</span> 重のひねりの集合（<a class="ref" href="sec-threekinds.html#sec:threekinds">4.2</a>）として、</p>
 <ul>
-<li><p>持ち上げは、格子の持ち上げ <span class="math inline">\(\Theta_\vartheta\)</span>（下の鎖。<a class="ref" href="sec-threekinds.html#sec:threekinds">4.2</a>）。行き先は、定値の空間 <span class="math inline">\(Y_m\)</span> の上の代数的保型形式。</p></li>
-<li><p><span class="math inline">\(\vartheta\)</span> が <span class="math inline">\(l\)</span> で許される <span class="math inline">\(\iff\)</span> <span class="math inline">\(\vartheta\)</span> のモジュラスのノルムが <span class="math inline">\(l\)</span> と素。</p></li>
+<li><p>持ち上げは、格子の持ち上げ <span class="math inline">\(\Theta_\psi\)</span>（下の鎖。<a class="ref" href="sec-threekinds.html#sec:threekinds">4.2</a>）。行き先は、定値の空間 <span class="math inline">\(Y_m\)</span> の上の代数的保型形式。</p></li>
+<li><p><span class="math inline">\(\psi\)</span> が <span class="math inline">\(l\)</span> で許される <span class="math inline">\(\iff\)</span> <span class="math inline">\(\psi\)</span> のモジュラスのノルムが <span class="math inline">\(l\)</span> と素。</p></li>
 <li><p><span class="math inline">\(\iota\)</span> で整なベクトル：値が <span class="math inline">\(\iota\)</span> で整な保型形式。</p></li>
 <li><p>自明なひねりの座標：類の代表元 <span class="math inline">\(g_c\)</span> での値 <span class="math inline">\(\varphi(g_c)\)</span> の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。</p></li>
 </ul>
