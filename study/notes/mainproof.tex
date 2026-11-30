@@ -2857,33 +2857,52 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 \end{center}
 つまり、等式そのものは、頂上での一回のフーリエ係数の計算から来て、あとは、それを広げる（係数から関数へ、一つの枠から全部の関数へ、大きい次元から小さい次元へ）議論である。$L$ 値は、二か所から入る：次元を下げるたびに出る $\gamma$（テイトの積分）と、頂上の周期 $I_0$ である。表の「中身」の列は、主張と、証明の冒頭の注釈から書いた。証明の本文を読んだのは、$c$ を置く所だけである。
 
-以下、段ごとのゴールを、一つずつの定理として述べる。先に、段をつなぐ二つの言葉を定義する。
-\begin{definition}[標準のデータの交換、分母つきの交換]\label{def:ex-standard}
-\leanhead{\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
-$\mathfrak{c}$ を穏やかな指標、$x$、$y$ を無限素点のフォックのベクトル、$c$ を複素数とする。
+以下、段ごとのゴールを、一つずつの定理として、主定理（定理~\ref{thm:exchange}）と同じ形「大きい側 $= c\cdot$ 小さい側、$|c|^2 = \cdots$」で述べる。先に、段の途中で使う関数と記号を定める。
+
+\begin{definition}[標準の組、段の途中での持ち上げの記号]\label{def:ex-standard}
+\leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}、\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136、New/Determinant/Exchange/Setup.lean:66、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
+$W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$N = \dim W$、$A = \dim V$、$B = \dim V'$ と書く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標 $O^\times \to \{|z| = 1\}$ として読む。
 \begin{itemize}[leftmargin=*]
-\item \textbf{係数 $c$ の、標準のデータの交換}が成り立つとは、すべての整な行列 $z$ について
-\[
-  \bigl(\text{大きい側の分岐したテータ積分}\bigr)(x \otimes \text{行の標準のデータ}_z)
-  \;=\; c\cdot\bigl(\text{小さい側の分岐したテータ積分}\bigr)(y \otimes \text{列の標準のデータ}_z)
-\]
-となること（\lean{StandardExchangeAt}）。標準のデータは、$z$ と変数を並べた行列の行列式に $\chi^{-1}$ を当てたもの（行の側）と、$\chi^{-1}(\det(z\cdot))$（列の側）である。
-\item \textbf{分母 $D$、比 $\ell$ の交換}が成り立つとは、$x$、$y$ がシュワルツで、すべての $\mathfrak{c}$ に、$D\cdot|c|^2 = L_*(\mathrm{exchangeIndex})\cdot\ell(\mathfrak{c})$ となる $c$ があって、係数 $c$ の標準のデータの交換が成り立つこと（\lean{RowColExchangeIdentity}。$D$ は実数の引数、$\ell$ は指標の関数）。
-\item \textbf{正規化した等しい階数の周期} $\ell_X(\mathfrak{c}; v)$：組 $(X, X)$ のテータ積分の、$1$ での値の絶対値の二乗を、$L_*(\mathrm{rk}\,X/2)$ で割ったもの（\lean{normalizedEqualRankPeriod}）。$0$ 以上の実数である。
+\item \textbf{標準の組。}行列 $z \in M_{B \times N}(F)$ について、二つの関数
+\begin{align*}
+  \Phi_z &: M_{A \times N}(F) \to \mathbb{C}, &
+  \Phi_z(x) &= \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr), \\
+  \Psi_z &: M_{N \times B}(F) \to \mathbb{C}, &
+  \Psi_z(y) &= \chi^{-1}\bigl(\det(z\,y)\bigr)
+\end{align*}
+を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側。Lean は「標準のデータ」と呼ぶ）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $N \times N$ 行列が $GL_N(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。$z$ が整なら、$(\Phi_z, \Psi_z)$ は、対応する組である（定義~\ref{def:ex-matched}。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$）。
+\item \textbf{段の途中での、二つの持ち上げ。}フォックのベクトル $x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ について、関数 $\mathcal{L}^\circ_x(\Phi),\ \mathcal{S}^\circ_y(\Psi) : U(W)(\mathbb{A}) \to \mathbb{C}$ を
+\begin{align*}
+  \mathcal{L}^\circ_x(\Phi) &= I^{W,V}_{\beta,\beta}(x \otimes \Phi), & \beta &= \nu^{-1}\upsilon^{\lfloor N/2\rfloor}, \\
+  \mathcal{S}^\circ_y(\Psi) &= I^{W,V'}_{\beta^*,\,\upsilon^{B}}(y \otimes \Psi^{\mathsf{T}}), & \beta^* &= \nu\,\upsilon^{\lfloor N/2\rfloor}
+\end{align*}
+で定める（$I$ は定義~\ref{def:ex-kernel} の指標の持ち上げ。Lean の \lean{ramifiedThetaIntegral}、\lean{conjugateRamifiedThetaIntegral}）。$\Psi^{\mathsf{T}}(u) = \Psi(u^{\mathsf{T}})$ で、小さい側では、関数を、$\mathfrak{m}$ を割る素点の\textbf{共役}の素点に置く。
+\item \textbf{主定理の記号との違い。}$\mathcal{L}^\circ$ は、主定理の $\mathcal{L}$ で、$U(W)$ に掛かる指標を $\alpha = \beta$ としたものである。$\mathcal{S}^\circ$ は、主定理の $\mathcal{S}$ と、二つの空間の順（$(W, V')$ か $(V', W)$ か）、関数を置く素点、指標の約束が違う。段 3 の後で、主定理の形に直す。そのとき、係数に絶対値 $1$ の数が掛かる。
+\item \textbf{等しい階数の周期。}空間 $X$ について、$I_0^{X}(\nu; v) = \mathcal{L}^\circ_v(\Psi_1)(1) \in \mathbb{C}$ と書く：組 $(X, X)$ の指標の持ち上げ（$v \in \mathcal{F}(X, X)$、関数は $\chi^{-1}\circ\det$）の、$1$ での値。
+\item \textbf{指数。}$e = \dim V - \lfloor\dim W/2\rfloor$（Lean の \lean{exchangeIndex}。$\dim W$ が偶数なら、$(\dim V - \dim V')/2$）。$e$ が負のときは $L_*(-e) = L_*(e)^{-1}$ と置く。
 \end{itemize}
 \end{definition}
+Lean は、段の主張を、二つの述語で書く。\lean{StandardExchangeAt}（係数 $c$ について「すべての整な $z$ で $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$」）と、\lean{RowColExchangeIdentity}（分母 $D$ と指標の関数 $\ell$ について「$x$、$y$ はシュワルツで、すべての $\nu$ に、$D\,|c|^2 = L_*(e)\,\ell(\nu)$ となる $c$ があって、前の述語が成り立つ」）である。$\ell$ には、周期を $L_*$ で割ったもの（\lean{normalizedEqualRankPeriod}。$|I_0^X(\nu; v)|^2/L_*(\dim X/2)$）が入る。下の定理は、これらをほどいて書いたものである。
 
 \begin{theorem}[段 1：塔の頂上]\label{thm:ex-s1}
 \leanhead{\lean{Exchange.exists_rowColExchangeIdentity_sum}、\lean{Exchange.rowColExchangeIdentity_of_periods}}{New/Determinant/Exchange/RealVectors.lean:966、New/Determinant/Exchange/LargeTriple.lean:1163}
-$X$ を、$W_1$ に双曲平面を $\mathrm{rk}\,V'$ 枚足した空間とする（$W_1$ の階数は偶数）。$v$ を $(W_1, V')$ の、$v_1$ を $(W_1, W_1)$ のシュワルツのベクトルとする。このとき、$(X, V' \oplus W_1)$ のベクトル $\Phi$ と、$(X, V')$ のベクトル $\Lambda$ で、$\Lambda$ の $0$ での切り口が $v$ であるものと、正の数 $K_0$（周期の尺度）があって、分母 $K_0^{-2}$、比 $\ell_{W_1}(\cdot\,; v_1)$ の交換が成り立つ。
-\end{theorem}
-頂上では、共通の空間が $X$、大きい側が $V = V' \oplus W_1$、小さい側が $V'$ である。$\dim X = \dim V + \dim V'$、$\dim V = \dim V' + 2e$（$e = \dim W_1/2$）で、設定 (E) の次元の関係を満たす。「分母 $K_0^{-2}$、比 $\ell_{W_1}$ の交換」をほどくと、定理~\ref{thm:exchange} と同じ形になる：すべての指標 $\nu$ に複素数 $c$ があって、すべての整な行列 $z$ について
+$W_1$ を次元が偶数の空間、$V'$ を空間とし、
 \[
-  \mathcal{L}_{\Phi}(\text{行の標準の関数}_z) = c\cdot\mathcal{S}_{\Lambda}(\text{列の標準の関数}_z),
-  \qquad
-  |c|^2 = K_0^2\cdot|I_0(\nu)|^2 .
+  X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})\quad\text{（共通の空間）},\qquad
+  V = V' \oplus W_1\quad\text{（大きい側）},\qquad
+  V'\quad\text{（小さい側）}
 \]
-$I_0(\nu)$ は、組 $(W_1, W_1)$ の指標の持ち上げ（ベクトル $v_1$、関数 $\chi^{-1}\circ\det$）の、$1$ での値である。この持ち上げは、$U(W_1)(\mathbb{A})$ の上で定数関数になる（\lean{equalRankRamifiedThetaIntegral_isConstant}）ので、$I_0(\nu)$ は一つの数である。頂上では、$c$ の大きさは、$L$ 値ではなく、この周期 $I_0$ である。$|I_0|^2$ が $L_*(\dim W_1/2)$ の定数倍であることは、段 4 が示す。
+とする（$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}(W_1, V')$、$v_1 \in \mathcal{F}(W_1, W_1)$ を、シュワルツのベクトルとする。このとき、正の実数 $K_0$ と、シュワルツのベクトル $x \in \mathcal{F}(X, V)$、$y \in \mathcal{F}(X, V')$（$y$ の $0$ での切り口が $v$）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
+\begin{align*}
+  \mathcal{L}^\circ_x(\Phi_z) &= c\cdot\mathcal{S}^\circ_y(\Psi_z), \\
+  |c|^2 &= K_0^2\cdot\bigl|I_0^{W_1}(\nu; v_1)\bigr|^2 .
+\end{align*}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 主定理と違う所は、三つである：空間が頂上の特別な形であること、関数が標準の組だけであること、$c$ の大きさが、$L$ 値ではなく、周期 $I_0^{W_1}$ で書いてあること。
+\item 周期 $I_0^{W_1}(\nu; v_1)$ は、組 $(W_1, W_1)$ の指標の持ち上げの値である。この持ち上げは、$U(W_1)(\mathbb{A})$ の上で定数関数になる（\lean{equalRankRamifiedThetaIntegral_isConstant}）。$|I_0|^2$ が $L_*(\dim W_1/2)$ の定数倍であることは、段 4 が示す。
+\item Lean の主張は「分母 $K_0^{-2}$、$\ell = |I_0^{W_1}|^2/L_*(\dim W_1/2)$ の \lean{RowColExchangeIdentity}」で、$e = \dim W_1/2$ なので、$L_*$ は約されて、上の式になる。
+\end{itemize}
 
 交換の係数 $c$ は、次の定理で、初めて現れる。
 \begin{theorem}[段 1 の中：係数 $c$ が生まれる所。フーリエ係数の比較]\label{thm:ex-s1c}
@@ -2893,7 +2912,7 @@ $X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})$（$\dim W_1$ は偶�
 このとき、正の実数 $K_0$ があって、すべての指標 $\nu$ と複素数 $I_0$ について、次が成り立つ。$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\rho$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）なら、複素数 $c$ があって
 \begin{enumerate}[label=(\alph*)]
 \item $|c| = K_0\cdot|I_0|$。
-\item 二つの関数 $F = \mathcal{L}_x(\text{行の標準の関数}_{z_0})$、$F' = \mathcal{S}_y(\text{列の標準の関数}_{z_0}) : U(X)(\mathbb{A}) \to \mathbb{C}$（$z_0$ は、$X$ の分解に合わせた枠）の、フーリエ係数が、$c$ 倍で一致する：
+\item 二つの関数 $F = \mathcal{L}^\circ_x(\Phi_{z_0})$、$F' = \mathcal{S}^\circ_y(\Psi_{z_0}) : U(X)(\mathbb{A}) \to \mathbb{C}$（$z_0$ は、$X$ の分解に合わせた枠。標準の組の一つ）の、フーリエ係数が、$c$ 倍で一致する：
 \[
   F_{jT}\bigl(n\cdot m(q, g)\bigr) \;=\; c\cdot F'_{jT}\bigl(n\cdot m(q, g)\bigr) .
 \]
@@ -2922,66 +2941,70 @@ $I_0$ & 周期（仮定の中の数。段 1 では、等しい階数の指標の
 \end{center}
 $K_0 = |R\,\kappa_0|$ である。$\nu$ によるのは、位相 $\varepsilon\,\nu^{E}(d_0)$ と、周期 $I_0$ だけで、大きさに効くのは $I_0$ だけである。
 \item \textbf{$c$ は、選ばれるのではなく、計算で出る。}両辺のフーリエ係数を、テータ核の一つの項の積分として書く（大きい側は、固定群が $U(W_1)$ の有理点である項、小さい側は、固定群が自明な項）。大きい側の積分を段に分けて解くと、内側の $[U(W_1)]$ の上の積分が、周期の恒等式によって $I_0$ になり、外に出る（証明の中の注釈による。内側の計算 \lean{exists_integral_thetaTerm_eq_of_periods} は読んでいない）。
-\item \textbf{フーリエ係数の等式から、関数の等式へ。}この定理が言うのは、一つの枠 $z_0$ での、試験の組でのフーリエ係数の一致である。次の補題（\lean{exists_standardExchangeAt_of_periodIdentity}）が、同じ $c$ のまま、すべての整な $z$ についての関数の等式（係数 $c$ の標準のデータの交換）に広げる。二つの辺の差が、小さい側の関数についての同変な線形写像で、一つの標準の関数の所で消えるなら、標準の関数の全部で消える、という議論である（証明の冒頭の注釈による）。
+\item \textbf{フーリエ係数の等式から、関数の等式へ。}この定理が言うのは、一つの枠 $z_0$ での、試験の組でのフーリエ係数の一致である。次の補題（\lean{exists_standardExchangeAt_of_periodIdentity}）が、同じ $c$ のまま、すべての整な $z$ についての関数の等式$\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ に広げる。二つの辺の差が、小さい側の関数についての同変な線形写像で、一つの標準の関数の所で消えるなら、標準の関数の全部で消える、という議論である（証明の冒頭の注釈による）。
 \item \textbf{周期の恒等式}（\lean{IsPeriodIdentity}）は、大きい側の核の項を $[U(W_1)]$ の上で積分すると、$\rho\cdot I_0$ に、指標と行列式の因子を掛けた数 $\times$ 小さい側の核の項になる、という主張である（定義の注釈による）。段 1 の定理（\lean{exists_rowColExchangeIdentity_sum}）は、隆起関数を切り口に持つベクトルを作って、これを満たす。
 \end{itemize}
 
 \begin{theorem}[段 2：平面を一枚除く]\label{thm:ex-s2}
 \leanhead{\lean{Exchange.exists_planeExchange_size}、\lean{Exchange.StandardExchangeAt.of_planeConstantTerm_eq}、\lean{Exchange.removePlaneVector_spec}}{New/Determinant/Exchange/RemovingPlanes.lean:545、New/Determinant/Exchange/RemovingPlanes.lean:594、New/Determinant/Exchange/RemovingPlanes.lean:625}
-$W' = W \oplus H$、$V' = V \oplus H$（$H$ は双曲平面。$W$ の階数は偶数）、$e = \mathrm{exchangeIndex}$（下の段での値）とする。
+$H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の空間）、$V^+ = V \oplus H$（大きい側）、下の段の空間を $W$、$V$ とする（$\dim W$ は偶数）。小さい側 $V'$ は、上でも下でも同じである。$e$ を、下の段の指数とする（上の段の指数は $e + 1$）。$x^+ \in \mathcal{F}(W^+, V^+)$、$y^+ \in \mathcal{F}(W^+, V')$ をシュワルツのベクトルとし、$x \in \mathcal{F}(W, V)$ を $x^+$ から平面を除いて作ったベクトル（\lean{removePlaneVector}）、$y \in \mathcal{F}(W, V')$ を $y^+$ の $0$ での切り口とする。
+
+このとき、指標によらない正の実数 $P_H$（Lean の $\mathrm{planeSize}$）と、$0$ でない数 $\kappa_0$（小さい側の真空の因子。指標によらない）があって、すべての指標 $\nu$ について、$0$ でない複素数 $\gamma$ があって、
 \begin{enumerate}[label=(\roman*)]
-\item \textbf{平面の因子。}指標によらない正の数 $\mathrm{planeSize}$ があって、指標 $\mathfrak{c}$ のそれぞれに $\gamma \ne 0$ があり、
+\item \textbf{平面の因子の大きさ}：$|\gamma|^2\cdot L_*(e) = P_H\cdot L_*(e + 1)$。
+\item \textbf{等式が下りる}：上の段で、すべての整な $z$ について $\mathcal{L}^\circ_{x^+}(\Phi_z) = c\cdot\mathcal{S}^\circ_{y^+}(\Psi_z)$ なら、下の段で、すべての整な $z$ について
 \[
-  |\gamma|^2\cdot L_*(e) = \mathrm{planeSize}\cdot L_*(e + 1),
+  \mathcal{L}^\circ_{x}(\Phi_z) \;=\; \frac{c\,\kappa_0}{\gamma}\cdot\mathcal{S}^\circ_{y}(\Psi_z) .
 \]
-かつ、上の組 $(W', V')$ のテータ積分の定数項は、$\gamma$ $\times$（下の組 $(W, V)$ のテータ積分。ベクトルは \lean{removePlaneVector} で下ろしたもの）である。
-\item \textbf{係数の下ろし方。}上の段で係数 $c$ の標準のデータの交換が成り立てば、下の段で、係数
+\item \textbf{大きさが下りる}：上の段で $|c|^2 = M\cdot L_*(e + 1)$ なら、下の段の係数 $c' = c\,\kappa_0/\gamma$ は
 \[
-  c\cdot\kappa_0/\gamma
+  |c'|^2 \;=\; M\cdot\frac{|\kappa_0|^2}{P_H}\cdot L_*(e) .
 \]
-の標準のデータの交換が成り立つ（$\kappa_0$ は、小さい側の真空の因子。小さい側のベクトルは、$0$ での切り口に取り替える）。
-\item \textbf{分母の変わり方。}上の段で分母 $D$ の交換が成り立てば、下の段で、分母 $D\cdot\mathrm{planeSize}/|\kappa_0|^2$ の交換が成り立つ（比 $\ell$ は同じ。$\mathrm{planeSize}$ は (i) のもの）。
 \end{enumerate}
 \end{theorem}
-(i) の中身（定数項がテイトの積分になり、$L$ 値が一個出ること）は、\ref{sec:ex-plane} に書いた。
+\begin{itemize}[leftmargin=*]
+\item (ii) は、両辺の、等方的な直線に沿った定数項を比べて出る。大きい側 $\mathcal{L}^\circ_{x^+}(\Phi_z)$ の定数項は、$\gamma\cdot\mathcal{L}^\circ_{x}(\Phi_z)$ で、小さい側の定数項は、$\kappa_0\cdot\mathcal{S}^\circ_{y}(\Psi_z)$ である。$\gamma$ がテイトの積分で、$L$ 値が一個出る（\ref{sec:ex-plane}）。
+\item (iii) は、(i) と (ii) から出る。Lean は、分母の変わり方 $D \mapsto D\cdot P_H/|\kappa_0|^2$ として述べる（\lean{removePlaneVector_spec}）。
+\item どの高さでも、係数の大きさは「（$\nu$ によらない正の数）$\times$ $L_*(\text{その高さの指数})$」の形を保つ。
+\end{itemize}
 
 \begin{theorem}[段 2$'$：消滅を下ろす]\label{thm:ex-s2v}
 \leanhead{\lean{Exchange.RamifiedThetaVanishes.of_add_plane}}{New/Determinant/Exchange/VanishingDescends.lean:75}
-同じ設定で、$-k \le \mathrm{rk}\,V - \mathrm{rk}\,W/2$、$k \le \mu_\tau$ とする。上の組 $(W', V')$ のテータ積分が、すべてのシュワルツのベクトルと、すべての標準のデータについて、すべての点で消えるなら、下の組 $(W, V)$ のテータ積分も、同じ意味で消える。
+段 2 と同じ空間で、整数 $k$ が $-k \le \dim V - \dim W/2$、$k \le \mu_\tau$ を満たすとする。上の段で、すべてのシュワルツのベクトル $x^+$ と、すべての標準の関数 $\Phi_z$ について、$\mathcal{L}^\circ_{x^+}(\Phi_z) = 0$（関数として）なら、下の段でも、すべてのシュワルツのベクトル $x$ と、すべての標準の関数について、$\mathcal{L}^\circ_{x}(\Phi_z) = 0$。
 \end{theorem}
-段 2 とは別の枝である。交換の係数の式は使わない。定数項がテイトの積分の値であることと、$L$ の解析接続が問題の点で $0$ にならないことを使う（\ref{sec:ex-plane}）。段 4 で使う。
+段 2 とは別の枝である。小さい側も、係数 $c$ も出てこない。定数項がテイトの積分の値であることと、$L$ の解析接続が問題の点で $0$ にならないことを使う（\ref{sec:ex-plane}）。段 4 で使う。
 
-\begin{theorem}[段 3：標準のデータから、対応する関数の全部へ]\label{thm:ex-s3}
+\begin{theorem}[段 3：標準の組から、対応する組の全部へ]\label{thm:ex-s3}
 \leanhead{\lean{Exchange.ramifiedThetaIntegral_eq_smul_of_areMatched}、\lean{Exchange.exchange_of_matches}}{New/Determinant/Exchange/TheoremForPartners.lean:260、New/Determinant/Exchange/TheoremForPartners.lean:370}
-係数 $c$ の標準のデータの交換が成り立つとする（$x$、$y$ はシュワルツ）。このとき、対応するすべての関数 $\Phi$、$\Psi$（$\Psi$ は局所定数）について、同じ $c$ で
+$x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ をシュワルツのベクトル、$c$ を複素数とする。すべての整な $z$ について $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ なら、対応するすべての組 $\Phi : M_{A \times N}(F) \to \mathbb{C}$、$\Psi : M_{N \times B}(F) \to \mathbb{C}$（$\Psi$ は局所定数）について、同じ $c$ で
 \[
-  (\text{大きい側の分岐したテータ積分})(x \otimes \Phi) = c\cdot(\text{小さい側の分岐したテータ積分})(y \otimes \Psi) .
+  \mathcal{L}^\circ_x(\Phi) \;=\; c\cdot\mathcal{S}^\circ_y(\Psi) .
 \]
 \end{theorem}
-二つの側の差が、$\Psi$ だけの線形写像で、同変であることを使う（\textsf{EquivariantDifference}、\textsf{StableSpacesStandardData}、\textsf{MatchingPartners}）。段 1〜3 をまとめたものが \lean{exchange_of_matches} で、小さい側の積分の向きを $(V', W)$ に戻すとき、絶対値 $1$ の位相が係数に掛かる。
+二つの側の差が、$\Psi$ だけの線形写像で、同変であることを使う（\textsf{EquivariantDifference}、\textsf{StableSpacesStandardData}、\textsf{MatchingPartners}）。段 1〜3 をまとめたものが \lean{exchange_of_matches} で、小さい側を主定理の形 $\mathcal{S}$（組 $(V', W)$）に直す。そのとき、絶対値 $1$ の数が係数に掛かる。
 
-\begin{theorem}[段 4：等しい階数の周期は、指標によらない正の定数]\label{thm:ex-s4}
+\begin{theorem}[段 4：頂上の周期の大きさは、正の定数 $\times$ $L$ 値の積]\label{thm:ex-s4}
 \leanhead{\lean{Exchange.exists_normalizedEqualRankPeriod_eq_const}}{New/Determinant/Exchange/TheoremForPartners.lean:883}
-$W$ の階数を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ とする。このとき、$(H \oplus W, H \oplus W)$ のシュワルツのベクトル $v$ と、正の数 $C_0$ があって、すべての穏やかな指標 $\mathfrak{c}$ について
+$W$ の次元を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ とし、$X = H \oplus W$ とする。このとき、シュワルツのベクトル $v \in \mathcal{F}(X, X)$ と、正の実数 $C_0$ があって、すべての指標 $\nu$ について
 \[
-  \ell_{H \oplus W}(\mathfrak{c}; v) = C_0 .
+  \bigl|I_0^{X}(\nu; v)\bigr|^2 \;=\; C_0\cdot L_*\bigl(\dim X/2\bigr) .
 \]
 \end{theorem}
-「$0$ でない」は、段 2$'$ から出る（消えるなら、下へ下ろしていって矛盾する）。「指標によらない」は、段 1〜3 のまとめを、添字 $k$ と $-k$ の両方向に使い、絶対値の二乗を比べて示す（担当の記録による）。段 4 の結果を使うのは段 5 だけなので、循環は無い。穏やかな指標が一つも無いときは、$C_0 = 1$ と置く（場合分けは、ここだけにある）。
+段 1 の $|c|^2 = K_0^2\,|I_0|^2$ に入れると、頂上でも $|c|^2 = K_0^2\,C_0\cdot L_*(e)$ となり、主定理と同じ形になる。「$0$ でない」は、段 2$'$ から出る（消えるなら、下へ下ろしていって矛盾する）。「指標によらない」は、段 1〜3 のまとめを、添字 $k$ と $-k$ の両方向に使い、絶対値の二乗を比べて示す（担当の記録による）。段 4 の結果を使うのは段 5 だけなので、循環は無い。穏やかな指標が一つも無いときは、$C_0 = 1$ と置く（場合分けは、ここだけにある）。Lean は、左辺を $L_*$ で割った形（\lean{normalizedEqualRankPeriod} $= C_0$）で述べる。
 
 \begin{theorem}[段 5：まとめ]\label{thm:ex-s5}
 \leanhead{\lean{Exchange.exchange_theorem}、\lean{Exchange.exchange_identity}}{New/Determinant/Exchange/TheoremForPartners.lean:1072、New/Determinant/Exchange/TheoremForPartners.lean:1157}
-定理~\ref{thm:exchange} の設定で、正の数 $D$（分母）と $P$（周期）があって、
-\begin{itemize}[nosep]
-\item $P$ は、あるシュワルツのベクトル $z$ についての、正規化した等しい階数の周期の値である：すべての $\mathfrak{c}$ で $\ell_{H \oplus W}(\mathfrak{c}; z) = P$。
-\item 穏やかな指標 $\nu$ のそれぞれに、$c \ne 0$ があって、$|c|^2 = (P/D)\cdot L_*(\nu, \mathrm{gap})$、かつ、対応するすべての関数について交換の等式が成り立つ。
-\end{itemize}
-主定理（定理~\ref{thm:exchange}）は、$K = P/D$ と置き、ほかの分裂指標の組 $(\alpha, \alpha')$ に移したものである。
+設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}(V', W)$ をシュワルツのベクトルとする。このとき、正の実数 $D$、$P$ と、シュワルツのベクトル $x \in \mathcal{F}(W, V)$ があって、すべての指標 $\nu$ について、$0$ でない複素数 $c$ があって、対応するすべての $\Phi$、$\Psi$ について（核の指標は $\alpha = 1$、$\alpha' = \beta$）
+\begin{align*}
+  \mathcal{L}_x(\Phi) &= c\cdot\mathcal{S}_v(\Psi), \\
+  |c|^2 &= \frac{P}{D}\cdot L_*(e) .
+\end{align*}
+$P$ は、段 4 の定数である：あるシュワルツのベクトル $z$ について、すべての $\nu$ で $|I_0^{H \oplus W}(\nu; z)|^2 = P\cdot L_*$。
 \end{theorem}
-つまり、主定理の定数は
+主定理（定理~\ref{thm:exchange}）は、$K = P/D$ と置き、核の指標を、一般の $\alpha$、$\alpha'$ に移したものである。主定理の定数は
 \[
-  K \;=\; \frac{\text{等しい階数の周期 } P}{\text{分母 } D},\qquad
-  D = K_0^{-2}\cdot\prod_{\text{除いた平面}}\frac{\mathrm{planeSize}}{|\kappa_0|^2}
+  K \;=\; \frac{P}{D},\qquad
+  D = K_0^{-2}\cdot\prod_{\text{除いた平面}}\frac{P_H}{|\kappa_0|^2}
 \]
 である（$D$ の式は、段 1 と段 2 (iii) を合わせたもの。メインの読み）。
 
