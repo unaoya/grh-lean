@@ -1752,7 +1752,21 @@ $\Psi$ をひねり $\vartheta$ の弱い鎖のデータ（\lean{IsWeakChainDatu
 \item \textbf{大きさ}は、行一本ずつに $s_\infty$ を当てて足す（定義~\ref{def:rowsizesum}）。$s_\infty(l) = \log l! + l\log(M/\Omega)$ は、$l$ について線型でないので、行ごとに分けて数える必要がある。
 \item \textbf{整除性}は、短い行については、箱の総数 $l_\tau$ と列の本数 $a'_\tau$ しか見ない（定義~\ref{ub:def:D}）。行一本ずつの長さは使わない。
 \end{itemize}
-\interp 整除性の予測の式は、正の部分 $(\cdot)_+$ を除けば長さについて線型なので、短い行をまとめて箱の総数で数えられる、と読める。なぜ整除性が箱の総数だけで決まるのかは、③ の証明の中身で、まだ読んでいない。
+\textbf{予測の式が、何から何を引いたものか。}予測の式（定義~\ref{ub:def:D}）は、次の等式で、「箱の数に比例する得」から「控除」を引いたものだと分かる。
+\begin{theorem}[予測される整除性は、箱ごとの得から、控除を引いたもの]\label{thm:deduction}
+\leanhead{\lean{mul_tsum_deductionAt}、\lean{deductionAt}、\lean{gammaPrime}}{New/Derivatives/Divisibility/Count.lean:505、New/Derivatives/Divisibility/Count.lean:438、Lib/CM/FormalGroup/PrimeNotation.lean:144}
+素数 $p$、ヤング図形 $\kappa$、階数 $N$ について
+\[
+  D_p(\kappa, N) \;=\; \gamma_p\cdot B \;-\; v(\pi_p)\sum_{e \ge 0}\mathrm{deduction}_e .
+\]
+ここで $B$ は、$\kappa$ の高さ $N$ 未満の列の箱の総数、$\gamma_p = \frac{1}{p-1} - \rho_p$（$p$ が分解するとき $0$、惰性のとき $\frac{p}{p^2-1}$、分岐するとき $\frac{1}{2p-2}$）、$\mathrm{deduction}_e$ は、素点 $\tau$ と相手の素点 $\mathrm{pr}_e\tau$ の組についての控除の項を、$\tau$ について足したもの（$e$ が指数の集合 $I_p^\circ$ に入らないときは $0$）である。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 第一項 $\gamma_p\cdot B$ は、箱一つにつき $\gamma_p$ の得である。箱の総数にしか依らない。
+\item 第二項が、素点 $\tau$ とその相手の間の「結びつき」の費用である。予測の式の正の部分 $(\cdot)_+$ は、ここから出る：項ごとに $u - \min(u, u') = (u - u')_+$ となる（証明の中の注釈）。$p = d$ のときにだけ付く $\frac12\times\cdots$ の項は、$e = 0$ の控除である。
+\item つまり、整除性が短い行について箱の総数だけを見る（上の観察）のは、得が箱ごとに一定だからである。相手の素点の重さを引く形（$s_p$ の形）は、控除の側から来る。
+\item Lean の定義 \lean{predictedDivisibility} は、この引き算を開いた後の式を、そのまま書いている。何から何を引いたものかは、この定理を読まないと分からない（コードの整理の候補）。控除の項の中身（合同の条件の数え方。\lean{deductionTerm}）は、読んでいない。
+\end{itemize}
 
 \subsection{主な量との対応}
 
@@ -2138,7 +2152,7 @@ $X_m$ の上の形式 $\varphi$（重さ $c$）の、$Y_m$ への制限とは、
 \end{theorem}
 つまり、$Y_m$ へ制限すると、a-place の長い行の $a$ 個の箱が無くなり（$Y_m$ の重さには高さ $1$ の列が無い）、無くなった箱一つにつき $\bar\pi_N$ で一回割る。$|\bar\pi_N|^2 = N$ なので、大きさが $N^{-\#\Phi_a a}$ 倍になる。これが「制限による得」である。
 
-$\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、別に確かめてある：$N$ 以外の素数ではゲージは変わらず（\lean{GaugeLe.restrictToY}）、$N$ では、鎖全体で失う $N$ のべきが高々 $2\,m\,f\,b$（\textsf{ValuationAtLevel.lean} の冒頭の注釈）。\interp 長い行の箱は、素数 $N$ で「ちょうど割り切れる」分として取り出されている。分解しない素数での整除性（③。予測の式）とは別の仕組みで、分解する素数 $N = \pi_N\bar\pi_N$ 一つを使った、正確な整除性である。
+$\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、別に確かめてある：$N$ 以外の素数ではゲージは変わらず（\lean{GaugeLe.restrictToY}）、$N$ では、鎖全体で失う $N$ のべきが高々 $2\,m\,f\,b$（\textsf{ValuationAtLevel.lean} の冒頭の注釈）。この $2\,m\,f\,b$ は、丸めた値である：直接の持ち上げ一本の本当の指数は $2\,f\,n_{j+1}\,n_j$ で、証明の最後に $2\,f\,n_{j+1}\,n_j \le f\,b$ として $f\,b$ に直している（\textsf{ValuationAtLevel.lean:252}）。段ごとに $N^{fb} \to N^{2fb} \to N^{mfb} \to N^{2mfb}$ と積み上がる。\interp 長い行の箱は、素数 $N$ で「ちょうど割り切れる」分として取り出されている。分解しない素数での整除性（③。予測の式）とは別の仕組みで、分解する素数 $N = \pi_N\bar\pi_N$ 一つを使った、正確な整除性である。
 
 \textbf{期待値 $s_{\mathrm{main}}$ の中身。}
 \begin{theorem}[長い行の素数の和の、a-place についての和]\label{thm:smain}
@@ -2255,7 +2269,7 @@ $1 \le j \le m$ とする。
 \leanhead{\lean{exists_isTriangle}、\lean{IsTriangle}、\lean{inner_lowerChainAtLevel}}{New/Determinant/Chain/ChainNorms.lean:649、New/Determinant/Chain/TriangleNorms.lean:164、New/Determinant/Chain/ChainNorms.lean:850}
 降下 $d$ をうまく取ると、持ち上げ $a$、降下 $d$、重み（剰余環の上の一般線形群の位数 \lean{triangleGLCard}）は、次を満たす（\lean{IsTriangle}）。
 \begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
-\item \textbf{四角形が、定数倍を除いて可換}：$a\circ d$ と $d\circ a$ は、定数倍を除いて等しい。その定数の絶対値は、$L$ 値の比 $\rho_{ij}$（\lean{quotientRatio}）である。
+\item \textbf{四角形が、定数倍を除いて可換}：$a\circ d$ と $d\circ a$ は、定数倍を除いて等しい（写像としての等式。\lean{SquareCommutes}）。その定数の絶対値は、$L$ 値の比 $\rho_{ij}$（\lean{quotientRatio}）である。
 \item \textbf{幹の写しの上で、最初の持ち上げ $a$ は $d$ の随伴}。
 \item \textbf{$d\circ a$ は、第 $i$ 行の幹の写しを、第 $i + 1$ 行の幹の写しに、単射に移す}。
 \end{enumerate}
@@ -2324,10 +2338,18 @@ $1 \le j \le m$ とする。
 \subsection{読んでいない所}
 
 \begin{itemize}[leftmargin=*]
-\item 三角形の四角形の可換性の証明（有限環の上の「四角形の法則」。\textsf{SquareLaw.lean}、\textsf{ChainNorms.lean}）。
-\item 定理~\ref{thm:rallisdet} (a) の証明（固有値の組の重複度が等しいこと）。
+\item 三角形の四角形の可換性の証明。調査の報告によれば、元にある「四角形の法則」（\lean{SquareLaw}。\textsf{SquareLaw.lean}）は、写像の等式ではなく、有限環の上の主張で、「対応する（matched）データの組すべてについて、二つの行列の和が定数倍で一致する」という形である。写像としての可換性（上の (i)）は、そこから三角形の側（\textsf{ChainNorms.lean}）で作られる。その作り方は読んでいない。なお、$L$ 値の比は二系統ある：鎖のノルムに出るもの（\lean{quotientRatio}）と、補助の形式に出るもの（\lean{turnRatio}）。
+\item 定理~\ref{thm:rallisdet} (a) の証明の中身。跡公式の比較で示されていることは確かめた（下の「調査で埋まった所」）。跡公式そのもの（Lib の定理）は読んでいない。
 \item $W_j$ の符号の選び方の理由。
-\item 三角形には、もう一本の鎖（旗 $z = \mathrm{true}$。ひねりが無く、塊の長さが $t - 1$ で、$Y_0$ に直線を足した空間から始まる）がある。その役割。
+\item もう一本の鎖の先（補助の形式がどう作られるか。道と曲がり角）。役割は分かった（下の「調査で埋まった所」）。
+\end{itemize}
+
+\subsection{調査で埋まった所}
+
+2026-11-30 のコードの調査（整理の候補の洗い出し）で、上の「読んでいない所」のうち二つが、主張の水準で埋まった。メインが、該当の主張を確かめた。
+\begin{itemize}[leftmargin=*]
+\item \textbf{重複度が等しいことは、跡公式の比較で示されている。}球ヘッケ作用素の、良い形式の上での跡が、$Y_0$ と $W_j$ で等しい（\lean{trace_heckeOnGood_eq}）。証明は、一つの分解する素点で尖点的な試験関数についての、二つの空間の跡の比較（Lib の \lean{trace_eq_of_isCuspidalAt}）を使う。跡がすべての球ヘッケ作用素で等しいので、固有値の組とその重複度が等しく、行列式も次元も等しい（恒等作用素の跡が次元。定理~\ref{thm:rallisdet} (b)）。
+\item \textbf{もう一本の鎖は、行列式の公式には入らない。補助の形式を運ぶために使う。}三角形には、旗が \texttt{true} の鎖がある：$\tilde Y^0_0 = Y_0 \oplus (\text{直線})$ から始まり、ひねりが無く、塊の長さが $t - 1$ の鎖である。この鎖は、レベル $\mathfrak{b} = \pi_M^{\,b}$ の形式の上で単射である（\lean{eq_zero_of_weightedChain_triangleLift_eq_zero}。三角形の条件 \lean{IsTriangle} だけを使い、$L$ 値の比は使わない）。そこから、$\tilde Y^m_0$（定値）の上のレベル $\mathfrak{b}$ の形式から、$Y_0$ の上の主レベルの形式への、全射な線形写像が得られる（\lean{flatRestriction_range_eq_top}）。定理 C で、整な保型形式の族を基底に補うための\textbf{補助の形式}（\lean{IsAuxiliaryForm}）は、この道で、定値の空間の短い整な形式から作られる。塊の長さが $t - 1$ なのは、対角線の上で階数が $Y$ の側よりちょうど $1$ 大きく、一つ隣で一致するようにするためだと、調査の報告は読んでいる（メインは確かめていない）。
 \end{itemize}
 
 \section{検討：不等式の議論と、パラメータの整理}\label{ch:estimates}
@@ -2790,7 +2812,7 @@ X_0 \text{ の上の保型形式} & \xrightarrow{\ \text{上の鎖（定値。�
 Y_0 \text{ の上の保型形式} & \xrightarrow{\ \text{下の鎖（積分）}\ } & Y_m \text{ の上の保型形式}
 \end{array}
 \]
-\textbf{シーソー恒等式}は、この四角形が、$0$ でない定数倍を除いて可換だという主張である。四つの辺を順に定義してから、定理を述べる。
+\textbf{シーソー恒等式}は、この四角形が、定数倍を除いて可換だという主張である。定数は $0$ でない数として述べられているが、その意味には注意が要る（注意~\ref{rem:seesawconst}）。四つの辺を順に定義してから、定理を述べる。
 
 
 下の辺は、下の鎖である。（\src{New/UpperBound/Objects/RowChain.lean}）
@@ -2857,6 +2879,15 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \item 途中で、定値の空間 $X$ の間の解析的なテータ積分を、代数的な持ち上げと同一視する。定理~\ref{thm:istheta} を使うのは、ここ（\ref{sec:istheta}）。
 \item 注釈は、一本のテータ持ち上げでベッセル周期やフーリエ--ヤコビ周期がどう移るかは、局所でも大域でも既知とし、関連する文献に B.~Wang（2025）、Gomez--Zhu（2014）、Gan--Ichino（2016）を挙げる。右辺の係数に導手の外で新しい分母が出ないことについては、Gross（1999）、Hsieh--Namikawa（2015）、X.~Zhang（2022）を挙げる。
 \item 証明の中身は読んでいない。
+\end{itemize}
+\end{remark}
+
+\begin{remark}[定数 $c$ が $0$ でない、の意味]\label{rem:seesawconst}\leavevmode
+\begin{itemize}[leftmargin=*]
+\item 定理（\lean{seesaw_identity}）の $c$ は、$0$ でない数（単数）として与えられる。しかし、証明は「$c \ne 0$ であること」を示しているのではない。証明は、展開で得た定数 $c_0$ と、貼り合わせた真空の尺度 $C$ から、数 $c_0C/d$（$d$ は分母）を作り、それを単数に規格化したもの $u$ の逆を $c$ とする。$c_0C = 0$ のときは $u = 1$ と置く。そのとき、等式の両辺は共に $0$ である（証明の中の注釈が、そう書いている）。
+\item だから、この定理だけからは、「下の鎖と上の鎖が、本当に $0$ でない定数倍で結びつく」とは言えない。「$c_0C \ne 0$」という主張は、シーソーのフォルダ（\textsf{UpperBound/Seesaw}）には無い（調査の報告による。メインは、証明の注釈を確かめた）。
+\item 下の鎖がポアンカレ写像の像の上で消えないことは、別の定理（下の鎖の単射性 \lean{lowerChainAtLevel_injective} と、定理 B）から来るはずである。どの定理が、どこでそれを保証しているかは、確かめていない。
+\item 同じ形は、下界の側にもある。貼り合わせの数 $c'_\vartheta$（定理~\ref{thm:glue}）も、存在と選択で取られ、$0$ でないことは後から示される（\lean{twistFactor_ne_zero}）。
 \end{itemize}
 \end{remark}
 
