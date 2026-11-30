@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-rows.html">3 長い行と短い行</a></div>
 <h2 id="sec:mainquantities"><span class="secno" data-lv="1">3.7</span> 主な量との対応</h2>
 <p><span class="anchor"></span></p>
-<p>五つの量（定義 <a class="ref" href="sec-quantities.html#def:mainrem">1.3</a>）は、長い行と短い行に分かれて対応する。</p>
+<p>五つの量（定義 <a class="ref" href="sec-quantities.html#def:mainrem">1.4</a>）は、長い行と短い行に分かれて対応する。</p>
 <div class="center">
 <div class="tablewrap"><table>
 <thead>
@@ -54,7 +54,7 @@
 <p>Lean で、この対応が見える所は三つある。</p>
 <ol class="ol-plain">
 <li><p><strong>大きさの側</strong>：鎖の大きさの主要部 <span class="math display">\[\mathrm{chainSize} = m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_\tau s_\infty\bigl(w(\tau)\bigr)\Bigr)\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L198"><code>chainSize</code></a>）。第一項が長い行、第二項が短い行である。行を主な長さと余りに分ける補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L251"><code>sum_range_jetSize_add_eq</code></a>）から出る。</p></li>
-<li><p><strong>整除性の側</strong>：鎖に求める整除性 <span class="math display">\[\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p\bigl(w(\tau), \tau\bigr)\Bigr)\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L84"><code>gain</code></a>、定義 <a class="ref" href="sec-sfinjet.html#def:localsum">1.11</a>）。やはり第一項が長い行、第二項が短い行である。ヤング図形の列の数を重さに直す定理（定理 <a class="ref" href="sec-sfinjet.html#thm:claim3">1.16</a>）で、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L67"><code>longRow</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L50"><code>lowBoxes</code></a> が使われる。</p></li>
+<li><p><strong>整除性の側</strong>：鎖に求める整除性 <span class="math display">\[\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p\bigl(w(\tau), \tau\bigr)\Bigr)\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L84"><code>gain</code></a>、定義 <a class="ref" href="sec-sfinjet.html#def:localsum">1.12</a>）。やはり第一項が長い行、第二項が短い行である。ヤング図形の列の数を重さに直す定理（定理 <a class="ref" href="sec-sfinjet.html#thm:claim3">1.17</a>）で、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L67"><code>longRow</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L50"><code>lowBoxes</code></a> が使われる。</p></li>
 <li><p><strong>二つを合わせる等式</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L156"><code>mainAmount_sub_add_two_mul_sum_gain</code></a>）： <span class="math display">\[\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty\bigl(w(\tau)\bigr) .\]</span></p></li>
 </ol>
 
