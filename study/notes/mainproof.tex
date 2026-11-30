@@ -4176,6 +4176,24 @@ Lean の証明（\lean{exists_mFoldTwist_hasDenominatorsLe}）を読んだ。次
 \]
 三つの条件のうち、(i) と (ii) は段 2 だけで決まり、段 3 が要るのは (iii) だけである。
 
+\subsection{なぜガロア表現か、どこから入るか}\label{sec:gt-why}
+
+\begin{remark}[なぜガロア表現か（注釈とファイルの題から）]\leavevmode
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Ribet の方法}：ひねった持ち上げと、ほかの保型形式の、$l$ を法とする合同から、ガロア表現の拡大の類（セルマー群の元）が作れる。セルマー群が小さければ、合同数は小さい。そのために、保型形式に付くガロア表現と、$l$ でのクリスタリンの条件が要る（\src{New/Congruences}）。
+\item \textbf{ひねりでセルマー群を小さくする}：新しい素数で分岐するひねりで、$\vartheta, \dots, \vartheta^m$ のどれでもセルマー群を小さくし、$L$ 値の比も $l$ でほとんど割り切れないようにする（注釈は Mazur--Rubin、Kriz--Nordentoft、Hida を挙げる）。
+\end{enumerate}
+\interp $L$ 値・合同数・セルマー群の結びつきは、Bloch--Kato 型である。主項は $L$ 値の比から出て、合同の分母がその得を食わないことを保証するのが、ガロア表現の役割と読める。
+\end{remark}
+
+\begin{remark}[ガロア表現は、ここからだけ入る]
+依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、$p$ 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に \lean{exists_isRegularFamily} 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、\textbf{良いひねりの族が存在することを示すためにだけ}使われている。
+\end{remark}
+
+\begin{remark}[使う既知の理論]
+ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler--Shimura）、スキームのコホモロジー（エタール、底変換）、$p$ 進比較定理、$p$ 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。\interp これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが $l$ でクリスタリンであることを示すための土台である。
+\end{remark}
+
 \subsection{まだ書いていない所}
 
 \begin{itemize}[leftmargin=*]
@@ -4443,74 +4461,24 @@ $m$ 本の合計 & 長い行（a-place $\tau$ ごと） & 短い行（素点 $\t
 \section{下界}\label{ch:lower}
 % 抜き出す元：archive/mainineq-grh（下界の中身、主項の出どころ、良いひねり）、archive/thetalift-jets（下界）、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」「ガロア表現はどこから入るか」
 
-ひねり付きの格子の体積の下界（定理 C）を述べる。章は、定理 C の証明が jet の評価 ②、④、① を使う道（Lean の宣言の依存）に沿って並べてある：準備（\ref{sec:lattice}、\ref{sec:bridgehow}）、三つの道に共通の部分（\ref{sec:common}。定理 C の証明の形と、主項の出どころは、ここに書く）、② に特有の部分（\ref{sec:CtoE2}）、④ に特有の部分（\ref{sec:CtoE4}）、① に特有の部分（\ref{sec:CtoE1}）、まとめと入力（\ref{sec:Cinputs}）、良いひねり（\ref{sec:goodtwists}）。
+ひねり付きの格子の体積の下界（定理 C）を述べる。章の並びは次のとおり：ゴール（\ref{sec:lattice}）、定理 C の証明の形（\ref{sec:lbframe}。積公式と、素数ごとのひねり。主項の出どころ）、定理 C から jet の評価 ②、④、① への道（\ref{sec:bridgehow}。Lean の宣言の依存）、三つの道に共通の部分（\ref{sec:common}）、② に特有の部分（\ref{sec:CtoE2}）、④ に特有の部分（\ref{sec:CtoE4}）、① に特有の部分（\ref{sec:CtoE1}）、まとめと入力（\ref{sec:Cinputs}）、良いひねり（\ref{sec:goodtwists}）。
 
-\subsection{ゴールと、準備}\label{sec:lattice}
+前の章に置いたものは、ここでは引くだけにする：下界の側のヤング図形と、「鎖 $\to$ 段 $\to$ 組」の分かれ方は \ref{ch:rows} 章（\ref{sec:lowerdiagrams}、\ref{sec:lowersteps}、\ref{sec:steptoL}）、下の鎖と補助の持ち上げの関係（三角形）は \ref{ch:relations} 章、良いひねりの存在は \ref{ch:goodtwists} 章にある。
 
-定理 C の主張は、\ref{sec:ubgoal} に置いた（定理~\ref{thm:C}）。ひねり付きの格子、余体積と指数、目標の格子、高さの定義は \ref{sec:ubprep}、ひねりは定義~\ref{def:twist}、$L$ 値と組は \ref{sec:pairs} にある。定理 C の議論は、高さ（定義~\ref{def:height}）の言葉で進む。
+\subsection{ゴール}\label{sec:lattice}
 
-\subsection{定理 C から jet の評価への道：図の読み方}\label{sec:bridgehow}
+ひねり付きの格子、余体積と指数、目標の格子、高さの定義は \ref{sec:ubprep}、ひねりは定義~\ref{def:twist}、$L$ 値と組は \ref{sec:pairs} にある。この章のゴールは、次の定理である（定理~\ref{thm:C} の再掲）。
 
-この章の残りは、定理 C の証明が、jet の評価 ②、④、① を\textbf{どの定理を通って}使うかを、Lean の宣言の依存に沿って書く。もとにしたのは、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」の図である。図に出てくる宣言は、すべて定理で、ここでは一つずつ、定理の環境で主張を述べる。主張は Lean の主張と注釈から書いた。証明は、注記した所を除いて読んでいない。
-
-\textbf{図の作り方。}根（出発点の定理。ここでは定理 C）と、目標（jet の評価の定理一つ）を決める。
-\begin{itemize}[leftmargin=*,nosep]
-\item 根の証明が、直接にも間接にも使う宣言の全体（根の閉包）を取る。たどるのは New の中の依存だけ。目標の中身には入らない（目標を箱として扱う）。
-\item そのうち、\textbf{目標を直接か間接に使う}ものだけを残す。これを\textbf{橋}と呼ぶ。根から目標への道の上にある宣言の全体である。
-\item 図には、橋の\textbf{定理}だけを描く（定義は描かない）。$15$ 行未満の定理は省き、その前後をつなぎ直す。ほかの道から分かる辺（推移的な辺）は省く。
-\end{itemize}
-\textbf{枠の意味。}二重の枠は根（定理 C）、角の丸い枠は目標（②、④、①）、ふつうの四角い枠は橋の定理である。矢印 $A \to B$ は「$A$ の証明が $B$ を使う」。四角い枠の一つ一つが、下の定理の環境の一つ一つに当たる。
-
-\textbf{ほかの入力。}橋の定理は、目標のほかにも多くの宣言を使う。橋の定理が直接使う、橋の外の宣言を、フォルダごとに数えたものを「ほかの入力」と呼ぶ。橋は「目標がどこで使われるか」を示し、ほかの入力は「その場所で、ほかに何が要るか」を示す。\ref{sec:Cinputs} にまとめる。
-
-\textbf{章の並べ方。}三つの図には、共通の部分がある（定理 C から主な組の比までの五つ）。先に共通の部分を述べ（\ref{sec:common}。定理 C の証明の形もここ）、そのあと、②、④、① のそれぞれに特有の部分を一節ずつ述べる。最後に、入力をまとめる（\ref{sec:Cinputs}）。
-
-\textbf{記号。}$\vartheta_\iota$ は $\iota$ ごとに選んだ $m$ 重のひねり、$d$ は目標の保型形式の空間の次元、$Z_j$ は $j$ 本目の一本の持ち上げの体積、$\Lambda_j$ は $L$ 値の積（どれも \ref{sec:volratio} で述べる）。主項と誤差の単位は
+\begin{theorem}[C：整な保型形式の族は、短すぎない（再掲）]\label{thm:Cgoal}
+\leanhead{\lean{integral_forms_long}}{New/Determinant/Twist/LongForms.lean:211}
+$y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,d$（$d$ は目標の保型形式の空間の次元）とし、目標の格子の中で、指数が $\delta$ 以下、余体積が $c$ 以下とする。このとき
 \[
-  \mathrm{budget} = \frac{fa(\log b)^3}{mk}
+  c + 2\delta \;\ge\; d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
 \]
-（\lean{denominatorBudget}）と、定義~\ref{def:mainrem} の $\mathrm{dir}$、$\mathrm{main} = mk\cdot\mathrm{dir}$ である。$\sigma$ は $\mathrm{Aut}\,\mathbb{C}$ の元、$x$ は素数の和の長さ、$x_1$ は良いひねりの定義に出てくる尺度である。
+\end{theorem}
+定理 C の議論は、高さ（定義~\ref{def:height}）の言葉で進む。
 
-\subsection{共通の部分：定理 C から、主な組の比まで}\label{sec:common}
-
-三つの図（定理 C から ②、④、① へ）を一つに重ねると、次のようになる。灰色の五つが、三つの図のどれにも出てくる定理である。
-\begin{center}
-\begin{tikzpicture}[font=\footnotesize, >=stealth, node distance=5mm,
-  th/.style={draw, align=center, inner sep=3pt, minimum width=58mm},
-  root/.style={th, double, double distance=1.2pt},
-  goal/.style={th, rounded corners=6pt, minimum width=20mm},
-  com/.style={th, fill=black!8}]
-\node[root, fill=black!8] (c) {定理 C（定理~\ref{thm:C}）};
-\node[com, below left=7mm and -24mm of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
-\node[com, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
-\node[com, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
-\node[com, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
-\node[th, below=of r] (t) {割り切れすぎない試験形式（定理~\ref{br:thm:test}）};
-\node[th, below=of t] (m) {空の行を持つ組の値の平均（定理~\ref{br:thm:mean}）};
-\node[th, below=of m] (f) {空の行を持つ組の値の大きさ（定理~\ref{br:thm:flat}）};
-\node[th, below=of f] (k) {空の行を持つ組の核の大きさ（定理~\ref{br:thm:pointkernel}）};
-\node[th, below right=7mm and -24mm of c] (x) {補助の保型形式（定理~\ref{br:thm:aux}）};
-\node[th, below=of x] (s) {短い持ち上げを持つ保型形式が張る（定理~\ref{br:thm:shortspan}）};
-\node[th, below=of s] (i) {下の鎖の整数性と大きさ（定理~\ref{br:thm:lowerchain}）};
-\node[th, below=of i] (p) {最後の経路の周期の大きさ（定理~\ref{br:thm:period}）};
-\node[th, below=of p] (e) {最後の経路の核の大きさ（定理~\ref{br:thm:lastkernel}）};
-\node[goal] (g4) at (x |- m) {④（定理~\ref{thm:e4}）};
-\node[th] (n) at (x |- f) {ひねらない持ち上げのノルムの高さ（定理~\ref{br:thm:norm}）};
-\node[goal] (g2) at (x |- k) {②（定理~\ref{thm:e2}）};
-\node[goal] (g1) at ($(k.south)!0.5!(k.south -| g2.south)+(0,-10mm)$) {①（定理~\ref{e1:thm:goal}）};
-\draw[->] (c) -- (a); \draw[->] (c) -- (x);
-\draw[->] (a) -- (b); \draw[->] (b) -- (l); \draw[->] (l) -- (r); \draw[->] (r) -- (t);
-\draw[->] (r.east) -- ++(6mm,0) |- (n.west);
-\draw[->] (n) -- (g2);
-\draw[->] (t.east) -- ++(3mm,0) |- (g4.west);
-\draw[->] (t) -- (m); \draw[->] (m) -- (f); \draw[->] (f) -- (k);
-\draw[->] (x) -- (s); \draw[->] (s) -- (i); \draw[->] (i) -- (p); \draw[->] (p) -- (e);
-\draw[->] (k) -- (g1); \draw[->] (e.east) -- ++(3mm,0) |- (g1.east);
-\end{tikzpicture}
-\end{center}
-灰色の部分は一本の鎖で、主な組の比（補題~\ref{lem:mainpair}）のところで、② への道と ④ への道に分かれる。① へは、④ の側の試験形式の定理の先と、定理 C から直接出る補助の保型形式の側の、二つの道がある。この節は、灰色の五つを、上から順に述べる。それぞれの道に特有の定理は、\ref{sec:CtoE2}（②）、\ref{sec:CtoE4}（④）、\ref{sec:CtoE1}（①）で述べる。
-
-\subsubsection{定理 C の証明の形：積公式と、素数ごとのひねり}\label{sec:lbframe}
+\subsection{証明の形：積公式と、素数ごとのひねり}\label{sec:lbframe}
 
 \textbf{何を測るか。}登場するものを、先に並べる。$V$ は目標の保型形式の空間（$Y_0$ の上）、$\Theta_\vartheta : V \to H_\vartheta$ はひねり $\vartheta$ の格子の持ち上げ（下の鎖。定義~\ref{def:target}）、$H_\vartheta$ はその行き先の内積空間（$Y_m$ の上の保型形式の空間）である。
 \begin{itemize}[leftmargin=*]
@@ -4599,11 +4567,72 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \end{theorem}
 下の鎖そのものの単射性（\lean{lowerChainAtLevel_injective}）を、目標の保型形式に制限しただけである。補題~\ref{lem:covol} では、$\mathrm{Gram}(1) \ne 0$ と $Z(\vartheta_\iota) \ne 0$ に使う。
 
-五つのうち、jet の評価 ②・④ と、数論の理論（良いひねりの存在）が入るのは (II) だけである。① は (II) と (IV) の二つから入る。(III) は、(II) の結果を\textbf{仮定として受け取る}形の補題で、(III) 自身の証明は jet の評価を使わない。入力ごとの依存の大きさは \ref{sec:Cinputs} にまとめる。この節の残りは、(III)、(II) の順に、(II) の下の定理を上から述べる。(IV) の下の定理は \ref{sec:CtoE1} で述べる。
+五つのうち、jet の評価 ②・④ と、数論の理論（良いひねりの存在）が入るのは (II) だけである。① は (II) と (IV) の二つから入る。(III) は、(II) の結果を\textbf{仮定として受け取る}形の補題で、(III) 自身の証明は jet の評価を使わない。入力ごとの依存の大きさは \ref{sec:Cinputs} にまとめる。(III) と、(II) の下の定理は \ref{sec:common} で、上から順に述べる。(IV) の下の定理は \ref{sec:CtoE1} で述べる。
+
+\subsection{依存の形：定理 C から jet の評価への道}\label{sec:bridgehow}
+
+ここからは、定理 C の証明が、jet の評価 ②、④、① を\textbf{どの定理を通って}使うかを、Lean の宣言の依存に沿って書く。もとにしたのは、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」の図である。図に出てくる宣言は、すべて定理で、ここでは一つずつ、定理の環境で主張を述べる。主張は Lean の主張と注釈から書いた。証明は、注記した所を除いて読んでいない。
+
+\textbf{図の作り方。}根（出発点の定理。ここでは定理 C）と、目標（jet の評価の定理一つ）を決める。
+\begin{itemize}[leftmargin=*,nosep]
+\item 根の証明が、直接にも間接にも使う宣言の全体（根の閉包）を取る。たどるのは New の中の依存だけ。目標の中身には入らない（目標を箱として扱う）。
+\item そのうち、\textbf{目標を直接か間接に使う}ものだけを残す。これを\textbf{橋}と呼ぶ。根から目標への道の上にある宣言の全体である。
+\item 図には、橋の\textbf{定理}だけを描く（定義は描かない）。$15$ 行未満の定理は省き、その前後をつなぎ直す。ほかの道から分かる辺（推移的な辺）は省く。
+\end{itemize}
+\textbf{枠の意味。}二重の枠は根（定理 C）、角の丸い枠は目標（②、④、①）、ふつうの四角い枠は橋の定理である。矢印 $A \to B$ は「$A$ の証明が $B$ を使う」。四角い枠の一つ一つが、下の定理の環境の一つ一つに当たる。
+
+\textbf{ほかの入力。}橋の定理は、目標のほかにも多くの宣言を使う。橋の定理が直接使う、橋の外の宣言を、フォルダごとに数えたものを「ほかの入力」と呼ぶ。橋は「目標がどこで使われるか」を示し、ほかの入力は「その場所で、ほかに何が要るか」を示す。\ref{sec:Cinputs} にまとめる。
+
+\textbf{並べ方。}三つの図には、共通の部分がある（定理 C から主な組の比までの五つ）。先に共通の部分を述べ（\ref{sec:common}）、そのあと、②、④、① のそれぞれに特有の部分を一節ずつ述べる。最後に、入力をまとめる（\ref{sec:Cinputs}）。
+
+\textbf{記号。}$\vartheta_\iota$ は $\iota$ ごとに選んだ $m$ 重のひねり、$d$ は目標の保型形式の空間の次元、$Z_j$ は $j$ 本目の一本の持ち上げの体積、$\Lambda_j$ は $L$ 値の積（どれも \ref{sec:volratio} で述べる）。主項と誤差の単位は
+\[
+  \mathrm{budget} = \frac{fa(\log b)^3}{mk}
+\]
+（\lean{denominatorBudget}）と、定義~\ref{def:mainrem} の $\mathrm{dir}$、$\mathrm{main} = mk\cdot\mathrm{dir}$ である。$\sigma$ は $\mathrm{Aut}\,\mathbb{C}$ の元、$x$ は素数の和の長さ、$x_1$ は良いひねりの定義に出てくる尺度である。
+
+\subsection{共通の部分：定理 C から、主な組の比まで}\label{sec:common}
+
+三つの図（定理 C から ②、④、① へ）を一つに重ねると、次のようになる。灰色の五つが、三つの図のどれにも出てくる定理である。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >=stealth, node distance=5mm,
+  th/.style={draw, align=center, inner sep=3pt, minimum width=58mm},
+  root/.style={th, double, double distance=1.2pt},
+  goal/.style={th, rounded corners=6pt, minimum width=20mm},
+  com/.style={th, fill=black!8}]
+\node[root, fill=black!8] (c) {定理 C（定理~\ref{thm:C}）};
+\node[com, below left=7mm and -24mm of c] (a) {良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）};
+\node[com, below=of a] (b) {一本の持ち上げの費用（定理~\ref{br:thm:cost}）};
+\node[com, below=of b] (l) {$L$ 値の積の比（定理~\ref{br:thm:lambda}）};
+\node[com, below=of l] (r) {主な組の比（補題~\ref{lem:mainpair}）};
+\node[th, below=of r] (t) {割り切れすぎない試験形式（定理~\ref{br:thm:test}）};
+\node[th, below=of t] (m) {空の行を持つ組の値の平均（定理~\ref{br:thm:mean}）};
+\node[th, below=of m] (f) {空の行を持つ組の値の大きさ（定理~\ref{br:thm:flat}）};
+\node[th, below=of f] (k) {空の行を持つ組の核の大きさ（定理~\ref{br:thm:pointkernel}）};
+\node[th, below right=7mm and -24mm of c] (x) {補助の保型形式（定理~\ref{br:thm:aux}）};
+\node[th, below=of x] (s) {短い持ち上げを持つ保型形式が張る（定理~\ref{br:thm:shortspan}）};
+\node[th, below=of s] (i) {下の鎖の整数性と大きさ（定理~\ref{br:thm:lowerchain}）};
+\node[th, below=of i] (p) {最後の経路の周期の大きさ（定理~\ref{br:thm:period}）};
+\node[th, below=of p] (e) {最後の経路の核の大きさ（定理~\ref{br:thm:lastkernel}）};
+\node[goal] (g4) at (x |- m) {④（定理~\ref{thm:e4}）};
+\node[th] (n) at (x |- f) {ひねらない持ち上げのノルムの高さ（定理~\ref{br:thm:norm}）};
+\node[goal] (g2) at (x |- k) {②（定理~\ref{thm:e2}）};
+\node[goal] (g1) at ($(k.south)!0.5!(k.south -| g2.south)+(0,-10mm)$) {①（定理~\ref{e1:thm:goal}）};
+\draw[->] (c) -- (a); \draw[->] (c) -- (x);
+\draw[->] (a) -- (b); \draw[->] (b) -- (l); \draw[->] (l) -- (r); \draw[->] (r) -- (t);
+\draw[->] (r.east) -- ++(6mm,0) |- (n.west);
+\draw[->] (n) -- (g2);
+\draw[->] (t.east) -- ++(3mm,0) |- (g4.west);
+\draw[->] (t) -- (m); \draw[->] (m) -- (f); \draw[->] (f) -- (k);
+\draw[->] (x) -- (s); \draw[->] (s) -- (i); \draw[->] (i) -- (p); \draw[->] (p) -- (e);
+\draw[->] (k) -- (g1); \draw[->] (e.east) -- ++(3mm,0) |- (g1.east);
+\end{tikzpicture}
+\end{center}
+灰色の部分は一本の鎖で、主な組の比（補題~\ref{lem:mainpair}）のところで、② への道と ④ への道に分かれる。① へは、④ の側の試験形式の定理の先と、定理 C から直接出る補助の保型形式の側の、二つの道がある。灰色の五つのうち、定理 C そのものは \ref{sec:lbframe} で述べた。この節は、残りの四つを、上から順に述べる。それぞれの道に特有の定理は、\ref{sec:CtoE2}（②）、\ref{sec:CtoE4}（④）、\ref{sec:CtoE1}（①）で述べる。
 
 \subsubsection{体積の比を、一本ずつに分ける}\label{sec:volratio}
 
-材料 4 は、次の補題に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。登場するものを先に並べる。
+定理 C の証明の (III)（\ref{sec:lbframe} の表）は、次の補題に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。登場するものを先に並べる。
 \begin{itemize}[leftmargin=*]
 \item \textbf{鎖の体積 $Z(\vartheta)$}：鎖 $\Theta_\vartheta : Y_0 \to Y_1 \to \cdots \to Y_m$（$m$ 本のテータ持ち上げの合成を、目標の保型形式に制限したもの）の体積 $\det(\Theta_\vartheta^*\Theta_\vartheta)$。添字の無い $Z$ は、合成した全体の体積である。
 \item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（補助の持ち上げ。定義~\ref{def:WV}）：鎖の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。鎖の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、鎖を一本ずつ調べるために用意したものである。
@@ -4633,7 +4662,7 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \end{itemize}
 行列式を取ると、$\det(R_1\cdots R_m) = \prod_j\det R_j$ なので、式~\eqref{eq:chainsplit} が出る。掛け算になっているのは、同じ空間（目標の保型形式）の上の作用素 $R_j$ の積である。
 
-鎖の式を示すのに使う道具（注釈から）：持ち上げと降下の「三角形」、正方形の可換性（上がって下がる $=$ 下がって上がる、$L$ 値の因子を除く）、交換の恒等式（Siegel--Weil 型）。スカラー $c(\vartheta)$ の中の$L$ 値の比 $q_{ij}$ は、この可換性の定数から来る。
+鎖の式と、その証明の道具（持ち上げと降下の三角形、四角形の可換性、一段ずつの漸化式）は、\ref{ch:relations} 章で述べた（定理~\ref{thm:chainnorm}、\ref{thm:triangle}、\ref{thm:chainstep}、\ref{thm:rallisdet}）。スカラー $c(\vartheta)$ の中の $L$ 値の比 $q_{ij}$ は、四角形の可換性の定数から来る。グラム行列式の比の形の主張は、定理~\ref{thm:chainfactor} にある。
 
 高さについては、式~\eqref{eq:chainsplit} のスカラーの部分の高さが $d\cdot b$ 以下であること（良いひねりの「小さい比」の条件 \lean{HasSmallRatios}）と、一本ずつの比の高さ（仮定）を足せば、補題~\ref{lem:volratio} になる。
 
@@ -4661,7 +4690,7 @@ $\vartheta_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le 
 \]
 以下である。
 \end{theorem}
-証明の形は次のとおり（主張と注釈から）。\textbf{比較作用素} $U_\vartheta$ は、$V_j$ の上の保型形式の空間の上の線形作用素（自分自身への線形写像）で、貼り合わせの写像 $\mathrm{glue}_\vartheta$（$V^\circ$ の上の保型形式の組 $\to$ $V_j$ の上の保型形式）から $U_\vartheta = (\text{定数})\cdot\mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$ と作る。線形代数の恒等式
+貼り合わせの写像、比較の作用素の定義と、下の等式の主張は、\ref{sec:steptoL} に置いた（定理~\ref{thm:glue}、定義~\ref{def:comparison}、定理~\ref{thm:comparisondet}）。証明の形は次のとおり（主張と注釈から）。\textbf{比較作用素} $U_\vartheta$ は、$V_j$ の上の保型形式の空間の上の線形作用素（自分自身への線形写像）で、貼り合わせの写像 $\mathrm{glue}_\vartheta$（$V^\circ$ の上の保型形式の組 $\to$ $V_j$ の上の保型形式）から $U_\vartheta = (\text{定数})\cdot\mathrm{glue}_\vartheta\,\mathrm{glue}_\vartheta^*$ と作る。線形代数の恒等式
 \[
   Z_j(\vartheta)\cdot\det(\mathrm{pr}\,U_\vartheta) = \det(u_j^*\,U_\vartheta\,u_j)
 \]
@@ -5104,22 +5133,16 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 
 良いひねりの族の定義（定義~\ref{def:regular}）と、その存在（定理~\ref{thm:regular}）は、\ref{ch:goodtwists} 章で述べた。
 \textbf{数論の理論（ガロア表現など）の出口は、この定理一つである。}定理 C の側からは、定理~\ref{br:thm:single} が、この定理で族を取る。下界のもう一つの柱である。
+なぜガロア表現が要るか、ガロア表現が証明のどこから入るか、使う既知の理論は、\ref{sec:gt-why} に置いた。
 
-\begin{remark}[なぜガロア表現か（注釈とファイルの題から）]\leavevmode
-\begin{enumerate}[leftmargin=*]
-\item \textbf{Ribet の方法}：ひねった持ち上げと、ほかの保型形式の、$l$ を法とする合同から、ガロア表現の拡大の類（セルマー群の元）が作れる。セルマー群が小さければ、合同数は小さい。そのために、保型形式に付くガロア表現と、$l$ でのクリスタリンの条件が要る（\src{New/Congruences}）。
-\item \textbf{ひねりでセルマー群を小さくする}：新しい素数で分岐するひねりで、$\vartheta, \dots, \vartheta^m$ のどれでもセルマー群を小さくし、$L$ 値の比も $l$ でほとんど割り切れないようにする（注釈は Mazur--Rubin、Kriz--Nordentoft、Hida を挙げる）。
-\end{enumerate}
-\interp $L$ 値・合同数・セルマー群の結びつきは、Bloch--Kato 型である。主項は $L$ 値の比から出て、合同の分母がその得を食わないことを保証するのが、ガロア表現の役割と読める。
-\end{remark}
+\subsection{まだ書いていない所}
 
-\begin{remark}[ガロア表現は、ここからだけ入る]
-依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、$p$ 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に \lean{exists_isRegularFamily} 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、\textbf{良いひねりの族が存在することを示すためにだけ}使われている。
-\end{remark}
-
-\begin{remark}[使う既知の理論]
-ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler--Shimura）、スキームのコホモロジー（エタール、底変換）、$p$ 進比較定理、$p$ 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。\interp これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが $l$ でクリスタリンであることを示すための土台である。
-\end{remark}
+\begin{itemize}[leftmargin=*]
+\item 補題~\ref{lem:mainpair} の因子 (2)：射影の分母の評価を、良いひねりの条件からどう出すか（\ref{ch:goodtwists} 章の段 3 の出口との対応）。
+\item 定理~\ref{br:thm:test}（④ の側）の証明の後半。
+\item 右の道（補助の保型形式）：二本目の鎖と最後の経路の、証明の中身（主張は \ref{sec:relfilled} と \ref{sec:CtoE1}）。
+\item 交換の恒等式、偽の持ち上げの周期（\ref{ch:unread} 章）。
+\end{itemize}
 
 \section{主不等式}\label{ch:main}
 % 抜き出す元：archive/mainineq-grh（組み立て）、archive/upperbound（rem がどこで出てくるか）、archive/thetalift-jets（なぜ main が打ち消し rem が残るか）
