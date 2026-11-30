@@ -1179,6 +1179,8 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 \item \textbf{\ref{ch:estimates} 章　検討：不等式の議論と、パラメータの整理}：途中の主張から具体的な誤差の値を外せるか、パラメータの相互の関係を数学として整理できるか。論点だけを書いた章。
 \item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：一般論（エルミート空間、ヴェイユ表現、テータ核、持ち上げ、定値の場合の有限和、周期の移り方）と、Alpöge の証明で使う核、シーソー恒等式、三種類の持ち上げ。
 \item \textbf{\ref{ch:jets} 章　jet の評価}：登場するテータ関数の整理と、四つの評価 ①〜④ とその土台の正規形 ⓪ の、証明の構造。
+\item \textbf{\ref{ch:thmB} 章　定理 B：十分な保型形式}：ゴールの主張（少ない平行移動が、目標のほとんどを張る）。証明の筋は、これから書く。
+\item \textbf{\ref{ch:goodtwists} 章　良いひねりの存在}：良いひねりの族の定義と、その存在の定理。証明の筋は、これから書く。
 \item \textbf{\ref{ch:upper} 章　上界}：定理 A(a)・A(b)・B の証明の形。骨組み（jet の積の和を、二つの物差しで測る）、大きさの側、整除性の側、二つを合わせる所。
 \item \textbf{\ref{ch:lower} 章　下界}：定理 C の証明の形。定理 C から jet の評価 ②・④・① への道、定理 C の入力、良いひねりとガロア表現。
 \item \textbf{\ref{ch:main} 章　主不等式}：誤差の出どころと、主不等式の後。
@@ -3722,6 +3724,99 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:up
 
 
 % ---------------------------------------------------------------------------
+\section{定理 B：十分な保型形式}\label{ch:thmB}
+
+主不等式は、三つの定理 A、B、C を組み合わせて出る（\ref{sec:ubgoal}）。この章は、定理 B を扱う。上界の鎖とも下界の鎖とも別の議論で、Lean ではフォルダ \textsf{New/Spanning} と \textsf{New/Appendix} にあたる。
+
+\textbf{今は、ゴールの主張だけを書く。}証明の筋（第二モーメント、ポアンカレ級数の展開、ベッセル関数、主項と残りの項）は、これから書く。ファイルの注釈から読んだ概要は \ref{sec:thmB} にある。
+
+\subsection{ゴール}
+
+主張に現れるものは、次のとおりである。
+\begin{itemize}[leftmargin=*]
+\item \textbf{目標の保型形式の空間}：$Y_0$ の上の、選んだ素点で主レベルを持つ保型形式のうち、良い部分（冪等元 $e_0$ の像）に入るもの（定義~\ref{def:targetforms}、\lean{targetForms}）。その次元を $d_T$ と書く（\lean{targetDim}）。
+\item \textbf{分岐した源の保型形式の空間}：$X_0$ の上の源の保型形式（定義~\ref{def:targetforms}、\lean{SourceForm}）のうち、$\pi_N$ を割る各素点 $w$ で、選んだ元 $z_w$ のべき $z_w^i$（$0 \le i < N - 1$）による平行移動の和が $0$ になるもの（\lean{ramifiedSourceForms}）。
+\item \textbf{有限群} $\bar{\mathsf G} = \prod_w GL_r(\mathbb{F}_w)$：積は、二つのレベルの素数 $p_0$、$p_1$ の上の、選んだ素点 $w$ について取る。$\mathbb{F}_w$ は剰余体（\lean{chosenGL}）。目標の保型形式の空間に作用する。
+\item \textbf{正規化したポアンカレ写像の平行移動} $s\mathfrak{p}$（$s \in \bar{\mathsf G}$）：分岐した源の保型形式の空間から、目標の保型形式の空間への線形写像 $\varphi \mapsto c_B\,c_{ss}^{-1}\,\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}\varphi$（$\mathcal{P}$ はポアンカレ写像、$c_{ss}$ はシーソー恒等式の定数、$c_B$ は整除性の分だけ割る定数。\lean{normalizedPoincare}）。
+\end{itemize}
+
+\begin{theorem}[定理 B：少ない平行移動が、目標のほとんどを張る]\label{thm:Bgoal}
+\leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:448}
+$D$ を、パラメータ $P$ の許容されるデータとする。このとき
+\begin{enumerate}[label=(\alph*)]
+\item $d_T \ge 1$。
+\item $\bar{\mathsf G}$ の元の有限集合 $t$ で、次の二つを満たすものがある。
+\[
+  \#t\cdot\dim_{\mathbb{C}}(\text{分岐した源の保型形式の空間}) \;\le\; 5\,d_T\,\log\bigl(1 + 2b^2\bigr),
+\]
+\[
+  \dim_{\mathbb{C}}\Bigl(\sum_{s \in t}\mathrm{im}(s\mathfrak{p})\Bigr) \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)d_T .
+\]
+\end{enumerate}
+\end{theorem}
+読み方：
+\begin{itemize}[leftmargin=*]
+\item 二つ目の式が「十分ある」の中身である。$s\mathfrak{p}$ の像を $s \in t$ について合わせると、目標の保型形式の空間の、次元にして $1 - 4/b^2$ 倍以上を張る。
+\item 一つ目の式は「少ない個数で済む」ことを言う。使う源の保型形式の総数（$\#t \times$ 源の次元）が、目標の次元の $5\log(1 + 2b^2)$ 倍以下である。主不等式では、これが指数（整な格子からのずれ）の評価に効く（定理~\ref{ub:thm:Ab}）。
+\item 1 章の定理~\ref{ub:thm:B} は、同じ主張を短く書いたものである。
+\end{itemize}
+
+\section{良いひねりの存在}\label{ch:goodtwists}
+
+下界の定理 C は、素数 $l$ と埋め込み $\iota$ ごとにひねり $\vartheta_\iota$ を選んで、ひねり付きの格子の体積の比を測る（\ref{ch:lower} 章）。そこで使えるひねりは、三つの条件を満たすものに限られる。この章は、そういうひねりの族が存在する、という定理を扱う。数論の理論（ガロア表現、セルマー群、合同）が証明全体に入るのは、ここだけである。Lean ではフォルダ \textsf{New/Congruences} にあたる。
+
+\textbf{今は、ゴールの主張だけを書く。}証明の筋（保型形式に付くガロア表現、主成分、セルマー群、ひねりの定理、Ribet の方法、分母を払う作用素、局所の損失）は、これから書く。なぜガロア表現が要るかについての、ファイルの注釈からの読みは \ref{sec:goodtwists} にある。
+
+\subsection{ゴール}
+
+\begin{definition}[良いひねりの族]\label{def:regular}
+\leanhead{\lean{IsRegularFamily}、\lean{HasSmallRatios}}{New/Determinant/Twist/FitTwists.lean:223, 241}
+各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$（モジュラス $Q_\iota$）を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{素数と素}：すべての $\iota$ で、$N(Q_\iota)$ は $l$ と素。
+\item \textbf{$L$ 値の比が小さい}：$1 \le j \le m$、分岐した組 $p = (\nu, z)$（定義~\ref{def:pair}）、符号 $s = \pm 1$ のすべてについて、族
+\[
+  \iota \;\longmapsto\; \mathrm{ratio}_p\bigl(\vartheta_\iota^{\,sj}\bigr)^{-1}
+  = \frac{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}{\bigl|L^{S_0 \cup Q_\iota}\bigl(z, (\nu\vartheta_\iota^{\,sj})^{-1}\bigr)\bigr|}
+\]
+の高さ（定義~\ref{def:height}）が $x_1$ 以下。
+\item \textbf{射影の分母が小さい}（\lean{IsDenominatorBound}）：素数ごとの実数
+\[
+  \gamma_l = \bigl(\mathrm{clr}(l) + v_l(h_1)\bigr)\log l
+\]
+を取る（\lean{regularDenominatorBound}。$\mathrm{clr}(l)$ はセルマー群の側から決まる数 \lean{Selmer.clearingBound}、$h_1$ は階数 $1$ の群の類の数。印 \texttt{snap-20261129-5} で、「$\gamma_l$ が存在する」から、この式の値についての主張に変わった）。$1 \le j \le m$ のすべてについて、
+\[
+  \sum_{l \in T}\gamma_l \;\le\; \mathrm{budget}\qquad(\text{素数のどの有限集合 } T \text{ についても})
+\]
+で、すべての $\iota$（素数 $l$）で、ひねり $\vartheta = \vartheta_\iota^{\,j}$ について次の二つが成り立つ（\lean{HasDenominatorsLe}）。
+  \begin{enumerate}[label=(\alph*),nosep]
+  \item $Z$ を、$W_j$ からの持ち上げ $u_j$ の像、$\mathrm{pr}$ を $Z$ への直交射影とする。$Z$ の上の作用素 $\Lambda$ で
+  \[
+    \bigl|\iota(\det\Lambda)\bigr|_l \;\ge\; \exp\bigl(-\dim Z\cdot r\cdot\gamma_l\bigr)
+  \]
+  を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について $\Lambda(\mathrm{pr}\,y)$ が $\iota$ で整となるものがある（\lean{ClearsProjection}）。
+  \item $j$ 本目の持ち上げの主な組 $p$ と、$l$ での試験形式 $\Xi$、$\Xi'$ のすべてについて、$\mathrm{pr}$ を直線 $\mathbb{C}\varphi_\vartheta$ への直交射影として
+  \[
+    \bigl|\iota\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle\bigr|_l \;\le\; \exp(\gamma_l) .
+  \]
+  \end{enumerate}
+\end{enumerate}
+(i) と (ii) だけを満たすとき、\textbf{小さい比を持つ}という（\lean{HasSmallRatios}）。
+\end{definition}
+(iii) の $\gamma_l$ は、素数 $l$ での「合同の多さ」の対数である。持ち上げの像 $Z$ と、その直交補空間の間に、$l$ を法とする合同があると、整な保型形式を $Z$ に射影したものは分母を持つ。(a) は一本の持ち上げの体積の比（定理~\ref{br:thm:cost}）に、(b) は四つの因子の表（\ref{sec:mainpair}）の (2) に、(ii) は (3) と、定理~\ref{br:thm:lambda} の分岐した組の比に使う。
+
+\begin{theorem}[良いひねりの族の存在]\label{thm:regular}
+\leanhead{\lean{exists_isRegularFamily}}{New/Congruences/FitTwistsExist.lean:539}
+どのデータ $D$ についても、良いひねりの族 $(\vartheta_\iota)_\iota$ が存在する。
+\end{theorem}
+読み方：
+\begin{itemize}[leftmargin=*]
+\item 条件 (i) は、ひねりが素数 $l$ での整の構造を壊さないためのものである。
+\item 条件 (ii) は、分岐した組の $L$ 値が、ひねっても $l$ 進的に小さくなりすぎないことを言う。主な組の $L$ 値の比（main の出どころ。\ref{sec:steptoL}）とは別の組についての条件である。
+\item 条件 (iii) が核心である。$\gamma_l$ は、素数 $l$ での合同の多さの対数にあたる。その和が予算（\lean{denominatorBudget} $= f\,a\,(\log b)^3/(m\,k)$）以下であることが、下界で main を食いつぶさないことを保証する。
+\item 定理は、族がただ存在すると言うだけで、どう作るかは主張に現れない。
+\end{itemize}
+
 \section{上界}\label{ch:upper}
 % 抜き出す元：archive/upperbound（三つの不等式、骨組み、大きさの側、整除性の側、二つを合わせる、rem）、archive/mainineq-grh（定理 B の中身）
 
@@ -4704,46 +4799,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 
 三つの図のどれでも、「ほかの入力」の上位に \src{Congruences/FitTwistsExist} がある。良いひねりの族の存在である。定理~\ref{br:thm:single} が族を取る所で使う。
 
-\begin{definition}[良いひねりの族]\label{def:regular}
-\leanhead{\lean{IsRegularFamily}、\lean{HasSmallRatios}}{New/Determinant/Twist/FitTwists.lean:223, 241}
-各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$（モジュラス $Q_\iota$）を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
-\begin{enumerate}[label=(\roman*)]
-\item \textbf{素数と素}：すべての $\iota$ で、$N(Q_\iota)$ は $l$ と素。
-\item \textbf{$L$ 値の比が小さい}：$1 \le j \le m$、分岐した組 $p = (\nu, z)$（定義~\ref{def:pair}）、符号 $s = \pm 1$ のすべてについて、族
-\[
-  \iota \;\longmapsto\; \mathrm{ratio}_p\bigl(\vartheta_\iota^{\,sj}\bigr)^{-1}
-  = \frac{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}{\bigl|L^{S_0 \cup Q_\iota}\bigl(z, (\nu\vartheta_\iota^{\,sj})^{-1}\bigr)\bigr|}
-\]
-の高さ（定義~\ref{def:height}）が $x_1$ 以下。
-\item \textbf{射影の分母が小さい}（\lean{IsDenominatorBound}）：素数ごとの実数
-\[
-  \gamma_l = \bigl(\mathrm{clr}(l) + v_l(h_1)\bigr)\log l
-\]
-を取る（\lean{regularDenominatorBound}。$\mathrm{clr}(l)$ はセルマー群の側から決まる数 \lean{Selmer.clearingBound}、$h_1$ は階数 $1$ の群の類の数。印 \texttt{snap-20261129-5} で、「$\gamma_l$ が存在する」から、この式の値についての主張に変わった）。$1 \le j \le m$ のすべてについて、
-\[
-  \sum_{l \in T}\gamma_l \;\le\; \mathrm{budget}\qquad(\text{素数のどの有限集合 } T \text{ についても})
-\]
-で、すべての $\iota$（素数 $l$）で、ひねり $\vartheta = \vartheta_\iota^{\,j}$ について次の二つが成り立つ（\lean{HasDenominatorsLe}）。
-  \begin{enumerate}[label=(\alph*),nosep]
-  \item $Z$ を、$W_j$ からの持ち上げ $u_j$ の像、$\mathrm{pr}$ を $Z$ への直交射影とする。$Z$ の上の作用素 $\Lambda$ で
-  \[
-    \bigl|\iota(\det\Lambda)\bigr|_l \;\ge\; \exp\bigl(-\dim Z\cdot r\cdot\gamma_l\bigr)
-  \]
-  を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について $\Lambda(\mathrm{pr}\,y)$ が $\iota$ で整となるものがある（\lean{ClearsProjection}）。
-  \item $j$ 本目の持ち上げの主な組 $p$ と、$l$ での試験形式 $\Xi$、$\Xi'$ のすべてについて、$\mathrm{pr}$ を直線 $\mathbb{C}\varphi_\vartheta$ への直交射影として
-  \[
-    \bigl|\iota\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle\bigr|_l \;\le\; \exp(\gamma_l) .
-  \]
-  \end{enumerate}
-\end{enumerate}
-(i) と (ii) だけを満たすとき、\textbf{小さい比を持つ}という（\lean{HasSmallRatios}）。
-\end{definition}
-(iii) の $\gamma_l$ は、素数 $l$ での「合同の多さ」の対数である。持ち上げの像 $Z$ と、その直交補空間の間に、$l$ を法とする合同があると、整な保型形式を $Z$ に射影したものは分母を持つ。(a) は一本の持ち上げの体積の比（定理~\ref{br:thm:cost}）に、(b) は四つの因子の表（\ref{sec:mainpair}）の (2) に、(ii) は (3) と、定理~\ref{br:thm:lambda} の分岐した組の比に使う。
-
-\begin{theorem}[良いひねりの族の存在]\label{thm:regular}
-\leanhead{\lean{exists_isRegularFamily}}{New/Congruences/FitTwistsExist.lean:539}
-どのデータ $D$ についても、良いひねりの族 $(\vartheta_\iota)_\iota$ が存在する。
-\end{theorem}
+良いひねりの族の定義（定義~\ref{def:regular}）と、その存在（定理~\ref{thm:regular}）は、\ref{ch:goodtwists} 章で述べた。
 \textbf{数論の理論（ガロア表現など）の出口は、この定理一つである。}定理 C の側からは、定理~\ref{br:thm:single} が、この定理で族を取る。下界のもう一つの柱である。
 
 \begin{remark}[なぜガロア表現か（注釈とファイルの題から）]\leavevmode
