@@ -22,8 +22,8 @@ declarations the main theorems do not use, and moves declarations to where they 
 - Checked at this snapshot: full \`lake build\`; the statements of the five main theorems;
   their axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`)
 - The notes under \`../study/\` describe this snapshot.
-- \`README.md\`, \`GUIDE.md\`, \`INDEX.md\` and \`CONTENTS.md\` here are still those of the original
-  edition and have not been brought up to date.
+- \`README.md\`, \`GUIDE.md\`, \`INDEX.md\` and \`CONTENTS.md\` describe this edition. They are brought up to
+  date at each snapshot (\`../study/tools/sync_edition_contents.py\`, \`../study/tools/check_edition_docs.py\`).
 EOT
 bad=$(grep -rIlE "/Users/|@gmail|@[a-z0-9.-]+\.(com|jp|org)|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" $OUT --include='*.md' --include='*.py' --include='*.toml' --include='*.json' | head) || true
 bad2=$(grep -rIlE "/Users/|@gmail" $OUT/src | head) || true
