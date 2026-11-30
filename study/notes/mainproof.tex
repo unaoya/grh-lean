@@ -2639,7 +2639,7 @@ $\alpha$、$\beta$ を $[U(1)]$ の指標、$f$ を $\mathrm{Hom}(W, V)$ のデ�
 場所 & 指標の持ち上げ & $L$ 値の出方 \\
 \midrule
 組の持ち上げ（$U(1)$ から $U(2z)$ へ。定義~\ref{def:onerow}） & $U(1)$ の指標 $\nu$ の持ち上げ。$U(1)$ の上の保型形式は指標なので、形式の持ち上げでもある（Lean の注釈は「定数関数 $1$ のテータ持ち上げの定数倍」と書く。\lean{trivialLift}） & ノルムの二乗（定理~\ref{thm:normL}） \\
-Rallis の内積公式（一般の階数） & 倍にした空間 $S \oplus S^-$ の上の、定数の持ち上げ。ジーゲル--ヴェイユの公式（\lean{siegel_weil}）は、その平均が、零の項の和（アイゼンシュタイン級数）に等しいと述べる。倍にする恒等式（\lean{integral_conj_theta_mul_theta}）を、二つの形式に対して積分して、内積公式（\lean{inner_product_formula}）を得る & 持ち上げの内積 $=$ 局所の因子の級数（Rallis の級数）。階数 $1$ では、$L$ 値 \\
+Rallis の内積公式（一般の階数） & 倍にした空間 $V \oplus V^-$（$V^-$ は、形式の符号を逆にした空間）の上の、定数の持ち上げ。ジーゲル--ヴェイユの公式（\lean{siegel_weil}）は、その平均が、零の項の和（アイゼンシュタイン級数）に等しいと述べる。倍にする恒等式（\lean{integral_conj_theta_mul_theta}）を、二つの形式に対して積分して、内積公式（\lean{inner_product_formula}）を得る & 持ち上げの内積 $=$ 局所の因子の級数（Rallis の級数）。階数 $1$ では、$L$ 値 \\
 交換の恒等式（この章） & $U(V)$ の指標と、$U(V')$ の指標の、$U(W)$ への持ち上げ & 二つの比 $c$ の大きさ（テイトの積分。\ref{sec:ex-plane}） \\
 \bottomrule
 \end{tabular}
