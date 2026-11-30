@@ -814,7 +814,7 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 
 \subsection{組と、$L$ 値}\label{sec:pairs}
 
-階数 $1$ の持ち上げ（上の (3b)）と $L$ 値の話に出てくる\textbf{組}を、ここでまとめて定義する。jet の評価 ②（\ref{sec:e2}）と、下界の章で使う。
+組の持ち上げ（$U(1)$ からの階数 $1$ の持ち上げ。\ref{sec:threekinds}）と $L$ 値の話に出てくる\textbf{組}を、ここでまとめて定義する。jet の評価 ②（\ref{sec:e2}）と、下界の章で使う。
 
 \begin{definition}[組]\label{def:pair}
 \leanhead{\lean{CriticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:287、New/OneLift/HeckeValues/CharacterLiftNorm.lean:72、New/Determinant/Twist/FitTwists.lean:120, 129}
@@ -884,7 +884,7 @@ $y \in V$ が $\iota$ で整とは、$\iota$ の素数で許されるすべて�
 \leanhead{\lean{targetLattice}}{New/Determinant/Twist/TargetLattice.lean:68}
 $V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\ref{sec:threekinds}）として、
 \begin{itemize}[nosep]
-  \item 持ち上げは、格子の持ち上げ $\Theta_\vartheta$（下の鎖。\ref{sec:threekinds} の (1)）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
+  \item 持ち上げは、格子の持ち上げ $\Theta_\vartheta$（下の鎖。\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
   \item $\vartheta$ が $l$ で許される $\iff$ $\vartheta$ のモジュラスのノルムが $l$ と素。
   \item $\iota$ で整なベクトル：値が $\iota$ で整な保型形式。
   \item 自明なひねりの座標：類の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。
@@ -2195,26 +2195,29 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 
 \section{テータ持ち上げたちの関係：下の鎖と、補助の持ち上げ}\label{ch:relations}
 
-証明には、テータ持ち上げが三つの系列で現れる。この章は、その三つの関係、とくに下界の側の二つ（下の鎖 $Y_0 \to \cdots \to Y_m$ と、補助の持ち上げ $W_j \to V_j$）の関係を整理する。Lean の定義と主張、ファイルの冒頭の注釈を読んで書いた。証明は読んでいない。
+証明には、テータ持ち上げが四つの系列で現れる。この章は、その関係、とくに下界の側の二つ（下の鎖 $Y_0 \to \cdots \to Y_m$ と、補助の持ち上げ $W_j \to V_j$）の関係を整理する。Lean の定義と主張、ファイルの冒頭の注釈を読んで書いた。証明は読んでいない。
 
-\subsection{三つの系列}
+\subsection{四つの系列}\label{sec:threekinds}
 
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
 \toprule
- & 空間 & 階数 & 定値か & 役割 \\
+ & 空間 & 階数 & 定値か & 役割 & jet の評価 \\
 \midrule
-上の鎖 & $X_0 \to X_1 \to \cdots \to X_m$ & $k + j(t+1)$ & 全部定値 & 上界。源の保型形式を入れる \\
-下の鎖 & $Y_0 \to Y_1 \to \cdots \to Y_m$ & $r + j\,t$ & $Y_m$ だけ定値 & 下界。目標の保型形式を入れる \\
-補助の持ち上げ & $W_j \to V_j$（$j = 1, \dots, m$。一本ずつ、つながっていない） & $r \to r + t$ & $W_j$ は定値でない、$V_j$ は定値 & 下の鎖の $j$ 段目の大きさを測る、身代わり \\
+上の鎖 & $X_0 \to X_1 \to \cdots \to X_m$。最後に $Y_m$ に制限 & $k + j(t+1)$ & 全部定値（有限和） & 上界。源の保型形式を入れる & ①・③ \\
+下の鎖 & $Y_0 \to Y_1 \to \cdots \to Y_m$ & $r + j\,t$ & $Y_m$ だけ定値（積分） & 格子の定義。上界と下界で共通。目標の保型形式を入れる & 直接は当てない \\
+補助の持ち上げ & $W_j \to V_j$（$j = 1, \dots, m$。一本ずつ、つながっていない） & $r \to r + t$ & $W_j$ は $j < m$ で定値でない、$V_j$ は定値（積分） & 下界。下の鎖の $j$ 段目の大きさを測る、身代わり & 直接は当てない \\
+組の持ち上げ & 階数 $1$ の定値空間 $\to$ 標準の定値空間 & $1 \to 2z$ & 定値（有限和） & 下界。ノルムの二乗が $L$ 値になる & ②・④ \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item 上の鎖と下の鎖は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）で、この章では扱わない。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを $m$ 回くり返す形になっている（注意~\ref{rem:seesawsteps}）。
-\item 補助の持ち上げ $W_j \to V_j$ は、\textbf{下の鎖の一部ではない。}$W_j$ から $W_{j+1}$ への写像は無い。$j$ ごとに別々の、一本きりの持ち上げである。
+\item \textbf{上の鎖と下の鎖}は、どちらも $m$ 回持ち上げる。二本の関係はシーソー恒等式（\ref{sec:seesaw}）で、この章では扱わない。源の保型形式 $\varphi$ を上の鎖で $X_m$ に送り、$Y_m$ に制限したものは、目標の保型形式 $c^{-1}\mathcal{P}\varphi$ を下の鎖で送ったものに等しい。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを $m$ 回くり返す形になっている（注意~\ref{rem:seesawsteps}）。
+\item \textbf{下の鎖}を、目標の保型形式に制限したものを $\Theta_\vartheta$ と書く（\lean{Data.Θ}。\textbf{格子の持ち上げ}）。$\vartheta$ は $m$ 重のひねり（\lean{MFoldTwist}。定義~\ref{def:twist}）で、鎖の $j$ 本目の持ち上げが $\vartheta^j$ でひねられる。Lean の定義は $\Theta_\vartheta = \mathrm{lowerChainAtLevel}_\vartheta \circ (\text{目標の保型形式の空間の包含})$。\lean{lowerChainAtLevel} は、下の鎖 \lean{lowerChain} の行き先を、$Y_m$ の上の決まったレベルと指標を持つ代数的保型形式の空間に取り直したもの。だから、格子の持ち上げと、シーソー恒等式の左辺の下の鎖は、同じ写像である。
+\item \textbf{補助の持ち上げ} $W_j \to V_j$ は、\textbf{下の鎖の一部ではない。}$W_j$ から $W_{j+1}$ への写像は無い。$j$ ごとに別々の、一本きりの持ち上げである。$W_j$ は $j < m$ で定値でないので、\ref{sec:whatis} の一般の形（積分）の持ち上げである。
 \item 添字 $j$ は、下の鎖の $j$ 段目 $Y_{j-1} \to Y_j$ に対応する。下の鎖の $j$ 段目は、指標 $\mu_j$（重さ $-w_j$）を使って、長さ $t$ の\textbf{塊}（$t$ 個の基底ベクトル）を一つ足す。補助の持ち上げ $W_j \to V_j$ は、同じ指標 $\mu_j$ を使って、階数 $r$ の空間に、同じ塊を一つだけ足す。
+\item \textbf{組の持ち上げ}は、$U(1)$ からの、階数 $1$ の空間からの持ち上げ（\ref{sec:rankone}、定義~\ref{def:onerow}）。両側が定値なので、値はテータ関数の jet の有限和で、重さは短い行一本だけ。主な組（定義~\ref{def:pair}）に当てる。補助の持ち上げの体積が、どうやってこの $L$ 値に結びつくかは、\ref{sec:steptoL} と \ref{ch:lower} 章で述べる。
 \end{itemize}
 
 \begin{definition}[補助の持ち上げの空間 $W_j$、$V_j$ と、持ち上げ]\label{def:WV}
@@ -2236,6 +2239,49 @@ $1 \le j \le m$ とする。
 \end{itemize}
 \end{definition}
 下界の定理 C は、$Z(1)/Z(\vartheta)$ の高さの評価から出る（\ref{ch:lower} 章）。この章の主題は、$Z$ を $Z_j$ の積に直す所である。
+
+\subsection{核は同じ種類：違うのは、重さ・ひねり・データ}\label{sec:samekernels}
+
+四つの系列は、同じ種類の核で、空間と重さが違う。テータ核は、二つのエルミート空間 $(X, X')$ を決めるごとに、$\mathrm{Hom}(X, X')$ のヴェイユ表現から同じ手順で作れる（\ref{sec:whatis}）。上の持ち上げで違うのは、次の三つである。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{重さ}：ヤング図形が違うので、現れる jet の階数が違う。
+\item \textbf{指標のひねり}：$\vartheta$ の冪でひねるかどうか。
+\item \textbf{核に入れるデータ}：真空をどの点で平行移動するか。
+\end{itemize}
+定値の場合の上の鎖と組の持ち上げは、どちらも成分が整な真空のテータ関数の jet である核でできている。だから、jet についての一つの理論（大きさの評価、辞書、正規形。\ref{ch:jets} 章）を、空間・重さ・データを変えて両方に使える。同じ持ち上げの値を、無限素点では共役の絶対値で（①、②）、有限素点では $p$ 進の付値で（③、④）測る。
+
+jet が出てくる所は、上界と下界で違う。
+\begin{itemize}[leftmargin=*]
+\item \textbf{上界}：上の鎖が有限和で、核の行列の成分が jet。鎖の値は jet の積の和（\ref{sec:finitesum}）で、jet の評価をそのまま当てる。
+\item \textbf{下界}：下の鎖も補助の持ち上げも積分で、直接には jet にならない。体積を Rallis の内積公式で $L$ 値に直し、その $L$ 値を、組の持ち上げ（小さな定値の持ち上げ）の jet で計算する。
+\end{itemize}
+
+長い行があるのは、上の鎖だけである（\ref{sec:nolongrow}）。上界の道には短い行の jet と長い行の jet の両方が現れ、下界の道には短い行の jet しか現れない。
+
+上界と下界の道筋を、表にまとめる。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+ & 道 & 何を調べるか \\
+\midrule
+上界 & 源（$X_0$）$\xrightarrow{\ \mathcal{P}\ }$ 目標（$Y_0$）$\xrightarrow{\ \Theta_1\ }$ 定値（$Y_m$）。シーソー恒等式で、上の鎖 $X_0 \to \cdots \to X_m$ と制限に書き換える & 作った目標の保型形式の、持ち上げた先での大きさと整除性 \\
+下界 & 目標（$Y_0$）$\xrightarrow{\ \Theta_1,\ \Theta_\vartheta\ }$ 定値（$Y_m$） & ひねり無しとひねり有りの体積の比 \\
+\bottomrule
+\end{tabular}
+\end{center}
+どちらも、目標の保型形式そのものではなく、格子の持ち上げで定値の群に移したものについて述べる。
+
+\begin{remark}[テータ核から作られる核は三つ]
+依存を調べると（HTML の節「テータ持ち上げの位置」）、New の中でテータ核 \lean{thetaKernel} から作られる核は三つある。
+\begin{itemize}[leftmargin=*,nosep]
+\item \texttt{liftKernel}（上の鎖の核。例~\ref{ex:liftkernel}）。
+\item \texttt{LValueData.liftKernel}（組の持ち上げの核。定理~\ref{thm:pairkernel}）。
+\item \lean{lastPathKernel}：下界で使う補助の保型形式の核。$(z, j, m)$ という三つの添字を持つ空間の族の辺の上の核。
+\end{itemize}
+三つ目と、三角形の空間の族（符号 \lean{gridSigns}）、二本目の鎖（$Y_0$ に直線を足したものから始まる、ひねりの無い鎖）は、\ref{sec:relfilled} に書いた。
+\end{remark}
+
 
 \subsection{下の鎖のグラム作用素は、段ごとの Rallis の級数の積}
 
@@ -2346,7 +2392,7 @@ $1 \le j \le m$ とする。
 \item もう一本の鎖の先（補助の形式がどう作られるか。道と曲がり角）。役割は分かった（下の「調査で埋まった所」）。
 \end{itemize}
 
-\subsection{調査で埋まった所}
+\subsection{調査で埋まった所}\label{sec:relfilled}
 
 2026-11-30 のコードの調査（整理の候補の洗い出し）で、上の「読んでいない所」のうち二つが、主張の水準で埋まった。メインが、該当の主張を確かめた。
 \begin{itemize}[leftmargin=*]
@@ -2895,95 +2941,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 格子を定義するのは下の辺である。しかし下の鎖は定値でない群の間の持ち上げで、積分であり、「核の成分が jet で、鎖は行列の積の有限和」という仕組み（\ref{sec:finitesum}）が直接は使えない。そこで上界では、目標の保型形式として $\mathcal{P}\varphi$ の形のものを取り、左下から右下へ直接行く代わりに、左上 $\to$ 右上 $\to$ 右下と回って、定値の上の鎖で jet の評価を使う。この回り道ができるのは、ポアンカレ写像の像に入る保型形式についてだけである。
 \end{remark}
 
-\subsubsection{三種類の持ち上げ}\label{sec:threekinds}
-
-証明で使う持ち上げは、使う場面で分けると三種類ある。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}l}
-\toprule
-持ち上げ & 空間 & 定値か & 使う場面 & jet の評価 \\
-\midrule
-(1) 格子の持ち上げ $\Theta_\vartheta$（下の鎖） & $Y_0 \to \cdots \to Y_m$ & 定値でない（積分） & 格子の定義。上界と下界で共通 & 直接は当てない \\
-(2) 上の鎖（合成持ち上げ） & $X_0 \to \cdots \to X_m$、最後に $Y_m$ に制限 & 定値（有限和） & 上界。シーソー恒等式で (1) と等しい & ①・③ \\
-(3a) 一本ずつの持ち上げ & $W_j \to V_j$（$j = 1, \dots, m$） & $W_j$ は $j < m$ で定値でない（積分） & 下界。(1) の体積を一本ずつに分ける & 直接は当てない \\
-(3b) $U(1)$ からの階数 $1$ の持ち上げ & 階数 $1$ の定値空間 $\to$ 標準の定値空間 & 定値（有限和） & 下界。ノルムが $L$ 値になる & ②・④ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{description}[leftmargin=2em,style=nextline]
-\item[(1) 格子の持ち上げ]
-\ref{sec:seesaw} の下の鎖を、目標の保型形式に制限したもの（\lean{Data.Θ}、\src{New/Determinant/Chain/NormOfChain.lean:99}）。
-\begin{itemize}[leftmargin=*]
-\item Lean の定義は $\Theta_\vartheta = \mathrm{lowerChainAtLevel}_\vartheta \circ (\text{目標の保型形式の空間の包含})$。\lean{lowerChainAtLevel}（\src{New/UpperBound/Objects/RowChain.lean:407}）は、下の鎖 \lean{lowerChain} の行き先を、$Y_m$ の上の決まったレベルと指標を持つ代数的保型形式の空間に取り直したもの。だから、格子の持ち上げと、シーソー恒等式の左辺の下の鎖は、同じ写像である。
-\item ここでの $\vartheta$ は \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）：ひねりのうち、$1 \le n \le m$ のすべての冪 $\vartheta^n$ もひねりになるもの。鎖の $j$ 本目の持ち上げが $\vartheta^j$ でひねられるので、こうする。
-\item \textbf{鎖の体積}（\lean{chainDeterminant}）：$\Theta_\vartheta$ を、有限次元の内積空間の間の線形写像 $u$ と見たときの $\det(u^* u)$。下界は、ひねり無しとひねり有りの体積の比 $\mathrm{chainDeterminant}(1)/\mathrm{chainDeterminant}(\vartheta)$ を調べる（\ref{ch:lower} 章）。
-\end{itemize}
-
-\item[(2) 上の鎖]
-\ref{sec:seesaw} で述べた。源の保型形式 $\varphi$ を上の鎖で $X_m$ に送り、$Y_m$ に制限する。シーソー恒等式により、これは目標の保型形式 $c^{-1}\mathcal{P}\varphi$ の格子の持ち上げに等しい。jet の評価 ①（大きさ）と ③（整除性）を当てるのは、この鎖である（\ref{ch:upper} 章）。
-
-\item[(3a) 一本ずつの持ち上げ]
-下界では、鎖 (1) の体積を、一本ずつの持ち上げの体積の積に分ける。
-\begin{itemize}[leftmargin=*]
-\item \textbf{空間 $W_j$}（\lean{spaceW}、\src{New/UpperBound/Objects/Rows.lean:339}）：階数 $r$ の対角のエルミート空間。符号は、最初の $k + j - 1$ 本が $+1$、残りの $m - j$ 本が $-1$（\lean{signsW}）。階数は $Y_0$ と同じ $r$ で、$j$ が増えると負の方向が一本ずつ減り、$j = m$ で定値になる。
-\item \textbf{空間 $V_j$}：階数 $r + t = 6r$ の標準の定値空間。
-\item \textbf{一本の持ち上げ} $\Theta_{j,\vartheta}$（\lean{singleLift}、\src{New/Determinant/Norms/AdjointThetaLift.lean:260}）：$W_j$ の上の主レベルの保型形式を、$V_j$ の上の代数的保型形式に送るテータ持ち上げ。組 $(W_j, V_j)$ と指標、素点をまとめたものを\textbf{降下の組}という（\lean{descentPair}）。$W_j$ は $j < m$ で定値でないので、\ref{sec:whatis} の一般の形の持ち上げである。
-\item 良い保型形式（冪等元 $e_0$ の像）への制限が \lean{goodLift}、その体積 $\det(u^* u)$ が \lean{liftDeterminant}。
-\item 鎖の体積の比は、一本ずつの体積の比の積に、$L$ 値の比などのスカラーを掛けたものになる（\lean{exists_div_chainDeterminant_one_eq}。\ref{ch:lower} 章）。$Y_j \to Y_{j+1}$ の鎖と $W_j \to V_j$ の持ち上げの結びつきは、主張の形だけを \ref{sec:volratio} の段 3 に書いた（証明は読んでいない）。
-\end{itemize}
-
-\item[(3b) $U(1)$ からの階数 $1$ の持ち上げ]
-\ref{sec:rankone} で述べた、階数 $1$ の空間からの持ち上げ。両側が定値なので、値はテータ関数の jet の有限和。重さは短い行一本だけ。Alpöge の証明では、主な組（\ref{sec:e2}）に当てる。ノルムの二乗が $L$ 値になり、jet の評価 ② と ④ は、この持ち上げについての主張である（\ref{ch:jets} 章）。(3a) の一本の持ち上げの体積が、どうやってこの $L$ 値に結びつくかは \ref{ch:lower} 章で述べる。
-\end{description}
-
-四つは同じ種類の核で、空間と重さが違う。テータ核は、二つのエルミート空間 $(X, X')$ を決めるごとに、$\mathrm{Hom}(X, X')$ のヴェイユ表現から同じ手順で作れる（\ref{sec:whatis}）。上の持ち上げで違うのは、次の三つである。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{重さ}：ヤング図形が違うので、現れる jet の階数が違う。
-\item \textbf{指標のひねり}：$\vartheta$ の冪でひねるかどうか。
-\item \textbf{核に入れるデータ}：真空をどの点で平行移動するか。
-\end{itemize}
-定値の場合の (2) と (3b) は、どちらも成分が整な真空のテータ関数の jet である核でできている。だから、jet についての一つの理論（大きさの評価、辞書、正規形。\ref{ch:jets} 章）を、空間・重さ・データを変えて両方に使える。同じ持ち上げの値を、無限素点では共役の絶対値で（①、②）、有限素点では $p$ 進の付値で（③、④）測る。
-
-jet が出てくる所は、上界と下界で違う。
-\begin{itemize}[leftmargin=*]
-\item \textbf{上界}：上の鎖 (2) が有限和で、核の行列の成分が jet。鎖の値は jet の積の和（\ref{sec:finitesum}）で、jet の評価をそのまま当てる。
-\item \textbf{下界}：鎖 (1) も一本ずつの持ち上げ (3a) も積分で、直接には jet にならない。体積を Rallis の内積公式で $L$ 値に直し、その $L$ 値を、小さな定値の持ち上げ (3b) の jet で計算する。
-\end{itemize}
-
-長い行があるのは、上の鎖だけである。上の鎖 (2) の重さはヤング図形 $c$（定義~\ref{def:columncount}）で、a-place に長さ $a$ の長い行がある（\ref{sec:youngc}）。長い行は、源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。これに対して、(3b) の重さは短い行一本だけである。つまり、
-\begin{itemize}[leftmargin=*,nosep]
-\item 上界の道には、短い行の jet と長い行の jet の両方が現れる。
-\item 下界の道には、短い行の jet しか現れない。
-\end{itemize}
-短い行の分は両側で同じ量（main）になり、長い行の分が、上界の評価の中で誤差項 rem になる。これがAlpöge の証明の要点の一つで、\ref{ch:upper} 章（rem がどこから来るか）と \ref{ch:main} 章（main が消えて rem が残ること）で述べる。
-
-上界と下界の道筋を、表にまとめる。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
-\toprule
- & 道 & 何を調べるか \\
-\midrule
-上界 & 源（$X_0$）$\xrightarrow{\ \mathcal{P}\ }$ 目標（$Y_0$）$\xrightarrow{\ \Theta_1\ }$ 定値（$Y_m$）。シーソー恒等式で、上の鎖 $X_0 \to \cdots \to X_m$ と制限に書き換える & 作った目標の保型形式の、持ち上げた先での大きさと整除性 \\
-下界 & 目標（$Y_0$）$\xrightarrow{\ \Theta_1,\ \Theta_\vartheta\ }$ 定値（$Y_m$） & ひねり無しとひねり有りの体積の比 \\
-\bottomrule
-\end{tabular}
-\end{center}
-どちらも、目標の保型形式そのものではなく、格子の持ち上げで定値の群に移したものについて述べる。
-
-\begin{remark}[コードにあるほかの空間と核]
-依存を調べると（HTML の節「テータ持ち上げの位置」）、New の中でテータ核 \lean{thetaKernel} から作られる核は三つある。
-\begin{itemize}[leftmargin=*,nosep]
-\item \texttt{liftKernel}（上の鎖の核。例~\ref{ex:liftkernel}）。
-\item \texttt{LValueData.liftKernel}（(3b) の核）。
-\item \lean{lastPathKernel}（\src{New/Determinant/AuxiliaryForms/LastPath.lean:670}）：下界で使う補助形式の核。$(z, j, m)$ という三つの添字を持つ空間の族（Lean の注釈の「格子」）の辺の上の核。
-\end{itemize}
-三つ目と、$(i, j)$ の添字を持つ空間の族（符号 \lean{gridSigns}）、持ち上げの「三角形」、二本目の鎖（$Y_0$ に直線を足したものから始まる、ひねりの無い鎖）は、下界の証明の途中に出てくる。これらは、まだ読んでいない（\ref{ch:unread} 章）。
-
 % ---------------------------------------------------------------------------
-\end{remark}
 \section{jet の評価}\label{ch:jets}
 % 抜き出す元：archive/estimate1（① の主張と四つの段、F と jet の意味、平行移動、σ = 1 の評価）、archive/estimate3（③、辞書、勘定）、archive/normalform（正規形）、HTML の節「② の証明の構造」「④ の証明の構造」
 
@@ -3194,7 +3152,7 @@ $K$ で分解しない素数 $p$ では、$\theta_C$ がフロベニウス合同
 
 \subsection{無限素点：② 大きさ ＝ $L$ 値}\label{sec:e2}
 
-$U(1)$ からの階数 $1$ の持ち上げ（\ref{sec:threekinds} の (3b)）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。
+$U(1)$ からの階数 $1$ の持ち上げ（組の持ち上げ。\ref{sec:threekinds}）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/OneLift/HeckeValues}）。}}
 
@@ -4658,7 +4616,7 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 材料 4 は、次の補題に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。登場するものを先に並べる。
 \begin{itemize}[leftmargin=*]
 \item \textbf{鎖の体積 $Z(\vartheta)$}：鎖 $\Theta_\vartheta : Y_0 \to Y_1 \to \cdots \to Y_m$（$m$ 本のテータ持ち上げの合成を、目標の保型形式に制限したもの）の体積 $\det(\Theta_\vartheta^*\Theta_\vartheta)$。添字の無い $Z$ は、合成した全体の体積である。
-\item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（\ref{sec:threekinds} の (3a)）：鎖の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。鎖の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、鎖を一本ずつ調べるために用意したものである。
+\item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（補助の持ち上げ。定義~\ref{def:WV}）：鎖の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。鎖の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、鎖を一本ずつ調べるために用意したものである。
 \item \textbf{一本の持ち上げの体積 $Z_j(\vartheta^j)$}：$u_j$ を良い保型形式に制限したものの体積 $\det(u_j^* u_j)$（\lean{liftDeterminant}）。
 \item \textbf{$L$ 値の積 $L_*$}（\lean{lValueProd}）：指標 $\nu$ と自然数 $e$ について、$L$ 値（定義~\ref{def:Lvalue}）から
 \[
