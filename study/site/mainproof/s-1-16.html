@@ -1,50 +1,16 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1.16 二本の鎖、長い行と短い行 — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>1.16 道具：テータ持ち上げと、テータ関数の jet — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a><ol><li><a href="sec-setting.html" class=""><span class="no">1.1</span>設定：パラメータと、許容されるデータ</a></li><li><a href="sec-quantities.html" class=""><span class="no">1.2</span>主要な量：main と rem</a></li><li><a href="sec-claim.html" class=""><span class="no">1.3</span>主張</a></li><li><a href="sec-sinfjet.html" class=""><span class="no">1.4</span><span class="math inline">\(s_\infty\)</span> と jet の大きさ：名前の理由、<span class="math inline">\(\Omega\)</span>、評価 ①・②</a></li><li><a href="sec-sfinjet.html" class=""><span class="no">1.5</span>素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> と jet の整除性：行、微分、四つの主張</a></li><li><a href="sec-rem.html" class=""><span class="no">1.6</span>誤差項 rem はどこから来るか</a></li><li><a href="sec-spaces.html" class=""><span class="no">1.7</span>鎖の空間 <span class="math inline">\(X_j\)</span>、<span class="math inline">\(Y_j\)</span> と、目標・源の保型形式</a></li><li><a href="sec-twists.html" class=""><span class="no">1.8</span>ひねり</a></li><li><a href="sec-pairs.html" class=""><span class="no">1.9</span>組と、<span class="math inline">\(L\)</span> 値</a></li><li><a href="sec-ubprep.html" class=""><span class="no">1.10</span>ひねり付きの格子、余体積と指数、高さ</a></li><li><a href="sec-ubgoal.html" class=""><span class="no">1.11</span>四つの定理：上界 A(a)・A(b)・B と、下界 C</a></li><li><a href="sec-assemble.html" class=""><span class="no">1.12</span>組み立て</a></li><li><a href="sec-afterstar.html" class=""><span class="no">1.13</span>主不等式の後</a></li><li><a href="s-1-14.html" class=""><span class="no">1.14</span>原型：整数は <span class="math inline">\(1\)</span> 以上</a></li><li><a href="s-1-15.html" class=""><span class="no">1.15</span>道具：テータ持ち上げと、テータ関数の jet</a></li><li><a href="s-1-16.html" class="cur"><span class="no">1.16</span>二本の鎖、長い行と短い行</a></li><li><a href="sec-whycancel.html" class=""><span class="no">1.17</span>なぜ main が消えて、rem が残るか</a></li><li><a href="s-1-18.html" class=""><span class="no">1.18</span>章の案内</a></li></ol></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a><ol><li><a href="sec-idea.html" class=""><span class="no">1.1</span>証明の考え方：一言で</a></li><li><a href="sec-setting.html" class=""><span class="no">1.2</span>設定：パラメータと、許容されるデータ</a></li><li><a href="sec-quantities.html" class=""><span class="no">1.3</span>主要な量：main と rem</a></li><li><a href="sec-claim.html" class=""><span class="no">1.4</span>主張</a></li><li><a href="sec-sinfjet.html" class=""><span class="no">1.5</span><span class="math inline">\(s_\infty\)</span> と jet の大きさ：名前の理由、<span class="math inline">\(\Omega\)</span>、評価 ①・②</a></li><li><a href="sec-sfinjet.html" class=""><span class="no">1.6</span>素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> と jet の整除性：行、微分、四つの主張</a></li><li><a href="sec-rem.html" class=""><span class="no">1.7</span>誤差項 rem はどこから来るか</a></li><li><a href="sec-spaces.html" class=""><span class="no">1.8</span>鎖の空間 <span class="math inline">\(X_j\)</span>、<span class="math inline">\(Y_j\)</span> と、目標・源の保型形式</a></li><li><a href="sec-twists.html" class=""><span class="no">1.9</span>ひねり</a></li><li><a href="sec-pairs.html" class=""><span class="no">1.10</span>組と、<span class="math inline">\(L\)</span> 値</a></li><li><a href="sec-ubprep.html" class=""><span class="no">1.11</span>ひねり付きの格子、余体積と指数、高さ</a></li><li><a href="sec-ubgoal.html" class=""><span class="no">1.12</span>四つの定理：上界 A(a)・A(b)・B と、下界 C</a></li><li><a href="sec-assemble.html" class=""><span class="no">1.13</span>組み立て</a></li><li><a href="sec-afterstar.html" class=""><span class="no">1.14</span>主不等式の後</a></li><li><a href="s-1-15.html" class=""><span class="no">1.15</span>原型：整数は <span class="math inline">\(1\)</span> 以上</a></li><li><a href="s-1-16.html" class="cur"><span class="no">1.16</span>道具：テータ持ち上げと、テータ関数の jet</a></li><li><a href="s-1-17.html" class=""><span class="no">1.17</span>二本の鎖、長い行と短い行</a></li><li><a href="sec-whycancel.html" class=""><span class="no">1.18</span>なぜ main が消えて、rem が残るか</a></li><li><a href="s-1-19.html" class=""><span class="no">1.19</span>章の案内</a></li></ol></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-goal.html">1 目標と全体の形</a></div>
-<h2 id="s-1-16"><span class="secno" data-lv="1">1.16</span> 二本の鎖、長い行と短い行</h2>
-<p>格子を定義する鎖 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span> は、途中の群が定値でないので、積分で定義されていて、jet で直接は評価できない。上界と下界は、それぞれ別の仕方で、定値の群の上の持ち上げに持ち込む。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:90%;">
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 40%" />
-<col style="width: 38%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">上界</th>
-<th style="text-align: left;">下界</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">持ち込み方</td>
-<td style="text-align: left;">目標の保型形式を、別の小さな群の上の保型形式（源の保型形式）から作る。すると、鎖 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span> の値は、定値の鎖 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span> の値に等しい（シーソー恒等式。<a class="ref" href="sec-seesaw.html#sec:seesaw">4.3</a>）</td>
-<td style="text-align: left;">鎖を線形写像と見たときの体積を、ひねった鎖の体積と比べる。体積の比は <span class="math inline">\(L\)</span> 値の比になり、<span class="math inline">\(L\)</span> 値は、組の持ち上げ（<span class="math inline">\(U(1)\)</span> から、小さな定値の群への持ち上げ）のノルムになる（<a class="ref" href="sec-lbframe.html#sec:lbframe">12.2</a>）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">jet の評価</td>
-<td style="text-align: left;">① 大きさは高々、③ 整除性は少なくとも</td>
-<td style="text-align: left;">② 大きさは等式、④ 整除性は高々</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">現れる行</td>
-<td style="text-align: left;">短い行と、<strong>長い行</strong></td>
-<td style="text-align: left;">短い行だけ</td>
-</tr>
-</tbody>
-</table></div>
-</div>
+<h2 id="s-1-16"><span class="secno" data-lv="1">1.16</span> 道具：テータ持ち上げと、テータ関数の jet</h2>
+<p>長さと整を「持ち上げた先」で測るので、証明の中心は、<strong>入力の保型形式と、持ち上げた出力の関係</strong>を評価することになる。</p>
 <ul>
-<li><p><strong>短い行</strong>（長さが、素点の重さ <span class="math inline">\(w(\tau)\)</span> 程度の行）の jet の「大きさ <span class="math inline">\(-\)</span> 整除性」を集めたものが、<strong>主項 main</strong> である。上界は「高々 main」、下界は「少なくとも main」を示すので、比べると main は消える。</p></li>
-<li><p><strong>長い行</strong>（一部の無限素点 a-place にだけある、長さ <span class="math inline">\(a\)</span> の行）は、上界の鎖にだけある。源の保型形式が、a-place で大きな値の空間を持つことから来る。長い行については、大きさを期待値までしか払わず、整除性は実際の素数の和の分だけ得る。その差が <span class="math inline">\(\mathrm{rem}\)</span> である（<a class="ref" href="sec-rem.html#sec:rem">1.6</a>）。</p></li>
-<li><p>長い行の整除性の式に、相手の素点の重さが入る。a-place と、重さの小さい素点（b-place）の選び方によって、ちょうど「算術級数の中の、分解しない素数の和」が取り出される。だから <span class="math inline">\(\mathrm{rem}\)</span> は、その誤差項になる。</p></li>
+<li><p>定値の群の間のテータ持ち上げは、有限和で書ける。和の各項は行列（核）をベクトルに掛けたもので、その行列の成分は、<strong>テータ関数の jet</strong>（高階の微分の、<span class="math inline">\(0\)</span> での値）である。どの多項式で、何階微分するかは、保型形式の重さの<strong>ヤング図形</strong>で決まり、ヤング図形の行の長さが微分の階数になる（<a class="ref" href="sec-general.html#sec:kernel">7.1.6</a>）。</p></li>
+<li><p>持ち上げを <span class="math inline">\(m\)</span> 回つなげると、値は「jet の積の和」になる（<a class="ref" href="sec-general.html#sec:finitesum">7.1.9</a>）。</p></li>
+<li><p>だから、持ち上げの前後の関係は、jet の評価に帰着する。jet は代数的な数で、無限素点での<strong>大きさ</strong>（すべてのガロア共役の絶対値）と、有限素点での<strong>整除性</strong>（<span class="math inline">\(p\)</span> 進の付値）の両方を、上からと下から評価する（<a class="ref" href="ch-jets.html#ch:jets">8</a> 章の ①〜④）。<span class="math inline">\(\ell\)</span> 階の jet について、大きさの目安が <span class="math inline">\(s_\infty(\ell)\)</span>、整除性の目安が素数の和 <span class="math inline">\(s_{\mathrm{fin}}(\ell, \tau)\)</span> である。</p></li>
 </ul>
-<p>比べた結果、main が消えて、<span class="math inline">\(m\cdot\mathrm{rem} \le (\text{誤差})\)</span> が残る（<a class="ref" href="sec-assemble.html#sec:assemble">1.12</a>）。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、「整な保型形式の族は短すぎない」に反する、という議論である。</p>
 
-<div class="pager"><span><a href="s-1-15.html">← 1.15 道具：テータ持ち上げと、テータ関数の jet</a></span><span><a href="sec-whycancel.html">1.17 なぜ main が消えて、rem が残るか →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="s-1-15.html">← 1.15 原型：整数は \(1\) 以上</a></span><span><a href="s-1-17.html">1.17 二本の鎖、長い行と短い行 →</a></span></div></main></div></body></html>

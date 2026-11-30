@@ -16,7 +16,7 @@
 <p>定値の場合の上の鎖と組の持ち上げは、どちらも成分が整な真空のテータ関数の jet である核でできている。だから、jet についての一つの理論（大きさの評価、辞書、正規形。<a class="ref" href="ch-jets.html#ch:jets">8</a> 章）を、空間・重さ・データを変えて両方に使える。同じ持ち上げの値を、無限素点では共役の絶対値で（①、②）、有限素点では <span class="math inline">\(p\)</span> 進の付値で（③、④）測る。</p>
 <p>jet が出てくる所は、上界と下界で違う。</p>
 <ul>
-<li><p><strong>上界</strong>：上の鎖が有限和で、核の行列の成分が jet。鎖の値は jet の積の和（<a class="ref" href="sec-general.html#sec:finitesum">7.1.8</a>）で、jet の評価をそのまま当てる。</p></li>
+<li><p><strong>上界</strong>：上の鎖が有限和で、核の行列の成分が jet。鎖の値は jet の積の和（<a class="ref" href="sec-general.html#sec:finitesum">7.1.9</a>）で、jet の評価をそのまま当てる。</p></li>
 <li><p><strong>下界</strong>：下の鎖も補助の持ち上げも積分で、直接には jet にならない。体積を Rallis の内積公式で <span class="math inline">\(L\)</span> 値に直し、その <span class="math inline">\(L\)</span> 値を、組の持ち上げ（小さな定値の持ち上げ）の jet で計算する。</p></li>
 </ul>
 <p>長い行があるのは、上の鎖だけである（<a class="ref" href="sec-nolongrow.html#sec:nolongrow">3.12</a>）。上界の道には短い行の jet と長い行の jet の両方が現れ、下界の道には短い行の jet しか現れない。</p>
@@ -53,7 +53,7 @@
 <div class="env ex" data-num="4.3"><p class="env-head"><span class="env-name">注意 4.3</span><span class="env-title">（テータ核から作られる核は三つ）</span></p>
 <p>依存を調べると（HTML の節「テータ持ち上げの位置」）、New の中でテータ核 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L354"><code>thetaKernel</code></a> から作られる核は三つある。</p>
 <ul>
-<li><p><code>liftKernel</code>（上の鎖の核。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.11</a>）。</p></li>
+<li><p><code>liftKernel</code>（上の鎖の核。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.12</a>）。</p></li>
 <li><p><code>LValueData.liftKernel</code>（組の持ち上げの核。定理 <a class="ref" href="sec-lowerdiagrams.html#thm:pairkernel">3.15</a>）。</p></li>
 <li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/AuxiliaryForms/LastPath.lean#L721"><code>lastPathKernel</code></a>：下界で使う補助の保型形式の核。<span class="math inline">\((z, j, m)\)</span> という三つの添字を持つ空間の族の辺の上の核。</p></li>
 </ul>

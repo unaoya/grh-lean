@@ -567,3 +567,14 @@ F と G の報告 19 本の候補を、一行ずつ抜き出して、主題（�
 - 3 と 4 は、定理 ② の証明を読む中で決める。
 - 1 と 5 は組の依頼に、6 と 7 は交換の恒等式の依頼に足す。
 - 2 は大きいので、別に相談する。
+
+### 2026-12-01 の追記：保型形式の空間（文書の `sec:formspaces`、定義 `def:formspace`）
+
+文書で、保型形式の空間の記号を 𝒜(S, λ)^{K,χ}（空間、重さ、レベル、レベルの指標）に決めた。Lean の側を、コードを通して調べた（サブエージェントの調査。`Lib/Adelic/AutomorphicForms` の定義は本体を読み、D に付く空間は定義を読んだ）。Lean も直せるかの検討：
+
+9. **空間を言う書き方が、一つに決まっていない**（七通り：型として定義 `Space.Form`・`LevelForm`、関数の空間の部分加群 `AlgForm`・`FormX`、`levelSpace` をその場で書いたもの `SourceForm`・`principalForms`、冪等元の像 `goodForms`、束ねたデータから読む略記 `FormV`・`FormY`・`TriangleForm`、類の上の値の表 `FormTuples`、ただの関数）。「重さ・レベル・指標を束ねた型」は `LevelPlaces.LevelForm` の一つだけで、標準の定値空間に限る。直すなら：解析的な側にも「レベルと指標つきの形式の空間」に名前を付け、D に付く空間（`SourceForm`、`principalForms`、X_j のレベル付きの空間など）を、それで述べる。大きい直しなので、主題として相談する。
+10. **同じ空間の二通りの式。**(a) `AlgForm n κ e` と `(stdSpace E n).forms (κ, e)`（中身が同じ。結ぶ補題に名前が無い）。(b) Y_m の上の形式の三通り（`FormY D.m`、`AlgForm (D.Y D.m) …`、`LevelForm …`）。(c) Y_0 の上の主レベルの形式の二通り（`principalForms (spaceY 0)` と、格子の節点 `gridSpace 0 false 0 0` の形。定義でしか一致しない）。(d) `levelOf D.chosenPlace ⊥` と `D.chosenLevel`。どれかを一つに寄せるか、結ぶ補題に名前を付ける。
+11. **名前の無い空間。**上の鎖のレベル付きの空間（`levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)` を、その場で書いている）、W の側の形式の空間（`FormV` に対応する `FormW` が無い）、比較の作用素の V°・V″ の側。
+12. **名前の付け方と置き場所。**`…Form`（単数）と `…Forms`（複数）が混ざる。`LevelPlaces`・`LevelForm` が、p 進の尺度のファイル（`PAdicGauge.lean`）にある。`LevelForm.inner_eq_petersson`（Lib の事実）が `New/Determinant/Norms/LiftPairings.lean` にある。右からの平行移動の定義が四つ、重さの書き方が三つある。
+
+まだ依頼にしていない。9 は主題として、10〜12 はその中で、または小さい直しとして、相談する。

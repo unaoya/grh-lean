@@ -91,6 +91,34 @@
 % 抜き出す元：archive/thetalift-jets（枠組み、比べる、打ち消しは不等式で）、archive/mainineq-grh（主不等式、定理 A・B・C、ねじれた格子、組み立て）
 
 主不等式の主張と、証明の全体の形を述べる。
+
+\subsection{証明の考え方：一言で}\label{sec:idea}
+
+細部に入る前に、証明の考え方を、ごく粗く述べる。正確な主張は、この後の節にある。
+
+\textbf{一言で言うと。}テータ持ち上げで作った保型形式の\textbf{高さ}を、上からと下からの二通りに評価する。高さは、無限素点での大きさと、有限素点での割り切れ方の差で、主な部分は、二つの評価で一致して消える。消えずに残るのは、長い行での、素数の分布の期待値からのずれで、これが、ディリクレ $L$ 関数の誤差項にあたる。
+
+少し詳しく書く。
+\begin{itemize}[leftmargin=*]
+\item \textbf{特別な保型形式を、テータ持ち上げで、別の群へ移す。}小さい定値のユニタリ群の上の保型形式（源の保型形式）を、テータ持ち上げの鎖で、大きい群の上の保型形式に持ち上げる（\ref{sec:spaces}）。
+\item \textbf{持ち上げた形式を、無限素点と有限素点の両方で測る。}持ち上げた形式の値は、テータ関数の jet（微分の値）の積の和である。無限素点では、ガロア共役の大きさを測り、有限素点では、素数でどれだけ割り切れるかを測る。二つを合わせた量が、高さである（\ref{sec:ubprep}）。
+\item \textbf{有限素点の側に、ディリクレ $L$ 関数に関わる量が出る。}jet の割り切れ方を素数について足すと、フォン・マンゴルトの関数を使った素数の和 $s_{\mathrm{fin}}$ になる。その期待値からのずれが、誤差項 $\mathrm{rem}$ である（定義~\ref{def:mainrem}、\ref{sec:rem}）。$L$ 関数の零点の情報は、ここに入っている。
+\item \textbf{一本の持ち上げの前後を比べるのではなく、二つの評価を突き合わせる。}
+  \begin{itemize}[nosep]
+  \item 上界（定理 A・B）：持ち上げた形式は、短い。大きさは高々 $s_\infty$（jet の評価 ①）、割り切れ方は少なくとも $s_{\mathrm{fin}}$（③）。そういう形式を、ほぼ全次元ぶん作る。
+  \item 下界（定理 C）：整な保型形式の族は、短すぎることができない（「$0$ でない整数は、$1$ 以上」の一般化）。こちらは、持ち上げの体積の比を $L$ 値に直し、$L$ 値を、組の持ち上げのノルムで測る（②、④）。
+  \end{itemize}
+  二つを合わせると、主不等式 $m\cdot\mathrm{rem} \le f\,a\,(\log b)^5$ になる（定理~\ref{thm:star1}、\ref{sec:ubgoal}、\ref{sec:assemble}）。
+\item \textbf{打ち消しは、二段ある。}
+  \begin{itemize}[nosep]
+  \item 一段目：上界と下界の両方に、同じ主項 $\mathrm{main}$ が出て、消える。$\mathrm{main}$ は、短い行について、「無限素点の側の大きさ $s_\infty$ $-$ 有限素点の側の割り切れ方 $s_{\mathrm{fin}}$」を足したものである。上界では ①・③ から、下界では ②・④ から、同じ値が出る（\ref{sec:whycancel}）。
+  \item 二段目：残るのは、上の鎖にだけある、長い行（長さ $a$）の分である。長い行でも、無限素点の側の大きさ $s_\infty(a)$ と、素数の和の期待値は、ほぼ等しい。無限素点の側の定数（CM 楕円曲線の周期 $\Omega$）と、素数の和の主要部の定数が、同じ $L'/L(1, \chi_K)$ で書けるからである（チョウラ--セルバーグの公式。\ref{sec:sinfjet}）。それを引いた残りが、実際の素数の分布と、期待値のずれ、つまり $\mathrm{rem}$ である。
+  \end{itemize}
+  無限素点の側を別に計算して引く、というより、無限素点の側の大きさと、有限素点の側の割り切れ方の期待値が、もともと釣り合うようにできていて、釣り合わない分だけが残る。
+\item \textbf{得られるのは、誤差項を上から抑える不等式である。}これを、パラメータを動かしてたくさん作り、$L$ 関数の零点についての主張に直す（\ref{sec:afterstar}）。
+\end{itemize}
+この節は、この文書の 1 章（とくに \ref{sec:whycancel}）に書いた理解をまとめたもので、新しい主張は無い。二段目の「釣り合い」の説明は、Lean の補題の主張（無限素点の側の定数と、素数の和の主要部の差が有界であること）と注釈からの読みである。長い行だけが残る理由（下界の側には、長い行が無い）は、\ref{sec:nolongrow} に書いた。
+
 \subsection{設定：パラメータと、許容されるデータ}\label{sec:setting}
 
 主不等式は「パラメータ $P$ の、任意の許容されるデータ $D$ について」の主張である。先に、$P$ と $D$ が何かを書く。$P$ は初めに一度決める二つの数で、$D$ は、素数の和の長さ $x$ とともに大きくなる数と対象の組である。$D$ の成分には、\textbf{選ぶもの}と、選んだものから\textbf{決まるもの}がある。後で選ぶものが、先に決まったものに依存するので、段階に分けて書く。
@@ -364,7 +392,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
 \item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}）、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,1}, \chi_{p,1}}$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
@@ -913,7 +941,7 @@ $1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上
 \leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.trivialLift}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLift.lean:221、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
 $p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{組の持ち上げ} $\varphi_{p,\vartheta}$：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$U(2z)$ の上の代数的保型形式で、重さは「行一本、長さ $\ell_\tau$」である（定義~\ref{def:pairrow}、\ref{def:onerow}）。
+\item \textbf{組の持ち上げ} $\varphi_{p,\vartheta}$：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$\varphi_{p,\vartheta} \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\vartheta}, \chi_{p,\vartheta}}$：階数 $2z$ の標準の定値空間の上の保型形式で、重さ $\lambda_p$ は「行一本、長さ $\ell_\tau$」（定義~\ref{def:pairrow}、\ref{def:onerow}）、レベル $K_{p,\vartheta}$ と指標 $\chi_{p,\vartheta}$ は、選んだ素点とひねりの素点で決まる（空間の記号は \ref{sec:formspaces}。Lean の \lean{DescentPair.FormV}）。
 \item \textbf{正規化された組の持ち上げ} $\widehat\varphi_{p,\vartheta}$：
 \[
   \widehat\varphi_{p,\vartheta} \;=\; c_P^{\,2z}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{|\ell|}\cdot\varphi_{p,\vartheta}
@@ -3594,6 +3622,60 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 
 以下、代数的保型形式を、単に保型形式と書く。
 
+\subsubsection{保型形式の空間：記号と、Lean の宣言}\label{sec:formspaces}
+
+この文書に出てくる保型形式は、どれも、ある空間の元である。どの空間かを書くための記号を、ここで決める。
+
+\begin{definition}[保型形式の空間の記号]\label{def:formspace}
+\leanhead{\lean{Space.Form}、\lean{AlgForm}、\lean{levelSpace}、\lean{LevelPlaces.LevelForm}、\lean{Space.toAlgForm}}{Lib/Adelic/AutomorphicForms/Basic.lean:251、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:107、Lib/Adelic/Hecke/Basic.lean:77、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:499、Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean:214}
+$S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、$K$ をレベル（$G_f$ の開部分群。標準のレベル $K_0$ に入るもの）、$\chi : K \to \mathbb{C}^\times$ を指標とする。
+\begin{itemize}[leftmargin=*]
+\item $\mathcal{A}(S, \lambda)$：$S$ の上の、重さ $\lambda$ の保型形式の空間。レベルは問わない（どの形式も、何かのレベルを持つ）。複素ベクトル空間で、$G_f$ が右からの平行移動で働く。
+\item $\mathcal{A}(S, \lambda)^{K, \chi}$：そのうち、$K$ の元 $k$ の平行移動が $\chi(k)$ 倍になるものの部分空間（レベル $K$、指標 $\chi$ の形式）。$\chi = 1$ のときは $\mathcal{A}(S, \lambda)^{K}$ と書く。
+\end{itemize}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{記号が持つもの}は、空間、重さ、レベル、レベルの指標の四つである。保型形式がどこに住むかを曖昧なく言うには、この四つが要る。
+\item \textbf{Lean には、空間の作り方が二つある。}
+  \begin{itemize}[nosep]
+  \item 解析的な書き方（\lean{Space.Form}）：任意の（点つきの）空間 $S$ について。形式は、関数 $G \to \mathbb{C}$ で、有理点で左不変、有界、無限素点で型の核との畳み込みで不変なもの。重さは、整数の列 $l$（ハリシュ=チャンドラのパラメータの二倍）で与える。ペテルソンの内積を持つ。
+  \item 代数的な書き方（\lean{AlgForm}）：標準の定値空間 $E^n$ についてだけ。形式は、関数 $G_f \to V_{\kappa, e}$（ワイル加群に値を取る）で、上の定義のもの。重さは、ヤング図形と行列式のべき $(\kappa, e)$ で与える。
+  \end{itemize}
+  標準の定値空間の上では、二つは同じ空間である：重さが対応する（\lean{IsHCParam}）とき、線形同型 $\mathcal{A}(E^n, l) \simeq \mathcal{A}(E^n, (\kappa, e))$ がある（\lean{Space.toAlgForm}。逆は \lean{ofAlgForm}）。この文書の記号 $\mathcal{A}$ は、二つの書き方を区別しない。
+\item \textbf{レベルと指標は、一つの作り方で付く。}Lean では、表現 $\pi$ と部分群 $K$、指標 $\chi$ から、「$\pi(k)v = \chi(k)v$ となる $v$ の部分空間」を作る \lean{levelSpace} が一つあり、レベルの条件は、すべてこれを通して書いてある。
+\item \textbf{重さ・レベル・指標を束ねた型は、一つだけある}：標準の定値空間の上の \lean{LevelPlaces.LevelForm}。有限次元で、内積（類の上の和）、整な形式の格子、共役ごとのノルムを持つ。下界で使う形式（補助の持ち上げの行き先、組の持ち上げ）は、この型の元である。
+\end{itemize}
+
+\textbf{証明に出てくる空間。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+空間 & 記号 & Lean \\
+\midrule
+源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, c)^{K_X}$ & \lean{SourceForm}。部分空間：\lean{ramifiedSourceForms}（分岐した源の形式）、\lean{integralSourceForms}（整な源の形式） \\
+上の鎖 $X_j$ の上の形式 & $\mathcal{A}(X_j, c)$（レベルを付けたものは $\mathcal{A}(X_j, c)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間には、名前が無い \\
+$Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathcal{A}(W_j, \varsigma)^{J_M}$ & \lean{principalForms}（空間を引数に取る） \\
+良い形式、目標の保型形式 & $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$、$e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ & \lean{goodForms}、\lean{targetForms}（冪等元 $e_0$ の像） \\
+下の鎖 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, c_Y)^{J_\vartheta, \chi_\vartheta}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形 \\
+補助の持ち上げの行き先 $V_j$ の上の形式 & $\mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}$ & \lean{DescentPair.FormV}（降下のデータ $O$ から、重さ・レベル・指標を読む） \\
+組の持ち上げが住む空間 & $\mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\vartheta}, \chi_{p,\vartheta}}$ & 組と $\vartheta$ から作った降下のデータの \lean{FormV}。元が \lean{CriticalPair.trivialLift} \\
+三角形、格子の節点の上の形式 & 節点の空間 $S$ について $\mathcal{A}(S, \cdot)$ & \lean{TriangleForm}、\lean{GridForm}、\lean{gridLevelForms} \\
+比較の作用素の、$V^\circ$ の側 & （形式の空間としては書かれていない） & \lean{FormTuples}：類の上の値の表。$V''$ の側は、関数として書いてある \\
+\bottomrule
+\end{tabular}
+\end{center}
+重さの記号：$c$ は上の鎖のヤング図形（\ref{sec:youngc}）、$\varsigma$ は $Y_0$・$W_j$ の重さ（Lean の \texttt{paramW}）、$\lambda_O$、$K_O$、$\chi_O$ は降下のデータ $O$ から決まる重さ、レベル、指標（定義~\ref{def:descentpair}）、$\lambda_p$ は、組 $p$ の、行一本・長さ $\ell_\tau$ の重さ（定義~\ref{def:pairrow}）、$K_{p,\vartheta}$、$\chi_{p,\vartheta}$ は、組とひねりから作った降下のデータのレベルと指標である。レベル $K_X$、$J_M$、$J_\vartheta$ の中身は、それぞれの節で述べる。
+
+\textbf{Lean の側の揃い方}（コードを通して調べた結果。\textsf{Lib/Adelic/AutomorphicForms} の定義は本体を読み、$D$ に付く空間は定義を読んだ）。
+\begin{itemize}[leftmargin=*]
+\item 「空間 $S$ の上の、重さ $\lambda$、レベル $K$、指標 $\chi$ の形式の空間」を言う書き方は、一つに決まっていない。型として定義したもの（\lean{Space.Form}、\lean{LevelForm}）、関数の空間の部分加群（\lean{AlgForm}、\lean{FormX}）、\lean{levelSpace} をその場で書いたもの（\lean{SourceForm}、\lean{principalForms} と、名前を付けずに書いた多くの所）、冪等元の像（\lean{goodForms}）、束ねたデータから読む略記（\lean{FormV}、\lean{FormY}、\lean{TriangleForm}）、類の上の値の表（\lean{FormTuples}）、ただの関数、の七通りがある。
+\item 同じ空間が、二通りの式で書いてある所がある。\lean{AlgForm} と、重さを束ねた別の定義（\lean{Space.forms}）は、中身が同じである。$Y_m$ の上の形式には、三通りの書き方がある（解析的、代数的、レベル付き）。$Y_0$ の上の主レベルの形式も、\lean{principalForms} の形と、格子の節点の形の、二通りがある。
+\item 重さの書き方が三つ（$(\kappa, e)$、それを束ねたもの、$l$）、右からの平行移動の定義が四つある。
+\item 名前の付け方は、\texttt{…Form}（単数）と \texttt{…Forms}（複数）が混ざっている。$W$ の側の形式の空間には、\lean{FormV} に対応する名前が無い。
+\item 置き場所は、Lib の定義は一つのフォルダにまとまっているが、$D$ に付く空間の定義は、十数個のファイルに散っている。
+\end{itemize}
+
 \subsubsection{ヴェイユ表現、真空、テータ関数、jet}\label{sec:weil}
 
 テータ核（次の節）に出てくる対象を定義する。$V$ は CM 体 $E$ 上の階数 $n$、符号 $s$ のエルミート空間（\ref{sec:groups}）。$V$ は、標準の空間に限らない、一般の（点つきの）空間である。以下の対象のうち、$V$ そのもの（形 $J$ と点 $x$）によるのはテータ汎関数 $\theta_V$ とテータ関数だけで、ほかは、$V$ について定義してあるが、$n$ と $s$ にしかよらない（\ref{sec:groups} の場合 (B)）。定義はほとんど Lib にある（\src{Lib/Weil/Construction}）。$\mathbb{A}$ は $E$ のアデール、$\mathbb{A}_f$ は有限アデール、$\hat{\mathcal{O}}$ は整な有限アデール、$\psi = \psi_\infty\psi_f$ は加法指標。
@@ -4192,7 +4274,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
 \item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}）、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,1}, \chi_{p,1}}$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。
 
