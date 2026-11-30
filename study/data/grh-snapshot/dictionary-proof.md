@@ -114,23 +114,23 @@ flowchart TD
 | `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:389 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 287。フォルダごと：`Lib.Weil.Construction`（75）、`Lib.General.NumberTheory`（49）、`Lib.Adelic.Adeles`（38）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（11）、`Lib.ClassField.Places`（11）、`Lib.Adelic.Unitary`（11）、`Lib.Shimura.ComplexTheta`（11）、`Lib.CM.Integrality`（7）、`Lib.Weil.Fock`（7）
+Lib の入り口：New の宣言が直接使う Lib の宣言 287。フォルダごと：`Lib.Weil.Construction`（75）、`Lib.General.NumberTheory`（49）、`Lib.Adelic.Adeles`（38）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（11）、`Lib.Shimura.ComplexTheta`（11）、`Lib.ClassField.Places`（11）、`Lib.Adelic.Unitary`（11）、`Lib.Weil.Fock`（7）、`Lib.General.Analysis`（7）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:134 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:136 | 6 |
-| `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 5 |
 | `mem_Ô` | Lib.Adelic.Adeles.Basic:162 | 5 |
+| `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 5 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:661 | 3 |
+| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:19 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
 | `exists_isRepresentativeSystem_star_smul` | Lib.Weil.Construction.FourierInversion:247 | 3 |
 | `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.Construction.FourierInversion:238 | 3 |
-| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:19 | 3 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:661 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `QuadField.betaK_mul_one_sub` | Lib.General.NumberTheory.ImaginaryQuadraticField:230 | 2 |
-| `hasSubst_linearSeries` | Lib.CM.Integrality.LogTheta:417 | 2 |
+| `IsTightFrame.repeat_vectors` | Lib.General.LinearAlgebra.PolarDecomposition:139 | 2 |
+| `v_algebraMap_eq_one` | Lib.Adelic.Adeles.Basic:196 | 2 |
 

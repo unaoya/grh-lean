@@ -92,17 +92,17 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダ�
 |---|---:|---:|
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 2 |
 | `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:343 | 2 |
 | `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 2 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 1 |
-| `padicValNat_factorial_mem_Icc` | Lib.General.Algebra.IntegralPowerSeries:244 | 1 |
-| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 1 |
+| `jet_monomial` | Lib.GLn.SchurModule.Basic:289 | 1 |
+| `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
+| `dvd_of_hasSum` | Lib.General.Algebra.SeriesCongruences:342 | 1 |
+| `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:66 | 1 |
 | `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:98 | 1 |
-| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
-| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:84 | 1 |
-| `mem_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:191 | 1 |
-| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:188 | 1 |
-| `hasSum_div_pow_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:267 | 1 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
+| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:131 | 1 |
+| `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:94 | 1 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:447 | 1 |
 

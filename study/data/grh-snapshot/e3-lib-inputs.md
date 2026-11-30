@@ -2,7 +2,7 @@
 
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
-| 勘定 | 154 | 97 | `Lib.General.Algebra`（42）、`Lib.CM.FormalGroup`（29）、`Lib.GLn.SchurModule`（12）、`Lib.General.NumberTheory`（11）、`Lib.Adelic.Hecke`（1）、`Lib.Weil.Construction`（1）、`Lib.Cohomology.Etale`（1） |
+| 勘定 | 154 | 97 | `Lib.General.Algebra`（42）、`Lib.CM.FormalGroup`（29）、`Lib.GLn.SchurModule`（12）、`Lib.General.NumberTheory`（11）、`Lib.Weil.Construction`（1）、`Lib.Cohomology.Etale`（1）、`Lib.Adelic.Hecke`（1） |
 | 正規形を持つこと | 2824 | 2821 | `Lib.Weil.Construction`（479）、`Lib.Adelic.Adeles`（280）、`Lib.ClassField.Places`（255）、`Lib.Weil.MixedModel`（171）、`Lib.CM.Sigma`（152）、`Lib.CM.Integrality`（117）、`Lib.Adelic.Unitary`（117）、`Lib.ClassField.GaloisCohomology`（115）、`Lib.General.LinearAlgebra`（104）、`Lib.General.NumberTheory`（100） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
@@ -20,8 +20,8 @@
 | `Space.entireTheta_rho` | Lib.Weil.Construction.ThetaDictionary | 939 | `vacuumBoundConst_spec` |
 | `Space.jetSeries_apply` | Lib.Weil.Construction.ThetaJets | 937 | `jetSeries_mul_eq_rescale` |
 | `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.Construction.ThetaDictionary | 932 | `exists_isResolutionProduct_of_isTightFrame` |
-| `Space.entireTheta_eq_integral` | Lib.Weil.MixedModel.RealTheta | 931 | `taylor_line_eq_subst_jetSeries` |
 | `entireTheta_translate_finiteImage` | Lib.Weil.Construction.ThetaJets | 931 | `exists_isResolutionProduct_of_isTightFrame` |
+| `Space.entireTheta_eq_integral` | Lib.Weil.MixedModel.RealTheta | 931 | `taylor_line_eq_subst_jetSeries` |
 | `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.Construction.FourierInversion | 930 | `vacuumBoundConst_spec` |
 | `Space.exists_sum_finHeisenbergOp_apply_eq` | Lib.Weil.Construction.FourierInversion | 926 | `vacuumBoundConst_spec` |
 

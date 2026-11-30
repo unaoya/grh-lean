@@ -46,8 +46,8 @@ flowchart TD
 | `CMLattice.exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:779 | 55 | 73 |  |
 | `norm_daggerForms_le_one` | Derivatives.FormalGroup.ThetaProducts:234 | 8 | 29 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:199 | 1 | 9 |  |
-| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | 30 | 8 |  |
 | `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:143 | 25 | 8 |  |
+| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | 30 | 8 |  |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | 21 | 7 |  |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:85 | 6 | 6 |  |
 | `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:298 | 53 | 6 |  |

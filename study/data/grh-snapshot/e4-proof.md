@@ -218,23 +218,23 @@ flowchart TD
 | `zetaFactorPhase_spec` | Foundation.Fields.PrimeDecomposition:314 | thm | 38 | Each explicitly phased factor is real and its phase has norm one. |
 | `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:515 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 485。フォルダごと：`Lib.Weil.Construction`（83）、`Lib.CM.FormalGroup`（74）、`Lib.General.NumberTheory`（58）、`Lib.General.Algebra`（53）、`Lib.Adelic.Adeles`（44）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（21）、`Lib.Adelic.Unitary`（11）、`Lib.Shimura.ComplexTheta`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 485。フォルダごと：`Lib.Weil.Construction`（83）、`Lib.CM.FormalGroup`（74）、`Lib.General.NumberTheory`（58）、`Lib.General.Algebra`（53）、`Lib.Adelic.Adeles`（44）、`Lib.CM.Sigma`（37）、`Lib.CM.Integrality`（26）、`Lib.ClassField.Places`（21）、`Lib.Shimura.ComplexTheta`（11）、`Lib.Adelic.Unitary`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 15 |
 | `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 12 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 10 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 9 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 9 |
-| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 9 |
 | `IsSeriesGenerator.generator_mem` | Lib.CM.FormalGroup.IntegralParameter:159 | 8 |
+| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 8 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 7 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:134 | 7 |
-| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:889 | 6 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 6 |
+| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:889 | 6 |
 | `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:136 | 6 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 5 |
 | `hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta:497 | 5 |
-| `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 5 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:447 | 5 |
 

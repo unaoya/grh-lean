@@ -18,8 +18,8 @@
 | `OneLift.ComparisonOperator` | 109 | 82 |
 | `Determinant.Chain` | 106 | 100 |
 | `UpperBound.Seesaw` | 79 | 79 |
-| `UpperBound.Objects` | 62 | 62 |
 | `UpperBound.Divisibility` | 62 | 62 |
+| `UpperBound.Objects` | 62 | 62 |
 | `OneLift.HeckeValues` | 59 | 55 |
 | `Congruences.GaloisRepresentations` | 46 | 44 |
 | `Determinant.Twist` | 35 | 35 |
@@ -91,29 +91,29 @@
 | `Spanning.Multiplicities` | 73 | 11 | 15 |
 | `Congruences.FitTwistsExist` | 20 | 9 | 45 |
 | `UpperBound.Size` | 109 | 7 | 6 |
-| `Spanning.SecondMoment` | 63 | 0 | 0 |
-| `Spanning.Unfolding` | 930 | 0 | 0 |
-| `Spanning.RemainingTerms` | 652 | 0 | 0 |
-| `Foundation.Fields` | 164 | 0 | 0 |
-| `Appendix.DiscreteSeries` | 326 | 0 | 0 |
-| `Congruences.Lifting` | 471 | 0 | 0 |
-| `Derivatives.Vacuum` | 229 | 0 | 0 |
 | `Spanning.Frames` | 792 | 0 | 0 |
+| `Derivatives.Divisibility` | 119 | 0 | 0 |
+| `Derivatives.Vacuum` | 229 | 0 | 0 |
+| `Spanning.Unfolding` | 930 | 0 | 0 |
+| `UpperBound.ElementaryDivisors` | 526 | 0 | 0 |
+| `Spanning.RemainingTerms` | 652 | 0 | 0 |
+| `Spanning.MainTerm` | 257 | 0 | 0 |
+| `Derivatives.Sharpness` | 193 | 0 | 0 |
+| `Reduction.Lattices` | 82 | 0 | 0 |
+| `Foundation.Objects` | 433 | 0 | 0 |
+| `UpperBound.Kernels` | 77 | 0 | 0 |
+| `Congruences.Lifting` | 471 | 0 | 0 |
+| `Congruences.LocalLoss` | 124 | 0 | 0 |
 | `OneLift.TestedForms` | 39 | 0 | 0 |
 | `Spanning.Bessel` | 425 | 0 | 0 |
-| `Congruences.LocalLoss` | 124 | 0 | 0 |
+| `Spanning.SecondMoment` | 63 | 0 | 0 |
 | `Derivatives.FormalGroup` | 106 | 0 | 0 |
-| `Reduction.Lattices` | 82 | 0 | 0 |
 | `Determinant.Exchange` | 349 | 0 | 0 |
-| `Derivatives.Sharpness` | 193 | 0 | 0 |
-| `UpperBound.ElementaryDivisors` | 526 | 0 | 0 |
-| `Foundation.Objects` | 433 | 0 | 0 |
-| `Spanning.MainTerm` | 257 | 0 | 0 |
-| `UpperBound.Kernels` | 77 | 0 | 0 |
-| `OneLift.FalseLifts` | 146 | 0 | 0 |
+| `Appendix.DiscreteSeries` | 326 | 0 | 0 |
 | `Reduction.Zeros` | 36 | 0 | 0 |
-| `Derivatives.Divisibility` | 119 | 0 | 0 |
+| `Foundation.Fields` | 164 | 0 | 0 |
 | `Reduction.PrimeSums` | 21 | 0 | 0 |
+| `OneLift.FalseLifts` | 146 | 0 | 0 |
 
 ### 5. 主な部品とひねり
 

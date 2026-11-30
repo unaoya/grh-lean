@@ -169,23 +169,23 @@ flowchart TD
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:397 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:434 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 128。フォルダごと：`Lib.CM.FormalGroup`（46）、`Lib.General.Algebra`（33）、`Lib.CM.Integrality`（18）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）、`Lib.CM.GoodReduction`（1）、`Lib.Cohomology.Etale`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 128。フォルダごと：`Lib.CM.FormalGroup`（46）、`Lib.General.Algebra`（33）、`Lib.CM.Integrality`（18）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）、`Lib.Cohomology.Etale`（1）、`Lib.CM.GoodReduction`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 7 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 7 |
+| `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 7 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 6 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 4 |
-| `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
 | `taylorVia_translatedX_mem_integralSeriesRing` | Lib.CM.FormalGroup.IntegralParameter:282 | 4 |
 | `norm_coeff_le_one_of_lt` | Lib.CM.FormalGroup.FormalParameter:411 | 4 |
-| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:928 | 3 |
-| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
+| `C_dvd_iff_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:370 | 4 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:447 | 3 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 3 |
 | `integralCoefficients_spec` | Lib.CM.FormalGroup.IntegralParameter:603 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
+| `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
+| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 3 |
+| `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:928 | 3 |
 | `coeff_one_negLogTheta` | Lib.CM.Integrality.LogTheta:175 | 2 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
 

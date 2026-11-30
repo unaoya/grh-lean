@@ -113,10 +113,10 @@ New の宣言だけを、その見方の辺でたどる。
 | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | ○○○○ | ○○○○ | ○×○× | ○×○× |
 | New.Filling.sum_termSize_mul_le | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Parameters.exists_hasNormalForm | ○○×× | ○○×× | ○○×× | ○○×× |
-| New.Filling.nonempty_linkSplitting | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Data.exists_poincareAt_eq_poincareMap_comp | ○○○○ | ○×○× | ○×○× | ○×○× |
-| New.DiscreteSeries.IsSteep.stationaryMatrices_spec | ○○○○ | ○○○○ | ○×○× | ○×○× |
+| New.Filling.nonempty_linkSplitting | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Data.instIsAdmissibleEFilling | ○○○○ | ○○○○ | ○×○× | ○×○× |
+| New.DiscreteSeries.IsSteep.stationaryMatrices_spec | ○○○○ | ○○○○ | ○×○× | ○×○× |
 | New.Filling.sqrt_secondMoment_compl_besselS_le | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Floors.Gauge.lintegral_le_of_shells | ○○○○ | ○○○○ | ○×○× | ○×○× |
 | New.Data.isNearIsometry_e₀_comp_scaledPoincare | ○×○× | ○×○× | ○×○× | ○×○× |

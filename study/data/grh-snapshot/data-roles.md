@@ -14,7 +14,7 @@
 | a = x·b | `a` | Reduction.Data.AdmissibleData:222 | 長い行の長さ（a-place の一行目）で、素数の和の範囲 1 ≤ ν ≤ a。使う宣言の半分以上が上界（UpperBound）にある。下界には長い行が無いので、下界の側では誤差の単位 f·a·(log b)^k の中にだけ現れる。 | 132（65） | UpperBound 66、Reduction 31、Foundation 11、Spanning 10、Derivatives 6 | ④ A(a) A(b) B C |
 | 尺度の条件 | `constantBound_le`、`mul_log_logB_le_logX`、`logX_le_logX₁`、`logX₁_le_logB`、`log_logX₁_le_log_logB`、`dvd_natB` | Reduction.Data.AdmissibleData:106 | 尺度の間の不等式と、b が q₁·x₁ の倍数であること。直接使う宣言はそれぞれ数個で、どれもフォルダ Reduction/Data の中。そこで HasLogBound の形に直してから、全体で使う。b が q₁·x₁ の倍数なのは、重さ a/x₁ を q₁ の倍数の自然数にするため。 | 4（0） | Reduction 4 | ④ A(a) A(b) B C |
 
-- 尺度の条件 を直接使う宣言（4）：`q₁_dvd_weight`（Reduction.Data）、`q₁_mul_natX₁_dvd_a`（Reduction.Data）、`scale_inequalities`（Reduction.Data）、`q₂_le`（Reduction.Data）
+- 尺度の条件 を直接使う宣言（4）：`scale_inequalities`（Reduction.Data）、`q₁_mul_natX₁_dvd_a`（Reduction.Data）、`q₁_dvd_weight`（Reduction.Data）、`q₂_le`（Reduction.Data）
 
 ### 本数と階数：m、r、k、t、n_j
 
@@ -40,7 +40,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | s | `towerExp` | Reduction.Data.AdmissibleData:120 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2097（1735） | UpperBound 568、Determinant 435、Congruences 357、OneLift 326、Spanning 140 | ② ④ A(a) A(b) B C |
 | E = K(ζ_{q₁}) | `E` | Reduction.Data.AdmissibleData:188 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 1985（1660） | UpperBound 548、Determinant 433、Congruences 356、OneLift 326、Spanning 140 | ② ④ A(a) A(b) B C |
 | Φ | `Φ` | Reduction.Data.AdmissibleData:191 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 790（589） | UpperBound 261、OneLift 152、Foundation 97、Determinant 88、Derivatives 61 | ② ④ A(a) A(b) B C |
-| f = #Φ | `f` | Reduction.Data.AdmissibleData:198 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 211（107） | UpperBound 67、OneLift 40、Spanning 28、Reduction 21、Congruences 21 | ② ④ A(a) A(b) B C |
+| f = #Φ | `f` | Reduction.Data.AdmissibleData:198 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 211（107） | UpperBound 67、OneLift 40、Spanning 28、Congruences 21、Reduction 21 | ② ④ A(a) A(b) B C |
 | q₁ | `q₁` | Reduction.Data.AdmissibleData:194 | ζ の位数。q₁ = q₀·(3·l₀·m^22)。使う宣言は Derivatives（テータ関数の体、指標の存在）と Congruences（円分指標）に集まる。 | 39（11） | Derivatives 12、Congruences 11、Reduction 7、Determinant 4、Foundation 3 | ④ A(a) A(b) B C |
 | rd_E | `rootDisc` | Reduction.Data.AdmissibleData:204 | E の根判別式。s_∞ の中の周期 Ω、レベル N の下端 N₋、定理 B の側の質量の計算（Spanning/Unfolding）に現れる。 | 13（7） | Spanning 6、Reduction 3、UpperBound 2、Foundation 2 | A(a) A(b) B C |
 | −ν ↦ 素点 | `placeOfInt` | Reduction.Data.AdmissibleData:228 | 整数の類を素点に直す写像。素数の和の「相手の素点」−ντ を作る。使うのは、素数の和の式（Reduction/PrimeSums）、③ の側の勘定（UpperBound/Divisibility）、④（Derivatives/Sharpness）。 | 59（28） | UpperBound 42、Derivatives 10、Reduction 7 | ④ A(a) A(b) B C |
@@ -54,7 +54,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | w(τ) | `weight`、`offWeight` | Reduction.Data.AdmissibleData:144 | 素点の重さ。b-place で b、それ以外で a/x₁。短い行の長さで、main の中の s_∞(w(τ))、s_fin(w(τ), τ) の引数。素数の和では、相手の素点の重さ w(−ντ) を引くので、相手が b-place かどうかで項の大きさが変わる。 | 145（59） | Reduction 39、UpperBound 34、Derivatives 23、OneLift 19、Foundation 15 | ④ A(a) A(b) B C |
 | Φ_a | `aPlaces` | Reduction.Data.AdmissibleData:245 | 類が 1 mod q₀ の素点。長い行（長さ a）を置く素点で、rem の和の範囲。使う宣言の八割が上界（UpperBound）。② と ④ の閉包には入らない：下界の jet の評価は a-place を知らない。 | 86（37） | UpperBound 60、Reduction 12、Foundation 11、Spanning 3 | A(a) A(b) B C |
 | Φ_b | `bPlaces` | Reduction.Data.AdmissibleData:134 | 重さが b の素点の集合（データとして選ぶ）。使い手は四か所：(1) rem の式（a-place τ の相手 −ντ が b-place になるのは ν ≡ −1 mod q₀ のときで、ここから算術級数の素数の和 R_{q₀} が出る）、(2) ④（Derivatives/Sharpness：近い組 IsNearPair）、(3) 良いひねりの存在（Congruences/LocalLoss）、(4) 上界の整除性の勘定。 | 44（26） | Reduction 21、Derivatives 12、Congruences 8、UpperBound 3 | ④ A(a) A(b) B C |
-| Φ_b の類は −1 | `placeClass_of_mem_bPlaces` | Reduction.Data.AdmissibleData:136 | b-place は類が −1 mod q₀。a-place（類 1）の相手 −ντ が b-place になる ν を、ν ≡ −1·(−1)… の合同条件で言えるようにする。使う宣言は 5 個（rem の式、④、良いひねり、上界の勘定）。 | 5（0） | UpperBound 2、Reduction 1、Derivatives 1、Congruences 1 | ④ A(b) C |
+| Φ_b の類は −1 | `placeClass_of_mem_bPlaces` | Reduction.Data.AdmissibleData:136 | b-place は類が −1 mod q₀。a-place（類 1）の相手 −ντ が b-place になる ν を、ν ≡ −1·(−1)… の合同条件で言えるようにする。使う宣言は 5 個（rem の式、④、良いひねり、上界の勘定）。 | 5（0） | UpperBound 2、Congruences 1、Derivatives 1、Reduction 1 | ④ A(b) C |
 | Φ_b は疎 | `sparse` | Reduction.Data.AdmissibleData:142 | b-place の間に、小さい素数の冪による関係が二つ同時には無い、という条件。直接使う宣言は二つだけ：④ の「相手が二つとも b-place にはならない」（notMem_bPlaces_of_two_partners）と、良いひねりの存在の側（notMem_bPlaces_of_short_arc）。 | 2（0） | Derivatives 1、Congruences 1 | ④ C |
 | Φ_b は十分多い | `towerDeg_le_card_bPlaces_mul` | Reduction.Data.AdmissibleData:140 | #Φ_b·log b ≥ #Φ_a。直接使う宣言は二つ：dir の下からの評価（main が大きいこと）と、主不等式の後の片側評価（rem の式から R_{q₀}(x) を取り出すとき、係数 #Φ_b で割る）。 | 2（0） | Reduction 2 | — |
 
@@ -81,7 +81,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | q₀ | `Parameters.q₀` | Reduction.Data.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 378（42） | Reduction 108、UpperBound 55、Derivatives 44、Congruences 42、OneLift 39 | ① ② ③ ④ A(a) A(b) B C |
 | d | `Parameters.d` | Reduction.Data.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 544（182） | Derivatives 129、Reduction 104、UpperBound 100、Foundation 63、OneLift 49 | ① ② ③ ④ A(a) A(b) B C |
 | K | `Parameters.K` | Reduction.Data.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 281（157） | Derivatives 78、Reduction 64、UpperBound 58、Foundation 44、OneLift 31 | ① ② ③ ④ A(a) A(b) B C |
-| q₂ = (q₀d)^(s+6) | `Parameters.q₂` | Reduction.Data.FieldsAndPlaces:176 | レベルの素数の合同条件の法。 | 46（23） | Reduction 20、Foundation 14、Spanning 6、Congruences 6 | ② ④ A(a) A(b) B C |
+| q₂ = (q₀d)^(s+6) | `Parameters.q₂` | Reduction.Data.FieldsAndPlaces:176 | レベルの素数の合同条件の法。 | 46（23） | Reduction 20、Foundation 14、Congruences 6、Spanning 6 | ② ④ A(a) A(b) B C |
 | c_P | `Parameters.constantBound` | Reduction.Data.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 245（13） | Reduction 53、UpperBound 50、OneLift 36、Congruences 31、Spanning 31 | ① ② ④ A(a) A(b) B C |
 | Ω | `Parameters.bigOmega` | Reduction.Data.FieldsAndPlaces:205 | 周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。 | 28（15） | UpperBound 14、Reduction 6、OneLift 5、Derivatives 2、Determinant 1 | ① ② A(a) C |
 

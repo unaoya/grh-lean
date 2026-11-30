@@ -149,17 +149,17 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 314。フォルダ
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 8 |
 | `mem_Ô` | Lib.Adelic.Adeles.Basic:162 | 7 |
-| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:136 | 6 |
 | `IsTightFrame.finiteImage_mem` | Lib.General.LinearAlgebra.PolarDecomposition:134 | 6 |
+| `IsTightFrame.sum_mul_conj` | Lib.General.LinearAlgebra.PolarDecomposition:136 | 6 |
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:661 | 3 |
-| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
-| `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:566 | 3 |
 | `adeleExtension_algebraMap` | Lib.ClassField.Places.ValuationSubrings:551 | 3 |
-| `finAdele_mul_apply` | Lib.Adelic.Adeles.Basic:775 | 3 |
-| `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
+| `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:566 | 3 |
+| `algebraMap_mem_Ô` | Lib.Adelic.Adeles.Basic:661 | 3 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:19 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
 | `v_algebraMap_eq_one` | Lib.Adelic.Adeles.Basic:196 | 3 |
 | `exists_isRepresentativeSystem_star_smul` | Lib.Weil.Construction.FourierInversion:247 | 3 |
+| `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.Construction.FourierInversion:238 | 3 |
+| `finAdele_mul_apply` | Lib.Adelic.Adeles.Basic:775 | 3 |
 

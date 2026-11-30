@@ -91,8 +91,8 @@
 | `Spanning.SecondMoment` | 20 | 63 | 32% |
 | `Reduction.ShortAndEnough` | 18 | 30 | 60% |
 | `Foundation.Objects` | 18 | 433 | 4% |
-| `Determinant.Twist` | 13 | 51 | 25% |
 | `Determinant.Chain` | 13 | 226 | 6% |
+| `Determinant.Twist` | 13 | 51 | 25% |
 | `Determinant.AuxiliaryForms` | 8 | 488 | 2% |
 | `OneLift.LiftVolumeHeight` | 6 | 39 | 15% |
 | `Spanning.Bessel` | 6 | 425 | 1% |
@@ -141,8 +141,8 @@
 | `OneLift.FalseLifts` | 21 |
 | `Reduction.ShortAndEnough` | 17 |
 | `UpperBound.Kernels` | 16 |
-| `OneLift.LiftVolumeHeight` | 15 |
 | `Derivatives.Divisibility` | 15 |
+| `OneLift.LiftVolumeHeight` | 15 |
 | `OneLift.TestedForms` | 14 |
 | `Spanning.Bessel` | 11 |
 

@@ -17,7 +17,12 @@ T=study/tools; D=study/data/$ED; PRE=$D/decls
 mkdir -p "$D"
 LOG=$D/rebuild.log; : > "$LOG"; FAIL=""
 run() { name="$1"; shift; echo "== $name" >> "$LOG"; if "$@" >> "$LOG" 2>&1; then :; else FAIL="$FAIL $name"; echo "FAILED: $name"; fi; }
-PY="python3 -I"
+# 同点の行の並びが走らせるたびに変わらないように、ハッシュの種を固定する。-I は環境変数を全部無視するので、
+# -I の中身のうち -P（作業フォルダを import の道に入れない）と -s（利用者の site を読まない）だけを付け、
+# ほかの PYTHON* の変数は消してから、種だけを渡す。
+for v in $(env | sed -n 's/^\(PYTHON[A-Z_]*\)=.*/\1/p'); do unset "$v"; done
+export PYTHONHASHSEED=0
+PY="python3 -P -s"
 
 if [ -n "$TABLES" ]; then
   # Lean の表を、よそで作ったもの（lean_tables.sh の出力）から取り込む。版のフォルダにビルドの成果物は要らない
@@ -50,6 +55,7 @@ run cite_counts     $PY $T/cite_counts.py $PRE $D/cites.md $D/topdown.json
 run deps_levels     $PY $T/deps_levels.py $PRE $D/deps-levels.md $D/deps-levels.json
 run folder_order    $PY $T/folder_order.py $PRE $D/folder-order.md $D/folder-order.json
 run graph_new       $PY $T/graph_new.py $PRE $D/new-graph.md
+run backrefs        $PY $T/folder_backrefs.py $ED --prefix Lib
 run star_structure  $PY $T/star_structure.py $D $DIR/src $D/star-structure.md $D/star-structure.json
 run branch_layout   $PY $T/branch_layout.py $D $D/branch-layout.md $D/branch-layout.json
 run edge_kinds      $PY $T/edge_kinds.py $D $D/edge-kinds.md $D/edge-kinds.json

@@ -63,9 +63,10 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…`。宣言が別のファイルへ移ったとき（同じ名前の宣言が新しい版にちょうど一つ）は、パスごと付け替える |
 | `rename_refs.py` | （標準出力。`--apply` で文書を書き換える） | 文書の `\lean{…}` の名前を、監視の差分の表（`renamed.tsv`）に沿って付け替える。決まらないものは候補を並べる。使い方：`<renamed.tsv> <文書.tex>… [--apply]` |
 | `names.json` | — | 呼び名の表：呼び名（`star`、`Aa`、`e1` など）→ 日本語の名前、宣言の名前、版ごとの違い。`depgraph.Graph.resolve` と `dg.py` が読む。宣言の名前が変わったら、ここだけ直す |
-| `rebuild_data.sh` | `data/<版>/` の集計の全部、`--html` で `report/index.html`・`ref.html` | 一つの版について、HTML の材料を全部作り直す。使い方：`sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]`。失敗した道具は最後に一覧で出る（記録は `data/<版>/rebuild.log`）。`--tables <フォルダ>` で、Lean の表を `lean_tables.sh` の出力から取り込む（`--lean` の代わり。版のフォルダにビルドの成果物が要らない） |
+| `rebuild_data.sh` | `data/<版>/` の集計の全部、`--html` で `report/index.html`・`ref.html` | 一つの版について、HTML の材料を全部作り直す。使い方：`sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]`。失敗した道具は最後に一覧で出る（記録は `data/<版>/rebuild.log`）。`--tables <フォルダ>` で、Lean の表を `lean_tables.sh` の出力から取り込む（`--lean` の代わり。版のフォルダにビルドの成果物が要らない）。同点の行の並びが揺れないように、ハッシュの種を固定して走らせる（`python3 -P -s`、`PYTHONHASHSEED=0`） |
 | `lean_tables.sh` | 引数のフォルダ（`module-list.txt`、`decls.*.tsv`、`choose-*.txt`、`choose-witness.tsv`） | Lean から取り出す表（宣言の表、choose の表、choose される存在定理の証明が構成的か）を、一つのフォルダに作る。ビルド済みのプロジェクトのフォルダの中で呼ぶ（手元でも、`par_remote.sh exec` で借りた機械でも）。使い方：`sh ../study/tools/lean_tables.sh <出力のフォルダ>` |
 | `folder_backrefs.py` | `data/<版>/backrefs-<接頭辞>.tsv`・`.md` | フォルダの輪を解くための材料：逆向きに使われている宣言と、動かすときに一緒に動く宣言の数。使い方：`<版> [--prefix Lib] [--level 2]` |
+| `folder_pair_refs.py` | （標準出力、`--out` で tsv） | 二つのフォルダが互いに読み合っているとき、どの宣言がその原因か（向きごとに、使われる宣言と、使う側のファイル）、相手のフォルダへ移すなら何が一緒に動くか（move_with）。フォルダは何段でもよい。使い方：`<版> <フォルダ A> <フォルダ B> [--out 出力.tsv] [--show 30]` |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |
 | `direct_inputs.py` | （標準出力。`--out` で `data/<版>/<出力名>.md`） | 一つの宣言が直接使う宣言（入力）ごとに、閉包（New）の大きさ、その入力だけが運ぶ数、決めた目印に届くか、入力どうしの重なり。使い方：`<版> <宣言> [--marks 宣言…] [--out 名] [--min-closure N]`。例：下界 C の五つの入力（`c-inputs`） |

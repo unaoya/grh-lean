@@ -59,8 +59,8 @@
 | `Lib.Weil.MixedModel` | 242 |
 | `Lib.GLn.SchurModule` | 238 |
 | `Lib.Adelic.AutomorphicForms` | 231 |
-| `Lib.Adelic.Unitary` | 216 |
 | `Lib.General.LinearAlgebra` | 216 |
+| `Lib.Adelic.Unitary` | 216 |
 | `Lib.DiscreteSeries.FlenstedJensen` | 209 |
 | `Lib.Weil.DualPair` | 189 |
 | `Lib.DiscreteSeries.Theta` | 173 |

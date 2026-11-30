@@ -9,7 +9,7 @@
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `norm_jet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:730 | 57 | 231 | 2542 | 2995 | 207 | 2935 | `Lib.Weil.Construction`（518）、`Lib.Adelic.Adeles`（282）、`Lib.ClassField.Places`（227）、`Lib.Weil.MixedModel`（204） | Size of jets. |
-| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（147）、`Lib.General.LinearAlgebra`（3）、`Lib.Adelic.Hecke`（3）、`Lib.Weil.CompactLift`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:829 | 35 | 27 | 169 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（147）、`Lib.Weil.CompactLift`（3）、`Lib.General.LinearAlgebra`（3）、`Lib.Adelic.Hecke`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsVacuumCombination`、`Parameters`、`bigOmega`、`jetScale`、`jetSizeBound`、`schurGrowthExponent`、`Φ`
 
@@ -71,11 +71,11 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norm_gal_intVacuum_le` | Derivatives.Vacuum.IntegralVacuum:392 | 7 | 156 | 1418 | 2632 | 58 | 456 | `Lib.Weil.MixedModel`（161）、`Lib.Weil.Construction`（130）、`Lib.Adelic.Unitary`（30）、`Lib.Adelic.Landherr`（18） | The conjugates over `K` of the values of the integral vacuum of rank `n` have modulus at most `exp (C q₁² n)`, with the constant `C = vacuumBoundConst` of the case of rank one. |
+| `norm_gal_intVacuum_le` | Derivatives.Vacuum.IntegralVacuum:392 | 7 | 156 | 1418 | 2632 | 58 | 456 | `Lib.Weil.MixedModel`（161）、`Lib.Weil.Construction`（130）、`Lib.Adelic.Unitary`（30）、`Lib.CM.ConjugateCurve`（18） | The conjugates over `K` of the values of the integral vacuum of rank `n` have modulus at most `exp (C q₁² n)`, with the constant `C = vacuumBoundConst` of the case of rank one. |
 | `IsJetConjugation.exists_map_schrodingerOp` | UpperBound.Kernels.JetConjugatesAndBounds:255 | 23 | 120 | 940 | 2436 | 21 | 109 | `Lib.Weil.MixedModel`（33）、`Lib.Weil.Construction`（25）、`Lib.Weil.DualPair`（21）、`Lib.Weil.Fock`（21） | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
 | `IsJetConjugation.map_apply_finVec` | UpperBound.Kernels.JetConjugatesAndBounds:235 | 19 | 98 | 658 | 2259 | 1 | 1 | `Lib.Weil.Construction`（1） | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
 | `IsJetConjugation.scalesTranslations` | UpperBound.Kernels.JetConjugatesAndBounds:89 | 1 | 96 | 638 | 2203 | 0 | 0 |  |  |
-| `norm_omega_vac_le` | UpperBound.Kernels.JetConjugatesAndBounds:389 | 54 | 104 | 835 | 1704 | 11 | 15 | `Lib.General.Measure`（5）、`Lib.Adelic.Reduction`（3）、`Lib.Weil.Construction`（3）、`Lib.General.Analysis`（2） | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
+| `norm_omega_vac_le` | UpperBound.Kernels.JetConjugatesAndBounds:389 | 54 | 104 | 835 | 1704 | 11 | 15 | `Lib.General.Measure`（5）、`Lib.Weil.Construction`（3）、`Lib.Adelic.Reduction`（3）、`Lib.General.Analysis`（2） | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
 | `norm_dataInner_self_le` | Derivatives.Vacuum.IntegralVacuum:435 | 20 | 86 | 601 | 1677 | 1 | 2 | `Lib.Weil.Construction`（1）、`Lib.Adelic.QuotientMeasure`（1） | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
 | `norm_multiplierRatio` | UpperBound.Kernels.JetConjugatesAndBounds:212 | 8 | 86 | 589 | 1334 | 1 | 40 | `Lib.ClassField.HeckeCharacter`（21）、`Lib.GaloisRep.Hilbert90`（5）、`Lib.Weil.DualPair`（5）、`Lib.ClassField.Local`（4） | For an automorphism `σ` of `ℂ` over `K` and a finite unitary matrix `g`, the number `multiplierRatio σ g = σ (Δ g) / Δ g` has modulus `1`. |
 
@@ -103,15 +103,15 @@
 | `Lib.Adelic.Adeles` | 282 |
 | `Lib.ClassField.Places` | 251 |
 | `Lib.Weil.MixedModel` | 204 |
-| `Lib.CM.Sigma` | 152 |
 | `Lib.GLn.SchurModule` | 152 |
+| `Lib.CM.Sigma` | 152 |
 | `Lib.Adelic.Unitary` | 121 |
 | `Lib.ClassField.GaloisCohomology` | 115 |
 | `Lib.General.LinearAlgebra` | 110 |
 | `Lib.CM.Integrality` | 106 |
 | `Lib.General.NumberTheory` | 103 |
-| `Lib.ClassField.Global` | 88 |
 | `Lib.General.Groups` | 88 |
+| `Lib.ClassField.Global` | 88 |
 | `Lib.Shimura.ComplexTheta` | 86 |
 | `Lib.ClassField.HeckeL` | 76 |
 

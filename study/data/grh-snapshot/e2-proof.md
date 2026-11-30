@@ -221,15 +221,15 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 704。フォルダ
 | `IsConjApart.injective` | Lib.Adelic.Unitary.CongruenceLevels:265 | 6 |
 | `FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic:124 | 6 |
 | `card_ResField` | Lib.Adelic.Adeles.Basic:594 | 5 |
+| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:19 | 4 |
+| `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:67 | 4 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
-| `IsConjApart.star_ne` | Lib.Adelic.Unitary.CongruenceLevels:267 | 4 |
-| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:19 | 4 |
-| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
+| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:800 | 3 |
+| `Modulus.mem_places_of_ideal_eq_prod` | Lib.General.Algebra.LevelModulus:125 | 3 |
+| `LevelPlaces.ideal_levelModulus_one` | Lib.General.Algebra.LevelModulus:94 | 3 |
+| `Modulus.matrix_eq_iff_map_modulusResidue_eq` | Lib.General.Algebra.LevelModulus:130 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
-| `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction:165 | 3 |
-| `v_conjLoc` | Lib.Adelic.Adeles.Basic:451 | 3 |
-| `Exchange.negCount_one_and_neg_one` | Lib.DiscreteSeries.FlenstedJensen.Defs:211 | 3 |
+| `Rows.reductionGL_map_modulusResidue` | Lib.General.Algebra.LevelModulus:166 | 3 |
 | `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:819 | 3 |
-| `levelOf_le_stdLevel` | Lib.Adelic.Unitary.CongruenceLevels:280 | 3 |
 

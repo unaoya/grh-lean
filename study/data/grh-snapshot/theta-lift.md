@@ -44,18 +44,18 @@
 | `UpperBound.Divisibility` | 44 | 314 | 14% |
 | `Determinant.AuxiliaryForms` | 20 | 488 | 4% |
 | `UpperBound.Objects` | 18 | 207 | 9% |
-| `Foundation.Objects` | 14 | 433 | 3% |
 | `Reduction.ShortAndEnough` | 14 | 30 | 47% |
+| `Foundation.Objects` | 14 | 433 | 3% |
 | `Determinant.Twist` | 12 | 51 | 24% |
 | `UpperBound.Seesaw` | 11 | 518 | 2% |
 | `UpperBound.Kernels` | 8 | 77 | 10% |
 | `Congruences.Selmer` | 7 | 491 | 1% |
 | `Main` | 5 | 5 | 100% |
-| `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `Congruences.FitTwistsExist` | 4 | 20 | 20% |
+| `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `UpperBound.Size` | 3 | 109 | 3% |
-| `Congruences.GaloisRepresentations` | 1 | 180 | 1% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
+| `Congruences.GaloisRepresentations` | 1 | 180 | 1% |
 | `OneLift.LiftVolumeHeight` | 1 | 39 | 3% |
 
 ### 3. New の中の具体的な持ち上げ
