@@ -67,7 +67,7 @@
 </div>
 <p>四つがどのテータ関数の jet を測るかは <a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の最後の表にある。互いの関係と、後の章での使われ方は、すぐ下に述べる。</p>
 <p><strong>四つの評価の比較と、後の章での使われ方。</strong>四つの評価の、互いの関係と、後の章での使われ方を並べる（前は、この章の最後に置いていた）。個々の評価の主張は、この後の節の冒頭にある。</p>
-<h3 id="zztok2118zz-①-と-③-は同じ-jet-を二つの側から測る"><span class="secno" data-lv="2">8.1.1</span> ① と ③ は、同じ jet を二つの側から測る</h3>
+<h3 id="zztok2124zz-①-と-③-は同じ-jet-を二つの側から測る"><span class="secno" data-lv="2">8.1.1</span> ① と ③ は、同じ jet を二つの側から測る</h3>
 <p>上界では、① と ③ の対象は同じである：同じ空間 <span class="math inline">\(V = \mathrm{Hom}(X_j, X_{j+1})\)</span> の、同じ整な真空の平行移動の、同じテイラー級数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L81"><code>jetSeries</code></a> の jet。違いは次のとおり。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -104,12 +104,12 @@
 </div>
 <p>持ち上げの核の成分はシューア jet（例 <a class="ref" href="sec-general.html#ex:thetakernel">7.11</a>）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L805"><code>mul_norm_schurJet_le_of_minorProd_bound</code></a>）。<strong>解釈</strong>（推測を含む）：<span class="math inline">\(p\)</span> 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。</p>
 <p><strong>解釈</strong>（推測を含む）：積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の <span class="math inline">\(\theta_C\)</span> に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では <span class="math inline">\(p\)</span> 進の展開（正規形）である。</p>
-<h3 id="zztok2124zz-評価の三つの段と章の切り方"><span class="secno" data-lv="2">8.1.2</span> 評価の三つの段と、章の切り方</h3>
+<h3 id="zztok2130zz-評価の三つの段と章の切り方"><span class="secno" data-lv="2">8.1.2</span> 評価の三つの段と、章の切り方</h3>
 <p>jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。</p>
 <ul>
 <li><p><strong>段 L0（多項式一つの jet）</strong>：多項式 <span class="math inline">\(Q\)</span> と、テータ関数のテイラー級数 <span class="math inline">\(F\)</span> について、スカラー <span class="math inline">\(Q(\partial)F(0)\)</span> を評価する。</p></li>
 <li><p><strong>段 L1（核の行列）</strong>：一般のヤング図形 <span class="math inline">\(\kappa\)</span> のテータ核（例 <a class="ref" href="sec-general.html#ex:thetakernel">7.11</a>）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。</p></li>
-<li><p><strong>段 L2（Alpöge の証明の核）</strong>：ヤング図形を <span class="math inline">\(c\)</span>（定義 <a class="ref" href="sec-youngc.html#def:columncount">2.8</a>）に、尺度を <span class="math inline">\(\bar\pi_M\cdot\mathrm{jetScale}\)</span> に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（<span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_p\)</span>、行の長さ）で書く。</p></li>
+<li><p><strong>段 L2（Alpöge の証明の核）</strong>：ヤング図形を <span class="math inline">\(\kappa_X\)</span>（定義 <a class="ref" href="sec-youngc.html#def:columncount">2.8</a>）に、尺度を <span class="math inline">\(\bar\pi_M\cdot\mathrm{jetScale}\)</span> に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（<span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_p\)</span>、行の長さ）で書く。</p></li>
 </ul>
 <p>① と ③ では、名前の付き方がずれている。</p>
 <div class="center">
@@ -148,16 +148,16 @@
 <ul>
 <li><p><strong>章の切り方はそろっている</strong>：どちらの側も、L0 と L1 がこの章、L2 が <a class="ref" href="ch-rows.html#ch:rows">3</a> 章（持ち上げ一本ごとの評価）。それを鎖にまとめるのが <a class="ref" href="ch-upper.html#ch:upper">11</a> 章で、その骨組み（<a class="ref" href="sec-ubframe.html#sec:ubframe">11.2</a>）の段 2 が使うのは、どちらの側も L1 の主張である。</p></li>
 <li><p><strong>ずれているのは名前</strong>：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。</p></li>
-<li><p><strong>評価の書き方も違う</strong>：L1 の ① は、評価をヤング図形の<strong>行</strong>の長さの和で書く（<span class="math inline">\(\log l! + l\,u\)</span> の和）。L1 の ③′ は、ヤング図形の<strong>列</strong>の数と、相手の素点の列の数で書く（予測される整除性 <span class="math inline">\(D\)</span>）。行の言葉（<span class="math inline">\(s_p\)</span>）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 <span class="math inline">\(c\)</span> の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。</p></li>
+<li><p><strong>評価の書き方も違う</strong>：L1 の ① は、評価をヤング図形の<strong>行</strong>の長さの和で書く（<span class="math inline">\(\log l! + l\,u\)</span> の和）。L1 の ③′ は、ヤング図形の<strong>列</strong>の数と、相手の素点の列の数で書く（予測される整除性 <span class="math inline">\(D\)</span>）。行の言葉（<span class="math inline">\(s_p\)</span>）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 <span class="math inline">\(\kappa_X\)</span> の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。</p></li>
 </ul>
 <p>② と ④ には、この三つの段は無い。</p>
 <ul>
 <li><p>② は、核の行列についての主張ではなく、<strong>持ち上げ全体のノルム</strong>（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。</p></li>
 <li><p>④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 <span class="math inline">\(S_p\)</span> に、最初からAlpöge の証明のデータ（素点の重さ <span class="math inline">\(w\)</span>）が入っている。一般のヤング図形についての主張ではない。</p></li>
 <li><p>② と ④ は、同じ一つの対象（主な組の、正規化された組の持ち上げ）を、無限素点（ひねらないもののノルム <span class="math inline">\(\|\widehat\varphi_1\|^2\)</span> の、共役の大きさ）と有限素点（ひねったものと試験形式との対 <span class="math inline">\(\langle\Xi, \widehat\varphi_\psi\rangle\)</span> の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を <span class="math inline">\(m\)</span> 本掛ける」形ではない。</p></li>
-<li><p>② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、<a class="ref" href="ch-lower.html#ch:lower">12</a> 章にある（<a class="ref" href="sec-common.html#sec:mainpair">12.4.3</a>）。① と ③ をヤング図形 <span class="math inline">\(c\)</span> に当てる所が <a class="ref" href="ch-rows.html#ch:rows">3</a> 章にあるのと、同じ切り方である。</p></li>
+<li><p>② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、<a class="ref" href="ch-lower.html#ch:lower">12</a> 章にある（<a class="ref" href="sec-common.html#sec:mainpair">12.4.3</a>）。① と ③ をヤング図形 <span class="math inline">\(\kappa_X\)</span> に当てる所が <a class="ref" href="ch-rows.html#ch:rows">3</a> 章にあるのと、同じ切り方である。</p></li>
 </ul>
-<h3 id="zztok2143zz-四つの評価が後の章のどこで使われるか"><span class="secno" data-lv="2">8.1.3</span> 四つの評価が、後の章のどこで使われるか</h3>
+<h3 id="zztok2149zz-四つの評価が後の章のどこで使われるか"><span class="secno" data-lv="2">8.1.3</span> 四つの評価が、後の章のどこで使われるか</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:82%;">
 <colgroup>
@@ -180,7 +180,7 @@
 <tr class="odd">
 <td style="text-align: left;">①</td>
 <td style="text-align: left;">一般のヤング図形のテータ核の行列（L1）</td>
-<td style="text-align: left;">上の鎖の一本の核（ヤング図形 <span class="math inline">\(c\)</span>）</td>
+<td style="text-align: left;">上の鎖の一本の核（ヤング図形 <span class="math inline">\(\kappa_X\)</span>）</td>
 <td style="text-align: left;">上界の段 2（<a class="ref" href="ub-sec-bridge1.html#ub:sec:bridge1">11.5</a>）</td>
 <td style="text-align: left;">行ごとの <span class="math inline">\(s_\infty(\text{行の長さ})\)</span>。長い行と短い行</td>
 </tr>

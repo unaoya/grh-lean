@@ -25,12 +25,12 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L1105"><code>heckeValueRatioFactors_spec</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L1085"><code>heckeMainIndices</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L1106"><span class="src">New/OneLift/HeckeValues/TwistedValueHeights.lean:1106, 1086</span></a></p>
 <p>段 <span class="math inline">\(j\)</span> の <span class="math inline">\(L\)</span> 値の積の比を因子に分けたとき、主な組の添字の集合 <span class="math inline">\(A\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L1085"><code>heckeMainIndices</code></a>）と、分岐した組の添字の集合 <span class="math inline">\(B\)</span> について <span class="math display">\[2\cdot\#A = k,\qquad \#B = 5\,m .\]</span></p>
 </div>
-<p>同じ補題が、因子への分け方も与える：すべてのひねり <span class="math inline">\(\psi\)</span> について <span class="math display">\[\Gamma_j(\psi) = N(Q_\psi)^{e}\,\Bigl(\prod_{a \in A}\mathrm{ratio}_{p_a}(\psi)\cdot\prod_{b \in B}\mathrm{ratio}_{q_b}(\psi)\Bigr)^{2}\,\Gamma_j(1)\]</span> （<span class="math inline">\(\Gamma_j\)</span> は段 <span class="math inline">\(j\)</span> の <span class="math inline">\(L\)</span> 値の積 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L179"><code>heckeValueProd</code></a>、<span class="math inline">\(p_a\)</span> は主な組、<span class="math inline">\(q_b\)</span> は分岐した組）。</p>
+<p>同じ補題が、因子への分け方も与える：すべてのひねり <span class="math inline">\(\psi\)</span> について <span class="math display">\[\Gamma_j(\psi) = N(Q_\psi)^{e}\,\Bigl(\prod_{a \in A}\mathrm{ratio}_{\mathsf{p}_a}(\psi)\cdot\prod_{b \in B}\mathrm{ratio}_{\mathsf{q}_b}(\psi)\Bigr)^{2}\,\Gamma_j(1)\]</span> （<span class="math inline">\(\Gamma_j\)</span> は段 <span class="math inline">\(j\)</span> の <span class="math inline">\(L\)</span> 値の積 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L179"><code>heckeValueProd</code></a>、<span class="math inline">\(\mathsf{p}_a\)</span> は主な組、<span class="math inline">\(\mathsf{q}_b\)</span> は分岐した組）。</p>
 <ul>
-<li><p><strong>主な組は、一つの指標の、<span class="math inline">\(k/2\)</span> 個の続いた点である。</strong><span class="math inline">\(A\)</span> は整数の区間 <span class="math inline">\(7\lfloor m/2\rfloor &lt; z \le z_*\)</span>、<span class="math inline">\(z_* = 7\lfloor m/2\rfloor + k/2\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L93"><code>mainPairPoint</code></a>）で、主な組は <span class="math inline">\(p_z = (\nu_j, z)\)</span>（<span class="math inline">\(z \in A\)</span>）。指標 <span class="math inline">\(\nu_j\)</span> は、<span class="math inline">\(j\)</span> 本目の持ち上げの指標から決まる一つの指標（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L138"><code>exchangePair</code></a> の三つ目）で、点 <span class="math inline">\(z\)</span> だけが動く。</p></li>
+<li><p><strong>主な組は、一つの指標の、<span class="math inline">\(k/2\)</span> 個の続いた点である。</strong><span class="math inline">\(A\)</span> は整数の区間 <span class="math inline">\(7\lfloor m/2\rfloor &lt; z \le z_*\)</span>、<span class="math inline">\(z_* = 7\lfloor m/2\rfloor + k/2\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L93"><code>mainPairPoint</code></a>）で、主な組は <span class="math inline">\(\mathsf{p}_z = (\nu_j, z)\)</span>（<span class="math inline">\(z \in A\)</span>）。指標 <span class="math inline">\(\nu_j\)</span> は、<span class="math inline">\(j\)</span> 本目の持ち上げの指標から決まる一つの指標（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/ThreeExchanges.lean#L138"><code>exchangePair</code></a> の三つ目）で、点 <span class="math inline">\(z\)</span> だけが動く。</p></li>
 <li><p><strong>二乗が、<span class="math inline">\(k/2\)</span> を <span class="math inline">\(k\)</span> にする。</strong><span class="math inline">\(L\)</span> 値の積は <span class="math inline">\(\prod_{1 \le z \le e}|L(z, \nu)|^2\)</span> の形（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean#L53"><code>lValueProd</code></a>）なので、比が二乗で入る。だから、添字は <span class="math inline">\(k/2\)</span> 個で、費用は <span class="math inline">\(k\)</span> 個ぶん（<span class="math inline">\(k\,(6\cdot\text{予算} - \mathrm{dir})\)</span>）になる。</p></li>
 </ul>
-<p>つまり、上界で「ヤング図形 <span class="math inline">\(c\)</span> の短い行 <span class="math inline">\(k\)</span> 本」だったものは、下界では「一つのヘッケ <span class="math inline">\(L\)</span> 関数の、<span class="math inline">\(k/2\)</span> 個の続いた臨界点での値の絶対値の二乗」である。点 <span class="math inline">\(z\)</span> ごとに、階数 <span class="math inline">\(2z\)</span> の群への持ち上げ（行一本、長さ <span class="math inline">\(c(\tau) - z\)</span>）がある。</p>
+<p>つまり、上界で「ヤング図形 <span class="math inline">\(\kappa_X\)</span> の短い行 <span class="math inline">\(k\)</span> 本」だったものは、下界では「一つのヘッケ <span class="math inline">\(L\)</span> 関数の、<span class="math inline">\(k/2\)</span> 個の続いた臨界点での値の絶対値の二乗」である。点 <span class="math inline">\(z\)</span> ごとに、階数 <span class="math inline">\(2z\)</span> の群への持ち上げ（行一本、長さ <span class="math inline">\(-\mathrm{wt}_\tau(\nu_j) - z\)</span>）がある。</p>
 <p>上界と下界を並べると、次のとおりである。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -49,7 +49,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">ヤング図形</td>
-<td style="text-align: left;"><span class="math inline">\(c\)</span> 一つ</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa_X\)</span> 一つ</td>
 <td style="text-align: left;">組ごとに行一本。鎖の段ごとに、混ざった重さ</td>
 </tr>
 <tr class="even">
@@ -65,11 +65,11 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s_\infty\)</span> の入り方</td>
 <td style="text-align: left;">持ち上げ一本ごとに、行の和 <span class="math inline">\(\mathrm{rowSizeSum}(j)\)</span></td>
-<td style="text-align: left;">組一つごとに <span class="math inline">\(\sum_\tau s_\infty(c(\tau) - z)\)</span>（②）</td>
+<td style="text-align: left;">組一つごとに <span class="math inline">\(\sum_\tau s_\infty(\ell_\tau)\)</span>（②）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">短い行の本数</td>
-<td style="text-align: left;">ヤング図形 <span class="math inline">\(c\)</span> の行として <span class="math inline">\(k\)</span> 本</td>
+<td style="text-align: left;">ヤング図形 <span class="math inline">\(\kappa_X\)</span> の行として <span class="math inline">\(k\)</span> 本</td>
 <td style="text-align: left;">主な組の因子として <span class="math inline">\(k\)</span> 個（添字は <span class="math inline">\(k/2\)</span> 個）</td>
 </tr>
 <tr class="even">

@@ -317,7 +317,7 @@ $D$ を、パラメータ $P$ の許容されるデータとする（定義~\ref
 \end{itemize}
 この文書では、$\mathrm{main}$、$\mathrm{rem}$、$s_\infty$、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$w$ は、いつもこの定義のものを指す。
 
-\textbf{ヤング図形と、短い行・長い行。}保型形式の重さは、無限素点 $\tau$ ごとにヤング図形を一つ与えて決める。Alpöge の証明のヤング図形 $c$ では、a-place の第 $0$ 行に長さ $a$ の部分（\textbf{長い行}）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（\textbf{短い行}）。行の長さは、その素点の変数についての jet の微分の階数になる。図と説明は \ref{ch:young} 章（図~\ref{fig:young}、定理~\ref{thm:rowjet}）にある。
+\textbf{ヤング図形と、短い行・長い行。}保型形式の重さは、無限素点 $\tau$ ごとにヤング図形を一つ与えて決める。Alpöge の証明のヤング図形 $\kappa_X$ では、a-place の第 $0$ 行に長さ $a$ の部分（\textbf{長い行}）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（\textbf{短い行}）。行の長さは、その素点の変数についての jet の微分の階数になる。図と説明は \ref{ch:young} 章（図~\ref{fig:young}、定理~\ref{thm:rowjet}）にある。
 
 
 $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ、jet の大きさの評価 ①・② は、\ref{sec:sinfjet} で述べる。
@@ -447,20 +447,20 @@ $\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1 n n'+1)^2$（�
 
 \subsubsection{② 大きさ ＝ $L$ 値}
 
-対象は、組 $p = (\nu, z)$（定義~\ref{def:pair}）の、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:e2}）である。
+対象は、組 $\mathsf{p} = (\nu, z)$（定義~\ref{def:pair}）の、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:e2}）である。
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ]\label{thm:e2}
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:372}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $p = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $\mathsf{p} = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
 \begin{enumerate}[label=(\alph*),nosep]
 \item $-4f \le r$。
-\item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
+\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
 \item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,1}, \chi_{p,1}}$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall p\ \exists r$）。値は指定されていない。
-\item 右辺の主な項は、行の長さ $\ell_\tau = c(\tau) - z$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
+\item \textbf{定数 $c_\sigma$ は組によらない}（量化子の順番：$\forall\sigma\ \exists c\ \forall\mathsf{p}\ \exists r$）。値は指定されていない。
+\item 右辺の主な項は、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
 \item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
 \end{itemize}
 
@@ -560,7 +560,7 @@ jet が出てくるのは、ここである（証明の構造は \ref{sec:e3}、
 \bottomrule
 \end{tabular}
 \end{center}
-$D_p(\kappa, N)$ は\textbf{ヤング図形全体}の列の数と箱の数で書いた式で、行一本ごとの量ではない。上界では、この定理を、鎖の $j$ 本目の持ち上げ（$n = n_j$、$N = n_{j+1}$、$\kappa = $ ヤング図形 $c$）に当てはめる。
+$D_p(\kappa, N)$ は\textbf{ヤング図形全体}の列の数と箱の数で書いた式で、行一本ごとの量ではない。上界では、この定理を、鎖の $j$ 本目の持ち上げ（$n = n_j$、$N = n_{j+1}$、$\kappa = $ ヤング図形 $\kappa_X$）に当てはめる。
 
 主張 3 には、新しい言葉が三つ出てくる：衝突、衝突の和、整除性の下界。先に定義する。
 \begin{definition}[衝突、衝突の和、整除性の下界]\label{def:collision}\label{ub:def:divb}
@@ -579,15 +579,15 @@ $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、�
 （\lean{collisionSum}）。
 \item 自然数 $j$（使うのは $j < m$）について、$N = n_{j+1} = k + (j+1)(t+1)$ と置く（鎖の $j$ 本目の持ち上げの行き先の階数にあたるが、定義に空間は出てこない。\ref{sec:groups} の場合 (A)）。\textbf{整除性の下界}は
 \[
-  \mathrm{divisibilityBound}(p, j, S) = D_p\bigl(c^{S}, N\bigr) + \gamma_p\cdot\bigl(B(c) - B(c^{S})\bigr) - f\,N^3\bigl(1 + \log_p\max(B(c), 1)\bigr)
+  \mathrm{divisibilityBound}(p, j, S) = D_p\bigl(\kappa_X^{S}, N\bigr) + \gamma_p\cdot\bigl(B(\kappa_X) - B(\kappa_X^{S})\bigr) - f\,N^3\bigl(1 + \log_p\max(B(\kappa_X), 1)\bigr)
 \]
-（\lean{divisibilityBound}）。$c^{S}$ は、ヤング図形 $c$ から、$S$ の素点の高さ $1$ の列（長い行）を取り除いたヤング図形、$D_p$ は予測される整除性（定理~\ref{thm:claim2}）、$B$ は箱の数、$\gamma_p$ は $p$ だけで決まる数（惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。\lean{gammaPrime}）。$S = \emptyset$ のとき、これは定理~\ref{thm:claim2} の右辺を、ヤング図形 $c$ について書いたものにほかならない。
+（\lean{divisibilityBound}）。$\kappa_X^{S}$ は、ヤング図形 $\kappa_X$ から、$S$ の素点の高さ $1$ の列（長い行）を取り除いたヤング図形、$D_p$ は予測される整除性（定理~\ref{thm:claim2}）、$B$ は箱の数、$\gamma_p$ は $p$ だけで決まる数（惰性で $p/(p^2-1)$、$p = d$ で $1/(2p-2)$。\lean{gammaPrime}）。$S = \emptyset$ のとき、これは定理~\ref{thm:claim2} の右辺を、ヤング図形 $\kappa_X$ について書いたものにほかならない。
 \end{enumerate}
 \end{definition}
 
-\begin{theorem}[主張 3：ヤング図形 $c$ の予測は、素数ごとの素数の和以上]\label{thm:claim3}\label{ub:thm:only}
+\begin{theorem}[主張 3：ヤング図形 $\kappa_X$ の予測は、素数ごとの素数の和以上]\label{thm:claim3}\label{ub:thm:only}
 \leanhead{\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}}{New/UpperBound/Divisibility/JetExponent.lean:488、New/UpperBound/Size/ArchimedeanSize.lean:133}
-$p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形 $c$ を高さ $n_{j+1}$ 未満で読んだもの（上の鎖の $j$ 本目の持ち上げのヤング図形にあたる）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$（定義~\ref{def:collision}）は
+$p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形 $\kappa_X$ を高さ $n_{j+1}$ 未満で読んだもの（上の鎖の $j$ 本目の持ち上げのヤング図形にあたる）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$（定義~\ref{def:collision}）は
 \[
   \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp}
 \]
@@ -596,7 +596,7 @@ $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形
   2\sum_{p}\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr).
 \]
 \end{theorem}
-\textbf{「長さ $y$ の行 $\leftrightarrow$ $s_p(y, \tau)$」の対応が現れるのは、ここである。}$\mathrm{gain}_p/m = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)$ は、ヤング図形 $c$ の行に合わせた形をしている：a-place の長い行（長さ $a$）一本ごとに $s_p(a, \tau)$、各素点の短い行（長さ $w(\tau)$）$k$ 本ごとに $s_p(w(\tau), \tau)$。ただし、これはヤング図形全体について足した形の\textbf{不等式}で、中身はヤング図形の列の数と重さの比べだけである（jet は使わない）。$\mathrm{collisionSum}$ は、長い行の相手の素点がまた a-place になる場合（衝突）に失う分である。
+\textbf{「長さ $y$ の行 $\leftrightarrow$ $s_p(y, \tau)$」の対応が現れるのは、ここである。}$\mathrm{gain}_p/m = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau)$ は、ヤング図形 $\kappa_X$ の行に合わせた形をしている：a-place の長い行（長さ $a$）一本ごとに $s_p(a, \tau)$、各素点の短い行（長さ $w(\tau)$）$k$ 本ごとに $s_p(w(\tau), \tau)$。ただし、これはヤング図形全体について足した形の\textbf{不等式}で、中身はヤング図形の列の数と重さの比べだけである（jet は使わない）。$\mathrm{collisionSum}$ は、長い行の相手の素点がまた a-place になる場合（衝突）に失う分である。
 
 \textbf{衝突とは何か。}長い行の整除性が、消えてしまう現象である。順に説明する。
 \begin{enumerate}[leftmargin=*]
@@ -609,7 +609,7 @@ $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形
 \[
   \Bigl(\frac{a_\tau}{p^e} - a_{\tau'} - a'_{\tau'}\Bigr)_+
 \]
-である（定理~\ref{thm:claim2}）。引かれるのは、相手の素点 $\tau'$ の\textbf{列の本数}で、高さ $1$ の列 $a_{\tau'}$ と、ほかの列 $a'_{\tau'}$ である。ヤング図形 $c$ では、$a'_{\tau'}$ はおよそ重さ $w(\tau')$ で、$a_{\tau'}$ は、$\tau'$ が a-place なら $a$、そうでなければ $0$ である（図~\ref{fig:young}）。
+である（定理~\ref{thm:claim2}）。引かれるのは、相手の素点 $\tau'$ の\textbf{列の本数}で、高さ $1$ の列 $a_{\tau'}$ と、ほかの列 $a'_{\tau'}$ である。ヤング図形 $\kappa_X$ では、$a'_{\tau'}$ はおよそ重さ $w(\tau')$ で、$a_{\tau'}$ は、$\tau'$ が a-place なら $a$、そうでなければ $0$ である（図~\ref{fig:young}）。
 \item \textbf{相手が a-place でないとき。}$a_{\tau'} = 0$ なので、項は $(a/p^e - w(\tau'))_+$ 程度で、(1) の「受け取るはずの整除性」と合う。
 \item \textbf{相手も a-place のとき：衝突。}$a_{\tau'} = a$ なので、項は $(a/p^e - a - \cdots)_+ = 0$ になる。相手の素点にも長さ $a$ の長い行があり、それが $\tau$ の長い行の整除性 $a/p^e$ をすべて食ってしまう。一方、(1) の式では、a-place の重さは $w(\tau') = a/x_1$ と小さいので、$a/p^e$ のほぼ全部を受け取るはずだった。この差、およそ $a/p^e$ が、衝突一つで失う分である。衝突の和は、それを足したものである。
 \end{enumerate}
@@ -624,7 +624,7 @@ $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形
 \textbf{衝突で失う分を、どう扱うか。}上界の章（\ref{ch:upper} 章）の内容を、先に書く。
 \begin{itemize}[leftmargin=*]
 \item \textbf{例外的でない素数}：$m\cdot\mathrm{collisionSum}_p(\emptyset) \le \mathrm{loss}_p$（\lean{mul_collisionSum_le_loss}）。$\mathrm{loss}_p = fa(\log b)^2/p$（$p \equiv \pm 1 \bmod m$ のときは、その $m$ 倍）は、許される損失で、素数について足しても誤差に収まる。鎖の値は、$p$ で $\mathrm{gain}_p - \mathrm{loss}_p - m\cdot\mathrm{collisionSum}_p(\emptyset)$ 以上割り切れる（\lean{gaugeLe_restrictedChain_collisionSum}）。
-\item \textbf{例外的な素数}（\lean{IsExceptional}）：$p$ が惰性で、$p \not\equiv \pm 1 \bmod m$ で、$o_0(p)$ が奇数で小さい（$p^{o_0(p)}$ が $m$ 程度以下）素数。小さい $e$ で衝突が起き、失う分 $a/p^{o_0}$ が大きすぎて、損失に収まらない。ここでは、$S$ を使う：ヘッケ作用素で印を付けた素点の集合 $S$ について、長い行を取り除いたヤング図形 $c^S$ で評価する（定義の (3) の $S$）。印が a-place を尽くせば、$S$ の外の衝突は無くなる（\lean{IsFullMark.collisionSum_placesInducing_eq_zero}）。代わりに、源の保型形式を、ヘッケ作用素の像と $p^{j_p}$ 倍（$j_p = \lceil 2mfa/p\rceil$。\lean{collisionExponent}）の和に制限する。これが、定理~\ref{ub:thm:err} の部分加群 $S_p$ である。
+\item \textbf{例外的な素数}（\lean{IsExceptional}）：$p$ が惰性で、$p \not\equiv \pm 1 \bmod m$ で、$o_0(p)$ が奇数で小さい（$p^{o_0(p)}$ が $m$ 程度以下）素数。小さい $e$ で衝突が起き、失う分 $a/p^{o_0}$ が大きすぎて、損失に収まらない。ここでは、$S$ を使う：ヘッケ作用素で印を付けた素点の集合 $S$ について、長い行を取り除いたヤング図形 $\kappa_X^S$ で評価する（定義の (3) の $S$）。印が a-place を尽くせば、$S$ の外の衝突は無くなる（\lean{IsFullMark.collisionSum_placesInducing_eq_zero}）。代わりに、源の保型形式を、ヘッケ作用素の像と $p^{j_p}$ 倍（$j_p = \lceil 2mfa/p\rceil$。\lean{collisionExponent}）の和に制限する。これが、定理~\ref{ub:thm:err} の部分加群 $S_p$ である。
 \end{itemize}
 
 \textbf{Lean での現れ方。}衝突に関わる定義を直接使う宣言は、次のとおりである（印 \texttt{snap-20261129-6}）。
@@ -692,13 +692,13 @@ $t$ は、素数によらない一つの数である（次数 $\ell$ にはよ�
 \midrule
 主張 1 & $s_{\mathrm{fin}} = \sum_p 2s_p\log p$ & 等式 & 出ない（初等的） \\
 主張 2（③） & jet の付値と、ヤング図形全体の予測 $D_p$ & 付値 $\ge$ & 出る \\
-主張 3 & ヤング図形 $c$ の $D_p$ と、行ごとの $s_p$ の和 & $D_p \ge$ & 出ない（ヤング図形の勘定） \\
+主張 3 & ヤング図形 $\kappa_X$ の $D_p$ と、行ごとの $s_p$ の和 & $D_p \ge$ & 出ない（ヤング図形の勘定） \\
 主張 4（④） & 短い行の jet の付値と、$\sum_\tau s_p(w(\tau), \tau)$ & 付値 $\le$ & 出る \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item \textbf{上界}は 1・2・3 を使う。ヤング図形 $c$ の持ち上げの核の値は、$p$ で少なくとも $\mathrm{gain}_p/m$（から衝突と誤差を引いた分）割り切れる。素数について足すと、長い行から $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$、短い行から $k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ が出る。
+\item \textbf{上界}は 1・2・3 を使う。ヤング図形 $\kappa_X$ の持ち上げの核の値は、$p$ で少なくとも $\mathrm{gain}_p/m$（から衝突と誤差を引いた分）割り切れる。素数について足すと、長い行から $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$、短い行から $k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ が出る。
 \item \textbf{下界}は 1・4 を使う。短い行の jet は、$p$ で高々 $S_p$ しか割り切れない。素数について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下。
 \item \textbf{短い行については、上からも下からも押さえてある。}$s_{\mathrm{fin}}(w(\tau), \tau)$ は、上界では「少なくともこれだけ割り切れる」、下界では「高々これだけ」として現れ、これが main の整除性の部分になって打ち消す。
 \item \textbf{長い行については、下からの評価（少なくともこれだけ割り切れる）しか無い。}だから長い行の側は打ち消す相手が無く、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ がそのまま上界に残る。これと期待値 $s_{\mathrm{main}}$ の差が rem である。
@@ -853,7 +853,7 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 二本の鎖の出発点にある保型形式に、名前を付ける。
 \begin{itemize}[leftmargin=*]
 \item \textbf{目標の保型形式}：定値でない鎖の出発点の空間 $Y_0$ の上の保型形式のうち、選んだ素点 $p_0$、$p_1$ で主レベルを持ち、決まった冪等元の像に入るもの（Lean の \lean{targetForms}。$Y_0$ の上の \lean{goodForms}。\src{New/UpperBound/Objects/Rows.lean:364}）。その全体は有限次元の複素線形空間で、この文書では $\mathcal{T}$ と書く：$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（$\mathcal{A}$ は保型形式の空間の記号。定義~\ref{def:formspace}。$\varsigma$ は重さ、$J_M$ は主レベル、$e_0$ は冪等元）。次元は $d_T$。主不等式は、この空間についての主張から出る：この空間を格子と見て、上界と下界を比べる（\ref{ch:goal} 章）。「目標」は、証明が調べたい対象、という意味。
-\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(c, e_0)$（\ref{sec:youngc}）の保型形式で、段 $0$ のレベルで不変なもの。その空間は $\mathcal{A}(X_0, c)^{K_X}$（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:795}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。一般に、$X_j$ の上の、重さ $(c, e_j)$ の保型形式を \lean{FormX} と書く。
+\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(\kappa_X, e_0)$（\ref{sec:youngc}）の保型形式で、段 $0$ のレベルで不変なもの。その空間は $\mathcal{A}(X_0, \kappa_X)^{K_X}$（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:795}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。一般に、$X_j$ の上の、重さ $(\kappa_X, e_j)$ の保型形式を \lean{FormX} と書く。
 \end{itemize}
 どちらも、鎖に入れる側（入力）の保型形式である。目標の保型形式は鎖 $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は鎖 $X_0 \to \cdots \to X_m$ の入力。鎖の出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の鎖の関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、持ち上げの鎖で定値の群に移してから測るのは、このためである（\ref{ch:goal} 章）。
 \end{definition}
@@ -887,7 +887,7 @@ $E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
 \leavevmode
 \begin{enumerate}[leftmargin=*]
 \item \textbf{ヘッケ指標との関係。}Lean で、ひねり、持ち上げの指標 $\mu_j$、組 $(\nu, z)$ の $\nu$ は、どれも同じ型の指標である：$E$ のノルム $1$ のアデール $U(1)(\mathbb{A})$ の、$E$ の元の上で自明な連続指標（\lean{AutChar}）。$E$ のヘッケ指標（イデール類群の指標。\lean{HeckeChar}）そのものではなく、底変換 $x \mapsto \psi(x/\bar x)$ でヘッケ指標になる（\lean{AutChar.baseChange}）。$L$ 値は、この底変換の $L$ 関数の値である（定義~\ref{def:Lvalue}）。
-\item \textbf{組とひねりは別のもの。}組 $(\nu, z)$ の $\nu$ は、重さ $-c$（$c(\tau) \ge z$）の指標で、分岐は選んだ素点（レベル $M$ の素点）にある。ひねり $\psi$ は、重さ $0$ で、分岐は別の素点の集合 $Q$ にある。ひねりは、$\nu$ に後から掛ける：指標 $\nu\psi$ の持ち上げ、$L$ 値 $L(z, (\nu\psi)^{-1})$。
+\item \textbf{組とひねりは別のもの。}組 $(\nu, z)$ の $\nu$ は、重さ $\mathrm{wt}_\tau(\nu) \le -z$（$\tau \in \Phi$）の指標で、分岐は選んだ素点（レベル $M$ の素点）にある。ひねり $\psi$ は、重さ $0$ で、分岐は別の素点の集合 $Q$ にある。ひねりは、$\nu$ に後から掛ける：指標 $\nu\psi$ の持ち上げ、$L$ 値 $L(z, (\nu\psi)^{-1})$。
 \item \textbf{ひねりが変えるものは二つ。}(i) \textbf{核の指標}：鎖の $j$ 本目の持ち上げの指標 $\mu_j$ が $\mu_j\psi^j$ になる（\lean{chainChar}）。一本の持ち上げ $W_j \to V_j$、組の持ち上げでも同じ。(ii) \textbf{レベル}：$\psi$ のモジュラス $Q$ の素点が、レベルの素点に加わる（\lean{levelPlaces}）。保型形式（鎖の入力）は変えない。
 \item \textbf{どこで使われるか。}
 \begin{center}
@@ -920,61 +920,61 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 \leanhead{\lean{CriticalPair}、\lean{finite_criticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:371、New/Foundation/Fields/ChosenPlaces.lean:408}
 前提として、CM 体 $E$、その無限素点の集合 $\Phi$、$E$ の有限素点の有限集合 $S_0$（\textbf{選んだ素点}。データ $D$ では、$\pi_M$ を割る素点）が与えられているとする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{組} $p = (\nu, z)$ とは、$[U(1)]$ の指標 $\nu : U(1)(\mathbb{A}) \to \{w \in \mathbb{C} : |w| = 1\}$（\ref{sec:ex-lifts}）と、整数 $z \ge 1$ の対で、次を満たすものである。$\nu$ の重さを $-c$（$c : \Phi \to \mathbb{Z}$）、$\nu$ の穏やかな部分を $\nu^{\flat} = (\nu^{\flat}_w)_w$（有限素点 $w$ ごとの、剰余体の乗法の指標。定義~\ref{def:twist}）と書くとき、
+\item \textbf{組} $\mathsf{p} = (\nu, z)$ とは、$[U(1)]$ の指標 $\nu : U(1)(\mathbb{A}) \to \{w \in \mathbb{C} : |w| = 1\}$（\ref{sec:ex-lifts}）と、整数 $z \ge 1$ の対で、次を満たすものである。$\nu$ の、無限素点 $\tau \in \Phi$ での重さを $\mathrm{wt}_\tau(\nu) \in \mathbb{Z}$、$\nu$ の穏やかな部分を $\nu^{\flat} = (\nu^{\flat}_w)_w$（有限素点 $w$ ごとの、剰余体の乗法の指標。定義~\ref{def:twist}）と書くとき、
   \begin{itemize}[nosep]
-  \item すべての $\tau \in \Phi$ で $c(\tau) \ge z$。
-  \item $S_0$ の外の $w$ で $\psi^{\flat}_w = 1$。
+  \item すべての $\tau \in \Phi$ で $\mathrm{wt}_\tau(\nu) \le -z$。
+  \item $S_0$ の外の $w$ で $\nu^{\flat}_w = 1$。
   \end{itemize}
 \item データ $D$ の数 $r$、$b$ について、\textbf{$D$ の組}とは、組のうち、さらに
 \[
-  z \le 5r,\qquad c(\tau) \le 4b\quad(\tau \in \Phi)
+  z \le 5r,\qquad -\mathrm{wt}_\tau(\nu) \le 4b\quad(\tau \in \Phi)
 \]
 を満たすものである。以下、単に組と言えば、$D$ の組のことである。
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{組は、指標 $\nu$ と整数 $z$ だけで決まる。}$c$ と $\nu^{\flat}$ は、$\nu$ から読み取る量である。エルミート空間は含まない。Lean の構造体 \lean{CriticalPair} は、$\nu$、$c$、$\nu^{\flat}$、$z$ を成分に持ち、「$\nu$ の重さが $-c$ で、穏やかな部分が $\nu^{\flat}$」を条件として持つ。$c$ は Lean では \lean{negWeight} で、(2) の条件も込みにしてある。
-\item \textbf{下からの条件は、定義に本質的である。}$z \ge 1$ は、$L$ 値の点が、オイラー積の範囲にあること。$c(\tau) \ge z$ は、下の行の長さ $c(\tau) - z$ が $0$ 以上になることで、これが無いと、組の持ち上げが定義できない。
+\item \textbf{組は、指標 $\nu$ と整数 $z$ だけで決まる。}重さ $\mathrm{wt}_\tau(\nu)$ と $\nu^{\flat}$ は、$\nu$ から読み取る量である。エルミート空間は含まない。Lean の構造体 \lean{CriticalPair} は、$\nu$、重さの符号を変えた関数 \lean{negWeight}、$\nu^{\flat}$、$z$ を成分に持ち、「$\nu$ の重さが $-\mathrm{negWeight}$ で、穏やかな部分が $\nu^{\flat}$」を条件として持つ。つまり、Lean の $\mathrm{negWeight}(\tau)$ が、この文書の $-\mathrm{wt}_\tau(\nu)$ である。\lean{negWeight} には、(2) の条件も込みにしてある。
+\item \textbf{下からの条件は、定義に本質的である。}$z \ge 1$ は、$L$ 値の点が、オイラー積の範囲にあること。$\mathrm{wt}_\tau(\nu) \le -z$ は、下の行の長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$（定義~\ref{def:pairrow}）が $0$ 以上になることで、これが無いと、組の持ち上げが定義できない。
 \end{itemize}
 
-\textbf{注意：上からの抑え $z \le 5r$、$c(\tau) \le 4b$ は、組を有限個にするための枠である。}この二つは、組という概念そのものには要らない。後で使うために、定義に入れてある。Lean で使われている所は、次のとおりである。
+\textbf{注意：上からの抑え $z \le 5r$、$-\mathrm{wt}_\tau(\nu) \le 4b$ は、組を有限個にするための枠である。}この二つは、組という概念そのものには要らない。後で使うために、定義に入れてある。Lean で使われている所は、次のとおりである。
 \begin{itemize}[leftmargin=*]
-\item \textbf{$D$ の組は、有限個しかない}（\lean{finite_criticalPair}）。$z$ の範囲と $c$ の範囲が有限で、重さと穏やかな部分を決めた指標は有限個しかないからである。$c(\tau) \le 4b$ が使われるのは、ここだけである。$z \le 5r$ も、ここで使う。
+\item \textbf{$D$ の組は、有限個しかない}（\lean{finite_criticalPair}）。$z$ の範囲と重さ $\mathrm{wt}_\tau(\nu)$ の範囲が有限で、重さと穏やかな部分を決めた指標は有限個しかないからである。$-\mathrm{wt}_\tau(\nu) \le 4b$ が使われるのは、ここだけである。$z \le 5r$ も、ここで使う。
 \item $z \le 5r$ は、ほかに、鎖の所で、$L$ 値の比を高々 $5r$ 個掛けた積の高さを抑える所と、$z$ についての対数の上界に使う。
 \end{itemize}
-有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さは $4b$ 以下）は、使う側で、そのつど確かめる。
+有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さの符号を変えたものは $4b$ 以下）は、使う側で、そのつど確かめる。
 
 \begin{definition}[分岐した組]\label{def:pairramified}
 \leanhead{\lean{CriticalPair.IsRamified}}{New/Determinant/Twist/FitTwists.lean:117}
-組 $p = (\nu, z)$ が\textbf{分岐している}とは、$\nu$ の穏やかな部分が、選んだ素点でちょうど自明でないこと：すべての有限素点 $w$ について、$\psi^{\flat}_w \ne 1 \iff w \in S_0$。
+組 $\mathsf{p} = (\nu, z)$ が\textbf{分岐している}とは、$\nu$ の穏やかな部分が、選んだ素点でちょうど自明でないこと：すべての有限素点 $w$ について、$\nu^{\flat}_w \ne 1 \iff w \in S_0$。
 \end{definition}
-組の定義は「$S_0$ の外で $\psi^{\flat}_w = 1$」だけを求める。分岐した組は、さらに、$S_0$ の素点のすべてで $\psi^{\flat}_w \ne 1$ であるものである。
+組の定義は「$S_0$ の外で $\nu^{\flat}_w = 1$」だけを求める。分岐した組は、さらに、$S_0$ の素点のすべてで $\nu^{\flat}_w \ne 1$ であるものである。
 
 \begin{definition}[組の行の長さ、空の行を持つ組]\label{def:pairrow}
 \leanhead{\lean{CriticalPair.rowLengthSum}、\lean{CriticalPair.HasEmptyRow}、\lean{CriticalPair.lValueData}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:75、New/OneLift/HeckeValues/CharacterLiftNorm.lean:71、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87}
-$p = (\nu, z)$ を組、$-c$ を $\nu$ の重さとする。
+$\mathsf{p} = (\nu, z)$ を組とする（$\mathrm{wt}_\tau(\nu)$ は、$\nu$ の、無限素点 $\tau$ での重さ）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 組 $p$ の、素点 $\tau \in \Phi$ での\textbf{行の長さ}を
+\item 組 $\mathsf{p}$ の、素点 $\tau \in \Phi$ での\textbf{行の長さ}を
 \[
-  \ell_\tau \;=\; c(\tau) - z \;\in\; \mathbb{Z}_{\ge 0}
+  \ell_\tau \;=\; -\mathrm{wt}_\tau(\nu) - z \;\in\; \mathbb{Z}_{\ge 0}
 \]
 と定義する。その和を $|\ell| = \sum_{\tau \in \Phi}\ell_\tau$ と書く。
-\item 組 $p$ が\textbf{空の行を持つ}とは、すべての $\tau \in \Phi$ で $\ell_\tau = 0$、つまり $c(\tau) = z$ であること。
+\item 組 $\mathsf{p}$ が\textbf{空の行を持つ}とは、すべての $\tau \in \Phi$ で $\ell_\tau = 0$、つまり $\mathrm{wt}_\tau(\nu) = -z$ であること。
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{行の長さは、組の持ち上げの重さを定義するのに使う数である。}下の定義~\ref{def:pairdata} の持ち上げの重さ（ヤング図形）は、「素点 $\tau$ ごとに、行が一本で、その長さが $\ell_\tau$」と、$\ell_\tau$ を使って定義してある（Lean の \lean{lValueData} の欄 \texttt{rowLength} に $c(\tau) - z$ を入れ、高さ $1$ の列を $\ell_\tau$ 本持つ図形を作る）。
+\item \textbf{行の長さは、組の持ち上げの重さを定義するのに使う数である。}下の定義~\ref{def:pairdata} の持ち上げの重さ（ヤング図形）は、「素点 $\tau$ ごとに、行が一本で、その長さが $\ell_\tau$」と、$\ell_\tau$ を使って定義してある（Lean の \lean{lValueData} の欄 \texttt{rowLength} に $-\mathrm{wt}_\tau(\nu) - z$ を入れ、高さ $1$ の列を $\ell_\tau$ 本持つ図形を作る）。
 \item \textbf{「持ち上げの値に現れる jet の微分の階数が $\ell_\tau$ に等しい」は、その後の定理である}（下の定理~\ref{thm:pairrowjet}）。重さがヤング図形 $\kappa$ の持ち上げの核は、$\kappa$ のシューア jet で、微分の階数は行の長さに等しい。だから、$\ell_\tau$ は、まず重さを決める数として定義され、微分の階数に等しいことは、そこから出る。Lean の持ち上げの尺度も、微分一回につき一つの因子を、$|\ell|$ 個掛ける形になっている（\lean{trivialLift}）。
-\item \textbf{なぜ、長さが $c(\tau) - z$ か。}持ち上げの行き先の階数は $2z$ で、$U(1)$ の指標の重さと、持ち上げの重さの間には、「指標の重さ $= -(\text{行の長さ} + \lfloor 2z/2\rfloor)$」という関係が要る（Lean の \lean{LValueData} の条件。持ち上げの重さの条件、定義~\ref{def:liftweight} の場合）。$\nu$ の重さは $-c(\tau)$ なので、行の長さは $c(\tau) - z$ に決まる。
+\item \textbf{なぜ、長さが $-\mathrm{wt}_\tau(\nu) - z$ か。}持ち上げの行き先の階数は $2z$ で、$U(1)$ の指標の重さと、持ち上げの重さの間には、「指標の重さ $= -(\text{行の長さ} + \lfloor 2z/2\rfloor)$」という関係が要る（Lean の \lean{LValueData} の条件。持ち上げの重さの条件、定義~\ref{def:liftweight} の場合）。$\nu$ の重さは $\mathrm{wt}_\tau(\nu)$ なので、行の長さは $-\mathrm{wt}_\tau(\nu) - z$ に決まる。
 \item 空の行を持つ組は、持ち上げの値に微分が現れない場合である。Lean の \lean{HasEmptyRow} は、$z \ge 2$（と、行き先の添字の集合の元の数が $2z$ であること）も込みにしてある。
 \end{itemize}
 
 \begin{theorem}[組の持ち上げの値は、行の長さを階数とする jet（後の章の定理の引用）]\label{thm:pairrowjet}
 \leanhead{\lean{LValueData.isLiftWeight}、\lean{LValueData.liftKernel}、\lean{LValueData.kernelValue}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}}{New/OneLift/HeckeValues/CharacterLift.lean:145、New/OneLift/HeckeValues/CharacterLift.lean:168、New/OneLift/HeckeValues/CharacterLift.lean:137、Lib/Weil/CompactLift/ThetaKernelDefs.lean:291、Lib/GLn/SchurModule/SchurNorm.lean:205}
-$p = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = c(\tau) - z$ をその行の長さとする。$\kappa_p$ を、各素点 $\tau \in \Phi$ で、高さ $1$ の列が $\ell_\tau$ 本のヤング図形（長さ $\ell_\tau$ の行一本）とする。
+$\mathsf{p} = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ をその行の長さとする。$\kappa_{\mathsf{p}}$ を、各素点 $\tau \in \Phi$ で、高さ $1$ の列が $\ell_\tau$ 本のヤング図形（長さ $\ell_\tau$ の行一本）とする。
 \begin{enumerate}[label=(\alph*)]
-\item $\kappa_p$ は、階数 $1$ から階数 $2z$ への、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たす。
-\item 組の持ち上げの核は、階数 $1$ と $2z$ の標準の定値空間と、ヤング図形 $\kappa_p$ から作ったテータ核である。その値は、テータ関数のテイラー級数 $F$ を、$\kappa_p$ のシューア行列の成分の多項式 $P_{i'i}$ で微分したものである：
+\item $\kappa_{\mathsf{p}}$ は、階数 $1$ から階数 $2z$ への、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たす。
+\item 組の持ち上げの核は、階数 $1$ と $2z$ の標準の定値空間と、ヤング図形 $\kappa_{\mathsf{p}}$ から作ったテータ核である。その値は、テータ関数のテイラー級数 $F$ を、$\kappa_{\mathsf{p}}$ のシューア行列の成分の多項式 $P_{i'i}$ で微分したものである：
 \[
   P_{i'i}(\partial)\,F\,\big|_{z = 0} .
 \]
@@ -988,11 +988,11 @@ $p = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = c(\tau) - z$ をその行の長
 
 \begin{definition}[$j$ 本目の持ち上げの主な組]\label{def:pairmain}
 \leanhead{\lean{CriticalPair.IsMainPair}、\lean{IsMainPair.isRamified}、\lean{IsMainPair.negWeight_sub_z_mem_Icc}}{New/Determinant/Twist/FitTwists.lean:123、New/Determinant/Twist/FitTwists.lean:143、New/OneLift/HeckeValues/AlgebraicPartSize.lean:478}
-$1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上げの主な組}であるとは、次を満たすことである。
+$1 \le j \le m$ とする。組 $\mathsf{p} = (\nu, z)$ が\textbf{$j$ 本目の持ち上げの主な組}であるとは、次を満たすことである。
 \begin{itemize}[nosep]
 \item $m < z \le r$。
 \item $\nu$ の穏やかな部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
-\item すべての $\tau \in \Phi$ で $w_j(\tau) + r - 5r \le c(\tau) \le w_j(\tau)$（$w_j$ は、$j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
+\item すべての $\tau \in \Phi$ で $w_j(\tau) + r - 5r \le -\mathrm{wt}_\tau(\nu) \le w_j(\tau)$（$w_j$ は、$j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
 \end{itemize}
 \end{definition}
 主な組は、分岐した組である（\lean{IsMainPair.isRamified}）。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。
@@ -1005,22 +1005,22 @@ $1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上
 
 \begin{definition}[組の持ち上げ、正規化された組の持ち上げ、$L$ 値の代数的な部分、分母の上界]\label{def:pairdata}
 \leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.trivialLift}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLift.lean:221、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
-$p = (\nu, z)$ を組、$z \ge 2$ とする。$\psi$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
+$\mathsf{p} = (\nu, z)$ を組、$z \ge 2$ とする。$\psi$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item[(0)] \textbf{持ち上げのデータ} $X_{p,\psi} = (S_0 \cup Q,\ \ell,\ \nu\psi)$：素点の集合（選んだ素点 $S_0$ と、ひねりの素点 $Q$）、無限素点ごとの行の長さ $\ell = (\ell_\tau)$、$[U(1)]$ の指標 $\nu\psi$ の三つ組（\lean{CriticalPair.lValueData}）。一般に、素点の集合 $S$、行の長さ $\ell$、指標 $\mu$（重さが $-(\ell_\tau + z)$ で、穏やかな部分が $S$ の外で自明）の三つ組 $X = (S, \ell, \mu)$ を、階数 $2z$ への\textbf{持ち上げのデータ}という（\lean{LValueData}。データ $D$ にも、組にもよらない、一般の層の言葉。定義~\ref{def:onerow}）。下の持ち上げは、$X$ だけから決まる。組から来ないデータ $X$ についても、その持ち上げを $\varphi_X$ と書く。
-\item \textbf{組の持ち上げ} $\varphi_{p,\psi} = \varphi_{X_{p,\psi}}$：指標 $\nu\psi$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$\varphi_{p,\psi} \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\psi}, \chi_{p,\psi}}$：階数 $2z$ の標準の定値空間の上の保型形式で、重さ $\lambda_p$ は「行一本、長さ $\ell_\tau$」（定義~\ref{def:pairrow}、\ref{def:onerow}）、レベル $K_{p,\psi}$ と指標 $\chi_{p,\psi}$ は、選んだ素点とひねりの素点で決まる（空間の記号は \ref{sec:formspaces}。Lean の \lean{DescentPair.FormV}）。
-\item \textbf{正規化された組の持ち上げ} $\widehat\varphi_{p,\psi}$：
+\item[(0)] \textbf{持ち上げのデータ} $X_{\mathsf{p},\psi} = (S_0 \cup Q,\ \ell,\ \nu\psi)$：素点の集合（選んだ素点 $S_0$ と、ひねりの素点 $Q$）、無限素点ごとの行の長さ $\ell = (\ell_\tau)$、$[U(1)]$ の指標 $\nu\psi$ の三つ組（\lean{CriticalPair.lValueData}）。一般に、素点の集合 $S$、行の長さ $\ell$、指標 $\mu$（重さが $-(\ell_\tau + z)$ で、穏やかな部分が $S$ の外で自明）の三つ組 $X = (S, \ell, \mu)$ を、階数 $2z$ への\textbf{持ち上げのデータ}という（\lean{LValueData}。データ $D$ にも、組にもよらない、一般の層の言葉。定義~\ref{def:onerow}）。下の持ち上げは、$X$ だけから決まる。組から来ないデータ $X$ についても、その持ち上げを $\varphi_X$ と書く。
+\item \textbf{組の持ち上げ} $\varphi_{\mathsf{p},\psi} = \varphi_{X_{\mathsf{p},\psi}}$：指標 $\nu\psi$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$\varphi_{\mathsf{p},\psi} \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},\psi}, \chi_{\mathsf{p},\psi}}$：階数 $2z$ の標準の定値空間の上の保型形式で、重さ $\lambda_{\mathsf{p}}$ は「行一本、長さ $\ell_\tau$」（定義~\ref{def:pairrow}、\ref{def:onerow}）、レベル $K_{\mathsf{p},\psi}$ と指標 $\chi_{\mathsf{p},\psi}$ は、選んだ素点とひねりの素点で決まる（空間の記号は \ref{sec:formspaces}。Lean の \lean{DescentPair.FormV}）。
+\item \textbf{正規化された組の持ち上げ} $\widehat\varphi_{\mathsf{p},\psi}$：
 \[
-  \widehat\varphi_{p,\psi} \;=\; c_P^{\,2z}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{|\ell|}\cdot\varphi_{p,\psi}
+  \widehat\varphi_{\mathsf{p},\psi} \;=\; c_P^{\,2z}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{|\ell|}\cdot\varphi_{\mathsf{p},\psi}
 \]
 （\lean{CriticalPair.trivialLift}。$c_P$ は真空を整にする定数、$\bar\pi_M\cdot\mathrm{jetScale}$ は微分の尺度で、微分の階数の和 $|\ell|$ だけ掛ける）。
 \item \textbf{$L$ 値の代数的な部分}：
 \[
-  L^{\mathrm{alg}}(z, \nu\psi) \;=\; \frac{\|\widehat\varphi_{p,\psi}\|^2}{N(Q)^{2z - 1}} \;\in\; \mathbb{R}_{\ge 0} .
+  L^{\mathrm{alg}}(z, \nu\psi) \;=\; \frac{\|\widehat\varphi_{\mathsf{p},\psi}\|^2}{N(Q)^{2z - 1}} \;\in\; \mathbb{R}_{\ge 0} .
 \]
-\item \textbf{分母の上界}：自然数 $n_p = M^{4fz}\cdot(M d)^{|\ell|}$（$M$、$f$、$d$ は $D$ の数）。正規化された組の持ち上げの値の分母を払う数である。
+\item \textbf{分母の上界}：自然数 $n_{\mathsf{p}} = M^{4fz}\cdot(M d)^{|\ell|}$（$M$、$f$、$d$ は $D$ の数）。正規化された組の持ち上げの値の分母を払う数である。
 \end{enumerate}
-組 $p$ が文脈から分かるときは、$\varphi_\psi$、$\widehat\varphi_\psi$ と書く。ひねらない場合（$\psi = 1$）は、$\varphi_1$、$\widehat\varphi_1$ である。
+組 $\mathsf{p}$ が文脈から分かるときは、$\varphi_\psi$、$\widehat\varphi_\psi$ と書く。ひねらない場合（$\psi = 1$）は、$\varphi_1$、$\widehat\varphi_1$ である。
 \end{definition}
 \begin{itemize}[leftmargin=*]
 \item \textbf{呼び名と記号は、この二つに揃える。}この文書では、$\varphi_\psi$ を「組の持ち上げ」、$\widehat\varphi_\psi$ を「正規化された組の持ち上げ」と呼ぶ。二つは定数倍の違いで、張る直線は同じである。Lean の名前は、どちらも \texttt{trivialLift}（前者が \lean{LValueData.trivialLift}、後者が \lean{CriticalPair.trivialLift}）。前は、「$U(1)$ からの持ち上げ」「階数 $1$ の持ち上げ」「行一本の持ち上げ」などとも呼んでいた（\ref{sec:pairliftwhere}）。
@@ -1038,9 +1038,9 @@ $\nu$ を $[U(1)]$ の指標、$S$ を $E$ の有限素点の集合とする。
   L^S(s, \nu) = \prod_{w \notin S \cup \bar S}\bigl(1 - \nu^{E}(\varpi_w)\,q_w^{-s}\bigr)^{-1}
 \]
 を、$\nu$ の（部分）$L$ 関数という（$\varpi_w$ は $w$ の素元、$q_w$ は剰余体の元の数）。$S \cup \bar S$ が分岐する素点を含むとき、ヘッケの $L$ 関数の、$S \cup \bar S$ の因子を除いたものである。整数 $z$ での値 $L^S(z, \nu)$ を\textbf{$L$ 値}という。
-\item 組 $p = (\nu, z)$、穏やかな指標 $\psi$（法 $Q$）、符号 $s = \pm 1$ について、\textbf{$L$ 値の比}を
+\item 組 $\mathsf{p} = (\nu, z)$、穏やかな指標 $\psi$（法 $Q$）、符号 $s = \pm 1$ について、\textbf{$L$ 値の比}を
 \[
-  \mathrm{ratio}_p(\psi^{s}) = \frac{\bigl|L^{S_0 \cup Q}\bigl(z, (\nu\psi^{s})^{-1}\bigr)\bigr|}{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}
+  \mathrm{ratio}_{\mathsf{p}}(\psi^{s}) = \frac{\bigl|L^{S_0 \cup Q}\bigl(z, (\nu\psi^{s})^{-1}\bigr)\bigr|}{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}
 \]
 とする。$S_0$ は、選んだ素点の集合。分母がひねらない側、分子がひねった側である。
 \end{enumerate}
@@ -1131,8 +1131,8 @@ Lib の、階数 $1$ に特有の補題 & \lean{vacuumSum_eq_L_div_eulerProd}（
 組の持ち上げ $\varphi_\psi$ & \textsf{OneLift/HeckeValues}（\textsf{CharacterLift}、\textsf{CharacterLiftNorm}、\textsf{CentralAction}、\textsf{AlgebraicPartSize}）、\textsf{OneLift/TwistRatios} & ノルム $=$ $L$ 値。ガロア共役（共役な指標の持ち上げの定数倍）。中心の $U(1)$ の作用で不変。ヘッケ多項式 \\
  & \textsf{Determinant/Twist/FitTwists}、\textsf{Congruences/FitTwistsExist} & 持ち上げの張る直線 $\mathbb{C}\varphi_\psi$ への射影の分母（良いひねりの条件と、その存在） \\
  & \textsf{Congruences/GaloisRepresentations} & 持ち上げが、型の冪等元の像に入ること（主成分） \\
-正規化された組の持ち上げ $\widehat\varphi_\psi$ & \textsf{OneLift/HeckeValues}（\textsf{AlgebraicPartIntegrality}、\textsf{AlgebraicPartSize}、\textsf{TwistedValueHeights}）、\textsf{OneLift/TwistRatios} & 値が整であること（分母 $n_p$）。共役の大きさ（定理~\ref{thm:e2}）。ノルムの高さ（定理~\ref{br:thm:norm}）。ひねった比 $=$ ノルムの比。試験形式との対（定理~\ref{br:thm:test}） \\
-$L^{\mathrm{alg}}$、$n_p$ & 上に加えて、\textsf{Congruences/Selmer/ClassSums} & ひねりを動かしたときの値の族（測度。\lean{isTwistMeasure_integralAlgebraicPart}）。素点を足したときのオイラー因子 \\
+正規化された組の持ち上げ $\widehat\varphi_\psi$ & \textsf{OneLift/HeckeValues}（\textsf{AlgebraicPartIntegrality}、\textsf{AlgebraicPartSize}、\textsf{TwistedValueHeights}）、\textsf{OneLift/TwistRatios} & 値が整であること（分母 $n_{\mathsf{p}}$）。共役の大きさ（定理~\ref{thm:e2}）。ノルムの高さ（定理~\ref{br:thm:norm}）。ひねった比 $=$ ノルムの比。試験形式との対（定理~\ref{br:thm:test}） \\
+$L^{\mathrm{alg}}$、$n_{\mathsf{p}}$ & 上に加えて、\textsf{Congruences/Selmer/ClassSums} & ひねりを動かしたときの値の族（測度。\lean{isTwistMeasure_integralAlgebraicPart}）。素点を足したときのオイラー因子 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1165,7 +1165,7 @@ $L^{\mathrm{alg}}$、$n_p$ & 上に加えて、\textsf{Congruences/Selmer/ClassS
 組の持ち上げ（定義~\ref{def:pairdata}）は、次のように作る（この小節は、jet の評価 ② の節 \ref{sec:e2} から移した）。
 \begin{itemize}[leftmargin=*]
 \item \textbf{持ち上げる先}：階数 $n = 2z$ の標準の定値空間。$z \ge 2$ を仮定する（\lean{HasLiftRank}）。
-\item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本だけのヤング図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $J = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
+\item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ の行が一本だけのヤング図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $J = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
 \item \textbf{組の持ち上げ} $\varphi_\psi$（\lean{LValueData.trivialLift}、\src{CharacterLift.lean:224}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのデータ（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
 \item \textbf{正規化された組の持ち上げ} $\widehat\varphi_\psi$（\lean{CriticalPair.trivialLift}、\src{CharacterLiftNorm.lean:105}）：
 \[
@@ -1205,9 +1205,9 @@ $y \in V$ が $\iota$ で整とは、$\iota$ の素数で許されるすべて�
 
 \begin{definition}[目標の格子]\label{def:target}
 \leanhead{\lean{targetLattice}}{New/Determinant/Twist/TargetLattice.lean:68}
-$V$ を目標の保型形式の空間、$T$ を $m$ 重のひねりの集合（\ref{sec:threekinds}）として、
+\textbf{目標の格子} $\mathsf{L}_{\mathcal{T}}$ とは、目標の保型形式の空間 $\mathcal{T}$（定義~\ref{def:targetforms}）の上の、次のひねり付きの格子である。ひねりの集合 $T$ は、$m$ 重のひねりの集合（\ref{sec:threekinds}）。
 \begin{itemize}[nosep]
-  \item 持ち上げは、格子の持ち上げ $\Theta_\psi$（下の鎖。\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の代数的保型形式。
+  \item 持ち上げは、下の鎖 $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$（\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の、代数的保型形式の空間（記号は定義~\ref{def:formspace}）。
   \item $\psi$ が $l$ で許される $\iff$ $\psi$ のモジュラスのノルムが $l$ と素。
   \item $\iota$ で整なベクトル：値が $\iota$ で整な保型形式。
   \item 自明なひねりの座標：類の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。グラム行列はワイル加群の内積（有理数）。
@@ -1504,7 +1504,7 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 この章と次の章に、定義と主張をまとめてある。後の章は、それを引いて、証明の形を述べる。
 \begin{itemize}[leftmargin=*]
 \item \textbf{この章}：設定（パラメータ、許容されるデータ）、主要な量（main、rem）、主不等式の主張、jet の大きさと評価 ①・②、素数の和と評価 ③・④（衝突を含む）、rem の出どころ、鎖の空間と保型形式、ひねり、組と $L$ 値、ひねり付きの格子と高さ、四つの定理（A(a)・A(b)・B・C）、主不等式の組み立てと、その後、証明の原型と見取り図（なぜ main が消えて rem が残るか）。
-\item \textbf{\ref{ch:young} 章　ヤング図形}：重さ（ヤング図形と行列式のべき）、定値と定値でない場合の保型形式の重さ、テータ持ち上げが重さを動かす規則、jet（行の長さは微分の階数）、Alpöge の証明のヤング図形 $c$ とその形の理由、間隔 $\Delta$。
+\item \textbf{\ref{ch:young} 章　ヤング図形}：重さ（ヤング図形と行列式のべき）、定値と定値でない場合の保型形式の重さ、テータ持ち上げが重さを動かす規則、jet（行の長さは微分の階数）、Alpöge の証明のヤング図形 $\kappa_X$ とその形の理由、間隔 $\Delta$。
 \item \textbf{\ref{ch:rows} 章　長い行と短い行}：二つの言葉が Lean の何を指すか、持ち上げ一本ごとの大きさと整除性（上界の一本の核の評価）、主な量との対応、下界の側のヤング図形と「鎖 $\to$ 段 $\to$ 組」の分かれ方、長い行がなぜ要り、なぜ誤差項になるか。
 \item \textbf{\ref{ch:relations} 章　テータ持ち上げたちの関係}：四つの系列（上の鎖、下の鎖、補助の持ち上げ、組の持ち上げ）。上の鎖と下の鎖を結ぶシーソー恒等式、下の鎖と補助の持ち上げを結ぶ三角形。
 \item \textbf{\ref{ch:exchange} 章　交換の恒等式}：二つの空間からのテータ持ち上げが、定数倍を除いて等しく、定数の大きさが $L$ 値の積であること。主張、二つの出口（四角形、定値の空間）、証明の流れ、定数の流れ。
@@ -1647,7 +1647,7 @@ $\kappa$ を、階数 $n < n'$ の持ち上げの重さの条件を満たすヤ�
 \begin{itemize}[leftmargin=*]
 \item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向（$i$ 番目の特異値の方向）について、次数 $\ell_{\tau, i}$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\ell_{\tau, i}$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
 \item 一番分かりやすいのは、行が一本の場合である。素点 $\tau$ のヤング図形が長さ $\ell$ の行一本なら、ワイル加群は対称冪 $\mathrm{Sym}^\ell$ で、$S_\kappa(z)$ の成分は $z_\tau$ の成分の $\ell$ 次の単項式の一次結合になる。核の成分は、テータ関数を $z_\tau$ について合わせて $\ell$ 階微分したものである。下界の組の持ち上げがこの場合で、Lean の \lean{rowLength} の注釈は「素点 $\tau$ での重さの一本の行の長さ。取る微分の階数」と書いている。
-\item 上の鎖のヤング図形 $c$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる。
+\item 上の鎖のヤング図形 $\kappa_X$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる。
 \item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容である。\interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。Kashiwara--Vergne、Howe の理論にあたる。
 \end{itemize}
 
@@ -1675,22 +1675,22 @@ jet 一般（多項式 $Q$ で冪級数を微分して $0$ での値を取る。
 \toprule
 持ち上げ & ヤング図形（Lean） & 中身 \\
 \midrule
-上の鎖 $X_0 \to \cdots \to X_m$（上界） & ヤング図形 $c$（\lean{columnCount}） & $m$ 本の持ち上げで\textbf{同じヤング図形}。$j$ 本目は、高さ $n_{j+1}$ 未満の列だけで読む。持ち上げるごとにヤング図形が取り替わるのではなく、同じヤング図形の、より高い列までが見えてくる \\
-下の鎖 $Y_0 \to \cdots \to Y_m$ & \lean{columnsY} & ヤング図形 $c$ から決まる \\
+上の鎖 $X_0 \to \cdots \to X_m$（上界） & ヤング図形 $\kappa_X$（\lean{columnCount}） & $m$ 本の持ち上げで\textbf{同じヤング図形}。$j$ 本目は、高さ $n_{j+1}$ 未満の列だけで読む。持ち上げるごとにヤング図形が取り替わるのではなく、同じヤング図形の、より高い列までが見えてくる \\
+下の鎖 $Y_0 \to \cdots \to Y_m$ & \lean{columnsY} & ヤング図形 $\kappa_Y$。$\kappa_X$ から決まる \\
 一本の持ち上げ $W_j \to V_j$（下界） & \lean{DescentPair.columnCount} & $j$ ごとに決まる \\
-組の持ち上げ（組 $(\nu, z)$。下界） & 行が一本のヤング図形（\lean{rowLength}） & 素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本。組ごとに決まる \\
+組の持ち上げ（組 $(\nu, z)$。下界） & 行が一本のヤング図形（\lean{rowLength}） & 素点 $\tau$ で、長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ の行が一本。組ごとに決まる \\
 jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング図形についての主張。上のヤング図形に当てはめて使う \\
 \bottomrule
 \end{tabular}
 \end{center}
-どの場合も、データ $D$（と $j$、組）からヤング図形が一つに決まり、$\tau$ に対応させるヤング図形を途中で取り替えることはない。定義~\ref{def:mainrem} の「短い行」「長い行」は、上の鎖のヤング図形 $c$ の行のことである：a-place では第 $0$ 行に長さ $a$ の部分（長い行）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（短い行。定義~\ref{def:columncount}）。下界の組の持ち上げでは、主な組の行の長さが $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下で、これも短い行である。
+どの場合も、データ $D$（と $j$、組）からヤング図形が一つに決まり、$\tau$ に対応させるヤング図形を途中で取り替えることはない。定義~\ref{def:mainrem} の「短い行」「長い行」は、上の鎖のヤング図形 $\kappa_X$ の行のことである：a-place では第 $0$ 行に長さ $a$ の部分（長い行）があり、どの素点でも、長さがおよそ $w(\tau)$ の行が約 $k$ 本ある（短い行。定義~\ref{def:columncount}）。下界の組の持ち上げでは、主な組の行の長さが $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下で、これも短い行である。
 
-\textbf{定義。}上界の鎖で使うヤング図形 $c$ は、次のものである。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ は最初の持ち上げの指標の重さ、$\Delta = 2r^8$ は間隔（\ref{sec:younggap}）。
-\begin{definition}[ヤング図形 $c$]\label{def:columncount}
+\textbf{定義。}上界の鎖で使うヤング図形 $\kappa_X$ は、次のものである。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ は最初の持ち上げの指標の重さ、$\Delta = 2r^8$ は間隔（\ref{sec:younggap}）。
+\begin{definition}[ヤング図形 $\kappa_X$]\label{def:columncount}
 \leanhead{\lean{columnCount}}{New/Foundation/Objects/Weights.lean:52}
 無限素点 $\tau$ と高さ $h$ について、高さ $h$ の列の本数を
 \[
-  c_\tau(h) =
+  \kappa_{X,\tau}(h) =
   \begin{cases}
     a & (h = 1,\ \tau \in \Phi_a) \\
     0 & (h = 1,\ \tau \notin \Phi_a) \\
@@ -1702,7 +1702,7 @@ jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング
 と定める（引き算は自然数の引き算）。
 \end{definition}
 
-\textbf{ヤング図形 $c$ の形。}上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、どの段でも同じヤング図形 $c$ を使う（定義~\ref{def:columncount}）。素点 $\tau$ のヤング図形は、次の形をしている。
+\textbf{ヤング図形 $\kappa_X$ の形。}上界で使う鎖 $X_0 \to X_1 \to \cdots \to X_m$ では、どの段でも同じヤング図形 $\kappa_X$ を使う（定義~\ref{def:columncount}）。素点 $\tau$ のヤング図形は、次の形をしている。
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
@@ -1741,7 +1741,7 @@ jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング
 \node[align=left, anchor=west] at (12,-26) {高さ $1$ の列は無い。\\長い行は無く、\\短い行だけ};
 \end{scope}
 \end{tikzpicture}
-\caption{ヤング図形 $c$（模式図。縮尺は合っていない）。列の高さごとの本数で決まる。箱は、上から第 $0$ 行、第 $1$ 行、…、左から列を並べてある。}\label{fig:young}
+\caption{ヤング図形 $\kappa_X$（模式図。縮尺は合っていない）。列の高さごとの本数で決まる。箱は、上から第 $0$ 行、第 $1$ 行、…、左から列を並べてある。}\label{fig:young}
 \end{figure}
 \begin{itemize}[leftmargin=*]
 \item \textbf{列で与える。}ヤング図形は、「高さ $h$ の列が何本あるか」で決めてある。列の高さは $1$、$k$、$n_1$、$n_2$、\dots{}（$n_j = k + j(t+1)$ は鎖の空間 $X_j$ の階数）だけである。
@@ -1754,18 +1754,18 @@ jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング
 \end{itemize}
 下界で使う組の持ち上げでは、ヤング図形はもっと簡単で、各素点に、長さ $w(\tau)$ 以上 $w(\tau) + x^{42}$ 以下の行が一本あるだけである（短い行だけ）。
 
-\textbf{なぜこの形か。}ヤング図形 $c$ は、好きに選んだ形ではない。鎖 $X_0 \to X_1 \to \cdots \to X_m$ の各段で、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たすように、三つのものから決まっている。$j$ 本目の持ち上げ $X_{j-1} \to X_j$ に使う指標の重さを $w_j(\tau) = w(\tau) + (j + \tfrac12)\Delta$（\lean{liftWeight}）とする。$X_j$ の上の保型形式の重さは $(c, e_j)$ で、行列式のべきは $e_0 = 0$、$e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)$（$j \ge 1$。\lean{lastEntry}）である。
-\begin{theorem}[ヤング図形 $c$ は、鎖の各段で上がる]\label{thm:cliftweight}
+\textbf{なぜこの形か。}ヤング図形 $\kappa_X$ は、好きに選んだ形ではない。鎖 $X_0 \to X_1 \to \cdots \to X_m$ の各段で、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たすように、三つのものから決まっている。$j$ 本目の持ち上げ $X_{j-1} \to X_j$ に使う指標の重さを $w_j(\tau) = w(\tau) + (j + \tfrac12)\Delta$（\lean{liftWeight}）とする。$X_j$ の上の保型形式の重さは $(\kappa_X, e_j)$ で、行列式のべきは $e_0 = 0$、$e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)$（$j \ge 1$。\lean{lastEntry}）である。
+\begin{theorem}[ヤング図形 $\kappa_X$ は、鎖の各段で上がる]\label{thm:cliftweight}
 \leanhead{\lean{isLiftWeight_columnCount}、\lean{weightX_eq}}{New/UpperBound/Objects/Columns.lean:859}
-$j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j+1}$ へ、指数 $e_b = \lfloor n_{j+1}/2\rfloor - w_{j+1}$ に沿って上がる（定義~\ref{def:liftweight}）。すなわち、$n_j < n_{j+1}$ で、高さが $n_j$ と $n_{j+1}$ の間の列は無く、
+$j \ge 0$ について、重さ $(\kappa_X, e_j)$ は、階数 $n_j$ から階数 $n_{j+1}$ へ、指数 $e_b = \lfloor n_{j+1}/2\rfloor - w_{j+1}$ に沿って上がる（定義~\ref{def:liftweight}）。すなわち、$n_j < n_{j+1}$ で、高さが $n_j$ と $n_{j+1}$ の間の列は無く、
 \[
-  e_j(\tau) = \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau)\Bigr) + c_\tau(n_j) .
+  e_j(\tau) = \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau)\Bigr) + \kappa_{X,\tau}(n_j) .
 \]
 \end{theorem}
-この等式を $c_\tau(n_j)$ について解くと、高さ $n_j$ の列の本数が出る。
+この等式を $\kappa_{X,\tau}(n_j)$ について解くと、高さ $n_j$ の列の本数が出る。
 \begin{itemize}[leftmargin=*]
-\item $j = 0$（高さ $n_0 = k$）：$e_0 = 0$ なので $c_\tau(k) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$。高さ $k$ の列の本数は、\textbf{最初の持ち上げの指標の重さ} $w_1(\tau)$（から、階数の半分を引いたもの）である。これが短い行の長さになる。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ で、$\Delta$ は $w(\tau)$ に比べて小さいので、およそ素点の重さ $w(\tau)$ である。
-\item $j \ge 1$（高さ $n_j$）：$c_\tau(n_j) = e_j - e_b = (w_{j+1} - w_j) - (\lfloor n_{j+1}/2\rfloor - \lfloor n_{j-1}/2\rfloor) = \Delta - (t + 1)$。指標の重さが一段ごとに $\Delta$ 増え、階数が一段ごとに $t + 1$ 増えるので、高さ $n_j$ の列は $\Delta - (t+1)$ 本になる（\lean{liftDiagram_succ}、\lean{cast_columnCount_n_succ}）。
+\item $j = 0$（高さ $n_0 = k$）：$e_0 = 0$ なので $\kappa_{X,\tau}(k) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$。高さ $k$ の列の本数は、\textbf{最初の持ち上げの指標の重さ} $w_1(\tau)$（から、階数の半分を引いたもの）である。これが短い行の長さになる。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ で、$\Delta$ は $w(\tau)$ に比べて小さいので、およそ素点の重さ $w(\tau)$ である。
+\item $j \ge 1$（高さ $n_j$）：$\kappa_{X,\tau}(n_j) = e_j - e_b = (w_{j+1} - w_j) - (\lfloor n_{j+1}/2\rfloor - \lfloor n_{j-1}/2\rfloor) = \Delta - (t + 1)$。指標の重さが一段ごとに $\Delta$ 増え、階数が一段ごとに $t + 1$ 増えるので、高さ $n_j$ の列は $\Delta - (t+1)$ 本になる（\lean{liftDiagram_succ}、\lean{cast_columnCount_n_succ}）。
 \item 高さ $1$ の列：源の空間 $X_0$（階数 $k$）の保型形式の重さそのものである。$X_0$ では高さ $k$ 未満の列しか見えないので、源の保型形式の重さは、a-place で「長さ $a$ の行一本」（$a$ 次の対称冪）、ほかの素点で自明である。
 \end{itemize}
 まとめると：
@@ -1773,7 +1773,7 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
 \toprule
-ヤング図形 $c$ の部分 & 本数 & 何から決まるか \\
+ヤング図形 $\kappa_X$ の部分 & 本数 & 何から決まるか \\
 \midrule
 高さ $1$ の列（長い行） & a-place で $a$、ほかで $0$ & 源の保型形式の重さ（データとして選ぶ） \\
 高さ $k$ の列（短い行） & $w_1(\tau) - \lfloor(k+t+1)/2\rfloor \approx w(\tau)$ & 最初の持ち上げの指標の重さ \\
@@ -1783,9 +1783,9 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
 \end{center}
 つまり、\textbf{素点の重さ $w(\tau)$ は、持ち上げに使う指標の重さ}であり、短い行は、その指標の重さが、持ち上げの規則でヤング図形の列になったものである。行が $k$ 本あるのは、列の高さが源の階数 $k$ だからである。
 
-\subsection{ヤング図形 $c$ の性質は、どこに効くか}\label{sec:youngprops}
+\subsection{ヤング図形 $\kappa_X$ の性質は、どこに効くか}\label{sec:youngprops}
 
-図~\ref{fig:young} で見える性質が、それぞれ、後のどの議論の仮定になるかを並べる。Lean には、ヤング図形 $c$ の性質を述べる補題が $166$ 個ある。下の対応は、その補題の主張と、それを使う宣言から読んだもので、証明の中での使われ方までは追っていない。
+図~\ref{fig:young} で見える性質が、それぞれ、後のどの議論の仮定になるかを並べる。Lean には、ヤング図形 $\kappa_X$ の性質を述べる補題が $166$ 個ある。下の対応は、その補題の主張と、それを使う宣言から読んだもので、証明の中での使われ方までは追っていない。
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.03\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
@@ -1793,7 +1793,7 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
  & 図で見える性質 & Lean の補題 & 何に効くか \\
 \midrule
 1 & 列の高さは $1$、$k$、$n_1$、$n_2$、\dots{} だけ（$n_j$ と $n_{j+1}$ の間の高さの列が無い） & \lean{columnCount_eq_zero_of_mem_Ioo}、\lean{isLiftWeight_columnCount} & \textbf{持ち上げが存在すること。}テータ核を作る条件（定義~\ref{def:liftweight}）そのもの。鎖の $m$ 本の持ち上げすべてで、同じヤング図形が使える \\
-2 & 高さ $n_j$ の列の本数が、行列式のべきと指標の重さの差に合っている & 同じ補題の等式の部分、\lean{weightX_eq} & 持ち上げた先の重さが、また同じヤング図形 $c$ で書けること。鎖が閉じる \\
+2 & 高さ $n_j$ の列の本数が、行列式のべきと指標の重さの差に合っている & 同じ補題の等式の部分、\lean{weightX_eq} & 持ち上げた先の重さが、また同じヤング図形 $\kappa_X$ で書けること。鎖が閉じる \\
 3 & 高さ $1$ の列は a-place にだけ、ちょうど $a$ 本 & \lean{columnCount_one} & 長い行。大きさでは $\#\Phi_a\cdot s_\infty(a)$、整除性では $s_p(a, \tau)$ と衝突、そして rem。源の保型形式の重さが $a$ 次の対称冪になる \\
 4 & 高さ $k$ の列が約 $w(\tau)$ 本（高さ $1$ 以外の列の箱の数は $k\,w(\tau)$ 以上 $k\,w(\tau) + x^{60}$ 以下、列の数は $w(\tau) + x^{60}$ 以下） & \lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le} & 短い行。「衝突だけが失う」（定理~\ref{thm:claim3}）の証明の中心。列と箱の数を、重さ $w(\tau)$ に直せる。main が出る \\
 5 & 行の長さを、主な長さ（第 $0$ 行が $a$ か $0$、次の $k-1$ 行が $w(\tau)$）と余りに分けられる & \lean{diagramWeight_le_rowMainLength_add_rowSlack}、\lean{sum_range_jetSize_add_eq} & 大きさの勘定。行ごとの $s_\infty$ の和が、主要部と余りに分かれる \\
@@ -1823,7 +1823,7 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
 \end{center}
 同じ性質が、一方では\textbf{行}の長さについての和（$s_\infty$）として、もう一方では\textbf{列}と箱の数についての式（予測 $D_p$）として読まれる。① が行の言葉、③ が列の言葉で書かれている、という違いに対応する。
 
-定理 B の側にも、入口が一つある。ヤング図形 $c$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
+定理 B の側にも、入口が一つある。ヤング図形 $\kappa_X$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
 
 \subsection{間隔 $\Delta$ は何のためにあるか}\label{sec:younggap}
 
@@ -1838,7 +1838,7 @@ $j \ge 0$ について、重さ $(c, e_j)$ は、階数 $n_j$ から階数 $n_{j
 \item \textbf{ガロア表現の側}：一本の持ち上げの行き先の保型形式に付くガロア表現の、ホッジ--テイトの跳びのうち「低い」ものの絶対値が、$\Delta/4$ 以上 $2m\Delta$ 以下に収まる（\lean{le_natAbs_descentPair_jump_and_le}）。良いひねりの存在の議論で使う。
 \item \textbf{上界の定値の鎖では}、$\Delta$ は、高い列の本数 $\Delta - (t+1)$ として現れるだけで、大きさと整除性の評価では余りとして扱われる。
 \end{itemize}
-\interp $\Delta$ は、定値でない群の上の保型形式を扱う所（下界の一本の持ち上げ、定理 B、良いひねり）のために入れてあり、上界のヤング図形 $c$ の高い列は、その副産物である。
+\interp $\Delta$ は、定値でない群の上の保型形式を扱う所（下界の一本の持ち上げ、定理 B、良いひねり）のために入れてあり、上界のヤング図形 $\kappa_X$ の高い列は、その副産物である。
 
 \subsection{同じ重さの、四通りの読み方}\label{sec:youngfour}
 
@@ -1886,7 +1886,7 @@ $u_j$ は、最高ウェイトに $\rho$ を足したもので、定義~\ref{def
 jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & ①③、核を当てる所 \\
 数の勘定 & \lean{diagramWeight}、\lean{boxes}、\lean{predictedDivisibility} & $90$、$49$、$12$ & ①の指数、③の予測、上界 \\
 パラメータ & \lean{IsHCParam}、\lean{hcParameter} & $56$、$42$ & 保型形式の一般論、下界、定理 B \\
-ヤング図形 $c$ & \lean{columnCount} & $234$ & 上界 \\
+ヤング図形 $\kappa_X$ & \lean{columnCount} & $234$ & 上界 \\
 一本の持ち上げのヤング図形 & \lean{DescentPair.columnCount} & $338$ & 下界、良いひねりの存在 \\
 \bottomrule
 \end{tabular}
@@ -1895,9 +1895,9 @@ jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & 
 
 依存を調べた結果（HTML の節「ヤング図形の位置」）：
 \begin{itemize}[leftmargin=*,nosep]
-\item jet の評価 ⓪〜④ は、特定のヤング図形 $c$ に依存しない。一般のヤング図形についての理論（Lib の \src{Lib/GLn/SchurModule}）だけを使う。
-\item ヤング図形 $c$ に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。
-\item ヤング図形 $c$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
+\item jet の評価 ⓪〜④ は、特定のヤング図形 $\kappa_X$ に依存しない。一般のヤング図形についての理論（Lib の \src{Lib/GLn/SchurModule}）だけを使う。
+\item ヤング図形 $\kappa_X$ に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。
+\item ヤング図形 $\kappa_X$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\%$ ほど。
 \end{itemize}
 
 \section{長い行と短い行}\label{ch:rows}
@@ -1933,7 +1933,7 @@ jet & \lean{schurJet}、\lean{schur}、\lean{minorProd} & $26$、$138$、$11$ & 
 \subsection{ヤング図形、微分との関係}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{ヤング図形}：保型形式の重さは、無限素点ごとにヤング図形を一つ与えて決める（定義~\ref{def:weight}）。行は、そのヤング図形の行である。上界の鎖のヤング図形 $c$ の形は、図~\ref{fig:young} のとおり。
+\item \textbf{ヤング図形}：保型形式の重さは、無限素点ごとにヤング図形を一つ与えて決める（定義~\ref{def:weight}）。行は、そのヤング図形の行である。上界の鎖のヤング図形 $\kappa_X$ の形は、図~\ref{fig:young} のとおり。
 \item \textbf{微分のしかた}：テータ持ち上げの核の成分は、テータ関数を、ヤング図形で決まる多項式で微分したものである。素点 $\tau$ の第 $i$ 行の長さが、$\tau$ の変数についての、その方向の微分の階数になる（定理~\ref{thm:rowjet}）。
 \item だから、長い行は「a-place の変数について $a$ 階微分する」こと、短い行は「各素点の変数について、およそ $w(\tau)$ 階微分する」ことを指定している。
 \end{itemize}
@@ -1969,7 +1969,7 @@ $E$ を CM 体、$n < n'$ を階数、$\kappa$ を無限素点ごとのヤング
 \end{enumerate}
 二つの表現で違うのは、行列式のべき（$e$ と $e_a$）だけである。高さ $n$ の列は、階数 $n$ では行列式のべきになるので、その本数 $\kappa(n)$ が $e$ に足される。
 
-\textbf{鎖の $m$ 本の持ち上げは、同じ一つのヤング図形を使う。}ヤング図形は、無限素点ごとには別であるが、持ち上げごとに別なのではない。鎖のどの段 $j$ でも、ヤング図形は $c$（定義~\ref{def:columncount}、\lean{columnCount}）で、$c$ は各段で持ち上げの重さの条件を満たす（定理~\ref{thm:cliftweight}、\lean{isLiftWeight_columnCount}）。$j$ 本目の持ち上げ $X_j \to X_{j+1}$ は、$c$ のうち\textbf{高さが $n_{j+1}$ 未満の列}を読む（下の定義~\ref{def:rowsizesum}、定義~\ref{ub:def:divb} が、そう読んでいる）。段が進むと、高さ $n_j$ の列が $\Delta - (t+1)$ 本ずつ加わる（\lean{liftDiagram_succ}）。
+\textbf{鎖の $m$ 本の持ち上げは、同じ一つのヤング図形を使う。}ヤング図形は、無限素点ごとには別であるが、持ち上げごとに別なのではない。鎖のどの段 $j$ でも、ヤング図形は $\kappa_X$（定義~\ref{def:columncount}、\lean{columnCount}）で、$\kappa_X$ は各段で持ち上げの重さの条件を満たす（定理~\ref{thm:cliftweight}、\lean{isLiftWeight_columnCount}）。$j$ 本目の持ち上げ $X_j \to X_{j+1}$ は、$\kappa_X$ のうち\textbf{高さが $n_{j+1}$ 未満の列}を読む（下の定義~\ref{def:rowsizesum}、定義~\ref{ub:def:divb} が、そう読んでいる）。段が進むと、高さ $n_j$ の列が $\Delta - (t+1)$ 本ずつ加わる（\lean{liftDiagram_succ}）。
 
 \subsection{持ち上げ一本ごとの大きさ}\label{sec:perliftsize}
 
@@ -1977,19 +1977,19 @@ $s_\infty(l)$ は、長さ $l$ の行一本についての量である。鎖の�
 
 \begin{definition}[持ち上げ一本の行の大きさの和、行の主な長さ、行の余り]\label{def:rowsizesum}
 \leanhead{\lean{rowSizeSum}、\lean{rowMainLength}、\lean{rowSlack}、\lean{chainSize}}{New/UpperBound/Size/ArchimedeanSize.lean:194, 201、New/UpperBound/Size/Estimates.lean:180, 186}
-$j < m$、$\tau$ を無限素点、$i \ge 0$ を行の番号とする。$\ell^{(j)}_{\tau, i}$ を、ヤング図形 $c_\tau$ を高さ $n_{j+1}$ 未満の列で読んだときの、第 $i$ 行の長さとする（\lean{diagramWeight}）。
+$j < m$、$\tau$ を無限素点、$i \ge 0$ を行の番号とする。$\ell^{(j)}_{\tau, i}$ を、ヤング図形 $\kappa_{X,\tau}$ を高さ $n_{j+1}$ 未満の列で読んだときの、第 $i$ 行の長さとする（\lean{diagramWeight}）。
 \begin{align*}
   \mathrm{rowSizeSum}(j) &= \sum_{\tau \in \Phi}\ \sum_{i < n_j} s_\infty\bigl(\ell^{(j)}_{\tau, i}\bigr), \\
-  \mathrm{rowMainLength}(\tau, i) &= \begin{cases} c_\tau(1) & (i = 0) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k), \end{cases} \\
+  \mathrm{rowMainLength}(\tau, i) &= \begin{cases} \kappa_{X,\tau}(1) & (i = 0) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k), \end{cases} \\
   \mathrm{rowSlack}(i) &= \begin{cases} b + \lfloor a/\lfloor x_1\rfloor\rfloor + r^{16} & (i = 0) \\ r^{16} & (i > 0), \end{cases} \\
   \mathrm{chainSize} &= m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi} s_\infty\bigl(w(\tau)\bigr)\Bigr) .
 \end{align*}
-$c_\tau(1)$ は高さ $1$ の列の本数で、a-place で $a$、ほかで $0$ である。
+$\kappa_{X,\tau}(1)$ は高さ $1$ の列の本数で、a-place で $a$、ほかで $0$ である。
 \end{definition}
 
 \begin{theorem}[持ち上げ一本の大きさ]\label{ub:thm:onekernel}
 \leanhead{\lean{sqrt_weylNormSq_jetMap_le}}{New/UpperBound/Size/ArchimedeanSize.lean:213}
-$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（ヤング図形 $c$）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
+$j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Translations}）、有限アデールの点 $g \in G_f(X_j)$、$g' \in G_f(X_{j+1})$、ワイル加群（ヤング図形 $\kappa_X$）の座標ベクトル $\xi$ について、ひねりの無い持ち上げ $X_j \to X_{j+1}$ の核を、真空の平行移動 $t$ のデータに当てて $\omega(g, g')$ で動かしたもの（\lean{jetMap}）は、共役のノルムを高々 $\exp(x^{50} + \mathrm{rowSizeSum}(j)/2)$ 倍にする：
 \[
   \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)} .
 \]
@@ -2018,7 +2018,7 @@ $j < m$、無限素点 $\tau$、行の番号 $i$ について
 無限素点 $\tau$ と $j$ について
 \begin{multline*}
   \sum_{i < n_j}\Bigl(s_\infty\bigl(\mathrm{rowMainLength}(\tau, i)\bigr) + 25\log b\cdot\mathrm{rowSlack}(i)\Bigr) \\
-  = s_\infty\bigl(c_\tau(1)\bigr) + (k - 1)\,s_\infty\bigl(w(\tau)\bigr) + 25\log b\,\Bigl(b + \lfloor a/\lfloor x_1\rfloor\rfloor + n_j\,r^{16}\Bigr) .
+  = s_\infty\bigl(\kappa_{X,\tau}(1)\bigr) + (k - 1)\,s_\infty\bigl(w(\tau)\bigr) + 25\log b\,\Bigl(b + \lfloor a/\lfloor x_1\rfloor\rfloor + n_j\,r^{16}\Bigr) .
 \end{multline*}
 \end{theorem}
 右辺の第一項が長い行（a-place で $s_\infty(a)$、ほかで $s_\infty(0) = 0$）、第二項が短い行 $k - 1$ 本、第三項が余りの費用である。
@@ -2043,13 +2043,13 @@ $p$ を $K$ で分解しない素数（$\chi_K(p) \ne 1$）、$\psi$ をひね�
 \]
 倍にする（\lean{Kernel.raises}）。すなわち、付値を少なくとも $\mathrm{divisibilityBound}(p, j, \emptyset)$ だけ上げる。$\mathrm{divisibilityBound}$ は定義~\ref{ub:def:divb} のもので、$S = \emptyset$ のときは
 \[
-  \mathrm{divisibilityBound}(p, j, \emptyset) = D_p(c, n_{j+1}) - f\,n_{j+1}^3\bigl(1 + \log_p\max(B, 1)\bigr)
+  \mathrm{divisibilityBound}(p, j, \emptyset) = D_p(\kappa_X, n_{j+1}) - f\,n_{j+1}^3\bigl(1 + \log_p\max(B, 1)\bigr)
 \]
-である（$D_p$ は予測される整除性、定義~\ref{ub:def:D}。$B$ は、$c$ の高さ $n_{j+1}$ 未満の列の箱の総数）。
+である（$D_p$ は予測される整除性、定義~\ref{ub:def:D}。$B$ は、$\kappa_X$ の高さ $n_{j+1}$ 未満の列の箱の総数）。
 \end{theorem}
 これは、jet の評価 ③（定理~\ref{thm:claim2}）を、この核に当てたものである。
 
-予測 $D_p(c, n_{j+1})$ の式（定義~\ref{ub:def:D}）は、素点ごとに、ヤング図形の三つの数だけを使う。
+予測 $D_p(\kappa_X, n_{j+1})$ の式（定義~\ref{ub:def:D}）は、素点ごとに、ヤング図形の三つの数だけを使う。
 \begin{itemize}[leftmargin=*]
 \item $a_\tau$：高さ $1$ の列の本数。長い行が飛び出している分である（\lean{heightOneColumns}）。
 \item $a'_\tau$：それ以外の列の本数。第 $1$ 行（二行目）の長さにあたる（\lean{lowColumns}）。
@@ -2062,7 +2062,7 @@ $j < m$、無限素点 $\tau$ について、$w = w(\tau)$ として
 \[
   k\,w \;\le\; l_\tau \;\le\; k\,w + x^{60},\qquad a'_\tau \;\le\; w + x^{60} .
 \]
-ここで $a'_\tau = \mathrm{lowColumns}(j, \tau)$、$l_\tau = \mathrm{lowBoxes}(j, \tau)$ は、$c_\tau$ の、高さが $n_{j+1}$ 未満で $1$ でない列の本数と、その箱の数である。
+ここで $a'_\tau = \mathrm{lowColumns}(j, \tau)$、$l_\tau = \mathrm{lowBoxes}(j, \tau)$ は、$\kappa_{X,\tau}$ の、高さが $n_{j+1}$ 未満で $1$ でない列の本数と、その箱の数である。
 \end{theorem}
 
 この定理で、予測の式の $(l_\tau/p^e - l_{\tau'})_+$ が $k\,(w(\tau)/p^e - w(\tau'))_+$ に、$(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が長い行の項になる。その結果が定理~\ref{thm:claim3}（\lean{le_divisibilityBound}）で、持ち上げ一本について
@@ -2089,7 +2089,7 @@ $\Psi$ をひねり $\psi$ の弱い鎖のデータ（\lean{IsWeakChainDatum}）
 (a) が「一本ごとの付値の上がり方を足す」という主張で、(b) は $r_j = -\mathrm{divisibilityBound}(p, j, \emptyset)$ として $m$ 本足したものである。整除性の側も「行 $\to$ 持ち上げ一本（$\mathrm{gain}_p/m$）$\to$ 鎖（$\mathrm{gain}_p$）」と、足し算で組み上がる。
 
 \begin{remark}[jet はどこにいるか]
-定義~\ref{ub:def:divb} の数そのものには jet は出てこない。jet は「この数だけ割り切れる」という主張の中にいる：③ は、標準データのテータ級数の jet を、ヤング図形 $c$ の小行列式の積 $P_y$（\lean{minorProd}。ヤング図形の列ごとの小行列式。重さ $c$ の表現の座標に当たる）に沿って取ったものの付値が $D_p(c, n) - (\text{誤差})$ 以上だと言い、③′ はそれを持ち上げのゲージの言葉に直す。持ち上げの核の値は、こういう jet の行列（ヤング図形 $c$ の詰め方で添字づけた行列）だからである。
+定義~\ref{ub:def:divb} の数そのものには jet は出てこない。jet は「この数だけ割り切れる」という主張の中にいる：③ は、標準データのテータ級数の jet を、ヤング図形 $\kappa_X$ の小行列式の積 $P_y$（\lean{minorProd}。ヤング図形の列ごとの小行列式。重さ $\kappa_X$ の表現の座標に当たる）に沿って取ったものの付値が $D_p(\kappa_X, n) - (\text{誤差})$ 以上だと言い、③′ はそれを持ち上げのゲージの言葉に直す。持ち上げの核の値は、こういう jet の行列（ヤング図形 $\kappa_X$ の詰め方で添字づけた行列）だからである。
 \end{remark}
 
 \begin{remark}[証明の道具（\textsf{JetExponent.lean} の補題の主張から）]
@@ -2123,7 +2123,7 @@ $\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数な�
 
 \subsection{大きさの側と、整除性の側の違い}
 
-どちらの側も、同じヤング図形 $c$（の、$j$ 本目が読む部分）から計算される。違いは、ヤング図形の読み方にある。
+どちらの側も、同じヤング図形 $\kappa_X$（の、$j$ 本目が読む部分）から計算される。違いは、ヤング図形の読み方にある。
 \begin{itemize}[leftmargin=*]
 \item \textbf{大きさ}は、行一本ずつに $s_\infty$ を当てて足す（定義~\ref{def:rowsizesum}）。$s_\infty(l) = \log l! + l\log(M/\Omega)$ は、$l$ について線型でないので、行ごとに分けて数える必要がある。
 \item \textbf{整除性}は、短い行については、箱の総数 $l_\tau$ と列の本数 $a'_\tau$ しか見ない（定義~\ref{ub:def:D}）。行一本ずつの長さは使わない。
@@ -2186,19 +2186,19 @@ Lean で、この対応が見える所は三つある。
 
 \subsection{下界の側のヤング図形：二種類}\label{sec:lowerdiagrams}
 
-ここまでの「持ち上げ一本ごと」の話は、上界の側（定値の群の間の鎖 $X_0 \to \cdots \to X_m$）のものである。下界の側にもヤング図形は現れるが、上界のヤング図形 $c$ ではない。別のヤング図形が、二種類現れる。
+ここまでの「持ち上げ一本ごと」の話は、上界の側（定値の群の間の鎖 $X_0 \to \cdots \to X_m$）のものである。下界の側にもヤング図形は現れるが、上界のヤング図形 $\kappa_X$ ではない。別のヤング図形が、二種類現れる。
 
-\textbf{数えた結果}（印 \texttt{snap-20261129-8}）：上界のヤング図形 $c$（\lean{Data.columnCount}）を使うのは、フォルダ \textsf{UpperBound} と \textsf{Spanning} だけで、下界のフォルダ（\textsf{Determinant}、\textsf{OneLift}、\textsf{Congruences}）では一か所も使われない。長い行の宣言（\lean{longRow}、\lean{firstRowExcess}、\lean{heightOneColumns}）を使うファイルは、\textsf{UpperBound} と \textsf{Derivatives}（③ の予測の式）だけである。
+\textbf{数えた結果}（印 \texttt{snap-20261129-8}）：上界のヤング図形 $\kappa_X$（\lean{Data.columnCount}）を使うのは、フォルダ \textsf{UpperBound} と \textsf{Spanning} だけで、下界のフォルダ（\textsf{Determinant}、\textsf{OneLift}、\textsf{Congruences}）では一か所も使われない。長い行の宣言（\lean{longRow}、\lean{firstRowExcess}、\lean{heightOneColumns}）を使うファイルは、\textsf{UpperBound} と \textsf{Derivatives}（③ の予測の式）だけである。
 
 \subsubsection*{一つ目：組の持ち上げのヤング図形（行が一本）}
 
-組 $p = (\nu, z)$（定義~\ref{def:pair}）から、$U(1)$ から階数 $2z$ の定値の群への持ち上げを作る。この持ち上げの重さは、行が一本のヤング図形である。これが「短い行」にあたる。
+組 $\mathsf{p} = (\nu, z)$（定義~\ref{def:pair}）から、$U(1)$ から階数 $2z$ の定値の群への持ち上げを作る。この持ち上げの重さは、行が一本のヤング図形である。これが「短い行」にあたる。
 
 \begin{definition}[$L$ 値のデータと、行が一本の重さ]\label{def:onerow}
 \leanhead{\lean{LValueData}、\lean{LValueData.descentPair}、\lean{CriticalPair.rowLengthSum}}{New/OneLift/HeckeValues/CharacterLift.lean:95, 118、New/OneLift/HeckeValues/CharacterLiftNorm.lean:77}
 $L$ 値のデータとは、選んだ素点とひねりの素点、無限素点ごとの自然数 $\ell_\tau$（\textbf{行の長さ}。\lean{rowLength}）、$U(1)$ の指標で重さが $-(\ell_\tau + \lfloor n/2\rfloor)$ のもの、の組である（$n$ は持ち上げ先の階数）。その重さは、各素点 $\tau$ で、\textbf{高さ $1$ の列が $\ell_\tau$ 本}のヤング図形、すなわち長さ $\ell_\tau$ の行一本である。持ち上げる前の側は、標準の定値の直線（階数 $1$）である。
 
-組 $p = (\nu, z)$（$\nu$ の重さが $-c(\tau)$）から作るデータでは、行の長さは $\ell_\tau = c(\tau) - z$ である。その和を $\sum_\tau(c(\tau) - z)$ と書く（\lean{rowLengthSum}）。
+組 $\mathsf{p} = (\nu, z)$ から作るデータでは、行の長さは $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ である（$\mathrm{wt}_\tau(\nu)$ は $\nu$ の重さ。定義~\ref{def:pair}）。その和を $\sum_\tau\ell_\tau$ と書く（\lean{rowLengthSum}）。
 \end{definition}
 
 \begin{theorem}[組の持ち上げの核は、上界と同じテータ核]\label{thm:pairkernel}
@@ -2217,8 +2217,8 @@ $L$ 値のデータ $X$ について、
  & 上界の鎖の一本（定理~\ref{ub:thm:onekernel}） & 組の持ち上げ \\
 \midrule
 核 & \lean{thetaKernel} & 同じ \lean{thetaKernel} \\
-持ち上げる前 & 階数 $n_j$ の群の、ヤング図形 $c$ の表現 & $U(1)$ の自明な表現（指標だけ） \\
-ヤング図形 & $c$（長い行、短い行 $k$ 本、高い列） & 行一本、長さ $c(\tau) - z$ \\
+持ち上げる前 & 階数 $n_j$ の群の、ヤング図形 $\kappa_X$ の表現 & $U(1)$ の自明な表現（指標だけ） \\
+ヤング図形 & $\kappa_X$（長い行、短い行 $k$ 本、高い列） & 行一本、長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ \\
 微分の尺度 & $\bar\pi_M \times$ 周期（\lean{jetScale}） & $1$ \\
 測るもの & 核がベクトルを何倍にするか（上からの評価） & 持ち上げた形式のノルム $\|\widehat\varphi_1\|^2$（$L$ 値。等式、定理~\ref{thm:e2}） \\
 \bottomrule
@@ -2227,9 +2227,9 @@ $L$ 値のデータ $X$ について、
 
 \begin{theorem}[主な組の行は、短い]\label{thm:mainpairrow}
 \leanhead{\lean{CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc}、\lean{CriticalPair.IsMainPair}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:482、New/Determinant/Twist/FitTwists.lean:129}
-$p = (\nu, z)$ を、$j$ についての主な組とする（\lean{IsMainPair}：$m < z \le r$、$1 \le j \le m$、$\nu$ の穏やかな部分が $\omega^j$、すべての無限素点で $w_j + r - t \le c \le w_j$。$w_j$ は $j$ 本目の持ち上げの指標の重さ \lean{liftWeight}）。このとき、すべての無限素点 $\tau$ で
+$\mathsf{p} = (\nu, z)$ を、$j$ についての主な組とする（\lean{IsMainPair}：$m < z \le r$、$1 \le j \le m$、$\nu$ の穏やかな部分が $\omega^j$、すべての無限素点で $w_j(\tau) + r - t \le -\mathrm{wt}_\tau(\nu) \le w_j(\tau)$。$w_j$ は $j$ 本目の持ち上げの指標の重さ \lean{liftWeight}）。このとき、すべての無限素点 $\tau$ で
 \[
-  w(\tau) \;\le\; c(\tau) - z \;\le\; w(\tau) + x^{42} .
+  w(\tau) \;\le\; \ell_\tau = -\mathrm{wt}_\tau(\nu) - z \;\le\; w(\tau) + x^{42} .
 \]
 \end{theorem}
 つまり、下界に現れる行は、長さが $w(\tau)$ 程度の行一本である。
@@ -2304,14 +2304,14 @@ $m$ 重のひねり $\psi$ によらない整数 $e$ があって、すべての
 \end{theorem}
 同じ補題が、因子への分け方も与える：すべてのひねり $\psi$ について
 \[
-  \Gamma_j(\psi) = N(Q_\psi)^{e}\,\Bigl(\prod_{a \in A}\mathrm{ratio}_{p_a}(\psi)\cdot\prod_{b \in B}\mathrm{ratio}_{q_b}(\psi)\Bigr)^{2}\,\Gamma_j(1)
+  \Gamma_j(\psi) = N(Q_\psi)^{e}\,\Bigl(\prod_{a \in A}\mathrm{ratio}_{\mathsf{p}_a}(\psi)\cdot\prod_{b \in B}\mathrm{ratio}_{\mathsf{q}_b}(\psi)\Bigr)^{2}\,\Gamma_j(1)
 \]
-（$\Gamma_j$ は段 $j$ の $L$ 値の積 \lean{heckeValueProd}、$p_a$ は主な組、$q_b$ は分岐した組）。
+（$\Gamma_j$ は段 $j$ の $L$ 値の積 \lean{heckeValueProd}、$\mathsf{p}_a$ は主な組、$\mathsf{q}_b$ は分岐した組）。
 \begin{itemize}[leftmargin=*]
-\item \textbf{主な組は、一つの指標の、$k/2$ 個の続いた点である。}$A$ は整数の区間 $7\lfloor m/2\rfloor < z \le z_*$、$z_* = 7\lfloor m/2\rfloor + k/2$（\lean{mainPairPoint}）で、主な組は $p_z = (\nu_j, z)$（$z \in A$）。指標 $\nu_j$ は、$j$ 本目の持ち上げの指標から決まる一つの指標（\lean{exchangePair} の三つ目）で、点 $z$ だけが動く。
+\item \textbf{主な組は、一つの指標の、$k/2$ 個の続いた点である。}$A$ は整数の区間 $7\lfloor m/2\rfloor < z \le z_*$、$z_* = 7\lfloor m/2\rfloor + k/2$（\lean{mainPairPoint}）で、主な組は $\mathsf{p}_z = (\nu_j, z)$（$z \in A$）。指標 $\nu_j$ は、$j$ 本目の持ち上げの指標から決まる一つの指標（\lean{exchangePair} の三つ目）で、点 $z$ だけが動く。
 \item \textbf{二乗が、$k/2$ を $k$ にする。}$L$ 値の積は $\prod_{1 \le z \le e}|L(z, \nu)|^2$ の形（\lean{lValueProd}）なので、比が二乗で入る。だから、添字は $k/2$ 個で、費用は $k$ 個ぶん（$k\,(6\cdot\text{予算} - \mathrm{dir})$）になる。
 \end{itemize}
-つまり、上界で「ヤング図形 $c$ の短い行 $k$ 本」だったものは、下界では「一つのヘッケ $L$ 関数の、$k/2$ 個の続いた臨界点での値の絶対値の二乗」である。点 $z$ ごとに、階数 $2z$ の群への持ち上げ（行一本、長さ $c(\tau) - z$）がある。
+つまり、上界で「ヤング図形 $\kappa_X$ の短い行 $k$ 本」だったものは、下界では「一つのヘッケ $L$ 関数の、$k/2$ 個の続いた臨界点での値の絶対値の二乗」である。点 $z$ ごとに、階数 $2z$ の群への持ち上げ（行一本、長さ $-\mathrm{wt}_\tau(\nu_j) - z$）がある。
 
 上界と下界を並べると、次のとおりである。
 \begin{center}
@@ -2320,11 +2320,11 @@ $m$ 重のひねり $\psi$ によらない整数 $e$ があって、すべての
 \toprule
  & 上界 & 下界 \\
 \midrule
-ヤング図形 & $c$ 一つ & 組ごとに行一本。鎖の段ごとに、混ざった重さ \\
+ヤング図形 & $\kappa_X$ 一つ & 組ごとに行一本。鎖の段ごとに、混ざった重さ \\
 長い行 & ある（a-place） & 宣言が現れない \\
 組み上げ方 & 行 $\to$ 持ち上げ一本 $\to$ 鎖（足し算） & 行（組）$\to$ 段 $\to$ 鎖（積。高さの足し算） \\
-$s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSizeSum}(j)$ & 組一つごとに $\sum_\tau s_\infty(c(\tau) - z)$（②） \\
-短い行の本数 & ヤング図形 $c$ の行として $k$ 本 & 主な組の因子として $k$ 個（添字は $k/2$ 個） \\
+$s_\infty$ の入り方 & 持ち上げ一本ごとに、行の和 $\mathrm{rowSizeSum}(j)$ & 組一つごとに $\sum_\tau s_\infty(\ell_\tau)$（②） \\
+短い行の本数 & ヤング図形 $\kappa_X$ の行として $k$ 本 & 主な組の因子として $k$ 個（添字は $k/2$ 個） \\
 大きさと整除性 & 別々の主張（ノルムと、ゲージ） & 「高さ」一つにまとめて述べる \\
 \bottomrule
 \end{tabular}
@@ -2373,7 +2373,7 @@ $U$ を比較の作用素、$d$ を $W_j$ の上の良い形式の空間の次�
 \textbf{(4) $L$ 値は、正規化された組の持ち上げのノルムである。}
 \begin{theorem}[正規化された組の持ち上げのノルムの二乗は、ヘッケ $L$ 値]\label{thm:normL}
 \leanhead{\lean{CriticalPair.algPartMultiplier_spec}、\lean{CriticalPair.ratio_eq_algPart_div}、\lean{LValueData.inner_thetaLift_constForm_self}}{New/OneLift/TwistRatios/TwistedRatio.lean:202, 241、New/OneLift/HeckeValues/CharacterLiftNorm.lean:451}
-$p = (\nu, z)$ を組（$z \ge 2$）とする。穏やかな指標 $\psi$（法 $Q$）について、$\widehat\varphi_\psi$ を、正規化された組の持ち上げ（定義~\ref{def:pairdata}。$\nu\psi$ の、$U(1)$ から定値の $U(2z)$ への持ち上げで、行一本、長さ $c(\tau) - z$。\lean{CriticalPair.trivialLift}）とする。行き先は、階数 $2z$ の標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合 $n$ で与えていて、主張に効くのは、その元の個数だけである。
+$\mathsf{p} = (\nu, z)$ を組（$z \ge 2$）とする。穏やかな指標 $\psi$（法 $Q$）について、$\widehat\varphi_\psi$ を、正規化された組の持ち上げ（定義~\ref{def:pairdata}。$\nu\psi$ の、$U(1)$ から定値の $U(2z)$ への持ち上げで、行一本、長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$。\lean{CriticalPair.trivialLift}）とする。行き先は、階数 $2z$ の標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合 $n$ で与えていて、主張に効くのは、その元の個数だけである。
 \begin{enumerate}[label=(\alph*)]
 \item $\psi$ にも $Q$ にもよらない定数 $A \ne 0$ があって、すべての $\psi$ について
 \[
@@ -2393,7 +2393,7 @@ $L^S$ は、選んだ素点と $Q$ とその共役でのオイラー因子を除
   \ \xrightarrow{\ \text{Rallis}\ }\ \prod_z\|\widehat\varphi_{\nu\psi, z}\|^4
   \ \xrightarrow{\ \text{②、④}\ }\ s_\infty,\ s_{\mathrm{fin}} .
 \]
-ヤング図形の側から見ると、段の持ち上げの重さ（混ざった重さ、定義~\ref{def:descentpair}）は、この道の途中では $L$ 値という数に置き換わり、最後に、点 $z$ ごとの行一本のヤング図形（長さ $c(\tau) - z$）として戻ってくる。行の長さが $c(\tau) - z$ になるのは、持ち上げ先の階数が $2z$ で、指標の重さ $-c(\tau)$ が $-(\ell_\tau + \lfloor 2z/2\rfloor)$ と書けるからである（定義~\ref{def:onerow}）。
+ヤング図形の側から見ると、段の持ち上げの重さ（混ざった重さ、定義~\ref{def:descentpair}）は、この道の途中では $L$ 値という数に置き換わり、最後に、点 $z$ ごとの行一本のヤング図形（長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$）として戻ってくる。行の長さが $-\mathrm{wt}_\tau(\nu) - z$ になるのは、持ち上げ先の階数が $2z$ で、指標の重さ $\mathrm{wt}_\tau(\nu)$ が $-(\ell_\tau + \lfloor 2z/2\rfloor)$ と書けるからである（定義~\ref{def:onerow}）。
 
 \subsection{下界での $s_\infty$ と $s_{\mathrm{fin}}$：高さにまとめることについて}\label{sec:lowerheight}
 
@@ -2402,9 +2402,9 @@ $L^S$ は、選んだ素点と $Q$ とその共役でのオイラー因子を除
 \textbf{二つの量の出どころ。}主な組一つの比は、$\|\widehat\varphi_1\|^2/\|\widehat\varphi_\psi\|^2$（$\widehat\varphi_1$ はひねらない、正規化された組の持ち上げ、$\widehat\varphi_\psi$ は、ひねったもの）を四つの因子に分けて評価される（\lean{heightLe_inv_ratio} の証明の注釈による）。
 \begin{itemize}[leftmargin=*]
 \item $s_\infty$：因子 $\|\widehat\varphi_1\|^2$ の高さが、高々 $\text{予算} - \sum_\tau s_\infty(w(\tau))$ である（定理~\ref{br:thm:norm}、\lean{heightLe_norm_trivialLift_sq}）。② から出る。掛ける数 $H$ は「整な数$/\|\widehat\varphi_1\|^2$」で、$H\|\widehat\varphi_1\|^2$ はどの素数でも整なので $h_l = 0$、$\|\widehat\varphi_1\|^2$ が大きい（②）ので $H$ の共役は小さく、$h_\infty = \text{予算} - \sum_\tau s_\infty$ である。
-\item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。使われ方は次のとおり（\lean{exists_isTestForm_le_norm_inner_trivialLift}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:750}）：主な組 $p$ と、空の行を持つ組 $q_2 = (\nu_2, 2)$ について、共役の小さい数 $c_0 \ne 0$ があって、すべての素数 $l$、埋め込み $\iota$、法が $l$ と素なひねり $\psi$ について、$U(2z)$ の上の試験形式 $\Xi$（$l$ の上で整で、偽の持ち上げに直交する。\lean{IsTestForm}）で
+\item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。使われ方は次のとおり（\lean{exists_isTestForm_le_norm_inner_trivialLift}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:750}）：主な組 $\mathsf{p}$ と、空の行を持つ組 $\mathsf{q}_2 = (\nu_2, 2)$ について、共役の小さい数 $c_0 \ne 0$ があって、すべての素数 $l$、埋め込み $\iota$、法が $l$ と素なひねり $\psi$ について、$U(2z)$ の上の試験形式 $\Xi$（$l$ の上で整で、偽の持ち上げに直交する。\lean{IsTestForm}）で
 \[
-  v_\iota\bigl(\langle\Xi, \widehat\varphi_\psi\rangle\bigr) \;\le\; v_\iota\bigl(c_0\cdot\mathrm{ratio}_{q_2}(\psi)\bigr) + S_l
+  v_\iota\bigl(\langle\Xi, \widehat\varphi_\psi\rangle\bigr) \;\le\; v_\iota\bigl(c_0\cdot\mathrm{ratio}_{\mathsf{q}_2}(\psi)\bigr) + S_l
 \]
 となるものがある（$S_l$ は \lean{localPrimeSumTotal}）。試験形式は、階数 $2z$ の添字を四つの塊に分けて作る。その一つ目の塊（$12$ 個の添字）が、次数 $l(\tau)$ の微分を担い、④ の $12$ 変数のテイラー係数（\lean{twelveTaylor}）がそこに入る。
 \end{itemize}
@@ -2437,7 +2437,7 @@ $\sum_l 2\,S_l\log l \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ である（
 \begin{itemize}[leftmargin=*]
 \item \textbf{主な組の行は、必ず短い}（定理~\ref{thm:mainpairrow}）。
 \item \textbf{目標のパラメータに、$a$ は入っていない。}$\varsigma_\tau$（定義~\ref{def:descentpair}）は、$k$ と、ずらした重さ $\kappa_s = w(\tau) + (s + \frac12)\Delta$ だけでできている。
-\item \textbf{$a$ は、源の保型形式の重さにだけ入っている。}高さ $1$ の列の本数は $c_\tau(1) = a_\tau$（a-place で $a$、ほかで $0$。\lean{columnCount_one}、\lean{firstRowExcess}）で、これは上の鎖の出発点 $X_0$ の上の形式の重さである。
+\item \textbf{$a$ は、源の保型形式の重さにだけ入っている。}高さ $1$ の列の本数は $\kappa_{X,\tau}(1) = a_\tau$（a-place で $a$、ほかで $0$。\lean{columnCount_one}、\lean{firstRowExcess}）で、これは上の鎖の出発点 $X_0$ の上の形式の重さである。
 \end{itemize}
 
 \textbf{二つのパラメータを並べる。}源の空間 $X_0$（階数 $k$、定値）と、目標の空間 $Y_0$（階数 $r$、定値でない）の、素点 $\tau$ でのハリッシュ＝チャンドラ・パラメータは、Lean では次のように定義されている（\lean{paramX}、\lean{targetParameter}。$[n]$ は、$(\frac{n-1}{2}, \frac{n-3}{2}, \dots, \frac{1-n}{2})$）。
@@ -2453,12 +2453,12 @@ $a_\tau$ は、$\lambda^X$ の\textbf{一番上の成分にだけ}足されて�
 \]
 この互い違いの条件は、$\lambda^X$ の一番上の成分を、上からは縛らない。だから、一番上の成分はいくらでも大きくできて、その自由度が $a_\tau$ である、と読める。部分群 $U(X_0) \subset U(Y_0)$ への制限（ベッセル周期。\ref{sec:bessel}）で、どの表現が現れるかを決める分岐則（Gan--Gross--Prasad の型の条件）にあたると思われる。長い行は、目標の保型形式（$Y_0$ の上）の性質ではなく、それを測るために選ぶ源の保型形式（$X_0$ の上）の重さの自由度で、a-place でだけ $a$、ほかで $0$ と選んである（\lean{firstRowExcess}）。だから下界には現れない。互い違いの条件そのものを述べた Lean の宣言は、$\lambda^X$ と $\lambda^Y$ については見つけていない（鎖の先の節点 $(m, m)$ については \lean{gridParam_interlace} がある）。
 
-\textbf{Lean で、$a$ の自由度を保証している主張。}互い違いの条件は Lean に無いが、「$Y_0$ の離散系列と、$X_0$ の重さ $c$ の表現の組について、ベッセル関数がある」という主張がある。源の保型形式から目標の保型形式を作る（ポアンカレ級数。定理 B の側）のに使うのは、これである。
+\textbf{Lean で、$a$ の自由度を保証している主張。}互い違いの条件は Lean に無いが、「$Y_0$ の離散系列と、$X_0$ の重さ $\kappa_X$ の表現の組について、ベッセル関数がある」という主張がある。源の保型形式から目標の保型形式を作る（ポアンカレ級数。定理 B の側）のに使うのは、これである。
 \begin{theorem}[実素点でのベッセル関数がある]\label{thm:besselsystem}
 \leanhead{\lean{besselSystem_spec}、\lean{lowestKTypeIndex_spec}、\lean{stationaryBesselPoint_spec}}{New/Spanning/Unfolding/FillingData.lean:504、New/Spanning/Unfolding/FillingData.lean:276、New/Spanning/Bessel/LargeFunction.lean:471}
 \begin{enumerate}[label=(\alph*)]
-\item データ $D$ の各無限素点 $v$ について、$Y_0$ の形の群 $G_1$ の上のベッセル系（ベッセル関数と、それを切ったものの組。\lean{BesselSystem}）で、型が $(\texttt{paramW}\ v,\ c_v)$ のものがある（\lean{IsDiscreteSeriesBessel}）。すなわち、パラメータ $2\varsigma_v$ の離散系列のベッセル関数で、値が、$U(X_0)$ の、ヤング図形 $c_v$ の表現に入るものである。
-\item その $U(X_0)$ の表現の最高の重さは、一つの添字で $c_v(1) = a_v$、ほかの添字で $0$ である。すなわち、$k$ 次元の空間の $a_v$ 次の対称冪である（a-place で次数 $a$、ほかの素点では自明な表現）。
+\item データ $D$ の各無限素点 $v$ について、$Y_0$ の形の群 $G_1$ の上のベッセル系（ベッセル関数と、それを切ったものの組。\lean{BesselSystem}）で、型が $(\texttt{paramW}\ v,\ \kappa_{X,v})$ のものがある（\lean{IsDiscreteSeriesBessel}）。すなわち、パラメータ $2\varsigma_v$ の離散系列のベッセル関数で、値が、$U(X_0)$ の、ヤング図形 $\kappa_{X,v}$ の表現に入るものである。
+\item その $U(X_0)$ の表現の最高の重さは、一つの添字で $\kappa_{X,v}(1) = a_v$、ほかの添字で $0$ である。すなわち、$k$ 次元の空間の $a_v$ 次の対称冪である（a-place で次数 $a$、ほかの素点では自明な表現）。
 \item (a) の元になる一般の主張：離散系列のパラメータ $l$ が「急」（\lean{IsSteep}：最低の $K$ 型の重さが、$X$ の上で $0$、ほかで $[-3B, -B]$ の中を減っていく）で、$U(X_0)$ の表現の最低の $K$ 型の重さが、最後の座標で $a$、ほかで $0$ なら、長さが $b^{5n}$ 以下の点 $x$ で、ベッセル周期（離散系列の係数と、表現の係数の共役と、指標の積の積分）が、小さくない（単位球の体積が、周期の絶対値の $\beta^{20(r+k)^2}$ 倍以下）ものがある。仮定は、大きさの条件 $3B + a \le b^2$、$8nr \le b$ などと、パラメータの隙間の条件だけである。
 \end{enumerate}
 \end{theorem}
@@ -2505,10 +2505,10 @@ $\#\Phi_a\,a\log N$ は、鎖の最後に $Y_m$ へ制限するときの得で�
 \textbf{「制限による得 $a\log N$」の中身。}鎖の最後に、$X_m$（階数 $n_m$）の上の形式を、$Y_m$（階数 $n_m - 1$）に制限する。この制限の定義に、$N$ のべきが入っている。
 \begin{definition}[$Y_m$ への制限と、分岐の指数]\label{def:restrictY}
 \leanhead{\lean{restrictToY}、\lean{branchExponent}、\lean{columnsY}}{New/UpperBound/Objects/Columns.lean:814、New/Foundation/Objects/Weights.lean:566, 86}
-$X_m$ の上の形式 $\varphi$（重さ $c$）の、$Y_m$ への制限とは、次の三つを続けて行ったものである。
+$X_m$ の上の形式 $\varphi$（重さ $\kappa_X$）の、$Y_m$ への制限とは、次の三つを続けて行ったものである。
 \begin{enumerate}[leftmargin=*,nosep]
 \item 点 $\mathrm{diag}(h, 1)$（$h \in G_f(Y_m)$）での値を取る。
-\item 整数成分の分岐の行列（\lean{branching}）を掛けて、値を $Y_m$ の重さ（\lean{columnsY}）の表現に移す。
+\item 整数成分の分岐の行列（\lean{branching}）を掛けて、値を $Y_m$ の重さ $\kappa_Y$（\lean{columnsY}）の表現に移す。
 \item 数 $\prod_\tau \tau(\bar\pi_N)^{-n_\tau}$ を掛ける。$\pi_N$ は $\pi_N\bar\pi_N = N$ となる $K$ の整数、$n_\tau$ は\textbf{分岐の指数}
 \[
   n_\tau = |\mu(X_m)_\tau| - |\mu(Y_m)_\tau|
@@ -2810,7 +2810,7 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \]
 が成り立つ。ここで
 \begin{itemize}[leftmargin=*,nosep]
-\item $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, c_Y)^{J_\psi, \chi_\psi}$ は、ひねり $\psi$ の下の鎖、$\Theta_\psi^*$ は、その随伴。両辺は、目標の保型形式の空間 $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（定義~\ref{def:targetforms}）の作用素 $\mathcal{T} \to \mathcal{T}$ である。
+\item $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ は、ひねり $\psi$ の下の鎖、$\Theta_\psi^*$ は、その随伴。両辺は、目標の保型形式の空間 $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（定義~\ref{def:targetforms}）の作用素 $\mathcal{T} \to \mathcal{T}$ である。
 \item $R_j(\psi^j)$ は、$j$ 本目の持ち上げについての \textbf{Rallis の内積公式の級数}（\lean{rallisOnGood}）。$R_j(\psi^j) : \mathcal{T} \to \mathcal{T}$ で、球ヘッケ作用素として作用する。
 \item $c_Q$ は、ひねりの法 $Q$ だけで決まる数（\lean{DescentPair.twistFactor}）。$\rho_{ij}(\psi)$ は、$j$ 本目と $i$ 本目の指標の商の、ヘッケ $L$ 値の比の積（\lean{quotientRatio}）。
 \end{itemize}
@@ -3747,19 +3747,19 @@ $S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、
 \toprule
 空間 & 記号 & Lean \\
 \midrule
-源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, c)^{K_X}$ & \lean{SourceForm}。部分空間：\lean{ramifiedSourceForms}（分岐した源の形式）、\lean{integralSourceForms}（整な源の形式） \\
-上の鎖 $X_j$ の上の形式 & $\mathcal{A}(X_j, c)$（レベルを付けたものは $\mathcal{A}(X_j, c)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間には、名前が無い \\
+源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, \kappa_X)^{K_X}$ & \lean{SourceForm}。部分空間：\lean{ramifiedSourceForms}（分岐した源の形式）、\lean{integralSourceForms}（整な源の形式） \\
+上の鎖 $X_j$ の上の形式 & $\mathcal{A}(X_j, \kappa_X)$（レベルを付けたものは $\mathcal{A}(X_j, \kappa_X)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間には、名前が無い \\
 $Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathcal{A}(W_j, \varsigma)^{J_M}$ & \lean{principalForms}（空間を引数に取る） \\
 良い形式、目標の保型形式 & $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$、$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ & \lean{goodForms}、\lean{targetForms}（冪等元 $e_0$ の像） \\
-下の鎖 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, c_Y)^{J_\psi, \chi_\psi}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形 \\
+下の鎖 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形 \\
 補助の持ち上げの行き先 $V_j$ の上の形式 & $\mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}$ & \lean{DescentPair.FormV}（降下のデータ $O$ から、重さ・レベル・指標を読む） \\
-組の持ち上げが住む空間 & $\mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\psi}, \chi_{p,\psi}}$ & 組と $\psi$ から作った降下のデータの \lean{FormV}。元が \lean{CriticalPair.trivialLift} \\
+組の持ち上げが住む空間 & $\mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},\psi}, \chi_{\mathsf{p},\psi}}$ & 組と $\psi$ から作った降下のデータの \lean{FormV}。元が \lean{CriticalPair.trivialLift} \\
 三角形、格子の節点の上の形式 & 節点の空間 $S$ について $\mathcal{A}(S, \cdot)$ & \lean{TriangleForm}、\lean{GridForm}、\lean{gridLevelForms} \\
 比較の作用素の、$V^\circ$ の側 & （形式の空間としては書かれていない） & \lean{FormTuples}：類の上の値の表。$V''$ の側は、関数として書いてある \\
 \bottomrule
 \end{tabular}
 \end{center}
-重さの記号：$c$ は上の鎖のヤング図形（\ref{sec:youngc}）、$\varsigma$ は $Y_0$・$W_j$ の重さ（Lean の \texttt{paramW}）、$\lambda_O$、$K_O$、$\chi_O$ は降下のデータ $O$ から決まる重さ、レベル、指標（定義~\ref{def:descentpair}）、$\lambda_p$ は、組 $p$ の、行一本・長さ $\ell_\tau$ の重さ（定義~\ref{def:pairrow}）、$K_{p,\psi}$、$\chi_{p,\psi}$ は、組とひねりから作った降下のデータのレベルと指標である。レベル $K_X$、$J_M$、$J_\psi$ の中身は、それぞれの節で述べる。
+重さの記号：$\kappa_X$ は上の鎖のヤング図形（\ref{sec:youngc}）、$\kappa_Y$ は下の鎖の最後の $Y_m$ の重さ（\lean{columnsY}）、$\varsigma$ は $Y_0$・$W_j$ の重さ（Lean の \texttt{paramW}）、$\lambda_O$、$K_O$、$\chi_O$ は降下のデータ $O$ から決まる重さ、レベル、指標（定義~\ref{def:descentpair}）、$\lambda_{\mathsf{p}}$ は、組 $\mathsf{p}$ の、行一本・長さ $\ell_\tau$ の重さ（定義~\ref{def:pairrow}）、$K_{\mathsf{p},\psi}$、$\chi_{\mathsf{p},\psi}$ は、組とひねりから作った降下のデータのレベルと指標である。レベル $K_X$、$J_M$、$J_\psi$ の中身は、それぞれの節で述べる。
 
 \textbf{Lean の側の揃い方}（コードを通して調べた結果。\textsf{Lib/Adelic/AutomorphicForms} の定義は本体を読み、$D$ に付く空間は定義を読んだ）。
 \begin{itemize}[leftmargin=*]
@@ -3897,7 +3897,7 @@ Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel
 
 \begin{example}[上界で使う核と持ち上げ]\label{ex:liftkernel}
 \leanhead{\lean{liftKernel}}{New/UpperBound/Objects/Columns.lean:877}
-上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:877}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：ヤング図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\psi^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(c, e_j)$ の $X_j$ の上の保型形式を、重さ $(c, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
+上界の鎖の持ち上げ $X_j \to X_{j+1}$ の核は \texttt{liftKernel ϑ j}（\src{New/UpperBound/Objects/Columns.lean:877}）で、テータ核（例~\ref{ex:thetakernel}）に次のものを入れたもの：ヤング図形 $\kappa = $ \lean{columnCount}、尺度 $c = \bar\pi_M \cdot \mathrm{jetScale}$、ひねり $\psi^{j+1}$ を掛けた二つの指標、レベル \texttt{levelX j}。データの空間は $\mathrm{Hom}(X_j, X_{j+1})$ のヴェイユ表現の空間の有限部分で、使うデータは、整な真空を有限アデールの行列で平行移動したもの（\lean{translateDatum}）。この核とデータによる持ち上げが、重さ $(\kappa_X, e_j)$ の $X_j$ の上の保型形式を、重さ $(\kappa_X, e_{j+1})$ の $X_{j+1}$ の上の保型形式に送る。
 \end{example}
 
 \subsubsection{持ち上げ}\label{sec:lift}
@@ -4092,7 +4092,7 @@ jet の評価は、どれだけ一般の形で述べるかで、三つの段に�
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
 \item \textbf{段 L1（核の行列）}：一般のヤング図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
-\item \textbf{段 L2（Alpöge の証明の核）}：ヤング図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
+\item \textbf{段 L2（Alpöge の証明の核）}：ヤング図形を $\kappa_X$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
 \end{itemize}
 ① と ③ では、名前の付き方がずれている。
 \begin{center}
@@ -4110,14 +4110,14 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:ro
 \begin{itemize}[leftmargin=*]
 \item \textbf{章の切り方はそろっている}：どちらの側も、L0 と L1 がこの章、L2 が \ref{ch:rows} 章（持ち上げ一本ごとの評価）。それを鎖にまとめるのが \ref{ch:upper} 章で、その骨組み（\ref{sec:ubframe}）の段 2 が使うのは、どちらの側も L1 の主張である。
 \item \textbf{ずれているのは名前}：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。
-\item \textbf{評価の書き方も違う}：L1 の ① は、評価をヤング図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、ヤング図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 $c$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
+\item \textbf{評価の書き方も違う}：L1 の ① は、評価をヤング図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、ヤング図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 $\kappa_X$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
 \end{itemize}
 ② と ④ には、この三つの段は無い。
 \begin{itemize}[leftmargin=*]
 \item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
 \item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般のヤング図形についての主張ではない。
 \item ② と ④ は、同じ一つの対象（主な組の、正規化された組の持ち上げ）を、無限素点（ひねらないもののノルム $\|\widehat\varphi_1\|^2$ の、共役の大きさ）と有限素点（ひねったものと試験形式との対 $\langle\Xi, \widehat\varphi_\psi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
-\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ をヤング図形 $c$ に当てる所が \ref{ch:rows} 章にあるのと、同じ切り方である。
+\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ をヤング図形 $\kappa_X$ に当てる所が \ref{ch:rows} 章にあるのと、同じ切り方である。
 \end{itemize}
 
 \subsubsection{四つの評価が、後の章のどこで使われるか}
@@ -4127,7 +4127,7 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:ro
 \toprule
  & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
 \midrule
-① & 一般のヤング図形のテータ核の行列（L1） & 上の鎖の一本の核（ヤング図形 $c$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
+① & 一般のヤング図形のテータ核の行列（L1） & 上の鎖の一本の核（ヤング図形 $\kappa_X$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
 ③′ & 一般のヤング図形のテータ核の行列（L1） & 同じ核 & 上界の段 2（\ref{ub:sec:bridge}） & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
 ② & 正規化された組の持ち上げの、全体のノルム & 主な組の、ひねらない、正規化された組の持ち上げ & \ref{sec:mainpair} の因子 (1)、定理~\ref{br:thm:norm} & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
 ④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & \ref{sec:mainpair} の因子 (4)、定理~\ref{br:thm:test} & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
@@ -4362,38 +4362,38 @@ $F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)
 
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ（定理~\ref{thm:e2} の再掲）]\label{thm:e2goal}
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:363}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $p = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があって、$z \ge 2$ のすべての組 $\mathsf{p} = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
 \begin{enumerate}[label=(\alph*),nosep]
 \item $-4f \le r$。
-\item $p$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
+\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
 \item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,1}, \chi_{p,1}}$ は、$p$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = c(\tau) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
 \end{theorem}
 この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。
 
 \textbf{$c_\sigma$ と $r$ は、式で書ける}（証明の本文を読んだ）。Lean の今の主張は「$c_\sigma$ があって」「$r$ があって」の形だが、証明が差し出すのは、次の二つである。
 \begin{align*}
   c_\sigma &= \log\bigl|\sigma\bigl(|c_P^{\,n}|^2\bigr)\bigr| + \log a_\sigma + c_S, \\
-  r_p &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\mu^\sigma)^{-1}\bigr)\bigr| .
+  r_{\mathsf{p}} &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\mu^\sigma)^{-1}\bigr)\bigr| .
 \end{align*}
 \begin{itemize}[leftmargin=*]
 \item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（系~\ref{thm:e2part3}。式で定義してある）。
 \item $a_\sigma = |l_\sigma|\cdot|l_{\sigma'}|$ は、部品 2 の定数（系~\ref{thm:e2part2}）。$l_\sigma$ は、組の持ち上げの値のガロア共役の定理（定理~\ref{thm:e2conj}）の定数で、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$。
-\item $r_p$ は、組 $p$ のひねらないデータ $X_{p,1}$ の、共役なデータ $X_{p,1}^\sigma$（定義~\ref{def:conjdata}。指標 $\mu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。
-\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{p,1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。ただし、底で選んでいるものは、式にならない（同じ注）ので、$a_\sigma$ と $c_\sigma$ を定義にするのは、今後の課題として保留した。依頼に出したのは、データ（$X^\sigma$）と $r_p$ を名指しする所までである。
+\item $r_{\mathsf{p}}$ は、組 $\mathsf{p}$ のひねらないデータ $X_{\mathsf{p},1}$ の、共役なデータ $X_{\mathsf{p},1}^\sigma$（定義~\ref{def:conjdata}。指標 $\mu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。
+\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{\mathsf{p},1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。ただし、底で選んでいるものは、式にならない（同じ注）ので、$a_\sigma$ と $c_\sigma$ を定義にするのは、今後の課題として保留した。依頼に出したのは、データ（$X^\sigma$）と $r_{\mathsf{p}}$ を名指しする所までである。
 \item \interp $a_\sigma$ の値は、下で選ぶもの（CM のデータなど）によらない。系~\ref{thm:e2part2} の等式の、ほかの三つ（$|\sigma\|A_1\|^2|$、$\Omega^{-J}$、$\|\varphi_{X^\sigma}\|^2 \neq 0$）が、選び方によらないからである。$l_\sigma$ と $l_{\sigma'}$ のそれぞれは、選び方による。
 \end{itemize}
 
 \subsubsection{証明の三つの部品}
 
-定理~\ref{thm:e2goal} の証明は、次の三つを合わせる：定義からすぐ出る式が一つ（部品 1）と、定理が二つ（部品 2、部品 3）である（同じファイル \src{New/OneLift/HeckeValues/AlgebraicPartSize.lean}）。$p = (\nu, z)$ を組（$z \ge 2$）、$n = 2z$、$J = |\ell| = \sum_\tau\ell_\tau$ を行の長さの和とする。組の持ち上げ $\varphi_\psi$ に、微分の尺度だけを掛けたものを
+定理~\ref{thm:e2goal} の証明は、次の三つを合わせる：定義からすぐ出る式が一つ（部品 1）と、定理が二つ（部品 2、部品 3）である（同じファイル \src{New/OneLift/HeckeValues/AlgebraicPartSize.lean}）。$\mathsf{p} = (\nu, z)$ を組（$z \ge 2$）、$n = 2z$、$J = |\ell| = \sum_\tau\ell_\tau$ を行の長さの和とする。組の持ち上げ $\varphi_\psi$ に、微分の尺度だけを掛けたものを
 \[
   A_\psi \;=\; \mathrm{jetScale}^{\,J}\cdot\varphi_\psi
 \]
 と書く。
 
-\textbf{部品 1：正規化を外す式。}すべての組 $p$（$z \ge 2$）と、すべての穏やかな指標 $\psi$ について
+\textbf{部品 1：正規化を外す式。}すべての組 $\mathsf{p}$（$z \ge 2$）と、すべての穏やかな指標 $\psi$ について
 \begin{equation}\label{eq:e2part1}
   \|\widehat\varphi_\psi\|^2 \;=\; \bigl|c_P^{\,n}\bigr|^2\cdot M^{J}\cdot\langle A_\psi, A_\psi\rangle .
 \end{equation}
@@ -4450,7 +4450,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねり
 
 \begin{theorem}[内積のガロア共役]\label{thm:e2inner}
 \leanhead{\lean{LevelPlaces.map_inner_self_eq}、\lean{Parameters.starConjugateEmbedding}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:658、New/OneLift/HeckeValues/AlgebraicPartSize.lean:180}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ とする。$(t, l, u)$、$(t', l', u')$ を、定理~\ref{thm:e2conj} の、$\sigma$ と $\sigma'$ についての定数とする（素点の集合は、ひねらない組のもの）。すべての組 $p$（$z \ge 2$）について、$X = X_{p,1}$、$A_1 = \mathrm{jetScale}^{J}\cdot\varphi_X$ とすると
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ とする。$(t, l, u)$、$(t', l', u')$ を、定理~\ref{thm:e2conj} の、$\sigma$ と $\sigma'$ についての定数とする（素点の集合は、ひねらない組のもの）。すべての組 $\mathsf{p}$（$z \ge 2$）について、$X = X_{\mathsf{p},1}$、$A_1 = \mathrm{jetScale}^{J}\cdot\varphi_X$ とすると
 \[
   \sigma\langle A_1, A_1\rangle \;=\; \overline{t'^{\,J}\,l'\,\chi_{X^\sigma}(u')}\cdot t^{\,J}\,l\,\chi_{X^\sigma}(u)\cdot\langle\varphi_{X^\sigma}, \varphi_{X^\sigma}\rangle .
 \]
@@ -4464,7 +4464,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役}
 
 \begin{corollary}[部品 2：ノルムの二乗のガロア共役]\label{thm:e2part2}
 \leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224}
-定理~\ref{thm:e2inner} の記号で、$a_\sigma = |l|\cdot|l'| > 0$ とおく。すべての組 $p$（$z \ge 2$）について
+定理~\ref{thm:e2inner} の記号で、$a_\sigma = |l|\cdot|l'| > 0$ とおく。すべての組 $\mathsf{p}$（$z \ge 2$）について
 \[
   \bigl|\sigma\bigl(\|A_1\|^2\bigr)\bigr| \;=\; \Omega^{-J}\cdot a_\sigma\cdot\|\varphi_{X^\sigma}\|^2 .
 \]
@@ -4497,7 +4497,7 @@ $k \ge 2$ を整数、$n = 2k$ とする。持ち上げのデータ（\lean{LVal
 \end{itemize}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{組に当てると。}組 $p = (\nu, z)$ と穏やかな指標 $\psi$ から作ったデータでは、$k = z$、$\mu = \nu\psi$、$\varphi = \varphi_\psi$ である（定義~\ref{def:pairdata}）。だから、$\|\varphi_\psi\|^2$ は、$\psi$ によらない因子と、$L^{S_0 \cup Q}(z, (\nu\psi)^{-1})\cdot N(Q)^{2z-1}$ の積である。定理~\ref{thm:normL}（正規化された組の持ち上げのノルムは、$L$ 値）は、これに、正規化の定数を掛けたものである。
+\item \textbf{組に当てると。}組 $\mathsf{p} = (\nu, z)$ と穏やかな指標 $\psi$ から作ったデータでは、$k = z$、$\mu = \nu\psi$、$\varphi = \varphi_\psi$ である（定義~\ref{def:pairdata}）。だから、$\|\varphi_\psi\|^2$ は、$\psi$ によらない因子と、$L^{S_0 \cup Q}(z, (\nu\psi)^{-1})\cdot N(Q)^{2z-1}$ の積である。定理~\ref{thm:normL}（正規化された組の持ち上げのノルムは、$L$ 値）は、これに、正規化の定数を掛けたものである。
 \item \textbf{一般の層の定理である。}主張は、データ $D$ を使わない、一般の CM 体の上のデータについてのもので、組からでなく直接作ったデータ（ガロア共役なデータ）にも使う（\ref{sec:pairliftwhere}）。行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。
 \item \textbf{$\log j!$ は、フック数から来る。}フック数は、最高ウェイトの多項式の、フォック模型での自分自身との対である（\lean{hookNumber_eq_prod_factorial}）。
 \item \textbf{証明の形}（Lean の証明の骨組みによる）：組の持ち上げは、定数関数 $1$ のテータ持ち上げ $\Theta(1)$ の $\prod_{w \in S_0}(q_w - 1)$ 倍である（\lean{trivialLift_eq_smul_thetaLift}）。$\Theta(1)$ のノルムは、二重化による内積公式で、局所の量の積になる（\lean{inner_thetaLift_constForm_self}）。階数 $1$ では、局所の和が、$L$ 値をオイラー積で割ったものになる（下の注）。
@@ -4538,7 +4538,7 @@ $K = E$（$[E : \mathbb{Q}] = 2f$）、$\sigma = 2$ とすると、右辺は $4f
 \item $c_S$ は、行の長さにも指標にもよらない。$r$ は、Lean では式で定義してある（\lean{trivialLiftLogError}）。
 \end{itemize}
 
-\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\psi = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2（系~\ref{thm:e2part2}）で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a_\sigma\,\|\varphi_Y\|^2$（$Y = X_{p,1}^\sigma$）、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a_\sigma + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
+\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\psi = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2（系~\ref{thm:e2part2}）で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a_\sigma\,\|\varphi_Y\|^2$（$Y = X_{\mathsf{p},1}^\sigma$）、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a_\sigma + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
 
 \begin{remark}[使っている既知の結果（注釈による）]\leavevmode
 \begin{itemize}[leftmargin=*]
@@ -4966,7 +4966,7 @@ $\ell : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \item \textbf{Lean には、同じ内容の定理が二つある。}$t$ を上の式で置いた形（\lean{sharpnessVacuumScale_spec}。点 $y$ を引数に取る）と、「$t$ があって」の形（\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}。前者に、点 $y$ を一つ入れただけ）。使う側は、前者を直接使う。後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。
 \item \textbf{「あって」で残るのは、三つ。}点 $y$（$c_0 \ne 0$ となる点。どれでもよい）、指数 $\gamma$、類 $y_0$。$\gamma$ と $y_0$ は、$p$ と $\iota_p$ ごとに変わる。「付値の最小は、どれかの項で達成される」という形の主張なので、どの項かは、式では与えられない。証明の中では、$y_0$ は、有限個の類の中で付値が最小のもの（\lean{indicatorDatumMaximizer}）、$\gamma$ は、定理~\ref{e4:thm:curve} が渡す $12$ 個の指数を並べたもの（\lean{copyExponent}）である。
 \item \textbf{階乗。}$\prod_\tau \ell_\tau!\cdot\mathrm{coeff}_\gamma$ は、テイラー係数に階乗を掛けたもので、jet の自然数倍である（$\gamma!$ ではなく $\prod_\tau \ell_\tau!$ を掛けているので）。③ が「jet は、階乗の分だけ割り切れる」と言うのに対し、この定理は「それ以上は割り切れない」と言う。
-\item \textbf{使う所。}下界の中で、主な組のひねった持ち上げと、試験形式の対の付値を、上から抑えるのに使う（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}。$\ell_\tau = c(\tau) - z$ として使う。\ref{sec:mainpair}）。
+\item \textbf{使う所。}下界の中で、主な組のひねった持ち上げと、試験形式の対の付値を、上から抑えるのに使う（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}。$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ として使う。\ref{sec:mainpair}）。
 \end{itemize}
 
 \subsubsection{証明の方針}
@@ -5357,9 +5357,9 @@ $E$ を、データ $D$ の CM 体、$U(1)$ を、$E$ のノルム $1$ の元の
 各 $\iota$（素数 $l$）に $m$ 重のひねり $\psi_\iota$（モジュラス $Q_\iota$）を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
 \begin{enumerate}[label=(\roman*)]
 \item \textbf{素数と素}：すべての $\iota$ で、$N(Q_\iota)$ は $l$ と素。
-\item \textbf{$L$ 値の比が小さい}：$1 \le j \le m$、分岐した組 $p = (\nu, z)$（定義~\ref{def:pair}）、符号 $s = \pm 1$ のすべてについて、族
+\item \textbf{$L$ 値の比が小さい}：$1 \le j \le m$、分岐した組 $\mathsf{p} = (\nu, z)$（定義~\ref{def:pair}）、符号 $s = \pm 1$ のすべてについて、族
 \[
-  \iota \;\longmapsto\; \mathrm{ratio}_p\bigl(\psi_\iota^{\,sj}\bigr)^{-1}
+  \iota \;\longmapsto\; \mathrm{ratio}_{\mathsf{p}}\bigl(\psi_\iota^{\,sj}\bigr)^{-1}
   = \frac{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}{\bigl|L^{S_0 \cup Q_\iota}\bigl(z, (\nu\psi_\iota^{\,sj})^{-1}\bigr)\bigr|}
 \]
 の高さ（定義~\ref{def:height}）が $x_1$ 以下。
@@ -5378,7 +5378,7 @@ $E$ を、データ $D$ の CM 体、$U(1)$ を、$E$ のノルム $1$ の元の
     \bigl|\iota(\det\Lambda)\bigr|_l \;\ge\; \exp\bigl(-\dim Z\cdot r\cdot\gamma_l\bigr)
   \]
   を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について $\Lambda(\mathrm{pr}\,y)$ が $\iota$ で整となるものがある（\lean{ClearsProjection}）。
-  \item $j$ 本目の持ち上げの主な組 $p$ と、$l$ での試験形式 $\Xi$、$\Xi'$ のすべてについて、$\mathrm{pr}$ を直線 $\mathbb{C}\varphi_\psi$ への直交射影として
+  \item $j$ 本目の持ち上げの主な組 $\mathsf{p}$ と、$l$ での試験形式 $\Xi$、$\Xi'$ のすべてについて、$\mathrm{pr}$ を直線 $\mathbb{C}\varphi_\psi$ への直交射影として
   \[
     \bigl|\iota\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle\bigr|_l \;\le\; \exp(\gamma_l) .
   \]
@@ -5421,9 +5421,9 @@ $e'_\ell$ は、ひねりの分岐、セルマー群の長さ、$L$ 値の比の
 $D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ を同型とする。$m$ 重のひねり $\psi_0$ で、次の三つを満たすものがある。$1 \le j \le m$ について $\psi = \psi_0^{\,j}$ と書く。
 \begin{enumerate}[label=(\roman*)]
 \item $N(Q_{\psi_0})$ は $\ell$ と素。
-\item すべての $j$、分岐した組 $p = (\nu, z)$、符号 $s = \pm 1$ について
+\item すべての $j$、分岐した組 $\mathsf{p} = (\nu, z)$、符号 $s = \pm 1$ について
 \[
-  \bigl|\iota\bigl(\mathrm{ratio}_p(\psi^s)^{-1}\bigr)\bigr|_\ell \;\le\; \ell^{\,e'_\ell} .
+  \bigl|\iota\bigl(\mathrm{ratio}_{\mathsf{p}}(\psi^s)^{-1}\bigr)\bigr|_\ell \;\le\; \ell^{\,e'_\ell} .
 \]
 \item すべての $j$ について、$\psi$ は、$j$ 本目の持ち上げの分母の条件（定義~\ref{def:regular} (iii) の (a)(b)。\lean{HasDenominatorsLe}）を、上界
 \[
@@ -5504,7 +5504,7 @@ $O$ を降下のデータ（定義~\ref{def:descentpair}。階数 $r$ の空間 
 $\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とする。
 \begin{enumerate}[label=(\alph*)]
 \item $q$ を、$W_m$ の上の $0$ でない良い形式に現れるヘッケ固有値の組、$1 \le j \le m$ とする。このとき、$j$ 本目の降下のデータ（ひねり無し）と $q$ の主成分 $R$（階数 $r$）がある。
-\item 主な組 $p$（$j$ についての）のそれぞれに、組の持ち上げの降下のデータと、自明な固有値の組の主成分 $R_1$（階数 $1$）がある。こちらは、定義で与えられる（\lean{mainPairSummandRep}）。
+\item 主な組 $\mathsf{p}$（$j$ についての）のそれぞれに、組の持ち上げの降下のデータと、自明な固有値の組の主成分 $R_1$（階数 $1$）がある。こちらは、定義で与えられる（\lean{mainPairSummandRep}）。
 \item 持ち上げの空間 $\mathrm{im}\,\Theta_{j,\psi}$ は、「ラベルの組を持ち、$W_m$ の上の良い形式に現れる固有値の組 $q$ の持ち上げのヘッケ多項式を持つ」形式で張られる。
 \end{enumerate}
 \end{theorem}
@@ -5518,7 +5518,7 @@ $\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とし、$R_
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{法が補助的で、分岐が浅い}（\lean{IsAuxTwist}）：$Q_\psi$ の素点はノルムが素数で、$\ell\,p_0\,p_1\,N$ の上の素点とその共役を避け、互いに共役でない。$\psi_{\mathrm{Gal}}$ は $U(1)$ から来る。$Q_\psi$ の素点での、穏やかな惰性の生成元 $\sigma$ について、$v_\ell(\psi_{\mathrm{Gal}}(\sigma) - 1)$ の和は $e'_\ell$ 以下。
 \item \textbf{セルマー群が短い}（\lean{HasDivisibleSelmerLengthLe}）：与えた表現のそれぞれについて、ひねった表現 $\psi_{\mathrm{Gal}}\,R$ の格子の、結晶的なセルマー群（係数は $\mathrm{Frac}(O)/O$。十分大きい係数環 $O$ のすべてで）の長さは、$e'_\ell$ 以下。
-\item \textbf{$L$ 値の比が小さくなりすぎない}：分岐した組 $p = (\nu, z)$ と符号 $s$ のすべてについて、$\bigl|\iota\bigl(\mathrm{ratio}_p(\psi^s)^{-1}\bigr)\bigr|_\ell \le \ell^{\,e'_\ell}$。
+\item \textbf{$L$ 値の比が小さくなりすぎない}：分岐した組 $\mathsf{p} = (\nu, z)$ と符号 $s$ のすべてについて、$\bigl|\iota\bigl(\mathrm{ratio}_{\mathsf{p}}(\psi^s)^{-1}\bigr)\bigr|_\ell \le \ell^{\,e'_\ell}$。
 \end{enumerate}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
@@ -5542,7 +5542,7 @@ $\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$、$\psi$ を
 \]
 を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について、$\Lambda(\mathrm{pr}_Z\,y)$ が $\iota$ で整となるものがある（\lean{DenominatorLe}）。
 
-主な組 $p$ については、同じ仮定（主成分は $R_1$）のもとで、直線 $\mathbb{C}\varphi_\psi$（組の持ち上げの張る直線）について、同じ結論が成り立つ。
+主な組 $\mathsf{p}$ については、同じ仮定（主成分は $R_1$）のもとで、直線 $\mathbb{C}\varphi_\psi$（組の持ち上げの張る直線）について、同じ結論が成り立つ。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item 二つの場合（持ち上げの空間、主な組の直線）は、どちらも一つの一般の定理（\lean{denominatorLe_clearingBound}）から出る。その定理は、「持ち上げの生成元で張られる空間」について述べてある。
@@ -5666,11 +5666,11 @@ $p$ は素数。
 
 $\Phi$ は $E$ の無限素点の集合（$\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times$ と同一視される群）。$\Phi_a \subset \Phi$ は a-place の集合（類が $1 \bmod q_0$）。重さ $w(\tau)$（\lean{weight}）は b-place で $b = a/x$、それ以外で $a/x_1$。$S \subset \Phi$ は無限素点の有限集合（目印を付けて長い行を除く素点。普通の素数では $S = \emptyset$）。
 
-ヤング図形 $c$ は定義~\ref{def:columncount}。ヤング図形を高さ $N$ 未満で読み、次の数を使う（\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}、\lean{boxes}）：
+ヤング図形 $\kappa_X$ は定義~\ref{def:columncount}。ヤング図形を高さ $N$ 未満で読み、次の数を使う（\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}、\lean{boxes}）：
 \[
-  a_\tau = c_\tau(1),\qquad a'_\tau = \sum_{\substack{h < N\\ h \ne 1}} c_\tau(h),\qquad l_\tau = \sum_{\substack{h < N\\ h \ne 1}} h\,c_\tau(h),\qquad B(c) = \sum_\tau\sum_{h<N} h\,c_\tau(h).
+  a_\tau = \kappa_{X,\tau}(1),\qquad a'_\tau = \sum_{\substack{h < N\\ h \ne 1}} \kappa_{X,\tau}(h),\qquad l_\tau = \sum_{\substack{h < N\\ h \ne 1}} h\,\kappa_{X,\tau}(h),\qquad B(\kappa_X) = \sum_\tau\sum_{h<N} h\,\kappa_{X,\tau}(h).
 \]
-$a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の数、$B$ は箱の総数。$S$ の素点の長い行を除いたヤング図形を $c^S$ と書く（\lean{eraseHeightOne}：$c^S_\tau(1) = 0$（$\tau\in S$）、ほかは $c$ と同じ）。
+$a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の数、$B$ は箱の総数。$S$ の素点の長い行を除いたヤング図形を $\kappa_X^S$ と書く（\lean{eraseHeightOne}：$\kappa^S_{X,\tau}(1) = 0$（$\tau\in S$）、ほかは $\kappa_X$ と同じ）。
 
 \subsection{段 0・段 1：対象は一つ。jet の積の和に展開する}
 
@@ -5685,7 +5685,7 @@ $a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の�
   \sum_{c_0, \dots, c_{m-1}}\ \sum_x \Psi(x)\cdot
   \underbrace{\mathrm{jetMap}_{m-1}(\cdots)\circ\cdots\circ\mathrm{jetMap}_0(\cdots)}_{m \text{ 個の行列の積}}\,\bigl(\varphi(g_{c_0})\bigr).
 \]
-行列 $\mathrm{jetMap}_j(\cdots)$ の成分は、整な真空を平行移動したデータのテータ関数の、ヤング図形 $c$ に沿ったシューア jet（例~\ref{ex:thetakernel}、例~\ref{ex:liftkernel}）。つまり、\textbf{評価したい値は、$\varphi$ の値を係数とする、jet の $m$ 個の積の有限和}である。ここまでは等式で、二つの側で同じ。
+行列 $\mathrm{jetMap}_j(\cdots)$ の成分は、整な真空を平行移動したデータのテータ関数の、ヤング図形 $\kappa_X$ に沿ったシューア jet（例~\ref{ex:thetakernel}、例~\ref{ex:liftkernel}）。つまり、\textbf{評価したい値は、$\varphi$ の値を係数とする、jet の $m$ 個の積の有限和}である。ここまでは等式で、二つの側で同じ。
 
 \subsection{段 2：一本の核を測る（\ref{ch:rows} 章の定理）}\label{ub:sec:bridge1}\label{ub:sec:bridge}
 
@@ -5697,7 +5697,7 @@ $a'_\tau$ は低い列（高さ $1$ 以外）の数、$l_\tau$ はその箱の�
   \mathrm{chainSize} = m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\Bigr)
 \]
 （定理~\ref{thm:sumrowsize}）。$\#\Phi_a\,s_\infty(a)$ が長い行、$k\sum_\tau s_\infty(w(\tau))$ が短い行の大きさである。
-\item \textbf{整除性の側}（\ref{sec:perliftdiv}）：分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた持ち上げ $X_j \to X_{j+1}$ は、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（定理~\ref{thm:oneliftdiv}。③′ を当てたもの。$\mathrm{divisibilityBound}$ は定義~\ref{ub:def:divb}、予測される整除性 $D_p(c, N)$ は定義~\ref{ub:def:D}）。この下界を、重さの言葉に直すのが、定理「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{sec:fourclaims} の主張 3）である：
+\item \textbf{整除性の側}（\ref{sec:perliftdiv}）：分解しない素数 $p$ で、レベル $1$ の標準データを核に入れた持ち上げ $X_j \to X_{j+1}$ は、$p$ 進のゲージを高々 $p^{-\mathrm{divisibilityBound}(p, j, \emptyset)}$ 倍にする（定理~\ref{thm:oneliftdiv}。③′ を当てたもの。$\mathrm{divisibilityBound}$ は定義~\ref{ub:def:divb}、予測される整除性 $D_p(\kappa_X, N)$ は定義~\ref{ub:def:D}）。この下界を、重さの言葉に直すのが、定理「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{sec:fourclaims} の主張 3）である：
 \[
   \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{fa(\log b)^2}{mp} .
 \]
@@ -5867,28 +5867,36 @@ $m$ 本の合計 & 長い行（a-place $\tau$ ごと） & 短い行（素点 $\t
 
 \begin{theorem}[C：整な保型形式の族は、短すぎない（再掲）]\label{thm:Cgoal}
 \leanhead{\lean{integral_forms_long}}{New/Determinant/Twist/LongForms.lean:212}
-$y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,d$（$d$ は目標の保型形式の空間の次元）とし、目標の格子の中で、指数が $\delta$ 以下、余体積が $c$ 以下とする。このとき
+$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ を目標の保型形式の空間（定義~\ref{def:targetforms}）、$d_T = \dim\mathcal{T}$ とし、$\mathsf{L}_{\mathcal{T}}$ を目標の格子（定義~\ref{def:target}）とする：空間 $\mathcal{T}$ と、$m$ 重のひねり $\psi$ ごとの持ち上げ（下の鎖）
 \[
-  c + 2\delta \;\ge\; d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
+  \Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}
+\]
+の族である。$y_1, \dots, y_n \in \mathcal{T}$ を一次独立とし、$n \ge (1 - 4/b^2)\,d_T$ とする。$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数が $\delta$ 以下、余体積が $c$ 以下なら
+\[
+  c + 2\delta \;\ge\; d_T\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
 \]
 \end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean との対応}（主張を読んだ）：$\mathcal{T}$ は \lean{targetForms}、$d_T$ は \lean{targetDim}、$\mathsf{L}_{\mathcal{T}}$ は \lean{targetLattice}、「指数が $\delta$ 以下」は \lean{TwistedLattice.IndexLe}、「余体積が $c$ 以下」は \lean{TwistedLattice.CovolumeLe}。持ち上げの行き先は、$Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の形式の空間（\lean{LevelForm}）。
+\item \textbf{指数と余体積は、まだ言葉で書いてある。}Lean では、どちらも「$\cdots$ 以下」という命題として定義されていて、数を返す定義は無い。記号を導入して不等式で書くかどうかは、中身を見てから決める（保留）。
+\end{itemize}
 定理 C の議論は、高さ（定義~\ref{def:height}）の言葉で進む。
 
 \subsection{証明の形：積公式と、素数ごとのひねり}\label{sec:lbframe}
 
-\textbf{何を測るか。}登場するものを、先に並べる。$V$ は目標の保型形式の空間（$Y_0$ の上）、$\Theta_\psi : V \to H_\psi$ はひねり $\psi$ の格子の持ち上げ（下の鎖。定義~\ref{def:target}）、$H_\psi$ はその行き先の内積空間（$Y_m$ の上の保型形式の空間）である。
+\textbf{何を測るか。}登場するものを、先に並べる。$\mathcal{T}$ は目標の保型形式の空間、$\Theta_\psi : \mathcal{T} \to H_\psi$ はひねり $\psi$ の持ち上げ（下の鎖）、$H_\psi = \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ はその行き先の内積空間である。
 \begin{itemize}[leftmargin=*]
-\item \textbf{グラム行列式 $\mathrm{Gram}(\psi)$}：$V$ の基底 $v_1, \dots, v_d$ を一つ決めたとき、持ち上げた先のベクトルの内積を並べた行列の行列式
+\item \textbf{グラム行列式 $\mathrm{Gram}(\psi)$}：$\mathcal{T}$ の基底 $v_1, \dots, v_{d_T}$ を一つ決めたとき、持ち上げた先のベクトルの内積を並べた行列の行列式
 \[
   \mathrm{Gram}(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)_{i,k}.
 \]
-内積は、行き先 $H_\psi$ の内積（保型形式のペテルソン内積の有限版）である。基底は、族 $y_1, \dots, y_n$ に補助の保型形式 $z_1, \dots, z_{n'}$ を足したものを取る（$n + n' = d$）。
-\item \textbf{体積 $Z(\psi)$}：$Z(\psi) = \det(\Theta_\psi^*\Theta_\psi)$（\lean{volume}、\lean{chainDeterminant}）。$V$ の正規直交基底を持ち上げたもののグラム行列式で、線形写像 $\Theta_\psi$ が体積を何倍にするか（の二乗）を表す。基底によらない、持ち上げだけで決まる数である。
+内積は、行き先 $H_\psi$ の内積（保型形式のペテルソン内積の有限版）である。基底は、族 $y_1, \dots, y_n$ に補助の保型形式 $z_1, \dots, z_{n'}$ を足したものを取る（$n + n' = d_T$）。
+\item \textbf{体積 $Z(\psi)$}：$Z(\psi) = \det(\Theta_\psi^*\Theta_\psi)$（\lean{volume}、\lean{chainDeterminant}）。$\mathcal{T}$ の正規直交基底を持ち上げたもののグラム行列式で、線形写像 $\Theta_\psi$ が体積を何倍にするか（の二乗）を表す。基底によらない、持ち上げだけで決まる数である。
 \item \textbf{二つの関係}：どの $\psi$ でも
 \begin{equation}\label{eq:gramZ}
-  \mathrm{Gram}(\psi) = Z(\psi)\cdot G_V,
+  \mathrm{Gram}(\psi) = Z(\psi)\cdot G_{\mathcal{T}},
 \end{equation}
-ここで $G_V$ は、基底 $v_i$ の $V$ の中でのグラム行列式で、$\psi$ によらない（\lean{det_gram_comp}）。
+ここで $G_{\mathcal{T}}$ は、基底 $v_i$ の $\mathcal{T}$ の中でのグラム行列式で、$\psi$ によらない（\lean{det_gram_comp}）。
 \end{itemize}
 
 \textbf{測りたいのは、ひねらないグラム行列式 $\mathrm{Gram}(1)$ の、無限素点での大きさである。}族 $y$ の余体積が $c$ 以下とは、$y$ の部分の $\mathrm{Gram}(1)$ の、すべての共役の絶対値が $e^c$ 以下、ということだった（定義~\ref{def:covol}）。定理 C は $c$ を下から抑える主張なので、「$\mathrm{Gram}(1)$ は、無限素点で小さくなれない」と言えばよい。
@@ -5911,7 +5919,7 @@ $y_1, \dots, y_n$ を一次独立な目標の保型形式、$n \ge (1 - 4/b^2)\,
 
 \begin{lemma}[素数ごとのひねり]\label{lem:covol}
 \leanhead{\lean{covolume_add_index_nonneg}}{New/Reduction/Lattices/TwistedLattice.lean:477}
-$L$ をひねり付きの格子とし、どの持ち上げ $\Theta_\psi$ も単射とする。$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\psi_\iota$ を $\iota$ の素数で許されるひねりとする。（Lean では、一般の有限次元の空間 $V$ の上のひねり付きの格子についての補題である。ここでは $V$ は目標の保型形式の空間。）次の (a)〜(d) を仮定する。
+$L$ をひねり付きの格子とし、どの持ち上げ $\Theta_\psi$ も単射とする。$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\psi_\iota$ を $\iota$ の素数で許されるひねりとする。（Lean では、一般の有限次元の空間 $V$ の上のひねり付きの格子についての補題である。ここでは $V = \mathcal{T}$、$L = \mathsf{L}_{\mathcal{T}}$。）次の (a)〜(d) を仮定する。
 \begin{enumerate}[label=(\alph*),nosep]
   \item 族 $y$ の余体積が $c$ 以下、指数が $\delta$ 以下。
   \item $0$ でない数 $\gamma(\psi)$ があって、$\gamma(\psi)\Theta_\psi z_i$ は、$\psi$ が許される素数の上のすべての $\iota$ で整。
@@ -6118,16 +6126,16 @@ $\Lambda_j$ の比は、$k/2$ 個の主な組の $L$ 値の比の二乗と、分
 \subsubsection{主な組の $L$ 値の比：四つの因子}\label{sec:mainpair}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{組 $p = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組は重さ $c(\tau)$ を持ち、行の長さ $\ell_\tau = c(\tau) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。長い行（長さ $a$）は現れない。
+\item \textbf{組 $\mathsf{p} = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組の指標 $\nu$ は重さ $\mathrm{wt}_\tau(\nu)$ を持ち、行の長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。長い行（長さ $a$）は現れない。
 \item \textbf{正規化された組の持ち上げ $\widehat\varphi_\psi$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\psi$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\psi$ ごとに一つある。$\widehat\varphi_1$ はひねらないもの（$\psi = 1$）、$\widehat\varphi_\psi$ はひねったものである。両側が定値なので、$\widehat\varphi_\psi$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
-\item \textbf{$L$ 値の比} $\mathrm{ratio}_p(\psi) = |L(z, (\nu\psi)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
+\item \textbf{$L$ 値の比} $\mathrm{ratio}_{\mathsf{p}}(\psi) = |L(z, (\nu\psi)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
 \end{itemize}
 
 \begin{lemma}[主な組の比]\label{lem:mainpair}
 \leanhead{\lean{heightLe_inv_ratio}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:914}
-$\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組とする。$\iota$ ごとに一つの数を与える族
+$\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な組とする。$\iota$ ごとに一つの数を与える族
 \[
-  \iota \;\longmapsto\; \mathrm{ratio}_p(\psi_\iota^{\,j})^{-1} = \frac{|L(z, \nu^{-1})|}{|L(z, (\nu\psi_\iota^{\,j})^{-1})|}
+  \iota \;\longmapsto\; \mathrm{ratio}_{\mathsf{p}}(\psi_\iota^{\,j})^{-1} = \frac{|L(z, \nu^{-1})|}{|L(z, (\nu\psi_\iota^{\,j})^{-1})|}
 \]
 の高さは
 \[
@@ -6142,7 +6150,7 @@ $\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le
 \begin{enumerate}[leftmargin=*]
 \item \textbf{$L$ 値は、持ち上げのノルムの二乗である}（Rallis の内積公式。\lean{ratio_eq_algPart_div}）：$n = 2z$ として
 \[
-  \mathrm{ratio}_p(\psi)^{-1} = N(Q)^{\,n-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi_\psi\|^2} .
+  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1} = N(Q)^{\,n-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi_\psi\|^2} .
 \]
 $N(Q)$ は、ひねり $\psi$ のモジュラスのノルム（自然数）である。
 \item \textbf{$1/\|\widehat\varphi_\psi\|^2$ を、試験形式との対で書く}（線形代数の恒等式）：どのベクトル $\Xi$、$\Xi'$ についても、$\mathrm{pr}$ を直線 $\mathbb{C}\widehat\varphi_\psi$ への直交射影として
@@ -6155,10 +6163,10 @@ $\|\widehat\varphi_\psi\|^2$ そのものの $\iota$ 進の大きさは直接は
 \end{enumerate}
 二つを合わせ、あとで使う数 $\rho$ を $\rho^{-2}\cdot\rho^2 = 1$ の形で挟むと
 \[
-  \mathrm{ratio}_p(\psi)^{-1}
+  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1}
   = N(Q)^{\,n-1}\cdot\underbrace{\|\widehat\varphi_1\|^2}_{(1)}\cdot\underbrace{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{(2)}\cdot\underbrace{\rho^{-2}}_{(3)}\cdot\underbrace{\frac{\rho^2}{\langle\Xi, \widehat\varphi_\psi\rangle\langle\widehat\varphi_\psi, \Xi'\rangle}}_{(4)} .
 \]
-$\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ 値の比 $\mathrm{ratio}_{q_2}(\psi)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi_\psi\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q)^{n-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
+$\rho$ は、別の組 $\mathsf{q}_2$（空の行を持つ、分岐した組）の $L$ 値の比 $\mathrm{ratio}_{\mathsf{q}_2}(\psi)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi_\psi\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q)^{n-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
 
 \begin{center}
 \small
@@ -6166,7 +6174,7 @@ $\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ �
 \toprule
 因子 & 高さの上界 & 掛ける数 $H$ & 何から \\
 \midrule
-(1) $\|\widehat\varphi_1\|^2$ & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & $A_q/\|\widehat\varphi_1\|^2$ & ひねらない、正規化された組の持ち上げは\textbf{大きい}（②）。定理~\ref{br:thm:norm} \\
+(1) $\|\widehat\varphi_1\|^2$ & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & $A_{\mathsf{q}}/\|\widehat\varphi_1\|^2$ & ひねらない、正規化された組の持ち上げは\textbf{大きい}（②）。定理~\ref{br:thm:norm} \\
 (2) $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$ & $\mathrm{budget}$ & $1$ & 射影の分母が小さい。合同が少ない（良いひねり） \\
 (3) $\rho^{-2}$ & $2x_1$ & （良いひねりの条件） & 分岐した組の比が小さい（良いひねり） \\
 (4) $\rho^2/(\langle\Xi, \widehat\varphi_\psi\rangle\langle\widehat\varphi_\psi, \Xi'\rangle)$ & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $c_0\bar c_0$ & 対は、予測\textbf{より多くは割り切れない}（④）。定理~\ref{br:thm:test} \\
@@ -6193,39 +6201,39 @@ $\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ �
 
 \begin{theorem}[ひねらない、正規化された組の持ち上げのノルムの高さ]\label{br:thm:norm}
 \leanhead{\lean{heightLe_norm_trivialLift_sq}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:504}
-$1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$\widehat\varphi_1$ を、$\nu$ の、ひねらない、正規化された組の持ち上げ（$U(2z)$ の上の保型形式）とする。$\iota$ によらない定数の族 $\iota \mapsto \|\widehat\varphi_1\|^2$ の高さは
+$1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$\widehat\varphi_1$ を、$\nu$ の、ひねらない、正規化された組の持ち上げ（$U(2z)$ の上の保型形式）とする。$\iota$ によらない定数の族 $\iota \mapsto \|\widehat\varphi_1\|^2$ の高さは
 \[
   \mathrm{budget} - \sum_{\tau \in \Phi} s_\infty\bigl(w(\tau)\bigr),\qquad s_\infty(i) = \log i! + i\log(M/\Omega)
 \]
 以下である。
 \end{theorem}
 \begin{proof}[証明の形（Lean の証明を読んだ）]
-同じ階数 $2z$ の、空の行を持つ組 $q$ を取り、その持ち上げを $\widehat\varphi_q$ とする。$n_q$ を自然数（\lean{chosenGroupOrder} $\times$ \lean{denomBound}${}^2$）として $A_q = n_q\|\widehat\varphi_q\|^2$ と置く（\lean{integralAlgebraicPart}）。掛ける数を
+同じ階数 $2z$ の、空の行を持つ組 $\mathsf{q}$ を取り、その持ち上げを $\widehat\varphi_{\mathsf{q}}$ とする。$n_{\mathsf{q}}$ を自然数（\lean{chosenGroupOrder} $\times$ \lean{denomBound}${}^2$）として $A_{\mathsf{q}} = n_{\mathsf{q}}\|\widehat\varphi_{\mathsf{q}}\|^2$ と置く（\lean{integralAlgebraicPart}）。掛ける数を
 \[
-  H = \frac{A_q}{\|\widehat\varphi_1\|^2}
+  H = \frac{A_{\mathsf{q}}}{\|\widehat\varphi_1\|^2}
 \]
 とする。
 \begin{itemize}[leftmargin=*,nosep]
-\item 有限素点：$H\cdot\|\widehat\varphi_1\|^2 = A_q$ は、すべての $\iota$ で整（\lean{norm_integralAlgebraicPart_one_le_one}）。
-\item 無限素点：$K$ を固定する $\sigma$ で、② を $p$ と $q$ に使う。同じ定数 $c_\sigma$ について
+\item 有限素点：$H\cdot\|\widehat\varphi_1\|^2 = A_{\mathsf{q}}$ は、すべての $\iota$ で整（\lean{norm_integralAlgebraicPart_one_le_one}）。
+\item 無限素点：$K$ を固定する $\sigma$ で、② を $\mathsf{p}$ と $\mathsf{q}$ に使う。同じ定数 $c_\sigma$ について
 \[
   \log\bigl|\sigma\|\widehat\varphi_1\|^2\bigr| = c_\sigma + r + \sum_\tau s_\infty(\ell_\tau),\qquad
-  \log\bigl|\sigma\|\widehat\varphi_q\|^2\bigr| = c_\sigma + r_0 + 0,
+  \log\bigl|\sigma\|\widehat\varphi_{\mathsf{q}}\|^2\bigr| = c_\sigma + r_0 + 0,
 \]
-$r \ge -4f$、$r_0 \le 4f$（$q$ は空の行を持つ）。引くと $c_\sigma$ が消えて
+$r \ge -4f$、$r_0 \le 4f$（$\mathsf{q}$ は空の行を持つ）。引くと $c_\sigma$ が消えて
 \[
-  \log|\sigma H| = \log n_q + r_0 - r - \sum_\tau s_\infty(\ell_\tau) \le x^{33} + 8f - \sum_\tau s_\infty\bigl(w(\tau)\bigr) .
+  \log|\sigma H| = \log n_{\mathsf{q}} + r_0 - r - \sum_\tau s_\infty(\ell_\tau) \le x^{33} + 8f - \sum_\tau s_\infty\bigl(w(\tau)\bigr) .
 \]
-$\ell_\tau \ge w(\tau)$（主な組）と、$\log n_q \le x^{33}$ を使った。$x^{33} + 8f \le \mathrm{budget}$ である。一般の $\sigma \in \mathrm{Aut}\,\mathbb{C}$ は、絶対値を変えずに、$K$ を固定するものに取り替える。
+$\ell_\tau \ge w(\tau)$（主な組）と、$\log n_{\mathsf{q}} \le x^{33}$ を使った。$x^{33} + 8f \le \mathrm{budget}$ である。一般の $\sigma \in \mathrm{Aut}\,\mathbb{C}$ は、絶対値を変えずに、$K$ を固定するものに取り替える。
 \end{itemize}
 \end{proof}
 高さが大きく負とは、「共役がすべて小さい数 $H$ を掛けると整になる」ということで、$\|\widehat\varphi_1\|^2$ が算術的に大きいことを意味する。$s_\infty(\ell)$ は、階数 $\ell$ の jet の大きさの目安だった（\ref{sec:e1}、\ref{sec:e2}）。持ち上げの値が階数 $\ell_\tau$ の jet なので、行の長さがここに出てくる。
 
 \textbf{この部分から分かること。}
 \begin{itemize}[leftmargin=*]
-\item ② が使われるのは、一か所だけである（定理~\ref{br:thm:norm} の証明の中で、$p$ と $q$ に一回ずつ）。② の定数 $c_\sigma$ は値が分からないが、$p$ によらないので、引き算で消える。② が「$\forall\sigma\ \exists c_\sigma\ \forall p$」の順で述べてあるのは、このためである。
+\item ② が使われるのは、一か所だけである（定理~\ref{br:thm:norm} の証明の中で、$\mathsf{p}$ と $\mathsf{q}$ に一回ずつ）。② の定数 $c_\sigma$ は値が分からないが、$\mathsf{p}$ によらないので、引き算で消える。② が「$\forall\sigma\ \exists c_\sigma\ \forall\mathsf{p}$」の順で述べてあるのは、このためである。
 \item ② の誤差 $r$ は、主な組については下からだけ、空の行を持つ組については上からも抑えてある。使うのは、ちょうどその二つである。
-\item この定理の証明は、① を使わない。空の行を持つ組について使うのは、$A_q$ が整であることと、$n_q$ の大きさだけである。
+\item この定理の証明は、① を使わない。空の行を持つ組について使うのは、$A_{\mathsf{q}}$ が整であることと、$n_{\mathsf{q}}$ の大きさだけである。
 \end{itemize}
 
 \subsection{④ に特有の部分：割り切れすぎない試験形式}\label{sec:CtoE4}
@@ -6234,7 +6242,7 @@ $\ell_\tau \ge w(\tau)$（主な組）と、$\log n_q \le x^{33}$ を使った�
 
 \begin{theorem}[割り切れすぎない試験形式]\label{br:thm:test}
 \leanhead{\lean{exists_isTestForm_le_norm_inner_trivialLift}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:750}
-$1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_2 = (\nu_2, 2)$ を、階数 $4$ の、空の行を持つ組とする。このとき、$0$ でない複素数 $c_0$ で
+$1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$\mathsf{q}_2 = (\nu_2, 2)$ を、階数 $4$ の、空の行を持つ組とする。このとき、$0$ でない複素数 $c_0$ で
 \[
   |\sigma c_0| \;\le\; \exp\Bigl(\frac{fmb}{k} + 3x^{34}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
 \]
@@ -6245,7 +6253,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 となるものがある。ここで
 \begin{itemize}[nosep]
 \item $\widehat\varphi_\psi$ は、指標 $\nu\psi$ の、正規化された組の持ち上げ（\ref{sec:mainpair}）、
-\item $\rho(\psi) = \mathrm{ratio}_{q_2}(\psi) = |L(2, (\nu_2\psi)^{-1})|/|L(2, \nu_2^{-1})|$（レベルの素点のオイラー因子を除く）、
+\item $\rho(\psi) = \mathrm{ratio}_{\mathsf{q}_2}(\psi) = |L(2, (\nu_2\psi)^{-1})|/|L(2, \nu_2^{-1})|$（レベルの素点のオイラー因子を除く）、
 \item $S_l = \sum_\tau s_l(w(\tau), \tau)$ は、階数 $w(\tau)$ の微分に、素数 $l$ で予測される整除性の指数（\lean{localPrimeSumTotal}）。
 \end{itemize}
 付値で書けば、$v_{\iota_l}\langle\Xi, \widehat\varphi_\psi\rangle \le v_{\iota_l}(c_0\,\rho(\psi)) + S_l$。
@@ -6257,13 +6265,13 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 \[
   \langle\Xi, \widehat\varphi_\psi\rangle = \bigl(\text{最初のブロックの上の、階数 } \ell_\tau \text{ の jet の和}\bigr)\times\bigl(\text{ほかの三つのブロックの上の、空の行を持つ組の値}\bigr)
 \]
-の形になる。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、これは ④ の次数の範囲である。④ を次数 $\ell_\tau = c(\tau) - z$ で使い、数 $t$ を取る。定数は
+の形になる。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、これは ④ の次数の範囲である。④ を次数 $\ell_\tau$ で使い、数 $t$ を取る。定数は
 \[
-  c_0 = t\cdot A_{q_2}\cdot L
+  c_0 = t\cdot A_{\mathsf{q}_2}\cdot L
 \]
-で、$A_{q_2}$ は二つ目のブロックの組 $q_2$ のひねらない値、$L$ は、後の二つのブロックの組 $q_3(\chi)$、$q_1(\chi)$ のひねらない値の積の、指標 $\chi$ についての幾何平均である（定理~\ref{br:thm:mean}）。大きさは
+で、$A_{\mathsf{q}_2}$ は二つ目のブロックの組 $\mathsf{q}_2$ のひねらない値、$L$ は、後の二つのブロックの組 $\mathsf{q}_3(\chi)$、$\mathsf{q}_1(\chi)$ のひねらない値の積の、指標 $\chi$ についての幾何平均である（定理~\ref{br:thm:mean}）。大きさは
 \[
-  |\sigma c_0| = |\sigma t|\cdot|\sigma A_{q_2}|\cdot|\sigma L| \le e^{fmb/k}\cdot e^{x^{34}}\cdot\bigl(e^{x^{34}}\bigr)^2 .
+  |\sigma c_0| = |\sigma t|\cdot|\sigma A_{\mathsf{q}_2}|\cdot|\sigma L| \le e^{fmb/k}\cdot e^{x^{34}}\cdot\bigl(e^{x^{34}}\bigr)^2 .
 \]
 一つ目は ④、二つ目は定理~\ref{br:thm:flat}、三つ目は定理~\ref{br:thm:mean} による。
 \end{proof}
@@ -6280,7 +6288,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 \item ④ が使われるのは、一か所だけである。④ は、テイラー係数（jet）一つの付値についての主張で、それを保型形式の対 $\langle\Xi, \widehat\varphi_\psi\rangle$ についての主張に直すのが、この定理である。直すために、添字を四つのブロックに分け、jet を最初のブロック（$12$ 個）に集める。④ の空間が $\mathrm{Hom}(E, E^{12})$ なのは、このためである。
 \item ④ の数 $t$（素数によらない一つの数、共役は $e^{fmb/k}$ 以下）は、そのまま $c_0$ の因子になる。補題~\ref{lem:mainpair} では $c_0\bar c_0$ が掛ける数 $H$ になり、$t$ の大きさが、高さの無限素点の側に $2fmb/k$ 以下の費用として入る。
 \item 主項の整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は、$S_l$ を素数について足したものとして、ここから出る。
-\item $c_0$ の残りの因子 $A_{q_2}$、$L$ は、空の行を持つ組の値である。その大きさの上界が ① を使う（\ref{sec:CtoE1} の一つ目の道）。つまり、\textbf{④ を使う定理が、同時に ① への道の上にもある。}
+\item $c_0$ の残りの因子 $A_{\mathsf{q}_2}$、$L$ は、空の行を持つ組の値である。その大きさの上界が ① を使う（\ref{sec:CtoE1} の一つ目の道）。つまり、\textbf{④ を使う定理が、同時に ① への道の上にもある。}
 \end{itemize}
 
 ② と ④ は、同じ対象を二つの側から測る。因子 (1) は、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$ のノルムを、無限素点で測る（②）。因子 (4) は、ひねった持ち上げ $\widehat\varphi_\psi$ と試験形式の対を、有限素点で測る（④）。上界で、同じ合成持ち上げを ① が無限素点で、③ が有限素点で測るのと、同じ形である。違いは、上界では「大きさは高々、付値は少なくとも」、下界では「大きさは少なくとも、付値は高々」と、向きが逆なことである。
@@ -6296,34 +6304,34 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 
 \subsubsection{左の道：空の行を持つ組の値は、大きすぎない}
 
-空の行を持つ組 $q = (\nu, z)$（\lean{HasEmptyRow}）とは、重さ $c$ が、すべての無限素点 $\tau$ で $c(\tau) = z$ となる組である。行の長さ $\ell_\tau = c(\tau) - z$ がすべて $0$ で、持ち上げの値に微分が現れない。持ち上げの行き先は、階数 $n = 2z \ge 4$ の標準の定値空間の群 $U(n)$ である（標準の空間についての主張である。\ref{sec:groups} の場合 (C)。Lean の \lean{HasEmptyRow} は、元の数が $2z$ の添字の有限集合 $n$ を取る形で書いてあり、主張に現れるのはその元の数だけである）。$\widehat\varphi_q$ を、そのひねらない、正規化された組の持ち上げ、$A_q = n_q\|\widehat\varphi_q\|^2$ をその整数倍（\lean{integralAlgebraicPart}。定理~\ref{br:thm:norm} の証明と同じ）とする。
+空の行を持つ組 $\mathsf{q} = (\nu, z)$（\lean{HasEmptyRow}）とは、指標 $\nu$ の重さが、すべての無限素点 $\tau$ で $\mathrm{wt}_\tau(\nu) = -z$ となる組である。行の長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ がすべて $0$ で、持ち上げの値に微分が現れない。持ち上げの行き先は、階数 $n = 2z \ge 4$ の標準の定値空間の群 $U(n)$ である（標準の空間についての主張である。\ref{sec:groups} の場合 (C)。Lean の \lean{HasEmptyRow} は、元の数が $2z$ の添字の有限集合 $n$ を取る形で書いてあり、主張に現れるのはその元の数だけである）。$\widehat\varphi_{\mathsf{q}}$ を、そのひねらない、正規化された組の持ち上げ、$A_{\mathsf{q}} = n_{\mathsf{q}}\|\widehat\varphi_{\mathsf{q}}\|^2$ をその整数倍（\lean{integralAlgebraicPart}。定理~\ref{br:thm:norm} の証明と同じ）とする。
 
 \begin{theorem}[空の行を持つ組の値の平均]\label{br:thm:mean}
 \leanhead{\lean{algebraicPartMean_spec}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:711}
-$T$ を、$U(1)(\mathbb{A})$ の重さ $0$ の指標で、分岐の部分が、選んだ素点の外で自明なものの有限群とする（\lean{tameChars}）。偶数 $n \ge 4$ を一つ決める。$\chi \in T$ ごとに、階数 $n$ の空の行を持つ組 $q_1(\chi)$（$q_1(\chi) = (\nu, z)$ なら $n = 2z$）と、階数 $4$ の空の行を持つ組 $q_3(\chi)$ が与えられているとする。Lean では階数を添字の有限集合 $n$ で書いてある。このとき、複素数 $L$（\lean{algebraicPartMean}）で
+$T$ を、$U(1)(\mathbb{A})$ の重さ $0$ の指標で、分岐の部分が、選んだ素点の外で自明なものの有限群とする（\lean{tameChars}）。偶数 $n \ge 4$ を一つ決める。$\chi \in T$ ごとに、階数 $n$ の空の行を持つ組 $\mathsf{q}_1(\chi)$（$\mathsf{q}_1(\chi) = (\nu, z)$ なら $n = 2z$）と、階数 $4$ の空の行を持つ組 $\mathsf{q}_3(\chi)$ が与えられているとする。Lean では階数を添字の有限集合 $n$ で書いてある。このとき、複素数 $L$（\lean{algebraicPartMean}）で
 \[
   L \ne 0,\qquad
-  L^{|T|} = \prod_{\chi \in T} A_{q_3(\chi)}\cdot A_{q_1(\chi)},\qquad
+  L^{|T|} = \prod_{\chi \in T} A_{\mathsf{q}_3(\chi)}\cdot A_{\mathsf{q}_1(\chi)},\qquad
   |\sigma L| \le \bigl(e^{x^{34}}\bigr)^2\quad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
 \]
 を満たすものがある。
 \end{theorem}
-$L$ は、積 $\prod_\chi A_{q_3(\chi)}A_{q_1(\chi)}$ の $|T|$ 乗根、つまり値の幾何平均である。試験形式の定理では、後の二つのブロック（$4$ 個、$2z - 20$ 個）の上の値が、類の指標 $\chi$ についての和の形で現れるので、平均を取る。大きさの上界は、因子 $2|T|$ 個のそれぞれに次の定理を使って出す。
+$L$ は、積 $\prod_\chi A_{\mathsf{q}_3(\chi)}A_{\mathsf{q}_1(\chi)}$ の $|T|$ 乗根、つまり値の幾何平均である。試験形式の定理では、後の二つのブロック（$4$ 個、$2z - 20$ 個）の上の値が、類の指標 $\chi$ についての和の形で現れるので、平均を取る。大きさの上界は、因子 $2|T|$ 個のそれぞれに次の定理を使って出す。
 
 \begin{theorem}[空の行を持つ組の値の大きさ]\label{br:thm:flat}
 \leanhead{\lean{CriticalPair.norm_map_integralAlgebraicPart_le}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:142}
-$q = (\nu, z)$ を空の行を持つ組とする（階数は $n = 2z$）。すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+$\mathsf{q} = (\nu, z)$ を空の行を持つ組とする（階数は $n = 2z$）。すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
 \[
-  \bigl|\sigma(A_q)\bigr| \;\le\; \exp\bigl(x^{34}\bigr) .
+  \bigl|\sigma(A_{\mathsf{q}})\bigr| \;\le\; \exp\bigl(x^{34}\bigr) .
 \]
 \end{theorem}
-$A_q$ は、$\|\widehat\varphi_q\|^2$ に、安定化群の位数と $\widehat\varphi_q$ の分母を払う自然数 $n_q$ を掛けたものである。$\widehat\varphi_q$ は定値の群の上の保型形式で、その値は核の値の有限和なので、$\|\widehat\varphi_q\|^2$ の共役は、核の値の共役の大きさから抑えられる（\lean{normSqAt_trivialLift_le}）。核の値の大きさが次の定理である。
+$A_{\mathsf{q}}$ は、$\|\widehat\varphi_{\mathsf{q}}\|^2$ に、安定化群の位数と $\widehat\varphi_{\mathsf{q}}$ の分母を払う自然数 $n_{\mathsf{q}}$ を掛けたものである。$\widehat\varphi_{\mathsf{q}}$ は定値の群の上の保型形式で、その値は核の値の有限和なので、$\|\widehat\varphi_{\mathsf{q}}\|^2$ の共役は、核の値の共役の大きさから抑えられる（\lean{normSqAt_trivialLift_le}）。核の値の大きさが次の定理である。
 
 \begin{theorem}[空の行を持つ組の核の大きさ]\label{br:thm:pointkernel}
 \leanhead{\lean{CriticalPair.sqrt_weylNormSq_pointKernel_le}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:53}
-$q = (\nu, z)$ を空の行を持つ組、$n = 2z$ をその階数、$K_q(u, g)$ を、ひねらない場合の $q$ の核の値（$U(1)$ の有限の点 $u$ と $U(n)$ の有限の点 $g$ での、テータ関数の jet のベクトル。\lean{pointKernel}）とする。すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$u$、$g$ で
+$\mathsf{q} = (\nu, z)$ を空の行を持つ組、$n = 2z$ をその階数、$K_{\mathsf{q}}(u, g)$ を、ひねらない場合の $\mathsf{q}$ の核の値（$U(1)$ の有限の点 $u$ と $U(n)$ の有限の点 $g$ での、テータ関数の jet のベクトル。\lean{pointKernel}）とする。すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$u$、$g$ で
 \[
-  \sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ K_q(u, g)\bigr)} \;\le\; \bigl(M^f\bigr)^{n}\cdot\exp\Bigl(c_P\bigl(q_1 n + 1\bigr)^2 + f\,n\log 4\Bigr) .
+  \sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ K_{\mathsf{q}}(u, g)\bigr)} \;\le\; \bigl(M^f\bigr)^{n}\cdot\exp\Bigl(c_P\bigl(q_1 n + 1\bigr)^2 + f\,n\log 4\Bigr) .
 \]
 右辺は、データと $n = 2z$ だけで決まる（Lean では階数を添字の有限集合 $n$ で書き、右辺にはその元の数 $|n|$ が現れる）。
 \end{theorem}
@@ -6426,7 +6434,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 \end{tabular}
 \end{center}
 \item \textbf{どちらも、主項を出す所ではない。}左の道が抑えるのは、掛ける数 $c_0\bar c_0$ の大きさ（$2\cdot\mathrm{budget}$ 以下）、右の道が抑えるのは $b_{\mathrm{short}} = 2x_1^2b^2$ で、補う本数 $n' \le 4d/b^2$ を掛けて誤差に収まる。① の上界が粗くても足りるのは、このためである。左の道では重さが $0$ なので、① の中身（階乗の増え方）は使われず、データの大きさ $(M^f)^{n}$ だけが効く。
-\item \textbf{左の道は、因子 (1) ではなく因子 (4) を通る。}空の行を持つ組は、因子 (1)（定理~\ref{br:thm:norm}）にも現れるが、そこで使うのは値が整であることと自然数 $n_q$ の大きさだけで、① は使わない。① が要るのは、試験形式の定理の定数 $c_0 = t\cdot A_{q_2}\cdot L$ の中の、空の行を持つ組の値 $A_{q_2}$ と $L$ の、\textbf{共役の大きさの上界}である。
+\item \textbf{左の道は、因子 (1) ではなく因子 (4) を通る。}空の行を持つ組は、因子 (1)（定理~\ref{br:thm:norm}）にも現れるが、そこで使うのは値が整であることと自然数 $n_{\mathsf{q}}$ の大きさだけで、① は使わない。① が要るのは、試験形式の定理の定数 $c_0 = t\cdot A_{\mathsf{q}_2}\cdot L$ の中の、空の行を持つ組の値 $A_{\mathsf{q}_2}$ と $L$ の、\textbf{共役の大きさの上界}である。
 \item \textbf{大きさの指数の積み上がり方}（右の道）：核一つで $x^{99}b^2$（定理~\ref{br:thm:lastkernel}）、経路全体の周期で $x^{200}b^2$（定理~\ref{br:thm:period}）、下の鎖の値で $2x^{201}b^2$（定理~\ref{br:thm:lowerchain}）、張る保型形式で $x^{202}b^2$（定理~\ref{br:thm:shortspan}）、ノルムで $2x_1^2b^2$（定理~\ref{br:thm:aux}）。どの段でも $b^2$ の係数が $x$ の多項式で、$b$ についての形は変わらない。
 \item \textbf{整数性は、① と別の道で運ばれる。}右の道の定理は、どれも (a) 整数性と (b) 大きさの二つを並べて述べる。図の辺が ① に届くのは (b) の側だけである。
 \end{itemize}
@@ -6549,7 +6557,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 \item 代数的な持ち上げが解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の証明。
 \item 次数付きの空間、ベッセル周期、周期の移り方（\ref{sec:bessel}）。ファイルの注釈と宣言の名前だけを読んだ。
 \item 下の鎖の空間 $Y_j$ の符号の正確な値。$Y_{m-1}$ のグラム行列が単位行列になる、という勘定。
-\item ヤング図形 $c$ の列の本数（高さ $k$ の列、間隔 $\Delta$ の列）が、なぜその値なのか。
+\item ヤング図形 $\kappa_X$ の列の本数（高さ $k$ の列、間隔 $\Delta$ の列）が、なぜその値なのか。
 \item シーソー恒等式の証明。「貼り合わせ」が何をしているか。ベッセル群と関数 $\mathcal{W}_\varphi$ の定義の中身。
 \item 下の鎖と、一本ずつの持ち上げ $W_j \to V_j$ がどう結びつくか。補助形式の核、添字が二つや三つある空間の族、二本目の鎖。
 \end{itemize}
