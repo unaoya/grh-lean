@@ -2679,6 +2679,51 @@ $W$（階数 $|n|$）と $V'$（階数 $|b|$）が、どちらも負の符号を
 \item \textbf{段 1〜3 のまとめは、段 4 の中でも使う。}等しい階数の比が指標によらないことは、\lean{exchange_of_matches} を、添字 $k$ と $-k$ の両方向に使って、絶対値の二乗を比べて示す。段 4 の結果を使うのは段 5 だけなので、循環は無い。
 \end{itemize}
 
+\subsection{段 2 の中身：平面を一枚除くと、$L$ 値が一個出る}\label{sec:ex-plane}
+
+交換の恒等式の定数に $L$ 値が現れる仕組みは、段 2 にある。その中心の定理は、Lib のフォルダ \src{Lib/SiegelWeil/Tower}（$9$ ファイル）にある。主張と、ファイルの冒頭の注釈を読んだ。証明は読んでいない。
+
+\textbf{設定。}$H$ を双曲平面とし、$W' = W \oplus H$、$V' = V \oplus H$ とする（$W$ の階数は偶数）。$W'$ の中の新しい等方的な直線（$H$ の中の直線）を固定する。その直線を保つ $U(W')$ の部分群は放物型で、レヴィ部分は $GL_1(E) \times U(W)$ である。$U(W')$ の上の関数の、この放物型の冪単根基に沿った\textbf{定数項}は、レヴィ部分 $GL_1 \times U(W)$ の上の関数になる。
+
+\begin{theorem}[平面を一枚除く：定数項は、小さい組のテータ積分の、$L$ 値倍]\label{thm:ex-plane}
+\leanhead{\lean{Exchange.exists_planeConstantTerm_eq_thetaLarge_cone}、\lean{Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone}、\lean{Exchange.lSharp}}{Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:856、Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:876、Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:64}
+$e = \mathrm{rk}\,V - \mathrm{rk}\,W/2$ とする。指標によらない正の定数 $C$ があって、穏やかな指標 $\mathfrak{c}$（指標 $\nu$、分岐する素点の集合 $S$）のそれぞれに、複素数 $\gamma$ があって、
+\[
+  |\gamma| \;=\; C\cdot L^\sharp(|e| \text{ から決まる点}),\qquad
+  L^\sharp(z) = \bigl|L^S(z, \nu)\bigr|\prod_{w \in S} q_w^{\,z - 1/2},
+\]
+かつ、すべてのシュワルツのベクトル $v'$ と、整な行列 $y$ について
+\[
+  \bigl(\text{組 } (W', V') \text{ のテータ積分の、直線に沿った定数項}\bigr)
+  \;=\; \gamma\cdot\bigl(\text{組 } (W, V) \text{ のテータ積分}\bigr)\bigl(\mathrm{cone}(v') \otimes \text{標準のデータ}\bigr) .
+\]
+点は、$e = z \ge 0$ なら $z + 1$（\lean{cone}）、$e = -z - 1 < 0$ でも $z + 1$（\lean{dualCone}）である。どちらの場合も、$L$ の値は $1$ 以上の点でしか現れない。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{漸化式との関係。}$L_*(z + 1) = L^\sharp(z + 1)^2\cdot L_*(z)$（\lean{lValueProd_succ}）。だから、$|\gamma|^2$ は、$L_*$ を一段進める因子である。平面を一枚除くと、$e$ が $1$ 減り、係数が $\gamma$ で割られるので、定数に $L$ 値が一個ずつ積もる。
+\item \textbf{$L^S(z, \nu)$ は、$z \ge 1$ で $0$ にならない}（\lean{SplitTameChar.L_ne_zero}。指標の重さが $0$ でないので、$z = 1$ も含めて）。だから $\gamma \ne 0$ である。交換の定数 $c$ が $0$ でないことの、元の一つはここにある。
+\end{itemize}
+
+\textbf{証明の筋（ファイルの注釈による）。}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{テータ核の定数項を、有理ベクトルの和に書く}（\textsf{ConstantTerm}）。直線に沿った定数項は、$V'$ の有理ベクトル $x$ で番号の付いた項の和になる。項は、$x$ が等方的でなければ $0$ である。
+\item \textbf{$x = 0$ の項は無い。}標準のデータは分岐していて、ポアソンの和公式のどちらの側にも、$0$ での項が無い。（保型形式の持ち上げの塔の性質では、ここに「一つ小さい空間からの持ち上げ」が出る。ここでは出ない。）
+\item \textbf{等方的なベクトルは一つの軌道をなす}（ウィットの定理）。だから、$[U(V')]$ の上の積分は、等方的な直線の安定化群による商の上の積分に展開できる。岩澤分解の座標で書くと、安定化群のレヴィ部分 $GL_1 \times U(V)$ の、$GL_1$ の部分の積分と、$[U(V)]$ の上の積分に分かれる。
+\item \textbf{$GL_1$ の部分は、テイトの積分である。}イデール $a$ についての積分で、被積分関数は、直線に沿ったデータ、$\nu$ の底変換、$|a|$ のべきの積である。指数は $e + 1$ になる。
+  \begin{itemize}[nosep]
+  \item 有限素点の部分：$x > 1$ で、部分 $L$ 値 $L^S(x, \nu)$ と、単数のイデールの体積の積（\lean{integral_finTateIntegrand}）。分岐する素点では、標準のデータのガウス和から $q_w$ のべきが出る（\textsf{LineGaussSums}）。
+  \item 無限素点の部分：フォックのベクトル $v'$ を、$V'$ の実の等方的なベクトルの錐の上で積分する（\textbf{錐の積分}。\textsf{RealConeIntegral}）。結果は、小さい組 $(W, V)$ のフォックのベクトル $\mathrm{cone}(v')$ である。
+  \end{itemize}
+\item \textbf{$[U(V)]$ の上の積分は、小さい組のテータ積分である。}
+\item \textbf{$e < 0$ のとき}は、直線の上のポアソンの和公式の、反対の側を使う（双曲平面一つの、二つの混合模型。\textsf{LineTerms} の \lean{tsum_lineTerm}）。積分を計算する前に和公式を当てるので、$L$ の値は $1$ 以上の点にしか現れず、$L$ の関数等式は要らない。
+\end{enumerate}
+
+\textbf{文献}（注釈による）。既知の結果で、等方的な直線に沿ったテータ持ち上げの定数項についての\textbf{塔の性質}である（Rallis, On the Howe duality conjecture, 1984, Thm I.1.1。ユニタリ群では Wu, 2013, Prop.~3.1）。文献では、持ち上げる形式は尖点形式である。ここでは指標で、データは分岐していて、等方的な軌道がテイトの積分として残る。それで、定数項が「一つ小さい持ち上げ $\times$ ヘッケ $L$ 値の大きさの因子」になる。
+
+\textbf{交換の恒等式の下ろし方との関係}（担当の案と、上の定理から。メインの読み）。大きい組 $(W', V', V_{\mathrm{small}})$ での恒等式の両辺の、同じ直線に沿った定数項を取る。大きい側（$V'$）は、定理~\ref{thm:ex-plane} で $\gamma$ 倍の、$(W, V)$ のテータ積分になる。小さい側（$V_{\mathrm{small}}$ は、そのまま）は、データの $0$ での切り口を取るだけで、真空の因子 $\kappa$ が掛かる。だから、係数は $c_\downarrow = c_\uparrow\cdot\kappa/\gamma$ になる。
+
+\textbf{関数等式は、どこで使うか。}$L$ の解析接続と関数等式（テイトの議論。\textsf{FunctionalEquation}）は、定数の大きさには使わない。使うのは、消滅を下ろす枝（\textsf{VanishingDescends}）である：定数項がテイトの積分の値であり、解析接続で、それが「$(W, V)$ のテータ積分 $\times$（問題の点で $0$ にならない因子）」になることから、上の段で消えれば下の段でも消える、と示す。$L$ の延長が、整数の点 $j > -\min\mu$ で $0$ にならないこと（\lean{exists_analytic_extension_ne_zero}）を使う。
+
 \subsection{定数の流れ}\label{sec:ex-const}
 
 主定理の定数 $c$ と $C$ が、段の中でどう運ばれるかを調べた（調査の報告による。\textbf{確かめた}と書いた所だけ、ソースで確かめた）。
@@ -2706,7 +2751,7 @@ $W$（階数 $|n|$）と $V'$（階数 $|b|$）が、どちらも負の符号を
 \subsection{まだ書いていない所}
 
 \begin{itemize}[leftmargin=*]
-\item 段 1〜4 の証明の中身。$L$ 値が現れる所（平面を除くときの因子 $\gamma$）は、上の補いに書いたが、$\gamma$ がテイトの積分としてどう計算されるかは読んでいない。
+\item 段 1、3、4 の証明の中身。段 2 は、筋を \ref{sec:ex-plane} に書いた（注釈による。テイトの積分の指数が $e + 1$ になる計算、錐の積分の中身は読んでいない）。
 \item 条件 $2q + 2 \le |n| \le 2\mu_\tau + 2q$ の意味（収束の範囲か、重さの範囲か）。
 \item 無限素点のベクトル $x$ が、$v$ からどう決まるか。出口 2 で、それを具体的な多項式に取り替える所（定数 $c'$ が $0$ でもよいのは、なぜか）。
 \item 出口 1 の定数 $\kappa$（$0$ でもよい）が、鎖の側でどう扱われるか。
