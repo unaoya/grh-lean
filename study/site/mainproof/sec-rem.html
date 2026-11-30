@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <p>Alpöge の証明の要点の一つは、<strong>上の鎖の評価の中に、誤差項 rem が現れる</strong>ことである。rem は、a-place の長い行（図 <a class="ref" href="sec-youngc.html#fig:young">1</a>）からだけ出る。上界の骨組み（<a class="ref" href="sec-ubframe.html#sec:ubframe">11.2</a>）の各段の中から、rem に関わる所だけを取り出して、一続きに並べる。以下「段 <span class="math inline">\(N\)</span>」は、その骨組みの段を指す。</p>
 <p>量 <span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span>、<span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(s_{\mathrm{main}}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> の定義は、定義 <a class="ref" href="sec-quantities.html#def:mainrem">1.3</a> にある。rem は、<strong>長い行で実際に得られる整除性（素数の和）と、その期待値の差</strong>を、a-place について足したものだった。</p>
-<h3 id="zztok227zz-長い行の列を大きさ整除性差し引きの順にたどる"><span class="secno" data-lv="2">1.6.1</span> 長い行の列を、大きさ、整除性、差し引きの順にたどる</h3>
+<h3 id="zztok230zz-長い行の列を大きさ整除性差し引きの順にたどる"><span class="secno" data-lv="2">1.6.1</span> 長い行の列を、大きさ、整除性、差し引きの順にたどる</h3>
 <p>上の鎖で作った保型形式の長さの二乗の対数への寄与を、行の種類ごとに並べた表が、<a class="ref" href="sec-ubshape.html#sec:ubshape">11.9</a> の最後（行ごとの差し引き）にある。短い行の差の和が main で、これは下界にも同じ形で現れて消える（<a class="ref" href="sec-assemble.html#sec:assemble">1.12</a>）。長い行の差の和が <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> で、これは上界にしか無い。a-place で実際に得られる整除性が期待値より大きいほど、作った保型形式は短い。以下、長い行の列を、大きさ、整除性、差し引きの順にたどる。</p>
 <dl>
 <dt>(1) 大きさの側：長い行の大きさを、期待値にそろえる</dt>
@@ -42,7 +42,7 @@
 <p>つまり rem は、<strong>整除性の側で長い行の実際の整除性 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の分だけ割り、大きさの側では期待値 <span class="math inline">\(s_{\mathrm{main}}\)</span> の分しか払っていない</strong>、その差である。rem の数値は、大きさの評価と <span class="math inline">\(c_B\)</span> の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。</p>
 </dd>
 </dl>
-<h3 id="zztok237zz-どの素数が数えられるかrem-は素数の和の誤差項"><span class="secno" data-lv="2">1.6.2</span> どの素数が数えられるか：rem は素数の和の誤差項</h3>
+<h3 id="zztok240zz-どの素数が数えられるかrem-は素数の和の誤差項"><span class="secno" data-lv="2">1.6.2</span> どの素数が数えられるか：rem は素数の和の誤差項</h3>
 <p>長い行は a-place（類が <span class="math inline">\(1 \bmod q_0\)</span>）にだけある。整除性の式で失う分 <span class="math inline">\(w(-\nu\tau)\)</span> は、相手の素点の重さで決まる。</p>
 <ul>
 <li><p><span class="math inline">\(\tau\)</span> が a-place のとき、相手 <span class="math inline">\(-\nu\tau\)</span> が b-place（類が <span class="math inline">\(-1\)</span>。重さ <span class="math inline">\(b = a/x\)</span>）になるのは、ちょうど <span class="math inline">\(\nu \equiv 1 \pmod{q_0}\)</span> のとき（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/PrimeSums.lean#L91"><code>mem_aPlaces_iff_of_mul_mem_bPlaces</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/PrimeSums.lean#L93"><span class="src">New/UpperBound/Size/PrimeSums.lean:93</span></a>）。そのときの項は <span class="math inline">\((a/\nu - a/x)_+ = a(1/\nu - 1/x)_+\)</span>。</p></li>
@@ -56,7 +56,7 @@
 <li><p>係数 <span class="math inline">\(1 - \chi_K(\nu)\)</span>：分解しない素数でだけ整除性が出ること（CM 楕円曲線のテータ関数のフロベニウス合同。<a class="ref" href="ch-jets.html#ch:jets">8</a> 章の正規形）から。</p></li>
 <li><p>二つ目の切り口 <span class="math inline">\(x_1\)</span>：相手が b-place でない場合の重さ <span class="math inline">\(a/x_1\)</span> から。<span class="math inline">\(R_{d,1}(x_1)\)</span> と <span class="math inline">\(R_{d,q_0}(x_1)\)</span> を作る。</p></li>
 </ul>
-<h3 id="zztok243zz-長い行はどこから来るか"><span class="secno" data-lv="2">1.6.3</span> 長い行はどこから来るか</h3>
+<h3 id="zztok246zz-長い行はどこから来るか"><span class="secno" data-lv="2">1.6.3</span> 長い行はどこから来るか</h3>
 <ul>
 <li><p>長い行があるのは、上の鎖 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span> だけ。源の保型形式が a-place で <span class="math inline">\(\mathrm{Sym}^a\)</span> に値を取ることから来る（<a class="ref" href="sec-youngc.html#sec:youngc">2.5</a>）。</p></li>
 <li><p>格子の側（<span class="math inline">\(Y_m\)</span> の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。</p></li>

@@ -319,7 +319,7 @@ $c_P = $ \lean{P.constantBound} は $P$ だけによる実数（docstring では
 \begin{theorem}[①、シューア jet の大きさ]\label{e1:thm:goal}
 \leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}}{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:914}
 （Lean の名前：\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）
-設定は \ref{sec:groups}、\ref{sec:weil} のとおり（パラメータ $P$、自然数 $s$、$E = K(\zeta_{q_1})$、自然数 $n < n'$、$V = \mathrm{Hom}(E^n, E^{n'})$（$n' \times n$ 行列の空間。$E^n$、$E^{n'}$ は標準の定値エルミート空間 \lean{stdSpace}））とし、次を仮定する。空間 $V$ と群 $G_f(n)$、$G_f(n')$ は、$n$ と $n'$ だけで決まる。Lean では、$n$、$n'$ は添字の有限集合で、ここの $n$、$n'$ はその元の数である。
+設定は \ref{sec:groups}、\ref{sec:weil} のとおり（パラメータ $P$、自然数 $s$、$E = K(\zeta_{q_1})$、自然数 $n < n'$、$V = \mathrm{Hom}(E^n, E^{n'})$（$n' \times n$ 行列の空間。$E^n$、$E^{n'}$ は標準の定値エルミート空間 \lean{stdSpace}））とし、次を仮定する。この定理は、標準の定値空間についての主張である（\ref{sec:groups} の場合 (C)）。標準の空間は階数で決まるので、設定は $n$ と $n'$ で決まる。一般のエルミート空間についての主張ではない。Lean では、$n$、$n'$ は添字の有限集合で、ここの $n$、$n'$ はその元の数である。
 \begin{enumerate}[label=(\roman*)]
 \item $a, b$ は重さ $e_a, e_b$ と剰余体の指標 $\psi, \psi'$ を持つ保型指標。
 \item $f \in \mathcal{S}(V)$ は大きさ $B$ の真空の組み合わせ。
@@ -437,7 +437,7 @@ $y \le a$、$U \ge x_1$ のとき、すべての $\tau \in \Phi$ で
 \leanhead{\lean{norm_jet_minorProd_jetSeries_le}}{New/Derivatives/Vacuum/Divisibility.lean:212}
 設定は次のとおり。この定理は、データ $D$ を使わない一般の主張で、Alpöge の証明の特定の持ち上げに限らない。
 \begin{itemize}[nosep]
-\item \textbf{二つの自然数 $n$、$N$}：この定理が使う空間は、体 $E$ の上の $N \times n$ 行列の空間 $V$（標準のエルミート形式）だけで、$n$ と $N$ で決まる。テータ持ち上げそのものは主張に出てこない。上界で使う所では、$n$ と $N$ は、階数 $n$ の定値空間から階数 $N$ の定値空間へのテータ持ち上げの、源と行き先の階数である。Lean では、$n$、$N$ は添字の有限集合 $n$、$n'$（$N$ はその元の数）で、$V$ は \texttt{(stdSpace E n).hom (stdSpace E n')} と書いてある。
+\item \textbf{二つの標準の空間}：体 $E$ の上の、階数 $n$ と階数 $N$ の標準の定値エルミート空間 $E^n$、$E^N$ を取り、$V = \mathrm{Hom}(E^n, E^N)$（$N \times n$ 行列の空間）とする。主張は、この標準の空間についてのものである（\ref{sec:groups} の場合 (C)）。主張に出てくるのは、$V$ の上のテータ関数だけで、テータ持ち上げそのものは出てこない。上界で使う所では、$n$ と $N$ は、階数 $n$ の定値空間から階数 $N$ の定値空間へのテータ持ち上げの、源と行き先の階数である。Lean では、階数を添字の有限集合 $n$、$n'$（$N$ は $n'$ の元の数）で書き、$V$ は \texttt{(stdSpace E n).hom (stdSpace E n')} である。
 \item \textbf{テータ級数 $F$}：$V$ を $N \times n$ 行列の空間、$\phi$ を $V$ の上の、レベル $1$ の標準データ（整な真空の平行移動の、$p$ で整な係数の一次結合。\lean{standardData}）とする。$F$ は、$\phi$ のテータ関数のテイラー級数で、変数は無限素点 $\tau$ ごとの $N \times n$ 行列 $z_\tau$ の成分、尺度は $c\cdot\mathrm{jetScale}$（$c$ は $p$ で整な複素数）。係数は、埋め込み $\mathbb{C} \to \mathbb{C}_p$ で読む。$F$ は、$n$、$N$、$\phi$、$c$ で決まり、ヤング図形にはよらない。
 \item \textbf{ヤング図形 $\kappa$ と、微分作用素 $P_y$}：$\kappa$ を任意のヤング図形（$\kappa_\tau(h)$ は、素点 $\tau$ での高さ $h$ の列の本数）とする。高さ $N$ 未満の列だけを使う。$i'$ を、$\kappa$ の列への、行き先の側の添字 $1, \dots, N$ の標準の詰め方（値の空間であるワイル加群の基底の添字。\lean{WeylIndex}）、$y = (y_\tau)$ を $p$ で整な行列の族とする。多項式
 \[
@@ -483,7 +483,7 @@ $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、�
   \mathrm{collisionSum}_p(S) = \sum_{(\tau, e) \text{ が } S \text{ の外の衝突}}\frac{a}{p^e}
 \]
 （\lean{collisionSum}）。
-\item 自然数 $j$（使うのは $j < m$）について、$N = n_{j+1} = k + (j+1)(t+1)$ と置く（鎖の $j$ 本目の持ち上げの行き先の階数にあたるが、定義に空間は出てこない）。\textbf{整除性の下界}は
+\item 自然数 $j$（使うのは $j < m$）について、$N = n_{j+1} = k + (j+1)(t+1)$ と置く（鎖の $j$ 本目の持ち上げの行き先の階数にあたるが、定義に空間は出てこない。\ref{sec:groups} の場合 (A)）。\textbf{整除性の下界}は
 \[
   \mathrm{divisibilityBound}(p, j, S) = D_p\bigl(c^{S}, N\bigr) + \gamma_p\cdot\bigl(B(c) - B(c^{S})\bigr) - f\,N^3\bigl(1 + \log_p\max(B(c), 1)\bigr)
 \]
@@ -1257,7 +1257,7 @@ $E$ を CM 体、$\Phi$ をその無限素点の集合とする。
 \item $l_i + N - 1$ は偶数（$\lambda_i = l_i/2$ が $(N-1)/2 + \mathbb{Z}$ に入る）。
 \item 符号が違う添字 $i$、$j$（$\varepsilon_i \ne \varepsilon_j$）について $|l_i - l_j| \ge 2h$。
 \end{enumerate}
-空間は現れない。符号 $\varepsilon$ は (iii) にだけ使う。Lean では、添字を有限集合 $n$（元の個数が $N$）で与え、$\varepsilon : n \to \{\pm 1\}$、$l : n \to \mathbb{Z}$（\lean{HCParam} は $n \to \mathbb{Z}$ の別名）と書いてある。
+空間は現れない（\ref{sec:groups} の場合 (A)）。符号 $\varepsilon$ は (iii) にだけ使う。Lean では、添字を有限集合 $n$（元の個数が $N$）で与え、$\varepsilon : n \to \{\pm 1\}$、$l : n \to \mathbb{Z}$（\lean{HCParam} は $n \to \mathbb{Z}$ の別名）と書いてある。
 \end{definition}
 (iii) は、パラメータが、コンパクトでないルートの壁から $h$ 以上離れていることを言う。Alpöge の証明では、これが、保型形式の重さを与える核が良い性質（可積分性など。\lean{IsCuspKernel}）を持つこと、したがって、その重さの保型形式の空間が\textbf{有限次元}であること（\lean{isCuspKernel_typeKernel_paramW} と、それに続く有限次元性）の仮定になる。データの間隔 $\Delta = 2r^8$ は、この隔たりを与えるためにある（\ref{sec:younggap}）。
 
@@ -1294,7 +1294,7 @@ Lean には、テータ持ち上げが二種類ある。ヤング図形の入り
   \mathrm{jet}\,Q\,G = Q(\partial)G\big|_0 = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
 \]
 多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの。
-\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n$、$n'$ について、無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分 $z_{\tau, b, a}$ を変数とする冪級数 $F$ について、$\mathrm{schurJet}\,\kappa\,F$ は、成分 $(i', i)$ が $\mathrm{jet}\,P_{i'i}\,F$ の行列。$P_{i'i}$ はシューア行列 $S_\kappa(z)$ の $(i', i)$ 成分の多項式で、添字 $i'$、$i$ は階数 $n'$、$n$ の側の値の空間の座標（\lean{WeylIndex}）。空間は現れない（Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
+\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n$、$n'$ について、無限素点ごとの $n' \times n$ 行列 $z_\tau$ の成分 $z_{\tau, b, a}$ を変数とする冪級数 $F$ について、$\mathrm{schurJet}\,\kappa\,F$ は、成分 $(i', i)$ が $\mathrm{jet}\,P_{i'i}\,F$ の行列。$P_{i'i}$ はシューア行列 $S_\kappa(z)$ の $(i', i)$ 成分の多項式で、添字 $i'$、$i$ は階数 $n'$、$n$ の側の値の空間の座標（\lean{WeylIndex}）。空間は現れない（\ref{sec:groups} の場合 (A)。Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
 \end{itemize}
 \end{definition}
 （テータ関数、真空、ヴェイユ表現の定義は \ref{sec:weil} にある。）
@@ -1630,7 +1630,7 @@ $E$ を CM 体、$n < n'$ を階数、$\kappa$ を無限素点ごとのヤング
 \]
 である。ここで
 \begin{itemize}[leftmargin=*]
-\item $S$ は、階数 $n$、$n'$ の標準の定値空間 $X = I_n$、$X' = I_{n'}$（\lean{stdSpace}）の間の $\mathrm{Hom}(X, X')$（$n' \times n$ 行列の空間）のシュワルツ関数の有限部分（標準の空間は階数で決まるので、この核は $n$、$n'$、$\kappa$、$e_b$、$e_a$、指標、$c$ だけで決まる）、
+\item $S$ は、階数 $n$、$n'$ の標準の定値空間 $X = I_n$、$X' = I_{n'}$（\lean{stdSpace}）の間の $\mathrm{Hom}(X, X')$（$n' \times n$ 行列の空間）のシュワルツ関数の有限部分（標準の空間についての主張である。\ref{sec:groups} の場合 (C)。標準の空間は階数で決まるので、この核は $n$、$n'$、$\kappa$、$e_b$、$e_a$、指標、$c$ で決まる）、
 \item $V^{(n)}_{\kappa, e}$ は、階数 $n$ のユニタリ群の、ヤング図形 $\kappa$ と行列式のべき $e$ で決まる有限次元表現（ワイル加群。座標は \lean{WeylIndex}）、$V^{(n')}_{\kappa, e_a}$ は、階数 $n'$ の群の、\textbf{同じ} $\kappa$ とべき $e_a$ で決まる表現、
 \item $F_{\Phi, c}$ は、データ $\Phi$ のテータ関数のテイラー級数（変数を $c$ 倍して取る。\lean{jetSeries}）、
 \item $\mathrm{schurJet}_\kappa(F)$ は、$\kappa$ のシューア行列 $S_\kappa(z)$ の成分の多項式 $P_{i'i}$ で $F$ を微分して $0$ での値を取った行列 $\bigl(P_{i'i}(\partial)F|_{z=0}\bigr)$（\lean{schurJet}）
@@ -2052,7 +2052,7 @@ $U$ を比較の作用素、$d$ を $W_j$ の上の良い形式の空間の次�
 \textbf{(4) $L$ 値は、行一本の持ち上げのノルムである。}
 \begin{theorem}[$U(1)$ からの持ち上げのノルムの二乗は、ヘッケ $L$ 値]\label{thm:normL}
 \leanhead{\lean{CriticalPair.algPartMultiplier_spec}、\lean{CriticalPair.ratio_eq_algPart_div}、\lean{LValueData.inner_thetaLift_constForm_self}}{New/OneLift/TwistRatios/TwistedRatio.lean:202, 241、New/OneLift/HeckeValues/CharacterLiftNorm.lean:451}
-$p = (\nu, z)$ を組（$z \ge 2$）とする。穏やかな指標 $\vartheta$（法 $Q$）について、$\varphi_\vartheta$ を、$\nu\vartheta$ の、$U(1)$ から定値の $U(2z)$ への持ち上げ（行一本、長さ $c(\tau) - z$。尺度を付けたもの。\lean{trivialLift}）とする。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合 $n$ で与えている。主張は $n$ の元の個数にしかよらない。
+$p = (\nu, z)$ を組（$z \ge 2$）とする。穏やかな指標 $\vartheta$（法 $Q$）について、$\varphi_\vartheta$ を、$\nu\vartheta$ の、$U(1)$ から定値の $U(2z)$ への持ち上げ（行一本、長さ $c(\tau) - z$。尺度を付けたもの。\lean{trivialLift}）とする。行き先は、階数 $2z$ の標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合 $n$ で与えていて、主張に効くのは、その元の個数だけである。
 \begin{enumerate}[label=(\alph*)]
 \item $\vartheta$ にも $Q$ にもよらない定数 $A \ne 0$ があって、すべての $\vartheta$ について
 \[
@@ -2749,10 +2749,10 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 \item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$a = \dim V$、$b = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
 \end{itemize}
 
-\textbf{設定 (E) のうち、数だけで決まるものと、空間が要るもの。}
+\textbf{設定 (E) のうち、空間が出てこないもの、符号にしかよらないもの、空間が要るもの}（\ref{sec:groups} の場合分けによる。交換の恒等式は、標準の空間に限らない、一般の（点つきの）空間についての主張である）。
 \begin{itemize}[leftmargin=*]
-\item \textbf{数だけで決まる}：次元の関係（自然数 $n = a + b$、$a = b + 2e$）、指数 $e$、重さの範囲の条件（自然数 $n$、$q$ と整数の組 $\mu$ についての不等式 $2q + 2 \le n \le 2\mu_\tau + 2q$。Lean の \lean{ExchangeRange} は、符号の並びと $\mu$ だけを引数に取る）、$L$ 値の積 $L_*(S, \nu, e)$（素点の集合、指標、自然数だけで決まる）、指標 $\beta$ の中の $\upsilon$ のべき $\lfloor n/2\rfloor$、対応する関数（定義~\ref{def:ex-matched}。自然数 $a$、$b$ と環 $R$ だけ）。
-\item \textbf{符号だけで決まる}（次元と、$\pm 1$ の並び）：アデールの群 $U(W)(\mathbb{A})$ など（Lean の $G$）、ヴェイユ表現の空間 $\mathcal{S}(\mathrm{Hom}(W, V))$、フォック空間、ヴェイユ表現 $\omega$。Lean では、これらは空間を引数に取るが、形と点は使わない（\ref{sec:weil}）。
+\item \textbf{空間が出てこない}（場合 (A)）：次元の関係（自然数 $n = a + b$、$a = b + 2e$）、指数 $e$、重さの範囲の条件（自然数 $n$、$q$ と整数の組 $\mu$ についての不等式 $2q + 2 \le n \le 2\mu_\tau + 2q$。Lean の \lean{ExchangeRange} は、符号の並びと $\mu$ だけを引数に取る）、$L$ 値の積 $L_*(S, \nu, e)$（素点の集合、指標、自然数だけで決まる）、指標 $\beta$ の中の $\upsilon$ のべき $\lfloor n/2\rfloor$、対応する関数（定義~\ref{def:ex-matched}。自然数 $a$、$b$ と環 $R$ だけ）。
+\item \textbf{空間について定義してあるが、符号（次元と、$\pm 1$ の並び）にしかよらない}（場合 (B)）：アデールの群 $U(W)(\mathbb{A})$ など（Lean の $G$ は、符号から直接定義してある）、ヴェイユ表現の空間 $\mathcal{S}(\mathrm{Hom}(W, V))$、フォック空間、ヴェイユ表現 $\omega$。Lean では、これらは空間を引数に取るが、形と点は使わない（\ref{sec:weil}）。
 \item \textbf{空間そのもの（形と点）が要る}：有理点の群 $U(W)(E)$ など（だから、商 $[U(V)]$ と、その上の積分）、テータ汎関数 $\theta$、したがって、テータ核と、二つの持ち上げ $\mathcal{L}$、$\mathcal{S}$。定理の結論の等式は、これらについての等式である。定数 $K$ とベクトル $x$ も、空間を決めた後に取る。
 \item 結論のうち、数だけで書けているのは、係数の大きさ $|c|^2 = K\cdot L_*(e)$ の、$L_*(e)$ の部分である。
 \end{itemize}
@@ -3289,7 +3289,7 @@ CM 体 $E$ 上のエルミート空間とは、$E$ 上の有限次元の線形�
 
 \begin{definition}[ユニタリ群]
 \leanhead{\lean{Gf}、\lean{GInf}、\lean{G}、\lean{Space.Γ}}{Lib/Adelic/Unitary/Defs.lean:198、Lib/Adelic/Unitary/Defs.lean:247、Lib/Adelic/Unitary/Defs.lean:251、Lib/Adelic/Unitary/Defs.lean:535}
-自然数 $n$ と、符号の並び $s = (s_1, \dots, s_n)$（$s_i = \pm 1$）について、次の群を使う。$G_f$ は $n$ だけで、$G_\infty$ と $G$ は $s$ だけで決まり（同型を除けば $+1$ と $-1$ の個数だけで決まる）、エルミート空間は要らない。空間 $(J, x)$ が要るのは、有理点の群 $\Gamma$ だけである。Lean では $n$ を座標の添字の有限集合、$s$ をその上の関数 $s : n \to \{\pm 1\}$ で書いてある。
+自然数 $n$ と、符号の並び $s = (s_1, \dots, s_n)$（$s_i = \pm 1$）について、次の群を使う。$G_f$ は $n$ から、$G_\infty$ と $G$ は $s$ から定義してあり（同型を除けば $+1$ と $-1$ の個数で決まる）、定義にエルミート空間は出てこない（下の場合 (A)）。空間 $(J, x)$ が要るのは、有理点の群 $\Gamma$ だけである。Lean では $n$ を座標の添字の有限集合、$s$ をその上の関数 $s : n \to \{\pm 1\}$ で書いてある。
 \begin{center}
 \small
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}}
@@ -3305,10 +3305,10 @@ $\Gamma$ & \texttt{U V.J}、\lean{Space.Γ} & 有理点の群：$E$ に成分を
 \end{center}
 $G$ は、点 $x$ を通して（$g \mapsto xgx^{-1}$、\lean{Space.toRatCoords}）空間のアデールのユニタリ群 $U(X)(\mathbb{A})$ と同一視される。$G_f$ はその有限アデールの部分、$\Gamma$ は有理点（$E$ の元を成分とする点）の群である。$G$ そのものは符号だけで決まり、空間によるのは、この同一視と $\Gamma$ である。
 
-\textbf{「階数だけで決まる」「符号だけで決まる」と書くときの、三つの場合。}この文書で、ある対象や主張が「数だけで決まる」と書くとき、理由は三通りあり、区別する。
+\textbf{「階数だけで決まる」「符号だけで決まる」と書くときの、三つの場合。}対象や主張が、空間そのものではなく、階数や符号で決まる、と言えるとき、理由は三通りある。三つは別のことなので、この文書では、どの場合かを書く。
 \begin{enumerate}[label=(\Alph*),leftmargin=*]
 \item \textbf{空間が、初めから出てこない。}自然数、整数の列、行列、多項式だけについての定義や主張。たとえば、隔たりの条件（定義~\ref{def:hasgap}）、シューア jet（定義~\ref{def:jets}）、対応する関数と標準の組（定義~\ref{def:ex-matched}、\ref{def:ex-standard}）。
-\item \textbf{一般の空間について定義してあるが、符号にしかよらない。}$G_\infty$、$G$、ヴェイユ表現の空間 $\mathcal{S}(V)$、真空、ヴェイユ表現 $\omega$。これは、「標準の空間しか使わないから」ではない。Lean の空間は「点つき」で、点 $x$ は、形式を、無限素点で $\mathrm{diag}(s)$、有限素点で単位行列にする、アデールの基底である。この基底で座標を取ると、$V$ のアデールの点は $\mathbb{A}_E^n$ になり、形式はどの空間でも同じ形になる。だから、素点ごとの（局所的な）対象は、符号が同じ空間の全部で、文字通り同じ物になる。空間ごとの違いは、有理点 $E^n$ が $\mathbb{A}_E^n$ の中にどう入っているか（$x^{-1}E^n$）にだけ現れ、それを使うのが、$\Gamma$ とテータ汎関数 $\theta_V$ である。
+\item \textbf{一般の空間について定義してあるが、符号にしかよらない。}ヴェイユ表現の空間 $\mathcal{S}(V)$、真空、ヴェイユ表現 $\omega$（群 $G_\infty$、$G$ は、Lean では空間を引数に取らず、符号から直接定義してあるので、(A) にあたる）。これは、「標準の空間しか使わないから」ではない。Lean の空間は「点つき」で、点 $x$ は、形式を、無限素点で $\mathrm{diag}(s)$、有限素点で単位行列にする、アデールの基底である。この基底で座標を取ると、$V$ のアデールの点は $\mathbb{A}_E^n$ になり、形式はどの空間でも同じ形になる。だから、素点ごとの（局所的な）対象は、符号が同じ空間の全部で、文字通り同じ物になる。空間ごとの違いは、有理点 $E^n$ が $\mathbb{A}_E^n$ の中にどう入っているか（$x^{-1}E^n$）にだけ現れ、それを使うのが、$\Gamma$ とテータ汎関数 $\theta_V$ である。
 \item \textbf{標準の空間についてだけ述べてある。}Lean の主張が、標準の定値空間 $E^n$（$J = 1$、$x = 1$。\lean{stdSpace}）や、標準であるという条件（\lean{IsStd}）を付けた空間についてのもの。標準の空間は階数 $n$ だけで決まるので、主張は $n$ だけによる。たとえば、代数的保型形式、テータ核（定義~\ref{def:kernel}、例~\ref{ex:thetakernel}）、jet の評価 ①、③、上の鎖。この場合、「一般の空間で成り立つが、標準の場合しか使わない」のか、「標準の場合にしか成り立たない」のかは、Lean の主張からは分からない。述べてあるのは標準の場合だけ、ということである。
 \end{enumerate}
 \textbf{Lean の「空間」は、一般のエルミート空間より狭い。}点 $x$ があるという条件は、「すべての有限素点で、形式が単位行列になる基底がある」ことを含む。つまり、すべての有限素点で標準の形式と同型な（どの有限素点でも自己双対な格子を持つ）空間だけが、Lean の \lean{Space} になる（定義からのメインの読み）。Alpöge の証明に出てくる空間は、標準の定値空間 $E^n$、符号つきの対角の空間（\lean{signedSpace}）、それらの直和や、形式を定数倍したもの、点を取り替えたもの（下の鎖 $Y_j$ など）で、どれもこの範囲にある。空間 $X_j$ の群を $G_f(X_j)$、$\Gamma(X_j)$ と書く。
@@ -3320,7 +3320,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 
 \begin{definition}[代数的保型形式]
 \leanhead{\lean{AlgForm}}{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:117}
-自然数 $n$ と重さ $(\kappa, e)$ について、階数 $n$ の標準の定値空間（$E^n$ と形 $\sum_i \bar u_i v_i$。$n$ だけで決まる）の上の、重さ $(\kappa, e)$ の\textbf{代数的保型形式}とは、関数
+自然数 $n$ と重さ $(\kappa, e)$ について、階数 $n$ の標準の定値空間（$E^n$ と形 $\sum_i \bar u_i v_i$。標準の空間についての定義である。上の場合 (C)）の上の、重さ $(\kappa, e)$ の\textbf{代数的保型形式}とは、関数
 \[
   \varphi : G_f \to V_{\kappa, e}
 \]
@@ -3337,7 +3337,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 
 \subsubsection{ヴェイユ表現、真空、テータ関数、jet}\label{sec:weil}
 
-テータ核（次の節）に出てくる対象を定義する。$V$ は CM 体 $E$ 上の階数 $n$、符号 $s$ のエルミート空間（\ref{sec:groups}）。以下の対象のうち、$V$ そのもの（形 $J$ と点 $x$）によるのはテータ汎関数 $\theta_V$ とテータ関数だけで、ほかは $n$ と $s$ だけで決まる。定義はほとんど Lib にある（\src{Lib/Weil/Construction}）。$\mathbb{A}$ は $E$ のアデール、$\mathbb{A}_f$ は有限アデール、$\hat{\mathcal{O}}$ は整な有限アデール、$\psi = \psi_\infty\psi_f$ は加法指標。
+テータ核（次の節）に出てくる対象を定義する。$V$ は CM 体 $E$ 上の階数 $n$、符号 $s$ のエルミート空間（\ref{sec:groups}）。$V$ は、標準の空間に限らない、一般の（点つきの）空間である。以下の対象のうち、$V$ そのもの（形 $J$ と点 $x$）によるのはテータ汎関数 $\theta_V$ とテータ関数だけで、ほかは、$V$ について定義してあるが、$n$ と $s$ にしかよらない（\ref{sec:groups} の場合 (B)）。定義はほとんど Lib にある（\src{Lib/Weil/Construction}）。$\mathbb{A}$ は $E$ のアデール、$\mathbb{A}_f$ は有限アデール、$\hat{\mathcal{O}}$ は整な有限アデール、$\psi = \psi_\infty\psi_f$ は加法指標。
 
 \begin{definition}[ヴェイユのデータ]
 \leanhead{\lean{WeilData}}{Lib/Weil/Construction/WeilData.lean:73}
@@ -3378,7 +3378,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 \item \textbf{有限の平行移動}：有限アデールのベクトル $x$ から、無限素点の部分が $0$、有限部分が $\alpha x$ のアデールのベクトル \texttt{finVec x} を作る。位相を整えた作用素が \texttt{finHeisenbergOp x} $= (\text{1 のべき根})\cdot\varrho(\mathrm{finVec}\,x)$。Alpöge の証明で使う平行移動は、これだけ。
 \item \textbf{有限部分}（\lean{finitePart}）：真空の有限の平行移動 $\mathrm{finHeisenbergOp}(x)\,\mathrm{vac}$ が張る部分空間。テータ核のデータの空間は、これである（例~\ref{ex:thetakernel}）。
 \end{itemize}
-真空、平行移動 $\varrho(y)$、有限部分は、どれも符号 $s$ だけで決まる（Lean では $V$ を引数に取るが、使わない）。
+真空、平行移動 $\varrho(y)$、有限部分は、どれも、一般の空間 $V$ について定義してあるが、符号 $s$ にしかよらない（場合 (B)。Lean では $V$ を引数に取るが、使わない）。
 \end{definition}
 
 \begin{definition}[ヴェイユ表現]
@@ -3387,7 +3387,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 \[
   (g, h) \longmapsto a(\det h)\,b(\det g)^{-1}\,\omega\bigl(x \mapsto h x g^{-1}\bigr)
 \]
-を使う（\lean{pairWeil}）。$\omega$ は符号 $s$ だけで、\lean{pairWeil} は $X$、$X'$ の符号だけで決まる（Lean では空間を引数に取るが、形と点は使わない）。保型指標が\textbf{重さ} $e_a : \Phi \to \mathbb{Z}$ と剰余体の指標 $\psi_w$ を持つ（\lean{AutChar.HasWeight}）とは、有限部分が整な $u$ について $a(u) = \prod_v u_v^{e_a(v)}\prod_w \psi_w(u \bmod w)$ となること。
+を使う（\lean{pairWeil}）。$\omega$ は符号 $s$ に、\lean{pairWeil} は $X$、$X'$ の符号にしかよらない（場合 (B)。Lean では空間を引数に取るが、形と点は使わない）。保型指標が\textbf{重さ} $e_a : \Phi \to \mathbb{Z}$ と剰余体の指標 $\psi_w$ を持つ（\lean{AutChar.HasWeight}）とは、有限部分が整な $u$ について $a(u) = \prod_v u_v^{e_a(v)}\prod_w \psi_w(u \bmod w)$ となること。
 \end{definition}
 
 \begin{definition}[テータ汎関数とテータ関数]
@@ -3404,7 +3404,7 @@ $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の�
 
 \subsubsection{テータ核}\label{sec:kernel}
 
-階数 $n$ と $n'$ の二つの標準の定値空間を考える。（自然数 $n$、$n'$ だけで決まる。Lean では添字の有限集合で書いてある。）それぞれの群を $G_f$、$\Gamma$ と $G'_f$、$\Gamma'$ と書く。$(\kappa, e)$ を階数 $n$ の側の重さ、$(\kappa, e')$ を階数 $n'$ の側の重さとする（ヤング図形 $\kappa$ は共通）。
+階数 $n$ と $n'$ の二つの標準の定値空間を考える。（核の定義は、標準の空間についてのものである。\ref{sec:groups} の場合 (C)。Lean では、階数を添字の有限集合で書いてある。）それぞれの群を $G_f$、$\Gamma$ と $G'_f$、$\Gamma'$ と書く。$(\kappa, e)$ を階数 $n$ の側の重さ、$(\kappa, e')$ を階数 $n'$ の側の重さとする（ヤング図形 $\kappa$ は共通）。
 
 \begin{definition}[核]\label{def:kernel}
 \leanhead{\lean{Kernel}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:132}
@@ -3550,7 +3550,7 @@ Alpöge の証明で実際に作られる核は、テータ核 \lean{thetaKernel
 
 \begin{theorem}[代数的な持ち上げはテータ持ち上げ]\label{thm:istheta}
 \leanhead{\lean{isThetaLift_thetaKernel}}{Lib/Weil/CompactLift/DefiniteThetaLift.lean:358}
-自然数 $0 < n < n'$ について、階数 $n$ と $n'$ の標準の定値空間の間で考える（Lean では階数を添字の有限集合 $n$、$n'$ で書き、ここの $n$ はその元の数にあたる）。重さは \lean{IsLiftWeight} を満たし、尺度 $c \ne 0$、レベル $K$、重さ $e_a$、$e_b$ の保型指標とする。このとき、テータ核（例~\ref{ex:thetakernel}）による持ち上げは、次の意味でテータ持ち上げである（\lean{Space.IsThetaLift}）：どんな多項式 $P$（変数は無限素点ごとの $n' \times n$ 行列の成分）と、階数 $n$ の側の値の空間の上の一次形式 $t$ についても、階数 $n'$ の側の値の空間の上の一次形式 $t'$ があって、すべてのデータ $\Phi$、保型形式 $\varphi$、点 $h$ について
+自然数 $0 < n < n'$ について、階数 $n$ と $n'$ の標準の定値空間の間で考える（標準の空間についての主張である。\ref{sec:groups} の場合 (C)。Lean では階数を添字の有限集合 $n$、$n'$ で書き、ここの $n$ はその元の数にあたる）。重さは \lean{IsLiftWeight} を満たし、尺度 $c \ne 0$、レベル $K$、重さ $e_a$、$e_b$ の保型指標とする。このとき、テータ核（例~\ref{ex:thetakernel}）による持ち上げは、次の意味でテータ持ち上げである（\lean{Space.IsThetaLift}）：どんな多項式 $P$（変数は無限素点ごとの $n' \times n$ 行列の成分）と、階数 $n$ の側の値の空間の上の一次形式 $t$ についても、階数 $n'$ の側の値の空間の上の一次形式 $t'$ があって、すべてのデータ $\Phi$、保型形式 $\varphi$、点 $h$ について
 \[
   \int_{\Gamma\backslash G} \theta\bigl(\omega(g, h)(P \otimes \Phi)\bigr)\cdot t\bigl(\varphi(g)\bigr)\,dg \;=\; t'\bigl((\theta_\Phi\varphi)(h)\bigr).
 \]
@@ -4166,7 +4166,7 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 \item \textbf{標準データ}（\lean{standardData}、$\delta = 1$）：整な真空を、$p$ の上で整な有限アデールの点で平行移動したものの、$\iota_p$ で整になる複素数を係数とする一次結合の全体。
 \item \textbf{テータ級数}（\lean{Space.jetSeries}）：$\phi$ のテータ関数の $0$ でのテイラー級数で、変数を $a$ 倍したもの。$z^\alpha$ の係数は $a^{|\alpha|}/\alpha!$ 掛ける $\theta(v_\alpha \otimes \phi)$（$v_\alpha$ は単項式 $z^\alpha$ のフォック・ベクトル）。ここでは $a = c\cdot\mathrm{jetScale}$、$\mathrm{jetScale} = \mathrm{periodFactor}\cdot\sqrt{2\pi/\sqrt d}/\Omega_0$（$\Omega_0$ は CM 周期。\lean{Parameters.jetScale}）。
 \end{itemize}
-整な真空も標準データも、階数と符号だけで決まる。Lean では空間 $V$ を引数に取るが、$\mathcal{S}(V)$、真空、有限の平行移動はどれも符号だけで決まるので、$V$ の形と点は効かない（③′ で使うのは、標準の定値空間の間の $\mathrm{Hom}$ の場合）。
+整な真空も標準データも、一般の空間 $V$ について定義してあるが、階数と符号にしかよらない（\ref{sec:groups} の場合 (B)）。Lean では空間 $V$ を引数に取るが、$\mathcal{S}(V)$、真空、有限の平行移動はどれも符号だけで決まるので、$V$ の形と点は効かない（③′ で使うのは、標準の定値空間の間の $\mathrm{Hom}$ の場合）。
 \end{definition}
 
 ③ の主張は、定理~\ref{e3:thm:3}（\ref{sec:fourclaims} の主張 2。\lean{norm_jet_minorProd_jetSeries_le}）で述べた：標準データのテータ級数 $F$ の jet を、ヤング図形の小行列式の積 $P_y$ に沿って取ったものは、$v(P_y(\partial)F(0)) \ge D - fN^3(1 + \log_p\max(B, 1))$ を満たす。
@@ -4719,7 +4719,7 @@ $D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}
 
 \begin{definition}[主成分]\label{def:mainsummand}
 \leanhead{\lean{Selmer.IsMainSummand}、\lean{Selmer.HasLiftTrace}、\lean{Selmer.IsMainSummandLike}}{New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:687、New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:680、New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:438}
-$O$ を降下のデータ（定義~\ref{def:descentpair}。階数 $r$ の空間 $W$ と、階数 $n = r + t$ の標準の定値空間 $V = I_n$（$n$ だけで決まる）。この定義で $O$ から使うのは、階数の差 $t = n - r$ と $U(1)$ の指標 $\mu$（\lean{u1Char}）だけで、$O$ の空間 $W$ は使わない）、$z$ をヘッケ固有値の組、$R$ を、$E$ の絶対ガロア群の、階数 $r$ の $\ell$ 進表現とする。$R$ が、$O$ と $z$ の\textbf{主成分}であるとは、次の二つを満たすことである。
+$O$ を降下のデータ（定義~\ref{def:descentpair}。階数 $r$ の空間 $W$ と、階数 $n = r + t$ の標準の定値空間 $V = I_n$。この定義で $O$ から使うのは、階数の差 $t = n - r$ と $U(1)$ の指標 $\mu$（\lean{u1Char}）だけで、$O$ の空間 $W$ は使わない）、$z$ をヘッケ固有値の組、$R$ を、$E$ の絶対ガロア群の、階数 $r$ の $\ell$ 進表現とする。$R$ が、$O$ と $z$ の\textbf{主成分}であるとは、次の二つを満たすことである。
 \begin{enumerate}[label=(\alph*)]
 \item $R$ は、条件 \lean{IsMainSummandLike} を満たす（共役自己双対で、ホッジ・テイトの跳びが決まった形をし、$p_0p_1$ の上の惰性の作用が抑えられ、格子の像が全行列を張る、などの条件の束）。
 \item \textbf{跡の等式}：指標が $\mu\vartheta$（$O$ の指標 $\mu$ を穏やかな指標 $\vartheta$ でひねったもの）である任意の降下のデータ $O'$（$r$、$n$ は同じ。空間 $W'$ は問わない） と、$O'$ の側の固有形式 $y$ で、$z$ の持ち上げのヘッケ多項式を持つものについて、$y$ に付くガロア表現 $S$（を正規化したもの）の跡は
@@ -5528,7 +5528,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 
 \subsubsection{左の道：空の行を持つ組の値は、大きすぎない}
 
-空の行を持つ組 $q = (\nu, z)$（\lean{HasEmptyRow}）とは、重さ $c$ が、すべての無限素点 $\tau$ で $c(\tau) = z$ となる組である。行の長さ $\ell_\tau = c(\tau) - z$ がすべて $0$ で、持ち上げの値に微分が現れない。持ち上げの行き先は $U(n)$ で、階数は $n = 2z \ge 4$ である。階数は $z$ だけで決まる（Lean の \lean{HasEmptyRow} は、元の数が $2z$ の添字の有限集合 $n$ を取る形で書いてあり、主張に現れるのはその元の数だけである）。$\varphi_q$ をひねらない持ち上げ、$A_q = n_q\|\varphi_q\|^2$ をその整数倍（\lean{integralAlgebraicPart}。定理~\ref{br:thm:norm} の証明と同じ）とする。
+空の行を持つ組 $q = (\nu, z)$（\lean{HasEmptyRow}）とは、重さ $c$ が、すべての無限素点 $\tau$ で $c(\tau) = z$ となる組である。行の長さ $\ell_\tau = c(\tau) - z$ がすべて $0$ で、持ち上げの値に微分が現れない。持ち上げの行き先は、階数 $n = 2z \ge 4$ の標準の定値空間の群 $U(n)$ である（標準の空間についての主張である。\ref{sec:groups} の場合 (C)。Lean の \lean{HasEmptyRow} は、元の数が $2z$ の添字の有限集合 $n$ を取る形で書いてあり、主張に現れるのはその元の数だけである）。$\varphi_q$ をひねらない持ち上げ、$A_q = n_q\|\varphi_q\|^2$ をその整数倍（\lean{integralAlgebraicPart}。定理~\ref{br:thm:norm} の証明と同じ）とする。
 
 \begin{theorem}[空の行を持つ組の値の平均]\label{br:thm:mean}
 \leanhead{\lean{algebraicPartMean_spec}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:711}
@@ -5631,7 +5631,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 
 \begin{theorem}[最後の経路の核の大きさ]\label{br:thm:lastkernel}
 \leanhead{\lean{sqrt_weylNormSq_lastPathKernel_le}}{New/Determinant/AuxiliaryForms/SpanningForms.lean:322}
-ひねらない場合を考える。$z$ を半分、$0 \le j < m$ とし、$k_{z,j}$ を、最後の経路の半分 $z$ の $j$ 番目の空間から次の空間への持ち上げのテータ核（\lean{lastPathKernel}）とする。最後の経路の空間は標準の定値空間なので、この核は階数、重さ、レベル、指標だけで決まる。辺の上の行列の組 $S$ が与えるデータについて、点 $g$ での値 $v$ を点 $h$ での値に送る作用素 $k_{z,j}(g, h; S)$ は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+ひねらない場合を考える。$z$ を半分、$0 \le j < m$ とし、$k_{z,j}$ を、最後の経路の半分 $z$ の $j$ 番目の空間から次の空間への持ち上げのテータ核（\lean{lastPathKernel}）とする。最後の経路の空間は標準の定値空間で（\ref{sec:groups} の場合 (C)）、この核は階数、重さ、レベル、指標で決まる。辺の上の行列の組 $S$ が与えるデータについて、点 $g$ での値 $v$ を点 $h$ での値に送る作用素 $k_{z,j}(g, h; S)$ は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
 \[
   \sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ k_{z,j}(g, h; S)\,v\bigr)} \;\le\; \exp\bigl(x^{99}b^2\bigr)\cdot\sqrt{\mathrm{weylNormSq}(\sigma \circ v)}
 \]
@@ -5819,7 +5819,7 @@ $\Xi$ は、$y_-$ と $y_+$ を、それぞれの半分の辺に沿って持ち�
 
 \subsection{① の証明：四つの段}\label{app:e1}
 
-\ref{sec:e1} の定理~\ref{e1:thm:goal}（① シューア jet の大きさ）の証明を、四つの段に分け、各段のゴール（主張）を順に書く。各段の中の証明は扱わない。この付録では、$n, n'$ は階数（自然数）とする。Lean ではこれらを添字の有限集合で書くので、$G_f(n)$、\texttt{WeylIndex n κ}、$\Phi \times n' \times n$ などの $n$ は、元の数が $n$ の添字の集合と読む。$E$ 上の標準の空間（符号がすべて $+1$、点は単位行列）は階数だけで決まる（点が単位行列なので、形式の行列も単位行列になる）。
+\ref{sec:e1} の定理~\ref{e1:thm:goal}（① シューア jet の大きさ）の証明を、四つの段に分け、各段のゴール（主張）を順に書く。各段の中の証明は扱わない。この付録では、$n, n'$ は階数（自然数）とする。Lean ではこれらを添字の有限集合で書くので、$G_f(n)$、\texttt{WeylIndex n κ}、$\Phi \times n' \times n$ などの $n$ は、元の数が $n$ の添字の集合と読む。この付録の主張の多くは、$E$ 上の標準の空間（符号がすべて $+1$、点は単位行列）についてのものである（\ref{sec:groups} の場合 (C)）。標準の空間は階数で決まる（点が単位行列なので、形式の行列も単位行列になる）。標準でない空間も許す補題（補題~\ref{e1:lem:integral}、\ref{e1:lem:omegavac}）は、そのつど断る。
 
 \subsubsection{主張どうしの関係}
 
@@ -5963,7 +5963,7 @@ $L > 0$、$u, R \in \mathbb{R}$、$\rho(\tau, i) \ge 0$（$\tau \in \Phi$、$i \
 
 \begin{proposition}[コーシーの評価]\label{e1:prop:cauchy}
 \leanhead{\lean{Parameters.norm_jet_translate_le}}{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:652}
-$V$ は $n' \times n$ 行列の空間 $\mathrm{Hom}(E^n, E^{n'})$ を、階数 $n'n$ の標準の空間（符号がすべて $+1$、点は単位行列）と見たもの（標準の空間は階数だけで決まるので、主張は自然数 $n, n'$ だけによる。Lean では、添字の集合 $n' \times n$ の上の空間 $V$ に、標準であるという条件 \lean{IsStd} を付けて書いてある）、$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$、$c \in \mathbb{C}$、$Q$ は多項式、$L \in \mathbb{N}$、$w, A, T \in \mathbb{R}$ で、$0 \le A$、$\|\sigma c\|^2 / \Omega \le T$、\texttt{HasConjugateGrowth σ Q T L w A} とする。有限アデールのベクトル $x$ と $g \in G_f(n' \times n)$ について
+$V$ は $n' \times n$ 行列の空間 $\mathrm{Hom}(E^n, E^{n'})$ を、階数 $n'n$ の標準の空間（符号がすべて $+1$、点は単位行列）と見たもの（標準の空間についての主張である。Lean では、添字の集合 $n' \times n$ の上の空間 $V$ に、標準であるという条件 \lean{IsStd} を付けて書いてある）、$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$、$c \in \mathbb{C}$、$Q$ は多項式、$L \in \mathbb{N}$、$w, A, T \in \mathbb{R}$ で、$0 \le A$、$\|\sigma c\|^2 / \Omega \le T$、\texttt{HasConjugateGrowth σ Q T L w A} とする。有限アデールのベクトル $x$ と $g \in G_f(n' \times n)$ について
 \begin{align*} &\Bigl\| \sigma\Bigl( \mathrm{jet}\,Q\; \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr) \Bigr) \Bigr\| \\ &\qquad\le \exp\bigl(c_P (q_1 n'n + 1)^2 + w\bigr) (2L+2)^{|\Phi|\,n'n} \cdot A. \end{align*}
 \end{proposition}
 \rel{定理~\ref{e1:thm:conj}（$\Lambda$ と $t$）、補題~\ref{e1:lem:integral}（共役した jet を積分に）、定理~\ref{e1:thm:vacsize}（$\Lambda F$ の値）、補題~\ref{e1:lem:gauss}（積分の評価）}{命題~\ref{e1:prop:b}（平行移動一つずつに当てる。$Q, T, L, w, A$ はそのまま渡す）}
@@ -6076,7 +6076,7 @@ $d$ は $d \equiv 7 \pmod 8$ の素数、$K = \mathbb{Q}(\sqrt{-d})$、CM 格子
 
 \begin{theorem}[共役した真空の大きさ]\label{e1:thm:vacsize}
 \leanhead{\lean{IsJetConjugation.norm_map_intVacuum_le}}{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:479}
-$V$ は $E$ 上の階数 $n$ の標準の空間（符号がすべて $+1$、点は単位行列。標準の空間は階数 $n$ だけで決まる）、\texttt{IsJetConjugation V σ t b Λ} とする。有限アデールのベクトル $x$、$g \in G_f(n)$、アデールのベクトル $y$ について
+$V$ は $E$ 上の階数 $n$ の標準の空間（符号がすべて $+1$、点は単位行列）、\texttt{IsJetConjugation V σ t b Λ} とする。有限アデールのベクトル $x$、$g \in G_f(n)$、アデールのベクトル $y$ について
 \[ \bigl| \Lambda\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr)(y) \bigr| \le \exp\bigl(c_P (q_1 n + 1)^2\bigr). \]
 \end{theorem}
 \rel{定義~\ref{e1:def:conj} (b)（$\Lambda\theta^\circ = a \cdot \omega(1,u)\,\mathrm{vacElem}$、$\Lambda\theta^\circ$ の値は $\theta^\circ$ の値の共役）、補題~\ref{e1:lem:galvac}（$|a|$）、補題~\ref{e1:lem:omegavac}（真空の値）}{命題~\ref{e1:prop:cauchy}（被積分関数の $\Lambda F$ の値、$M = c_P(q_1 n+1)^2$）}
