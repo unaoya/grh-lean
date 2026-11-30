@@ -8,7 +8,7 @@
 <h2 id="app:e3"><span class="secno" data-lv="1">A.3</span> ③ の証明：辞書と勘定</h2>
 <p><span class="anchor"></span></p>
 <p><a class="ref" href="sec-e3.html#sec:e3">8.6</a> の定理 <a class="ref" href="sec-sfinjet.html#e3:thm:3">1.14</a>（③）の証明の二つの部品、「標準データのテータ級数は正規形を持つ」（辞書）と「勘定」の中身。</p>
-<h3 id="zztok3077zz-1-標準データのテータ級数は正規形を持つ"><span class="secno" data-lv="2">A.3.1</span> (1) 標準データのテータ級数は正規形を持つ</h3>
+<h3 id="zztok3092zz-1-標準データのテータ級数は正規形を持つ"><span class="secno" data-lv="2">A.3.1</span> (1) 標準データのテータ級数は正規形を持つ</h3>
 <p>二つの独立な主張を組み合わせる。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -77,7 +77,7 @@
 <li><p><strong>未解決の問い</strong>：同種（複素トーラスの準同型と、テータ関数の同種公式による引き戻し）を通す経路の方が、辞書をより簡単に証明できる可能性はあるか。特に、難しいのが関数の恒等式なのか、<span class="math inline">\(H\)</span> が <span class="math inline">\(p\)</span> 進で整であること（整数性）なのかを見極める必要がある。別に調べる。</p></li>
 </ul>
 </div>
-<h3 id="zztok3101zz-2-勘定の三段"><span class="secno" data-lv="2">A.3.2</span> (2) 勘定の三段</h3>
+<h3 id="zztok3116zz-2-勘定の三段"><span class="secno" data-lv="2">A.3.2</span> (2) 勘定の三段</h3>
 <p>勘定の中心は、目印と電荷を入れた一般形 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L572"><code>norm_jet_minorProd_le_of_isChargeExponent</code></a>（<span class="src">Count.lean</span>）で、その証明の注釈は三段に分ける。目印なし・電荷 <span class="math inline">\(1\)</span> の場合が定理 <a class="ref" href="sec-e3.html#e3:thm:count">8.13</a>。</p>
 <ol class="ol-plain">
 <li><p><strong>新しい方向と連鎖律。</strong></p>
@@ -90,7 +90,7 @@
 </ol>
 <p><strong>合わせると</strong>、連鎖律の比の分（<span class="math inline">\(\varpi\)</span> の分 <span class="math inline">\(\rho_p B\)</span>、電荷、行列式の分）を引いて <span class="math display">\[v\bigl(P_y(\partial)F(0)\bigr) + (\text{電荷}) \;\ge\; \gamma_p B - v(\pi_p)\sum_{e}\sum_\tau \mathrm{deductionTerm} - f N^3(\lfloor\log_p B\rfloor + 1),\qquad \gamma_p = \frac{1}{p-1} - \rho_p .\]</span> <strong>予測される整除性の形にする</strong>：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L546"><code>mul_sum_deductionTerm_le</code></a>（<span class="src">Count.lean:551</span>） <span class="math display">\[v(\pi_p)\sum_{e}\sum_\tau \mathrm{deductionTerm} \;\le\; \gamma_p B - D\]</span> （目印のある素点では高さ <span class="math inline">\(1\)</span> の列を除いたヤング図形で）から、右辺は <span class="math inline">\(D - (\text{誤差})\)</span> 以上になる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L650"><code>norm_jet_minorProd_le_of_charges</code></a>）。</p>
 <p><strong>解釈</strong>（推測を含む）：付値の利得の源は微分の階乗（箱一つあたり <span class="math inline">\(1/(p-1)\)</span>）で、尺度 <span class="math inline">\(\varpi\)</span> の分 <span class="math inline">\(\rho_p\)</span> を引いた <span class="math inline">\(\gamma_p\)</span> が箱あたりの利得。正規形の悪い部分 <span class="math inline">\(\exp(c_\varpi\Xi)\)</span> は、結合を割り切れるようにする方向の取り替えの「費用」（行列式の付値）として、相手の素点の列の数に応じて利得を削る。その費用が <span class="math inline">\(\mathrm{deductionTerm}\)</span> で、<span class="math inline">\(D\)</span> の <span class="math inline">\((a_\tau/p^e - a_{\tau&#39;} - \cdots)_+\)</span> の形になる。</p>
-<h3 id="zztok3113zz-等式と不等式書き換えで-jet-は保たれる"><span class="secno" data-lv="2">A.3.3</span> 等式と不等式：書き換えで jet は保たれる</h3>
+<h3 id="zztok3128zz-等式と不等式書き換えで-jet-は保たれる"><span class="secno" data-lv="2">A.3.3</span> 等式と不等式：書き換えで jet は保たれる</h3>
 <p>辞書による書き換えは近似ではなく<strong>冪級数の等式</strong>で、jet はそのまま保たれる。③′ までの鎖のうち、等式と不等式は次のとおり。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -140,7 +140,7 @@
 <li><p>辞書の右辺の <span class="math inline">\(H\)</span> が<strong>整</strong>であることが効いている。多変数の正規形は「<span class="math inline">\(\theta\)</span> の積 <span class="math inline">\(\times\)</span> 任意の整な <span class="math inline">\(H\)</span>」について述べるので、<span class="math inline">\(H\)</span> は評価の邪魔をしない。<span class="math inline">\(H\)</span> が整でなければ正規形が崩れる。</p></li>
 <li><p>勘定の性格：データの設定（体と素点の定義）を除くと、勘定が使う Lib は 96 宣言（冪級数、<span class="math inline">\(\pi_p\)</span>・<span class="math inline">\(\rho_p\)</span> などの記号の定義、シューア加群の小行列式）。中身は、ヤング図形の列の組み合わせ的な勘定と、整数環の上の線形代数（方向の取り替え）と、階乗の付値。<strong>解釈</strong>（推測を含む）：算術の中身は正規形に集まっていて、勘定はその帳簿付け。</p></li>
 </ul>
-<h3 id="zztok3118zz-辞書の材料ヴェイユ表現真空タイトなフレーム"><span class="secno" data-lv="2">A.3.4</span> 辞書の材料：ヴェイユ表現、真空、タイトなフレーム</h3>
+<h3 id="zztok3133zz-辞書の材料ヴェイユ表現真空タイトなフレーム"><span class="secno" data-lv="2">A.3.4</span> 辞書の材料：ヴェイユ表現、真空、タイトなフレーム</h3>
 <p><span class="anchor" id="e3:sec:defs"></span></p>
 <p>辞書に出てくる対象の定義を、Lean の docstring から書く（grh。定義はほとんど Lib にある）。<span class="math inline">\(E\)</span> は CM 体、<span class="math inline">\(\Phi\)</span> はその CM 型（無限素点ごとの複素埋め込み）、<span class="math inline">\(\mathbb{A}\)</span> はアデール、<span class="math inline">\(\mathbb{A}_f\)</span> は有限アデール、<span class="math inline">\(\hat\mathcal{O}\)</span> は整な有限アデール、<span class="math inline">\(\psi = \psi_\infty\psi_f\)</span> は加法指標。</p>
 <div class="env def" data-num="A.22"><p class="env-head"><span class="env-name">定義 A.22</span><span class="env-title">（タイトなフレーム）</span></p>
@@ -152,7 +152,7 @@
 <li><p>長さ <span class="math inline">\(b^2\)</span>（<span class="math inline">\(b\)</span> は <span class="math inline">\(p\)</span> と素）のフレーム <span class="math inline">\(w\)</span> から、ベクトル <span class="math inline">\(w_i/(bk)\)</span> を <span class="math inline">\(E^n\)</span> の各座標に置くと、恒等の分解 <span class="math inline">\(z = \sum k^2(u^\dagger z)\,u\)</span> になる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L75"><code>IsTightFrame.isResolution</code></a>）。</p></li>
 <li><p>長さを <span class="math inline">\(q_1\)</span> と素にするフレーム（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/ShortVectors.lean#L561"><code>pairedOrbitLength_spec</code></a>、<span class="src">Vacuum/ShortVectors.lean</span>）：<span class="math inline">\(\beta = (1+\sqrt{-d})/2\)</span>、<span class="math inline">\(2^j \ge q_1\)</span> として、トレースについて <span class="math inline">\(\zeta\)</span> の冪に双対な基底に <span class="math inline">\(\bar\beta^j\)</span> を掛けたもの <span class="math inline">\(e_i\)</span> と、<span class="math inline">\(\zeta^{-k}\)</span>、<span class="math inline">\(\zeta^k\tau(e_i)\)</span> の軌道から組み、一部の組を和に置き換えて、交差項 <span class="math inline">\(\beta^j + \bar\beta^j\)</span> で長さを <span class="math inline">\(q_1\)</span> と素にする。</p></li>
 </ul>
-<h3 id="zztok3128zz-辞書の構造"><span class="secno" data-lv="2">A.3.5</span> 辞書の構造</h3>
+<h3 id="zztok3143zz-辞書の構造"><span class="secno" data-lv="2">A.3.5</span> 辞書の構造</h3>
 <p>辞書 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L558"><code>exists_jetSeries_map_eq_thetaProd_pow_mul</code></a>（<span class="src">Vacuum/StandardDataProducts.lean:566</span>、証明 71 行）の証明の組み立て。依存の図と部品ごとの表は HTML の節「辞書の構造」にある。</p>
 <ol class="ol-plain">
 <li><p><strong>帰納法の形</strong>：標準データは「整な真空の平行移動」の <span class="math inline">\(p\)</span> 整な一次結合なので、生成元について、テータ級数が「<span class="math inline">\(\theta\)</span> の積の <span class="math inline">\(N\)</span> 乗 <span class="math inline">\(\times\)</span> 整な級数」になる元の加群（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L494"><code>thetaMultiples</code></a>）に入ることを示せばよい。一次結合で閉じているので、全体に広がる。</p></li>

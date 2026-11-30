@@ -2859,7 +2859,54 @@ $\mathfrak{c}$ を穏やかな指標、$x$、$y$ を無限素点のフォック�
 \leanhead{\lean{Exchange.exists_rowColExchangeIdentity_sum}、\lean{Exchange.rowColExchangeIdentity_of_periods}}{New/Determinant/Exchange/RealVectors.lean:966、New/Determinant/Exchange/LargeTriple.lean:1163}
 $X$ を、$W_1$ に双曲平面を $\mathrm{rk}\,V'$ 枚足した空間とする（$W_1$ の階数は偶数）。$v$ を $(W_1, V')$ の、$v_1$ を $(W_1, W_1)$ のシュワルツのベクトルとする。このとき、$(X, V' \oplus W_1)$ のベクトル $\Phi$ と、$(X, V')$ のベクトル $\Lambda$ で、$\Lambda$ の $0$ での切り口が $v$ であるものと、正の数 $K_0$（周期の尺度）があって、分母 $K_0^{-2}$、比 $\ell_{W_1}(\cdot\,; v_1)$ の交換が成り立つ。
 \end{theorem}
-頂上では、大きい側が $V' \oplus W_1$、小さい側が $V'$ である。等式は、$[U(W_1)]$ の上の周期の恒等式から出る（\lean{exists_standardExchangeAt_of_periodIdentity}）。係数について $|c| = K_0\,|I_0|$（$I_0$ は等しい階数のテータ積分の値）が、周期の補題の結論に書いてある。
+頂上では、共通の空間が $X$、大きい側が $V = V' \oplus W_1$、小さい側が $V'$ である。$\dim X = \dim V + \dim V'$、$\dim V = \dim V' + 2e$（$e = \dim W_1/2$）で、設定 (E) の次元の関係を満たす。「分母 $K_0^{-2}$、比 $\ell_{W_1}$ の交換」をほどくと、定理~\ref{thm:exchange} と同じ形になる：すべての指標 $\nu$ に複素数 $c$ があって、すべての整な行列 $z$ について
+\[
+  \mathcal{L}_{\Phi}(\text{行の標準の関数}_z) = c\cdot\mathcal{S}_{\Lambda}(\text{列の標準の関数}_z),
+  \qquad
+  |c|^2 = K_0^2\cdot|I_0(\nu)|^2 .
+\]
+$I_0(\nu)$ は、組 $(W_1, W_1)$ の指標の持ち上げ（ベクトル $v_1$、関数 $\chi^{-1}\circ\det$）の、$1$ での値である。この持ち上げは、$U(W_1)(\mathbb{A})$ の上で定数関数になる（\lean{equalRankRamifiedThetaIntegral_isConstant}）ので、$I_0(\nu)$ は一つの数である。頂上では、$c$ の大きさは、$L$ 値ではなく、この周期 $I_0$ である。$|I_0|^2$ が $L_*(\dim W_1/2)$ の定数倍であることは、段 4 が示す。
+
+交換の係数 $c$ は、次の定理で、初めて現れる。
+\begin{theorem}[段 1 の中：係数 $c$ が生まれる所。フーリエ係数の比較]\label{thm:ex-s1c}
+\leanhead{\lean{Exchange.exists_centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{Exchange.IsPeriodIdentity}、\lean{Exchange.exists_standardExchangeAt_of_periodIdentity}}{New/Determinant/Exchange/LargeTriple.lean:1009、New/Determinant/Exchange/LargeTriple.lean:772、New/Determinant/Exchange/LargeTriple.lean:1104}
+$X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}(X, V)$、$y \in \mathcal{F}(X, V')$ をシュワルツのベクトル、$\rho : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
+
+このとき、正の実数 $K_0$ があって、すべての指標 $\nu$ と複素数 $I_0$ について、次が成り立つ。$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\rho$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）なら、複素数 $c$ があって
+\begin{enumerate}[label=(\alph*)]
+\item $|c| = K_0\cdot|I_0|$。
+\item 二つの関数 $F = \mathcal{L}_x(\text{行の標準の関数}_{z_0})$、$F' = \mathcal{S}_y(\text{列の標準の関数}_{z_0}) : U(X)(\mathbb{A}) \to \mathbb{C}$（$z_0$ は、$X$ の分解に合わせた枠）の、フーリエ係数が、$c$ 倍で一致する：
+\[
+  F_{jT}\bigl(n\cdot m(q, g)\bigr) \;=\; c\cdot F'_{jT}\bigl(n\cdot m(q, g)\bigr) .
+\]
+$F_{jT} : U(X)(\mathbb{A}) \to \mathbb{C}$ は、$F$ の、$jT$ でのフーリエ係数（$T$ は $E$ の成分の $\dim V' \times \dim V'$ 行列、$j$ は $E$ の決まった元）。フーリエ係数は、$X$ の分解が決める放物型部分群の、冪単根基の中心に沿ったもの（\lean{centreCoeff}）。$n$ は冪単根基の元、$m(q, g)$ はレヴィ部分群の元（$q \in GL_{\dim V'}(\mathbb{A}_E)$、$g \in U(W_1)(\mathbb{A})$）。$(T, q)$ は、\textbf{試験の組}を動く：$T$ が $V'$ の形式で、$q$ が $T$ について自己双対な格子の基底（の定数倍）であるか、または、$T$ が可逆で、$V'$ の符号で表されないもの。
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{主張は「$c$ があって」だが、証明は、$c$ を式で与える。}証明の中で、
+\[
+  c \;=\; R\cdot\kappa_0\cdot\varepsilon\cdot\nu^{E}(d_0)\cdot I_0
+\]
+と置かれている（証明の本文を読んだ）。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.55\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\toprule
+因子 & 何か & 大きさ \\
+\midrule
+$R$ & $[U(V' \oplus W_1)]$ の上の積分を、$U(V') \times U(W_1)$ を通して段に分けて解くときの定数。重み $\rho$ から決まる & $0$ でない。$\nu$ によらない \\
+$\kappa_0$ & 大きい側と小さい側の、真空の因子の比 $\times$ $\sqrt{|d_0|}^{\,\dim W_1}$ & $0$ でない。$\nu$ によらない \\
+$\varepsilon$ & 行の標準の関数を、局所の枠の標準の形に直すときの定数 & 絶対値 $1$ \\
+$\nu^{E}(d_0)$ & $\nu$ の底変換の、イデール $d_0$ での値。$d_0$ は、$V'$ の点から決まる行列式 & 絶対値 $1$ \\
+$I_0$ & 周期（仮定の中の数。段 1 では、等しい階数の指標の持ち上げの値 $I_0(\nu)$ を入れる） & $\nu$ による \\
+\bottomrule
+\end{tabular}
+\end{center}
+$K_0 = |R\,\kappa_0|$ である。$\nu$ によるのは、位相 $\varepsilon\,\nu^{E}(d_0)$ と、周期 $I_0$ だけで、大きさに効くのは $I_0$ だけである。
+\item \textbf{$c$ は、選ばれるのではなく、計算で出る。}両辺のフーリエ係数を、テータ核の一つの項の積分として書く（大きい側は、固定群が $U(W_1)$ の有理点である項、小さい側は、固定群が自明な項）。大きい側の積分を段に分けて解くと、内側の $[U(W_1)]$ の上の積分が、周期の恒等式によって $I_0$ になり、外に出る（証明の中の注釈による。内側の計算 \lean{exists_integral_thetaTerm_eq_of_periods} は読んでいない）。
+\item \textbf{フーリエ係数の等式から、関数の等式へ。}この定理が言うのは、一つの枠 $z_0$ での、試験の組でのフーリエ係数の一致である。次の補題（\lean{exists_standardExchangeAt_of_periodIdentity}）が、同じ $c$ のまま、すべての整な $z$ についての関数の等式（係数 $c$ の標準のデータの交換）に広げる。二つの辺の差が、小さい側の関数についての同変な線形写像で、一つの標準の関数の所で消えるなら、標準の関数の全部で消える、という議論である（証明の冒頭の注釈による）。
+\item \textbf{周期の恒等式}（\lean{IsPeriodIdentity}）は、大きい側の核の項を $[U(W_1)]$ の上で積分すると、$\rho\cdot I_0$ に、指標と行列式の因子を掛けた数 $\times$ 小さい側の核の項になる、という主張である（定義の注釈による）。段 1 の定理（\lean{exists_rowColExchangeIdentity_sum}）は、隆起関数を切り口に持つベクトルを作って、これを満たす。
+\end{itemize}
 
 \begin{theorem}[段 2：平面を一枚除く]\label{thm:ex-s2}
 \leanhead{\lean{Exchange.exists_planeExchange_size}、\lean{Exchange.StandardExchangeAt.of_planeConstantTerm_eq}、\lean{Exchange.removePlaneVector_spec}}{New/Determinant/Exchange/RemovingPlanes.lean:545、New/Determinant/Exchange/RemovingPlanes.lean:594、New/Determinant/Exchange/RemovingPlanes.lean:625}
@@ -2978,7 +3025,7 @@ $e = \mathrm{rk}\,V - \mathrm{rk}\,W/2$ とする。指標によらない正の�
 \toprule
 段 & 係数 $c$ & 大きさの定数 \\
 \midrule
-1 頂上 & $|c| = K_0\,|I_0|$ & 分母 $K_0^{-2}$。比は、等しい階数の周期 $\ell$ \\
+1 頂上 & $c = R\,\kappa_0\,\varepsilon\,\nu^{E}(d_0)\,I_0$（定理~\ref{thm:ex-s1c}）。$|c| = K_0\,|I_0|$ & 分母 $K_0^{-2}$。比は、等しい階数の周期 $\ell$ \\
 2 平面を一枚除く & $c \mapsto c\,\kappa_0/\gamma$ & 分母に $\mathrm{planeSize}/|\kappa_0|^2$ が掛かる。$|\gamma|^2$ が $L_*$ を一段進める \\
 3 全部の関数へ & 同じ $c$（向きを戻すとき、絶対値 $1$ の位相が掛かる） & 変わらない \\
 4 等しい階数 & — & $\ell = C_0 > 0$（指標によらない） \\
