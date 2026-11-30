@@ -8,7 +8,7 @@
 <h2 id="sec:normalform"><span class="secno" data-lv="1">8.5</span> 有限素点：⓪ 正規形</h2>
 <p><span class="anchor"></span></p>
 <p><span class="math inline">\(K\)</span> で分解しない素数 <span class="math inline">\(p\)</span> での、テータ積（<a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の (B)）についての <span class="math inline">\(p\)</span> 進の主張。ヴェイユ表現の側のテータ関数は出てこない。不等式ではなく、③ と ④ の両方の土台になる。一変数の場合の証明の流れは付録 <a class="ref" href="app-nf.html#app:nf">A.2</a> に置く。設定のうち、<span class="math inline">\(K\)</span>、<span class="math inline">\(E\)</span>、<span class="math inline">\(\theta\)</span>、恒等の分解、テータ積は <a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> と同じもの（<span class="math inline">\(\theta\)</span> は <span class="math inline">\(\theta_C\)</span>）。</p>
-<h3 id="zztok1792zz-設定と記号"><span class="secno" data-lv="2">8.5.1</span> 設定と記号</h3>
+<h3 id="zztok1810zz-設定と記号"><span class="secno" data-lv="2">8.5.1</span> 設定と記号</h3>
 <ul>
 <li><p><span class="math inline">\(d \equiv 7 \pmod 8\)</span> は素数、<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、<span class="math inline">\(\chi_K(n) = (n/d)\)</span>（ルジャンドル記号）。<span class="math inline">\(E = K(\zeta_{q_1})\)</span> は 1 の <span class="math inline">\(q_1\)</span> 乗根を添えた CM 体で、<span class="math inline">\(E\)</span> の無限素点の集合 <span class="math inline">\(\Phi\)</span> は <span class="math inline">\(\mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^\times\)</span> と同一視される。</p></li>
 <li><p><span class="math inline">\(p\)</span> は <span class="math inline">\(K\)</span> で<strong>分解しない</strong>素数（<span class="math inline">\(\chi_K(p) \ne 1\)</span>）：惰性（<span class="math inline">\(\chi_K(p) = -1\)</span>）か分岐（<span class="math inline">\(p = d\)</span>）。</p></li>
@@ -27,7 +27,7 @@
 <li><p>ひねりの族 <code>θ : PrimePadicIso → D.MFoldTwist</code>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/FitTwists.lean#L238"><code>IsRegularFamily</code></a>）は、組ごとに違うひねりを選んでよい形になっている（どう効くかは未読）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1808zz-正規形の材料"><span class="secno" data-lv="2">8.5.2</span> 正規形の材料</h3>
+<h3 id="zztok1826zz-正規形の材料"><span class="secno" data-lv="2">8.5.2</span> 正規形の材料</h3>
 <div class="env def" data-num="8.3"><p class="env-head"><span class="env-name">定義 8.3</span><span class="env-title">（相手と指数の集合）</span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L107"><code>Parameters.partner</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/FormalGroup/PrimeNotation.lean#L177"><code>partnerExponents</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L107"><span class="src">New/Derivatives/FormalGroup/ThetaProducts.lean:107</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/FormalGroup/PrimeNotation.lean#L177"><span class="src">Lib/CM/FormalGroup/PrimeNotation.lean:177</span></a></p>
 <p><span class="math inline">\(I_p^\circ\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/FormalGroup/PrimeNotation.lean#L177"><code>partnerExponents</code></a>）は、<span class="math inline">\(p\)</span> が惰性なら奇数全体、<span class="math inline">\(p = d\)</span> ならすべての <span class="math inline">\(e \ge 0\)</span>。素点 <span class="math inline">\(\tau\)</span> と <span class="math inline">\(e \in I_p^\circ\)</span> について、<span class="math inline">\(\tau\)</span> の<strong>相手</strong>は <span class="math inline">\(\tau&#39; = -p^e\tau\)</span>：<span class="math inline">\(-p^e\)</span> の <span class="math inline">\((\mathbb{Z}/q_1)^\times\)</span> の類が名指す素点を <span class="math inline">\(\tau\)</span> に掛けたもの（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L107"><code>Parameters.partner</code></a>）。</p>
@@ -46,7 +46,7 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/NormalForm.lean#L50"><code>HasNormalForm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/NormalForm.lean#L46"><span class="src">New/Derivatives/FormalGroup/NormalForm.lean:46</span></a></p>
 <p>冪級数 <span class="math inline">\(F\)</span> が、<span class="math inline">\(I_p^\circ\)</span>、相手の規則、<span class="math inline">\(\varpi\)</span>、<span class="math inline">\(\lambda\)</span> について<strong>正規形を持つ</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/NormalForm.lean#L50"><code>HasNormalForm</code></a>）とは、整な冪級数 <span class="math inline">\(W\)</span> があって <span class="math display">\[F(\varpi z) = W(z)\cdot \exp\bigl(c_\varpi\, \Xi_\lambda(z)\bigr)\]</span> となること。</p>
 </div>
-<h3 id="zztok1828zz-主張"><span class="secno" data-lv="2">8.5.3</span> 主張</h3>
+<h3 id="zztok1846zz-主張"><span class="secno" data-lv="2">8.5.3</span> 主張</h3>
 <div class="env thm" data-num="8.7" id="nf:thm:nf"><p class="env-head"><span class="env-name">定理 8.7</span><span class="env-title">（テータ積の正規形）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L443"><code>hasNormalForm_atRoot</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L439"><span class="src">New/Derivatives/FormalGroup/ThetaProducts.lean:439</span></a></p>
@@ -74,7 +74,7 @@
 <li><p><strong>二つの CM が出会う所</strong>：どちらも「<span class="math inline">\(p\)</span> は <span class="math inline">\(K\)</span> で惰性」という同じ事実を使う。曲線の側では超特異になり、<span class="math inline">\(q_p = p^2\)</span>、指数 <span class="math inline">\(e\)</span> は奇数（一変数の (iii)）。<span class="math inline">\(E\)</span> の側では、フロベニウスの奇数乗が <span class="math inline">\(K\)</span> の上で共役になり、相手の規則 <span class="math inline">\(-p^e\tau\)</span> が決まる。一変数の <span class="math inline">\(z^{p^e}z\)</span>（<span class="math inline">\(e\)</span> 奇数）が、多変数では「素点 <span class="math inline">\(\tau\)</span> とその相手 <span class="math inline">\(-p^e\tau\)</span> の結合」になる。</p></li>
 </ul>
 </div>
-<h3 id="zztok1847zz-各部分の-p-進の大きさ"><span class="secno" data-lv="2">8.5.4</span> 各部分の <span class="math inline">\(p\)</span> 進の大きさ</h3>
+<h3 id="zztok1865zz-各部分の-p-進の大きさ"><span class="secno" data-lv="2">8.5.4</span> 各部分の <span class="math inline">\(p\)</span> 進の大きさ</h3>
 <div class="center">
 <div class="tablewrap"><table>
 <thead>
@@ -142,7 +142,7 @@
 </ul>
 <p><strong>解釈</strong>（推測を含む）：<span class="math inline">\(|\varpi| = p^{-\rho_p}\)</span>、<span class="math inline">\(\rho_p = v(\pi_p)/(q_p - 1)\)</span> は、高さ 2 の形式群（超特異な CM 楕円曲線）の、零でない <span class="math inline">\(\pi_p\)</span> 等分点の付値と同じ形をしている。<span class="math inline">\(\varpi\)</span> は、その形式群の自然な尺度と思われる。</p>
 </div>
-<h3 id="zztok1850zz-記号の意味気持ち"><span class="secno" data-lv="2">8.5.5</span> 記号の意味（気持ち）</h3>
+<h3 id="zztok1868zz-記号の意味気持ち"><span class="secno" data-lv="2">8.5.5</span> 記号の意味（気持ち）</h3>
 <p><span class="anchor" id="nf:sec:meaning"></span></p>
 <p>一変数の証明（付録 <a class="ref" href="app-nf.html#app:nf">A.2</a>）を見ると、正規形の記号がどこから来るかが分かる。ここではそれをまとめる。惰性の場合（<span class="math inline">\(q_p = p^2\)</span>、<span class="math inline">\(\pi_p = p\)</span>）で書く。この節の多くは解釈を含む。</p>
 <ul>
@@ -160,7 +160,7 @@
 </ul>
 <p>つまり、利得の源は微分の階乗で、正規形の整な部分 <span class="math inline">\(W\)</span> はそれを保ち、悪い部分 <span class="math inline">\(\exp(c_\varpi\Xi)\)</span> が結合 <span class="math inline">\(\Gamma_e\)</span> を通して利得の一部を削る。③ は <span class="math inline">\(\lambda_{ej}\)</span> が整であることだけを、④ は <span class="math inline">\(\lambda_{e0}\)</span> が単元であることを使う（単元なので、最初の結合の項が法 <span class="math inline">\(\pi_p\)</span> で消えずに残り、整除性がそれ以上は増えない）。</p>
 </div>
-<h3 id="zztok1856zz-正規形の性質とそれを使う評価"><span class="secno" data-lv="2">8.5.6</span> 正規形の性質と、それを使う評価</h3>
+<h3 id="zztok1874zz-正規形の性質とそれを使う評価"><span class="secno" data-lv="2">8.5.6</span> 正規形の性質と、それを使う評価</h3>
 <p>正規形から、次の性質が示されている（<span class="src">New/Derivatives/Divisibility/NormalForm.lean</span>）。<span class="math inline">\(S = I_p^\circ\)</span> とする。</p>
 <ol class="ol-arabicparen">
 <li><p><strong>零錐の上の整数性</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/NormalForm.lean#L274"><code>HasNormalForm.norm_coeff_subst_le_one</code></a>）：<span class="math inline">\(|c_\varpi\pi| \le p^{-1/(p-1)}\)</span> とし、<span class="math inline">\(Z_x\)</span> を定数項の無い整な級数で、<span class="math inline">\(e \le \log_p B\)</span> の <span class="math inline">\(e \in S\)</span> について <span class="math inline">\(\Gamma_e(Z)\)</span> が <span class="math inline">\(\pi\)</span> で割り切れるとする。このとき <span class="math inline">\(F(\varpi Z)\)</span> の <span class="math inline">\(B\)</span> 次以下の係数は整。</p></li>
@@ -169,7 +169,7 @@
 <li><p><strong>法 <span class="math inline">\(\pi\)</span> で十分</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/NormalForm.lean#L143"><code>HasNormalForm.of_dvd_sub</code></a>）：<span class="math inline">\(|c_\varpi\pi| \le p^{-1/(p-1)}\)</span> のとき、<span class="math inline">\(F(\varpi z) = W\exp(c_\varpi\Xi)\)</span>（<span class="math inline">\(W\)</span>、<span class="math inline">\(\Xi\)</span> は整、<span class="math inline">\(\Xi(0) = 0\)</span>）で <span class="math inline">\(\Xi \equiv \Xi_\lambda \pmod \pi\)</span> なら、<span class="math inline">\(F\)</span> は正規形を持つ。</p></li>
 </ol>
 <p>どの評価がどの性質を使うか：③ と ③′ は、正規形の存在と性質 (1)(2)(3) を使う。④ は、正規形の存在（<span class="math inline">\(\lambda_{e0}\)</span> が単元であることを含む）と性質 (2)(3) を使う。①・② は正規形を使わない。性質 (4) は、定理 <a class="ref" href="#nf:thm:nf">8.7</a> の証明の中で使う。（依存の表は、HTML の節「⓪ 正規形を使う評価」。）</p>
-<h3 id="zztok1863zz-一変数から多変数へ定理-nfthmnf"><span class="secno" data-lv="2">8.5.7</span> 一変数から多変数へ（定理 <a href="#nf:thm:nf" data-reference-type="ref" data-reference="nf:thm:nf">[nf:thm:nf]</a>）</h3>
+<h3 id="zztok1881zz-一変数から多変数へ定理-nfthmnf"><span class="secno" data-lv="2">8.5.7</span> 一変数から多変数へ（定理 <a href="#nf:thm:nf" data-reference-type="ref" data-reference="nf:thm:nf">[nf:thm:nf]</a>）</h3>
 <p><a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean"><span class="src">New/Derivatives/FormalGroup/ThetaProducts.lean</span></a> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/ThetaProducts.lean#L443"><code>hasNormalForm_atRoot</code></a> の証明の大まかな形。依存の図と、この段で新しく入る宣言の分析は HTML の節「正規形：一変数から多変数へ」にある。</p>
 <p>一変数の結果を、一次形式を代入して掛け合わせ、合同式で整理する計算型の証明である。</p>
 <ol class="ol-plain">
