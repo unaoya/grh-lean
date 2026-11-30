@@ -3786,7 +3786,7 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 持ち上げの核の成分であるテータ関数の jet を、無限素点と有限素点で、上からと下から評価する。
 この章には、テータ関数がいくつも出てくる。四つの評価（①〜④）は、どれもテータ関数の jet を測るが、\textbf{どのテータ関数の jet を、どこで、どちら向きに測るか}が違う。最初の節で、登場するテータ関数を全部並べ、その間の関係を整理する。
 
-\subsection{ゴール}
+\subsection{ゴールと、四つの評価のまとめ}\label{sec:jetsummary}
 
 この章のゴールは、四つの評価 ①〜④ と、③・④ の土台の正規形 ⓪ である。主張は \ref{ch:goal} 章に置いた。この章は、対象のテータ関数の整理と、証明の構造を述べる。
 \begin{center}
@@ -3803,7 +3803,81 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 \bottomrule
 \end{tabular}
 \end{center}
-四つがどのテータ関数の jet を測るかは \ref{sec:thetas} の最後の表、互いの関係と後の章での使われ方は \ref{sec:jetsummary} にある。
+四つがどのテータ関数の jet を測るかは \ref{sec:thetas} の最後の表にある。互いの関係と、後の章での使われ方は、すぐ下に述べる。
+
+\textbf{四つの評価の比較と、後の章での使われ方。}四つの評価の、互いの関係と、後の章での使われ方を並べる（前は、この章の最後に置いていた）。個々の評価の主張は、この後の節の冒頭にある。
+
+\subsubsection{① と ③ は、同じ jet を二つの側から測る}
+
+上界では、① と ③ の対象は同じである：同じ空間 $V = \mathrm{Hom}(X_j, X_{j+1})$ の、同じ整な真空の平行移動の、同じテイラー級数 \lean{jetSeries} の jet。違いは次のとおり。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\toprule
+ & ① & ③ \\
+\midrule
+係数 & 複素数。すべての共役の和が抑えられている & $p$ で整な複素数。平行移動の点も $p$ の上で整 \\
+尺度 $c$ & 任意の複素数（共役の大きさ $|\sigma c|^2/\Omega$ が入る） & $p$ で整 \\
+微分する多項式 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+持ち上げの核の成分はシューア jet（例~\ref{ex:thetakernel}）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（\lean{mul_norm_schurJet_le_of_minorProd_bound}）。\interp $p$ 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。
+
+\interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
+
+\subsubsection{評価の三つの段と、章の切り方}
+
+jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
+\item \textbf{段 L1（核の行列）}：一般のヤング図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
+\item \textbf{段 L2（Alpöge の証明の核）}：ヤング図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
+\end{itemize}
+① と ③ では、名前の付き方がずれている。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
+\toprule
+ & 大きさ（無限素点） & 整除性（有限素点） \\
+\midrule
+L0 & ① の証明の第 2 段 (b)（命題~\ref{e1:prop:b}。付録） & \textbf{「③」と呼んでいる主張}（定理~\ref{e3:thm:3}）。多項式は小行列式の積 \\
+L1 & \textbf{「①」と呼んでいる主張}（定理~\ref{e1:thm:goal}） & 「③′」と呼んでいる主張（定理~\ref{e3:thm:3p}。持ち上げ一本） \\
+L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:rows} 章） & 持ち上げ一本の整除性（定理~\ref{thm:oneliftdiv}。\ref{ch:rows} 章）と「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{ch:goal} 章） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{章の切り方はそろっている}：どちらの側も、L0 と L1 がこの章、L2 が \ref{ch:rows} 章（持ち上げ一本ごとの評価）。それを鎖にまとめるのが \ref{ch:upper} 章で、その骨組み（\ref{sec:ubframe}）の段 2 が使うのは、どちらの側も L1 の主張である。
+\item \textbf{ずれているのは名前}：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。
+\item \textbf{評価の書き方も違う}：L1 の ① は、評価をヤング図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、ヤング図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 $c$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
+\end{itemize}
+② と ④ には、この三つの段は無い。
+\begin{itemize}[leftmargin=*]
+\item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
+\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般のヤング図形についての主張ではない。
+\item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
+\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ をヤング図形 $c$ に当てる所が \ref{ch:rows} 章にあるのと、同じ切り方である。
+\end{itemize}
+
+\subsubsection{四つの評価が、後の章のどこで使われるか}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+ & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
+\midrule
+① & 一般のヤング図形のテータ核の行列（L1） & 上の鎖の一本の核（ヤング図形 $c$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
+③′ & 一般のヤング図形のテータ核の行列（L1） & 同じ核 & 上界の段 2（\ref{ub:sec:bridge}） & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
+② & 階数 $1$ の持ち上げ全体のノルム & 主な組のひねらない持ち上げ & \ref{sec:mainpair} の因子 (1)、定理~\ref{br:thm:norm} & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
+④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & \ref{sec:mainpair} の因子 (4)、定理~\ref{br:thm:test} & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
+\bottomrule
+\end{tabular}
+\end{center}
+上界は、一本の核の評価（L1）を $m$ 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を $L$ 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。
+
+
+% ---------------------------------------------------------------------------
 
 \subsection{登場するテータ関数と、その関係}\label{sec:thetas}
 
@@ -4503,81 +4577,6 @@ $D$ を許容されるデータとする。設定は次のとおり。
 \end{remark}
 
 
-\subsection{まとめ：四つの評価の比較と、後の章での使われ方}\label{sec:jetsummary}
-
-四つの評価を述べ終えたので、互いの関係と、後の章での使われ方を並べる。
-
-\subsubsection{① と ③ は、同じ jet を二つの側から測る}
-
-上界では、① と ③ の対象は同じである：同じ空間 $V = \mathrm{Hom}(X_j, X_{j+1})$ の、同じ整な真空の平行移動の、同じテイラー級数 \lean{jetSeries} の jet。違いは次のとおり。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
-\toprule
- & ① & ③ \\
-\midrule
-係数 & 複素数。すべての共役の和が抑えられている & $p$ で整な複素数。平行移動の点も $p$ の上で整 \\
-尺度 $c$ & 任意の複素数（共役の大きさ $|\sigma c|^2/\Omega$ が入る） & $p$ で整 \\
-微分する多項式 & シューア行列の成分（\lean{schurJet}） & 小行列式の積（\lean{minorProd}） \\
-\bottomrule
-\end{tabular}
-\end{center}
-持ち上げの核の成分はシューア jet（例~\ref{ex:thetakernel}）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（\lean{mul_norm_schurJet_le_of_minorProd_bound}）。\interp $p$ 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。
-
-\interp 積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の $\theta_C$ に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では $p$ 進の展開（正規形）である。
-
-\subsubsection{評価の三つの段と、章の切り方}
-
-jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{段 L0（多項式一つの jet）}：多項式 $Q$ と、テータ関数のテイラー級数 $F$ について、スカラー $Q(\partial)F(0)$ を評価する。
-\item \textbf{段 L1（核の行列）}：一般のヤング図形 $\kappa$ のテータ核（例~\ref{ex:thetakernel}）の行列、つまりシューア jet の行列が、値の空間のベクトルの「大きさ」を何倍にするかを評価する。
-\item \textbf{段 L2（Alpöge の証明の核）}：ヤング図形を $c$（定義~\ref{def:columncount}）に、尺度を $\bar\pi_M\cdot\mathrm{jetScale}$ に、データを整な真空の平行移動にして、評価をAlpöge の証明の量（$s_\infty$、$s_p$、行の長さ）で書く。
-\end{itemize}
-① と ③ では、名前の付き方がずれている。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
-\toprule
- & 大きさ（無限素点） & 整除性（有限素点） \\
-\midrule
-L0 & ① の証明の第 2 段 (b)（命題~\ref{e1:prop:b}。付録） & \textbf{「③」と呼んでいる主張}（定理~\ref{e3:thm:3}）。多項式は小行列式の積 \\
-L1 & \textbf{「①」と呼んでいる主張}（定理~\ref{e1:thm:goal}） & 「③′」と呼んでいる主張（定理~\ref{e3:thm:3p}。持ち上げ一本） \\
-L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:rows} 章） & 持ち上げ一本の整除性（定理~\ref{thm:oneliftdiv}。\ref{ch:rows} 章）と「衝突だけが失う」（定理~\ref{ub:thm:only}。\ref{ch:goal} 章） \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*]
-\item \textbf{章の切り方はそろっている}：どちらの側も、L0 と L1 がこの章、L2 が \ref{ch:rows} 章（持ち上げ一本ごとの評価）。それを鎖にまとめるのが \ref{ch:upper} 章で、その骨組み（\ref{sec:ubframe}）の段 2 が使うのは、どちらの側も L1 の主張である。
-\item \textbf{ずれているのは名前}：「①」は L1 の主張を指し、「③」は L0 の主張を指す。同じ段どうしを比べるなら、① と比べるべきものは ③′ である。
-\item \textbf{評価の書き方も違う}：L1 の ① は、評価をヤング図形の\textbf{行}の長さの和で書く（$\log l! + l\,u$ の和）。L1 の ③′ は、ヤング図形の\textbf{列}の数と、相手の素点の列の数で書く（予測される整除性 $D$）。行の言葉（$s_p$）に直すのは、L2 の「衝突だけが失う」で、ヤング図形 $c$ の作り方を使う。だから、大きさの側は L1 から L2 が代入だけで済むのに対して、整除性の側は L1 から L2 に実質的な一段がある。
-\end{itemize}
-② と ④ には、この三つの段は無い。
-\begin{itemize}[leftmargin=*]
-\item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
-\item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般のヤング図形についての主張ではない。
-\item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\varphi$）を、無限素点（$\|\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
-\item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ をヤング図形 $c$ に当てる所が \ref{ch:rows} 章にあるのと、同じ切り方である。
-\end{itemize}
-
-\subsubsection{四つの評価が、後の章のどこで使われるか}
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
-\toprule
- & この章の主張の対象 & 後の章での対象 & 使う所 & 与える量 \\
-\midrule
-① & 一般のヤング図形のテータ核の行列（L1） & 上の鎖の一本の核（ヤング図形 $c$） & 上界の段 2（\ref{ub:sec:bridge1}） & 行ごとの $s_\infty(\text{行の長さ})$。長い行と短い行 \\
-③′ & 一般のヤング図形のテータ核の行列（L1） & 同じ核 & 上界の段 2（\ref{ub:sec:bridge}） & 行ごとの $s_p(\text{行の長さ}, \tau)$。長い行と短い行 \\
-② & 階数 $1$ の持ち上げ全体のノルム & 主な組のひねらない持ち上げ & \ref{sec:mainpair} の因子 (1)、定理~\ref{br:thm:norm} & $\sum_\tau s_\infty(w(\tau))$。短い行だけ \\
-④ & テイラー係数一つ（L0） & 主な組のひねった持ち上げと試験形式の対 & \ref{sec:mainpair} の因子 (4)、定理~\ref{br:thm:test} & $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。短い行だけ \\
-\bottomrule
-\end{tabular}
-\end{center}
-上界は、一本の核の評価（L1）を $m$ 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を $L$ 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。
-
-
-% ---------------------------------------------------------------------------
 \section{定理 B：十分な保型形式}\label{ch:thmB}
 
 主不等式は、三つの定理 A、B、C を組み合わせて出る（\ref{sec:ubgoal}）。この章は、定理 B を扱う。上界の鎖とも下界の鎖とも別の議論で、Lean ではフォルダ \textsf{New/Spanning} と \textsf{New/Appendix} にあたる。

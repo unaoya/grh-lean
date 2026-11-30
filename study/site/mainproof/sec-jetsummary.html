@@ -1,14 +1,73 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8.8 まとめ：四つの評価の比較と、後の章での使われ方 — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>8.1 ゴールと、四つの評価のまとめ — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a><ol><li><a href="s-8-1.html" class=""><span class="no">8.1</span>ゴール</a></li><li><a href="sec-thetas.html" class=""><span class="no">8.2</span>登場するテータ関数と、その関係</a></li><li><a href="sec-e1.html" class=""><span class="no">8.3</span>無限素点：① 大きさの上界</a></li><li><a href="sec-e2.html" class=""><span class="no">8.4</span>無限素点：② 大きさ ＝ <span class="math inline">\(L\)</span> 値</a></li><li><a href="sec-normalform.html" class=""><span class="no">8.5</span>有限素点：⓪ 正規形</a></li><li><a href="sec-e3.html" class=""><span class="no">8.6</span>有限素点：③ 付値の下界</a></li><li><a href="sec-e4.html" class=""><span class="no">8.7</span>有限素点：④ 鋭さ</a></li><li><a href="sec-jetsummary.html" class="cur"><span class="no">8.8</span>まとめ：四つの評価の比較と、後の章での使われ方</a></li></ol></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a><ol><li><a href="sec-jetsummary.html" class="cur"><span class="no">8.1</span>ゴールと、四つの評価のまとめ</a></li><li><a href="sec-thetas.html" class=""><span class="no">8.2</span>登場するテータ関数と、その関係</a></li><li><a href="sec-e1.html" class=""><span class="no">8.3</span>無限素点：① 大きさの上界</a></li><li><a href="sec-e2.html" class=""><span class="no">8.4</span>無限素点：② 大きさ ＝ <span class="math inline">\(L\)</span> 値</a></li><li><a href="sec-normalform.html" class=""><span class="no">8.5</span>有限素点：⓪ 正規形</a></li><li><a href="sec-e3.html" class=""><span class="no">8.6</span>有限素点：③ 付値の下界</a></li><li><a href="sec-e4.html" class=""><span class="no">8.7</span>有限素点：④ 鋭さ</a></li></ol></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-jets.html">8 jet の評価</a></div>
-<h2 id="sec:jetsummary"><span class="secno" data-lv="1">8.8</span> まとめ：四つの評価の比較と、後の章での使われ方</h2>
+<h2 id="sec:jetsummary"><span class="secno" data-lv="1">8.1</span> ゴールと、四つの評価のまとめ</h2>
 <p><span class="anchor"></span></p>
-<p>四つの評価を述べ終えたので、互いの関係と、後の章での使われ方を並べる。</p>
-<h3 id="zztok2268zz-①-と-③-は同じ-jet-を二つの側から測る"><span class="secno" data-lv="2">8.8.1</span> ① と ③ は、同じ jet を二つの側から測る</h3>
+<p>この章のゴールは、四つの評価 ①〜④ と、③・④ の土台の正規形 ⓪ である。主張は <a class="ref" href="ch-goal.html#ch:goal">1</a> 章に置いた。この章は、対象のテータ関数の整理と、証明の構造を述べる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:81%;">
+<colgroup>
+<col />
+<col style="width: 27%" />
+<col style="width: 20%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">主張</th>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">証明の構造</th>
+<th style="text-align: left;">使う所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">シューア jet の、すべての共役の大きさは、高々 <span class="math inline">\(s_\infty\)</span></td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a>（<a class="ref" href="sec-sinfjet.html#sec:sinfjet">1.4</a>）</td>
+<td style="text-align: left;"><a class="ref" href="sec-e1.html#sec:e1">8.3</a>、付録 <a class="ref" href="app-e1.html#app:e1">A.1</a></td>
+<td style="text-align: left;">上界（<a class="ref" href="sec-perliftsize.html#sec:perliftsize">3.4</a>）。下界でも二か所</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">②</td>
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の持ち上げのノルムの共役の大きさは、等式で <span class="math inline">\(s_\infty\)</span> の和</td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.10</a>（<a class="ref" href="sec-sinfjet.html#sec:sinfjet">1.4</a>）</td>
+<td style="text-align: left;"><a class="ref" href="sec-e2.html#sec:e2">8.4</a></td>
+<td style="text-align: left;">下界（<a class="ref" href="sec-CtoE2.html#sec:CtoE2">12.5</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">⓪</td>
+<td style="text-align: left;">テータ積は、正規形を持つ</td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-normalform.html#nf:thm:nf">8.10</a>（この章）</td>
+<td style="text-align: left;"><a class="ref" href="sec-normalform.html#sec:normalform">8.5</a>、付録 <a class="ref" href="app-nf.html#app:nf">A.2</a></td>
+<td style="text-align: left;">③ と ④</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">標準データの jet の付値は、予測される整除性以上</td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sfinjet.html#e3:thm:3">1.14</a>（<a class="ref" href="sec-sfinjet.html#sec:fourclaims">1.5.1</a> の主張 2）、③′ は定理 <a class="ref" href="sec-e3.html#e3:thm:3p">8.19</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-e3.html#sec:e3">8.6</a>、付録 <a class="ref" href="app-e3.html#app:e3">A.3</a></td>
+<td style="text-align: left;">上界（<a class="ref" href="sec-perliftdiv.html#sec:perliftdiv">3.5</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">④</td>
+<td style="text-align: left;">短い行では、予測より多くは割り切れない</td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sfinjet.html#thm:e4">1.17</a>（<a class="ref" href="sec-sfinjet.html#sec:fourclaims">1.5.1</a> の主張 4）</td>
+<td style="text-align: left;"><a class="ref" href="sec-e4.html#sec:e4">8.7</a></td>
+<td style="text-align: left;">下界（<a class="ref" href="sec-CtoE4.html#sec:CtoE4">12.6</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>四つがどのテータ関数の jet を測るかは <a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の最後の表にある。互いの関係と、後の章での使われ方は、すぐ下に述べる。</p>
+<p><strong>四つの評価の比較と、後の章での使われ方。</strong>四つの評価の、互いの関係と、後の章での使われ方を並べる（前は、この章の最後に置いていた）。個々の評価の主張は、この後の節の冒頭にある。</p>
+<h3 id="zztok1948zz-①-と-③-は同じ-jet-を二つの側から測る"><span class="secno" data-lv="2">8.1.1</span> ① と ③ は、同じ jet を二つの側から測る</h3>
 <p>上界では、① と ③ の対象は同じである：同じ空間 <span class="math inline">\(V = \mathrm{Hom}(X_j, X_{j+1})\)</span> の、同じ整な真空の平行移動の、同じテイラー級数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L81"><code>jetSeries</code></a> の jet。違いは次のとおり。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -45,7 +104,7 @@
 </div>
 <p>持ち上げの核の成分はシューア jet（例 <a class="ref" href="sec-general.html#ex:thetakernel">7.10</a>）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L805"><code>mul_norm_schurJet_le_of_minorProd_bound</code></a>）。<strong>解釈</strong>（推測を含む）：<span class="math inline">\(p\)</span> 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。</p>
 <p><strong>解釈</strong>（推測を含む）：積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の <span class="math inline">\(\theta_C\)</span> に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では <span class="math inline">\(p\)</span> 進の展開（正規形）である。</p>
-<h3 id="zztok2274zz-評価の三つの段と章の切り方"><span class="secno" data-lv="2">8.8.2</span> 評価の三つの段と、章の切り方</h3>
+<h3 id="zztok1954zz-評価の三つの段と章の切り方"><span class="secno" data-lv="2">8.1.2</span> 評価の三つの段と、章の切り方</h3>
 <p>jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。</p>
 <ul>
 <li><p><strong>段 L0（多項式一つの jet）</strong>：多項式 <span class="math inline">\(Q\)</span> と、テータ関数のテイラー級数 <span class="math inline">\(F\)</span> について、スカラー <span class="math inline">\(Q(\partial)F(0)\)</span> を評価する。</p></li>
@@ -98,7 +157,7 @@
 <li><p>② と ④ は、同じ一つの対象（主な組の持ち上げ <span class="math inline">\(\varphi\)</span>）を、無限素点（<span class="math inline">\(\|\varphi\|^2\)</span> の共役の大きさ）と有限素点（試験形式との対 <span class="math inline">\(\langle\Xi, \varphi\rangle\)</span> の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を <span class="math inline">\(m\)</span> 本掛ける」形ではない。</p></li>
 <li><p>② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、<a class="ref" href="ch-lower.html#ch:lower">12</a> 章にある（<a class="ref" href="sec-common.html#sec:mainpair">12.4.3</a>）。① と ③ をヤング図形 <span class="math inline">\(c\)</span> に当てる所が <a class="ref" href="ch-rows.html#ch:rows">3</a> 章にあるのと、同じ切り方である。</p></li>
 </ul>
-<h3 id="zztok2293zz-四つの評価が後の章のどこで使われるか"><span class="secno" data-lv="2">8.8.3</span> 四つの評価が、後の章のどこで使われるか</h3>
+<h3 id="zztok1973zz-四つの評価が後の章のどこで使われるか"><span class="secno" data-lv="2">8.1.3</span> 四つの評価が、後の章のどこで使われるか</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:82%;">
 <colgroup>
@@ -151,4 +210,4 @@
 </div>
 <p>上界は、一本の核の評価（L1）を <span class="math inline">\(m\)</span> 本掛ける。下界は、核の評価を掛けるのではなく、持ち上げの体積を <span class="math inline">\(L\)</span> 値の比に直してから、一つの持ち上げについての ② と ④ を当てる。だから、下界の側には、① や ③′ にあたる「一本の核を下から測る」主張は要らない。</p>
 
-<div class="pager"><span><a href="sec-e4.html">← 8.7 有限素点：④ 鋭さ</a></span><span><a href="ch-thmB.html">9 定理 B：十分な保型形式 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="ch-jets.html">← 8 jet の評価</a></span><span><a href="sec-thetas.html">8.2 登場するテータ関数と、その関係 →</a></span></div></main></div></body></html>
