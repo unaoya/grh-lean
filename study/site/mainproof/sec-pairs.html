@@ -148,7 +148,7 @@
 </table></div>
 </div>
 <p>定義の式（組、行の長さ、持ち上げ、代数的な部分、分母）は、Lean の定義を読んだ。良いひねりの場面で組がどう使われるか（測度、ガロア表現、セルマー群との関係）は、定義の注釈の冒頭を見ただけである。</p>
-<h3 id="zztok483zz-組の持ち上げ呼び名とlean-の宣言"><span class="secno" data-lv="2">1.11.1</span> 組の持ち上げ：呼び名と、Lean の宣言</h3>
+<h3 id="zztok484zz-組の持ち上げ呼び名とlean-の宣言"><span class="secno" data-lv="2">1.11.1</span> 組の持ち上げ：呼び名と、Lean の宣言</h3>
 <p><span class="anchor" id="sec:pairliftwhere"></span></p>
 <p>この文書では、組の持ち上げを、前は六通りの呼び名で書いていた：組の持ち上げ、<span class="math inline">\(U(1)\)</span> からの持ち上げ、階数 <span class="math inline">\(1\)</span> の持ち上げ、行一本の持ち上げ、ひねらない持ち上げ、定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げ。Lean のコードを通して調べた結果、物は二つ（定数倍の違い）なので、呼び名と記号を、<strong>組の持ち上げ <span class="math inline">\(\varphi_\psi\)</span></strong> と、<strong>正規化された組の持ち上げ <span class="math inline">\(\widehat\varphi_\psi\)</span></strong> の二つに揃えた（定義 <a class="ref" href="#def:pairdata">1.34</a>）。</p>
 <ul>
@@ -376,7 +376,7 @@
 </div>
 <p>表の「場所」は、この文書の中を、前の六つの呼び名で探して拾った。役目の説明は、それぞれの節の記述による。</p>
 <p>(1)〜(4) の Lean の側は、コードを通して調べた結果である（<span class="sans-serif">CharacterLift.lean</span> と <span class="sans-serif">CharacterLiftNorm.lean</span> は全文、ほかは、冒頭の説明、主張、注釈、引用した定義の本体を読んだ。証明は、引用したもの以外は読んでいない）。使われ方の表は、宣言の名前の検索によるので、<code>simp</code> の補題や記法を通した使い方は、漏れているかもしれない。</p>
-<h3 id="zztok566zz-組の持ち上げの作り方"><span class="secno" data-lv="2">1.11.2</span> 組の持ち上げの作り方</h3>
+<h3 id="zztok567zz-組の持ち上げの作り方"><span class="secno" data-lv="2">1.11.2</span> 組の持ち上げの作り方</h3>
 <p><span class="anchor" id="sec:pairlift"></span></p>
 <p>組の持ち上げ（定義 <a class="ref" href="#def:pairdata">1.34</a>）は、次のように作る（この小節は、jet の評価 ② の節 <a class="ref" href="sec-e2.html#sec:e2">8.4</a> から移した）。</p>
 <ul>

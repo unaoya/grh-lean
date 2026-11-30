@@ -149,7 +149,7 @@
 \end{center}
 つまり、無限素点の側（①②）は、階乗の\textbf{大きさ} $\log j!$ を、有限素点の側（③④）は、階乗の\textbf{素因数分解} $v_p(j!)$ を見ている。
 
-\interp 一つの整数 $j!$ について、大きさと素因数分解は、$\log j! = \sum_p v_p(j!)\log p = \sum_{\nu}\Lambda(\nu)\lfloor j/\nu\rfloor$ で結ばれている（チェビシェフの恒等式）。主な量 $\mathrm{main}$ が $s_\infty - s_{\mathrm{fin}}$ の形で、素数の和 $s_{\mathrm{fin}}(y, \sigma) = \sum_\nu\Lambda_K(\nu)(y/\nu - \kappa)_+$ が $\sum_\nu\Lambda(\nu)\,y/\nu$ の形をしているのは、この恒等式の両辺を、別々の道（無限素点での大きさ、有限素点での整除性）で測って、比べているからである。違いは二つ：$\Lambda$ が $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ に変わること（$K$ で分解する素数は数えない）と、切り捨て $\lfloor\cdot\rfloor$ が、行の長さによる打ち切り $(\cdot - \kappa)_+$ に変わること。素数の分布についての情報は、この差から出る（\ref{sec:sfinjet}、\ref{sec:rem}）。
+\interp 一つの整数 $j!$ について、大きさと素因数分解は、$\log j! = \sum_p v_p(j!)\log p = \sum_{\nu}\Lambda(\nu)\lfloor j/\nu\rfloor$ で結ばれている（チェビシェフの恒等式）。主な量 $\mathrm{main}$ が $s_\infty - s_{\mathrm{fin}}$ の形で、素数の和 $s_{\mathrm{fin}}(y, \tau) = \sum_\nu\Lambda_K(\nu)(y/\nu - w(-\nu\tau))_+$ が $\sum_\nu\Lambda(\nu)\,y/\nu$ の形をしているのは、この恒等式の両辺を、別々の道（無限素点での大きさ、有限素点での整除性）で測って、比べているからである。違いは二つ：$\Lambda$ が $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ に変わること（$K$ で分解する素数は数えない）と、切り捨て $\lfloor\cdot\rfloor$ が、行の長さによる打ち切り $(\cdot - w)_+$ に変わること。素数の分布についての情報は、この差から出る（\ref{sec:sfinjet}、\ref{sec:rem}）。
 
 \begin{remark}[局所の評価と、大域の考え]\label{rem:localglobal}
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この注意は、全体が解釈である。}これまでに読んだ主張と注釈からの読みで、Lean の注釈にこう書いてあるわけではなく、証明で確かめたものでもない。とくに、「保型性は、積公式の、群での言い換えにあたる」は、書き手（Claude）の見方である。}}
@@ -852,8 +852,8 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 \leanhead{\lean{targetForms}、\lean{SourceForm}}{New/UpperBound/Objects/Rows.lean:363、New/UpperBound/Objects/Columns.lean:793}
 二本の鎖の出発点にある保型形式に、名前を付ける。
 \begin{itemize}[leftmargin=*]
-\item \textbf{目標の保型形式}：定値でない鎖の出発点の空間 $Y_0$ の上の保型形式のうち、選んだ素点 $p_0$、$p_1$ で主レベルを持ち、決まった冪等元の像に入るもの（Lean の \lean{targetForms}。$Y_0$ の上の \lean{goodForms}。\src{New/UpperBound/Objects/Rows.lean:364}）。その全体は有限次元の複素線形空間。主不等式は、この空間についての主張から出る：この空間を格子と見て、上界と下界を比べる（\ref{ch:goal} 章）。「目標」は、証明が調べたい対象、という意味。
-\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(c, e_0)$（\ref{sec:youngc}）の保型形式で、段 $0$ のレベルで不変なもの（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:795}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。一般に、$X_j$ の上の、重さ $(c, e_j)$ の保型形式を \lean{FormX} と書く。
+\item \textbf{目標の保型形式}：定値でない鎖の出発点の空間 $Y_0$ の上の保型形式のうち、選んだ素点 $p_0$、$p_1$ で主レベルを持ち、決まった冪等元の像に入るもの（Lean の \lean{targetForms}。$Y_0$ の上の \lean{goodForms}。\src{New/UpperBound/Objects/Rows.lean:364}）。その全体は有限次元の複素線形空間で、この文書では $\mathcal{T}$ と書く：$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（$\mathcal{A}$ は保型形式の空間の記号。定義~\ref{def:formspace}。$\varsigma$ は重さ、$J_M$ は主レベル、$e_0$ は冪等元）。次元は $d_T$。主不等式は、この空間についての主張から出る：この空間を格子と見て、上界と下界を比べる（\ref{ch:goal} 章）。「目標」は、証明が調べたい対象、という意味。
+\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(c, e_0)$（\ref{sec:youngc}）の保型形式で、段 $0$ のレベルで不変なもの。その空間は $\mathcal{A}(X_0, c)^{K_X}$（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:795}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。一般に、$X_j$ の上の、重さ $(c, e_j)$ の保型形式を \lean{FormX} と書く。
 \end{itemize}
 どちらも、鎖に入れる側（入力）の保型形式である。目標の保型形式は鎖 $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は鎖 $X_0 \to \cdots \to X_m$ の入力。鎖の出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の鎖の関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、持ち上げの鎖で定値の群に移してから測るのは、このためである（\ref{ch:goal} 章）。
 \end{definition}
@@ -2538,9 +2538,9 @@ $\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、
 \item $\displaystyle\#\Phi_a\cdot s_{\mathrm{main}} = a\Bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\,\frac{\log(x/x_1)}{\varphi(q_0)}\Bigr)$。ここで $s_{\mathrm{main}} = a\bigl(\log a - \frac1f\sum_\tau\log w(\tau) + c_1\bigr)$。
 \end{enumerate}
 \end{theorem}
-(a) の第二項が主要項（素数が算術級数に均等に分布するとしたときの値）、第一項が誤差である。(b) は、$s_{\mathrm{main}}$ が、その主要項を a-place 一つあたりに直したものであることを言う。$s_{\mathrm{main}} = a(\log(a/\bar\kappa) + c_1)$（$\bar\kappa$ は重さの幾何平均）という形は、重さだけで書けている。定理~\ref{thm:remformula} は、(a) から (b) を引いたものである。
+(a) の第二項が主要項（素数が算術級数に均等に分布するとしたときの値）、第一項が誤差である。(b) は、$s_{\mathrm{main}}$ が、その主要項を a-place 一つあたりに直したものであることを言う。$s_{\mathrm{main}} = a(\log(a/\bar w) + c_1)$（$\bar w$ は重さの幾何平均）という形は、重さだけで書けている。定理~\ref{thm:remformula} は、(a) から (b) を引いたものである。
 
-レベル $N$ は、$\log N$ が $m\log\bar\kappa + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \frac{15}{2}\log b$（\lean{logLevelTarget}）から $\sqrt{\log b}$ 以内になるように選んである（\lean{log_N_mem_Icc_logLevelTarget}）。$\bar\kappa$ が $s_{\mathrm{main}}$ にも $\log N$ にも入っていて、定理~\ref{thm:levelpays} (a) で打ち消す。
+レベル $N$ は、$\log N$ が $m\log\bar w + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \frac{15}{2}\log b$（\lean{logLevelTarget}）から $\sqrt{\log b}$ 以内になるように選んである（\lean{log_N_mem_Icc_logLevelTarget}）。$\bar w$ が $s_{\mathrm{main}}$ にも $\log N$ にも入っていて、定理~\ref{thm:levelpays} (a) で打ち消す。
 
 まとめると、次のとおり。
 \begin{center}
@@ -2810,8 +2810,8 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \]
 が成り立つ。ここで
 \begin{itemize}[leftmargin=*,nosep]
-\item 両辺は、目標の保型形式（$Y_0$ の上の良い形式）の空間の作用素である。
-\item $R_j(\psi^j)$ は、$j$ 本目の持ち上げについての \textbf{Rallis の内積公式の級数}（\lean{rallisOnGood}）。目標の保型形式に、球ヘッケ作用素として作用する。
+\item $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, c_Y)^{J_\psi, \chi_\psi}$ は、ひねり $\psi$ の下の鎖、$\Theta_\psi^*$ は、その随伴。両辺は、目標の保型形式の空間 $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（定義~\ref{def:targetforms}）の作用素 $\mathcal{T} \to \mathcal{T}$ である。
+\item $R_j(\psi^j)$ は、$j$ 本目の持ち上げについての \textbf{Rallis の内積公式の級数}（\lean{rallisOnGood}）。$R_j(\psi^j) : \mathcal{T} \to \mathcal{T}$ で、球ヘッケ作用素として作用する。
 \item $c_Q$ は、ひねりの法 $Q$ だけで決まる数（\lean{DescentPair.twistFactor}）。$\rho_{ij}(\psi)$ は、$j$ 本目と $i$ 本目の指標の商の、ヘッケ $L$ 値の比の積（\lean{quotientRatio}）。
 \end{itemize}
 \end{theorem}
@@ -3750,7 +3750,7 @@ $S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、
 源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, c)^{K_X}$ & \lean{SourceForm}。部分空間：\lean{ramifiedSourceForms}（分岐した源の形式）、\lean{integralSourceForms}（整な源の形式） \\
 上の鎖 $X_j$ の上の形式 & $\mathcal{A}(X_j, c)$（レベルを付けたものは $\mathcal{A}(X_j, c)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間には、名前が無い \\
 $Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathcal{A}(W_j, \varsigma)^{J_M}$ & \lean{principalForms}（空間を引数に取る） \\
-良い形式、目標の保型形式 & $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$、$e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ & \lean{goodForms}、\lean{targetForms}（冪等元 $e_0$ の像） \\
+良い形式、目標の保型形式 & $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$、$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ & \lean{goodForms}、\lean{targetForms}（冪等元 $e_0$ の像） \\
 下の鎖 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, c_Y)^{J_\psi, \chi_\psi}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形 \\
 補助の持ち上げの行き先 $V_j$ の上の形式 & $\mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}$ & \lean{DescentPair.FormV}（降下のデータ $O$ から、重さ・レベル・指標を読む） \\
 組の持ち上げが住む空間 & $\mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\psi}, \chi_{p,\psi}}$ & 組と $\psi$ から作った降下のデータの \lean{FormV}。元が \lean{CriticalPair.trivialLift} \\
@@ -3779,7 +3779,7 @@ $Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{
 \lean{WeilData}（\src{Lib/ClassField/SplittingCharacters/Defs.lean:25}）：$E$ の上の次のものの組。
 \begin{itemize}[leftmargin=*,nosep]
 \item $\jmath \in E$ で $\bar\jmath = -\jmath$、各無限素点 $\tau$ で $\mathrm{Im}\,\tau(\jmath) > 0$、$(1 - \jmath^{-1})/2$ が整。
-\item 有限イデール $\alpha$ で、$\hat{\mathcal{O}}$ が対 $(z, u) \mapsto \psi_f(\jmath\alpha\bar\alpha zu)$ について自己双対になるもの。
+\item 有限イデール $\alpha$ で、$\hat{\mathcal{O}}$ が対 $(z, u) \mapsto \mathbf{e}_f(\jmath\alpha\bar\alpha zu)$ について自己双対になるもの。
 \item 分解する指標 $\upsilon$。
 \end{itemize}
 格子 $\mathfrak{a}_0 = E \cap \alpha\hat{\mathcal{O}}$。
@@ -3793,7 +3793,7 @@ $Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{
 \item \textbf{真空関数}（\lean{vacuumFn}、\src{WeilData.lean:145}）：アデールのベクトル $x = (x_\infty, x_f)$ について
 \[
   e(x) = \exp\Bigl(-\pi\sum_{i,\tau}\mathrm{Im}(\tau\jmath)\,|x_{i,\tau}|^2\Bigr)\cdot
-  \begin{cases}\psi_f\bigl(\tfrac12 c_0\jmath\,x_f^*x_f\bigr) & (x_f \in \alpha\hat{\mathcal{O}}^n)\\ 0 & (\text{それ以外})\end{cases}
+  \begin{cases}\mathbf{e}_f\bigl(\tfrac12 c_0\jmath\,x_f^*x_f\bigr) & (x_f \in \alpha\hat{\mathcal{O}}^n)\\ 0 & (\text{それ以外})\end{cases}
 \]
 無限素点でガウス関数、有限素点で格子 $\alpha\hat{\mathcal{O}}^n$ の（ひねった）指示関数。$c_0$ は $c_0 + \bar c_0 = 1$ の整な元。
 \item \textbf{関数の空間}（\texttt{𝒮 V}、\src{Lib/Weil/Construction/AdelicRepresentation.lean:245}）：アデールのベクトルの上の可積分な関数 $v$ で
@@ -5418,9 +5418,9 @@ $e'_\ell$ は、ひねりの分岐、セルマー群の長さ、$L$ 値の比の
 
 \begin{theorem}[一つの素数で、合同の少ないひねり]\label{thm:oneprime}
 \leanhead{\lean{Selmer.exists_mFoldTwist_hasDenominatorsLe}}{New/Congruences/FitTwistsExist.lean:483}
-$D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ を同型とする。$m$ 重のひねり $\tau$ で、次の三つを満たすものがある。$1 \le j \le m$ について $\psi = \tau^j$ と書く。
+$D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ を同型とする。$m$ 重のひねり $\psi_0$ で、次の三つを満たすものがある。$1 \le j \le m$ について $\psi = \psi_0^{\,j}$ と書く。
 \begin{enumerate}[label=(\roman*)]
-\item $N(Q_\tau)$ は $\ell$ と素。
+\item $N(Q_{\psi_0})$ は $\ell$ と素。
 \item すべての $j$、分岐した組 $p = (\nu, z)$、符号 $s = \pm 1$ について
 \[
   \bigl|\iota\bigl(\mathrm{ratio}_p(\psi^s)^{-1}\bigr)\bigr|_\ell \;\le\; \ell^{\,e'_\ell} .
@@ -5452,7 +5452,7 @@ $D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}
 段 & 入力 & 出口 & Lean のフォルダ \\
 \midrule
 1 & 補助の空間 $W_m$ の上の良い形式の、ヘッケ固有値の組 & 各固有値の組と各 $j$ に、ガロア表現（主成分）$R$（定理~\ref{thm:mainsummand}） & \textsf{GaloisRepresentations} \\
-2 & 段 1 の主成分たち（有限個） & ひねり $\tau$ と、三つの上界：分岐、セルマー群、$L$ 値の比（定理~\ref{thm:twisting}） & \textsf{Selmer} \\
+2 & 段 1 の主成分たち（有限個） & ひねり $\psi_0$ と、三つの上界：分岐、セルマー群、$L$ 値の比（定理~\ref{thm:twisting}） & \textsf{Selmer} \\
 3 & 段 1 の主成分と、段 2 のひねり・セルマー群の上界 & 射影の分母を払う作用素（定理~\ref{thm:denominator}） & \textsf{FirstOrder}、\textsf{Lifting}、\textsf{LocalLoss} \\
 \bottomrule
 \end{tabular}
@@ -5514,7 +5514,7 @@ $\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とする。
 
 \begin{theorem}[段 2 の出口：ひねりの定理]\label{thm:twisting}
 \leanhead{\lean{Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le}、\lean{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe}}{New/Congruences/FitTwistsExist.lean:369、New/Congruences/Selmer/TwistingTheorem.lean:350}
-$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とし、$R_a$（階数 $r$）、$R_{1,b}$（階数 $1$）を、条件 \lean{IsMainSummandLike} を満たす、有限個のガロア表現とする。このとき、$m$ 重のひねり $\tau$ があって、すべての $1 \le j \le m$ について、$\psi = \tau^j$ と、$\psi^{-1}$ の $\ell$ 進のガロア指標 $\psi_{\mathrm{Gal}}$ が、次の三つを満たす。
+$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とし、$R_a$（階数 $r$）、$R_{1,b}$（階数 $1$）を、条件 \lean{IsMainSummandLike} を満たす、有限個のガロア表現とする。このとき、$m$ 重のひねり $\psi_0$ があって、すべての $1 \le j \le m$ について、$\psi = \psi_0^{\,j}$ と、$\psi^{-1}$ の $\ell$ 進のガロア指標 $\psi_{\mathrm{Gal}}$ が、次の三つを満たす。
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{法が補助的で、分岐が浅い}（\lean{IsAuxTwist}）：$Q_\psi$ の素点はノルムが素数で、$\ell\,p_0\,p_1\,N$ の上の素点とその共役を避け、互いに共役でない。$\psi_{\mathrm{Gal}}$ は $U(1)$ から来る。$Q_\psi$ の素点での、穏やかな惰性の生成元 $\sigma$ について、$v_\ell(\psi_{\mathrm{Gal}}(\sigma) - 1)$ の和は $e'_\ell$ 以下。
 \item \textbf{セルマー群が短い}（\lean{HasDivisibleSelmerLengthLe}）：与えた表現のそれぞれについて、ひねった表現 $\psi_{\mathrm{Gal}}\,R$ の格子の、結晶的なセルマー群（係数は $\mathrm{Frac}(O)/O$。十分大きい係数環 $O$ のすべてで）の長さは、$e'_\ell$ 以下。
@@ -5557,8 +5557,8 @@ $\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$、$\psi$ を
 Lean の証明（\lean{exists_mFoldTwist_hasDenominatorsLe}）を読んだ。次の順である。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{主成分を並べる}（段 1）。$W_m$ の上の良い形式に現れる固有値の組は、有限個である。各 $j$ と各固有値の組に、主成分 $R$ を取る（定理~\ref{thm:mainsummand} (a)。選択）。各主な組に、主成分 $R_1$ を取る（同 (b)）。合わせて有限個。
-\item \textbf{ひねりを作る}（段 2）。それらを定理~\ref{thm:twisting} に入れて、ひねり $\tau$ を得る。$\tau$ の各べき $\psi = \tau^j$ について、(1) 分岐、(2) $R$ と $R_1$ のセルマー群、(3) $L$ 値の比、が抑えられる。
-\item \textbf{条件 (i)}：定理~\ref{thm:twisting} の (1)（法が補助的）から、$N(Q_\tau)$ が $\ell$ と素であることが出る（\lean{coprime_prod_q_of_isAuxiliary}）。
+\item \textbf{ひねりを作る}（段 2）。それらを定理~\ref{thm:twisting} に入れて、ひねり $\psi_0$ を得る。$\psi_0$ の各べき $\psi = \psi_0^{\,j}$ について、(1) 分岐、(2) $R$ と $R_1$ のセルマー群、(3) $L$ 値の比、が抑えられる。
+\item \textbf{条件 (i)}：定理~\ref{thm:twisting} の (1)（法が補助的）から、$N(Q_{\psi_0})$ が $\ell$ と素であることが出る（\lean{coprime_prod_q_of_isAuxiliary}）。
 \item \textbf{条件 (ii)}：定理~\ref{thm:twisting} の (3) そのものである。
 \item \textbf{条件 (iii) の (a)}（段 3）：定理~\ref{thm:denominator} を、持ち上げの空間に当てる。仮定は、2 の (1) と (2) である。結論の上界 $\beta_\ell\log\ell$ を、$\gamma_\ell = (\beta_\ell + v_\ell(h_1))\log\ell$ に弱める。
 \item \textbf{条件 (iii) の (b)}（段 3）：定理~\ref{thm:denominator} を、主な組の直線に当てる。得た作用素から、二つの試験形式の射影の内積の評価を出す（\lean{norm_inner_starProjection_le}）。$U(1)$ の類の数の項 $v_\ell(h_1)$ は、ここで出る。
@@ -5567,7 +5567,7 @@ Lean の証明（\lean{exists_mFoldTwist_hasDenominatorsLe}）を読んだ。次
 \[
   \text{固有値の組}
   \ \overset{\text{段 1}}{\longrightarrow}\ \text{主成分 } R,\ R_1
-  \ \overset{\text{段 2}}{\longrightarrow}\ \text{ひねり } \tau\ \text{と、セルマー群の上界}
+  \ \overset{\text{段 2}}{\longrightarrow}\ \text{ひねり } \psi_0\ \text{と、セルマー群の上界}
   \ \overset{\text{段 3}}{\longrightarrow}\ \text{分母の上界} .
 \]
 三つの条件のうち、(i) と (ii) は段 2 だけで決まり、段 3 が要るのは (iii) だけである。
@@ -6047,9 +6047,9 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 
 補題のもとになる等式は
 \begin{equation}\label{eq:chainsplit}
-  Z(\psi) = \Bigl(C\cdot N(Q)^{e/2}\prod_{1 \le i < j \le m} q_{ij}(\psi)\Bigr)^{d}\cdot\prod_{j=1}^m Z_j(\psi^j)
+  Z(\psi) = \Bigl(C\cdot N(Q)^{e/2}\prod_{1 \le i < j \le m} \rho_{ij}(\psi)\Bigr)^{d}\cdot\prod_{j=1}^m Z_j(\psi^j)
 \end{equation}
-である（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}、\src{New/Determinant/Chain/NormOfChain.lean}）。$C > 0$ と整数 $e$ は $\psi$ によらない。$N(Q)$ は $\psi$ のモジュラスのノルム、$q_{ij}(\psi)$ は$L$ 値の比の積（\lean{quotientRatio}）、$d$ は目標の空間の次元である。$\psi = 1$ の場合と割り算すれば、$Z(1)/Z(\psi)$ は、スカラーの $d$ 乗と、$Z_j(1)/Z_j(\psi^j)$ の積になる。
+である（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}、\src{New/Determinant/Chain/NormOfChain.lean}）。$C > 0$ と整数 $e$ は $\psi$ によらない。$N(Q)$ は $\psi$ のモジュラスのノルム、$\rho_{ij}(\psi)$ は$L$ 値の比の積（\lean{quotientRatio}）、$d$ は目標の空間の次元である。$\psi = 1$ の場合と割り算すれば、$Z(1)/Z(\psi)$ は、スカラーの $d$ 乗と、$Z_j(1)/Z_j(\psi^j)$ の積になる。
 
 「線形写像を合成したから、体積は掛け算になる」という単純な話ではない。合成 $A \circ B$ の体積は、一般には $A$ と $B$ の体積の積にならない（$A$ を $B$ の像に制限した体積が要る）。ここでは、次の二つの事実から掛け算の形が出る。
 \begin{itemize}[leftmargin=*]
@@ -6058,7 +6058,7 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \end{itemize}
 行列式を取ると、$\det(R_1\cdots R_m) = \prod_j\det R_j$ なので、式~\eqref{eq:chainsplit} が出る。掛け算になっているのは、同じ空間（目標の保型形式）の上の作用素 $R_j$ の積である。
 
-鎖の式と、その証明の道具（持ち上げと降下の三角形、四角形の可換性、一段ずつの漸化式）は、\ref{ch:relations} 章で述べた（定理~\ref{thm:chainnorm}、\ref{thm:triangle}、\ref{thm:chainstep}、\ref{thm:rallisdet}）。スカラー $c(\psi)$ の中の $L$ 値の比 $q_{ij}$ は、四角形の可換性の定数から来る。グラム行列式の比の形の主張は、定理~\ref{thm:chainfactor} にある。
+鎖の式と、その証明の道具（持ち上げと降下の三角形、四角形の可換性、一段ずつの漸化式）は、\ref{ch:relations} 章で述べた（定理~\ref{thm:chainnorm}、\ref{thm:triangle}、\ref{thm:chainstep}、\ref{thm:rallisdet}）。スカラー $c(\psi)$ の中の $L$ 値の比 $\rho_{ij}$ は、四角形の可換性の定数から来る。グラム行列式の比の形の主張は、定理~\ref{thm:chainfactor} にある。
 
 高さについては、式~\eqref{eq:chainsplit} のスカラーの部分の高さが $d\cdot b$ 以下であること（良いひねりの「小さい比」の条件 \lean{HasSmallRatios}）と、一本ずつの比の高さ（仮定）を足せば、補題~\ref{lem:volratio} になる。
 
