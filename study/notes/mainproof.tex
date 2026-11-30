@@ -2584,6 +2584,7 @@ $W$、$V$、$V'$ & 共通の空間、行の側の相手、列の側の相手。�
 相手（partner） & テータの双対対で、共通の空間と組になる、もう一方のエルミート空間 \\
 対応する関数（matched functions） & 行の関数と列の関数の組で、同じ可逆な整行列 $k$ について、$k^{-1}$ の最後の行と $k$ の最初の列で支えられ、値が $\det k$ の指標で結ばれるもの（\lean{AreMatched}） \\
 データ（datum） & テータ核に入れる、組み立てたアデールのシュワルツのベクトル。無限素点の成分はフォックのベクトル、有限の成分は行列の関数、と呼び分ける \\
+$N$、$r$、$r'$ & $W$、$V$、$V'$ の階数。$N = r + r'$。Lean では、基底の添字の集合（$n$、$a$、$b$）の元の数 \\
 $\mathrm{gap}$ & 階数の差の半分 $e$（底での値。$0$ 以上）。塔の途中の符号つきの添字は $\mathrm{exchangeIndex} = \mathrm{rk}\,V - \lfloor\mathrm{rk}\,W/2\rfloor$ \\
 $\nu$、$\mu$ & ノルム $1$ のイデールの保型指標と、その無限素点での重さ \\
 $\gamma$ & 平面を除くときの、大きい側の定数項の係数（指標ごと。$0$ でない） \\
@@ -2595,47 +2596,123 @@ $K$ & 交換の係数の大きさに掛かる、正の数。平面を除くと�
 \end{tabular}
 \end{center}
 
+\subsection{テータ核、保型形式の持ち上げ、指標の持ち上げ}\label{sec:ex-lifts}
+
+主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。
+
+\begin{definition}[指標つきのテータ核、二種類の持ち上げ]\label{def:ex-kernel}
+\leanhead{\lean{pairWeil}、\lean{pairTheta}、\lean{Space.lift}、\lean{Exchange.thetaIntegral}}{Lib/Weil/DualPair/Defs.lean:164、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/ThetaLiftConvergence.lean:295、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314}
+$S$、$T$ をエルミート空間、$a$、$b$ を $[U(1)]$ の指標、$f$ を $\mathrm{Hom}(S, T)$ のデータとする。$g \in U(S)$、$h \in U(T)$ について
+\[
+  \theta^{S,T}_{a,b}(f)(g, h) \;=\; \theta\bigl(a(\det h)\,b(\det g)^{-1}\,\omega(g, h)\,f\bigr)
+\]
+を\textbf{指標つきのテータ核}という（$\omega$ はヴェイユ表現、$\theta$ はテータ汎関数。$a$ を $S$ の指標、$b$ を $T$ の指標と呼ぶ。$a$ は相手の群の元 $h$ に、$b$ は $g$ に掛かる）。この核から、二種類の持ち上げを作る。
+\begin{itemize}[leftmargin=*]
+\item \textbf{保型形式の持ち上げ}：$S$ の上の保型形式 $y$ について、$T$ の上の関数
+\[
+  h \;\longmapsto\; \int_{[U(S)]}\theta^{S,T}_{a,b}(f)(g, h)\,y(g)\,dg .
+\]
+\item \textbf{指標の持ち上げ}（テータ積分）：何も掛けずに積分した、$S$ の上の関数
+\[
+  I^{S,T}_{a,b}(f)(g) \;=\; \int_{[U(T)]}\theta^{S,T}_{a,b}(f)(g, h)\,dh .
+\]
+\end{itemize}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{核は、どちらでも同じである。}違うのは、核に何を掛けて積分するかだけである。
+\item \textbf{指標の持ち上げは、定数関数 $1$ の持ち上げである。}指標は、核の中に入っている。$S$ の指標 $a$ を $a\eta$ に替えると、核は $\eta(\det h)$ 倍になる。だから「定数 $1$ を、指標 $a\eta$ の核で持ち上げる」ことと、「$U(T)$ の指標 $\eta\circ\det$ を、指標 $a$ の核で持ち上げる」ことは、同じである。指標の持ち上げは、保型形式の持ち上げの、形式が一次元の場合にあたる。
+\item \textbf{$L$ 値が出る所には、どれも指標の持ち上げがある。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+場所 & 指標の持ち上げ & $L$ 値の出方 \\
+\midrule
+組の持ち上げ（$U(1)$ から $U(2z)$ へ。定義~\ref{def:onerow}） & $U(1)$ の指標 $\nu$ の持ち上げ。$U(1)$ の上の保型形式は指標なので、形式の持ち上げでもある（Lean の注釈は「定数関数 $1$ のテータ持ち上げの定数倍」と書く。\lean{trivialLift}） & ノルムの二乗（定理~\ref{thm:normL}） \\
+Rallis の内積公式（一般の階数） & 倍にした空間 $S \oplus S^-$ の上の、定数の持ち上げ。ジーゲル--ヴェイユの公式（\lean{siegel_weil}）は、その平均が、零の項の和（アイゼンシュタイン級数）に等しいと述べる。倍にする恒等式（\lean{integral_conj_theta_mul_theta}）を、二つの形式に対して積分して、内積公式（\lean{inner_product_formula}）を得る & 持ち上げの内積 $=$ 局所の因子の級数（Rallis の級数）。階数 $1$ では、$L$ 値 \\
+交換の恒等式（この章） & $U(V)$ の指標と、$U(V')$ の指標の、$U(W)$ への持ち上げ & 二つの比 $c$ の大きさ（テイトの積分。\ref{sec:ex-plane}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+保型形式の持ち上げ（上の鎖、下の鎖、補助の持ち上げ）の大きさを、指標の持ち上げを通して $L$ 値に結びつける、というのが下界の議論の形である（メインの読み。内積公式の行は、ファイルの冒頭の注釈による）。
+\item \textbf{二種類は、空間を直和に分けると、行き来できる。}$W = U_1 \oplus U_2$ とすると、$\mathrm{Hom}(W, V) = \mathrm{Hom}(U_1, V) \oplus \mathrm{Hom}(U_2, V)$ なので、核は積に分かれる。$U(W)$ の上の指標の持ち上げを、部分群 $U(U_1) \times U(U_2)$ に制限すると
+\[
+  \int_{[U(V)]}\theta^{U_1, V}(g_1, h)\,\theta^{U_2, V}(g_2, h)\,dh
+\]
+となり、これは「$U_1$ から $V$ へ持ち上げて、$V$ から $U_2$ へ下ろす」という、保型形式の持ち上げの合成の核である。交換の恒等式の出口 1（定理~\ref{thm:ex-square}）は、こうして、指標の持ち上げの等式を、保型形式の持ち上げの等式に読み替えたものである。
+\end{itemize}
+
+\begin{definition}[フォックのベクトル、シュワルツのベクトル]\label{def:ex-schwartz}
+\leanhead{\lean{Fock.fockSpace}、\lean{PairFock}、\lean{Fock.fockMoment}、\lean{Exchange.IsSchwartzVector}}{Lib/Weil/Fock/Basic.lean:583、Lib/Weil/DualPair/WeilAction.lean:311、Lib/Weil/Fock/WeightedNorms.lean:65、Lib/Weil/Fock/WeightedNorms.lean:110}
+データ $f$ の、無限素点の成分を\textbf{フォックのベクトル}という。フォック空間は、$\mathbb{C}^\iota$ の上の可積分な関数のうち、再生の式を満たすものの空間で、ヴェイユ表現の無限素点での模型である（$\iota$ は、無限素点と、$\mathrm{Hom}(S, T)$ の行列の成分の組）。フォックのベクトル $v$ が\textbf{シュワルツ}であるとは、すべての自然数 $N$ について
+\[
+  \int\bigl(1 + \|y\|\bigr)^N\,|v(y)|\,dy \;<\; \infty
+\]
+となることである。
+\end{definition}
+多項式にガウス関数を掛けたもの（保型形式の重さを決める、ふつうのデータ）は、どれもシュワルツである。シュワルツのベクトルという言葉が要るのは、この章の証明が、多項式でないデータ（隆起関数を掛けたもの、錐の上で積分したもの）を作るからである。Lean でこの言葉が出るのは、このフォルダと、それが使う Lib のファイル（定数項、テイトの積分、混合模型）、出口 2 を使う所だけで、上界、定理 B、良いひねり、jet の評価には出てこない。
+
 \subsection{ゴール}
 
-$E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。主張に出る言葉を、先に並べる。
-\begin{definition}[$L$ 値の積、穏やかな指標、対応する関数]\label{def:ex-terms}
-\leanhead{\lean{Exchange.lValueProd}、\lean{Exchange.IsTameFor}、\lean{AreMatched}、\lean{Exchange.thetaIntegral}、\lean{modDatum}、\lean{Exchange.ExchangeRange}}{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:53、Lib/ClassField/HeckeCharacter/TameModulus.lean:335、Lib/General/LinearAlgebra/PartnerAlgebra.lean:76、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314、Lib/Weil/DualPair/Defs.lean:246}
+$E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。
+\begin{definition}[$L$ 値の積、穏やかな指標、対応する関数、空間の指標]\label{def:ex-terms}
+\leanhead{\lean{Exchange.lValueProd}、\lean{Exchange.IsTameFor}、\lean{AreMatched}、\lean{modDatum}、\lean{rankTwist}、\lean{AutChar.spaceChar}、\lean{Exchange.ExchangeRange}}{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:53、Lib/ClassField/HeckeCharacter/TameModulus.lean:335、Lib/General/LinearAlgebra/PartnerAlgebra.lean:76、Lib/Weil/DualPair/Defs.lean:246、Lib/Weil/DualPair/Defs.lean:142、Lib/Weil/DualPair/Defs.lean:137、New/Determinant/Exchange/Setup.lean:47}
 \begin{itemize}[leftmargin=*]
-\item \textbf{$L$ 値の積}：$U(1)$ の保型指標 $\nu$、素点の有限集合 $S$、自然数 $e$ について
+\item \textbf{$L$ 値の積}：$[U(1)]$ の指標 $\nu$、素点の有限集合 $S$、自然数 $e$ について
 \[
   L_*(e) = L_*(S, \nu, e) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2}\ \prod_{z = 1}^{e}\bigl|L^S(z, \nu)\bigr|^2
 \]
-（$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。
+（$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。$L_*(0) = 1$。
 \item \textbf{穏やかな指標}：法 $\mathfrak{m}$、整数の組 $\mu = (\mu_\tau)$、剰余環 $O_E/\mathfrak{m}$ の乗法の指標 $\chi$ について、$\nu$ が $(\mathfrak{m}, \chi)$ で穏やかとは、無限素点での重さが $\mu$ で、穏やかな部分が、$\mathfrak{m}$ を割る素点でだけ非自明で、$\chi$ を定めること。
-\item \textbf{対応する関数}：添字の集合を $n = b \sqcup a$ と分ける。$a \times n$ 行列の関数 $\Phi$ と $n \times b$ 行列の関数 $\Psi$（剰余環の上）が\textbf{対応する}とは、可逆な $k$ について、$\Phi$ は $k^{-1}$ の行 $a$ の所だけ、$\Psi$ は $k$ の列 $b$ の所だけで $0$ でなく、そこで $\Phi = \chi(\det k)\,\Psi$ となること。
-\item \textbf{テータ積分}：二つの空間 $S$、$T$ について、テータ核を $[U(T)]$ の上で積分して得る、$U(S)$ の上の関数。
-\item \textbf{法 $\mathfrak{m}$ のデータ}：無限素点の成分をフォックのベクトル $x$、$\mathfrak{m}$ を割る素点の成分を関数 $\Phi$、ほかの有限素点の成分を真空としたもの。
+\item \textbf{対応する関数}：$r \times N$ 行列の関数 $\Phi$ と、$N \times r'$ 行列の関数 $\Psi$（剰余環の上。$N = r + r'$）が\textbf{対応する}とは、可逆な $N \times N$ 行列 $k$ について、$\Phi$ は $k^{-1}$ の最後の $r$ 行の所だけ、$\Psi$ は $k$ の最初の $r'$ 列の所だけで $0$ でなく、そこで $\Phi = \chi(\det k)\,\Psi$ となること。
+\item \textbf{法 $\mathfrak{m}$ のデータ} $x \otimes \Phi$：無限素点の成分をフォックのベクトル $x$、$\mathfrak{m}$ を割る素点の成分を関数 $\Phi$、ほかの有限素点の成分を真空としたもの。
+\item \textbf{階数 $k$ の空間の指標から決まるヘッケ指標}：$[U(1)]$ の指標 $a$ と自然数 $k$ について、$E$ のヘッケ指標 $a_{[k]}(x) = a(x/\bar x)\,\upsilon(x)^{-k}$（$a$ の底変換を、$\upsilon^k$ で割ったもの。\lean{spaceChar}）。
 \end{itemize}
 \end{definition}
 
-\begin{theorem}[交換の恒等式]\label{thm:exchange}
-\leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1158、New/Determinant/Exchange/TheoremForPartners.lean:1075}
-$W$、$V$、$V'$ をエルミート空間とし、階数を $|n| = |a| + |b|$、$|a| = |b| + 2e$（$e \ge 0$）とする（$W$ が $|n|$、$V$ が $|a|$、$V'$ が $|b|$）。$W$ の負の符号の数 $q$ は、$V$ と $V'$ の負の符号の数の和に等しいとし、
-\[
-  2q + 2 \;\le\; |n| \;\le\; 2\mu_\tau + 2q \qquad (\text{すべての無限素点 } \tau)
-\]
-とする。$v$ を、組 $(V', W)$ のシュワルツのベクトル（無限素点の成分）とする。
+主張に出る数は、次の五つである。Lean では、階数は、基底の添字の集合の元の数として書いてある（集合であることには、数学の中身は無い。符号を添字ごとに与えることと、$N$ 個の添字を「最初の $r'$ 個」と「最後の $r$ 個」に分けることに使うだけである）。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\toprule
+数 & 意味 & 主張のどこに出るか \\
+\midrule
+$N$ & 共通の空間 $W$ の階数 & $W$ の指標 $\beta = \nu^{-1}\upsilon^{\lfloor N/2\rfloor}$。関数 $\Phi$、$\Psi$ の行列の大きさ \\
+$r$ & 大きい側 $V$ の階数 & $V$ の指標 $\alpha$ についての仮定（$\upsilon^{-r}$）。$\Phi$ は $r \times N$ 行列の関数 \\
+$r'$ & 小さい側 $V'$ の階数。$N = r + r'$ & $V'$ の指標 $\alpha'$ についての仮定（$\upsilon^{-r'}$）。$\Psi$ は $N \times r'$ 行列の関数 \\
+$e$ & 階数の差の半分。$r = r' + 2e$、$e \ge 0$ & \textbf{結論の定数の大きさ} $L_*(e)$（$L$ 値の個数） \\
+$q$ & $W$ の負の符号の数（$V$ と $V'$ の負の符号の数の和） & 仮定だけ（下の範囲の条件） \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-このとき、正の実数 $K$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって、次が成り立つ。$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる。重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ のすべての指標 $\nu$ について、複素数 $c$ があって、
+\begin{theorem}[交換の恒等式]\label{thm:exchange}
+\leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1157、New/Determinant/Exchange/TheoremForPartners.lean:1072}
+$W$、$V$、$V'$ を、階数 $N$、$r$、$r'$ のエルミート空間とし、$N = r + r'$、$r = r' + 2e$（$e \ge 0$）、$W$ の負の符号の数 $q$ は $V$ と $V'$ の負の符号の数の和、とする。$\mu = (\mu_\tau)$ を整数の組とし、
+\[
+  2q + 2 \;\le\; N \;\le\; 2\mu_\tau + 2q \qquad (\text{すべての無限素点 } \tau)
+\]
+とする（\lean{ExchangeRange}）。$v$ を、組 $(V', W)$ のシュワルツのベクトルとする。
+
+このとき、正の実数 $K$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって、次が成り立つ（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）。重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ のすべての指標 $\nu$ について、複素数 $c$ があって、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{大きさ}：$c \ne 0$ で、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$。
-\item \textbf{等式}：$V$、$V'$ の指標 $\alpha$、$\alpha'$ が、積が $\nu$ の底変換の逆になるものなら、対応するすべての関数 $\Phi$、$\Psi$（法 $\mathfrak{m}$）について、$U(W)$ の上の関数として
+\item \textbf{指標の持ち上げの等式}：$W$ の指標を $\beta = \nu^{-1}\upsilon^{\lfloor N/2\rfloor}$ とする。$V$ の指標 $\alpha$ と $V'$ の指標 $\alpha'$ が
 \[
-  \int_{[U(V)]}\theta^{W, V}(x \otimes \Phi)(g, h)\,dh \;=\; c\cdot\int_{[U(V')]}\theta^{V', W}(v \otimes \Psi)(h, g)\,dh .
+  \alpha_{[r]}\cdot\alpha'_{[r']} = \bigl(\nu \text{ の底変換}\bigr)^{-1}
+\]
+を満たすなら、対応するすべての関数 $\Phi$、$\Psi$（法 $\mathfrak{m}$）と、すべての $g \in U(W)$ について
+\[
+  \underbrace{\int_{[U(V)]}\theta^{W, V}_{\beta, \alpha}(x \otimes \Phi)(g, h)\,dh}_{U(V) \text{ からの、指標の持ち上げ}}
+  \;=\; c\cdot\underbrace{\int_{[U(V')]}\theta^{V', W}_{\alpha', \beta}(v \otimes \Psi)(h, g)\,dh}_{U(V') \text{ からの、指標の持ち上げ}} .
 \]
 \end{enumerate}
-$W$ の指標は $\nu^{-1}\upsilon^{\lfloor |n|/2\rfloor}$ である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{読み方。}左辺は、大きい方の空間 $V$（階数 $|b| + 2e$）からの持ち上げ、右辺は、小さい方の空間 $V'$（階数 $|b|$）からの持ち上げである。二つは、同じ $U(W)$ の上の関数を、定数倍を除いて与える。階数の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。
-\item \textbf{$e = 0$ のとき}は、$L_*(0) = 1$ で、定数は $\nu$ によらない大きさを持つ。
+\item \textbf{読み方。}左辺は、大きい側の群 $U(V)$（階数 $r' + 2e$）の指標を $U(W)$ へ持ち上げたもの、右辺は、小さい側の群 $U(V')$（階数 $r'$）の指標を $U(W)$ へ持ち上げたものである。二つは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。階数の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。
+\item \textbf{指標の位置づけ。}核を書くには、二つの空間のそれぞれに指標が要る（定義~\ref{def:ex-kernel}）。$W$ の指標 $\beta$ は、$\nu$ と $N$ から決まり、両辺で同じである。$V$ と $V'$ の指標 $\alpha$、$\alpha'$ は、上の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
+\item \textbf{$e = 0$ のとき}は、$L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
-\item 階数と重さの条件 $2q + 2 \le |n| \le 2\mu_\tau + 2q$ は、述語 \lean{ExchangeRange} にまとめてある。
 \end{itemize}
 
 \subsection{どこで使われるか}\label{sec:ex-use}
@@ -2644,28 +2721,28 @@ $W$ の指標は $\nu^{-1}\upsilon^{\lfloor |n|/2\rfloor}$ である。
 
 \begin{theorem}[出口 1：四角形。上がって下がる $=$ 下がって上がる]\label{thm:ex-square}
 \leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}}{New/Determinant/Exchange/OneSquare.lean:934、New/Determinant/Exchange/OneSquare.lean:1038、New/Determinant/Exchange/OneSquare.lean:758}
-四つのエルミート空間 $A'$、$A$、$U_1$、$U_2$ があって、$A$ の階数は $A'$ の階数 $+ 2t$ とする。$U_1$ の上の保型形式を $U_2$ の上の保型形式へ送る道が、二つある。
+四つのエルミート空間 $A'$、$A$、$U_1$、$U_2$ があって、$A$ の階数は $A'$ の階数 $+ 2e$ とする。$U_1$ の上の保型形式を $U_2$ の上の保型形式へ送る道が、二つある。
 \begin{itemize}[nosep]
 \item $\Theta$：$U_1$ から $A$ へ持ち上げ、$A$ から $U_2$ へ下ろす（大きい空間 $A$ を通る）。
 \item $\Theta'$：$U_1$ から $A'$ へ下ろし、$A'$ から $U_2$ へ持ち上げる（小さい空間 $A'$ を通る）。
 \end{itemize}
-符号、重さ、指標についての条件（\lean{IsSquare}）のもとで、正の実数 $K$、無限素点のシュワルツのベクトル $w$、複素数 $\kappa$（$0$ でもよい）があって、次の二つが成り立つ。(i) $w$ をデータに入れた上の側の積分は、多項式のデータでの対 $\int f_2\cdot\Theta_i(x)f_1$ の $\kappa$ 倍である。(ii) 穏やかな指標 $\nu_i$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*(\nu_i, t)$ となる $c$ があり、対応するすべての関数 $\Psi$、$\Psi'$ について
+符号、重さ、指標についての条件（\lean{IsSquare}）のもとで、正の実数 $K$、無限素点のシュワルツのベクトル $w$、複素数 $\kappa$（$0$ でもよい）があって、次の二つが成り立つ。(i) $w$ をデータに入れた上の側の積分は、多項式のデータでの対 $\int f_2\cdot\Theta_i(x)f_1$ の $\kappa$ 倍である。(ii) 穏やかな指標 $\nu_i$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*(\nu_i, e)$ となる $c$ があり、対応するすべての関数 $\Psi$、$\Psi'$ について
 \[
   \sum_y \Psi'(y)\,\Theta'_i(y) \;=\; \frac{\kappa}{c}\ \sum_x \Psi(x)\,\Theta_i(x) .
 \]
 $K$、$w$、$\kappa$ は、$i$ によらない。(i) が、$\kappa$ が何の比であるかを述べている。
 \end{theorem}
-これは、定理~\ref{thm:exchange} を空間 $W = U_1 \oplus U_2$ に当てたものである（核が、$U_1$ の核と $U_2$ の核の積になる）。使うのは、三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理である。鎖のノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。
+これは、定理~\ref{thm:exchange} を空間 $W = U_1 \oplus U_2$ に当て、指標の持ち上げの等式を、保型形式の持ち上げの合成の等式に読み替えたものである（核が、$U_1$ の核と $U_2$ の核の積になる。\ref{sec:ex-lifts}）。$A$、$A'$ が、定理~\ref{thm:exchange} の $V$、$V'$ にあたる。使うのは、三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理である。鎖のノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。
 
 \begin{theorem}[出口 2：定値の空間と、行列式のデータ]\label{thm:ex-explicit}
 \leanhead{\lean{Exchange.exists_twistedClassSum_comparison}、\lean{Exchange.exists_classSum_eq_thetaIntegral_up_to_scale}}{New/OneLift/ComparisonOperator/ExplicitMatching.lean:771、New/OneLift/ComparisonOperator/ExplicitMatching.lean:882}
-$W$（階数 $|n|$）と $V'$（階数 $|b|$）が、どちらも負の符号を $l$ 個持ち、$V = I_a$ を標準の定値空間とする（$|n| = |a| + |b|$、$|a| = |b| + 2d$、$|n| = 2l + 2s_0$、$s_0 \ge 1$）。このとき、正の実数 $K$、無限素点のシュワルツのベクトル $v$、複素数 $c'$（$0$ でもよい）があって、$c'$ は、$v$ の円周の上の平均と、行列式の多項式のベクトルを比べる数であり（主張の中に、その式がある）、穏やかな指標 $\alpha$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*\bigl((\alpha/\upsilon^{s_0})^{-1}, d\bigr)$ となる $c$ があり、対応するすべての関数 $\Phi$、$\Psi$ について
+$W$（階数 $N$）と $V'$（階数 $r'$）が、どちらも負の符号を $l$ 個持ち、$V = I_r$ を階数 $r$ の標準の定値空間とする（$N = r + r'$、$r = r' + 2e$、$N = 2l + 2s_0$、$s_0 \ge 1$）。このとき、正の実数 $K$、無限素点のシュワルツのベクトル $v$、複素数 $c'$（$0$ でもよい）があって、$c'$ は、$v$ の円周の上の平均と、行列式の多項式のベクトルを比べる数であり（主張の中に、その式がある）、穏やかな指標 $\alpha$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*\bigl((\alpha/\upsilon^{s_0})^{-1}, e\bigr)$ となる $c$ があり、対応するすべての関数 $\Phi$、$\Psi$ について
 \[
-  c'\cdot\Bigl(U(I_a) \text{ の類の上の、} (W, I_a) \text{ の核の和}\Bigr) \;=\; c\cdot\alpha(\det g)\cdot\int_{[U(V')]}\bigl((V', W) \text{ の核}\bigr) .
+  c'\cdot\Bigl(U(I_r) \text{ の類の上の、} (W, I_r) \text{ の核の和}\Bigr) \;=\; c\cdot\alpha(\det g)\cdot\int_{[U(V')]}\bigl((V', W) \text{ の核}\bigr) .
 \]
 無限素点のデータは、行列式の積の形の、具体的な多項式である（左辺は \lean{stackedDetProd}、右辺は \lean{signedBlockDeterminantPoly}）。
 \end{theorem}
-これは、定理~\ref{thm:exchange} を $V = I_a$ に当て、無限素点のベクトルを具体的な多項式に取り替えたものである。左辺が有限和（定値の群の類の和）になる。使うのは、比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、いまは同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
+これは、定理~\ref{thm:exchange} を $V = I_r$ に当て、無限素点のベクトルを具体的な多項式に取り替えたものである。左辺が有限和（定値の群の類の和）になる。使うのは、比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、いまは同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
 
 \textbf{独立していること。}このフォルダは、\textsf{New} のほかのフォルダの宣言を $8$ 個しか使わない（行列式の積の定義、代入、四角形の関係の定義など）。残りは Lib（アデールとユニタリ群、ヴェイユ表現の双対対と混合模型、ヘッケ指標、ジーゲル--ヴェイユの塔）と Mathlib である。データ $D$ を使わない、一般の CM 体についての定理である。
 

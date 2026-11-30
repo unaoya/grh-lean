@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.2 テータ核、保型形式の持ち上げ、指標の持ち上げ — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a><ol><li><a href="sec-ex-words.html" class=""><span class="no">5.1</span>言葉と文字</a></li><li><a href="sec-ex-lifts.html" class="cur"><span class="no">5.2</span>テータ核、保型形式の持ち上げ、指標の持ち上げ</a></li><li><a href="s-5-3.html" class=""><span class="no">5.3</span>ゴール</a></li><li><a href="sec-ex-use.html" class=""><span class="no">5.4</span>どこで使われるか</a></li><li><a href="sec-ex-proof.html" class=""><span class="no">5.5</span>証明の段：段ごとの定理</a></li><li><a href="sec-ex-plane.html" class=""><span class="no">5.6</span>段 2 の中身：平面を一枚除くと、<span class="math inline">\(L\)</span> 値が一個出る</a></li><li><a href="sec-ex-const.html" class=""><span class="no">5.7</span>定数がどう運ばれるか</a></li><li><a href="s-5-8.html" class=""><span class="no">5.8</span>まだ書いていない所</a></li></ol></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-exchange.html">5 交換の恒等式</a></div>
+<h2 id="sec:ex-lifts"><span class="secno" data-lv="1">5.2</span> テータ核、保型形式の持ち上げ、指標の持ち上げ</h2>
+<p><span class="anchor"></span></p>
+<p>主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。</p>
+<div class="env def" data-num="5.1" id="def:ex-kernel"><p class="env-head"><span class="env-name">定義 5.1</span><span class="env-title">（指標つきのテータ核、二種類の持ち上げ）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/Defs.lean#L164"><code>pairWeil</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/Defs.lean#L171"><code>pairTheta</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean#L295"><code>Space.lift</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean#L314"><code>Exchange.thetaIntegral</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/Defs.lean#L164"><span class="src">Lib/Weil/DualPair/Defs.lean:164</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/Defs.lean#L171"><span class="src">Lib/Weil/DualPair/Defs.lean:171</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean#L295"><span class="src">Lib/Weil/DualPair/ThetaLiftConvergence.lean:295</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean#L314"><span class="src">Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314</span></a></p>
+<p><span class="math inline">\(S\)</span>、<span class="math inline">\(T\)</span> をエルミート空間、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> を <span class="math inline">\([U(1)]\)</span> の指標、<span class="math inline">\(f\)</span> を <span class="math inline">\(\mathrm{Hom}(S, T)\)</span> のデータとする。<span class="math inline">\(g \in U(S)\)</span>、<span class="math inline">\(h \in U(T)\)</span> について <span class="math display">\[\theta^{S,T}_{a,b}(f)(g, h) \;=\; \theta\bigl(a(\det h)\,b(\det g)^{-1}\,\omega(g, h)\,f\bigr)\]</span> を<strong>指標つきのテータ核</strong>という（<span class="math inline">\(\omega\)</span> はヴェイユ表現、<span class="math inline">\(\theta\)</span> はテータ汎関数。<span class="math inline">\(a\)</span> を <span class="math inline">\(S\)</span> の指標、<span class="math inline">\(b\)</span> を <span class="math inline">\(T\)</span> の指標と呼ぶ。<span class="math inline">\(a\)</span> は相手の群の元 <span class="math inline">\(h\)</span> に、<span class="math inline">\(b\)</span> は <span class="math inline">\(g\)</span> に掛かる）。この核から、二種類の持ち上げを作る。</p>
+<ul>
+<li><p><strong>保型形式の持ち上げ</strong>：<span class="math inline">\(S\)</span> の上の保型形式 <span class="math inline">\(y\)</span> について、<span class="math inline">\(T\)</span> の上の関数 <span class="math display">\[h \;\longmapsto\; \int_{[U(S)]}\theta^{S,T}_{a,b}(f)(g, h)\,y(g)\,dg .\]</span></p></li>
+<li><p><strong>指標の持ち上げ</strong>（テータ積分）：何も掛けずに積分した、<span class="math inline">\(S\)</span> の上の関数 <span class="math display">\[I^{S,T}_{a,b}(f)(g) \;=\; \int_{[U(T)]}\theta^{S,T}_{a,b}(f)(g, h)\,dh .\]</span></p></li>
+</ul>
+</div>
+<ul>
+<li><p><strong>核は、どちらでも同じである。</strong>違うのは、核に何を掛けて積分するかだけである。</p></li>
+<li><p><strong>指標の持ち上げは、定数関数 <span class="math inline">\(1\)</span> の持ち上げである。</strong>指標は、核の中に入っている。<span class="math inline">\(S\)</span> の指標 <span class="math inline">\(a\)</span> を <span class="math inline">\(a\eta\)</span> に替えると、核は <span class="math inline">\(\eta(\det h)\)</span> 倍になる。だから「定数 <span class="math inline">\(1\)</span> を、指標 <span class="math inline">\(a\eta\)</span> の核で持ち上げる」ことと、「<span class="math inline">\(U(T)\)</span> の指標 <span class="math inline">\(\eta\circ\det\)</span> を、指標 <span class="math inline">\(a\)</span> の核で持ち上げる」ことは、同じである。指標の持ち上げは、保型形式の持ち上げの、形式が一次元の場合にあたる。</p></li>
+<li><p><strong><span class="math inline">\(L\)</span> 値が出る所には、どれも指標の持ち上げがある。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 33%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">指標の持ち上げ</th>
+<th style="text-align: left;"><span class="math inline">\(L\)</span> 値の出方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">組の持ち上げ（<span class="math inline">\(U(1)\)</span> から <span class="math inline">\(U(2z)\)</span> へ。定義 <a class="ref" href="sec-lowerdiagrams.html#def:onerow">3.14</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(U(1)\)</span> の指標 <span class="math inline">\(\nu\)</span> の持ち上げ。<span class="math inline">\(U(1)\)</span> の上の保型形式は指標なので、形式の持ち上げでもある（Lean の注釈は「定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げの定数倍」と書く。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>trivialLift</code></a>）</td>
+<td style="text-align: left;">ノルムの二乗（定理 <a class="ref" href="sec-steptoL.html#thm:normL">3.23</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rallis の内積公式（一般の階数）</td>
+<td style="text-align: left;">倍にした空間 <span class="math inline">\(S \oplus S^-\)</span> の上の、定数の持ち上げ。ジーゲル–ヴェイユの公式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/Formula/WeilRange.lean#L749"><code>siegel_weil</code></a>）は、その平均が、零の項の和（アイゼンシュタイン級数）に等しいと述べる。倍にする恒等式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/RallisInner/Doubling.lean#L401"><code>integral_conj_theta_mul_theta</code></a>）を、二つの形式に対して積分して、内積公式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/RallisInner/Doubling.lean#L528"><code>inner_product_formula</code></a>）を得る</td>
+<td style="text-align: left;">持ち上げの内積 <span class="math inline">\(=\)</span> 局所の因子の級数（Rallis の級数）。階数 <span class="math inline">\(1\)</span> では、<span class="math inline">\(L\)</span> 値</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">交換の恒等式（この章）</td>
+<td style="text-align: left;"><span class="math inline">\(U(V)\)</span> の指標と、<span class="math inline">\(U(V&#39;)\)</span> の指標の、<span class="math inline">\(U(W)\)</span> への持ち上げ</td>
+<td style="text-align: left;">二つの比 <span class="math inline">\(c\)</span> の大きさ（テイトの積分。<a class="ref" href="sec-ex-plane.html#sec:ex-plane">5.6</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>保型形式の持ち上げ（上の鎖、下の鎖、補助の持ち上げ）の大きさを、指標の持ち上げを通して <span class="math inline">\(L\)</span> 値に結びつける、というのが下界の議論の形である（メインの読み。内積公式の行は、ファイルの冒頭の注釈による）。</p></li>
+<li><p><strong>二種類は、空間を直和に分けると、行き来できる。</strong><span class="math inline">\(W = U_1 \oplus U_2\)</span> とすると、<span class="math inline">\(\mathrm{Hom}(W, V) = \mathrm{Hom}(U_1, V) \oplus \mathrm{Hom}(U_2, V)\)</span> なので、核は積に分かれる。<span class="math inline">\(U(W)\)</span> の上の指標の持ち上げを、部分群 <span class="math inline">\(U(U_1) \times U(U_2)\)</span> に制限すると <span class="math display">\[\int_{[U(V)]}\theta^{U_1, V}(g_1, h)\,\theta^{U_2, V}(g_2, h)\,dh\]</span> となり、これは「<span class="math inline">\(U_1\)</span> から <span class="math inline">\(V\)</span> へ持ち上げて、<span class="math inline">\(V\)</span> から <span class="math inline">\(U_2\)</span> へ下ろす」という、保型形式の持ち上げの合成の核である。交換の恒等式の出口 1（定理 <a class="ref" href="sec-ex-use.html#thm:ex-square">5.5</a>）は、こうして、指標の持ち上げの等式を、保型形式の持ち上げの等式に読み替えたものである。</p></li>
+</ul>
+<div class="env def" data-num="5.2" id="def:ex-schwartz"><p class="env-head"><span class="env-name">定義 5.2</span><span class="env-title">（フォックのベクトル、シュワルツのベクトル）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/Basic.lean#L583"><code>Fock.fockSpace</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/WeilAction.lean#L311"><code>PairFock</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/WeightedNorms.lean#L65"><code>Fock.fockMoment</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/WeightedNorms.lean#L110"><code>Exchange.IsSchwartzVector</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/Basic.lean#L583"><span class="src">Lib/Weil/Fock/Basic.lean:583</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/WeilAction.lean#L311"><span class="src">Lib/Weil/DualPair/WeilAction.lean:311</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/WeightedNorms.lean#L65"><span class="src">Lib/Weil/Fock/WeightedNorms.lean:65</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/WeightedNorms.lean#L110"><span class="src">Lib/Weil/Fock/WeightedNorms.lean:110</span></a></p>
+<p>データ <span class="math inline">\(f\)</span> の、無限素点の成分を<strong>フォックのベクトル</strong>という。フォック空間は、<span class="math inline">\(\mathbb{C}^\iota\)</span> の上の可積分な関数のうち、再生の式を満たすものの空間で、ヴェイユ表現の無限素点での模型である（<span class="math inline">\(\iota\)</span> は、無限素点と、<span class="math inline">\(\mathrm{Hom}(S, T)\)</span> の行列の成分の組）。フォックのベクトル <span class="math inline">\(v\)</span> が<strong>シュワルツ</strong>であるとは、すべての自然数 <span class="math inline">\(N\)</span> について <span class="math display">\[\int\bigl(1 + \|y\|\bigr)^N\,|v(y)|\,dy \;&lt;\; \infty\]</span> となることである。</p>
+</div>
+<p>多項式にガウス関数を掛けたもの（保型形式の重さを決める、ふつうのデータ）は、どれもシュワルツである。シュワルツのベクトルという言葉が要るのは、この章の証明が、多項式でないデータ（隆起関数を掛けたもの、錐の上で積分したもの）を作るからである。Lean でこの言葉が出るのは、このフォルダと、それが使う Lib のファイル（定数項、テイトの積分、混合模型）、出口 2 を使う所だけで、上界、定理 B、良いひねり、jet の評価には出てこない。</p>
+
+<div class="pager"><span><a href="sec-ex-words.html">← 5.1 言葉と文字</a></span><span><a href="s-5-3.html">5.3 ゴール →</a></span></div></main></div></body></html>
