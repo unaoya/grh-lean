@@ -2691,33 +2691,33 @@ $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂�
 （$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。$L_*(0) = 1$。
 \item \textbf{穏やかな指標}：法 $\mathfrak{m}$、整数の組 $\mu = (\mu_\tau)$、剰余環 $O_E/\mathfrak{m}$ の乗法の指標 $\chi$ について、$\nu$ が $(\mathfrak{m}, \chi)$ で穏やかとは、無限素点での重さが $\mu$ で、穏やかな部分が、$\mathfrak{m}$ を割る素点でだけ非自明で、$\chi$ を定めること。
 \item \textbf{元 $x \otimes \Phi \in \mathcal{S}(\mathrm{Hom}(W, V))$}：フォックのベクトル $x \in \mathcal{F}(W, V)$ と、関数 $\Phi : M_{\dim V \times \dim W}(O_E/\mathfrak{m}) \to \mathbb{C}$ から決まる元で、無限素点の成分が $x$、$\mathfrak{m}$ を割る素点の成分が $\Phi$ から決まる関数、ほかの有限素点の成分が真空のベクトルであるもの（\ref{sec:ex-lifts}。\lean{modDatum}）。
-\item \textbf{階数 $k$ の空間の指標から決まるヘッケ指標}：$[U(1)]$ の指標 $a$ と自然数 $k$ について、$E$ のヘッケ指標 $a_{[k]}(x) = a(x/\bar x)\,\upsilon(x)^{-k}$（$a$ の底変換を、$\upsilon^k$ で割ったもの。\lean{spaceChar}）。
+\item \textbf{階数 $k$ の空間の指標から決まるヘッケ指標}：$[U(1)]$ の指標 $\eta$ と自然数 $k$ について、$E$ のヘッケ指標 $\eta_{[k]}(x) = \eta(x/\bar x)\,\upsilon(x)^{-k}$（$\eta$ の底変換を、$\upsilon^k$ で割ったもの。\lean{spaceChar}）。
 \end{itemize}
 \end{definition}
 
 \begin{definition}[対応する関数]\label{def:ex-matched}
 \leanhead{\lean{AreMatched}、\lean{invLastRows}、\lean{firstCols}、\lean{areMatched_stdRowDatum_stdColDatum}}{Lib/General/LinearAlgebra/PartnerAlgebra.lean:76、Lib/General/LinearAlgebra/PartnerAlgebra.lean:68、Lib/General/LinearAlgebra/PartnerAlgebra.lean:72、Lib/SiegelWeil/Tower/LineGaussSums.lean:136}
-$A$、$B$ を自然数、$N = A + B$ とし、$R$ を可換環、$\chi : R \to \mathbb{C}$ を $R$ の乗法の指標とする。二つの関数
+$a$、$b$ を自然数、$n = a + b$ とし、$R$ を可換環、$\chi : R \to \mathbb{C}$ を $R$ の乗法の指標とする。二つの関数
 \[
-  \Phi : \{R \text{ の成分の } A \times N \text{ 行列}\} \to \mathbb{C},\qquad
-  \Psi : \{R \text{ の成分の } N \times B \text{ 行列}\} \to \mathbb{C}
+  \Phi : \{R \text{ の成分の } a \times n \text{ 行列}\} \to \mathbb{C},\qquad
+  \Psi : \{R \text{ の成分の } n \times b \text{ 行列}\} \to \mathbb{C}
 \]
-を考える。可逆な $N \times N$ 行列 $k \in GL_N(R)$ から、二つの行列を取り出す：
+を考える。可逆な $n \times n$ 行列 $k \in GL_n(R)$ から、二つの行列を取り出す：
 \[
-  k_{\mathrm{col}} = (k \text{ の最初の } B \text{ 列}) \quad (N \times B \text{ 行列}),\qquad
-  k^{\mathrm{row}} = (k^{-1} \text{ の最後の } A \text{ 行}) \quad (A \times N \text{ 行列}).
+  k_{\mathrm{col}} = (k \text{ の最初の } b \text{ 列}) \quad (n \times b \text{ 行列}),\qquad
+  k^{\mathrm{row}} = (k^{-1} \text{ の最後の } a \text{ 行}) \quad (a \times n \text{ 行列}).
 \]
 $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の三つが成り立つことである。
 \begin{enumerate}[label=(\arabic*)]
-\item $\Phi(x) \ne 0$ なら、ある $k \in GL_N(R)$ について $x = k^{\mathrm{row}}$。
-\item $\Psi(y) \ne 0$ なら、ある $k \in GL_N(R)$ について $y = k_{\mathrm{col}}$。
-\item \textbf{すべての} $k \in GL_N(R)$ について、$\Phi(k^{\mathrm{row}}) = \chi(\det k)\cdot\Psi(k_{\mathrm{col}})$。
+\item $\Phi(x) \ne 0$ なら、ある $k \in GL_n(R)$ について $x = k^{\mathrm{row}}$。
+\item $\Psi(y) \ne 0$ なら、ある $k \in GL_n(R)$ について $y = k_{\mathrm{col}}$。
+\item \textbf{すべての} $k \in GL_n(R)$ について、$\Phi(k^{\mathrm{row}}) = \chi(\det k)\cdot\Psi(k_{\mathrm{col}})$。
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{定理での使い方。}$R = O_E/\mathfrak{m}$（$E$ の整数環を、法 $\mathfrak{m}$ で割った有限環）、$\chi$ は $\nu$ の穏やかな部分が定める指標、$A = \dim V$、$B = \dim V'$、$N = \dim W$ である。$\Phi$ は $\mathrm{Hom}(W, V)$ の側のデータ、$\Psi$ は $\mathrm{Hom}(V', W)$ の側のデータに入る。$R$ は有限環なので、$\Phi$、$\Psi$ は有限集合の上の関数である。
+\item \textbf{定理での使い方。}$R = O_E/\mathfrak{m}$（$E$ の整数環を、法 $\mathfrak{m}$ で割った有限環）、$\chi$ は $\nu$ の穏やかな部分が定める指標、$a = \dim V$、$b = \dim V'$、$n = \dim W$ である。$\Phi$ は $\mathrm{Hom}(W, V)$ の側のデータ、$\Psi$ は $\mathrm{Hom}(V', W)$ の側のデータに入る。$R$ は有限環なので、$\Phi$、$\Psi$ は有限集合の上の関数である。
 \item \textbf{二つの行列の関係。}$k^{\mathrm{row}}\cdot k_{\mathrm{col}} = 0$ である（$k^{-1}k = 1$ のブロックの一つ）。
-\item \textbf{例：標準の組。}$B \times N$ 行列 $z$ を一つ決めて、
+\item \textbf{例：標準の組。}$b \times n$ 行列 $z$ を一つ決めて、
 \[
   \Phi_z(x) = \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr),\qquad
   \Psi_z(y) = \chi^{-1}\bigl(\det(z\,y)\bigr)
@@ -2736,7 +2736,7 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 を満たし、$W$ の負の符号の数 $q$ が、$V$ と $V'$ の負の符号の数の和に等しい。
 \item \textbf{重さの範囲}：整数の組 $\mu = (\mu_\tau)$ が、すべての無限素点 $\tau$ で $2q + 2 \le \dim W \le 2\mu_\tau + 2q$ を満たす（\lean{ExchangeRange}）。
 \item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。核の指標は三つある（定義~\ref{def:ex-kernel}）。相手の群（$U(V)$、$U(V')$）の元に掛かる指標は、両側で同じ $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$U(W)$ の元に掛かる指標は、大きい側が $\alpha$、小さい側が $\alpha'$ で、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu \text{ の底変換})^{-1}$ を満たす。
-\item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$A = \dim V$、$B = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
+\item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$a = \dim V$、$b = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
 \end{itemize}
 
 \begin{definition}[大きい側、小さい側の、指標の持ち上げ]\label{def:ex-LS}
@@ -2765,7 +2765,7 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 \item \textbf{結論の定数の大きさに出る数は、$e$ だけである。}次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。
 \item \textbf{指標。}相手の群に掛かる $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。持ち上げられているのは、大きい側では $U(V)$ の指標 $\beta\circ\det$、小さい側では $U(V')$ の指標 $(\beta\circ\det)^{-1}$ である。$U(W)$ の元に掛かる $\alpha$、$\alpha'$ は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
 \item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x$ がシュワルツであることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
-\item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $B$ 列、最後の $A$ 行」に使う）。
+\item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $b$ 列、最後の $a$ 行」に使う）。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
 \end{itemize}
 
@@ -2861,20 +2861,20 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 
 \begin{definition}[標準の組、段の途中での持ち上げの記号]\label{def:ex-standard}
 \leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}、\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136、New/Determinant/Exchange/Setup.lean:66、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
-$W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$N = \dim W$、$A = \dim V$、$B = \dim V'$ と書く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標 $O^\times \to \{|z| = 1\}$ として読む。
+$W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$n = \dim W$、$a = \dim V$、$b = \dim V'$ と書く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標 $O^\times \to \{|z| = 1\}$ として読む。
 \begin{itemize}[leftmargin=*]
-\item \textbf{標準の組。}行列 $z \in M_{B \times N}(F)$ について、二つの関数
+\item \textbf{標準の組。}行列 $z \in M_{b \times n}(F)$ について、二つの関数
 \begin{align*}
-  \Phi_z &: M_{A \times N}(F) \to \mathbb{C}, &
+  \Phi_z &: M_{a \times n}(F) \to \mathbb{C}, &
   \Phi_z(x) &= \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr), \\
-  \Psi_z &: M_{N \times B}(F) \to \mathbb{C}, &
+  \Psi_z &: M_{n \times b}(F) \to \mathbb{C}, &
   \Psi_z(y) &= \chi^{-1}\bigl(\det(z\,y)\bigr)
 \end{align*}
-を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側。Lean は「標準のデータ」と呼ぶ）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $N \times N$ 行列が $GL_N(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。$z$ が整なら、$(\Phi_z, \Psi_z)$ は、対応する組である（定義~\ref{def:ex-matched}。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$）。
+を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側。Lean は「標準のデータ」と呼ぶ）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $n \times n$ 行列が $GL_n(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。$z$ が整なら、$(\Phi_z, \Psi_z)$ は、対応する組である（定義~\ref{def:ex-matched}。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$）。
 \item \textbf{段の途中での、二つの持ち上げ。}フォックのベクトル $x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ について、関数 $\mathcal{L}^\circ_x(\Phi),\ \mathcal{S}^\circ_y(\Psi) : U(W)(\mathbb{A}) \to \mathbb{C}$ を
 \begin{align*}
-  \mathcal{L}^\circ_x(\Phi) &= I^{W,V}_{\beta,\beta}(x \otimes \Phi), & \beta &= \nu^{-1}\upsilon^{\lfloor N/2\rfloor}, \\
-  \mathcal{S}^\circ_y(\Psi) &= I^{W,V'}_{\beta^*,\,\upsilon^{B}}(y \otimes \Psi^{\mathsf{T}}), & \beta^* &= \nu\,\upsilon^{\lfloor N/2\rfloor}
+  \mathcal{L}^\circ_x(\Phi) &= I^{W,V}_{\beta,\beta}(x \otimes \Phi), & \beta &= \nu^{-1}\upsilon^{\lfloor n/2\rfloor}, \\
+  \mathcal{S}^\circ_y(\Psi) &= I^{W,V'}_{\beta^*,\,\upsilon^{b}}(y \otimes \Psi^{\mathsf{T}}), & \beta^* &= \nu\,\upsilon^{\lfloor n/2\rfloor}
 \end{align*}
 で定める（$I$ は定義~\ref{def:ex-kernel} の指標の持ち上げ。Lean の \lean{ramifiedThetaIntegral}、\lean{conjugateRamifiedThetaIntegral}）。$\Psi^{\mathsf{T}}(u) = \Psi(u^{\mathsf{T}})$ で、小さい側では、関数を、$\mathfrak{m}$ を割る素点の\textbf{共役}の素点に置く。
 \item \textbf{主定理の記号との違い。}$\mathcal{L}^\circ$ は、主定理の $\mathcal{L}$ で、$U(W)$ に掛かる指標を $\alpha = \beta$ としたものである。$\mathcal{S}^\circ$ は、主定理の $\mathcal{S}$ と、二つの空間の順（$(W, V')$ か $(V', W)$ か）、関数を置く素点、指標の約束が違う。段 3 の後で、主定理の形に直す。そのとき、係数に絶対値 $1$ の数が掛かる。
@@ -2976,7 +2976,7 @@ $H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の
 
 \begin{theorem}[段 3：標準の組から、対応する組の全部へ]\label{thm:ex-s3}
 \leanhead{\lean{Exchange.ramifiedThetaIntegral_eq_smul_of_areMatched}、\lean{Exchange.exchange_of_matches}}{New/Determinant/Exchange/TheoremForPartners.lean:260、New/Determinant/Exchange/TheoremForPartners.lean:370}
-$x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ をシュワルツのベクトル、$c$ を複素数とする。すべての整な $z$ について $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ なら、対応するすべての組 $\Phi : M_{A \times N}(F) \to \mathbb{C}$、$\Psi : M_{N \times B}(F) \to \mathbb{C}$（$\Psi$ は局所定数）について、同じ $c$ で
+$x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ をシュワルツのベクトル、$c$ を複素数とする。すべての整な $z$ について $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ なら、対応するすべての組 $\Phi : M_{a \times n}(F) \to \mathbb{C}$、$\Psi : M_{n \times b}(F) \to \mathbb{C}$（$\Psi$ は局所定数）について、同じ $c$ で
 \[
   \mathcal{L}^\circ_x(\Phi) \;=\; c\cdot\mathcal{S}^\circ_y(\Psi) .
 \]
