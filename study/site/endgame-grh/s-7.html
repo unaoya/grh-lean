@@ -8,7 +8,7 @@
 <h1 id="s-7"><span class="secno" data-lv="0">7</span> compact 版との違い</h1>
 <p>compact 版（<span class="src">grh-compact/</span>）も同じ骨格だが、</p>
 <ul>
-<li><p>補題 <a class="ref" href="s-4-2.html#lem:x1">4.8</a> の素数定理の代わりに、<span class="lean"><code>IsPolar.exists_window_sub_mul_le</code></span>（<span class="src">New/Endgame/OneSidedCriterion.lean</span>）で、<span class="math inline">\(\log x_1\)</span> を窓 <span class="math inline">\([t,t^2]\)</span> の中の、<span class="math inline">\(R_{d,N_0} - c\,R_{d,1} \le e^{-t}\)</span> となる点に動かす。</p></li>
+<li><p>補題 <a class="ref" href="s-4-2.html#lem:x1">4.10</a> の素数定理の代わりに、<span class="lean"><code>IsPolar.exists_window_sub_mul_le</code></span>（<span class="src">New/Endgame/OneSidedCriterion.lean</span>）で、<span class="math inline">\(\log x_1\)</span> を窓 <span class="math inline">\([t,t^2]\)</span> の中の、<span class="math inline">\(R_{d,N_0} - c\,R_{d,1} \le e^{-t}\)</span> となる点に動かす。</p></li>
 <li><p>前半の段階 1・2 を一つの補題 <span class="lean"><code>eventually_primeError_le_rpow</code></span>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean"><span class="src">New/Main.lean</span></a>）にまとめている。主不等式の右辺は <span class="math inline">\((\log b)^2\cdot fa(\log b)^3\)</span> の形（<span class="lean"><code>D.logB ^ 2 * D.budget</code></span>）。</p></li>
 </ul>
 

@@ -4317,23 +4317,8 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があっ�
 \item 中身は、「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。$\Omega^{-J}$ は、微分一回につき $|t|^2 = \Omega^{-1}$ が掛かることから出る。
 \end{itemize}
 
-\begin{theorem}[部品 3：ひねらない組の持ち上げのノルムの、対数の大きさ]\label{thm:e2part3}
-\leanhead{\lean{Data.trivialLiftLogConstant_spec}、\lean{Data.trivialLiftLogConstant}、\lean{Data.trivialLiftVolumeFactor}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:315、New/OneLift/HeckeValues/AlgebraicPartSize.lean:310、New/OneLift/HeckeValues/AlgebraicPartSize.lean:299}
-素点のデータ $S$（選んだ素点だけで、ひねりの素点は無い）と、$k \ge 2$、$n = 2k$ を決める。
-\[
-  c_S \;=\; \log|C| + \log\prod_{w \in S_0}(q_w - 1)
-\]
-と置く（$C$ は定理~\ref{thm:pairrallis} の定数）。素点が $S$ である、すべての持ち上げのデータ $Y$ について、$\|\varphi_Y\|^2 \ne 0$ で、
-\[
-  \log\|\varphi_Y\|^2 \;=\; c_S + r + \sum_{\tau \in \Phi}\log(\ell_\tau!),\qquad -4f \le r .
-\]
-さらに、行の長さがすべて $0$ なら、$r \le 4f$。
-\end{theorem}
-$c_S$ は、行の長さにも指標にもよらない。$r$ は、定理~\ref{thm:pairrallis} の右辺のうち、次元 $\dim(\ell)$ と $L$ 値の対数である。
+\textbf{部品 3：組の持ち上げのノルムの大きさ。}中身は、Rallis の内積公式（定理~\ref{thm:pairrallis}）である。対数の形（系~\ref{thm:e2part3}）は、内積公式の対数を取って、$L$ 値の対数を上下から抑えたものである。
 
-\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
-
-部品 3 の中身は、Rallis の内積公式である。
 \begin{theorem}[組の持ち上げについての、Rallis の内積公式：ノルムの二乗は、六つの因子の積]\label{thm:pairrallis}
 \leanhead{\lean{LValueData.inner_trivialLift_self_eq_L}、\lean{LValueData.trivialLift_eq_smul_thetaLift}、\lean{LValueData.inner_thetaLift_constForm_self}、\lean{hookNumber_eq_prod_factorial}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:537、New/OneLift/HeckeValues/CharacterLiftNorm.lean:163、New/OneLift/HeckeValues/CharacterLiftNorm.lean:439、New/OneLift/HeckeValues/CharacterLift.lean:428}
 $k \ge 2$ を整数、$n = 2k$ とする。持ち上げのデータ（\lean{LValueData}）として、選んだ素点の集合 $S_0$、ひねりの素点の集合 $Q$、無限素点ごとの行の長さ $\ell_\tau$、$[U(1)]$ の指標 $\mu$ で、重さが $-(\ell_\tau + k)$、穏やかな部分が $S_0 \cup Q$ の外で自明なものを取る。$\varphi$ を、このデータの組の持ち上げ（階数 $n$ の標準の定値空間の群 $U(n)$ の上の形式）とする。
@@ -4356,9 +4341,39 @@ $k \ge 2$ を整数、$n = 2k$ とする。持ち上げのデータ（\lean{LVal
 \item \textbf{組に当てると。}組 $p = (\nu, z)$ と穏やかな指標 $\vartheta$ から作ったデータでは、$k = z$、$\mu = \nu\vartheta$、$\varphi = \varphi_\vartheta$ である（定義~\ref{def:pairdata}）。だから、$\|\varphi_\vartheta\|^2$ は、$\vartheta$ によらない因子と、$L^{S_0 \cup Q}(z, (\nu\vartheta)^{-1})\cdot N(Q)^{2z-1}$ の積である。定理~\ref{thm:normL}（正規化された組の持ち上げのノルムは、$L$ 値）は、これに、正規化の定数を掛けたものである。
 \item \textbf{一般の層の定理である。}主張は、データ $D$ を使わない、一般の CM 体の上のデータについてのもので、組からでなく直接作ったデータ（ガロア共役なデータ）にも使う（\ref{sec:pairliftwhere}）。行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。
 \item \textbf{$\log j!$ は、フック数から来る。}フック数は、最高ウェイトの多項式の、フォック模型での自分自身との対である（\lean{hookNumber_eq_prod_factorial}）。
-\item \textbf{$L$ 値は、$k \ge 2$ の点でだけ使う。}オイラー積が絶対収束する所である。そこではオイラー積の対数の絶対値が抑えられ（Lib \lean{eulerProd_ne_zero_and_abs_log_norm_le}）、それが、定理~\ref{thm:e2goal} の有界な項 $r$ になる。関数等式や解析接続は、ここでは使わない。$r$ の上からの評価が空の行のときだけなのは、次元 $\dim(\ell)$ の対数が、行が空でなければ有界でないからである。
 \item \textbf{証明の形}（Lean の証明の骨組みによる）：組の持ち上げは、定数関数 $1$ のテータ持ち上げ $\Theta(1)$ の $\prod_{w \in S_0}(q_w - 1)$ 倍である（\lean{trivialLift_eq_smul_thetaLift}）。$\Theta(1)$ のノルムは、二重化による内積公式で、局所の量の積になる（\lean{inner_thetaLift_constForm_self}）。階数 $1$ では、局所の和が、$L$ 値をオイラー積で割ったものになる（下の注）。
 \end{itemize}
+
+\begin{lemma}[オイラー積は、$s \ge 2$ で、$1$ から遠くない]\label{lem:eulerbound}
+\leanhead{\lean{eulerProd_ne_zero_and_abs_log_norm_le}}{Lib/ClassField/HeckeL/EulerProduct.lean:369}
+$K$ を数体、$a = (a_v)_v$ を、$K$ の有限素点ごとの複素数で、すべての $v$ で $|a_v| \le 1$ のものとする。実数 $s \ge \sigma \ge 2$ について、オイラー積 $\prod_v(1 - a_v\,q_v^{-s})^{-1}$ は $0$ でなく、その絶対値の対数は
+\[
+  \Bigl|\log\Bigl|\prod_v\bigl(1 - a_v\,q_v^{-s}\bigr)^{-1}\Bigr|\Bigr| \;\le\; 2\,[K : \mathbb{Q}]\cdot 2^{\,2 - \sigma}
+\]
+を満たす。
+\end{lemma}
+$K = E$（$[E : \mathbb{Q}] = 2f$）、$\sigma = 2$ とすると、右辺は $4f$ である。係数によらない評価で、指標が何であっても同じである。関数等式や解析接続は使わない（オイラー積が絶対収束する範囲の話である）。
+
+\begin{corollary}[部品 3：ひねらない組の持ち上げのノルムの、対数の大きさ]\label{thm:e2part3}
+\leanhead{\lean{Data.trivialLiftLogConstant_spec}、\lean{Data.trivialLiftLogConstant}、\lean{Data.trivialLiftVolumeFactor}、\lean{trivialLiftLogError}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:315、New/OneLift/HeckeValues/AlgebraicPartSize.lean:310、New/OneLift/HeckeValues/AlgebraicPartSize.lean:299、New/OneLift/HeckeValues/AlgebraicPartSize.lean:293}
+素点のデータ $S$（選んだ素点だけで、ひねりの素点は無い）と、$k \ge 2$、$n = 2k$ を決める。
+\[
+  c_S \;=\; \log|C| + \log\prod_{w \in S_0}(q_w - 1)
+\]
+と置く（$C$ は定理~\ref{thm:pairrallis} の定数）。素点が $S$ である、すべての持ち上げのデータ $Y$ について、$\|\varphi_Y\|^2 \ne 0$ で、
+\[
+  \log\|\varphi_Y\|^2 \;=\; c_S + r + \sum_{\tau \in \Phi}\log(\ell_\tau!),\qquad
+  r \;=\; \log\dim(\ell) + \log\bigl|L^{S_0}(k, \mu_Y^{-1})\bigr|,\qquad -4f \le r .
+\]
+さらに、行の長さがすべて $0$ なら、$r \le 4f$。
+\end{corollary}
+\begin{itemize}[leftmargin=*]
+\item \textbf{等式は、定理~\ref{thm:pairrallis} の対数を取っただけである。}ひねりの素点が無いので $N(Q) = 1$、フック数は $\prod_\tau\ell_\tau!$ なので、対数を取ると、$\log|C| + \log\prod(q_w - 1) + \sum_\tau\log(\ell_\tau!) + \log\dim(\ell) + \log|L|$ になる。最初の二つが $c_S$、最後の二つが $r$ である。
+\item \textbf{中身があるのは、$r$ の評価である。}$\log|L^{S_0}(k, \mu_Y^{-1})|$ の絶対値は、補題~\ref{lem:eulerbound} から、$4f$ 以下である。$\dim(\ell) \ge 1$ なので $\log\dim(\ell) \ge 0$、よって $r \ge -4f$。行の長さがすべて $0$ なら、ワイル加群は一次元で $\dim(\ell) = 1$、よって $r \le 4f$。行が空でないときに上からの評価が無いのは、次元の対数が有界でないからである。
+\item $c_S$ は、行の長さにも指標にもよらない。$r$ は、Lean では式で定義してある（\lean{trivialLiftLogError}）。
+\end{itemize}
+
+\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
 
 \begin{remark}[使っている既知の結果（注釈による）]\leavevmode
 \begin{itemize}[leftmargin=*]

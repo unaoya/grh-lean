@@ -6,9 +6,9 @@
 </head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a><ol><li><a href="s-4-1.html" class=""><span class="no">4.1</span>段階 1：主不等式から、一つのデータについての評価へ</a></li><li><a href="s-4-2.html" class="cur"><span class="no">4.2</span>段階 2：整数 <span class="math inline">\(x\)</span> での評価</a></li><li><a href="s-4-3.html" class=""><span class="no">4.3</span>段階 3：整数から実数へ</a></li></ol></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class=""><span class="no">6</span>要点</a></li><li><a href="s-7.html" class=""><span class="no">7</span>compact 版との違い</a></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="s-4.html">4 前半：主不等式から片側の評価へ</a></div>
 <h2 id="s-4-2"><span class="secno" data-lv="1">4.2</span> 段階 2：整数 <span class="math inline">\(x\)</span> での評価</h2>
-<p>系 <a class="ref" href="s-4-1.html#cor:Rx">4.2</a> を、具体的な整数 <span class="math inline">\(x\)</span> での評価（命題 <a class="ref" href="#prop:int">4.9</a>）にする。外から持ってくるものが二つある：許容データの存在と、素数定理。</p>
+<p>系 <a class="ref" href="s-4-1.html#cor:Rx">4.3</a> を、具体的な整数 <span class="math inline">\(x\)</span> での評価（命題 <a class="ref" href="#prop:int">4.11</a>）にする。外から持ってくるものが二つある：許容データの存在と、素数定理。</p>
 <h3 id="zztok219zz-許容データの存在"><span class="secno" data-lv="2">4.2.1</span> 許容データの存在</h3>
-<div class="env thm" data-num="4.3" id="prop:exists"><p class="env-head"><span class="env-name">命題 4.3</span><span class="env-title">（許容データの存在）</span></p>
+<div class="env thm" data-num="4.4" id="prop:exists"><p class="env-head"><span class="env-name">命題 4.4</span><span class="env-title">（許容データの存在）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/Existence.lean#L1292"><code>eventually_exists_data</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/Existence.lean#L1300"><span class="src">New/Reduction/Data/Existence.lean:1300</span></a></p>
 <p><span class="math inline">\(0 &lt; \varepsilon &lt; 1/100\)</span> とする。十分大きいどの整数 <span class="math inline">\(x\)</span> にも、パラメータ <span class="math inline">\(P\)</span> の許容データ <span class="math inline">\(D\)</span> で、<span class="math inline">\(D\)</span> のスケール <span class="math inline">\(x\)</span> が与えられた <span class="math inline">\(x\)</span> に等しく、</p>
@@ -19,17 +19,17 @@
 </ul>
 <p>となるものが在る。このとき <span class="math inline">\(x^{\varepsilon/6} - 1 \le \log x_1\)</span>、<span class="math inline">\(x^\varepsilon \le \log b \le x^\varepsilon + 1\)</span>。</p>
 </div>
-<div class="env ex" data-num="4.4"><p class="env-head"><span class="env-name">注意 4.4</span><span class="env-title">（構成）</span></p>
+<div class="env ex" data-num="4.5"><p class="env-head"><span class="env-name">注意 4.5</span><span class="env-title">（構成）</span></p>
 <p>ファイルの冒頭の説明による。スケール、<span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(s\)</span>、体 <span class="math inline">\(E\)</span> は <span class="math inline">\(x\)</span> から上のとおり決まる。b-places は <span class="math inline">\(-g^e\)</span>（<span class="math inline">\(g = 1 + 3l_0q_0\)</span>、<span class="math inline">\(e\)</span> は <strong>Behrend 型の集合</strong>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/Existence.lean#L106"><code>behrendExponents_spec</code></a>、Shapira 2006）の形の素点。素数 <span class="math inline">\(p_0, p_1, N\)</span> は算術級数の素数の窓（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/PrimeNumberTheorem/Primes.lean#L390"><code>exists_prime_modEq_one_log_mem</code></a>、<strong>ジーゲル–ウォルフィッツの定理</strong>の帰結）から、<span class="math inline">\(p_0p_1 = \alpha\bar\alpha\)</span> の <span class="math inline">\(\alpha\)</span> は <span class="math inline">\(K\)</span> の類群での鳩の巣論法から、<span class="math inline">\(N = \beta\bar\beta\)</span> の <span class="math inline">\(\beta\)</span> は二平方和の議論から得る。定数が実効的でなくても、十分大きい <span class="math inline">\(x\)</span> での存在だけを使うので差し支えない。</p>
 </div>
-<div class="corollary">
+<div class="env thm" data-num="4.6"><p class="env-head"><span class="env-name">系 4.6</span></p>
 <p><span class="anchor" id="cor:scales"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L73"><code>eventually_exists_data_scales</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L78"><span class="src">New/Reduction/OneSidedBound.lean:78</span></a></p>
 <p><span class="math inline">\(0&lt;\varepsilon&lt;1/100\)</span> のとき、十分大きいどの整数 <span class="math inline">\(x\)</span> にも、スケール <span class="math inline">\(x\)</span> の許容データで <span class="math inline">\(\log b \le 2x^\varepsilon\)</span>、<span class="math inline">\(\sqrt x \le m\)</span>、<span class="math inline">\(x^{\varepsilon/12} \le \log x_1\)</span> のものが在る。</p>
 </div>
 <h3 id="zztok228zz-素数定理"><span class="secno" data-lv="2">4.2.2</span> 素数定理</h3>
 <p>素数定理の証明は、誤差項 <span class="math inline">\(R_{d,q}\)</span> のラプラス変換を使う。その式を先に述べる（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean"><span class="src">New/Reduction/Zeros/PrimeError.lean</span></a>。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、<span class="math inline">\(E_\psi\)</span> は <span class="math inline">\(L(s,\psi)\)</span> に対応する整関数（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean#L73"><code>entireL</code></a>。定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> の後を参照）。</p>
-<div class="env thm" data-num="4.5" id="lem:lseries"><p class="env-head"><span class="env-name">補題 4.5</span><span class="env-title">（重みのディリクレ級数）</span></p>
+<div class="env thm" data-num="4.7" id="lem:lseries"><p class="env-head"><span class="env-name">補題 4.7</span><span class="env-title">（重みのディリクレ級数）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean#L258"><code>LSeries_lambdaKResidueClass_eq_add_logDerivMean</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean#L261"><span class="src">New/Reduction/Zeros/PrimeError.lean:261</span></a></p>
 <p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素とする。<span class="math inline">\(\operatorname{Re}s &gt; 1\)</span> で <span class="math display">\[\sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
@@ -39,37 +39,37 @@
 <div class="proof">
 <p><em>証明の筋（証明の注釈による）.</em> 指標の直交性 <span class="math inline">\(\mathbf{1}_{n \equiv 1 \bmod q} = \frac{1}{\varphi(q)}\sum_\psi \psi(n)\)</span> から <span class="math inline">\(\lambda_{d,q}(n) = \frac{1}{\varphi(q)}\sum_\psi\bigl(\psi(n)\Lambda(n) - \psi\chi_K(n)\Lambda(n)\bigr)\)</span>。 <span class="math inline">\(\sum_n \psi(n)\Lambda(n)n^{-s} = -L&#39;/L(s,\psi)\)</span> なので <span class="math display">\[\sum_n \lambda_{d,q}(n)n^{-s} = \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\Bigl( -\frac{L&#39;}{L}(s,\psi) + \frac{L&#39;}{L}(s,\psi\chi_K) \Bigr).\]</span> ひねった <span class="math inline">\(\psi\chi_K\)</span> は主指標にならない（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/EntireLFunction.lean#L58"><code>quadTwist_ne_one</code></a>）ので、<span class="math inline">\(s=1\)</span> の極 <span class="math inline">\(1/(s-1)\)</span> は <span class="math inline">\(\psi = 1\)</span> の項だけから出る。それを分けたものが <span class="math inline">\(G_{d,q}\)</span>。 ◻</p>
 </div>
-<div class="env thm" data-num="4.6" id="lem:laplace"><p class="env-head"><span class="env-name">補題 4.6</span><span class="env-title">（誤差項のラプラス変換）</span></p>
+<div class="env thm" data-num="4.8" id="lem:laplace"><p class="env-head"><span class="env-name">補題 4.8</span><span class="env-title">（誤差項のラプラス変換）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean#L289"><code>integral_primeRemainder</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean#L291"><span class="src">New/Reduction/Zeros/PrimeError.lean:291</span></a></p>
 <p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素とする。<span class="math inline">\(\operatorname{Re}s &gt; 2\)</span> で <span class="math display">\[\int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).\]</span></p>
 </div>
 <p>重み <span class="math inline">\((1/n - 1/x)\)</span> の部分和を変換すると <span class="math inline">\(1/(s(s-1))\)</span> が掛かる。主項 <span class="math inline">\(\log x/\varphi(q)\)</span> は <span class="math inline">\(s/(\varphi(q)(s-1))\)</span> の極を打ち消し、定数 <span class="math inline">\(c_{d,q} = \operatorname{Re}G_{d,q}(1)\)</span> は <span class="math inline">\(s=1\)</span> の極を打ち消す。右辺は <span class="math inline">\(G_{d,q}\)</span> で書けているので、変換は <span class="math inline">\(\mathbb{C}\)</span> 全体の有理型関数に延びる。</p>
-<div class="env thm" data-num="4.7" id="thm:pnt"><p class="env-head"><span class="env-name">定理 4.7</span><span class="env-title">（素数定理）</span></p>
+<div class="env thm" data-num="4.9" id="thm:pnt"><p class="env-head"><span class="env-name">定理 4.9</span><span class="env-title">（素数定理）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L216"><code>eventually_abs_primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L221"><span class="src">New/Reduction/Zeros/PrimeNumberTheorem.lean:221</span></a></p>
 <p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素な正の整数とする。どの自然数 <span class="math inline">\(B\)</span> についても、十分大きい実数 <span class="math inline">\(y\)</span> で <span class="math display">\[|R_{d,q}(y)| \le (\log y)^{-B}.\]</span></p>
 </div>
 <p>docstring によれば、<span class="math inline">\(v \mapsto R_{d,q}(e^v)\)</span> のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。</p>
-<div class="env thm" data-num="4.8" id="lem:x1"><p class="env-head"><span class="env-name">補題 4.8</span></p>
+<div class="env thm" data-num="4.10" id="lem:x1"><p class="env-head"><span class="env-name">補題 4.10</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L95"><code>eventually_abs_primeRemainder_exp_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L99"><span class="src">New/Reduction/OneSidedBound.lean:99</span></a></p>
 <p><span class="math inline">\(\varepsilon &gt; 0\)</span> とする。十分大きい整数 <span class="math inline">\(x\)</span> と、<span class="math inline">\(l \ge x^{\varepsilon/12}\)</span> のどの実数 <span class="math inline">\(l\)</span> についても <span class="math inline">\(|R_{d,q_0}(e^l)| \le x^{-2}\)</span>、<span class="math inline">\(|R_{d,1}(e^l)| \le x^{-2}\)</span>。</p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> 定理 <a class="ref" href="#thm:pnt">4.7</a> を <span class="math inline">\(B \ge 24/\varepsilon\)</span> で使う：<span class="math inline">\((\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}\)</span>。 ◻</p>
+<p><em>Proof.</em> 定理 <a class="ref" href="#thm:pnt">4.9</a> を <span class="math inline">\(B \ge 24/\varepsilon\)</span> で使う：<span class="math inline">\((\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}\)</span>。 ◻</p>
 </div>
 <h3 id="zztok246zz-合わせる整数-x-での評価"><span class="secno" data-lv="2">4.2.3</span> 合わせる：整数 <span class="math inline">\(x\)</span> での評価</h3>
-<div class="env thm" data-num="4.9" id="prop:int"><p class="env-head"><span class="env-name">命題 4.9</span></p>
+<div class="env thm" data-num="4.11" id="prop:int"><p class="env-head"><span class="env-name">命題 4.11</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L123"><code>eventually_primeRemainder_natCast_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L129"><span class="src">New/Reduction/OneSidedBound.lean:129</span></a></p>
 <p><span class="math inline">\(0&lt;\varepsilon&lt;1/100\)</span> とする。十分大きいどの整数 <span class="math inline">\(x\)</span> でも <span class="math display">\[R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.\]</span></p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> 系 <a class="ref" href="#cor:scales">4.4</a> のデータ <span class="math inline">\(D\)</span> に系 <a class="ref" href="s-4-1.html#cor:Rx">4.2</a> を当て、<span class="math inline">\(x_1 = e^{\log x_1}\)</span> で補題 <a class="ref" href="#lem:x1">4.8</a> を使う： <span class="math display">\[R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
+<p><em>Proof.</em> 系 <a class="ref" href="#cor:scales">4.6</a> のデータ <span class="math inline">\(D\)</span> に系 <a class="ref" href="s-4-1.html#cor:Rx">4.3</a> を当て、<span class="math inline">\(x_1 = e^{\log x_1}\)</span> で補題 <a class="ref" href="#lem:x1">4.10</a> を使う： <span class="math display">\[R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.
   \qedhere\]</span> ◻</p>
 </div>
-<div class="env ex" data-num="4.10"><p class="env-head"><span class="env-name">注意 4.10</span></p>
+<div class="env ex" data-num="4.12"><p class="env-head"><span class="env-name">注意 4.12</span></p>
 <p><strong>指数 <span class="math inline">\(-1/2\)</span> は、主不等式の左辺の <span class="math inline">\(m \ge \sqrt x\)</span> から来る。</strong></p>
 </div>
 

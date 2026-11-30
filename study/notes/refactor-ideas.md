@@ -586,3 +586,9 @@ F と G の報告 19 本の候補を、一行ずつ抜き出して、主題（�
 文書では、定理から、定義からすぐ出る式（`eq:e2part1`）に直した。Lean の補題は、定理 ② の証明の一か所（`AlgebraicPartSize.lean` の 404 行あたりの `rw`）でしか使われていない。証明の 11 行は、(1) 定数の括り直し（A ＝ jetScale^J • 組の持ち上げ、に名前が無く、主張の中の `let` なので）、(2) ノルムの計算（`‖star piMBar‖ ^ 2 = M` を、一般の補題 `norm_map_star_piMBar_sq` を σ ＝ 1 で呼んで、その場で書き直している）、(3) 実数と複素数の行き来（主張が複素数の等式）に使われている。
 
 13. **A を定義にし、この補題を無くす（または、定義の書き直しの形にする）。**A は、部品 2（`exists_norm_map_inner_trivialLift_eq_mul`）の主張にも、同じ式で出てくる。A を定義にすれば、「正規化された組の持ち上げ ＝ (vacuumScale ^ card n * star piMBar ^ J) • A」は、ほぼ定義の書き直しになり、ノルムの式は、定理 ② の証明の中の二、三行で済む。勧め：部品 2 を式で述べ直す件（上の 4）と一緒に、依頼にする。まだ依頼にしていない。
+
+### 2026-12-01 の追記：定理 ② の証明の部品 3（`trivialLiftLogConstant_spec`）
+
+文書では、順番を「Rallis の内積公式（定理 `thm:pairrallis`）→ オイラー積の評価（補題 `lem:eulerbound`）→ 対数の形（系 `thm:e2part3`）」に直し、部品 3 を、定理から系にした。等式の部分は、内積公式の対数を取っただけで、中身があるのは r ＝ log dim ＋ log|L| の評価（オイラー積の評価 `eulerProd_ne_zero_and_abs_log_norm_le` から |log|L|| ≤ 4f、行が空なら次元が 1）である。
+
+Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（内積公式を引き、オイラー積の評価を引き、対数を取る）で、定数 c_S（`trivialLiftLogConstant`）と r（`trivialLiftLogError`）は、すでに定義になっている。主張を直す所は無い。名前だけ、組の依頼の 2（`trivialLift` の改名）に合わせて変わる。

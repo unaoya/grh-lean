@@ -19,7 +19,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">—</td>
-<td style="text-align: left;">定理 <a class="ref" href="s-4-3.html#thm:onesided">4.11</a></td>
+<td style="text-align: left;">定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/OneSidedBound.lean#L201"><code>eventually_primeRemainder_le_rpow</code></a></td>
 <td style="text-align: left;">片側の評価（前半の結論）</td>
 </tr>
@@ -37,7 +37,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: right;">3</td>
-<td style="text-align: left;">系 <a class="ref" href="s-5-3.html#cor:line">5.3</a>・<a class="ref" href="s-5-3.html#cor:zeta">5.19</a>・<a class="ref" href="s-5-3.html#cor:rh">5.20</a></td>
+<td style="text-align: left;">系 <a class="ref" href="s-5-3.html#cor:line">5.18</a>・<a class="ref" href="s-5-3.html#cor:zeta">5.21</a>・<a class="ref" href="s-5-3.html#cor:rh">5.23</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean#L29"><code>New.zeros_on_line</code></a> ほか</td>
 <td style="text-align: left;">臨界線、リーマン予想</td>
 </tr>
@@ -45,20 +45,20 @@
 </table></div>
 </div>
 <div class="center">
-<p><div class="figure"><img src="fig-f04e7e7706a1.svg" alt="図"></div></p>
+<p><div class="figure"><img src="fig-af29e3bdf6c2.svg" alt="図"></div></p>
 </div>
-<p><span>破線：系 <a class="ref" href="s-5-3.html#cor:line">5.3</a> は「定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を仮定として受け取る。Lean の依存としては定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を使っておらず、二つを合わせるのは <span class="src">Main.lean</span>（系 <a class="ref" href="s-5-3.html#cor:zeta">5.19</a> も同じ形で、系 <a class="ref" href="s-5-3.html#cor:rh">5.20</a> が定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> と合わせる）。</span></p>
-<p><span>点線の枠（補題 <a class="ref" href="s-4-2.html#lem:laplace">4.6</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.5</a>）は、前半のグラフにある補題である。素数定理（定理 <a class="ref" href="s-4-2.html#thm:pnt">4.7</a>）と、補題 <a class="ref" href="s-5-1.html#lem:polar">5.4</a> の両方が使う。</span></p>
+<p><span>破線：系 <a class="ref" href="s-5-3.html#cor:line">5.18</a> は「定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を仮定として受け取る。Lean の依存としては定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を使っておらず、二つを合わせるのは <span class="src">Main.lean</span>（系 <a class="ref" href="s-5-3.html#cor:zeta">5.21</a> も同じ形で、系 <a class="ref" href="s-5-3.html#cor:rh">5.23</a> が定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> と合わせる）。</span></p>
+<p><span>点線の枠（補題 <a class="ref" href="s-4-2.html#lem:laplace">4.8</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.7</a>）は、前半のグラフにある補題である。素数定理（定理 <a class="ref" href="s-4-2.html#thm:pnt">4.9</a>）と、補題 <a class="ref" href="s-5-1.html#lem:polar">5.4</a> の両方が使う。</span></p>
 <p>後半の構造は、次のとおりである。後半は「誤差項の片側の評価 <span class="math inline">\(\Rightarrow\)</span> 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。</p>
 <ol>
 <li><p><strong>片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a>）を示す。</strong> 誤差項と <span class="math inline">\(L\)</span> 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 <span class="math inline">\(d \equiv d_0 \pmod{q_0}\)</span> の<em>すべての</em>素数 <span class="math inline">\(d\)</span> について片側の評価 <span class="math inline">\(R_{d,q_0}(x) \le x^{\beta-1}\)</span> が成り立てば、<span class="math inline">\(\operatorname{Re}s &gt; \beta\)</span> で <span class="math inline">\(L(s,\psi) \ne 0\)</span>、というもの。前半の結論は使わない。材料は三つ。</p>
 <ol>
-<li><p><strong>留数の式</strong>（補題 <a class="ref" href="s-5-1.html#lem:polar">5.4</a>）：誤差項のラプラス変換は、<span class="math inline">\(L\)</span> 関数の零点に極を持つ。補題 <a class="ref" href="s-5-1.html#lem:Gres">5.2</a>（<span class="math inline">\(G_{d,q}\)</span> の留数）と、補題 <a class="ref" href="s-4-2.html#lem:laplace">4.6</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.5</a>（ラプラス変換の式）から出る。</p></li>
+<li><p><strong>留数の式</strong>（補題 <a class="ref" href="s-5-1.html#lem:polar">5.4</a>）：誤差項のラプラス変換は、<span class="math inline">\(L\)</span> 関数の零点に極を持つ。補題 <a class="ref" href="s-5-1.html#lem:Gres">5.2</a>（<span class="math inline">\(G_{d,q}\)</span> の留数）と、補題 <a class="ref" href="s-4-2.html#lem:laplace">4.8</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.7</a>（ラプラス変換の式）から出る。</p></li>
 <li><p><strong>Landau の補題</strong>（補題 <a class="ref" href="s-5-1.html#lem:landau">5.6</a>）：非負の重みのラプラス変換について、片側の評価から、極の無い領域が出る。</p></li>
 <li><p><strong>素数 <span class="math inline">\(d\)</span> の選び方</strong>（補題 <a class="ref" href="s-5-1.html#lem:choose-d">5.3</a>）：ひねった <span class="math inline">\(L(s,\psi\chi_K)\)</span> の零点を避けるように、<span class="math inline">\(d\)</span> を選ぶ。仮定が「すべての <span class="math inline">\(d\)</span> について」なのは、このためである。</p></li>
 </ol></li>
-<li><p><strong>片側の評価（定理 <a class="ref" href="s-4-3.html#thm:onesided">4.11</a>）と片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a>）を合わせて、定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を出す。</strong> 示したい零点 <span class="math inline">\(\rho\)</span>（<span class="math inline">\(\operatorname{Re}\rho &gt; 1/2\)</span>）に対し、<span class="math inline">\(1/2 &lt; \beta &lt; \operatorname{Re}\rho\)</span> を取り、<span class="math inline">\(\varepsilon = \beta - 1/2\)</span> とする。すると定理 <a class="ref" href="s-4-3.html#thm:onesided">4.11</a> の結論が、定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a> の仮定になる。結論は、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> で <span class="math inline">\(L(s,\chi)\ne0\)</span>。</p></li>
-<li><p><strong>定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> から、リーマン予想（系 <a class="ref" href="s-5-3.html#cor:rh">5.20</a>）へ。</strong> 関数等式により、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅から、零点が臨界線の上にあることが出る（系 <a class="ref" href="s-5-3.html#cor:line">5.3</a>。ゼータの場合が系 <a class="ref" href="s-5-3.html#cor:zeta">5.19</a>）。これを定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> と合わせたものが系 <a class="ref" href="s-5-3.html#cor:rh">5.20</a> である。</p></li>
+<li><p><strong>片側の評価（定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a>）と片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a>）を合わせて、定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を出す。</strong> 示したい零点 <span class="math inline">\(\rho\)</span>（<span class="math inline">\(\operatorname{Re}\rho &gt; 1/2\)</span>）に対し、<span class="math inline">\(1/2 &lt; \beta &lt; \operatorname{Re}\rho\)</span> を取り、<span class="math inline">\(\varepsilon = \beta - 1/2\)</span> とする。すると定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a> の結論が、定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a> の仮定になる。結論は、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> で <span class="math inline">\(L(s,\chi)\ne0\)</span>。</p></li>
+<li><p><strong>定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> から、リーマン予想（系 <a class="ref" href="s-5-3.html#cor:rh">5.23</a>）へ。</strong> 関数等式により、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅から、零点が臨界線の上にあることが出る（系 <a class="ref" href="s-5-3.html#cor:line">5.18</a>。ゼータの場合が系 <a class="ref" href="s-5-3.html#cor:zeta">5.21</a>）。これを定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> と合わせたものが系 <a class="ref" href="s-5-3.html#cor:rh">5.23</a> である。</p></li>
 </ol>
 
 <div class="pager"><span><a href="s-3-1.html">← 3.1 前半の見取り図</a></span><span><a href="s-4.html">4 前半：主不等式から片側の評価へ →</a></span></div></main></div></body></html>
