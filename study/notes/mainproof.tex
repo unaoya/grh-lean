@@ -4280,16 +4280,17 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \end{theorem}
 この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。
 
-\textbf{$c_\sigma$ と $r$ は、証明の中で、式で与えられている}（証明の本文を読んだ）。主張は「$c_\sigma$ があって」「$r$ があって」の形だが、証明は、次の二つを差し出す。
+\textbf{$c_\sigma$ と $r$ は、式で書ける}（証明の本文を読んだ）。Lean の今の主張は「$c_\sigma$ があって」「$r$ があって」の形だが、証明が差し出すのは、次の二つである。
 \begin{align*}
-  c_\sigma &= \log\bigl|\sigma\bigl(|c_P^{\,n}|^2\bigr)\bigr| + \log a + c_S, \\
-  r &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, \mu_Y^{-1}\bigr)\bigr| .
+  c_\sigma &= \log\bigl|\sigma\bigl(|c_P^{\,n}|^2\bigr)\bigr| + \log a_\sigma + c_S, \\
+  r_p &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\mu^\sigma)^{-1}\bigr)\bigr| .
 \end{align*}
 \begin{itemize}[leftmargin=*]
-\item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（定理~\ref{thm:e2part3}。式で定義してある）。
-\item $a$ と、持ち上げのデータ $Y$（指標 $\mu_Y$）は、部品 2（系~\ref{thm:e2part2}）が「あって」で渡すもの：$a$ は $\sigma$ だけで決まる正の実数、$Y$ は、組 $p$ のひねらないデータの、共役なデータ $X_{p,1}^\sigma$（定義~\ref{def:conjdata}）である。証明の中では、$Y$ は式で置いてあり、$a = |l|\cdot|l'|$ である（系~\ref{thm:e2part2} の注）。
-\item $r$ は、$Y$ の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。$r$ が組 $p$ による、というのは、$Y$ を通してである。
-\item だから、$c_\sigma$ と $r$ のうち、式になっていないのは、部品 2 の $a$ と $Y$ だけである。部品 2 の主張を、$a$ と $Y$ を式で与える形にできれば、この定理も、「あって」の無い形で述べられる（Lean の書き換えの候補として記録した）。
+\item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（系~\ref{thm:e2part3}。式で定義してある）。
+\item $a_\sigma = |l_\sigma|\cdot|l_{\sigma'}|$ は、部品 2 の定数（系~\ref{thm:e2part2}）。$l_\sigma$ は、組の持ち上げの値のガロア共役の定理（定理~\ref{thm:e2conj}）の定数で、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$。
+\item $r_p$ は、組 $p$ のひねらないデータ $X_{p,1}$ の、共役なデータ $X_{p,1}^\sigma$（定義~\ref{def:conjdata}。指標 $\mu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。
+\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{p,1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。その形にする書き換えを、依頼に出した。
+\item \interp $a_\sigma$ の値は、下で選ぶもの（CM のデータなど）によらない。系~\ref{thm:e2part2} の等式の、ほかの三つ（$|\sigma\|A_1\|^2|$、$\Omega^{-J}$、$\|\varphi_{X^\sigma}\|^2 \neq 0$）が、選び方によらないからである。$l_\sigma$ と $l_{\sigma'}$ のそれぞれは、選び方による。
 \end{itemize}
 
 \subsubsection{証明の三つの部品}
@@ -4306,7 +4307,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \end{equation}
 これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\vartheta = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A_\vartheta$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{norm_trivialLift_sq_eq_mul_inner} で、定理~\ref{thm:e2goal} の証明の一か所でだけ使う。証明は十行ほどあるが、行数は、定数の並べ替え（$A_\vartheta$ に名前が無いため）と、実数と複素数の行き来（主張を、後で $\sigma$ を当てるために、複素数の等式で書いてあるため）に使われていて、中身は「定数倍のノルムは、定数の絶対値倍」の一行である。
 
-\textbf{部品 2：ガロア共役。}中身は、「組の持ち上げの値の $\sigma$ 共役は、共役なデータの持ち上げの値の、定数倍」という定理（定理~\ref{thm:e2conj}）である。ノルムの形（系~\ref{thm:e2part2}）は、そこから出る。
+\textbf{部品 2：ガロア共役。}中身は、「組の持ち上げの値の $\sigma$ 共役は、共役なデータの持ち上げの値の、定数倍」という定理（定理~\ref{thm:e2conj}）である。そこから、内積の共役の等式（定理~\ref{thm:e2inner}。複素数の等式）が出て、その絶対値を取ったもの（系~\ref{thm:e2part2}）を、後で使う。
 
 \begin{definition}[共役なデータ]\label{def:conjdata}
 \leanhead{\lean{AutChar.HasWeight.conjChar}、\lean{AutChar.HasWeight.conjChar_spec}、\lean{placePerm}}{Lib/ClassField/HeckeCharacter/Basic.lean:956、Lib/ClassField/HeckeCharacter/Basic.lean:965、New/Foundation/Fields/PrimeDecomposition.lean:48}
@@ -4336,25 +4337,44 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねり
 \item \textbf{正規化の定数 $c_P^{\,n}$、$\bar\pi_M^{\,J}$ は、この定理の外にある。}$\widehat\varphi = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A$ のうち、$\bar\pi_M$ は $K$ の元で、$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ は $K$ を動かさない。$c_P$ の分は、$|\sigma(|c_P^{\,n}|^2)|$ として、定数 $c_\sigma$ に入る。ガロア共役の中身があるのは、$A$ の部分だけである。
 \item \textbf{$\Omega$ は、ここから入る。}右辺の $t^{J}$ は、微分一回につき $t$ が一つ、という因子で、$|t|^2 = \Omega^{-1}$ である。$t$ は、jet のガロア共役の定理が渡す数で、$|t|^2 = 1/\Omega$ は、その定義の一部である（定義~\ref{e1:def:conj} の (a)）。元をたどると、CM の主定理の一つの場合（定理~\ref{e1:thm:cm}）と、周期についてのチョウラ--セルバーグの公式である。結論の $s_\infty(j) = \log j! + j\log(M/\Omega)$ の $-j\log\Omega$ は、ここから来る。
 \item \textbf{証明の形}（証明の冒頭の注釈による）：両辺は、$U(1)$ の類の上の和で、項ごとに比べる。項は、データの jet で、jet の共役写像 $\Lambda$ が、一方のデータを、もう一方のデータの定数倍に移す。
+\item \textbf{定数の出どころ}（この定理の証明と、jet の共役写像の存在の証明の本文を読んだ）。$t$、$l$、$u$ は、主張では「あって」だが、証明の中では、ほとんどが、名前の付いた定義で与えられている。下から順に：
+  \begin{enumerate}[label=(\roman*),nosep]
+  \item CM の主定理が、$\sigma$ ごとに、イデアル $\mathfrak{c}_\sigma$、数 $\gamma_\sigma$、$K$ の有限アデール $\beta_\sigma$ を渡す（\lean{exists_complexMultiplicationData}。証明の中で、選んでいる）。\textbf{選んでいるのは、ここ}。
+  \item 共役な CM 格子の周期 $\Omega_\sigma$ は、$(\mathfrak{c}_\sigma, \gamma_\sigma)$ から式で決まる（\lean{squareIdealPeriod}）。尺度は $t_\sigma = \sigma(\text{periodFactor})/\Omega_\sigma\cdot\text{areaScale}$（定義 \lean{conjugateJetScale}）。$|t_\sigma|^2 = \Omega^{-1}$ は、共役な格子の面積の式から出る。
+  \item jet の共役写像 $\Lambda_\sigma$ は、$t_\sigma$ から式で決まる：「jet を取る写像」の左逆を、「jet を取って係数に $\sigma$ を当てる写像」に合成したもの（定義 \lean{jetConjugationToFinitePart}）。平行移動の倍率は $b_\sigma$（$\beta_\sigma$ の、$E$ の有限アデールでの像）。
+  \item $b_\sigma = z_\sigma\cdot(\text{整な単数})$ と分ける（\lean{exists_eq_unitary_mul_unit}。$z_\sigma$ は、ノルム $1$ の有限アデール。分け方は、$\bar x x = \bar b_\sigma b_\sigma$ となる単数 $x$ を一つ選ぶと、式で決まる）。\textbf{もう一つ、ここで選んでいる}。
+  \item $u_\sigma = z_\sigma^{-1}$、$l_\sigma$ は、$\omega(z_\sigma)^{-1}\circ\Lambda_\sigma$ が真空を移す先の、真空の係数（定義 \lean{schrodingerVacuumCoeff}）。$l_\sigma \ne 0$ は、$\Lambda_\sigma$ が単射であることから。
+  \end{enumerate}
+  だから、(i) と (iv) の二か所の選び方に名前を付ければ、$t_\sigma$、$l_\sigma$、$u_\sigma$ は定義になり、この定理は「あって」の無い形で述べられる。$t_\sigma$ と $b_\sigma$ は、空間によらない。$l_\sigma$、$u_\sigma$ は、$n$ と素点の集合 $S$ による。
 \item \textbf{文献}（Lean の注釈による）：Shimura（1975）ほか（定理~\ref{thm:pairrallis} の文献と同じ注釈が、「持ち上げのガロア共役は、共役な指標に属する」と書く）。jet のガロア共役は、付録~\ref{app:e1} の第 4 段。
 \end{itemize}
 
-\begin{corollary}[部品 2：ノルムの二乗のガロア共役]\label{thm:e2part2}
-\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}、\lean{LevelPlaces.map_inner_self_eq}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:658}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があって、すべての組 $p$（$z \ge 2$）について、$X = X_{p,1}$、$A_1 = \mathrm{jetScale}^{J}\cdot\varphi_X$ とすると
+\begin{theorem}[内積のガロア共役]\label{thm:e2inner}
+\leanhead{\lean{LevelPlaces.map_inner_self_eq}、\lean{Parameters.starConjugateEmbedding}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:658、New/OneLift/HeckeValues/AlgebraicPartSize.lean:180}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ とする。$(t, l, u)$、$(t', l', u')$ を、定理~\ref{thm:e2conj} の、$\sigma$ と $\sigma'$ についての定数とする（素点の集合は、ひねらない組のもの）。すべての組 $p$（$z \ge 2$）について、$X = X_{p,1}$、$A_1 = \mathrm{jetScale}^{J}\cdot\varphi_X$ とすると
 \[
-  \bigl|\sigma\bigl(\|A_1\|^2\bigr)\bigr| \;=\; \Omega^{-J}\cdot a\cdot\|\varphi_{X^\sigma}\|^2 .
+  \sigma\langle A_1, A_1\rangle \;=\; \overline{t'^{\,J}\,l'\,\chi_{X^\sigma}(u')}\cdot t^{\,J}\,l\,\chi_{X^\sigma}(u)\cdot\langle\varphi_{X^\sigma}, \varphi_{X^\sigma}\rangle .
+\]
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean での場所。}この等式は、いまは、独立した定理ではなく、系~\ref{thm:e2part2} の補題の証明の中の一段（\texttt{h\_inner}）である（証明の本文を読んだ）。一般の形（形式の値の共役が、別の形式の値の定数倍なら、内積の共役は、内積の定数倍）は、Lib の \lean{map_inner_self_eq}。独立した定理にする書き換えを、依頼に出した。
+\item \textbf{$\sigma$ は、複素共役と交換しない。}$\langle A, A\rangle$ は、$A$ の値と、その複素共役の積の和なので、$\sigma\langle A, A\rangle$ を計算するには、$\sigma$ を $A$ の値に当てたものと、$\sigma$ を複素共役に当てたもの、の両方が要る。後者は、$\sigma'$ を $A$ の値に当てたものの複素共役である。だから、証明は、定理~\ref{thm:e2conj} を、$\sigma$ と $\sigma'$ の二つに使う。
+\item \textbf{$\sigma'$ についての共役なデータは、$X^\sigma$ と同じである。}無限素点の置換は $e_{\sigma'} = e_\sigma$ で、有限の点 $v$ での指標の値は、$\mu(v)$ も $\mu^\sigma(v)$ も絶対値 $1$ なので、$\sigma'(\mu(v)) = \overline{\sigma(\overline{\mu(v)})} = \overline{\sigma(\mu(v)^{-1})} = \overline{\mu^\sigma(v)^{-1}} = \mu^\sigma(v)$ となる。だから、右辺の持ち上げは、$\sigma$ についても $\sigma'$ についても、同じ $\varphi_{X^\sigma}$ である。
+\item \textbf{乗数の比は消える。}$m_\sigma(h)\cdot\overline{m_{\sigma'}(h)} = 1$（\lean{map_finMultiplier_mul_conj}）。添字の並べ替え $i \mapsto i\circ e_\sigma^{-1}$ は、和を変えない。
+\end{itemize}
+
+\begin{corollary}[部品 2：ノルムの二乗のガロア共役]\label{thm:e2part2}
+\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224}
+定理~\ref{thm:e2inner} の記号で、$a_\sigma = |l|\cdot|l'| > 0$ とおく。すべての組 $p$（$z \ge 2$）について
+\[
+  \bigl|\sigma\bigl(\|A_1\|^2\bigr)\bigr| \;=\; \Omega^{-J}\cdot a_\sigma\cdot\|\varphi_{X^\sigma}\|^2 .
 \]
 \end{corollary}
 \begin{itemize}[leftmargin=*]
-\item \textbf{$\|A_1\|^2$ は、内積 $\langle A_1, A_1\rangle$ のことで、ノルムの二乗と同じ数である。}Lean が内積の形で書くのは、$\sigma$ を当てるからである。$\sigma$ は複素数に働くので、ノルムの二乗（実数）を、複素数 $\langle A_1, A_1\rangle$ として読んで、$\sigma$ を当てる。
-\item \textbf{$\sigma$ は、複素共役と交換しない。}$\langle A, A\rangle$ は、$A$ の値と、その複素共役の積の和なので、$\sigma\langle A, A\rangle$ を計算するには、$\sigma$ を $A$ の値に当てたものと、$\sigma$ を複素共役に当てたもの、の両方が要る。後者は、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ を $A$ の値に当てたものの複素共役である。だから、証明は、定理~\ref{thm:e2conj} を、$\sigma$ と $\sigma'$ の二つに使う。乗数の比 $m_\sigma$、$m_{\sigma'}$ は、積を取ると消える。
-\item \textbf{証明が実際に示しているのは、等式である}（証明の本文を読んだ）：
-\[
-  \sigma\langle A_1, A_1\rangle \;=\; \overline{t'^{\,J}\,l'\,\chi_{X^\sigma}(u')}\cdot t^{\,J}\,l\,\chi_{X^\sigma}(u)\cdot\|\varphi_{X^\sigma}\|^2 ,
-\]
-$(t, l, u)$ と $(t', l', u')$ は、定理~\ref{thm:e2conj} が $\sigma$ と $\sigma'$ について渡すもの。絶対値を取ると、指標の値は絶対値 $1$、$|t| = |t'| = \Omega^{-1/2}$ なので、系の式になり、$a = |l|\cdot|l'|$ である。
-\item \textbf{主張と、証明の差。}Lean の主張は、「行の長さを並べ替えたデータ $Y$ があって」としか言わない。証明の中では、$Y = X^\sigma$（定義~\ref{def:conjdata}）を、式で置いている。$a$ も、証明の中では $|l|\cdot|l'|$ である。$l$、$l'$（と $t$、$u$）は、定理~\ref{thm:e2conj} が「あって」で渡す。
+\item \textbf{証明。}定理~\ref{thm:e2inner} の絶対値を取る。指標の値は絶対値 $1$、$|t| = |t'| = \Omega^{-1/2}$。Lean でも、この段は、書き直しと \texttt{ring} の二行である。
+\item \textbf{$\|A_1\|^2$ は、内積 $\langle A_1, A_1\rangle$ のことで、ノルムの二乗と同じ数である。}$\sigma$ は複素数に働くので、ノルムの二乗（実数）を、複素数 $\langle A_1, A_1\rangle$ として読んで、$\sigma$ を当てる。
+\item \textbf{後で使うのは、この系の形である。}定理~\ref{thm:e2goal} は、大きさの対数についての主張なので、絶対値の形で足りる。
+\item \textbf{Lean の今の主張との差。}Lean の主張は、「正の実数 $a$ があって、すべての組について、行の長さを並べ替えたデータ $Y$ があって」の形である。証明の中では、$Y = X^\sigma$、$a = |l|\cdot|l'|$ を置いている。上の形（$X^\sigma$ と $a_\sigma$ を名指しする）にする書き換えを、依頼に出した。
 \end{itemize}
 
 \textbf{部品 3：組の持ち上げのノルムの大きさ。}中身は、Rallis の内積公式（定理~\ref{thm:pairrallis}）である。対数の形（系~\ref{thm:e2part3}）は、内積公式の対数を取って、$L$ 値の対数を上下から抑えたものである。
@@ -4419,7 +4439,7 @@ $K = E$（$[E : \mathbb{Q}] = 2f$）、$\sigma = 2$ とすると、右辺は $4f
 \item $c_S$ は、行の長さにも指標にもよらない。$r$ は、Lean では式で定義してある（\lean{trivialLiftLogError}）。
 \end{itemize}
 
-\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
+\textbf{三つの合わせ方。}部品 1（式~\eqref{eq:e2part1}）を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2（系~\ref{thm:e2part2}）で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a_\sigma\,\|\varphi_Y\|^2$（$Y = X_{p,1}^\sigma$）、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a_\sigma + c_S$ である（定理~\ref{thm:e2goal} の証明の本文を読んで、この合わせ方であることを確かめた）。
 
 \begin{remark}[使っている既知の結果（注釈による）]\leavevmode
 \begin{itemize}[leftmargin=*]

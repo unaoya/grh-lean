@@ -383,6 +383,26 @@
 
 **知らせてほしいこと。**名前を変えた宣言の表、寄せた式と残した式（残した理由）、足した補題、外れた `erw` の数、5 の案。文書は、こちらで合わせる（文書の記号は 𝒜(S, λ)^{K,χ} で、Lean の名前とは独立に決めてある）。
 
+### 依頼：定理 ②（組の持ち上げのノルムの共役の大きさ）を、「あって」の無い形にする（2026-12-01、人が決めた）
+
+人の言葉：「存在は消せるなら消したいから c_σ は作りたい」「複素数の式を書いて、その直後に絶対値の式を別の定理として書いて、それを後で使う形に」。文書の側は、すでにこの形で書いた（mainproof.tex の `thm:e2goal`、`def:conjdata`、`thm:e2conj`、`thm:e2inner`、`thm:e2part2`）。名前は、組の依頼の後の新しい名前（`pairLift`、`normalizedPairLift`、`exists_norm_map_inner_jetScaledPairLift_eq_mul`）に読み替える。下の宣言名の案は案で、決めるのはレーン。
+
+対象：`New/OneLift/HeckeValues/AlgebraicPartSize.lean`、`CharacterLift.lean`、`New/UpperBound/Kernels/JetConjugatesAndBounds.lean`、`New/Derivatives/Vacuum/IntegralVacuum.lean`、`Lib/Weil/DualPair/GaloisLaw.lean`。
+
+1. **共役なデータを定義にする**（`LValueData.conj σ` など）。Y ＝（同じ素点、行の長さ ℓ∘e_σ⁻¹、指標 `conjChar`、穏やかな部分 σ∘ψ）。いまは `map_trivialLift` の主張の中の `let` と、部品 2 の証明の中の `let` の二か所に、同じ形で書いてある。`map_trivialLift` の仮定（μ、ψ、e を別々に受け取って、Y を `let` で組む形）も、「`X.conj σ` について」と述べられるなら、そうする。σ′ ＝ `starConjugateEmbedding σ` についての共役なデータが `X.conj σ` と同じになること（証明の中の `hν'`、`h_perm`）は、補題にする。
+2. **微分の尺度を掛けた持ち上げ A ＝ jetScale ^ J • pairLift を定義にする**。部品 1・部品 2・`map_trivialLift` の三か所に同じ式がある。`norm_trivialLift_sq_eq_mul_inner`（部品 1）は、無くすか、定義の書き直しの形にする。
+3. **ガロア共役の定数 (t, l, u) を、σ の関数として定義にする**。いまの「あって」の鎖は、下から：
+   - `exists_isJetConjugate_translates` の証明の中の `choose 𝔠 γ β … using exists_complexMultiplicationData`。ここが、本当に選んでいる所（CM のデータ）。これを、証明の外の定義にする（σ ごとの CM のデータ、または、そこから決まる Ω σ、β σ）。
+   - その上は、すでに定義がある：`conjugateJetScale`（t）、`jetConjugationToFinitePart`（L）。これらを使って、`exists_isJetConjugation` を、「t σ、b σ、L V σ は `IsJetConjugation` を満たす」という、存在でない定理にする。
+   - `exists_eq_unitary_mul_unit`：b ＝ (ユニタリ)·(整な単数)。`unitaryFactor`、`integralUnitFactor` は定義だが、x（x̄x ＝ b̄b となる単数）を `exists_unit_star_mul_self_eq` から選んでいる。ここが、もう一つの選んでいる所。
+   - `schrodingerVacuumCoeff`（l）は定義。
+   これで、`map_trivialLift` は、「∃ t l u」ではなく、名前の付いた t、l、u についての等式になる。‖t‖ ＝ (√Ω)⁻¹ と l ≠ 0 は、別の補題に。`exists_isJetConjugation` のもう一人の使い手（`JetConjugatesAndBounds.lean` の 665 行あたり）も、同じ定義を使う。
+4. **内積の共役を、複素数の等式の定理にする**（文書の `thm:e2inner`）。いまは、部品 2 の証明の中の `h_inner`：σ⟪A, A⟫ ＝ star(t′^J * (l′ * χ(u′))) * (t^J * (l * χ(u))) * ⟪pairLift (X.conj σ), pairLift (X.conj σ)⟫。
+5. **絶対値の形を、その直後の別の定理にする**（文書の `thm:e2part2`）。a_σ ＝ ‖l′‖ * ‖l‖ を定義にして、‖σ⟪A, A⟫‖ ＝ (√Ω)⁻¹ ^ (2J) * a_σ * ‖⟪…⟫‖。証明は、4 に simp と ring（いまの最後の二行）。定理 ② は、こちらを使う。
+6. **定理 ② を、c_σ と r を式で述べる形にする**。c_σ ＝ log‖σ(‖vacuumScale ^ card n‖²)‖ + log a_σ + `trivialLiftLogConstant`（定義にする）、r ＝ `trivialLiftLogError (X.conj σ) z`。名前の `exists_` も外れる。使う側（`heightLe_norm_…`）は、c_σ の値を使わない（二つの組で打ち消す）ので、変更は受け取り方だけのはず。
+
+確かめたこと：上の鎖は、grh-snapshot（snap-20261201-1）の本文を読んで書いた。3 が一番重い（CM のデータの選び方を定義にする所）。3 が難しければ、1・2・4・5 と、6 のうち r の部分だけを先にしてよい（その場合、a_σ と c_σ は「あって」で残る）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
