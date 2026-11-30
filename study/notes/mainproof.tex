@@ -3740,25 +3740,190 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:up
 \item \textbf{正規化したポアンカレ写像の平行移動} $s\mathfrak{p}$（$s \in \bar{\mathsf G}$）：分岐した源の保型形式の空間から、目標の保型形式の空間への線形写像 $\varphi \mapsto c_B\,c_{ss}^{-1}\,\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}\varphi$（$\mathcal{P}$ はポアンカレ写像、$c_{ss}$ はシーソー恒等式の定数、$c_B$ は整除性の分だけ割る定数。\lean{normalizedPoincare}）。
 \end{itemize}
 
-\begin{theorem}[定理 B：少ない平行移動が、目標のほとんどを張る]\label{thm:Bgoal}
-\leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:448}
-$D$ を、パラメータ $P$ の許容されるデータとする。このとき
-\begin{enumerate}[label=(\alph*)]
-\item $d_T \ge 1$。
-\item $\bar{\mathsf G}$ の元の有限集合 $t$ で、次の二つを満たすものがある。
+Lean の定理 B（\lean{enough_forms}）は、次の二つの主張を並べたものである。分けて述べる。
+
+\begin{theorem}[定理 B (a)：目標の保型形式の空間は、$0$ でない]\label{thm:Bnonzero}
+\leanhead{\lean{finrank_targetForms_ne_zero}、\lean{targetDim_pos}}{New/Spanning/SecondMoment/SpanningTheorem.lean:315、New/Reduction/ShortAndEnough.lean:408}
+$D$ を、パラメータ $P$ の許容されるデータとする。このとき $d_T \ge 1$。
+\end{theorem}
+
+\begin{theorem}[定理 B (b)：少ない平行移動が、目標のほとんどを張る]\label{thm:Bgoal}
+\leanhead{\lean{exists_le_finrank_iSup_range_normalizedPoincare}}{New/Reduction/ShortAndEnough.lean:410}
+$D$ を、パラメータ $P$ の許容されるデータとする。$\bar{\mathsf G}$ の元の有限集合 $t$ で、次の二つを満たすものがある。
 \[
   \#t\cdot\dim_{\mathbb{C}}(\text{分岐した源の保型形式の空間}) \;\le\; 5\,d_T\,\log\bigl(1 + 2b^2\bigr),
 \]
 \[
   \dim_{\mathbb{C}}\Bigl(\sum_{s \in t}\mathrm{im}(s\mathfrak{p})\Bigr) \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)d_T .
 \]
-\end{enumerate}
 \end{theorem}
 読み方：
 \begin{itemize}[leftmargin=*]
-\item 二つ目の式が「十分ある」の中身である。$s\mathfrak{p}$ の像を $s \in t$ について合わせると、目標の保型形式の空間の、次元にして $1 - 4/b^2$ 倍以上を張る。
-\item 一つ目の式は「少ない個数で済む」ことを言う。使う源の保型形式の総数（$\#t \times$ 源の次元）が、目標の次元の $5\log(1 + 2b^2)$ 倍以下である。主不等式では、これが指数（整な格子からのずれ）の評価に効く（定理~\ref{ub:thm:Ab}）。
-\item 1 章の定理~\ref{ub:thm:B} は、同じ主張を短く書いたものである。
+\item (b) の二つ目の式が「十分ある」の中身である。$s\mathfrak{p}$ の像を $s \in t$ について合わせると、目標の保型形式の空間の、次元にして $1 - 4/b^2$ 倍以上を張る。
+\item (b) の一つ目の式は「少ない個数で済む」ことを言う。使う源の保型形式の総数（$\#t \times$ 源の次元）が、目標の次元の $5\log(1 + 2b^2)$ 倍以下である。主不等式では、これが指数（整な格子からのずれ）の評価に効く（定理~\ref{ub:thm:Ab}）。
+\item 1 章の定理~\ref{ub:thm:B} は、(a) と (b) を合わせて短く書いたものである。
+\end{itemize}
+
+\subsection{二つの主張の関係}
+
+(a) と (b) は、独立ではない。Lean の宣言の依存を調べた（印 \texttt{snap-20261129-8}）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{(b) の証明は、(a) を使う。}(b) の最後の段（下の定理~\ref{thm:fewspan}）が、目標の空間が $0$ でないことを仮定に取るからである。
+\item \textbf{(a) は、(b) の証明の前半からの副産物である。}(a) は、下の「材料 1」（ポアンカレ写像は、ほぼ等長）から、一行で出る（\ref{sec:Bnonzero}）。
+\item 数で見ると、(a) の証明が使う \textsf{New} の宣言は $3{,}441$ 個、(b) は $4{,}742$ 個で、(a) が使うものは全部 (b) も使う。(a) は軽そうに見えるが、定理 B の理論のほとんど（\textsf{Spanning} の $2{,}624$ 個、\textsf{Appendix} の $311$ 個）を使って示されている。
+\item (b) だけが使う $1{,}301$ 個のうち、約 $870$ 個は上界のフォルダの宣言である。これは、平行移動 $s\mathfrak{p}$ の定義がシーソー恒等式の定数 $c_{ss}$ を含むためで、定理 B の議論そのもの（下の材料 1、材料 2、広がり）は、シーソー恒等式を使っていない。$0$ でない定数を掛けても像は変わらないので、定数を掛ける前の写像（下の $\mathrm{good}_s$）で述べれば、この依存は消える（コードの整理の候補）。
+\end{itemize}
+
+(b) の証明は、次の形をしている。
+\[
+  \underbrace{\text{材料 1：ほぼ等長}}_{\text{定理~\ref{thm:nearisom}}}\ +\ \underbrace{\text{材料 2：第二モーメント}}_{\text{定理~\ref{thm:secondmoment}、\ref{thm:dimupper}}}
+  \ \overset{\text{定理~\ref{thm:spreadabs}}}{\Longrightarrow}\ \text{広がる（定理~\ref{thm:spread}）}
+  \ \overset{\text{定理~\ref{thm:fewspan}、(a)}}{\Longrightarrow}\ \text{(b)} .
+\]
+
+\subsection{材料：言葉の定義}
+
+$S$、$T$ を、内積を持つ有限次元の複素線形空間とする。
+\begin{definition}[ヒルベルト＝シュミットのノルム、ほぼ等長、広がる]\label{def:nearisom}
+\leanhead{\lean{hilbertSchmidtNorm}、\lean{IsNearIsometry}、\lean{IsSpread}}{New/Spanning/SecondMoment/FewTranslates.lean:68、New/Spanning/SecondMoment/FewTranslates.lean:153、New/Spanning/SecondMoment/FewTranslates.lean:42}
+\begin{itemize}[leftmargin=*]
+\item 線形写像 $A : S \to T$ の\textbf{ヒルベルト＝シュミットのノルム}を $\|A\|_{\mathrm{HS}}$ と書く。$\|A\|_{\mathrm{HS}}^2 = \mathrm{tr}(A^*A)$。
+\item $A : S \to T$ が、誤差 $\varepsilon$ で\textbf{ほぼ等長}（二乗平均で、下から）とは、$S$ のすべての部分空間 $U$ について
+\[
+  \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - \varepsilon\dim S
+\]
+となること（$\mathrm{pr}_U$ は $U$ への直交射影）。本当の等長写像なら、左辺は $\dim U$ である。
+\item 線形写像の族 $B_s : V \to W$（$s \in \Theta$）が、誤差 $\eta$ で\textbf{広がる}とは、$W$ のすべての部分空間 $F$ について、$\alpha = \dim F/\dim W$ として、ある $s$ で
+\[
+  \dim B_s^{-1}(F) \;\le\; \Bigl(\frac{1 + \alpha}{2} + \eta\Bigr)\dim V
+\]
+となること。どの部分空間 $F$ も、どれかの $B_s$ では、逆像が小さい。
+\end{itemize}
+\end{definition}
+
+データ $D$ については、次のものを使う。
+\begin{definition}[尺度を付けたポアンカレ写像、源の次元、主要な第二モーメント]\label{def:scaledpoincare}
+\leanhead{\lean{scaledPoincare}、\lean{poincareScale}、\lean{goodPoincare}、\lean{Filling.sourceDim}、\lean{Filling.besselDegree}、\lean{Filling.mainSecondMoment}}{New/Spanning/SecondMoment/SpanningTheorem.lean:161、New/Spanning/SecondMoment/SpanningTheorem.lean:151、New/Spanning/SecondMoment/SpanningTheorem.lean:127、New/Spanning/Unfolding/Setup.lean:489、New/Spanning/Unfolding/Setup.lean:493、New/Spanning/Unfolding/Setup.lean:499}
+\begin{itemize}[leftmargin=*]
+\item $\Pi$：ポアンカレ写像。源の保型形式を、$Y_0$ の上の、主レベルの保型形式に送る（\lean{poincare}）。
+\item $P = c\cdot\Pi$：\textbf{尺度を付けたポアンカレ写像}。$c = (\mathrm{vol}(J)\cdot\nu)^{-1/2}$（$J$ は主レベル、$\nu$ はそのべき単な点の余体積）。源の側は、類と、ベッセル関数の座標の添字で座標を取り、その標準の内積を使う。
+\item $D_X$：源の保型形式の空間の次元。類の数と、ベッセル関数の座標の数の積である（\lean{sourceDim}）。
+\item $\deg$：各無限素点のベッセル系の次数（離散系列の形式的次数）の積（\lean{besselDegree}）。
+\item $\mathrm{mass}_r$：階数 $r$ の標準の格子の種の質量（\lean{mass}）。
+\item \textbf{主要な第二モーメント}：$D_X^2/(\deg\cdot\mathrm{mass}_r)$（\lean{mainSecondMoment}）。
+\item $\mathrm{good}_s = \#\bar{\mathsf G}\cdot e_0\,s\,\Pi$（$s \in \bar{\mathsf G}$）：源の保型形式の全体から、目標の保型形式への写像（\lean{goodPoincare}）。$s\mathfrak{p}$ は、これを分岐した源の保型形式に制限して、定数 $c_B\,c_{ss}^{-1}$ を掛けたものである。
+\end{itemize}
+\end{definition}
+
+\subsection{材料 1：ポアンカレ写像は、ほぼ等長}
+
+\begin{theorem}[材料 1：$e_0P$ は、ほぼ等長]\label{thm:nearisom}
+\leanhead{\lean{isNearIsometry_e₀_comp_scaledPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:262}
+$e_0P$ は、誤差 $5\,b^{-4}$ でほぼ等長である。すなわち、源の空間のすべての部分空間 $U$ について
+\[
+  \|e_0\,P\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - 5\,b^{-4}D_X .
+\]
+\end{theorem}
+この定理の証明が、定理 B の理論の大部分である（ベッセル関数の存在、ポアンカレ級数の内積の展開、主な項と残りの項の評価）。証明の入口は二つある。
+\begin{itemize}[leftmargin=*]
+\item ポアンカレ級数の内積が、振幅の和のブロックに分かれること（\lean{hasAmplitudeBlocks_scaledPoincare}）。
+\item 悪い型がまれであること（次の定理）。
+\end{itemize}
+\begin{theorem}[悪い型はまれ]\label{thm:badtypes}
+\leanhead{\lean{bad_types_rare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:249}
+レベルの素数 $p_i$（$i = 0, 1$）での群環の元 $e_{p_i}$（\lean{goodIdempotentAbove}）は、中心的な冪等元である。その積は、目標の保型形式への射影 $e_0$ として作用する。そして、悪い型（$e_{p_i}$ が消す型）の割合は小さい：$1 - e_{p_i}$ の、単位元での係数の実部は、$b^{-8}/2$ 以下である。
+\end{theorem}
+
+\subsection{材料 2：第二モーメント}
+
+\begin{theorem}[材料 2：第二モーメントの評価]\label{thm:secondmoment}
+\leanhead{\lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:276}
+\[
+  \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\,s\,P\bigr\|_{\mathrm{HS}}^2 \;\le\; \Bigl(1 + \frac{9}{b^4}\Bigr)\frac{D_X^2}{\deg\cdot\mathrm{mass}_r} .
+\]
+\end{theorem}
+\begin{theorem}[目標の次元の上界]\label{thm:dimupper}
+\leanhead{\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:98、New/Spanning/SecondMoment/SpanningTheorem.lean:293}
+\[
+  d_T \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r .
+\]
+したがって、材料 2 と合わせて
+\[
+  d_T\sum_{s \in \bar{\mathsf G}}\bigl\|P^*\,s\,P\bigr\|_{\mathrm{HS}}^2 \;\le\; \#\bar{\mathsf G}\,\Bigl(1 + \frac{9}{b^4}\Bigr)D_X^2 .
+\]
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 二つを掛けると、$\deg\cdot\mathrm{mass}_r$ が打ち消す。残る式は、「$d_T \times$（$\|P^*sP\|^2$ の平均）$\le (1 + \varepsilon)D_X^2$」という形で、次の抽象的な定理の仮定そのものである。
+\item 目標の次元の上界は、目標の空間 $Y_0$ の良い形式の次元が、補助の空間 $W_m$ の良い形式の次元に等しいこと（\ref{ch:relations} 章の定理~\ref{thm:rallisdet} (b)。跡公式の比較）を使う（証明の注釈による）。$W_m$ は定値なので、その上の形式の次元は、類の数と、値の空間の次元から数えられる。
+\end{itemize}
+
+\subsection{広がりと、少ない平行移動}
+
+ここから先は、データによらない、線形代数の主張である。
+\begin{theorem}[ほぼ等長と第二モーメントから、広がりが出る]\label{thm:spreadabs}
+\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/SecondMoment/FewTranslates.lean:318}
+有限群 $\Gamma$ が $T$ にユニタリに作用し、$\mathrm{pr}_0$ を、$\Gamma$ で安定な部分空間 $T_0$ への直交射影とする。$B : S \to T$ を線形写像、$\varepsilon \ge 0$ とし、
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\mathrm{pr}_0B$ は、誤差 $\varepsilon$ でほぼ等長、
+\item $\dim T_0\cdot\sum_{s \in \Gamma}\|B^*\,s\,B\|_{\mathrm{HS}}^2 \le \#\Gamma\,(1 + \varepsilon)(\dim S)^2$
+\end{enumerate}
+と仮定する。このとき、族 $\mathrm{pr}_0\,s\,B$（$s \in \Gamma$）は、誤差 $\frac32\varepsilon$ で広がる。
+\end{theorem}
+\begin{theorem}[広がる族は、少ない個数で、ほとんどを張る]\label{thm:fewspan}
+\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/SecondMoment/FewTranslates.lean:479}
+$V$、$W$ を $0$ でない有限次元の空間、$0 < \varepsilon < \frac1{16}$ とし、族 $B_s : V \to W$ が誤差 $\frac32\varepsilon$ で広がるとする。このとき、添字の有限集合 $t$ で
+\[
+  \#t\cdot\dim V \;\le\; \tfrac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,
+  \qquad
+  \dim\Bigl(\sum_{s \in t}\mathrm{im}\,B_s\Bigr) \;\ge\; (1 - 16\varepsilon)\dim W
+\]
+を満たすものがある。
+\end{theorem}
+\begin{theorem}[データについて：平行移動は、広がる]\label{thm:spread}
+\leanhead{\lean{isSpread_goodPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:342}
+族 $\mathrm{good}_s$（$s \in \bar{\mathsf G}$）は、誤差 $\frac32\varepsilon_0$、$\varepsilon_0 = \dfrac{1}{8b^2}$ で広がる。
+\end{theorem}
+定理~\ref{thm:spread} は、定理~\ref{thm:spreadabs} に、材料 1（定理~\ref{thm:nearisom}）と材料 2（定理~\ref{thm:dimupper}）を入れたものである。二つの誤差 $5b^{-4}$、$9b^{-4}$ は、どちらも $\varepsilon_0 = 1/(8b^2)$ 以下なので、$\varepsilon_0$ にそろえて使う。
+
+\subsection{(a) の証明}\label{sec:Bnonzero}
+
+(a) は、材料 1 から、次の補題で出る。
+\begin{lemma}[ほぼ等長な写像の行き先は、$0$ でない]\label{lem:rangepos}
+\leanhead{\lean{IsNearIsometry.finrank_range_pos}}{New/Spanning/SecondMoment/FewTranslates.lean:198}
+$S \ne 0$ とし、$\mathrm{pr}_0 : T \to T$ を線形写像、$B : S \to T$ を線形写像とする。$\mathrm{pr}_0B$ が誤差 $\varepsilon < 1$ でほぼ等長なら、$\mathrm{pr}_0$ の像は $0$ でない。
+\end{lemma}
+\noindent\textit{証明}（Lean の証明を読んだ）：$\mathrm{pr}_0$ の像が $0$ なら $\mathrm{pr}_0 = 0$ で、$U = S$ についてのほぼ等長の条件は $\dim S - \varepsilon\dim S \le 0$ となる。$\dim S > 0$、$\varepsilon < 1$ に反する。\qed
+
+これを、$\mathrm{pr}_0 = e_0$、$B = P$、$\varepsilon = 5b^{-4} < 1$ に当てる。源の空間は $0$ でない。$e_0$ の像が目標の保型形式の空間なので、$d_T \ge 1$ である。
+
+つまり、(a) の中身は「ポアンカレ写像が、目標の空間に、消えない像を持つ」ことで、その根拠は材料 1 である。材料 1 を使わずに (a) を示す道（たとえば、目標の空間の次元を直接数える）があるかどうかは、分からない。
+
+\subsection{(b) の組み立て}
+
+Lean の証明（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を読んだ。数の出どころは、次のとおりである。
+\begin{enumerate}[leftmargin=*]
+\item 定理~\ref{thm:spread}（広がる）と (a) を、定理~\ref{thm:fewspan} に $\varepsilon = \varepsilon_0 = 1/(8b^2)$ で入れる。$\bar{\mathsf G}$ の元の有限集合 $t$ で
+\[
+  \#t\cdot D_X \le \tfrac52\Bigl(1 + \log\frac{b^2}{2}\Bigr)d_T,\qquad
+  \dim\Bigl(\sum_{s \in t}\mathrm{im}\,\mathrm{good}_s\Bigr) \ge \Bigl(1 - \frac{2}{b^2}\Bigr)d_T
+\]
+を満たすものが取れる（$16\varepsilon_0 = 2/b^2$）。
+\item 個数の式：$\frac52(1 + \log\frac{b^2}{2}) \le 5\log(1 + 2b^2)$（\lean{five_halves_mul_one_add_log_le}）。源の全体の次元 $D_X$ を、分岐した源の保型形式の空間の次元（それ以下）に替える。これが (b) の一つ目の式である。
+\item 源の全体から、分岐した源の保型形式に制限する。分岐した形式の余次元は、高々 $\frac{f}{N-1}D_X \le b^{-8}D_X$（\lean{le_finrank_ramifiedSourceForms}）。平行移動一つにつき、像の次元がこの分だけ減りうる。$\#t$ 個で、合わせて高々
+\[
+  \#t\cdot b^{-8}D_X \;\le\; b^{-8}\cdot 5\,d_T\log(1 + 2b^2) \;\le\; \frac{2}{b^2}\,d_T .
+\]
+\item 1 の $1 - 2/b^2$ から、3 の $2/b^2$ を引いて、$1 - 4/b^2$。これが (b) の二つ目の式である。最後に、$0$ でない定数 $c_B\,c_{ss}^{-1}$ を掛けても像は変わらないことを使って、$\mathrm{good}_s$ を $s\mathfrak{p}$ に替える（\lean{range_normalizedPoincare}）。
+\end{enumerate}
+つまり、(b) の $4/b^2$ は、「広がりから出る $2/b^2$」と「分岐した形式に制限する損 $2/b^2$」の和である。$5\log(1 + 2b^2)$ は、抽象的な定理の $\frac52(1 + \log\frac{1}{16\varepsilon})$ を、$\varepsilon = 1/(8b^2)$ で丸めたものである。
+
+\subsection{まだ書いていない所}
+
+\begin{itemize}[leftmargin=*]
+\item 材料 1 の証明：ベッセル関数、ポアンカレ級数の内積の展開（振幅の和）、項の分類、主な項と残りの項の評価。
+\item 材料 2 の証明：同じ展開の、別の評価。
+\item 目標の次元の上界の証明。
+\item 抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）の証明。こちらは短い（コーシー＝シュワルツと、貪欲な選び方）。
 \end{itemize}
 
 \section{良いひねりの存在}\label{ch:goodtwists}
