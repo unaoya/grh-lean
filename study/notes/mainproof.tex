@@ -3942,6 +3942,22 @@ $K$ で分解しない素数 $p$ では、$\theta_C$ がフロベニウス合同
 
 持ち上げの核の成分（シューア jet）の、\textbf{すべてのガロア共役}の大きさを、上から抑える。対象のベクトルは、真空の組み合わせ（\ref{sec:thetas} の (A1)）。上界で、鎖の一本の持ち上げが値のノルムを何倍にするかを与える（定理~\ref{ub:thm:onekernel}。\ref{ch:rows} 章）。証明の細部は付録~\ref{app:e1} に置き、ここでは主張と、証明の形を述べる。
 
+この節のゴールは、次の定理である（\ref{sec:sinfjet} に述べたものの再掲）。
+\begin{theorem}[①、シューア jet の大きさ（定理~\ref{e1:thm:goal} の再掲）]\label{e1:thm:goalagain}
+\leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}}{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:914}
+（Lean の名前：\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）
+設定は \ref{sec:groups}、\ref{sec:weil} のとおり（パラメータ $P$、自然数 $s$、$E = K(\zeta_{q_1})$、自然数 $n < n'$、$V = \mathrm{Hom}(E^n, E^{n'})$（$n' \times n$ 行列の空間。$E^n$、$E^{n'}$ は標準の定値エルミート空間 \lean{stdSpace}））とし、次を仮定する。この定理は、標準の定値空間についての主張である（\ref{sec:groups} の場合 (C)）。標準の空間は階数で決まるので、設定は $n$ と $n'$ で決まる。一般のエルミート空間についての主張ではない。Lean では、$n$、$n'$ は添字の有限集合で、ここの $n$、$n'$ はその元の数である。
+\begin{enumerate}[label=(\roman*)]
+\item $a, b$ は重さ $e_a, e_b$ と剰余体の指標 $\psi, \psi'$ を持つ保型指標。
+\item $f \in \mathcal{S}(V)$ は大きさ $B$ の真空の組み合わせ。
+\item $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c \in \mathbb{C}$、$g \in G_f(n)$、$h \in G_f(n')$、$L$ は正の整数。
+\item $\kappa$ と $e : \Phi \to \mathbb{Z}$ は持ち上げの重さの条件（\lean{IsLiftWeight}）を満たす：高さが $n$ と $n'$ の間（両端を除く）の列は無く、$e(\tau) = e_b(\tau) + \kappa(\tau, n)$。
+\item $\xi$ は \texttt{WeylIndex n κ} 上の複素数のベクトル。
+\end{enumerate}
+$F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)((1,g),1,h)\, f\bigr)$ とおく。このとき
+\begin{align*} &\sqrt{\mathrm{weylNormSq}\bigl(\sigma \circ (\mathrm{schurJet}\,\kappa\, F \cdot \xi)\bigr)} \\ &\qquad\le \mathrm{jetSizeBound}\Bigl(B, L, w\bigl(\kappa, L, \log(\|\sigma c\|^2 / \Omega)\bigr)\Bigr) \cdot \sqrt{\mathrm{weylNormSq}(\sigma \circ \xi)}. \end{align*}
+\end{theorem}
+
 \subsubsection{なぜ、すべての共役の大きさが要るか}
 ① は「jet のある一つの複素数の値が小さい」ではなく、「jet の\textbf{すべての}ガロア共役が小さい」という主張である。これが要るのは、上界が積公式の形の議論だからである。余体積の上界（定義~\ref{def:covol}）は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、共役した座標のグラム行列式を抑える、という条件になっている。① はその無限素点の側（$E$ のすべての無限素点での大きさ）を与え、有限素点の側（付値）は ③ が与える。$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ は $E$ の無限素点を置換するので（\lean{placePerm}）、① の結論の指数も、$\Phi$ 全体の行の長さについての和になっている。上界での使い方（変数に何を入れるか）は、\ref{sec:perliftsize} で述べた。
 
@@ -4077,6 +4093,21 @@ $L$ 値は $k \ge 2$、つまりオイラー積が絶対収束する所でだけ
 \subsection{有限素点：⓪ 正規形}\label{sec:normalform}
 
 $K$ で分解しない素数 $p$ での、テータ積（\ref{sec:thetas} の (B)）についての $p$ 進の主張。ヴェイユ表現の側のテータ関数は出てこない。不等式ではなく、③ と ④ の両方の土台になる。一変数の場合の証明の流れは付録~\ref{app:nf} に置く。設定のうち、$K$、$E$、$\theta$、恒等の分解、テータ積は \ref{sec:thetas} と同じもの（$\theta$ は $\theta_C$）。
+
+この節のゴールは、次の定理である。言葉（恒等の分解、相手、結合 $\Gamma_e$、$c_\varpi$、正規形）は、下の「設定と記号」「正規形の材料」で定義し、定理は「主張」の所でもう一度述べる。
+\begin{theorem}[テータ積の正規形（定理~\ref{nf:thm:nf} の再掲）]\label{nf:thm:nfgoal}
+\leanhead{\lean{hasNormalForm_atRoot}}{New/Derivatives/FormalGroup/ThetaProducts.lean:439}
+$p$ を $K$ で分解しない素数とする。次を満たす $\varpi \in \Cp$ と $\lambda_{ej} \in \cO$ がある。
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $|\varpi| = p^{-\rho_p}$。
+\item $p$ が惰性なら、奇数 $e$ について $\lambda_{e 0}$ は $\cO$ の単元。
+\item 任意の恒等の分解 $(u_j, m_j)$（$u_j$ は $p$ の上で整）と、任意の $H \in \cO[[y(u_j^\dagger z)]]$ について、$\Theta \cdot H = \prod_j \theta(u_j^\dagger z)^{m_j} \cdot H$ は（$I_p^\circ$、相手 $-p^e\tau$、$\varpi$、$\lambda$ について）正規形を持つ：
+\[
+  (\Theta H)(\varpi z) = W(z)\,\exp\Bigl(c_\varpi \sum_{e \in I_p^\circ}\sum_{j} \lambda_{ej}\,\Gamma_e(z)^{p^j}\Bigr),\qquad W\ \text{は整}.
+\]
+\end{enumerate}
+$\varpi$ と $\lambda$ は $p$（とデータ）だけで決まり、恒等の分解にも $H$ にもよらない。
+\end{theorem}
 
 \subsubsection{設定と記号}
 
@@ -4266,6 +4297,28 @@ $c_\varpi$ と $c_\varpi\pi_p$ の値は、$|\varpi|$ から計算したもの�
 
 分解しない素数 $p$ での、jet の $p$ 進の付値の下からの評価（整除性）。対象のベクトルは標準データ（\ref{sec:thetas} の (A2)）。「③」と呼ぶのは多項式一つの jet についての主張で、① と同じ段（核の行列についての主張）にあたるのは、その後の「③′」である（\ref{sec:jetsummary} の「評価の三つの段」）。辞書（関係 2）でテータ積に書き直し、正規形（\ref{sec:normalform}）を当てて数える。辞書と勘定の細部は付録~\ref{app:e3} に置く。
 
+この節のゴールは、次の定理である（\ref{sec:sfinjet} に述べた主張 2 の再掲）。その後の ③′（定理~\ref{e3:thm:3p}）は、これを持ち上げ一本の核の主張に直したものである。
+\begin{theorem}[主張 2：jet の付値は、ヤング図形で書いた予測以上（jet の評価 ③）（定理~\ref{thm:claim2} の再掲）]\label{e3:thm:goalagain}
+\leanhead{\lean{norm_jet_minorProd_jetSeries_le}}{New/Derivatives/Vacuum/Divisibility.lean:212}
+設定は次のとおり。この定理は、データ $D$ を使わない一般の主張で、Alpöge の証明の特定の持ち上げに限らない。
+\begin{itemize}[nosep]
+\item \textbf{二つの標準の空間}：体 $E$ の上の、階数 $n$ と階数 $N$ の標準の定値エルミート空間 $E^n$、$E^N$ を取り、$V = \mathrm{Hom}(E^n, E^N)$（$N \times n$ 行列の空間）とする。主張は、この標準の空間についてのものである（\ref{sec:groups} の場合 (C)）。主張に出てくるのは、$V$ の上のテータ関数だけで、テータ持ち上げそのものは出てこない。上界で使う所では、$n$ と $N$ は、階数 $n$ の定値空間から階数 $N$ の定値空間へのテータ持ち上げの、源と行き先の階数である。Lean では、階数を添字の有限集合 $n$、$n'$（$N$ は $n'$ の元の数）で書き、$V$ は \texttt{(stdSpace E n).hom (stdSpace E n')} である。
+\item \textbf{テータ級数 $F$}：$V$ を $N \times n$ 行列の空間、$\phi$ を $V$ の上の、レベル $1$ の標準データ（整な真空の平行移動の、$p$ で整な係数の一次結合。\lean{standardData}）とする。$F$ は、$\phi$ のテータ関数のテイラー級数で、変数は無限素点 $\tau$ ごとの $N \times n$ 行列 $z_\tau$ の成分、尺度は $c\cdot\mathrm{jetScale}$（$c$ は $p$ で整な複素数）。係数は、埋め込み $\mathbb{C} \to \mathbb{C}_p$ で読む。$F$ は、$n$、$N$、$\phi$、$c$ で決まり、ヤング図形にはよらない。
+\item \textbf{ヤング図形 $\kappa$ と、微分作用素 $P_y$}：$\kappa$ を任意のヤング図形（$\kappa_\tau(h)$ は、素点 $\tau$ での高さ $h$ の列の本数）とする。高さ $N$ 未満の列だけを使う。$i'$ を、$\kappa$ の列への、行き先の側の添字 $1, \dots, N$ の標準の詰め方（値の空間であるワイル加群の基底の添字。\lean{WeylIndex}）、$y = (y_\tau)$ を $p$ で整な行列の族とする。多項式
+\[
+  P_y(z) = \prod_{\tau \in \Phi}\ \prod_{\text{列 } j\ (\text{高さ } h < N)}\bigl(z_\tau y_\tau \text{ の、詰め方 } i' \text{ が列 } j \text{ に入れた } h \text{ 個の行と、最初の } h \text{ 列の小行列式}\bigr)
+\]
+を、変数 $z_{\tau, b, a}$ についての微分作用素と見る（\lean{minorProd}）。高さ $h$ の列一本ごとに $h$ 次の小行列式が一つ掛かるので、$P_y$ の次数は、次の $B$ である。$P_y$ は、$\kappa$、$N$、$i'$、$y$ で決まる。
+\item \textbf{箱の数 $B$}：$B = \sum_\tau\sum_{h < N}h\cdot\kappa_\tau(h)$。ヤング図形 $\kappa$ の、高さ $N$ 未満の列の箱の総数である（\lean{boxes}）。微分の階数の合計にあたる。
+\item \textbf{予測される整除性 $D_p(\kappa, N)$}：ヤング図形 $\kappa$ と $N$ と素数 $p$ だけで決まる実数（定義~\ref{ub:def:D}）。
+\end{itemize}
+このとき、$K$ で分解しない素数 $p$ について
+\[
+  v_p\bigl(P_y(\partial)F\,\big|_{z=0}\bigr) \;\ge\; D_p(\kappa, N) - f\,N^3\bigl(1 + \log_p\max(B, 1)\bigr)
+\]
+が成り立つ（$f = \#\Phi$）。
+\end{theorem}
+
 \subsubsection{三段の形}
 
 grh では ③ は三段になっている。上の段は下の段を使う。
@@ -4377,6 +4430,30 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/Derivatives/Sharpness}）。}}
 
+
+この節のゴールは、次の定理である（\ref{sec:sfinjet} に述べた主張 4 の再掲）。
+\begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理~\ref{thm:claim4} の再掲）]\label{e4:thm:goalagain}
+\leanhead{\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}}{New/Derivatives/Sharpness/BoundAttained.lean:528}
+$D$ を許容されるデータとする。設定は次のとおり。
+\begin{itemize}[nosep]
+\item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
+\item \textbf{微分のしかた}：指数 $\gamma = (\gamma_{\tau, b})$（$\tau \in \Phi$、$1 \le b \le 12$。自然数）を取り、$F_{y_0}$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数 $\mathrm{coeff}_\gamma(F_{y_0})$ を見る。これは、$F_{y_0}$ を変数 $z_{\tau, b}$ について $\gamma_{\tau, b}$ 回ずつ微分して $0$ での値を取り、$\gamma!$ で割ったものである。
+\item \textbf{次数} $l = (l_\tau)_{\tau \in \Phi}$：無限素点ごとの自然数。指数 $\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となること、つまり、素点 $\tau$ の $12$ 個の変数について、合わせて $l_\tau$ 回微分することである。$l_\tau$ は、素点 $\tau$ での微分の階数で、ヤング図形の言葉では、行が一本の図形の、行の長さにあたる。
+\end{itemize}
+次数 $l$ が、すべての $\tau \in \Phi$ で
+\[
+  w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
+\]
+を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。このとき、複素数 $t \ne 0$ で
+\[
+  |\sigma(t)| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
+\]
+を満たすものがあって、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
+\[
+  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
+\]
+（$c_P$ は真空を整にする定数。\lean{vacuumScale}。）
+\end{theorem}
 
 \subsubsection{対象}
 
