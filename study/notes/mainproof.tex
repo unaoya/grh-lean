@@ -4012,6 +4012,188 @@ $E$ を、データ $D$ の CM 体、$U(1)$ を、$E$ のノルム $1$ の元の
 \item 定理は、族がただ存在すると言うだけで、どう作るかは主張に現れない。
 \end{itemize}
 
+\subsection{証明の形：一つの素数についての定理と、素数についての和}\label{sec:gt-shape}
+
+定理~\ref{thm:regular} は、二つの主張から出る。一つは、素数 $l$ と同型 $\iota$ を一つ固定したときの定理、もう一つは、その定理に現れる上界を素数について足したものの評価である。ここからは、固定した素数を $\ell$ と書く。
+
+まず、上界に使う数を定義する。
+\begin{definition}[ひねりの誤差、払う上界]\label{def:clearing}
+\leanhead{\lean{Selmer.twistError}、\lean{Selmer.clearingBound}、\lean{Selmer.localDefectBound}、\lean{Selmer.denominatorError}、\lean{chosenGroupOrder}}{New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:308、New/Congruences/ClearingBound.lean:39、New/Congruences/ClearingBound.lean:24、New/Congruences/ClearingBound.lean:29、New/UpperBound/Objects/LiftChains.lean:422}
+$n_{\mathrm{Aut}}$ を、選んだ素点（$p_0p_1$ の上）での $GL_{rt}$ の、剰余体の上の位数の積とする（\lean{chosenGroupOrder}）。素数 $\ell$ について
+\begin{align*}
+  e'_\ell &= (4f + 3)\,r\,v_\ell(n_{\mathrm{Aut}}) + 2^{-\ell} &&\text{（\textbf{ひねりの誤差}。\lean{twistError}）}, \\
+  \beta_\ell &= \mathrm{loc}_\ell + (1 + 2t)\,e'_\ell + e_\ell + v_\ell(n_{\mathrm{Aut}}) &&\text{（\textbf{払う上界}。\lean{clearingBound}）}.
+\end{align*}
+ここで $\mathrm{loc}_\ell = 4f\cdot\mathrm{defect}_\ell$ は、$\ell$ の上の素点での局所の損失の上界（\lean{localDefectBound}。$\mathrm{defect}_\ell$ は $D$ と $\ell$ だけで決まる数）、$e_\ell$ は誤差の項（\lean{denominatorError}。類群と奇の類、$p_0p_1$ の上の素点、冪等元と自己同型、指標 $O(-e)$ の間の合同、の四つの分）である。
+\end{definition}
+$e'_\ell$ は、ひねりの分岐、セルマー群の長さ、$L$ 値の比の付値の三つを、同じ一つの数で抑えるために使う。$\beta_\ell$ は、射影の分母の、階数 $1$ あたり・次元 $1$ あたりの $\ell$ のべきの上界である。$\beta_\ell$ の式の $(1 + 2t)e'_\ell$ は、セルマー群の分が $1$ 個、分岐の分が $2t$ 個である（調査の報告による読み）。
+
+\begin{theorem}[一つの素数で、合同の少ないひねり]\label{thm:oneprime}
+\leanhead{\lean{Selmer.exists_mFoldTwist_hasDenominatorsLe}}{New/Congruences/FitTwistsExist.lean:483}
+$D$ をデータ、$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ を同型とする。$m$ 重のひねり $\tau$ で、次の三つを満たすものがある。$1 \le j \le m$ について $\vartheta = \tau^j$ と書く。
+\begin{enumerate}[label=(\roman*)]
+\item $N(Q_\tau)$ は $\ell$ と素。
+\item すべての $j$、分岐した組 $p = (\nu, z)$、符号 $s = \pm 1$ について
+\[
+  \bigl|\iota\bigl(\mathrm{ratio}_p(\vartheta^s)^{-1}\bigr)\bigr|_\ell \;\le\; \ell^{\,e'_\ell} .
+\]
+\item すべての $j$ について、$\vartheta$ は、$j$ 本目の持ち上げの分母の条件（定義~\ref{def:regular} (iii) の (a)(b)。\lean{HasDenominatorsLe}）を、上界
+\[
+  \gamma_\ell = \bigl(\beta_\ell + v_\ell(h_1)\bigr)\log\ell
+\]
+で満たす（$h_1$ は、選んだレベルでの $U(1)$ の類の数）。
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[素数についての和]\label{thm:sumprimes}
+\leanhead{\lean{Selmer.sum_clearingBound_add_padicValNat_le}}{New/Congruences/FitTwistsExist.lean:229}
+素数のどの有限集合 $T$ についても
+\[
+  \sum_{\ell \in T}\bigl(\beta_\ell + v_\ell(h_1)\bigr)\log\ell \;\le\; \frac{f\,a\,(\log b)^3}{m\,k}
+\]
+（右辺は予算 \lean{denominatorBudget}）。
+\end{theorem}
+定理~\ref{thm:regular} は、各 $\iota$ について定理~\ref{thm:oneprime} のひねりを選び（選択）、条件 (ii) の $\ell^{e'_\ell}$ を素数について足したものが $x_1$ 以下であること、条件 (iii) の和が予算以下であること（定理~\ref{thm:sumprimes}）を確かめて出る。
+
+\subsection{三つの段と、依存の形}\label{sec:gt-stages}
+
+定理~\ref{thm:oneprime} の証明は、三つの段からなる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\toprule
+段 & 入力 & 出口 & Lean のフォルダ \\
+\midrule
+1 & 補助の空間 $W_m$ の上の良い形式の、ヘッケ固有値の組 & 各固有値の組と各 $j$ に、ガロア表現（主成分）$R$（定理~\ref{thm:mainsummand}） & \textsf{GaloisRepresentations} \\
+2 & 段 1 の主成分たち（有限個） & ひねり $\tau$ と、三つの上界：分岐、セルマー群、$L$ 値の比（定理~\ref{thm:twisting}） & \textsf{Selmer} \\
+3 & 段 1 の主成分と、段 2 のひねり・セルマー群の上界 & 射影の分母を払う作用素（定理~\ref{thm:denominator}） & \textsf{FirstOrder}、\textsf{Lifting}、\textsf{LocalLoss} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{依存の形。}数学としては一直線である：段 1 の出口が段 2 の入力になり、段 1 と段 2 の出口が段 3 の入力になる。しかし、Lean の宣言の依存は一直線ではない。三つの段は、\textbf{互いを使わない、並んだ三本の枝}で、最後に定理~\ref{thm:oneprime} の証明の中で、初めてつながる。各段の定理が、前の段の出口を「仮定」として受け取る形で述べられているからである。
+\begin{itemize}[leftmargin=*]
+\item 段 2 の定理は、「条件 \lean{IsMainSummandLike} を満たす、任意の有限個のガロア表現」について述べてある。それらが保型形式から来ることは使わない。
+\item 段 3 の定理は、「分岐が小さい、任意のひねり」と「主成分があって、そのひねりのセルマー群が短い」ことを仮定に取る。ひねりがどう作られたかは使わない。
+\end{itemize}
+宣言の依存を数えた（印 \texttt{snap-20261129-8}。各段の出口の定理が使う、\textsf{New} の中の宣言の数。段 3 は、二つの場合の定理を合わせたもの）。
+\begin{center}
+\small
+\begin{tabular}{lrl}
+\toprule
+ & 閉包の大きさ & 主に使うフォルダ \\
+\midrule
+段 1（主成分） & $608$ & \textsf{GaloisRepresentations} $103$ \\
+段 2（ひねりの定理） & $1{,}717$ & \textsf{Selmer} $472$、\textsf{Determinant/Exchange} $289$、\textsf{Derivatives/Vacuum} $191$、\textsf{OneLift/HeckeValues} $107$ \\
+段 3（分母） & $1{,}987$ & \textsf{FirstOrder} $508$、\textsf{Lifting} $458$、\textsf{LocalLoss} $113$ \\
+定理~\ref{thm:oneprime} & $3{,}277$ & 三つの和集合 $3{,}248$ と、つなぎの $29$ 個 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item 三つの枝のすべてに共通な宣言は $317$ 個で、中身は、データ、体と素点の定義である。二つずつの重なりは、段 1 と段 2 が $319$、段 2 と段 3 が $505$、段 1 と段 3 が $557$。段 1 と段 3 の重なりが大きいのは、どちらも、持ち上げの対象（\textsf{UpperBound/Objects}）と、ガロア表現についての定義（\textsf{GaloisRepresentations}）を使うからである。どの段の出口の定理も、他の段の出口の定理を使わない（定理~\ref{thm:mainsummand} の (c) だけは、段 3 の定理の証明の中で使う）。
+\item 段 2 が、交換の恒等式（\textsf{Determinant/Exchange}）、真空（\textsf{Derivatives/Vacuum}）、$L$ 値（\textsf{OneLift/HeckeValues}）を使うのは、条件 (ii) の $L$ 値の比を、$U(1)$ からのテータ持ち上げのノルムとして扱うためである（\ref{sec:steptoL}）。
+\item p 進ホッジ理論の部分（\textsf{Lifting} の $458$ 個）は、全部が段 3 の中にあり、段 1 と段 2 からは使われない。
+\end{itemize}
+
+\subsection{段 1：主成分}\label{sec:gt-stage1}
+
+\begin{definition}[主成分]\label{def:mainsummand}
+\leanhead{\lean{Selmer.IsMainSummand}、\lean{Selmer.HasLiftTrace}、\lean{Selmer.IsMainSummandLike}}{New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:701、New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:694、New/Congruences/GaloisRepresentations/SelmerHypotheses.lean:453}
+$O$ を降下のデータ（定義~\ref{def:descentpair}。階数 $r$ の空間 $W$ と、階数 $n = r + t$ の定値空間 $V$）、$z$ をヘッケ固有値の組、$R$ を、$E$ の絶対ガロア群の、階数 $r$ の $\ell$ 進表現とする。$R$ が、$O$ と $z$ の\textbf{主成分}であるとは、次の二つを満たすことである。
+\begin{enumerate}[label=(\alph*)]
+\item $R$ は、条件 \lean{IsMainSummandLike} を満たす（共役自己双対で、ホッジ・テイトの跳びが決まった形をし、$p_0p_1$ の上の惰性の作用が抑えられ、格子の像が全行列を張る、などの条件の束）。
+\item \textbf{跡の等式}：$O$ の指標を穏やかな指標 $\vartheta$ でひねった降下のデータ $O'$ と、$O'$ の側の固有形式 $y$ で、$z$ の持ち上げのヘッケ多項式を持つものについて、$y$ に付くガロア表現 $S$（を正規化したもの）の跡は
+\[
+  \mathrm{tr}\,S(g) \;=\; \psi(g)\,\mathrm{tr}\,R(g) + \sum_{e = 0}^{t - 1}\mathrm{cyc}(g)^{-e}
+\]
+である（$\psi$ は $\vartheta^{-1}$ の $\ell$ 進のガロア指標、$\mathrm{cyc}$ は円分指標）。
+\end{enumerate}
+\end{definition}
+(b) は、持ち上げの表現が「ひねった主成分 $\oplus$ 円分指標の列」であることを、跡で述べたものである。主成分は、持ち上げる前の $W$ の上の形式から来る部分、円分指標の列は、持ち上げで足した長さ $t$ の塊から来る部分にあたる。一つの $R$ が、すべてのひねり $\vartheta$ に通用する、という形になっている。
+
+\begin{theorem}[段 1 の出口：主成分がある]\label{thm:mainsummand}
+\leanhead{\lean{Selmer.exists_isMainSummand_descentPair}、\lean{Selmer.mainPairSummandRep_spec}、\lean{Selmer.range_goodLift_le_span_hasLiftHeckePolynomial}}{New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean:488、New/Congruences/FitTwistsExist.lean:300、New/Congruences/FitTwistsExist.lean:328}
+$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $q$ を、$W_m$ の上の $0$ でない良い形式に現れるヘッケ固有値の組、$1 \le j \le m$ とする。このとき、$j$ 本目の降下のデータ（ひねり無し）と $q$ の主成分 $R$（階数 $r$）がある。
+\item 主な組 $p$（$j$ についての）のそれぞれに、$U(1)$ からの持ち上げの降下のデータと、自明な固有値の組の主成分 $R_1$（階数 $1$）がある。こちらは、定義で与えられる（\lean{mainPairSummandRep}）。
+\item 持ち上げの空間 $\mathrm{im}\,\Theta_{j,\vartheta}$ は、「ラベルの組を持ち、$W_m$ の上の良い形式に現れる固有値の組 $q$ の持ち上げのヘッケ多項式を持つ」形式で張られる。
+\end{enumerate}
+\end{theorem}
+(c) は、段 3 で、分母の評価を持ち上げの空間の全体に広げるために使う。(a) で、$W_j$ ではなく $W_m$ の固有値の組を使うのは、$W_j$ と $W_m$ で固有値の組が共通だからである（\ref{ch:relations} 章の、重複度が等しいこと）。
+
+\subsection{段 2：ひねりの定理}\label{sec:gt-stage2}
+
+\begin{theorem}[段 2 の出口：ひねりの定理]\label{thm:twisting}
+\leanhead{\lean{Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le}、\lean{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe}}{New/Congruences/FitTwistsExist.lean:369、New/Congruences/Selmer/TwistingTheorem.lean:351}
+$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ とし、$R_a$（階数 $r$）、$R_{1,b}$（階数 $1$）を、条件 \lean{IsMainSummandLike} を満たす、有限個のガロア表現とする。このとき、$m$ 重のひねり $\tau$ があって、すべての $1 \le j \le m$ について、$\vartheta = \tau^j$ と、$\vartheta^{-1}$ の $\ell$ 進のガロア指標 $\psi$ が、次の三つを満たす。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{法が補助的で、分岐が浅い}（\lean{IsAuxTwist}）：$Q_\vartheta$ の素点はノルムが素数で、$\ell\,p_0\,p_1\,N$ の上の素点とその共役を避け、互いに共役でない。$\psi$ は $U(1)$ から来る。$Q_\vartheta$ の素点での、穏やかな惰性の生成元 $\sigma$ について、$v_\ell(\psi(\sigma) - 1)$ の和は $e'_\ell$ 以下。
+\item \textbf{セルマー群が短い}（\lean{HasDivisibleSelmerLengthLe}）：与えた表現のそれぞれについて、ひねった表現 $\psi R$ の格子の、結晶的なセルマー群（係数は $\mathrm{Frac}(O)/O$。十分大きい係数環 $O$ のすべてで）の長さは、$e'_\ell$ 以下。
+\item \textbf{$L$ 値の比が小さくなりすぎない}：分岐した組 $p = (\nu, z)$ と符号 $s$ のすべてについて、$\bigl|\iota\bigl(\mathrm{ratio}_p(\vartheta^s)^{-1}\bigr)\bigr|_\ell \le \ell^{\,e'_\ell}$。
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 三つとも、同じ一つの数 $e'_\ell$ で抑えてある。$e'_\ell$ の $2^{-\ell}$ は、下の一般の定理の「任意の $\varepsilon > 0$」に入れた値である。
+\item この定理は、表現 $R_a$ が保型形式から来ることを使わない。ガロア表現とセルマー群についての、一般の定理（\lean{exists_anticyclotomic_twist}。使う \textsf{New} の宣言は $400$ 個で、全部が \textsf{Selmer} フォルダの中にある）を、データに当てたものである。
+\item 一般の定理の証明の筋（調査の報告による。メインは確かめていない）：補助の素点（ノルムが素数で、$\ell$ の高いべきを法として $1$ と合同。チェボタレフの密度定理で取る）を選び、そこで分岐する位数が $\ell$ べきの指標を、変数の点と見る。セルマー群の長さと $L$ 値の比は、変数の多項式の付値として書ける。補助の素点を一つずつ足しながらセルマー群を増やさないようにし（Greenberg--Wiles の不等式、共役な素点での相互法則）、多項式の付値が同時に小さい点を、$1$ の冪根の点の中に見つける。$L$ 値の比は、Stickelberger 型の元で補間する。
+\end{itemize}
+
+\subsection{段 3：セルマー群から、射影の分母へ}\label{sec:gt-stage3}
+
+\begin{theorem}[段 3 の出口：持ち上げの空間への射影の分母]\label{thm:denominator}
+\leanhead{\lean{Selmer.denominatorLe_range_goodLift}、\lean{Selmer.denominatorLe_span_trivialLift}、\lean{Selmer.denominatorLe_clearingBound}}{New/Congruences/FitTwistsExist.lean:418、New/Congruences/FitTwistsExist.lean:452、New/Congruences/FirstOrder/DenominatorBound.lean:1349}
+$\ell$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$、$\vartheta$ をひねり、$1 \le j \le m$ とし、$\psi$ を $\vartheta^{-1}$ の $\ell$ 進のガロア指標とする。次を仮定する。
+\begin{itemize}[nosep]
+\item $\vartheta$ は、定理~\ref{thm:twisting} の (1) を満たす（法が補助的で、分岐が $e'_\ell$ 以下）。
+\item $W_m$ の上の良い形式に現れる固有値の組 $q$ のそれぞれに、主成分 $R$ があって、$\psi R$ のセルマー群の長さが $e'_\ell$ 以下。
+\end{itemize}
+このとき、$Z = \mathrm{im}\,\Theta_{j,\vartheta}$（持ち上げの空間）の上の作用素 $\Lambda$ で
+\[
+  \bigl|\iota(\det\Lambda)\bigr|_\ell \;\ge\; \ell^{-\dim Z\cdot r\cdot\beta_\ell}
+\]
+を満たし、$\iota$ で整で、偽の持ち上げと直交するすべての保型形式 $y$ について、$\Lambda(\mathrm{pr}_Z\,y)$ が $\iota$ で整となるものがある（\lean{DenominatorLe}）。
+
+主な組 $p$ については、同じ仮定（主成分は $R_1$）のもとで、直線 $\mathbb{C}\varphi_\vartheta$（$U(1)$ からの持ち上げの張る直線）について、同じ結論が成り立つ。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 二つの場合（持ち上げの空間、主な組の直線）は、どちらも一つの一般の定理（\lean{denominatorLe_clearingBound}）から出る。その定理は、「持ち上げの生成元で張られる空間」について述べてある。
+\item 考え方：射影に分母が出るのは、持ち上げと、持ち上げでない形式の間に、$\ell$ を法とする合同があるからである。合同があると、Ribet の方法で、ガロア表現の拡大（セルマー群の元）が作れる。セルマー群が短ければ、合同は少なく、分母も小さい。
+\item 証明の筋（調査の報告による。$\Lambda$ の作り方は、報告の担当が証明を読んだとしている。メインは確かめていない）：持ち上げの空間の基底を選ぶ。基底の元ごとに、Ribet の方法で、跡の関係のイデアルに入る元を作り、その係数をヘッケ環の元として読んで、作用素にする。それらを $\ell$ 進整数の係数で足し合わせて、一つの $\Lambda$ にする。$\ell$ 進の数を複素数に戻す所で、同型 $\iota$ の逆写像を使う。
+\item $\beta_\ell$ の四つの項（定義~\ref{def:clearing}）は、$\Lambda$ の固有値の付値の予算の内訳である：セルマー群の分と分岐の分（$(1 + 2t)e'_\ell$）、局所の損失（$\mathrm{loc}_\ell$）、誤差（$e_\ell$）、自己同型群の位数（$v_\ell(n_{\mathrm{Aut}})$）。
+\item \textbf{局所の損失}は、$\ell$ の上の素点で、Ribet の方法で作った拡大が、結晶的という条件からどれだけ外れうるかを測る。Tate 双対で、双対の格子の結晶的な余輪体の欠損に言い直し（\lean{relLength_ribetCocycles_le}）、p 進ホッジ理論（\textsf{Lifting}）で評価する。証明全体のデータの隙間 $\Delta$ は、ここで、ホッジ・テイトの跳びが離れていることとして効く（調査の報告による）。
+\end{itemize}
+
+\subsection{定理~\ref{thm:oneprime} の組み立て}\label{sec:gt-assemble}
+
+Lean の証明（\lean{exists_mFoldTwist_hasDenominatorsLe}）を読んだ。次の順である。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{主成分を並べる}（段 1）。$W_m$ の上の良い形式に現れる固有値の組は、有限個である。各 $j$ と各固有値の組に、主成分 $R$ を取る（定理~\ref{thm:mainsummand} (a)。選択）。各主な組に、主成分 $R_1$ を取る（同 (b)）。合わせて有限個。
+\item \textbf{ひねりを作る}（段 2）。それらを定理~\ref{thm:twisting} に入れて、ひねり $\tau$ を得る。$\tau$ の各べき $\vartheta = \tau^j$ について、(1) 分岐、(2) $R$ と $R_1$ のセルマー群、(3) $L$ 値の比、が抑えられる。
+\item \textbf{条件 (i)}：定理~\ref{thm:twisting} の (1)（法が補助的）から、$N(Q_\tau)$ が $\ell$ と素であることが出る（\lean{coprime_prod_q_of_isAuxiliary}）。
+\item \textbf{条件 (ii)}：定理~\ref{thm:twisting} の (3) そのものである。
+\item \textbf{条件 (iii) の (a)}（段 3）：定理~\ref{thm:denominator} を、持ち上げの空間に当てる。仮定は、2 の (1) と (2) である。結論の上界 $\beta_\ell\log\ell$ を、$\gamma_\ell = (\beta_\ell + v_\ell(h_1))\log\ell$ に弱める。
+\item \textbf{条件 (iii) の (b)}（段 3）：定理~\ref{thm:denominator} を、主な組の直線に当てる。得た作用素から、二つの試験形式の射影の内積の評価を出す（\lean{norm_inner_starProjection_le}）。$U(1)$ の類の数の項 $v_\ell(h_1)$ は、ここで出る。
+\end{enumerate}
+つまり、データの流れは一直線である。
+\[
+  \text{固有値の組}
+  \ \overset{\text{段 1}}{\longrightarrow}\ \text{主成分 } R,\ R_1
+  \ \overset{\text{段 2}}{\longrightarrow}\ \text{ひねり } \tau\ \text{と、セルマー群の上界}
+  \ \overset{\text{段 3}}{\longrightarrow}\ \text{分母の上界} .
+\]
+三つの条件のうち、(i) と (ii) は段 2 だけで決まり、段 3 が要るのは (iii) だけである。
+
+\subsection{まだ書いていない所}
+
+\begin{itemize}[leftmargin=*]
+\item 段 1 の証明：保型形式に付くガロア表現（Lib）から、主成分を取り出す所。ホッジ・テイトの跳びと、データの重さの関係。
+\item 段 2 の証明：一般の定理（補助の素点、降下、多項式の付値、$1$ の冪根）と、$L$ 値の補間。
+\item 段 3 の証明：Ribet の方法、分母を払う作用素、局所の損失（p 進ホッジ理論）。
+\item 定理~\ref{thm:sumprimes}（素数についての和）の証明。
+\item 条件 \lean{IsMainSummandLike} の中身。
+\end{itemize}
+
 \section{上界}\label{ch:upper}
 % 抜き出す元：archive/upperbound（三つの不等式、骨組み、大きさの側、整除性の側、二つを合わせる、rem）、archive/mainineq-grh（定理 B の中身）
 
