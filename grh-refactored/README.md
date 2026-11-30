@@ -9,7 +9,7 @@ This project holds a Lean 4 proof of the Riemann Hypothesis. It also proves the 
 
 This project is a shorter rewriting of Levent Alpöge's Lean proof (see <https://alpo.ge/remark.pdf>). It follows that proof's method; many steps are proved by other arguments, and parts of it, mostly background material, were ported from there and then rewritten.
 
-This is the readable edition, about 300,000 lines of code. A compact edition, about 76,000 lines, is in [../grh-compact](../grh-compact/); some of its steps use other arguments.
+This folder holds the refactored edition, a work in progress: a rewriting of the readable edition in [../grh](../grh/) that keeps the five theorems and their axioms unchanged. `REFACTORED.md` says which snapshot this is, what was checked, and what the refactoring changes. It has about 308,000 lines of code. The readable edition has about 300,000 lines; a compact edition, about 76,000 lines, is in [../grh-compact](../grh-compact/), and some of its steps use other arguments.
 
 ## Theorems
 `src/Statements.lean` states the theorems in Mathlib's terms. `src/Main.lean` proves five theorems:
@@ -30,9 +30,9 @@ Every file in `src` compiles with the pinned Lean and Mathlib, without errors or
 `Challenge.lean` states the five theorems with `sorry` in place of proofs, and `comparator.json` sets up the tool [Comparator](https://github.com/leanprover/comparator), which compares them with `src/Main.lean` and checks the proofs again. Nothing imports `Challenge.lean`, and `lake build` does not build it. We ran Comparator v4.35.0 on this folder (Linux, with a stand-in for its sandbox and `ulimit -s unlimited`), and it accepted the proofs; allow 64 GB of memory and a few hours.
 
 ## Layout
-About 300,000 lines of code; 433,000 non-blank lines with comments; 477,000 lines in all.
-- `src/Lib` (495 files): background results, classed as known in the literature, that Mathlib lacks, with the steps of their proofs. It imports nothing from `src/New`.
-- `src/New` (306 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/Reduction/MainInequality.lean`, the theorem in half-plane form in `src/New/Reduction/OneSidedBound.lean`.
+About 308,000 lines of code; 442,000 non-blank lines with comments; 489,000 lines in all.
+- `src/Lib` (518 files): background results, classed as known in the literature, that Mathlib lacks, with the steps of their proofs. It imports nothing from `src/New`.
+- `src/New` (307 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/Reduction/MainInequality.lean`, the theorem in half-plane form in `src/New/Reduction/OneSidedBound.lean`.
 - `src/Lib/Speed.lean` holds the main settings that apply to the whole development (instance priorities, `simp` lemmas taken out of the default set, one added `simp` lemma). With the file emptied, everything still compiled on Lean 4.33.1. `GUIDE.md` explains them.
 - `GUIDE.md`: start here. It gives the reading order, a glossary, sizes and conventions. `CONTENTS.md`: every file with its title. `INDEX.md`: the results, with sources or related work and files.
 - `REFERENCES.md` lists the citations and says which were compared with their sources.

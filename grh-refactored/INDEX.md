@@ -4,7 +4,7 @@
 
 This sorting is a working classification. `REFERENCES.md` lists the citations and says which were compared with their sources.
 
-`Lib` has 495 files and 177,492 lines of code. `New`, `Main` and `Statements` have 308 files and 122,410 lines. The tables below are read from the heads of the files. The head of the file in the column "file" has the full note.
+`Lib` has 518 files and 180,561 lines of code. `New`, `Main` and `Statements` have 309 files and 127,195 lines. The tables below are read from the heads of the files. The head of the file in the column "file" has the full note.
 
 ## The last step
 
@@ -115,7 +115,7 @@ The prime number theorem in this table is known (Montgomery and Vaughan, Multipl
 | result | file | further files | sources |
 |---|---|---|---|
 | Prime number theorem in arithmetic progressions with an error term that saves every power of the logarithm | `New/Reduction/Zeros/PrimeNumberTheorem` |  | Montgomery and Vaughan, Multiplicative Number Theory I, 2007, Cor. 11.19. Form here: the modulus is fixed, and the count is the smoothed sum `∑_{n ≤ y} λ(n) (1/n - 1/y)` over the prime powers `n ≡ 1` mod `q`; for `d ≡ 3` mod `4` the primes that split in `ℚ(√-d)` have weight zero |
-| Behrend's construction for several equations at once | `New/Reduction/Data/Existence` |  | Shapira, Behrend-type constructions for sets of linear equations, Acta Arith. 2006 (after Behrend, PNAS 32, 1946); compare Alon–Shapira, A characterization of easily testable induced subgraphs (2006), Lemma 4.1 (preprint numbering). Form here: all weights up to a given bound are avoided at once, modulo an integer, with a fixed number of digits and the explicit count of points on a sphere. This concerns `exists_three_term_free` |
+| Behrend's construction for several equations at once | `New/Reduction/Data/Existence` |  | Shapira, Behrend-type constructions for sets of linear equations, Acta Arith. 2006 (after Behrend, PNAS 32, 1946); compare Alon–Shapira, A characterization of easily testable induced subgraphs (2006), Lemma 4.1 (preprint numbering). Form here: all weights up to a given bound are avoided at once, modulo an integer, with a fixed number of digits and the explicit count of points on a sphere. This concerns `behrendExponents` and `behrendExponents_spec` |
 | The Schur algebra, and that group elements span it in degrees below the size of the field | `New/UpperBound/ElementaryDivisors/InvariantAverage` |  | Green, Polynomial representations of GL_n, 1980; Benson–Doty, Schur–Weyl duality over finite fields, 2009 |
 | Smoothness and Schur's orthogonality relations for vectors of a discrete series representation (Harish-Chandra) | `New/Spanning/Bessel/SchurBound` |  |  |
 | Siegel's lemma over number fields (Bombieri–Vaaler) | `New/Spanning/RemainingTerms/SiegelLemma` | `Lib/General/NumberTheory/LatticeCovolumes` | E. Bombieri, J. Vaaler, On Siegel's lemma, Invent. Math. 73 (1983) |
@@ -349,6 +349,27 @@ The prime number theorem in this table is known (Montgomery and Vaughan, Multipl
 | Fourier coefficients of theta lifts as periods over stabilisers | `Lib/Weil/Periods/DescentVanishing` |  | P. Walls, The theta correspondence, periods of automorphic forms and special values of standard automorphic L-functions, arXiv 1501.01565 (2015), Prop. 2.1.1; S. Rallis, On the Howe duality conjecture, Compositio Math. 51 (1984) 333–399 |
 | The decomposition of the double coset of diag(ϖ 1_j, 1) in GL_n(E_w) into single cosets, indexed by the subspaces of dimension j of k_w^n | `Lib/Weil/Unramified/HeckeGL` |  |  |
 | The unramified theta correspondence for GL_n, stated for operators | `Lib/Weil/Unramified/HeckeTransfer` |  |  |
+
+## Files added by the refactoring
+
+These files do not occur in the readable edition. The refactoring made them by moving declarations out of other files, so that a file no longer imports a file above it. Only the first has a head so far; `CONTENTS.md` lists the others with the title "(no heading)". They are not in the tables above.
+
+| folder | files |
+|---|---|
+| `New/Congruences` | `ClearingBound` (the local clearing bound for regular families of twists) |
+| `Lib/Adelic/Adeles` | `IdeleMaps` |
+| `Lib/Adelic/Hecke` | `WeightsAndPolynomials` |
+| `Lib/Adelic/Unitary` | `MatrixConstructions` |
+| `Lib/ClassField/GaloisCohomology` | `PadicRepresentations` |
+| `Lib/ClassField/Local` | `AdelesAtPlaces` |
+| `Lib/ClassField/Places` | `CMExtensions`, `PadicRootsOfUnity` |
+| `Lib/Cohomology/Etale` | `PadicTestAlgebras` |
+| `Lib/General/Algebra` | `FunctorConstructions`, `PolynomialOperators` |
+| `Lib/General/Geometry` | `SchemesOver` |
+| `Lib/General/LinearAlgebra` | `AdelicPairSplit`, `AdelicPairSplitCore`, `HermiteAlgorithm`, `NormalFormExamples`, `PairSplit`, `RowElimination`, `SmithAlgorithm` |
+| `Lib/General/NumberTheory` | `FiniteFieldCharacters`, `NumberFieldEmbeddings`, `PadicAlgebraicClosure` |
+| `Lib/Weil/Construction` | `MatrixRepresentations` |
+| `Lib/Weil/MixedModel` | `AdelicInvolutions` |
 
 ## General lemmas
 
