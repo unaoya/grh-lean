@@ -243,6 +243,10 @@
 - **自然数の切り捨ての引き算。**`matchedPoly` の指数。条件を仮定に出すか、整数で書くか、いまのままにして理由を docstring に書くかを、使われ方を読んで決める。
 - **数の型の行き来。**重さ μ が整数と自然数を行き来する所、フォックのベクトルのモーメント（`ENNReal` で、≠ ⊤ と `toReal` がくり返される）。一つの表し方に寄せられる所は寄せる。寄せられない所は、理由を記録に書く。
 
+**(3) の結果を読んで、足す二点（2026-11-30、人が決めた。(4)(5) と一緒に行う）。**メインが、検査済みの版の主張（`exchange_identity`、`exists_planeExchange_size`、`StandardExchangeAt.of_planeConstantTerm_eq`、二つの出口の定理）を読んだ。弱くなった所は見つからなかった。直してほしいのは、次の二つ。
+- **名無しの正の数を二つ出している所を、一つにする。**`exchange_identity` と、二つの出口の定理（`equivariant_and_exists_sum_eq_of_areMatched` とその周り、`exists_stdClassSum_eq_mul_integral_modKernel` とその周り）は、「正の数 `denominator` と `period` があって、`‖c‖ ^ 2 = (period / denominator) * L`」と述べる。この二つの数が何であるかは、ここでは言っていないので、「正の数 K があって、`‖c‖ ^ 2 = K * L`」と同じである。これらの定理では、正の数を一つにする。`exchange_theorem` は、`period` が等しい階数の比に等しいことを述べているので、二つのままでよい（`denominator` についても、何であるかが言えるなら書く）。
+- **平面の因子の定数 `planeSize` が、二つの補題で別々に「…があって」になっている。**`exists_planeExchange_size` と `removePlaneVector_spec` の `planeSize` は同じ定数だが、同じだとは書いていない。`removePlaneVector_spec` が、`exists_planeExchange_size` の与える `planeSize` を引数（か仮定）として受け取る形にするなど、同じ定数であることが主張から読めるようにする。新しい定義は作らない。
+
 **(4)(5) で知らせてほしいこと。**名前を変えた宣言の表（古い名前 → 新しい名前、理由を一言）。`Setup.lean` の冒頭に書いた言葉と文字の表。読んでも意味が決められなかった所の一覧。
 
 **(1)〜(5) の後に残るもの**（今回は扱わない）：述語 `IsSquare`・`IsPeriodIdentity`・`IsWittBump` の作り、真偽値や「または」で場合を選んでいる所、`_spec` の束（21 本）、choose で作った剰余類の和、重複した補題（鏡像の組、特殊化の組、テータ核の項の公式）。重複した補題は、(3) の後で数え直す。述語の作りは、使う側の主題（下の鎖と三角形）と一緒に考える。
