@@ -360,7 +360,7 @@ $\mathrm{jetSizeBound}(B, L, w)$ には、このほか $c_P (q_1 n n'+1)^2$（�
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:372}
 $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$n = 2z \ge 4$ のすべての組 $p = (\nu, z)$ について、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$ は
 \[
-  \log\bigl|\sigma\bigl(\|\widehat\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
+  \log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty\bigl(c(\tau) - z\bigr)
 \]
 を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
 \end{theorem}
@@ -2123,7 +2123,7 @@ $L$ 値のデータ $X$ について、
 持ち上げる前 & 階数 $n_j$ の群の、ヤング図形 $c$ の表現 & $U(1)$ の自明な表現（指標だけ） \\
 ヤング図形 & $c$（長い行、短い行 $k$ 本、高い列） & 行一本、長さ $c(\tau) - z$ \\
 微分の尺度 & $\bar\pi_M \times$ 周期（\lean{jetScale}） & $1$ \\
-測るもの & 核がベクトルを何倍にするか（上からの評価） & 持ち上げた形式のノルム $\|\widehat\varphi\|^2$（$L$ 値。等式、定理~\ref{thm:e2}） \\
+測るもの & 核がベクトルを何倍にするか（上からの評価） & 持ち上げた形式のノルム $\|\widehat\varphi_1\|^2$（$L$ 値。等式、定理~\ref{thm:e2}） \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2302,12 +2302,12 @@ $L^S$ は、選んだ素点と $Q$ とその共役でのオイラー因子を除
 
 下界では、$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ が、最初から「大きさ $-$ 整除性」の形で、高さ（定義~\ref{def:height}）の中に一つの数として現れる。
 
-\textbf{二つの量の出どころ。}主な組一つの比は、$\|\widehat\varphi_1\|^2/\|\widehat\varphi\|^2$（$\widehat\varphi_1$ はひねらない、正規化された組の持ち上げ、$\widehat\varphi$ は、ひねったもの $\widehat\varphi_\vartheta$）を四つの因子に分けて評価される（\lean{heightLe_inv_ratio} の証明の注釈による）。
+\textbf{二つの量の出どころ。}主な組一つの比は、$\|\widehat\varphi_1\|^2/\|\widehat\varphi_\vartheta\|^2$（$\widehat\varphi_1$ はひねらない、正規化された組の持ち上げ、$\widehat\varphi_\vartheta$ は、ひねったもの）を四つの因子に分けて評価される（\lean{heightLe_inv_ratio} の証明の注釈による）。
 \begin{itemize}[leftmargin=*]
 \item $s_\infty$：因子 $\|\widehat\varphi_1\|^2$ の高さが、高々 $\text{予算} - \sum_\tau s_\infty(w(\tau))$ である（定理~\ref{br:thm:norm}、\lean{heightLe_norm_trivialLift_sq}）。② から出る。掛ける数 $H$ は「整な数$/\|\widehat\varphi_1\|^2$」で、$H\|\widehat\varphi_1\|^2$ はどの素数でも整なので $h_l = 0$、$\|\widehat\varphi_1\|^2$ が大きい（②）ので $H$ の共役は小さく、$h_\infty = \text{予算} - \sum_\tau s_\infty$ である。
 \item $s_{\mathrm{fin}}$：④（定理~\ref{thm:claim4}）から出る。使われ方は次のとおり（\lean{exists_isTestForm_le_norm_inner_trivialLift}、\src{New/OneLift/HeckeValues/TwistedValueHeights.lean:750}）：主な組 $p$ と、空の行を持つ組 $q_2 = (\nu_2, 2)$ について、共役の小さい数 $c_0 \ne 0$ があって、すべての素数 $l$、埋め込み $\iota$、法が $l$ と素なひねり $\vartheta$ について、$U(2z)$ の上の試験形式 $\Xi$（$l$ の上で整で、偽の持ち上げに直交する。\lean{IsTestForm}）で
 \[
-  v_\iota\bigl(\langle\Xi, \widehat\varphi\rangle\bigr) \;\le\; v_\iota\bigl(c_0\cdot\mathrm{ratio}_{q_2}(\vartheta)\bigr) + S_l
+  v_\iota\bigl(\langle\Xi, \widehat\varphi_\vartheta\rangle\bigr) \;\le\; v_\iota\bigl(c_0\cdot\mathrm{ratio}_{q_2}(\vartheta)\bigr) + S_l
 \]
 となるものがある（$S_l$ は \lean{localPrimeSumTotal}）。試験形式は、階数 $2z$ の添字を四つの塊に分けて作る。その一つ目の塊（$12$ 個の添字）が、次数 $l(\tau)$ の微分を担い、④ の $12$ 変数のテイラー係数（\lean{twelveTaylor}）がそこに入る。
 \end{itemize}
@@ -3938,7 +3938,7 @@ L2 & 持ち上げ一本の大きさ（定理~\ref{ub:thm:onekernel}。\ref{ch:ro
 \begin{itemize}[leftmargin=*]
 \item ② は、核の行列についての主張ではなく、\textbf{持ち上げ全体のノルム}（類の上の和の内積）についての等式である。一本の核の「下からの評価」にあたるものは無い。
 \item ④ は L0 の形（テイラー係数一つ）だが、次数の範囲と予測 $S_p$ に、最初からAlpöge の証明のデータ（素点の重さ $w$）が入っている。一般のヤング図形についての主張ではない。
-\item ② と ④ は、同じ一つの対象（主な組の持ち上げ $\widehat\varphi$）を、無限素点（$\|\widehat\varphi\|^2$ の共役の大きさ）と有限素点（試験形式との対 $\langle\Xi, \widehat\varphi\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
+\item ② と ④ は、同じ一つの対象（主な組の、正規化された組の持ち上げ）を、無限素点（ひねらないもののノルム $\|\widehat\varphi_1\|^2$ の、共役の大きさ）と有限素点（ひねったものと試験形式との対 $\langle\Xi, \widehat\varphi_\vartheta\rangle$ の付値）で測る。この点は ① と ③ の関係と同じである。ただし、上界のように「一本の核の評価を $m$ 本掛ける」形ではない。
 \item ② と ④ を、Alpöge の証明のデータ（主な組）に当てて高さの評価にする所は、\ref{ch:lower} 章にある（\ref{sec:mainpair}）。① と ③ をヤング図形 $c$ に当てる所が \ref{ch:rows} 章にあるのと、同じ切り方である。
 \end{itemize}
 
@@ -4186,7 +4186,7 @@ $F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)
 \leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:363}
 $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$z \ge 2$ のすべての組 $p = (\nu, z)$ について、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:pairlift}）は
 \[
-  \log\bigl|\sigma\bigl(\|\widehat\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau),\qquad \ell_\tau = c(\tau) - z
+  \log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau),\qquad \ell_\tau = c(\tau) - z
 \]
 を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
 \end{theorem}
@@ -4240,7 +4240,7 @@ $L$ 値は $k \ge 2$、つまりオイラー積が絶対収束する所でだけ
 \item \textbf{どのテータ関数か}：ヴェイユ表現の側（\ref{sec:thetas} の (A)）。階数 $1$ の空間から階数 $n$ の空間への $\mathrm{Hom}$ の上の、ブロックのデータ (A3) のテータ関数。持ち上げの値は、その jet の有限和。
 \item \textbf{(B) の使い方}：部品 2 のガロア共役の計算にだけ使う（関係 1）。② の依存の閉包には、① の第 4 段の jet のガロア共役（\lean{exists_isJetConjugation}）と CM の主定理が入り、辞書と正規形は入らない（依存を調べて確かめた。HTML の節「② の証明の構造」）。
 \item \textbf{① との違い}：① は、一つの核の一つの値について、ガウス積分で上から抑える。② は、持ち上げ全体のノルム（類の上の和の、内積）について、内積公式で値そのものを求める。一つ一つの jet の大きさの下界ではない。
-\item \textbf{jet と $L$ 値の結びつき}：左辺 $\|\widehat\varphi\|^2$ は jet の有限和の内積で、右辺は $L$ 値と階乗と周期。これが、下界で「体積の比を $L$ 値に直し、$L$ 値を jet の大きさと比べる」ことを可能にする（\ref{ch:lower} 章）。
+\item \textbf{jet と $L$ 値の結びつき}：左辺 $\|\widehat\varphi_1\|^2$ は jet の有限和の内積で、右辺は $L$ 値と階乗と周期。これが、下界で「体積の比を $L$ 値に直し、$L$ 値を jet の大きさと比べる」ことを可能にする（\ref{ch:lower} 章）。
 \end{itemize}
 
 \interp ① と ② を合わせると、短い行の長さ $\ell$ について、$\ell$ 階の jet の大きさの目安 $s_\infty(\ell)$ は、上からも（①）、持ち上げのノルムの形では下からも（②）正しい。主項 main の大きさの部分 $mk\sum_\tau s_\infty(w(\tau))$ が上界と下界で同じ値になって消えるのは、このためと読める（\ref{sec:assemble}）。
@@ -5679,7 +5679,7 @@ $\Lambda_j$ の比は、$k/2$ 個の主な組の $L$ 値の比の二乗と、分
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{組 $p = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組は重さ $c(\tau)$ を持ち、行の長さ $\ell_\tau = c(\tau) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。長い行（長さ $a$）は現れない。
-\item \textbf{正規化された組の持ち上げ $\widehat\varphi_\vartheta$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\vartheta$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\vartheta$ ごとに一つある。$\widehat\varphi_1$ はひねらないもの（$\vartheta = 1$）、$\widehat\varphi = \widehat\varphi_\vartheta$ はひねったものである。両側が定値なので、$\widehat\varphi_\vartheta$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
+\item \textbf{正規化された組の持ち上げ $\widehat\varphi_\vartheta$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\vartheta$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\vartheta$ ごとに一つある。$\widehat\varphi_1$ はひねらないもの（$\vartheta = 1$）、$\widehat\varphi_\vartheta$ はひねったものである。両側が定値なので、$\widehat\varphi_\vartheta$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
 \item \textbf{$L$ 値の比} $\mathrm{ratio}_p(\vartheta) = |L(z, (\nu\vartheta)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
 \end{itemize}
 
@@ -5702,23 +5702,23 @@ $\vartheta_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{$L$ 値は、持ち上げのノルムの二乗である}（Rallis の内積公式。\lean{ratio_eq_algPart_div}）：$n = 2z$ として
 \[
-  \mathrm{ratio}_p(\vartheta)^{-1} = N(Q)^{\,n-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi\|^2} .
+  \mathrm{ratio}_p(\vartheta)^{-1} = N(Q)^{\,n-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi_\vartheta\|^2} .
 \]
 $N(Q)$ は、ひねり $\vartheta$ のモジュラスのノルム（自然数）である。
-\item \textbf{$1/\|\widehat\varphi\|^2$ を、試験形式との対で書く}（線形代数の恒等式）：どのベクトル $\Xi$、$\Xi'$ についても、$\mathrm{pr}$ を直線 $\mathbb{C}\widehat\varphi$ への直交射影として
+\item \textbf{$1/\|\widehat\varphi_\vartheta\|^2$ を、試験形式との対で書く}（線形代数の恒等式）：どのベクトル $\Xi$、$\Xi'$ についても、$\mathrm{pr}$ を直線 $\mathbb{C}\widehat\varphi_\vartheta$ への直交射影として
 \[
-  \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \frac{\langle\Xi, \widehat\varphi\rangle\,\langle\widehat\varphi, \Xi'\rangle}{\|\widehat\varphi\|^2},
+  \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \frac{\langle\Xi, \widehat\varphi_\vartheta\rangle\,\langle\widehat\varphi_\vartheta, \Xi'\rangle}{\|\widehat\varphi_\vartheta\|^2},
   \qquad\text{つまり}\qquad
-  \frac{1}{\|\widehat\varphi\|^2} = \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \widehat\varphi\rangle\,\langle\widehat\varphi, \Xi'\rangle} .
+  \frac{1}{\|\widehat\varphi_\vartheta\|^2} = \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \widehat\varphi_\vartheta\rangle\,\langle\widehat\varphi_\vartheta, \Xi'\rangle} .
 \]
-$\|\widehat\varphi\|^2$ そのものの $\iota$ 進の大きさは直接は分からないので、$\iota$ で整な保型形式 $\Xi$、$\Xi'$（\textbf{試験形式}。$\iota$ と、その複素共役のためのもの）との対に置き換える。
+$\|\widehat\varphi_\vartheta\|^2$ そのものの $\iota$ 進の大きさは直接は分からないので、$\iota$ で整な保型形式 $\Xi$、$\Xi'$（\textbf{試験形式}。$\iota$ と、その複素共役のためのもの）との対に置き換える。
 \end{enumerate}
 二つを合わせ、あとで使う数 $\rho$ を $\rho^{-2}\cdot\rho^2 = 1$ の形で挟むと
 \[
   \mathrm{ratio}_p(\vartheta)^{-1}
-  = N(Q)^{\,n-1}\cdot\underbrace{\|\widehat\varphi_1\|^2}_{(1)}\cdot\underbrace{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{(2)}\cdot\underbrace{\rho^{-2}}_{(3)}\cdot\underbrace{\frac{\rho^2}{\langle\Xi, \widehat\varphi\rangle\langle\widehat\varphi, \Xi'\rangle}}_{(4)} .
+  = N(Q)^{\,n-1}\cdot\underbrace{\|\widehat\varphi_1\|^2}_{(1)}\cdot\underbrace{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{(2)}\cdot\underbrace{\rho^{-2}}_{(3)}\cdot\underbrace{\frac{\rho^2}{\langle\Xi, \widehat\varphi_\vartheta\rangle\langle\widehat\varphi_\vartheta, \Xi'\rangle}}_{(4)} .
 \]
-$\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ 値の比 $\mathrm{ratio}_{q_2}(\vartheta)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q)^{n-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
+$\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ 値の比 $\mathrm{ratio}_{q_2}(\vartheta)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi_\vartheta\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q)^{n-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
 
 \begin{center}
 \small
@@ -5729,7 +5729,7 @@ $\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ �
 (1) $\|\widehat\varphi_1\|^2$ & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & $A_q/\|\widehat\varphi_1\|^2$ & ひねらない、正規化された組の持ち上げは\textbf{大きい}（②）。定理~\ref{br:thm:norm} \\
 (2) $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$ & $\mathrm{budget}$ & $1$ & 射影の分母が小さい。合同が少ない（良いひねり） \\
 (3) $\rho^{-2}$ & $2x_1$ & （良いひねりの条件） & 分岐した組の比が小さい（良いひねり） \\
-(4) $\rho^2/(\langle\Xi, \widehat\varphi\rangle\langle\widehat\varphi, \Xi'\rangle)$ & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $c_0\bar c_0$ & 対は、予測\textbf{より多くは割り切れない}（④）。定理~\ref{br:thm:test} \\
+(4) $\rho^2/(\langle\Xi, \widehat\varphi_\vartheta\rangle\langle\widehat\varphi_\vartheta, \Xi'\rangle)$ & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $c_0\bar c_0$ & 対は、予測\textbf{より多くは割り切れない}（④）。定理~\ref{br:thm:test} \\
 \midrule
 和 & $6\cdot\mathrm{budget} - \mathrm{dir}$ & & \\
 \bottomrule
@@ -5737,7 +5737,7 @@ $\rho$ は、別の組 $q_2$（空の行を持つ、分岐した組）の $L$ �
 \end{center}
 （和が合うのは、$2x_1 \le 2\cdot\mathrm{budget}$ として。）
 
-(2) は、射影 $\mathrm{pr}$ の分母（$\widehat\varphi$ の直線と、その直交補空間の間の合同）が、すべての素数にわたって足しても $\mathrm{budget}$ 以下であること。(3) は、分岐した組の比 $\rho$ の逆数の高さが $x_1$ 以下であること。どちらも、良いひねりの族の定義に入っている条件で、そういう族が在ることが \ref{sec:goodtwists} の主張である。
+(2) は、射影 $\mathrm{pr}$ の分母（$\widehat\varphi_\vartheta$ の直線と、その直交補空間の間の合同）が、すべての素数にわたって足しても $\mathrm{budget}$ 以下であること。(3) は、分岐した組の比 $\rho$ の逆数の高さが $x_1$ 以下であること。どちらも、良いひねりの族の定義に入っている条件で、そういう族が在ることが \ref{sec:goodtwists} の主張である。
 (1) は \ref{sec:CtoE2} の定理~\ref{br:thm:norm}、(4) は \ref{sec:CtoE4} の定理~\ref{br:thm:test} である。道は、ここで ② と ④ に分かれる。
 
 \subsubsection{数え方：主項 main になるまで}
@@ -5830,7 +5830,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 
 \textbf{補題~\ref{lem:mainpair} での使われ方。}定理を、$\iota$ と、その複素共役について使って掛けると、
 \[
-  v_\iota\Bigl(c_0\bar c_0\cdot\frac{\rho^2}{\langle\Xi, \widehat\varphi\rangle\langle\widehat\varphi, \Xi'\rangle}\Bigr) \ge -2S_l .
+  v_\iota\Bigl(c_0\bar c_0\cdot\frac{\rho^2}{\langle\Xi, \widehat\varphi_\vartheta\rangle\langle\widehat\varphi_\vartheta, \Xi'\rangle}\Bigr) \ge -2S_l .
 \]
 掛ける数を $H = c_0\bar c_0$ とすれば、無限素点の側は $2\cdot\mathrm{budget}$ 以下、有限素点の側は $\sum_l 2S_l\log l \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ で、四つの因子の表の (4) の高さになる。
 
@@ -5843,7 +5843,7 @@ $1 \le j \le m$、$p = (\nu, z)$ を $j$ 本目の持ち上げの主な組、$q_
 \item $c_0$ の残りの因子 $A_{q_2}$、$L$ は、空の行を持つ組の値である。その大きさの上界が ① を使う（\ref{sec:CtoE1} の一つ目の道）。つまり、\textbf{④ を使う定理が、同時に ① への道の上にもある。}
 \end{itemize}
 
-② と ④ は、同じ対象を二つの側から測る。因子 (1) は、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$ のノルムを、無限素点で測る（②）。因子 (4) は、ひねった持ち上げ $\widehat\varphi$ と試験形式の対を、有限素点で測る（④）。上界で、同じ合成持ち上げを ① が無限素点で、③ が有限素点で測るのと、同じ形である。違いは、上界では「大きさは高々、付値は少なくとも」、下界では「大きさは少なくとも、付値は高々」と、向きが逆なことである。
+② と ④ は、同じ対象を二つの側から測る。因子 (1) は、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$ のノルムを、無限素点で測る（②）。因子 (4) は、ひねった持ち上げ $\widehat\varphi_\vartheta$ と試験形式の対を、有限素点で測る（④）。上界で、同じ合成持ち上げを ① が無限素点で、③ が有限素点で測るのと、同じ形である。違いは、上界では「大きさは高々、付値は少なくとも」、下界では「大きさは少なくとも、付値は高々」と、向きが逆なことである。
 
 \subsection{① に特有の部分：二つの道}\label{sec:CtoE1}\label{sec:lbparts}
 
