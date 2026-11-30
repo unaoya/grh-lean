@@ -2628,20 +2628,25 @@ $\alpha$、$\beta$ を $[U(1)]$ の指標、$f \in \mathcal{S}(\mathrm{Hom}(W, V
 \end{align*}
 を\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y : U(V)(\mathbb{A}) \to \mathbb{C}$ について、関数
 \begin{align*}
-  \Theta^{W,V}_{\beta,\alpha}(f;\, y) &: U(W)(\mathbb{A}) \to \mathbb{C}, \\
-  \Theta^{W,V}_{\beta,\alpha}(f;\, y)(g) &= \int_{[U(V)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y(h)\,dh
+  \Theta^{V \to W}_{\beta,\alpha}(f;\, y) &: U(W)(\mathbb{A}) \to \mathbb{C}, \\
+  \Theta^{V \to W}_{\beta,\alpha}(f;\, y)(g) &= \int_{[U(V)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y(h)\,dh
 \end{align*}
-を、$y$ の（$V$ から $W$ への）\textbf{持ち上げ}という。
+を、$y$ の、$V$ から $W$ への\textbf{持ち上げ}という。逆向きも、同じ核で定める：$[U(W)]$ の上の関数 $y' : U(W)(\mathbb{A}) \to \mathbb{C}$ について
+\begin{align*}
+  \Theta^{W \to V}_{\beta,\alpha}(f;\, y') &: U(V)(\mathbb{A}) \to \mathbb{C}, \\
+  \Theta^{W \to V}_{\beta,\alpha}(f;\, y')(h) &= \int_{[U(W)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y'(g)\,dg
+\end{align*}
+を、$y'$ の、$W$ から $V$ への持ち上げという。矢印の元の側の群で積分する。核の上つきの順（$W, V$）は、$\mathrm{Hom}(W, V)$ の向きで、持ち上げの向きとは関係ない。
 \begin{itemize}[leftmargin=*]
 \item $y$ が保型形式のとき、\textbf{保型形式の持ち上げ}という。
-\item $y = 1$（定数関数）のとき、\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\beta,\alpha}(f) = \Theta^{W,V}_{\beta,\alpha}(f;\, 1) : U(W)(\mathbb{A}) \to \mathbb{C}$ と書く。
+\item $y = 1$（定数関数）のとき、\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\beta,\alpha}(f) = \Theta^{V \to W}_{\beta,\alpha}(f;\, 1) : U(W)(\mathbb{A}) \to \mathbb{C}$ と書く。
 \end{itemize}
 \end{definition}
 
 \textbf{「指標の持ち上げ」の指標は、どこにあるか。}$y = 1$ とした式には、持ち上げる相手が見えない。相手は、核の中の $\beta$ である。指標を核の外に出すと
 \begin{align*}
   I^{W,V}_{\beta,\alpha}(f)(g) &= \alpha(\det g)^{-1}\int_{[U(V)]}\theta\bigl(\omega(g, h)\,f\bigr)\,\beta(\det h)\,dh \\
-  &= \alpha(\det g)^{-1}\cdot\Theta^{W,V}_{1,1}\bigl(f;\ \beta\circ\det\bigr)(g)
+  &= \alpha(\det g)^{-1}\cdot\Theta^{V \to W}_{1,1}\bigl(f;\ \beta\circ\det\bigr)(g)
 \end{align*}
 である。つまり、
 \begin{itemize}[leftmargin=*]
@@ -2653,7 +2658,7 @@ $\alpha$、$\beta$ を $[U(1)]$ の指標、$f \in \mathcal{S}(\mathrm{Hom}(W, V
 
 \textbf{記号についての注。}
 \begin{itemize}[leftmargin=*]
-\item \textbf{二つの空間の順。}上つきの $W, V$ の順は、$\mathrm{Hom}(W, V)$ の向き（$W$ が源、$V$ が行き先）である。核は二つの群の上の関数なので、どちらの群で積分してもよい。$[U(W)]$ の方で積分すると、$U(V)(\mathbb{A})$ の上の関数（$W$ から $V$ への持ち上げ）になる。Lean では、保型形式の持ち上げ \lean{Space.lift} は一つ目の空間の群で積分し、指標の持ち上げ \lean{thetaIntegral} は二つ目の空間の群で積分する、という形で書いてある。この章の大きい側は組 $(W, V)$、小さい側は組 $(V', W)$ で、共通の空間 $W$ が入る場所が違う（定義~\ref{def:ex-LS}）。
+\item \textbf{二つの空間の順。}上つきの $W, V$ の順は、$\mathrm{Hom}(W, V)$ の向き（$W$ が源、$V$ が行き先）である。核は二つの群の上の関数なので、どちらの群で積分してもよい（$\Theta^{V \to W}$ と $\Theta^{W \to V}$）。Lean では、一つ目の空間の群で積分するものが \lean{Space.lift}、\lean{pairLift}（ここでの $\Theta^{W \to V}$）、二つ目の空間の群で積分するものが \lean{pairTransposedLift}（$\Theta^{V \to W}$）で、指標の持ち上げ \lean{thetaIntegral} は、二つ目の群で積分する。この章の大きい側は組 $(W, V)$、小さい側は組 $(V', W)$ で、共通の空間 $W$ が入る場所が違う（定義~\ref{def:ex-LS}）。
 \item \textbf{二つの指標は、掛かる群で区別する。}下つきの一つ目 $\beta$ は、二つ目の群 $U(V)$ の元 $h$ に掛かる。二つ目 $\alpha$ は、一つ目の群 $U(W)$ の元 $g$ に、逆で掛かる（Lean の \lean{pairTheta} の引数の順。Lean の注釈は、二つを「作用をひねる指標」と呼ぶ）。$U(V)$ の元に掛かる $\beta$ の標準の値は、相手の空間 $W$ から決まる：$\upsilon$ の、$W$ の負の符号の数のべき（\lean{stdChar}）で、交換の恒等式では $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$ である。これは、双対対のヴェイユ表現の分裂の、ふつうの形である。
 \item \textbf{$L$ 値が出る所には、どれも指標の持ち上げがある。}
 \begin{center}
@@ -2712,14 +2717,16 @@ $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂�
 \leanhead{\lean{AreMatched}、\lean{invLastRows}、\lean{firstCols}、\lean{areMatched_stdRowDatum_stdColDatum}}{Lib/General/LinearAlgebra/PartnerAlgebra.lean:76、Lib/General/LinearAlgebra/PartnerAlgebra.lean:68、Lib/General/LinearAlgebra/PartnerAlgebra.lean:72、Lib/SiegelWeil/Tower/LineGaussSums.lean:136}
 $a$、$b$ を自然数、$n = a + b$ とし、$R$ を可換環、$\chi : R \to \mathbb{C}$ を $R$ の乗法の指標とする。二つの関数
 \[
-  \Phi : \{R \text{ の成分の } a \times n \text{ 行列}\} \to \mathbb{C},\qquad
-  \Psi : \{R \text{ の成分の } n \times b \text{ 行列}\} \to \mathbb{C}
+  \Phi : M_{a \times n}(R) \to \mathbb{C},\qquad
+  \Psi : M_{n \times b}(R) \to \mathbb{C}
 \]
 を考える。可逆な $n \times n$ 行列 $k \in GL_n(R)$ から、二つの行列を取り出す：
 \[
-  k_{\mathrm{col}} = (k \text{ の最初の } b \text{ 列}) \quad (n \times b \text{ 行列}),\qquad
-  k^{\mathrm{row}} = (k^{-1} \text{ の最後の } a \text{ 行}) \quad (a \times n \text{ 行列}).
+  k = \begin{pmatrix} k_{\mathrm{col}} & * \end{pmatrix},\qquad
+  k^{-1} = \begin{pmatrix} * \\ k^{\mathrm{row}} \end{pmatrix},\qquad
+  k_{\mathrm{col}} \in M_{n \times b}(R),\quad k^{\mathrm{row}} \in M_{a \times n}(R)
 \]
+（$k_{\mathrm{col}}$ は $k$ の最初の $b$ 列、$k^{\mathrm{row}}$ は $k^{-1}$ の最後の $a$ 行）。
 $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の三つが成り立つことである。
 \begin{enumerate}[label=(\arabic*)]
 \item $\Phi(x) \ne 0$ なら、ある $k \in GL_n(R)$ について $x = k^{\mathrm{row}}$。
@@ -2759,7 +2766,8 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 \]
 を満たし、$W$ の負の符号の数 $q$ が、$V$ と $V'$ の負の符号の数の和に等しい。
 \item \textbf{重さの範囲}：整数の組 $\mu = (\mu_\tau)$ が、すべての無限素点 $\tau$ で $2q + 2 \le \dim W \le 2\mu_\tau + 2q$ を満たす（\lean{ExchangeRange}）。
-\item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。核の指標は三つある（定義~\ref{def:ex-kernel}）。相手の群（$U(V)$、$U(V')$）の元に掛かる指標は、両側で同じ $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$U(W)$ の元に掛かる指標は、大きい側が $\alpha$、小さい側が $\alpha'$ で、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu \text{ の底変換})^{-1}$ を満たす。
+\item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。核の指標は三つある（定義~\ref{def:ex-kernel}）。相手の群（$U(V)$、$U(V')$）の元に掛かる指標は、両側で同じ $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$U(W)$ の元に掛かる指標は、大きい側が $\alpha$、小さい側が $\alpha'$ で、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu^{E})^{-1}$ を満たす（$\nu^{E}(x) = \nu(x/\bar x)$ は、$\nu$ の底変換。定義~\ref{def:Lvalue}）。
+\item \textbf{素点の集合}：$S_{\mathfrak{m}}$ を、$\mathfrak{m}$ を割る $E$ の有限素点の集合とする。
 \item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$a = \dim V$、$b = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
 \end{itemize}
 
@@ -2788,7 +2796,7 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、小さい側の持ち上げの定数倍で、その比の絶対値の二乗は、$K$ と $L$ 値の積である：$0$ でない複素数 $c$ があって、設定 (E) のすべての $\alpha$、$\alpha'$ と、対応するすべての $\Phi$、$\Psi$ について
 \begin{align*}
   \mathcal{L}_x(\Phi) &= c\cdot\mathcal{S}_v(\Psi), \\
-  |c|^2 &= K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e) = K\cdot\Bigl(\prod_{w \mid \mathfrak{m}} q_w\Bigr)^{e^2}\prod_{z=1}^{e}\bigl|L^S(z, \nu)\bigr|^2 .
+  |c|^2 &= K\cdot L_*(S_{\mathfrak{m}}, \nu, e) = K\cdot\Bigl(\prod_{w \mid \mathfrak{m}} q_w\Bigr)^{e^2}\prod_{z=1}^{e}\bigl|L^S(z, \nu)\bigr|^2 .
 \end{align*}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
@@ -2844,7 +2852,7 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 \end{center}
 無限素点のベクトルは、空間と一緒に動く：頂上で作り、平面を除くたびに、大きい側は錐の積分、小さい側は $0$ での切り口に取り替える（下の「$x$ の作り方」）。段 4（頂上の周期の大きさ）は、この流れとは別の枝で、出発点の $c$ に入っている数 $I_0$ の大きさを調べる。等式そのものは動かさない。$L$ 値は、二か所から入る：平面を除くたびに出る $\gamma$（テイトの積分）と、頂上の周期 $I_0$ である。「頂上で、大きい側が直和だから計算できる」という説明は、$c$ を置く補題の証明の中の注釈と、周期の恒等式の定義の注釈による。内側の積分の計算は読んでいない。
 
-\textbf{$x$ の作り方}（\lean{exists_rowColExchangeIdentity_of_even_rank} の証明の骨組みによる）。フォック空間 $\mathcal{F}(W, V)$ は、$W$ と $V$ の符号だけで決まる（Lean の \lean{PairFock}）。$W^+ = W \oplus (\text{双曲平面})$ のとき、$\mathcal{F}(W^+, V')$ のベクトルは、等方的な方向の変数 $\xi$ について、$\mathcal{F}(W, V')$ に値を取る関数として読める（混合模型）。その $\xi$ での値を\textbf{切り口}という（\lean{realSlice}）。小さい側のベクトル $y \in \mathcal{F}(W, V')$ から、塔 $W \subset W_0 = H \oplus W \subset X = W_0 \oplus H^{\dim V'}$ を使って、次の順に作る。
+\textbf{$x$ の作り方}（\lean{exists_rowColExchangeIdentity_of_even_rank} の証明の骨組みによる）。フォック空間 $\mathcal{F}(W, V)$ は、$W$ と $V$ の符号だけで決まる（Lean の \lean{PairFock}）。$H$ を双曲平面とし、$W^+ = W \oplus H$ とすると、$\mathcal{F}(W^+, V')$ のベクトルは、等方的な方向の変数 $\xi$ について、$\mathcal{F}(W, V')$ に値を取る関数として読める（混合模型）。その $\xi$ での値を\textbf{切り口}という（\lean{realSlice}）。小さい側のベクトル $y \in \mathcal{F}(W, V')$ から、塔 $W \subset W_0 = H \oplus W \subset X = W_0 \oplus H^{\dim V'}$ を使って、次の順に作る。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{上げる。}$y$ を、$W_0$ の上のベクトル $w$ に上げる。切り口が「隆起関数 $\times$ $y$」で、$0$ での切り口が $y$ になるもの（\lean{realZeroSection}。式で定義してある）。
 \item \textbf{頂上。}頂上 $X$ で、大きい側のベクトルと、小さい側のベクトル（$0$ での切り口が $w$）を作る（段 1）。切り口は隆起関数で、大きい側は、枠を滑らかに動かすユニタリ行列の族でひねる（滑らかな、局所のヴィットの定理。\lean{exists_contDiff_witt}）。隆起関数と行列の族は「あって」で取る。
@@ -2882,14 +2890,14 @@ $c$ は、三つの式で同じ $c$（大きさは $K\,L_*(e)$）である。$\k
 \leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}、\lean{Exchange.SquareLaw}}{New/Determinant/Exchange/OneSquare.lean:934、New/Determinant/Exchange/OneSquare.lean:1038、New/Determinant/Exchange/OneSquare.lean:758、New/Determinant/Exchange/SquareLaw.lean:57}
 設定 (E) で、$W = W_1 \oplus W_2$ とする。多項式 $P_1$、$P_2$（組 $(W_1, V)$、$(W_2, V)$ の無限素点のデータ）と、$P'_1$、$P'_2$（組 $(V', W_1)$、$(V', W_2)$ の）が、$W_1$、$W_2$、$V$、$V'$ の上の保型形式の型を、互いに移すとする（\lean{IsPairEdge}。条件の全体が \lean{IsSquare}）。$W_1$ の上の形式を $W_2$ の上の形式へ送る作用素を、二つ置く。
 \begin{align*}
-  \Theta(x_0) &= \bigl(V \to W_2 \text{ の持ち上げ}\bigr)\circ\bigl(W_1 \to V \text{ の持ち上げ}\bigr), \\
-  \Theta'(y_0) &= \bigl(V' \to W_2 \text{ の持ち上げ}\bigr)\circ\bigl(W_1 \to V' \text{ の持ち上げ}\bigr).
+  \Theta(x_0)\,f_1 &= \Theta^{V \to W_2}\Bigl(P_2 \otimes \delta_{x_0^{(2)}};\ \Theta^{W_1 \to V}\bigl(P_1 \otimes \delta_{x_0^{(1)}};\ f_1\bigr)\Bigr), \\
+  \Theta'(y_0)\,f_1 &= \Theta^{V' \to W_2}\Bigl(P'_2 \otimes \delta_{y_0^{(2)}};\ \Theta^{W_1 \to V'}\bigl(P'_1 \otimes \delta_{y_0^{(1)}};\ f_1\bigr)\Bigr).
 \end{align*}
-$\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\delta_{x_0}$ の二つの列の塊である。$\Theta'(y_0)$ のデータは、$P'_1$、$P'_2$ と、$\delta_{y_0}$ の二つの行の塊である。
+ここで、$f_1$ は $W_1$ の上の形式、$\Theta^{A \to B}$ は定義~\ref{def:ex-kernel} の持ち上げ（大きい側は組 $(W_i, V)$ の核、小さい側は組 $(V', W_i)$ の核。核の指標は、辺ごとに決まったもので、ここでは省く）。$x_0 = \begin{pmatrix} x_0^{(1)} & x_0^{(2)} \end{pmatrix}$ は、$x_0 \in M_{\dim V \times \dim W}(O_E/\mathfrak{m})$ を、列で $W_1$ の分と $W_2$ の分に切ったもの、$y_0 = \begin{pmatrix} y_0^{(1)} \\ y_0^{(2)} \end{pmatrix}$ は、$y_0 \in M_{\dim W \times \dim V'}(O_E/\mathfrak{m})$ を、行で切ったものである。$\delta_u$ は、行列 $u$ の所だけで $1$ になる関数。
 このとき、正の実数 $K$、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、複素数 $\kappa$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{$\kappa$ は、$x$ と多項式のベクトルの比である}：$W_1$、$W_2$ の上の形式 $f_1$、$f_2$ について、$x$ をデータに入れた積分は、$\int f_2\cdot\Theta(x_0)f_1$ の $\kappa$ 倍である。
-\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、対応するすべての $\Phi$、$\Psi$ について
+\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(S_{\mathfrak{m}}, \nu, e)$、かつ、対応するすべての $\Phi$、$\Psi$ について
 \[
   \kappa\cdot\sum_{x_0}\Phi(x_0)\,\Theta(x_0) \;=\; c\cdot\sum_{y_0}\Psi(y_0)\,\Theta'(y_0) .
 \]
@@ -2908,7 +2916,7 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 このとき、正の実数 $K$、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、複素数 $\kappa'$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{$\kappa'$ は、$x$ と多項式のベクトルの比である}：$\kappa'$ は、$x$ の（重さをつけた）円周の上の平均と、標準の枠の多項式のベクトルを比べる数である（主張の中に、その式がある）。
-\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、すべての枠 $\eta$ と、対応するすべての $\Phi$、$\Psi$ について
+\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(S_{\mathfrak{m}}, \nu, e)$、かつ、すべての枠 $\eta$ と、対応するすべての $\Phi$、$\Psi$ について
 \[
   \kappa'\cdot\mathcal{L}_{P_\eta}(\Phi) \;=\; c\cdot\mathcal{S}_{P'_\eta}(\Psi),
   \qquad
@@ -2943,18 +2951,17 @@ $a$、$b$ を自然数、$n = a + b$、$R$ を可換環、$\chi$ を $R$ の乗�
 \item \textbf{出口 1 が渡すもの。}ひねり $\vartheta$ ごとに、数 $c$（$|c|^2 = C\cdot L_*(t)$。$t$ は塊の長さ）と、共通の数 $\kappa$。四角形の二つの道（持ち上げてから降下、降下してから持ち上げ）の値を、行列の点 $\xi$、$\eta$ ごとに並べた関数 $A(\xi)$、$B(\eta)$ について、対応するすべての組 $(f', g')$ で $\sum g'\,B = (\kappa/c)\sum f'\,A$（\lean{SquareLaw}。\lean{exists_squareLaw_triangleTransposedLift}）。
 \item \textbf{使う側が入れるもの。}$f$ として、一点 $w$ だけで $1$ になる関数 $\delta_w$ を取り、ブロックの行列式の組を入れる。和が一点に潰れて、$A$ と $B$ の値の間の、点ごとの等式になる（\lean{SquareLaw.card_mul_apply_fromRows_eq}）。
 \item \textbf{足し合わせる。}点ごとの等式を、任意の関数 $\Psi$ を重みにして足すと、
-\begin{align*}
-  &(\text{データ } \Psi \text{ での降下})\ \text{の後に、持ち上げ} \\
-  &\qquad=\; \beta(\vartheta)^{-1}\cdot\bigl(\text{持ち上げの後に、データ } \mathrm{nextDatum}\,\Psi \text{ での降下}\bigr)
-\end{align*}
-となる（群の位数の因子を除いて。\lean{SquareLaw.sum_eq_nextDatum}、\lean{exists_triangleLift_triangleTransposedLift_comm}）。$\mathrm{nextDatum}\,\Psi$ は、$\Psi$ から式で決まる、次の段のデータである（\lean{nextDatum}）。
+\[
+  N_n\cdot u\circ d_{\Psi} \;=\; \overline{\beta(\vartheta)}^{\,-1}\,N_{n+2}\cdot d_{\mathrm{nextDatum}\,\Psi}\circ u
+\]
+となる（\lean{SquareLaw.sum_eq_nextDatum}、\lean{exists_triangleLift_triangleTransposedLift_comm}）。$u$ は三角形の持ち上げ（\lean{triangleLift}）、$d_{\Psi}$ は、データ $\Psi$ での降下（\lean{triangleTransposedLift}）、$N_n$ は、法 $\mathfrak{m}$ での一般線形群の位数（\lean{triangleGLCard}）である。左辺と右辺の $u$、$d$ は、四角形の別の辺のものである。$\mathrm{nextDatum}\,\Psi$ は、$\Psi$ から式で決まる、次の段のデータである（\lean{nextDatum}）。
 \end{enumerate}
 結果は、\textbf{任意のデータ $\Psi$ についての、四角形の可換性}である。対応する組という条件は、ここで消える。残るのは定数 $\beta(\vartheta)$ で、$|\beta|^2$ は、（定数）$\times$（ひねりの法のノルムのべき）$\times$（$L$ 値の比 $\rho$ の二乗）である（\lean{HasAbsUpToNormPower}）。$c$ の大きさが $L_*(t)$ なので、ひねった場合とひねらない場合を比べると、$L$ 値の比が出る。これが、鎖のノルムの定数の $\rho_{ij}$ である（定理~\ref{thm:chainnorm}、\ref{thm:triangle}）。
 
 \textbf{出口 2 を使う側（比較の作用素）。}
 \begin{enumerate}[leftmargin=*]
 \item \textbf{使う側が入れるもの。}$W = E^b \oplus W'$ と分け、$f$ として、右からの $GL_b$ の作用で不変な関数 $\Psi'$ を取って、ブロックの行列式の組を入れる（\src{New/OneLift/ComparisonOperator/OneExchange.lean}）。
-\item \textbf{出てくるもの。}$c\cdot(\text{核の類の和})$ が、「組 $(V', E^b)$ の核で、関数が $\chi\circ\det$ のもの」と「組 $(V', W')$ の核で、関数が $\Psi'$ のもの」の積の、$[U(V')]$ の上の積分に等しい。指標 $\chi$（ひねり）が、階数の等しい組 $(V', E^b)$ の核に閉じ込められ、$\Psi'$ の側には、指標が残らない。
+\item \textbf{出てくるもの。}核の類の和の $c$ 倍が、「組 $(V', E^b)$ の核で、関数が $\chi\circ\det$ のもの」と「組 $(V', W')$ の核で、関数が $\Psi'$ のもの」の積の、$[U(V')]$ の上の積分に等しい。指標 $\chi$（ひねり）が、階数の等しい組 $(V', E^b)$ の核に閉じ込められ、$\Psi'$ の側には、指標が残らない。
 \item \textbf{三回繰り返す。}ひねりが一つの数 $c'_\vartheta$ にまとまり、その大きさが、$L$ 値の積 $\Gamma_j$ になる（\ref{sec:steptoL} の (3)）。
 \end{enumerate}
 
@@ -3000,13 +3007,12 @@ Lean は、段の主張を、二つの述語で書く。\lean{StandardExchangeAt
 
 \begin{theorem}[段 1：塔の頂上]\label{thm:ex-s1}
 \leanhead{\lean{Exchange.exists_rowColExchangeIdentity_sum}、\lean{Exchange.rowColExchangeIdentity_of_periods}}{New/Determinant/Exchange/RealVectors.lean:966、New/Determinant/Exchange/LargeTriple.lean:1163}
-$W_1$ を次元が偶数の空間、$V'$ を空間とし、
+$W_1$ を次元が偶数の空間、$V'$ を空間、$H$ を双曲平面とし、
 \[
-  X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})\quad\text{（共通の空間）},\qquad
-  V = V' \oplus W_1\quad\text{（大きい側）},\qquad
-  V'\quad\text{（小さい側）}
+  X = W_1 \oplus H^{\oplus\dim V'},\qquad
+  V = V' \oplus W_1
 \]
-とする（$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}_{\mathrm{Sch}}(W_1, V')$、$v_1 \in \mathcal{F}_{\mathrm{Sch}}(W_1, W_1)$ とする。このとき、正の実数 $K_0$ と、$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$（$y$ の $0$ での切り口が $v$）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
+とする（$X$ が共通の空間、$V$ が大きい側、$V'$ が小さい側。$H^{\oplus k}$ は、双曲平面 $k$ 枚の直和。$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}_{\mathrm{Sch}}(W_1, V')$、$v_1 \in \mathcal{F}_{\mathrm{Sch}}(W_1, W_1)$ とする。このとき、正の実数 $K_0$ と、$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$（$y$ の $0$ での切り口が $v$）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
 \begin{align*}
   \mathcal{L}^\circ_x(\Phi_z) &= c\cdot\mathcal{S}^\circ_y(\Psi_z), \\
   |c|^2 &= K_0^2\cdot\bigl|I_0^{W_1}(\nu; v_1)\bigr|^2 .
@@ -3021,7 +3027,7 @@ $W_1$ を次元が偶数の空間、$V'$ を空間とし、
 交換の係数 $c$ は、次の定理で、初めて現れる。
 \begin{theorem}[段 1 の中：係数 $c$ が生まれる所。フーリエ係数の比較]\label{thm:ex-s1c}
 \leanhead{\lean{Exchange.exists_centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{Exchange.IsPeriodIdentity}、\lean{Exchange.exists_standardExchangeAt_of_periodIdentity}}{New/Determinant/Exchange/LargeTriple.lean:1009、New/Determinant/Exchange/LargeTriple.lean:772、New/Determinant/Exchange/LargeTriple.lean:1104}
-$X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$ とし、$\rho : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
+$H$ を双曲平面とし、$X = W_1 \oplus H^{\oplus\dim V'}$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$ とし、$\rho : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
 
 このとき、正の実数 $K_0$ があって、すべての指標 $\nu$ と複素数 $I_0$ について、次が成り立つ。$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\rho$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）なら、複素数 $c$ があって
 \begin{enumerate}[label=(\alph*)]
@@ -3079,7 +3085,7 @@ $H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の
 \begin{itemize}[leftmargin=*]
 \item (ii) は、両辺の、等方的な直線に沿った定数項を比べて出る。大きい側 $\mathcal{L}^\circ_{x^+}(\Phi_z)$ の定数項は、$\gamma\cdot\mathcal{L}^\circ_{x}(\Phi_z)$ で、小さい側の定数項は、$\kappa_0\cdot\mathcal{S}^\circ_{y}(\Psi_z)$ である。$\gamma$ がテイトの積分で、$L$ 値が一個出る（\ref{sec:ex-plane}）。
 \item (iii) は、(i) と (ii) から出る。Lean は、分母の変わり方 $D \mapsto D\cdot P_H/|\kappa_0|^2$ として述べる（\lean{removePlaneVector_spec}）。
-\item どの高さでも、係数の大きさは「（$\nu$ によらない正の数）$\times$ $L_*(\text{その高さの指数})$」の形を保つ。
+\item どの高さでも、係数の大きさは「$M\cdot L_*(e')$」（$M$ は $\nu$ によらない正の数、$e'$ はその高さの指数）の形を保つ。
 \end{itemize}
 
 \begin{theorem}[段 2$'$：消滅を下ろす]\label{thm:ex-s2v}
@@ -3118,9 +3124,9 @@ $P$ は、段 4 の定数である：ある $z \in \mathcal{F}_{\mathrm{Sch}}(H 
 主定理（定理~\ref{thm:exchange}）は、$K = P/D$ と置き、核の指標を、一般の $\alpha$、$\alpha'$ に移したものである。主定理の定数は
 \[
   K \;=\; \frac{P}{D},\qquad
-  D = K_0^{-2}\cdot\prod_{\text{除いた平面}}\frac{P_H}{|\kappa_0|^2}
+  D = K_0^{-2}\cdot\prod_{i=1}^{p}\frac{P_{H,i}}{|\kappa_{0,i}|^2}
 \]
-である（$D$ の式は、段 1 と段 2 (iii) を合わせたもの。メインの読み）。
+である（$p$ は、除いた平面の枚数。$P_{H,i}$、$\kappa_{0,i}$ は、$i$ 枚目を除くときの段 2 の定数。$D$ の式は、段 1 と段 2 (iii) を合わせたもの。メインの読み）。
 
 \textbf{$c \ne 0$ の理由}は二つである：平面の因子 $\gamma \ne 0$（$L^S(z, \nu)$ は $z \ge 1$ で $0$ にならない）と、頂上の周期が $0$ でないこと（段 4）。使う側が要るのは、定数の値ではなく、$c \ne 0$ と、$|c|^2$ が（ひねりによらない正の数）$\times$（$L$ 値の積）であること、の二つである。
 
@@ -3140,16 +3146,16 @@ $P$ は、段 4 の定数である：ある $z \in \mathcal{F}_{\mathrm{Sch}}(H 
 \leanhead{\lean{planeConstantTerm_eq_thetaLarge_cone_of_test}、\lean{planeConstantTerm_eq_thetaLarge_dualCone_of_test}、\lean{Exchange.lSharp}}{Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:916、Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:941、Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:64}
 $e = \dim V - \dim W/2$（下の段の指数）とする。指標によらない正の実数 $C$ があって、穏やかな指標 $\nu$（分岐する素点の集合 $S$）のそれぞれに、複素数 $\gamma$ があって、
 \[
-  |\gamma| \;=\; C\cdot L^\sharp(|e| \text{ から決まる点}),\qquad
+  |\gamma| \;=\; C\cdot L^\sharp(z_e),\qquad z_e = \begin{cases} e + 1 & (e \ge 0) \\ -e & (e < 0) \end{cases},\qquad
   L^\sharp(z) = \bigl|L^S(z, \nu)\bigr|\prod_{w \in S} q_w^{\,z - 1/2},
 \]
 かつ、すべての $x^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ と、整な行列 $z$ について
 \[
-  \bigl(\mathcal{L}^\circ_{x^+}(\Phi_z) \text{ の、直線に沿った定数項}\bigr)
+  \mathrm{CT}\bigl(\mathcal{L}^\circ_{x^+}(\Phi_z)\bigr)
   \;=\; \gamma\cdot\mathcal{L}^\circ_{\mathrm{cone}(x^+)}(\Phi_z) .
 \]
 左辺の $\mathcal{L}^\circ$ は組 $(W^+, V^+)$ の、右辺は組 $(W, V)$ の持ち上げ（定義~\ref{def:ex-stagelifts}）で、$\Phi_z$ は標準の関数（定義~\ref{def:ex-standard}）、$\mathrm{cone}(x^+) \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ は錐の積分である。
-点は、$e = z \ge 0$ なら $z + 1$（\lean{cone}）、$e = -z - 1 < 0$ でも $z + 1$（\lean{dualCone}）である。どちらの場合も、$L$ の値は $1$ 以上の点でしか現れない。
+$\mathrm{CT}$ は、上の設定の、直線に沿った定数項（\lean{planeConstantTerm}）。$e \ge 0$ のときは錐の積分 \lean{cone}、$e < 0$ のときは \lean{dualCone} を使う。どちらの場合も、$L$ の値は $1$ 以上の点でしか現れない。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{漸化式との関係。}$L_*(z + 1) = L^\sharp(z + 1)^2\cdot L_*(z)$（\lean{lValueProd_succ}）。だから、$|\gamma|^2$ は、$L_*$ を一段進める因子である。平面を一枚除くと、$e$ が $1$ 減り、係数が $\gamma$ で割られるので、定数に $L$ 値が一個ずつ積もる。
