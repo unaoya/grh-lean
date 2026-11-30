@@ -908,7 +908,7 @@ $1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上
 下の鎖の四角形の定数（$L$ 値の比 $\rho_{ij}$）を番号付ける（\ref{ch:relations} 章、\ref{sec:ex-usage}）。
 
 \begin{definition}[組の持ち上げ、正規化された組の持ち上げ、$L$ 値の代数的な部分、分母の上界]\label{def:pairdata}
-\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.trivialLift}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{}
+\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.trivialLift}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLift.lean:221、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
 $p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{組の持ち上げ} $\varphi_{p,\vartheta}$：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$U(2z)$ の上の代数的保型形式で、重さは「行一本、長さ $\ell_\tau$」である（定義~\ref{def:pairrow}、\ref{def:onerow}）。
@@ -4213,18 +4213,32 @@ $\varphi'_1$ は、\textbf{共役な指標}（有限の点での値が $\sigma(\
 \end{enumerate}
 合わせると、$\log j!$ は 3 から、$j\log M$ は 1 から、$-j\log\Omega$ は 2 から出て、$s_\infty(j) = \log j! + j\log(M/\Omega)$ になる。
 
-部品 3 の中身は、Rallis の内積公式である。持ち上げのノルムの二乗は、六つの因子の積である（\lean{LValueData.inner_trivialLift_self_eq_L}、\src{CharacterLiftNorm.lean:551}）。階数を $n = 2k$（$k > 1$）として
+部品 3 の中身は、Rallis の内積公式である。
+\begin{theorem}[組の持ち上げについての、Rallis の内積公式：ノルムの二乗は、六つの因子の積]\label{thm:pairrallis}
+\leanhead{\lean{LValueData.inner_trivialLift_self_eq_L}、\lean{LValueData.trivialLift_eq_smul_thetaLift}、\lean{LValueData.inner_thetaLift_constForm_self}、\lean{hookNumber_eq_prod_factorial}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:537、New/OneLift/HeckeValues/CharacterLiftNorm.lean:163、New/OneLift/HeckeValues/CharacterLiftNorm.lean:439、New/OneLift/HeckeValues/CharacterLift.lean:428}
+$k \ge 2$ を整数、$n = 2k$ とする。持ち上げのデータ（\lean{LValueData}）として、選んだ素点の集合 $S_0$、ひねりの素点の集合 $Q$、無限素点ごとの行の長さ $\ell_\tau$、$[U(1)]$ の指標 $\mu$ で、重さが $-(\ell_\tau + k)$、穏やかな部分が $S_0 \cup Q$ の外で自明なものを取る。$\varphi$ を、このデータの組の持ち上げ（階数 $n$ の標準の定値空間の群 $U(n)$ の上の形式）とする。
 \[
-  \|\varphi_\vartheta\|^2 = C\cdot\prod_{w \in S_0}(q_w - 1)\cdot\mathrm{hook}\cdot\dim\cdot L(k)\cdot N(Q)^{n-1}.
+  C \;=\; \frac{\mathrm{vol}\,[U(n)]\cdot\mathrm{vol}\,[U(1)]}{\zeta_F(2k)}
 \]
-\begin{itemize}[leftmargin=*]
-\item $C$：二つの群の体積の積を、$\zeta_F(2k)$（$F$ は $E$ の最大の実部分体）で割ったもの。$0$ でない。
-\item $\mathrm{hook}$：重さの\textbf{フック数}（最高ウェイトの多項式の、フォック模型での自分自身との対）。一本の行だけの重さでは $\prod_\tau \ell_\tau!$（\lean{hookNumber_eq_prod_factorial}）。\textbf{$\log j!$ はここから来る。}
-\item $\dim$：値の空間（ワイル加群）の次元。
-\item $L(k)$：ヘッケ指標 $x \mapsto \nu(x/\bar x)^{-1}$ の $L$ 関数の、$s = k$ での値（選んだ素点とひねりの素点、その共役での因子を除く）。
-\item $N(Q)$：ひねりの素点のノルムの積（ひねり無しなら $1$）。
+と置く（$F$ は $E$ の最大の実部分体）。このとき、$C \ne 0$ で、
+\[
+  \|\varphi\|^2 \;=\; C\cdot\prod_{w \in S_0}(q_w - 1)\cdot\mathrm{hook}(\ell)\cdot\dim(\ell)\cdot L^{S_0 \cup Q}\bigl(k, \mu^{-1}\bigr)\cdot N(Q)^{\,n-1} .
+\]
+ここで
+\begin{itemize}[nosep]
+\item $\mathrm{hook}(\ell)$ は、重さ（各素点で、長さ $\ell_\tau$ の行一本）の\textbf{フック数}。行が一本なので、$\mathrm{hook}(\ell) = \prod_\tau\ell_\tau!$ である。
+\item $\dim(\ell)$ は、値の空間（ワイル加群）の次元。
+\item $L^{S_0 \cup Q}(k, \mu^{-1})$ は、ヘッケ指標 $x \mapsto \mu(x/\bar x)^{-1}$ の $L$ 関数の、$s = k$ での値。$S_0 \cup Q$ の素点と、その共役での因子を除く（定義~\ref{def:Lvalue}）。
+\item $N(Q)$ は、ひねりの素点のノルムの積（ひねり無しなら $1$）。
 \end{itemize}
-$L$ 値は $k \ge 2$、つまりオイラー積が絶対収束する所でだけ使う。そこではオイラー積の対数の絶対値が抑えられ（Lib \lean{eulerProd_ne_zero_and_abs_log_norm_le}）、それが有界な項 $r$ になる。関数等式や解析接続は、ここでは使わない。$r$ の上からの評価が空の行のときだけなのは、次元 $\dim$ の対数が、行が空でなければ有界でないから。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{組に当てると。}組 $p = (\nu, z)$ と穏やかな指標 $\vartheta$ から作ったデータでは、$k = z$、$\mu = \nu\vartheta$、$\varphi = \varphi_\vartheta$ である（定義~\ref{def:pairdata}）。だから、$\|\varphi_\vartheta\|^2$ は、$\vartheta$ によらない因子と、$L^{S_0 \cup Q}(z, (\nu\vartheta)^{-1})\cdot N(Q)^{2z-1}$ の積である。定理~\ref{thm:normL}（正規化された組の持ち上げのノルムは、$L$ 値）は、これに、正規化の定数を掛けたものである。
+\item \textbf{一般の層の定理である。}主張は、データ $D$ を使わない、一般の CM 体の上のデータについてのもので、組からでなく直接作ったデータ（ガロア共役なデータ）にも使う（\ref{sec:pairliftwhere}）。行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。
+\item \textbf{$\log j!$ は、フック数から来る。}フック数は、最高ウェイトの多項式の、フォック模型での自分自身との対である（\lean{hookNumber_eq_prod_factorial}）。
+\item \textbf{$L$ 値は、$k \ge 2$ の点でだけ使う。}オイラー積が絶対収束する所である。そこではオイラー積の対数の絶対値が抑えられ（Lib \lean{eulerProd_ne_zero_and_abs_log_norm_le}）、それが、定理~\ref{thm:e2goal} の有界な項 $r$ になる。関数等式や解析接続は、ここでは使わない。$r$ の上からの評価が空の行のときだけなのは、次元 $\dim(\ell)$ の対数が、行が空でなければ有界でないからである。
+\item \textbf{証明の形}（Lean の証明の骨組みによる）：組の持ち上げは、定数関数 $1$ のテータ持ち上げ $\Theta(1)$ の $\prod_{w \in S_0}(q_w - 1)$ 倍である（\lean{trivialLift_eq_smul_thetaLift}）。$\Theta(1)$ のノルムは、二重化による内積公式で、局所の量の積になる（\lean{inner_thetaLift_constForm_self}）。階数 $1$ では、局所の和が、$L$ 値をオイラー積で割ったものになる（下の注）。
+\end{itemize}
 
 \begin{remark}[使っている既知の結果（注釈による）]\leavevmode
 \begin{itemize}[leftmargin=*]
