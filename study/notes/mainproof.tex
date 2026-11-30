@@ -941,7 +941,8 @@ $1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上
 \leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.trivialLift}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLift.lean:221、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
 $p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{組の持ち上げ} $\varphi_{p,\vartheta}$：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$\varphi_{p,\vartheta} \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\vartheta}, \chi_{p,\vartheta}}$：階数 $2z$ の標準の定値空間の上の保型形式で、重さ $\lambda_p$ は「行一本、長さ $\ell_\tau$」（定義~\ref{def:pairrow}、\ref{def:onerow}）、レベル $K_{p,\vartheta}$ と指標 $\chi_{p,\vartheta}$ は、選んだ素点とひねりの素点で決まる（空間の記号は \ref{sec:formspaces}。Lean の \lean{DescentPair.FormV}）。
+\item[(0)] \textbf{持ち上げのデータ} $X_{p,\vartheta} = (S_0 \cup Q,\ \ell,\ \nu\vartheta)$：素点の集合（選んだ素点 $S_0$ と、ひねりの素点 $Q$）、無限素点ごとの行の長さ $\ell = (\ell_\tau)$、$[U(1)]$ の指標 $\nu\vartheta$ の三つ組（\lean{CriticalPair.lValueData}）。一般に、素点の集合 $S$、行の長さ $\ell$、指標 $\mu$（重さが $-(\ell_\tau + z)$ で、穏やかな部分が $S$ の外で自明）の三つ組 $X = (S, \ell, \mu)$ を、階数 $2z$ への\textbf{持ち上げのデータ}という（\lean{LValueData}。データ $D$ にも、組にもよらない、一般の層の言葉。定義~\ref{def:onerow}）。下の持ち上げは、$X$ だけから決まる。組から来ないデータ $X$ についても、その持ち上げを $\varphi_X$ と書く。
+\item \textbf{組の持ち上げ} $\varphi_{p,\vartheta} = \varphi_{X_{p,\vartheta}}$：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ（\lean{LValueData.trivialLift}。作り方は \ref{sec:pairlift}）。$\varphi_{p,\vartheta} \in \mathcal{A}(E^{2z}, \lambda_p)^{K_{p,\vartheta}, \chi_{p,\vartheta}}$：階数 $2z$ の標準の定値空間の上の保型形式で、重さ $\lambda_p$ は「行一本、長さ $\ell_\tau$」（定義~\ref{def:pairrow}、\ref{def:onerow}）、レベル $K_{p,\vartheta}$ と指標 $\chi_{p,\vartheta}$ は、選んだ素点とひねりの素点で決まる（空間の記号は \ref{sec:formspaces}。Lean の \lean{DescentPair.FormV}）。
 \item \textbf{正規化された組の持ち上げ} $\widehat\varphi_{p,\vartheta}$：
 \[
   \widehat\varphi_{p,\vartheta} \;=\; c_P^{\,2z}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{|\ell|}\cdot\varphi_{p,\vartheta}
@@ -4286,7 +4287,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \end{align*}
 \begin{itemize}[leftmargin=*]
 \item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（定理~\ref{thm:e2part3}。式で定義してある）。
-\item $a$ と、持ち上げのデータ $Y$（指標 $\mu_Y$）は、部品 2（定理~\ref{thm:e2part2}）が「あって」で渡すもの：$a$ は $\sigma$ だけで決まる正の実数、$Y$ は、組 $p$ のデータを $\sigma$ で共役にしたものである。
+\item $a$ と、持ち上げのデータ $Y$（指標 $\mu_Y$）は、部品 2（系~\ref{thm:e2part2}）が「あって」で渡すもの：$a$ は $\sigma$ だけで決まる正の実数、$Y$ は、組 $p$ のひねらないデータの、共役なデータ $X_{p,1}^\sigma$（定義~\ref{def:conjdata}）である。証明の中では、$Y$ は式で置いてあり、$a = |l|\cdot|l'|$ である（系~\ref{thm:e2part2} の注）。
 \item $r$ は、$Y$ の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。$r$ が組 $p$ による、というのは、$Y$ を通してである。
 \item だから、$c_\sigma$ と $r$ のうち、式になっていないのは、部品 2 の $a$ と $Y$ だけである。部品 2 の主張を、$a$ と $Y$ を式で与える形にできれば、この定理も、「あって」の無い形で述べられる（Lean の書き換えの候補として記録した）。
 \end{itemize}
@@ -4305,16 +4306,55 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \end{equation}
 これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\vartheta = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A_\vartheta$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{norm_trivialLift_sq_eq_mul_inner} で、定理~\ref{thm:e2goal} の証明の一か所でだけ使う。証明は十行ほどあるが、行数は、定数の並べ替え（$A_\vartheta$ に名前が無いため）と、実数と複素数の行き来（主張を、後で $\sigma$ を当てるために、複素数の等式で書いてあるため）に使われていて、中身は「定数倍のノルムは、定数の絶対値倍」の一行である。
 
-\begin{theorem}[部品 2：ガロア共役は、行の長さを並べ替えたデータの持ち上げの、定数倍]\label{thm:e2part2}
-\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}、\lean{LValueData.map_trivialLift}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224、New/OneLift/HeckeValues/CharacterLift.lean:666}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があって、すべての組 $p$（$z \ge 2$）について、次が成り立つ。持ち上げのデータ $Y$ で、素点は $p$ のひねらないデータと同じ、行の長さは $\ell_\tau$ を $\sigma$ による無限素点の置換で並べ替えたもの、であるものがあって、その組の持ち上げ $\varphi_Y$ について
+\textbf{部品 2：ガロア共役。}中身は、「組の持ち上げの値の $\sigma$ 共役は、共役なデータの持ち上げの値の、定数倍」という定理（定理~\ref{thm:e2conj}）である。ノルムの形（系~\ref{thm:e2part2}）は、そこから出る。
+
+\begin{definition}[共役なデータ]\label{def:conjdata}
+\leanhead{\lean{AutChar.HasWeight.conjChar}、\lean{AutChar.HasWeight.conjChar_spec}、\lean{placePerm}}{Lib/ClassField/HeckeCharacter/Basic.lean:956、Lib/ClassField/HeckeCharacter/Basic.lean:965、New/Foundation/Fields/PrimeDecomposition.lean:48}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。$\sigma$ は、$E$ の無限素点の置換 $e_\sigma : \Phi \to \Phi$ を引き起こす（\lean{placePerm}）。持ち上げのデータ $X = (S, \ell, \mu)$ の\textbf{共役なデータ}を
 \[
-  \bigl|\sigma\langle A_1, A_1\rangle\bigr| \;=\; \Omega^{-J}\cdot a\cdot\|\varphi_Y\|^2 .
+  X^\sigma \;=\; \bigl(S,\ \ell\circ e_\sigma^{-1},\ \mu^\sigma\bigr)
 \]
+と定める。$\mu^\sigma$ は、$\mu$ の共役な指標：$[U(1)]$ の指標で、有限の点 $v$（無限素点の成分が $1$ のもの）での値が $\mu^\sigma(v) = \sigma(\mu(v))$、重さが $-(\ell_{e_\sigma^{-1}\tau} + z)$ のもの（\lean{conjChar}）。
+\end{definition}
+素点の集合は変わらず、行の長さは、無限素点の置換で並べ替わり、指標は、有限の点での値を $\sigma$ で移したものになる。行の長さの和 $J$ は、変わらない。
+
+\begin{theorem}[組の持ち上げの値のガロア共役]\label{thm:e2conj}
+\leanhead{\lean{LValueData.map_trivialLift}、\lean{Parameters.exists_isJetConjugation}}{New/OneLift/HeckeValues/CharacterLift.lean:666、New/UpperBound/Kernels/JetConjugatesAndBounds.lean:168}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねりの素点は無い）と、$n = 2z$ を決める。このとき、複素数 $t$、$l$ と、$U(1)(\mathbb{A})$ の元 $u$ があって、
+\[
+  |t|^2 = \Omega^{-1},\qquad l \ne 0
+\]
+で、素点が $S$ である、すべての持ち上げのデータ $X$ について、すべての点 $h \in G_f$ と、ワイル加群の基底の添字 $i$ について
+\[
+  \sigma\Bigl(\bigl(\mathrm{jetScale}^{\,J}\cdot\varphi_X\bigr)(h)_i\Bigr)
+  \;=\; t^{\,J}\cdot l\cdot\chi_{X^\sigma}(u)\cdot m_\sigma(h)\cdot\varphi_{X^\sigma}(h)_{i\circ e_\sigma^{-1}} .
+\]
+ここで、$J = \sum_\tau\ell_\tau$、$\chi_{X^\sigma}$ は、$X^\sigma$ の指標から決まる、核の指標（$\mu^\sigma\upsilon^{z}$）、$m_\sigma(h) = \sigma(\Delta(h))/\Delta(h)$ は、ヴェイユ表現の乗数 $\Delta$ の、共役との比（\lean{multiplierRatio}）である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item $a$ は、$\sigma$ だけで決まり、組によらない。$Y$ は、組から作ったデータではなく、一般の層のデータである（定義~\ref{def:pairdata} の後の注、\ref{sec:pairliftwhere}）。証明の中では、$Y$ の指標は\textbf{共役な指標}（有限の点での値が $\sigma(\nu)$ のもの）である。
-\item 中身は、「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。$\Omega^{-J}$ は、微分一回につき $|t|^2 = \Omega^{-1}$ が掛かることから出る。
+\item \textbf{なぜ、$\mathrm{jetScale}^{J}\cdot\varphi_X$ について述べるか。}組の持ち上げの値は、テータ関数の jet の有限和で、尺度を $c$ 倍すると、値は $c^{J}$ 倍になる（微分一回につき $c$ が一つ）。だから、$A = \mathrm{jetScale}^{J}\cdot\varphi_X$ は、「尺度 $\mathrm{jetScale}$ で取った jet で作った持ち上げ」である。jet のガロア共役の定理（定理~\ref{e1:thm:conj}）は、「データ $f$ の、尺度 $\mathrm{jetScale}$ での jet の $\sigma$ 共役は、共役なデータ $\Lambda f$ の、尺度 $t$ での jet である」という形をしている（定義~\ref{e1:def:conj} の (c)）。つまり、ガロア共役がきれいに書けるのは、尺度 $\mathrm{jetScale}$ で取った jet で、$A$ は、ちょうどその持ち上げである。$\mathrm{jetScale}$ は、CM 楕円曲線の周期で割って、jet の値を、$\sigma$ で動かせる数にする尺度である（\ref{sec:sinfjet}）。
+\item \textbf{正規化の定数 $c_P^{\,n}$、$\bar\pi_M^{\,J}$ は、この定理の外にある。}$\widehat\varphi = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A$ のうち、$\bar\pi_M$ は $K$ の元で、$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ は $K$ を動かさない。$c_P$ の分は、$|\sigma(|c_P^{\,n}|^2)|$ として、定数 $c_\sigma$ に入る。ガロア共役の中身があるのは、$A$ の部分だけである。
+\item \textbf{$\Omega$ は、ここから入る。}右辺の $t^{J}$ は、微分一回につき $t$ が一つ、という因子で、$|t|^2 = \Omega^{-1}$ である。$t$ は、jet のガロア共役の定理が渡す数で、$|t|^2 = 1/\Omega$ は、その定義の一部である（定義~\ref{e1:def:conj} の (a)）。元をたどると、CM の主定理の一つの場合（定理~\ref{e1:thm:cm}）と、周期についてのチョウラ--セルバーグの公式である。結論の $s_\infty(j) = \log j! + j\log(M/\Omega)$ の $-j\log\Omega$ は、ここから来る。
+\item \textbf{証明の形}（証明の冒頭の注釈による）：両辺は、$U(1)$ の類の上の和で、項ごとに比べる。項は、データの jet で、jet の共役写像 $\Lambda$ が、一方のデータを、もう一方のデータの定数倍に移す。
+\item \textbf{文献}（Lean の注釈による）：Shimura（1975）ほか（定理~\ref{thm:pairrallis} の文献と同じ注釈が、「持ち上げのガロア共役は、共役な指標に属する」と書く）。jet のガロア共役は、付録~\ref{app:e1} の第 4 段。
+\end{itemize}
+
+\begin{corollary}[部品 2：ノルムの二乗のガロア共役]\label{thm:e2part2}
+\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}、\lean{LevelPlaces.map_inner_self_eq}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:658}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があって、すべての組 $p$（$z \ge 2$）について、$X = X_{p,1}$、$A_1 = \mathrm{jetScale}^{J}\cdot\varphi_X$ とすると
+\[
+  \bigl|\sigma\bigl(\|A_1\|^2\bigr)\bigr| \;=\; \Omega^{-J}\cdot a\cdot\|\varphi_{X^\sigma}\|^2 .
+\]
+\end{corollary}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$\|A_1\|^2$ は、内積 $\langle A_1, A_1\rangle$ のことで、ノルムの二乗と同じ数である。}Lean が内積の形で書くのは、$\sigma$ を当てるからである。$\sigma$ は複素数に働くので、ノルムの二乗（実数）を、複素数 $\langle A_1, A_1\rangle$ として読んで、$\sigma$ を当てる。
+\item \textbf{$\sigma$ は、複素共役と交換しない。}$\langle A, A\rangle$ は、$A$ の値と、その複素共役の積の和なので、$\sigma\langle A, A\rangle$ を計算するには、$\sigma$ を $A$ の値に当てたものと、$\sigma$ を複素共役に当てたもの、の両方が要る。後者は、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ を $A$ の値に当てたものの複素共役である。だから、証明は、定理~\ref{thm:e2conj} を、$\sigma$ と $\sigma'$ の二つに使う。乗数の比 $m_\sigma$、$m_{\sigma'}$ は、積を取ると消える。
+\item \textbf{証明が実際に示しているのは、等式である}（証明の本文を読んだ）：
+\[
+  \sigma\langle A_1, A_1\rangle \;=\; \overline{t'^{\,J}\,l'\,\chi_{X^\sigma}(u')}\cdot t^{\,J}\,l\,\chi_{X^\sigma}(u)\cdot\|\varphi_{X^\sigma}\|^2 ,
+\]
+$(t, l, u)$ と $(t', l', u')$ は、定理~\ref{thm:e2conj} が $\sigma$ と $\sigma'$ について渡すもの。絶対値を取ると、指標の値は絶対値 $1$、$|t| = |t'| = \Omega^{-1/2}$ なので、系の式になり、$a = |l|\cdot|l'|$ である。
+\item \textbf{主張と、証明の差。}Lean の主張は、「行の長さを並べ替えたデータ $Y$ があって」としか言わない。証明の中では、$Y = X^\sigma$（定義~\ref{def:conjdata}）を、式で置いている。$a$ も、証明の中では $|l|\cdot|l'|$ である。$l$、$l'$（と $t$、$u$）は、定理~\ref{thm:e2conj} が「あって」で渡す。
 \end{itemize}
 
 \textbf{部品 3：組の持ち上げのノルムの大きさ。}中身は、Rallis の内積公式（定理~\ref{thm:pairrallis}）である。対数の形（系~\ref{thm:e2part3}）は、内積公式の対数を取って、$L$ 値の対数を上下から抑えたものである。

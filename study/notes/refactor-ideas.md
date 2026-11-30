@@ -592,3 +592,15 @@ F と G の報告 19 本の候補を、一行ずつ抜き出して、主題（�
 文書では、順番を「Rallis の内積公式（定理 `thm:pairrallis`）→ オイラー積の評価（補題 `lem:eulerbound`）→ 対数の形（系 `thm:e2part3`）」に直し、部品 3 を、定理から系にした。等式の部分は、内積公式の対数を取っただけで、中身があるのは r ＝ log dim ＋ log|L| の評価（オイラー積の評価 `eulerProd_ne_zero_and_abs_log_norm_le` から |log|L|| ≤ 4f、行が空なら次元が 1）である。
 
 Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（内積公式を引き、オイラー積の評価を引き、対数を取る）で、定数 c_S（`trivialLiftLogConstant`）と r（`trivialLiftLogError`）は、すでに定義になっている。主張を直す所は無い。名前だけ、組の依頼の 2（`trivialLift` の改名）に合わせて変わる。
+
+### 2026-12-01 の追記：定理 ② の証明の部品 2（ガロア共役）。候補 3・4・13 の中身が決まった
+
+証明（`exists_norm_map_inner_trivialLift_eq_mul` と `LValueData.map_trivialLift`）を読んだ。文書では、定義「共役なデータ X^σ」（`def:conjdata`）、定理「組の持ち上げの値のガロア共役」（`thm:e2conj`）、系「ノルムの二乗のガロア共役」（`thm:e2part2`）にした。Lean の側で直せること：
+
+14. **共役なデータを、定義にする。**Y ＝（同じ素点、行の長さ ℓ∘e_σ⁻¹、共役な指標 `conjChar`、穏やかな部分 σ∘ψ）は、`map_trivialLift` の主張の中の `let` と、`exists_norm_map_inner_trivialLift_eq_mul` の証明の中の `let` の二か所に、同じ形で書いてある。`LValueData` の定義（たとえば `LValueData.conj σ`）にして、両方から使う。
+15. **部品 2 の主張を、Y を名指しした形にする。**いまは「Y があって、素点が同じで、行の長さが並べ替えで、…」。証明は Y を式で置いているので、「`X.conj σ` について」と述べられる。
+16. **部品 2 の主張を、ノルムの等式ではなく、等式そのものにする。**証明の中の `h_inner` は、σ⟨A, A⟩ ＝ conj(t′^J l′ χ(u′)) · t^J l χ(u) · ⟨φ_Y, φ_Y⟩ という複素数の等式で、主張（絶対値の等式）より強い。定数 a ＝ ‖l′‖·‖l‖ も式になる。ただし (t, l, u) は `map_trivialLift` が「あって」で渡し、その元は `exists_isJetConjugation`（jet の共役写像の存在）なので、ここを式にするには、(t, l, u) を選んだ値として定義にする必要がある（`choose` の定義になる）。
+17. **A（jetScale ^ J • 組の持ち上げ）を定義にする**（上の 13 と同じ）。「尺度 jetScale で取った jet で作った持ち上げ」という意味のある物で、部品 1・部品 2・`map_trivialLift` の三か所に、同じ式で出てくる。
+18. **定理 ② を、「あって」の無い形にする**（上の 3）。14〜17 ができれば、c_σ ＝ log‖σ(‖c_P^n‖²)‖ ＋ log(‖l‖·‖l′‖) ＋ c_S、r ＝ `trivialLiftLogError (X.conj σ) z` と書ける。
+
+勧め：14・15・17 は、すぐ依頼にできる（主張の中身は変わらず、`let` が定義になるだけ）。16・18 は、(t, l, u) を定義にするかどうかの判断が要る（選んだ値の定義が三つ増える）。まだ依頼にしていない。
