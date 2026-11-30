@@ -144,9 +144,179 @@
 </table></div>
 </div>
 <p>定義の式（組、行の長さ、持ち上げ、代数的な部分、分母）は、Lean の定義を読んだ。良いひねりの場面で組がどう使われるか（測度、ガロア表現、セルマー群との関係）は、定義の注釈の冒頭を見ただけである。</p>
-<h3 id="zztok437zz-u1-からの持ち上げはどこに出てくるか"><span class="secno" data-lv="2">1.9.1</span> <span class="math inline">\(U(1)\)</span> からの持ち上げは、どこに出てくるか</h3>
+<h3 id="zztok437zz-u1-からの持ち上げ呼び名とlean-の宣言"><span class="secno" data-lv="2">1.9.1</span> <span class="math inline">\(U(1)\)</span> からの持ち上げ：呼び名と、Lean の宣言</h3>
 <p><span class="anchor" id="sec:pairliftwhere"></span></p>
-<p>組の持ち上げは、この文書の中で、いくつかの呼び名で出てくる：<strong>組の持ち上げ</strong>、<strong><span class="math inline">\(U(1)\)</span> からの持ち上げ</strong>、<strong>階数 <span class="math inline">\(1\)</span> の持ち上げ</strong>、<strong>行一本の持ち上げ</strong>、<strong>ひねらない持ち上げ</strong>（<span class="math inline">\(\vartheta = 1\)</span> の場合）、<strong>定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げ</strong>（の定数倍）。どれも、同じ物（定義 <a class="ref" href="#def:pairdata">1.33</a> の <span class="math inline">\(\varphi_\vartheta\)</span>。Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>trivialLift</code></a>）、または、その正規化する前のもの <span class="math inline">\(\varphi_0\)</span> である。出てくる所を、役目ごとに並べる。</p>
+<p>組の持ち上げは、この文書の中で、六通りの呼び名で出てくる：<strong>組の持ち上げ</strong>、<strong><span class="math inline">\(U(1)\)</span> からの持ち上げ</strong>、<strong>階数 <span class="math inline">\(1\)</span> の持ち上げ</strong>、<strong>行一本の持ち上げ</strong>、<strong>ひねらない持ち上げ</strong>、<strong>定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げ</strong>。Lean のコードを通して調べた結果を、先に書く。</p>
+<ul>
+<li><p><strong>Lean では、一つの作り方である。</strong>核になる宣言は、正規化する前の持ち上げ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>LValueData.trivialLift</code></a> で、ほかの物は、定義か定理で、これに結ばれている。呼び名ごとに別の宣言があるのではない。</p></li>
+<li><p><strong>呼び名と宣言は、一対一ではない。</strong>同じ呼び名が、場所によって、正規化した方を指したり、する前の方を指したりしている。六つの呼び名を合わせて <span class="math inline">\(40\)</span> か所以上で、そばに Lean の名前が書いていない。</p></li>
+</ul>
+<p><strong>(1) 持ち上げそのものにあたる宣言と、互いの関係。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">物</th>
+<th style="text-align: left;">Lean</th>
+<th style="text-align: left;">関係</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">持ち上げのデータ <span class="math inline">\(X\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L91"><code>LValueData</code></a>（構造体）。組からは <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L87"><code>CriticalPair.lValueData</code></a>（<span class="math inline">\(H\)</span>、<span class="math inline">\(\vartheta\)</span> を取る）</td>
+<td style="text-align: left;">素点、行の長さ、<span class="math inline">\(U(1)\)</span> の指標。ひねり <span class="math inline">\(\vartheta\)</span> は、ここで指標 <span class="math inline">\(\nu\vartheta\)</span> と素点に入り、後には出てこない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">正規化する前の持ち上げ <span class="math inline">\(\varphi_0\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>LValueData.trivialLift</code></a>（<span class="math inline">\(X\)</span> を取る）</td>
+<td style="text-align: left;">定義：<span class="math inline">\(U(1)\)</span> の類の上の、核の形式の和。<strong>核になる宣言</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">正規化した持ち上げ <span class="math inline">\(\varphi_\vartheta\)</span>（組の持ち上げ）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L99"><code>CriticalPair.trivialLift</code></a>（<span class="math inline">\(H\)</span>、<span class="math inline">\(\vartheta\)</span> を取る）</td>
+<td style="text-align: left;">定義で、<span class="math inline">\(\varphi_\vartheta = c_P^{\,n}\,(\bar\pi_M\cdot\mathrm{jetScale})^{|\ell|}\cdot\varphi_0\)</span>（<span class="math inline">\(X\)</span> は組と <span class="math inline">\(\vartheta\)</span> から作ったデータ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ひねらない持ち上げ <span class="math inline">\(\varphi_1\)</span></td>
+<td style="text-align: left;">独立の宣言は無い</td>
+<td style="text-align: left;">同じ宣言の、<span class="math inline">\(\vartheta = 1\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L304"><code>TameChar.one</code></a>）での値</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げ <span class="math inline">\(\Theta(1)\)</span></td>
+<td style="text-align: left;">名前の付いた宣言は無い。式は、一般のテータ持ち上げ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Norms/AdjointThetaLift.lean#L159"><code>DescentPair.thetaLift</code></a> を、定数関数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L159"><code>LValueData.constForm</code></a> に当てたもの</td>
+<td style="text-align: left;">定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L163"><code>LValueData.trivialLift_eq_smul_thetaLift</code></a>：<span class="math inline">\(\varphi_0 = \prod_{w \in S_0}(q_w - 1)\cdot\Theta(1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">核、核の値</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L191"><code>LValueData.kernelForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L137"><code>LValueData.kernelValue</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L168"><code>LValueData.liftKernel</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean#L110"><code>CriticalPair.pointKernel</code></a></td>
+<td style="text-align: left;">定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean#L153"><code>CriticalPair.trivialLift_apply</code></a>：<span class="math inline">\(\varphi_\vartheta\)</span> の値は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean#L110"><code>pointKernel</code></a> の値の有限和</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ノルム、<span class="math inline">\(L\)</span> 値</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L439"><code>LValueData.inner_thetaLift_constForm_self</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L537"><code>LValueData.inner_trivialLift_self_eq_L</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L110"><code>CriticalPair.algPart</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L115"><code>CriticalPair.integralAlgebraicPart</code></a></td>
+<td style="text-align: left;">Rallis の内積公式から、<span class="math inline">\(\|\varphi_0\|^2\)</span> が <span class="math inline">\(L\)</span> 値。<span class="math inline">\(L^{\mathrm{alg}}\)</span> は <span class="math inline">\(\|\varphi_\vartheta\|^2\)</span> から定義</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>「<span class="math inline">\(U(1)\)</span> からの持ち上げ」「階数 <span class="math inline">\(1\)</span> の持ち上げ」「行一本の持ち上げ」</strong>には、対応する独立の宣言は無い。<span class="math inline">\(\varphi_0\)</span> か <span class="math inline">\(\varphi_\vartheta\)</span> の、言い方である。「行一本」は、データ <span class="math inline">\(X\)</span> から作る降下のデータ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L116"><code>LValueData.descentPair</code></a>）の重みが、行一本の図形であることを指す。この降下のデータは、一般の降下のデータ（定義 <a class="ref" href="sec-lowerdiagrams.html#def:descentpair">3.17</a>）の、源が階数 <span class="math inline">\(1\)</span> の標準の直線である場合である。</p></li>
+<li><p><strong>「定数関数 <span class="math inline">\(1\)</span> の持ち上げ」と「指標 <span class="math inline">\(\nu\)</span> の持ち上げ」が同じ物である理由</strong>：指標は、ひねったヴェイユ表現の指標として、核の中に入っている（<a class="ref" href="sec-ex-lifts.html#sec:ex-lifts">5.2</a> の「指標の持ち上げの指標は、どこにあるか」と同じ事情）。</p></li>
+<li><p><strong>見つからなかったもの</strong>：核 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L168"><code>LValueData.liftKernel</code></a> から作る一般の持ち上げ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L172"><code>Kernel.lift</code></a>）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>trivialLift</code></a> を結ぶ定理。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Columns.lean#L877"><code>liftKernel</code></a> は、同変性の法則を使うためだけに置かれている。</p></li>
+</ul>
+<p><strong>(2) 同じ種類の物が、別の宣言として出てくる所。</strong>上の宣言から作られていないが、<span class="math inline">\(U(1)\)</span>（階数 <span class="math inline">\(1\)</span>）からの核や持ち上げにあたるもの。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 28%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">物</th>
+<th style="text-align: left;">Lean</th>
+<th style="text-align: left;">上の持ち上げとの関係</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> と階数 <span class="math inline">\(12\)</span> の組の核（jet の評価 ④ の対象）</td>
+<td style="text-align: left;">一般の核 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/Defs.lean#L256"><code>modKernel</code></a> の一つの場合。空間は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L130"><code>twelveSpace</code></a>、テイラー級数は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L139"><code>twelveTaylor</code></a>、データは <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L150"><code>indicatorDatum</code></a></td>
+<td style="text-align: left;">類の上で足して持ち上げにすることは無い。<span class="math inline">\(U(2z)\)</span> への持ち上げとは、シーソーの定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L344"><code>inner_pointForm_kernelForm</code></a> でだけ結ばれる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">空の行を持つ組の、<span class="math inline">\(U(4)\)</span> と <span class="math inline">\(U(2z - 20)\)</span> への持ち上げ</td>
+<td style="text-align: left;">同じ宣言 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L99"><code>CriticalPair.trivialLift</code></a>（データが違う）</td>
+<td style="text-align: left;">試験形式の重みとして使う（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L203"><code>trivialLiftClassSum</code></a>。これは持ち上げではなく、<span class="math inline">\(U(2z)\)</span> の上の試験形式）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(z = 1\)</span> の場合の代わり</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/PeriodAtOne.lean#L65"><code>detPeriod</code></a>（階数 <span class="math inline">\(2\)</span> どうしの組の、行列式の核の周期）</td>
+<td style="text-align: left;">別の物。<span class="math inline">\(z = 1\)</span> では組の持ち上げが定義されない（<span class="math inline">\(z \ge 2\)</span>）ので、同じ役目をする</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の主成分</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean#L293"><code>mainPairSummandRep</code></a></td>
+<td style="text-align: left;">ひねらないデータ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L87"><code>lValueData</code></a>、<span class="math inline">\(\vartheta = 1\)</span>）の降下のデータから作る、階数 <span class="math inline">\(1\)</span> のガロア表現。持ち上げそのものは使わない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">源が階数 <span class="math inline">\(1\)</span> の降下のデータについての、一般の定理</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean#L261"><code>isRepOfType_one</code></a>、偽の持ち上げの周期が消えること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/PeriodsOfFalseLifts.lean#L527"><code>stdClassSum_gramForm_eq_zero_of_rank_one</code></a>）</td>
+<td style="text-align: left;">同じ種類のデータについての定理。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L91"><code>LValueData</code></a> とは、名前では結ばれていない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">直線からの核（補助の保型形式）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/AuxiliaryForms/DiagonalTurns.lean#L102"><code>columnLineKernel</code></a></td>
+<td style="text-align: left;">別の物（同じ種類の核）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lib の、階数 <span class="math inline">\(1\)</span> に特有の補題</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/RallisInner/SharpData.lean#L879"><code>vacuumSum_eq_L_div_eulerProd</code></a>（局所の和が、<span class="math inline">\(L\)</span> 値をオイラー積で割ったもの）。一般の内積公式は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/SiegelWeil/RallisInner/SharpData.lean#L256"><code>petersson_lift_eq_integral</code></a></td>
+<td style="text-align: left;"><span class="math inline">\(\|\varphi_0\|^2\)</span> が <span class="math inline">\(L\)</span> 値であることの、材料</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>(3) 同じ言い回しだが、別の物。</strong>Lean の注釈が同じ言葉を使うので、取り違えやすい。</p>
+<ul>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ExchangeData.lean#L100"><code>carrierForm</code></a>：注釈は「定数関数 <span class="math inline">\(1\)</span> のテータ持ち上げ」と書くが、源は <span class="math inline">\(U(1)\)</span> ではなく、負定値の <span class="math inline">\(U(m)\)</span> である（比較の作用素の所。<a class="ref" href="sec-steptoL.html#sec:steptoL">3.10</a>）。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ExchangeData.lean#L223"><code>untwistedDescentPair</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L309"><code>untwistedLiftChar</code></a>：「ひねらない」が付くが、階数 <span class="math inline">\(r\)</span> の補助の持ち上げ（<span class="math inline">\(W_j \to V_j\)</span>）のもの。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/GluingMaps.lean#L244"><code>firstFactor</code></a>（貼り合わせの「一つ目の因子」）：階数 <span class="math inline">\(1\)</span> ではない。</p></li>
+<li><p>交換の恒等式の指標の持ち上げ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean#L314"><code>Exchange.thetaIntegral</code></a>）：積分する群は、直線の群ではない。指標の持ち上げ、という点で同じ種類だが、別の物である。</p></li>
+<li><p>どの降下のデータも <span class="lean"><code>u1Char</code></span>（<span class="math inline">\(U(1)\)</span> の指標）を成分に持つ。これは、ひねりの指標で、源の群が <span class="math inline">\(U(1)\)</span> という意味ではない。</p></li>
+</ul>
+<p><strong>(4) Lean で、どこで使われるか。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">物</th>
+<th style="text-align: left;">置き場所</th>
+<th style="text-align: left;">使う定理がすること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">正規化する前の <span class="math inline">\(\varphi_0\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">OneLift/HeckeValues</span>（<span class="sans-serif">CharacterLift</span>、<span class="sans-serif">CharacterLiftNorm</span>、<span class="sans-serif">CentralAction</span>、<span class="sans-serif">AlgebraicPartSize</span>）、<span class="sans-serif">OneLift/TwistRatios</span></td>
+<td style="text-align: left;">ノルム <span class="math inline">\(=\)</span> <span class="math inline">\(L\)</span> 値。ガロア共役（共役な指標の持ち上げの定数倍）。中心の <span class="math inline">\(U(1)\)</span> の作用で不変。ヘッケ多項式</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="sans-serif">Determinant/Twist/FitTwists</span>、<span class="sans-serif">Congruences/FitTwistsExist</span></td>
+<td style="text-align: left;">持ち上げの張る直線 <span class="math inline">\(\mathbb{C}\varphi_0\)</span> への射影の分母（良いひねりの条件と、その存在）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="sans-serif">Congruences/GaloisRepresentations</span></td>
+<td style="text-align: left;">持ち上げが、型の冪等元の像に入ること（主成分）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">正規化した <span class="math inline">\(\varphi_\vartheta\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">OneLift/HeckeValues</span>（<span class="sans-serif">AlgebraicPartIntegrality</span>、<span class="sans-serif">AlgebraicPartSize</span>、<span class="sans-serif">TwistedValueHeights</span>）、<span class="sans-serif">OneLift/TwistRatios</span></td>
+<td style="text-align: left;">値が整であること（分母 <span class="math inline">\(n_p\)</span>）。共役の大きさ（定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.10</a>）。ノルムの高さ（定理 <a class="ref" href="sec-CtoE2.html#br:thm:norm">12.9</a>）。ひねった比 <span class="math inline">\(=\)</span> ノルムの比。試験形式との対（定理 <a class="ref" href="sec-CtoE4.html#br:thm:test">12.10</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L^{\mathrm{alg}}\)</span>、<span class="math inline">\(n_p\)</span></td>
+<td style="text-align: left;">上に加えて、<span class="sans-serif">Congruences/Selmer/ClassSums</span></td>
+<td style="text-align: left;">ひねりを動かしたときの値の族（測度。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/Selmer/ClassSums.lean#L137"><code>isTwistMeasure_integralAlgebraicPart</code></a>）。素点を足したときのオイラー因子</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>(5) この文書の中で、出てくる所。</strong></p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
 <colgroup>
@@ -210,8 +380,9 @@
 </tbody>
 </table></div>
 </div>
-<p>Lean では、正規化した持ち上げ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L99"><code>CriticalPair.trivialLift</code></a> を直接使う宣言は <span class="math inline">\(21\)</span> 個で、全部 <span class="sans-serif">New/OneLift</span>（<span class="sans-serif">HeckeValues</span> の <span class="math inline">\(18\)</span> 個、<span class="sans-serif">TwistRatios</span> の <span class="math inline">\(3\)</span> 個）にある。正規化する前の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L221"><code>LValueData.trivialLift</code></a> を直接使う宣言は <span class="math inline">\(29\)</span> 個で、<span class="sans-serif">New/OneLift</span> の <span class="math inline">\(24\)</span> 個のほか、良いひねりの族の定義（<span class="sans-serif">New/Determinant/Twist/FitTwists</span> の <span class="math inline">\(2\)</span> 個）と、良いひねりの存在（<span class="sans-serif">New/Congruences</span> の <span class="math inline">\(3\)</span> 個）にある（印 <code>snap-20261201-1</code> の依存のデータ）。表の「場所」と「呼び名」は、この文書の中を語で探して拾った。役目の説明は、それぞれの節の記述による。</p>
-<h3 id="zztok470zz-組の持ち上げの作り方"><span class="secno" data-lv="2">1.9.2</span> 組の持ち上げの作り方</h3>
+<p>表の「場所」と「呼び名」は、この文書の中を語で探して拾った。役目の説明は、それぞれの節の記述による。</p>
+<p>(1)〜(4) の Lean の側は、コードを通して調べた結果である（<span class="sans-serif">CharacterLift.lean</span> と <span class="sans-serif">CharacterLiftNorm.lean</span> は全文、ほかは、冒頭の説明、主張、注釈、引用した定義の本体を読んだ。証明は、引用したもの以外は読んでいない）。使われ方の表は、宣言の名前の検索によるので、<code>simp</code> の補題や記法を通した使い方は、漏れているかもしれない。</p>
+<h3 id="zztok519zz-組の持ち上げの作り方"><span class="secno" data-lv="2">1.9.2</span> 組の持ち上げの作り方</h3>
 <p><span class="anchor" id="sec:pairlift"></span></p>
 <p>組の持ち上げ（定義 <a class="ref" href="#def:pairdata">1.33</a>）は、次のように作る（この小節は、jet の評価 ② の節 <a class="ref" href="sec-e2.html#sec:e2">8.4</a> から移した）。</p>
 <ul>

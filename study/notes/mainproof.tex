@@ -958,9 +958,81 @@ $U(1)$ からの持ち上げ & 持ち上げ $\varphi_\vartheta$、その jet、�
 \end{center}
 定義の式（組、行の長さ、持ち上げ、代数的な部分、分母）は、Lean の定義を読んだ。良いひねりの場面で組がどう使われるか（測度、ガロア表現、セルマー群との関係）は、定義の注釈の冒頭を見ただけである。
 
-\subsubsection{$U(1)$ からの持ち上げは、どこに出てくるか}\label{sec:pairliftwhere}
+\subsubsection{$U(1)$ からの持ち上げ：呼び名と、Lean の宣言}\label{sec:pairliftwhere}
 
-組の持ち上げは、この文書の中で、いくつかの呼び名で出てくる：\textbf{組の持ち上げ}、\textbf{$U(1)$ からの持ち上げ}、\textbf{階数 $1$ の持ち上げ}、\textbf{行一本の持ち上げ}、\textbf{ひねらない持ち上げ}（$\vartheta = 1$ の場合）、\textbf{定数関数 $1$ のテータ持ち上げ}（の定数倍）。どれも、同じ物（定義~\ref{def:pairdata} の $\varphi_\vartheta$。Lean の \lean{trivialLift}）、または、その正規化する前のもの $\varphi_0$ である。出てくる所を、役目ごとに並べる。
+組の持ち上げは、この文書の中で、六通りの呼び名で出てくる：\textbf{組の持ち上げ}、\textbf{$U(1)$ からの持ち上げ}、\textbf{階数 $1$ の持ち上げ}、\textbf{行一本の持ち上げ}、\textbf{ひねらない持ち上げ}、\textbf{定数関数 $1$ のテータ持ち上げ}。Lean のコードを通して調べた結果を、先に書く。
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean では、一つの作り方である。}核になる宣言は、正規化する前の持ち上げ \lean{LValueData.trivialLift} で、ほかの物は、定義か定理で、これに結ばれている。呼び名ごとに別の宣言があるのではない。
+\item \textbf{呼び名と宣言は、一対一ではない。}同じ呼び名が、場所によって、正規化した方を指したり、する前の方を指したりしている。六つの呼び名を合わせて $40$ か所以上で、そばに Lean の名前が書いていない。
+\end{itemize}
+
+\textbf{(1) 持ち上げそのものにあたる宣言と、互いの関係。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
+\toprule
+物 & Lean & 関係 \\
+\midrule
+持ち上げのデータ $X$ & \lean{LValueData}（構造体）。組からは \lean{CriticalPair.lValueData}（$H$、$\vartheta$ を取る） & 素点、行の長さ、$U(1)$ の指標。ひねり $\vartheta$ は、ここで指標 $\nu\vartheta$ と素点に入り、後には出てこない \\
+正規化する前の持ち上げ $\varphi_0$ & \lean{LValueData.trivialLift}（$X$ を取る） & 定義：$U(1)$ の類の上の、核の形式の和。\textbf{核になる宣言} \\
+正規化した持ち上げ $\varphi_\vartheta$（組の持ち上げ） & \lean{CriticalPair.trivialLift}（$H$、$\vartheta$ を取る） & 定義で、$\varphi_\vartheta = c_P^{\,n}\,(\bar\pi_M\cdot\mathrm{jetScale})^{|\ell|}\cdot\varphi_0$（$X$ は組と $\vartheta$ から作ったデータ） \\
+ひねらない持ち上げ $\varphi_1$ & 独立の宣言は無い & 同じ宣言の、$\vartheta = 1$（\lean{TameChar.one}）での値 \\
+定数関数 $1$ のテータ持ち上げ $\Theta(1)$ & 名前の付いた宣言は無い。式は、一般のテータ持ち上げ \lean{DescentPair.thetaLift} を、定数関数 \lean{LValueData.constForm} に当てたもの & 定理 \lean{LValueData.trivialLift_eq_smul_thetaLift}：$\varphi_0 = \prod_{w \in S_0}(q_w - 1)\cdot\Theta(1)$ \\
+核、核の値 & \lean{LValueData.kernelForm}、\lean{LValueData.kernelValue}、\lean{LValueData.liftKernel}、\lean{CriticalPair.pointKernel} & 定理 \lean{CriticalPair.trivialLift_apply}：$\varphi_\vartheta$ の値は、\lean{pointKernel} の値の有限和 \\
+ノルム、$L$ 値 & \lean{LValueData.inner_thetaLift_constForm_self}、\lean{LValueData.inner_trivialLift_self_eq_L}、\lean{CriticalPair.algPart}、\lean{CriticalPair.integralAlgebraicPart} & Rallis の内積公式から、$\|\varphi_0\|^2$ が $L$ 値。$L^{\mathrm{alg}}$ は $\|\varphi_\vartheta\|^2$ から定義 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{「$U(1)$ からの持ち上げ」「階数 $1$ の持ち上げ」「行一本の持ち上げ」}には、対応する独立の宣言は無い。$\varphi_0$ か $\varphi_\vartheta$ の、言い方である。「行一本」は、データ $X$ から作る降下のデータ（\lean{LValueData.descentPair}）の重みが、行一本の図形であることを指す。この降下のデータは、一般の降下のデータ（定義~\ref{def:descentpair}）の、源が階数 $1$ の標準の直線である場合である。
+\item \textbf{「定数関数 $1$ の持ち上げ」と「指標 $\nu$ の持ち上げ」が同じ物である理由}：指標は、ひねったヴェイユ表現の指標として、核の中に入っている（\ref{sec:ex-lifts} の「指標の持ち上げの指標は、どこにあるか」と同じ事情）。
+\item \textbf{見つからなかったもの}：核 \lean{LValueData.liftKernel} から作る一般の持ち上げ（\lean{Kernel.lift}）と、\lean{trivialLift} を結ぶ定理。\lean{liftKernel} は、同変性の法則を使うためだけに置かれている。
+\end{itemize}
+
+\textbf{(2) 同じ種類の物が、別の宣言として出てくる所。}上の宣言から作られていないが、$U(1)$（階数 $1$）からの核や持ち上げにあたるもの。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+物 & Lean & 上の持ち上げとの関係 \\
+\midrule
+階数 $1$ と階数 $12$ の組の核（jet の評価 ④ の対象） & 一般の核 \lean{modKernel} の一つの場合。空間は \lean{twelveSpace}、テイラー級数は \lean{twelveTaylor}、データは \lean{indicatorDatum} & 類の上で足して持ち上げにすることは無い。$U(2z)$ への持ち上げとは、シーソーの定理 \lean{inner_pointForm_kernelForm} でだけ結ばれる \\
+空の行を持つ組の、$U(4)$ と $U(2z - 20)$ への持ち上げ & 同じ宣言 \lean{CriticalPair.trivialLift}（データが違う） & 試験形式の重みとして使う（\lean{trivialLiftClassSum}。これは持ち上げではなく、$U(2z)$ の上の試験形式） \\
+$z = 1$ の場合の代わり & \lean{detPeriod}（階数 $2$ どうしの組の、行列式の核の周期） & 別の物。$z = 1$ では組の持ち上げが定義されない（$z \ge 2$）ので、同じ役目をする \\
+階数 $1$ の主成分 & \lean{mainPairSummandRep} & ひねらないデータ（\lean{lValueData}、$\vartheta = 1$）の降下のデータから作る、階数 $1$ のガロア表現。持ち上げそのものは使わない \\
+源が階数 $1$ の降下のデータについての、一般の定理 & \lean{isRepOfType_one}、偽の持ち上げの周期が消えること（\lean{stdClassSum_gramForm_eq_zero_of_rank_one}） & 同じ種類のデータについての定理。\lean{LValueData} とは、名前では結ばれていない \\
+直線からの核（補助の保型形式） & \lean{columnLineKernel} & 別の物（同じ種類の核） \\
+Lib の、階数 $1$ に特有の補題 & \lean{vacuumSum_eq_L_div_eulerProd}（局所の和が、$L$ 値をオイラー積で割ったもの）。一般の内積公式は \lean{petersson_lift_eq_integral} & $\|\varphi_0\|^2$ が $L$ 値であることの、材料 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{(3) 同じ言い回しだが、別の物。}Lean の注釈が同じ言葉を使うので、取り違えやすい。
+\begin{itemize}[leftmargin=*]
+\item \lean{carrierForm}：注釈は「定数関数 $1$ のテータ持ち上げ」と書くが、源は $U(1)$ ではなく、負定値の $U(m)$ である（比較の作用素の所。\ref{sec:steptoL}）。
+\item \lean{untwistedDescentPair}、\lean{untwistedLiftChar}：「ひねらない」が付くが、階数 $r$ の補助の持ち上げ（$W_j \to V_j$）のもの。
+\item \lean{firstFactor}（貼り合わせの「一つ目の因子」）：階数 $1$ ではない。
+\item 交換の恒等式の指標の持ち上げ（\lean{Exchange.thetaIntegral}）：積分する群は、直線の群ではない。指標の持ち上げ、という点で同じ種類だが、別の物である。
+\item どの降下のデータも \lean{u1Char}（$U(1)$ の指標）を成分に持つ。これは、ひねりの指標で、源の群が $U(1)$ という意味ではない。
+\end{itemize}
+
+\textbf{(4) Lean で、どこで使われるか。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+物 & 置き場所 & 使う定理がすること \\
+\midrule
+正規化する前の $\varphi_0$ & \textsf{OneLift/HeckeValues}（\textsf{CharacterLift}、\textsf{CharacterLiftNorm}、\textsf{CentralAction}、\textsf{AlgebraicPartSize}）、\textsf{OneLift/TwistRatios} & ノルム $=$ $L$ 値。ガロア共役（共役な指標の持ち上げの定数倍）。中心の $U(1)$ の作用で不変。ヘッケ多項式 \\
+ & \textsf{Determinant/Twist/FitTwists}、\textsf{Congruences/FitTwistsExist} & 持ち上げの張る直線 $\mathbb{C}\varphi_0$ への射影の分母（良いひねりの条件と、その存在） \\
+ & \textsf{Congruences/GaloisRepresentations} & 持ち上げが、型の冪等元の像に入ること（主成分） \\
+正規化した $\varphi_\vartheta$ & \textsf{OneLift/HeckeValues}（\textsf{AlgebraicPartIntegrality}、\textsf{AlgebraicPartSize}、\textsf{TwistedValueHeights}）、\textsf{OneLift/TwistRatios} & 値が整であること（分母 $n_p$）。共役の大きさ（定理~\ref{thm:e2}）。ノルムの高さ（定理~\ref{br:thm:norm}）。ひねった比 $=$ ノルムの比。試験形式との対（定理~\ref{br:thm:test}） \\
+$L^{\mathrm{alg}}$、$n_p$ & 上に加えて、\textsf{Congruences/Selmer/ClassSums} & ひねりを動かしたときの値の族（測度。\lean{isTwistMeasure_integralAlgebraicPart}）。素点を足したときのオイラー因子 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{(5) この文書の中で、出てくる所。}
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
@@ -979,7 +1051,9 @@ $U(1)$ からの持ち上げ & 持ち上げ $\varphi_\vartheta$、その jet、�
 \bottomrule
 \end{tabular}
 \end{center}
-Lean では、正規化した持ち上げ \lean{CriticalPair.trivialLift} を直接使う宣言は $21$ 個で、全部 \textsf{New/OneLift}（\textsf{HeckeValues} の $18$ 個、\textsf{TwistRatios} の $3$ 個）にある。正規化する前の \lean{LValueData.trivialLift} を直接使う宣言は $29$ 個で、\textsf{New/OneLift} の $24$ 個のほか、良いひねりの族の定義（\textsf{New/Determinant/Twist/FitTwists} の $2$ 個）と、良いひねりの存在（\textsf{New/Congruences} の $3$ 個）にある（印 \texttt{snap-20261201-1} の依存のデータ）。表の「場所」と「呼び名」は、この文書の中を語で探して拾った。役目の説明は、それぞれの節の記述による。
+表の「場所」と「呼び名」は、この文書の中を語で探して拾った。役目の説明は、それぞれの節の記述による。
+
+(1)〜(4) の Lean の側は、コードを通して調べた結果である（\textsf{CharacterLift.lean} と \textsf{CharacterLiftNorm.lean} は全文、ほかは、冒頭の説明、主張、注釈、引用した定義の本体を読んだ。証明は、引用したもの以外は読んでいない）。使われ方の表は、宣言の名前の検索によるので、\texttt{simp} の補題や記法を通した使い方は、漏れているかもしれない。
 
 \subsubsection{組の持ち上げの作り方}\label{sec:pairlift}
 
