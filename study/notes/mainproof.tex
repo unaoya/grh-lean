@@ -816,43 +816,91 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 
 \subsection{組と、$L$ 値}\label{sec:pairs}
 
-組の持ち上げ（$U(1)$ からの階数 $1$ の持ち上げ。\ref{sec:threekinds}）と $L$ 値の話に出てくる\textbf{組}を、ここでまとめて定義する。jet の評価 ②（\ref{sec:e2}）と、下界の章で使う。
+\textbf{組}は、$L$ 値を一つ指定する対 $(\nu, z)$（指標と、整数の点）である。組は、$L$ 値だけでなく、その $L$ 値に結びつける相手（$U(1)$ からの持ち上げ、その微分の階数、値の分母、ひねりを動かしたときの値の族）も、一緒に決める。下界の議論で、$L$ 値が出てくる所の全部に共通の番号として使う。
+
+\textbf{使われる範囲}（印 \texttt{snap-20261201-1} の依存のデータ）。組を使うのは、下界（定理 C）の側だけである。上界（定理 A(a)、A(b)）と定理 B は、組に依存しない。Lean の \lean{CriticalPair} を直接使う宣言は $172$ 個（全体は約 $28{,}600$ 個）で、置き場所は、$U(1)$ からの持ち上げと $L$ 値（\textsf{New/OneLift/HeckeValues}、\textsf{TwistRatios}。$79$ 個）、下の鎖と補助の形式の四角形（\textsf{New/Determinant}。$40$ 個）、良いひねりの存在（\textsf{New/Congruences}。$40$ 個）、定義（\textsf{New/Foundation}。$11$ 個）、比較の作用素（$2$ 個）である。
 
 \begin{definition}[組]\label{def:pair}
-\leanhead{\lean{CriticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:375、New/OneLift/HeckeValues/CharacterLiftNorm.lean:73、New/Determinant/Twist/FitTwists.lean:120, 129}
-\leavevmode
+\leanhead{\lean{CriticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:371}
+データ $D$ を固定する（$t = 5r$、$b$ は $D$ の数。\ref{sec:setting}）。\textbf{組} $p = (\nu, z)$ とは、次の四つからなるものである。
+\begin{itemize}[nosep]
+\item $[U(1)]$ の指標 $\nu : U(1)(\mathbb{A}) \to \{w \in \mathbb{C} : |w| = 1\}$（\ref{sec:ex-lifts}）。
+\item 関数 $c : \Phi \to \mathbb{N}$（$\Phi$ は無限素点の集合）。$\nu$ の重さが $-c$ であるもの。Lean では \lean{negWeight}。
+\item $\nu$ の穏やかな部分 $\psi = (\psi_w)_w$：有限素点 $w$ ごとの、剰余体の乗法の指標（定義~\ref{def:twist}）。選んだ素点（$\pi_M$ を割る素点）の外では $\psi_w = 1$。
+\item 整数 $z$。
+\end{itemize}
+条件は、$1 \le z \le t$ と、すべての $\tau \in \Phi$ で $z \le c(\tau) \le 4b$ である。
+\end{definition}
+組は、指標と整数だけでできていて、エルミート空間を含まない。条件 $z \le c(\tau)$ は、下の行の長さ $c(\tau) - z$ が $0$ 以上になるためのもの、$1 \le z \le t$ は、$L$ 値の点の範囲である。
+
+\begin{definition}[組から決まるもの]\label{def:pairdata}
+\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.rowLengthSum}、\lean{CriticalPair.lValueData}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:75、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
+$p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{組} $p = (\nu, z)$ とは、整数 $z$（$1 \le z \le t$、$t = 5r$）と、$U(1)$ のアデールの保型指標 $\nu$ の組で、$\nu$ の重さが $-c$（$c : \Phi \to \mathbb{N}$、各無限素点 $\tau$ で $z \le c(\tau) \le 4b$）、分岐の部分 $\psi_w$（剰余体の指標。定義~\ref{def:twist}）が、選んだ素点（$\pi_M$ を割る素点）の外で自明なもの（\lean{CriticalPair}）。$c$ を Lean では \lean{negWeight} と書く。
-\item 組の\textbf{行の長さ}は $\ell_\tau = c(\tau) - z$（$\tau \in \Phi$）。組の持ち上げ（階数 $n = 2z$ の定値のユニタリ群の上の保型形式。$z \ge 2$ のとき。\lean{HasLiftRank}）の値に現れる jet の、素点 $\tau$ での微分の階数である。
-\item \textbf{空の行を持つ組}（\lean{HasEmptyRow}）：すべての $\tau$ で $c(\tau) = z$、つまり行の長さがすべて $0$ の組（と、$z \ge 2$）。微分を取らない場合。
-\item \textbf{分岐した組}（\lean{CriticalPair.IsRamified}）：分岐の部分が、選んだ素点でちょうど自明でない組。$\psi_w \ne 1 \iff w$ は選んだ素点。
-\item \textbf{$j$ 本目の持ち上げの主な組}（\lean{CriticalPair.IsMainPair}。$1 \le j \le m$）：次を満たす組。
+\item \textbf{行の長さ}：$\ell_\tau = c(\tau) - z$（$\tau \in \Phi$）。その和を $|\ell| = \sum_{\tau}\ell_\tau$ と書く。
+\item \textbf{組の持ち上げ}：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ $\varphi_\vartheta$（尺度を付けたもの。\lean{trivialLift}）。$U(2z)$ の上の代数的保型形式で、重さは「行一本、長さ $\ell_\tau$」である（定義~\ref{def:onerow}）。$\ell_\tau$ は、持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。
+\item \textbf{$L$ 値の代数的な部分}：
+\[
+  L^{\mathrm{alg}}(z, \nu\vartheta) \;=\; \frac{\|\varphi_\vartheta\|^2}{N(Q)^{2z - 1}} \;\in\; \mathbb{R}_{\ge 0} .
+\]
+\item \textbf{分母の上界}：自然数 $n_p = M^{4fz}\cdot(M d)^{|\ell|}$（$M$、$f$、$d$ は $D$ の数）。持ち上げの値の分母を払う数である。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean では、「$L$ 値の代数的な部分」は、持ち上げのノルムとして定義してある。}(3) は定義で、本物の $L$ 値との関係（$L^{\mathrm{alg}}(z, \nu\vartheta) = A\cdot L^S(z, \nu\vartheta)$、$A$ は $\vartheta$ によらない定数）は、別の定理である（定理~\ref{thm:normL}。Rallis の内積公式から出る）。
+\item \textbf{$z$ の二つの役割。}$z$ は、$L$ 値の点であると同時に、持ち上げの行き先の階数 $2z$ を決める。行の長さが $c(\tau) - z$ になるのは、このためである（定義~\ref{def:onerow}）。
+\item 持ち上げの行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合で与える（\lean{HasLiftRank}）。
+\end{itemize}
+
+\begin{definition}[組の種類]\label{def:pairkinds}
+\leanhead{\lean{CriticalPair.HasEmptyRow}、\lean{CriticalPair.IsRamified}、\lean{CriticalPair.IsMainPair}、\lean{IsMainPair.isRamified}、\lean{IsMainPair.negWeight_sub_z_mem_Icc}、\lean{quotientPair}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:71、New/Determinant/Twist/FitTwists.lean:117、New/Determinant/Twist/FitTwists.lean:123、New/Determinant/Twist/FitTwists.lean:143、New/OneLift/HeckeValues/AlgebraicPartSize.lean:478、New/Determinant/Chain/Moduli.lean:302}
+$p = (\nu, z)$ を組とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{空の行を持つ組}：$z \ge 2$ で、すべての $\tau$ で $c(\tau) = z$（行の長さがすべて $0$）。持ち上げの値に、微分が現れない場合である。
+\item \textbf{分岐した組}：穏やかな部分が、選んだ素点でちょうど自明でない組。$\psi_w \ne 1 \iff w$ は選んだ素点。
+\item \textbf{$j$ 本目の持ち上げの主な組}（$1 \le j \le m$）：次を満たす組。
   \begin{itemize}[nosep]
   \item $m < z \le r$。
-  \item 分岐の部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
-  \item すべての $\tau$ で $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（$w_j$ は $j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
+  \item 穏やかな部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
+  \item すべての $\tau$ で $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（$w_j$ は、$j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
   \end{itemize}
-  主な組は分岐した組である（\lean{IsMainPair.isRamified}）。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。
+  主な組は、分岐した組である。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす。
+\item \textbf{指標の商の組}（自然数 $n$ ごとに一つ）：指標が $(\upsilon^{-\Delta}\chi)^n$、点が $z = t$ の組（\lean{quotientPair}）。$j$ 本目の持ち上げの指標を $\mu_j$ と書くと、どの $i$ についても、この指標は $\mu_{i+n}/\mu_i$ に等しい。下の鎖の四角形の定数（$L$ 値の比 $\rho_{ij}$）を番号付ける。
 \end{enumerate}
 \end{definition}
 
-\begin{definition}[$L$ 値]\label{def:Lvalue}
-\leanhead{\lean{AutChar.L}、\lean{CriticalPair.ratio}}{Lib/ClassField/Avatar/HeckeBaseChange.lean:76、New/Determinant/Twist/FitTwists.lean:83}
-$\nu$ を $U(1)(\mathbb{A})$ の保型指標、$S$ を $E$ の有限素点の集合とする。
+\begin{definition}[$L$ 値、$L$ 値の比]\label{def:Lvalue}
+\leanhead{\lean{AutChar.L}、\lean{CriticalPair.ratio}}{Lib/ClassField/Avatar/HeckeBaseChange.lean:74、New/Determinant/Twist/FitTwists.lean:79}
+$\nu$ を $[U(1)]$ の指標、$S$ を $E$ の有限素点の集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\nu$ の底変換 $\nu^{E}(x) = \nu(x/\bar x)$ は、$E$ のヘッケ指標である。$S \cup \bar S$ の外のオイラー積
 \[
   L^S(s, \nu) = \prod_{w \notin S \cup \bar S}\bigl(1 - \nu^{E}(\varpi_w)\,q_w^{-s}\bigr)^{-1}
 \]
-を、$\nu$ の（部分）$L$ 関数という（$\varpi_w$ は $w$ の素元）。$S \cup \bar S$ が分岐する素点を含むとき、ヘッケの $L$ 関数の、$S \cup \bar S$ の因子を除いたものである。整数 $z$ での値 $L^S(z, \nu)$ を\textbf{$L$ 値}という。
-\item 組 $p = (\nu, z)$（定義~\ref{def:pair}）と、(分岐が有限個の素点に収まる) 指標 $\vartheta$、符号 $s = \pm 1$ について、\textbf{$L$ 値の比}を
+を、$\nu$ の（部分）$L$ 関数という（$\varpi_w$ は $w$ の素元、$q_w$ は剰余体の元の数）。$S \cup \bar S$ が分岐する素点を含むとき、ヘッケの $L$ 関数の、$S \cup \bar S$ の因子を除いたものである。整数 $z$ での値 $L^S(z, \nu)$ を\textbf{$L$ 値}という。
+\item 組 $p = (\nu, z)$、穏やかな指標 $\vartheta$（法 $Q$）、符号 $s = \pm 1$ について、\textbf{$L$ 値の比}を
 \[
   \mathrm{ratio}_p(\vartheta^{s}) = \frac{\bigl|L^{S_0 \cup Q}\bigl(z, (\nu\vartheta^{s})^{-1}\bigr)\bigr|}{\bigl|L^{S_0}\bigl(z, \nu^{-1}\bigr)\bigr|}
 \]
-とする。$S_0$ は選んだ素点（レベルの素点）の集合、$Q$ は $\vartheta$ のモジュラス。分母がひねらない側、分子がひねった側である。
+とする。$S_0$ は、選んだ素点の集合。分母がひねらない側、分子がひねった側である。
 \end{enumerate}
 \end{definition}
 下界の章（\ref{ch:lower} 章）に出てくる $L$ 値は、すべてこの種類のものである。Lean の注釈はこれを Hecke value と呼ぶが、この文書では $L$ 値と書く。ヘッケ作用素の固有値ではない。オイラー積の式は、定義の注釈と名前から書いた（係数の定義 \lean{heckeCoeff} の中身は読んでいない）。以下、$S_0$ や $Q$ を省いて $L(z, \nu^{-1})$ のように書くことがある。
+
+\textbf{組は、三つの場面をつなぐ。}同じ組が、次の三つの場面に出てくる。だから、「この $L$ 値は、この持ち上げのノルムで、このひねりの族の値である」と言える。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+場面 & 組が番号付けるもの & 場所 \\
+\midrule
+鎖と、補助の持ち上げ & 体積を $L$ 値に直すときに出てくる $L$ 値（四角形の定数 $\rho_{ij}$、段の $L$ 値の積 $\Gamma_j$）。指標の商の組、主な組 & \ref{ch:relations} 章、\ref{sec:steptoL}、\ref{ch:exchange} 章 \\
+$U(1)$ からの持ち上げ & 持ち上げ $\varphi_\vartheta$、その jet、ノルム、分母。$L$ 値を、計算できる量に戻す所 & 定理~\ref{thm:normL}、jet の評価 ②・④（\ref{sec:e2}、\ref{sec:e4}） \\
+良いひねり & ひねり $\vartheta$ を動かしたときの値の族（Lean は、値を補間する測度として扱う。\lean{IsTwistMeasure}）。$L$ 値の比を抑える所 & \ref{ch:goodtwists} 章 \\
+\bottomrule
+\end{tabular}
+\end{center}
+定義の式（組、行の長さ、持ち上げ、代数的な部分、分母）は、Lean の定義を読んだ。良いひねりの場面で組がどう使われるか（測度、ガロア表現、セルマー群との関係）は、定義の注釈の冒頭を見ただけである。
 
 \subsection{ひねり付きの格子、余体積と指数、高さ}\label{sec:ubprep}
 
