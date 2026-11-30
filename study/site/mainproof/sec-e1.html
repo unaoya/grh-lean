@@ -8,7 +8,7 @@
 <h2 id="sec:e1"><span class="secno" data-lv="1">8.3</span> 無限素点：① 大きさの上界</h2>
 <p><span class="anchor"></span></p>
 <p>持ち上げの核の成分（シューア jet）の、<strong>すべてのガロア共役</strong>の大きさを、上から抑える。対象のベクトルは、真空の組み合わせ（<a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の (A1)）。上界で、鎖の一本の持ち上げが値のノルムを何倍にするかを与える（定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.3</a>。<a class="ref" href="ch-rows.html#ch:rows">3</a> 章）。証明の細部は付録 <a class="ref" href="app-e1.html#app:e1">A.1</a> に置き、ここでは主張と、証明の形を述べる。</p>
-<h3 id="zztok1954zz-なぜすべての共役の大きさが要るか"><span class="secno" data-lv="2">8.3.1</span> なぜ、すべての共役の大きさが要るか</h3>
+<h3 id="zztok2001zz-なぜすべての共役の大きさが要るか"><span class="secno" data-lv="2">8.3.1</span> なぜ、すべての共役の大きさが要るか</h3>
 <p>① は「jet のある一つの複素数の値が小さい」ではなく、「jet の<strong>すべての</strong>ガロア共役が小さい」という主張である。これが要るのは、上界が積公式の形の議論だからである。余体積の上界（定義 <a class="ref" href="sec-ubprep.html#def:covol">1.36</a>）は、すべての <span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> について、共役した座標のグラム行列式を抑える、という条件になっている。① はその無限素点の側（<span class="math inline">\(E\)</span> のすべての無限素点での大きさ）を与え、有限素点の側（付値）は ③ が与える。<span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span> は <span class="math inline">\(E\)</span> の無限素点を置換するので（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/PrimeDecomposition.lean#L48"><code>placePerm</code></a>）、① の結論の指数も、<span class="math inline">\(\Phi\)</span> 全体の行の長さについての和になっている。上界での使い方（変数に何を入れるか）は、<a class="ref" href="sec-perliftsize.html#sec:perliftsize">3.4</a> で述べた。</p>
 <p>任意の共役は、解析では直接抑えられない。そこで、CM 理論で「共役もまたテータ関数の jet」に直す。</p>
 <ul>
@@ -18,7 +18,7 @@
 <li><p>任意の <span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> は、絶対値を変えずに <span class="math inline">\(K\)</span> 上の自己同型に取り替えられる（<span class="math inline">\(\sigma\)</span> が <span class="math inline">\(K\)</span> を動かすなら複素共役と合成する。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L509"><code>normPreservingAut_spec</code></a>）。だから <span class="math inline">\(K\)</span> 上の <span class="math inline">\(\sigma\)</span> だけ扱えばよい。</p></li>
 </ul>
 <p><strong>解釈</strong>（推測を含む）：CM 理論は「共役をとる」という代数の操作を、「別のテータ関数に取り替える」という解析で扱える操作に変える橋になっている。① の閉包の大部分が CM 理論とヴェイユ表現の Lib なのは、このため。</p>
-<h3 id="zztok1961zz-証明の形四つの段"><span class="secno" data-lv="2">8.3.2</span> 証明の形：四つの段</h3>
+<h3 id="zztok2008zz-証明の形四つの段"><span class="secno" data-lv="2">8.3.2</span> 証明の形：四つの段</h3>
 <p>証明は四つの段に分かれる。各段の主張と、段の間の受け渡しは付録 <a class="ref" href="app-e1.html#app:e1">A.1</a> にある。</p>
 <div class="center">
 <div class="tablewrap"><table>

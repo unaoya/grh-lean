@@ -958,6 +958,44 @@ $U(1)$ からの持ち上げ & 持ち上げ $\varphi_\vartheta$、その jet、�
 \end{center}
 定義の式（組、行の長さ、持ち上げ、代数的な部分、分母）は、Lean の定義を読んだ。良いひねりの場面で組がどう使われるか（測度、ガロア表現、セルマー群との関係）は、定義の注釈の冒頭を見ただけである。
 
+\subsubsection{$U(1)$ からの持ち上げは、どこに出てくるか}\label{sec:pairliftwhere}
+
+組の持ち上げは、この文書の中で、いくつかの呼び名で出てくる：\textbf{組の持ち上げ}、\textbf{$U(1)$ からの持ち上げ}、\textbf{階数 $1$ の持ち上げ}、\textbf{行一本の持ち上げ}、\textbf{ひねらない持ち上げ}（$\vartheta = 1$ の場合）、\textbf{定数関数 $1$ のテータ持ち上げ}（の定数倍）。どれも、同じ物（定義~\ref{def:pairdata} の $\varphi_\vartheta$。Lean の \lean{trivialLift}）、または、その正規化する前のもの $\varphi_0$ である。出てくる所を、役目ごとに並べる。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+場所 & そこでの役目 & そこでの呼び名 \\
+\midrule
+\ref{sec:sinfjet}、\ref{sec:e2} & jet の評価 ②：ノルムの二乗の、ガロア共役の大きさが、行の長さごとの $s_\infty$ の和になる（定理~\ref{thm:e2}） & 階数 $1$ の持ち上げ、組の持ち上げ \\
+\ref{sec:twists} & ひねった持ち上げと、ひねらない持ち上げを比べる & 階数 $1$ の持ち上げ、ひねらない持ち上げ \\
+\ref{sec:youngjet}、\ref{sec:youngc}、\ref{sec:lowerdiagrams} & ヤング図形が、行一本の場合。下界の側のヤング図形 & 階数 $1$ の持ち上げ、組の持ち上げ \\
+\ref{sec:steptoL} & $L$ 値を、持ち上げのノルムに直す（定理~\ref{thm:normL}）。核は、上界と同じテータ核（定理~\ref{thm:pairkernel}） & 行一本の持ち上げ、$U(1)$ からの持ち上げ \\
+\ref{sec:threekinds}、\ref{sec:samekernels} & 四つの系列の持ち上げの一つとして & 組の持ち上げ \\
+\ref{sec:ex-lifts}、\ref{sec:general} & 指標の持ち上げの例。定数関数 $1$ のテータ持ち上げの定数倍であること & 組の持ち上げ、定数関数 $1$ のテータ持ち上げ \\
+\ref{sec:thetas}、\ref{sec:e4}、\ref{sec:jetsummary} & jet の評価：値が、ブロックのデータのテータ関数の jet であること。④ では、試験形式との対の付値を上から抑える & 階数 $1$ の持ち上げ、組の持ち上げ \\
+\ref{sec:gt-stages}、\ref{sec:gt-stage1}、\ref{sec:gt-stage3} & 良いひねり：$L$ 値の比を、持ち上げのノルムとして扱う（段 2）。主な組ごとの降下のデータと、階数 $1$ の主成分（段 1）。持ち上げの張る直線 $\mathbb{C}\varphi_\vartheta$ への射影の分母（段 3） & $U(1)$ からの持ち上げ \\
+\ref{sec:common}、\ref{sec:CtoE2}、\ref{sec:CtoE4}、\ref{sec:CtoE1} & 下界：主な組の $L$ 値の比を、ノルムの比 $N(Q)^{2z-1}\|\varphi_1\|^2/\|\varphi_\vartheta\|^2$ に直す。ひねらない持ち上げのノルムの高さ（定理~\ref{br:thm:norm}）。試験形式との対（定理~\ref{br:thm:test}）。空の行を持つ組の値（定理~\ref{br:thm:flat}） & ひねらない持ち上げ、階数 $1$ の持ち上げ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean では、正規化した持ち上げ \lean{CriticalPair.trivialLift} を直接使う宣言は $21$ 個で、全部 \textsf{New/OneLift}（\textsf{HeckeValues} の $18$ 個、\textsf{TwistRatios} の $3$ 個）にある。正規化する前の \lean{LValueData.trivialLift} を直接使う宣言は $29$ 個で、\textsf{New/OneLift} の $24$ 個のほか、良いひねりの族の定義（\textsf{New/Determinant/Twist/FitTwists} の $2$ 個）と、良いひねりの存在（\textsf{New/Congruences} の $3$ 個）にある（印 \texttt{snap-20261201-1} の依存のデータ）。表の「場所」と「呼び名」は、この文書の中を語で探して拾った。役目の説明は、それぞれの節の記述による。
+
+\subsubsection{組の持ち上げの作り方}\label{sec:pairlift}
+
+組の持ち上げ（定義~\ref{def:pairdata}）は、次のように作る（この小節は、jet の評価 ② の節 \ref{sec:e2} から移した）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{持ち上げる先}：階数 $n = 2z$ の標準の定値空間。$z \ge 2$ を仮定する（\lean{HasLiftRank}）。
+\item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本だけのヤング図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $J = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
+\item \textbf{正規化していない持ち上げ} $\varphi_0$（\lean{LValueData.trivialLift}、\src{CharacterLift.lean:224}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのデータ（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
+\item \textbf{正規化した持ち上げ} $\varphi$（\lean{CriticalPair.trivialLift}、\src{CharacterLiftNorm.lean:105}）：
+\[
+  \varphi = c_P^{\,n}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{J}\cdot\varphi_0 .
+\]
+$c_P^{\,n}$ は真空を整にする定数（\ref{sec:intdata}）、$\bar\pi_M\cdot\mathrm{jetScale}$ は微分の尺度（上界の鎖の核の尺度と同じ。例~\ref{ex:liftkernel}）で、微分の階数の和 $J$ だけ掛ける。
+\end{itemize}
+$\varphi$ の値は、ワイル加群（各素点で対称冪 $\mathrm{Sym}^{\ell_\tau}$）のベクトルで、成分は、ブロックのデータのテータ関数を、素点 $\tau$ の変数について $\ell_\tau$ 階微分した jet の、類の上の有限和である。
+
 \subsection{ひねり付きの格子、余体積と指数、高さ}\label{sec:ubprep}
 
 上界の三つの定理と下界の定理（\ref{sec:ubgoal}）は、目標の保型形式の族の、大きさ（余体積）と分母（指数）についての主張である。その言葉を定義する。主不等式の組み立て（\ref{sec:assemble}）でも、同じ言葉を使う。大きさは、すべて対数で測る。
@@ -3972,20 +4010,15 @@ $U(1)$ からの階数 $1$ の持ち上げ（組の持ち上げ。\ref{sec:three
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/OneLift/HeckeValues}）。}}
 
 
-\subsubsection{対象：組 $(\nu, z)$ の持ち上げ}
-
-組 $p = (\nu, z)$ と、その種類（空の行を持つ組、主な組、分岐した組）は、定義~\ref{def:pair} で述べた。組の持ち上げは、次のように作る。
-\begin{itemize}[leftmargin=*]
-\item \textbf{持ち上げる先}：階数 $n = 2z$ の標準の定値空間。$z \ge 2$ を仮定する（\lean{HasLiftRank}）。
-\item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = c(\tau) - z$ の行が一本だけのヤング図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $J = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
-\item \textbf{正規化していない持ち上げ} $\varphi_0$（\lean{LValueData.trivialLift}、\src{CharacterLift.lean:224}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのデータ（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
-\item \textbf{正規化した持ち上げ} $\varphi$（\lean{CriticalPair.trivialLift}、\src{CharacterLiftNorm.lean:105}）：
+\begin{theorem}[②、階数 $1$ の持ち上げのノルムの共役の大きさ（定理~\ref{thm:e2} の再掲）]\label{thm:e2goal}
+\leanhead{\lean{Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:363}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\sigma$ がある：$z \ge 2$ のすべての組 $p = (\nu, z)$ について、ひねり無しの正規化した持ち上げ $\varphi$（\ref{sec:pairlift}）は
 \[
-  \varphi = c_P^{\,n}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{J}\cdot\varphi_0 .
+  \log\bigl|\sigma\bigl(\|\varphi\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau),\qquad \ell_\tau = c(\tau) - z
 \]
-$c_P^{\,n}$ は真空を整にする定数（\ref{sec:intdata}）、$\bar\pi_M\cdot\mathrm{jetScale}$ は微分の尺度（上界の鎖の核の尺度と同じ。例~\ref{ex:liftkernel}）で、微分の階数の和 $J$ だけ掛ける。
-\end{itemize}
-$\varphi$ の値は、ワイル加群（各素点で対称冪 $\mathrm{Sym}^{\ell_\tau}$）のベクトルで、成分は、ブロックのデータのテータ関数を、素点 $\tau$ の変数について $\ell_\tau$ 階微分した jet の、類の上の有限和である。
+を満たす。ここで $r$ は実数で $-4f \le r$、さらに $p$ が空の行を持つなら $r \le 4f$。$s_\infty(j) = \log j! + j\log(M/\Omega)$。
+\end{theorem}
+この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。
 
 \subsubsection{証明の三つの部品}
 
