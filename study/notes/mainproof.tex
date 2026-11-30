@@ -2652,7 +2652,9 @@ Rallis の内積公式（一般の階数） & 倍にした空間 $S \oplus S^-$ 
 \end{definition}
 多項式にガウス関数を掛けたもの（保型形式の重さを決める、ふつうのデータ）は、どれもシュワルツである。シュワルツのベクトルという言葉が要るのは、この章の証明が、多項式でないデータ（隆起関数を掛けたもの、錐の上で積分したもの）を作るからである。Lean でこの言葉が出るのは、このフォルダと、それが使う Lib のファイル（定数項、テイトの積分、混合模型）、出口 2 を使う所だけで、上界、定理 B、良いひねり、jet の評価には出てこない。
 
-\subsection{ゴール}
+\subsection{ゴールと、二つの出口}\label{sec:ex-use}
+
+主定理（定理~\ref{thm:exchange}）と、それを使う形に直した二つの定理（出口 1、出口 2）を、同じ記号で述べる。三つは、同じ一つの等式である。
 
 $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。
 \begin{definition}[$L$ 値の積、穏やかな指標、法 $\mathfrak{m}$ のデータ、空間の指標]\label{def:ex-terms}
@@ -2700,78 +2702,116 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 \item Lean の定義は、$R$ の部分環 $O$ を取り、$k$ を「成分も、逆の成分も $O$ に入る行列」に限った形である。定理では $O = R$。証明の途中では、$R$ が局所体の積、$O$ がその整数環になる。
 \end{itemize}
 
-\textbf{対応する関数は、どこで使うか。}交換の恒等式は、「対応する関数の組を入れると、二つの持ち上げが等しい」という形の主張である。使う側は、対応する組を具体的に一つ選んで、欲しい等式を取り出す。
-\begin{itemize}[leftmargin=*]
-\item \textbf{この章の中}：段 1・2 は、標準の組についての主張である。段 3 が、対応する組の全部に広げる（定理~\ref{thm:ex-s3}）。
-\item \textbf{出口 1（四角形）}：二つの道の作用素 $\Theta(x)$、$\Theta'(y)$ は、有限環の上の行列 $x$、$y$ ごとに決まる（その行列の所だけで $1$ になる関数を、データに入れる）。主張は、対応するすべての $\Psi$、$\Psi'$ について $\sum_y\Psi'(y)\,\Theta'(y) = (\kappa/c)\sum_x\Psi(x)\,\Theta(x)$、という形である（\lean{SquareLaw}）。鎖の側（\src{New/Determinant/Chain/ChainNorms.lean}、\src{New/Determinant/AuxiliaryForms/Turns.lean}）は、ブロックの行列式から作った対応する組（\lean{areMatched_blockDeterminantFns}）を入れて、鎖の持ち上げのデータについての等式を取り出す。
-\item \textbf{出口 2（定値の空間）}：「三回の交換」（\src{New/OneLift/ComparisonOperator}）で、同じように、行列式から作った対応する組を入れる。
-\end{itemize}
-Lean で \lean{AreMatched} が出るファイルは、このフォルダの $8$ 個、出口を使う側の $6$ 個（\textsf{ComparisonOperator} $3$、\textsf{AuxiliaryForms} $2$、\textsf{Chain} $1$）、Lib の $3$ 個（定義と、直線に沿ったガウス和、定数項）である。上界、定理 B、良いひねりには出てこない。
 
-\begin{theorem}[交換の恒等式]\label{thm:exchange}
-\leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1157、New/Determinant/Exchange/TheoremForPartners.lean:1072}
-$e$ を $0$ 以上の整数とする。エルミート空間 $W$、$V$、$V'$ が
+\textbf{三つの定理に共通の設定。}次を、\textbf{設定 (E)} と呼ぶ。
+\begin{itemize}[leftmargin=*]
+\item \textbf{空間}：$e$ を $0$ 以上の整数とする。エルミート空間 $W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）が
 \[
   \dim V = \dim V' + 2e,\qquad \dim W = \dim V + \dim V'
 \]
-を満たし、$W$ の負の符号の数 $q$ が、$V$ と $V'$ の負の符号の数の和に等しいとする。整数の組 $\mu = (\mu_\tau)$ が、すべての無限素点 $\tau$ で
-\[
-  2q + 2 \;\le\; \dim W \;\le\; 2\mu_\tau + 2q
-\]
-を満たすとする（\lean{ExchangeRange}）。$v$ を、組 $(V', W)$ のシュワルツのベクトルとする。
+を満たし、$W$ の負の符号の数 $q$ が、$V$ と $V'$ の負の符号の数の和に等しい。
+\item \textbf{重さの範囲}：整数の組 $\mu = (\mu_\tau)$ が、すべての無限素点 $\tau$ で $2q + 2 \le \dim W \le 2\mu_\tau + 2q$ を満たす（\lean{ExchangeRange}）。
+\item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。$W$ の指標は $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$V$ の指標 $\alpha$ と $V'$ の指標 $\alpha'$ は、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu \text{ の底変換})^{-1}$ を満たす。
+\item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$A = \dim V$、$B = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
+\end{itemize}
 
-このとき、正の実数 $K$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって、次が成り立つ（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）。重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ のすべての指標 $\nu$ について、複素数 $c$ があって、
+\begin{definition}[大きい側、小さい側の、指標の持ち上げ]\label{def:ex-LS}
+\leanhead{\lean{Exchange.thetaIntegral}、\lean{pairTheta}、\lean{modDatum}}{Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/Defs.lean:246}
+設定 (E) で、無限素点のフォックのベクトル $x$（組 $(W, V)$ の）、$v$（組 $(V', W)$ の）について、$U(W)$ の上の関数
+\begin{align*}
+  \mathcal{L}_x(\Phi)(g) &= \int_{[U(V)]}\theta^{W, V}_{\beta, \alpha}(x \otimes \Phi)(g, h)\,dh, \\
+  \mathcal{S}_v(\Psi)(g) &= \int_{[U(V')]}\theta^{V', W}_{\alpha', \beta}(v \otimes \Psi)(h, g)\,dh
+\end{align*}
+を置く（核は定義~\ref{def:ex-kernel}）。$\mathcal{L}$ が\textbf{大きい側}（$U(V)$ からの、指標の持ち上げ）、$\mathcal{S}$ が\textbf{小さい側}（$U(V')$ からの、指標の持ち上げ）である。どちらも、$\Phi$、$\Psi$ について線形である。行列 $x_0$ の所だけで $1$ になる関数を $\delta_{x_0}$ と書くと、$\Phi = \sum_{x_0}\Phi(x_0)\,\delta_{x_0}$ なので、$\mathcal{L}_x(\Phi) = \sum_{x_0}\Phi(x_0)\,\mathcal{L}_x(\delta_{x_0})$。
+\end{definition}
+
+\begin{theorem}[交換の恒等式]\label{thm:exchange}
+\leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1157、New/Determinant/Exchange/TheoremForPartners.lean:1072}
+設定 (E) の空間と重さの範囲を取り、$v$ を、組 $(V', W)$ のシュワルツのベクトルとする。このとき、正の実数 $K$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）、設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{大きさ}：$c \ne 0$ で、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$。
-\item \textbf{指標の持ち上げの等式}：$W$ の指標を $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$ とする。$V$ の指標 $\alpha$ と $V'$ の指標 $\alpha'$ が
+\item \textbf{等式}：設定 (E) のすべての $\alpha$、$\alpha'$ と、対応するすべての $\Phi$、$\Psi$ について
 \[
-  \alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = \bigl(\nu \text{ の底変換}\bigr)^{-1}
-\]
-を満たすなら、$\chi$ について対応するすべての関数 $\Phi$、$\Psi$（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$A = \dim V$、$B = \dim V'$）と、すべての $g \in U(W)$ について
-\[
-  \underbrace{\int_{[U(V)]}\theta^{W, V}_{\beta, \alpha}(x \otimes \Phi)(g, h)\,dh}_{U(V) \text{ からの、指標の持ち上げ}}
-  \;=\; c\cdot\underbrace{\int_{[U(V')]}\theta^{V', W}_{\alpha', \beta}(v \otimes \Psi)(h, g)\,dh}_{U(V') \text{ からの、指標の持ち上げ}} .
+  \mathcal{L}_x(\Phi) \;=\; c\cdot\mathcal{S}_v(\Psi) .
 \]
 \end{enumerate}
 \end{theorem}
-結論の定数の大きさに出る数は、$e$ だけである。次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $B$ 列、最後の $A$ 行」に使う）。
 \begin{itemize}[leftmargin=*]
-\item \textbf{読み方。}左辺は、大きい側の群 $U(V)$ の指標を $U(W)$ へ持ち上げたもの、右辺は、小さい側の群 $U(V')$ の指標を $U(W)$ へ持ち上げたものである。二つは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。次元の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。
-\item \textbf{指標の位置づけ。}核を書くには、二つの空間のそれぞれに指標が要る（定義~\ref{def:ex-kernel}）。$W$ の指標 $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。$V$ と $V'$ の指標 $\alpha$、$\alpha'$ は、上の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
-\item \textbf{$e = 0$ のとき}は、$L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
+\item \textbf{読み方。}大きい側の群 $U(V)$ の指標を $U(W)$ へ持ち上げたものと、小さい側の群 $U(V')$ の指標を $U(W)$ へ持ち上げたものは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。次元の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。$e = 0$ なら $L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
+\item \textbf{結論の定数の大きさに出る数は、$e$ だけである。}次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。
+\item \textbf{指標。}$W$ の指標 $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。$V$ と $V'$ の指標は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
+\item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x$ がシュワルツであることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
+\item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $B$ 列、最後の $A$ 行」に使う）。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
 \end{itemize}
 
-\subsection{どこで使われるか}\label{sec:ex-use}
+\textbf{二つの出口の形。}どちらも、主定理に、次の二つの操作をしたものである。
+\begin{enumerate}[leftmargin=*,nosep]
+\item $x$ を、使う側の多項式のベクトル $P$ に取り替える。同じ重さなので、定数倍の違いしか出ない：$\mathcal{L}_x = \kappa\cdot\mathcal{L}_P$。この $\kappa$ は、$0$ かもしれない。
+\item $U(W)$ の上の関数を、使う形に読み替える。
+\end{enumerate}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}}
+\toprule
+ & 設定 (E) に足すこと & 等式 \\
+\midrule
+主定理 & — & $\mathcal{L}_x(\Phi) = c\cdot\mathcal{S}_v(\Psi)$ \\
+出口 1 & $W = W_1 \oplus W_2$ & $\kappa\cdot\mathcal{L}_P(\Phi) = c\cdot\mathcal{S}_{P'}(\Psi)$ を、$W_1$ の上の形式から $W_2$ の上の形式への作用素の等式として読む：$\kappa\sum_{x_0}\Phi(x_0)\,\Theta(x_0) = c\sum_{y_0}\Psi(y_0)\,\Theta'(y_0)$ \\
+出口 2 & $V$ は標準の定値空間 & $\kappa'\cdot\mathcal{L}_{P}(\Phi) = c\cdot\mathcal{S}_{P'}(\Psi)$ で、左辺が、類の上の有限和になる \\
+\bottomrule
+\end{tabular}
+\end{center}
+$c$ は、三つの式で同じ $c$（大きさは $K\,L_*(e)$）である。$\kappa$、$\kappa'$ は、出口でだけ現れる。
 
-フォルダの外（\textsf{New} のほかのフォルダ）から使われる宣言は $14$ 個で、定理は実質二つである（印 \texttt{snap-20261130-1} の依存のデータ）。定理~\ref{thm:exchange} そのものは、外から直接は使われない。二つの形に直してから使われる。
-
-\begin{theorem}[出口 1：四角形。上がって下がる $=$ 下がって上がる]\label{thm:ex-square}
-\leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}}{New/Determinant/Exchange/OneSquare.lean:934、New/Determinant/Exchange/OneSquare.lean:1038、New/Determinant/Exchange/OneSquare.lean:758}
-四つのエルミート空間 $A'$、$A$、$U_1$、$U_2$ があって、$A$ の階数は $A'$ の階数 $+ 2e$ とする。$U_1$ の上の保型形式を $U_2$ の上の保型形式へ送る道が、二つある。
-\begin{itemize}[nosep]
-\item $\Theta$：$U_1$ から $A$ へ持ち上げ、$A$ から $U_2$ へ下ろす（大きい空間 $A$ を通る）。
-\item $\Theta'$：$U_1$ から $A'$ へ下ろし、$A'$ から $U_2$ へ持ち上げる（小さい空間 $A'$ を通る）。
+\begin{theorem}[出口 1：四角形。大きい側を通る道 $=$ 小さい側を通る道]\label{thm:ex-square}
+\leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}、\lean{Exchange.SquareLaw}}{New/Determinant/Exchange/OneSquare.lean:934、New/Determinant/Exchange/OneSquare.lean:1038、New/Determinant/Exchange/OneSquare.lean:758、New/Determinant/Exchange/SquareLaw.lean:57}
+設定 (E) で、$W = W_1 \oplus W_2$ とする。多項式 $P_1$、$P_2$（組 $(W_1, V)$、$(W_2, V)$ の無限素点のデータ）と、$P'_1$、$P'_2$（組 $(V', W_1)$、$(V', W_2)$ の）が、$W_1$、$W_2$、$V$、$V'$ の上の保型形式の型を、互いに移すとする（\lean{IsPairEdge}。条件の全体が \lean{IsSquare}）。$W_1$ の上の形式を $W_2$ の上の形式へ送る作用素を、二つ置く。
+\begin{align*}
+  \Theta(x_0) &= \bigl(V \to W_2 \text{ の持ち上げ}\bigr)\circ\bigl(W_1 \to V \text{ の持ち上げ}\bigr), \\
+  \Theta'(y_0) &= \bigl(V' \to W_2 \text{ の持ち上げ}\bigr)\circ\bigl(W_1 \to V' \text{ の持ち上げ}\bigr).
+\end{align*}
+$\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\delta_{x_0}$ の二つの列の塊である。$\Theta'(y_0)$ のデータは、$P'_1$、$P'_2$ と、$\delta_{y_0}$ の二つの行の塊である。
+このとき、正の実数 $K$、組 $(W, V)$ のシュワルツのベクトル $x$、複素数 $\kappa$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{$\kappa$ は、$x$ と多項式のベクトルの比である}：$W_1$、$W_2$ の上の形式 $f_1$、$f_2$ について、$x$ をデータに入れた積分は、$\int f_2\cdot\Theta(x_0)f_1$ の $\kappa$ 倍である。
+\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、対応するすべての $\Phi$、$\Psi$ について
+\[
+  \kappa\cdot\sum_{x_0}\Phi(x_0)\,\Theta(x_0) \;=\; c\cdot\sum_{y_0}\Psi(y_0)\,\Theta'(y_0) .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{主定理との対応}（メインの読み）。$W = W_1 \oplus W_2$ なら、核は積に分かれる（\ref{sec:ex-lifts}）。$U(W)$ の上の関数を $(g_1, g_2)$ に制限して、$f_1(g_1)\,f_2(g_2)$ を掛けて積分すると、$\mathcal{L}_{P}(\delta_{x_0})$ は $\langle f_2, \Theta(x_0)f_1\rangle$ に、$\mathcal{S}_{P'}(\delta_{y_0})$ は $\langle f_2, \Theta'(y_0)f_1\rangle$ になる。小さい側の $v$ は、初めから多項式のベクトル（$P'_1$ と $P'_2$ の積）を入れる（Lean の証明を読んだ）。大きい側だけ、$x$ を $P_1$、$P_2$ に取り替えるので、$\kappa$ が出る。
+\item Lean の主張は、等式を $c$ で割った形 $\sum\Psi(y_0)\,\Theta'(y_0) = (\kappa/c)\sum\Phi(x_0)\,\Theta(x_0)$ で書いてある（述語 \lean{SquareLaw}。有限環の上の行列の関数についての「四角形の法則」）。Lean の文字は、空間が $U_1$、$U_2$、$A$、$A'$、関数が $\Psi$、$\Psi'$ で、ここでの $W_1$、$W_2$、$V$、$V'$、$\Phi$、$\Psi$ にあたる。
+\item \textbf{使う所}：三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理。鎖のノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。使う側は、ブロックの行列式から作った対応する組（\lean{areMatched_blockDeterminantFns}）を入れて、鎖の持ち上げのデータについての等式を取り出す。
 \end{itemize}
-符号、重さ、指標についての条件（\lean{IsSquare}）のもとで、正の実数 $K$、無限素点のシュワルツのベクトル $w$、複素数 $\kappa$（$0$ でもよい）があって、次の二つが成り立つ。(i) $w$ をデータに入れた上の側の積分は、多項式のデータでの対 $\int f_2\cdot\Theta_i(x)f_1$ の $\kappa$ 倍である。(ii) 穏やかな指標 $\nu_i$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*(\nu_i, e)$ となる $c$ があり、対応するすべての関数 $\Psi$、$\Psi'$ について
-\[
-  \sum_y \Psi'(y)\,\Theta'_i(y) \;=\; \frac{\kappa}{c}\ \sum_x \Psi(x)\,\Theta_i(x) .
-\]
-$K$、$w$、$\kappa$ は、$i$ によらない。(i) が、$\kappa$ が何の比であるかを述べている。
-\end{theorem}
-これは、定理~\ref{thm:exchange} を空間 $W = U_1 \oplus U_2$ に当て、指標の持ち上げの等式を、保型形式の持ち上げの合成の等式に読み替えたものである（核が、$U_1$ の核と $U_2$ の核の積になる。\ref{sec:ex-lifts}）。$A$、$A'$ が、定理~\ref{thm:exchange} の $V$、$V'$ にあたる。使うのは、三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理である。鎖のノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。
 
-\begin{theorem}[出口 2：定値の空間と、行列式のデータ]\label{thm:ex-explicit}
+\begin{theorem}[出口 2：大きい側が、標準の定値空間のとき]\label{thm:ex-explicit}
 \leanhead{\lean{Exchange.exists_twistedClassSum_comparison}、\lean{Exchange.exists_classSum_eq_thetaIntegral_up_to_scale}}{New/OneLift/ComparisonOperator/ExplicitMatching.lean:771、New/OneLift/ComparisonOperator/ExplicitMatching.lean:882}
-$W$（階数 $N$）と $V'$（階数 $r'$）が、どちらも負の符号を $l$ 個持ち、$V = I_r$ を階数 $r$ の標準の定値空間とする（$N = r + r'$、$r = r' + 2e$、$N = 2l + 2s_0$、$s_0 \ge 1$）。このとき、正の実数 $K$、無限素点のシュワルツのベクトル $v$、複素数 $c'$（$0$ でもよい）があって、$c'$ は、$v$ の円周の上の平均と、行列式の多項式のベクトルを比べる数であり（主張の中に、その式がある）、穏やかな指標 $\alpha$ のそれぞれに、$c \ne 0$ で $|c|^2 = K\,L_*\bigl((\alpha/\upsilon^{s_0})^{-1}, e\bigr)$ となる $c$ があり、対応するすべての関数 $\Phi$、$\Psi$ について
-\[
-  c'\cdot\Bigl(U(I_r) \text{ の類の上の、} (W, I_r) \text{ の核の和}\Bigr) \;=\; c\cdot\alpha(\det g)\cdot\int_{[U(V')]}\bigl((V', W) \text{ の核}\bigr) .
-\]
-無限素点のデータは、行列式の積の形の、具体的な多項式である（左辺は \lean{stackedDetProd}、右辺は \lean{signedBlockDeterminantPoly}）。
-\end{theorem}
-これは、定理~\ref{thm:exchange} を $V = I_r$ に当て、無限素点のベクトルを具体的な多項式に取り替えたものである。左辺が有限和（定値の群の類の和）になる。使うのは、比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、いまは同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
+設定 (E) で、$V$ を標準の定値空間とし、$W$ と $V'$ が、どちらも負の符号を $l$ 個持つとする（$q = l$）。$\dim W = 2l + 2s_0$、$s_0 \ge 1$ とし、重さは $\mu_\tau = m_\tau + s_0$（$m_\tau$ は、下の多項式の、素点 $\tau$ での行列式の個数）とする。枠 $\eta$ ごとに、多項式 $P_\eta$（組 $(W, V)$ の。行列式の積。\lean{stackedDetProd}）と、$P'_\eta$（組 $(V', W)$ の。\lean{signedBlockDeterminantPoly}）を取る。
 
-\textbf{独立していること。}このフォルダは、\textsf{New} のほかのフォルダの宣言を $8$ 個しか使わない（行列式の積の定義、代入、四角形の関係の定義など）。残りは Lib（アデールとユニタリ群、ヴェイユ表現の双対対と混合模型、ヘッケ指標、ジーゲル--ヴェイユの塔）と Mathlib である。データ $D$ を使わない、一般の CM 体についての定理である。
+このとき、正の実数 $K$、組 $(W, V)$ のシュワルツのベクトル $x$、複素数 $\kappa'$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{$\kappa'$ は、$x$ と多項式のベクトルの比である}：$\kappa'$ は、$x$ の（重さをつけた）円周の上の平均と、標準の枠の多項式のベクトルを比べる数である（主張の中に、その式がある）。
+\item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、すべての枠 $\eta$ と、対応するすべての $\Phi$、$\Psi$ について
+\[
+  \kappa'\cdot\mathcal{L}_{P_\eta}(\Phi) \;=\; c\cdot\mathcal{S}_{P'_\eta}(\Psi),
+  \qquad
+  \mathcal{L}_{P_\eta}(\Phi)(g) = \sum_{[h] \in [U(V)]}\frac{1}{\#\mathrm{Aut}}\,\theta^{W, V}_{\beta, 1}(P_\eta \otimes \Phi)(g, h) .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{主定理との対応。}$V$ が定値なので、$[U(V)]$ は有限個の類からなり、大きい側 $\mathcal{L}$ は、積分ではなく、類の上の有限和になる。これが、この出口の読み替えである。指標は、$V$ に $\alpha = 1$、$V'$ に $\alpha' = \beta$ を取る。
+\item \textbf{Lean の主張での、指標の書き方。}Lean は、穏やかな指標 $\alpha_0$（重さ $-m_\tau$）から出発し、$\nu = (\alpha_0/\upsilon^{s_0})^{-1}$ と置く。すると $\beta = \upsilon^{l}\alpha_0$ である。核は、標準の指標 $\upsilon^l$ のものを使い、$\alpha_0$ を核の外に出して、$\alpha_0(\det h)$、$\alpha_0(\det g)$ の因子として書いてある。指標を取り替えると核が指標の値の分だけ変わる（定義~\ref{def:ex-kernel} の後の注）ので、上の式と同じことである。対応する関数は、$\alpha_0$ の穏やかな部分の指標の逆 $\chi^{-1}$ についてのものである。
+\item \textbf{$\kappa'$ は、出口 1 の $\kappa$ より込み入っている。}ここでは、大きい側のベクトル $x$ を $P_\eta$ に取り替えるだけでなく、小さい側のベクトルも、一つの決まった多項式から、枠 $\eta$ ごとの $P'_\eta$ に移す。その両方が、一つの数 $\kappa'$ にまとまっている（主張と、証明の冒頭を読んだ範囲での理解）。Lean の文字は $c'$ である。比較の作用素の所の、ひねりの因子 $c'_\vartheta$（定理~\ref{thm:glue}）とは別のものなので、ここでは $\kappa'$ と書く。
+\item \textbf{使う所}：比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
+\end{itemize}
+
+\textbf{対応する関数は、どこで使うか。}交換の恒等式は、「対応する関数の組を入れると、二つの持ち上げが等しい」という形の主張である。使う側は、対応する組を具体的に一つ選んで、欲しい等式を取り出す。この章の段 1・2 は、標準の組（行列式に指標を当てたもの）についての主張で、段 3 が、対応する組の全部に広げる（定理~\ref{thm:ex-s3}）。二つの出口を使う側は、行列式から作った対応する組を入れる。Lean で \lean{AreMatched} が出るファイルは、このフォルダの $8$ 個、出口を使う側の $6$ 個、Lib の $3$ 個である。上界、定理 B、良いひねりには出てこない。
+
+\textbf{フォルダの外との関係}（印 \texttt{snap-20261130-3} の依存のデータ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $31$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（$3$ 個）、たまたまここにある一般の事実（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個。Lib へ移す依頼を出した）、範囲の条件（$1$ 個）である。
 
 \subsection{証明の段：段ごとの定理}\label{sec:ex-proof}
 
