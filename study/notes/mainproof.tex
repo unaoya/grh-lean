@@ -2598,29 +2598,39 @@ $K$ & 交換の係数の大きさに掛かる、正の数。平面を除くと�
 
 \subsection{テータ核、保型形式の持ち上げ、指標の持ち上げ}\label{sec:ex-lifts}
 
-主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。
-
-\begin{definition}[指標つきのテータ核、二種類の持ち上げ]\label{def:ex-kernel}
-\leanhead{\lean{pairWeil}、\lean{pairTheta}、\lean{Space.lift}、\lean{Exchange.thetaIntegral}}{Lib/Weil/DualPair/Defs.lean:164、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/ThetaLiftConvergence.lean:295、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314}
-$S$、$T$ をエルミート空間、$a$、$b$ を $[U(1)]$ の指標、$f$ を $\mathrm{Hom}(S, T)$ のデータとする。$g \in U(S)$、$h \in U(T)$ について
-\[
-  \theta^{S,T}_{a,b}(f)(g, h) \;=\; \theta\bigl(a(\det h)\,b(\det g)^{-1}\,\omega(g, h)\,f\bigr)
-\]
-を\textbf{指標つきのテータ核}という（$\omega$ はヴェイユ表現、$\theta$ はテータ汎関数。$a$ を $S$ の指標、$b$ を $T$ の指標と呼ぶ。$a$ は相手の群の元 $h$ に、$b$ は $g$ に掛かる）。この核から、二種類の持ち上げを作る。
+主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。まず、使う物を並べる（一般論は \ref{sec:weil}）。$W$、$V$ を、$E$ の上のエルミート空間とする。
 \begin{itemize}[leftmargin=*]
-\item \textbf{保型形式の持ち上げ}：$S$ の上の保型形式 $y$ について、$T$ の上の関数
+\item \textbf{角括弧。}群 $G$ について、$[G] = G(E)\backslash G(\mathbb{A})$ と書く（有理点で割った、アデールの点）。$U(1)(\mathbb{A})$ は、ノルム $1$ のイデールの群である。
+\item \textbf{$[U(1)]$ の指標}とは、$U(1)(\mathbb{A})$ の連続な指標で、$U(1)(E)$ の上で $1$ になるもの。値は、絶対値 $1$ の複素数である（\lean{AutChar}）。
+\item \textbf{データ}とは、ヴェイユ表現が働く空間 $\mathcal{S}(\mathrm{Hom}(W, V))$ の元のことである。無限素点の成分はフォックのベクトル（定義~\ref{def:ex-schwartz}）、有限素点の成分は、行列の上の関数である。この章で使うデータは、$x \otimes \Phi$ の形のものだけである：無限素点にフォックのベクトル $x$、$\mathfrak{m}$ を割る素点に、$O_E/\mathfrak{m}$ の成分の $(\dim V) \times (\dim W)$ 行列の上の関数 $\Phi$、ほかの素点には真空のベクトルを置く（\lean{modDatum}）。
+\item \textbf{ヴェイユ表現 $\omega$}：群 $U(W)(\mathbb{A}) \times U(V)(\mathbb{A})$ の、$\mathcal{S}(\mathrm{Hom}(W, V))$ への表現。$(g, h)$ は、$\mathrm{Hom}(W, V)$ に $x \mapsto h\,x\,g^{-1}$ で働く。積の群の表現にするための分裂は、分裂指標 $\upsilon$ で決めてある。
+\item \textbf{テータ汎関数 $\theta$}：$\mathcal{S}(\mathrm{Hom}(W, V))$ から $\mathbb{C}$ への線形写像（有理点の上の和）。
+\end{itemize}
+
+\begin{definition}[指標つきのテータ核、持ち上げ、指標の持ち上げ]\label{def:ex-kernel}
+\leanhead{\lean{pairWeil}、\lean{pairTheta}、\lean{Space.lift}、\lean{Exchange.thetaIntegral}}{Lib/Weil/DualPair/Defs.lean:164、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/ThetaLiftConvergence.lean:295、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314}
+$\alpha$、$\beta$ を $[U(1)]$ の指標、$f$ を $\mathrm{Hom}(W, V)$ のデータとする。$g \in U(W)(\mathbb{A})$、$h \in U(V)(\mathbb{A})$ について
 \[
-  h \;\longmapsto\; \int_{[U(S)]}\theta^{S,T}_{a,b}(f)(g, h)\,y(g)\,dg .
+  \theta^{W,V}_{\beta,\alpha}(f)(g, h) \;=\; \beta(\det h)\,\alpha(\det g)^{-1}\cdot\theta\bigl(\omega(g, h)\,f\bigr)
 \]
-\item \textbf{指標の持ち上げ}（テータ積分）：何も掛けずに積分した、$S$ の上の関数
+を\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y$ について、$U(W)$ の上の関数
 \[
-  I^{S,T}_{a,b}(f)(g) \;=\; \int_{[U(T)]}\theta^{S,T}_{a,b}(f)(g, h)\,dh .
+  \Theta^{W,V}_{\beta,\alpha}(f;\, y)(g) \;=\; \int_{[U(V)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y(h)\,dh
 \]
+を、$y$ の（$V$ から $W$ への）\textbf{持ち上げ}という。
+\begin{itemize}[leftmargin=*]
+\item $y$ が保型形式のとき、\textbf{保型形式の持ち上げ}という。
+\item $y = 1$ のとき、\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\beta,\alpha}(f) = \Theta^{W,V}_{\beta,\alpha}(f;\, 1)$ と書く。指標を外に出すと
+\[
+  I^{W,V}_{\beta,\alpha}(f)(g) \;=\; \alpha(\det g)^{-1}\int_{[U(V)]}\theta\bigl(\omega(g, h)\,f\bigr)\,\beta(\det h)\,dh
+\]
+で、これは、$U(V)$ の指標 $h \mapsto \beta(\det h)$ を、指標を付けない核で $U(W)$ へ持ち上げて、$U(W)$ の指標 $\alpha(\det g)^{-1}$ を掛けたものである。「指標の持ち上げ」の指標は、この $\beta\circ\det$ のことである。
 \end{itemize}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{核は、どちらでも同じである。}違うのは、核に何を掛けて積分するかだけである。
-\item \textbf{指標の持ち上げは、定数関数 $1$ の持ち上げである。}指標は、核の中に入っている。$S$ の指標 $a$ を $a\eta$ に替えると、核は $\eta(\det h)$ 倍になる。だから「定数 $1$ を、指標 $a\eta$ の核で持ち上げる」ことと、「$U(T)$ の指標 $\eta\circ\det$ を、指標 $a$ の核で持ち上げる」ことは、同じである。指標の持ち上げは、保型形式の持ち上げの、形式が一次元の場合にあたる。
+\item \textbf{二つは、同じ式の、$y$ の取り方の違いである。}核は同じで、$y$ に保型形式を入れるか、$1$ を入れるかだけが違う。$y = 1$ のとき、持ち上げられているのは、核の中に入っている指標 $\beta\circ\det$ である。$\beta\circ\det$ は、$U(V)$ の上の保型形式（一次元の表現を張るもの）なので、指標の持ち上げは、保型形式の持ち上げの特別な場合である。
+\item \textbf{二つの空間の順。}上つきの $W, V$ の順は、$\mathrm{Hom}(W, V)$ の向き（$W$ が源、$V$ が行き先）である。核は二つの群の上の関数なので、どちらの群で積分してもよい。$[U(W)]$ の方で積分すると、$V$ の上の関数（$W$ から $V$ への持ち上げ）になる。Lean では、保型形式の持ち上げ \lean{Space.lift} は一つ目の空間の群で積分し、指標の持ち上げ \lean{thetaIntegral} は二つ目の空間の群で積分する、という形で書いてある。この章の大きい側は組 $(W, V)$、小さい側は組 $(V', W)$ で、共通の空間 $W$ が入る場所が違う（定義~\ref{def:ex-LS}）。
+\item \textbf{下つきの指標の順と、掛かる相手。}下つきの一つ目 $\beta$ は、二つ目の群の元 $h$ に掛かり、二つ目 $\alpha$ は、一つ目の群の元 $g$ に、逆で掛かる（Lean の \lean{pairTheta} の引数の順。Lean の注釈は、二つを「作用をひねる指標」と呼ぶ）。$\beta$ を上つきの $W$ と同じ場所に書くのは、$\beta$ の標準の値が $W$ から決まるからである：標準の値は、$\upsilon$ の、$W$ の負の符号の数のべき（\lean{stdChar}）で、交換の恒等式では $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$ である。「$U(V)$ の元に掛かる指標が、相手の空間 $W$ の次元から決まる」のは、双対対のヴェイユ表現の分裂の、ふつうの形である。以下、この意味で「$W$ に付く指標 $\beta$」「$V$ に付く指標 $\alpha$」と言う。
 \item \textbf{$L$ 値が出る所には、どれも指標の持ち上げがある。}
 \begin{center}
 \small
@@ -2635,16 +2645,16 @@ Rallis の内積公式（一般の階数） & 倍にした空間 $S \oplus S^-$ 
 \end{tabular}
 \end{center}
 保型形式の持ち上げ（上の鎖、下の鎖、補助の持ち上げ）の大きさを、指標の持ち上げを通して $L$ 値に結びつける、というのが下界の議論の形である（メインの読み。内積公式の行は、ファイルの冒頭の注釈による）。
-\item \textbf{二種類は、空間を直和に分けると、行き来できる。}$W = U_1 \oplus U_2$ とすると、$\mathrm{Hom}(W, V) = \mathrm{Hom}(U_1, V) \oplus \mathrm{Hom}(U_2, V)$ なので、核は積に分かれる。$U(W)$ の上の指標の持ち上げを、部分群 $U(U_1) \times U(U_2)$ に制限すると
+\item \textbf{二種類は、空間を直和に分けると、行き来できる。}$W = W_1 \oplus W_2$ とすると、$\mathrm{Hom}(W, V) = \mathrm{Hom}(W_1, V) \oplus \mathrm{Hom}(W_2, V)$ なので、核は積に分かれる。$U(W)$ の上の指標の持ち上げを、部分群 $U(W_1) \times U(W_2)$ に制限すると
 \[
-  \int_{[U(V)]}\theta^{U_1, V}(g_1, h)\,\theta^{U_2, V}(g_2, h)\,dh
+  \int_{[U(V)]}\theta^{W_1, V}(g_1, h)\,\theta^{W_2, V}(g_2, h)\,dh
 \]
-となり、これは「$U_1$ から $V$ へ持ち上げて、$V$ から $U_2$ へ下ろす」という、保型形式の持ち上げの合成の核である。交換の恒等式の出口 1（定理~\ref{thm:ex-square}）は、こうして、指標の持ち上げの等式を、保型形式の持ち上げの等式に読み替えたものである。
+となり、これは「$W_1$ から $V$ へ持ち上げて、$V$ から $W_2$ へ下ろす」という、保型形式の持ち上げの合成の核である。交換の恒等式の出口 1（定理~\ref{thm:ex-square}）は、こうして、指標の持ち上げの等式を、保型形式の持ち上げの等式に読み替えたものである。
 \end{itemize}
 
 \begin{definition}[フォックのベクトル、シュワルツのベクトル]\label{def:ex-schwartz}
 \leanhead{\lean{Fock.fockSpace}、\lean{PairFock}、\lean{Fock.fockMoment}、\lean{Exchange.IsSchwartzVector}}{Lib/Weil/Fock/Basic.lean:583、Lib/Weil/DualPair/WeilAction.lean:311、Lib/Weil/Fock/WeightedNorms.lean:65、Lib/Weil/Fock/WeightedNorms.lean:110}
-データ $f$ の、無限素点の成分を\textbf{フォックのベクトル}という。フォック空間は、$\mathbb{C}^\iota$ の上の可積分な関数のうち、再生の式を満たすものの空間で、ヴェイユ表現の無限素点での模型である（$\iota$ は、無限素点と、$\mathrm{Hom}(S, T)$ の行列の成分の組）。フォックのベクトル $v$ が\textbf{シュワルツ}であるとは、すべての自然数 $N$ について
+データ $f \in \mathcal{S}(\mathrm{Hom}(W, V))$ の、無限素点の成分を\textbf{フォックのベクトル}という。フォック空間は、$\mathbb{C}^\iota$ の上の可積分な関数のうち、再生の式を満たすものの空間で、ヴェイユ表現の無限素点での模型である（$\iota$ は、無限素点と、$\mathrm{Hom}(W, V)$ の行列の成分の組）。フォックのベクトル $v$ が\textbf{シュワルツ}であるとは、すべての自然数 $N$ について
 \[
   \int\bigl(1 + \|y\|\bigr)^N\,|v(y)|\,dy \;<\; \infty
 \]
@@ -2722,7 +2732,7 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
   \mathcal{L}_x(\Phi)(g) &= \int_{[U(V)]}\theta^{W, V}_{\beta, \alpha}(x \otimes \Phi)(g, h)\,dh, \\
   \mathcal{S}_v(\Psi)(g) &= \int_{[U(V')]}\theta^{V', W}_{\alpha', \beta}(v \otimes \Psi)(h, g)\,dh
 \end{align*}
-を置く（核は定義~\ref{def:ex-kernel}）。$\mathcal{L}$ が\textbf{大きい側}（$U(V)$ からの、指標の持ち上げ）、$\mathcal{S}$ が\textbf{小さい側}（$U(V')$ からの、指標の持ち上げ）である。どちらも、$\Phi$、$\Psi$ について線形である。行列 $x_0$ の所だけで $1$ になる関数を $\delta_{x_0}$ と書くと、$\Phi = \sum_{x_0}\Phi(x_0)\,\delta_{x_0}$ なので、$\mathcal{L}_x(\Phi) = \sum_{x_0}\Phi(x_0)\,\mathcal{L}_x(\delta_{x_0})$。
+を置く（核は定義~\ref{def:ex-kernel}）。大きい側は、定義~\ref{def:ex-kernel} の記号で $\mathcal{L}_x(\Phi) = I^{W,V}_{\beta,\alpha}(x \otimes \Phi)$ である。小さい側は、組 $(V', W)$ の核を、一つ目の群 $U(V')$ で積分したものである。$\mathcal{L}$ が\textbf{大きい側}（$U(V)$ からの、指標の持ち上げ）、$\mathcal{S}$ が\textbf{小さい側}（$U(V')$ からの、指標の持ち上げ）である。どちらも、$\Phi$、$\Psi$ について線形である。行列 $x_0$ の所だけで $1$ になる関数を $\delta_{x_0}$ と書くと、$\Phi = \sum_{x_0}\Phi(x_0)\,\delta_{x_0}$ なので、$\mathcal{L}_x(\Phi) = \sum_{x_0}\Phi(x_0)\,\mathcal{L}_x(\delta_{x_0})$。
 \end{definition}
 
 \begin{theorem}[交換の恒等式]\label{thm:exchange}
@@ -2804,7 +2814,7 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{主定理との対応。}$V$ が定値なので、$[U(V)]$ は有限個の類からなり、大きい側 $\mathcal{L}$ は、積分ではなく、類の上の有限和になる。これが、この出口の読み替えである。指標は、$V$ に $\alpha = 1$、$V'$ に $\alpha' = \beta$ を取る。
-\item \textbf{Lean の主張での、指標の書き方。}Lean は、穏やかな指標 $\alpha_0$（重さ $-m_\tau$）から出発し、$\nu = (\alpha_0/\upsilon^{s_0})^{-1}$ と置く。すると $\beta = \upsilon^{l}\alpha_0$ である。核は、標準の指標 $\upsilon^l$ のものを使い、$\alpha_0$ を核の外に出して、$\alpha_0(\det h)$、$\alpha_0(\det g)$ の因子として書いてある。指標を取り替えると核が指標の値の分だけ変わる（定義~\ref{def:ex-kernel} の後の注）ので、上の式と同じことである。対応する関数は、$\alpha_0$ の穏やかな部分の指標の逆 $\chi^{-1}$ についてのものである。
+\item \textbf{Lean の主張での、指標の書き方。}Lean は、穏やかな指標 $\alpha_0$（重さ $-m_\tau$）から出発し、$\nu = (\alpha_0/\upsilon^{s_0})^{-1}$ と置く。すると $\beta = \upsilon^{l}\alpha_0$ である。核は、標準の指標 $\upsilon^l$ のものを使い、$\alpha_0$ を核の外に出して、$\alpha_0(\det h)$、$\alpha_0(\det g)$ の因子として書いてある。指標を取り替えると核が指標の値の分だけ変わる（定義~\ref{def:ex-kernel} の式）ので、上の式と同じことである。対応する関数は、$\alpha_0$ の穏やかな部分の指標の逆 $\chi^{-1}$ についてのものである。
 \item \textbf{$\kappa'$ は、出口 1 の $\kappa$ より込み入っている。}ここでは、大きい側のベクトル $x$ を $P_\eta$ に取り替えるだけでなく、小さい側のベクトルも、一つの決まった多項式から、枠 $\eta$ ごとの $P'_\eta$ に移す。その両方が、一つの数 $\kappa'$ にまとまっている（主張と、証明の冒頭を読んだ範囲での理解）。Lean の文字は $c'$ である。比較の作用素の所の、ひねりの因子 $c'_\vartheta$（定理~\ref{thm:glue}）とは別のものなので、ここでは $\kappa'$ と書く。
 \item \textbf{使う所}：比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
 \end{itemize}
