@@ -4194,24 +4194,48 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ ごとに、次を満たす定数 $c_\si
 
 \subsubsection{証明の三つの部品}
 
-主張の証明は、次の三つを合わせる（同じファイル）。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{正規化}（\lean{norm_trivialLift_sq_eq_mul_inner}）：$A = \mathrm{jetScale}^J\cdot\varphi_1$ と置くと
+定理~\ref{thm:e2goal} の証明は、次の三つの定理を合わせる（同じファイル \src{New/OneLift/HeckeValues/AlgebraicPartSize.lean}）。$p = (\nu, z)$ を組（$z \ge 2$）、$n = 2z$、$J = |\ell| = \sum_\tau\ell_\tau$ を行の長さの和とする。組の持ち上げ $\varphi_\vartheta$ に、微分の尺度だけを掛けたものを
 \[
-  \|\widehat\varphi_1\|^2 = \bigl|c_P^{\,n}\bigr|^2\cdot M^J\cdot\langle A, A\rangle .
+  A_\vartheta \;=\; \mathrm{jetScale}^{\,J}\cdot\varphi_\vartheta
 \]
-$M^J$ は、$\bar\pi_M$ の絶対値の二乗が $M$ であることから出る。
-\item \textbf{ガロア共役}（\lean{exists_norm_map_inner_trivialLift_eq_mul}）：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ について、正の定数 $a$ があって
+と書く。
+
+\begin{theorem}[部品 1：正規化を外す]\label{thm:e2part1}
+\leanhead{\lean{Data.CriticalPair.norm_trivialLift_sq_eq_mul_inner}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:200}
+すべての組 $p$（$z \ge 2$）と、すべての穏やかな指標 $\vartheta$ について
 \[
-  \bigl|\sigma\langle A, A\rangle\bigr| = \Omega^{-J}\cdot a\cdot\|\varphi'_1\|^2 .
+  \|\widehat\varphi_\vartheta\|^2 \;=\; \bigl|c_P^{\,n}\bigr|^2\cdot M^{J}\cdot\langle A_\vartheta, A_\vartheta\rangle .
 \]
-$\varphi'_1$ は、\textbf{共役な指標}（有限の点での値が $\sigma(\nu)$ で、行の長さを $\sigma$ による素点の置換で並べ替えたもの）の、組の持ち上げ。中身は「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}、\src{CharacterLift.lean:687}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。
-\item \textbf{$L$ 値}（\lean{trivialLiftLogConstant_spec}）：ひねり無しのとき、定数 $c$（\lean{trivialLiftLogConstant}）について
+\end{theorem}
+正規化された組の持ち上げは、定義で $\widehat\varphi_\vartheta = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A_\vartheta$ である（定義~\ref{def:pairdata}）。$M^J$ は、$\bar\pi_M$ の絶対値の二乗が $M$ であることから出る。
+
+\begin{theorem}[部品 2：ガロア共役は、行の長さを並べ替えたデータの持ち上げの、定数倍]\label{thm:e2part2}
+\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}、\lean{LValueData.map_trivialLift}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224、New/OneLift/HeckeValues/CharacterLift.lean:666}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。正の実数 $a$ があって、すべての組 $p$（$z \ge 2$）について、次が成り立つ。持ち上げのデータ $Y$ で、素点は $p$ のひねらないデータと同じ、行の長さは $\ell_\tau$ を $\sigma$ による無限素点の置換で並べ替えたもの、であるものがあって、その組の持ち上げ $\varphi_Y$ について
 \[
-  \log\|\varphi_1\|^2 = c + r + \sum_\tau\log(\ell_\tau!),\qquad -4f \le r\ \ (\text{行がすべて空なら } r \le 4f).
+  \bigl|\sigma\langle A_1, A_1\rangle\bigr| \;=\; \Omega^{-J}\cdot a\cdot\|\varphi_Y\|^2 .
 \]
-\end{enumerate}
-合わせると、$\log j!$ は 3 から、$j\log M$ は 1 から、$-j\log\Omega$ は 2 から出て、$s_\infty(j) = \log j! + j\log(M/\Omega)$ になる。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item $a$ は、$\sigma$ だけで決まり、組によらない。$Y$ は、組から作ったデータではなく、一般の層のデータである（定義~\ref{def:pairdata} の後の注、\ref{sec:pairliftwhere}）。証明の中では、$Y$ の指標は\textbf{共役な指標}（有限の点での値が $\sigma(\nu)$ のもの）である。
+\item 中身は、「持ち上げの $\sigma$ 共役は、共役な指標の持ち上げの定数倍」（\lean{LValueData.map_trivialLift}）で、尺度の因子 $t$ が $|t| = \Omega^{-1/2}$ を満たす。$\Omega^{-J}$ は、微分一回につき $|t|^2 = \Omega^{-1}$ が掛かることから出る。
+\end{itemize}
+
+\begin{theorem}[部品 3：ひねらない組の持ち上げのノルムの、対数の大きさ]\label{thm:e2part3}
+\leanhead{\lean{Data.trivialLiftLogConstant_spec}、\lean{Data.trivialLiftLogConstant}、\lean{Data.trivialLiftVolumeFactor}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:315、New/OneLift/HeckeValues/AlgebraicPartSize.lean:310、New/OneLift/HeckeValues/AlgebraicPartSize.lean:299}
+素点のデータ $S$（選んだ素点だけで、ひねりの素点は無い）と、$k \ge 2$、$n = 2k$ を決める。
+\[
+  c_S \;=\; \log|C| + \log\prod_{w \in S_0}(q_w - 1)
+\]
+と置く（$C$ は定理~\ref{thm:pairrallis} の定数）。素点が $S$ である、すべての持ち上げのデータ $Y$ について、$\|\varphi_Y\|^2 \ne 0$ で、
+\[
+  \log\|\varphi_Y\|^2 \;=\; c_S + r + \sum_{\tau \in \Phi}\log(\ell_\tau!),\qquad -4f \le r .
+\]
+さらに、行の長さがすべて $0$ なら、$r \le 4f$。
+\end{theorem}
+$c_S$ は、行の長さにも指標にもよらない。$r$ は、定理~\ref{thm:pairrallis} の右辺のうち、次元 $\dim(\ell)$ と $L$ 値の対数である。
+
+\textbf{三つの合わせ方。}部品 1 を $\vartheta = 1$ で使い、$\sigma$ を当てると、$|\sigma\|\widehat\varphi_1\|^2| = |\sigma(|c_P^{\,n}|^2)|\cdot M^J\cdot|\sigma\langle A_1, A_1\rangle|$。部品 2 で $|\sigma\langle A_1, A_1\rangle| = \Omega^{-J}\,a\,\|\varphi_Y\|^2$、部品 3 を $Y$ に当てて $\log\|\varphi_Y\|^2 = c_S + r + \sum_\tau\log(\ell_\tau!)$（行の長さの並べ替えは、和を変えない）。対数を取って足すと、$\log j!$ は部品 3 から、$j\log M$ は部品 1 から、$-j\log\Omega$ は部品 2 から出て、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau) = \log\ell_\tau! + \ell_\tau\log(M/\Omega)$ の和になる。定数 $c_\sigma$ は、$\log|\sigma(|c_P^{\,n}|^2)| + \log a + c_S$ である（合わせ方は、三つの主張から、メインが読んだもの。定理~\ref{thm:e2goal} の証明の本文は読んでいない）。
 
 部品 3 の中身は、Rallis の内積公式である。
 \begin{theorem}[組の持ち上げについての、Rallis の内積公式：ノルムの二乗は、六つの因子の積]\label{thm:pairrallis}
