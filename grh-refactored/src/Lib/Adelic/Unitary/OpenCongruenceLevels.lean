@@ -2,7 +2,11 @@ module
 
 public import Lib.Adelic.Unitary.CongruenceLevels
 
-/-! # Openness of the local congruence levels -/
+/-!
+# Openness of local congruence subgroups
+
+The standard congruence subgroup at a finite place is open in the local unitary group.
+-/
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.Seesaw
-public import New.Determinant.Chain.SquareLaw
+public import New.Determinant.Exchange.SquareLaw
 public import New.Determinant.Exchange.TheoremForPartners
 
 /-!
@@ -93,9 +93,9 @@ being split by `σ`; in particular `Ψ` vanishes off the blocks of rows `n'` of 
 Then `Ψ` vanishes off the onto matrices, those whose transpose has a left inverse. -/
 lemma hasLeftInv_transpose_of_areMatched {𝔪 : Modulus E} {σ : n ⊕ n' ≃ n₁ ⊕ n₂}
     {χ : MulChar 𝔪.ResidueRing ℂ} {Ψ : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing → ℂ}
-    {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ} (h_part : AreMatched ⊤ σ χ Ψ Ψ')
+    {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ} (h_matched : AreMatched ⊤ σ χ Ψ Ψ')
     {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : Ψ x ≠ 0) : HasLeftInv xᵀ := by
-  obtain ⟨k, -, rfl⟩ := h_part.supp_left x hx
+  obtain ⟨k, -, rfl⟩ := h_matched.supp_left x hx
   exact hasLeftInv_invLastRows_transpose σ k
 
 omit [WeilData E] [Fintype n] [Fintype n'] [DecidableEq n'] in
@@ -104,22 +104,27 @@ being split by `σ`; in particular `Ψ'` vanishes off the blocks of columns `n` 
 matrices. Then `Ψ'` vanishes off the left invertible matrices. -/
 lemma hasLeftInv_of_areMatched {𝔪 : Modulus E} {σ : n ⊕ n' ≃ n₁ ⊕ n₂}
     {χ : MulChar 𝔪.ResidueRing ℂ} {Ψ : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing → ℂ}
-    {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ} (h_part : AreMatched ⊤ σ χ Ψ Ψ')
+    {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ} (h_matched : AreMatched ⊤ σ χ Ψ Ψ')
     {y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing} (hy : Ψ' y ≠ 0) : HasLeftInv y := by
-  obtain ⟨k, -, rfl⟩ := h_part.supp_right y hy
+  obtain ⟨k, -, rfl⟩ := h_matched.supp_right y hy
   exact ⟨_, invFirstRows_mul_firstCols σ k⟩
 
 /-- Let the character `ν` of `[U(1)]` be tame of weight `μ` for `(𝔪, χ)`: `𝔪 ≠ 1`, `ν` has weight
 `μ` at the infinite places, its tame part is nontrivial exactly at the places dividing `𝔪`, and `χ`
 is the character of the residue ring that the tame part defines. Then the inverse of
-`rankTwist ν⁻¹ N = ν⁻¹ * upsilonU1 ^ (card N / 2)` is tame for `(𝔪, χ)`, of some weight `μ'`.
+`rankTwist ν⁻¹ N = ν⁻¹ * upsilonU1 ^ (card N / 2)` is tame for `(𝔪, χ)`, of weight `μ - ⌊N / 2⌋`.
 Rewritten using the explicit construction. -/
 lemma IsTameFor.inv_rankTwist_inv {𝔪 : Modulus E} {ν : AutChar E} {μ : InfinitePlace E → ℤ}
     {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 ν μ χ) (N : Type) [Fintype N] :
-    IsTameFor 𝔪 (rankTwist ν⁻¹ N)⁻¹ (-(-μ + fun _ ↦ (↑(card N / 2) : ℤ))) χ := by
+    IsTameFor 𝔪 (rankTwist ν⁻¹ N)⁻¹ (-exchangeWeight (card N) μ) χ := by
   -- inverting turns `χ` into `χ⁻¹`; a power of `upsilonU1` changes only the weight
-  have h_twist : IsTameFor 𝔪 (rankTwist ν⁻¹ N) (-μ + fun _ ↦ (↑(card N / 2) : ℤ)) χ⁻¹ :=
-    h_tame.inv.mul (hasWeight_upsilonU1_pow _)
+  have h_twist : IsTameFor 𝔪 (rankTwist ν⁻¹ N) (exchangeWeight (card N) μ) χ⁻¹ := by
+    have h_weight : -μ + (fun _ ↦ (↑(card N / 2) : ℤ)) = exchangeWeight (card N) μ := by
+      funext τ
+      change -(μ τ) + _ = _ - μ τ
+      ring
+    rw [← h_weight]
+    exact h_tame.inv.mul (hasWeight_upsilonU1_pow _)
   simpa only [inv_inv] using h_twist.inv
 
 omit [WeilData E] in
@@ -147,6 +152,12 @@ lemma integral_integral_sum_eq {A : Space E n' s'} {U₁ : Space E n₁ s₁} {U
   · simp [hc]
   · simp [integral_const_mul, hF_val i hc]
 
+/-- The real value of a finite weighted Fock moment. Finiteness is stated in the estimates
+that use it, since the extended-real moment also represents divergence. -/
+noncomputable abbrev realFockMoment {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {ε : ι → ℤˣ} (N : ℕ) (v : fockSpace ε) : ℝ :=
+  (fockMoment N v).toReal
+
 omit [WeilData E] in
 /-- Combine the growth bound with the two rapid-decay bounds.
 Rewritten from `New.Exchange.exists_integrable_kernel_bound`. -/
@@ -164,15 +175,15 @@ lemma integrableKernelBound_spec {A : Space E n' s'} {U₁ : Space E n₁ s₁}
     (hD : ∀ g : G E s₁, ‖φ₁ g‖ * U₁.height g ^ B ≤ D)
     (hD' : ∀ g : G E s₂, ‖φ₂ g‖ * U₂.height g ^ B ≤ D')
     (hK_le : ∀ (v : fockSpace s) (g : G E (s₁ ⊕ᵥ s₂)) (z : G E s'),
-      fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * (fockMoment N v).toReal * (U₁.sum U₂).height g ^ B)
+      fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B)
     (hK_cont : ∀ v : fockSpace s, Continuous ↿(K v)) :
     ∀ v : fockSpace s, fockMoment N v ≠ ⊤ →
       let F : (G E s₁ × G E s₂) × G E s' → ℂ := fun ((g₁, g₂), z) ↦
         φ₁ g₁ * φ₂ g₂ * (ν₀.val g₂.det * K v (G.sum (g₁, g₂)) z)
       Integrable F ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
-      ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ integrableKernelBound C D D' * (fockMoment N v).toReal := by
+      ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ integrableKernelBound C D D' * realFockMoment N v := by
   intro v hv F
-  set m : ℝ := (fockMoment N v).toReal
+  set m : ℝ := realFockMoment N v
   have h_bound : ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ |C| * |D| * D' * m := by
     rintro ⟨⟨g₁, g₂⟩, z⟩
     have h_height₂ : 0 ≤ U₂.height g₂ := by simp [le_of_lt]
@@ -187,6 +198,7 @@ lemma integrableKernelBound_spec {A : Space E n' s'} {U₁ : Space E n₁ s₁}
   have h_cont : Continuous F := by fun_prop
   exact ⟨.of_bound h_cont.aestronglyMeasurable _ (.of_forall h_bound), h_bound⟩
 
+omit [WeilData E] in
 /-- Let `s` be any sign vector and `fockSpace s` its Fock space. For `v` in it with finite moment
 `fockMoment N v = ∫ (1 + ‖z‖) ^ N * |v z| dz`, let `K v` be a continuous kernel on `U₁ ⊕ U₂` and
 `A`, bounded by a multiple of that moment times a power of the height on `U₁ ⊕ U₂`, uniformly in the
@@ -198,13 +210,13 @@ lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s�
     (hφ₂ : φ₂ ∈ U₂.rapidFunctions) (ν₀ : AutChar E)
     {K : fockSpace s → G E (s₁ ⊕ᵥ s₂) → G E s' → ℂ}
     (hK_le : ∃ (B N : ℕ) (C : ℝ), ∀ (v : fockSpace s) (g : G E (s₁ ⊕ᵥ s₂)) (z : G E s'),
-      fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * (fockMoment N v).toReal * (U₁.sum U₂).height g ^ B)
+      fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B)
     (hK_cont : ∀ v : fockSpace s, Continuous ↿(K v)) :
     ∃ (N : ℕ) (C : ℝ), ∀ v : fockSpace s, fockMoment N v ≠ ⊤ →
       let F : (G E s₁ × G E s₂) × G E s' → ℂ := fun ((g₁, g₂), z) ↦
         φ₁ g₁ * φ₂ g₂ * (ν₀.val g₂.det * K v (G.sum (g₁, g₂)) z)
       Integrable F ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
-      ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ C * (fockMoment N v).toReal := by
+      ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ C * realFockMoment N v := by
   obtain ⟨B, N, C, h_le⟩ := hK_le
   obtain ⟨⟨hφ₁_cont, -⟩, hφ₁_decay⟩ := hφ₁
   obtain ⟨⟨hφ₂_cont, -⟩, hφ₂_decay⟩ := hφ₂
@@ -212,19 +224,6 @@ lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s�
   obtain ⟨D', hD'⟩ := hφ₂_decay B
   exact ⟨N, integrableKernelBound C D D',
     integrableKernelBound_spec hφ₁_cont hφ₂_cont ν₀ hD hD' h_le hK_cont⟩
-
-/-- A proportionality coefficient read at a reference index.
-Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
-noncomputable def proportionalityCoeff {J : Type*} (f ρ : J → ℂ) (j₀ : J) : ℂ :=
-  f j₀ / ρ j₀
-
-/-- At a nonzero reference value the coefficient of a proportional family is its ratio there.
-Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
-lemma proportionalityCoeff_spec {J : Type*} {f ρ : J → ℂ} {j₀ : J} (h₀ : ρ j₀ ≠ 0)
-    (h : f ∈ Submodule.span ℂ {ρ}) (j : J) :
-    f j = proportionalityCoeff f ρ j₀ * ρ j := by
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 h
-  simp [proportionalityCoeff, mul_div_cancel_right₀ _ h₀]
 
 /-- Let `s` be a sign vector on a finite index type `n`, so that a polynomial `P` in variables
 indexed by `n` has a Fock vector `polyVector s P`. Let numbers `Λ j v` depend on a Fock vector `v`,
@@ -235,7 +234,7 @@ Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
 lemma mem_span_of_forall_polyVector {J : Type*} {Λ : J → fockSpace s → ℂ} {ρ : J → ℂ}
     (h_lipschitz : ∀ j : J, ∃ (N : ℕ) (D : ℝ), ∀ v w : fockSpace s,
       fockMoment N v ≠ ⊤ → fockMoment N w ≠ ⊤ → fockMoment N (w - v) ≠ ⊤ →
-      ‖Λ j v - Λ j w‖ ≤ D * (fockMoment N (w - v)).toReal)
+      ‖Λ j v - Λ j w‖ ≤ D * realFockMoment N (w - v))
     (h_poly : ∀ P : MvPolynomial n ℂ, ∃ r : ℂ, ∀ j : J, Λ j (polyVector s P) = r * ρ j)
     {x : fockSpace s} (hx : IsSchwartzVector x) : (fun j : J ↦ Λ j x) ∈ Submodule.span ℂ {ρ} := by
   -- The functions `j ↦ Λ j (polyVector s (P m))` lie on the line through `ρ`, which is closed.
@@ -339,29 +338,59 @@ lemma upIntegrand_sub (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ) (x : M
       upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x v - upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w := by
   rw [eq_sub_iff_add_eq, ← upIntegrand_add, sub_add_cancel]
 
-/-- Let `x` be onto modulo an ideal `𝔪` with at least one prime divisor (`𝔪 ≠ 1`), let `f₁`, `f₂`
-be automorphic functions of rapid decay for the hermitian spaces `U₁`, `U₂`, and let `ν₀`, `γ`, `b`
-be any characters of `[U(1)]`. At `((g₁, g₂), h)`, `upIntegrand` is `f₁ g₁ * f₂ g₂ * ν₀ (det g₂)`
-times the theta kernel of `(U₁ ⊕ U₂, A)`, twisted by `γ (det h) * (b (det (g₁ ⊕ g₂)))⁻¹`, for the
-point datum at `x` with real part `w`: the theta datum whose part at `𝔪` is the indicator function
-of `x` and whose part at infinity is `w`, a vector of the Fock space of the pair (`PairFock`).
-There are `N` and `D` such that, whenever `fockMoment N w = ∫ (1 + ‖z‖) ^ N * |w z| dz` is finite,
-this function is integrable for the product of the quotient measures of `U₁`, `U₂`, `A` and
-bounded by `D * fockMoment N w`. -/
-lemma exists_upIntegrand_bound (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
+/-- The least upper bound of the weighted norm of a rapidly decreasing function.
+Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+noncomputable def rapidDecayBound (U : Space E n s) (f : G E s → ℂ) (B : ℕ) : ℝ :=
+  sSup (Set.range fun g : G E s ↦ ‖f g‖ * U.height g ^ B)
+
+omit [WeilData E] in
+/-- The weighted norms lie below the specified least upper bound.
+Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+lemma rapidDecayBound_spec (U : Space E n s) {f : G E s → ℂ}
+    (hf : f ∈ U.rapidFunctions) (B : ℕ) (g : G E s) :
+    ‖f g‖ * U.height g ^ B ≤ rapidDecayBound U f B := by
+  obtain ⟨D, hD⟩ := hf.2 B
+  unfold rapidDecayBound
+  have h_bdd : BddAbove (Set.range fun z : G E s ↦ ‖f z‖ * U.height z ^ B) := by
+    refine ⟨D, ?_⟩
+    rintro _ ⟨z, rfl⟩
+    exact hD z
+  exact le_csSup h_bdd ⟨g, rfl⟩
+
+/-- The moment required by the upper kernel bound.
+Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+def upIntegrandMoment : ℕ :=
+  pairThetaTargetDecayMoment (U₁.sum U₂) A γ b 0
+
+/-- The product of the point-datum bound and the two weighted norms.
+Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+noncomputable def upIntegrandBound (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ)
+    (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) : ℝ :=
+  let B := pairThetaTargetDecayHeightExponent (U₁.sum U₂) A γ b 0
+  integrableKernelBound (modDatumTargetDecayBound (U₁.sum U₂) A γ b (Pi.single x 1) 0)
+    (rapidDecayBound U₁ f₁ B) (rapidDecayBound U₂ f₂ B)
+
+/-- The upper integrand is integrable and bounded by the product of the given bounds.
+Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+lemma upIntegrandBound_spec (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
     (hf₂ : f₂ ∈ U₂.rapidFunctions) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
-    ∃ (N : ℕ) (D : ℝ), ∀ w : PairFock E (s₁ ⊕ᵥ s₂) s', fockMoment N w ≠ ⊤ →
+    ∀ w : PairFock E (s₁ ⊕ᵥ s₂) s', fockMoment (upIntegrandMoment A U₁ U₂ γ b) w ≠ ⊤ →
       Integrable (upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w)
         ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
       ∀ q : (G E s₁ × G E s₂) × G E s',
-        ‖upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w q‖ ≤ D * (fockMoment N w).toReal := by
+        ‖upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w q‖ ≤
+          upIntegrandBound A U₁ U₂ γ b f₁ f₂ x * realFockMoment (upIntegrandMoment A U₁ U₂ γ b) w := by
   let K (w : PairFock E (s₁ ⊕ᵥ s₂) s') (g : G E (s₁ ⊕ᵥ s₂)) (h : G E s') : ℂ :=
     pairTheta (U₁.sum U₂) A γ b (modDatum (U₁.sum U₂) A 𝔪 (Pi.single x 1) w) (g, h)
-  have h_le : ∃ (B N : ℕ) (C : ℝ), ∀ w g h, fockMoment N w ≠ ⊤ →
-      ‖K w g h‖ ≤ C * (fockMoment N w).toReal * (U₁.sum U₂).height g ^ B := by
-    simpa only [pow_zero, mul_one] using pairTheta_modDatum_decay_of_rightInv (U₁.sum U₂) A γ b
+  let B := pairThetaTargetDecayHeightExponent (U₁.sum U₂) A γ b 0
+  have h_le : ∀ w g h, fockMoment (upIntegrandMoment A U₁ U₂ γ b) w ≠ ⊤ →
+      ‖K w g h‖ ≤ modDatumTargetDecayBound (U₁.sum U₂) A γ b (Pi.single x 1) 0 *
+        realFockMoment (upIntegrandMoment A U₁ U₂ γ b) w * (U₁.sum U₂).height g ^ B := by
+    simpa only [pow_zero, mul_one, upIntegrandMoment, K, B] using
+      modDatumTargetDecay_spec (U₁.sum U₂) A γ b
       (Ψ := Pi.single x 1) h𝔪 (by simpa using hx) 0
-  exact exists_integrable_kernel_bound hf₁ hf₂ ν₀ (K := K) h_le fun w ↦ by fun_prop
+  exact integrableKernelBound_spec (A := A) hf₁.1.1 hf₂.1.1 ν₀
+    (rapidDecayBound_spec U₁ hf₁ B) (rapidDecayBound_spec U₂ hf₂ B) h_le fun w ↦ by fun_prop
 
 /-- Let `𝔪` have at least one prime divisor (`𝔪.places` nonempty), and let `x` be a matrix modulo
 `𝔪` whose transpose `xᵀ` has a left inverse. Let `f₁`, `f₂` be automorphic functions of rapid decay
@@ -373,29 +402,31 @@ lemma integrable_upIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U�
     {w : PairFock E (s₁ ⊕ᵥ s₂) s'} (hw : IsSchwartzVector w) :
     Integrable (upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w)
       ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) := by
-  obtain ⟨N, D, h_bound⟩ := exists_upIntegrand_bound A U₁ U₂ ν₀ γ b h𝔪 hf₁ hf₂ hx
-  exact (h_bound w (hw N)).left
+  exact (upIntegrandBound_spec A U₁ U₂ ν₀ γ b h𝔪 hf₁ hf₂ hx w (hw _)).1
 
-/-- Let `x` be onto modulo `𝔪 ≠ 1`, let `f₁`, `f₂` be automorphic functions of rapid decay for `U₁`,
-`U₂`, and let `ν₀`, `γ`, `b` be any characters of `[U(1)]`. Here `upIntegrand` is the product of
-`f₁ g₁`, `f₂ g₂`, `ν₀ (det g₂)` and the theta kernel of `(U₁ ⊕ U₂, A)`, twisted by `γ`, `b`, for the
-indicator of `x` modulo `𝔪` and a vector `v` of the Fock space, the real part of the datum. Let
-`J v` be its integral for `μA`, the product of the quotient measures of `U₁`, `U₂`, `A`. There are
-`N` and `D` with `‖J v - J v'‖ ≤ D * fockMoment N (v' - v)` whenever `v`, `v'` and `v' - v` have a
-finite moment of order `N`. -/
-lemma exists_norm_integral_upIntegrand_sub_le (h𝔪 : Nonempty 𝔪.places)
+/-- The bound for the difference of the upper integrals includes the product quotient volume.
+Rewritten from `New.Exchange.exists_norm_integral_upIntegrand_sub_le`. -/
+noncomputable def upIntegrandIntegralBound (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ)
+    (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) : ℝ :=
+  upIntegrandBound A U₁ U₂ γ b f₁ f₂ x *
+    ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure).real .univ
+
+/-- The change in the upper integral is bounded by the moment of the difference of the data.
+Rewritten from `New.Exchange.exists_norm_integral_upIntegrand_sub_le`. -/
+lemma norm_integral_upIntegrand_sub_le (h𝔪 : Nonempty 𝔪.places)
     (hf₁ : f₁ ∈ U₁.rapidFunctions) (hf₂ : f₂ ∈ U₂.rapidFunctions)
     {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
     let μA : Measure ((G E s₁ × G E s₂) × G E s') :=
       (U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure
-    ∃ (N : ℕ) (D : ℝ), ∀ v v' : PairFock E (s₁ ⊕ᵥ s₂) s',
-      fockMoment N v ≠ ⊤ → fockMoment N v' ≠ ⊤ → fockMoment N (v' - v) ≠ ⊤ →
-      ‖∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x v q ∂μA -
-          ∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x v' q ∂μA‖ ≤
-        D * (fockMoment N (v' - v)).toReal := by
-  intro μA
-  obtain ⟨N, D, h_bound⟩ := exists_upIntegrand_bound A U₁ U₂ ν₀ γ b h𝔪 hf₁ hf₂ hx
-  refine ⟨N, D * μA.real .univ, fun v v' hv hv' hvv' ↦ ?_⟩
+    let N := upIntegrandMoment A U₁ U₂ γ b
+    ∀ w w' : PairFock E (s₁ ⊕ᵥ s₂) s',
+      fockMoment N w ≠ ⊤ → fockMoment N w' ≠ ⊤ → fockMoment N (w' - w) ≠ ⊤ →
+      ‖∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w q ∂μA -
+          ∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w' q ∂μA‖ ≤
+        upIntegrandIntegralBound A U₁ U₂ γ b f₁ f₂ x * realFockMoment N (w' - w) := by
+  intro μA N v v' hv hv' hvv'
+  have h_bound := upIntegrandBound_spec A U₁ U₂ ν₀ γ b h𝔪 hf₁ hf₂ hx
+  unfold upIntegrandIntegralBound
   rw [norm_sub_rev, ← integral_sub (h_bound v' hv').left (h_bound v hv).left, mul_right_comm]
   refine norm_integral_le_of_norm_le_const (.of_forall fun q ↦ ?_)
   simpa only [upIntegrand_sub, Pi.sub_apply] using (h_bound (v' - v) hvv').right q
@@ -414,7 +445,7 @@ lemma integrable_downIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ 
   let K (v : PairFock E s (s₁ ⊕ᵥ s₂)) (g : G E (s₁ ⊕ᵥ s₂)) (h : G E s) : ℂ :=
     pairTheta A' (U₁.sum U₂) b γ (modDatum A' (U₁.sum U₂) 𝔪 (Pi.single y 1) v) (h, g)
   have h_le : ∃ (B N : ℕ) (C : ℝ), ∀ v g h, fockMoment N v ≠ ⊤ →
-      ‖K v g h‖ ≤ C * (fockMoment N v).toReal * (U₁.sum U₂).height g ^ B := by
+      ‖K v g h‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B := by
     simpa only [pow_zero, mul_one] using pairTheta_modDatum_decay A' (U₁.sum U₂) b γ
       (Ψ := Pi.single y 1) h𝔪 (by simpa using hy) 0
   obtain ⟨N, D, h_bound⟩ :=
@@ -576,7 +607,8 @@ lemma exists_integral_upIntegrand_eq_mul_integral_lift {ν₀ : I → AutChar E}
   have h_span : value ∈ Submodule.span ℂ {path} := by
     refine mem_span_of_forall_polyVector (Λ := fun j v ↦ ∫ q, F j v q ∂μA)
       (fun ⟨i, x, f₁, f₂⟩ ↦ ?_) h_poly hw
-    exact exists_norm_integral_upIntegrand_sub_le A U₁ U₂ _ _ _ (h𝔪 i) (hf₁ f₁) (hf₂ f₂) x.prop
+    exact ⟨upIntegrandMoment A U₁ U₂ _ _, upIntegrandIntegralBound A U₁ U₂ _ _ f₁ f₂ x.val,
+      norm_integral_upIntegrand_sub_le A U₁ U₂ _ _ _ (h𝔪 i) (hf₁ f₁) (hf₂ f₂) x.prop⟩
   have h_coeff : ∃ κ : ℂ, ∀ j : Case, value j = κ * path j := by
     by_cases h : ∃ j : Case, path j ≠ 0
     · obtain ⟨j₀, hj₀⟩ := h
@@ -722,10 +754,6 @@ lemma integral_integral_sum_downIntegrand (h₁ : IsPairEdge b₁' a₁' (star e
   rw [integral_downIntegrand A' U₁ U₂ ν₀ hb (h_int y hy),
     integral_transposedLift_mul_transposedLift _ _ _ h₁ h₂]
 
-lemma ne_zero_of_norm_sq_eq {c : ℂ} {r : ℝ} (h : ‖c‖ ^ 2 = r) (hr : r ≠ 0) : c ≠ 0 := by
-  rintro rfl
-  exact hr (by simpa using h.symm)
-
 variable (e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂') in
 /-- A family of squares with the same real data. The corners are spaces `U₁`, `U₂`, `A`, `A'` with
 signs `s₁`, `s₂`, `s'`, `s`, and `W = U₁ ⊕ U₂`. The pairs `(U₁, A)`, `(U₂, A)`, `(A', U₁)`,
@@ -733,16 +761,14 @@ signs `s₁`, `s₂`, `s'`, `s`, and `W = U₁ ⊕ U₂`. The pairs `(U₁, A)`,
 the member `i` of the family, and the polynomials `P₁`, `P₂`, `P₁'`, `P₂'`. For a character `α` of
 `[U(1)]`, `α.baseChange` is the Hecke character `x ↦ α (x / x̄)`, and the splitting character of a
 space of rank `m` that carries `α` is `α.spaceChar m = α.baseChange * υ⁻¹ ^ m`. -/
-structure IsSquare (t : ℕ) (μ : InfinitePlace E → ℤ) (𝔪 : I → Modulus E) (ν : I → AutChar E)
+structure IsSquare (gap : ℕ) (μ : InfinitePlace E → ℤ) (𝔪 : I → Modulus E) (ν : I → AutChar E)
     (χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ) : Prop where
   /-- `W` has as many negative signs as `A` and `A'` together. -/
   negCount_eq : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s
-  /-- The ranks of `A` and `A'` differ by `2 t`. -/
-  card_eq : card n' = card n + 2 * t
-  /-- Half the rank of `W` exceeds the number of its negative signs. -/
-  negCount_lt_half : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂)
-  /-- The weights are at least this excess. -/
-  card_le_weight (τ : InfinitePlace E) : card (n₁ ⊕ n₂) ≤ 2 * μ τ + 2 * negCount (s₁ ⊕ᵥ s₂)
+  /-- The ranks of `A` and `A'` differ by `2 gap`. -/
+  card_eq : card n' = card n + 2 * gap
+  /-- The common space and weights satisfy the exchange inequalities. -/
+  exchangeRange : ExchangeRange (s₁ ⊕ᵥ s₂) μ
   /-- The character `ν i` of `[U(1)]` is tame of weight `μ` for `(𝔪 i, χ i)`. -/
   tame (i : I) : IsTameFor (𝔪 i) (ν i) μ (χ i)
   /-- The pair `(U₁, A)` is an edge `e₁ → e`. -/
@@ -774,52 +800,61 @@ lift followed by a transposed lift.
 
 The family satisfies `IsSquare`: the four pairs are edges; `ν i` is tame for `𝔪 i ≠ 1`: weight `μ`
 at infinity, tame part nontrivial exactly at the places dividing `𝔪 i`, defining `χ i` on the
-residue ring; `card n' = card n + 2 t`; the number `N` of negative signs of `W = U₁ ⊕ U₂` is that of
-`A` and `A'` together, with `2 N + 2 ≤ card (n₁ ⊕ n₂) ≤ 2 μ τ + 2 N`; the splitting characters
+residue ring; `card n' = card n + 2 gap`; the number `N` of negative signs of `W = U₁ ⊕ U₂` is that of
+`V` and `V'` together, with `2 N + 2 ≤ card (n₁ ⊕ n₂) ≤ 2 μ τ + 2 N`; the splitting characters
 `x ↦ α (x / x̄) * υ x ^ (-m)` of spaces of rank `m` with character `α`, `υ` being the splitting
 character of the Weil data, multiply in pairs to the inverse base change of `ν i`. Let `σ` order the
-index set of `W` as that of `A'` followed by that of `A`. Let `Θ i x` be the lift from `U₁` to `A`
-followed by the transposed lift to `U₂`, and `Θ' i y` the transposed lift to `A'` followed by the
+index set of `W` as that of `V'` followed by that of `V`. Let `Θ i x` be the lift from `U₁` to `V`
+followed by the transposed lift to `U₂`, and `Θ' i y` the transposed lift to `V'` followed by the
 lift to `U₂`, the data modulo `𝔪 i` being the indicator functions of the blocks of `x`, `y`.
 
-There are `C > 0` and `κ`, possibly zero, and for each `i` a number `c` with
-`‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ≠ 0`, such that
+The normalization multiplier is positive. The comparison `κ` from
+`exists_integral_upIntegrand_eq_mul_integral_lift` scales the pairing for the polynomial lift
+through `V` to the integral for the real exchange datum. It may be zero. For each `i` there is `c` with
+`c ≠ 0` and squared norm equal to the normalization multiplier times the L-value product, such that
 `∑ Ψ' y • Θ' i y = (κ / c) • ∑ Ψ x • Θ i x` for all matched functions `Ψ`, `Ψ'` of matrices modulo
-`𝔪 i`. Here `lValueProd S ν t = ∏_{w ∈ S} q_w ^ (t ^ 2) ∏_{1 ≤ z ≤ t} |L^S(z, ν)| ^ 2`, with `q_w`
+`𝔪 i`. Here `lValueProd S ν gap = ∏_{w ∈ S} q_w ^ (gap ^ 2) ∏_{1 ≤ z ≤ gap} |L^S(z, ν)| ^ 2`, with `q_w`
 the residue cardinality and `L^S(z, ν)` the Euler product of the base change of `ν` outside
 `S ∪ S̄`. Matched over the whole residue ring (`⊤`) means: as `k` runs over the invertible matrices
 indexed by `n₁ ⊕ n₂`, `Ψ` vanishes off the blocks `x` of rows `n'` of `k⁻¹`, `Ψ'` vanishes off the
 blocks `y` of columns `n` of `k`, and `Ψ x = χ i (det k) * Ψ' y` for the two blocks of one `k`. -/
 theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
-    (A' : Space E n s) (A : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂)
+    (V' : Space E n s) (V : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂)
     {I : Type*} {e : GInf E s' → ℂ} {e' : GInf E s → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
     {a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' : I → AutChar E}
     {P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
     {P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ}
     {P₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
-    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {t : ℕ}
+    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {gap : ℕ}
     {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
     {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
-    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' t μ 𝔪 ν χ) :
+    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' gap μ 𝔪 ν χ) :
     let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
-        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
+      pairTransposedLift U₂ V (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ V (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
     let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
-        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
-    ∃ C : ℝ, 0 < C ∧ ∃ κ : ℂ, ∀ i : I, ∃ c : ℂ,
-      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
-      C * lValueProd (𝔪 i).places (ν i) t ≠ 0 ∧
+      pairLift V' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift V' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+    ∃ K > (0 : ℝ),
+      ∃ (w : PairFock E (s₁ ⊕ᵥ s₂) s') (κ : ℂ), IsSchwartzVector w ∧
+      (∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
+        ∀ (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)),
+        ∫ q : (G E s₁ × G E s₂) × G E s',
+          upIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
+            ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod V.quotMeasure =
+          κ * ∫ g : G E s₂, f₂ g * Θ i x f₁ g ∂U₂.quotMeasure) ∧
+      ∀ i : I, ∃ c : ℂ,
+      c ≠ 0 ∧ ‖c‖ ^ 2 = K * lValueProd (𝔪 i).places (ν i) gap ∧
       ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
         (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
         AreMatched ⊤ σ (χ i) Ψ Ψ' →
           ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
             (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x := by
   intro Θ Θ'
-  obtain ⟨h_signs, h_rank, h_few_neg, hμ, h_tame, h₁, h₂, h₁', h₂', ha, ha', hb₁, hb₂⟩ := h_square
+  obtain ⟨h_signs, h_rank, h_range, h_tame, h₁, h₂, h₁', h₂', ha, ha', hb₁, hb₂⟩ := h_square
   -- All four products of characters of `[U(1)]` are the character `rankTwist ν⁻¹` of `W`.
   have h_card : card (n₁ ⊕ n₂) = card n' + card n := by simp [← card_congr σ, add_comm]
-  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + t, by omega⟩
+  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + gap, by omega⟩
   replace ha (i : I) : a₁ i * a₂ i = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂) :=
     (spaceChar_mul_spaceChar_eq_iff card_sum h_even).1 (ha i)
   replace ha' (i : I) : a₁' i * a₂' i = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂) :=
@@ -830,7 +865,7 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   have h𝔪 (i : I) : Nonempty (𝔪 i).places := by
     obtain ⟨h_places, -⟩ := h_tame i
     exact h_places
-  -- One character `ν₀` relates both pairs: `b₂ * ν₀ = b₁` on `A` and `b₁' * ν₀ = b₂'` on `A'`.
+  -- One character `ν₀` relates both pairs: `b₂ * ν₀ = b₁` on `V` and `b₁' * ν₀ = b₂'` on `V'`.
   let ν₀ (i : I) : AutChar E := b₁ i / b₂ i
   have hν₀ (i : I) : b₂ i * ν₀ i = b₁ i := mul_div_cancel (b₂ i) (b₁ i)
   have hν₀' (i : I) : b₁' i * ν₀ i = b₂' i := by
@@ -839,13 +874,12 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   let v : PairFock E s (s₁ ⊕ᵥ s₂) :=
     polyVector _ (renameRowsCols Sum.inl id P₁' * renameRowsCols Sum.inr id P₂')
   have hv : IsSchwartzVector v := fun N ↦ fockMoment_polyVector_ne_top N _
-  obtain ⟨C, hC, w, hw, h_exch⟩ :=
-    exchange_identity (U₁.sum U₂) A A' σ h_signs h_rank h_few_neg hμ hv
-  obtain ⟨κ, hκ⟩ := exists_integral_upIntegrand_eq_mul_integral_lift A U₁ U₂ h₁ h₂ hν₀ h𝔪 hw
-  refine ⟨C, hC, κ, fun i ↦ ?_⟩
-  obtain ⟨c, h_size, h_ne, h_exch_i⟩ := h_exch (𝔪 i) (ν i) (χ i) (h_tame i)
-  refine ⟨c, h_size, h_ne, fun Ψ Ψ' h_part ↦ ?_⟩
-  have hc : c ≠ 0 := ne_zero_of_norm_sq_eq h_size h_ne
+  obtain ⟨K, hK, w, hw, h_exch⟩ :=
+    exchange_identity (U₁.sum U₂) V V' σ h_signs h_rank h_range hv
+  obtain ⟨κ, hκ⟩ := exists_integral_upIntegrand_eq_mul_integral_lift V U₁ U₂ h₁ h₂ hν₀ h𝔪 hw
+  refine ⟨K, hK, w, κ, hw, hκ, fun i ↦ ?_⟩
+  obtain ⟨c, hc, h_size, h_exch_i⟩ := h_exch (𝔪 i) (ν i) (χ i) (h_tame i)
+  refine ⟨c, hc, h_size, fun Ψ Ψ' h_matched ↦ ?_⟩
   -- Forms are determined by their pairings with the forms `f₂ = conj z` of type `ē₂`.
   refine LinearMap.ext fun f₁ ↦ ext_inner_left ℂ fun z ↦ ?_
   let f₂ : U₂.Form (star e₂) := conjForm rfl z
@@ -854,34 +888,34 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   have h_inner (L : U₂.Form e₂) : inner ℂ z L = ∫ g, f₂ g * L g ∂U₂.quotMeasure := rfl
   let μU : Measure (G E s₁ × G E s₂) := U₁.quotMeasure.prod U₂.quotMeasure
   let F (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : (G E s₁ × G E s₂) × G E s' → ℂ :=
-    upIntegrand A U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w
+    upIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w
   let F' (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : (G E s₁ × G E s₂) × G E s → ℂ :=
-    downIntegrand A' U₁ U₂ (ν₀ i) (a₁' i * a₂' i) (b₁' i) f₁ f₂ y v
+    downIntegrand V' U₁ U₂ (ν₀ i) (a₁' i * a₂' i) (b₁' i) f₁ f₂ y v
   -- The exchange identity at `g₁ ⊕ g₂`, expanded in point data and multiplied by
   -- `f₁ g₁ * f₂ g₂ * ν₀ (det g₂)`.
-  have h_exch_at (g : G E s₁ × G E s₂) : ∫ h, ∑ x, Ψ x • F x (g, h) ∂A.quotMeasure =
-      c * ∫ h, ∑ y, Ψ' y • F' y (g, h) ∂A'.quotMeasure := by
-    have h_theta : thetaIntegral (U₁.sum U₂) A (rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)) (b₁ i)
-          (modDatum (U₁.sum U₂) A (𝔪 i) Ψ w) (G.sum g) =
-        c * ∫ h, pairTheta A' (U₁.sum U₂) (b₁' i) (rankTwist (ν i)⁻¹ (n₁ ⊕ n₂))
-          (modDatum A' (U₁.sum U₂) (𝔪 i) Ψ' v) (h, G.sum g) ∂A'.quotMeasure :=
-      h_exch_i (b₁ i) (b₁' i) (hb₁ i) Ψ Ψ' h_part (G.sum g)
+  have h_exch_at (g : G E s₁ × G E s₂) : ∫ h, ∑ x, Ψ x • F x (g, h) ∂V.quotMeasure =
+      c * ∫ h, ∑ y, Ψ' y • F' y (g, h) ∂V'.quotMeasure := by
+    have h_theta : thetaIntegral (U₁.sum U₂) V (rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)) (b₁ i)
+          (modDatum (U₁.sum U₂) V (𝔪 i) Ψ w) (G.sum g) =
+        c * ∫ h, pairTheta V' (U₁.sum U₂) (b₁' i) (rankTwist (ν i)⁻¹ (n₁ ⊕ n₂))
+          (modDatum V' (U₁.sum U₂) (𝔪 i) Ψ' v) (h, G.sum g) ∂V'.quotMeasure :=
+      h_exch_i (b₁ i) (b₁' i) (hb₁ i) Ψ Ψ' h_matched (G.sum g)
     simp only [F, F', ha, ha']
-    exact integral_sum_upIntegrand_eq_mul A' A U₁ U₂ (ν₀ i) h_theta
-  -- The side of `A`: `Ψ` lives on onto matrices.
-  have h_up : ∫ g, ∫ h, ∑ x, Ψ x • F x (g, h) ∂A.quotMeasure ∂μU =
+    exact integral_sum_upIntegrand_eq_mul V' V U₁ U₂ (ν₀ i) h_theta
+  -- The side of `V`: `Ψ` lives on onto matrices.
+  have h_up : ∫ g, ∫ h, ∑ x, Ψ x • F x (g, h) ∂V.quotMeasure ∂μU =
       ∑ x, Ψ x • (κ * inner ℂ z (Θ i x f₁)) := by
     refine integral_integral_sum_eq (fun x hx ↦ ?_) fun x hx ↦ ?_
-    · exact integrable_upIntegrand A U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) (h𝔪 i) hf₁ hf₂
-        (hasLeftInv_transpose_of_areMatched h_part hx) hw
+    · exact integrable_upIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) (h𝔪 i) hf₁ hf₂
+        (hasLeftInv_transpose_of_areMatched h_matched hx) hw
     · rw [h_inner]
-      exact hκ i x (hasLeftInv_transpose_of_areMatched h_part hx) f₁ f₂
-  -- The side of `A'`: `Ψ'` lives on left invertible matrices.
-  have h_down : ∫ g, ∫ h, ∑ y, Ψ' y • F' y (g, h) ∂A'.quotMeasure ∂μU =
+      exact hκ i x (hasLeftInv_transpose_of_areMatched h_matched hx) f₁ f₂
+  -- The side of `V'`: `Ψ'` lives on left invertible matrices.
+  have h_down : ∫ g, ∫ h, ∑ y, Ψ' y • F' y (g, h) ∂V'.quotMeasure ∂μU =
       ∑ y, Ψ' y • inner ℂ z (Θ' i y f₁) := by
     simp only [h_inner]
-    exact integral_integral_sum_downIntegrand A' U₁ U₂ h₁' h₂' i (hν₀' i) (h𝔪 i)
-      (fun y hy ↦ hasLeftInv_of_areMatched h_part hy) hf₁ hf₂
+    exact integral_integral_sum_downIntegrand V' U₁ U₂ h₁' h₂' i (hν₀' i) (h𝔪 i)
+      (fun y hy ↦ hasLeftInv_of_areMatched h_matched hy) hf₁ hf₂
   have h_scalar : κ * ∑ x, Ψ x * inner ℂ z (Θ i x f₁) =
       c * ∑ y, Ψ' y * inner ℂ z (Θ' i y f₁) := by
     -- integrate `h_exch_at` over `U₁ × U₂`
@@ -897,23 +931,23 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
       rw [div_mul_eq_mul_div, h_scalar, mul_div_cancel_left₀ _ hc]
     _ = inner ℂ z (((κ / c) • ∑ x, Ψ x • Θ i x) f₁) := by simp
 
-/-- One square: two ways to lift forms from `U₁` to `U₂`, through `A` or through `A'`, transform by
+/-- One square: two ways to lift forms from `U₁` to `U₂`, through `V` or through `V'`, transform by
 the same character and agree on matched functions up to a constant.
 
-Let `E` be a CM field with Weil data, which fix a splitting Hecke character `υ` of `E`. Let `A'`,
-`A`, `U₁`, `U₂` be hermitian spaces over `E` with index sets `n`, `n'`, `n₁`, `n₂` and signs `s`,
-`s'`, `s₁`, `s₂` at the infinite places (`A'` goes with the unprimed letters). Let `σ` order the
+Let `E` be a CM field with Weil data, which fix a splitting Hecke character `υ` of `E`. Let `V'`,
+`V`, `U₁`, `U₂` be hermitian spaces over `E` with index sets `n`, `n'`, `n₁`, `n₂` and signs `s`,
+`s'`, `s₁`, `s₂` at the infinite places (`V'` goes with the unprimed letters). Let `σ` order the
 index set of `W = U₁ ⊕ U₂` as `n` followed by `n'`. The types `e'`, `e`, `e₁`, `e₂` are functions on
 the real unitary groups (`GInf`) of the four spaces; a type prescribes the behavior of a form at the
 infinite places, and `U₁.Form e₁` is the space of forms of type `e₁` on `U₁`. For `i` in a set `I`,
-the pairs `(U₁, A)`, `(U₂, A)`, `(A', U₁)`, `(A', U₂)` carry the characters `(a₁ i, b₁ i)`,
+the pairs `(U₁, V)`, `(U₂, V)`, `(V', U₁)`, `(V', U₂)` carry the characters `(a₁ i, b₁ i)`,
 `(a₂ i, b₂ i)`, `(b₁' i, a₁' i)`, `(b₂' i, a₂' i)` of `[U(1)]`, the norm-one ideles of `E` modulo
 those from `E`, and the polynomials `P₁`, `P₂`, `P₁'`, `P₂'`, whose Fock vectors are the real theta
 data.
 
 The hypothesis `IsSquare` says:
-* the rank of `A` is that of `A'` plus `2 t`;
-* the number `N` of negative signs of `W` is that of `A` and `A'` together, and
+* the rank of `V` is that of `V'` plus `2 gap`;
+* the number `N` of negative signs of `W` is that of `V` and `V'` together, and
   `2 N + 2 ≤ card (n₁ ⊕ n₂) ≤ 2 μ τ + 2 N` at every infinite place `τ`;
 * `ν i` is tame for `𝔪 i ≠ 1`: it has weight `μ` at the infinite places, and its tame part is
   nontrivial exactly at the places dividing `𝔪 i` and defines the character `χ i` of the residue
@@ -925,18 +959,18 @@ The hypothesis `IsSquare` says:
   `a₁[card n₁] a₂[card n₂]`, `a₁'[card n₁] a₂'[card n₂]`, `b₁[card n'] b₁'[card n]`,
   `b₂[card n'] b₂'[card n]` at `i` is the inverse of the base change `x ↦ ν i (x / x̄)`.
 
-For a matrix `x` over `R`, `Θ i x` is the theta lift (`pairLift`) from `U₁` to `A` followed by the
+For a matrix `x` over `R`, `Θ i x` is the theta lift (`pairLift`) from `U₁` to `V` followed by the
 transposed lift (`pairTransposedLift`) to `U₂`; the data modulo `𝔪 i` are the indicator functions of
 the two column blocks of `x`. For a matrix `y` over `R`, `Θ' i y` is the transposed lift from `U₁`
-to `A'` followed by the lift to `U₂`, for the indicator functions of the two row blocks of `y`.
+to `V'` followed by the lift to `U₂`, for the indicator functions of the two row blocks of `y`.
 Then:
 
 (a) `Θ i (g x) = χ i (det g) • Θ i x` and `Θ' i (y g) = χ i (det g) • Θ' i y` for invertible `g`.
 
 (b) There are `C > 0` and a number `κ`, possibly zero, both independent of `i`, and for each `i` a
-number `c` with `‖c‖ ^ 2 = C * lValueProd S (ν i) t ≠ 0`, such that
+nonzero coefficient `c` with squared norm equal to the normalization multiplier times the L-value product
 `∑ Ψ' y • Θ' i y = (κ / c) • ∑ Ψ x • Θ i x` for all matched `Ψ`, `Ψ'`. Here `S` is the set of places
-dividing `𝔪 i`, and `lValueProd S ν t = ∏_{w ∈ S} q_w ^ (t ^ 2) ∏_{1 ≤ z ≤ t} |L^S(z, ν)| ^ 2`, with
+dividing `𝔪 i`, and `lValueProd S ν gap = ∏_{w ∈ S} q_w ^ (gap ^ 2) ∏_{1 ≤ z ≤ gap} |L^S(z, ν)| ^ 2`, with
 `q_w` the residue cardinality and `L^S(z, ν)` the Euler product of the base change of `ν` outside
 `S ∪ S̄`.
 Rewritten using `inv_rankTwist_inv`. -/
@@ -944,31 +978,38 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
     [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
     {s : n → ℤˣ} {s' : n' → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ}
-    (A' : Space E n s) (A : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
+    (V' : Space E n s) (V : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
     {e : GInf E s' → ℂ} {e' : GInf E s → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
     {a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' : I → AutChar E}
     {P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
     {P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ}
     {P₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
-    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {t : ℕ}
+    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {gap : ℕ}
     {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
     {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
-    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' t μ 𝔪 ν χ) :
+    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' gap μ 𝔪 ν χ) :
     let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
-        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
+      pairTransposedLift U₂ V (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ V (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
     let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
-        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+      pairLift V' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift V' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
     -- (a)
     (∀ (i : I) (g : GL n' (𝔪 i).ResidueRing) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing),
       Θ i (g.val * x) = χ i g.val.det • Θ i x) ∧
     (∀ (i : I) (g : GL n (𝔪 i).ResidueRing) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing),
       Θ' i (y * g.val) = χ i g.val.det • Θ' i y) ∧
     -- (b)
-    ∃ C : ℝ, 0 < C ∧ ∃ κ : ℂ, ∀ i : I, ∃ c : ℂ,
-      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
-      C * lValueProd (𝔪 i).places (ν i) t ≠ 0 ∧
+    ∃ K > (0 : ℝ),
+      ∃ (w : PairFock E (s₁ ⊕ᵥ s₂) s') (κ : ℂ), IsSchwartzVector w ∧
+      (∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
+        ∀ (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)),
+        ∫ q : (G E s₁ × G E s₂) × G E s',
+          upIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
+            ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod V.quotMeasure =
+          κ * ∫ g : G E s₂, f₂ g * Θ i x f₁ g ∂U₂.quotMeasure) ∧
+      ∀ i : I, ∃ c : ℂ,
+      c ≠ 0 ∧ ‖c‖ ^ 2 = K * lValueProd (𝔪 i).places (ν i) gap ∧
       ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
         (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
         AreMatched ⊤ σ (χ i) Ψ Ψ' →
@@ -978,8 +1019,8 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
   -- Both products of characters of `U₁` and `U₂` are the character `rankTwist ν⁻¹` of `W`, whose
   -- inverse is tame for `(𝔪, χ)`.
   have h_card : card (n₁ ⊕ n₂) = card n' + card n := by simp [← card_congr σ, add_comm]
-  have h_rank : card n' = card n + 2 * t := h_square.card_eq
-  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + t, by omega⟩
+  have h_rank : card n' = card n + 2 * gap := h_square.card_eq
+  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + gap, by omega⟩
   have h_tame_inv (i : I) {α₁ α₂ : AutChar E}
       (hα : α₁.spaceChar (card n₁) * α₂.spaceChar (card n₂) = (ν i).baseChange⁻¹) :
       ∃ μ' : InfinitePlace E → ℤ, IsTameFor (𝔪 i) (α₁ * α₂)⁻¹ μ' (χ i) := by
@@ -988,35 +1029,35 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
   refine ⟨fun i ↦ ?_, fun i ↦ ?_, ?_⟩
   · obtain ⟨μ', h_tame'⟩ : ∃ μ' : InfinitePlace E → ℤ,
         IsTameFor (𝔪 i) (a₁ i * a₂ i)⁻¹ μ' (χ i) := h_tame_inv i (h_square.spaceChar_mul_up i)
-    exact pairTransposedLift_comp_pairLift_mul A U₁ U₂ h_square.edge₁ h_square.edge₂ i h_tame'
+    exact pairTransposedLift_comp_pairLift_mul V U₁ U₂ h_square.edge₁ h_square.edge₂ i h_tame'
   · obtain ⟨μ', h_tame'⟩ : ∃ μ' : InfinitePlace E → ℤ,
         IsTameFor (𝔪 i) (a₁' i * a₂' i)⁻¹ μ' (χ i) := h_tame_inv i (h_square.spaceChar_mul_down i)
-    exact pairLift_comp_pairTransposedLift_mul A' U₁ U₂ h_square.edge₁' h_square.edge₂' i h_tame'
-  · exact exists_sum_pairLift_comp_pairTransposedLift_eq_smul A' A U₁ U₂ σ h_square
+    exact pairLift_comp_pairTransposedLift_mul V' U₁ U₂ h_square.edge₁' h_square.edge₂' i h_tame'
+  · exact exists_sum_pairLift_comp_pairTransposedLift_eq_smul V' V U₁ U₂ σ h_square
 
 /-- The case of `New.Exchange.equivariant_and_exists_sum_eq_of_areMatched` in which the characters
-of `[U(1)]` come from two families `a`, `b` indexed by finite types: `a` on the pairs `(U₁, A)` and
-`(A', U₂)`, `b` on `(U₂, A)` and `(A', U₁)`, with `a i p * b i q = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)`
+of `[U(1)]` come from two families `a`, `b` indexed by finite types: `a` on the pairs `(U₁, V)` and
+`(V', U₂)`, `b` on `(U₂, V)` and `(V', U₁)`, with `a i p * b i q = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)`
 whenever `card p + card q = card n₁ + card n₂`; here `rankTwist α N = α * upsilonU1 ^ (card N / 2)`,
 with `upsilonU1` the restriction to `[U(1)]` of the fixed splitting character. A type of forms is a
 function on the real unitary group (`GInf`); `k₁`, `k₂`, `k`, `k'` are pairs of conjugate types on
-`U₁`, `U₂`, `A`, `A'`, the edges `h₂`, `h₁'` of the family `b` are taken at `d`, the edges `h₁`,
+`U₁`, `U₂`, `V`, `V'`, the edges `h₂`, `h₁'` of the family `b` are taken at `d`, the edges `h₁`,
 `h₂'` of the family `a` at `!d`, and the forms in the conclusion have types `k₁ !d`, `k₂ !d`. The
 four edges are edge families: the characters of each family have fixed weights, a common tame part,
 and the theta integral with the Fock vector of the given polynomial lifts forms of the type at that
 edge's index (`d` or `!d`) to forms of the type at the same index. The number `N` of negative signs
-of `W = U₁ ⊕ U₂` is that of `A` and `A'` together, the rank of `A` is that of `A'` plus `2 t`,
+of `W = U₁ ⊕ U₂` is that of `V` and `V'` together, the rank of `V` is that of `V'` plus `2 gap`,
 `2 N + 2 ≤ card (n₁ ⊕ n₂) ≤ 2 μ τ + 2 N` at every infinite place `τ`, and `ν i` is tame of weight
 `μ` for the modulus `𝔪 i`: it has weight `μ` at infinity, and its tame part is ramified exactly at
 the primes of `𝔪 i` and defines the character `χ i` of the residue ring.
 
-Send a form `f` from `U₁` to `U₂` through `A` (`Θ i x`: lift, then transposed lift) or through `A'`
+Send a form `f` from `U₁` to `U₂` through `V` (`Θ i x`: lift, then transposed lift) or through `V'`
 (`Θ' i y`: transposed lift, then lift), the data modulo `𝔪 i` being the indicator functions of the
 blocks of `x` or `y`. There are `C` and `κ`, and for each `i` some `c ≠ 0` with
-`‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t`, such that for every functional `l` the functions
+`‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) gap`, such that for every functional `l` the functions
 `L x = l (Θ i x f)` and `L' y = l (Θ' i y f)` satisfy `New.Exchange.SquareLaw` with constant
 `κ / c`: both transform by `χ i ∘ det`, and `∑ Ψ' L' = (κ / c) ∑ Ψ L` for all matched `Ψ`, `Ψ'`. -/
-lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
+lemma one_square_identity_of_isEdgeFamily (V' : Space E n s) (V : Space E n' s')
     (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
     {k₁ : Bool → GInf E s₁ → ℂ} {k₂ : Bool → GInf E s₂ → ℂ} {d : Bool}
     {k : Bool → GInf E s' → ℂ} {Φ₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
@@ -1027,8 +1068,8 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
     {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
     (h₂ : IsEdgeFamily b k₂ k d Φ₂) (h₁ : IsEdgeFamily a k₁ k (!d) Φ₁)
     (h₂' : IsEdgeFamily a k' k₂ (!d) Φ₂') (h₁' : IsEdgeFamily b k' k₁ d Φ₁') (σ : n ⊕ n' ≃ n₁ ⊕ n₂)
-    (h_signs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) (t : ℕ)
-    (h_rank : card n' = card n + 2 * t) (h_few_neg : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂))
+    (h_signs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) (gap : ℕ)
+    (h_rank : card n' = card n + 2 * gap) (h_few_neg : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂))
     {μ : InfinitePlace E → ℤ}
     (hμ : ∀ τ : InfinitePlace E, card (n₁ ⊕ n₂) ≤ 2 * μ τ + 2 * negCount (s₁ ⊕ᵥ s₂))
     (h_tame : ∀ i : I, IsTameFor (𝔪 i) (ν i) μ (χ i))
@@ -1036,22 +1077,22 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
       card p + card q = card n₁ + card n₂ → a i p * b i q = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)) :
     let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) :
         U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=
-      modTransposedLift U₂ A (b i) Φ₂ (Pi.single x.toCols₂ 1) (k !d) (k₂ !d) ∘ₗ
-        modLift U₁ A (a i) Φ₁ (Pi.single x.toCols₁ 1) (k₁ !d) (k !d)
+      modTransposedLift U₂ V (b i) Φ₂ (Pi.single x.toCols₂ 1) (k !d) (k₂ !d) ∘ₗ
+        modLift U₁ V (a i) Φ₁ (Pi.single x.toCols₁ 1) (k₁ !d) (k !d)
     let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) :
         U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=
-      modLift A' U₂ (a i) Φ₂' (Pi.single y.toRows₂ 1) (k' !d) (k₂ !d) ∘ₗ
-        modTransposedLift A' U₁ (b i) Φ₁' (Pi.single y.toRows₁ 1) (k₁ !d) (k' !d)
+      modLift V' U₂ (a i) Φ₂' (Pi.single y.toRows₂ 1) (k' !d) (k₂ !d) ∘ₗ
+        modTransposedLift V' U₁ (b i) Φ₁' (Pi.single y.toRows₁ 1) (k₁ !d) (k' !d)
     ∃ (C : ℝ) (κ : ℂ), ∀ i : I, ∃ c : ℂ,
       c ≠ 0 ∧
-      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
+      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) gap ∧
       ∀ (f : U₁.Form (k₁ !d)) (l : U₂.Form (k₂ !d) →ₗ[ℂ] ℂ),
         SquareLaw (χ i) σ (κ / c) (fun x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing ↦ l (Θ i x f))
           (fun y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing ↦ l (Θ' i y f)) := by
   intro Θ Θ'
   have h_card : card (n₁ ⊕ n₂) = card n' + card n := by simp [← card_congr σ, add_comm]
   have h_card' : card n' + card n = card n₁ + card n₂ := h_card.symm.trans card_sum
-  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + t, by omega⟩
+  have h_even : 2 ∣ card (n₁ ⊕ n₂) := ⟨card n + gap, by omega⟩
   -- in each pair of ranks the two splitting characters multiply to the inverse base change of `ν`
   have h_ab (i : I) {p q : Type} [Fintype p] [Fintype q]
       (hpq : card p + card q = card n₁ + card n₂) :
@@ -1061,12 +1102,11 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
       (hpq : card p + card q = card n₁ + card n₂) :
       (b i p).spaceChar (card p) * (a i q).spaceChar (card q) = (ν i).baseChange⁻¹ := by
     rw [mul_comm, h_ab i ((add_comm (card q) (card p)).trans hpq)]
-  obtain ⟨h_left, h_right, C, -, κ, h_law⟩ :=
-    equivariant_and_exists_sum_eq_of_areMatched A' A U₁ U₂ σ
+  obtain ⟨h_left, h_right, K, -, -, κ, -, -, h_law⟩ :=
+    equivariant_and_exists_sum_eq_of_areMatched V' V U₁ U₂ σ
     { negCount_eq := h_signs
       card_eq := h_rank
-      negCount_lt_half := h_few_neg
-      card_le_weight := hμ
+      exchangeRange := ⟨h_few_neg, hμ⟩
       tame := h_tame
       edge₁ := h₁.isPairEdge
       edge₂ := h₂.isPairEdge_star
@@ -1076,9 +1116,8 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
       spaceChar_mul_down := fun i ↦ h_ba i rfl
       spaceChar_mul_first := fun i ↦ h_ab i h_card'
       spaceChar_mul_second := fun i ↦ h_ba i h_card' }
-  refine ⟨C, κ, fun i ↦ ?_⟩
-  obtain ⟨c, h_size, h_ne, h_part⟩ := h_law i
-  have hc : c ≠ 0 := ne_zero_of_norm_sq_eq h_size h_ne
+  refine ⟨K, κ, fun i ↦ ?_⟩
+  obtain ⟨c, hc, h_size, h_sum_eq⟩ := h_law i
   -- each clause is an identity of linear maps, evaluated at `f` and followed by `l`
   refine ⟨c, hc, h_size, fun f l ↦
     { left_mul := fun g x ↦ ?_
@@ -1088,7 +1127,7 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
   · have h_map : Θ' i (y * g.val) = χ i g.val.det • Θ' i y := h_right i g y
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
-  · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := h_part Ψ Ψ' hΨ
+  · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := h_sum_eq Ψ Ψ' hΨ
     simpa using congrArg (fun L ↦ l (L f)) h_map
 
 end New.Exchange

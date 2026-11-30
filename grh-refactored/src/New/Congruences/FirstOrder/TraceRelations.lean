@@ -1,10 +1,10 @@
 module
 
-public import New.Congruences.ClearingBound
+public import New.Congruences.FirstOrder.ClearingBound
 public import New.Congruences.FirstOrder.TateTwistCocycles
 public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
 public import New.Congruences.LocalLoss.CrystallineDefect
-public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.GaloisRepresentations.LocalLattices
 public import New.Congruences.LocalLoss.TateDualBound
 
 /-!
@@ -200,7 +200,8 @@ lemma ribetCocycles.mem_selmerModule [Fintype Y] {u : Y → AbsGal D →* Matrix
     (hzL : z ∈ obeying L (QuotSpan b)) : z ∈ selmerModule ρ S L (QuotSpan b) := by
   -- By Artin–Rees the pairs `(u g - 1 + b ^ k • v, z g)` lie in a module `W` whose elements are
   -- determined by their first coordinate.
-  obtain ⟨k, W, h_inj, hW⟩ := exists_graph_subrepresentation u ρ hz
+  let k := graphStabilizationIndex u b + 1
+  obtain ⟨h_inj, hW⟩ := graphSubrepresentation_spec u ρ hz
   have h_determined {g g' : AbsGal D} {v : Y → Matrix n n O}
       (h_eq : (fun x ↦ u x g' - 1) + b ^ k • 0 = (fun x ↦ u x g - 1) + b ^ k • v) : z g' = z g := by
     have h_pair : ((fun x ↦ u x g' - 1) + b ^ k • 0, z g') =

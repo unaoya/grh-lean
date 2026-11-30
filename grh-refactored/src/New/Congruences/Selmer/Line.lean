@@ -63,6 +63,27 @@ open Module Submodule Ideal IsDiscreteValuationRing
 variable {O : Type} [CommRing O] [DVR O]
   {E n : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
 
+/-- Multiply the supplied denominators of the coordinates of the finitely many values.
+Rewritten from `New.Selmer.exists_smul_eq_zero_of_mem_selmerModule`. -/
+noncomputable def commonSelmerDenominator (values : Finset (n → DivisibleQuot O))
+    (d : DivisibleQuot O → O) : O :=
+  ∏ v ∈ values, ∏ i : n, d (v i)
+
+omit [DecidableEq n] in
+/-- The product is nonzero and annihilates every listed value.
+Rewritten from `New.Selmer.exists_smul_eq_zero_of_mem_selmerModule`. -/
+lemma commonSelmerDenominator_spec [DecidableEq n]
+    (values : Finset (n → DivisibleQuot O))
+    (d : DivisibleQuot O → O) (hd_ne : ∀ y, d y ≠ 0) (hd : ∀ y, d y • y = 0) :
+    commonSelmerDenominator values d ≠ 0 ∧
+      ∀ v ∈ values, ∀ i : n, commonSelmerDenominator values d • v i = 0 := by
+  refine ⟨by simp [commonSelmerDenominator, Finset.prod_ne_zero_iff, hd_ne], fun v hv i ↦ ?_⟩
+  have h_dvd : d (v i) ∣ commonSelmerDenominator values d :=
+    calc d (v i) ∣ ∏ j : n, d (v j) := Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
+      _ ∣ commonSelmerDenominator values d := Finset.dvd_prod_of_mem _ hv
+  obtain ⟨c, hc⟩ := h_dvd
+  rw [hc, mul_comm, mul_smul, hd, smul_zero]
+
 /-- The Selmer group of locally constant cocycles for `ρ` that are unramified outside `S` and obey
 `L`, with coefficients in `DivisibleQuot O = Frac(O) / O`, is a torsion module: a member `z` takes
 finitely many values, so a common denominator kills it. -/
@@ -72,15 +93,10 @@ lemma exists_smul_eq_zero_of_mem_selmerModule (ρ : Gal(Ω/E) → Matrix n n O) 
   obtain ⟨z, hz⟩ := z
   choose d hd_ne hd using exists_smul_eq_zero_divisibleQuot (O := O)
   obtain ⟨-, -, -, h_const⟩ := mem_selmerModule_iff.1 hz
-  -- The product of the denominators `d y` of all coordinates `y` of all values of `z`.
-  let a : O := ∏ u ∈ h_const.range_finite.toFinset, ∏ i : n, d (u i)
-  have ha : a ≠ 0 := by simp [a, Finset.prod_ne_zero_iff, hd_ne]
-  have h_smul (g : Gal(Ω/E)) (i : n) : a • z g i = 0 := by
-    obtain ⟨c, hc⟩ : d (z g i) ∣ a :=
-      calc d (z g i) ∣ ∏ j : n, d (z g j) := Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
-        _ ∣ a := Finset.dvd_prod_of_mem (fun u : n → DivisibleQuot O ↦ ∏ j : n, d (u j)) (by simp)
-    rw [hc, mul_comm, mul_smul, hd, smul_zero]
-  exact ⟨a, ha, Subtype.ext (funext₂ h_smul)⟩
+  let values := h_const.range_finite.toFinset
+  obtain ⟨h_ne, h_smul⟩ := commonSelmerDenominator_spec values d hd_ne hd
+  exact ⟨commonSelmerDenominator values d, h_ne,
+    Subtype.ext (funext₂ fun g i ↦ h_smul (z g) (by simp [values]) i)⟩
 
 /-- Let `O` be a discrete valuation ring with valuation `v = addVal O` and let `a ∈ O` be nonzero.
 Consider the Selmer groups of locally constant cocycles for `ρ` that are unramified outside `S` and
@@ -633,6 +649,34 @@ lemma nonempty_twistPolynomials_of_isTiedPrimes (T : ∀ i : ι, SelmerDatum ℓ
     length_le ζ hζ i h_lt :=
       (T i).twistedLengthLe_pointChar (hP_bound i) ζ hζ (h_lt.trans (hM i)) }⟩
 
+/-- A common positive bound for the ranks of the data and the lengths of the exponent lists.
+Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+def twistPolynomialSizeBound [Fintype ι] [Fintype κ]
+    (n : ι → Type) [∀ i, Fintype (n i)] (Y : κ → StickelbergerSystem ℓ S₀ g₀) : ℕ :=
+  max 1 (max (univ.sup fun i ↦ Fintype.card (n i)) (univ.sup fun k ↦ (Y k).exponents.length))
+
+/-- An integral bound strictly above every number `β + 1` of the systems.
+Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+noncomputable def stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem ℓ S₀ g₀) : ℕ :=
+  univ.sup fun k ↦ ⌊((Y k).β + 1).toReal⌋₊ + 1
+
+/-- Each system has `β + 1` strictly below the common integral bound.
+Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+lemma lt_stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem ℓ S₀ g₀) (k : κ) :
+    (Y k).β + 1 < (stickelbergerLevelBound Y : ℝ≥0∞) := by
+  let b : ℝ≥0∞ := (Y k).β + 1
+  have hb : b ≠ ⊤ := by simp [b, (Y k).β_ne_top]
+  let m := ⌊b.toReal⌋₊ + 1
+  have h₁ : b < (m : ℝ≥0∞) := by
+    apply (ENNReal.toReal_lt_toReal hb (by simp)).mp
+    rw [ENNReal.toReal_natCast]
+    change b.toReal < ((⌊b.toReal⌋₊ + 1 : ℕ) : ℝ)
+    rw [Nat.cast_add, Nat.cast_one]
+    exact Nat.lt_floor_add_one b.toReal
+  have h₂ : m ≤ stickelbergerLevelBound Y :=
+    Finset.le_sup (f := fun k ↦ ⌊((Y k).β + 1).toReal⌋₊ + 1) (Finset.mem_univ k)
+  exact h₁.trans_le (by exact_mod_cast h₂)
+
 /-- Let finitely many Selmer data `T i` and Stickelberger systems `Y k` be given, and let `g₀` lie
 in an inertia group above a place of `S₀` prime to `ℓ`. Let `M > β_T + 1` for all data and let the
 residue field of `O` have more than `2 rank(T i) len(O / ℓ ^ M) + 1` elements (`IsTorsionLevel`).
@@ -657,13 +701,18 @@ theorem exists_twistPolynomials (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val
       ∀ᶠ N : ℕ in atTop, Nonempty (TwistPolynomials T Y s₀ r N) := by
   -- Descend all data at once, with the Frobenius element of the first prime near `g₀`, and take the
   -- polynomials and points of the resulting set of tied primes.
-  obtain ⟨c, hc, h_rank, h_exps⟩ : ∃ c : ℕ,
-      1 ≤ c ∧ (∀ i : ι, Fintype.card (n i) ≤ c) ∧ ∀ k : κ, (Y k).exponents.length ≤ c :=
-    ((eventually_ge_atTop 1).and <| (eventually_all.2 fun _ ↦ eventually_ge_atTop _).and <|
-      eventually_all.2 fun _ ↦ eventually_ge_atTop _).exists
-  obtain ⟨M', hM'⟩ : ∃ M' : ℕ, ∀ k : κ, (Y k).β + 1 < M' :=
-    (eventually_all.2 fun k ↦ ENNReal.tendsto_nat_nhds_top.eventually
-      (lt_mem_nhds (by simp [(Y k).β_ne_top.lt_top]))).exists
+  let : Fintype ι := Fintype.ofFinite ι
+  let : Fintype κ := Fintype.ofFinite κ
+  let c := twistPolynomialSizeBound n Y
+  have hc : 1 ≤ c := le_max_left _ _
+  have h_rank (i : ι) : Fintype.card (n i) ≤ c :=
+    (Finset.le_sup (f := fun i ↦ Fintype.card (n i)) (Finset.mem_univ i)).trans
+      ((le_max_left _ _).trans (le_max_right _ _))
+  have h_exps (k : κ) : (Y k).exponents.length ≤ c :=
+    (Finset.le_sup (f := fun k ↦ (Y k).exponents.length) (Finset.mem_univ k)).trans
+      ((le_max_right _ _).trans (le_max_right _ _))
+  let M' := stickelbergerLevelBound Y
+  have hM' (k : κ) : (Y k).β + 1 < (M' : ℝ≥0∞) := lt_stickelbergerLevelBound Y k
   have h_near : ∀ᶠ g : Gal(Ω/E) in nhds g₀,
       (∀ (i : ι) (b : Bool), reduceModPow ℓ M (T i).ρ (idOrConjInv b g) =
         reduceModPow ℓ M (T i).ρ (idOrConjInv b g₀)) ∧
@@ -671,12 +720,8 @@ theorem exists_twistPolynomials (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val
     (eventually_all.2 fun i ↦ eventually_all.2 ((T i).eventually_reduceModPow_idOrConjInv_eq M)).and
       (eventually_all.2 fun k ↦ (Y k).eventually_le_ellVal_sub M')
   obtain ⟨W, hW, h_frob⟩ := h_near.exists_mem
-  obtain ⟨s, h_descent⟩ : ∃ s : ℕ, ∀ N > M, ∃ (P₀ : FinPlace E) (J : Finset (FinPlace E))
-      (d : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O.val)),
-      IsTiedPrimes ℓ S₀ (fun i g ↦ reduceModPow ℓ M (T i).ρ g = 1) W N P₀ J d ∧ #J ≤ s ∧
-      ∀ i : ι, length O.val ((T i).tiedSelmer J J d i (ℓ ^ M)) ≤ (T i).globalTerm +
-        (T i).placesTerm :=
-    exists_isTiedPrimes_card_le_and_length_le T hg₀ M hM.lt_card_residueField hW
+  let s := tiedPrimeCountBound T M
+  have h_descent := exists_isTiedPrimes_length_le_with_bound T hg₀ M hM.lt_card_residueField hW
   -- The bound `s` includes the first prime; the summand `1` only makes `s₀` positive.
   have hs₀ : 1 ≤ 2 * c * (1 + s) := Nat.succ_le_of_lt (by positivity)
   refine ⟨2 * c * (1 + s), hs₀, fun r hr₀ hr ↦ ?_⟩

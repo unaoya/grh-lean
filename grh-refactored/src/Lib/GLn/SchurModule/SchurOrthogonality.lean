@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Hecke.MatrixWeightsAndSubstitutions
 public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
 public import Lib.GLn.SchurModule.GramMatrix
 public import Lib.Adelic.Hecke.WeightsAndPolynomials
@@ -84,12 +85,6 @@ def conjWeylRep : Representation ℂ (Φ → USign s) (WeylIndex n κ → ℂ) :
 exactly in column #{j : l_w(j) > l_w(a)}, and 0 elsewhere. -/
 def highestVector : WeylIndex n κ → ℂ := weylEval _ κ
   (permArray fun τ i ↦ decreasingPosition (l τ) i)
-
-/-- The integer 2μ_p + N − 1 − 2p, entry p (counted from 0) of twice the Harish-Chandra parameter
-μ + ρ in rank N, where μ_p = e_w + Σ_{p<h<N} κ_w(h) is the highest weight at the place w; the sum is
-`diagramWeight (fun _ ↦ N) κ (w, p)`. -/
-def hcParameter (N : ℕ) (w : Φ) (p : ℕ) : ℤ :=
-  2 * (e w + diagramWeight (fun _ ↦ N) κ (w, p)) + N - 1 - 2 * p
 
 /-- `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some order: at each
 place `w` the numbers `l w i` are distinct, and each of them is `hcParameter κ e (card n) w p` for

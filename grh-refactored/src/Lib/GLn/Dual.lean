@@ -22,9 +22,9 @@ invariantly by an integer matrix.
 
 * `New.GL.hodgeStarMatrix`: the product of the Hodge stars of the columns, a signed bijection
   between basis tensors that replaces each column by its complement.
-* `New.GL.exists_int_duality_matrix`: the integer matrix by which the star maps one Weyl module to
+* `New.GL.dualityMatrix`: the integer matrix by which the star maps one Weyl module to
   the other.
-* `New.GL.IsDualIsometry`, `New.exists_isDualIsometry`: this matrix is unimodular, isometric and
+* `New.GL.IsDualIsometry`, `New.GL.dualityMatrix_isometry`: this matrix is unimodular, isometric and
   equivariant; `New.exists_dual_isometry` states these properties as one conjunction.
 * `New.GL.MixedCartanEmbedding`: the integer matrix of the embedding and the four properties asked
   of it; `New.GL.weylEvalAt` is the evaluation vector at the array `New.permArray` of a map of rows.
@@ -33,7 +33,8 @@ invariantly by an integer matrix.
   and a chosen one.
 * `New.Rows.cartanProduct`: the product; `New.Rows.mixedCartan_mulVec_cartanProduct`: `mixedCartan`
   sends it to the tensor of the factors.
-* `New.exists_isDualPairing_of_isHCParam`: the pairing is invariant and computes `New.ofAlgForm` at
+* `New.dualPairingMatrix` and `New.dualPairingMatrix_spec`: the invariant pairing computes
+  `New.ofAlgForm` at
   `-l`. It is invertible up to the hook number. It is isometric for the Gram norms `New.weylNormSq`.
 
 Notions from other files:
@@ -366,25 +367,31 @@ lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
       simp [fillingMatrixOver_mulVec_weylEval, _root_.mul_pow, h_empty, prod_mul_distrib, ← pow_mul,
         prod_pow_eq_pow_sum, diagramWeight_zero_eq_sum_min_mul, h_filling]
 
+/-- Apply the Hodge star on tensors, followed by the integral left inverse of the Weyl embedding.
+Rewritten from `New.GL.exists_int_duality_matrix`. -/
+noncomputable def GL.dualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+    (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
+    Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ') ℤ :=
+  fillingMatrixLeftInverse * (hodgeStarMatrix e hκ * fillingMatrix n κ')
+
 /-- The star maps one Weyl module to the other. Let `κ`, `κ'` be complementary diagrams and `e'`
-the enumeration `e` of the rows reversed. There are an integer matrix `P` between the basis tensors,
-with `Pᵀ P = 1`, and an integer matrix `J`, from coordinates of weight `κ'` to those of weight `κ`,
-that is the restriction of `P` along the embeddings `New.fillingMatrix`. Over every commutative ring
-and for every invertible `g`, `J S_κ'(g) ev_e = ∏_τ det (g_τ)^(λ_τ) S_κ(g⁻¹ᵀ) ev_{e'}`. Here `S` is
+the enumeration `e` of the rows reversed. The Hodge star matrix `P` on tensors satisfies `Pᵀ P = 1`
+and restricts to `J = dualityMatrix e hκ` along the embeddings `New.fillingMatrix`. Over any
+commutative ring and for every invertible `g`, `J S_κ'(g) ev_e = ∏_τ det (g_τ)^(λ_τ) S_κ(g⁻¹ᵀ) ev_{e'}`. Here `S` is
 `New.schur`, `ev_e` is the evaluation vector at the frame `permArray e`, and `λ_τ` is the value at
-`(τ, 0)` of the weight of the diagram `κ`. -/
-lemma GL.exists_int_duality_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+`(τ, 0)` of the weight of the diagram `κ`.
+Rewritten from `New.GL.exists_int_duality_matrix`. -/
+lemma GL.dualityMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : ∀ (τ : Φ) (a : n τ), e' τ a = (e τ a).rev)
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
-    ∃ (P : Matrix (ColumnFilling n κ) (ColumnFilling n κ') ℤ)
-      (J : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ') ℤ),
-      Pᵀ * P = 1 ∧
-      fillingMatrix n κ * J = P * fillingMatrix n κ' ∧
-      ∀ (R : Type) [CommRing R] (g : ∀ τ : Φ, Matrix (n τ) (n τ) R), (∀ τ : Φ, IsUnit (g τ).det) →
-        J.map (Int.cast : ℤ → R) *ᵥ schur κ' g *ᵥ weylEval n κ' (permArray e) =
-          (∏ τ : Φ, (g τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
-            schur κ (fun τ : Φ ↦ (g τ)⁻¹ᵀ) *ᵥ weylEval n κ (permArray e') := by
-  -- `J` is the star `P` on tensors, followed by an integral left inverse `Q` of the embedding.
+    let P := hodgeStarMatrix e hκ
+    let J := GL.dualityMatrix e hκ
+    Pᵀ * P = 1 ∧
+    fillingMatrix n κ * J = P * fillingMatrix n κ' ∧
+    ∀ (R : Type) [CommRing R] (g : ∀ τ : Φ, Matrix (n τ) (n τ) R), (∀ τ : Φ, IsUnit (g τ).det) →
+      J.map (Int.cast : ℤ → R) *ᵥ schur κ' g *ᵥ weylEval n κ' (permArray e) =
+        (∏ τ : Φ, (g τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
+          schur κ (fun τ : Φ ↦ (g τ)⁻¹ᵀ) *ᵥ weylEval n κ (permArray e') := by
   let P := hodgeStarMatrix e hκ
   obtain ⟨hP, hP_rule⟩ := hodgeStarMatrix_spec e e' h_rev hκ
   let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
@@ -407,13 +414,16 @@ lemma GL.exists_int_duality_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n �
       exact squarePart_arrayOfSquarePart e' _
     rw [← hy, ← hz, schur_squarePart_mulVec, schur_squarePart_mulVec]
     exact hP_rule R y z (by simpa only [hy] using hg) (congrFun hz)
-  refine ⟨P, Q * (P * fillingMatrix n κ'), hP, map_injective (Int.cast_injective (α := ℂ)) ?_,
-    fun R _ g hg ↦ ?_⟩
+  refine ⟨hP, ?_, fun R _ g hg ↦ ?_⟩
   · -- Compare both sides over `ℂ` on the vectors `S(g) ev_e`, which span the Weyl module.
-    refine toLin'.injective (ext_schur_weylEval e fun g ↦ ?_)
+    change fillingMatrix n κ * (Q * (P * fillingMatrix n κ')) = P * fillingMatrix n κ'
+    refine map_injective (Int.cast_injective (α := ℂ)) (toLin'.injective
+      (ext_schur_weylEval e fun g ↦ ?_))
     have hg (τ : Φ) : IsUnit (g τ).val.det := (isUnit_iff_isUnit_det _).1 (g τ).isUnit
     simp only [toLin'_apply, map_intCast_mul, ← mulVec_mulVec, h_tensor ℂ _ hg, mulVec_smul, h_left]
-  · simp only [map_intCast_mul, ← mulVec_mulVec, h_tensor R g hg, mulVec_smul, h_left]
+  · change (Q * (P * fillingMatrix n κ')).map (Int.cast : ℤ → R) *ᵥ schur κ' g *ᵥ
+      weylEval n κ' (permArray e) = _
+    simp only [map_intCast_mul, ← mulVec_mulVec, h_tensor R g hg, mulVec_smul, h_left]
 
 /-- For an enumeration `e` of the rows, the integer matrix `J`, from coordinates of weight `κ'` to
 those of weight `κ`, identifies the lattice of weight `κ'` with that of weight `κ` composed with
@@ -438,29 +448,44 @@ structure GL.IsDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     schur κ (fun τ : Φ ↦ (g τ)⁻¹.valᵀ) * J.map (Int.cast : ℤ → R) =
       J.map (Int.cast : ℤ → R) * weylRep κ' (fun τ : Φ ↦ -(∑ h ∈ Ico 1 (rankAt n τ), κ τ h : ℕ)) g
 
-/-- Suppose `κ' τ h = κ τ (|n_τ| - h)` for `1 ≤ h < |n_τ|` at every place `τ`. Then for every
-enumeration `e` of the rows there is an integer matrix `J`, from coordinates of weight `κ'` to those
-of weight `κ`, with the properties `New.GL.IsDualIsometry`. That is, `J` is unimodular and isometric
-for the Gram matrices, sends the evaluation vector at the frame `e` to that at the reversed frame,
-and intertwines `g` with its inverse transpose up to a power of the determinant. This is the
-description of the dual of a Weyl module by the Hodge star in each column. -/
-lemma exists_isDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+/-- The inverse duality matrix is the same construction with the diagrams exchanged and the
+enumeration reversed. Rewritten from `New.GL.IsDualIsometry.exists_inv`. -/
+noncomputable def GL.inverseDualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
-    ∃ J : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ') ℤ, IsDualIsometry e J := by
+    Matrix (WeylIndexFamily n κ') (WeylIndexFamily n κ) ℤ :=
+  dualityMatrix (fun τ ↦ (e τ).trans Fin.revPerm) (fun τ ↦ complementary_columns_symm (hκ τ))
+
+/-- Suppose `κ' τ h = κ τ (|n_τ| - h)` for `1 ≤ h < |n_τ|` at every place `τ`. Then for every
+enumeration `e` of the rows, `J = dualityMatrix e hκ` has the properties `New.GL.IsDualIsometry`.
+It is unimodular and isometric for the Gram matrices, sends the evaluation vector at the frame `e` to that at the reversed frame,
+and intertwines `g` with its inverse transpose up to a power of the determinant. This is the
+description of the dual of a Weyl module by the Hodge star in each column.
+Rewritten from `New.exists_isDualIsometry`. -/
+lemma GL.dualityMatrix_isometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+    (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
+    let J := GL.dualityMatrix e hκ
+    let K := GL.inverseDualityMatrix e hκ
+    J * K = 1 ∧ K * J = 1 ∧ IsDualIsometry e J := by
   -- `e'` is the enumeration `e` reversed; reversal is symmetric, and so is the relation `hκ`.
-  obtain ⟨e', h_rev⟩ : ∃ e' : ∀ τ, n τ ≃ Fin (rankAt n τ), ∀ τ a, e' τ a = (e τ a).rev :=
-    ⟨fun τ ↦ (e τ).trans Fin.revPerm, fun _ _ ↦ rfl⟩
+  let e' : ∀ τ, n τ ≃ Fin (rankAt n τ) := fun τ ↦ (e τ).trans Fin.revPerm
+  have h_rev (τ : Φ) (a : n τ) : e' τ a = (e τ a).rev := rfl
   -- Up to a power of `det g`, `J` and `K` turn `g` into `g⁻¹ᵀ` on the vectors `S(g) ev`, which
   -- span (`ext_schur_weylEval`); so `J * K = 1`, `K * J = 1` and the rule are checked on these
   -- vectors.
-  obtain ⟨P, J, hP, hPJ, hJ⟩ := exists_int_duality_matrix e e' h_rev hκ
-  obtain ⟨-, K, -, -, hK⟩ := exists_int_duality_matrix e' e (by simp [h_rev])
-    fun τ ↦ complementary_columns_symm (hκ τ)
+  let P := hodgeStarMatrix e hκ
+  let J := GL.dualityMatrix e hκ
+  let K := GL.inverseDualityMatrix e hκ
+  obtain ⟨hP, hPJ, hJ⟩ := GL.dualityMatrix_spec e e' h_rev hκ
+  let hκ' := fun τ ↦ complementary_columns_symm (hκ τ)
+  obtain ⟨-, -, hK⟩ := GL.dualityMatrix_spec e' e (by simp [h_rev]) hκ'
+  rw [← show J = GL.dualityMatrix e hκ from rfl] at hJ
+  rw [← show K = GL.dualityMatrix e' hκ' from rfl] at hK
   -- The exponents of the determinant in `hJ` and `hK` agree.
   have h_exp (τ : Φ) : diagramWeight (rankAt n) κ (τ, 0) = ∑ h ∈ Ico 1 (rankAt n τ), κ τ h := by
     simp [diagramWeight_apply, ← Ico_add_one_left_eq_Ioo]
   have h_exp' (τ : Φ) : diagramWeight (rankAt n) κ' (τ, 0) = ∑ h ∈ Ico 1 (rankAt n τ), κ τ h := by
     simp +contextual [diagramWeight_apply, ← Ico_add_one_left_eq_Ioo, hκ, sum_Ico_reflect]
+  change fillingMatrix n κ * J = P * fillingMatrix n κ' at hPJ
   -- Identities of integer matrices are checked over `ℂ`.
   have hJK : J * K = 1 := by
     refine map_injective (Int.cast_injective (α := ℂ)) (toLin'.injective (ext_schur_weylEval e' ?_))
@@ -481,7 +506,8 @@ lemma exists_isDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     simp +contextual [hJ, h_exp, Units.smul_def, Matrix.mul_inv_rev, -Nat.cast_sum,
       GeneralLinearGroup.det_ne_zero, weylRep, mul_pow, prod_mul_distrib, smul_smul,
       prod_eq_zero_iff]
-  refine ⟨J, ⟨K, hJK, hKJ⟩, ?_, fun R _ _ ↦ by simpa only [h_rev] using h_ev R, h_rule _⟩
+  refine ⟨hJK, hKJ, ⟨⟨K, hJK, hKJ⟩, ?_, fun R _ _ ↦ by simpa only [h_rev] using h_ev R, h_rule _⟩⟩
+  change Jᵀ * weylGram n κ * J = weylGram n κ'
   -- Isometry: the Gram matrices are restricted from tensors, and `J` is the restriction of `P`,
   -- which has `Pᵀ P = 1`.
   rw [← fillingMatrix_transpose_mul_self, ← fillingMatrix_transpose_mul_self]
@@ -511,9 +537,9 @@ lemma exists_dual_isometry (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
             J.map (Int.cast : ℤ → R) *
               weylRep κ' (fun τ : Φ ↦ -(∑ h ∈ Ico 1 (rankAt n τ), κ τ h : ℕ)) g := by
   subst h_rev
-  obtain ⟨J, hJ⟩ := exists_isDualIsometry e hκ
-  obtain ⟨K, hJK, hKJ⟩ := hJ.exists_inv
-  exact ⟨J, K, hJK, hKJ, hJ.gram_eq, fun R _ _ ↦ ⟨hJ.mulVec_weylEval R, hJ.equivariant⟩⟩
+  obtain ⟨hJK, hKJ, hJ⟩ := GL.dualityMatrix_isometry e hκ
+  exact ⟨GL.dualityMatrix e hκ, GL.inverseDualityMatrix e hκ, hJK, hKJ, hJ.gram_eq,
+    fun R _ _ ↦ ⟨hJ.mulVec_weylEval R, hJ.equivariant⟩⟩
 
 /-- Let the column counts of `κ'` be those of `κ` reversed. Then the hook number
 `hookNumber κ' (rankAt n)` of `κ'`, by which the matrix of Fock pairings inverts the Gram matrix of
@@ -561,7 +587,7 @@ end Duality
 ## Integral embedding of a mixed weight into a tensor product with an inverse-transpose twist
 
 The embedding is the product of the multiplication table `New.GL.comulMatrix` of the bases of minor
-products and the duality matrix of `New.exists_isDualIsometry`. Here `WeylIndex n κ` is
+products and the duality matrix `New.GL.dualityMatrix`. Here `WeylIndex n κ` is
 `WeylIndexFamily (fun _ : Φ ↦ n) κ`, with the same rows `n` at every place.
 -/
 
@@ -626,14 +652,17 @@ lemma nonempty_mixedCartanEmbedding :
     Nonempty (MixedCartanEmbedding n kp km (mixedWeight n kp km)) := by
   -- Let `kc` be `km` with reversed columns, so that `mixedWeight n kp km` is `kp + kc`. A witness
   -- is `(1 ⊗ J) * C`: the transposed multiplication matrix `C = comulMatrix` splits the weight
-  -- `kp + kc` into `kp` and `kc`, and the duality matrix `J` of `exists_isDualIsometry`
+  -- `kp + kc` into `kp` and `kc`, and the duality matrix `J = dualityMatrix e hκ`
   -- identifies the factor `kc`, up to a power of the determinant, with the factor `km` composed
   -- with `g ↦ g⁻¹ᵀ`.
   let kc : Φ → ℕ → ℕ := fun τ i ↦ km τ (card n - i)
-  obtain ⟨J, hJ⟩ : ∃ J : Matrix (WeylIndex n km) (WeylIndex n kc) ℤ,
-      IsDualIsometry (rowEquivFin fun _ : Φ ↦ n) J :=
-    exists_isDualIsometry _ fun _ _ _ ↦ rfl
-  obtain ⟨J', -, h_J'_mul_J⟩ := hJ.exists_inv
+  let e := rowEquivFin fun _ : Φ ↦ n
+  have hκ (τ : Φ) (i : ℕ) (_ : i ∈ Ico 1 (card n)) : kc τ i = km τ (card n - i) := rfl
+  let J := GL.dualityMatrix e hκ
+  let J' := GL.inverseDualityMatrix e hκ
+  obtain ⟨-, h_J'_mul_J, hJ⟩ := GL.dualityMatrix_isometry e hκ
+  change J' * J = 1 at h_J'_mul_J
+  change GL.IsDualIsometry e J at hJ
   obtain ⟨P, h_P_mul_C⟩ : HasLeftInv (comulMatrix ℤ (fun _ : Φ ↦ n) kp kc) := hasLeftInv_comulMatrix
   -- The witness over a ring `R`; `mulLinearMap R A B` is the matrix product `A * B`.
   let K (R : Type) [CommRing R] :
@@ -659,8 +688,10 @@ lemma nonempty_mixedCartanEmbedding :
       top R _ _ := by
         -- `comulMatrix` splits the evaluation vector, and `J` reverses the second factor.
         rw [hK_map R]
+        have h_eval := hJ.mulVec_weylEval R
+        dsimp only [e] at h_eval
         simp [K, weylEvalAt, comulMatrix_mulVec_weylEval, ← mulVec_mulVec (weylEval _ _ _),
-          hJ.mulVec_weylEval R, kronecker_mulVec_vec, mul_vecMulVec]
+          h_eval, kronecker_mulVec_vec, mul_vecMulVec]
       intertwines {R} _ _ g v := by
         -- The equivariance of `J` up to the power of the determinant, then that of `comulMatrix`.
         have hJ_law : schur km (fun τ : Φ ↦ (g τ).val⁻¹ᵀ) * J.map (Int.cast : ℤ → R) =
@@ -1096,15 +1127,25 @@ structure IsDualPairing (A : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ) : Pr
     ∃ v' : WeylIndex n κ' → ℂ, weylNormSq v' = weylNormSq v ∧
       ∀ u : WeylIndex n κ' → ℂ, u ⬝ᵥ A.map (↑) *ᵥ v = gramForm v' u
 
+/-- The normalized pairing matrix is the Gram matrix of the dual diagram times the integral
+duality matrix at the decreasing numbering of the Harish-Chandra parameter.
+Rewritten from `New.exists_isDualPairing_of_isHCParam`. -/
+noncomputable def dualPairingMatrix [Nonempty n] (hl : IsHCParam κ e l)
+    (hl_neg : IsHCParam κ' e' (-l)) : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ :=
+  weylGram (fun _ ↦ n) κ' *
+    GL.dualityMatrix (fun w : InfinitePlace E ↦ decreasingPositionEquiv (hl w).left)
+      (hl.columns_eq_of_neg hl_neg)
+
 /-- Let `l` list twice the Harish-Chandra parameter of `(κ, e)`, and `-l` that of `(κ', e')`, in the
 sense of `New.IsHCParam`: at each place the entries are distinct values of `hcParameter` at
-positions `< card n`. Then some integer matrix `A` makes `v' ⬝ᵥ A *ᵥ v` a duality between the
-weights `(κ', e')` and `(κ, e)`, normalised at the highest vector of `l` (`New.IsDualPairing`). It
+positions `< card n`. Then `A = dualPairingMatrix hl hl_neg` makes `v' ⬝ᵥ A *ᵥ v` a duality between
+the weights `(κ', e')` and `(κ, e)`, normalised at the highest vector of `l` (`New.IsDualPairing`). It
 does so invariantly, computing `New.ofAlgForm` at `-l`, invertibly up to the hook number, and
-isometrically. -/
-lemma exists_isDualPairing_of_isHCParam [Nonempty n] (hl : IsHCParam κ e l)
+isometrically.
+Rewritten from `New.exists_isDualPairing_of_isHCParam`. -/
+lemma dualPairingMatrix_spec [Nonempty n] (hl : IsHCParam κ e l)
     (hl_neg : IsHCParam κ' e' (-l)) :
-    ∃ A : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ, IsDualPairing κ κ' e e' l A := by
+    IsDualPairing κ κ' e e' l (dualPairingMatrix hl hl_neg) := by
   -- Numbering the indices by decreasing `l` numbers them backwards for `-l`, so `κ'` is dual to
   -- `κ`. The pairing is `A = G * J`, with `G` the Gram matrix and `J` the duality of frames.
   let p (w : InfinitePlace E) := decreasingPositionEquiv (hl w).left
@@ -1113,9 +1154,11 @@ lemma exists_isDualPairing_of_isHCParam [Nonempty n] (hl : IsHCParam κ e l)
     decreasingPositionEquiv_spec (hl w).left a
   -- `J` is a unimodular isometry, and over a field it matches the evaluation vectors at the two
   -- numberings and intertwines `g` with its inverse transpose.
-  obtain ⟨J, hJ⟩ : ∃ J : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ, GL.IsDualIsometry p J :=
-    exists_isDualIsometry p (hl.columns_eq_of_neg hl_neg)
-  obtain ⟨J', -, h_left_inv⟩ := hJ.exists_inv
+  let J := GL.dualityMatrix p (hl.columns_eq_of_neg hl_neg)
+  let J' := GL.inverseDualityMatrix p (hl.columns_eq_of_neg hl_neg)
+  obtain ⟨-, h_left_inv, hJ⟩ := GL.dualityMatrix_isometry p (hl.columns_eq_of_neg hl_neg)
+  change J' * J = 1 at h_left_inv
+  change GL.IsDualIsometry p J at hJ
   let G : Matrix (WeylIndex n κ') (WeylIndex n κ') ℤ := weylGram (fun _ ↦ n) κ'
   let A : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ := G * J
   have h_inv (R : Type) [Field R] [CharZero R] (g : InfinitePlace E → GL n R)
@@ -1140,7 +1183,8 @@ lemma exists_isDualPairing_of_isHCParam [Nonempty n] (hl : IsHCParam κ e l)
       u ⬝ᵥ A.map (↑) *ᵥ v = gramForm (star (J.map (↑) *ᵥ v)) u := by
     rw [map_intCast_mul_mulVec, gramForm_apply, star_star, ← dotProduct_transpose_mulVec,
       weylGram_isSymm.map]
-  refine ⟨A, h_inv, fun s η x g ↦ ?ofAlgForm, ?left_inverse,
+  change IsDualPairing κ κ' e e' l A
+  refine ⟨h_inv, fun s η x g ↦ ?ofAlgForm, ?left_inverse,
     fun v ↦ ⟨star (J.map (↑) *ᵥ v), ?norm, h_pair v⟩⟩
   case ofAlgForm =>
     calc ofAlgForm (-l) s η (x, g)

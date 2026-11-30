@@ -5,6 +5,7 @@ public import Lib.Weil.Periods.RealAndFinitePoints
 public import New.Spanning.Unfolding.BesselFormula
 public import New.Spanning.Unfolding.FillingAdmissible
 public import New.UpperBound.Objects.PoincareMap
+public import New.UpperBound.Seesaw.PoincareMap
 
 /-!
 # The Poincaré map as a Poincaré series of the Bessel function
@@ -55,6 +56,8 @@ section Fits
 open Matrix Fintype Subgroup AddChar Function Fin
 
 namespace New.Filling.Fits
+
+open DiscreteSeries
 
 variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
   {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε}
@@ -282,27 +285,29 @@ lemma sourceFn_classSection [WeilData E] (h : S.Fits V l kw Y η fitScale fitCha
     algFormCoeff_apply, h_levi]
   simp
 
-/-- **The integral formula of the Bessel function, paired with the value of a form on `H`.** Suppose
-`V` fits `S` and `ȷ Y.genericConst = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`, `M = S.M` and `ϖ = S.deltaE`.
-Then there are a real point `g₀` and a linear form `t` with the following property for every form
-`ψ` on `H`, class `c` and real point `x` of the group of `V`. The value of `ψ` at the representative
-`c.out`, taken to the coordinates of the Bessel function by the linear isomorphism
-`h.weylBesselEquiv`, paired with the full, uncut Bessel function `S.besselFn .full` at the image of
-`x` in the real group of `S`, is `∫_{R(F_∞)} conj e (g₀⁻¹ s⁻¹ x) 𝒲 (s, h_c) ds`. Here
-`e = typeKernel l ε` is the kernel of the type, `(s, h_c) = h.classSection c s` with `h_c` the
-finite point of `c`, and `𝒲 = sourceFn t` of the translate of `ψ` by `η`. -/
-theorem exists_dotProduct_besselFn_eq_integral [WeilData E] (h : S.Fits V l kw Y η fitScale fitChange)
+/-- The paired Bessel integral from the supplied local average data.
+Rewritten from `New.Filling.Fits.exists_dotProduct_besselFn_eq_integral`. -/
+theorem dotProduct_besselFn_eq_integral_of_average [WeilData E] (h : S.Fits V l kw Y η fitScale fitChange)
+    (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
+    (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
+    (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
+      𝔰.besselGraphMeasure)
+    (h_eq : ∀ v y, (S.besselSystem v).besselFn .full y =
+      a v • besselAverage (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
     (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) :
-    ∃ (g₀ : GInf E ε) (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ),
+    let g₀ := h.realHomeomorph.symm x₀
+    let t := h.besselAverageFunctional a u
       ∀ (ψ : AlgForm (E := E) 𝔰.κ kw 0) (c : S.Classes) (x : GInf E ε),
         h.weylBesselEquiv (ψ.val c.out) ⬝ᵥ S.besselFn .full (h.realHomeomorph x) =
           ∫ s : Y.besselReal, conj (typeKernel l ε (g₀⁻¹ * s.1⁻¹ * x)) *
             Y.sourceFn t (algFormRep kw 0 η ψ) (h.classSection c s) ∂haar := by
-  -- Invert the variable, as `R(F_∞)` is unimodular, and compare the integrands.
-  obtain ⟨g₀, t, h_formula⟩ := h.exists_besselFn_eq_integral
+  let g₀ := h.realHomeomorph.symm x₀
+  let t := h.besselAverageFunctional a u
+  have h_formula := h.besselFn_eq_integral_of_average a x₀ u h_int h_eq
   have := Y.isMulRightInvariant_haar_besselReal_besselFin.1
   have : SecondCountableTopology Y.besselReal := inferInstance
-  refine ⟨g₀, t, fun ψ c x ↦ ?_⟩
+  dsimp only
+  intro ψ c x
   rw [h_formula, ← integral_inv_eq_self]
   refine integral_congr_ae (.of_forall fun s ↦ ?_)
   let s' : Y.besselGroup := ⟨(s.1, 1), s.2⟩
@@ -467,8 +472,11 @@ lemma exists_ratBessel_mul_mem_coset (h : S.Fits V l kw Y η fitScale fitChange)
     exists_eq_map_mul_rep_mul stdEmbFin S.sourceLevel (fun c ↦ c.out_eq) _
   let err (u : S.G E) := (S.inclHFin (a.2 * η))⁻¹ *
     ((S.adelicToFin (h.adelicEquiv n))⁻¹ * S.ratToFin u) * S.inclHFin (a.2 * η)
-  obtain ⟨u, hu, h_approx⟩ : ∃ u ∈ besselU, err u ∈ S.principalLevel := exists_besselU_approx
-    (h.adelicToFin_adelicEquiv_mem_besselU (Y.mul_inv_inclX_leviPart_mem r)) _
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  have h_unip := h.adelicToFin_adelicEquiv_mem_besselU (Y.mul_inv_inclX_leviPart_mem r)
+  let u := besselUApprox basis h_unip (S.inclHFin (a.2 * η))
+  obtain ⟨hu, h_approx⟩ : u ∈ besselU ∧ err u ∈ S.principalLevel :=
+    besselUApprox_spec basis h_unip (S.inclHFin (a.2 * η))
   let δ' : New.G E (1 : 𝔰.κ → ℤˣ) := (stdSpace E 𝔰.κ).ratEmbed δ⁻¹
   have hδ'_fin : δ'.2 = (stdEmbFin δ)⁻¹ := map_inv stdEmbFin δ
   have hu_rat : (h.ratEquiv u⁻¹ : New.G E ε) ∈ Y.ratBessel := mem_inf.mpr
@@ -567,6 +575,14 @@ lemma isCutoff_sum_classWeight (h : S.Fits V l kw Y η fitScale fitChange) [S.Is
         (hι.tsum_eq fun γ hγ ↦ (h_ne γ d hγ).2).symm
     _ = 1 := by simp only [h_term, tsum_classCutoff_realHomeomorph]
 
+/-- The Haar comparison for the real and finite factors, multiplied by the finite level volume.
+Rewritten from `New.Filling.Fits.exists_integral_besselMeasure_eq_sum`. -/
+noncomputable def classIntegralFactor (_h : S.Fits V l kw Y η fitScale fitChange) : ℝ :=
+  let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
+  letI : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
+  (haarScalarFactor haar ν : ℝ) *
+    (haar : Measure Y.besselFin).real (Subtype.val ⁻¹' (S.stdPrincipalLevel.toSubgroup : Set _))
+
 /-- **The quotient `[R] / J'` is the disjoint union of the `U_c \ R(F_∞)`.** Suppose `V` fits the
 admissible filling data `S`.
 
@@ -574,8 +590,9 @@ There is a constant `volJ' ≠ 0` such that, with `J' = R(𝔸_fin) ∩ J` and `
 the following holds for every measurable function `F` on `R(𝔸)` that is left invariant under `R(F)`,
 right invariant under `J'` and integrable over `[R]`. Each function `s ↦ F (s, h_c)` is integrable
 over `U_c \ R(F_∞)`, and `∫_{[R]} F = volJ' ∑_c ∫_{U_c \ R(F_∞)} F (s, h_c) ds`. -/
-theorem exists_integral_besselMeasure_eq_sum (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible] :
-    ∃ volJ' : ℝ, volJ' ≠ 0 ∧ ∀ {F : Y.besselGroup → ℂ}, Measurable F →
+theorem integral_besselMeasure_eq_sum (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible] :
+    let volJ' := h.classIntegralFactor
+    volJ' ≠ 0 ∧ ∀ {F : Y.besselGroup → ℂ}, Measurable F →
       (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft F →
       (∀ (r : Y.besselGroup) (k : Y.besselFin), (k : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel →
         F (r * Y.besselProdEquiv (1, k)) = F r) →
@@ -585,12 +602,23 @@ theorem exists_integral_besselMeasure_eq_sum (h : S.Fits V l kw Y η fitScale fi
         ∫ r : Y.besselGroup, F r ∂Y.besselMeasure =
           volJ' * ∑ c : S.Classes, ∫ s : Y.besselReal,
             (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s) ∂haar := by
-  -- Compute the integral over `[R]` with the cutoff `∑_c classWeight c`. The term of `c` lives on
-  -- `R(F_∞) × h_c J'`, where `F` depends only on the real point.
   have : IsLevel S.stdPrincipalLevel.toSubgroup := ⟨levelOf_le_stdLevel, S.stdPrincipalLevel.isOpen⟩
-  obtain ⟨volJ', h_vol, h_coset⟩ :=
-    Y.exists_integral_eq_mul_integral_besselReal S.stdPrincipalLevel.toSubgroup
-  refine ⟨volJ', h_vol, fun {F} hF hF_rat hF_level hF_int ↦ ?_⟩
+  let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
+  have : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
+  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : Y.besselGroup)
+  have h_eq : (haar : Measure Y.besselGroup) C = (haarScalarFactor haar ν : ENNReal) * ν C := by
+    simpa only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using
+      congrArg (fun μ : Measure Y.besselGroup ↦ μ C) (isMulLeftInvariant_eq_smul haar ν)
+  have h_factor : Y.besselRealIntegralFactor S.stdPrincipalLevel.toSubgroup C = h.classIntegralFactor := by
+    change (((haar : Measure Y.besselGroup) C) / ν C).toReal * _ =
+      (haarScalarFactor haar ν : ℝ) * _
+    rw [h_eq, ENNReal.mul_div_cancel_right (ν.measure_pos_of_mem_nhds hC_nhds).ne'
+      hC.measure_ne_top, ENNReal.coe_toReal]
+  have h_split := Y.integral_eq_mul_integral_besselReal S.stdPrincipalLevel.toSubgroup hC hC_nhds
+  dsimp only at h_split
+  rw [h_factor] at h_split
+  obtain ⟨h_vol, h_coset⟩ := h_split
+  refine ⟨h_vol, fun {F} hF hF_rat hF_level hF_int ↦ ?_⟩
   let Φ (c : S.Classes) (s : Y.besselReal) : ℂ :=
     (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s)
   have h_cut : IsCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
@@ -614,7 +642,7 @@ theorem exists_integral_besselMeasure_eq_sum (h : S.Fits V l kw Y η fitScale fi
       simp [Φ, classWeight, classSection, Grading.besselProdEquiv, hk]
     · simp [classWeight, classSection, Grading.besselProdEquiv, hk]
   have h_class (c : S.Classes) : Integrable (Φ c) haar ∧
-      ∫ r, (h.classWeight c r).toReal • F r ∂haar = volJ' * ∫ s, Φ c s ∂haar :=
+      ∫ r, (h.classWeight c r).toReal • F r ∂haar = h.classIntegralFactor * ∫ s, Φ c s ∂haar :=
     h_coset ⟨h.classPoint c, h.classPoint_mem_besselFin c⟩ (fun s k ↦ by
       simpa only [classSection, ← map_mul, Prod.mk_mul_mk, mul_one] using h_prod c s k) (h_int c)
   refine ⟨fun c ↦ (h_class c).1, ?_⟩
@@ -639,29 +667,43 @@ lemma sourceFormCoords_apply (h : S.Fits V l kw Y η fitScale fitChange)
       h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
   rfl
 
-/-- **The Poincaré series represents a Bessel period.** Suppose `V` with the grading `Y` fits the
-admissible filling data `S`: the type, the indexing and the lattice of `V` agree with those of `S`,
-up to the central element `η` of `H(𝔸_fin)`. Let `ȷ Y.genericConst = -(M ϖ)⁻¹`, with
-`ȷ = WeilData.j`, `M = S.M` and `ϖ = S.deltaE`, so that the character of the filling data is `ψ_U`.
-There are a real point `g₀` and a linear form `t` with `∫_{[G]} y · 𝒫 ψ = ∫_{[R]} 𝒲 (r) y (r g₀) dr`
-for every source form `ψ` and every form `y` of the conjugate type and principal level. Here `𝒫 ψ`
-is the series over `G(F)` of the Bessel function, with coefficients the values
-`h.sourceFormCoords ψ` of `ψ` at the class representatives, and `𝒲` is `sourceFn t` of the translate
-of `ψ` by `η`. -/
-theorem exists_integral_poincareSeries_eq_period (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
+/-- Rescale the functional of the Bessel average by the level-volume ratio. -/
+noncomputable def besselPeriodFunctional (h : S.Fits V l kw Y η fitScale fitChange)
+    (a : NumberField.InfinitePlace E → ℝ)
+    (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index) :
+    (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ :=
+  let volJ : ℝ := volume.real S.stdPrincipalLevel.carrier
+  (volJ / h.classIntegralFactor : ℂ) • h.besselAverageFunctional a u
+
+/-- The Poincaré series represents the Bessel period from the supplied local averages.
+Rewritten from `New.Filling.Fits.exists_integral_poincareSeries_eq_period`. -/
+theorem integral_poincareSeries_eq_period_of_average (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
+    (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
+    (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
+    (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
+      𝔰.besselGraphMeasure)
+    (h_eq : ∀ v y, (S.besselSystem v).besselFn .full y =
+      a v • besselAverage (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
     (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) :
-    ∃ (g₀ : GInf E ε) (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ),
+    let g₀ := h.realHomeomorph.symm x₀
+    let t := h.besselPeriodFunctional a u
       ∀ (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) {y : New.G E ε → ℂ},
         V.IsForm (star (typeKernel l ε)) y → HasLevel y S.stdPrincipalLevel.toSubgroup →
         ∫ x : New.G E ε, (y * h.poincareSeries (h.sourceFormCoords ψ)) x ∂V.Γ.quotMeasure =
           ∫ r : Y.besselGroup, Y.sourceFn t (algFormRep kw 0 η ψ.1) r *
             y (r.1 * (g₀, 1)) ∂Y.besselMeasure := by
-  -- Both sides are multiples of `∑_c ∫_{U_c \ R(F_∞)} 𝒲 (s, h_c) y (s g₀, h_c) ds`; the ratio of
-  -- the two factors goes into the linear form.
-  obtain ⟨g₀, t, h_bessel⟩ := h.exists_dotProduct_besselFn_eq_integral hj_genericConst
-  obtain ⟨volJ', h_vol, h_classes⟩ := h.exists_integral_besselMeasure_eq_sum
+  let g₀ := h.realHomeomorph.symm x₀
+  let t := h.besselAverageFunctional a u
+  let volJ' := h.classIntegralFactor
   let volJ : ℝ := volume.real S.stdPrincipalLevel.carrier
-  refine ⟨g₀, (volJ / volJ' : ℂ) • t, fun ψ y hy hy_level ↦ ?_⟩
+  have h_bessel (ψ : AlgForm (E := E) 𝔰.κ kw 0) (c : S.Classes) (x : GInf E ε) :
+      h.weylBesselEquiv (ψ.val c.out) ⬝ᵥ S.besselFn .full (h.realHomeomorph x) =
+        ∫ s : Y.besselReal, conj (typeKernel l ε (g₀⁻¹ * s.1⁻¹ * x)) *
+          Y.sourceFn t (algFormRep kw 0 η ψ) (h.classSection c s) ∂haar :=
+    h.dotProduct_besselFn_eq_integral_of_average a x₀ u h_int h_eq hj_genericConst ψ c x
+  obtain ⟨h_vol, h_classes⟩ := h.integral_besselMeasure_eq_sum
+  dsimp only
+  intro ψ y hy hy_level
   let W : Y.besselGroup → ℂ := Y.sourceFn t (algFormRep kw 0 η ψ.1)
   have hW : Y.IsEquivariant W := Y.isEquivariant_sourceFn (odd_two_mul_add_one _) _ _
   have hW_cont : Continuous W := hW.continuous
@@ -704,8 +746,10 @@ theorem exists_integral_poincareSeries_eq_period (h : S.Fits V l kw Y η fitScal
           ((starL' ℝ).integrable_comp_iff.2 h.isIdempotentKernel.integrable) g₀ hy hy_level
           (by unfold classSection; fun_prop) (hW_inv c) (hW_int c)
     _ = (volJ / volJ' : ℂ) * ∫ r : Y.besselGroup, F r ∂Y.besselMeasure := by
-        simp [h_period, ← mul_assoc, h_vol, F, classSection, Grading.besselProdEquiv]
-    _ = _ := by simp only [F, W, Grading.sourceFn_smul_left, mul_assoc, integral_const_mul]
+        simp [h_period, ← mul_assoc, h_vol, volJ', F, classSection, Grading.besselProdEquiv]
+    _ = _ := by
+      simp only [besselPeriodFunctional, F, W, g₀, t, volJ, volJ',
+        Grading.sourceFn_smul_left, mul_assoc, integral_const_mul]
 
 end New.Filling.Fits
 
@@ -713,28 +757,60 @@ end Fits
 
 namespace New.Data
 
+open MeasureTheory Matrix DiscreteSeries
+
 variable {P : Parameters} (D : Data P)
 
-/-- Let `D` be admissible data for the parameters `P`. They give the CM field `D.E`, the hermitian
-spaces `X₀` and `Y₀`, the source forms and the filling data `D.filling` with their Bessel function.
-For a real point `g` of the unitary group of `Y₀` and a linear form `t` on the space of values of
-the source forms, `D.poincareAt g t φ` is the form on `Y₀` of the chosen type and level whose
-Petersson product with every such form is the Bessel period of the source form `φ` (Riesz
-representation). There are `g` and `t` such that, for every `φ`, it is the Poincaré series of the
-Bessel function with the coefficients `D.sourceFormCoords φ`: the values at the class
-representatives of the translate of `φ` by the central element `D.latticeScale 0`, in the
-coordinates of the Bessel function. -/
-theorem exists_poincareAt_eq_poincareMap_comp :
-    ∃ (g : GInf D.E (D.signsY 0)) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ),
-      D.poincareAt g t = D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap := by
+seal Finset.univ in
+/-- The vector of the local average forming the Bessel function at `v`. -/
+noncomputable def besselPeriodVector (v : D.Φ) : EuclideanSpace ℂ (D.filling.besselSystem v).Index :=
+  unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v) (D.besselValueParameter v)
+
+seal Finset.univ in
+/-- The scalar used to normalize the local Bessel average. -/
+noncomputable def besselPeriodScale (v : D.Φ) : ℝ :=
+  letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
+  besselAverageNormalization (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
+    (D.besselAveragePoint v) (D.besselPeriodVector v)
+
+seal Finset.univ in
+lemma besselPeriodAverage_spec (v : D.Φ) (y : D.shape.G₁) :
+    letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
+    Integrable (besselIntegrand (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
+      (D.besselAveragePoint v) (D.besselPeriodVector v) y) D.shape.besselGraphMeasure ∧
+    (D.filling.besselSystem v).besselFn .full y = D.besselPeriodScale v •
+      besselAverage (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
+        (D.besselAveragePoint v) (D.besselPeriodVector v) y := by
+  let frame : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
+  have : IsHermitianInvolution D.shape.J₁ := RealPlace.isHermitianInvolution_J₁
+  have h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
+  exact ⟨integrable_besselIntegrand (D.besselAveragePoint v) h_cont
+    (D.besselValueVector_norm v) (D.besselParameter_gap v) y, rfl⟩
+
+/-- The tuple of local Bessel points expressed in the real coordinates of the graded space.
+Rewritten from `New.Data.exists_poincareAt_eq_poincareMap_comp`. -/
+def besselPoint : GInf D.E (D.signsY 0) := D.filling_fits.realHomeomorph.symm D.besselAveragePoint
+
+/-- The functional of the normalized Bessel period. -/
+def besselForm : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ :=
+  D.filling_fits.besselPeriodFunctional D.besselPeriodScale D.besselPeriodVector
+
+/-- The span of the Poincaré series realizes the Bessel period of the supplied averages. -/
+theorem poincareAt_besselPoint_besselForm :
+    D.poincareAt D.besselPoint D.besselForm =
+      D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap := by
+  let g := D.besselPoint
+  let t := D.besselForm
   -- Both forms have the same inner product, the Bessel period, with every form `y`.
   have hj_genericConst : WeilData.j * (D.gradingY 0).genericConst =
       -(D.filling.M * D.filling.deltaE : D.E)⁻¹ := by
     have hj_ne_zero : (WeilData.j : D.E) ≠ 0 := WeilData.j_ne_zero
     simp [gradingY, filling, M, field]
-  obtain ⟨g, t, h_period⟩ :=
-    D.filling_fits.exists_integral_poincareSeries_eq_period hj_genericConst
-  refine ⟨g, t, LinearMap.ext fun φ ↦ ext_inner_left ℂ fun y ↦ ?_⟩
+  have h_period := D.filling_fits.integral_poincareSeries_eq_period_of_average
+    D.besselPeriodScale D.besselAveragePoint D.besselPeriodVector
+    (fun v y ↦ (D.besselPeriodAverage_spec v y).1)
+    (fun v y ↦ (D.besselPeriodAverage_spec v y).2) hj_genericConst
+  refine LinearMap.ext fun φ ↦ ext_inner_left ℂ fun y ↦ ?_
   -- `D.sourceFormCoords φ` are the coordinates of the translate `ψ` of `φ` by the central element
   -- `D.latticeScale 0`; translating back by its inverse gives `φ`.
   let ψ : D.SourceForm := D.centralRep (D.latticeScale 0) φ
@@ -759,16 +835,6 @@ theorem exists_poincareAt_eq_poincareMap_comp :
         rw [← D.filling_fits.coe_poincareMap]
         rfl
 
-/-- A chosen real point `g` at which, for a suitable linear form `t`, the form `D.poincareAt g t φ`
-that represents the Bessel period of every source form `φ` is the Poincaré series of the Bessel
-function. -/
-def besselPoint : GInf D.E (D.signsY 0) := D.exists_poincareAt_eq_poincareMap_comp.choose
-
-/-- A chosen linear form for which, at the point `D.besselPoint`, the Bessel period is represented
-by the Poincaré series. -/
-def besselForm : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ :=
-  D.exists_poincareAt_eq_poincareMap_comp.choose_spec.choose
-
 /-- The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a
 source form to the form on `Y₀` that represents its Bessel period, which for this choice is the
 Poincaré series of the Bessel function. -/
@@ -780,7 +846,7 @@ coefficients `D.sourceFormCoords φ`, the values at the class representatives of
 translate of `φ` by `D.latticeScale 0`. -/
 theorem poincare_eq_poincareMap_comp :
     D.poincare = D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap :=
-  D.exists_poincareAt_eq_poincareMap_comp.choose_spec.choose_spec
+  D.poincareAt_besselPoint_besselForm
 
 end New.Data
 

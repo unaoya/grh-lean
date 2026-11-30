@@ -25,7 +25,7 @@ is used for base change. There `E' / E` is a Galois extension of CM fields of pr
   `E`.
 * `New.Core.exists_rat_frame_of_adelic`: the same for a diagonal matrix of signs, by induction on
   the columns.
-* `New.Space.landherr`, `New.Space.exists_x_eq_and_ratEmbed_conj_eq`: two spaces with the same signs
+* `New.Space.landherr`, `New.Space.landherrPoint`: two spaces with the same signs
   differ by a rational change of basis and by moving the point.
 * `New.U.hasse_principle_coboundary`: a cocycle that splits over the finite adeles splits
   rationally; the proof combines Hilbert 90 for `GL n` with Landherr's theorem `New.Space.landherr`.
@@ -151,6 +151,18 @@ lemma New.mem_closure_range_norm_of_apply_eq {E : Type} [Field E] [NumberField E
   rw [← norm_y]
   exact adeleNorm_mem_closure
 
+/-- At a place where the real unit is `q⁻¹`, the factor of the norm is represented by
+`(B, √(q p - B²))`. Rewritten from `New.exists_sq_add_sq_quadraticAlgebra`. -/
+def New.twoSquaresNormFactor {F M : Type*} [Field F] [Field M]
+    (i : F →+* M) (B : F) (m : M) : QuadraticAlgebra M (-1) 0 :=
+  ⟨i B, m⟩
+
+/-- The norm factor converts `q⁻¹` to `p`. -/
+lemma New.twoSquaresNormFactor_spec {F M : Type*} [Field F] [Field M]
+    (i : F →+* M) (p q B : F) (m : M) (hm : m * m = i (q * p - B ^ 2))
+    (hq : i q ≠ 0) : (twoSquaresNormFactor i B m).norm * i q⁻¹ = i p := by
+  simp [twoSquaresNormFactor, norm_def, hm, field]
+
 /-- Let `E` be a CM field with a CM type and a primitive root of unity of order `5040`, and let `p`,
 `q`, `B` lie in its maximal real subfield `F`. Suppose that `p` is totally positive and has
 valuation `1` at every finite place of `E` outside `S`. Suppose also that `q` has valuation `1` at
@@ -192,11 +204,13 @@ lemma New.exists_sq_add_sq_quadraticAlgebra {E : Type} [Field E] [CMType E] [Has
     change a u = algebraMap E (𝔸f E) s u
     by_cases h : u ∈ S.conjClosure <;> simp [a, s, h]
   -- On `S.conjClosure`, `p = (B² + m²) q⁻¹` because `q p = B² + μ`; elsewhere `p = 1 * p`.
-  obtain ⟨z, hz⟩ : ∃ z : QuadraticAlgebra M (-1) 0, z.norm * i s = i p := by
+  let z : QuadraticAlgebra M (-1) 0 :=
+    if u ∈ S.conjClosure then twoSquaresNormFactor i B m else 1
+  have hz : z.norm * i s = i p := by
     by_cases h : u ∈ S.conjClosure
     · have hq_ne : i q ≠ 0 := (map_ne_zero i).2 fun hq ↦ by simpa [hq] using hq_unit u h
-      exact ⟨⟨i B, m⟩, by simp [s, h, norm_def, hm, μ, field]⟩
-    · exact ⟨1, by simp [s, h]⟩
+      simpa only [s, z, ite_eq_left h] using twoSquaresNormFactor_spec i p q B m hm hq_ne
+    · simp [s, z, h]
   -- So `s` is a limit of norms from `E` at the place below `w`. Pass to the completion of `M` at
   -- `w` and multiply by `z.norm`: this continuous map sends `s` to `p`, and norms from `E`, which
   -- are sums of two squares, to sums of two squares.
@@ -237,40 +251,79 @@ open NumberField Matrix Cohomology Complex Set Function
 -- `s` gives the signs of a space at the infinite places.
 variable {E : Type} {n : Type*} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
+open scoped Classical in
+/-- The scalar shear coefficient at a complex place. -/
+noncomputable def Core.complexNormShear (x : ℂ) : ℂ :=
+  if x = 1 then -2⁻¹ else (1 - x)⁻¹
+
+private lemma Core.complexNormShear_spec (x : ℂ) :
+    let a := complexNormShear x
+    star a * a = star (1 + x * a) * (1 + x * a) := by
+  by_cases hx : x = 1
+  · norm_num [complexNormShear, hx]
+  · have hx' : 1 + x * (1 - x)⁻¹ = (1 - x)⁻¹ := by field [sub_ne_zero.2 (Ne.symm hx)]
+    simp [complexNormShear, hx, hx']
+
+/-- The shear coefficient and its affine translate from the valuation-pair splitting. -/
+noncomputable def Core.finiteNormShear (x : 𝔸f E) : 𝔸f E × 𝔸f E :=
+  let data := ValuationPairOps.finAdele (x * (1 - x)) (1 + x)
+  let t := algebraMap E (𝔸f E) ((2 : E)⁻¹)
+  let z := t * ((2 - x) * data.z.val - data.x.val)
+  (z * (x * (1 - data.e.val) - star data.e.val),
+    z * (x * (1 - star data.e.val) + data.e.val))
+
+private lemma Core.finiteNormShear_spec (x : 𝔸f E) :
+    let p := finiteNormShear x
+    1 + x * p.1 = p.2 ∧ star p.1 * p.1 = star p.2 * p.2 := by
+  let data := ValuationPairOps.finAdele (x * (1 - x)) (1 + x)
+  let e := data.e.val
+  let d := x * (1 - x) - e * (x * (1 - x) - (1 + x))
+  let t := algebraMap E (𝔸f E) ((2 : E)⁻¹)
+  let z := t * ((2 - x) * data.z.val - data.x.val)
+  have ht : t * 2 = 1 := by
+    change algebraMap E (𝔸f E) ((2 : E)⁻¹) * 2 = 1
+    rw [← map_ofNat (algebraMap E (𝔸f E)) 2, ← map_mul, inv_mul_cancel₀ (by norm_num), map_one]
+  have he : e * e = e := congrArg Subtype.val data.idem
+  have hd : d = x * (1 - x) - e * (x * (1 - x) - (1 + x)) := rfl
+  have hp : x * (1 - x) = d * data.x.val := data.left_eq
+  have hq : 1 + x = d * data.z.val := data.right_eq
+  have hz : z * d = 1 := by
+    change (t * ((2 - x) * data.z.val - data.x.val)) * d = 1
+    linear_combination ht - t * (2 - x) * hq + t * hp
+  change 1 + x * (z * (x * (1 - e) - star e)) = z * (x * (1 - star e) + e) ∧
+    star (z * (x * (1 - e) - star e)) * (z * (x * (1 - e) - star e)) =
+      star (z * (x * (1 - star e) + e)) * (z * (x * (1 - star e) + e))
+  constructor
+  · linear_combination (-1 : 𝔸f E) * hz + z * hd
+  · have he_star : star e * star e = star e := by rw [← star_mul, he]
+    simp only [star_mul', star_sub, star_add, star_one, star_star]
+    linear_combination star z * z * (x + star x) * (he_star + he)
+
+/-- The coefficient of a norm-preserving shear, computed componentwise from the adele.
+Rewritten from `New.Core.exists_norm_eq_norm_one_add_mul`. -/
+noncomputable def Core.normShear (σ : Matrix Unit Unit (𝔸 E)) : Matrix Unit Unit (𝔸 E) :=
+  of fun _ _ ↦ (fun w ↦ complexNormShear ((σ () ()).1 w), (finiteNormShear (σ () ()).2).1)
+
+/-- The shear and its affine translate have equal norm. -/
+lemma Core.normShear_spec (σ : Matrix Unit Unit (𝔸 E)) :
+    let a := normShear σ
+    aᴴ * a = (1 + σ * a)ᴴ * (1 + σ * a) := by
+  let a := normShear σ
+  let b : Matrix Unit Unit (𝔸 E) := of fun _ _ ↦
+    (fun w ↦ 1 + (σ () ()).1 w * complexNormShear ((σ () ()).1 w), (finiteNormShear (σ () ()).2).2)
+  have h_fin := finiteNormShear_spec (σ () ()).2
+  have h_shear : 1 + σ * a = b := by
+    simp [a, b, normShear, ← ext_iff, mul_apply, Prod.ext_iff, h_fin.1, funext_iff]
+  change aᴴ * a = (1 + σ * a)ᴴ * (1 + σ * a)
+  rw [h_shear]
+  simpa [a, b, normShear, ← ext_iff, mul_apply, Prod.ext_iff, h_fin.2, funext_iff]
+    using fun w : InfinitePlace E ↦ complexNormShear_spec ((σ () ()).1 w)
+
 /-- Let `E` be a CM field and `σ` an adele of `E`, written as a `1 × 1` matrix. Then there are
 adeles `a` and `b = 1 + σ a` of the same norm: `ā a = b̄ b`. -/
 lemma Core.exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) :
     ∃ a b : Matrix Unit Unit (𝔸 E), 1 + σ * a = b ∧ aᴴ * a = bᴴ * b := by
-  -- At a complex place take `a = b = (1 - x)⁻¹`, or `a = -1/2`, `b = 1/2` if `x = 1`.
-  have h_inf (x : ℂ) : ∃ a b : ℂ, 1 + x * a = b ∧ star a * a = star b * b := by
-    by_cases hx : x = 1
-    · exact ⟨-2⁻¹, 2⁻¹, by norm_num [hx], by simp⟩
-    · exact ⟨(1 - x)⁻¹, (1 - x)⁻¹, by field [sub_ne_zero.2 (Ne.symm hx)], rfl⟩
-  have h_fin (x : 𝔸f E) : ∃ a b : 𝔸f E, 1 + x * a = b ∧ star a * a = star b * b := by
-    -- Patch `x (1 - x)` and `1 + x` along an idempotent `e` to an adele `d` dividing both.
-    obtain ⟨e, d, p, q, he, hd, hp, hq⟩ : ∃ e d p q : 𝔸f E, e * e = e ∧
-        d = x * (1 - x) - e * (x * (1 - x) - (1 + x)) ∧ x * (1 - x) = d * p ∧ 1 + x = d * q := by
-      obtain ⟨e, he, ⟨p, -, hp⟩, -, q, -, hq⟩ := by
-        simpa [-IsIdempotentElem.mul_one_sub_self] using isValuationPair_Ô (x * (1 - x)) (1 + x)
-      exact ⟨e, _, p, q, he, rfl, hp, hq⟩
-    -- As `(2 - x) (1 + x) - x (1 - x) = 2` is a unit, so is `d`, with inverse `z`.
-    obtain ⟨t, ht⟩ : ∃ t : 𝔸f E, t * 2 = 1 :=
-      mod_cast (isUnit_natCast_finAdele (E := E) two_ne_zero).exists_left_inv
-    set z : 𝔸f E := t * ((2 - x) * q - p)
-    have hz : z * d = 1 := by linear_combination ht - t * (2 - x) * hq + t * hp
-    refine ⟨z * (x * (1 - e) - star e), z * (x * (1 - star e) + e), ?_, ?_⟩
-    · -- The second bracket minus `x` times the first is `d`.
-      linear_combination (-1 : 𝔸f E) * hz + z * hd
-    · -- Both brackets have norm `x x̄ (1 - e) (1 - ē) + e ē`, because `e` and `ē` are idempotent.
-      have he_star : star e * star e = star e := by rw [← star_mul, he]
-      simp only [star_mul', star_sub, star_add, star_one, star_star]
-      linear_combination star z * z * (x + star x) * (he_star + he)
-  choose a b hab using h_inf
-  obtain ⟨a', b', h_shear, h_norm⟩ := h_fin (σ () ()).2
-  refine ⟨of fun _ _ ↦ (fun w ↦ a ((σ () ()).1 w), a'),
-    of fun _ _ ↦ (fun w ↦ b ((σ () ()).1 w), b'), ?_, ?_⟩
-  · simp [← ext_iff, mul_apply, Prod.ext_iff, hab, h_shear, funext_iff]
-  · simpa [← ext_iff, mul_apply, Prod.ext_iff, h_norm, funext_iff] using fun w ↦ (hab _).2
+  exact ⟨normShear σ, 1 + σ * normShear σ, rfl, normShear_spec σ⟩
 
 /-- Let `K` be a matrix over `E` that represents `1` over the adeles, into which `toAdele` embeds
 `E`, and let `S` be finite. Then the value of `K` at some rational vector has positive real part
@@ -302,6 +355,51 @@ lemma Core.exists_form_pos_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 
     have hw_conj : star w ∈ S.conjClosure := by simpa [conjClosure, or_comm] using hw
     simpa [U, hw, hw_conj, idem_apply, -compl_union, -mem_union, ← Matrix.map_mul,
       Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul] using mem_iInter₂.1 h_mem.2 w hw
+
+/-- Assemble the rational vector from two supplied vectors and the four square coordinates.
+Rewritten from `New.Core.exists_form_eq_one`. -/
+noncomputable def Core.formOneVector (u v : Matrix n Unit E) (N B p q r s I : E) : Matrix n Unit E :=
+  let α := p + q * I
+  let β := r * I - s
+  ((α - β * B) / N) • u + β • v
+
+omit [DecidableEq n] in
+/-- The vector assembled from the square coordinates represents one for the form. -/
+lemma Core.formOneVector_spec (K : Matrix n n E) (u v : Matrix n Unit E)
+    (Nu Nv B p q r s : maximalRealSubfield E) (I : E)
+    (hNu : (uᴴ * (K * u)) () () = Nu) (hNv : (vᴴ * (K * v)) () () = Nv)
+    (hB : (uᴴ * (K * v)) () () + (vᴴ * (K * u)) () () = 2 * B)
+    (hu : (Nu : E) ≠ 0) (hI_sq : I * I = -1) (hI_star : star I = -I)
+    (h_re : p * p + q * q + (Nv * Nu - B ^ 2) * (r * r + s * s) = Nu)
+    (h_im : p * r + q * s = 0) :
+    let w := formOneVector u v Nu B p q r s I
+    wᴴ * K * w = 1 := by
+  let form (x y : Matrix n Unit E) : E := (xᴴ * (K * y)) () ()
+  have h_expand (a b : E) : form (a • u + b • v) (a • u + b • v) =
+      star a * a * Nu + star a * b * form u v + star b * a * form v u + star b * b * Nv := by
+    rw [← hNu, ← hNv]
+    simp [form, Matrix.add_mul, Matrix.mul_add]
+    ring
+  have h_real (x : maximalRealSubfield E) : star (x : E) = x :=
+    mem_maximalRealSubfield_iff_star_eq.1 x.2
+  have h_re_coe : (p * p + q * q + (Nv * Nu - B ^ 2) * (r * r + s * s) : E) = Nu :=
+    congrArg Subtype.val h_re
+  have h_im_coe : (p * r + q * s : E) = 0 := congrArg Subtype.val h_im
+  let α : E := p + q * I
+  let β : E := r * I - s
+  have ⟨hα, hβ, h_cross⟩ : star α * α = p * p + q * q ∧
+      star β * β = r * r + s * s ∧ star β * α = star α * β := by
+    simp only [α, β, star_add, star_sub, star_mul', h_real, hI_star]
+    exact ⟨by linear_combination -(q * q : E) * hI_sq, by linear_combination -(r * r : E) * hI_sq,
+      by linear_combination -(2 * I : E) * h_im_coe⟩
+  let w := formOneVector u v (Nu) B p q r s I
+  have h_norm : form w w = 1 := by
+    change form (((α - β * B) / Nu) • u + β • v) (((α - β * B) / Nu) • u + β • v) = 1
+    simp only [h_expand, star_div₀, star_sub, star_mul', h_real]
+    field_simp
+    linear_combination h_re_coe + hα + (Nv * Nu - B ^ 2 : E) * hβ
+      + (star α * β - star β * β * B) * hB + (form v u - B) * h_cross
+  exact ext fun _ _ ↦ by simpa only [form, Matrix.mul_assoc, one_apply_eq] using h_norm
 
 /-- Hasse principle for representing `1`: let `E` satisfy `New.HasPrimitiveRoot5040` and let `K` be
 a hermitian matrix over `E`, possibly degenerate. If `zᴴ K z = 1` for an adelic vector `z`, then
@@ -340,37 +438,14 @@ lemma Core.exists_form_eq_one [HasPrimitiveRoot5040 E]
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
   let i := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
   obtain ⟨hi_sq, hi_star⟩ : i * i = -1 ∧ star i = -i := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
-  -- Let `α = p + i q` and `β = i (r + i s)`. The vector `(α / N u) u + β (v - (B / N u) u)` has
-  -- norm `(ᾱ α + μ β̄ β) / N u = 1`. The cross terms cancel because `ᾱ β` is real (as
-  -- `p r + q s = 0`) and `uᴴ K (v - (B / N u) u)` is skew.
-  let form (x y : Matrix n Unit E) : E := (xᴴ * (K * y)) () ()
-  have h_expand (a b : E) : form (a • u + b • v) (a • u + b • v) =
-      star a * a * N u + star a * b * form u v + star b * a * form v u + star b * b * N v := by
-    simp [form, N, Matrix.add_mul, Matrix.mul_add]
-    ring
-  have hB : form u v + form v u = 2 * B := by
-    simp [form, B, N, Matrix.add_mul, Matrix.mul_add]
+  have hB : (uᴴ * (K * v)) () () + (vᴴ * (K * u)) () () = 2 * B := by
+    simp [B, N, Matrix.add_mul, Matrix.mul_add]
     ring
   have hI_sq : (i : E) * i = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hi_sq
   have hI_star : star (i : E) = -i := by simpa using congrArg (algebraMap (𝓞 E) E) hi_star
-  have h_real (x : maximalRealSubfield E) : star (x : E) = x :=
-    mem_maximalRealSubfield_iff_star_eq.1 x.2
-  have h_re_coe : (p * p + q * q + (N v * N u - B ^ 2) * (r * r + s * s) : E) = N u :=
-    congrArg Subtype.val h_re
-  have h_im_coe : (p * r + q * s : E) = 0 := congrArg Subtype.val h_im
-  obtain ⟨α, β, hα, hβ, h_cross⟩ : ∃ α β : E, star α * α = p * p + q * q ∧
-      star β * β = r * r + s * s ∧ star β * α = star α * β := by
-    refine ⟨p + q * i, r * i - s, ?_⟩
-    simp only [star_add, star_sub, star_mul', h_real, hI_star]
-    exact ⟨by linear_combination -(q * q : E) * hI_sq, by linear_combination -(r * r : E) * hI_sq,
-      by linear_combination -(2 * i : E) * h_im_coe⟩
-  let w : Matrix n Unit E := ((α - β * B) / N u) • u + β • v
-  have h_norm : form w w = 1 := by
-    simp only [w, h_expand, star_div₀, star_sub, star_mul', h_real]
-    field_simp
-    linear_combination h_re_coe + hα + (N v * N u - B ^ 2 : E) * hβ
-      + (star α * β - star β * β * B) * hB + (form v u - B) * h_cross
-  exact ⟨w, ext fun _ _ ↦ by simpa only [form, Matrix.mul_assoc, one_apply_eq] using h_norm⟩
+  exact ⟨formOneVector u v (N u) B p q r s (i : E),
+    formOneVector_spec K u v (N u) (N v) B p q r s (i : E) rfl rfl hB hu
+      hI_sq hI_star h_re h_im⟩
 
 /-- If `uᴴ u = 1`, and `u` and `uᴴ` are eigenvectors of `D` with eigenvalue `c`, then shearing by
 `1 + u ρ` adds `c (u ρ + (u ρ)ᴴ + ρᴴ ρ)` to `D`. -/
@@ -382,14 +457,20 @@ private lemma Core.conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [
     ← Matrix.mul_assoc uᴴ u, h_column, h_row, hu]
   abel
 
+/-- Complete the supplied columns by projecting away from `w` and inserting `w` at `j`.
+Rewritten from `New.Core.exists_rat_frame_of_adelic`. -/
+noncomputable def Core.extendRatFrame (J : Matrix n n E) (c : E)
+    (w : Matrix n Unit E) (A : Matrix n n E) (j : n) : Matrix n n E :=
+  A + w * (-c • wᴴ * J * A + Matrix.single () j 1)
+
 /-- Let `J` be hermitian, `c * c = 1`, `wᴴ (c J) w = 1`, and let `J'` be `J` projected to the
 orthogonal complement of `w`. For a matrix `A` there is `A'`, namely `A` with its columns projected
 to that complement and `w` added to column `j`, with `A'ᴴ J A' = Aᴴ J' A + c eⱼ eⱼᵀ`. -/
-private lemma Core.exists_gram_eq_gram_compl_add_single {J : Matrix n n E} (hJ : Jᴴ = J) {c : E}
+lemma Core.extendRatFrame_spec {J : Matrix n n E} (hJ : Jᴴ = J) {c : E}
     (hc_star : star c = c) (hc : c * c = 1) {w : Matrix n Unit E} (hw : wᴴ * (c • J) * w = 1)
     (A : Matrix n n E) (j : n) :
-    ∃ A' : Matrix n n E,
-      A'ᴴ * J * A' = Aᴴ * (J - c • J * w * wᴴ * J) * A + Matrix.single j j c := by
+    let A' := extendRatFrame J c w A j
+    A'ᴴ * J * A' = Aᴴ * (J - c • J * w * wᴴ * J) * A + Matrix.single j j c := by
   let J' : Matrix n n E := J - c • J * w * wᴴ * J
   let β : Matrix Unit n E := -c • wᴴ * J * A + Matrix.single () j 1
   have hw_norm : wᴴ * J * w = c • 1 := by simp [← hw, smul_smul, hc]
@@ -399,7 +480,7 @@ private lemma Core.exists_gram_eq_gram_compl_add_single {J : Matrix n n E} (hJ :
     simp [J', Matrix.mul_sub, ← Matrix.mul_assoc, hw_norm, smul_smul, hc]
   have h_pair : wᴴ * J * (A + w * β) = c • Matrix.single () j 1 := by
     simp [Matrix.mul_add, ← Matrix.mul_assoc, hw_norm, β, smul_smul, hc]
-  use A + w * β
+  change (A + w * β)ᴴ * J * (A + w * β) = _
   calc _ = (A + w * β)ᴴ * J' * (A + w * β) +
           c • ((wᴴ * J * (A + w * β))ᴴ * (wᴴ * J * (A + w * β))) := by
         simp [J', hJ, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
@@ -440,11 +521,13 @@ lemma Core.exists_rat_frame_of_adelic (t : Finset n) {J : Matrix n n E} {X : Mat
     -- `b = 1 + wᴴ J X u a`.
     let v : Matrix Unit n (𝔸 E) := (wᴴ * J).map toAdele
     let r : Matrix Unit n (𝔸 E) := v * X * (1 + -u * uᴴ)
-    obtain ⟨a, b, hb, h_norm⟩ := exists_norm_eq_norm_one_add_mul (v * X * u)
+    let a := normShear (v * X * u)
+    let b := 1 + (v * X * u) * a
+    have h_norm : aᴴ * a = bᴴ * b := normShear_spec (v * X * u)
     let ρ : Matrix Unit n (𝔸 E) := a * r + -uᴴ
     let X' : Matrix n n (𝔸 E) := X + X * u * ρ
     have h_pair : v * X' = b * r := by
-      simp [← hb, X', ρ, r, Matrix.mul_add, Matrix.mul_assoc, Matrix.add_mul]
+      simp [b, X', ρ, r, Matrix.mul_add, Matrix.mul_assoc, Matrix.add_mul]
       abel
     have h_row : uᴴ * D = toAdele c • uᴴ := by
       simpa [D, conjTranspose_sum, c] using congrArg Matrix.conjTranspose h_column
@@ -470,7 +553,8 @@ lemma Core.exists_rat_frame_of_adelic (t : Finset n) {J : Matrix n n E} {X : Mat
     obtain ⟨A, hA⟩ := ih (by simp [J', c, hJ, Matrix.mul_assoc]) h_frame
     -- Project the columns of `A` to the orthogonal complement of `w` and add `w` to column `j`.
     rw [Finset.sum_insert hj, add_comm, ← hA]
-    exact exists_gram_eq_gram_compl_add_single hJ (by simp [c]) (by simp [c, ← Int.cast_mul]) hw A j
+    exact ⟨extendRatFrame J c w A j,
+      extendRatFrame_spec hJ (by simp [c]) (by simp [c, ← Int.cast_mul]) hw A j⟩
 
 /-- Combine two changes of basis into a common form.
 Rewritten from `New.Space.landherr`. -/
@@ -520,22 +604,6 @@ lemma Space.landherrPoint_spec (V W : Space E n s) (a : GL n E)
       ∀ γ : U W.J, V.ratEmbed (U.conj a ha γ) = g * W.ratEmbed γ * g⁻¹ := by
   refine ⟨by simp [landherrPoint, mul_assoc], fun γ ↦ ?_⟩
   simp [landherrPoint, ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
-
-/-- Landherr's theorem for spaces with a point, for a CM field `E` satisfying
-`New.HasPrimitiveRoot5040`. A space `Space E n s` is a Hermitian matrix `J` over `E` with a point
-`x : GL n (𝔸 E)` such that `xᴴ J x` is `diag(s)` at the infinite places and `1` at the finite
-places. Two spaces `V`, `W` with the same signs `s` differ by a rational change of basis `a` and by
-moving the point by some `g` in the adelic unitary group `G E s`: `aᴴ V.J a = W.J`,
-`W.x = a⁻¹ V.x g`, and under the embeddings `New.Space.ratEmbed` into `G E s` (sending `γ` to
-`x⁻¹ γ x`), the map `γ ↦ a γ a⁻¹` from `U W.J` to `U V.J` becomes conjugation by `g`. Here
-`g.toUnitary` is `g` as a matrix over `𝔸 E`, and `toAdele` embeds `E` in `𝔸 E`.
-HANDOFF: use `Space.landherrPoint` with a supplied rational change of basis. -/
-lemma Space.exists_x_eq_and_ratEmbed_conj_eq (V W : Space E n s) :
-    ∃ (a : GL n E) (g : G E s) (h : a.valᴴ * V.J * a = W.J),
-      W.x = (a.map toAdele)⁻¹ * V.x * g.toUnitary ∧
-      ∀ γ : U W.J, V.ratEmbed (U.conj a h γ) = g * W.ratEmbed γ * g⁻¹ := by
-  obtain ⟨a, ha⟩ := V.landherr W
-  exact ⟨a, V.landherrPoint W a ha, ha, V.landherrPoint_spec W a ha⟩
 
 end New
 

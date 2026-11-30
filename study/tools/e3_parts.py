@@ -17,9 +17,9 @@ from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {
-    "grh": dict(head="Parameters.norm_jet_minorProd_jetSeries_le", multi="Parameters.exists_hasNormalForm",
+    "grh": dict(head="Parameters.norm_jet_minorProd_jetSeries_le", multi="Parameters.hasNormalForm_atRoot",
                 parts=[("勘定（正規形 ⇒ jet の付値）", "Parameters.norm_jet_minorProd_le_of_hasNormalForm"),
-                       ("標準データのテータ級数は正規形を持つ", "Parameters.exists_hasNormalForm_jetSeries")]),
+                       ("標準データのテータ級数は正規形を持つ", "Parameters.hasNormalForm_jetSeries_atRoot")]),
     "grh-compact": dict(head="Data.IsGoodDatum.mem_raises", multi="Parameters.thetaProducts_normal_form",
                         parts=[("勘定（零錐の上で整 ⇒ シューア jet の付値）", "norm_schurJet_le"),
                                ("テータ積の正規形（多変数）", "Parameters.thetaProducts_normal_form")]),

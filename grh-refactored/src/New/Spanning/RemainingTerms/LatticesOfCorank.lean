@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import New.Spanning.RemainingTerms.FramesOverLattice
 public import New.Spanning.Unfolding.Climbing
 
@@ -381,10 +381,10 @@ lemma encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ) {y : S.LatticeStabilizerCos
     (h_rank : finrank E V + l = 𝔰.k) {A : GL (Fin (finrank E V)) (𝔸f E)}
     (hA : IsIntMatrix (Ô E) A.val) :
     {φ : S.LatticeStabilizerCoset | S.RowVanishesModPiN u (y φ)
-        (colLattice (Ô E) ((sublatticeBasis u.val.val_inv V).val * A.val))}.encard ≤
+        (colLattice (Ô E) ((sublatticeBasis u.val.val_inv V) * A.val))}.encard ≤
       ENNReal.ofReal (genIndex A.val.det * (S.N ^ numInfPlaces E) ^ l) := by
   -- Count the rows `k₀` of the `(y φ)⁻¹` modulo `piN`; congruent rows belong to one coset.
-  let m : Matrix 𝔰.κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis u.1.val_inv V).1
+  let m : Matrix 𝔰.κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis u.1.val_inv V)
   let B : Set S.LatticeStabilizerCoset :=
     {φ | S.RowVanishesModPiN u (y φ) (colLattice (Ô E) (m * A.1))}
   let row (φ : S.LatticeStabilizerCoset) : 𝔰.κ → 𝔸f E :=
@@ -418,28 +418,24 @@ congruent to that of `1` modulo `π̄`. Let `y φ` be an element of each such co
 that `L` has a finite index `i` in the lattice `saturatedLattice` of adelic points of `V` in
 `u Ô ^ κ`, `disc L` is `i` times the discriminant of that lattice, and for at most `i (N ^ f) ^ l`
 of the `φ` the form "row `𝔰.k₀` of `(y φ)⁻¹ u⁻¹`" takes values divisible by `π̄` on `L`
-(`RowVanishesModPiN`). -/
-lemma exists_saturatedLattice_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
+(`RowVanishesModPiN`).
+Rewritten from `New.Filling.exists_saturatedLattice_encard_rowVanishesModPiN_le`. -/
+lemma rationalSpan_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
     {y : S.LatticeStabilizerCoset → stdLevel E 𝔰.κ}
     (hy : ∀ φ : S.LatticeStabilizerCoset, (y φ : S.LatticeStabilizerCoset) = φ) {r l : ℕ}
     (h_rank : r + l = 𝔰.k)
     {L : Submodule (Ô E) (𝔰.κ → 𝔸f E)} (hL : IsLatticeOfRank r L) (h_le : L ≤ unimodularLattice u) :
-    ∃ V : Submodule E (𝔰.κ → E),
-      finrank E V = r ∧
-      L ≤ saturatedLattice u.val.val_inv V ∧
-      submoduleIndex L (saturatedLattice u.val.val_inv V) ≠ 0 ∧
-      discriminant r L = sublatticeDiscriminant u.val.val_inv V *
-        submoduleIndex L (saturatedLattice u.val.val_inv V) ∧
-      {φ : S.LatticeStabilizerCoset | S.RowVanishesModPiN u (y φ) L}.encard ≤ ENNReal.ofReal
-        (submoduleIndex L (saturatedLattice u.val.val_inv V) * (S.N ^ numInfPlaces E) ^ l) := by
-  -- `L` has a basis `m A`, with `m` a basis of the saturated lattice; the index is `[det A]`.
-  obtain ⟨V, A, rfl, hA, rfl, h_disc⟩ :
-      ∃ (V : Submodule E (𝔰.κ → E)) (A : GL (Fin (finrank E V)) (𝔸f E)),
-        finrank E V = r ∧ IsIntMatrix (Ô E) A.1 ∧
-        colLattice (Ô E) ((sublatticeBasis u.1.val_inv V).1 * A.1) = L ∧
-        discriminant r L = sublatticeDiscriminant u.1.val_inv V * genIndex A.1.det :=
-    hL.exists_eq_colLattice_sublatticeBasis_mul u.1.val_inv h_le
-  let m : Matrix 𝔰.κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis u.1.val_inv V).1
+    let V := rationalSpan L
+    finrank E V = r ∧
+    L ≤ saturatedLattice u.val.val_inv V ∧
+    submoduleIndex L (saturatedLattice u.val.val_inv V) ≠ 0 ∧
+    discriminant r L = sublatticeDiscriminant u.val.val_inv V *
+      submoduleIndex L (saturatedLattice u.val.val_inv V) ∧
+    {φ : S.LatticeStabilizerCoset | S.RowVanishesModPiN u (y φ) L}.encard ≤ ENNReal.ofReal
+      (submoduleIndex L (saturatedLattice u.val.val_inv V) * (S.N ^ numInfPlaces E) ^ l) := by
+  let V := rationalSpan L
+  obtain ⟨A, h_dim, hA, h_lattice, h_disc⟩ := hL.exists_sublatticeBasis_mul u.1.val_inv h_le
+  let m : Matrix 𝔰.κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis u.1.val_inv V)
   have hm : IsPrimitiveMatrix (Ô E) (u.1.inv * m) :=
     isPrimitiveMatrix_mul_sublatticeBasis u.1.val_inv V
   have h_inv : HasLeftInv m := by
@@ -447,10 +443,19 @@ lemma exists_saturatedLattice_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
     exact ⟨p * u.1.inv, by rw [Matrix.mul_assoc, hp]⟩
   have h_index : submoduleIndex (colLattice (Ô E) (m * A.1)) (saturatedLattice u.1.val_inv V) =
       genIndex A.1.det := submoduleIndex_colLattice_mul h_inv hA
-  refine ⟨V, rfl, colLattice_mul_le m hA, ?_, by rw [h_index, h_disc], ?_⟩
-  · exact Nat.cast_ne_zero.1 (h_index.trans_ne (genIndex_pos A.det).ne')
-  · rw [h_index]
-    exact encard_rowVanishesModPiN_le u hy h_rank hA
+  have h_eq : colLattice (Ô E) (m * A.val) = L := h_lattice
+  rw [h_eq] at h_index
+  refine ⟨h_dim, h_eq.ge.trans (colLattice_mul_le m hA),
+    Nat.cast_ne_zero.1 (h_index.trans_ne (genIndex_pos A.det).ne'), by rw [h_index, h_disc], ?_⟩
+  have h_rank' : finrank E V + l = 𝔰.k :=
+    (congrArg (fun n : ℕ ↦ n + l) (show finrank E V = r from h_dim)).trans h_rank
+  have h_forms : {φ : S.LatticeStabilizerCoset |
+      S.RowVanishesModPiN u (y φ) (colLattice (Ô E) (m * A.val))}.encard ≤
+      ENNReal.ofReal (genIndex A.val.det * (S.N ^ numInfPlaces E) ^ l) :=
+    encard_rowVanishesModPiN_le u hy h_rank' hA
+  rw [h_eq] at h_forms
+  rw [h_index]
+  exact h_forms
 
 /-- Let `d, i ≥ 1` be real numbers with `d i ≤ H`, and let `r ≤ k`. Then `i (d i) ^ (-k)` is at most
 `H ^ (μ + 2) d ^ (-k-1) i ^ (-r-μ)` for every `μ`. -/
@@ -512,29 +517,34 @@ seal Finset.univ in
 `κ`, by its subgroup of matrices whose row `k₀` is congruent to that of `1` modulo `S.piN`. Let
 `y φ` be an element of each such coset `φ`, and call row `k₀` of `(y φ)⁻¹ u⁻¹` the form of `φ`. Let
 `k = #κ`, let `r + l = k`, and let `L` be a lattice of rank `r` in `u Ô ^ κ` with discriminant at
-most `H`. Then `L` has a finite index `i` in the lattice of the adelic points in `u Ô ^ κ` of some
-subspace `V`. Moreover, the sum of `(disc L) ^ (-k)` over the `φ` whose form vanishes on `L` modulo
+most `H`. Then `L` has a finite index `i` in the lattice of the adelic points in `u Ô ^ κ` of its
+rational span `V`. Moreover, the sum of `(disc L) ^ (-k)` over the `φ` whose form vanishes on `L` modulo
 `S.piN` is at most `(N ^ f) ^ l H ^ (μ + 2) * subspaceDiscWeight u l V * i ^ (-dim V - μ)`, for any
 natural number `μ`. Here `subspaceDiscWeight u l V` is `d ^ (-k-1)` if `V` has codimension `l`, with
 `d` the discriminant of that lattice of `V`, and `0` otherwise. `N` is the prime of `S`, `H` is
-`discriminantBound` and `f` is the number of infinite places. -/
-lemma exists_sum_discWeightIfRowVanishes_le [Fintype S.LatticeStabilizerCoset] (u : Gf E 𝔰.κ)
+`discriminantBound` and `f` is the number of infinite places.
+Rewritten from `New.Filling.exists_sum_discWeightIfRowVanishes_le`. -/
+lemma sum_discWeightIfRowVanishes_le_rationalSpan [Fintype S.LatticeStabilizerCoset] (u : Gf E 𝔰.κ)
     {y : S.LatticeStabilizerCoset → stdLevel E 𝔰.κ}
     (hy : ∀ φ : S.LatticeStabilizerCoset, (y φ : S.LatticeStabilizerCoset) = φ)
     {r l : ℕ} (h_rank : r + l = 𝔰.k) (μ : ℕ) (L : S.BoundedDiscSublattice r (unimodularLattice u)) :
-    ∃ V : Submodule E (𝔰.κ → E),
-      (L.val ≤ saturatedLattice u.val.val_inv V ∧
-        submoduleIndex L.val (saturatedLattice u.val.val_inv V) ≠ 0) ∧
-      ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L.val ≤
-        ENNReal.ofReal ((S.N ^ numInfPlaces E) ^ l * S.discriminantBound ^ (μ + 2)) *
-          (subspaceDiscWeight u l V *
-            (submoduleIndex L.val (saturatedLattice u.val.val_inv V) : ℝ≥0∞)⁻¹ ^
-              (finrank E V + μ)) := by
+    let V := rationalSpan L.val
+    (L.val ≤ saturatedLattice u.val.val_inv V ∧
+      submoduleIndex L.val (saturatedLattice u.val.val_inv V) ≠ 0) ∧
+    ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L.val ≤
+      ENNReal.ofReal ((S.N ^ numInfPlaces E) ^ l * S.discriminantBound ^ (μ + 2)) *
+        (subspaceDiscWeight u l V *
+          (submoduleIndex L.val (saturatedLattice u.val.val_inv V) : ℝ≥0∞)⁻¹ ^
+            (finrank E V + μ)) := by
   obtain ⟨L, hL, h_le, h_small⟩ := L
   -- At most `i (N ^ f) ^ l` forms vanish on `L`, and each of them contributes `(d i) ^ (-k)`.
-  obtain ⟨V, rfl, h_sat, h_index, h_disc, h_forms⟩ :=
-    exists_saturatedLattice_encard_rowVanishesModPiN_le u hy h_rank hL h_le
-  refine ⟨V, ⟨h_sat, h_index⟩, ?_⟩
+  let V := rationalSpan L
+  obtain ⟨h_dim, h_sat, h_index, h_disc, h_forms⟩ :=
+    rationalSpan_encard_rowVanishesModPiN_le u hy h_rank hL h_le
+  change (L ≤ saturatedLattice u.val.val_inv V ∧ _) ∧ _
+  refine ⟨⟨h_sat, h_index⟩, ?_⟩
+  have h_rank' : finrank E V + l = 𝔰.k :=
+    (congrArg (fun n : ℕ ↦ n + l) (show finrank E V = r from h_dim)).trans h_rank
   set d : ℝ := sublatticeDiscriminant u.1.val_inv V
   set i : ℕ := submoduleIndex L (saturatedLattice u.1.val_inv V)
   have hd : 1 ≤ d := one_le_sublatticeDiscriminant_unimodular u V
@@ -543,10 +553,10 @@ lemma exists_sum_discWeightIfRowVanishes_le [Fintype S.LatticeStabilizerCoset] (
   have h_di : d * i ≤ S.discriminantBound := h_disc.ge.trans h_small
   have h_exponents : i * ((d * i) ^ 𝔰.k)⁻¹ ≤
       S.discriminantBound ^ (μ + 2) * ((d ^ (𝔰.k + 1))⁻¹ * (i : ℝ)⁻¹ ^ (finrank E V + μ)) :=
-    mul_inv_pow_le_of_mul_le hd hi h_di (Nat.le.intro h_rank) μ
+    mul_inv_pow_le_of_mul_le hd hi h_di (Nat.le.intro h_rank') μ
   have discriminantBound_nonneg : 0 ≤ S.discriminantBound :=
     (hL.discriminant_pos.trans_le h_small).le
-  calc ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) (finrank E V) L
+  calc ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L
     _ = {φ : S.LatticeStabilizerCoset | S.RowVanishesModPiN u (y φ) L}.encard *
           ENNReal.ofReal ((d * i) ^ 𝔰.k)⁻¹ := by
       rw [sum_discWeightIfRowVanishes_eq_encard_mul, h_disc]
@@ -563,7 +573,7 @@ lemma exists_sum_discWeightIfRowVanishes_le [Fintype S.LatticeStabilizerCoset] (
         ← ENNReal.ofReal_mul (p := (d ^ (𝔰.k + 1))⁻¹) (by positivity)]
     _ = ENNReal.ofReal ((S.N ^ numInfPlaces E) ^ l * S.discriminantBound ^ (μ + 2)) *
           (subspaceDiscWeight u l V * (i : ℝ≥0∞)⁻¹ ^ (finrank E V + μ)) := by
-      rw [subspaceDiscWeight, ite_eq_left h_rank, ENNReal.ofReal_inv_of_pos hi_pos,
+      rw [subspaceDiscWeight, ite_eq_left h_rank', ENNReal.ofReal_inv_of_pos hi_pos,
         ENNReal.ofReal_natCast]
 
 /-- Let `u` be in the finite adelic unitary group `Gf E 𝔰.κ`, let `V` be a subspace of `E ^ 𝔰.κ`,
@@ -617,15 +627,14 @@ lemma sum_tsum_discWeightIfRowVanishes_le [Fintype S.LatticeStabilizerCoset] (u 
       submoduleIndex M (saturatedLattice u.1.val_inv V) ≠ 0}
   let w (V : Submodule E (𝔰.κ → E)) (M : Sub V) : ℝ≥0∞ :=
     (submoduleIndex M.1 (saturatedLattice u.1.val_inv V) : ℝ≥0∞)⁻¹ ^ (finrank E V + (2 * 𝔰.ϱ + 4))
-  have h_span (L : S.BoundedDiscSublattice r (unimodularLattice u)) :
-      ∃ (V : Submodule E (𝔰.κ → E)) (M : Sub V), M.1 = L.1 ∧
-        ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L.1 ≤ C *
-          (subspaceDiscWeight u l V * w V M) := by
-    obtain ⟨V, h_sub, h_term⟩ := exists_sum_discWeightIfRowVanishes_le u hy h_rank (2 * 𝔰.ϱ + 4) L
-    exact ⟨V, ⟨L.1, h_sub⟩, rfl, h_term⟩
-  choose span M hM h_term using h_span
-  let sort (L : S.BoundedDiscSublattice r (unimodularLattice u)) : Σ V : Submodule E (𝔰.κ → E),
-    Sub V :=
+  let span (L : S.BoundedDiscSublattice r (unimodularLattice u)) := rationalSpan L.1
+  have spec (L : S.BoundedDiscSublattice r (unimodularLattice u)) :=
+    sum_discWeightIfRowVanishes_le_rationalSpan u hy h_rank (2 * 𝔰.ϱ + 4) L
+  let M (L : S.BoundedDiscSublattice r (unimodularLattice u)) : Sub (span L) := ⟨L.1, (spec L).1⟩
+  have hM (L : S.BoundedDiscSublattice r (unimodularLattice u)) : (M L).1 = L.1 := rfl
+  have h_term (L : S.BoundedDiscSublattice r (unimodularLattice u)) :=
+    (spec L).2
+  let sort (L : S.BoundedDiscSublattice r (unimodularLattice u)) : Σ V : Submodule E (𝔰.κ → E), Sub V :=
     ⟨span L, M L⟩
   have h_sort : Function.Injective sort := by
     intro L L' h

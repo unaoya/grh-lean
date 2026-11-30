@@ -1,7 +1,8 @@
 module
 
+public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import Lib.Weil.Periods.Unfolding
-public import New.UpperBound.Objects.CharactersAtLevel
+public import New.UpperBound.Divisibility.CharactersAtLevel
 public import New.UpperBound.Objects.RowChain
 public import New.UpperBound.Seesaw.Frequency
 public import New.UpperBound.Seesaw.GluedLevel
@@ -117,6 +118,122 @@ lemma arrowProduct_integrated_polyVector (P : MvPolynomial (NumberField.Infinite
   -- the two descriptions of the renamed variables of `P` and `Q` agree by definition
   rfl
 
+/-- A closed property of the families of composite-lift coefficients holds for the
+double integral. Only the polynomial step uses coefficient forms.
+Rewritten from `New.Seesaw.integral_theta_tripleWeil_eq_lift_comp`. -/
+private lemma integral_theta_tripleWeil_closed_property {κ : NumberField.InfinitePlace E → ℕ → ℕ}
+    {e e' e'' : NumberField.InfinitePlace E → ℤ} {O : Type*}
+    {k : O → ↥((stdSpace E X).hom (stdSpace E X')).finitePart →ₗ[ℂ]
+      ↥(AlgForm X κ e) →ₗ[ℂ] ↥(AlgForm X' κ e')}
+    {k' : O → ↥((stdSpace E X').hom (stdSpace E X'')).finitePart →ₗ[ℂ]
+      ↥(AlgForm X' κ e') →ₗ[ℂ] ↥(AlgForm X'' κ e'')}
+    {a b : O → AutChar E} (hk : IsThetaLift κ e e' (fun o : O ↦ rankTwist (a o)) k)
+    (hk' : IsThetaLift κ e' e'' (fun o : O ↦ rankTwist (b o)) k')
+    (u : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E
+      (homSigns (1 : X' → ℤˣ) (-(1 : X → ℤˣ) ⊕ᵥ (1 : X'' → ℤˣ))))))
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) :
+    -- the composite lift: `L o (Φ ⊗ₜ Φ')` is `k' o Φ'` after `k o Φ`
+    let L (o : O) : TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
+        ↥((stdSpace E X').hom (stdSpace E X'')).finitePart →ₗ[ℂ]
+          ↥(AlgForm X κ e) →ₗ[ℂ] ↥(AlgForm X'' κ e'') :=
+      TensorProduct.lift (LinearMap.flip
+        (compl₁₂ (llcomp ℂ (AlgForm X κ e) (AlgForm X' κ e') (AlgForm X'' κ e'')) (k' o) (k o)))
+    ∀ (P : (O →
+        TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
+          ↥((stdSpace E X').hom (stdSpace E X'')).finitePart →
+        AlgForm (E := E) X κ e → G E (1 : X'' → ℤˣ) → ℂ) → Prop),
+      IsClosed {f | P f} →
+      (∀ t'' : (WeylIndex X'' κ → ℂ) →ₗ[ℂ] ℂ, P (fun o y φ g ↦ algFormCoeff 1 t'' (L o y φ) g)) →
+      P (fun o y φ g ↦ ∫ x : G E (1 : X → ℤˣ), algFormCoeff 1 t φ x *
+          ∫ r : G E (1 : X' → ℤˣ),
+            θ ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X'')))
+              (tripleWeil (V'' := stdSpace E X'') (a o) (b o) (x, r, g)
+                (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u
+                  (arrowTensor y))) ∂(stdSpace E X').quotMeasure
+        ∂(stdSpace E X).quotMeasure) := by
+  intro L P h_closed h_coeff
+  let z := arrowProductPhase (stdSpace E X) (stdSpace E X')
+  obtain ⟨-, hz⟩ := theta_arrowProduct (stdSpace E X) (stdSpace E X') (stdSpace E X'')
+  let F (o : O) (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ))
+      (x : G E (1 : X → ℤˣ) × G E (1 : X' → ℤˣ)) :
+      𝒮 ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) →L[ℂ] ℂ :=
+    algFormCoeff 1 t φ x.1 •
+      θ ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) ∘L
+        tripleWeil (V'' := stdSpace E X'') (a o) (b o) (x.1, x.2, g)
+  have hF {o : O} {φ : AlgForm X κ e} {g : G E (1 : X'' → ℤˣ)}
+      (f : 𝒮 ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X'')))) :
+      Integrable (F o φ g · f) ((stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure) := by
+    simpa [F] using integrable_algFormCoeff_mul_theta_tripleWeil (a o) (b o) t φ g f
+  let J (u : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E
+        (homSigns (1 : X' → ℤˣ) (-(1 : X → ℤˣ) ⊕ᵥ (1 : X'' → ℤˣ)))))) (o : O)
+      (y : TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
+        ↥((stdSpace E X').hom (stdSpace E X'')).finitePart)
+      (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ)) : ℂ :=
+    strongIntegral ((stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure) (F o φ g)
+      (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u (arrowTensor y))
+  have hJ (u) (o : O) (y) (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ)) : J u o y φ g =
+      ∫ x : G E (1 : X → ℤˣ) × G E (1 : X' → ℤˣ), F o φ g x
+        (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u
+          (arrowTensor y)) ∂(stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure := by
+    simp [J, strongIntegral_apply, hF]
+  -- `Λ t''` is the family on the right side of the claim, a linear function of `t''`.
+  let Λ := IsLinearMap.mk' (R := ℂ)
+    (fun (t'' : (WeylIndex X'' κ → ℂ) →ₗ[ℂ] ℂ) (o : O) y (φ : AlgForm X κ e) ↦
+      algFormCoeff 1 t'' (L o y φ))
+    ⟨fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
+  have h_iterated : J u = fun o y φ g ↦ ∫ x : G E (1 : X → ℤˣ), algFormCoeff 1 t φ x *
+          ∫ r : G E (1 : X' → ℤˣ),
+            θ ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X'')))
+              (tripleWeil (V'' := stdSpace E X'') (a o) (b o) (x, r, g)
+                (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u
+                  (arrowTensor y))) ∂(stdSpace E X').quotMeasure
+        ∂(stdSpace E X).quotMeasure := by
+    funext o y φ g
+    rw [hJ, integral_prod _ (hF _)]
+    simp [F, integral_const_mul]
+  rw [← h_iterated]
+  refine isClosed_property denseRange_polyVector (h_closed.preimage (f := J) (by fun_prop)) (fun R ↦ ?_) u
+  suffices h_mem : J (polyVector _ R) ∈ Λ.range by
+    obtain ⟨t'', ht''⟩ := h_mem
+    rw [← ht'']
+    exact h_coeff t''
+  -- `R` is a sum of products of a polynomial on `Hom(X, X')` and one on `Hom(X', X'')`.
+  let inl : NumberField.InfinitePlace E × X' × X → NumberField.InfinitePlace E × (X ⊕ X'') × X' :=
+    fun (v, j, i) ↦ (v, Sum.inl i, j)
+  let inr : NumberField.InfinitePlace E × X'' × X' → NumberField.InfinitePlace E × (X ⊕ X'') × X' :=
+    fun (v, i, j) ↦ (v, Sum.inr i, j)
+  have hR : R ∈ (rename inl).range.toSubmodule * (rename (R := ℂ) inr).range.toSubmodule :=
+    mem_rename_range_mul inl inr (by simp [inl, inr]) R
+  -- the polynomials that satisfy the claim are closed under addition, so products suffice
+  have h_add (u₁ u₂) : J (u₁ + u₂) = J u₁ + J u₂ := by
+    ext
+    simp [J]
+  refine Submodule.mul_induction_on hR ?_ fun P₁ P₂ h₁ h₂ ↦ by
+    simpa only [Set.mem_preimage, SetLike.mem_coe, map_add, h_add] using add_mem h₁ h₂
+  rintro _ ⟨P, rfl⟩ _ ⟨Q, rfl⟩
+  obtain ⟨t', ht'⟩ := hk P t
+  obtain ⟨t'', ht''⟩ := hk' (z • Q) t'
+  use t''
+  ext o y φ g
+  change algFormCoeff 1 t'' (L o y φ) g = _
+  induction y with
+  | tmul Φ Φ' =>
+    -- Unfold the left side by `ht''` and `ht'`: both sides are iterated integrals, and by `hz`
+    -- the kernel of `P Q` is `z` times the product of the two theta kernels.
+    have h_lift : L o (Φ ⊗ₜ Φ') φ = k' o Φ' (k o Φ φ) := by simp [L]
+    rw [h_lift, ← ht'', hJ, integral_prod_symm _ (hF _)]
+    refine integral_congr_ae (.of_forall fun r ↦ ?_)
+    simp only [← ht', ← integral_const_mul]
+    refine integral_congr_ae (.of_forall fun x ↦ ?_)
+    simp only [F, map_smul, smul_eq_mul, mul_assoc, _root_.smul_apply,
+      ContinuousLinearMap.comp_apply]
+    have h_reorder (θQ θP c : ℂ) : z * (θQ * (θP * c)) = c * (z * (θP * θQ)) := by ring
+    rw [h_reorder, ← hz, arrowProduct_twistedPairWeil, arrowProduct_integrated_polyVector]
+    rfl
+  | add y y' ih ih' =>
+    rw [map_add, LinearMap.add_apply, map_add, Pi.add_apply, ih, ih']
+    simp [J]
+
 /-- Write U(X) for the adelic unitary group of the standard definite space `stdSpace E X`, and
 `flipSum` for the sum X⁻ ⊕ X'' of X with its form negated and X''. Let the families `k`, `k'`
 compute the theta lifts of algebraic forms from `X` to `X'` and from `X'` to `X''` (`IsThetaLift`)
@@ -158,85 +275,52 @@ lemma integral_theta_tripleWeil_eq_lift_comp {κ : NumberField.InfinitePlace E �
                   (arrowTensor y))) ∂(stdSpace E X').quotMeasure
         ∂(stdSpace E X).quotMeasure =
       algFormCoeff 1 t'' (L o y φ) g := by
-  -- The families given by a linear form `t''` make up a finite-dimensional, hence closed, space,
-  -- and the family of integrals `J u` is continuous in `u`. So it suffices to take for `u` a Fock
-  -- polynomial, a sum of products `P Q`, and then the double integral is an iterated theta lift.
   intro L
-  let z := arrowProductPhase (stdSpace E X) (stdSpace E X')
-  obtain ⟨-, hz⟩ := theta_arrowProduct (stdSpace E X) (stdSpace E X') (stdSpace E X'')
-  let F (o : O) (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ))
-      (x : G E (1 : X → ℤˣ) × G E (1 : X' → ℤˣ)) :
-      𝒮 ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) →L[ℂ] ℂ :=
-    algFormCoeff 1 t φ x.1 •
-      θ ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) ∘L
-        tripleWeil (V'' := stdSpace E X'') (a o) (b o) (x.1, x.2, g)
-  have hF {o : O} {φ : AlgForm X κ e} {g : G E (1 : X'' → ℤˣ)}
-      (f : 𝒮 ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X'')))) :
-      Integrable (F o φ g · f) ((stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure) := by
-    simpa [F] using integrable_algFormCoeff_mul_theta_tripleWeil (a o) (b o) t φ g f
-  let J (u : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E
-        (homSigns (1 : X' → ℤˣ) (-(1 : X → ℤˣ) ⊕ᵥ (1 : X'' → ℤˣ)))))) (o : O)
-      (y : TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
-        ↥((stdSpace E X').hom (stdSpace E X'')).finitePart)
-      (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ)) : ℂ :=
-    strongIntegral ((stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure) (F o φ g)
-      (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u (arrowTensor y))
-  have hJ (u) (o : O) (y) (φ : AlgForm X κ e) (g : G E (1 : X'' → ℤˣ)) : J u o y φ g =
-      ∫ x : G E (1 : X → ℤˣ) × G E (1 : X' → ℤˣ), F o φ g x
-        (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u
-          (arrowTensor y)) ∂(stdSpace E X).quotMeasure.prod (stdSpace E X').quotMeasure := by
-    simp [J, strongIntegral_apply, hF]
-  -- `Λ t''` is the family on the right side of the claim, a linear function of `t''`.
   let Λ := IsLinearMap.mk' (R := ℂ)
     (fun (t'' : (WeylIndex X'' κ → ℂ) →ₗ[ℂ] ℂ) (o : O) y (φ : AlgForm X κ e) ↦
       algFormCoeff 1 t'' (L o y φ))
     ⟨fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
-  suffices h_mem : ∀ u, J u ∈ Λ.range by
-    obtain ⟨t'', ht''⟩ := h_mem u
-    refine ⟨t'', fun o y φ g ↦ ?_⟩
-    have h_eq : J u o y φ g = algFormCoeff 1 t'' (L o y φ) g := by
-      rw [← ht'']
-      rfl
-    rw [← h_eq, hJ, integral_prod _ (hF _)]
-    simp [F, integral_const_mul]
-  refine isClosed_property denseRange_polyVector
-    (Λ.range.closed_of_finiteDimensional.preimage_of_continuous (f := J)) fun R ↦ ?_
-  -- `R` is a sum of products of a polynomial on `Hom(X, X')` and one on `Hom(X', X'')`.
-  let inl : NumberField.InfinitePlace E × X' × X → NumberField.InfinitePlace E × (X ⊕ X'') × X' :=
-    fun (v, j, i) ↦ (v, Sum.inl i, j)
-  let inr : NumberField.InfinitePlace E × X'' × X' → NumberField.InfinitePlace E × (X ⊕ X'') × X' :=
-    fun (v, i, j) ↦ (v, Sum.inr i, j)
-  have hR : R ∈ (rename inl).range.toSubmodule * (rename (R := ℂ) inr).range.toSubmodule :=
-    mem_rename_range_mul inl inr (by simp [inl, inr]) R
-  -- the polynomials that satisfy the claim are closed under addition, so products suffice
-  have h_add (u₁ u₂) : J (u₁ + u₂) = J u₁ + J u₂ := by
-    ext
-    simp [J]
-  refine Submodule.mul_induction_on hR ?_ fun P₁ P₂ h₁ h₂ ↦ by
-    simpa only [Set.mem_preimage, SetLike.mem_coe, map_add, h_add] using add_mem h₁ h₂
-  rintro _ ⟨P, rfl⟩ _ ⟨Q, rfl⟩
-  obtain ⟨t', ht'⟩ := hk P t
-  obtain ⟨t'', ht''⟩ := hk' (z • Q) t'
-  use t''
-  ext o y φ g
-  change algFormCoeff 1 t'' (L o y φ) g = _
-  induction y with
-  | tmul Φ Φ' =>
-    -- Unfold the left side by `ht''` and `ht'`: both sides are iterated integrals, and by `hz`
-    -- the kernel of `P Q` is `z` times the product of the two theta kernels.
-    have h_lift : L o (Φ ⊗ₜ Φ') φ = k' o Φ' (k o Φ φ) := by simp [L]
-    rw [h_lift, ← ht'', hJ, integral_prod_symm _ (hF _)]
-    refine integral_congr_ae (.of_forall fun r ↦ ?_)
-    simp only [← ht', ← integral_const_mul]
-    refine integral_congr_ae (.of_forall fun x ↦ ?_)
-    simp only [F, map_smul, smul_eq_mul, mul_assoc, _root_.smul_apply,
-      ContinuousLinearMap.comp_apply]
-    have h_reorder (θQ θP c : ℂ) : z * (θQ * (θP * c)) = c * (z * (θP * θQ)) := by ring
-    rw [h_reorder, ← hz, arrowProduct_twistedPairWeil, arrowProduct_integrated_polyVector]
-    rfl
-  | add y y' ih ih' =>
-    rw [map_add, LinearMap.add_apply, map_add, Pi.add_apply, ih, ih']
-    simp [J]
+  have h_mem := integral_theta_tripleWeil_closed_property hk hk' u t
+    (fun f ↦ f ∈ Λ.range) Λ.range.closed_of_finiteDimensional (fun t'' ↦ ⟨t'', rfl⟩)
+  obtain ⟨t'', ht''⟩ := h_mem
+  exact ⟨t'', fun o y φ g ↦ (congrFun (congrFun (congrFun (congrFun ht'' o) y) φ) g).symm⟩
+
+/-- The double integral vanishes when the composite lift annihilates its input.
+Rewritten from `New.Seesaw.integral_theta_tripleWeil_eq_lift_comp`. -/
+private lemma integral_theta_tripleWeil_eq_zero_of_lift_comp_eq_zero {κ : NumberField.InfinitePlace E → ℕ → ℕ}
+    {e e' e'' : NumberField.InfinitePlace E → ℤ} {O : Type*}
+    {k : O → ↥((stdSpace E X).hom (stdSpace E X')).finitePart →ₗ[ℂ]
+      ↥(AlgForm X κ e) →ₗ[ℂ] ↥(AlgForm X' κ e')}
+    {k' : O → ↥((stdSpace E X').hom (stdSpace E X'')).finitePart →ₗ[ℂ]
+      ↥(AlgForm X' κ e') →ₗ[ℂ] ↥(AlgForm X'' κ e'')}
+    {a b : O → AutChar E} (hk : IsThetaLift κ e e' (fun o : O ↦ rankTwist (a o)) k)
+    (hk' : IsThetaLift κ e' e'' (fun o : O ↦ rankTwist (b o)) k')
+    (u : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E
+      (homSigns (1 : X' → ℤˣ) (-(1 : X → ℤˣ) ⊕ᵥ (1 : X'' → ℤˣ))))))
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) :
+    -- the composite lift: `L o (Φ ⊗ₜ Φ')` is `k' o Φ'` after `k o Φ`
+    let L (o : O) : TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
+        ↥((stdSpace E X').hom (stdSpace E X'')).finitePart →ₗ[ℂ]
+          ↥(AlgForm X κ e) →ₗ[ℂ] ↥(AlgForm X'' κ e'') :=
+      TensorProduct.lift (LinearMap.flip
+        (compl₁₂ (llcomp ℂ (AlgForm X κ e) (AlgForm X' κ e') (AlgForm X'' κ e'')) (k' o) (k o)))
+    ∀ (o : O)
+      (y : TensorProduct ℂ ↥((stdSpace E X).hom (stdSpace E X')).finitePart
+        ↥((stdSpace E X').hom (stdSpace E X'')).finitePart)
+      (φ : ↥(AlgForm X κ e)) (g : G E (1 : X'' → ℤˣ)), L o y φ = 0 →
+      ∫ x : G E (1 : X → ℤˣ), algFormCoeff 1 t φ x *
+          ∫ r : G E (1 : X' → ℤˣ),
+            θ ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X'')))
+              (tripleWeil (V'' := stdSpace E X'') (a o) (b o) (x, r, g)
+                (integrated ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))) u
+                  (arrowTensor y))) ∂(stdSpace E X').quotMeasure
+        ∂(stdSpace E X).quotMeasure = 0 := by
+  intro L o y φ g h_zero
+  exact integral_theta_tripleWeil_closed_property hk hk' u t (fun f ↦ f o y φ g = 0)
+    (isClosed_eq (by fun_prop) continuous_const) (fun t'' ↦ by
+      change algFormCoeff 1 t'' (L o y φ) g = 0
+      rw [h_zero]
+      simp [algFormCoeff_apply])
 
 /-- Let `Y, Y', Y''` be gradings of the hermitian spaces `V, V', V''`, and let `D` be data for two
 consecutive lifts. The constant term `Y.constTerm Y'.gradeOf f w` is the mean of the theta function
@@ -516,8 +600,7 @@ lemma DoubleLiftData.doubleBesselMeanFactor_spec
     Y.integral_besselMeasure_eq_of_mean_spec (.refl _) (φ := φ) (f := f) (M := M)
   have hκ' {φ f M} :=
     Y'.integral_besselMeasure_eq_of_mean_spec D.gradeOne (φ := φ) (f := f) (M := M)
-  intro a b f f' k W hW
-  intro F
+  intro a b f f' k W hW F
   rw [show z_factor = κ * (Y'.besselMeasureMeanFactor : ℂ) * z⁻¹ from rfl]
   have h_cont : Continuous ↿F := by
     have := hW.continuous
@@ -801,6 +884,46 @@ lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     CoordChange.map_integrated, boxProd_integrated, ev_eq]
   all_goals rfl
 
+set_option synthInstance.maxSize 512 in
+seal Finset.univ in
+/-- The even unfolding step is the double integral of the given source coefficient.
+Rewritten from `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn`. -/
+private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
+    (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
+    {X q : Type} {s : ℕ} [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
+    {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
+    (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
+      Y)
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (hgₐ : R.splitting.IsAdapted gₐ 1)
+    (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2)))
+    (l : (WeylIndex (D.X (2 * i)) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
+    (ϑ : D.TameChar) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
+    (y : ∀ k : ℕ, Gf D.E (D.Y k))
+    (ψ : AlgForm (E := D.E) (D.X (2 * i)) D.columnCount (D.lastEntry (2 * i)))
+    (hψ : unfoldStageOn ϑ t φ ξ y (2 * i) hi.le = (D.gradingY (2 * i) hi.le).sourceFn l ψ)
+    (g : New.G D.E (1 : X → ℤˣ)) :
+    let z := doubleBesselMeanFactor (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
+    let v := doubleLiftRealFactor ξ i hi R gₐ x
+    unfoldStage ϑ t φ ξ y (2 * i + 1) hi Y (Y.inclX g * (x, y (2 * i + 2))) =
+      ∫ x : G D.E (1 : D.X (2 * i) → ℤˣ), algFormCoeff 1 l ψ x *
+          ∫ r : G D.E (1 : D.X (2 * i + 1) → ℤˣ),
+            θ ((stdSpace D.E (D.X (2 * i + 1))).hom (flipSum (stdSpace D.E (D.X (2 * i))) (stdSpace D.E (D.X (2 * i + 2)))))
+              (tripleWeil (V'' := stdSpace D.E (D.X (2 * i + 2))) (D.chainChar ϑ (2 * i + 1)) (D.chainChar ϑ (2 * i + 1 + 1)) (x, r, R.embX g)
+                (integrated ((stdSpace D.E (D.X (2 * i + 1))).hom (flipSum (stdSpace D.E (D.X (2 * i))) (stdSpace D.E (D.X (2 * i + 2))))) (z • v)
+                  (arrowTensor (evaluatedDatum ϑ y i)))) ∂(stdSpace D.E (D.X (2 * i + 1))).quotMeasure
+        ∂(stdSpace D.E (D.X (2 * i))).quotMeasure := by
+  intro z v
+  have h_mean := R.doubleBesselMeanFactor_spec
+  have hv := zeroTerm_eq_integrated ξ i hi R gₐ hgₐ hR x
+  -- Write the two steps as an iterated integral of a product of two constant terms and apply
+  -- `h_mean`.
+  simp only [unfoldStage, unfoldStageOn_succ, unfoldStep, constTermAtStringMap_movedDatum,
+    ← integral_mul_const]
+  refine (h_mean _ _ _ _ _ _ (isEquivariant_unfoldStageOn ϑ t φ ξ y (2 * i) hi.le)).trans ?_
+  simp [hψ, hv, v, z, sourceFn_inclX, integral_const_mul]
+
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
 set_option synthInstance.maxSize 512 in
 seal Finset.univ in
@@ -841,23 +964,48 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
   -- datum (`hv`), and such an integral against the coefficient `l` is a coefficient `l''` of the
   -- double lift (`hl''`).
   let z := doubleBesselMeanFactor (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
-  have h_mean := R.doubleBesselMeanFactor_spec
   let v := doubleLiftRealFactor ξ i hi R gₐ x
-  have hv := zeroTerm_eq_integrated ξ i hi R gₐ hgₐ hR x
   have lift (j : ℕ) : IsThetaLift D.columnCount (D.lastEntry j) (D.lastEntry (j + 1))
       (fun ϑ : D.TameChar ↦ rankTwist (D.chainChar ϑ (j + 1)))
       fun ϑ : D.TameChar ↦ (D.liftKernel ϑ j).lift :=
     isThetaLift_thetaKernel (by simp)
   choose l'' hl'' using
     integral_theta_tripleWeil_eq_lift_comp (lift (2 * i)) (lift (2 * i + 1)) (z • v) l
-  refine ⟨l'', fun ϑ t φ y ψ hψ g ↦ ?_⟩
-  refine .trans ?_ (hl'' ϑ (evaluatedDatum ϑ y i) ψ (R.embX g))
-  -- Write the two steps as an iterated integral of a product of two constant terms and apply
-  -- `h_mean`.
-  simp only [unfoldStage, unfoldStageOn_succ, unfoldStep, constTermAtStringMap_movedDatum,
-    ← integral_mul_const]
-  refine (h_mean _ _ _ _ _ _ (isEquivariant_unfoldStageOn ϑ t φ ξ y (2 * i) hi.le)).trans ?_
-  simp [hψ, hv, v, z, sourceFn_inclX, integral_const_mul]
+  exact ⟨l'', fun ϑ t φ y ψ hψ g ↦
+    (unfoldStage_eq_doubleIntegral_of_sourceFn ξ i hi R gₐ hgₐ hR x l ϑ t φ y ψ hψ g).trans
+      (hl'' ϑ (evaluatedDatum ϑ y i) ψ (R.embX g))⟩
+
+set_option synthInstance.maxSize 512 in
+seal Finset.univ in
+/-- The even unfolding step vanishes for a source form annihilated by the pair of lifts.
+Rewritten from `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn`. -/
+private lemma unfoldStage_eq_zero_of_liftInPairs_eq_zero (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
+    (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
+    {X q : Type} {s : ℕ} [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
+    {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
+    (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
+      Y)
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (hgₐ : R.splitting.IsAdapted gₐ 1)
+    (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2)))
+    (l : (WeylIndex (D.X (2 * i)) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
+    (ϑ : D.TameChar) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
+    (y : ∀ k : ℕ, Gf D.E (D.Y k))
+    (ψ : AlgForm (E := D.E) (D.X (2 * i)) D.columnCount (D.lastEntry (2 * i)))
+    (hψ : unfoldStageOn ϑ t φ ξ y (2 * i) hi.le = (D.gradingY (2 * i) hi.le).sourceFn l ψ)
+    (g : New.G D.E (1 : X → ℤˣ))
+    (h_zero : liftInPairs (fun j : ℕ ↦ (D.liftKernel ϑ j).lift) i (evaluatedDatum ϑ y i) ψ = 0) :
+    unfoldStage ϑ t φ ξ y (2 * i + 1) hi Y (Y.inclX g * (x, y (2 * i + 2))) = 0 := by
+  let z := doubleBesselMeanFactor (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
+  let v := doubleLiftRealFactor ξ i hi R gₐ x
+  have lift (j : ℕ) : IsThetaLift D.columnCount (D.lastEntry j) (D.lastEntry (j + 1))
+      (fun ϑ : D.TameChar ↦ rankTwist (D.chainChar ϑ (j + 1)))
+      fun ϑ : D.TameChar ↦ (D.liftKernel ϑ j).lift :=
+    isThetaLift_thetaKernel (by simp)
+  exact (unfoldStage_eq_doubleIntegral_of_sourceFn ξ i hi R gₐ hgₐ hR x l ϑ t φ y ψ hψ g).trans
+    (integral_theta_tripleWeil_eq_zero_of_lift_comp_eq_zero
+      (lift (2 * i)) (lift (2 * i + 1)) (z • v) l ϑ (evaluatedDatum ϑ y i) ψ (R.embX g) h_zero)
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
 set_option synthInstance.maxSize 512 in
@@ -1096,18 +1244,28 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
   -- Take `(a, x)` as the outer variable: the function is a coefficient of a chain of lifts of `φ`.
   let y' : ∀ k : ℕ, Gf D.E (D.Y k) := update y (2 * j + 1 + 1) x
   let ξ' : ∀ k : ℕ, GInf D.E (D.signsY k) := update ξ (2 * j + 1 + 1) a
-  choose l hl using exists_unfoldStageOn_even_eq_sourceFn t ξ' (j + 1) hj
   have h_succ : unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj γ =
       unfoldStage ϑ t φ ξ' y' (2 * j + 1) (by omega) (D.gradingY _ hj) (γ.1 * (a, x)) := by
     simp only [unfoldStageOn_succ, ξ', y', update_self]
-  have value : unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY _ hj) (γ.1 * (a, x)) =
-      (D.gradingY _ hj).sourceFn l
-        (doubleLiftChain (D.liftKernel ϑ) (evaluatedDatum ϑ y') (j + 1) φ.1) γ := by
-    rw [← unfoldStage_update ϑ t φ ξ y a x _ _ (Nat.lt_add_one _), ← h_succ]
-    exact congrFun (hl ϑ φ y') γ
-  -- `ω(1, z_w)`, acting on the last lift alone, fixes the data, so the chain annihilates `φ`.
+  rw [← unfoldStage_update ϑ t φ ξ y a x _ _ (Nat.lt_add_one _), ← h_succ]
   have h_fix := map_evaluatedDatum_of_conj_mem ϑ y' j hj (by simpa only [y', update_self] using hx)
-  rw [value, D.doubleLiftChain_eq_zero_of_ramified ϑ w j.lt_succ_self h_fix hφ]
+  have h_zero := D.doubleLiftChain_eq_zero_of_ramified ϑ w j.lt_succ_self h_fix hφ
+  obtain ⟨l, hl⟩ := exists_unfoldStageOn_even_eq_sourceFn t ξ' j (by omega)
+  have h_mid : j < D.ϱ := by omega
+  have h_levi (g : New.G D.E (1 : D.X (2 * j + 2) → ℤˣ)) :
+      unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj
+        ⟨(D.gradingY _ hj).inclX g, (D.gradingY _ hj).inclX_mem_besselGroup g⟩ = 0 := by
+    rw [unfoldStageOn_succ]
+    exact unfoldStage_eq_zero_of_liftInPairs_eq_zero ξ' j (by omega)
+      (D.middlePairData j h_mid) (D.middlePairPoint j h_mid)
+      (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) (dite_eq_left h_mid)
+      (ξ' (2 * j + 2)) l ϑ t φ y' _ (hl ϑ φ y') g h_zero
+  have h_equiv := isEquivariant_unfoldStageOn ϑ t φ ξ' y' _ hj
+  have h_fn := h_equiv.eq_sourceFn (t := 0)
+    (φ := (0 : AlgForm (E := D.E) (D.X (2 * j + 1 + 1)) D.columnCount (D.lastEntry (2 * j + 1 + 1))))
+    ⟨D.ϱ - (j + 1), by omega⟩
+    (fun g ↦ (h_levi g).trans (by simp [algFormCoeff_apply]))
+  rw [h_fn]
   simp [sourceFn, algFormCoeff_apply]
 
 /-- For consecutive gradings `D.gradingY k` and `D.gradingY (k + 1)`, the finite string map

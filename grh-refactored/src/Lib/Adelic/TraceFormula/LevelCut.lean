@@ -5,6 +5,7 @@ public import Lib.Adelic.TraceFormula.LineDeterminant
 public import Lib.Adelic.TraceFormula.LineStabiliser
 public import Lib.Adelic.TraceFormula.OffPlace
 public import Lib.Weil.Unramified.SplitHecke
+public import Lib.Adelic.Unitary.SphericalVectors
 
 /-!
 # Passage to the stabiliser of a line at an auxiliary place

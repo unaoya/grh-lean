@@ -402,7 +402,17 @@ lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.IsAdmissible] {c
       ∃ γ : ↥(S.termsOfLink Λ ∩ S.termsOver c s c'), S.amplitude .cut c c' γ.1 ≠ 0 := by
     by_contra! h_zero
     exact h_sum_ne (by simp [amplitudeSum, h_zero])
-  obtain ⟨u₀, hu₀, u₀', hu₀', p₀, σ, hσ, rfl⟩ := exists_big_cell_decomp (h_minors _ hγ₀)
+  let δ₀ := bigCellMinorUnits γ₀ (h_minors _ hγ₀)
+  let f₀ := bigCellFactors γ₀ δ₀ (Fin.last 𝔰.ϱ)
+  let u₀ := f₀.1
+  let u₀' := f₀.2.1
+  let p₀ := bigCellPivot δ₀
+  let σ := f₀.2.2
+  obtain ⟨hu₀, hu₀', hσ, h_decomp₀⟩ := bigCellFactors_spec (h_minors γ₀ hγ₀)
+  change γ₀ = u₀⁻¹ * (weylElem 𝔰.ϱ p₀ * σ) * u₀' at h_decomp₀
+  have hγ₀' := hγ₀
+  change S.amplitude .cut c c' γ₀ ≠ 0 at h_amp₀
+  rw [h_decomp₀] at hΛ h_disc₀ hγ₀' h_amp₀
   have h_link : Λ = link (weylElem 𝔰.ϱ 1 * σ) := by
     rw [← hΛ, link_inv_mul_mul_of_mem_besselU hu₀ hu₀', link_weylElem_mul_eq_iff hσ hσ]
   -- With θ the last diagonal entry of `S.frameProducts σ`, the number θ θ̄ - N² is a factor of
@@ -425,10 +435,20 @@ lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.IsAdmissible] {c
   have hδ_onto (γ : S.G E) (hγ : γ ∈ S.termsOfLink Λ ∩ S.termsOver c s c')
       (h_amp : S.amplitude .cut c c' γ ≠ 0) : γ ∈ range δ := by
     obtain ⟨⟨-, hγ_link⟩, hγ_over⟩ := hγ
-    obtain ⟨u, hu, u', hu', p, τ, hτ, rfl⟩ := exists_big_cell_decomp (h_minors γ hγ_over)
-    obtain rfl : τ = σ := (link_weylElem_mul_eq_iff hτ hσ).1
+    let δγ := bigCellMinorUnits γ (h_minors γ hγ_over)
+    let f := bigCellFactors γ δγ (Fin.last 𝔰.ϱ)
+    let u := f.1
+    let u' := f.2.1
+    let p := bigCellPivot δγ
+    let τ := f.2.2
+    obtain ⟨hu, hu', hτ, h_decomp⟩ := bigCellFactors_spec (h_minors γ hγ_over)
+    change γ = u⁻¹ * (weylElem 𝔰.ϱ p * τ) * u' at h_decomp
+    have hγ_over' := hγ_over
+    rw [h_decomp] at hγ_link hγ_over' h_amp ⊢
+    have h_same : τ = σ := (link_weylElem_mul_eq_iff hτ hσ).1
       ((link_inv_mul_mul_of_mem_besselU hu hu').symm.trans (hγ_link.trans h_link))
-    obtain ⟨hp, -⟩ := head_and_last_mem_entrySet (t := t) hσ rfl hu hu' hγ_over h_amp
+    rw [h_same] at hγ_over' h_amp ⊢
+    obtain ⟨hp, -⟩ := head_and_last_mem_entrySet (t := t) hσ rfl hu hu' hγ_over' h_amp
     refine ⟨(fun a ↦ ⟨p a, hp a⟩, ⟨u, hu⟩⁻¹, ⟨u', hu'⟩⁻¹), ?_⟩
     simp [δ, ← weylElem_padTuple]
   have h_sum : HasSum (a ∘ δ) (S.amplitudeSum .cut (S.termsOfLink Λ) c s c') := by
@@ -436,10 +456,10 @@ lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.IsAdmissible] {c
       indicator_apply_eq_zero.2 fun h ↦ not_not.1 (mt (hδ_onto γ h) hγ)
     rw [Injective.hasSum_iff (g := δ) (injective_bigCellTerm hσ t) h_zero]
     exact hasSum_subtype_iff_indicator.1 (summable_amplitude _ c s c').hasSum
-  obtain ⟨h_head₀, ht⟩ := head_and_last_mem_entrySet (t := t) hσ rfl hu₀ hu₀' hγ₀ h_amp₀
+  obtain ⟨h_head₀, ht⟩ := head_and_last_mem_entrySet (t := t) hσ rfl hu₀ hu₀' hγ₀' h_amp₀
   have h_off : S.IsIntegralOff T (S.translateByClassReps c c' σ) :=
-    (isIntegralOff_of_mem_termsOver hu₀ hu₀' hσ (fun a ↦ (h_entry_units _ (h_head₀ a)).2) hγ₀).2
-  obtain ⟨k, hk, -⟩ := hγ₀
+    (isIntegralOff_of_mem_termsOver hu₀ hu₀' hσ (fun a ↦ (h_entry_units _ (h_head₀ a)).2) hγ₀').2
+  obtain ⟨k, hk, -⟩ := hγ₀'
   refine ⟨t, σ, k,
     { mem_floorGroup := hσ, frameProducts_top_top := rfl,
       sq_lt_norm_sq := hθ_gt, reduction_eq := hk,
@@ -731,6 +751,12 @@ lemma IsFillingData.mem_termsOver_iff [hF : S.IsFillingData T F]
         (inv_mem (mem_latticeStabilizer_iff.1 k.2).2)).1 (P.unitaryLevel_le_unitaryLevel_one h)⟩
     exact ⟨⟨_, h_int⟩, ((hF.reduction_eq_iff k ⟨_, h_int⟩).2 h).symm, rfl⟩
 
+/-- Lift the local coset using the finite adelic congruence approximation.
+Rewritten from `New.Filling.IsFillingData.exists_injective_mem_besselU_and_isIntegralOff`. -/
+noncomputable def IsFillingData.integralOffCosetRepresentative {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) (w : F.UnipotentCosets) : S.G E :=
+  classUnipotentApprox basis c ((S.integralOffLift_spec w.out.val).2.2.1 w.out.2)
+
 /-- Let `F` be a filling datum at `T` (`hF`): a large lattice datum on the completions at `T` whose
 modulus `F.levelUnit` is the component of `M = p₀p₁ = S.ideleM`. Let `M⁻¹` be integral off `T`
 (`hM_inv`). Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`, let 𝖴 = `besselU` be
@@ -739,30 +765,35 @@ the group of block upper unitriangular isometries, and put `K(M) = F.congruenceS
 `T`, matches the cosets `u 𝖴_c(M)` of the points `u` of 𝖴 over `E` whose translate is integral off
 `T` with the cosets of `𝖴 ∩ K(M)` in 𝖴 at `T`. This is stated by a list `r` of rational
 representatives, one for each coset at `T`.
-Rewritten using `integralOffLift`. -/
-lemma IsFillingData.exists_injective_mem_besselU_and_isIntegralOff [hF : S.IsFillingData T F]
-    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] (c : S.Classes) :
-    ∃ r : F.UnipotentCosets → S.G E,
-      Injective r ∧
-      (∀ w : F.UnipotentCosets, r w ∈ besselU) ∧
-      (∀ w : F.UnipotentCosets, S.IsIntegralOff T (S.translateByClassReps c c (r w))) ∧
-      (∀ w : F.UnipotentCosets,
-        w.out.val⁻¹ * S.toPlaces T (S.translateByClassReps c c (r w)) ∈ F.congruenceSubgroup) ∧
-      ∀ u ∈ besselU, S.IsIntegralOff T (S.translateByClassReps c c u) →
-        ∃! v : S.classUnipotent c, u * v.val⁻¹ ∈ range r := by
+Rewritten from `New.Filling.IsFillingData.exists_injective_mem_besselU_and_isIntegralOff`. -/
+lemma IsFillingData.integralOffCosetRepresentative_spec [hF : S.IsFillingData T F]
+    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) :
+    let r := IsFillingData.integralOffCosetRepresentative basis c (F := F)
+    Injective r ∧
+    (∀ w : F.UnipotentCosets, r w ∈ besselU) ∧
+    (∀ w : F.UnipotentCosets, S.IsIntegralOff T (S.translateByClassReps c c (r w))) ∧
+    (∀ w : F.UnipotentCosets,
+      w.out.val⁻¹ * S.toPlaces T (S.translateByClassReps c c (r w)) ∈ F.congruenceSubgroup) ∧
+    ∀ u ∈ besselU, S.IsIntegralOff T (S.translateByClassReps c c u) →
+      ∃! v : S.classUnipotent c, u * v.val⁻¹ ∈ range r := by
+  intro r
   let pos (u : S.G E) : S.GFin := S.translateByClassReps c c u
-  -- Lift a point at `T` by `1` off `T`, and approximate the lift by a rational point.
-  have h_dense (w : F.UnipotentCosets) : ∃ u ∈ besselU,
-      S.IsIntegralOff T (pos u) ∧ w.out.val⁻¹ * S.toPlaces T (pos u) ∈ F.congruenceSubgroup := by
+  have h_rep (w : F.UnipotentCosets) : r w ∈ besselU ∧
+      S.IsIntegralOff T (pos (r w)) ∧
+      w.out.val⁻¹ * S.toPlaces T (pos (r w)) ∈ F.congruenceSubgroup := by
     have spec := S.integralOffLift_spec w.out.val
     dsimp only at spec
     set x := S.integralOffLift w.out.val
     obtain ⟨hx, hx_off, hx_unip, -⟩ := spec
-    obtain ⟨u, hu, hux, -⟩ := exists_rat_approx_unipotentChar_eq c (hx_unip w.out.2)
+    obtain ⟨hu, hux, -⟩ := classUnipotentApprox_spec basis c (hx_unip w.out.2)
+    change x⁻¹ * pos (r w) ∈ S.principalLevel at hux
     obtain ⟨h_off, h_level⟩ := hF.mem_principalLevel_iff.1 hux
-    exact ⟨u, hu, (mul_mem_cancel_left (inv_mem hx_off)).1 h_off, by simpa [hx] using h_level⟩
-  choose r hr r_off r_level using h_dense
-  refine ⟨r, fun w w' h ↦ PlaceData.unipotentCosets_eq_of_inv_mul_mem ?_, hr, r_off, r_level,
+    exact ⟨hu, (mul_mem_cancel_left (inv_mem hx_off)).1 h_off, by simpa [hx] using h_level⟩
+  have hr (w : F.UnipotentCosets) := (h_rep w).1
+  have r_off (w : F.UnipotentCosets) := (h_rep w).2.1
+  have r_level (w : F.UnipotentCosets) := (h_rep w).2.2
+  refine ⟨fun w w' h ↦ PlaceData.unipotentCosets_eq_of_inv_mul_mem ?_, hr, r_off, r_level,
     fun u hu h_off ↦ ?_⟩
   · simpa [h] using mul_mem (r_level w) (inv_mem (r_level w'))
   -- The point `u` lies in `r w 𝖴_c(M)` exactly when `w` is the coset of its translate at `T`.
@@ -863,10 +894,11 @@ theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingDat
           (S.ratToInf (weylElem 𝔰.ϱ p * σ)) := by
   classical
   set γ : S.G E := weylElem 𝔰.ϱ p * σ
-  obtain ⟨r, r_inj, hr, r_off, r_level, r_rep⟩ :=
-    hF.exists_injective_mem_besselU_and_isIntegralOff c
-  obtain ⟨r', r'_inj, hr', r'_off, r'_level, r'_rep⟩ :=
-    hF.exists_injective_mem_besselU_and_isIntegralOff c'
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  let r := IsFillingData.integralOffCosetRepresentative basis c (F := F)
+  let r' := IsFillingData.integralOffCosetRepresentative basis c' (F := F)
+  obtain ⟨r_inj, hr, r_off, r_level, r_rep⟩ := hF.integralOffCosetRepresentative_spec basis c
+  obtain ⟨r'_inj, hr', r'_off, r'_level, r'_rep⟩ := hF.integralOffCosetRepresentative_spec basis c'
   -- In a term `u⁻¹ γ u'` over `(c, k̄, c')`, `u` and `u'` have translates integral off `T`.
   have h_int (u : S.G E) (hu : u ∈ besselU) (u' : S.G E) (hu' : u' ∈ besselU)
       (h_over : u⁻¹ * γ * u' ∈ S.termsOver c (S.reduction k) c') :
@@ -893,8 +925,10 @@ theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingDat
     have h_conj : s⁻¹ * (w.out.val⁻¹ * S.toPlaces T (S.translateByClassReps c c (r w))) * s⁻¹⁻¹ ∈
         F.congruenceSubgroup :=
       conj_mem_unitaryLevel (inv_mem (mem_latticeStabilizer_iff.1 k.2).2) (r_level w)
+    have h_right : w'.out.val⁻¹ * S.toPlaces T (S.translateByClassReps c' c' (r' w')) ∈
+        F.congruenceSubgroup := r'_level w'
     rw [hF.mem_termsOver_iff k h_term, ← mul_mem_cancel_left h_conj,
-      ← mul_mem_cancel_right (inv_mem (r'_level w')), translateByClassReps_inv_mul_mul]
+      ← mul_mem_cancel_right (inv_mem h_right), translateByClassReps_inv_mul_mul]
     simp [x, s, mul_assoc]
   -- Phases: the factor of a pair is the term of the Kloosterman sum.
   have h_phase {d : S.Classes} {u : S.G E} {w : F.UnipotentCosets} (hu : u ∈ besselU)

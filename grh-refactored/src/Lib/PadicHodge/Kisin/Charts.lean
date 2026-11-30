@@ -23,7 +23,7 @@ proves that Frobenius preserves `S` and proves Weierstrass division by `φ^n E`.
 
 ## Main definitions and results
 
-* `New.Lift.Chart.φ`: Frobenius preserves `S`. `New.Lift.Chart.weierstrass_division`: division by
+* `New.Lift.Chart.φ`: Frobenius preserves `S`. `New.Lift.Chart.weierstrassRemainder`: division by
   `φ^n E`.
 * `New.Lift.thetaPhiInv`: the map `θ ∘ φ^{-n}` to the integers of `ℂ_p`. Modulo `p` it is the `n`-th
   component of the reduction modulo `p` (`New.Lift.mk_thetaPhiInv_eq_coeff`), and its kernel is
@@ -603,49 +603,97 @@ lemma smul_theta_of_fixesThetaZ {g : Gp p} (h : c.FixesThetaZ g) (s : c.S) :
 
 open Polynomial hiding C X
 
-/-- Weierstrass division by φ^n E. Let S be the image in A_inf of the chart's map Λ⟦X⟧ → A_inf
-(Λ = `WittFq c.f`), z = `c.z` the image of X, E ∈ S the image of X^e A + p, and φ the Frobenius of
-S. For s in S and N = p^n e, there is a unique polynomial r over Λ of degree < N (an element of
-`(WittFq c.f)[X]_N`) with φ^n E dividing s − r(z) in S. -/
-lemma weierstrass_division (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
-    ∃! r : (WittFq c.f)[X]_N, c.frobE n ∣ s - r.val.aeval c.z := by
-  -- Transport along `c.seriesEquiv` to power series over `WittFq c.f` and divide by the series `G`
-  -- that corresponds to `φ^n E`.
-  let G : (WittFq c.f)⟦X⟧ := c.seriesEquiv.symm (c.frobE n)
+/-- The coefficient Witt ring is complete for its maximal ideal.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+lemma weierstrassCoeffComplete : IsAdicComplete (maximalIdeal (WittFq c.f)) (WittFq c.f) := by
+  rw [(irreducible p).maximalIdeal_eq]
+  infer_instance
+
+/-- The power series corresponding to the divisor has nonzero reduction of the indicated order.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+lemma weierstrassDivisor_spec (n : ℕ) :
+    let G := c.seriesEquiv.symm (c.frobE n)
+    G.map (residue _) ≠ 0 ∧ (G.map (residue _)).order.toNat = p ^ n * c.e := by
+  intro G
   have hp : (p : (ResidueField (WittFq c.f))⟦X⟧) = 0 := by
     simpa using congrArg C
       ((residue_eq_zero_iff (p : WittFq c.f)).mpr (irreducible p).not_isUnit)
-  -- `φ^n E = z ^ N * φ^n A + p`, with `A` the unit series of the chart. Here and below the power
-  -- `c.φ ^ n` is kept as a ring map (`-RingHom.coe_pow`), so that `phi_pow_z`, `IsUnit.map` apply.
-  have h_frobE : c.frobE n = c.z ^ N * (c.φ ^ n) (c.seriesEquiv c.unitSeries) + p := by
-    simp [frobE, phi_pow_z, ← pow_mul, hN, -RingHom.coe_pow]
-  -- Modulo `p` the series `G` is `X ^ N` times a unit, so its order is `N`.
-  obtain ⟨hG, rfl⟩ : G.map (residue _) ≠ 0 ∧ (G.map (residue _)).order.toNat = N := by
-    simp [G, h_frobE, order_mul, hp, order_zero_of_isUnit, IsUnit.ne_zero, IsUnit.map,
-      -RingHom.coe_pow]
-  have h_iff (r : (WittFq c.f)[X]) :
-      c.frobE n ∣ s - r.aeval c.z ↔ ∃ q : (WittFq c.f)⟦X⟧, c.seriesEquiv.symm s = G * q + r := by
-    simp [G, ← map_dvd_iff c.seriesEquiv.symm, seriesEquiv_symm_sub, -map_sub,
-      ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add,
-      aeval_def X, eval₂_C_X_eq_coe]
-  -- `WittFq c.f` is complete for its maximal ideal `(p)`, so Weierstrass division applies.
-  have h_complete : IsAdicComplete (maximalIdeal (WittFq c.f)) (WittFq c.f) := by
-    rw [(irreducible p).maximalIdeal_eq]
-    infer_instance
-  obtain ⟨q, r, H⟩ := exists_isWeierstrassDivision (c.seriesEquiv.symm s) hG
-  -- The remainder `r` works, and any other remainder is a second Weierstrass division.
-  refine ⟨⟨r, mem_degreeLT.mpr H.degree_lt⟩, (h_iff r).mpr ⟨q, H.eq_mul_add⟩, fun r' hr' ↦ ?_⟩
-  obtain ⟨q', hq'⟩ := (h_iff r'.val).mp hr'
-  obtain ⟨-, hr_eq⟩ : q = q' ∧ r = r'.val := H.elim hG ⟨mem_degreeLT.mp r'.property, hq'⟩
-  exact Subtype.ext hr_eq.symm
+  have h_frobE : c.frobE n = c.z ^ (p ^ n * c.e) * (c.φ ^ n) (c.seriesEquiv c.unitSeries) + p := by
+    simp [frobE, phi_pow_z, ← pow_mul, -RingHom.coe_pow]
+  simp [G, h_frobE, order_mul, hp, order_zero_of_isUnit, IsUnit.ne_zero, IsUnit.map, -RingHom.coe_pow]
 
-/-- Every `s` in `S` is congruent modulo `φ^n E` to a combination of `1, z, …, z ^ (N - 1)` with
-coefficients in `Λ`, where `N = p ^ n * e`. -/
-lemma exists_dvd_sub_sum_z_pow (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
-    ∃ w : Fin N → WittFq c.f, c.frobE n ∣ s - ∑ i : Fin N, w i • c.z ^ i.val := by
-  -- `w` lists the coefficients of the remainder of the Weierstrass division.
-  simpa [(degreeLT.basis (WittFq c.f) N).equivFun.exists_congr_left] using
-    (c.weierstrass_division n hN s).exists
+/-- The quotient of the Weierstrass division by `c.frobE n`, read back in the chart.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+noncomputable def weierstrassQuotient (n : ℕ) (s : c.S) : c.S :=
+  letI := c.weierstrassCoeffComplete
+  c.seriesEquiv ((c.seriesEquiv.symm s) /ʷ (c.seriesEquiv.symm (c.frobE n)))
+
+/-- The remainder of the Weierstrass division by `c.frobE n`.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+noncomputable def weierstrassRemainder (n : ℕ) (s : c.S) : (WittFq c.f)[X] :=
+  letI := c.weierstrassCoeffComplete
+  (c.seriesEquiv.symm s) %ʷ (c.seriesEquiv.symm (c.frobE n))
+
+/-- The remainder has degree below `p ^ n * c.e` and the quotient and remainder reconstruct `s`.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+lemma weierstrass_spec (n : ℕ) (s : c.S) :
+    (c.weierstrassRemainder n s).degree < (p ^ n * c.e : ℕ) ∧
+      s = c.frobE n * c.weierstrassQuotient n s + (c.weierstrassRemainder n s).aeval c.z := by
+  let h_complete := c.weierstrassCoeffComplete
+  let G := c.seriesEquiv.symm (c.frobE n)
+  obtain ⟨hG, h_order⟩ := c.weierstrassDivisor_spec n
+  have H := isWeierstrassDivision_weierstrassDiv_weierstrassMod (c.seriesEquiv.symm s) hG
+  have h_degree : (c.weierstrassRemainder n s).degree < (G.map (residue _)).order.toNat :=
+    H.degree_lt
+  have h_order' : (G.map (residue _)).order.toNat = p ^ n * c.e := h_order
+  rw [h_order'] at h_degree
+  refine ⟨h_degree, ?_⟩
+  apply c.seriesEquiv.symm.injective
+  simpa [weierstrassQuotient, weierstrassRemainder, ← aeval_algHom_apply, aeval_def X,
+    eval₂_C_X_eq_coe] using H.eq_mul_add
+
+/-- A polynomial of the required degree congruent to `s` is its Weierstrass remainder.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+lemma eq_weierstrassRemainder_of_dvd (n : ℕ) (s : c.S) {r : (WittFq c.f)[X]}
+    (h_degree : r.degree < (p ^ n * c.e : ℕ)) (h_dvd : c.frobE n ∣ s - r.aeval c.z) :
+    r = c.weierstrassRemainder n s := by
+  let h_complete := c.weierstrassCoeffComplete
+  let G := c.seriesEquiv.symm (c.frobE n)
+  obtain ⟨hG, h_order⟩ := c.weierstrassDivisor_spec n
+  have h_order' : (G.map (residue _)).order.toNat = p ^ n * c.e := h_order
+  have h_degree' : r.degree < (G.map (residue _)).order.toNat := by
+    rw [h_order']
+    exact h_degree
+  obtain ⟨q, hq⟩ : ∃ q : (WittFq c.f)⟦X⟧, c.seriesEquiv.symm s = G * q + r := by
+    simpa [G, ← map_dvd_iff c.seriesEquiv.symm, seriesEquiv_symm_sub, -map_sub,
+      ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add, aeval_def X, eval₂_C_X_eq_coe] using h_dvd
+  exact (IsWeierstrassDivision.unique hG ⟨h_degree', hq⟩).2
+
+/-- Multiplication by a coefficient commutes with taking the remainder.
+Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+lemma weierstrassRemainder_smul (n : ℕ) (a : WittFq c.f) (s : c.S) :
+    c.weierstrassRemainder n (a • s) = a • c.weierstrassRemainder n s := by
+  let h_complete := c.weierstrassCoeffComplete
+  simp [weierstrassRemainder]
+
+/-- The remainder evaluated in the chart is the sum of its coefficients times powers of `c.z`.
+Rewritten from `New.Lift.Chart.exists_dvd_sub_sum_z_pow`. -/
+lemma aeval_weierstrassRemainder (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
+    (c.weierstrassRemainder n s).aeval c.z =
+      ∑ i : Fin N, (c.weierstrassRemainder n s).coeff i • c.z ^ i.val := by
+  let R : (WittFq c.f)[X]_N :=
+    ⟨c.weierstrassRemainder n s, mem_degreeLT.mpr (hN ▸ (c.weierstrass_spec n s).1)⟩
+  have h_expand := (degreeLT.basis (WittFq c.f) N).sum_repr R
+  simpa [R] using
+    (congrArg (fun P : (WittFq c.f)[X]_N ↦ (P : (WittFq c.f)[X]).aeval c.z) h_expand).symm
+
+/-- Reducing modulo `c.frobE n` leaves the finite sum of coefficients of the remainder.
+Rewritten from `New.Lift.Chart.exists_dvd_sub_sum_z_pow`. -/
+lemma sub_sum_weierstrassRemainder (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
+    s - ∑ i : Fin N, (c.weierstrassRemainder n s).coeff i • c.z ^ i.val =
+      c.frobE n * c.weierstrassQuotient n s := by
+  rw [← c.aeval_weierstrassRemainder n hN s, sub_eq_iff_eq_add]
+  exact (c.weierstrass_spec n s).2
 
 end Chart
 
@@ -776,9 +824,9 @@ lemma mem_of_fixed_thetaPhiInvS {K : Subalgebra ℚ_[p] ℂ_[p]} {y : PadicAlgCl
     Fintype.linearCombination _ fun i ↦ c.z ^ i.val
   have h_rem (t : c.S) :
       ∃ w : Fin (p ^ n * c.e) → WittFq c.f, c.thetaPhiInvS n (poly w) = c.thetaPhiInvS n t := by
-    obtain ⟨w, hw⟩ : ∃ w : Fin (p ^ n * c.e) → WittFq c.f,
-        c.frobE n ∣ t - ∑ i : Fin (p ^ n * c.e), w i • c.z ^ i.val :=
-      c.exists_dvd_sub_sum_z_pow n rfl t
+    let w (i : Fin (p ^ n * c.e)) := (c.weierstrassRemainder n t).coeff i
+    have hw : c.frobE n ∣ t - ∑ i : Fin (p ^ n * c.e), w i • c.z ^ i.val :=
+      ⟨c.weierstrassQuotient n t, c.sub_sum_weierstrassRemainder n rfl t⟩
     have h_ker : thetaPhiInv n (t.val - (poly w).val) = 0 :=
       frobE_dvd_iff.mp (c.dvd_iff_coe_dvd.mp hw)
     have h_eq : thetaPhiInv n t.val = thetaPhiInv n (poly w).val := (sub_mem_ker_iff _).mp h_ker

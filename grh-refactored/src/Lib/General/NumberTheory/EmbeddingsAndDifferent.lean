@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
+public import Lib.General.NumberTheory.CMRootsOfUnity
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 
 /-!
@@ -26,7 +26,7 @@ trace, the norm, the different and the discriminant.
   `New.HasPrimitiveRoot5040` the relative different is trivial and |disc E| = (disc E⁺)².
 * `New.volÔ_eq`: the mass `New.volÔ` of the integral finite adeles in terms of the root
   discriminant.
-* `New.exists_mixedEquiv_maximalRealSubfield`: the Minkowski space of E⁺ as real functions on the
+* `New.mixedEquivMaximalRealSubfield`: the Minkowski space of E⁺ as real functions on the
   infinite places of `E`.
 * `New.Variety.prod_embeddings_eq_prod_pairs`: a product over the complex embeddings of a totally
   complex field, grouped into conjugate pairs.
@@ -244,22 +244,6 @@ lemma mixedEquivMaximalRealSubfield_spec {E : Type*} [Field E] [CMType E]
       rw [h_below v, embedding_mk_eq_of_isReal (complexEmbedding_isReal φ)]
     change embedding_of_isReal (σ v).prop a = (φ a).re
     rw [← h_emb, ← embedding_of_isReal_apply (σ v).prop, Complex.ofReal_re]
-
-open scoped Classical in
-/-- Let `E` be a CM field with a chosen complex embedding `Φ v` at each infinite place `v`. There is
-a measure-preserving real-linear isomorphism from the Minkowski space of the maximal real subfield
-E⁺ to the real functions on the infinite places of `E` that sends the image of `a ∈ E⁺` to
-`v ↦ Re (Φ v a)`.
-HANDOFF: use `mixedEquivMaximalRealSubfield` with a specified equivalence of places. -/
-lemma exists_mixedEquiv_maximalRealSubfield {E : Type*} [Field E] [CMType E] :
-    ∃ e : mixedEmbedding.mixedSpace (maximalRealSubfield E) ≃ₗ[ℝ] InfinitePlace E → ℝ,
-      MeasurePreserving e ∧
-      ∀ a : maximalRealSubfield E,
-        e (mixedEmbedding (maximalRealSubfield E) a) =
-          fun v : InfinitePlace E ↦ (Φ v (a : E)).re := by
-  let σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal} :=
-    (equivInfinitePlace E).trans (Equiv.subtypeUnivEquiv isReal).symm
-  exact ⟨_, mixedEquivMaximalRealSubfield_spec σ (by simp [σ, ← comap_mk, mk_Φ])⟩
 
 end New
 

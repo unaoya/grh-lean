@@ -30,7 +30,7 @@ coordinates of the splitting in adelic form, the Levi and unipotent elements of 
   sums and choice of columns.
 * `New.Space.Splitting.levi`, `New.Space.Splitting.radicalElement`: Levi and unipotent elements;
   every `g` with `g k = k a` is a product of the two
-  (`New.Space.Splitting.exists_eq_radicalElement_mul_levi`), and the unipotent elements make up the
+  (`New.Space.Splitting.eq_frameRadical_mul_levi`), and the unipotent elements make up the
   unipotent radical (`New.Space.Splitting.exists_eq_radicalElement_iff`).
 * `New.Space.Splitting.IsAdapted`: elements of `G` adapted to a splitting and to `t` in `GL_p(𝔸)`;
   `New.Space.Splitting.adaptedPoint` constructs one from a sign-preserving index equivalence.
@@ -575,14 +575,28 @@ lemma lCoord_mul_adeleMatrix {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
     _ = a⁻¹.valᴴ * D.lCoord := by
       rw [g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix, lCoord, Matrix.mul_assoc]
 
+/-- The matrix of the inverse action on the isotropic frame.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+noncomputable def frameActionInverse (g : G E s) : Matrix p p (𝔸 E) :=
+  D.kCoord * g.adeleMatrix⁻¹ * D.kAdelic
+
+/-- The block extracted from the inverse adelic matrix is a left inverse on the frame.
+Rewritten from `New.Space.Splitting.ActsOnFrame.isUnit`. -/
+lemma frameActionInverse_mul (hk : D.ActsOnFrame g a) : D.frameActionInverse g * a = 1 := by
+  rw [frameActionInverse, Matrix.mul_assoc, ← hk, Matrix.mul_assoc]
+  simp [adeleMatrix, coord_mul_frame]
+
+/-- The action on the frame as a general linear element, with its inverse block displayed.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+noncomputable def frameActionGL (hk : D.ActsOnFrame g a) : GL p (𝔸 E) :=
+  ⟨a, D.frameActionInverse g, _root_.mul_eq_one_comm.1 (D.frameActionInverse_mul hk),
+    D.frameActionInverse_mul hk⟩
+
 /-- If an element `g` of `G E s` acts on the adelic frame `kAdelic` by a matrix `a`
-(`g k = k a`), then `a` is invertible. -/
-lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a := by
-  -- `kCoord g⁻¹ k` is a left inverse of `a`: `kCoord g⁻¹ k a = kCoord g⁻¹ g k = kCoord k = 1`.
-  have h_left_inv : D.kCoord * g.adeleMatrix⁻¹ * D.kAdelic * a = 1 := by
-    rw [Matrix.mul_assoc, ← hk, Matrix.mul_assoc]
-    simp [adeleMatrix, coord_mul_frame]
-  exact .of_mul_eq_one_right _ h_left_inv
+(`g k = k a`), then `a` is invertible.
+Rewritten using `frameActionGL` and `frameActionInverse`. -/
+lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a :=
+  ⟨D.frameActionGL hk, rfl⟩
 
 end
 
@@ -747,58 +761,108 @@ private lemma eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic {M N : Matrix n n 
   rw [← M.mul_one, ← N.mul_one, ← D.sum_frame_mul_coord_eq_one]
   simp only [Matrix.mul_add, ← Matrix.mul_assoc, h_k, h_i, h_l]
 
+/-- The middle diagonal block of a frame stabilizer in the splitting coordinates.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+def frameLeviBlock (g : G E s) : Matrix n₀ n₀ (𝔸 E) :=
+  D.iCoord * g.adeleMatrix * D.iAdelic
+
+/-- The column of the unipotent factor of a frame stabilizer.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+def frameRadicalColumn (g : G E s) (a : Matrix p p (𝔸 E)) : Matrix n₀ p (𝔸 E) :=
+  -(D.iCoord * g.adeleMatrix) * D.lAdelic * aᴴ
+
+/-- The central block of the unipotent factor of a frame stabilizer.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+def frameRadicalCenter (g : G E s) (a : Matrix p p (𝔸 E)) : Matrix p p (𝔸 E) :=
+  -toAdele (j : E) • (D.kCoord * g.adeleMatrix) * D.lAdelic * aᴴ
+
+omit [WeilData E] in
+private lemma frameStabilizerExpansion {t : GL p (𝔸 E)} (hk : D.ActsOnFrame g t.val) :
+    g.adeleMatrix = D.kAdelic * (D.kCoord * g.adeleMatrix) + D.iAdelic * (D.iCoord * g.adeleMatrix) +
+      D.lAdelic * (t.valᴴ⁻¹ * D.lCoord) := by
+  conv_lhs => rw [← g.adeleMatrix.one_mul, ← D.sum_frame_mul_coord_eq_one]
+  simp [D.lCoord_mul_adeleMatrix hk, Matrix.add_mul, Matrix.mul_assoc, conjTranspose_nonsing_inv]
+
+omit [WeilData E] in
+private lemma frameStabilizerMiddleGram {t : GL p (𝔸 E)} (hk : D.ActsOnFrame g t.val) :
+    let X := D.kCoord * g.adeleMatrix
+    let Y := D.iCoord * g.adeleMatrix
+    Yᴴ * (stdForm E s₀ * (Y * D.iAdelic)) =
+      stdForm E s * D.iAdelic - stdForm E s * (D.kAdelic * (t.val⁻¹ * (X * D.iAdelic))) := by
+  intro X Y
+  have hg : g.adeleMatrix = D.kAdelic * X + D.iAdelic * Y + D.lAdelic * (t.valᴴ⁻¹ * D.lCoord) :=
+    D.frameStabilizerExpansion hk
+  have h_pres := g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix
+  simpa [hg, ← eq_sub_iff_add_eq', Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add,
+    conjTranspose_nonsing_inv] using congrArg (· * D.iAdelic) h_pres
+
+omit [WeilData E] in
+/-- The middle block of a frame stabilizer preserves the form of the smaller space.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+lemma frameLeviBlock_gram (hk : D.ActsOnFrame g a) :
+    (D.frameLeviBlock g)ᴴ * stdForm E s₀ * D.frameLeviBlock g = stdForm E s₀ := by
+  have h_frame : D.ActsOnFrame g (D.frameActionGL hk).val := hk
+  let Y := D.iCoord * g.adeleMatrix
+  have h_form_i := D.frameStabilizerMiddleGram h_frame
+  change (Y * D.iAdelic)ᴴ * stdForm E s₀ * (Y * D.iAdelic) = stdForm E s₀
+  calc (Y * D.iAdelic)ᴴ * stdForm E s₀ * (Y * D.iAdelic)
+      = D.iAdelicᴴ * (Yᴴ * (stdForm E s₀ * (Y * D.iAdelic))) := by
+        rw [conjTranspose_mul]
+        simp only [Matrix.mul_assoc]
+    _ = stdForm E s₀ := by
+      rw [h_form_i]
+      simp [Matrix.mul_assoc, Matrix.mul_sub]
+
+/-- The Levi action on the smaller space, given by its adelic matrix block.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+def frameLeviElement (hk : D.ActsOnFrame g a) : G E s₀ :=
+  ofMatrix (D.frameLeviBlock g) (D.frameLeviBlock_gram hk)
+
+omit [WeilData E] in
+/-- The matrix of the smaller Levi action is the middle block.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+lemma adeleMatrix_frameLeviElement (hk : D.ActsOnFrame g a) :
+    (D.frameLeviElement hk).adeleMatrix = D.iCoord * (g.adeleMatrix * D.iAdelic) := by
+  rw [frameLeviElement, G.adeleMatrix_ofMatrix, frameLeviBlock, Matrix.mul_assoc]
+
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
-/-- Levi decomposition of the stabiliser of `range k`. Let `g` in `G` act on the adelic frame `k` by
-an adelic `p × p` matrix `a`, that is `g k = k a`. Then `g = radicalElement c b * levi (t, g₀)` for
-some parameters `c`, `b`, where `t` in `GL_p(𝔸)` has matrix `a` and `g₀` in `G(V₀)` has as matrix
-the `V₀`-block `iCoord * g * iAdelic` of `g`. -/
-lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
-    ∃ (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E)) (t : GL p (𝔸 E)) (g₀ : G E s₀),
-      g = D.radicalElement c b * D.levi (t, g₀) ∧
-      t.val = a ∧
-      g₀.adeleMatrix = D.iCoord * (g.adeleMatrix * D.iAdelic) := by
-  -- Expand `g` in the frames `k`, `i`, `l`; the relations saying that `g` preserves the form then
-  -- identify it with `radicalElement c b * levi (a, g₀)`.
-  obtain ⟨a, rfl⟩ : ∃ u : GL p (𝔸 E), u.val = a := hk.isUnit
-  obtain ⟨X, Y, hg⟩ : ∃ (X : Matrix p n (𝔸 E)) (Y : Matrix n₀ n (𝔸 E)),
-      g.adeleMatrix = D.kAdelic * X + D.iAdelic * Y + D.lAdelic * (a.valᴴ⁻¹ * D.lCoord) := by
-    refine ⟨D.kCoord * g.adeleMatrix, D.iCoord * g.adeleMatrix, ?_⟩
-    -- Resolve the identity; the `l`-component of `g` is known from `lCoord_mul_adeleMatrix`.
-    conv_lhs => rw [← g.adeleMatrix.one_mul, ← D.sum_frame_mul_coord_eq_one]
-    simp [D.lCoord_mul_adeleMatrix hk, Matrix.add_mul, Matrix.mul_assoc, conjTranspose_nonsing_inv]
-  -- `g` preserves the form; we use this on the columns `i` and `l`.
-  have h_pres : g.adeleMatrixᴴ * stdForm E s * g.adeleMatrix = stdForm E s :=
-    g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix
+/-- The stabilizer decomposes as the product of the explicit unipotent and Levi factors.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+lemma eq_frameRadical_mul_levi {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
+    g = D.radicalElement (D.frameRadicalColumn g a.val) (D.frameRadicalCenter g a.val) *
+      D.levi (a, D.frameLeviElement hk) := by
+  let X := D.kCoord * g.adeleMatrix
+  let Y := D.iCoord * g.adeleMatrix
+  have hg : g.adeleMatrix = D.kAdelic * X + D.iAdelic * Y + D.lAdelic * (a.valᴴ⁻¹ * D.lCoord) :=
+    D.frameStabilizerExpansion hk
+  have h_pres := g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix
   have h_form_i : Yᴴ * (stdForm E s₀ * (Y * D.iAdelic)) =
-      stdForm E s * D.iAdelic - stdForm E s * (D.kAdelic * (a.val⁻¹ * (X * D.iAdelic))) := by
-    simpa [hg, ← eq_sub_iff_add_eq', Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add,
-      conjTranspose_nonsing_inv] using congrArg (· * D.iAdelic) h_pres
+      stdForm E s * D.iAdelic - stdForm E s * (D.kAdelic * (a.val⁻¹ * (X * D.iAdelic))) :=
+    D.frameStabilizerMiddleGram hk
   have h_form_l : Xᴴ * a.valᴴ⁻¹ = stdForm E s * D.lAdelic -
       (stdForm E s * (D.kAdelic * (a.val⁻¹ * (X * D.lAdelic))) +
         Yᴴ * (stdForm E s₀ * (Y * D.lAdelic))) := by
     simpa [hg, ← eq_sub_iff_add_eq', Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add,
       conjTranspose_nonsing_inv] using congrArg (· * D.lAdelic) h_pres
-  let g₀ : G E s₀ :=
-    ofMatrix (Y * D.iAdelic) (by simp [h_form_i, Matrix.mul_assoc, Matrix.mul_sub])
-  refine ⟨-Y * D.lAdelic * a.valᴴ, -toAdele (j : E) • X * D.lAdelic * a.valᴴ, a, g₀,
-    ext_adeleMatrix ?_, rfl, ?_⟩
-  · -- Compare both sides on the frames `k`, `i` and `l`.
-    refine D.eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic ?_ ?_ ?_
-    · -- On `k` both act by `a`.
-      simp [hk, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
-    · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
-      simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
-        Matrix.mul_sub]
-      abel
-    · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.
-      simp [hg, g₀, h_form_l, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
-        Matrix.mul_sub, conjTranspose_nonsing_inv]
-      -- The coefficients of `k X l` and `k a lᴴ Yᴴ ε₀ Y l` agree as `j⁻¹ j = 1` and
-      -- `2⁻¹ + 2⁻¹ = 1`.
-      match_scalars <;> grind
-  · -- The matrix of `g₀` is the `V₀`-block of `g`.
-    simp [g₀, hg, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_add]
+  have hg₀ : (D.frameLeviElement hk).adeleMatrix = Y * D.iAdelic := by
+    rw [adeleMatrix_frameLeviElement, Matrix.mul_assoc]
+  change g = D.radicalElement (-Y * D.lAdelic * a.valᴴ)
+    (-toAdele (j : E) • X * D.lAdelic * a.valᴴ) * D.levi (a, D.frameLeviElement hk)
+  apply ext_adeleMatrix
+  refine D.eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic ?_ ?_ ?_
+  · -- On `k` both act by `a`.
+    simp [hk, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+  · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
+    simp [hg₀, hg, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
+      Matrix.mul_sub]
+    abel
+  · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.
+    simp [hg₀, hg, h_form_l, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
+      Matrix.mul_sub, conjTranspose_nonsing_inv]
+    -- The coefficients of `k X l` and `k a lᴴ Yᴴ ε₀ Y l` agree as `j⁻¹ j = 1` and
+    -- `2⁻¹ + 2⁻¹ = 1`.
+    match_scalars <;> grind
 
 /-- The unipotent radical of the stabiliser of `A = range k` consists of the `radicalElement c b`:
 an element `g` of the adelic unitary group of `V` is of this form exactly when it fixes the frame
@@ -812,10 +876,15 @@ lemma exists_eq_radicalElement_iff :
       simp [↓radicalElement_mul_iAdelic, Matrix.mul_add]⟩
   · -- In the Levi decomposition of `g` both components of the Levi factor are `1`.
     rintro ⟨hk, hi⟩
-    obtain ⟨c, b, t, g₀, hg, ht, hg₀⟩ := D.exists_eq_radicalElement_mul_levi hk
-    obtain rfl : t = 1 := Units.ext ht
-    obtain rfl : g₀ = 1 := ext_adeleMatrix (by rw [hg₀, hi, G.adeleMatrix_one])
-    exact ⟨c, b, by rw [hg, Prod.mk_one_one, map_one, mul_one]⟩
+    have hk' : D.ActsOnFrame g (1 : GL p (𝔸 E)).val := hk
+    let g₀ := D.frameLeviElement hk'
+    have hg := D.eq_frameRadical_mul_levi hk'
+    have hg₀ : g₀ = 1 := ext_adeleMatrix
+      ((D.adeleMatrix_frameLeviElement hk').trans (hi.trans G.adeleMatrix_one.symm))
+    change g = D.radicalElement (D.frameRadicalColumn g 1) (D.frameRadicalCenter g 1) *
+      D.levi (1, g₀) at hg
+    rw [hg₀, Prod.mk_one_one, map_one, mul_one] at hg
+    exact ⟨_, _, hg⟩
 
 /-! ### The law of the mixed model, and adapted points -/
 

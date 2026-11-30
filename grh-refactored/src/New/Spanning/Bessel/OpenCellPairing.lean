@@ -12,7 +12,7 @@ that `φ (z) W♭ (γ z) ⊗ W♭ (z)^*` vanishes outside boxes. The integral of
 the root of the product of the local bounds `New.pairingBoundSq`, plus the integral of `‖φ‖` times
 the norm of the difference between the uncut and cut kernels.
 
-The operator bounds of `New.BesselSystem.exists_isOpenCellBound` multiply over the places, and one
+The operator bounds of `New.BesselSystem.openCellBound_spec` multiply over the places, and one
 shift that is no worse than the mean gives the bound for `W`.
 
 Notions from other files:
@@ -36,7 +36,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.Bessel.FillingData` for related work.
+See `New.Spanning.Unfolding.FillingData` for related work.
 -/
 
 @[expose] public section
@@ -91,7 +91,7 @@ lemma integrableOn_smul_piKernel (X : ι → BesselSystem 𝔰 b f) (σ : FullOr
 product of their Bessel functions. Let the frame Gram matrix of each `γ v` have `0 < gramDiscReal`,
 and let some `y` have both `y v` and `(γ v)⁻¹ * y v` in `frameBox (ρ v)`, where `b ≤ ρ v`. Let `φ`
 be measurable, of modulus at most `1`, and left invariant under the fixer `besselFixer` of the frame
-at each place. There are a compact set `A` and a point `t` of the fixer such that the integral over
+at each place. For the product `A` of the local kernel domains there is a point `t` of the fixer such that the integral over
 `A` of `φ` times the kernel `piKernel X .full γ`, the matrix of `W (γ z) ⊗ W (z)^*`, both translated
 by `t`, has Hilbert–Schmidt norm at most the root of the product of the local bounds
 `pairingBoundSq` at the places; and `A` contains every `z` in the boxes for which the components `x`
@@ -102,18 +102,22 @@ lemma exists_isCompact_enorm_integral_piKernel_le (X : ι → BesselSystem 𝔰 
     (h_radius : ∀ v : ι, b ≤ ρ v) {φ : (ι → 𝔰.G₁) → ℂ} (hφ_meas : Measurable φ)
     (hφ_le : ∀ z : ι → 𝔰.G₁, ‖φ z‖ ≤ 1)
     (hφ_inv : ∀ s z : ι → 𝔰.G₁, (∀ v : ι, s v ∈ besselFixer) → φ (s * z) = φ z) :
-    ∃ (A : Set (ι → 𝔰.G₁)) (t : ι → 𝔰.G₁),
+    let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelDomain (openCellKernelScale (γ v) (ρ v))
+    ∃ t : ι → 𝔰.G₁,
       IsCompact A ∧
       (∀ v : ι, t v ∈ besselFixer) ∧
       (∀ z : ι → 𝔰.G₁, (∀ v : ι, z v ∈ frameBox (ρ v)) →
         (∀ v : ι, besselLength (γ v * t v * z v) ≤ ρ v) → z ∈ A) ∧
       ‖∫ z in A, φ (t * z) • piKernel X .full γ (t * z)‖ₑ ≤
         .ofReal √(∏ v : ι, pairingBoundSq (γ v) (X v).deg (ρ v) (card (X v).Index)) := by
-  -- At each place `exists_isOpenCellBound` gives a compact `A v`, a finite measure `ν v` and a
-  -- probability measure `m v` on the parameters of the shifts `t v` (see `IsOpenCellBound`). The
-  -- operator bounds multiply, and some shift does as well as the mean over shifts.
-  choose A ν m t h_cell using fun v : ι ↦
-    (X v).exists_isOpenCellBound (h_disc v) (hy_box v) (hγy_box v) (h_radius v)
+  -- The local operator bounds multiply. Some shift does as well as the mean over shifts.
+  let M (v : ι) := openCellKernelScale (γ v) (ρ v)
+  let A (v : ι) := 𝔰.gramKernelDomain (M v)
+  let ν (v : ι) := (X v).gramKernelBoundMeasure (M v) (realFrameGram (γ v))
+  let m (v : ι) := 𝔰.gramKernelShiftMeasure (M v) (realFrameGram (γ v))
+  let t (v : ι) := gramSectionShift (mem_openCell_iff.2 (h_disc v))
+  have h_cell (v : ι) : (X v).IsOpenCellBound (γ v) (ρ v) (A v) (ν v) (m v) (t v) :=
+    (X v).openCellBound_spec (h_disc v) (hy_box v) (hγy_box v) (h_radius v)
   have ht (v : ι) : Measurable (t v) := (h_cell v).measurable
   have h_prob (v : ι) : IsProbabilityMeasure (m v) := (h_cell v).isProbabilityMeasure
   have h_finite (v : ι) : IsFiniteMeasure (ν v) := (h_cell v).isFiniteMeasure
@@ -140,11 +144,12 @@ lemma exists_isCompact_enorm_integral_piKernel_le (X : ι → BesselSystem 𝔰 
     not_not.1 hx_mem
   have hs (v : ι) : s v ∈ besselFixer := (h_cell v).mem_besselFixer (x v)
   have h_compact : IsCompact (Set.univ.pi A) := isCompact_univ_pi fun v ↦ (h_cell v).isCompact
-  refine ⟨Set.univ.pi A, s, h_compact, hs,
+  refine ⟨s, h_compact, hs,
     fun z hz hγz v _ ↦ hx_good v (z v) (hz v) (hγz v), ?_⟩
   rw [← ENNReal.pow_le_pow_left_iff two_ne_zero]
   calc
     _ = N x := by
+      change ‖∫ z in Set.univ.pi A, φ (s * z) • piKernel X .full γ (s * z)‖ₑ ^ 2 = N x
       rw [euclidean_enorm_sq_eq_sum, ← (Equiv.arrowProdEquivProdArrow ..).sum_comp]
       simp only [eval_integral_piLp
         (integrableOn_smul_piKernel X .full γ s hφ_meas hφ_le h_compact).eval_piLp]
@@ -183,8 +188,10 @@ lemma hasCompactSupport_and_enorm_integral_piKernel_le (X : ι → BesselSystem 
   -- with the uncut one.
   have hb_radius (v : ι) : b ≤ ρ v :=
     (le_self_pow₀ (X v).one_le_b (Nat.succ_ne_zero _)).trans (h_radius v)
-  obtain ⟨A, t, hA, ht, h_mem, h_full⟩ := exists_isCompact_enorm_integral_piKernel_le X h_disc
+  let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelDomain (openCellKernelScale (γ v) (ρ v))
+  obtain ⟨t, hA, ht, h_mem, h_full⟩ := exists_isCompact_enorm_integral_piKernel_le X h_disc
     hy_box hγy_box hb_radius hφ_meas hφ_le hφ_inv
+  change IsCompact A at hA
   let F (σ : FullOrCut) (z : ι → 𝔰.G₁) :
       EuclideanSpace ℂ (((v : ι) → (X v).Index) × ((v : ι) → (X v).Index)) := φ z • piKernel X σ γ z
   have h_supp (z : ι → 𝔰.G₁) (hz : z ∉ A) : F .cut (t * z) = 0 := by

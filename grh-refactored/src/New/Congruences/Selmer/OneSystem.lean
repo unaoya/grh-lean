@@ -296,23 +296,36 @@ noncomputable def openNormalJointStabilizer (G' : OpenSubgroup Gal(Ω/E)) {V : T
   openNormalTranslationStabilizer (Y := Unit)
     ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst)
 
-/-- The subgroup lies in the domain of the functions and all their values there are constant.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+private lemma jointValuesOnOpenSubgroup_eq_one (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+    {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y)
+    (g : Gal(Ω/E)) (hg : g ∈ openNormalJointStabilizer G' hY hY_const) :
+    jointValuesOnOpenSubgroup G' Y g = jointValuesOnOpenSubgroup G' Y 1 := by
+  let optTopology : TopologicalSpace (Option (Y → V)) := ⊥
+  have optDiscrete : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
+  exact openNormalTranslationStabilizer_spec (Y := Unit)
+    ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst) g hg ()
+
+/-- The joint stabilizer lies in the common domain of the functions.
+Rewritten from `New.Selmer.openNormalJointStabilizer_spec`. -/
+lemma openNormalJointStabilizer_le (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+    {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
+    (openNormalJointStabilizer G' hY hY_const).toSubgroup ≤ G'.toSubgroup := by
+  intro g hg
+  have heq := jointValuesOnOpenSubgroup_eq_one G' hY hY_const g hg
+  by_contra h
+  simp [jointValuesOnOpenSubgroup, h, G'.one_mem] at heq
+
+/-- All the prescribed functions are constant on the joint stabilizer.
+Rewritten from `New.Selmer.openNormalJointStabilizer_spec`. -/
 lemma openNormalJointStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y)
     (g : Gal(Ω/E)) (hg : g ∈ openNormalJointStabilizer G' hY hY_const) :
-    ∃ hg' : g ∈ G'.toSubgroup, ∀ y ∈ Y, y ⟨g, hg'⟩ = y 1 := by
-  let optTopology : TopologicalSpace (Option (Y → V)) := ⊥
-  have optDiscrete : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
-  have heq : jointValuesOnOpenSubgroup G' Y g = jointValuesOnOpenSubgroup G' Y 1 :=
-    openNormalTranslationStabilizer_spec (Y := Unit)
-      ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst) g hg ()
-  have h_one : (1 : Gal(Ω/E)) ∈ G'.toSubgroup := G'.one_mem
-  by_cases hg' : g ∈ G'.toSubgroup
-  · have hval : (fun y : Y ↦ y.val ⟨g, hg'⟩) = fun y : Y ↦ y.val ⟨1, h_one⟩ := by
-      simpa [jointValuesOnOpenSubgroup, hg', h_one] using heq
-    exact ⟨hg', fun y hy ↦ congrFun hval ⟨y, hy⟩⟩
-  · simp [jointValuesOnOpenSubgroup, hg', h_one] at heq
+    ∀ y ∈ Y, y ⟨g, openNormalJointStabilizer_le G' hY hY_const hg⟩ = y 1 := by
+  let hg' := openNormalJointStabilizer_le G' hY hY_const hg
+  have hval : (fun y : Y ↦ y.val ⟨g, hg'⟩) = fun y : Y ↦ y.val ⟨1, G'.one_mem⟩ := by
+    simpa [jointValuesOnOpenSubgroup, hg', G'.one_mem] using
+      jointValuesOnOpenSubgroup_eq_one G' hY hY_const g hg
+  exact fun y hy ↦ congrFun hval ⟨y, hy⟩
 
 /-- Locally constant cocycles with the indicated ramification and exponent vanish on `H`.
 Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
@@ -368,9 +381,8 @@ lemma openNormalCocycleStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [
     · simp [hz_add u u.property v v.property]
     · have hz_zero : z u = 0 := hz_unr u ⟨w.below E, hw, A, hA.isPlaceOver_below, hu⟩
       simp [hz_zero]
-  obtain ⟨hg_mem, h_const⟩ := openNormalJointStabilizer_spec G'
-    (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1) g hg
-  have h_value : χ (z g) = χ (z 1) := h_const _ h_test
+  have h_value : χ (z g) = χ (z 1) := openNormalJointStabilizer_spec G'
+    (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1) g hg _ h_test
   rw [h_value, hz_one, map_zero]
 
 /-- The cocycle, inertia, and extra relations defining the Selmer module.

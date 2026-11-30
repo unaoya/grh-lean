@@ -1,8 +1,8 @@
 module
 
-public import New.Determinant.AuxiliaryForms.GridPaths
-public import New.OneLift.ComparisonOperator.ExchangeData
-public import New.OneLift.HeckeValues.TwistedRatio
+public import New.Determinant.Chain.GridPaths
+public import New.OneLift.ExchangeData
+public import New.OneLift.TwistRatios.TwistedRatio
 
 /-!
 # Ratios of Hecke values and heights of functions of the twist

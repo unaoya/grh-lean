@@ -95,12 +95,27 @@ lemma exists_root_of_coeffs_subset_range [hA : IsAbsIntegrallyClosed A] {f : A �
   obtain ⟨x, hx⟩ := hA.exists_root Q hQ (by lia)
   exact ⟨f x, hx.map⟩
 
-/-- In an absolutely integrally closed ring, every element has an `n`-th root for `n ≠ 0`. -/
+/-- The monic polynomial whose roots solve the specified power equation.
+Rewritten from `New.Variety.IsAbsIntegrallyClosed.exists_pow_eq`. -/
+noncomputable def powerRootPolynomial (n : ℕ) (a : A) : A[X] := X ^ n - C a
+
+/-- Roots of the power polynomial are exactly solutions of the power equation. -/
+lemma powerRootPolynomial_spec (n : ℕ) (a x : A) :
+    (powerRootPolynomial n a).IsRoot x ↔ x ^ n = a := by
+  simp [Polynomial.IsRoot, powerRootPolynomial, sub_eq_zero]
+
+/-- In an absolutely integrally closed ring, every element has an `n`-th root for `n ≠ 0`.
+HANDOFF: use `powerRootPolynomial_spec` when a root is supplied. -/
 lemma exists_pow_eq [hA : IsAbsIntegrallyClosed A] (n : ℕ) [hn : NeZero n] (a : A) :
     ∃ x : A, x ^ n = a := by
+  by_cases ha : a = 0
+  · exact ⟨0, by simp [ha, NeZero.ne n]⟩
+  by_cases hn_one : n = 1
+  · exact ⟨a, by simp [hn_one]⟩
   nontriviality A
-  simpa [sub_eq_zero] using
-    hA.exists_root (X ^ n - C a) (monic_X_pow_sub_C a hn.ne) (by simpa using hn.pos)
+  obtain ⟨x, hx⟩ := hA.exists_root (powerRootPolynomial n a)
+    (monic_X_pow_sub_C a hn.ne) (by simpa [powerRootPolynomial] using hn.pos)
+  exact ⟨x, (powerRootPolynomial_spec n a x).1 hx⟩
 
 /-- In a nonzero absolutely integrally closed ring `A`, for `n > 1` and any `c`, `b` in `A`, the
 equation `x ^ n - c * x = b` has a solution `x` in `A`. -/
@@ -138,33 +153,70 @@ lemma of_isLocalization [hA : IsAbsIntegrallyClosed A] (S : Submonoid A) [Algebr
 
 /-! ### Maps to a domain -/
 
+/-- A complete ordered factorization contains a root over every root in the target domain. -/
+lemma exists_matchingRootIndex {d : ℕ} (roots : Fin d → A) {f : A →+* B} [IsDomain B]
+    {P : A[X]} {x : B} (hP : P = ∏ i, (X - C (roots i))) (hx : P.eval₂ f x = 0) :
+    ∃ i, f (roots i) = x := by
+  have h_zero : ∏ i, (x - f (roots i)) = 0 := by
+    simpa [hP, eval₂_finsetProd] using hx
+  obtain ⟨i, -, hi⟩ := Finset.prod_eq_zero_iff.1 h_zero
+  exact ⟨i, (sub_eq_zero.1 hi).symm⟩
+
+open scoped Classical in
+/-- Take the first supplied factor whose root maps to the desired value.
+Rewritten from `New.Variety.IsAbsIntegrallyClosed.exists_root_map_eq`. -/
+noncomputable def firstMatchingRoot {d : ℕ} (roots : Fin d → A) (f : A →+* B) (x : B)
+    (h : ∃ i, f (roots i) = x) : A :=
+  roots (Fin.find (fun i ↦ f (roots i) = x) h)
+
+open scoped Classical in
+/-- The selected factor is a root and maps to the specified value. -/
+lemma firstMatchingRoot_spec {d : ℕ} (roots : Fin d → A) (f : A →+* B) (x : B)
+    (h : ∃ i, f (roots i) = x) {P : A[X]} (hP : P = ∏ i, (X - C (roots i))) :
+    P.IsRoot (firstMatchingRoot roots f x h) ∧ f (firstMatchingRoot roots f x h) = x := by
+  let i := Fin.find (fun i ↦ f (roots i) = x) h
+  refine ⟨?_, Fin.find_spec h⟩
+  change P.eval (roots i) = 0
+  rw [hP, eval_prod]
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
+
+/-- A monic polynomial over an absolutely integrally closed ring has a list of linear factors. -/
+lemma exists_orderedMonicFactors [hA : IsAbsIntegrallyClosed A] {P : A[X]} (hP : P.Monic) :
+    ∃ (d : ℕ) (roots : Fin d → A), P = ∏ i, (X - C (roots i)) := by
+  rcases subsingleton_or_nontrivial A with h | h
+  · exact ⟨0, Fin.elim0, Subsingleton.elim _ _⟩
+  · induction h_deg : P.natDegree generalizing P with
+    | zero =>
+      refine ⟨0, Fin.elim0, ?_⟩
+      rw [Fin.prod_univ_zero]
+      exact hP.natDegree_eq_zero.1 h_deg
+    | succ d ih =>
+      obtain ⟨a, ha⟩ := hA.exists_root P hP (by lia)
+      obtain ⟨Q, hPQ⟩ : X - C a ∣ P := dvd_iff_isRoot.2 ha
+      have hQ : Q.Monic := (monic_X_sub_C a).of_mul_monic_left (hPQ ▸ hP)
+      rw [hPQ, (monic_X_sub_C a).natDegree_mul hQ, natDegree_X_sub_C] at h_deg
+      obtain ⟨e, roots, h_eq⟩ := ih hQ (by omega)
+      refine ⟨e + 1, Fin.cons a roots, ?_⟩
+      simp only [Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, hPQ, ← h_eq]
+
 /-- Let `A` be absolutely integrally closed, `f : A →+* B` a ring map to a domain, and `P` a monic
 polynomial over `A`. Every root `x` in `B` of the image of `P` is `f a` for some root `a` of `P`
-in `A`. -/
+in `A`.
+HANDOFF: use `firstMatchingRoot` with a supplied ordered factorization. -/
 lemma exists_root_map_eq [hA : IsAbsIntegrallyClosed A] {f : A →+* B} [IsDomain B] {x : B}
     {P : A[X]} (hP : Monic P) (hx : P.eval₂ f x = 0) : ∃ a : A, P.IsRoot a ∧ f a = x := by
-  -- Induction on the degree: split off a linear factor `X - C a`; as `B` is a domain, `x` is
-  -- `f a` or a root of the image of the cofactor.
-  induction h_deg : P.natDegree generalizing P with
-  | zero => simp [hP.natDegree_eq_zero.1 h_deg] at hx
-  | succ n ih =>
-    have : Nontrivial A := f.domain_nontrivial
-    obtain ⟨a, ha⟩ := hA.exists_root P hP (by lia)
-    obtain ⟨Q, rfl⟩ : X - C a ∣ P := dvd_iff_isRoot.2 ha
-    have hQ : Q.Monic := (monic_X_sub_C a).of_mul_monic_left hP
-    rw [(monic_X_sub_C a).natDegree_mul hQ, natDegree_X_sub_C] at h_deg
-    obtain rfl | hx_root : x = f a ∨ Q.eval₂ f x = 0 := by simpa [sub_eq_zero] using hx
-    · exact ⟨a, ha, rfl⟩
-    · obtain ⟨b, hb, rfl⟩ := ih hQ hx_root (by lia)
-      exact ⟨b, root_mul_left_of_isRoot _ hb, rfl⟩
+  obtain ⟨_, roots, h_factors⟩ := exists_orderedMonicFactors hP
+  let h := exists_matchingRootIndex roots h_factors hx
+  exact ⟨firstMatchingRoot roots f x h, firstMatchingRoot_spec roots f x h h_factors⟩
 
 /-- If `A` is absolutely integrally closed and `f : A →+* B` is a ring map to a domain, then every
 element of `B` that is integral along `f` lies in the image of `f`. -/
 lemma mem_range_of_isIntegralElem [hA : IsAbsIntegrallyClosed A] {f : A →+* B} [IsDomain B] {x : B}
     (hx : f.IsIntegralElem x) : x ∈ f.range := by
   obtain ⟨P, hP, hPx⟩ := hx
-  obtain ⟨a, -, rfl⟩ := hA.exists_root_map_eq hP hPx
-  exact ⟨a, rfl⟩
+  obtain ⟨_, roots, h_factors⟩ := exists_orderedMonicFactors hP
+  let h := exists_matchingRootIndex roots h_factors hPx
+  exact ⟨firstMatchingRoot roots f x h, (firstMatchingRoot_spec roots f x h h_factors).2⟩
 
 end IsAbsIntegrallyClosed
 

@@ -38,7 +38,7 @@ there are conditions modulo `w ^ c`, with the precision `c = T.congruencePrecisi
    twice), and the colengths add along the chain (`New.colengthDvd_mul_mul_of_smul_top_le`).
 
 The three steps are put together in
-`New.FrobeniusCycle.exists_colengthDvd_range_pairingMap_mul_edgeRestriction`.
+`New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction`.
 
 Notions from other files:
 * `New.FrobeniusCycle N W O`: a prime `p` with a square root `w` in `O`, a power `P` of `p` such
@@ -64,10 +64,12 @@ open Matrix IsLocalRing Function Module Finset Kronecker Pointwise Submodule
 is a direct summand of `O ^ K`, and let `A` be a matrix of the same shape as `Q`. There are an
 invertible matrix `U` and scalars `t j` such that the images of `Q` and `A` span the same module as
 the image of `Q` and the vectors `t j • U.col j`, and `R` kills the columns of `U` with
-`t j ≠ 0`. -/
+`t j ≠ 0`.
+Rewritten from `New.exists_elementary_divisors_mod_summand`. -/
 lemma exists_elementary_divisors_mod_summand {O E : Type*} [CommRing O] [IsDomain O]
     [ValuationRing O] [Fintype E] [DecidableEq E] {K : Type*} [Fintype K] [DecidableEq K]
-    {Q : Matrix K E O} {R : Matrix E K O} (hR : R * Q = 1) (A : Matrix K E O) :
+    {Q : Matrix K E O} {R : Matrix E K O} (hR : R * Q = 1) (A : Matrix K E O)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ (U : GL K O) (t : K → O),
       (∀ j : K, t j ≠ 0 → R *ᵥ U.val.col j = 0) ∧
       Q.mulVecLin.range ⊔ A.mulVecLin.range =
@@ -75,7 +77,9 @@ lemma exists_elementary_divisors_mod_summand {O E : Type*} [CommRing O] [IsDomai
   -- `A - Q * R * A` is the part of `A` in the complement `ker R`. It has the same image as the
   -- square matrix `(A - Q * R * A) * R`, of which we take a Smith form.
   obtain ⟨U, -, P, -, t, h_smith : (A - Q * R * A) * R = U.val * diagonal t * P.val⟩ :=
-    isValuationPair_top.smith_normal_form ((A - Q * R * A) * R)
+    match ops with
+    | some arithmetic => arithmetic.split.exists_smith ((A - Q * R * A) * R)
+    | none => isValuationPair_top.smith_normal_form ((A - Q * R * A) * R)
   have h_left : U.val * diagonal t = (A - Q * R * A) * R * P⁻¹.val :=
     (P.mul_inv_eq_iff_eq_mul.2 h_smith).symm
   have h_right : A = Q * (R * A) + U.val * diagonal t * (P.val * Q) := by
@@ -157,6 +161,13 @@ lemma smul_top_le_of_le_sup_smul_top {a u w : O} {G : Submodule O (E → O)}
   exact le_of_le_smul_of_le_jacobson_bot (Module.Finite.fg_top.map _)
     (maximalIdeal_le_jacobson ⊥) (h_le.trans (sup_le_sup_left h_small G))
 
+open scoped Classical in
+/-- The additional image generators obtained from the nonzero Smith entries dividing the threshold.
+Rewritten from `New.exists_finset_card_le_smul_top_le_sup_span`. -/
+noncomputable def smithSupplementGenerators {E K O : Type*} [Fintype K] [CommRing O]
+    [DecidableEq K] (A : Matrix E K O) (U : GL K O) (t : K → O) (u : O) : Finset (E → O) :=
+  (univ.filter fun j ↦ t j ∣ u ∧ t j ≠ 0).image fun j ↦ A *ᵥ U.val.col j
+
 /-- Let `O` be a valuation domain. Let the matrix `Q` have the left inverse `R`, so that its columns
 are a basis of a direct summand of `O ^ (X × I)`, and let `B` be a near inverse of `A`: `A * B ≡ a`
 modulo `u`, where `u` is a multiple of `a` times a non-unit `w`. Let every vector `φ` in the images
@@ -169,7 +180,8 @@ lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I] [Decida
     (hR : R * Q = 1) (hw : w ∈ maximalIdeal O) (hu : a * w ∣ u)
     (h_near : ∀ i j : E, u ∣ (A * B - a • (1 : Matrix E E O)) i j)
     (hQ : Q.mulVecLin.range ≤ valuedIn X C) (hB : B.mulVecLin.range ≤ valuedIn X C)
-    (hS : ∀ h : I → O, u • h ∈ C → (fun i : I ↦ residue O (h i)) ∈ S) :
+    (hS : ∀ h : I → O, u • h ∈ C → (fun i : I ↦ residue O (h i)) ∈ S)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ s : Finset (E → O),
       Fintype.card E + #s ≤ Fintype.card X * finrank (ResidueField O) S ∧
       a • (⊤ : Submodule O (E → O)) ≤ (A * Q).mulVecLin.range ⊔ span O (s : Set (E → O)) := by
@@ -177,14 +189,18 @@ lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I] [Decida
   obtain ⟨U, t, h_ker : ∀ j : X × I, t j ≠ 0 → R *ᵥ U.val.col j = 0,
       h_span : Q.mulVecLin.range ⊔ B.mulVecLin.range =
         Q.mulVecLin.range ⊔ span O (Set.range fun j : X × I ↦ t j • U.val.col j)⟩ :=
-    exists_elementary_divisors_mod_summand hR B
+    exists_elementary_divisors_mod_summand hR B ops
   -- The exceptional indices are those with `0 ≠ t j ∣ u`; at the others `u ∣ t j`.
   let J : Finset (X × I) := {j | t j ∣ u ∧ t j ≠ 0}
   have hJ {j : X × I} : j ∈ J ↔ t j ∣ u ∧ t j ≠ 0 := mem_filter_univ _
   have h_dvd (j : X × I) (hj : j ∉ J) : u ∣ t j := by
     grind [ValuationRing.dvd_total u (t j), dvd_zero]
-  refine ⟨J.image fun j ↦ A *ᵥ U.val.col j, ?_, ?_⟩
-  · -- The columns of `Q` and the exceptional columns of `U` reduce into `S`.
+  have h_generators : smithSupplementGenerators A U t u = J.image (fun j ↦ A *ᵥ U.val.col j) := by
+    ext v
+    simp [smithSupplementGenerators, J]
+  refine ⟨smithSupplementGenerators A U t u, ?_, ?_⟩
+  · rw [h_generators]
+    -- The columns of `Q` and the exceptional columns of `U` reduce into `S`.
     have h_reduce {φ : X × I → O} (hφ : u • φ ∈ valuedIn X C) (x : X) :
         (fun i : I ↦ residue O (φ (x, i))) ∈ S :=
       hS _ (mem_valuedIn.1 hφ x)
@@ -200,7 +216,8 @@ lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I] [Decida
       card_add_card_le_mul_finrank hR (fun j hj ↦ h_ker j (hJ.1 hj).right)
         (fun j ↦ h_reduce (hQ_col j)) fun j hj ↦ h_reduce (hU_col j hj)
     exact (Nat.add_le_add_left card_image_le _).trans h_count
-  · set G : Submodule O (E → O) :=
+  · rw [h_generators]
+    set G : Submodule O (E → O) :=
       (A * Q).mulVecLin.range ⊔ span O (J.image fun j ↦ A *ᵥ U.val.col j : Finset (E → O))
     -- Apply `A` to the module spanned by the images of `Q` and `B`.
     have h_map : Submodule.map A.mulVecLin (Q.mulVecLin.range ⊔ B.mulVecLin.range) ≤
@@ -917,11 +934,13 @@ pair of a point of `X` and a coset of the parahoric subgroup of `GL_k(W)` with b
 `k - r` is `(src e, (g e)⁻¹)` for some `e`. The functions on edges that depend only on the origin
 (`T.originFunctions`) are the image of a matrix `Q` with a left inverse, so its columns are a basis,
 and the inclusion `T.edgeRestriction` of the integral functions on origins is `Q * d`, where `det d`
-divides `w ^ l` and `l` is at most `c_div = T.divisorConstant k n r` times the rank. -/
+divides `w ^ l` and `l` is at most `c_div = T.divisorConstant k n r` times the rank.
+Rewritten from `New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd`. -/
 lemma IsLargeDegree.exists_basis_det_dvd {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ)
     (hp : ¬IsUnit (T.p : O)) {X E : Type*} [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E]
     {src : E → X} {g : E → GL (Fin k) W}
-    (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r)) :
+    (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ (Q : Matrix (E × Exponents N k n) (X × Exponents N k n) O)
       (R : Matrix (X × Exponents N k n) (E × Exponents N k n) O)
       (d : Matrix (X × Exponents N k n) (X × Exponents N k n) O),
@@ -935,7 +954,7 @@ lemma IsLargeDegree.exists_basis_det_dvd {r : ℕ} {θ : ℝ} (h_large : T.IsLar
   obtain ⟨Q, R, d, hQ : ∀ φ : X × Exponents N k n → O, Q *ᵥ φ ∈ T.originFunctions n r src g,
       hR, hQd, hd : d.det ∣ T.sqrtPrime ^ (Fintype.card X * ∑ δ ∈ range x,
         finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1)))⟩ :=
-    T.exists_originFunctions_factorization_det_dvd h_surj hx
+    T.exists_originFunctions_factorization_det_dvd h_surj hx ops
   have h_count :
       ∑ δ ∈ range x, finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1)) ≤
         ⌊T.divisorConstant k n r * Fintype.card (Exponents N k n)⌋₊ :=
@@ -1042,7 +1061,8 @@ characteristic zero and `T` a Frobenius cycle with `N` letters for `W` and `O`, 
 
 The matrix `pairingMap u b Q' * Q` pairs the columns of `Q` with those of `Q'`, by `u e` on `O ^ H`
 at the edge `e` and by `b` on forms. Then `p ^ (2 N c₀) O ^ (V × exponents)` lies in the span of its
-image and of at most `θ |V × exponents|` further vectors. -/
+image and of at most `θ |V × exponents|` further vectors.
+Rewritten from `New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span`. -/
 lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W O : Type} [NeZero N]
     [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]
     {T : FrobeniusCycle N W O} (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
@@ -1057,7 +1077,8 @@ lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W 
     (hR : R * Q = 1) (hR' : R' * Q' = 1)
     (hQ : Q.mulVecLin.range ≤ valuedIn (H × Ed) (T.allEdgesForms k n r))
     (hQ' : Q'.mulVecLin.range ≤ valuedIn (H × Ed) (T.allEdgesForms k n r))
-    (h_card : Fintype.card (H × Ed) = Fintype.card V * (parahoric W (twoBlock k r)).index) :
+    (h_card : Fintype.card (H × Ed) = Fintype.card V * (parahoric W (twoBlock k r)).index)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ s : Finset (V × Exponents N k n → O),
       (#s : ℝ) ≤ θ * (Fintype.card V * Fintype.card (Exponents N k n)) ∧
       (T.p : O) ^ (2 * (N * T.multinomialExponent k)) •
@@ -1089,7 +1110,7 @@ lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W 
         Fintype.card (H × Ed) * finrank (ResidueField O) S,
       hs_span⟩ :=
     exists_finset_card_le_smul_top_le_sup_span hR (T.sqrtPrime_mem_maximalIdeal hp) h_precision
-      h_near hQ_cond hInv_cond hC.residue_mem
+      h_near hQ_cond hInv_cond hC.residue_mem ops
   refine ⟨s, ?_, hs_span⟩
   have h_count : (Fintype.card V * Fintype.card (Exponents N k n) + #s : ℝ) ≤
       Fintype.card V * ((parahoric W (twoBlock k r)).index * finrank (ResidueField O) S) := by
@@ -1097,6 +1118,11 @@ lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W 
     exact_mod_cast hs_card
   -- `dim S` times the index is at most `1 + θ` times the number of monomials.
   linarith [mul_le_mul_of_nonneg_left hC.index_mul_finrank_le (Fintype.card V).cast_nonneg]
+
+/-- The integer exponent of the colength bound is the floor of the real bound.
+Rewritten from `New.FrobeniusCycle.exists_colengthDvd_range_pairingMap_mul_edgeRestriction`. -/
+noncomputable def edgePairingColengthExponent (divisorBound θ : ℝ) (m sites monomials : ℕ) : ℕ :=
+  ⌊(3 * divisorBound + θ * m) * (sites * monomials)⌋₊
 
 /-- The elementary divisors of the operator factored through the functions on edges. Let `T` be a
 Frobenius cycle with `N` letters whose prime `p = T.p` is not a unit of `O`. Forms have `k`
@@ -1113,7 +1139,7 @@ followed by the pairing with the functions restricted to the dual edges. Then th
 `p ^ m O ^ (V × exponents)` has colength dividing `p ^ l` (`New.ColengthDvd`) with `l` at most
 `3 c_div + θ m` times `|V × exponents|`, where `c_div = T.divisorConstant k n r`.
 Rewritten using `edgeConditionData`. -/
-lemma exists_colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type} [NeZero N]
+lemma colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type} [NeZero N]
     [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]
     (T : FrobeniusCycle N W O) (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
     (h_large : T.IsLargeDegree k n r θ) {b b' : Exponents N k n → O} (hb : T.IsEdgePairing b b')
@@ -1121,13 +1147,15 @@ lemma exists_colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O
     [DecidableEq Ed] {src src' : H × Ed → V} {g g' : H × Ed → GL (Fin k) W} (u : Ed → GL H O)
     (h_origin : Surjective fun e : H × Ed ↦ ((src e, ↑(g e)⁻¹) : V × ParahoricCosets W k r))
     (h_dual : Surjective fun e : H × Ed ↦ ((src' e, ↑(g' e)⁻¹) : V × ParahoricCosets W k r))
-    (h_card : Fintype.card (H × Ed) = Fintype.card V * (parahoric W (twoBlock k r)).index) (m : ℕ) :
-    ∃ l : ℕ,
-      l ≤ (3 * T.divisorConstant k n r + θ * m) *
+    (h_card : Fintype.card (H × Ed) = Fintype.card V * (parahoric W (twoBlock k r)).index) (m : ℕ)
+    (ops : Option (EdgeFactorizationOps O) := none) :
+    let exponent := edgePairingColengthExponent (T.divisorConstant k n r) θ m
+      (Fintype.card V) (Fintype.card (Exponents N k n))
+    (exponent : ℝ) ≤ (3 * T.divisorConstant k n r + θ * m) *
         (Fintype.card V * Fintype.card (Exponents N k n)) ∧
       ColengthDvd ⊤
         ((pairingMap u b (T.edgeRestriction n r src' g') *
-          T.edgeRestriction n r src g).mulVecLin.range ⊔ (T.p : O) ^ m • ⊤) ((T.p : O) ^ l) := by
+          T.edgeRestriction n r src g).mulVecLin.range ⊔ (T.p : O) ^ m • ⊤) ((T.p : O) ^ exponent) := by
   let c₂ : ℕ := 2 * (N * T.multinomialExponent k)
   let C := T.edgeIntegralConditions h_large
   let S := T.edgeResidueConditions h_large
@@ -1142,21 +1170,23 @@ lemma exists_colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O
     Nat.floor_le (mul_nonneg (T.divisorConstant_nonneg k n r) (Nat.cast_nonneg _))
   obtain ⟨Q, R, d, hQ : Q.mulVecLin.range = T.originFunctions n r src g, hR : R * Q = 1,
       hQd : Q * d = T.edgeRestriction n r src g,
-      hd : d.det ∣ T.sqrtPrime ^ (Fintype.card V * D)⟩ := h_large.exists_basis_det_dvd hp h_origin
+      hd : d.det ∣ T.sqrtPrime ^ (Fintype.card V * D)⟩ := h_large.exists_basis_det_dvd hp h_origin ops
   obtain ⟨Q', R', d', hQ' : Q'.mulVecLin.range = T.originFunctions n r src' g', hR' : R' * Q' = 1,
       hQd' : Q' * d' = T.edgeRestriction n r src' g',
-      hd' : d'.det ∣ T.sqrtPrime ^ (Fintype.card V * D)⟩ := h_large.exists_basis_det_dvd hp h_dual
+      hd' : d'.det ∣ T.sqrtPrime ^ (Fintype.card V * D)⟩ := h_large.exists_basis_det_dvd hp h_dual ops
   have h_ends : d'ᵀ.det * d.det ∣ (T.p : O) ^ (Fintype.card V * D) := by
     rw [det_transpose, ← T.sqrtPrime_sq, ← pow_mul, two_mul, pow_add]
     exact mul_dvd_mul hd' hd
   obtain ⟨s, hs : (#s : ℝ) ≤ θ * (Fintype.card V * Fintype.card (Exponents N k n)), hs_span⟩ :=
     hC.exists_finset_smul_top_le_range_sup_span hp h_large.two_le_rank hb u hR hR'
-      (fun ψ hψ ↦ mem_valuedIn.2 (T.apply_mem_allEdgesForms h_origin (hQ.le hψ)))
-      (fun ψ hψ ↦ mem_valuedIn.2 (T.apply_mem_allEdgesForms h_dual (hQ'.le hψ))) h_card
+      (fun ψ hψ ↦ mem_valuedIn.2 (fun e ↦ T.apply_mem_allEdgesForms h_origin (hQ.le hψ) e ops))
+      (fun ψ hψ ↦ mem_valuedIn.2 (fun e ↦ T.apply_mem_allEdgesForms h_dual (hQ'.le hψ) e ops)) h_card ops
   have h_loss : (c₂ : ℝ) ≤ 2 * T.divisorConstant k n r := by
     simpa [c₂] using h_large.mul_multinomialExponent_le_divisorConstant
-  refine ⟨Fintype.card V * D + (c₂ * Fintype.card (V × Exponents N k n) + m * #s), ?_, ?_⟩
-  · push_cast [Fintype.card_prod]
+  let l := Fintype.card V * D + (c₂ * Fintype.card (V × Exponents N k n) + m * #s)
+  have h_bound : (l : ℝ) ≤ (3 * T.divisorConstant k n r + θ * m) *
+      (Fintype.card V * Fintype.card (Exponents N k n)) := by
+    push_cast [l, Fintype.card_prod]
     calc (Fintype.card V * D +
           (c₂ * (Fintype.card V * Fintype.card (Exponents N k n)) + m * #s) : ℝ)
         ≤ Fintype.card V * (T.divisorConstant k n r * Fintype.card (Exponents N k n)) +
@@ -1164,7 +1194,10 @@ lemma exists_colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O
               m * (θ * (Fintype.card V * Fintype.card (Exponents N k n)))) := by gcongr
       _ = (3 * T.divisorConstant k n r + θ * m) *
             (Fintype.card V * Fintype.card (Exponents N k n)) := by ring
-  · have h_factor :
+  have h_colength : ColengthDvd ⊤
+      ((pairingMap u b (T.edgeRestriction n r src' g') *
+        T.edgeRestriction n r src g).mulVecLin.range ⊔ (T.p : O) ^ m • ⊤) ((T.p : O) ^ l) := by
+    have h_factor :
         pairingMap u b (T.edgeRestriction n r src' g') * T.edgeRestriction n r src g =
           d'ᵀ * (pairingMap u b Q' * Q) * d := by
       simp only [pairingMap, ← hQd, ← hQd', transpose_mul, Matrix.mul_assoc]
@@ -1172,12 +1205,15 @@ lemma exists_colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O
     refine (colengthDvd_mul_mul_of_smul_top_le d'ᵀ _ d hs_span (T.p ^ m)).of_dvd ?_
     -- The bound is the product of two determinants, `p ^ c₂` for each dimension and `p ^ m` for
     -- each element of `s`.
+    dsimp only [l]
     rw [pow_add _ (Fintype.card V * D)]
     calc d'ᵀ.det * (((T.p : O) ^ c₂) ^ Fintype.card (V × Exponents N k n) *
           (d.det * ((T.p : O) ^ m) ^ #s))
         = d'ᵀ.det * d.det * (T.p : O) ^ (c₂ * Fintype.card (V × Exponents N k n) + m * #s) := by
           ring
       _ ∣ _ := mul_dvd_mul_right h_ends _
+  exact ⟨Nat.floor_le ((Nat.cast_nonneg l).trans h_bound),
+    h_colength.of_dvd (pow_dvd_pow _ (Nat.le_floor h_bound))⟩
 
 /-! ### The theorem -/
 
@@ -1209,7 +1245,8 @@ theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [
     (h_large : T.IsLargeDegree k n r θ) {H : Type*} {I M : Type} [Fintype H] [DecidableEq H]
     [Fintype (ParahoricCosets W k r)] [Fintype I] [AddCommGroup M] [Module O M]
     (J : I ≃ Exponents N k n × H) (𝓔 : EdgeCoordinates W O k r X H) (f : (X → I → O) →ₗ[O] M)
-    {Y : End O M} (hY : Y ∘ₗ f = f ∘ₗ T.edgeHeckeOperator n J 𝓔) (m : ℕ) :
+    {Y : End O M} (hY : Y ∘ₗ f = f ∘ₗ T.edgeHeckeOperator n J 𝓔) (m : ℕ)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     IsOntoUpToColength (T.p : O) f.range m Y
       ((3 * T.divisorConstant k n r + θ * m) * (Nat.card X * Nat.card I)) := by
   classical
@@ -1234,11 +1271,13 @@ theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [
         (𝓔.terminusBasisChange ∘ Prod.snd ∘ Prod.snd)) *
       T.edgeRestriction n r (Prod.map id 𝓔.origin)
         fun e : H × X × ParahoricCosets W k r ↦ transposeGL (𝓔.originBasisChange e.2)
-  obtain ⟨l, hl,
+  let l := edgePairingColengthExponent (T.divisorConstant k n r) θ m
+    (Fintype.card (H × X)) (Fintype.card (Exponents N k n))
+  obtain ⟨hl,
       h_colength : ColengthDvd ⊤ (A.mulVecLin.range ⊔ (T.p : O) ^ m • ⊤) ((T.p : O) ^ l)⟩ :=
-    T.exists_colengthDvd_range_pairingMap_mul_edgeRestriction hp h_large hb 𝓔.transition h_origin
+    T.colengthDvd_range_pairingMap_mul_edgeRestriction hp h_large hb 𝓔.transition h_origin
       h_dual
-      (by simp only [Fintype.card_prod, Subgroup.index, Nat.card_eq_fintype_card, mul_assoc]) m
+      (by simp only [Fintype.card_prod, Subgroup.index, Nat.card_eq_fintype_card, mul_assoc]) m ops
   -- Carry the colength along `f`; the factored operator is `Y` on vectors multiplied by `b`.
   let π : ((H × X) × Exponents N k n → O) →ₗ[O] M := f ∘ₗ regroup J
   have h_range : Submodule.map π ⊤ = f.range := by

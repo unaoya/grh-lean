@@ -10,14 +10,14 @@ public import New.Determinant.Exchange.RemovingPlanes
 If the theta integral of `(W ⊕ H, V ⊕ H)` vanishes on all Schwartz vectors and standard data, so
 does that of `(W, V)`, provided `W` has even rank and `rk V - rk W / 2 ≥ -k` for a natural number
 `k ≤ min μ`. The constant term along the new isotropic line is a value of Tate's integral, and for
-the vectors of `exists_thetaLarge_cone_eq_mul` this integral is, by analytic continuation, the theta
+the vectors of `exists_cone_scaling_ramifiedThetaIntegral` this integral is, by analytic continuation, the theta
 integral of `(W, V)` times factors that do not vanish at the value in question.
 
 Notions from other files:
-* `thetaLarge W V 𝔠 v Φ`: the theta integral over `[U(V)]` of `v ⊗ Φ`, a function on `G E s`;
+* `ramifiedThetaIntegral W V 𝔠 v Φ`: the theta integral over `[U(V)]` of `v ⊗ Φ`, a function on `G E s`;
 * `stdRowDatum σ χ y`: the finite datum `x ↦ χ⁻¹ (det (y; x))`, supported where the square matrix
   `(y; x)`, with rows ordered by `σ`, is invertible and integral;
-* `SplitTameChar E μ`: a tame character of weight `μ`, ramified at a finite set of split places;
+* `SplitTameChar E μ`: a tame character of strictly positive weight at every infinite place, ramified at a nonempty finite set of split places disjoint from its conjugate;
 * `negCount s`: the number of signs `-1` among `s`.
 
 ## Relation to the literature
@@ -47,20 +47,20 @@ Fock moments finite) of the Fock space `PairFock E s t` of `Hom(W, V)` and all s
 `stdRowDatum σ 𝔠.semilocalChar y`. Here `y` is any integral `b × n` matrix over the product of the
 completions at the ramified places `𝔠.ramifiedPlaces`, and `σ` orders the rows of `y` and of an
 `r × n` matrix into a square matrix. -/
-def ThetaLargeVanishes (W : Space E n s) (V : Space E r t) (σ : b ⊕ r ≃ n) : Prop :=
+def RamifiedThetaVanishes (W : Space E n s) (V : Space E r t) (σ : b ⊕ r ≃ n) : Prop :=
   ∀ v : PairFock E s t, IsSchwartzVector v →
     ∀ y : Matrix b n (LocProd 𝔠.ramifiedPlaces), IsIntMatrix SemilocalField.O y →
-      ∀ g : G E s, thetaLarge W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g = 0
+      ∀ g : G E s, ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g = 0
 
 omit [Fintype b] [DecidableEq b] in
 /-- Let `W`, `W₁` be hermitian spaces with the same signs `s`, and `V`, `V₁` with the same signs
 `t`. If, for the split tame character `𝔠`, the theta integral of `(W, V)` at every point of the
 unitary group of `W` vanishes on all Schwartz vectors and all standard data, so does that of
 `(W₁, V₁)`. -/
-lemma ThetaLargeVanishes.congr_spaces {W : Space E n s} {V : Space E r t} {σ : b ⊕ r ≃ n}
-    (h_zero : ThetaLargeVanishes 𝔠 W V σ) (W₁ : Space E n s) (V₁ : Space E r t) :
-    ThetaLargeVanishes 𝔠 W₁ V₁ σ := by
-  obtain ⟨γ, h_transport⟩ := exists_thetaLarge_thetaSmall_eq_circle_mul W W₁ V V₁ V V₁
+lemma RamifiedThetaVanishes.congr_spaces {W : Space E n s} {V : Space E r t} {σ : b ⊕ r ≃ n}
+    (h_zero : RamifiedThetaVanishes 𝔠 W V σ) (W₁ : Space E n s) (V₁ : Space E r t) :
+    RamifiedThetaVanishes 𝔠 W₁ V₁ σ := by
+  obtain ⟨γ, h_transport⟩ := exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs W W₁ V V₁ V V₁
   -- The integral of `(W₁, V₁)` at `g` is `u` times that of `(W, V)` at `γ * g`.
   obtain ⟨u, h_eq_mul⟩ := (h_transport 𝔠).left
   intro v hv y hy g
@@ -84,34 +84,39 @@ all data `stdRowDatum σ 𝔠.semilocalChar y`. Here `y'` and `y` are arbitrary 
 the ramified places of `𝔠`, with rows indexed by `b` and columns by the bases of `W'` and `W`; the
 orderings `σ` and `σ'` of these rows and those indexed by the basis of `V`, respectively `V'`, into
 a square matrix are arbitrary. -/
-theorem ThetaLargeVanishes.of_add_plane {k : ℕ} {W : Space E n s} {W' : Space E n' s'}
+theorem RamifiedThetaVanishes.of_add_plane {k : ℕ} {W : Space E n s} {W' : Space E n' s'}
     {V : Space E r t} {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit)
     [IsBaseAdapted A] [IsBaseAdapted X] (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'} (hn_even : 2 ∣ card n)
     (hk_le : ∀ w : InfinitePlace E, k ≤ μ w) (h_range : -(k : ℤ) ≤ card r - card n / 2)
-    (h_zero : ThetaLargeVanishes 𝔠 W' V' σ') : ThetaLargeVanishes 𝔠 W V σ := by
+    (h_zero : RamifiedThetaVanishes 𝔠 W' V' σ') : RamifiedThetaVanishes 𝔠 W V σ := by
   intro v hv y hy g
   -- Tate's integral of a suitable vector `v'` of `(W', V')` is a product of simple factors and the
   -- theta integral of `(W, V)` at `v`. Its value at `e + 1`, for `e = rk V - rk W / 2`, where these
   -- factors are non-zero, is a constant term of the theta integral of `(W', V')`, hence zero.
-  let I : ℂ := thetaLarge W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g
+  let I : ℂ := ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g
   obtain ⟨B, hB_pos, hB_analytic, h_image⟩ :=
-    exists_thetaLarge_cone_eq_mul A X μ σ hn_even
+    exists_cone_scaling_ramifiedThetaIntegral A X μ σ hn_even
   -- For `x > 0` the theta integral of `(W, V)` at the cone integral of `v'` is `B x * I`.
   obtain ⟨v', hv', h_cone⟩ := h_image v hv
   -- `Λ` continues the L-function `x ↦ 𝔠.character.L 𝔠.ramifiedPlaces x` analytically to `x > -k`.
   obtain ⟨Λ, hΛ_analytic, hΛ_eq, hΛ_ne⟩ := exists_analytic_extension_ne_zero hk_le 𝔠
-  obtain ⟨a, ha_pos, h_zeta⟩ := exists_zetaIntegral A X σ' σ hn_even μ
-  obtain ⟨ε, hε_norm, h_zeta_char⟩ := h_zeta 𝔠
+  obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := t')
+  let c := lineStabilizerMeasureFactor X f₀
+  let a := zetaCoefficientModulus A X c
+  let ε := zetaCoefficient A X σ' σ 𝔠 c
+  obtain ⟨ha_pos, h_zeta⟩ := zetaIntegral_spec A X σ' σ hn_even μ f₀ hf₀ h₀ h_top
+  have hε_norm (β : Bool) : ‖ε β‖ = a β := (h_zeta 𝔠).1 β
   let P (x : ℝ) : ℝ :=
     ideleAbs (WeilData.scaleIdele E) ^ x * ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ (x - 1 / 2)
   let e : ℤ := card r - card n / 2
-  obtain ⟨𝒵, h𝒵_analytic, h_constantTerm_eq, h_tate_eq⟩ :
-      ∃ 𝒵 : ℝ → ℂ, AnalyticOnNhd ℝ 𝒵 univ ∧ planeConstantTerm 𝔠 V' A σ' v' y 1 g = 𝒵 (e + 1) ∧
+  let 𝒵 := planeZetaIntegral A X σ' 𝔠 c v' y 1 g
+  obtain ⟨h𝒵_analytic, h_constantTerm_eq, h_tate_eq⟩ :
+      AnalyticOnNhd ℝ 𝒵 univ ∧ planeConstantTerm 𝔠 V' A σ' v' y 1 g = 𝒵 (e + 1) ∧
         ∀ (β : Bool) (x : ℝ), 1 ≤ x → 𝒵 (cond β x (1 - x)) =
           ε β * P x * 𝔠.character.L 𝔠.ramifiedPlaces x *
-            thetaLarge W V 𝔠 (∫ p, coneIntegrand A X μ β x v' p ∂Measure.haar.prod Measure.haar)
+            ramifiedThetaIntegral W V 𝔠 (∫ p, coneIntegrand A X μ β x v' p ∂Measure.haar.prod Measure.haar)
               (stdRowDatum σ 𝔠.semilocalChar y) g :=
-    h_zeta_char v' hv' y hy 1 g (Or.inl rfl)
+    (h_zeta 𝔠).2 v' hv' y hy 1 g (Or.inl rfl)
   -- For `x ≥ 1`, hence for `x > -k`, Tate's integral of `v'` is `ε P(x) Λ(x) B(x) I`.
   let R (x : ℝ) : ℂ := ε true * P x * Λ x * (B x * I)
   have h_product : EqOn 𝒵 R (Ioi (-(k : ℝ))) := by
@@ -154,13 +159,13 @@ unitary group of `W` that of `(W, V)` vanishes on all Schwartz vectors and all d
 `stdRowDatum σ 𝔠.semilocalChar y`. Integrality at the ramified places of `𝔠` is the only condition
 on the matrices `y'` and `y`; their rows are indexed by `b`, and `σ`, `σ'` order these rows and
 those indexed by the basis of `V`, respectively `V'`, into a square matrix. -/
-theorem ThetaLargeVanishes.of_add_planes {k : ℕ} {W' : Space E n' s'} {V' : Space E r' t'}
-    {σ' : b ⊕ r' ≃ n'} (h_zero : ThetaLargeVanishes 𝔠 W' V' σ')
+theorem RamifiedThetaVanishes.of_add_planes {k : ℕ} {W' : Space E n' s'} {V' : Space E r' t'}
+    {σ' : b ⊕ r' ≃ n'} (h_zero : RamifiedThetaVanishes 𝔠 W' V' σ')
     (hk_le : ∀ w : InfinitePlace E, k ≤ μ w) {j : ℕ} (hj : 1 ≤ j) (W : Space E n s)
     (V : Space E r t) (σ : b ⊕ r ≃ n) (hn_even : 2 ∣ card n)
     (h_range : -(k : ℤ) ≤ card r - card n / 2) (h_rank : card n' = card n + 2 * j)
     (h_negCount_W : negCount s' = j + negCount s) (h_negCount_V : negCount t' = j + negCount t) :
-    ThetaLargeVanishes 𝔠 W V σ := by
+    RamifiedThetaVanishes 𝔠 W V σ := by
   induction j, hj using Nat.le_induction generalizing n r with
   | base =>
     have h_card_W : card b + card r = card n := card_sum.symm.trans (card_congr σ)
@@ -181,7 +186,7 @@ theorem ThetaLargeVanishes.of_add_planes {k : ℕ} {W' : Space E n' s'} {V' : Sp
       negCount_sumElim_hyperbolicSigns_unit s
     have h_neg_V : negCount (Sum.elim (hyperbolicSigns Unit) t) = negCount t + 1 :=
       negCount_sumElim_hyperbolicSigns_unit t
-    have h_above : ThetaLargeVanishes 𝔠 (hyperbolicSum Unit W) (hyperbolicSum Unit V) τ :=
+    have h_above : RamifiedThetaVanishes 𝔠 (hyperbolicSum Unit W) (hyperbolicSum Unit V) τ :=
       ih (hyperbolicSum Unit W) (hyperbolicSum Unit V) τ (by omega) (by omega) (by omega)
         (by omega) (by omega)
     exact h_above.of_add_plane (removePlanes Unit W) (removePlanes Unit V) σ hn_even hk_le h_range

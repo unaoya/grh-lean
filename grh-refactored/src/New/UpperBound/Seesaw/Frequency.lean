@@ -202,6 +202,13 @@ lemma zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fint
   apply h_ne
   simp [h_theta, pairWeil_apply, h_zeroTerm, y]
 
+/-- Read the finite zero-term lattice component in the rational coordinates of the two
+adelic frames.
+Rewritten from `New.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap`. -/
+def stringMapLatticeMatrix (x : G E ε) (x' : G E ε') (l : ι' × ι → 𝔸f E) :
+    Matrix ι' ι (𝔸f E) :=
+  (V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val
+
 /-- Let `M` be an adelic matrix and `l` a finite vector. Subtract `c g l`, where `g` is the finite
 part of `(x, x')` acting on `Hom (V, V')`, from the finite coordinates of the point of
 `Hom (V, V')` given by `M`. In rational coordinates the difference is the finite part of `M`
@@ -212,7 +219,8 @@ lemma xFin_mulVec_finCoord_homAtPoint_sub {x : G E ε} {x' : G E ε'} (M : Matri
     (V.hom V').xFin.val *ᵥ (finCoord (V.homAtPoint V' M) -
         (c • ((G.onHom (x, x')).2 : Matrix (ι' × ι) (ι' × ι) (𝔸f E))) *ᵥ l) =
       matrixToVec ((α : (𝔸f E)ˣ)⁻¹.val • M.map Prod.snd -
-        c • ((V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val)) := by
+        c • stringMapLatticeMatrix (V := V) (V' := V') x x' l) := by
+  unfold stringMapLatticeMatrix
   have h_xFin : (V.hom V').xFin.val = V'.xFin.val ⊗ₖ V.xFin⁻¹.valᵀ := rfl
   have h_cancel (A : Matrix ι' ι (𝔸f E)) : V'.xFin.val * (V'.xFin⁻¹.val * A) = A := by
     rw [← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
@@ -274,7 +282,7 @@ lemma exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap [Fintype X']
     zeroTermFinAtLatticeComponent_spec D gₐ rows cols hr hc hn _ _ h_zeroTerm h_unitary h_period
   change D.isotropicBasisFinᴴ *ᵥ (z - (star b⁻¹.val • g.val.val) *ᵥ l) = 0 at h_supp
   set sh : Matrix ι' ι (𝔸f E) := (Y.stringMap Y').map Prod.snd
-  let W : Matrix ι' ι (𝔸f E) := (V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val
+  let W := stringMapLatticeMatrix (V := V) (V' := V') x x' l
   have h_rat : (V.hom V').xFin.val *ᵥ (z - (star b⁻¹.val • g.val.val) *ᵥ l) =
       matrixToVec ((α : (𝔸f E)ˣ)⁻¹.val • sh - star b⁻¹.val • W) :=
     xFin_mulVec_finCoord_homAtPoint_sub (Y.stringMap Y') l (star b⁻¹.val)
@@ -286,7 +294,8 @@ lemma exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap [Fintype X']
     rw [← h_proj, Matrix.map_mul, Matrix.map_mul, ← mulVec_mulVec, ← mulVec_mulVec, h_supp,
       mulVec_zero, mulVec_zero]
   refine ⟨W, fun y hy ↦ ?_, fun p q h_deg ↦ ?_⟩
-  · rw [mem_lattice, ← mulVec_mulVec, ← mulVec_mulVec, mulVec_mulVec, Units.inv_mul, one_mulVec]
+  · change ((V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val) *ᵥ y ∈ _
+    rw [mem_lattice, ← mulVec_mulVec, ← mulVec_mulVec, mulVec_mulVec, Units.inv_mul, one_mulVec]
     exact IsIntMatrix.mulVec (fun p q ↦ hl (p, q)) hy
   · have h_entry : (α : (𝔸f E)ˣ)⁻¹.val * sh p q = star b⁻¹.val * W p q := by
       have h_lt : Y'.gradeOf p < Y.gradeOf q := by lia

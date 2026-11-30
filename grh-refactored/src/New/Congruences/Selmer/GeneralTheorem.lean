@@ -11,7 +11,7 @@ For finitely many Selmer data and Stickelberger systems (under the hypotheses of
 powers have short Selmer groups, values of small valuation at the elements of the systems, and
 values far from `1` at the tame generators. The character is `∏ ζ_𝔮 ^ λ_𝔮`, with the `λ_𝔮` of
 `New.Selmer.exists_twistPolynomials` and roots of unity `ζ_𝔮` from
-`New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add`.
+`New.Selmer.evaluationRootCutoff_spec`.
 
 * `New.Selmer.IsSmallTwist`: the bounds for one character.
 * `New.Selmer.exists_rootsOfUnity_ellVal_eval_le`: roots of unity that serve all powers up to `m`.
@@ -53,9 +53,10 @@ Rewritten from `New.Selmer.IsSmallTwist.exists_pow_eq_one`. -/
 noncomputable def smallTwistExponent (ψ : Gal(Ω/E) →* PadicAlgCl ℓ) : ℕ :=
   (orderOf ψ).factorization ℓ
 
+omit [NumberField.IsCMField E] in
 /-- A character killed by an `ℓ`-power is killed by the power read from its order.
 Rewritten from `New.Selmer.IsSmallTwist.exists_pow_eq_one`. -/
-lemma smallTwistExponent_spec {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {N : ℕ}
+lemma smallTwistExponent_spec [NumberField.IsCMField E] {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {N : ℕ}
     (hψ : ψ ^ ℓ ^ N = 1) : ψ ^ ℓ ^ smallTwistExponent ψ = 1 := by
   have hℓ : ℓ.Prime := Fact.out
   obtain ⟨d, -, hd⟩ := (Nat.dvd_prime_pow hℓ).1 (orderOf_dvd_of_pow_eq_one hψ)
@@ -143,6 +144,23 @@ lemma exists_map_eq_map_pow_of_isTameGenerator {C : Type} [CommMonoid C] {ψ : G
     (hA.exists_eq_pow_and_apply_conj_eq_pow hγ ψ h_near hqA (fun u _ ↦ DFunLike.congr_fun hq u)
       ⟨s * g * s⁻¹, hg.conj s⟩).left
   rwa [h_conj] at h_power
+
+omit [NumberField.IsCMField E] in
+/-- The valuation of the character minus one at a tame generator is a lower bound for its
+valuation on any element of inertia above the same place.
+Rewritten from `New.Selmer.exists_map_eq_map_pow_of_isTameGenerator`. -/
+lemma ellVal_map_sub_one_le_of_isTameGenerator {ψ : Gal(Ω/E) →* PadicAlgCl ℓ}
+    (hψ : IsLocallyConstant ψ) {q : ℕ} (hq_pos : 0 < q) (hq : ψ ^ q = 1)
+    {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hqA : A.valuation q = 1)
+    {γ : inertiaGroup Gal(Ω/E) A} (hγ : IsTameGenerator γ)
+    {g : Gal(Ω/E)} (hg : g ∈ inertiaAbove {w}) :
+    ellVal (ψ γ - 1) ≤ ellVal (ψ g - 1) := by
+  obtain ⟨a, ha⟩ := exists_map_eq_map_pow_of_isTameGenerator hψ hq hA hqA hγ hg
+  have h_fin : IsOfFinOrder (ψ γ) :=
+    isOfFinOrder_iff_pow_eq_one.2 ⟨q, hq_pos, DFunLike.congr_fun hq _⟩
+  apply ellVal_le_ellVal
+  rw [ha]
+  exact Period.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
 
 /-- Evaluation at `x` of `P` with `f j` put for the variable `j` is evaluation of `P` at the values
 of the `f j` at `x`. -/
@@ -268,7 +286,8 @@ lemma twistInertiaElement_spec (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl �
 unity and `ψ = X.twist hζ = ∏ (ζ u) ^ λ_u`. Let `S₀` contain the places above `ℓ`, let `v` be an
 auxiliary prime and `w` be `v` or its conjugate. For a generator `γ` of tame inertia at a place `A`
 of `Ω` above `w`, the valuation of `ψ γ - 1` is at most that of `ζ v - 1`, since `ζ v` is a power of
-`ψ γ`. -/
+`ψ γ`.
+Rewritten from `New.Selmer.TwistPolynomials.ellVal_twist_tameGenerator_sub_one_le`. -/
 lemma ellVal_twist_tameGenerator_sub_one_le
     (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl ℓ) ^ ℓ ^ N = 1)
     (hS₀ : placesDividing E ℓ ⊆ S₀) (v : X.auxPrimes) {w : FinPlace E}
@@ -279,19 +298,11 @@ lemma ellVal_twist_tameGenerator_sub_one_le
     obtain ⟨hv : v.val ∉ S₀, -, -, hv_star : star v.val ∉ S₀⟩ := X.auxiliary v v.property
     obtain rfl | rfl := hw
     exacts [fun hvℓ ↦ hv (hS₀ hvℓ), fun hvℓ ↦ hv_star (hS₀ hvℓ)]
-  let g := X.twistInertiaElement v w
   obtain ⟨hg, h_value⟩ := X.twistInertiaElement_spec hζ v hw
-  obtain ⟨a, ha⟩ : ∃ a : ℕ, X.twist hζ g = X.twist hζ γ ^ a :=
-    exists_map_eq_map_pow_of_isTameGenerator (X.isFromU1_twist hζ).isLocallyConstant
-      (X.twist_pow_eq_one hζ) hA (by simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]) hγ hg
-  have h_fin : IsOfFinOrder (X.twist hζ γ) := isOfFinOrder_iff_pow_eq_one.2
-    ⟨ℓ ^ N, NeZero.pos _, DFunLike.congr_fun (X.twist_pow_eq_one hζ) _⟩
-  refine ellVal_le_ellVal ?_
-  calc
-    ‖(ζ v - 1).val‖ = ‖X.twist hζ γ ^ a - 1‖ := by
-      rw [← ha, h_value, AddSubgroupClass.coe_sub, OneMemClass.coe_one]
-    _ ≤ ‖X.twist hζ γ - 1‖ :=
-      Period.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
+  have h_le := ellVal_map_sub_one_le_of_isTameGenerator
+    (X.isFromU1_twist hζ).isLocallyConstant (NeZero.pos (ℓ ^ N))
+    (X.twist_pow_eq_one hζ) hA (by simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]) hγ hg
+  simpa only [h_value, AddSubgroupClass.coe_sub, OneMemClass.coe_one] using h_le
 
 open scoped Classical in
 /-- Let `X` be twist polynomials, with a set `X.auxPrimes` of at most `s₀ / 2` auxiliary primes and
@@ -348,7 +359,6 @@ lemma isSmallTwist_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl ℓ) ^ �
     have h_finite : ellVal (ζ v - 1).val ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.coe_ne_top (h_far v)
     refine ⟨hg, ?_⟩
-    change X.twist hζ (X.twistInertiaElement v v) ≠ 1
     rw [h_value]
     simpa [ellVal_eq_top_iff, sub_eq_zero] using h_finite
   length_le i := by
@@ -367,7 +377,8 @@ end TwistPolynomials
 in at most `s₀` variables and the coordinates of the points `x i` have valuation at least `r`, with
 `v(P i (x i)) ≤ β i`, then there are roots of unity `ζ_u` of order dividing `ℓ ^ h₀`, one for each
 variable `u`, with `v(ζ_u - 1) ≤ r / m` and `v(P i ((ζ_u ^ j - 1)_u)) ≤ v(P i (x i)) + ε` for
-`1 ≤ j ≤ m`. -/
+`1 ≤ j ≤ m`.
+Rewritten from `New.Selmer.exists_rootsOfUnity_ellVal_eval_le`. -/
 lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {r : ℚ≥0} (hr : 0 < r)
     [Finite ι] {β : ι → ℝ≥0∞} (hβ : ∀ i : ι, β i ≠ ⊤) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ h₀ : ℕ, ∀ (σ : Type) [Fintype σ] (P : ι → MvPolynomial σ (intQpBar ℓ))
@@ -383,10 +394,13 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
   -- Apply the case of one exponent to the polynomials `P^{(j)}` that arise from `P` by putting
   -- `(1 + X) ^ j - 1` for each variable `X`, with points `x'` such that `(1 + x') ^ j = 1 + x`.
   have : Fintype ι := Fintype.ofFinite ι
-  obtain ⟨B, hB⟩ : ∃ B : ℝ≥0, (B : ℝ≥0∞) = ∑ p : ι × Set.Icc 1 m, β p.1 :=
-    ENNReal.canLift.prf _ (ENNReal.sum_ne_top.2 fun p _ ↦ hβ p.1)
-  obtain ⟨h₀, h_roots⟩ :=
-    exists_rootsOfUnity_ellVal_eval_le_add (ℓ := ℓ) s₀ (show 0 < r / m by positivity) B hε
+  let B := (∑ p : ι × Set.Icc 1 m, β p.1).toNNReal
+  have hB : (B : ℝ≥0∞) = ∑ p : ι × Set.Icc 1 m, β p.1 :=
+    ENNReal.coe_toNNReal (ENNReal.sum_ne_top.2 fun p _ ↦ hβ p.1)
+  have hrm : 0 < r / m := by positivity
+  let h₀ := evaluationRootCutoff (ℓ := ℓ) s₀ hrm B hε
+  obtain ⟨ζ₀, hζ₀⟩ := exists_isPrimitiveRoot_pow (ℓ := ℓ) h₀
+  have h_roots := evaluationRootCutoff_spec_of_primitiveRoot (ℓ := ℓ) s₀ hrm B hε hζ₀
   refine ⟨h₀, fun σ _ P x h_card hx hP ↦ ?_⟩
   let Ppow (p : ι × Set.Icc 1 m) : MvPolynomial σ (intQpBar ℓ) :=
     aeval (fun u : σ ↦ ((1 + X u) ^ (p.2 : ℕ) - 1 : MvPolynomial σ (intQpBar ℓ))) (P p.1)

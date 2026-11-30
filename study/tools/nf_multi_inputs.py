@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CFG = {"grh": ("CMLattice.exists_exponent_tsum", "Parameters.exists_hasNormalForm"),
+CFG = {"grh": ("CMLattice.exponentAtRoot_spec", "Parameters.hasNormalForm_atRoot"),
        "grh-compact": ("CMLattice.exists_formal_parameter", "Parameters.thetaProducts_normal_form")}
 
 

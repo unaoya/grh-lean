@@ -1,7 +1,8 @@
 module
 
 public import Lib.Cohomology.Hodge.DepthVanishing
-public import Lib.Cohomology.LerayHirsch
+public import Lib.Cohomology.Etale.ChartedSchemes
+public import Lib.Cohomology.Hodge.LerayHirsch
 
 /-!
 # Künneth formula: Hodge classes on X × X are sums of external products

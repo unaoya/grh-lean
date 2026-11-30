@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.LinearAlgebra.ComplexUnitaryMetric
 public import Lib.Adelic.Witt.WittTheorem
 public import Lib.DiscreteSeries.Haar.GramPolar
 public import Lib.General.Analysis.PackingAndSobolev
@@ -67,10 +68,22 @@ lemma exists_unitary_mulVec_eq [DecidableEq κ]
   · exact ⟨1, by simpa [eq_comm (b := v)] using h_norm.symm⟩
   -- Witt's theorem for the one-column matrices of `ω` and `v`
   have hv : v ≠ 0 := fun hv ↦ hω (by simpa [hv] using h_norm)
-  obtain ⟨u, hu⟩ : ∃ u : U (1 : Matrix κ κ ℂ),
-      (u : Matrix κ κ ℂ) * replicateCol Unit ω = replicateCol Unit v :=
-    witt ⟨I, by simp⟩ conjTranspose_one isUnit_one (.of_ne_zero hω) (.of_ne_zero hv)
-      (by simpa [← ext_iff, mul_apply, dotProduct] using h_norm)
+  let left (x : κ → ℂ) : Matrix Unit κ ℂ := of fun _ i ↦ (star x ⬝ᵥ x)⁻¹ * star (x i)
+  have h_left (x : κ → ℂ) (hx : x ≠ 0) : left x * replicateCol Unit x = 1 := by
+    ext i j
+    rw [Subsingleton.elim j i, Matrix.one_apply_eq]
+    change (∑ k : κ, ((star x ⬝ᵥ x)⁻¹ * star (x k)) * x k) = 1
+    simp_rw [mul_assoc]
+    rw [← Finset.mul_sum]
+    exact inv_mul_cancel₀ (fun h ↦ hx (dotProduct_star_self_eq_zero.1 h))
+  have h_gram : (replicateCol Unit ω)ᴴ * (1 : Matrix κ κ ℂ) * replicateCol Unit ω =
+      (replicateCol Unit v)ᴴ * (1 : Matrix κ κ ℂ) * replicateCol Unit v := by
+    simpa [← ext_iff, mul_apply, dotProduct] using h_norm
+  have hI : IsUnit (I - star I) := by simp
+  let u := wittTransportOrdered conjTranspose_one isUnit_one I hI (left ω) (left v) [()] h_gram
+  have hu : (u : Matrix κ κ ℂ) * replicateCol Unit ω = replicateCol Unit v :=
+    wittTransportOrdered_mul conjTranspose_one isUnit_one I hI (h_left ω hω) (h_left v hv)
+      [()] (by simp) (by simp) h_gram
   exact ⟨u, by rwa [← replicateCol_mulVec, replicateCol_inj] at hu⟩
 
 /-- For nonempty `κ` with `k` elements, the set `|ω|² < a` in `ℂ ^ κ` is the ball of radius `√a`, of
@@ -348,17 +361,10 @@ open New U MeasureTheory ENNReal Fintype Matrix.Norms.L2Operator
 variable {n : Type} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ} [IsHermitianInvolution J]
   {S : Type} [Group S] [MeasurableSpace S]
 
-/-- The distance on `U J` is the operator norm of the difference of matrices. -/
-noncomputable instance : MetricSpace (U J) := isClosedEmbedding_U.toIsEmbedding.comapMetricSpace _
-
 /-- Closed balls of `U J` are compact, as `U J` is a closed set of matrices. -/
 instance : ProperSpace (U J) where
   isCompact_closedBall x r :=
     isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall (x : Matrix n n ℂ) r)
-
-theorem New.isCompact_U_norm_le (T : ℝ) : IsCompact {y : U J | ‖(y : Matrix n n ℂ)‖ ≤ T} := by
-  simpa [Set.preimage] using
-    isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall (0 : Matrix n n ℂ) T)
 
 namespace New.DiscreteSeries
 

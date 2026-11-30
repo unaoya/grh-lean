@@ -1,6 +1,6 @@
 module
 
-public import New.Spanning.Frames.FixedLines
+public import New.Spanning.MainTerm.FixedLines
 public import New.Spanning.MainTerm.SiegelTopBound
 
 /-!
@@ -8,13 +8,13 @@ public import New.Spanning.MainTerm.SiegelTopBound
 
 The finite half of the input of the sieve `New.Filling.sieve`.
 
-* `New.Filling.IsFillingData.exists_intermediateGroup_sieveSystem`: read the completions at a finite
+* `New.Filling.IsFillingData.sieveSystem_vectorFixerOnPlaces`: read the completions at a finite
   set `T` of places as one ring `LocProd T`. There is a subgroup `Z` of the unitary group over it
   that contains the components at `T` of the integral elements fixing given vectors at a set `Sg` of
   chosen places, and for which the forms `New.Floors.PlaceData.floorForm` and the density
   `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `New.SieveSystem`.
 
-The subgroup is that of `New.Filling.IsFillingData.exists_intermediateGroup_norm_floorForm_div_le`,
+The subgroup is that of `New.Filling.IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces`,
 which bounds the form of floor `0`: it saves the power `b ^ (6 * 𝔰.k)` of the base `b` of the
 filling for each place in a given set `Sg` of chosen places.
 
@@ -81,6 +81,7 @@ lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CM
       F.groupMeasure K * F.groupMeasure F.congruenceSubgroup * (F.groupMeasure K + 2⁻¹ ^ 𝔰.n) :=
     massIntegral_le_main_add_error ⟨K, P.unitaryLevel_le_unitaryLevel_one, le_rfl⟩ le_rfl
       modulus_le_half (by grind [S.pow_chain, Nat.le_self_pow (n := 4) (by norm_num) 𝔰.n])
+      (some (ValuationPairOps.locProd T))
   grw [h_main_term, ← half_pow_le_inv_pow_six]
   gcongr
   calc F.groupMeasure K + 2⁻¹ ^ 𝔰.n
@@ -215,8 +216,9 @@ adelic element whose reduction lies in `S.fixer Sg d`, that is, fixes `d w` for 
 the orbital integral `F.floorForm 0` of `Z.besselVector` (the translates of the generic character by
 the cosets of `K(g)` in `Z`), divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^ 2`, is
 a real number between `0` and `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`, where `b = S.b` is the size
-parameter and `k = 𝔰.k` the rank of the definite summand. -/
-theorem IsFillingData.exists_intermediateGroup_norm_floorForm_div_le {E : Type} {𝔰 : Shape}
+parameter and `k = 𝔰.k` the rank of the definite summand.
+Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_norm_floorForm_div_le`. -/
+theorem IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces {E : Type} {𝔰 : Shape}
     [Field E] [CMType E]
     [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
@@ -224,15 +226,19 @@ theorem IsFillingData.exists_intermediateGroup_norm_floorForm_div_le {E : Type} 
       5)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
-    ∃ Z : F.IntermediateGroup,
-      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.fixer Sg d → S.toPlaces T k ∈ Z.val) ∧
-      ∀ p q : ℕ → (LocProd T)ˣ,
-        0 ≤ F.floorForm 0 p q Z.besselVector 1 / Z.massRatio.toReal ∧
-        ‖F.floorForm 0 p q Z.besselVector 1 / Z.massRatio.toReal‖ ≤
-          (1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg := by
-  obtain ⟨Z, h_mem, h_floorZeroForm_le⟩ := hF.exists_intermediateGroup_places Sg d Fact.out
-  refine ⟨Z, h_mem, fun p q ↦
-    ⟨?_, hF.norm_floorForm_zero_div_massRatio_le Z #Sg h_floorZeroForm_le p q⟩⟩
+    let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
+      (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
+    ∀ p q : ℕ → (LocProd T)ˣ,
+      0 ≤ F.floorForm 0 p q Z.besselVector 1 / Z.massRatio.toReal ∧
+      ‖F.floorForm 0 p q Z.besselVector 1 / Z.massRatio.toReal‖ ≤
+        (1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg := by
+  let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
+    (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
+  have h_floorZeroForm_le := (hF.vectorFixerOnPlaces_spec Sg d Fact.out).2.2
+  dsimp only
+  intro p q
+  change 0 ≤ F.floorForm 0 p q Z.besselVector 1 / Z.massRatio.toReal ∧ _
+  refine ⟨?_, hF.norm_floorForm_zero_div_massRatio_le Z #Sg h_floorZeroForm_le p q⟩
   rw [floorForm_zero_eq_integral hF.gauge (isCut_besselVector Z), ← Complex.ofReal_div]
   positivity
 
@@ -281,36 +287,40 @@ by `S.frequencyDecay T ξ` times the weights `finHeadWeight (n ^ 6)` of `p` and 
 continuous, and positive semidefinite on sequences with a common entry at `ϱ`; and
 `‖J 0 p q‖ ≤ (1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`. Here `ψ = S.charOnPlaces T` is the additive
 character of `S` restricted to `T`, `b = S.b` is the size parameter, `n = 𝔰.n = ϱ + 1` and `k = 𝔰.k`
-is the rank of the definite summand. -/
-lemma IsFillingData.exists_intermediateGroup_sieveSystem {E : Type} {𝔰 : Shape} [Field E] [CMType E]
+is the rank of the definite summand.
+Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_sieveSystem`. -/
+lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [Field E] [CMType E]
     [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
     {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
       5)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
-    ∃ Z : F.IntermediateGroup,
-      -- (a)
-      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.fixer Sg d → S.toPlaces T k ∈ Z.val) ∧
-      -- (b)
-      SieveSystem unitOrOne (fun u : (LocProd T)ˣ ↦ ratToPlaces T S.M⁻¹ * ↑u⁻¹) 𝔰.ϱ
+    let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
+      (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
+    SieveSystem unitOrOne (fun u : (LocProd T)ˣ ↦ ratToPlaces T S.M⁻¹ * ↑u⁻¹) 𝔰.ϱ
         (fun (j : ℕ) (p q : ℕ → (LocProd T)ˣ) ↦ (if j ≤ 𝔰.ϱ then F.floorForm j p q Z.besselVector 1
           else F.lastEntryDensity (S.piNAt T) Z p q) / Z.massRatio.toReal)
         (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg)
         (finHeadWeight (𝔰.n ^ 6)) (S.frequencyDecay T) := by
   -- `Z` and the bottom bound come from the bound of floor `0`; the steps are the descent of the
   -- floors below the top and `integral_lastEntryDensity` at the top.
-  obtain ⟨Z, h_mem, h_floor_zero⟩ := hF.exists_intermediateGroup_norm_floorForm_div_le Sg d
+  let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
+    (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
+  have h_floor_zero := hF.norm_floorForm_div_le_vectorFixerOnPlaces Sg d
+  change SieveSystem _ _ _ (fun j p q ↦ (if j ≤ 𝔰.ϱ then F.floorForm j p q Z.besselVector 1
+    else F.lastEntryDensity (S.piNAt T) Z p q) / Z.massRatio.toReal) _ _ _ _
   obtain ⟨pow_four_le, half_pow_le_inv_pow_six, pow_seven_le⟩ : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧
     3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k := S.pow_chain
   rw [← hF.psi_eq]
-  refine ⟨Z, h_mem, by simp, fun j p q ξ hj ↦ ?step, fun a t ha ↦ ?posSemidef, ?continuous,
+  refine ⟨by simp, fun j p q ξ hj ↦ ?step, fun a t ha ↦ ?posSemidef, ?continuous,
     fun p q ↦ ?bottom, fun j p q hj hξ ↦ ?off_diagonal⟩
   case step =>
     -- floor `j` is the integral of floor `j + 1`
     simp_rw [← mul_div_assoc, integral_div, ite_eq_left hj]
     split_ifs with hj'
-    · obtain ⟨h_int, h_eq⟩ := hF.gauge.integral_psi_mul_floorForm_succ (p := p) (q := q)
+    · let Γ := hF.gauge (ops := some (ValuationPairOps.locProd T))
+      obtain ⟨h_int, h_eq⟩ := Γ.integral_psi_mul_floorForm_succ (p := p) (q := q)
         (isCut_besselVector Z) ⟨j, hj'⟩ 1 ξ (hF.lintegral_formMajorant_ne_top Z 0 hj (by omega))
       simp only [one_mul] at h_int h_eq
       rw [h_eq]

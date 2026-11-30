@@ -5,6 +5,7 @@ public import Lib.PadicHodge.PeriodRings.Ainf
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Cohomology.Etale.PadicTestAlgebras
+public import Lib.General.Algebra.CommutativeAlgebraFunctors
 
 /-!
 # Divided power ideal, p-adic test rings, tilt, Witt vectors and reduction modulo p
@@ -148,10 +149,6 @@ variable {C C' : Type 1} [Category C] [Category C'] {S : Type} [CommRing S] (p :
 
 /-! ### Tensor products of coefficients -/
 
-/-- For a functor Φ to commutative S-algebras, the functor of underlying S-modules. -/
-abbrev asModules (Φ : C ⥤ CommAlg S) : C ⥤ ModuleCat S :=
-  Φ ⋙ forget₂ (CommAlg S) (AlgCat S) ⋙ forget₂ (AlgCat S) (ModuleCat S)
-
 /-- For a module M over the S-algebra T, the functor X ↦ M ⊗_S X from S-modules to T-modules. -/
 def tensorWith : ModuleCat.{0} S ⥤ ModuleCat T where
   obj X := ModuleCat.of T (M ⊗[S] X)
@@ -225,12 +222,6 @@ abbrev Comparison.ofModuleHom {Φ' : C' ⥤ ModuleCat S} (β : φ ⋙ Φ ⟶ Φ'
 /-- The cohomological comparison datum along a functor φ: C' → C from an abelian-group-valued
 functor N to N∘φ, with identity coefficient map. -/
 abbrev Comparison.restrict : Comparison N (φ ⋙ N) := of φ (𝟙 (φ ⋙ N))
-
-/-- Base change along S → T: the functor B ↦ T ⊗_S B from commutative S-algebras to commutative
-T-algebras. -/
-def algBaseChange : CommAlg S ⥤ CommAlg T where
-  obj A := CommAlgCat.of T (T ⊗[S] A)
-  map f := CommAlgCat.ofHom (Algebra.TensorProduct.lTensor T f.1)
 
 variable (S) [Algebra Ainf T]
 
@@ -354,17 +345,6 @@ instance : Algebra Ainf OFlat := constantCoeff.toAlgebra
 
 instance : Algebra Ainf OC := (fontaineTheta ..).toAlgebra
 
-/-- For a ring S with a map to W(k), by default S = W(k), the functor sending a k-algebra b to
-its p-typical Witt vectors W(b), as an S-algebra. -/
-def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S]
-    [Algebra S (WittVector p k)] : CommAlg k ⥤ CommAlg S where
-  -- `W(b)` is an `S`-algebra through `S → W(k) → W(b)`.
-  obj b := @CommAlgCat.of S _ (WittVector p b) _
-    ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
-  map f := by
-    use map f.hom
-    exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
-
 /-- For an A_inf-algebra T, the functor sending an O^♭-algebra b to the p-adic completion of T
 ⊗_{A_inf} W(b). -/
 abbrev periodAlg : CommAlg OFlat ⥤ CommAlg T :=
@@ -399,14 +379,6 @@ variable (M S : Type _) {S' Λ : Type*} [CommRing M] [CommRing S] [CommRing S'] 
 instance : Algebra (ZMod p) OFlat := algebra ..
 
 deriving instance Algebra (ZMod p), IsScalarTower (ZMod p) OFlat for @CFlat p _
-
-/-- For every commutative ring A, the algebra of locally constant functions Spec A → ℤ/p
-(`New.Variety.locConstAlg`) is perfect. -/
-instance perfectRing_locConstAlg (A : CommRingCat) : PerfectRing (locConstAlg A) p := by
-  -- Frobenius is the identity, by Fermat's little theorem at each point.
-  have h_frob : (fun x : locConstAlg A ↦ x ^ p) = _root_.id :=
-    funext fun x ↦ ext fun _ ↦ pow_card _
-  exact ⟨by simpa only [h_frob] using bijective_id⟩
 
 /-! ### The element p♭ -/
 

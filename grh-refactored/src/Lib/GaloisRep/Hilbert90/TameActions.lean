@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Lib.GaloisRep.BaseChange.Defs
 
 /-!
 # Hilbert 90 for GL_n and units under tame actions on Artinian, finite or profinite rings
@@ -481,6 +482,46 @@ lemma IsTameAtLevel.exists_fixed_separating (h_tame : IsTameAtLevel σ p m)
   have hy_mul : d ^ (l + 1) * y = d ^ l := by simpa [smul_eq_mul] using hy
   exact ⟨tameNormSeparator σ p d y, h_tame.tameNormSeparator_spec hd hM l y hy_mul⟩
 
+/-- Assemble a matrix by taking column `j` from the fixed matrix indexed by `f j`.
+Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+def fixedMatrixByColumns {k : ℕ} (G : Fin k → Matrix n n R) (f : n → Fin k) :
+    Matrix n n R :=
+  of fun i j ↦ G (f j) i j
+
+omit [DecidableEq n] in
+/-- The new matrix is fixed because the semilinear action operates column by column.
+Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+lemma fixedMatrixByColumns_fixed {k : ℕ} {c : Matrix n n R}
+    {τ : Matrix n n R →ₛₗ[σ] Matrix n n R}
+    (hτ : ∀ v : Matrix n n R, τ v = c * v.map σ)
+    (G : Fin k → Matrix n n R) (hG : ∀ i, τ (G i) = G i) (f : n → Fin k) :
+    τ (fixedMatrixByColumns G f) = fixedMatrixByColumns G f :=
+  (hτ _).trans <| ext fun i j ↦ congrFun₂ ((hτ _).symm.trans (hG (f j))) i j
+
+/-- A fixed spanning combination of the identity ensures that at least one column choice has
+determinant outside the prime. Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+lemma exists_fixedMatrixByColumns_det_notMem {k : ℕ}
+    (P : Ideal R) [P.IsPrime] {r : R} (hr : r ∉ P) (s : Fin k → R) (G : Fin k → Matrix n n R)
+    (hG : ∑ i : Fin k, s i • G i = r • 1) :
+    ∃ f : n → Fin k, (fixedMatrixByColumns G f).det ∉ P := by
+  by_contra! h_all
+  have h_det : (∑ i, s i • G i)ᵀ.det ∈ P := by
+    -- The rows of the transpose are sums, so the multilinear `det` expands into a sum over the
+    -- choices `f j` of one summand `s (f j) • (G (f j))ᵀ j` for each row `j`.
+    have h_rows : (∑ i, s i • G i)ᵀ = fun j : n ↦ ∑ i, s i • (G i)ᵀ j :=
+      funext₂ fun j l ↦ by simp [Matrix.sum_apply, Finset.sum_apply]
+    rw [h_rows]
+    change detRowAlternating (fun j : n ↦ ∑ i, s i • (G i)ᵀ j) ∈ P
+    rw [← AlternatingMap.coe_multilinearMap, MultilinearMap.map_sum]
+    refine sum_mem fun f _ ↦ ?_
+    rw [MultilinearMap.map_smul_univ]
+    refine P.smul_mem _ ?_
+    change (fixedMatrixByColumns G f)ᵀ.det ∈ P
+    simpa only [det_transpose] using h_all f
+  -- but the determinant of `r • 1` is a power of `r`, which lies outside `P`
+  have h_pow : r ^ Fintype.card n ∈ P := by simpa [hG] using h_det
+  exact P.primeCompl.pow_mem hr (Fintype.card n) h_pow
+
 /-- Let `σ` be tame at level `m`: `σ m = m`, `σ ^ p = 1` with `0 < p`, some `e` has trace
 `∑ i < p, (σ ^ i) e ≡ 1 mod m`, and for `0 < i < p` every prime modulo which `σ ^ i` is the identity
 contains `m`. Let `τ v = c * σ v` be a `σ`-semilinear map of period `p` on `n × n` matrices over
@@ -490,32 +531,13 @@ lemma IsTameAtLevel.exists_fixed_det_notMem (h_tame : IsTameAtLevel σ p m) {c :
     {τ : Matrix n n R →ₛₗ[σ] Matrix n n R}
     (hτ : ∀ v : Matrix n n R, τ v = c * v.map σ) (hτ_period : ∀ v : Matrix n n R, τ^[p] v = v)
     (P : Ideal R) [P.IsPrime] (hm : m ∉ P) : ∃ v : Matrix n n R, τ v = v ∧ v.det ∉ P := by
-  -- `r • 1` is a combination of fixed matrices `G i`, with `r ∉ P`. Expand its determinant, a power
-  -- of `r`, by columns. As `τ` acts column by column, a matrix whose columns are taken from the
-  -- `G i` is fixed, and one of these has determinant outside `P`.
-  by_contra! h_all
   obtain ⟨r, hr, h_span⟩ := h_tame.exists_smul_mem_span_fixedPoints τ hτ_period P hm
   obtain ⟨k, s, G, hG⟩ : ∃ (k : ℕ) (s : Fin k → R) (G : Fin k → fixedPoints τ),
       ∑ i : Fin k, s i • (G i : Matrix n n R) = r • 1 :=
     Submodule.mem_span_set'.mp (h_span 1)
-  have h_det : (∑ i, s i • (G i).val)ᵀ.det ∈ P := by
-    -- The rows of the transpose are sums, so the multilinear `det` expands into a sum over the
-    -- choices `f j` of one summand `s (f j) • (G (f j))ᵀ j` for each row `j`.
-    have h_rows : (∑ i, s i • (G i).val)ᵀ = fun j : n ↦ ∑ i, s i • (G i).valᵀ j :=
-      funext₂ fun j l ↦ by simp [Matrix.sum_apply, Finset.sum_apply]
-    rw [h_rows]
-    change detRowAlternating (fun j : n ↦ ∑ i, s i • (G i).valᵀ j) ∈ P
-    rw [← AlternatingMap.coe_multilinearMap, MultilinearMap.map_sum]
-    refine sum_mem fun f _ ↦ ?_
-    rw [MultilinearMap.map_smul_univ]
-    refine P.smul_mem _ ?_
-    have h_fixed : τ (of fun i j : n ↦ (G (f j)).val i j) = of fun i j : n ↦ (G (f j)).val i j :=
-      (hτ _).trans <| ext fun i j ↦ congrFun₂ ((hτ _).symm.trans (G (f j)).prop) i j
-    have h_mem : (of fun (i j) ↦ (G (f j) : Matrix n n R) i j).det ∈ P := h_all _ h_fixed
-    rwa [← det_transpose] at h_mem
-  -- but the determinant of `r • 1` is a power of `r`, which lies outside `P`
-  have h_pow : r ^ Fintype.card n ∈ P := by simpa [hG] using h_det
-  exact P.primeCompl.pow_mem hr (Fintype.card n) h_pow
+  let H (i : Fin k) : Matrix n n R := G i
+  obtain ⟨f, hf⟩ := exists_fixedMatrixByColumns_det_notMem P hr s H hG
+  exact ⟨fixedMatrixByColumns H f, fixedMatrixByColumns_fixed hτ H (fun i ↦ (G i).prop) f, hf⟩
 
 /-- Average the trace-one matrix along the semilinear orbit.
 Rewritten from `New.IsTameAtLevel.exists_fixed_eq_one_add_smul`. -/

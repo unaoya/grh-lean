@@ -9,12 +9,12 @@ The big cell of the Bruhat decomposition for the unipotent group `𝖴` = `New.S
 (isometries that are block upper unitriangular in the basis below), over a ring with involution. The
 existence of the decomposition is proved assuming an element `τ` with `τ + star τ = 1` (`TraceOne`).
 
-* `New.Filling.exists_big_cell_decomp`: over a field with such a `τ`, if the leading minors
-  `δ_1, …, δ_{n-1}` of `Z(γ)` are nonzero, then `γ ∈ 𝖴 w_p σ 𝖴` with `σ` fixing the hyperbolic
+* `New.Filling.bigCellFactors` and `New.Filling.bigCellFactors_spec`: over a field with such a `τ`,
+  if the leading minors `δ_1, …, δ_{n-1}` of `Z(γ)` are nonzero, then `γ ∈ 𝖴 w_p σ 𝖴` with `σ` fixing the hyperbolic
   pairs. Here `n = ϱ + 1`.
 * `New.Filling.big_cell_factors_unique`: the element `u⁻¹ w_p σ u'` determines `p a` for `a < ϱ`,
   `σ`, `u` and `u'`. `New.Filling.big_cell_unique` is the case of one fixed `σ`.
-* `New.Filling.exists_integral_big_cell_decomp`, `New.Filling.big_cell_factors_mem_intGL`: for a
+* `New.Filling.bigCellFactors_integral_spec`, `New.Filling.big_cell_factors_mem_intGL`: for a
   form that is unimodular over a subring `R` closed under `star` (`IsStarStable R`), the factors of
   an element of `GL(R)` whose leading minors are units of `R` lie in `GL(R)`.
 
@@ -255,84 +255,116 @@ lemma integralBigCellStep_spec [IsHermitianUnit T.splitGram]
   exact ⟨hν v, (heisenbergElem_mem_floorUnipotent j v).1, hν v', hv',
     by simp [integralBigCellStep, mul_assoc], v_int, v'_int, mul_mem (inv_mem g_int) v'_int⟩
 
-/-- The normal form on the big cell, with integrality. Let the form be unimodular over `R`, let
-`γ` lie in `GL(R)`, and let the leading minors `δ_1, …, δ_{n-1}` of `Z(γ)`, the matrix of
-products of the frame with its image, have inverses in `R` (here `n = ϱ + 1`). Then for every
-`j ≤ ϱ` we have `γ = u⁻¹ w_p σ u'`, where `u` and `u'` are in the unipotent group `𝖴`, `w_p`
-exchanges `e_a` and `e*_a` up to the scalars `p a` for `a < j` and `σ` fixes these pairs; `u`,
-`u'` and `σ` lie in `GL(R)` and the first `j` entries of `p` are units of `R`. -/
-theorem exists_integral_big_cell_decomp [IsHermitianUnit T.splitGram]
+/-- The pivot at floor `a` is the ratio of consecutive leading minors. The units `δ` are
+indexed starting with the order-zero minor, and pivots beyond the hyperbolic pairs are set to 1.
+Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+def bigCellPivot (δ : Fin 𝔰.n → Aˣ) (a : ℕ) : Aˣ :=
+  if ha : a < 𝔰.ϱ then δ (Fin.succ ⟨a, ha⟩) * (δ (Fin.castSucc ⟨a, ha⟩))⁻¹ else 1
+
+/-- The two unipotent factors and the isometry remaining after the first `j` floors are cleared.
+Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+noncomputable def bigCellFactors [IsHermitianUnit T.splitGram] [TraceOne A]
+    (γ : T.G) (δ : Fin 𝔰.n → Aˣ) (j : Fin 𝔰.n) : T.G × T.G × T.G :=
+  Fin.induction (1, 1, γ) (fun l f ↦
+    let q := integralBigCellStep l f.2.2 (bigCellPivot δ l)
+    (q.1⁻¹ * f.1, q.2.1⁻¹ * f.2.1, q.2.2)) j
+
+/-- If the leading minors of `γ` have inverses in the subring `R`, then the factors of an
+integral isometry on the big cell are integral. At stage `j`, the remaining isometry fixes the
+first `j` hyperbolic pairs and the first `j` pivots are units of `R`.
+Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+theorem bigCellFactors_integral_spec [IsHermitianUnit T.splitGram]
     [TraceOne A] {R : Subring A} [IsStarStable R]
     (hT : IsUnimodular R T.splitGram) (hγ : γ.val ∈ intGL 𝔰.BesselIndex R)
-    (h_minor : ∀ l : Fin 𝔰.ϱ, ∃ d ∈ R, leadingMinor (T.frameGram γ) l.succ.castSucc * d = 1)
-    (j : Fin 𝔰.n) :
-    ∃ᵉ (u ∈ T.besselU) (u' ∈ T.besselU) (p : ℕ → Aˣ) (σ ∈ T.floorGroup j),
-      γ = u⁻¹ * (weylElem j p * σ) * u' ∧
-      u.val ∈ intGL 𝔰.BesselIndex R ∧
-      u'.val ∈ intGL 𝔰.BesselIndex R ∧
-      σ.val ∈ intGL 𝔰.BesselIndex R ∧
+    (δ : Fin 𝔰.n → Aˣ) (hδ : ∀ l, leadingMinor (T.frameGram γ) l.castSucc = (δ l).val)
+    (hδ_inv : ∀ l : Fin 𝔰.ϱ, ((δ l.succ)⁻¹ : Aˣ).val ∈ R) (j : Fin 𝔰.n) :
+    let f := bigCellFactors γ δ j
+    let p := bigCellPivot δ
+    f.1 ∈ T.besselU ∧ f.2.1 ∈ T.besselU ∧ f.2.2 ∈ T.floorGroup j ∧
+      γ = f.1⁻¹ * (weylElem j p * f.2.2) * f.2.1 ∧
+      f.1.val ∈ intGL 𝔰.BesselIndex R ∧ f.2.1.val ∈ intGL 𝔰.BesselIndex R ∧
+      f.2.2.val ∈ intGL 𝔰.BesselIndex R ∧
       ∀ a : ℕ, a < j → (p a).val ∈ R ∧ ((p a)⁻¹ : Aˣ).val ∈ R := by
-  -- Induction on `j`: the pivot `⟨e_j, σ e_j⟩` is a unit of `R`, and two Heisenberg elements
-  -- clear its column and row.
   induction j using Fin.induction with
   | zero =>
-    exact ⟨1, one_mem _, 1, one_mem _, 1, γ, by simp, by simp, one_mem _, one_mem _, hγ, by simp⟩
+    exact ⟨one_mem _, one_mem _, by simp [bigCellFactors], by simp [bigCellFactors],
+      one_mem _, one_mem _, hγ, by simp⟩
   | succ j ih =>
-    obtain ⟨u, hu, u', hu', p, σ, hσ, rfl, u_int, u'_int, σ_int, p_int⟩ := ih
-    obtain ⟨d, hd, h_one⟩ := h_minor j
-    -- `w_p σ` is integral and has the same minors as `γ`, so the pivot is a unit of `R`
-    rw [leadingMinor_frameGram_besselU_mul hu hu'] at h_one
+    let p := bigCellPivot δ
+    let f := bigCellFactors γ δ j.castSucc
+    obtain ⟨hu, hu', hσ, h_eq, u_int, u'_int, σ_int, p_int⟩ := ih
+    change γ = f.1⁻¹ * (weylElem j p * f.2.2) * f.2.1 at h_eq
+    have h_prev := hδ j.castSucc
+    have h_next := hδ j.succ
+    rw [h_eq, leadingMinor_frameGram_besselU_mul hu hu'] at h_prev h_next
+    have h_one : leadingMinor (T.frameGram (weylElem j p * f.2.2).val) j.succ.castSucc *
+        ((δ j.succ)⁻¹ : Aˣ).val = 1 := by
+      rw [h_next, Units.mul_inv]
     have w_int : (weylElem j p : T.G).val ∈ intGL 𝔰.BesselIndex R :=
       weylOn_mem_intGL hT (by simpa using p_int)
-    let y := bigCellPivotInverse j p σ d
-    obtain ⟨hy, h_pivot⟩ : y ∈ R ∧ σ.val (eStar j) (inl j) * y = 1 :=
-      bigCellPivotInverse_spec hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix hd h_one
-    let x : Aˣ := Units.mkOfMulEqOne (σ.val (eStar j) (inl j)) y h_pivot
-    have x_int : x.val ∈ R ∧ (x⁻¹ : Aˣ).val ∈ R := ⟨σ_int.isIntMatrix _ _, hy⟩
-    -- split `σ` at floor `j` as `a w_j(x) τ b⁻¹`, where `τ` fixes the first `j + 1` pairs
-    let q := integralBigCellStep j σ x
-    let a := q.1
-    let b := q.2.1
-    let τ := q.2.2
-    obtain ⟨ha, ha_floor, hb, hτ, h_split, a_int, b_int, τ_int⟩ :
-        a ∈ T.besselU ∧ a ∈ T.floorGroup j ∧ b ∈ T.besselU ∧ τ ∈ T.floorGroup (j + 1) ∧
-          σ = a * floorWeyl j x.val * τ * b⁻¹ ∧
-          a.val ∈ intGL 𝔰.BesselIndex R ∧ b.val ∈ intGL 𝔰.BesselIndex R ∧
-          τ.val ∈ intGL 𝔰.BesselIndex R :=
-      integralBigCellStep_spec hT hσ σ_int x rfl x_int
-    refine ⟨a⁻¹ * u, mul_mem (inv_mem ha) hu, b⁻¹ * u', mul_mem (inv_mem hb) hu', update p j x, τ,
-      hτ, ?_, mul_mem (inv_mem a_int) u_int, mul_mem (inv_mem b_int) u'_int, τ_int, fun c hc ↦ ?_⟩
-    · -- `weylElem j p` commutes with `a` and `w_j(x)`
-      simp [h_split, mul_assoc, weylElem_succ, weylElem_mul_left_comm, ha_floor]
-    · -- the new entry `x` and the first `j` entries of `p` are units of `R`
-      obtain rfl | h_ne := eq_or_ne c j
-      · rwa [update_self]
-      · have h_lt : c < (j.castSucc : ℕ) := lt_of_le_of_ne (Nat.le_of_lt_succ hc) h_ne
-        rw [update_of_ne h_ne]
-        exact p_int c h_lt
+    let y := bigCellPivotInverse j p f.2.2 ((δ j.succ)⁻¹ : Aˣ).val
+    obtain ⟨hy, h_pivot⟩ : y ∈ R ∧ f.2.2.val (eStar j) (inl j) * y = 1 :=
+      bigCellPivotInverse_spec hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix (hδ_inv j) h_one
+    have hx : f.2.2.val (eStar j) (inl j) = (p j).val := by
+      have h_mul := h_pivot
+      change f.2.2.val (eStar j) (inl j) *
+        (leadingMinor (T.frameGram (weylElem j p * f.2.2).val) j.castSucc.castSucc *
+          ((δ j.succ)⁻¹ : Aˣ).val) = 1 at h_mul
+      rw [h_prev, ← mul_assoc] at h_mul
+      rw [Units.mul_inv_eq_one] at h_mul
+      change _ = (bigCellPivot δ j).val
+      rw [bigCellPivot, dite_eq_left j.is_lt, Units.val_mul, Units.eq_mul_inv_iff_mul_eq]
+      exact h_mul
+    have x_int : (p j).val ∈ R ∧ ((p j)⁻¹ : Aˣ).val ∈ R := by
+      refine ⟨hx ▸ σ_int.isIntMatrix _ _, ?_⟩
+      rw [hx] at h_pivot
+      rwa [Units.mul_eq_one_iff_inv_eq.mp h_pivot]
+    let q := integralBigCellStep j f.2.2 (p j)
+    obtain ⟨ha, ha_floor, hb, hτ, h_split, a_int, b_int, τ_int⟩ :=
+      integralBigCellStep_spec hT hσ σ_int (p j) hx x_int
+    change q.1⁻¹ * f.1 ∈ T.besselU ∧ q.2.1⁻¹ * f.2.1 ∈ T.besselU ∧
+      q.2.2 ∈ T.floorGroup (j + 1) ∧
+      γ = (q.1⁻¹ * f.1)⁻¹ * (weylElem (j + 1) p * q.2.2) * (q.2.1⁻¹ * f.2.1) ∧
+      (q.1⁻¹ * f.1).val ∈ intGL 𝔰.BesselIndex R ∧
+      (q.2.1⁻¹ * f.2.1).val ∈ intGL 𝔰.BesselIndex R ∧
+      q.2.2.val ∈ intGL 𝔰.BesselIndex R ∧
+      ∀ a : ℕ, a < j.succ → (p a).val ∈ R ∧ ((p a)⁻¹ : Aˣ).val ∈ R
+    refine ⟨mul_mem (inv_mem ha) hu, mul_mem (inv_mem hb) hu', hτ, ?_,
+      mul_mem (inv_mem a_int) u_int, mul_mem (inv_mem b_int) u'_int, τ_int, fun a hlt ↦ ?_⟩
+    · change f.2.2 = q.1 * floorWeyl j (p j).val * q.2.2 * q.2.1⁻¹ at h_split
+      have h_a : q.1 ∈ T.floorGroup j := ha_floor
+      have h_w : (floorWeyl j (p j).val : T.G) ∈ T.floorGroup j := floorWeyl_mem_floorGroup
+      simp only [h_eq, h_split, _root_.mul_inv_rev, inv_inv, mul_assoc, weylElem_succ]
+      rw [weylElem_left_comm h_a, weylElem_left_comm h_w]
+    · obtain rfl | h_ne := eq_or_ne a (j : ℕ)
+      · exact x_int
+      · exact p_int a (lt_of_le_of_ne (Nat.le_of_lt_succ hlt) h_ne)
 
-/-- The normal form on the big cell over a field with an element `τ` such that `τ + star τ = 1`: if
-the leading minors `δ_1, …, δ_{n-1}` of the matrix `Z(γ)` of products of the frame with its image
-are nonzero (the index also allows `δ_0 = 1`), then `γ = u⁻¹ w_p σ u'`. Here `u`, `u'` are in the
-unipotent group `𝖴`, `σ` fixes all hyperbolic pairs, and `w_p = weylElem ϱ p`, for units `p a`,
-sends e_a ↦ p_a e*_a and e*_a ↦ e_a/p̄_a for a < ϱ and fixes the other basis vectors. -/
-theorem exists_big_cell_decomp {A : Type} [Field A] [StarRing A] [TraceOne A] {T : 𝔰.Form A}
+/-- Package the nonzero leading minors over a field as units for the big-cell construction.
+Rewritten from `New.Filling.exists_big_cell_decomp`. -/
+def bigCellMinorUnits {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A} (γ : T.G)
+    (h_minor : ∀ l : Fin 𝔰.n, leadingMinor (T.frameGram γ) l.castSucc ≠ 0) :
+    Fin 𝔰.n → Aˣ :=
+  fun l ↦ Units.mk0 _ (h_minor l)
+
+/-- The big-cell factorization over a field when the leading minors are nonzero.
+Rewritten from `New.Filling.exists_big_cell_decomp`. -/
+theorem bigCellFactors_spec {A : Type} [Field A] [StarRing A] [TraceOne A] {T : 𝔰.Form A}
     [hT : IsHermitianUnit T.splitGram] {γ : T.G}
     (h_minor : ∀ l : Fin 𝔰.n, leadingMinor (T.frameGram γ) l.castSucc ≠ 0) :
-    ∃ᵉ (u ∈ T.besselU) (u' ∈ T.besselU) (p : ℕ → Aˣ) (σ ∈ T.floorGroup 𝔰.ϱ),
-      γ = u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u' := by
-  -- Apply the integral normal form to the subring `R = A`, where nonzero minors are invertible.
+    let δ := bigCellMinorUnits γ h_minor
+    let f := bigCellFactors γ δ (last 𝔰.ϱ)
+    f.1 ∈ T.besselU ∧ f.2.1 ∈ T.besselU ∧ f.2.2 ∈ T.floorGroup 𝔰.ϱ ∧
+      γ = f.1⁻¹ * (weylElem 𝔰.ϱ (bigCellPivot δ) * f.2.2) * f.2.1 := by
   have : IsStarStable (⊤ : Subring A) := ⟨fun _ ↦ trivial⟩
   have h_all (x : GL 𝔰.BesselIndex A) : x ∈ intGL 𝔰.BesselIndex (⊤ : Subring A) :=
     mem_intGL.2 ⟨fun _ _ ↦ trivial, fun _ _ ↦ trivial⟩
   have h_unimodular : IsUnimodular (⊤ : Subring A) T.splitGram :=
     ⟨hT.conjTranspose_eq, hT.isUnit.unit, h_all _, hT.isUnit.unit_spec⟩
-  have h_inv (l : Fin 𝔰.ϱ) :
-      ∃ d ∈ (⊤ : Subring A), leadingMinor (T.frameGram γ) l.succ.castSucc * d = 1 :=
-    ⟨_, trivial, mul_inv_cancel₀ (h_minor l.succ)⟩
-  obtain ⟨u, hu, u', hu', p, σ, hσ, h_eq, -⟩ :=
-    exists_integral_big_cell_decomp h_unimodular (h_all γ.val) h_inv (last 𝔰.ϱ)
-  exact ⟨u, hu, u', hu', p, σ, hσ, h_eq⟩
+  obtain ⟨hu, hu', hσ, h_eq, -⟩ :=
+    bigCellFactors_integral_spec h_unimodular (h_all γ.val) (bigCellMinorUnits γ h_minor)
+      (fun _ ↦ rfl) (fun _ ↦ trivial) (last 𝔰.ϱ)
+  exact ⟨hu, hu', hσ, h_eq⟩
 
 /-- Let `y`, `y'` be in the unipotent group `𝖴`, let `σ`, `τ` fix all hyperbolic pairs, and let
 `w_p σ y' = y w_q τ`, where `w_p` sends `e_a` to `p a • e*_a`. Comparing the columns at `e_b` of
@@ -422,14 +454,23 @@ theorem big_cell_factors_mem_intGL [IsHermitianUnit T.splitGram]
       u'.val ∈ intGL 𝔰.BesselIndex R := by
   -- The minors are the products of the first entries of `p`; so there is an integral normal form,
   -- and it is the given one.
-  have h_minor (l : Fin 𝔰.ϱ) : ∃ d ∈ R, leadingMinor
-      (T.frameGram (u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u').val) l.succ.castSucc * d = 1 := by
-    refine ⟨∏ a : Fin (l + 1), ((p a)⁻¹ : Aˣ).val, prod_mem fun a _ ↦ hp (a.castLE l.is_lt), ?_⟩
-    rw [leadingMinor_frameGram_besselU_mul hu hu', leadingMinor_weylElem_mul hσ]
-    simp [← Finset.prod_mul_distrib]
-  obtain ⟨v, hv, v', hv', q, τ, hτ, h_eq, v_int, v'_int, τ_int, -⟩ :=
-    exists_integral_big_cell_decomp hT h_int h_minor (last 𝔰.ϱ)
-  obtain ⟨-, rfl, rfl, rfl⟩ := big_cell_factors_unique hσ hτ hu hu' hv hv' h_eq
-  exact ⟨v_int, τ_int, v'_int⟩
+  let γ := u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u'
+  let δ : Fin 𝔰.n → Aˣ := Fin.cases 1 fun l ↦ ∏ a : Fin (l + 1), p a
+  have hδ (l : Fin 𝔰.n) : leadingMinor (T.frameGram γ.val) l.castSucc = (δ l).val := by
+    refine Fin.cases (motive := fun l ↦ leadingMinor (T.frameGram γ.val) l.castSucc = (δ l).val)
+      ?_ (fun a ↦ ?_) l
+    · change leadingMinor (T.frameGram γ.val) 0 = 1
+      simp [leadingMinor]
+    · dsimp only [γ]
+      rw [leadingMinor_frameGram_besselU_mul hu hu', leadingMinor_weylElem_mul hσ]
+      simp [δ]
+  have hδ_inv (l : Fin 𝔰.ϱ) : ((δ l.succ)⁻¹ : Aˣ).val ∈ R := by
+    change (((∏ a : Fin (l + 1), p a)⁻¹ : Aˣ).val) ∈ R
+    rw [← Finset.prod_inv_distrib, Units.coe_prod]
+    exact prod_mem fun a _ ↦ hp (a.castLE l.is_lt)
+  obtain ⟨hv, hv', hτ, h_eq, v_int, v'_int, τ_int, -⟩ :=
+    bigCellFactors_integral_spec hT h_int δ hδ hδ_inv (last 𝔰.ϱ)
+  obtain ⟨-, hσ_eq, hu_eq, hu'_eq⟩ := big_cell_factors_unique hσ hτ hu hu' hv hv' h_eq
+  exact ⟨hu_eq.symm ▸ v_int, hσ_eq.symm ▸ τ_int, hu'_eq.symm ▸ v'_int⟩
 
 end New.Filling

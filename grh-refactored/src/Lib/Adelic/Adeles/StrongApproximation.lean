@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.Defs
-public import Lib.General.Analysis.FourierTransforms
+public import Lib.Adelic.QuotientMeasure.PeriodicFourier
 public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 
 /-!
@@ -172,7 +172,9 @@ lemma continuous_stdAddChar : Continuous (stdAddChar E) := by
 
 /-- Every value of `ψf E` is `exp (2πi q)` for a rational number `q`. -/
 lemma exists_ψf_eq_fourierChar (x : 𝔸f E) : ∃ q : ℚ, ψf E x = Real.fourierChar q := by
-  obtain ⟨a, ha⟩ : ∃ a : E, x - a ∈ Ô E := exists_sub_mem_Ô x
+  obtain ⟨b, ha⟩ := exists_finAdeleResidueNumerator x
+  let a := finAdeleResidueOfNumerator x b
+  change x - (a : 𝔸f E) ∈ Ô E at ha
   exact ⟨trace ℚ E a, by rw [← ψf_coe, ← div_eq_one, ← map_sub_eq_div, ψf_eq_one_of_mem ha]⟩
 
 /-- For a finite adele `x` of `E`, the character `ψf E` (the finite part of the standard additive
@@ -183,7 +185,9 @@ lemma forall_ψf_mul_eq_one_iff {x : 𝔸f E} :
       ∀ d ∈ differentIdeal ℤ (𝓞 E), algebraMap E (𝔸f E) d * x ∈ Ô E := by
   -- Choose `a` in `E` with `x - a` integral. The left side says that `a` lies in the trace dual
   -- of `𝓞 E`, the right side that it lies in the inverse different.
-  obtain ⟨a, ha⟩ : ∃ a : E, x - a ∈ Ô E := exists_sub_mem_Ô x
+  obtain ⟨b, ha⟩ := exists_finAdeleResidueNumerator x
+  let a := finAdeleResidueOfNumerator x b
+  change x - (a : 𝔸f E) ∈ Ô E at ha
   have h_mem (u : 𝓞 E) : algebraMap E (𝔸f E) u ∈ Ô E := algebraMap_mem_Ô.2 (isIntegral_coe u)
   have h_trace (u : 𝓞 E) :
       ψf E (algebraMap E (𝔸f E) u * x) = Real.fourierChar (trace ℚ E (u * a)) := by

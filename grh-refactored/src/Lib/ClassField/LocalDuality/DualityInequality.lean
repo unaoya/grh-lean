@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.Local.InvariantMap
-public import Lib.General.Algebra.CartanMap
+public import Lib.ClassField.GaloisCohomology.CartanMap
 
 /-!
 # The inequality of local Tate duality for orthogonal groups of cocycles

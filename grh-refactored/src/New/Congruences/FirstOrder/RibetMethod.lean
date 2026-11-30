@@ -278,7 +278,8 @@ lemma Selmer.exists_ribet_polynomial [Nonempty σ] (ρ : Λ →ₐ[R] Matrix σ 
         one_mul, mul_smul_comm, ← map_mul ρ ρ₁ (aeval ρ₀ P)]
     rw [h_prod, trace_smul, Algebra.smul_def]
 
-private lemma charpoly_coeffs_subset_subalgebra (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
+/-- All coefficients of the characteristic polynomial lie in the coefficient subalgebra. -/
+lemma Selmer.charpoly_coeffs_subset_subalgebra (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
     (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
     (a : S[G]) : (↑(ρ a).charpoly.coeffs : Set (Y → L)) ⊆ S.toSubring := by
   intro c hc
@@ -286,6 +287,14 @@ private lemma charpoly_coeffs_subset_subalgebra (ρ : S[G] →ₐ[S] Matrix σ �
   obtain ⟨z, hz⟩ := h_charpoly a k
   rw [← hz]
   exact z.property
+
+/-- Lift the characteristic polynomial of the negative of the specified group-ring element.
+Rewritten from `New.Selmer.exists_mul_eq_algebraMap_det`. -/
+noncomputable def Selmer.familyDeterminantPolynomial
+    (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
+    (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
+    (a : S[G]) : S[X] :=
+  (ρ (-a)).charpoly.toSubring S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
 
 /-- Let `u x` (`x : Y`) be representations of `O[G]` such that the coefficients of the
 characteristic polynomials of the group elements, as functions `Y → L` of `x`, lie in the subalgebra
@@ -382,13 +391,12 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
     ext x
     simp [hρ, det_apply']
   let a := mapRingHom G κ w
-  let F : S[X] :=
-    (ρ (-a)).charpoly.toSubring S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  let F := Selmer.familyDeterminantPolynomial ρ h_charpoly a
   have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
     apply Polynomial.ext
     intro k
     rw [Polynomial.coeff_map, S.algebraMap_apply]
-    exact Polynomial.coeff_toSubring _ S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+    exact Polynomial.coeff_toSubring _ S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
   let D := F.coeff 0
   have hD : (ρ a).det = algebraMap S (Y → L) D := (adjugateOfCharpolyLift_spec ρ a hF).1
   rw [h_det, hD, S.algebraMap_apply]
@@ -454,30 +462,31 @@ lemma Selmer.trace_mul_aeval_apply (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L)) 
   rw [h_split, map_add, map_mul ρ (ρ₁ * ρ₀), map_smul, trace_add, trace_smul, Pi.add_apply,
     h_vanish, zero_add, S.smul_def, smul_eq_mul, Pi.mul_apply]
 
-/-- Cayley–Hamilton for a family. Map `O[G]` to `S[G]` along `κ : O → S`. Let `ρ` be a
-representation of `S[G]` over `Y → L` that is `u x` on `O[G]` at each point `x` and has its
-characteristic polynomials over `S`. Then for `w : O[G]` the function `x ↦ det (u x w)` is an
-element `D` of `S`, and `ρ` sends some left multiple of `w` to the scalar matrix `D`. -/
-lemma Selmer.exists_mul_eq_algebraMap_det (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
+/-- The constant coefficient and adjugate expression give the determinant and a left multiple.
+Rewritten from `New.Selmer.exists_mul_eq_algebraMap_det`. -/
+lemma Selmer.familyDeterminantMultiple_spec (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
     (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
     (hρ : ∀ (x : Y) (r : O[G]) (i j : σ), ρ (mapRingHom G κ r) i j x = algebraMap O L (u x r i j))
     (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
     (w : O[G]) :
-    ∃ D : S, ((D : Y → L) = fun x : Y ↦ algebraMap O L (u x w).det) ∧
-      ∃ v : S[G], ρ (v * mapRingHom G κ w) = algebraMap S (Matrix σ σ (Y → L)) D := by
+    let a := mapRingHom G κ w
+    let F := Selmer.familyDeterminantPolynomial ρ h_charpoly a
+    ((F.coeff 0 : S) : Y → L) = (fun x : Y ↦ algebraMap O L (u x w).det) ∧
+      ρ (adjugateOfCharpolyLift F a * a) =
+        algebraMap S (Matrix σ σ (Y → L)) (F.coeff 0) := by
+  dsimp only
   let a := mapRingHom G κ w
-  let F : S[X] :=
-    (ρ (-a)).charpoly.toSubring S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  let F := Selmer.familyDeterminantPolynomial ρ h_charpoly a
+  change ((F.coeff 0 : S) : Y → L) = _ ∧
+    ρ (adjugateOfCharpolyLift F a * a) = _
   have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
     apply Polynomial.ext
     intro k
     rw [Polynomial.coeff_map, S.algebraMap_apply]
-    exact Polynomial.coeff_toSubring _ S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
-  let v := adjugateOfCharpolyLift F a
-  let D := F.coeff 0
+    exact Polynomial.coeff_toSubring _ S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
   obtain ⟨hD, hv, -⟩ := adjugateOfCharpolyLift_spec ρ a hF
-  refine ⟨D, funext fun x ↦ ?_, v, ?_⟩
-  · simpa [a, D, hρ, det_apply'] using (congrFun hD x).symm
+  refine ⟨funext fun x ↦ ?_, ?_⟩
+  · simpa [a, hρ, det_apply'] using (congrFun hD x).symm
   · rw [map_mul, hv, Algebra.algebraMap_eq_smul_one]
 
 /-- A ring homomorphism `f` sends the left ideal spanned by the `y i` into the left ideal spanned by
@@ -582,7 +591,12 @@ lemma Selmer.exists_ribet_element_of_tied_rows {r : Type*} [Fintype r] [Decidabl
   refine ⟨f, fun w hw ↦ ?_, fun x ↦ ?_⟩
   · -- `det (u x w)` is an element `D` of `S`, and the scalar matrix `D` is `ρ (v * ι w)` with
     -- `v * ι w` in the left ideal spanned by `ι ∘ y`. So `D f` is the trace of an element of `𝔞`.
-    obtain ⟨D, hD, v, hv⟩ := Selmer.exists_mul_eq_algebraMap_det u κ ρ hρι h_charpoly w
+    let F := Selmer.familyDeterminantPolynomial ρ h_charpoly (ι w)
+    let D := F.coeff 0
+    let v := adjugateOfCharpolyLift F (ι w)
+    obtain ⟨hD, hv⟩ := Selmer.familyDeterminantMultiple_spec u κ ρ hρι h_charpoly w
+    change (D : Y → L) = _ at hD
+    change ρ (v * ι w) = algebraMap S (Matrix σ σ (Y → L)) D at hv
     obtain ⟨b, hb, hb_eq⟩ :
         ∃ b ∈ 𝔞, (D : Y → L) * (ρ (ι ρ₁ * aeval (ι ρ₀) P)).trace = (ρ b).trace :=
       h_δ (ι ρ₁) D ⟨v * ι w, smul_mem _ v (h_span w hw), hv⟩

@@ -334,7 +334,7 @@ lemma submoduleIndex_termLattice (V : Submodule E (𝔰.κ → E)) :
             (S.translateByClassReps c c' γ)))ᴴ) := by
   rw [termLattice, classLatticeX₀, submoduleIndex_inf_comap _ (saturatedLattice_le _ V),
     sublatticeIndex, saturatedLattice, colLattice, colLattice, colLattice, ← Submodule.map_comp,
-    ← Matrix.mul_assoc _ (S.classCoordX₀ c), mulVecLin_mul _ (sublatticeBasis _ V).val]
+    ← Matrix.mul_assoc _ (S.classCoordX₀ c), mulVecLin_mul _ (sublatticeBasis _ V)]
   rfl
 
 omit [HasPrimitiveRoot5040 E] in
@@ -556,10 +556,13 @@ theorem nonempty_linkSplitting {c c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ
   -- Take a basis of `link γ` in three orthogonal parts: `m` spans the kernel of the two `z`-forms
   -- in the intersection of the links, `m` and `u` span the intersection, and `y` completes them.
   -- The discriminant of the lattice of the link is the product of those of three graded pieces.
-  obtain ⟨t, m, hm, hm_span⟩ : ∃ (t : ℕ) (m : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin t) E),
-      HasLeftInv m ∧ colSpan m = link γ ⊓ link γ' ⊓
-        (zRowBlockDiagonal (S.ratMiddle E)).mulVecLin.ker :=
-    ⟨_, exists_hasLeftInv_colSpan_eq _⟩
+  let V := link γ ⊓ link γ' ⊓ (zRowBlockDiagonal (S.ratMiddle E)).mulVecLin.ker
+  let t := finrank E V
+  let m : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin t) E := subspaceColumnBasis V
+  have hm : HasLeftInv m := ⟨_, (subspaceColumnBasis_spec V).1⟩
+  have hm_span : colSpan m =
+      link γ ⊓ link γ' ⊓ (zRowBlockDiagonal (S.ratMiddle E)).mulVecLin.ker :=
+    (subspaceColumnBasis_spec V).2
   have hm_link : colSpan m ≤ link γ := hm_span.trans_le (inf_le_left.trans inf_le_left)
   have hm_forms : zRowBlockDiagonal (S.ratMiddle E) * m = 0 :=
     mul_eq_zero_of_colSpan_le_ker (hm_span.trans_le inf_le_right)

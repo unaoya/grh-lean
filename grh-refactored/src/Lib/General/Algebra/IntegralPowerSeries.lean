@@ -1,6 +1,6 @@
 module
 
-public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Algebra.FockPolynomialOperations
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.Algebra.PolynomialOperators
 

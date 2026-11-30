@@ -12,19 +12,19 @@ matrix is primitive (`New.IsPrimitiveMatrix O`) if it is integral with an integr
 
 ## Main definitions and results
 
-* `New.Rows.areMatched_block`: the block determinant functions `New.Rows.blockRowDatum` and
-  `New.Rows.blockColDatum` are matched functions.
-* `New.localSection χ y`: a linear functional that is the sum of χ(det g) Ψ(y g) over
-  representatives g of GL_b(F)/GL_b(O) (`New.IsCommonCosetRep`,
-  `New.commonCosetSum_eq_sum`) when that sum is finite;
-  `New.primitiveCosetSection_spec` computes it for Ψ with primitive support.
-* `New.sameSectionPairs`: the pairs (Φ, Ψ) of Schwartz–Bruhat functions, Φ(x) zero unless xᵀ has a
+* `New.Exchange.areMatched_blockDeterminantFns`: the block determinant functions `New.Exchange.blockDeterminantRowFn` and
+  `New.Exchange.blockDeterminantColFn` are matched functions.
+* `New.Exchange.localSection χ y`: a linear functional that is the sum of χ(det g) Ψ(y g) over
+  representatives g of GL_b(F)/GL_b(O) (`New.Exchange.IsCommonCosetRep`,
+  `New.Exchange.commonCosetSum_eq_sum`) when that sum is finite;
+  `New.Exchange.primitiveCosetSection_spec` computes it for Ψ with primitive support.
+* `New.Exchange.sameSectionPairs`: the pairs (Φ, Ψ) of Schwartz–Bruhat functions, Φ(x) zero unless xᵀ has a
   left inverse and Ψ(y) zero unless y has one, such that the section of y ↦ Φ(yᵀ) at x_kᵀ is χ(det
-  k) times that of Ψ at y_k; GL_n(F) acts on them (`New.sameSectionPairs.translate_mem`).
-* `New.sameSectionPairs.exists_linear_factor`: a linear map of Φ that is invariant under Φ ↦ χ(det
+  k) times that of Ψ at y_k; GL_n(F) acts on them (`New.Exchange.sameSectionPairs.translate_mem`).
+* `New.Exchange.sameSectionPairs.exists_linear_factor`: a linear map of Φ that is invariant under Φ ↦ χ(det
   g) Φ(g ·) depends, on same-section pairs, only on Ψ.
 * `New.AreMatched.mem_sameSectionPairs`: for tame `χ` (`New.TameLocalChar`) and locally constant
-  `Ψ`, matched functions over O form a same-section pair (`New.sameSectionPairs`).
+  `Ψ`, matched functions over O form a same-section pair (`New.Exchange.sameSectionPairs`).
 
 Notions from other files:
 * `New.AreMatched`: Φ vanishes off the matrices x_k = `New.invLastRows` (last rows of k⁻¹), Ψ off
@@ -54,31 +54,31 @@ minors makes the block determinant functions matched functions.
 
 section BlockPartners
 
-open Matrix MulChar Function
+open Matrix MulChar Function New.Exchange
 
 /-- Cut the `a × n` matrix `x = (x₁ x₂)` by columns along `e`, with `x₂` square. The value of this
 function at `x` is `χ⁻¹(det x₂) f(x₂⁻¹ x₁)`; it is zero unless `x₂` is invertible. -/
-def New.Rows.blockRowDatum {n a b R : Type} [Fintype a] [DecidableEq a] [CommRing R]
+def New.Exchange.blockDeterminantRowFn {n a b R : Type} [Fintype a] [DecidableEq a] [CommRing R]
     (e : b ⊕ a ≃ n) (χ : MulChar R ℂ) (f : Matrix a b R → ℂ) (x : Matrix a n R) : ℂ :=
   χ⁻¹ (x.submatrix id e).toCols₂.det *
     f ((x.submatrix id e).toCols₂⁻¹ * (x.submatrix id e).toCols₁)
 
 /-- Cut the `n × b` matrix `y = (y₁; y₂)` by rows along `e`, with `y₁` square. The value of this
 function at `y` is `χ⁻¹(det y₁) f(-(y₂ y₁⁻¹))`; it is zero unless `y₁` is invertible. -/
-def New.Rows.blockColDatum {n a b R : Type} [Fintype b] [DecidableEq b] [CommRing R]
+def New.Exchange.blockDeterminantColFn {n a b R : Type} [Fintype b] [DecidableEq b] [CommRing R]
     (e : b ⊕ a ≃ n) (χ : MulChar R ℂ) (f : Matrix a b R → ℂ) (y : Matrix n b R) : ℂ :=
   χ⁻¹ (y.submatrix e id).toRows₁.det *
     f (-((y.submatrix e id).toRows₂ * (y.submatrix e id).toRows₁⁻¹))
 
-/-- The block determinant functions `Φ (x₁ x₂) = χ⁻¹(det x₂) f(x₂⁻¹ x₁)` (`blockRowDatum`) and
-`Ψ (y₁; y₂) = χ⁻¹(det y₁) f(-(y₂ y₁⁻¹))` (`blockColDatum`) are matched functions for `χ` over the
+/-- The block determinant functions `Φ (x₁ x₂) = χ⁻¹(det x₂) f(x₂⁻¹ x₁)` (`blockDeterminantRowFn`) and
+`Ψ (y₁; y₂) = χ⁻¹(det y₁) f(-(y₂ y₁⁻¹))` (`blockDeterminantColFn`) are matched functions for `χ` over the
 whole ring `R` (`AreMatched ⊤`): `Φ` vanishes off the matrices `x_k` formed by the rows `a` of
 `k⁻¹`, `Ψ` off the matrices `y_k` formed by the columns `b` of `k`, for `k` in `GL_n(R)`, and
 `Φ(x_k) = χ(det k) Ψ(y_k)`. -/
-lemma New.Rows.areMatched_block {n a b R : Type} [Fintype n] [DecidableEq n] [Fintype a]
+lemma New.Exchange.areMatched_blockDeterminantFns {n a b R : Type} [Fintype n] [DecidableEq n] [Fintype a]
     [DecidableEq a] [Fintype b] [DecidableEq b] [CommRing R] (e : b ⊕ a ≃ n) (χ : MulChar R ℂ)
     (f : Matrix a b R → ℂ) :
-    AreMatched ⊤ e χ (blockRowDatum e χ f) (blockColDatum e χ f) := by
+    AreMatched ⊤ e χ (blockDeterminantRowFn e χ f) (blockDeterminantColFn e χ f) := by
   -- The support conditions hold because a datum with invertible square block completes to an
   -- invertible block triangular matrix. For the equation of matched functions at `k`, split
   -- `invLastRows e k = (x₁ x₂)` into columns and `firstCols e k = (y₁; y₂)` into rows: then
@@ -99,7 +99,7 @@ lemma New.Rows.areMatched_block {n a b R : Type} [Fintype n] [DecidableEq n] [Fi
     set y : Matrix (b ⊕ a) b R := firstCols (.refl _) k with hy
     suffices h_blocks : χ⁻¹ x.toCols₂.det * f (x.toCols₂⁻¹ * x.toCols₁) =
         χ k.val.det * (χ⁻¹ y.toRows₁.det * f (-(y.toRows₂ * y.toRows₁⁻¹))) by
-      simpa [blockRowDatum, blockColDatum, hx, hy, invLastRows, firstCols, ← Function.comp_assoc]
+      simpa [blockDeterminantRowFn, blockDeterminantColFn, hx, hy, invLastRows, firstCols, ← Function.comp_assoc]
         using h_blocks
     -- Jacobi's identity: `det (s; x) * det k = det (s y)`, here for the rows `s = (1 0)`
     have h_det : y.toRows₁.det = x.toCols₂.det * k.val.det := by
@@ -128,7 +128,7 @@ end BlockPartners
 
 /-! ## Sections over GL cosets and the space of same-section pairs -/
 
-namespace New
+namespace New.Exchange
 
 open Matrix schwartzBruhat SemilocalField Finsupp
 
@@ -420,28 +420,29 @@ lemma exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep {Φ : Matrix a n F 
       (existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep (hΦ_supp hx)).exists
   exact ⟨t, fun x hx ↦ by simpa [U] using ht hx⟩
 
-/-- Let `χ` be a character of `F`, and let `Λ` be a linear map on functions of `a × n` matrices with
-`χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for all `g` in `GL a F` and all locally constant `Φ` with
-compact support in the `x` such that `xᵀ` has a left inverse. Then on same-section pairs `(Φ, Ψ)`
-the value `Λ Φ` is a linear function `T` of `Ψ`. -/
-lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
+open scoped Classical in
+/-- Recover the function on primitive rows using supplied matrix completions.
+Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
+    (k : Matrix a n F → GL n F) :
+    (Matrix n b F → ℂ) →ₗ[ℂ] Matrix a n F → ℂ :=
+  LinearMap.pi fun x ↦
+    if IsPrimitiveMatrix O xᵀ then χ (k x).val.det • localSection χ (firstCols e (k x)) else 0
+
+/-- On pairs giving the same sections, the recovery followed by the invariant functional reads
+the value on the first member.
+Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
+    (k : Matrix a n F → GL n F)
+    (hk : ∀ x : Matrix a n F, IsPrimitiveMatrix O xᵀ → x = invLastRows e (k x))
     (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
     (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
       χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
-    ∃ T : (Matrix n b F → ℂ) →ₗ[ℂ] X → ℂ, ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
-      (Φ, Ψ) ∈ sameSectionPairs χ e → T Ψ = Λ Φ := by
+    ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
+      (Φ, Ψ) ∈ sameSectionPairs χ e → Λ (sameSectionRecovery χ e k Ψ) = Λ Φ := by
   classical
-  -- For primitive `xᵀ` write `x = invLastRows e (k x)`; let `T Ψ` be `Λ` of the function on such
-  -- `x` read from the sections of `Ψ`. For a same-section pair, cut `Φ` into finitely many pieces,
-  -- by the coset `q` that makes `xᵀ (r q)⁻¹` primitive, and move each piece to primitive `xᵀ` by
-  -- `hΛ`.
-  have exists_rows (x : Matrix a n F) (hx : IsPrimitiveMatrix O xᵀ) :
-      ∃ k ∈ intGL n O, x = invLastRows e k :=
-    (exists_eq_invLastRows_iff_isPrimitiveMatrix e x).2 hx
-  choose! k _ hk using exists_rows
-  let recover : (Matrix n b F → ℂ) →ₗ[ℂ] Matrix a n F → ℂ := LinearMap.pi fun x ↦
-    if IsPrimitiveMatrix O xᵀ then χ (k x).det • localSection χ (firstCols e (k x)) else 0
-  refine ⟨Λ ∘ₗ recover, fun Φ Ψ h_pair ↦ ?_⟩
+  intro Φ Ψ h_pair
+  let recover := sameSectionRecovery χ e k
   obtain ⟨hΦ, -, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
   have ⟨hΦ_const, hΦ_compact, hΦ_supp⟩ := hΦ
   let r : GL a F ⧸ intGL a O → GL a F := commonCosetRep F a n
@@ -480,23 +481,41 @@ lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a �
     ext x
     by_cases hx : IsPrimitiveMatrix O xᵀ
     · calc recover Ψ x
-        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by simp [recover, hx]
+        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by simp [recover, sameSectionRecovery, hx]
         _ = localSection χ xᵀ (fun y ↦ Φ yᵀ) := by rw [← h_match, ← hk x hx]
         _ = (∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q) x := by
           simp [h_section x hx, moved, piece, hx]
-    · simp [recover, moved, piece, hx]
+    · simp [recover, sameSectionRecovery, moved, piece, hx]
   calc Λ (recover Ψ)
     _ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • Λ (moved q) := by simp [h_recover]
     _ = ∑ q ∈ t, Λ (piece q) := Finset.sum_congr rfl fun q _ ↦ hΛ _ _ (piece_mem q)
     _ = Λ Φ := by rw [← map_sum, ← h_pieces]
 
-end New
+/-- Let `χ` be a character of `F`, and let `Λ` be a linear map on functions of `a × n` matrices with
+`χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for all `g` in `GL a F` and all locally constant `Φ` with
+compact support in the `x` such that `xᵀ` has a left inverse. Then on same-section pairs `(Φ, Ψ)`
+the value `Λ Φ` is a linear function `T` of `Ψ`.
+Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
+    (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
+    (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
+      χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
+    ∃ T : (Matrix n b F → ℂ) →ₗ[ℂ] X → ℂ, ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
+      (Φ, Ψ) ∈ sameSectionPairs χ e → T Ψ = Λ Φ := by
+  classical
+  have exists_rows (x : Matrix a n F) (hx : IsPrimitiveMatrix O xᵀ) :
+      ∃ k ∈ intGL n O, x = invLastRows e k :=
+    (exists_eq_invLastRows_iff_isPrimitiveMatrix e x).2 hx
+  choose! k _ hk using exists_rows
+  exact ⟨Λ ∘ₗ sameSectionRecovery χ e k, sameSectionPairs.recovery_spec χ e k hk Λ hΛ⟩
+
+end New.Exchange
 
 /-! ## Matched functions as same-section pairs -/
 
 namespace New.AreMatched
 
-open Matrix SemilocalField schwartzBruhat
+open Matrix SemilocalField schwartzBruhat Exchange
 
 /-- Let `Φ` and `Ψ` be matched for `χ` over the subring `O` (`AreMatched`): they vanish off the
 matrices `invLastRows e k` and `firstCols e k` respectively, and `Φ (invLastRows e k) = χ (det k) *

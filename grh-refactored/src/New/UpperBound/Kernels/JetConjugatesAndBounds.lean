@@ -4,7 +4,7 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.Derivatives.Vacuum.ShortVectors
-public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.UpperBound.Objects.AdmissibleCombinations
 
 /-!
 # Galois conjugates of jets of theta functions and archimedean bounds for jets
@@ -111,8 +111,12 @@ lemma New.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMTy
   let V : Space E Unit 1 := stdSpace E Unit
   have h_lc : IsLocallyConstant fun x : Unit → 𝔸f E ↦ (V.ϱ (finVec x) F, V.ϱ (finVec x) F') :=
     (isLocallyConstant_rho_finVec hF).prodMk (isLocallyConstant_rho_finVec hF')
-  obtain ⟨N, hN, h_fix⟩ := exists_natCast_smul_mem_of_isCompact E
-    (Set.toFinite {1, b • 1}).isCompact (h_lc.eventually_eq 0)
+  have h_compact : IsCompact ({1, b • 1} : Set (Unit → 𝔸f E)) :=
+    (Set.toFinite _).isCompact
+  let N := minimumCompactMultiplier E h_compact (h_lc.eventually_eq 0)
+  obtain ⟨hN, h_fix⟩ := minimumCompactMultiplier_spec E h_compact (h_lc.eventually_eq 0)
+  change N ≠ 0 at hN
+  change ∀ z ∈ ({1, b • 1} : Set (Unit → 𝔸f E)), (N : 𝔸f E) • z ∈ _ at h_fix
   have h_fixF : V.ϱ (finVec ((N : 𝔸f E) • 1)) F = F := by
     simpa using congrArg Prod.fst (h_fix 1 (.inl rfl))
   have h_fixF' : V.ϱ (finVec ((N : 𝔸f E) • b • 1)) F' = F' := by
@@ -139,6 +143,28 @@ lemma New.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMTy
     linear_combination b * star b * ((N : 𝔸f E) * x) * two_mul_half (E := E)
   rwa [h_left, h_right] at h_cmp
 
+/-- The jets at scale `t` on the finite part, with conjugate places renamed. -/
+noncomputable def New.Parameters.renamedFiniteJet {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε)
+    (σ : Gal(ℂ/K P)) (t : ℂ) : V.finitePart →ₗ[ℂ] MvPowerSeries (P.Φ s × n) ℂ :=
+  domRestrict ((rename ((placePerm s σ).symm.prodCongr (.refl n))).toLinearMap ∘ₗ V.jetSeries t)
+    V.finitePart
+
+/-- Conjugate the coefficients of the jets at the prescribed original scale. -/
+noncomputable def New.Parameters.conjugatedJet {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε)
+    (σ : Gal(ℂ/K P)) : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] MvPowerSeries (P.Φ s × n) ℂ :=
+  { toFun f := MvPowerSeries.map σ (V.jetSeries (P.jetScale s) f)
+    map_add' := by simp
+    map_smul' := by simp [smul_eq_C_mul] }
+
+/-- Use the left inverse of the renamed jets to return conjugated jets to the finite part.
+Rewritten from `New.Parameters.exists_isJetConjugation`. -/
+noncomputable def New.Parameters.jetConjugationToFinitePart {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε)
+    (σ : Gal(ℂ/K P)) (t : ℂ) : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] V.finitePart :=
+  (renamedFiniteJet V σ t).leftInverse ∘ₛₗ conjugatedJet V σ
+
 /-- Galois conjugates of jets. Let `V` be a hermitian space over `E P s` that is standard: its signs
 `ε` at the infinite places are `+1` and its point, an adelic basis that diagonalizes the form, is
 the identity matrix.
@@ -163,13 +189,8 @@ theorem New.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : T
   obtain ⟨t, F', hF', ht, hJ⟩ : ∃ t : ℂ, ∃ F' ∈ V.finitePart, ‖t‖ ^ 2 = (P.bigOmega s)⁻¹ ∧
       ∀ x : n → 𝔸f (E P s), IsJetConjugate σ (placePerm s σ) (P.jetScale s) t
         (V.ϱ (finVec x) F) (V.ϱ (finVec (B σ • x)) F') := hσ σ
-  let renamedJet : V.finitePart →ₗ[ℂ] MvPowerSeries (P.Φ s × n) ℂ := domRestrict
-    ((rename ((placePerm s σ).symm.prodCongr (.refl n))).toLinearMap ∘ₗ V.jetSeries t) V.finitePart
-  let conjJet : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] MvPowerSeries (P.Φ s × n) ℂ :=
-    { toFun := fun f ↦ MvPowerSeries.map σ (V.jetSeries (P.jetScale s) f)
-      map_add' := by simp
-      map_smul' := by simp [smul_eq_C_mul] }
-  let L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] V.finitePart := renamedJet.leftInverse ∘ₛₗ conjJet
+  let renamedJet := renamedFiniteJet V σ t
+  let L := jetConjugationToFinitePart V σ t
   -- A vector of `V.finitePart` is determined by its jets, since `t ≠ 0`.
   have ht_ne : t ≠ 0 := fun h_zero ↦ by simpa [h_zero, bigOmega_pos.ne'] using ht.symm
   have h_inj : ker renamedJet = ⊥ := by
@@ -177,10 +198,11 @@ theorem New.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : T
     have h_series : V.jetSeries t f = 0 := (renameEquiv ..).map_eq_zero_iff.1 hf
     exact eq_zero_of_jetSeries_eq_zero f.2 ht_ne h_series
   have hL (x : n → 𝔸f (E P s)) : L (V.ϱ (finVec x) F) = V.ϱ (finVec (B σ • x)) F' := by
-    have h_jet : conjJet (V.ϱ (finVec x) F) =
+    have h_jet : conjugatedJet V σ (V.ϱ (finVec x) F) =
         renamedJet ⟨_, rho_finVec_mem_finitePart (B σ • x) hF'⟩ := by
-      simpa [conjJet, renamedJet, IsJetConjugate] using hJ x
-    simp [L, h_jet, leftInverse_apply_of_inj h_inj]
+      simpa [conjugatedJet, renamedJet, renamedFiniteJet, IsJetConjugate] using hJ x
+    change (renamedJet.leftInverse (conjugatedJet V σ (V.ϱ (finVec x) F))).val = _
+    rw [h_jet, leftInverse_apply_of_inj h_inj]
   -- The law for `selfDualAddChar` comes from the generator in rank one.
   have hχ (z : 𝔸f (E P s)) : σ (selfDualAddChar _ z) = selfDualAddChar _
     (B σ * star (B σ) * z) := by
@@ -269,7 +291,10 @@ theorem exists_map_schrodingerOp {P : Parameters} {s : ℕ} {n : Type} [Fintype 
       ∀ Ψ : (n → 𝔸f (E P s)) → ℂ, IsSchwartzBruhat R Ψ →
         L (V.schrodingerOp R Ψ V.vacElem) = c • V.ω (1, scalarFin n u)
           (V.schrodingerOp R (σ ∘ Ψ) V.vacElem) := by
-  obtain ⟨c, u, h_vac, h_schrodinger⟩ := hL.scalesTranslations.exists_map_schrodingerOp hR
+  obtain ⟨u, a, rfl, ha⟩ := hL.scalesTranslations.exists_eq_unitary_mul_unit hR
+  let c := New.Space.ScalesTranslations.schrodingerVacuumCoeff L u
+  obtain ⟨h_vac, h_schrodinger⟩ := hL.scalesTranslations.map_schrodingerOp_of_factors hR ha
+  change L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem at h_vac
   refine ⟨c, fun hc ↦ ?_, u, h_vac, h_schrodinger⟩
   -- `L` is injective on the finite part, and the vacuum is a unit vector.
   have h_zero : V.vacElem = 0 :=
@@ -460,10 +485,14 @@ theorem norm_map_intVacuum_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n] 
       exp (P.constantBound * (P.q₁ s * card n + 1) ^ 2) := by
   -- `L (intVacuum V)` is `a` times a unit vacuum. So `‖a‖²` is its squared norm, which its values
   -- at finite points bound, and the values of unit vacua are bounded by `norm_omega_vac_le`.
-  obtain ⟨c, u, h_vac⟩ : ∃ (c : ℂ) (u : unitary (𝔸f (E P s))),
-      L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem := by
-    obtain ⟨c, -, u, h_vac, -⟩ := hL.exists_map_schrodingerOp (R := ∅) disjoint_bot_left
-    exact ⟨c, u, h_vac⟩
+  obtain ⟨u, h_vac⟩ : ∃ u : unitary (𝔸f (E P s)),
+      L V.vacElem = New.Space.ScalesTranslations.schrodingerVacuumCoeff L u •
+        V.ω (1, scalarFin n u) V.vacElem := by
+    have hR : (∅ : Set (FinPlace (E P s))).IsConjDisjoint := disjoint_bot_left
+    obtain ⟨u, a, rfl, ha⟩ := hL.scalesTranslations.exists_eq_unitary_mul_unit hR
+    exact ⟨u, (hL.scalesTranslations.map_schrodingerOp_of_factors hR ha).1⟩
+  let c := New.Space.ScalesTranslations.schrodingerVacuumCoeff L u
+  change L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem at h_vac
   obtain rfl : ε = 1 := hV.signs_eq_one
   let a : ℂ := σ (P.vacuumScale s ^ card n) * c
   -- `C` is a summand of `P.constantBound`.

@@ -1,6 +1,7 @@
 module
 
 public import Lib.Weil.Lift
+public import Lib.Adelic.Unitary.NegativeSignCounts
 public import New.Foundation.Objects.InsertBlock
 public import New.Foundation.Objects.LabelsAndIndexTypes
 
@@ -208,36 +209,26 @@ def gridIndexNumber (z : Bool) (i j : ℕ) : D.GridIndex z i j ≃
     ((((Equiv.refl _).sumCongr finProdFinEquiv).trans finSumFinEquiv).sumCongr
       finProdFinEquiv).trans finSumFinEquiv
 
-/-- On the diagonal, with offset `0`, the signs of `Ỹ` are, up to a bijection of the index types,
-the signs of `Y` together with one more sign `(-1) ^ min j m`.
-Rewritten from `New.exists_equiv_comp_eq_of_negCount_eq`. -/
-lemma exists_equiv_diagonal_signs (j : ℕ) :
-    ∃ e : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit,
-      Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ min j D.m) ∘ e =
-        D.gridSigns true 0 j j := by
-  -- It suffices to compare the cardinalities and the numbers of negative signs.
-  have h_card :
-      Fintype.card (D.GridIndex true j j) = Fintype.card (D.GridIndex false j j ⊕ Unit) := by
-    have h_blocks : j * (D.t + 1) + j * (D.t - 1) = j * D.t + j * D.t := by
-      zify [D.t_odd.pos]
-      ring
-    simp only [card_sum, card_unit, card_gridIndex, Bool.toNat_true, Bool.toNat_false, add_zero,
-      tsub_zero]
-    omega
-  -- the extra point counts as negative exactly when `min j m` is odd
+/-- The two diagonal index types have the same cardinality after adjoining the extra point. -/
+lemma diagonalSigns_card (j : ℕ) :
+    Fintype.card (D.GridIndex true j j) = Fintype.card (D.GridIndex false j j ⊕ Unit) := by
+  have h_blocks : j * (D.t + 1) + j * (D.t - 1) = j * D.t + j * D.t := by
+    zify [D.t_odd.pos]
+    ring
+  simp only [card_sum, card_unit, card_gridIndex, Bool.toNat_true, Bool.toNat_false, add_zero,
+    tsub_zero]
+  omega
+
+/-- The extra sign balances the number of negative signs in the two diagonal grids. -/
+lemma diagonalSigns_negCount (j : ℕ) :
+    negCount (D.gridSigns true 0 j j) =
+      negCount (Sum.elim (D.gridSigns false 0 j j) fun _ : Unit ↦ (-1) ^ min j D.m) := by
   have h_extra : negCount (fun _ : Unit ↦ (-1) ^ min j D.m) = min j D.m % 2 := by
     rcases Nat.even_or_odd (min j D.m) with h_even | h_odd
     · simp [negCount, h_even.neg_one_pow, Nat.even_iff.1 h_even]
     · simp [negCount, h_odd.neg_one_pow, Nat.odd_iff.1 h_odd]
-  have h_neg : negCount (D.gridSigns true 0 j j) =
-      negCount (Sum.elim (D.gridSigns false 0 j j) fun _ : Unit ↦ (-1) ^ min j D.m) := by
-    rw [negCount_sumElim, negCount_gridSigns, negCount_gridSigns, h_extra]
-    grind
-  let left := D.gridIndexNumber true j j
-  let right := (((D.gridIndexNumber false j j).sumCongr finOneEquiv.symm).trans finSumFinEquiv)
-  let := LinearOrder.lift' left left.injective
-  let := LinearOrder.lift' right right.injective
-  exact ⟨equivOfNegCountEq h_card h_neg, equivOfNegCountEq_spec h_card h_neg⟩
+  rw [negCount_sumElim, negCount_gridSigns, negCount_gridSigns, h_extra]
+  grind
 
 /-- Build the sign-preserving matching used in the rewritten grid bijections by ranking
 each sign fiber in the supplied index orders. -/
@@ -256,15 +247,18 @@ def orderedSignMatching {α β : Type} [Fintype α] [Fintype β] {m n : ℕ}
       (Fintype.orderIsoFinOfCardEq _ rfl).toEquiv
   exact ⟨Equiv.ofFiberEquiv matchFiber, funext (Equiv.ofFiberEquiv_map matchFiber)⟩
 
-/-- Match diagonal indices in order within each sign. The rewrite uses the existence theorem
-only to prove equality of the two fiber cardinalities. -/
+/-- Match diagonal indices in order within each sign.
+Rewritten from `New.Data.exists_equiv_diagonal_signs`. -/
 def orderedDiagonalMatching (j : ℕ) :
     {e : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit //
       Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ min j D.m) ∘ e =
         D.gridSigns true 0 j j} :=
-  orderedSignMatching (D.gridIndexNumber true j j)
-    (((D.gridIndexNumber false j j).sumCongr finOneEquiv.symm).trans finSumFinEquiv)
-    _ _ (D.exists_equiv_diagonal_signs j)
+  let left := D.gridIndexNumber true j j
+  let right := (((D.gridIndexNumber false j j).sumCongr finOneEquiv.symm).trans finSumFinEquiv)
+  let := LinearOrder.lift' left left.injective
+  let := LinearOrder.lift' right right.injective
+  ⟨equivOfNegCountEq (D.diagonalSigns_card j) (D.diagonalSigns_negCount j),
+    equivOfNegCountEq_spec (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)⟩
 
 /-- A bijection from the index set of `Y` at `(j, j)` plus one point to that of `Ỹ`. It is the
 identity for `j = 0`. The successor case was rewritten to pair the ordered sign fibers. -/

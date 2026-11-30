@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
 public import Lib.General.NumberTheory.PadicLimitsValuation
-public import New.Congruences.Selmer.AuxiliaryPrimes
+public import New.Congruences.Selmer.AuxiliaryTwists
 
 /-!
 # Even classes and auxiliary places for Selmer cocycles
@@ -63,15 +63,6 @@ def evenClasses (O : CoeffRing ℓ) (S : Set (FinPlace E)) (ν : ℕ) (e : ℕ) 
     (QuotSpan (ℓ ^ ν : ↑O)) |
     (∀ g : Gal(Ω/E), c (conjGal g) = c g) ∧ ∀ g ∈ shaLocalSet ℓ E 1, c g = 0}
 
-/-- The `τ j` are tame generators at the places `w j` of `E`, with auxiliary elements `φ j`: each
-`w j` is a finite place not above `ℓ`, `φ j` fixes the `ℓ ^ ν`-th roots of unity, and `τ j` is the
-chosen generator of tame inertia at some place of the algebraic closure `Ω` over `w j`. -/
-def IsTameGeneratorFamily (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) : Prop :=
-  ∀ j : J,
-    w j ∉ placesDividing E ℓ ∧
-    cyclotomicCharMod Ω (ℓ ^ ν) (φ j) = 1 ∧
-    ∃ A : ValuationSubring Ω, ∃ h : IsPlaceOver A (w j), h.tameGenerator = τ j
-
 /-- The family indexed by two copies `J × Bool` of `J`, with value `τ j` at `(j, true)` and
 `(conjGal (τ j))⁻¹` at `(j, false)`. -/
 noncomputable abbrev withConjInv (τ : J → Gal(Ω/E)) (k : J × Bool) : Gal(Ω/E) :=
@@ -119,18 +110,6 @@ structure IsPrimeTriangle (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(�
   /-- For `0 < e < t`, the element `4 (cyclotomicInv ℓ E O a ^ e - 1)²` of `O` divides `ℓ ^ h`. -/
   four_mul_sq_dvd (O : CoeffRing ℓ) (e : {e : Fin t // 0 < (e : ℕ)}) :
     4 * (cyclotomicInv ℓ E O a ^ (e : ℕ) - 1) ^ 2 ∣ (ℓ ^ h : ↑O)
-
-/-- The set of places `Q` is auxiliary for `S` (`New.IsAuxiliary`: its places have prime norm, they
-and their conjugates are off `S`, and their conjugates are off `Q`), no place of `Q` lies above `ℓ`,
-and `ψ` is anticyclotomic of modulus `Q` (`New.IsFromU1`: it comes from the norm-one torus).
-Moreover, for some choice of tame generators `σ P` at places over the `P` in `Q`, the sum of the
-`ℓ`-adic valuations of `ψ (σ P) - 1` is at most `c`. -/
-def IsAuxTwist (S : Finset (FinPlace E)) (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) →* PadicAlgCl ℓ)
-    (c : ENNReal) :
-    Prop :=
-  IsAuxiliary S Q ∧
-  IsFromU1 (placesDividing E ℓ) Q ψ ∧
-  ∃ σ : Q → Gal(Ω/E), IsTameGeneratorFamily 0 ((↑) : Q → _) σ 1 ∧ ∑ k : Q, ellVal (ψ (σ k) - 1) ≤ c
 
 /-- Let `ℓ` be a prime and `E` a CM field, embedded in the algebraic closure `Ω` of `ℚ`, that
 contains the `5040`-th roots of unity. The value of the `ℓ`-adic cyclotomic character at any element

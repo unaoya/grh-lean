@@ -2,8 +2,9 @@ module
 
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.Cohomology.Etale.Basic
-public import Lib.GaloisRep.Main.Defs
+public import Lib.Adelic.AutomorphicForms.HeckePolynomials
 public import Lib.Weil.Unramified.SplitHecke
+public import Lib.Adelic.Unitary.SphericalVectors
 
 /-!
 # Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms

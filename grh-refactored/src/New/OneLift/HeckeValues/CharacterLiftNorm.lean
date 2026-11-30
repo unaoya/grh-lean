@@ -1,6 +1,7 @@
 module
 
 public import New.Determinant.Norms.AdjointThetaLift
+public import New.OneLift.HeckeValues.CharacterLift
 
 /-!
 # The lift of a character and its squared norm as a Hecke L-value

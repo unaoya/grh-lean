@@ -1,6 +1,7 @@
 module
 
-public import Lib.General.Algebra.LongExactSequences
+public import Lib.General.Algebra.AbelianFunctorOperations
+public import Lib.Cohomology.Etale.LongExactSequences
 
 /-!
 # Criteria for comparison maps of Ext cohomology of functors of points to be bijective
@@ -358,14 +359,6 @@ variable {C C' D : Type _} [Category C] [Category C'] [Category D] {Y E : D ⥤ 
 
 /-! ### Closed classes -/
 
-/-- A closed class P of functors D → Ab: (a) P contains every zero functor N (written `𝟙 N = 0`);
-(b) for a short exact sequence 0 → X₁ → X₂ → X₃ → 0 with X₁ in P, the middle term X₂ is in P exactly
-when the quotient X₃ is. Nothing is asked about X₁ when X₂ and X₃ are in P. -/
-def IsClosedClass (P : (D ⥤ Ab.{1}) → Prop) : Prop :=
-  (∀ N : D ⥤ Ab, 𝟙 N = 0 → P N) ∧
-  ∀ S : ShortComplex (CategoryTheory.Functor.{_, 1, _, 2} D Ab),
-    ShortExact S → P S.X₁ → (P S.X₂ ↔ P S.X₃)
-
 /-- A closed class P is invariant under isomorphism: for an isomorphism g : M → N, P holds for M
 exactly when it holds for N. Proof: apply (b) to 0 → ker g → M → N → 0, whose kernel is zero. -/
 lemma IsClosedClass.iff_of_isIso (hP : IsClosedClass P) {M N : D ⥤ Ab} (g : M ⟶ N) [IsIso g] :
@@ -592,10 +585,6 @@ alias ⟨IsCohomEquiv.bij, Comparison.IsBijective.eqv⟩ := isCohomEquiv_iff_isB
 
 lemma H.push_bijective_of_isIso {γ : F ⟶ G} (hγ : IsIso γ) (n : ℕ) : Bijective (push N γ n) :=
   bijective_of_isIso ((extFunctorObj N n).map γ)
-
-lemma pointMap_comp (y : E.obj A) (p : E ⟶ Y) : pointMap y ≫ p = pointMap (p A y) := by
-  ext
-  apply p.naturality_apply
 
 /-- If `Y` is represented by `B` through the point `z`, then `freeAb.obj Y` is projective and
 maps from it to `F` are determined bijectively by the image of `z` in `F.obj B`. -/
@@ -940,6 +929,32 @@ lemma isBijective_congr (w : p' ≫ u = v ≫ c.functor.whiskerLeft p)
 end Comparison
 
 end ComparisonDescent
+
+section ComparisonsOverCategory
+
+open CategoryTheory Functor
+
+variable {C C' : Type 1} {D : Type*} [Category C] [Category C'] [Category D]
+  {F : AbFunctor C} {F' : AbFunctor C'} (c : Comparison F F') {ψ : C ⥤ D} {ψ' : C' ⥤ D}
+  (η : ψ' ⟶ c.functor ⋙ ψ)
+
+/-- Let the comparison `c` consist of a functor `c.functor : C' ⥤ C` and a map of coefficients from
+`F` on `C` to `F'` on `C'`. The functors `N : D ⥤ Ab` for which the maps
+`Extⁿ(ψ ⋙ N, F) → Extⁿ(ψ' ⋙ N, F')` induced by `c` and `η` are bijective for all n form a closed
+class: it contains `0` and, given a short exact sequence whose first term is in it, contains the
+second term iff the third. -/
+lemma Comparison.isClosedClass :
+    IsClosedClass fun N : D ⥤ Ab ↦ c.IsBijective (N := ψ ⋙ N) (whiskerRight η N) :=
+  -- Precomposition with `ψ` and with `ψ'` is exact and `η` gives the map between the two results:
+  -- use `Comparison.devissage`.
+  (c.devissage ((whiskeringLeft C D Ab).obj ψ) ((whiskeringLeft C' D Ab).map η)).isClosedClass
+
+/-- The comparison `c` is bijective on the set-valued functor `P` on `D`: the maps
+`Hⁿ(ψ ⋙ P, F) → Hⁿ(ψ' ⋙ P, F')` induced along `η` are bijective for all `n`. -/
+abbrev Comparison.IsBijectiveOn (P : D ⥤ Type 1) : Prop :=
+  c.IsBijective (freeAbMap (Y := ψ ⋙ P) (whiskerRight η P))
+
+end ComparisonsOverCategory
 
 end New.Variety
 

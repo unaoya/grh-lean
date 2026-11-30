@@ -615,7 +615,7 @@ end New.Variety
 
 namespace New.Variety
 
-open CategoryTheory ShortComplex
+open CategoryTheory ShortComplex LinearMap
 
 variable {C : Type 1} [Category C] {G G' : AbFunctor C}
 
@@ -626,4 +626,61 @@ lemma abTensor_flip_map_app_comp_eq_zero {E : AbFunctor C} {f : G' ⟶ E} {g : E
   -- `(abTensor.flip.map f).app K` is `(abTensor.obj K).map f` by definition.
   (ShortComplex.map ⟨f, g, hfg⟩ (abTensor.obj K)).zero
 
+/-- A short exact sequence 0 → G' → E → G → 0 of functors to abelian groups, G with flat values,
+stays short exact after pointwise tensor product with any K. -/
+lemma abTensor_shortExact [HasFlatValues G] {E : AbFunctor C} {f : G' ⟶ E} {g : E ⟶ G}
+    {hfg : f ≫ g = 0} (hS : ShortExact (ShortComplex.mk f g hfg)) (K : AbFunctor C) :
+    ShortExact (ShortComplex.mk ((abTensor.flip.map f).app K) ((abTensor.flip.map g).app K)
+      (abTensor_flip_map_app_comp_eq_zero hfg K)) := by
+  -- At each object `c` the sequence is a short exact sequence of abelian groups. Tensoring is right
+  -- exact, and it keeps the first map injective because the quotient `G.obj c` is flat.
+  have h_at (c : C) :
+      ((ShortComplex.mk f g hfg).map ((evaluation C AddCommGrpCat).obj c)).ShortExact :=
+    hS.map_of_exact _
+  have h_surj (c : C) : Function.Surjective (g.app c).hom.toIntLinearMap :=
+    (h_at c).ab_surjective_g
+  have h_exact (c : C) :
+      Function.Exact (f.app c).hom.toIntLinearMap (g.app c).hom.toIntLinearMap :=
+    LongExactSeq.exact_of_shortComplex_exact (h_at c).exact
+  refine (shortExact_of_app (fun c ↦ ?_) (fun c ↦ ?_) fun c ↦ ?_).2
+  · have hG_flat : Module.Flat ℤ (G.obj c) := HasFlatValues.flat c
+    exact lTensor_injective_of_exact_of_flat _ (h_surj c) _ (h_at c).ab_injective_f (h_exact c) _
+  · exact lTensor_exact (K.obj c) (h_exact c) (h_surj c)
+  · exact lTensor_surjective (K.obj c) (h_surj c)
+
 end New.Variety
+
+namespace New.Variety.Cocycle
+
+open CategoryTheory AddCommGrpCat Abelian.Ext ShortComplex
+
+variable {C : Type 1} [Category C] {F G : AbFunctor C} (D : Cocycle F G)
+
+/-- For a cocycle D, the sequence G → E → F with E(c) = G(c) × F(c), where f acts by (y,x) ↦
+(G(f)y + D(f)x, F(f)x). -/
+@[local simp]
+def extension : ShortComplex (AbFunctor C) where
+  X₁ := G
+  X₂ :=
+    { obj c := AddCommGrpCat.of (G.obj c × F.obj c)
+      map f :=
+        ofHom (((G.map f).hom.coprod (D.component f).hom).prod
+          ((F.map f).hom.comp (AddMonoidHom.snd ..)))
+      map_id c := by
+        -- the cocycle rule at `𝟙 c ≫ 𝟙 c` reads `D(𝟙) = D(𝟙) + D(𝟙)`
+        have h_zero : D.component (𝟙 c) = 0 := by simpa using D.cocycle_comp (𝟙 c) (𝟙 c)
+        aesop
+      map_comp := by aesop (add simp [cocycle_comp, add_assoc]) }
+  X₃ := F
+  f := { app _ := ofHom (AddMonoidHom.inl ..) }
+  g := { app _ := ofHom (AddMonoidHom.snd ..) }
+
+lemma shortExact_extension : D.extension.ShortExact := by
+  -- at each object `c` the sequence is `G c → G c × F c → F c`, by `inl` and `snd`
+  refine (shortExact_of_app (fun c ↦ ?_) (fun c ↦ ?_) fun c ↦ ?_).2 <;> aesop_cat
+
+/-- For a cocycle D from F to G, the class in Ext^1(F,G) of its extension G → E → F, viewed in
+the total Ext group. -/
+noncomputable abbrev cohomClass : TotalH F G := toTotalH D.shortExact_extension.extClass
+
+end New.Variety.Cocycle

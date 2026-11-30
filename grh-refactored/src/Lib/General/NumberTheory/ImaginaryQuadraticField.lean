@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.NumberTheory.EmbeddingsAndDifferent
-public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.General.NumberTheory.FinitePlaces
 public import Mathlib.RingTheory.Ideal.Colon
 
 /-!
@@ -302,7 +302,23 @@ namespace FinPlace
 
 /-! ### Primes above a rational prime -/
 
-/-- Every rational prime `p` lies in some finite place of the number field `F`. -/
+open scoped Classical in
+/-- The first finite place in the supplied enumeration lying over the specified rational prime.
+Rewritten from `New.FinPlace.exists_natCast_mem`. -/
+noncomputable def firstOverPrime {m : ℕ} (places : Fin m → FinPlace F)
+    (h : ∃ i, (p : 𝓞 F) ∈ (places i).asIdeal) : FinPlace F :=
+  places (Fin.find (fun i ↦ (p : 𝓞 F) ∈ (places i).asIdeal) h)
+
+open scoped Classical in
+omit [NumberField F] hp in
+/-- The selected finite place contains the rational prime. -/
+lemma firstOverPrime_spec {m : ℕ} (places : Fin m → FinPlace F)
+    (h : ∃ i, (p : 𝓞 F) ∈ (places i).asIdeal) :
+    (p : 𝓞 F) ∈ (firstOverPrime F p places h).asIdeal :=
+  Fin.find_spec h
+
+/-- Every rational prime `p` lies in some finite place of the number field `F`.
+HANDOFF: use `firstOverPrime` when an enumeration of candidate places is supplied. -/
 lemma exists_natCast_mem : ∃ w : FinPlace F, (p : 𝓞 F) ∈ w.asIdeal := by
   obtain ⟨P, hP, ⟨h_over⟩⟩ : Nonempty (primesOver (span {(p : ℤ)}) (𝓞 F)) :=
     nonempty_primesOver _

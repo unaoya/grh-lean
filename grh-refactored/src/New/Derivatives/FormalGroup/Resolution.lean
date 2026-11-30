@@ -27,7 +27,7 @@ The following imported notions occur in the statements.
   `z = ∑ m j (u j† z) u j` (Parseval frames).
 * `New.IsIntegralAbove`: elements of `E` that are integral at all places above `p`; they are
   quotients of elements of `𝓞 E` by natural numbers prime to `p`
-  (`New.IsIntegralAbove.exists_mul_eq`).
+  (`New.IsIntegralAbove.coprimeDenominator_spec`).
 * `New.CMLattice.thetaProd`: the product of copies of `θ` along linear forms.
 * `New.CMLattice.rescale_thetaProd`, `New.CMLattice.rescale_mem_multiSeriesRing`: scaling the
   variables scales the linear forms in a product of copies of `θ` and in an integral series in
@@ -73,32 +73,58 @@ def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Let `E` be a CM number field with a CM type (`CMType E`) and `p` a prime number. An element `y`
-of `E` that is integral at all primes of `𝓞 E` above `p` is the quotient of an integer `α` of `E`
-by a natural number `N` prime to `p`. -/
-lemma IsIntegralAbove.exists_mul_eq {p : ℕ} [Fact p.Prime] {y : E} (hy : IsIntegralAbove p y) :
-    ∃ (N : ℕ) (α : 𝓞 E), p.Coprime N ∧ (N : E) * y = (α : E) := by
-  have hp : p.Prime := Fact.out
-  -- Write a denominator of `y` as `p ^ k * N` with `N` prime to `p`.
-  obtain ⟨D, β, hD, hβ⟩ : ∃ (D : ℕ) (β : 𝓞 E), D ≠ 0 ∧ D • y = (β : E) :=
-    ((IsFractionRing.isAlgebraic_iff ℤ ℚ E).2
-      (Algebra.IsAlgebraic.isAlgebraic y)).exists_nsmul_eq (𝓞 E)
-  obtain ⟨k, N, hN, rfl⟩ : ∃ k N : ℕ, ¬p ∣ N ∧ D = p ^ k * N :=
-    Nat.exists_eq_pow_mul_and_not_dvd hD p hp.ne_one
-  have h_mul_denom (w : FinPlace E) : w.valuation E ((p : E) ^ k * (N * y)) ≤ 1 := by
-    rw [← mul_assoc, ← Nat.cast_pow, ← Nat.cast_mul, ← nsmul_eq_mul, hβ]
-    exact w.valuation_le_one β
-  -- `N y` is integral above `p` because `y` is, and elsewhere because `p ^ k N y` is and `p` is a
-  -- unit there.
-  have h_val (w : FinPlace E) : w.valuation E (N * y) ≤ 1 := by
-    by_cases hw : ↑p ∈ w.asIdeal
-    · simpa only [map_mul] using
-        mul_le_one' (by simpa using w.valuation_le_one (N : 𝓞 E)) (hy w hw)
-    · have h_unit : w.valuation E (p : E) = 1 := (w.valuation_eq_one_iff_notMem (K := E)).2 hw
-      simpa only [map_mul, map_pow, h_unit, one_pow, one_mul] using h_mul_denom w
-  obtain ⟨α, hα⟩ : ∃ α : 𝓞 E, (α : E) = N * y :=
-    HeightOneSpectrum.mem_integers_of_valuation_le_one E (N * y : E) h_val
-  exact ⟨N, α, hp.coprime_iff_not_dvd.2 hN, hα.symm⟩
+/-- Remove the entire `p`-part of a common denominator of a finite family of finite adeles.
+Rewritten from `New.Parameters.exists_coprime_mul_mem_of_mem_integralAfter`. -/
+noncomputable def finiteAdeleCoprimeDenominator {I : Type*} [Finite I] (p : ℕ)
+    (x : I → 𝔸f E) : ℕ :=
+  let D := minimumCommonDenominator x
+  D / p ^ padicValNat p D
+
+/-- The prime-to-`p` denominator clears a family that is integral above `p`.
+Rewritten from `New.Parameters.exists_coprime_mul_mem_of_mem_integralAfter`. -/
+lemma finiteAdeleCoprimeDenominator_spec {I : Type*} [Finite I] {x : I → 𝔸f E}
+    (hx : ∀ i (w : FinPlace E), ↑p ∈ w.asIdeal → Valued.v (x i w) ≤ 1) :
+    let N := finiteAdeleCoprimeDenominator p x
+    p.Coprime N ∧ ∀ i, (N : 𝔸f E) * x i ∈ Ô E := by
+  let D := minimumCommonDenominator x
+  let k := padicValNat p D
+  let N := finiteAdeleCoprimeDenominator p x
+  have hD := minimumCommonDenominator_spec x
+  have h_factor : p ^ k * N = D := Nat.mul_div_cancel' pow_padicValNat_dvd
+  have hN : p.Coprime N := (Fact.out : p.Prime).coprime_iff_not_dvd.2 fun hpN ↦
+    pow_succ_padicValNat_not_dvd (p := p) hD.1 <| by
+      change p ^ (k + 1) ∣ D
+      rw [← h_factor, pow_succ]
+      exact Nat.mul_dvd_mul_left _ hpN
+  refine ⟨hN, fun i ↦ mem_Ô.2 fun w ↦ ?_⟩
+  by_cases hw : ↑p ∈ w.asIdeal
+  · have h_nat := mem_Ô.1 (natCast_mem (Ô E) N) w
+    change Valued.v ((N : 𝔸f E) w * x i w) ≤ 1
+    rw [map_mul]
+    exact mul_le_one' h_nat (hx i w hw)
+  · have h_unit : Valued.v (p : LocField w) = 1 := by simpa using v_algebraMap_eq_one hw
+    have h_clear := mem_Ô.1 (hD.2 i) w
+    change Valued.v (((D : 𝔸f E) * x i) w) ≤ 1 at h_clear
+    rw [← h_factor, Nat.cast_mul, Nat.cast_pow] at h_clear
+    simpa [h_unit] using h_clear
+
+/-- The prime-to-`p` denominator of a number field element.
+Rewritten from `New.IsIntegralAbove.exists_mul_eq`. -/
+noncomputable def IsIntegralAbove.coprimeDenominator (p : ℕ) (y : E) : ℕ :=
+  finiteAdeleCoprimeDenominator p (fun _ : Unit ↦ algebraMap E (𝔸f E) y)
+
+/-- For an element integral above `p`, the denominator prime to `p` clears all denominators.
+Rewritten from `New.IsIntegralAbove.exists_mul_eq`. -/
+lemma IsIntegralAbove.coprimeDenominator_spec {y : E} (hy : IsIntegralAbove p y) :
+    let N := IsIntegralAbove.coprimeDenominator p y
+    p.Coprime N ∧ IsIntegral ℤ ((N : E) * y) := by
+  obtain ⟨h_coprime, h_clear⟩ := finiteAdeleCoprimeDenominator_spec (p := p)
+    (x := fun _ : Unit ↦ algebraMap E (𝔸f E) y) fun _ w hw ↦ by
+    change Valued.v (algebraMap E (LocField w) y) ≤ 1
+    rw [v_algebraMap_eq_valuation]
+    exact hy w hw
+  refine ⟨h_coprime, algebraMap_mem_Ô.1 ?_⟩
+  simpa only [IsIntegralAbove.coprimeDenominator, map_mul, map_natCast] using h_clear ()
 
 /-- An element integral above `p` is integral under every embedding into `ℂ_p`. -/
 lemma IsIntegralAbove.norm_le_one {y : E} (hy : IsIntegralAbove p y) (σ : E →+* ℂ_[p]) :

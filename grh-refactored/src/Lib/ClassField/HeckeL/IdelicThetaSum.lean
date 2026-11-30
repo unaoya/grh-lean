@@ -362,9 +362,11 @@ lemma exists_abs_sub_thetaSum_le_mul_rpow (hr_pos : 0 < r) (hr : r < 1) :
   let j : K →+ mixedSpace K × 𝔸f K := ((mixedEmbedding K).prod (algebraMap K (𝔸f K))).toAddMonoidHom
   have : IsAddHaarMeasure (volume : Measure (mixedSpace K × 𝔸f K)) := prod.instIsAddHaarMeasure ..
   have : Countable j.range := (countable_range j).to_subtype
-  obtain ⟨R, hR, h_fund⟩ :
-      ∃ R > (0 : ℝ), HasFundDomain j (closedBall (0 : mixedSpace K) R ×ˢ (Ô K : Set (𝔸f K))) :=
-    exists_hasFundDomain (mixedEmbedding K) (.refl ℝ (mixedSpace K)) (.id volume) fun _ ↦ rfl
+  let e : mixedSpace K ≃ₗ[ℝ] mixedSpace K := .refl ℝ _
+  let R := adelicDomainRadius e
+  have hR : 0 < R := adelicDomainRadius_pos e
+  have h_fund : HasFundDomain j (closedBall (0 : mixedSpace K) R ×ˢ (Ô K : Set (𝔸f K))) :=
+    adelicDomain_spec (mixedEmbedding K) e (.id volume) (fun _ ↦ rfl)
   have h_disc : DiscreteTopology j.range := h_fund.isCovolOneLattice.toDiscreteTopology
   obtain ⟨-, F, hF_sub, hF_meas, hF_vol, hF_uniq⟩ := h_fund
   -- A unique `y ∈ K` with `j y + x ∈ F` is a unique element of `j.range`, as `j` is injective.
@@ -436,8 +438,8 @@ lemma exists_abs_sub_thetaSum_le (hr_pos : 0 < r) (hr : r < 1) :
   classical
   intro Θ
   have : IsAddHaarMeasure (volume : Measure (mixedSpace K × 𝔸f K)) := prod.instIsAddHaarMeasure ..
-  obtain ⟨R, -, h_fund⟩ :=
-    exists_hasFundDomain (mixedEmbedding K) (.refl ℝ (mixedSpace K)) (.id volume) fun _ ↦ rfl
+  have h_fund :=
+    adelicDomain_spec (mixedEmbedding K) (.refl ℝ (mixedSpace K)) (.id volume) (fun _ ↦ rfl)
   obtain ⟨δ, hδ, C, hC, h_approx⟩ := exists_abs_sub_thetaSum_le_mul_rpow r d hr_pos hr
   refine ⟨discreteTopology_principalIdeles h_fund.isCovolOneLattice.toDiscreteTopology, δ, hδ, C,
     fun l hl ↦ ?_⟩

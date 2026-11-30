@@ -2,9 +2,9 @@ module
 
 public import Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import New.UpperBound.Divisibility.ChainValuation
-public import New.UpperBound.Objects.PoincareMap
 public import New.UpperBound.Seesaw.Cut
 public import New.UpperBound.Seesaw.GoodDatum
+public import New.UpperBound.Seesaw.PoincareMap
 
 /-!
 # The seesaw identity and the top of the chain
@@ -596,6 +596,14 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) : (seesawDatum ϑ).IsInvariant �
     exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
 
+/-- Integrate the supplied top coefficients against the supplied cutoffs.
+Rewritten from `New.Data.exists_lowerChainUpTo_poincareAt_eq`. -/
+noncomputable def lowerChainPoincareScale (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
+    (g : GInf D.E (D.signsY 0))
+    (l : (∀ i, GInf D.E (D.signsY i)) →
+      (WeylIndex (D.X (2 * D.ϱ + 2)) D.columnCount → ℂ) →ₗ[ℂ] ℂ) : ℂ :=
+  lowerChainCutScale β g _ le_rfl (topRestrictionCoefficient D.m_eq_two_mul_varrho_add_two ∘ l)
+
 /-- Fix an archimedean point `g` of `U(Y_0)` and a linear form `t`, and let `m = 2 ϱ + 2`. There is
 a number `c₀` such that, for every tame character `ϑ` and every ramified source form `φ` on `X_0`,
 the `m` lifts along `Y_0, …, Y_m` take the Poincaré series `D.poincareAt g t φ` to `c₀` times the
@@ -631,7 +639,7 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
     exact h_eq
   choose l h_stage using h_top_coeff
   obtain ⟨β, hβ⟩ := stageCutoffs_exist (D := D) _ le_rfl
-  let c₀ := lowerChainCutScale β g _ le_rfl (c ∘ l)
+  let c₀ := lowerChainPoincareScale β g l
   have h_sum := lowerChainCutScale_spec t g _ le_rfl (D.lastGrading hm) (by omega) (c ∘ l) β hβ
   -- Pair both sides with a form `x` on `Y_m`.
   refine ⟨c₀, fun ϑ φ ↦ ext_inner_left ℂ fun x ↦ ?_⟩
@@ -680,32 +688,33 @@ lemma gluedVacuumScale_seesawDatum_spec (D : Data P) :
 
 end Unfolding
 
-/-- **Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts
-`m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on
-the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number
-`c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with
-`lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where
-`𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum
-`Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one
-for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data
-translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
-as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
-admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
-bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.
-Rewritten using the restriction of translations to the primes dividing the modulus. -/
-theorem seesaw_identity {P : Parameters} {D : Data P}
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
-    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
+/-- Normalize the chain datum by the integrated coefficient, the vacuum scale, and its
+common denominator.
+Rewritten from `New.Data.seesaw_identity`. -/
+noncomputable def seesawDatumNormalization {P : Parameters} (D : Data P) (c₀ : ℂ) : ℂˣ :=
+  normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCount ^ (2 * D.m) : ℕ))
+
+/-- The seesaw identity with a supplied coefficient for the lower chain.
+Rewritten from `New.Data.seesaw_identity`. -/
+theorem seesaw_identity_atCutScale {P : Parameters} {D : Data P}
+    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0))
+    (c₀ : ℂ)
+    (h_chain : ∀ (ϑ : D.TameChar) (φ : D.ramifiedSourceForms),
+      lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
+        c₀ • restrictToFormY D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (seesawDatum ϑ))) :
+    ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
       ∀ φ : D.ramifiedSourceForms,
-        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by
-  obtain ⟨c₀, h_chain⟩ := exists_lowerChainUpTo_poincareAt_eq t g
-  let C := D.gluedVacuumScale
+        lowerChain ϑ (D.poincareAt g t φ) =
+          (↑(D.seesawDatumNormalization c₀)⁻¹ : ℂ) • compositeLift ϑ Ψ φ := by
   have h_admissibleComb := D.gluedVacuumScale_seesawDatum_spec
   -- `u` is the inverse of `c₀ C / d`, with `d` the denominator of the combination. If this number
   -- is `0`, then `u = 1` and `u • c₀ • seesawDatum ϑ = 0`. In both cases `u • c₀ • seesawDatum ϑ`
   -- comes from a chain datum.
-  let u : ℂˣ := normUnit (c₀ * C / (D.residueMatrixCount ^ (2 * D.m) : ℕ))
-  refine ⟨u⁻¹, fun ϑ ↦ ?_⟩
+  let u := D.seesawDatumNormalization c₀
+  intro ϑ
+  change ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
+    ∀ φ : D.ramifiedSourceForms,
+      lowerChain ϑ (D.poincareAt g t φ) = (↑u⁻¹ : ℂ) • compositeLift ϑ Ψ φ
   have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
       ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCount ^ (2 * D.m) : ℕ) * D.residueMatrixCount ^
         (2 * D.ϱ + 2))
@@ -731,6 +740,27 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
     lowerChain_eq_of_lowerChainUpTo_eq D.m_eq_two_mul_varrho_add_two <| by
       simp only [_root_.map_smul, h_chain, ← h_glued]
   rw [← h_scaled, _root_.map_smul, smul_smul, Units.inv_mul, one_smul]
+
+/-- **Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts
+`m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on
+the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number
+`c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with
+`lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where
+`𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum
+`Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one
+for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data
+translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
+as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
+admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
+bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.
+Rewritten using the restriction of translations to the primes dividing the modulus. -/
+theorem seesaw_identity {P : Parameters} {D : Data P}
+    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
+    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
+      ∀ φ : D.ramifiedSourceForms,
+        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by
+  obtain ⟨c₀, h_chain⟩ := exists_lowerChainUpTo_poincareAt_eq t g
+  exact ⟨(D.seesawDatumNormalization c₀)⁻¹, seesaw_identity_atCutScale t g c₀ h_chain⟩
 
 end New.Data
 

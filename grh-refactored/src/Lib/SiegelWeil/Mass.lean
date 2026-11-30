@@ -3,7 +3,6 @@ module
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.Weil.Construction.FiniteMultiplier
-public import Lib.Adelic.Adeles.LocalFactors
 
 /-!
 # Masses of definite hermitian lattices and ideal zeta bounds for adelic Gauss sums
@@ -122,9 +121,14 @@ private lemma replicateCol_gram_eq_one {R : Type*} [CommRing R] [StarRing R] {x 
 other. -/
 private lemma exists_mulVec_eq_of_star_dotProduct_eq_one {x y : κ → E} (hx : star x ⬝ᵥ x = 1)
     (hy : star y ⬝ᵥ y = 1) : ∃ γ : U (1 : Matrix κ κ E), γ.val.val *ᵥ x = y := by
-  obtain ⟨γ, hγ⟩ := witt exists_isUnit_sub_star (by simp) isUnit_one
-    ⟨_, replicateCol_gram_eq_one hx⟩ ⟨_, replicateCol_gram_eq_one hy⟩
-    ((replicateCol_gram_eq_one hx).trans (replicateCol_gram_eq_one hy).symm)
+  obtain ⟨z, hz⟩ := exists_isUnit_sub_star (E := E)
+  let L := (replicateCol Unit x)ᴴ * (1 : Matrix κ κ E)
+  let M := (replicateCol Unit y)ᴴ * (1 : Matrix κ κ E)
+  have hL : L * replicateCol Unit x = 1 := replicateCol_gram_eq_one hx
+  have hM : M * replicateCol Unit y = 1 := replicateCol_gram_eq_one hy
+  let h := hL.trans hM.symm
+  let γ := wittTransportOrdered (by simp) isUnit_one z hz L M [()] h
+  have hγ := wittTransportOrdered_mul (by simp) isUnit_one z hz hL hM [()] (by simp) (by simp) h
   exact ⟨γ, congrFun (congrArg transpose hγ) ()⟩
 
 /-- Witt's theorem for integral vectors, with `E` stably unramified: the stabiliser `stdLevel E κ`

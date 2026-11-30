@@ -1,5 +1,6 @@
 module
 
+public import Lib.GLn.SchurModule.SchurMatrix
 public import New.Derivatives.Divisibility.NullFrames
 public import New.Derivatives.FormalGroup.ThetaProducts
 
@@ -16,7 +17,7 @@ public import New.Derivatives.FormalGroup.ThetaProducts
   one at a set of marked places are removed from the prediction, and powers `p ^ w` of `p` on the
   rows, the charges, pay for them. The exponents `w` satisfy the condition of `New.IsChargeExponent`
   for pairs of columns that occur in `κ`, and `New.fillingCharge` is their sum over the boxes.
-* `New.exists_norm_schurJet_le_norm_jet_minorProd`: an entry of the Schur matrix may be replaced by
+* `New.mul_norm_schurJet_le_of_minorProd_bound`: an entry of the Schur matrix may be replaced by
   a product of minors of `z y` with `y` integral.
 
 A linear substitution makes the couplings that matter in the degree of the jet divisible by `π_p`,
@@ -728,43 +729,49 @@ section SchurEntries
 variable {p : ℕ} [Fact p.Prime] {Φ n n' R : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n]
   [DecidableEq n] [Fintype n'] [DecidableEq n'] [CommRing R] {κ : Φ → ℕ → ℕ}
 
-/-- If polynomials `b t` over the valuation ring of `ℂ_[p]` stay linearly independent over the
-residue field, then for all numbers `α t` there is an integral point `y` at which
-`∑ α t * b t (y)` has norm at least that of a given `α t₁`. -/
-lemma exists_norm_le_norm_sum_mul_eval {ι σ : Type} [Fintype ι]
+/-- A uniform weighted upper bound on evaluations also bounds every coefficient in a
+family that stays linearly independent after reduction.
+Rewritten from `New.exists_norm_le_norm_sum_mul_eval`. -/
+lemma mul_norm_le_of_norm_sum_mul_eval_le {ι σ : Type} [Fintype ι]
     {b : ι → MvPolynomial σ (valRingCp p)}
     (hb : LinearIndependent (IsLocalRing.ResidueField (valRingCp p))
       fun t : ι ↦ (b t).map (IsLocalRing.residue (valRingCp p)))
-    (α : ι → ℂ_[p]) (t₁ : ι) :
-    ∃ y : σ → valRingCp p, ‖α t₁‖ ≤ ‖∑ t : ι, α t * (eval y (b t) : valRingCp p)‖ := by
+    (α : ι → ℂ_[p]) (t₁ : ι) {c B : ℝ} (hc : 0 ≤ c)
+    (h_bound : ∀ y : σ → valRingCp p,
+      c * ‖∑ t : ι, α t * (eval y (b t) : valRingCp p)‖ ≤ B) :
+    c * ‖α t₁‖ ≤ B := by
   have : Nonempty ι := ⟨t₁⟩
   obtain ⟨t₀, h_max⟩ := Finite.exists_max fun t ↦ ‖α t‖
   by_cases h_zero : α t₀ = 0
-  · exact ⟨0, (h_max t₁).trans (by simp [h_zero])⟩
-  -- Divide by `α t₀` and reduce: the polynomial is not zero, so it has a non-zero value over the
-  -- residue field, which is algebraically closed and hence infinite.
+  · have h_zero' : ‖α t₁‖ = 0 :=
+      le_antisymm ((h_max t₁).trans (by simp [h_zero])) (norm_nonneg _)
+    rw [h_zero', mul_zero]
+    exact (mul_nonneg hc (norm_nonneg _)).trans (h_bound 0)
   let β (t : ι) : valRingCp p :=
     ⟨α t / α t₀, (norm_div _ _).trans_le (div_le_one_of_le₀ (h_max t) (norm_nonneg _))⟩
   have hβ : β t₀ = 1 := Subtype.ext (div_self h_zero)
-  have h_ne : (∑ t, β t • b t).map (IsLocalRing.residue (valRingCp p)) ≠ 0 := fun h_map ↦ by
-    simpa [hβ] using Fintype.linearIndependent_iff.1 hb
-      (fun t ↦ IsLocalRing.residue (valRingCp p) (β t))
-      (by simpa only [map_sum, smul_eq_C_mul, map_mul, map_C] using h_map) t₀
+  let Q : MvPolynomial σ (valRingCp p) := ∑ t, β t • b t
+  let red := IsLocalRing.residue (valRingCp p)
+  have h_ne : Q.map red ≠ 0 := fun h_map ↦ by
+    simpa [hβ] using Fintype.linearIndependent_iff.1 hb (fun t ↦ red (β t))
+      (by simpa only [Q, map_sum, smul_eq_C_mul, map_mul, map_C] using h_map) t₀
   have : IsAlgClosed (IsLocalRing.ResidueField (valRingCp p)) :=
     ((Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn ℂ_[p]).of_surjective
       IsLocalRing.residue_surjective).isAlgClosed
-  obtain ⟨x, hx⟩ : ∃ x : σ → IsLocalRing.ResidueField (valRingCp p),
-      eval x ((∑ t, β t • b t).map (IsLocalRing.residue (valRingCp p))) ≠ 0 := by
-    contrapose! h_ne
-    exact MvPolynomial.funext fun x ↦ by rw [h_ne x, map_zero]
+  by_contra! h_large
+  apply h_ne
+  apply MvPolynomial.funext
+  intro x
   obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective.comp_left x
-  have h_unit : IsUnit (eval y (∑ t, β t • b t)) := by
-    rwa [← IsLocalRing.residue_ne_zero_iff_isUnit, map_eval]
+  rw [map_zero, ← map_eval]
+  by_contra h_eval
+  have h_unit : IsUnit (eval y Q) := (IsLocalRing.residue_ne_zero_iff_isUnit _).1 h_eval
   have h_eq : ∑ t, α t * (eval y (b t) : valRingCp p) =
-      α t₀ * (eval y (∑ t, β t • b t) : valRingCp p) := by
-    simp [β, mul_sum, smul_eval, ← mul_assoc, mul_div_cancel₀ _ h_zero]
-  refine ⟨y, (h_max t₁).trans_eq ?_⟩
-  rw [h_eq, norm_mul, isUnit_integer_iff_norm_eq_one.1 h_unit, mul_one]
+      α t₀ * (eval y Q : valRingCp p) := by
+    simp [Q, β, mul_sum, smul_eval, ← mul_assoc, mul_div_cancel₀ _ h_zero]
+  have h_le := h_bound y
+  rw [h_eq, norm_mul, isUnit_integer_iff_norm_eq_one.1 h_unit, mul_one] at h_le
+  exact h_large.not_ge ((mul_le_mul_of_nonneg_left (h_max t₁) hc).trans h_le)
 
 /-- Expansion of the product of minors `P_y(z) = minorProd i' y`: the entries of row `i'` of the
 Schur matrix of the variables `z_τ` are its coefficients in the family `nablaBasis i * detPow`
@@ -795,18 +802,16 @@ lemma minorProd_eq_sum (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') �
       rw [smul_eval, ← map_nablaBasis C, ← map_detPow C, ← map_mul, ← map_eval, smul_eq_C_mul,
         mul_comm]
 
-/-- An entry of the Schur matrix `schur κ z` may be replaced by a product of minors. Suppose
-`card n ≤ card n'` and that `κ` has no column of height strictly between the two (`FitsRanks`). Take
-a power series `F` and standard fillings `i'`, `i`. Let `P` be the polynomial entry of `schur κ z`
-at `(i', i)`. Then there are matrices `y_τ` with entries in `valRingCp p` such that
-`schurJet κ F i' i = (P(∂) F)(0)` has norm at most that of `(P_y(∂) F)(0)`, where
-`P_y = minorProd i' y`. -/
-lemma exists_norm_schurJet_le_norm_jet_minorProd
+/-- A uniform bound for jets along products of minors bounds each weighted Schur entry.
+Rewritten from `New.exists_norm_schurJet_le_norm_jet_minorProd`. -/
+lemma mul_norm_schurJet_le_of_minorProd_bound
     (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') κ)
-    (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) (i' : WeylIndex n' κ) (i : WeylIndex n κ) :
-    ∃ y : Φ → n → ℕ → valRingCp p,
-      ‖schurJet κ F i' i‖ ≤ ‖jet ℂ_[p]
-        (minorProd i' fun (τ : Φ) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ := by
+    (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) (i' : WeylIndex n' κ) (i : WeylIndex n κ)
+    {c B : ℝ} (hc : 0 ≤ c)
+    (h_bound : ∀ y : Φ → n → ℕ → valRingCp p,
+      c * ‖jet ℂ_[p]
+        (minorProd i' fun (τ : Φ) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤ B) :
+    c * ‖schurJet κ F i' i‖ ≤ B := by
   let b (t : WeylIndex n κ) : MatrixPoly (Σ _ : Φ, n) (valRingCp p) :=
     nablaBasis (valRingCp p) (fun _ ↦ n) κ t *
       detPow (valRingCp p) (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)
@@ -814,19 +819,20 @@ lemma exists_norm_schurJet_le_norm_jet_minorProd
       fun t ↦ (b t).map (IsLocalRing.residue (valRingCp p)) := by
     simpa only [b, map_mul, map_nablaBasis, map_detPow] using
       GL.linearIndependent_nablaBasis_mul_detPow (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)
-  obtain ⟨y, hy⟩ : ∃ y : (Σ _ : Φ, n) × ℕ → valRingCp p,
-      ‖schurJet κ F i' i‖ ≤ ‖∑ t, schurJet κ F i' t * (eval y (b t) : valRingCp p)‖ :=
-    exists_norm_le_norm_sum_mul_eval hb (schurJet κ F i') i
-  have h_eval (t : WeylIndex n κ) : ((eval y (b t) : valRingCp p) : ℂ_[p]) =
-      eval (fun x ↦ (y x : ℂ_[p])) ((b t).map (valRingCp p).subtype) :=
-    map_eval (valRingCp p).subtype y (b t)
-  have h_entry (t : WeylIndex n κ) : schurJet κ F i' t =
-      jet ℂ_[p] (schur κ (fun τ : Φ ↦ of fun (r : n') (a : n) ↦ X (τ, r, a)) i' t) F := rfl
-  refine ⟨fun τ a k ↦ y (⟨τ, a⟩, k), hy.trans_eq ?_⟩
-  rw [minorProd_eq_sum hκ i' fun x ↦ (y x : ℂ_[p]), map_sum, LinearMap.sum_apply]
-  refine congrArg norm (sum_congr rfl fun t _ ↦ ?_)
-  rw [LinearMap.map_smul₂, smul_eq_mul, mul_comm, h_entry, h_eval, map_mul, map_nablaBasis,
-    map_detPow]
+  refine mul_norm_le_of_norm_sum_mul_eval_le hb (schurJet κ F i') i hc fun y ↦ ?_
+  have h_eq : ∑ t, schurJet κ F i' t * (eval y (b t) : valRingCp p) =
+      jet ℂ_[p] (minorProd i' fun τ a k ↦ (y (⟨τ, a⟩, k) : ℂ_[p])) F := by
+    have h_eval (t : WeylIndex n κ) : ((eval y (b t) : valRingCp p) : ℂ_[p]) =
+        eval (fun x ↦ (y x : ℂ_[p])) ((b t).map (valRingCp p).subtype) :=
+      map_eval (valRingCp p).subtype y (b t)
+    have h_entry (t : WeylIndex n κ) : schurJet κ F i' t =
+        jet ℂ_[p] (schur κ (fun τ : Φ ↦ of fun (r : n') (a : n) ↦ X (τ, r, a)) i' t) F := rfl
+    rw [minorProd_eq_sum hκ i' fun x ↦ (y x : ℂ_[p]), map_sum, LinearMap.sum_apply]
+    refine sum_congr rfl fun t _ ↦ ?_
+    rw [LinearMap.map_smul₂, smul_eq_mul, mul_comm, h_entry, h_eval, map_mul, map_nablaBasis,
+      map_detPow]
+  rw [h_eq]
+  exact h_bound fun τ a k ↦ y (⟨τ, a⟩, k)
 
 end SchurEntries
 

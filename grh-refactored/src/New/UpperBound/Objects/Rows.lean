@@ -182,7 +182,8 @@ def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
 /-- There is a hermitian space with the signs of `Y_j` that is standard for `D.m ≤ j` and that, for
 `j < D.m`, has the Gram matrix `gradedGram` (identity on `X_j`, antidiagonal on the string) and, up
 to an integral change of basis that is trivial at the chosen places, the lattice basis
-`gradedLatticeBasis`. The lattice basis of `V` is the finite part `V.xFin` of its point. -/
+`gradedLatticeBasis`. The lattice basis of `V` is the finite part `V.xFin` of its point.
+Rewritten from `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` using an explicit complex frame. -/
 lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
     ∃ V : Space D.E (D.Y j) (D.signsY j),
       -- (a) for `D.m ≤ j` the space is standard
@@ -204,19 +205,21 @@ lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
   let J : Matrix (D.Y j) (D.Y j) D.E := gradedGram (D.indexEquivY j hj) (D.N : D.E)
   let L : Matrix (D.Y j) (D.Y j) (𝔸f D.E) :=
     gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j)
-  -- The number of signs `-1` is half the length `2 * D.ϱ + 1 - j` of the string, rounded up; so at
-  -- each infinite place there is a frame `y w` for `J` with the right signs.
-  have h_frame (w : D.Φ) : ∃ y : GL (D.Y j) ℂ,
-      y.val.conjTranspose * J.map (New.Φ w) * y.val = signMatrix (D.signsY j) := by
-    have h_card : Exchange.negCount (D.signsY j) = (2 * D.ϱ + 1 - j + 1) / 2 :=
-      (D.negCount_gridSigns false 0 j).trans (by grind)
-    obtain ⟨y, hy, -⟩ :=
-      exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix (D.indexEquivY j hj) (New.Φ w)
-        D.N_prime.pos h_card
-    have hy_unit : IsUnit y :=
-      isUnit_of_mul_isUnit_right (.of_mul_eq_one _ (by rw [hy, signMatrix_mul_self]))
-    exact ⟨hy_unit.unit, hy⟩
-  choose y hy using h_frame
+  -- The same ordered complex frame puts the Gram matrix into the prescribed signs at every
+  -- infinite place, since the string parameter is a natural number.
+  let orderX := finCongr (Fintype.card_fin (D.n j - 1)).symm
+  have h_card : Exchange.negCount (D.signsY j) = (2 * D.ϱ + 1 - j + 1) / 2 :=
+    (D.negCount_gridSigns false 0 j).trans (by grind)
+  let A := gradedGramFrame (D.indexEquivY j hj) orderX D.N h_card
+  have h_A (w : D.Φ) : A.conjTranspose * J.map (New.Φ w) * A = signMatrix (D.signsY j) :=
+    (gradedGramFrame_spec (D.indexEquivY j hj) orderX (New.Φ w) D.N_prime.pos h_card).1
+  have h_det (w : D.Φ) : A.det ≠ 0 :=
+    (A.isUnit_iff_isUnit_det.mp
+      (isUnit_of_mul_isUnit_right (.of_mul_eq_one _ (by rw [h_A w, signMatrix_mul_self])))).ne_zero
+  let y (w : D.Φ) : GL (D.Y j) ℂ :=
+    Matrix.GeneralLinearGroup.mkOfDetNeZero A (h_det w)
+  have hy (w : D.Φ) : (y w).val.conjTranspose * J.map (New.Φ w) * (y w).val = signMatrix (D.signsY j) :=
+    h_A w
   -- At the finite places, the lattice with basis `L` is unimodular, so has an orthonormal basis
   -- `L * l` with `l` integral.
   obtain ⟨l, hl, hl_orth⟩ : ∃ l ∈ intGL (D.Y j) (Ô D.E),

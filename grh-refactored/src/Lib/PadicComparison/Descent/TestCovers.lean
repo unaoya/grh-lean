@@ -1,7 +1,7 @@
 module
 
 public import Lib.Cohomology.Etale.FilteredLimits
-public import Lib.General.Algebra.CohomologyBaseChange
+public import Lib.PadicComparison.Descent.CohomologyBaseChange
 public import Lib.General.Geometry.EtaleCharts
 
 /-!

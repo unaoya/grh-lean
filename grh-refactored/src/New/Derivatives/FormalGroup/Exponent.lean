@@ -10,7 +10,7 @@ Let `d ≡ 7` mod `8` be a prime (`PrimeSevenModEight d`), let `p` be a prime th
 `ℚ(√-d)`, and let `𝒪` (`valRingCp p`) be the ring of integers of `ℂ_p`; a series is integral if its
 coefficients lie in `𝒪`.
 
-* `New.CMLattice.exists_exponent_tsum`: for some `ϖ` of valuation `ρ_p` the series `θ(ϖ z)` is
+* `New.CMLattice.exponentAtRoot_spec`: at a scale root `ϖ` of valuation `ρ_p` the series `θ(ϖ z)` is
   integral up to one exponential `exp (c_ϖ Ξ₁)`, where `c_ϖ = ϖ ^ (p + 1) / p`, the series `Ξ₁` is
   integral, and modulo `π_p` it has only terms `(z ^ p ^ e * z) ^ p ^ j` with `e ∈ I_p°`
   (`partnerExponents d p`: the odd numbers, and all numbers if `p = d`).
@@ -502,38 +502,51 @@ lemma norm_coeff_exponentSeries_sub_le {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1) {n :
 is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. If
 `‖ϖ‖ = p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]`
 by the inclusion `seriesToCp`, and `Ξ ≡ λ Y ^ (p + 1)` modulo `π_p` for some `λ ∈ 𝒪`. -/
-lemma exists_seriesToCp_eq_exponentSeries_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
-    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
-    ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
-      PowerSeries.C (piPrimeInt d) ∣ Ξ - l • Y ^ (p + 1) := by
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) (n : ℕ) :
+    let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
+    ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • Y ^ (p + 1))).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
   have hp : chiK d p ≠ 1 := by simp [h_inert]
   have hpd_ne : p ≠ d := fun hd ↦ by simp [chiK_eq_zero_of_ramified hd] at h_inert
   have hp_two_le : 2 ≤ p := (Fact.out : p.Prime).two_le
   have h_degree : leastFlatDegree d p = p + 1 := ite_eq_right hpd_ne
   let l := C.exponentCongruenceCoeff hp hϖ
   have hl := C.exponentCongruenceCoeff_spec hp hϖ hY
-  have h_coeff (n : ℕ) : ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • Y ^ (p + 1))).val‖ ≤
-      ‖ιₚ (piPrime d p)‖ :=
-    C.norm_coeff_exponentSeries_sub_le hp (by omega)
-      (by simpa only [h_degree, coeff_smul, smul_eq_mul] using hl n)
-  let Ξ := integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d) h_coeff)
-  obtain ⟨hΞ, h_dvd⟩ := integralCoeffSeries_congruent (π := piPrimeInt d) h_coeff
-  exact ⟨Ξ, l, hΞ, h_dvd⟩
+  change ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • Y ^ (p + 1))).val‖ ≤ ‖ιₚ (piPrime d p)‖
+  exact C.norm_coeff_exponentSeries_sub_le hp (by omega)
+    (by simpa only [h_degree, coeff_smul, smul_eq_mul] using hl n)
+
+/-- The exponent series read over the valuation ring at an inert prime.
+Rewritten from `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_inert`. -/
+noncomputable def integralExponentOfInert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+    (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) : (valRingCp p)⟦X⟧ :=
+  integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d)
+    (C.norm_coeff_exponentSeries_sub_le_of_inert h_inert hϖ hY))
+
+/-- The integral exponent at an inert prime recovers the exponent and has the stated residue. -/
+lemma integralExponentOfInert_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+    (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
+    let Ξ := C.integralExponentOfInert h_inert hϖ hY
+    let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
+    seriesToCp Ξ = C.exponentSeries ϖ ∧ PowerSeries.C (piPrimeInt d) ∣ Ξ - l • Y ^ (p + 1) :=
+  integralCoeffSeries_congruent (π := piPrimeInt d)
+    (C.norm_coeff_exponentSeries_sub_le_of_inert h_inert hϖ hY)
 
 /-- Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and
 `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. Let `‖ϖ‖ = p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with
 `Y ∈ 𝒪[[z]]` and `[z ^ 2] Y ^ 2 ≡ 1` modulo `π_p`, and let `half` be the inverse of `2` in `𝒪`. Then
 `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by the inclusion `seriesToCp`, and `Ξ ≡ λ (Y ^ 2 - z ^ 2 / 2)`
 modulo `π_p` for some `λ ∈ 𝒪`. -/
-lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
-    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) :
-    ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
-      PowerSeries.C (piPrimeInt d) ∣ Ξ - l • (Y ^ 2 - half • X ^ 2) := by
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) (n : ℕ) :
+    let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
+    ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤
+      ‖ιₚ (piPrime d p)‖ := by
   have h_chi : chiK d p = 0 := chiK_eq_zero_of_ramified hd
   have hp : chiK d p ≠ 1 := by simp [h_chi]
   have hq : primeNorm d p = p := by simp [primeNorm, h_chi]
@@ -543,12 +556,8 @@ lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRi
       ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
         (l * coeff n (Y ^ 2)).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
     simpa only [h_degree] using C.exponentCongruenceCoeff_spec hp hϖ hY n
-  suffices h_coeff : ∀ n : ℕ, ‖coeff n (C.exponentSeries ϖ) -
-      (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤ ‖ιₚ (piPrime d p)‖ by
-    let Ξ := integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d) h_coeff)
-    obtain ⟨hΞ, h_dvd⟩ := integralCoeffSeries_congruent (π := piPrimeInt d) h_coeff
-    exact ⟨Ξ, l, hΞ, h_dvd⟩
-  intro n
+  change ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤
+    ‖ιₚ (piPrime d p)‖
   rw [coeff_smul, map_sub, coeff_smul, coeff_X_pow, smul_eq_mul, smul_eq_mul]
   obtain rfl | hn := eq_or_ne n 2
   · -- In degree `2` the factor is `2`: from `2 x ≡ λ c` and `c ≡ 1` follows `x ≡ λ (c - 1 / 2)`.
@@ -571,6 +580,28 @@ lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRi
       ((IsUltrametricDist.norm_add_le_max _ _).trans (max_le h_double h_one))
   · rw [ite_eq_right hn, mul_zero, sub_zero]
     exact C.norm_coeff_exponentSeries_sub_le hp (by omega) (hl n)
+
+/-- The exponent series read over the valuation ring at the ramified prime.
+Rewritten from `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_ramified`. -/
+noncomputable def integralExponentOfRamified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+    (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) :
+    (valRingCp p)⟦X⟧ :=
+  integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d)
+    (C.norm_coeff_exponentSeries_sub_le_of_ramified hd hϖ hY hY_two h_half))
+
+/-- The integral exponent at the ramified prime recovers the exponent and has the stated residue. -/
+lemma integralExponentOfRamified_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+    (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) :
+    let Ξ := C.integralExponentOfRamified hd hϖ hY hY_two h_half
+    let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
+    seriesToCp Ξ = C.exponentSeries ϖ ∧
+      PowerSeries.C (piPrimeInt d) ∣ Ξ - l • (Y ^ 2 - half • X ^ 2) :=
+  integralCoeffSeries_congruent (π := piPrimeInt d)
+    (C.norm_coeff_exponentSeries_sub_le_of_ramified hd hϖ hY hY_two h_half)
 
 end CMLattice
 
@@ -707,27 +738,27 @@ open scoped Classical in
 `Y ∈ 𝒪[[z]]` and `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`. Then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by
 the inclusion `seriesToCp`, and `Ξ ≡ ∑_{e odd} ∑_j λ (z ^ p ^ e z) ^ p ^ j` modulo `π_p` for a unit
 `λ` of `𝒪`. -/
-lemma CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hTY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
-    ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
+    let Ξ := C.integralExponentOfInert h_inert hϖ hTY
+    let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
+    seriesToCp Ξ = C.exponentSeries ϖ ∧
       PowerSeries.C (piPrimeInt d) ∣
         Ξ - ∑' x : {e : ℕ | Odd e} × ℕ, l • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
       IsUnit l := by
   have hp_ne_two : p ≠ 2 := ne_two_of_chiK_ne_one (d := d) (by simp [h_inert])
-  obtain ⟨Ξ, l, hΞ, hΞ_congr⟩ : ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
-      PowerSeries.C (piPrimeInt d) ∣ Ξ - l • Y ^ (p + 1) :=
-    C.exists_seriesToCp_eq_exponentSeries_of_inert h_inert hϖ hTY
+  let Ξ := C.integralExponentOfInert h_inert hϖ hTY
+  let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
+  obtain ⟨hΞ, hΞ_congr⟩ := C.integralExponentOfInert_spec h_inert hϖ hTY
   set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
     primePowerSeries (valRingCp p) p {i : ℕ | Even i}
   have hY_pow_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ (p + 1) - P :=
     C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by rw [primeNorm, ite_eq_left h_inert])
   have h_dvd : PowerSeries.C (piPrimeInt d) ∣ Ξ - l • P :=
     dvd_sub_smul_of_dvd_sub hΞ_congr hY_pow_congr
-  refine ⟨Ξ, l, hΞ, ?_, ?_⟩
+  refine ⟨hΞ, ?_, ?_⟩
   · rwa [(hasSum_primePowerSeries_odd_mul_even hp_ne_two l).tsum_eq]
   · -- The number `λ` is congruent to the coefficient of `z ^ (p + 1)` in `Ξ`.
     have h_coeff : coeff (p + 1) P = 1 := by
@@ -740,96 +771,132 @@ lemma CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert {ϖ : ℂ_[p]} {Y
       using C_dvd_iff_dvd_coeff.1 h_dvd (p + 1)
 
 open scoped Classical in
+/-- At a ramified prime, the formal parameter squared reduces to the square of the
+series of prime powers. -/
+lemma ramifiedFormalSeries_sq_congruent {Y : (valRingCp p)⟦X⟧} (hd : p = d)
+    (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
+    PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (valRingCp p) p Set.univ ^ 2 := by
+  have hq : primeNorm d p = p := by simp [primeNorm, chiK_eq_zero_of_ramified hd]
+  exact C_dvd_sq_sub_primePowerSeries_univ_sq hY hq
+
+open scoped Classical in
+/-- The coefficient of degree two of the squared formal parameter is one modulo the prime. -/
+lemma ramifiedFormalSeries_coeff_two {Y : (valRingCp p)⟦X⟧} (hd : p = d)
+    (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
+    piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2) := by
+  have hp_ne_two : p ≠ 2 := ne_two_of_chiK_ne_one (d := d) (by simp [chiK_eq_zero_of_ramified hd])
+  have h_coeff : coeff 2 (primePowerSeries (valRingCp p) p Set.univ ^ 2) = 1 := by
+    simpa using coeff_primePowerSeries_univ_sq (R := valRingCp p) hp_ne_two 0 0
+  rw [dvd_sub_comm, ← h_coeff, ← map_sub]
+  exact C_dvd_iff_dvd_coeff.1 (ramifiedFormalSeries_sq_congruent hd hY) 2
+
+open scoped Classical in
 /-- The exponent modulo `π_p` at the ramified prime. Let `p = d`, so that `π_p = piPrimeInt d` is
 `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. Let
 `‖ϖ‖ = p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]` and `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`, and
 let `half` be the inverse of `2` in `𝒪`. Then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by the inclusion
 `seriesToCp`, and there is `λ ∈ 𝒪` with `Ξ ≡ ∑_e ∑_j λ_{e j} (z ^ p ^ e z) ^ p ^ j` modulo `π_p`,
 where `λ_{0 0} = λ / 2`, `λ_{0 j} = λ` for `j ≥ 1`, and `λ_{e j} = 2 λ` for `e ≥ 1`. -/
-lemma CMLattice.exists_exponentSeries_tsum_of_ramified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma CMLattice.ramifiedExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hTY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0)
     {half : valRingCp p} (h_half : 2 * half = 1) :
-    ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
+    let Ξ := C.integralExponentOfRamified hd hϖ hTY (ramifiedFormalSeries_coeff_two hd hY) h_half
+    let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
+    seriesToCp Ξ = C.exponentSeries ϖ ∧
       PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : ↥(Set.univ : Set ℕ) × ℕ,
         (if (x.1 : ℕ) = 0 then if x.2 = 0 then l * half else l else 2 * l) •
           (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 := by
-  have h_chi : chiK d p = 0 := chiK_eq_zero_of_ramified hd
-  have hp : chiK d p ≠ 1 := by simp [h_chi]
-  have hq : primeNorm d p = p := by simp [primeNorm, h_chi]
-  have hp_ne_two : p ≠ 2 := ne_two_of_chiK_ne_one hp
-  set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p Set.univ
-  have hY_sq_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - P ^ 2 :=
-    C_dvd_sq_sub_primePowerSeries_univ_sq hY hq
-  have h_coeff : coeff 2 (P ^ 2) = 1 := by
-    simpa using coeff_primePowerSeries_univ_sq (R := valRingCp p) hp_ne_two 0 0
-  have hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2) := by
-    rw [dvd_sub_comm, ← h_coeff, ← map_sub]
-    exact C_dvd_iff_dvd_coeff.1 hY_sq_congr 2
-  obtain ⟨Ξ, l, hΞ, hΞ_congr⟩ : ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-      seriesToCp Ξ = C.exponentSeries ϖ ∧
-      PowerSeries.C (piPrimeInt d) ∣ Ξ - l • (Y ^ 2 - half • X ^ 2) :=
-    C.exists_seriesToCp_eq_exponentSeries_of_ramified hd hϖ hTY hY_two h_half
-  refine ⟨Ξ, l, hΞ, ?_⟩
+  have hp_ne_two : p ≠ 2 := ne_two_of_chiK_ne_one (d := d) (by simp [chiK_eq_zero_of_ramified hd])
+  have hY_sq_congr := ramifiedFormalSeries_sq_congruent hd hY
+  obtain ⟨hΞ, hΞ_congr⟩ :=
+    C.integralExponentOfRamified_spec hd hϖ hTY (ramifiedFormalSeries_coeff_two hd hY) h_half
+  let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
+  refine ⟨hΞ, ?_⟩
   rw [(hasSum_primePowerSeries_univ_sq_sub hp_ne_two h_half l).tsum_eq]
   exact dvd_sub_smul_of_dvd_sub hΞ_congr (by rwa [sub_sub_sub_cancel_right])
 
-/-- Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of
-integers of `ℚ(√-d)`, and `p` a prime that does not split there. There are `ϖ ∈ ℂ_p` with
-`‖ϖ‖ = p ^ (-ρ_p)` (where `‖p‖ = p⁻¹`), series `Ξ`, `W` over the ring `𝒪 = valRingCp p` of integers
-of `ℂ_p` with `Ξ(0) = 0`, and numbers `λ_{e j} ∈ 𝒪` such that `θ(ϖ z) = W exp (c_ϖ Ξ)` and
-`Ξ ≡ ∑_e ∑_j λ_{e j} (z ^ p ^ e z) ^ p ^ j` modulo `π_p`. Here `θ` is the Taylor series of the theta
-function of `C`, read in `ℂ_p` by the embedding `ιₚ` that `PadicPlace p` fixes,
-`c_ϖ = ϖ ^ (p + 1) / p`, `exp a` is written `expSubst a`, and `e` runs over
-`I_p° = partnerExponents d p`: the odd numbers, or all if `p = d`. If `p` is inert, the `λ_{e 0}`
-with `e` odd are units. -/
-theorem CMLattice.exists_exponent_tsum (hp : chiK d p ≠ 1) :
-    ∃ (ϖ : ℂ_[p]) (Ξ W : (valRingCp p)⟦X⟧) (l : ℕ → ℕ → valRingCp p),
-      ‖ϖ‖ = p ^ (-varpiValuation d p) ∧
+/-- The inverse of two in the valuation ring at an odd prime. -/
+noncomputable def integralHalfOfOddPrime (hp : p ≠ 2) : valRingCp p :=
+  ⟨(2 : ℂ_[p])⁻¹, by
+    have h_coprime : p.Coprime 2 := (Nat.coprime_primes Fact.out Nat.prime_two).2 hp
+    have h_norm : ‖(2 : ℂ_[p])‖ = 1 := by exact_mod_cast h_coprime.norm_natCast_eq_one ℂ_[p]
+    simp [norm_inv, h_norm]⟩
+
+omit [PadicPlace p] in
+/-- Multiplying the inverse by two recovers one. -/
+lemma two_mul_integralHalfOfOddPrime (hp : p ≠ 2) : 2 * integralHalfOfOddPrime hp = 1 := by
+  apply Subtype.ext
+  change 2 * (2 : ℂ_[p])⁻¹ = 1
+  exact mul_inv_cancel₀ (by norm_num)
+
+/-- The integral exponent at a given scale root, computed in the ramified or inert case.
+Rewritten from `New.CMLattice.exists_exponent_tsum`. -/
+noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
+    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (valRingCp p)⟦X⟧ :=
+  let h := C.scaledFormalSeries_spec h_root
+  if hd : p = d then
+    C.integralExponentOfRamified hd h.1 h.2.1 (ramifiedFormalSeries_coeff_two hd h.2.2.2)
+      (two_mul_integralHalfOfOddPrime (ne_two_of_chiK_ne_one hp))
+  else
+    C.integralExponentOfInert ((ramified_or_inert hp).resolve_left (fun h_eq ↦ hd h_eq.1)).2.1 h.1 h.2.1
+
+/-- The coefficients of the coupling terms in the reduction of the integral exponent. -/
+noncomputable def CMLattice.exponentCouplingCoefficient {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
+    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) (e j : ℕ) : valRingCp p :=
+  let l := C.exponentCongruenceCoeff hp hϖ
+  if p = d then
+    if e = 0 then if j = 0 then l * integralHalfOfOddPrime (ne_two_of_chiK_ne_one hp) else l
+    else 2 * l
+  else l
+
+/-- At the chosen scale root, theta factors into an integral series times the exponential of
+the integral exponent. Its reduction has the specified coupling coefficients.
+Rewritten from `New.CMLattice.exists_exponent_tsum`. -/
+theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
+    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    let hϖ := (C.scaledFormalSeries_spec h_root).1
+    let Ξ := C.integralExponentAtRoot hp h_root
+    let W := C.integralThetaFactor hϖ.le
+    let l := C.exponentCouplingCoefficient hp hϖ
+    ‖ϖ‖ = p ^ (-varpiValuation d p) ∧
       constantCoeff Ξ = 0 ∧
       rescale ϖ (taylorVia ιₚ C.θ) = seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ) ∧
       PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : partnerExponents d p × ℕ,
         l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
       (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) := by
-  -- Scale by `ϖ` so that `Y = T(ϖ z) / ϖ` is integral, and split `exp (c_ϖ Ξ₁)` off `θ(ϖ z)`.
-  obtain ⟨ϖ, h_root⟩ := C.exists_formalParamScale (p := p)
   obtain ⟨hϖ, hTY, -, hY⟩ := C.scaledFormalSeries_spec h_root
-  let W := C.integralThetaFactor hϖ.le
   have hW := C.integralThetaFactor_spec (ne_zero_of_norm_eq_rpow hϖ) hϖ.le
   have h_zero {Ξ : (valRingCp p)⟦X⟧} (hΞ : seriesToCp Ξ = C.exponentSeries ϖ) :
       constantCoeff Ξ = 0 := by
     rw [← coeff_zero_eq_constantCoeff_apply, ← ZeroMemClass.coe_eq_zero, ← coeff_seriesToCp, hΞ,
       C.coeff_exponentSeries_eq_zero_of_lt hp (leastFlatDegree_pos d p)]
-  rcases ramified_or_inert hp with ⟨hd, -⟩ | ⟨-, h_inert, -⟩
-  · -- Take `λ_{0 0} = λ / 2`, `λ_{0 j} = λ` for `j ≥ 1`, and `λ_{e j} = 2 λ` for `e ≥ 1`.
-    have h_all : partnerExponents d p = Set.univ := by simp [partnerExponents, hd]
+  by_cases hd : p = d
+  · have h_all : partnerExponents d p = Set.univ := by simp [partnerExponents, hd]
     have h_not_inert : chiK d p ≠ -1 := by simp [chiK_eq_zero_of_ramified hd]
-    have h_coprime : p.Coprime 2 :=
-      (Nat.coprime_primes Fact.out Nat.prime_two).2 (ne_two_of_chiK_ne_one hp)
-    have h_two : IsUnit ((2 : ℕ) : valRingCp p) :=
-      isUnit_integer_iff_norm_eq_one.2 (h_coprime.norm_natCast_eq_one ℂ_[p])
-    obtain ⟨half, h_half⟩ : ∃ half : valRingCp p, 2 * half = 1 := h_two.exists_right_inv
-    obtain ⟨Ξ, l, hΞ, h_dvd⟩ : ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-        seriesToCp Ξ = C.exponentSeries ϖ ∧
-        PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : ↥(Set.univ : Set ℕ) × ℕ,
-          (if (x.1 : ℕ) = 0 then if x.2 = 0 then l * half else l else 2 * l) •
-            (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 :=
-      C.exists_exponentSeries_tsum_of_ramified hd hϖ hTY hY h_half
-    let coef (e j : ℕ) : valRingCp p := if e = 0 then if j = 0 then l * half else l else 2 * l
-    rw [← hΞ] at hW
-    refine ⟨ϖ, Ξ, W, coef, hϖ, h_zero hΞ, hW, ?_, fun h_inert ↦ absurd h_inert h_not_inert⟩
-    rwa [h_all]
-  · -- Take `λ_{e j} = λ`.
-    obtain ⟨Ξ, l, hΞ, h_dvd, h_unit⟩ : ∃ (Ξ : (valRingCp p)⟦X⟧) (l : valRingCp p),
-        seriesToCp Ξ = C.exponentSeries ϖ ∧
-        PowerSeries.C (piPrimeInt d) ∣
-          Ξ - ∑' x : {e : ℕ | Odd e} × ℕ, l • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
-        IsUnit l :=
-      C.exists_eq_exponentSeries_dvd_sub_tsum_of_inert h_inert hϖ hTY hY
-    rw [← hΞ] at hW
-    refine ⟨ϖ, Ξ, W, fun _ _ ↦ l, hϖ, h_zero hΞ, hW, ?_, fun _ _ _ ↦ h_unit⟩
-    rwa [partnerExponents_of_inert h_inert]
+    let h_half := two_mul_integralHalfOfOddPrime (ne_two_of_chiK_ne_one hp)
+    obtain ⟨hΞ, h_dvd⟩ := C.ramifiedExponentTsum_spec hd hϖ hTY hY h_half
+    have h_series : seriesToCp (C.integralExponentAtRoot hp h_root) = C.exponentSeries ϖ := by
+      simpa only [integralExponentAtRoot, dite_eq_left hd] using hΞ
+    refine ⟨hϖ, h_zero h_series, ?_, ?_, fun h_inert ↦ absurd h_inert h_not_inert⟩
+    · rw [h_series]
+      exact hW
+    · rw [h_all]
+      simpa only [integralExponentAtRoot, dite_eq_left hd, exponentCouplingCoefficient,
+        ite_eq_left hd] using h_dvd
+  · have h_inert := ((ramified_or_inert hp).resolve_left (fun h_eq ↦ hd h_eq.1)).2.1
+    obtain ⟨hΞ, h_dvd, h_unit⟩ := C.inertExponentTsum_spec h_inert hϖ hTY hY
+    have h_series : seriesToCp (C.integralExponentAtRoot hp h_root) = C.exponentSeries ϖ := by
+      simpa only [integralExponentAtRoot, dite_eq_right hd] using hΞ
+    refine ⟨hϖ, h_zero h_series, ?_, ?_, ?_⟩
+    · rw [h_series]
+      exact hW
+    · rw [partnerExponents_of_inert h_inert]
+      simpa only [integralExponentAtRoot, dite_eq_right hd, exponentCouplingCoefficient,
+        ite_eq_right hd] using h_dvd
+    · intro _ e _
+      simpa only [exponentCouplingCoefficient, ite_eq_right hd] using h_unit
 
 end New

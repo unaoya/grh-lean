@@ -1,6 +1,8 @@
 module
 
-public import New.Spanning.RemainingTerms.BorderedDeterminant
+public import Lib.Adelic.Reduction.LatticeCovolumes
+public import New.Spanning.Unfolding.BorderedDeterminant
+public import New.Derivatives.Vacuum.AdelicRepresentatives
 
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points
@@ -216,6 +218,104 @@ lemma classEichlerElement_spec (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) (c 
   simp [hγ_val, A, classEichlerCorrection, hu_frame, hx_frame, Matrix.mul_assoc, Matrix.mul_sub, Matrix.add_mul, Matrix.sub_mul,
     Matrix.one_apply, Matrix.mul_apply]
 
+/-- The unique row vector whose product with the Gram matrix is the prescribed form. -/
+noncomputable def eichlerRowVector (S : Filling E 𝔰) (l : 𝔰.BesselIndex → E) :
+    𝔰.BesselIndex → E :=
+  l ᵥ* S.ratGram⁻¹
+
+lemma eichlerRowVector_spec (S : Filling E 𝔰) (l : 𝔰.BesselIndex → E) :
+    S.eichlerRowVector l ᵥ* S.ratGram = l := by
+  rw [eichlerRowVector, vecMul_vecMul,
+    nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 IsHermitianUnit.isUnit), vecMul_one]
+
+lemma eichlerRowVector_zero (S : Filling E 𝔰) (a : Fin 𝔰.ϱ) {l : 𝔰.BesselIndex → E}
+    (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0)
+    (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') :
+    (of ![S.eichlerRowVector l])ᴴ (eStar a') i = 0 := by
+  have hl := S.eichlerRowVector_spec l
+  rw [← hl] at hl_free
+  clear hl
+  simp_all
+
+lemma eichlerRowSkew (s : skewAdjoint (𝓞 E)) : (!![(s.1 : E)])ᴴ = -!![(s.1 : E)] :=
+  ext (by simp [← coe_star_ringOfIntegers])
+
+/-- The Eichler correction for a given free row, skew diagonal and primitive root.
+Rewritten from `New.Filling.exists_eichler_classUnipotent`. -/
+noncomputable def classEichlerRows (S : Filling E 𝔰) (a : Fin 𝔰.ϱ)
+    (l : 𝔰.BesselIndex → E) (s : skewAdjoint (𝓞 E)) (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
+    (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0) : S.G E :=
+  S.classEichlerElement ![a] (of ![S.eichlerRowVector l])ᴴ !![s.1] ζ hζ
+    (S.eichlerRowVector_zero a hl_free) (eichlerRowSkew s)
+
+lemma classEichlerRows_spec (c : S.Classes) (a : Fin 𝔰.ϱ)
+    {l : Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ → E}
+    (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0)
+    (hl_int :
+      algebraMap E (𝔸f E) ∘ l ᵥ* (classBasis c).val ∈
+        intVectors (Ô E) (Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ))
+    (s : skewAdjoint (𝓞 E)) (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) :
+    let γ := S.classEichlerRows a l s ζ hζ hl_free
+    γ ∈ S.classUnipotent c ∧ ∀ (b : Fin 𝔰.ϱ) (j : SplitIndex 𝔰.ϱ 𝔰.MiddleIndex),
+      j ≠ eStar a ∨ l = 0 →
+      γ.val.val (Sum.inl b) j =
+        (if Sum.inl b = j then 1 else 0) +
+          S.M * if b = a then l j + (if j = eStar a then (s.val : E) else 0) else 0 := by
+  -- write `l = u ᵥ* J` and apply `classEichlerElement_spec` to the single columns
+  -- `e_a` and `uᴴ`
+  let u := S.eichlerRowVector l
+  have h_row : u ᵥ* S.ratGram = l := S.eichlerRowVector_spec l
+  have hu_int : algebraMap E (𝔸f E) ∘ (u ᵥ* S.ratGram) ᵥ* (classBasis c).val ∈
+      intVectors (Ô E) 𝔰.BesselIndex := by
+    rw [h_row]
+    exact hl_int
+  have h_form : IsIntMatrix (Ô E) (finAdeleMatrix (of ![u] * S.ratGram) * (classBasis c).1) := by
+    intro i
+    rw [Subsingleton.elim i 0]
+    exact hu_int
+  -- the lattice is unimodular, so a vector whose linear form is integral lies in it
+  have hu : IsIntMatrix (Ô E) (S.classCoord c * finAdeleMatrix (of ![u])ᴴ) := by
+    obtain ⟨h_unit, h_inv⟩ :=
+      (S.isUnimodular_latticeMiddle (F := 𝔸f E) (R := Ô E)).splitGram.isUnit_det_and_isIntMatrix_inv
+    have h_coord : S.classCoord c * finAdeleMatrix (of ![u])ᴴ =
+      (finAdeleMatrix (of ![u] * S.ratGram) *
+        (classBasis c).val * (S.latticeMiddle (𝔸f E)).splitGram⁻¹)ᴴ := by
+      simp [← classCoord_conj_splitGram c, h_unit, -cons_mul, classCoord,
+        finAdeleMatrix_conjTranspose,
+        map_splitGram_ratMiddle, Matrix.mul_assoc]
+    rw [h_coord]
+    exact (h_form.mul h_inv).conjTranspose
+  have h_int : IsIntMatrix (Ô E) (finAdeleMatrix !![(s.1 : E)]) := by
+    intro i j
+    fin_cases i
+    fin_cases j
+    exact coe_mem_Ô _
+  let γ := S.classEichlerRows a l s ζ hζ hl_free
+  have h_zero := S.eichlerRowVector_zero a hl_free
+  have h_skew := eichlerRowSkew (E := E) s
+  obtain ⟨hγ, -, h_val⟩ :=
+    S.classEichlerElement_spec ζ hζ c ![a] (of ![u])ᴴ !![s.1] h_zero h_skew hu h_int rfl
+  change γ ∈ S.classUnipotent c ∧ _
+  refine ⟨hγ, ?_⟩
+  change ∀ (b : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex), j ≠ eStar a ∨ l = 0 →
+    γ.val.val (Sum.inl b) j =
+      (if Sum.inl b = j then 1 else 0) +
+        S.M * if b = a then l j + (if j = eStar a then (s.val : E) else 0) else 0
+  have hγ_val : γ.val.val = 1 + (S.M : E) •
+      S.classEichlerCorrection (inclMatrix E (fun b : Fin 1 ↦ (Sum.inl (![a] b) : 𝔰.BesselIndex)))
+        (of ![u])ᴴ !![s.1] ζ := h_val
+  rw [← h_row]
+  rw [← h_row] at hl_free
+  -- read off the rows `e_b` of `γ`
+  simp [hγ_val, classEichlerCorrection, splitGram, vecMul_eq_sum, funext_iff, Matrix.one_apply, inclMatrix, Matrix.add_mul,
+    Matrix.mul_assoc, Matrix.mul_apply]
+  intro b b' h_case
+  obtain h_ne | h_row := h_case
+  · obtain rfl | hb := eq_or_ne b a <;> simp [*, Ne.symm h_ne]
+  · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
+    simp [h_dual, h_X₀, h_z, h_isotropic]
+    aesop
+
 /-- An element of `𝖴_c(M) = S.classUnipotent c` with given rows at the `e_b`; here `M = S.M` is the
 level and `E` contains a primitive 5040th root of unity. Let the row vector `l` vanish at `e_b` and
 at the dual vector `e*_b` for all `b ≤ a`; these are exactly the indices `j` for which
@@ -236,91 +336,71 @@ lemma exists_eichler_classUnipotent [HasPrimitiveRoot5040 E] (c : S.Classes) (a 
       γ.val.val (Sum.inl b) j =
         (if Sum.inl b = j then 1 else 0) +
           S.M * if b = a then l j + (if j = eStar a then (s.val : E) else 0) else 0 := by
-  -- write `l = u ᵥ* J` and apply `classEichlerElement_spec` to the single columns
-  -- `e_a` and `uᴴ`
-  obtain ⟨u, rfl⟩ := S.ratGram.vecMul_surjective_iff_isUnit.2 IsHermitianUnit.isUnit l
-  have h_form : IsIntMatrix (Ô E) (finAdeleMatrix (of ![u] * S.ratGram) * (classBasis c).1) := by
-    intro i
-    rw [Subsingleton.elim i 0]
-    exact hl_int
-  -- the lattice is unimodular, so a vector whose linear form is integral lies in it
-  have hu : IsIntMatrix (Ô E) (S.classCoord c * finAdeleMatrix (of ![u])ᴴ) := by
-    obtain ⟨h_unit, h_inv⟩ :=
-      (S.isUnimodular_latticeMiddle (F := 𝔸f E) (R := Ô E)).splitGram.isUnit_det_and_isIntMatrix_inv
-    have h_coord : S.classCoord c * finAdeleMatrix (of ![u])ᴴ =
-      (finAdeleMatrix (of ![u] * S.ratGram) *
-        (classBasis c).val * (S.latticeMiddle (𝔸f E)).splitGram⁻¹)ᴴ := by
-      simp [← classCoord_conj_splitGram c, h_unit, -cons_mul, classCoord,
-        finAdeleMatrix_conjTranspose,
-        map_splitGram_ratMiddle, Matrix.mul_assoc]
-    rw [h_coord]
-    exact (h_form.mul h_inv).conjTranspose
-  have h_zero (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') :
-      (of ![u])ᴴ (eStar a') i = 0 := by
-    simp_all
-  have h_skew : !![(s.1 : E)]ᴴ = -!![(s.1 : E)] :=
-    ext (by simp [← coe_star_ringOfIntegers])
-  have h_int : IsIntMatrix (Ô E) (finAdeleMatrix !![(s.1 : E)]) := by
-    intro i j
-    fin_cases i
-    fin_cases j
-    exact coe_mem_Ô _
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let γ := S.classEichlerElement ![a] (of ![u])ᴴ !![s.1] hζ.toInteger hζ.toInteger_isPrimitiveRoot h_zero h_skew
-  obtain ⟨hγ, -, h_val⟩ :=
-    S.classEichlerElement_spec hζ.toInteger hζ.toInteger_isPrimitiveRoot c ![a] (of ![u])ᴴ !![s.1]
-      h_zero h_skew hu h_int rfl
-  refine ⟨⟨γ, hγ⟩, ?_⟩
-  -- read off the rows `e_b` of `γ`
-  simp [γ, h_val, classEichlerCorrection, splitGram, vecMul_eq_sum, funext_iff, Matrix.one_apply, inclMatrix, Matrix.add_mul,
-    Matrix.mul_assoc, Matrix.mul_apply]
-  intro b b' h_case
-  obtain h_ne | h_row := h_case
-  · obtain rfl | hb := eq_or_ne b a <;> simp [*, Ne.symm h_ne]
-  · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
-    simp [h_dual, h_X₀, h_z, h_isotropic]
-    aesop
+  obtain ⟨h_mem, h_rows⟩ := classEichlerRows_spec c a hl_free hl_int s hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  exact ⟨⟨_, h_mem⟩, h_rows⟩
 
-/-- For each vector `f_b` of the frame `e_1, …, e_ϱ, z` there is a rational linear form that is
-integral on the lattice of the class `c`, spanned over `Ô` by the columns of `classBasis c`, takes
-the value `1` at `f_b`, and vanishes at the other basis vectors outside `X₀` (whose indices are the
-range of `𝔰.indexX₀`). -/
-lemma exists_integral_form_besselFrame (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
-    ∃ l : 𝔰.BesselIndex → E,
-      (∀ j : 𝔰.BesselIndex, j ∉ range 𝔰.indexX₀ → l j = if j = 𝔰.besselFrame b then 1 else 0) ∧
-      algebraMap E (𝔸f E) ∘ l ᵥ* (classBasis c).val ∈ intVectors (Ô E) 𝔰.BesselIndex := by
-  -- The vector `f_b` belongs to the basis of the lattice, and its coordinate is an adelic form of
-  -- this kind. Integrality is an open condition on the values on `X₀`, so rational values do.
-  let form (w : 𝔰.κ → 𝔸f E) : 𝔰.BesselIndex → 𝔸f E :=
-    Pi.single (𝔰.besselFrame b) 1 + inclMatrix (𝔸f E) 𝔰.indexX₀ *ᵥ w
-  let U : Set (𝔰.κ → 𝔸f E) :=
-    {w : 𝔰.κ → 𝔸f E | form w ᵥ* (classBasis c).val ∈ intVectors (Ô E) 𝔰.BesselIndex}
-  have h_open : IsOpen U := (isOpen_intVectors isOpen_Ô).preimage (by fun_prop)
-  have h_coord : form (fun i : 𝔰.κ ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)) =
+/-- The row with the prescribed frame coefficient and middle coordinates. -/
+noncomputable def besselFrameRow (R : Type*) [Semiring R] (b : Fin (𝔰.ϱ + 1))
+    (w : 𝔰.κ → R) : 𝔰.BesselIndex → R :=
+  Pi.single (𝔰.besselFrame b) 1 + inclMatrix R 𝔰.indexX₀ *ᵥ w
+
+/-- The middle coordinates that give an integral Bessel frame row. -/
+def integralFrameRowNeighborhood (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
+    Set (𝔰.κ → 𝔸f E) :=
+  {w | besselFrameRow (𝔸f E) b w ᵥ* (classBasis c).val ∈ intVectors (Ô E) 𝔰.BesselIndex}
+
+/-- Integrality holds on a neighborhood of the adelic dual row. -/
+lemma integralFrameRowNeighborhood_mem_nhds (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
+    integralFrameRowNeighborhood c b ∈
+      nhds (fun i : 𝔰.κ ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)) := by
+  have h_open : IsOpen (integralFrameRowNeighborhood c b) := by
+    unfold integralFrameRowNeighborhood besselFrameRow
+    exact (isOpen_intVectors isOpen_Ô).preimage (by fun_prop)
+  refine h_open.mem_nhds ?_
+  have h_coord : besselFrameRow (𝔸f E) b
+      (fun i : 𝔰.κ ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)) =
       S.classCoord c (𝔰.besselFrame b) := by
     induction b using Fin.lastCases <;>
-      simp [form, funext_iff, classCoord_eq_fromBlocks, inclMatrix, mulVec, dotProduct,
+      simp [besselFrameRow, funext_iff, classCoord_eq_fromBlocks, inclMatrix, mulVec, dotProduct,
         Matrix.one_apply, Pi.single_apply, eq_comm]
   have h_dual : S.classCoord c (𝔰.besselFrame b) ᵥ* (classBasis c).val =
       Pi.single (𝔰.besselFrame b) 1 := by
     ext j
     rw [← mul_apply_eq_vecMul, classCoord, Units.inv_mul, one_eq_pi_single]
-  have h_adelic : (fun i : 𝔰.κ ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)) ∈ U := by
-    simp only [U, mem_ofPred_eq, h_coord, h_dual, single_mem_intVectors]
-  have h_dense : DenseRange fun w : 𝔰.κ → E ↦ algebraMap E (𝔸f E) ∘ w :=
-    .piMap fun _ ↦ denseRange_algebraMap_finAdele
-  obtain ⟨w, hw⟩ : ∃ w : 𝔰.κ → E, algebraMap E (𝔸f E) ∘ w ∈ U :=
-    h_dense.exists_mem_open h_open ⟨_, h_adelic⟩
-  let l : 𝔰.BesselIndex → E := Pi.single (𝔰.besselFrame b) 1 + inclMatrix E 𝔰.indexX₀ *ᵥ w
-  have h_map : algebraMap E (𝔸f E) ∘ l = form (algebraMap E (𝔸f E) ∘ w) := by
+  simp only [integralFrameRowNeighborhood, mem_ofPred_eq, h_coord, h_dual, single_mem_intVectors]
+
+/-- The rational row dual to a Bessel frame vector, with its middle coordinates rounded to the
+integral neighborhood of the adelic dual row.
+Rewritten from `New.Filling.exists_integral_form_besselFrame`. -/
+noncomputable def integralFrameForm {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) : 𝔰.BesselIndex → E :=
+  besselFrameRow E b (finAdeleVectorRepresentative basis
+    (fun i ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i))
+    (integralFrameRowNeighborhood_mem_nhds c b))
+
+/-- The row is dual on the frame and integral on the class lattice.
+Rewritten from `New.Filling.exists_integral_form_besselFrame`. -/
+lemma integralFrameForm_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
+    (∀ j ∉ range 𝔰.indexX₀, integralFrameForm basis c b j =
+      if j = 𝔰.besselFrame b then 1 else 0) ∧
+    algebraMap E (𝔸f E) ∘ integralFrameForm basis c b ᵥ* (classBasis c).val ∈
+      intVectors (Ô E) 𝔰.BesselIndex := by
+  let z (i : 𝔰.κ) := S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)
+  let w := finAdeleVectorRepresentative basis z (integralFrameRowNeighborhood_mem_nhds c b)
+  have h_map : algebraMap E (𝔸f E) ∘ besselFrameRow E b w =
+      besselFrameRow (𝔸f E) b (algebraMap E (𝔸f E) ∘ w) := by
     ext j
-    simp [l, form, inclMatrix, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply,
+    simp [besselFrameRow, inclMatrix, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply,
       apply_ite (algebraMap E (𝔸f E))]
-  refine ⟨l, fun j hj ↦ ?_, ?_⟩
-  · have h_ne (i : 𝔰.κ) : j ≠ 𝔰.indexX₀ i := fun h ↦ hj ⟨i, h.symm⟩
-    simp [l, inclMatrix, mulVec, dotProduct, h_ne, Pi.single_apply]
-  · rw [h_map]
-    exact hw
+  constructor
+  · intro j hj
+    have h_ne (i : 𝔰.κ) : j ≠ 𝔰.indexX₀ i := fun h ↦ hj ⟨i, h.symm⟩
+    simp [integralFrameForm, besselFrameRow, inclMatrix, mulVec, dotProduct, h_ne, Pi.single_apply]
+  · change (algebraMap E (𝔸f E) ∘ besselFrameRow E b w) ᵥ* (classBasis c).val ∈ _
+    rw [h_map]
+    exact finAdeleVectorRepresentative_spec basis z (integralFrameRowNeighborhood_mem_nhds c b)
 
 /-- Let `E` contain a primitive 5040th root of unity. For `a < b` and `x` an integer of `E`, the
 matrix `1 + Matrix.single a b (M x)` is `frameMatrix u` for some `u` in the congruence subgroup
@@ -332,10 +412,12 @@ lemma exists_classUnipotent_frameMatrix_eq [HasPrimitiveRoot5040 E] (c : S.Class
   -- Take the element whose row at `e_a` is `M x` times an integral form dual to `f_b`.
   obtain ⟨a, rfl⟩ : ∃ a' : Fin 𝔰.ϱ, a'.castSucc = a :=
     Fin.exists_castSucc_eq.2 (Fin.ne_last_of_lt hab)
-  obtain ⟨l, hl_frame, hl_int⟩ : ∃ l : 𝔰.BesselIndex → E,
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  let l := integralFrameForm basis c b
+  obtain ⟨hl_frame, hl_int⟩ :
       (∀ j ∉ range 𝔰.indexX₀, l j = if j = 𝔰.besselFrame b then 1 else 0) ∧
       algebraMap E (𝔸f E) ∘ l ᵥ* (classBasis c).val ∈ intVectors (Ô E) 𝔰.BesselIndex :=
-    exists_integral_form_besselFrame c b
+    integralFrameForm_spec basis c b
   have h_free (j : 𝔰.BesselIndex) (hj : ¬RealPlace.IsFreeEntry (a, j)) : ((x : E) • l) j = 0 := by
     have h_range : j ∉ range 𝔰.indexX₀ := by
       rintro ⟨i, rfl⟩
@@ -351,7 +433,16 @@ lemma exists_classUnipotent_frameMatrix_eq [HasPrimitiveRoot5040 E] (c : S.Class
       funext fun j ↦ map_mul (algebraMap E (𝔸f E)) (x : E) (l j)
     rw [h_scale, smul_vecMul]
     exact fun j ↦ mul_mem (coe_mem_Ô x) (hl_int j)
-  obtain ⟨u, hu⟩ := exists_eichler_classUnipotent c a h_free h_int 0
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let row : 𝔰.BesselIndex → E := (x : E) • l
+  obtain ⟨h_mem, h_rows⟩ :=
+    classEichlerRows_spec c a h_free h_int 0 hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  let u : S.classUnipotent c :=
+    ⟨S.classEichlerRows a row 0 hζ.toInteger hζ.toInteger_isPrimitiveRoot h_free, h_mem⟩
+  have hu (b' : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex) (hj : j ≠ eStar a) :
+      u.val.val (Sum.inl b') j = (if Sum.inl b' = j then 1 else 0) +
+        S.M * if b' = a then ((x : E) • l) j else 0 := by
+    simpa [u, row, hj] using h_rows b' j (.inl hj)
   obtain ⟨hu_unip, -⟩ : u.val ∈ besselU ∧ S.translateByClassReps c c u ∈ S.principalLevel :=
     u.property
   refine ⟨u, ext fun i j ↦ ?_⟩
@@ -366,8 +457,8 @@ lemma exists_classUnipotent_frameMatrix_eq [HasPrimitiveRoot5040 E] (c : S.Class
       induction j using Fin.lastCases <;> simp
     have h_diag : Sum.inl i = 𝔰.besselFrame j ↔ i.castSucc = j := by
       rw [← besselFrame_castSucc, besselFrame_injective.eq_iff]
-    rw [frameMatrix, submatrix_apply, besselFrame_castSucc, hu i _ (.inl h_star)]
-    simp [Matrix.one_apply, besselFrame_injective.eq_iff, single_apply, hl_frame _ h_range, h_star,
+    rw [frameMatrix, submatrix_apply, besselFrame_castSucc, hu i _ h_star]
+    simp [Matrix.one_apply, besselFrame_injective.eq_iff, single_apply, hl_frame _ h_range,
       h_diag, ite_and, eq_comm (a := a), eq_comm (a := b)]
 
 /-- The entry of the frame matrix divided by the level of the class unipotent subgroup.

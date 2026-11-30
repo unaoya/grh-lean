@@ -5,7 +5,7 @@ public import New.Congruences.Selmer.AuxiliaryPrimes
 public import New.OneLift.ComparisonOperator.ThreeExchanges
 public import New.OneLift.HeckeValues.AlgebraicPartIntegrality
 public import New.OneLift.HeckeValues.PeriodAtOne
-public import New.OneLift.HeckeValues.TwistedRatio
+public import New.OneLift.TwistRatios.TwistedRatio
 
 /-!
 # L-values of a pair as integral measures, and avatars of tame characters
@@ -159,17 +159,29 @@ lemma hasWeight_mul_upsilonU1 (p : D.CriticalPair) (ϑ : D.TameChar) :
   have h_one_le (τ : D.Φ) : 1 ≤ p.negWeight τ := p.z_mem.1.trans (p.le_negWeight τ)
   exact ((p.hasWeight.mul ϑ.hasWeight).mul_upsilonU1_pow 1).of_weight_eq (by grind [add_zero])
 
+/-- Compute the period comparison constant at the trivial twist.
+Rewritten from `New.Data.CriticalPair.exists_mul_norm_sq_detPeriod_eq`. -/
+noncomputable def detPeriodComparisonConstant (p : D.CriticalPair) : ℝ :=
+  let ϑ : D.Twist := 1
+  Exchange.lValueProd ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
+      (p.character * ϑ.toAutChar)⁻¹ 1 /
+    ‖detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
+      (fun τ : D.Φ ↦ p.negWeight τ - 1)
+      (D.twistModulus ϑ.toTameChar 2) (p.tamePart * ϑ.tamePart)‖ ^ 2
+
 /-- Let `p = (ν, z)` be a critical pair with `ν = p.character` of weight `-c`, whose tame part is
 nontrivial exactly at the chosen places, those dividing `D.piM` (`IsRamified`). For a twist `ϑ`, a
 tame character whose tame part is nontrivial at each place of its modulus `Q`, let `Λ` be the period
 (`detPeriod`) on the rank-two unitary group of the character `ν ϑ υ`, in weight `c - 1`, with the
 modulus `D.twistModulus ϑ 2` and the product of the tame parts of `ν` and `ϑ`. Here `υ = upsilonU1`
-is the restriction to the norm-one ideles of the fixed splitting Hecke character. Then there is a
-constant `C`, independent of `ϑ`, such that `Λ ≠ 0`, `C ≠ 0` and `C * ‖Λ‖ ^ 2` is
+is the restriction to the norm-one ideles of the fixed splitting Hecke character. With
+`C = detPeriodComparisonConstant p` computed at the trivial twist, `Λ ≠ 0`, `C ≠ 0` and `C * ‖Λ‖ ^ 2` is
 `Exchange.lValueProd`: the norms of the places in `S = {w | D.IsChosen w} ∪ Q` multiplied together,
-times `|L(1, (ν ϑ)⁻¹)| ^ 2` without the Euler factors at `S` and its conjugate. -/
-lemma exists_mul_norm_sq_detPeriod_eq {p : D.CriticalPair} (h_ram : p.IsRamified) :
-    ∃ C : ℝ, ∀ ϑ : D.Twist,
+times `|L(1, (ν ϑ)⁻¹)| ^ 2` without the Euler factors at `S` and its conjugate.
+Rewritten from `New.Data.CriticalPair.exists_mul_norm_sq_detPeriod_eq`. -/
+lemma detPeriodComparisonConstant_spec {p : D.CriticalPair} (h_ram : p.IsRamified) :
+    let C := detPeriodComparisonConstant p
+    ∀ ϑ : D.Twist,
       detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
         (fun τ : D.Φ ↦ p.negWeight τ - 1)
           (D.twistModulus ϑ.toTameChar 2) (p.tamePart * ϑ.tamePart) ≠ 0 ∧
@@ -183,16 +195,25 @@ lemma exists_mul_norm_sq_detPeriod_eq {p : D.CriticalPair} (h_ram : p.IsRamified
   -- `‖γ‖ ^ 2 = C / lValueProd`.
   obtain ⟨C, exists_period_inv⟩ := exists_mul_stdClassSum_modKernelStdSpace_eq_one _ even_two
     (fun τ : D.Φ ↦ p.negWeight τ - 1)
-  refine ⟨C, fun ϑ ↦ ?_⟩
-  set Λ : ℂ := detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
-    (fun τ : D.Φ ↦ p.negWeight τ - 1) (D.twistModulus ϑ.1 2) (p.tamePart * ϑ.tamePart)
-  obtain ⟨γ, norm_γ, eq_γ⟩ :=
-    exists_period_inv (isTameFor_of_hasWeight (c := 2) ϑ (hasWeight_mul_upsilonU1 p ϑ.1) h_ram)
-  have h_norm : ‖γ‖ * ‖Λ‖ = 1 := by rw [← norm_mul, show γ * Λ = 1 from eq_γ 1, norm_one]
-  have h_sq : ‖γ‖ ^ 2 =
-      C / Exchange.lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar)⁻¹ 1 := by
-    simpa [places_twistModulus, inv_mul_cancel_comm] using norm_γ
-  grind [norm_zero]
+  have h_period (ϑ : D.Twist) :
+      let Λ := detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
+        (fun τ : D.Φ ↦ p.negWeight τ - 1) (D.twistModulus ϑ.1 2) (p.tamePart * ϑ.tamePart)
+      Λ ≠ 0 ∧ C ≠ 0 ∧ C * ‖Λ‖ ^ 2 =
+        Exchange.lValueProd ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
+          (p.character * ϑ.toAutChar)⁻¹ 1 := by
+    set Λ : ℂ := detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
+      (fun τ : D.Φ ↦ p.negWeight τ - 1) (D.twistModulus ϑ.1 2) (p.tamePart * ϑ.tamePart)
+    obtain ⟨γ, norm_γ, eq_γ⟩ :=
+      exists_period_inv (isTameFor_of_hasWeight (c := 2) ϑ (hasWeight_mul_upsilonU1 p ϑ.1) h_ram)
+    have h_norm : ‖γ‖ * ‖Λ‖ = 1 := by rw [← norm_mul, show γ * Λ = 1 from eq_γ 1, norm_one]
+    have h_sq : ‖γ‖ ^ 2 =
+        C / Exchange.lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar)⁻¹ 1 := by
+      simpa [places_twistModulus, inv_mul_cancel_comm] using norm_γ
+    grind [norm_zero]
+  have h_constant : C = detPeriodComparisonConstant p := by
+    obtain ⟨h_period_ne, -, h_eq⟩ := h_period 1
+    exact (eq_div_iff (pow_ne_zero 2 (norm_ne_zero_iff.2 h_period_ne))).2 h_eq
+  simpa only [← h_constant] using h_period
 
 open scoped Classical in
 /-- Let `p = (ν, z)` be a critical pair with `ν = p.character` of weight `-c`. Let `ϑ'` be the tame
@@ -338,10 +359,10 @@ theorem isTwistMeasure_detPeriodMeasure {p : D.CriticalPair} (h_ram : p.IsRamifi
   let N := detPeriodScale p
   obtain ⟨hN, h_measure⟩ := detPeriodScale_spec p
   change N ≠ 0 at hN
-  obtain ⟨C, Λ_twist⟩ : ∃ C : ℝ, ∀ ϑ : D.Twist, Λ ϑ.1 ≠ 0 ∧ C ≠ 0 ∧
-      C * ‖Λ ϑ.1‖ ^ 2 =
-        Exchange.lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar)⁻¹ 1 :=
-    exists_mul_norm_sq_detPeriod_eq h_ram
+  let C := detPeriodComparisonConstant p
+  have Λ_twist (ϑ : D.Twist) : Λ ϑ.1 ≠ 0 ∧ C ≠ 0 ∧ C * ‖Λ ϑ.1‖ ^ 2 =
+      Exchange.lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar)⁻¹ 1 :=
+    detPeriodComparisonConstant_spec h_ram ϑ
   change p.IsTwistMeasure {0, 1} 1 (fun ϑ ↦ ‖D.chosenGroupOrder * N * Λ ϑ‖ ^ 2)
   refine ⟨?_, h_measure, fun ϑ ϑ' v hv hQ hχ hψ ↦ ?_, fun ϑ ↦ ?_⟩
   · obtain ⟨h_ne_zero, -, -⟩ := Λ_twist 1
@@ -477,7 +498,8 @@ lemma exists_tameChar_invAvatar_eq {I : Finset (FinPlace D.E)} (hI : IsAuxiliary
   -- `η'` is trivial on rational points and on integral points that are `1` modulo `I`.
   have rat_le : rationalU1 ≤ η'.ker := by
     intro u hu
-    obtain ⟨y, hy⟩ := exists_unitary_of_mem_rationalU1 hu
+    let y := unitaryOfRationalAdele u hu
+    have hy : toAdele (y : D.E) = (u : 𝔸 D.E) := toAdele_unitaryOfRationalAdele u hu
     have h_principal : toFinIdele u = principalIdele (Unitary.toUnits y) :=
       Units.ext (by simp [toFinIdele, ← hy])
     simp [η', h_principal, η_rat]

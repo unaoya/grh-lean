@@ -162,6 +162,23 @@ section LocalArtinMap
 
 open QuotientGroup
 
+/-- Correct a Frobenius representative by the supplied inertia element.
+Rewritten from `New.IsLocalArtin.exists_frob_of_isUniformiser`. -/
+def New.frobeniusCorrectedByInertia {Γ : Type*} [Group Γ] (φ τ : Γ) : Γ :=
+  φ * τ
+
+/-- The corrected Frobenius represents the prescribed abelian symbol.
+Rewritten from `New.IsLocalArtin.exists_frob_of_isUniformiser`. -/
+lemma New.frobeniusCorrectedByInertia_spec {Γ Ω : Type} [Group Γ] [TopologicalSpace Γ]
+    [IsTopologicalGroup Γ] [Field Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} {q : ℕ} {φ τ : Γ}
+    {z : TopologicalAbelianization Γ} (hφ : IsFrob A q φ) (hτ : τ ∈ inertiaGroup Γ A)
+    (h_eq : mk' (commutator Γ).topologicalClosure τ = ↑φ⁻¹ / z) :
+    IsFrob A q (frobeniusCorrectedByInertia φ τ) ∧ z = ↑(frobeniusCorrectedByInertia φ τ)⁻¹ := by
+  refine ⟨by simpa [frobeniusCorrectedByInertia] using hφ.mul_iff.mpr hτ, ?_⟩
+  calc z = ↑φ⁻¹ / mk' (commutator Γ).topologicalClosure τ := by rw [h_eq, div_div_cancel]
+    _ = ↑(frobeniusCorrectedByInertia φ τ)⁻¹ := by
+      simp [frobeniusCorrectedByInertia, div_eq_mul_inv, mul_comm]
+
 /-- Let `F` be a local Artin map of the local field `k` (`New.IsLocalArtin`) and `π` a uniformiser
 of `k`. Then `F π` is the class of `φ⁻¹` for some arithmetic Frobenius `φ` (`New.IsFrob` for
 the order of the residue field of `k`). -/
@@ -183,9 +200,7 @@ lemma New.IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] 
     -- `classOfInvariant (χ (F π))`, and the two cancel.
     simp_all [IsLocalArtin, h.ordRat_eq_one, h_unram _ _ _ hφ _ 1]
   -- Correct `φ` by the element `τ` of inertia: `h_eq` says that the class of `τ` is `φ⁻¹ / F π`.
-  refine ⟨φ * τ, by simpa using hφ.mul_iff.mpr hτ, ?_⟩
-  calc F π = ↑φ⁻¹ / mk' (commutator Γ).topologicalClosure τ := by rw [h_eq, div_div_cancel]
-    _ = ↑(φ * τ)⁻¹ := by simp [div_eq_mul_inv, mul_comm]
+  exact ⟨frobeniusCorrectedByInertia φ τ, frobeniusCorrectedByInertia_spec hφ hτ h_eq⟩
 
 end LocalArtinMap
 
@@ -493,7 +508,7 @@ lemma localArtin_localNorm_eq_of_isCompletionEmb {p : ℕ} [Fact p.Prime]
     (DiscreteModule.cyclicClass_corestrictH0 U χ _ (corestrictH0_ofBase_eq_norm U y) _ hr).trans
       (map_nsmul (classOfInvariant D' V (intQpBar p)) U.1.index r).symm
   -- `e` and `f` are the ramification index and residue degree of `K_w` over `k_u`; `e f = [D' : U]`
-  obtain ⟨e, f, h_data, -⟩ := (emb_u.of_finite U W).exists_isRamificationData
+  have h_data := (emb_u.of_finite U W).ramificationData.1
   have unif_ord : ordRat (LocField (w.below k)) (intQpBar p)
       (DiscreteUnits.ofBase D' (PadicAlgCl p) (.ofMul (uniformizer (w.below k)))) = 1 :=
     (emb_u.isUniformiser_iff.mpr (v_uniformizer (w.below k))).ordRat_eq_one emb_u.toIsLocalGalois
@@ -641,6 +656,24 @@ lemma exists_isFrob_localArtin_eq_inv {x : (LocField w)ˣ} (hx : v x.val = exp (
     hs.map emb.equivariant
   exact ⟨s, by rwa [emb.comap_eq, emb.residueCard_eq] at frob, s_art⟩
 
+/-- Divide the Frobenius symbols of the two uniformisers to represent the symbol of the unit.
+Rewritten from `New.IsPlaceOver.exists_mem_inertiaGroup_localArtin_eq`. -/
+def unitArtinRepresentative (φ ψ : decompGroup Γ A) : decompGroup Γ A :=
+  ψ⁻¹ * φ
+
+omit h in
+/-- The difference of the two Frobenii lies in inertia and represents the unit's symbol.
+Rewritten from `New.IsPlaceOver.exists_mem_inertiaGroup_localArtin_eq`. -/
+lemma unitArtinRepresentative_spec {x : (LocField w)ˣ} {φ ψ : decompGroup Γ A}
+    (hφ : IsFrob A w.q φ.val) (hψ : IsFrob A w.q ψ.val)
+    (φ_art : localArtin Γ A w (uniformizer w) = φ⁻¹)
+    (ψ_art : localArtin Γ A w (x * uniformizer w) = ψ⁻¹) :
+    ↑(unitArtinRepresentative φ ψ) ∈ inertiaGroup Γ A ∧
+      localArtin Γ A w x = unitArtinRepresentative φ ψ := by
+  rw [map_mul, φ_art] at ψ_art
+  exact ⟨hψ.inv_mul_mem_inertiaGroup hφ,
+    by simpa [unitArtinRepresentative] using eq_mul_of_mul_inv_eq ψ_art⟩
+
 /-- The local Artin symbol of a unit of `K_w` is the class of an element of the inertia group of
 `A`. This is the clause on units of the local reciprocity law, for completions of number fields. -/
 lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val = 1) :
@@ -650,8 +683,12 @@ lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val =
   obtain ⟨φ, hφ, φ_art⟩ := h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (v_uniformizer w)
   obtain ⟨ψ, hψ, ψ_art⟩ :=
     h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (x := x * uniformizer w) (by simpa)
-  rw [map_mul, φ_art] at ψ_art
-  exact ⟨ψ⁻¹ * φ, hψ.inv_mul_mem_inertiaGroup hφ, by simpa using eq_mul_of_mul_inv_eq ψ_art⟩
+  exact ⟨unitArtinRepresentative φ ψ, unitArtinRepresentative_spec hφ hψ φ_art ψ_art⟩
+
+/-- Restore the prescribed order of the preimage by multiplying by the power of the uniformiser.
+Rewritten from `New.IsPlaceOver.exists_localArtin_eq_of_isFrob_pow`. -/
+noncomputable def localArtinPreimageOfUnit (w : FinPlace K) (u : (LocField w)ˣ) (n : ℕ) : (LocField w)ˣ :=
+  u * uniformizer w ^ n
 
 /-- Let `g⁻¹` stabilise `A` and act on residues as `x ↦ x ^ q ^ n`, where `q` is the residue order
 of `w`. Then the class of `g` is the local Artin symbol of an element of `K_wˣ` of order `n`.
@@ -673,7 +710,9 @@ lemma exists_localArtin_eq_of_isFrob_pow {g : Γ} {n : ℕ} (hg : IsFrob A (w.q 
   suffices s_mem_H : ↑s ∈ H by
     obtain ⟨u, ⟨a, ha_unit, rfl⟩, hu_art⟩ := s_mem_H
     have hu_val : v (ideleAt w a).val = 1 := mem_idelesUnitOff.mp ha_unit w (Set.notMem_empty w)
-    exact ⟨ideleAt w a * uniformizer w ^ n, by simp [hu_val], by simp [hu_art, φ_art, s]⟩
+    exact ⟨localArtinPreimageOfUnit w (ideleAt w a) n,
+      by simp [localArtinPreimageOfUnit, hu_val],
+      by simp [localArtinPreimageOfUnit, hu_art, φ_art, s]⟩
   -- The image `H` of the units is compact; test against a character `χ` that kills it.
   have H_compact : IsCompact H.carrier :=
     (isCompact_idelesUnitOff_empty.image (continuous_ideleAt w)).image
@@ -683,9 +722,11 @@ lemma exists_localArtin_eq_of_isFrob_pow {g : Γ} {n : ℕ} (hg : IsFrob A (w.q 
   -- `uniformizer w` and of all units, hence on the dense range of `localArtin`; so `χ s = ψ s = 0`.
   have hφ_residue : IsFrob A (residueCard (fixedFieldOf (K := K) (decompGroup Γ A)) A) φ := by
     rwa [q_eq]
-  obtain ⟨ψ, ⟨ψ_unr, ψ_frob⟩, -⟩ : ∃! ψ : QZChar (decompGroup Γ A),
-      (∀ t ∈ inertiaGroup (decompGroup Γ A) A, ψ.val t = 0) ∧ ψ.val φ = χ.val φ :=
-    existsUnique_unramified_char hφ_residue (χ.val φ)
+  let ψ := unramifiedChar hφ_residue (χ.val φ)
+  have ψ_unr : ∀ t ∈ inertiaGroup (decompGroup Γ A) A, ψ.val t = 0 :=
+    (unramifiedChar_spec hφ_residue (χ.val φ)).1
+  have ψ_frob : ψ.val φ = χ.val φ :=
+    (unramifiedChar_spec hφ_residue (χ.val φ)).2
   let E : Subgroup (LocField w)ˣ :=
     ((abelianLift ψ).eqLocus (abelianLift χ)).comap (localArtin Γ A w)
   have unif_mem : uniformizer w ∈ E := by simpa [E, φ_art]
@@ -957,6 +998,26 @@ variable (h : IsPlaceOver A w) [IsGalois K Ω]
 
 include h
 
+/-- The tame-generator condition at a given exponent, tested on every root of a uniformiser.
+Rewritten from `New.IsPlaceOver.exists_tameGenerator`. -/
+def tameGeneratorGoodSet (π : Kˣ) (n : ℕ) : Set Gal(Ω/K) :=
+  {g | ∀ y : Ω, y ^ n = algebraMap K Ω π → IsPrimitiveRoot (g • y / y) n}
+
+omit h [NumberField K] in
+/-- The conditions on the images of the roots are closed because their point stabilisers are open.
+Rewritten from `New.IsPlaceOver.exists_tameGenerator`. -/
+lemma isClosed_tameGeneratorGoodSet (π : Kˣ) (n : ℕ) :
+    IsClosed (tameGeneratorGoodSet π n) := by
+  have h_set : tameGeneratorGoodSet π n =
+      ⋂ y : {y : Ω // y ^ n = algebraMap K Ω π},
+        {g : Gal(Ω/K) | IsPrimitiveRoot (g • y.val / y.val) n} := by
+    ext g
+    exact ⟨fun h ↦ Set.mem_iInter.mpr fun y ↦ h y.val y.property,
+      fun h y hy ↦ Set.mem_iInter.mp h ⟨y, hy⟩⟩
+  rw [h_set]
+  exact isClosed_iInter fun y ↦
+    isClosed_setOf_smul y.val fun z ↦ IsPrimitiveRoot (z / y.val) n
+
 /-- A tame generator exists: if `A` lies over `w`, some `γ` in the inertia group of `A` has the
 following property for every `n` that is a unit at `A` (prime to the residue characteristic): there
 are a uniformiser `π` of `K` and `y` with `y ^ n = π` such that `γ • y / y` is a primitive `n`-th
@@ -968,40 +1029,37 @@ not prescribed. -/
 lemma exists_tameGenerator :
     ∃ γ : inertiaGroup Gal(Ω/K) A, ∀ n : ℕ, A.valuation n = 1 → ∃ π : Kˣ, ∃ y : Ω,
       IsUniformiser A π.val ∧ y ^ n = algebraMap K Ω π ∧ IsPrimitiveRoot (γ • y / y) n := by
-  -- Fix a uniformiser `π` and, for each `n` prime to `w`, a root `y n ^ n = π`. The condition that
-  -- `g • y n / y n` be a primitive `n`-th root of unity is closed and inertia is compact, so it
-  -- is enough to meet finitely many conditions; one element for the product of the `n` does this.
+  -- Work with the closed condition on all roots. To meet finitely many conditions, take just
+  -- one root of degree the product of the exponents.
   obtain ⟨π, hπ_val, hπ_unif⟩ := h.exists_uniformiser Gal(Ω/K)
-  -- The exponents `n` that are units at `A`.
   let I : Type := {n : ℕ // A.valuation n = 1}
   have h_pos (n : I) : 0 < n.val := Nat.pos_of_ne_zero fun hn ↦ by simpa [hn] using n.property
-  choose y hy using fun n : I ↦ IsAlgClosed.exists_pow_nat_eq (algebraMap K Ω π) (h_pos n)
-  have hy_ne (n : I) : y n ≠ 0 := (ne_zero_of_tame_root n.property (hy n)).1
-  let good (n : I) : Set Gal(Ω/K) := {g | IsPrimitiveRoot (g • y n / y n) n}
-  have h_closed (n : I) : IsClosed (good n) :=
-    isClosed_setOf_smul (y n) fun z ↦ IsPrimitiveRoot (z / y n) n.val
+  let good (n : I) := tameGeneratorGoodSet π n.val
   have h_finite (T : Finset I) : (↑(inertiaGroup Gal(Ω/K) A) ∩ ⋂ n ∈ T, good n).Nonempty := by
     let N : I := ⟨∏ n ∈ T, n.val, by
       rw [Nat.cast_prod, map_prod, T.prod_eq_one fun n _ ↦ n.property]⟩
     have hN_ne : NeZero N.val := ⟨(h_pos N).ne'⟩
+    obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K Ω π) (h_pos N)
     obtain ⟨ζ, hζ⟩ : ∃ ζ : Ω, IsPrimitiveRoot ζ N := HasEnoughRootsOfUnity.prim
-    -- Inertia permutes the `N`-th roots of `π` transitively.
-    obtain ⟨s, hs, hs_root⟩ : ∃ s ∈ inertiaGroup (decompGroup Gal(Ω/K) A) A, s • y N = ζ * y N :=
-      (h.isLocalGalois_decompGroup _).exists_inertia_smul_eq_of_pow_eq hπ_unif (h_pos N) (hy N)
+    obtain ⟨s, hs, hs_root⟩ : ∃ s ∈ inertiaGroup (decompGroup Gal(Ω/K) A) A, s • z = ζ * z :=
+      (h.isLocalGalois_decompGroup _).exists_inertia_smul_eq_of_pow_eq hπ_unif (h_pos N) hz
         (by rw [mul_pow, hζ.pow_eq_one, one_mul])
-    refine ⟨s, hs, Set.mem_iInter₂.mpr fun n hn ↦ ?_⟩
-    -- With `N = k n`, `y N ^ k` is another `n`-th root of `π`, and `s` multiplies both by `ζ ^ k`.
-    obtain ⟨k, hk⟩ : ∃ k : ℕ, N.val = k * n.val :=
-      exists_eq_mul_left_of_dvd (T.dvd_prod_of_mem _ hn)
-    have h_move : s • y n = s • y N ^ k / y N ^ k * y n :=
-      smul_root_eq_ratio_mul hs n.property (by rw [← pow_mul, ← hk, hy]) (hy n)
-    have h_ratio : s • y n / y n = ζ ^ k := by simp [h_move, hs_root, mul_pow, hy_ne]
-    show IsPrimitiveRoot (s • y n / y n) n.val
-    simpa only [h_ratio] using hζ.pow (h_pos N) hk
-  obtain ⟨g, hg, hgood⟩ :=
-    isClosed_inertiaGroup.isCompact.inter_iInter_nonempty good h_closed h_finite
-  exact ⟨⟨g, hg⟩, fun n hn ↦ ⟨π, y ⟨n, hn⟩, h.isUniformiser_iff.mpr hπ_val, hy ⟨n, hn⟩,
-    Set.mem_iInter.mp hgood ⟨n, hn⟩⟩⟩
+    refine ⟨s, hs, Set.mem_iInter₂.mpr fun n hn y hy ↦ ?_⟩
+    let k := N.val / n.val
+    have hk : N.val = k * n.val := (Nat.div_mul_cancel (T.dvd_prod_of_mem _ hn)).symm
+    have h_move : s • y = s • z ^ k / z ^ k * y :=
+      smul_root_eq_ratio_mul hs n.property (by rw [← pow_mul, ← hk, hz]) hy
+    have h_ratio : s • y / y = ζ ^ k := by
+      simp [h_move, hs_root, mul_pow, (ne_zero_of_tame_root n.property hy).1,
+        (ne_zero_of_tame_root N.property hz).1]
+    show IsPrimitiveRoot (s • y / y) n
+    rw [h_ratio]
+    exact hζ.pow (h_pos N) hk
+  obtain ⟨g, hg, hgood⟩ := isClosed_inertiaGroup.isCompact.inter_iInter_nonempty good
+    (fun n ↦ isClosed_tameGeneratorGoodSet π n.val) h_finite
+  refine ⟨⟨g, hg⟩, fun n hn ↦ ?_⟩
+  obtain ⟨y, hy⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K Ω π) (h_pos ⟨n, hn⟩)
+  exact ⟨π, y, h.isUniformiser_iff.mpr hπ_val, hy, Set.mem_iInter.mp hgood ⟨n, hn⟩ y hy⟩
 
 /-- A chosen generator of tame inertia at the place `A` above `w`, as an element of the inertia
 group. Its defining property is `New.IsPlaceOver.exists_isPrimitiveRoot_tameGenerator_smul_div`. -/
@@ -1079,6 +1137,37 @@ structure IsTameUnit (u : (LocField w)ˣ) : Prop where
   /-- `u` has valuation `1`. -/
   valuation_eq_one : Valued.v u.val = 1
 
+/-- An input unit with the prescribed Artin symbol has a primitive residue.
+Rewritten from `New.IsPlaceOver.exists_isTameUnit`. -/
+lemma isTameUnit_of_localArtin_eq {u : (LocField w)ˣ} (hu : v u.val = 1)
+    (hu_art : localArtin Gal(Ω/K) A w u =
+      (⟨h.tameGenerator, h.tameGenerator.property.left⟩ : decompGroup Gal(Ω/K) A))
+    {π : Kˣ} {y : Ω} (hπ : IsUniformiser A π.val)
+    (hy : y ^ (w.q - 1) = algebraMap K Ω π)
+    (h_prim : IsPrimitiveRoot (h.tameGenerator • y / y) (w.q - 1)) : h.IsTameUnit u := by
+  have hq : A.valuation (w.q - 1 : ℕ) = 1 := by
+    simp [map_sub_eq_of_lt_right, h.valuation_q_lt_one]
+  let γ : decompGroup Gal(Ω/K) A := ⟨h.tameGenerator, h.tameGenerator.property.left⟩
+  have hu_symbol : localArtin Gal(Ω/K) A w u = γ := hu_art
+  have h_primitive : IsPrimitiveRoot (γ • y / y) (w.q - 1) := h_prim
+  have hu_mem : u ∈ (LocInt w).unitGroup := (mem_unitGroup_iff ..).mpr hu
+  let r : (ResField w)ˣ := (LocInt w).unitGroupToResidueFieldUnits ⟨u, hu_mem⟩
+  let d : ℕ := orderOf r
+  have u_cong : v ((u ^ d).val - algebraMap K (LocField w) 1) < 1 :=
+    residue_eq_iff_valuation_sub_lt_one.mp (val_inj.mpr (pow_orderOf_eq_one r))
+  have root_cong : A.valuation ((γ • y / y) ^ d - 1) < 1 := by
+    rw [← inertia_pow_smul_div (s := γ) h.tameGenerator.property hq hy d,
+      ← map_one (algebraMap K Ω)]
+    exact (h.valuation_sub_lt_one_iff_of_localArtin_eq hπ (s := γ ^ d) (u := u ^ d)
+      (by simp [hu]) (by simp [hu_symbol]) hy).mp u_cong
+  -- Roots of unity of order dividing `q - 1` are distinct modulo the maximal ideal.
+  have root_eq : (γ • y / y) ^ d = 1 := eq_of_val_sub_lt_one hq
+    (by rw [pow_right_comm, h_primitive.pow_eq_one, one_pow]) (one_pow _) root_cong
+  have card_le : Nat.card (ResField w)ˣ ≤ Nat.card (zpowers r) := by
+    rw [Nat.card_zpowers, Nat.card_units, card_ResField]
+    exact Nat.le_of_dvd (orderOf_pos r) (h_primitive.dvd_of_pow_eq_one d root_eq)
+  exact ⟨hu_mem, hu_art, (eq_top_iff' _).mp (eq_top_of_le_card _ card_le), hu⟩
+
 /-- Let the valuation subring `A` of `Ω` lie over the finite place `w` of the number field `K`, with
 `Ω / K` Galois. Then some unit `u` of `K_w` lies in the valuation ring, has local Artin symbol equal
 to the tame generator at `A`, and has a residue that generates the multiplicative group of the
@@ -1098,23 +1187,7 @@ lemma exists_isTameUnit : ∃ u : (LocField w)ˣ, h.IsTameUnit u := by
     h.exists_localArtin_eq_of_mem_inertiaGroup h.tameGenerator.property
   obtain ⟨π, y, hπ, hy, h_prim : IsPrimitiveRoot (γ • y / y) (w.q - 1)⟩ :=
     h.exists_isPrimitiveRoot_tameGenerator_smul_div hq
-  have hu_mem : u ∈ (LocInt w).unitGroup := (mem_unitGroup_iff ..).mpr hu
-  let r : (ResField w)ˣ := (LocInt w).unitGroupToResidueFieldUnits ⟨u, hu_mem⟩
-  let d : ℕ := orderOf r
-  have u_cong : v ((u ^ d).val - algebraMap K (LocField w) 1) < 1 :=
-    residue_eq_iff_valuation_sub_lt_one.mp (val_inj.mpr (pow_orderOf_eq_one r))
-  have root_cong : A.valuation ((γ • y / y) ^ d - 1) < 1 := by
-    rw [← inertia_pow_smul_div (s := γ) h.tameGenerator.property hq hy d,
-      ← map_one (algebraMap K Ω)]
-    exact (h.valuation_sub_lt_one_iff_of_localArtin_eq hπ (s := γ ^ d) (u := u ^ d)
-      (by simp [hu]) (by simp [hu_art]) hy).mp u_cong
-  -- Roots of unity of order dividing `q - 1` are distinct modulo the maximal ideal.
-  have root_eq : (γ • y / y) ^ d = 1 := eq_of_val_sub_lt_one hq
-    (by rw [pow_right_comm, h_prim.pow_eq_one, one_pow]) (one_pow _) root_cong
-  have card_le : Nat.card (ResField w)ˣ ≤ Nat.card (zpowers r) := by
-    rw [Nat.card_zpowers, Nat.card_units, card_ResField]
-    exact Nat.le_of_dvd (orderOf_pos r) (h_prim.dvd_of_pow_eq_one d root_eq)
-  exact ⟨u, hu_mem, hu_art, (eq_top_iff' _).mp (eq_top_of_le_card _ card_le), hu⟩
+  exact ⟨u, h.isTameUnit_of_localArtin_eq hu hu_art hπ hy h_prim⟩
 
 end IsPlaceOver
 

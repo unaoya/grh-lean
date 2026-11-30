@@ -211,6 +211,12 @@ def transposeGL (g : GL n R) : GL n R where
   val_inv := by simp [← transpose_mul]
   inv_val := by simp [← transpose_mul]
 
+/-- The automorphism g ↦ (gᵀ)⁻¹ of the group GL_n(R). -/
+noncomputable def invTransposeGL : GL n R ≃* GL n R :=
+  ⟨Equiv.mk (fun g ↦ transposeGL g⁻¹) (fun g ↦ transposeGL g⁻¹), by simp [← val_inj]⟩
+
+lemma invTransposeGL_apply (g : GL n R) : invTransposeGL g = transposeGL g⁻¹ := rfl
+
 /-- For distinct indices i, j and a in R, the element 1 + aE_{ij} of GL_n(R), with inverse
 1 − aE_{ij}. -/
 @[simps]

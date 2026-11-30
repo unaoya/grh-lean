@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:865）。
+根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:894）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 3044。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2695。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -11,10 +11,12 @@ flowchart TD
   subgraph s0["Reduction"]
     b0[["span_short_integralRamified_eq_top"]]
   end
-  subgraph s1["UpperBound.Size"]
-    b1["sqrt_weylNormSq_jetMap_le"]
+  subgraph s1["UpperBound.Divisibility"]
     b2["weylNormSq_compositeLift_le"]
     b3["weylNormSq_restrictedChain_le"]
+  end
+  subgraph s2["UpperBound.Size"]
+    b1["sqrt_weylNormSq_jetMap_le"]
   end
   subgraph tg["目標"]
     b4(["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
@@ -31,27 +33,25 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2900 | span_short_integralRamified_eq_top |
-| `Spanning.Unfolding` | 1 | 2005 | span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 16 | 750 | span_short_integralRamified_eq_top |
-| `UpperBound.Objects` | 27 | 610 | span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 4 | 584 | span_short_integralRamified_eq_top |
-| `Determinant.Chain` | 1 | 547 | span_short_integralRamified_eq_top |
-| `Reduction.Data` | 79 | 309 | span_short_integralRamified_eq_top |
+| `Reduction.ShortAndEnough` | 8 | 2548 | span_short_integralRamified_eq_top |
+| `Spanning.Unfolding` | 1 | 1620 | span_short_integralRamified_eq_top |
+| `UpperBound.Size` | 18 | 766 | span_short_integralRamified_eq_top |
+| `UpperBound.Objects` | 28 | 626 | span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 4 | 596 | span_short_integralRamified_eq_top |
+| `Determinant.Chain` | 1 | 561 | span_short_integralRamified_eq_top |
+| `Foundation.Fields` | 15 | 295 | span_short_integralRamified_eq_top |
 | `Foundation.Objects` | 19 | 184 | span_short_integralRamified_eq_top |
-| `UpperBound.Kernels` | 3 | 156 | span_short_integralRamified_eq_top |
-| `Derivatives.Vacuum` | 2 | 155 | span_short_integralRamified_eq_top |
-| `Foundation.Fields` | 1 | 85 | span_short_integralRamified_eq_top |
-| `Reduction.PrimeSums` | 2 | 71 | span_short_integralRamified_eq_top |
+| `UpperBound.Kernels` | 3 | 157 | span_short_integralRamified_eq_top |
+| `Derivatives.Vacuum` | 2 | 156 | span_short_integralRamified_eq_top |
+| `Reduction.Data` | 65 | 143 | span_short_integralRamified_eq_top |
 | `Reduction.Lattices` | 3 | 4 | span_short_integralRamified_eq_top |
-| `UpperBound.Seesaw` | 1 | 3 | span_short_integralRamified_eq_top |
 
 ### 橋の宣言
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:246 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all auto |
-| `sqrt_weylNormSq_jetMap_le` | UpperBound.Size.ArchimedeanSize:221 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis `D.X j`, and let `Gf` denote the finite adelic points of its unitary group. |
-| `weylNormSq_restrictedChain_le` | UpperBound.Size.ArchimedeanSize:351 | thm | 78 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
-| `weylNormSq_compositeLift_le` | UpperBound.Size.ArchimedeanSize:430 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
+| `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:247 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all auto |
+| `weylNormSq_restrictedChain_le` | UpperBound.Divisibility.CompositeLiftSize:25 | thm | 78 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
+| `weylNormSq_compositeLift_le` | UpperBound.Divisibility.CompositeLiftSize:104 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
+| `sqrt_weylNormSq_jetMap_le` | UpperBound.Size.ArchimedeanSize:204 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis `D.X j`, and let `Gf` denote the finite adelic points of its unitary group. |
 

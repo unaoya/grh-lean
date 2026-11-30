@@ -1,6 +1,7 @@
 module
 
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+import Lib.Adelic.Unitary.NegativeSignCounts
 
 /-!
 # Splitting characters

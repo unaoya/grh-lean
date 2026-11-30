@@ -649,6 +649,22 @@ lemma sum_letterProj (x : L.Ambient) : ∑ i : Letter, L.letterProj i x = x := b
 
 /-! ### Functionals of given type and Hodge–Tate jumps -/
 
+/-- Divide by the specified power of the filtration parameter and read the integral coefficient.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`. -/
+noncomputable def hodgeFilCoefficient {j : ℤ} {y : BdR} (hy : y ∈ hodgeFil j) : BdRPlus :=
+  (Equiv.ofInjective
+    (fun a : BdRPlus ↦ a • (tUnit ^ j).val)
+    (fun _ _ h ↦ (smul_left_inj (Units.ne_zero _)).1 h)).symm
+    ⟨y, mem_span_singleton.1 hy⟩
+
+omit Γ in
+/-- The integral coefficient reconstructs the original value.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`. -/
+lemma hodgeFilCoefficient_smul {j : ℤ} {y : BdR} (hy : y ∈ hodgeFil j) :
+    hodgeFilCoefficient hy • (tUnit ^ j).val = y :=
+  Equiv.apply_ofInjective_symm (f := fun a : BdRPlus ↦ a • (tUnit ^ j).val)
+    (fun _ _ h ↦ (smul_left_inj (Units.ne_zero _)).1 h) ⟨y, mem_span_singleton.1 hy⟩
+
 /-- For a lattice with jump sets `L`, a letter `i` and `u : ℤ`, `formsOfType i u` is the set of
 A_inf-linear maps W(C^♭) ⊗ L → B_dR that are Γ'-equivariant on 1 ⊗ L and send the projection of
 1 ⊗ L to `i` into t^{−u}B_dR^+. `L.jumpMultiplicity i u` is the total multiplicity of the Hodge–Tate
@@ -663,11 +679,11 @@ lemma exists_span_formsOfType_mod_pred (i : Letter) (u : ℤ) :
   -- symbols are Hodge–Tate maps of weight `u`, so
   -- `IsPotentiallyCrystalline.sum_jump_eq_jump_overZp` bounds their span. In a basis of symbols the
   -- coordinates are Galois invariant, hence algebraic (Ax–Sen–Tate).
-  have h_type (μ : L.formsOfType i u) (t : Rep.of (overZp L.ρ)) :
-      ∃ y : BdRPlus, y • (tUnit ^ (-u)).1 = μ.1 (L.letterProj i (.mk 1 t)) :=
-    mem_span_singleton.1 (μ.property.2 t)
-  -- Write `μ (letterProj i (1 ⊗ t)) = a μ t • tUnit ^ (-u)` with `a μ t` in `B_dR⁺`.
-  choose a ha using h_type
+  let a (μ : L.formsOfType i u) (t : Rep.of (overZp L.ρ)) : BdRPlus :=
+    hodgeFilCoefficient (μ.property.2 t)
+  have ha (μ : L.formsOfType i u) (t : Rep.of (overZp L.ρ)) :
+      a μ t • (tUnit ^ (-u)).val = μ.1 (L.letterProj i (.mk 1 t)) :=
+    hodgeFilCoefficient_smul (μ.property.2 t)
   -- The leading coefficient can be computed from any expression `y • tUnit ^ (-u)`.
   have theta_a {μ : L.formsOfType i u} {t : Rep.of (overZp L.ρ)} {z : ℂ_[p]} {y : BdRPlus}
       (h : μ.1 (L.letterProj i (.mk 1 t)) = y • (tUnit ^ (-u)).1)

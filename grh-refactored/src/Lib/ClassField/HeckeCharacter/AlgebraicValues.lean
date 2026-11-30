@@ -64,6 +64,48 @@ open NumberField Finset
 
 variable {K : Type} [Field K] [NumberField K] (θ : AlgHeckeChar K) (y : (𝔸f K)ˣ)
 
+/-- Principal ideles together with the unit ideles on which the character is trivial.
+Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+noncomputable def principalUnitSubgroup : Subgroup (𝔸f K)ˣ :=
+  principalIdele.range ⊔ (θ.val.fst.ker ⊓ idelesUnitOff ∅)
+
+/-- An exponent which puts every finite idele in the principal-unit subgroup.
+Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+noncomputable def principalUnitExponent : ℕ :=
+  θ.principalUnitSubgroup.index
+
+/-- The index used as the exponent is positive.
+Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+lemma principalUnitExponent_pos : 0 < θ.principalUnitExponent := by
+  have h_fin : θ.principalUnitSubgroup.FiniteIndex :=
+    finiteIndex_idele_subgroup_of_isOpen _
+      (Subgroup.isOpen_mono le_sup_right (θ.property.1.inter (isOpen_idelesUnitOff ∅)))
+      fun x _ ↦ Subgroup.mem_sup_left ⟨x, rfl⟩
+  exact h_fin.index_ne_zero.pos
+
+/-- The specified principal factor gives the product formula for the character value.
+Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+lemma pow_eq_prod_of_principalFactor (γ : Kˣ)
+    (h_unit : y ^ θ.principalUnitExponent / principalIdele γ ∈ θ.val.fst.ker ⊓ idelesUnitOff ∅) :
+    (θ.val.fst y : ℂ) ^ θ.principalUnitExponent =
+      ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ) := by
+  rw [← Units.val_pow_eq_pow_val, ← map_pow,
+    ← div_mul_cancel (y ^ θ.principalUnitExponent) (principalIdele γ), map_mul,
+    show θ.val.fst (y ^ θ.principalUnitExponent / principalIdele γ) = 1 from h_unit.1,
+    one_mul, θ.property.2]
+
+/-- The power at the subgroup index has a principal factor modulo the kernel units.
+Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+lemma exists_principalUnitFactor :
+    ∃ γ : Kˣ, y ^ θ.principalUnitExponent / principalIdele γ ∈
+      θ.val.fst.ker ⊓ idelesUnitOff ∅ := by
+  let H := θ.principalUnitSubgroup
+  have h_mem : y ^ θ.principalUnitExponent ∈ H := H.pow_index_mem y
+  obtain ⟨_, ⟨γ, rfl⟩, u, hu, h_eq⟩ : ∃ a ∈ principalIdele.range,
+      ∃ u ∈ θ.val.fst.ker ⊓ idelesUnitOff ∅, a * u = y ^ θ.principalUnitExponent :=
+    Subgroup.mem_sup.1 h_mem
+  exact ⟨γ, by rwa [← h_eq, mul_div_cancel_left]⟩
+
 /-- Let `θ` be an algebraic Hecke character with exponents `n τ` and `y` a finite idele. There are
 `N > 0` and `γ` in `Kˣ` such that `y ^ N / γ` is a unit at all finite places and
 `θ(y) ^ N = ∏ τ, τ γ ^ (-n τ)`. This is the key step in Weil's proof that characters of type A₀
@@ -72,21 +114,9 @@ theorem exists_pow_eq_prod :
     ∃ N > (0 : ℕ), ∃ γ : Kˣ,
       y ^ N / principalIdele γ ∈ idelesUnitOff ∅ ∧
       (θ.val.fst y : ℂ) ^ N = ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ) := by
-  -- The principal ideles and the units in the kernel generate an open subgroup `H` of finite index.
-  obtain ⟨h_open, (h_principal : ∀ x : Kˣ, (θ.val.fst (principalIdele x) : ℂ) =
-      ∏ τ : K →+* ℂ, τ x ^ (-θ.val.snd.toAdd τ))⟩ := θ.property
-  let H : Subgroup (𝔸f K)ˣ := principalIdele.range ⊔ (θ.val.fst.ker ⊓ idelesUnitOff ∅)
-  have h_fin : H.FiniteIndex :=
-    finiteIndex_idele_subgroup_of_isOpen H
-      (Subgroup.isOpen_mono le_sup_right (h_open.inter (isOpen_idelesUnitOff ∅)))
-      fun x _ ↦ Subgroup.mem_sup_left ⟨x, rfl⟩
-  obtain ⟨_, ⟨γ, rfl⟩, u, ⟨hu_ker, hu_unit⟩, h_eq⟩ : ∃ a ∈ principalIdele.range,
-      ∃ u ∈ θ.val.fst.ker ⊓ idelesUnitOff ∅, a * u = y ^ H.index :=
-    Subgroup.mem_sup.1 (H.pow_index_mem y)
-  refine ⟨H.index, h_fin.index_ne_zero.pos, γ, ?_, ?_⟩
-  · rwa [← h_eq, mul_div_cancel_left]
-  · rw [← Units.val_pow_eq_pow_val, ← map_pow, ← h_eq, map_mul,
-      show θ.val.fst u = 1 from hu_ker, mul_one, h_principal]
+  obtain ⟨γ, hγ⟩ := θ.exists_principalUnitFactor y
+  exact ⟨θ.principalUnitExponent, θ.principalUnitExponent_pos, γ, hγ.2,
+    θ.pow_eq_prod_of_principalFactor y γ hγ⟩
 
 /-- Let `γ` in `Kˣ` and the finite idele `y` be such that `y ^ N / γ` is a unit at all finite
 places. Then the moduli of the conjugates `σ (τ γ)` have product `|y| ^ (-N)`, where `|y|` is the
@@ -111,10 +141,12 @@ theorem norm_map_eq_sqrt_finIdeleAbs_zpow [IsCMField K] {j : ℤ}
   -- The embeddings `σ τ` and `σ τ̄` are complex conjugate. So the square of the modulus of
   -- `σ (θ(y) ^ N)` is `∏ τ, |σ τ γ| ^ (-j)`, and `∏ τ, |σ τ γ|`, the modulus of the norm of `γ`, is
   -- `|y| ^ (-N)` by the product formula.
-  obtain ⟨N, hN, γ, h_unit, h_pow⟩ : ∃ N > (0 : ℕ), ∃ γ : Kˣ,
-      y ^ N / principalIdele γ ∈ idelesUnitOff ∅ ∧
-      (θ.val.fst y : ℂ) ^ N = ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ) :=
-    θ.exists_pow_eq_prod y
+  let N := θ.principalUnitExponent
+  have hN : 0 < N := θ.principalUnitExponent_pos
+  obtain ⟨γ, hγ⟩ := θ.exists_principalUnitFactor y
+  have h_unit : y ^ N / principalIdele γ ∈ idelesUnitOff ∅ := hγ.2
+  have h_pow : (θ.val.fst y : ℂ) ^ N = ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ) :=
+    θ.pow_eq_prod_of_principalFactor y γ hγ
   have h_conj (τ : K →+* ℂ) : ‖σ (star τ γ)‖ = ‖σ (τ γ)‖ := by
     rw [show star τ γ = τ (star γ.val) from (map_star_complex τ γ).symm, ← σ.comp_apply,
       map_star_complex, norm_star, σ.comp_apply]
@@ -146,8 +178,12 @@ finite idele `y` at the prime induced by `ι ∘ τ`. -/
 theorem norm_padic_eq_prod {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) :
     ‖ι (θ.val.fst y)‖ =
       ∏ τ : K →+* ℂ, ‖adeleExtension (ι.comp τ) y.val‖ ^ (-θ.val.snd.toAdd τ) := by
-  obtain ⟨N, hN, γ, h_unit, (h_pow : (θ.val.fst y : ℂ) ^ N =
-      ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ))⟩ := θ.exists_pow_eq_prod y
+  let N := θ.principalUnitExponent
+  have hN : 0 < N := θ.principalUnitExponent_pos
+  obtain ⟨γ, hγ⟩ := θ.exists_principalUnitFactor y
+  have h_unit : y ^ N / principalIdele γ ∈ idelesUnitOff ∅ := hγ.2
+  have h_pow : (θ.val.fst y : ℂ) ^ N = ∏ τ : K →+* ℂ, τ γ ^ (-θ.val.snd.toAdd τ) :=
+    θ.pow_eq_prod_of_principalFactor y γ hγ
   have h_norm (τ : K →+* ℂ) : ‖ι (τ γ)‖ = ‖adeleExtension (ι.comp τ) y.val‖ ^ N := by
     -- `y ^ N / γ` is a unit at the prime induced by `ι ∘ τ`.
     have h_val : ‖adeleExtension (ι.comp τ) (y ^ N / principalIdele γ).val‖ =
@@ -431,6 +467,27 @@ lemma chiFinAlgebraic_exponent (w : InfinitePlace E) :
     chiFinAlgebraic.val.snd.toAdd (star (Φ w)) = -1 := by
   simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic]
 
+/-- Specialize the product formula to the CM type and the specified principal factor.
+Rewritten from `New.WeilData.exists_chiFin_pow_eq_prod`. -/
+lemma chiFin_pow_eq_prod_of_principalFactor (x : (𝔸f E)ˣ) (y : Eˣ)
+    (h_y : x ^ (chiFinAlgebraic (E := E)).principalUnitExponent / principalIdele y ∈
+      (chiFinAlgebraic (E := E)).val.fst.ker ⊓ idelesUnitOff ∅) :
+    let n := (chiFinAlgebraic (E := E)).principalUnitExponent
+    (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
+      chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
+  intro n
+  have h_unit := h_y.2
+  have h_pow := chiFinAlgebraic.pow_eq_prod_of_principalFactor x y h_y
+  refine ⟨fun w ↦ ?_, ?_⟩
+  · have h_one : Valued.v ((x ^ n / principalIdele y).val w) = 1 :=
+      mem_idelesUnitOff.1 h_unit w id
+    rw [← div_mul_cancel (x ^ n) (principalIdele y), Units.val_mul]
+    simp [h_one]
+  · -- The exponents are `0` on the CM type and `-1` on its conjugate.
+    rw [← chiFinAlgebraic_apply, h_pow, prod_embeddings_eq_prod_pairs]
+    refine prod_congr rfl fun v _ ↦ ?_
+    simp [chiFinAlgebraic_exponent v, starRingEnd_apply (R := E), map_star_complex]
+
 /-- For Weil data on `E` and a finite idele `x`, there are `n > 0` and `y` in `Eˣ` such that `x ^ n`
 and `y` have the same valuation at every finite place and
 `(υ(x) |x| ^ (-1 / 2)) ^ n = ∏ v, Φ v ȳ`, over the embeddings `Φ v` of the CM type. -/
@@ -438,17 +495,9 @@ lemma exists_chiFin_pow_eq_prod (x : (𝔸f E)ˣ) :
     ∃ n > (0 : ℕ), ∃ y : Eˣ,
       (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
       chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
-  obtain ⟨n, hn, y, h_unit, (h_pow : (chiFinAlgebraic.val.fst x : ℂ) ^ n =
-      ∏ τ : E →+* ℂ, τ y ^ (-(chiFinAlgebraic (E := E)).val.snd.toAdd τ))⟩ :=
-    chiFinAlgebraic.exists_pow_eq_prod x
-  refine ⟨n, hn, y, fun w ↦ ?_, ?_⟩
-  · have h_one := mem_idelesUnitOff.1 h_unit w id
-    rw [← div_mul_cancel (x ^ n) (principalIdele y), Units.val_mul]
-    simp [h_one]
-  · -- The exponents are `0` on the CM type and `-1` on its conjugate.
-    rw [← chiFinAlgebraic_apply, h_pow, prod_embeddings_eq_prod_pairs]
-    refine prod_congr rfl fun v _ ↦ ?_
-    simp [chiFinAlgebraic_exponent v, starRingEnd_apply (R := E), map_star_complex]
+  obtain ⟨y, hy⟩ := (chiFinAlgebraic (E := E)).exists_principalUnitFactor x
+  exact ⟨(chiFinAlgebraic (E := E)).principalUnitExponent,
+    chiFinAlgebraic.principalUnitExponent_pos, y, chiFin_pow_eq_prod_of_principalFactor x y hy⟩
 
 /-- For an embedding `ι` of `ℂ` into `ℂ_[p]`, the `p`-adic absolute value of
 `υ(x) |x| ^ (-1 / 2)` is the product over the infinite places `v` of the absolute values of `x`

@@ -513,25 +513,45 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     h_decomp]
   exact Submodule.add_mem_sup h_fst (Submodule.mem_map_of_mem h_snd)
 
+/-- The two coefficients of the frame comparison from generalized inverses of its product maps.
+Rewritten from `New.Filling.exists_sub_one_mul_eq_isotropicFramePair_mul_add`. -/
+noncomputable def framePairComparison {r : ℕ}
+    (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
+    (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)
+    (pairInv : (𝔰.BesselIndex → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) → E) :
+    Matrix (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) (Fin 𝔰.ϱ ⊕ Fin r) E ×
+      Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E :=
+  let Q := (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P
+  let y := subspaceColumnBasis Q.mulVecLin.ker
+  let e := kernelComplementFactor Q qInv (subspaceColumnLeftInverse Q.mulVecLin.ker).mulVecLin
+  let D := ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P
+  (columnPreimages pairInv (D * y) * e, D * qInv.toMatrix')
+
 omit [HasPrimitiveRoot5040 E] in
-/-- Let the columns of `p` lie in `commonLink γ γ'` and let those of `P` be the `e_a` and the
-columns of `p`. Then `(γ' γ⁻¹ - 1) P = F W + Z Q` for some matrices `W` and `Z`. Here the columns of
-`F = isotropicFramePair γ'` are the `e_a` and the `γ' e_a`, and `Q` is the matrix of products of `P`
-with the frame `(γ e₁, …, γ e_ϱ, γ z)` for the form `S.ratGram`. -/
-lemma exists_sub_one_mul_eq_isotropicFramePair_mul_add {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
-    (hp : colSpan p ≤ commonLink γ γ') {P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E}
-    (hP : P = fromBlocks 1 0 0 (fromRows (fromRows p 0) 0)) :
-    ∃ (W : Matrix (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) (Fin 𝔰.ϱ ⊕ Fin r) E)
-      (Z : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E),
-      ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P =
-        isotropicFramePair γ' * W +
-          Z * ((frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P) := by
-  -- For the matrix `Q` of products below, take a basis `y` of its kernel; write `1 = y e + b Q`.
+lemma framePairComparison_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
+    (hp : colSpan p ≤ commonLink γ γ')
+    (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
+    (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)
+    (pairInv : (𝔰.BesselIndex → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) → E)
+    (hP : P = fromBlocks 1 0 0 (fromRows (fromRows p 0) 0))
+    (h_qInv : ∀ v, let Q := (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P
+      Q *ᵥ qInv (Q *ᵥ v) = Q *ᵥ v)
+    (h_pairInv : ∀ v, isotropicFramePair γ' *ᵥ pairInv (isotropicFramePair γ' *ᵥ v) =
+      isotropicFramePair γ' *ᵥ v) :
+    let C := framePairComparison (γ := γ) (γ' := γ') P qInv pairInv
+    ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P =
+      isotropicFramePair γ' * C.1 +
+        C.2 * ((frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P) := by
   let m : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (γ' * γ⁻¹ : S.G E)
   set Q : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ ⊕ Fin r) E :=
     (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P with hQ
-  obtain ⟨y, -, hy⟩ := exists_hasLeftInv_colSpan_eq Q.mulVecLin.ker
-  obtain ⟨e, b, h_one : y * e + b * Q = 1⟩ := exists_mul_add_mul_eq_one (x := Q) (y := y) hy.ge
+  let y := subspaceColumnBasis Q.mulVecLin.ker
+  let l := subspaceColumnLeftInverse Q.mulVecLin.ker
+  obtain ⟨hl, hy⟩ : l * y = 1 ∧ colSpan y = Q.mulVecLin.ker :=
+    subspaceColumnBasis_spec Q.mulVecLin.ker
+  let e := kernelComplementFactor Q qInv l.mulVecLin
+  have h_one : y * e + qInv.toMatrix' * Q = 1 :=
+    kernelComplementFactor_spec hy.ge qInv h_qInv l.mulVecLin (by simp [mulVec_mulVec, hl])
   have h_col (i : Fin (finrank E Q.mulVecLin.ker)) :
       ((m - 1) * P * y).col i ∈ colSpan (isotropicFramePair γ') := by
     have h_mem_ker : y.col i ∈ Q.mulVecLin.ker := hy.le ⟨_, y.mulVec_single_one i⟩
@@ -553,11 +573,31 @@ lemma exists_sub_one_mul_eq_isotropicFramePair_mul_add {r : ℕ} {p : Matrix �
       rw [mulVec_mulVec]
       rfl
     rwa [h_eq, sub_mulVec, one_mulVec]
-  obtain ⟨w, hw : isotropicFramePair γ' * w = (m - 1) * P * y⟩ :=
-    exists_mul_eq_of_col_mem_range h_col
-  refine ⟨w * e, (m - 1) * P * b, ?_⟩
-  rw [← Matrix.mul_assoc, hw, Matrix.mul_assoc _ y, Matrix.mul_assoc _ b, ← Matrix.mul_add, h_one,
-    Matrix.mul_one]
+  let w := columnPreimages pairInv ((m - 1) * P * y)
+  have hw : isotropicFramePair γ' * w = (m - 1) * P * y :=
+    columnPreimages_spec pairInv h_pairInv h_col
+  change (m - 1) * P = isotropicFramePair γ' * (w * e) + ((m - 1) * P * qInv.toMatrix') * Q
+  rw [← Matrix.mul_assoc, hw, Matrix.mul_assoc _ y, Matrix.mul_assoc _ qInv.toMatrix',
+    ← Matrix.mul_add, h_one, Matrix.mul_one]
+
+omit [HasPrimitiveRoot5040 E] in
+/-- Let the columns of `p` lie in `commonLink γ γ'` and let those of `P` be the `e_a` and the
+columns of `p`. Then `(γ' γ⁻¹ - 1) P = F W + Z Q` for some matrices `W` and `Z`. Here the columns of
+`F = isotropicFramePair γ'` are the `e_a` and the `γ' e_a`, and `Q` is the matrix of products of `P`
+with the frame `(γ e₁, …, γ e_ϱ, γ z)` for the form `S.ratGram`. -/
+lemma exists_sub_one_mul_eq_isotropicFramePair_mul_add {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
+    (hp : colSpan p ≤ commonLink γ γ') {P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E}
+    (hP : P = fromBlocks 1 0 0 (fromRows (fromRows p 0) 0)) :
+    ∃ (W : Matrix (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) (Fin 𝔰.ϱ ⊕ Fin r) E)
+      (Z : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E),
+      ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P =
+        isotropicFramePair γ' * W +
+          Z * ((frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P) := by
+  let Q := (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P
+  obtain ⟨qInv, hq⟩ := exists_generalized_inverse Q.mulVecLin
+  obtain ⟨pairInv, hpInv⟩ := exists_generalized_inverse (isotropicFramePair γ').mulVecLin
+  let C := framePairComparison (γ := γ) (γ' := γ') P qInv pairInv
+  exact ⟨C.1, C.2, framePairComparison_spec hp P qInv pairInv hP hq hpInv⟩
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The matrix `S.classCoord c`, which passes to the coordinates of the lattice of `c`, intertwines
@@ -569,6 +609,7 @@ lemma translateByClassReps_mul_classCoord (δ : S.G E) :
     Units.mul_inv, Matrix.mul_one]
   rfl
 
+omit [HasPrimitiveRoot5040 E] in
 /-- The adelic form of `mulVec_sub_mem_colSpan_isotropicFramePair`, in the coordinates of the
 lattice of `c`. Let `y` be a vector of `A ⊕ X₀` whose part in `X₀` is an adelic vector `v` of the
 lattice of `commonLink γ γ'`. If `y` is orthogonal to the frame of `γ`, then `(γ' γ⁻¹ - 1) y` lies
@@ -581,8 +622,10 @@ lemma sub_one_mulVec_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → 𝔸f E
       (S.latticeMiddle (𝔸f E)).splitGram) *ᵥ y = 0) :
     ((S.translateByClassReps c c (γ' * γ⁻¹) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)) - 1) *ᵥ y ∈
       colSpan (isotropicFramePair (S.translateByClassReps c c' γ')) := by
-  obtain ⟨p, e, -, hp, h_basis⟩ :=
-    exists_sublatticeBasis_eq_finAdeleMatrix_mul (S.gram_classCoordX₀ c) (commonLink γ γ')
+  let p := subspaceColumnBasis (commonLink γ γ')
+  let e := sublatticeMultiplier (S.gram_classCoordX₀ c) (commonLink γ γ')
+  have hp := (subspaceColumnBasis_spec (commonLink γ γ')).2
+  have h_basis := sublatticeBasis_eq (S.gram_classCoordX₀ c) (commonLink γ γ')
   obtain ⟨r, -, hr⟩ := hv
   have hv_eq : v = finAdeleMatrix p *ᵥ (e.val *ᵥ r) := by
     rw [← hr, h_basis, mulVec_mulVec]
@@ -623,6 +666,7 @@ lemma sub_one_mulVec_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → 𝔸f E
   rw [h_image, classCoord_mul_isotropicFramePair]
   exact LinearMap.mem_range_self (isotropicFramePair (S.translateByClassReps c c' γ')).mulVecLin _
 
+omit [HasPrimitiveRoot5040 E] in
 /-- Let `γ` and `γ'` lie in `S.termsOver c s c'`: rational elements with `h_c⁻¹ γ h_c'` in `K` that
 reduce to `s`. Work in the coordinates in which the lattice `Λ` of `c` is that of the integral
 vectors and `γ'` acts by `k = S.translateByClassReps c c' γ'`. Take `v` in `S.commonPart c c' γ γ'`,
@@ -703,6 +747,7 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
   rw [hw_products, h_value]
   abel
 
+omit [HasPrimitiveRoot5040 E] in
 lemma pairLattice_eq_commonPart_inf :
     S.pairLattice c c' γ γ' = S.commonPart c c' γ γ' ⊓ S.termLattice c c' γ' := by
   rw [pairLattice, commonPart, inf_assoc]
@@ -807,9 +852,11 @@ lemma one_le_pairDiscriminant (h_agrees : S.Agrees s) (h_over : γ ∈ S.termsOv
   exact one_le_mul_of_one_le_of_one_le (one_le_latticeDisc V)
     (one_le_genIndex hT_int.det_mem T.det.isUnit)
 
+omit [HasPrimitiveRoot5040 E] in
 lemma pairLattice_comm : S.pairLattice c c' γ γ' = S.pairLattice c c' γ' γ := by
   rw [pairLattice, pairLattice, commonLink_comm, inf_comm (S.termLattice c c' γ)]
 
+omit [HasPrimitiveRoot5040 E] in
 lemma pairDiscriminant_comm : S.pairDiscriminant c c' γ γ' = S.pairDiscriminant c c' γ' γ := by
   rw [pairDiscriminant, pairDiscriminant, commonLink_comm, pairLattice_comm]
 

@@ -8,9 +8,8 @@ public import Lib.Weil.Construction.ThetaDictionary
 Let `δ` be integral with `δ δ̄` a nonzero natural number and let `r` be the number of elements of
 `InfinitePlace E × n`, that is, the number of infinite places times the rank.
 
-* `New.Space.exists_entireTheta_eq_of_isThetaFunction`: a theta function for `δ̄ 𝔞₀ⁿ` is the theta
-  function of a vector `φ` of the finite part `V.finitePart` (a subspace containing the vacuum and
-  stable under the translations `V.ϱ (finVec _)`).
+* `New.Space.thetaFourierReconstruction`: recover the vector in `V.finitePart` whose theta function
+  is the given theta function for `δ̄ 𝔞₀ⁿ`, using the two representative systems and a reference point.
 * `New.Space.fourier_inversion`: if the theta function of `φ` is one for `δ̄ 𝔞₀ⁿ` and `y` runs over
   `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ`, the signed sums of translates of `ρ(-y) φ` over `𝔞₀ⁿ⧸δ̄ 𝔞₀ⁿ` are multiples
   `c_y vac` of the vacuum, and `∑ c_y ρ(y) vac = (δ δ̄) ^ r φ`, with `ρ` the finite translation.
@@ -468,51 +467,6 @@ lemma Space.thetaFourierReconstruction_spec {ε : n → ℤˣ} (V : Space E n ε
   · rw [← entireThetaHom_apply, map_smul, map_sum]
     simp [entireThetaHom_apply, entireTheta_rho, h_inversion, smul_smul, hN_ne]
 
-/-- Let `δ` be integral with `δ δ̄ = N ≠ 0` and let `V` be a standard space (all signs are `+1` and
-the point is the identity). Every theta function `F` for the lattice
-`δ̄ 𝔞₀ⁿ = star δ • idealLattice E n`, that is, every entire function fixed by the signed
-translations along it, is the theta function `entireTheta φ` of a vector `φ` of the finite part
-`V.finitePart` (a subspace containing the vacuum and stable under the translations `V.ϱ (finVec _)`)
-of `𝒮 V`.
-HANDOFF: use `thetaFourierReconstruction` with supplied representatives and a reference point. -/
-theorem Space.exists_entireTheta_eq_of_isThetaFunction {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
-    (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N)
-    (hF : IsThetaFunction (star δ • idealLattice E n) F) :
-    ∃ φ ∈ V.finitePart, entireTheta φ = F := by
-  obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
-  obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
-  exact ⟨V.thetaFourierReconstruction y γ N F q,
-    V.thetaFourierReconstruction_spec hy hγ hδ hN_ne hN hF hq⟩
-
-/-- Let `V` be a standard space (all signs are `+1` and the point is the identity), let `δ` be
-integral with `δ δ̄ = N ≠ 0`, and let the theta function `entireTheta φ` of `φ` be one for `δ̄ 𝔞₀ⁿ`
-(fixed by the signed translations along it), where `𝔞₀ⁿ = idealLattice E n`. There are finite
-families of `y` with `δ y ∈ 𝔞₀ⁿ` and, indexed by `N ^ r` elements, of `γ ∈ 𝔞₀ⁿ`, and numbers
-`c_y`, such that `c_y vac` is the signed sum of the translates of `ρ(-y) φ` by the `γ`, and
-`∑ c_y ρ(y) vac = N ^ r φ`. Here `r` is the number of elements of `InfinitePlace E × n`, `vac` the
-vacuum `V.vacElem`, `ρ(y)` the translation `V.ϱ` by the vector `finVec (finiteImage y)` with
-infinite part zero, and `V.finHeisenbergOp` the signed translation.
-HANDOFF: use `weilFourierCoefficient` and its specification with supplied representatives. -/
-theorem Space.exists_fourier_coefficients {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
-    (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {φ : 𝒮 V}
-    (hφ : IsThetaFunction (star δ • idealLattice E n) (entireTheta φ)) :
-    ∃ (Y Γ : Type) (_ : Fintype Y) (_ : Fintype Γ) (y : Y → n → E) (γ : Γ → n → E) (c : Y → ℂ),
-      (∀ i : Y, δ • y i ∈ idealLattice E n) ∧
-      (∀ j : Γ, γ j ∈ idealLattice E n) ∧
-      Fintype.card Γ = N ^ Fintype.card (InfinitePlace E × n) ∧
-      (∀ i : Y, c i • V.vacElem =
-        ∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j)) (V.ϱ (finVec (finiteImage (-y i))) φ)) ∧
-      ∑ i : Y, c i • V.ϱ (finVec (finiteImage (y i))) V.vacElem =
-        (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • φ := by
-  obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
-  obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  let c (i : Y) := V.weilFourierCoefficient γ φ (y i)
-  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hφ
-  exact ⟨Y, Γ, inferInstance, inferInstance, y, γ, c,
-    fun i ↦ (mem_inv_smul_idealLattice (ne_zero_of_mul_star_eq hN_ne hN)).1 (hy.mem i),
-    hγ.mem, (card_representatives_idealLattice hy hγ hδ hN_ne hN).2, h_average, h_inversion⟩
-
 /-- The additive character argument for two successive finite translations.
 Rewritten from `exists_sum_finHeisenbergOp_apply_eq`. -/
 noncomputable def finTranslatePhase (a b x : n → 𝔸f E) : 𝔸f E :=
@@ -539,16 +493,6 @@ lemma Space.sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {
       smul_eq_mul, ← mul_assoc, ← AddChar.map_add_eq_mul, theta_rho]
   rw [← theta_rho]
   simp only [map_sum, theta_rho, h_term, finTranslatePoint, w]
-
-/-- The phases and evaluation points of finite translates.
-HANDOFF: use `finTranslatePhase`, `finTranslatePoint`, and `Space.sum_finHeisenbergOp_apply_eq`. -/
-lemma Space.exists_sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {J : Type}
-    [Fintype J] (a : J → n → 𝔸f E) (b x : n → 𝔸f E) (φ : 𝒮 V) :
-    ∃ (w : J → 𝔸f E) (z : J → n → 𝔸f E),
-      (∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (finVec x) =
-        ∑ j : J, selfDualAddChar E (w j) * φ (finVec (z j)) :=
-  ⟨fun j ↦ finTranslatePhase (a j) b x, fun j ↦ finTranslatePoint (a j) b x,
-    V.sum_finHeisenbergOp_apply_eq a b x φ⟩
 
 /-- Let the values of a vector `φ` of `𝒮 V` at the points `finVec x` with infinite part zero be
 integral at `p`, that is, of norm at most `1` under the embedding `ιₚ : ℂ → ℂ_[p]` given by the

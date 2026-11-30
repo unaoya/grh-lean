@@ -1,7 +1,7 @@
 module
 
 public import New.OneLift.HeckeValues.AlgebraicPartIntegrality
-public import New.OneLift.HeckeValues.TwistedRatio
+public import New.OneLift.TwistRatios.TwistedRatio
 
 /-!
 # Archimedean bounds and heights of squared norms of rank-one theta lifts
@@ -252,8 +252,9 @@ lemma New.Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul {P : Parame
   refine ⟨‖c'‖ * ‖c‖, by positivity, fun p H ↦ ?_⟩
   intro A
   let X : LValueData D.E n := lValueData H .one
-  obtain ⟨ν, hν_weight, hν : ∀ v : unitary (𝔸 D.E), v.val.1 = 1 → ν.val v = σ (X.u1Char.val v)⟩ :=
-    X.hasWeight.exists_conj (σ := σ) apply_Phi_eq_Phi_placePerm
+  let ν := X.hasWeight.conjChar (σ := σ) apply_Phi_eq_Phi_placePerm
+  obtain ⟨hν_weight, hν : ∀ v : unitary (𝔸 D.E), v.val.1 = 1 → ν.val v = σ (X.u1Char.val v)⟩ :=
+    X.hasWeight.conjChar_spec (σ := σ) apply_Phi_eq_Phi_placePerm
   have hν' (v : unitary (𝔸 D.E)) (hv : v.val.1 = 1) : ν.val v = σ' (X.u1Char.val v) := by
     simp [hσ', ← Circle.coe_inv_eq_conj, ← hν, hv]
   let Y : LValueData D.E n :=

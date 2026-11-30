@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Adeles.StrongApproximation
-public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.ClassField.GaloisCohomology.ProfiniteCharacters
 public import Lib.General.Measure.HaarModulus
 public import Lib.Adelic.Adeles.LocalIdeleComponents
 
@@ -327,6 +327,44 @@ lemma exists_valuation_eq_of_mem_sup {a : (𝔸f K)ˣ}
   obtain ⟨_, ⟨x, rfl⟩, u, hu, rfl⟩ := mem_sup.mp ha
   exact ⟨x, fun w hw ↦ by simp [mem_idelesUnitOff.mp hu w hw, principalIdele]⟩
 
+/-- Add the support of each normalized representative to the initial set of places.
+Rewritten from `New.exists_sup_idelesUnitOff_eq_top`. -/
+noncomputable def ideleClassSupport (R : Set (FinPlace K))
+    (r : ClassGroup (𝓞 K) → (𝔸f K)ˣ) (x : ClassGroup (𝓞 K) → Kˣ) : Set (FinPlace K) :=
+  R ∪ ⋃ y, {w | v (((principalIdele (x y))⁻¹ * r y).val w) ≠ 1}
+
+/-- With the supplied representatives and matching principal ideles, the added support is finite,
+avoids the prescribed places, and generates the class group.
+Rewritten from `New.exists_sup_idelesUnitOff_eq_top`. -/
+lemma ideleClassSupport_spec (hR : R.Finite) (R' : Set (FinPlace K))
+    (r : ClassGroup (𝓞 K) → (𝔸f K)ˣ)
+    (hr : ∀ a, ideleClassGroup (r (ideleClassGroup a)) = ideleClassGroup a)
+    (x : ClassGroup (𝓞 K) → Kˣ)
+    (hx : ∀ y, ∀ w ∈ R', w.valuation K (x y).val = v ((r y).val w)) :
+    let T := ideleClassSupport R r x
+    T.Finite ∧ R ⊆ T ∧ (∀ v ∈ R', v ∈ T → v ∈ R) ∧
+      principalIdele.range ⊔ idelesUnitOff T = ⊤ := by
+  let c := ideleClassGroup (K := K)
+  have hc : c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
+  let q (y : ClassGroup (𝓞 K)) : (𝔸f K)ˣ := (principalIdele (x y))⁻¹ * r y
+  let T := ideleClassSupport R r x
+  refine ⟨hR.union (Set.finite_iUnion fun y ↦ finite_setOf_valued_val_ne_one (q y)),
+    Set.subset_union_left, ?_, top_unique fun a _ ↦ ?_⟩
+  · -- On `R'` each quotient is a unit, so `T` meets `R'` only inside `R`.
+    simp +contextual [ideleClassSupport, principalIdele, hx, isUnit_iff.mp]
+  -- The subgroup contains the kernel of `c` and the representative of the class of `a`, hence `a`.
+  have h_ker_le : c.ker ≤ principalIdele.range ⊔ idelesUnitOff T :=
+    hc.trans_le (sup_le_sup_left (idelesUnitOff_mono (Set.empty_subset T)) _)
+  have hq_mem : q (c a) ∈ idelesUnitOff T := by simp +contextual [T, ideleClassSupport, q, mem_idelesUnitOff]
+  -- `r (c a)` is the principal idele of `x (c a)` times `q (c a)`.
+  have h_rep_mem : r (c a) ∈ principalIdele.range ⊔ idelesUnitOff T :=
+    mem_sup.mpr ⟨_, ⟨x (c a), rfl⟩, q (c a), hq_mem, mul_eq_of_eq_inv_mul rfl⟩
+  have h_mem_map : c a ∈ (principalIdele.range ⊔ idelesUnitOff T).map c :=
+    ⟨r (c a), h_rep_mem, hr a⟩
+  -- a subgroup that contains `c.ker` is the preimage of its image
+  rw [← comap_map_eq_self h_ker_le]
+  exact h_mem_map
+
 /-- For finite sets `R`, `R'` of finite places there is a finite set `T` that contains `R`, meets
 `R'` only inside `R`, and is such that every finite idele is a principal idele times an idele
 that is a unit outside `T`. -/
@@ -337,7 +375,6 @@ lemma exists_sup_idelesUnitOff_eq_top (hR : R.Finite) (R' : Set (FinPlace K)) (h
   -- by an element of `K` so that it becomes a unit on `R'`, and let `T` consist of `R` and
   -- the places where one of these quotients is not a unit.
   let c := ideleClassGroup (K := K)
-  have hc : c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
   let r : ClassGroup (𝓞 K) → (𝔸f K)ˣ := invFun c
   -- By density of `K` in the finite adeles, `r y` has the same valuations on `R'` as some `x y`.
   have h_approx (y : ClassGroup (𝓞 K)) :
@@ -348,24 +385,8 @@ lemma exists_sup_idelesUnitOff_eq_top (hR : R.Finite) (R' : Set (FinPlace K)) (h
       exact (continuous_evalAt w).tendsto _ (locally_const (by simp [isUnit_iff.mp]))
     simpa [exists0] using denseRange_algebraMap_finAdele.mem_nhds h_near
   choose x hx using h_approx
-  let q (y : ClassGroup (𝓞 K)) : (𝔸f K)ˣ := (principalIdele (x y))⁻¹ * r y
-  let T : Set (FinPlace K) := R ∪ ⋃ y, {w | v ((q y).val w) ≠ 1}
-  refine ⟨T, hR.union (Set.finite_iUnion fun y ↦ finite_setOf_valued_val_ne_one (q y)),
-    Set.subset_union_left, ?_, top_unique fun a _ ↦ ?_⟩
-  · -- On `R'` each quotient is a unit, so `T` meets `R'` only inside `R`.
-    simp +contextual [T, q, principalIdele, hx, isUnit_iff.mp]
-  -- The subgroup contains the kernel of `c` and the representative of the class of `a`, hence `a`.
-  have h_ker_le : c.ker ≤ principalIdele.range ⊔ idelesUnitOff T :=
-    hc.trans_le (sup_le_sup_left (idelesUnitOff_mono (Set.empty_subset T)) _)
-  have hq_mem : q (c a) ∈ idelesUnitOff T := by simp +contextual [T, mem_idelesUnitOff]
-  -- `r (c a)` is the principal idele of `x (c a)` times `q (c a)`.
-  have h_rep_mem : r (c a) ∈ principalIdele.range ⊔ idelesUnitOff T :=
-    mem_sup.mpr ⟨_, ⟨x (c a), rfl⟩, q (c a), hq_mem, mul_eq_of_eq_inv_mul rfl⟩
-  have h_mem_map : c a ∈ (principalIdele.range ⊔ idelesUnitOff T).map c :=
-    ⟨r (c a), h_rep_mem, apply_invFun_apply⟩
-  -- a subgroup that contains `c.ker` is the preimage of its image
-  rw [← comap_map_eq_self h_ker_le]
-  exact h_mem_map
+  exact ⟨ideleClassSupport R r x, ideleClassSupport_spec hR R' r
+    (fun _ ↦ apply_invFun_apply) x hx⟩
 
 /-- Every finite set of places `R` lies in a finite set `S` such that every finite idele is a
 principal idele times an idele that is a unit outside `S`. -/

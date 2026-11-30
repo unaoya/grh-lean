@@ -2,7 +2,6 @@ module
 
 public import New.Derivatives.FormalGroup.Resolution
 public import New.Derivatives.Vacuum.IntegralVacuum
-public import New.UpperBound.Seesaw.AdmissibleCombinations
 
 /-!
 # Integrality of jets of theta products and stability of standard data

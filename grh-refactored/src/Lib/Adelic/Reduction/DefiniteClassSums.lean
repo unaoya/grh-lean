@@ -2,6 +2,7 @@ module
 
 public import Lib.Adelic.Reduction.FiniteVolume
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.DiscreteSeries.Haar.TotalMass
 
 /-!
 # Mahler's criterion for hermitian spaces and class sums for definite spaces
@@ -64,16 +65,28 @@ namespace New.Space
 variable {E : Type*} [Field E] [CMType E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
 
+/-- The short-basis bound with the absolute norm of the different.
+Rewritten from `New.Space.exists_short_basis_matrix`. -/
+noncomputable abbrev differentShortBasisConst (E : Type*) [Field E] [NumberField E]
+    (n : Type*) [Fintype n] : ℕ :=
+  shortBasisConst E n (Ideal.absNorm (differentIdeal ℤ (𝓞 E)))
+
+/-- At each moved point there is a basis whose columns meet the stated bound. -/
+lemma exists_differentShortBasis (g : G E s) : ∃ Y : GL n E, ∀ j : n,
+    Y.val.col j ∈ (V.move g).latticeBall (differentShortBasisConst E n * V.height g) :=
+  (V.move g).exists_short_basis (Ideal.absNorm_mem (differentIdeal ℤ (𝓞 E)))
+
 /-- For a hermitian space `V` with a point, there is a constant `c` such that for every `g` in
 `G E s` some basis of `Eⁿ`, the columns of `Y`, lies in `(V.move g).latticeBall (c * V.height g)`.
 That is, each column is a vector of the base lattice of the moved space `V.move g` (the same form
 with the point `V.x * g`) whose length `‖archCoords y‖` in that space is at most `c * V.height g`.
-Here `V.height g = 1 / λ`, where `λ` is the first minimum of `V.move g` cut off at `1`. -/
+Here `V.height g = 1 / λ`, where `λ` is the first minimum of `V.move g` cut off at `1`.
+
+HANDOFF: Use `differentShortBasisConst` and `exists_differentShortBasis` at a specified point. -/
 lemma exists_short_basis_matrix :
     ∃ c : ℕ, ∀ g : G E s, ∃ Y : GL n E, ∀ j : n,
       Y.val.col j ∈ (V.move g).latticeBall (c * V.height g) :=
-  ⟨shortBasisConst E n (Ideal.absNorm (differentIdeal ℤ (𝓞 E))),
-    fun g ↦ (V.move g).exists_short_basis (Ideal.absNorm_mem (differentIdeal ℤ (𝓞 E)))⟩
+  ⟨differentShortBasisConst E n, V.exists_differentShortBasis⟩
 
 /-- Points with a bounded rational frame from `H` are compact modulo the rational isometries in `H`:
 for a compact set `C` of adelic matrices and a subgroup `H` of `GL n E` there is a compact
@@ -127,12 +140,12 @@ lemma mahler_criterion (R : ℝ) :
   -- At a point `g` of height at most `R` the lattice holds a basis `Y` of length at most `c * R`.
   -- So `(x g)⁻¹ Y`, with `x` the point of `V`, lies in a compact box, and `Y` is a bounded rational
   -- frame in the sense of `exists_isCompact_of_bounded_frame`.
-  obtain ⟨c, h_short⟩ := V.exists_short_basis_matrix
+  let c := differentShortBasisConst E n
   let box : Set (Matrix n n (𝔸 E)) := Set.matrix (Metric.closedBall 0 (c * R) ×ˢ Ô E)
   obtain ⟨K, hK, h_frame⟩ := V.exists_isCompact_of_bounded_frame
     ((Core.isCompact_closedBall_prod_integral (c * R)).matrix.smul V.x) ⊤
   refine ⟨K, hK, fun g hg ↦ ?_⟩
-  obtain ⟨Y, hY⟩ := h_short g
+  obtain ⟨Y, hY⟩ := V.exists_differentShortBasis g
   have h_box : (V.move g).x⁻¹.val * Y.val.map toAdele ∈ box := fun i j ↦ by
     -- the finite part is integral as the column lies in the lattice; `w` is an infinite place
     refine ⟨?_, (hY j).1 i⟩

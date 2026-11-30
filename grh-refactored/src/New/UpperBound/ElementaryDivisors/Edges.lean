@@ -1,6 +1,8 @@
 module
 
 public import Lib.General.LinearAlgebra.HermiteForm
+public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.LocalGL.Green.HallAlgebra
 public import New.UpperBound.ElementaryDivisors.InvariantAverage
 public import New.UpperBound.ElementaryDivisors.RootLemma
@@ -69,18 +71,54 @@ abbrev ParahoricCosets (W : Type) [CommRing W] [IsLocalRing W] (k r : ℕ) : Typ
 
 /-! ### Linear algebra and divisibility -/
 
+/-- Exact division for the matrix factorizations in the edge argument. -/
+structure EdgeFactorizationOps (O : Type*) [CommRing O] where
+  /-- Return the quotient of the numerator by the denominator when divisible. -/
+  quot : (a b : O) → b ∣ a → O
+  /-- The specified quotient multiplies back to the numerator. -/
+  mul_quot : ∀ a b : O, (h : b ∣ a) → b * quot a b h = a
+
+/-- A valuation subring of a field can divide via the ambient field.
+Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+def EdgeFactorizationOps.ofValuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
+    EdgeFactorizationOps O :=
+  { quot := fun a b hab ↦ ⟨(a : F) / b, by
+      rcases hab with ⟨q, rfl⟩
+      by_cases hb : (b : F) = 0
+      · simp [hb]
+      · simp [hb]⟩
+    mul_quot := fun a b hab ↦ Subtype.ext (by
+      rcases hab with ⟨q, rfl⟩
+      by_cases hb : (b : F) = 0 <;> simp [hb, mul_comm]) }
+
+open scoped Classical in
+/-- The same division operation gives the pair splits used by Hermite and Smith.
+Rewritten from `New.exists_mul_inv_eq_mul_diagonal`. -/
+noncomputable def EdgeFactorizationOps.split {O : Type*} [CommRing O] [IsDomain O]
+    [ValuationRing O] (ops : EdgeFactorizationOps O) : ValuationPairOps (⊤ : Subring O) :=
+  ValuationPairOps.ofValuationRing
+    (fun a b ↦ if hab : b ∣ a then ops.quot a b hab else 0)
+    (fun a b h ↦ by simpa [h] using ops.mul_quot a b h)
+
 /-- Elementary divisors of a matrix `J` over a valuation domain with at least as many rows as
 columns, as witnessed by an embedding `ι` of the column indices in the row indices: there are an
 invertible `P` and a matrix `Q` with a left inverse `R` such that column `i` of `J * P⁻¹` is `t i`
-times column `i` of `Q`. -/
+times column `i` of `Q`.
+Rewritten from `New.exists_mul_inv_eq_mul_diagonal`. -/
 lemma exists_mul_inv_eq_mul_diagonal {O I I' : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
-    [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I'] (ι : I ↪ I') (J : Matrix I' I O) :
+    [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I'] (ι : I ↪ I') (J : Matrix I' I O)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ (Q : Matrix I' I O) (R : Matrix I I' O) (P : GL I O) (t : I → O),
       R * Q = 1 ∧ J * P⁻¹.val = Q * diagonal t := by
   -- A Hermite form reduces `J` to a square matrix `D`, which has a Smith form.
-  obtain ⟨U, -, D, -, hJ : J = U.val.submatrix id ι * D, -⟩ := isValuationPair_top.hermite ι J
+  obtain ⟨U, -, D, -, hJ : J = U.val.submatrix id ι * D, -⟩ :=
+    match ops with
+    | some arithmetic => arithmetic.split.exists_hermite ι J
+    | none => isValuationPair_top.hermite ι J
   obtain ⟨K, -, P, -, t, rfl : D = K.val * diagonal t * P.val⟩ :=
-    isValuationPair_top.smith_normal_form D
+    match ops with
+    | some arithmetic => arithmetic.split.exists_smith D
+    | none => isValuationPair_top.smith_normal_form D
   have hU : U⁻¹.val.submatrix ι id * U.val.submatrix id ι = 1 := by
     rw [← submatrix_mul U⁻¹.val U.val ι id ι bijective_id, U.inv_mul, submatrix_one_embedding]
   refine ⟨U.val.submatrix id ι * K.val, K⁻¹.val * U⁻¹.val.submatrix ι id, P, t, ?_, ?_⟩
@@ -188,36 +226,65 @@ lemma depthScaling_eq_kroneckerPi (r : ℕ) :
       symPowMatrix n (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) :=
   T.diagonal_pow_depth T.sqrtPrime
 
+/-- Each scaled letter entry is divisible by the depth factor of its column.
+Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+lemma depthScalingLetter_dvd {r : ℕ} {u : GL (Fin k) W} (hu : u ∈ parahoric W (twoBlock k r))
+    (s : ZMod N) (i j : Fin k) : T.sqrtPrime ^ T.deepIndicator r (j, s) ∣
+      T.sqrtPrime ^ T.deepIndicator r (i, s) * T.letterMatrix s u i j := by
+  obtain hij | hij := le_or_gt (T.deepIndicator r (j, s)) (T.deepIndicator r (i, s))
+  · exact (pow_dvd_pow T.sqrtPrime hij).mul_right _
+  · -- The deep block is the second one for `s` even and the first one for `s` odd.
+    have h_even (hs : T.isEven s = true) : twoBlock k r i < twoBlock k r j := by
+      grind [deepIndicator, twoBlock]
+    have h_odd (hs : T.isEven s = false) : twoBlock k r j < twoBlock k r i := by
+      grind [deepIndicator, twoBlock]
+    have hp : T.sqrtPrime ^ 2 ∣ T.letterMatrix s u i j := by
+      rw [T.sqrtPrime_sq]
+      exact T.p_dvd_letterMatrix_of_mem_parahoric s hu i j h_even h_odd
+    exact ((pow_dvd_pow T.sqrtPrime (by grind [deepIndicator])).trans hp).mul_left _
+
+/-- Compute the depth adjustment by dividing in each letter before taking symmetric powers.
+Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+def depthScalingAdjustment {r : ℕ} {u : GL (Fin k) W} (arithmetic : EdgeFactorizationOps O)
+    (hu : u ∈ parahoric W (twoBlock k r)) : Matrix (Exponents N k n) (Exponents N k n) O :=
+  kroneckerPi fun s : ZMod N ↦ symPowMatrix n <| Matrix.of fun i j ↦
+    arithmetic.quot _ _ (T.depthScalingLetter_dvd hu s i j)
+
+/-- The adjustment describes the same action in depth-scaled coordinates.
+Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+lemma depthScalingAdjustment_spec {r : ℕ} {u : GL (Fin k) W} (arithmetic : EdgeFactorizationOps O)
+    (hu : u ∈ parahoric W (twoBlock k r)) :
+    T.depthScaling k n r * T.letterRep n u = T.depthScalingAdjustment arithmetic hu * T.depthScaling k n r := by
+  have h_letter (s : ZMod N) :
+      (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) * T.letterMatrix s u =
+        (Matrix.of fun i j ↦ arithmetic.quot _ _ (T.depthScalingLetter_dvd hu s i j)) *
+          diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s) := by
+    ext i j
+    rw [diagonal_mul, mul_diagonal, of_apply, mul_comm (arithmetic.quot _ _ _)]
+    exact (arithmetic.mul_quot _ _ (T.depthScalingLetter_dvd hu s i j)).symm
+  simp only [depthScalingAdjustment, depthScaling_eq_kroneckerPi, letterRep_apply,
+    ← kroneckerPi_mul, ← map_mul, h_letter]
+
 /-- The stabilizer of the edge preserves its halfway lattice, spanned by the monomials
 `w ^ (-depth β) z ^ β`. The diagonal matrix `Δ = T.depthScaling k n r` has entries `w ^ depth β`. If
 `u` lies in the parahoric subgroup for the blocks of sizes `r` and `k - r`, which stabilizes the
-edge, then `Δ ρ(u) = A Δ` for a matrix `A` over `O`. -/
+edge, then `Δ ρ(u) = A Δ` for a matrix `A` over `O`.
+Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
 lemma exists_depthScaling_mul_letterRep_eq {r : ℕ} {u : GL (Fin k) W}
-    (hu : u ∈ parahoric W (twoBlock k r)) :
+    (hu : u ∈ parahoric W (twoBlock k r))
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ A : Matrix (Exponents N k n) (Exponents N k n) O,
       T.depthScaling k n r * T.letterRep n u = A * T.depthScaling k n r := by
-  -- The entries in a shallow row and a deep column are divisible by `p = w ^ 2`.
-  have h_dvd (s : ZMod N) (i j : Fin k) : T.sqrtPrime ^ T.deepIndicator r (j, s) ∣
-      T.sqrtPrime ^ T.deepIndicator r (i, s) * T.letterMatrix s u i j := by
-    obtain hij | hij := le_or_gt (T.deepIndicator r (j, s)) (T.deepIndicator r (i, s))
-    · exact (pow_dvd_pow T.sqrtPrime hij).mul_right _
-    · -- The deep block is the second one for `s` even and the first one for `s` odd.
-      have h_even (hs : T.isEven s = true) : twoBlock k r i < twoBlock k r j := by
-        grind [deepIndicator, twoBlock]
-      have h_odd (hs : T.isEven s = false) : twoBlock k r j < twoBlock k r i := by
-        grind [deepIndicator, twoBlock]
-      have hp : T.sqrtPrime ^ 2 ∣ T.letterMatrix s u i j := by
-        rw [T.sqrtPrime_sq]
-        exact T.p_dvd_letterMatrix_of_mem_parahoric s hu i j h_even h_odd
-      exact ((pow_dvd_pow T.sqrtPrime (by grind [deepIndicator])).trans hp).mul_left _
-  -- The quotients form the integral matrix `A s` of the letter `s`.
-  choose A hA using fun s i j ↦ exists_eq_mul_left_of_dvd (h_dvd s i j)
-  have h_letter (s : ZMod N) :
-      (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) * T.letterMatrix s u =
-        of (A s) * diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s) :=
-    Matrix.ext fun i j ↦ by rw [diagonal_mul, mul_diagonal, hA, of_apply]
-  refine ⟨kroneckerPi fun s : ZMod N ↦ symPowMatrix n (of (A s)), ?_⟩
-  simp only [depthScaling_eq_kroneckerPi, letterRep_apply, ← kroneckerPi_mul, ← map_mul, h_letter]
+  cases ops with
+  | some arithmetic => exact ⟨T.depthScalingAdjustment arithmetic hu, T.depthScalingAdjustment_spec arithmetic hu⟩
+  | none =>
+    choose A hA using fun s i j ↦ exists_eq_mul_left_of_dvd (T.depthScalingLetter_dvd hu s i j)
+    have h_letter (s : ZMod N) :
+        (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) * T.letterMatrix s u =
+          of (A s) * diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s) :=
+      Matrix.ext fun i j ↦ by rw [diagonal_mul, mul_diagonal, hA, of_apply]
+    refine ⟨kroneckerPi fun s : ZMod N ↦ symPowMatrix n (of (A s)), ?_⟩
+    simp only [depthScaling_eq_kroneckerPi, letterRep_apply, ← kroneckerPi_mul, ← map_mul, h_letter]
 
 omit [NeZero N] in
 /-- If `g` lies in the Levi subgroup of the labelling `τ`, then the matrix of `g` on the letter `s`,
@@ -428,14 +495,15 @@ lemma dvd_depthScaling_mulVec_of_dvd_edgeRestriction {r : ℕ} {src : E → X} {
     (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))
     {z : O} {φ : X × Exponents N k n → O}
     (hz : ∀ x : E × Exponents N k n, z ∣ (T.edgeRestriction n r src g *ᵥ φ) x) (y : X)
-    (γ : GL (Fin k) W) (β : Exponents N k n) :
+    (γ : GL (Fin k) W) (β : Exponents N k n)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     z ∣ (T.depthScaling k n r *ᵥ T.letterRep n γ *ᵥ fun α : Exponents N k n ↦ φ (y, α)) β := by
   -- Write `γ = u * g e` with `u` parahoric and `src e = y`.
   obtain ⟨e, rfl, he⟩ : ∃ e : E, src e = y ∧ g e * γ⁻¹ ∈ parahoric W (twoBlock k r) := by
     simpa [QuotientGroup.eq] using h_surj (y, ↑γ⁻¹)
   have hu : γ * (g e)⁻¹ ∈ parahoric W (twoBlock k r) := by simpa using inv_mem he
   obtain ⟨A, hA : T.depthScaling k n r * T.letterRep n (γ * (g e)⁻¹) = A * T.depthScaling k n r⟩ :=
-    T.exists_depthScaling_mul_letterRep_eq hu
+    T.exists_depthScaling_mul_letterRep_eq hu ops
   have h_translate : T.depthScaling k n r * T.letterRep n γ =
       A * (T.depthScaling k n r * T.letterRep n (g e)) := by
     rw [← mul_assoc, ← hA, mul_assoc, ← map_mul, inv_mul_cancel_right]
@@ -453,14 +521,15 @@ edges (`allEdgesForms`): for some `m` and some `h` with `w ^ m • v = Δ h`, th
 divides all coefficients of `Δ ρ(γ) h` for every `γ ∈ GL_k(W)`. -/
 lemma apply_mem_allEdgesForms {r : ℕ} {src : E → X} {g : E → GL (Fin k) W}
     (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))
-    {ψ : E × Exponents N k n → O} (hψ : ψ ∈ T.originFunctions n r src g) (e : E) :
+    {ψ : E × Exponents N k n → O} (hψ : ψ ∈ T.originFunctions n r src g) (e : E)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     (fun β : Exponents N k n ↦ ψ (e, β)) ∈ T.allEdgesForms k n r := by
   obtain ⟨m, φ, hφ : T.sqrtPrime ^ m • ψ = T.edgeRestriction n r src g *ᵥ φ⟩ := hψ
   refine ⟨m, T.letterRep n (g e) *ᵥ fun α : Exponents N k n ↦ φ (src e, α), ?_, fun γ β ↦ ?_⟩
   · exact funext fun β ↦ by simp [← edgeRestriction_mulVec_apply, ← hφ]
   · rw [mulVec_mulVec _ (T.letterRep n γ), ← map_mul]
     exact T.dvd_depthScaling_mulVec_of_dvd_edgeRestriction h_surj (fun x ↦ by simp [← hφ])
-      (src e) (γ * g e) β
+      (src e) (γ * g e) β ops
 
 /-- If `z` divides `c` times every entry of one column of an invertible matrix, it divides `c`. -/
 lemma dvd_of_forall_dvd_mul_inv_apply {I : Type*} [Fintype I] [DecidableEq I] (P : GL I O)
@@ -484,11 +553,13 @@ are at most `x`. Then there are matrices `Q` and `R` with `R * Q = 1`, such that
 `originFunctions` for every `φ`. Moreover `Q * d = edgeRestriction` for a `d` whose determinant
 divides `w ^ l`. Here `l` is `|X|` times the sum over `1 ≤ δ ≤ x` of the dimensions of the spaces
 `deepForms`. These are the forms over the residue field of `O` all of whose translates have only
-monomials of depth at least `δ`. -/
+monomials of depth at least `δ`.
+Rewritten from `New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd`. -/
 lemma exists_originFunctions_factorization_det_dvd [Fintype E] [DecidableEq E] {r : ℕ} {src : E → X}
     {g : E → GL (Fin k) W} [IsDomain O] [ValuationRing O]
     (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))
-    {x : ℕ} (h_depth : ∀ β : Exponents N k n, T.depth k n r β ≤ x) :
+    {x : ℕ} (h_depth : ∀ β : Exponents N k n, T.depth k n r β ≤ x)
+    (ops : Option (EdgeFactorizationOps O) := none) :
     ∃ (Q : Matrix (E × Exponents N k n) (X × Exponents N k n) O)
       (R : Matrix (X × Exponents N k n) (E × Exponents N k n) O)
       (d : Matrix (X × Exponents N k n) (X × Exponents N k n) O),
@@ -503,13 +574,13 @@ lemma exists_originFunctions_factorization_det_dvd [Fintype E] [DecidableEq E] {
   let ι : X × Exponents N k n ↪ E × Exponents N k n :=
     .ofSurjective _ ((Prod.fst_surjective.comp h_surj).prodMap surjective_id)
   obtain ⟨Q, R, P, t, hRQ : R * Q = 1, hJP : J * P⁻¹.val = Q * diagonal t⟩ :=
-    exists_mul_inv_eq_mul_diagonal ι J
+    exists_mul_inv_eq_mul_diagonal ι J ops
   -- So `t i` divides the normalized coefficients of all translates of column `i` of `P⁻¹`.
   have ht_dvd (i : X × Exponents N k n) (y : X) (γ : GL (Fin k) W) (β : Exponents N k n) :
       t i ∣ T.sqrtPrime ^ T.depth k n r β * (T.letterRep n γ *ᵥ fun α ↦ P⁻¹.val (y, α) i) β := by
     rw [← depthScaling_mulVec_apply]
     refine T.dvd_depthScaling_mulVec_of_dvd_edgeRestriction (φ := P⁻¹.val.col i) h_surj
-      (fun e ↦ ?_) y γ β
+      (fun e ↦ ?_) y γ β ops
     change t i ∣ (J * P⁻¹.val) e i
     simp [hJP, -coe_units_inv]
   -- With `γ = 1`, it divides `w ^ x` times a column of an invertible matrix, hence `w ^ x`.
@@ -520,7 +591,13 @@ lemma exists_originFunctions_factorization_det_dvd [Fintype E] [DecidableEq E] {
     exact h_mul.trans (mul_dvd_mul_right (pow_dvd_pow T.sqrtPrime (h_depth β)) _)
   refine ⟨Q, R, diagonal t * P.val, fun φ ↦ ?_, hRQ, ?_, ?_⟩
   · -- With `w ^ x = t i * t' i`, the vector `w ^ x • Q φ` is a value of `J`.
-    choose t' ht' using (ht_pow : ∀ i : X × Exponents N k n, ∃ c : O, T.sqrtPrime ^ x = t i * c)
+    obtain ⟨t', ht'⟩ : ∃ t' : X × Exponents N k n → O, ∀ i, T.sqrtPrime ^ x = t i * t' i := by
+      cases ops with
+      | none =>
+        choose t' ht' using ht_pow
+        exact ⟨t', ht'⟩
+      | some arithmetic =>
+        exact ⟨fun i ↦ arithmetic.quot _ _ (ht_pow i), fun i ↦ (arithmetic.mul_quot _ _ (ht_pow i)).symm⟩
     have h_scalar : diagonal t *ᵥ diagonal t' *ᵥ φ = T.sqrtPrime ^ x • φ :=
       funext fun i ↦ by simp [mulVec_diagonal, ← mul_assoc, ← ht']
     exact ⟨x, P⁻¹.val *ᵥ diagonal t' *ᵥ φ,

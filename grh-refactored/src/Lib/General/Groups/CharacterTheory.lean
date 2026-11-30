@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Topology
 
 /-!
 # Characters of finite groups: averages, virtual characters and central projections

@@ -439,7 +439,9 @@ lemma exists_inner_triangleTransposedLift_eq {P : Parameters} (D : Data P) {i n 
   obtain ⟨h_turn_modulus, -, h_turn⟩ := D.leftPairSwapFactor_spec i n
   let Q : D.EdgePoly false (n + 1) n :=
     flipPoly (D.gridSigns false (i + 1) 0 n) (D.gridSigns false i 0 (n + 1)) (Φ.map conj)
-  obtain ⟨κ, hκ⟩ := hΦ'.petersson_lift_eq_mul_inner_modTransposedLift Q
+  obtain ⟨α, hα⟩ := hΦ'.exists_lift_eq_realConv Q
+  let κ := star (realConvPeterssonFactor (D.triangleKernel false (i + 1) n true) α)
+  have hκ := hΦ'.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv Q hα
   refine ⟨turn * fun _ ↦ conj κ, by simpa using h_turn_modulus.mul (.const (conj κ)),
     fun ϑ Ψ x y ↦ ?_⟩
   let u : Gf D.E (D.GridIndex false 0 n) := D.reversalScalar false ϑ n
@@ -491,7 +493,9 @@ lemma exists_inner_triangleReversedLift_eq {P : Parameters} (D : Data P) {i n : 
     flipPoly_map_conj_involutive (D.gridSigns false (i + 1) 0 n) (D.gridSigns false i 0 (n + 1)) Φ'
   let turn := D.leftPairSwapFactor i n
   obtain ⟨h_turn_modulus, h_turn_ne, h_turn⟩ := D.leftPairSwapFactor_spec i n
-  obtain ⟨κ, hκ⟩ := hΦ.petersson_lift_eq_mul_inner_modTransposedLift Q
+  obtain ⟨α, hα⟩ := hΦ.exists_lift_eq_realConv Q
+  let κ := star (realConvPeterssonFactor (D.triangleKernel false i (n + 1) true) α)
+  have hκ := hΦ.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv Q hα
   refine ⟨turn⁻¹ * fun _ ↦ κ, by simpa using h_turn_modulus.inv.mul (.const κ),
     fun ϑ Ψ x y ↦ ?_⟩
   let A : D.TriangleForm false i (n + 1) :=
@@ -705,9 +709,7 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
         ⟪v, x⟫ = ⟪D.triangleFirstLift z ϑ i y, D.triangleFirstLift z ϑ i x⟫ := by
       rw [← (D.triangleNegEquiv z (i + 1)).inner_map_map, hv]
       exact (h_adjoint i h ϑ (D.triangleNegEquiv z i x) _).symm
-    obtain ⟨C, h_lift⟩ := D.exists_hasSum_inner_triangleFirstLift z i h
-    obtain ⟨h_level, -⟩ := h_lift ϑ y
-    exact h_level v h_pair
+    exact (D.triangleFirstLiftRallis_spec z i h ϑ y).1 v h_pair
   -- the fields of `IsTriangle` in order: squares, adjointness, return to the base, injectivity
   refine ⟨d, ⟨fun i n h ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y hy ↦ ?_⟩, ?_⟩
   · obtain ⟨β, h_comm, -⟩ := h_square i n h

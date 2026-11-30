@@ -17,7 +17,7 @@ from deduction_layer import LOWER, UPPER  # noqa: E402
 from depgraph import base, Graph, md_table  # noqa: E402
 
 HEADS = {
-    "grh": [("⓪", "New.Parameters.exists_hasNormalForm", "準備：正規形（フロベニウス合同）"),
+    "grh": [("⓪", "New.Parameters.hasNormalForm_atRoot", "準備：正規形（フロベニウス合同）"),
             ("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "大きさ ≤ s_∞"),
             ("②", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "大きさ = s_∞（L 値）"),
             ("③", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の付値 ≥ s_fin"),

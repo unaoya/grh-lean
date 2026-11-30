@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplit
+public import Lib.Adelic.Adeles.AdelicPairSplit
 public import New.Spanning.Frames.StandardLevel
 public import New.Spanning.MainTerm.GlobalSieve
 
@@ -115,30 +115,56 @@ lemma eventually_mem_integralOff (a : 𝔸f E) :
     by_contra fun h_not ↦ hw (hT (h_fin.mem_toFinset.2 h_not))
   simpa [integralOff] using h_int
 
-/-- For a finite set `T₀` of nonzero elements of `E` there is a finite set `T` of places, stable
-under conjugation, off which the elements of `T₀` are units and the following are integral: the
-inverse of the modulus `M`, the lattice basis with its inverse, and the inverse of the natural
-number `S.N`. Here `ratIntegralOff T` is the ring of `T`-integers of `E`. -/
-theorem exists_places_integralOff (T₀ : Finset Eˣ) :
-    ∃ T : Finset (FinPlace E),
-      T.StarStable ∧
-      (∀ t ∈ T₀, t.val ∈ ratIntegralOff T ∧ t⁻¹.val ∈ ratIntegralOff T) ∧
-      Fact (S.ideleM⁻¹.val ∈ integralOff T) ∧
-      S.latticeBasis ∈ intGL 𝔰.BesselIndex (integralOff T) ∧
-      (S.N : E)⁻¹ ∈ ratIntegralOff T := by
+/-- The finite set of places at which an adele has a nonintegral component. -/
+noncomputable def nonIntegralPlaces (a : 𝔸f E) : Finset (FinPlace E) :=
+  (show {w : FinPlace E | a w ∉ LocInt w}.Finite from a.2).toFinset
+
+private lemma integralOff_of_nonIntegralPlaces_subset {a : 𝔸f E} {T : Finset (FinPlace E)}
+    (h : nonIntegralPlaces a ⊆ T) : a ∈ integralOff T := by
+  have h_int (w : FinPlace E) (hw : w ∉ T) : a w ∈ LocInt w :=
+    by_contra fun hn ↦ hw (h (by simpa [nonIntegralPlaces] using hn))
+  simpa [integralOff] using h_int
+
+open scoped Classical in
+/-- The union of the denominator places of the entries, the basis and its inverse, and the level
+and prime inverses, together with their conjugates.
+Rewritten from `New.Filling.exists_places_integralOff`. -/
+noncomputable def integralOffPlaces (T₀ : Finset Eˣ) : Finset (FinPlace E) :=
+  let A := T₀.biUnion fun t ↦ nonIntegralPlaces (t.val : 𝔸f E) ∪ nonIntegralPlaces (t⁻¹.val : 𝔸f E)
+  let B := (Finset.univ : Finset (𝔰.BesselIndex × 𝔰.BesselIndex)).biUnion
+    fun (i, j) ↦ nonIntegralPlaces (S.latticeBasis i j) ∪ nonIntegralPlaces (S.latticeBasis⁻¹ i j)
+  let T := A ∪ B ∪ nonIntegralPlaces S.ideleM⁻¹.val ∪ nonIntegralPlaces (((S.N : E)⁻¹ : E) : 𝔸f E)
+  T ∪ T.image star
+
+/-- The chosen set is conjugation-stable, and all the inputs are integral away from it. -/
+theorem integralOffPlaces_spec (T₀ : Finset Eˣ) :
+    let T := S.integralOffPlaces T₀
+    T.StarStable ∧
+    (∀ t ∈ T₀, t.val ∈ ratIntegralOff T ∧ t⁻¹.val ∈ ratIntegralOff T) ∧
+    Fact (S.ideleM⁻¹.val ∈ integralOff T) ∧
+    S.latticeBasis ∈ intGL 𝔰.BesselIndex (integralOff T) ∧
+    (S.N : E)⁻¹ ∈ ratIntegralOff T := by
   classical
-  -- Every `T` lies in the stable set `T ∪ star T`.
-  have h_star : ∃ᶠ T : Finset (FinPlace E) in .atTop, T.StarStable := by
-    refine frequently_atTop.2 fun T ↦ ⟨T ∪ T.image star, Finset.subset_union_left, ⟨?_⟩⟩
-    intro w hw
+  have h_conj : (S.integralOffPlaces T₀).StarStable := by
+    unfold integralOffPlaces
+    refine ⟨fun w hw ↦ ?_⟩
     rcases Finset.mem_union.1 hw with hw | hw
     · exact Finset.mem_union_right _ (Finset.mem_image_of_mem star hw)
     · obtain ⟨v, hv, rfl⟩ := Finset.mem_image.1 hw
       rw [star_star]
       exact Finset.mem_union_left _ hv
-  -- The other conditions ask finitely many adeles to be integral off `T`.
-  refine (h_star.and_eventually ?_).exists
-  simp [mem_intGL, eventually_mem_integralOff, fact_iff, -eventually_atTop, -Sum.forall]
+  refine ⟨h_conj, fun t ht ↦ ⟨?_, ?_⟩, ⟨?_⟩, mem_intGL.2 ⟨fun i j ↦ ?_, fun i j ↦ ?_⟩, ?_⟩
+  all_goals apply integralOff_of_nonIntegralPlaces_subset; intro w hw
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_union_left _ (Finset.mem_biUnion.2 ⟨t, ht, Finset.mem_union_left _ hw⟩))))
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_union_left _ (Finset.mem_biUnion.2 ⟨t, ht, Finset.mem_union_right _ hw⟩))))
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ hw))
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨(i, j), Finset.mem_univ _, Finset.mem_union_left _ hw⟩))))
+  · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨(i, j), Finset.mem_univ _, Finset.mem_union_right _ hw⟩))))
+  · exact Finset.mem_union_left _ (Finset.mem_union_right _ hw)
 
 end
 
@@ -433,15 +459,18 @@ open Valued Finset in
 additive character is `S.charOnPlaces T`. This is `x ↦ ψ_f(-x / ϖ)` read at `T` through extension by
 zero, where `ψ_f = ψf E` is the standard character of the finite adeles and `ϖ = S.deltaE` is the
 generator of the different of `E` in the data `S`.
-Rewritten using `normalizedSkewHaarMeasure`, `normalizedSkewHaarMeasure_spec`, `integralIndicator_plancherel`. -/
-theorem exists_integralPlace : ∃ P : IntegralPlace (LocProd T), P.ψ = S.charOnPlaces T := by
-  obtain ⟨i, hi, τ, hτ, h_sq, h_skew, h_tr⟩ :
-      ∃ i ∈ O, ∃ τ ∈ O, -i * i = 1 ∧ star i = -i ∧ τ + star τ = 1 :=
-    IsAdelic.exists_skew_unit (A := LocProd T)
+Rewritten from `New.Filling.exists_integralPlace`. -/
+@[instance_reducible]
+noncomputable def integralPlaceOfSkewTrace {i τ : LocProd T} (hi : i ∈ O) (hτ : τ ∈ O)
+    (h_sq : -i * i = 1) (h_skew : star i = -i) (h_tr : τ + star τ = 1) :
+    IntegralPlace (LocProd T) :=
   let ν := normalizedSkewHaarMeasure T
-  obtain ⟨_, hν, h_split⟩ := normalizedSkewHaarMeasure_spec hi hτ h_sq h_skew h_tr
-  let : TraceOne (LocProd T) := TraceOne.mk τ h_tr
-  have h_dual (a : LocProd T) : (∀ r ∈ O, S.charOnPlaces T (r * a) = 1) ↔ a ∈ O :=
+  let h_measure := normalizedSkewHaarMeasure_spec hi hτ h_sq h_skew h_tr
+  letI : ν.IsAddHaarMeasure := h_measure.1
+  let hν := h_measure.2.1
+  let h_split := h_measure.2.2
+  letI : TraceOne (LocProd T) := TraceOne.mk τ h_tr
+  let h_dual (a : LocProd T) : (∀ r ∈ O, S.charOnPlaces T (r * a) = 1) ↔ a ∈ O :=
     forall_charOnPlaces_mul_eq_one_iff a
   -- The modulus is the inverse of the index, that is `∏ w, ‖x w‖` for a unit `x`.
   let modulus : LocProd T →* ℝ≥0∞ :=
@@ -450,14 +479,14 @@ theorem exists_integralPlace : ∃ P : IntegralPlace (LocProd T), P.ψ = S.charO
       map_mul' x y := by
         rw [map_mul]
         simp [ENNReal.mul_inv, genIndex_eq_inv_prod_norm, prod_nonneg] }
-  have h_det (n : Type) [Fintype n] [DecidableEq n] (M : Matrix n n (LocProd T))
+  let h_det (n : Type) [Fintype n] [DecidableEq n] (M : Matrix n n (LocProd T))
       (hM : IsUnit M.det) :
       volume.map (M *ᵥ ·) = (modulus M.det)⁻¹ • volume := by
     refine (map_smul_eq_inv_distribHaarChar_smul (GeneralLinearGroup.mk'' M hM)).trans ?_
     simp [modulus, inv_distribHaarChar_GL_eq_genIndex_det_of_ops isOpen_O isCompact_O
       (ValuationPairOps.locProd T)]
   -- A locally integrable majorant of `modulus⁻¹ᐟ²`, as a product over the places.
-  have h_le (u : (LocProd T)ˣ) : (modulus u)⁻¹ ≤ ‖∏ w : T, (1 + √(‖u.val w‖⁻¹ - 1))‖ₑ ^ 2 :=
+  let h_le (u : (LocProd T)ˣ) : (modulus u)⁻¹ ≤ ‖∏ w : T, (1 + √(‖u.val w‖⁻¹ - 1))‖ₑ ^ 2 :=
     (inv_inv _).trans_le (ofReal_genIndex_le_enorm_prod_sq u.val)
   let P₀ : Floors.Place (LocProd T) :=
     { skewUnit := .mkOfMulEqOne _ _ h_sq
@@ -479,15 +508,30 @@ theorem exists_integralPlace : ∃ P : IntegralPlace (LocProd T), P.ψ = S.charO
       exists_locallyIntegrable_bound := ⟨_, locallyIntegrable_prod_one_add_sqrt, h_le⟩
       norm_psi := by simp [charOnPlaces]
       exists_plancherel_kernel := ⟨_, integralIndicator_plancherel h_dual⟩ }
-  exact ⟨{
-      toPlace := P₀
-      element_mem := hτ
-      skewUnit_mem := neg_mem hi
-      skewUnit_inv_mem := hi
-      kernelBound_eq_one := rfl
-      skewMeasure_setOf_mem := hν
-      self_dual := h_dual
-      modulus_eq_inv_genIndex := fun _ ↦ rfl }, rfl⟩
+  { toPlace := P₀
+    element_mem := hτ
+    skewUnit_mem := neg_mem hi
+    skewUnit_inv_mem := hi
+    kernelBound_eq_one := rfl
+    skewMeasure_setOf_mem := hν
+    self_dual := h_dual
+    modulus_eq_inv_genIndex := fun _ ↦ rfl }
+
+variable (S) in
+/-- The additive character in the chosen product place is the restricted adelic character. -/
+lemma integralPlaceOfSkewTrace_psi {i τ : LocProd T}
+    (hi : i ∈ O) (hτ : τ ∈ O) (h_sq : -i * i = 1) (h_skew : star i = -i) (h_tr : τ + star τ = 1) :
+    (S.integralPlaceOfSkewTrace T hi hτ h_sq h_skew h_tr).ψ = S.charOnPlaces T := rfl
+
+variable (S T) in
+/-- Existence of an integral place follows from the skew unit and trace-one element. -/
+theorem exists_integralPlace :
+    ∃ P : IntegralPlace (LocProd T), P.ψ = S.charOnPlaces T := by
+  obtain ⟨i, hi, τ, hτ, h_sq, h_skew, h_tr⟩ :
+      ∃ i ∈ O, ∃ τ ∈ O, -i * i = 1 ∧ star i = -i ∧ τ + star τ = 1 :=
+    IsAdelic.exists_skew_unit (A := LocProd T)
+  exact ⟨S.integralPlaceOfSkewTrace T hi hτ h_sq h_skew h_tr,
+    S.integralPlaceOfSkewTrace_psi hi hτ h_sq h_skew h_tr⟩
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
@@ -564,6 +608,77 @@ lemma charOnPlaces_add_star (x : LocProd T) : S.charOnPlaces T (x + star x) = 1 
 
 end
 
+omit [WeilData E] in
+lemma fillingPlaceCard (S : Filling E 𝔰) :
+    𝔰.k = Fintype.card (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) + 2 * (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) + 1 := by
+  have h := S.thousand_mul_le_k
+  simp only [Fintype.card_fin]
+  omega
+
+variable (S T) in
+/-- The hyperbolic basis at the finite places, using the restriction of the adelic norm-minus-one
+unit. -/
+noncomputable def fillingPlaceBasis [P : IntegralPlace (LocProd T)] :
+    HyperbolicBasis (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
+      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) :=
+  let c := evalPlaces T (Weil.normNegOne (E := E)).val.val
+  let h_norm : star c * c = -1 := by
+    dsimp only [c]
+    rw [star_evalPlaces, ← map_mul, star_normNegOne_mul_self, map_neg, map_one]
+  IntegralPlace.latticeHyperbolicBasis (P := P) (N := (S.N : LocProd T))
+    (by simp) (by simp) h_norm (fillingPlaceCard S)
+
+variable (S T) in
+lemma fillingPlaceBasis_spec [P : IntegralPlace (LocProd T)] :
+    IsIntMatrix P.integers (S.fillingPlaceBasis T).basisMatrix ∧
+      (S.fillingPlaceBasis T).basisMatrix (Sum.inr ()) = Pi.single (Sum.inl 1) 1 := by
+  let c := evalPlaces T (Weil.normNegOne (E := E)).val.val
+  have hc : c ∈ O := ((mem_Ô_iff T).1 (Weil.normNegOne (E := E)).val.prop).1
+  have h_norm : star c * c = -1 := by
+    dsimp only [c]
+    rw [star_evalPlaces, ← map_mul, star_normNegOne_mul_self, map_neg, map_one]
+  exact IntegralPlace.latticeHyperbolicBasis_spec (P := P) (N := (S.N : LocProd T))
+    (by simp) (by simp) hc h_norm (fillingPlaceCard S)
+
+variable (S T) in
+open Valued Finset in
+/-- The filling datum at a specified product place.
+Rewritten from `New.Filling.exists_isFillingData`. -/
+noncomputable def fillingPlaceData [P : IntegralPlace (LocProd T)] :
+    PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
+      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) :=
+  IntegralPlace.latticePlaceData (P := P) (g := S.ideleM.map (evalPlaces T))
+    (by simp) (by simp [ideleM_val, -Nat.cast_mul])
+    (S.fillingPlaceBasis T) (S.fillingPlaceBasis_spec T).1 (S.fillingPlaceBasis_spec T).2
+
+variable (S T) in
+open Valued Finset in
+lemma fillingPlaceData_spec [P : IntegralPlace (LocProd T)] (hψ : P.ψ = S.charOnPlaces T) :
+    S.IsFillingData T (S.fillingPlaceData T) := by
+  let F := S.fillingPlaceData T
+  let g : (LocProd T)ˣ := S.ideleM.map (evalPlaces T)
+  have hN : (S.N : LocProd T) ∈ P.integers ∧ star (S.N : LocProd T) = S.N := by simp
+  have hg_int : g.val ∈ P.integers ∧ star g.val = g := by
+    simp [g, ideleM_val, -Nat.cast_mul]
+  have h_data := IntegralPlace.latticePlaceData_spec (P := P) (g := g) hN hg_int
+    (S.fillingPlaceBasis T) (S.fillingPlaceBasis_spec T).1 (S.fillingPlaceBasis_spec T).2
+  obtain ⟨hF, hg⟩ : P.IsLatticeData F ∧ F.levelUnit = g := by
+    unfold F fillingPlaceData
+    exact h_data
+  -- The zeta value at `T` is at most the global one.
+  have h_zeta : idealZeta P.integers (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 4) ^ 𝔰.n ≤ .ofReal (1 + 2⁻¹ ^ 𝔰.n) := by
+    grw [idealZeta_locProd_le, idealZeta_intAdeles_pow_le _ S.mul_finrank_le_pow]
+  have : P.IsLargeLatticeData F := by
+    refine ⟨hF, ⟨h_zeta, ?_⟩, hψ ▸ charOnPlaces_add_star, ?_⟩
+    · have h_k : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
+      change 𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 4 < 9 * (𝔰.ϱ + 1) ∧
+        53 * (𝔰.ϱ + 1) ≤ Fintype.card (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
+      simp only [Fintype.card_fin]
+      constructor <;> omega
+    · unfold PlaceData.unimodularMeasure
+      exact ⟨{ toIsMulLeftInvariant := S.isMulLeftInvariant_haar_inv T }, inferInstance⟩
+  exact { psi_eq := hψ, levelUnit_eq := hg }
+
 variable (T) in
 open Valued Finset in
 /-- Let `ϱ = 𝔰.ϱ` be the number of hyperbolic planes, `k = 𝔰.k` the dimension of the definite
@@ -577,25 +692,6 @@ theorem exists_isFillingData :
         (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5),
       S.IsFillingData T F := by
   obtain ⟨P, hψ⟩ := S.exists_integralPlace T
-  -- The lower bound on `𝔰.k` makes the subtraction of natural numbers exact.
-  have h_k : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
-  have h_card : 𝔰.k =
-      Fintype.card (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) + 2 * (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) + 1 := by
-    simp only [Fintype.card_fin]
-    omega
-  obtain ⟨F, hF, hg⟩ :
-      ∃ F : PlaceData _ (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5),
-        P.IsLatticeData F ∧ F.levelUnit = S.ideleM.map (evalPlaces T) :=
-    P.exists_isLatticeData (by simp) (by simp [ideleM_val, -Nat.cast_mul]) h_card
-  -- The zeta value at `T` is at most the global one.
-  have h_zeta : idealZeta P.integers (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 4) ^ 𝔰.n ≤ .ofReal (1 + 2⁻¹ ^ 𝔰.n) := by
-    grw [idealZeta_locProd_le, idealZeta_intAdeles_pow_le _ S.mul_finrank_le_pow]
-  have : P.IsLargeLatticeData F := by
-    refine ⟨hF, ⟨h_zeta, ?_⟩, hψ ▸ charOnPlaces_add_star, ?_⟩
-    · simp
-      lia
-    · unfold PlaceData.unimodularMeasure
-      exact ⟨{ toIsMulLeftInvariant := S.isMulLeftInvariant_haar_inv T }, inferInstance⟩
-  exact ⟨P, F, { psi_eq := hψ, levelUnit_eq := hg }⟩
+  exact ⟨P, S.fillingPlaceData T, S.fillingPlaceData_spec T hψ⟩
 
 end New.Filling

@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Hecke.HeckePolynomialCoefficients
 public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
 public import Lib.GaloisRep.TaylorWiles
 public import Lib.LocalGL.SphericalChainLemma
@@ -20,7 +21,7 @@ through the polynomial `p(Ũ)` in a normalised Hecke operator.
 ## Main definitions and results
 
 * `New.Patching.BaseLevel.charpoly_coeff_mem_heckeAlgebra`,
-  `New.Patching.BaseLevel.exists_indicator_isCongruent`: the coefficients of characteristic
+  `New.Patching.BaseLevel.congruenceIndicator_spec`: the coefficients of characteristic
   polynomials, and the indicator function of the systems congruent to a given one, lie in the Hecke
   algebra.
 * `New.Patching.BaseLevel.traceElement`, `New.Patching.BaseLevel.tiedIdeal`: traces as members of
@@ -337,19 +338,20 @@ modulo the maximal ideal at every element of the Galois group. -/
 def IsCongruent (x x' : Isotypic V κ) : Prop :=
   ∀ (g : Gal(Ω/E)) (i : ℕ), ‖(N x g).1.charpoly.coeff i - (N x' g).1.charpoly.coeff i‖ < 1
 
+open scoped Classical in
+/-- The function taking value one exactly on the systems congruent to the reference system.
+Rewritten from `New.Patching.BaseLevel.exists_indicator_isCongruent`. -/
+noncomputable def congruenceIndicator (π : Isotypic V κ) (x : D.Eigensystem L) : PadicAlgCl ℓ :=
+  if IsCongruent N x π then 1 else 0
+
 open Finset in
 omit [DecidableEq J] in
-/-- If `N` is the twist of the Galois representations by `a` (`IsGalRepTwist`) and the
-characteristic polynomials of `N x` are integral for all systems `x` of level `L`, then the
-indicator function of the systems congruent to `π` lies in the Hecke algebra. A case of the
-decomposition of a finite algebra over a henselian local ring as a product of local rings (Stacks,
-Tag 04GG), in which the idempotent of one congruence class is written down. -/
-lemma exists_indicator_isCongruent (hN : IsGalRepTwist N a)
+/-- The indicator of a congruence class belongs to the integral Hecke algebra.
+Rewritten from `New.Patching.BaseLevel.exists_indicator_isCongruent`. -/
+lemma congruenceIndicator_spec (hN : IsGalRepTwist N a)
     (h_int : ∀ (x : D.Eigensystem L) (g : Gal(Ω/E)) (i : ℕ), ‖(N x g).val.charpoly.coeff i‖ ≤ 1)
     (π : Isotypic V κ) :
-    ∃ A : D.heckeAlgebra L,
-      (∀ x : D.Eigensystem L, IsCongruent N x π → A.val x = 1) ∧
-      ∀ x : D.Eigensystem L, ¬IsCongruent N x π → A.val x = 0 := by
+    congruenceIndicator (N := N) π ∈ D.heckeAlgebra L := by
   -- For each `x'` not congruent to `π` choose a coefficient with incongruent values at `x'` and
   -- `π`, and subtract it from its value at `x'`. The product `sepProd` of these differences
   -- vanishes at all `x'` and has norm at least `1` at each congruent `x`. The indicator is
@@ -383,9 +385,14 @@ lemma exists_indicator_isCongruent (hN : IsGalRepTwist N a)
       A.1 x = 1 - ∏ y : Cong, (1 - (sepProd.1 y.1)⁻¹ * sepProd.1 x) := by
     simp [A, inv]
     rfl
-  refine ⟨A, fun x hx ↦ ?_, fun x hx ↦ by simp [A_apply, h_zero x hx]⟩
-  rw [A_apply, prod_eq_zero (mem_univ (⟨x, hx⟩ : Cong))
-    (by simp [norm_pos_iff.1 (one_pos.trans_le (h_unit x hx))]), sub_zero]
+  suffices h : congruenceIndicator (N := N) π = A.val by
+    rw [h]
+    exact A.property
+  funext x
+  by_cases hx : IsCongruent N x π
+  · rw [congruenceIndicator, ite_eq_left hx, A_apply, prod_eq_zero (mem_univ (⟨x, hx⟩ : Cong))
+      (by simp [norm_pos_iff.1 (one_pos.trans_le (h_unit x hx))]), sub_zero]
+  · simp [congruenceIndicator, hx, A_apply, h_zero x hx]
 
 /-- The trace `tr[P(h) g]`, the function `x ↦ tr (P(N x h) N x g)` on systems of level `L`, as a
 member of the Hecke algebra. Here `N x` is the twist of `x.galRep` by the character `a`. -/

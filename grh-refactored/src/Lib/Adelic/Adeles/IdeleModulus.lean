@@ -3,7 +3,8 @@ module
 public import Lib.ClassField.Places.Ideles
 public import Lib.Adelic.Unitary.MatrixConstructions
 public import Lib.Adelic.Adeles.IdeleMaps
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.LocalIdeleComponents
 
 /-!
 # The module of an idele, Haar measure scaling and the norm map on finite adeles

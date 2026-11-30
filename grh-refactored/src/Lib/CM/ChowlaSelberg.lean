@@ -219,7 +219,10 @@ lemma eulerProd_one_eq_zeta_mul {s : ℝ} (hs : 1 < s) :
   obtain ⟨w, hw⟩ := FinPlace.exists_natCast_mem (QuadField d) p
   -- The primes above `p` are `w` and `J` (`h_above`); either `w = J` has norm `p ^ 2`, or both have
   -- norm `p` and `(p) = w * J` (`h_split`).
-  obtain ⟨J, h_above, h_split⟩ := prime_inert_or_eq_mul w hw
+  let J := cofactorPlace w hw
+  obtain ⟨h_above, h_split⟩ := cofactorPlace_spec w hw
+  change ∀ u : FinPlace (QuadField d), (p : 𝓞 (QuadField d)) ∈ u.asIdeal ↔
+    u = w ∨ u = J at h_above
   have h_factor : (1 - (p : ℂ) ^ (-s : ℂ))⁻¹ * (1 - chiK d p * (p : ℂ) ^ (-s : ℂ))⁻¹ =
       (∏ v ∈ {w, J}, (1 - (v.q : ℂ) ^ (-s : ℂ)))⁻¹ :=
     eulerFactor_mul_eq_prod_inv hw h_split s
@@ -329,8 +332,10 @@ lemma CMLattice.exists_finAdele_taylorVia_twistedTranslate_theta (C : CMLattice 
   refine ⟨β, fun x ↦ ?_⟩
   -- Some `m ≠ 0` makes `m x` integral; take `U` so small that its points in `K` are congruent
   -- modulo `2 m e`.
-  obtain ⟨m, hm_ne, hm⟩ : ∃ m : ℕ, m ≠ 0 ∧ IsIntegral ℤ ((m : QuadField d) * x) := by
-    simpa [← algebraMap_mem_Ô] using exists_forall_mul_mem_Ô ![ι x]
+  let m := minimumCommonDenominator ![ι x]
+  obtain ⟨hm_ne, hm_all⟩ := minimumCommonDenominator_spec ![ι x]
+  have hm : IsIntegral ℤ ((m : QuadField d) * x) := by
+    simpa [← algebraMap_mem_Ô] using hm_all 0
   let U := integralMultipleNeighborhood (β * ι x) (2 * m * e)
   obtain ⟨hU, hU_int⟩ := integralMultipleNeighborhood_spec (β * ι x)
     (show 2 * m * e ≠ 0 by positivity)

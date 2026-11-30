@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.TraceFormula.FibreIntegral
 public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.General.LinearAlgebra.SmithAlgorithm
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 
 /-!
 # Coprime factors

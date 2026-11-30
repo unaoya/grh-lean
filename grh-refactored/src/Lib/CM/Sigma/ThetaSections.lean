@@ -2,7 +2,7 @@ module
 
 public import Lib.CM.Sigma.Basic
 public import Lib.General.Analysis.MeanValueAndTaylor
-public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.Places.SUnitsAndClassNumber
 
 /-!
 # Theta functions of a CM elliptic curve: Weierstrass equation and spanning monomials

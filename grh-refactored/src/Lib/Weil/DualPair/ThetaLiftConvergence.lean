@@ -17,7 +17,7 @@ other, and the adjoint of the lift for the Petersson products is the descent.
 
 ## Main definitions and results
 
-* `New.ThetaKernel.moderate_growth`: the kernel grows at most like a power of the heights
+* `New.ThetaKernel.moderate_growth_spec`: the kernel grows at most like a power of the heights
   `New.Space.height`.
 * `New.ThetaKernel.integrable_theta_mul`, `New.ThetaKernel.liftBilin`,
   `New.ThetaKernel.liftFunctional_apply`: for `y` of rapid decay (`New.Space.rapidFunctions`) the lift
@@ -347,34 +347,50 @@ lemma isAutomorphic (L : OpenSubgroup (Gf E n)) (hL_fix : ∀ k ∈ L, K.ω ((1,
   nth_rw 2 [← hL_fix k hk]
   simp [rep_apply_apply]
 
-/-- Moderate growth of theta kernels: for a kernel (ω, θ) for S, T there are C and A with
-|θ(ω(g, h)φ)| ≤ C‖φ‖(ht(g) ht(h))^A for all g, h and all data φ. -/
-lemma moderate_growth :
-    ∃ (C : ℝ) (A : ℕ), ∀ (g : G E s) (h : G E t) (φ : X),
-      ‖K.θ (K.ω (g, h) φ)‖ ≤ C * ‖φ‖ * (S.height g * T.height h) ^ A := by
-  -- Reduce each variable separately, with one exponent `A` for both: the kernel does not change
-  -- under left multiplication by a rational pair `(γ, δ)`, and `K.ω (γ * g, δ * h)` is the product
-  -- of `K.ω (γ * g, 1)` and `K.ω (1, δ * h)`, each bounded by
-  -- `eventually_exists_norm_omega_le_mul_height_pow`.
-  obtain ⟨A, h_left, h_right⟩ : ∃ A : ℕ,
-      (∀ g : G E s, ∃ γ ∈ S.Γ, ‖K.swap.ω (1, γ * g)‖ ≤ 2 ^ A * S.height g ^ A) ∧
-      ∀ h : G E t, ∃ δ ∈ T.Γ, ‖K.ω (1, δ * h)‖ ≤ 2 ^ A * T.height h ^ A :=
+/-- The exponents that control both sides of the Weil action after rational translation.
+Rewritten from `New.ThetaKernel.moderate_growth`. -/
+def IsGrowthExponent (A : ℕ) : Prop :=
+  (∀ g : G E s, ∃ γ ∈ S.Γ, ‖K.swap.ω (1, γ * g)‖ ≤ 2 ^ A * S.height g ^ A) ∧
+    ∀ h : G E t, ∃ δ ∈ T.Γ, ‖K.ω (1, δ * h)‖ ≤ 2 ^ A * T.height h ^ A
+
+/-- The least exponent for the two rationally translated actions.
+Rewritten from `New.ThetaKernel.moderate_growth`. -/
+noncomputable def growthExponent : ℕ :=
+  sInf {A | K.IsGrowthExponent A}
+
+/-- The norm of the theta functional times the two height constants.
+Rewritten from `New.ThetaKernel.moderate_growth`. -/
+noncomputable def growthBound : ℝ :=
+  ‖K.θ‖ * 2 ^ K.growthExponent * 2 ^ K.growthExponent
+
+/-- Rational reduction gives the bound at the least common growth exponent.
+Rewritten from `New.ThetaKernel.moderate_growth`. -/
+lemma growthExponent_spec : K.IsGrowthExponent K.growthExponent :=
+  Nat.sInf_mem (s := {A | K.IsGrowthExponent A})
     ((K.swap.eventually_exists_norm_omega_le_mul_height_pow 1).and
       (K.eventually_exists_norm_omega_le_mul_height_pow 1)).exists
-  refine ⟨‖K.θ‖ * 2 ^ A * 2 ^ A, A, fun g h φ ↦ ?_⟩
+
+/-- The kernel is bounded by its growth constant times the datum norm and the height power.
+Rewritten from `New.ThetaKernel.moderate_growth`. -/
+lemma moderate_growth_spec (g : G E s) (h : G E t) (φ : X) :
+    ‖K.θ (K.ω (g, h) φ)‖ ≤ K.growthBound * ‖φ‖ * (S.height g * T.height h) ^ K.growthExponent := by
+  let A := K.growthExponent
+  obtain ⟨h_left, h_right⟩ := K.growthExponent_spec
   obtain ⟨γ, hγ, hγ_le⟩ := h_left g
   obtain ⟨δ, hδ, hδ_le⟩ := h_right h
   calc _ = ‖K.θ ((K.swap.ω (1, γ * g) * K.ω (1, δ * h)) φ)‖ := by
         simp [K.rat_mul hγ hδ, rep_apply_apply]
     _ ≤ ‖K.θ‖ * (2 ^ A * S.height g ^ A * (2 ^ A * T.height h ^ A) * ‖φ‖) := by
         grw [K.θ.le_opNorm, ContinuousLinearMap.le_opNorm, norm_mul_le_of_le hγ_le hδ_le]
-    _ = _ := by ring
+    _ = _ := by unfold growthBound; ring
 
 /-- For fixed `h` and `φ`, the kernel `g ↦ θ (ω (g, h) φ)` has moderate growth on the group of
 `S`: it is at most a constant times a power of the height. -/
 lemma isModerate (φ : X) (h : G E t) : S.IsModerate fun g : G E s ↦ K.θ (K.ω (g, h) φ) := by
-  obtain ⟨C, A, h_growth⟩ := K.swap.moderate_growth
-  exact ⟨C * ‖φ‖ * T.height h ^ A, A, fun g ↦ by simpa [mul_pow, ← mul_assoc] using h_growth h g φ⟩
+  let A := K.swap.growthExponent
+  let C := K.swap.growthBound
+  exact ⟨C * ‖φ‖ * T.height h ^ A, A, fun g ↦ by
+    simpa [mul_pow, ← mul_assoc] using K.swap.moderate_growth_spec h g φ⟩
 
 section
 
@@ -416,7 +432,11 @@ lemma exists_norm_theta_mul_le (hy : y ∈ S.rapidFunctions) :
     ∃ (C : ℝ) (A : ℕ), ∀ (φ : X) (g : G E s) (h : G E t),
       ‖K.θ (K.ω (g, h) φ) * y g‖ ≤ T.height h ^ A * |C| * ‖φ‖ := by
   -- The kernel grows like a power `A` of both heights; the decay of `y` absorbs the height of `g`.
-  obtain ⟨C, A, h_growth⟩ := K.moderate_growth
+  let C := K.growthBound
+  let A := K.growthExponent
+  have h_growth (g : G E s) (h : G E t) (φ : X) :
+    ‖K.θ (K.ω (g, h) φ)‖ ≤ C * ‖φ‖ * (S.height g * T.height h) ^ A :=
+    K.moderate_growth_spec g h φ
   obtain ⟨-, hy_rapid⟩ : S.IsAutomorphic y ∧ S.IsRapid y := hy
   obtain ⟨D, h_decay⟩ : ∃ D : ℝ, ∀ g : G E s, ‖y g‖ * S.height g ^ A ≤ D := hy_rapid A
   refine ⟨|C| * D, A, fun φ g h ↦ ?_⟩

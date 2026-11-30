@@ -319,6 +319,43 @@ lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x 
   · have h_small : v (l a).val < 1 := by simpa [l, div_lt_one₀ h_pos] using h_lt h_not a ha
     rw [← residueOrZero_coe, residueOrZero_eq_zero.2 h_small.ne]
 
+/-- The first column of greatest valuation in the supplied order.
+Rewritten from `exists_isAnnihilatingRow_of_det_eq_zero` and
+`exists_isAnnihilatingRow_of_one_le`. -/
+noncomputable def maximalValuationColumn (order : List r) (f : r → LocField w) (b₀ : r) : r :=
+  (order.argmax fun b ↦ v (f b)).getD b₀
+
+omit [Fintype r] [DecidableEq r] in
+/-- With every column in the list, the selected column bounds all valuations.
+Rewritten from `exists_isAnnihilatingRow_of_det_eq_zero` and
+`exists_isAnnihilatingRow_of_one_le`. -/
+lemma maximalValuationColumn_spec (order : List r) (horder : ∀ b : r, b ∈ order)
+    (f : r → LocField w) (b₀ c : r) :
+    v (f c) ≤ v (f (maximalValuationColumn order f b₀)) := by
+  unfold maximalValuationColumn
+  cases h : order.argmax (fun b ↦ v (f b)) with
+  | none =>
+      have h_empty := List.argmax_eq_none.1 h
+      have h_mem := horder b₀
+      simp [h_empty] at h_mem
+  | some b =>
+      exact List.le_of_mem_argmax (f := fun b : r ↦ v (f b)) (horder c) (by simp [h])
+
+/-- The block-ratio row on the selected indices and minus one in the outside coordinate.
+Rewritten from `exists_isAnnihilatingRow_of_one_le`. -/
+noncomputable def blockRatioAnnihilatingRow (ι : r ↪ n) (x : Matrix n r (LocField w)) (a : n) :
+    n → LocField w :=
+  inclMatrix (LocField w) ι *ᵥ (x * (x.submatrix ι id)⁻¹) a - Pi.single a 1
+
+/-- The block-ratio row annihilates the matrix when its square minor is invertible.
+Rewritten from `exists_isAnnihilatingRow_of_one_le`. -/
+lemma blockRatioAnnihilatingRow_spec (h_unit : IsUnit (x.submatrix ι id).det) (a : n) :
+    blockRatioAnnihilatingRow ι x a ᵥ* x = 0 := by
+  let y : Matrix n r (LocField w) := x * (x.submatrix ι id)⁻¹
+  have h_mul : y * x.submatrix ι id = x := nonsing_inv_mul_cancel_right _ x h_unit
+  rw [blockRatioAnnihilatingRow, sub_vecMul, inclMatrix_mulVec_vecMul, single_one_vecMul, sub_eq_zero]
+  exact congrFun h_mul a
+
 /-- If the block `x'` of the rows `ι` of `x` is singular, then `x` has an annihilating row: an
 integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless
 `chosen` holds.
@@ -329,8 +366,11 @@ lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det =
   obtain ⟨lam, h_ne, h_ann⟩ : ∃ lam : r → LocField w, lam ≠ 0 ∧ lam ᵥ* x.submatrix ι id = 0 :=
     exists_vecMul_eq_zero_iff.2 h_det
   obtain ⟨b₀, hb₀⟩ : ∃ b₀ : r, lam b₀ ≠ 0 := Function.ne_iff.1 h_ne
-  have : Nonempty r := ⟨b₀⟩
-  obtain ⟨b, h_max⟩ : ∃ b : r, ∀ c : r, v (lam c) ≤ v (lam b) := Finite.exists_max _
+  obtain ⟨order⟩ := Fintype.truncEquivFin r
+  let columns := List.ofFn order.symm
+  have h_cols (c : r) : c ∈ columns := (List.mem_ofFn' _ _).2 ⟨order c, order.symm_apply_apply c⟩
+  let b := maximalValuationColumn columns lam b₀
+  have h_max (c : r) : v (lam c) ≤ v (lam b) := maximalValuationColumn_spec columns h_cols lam b₀ c
   have h_pos : 0 < v (lam b) := ((Valuation.pos_iff _).2 hb₀).trans_le (h_max b₀)
   let μ : n → LocField w := inclMatrix (LocField w) ι *ᵥ lam
   have μ_apply (c : r) : μ (ι c) = lam c := inclMatrix_mulVec_apply_embedding ι lam c
@@ -355,20 +395,21 @@ lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).de
   -- The row `a` of the matrix `(x'' x'⁻¹, -1)` annihilates `x`, and it has an entry of largest
   -- modulus in the first block.
   let y : Matrix n r (LocField w) := x * (x.submatrix ι id)⁻¹
-  have : Nonempty r := ⟨b₀⟩
-  obtain ⟨b, h_max⟩ : ∃ b : r, ∀ c : r, v (y a c) ≤ v (y a b) := Finite.exists_max _
+  obtain ⟨order⟩ := Fintype.truncEquivFin r
+  let columns := List.ofFn order.symm
+  have h_cols (c : r) : c ∈ columns := (List.mem_ofFn' _ _).2 ⟨order c, order.symm_apply_apply c⟩
+  let b := maximalValuationColumn columns (y a) b₀
+  have h_max (c : r) : v (y a c) ≤ v (y a b) :=
+    maximalValuationColumn_spec columns h_cols (y a) b₀ c
   replace h_ge : 1 ≤ v (y a b) := h_ge.trans (h_max b₀)
   replace h_gt (h_not : ¬chosen) : 1 < v (y a b) := (h_gt h_not).trans_le (h_max b₀)
-  let μ : n → LocField w := inclMatrix (LocField w) ι *ᵥ y a - Pi.single a 1
-  have hμ : μ ᵥ* x = 0 := by
-    have h_mul : y * x.submatrix ι id = x := nonsing_inv_mul_cancel_right _ x h_unit
-    rw [sub_vecMul, inclMatrix_mulVec_vecMul, single_one_vecMul, sub_eq_zero]
-    exact congrFun h_mul a
+  let μ := blockRatioAnnihilatingRow ι x a
+  have hμ : μ ᵥ* x = 0 := blockRatioAnnihilatingRow_spec h_unit a
   have μ_apply (c : r) : μ (ι c) = y a c := by
     have h_ne : ι c ≠ a := fun h ↦ ha ⟨c, h⟩
-    simp [μ, inclMatrix_mulVec_apply_embedding, h_ne]
+    simp [μ, blockRatioAnnihilatingRow, inclMatrix_mulVec_apply_embedding, h_ne, y]
   have μ_le (c : n) (hc : c ∉ Set.range ι) : v (μ c) ≤ 1 := by
-    obtain rfl | h := eq_or_ne c a <;> simp [μ, inclMatrix_mulVec_apply_of_notMem_range ι _ hc, *]
+    obtain rfl | h := eq_or_ne c a <;> simp [μ, blockRatioAnnihilatingRow, inclMatrix_mulVec_apply_of_notMem_range ι _ hc, *]
   refine ⟨_, maximalMinorAnnihilatingRow_spec (b := b) hμ ?_ (fun c ↦ ?_) (fun h_not c hc ↦ ?_)⟩
   · simpa only [μ_apply] using (Valuation.pos_iff _).1 (zero_lt_one.trans_le h_ge)
   · obtain ⟨d, rfl⟩ | hc : c ∈ Set.range ι ∨ c ∉ Set.range ι := Classical.em _

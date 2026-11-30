@@ -380,6 +380,27 @@ theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_
   gcongr with z
   exact φ_enorm_le z
 
+/-- The representative of the translated point under the two frame fixers.
+Rewritten from `New.Filling.exists_isNearRepresentative_of_besselKernel_ne_zero`. -/
+noncomputable def nearRepresentativeOfTranslate (c c' : S.Classes) (γ u : S.G E) : S.G E :=
+  (DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent₀ c') (γ * u⁻¹)).out
+
+omit [S.IsAdmissible] in
+lemma nearRepresentativeOfTranslate_spec {c c' : S.Classes} {γ u : S.G E}
+    (hu : u ∈ S.classUnipotent c') (h_near : S.IsNear (γ * u⁻¹)) :
+    let δ := nearRepresentativeOfTranslate c c' γ u
+    S.IsNearRepresentative c c' δ ∧
+      DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent c') δ =
+        DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent c') γ := by
+  obtain ⟨a, ha, b, ⟨hb_unip, hb_fix⟩, out_eq⟩ : ∃ a ∈ S.classUnipotent₀ c,
+      ∃ b ∈ S.classUnipotent₀ c', (DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent₀ c')
+        (γ * u⁻¹)).out = a * (γ * u⁻¹) * b :=
+    (DoubleCoset.eq ..).1 (DoubleCoset.out_eq' ..).symm
+  dsimp only [nearRepresentativeOfTranslate]
+  rw [out_eq]
+  refine ⟨⟨h_near.mul_of_mem_besselU0 ha.2 hb_fix, by simp [← out_eq]⟩, ?_⟩
+  exact ((DoubleCoset.eq ..).2 ⟨a, ha, u⁻¹ * b, mul_mem (inv_mem hu) hb_unip, by group⟩).symm
+
 /-- Let `U_c` be the unipotent group of the class `c` and `U⁰_c` its subgroup fixing the frame. An
 archimedean point `y` is reduced if the entries above the diagonal of the matrix `S.ratTriangle y`
 lie in a fixed set of representatives modulo `M 𝓞_E`, and boxed if moreover its size `besselLength`
@@ -404,13 +425,8 @@ lemma exists_isNearRepresentative_of_besselKernel_ne_zero [HasPrimitiveRoot5040 
   have h_near : S.IsNear (γ * u⁻¹) :=
     ⟨y, mem_boxedPoints_of_reducedIndicator_ne_zero h_reduced fun v ↦ (h_cut v).1,
       by simpa [mul_assoc] using u_box⟩
-  obtain ⟨a, ha, b, ⟨hb_unip, hb_fix⟩, out_eq⟩ : ∃ a ∈ S.classUnipotent₀ c,
-      ∃ b ∈ S.classUnipotent₀ c', (DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent₀ c')
-        (γ * u⁻¹)).out = a * (γ * u⁻¹) * b :=
-    (DoubleCoset.eq ..).1 (DoubleCoset.out_eq' ..).symm
-  refine ⟨a * (γ * u⁻¹) * b,
-    ⟨h_near.mul_of_mem_besselU0 ha.2 hb_fix, by simp [← out_eq]⟩, ?_⟩
-  exact ((DoubleCoset.eq ..).2 ⟨a, ha, u⁻¹ * b, mul_mem (inv_mem hu) hb_unip, by group⟩).symm
+  let δ := nearRepresentativeOfTranslate c c' γ u
+  exact ⟨δ, nearRepresentativeOfTranslate_spec hu h_near⟩
 
 /-- The element `𝗀(γ) = |D_{ϱ+1}|² - N² |D_ϱ|²` (`termDisc γ`), formed from the last two leading
 minors of the matrix of frame products, is an algebraic integer for a rational `γ` in

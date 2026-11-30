@@ -4,11 +4,11 @@
 
 ## 全体
 
-- モジュール：860
-- 宣言（自動で作られたものを含む）：67187
-- 宣言（親に寄せた後）：27947（定理 21096、定義 6357、帰納型・構造体 494、opaque 0、axiom 0）
-- うち instance 1047、private 1040、docstring あり 24857
-- New.grh の閉包に入る宣言（親に寄せた後）：27113（97.0%）。届かない：834
+- モジュール：918
+- 宣言（自動で作られたものを含む）：68552
+- 宣言（親に寄せた後）：28583（定理 21345、定義 6742、帰納型・構造体 496、opaque 0、axiom 0）
+- うち instance 1048、private 1068、docstring あり 25406
+- New.grh の閉包に入る宣言（親に寄せた後）：27735（97.0%）。届かない：848
 - 根からの最短距離の最大：34
 - 標準の三つ以外の公理を直接使う宣言、axiom の宣言：0
 
@@ -16,31 +16,31 @@
 
 | フォルダ | モジュール | 宣言 | 定理 | 定義 | 構造体ほか | instance | docstring あり | 閉包に入る | 割合 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `New.Spanning` | 91 | 3192 | 2516 | 635 | 41 | 39 | 2984 | 3138 | 98% |
-| `Lib.General` | 86 | 2345 | 1782 | 507 | 56 | 153 | 1926 | 2263 | 97% |
-| `Lib.Weil` | 64 | 2188 | 1657 | 498 | 33 | 51 | 1887 | 2113 | 97% |
-| `Lib.Adelic` | 66 | 2107 | 1617 | 465 | 25 | 173 | 1731 | 2024 | 96% |
-| `New.Congruences` | 54 | 1816 | 1382 | 391 | 43 | 9 | 1696 | 1766 | 97% |
-| `New.UpperBound` | 58 | 1751 | 1234 | 492 | 25 | 17 | 1596 | 1718 | 98% |
-| `Lib.Shimura` | 43 | 1487 | 1133 | 305 | 49 | 65 | 1349 | 1423 | 96% |
-| `Lib.DiscreteSeries` | 40 | 1420 | 1154 | 246 | 20 | 37 | 1257 | 1384 | 97% |
-| `Lib.ClassField` | 47 | 1297 | 984 | 283 | 30 | 93 | 1156 | 1251 | 96% |
-| `New.Determinant` | 34 | 1180 | 814 | 344 | 22 | 7 | 1088 | 1142 | 97% |
-| `Lib.Cohomology` | 31 | 1113 | 742 | 343 | 28 | 43 | 988 | 1048 | 94% |
-| `Lib.PadicHodge` | 24 | 1108 | 846 | 246 | 16 | 140 | 922 | 1061 | 96% |
-| `New.OneLift` | 24 | 833 | 589 | 233 | 11 | 10 | 794 | 814 | 98% |
-| `Lib.GaloisRep` | 31 | 831 | 652 | 154 | 25 | 21 | 765 | 806 | 97% |
-| `Lib.SiegelWeil` | 27 | 710 | 581 | 121 | 8 | 9 | 650 | 698 | 98% |
-| `New.Derivatives` | 23 | 647 | 479 | 159 | 9 | 5 | 590 | 637 | 98% |
-| `Lib.CM` | 16 | 644 | 554 | 85 | 5 | 6 | 514 | 633 | 98% |
-| `New.Reduction` | 17 | 609 | 434 | 161 | 14 | 76 | 543 | 591 | 97% |
-| `New.Foundation` | 11 | 597 | 403 | 186 | 8 | 23 | 529 | 587 | 98% |
-| `Lib.PadicComparison` | 18 | 549 | 321 | 219 | 9 | 48 | 492 | 531 | 97% |
-| `Lib.GLn` | 13 | 464 | 334 | 126 | 4 | 5 | 424 | 444 | 96% |
-| `Lib.LocalGL` | 13 | 422 | 337 | 83 | 2 | 17 | 384 | 417 | 99% |
-| `New.Appendix` | 9 | 326 | 265 | 54 | 7 | 0 | 301 | 323 | 99% |
+| `New.Spanning` | 94 | 3269 | 2521 | 708 | 40 | 40 | 2998 | 3217 | 98% |
+| `Lib.Weil` | 66 | 2244 | 1679 | 531 | 34 | 51 | 1941 | 2164 | 96% |
+| `Lib.Adelic` | 81 | 2230 | 1700 | 502 | 28 | 173 | 1853 | 2138 | 96% |
+| `Lib.General` | 93 | 2184 | 1618 | 514 | 52 | 165 | 1763 | 2100 | 96% |
+| `New.Congruences` | 57 | 1888 | 1413 | 432 | 43 | 9 | 1767 | 1835 | 97% |
+| `New.UpperBound` | 64 | 1817 | 1271 | 520 | 26 | 17 | 1659 | 1781 | 98% |
+| `Lib.ClassField` | 55 | 1484 | 1107 | 343 | 34 | 100 | 1332 | 1436 | 97% |
+| `Lib.Shimura` | 44 | 1468 | 1124 | 296 | 48 | 59 | 1338 | 1405 | 96% |
+| `Lib.DiscreteSeries` | 40 | 1399 | 1140 | 239 | 20 | 34 | 1241 | 1370 | 98% |
+| `New.Determinant` | 38 | 1275 | 855 | 396 | 24 | 7 | 1183 | 1236 | 97% |
+| `Lib.Cohomology` | 33 | 1135 | 765 | 342 | 28 | 37 | 1007 | 1068 | 94% |
+| `Lib.PadicHodge` | 23 | 1082 | 822 | 246 | 14 | 139 | 897 | 1036 | 96% |
+| `New.OneLift` | 26 | 883 | 616 | 256 | 11 | 10 | 840 | 866 | 98% |
+| `Lib.GaloisRep` | 32 | 848 | 672 | 152 | 24 | 18 | 786 | 822 | 97% |
+| `Lib.SiegelWeil` | 27 | 726 | 583 | 135 | 8 | 9 | 666 | 714 | 98% |
+| `New.Derivatives` | 25 | 697 | 505 | 183 | 9 | 5 | 635 | 682 | 98% |
+| `New.Foundation` | 14 | 685 | 458 | 215 | 12 | 35 | 606 | 669 | 98% |
+| `Lib.CM` | 17 | 647 | 557 | 85 | 5 | 6 | 517 | 636 | 98% |
+| `Lib.PadicComparison` | 20 | 586 | 354 | 223 | 9 | 48 | 524 | 568 | 97% |
+| `New.Reduction` | 14 | 529 | 379 | 139 | 11 | 64 | 467 | 516 | 98% |
+| `Lib.GLn` | 13 | 453 | 324 | 125 | 4 | 5 | 414 | 440 | 97% |
+| `Lib.LocalGL` | 13 | 421 | 336 | 83 | 2 | 17 | 384 | 416 | 99% |
+| `New.Appendix` | 9 | 320 | 260 | 54 | 6 | 0 | 295 | 317 | 99% |
 | `Lib.Analytic` | 10 | 151 | 140 | 10 | 1 | 0 | 143 | 151 | 100% |
-| `Lib.Cyclotomic` | 5 | 146 | 137 | 6 | 3 | 0 | 138 | 145 | 99% |
+| `Lib.Cyclotomic` | 5 | 148 | 137 | 8 | 3 | 0 | 140 | 147 | 99% |
 | `Main` | 1 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0% |
 | `Statements` | 1 | 4 | 0 | 4 | 0 | 0 | 0 | 2 | 50% |
 | `Lib.Speed` | 1 | 2 | 1 | 1 | 0 | 0 | 2 | 2 | 100% |
@@ -54,38 +54,38 @@
 | 0 | 1 |
 | 1 | 6 |
 | 2 | 20 |
-| 3 | 32 |
+| 3 | 31 |
 | 4 | 53 |
 | 5 | 163 |
-| 6 | 303 |
-| 7 | 453 |
-| 8 | 725 |
-| 9 | 1072 |
-| 10 | 1326 |
-| 11 | 1894 |
-| 12 | 2314 |
-| 13 | 2371 |
-| 14 | 2261 |
-| 15 | 1961 |
-| 16 | 1723 |
-| 17 | 1418 |
-| 18 | 1212 |
-| 19 | 1120 |
-| 20 | 1143 |
-| 21 | 1217 |
-| 22 | 1130 |
-| 23 | 926 |
-| 24 | 767 |
-| 25 | 504 |
-| 26 | 391 |
-| 27 | 263 |
-| 28 | 120 |
+| 6 | 301 |
+| 7 | 458 |
+| 8 | 740 |
+| 9 | 1077 |
+| 10 | 1308 |
+| 11 | 1806 |
+| 12 | 2321 |
+| 13 | 2452 |
+| 14 | 2422 |
+| 15 | 2085 |
+| 16 | 1809 |
+| 17 | 1490 |
+| 18 | 1252 |
+| 19 | 1141 |
+| 20 | 1174 |
+| 21 | 1231 |
+| 22 | 1144 |
+| 23 | 920 |
+| 24 | 784 |
+| 25 | 516 |
+| 26 | 403 |
+| 27 | 268 |
+| 28 | 126 |
 | 29 | 94 |
-| 30 | 45 |
-| 31 | 48 |
-| 32 | 28 |
-| 33 | 8 |
-| 34 | 1 |
+| 30 | 50 |
+| 31 | 60 |
+| 32 | 18 |
+| 33 | 9 |
+| 34 | 2 |
 
 ## 閉包に入らない宣言が多いモジュール（上位 30）
 
@@ -95,30 +95,30 @@
 | `Lib.Adelic.Unitary.Defs` | 15 | 97 |
 | `Lib.Cohomology.PointClass.NoetherNormalization` | 11 | 33 |
 | `Lib.Cohomology.PointClass.LinearIndependence` | 11 | 19 |
-| `Lib.Adelic.Adeles.Basic` | 10 | 165 |
-| `Lib.Weil.DualPair.WeilAction` | 10 | 55 |
+| `Lib.Adelic.Adeles.Basic` | 10 | 148 |
+| `Lib.General.Topology` | 10 | 29 |
+| `Lib.Weil.DualPair.WeilAction` | 9 | 55 |
 | `New.Congruences.LocalLoss.CrystallineDefect` | 8 | 21 |
 | `New.Derivatives.Divisibility.NullFrames` | 8 | 38 |
 | `Lib.ClassField.HeckeCharacter.SplittingCharacters` | 8 | 3 |
-| `New.Determinant.AuxiliaryForms.GridPaths` | 7 | 48 |
-| `Lib.DiscreteSeries.Bruhat.FloorMeasures` | 7 | 89 |
 | `Lib.Weil.Construction.HeisenbergModel` | 7 | 90 |
 | `Lib.Cohomology.ProjectiveLine.PerfectLine` | 7 | 38 |
-| `Lib.GLn.SchurModule.GramMatrix` | 6 | 32 |
-| `Lib.PadicHodge.Crystalline.Basic` | 6 | 57 |
-| `Lib.Adelic.QuotientMeasure.Basic` | 6 | 83 |
-| `Lib.Shimura.AbelianScheme.Basic` | 6 | 40 |
+| `New.Determinant.Chain.GridPaths` | 7 | 48 |
+| `Lib.Shimura.AbelianScheme.Basic` | 6 | 39 |
 | `New.Spanning.Bessel.Basic` | 6 | 108 |
 | `Lib.PadicHodge.RadiusLemma` | 6 | 21 |
-| `Lib.General.Topology` | 6 | 21 |
 | `Lib.CM.Sigma.Basic` | 6 | 86 |
+| `Lib.Adelic.Reduction.LatticeCovolumes` | 6 | 50 |
 | `Lib.Shimura.ThetaModuli.FlatClosure` | 6 | 39 |
-| `New.Determinant.Exchange.OneSquare` | 6 | 43 |
 | `Lib.Adelic.Adeles.LocalFactors` | 6 | 48 |
 | `Lib.Cohomology.Hodge.Site` | 6 | 36 |
+| `Lib.Weil.DualPair.ThetaLiftConvergence` | 6 | 33 |
 | `New.Congruences.Selmer.SelmerData` | 6 | 76 |
 | `Lib.General.LinearAlgebra.SmithAlgorithm` | 6 | 40 |
 | `Lib.General.Algebra.AdicCompletion` | 6 | 83 |
 | `Lib.PadicComparison.HodgeTate.Map` | 6 | 49 |
+| `Lib.PadicHodge.Crystalline.Basic` | 5 | 53 |
 | `Lib.General.LinearAlgebra.NormalFormExamples` | 5 | 0 |
+| `Lib.Weil.DualPair.Defs` | 5 | 62 |
+| `Lib.DiscreteSeries.Theta.FockDualPair` | 5 | 56 |
 

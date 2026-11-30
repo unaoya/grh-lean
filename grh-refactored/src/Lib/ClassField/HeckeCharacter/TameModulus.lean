@@ -192,12 +192,6 @@ lemma SplitTameChar.ofRamifiedPlaces_spec (g : GL n (LocProd 𝔠.ramifiedPlaces
   · intro w
     simp only [ofRamifiedPlaces, atPlace_ofSplitPlaces]
 
-/-- The local components at the ramified places are attained by an element supported there and
-at their conjugates. HANDOFF: use `New.Exchange.SplitTameChar.ofRamifiedPlaces` and its specification. -/
-lemma SplitTameChar.exists_atPlaces_eq (g : GL n (LocProd 𝔠.ramifiedPlaces)) :
-    ∃ k ∈ supportedOn n 𝔠.ramifiedPlaces, atPlaces 𝔠.ramifiedPlaces k = g :=
-  ⟨𝔠.ofRamifiedPlaces g, (𝔠.ofRamifiedPlaces_spec g).1, (𝔠.ofRamifiedPlaces_spec g).2⟩
-
 /-- On the determinant of an integral finite point `k`, the character `𝔠.character` of the tame
 character `𝔠` of weight `μ`, ramified at the finite set `𝔠.ramifiedPlaces` of split places, is the
 local character `𝔠.semilocalChar` at the determinant of the components of `k` at
@@ -450,14 +444,6 @@ lemma ramifiedUniformizerIdele_spec :
     -- uniformiser at `i`, which is the component of `ϖ` at `i`.
     simp_all [evalPlaces, prod_eq_single i, eq_comm, ϖ]
   · simp [star_locIdele, norm_locField_eq_q_zpow]
-
-/-- There is an idele having the prescribed conjugated uniformisers and norm.
-HANDOFF: use `New.Exchange.ramifiedUniformizerIdele` and its specification. -/
-lemma exists_idele_star_eq_uniformizer :
-    ∃ c : (𝔸f E)ˣ, (∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → c.val v = 1) ∧
-      evalPlaces 𝔠.ramifiedPlaces (star c.val) = (ϖ : (LocProd 𝔠.ramifiedPlaces)ˣ).val ∧
-      finIdeleAbs c⁻¹ = ∏ i : 𝔠.ramifiedPlaces, ↑i.val.q :=
-  ⟨ramifiedUniformizerIdele 𝔠, ramifiedUniformizerIdele_spec 𝔠⟩
 
 end New.Exchange
 

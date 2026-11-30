@@ -1,7 +1,8 @@
 module
 
 public import New.Spanning.Unfolding.Climbing
-public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.UpperBound.Objects.AdmissibleCombinations
+public import New.UpperBound.Seesaw.IntegralMatrixScaling
 
 /-!
 # Congruence levels inside the stabilizer of a glued lattice
@@ -79,7 +80,7 @@ lemma Grading.gluedFrameRows_spec {u : unitary (𝔸f E)} (hL : Y.SpansLattice a
     unfold Grading.gluedFrameRows
     rw [h_basis, ← Matrix.coe_units_inv]
     change ((↑((V.xFin * k⁻¹)⁻¹ * V.xFin) : Matrix ι ι (𝔸f E)).submatrix _ _) = R
-    simp [hR, he, Matrix.submatrix, Function.comp_def]
+    simp [hR, he, Matrix.submatrix]
   dsimp only
   rw [h_rows_eq]
   refine ⟨fun x ↦ hk.isIntMatrix _, fun h ↦ ?_⟩

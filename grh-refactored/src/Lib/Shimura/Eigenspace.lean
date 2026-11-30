@@ -1,7 +1,10 @@
 module
 
+public import Lib.ClassField.Places.PadicRootsOfUnity
+public import Lib.Cohomology.Etale.ChartedSchemes
 public import Lib.Cohomology.WoodsHole
-public import Lib.PadicComparison.CrystallineFrobenius
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.PadicComparison.Crystalline.CrystallineFrobenius
 public import Lib.PadicHodge.Limit.CrystallineLimit
 public import Lib.Shimura.CongruenceRelation.EichlerShimura
 public import Lib.Shimura.Transfer.Lefschetz

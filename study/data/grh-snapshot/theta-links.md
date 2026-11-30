@@ -2,16 +2,16 @@
 
 | 宣言 | 名前 | 場所 | ① の閉包 | ③ の閉包 |
 |---|---:|---:|---:|---:|
-| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | Derivatives.Vacuum.IntegralVacuum:612 | ○ | — |
-| ③ 正規形を持つこと | `exists_hasNormalForm_jetSeries` | Derivatives.Vacuum.Divisibility:160 | — | ○ |
-| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:532 | — | ○ |
-| ③ 多変数の正規形 | `exists_hasNormalForm` | Derivatives.FormalGroup.ThetaProducts:439 | — | ○ |
-| ③ 真空の展開 | `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:416 | — | ○ |
-| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | Derivatives.Vacuum.IntegralVacuum:173 | ○ | 定義を通る道だけ |
-| θ° の尺度（choose） | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:244 | 定義を通る道だけ | 定義を通る道だけ |
-| CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:384 | ○ | 定義を通る道だけ |
-| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:834 | ○ | ○ |
-| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:570 | ○ | ○ |
+| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | Derivatives.Vacuum.IntegralVacuum:714 | ○ | — |
+| ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | Derivatives.Vacuum.Divisibility:168 | — | ○ |
+| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:558 | — | ○ |
+| ③ 多変数の正規形 | `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | — | ○ |
+| ③ 真空の展開 | `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:434 | — | ○ |
+| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | Derivatives.Vacuum.IntegralVacuum:236 | ○ | — |
+| θ° の尺度（choose） | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:379 | 定義を通る道だけ | 定義を通る道だけ |
+| CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:389 | ○ | — |
+| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:923 | — | — |
+| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:576 | ○ | ○ |
 
 「定義を通る道だけ」：整な真空 θ° の尺度を choose する存在定理 `vacuumBoundConst_spec` を通る道でしか届かない（θ° の定義から入るだけで、証明では使わない）。
 
@@ -20,9 +20,9 @@ flowchart TD
   t0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
   t1["③<br/>norm_jet_minorProd_jetSeries_le"]
   t2["① 第 4 段：平行移動の共役<br/>exists_isJetConjugate_translates"]
-  t3["③ 正規形を持つこと<br/>exists_hasNormalForm_jetSeries"]
+  t3["③ 正規形を持つこと<br/>hasNormalForm_jetSeries_atRoot"]
   t4["③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）<br/>exists_jetSeries_map_eq_thetaProd_pow_mul"]
-  t5["③ 多変数の正規形<br/>exists_hasNormalForm"]
+  t5["③ 多変数の正規形<br/>hasNormalForm_atRoot"]
   t6["③ 真空の展開<br/>exists_isVacuumExpansion"]
   t7["① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）<br/>exists_isThetaProduct"]
   t8["θ° の尺度（choose）<br/>vacuumBoundConst_spec"]
@@ -33,6 +33,7 @@ flowchart TD
   t0 --> t8
   t1 --> t3
   t1 --> t8
+  t2 --> t11
   t2 --> t7
   t2 --> t9
   t3 --> t4
@@ -40,13 +41,10 @@ flowchart TD
   t3 --> t8
   t4 --> t6
   t4 --> t8
-  t6 --> t10
   t6 --> t11
   t6 --> t8
-  t7 --> t10
   t7 --> t11
-  t8 --> t7
-  t8 --> t9
+  t8 --> t11
   classDef kg fill:#eeeeee,stroke:#888,color:#111
   classDef ka fill:#f6d6d6,stroke:#888,color:#111
   classDef kb fill:#d6e4f6,stroke:#888,color:#111

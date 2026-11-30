@@ -1,6 +1,6 @@
 module
 
-public import New.Appendix.DiscreteSeries.SteepParameters
+public import New.Foundation.Objects.SteepParameters
 public import New.UpperBound.Objects.Columns
 public import New.Foundation.Objects.Parameters
 

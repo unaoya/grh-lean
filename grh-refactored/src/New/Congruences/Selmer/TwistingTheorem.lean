@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.NumberTheory.LargeResidueField
-public import New.Congruences.FirstOrder.EvenClasses
+public import Lib.ClassField.Places.LargeResidueField
+public import New.Congruences.Selmer.AuxiliaryTwists
 public import New.Congruences.Selmer.GeneralTheorem
 public import New.Congruences.Selmer.LValueSystems
 public import New.Congruences.Selmer.MainSummands
@@ -274,7 +274,8 @@ lemma invAvatar_pow {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P} [Pa
 character `τ.tamePart w` of the residue field at each finite place `w`, is supported on `τ.Q`. Let
 `τ.invAvatar` be the `ℓ`-adic Galois character that class field theory and the fixed isomorphism
 `ℂ ≃ ℚ̄_ℓ` attach to the base change of `τ⁻¹` to `D.E`. If it is non-trivial at an element `g` of an
-inertia group above a place `w` of `τ.Q`, then the tame part of `τ` at `w` is non-trivial. -/
+inertia group above a place `w` of `τ.Q`, then the tame part of `τ` at `w` is non-trivial.
+Rewritten from `New.Selmer.tamePart_ne_one_of_invAvatar_ne_one`. -/
 lemma tamePart_ne_one_of_invAvatar_ne_one {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P}
     [PadicIso ℓ] (τ : D.TameChar) {w : FinPlace D.E}
     (hw : w ∈ τ.Q) {g : AbsGal D} (hg : g ∈ inertiaAbove ({w} : Set (FinPlace D.E)))
@@ -282,15 +283,13 @@ lemma tamePart_ne_one_of_invAvatar_ne_one {ℓ : ℕ} [ThePrime ℓ] {P : Parame
   intro h_triv
   obtain ⟨w', hw', A, hA, hgA⟩ := hg
   obtain rfl : w' = w := hw'
-  -- The class of the inertial element `g` is the local Artin symbol of a unit `x` at `w'`.
-  obtain ⟨x, hx_unit, h_art⟩ : ∃ x : (LocField w')ˣ,
-      Valued.v x.val = 1 ∧ artinMap (AbsGal D) (locIdele w' x) = g := by
-    obtain ⟨x, hx_unit, hx_art⟩ := hA.exists_localArtin_eq_of_mem_inertiaGroup hgA
-    exact ⟨x, hx_unit, by simp [hA.artinAt_eq_of_localArtin_eq hx_art]⟩
   have h_unr : CharUnramifiedAt τ.toAutChar.baseChange.finPart w' :=
     τ.hasWeight.charUnramifiedAt h_triv (τ.tamePart_eq_one (star w') (τ.star_notMem w' hw))
   apply h_ne
-  simp [invAvatar_eq_of_artinMap_eq h_art, h_unr x hx_unit]
+  refine hA.of_artinAt_units hgA (P := fun g' ↦ τ.invAvatar g' = 1) (fun x hx g' h_art ↦ ?_)
+  have h_global : artinMap (AbsGal D) (locIdele w' x) = g' := by
+    rw [artinMap_locIdele, h_art]
+  simp [invAvatar_eq_of_artinMap_eq h_global, h_unr x hx]
 
 open IsDiscreteValuationRing in
 /-- Let `D` be admissible data, with CM field `D.E` and primes `p₀, p₁`, and let `badPlaces D ℓ` be

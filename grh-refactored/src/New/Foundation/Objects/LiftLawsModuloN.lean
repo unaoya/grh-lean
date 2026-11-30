@@ -605,6 +605,7 @@ def primitiveColumnPivot (order : List (n ⊕ Unit)) (v : n ⊕ Unit → ZMod N)
   (order.find? fun a ↦ decide (v a ≠ 0)).getD (.inr ())
 
 omit [CMType E] [WeilData E] [IsSplitLevel P N] in
+omit [Fintype n] [DecidableEq n] in
 /-- An exhaustive coordinate order finds a pivot for every primitive residue vector. -/
 lemma primitiveColumnPivot_ne_zero (order : List (n ⊕ Unit)) (h_order : ∀ a, a ∈ order)
     (v : n ⊕ Unit → ZMod N) (hv : ∃ a, IsUnit (v a)) :

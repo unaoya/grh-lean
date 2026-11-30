@@ -1,9 +1,10 @@
 module
 
-public import New.Congruences.GaloisRepresentations.SelmerHypotheses
+public import New.OneLift.HeckeValues.MonomialWeylCoefficients
+public import New.UpperBound.Objects.ChosenLevelPlaces
 public import New.Derivatives.Sharpness.BoundAttained
 public import New.OneLift.ComparisonOperator.ThreeExchanges
-public import New.OneLift.FalseLifts.PeriodsOfFalseLifts
+public import New.OneLift.ComparisonOperator.PeriodsOfFalseLifts
 public import New.OneLift.HeckeValues.AlgebraicPartSize
 public import New.OneLift.HeckeValues.CentralAction
 
@@ -743,7 +744,9 @@ size at most `exp (f m b / k + 3 x ^ 34)` such that, for every prime `l`, every 
 lift of the character of `p` times `ϑ`, `q₂.ratio ϑ = |L(2, (ν₂ ϑ)⁻¹)| / |L(2, ν₂⁻¹)|` without the
 Euler factors at the level, `localPrimeSumTotal l` is the exponent of `l` that is forced on
 derivatives of order `D.weight`, summed over the infinite places, and the valuation `v` of `ιₚ` is
-written with norms. -/
+written with norms.
+Rewritten from `New.Data.exists_isTestForm_le_norm_inner_trivialLift` to use the explicit
+sharpness factor at the input vacuum point. -/
 theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : D.CriticalPair}
     (hp : p.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4)) :
     ∃ c₀ : ℂ, c₀ ≠ 0 ∧
@@ -757,7 +760,7 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
   -- `2 z - 20` (the two factors of a character `ψ` of the classes of `U(1)`). A test form built on
   -- these blocks pairs with `trivialLift` to a sum of derivatives on the first block, weighted by
   -- `ψ`, times values of pairs with empty row on the other three. `c₀` is the product of the
-  -- number `t` of `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`, the untwisted value `L_twist`
+  -- factor `t` of `sharpnessVacuumScale`, the untwisted value `L_twist`
   -- of the second block and the geometric mean `L` of the values of the last two blocks.
   have fin : Fintype (tameChars D.finite_isChosen.toFinset) := ofFinite _
   have h_large : 10000 ≤ D.m := D.ten_thousand_le_m
@@ -780,11 +783,13 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
   have hq₁ (χ) : (q₁ χ).HasEmptyRow (Fin (2 * p.z - 20)) := (lastSpec χ).2
   have hχ₃ χ : rankTwist (q₃ χ).character (Fin 4) = χ.val.1 ∧ (q₃ χ).tamePart = χ.val.2 := (thirdSpec χ).1
   have hq₃ (χ) : (q₃ χ).HasEmptyRow (Fin 4) := (thirdSpec χ).2
-  -- The jet degrees `p.negWeight τ - p.z` of `p` lie in the range where
-  -- `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` applies.
-  obtain ⟨t, ht_ne, ht, h_depth⟩ := D.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff
-    (fun τ ↦ p.negWeight τ - p.z)
-    fun τ ↦ Set.mem_Icc.1 (hp.negWeight_sub_z_mem_Icc τ)
+  -- Evaluate the sharpness factor at a point where the integral vacuum is nonzero.
+  obtain ⟨y, hy⟩ := Parameters.exists_intVacuum_ne_zero (V := D.twelveSpace)
+  let degree := fun τ ↦ p.negWeight τ - p.z
+  let t := D.sharpnessVacuumScale degree y
+  obtain ⟨ht_ne, ht, h_depth⟩ := D.sharpnessVacuumScale_spec degree
+    (fun τ ↦ Set.mem_Icc.1 (hp.negWeight_sub_z_mem_Icc τ)) y hy
+  change t ≠ 0 at ht_ne
   let L := algebraicPartMean hq₁ hq₃
   obtain ⟨hL_ne, hL_pow, hL_le⟩ := algebraicPartMean_spec hq₁ hq₃
   change L ≠ 0 at hL_ne
@@ -869,7 +874,7 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
     -- The scalars of `c` and of `trivialLift` agree up to `T / t` and a power of `V`.
     have h_c : c = V ^ 12 / t * T * J := by
       have h_degree : α.degree = p.rowLengthSum := by
-        simp [α.degree_eq_sum, sum_prod_type, hα]
+        simp [α.degree_eq_sum, sum_prod_type, hα, degree]
       simp only [c, V, T, J, h_degree]
       ring
     have h_lift : inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ) =
@@ -1129,7 +1134,7 @@ lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
       cases i <;> rfl
     rw [heckeValueProd_eq_mul_prod_ratio_sq]
     congr 3
-    simp only [B, Finset.prod_sigma, range_eq, mainPairPoint, Fintype.prod_option, Option.elim,
+    simp only [Finset.prod_sigma, range_eq, mainPairPoint, Fintype.prod_option, Option.elim,
       Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
     ring
 

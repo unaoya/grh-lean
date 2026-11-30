@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.Global.ArtinMap
 public import Lib.ClassField.HeckeL.ContinuationAtOne
-public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.Places.SUnitsAndClassNumber
 public import Lib.Adelic.Adeles.IdeleModulus
 
 /-!
@@ -110,6 +110,38 @@ lemma IsComplexConj.mul_self (hc : IsComplexConj c) : c * c = 1 := by
   refine G.faithful.eq_of_smul_eq_smul fun x : Ω ↦ j.injective ?_
   simp [mul_smul, hj]
 
+/-- Intersect the stabilizer of the given root with the kernel of twice the character.
+Rewritten from `New.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`. -/
+noncomputable def cyclicClassKillingSubgroup (χ : QZChar Γ) (y : DiscreteUnits Ω) : OpenSubgroup Γ :=
+  ⟨_, G.isOpen_stabilizer (y.toMul : Ω)⟩ ⊓ ⟨_, isOpen_ker (χ + χ)⟩
+
+/-- The explicit subgroup contains complex conjugations and kills the class of the given square.
+Rewritten from `New.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`. -/
+lemma IsTotallyPositive.cyclicClassKillingSubgroup_spec {χ : QZChar Γ} {x : Kˣ}
+    (hx : IsTotallyPositive x.val) {y : DiscreteUnits Ω}
+    (hy : 2 • y = (DiscreteUnits.ofBase Γ Ω (.ofMul x)).val) :
+    let U := cyclicClassKillingSubgroup (K := K) χ y
+    (∀ c : Γ, IsComplexConj c → c ∈ U) ∧
+      (unitsModule Γ).resH2 U
+        (cyclicClass (unitsModule Γ).ρ χ (DiscreteUnits.ofBase Γ Ω (Additive.ofMul x))) = 0 := by
+  let U := cyclicClassKillingSubgroup (K := K) χ y
+  change (∀ c : Γ, IsComplexConj c → c ∈ U) ∧ _
+  have h_on_U (g : U.toSubgroup) : (unitsModule Γ).ρ g y = y ∧ 2 • χ.val g = 0 := by
+    obtain ⟨hg_fix, hg_ker⟩ := g.property
+    exact ⟨DiscreteUnits.ext hg_fix, (two_nsmul _).trans hg_ker⟩
+  refine ⟨fun c hc ↦ ⟨?_, ?_⟩, resH2_cyclicClass_eq_zero hy h_on_U⟩
+  · -- The square of `j y` is the value of `x` at a real embedding, which is positive; so `j y` is
+    -- real and `c` fixes `y`.
+    obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
+    let φ : K →+* ℝ := (isReal_comp_algebraMap hj).embedding
+    have h_sq : j (y.toMul : Ω) ^ 2 = φ x := by
+      simpa [φ, toMul_nsmul, val_pow_eq_pow_val] using
+        congrArg (fun z : DiscreteUnits Ω ↦ j (z.toMul : Ω)) hy
+    have h_real : (j (y.toMul : Ω)).im = 0 := by simpa [← sq_nonneg_iff, h_sq] using (hx φ).le
+    exact j.injective ((hj _).trans (conj_eq_iff_im.mpr h_real))
+  · -- `χ c + χ c = χ (c * c) = 0`, as `c` is an involution.
+    exact map_mul_eq_one (toHom χ) hc.mul_self
+
 /-- For a character `χ` of `Γ` and a totally positive `x : Kˣ` there is an open subgroup `U` that
 (a) contains every complex conjugation (the real places of `K` stay real in its fixed field)
 and (b) on which the symbol `(χ, x) ∈ H²(Γ, Ωˣ)` restricts to zero. Here `Ω` is the field `New.Ω`,
@@ -124,22 +156,7 @@ lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ : ↥(QZChar Γ)} {
   -- `y` and lie in the kernel of `χ + χ`, and every complex conjugation is among them.
   obtain ⟨y, hy⟩ : ∃ y : DiscreteUnits Ω, 2 • y = (DiscreteUnits.ofBase Γ Ω (.ofMul x)).val :=
     exists_nsmul _ two_ne_zero
-  let U : OpenSubgroup Γ := ⟨_, G.isOpen_stabilizer (y.toMul : Ω)⟩ ⊓ ⟨_, isOpen_ker (χ + χ)⟩
-  have h_on_U (g : U.toSubgroup) : (unitsModule Γ).ρ g y = y ∧ 2 • χ.val g = 0 := by
-    obtain ⟨hg_fix, hg_ker⟩ := g.property
-    exact ⟨DiscreteUnits.ext hg_fix, (two_nsmul _).trans hg_ker⟩
-  refine ⟨U, fun c hc ↦ ⟨?_, ?_⟩, resH2_cyclicClass_eq_zero hy h_on_U⟩
-  · -- The square of `j y` is the value of `x` at a real embedding, which is positive; so `j y` is
-    -- real and `c` fixes `y`.
-    obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
-    let φ : K →+* ℝ := (isReal_comp_algebraMap hj).embedding
-    have h_sq : j (y.toMul : Ω) ^ 2 = φ x := by
-      simpa [φ, toMul_nsmul, val_pow_eq_pow_val] using
-        congrArg (fun z : DiscreteUnits Ω ↦ j (z.toMul : Ω)) hy
-    have h_real : (j (y.toMul : Ω)).im = 0 := by simpa [← sq_nonneg_iff, h_sq] using (hx φ).le
-    exact j.injective ((hj _).trans (conj_eq_iff_im.mpr h_real))
-  · -- `χ c + χ c = χ (c * c) = 0`, as `c` is an involution.
-    exact map_mul_eq_one (toHom χ) hc.mul_self
+  exact ⟨cyclicClassKillingSubgroup (K := K) χ y, hx.cyclicClassKillingSubgroup_spec hy⟩
 
 /-- A totally complex field `K` has no complex conjugation `c` (`hc`) in `Γ`: it would give a real
 embedding of `K`. -/

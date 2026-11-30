@@ -185,14 +185,12 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
   induction h_gap : 𝔰.ϱ - l generalizing l g with
   | zero =>
     -- No floor `a` has `l ≤ a`, so the kernel vanishes along the orbit.
-    have h_vanish : ¬∃ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 := by
-      rintro ⟨σ, hσ, h_ne⟩
+    have h_vanish : ∀ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) = 0 := by
+      intro σ hσ
+      by_contra h_ne
       obtain ⟨a, hla, -⟩ : ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.depth a (σ * g) x := h_deep σ hσ h_ne
       lia
-    have h_zero : F.pivotL1Norm l k g (g * x) = 0 := by
-      by_contra h_ne
-      exact h_vanish (exists_ne_zero_of_pivotL1Norm_ne_zero h_ne)
-    simp [h_zero]
+    simp [pivotL1Norm_eq_zero_of_vanishes h_vanish]
   | succ i ih =>
     lift l to Fin 𝔰.ϱ using (by lia)
     -- Each piece is an integral over floor `l` of an integral over the floors from `l + 1` to `a`.
@@ -512,12 +510,10 @@ theorem Gauge.formIntegrandL1Norm_sq_le_of_char (hk : F.IsCut W) (hj : j ≤ �
     refine enorm_ne_zero.1 h_ne (integral_eq_zero_of_ae (ae_floorMeasure_mem.mono fun σ hσ ↦
       integral_eq_zero_of_ae (ae_floorMeasure_mem.mono fun τ hτ ↦ ?_)))
     exact mul_eq_zero_of_right _ (by simpa [or_iff_not_imp_left] using h_zero σ hσ τ hτ)
-  obtain ⟨t, ht, h_size, h_size'⟩ : ∃ t ∈ floorGroup j,
-      Γ.HasMatrixSize (60 * 𝔰.n ^ 2) (t * g).val.val ∧
-      Γ.HasMatrixSize (99 * 𝔰.n ^ 2) (t * ((weylElem j p)⁻¹ * g)).val.val :=
-    exists_hasMatrixSize_of_isNear hj hp
-      ((ker₁.isNear_of_partialCorrelation_ne_zero hfσ).of_floorGroup_mul hσ)
-      ((ker₂.isNear_of_partialCorrelation_ne_zero hfτ).of_floorGroup_mul hτ)
+  obtain ⟨ξ₀, hξ₀, h_box⟩ := (ker₁.isNear_of_partialCorrelation_ne_zero hfσ).of_floorGroup_mul hσ
+  let t := (floorFactors j ξ₀).1
+  obtain ⟨ht, h_size, h_size'⟩ := hasMatrixSize_of_nearTranslate hj hp hξ₀ h_box
+    ((ker₂.isNear_of_partialCorrelation_ne_zero hfτ).of_floorGroup_mul hτ)
   let S : Set T.G := {σ | t.val.val *ᵥ orbitPoint j σ ∈ Γ.vecsOfSize (60 * 𝔰.n ^ 2 + 6)}
   let S' : Set T.G := {τ | t.val.val *ᵥ orbitPoint j τ ∈ Γ.vecsOfSize (99 * 𝔰.n ^ 2 + 6)}
   have h_supp : ∀ᵐ σ ∂F.floorMeasure j, f σ ≠ 0 → σ ∈ S :=
@@ -656,12 +652,11 @@ lemma Gauge.lintegral_heisenbergMeasure_le_of_heads (hk : F.IsCut W) {i : ℕ} (
   have h_move (n : T.G) (hn : n ∈ S) : ∃ t ∈ floorGroup (i + 1),
       Γ.HasMatrixSize (99 * 𝔰.n ^ 2) (t * n * g).val.val := by
     obtain ⟨-, h_weyl, h_near⟩ := hn
-    obtain ⟨t, ht, -, h_size⟩ : ∃ t ∈ floorGroup (i + 1),
-        Γ.HasMatrixSize (60 * 𝔰.n ^ 2) (t * (weylElem (i + 1) p * (n * g))).val.val ∧
-        Γ.HasMatrixSize (99 * 𝔰.n ^ 2) (t * (n * g)).val.val := by
-      simpa only [inv_mul_cancel_left] using
-        Γ.exists_hasMatrixSize_of_isNear i.isLt hp h_weyl (by simpa using h_near)
-    exact ⟨t, ht, by rwa [mul_assoc]⟩
+    obtain ⟨ξ, hξ, h_box⟩ := h_weyl
+    let t := (floorFactors (i + 1) ξ).1
+    obtain ⟨ht, -, h_size⟩ := Γ.hasMatrixSize_of_nearTranslate i.isLt hp hξ h_box
+      (by simpa using h_near)
+    exact ⟨t, ht, by simpa only [inv_mul_cancel_left, mul_assoc] using h_size⟩
   have h_head (n : T.G) (hn : n ∈ S) : (p i).val ∈ Γ.ofSize (10 * 𝔰.n) := by
     obtain ⟨-, ⟨s, h_box⟩, h_near⟩ := hn
     have h_near' :

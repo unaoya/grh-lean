@@ -2,7 +2,11 @@ module
 
 public import Lib.Adelic.Unitary.Defs
 
-/-! # Integral orthonormality of the standard form -/
+/-!
+# Integral orthonormality for standard forms
+
+The standard signed Hermitian matrix is orthonormal at the finite places.
+-/
 
 @[expose] public section
 

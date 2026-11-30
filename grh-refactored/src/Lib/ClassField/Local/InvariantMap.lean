@@ -169,15 +169,18 @@ lemma exists_isClassOfInvariant :
   obtain ⟨π, hπ⟩ : ∃ π : (unitsModule Γ).H0, ordRat k A π.val = 1 :=
     ⟨_, L.exists_isUniformiser.choose_spec.ordRat_eq_one L⟩
   obtain ⟨φ₀, hφ₀⟩ : ∃ φ : Γ, IsFrob A (residueCard k A) φ := L.frobenius_spec.left
-  choose c hc c_unique using existsUnique_unramified_char hφ₀
+  let c := unramifiedChar hφ₀
+  have hc (r : QZ) : (∀ g ∈ inertiaGroup Γ A, (c r).val g = 0) ∧ (c r).val φ₀ = r :=
+    unramifiedChar_spec hφ₀ r
   -- If `(χ, w) = 0` then `w` is a norm from the fixed field of `χ`. For unramified `χ`, the order
   -- of a norm is a sum of `[Γ : ker χ]` equal integers.
   have index_dvd {χ : QZChar Γ} (hχ : inertiaGroup Γ A ≤ QZChar.ker χ) (w : (unitsModule Γ).H0)
       (n : ℤ) (hn : ordRat k A w.val = n) (h : cyclicClass _ χ w = 0) : ↑(ker χ).index ∣ n := by
     obtain ⟨y, hy⟩ := ((cyclicClass_spec χ).right w).mp h
     -- `y` is fixed by inertia, so its order is an integer.
-    obtain ⟨j, hj⟩ : ∃ j : ℤ, ordRat k A y.val = j :=
-      exists_ordRat_eq_intCast fun g hg ↦ y.property ⟨g, hχ hg⟩
+    let j := (ordRat k A y.val).num
+    have hj : ordRat k A y.val = j :=
+      L.ordRat_eq_num fun g hg ↦ y.property ⟨g, hχ hg⟩
     refine ⟨j, ?_⟩
     qify
     -- `erw`: `corestrictH0` unfolds to `DiscreteModule.sum`, a sum of maps only after unfolding.
@@ -185,12 +188,17 @@ lemma exists_isClassOfInvariant :
         Finset.sum_eq_card_nsmul (b := ↑j)] <;>
       simp [index, Fintype.card_eq_nat_card, ← hj, eq_iff, ↓L.ordRat_eq_zero, decompGroup.val_smul,
         L.mem_decompGroup]
-  -- `c` is additive by the uniqueness in `c_unique`.
-  have c_add (r s : QZ) : c (r + s) = c r + c s := (c_unique _ _ (by simp_all)).symm
+  -- Additivity follows from the values on Frobenius and inertia.
+  have c_add (r s : QZ) : c (r + s) = c r + c s :=
+    unramifiedChar_eq_of_eval_eq hφ₀ (hc (r + s)).1
+      (fun g hg ↦ by simp [(hc r).1 g hg, (hc s).1 g hg])
+      (by simp [(hc (r + s)).2, (hc r).2, (hc s).2])
   refine ⟨((cyclicClass _).flip π).comp (.mk' c c_add),
     (injective_iff_map_eq_zero _).mpr fun r h ↦ ?_, fun χ hχ φ hφ w n hn ↦ ?_⟩
   · -- If `(c r, π) = 0`, the kernel of `c r` has index one, so `r = c r φ₀ = 0`.
-    have h_index : (ker (c r)).index ∣ 1 := mod_cast index_dvd (hc r).left π 1 hπ h
+    have h_ker : inertiaGroup Γ A ≤ ker (c r) :=
+      fun g hg ↦ (QZChar.mem_ker_iff (c r)).2 ((hc r).1 g hg)
+    have h_index : (ker (c r)).index ∣ 1 := mod_cast index_dvd h_ker π 1 hπ h
     have h_frob : φ₀ ∈ ker (c r) := (index_eq_one.mp (Nat.dvd_one.mp h_index)).ge (mem_top φ₀)
     exact (hc r).right.symm.trans h_frob
   -- All classes `(χ, w)` are split by `ker χ`, and `(χ, π)` generates the split classes.
@@ -206,8 +214,9 @@ lemma exists_isClassOfInvariant :
   have h_ord_diff : ordRat k A (j • π - w).val = (j - n : ℤ) := by simp [hπ, hn]
   have h_class_diff : cyclicClass _ χ (j • π - w) = 0 := by simp [hj]
   obtain ⟨i, hi⟩ : ↑(ker χ).index ∣ j - n := index_dvd hχ (j • π - w) _ h_ord_diff h_class_diff
-  have χ_eq : χ = c (χ.val φ) := c_unique _ χ
-    ⟨hχ, (toHom χ).eq_iff.mpr (hχ _ (hφ.inv_mul_mem_inertiaGroup hφ₀))⟩
+  have χ_eq : χ = c (χ.val φ) :=
+    unramifiedChar_eq_of_eval_eq hφ₀ hχ (hc (χ.val φ)).1
+      ((toHom χ).eq_iff.mpr (hχ _ (hφ.inv_mul_mem_inertiaGroup hφ₀)) |>.trans (hc (χ.val φ)).2.symm)
   simpa [← χ_eq, mul_zsmul', index_smul_eq_zero_of_resH2 ⟨_, isOpen_ker χ⟩ (h_split π),
     eq_add_of_sub_eq hi, add_zsmul] using hj.symm
 
@@ -241,8 +250,9 @@ lemma pairMapH2_classOfInvariant_of_ordRat_eq (φ : Γ' →ₜ* Γ) (j : Ω →+
   -- `χ ∘ φ` takes the value `f • r` on a Frobenius `τ` of `k'`.
   obtain ⟨σ, hσ⟩ : ∃ σ : Γ, IsFrob A (residueCard k A) σ := L.frobenius_spec.left
   obtain ⟨τ, hτ⟩ : ∃ τ : Γ', IsFrob A' (residueCard k' A') τ := L'.frobenius_spec.left
-  obtain ⟨χ, χ_unr, rfl⟩ : ∃ χ : QZChar Γ, (∀ g ∈ inertiaGroup Γ A, χ.val g = 0) ∧ χ.val σ = r :=
-    (existsUnique_unramified_char hσ r).exists
+  let χ := unramifiedChar hσ r
+  have χ_unr : ∀ g ∈ inertiaGroup Γ A, χ.val g = 0 := (unramifiedChar_spec hσ r).1
+  have χ_frob : χ.val σ = r := (unramifiedChar_spec hσ r).2
   subst hA
   let χ' : QZChar Γ' := comap φ χ
   -- The image of `w` in `Ω'ˣ` is fixed by `Γ'`, as `w` is fixed by `Γ` and `j` is compatible.
@@ -265,7 +275,8 @@ lemma pairMapH2_classOfInvariant_of_ordRat_eq (φ : Γ' →ₜ* Γ) (j : Ω →+
   have h_map : (pairMapH2 φ (Units.map j).toAdditive.toIntLinearMap) (cyclicClass unitsRep χ w) =
       cyclicClass unitsRep χ' w' :=
     congrArg (Quotient.mk _) (Subtype.ext (funext fun _ ↦ map_zsmul _ _ _))
-  rwa [h_cyc, h_cyc', one_zsmul, χ'_frob, natCast_zsmul, ← map_nsmul, ← mul_smul] at h_map
+  simpa only [h_cyc, h_cyc', one_zsmul, χ'_frob, χ_frob, natCast_zsmul, ← map_nsmul, ← mul_smul]
+    using h_map
 
 /-- For two local Galois data `Γ, k, A` and `Γ', k', A'`, let `φ : Γ' →ₜ* Γ` be continuous and
 `j : Ω →+* Ω'` a ring map with `A'.comap j = A` and `j (φ g • x) = g • j x`. Suppose a `Γ`-invariant
@@ -294,7 +305,10 @@ lemma _root_.New.Cohomology.resH2_classOfInvariant {r : QZ} :
       classOfInvariant V.toSubgroup (fixedFieldOf V.toSubgroup) A (V.index • r) := by
   -- The degree `[Γ : V]` is `e * f`, so this is `pairMapH2_classOfInvariant_of_ordRat_eq` for the
   -- inclusion of `V`, with a uniformiser `π` of `k` as the invariant of order `1`.
-  obtain ⟨e, f, h_ram, -⟩ := (of_finite V).exists_isRamificationData
+  let e := localRamificationIndex k (fixedFieldOf (V : Subgroup Γ)) A V.index
+  have h_ram : IsRamificationData k A (fixedFieldOf (V : Subgroup Γ)) V.index e
+      (localResidueDegree k (fixedFieldOf (V : Subgroup Γ)) A) :=
+    (of_finite V).ramificationData.1
   obtain ⟨π, hπ_unif⟩ : ∃ π : kˣ, IsUniformiser A π.val := L.exists_isUniformiser
   have hπ : ordRat k A (ofBase Γ Ω (Additive.ofMul π)) = 1 := hπ_unif.ordRat_eq_one L
   have hπ_V : ordRat (fixedFieldOf (V : Subgroup Γ)) A

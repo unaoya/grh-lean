@@ -89,14 +89,6 @@ lemma familyMapKernel_apply {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace
     dirac_prod, Measure.map_map hK measurable_prodMk_left]
   rfl
 
-/-- The images of an s-finite measure under a measurable family of maps form an s-finite kernel.
-
-HANDOFF: use `familyMapKernel`, `familyMapKernel_isSFinite` and `familyMapKernel_apply`. -/
-lemma exists_kernel_eq_map {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] {K : X × Z → Y} (hK : Measurable K) :
-    ∃ l : Kernel X Y, IsSFiniteKernel l ∧ ∀ x : X, l x = ζ.map fun z : Z ↦ K (x, z) :=
-  ⟨familyMapKernel ζ K, familyMapKernel_isSFinite ζ K, familyMapKernel_apply ζ hK⟩
-
 /-- Joining two vectors along a bijection of indices preserves the volume. -/
 lemma measurePreserving_sumElim_comp_symm {η : Type} [Fintype η] (e : η ⊕ B ≃ κ) :
     MeasurePreserving (fun p : (η → A) × (B → A) ↦ (p.1 ⊕ᵥ p.2) ∘ e.symm) (volume.prod volume) := by

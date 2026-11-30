@@ -24,8 +24,8 @@ diagonal entry of `Z⁻¹`, has absolute value less than `1`. The file writes do
   element `γ_Z` of `G₁` (`New.RealPlace.coe_gramSection`).
 * `New.RealPlace.measurable_gramSection`: the section is measurable.
 * `New.RealPlace.realFrameGram_gramSection`: `Z(γ_Z) = Z` for `Z ∈ Ω`.
-* `New.RealPlace.exists_eq_mul_gramSection_mul`: by Witt's theorem, `Z(γ) = Z ∈ Ω` determines `γ` up
-  to factors `unipotentOf q * embedH k`, which fix the frame, on both sides.
+* `New.RealPlace.gramSectionTransport` carries the pair of frames of `γ` to those of
+  the section when `Z(γ) = Z ∈ Ω`.
 
 Notions from other files:
 * `New.Shape.BesselIndex`: the index set of the basis `e₁, …, e_ϱ`, `x_k` (`k ∈ κ`), `z`,
@@ -652,44 +652,53 @@ lemma conjTranspose_framePair_mul_mul (γ : 𝔰.G₁) :
   rw [h_pair, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul,
     fromRows_mul_fromCols, frameCols_gram_frameCols, h_upper, h_lower, h_last]
 
-/-- Let `γ ∈ G₁` have frame Gram matrix `Z(γ) = Fᴴ J₁ γ F` (`realFrameGram`) equal to `Z ∈ Ω`. Then
-`γ = u k γ_Z (u' l)⁻¹`, where `γ_Z = gramSection Z`, `u = unipotentOf q` and `u' = unipotentOf r`.
-The elements `k`, `l` lie in the unitary group `U 1` of the identity matrix of size `κ`, which
-`embedH` lets act on the span of the `x_i` (`i ∈ κ`). -/
-lemma exists_eq_mul_gramSection_mul {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) {γ : 𝔰.G₁}
+/-- The left inverse obtained from the Gram matrix of the two frames. -/
+def framePairLeftInverse (γ : 𝔰.G₁) :
+    Matrix (Fin (𝔰.ϱ + 1) ⊕ Fin (𝔰.ϱ + 1)) 𝔰.BesselIndex ℂ :=
+  ((framePair γ)ᴴ * 𝔰.J₁ * framePair γ)⁻¹ * ((framePair γ)ᴴ * 𝔰.J₁)
+
+lemma framePairLeftInverse_mul {γ : 𝔰.G₁} (hγ : realFrameGram γ ∈ 𝔰.openCell) :
+    framePairLeftInverse γ * framePair γ = 1 := by
+  have h_disc : frameDisc 1 (realFrameGram γ) ≠ 0 := fun h_zero ↦
+    (mem_openCell_iff.1 hγ).ne' (by rw [gramDiscReal, h_zero, zero_re])
+  have h_det : IsUnit (((framePair γ)ᴴ * 𝔰.J₁ * framePair γ).det) := by
+    rw [det_gram_framePair 1 (star_one ℂ)]
+    change IsUnit ((-1 : ℂ) ^ 𝔰.n * frameDisc 1 (realFrameGram γ))
+    exact isUnit_iff_ne_zero.2 (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) h_disc)
+  exact (Matrix.mul_assoc ..).trans (nonsing_inv_mul _ h_det)
+
+lemma framePair_gram_eq_gramSection {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) {γ : 𝔰.G₁}
     (hγ : realFrameGram γ = Z) :
-    ∃ (q : 𝔰.UnipotentParams) (k : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (r : 𝔰.UnipotentParams)
-      (l : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)),
-      γ = unipotentOf q * embedH k * gramSection Z * (unipotentOf r * embedH l)⁻¹ := by
-  -- `framePair s` is the frame `F` and its image `s F` side by side. For `γ` and `γ_Z` these
-  -- families have the same invertible Gram matrix, so by Witt's theorem some `g` carries one to the
-  -- other; then `g` and `γ_Z⁻¹ g γ` fix the frame.
-  have h_disc : frameDisc 1 Z ≠ 0 := fun h_zero ↦
-    (mem_openCell_iff.1 hZ).ne' (by rw [gramDiscReal, h_zero, zero_re])
-  have h_left_inv {s : 𝔰.G₁} (hs : realFrameGram s = Z) : HasLeftInv (framePair s) := by
-    -- the Gram determinant is `± 𝗀(Z) ≠ 0`
-    refine .of_isUnit_gram (J := 𝔰.J₁) ((isUnit_iff_isUnit_det _).2 ?_)
-    rw [realFrameGram] at hs
-    rw [det_gram_framePair 1 (star_one ℂ), hs]
-    simp [h_disc]
-  have h_sec : realFrameGram (gramSection Z) = Z := realFrameGram_gramSection hZ
-  obtain ⟨g, hg⟩ : ∃ g : 𝔰.G₁, g.val.val * framePair γ = framePair (gramSection Z) :=
-    witt ⟨I, by simp⟩ isHermitian isUnit (h_left_inv hγ) (h_left_inv h_sec)
-      (by simp only [conjTranspose_framePair_mul_mul, hγ, h_sec])
-  obtain ⟨hg_fix, hg_move⟩ : g.val.val * 𝔰.frameCols = 𝔰.frameCols ∧
-      g.val.val * (γ.val.val * 𝔰.frameCols) = (gramSection Z).val.val * 𝔰.frameCols := by
-    simpa [fromCols_ext_iff, ← mul_inclMatrix] using hg
-  have h_fix : ((gramSection Z)⁻¹ * g * γ).val.val * 𝔰.frameCols = 𝔰.frameCols := by
-    simp [hg_move, Matrix.mul_assoc]
-  let q := dualColsCorrection g 𝔰.dualCols
-  let k := frameFixerFactor hg_fix
-  have hk : g * unipotentOf q = embedH k := frameFixerFactor_spec hg_fix
-  let r := dualColsCorrection ((gramSection Z)⁻¹ * g * γ) 𝔰.dualCols
-  let l := frameFixerFactor h_fix
-  have hl : (gramSection Z)⁻¹ * g * γ * unipotentOf r = embedH l := frameFixerFactor_spec h_fix
-  refine ⟨q, k⁻¹, r, l⁻¹, ?_⟩
-  simp only [map_inv, ← hk, ← hl]
-  group
+    (framePair γ)ᴴ * 𝔰.J₁ * framePair γ =
+      (framePair (gramSection Z))ᴴ * 𝔰.J₁ * framePair (gramSection Z) := by
+  rw [conjTranspose_framePair_mul_mul, conjTranspose_framePair_mul_mul, hγ,
+    realFrameGram_gramSection hZ]
+
+/-- The Witt transport from the frames of `γ` to the frames of the section at `Z`.
+Rewritten from `New.RealPlace.exists_eq_mul_gramSection_mul`. -/
+def gramSectionTransport {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) (γ : 𝔰.G₁)
+    (hγ : realFrameGram γ = Z) : 𝔰.G₁ :=
+  wittTransportOrdered isHermitian isUnit I (by simp) (framePairLeftInverse γ)
+    (framePairLeftInverse (gramSection Z)) (List.ofFn finSumFinEquiv.symm)
+    (framePair_gram_eq_gramSection hZ hγ)
+
+/-- The transport fixes the first frame and carries the second frame to that of the section. -/
+lemma gramSectionTransport_spec {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) (γ : 𝔰.G₁)
+    (hγ : realFrameGram γ = Z) :
+    (gramSectionTransport hZ γ hγ).val.val * 𝔰.frameCols = 𝔰.frameCols ∧
+      (gramSectionTransport hZ γ hγ).val.val * (γ.val.val * 𝔰.frameCols) =
+        (gramSection Z).val.val * 𝔰.frameCols := by
+  have h_source : realFrameGram γ ∈ 𝔰.openCell := hγ.symm ▸ hZ
+  have h_target : realFrameGram (gramSection Z) ∈ 𝔰.openCell :=
+    (realFrameGram_gramSection hZ).symm ▸ hZ
+  let e := finSumFinEquiv (m := 𝔰.ϱ + 1) (n := 𝔰.ϱ + 1)
+  have h_pair := wittTransportOrdered_mul isHermitian isUnit I (by simp)
+    (framePairLeftInverse_mul h_source) (framePairLeftInverse_mul h_target) (List.ofFn e.symm)
+    (List.nodup_ofFn.2 e.symm.injective) (fun i ↦ List.mem_ofFn.2 ⟨e i, e.symm_apply_apply i⟩)
+    (framePair_gram_eq_gramSection hZ hγ)
+  have h_transport : (gramSectionTransport hZ γ hγ).val.val * framePair γ =
+      framePair (gramSection Z) := h_pair
+  simpa [fromCols_ext_iff, ← mul_inclMatrix] using h_transport
 
 end New.RealPlace
 

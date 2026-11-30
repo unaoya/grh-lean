@@ -3,6 +3,7 @@ module
 public import Lib.Adelic.AutomorphicForms.RealConvolution
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.Weil.Unramified.SplitHecke
+public import Lib.Adelic.Unitary.StandardSpaces
 
 /-!
 # Automorphic forms on standard definite spaces as algebraic forms

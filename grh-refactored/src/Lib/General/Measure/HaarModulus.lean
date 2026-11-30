@@ -2,6 +2,7 @@ module
 
 public import Lib.General.LinearAlgebra.IntegralLattices
 public import Lib.General.LinearAlgebra.SmithAlgorithm
+public import Lib.General.Measure.HaarNormalisation
 
 /-!
 # Pushforward of Haar measures, the modulus of GL_n and the generalised index
@@ -59,16 +60,37 @@ def New.unitsMapNonUnital {K R : Type*} [Ring K] [Ring R] (f : K →ₙ+* R) : K
 
 open Matrix Module Basis Submodule
 
+/-- The matrix and its inverse are the coordinate maps of the supplied basis.
+Rewritten from `New.exists_GL_col_mem_of_span`. -/
+noncomputable def New.basisColumnGL {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+    (b : Basis n K (n → K)) : GL n K :=
+  Units.mkOfMulEqOne b.equivFun.symm.toLinearMap.toMatrix' b.equivFun.toLinearMap.toMatrix' (by
+    rw [← LinearMap.toMatrix'_comp]
+    simp)
+
+@[simp]
+lemma New.basisColumnGL_col {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+    (b : Basis n K (n → K)) (i : n) : (basisColumnGL b).val.col i = b i := by
+  have h_single : b.equivFun (b i) = Pi.single i 1 := by
+    funext j
+    simp [Pi.single_apply, eq_comm]
+  funext j
+  change (b.equivFun.symm.toLinearMap.toMatrix') j i = b i j
+  rw [LinearMap.toMatrix'_apply, ← h_single]
+  exact congrFun (b.equivFun.symm_apply_apply (b i)) j
+
 /-- If a set `s` spans `n → K` over a field `K`, then some invertible matrix has all its columns
-in `s`. -/
+in `s`.
+HANDOFF: use `New.basisColumnGL` when the coordinate basis is supplied. -/
 lemma New.exists_GL_col_mem_of_span {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (s : Set (n → K)) (h_span : ⊤ ≤ span K s) :
     ∃ U : GL n K, ∀ i : n, U.val.col i ∈ s := by
   -- take a basis chosen from `s`, reindexed by `n`, as the columns
   let b : Basis n K (n → K) :=
     (ofSpan h_span).reindex (indexEquiv (ofSpan h_span) (Pi.basisFun K n))
-  have h_unit : IsUnit (Matrix.of b)ᵀ := linearIndependent_col_iff_isUnit.1 b.linearIndependent
-  exact ⟨h_unit.unit, fun i ↦ ofSpan_subset h_span (by simp [b])⟩
+  exact ⟨basisColumnGL b, fun i ↦ by
+    rw [basisColumnGL_col]
+    exact ofSpan_subset h_span (by simp [b])⟩
 
 end NonUnitalUnits
 

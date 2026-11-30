@@ -361,7 +361,7 @@ lemma IsMarked.inducingAPlace_spec (h : D.IsMarked Λ) {l : FinPlace D.E} (hl : 
     inducingAPlace (p := p) l ∈ D.aPlaces ∧ inducedPlace (inducingAPlace (p := p) l) = l := by
   classical
   obtain ⟨τ, hτ, hτl⟩ := Finset.mem_image.mp (h.subset_inducedPlaces hl)
-  letI := D.cyclotomicPlaceOrder
+  let := D.cyclotomicPlaceOrder
   unfold inducingAPlace
   dsimp only
   split

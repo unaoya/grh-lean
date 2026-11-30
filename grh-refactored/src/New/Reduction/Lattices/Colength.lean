@@ -155,18 +155,14 @@ lemma colengthDvd_inf_comap_span [IsDomain O] [ValuationRing O] (M : Submodule O
   rw [h_comb]
   split_ifs <;> simp [Ideal.mem_span_singleton, hc i, mul_comm]
 
-/-- Let `O` be a valuation domain and `A` a square matrix over `O` indexed by `ι` whose determinant
-divides `z`. If the submodule `L` of `ι → O` contains the image of `A`, then `L` has colength
-dividing `z` in the sense of `ColengthDvd`: every finite family in `ι → O` is carried into `L` by a
-square matrix, of the size of the family, whose determinant divides `z`.
-
-A consequence of the elementary divisor theorem (Smith normal form) over a valuation domain. -/
-lemma ColengthDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι]
-    {A : Matrix ι ι O} {L : Submodule O (ι → O)} (h_dvd : A.det ∣ z)
-    (h_le : LinearMap.range A.mulVecLin ≤ L) : ColengthDvd (⊤ : Submodule O (ι → O)) L z := by
-  -- Write `A = g · diag(d) · g'` with `g`, `g'` invertible. Let `S s` consist of the vectors `x`
-  -- such that the `j`-th coordinate of `g⁻¹ x` is divisible by `d j` for all `j ∈ s`.
-  obtain ⟨g, -, g', -, d, rfl⟩ := isValuationPair_top.smith_normal_form A
+/-- Apply the colength bound to a matrix with supplied diagonal factors.
+Rewritten from `New.ColengthDvd.of_det_dvd`. -/
+private lemma ColengthDvd.of_det_dvd_of_factors [IsDomain O] [ValuationRing O] [Fintype ι]
+    [DecidableEq ι] (g g' : GL ι O) (d : ι → O) {L : Submodule O (ι → O)}
+    (h_dvd : (g.val * diagonal d * g'.val).det ∣ z)
+    (h_le : LinearMap.range (g.val * diagonal d * g'.val).mulVecLin ≤ L) :
+    ColengthDvd (⊤ : Submodule O (ι → O)) L z := by
+  -- Each constraint asks for divisibility of one coordinate in the basis given by `g`.
   let f (j : ι) : (ι → O) →ₗ[O] O := .proj j ∘ₗ g⁻¹.val.mulVecLin
   let S (s : Finset ι) : Submodule O (ι → O) := ⨅ j ∈ s, Submodule.comap (f j) (Ideal.span {d j})
   -- Each further coordinate costs `d j`.
@@ -187,14 +183,36 @@ lemma ColengthDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] [Decida
   have h_prod : ∏ j, d j ∣ z := .trans (by simp) h_dvd
   simpa using ((h_chain univ).of_dvd h_prod).trans (of_le (z := 1) (h_image.trans h_le))
 
+/-- Let `O` be a valuation domain and `A` a square matrix over `O` indexed by `ι` whose determinant
+divides `z`. If the submodule `L` of `ι → O` contains the image of `A`, then `L` has colength
+dividing `z` in the sense of `ColengthDvd`: every finite family in `ι → O` is carried into `L` by a
+square matrix, of the size of the family, whose determinant divides `z`.
+
+A consequence of the elementary divisor theorem (Smith normal form) over a valuation domain. -/
+lemma ColengthDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι]
+    {A : Matrix ι ι O} {L : Submodule O (ι → O)} (h_dvd : A.det ∣ z)
+    (h_le : LinearMap.range A.mulVecLin ≤ L) : ColengthDvd (⊤ : Submodule O (ι → O)) L z := by
+  obtain ⟨g, -, g', -, d, rfl⟩ := isValuationPair_top.smith_normal_form A
+  exact of_det_dvd_of_factors g g' d h_dvd h_le
+
+/-- The colength of a diagonal image divides the product of its entries.
+Rewritten from `New.ColengthDvd.of_det_dvd`. -/
+lemma ColengthDvd.of_diagonal [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι]
+    (d : ι → O) : ColengthDvd (⊤ : Submodule O (ι → O))
+      (LinearMap.range (diagonal d).mulVecLin) (∏ j, d j) := by
+  refine of_det_dvd_of_factors 1 1 d (by simp [det_diagonal]) ?_
+  simp
+
 /-- Over a valuation domain `O`, the submodule `a • O ^ ι` of `O ^ ι` has colength dividing
 `a ^ #ι` in the sense of `ColengthDvd`: every finite family in `O ^ ι` is carried into `a • O ^ ι`
 by a square matrix whose determinant divides `a ^ #ι`. -/
 lemma colengthDvd_top_smul_top [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι] (a : O) :
     ColengthDvd (⊤ : Submodule O (ι → O)) (a • ⊤) (a ^ Fintype.card ι) := by
-  refine .of_det_dvd (A := a • (1 : Matrix ι ι O)) (by simp) ?_
-  rintro _ ⟨v, rfl⟩
-  simpa [smul_mulVec] using smul_mem_pointwise_smul v a ⊤ mem_top
+  have h_le : LinearMap.range (diagonal fun _ : ι ↦ a).mulVecLin ≤ a • ⊤ := by
+    rintro _ ⟨v, rfl⟩
+    simpa [mulVec_diagonal, Pi.smul_apply, smul_eq_mul] using
+      smul_mem_pointwise_smul v a ⊤ mem_top
+  simpa using (ColengthDvd.of_diagonal (fun _ : ι ↦ a)).trans (ColengthDvd.of_le (z := 1) h_le)
 
 /-- Over a valuation domain `O`, let `N` be a submodule of `V` and `s` a finite set of vectors. The
 colength of `N + z • V` in `N + span s` divides `z ^ #s`, in the sense of `ColengthDvd`: every

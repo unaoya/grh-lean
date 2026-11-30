@@ -1,7 +1,7 @@
 module
 
 public import New.Congruences.GaloisRepresentations.AttachedRepresentations
-public import New.Congruences.Selmer.AuxiliaryPrimes
+public import New.Congruences.Auxiliary.PrimeSets
 
 /-!
 # Main summands and conjugate self-dual representations from type polynomials
@@ -145,9 +145,10 @@ noncomputable def inertiaSpectrumDegree (p r : ℕ) (y : PadicAlgCl ℓ) : ℕ :
   let degrees := (Finset.Icc 1 r).filter fun d ↦ y ^ (p ^ d - 1) = 1
   if h : degrees.Nonempty then degrees.min' h else 0
 
+omit [PadicIso ℓ] in
 /-- A bounded degree witnessing the power relation makes the least degree satisfy it.
 Rewritten from `New.Selmer.IsInertiaSpectrum.exists_pow_eq_one`. -/
-lemma inertiaSpectrumDegree_spec {p r d : ℕ} {y : PadicAlgCl ℓ}
+lemma inertiaSpectrumDegree_spec [PadicIso ℓ] {p r d : ℕ} {y : PadicAlgCl ℓ}
     (hd : d ∈ Set.Icc 1 r) (hy : y ^ (p ^ d - 1) = 1) :
     inertiaSpectrumDegree p r y ∈ Set.Icc 1 r ∧
       y ^ (p ^ inertiaSpectrumDegree p r y - 1) = 1 := by
@@ -201,6 +202,18 @@ lemma IsInertiaSpectrum.of_conjPlace {m : Type} [Fintype m] [DecidableEq m] {l :
     polyKillsAt hR := by simpa using hμ.polyKillsAt_conjPlace hR
     polyKillsAt_conjPlace hR := hμ.polyKillsAt hR }
 
+/-- Apply the supplied tame character and the specified `ℓ`-adic isomorphism.
+Rewritten from `New.Selmer.IsRepOfType.exists_inertia_isRoot_charpoly`. -/
+noncomputable def inertiaLabelCharacter {K : Type*} [CommMonoidWithZero K] (T : MulChar K ℂ) :
+    K →* PadicAlgCl ℓ :=
+  ιℓ.toMonoidHom.comp T
+
+/-- Map the roots of the supplied type polynomial by the character for the tame exponent.
+Rewritten from `New.Selmer.exists_isInertiaSpectrum_chosenPlace`. -/
+noncomputable def inertiaSpectrumFromExponent {k K : Type*} [Field k] [Field K] [Algebra k K]
+    (c : k[X]) (T : MulChar K ℂ) (a : ℕ) : Multiset (PadicAlgCl ℓ) :=
+  (c.aroots K).map (inertiaLabelCharacter (T ^ a))
+
 /-- The eigenvalues of inertia at a chosen place. Let `O.chosenPlace i` divide `p = D.levelPrime l`,
 and let `A` be a place of `Ω = ℚ̄` over it. Each `s` in inertia at `A` has a multiset `μ` of
 `card r + t` roots of unity (`IsInertiaSpectrum`), each of order dividing `p ^ (card r)! - 1` and
@@ -225,7 +238,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
   -- `μ` consists of the images under `ιℓ ∘ T ^ a` of the roots of the scaled type polynomial times
   -- `(X - 1) ^ t`
   let roots : Multiset K := (scaledTypePoly O c i * (X - 1) ^ t).aroots K
-  let μ : Multiset (PadicAlgCl ℓ) := roots.map fun x ↦ ιℓ ((T ^ a) x)
+  let μ := inertiaSpectrumFromExponent (scaledTypePoly O c i * (X - 1) ^ t) T a
   have h_roots (x : K) (hx : x ∈ roots) : aeval x (scaledTypePoly O c i) = 0 ∨ x = 1 ∧ t ≠ 0 := by
     simpa [sub_eq_zero] using (mem_aroots.1 hx).2
   -- every root is killed by `D.levelPrime l ^ (card r)! - 1` and by some `D.levelPrime l ^ d - 1`
@@ -240,7 +253,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
   have h_kill {R : GalRep ℓ D.E m} {k : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)}
       (hR : IsRepOfType (m := m) O k J (fun i ↦ scaledTypePoly O c i * (X - 1) ^ t) S R) :
       PolyKillsAt R A s (μ.map (X - C ·)).prod := by
-    simpa [μ, Multiset.map_map, Function.comp_def] using hR.labelled h_tame
+    simpa [μ, inertiaSpectrumFromExponent, inertiaLabelCharacter, Multiset.map_map, Function.comp_def] using hR.labelled h_tame
   refine ⟨μ,
     { card_eq := ?_
       pow_factorial_eq_one := forall_mem_map_iff.2 fun x hx ↦ h_image x _ (h_order x hx).1
@@ -248,7 +261,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
       polyKillsAt := h_kill
       polyKillsAt_conjPlace := fun hR ↦ ?_ }, fun ht hs_gen h_one ↦ ?_⟩
   · obtain ⟨h_monic, -, h_deg, -⟩ := h_label
-    simp [μ, roots, card_aroots_eq_natDegree, ← C_1,
+    simp [μ, inertiaSpectrumFromExponent, card_aroots_eq_natDegree, ← C_1,
       h_monic.natDegree_mul ((monic_X_sub_C 1).pow t), h_deg, -map_one]
   · obtain ⟨-, d, hd, h_pow_d⟩ := h_order x hx
     exact inertiaSpectrumDegree_spec hd (h_image x _ h_pow_d)
@@ -542,11 +555,11 @@ lemma IsRepOfType.exists_inertia_isRoot_charpoly (hc : IsLiftSetting O c ϑ) {R 
   -- `s` has tame exponent `1`, and `τ` is the faithful character followed by `ιℓ`
   let K : Type := AlgebraicClosure (ResField (O.chosenPlace i))
   let T : MulChar K ℂ := faithfulChar _
-  let τ : K →* PadicAlgCl ℓ := ιℓ.toMonoidHom.comp T
+  let τ := inertiaLabelCharacter T
   let Z : Multiset K := (Selmer.scaledTypePoly O c i).aroots K
   obtain ⟨⟨s, hs⟩, -⟩ := GaloisRep.exists_isTameExponent T hA (card r)
   have h_poly : PolyKillsAt R A s (Z.map fun ξ ↦ X - C (τ ξ)).prod := by
-    simpa [τ] using hR.labelled hs
+    simpa [τ, inertiaLabelCharacter] using hR.labelled hs
   have h_root (x : PadicAlgCl ℓ) (hx : (Z.map fun ξ ↦ X - C (τ ξ)).prod.IsRoot x) :
       ∃ ξ ∈ Z, x = τ ξ := by
     simpa [eval_multiset_prod, sub_eq_zero] using hx

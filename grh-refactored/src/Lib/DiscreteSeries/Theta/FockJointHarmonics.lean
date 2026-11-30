@@ -21,7 +21,7 @@ The proof of uniqueness has three steps.
 
 ## Main definitions and results
 
-* `New.IsMatch.unique`, `New.IsJointHarmonic.exists_eq_smul_of_row_weight`,
+* `New.IsMatch.eq_smul_matchingScalar`, `New.IsJointHarmonic.exists_eq_smul_of_row_weight`,
   `New.IsJointHarmonic.exists_eq_smul_of_column_weight`: the joint harmonic is unique up to a
   scalar, and one of its two weights suffices for this.
 * `New.IsMatch.eval_matchingPoint_ne_zero`: a pre-joint harmonic does not vanish at the point
@@ -632,19 +632,6 @@ theorem IsMatch.eq_smul_matchingScalar (hm : IsMatch T l l') {P Q : MvPolynomial
     rw [map_sub, smul_eval, div_mul_cancel₀ _ (hm.eval_matchingPoint_ne_zero hQ), sub_self]
   change P = c • Q
   exact by_contra fun h_ne ↦ hm.eval_matchingPoint_ne_zero (hP.sub_smul hQ h_ne) value_zero
-
-/-- Uniqueness of the joint harmonic up to a scalar. If the parameters `l` of the rows and `l'` of
-the columns match, then any two pre-joint harmonics of `T` (nonzero polynomials killed by the
-Laplacians and the compact raising operators of both sides, of weight `l.lowestKType` for the rows)
-are proportional.
-
-This proves the case of the multiplicity one part of Howe's (GL, GL)-duality that is used.
-
-HANDOFF: use `matchingScalar` and `IsMatch.eq_smul_matchingScalar`. -/
-theorem IsMatch.unique (hm : IsMatch T l l') {P Q : MvPolynomial ι ℂ}
-    (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
-    ∃ c : ℂ, P = c • Q :=
-  ⟨matchingScalar T l l' P Q, hm.eq_smul_matchingScalar hP hQ⟩
 
 /-- Let `Φ` be a joint harmonic for `T`, `l`, `l'`: a nonzero polynomial, with `l` and `l'`
 matching, that is `K`-highest for the row and column actions with the weights of the two lowest

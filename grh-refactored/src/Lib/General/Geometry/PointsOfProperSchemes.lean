@@ -1,8 +1,10 @@
 module
 
-public import Lib.Cohomology.ProperBaseChange.PlaceSpace
+public import Lib.General.Geometry.ProperFunctors
+public import Lib.General.Algebra.PreValuationTestRings
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Lib.General.Geometry.EtaleCharts
-public import Lib.Shimura.AbelianScheme.Basic
+public import Lib.General.Geometry.AdditiveSchemes
 public import Lib.General.Algebra.FunctorConstructions
 public import Lib.General.Geometry.SchemesOver
 

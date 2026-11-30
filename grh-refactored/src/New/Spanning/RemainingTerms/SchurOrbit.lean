@@ -876,8 +876,9 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
   have hτ : 2 ≤ S.tailScale := two_le_tailScale
   have hV : 0 < S.unipotentCovolume := S.unipotentCovolume_pos
   have hb : 0 < S.b := b_pos
-  obtain ⟨D, -, hD, hD_vol, hD_finite⟩ :=
-    S.exists_isAddFundamentalDomain_columnLattice (Fin (min 𝔰.ϱ j)) c
+  let D := S.columnLatticeDomain (Fin (min 𝔰.ϱ j)) c
+  obtain ⟨-, hD, hD_vol, hD_finite⟩ :=
+    S.columnLatticeDomain_spec (Fin (min 𝔰.ϱ j)) c
   set d : ℕ := min 𝔰.ϱ j * 𝔰.k * numInfPlaces E with hd
   set orbit : Set (S.G E) := doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c')
   set index : ℕ := S.isotropicRowsIndex j (S.translateByClassReps c c' γ)
@@ -896,8 +897,10 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
     refine tsum_orbit_le_of_isLatticeTranslate h_over h_rank
       (fun p ↦ ∫⁻ x in D, S.schurWeight c' p _ (u * S.eichlerShift j x * y)) _
       fun B hB p₀ hp₀ l hl ↦ ?_
-    choose L hL using fun v : InfinitePlace E ↦
-      exists_triangularFrameChange (min_le_left 𝔰.ϱ j) (y v) (h_rank.det_subframeBlock_ne_zero v)
+    let L (v : InfinitePlace E) :=
+      triangularFrameChange (min_le_left 𝔰.ϱ j) (y v) (h_rank.det_subframeBlock_ne_zero v)
+    have hL (v : InfinitePlace E) :=
+      triangularFrameChange_spec (min_le_left 𝔰.ϱ j) (y v) (h_rank.det_subframeBlock_ne_zero v)
     let ω (v : InfinitePlace E) := triangularFrameBasis (min_le_left 𝔰.ϱ j) (y v)
       (realFrameGram (S.ratToInf γ v)) (L v)
     let φ := schurProductMajorant j γ p₀ u ω L

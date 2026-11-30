@@ -34,6 +34,24 @@ variable {A B : Over S} [AddObj A] [AddObj B] (f : A ⟶ B)
 additive on U-points for every U. -/
 abbrev IsAdditive : Prop := IsAddMonHom f
 
+section UniversalAdditivity
+
+variable {f}
+
+/-- A morphism `f : A ⟶ B` of commutative group objects is a homomorphism if it is additive on the
+universal pair of points, the two projections `fst A A` and `snd A A` of `A ⊗ A`. -/
+lemma isAdditive_of_universal (h_univ : (fst A A + snd A A) ≫ f = fst A A ≫ f + snd A A ≫ f) :
+    IsAdditive f := by
+  constructor
+  · -- At the point `(0, 0)` of `A ⊗ A`, `h_univ` reads `f 0 = f 0 + f 0`, so `f 0 = 0`.
+    have h_at_zero : (0 : 𝟙_ (Over S) ⟶ A) ≫ f = 0 ≫ f + 0 ≫ f := by
+      simpa [comp_add_assoc, comp_add] using (0 : 𝟙_ (Over S) ⟶ A ⊗ A) ≫= h_univ
+    simpa [Hom.zero_def] using h_at_zero
+  · -- The addition of `A` is `fst A A + snd A A`, so this is `h_univ`.
+    simpa [add_eq_add, comp_add] using h_univ
+
+end UniversalAdditivity
+
 /-- The pull-back of a commutative group object A along b is a commutative group object. -/
 @[irreducible]
 instance pullbackAddObj : AddObj ((pullback b).obj A) where

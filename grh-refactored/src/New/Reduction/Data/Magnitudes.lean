@@ -8,7 +8,7 @@ public import New.Reduction.Data.AdmissibleData
 The class `New.Data.HasLogBound D u F l` says `|F| ≤ exp l` for `u = true` (`New.Data.HasLogUpper`)
 and `exp l ≤ F` for `u = false` (`New.Data.HasLogLower`). Instance search computes the exponent `l`
 from the shape of `F`, and comparing exponents then proves inequalities between the numbers attached
-to the data `D`. A table of the sizes is in `New.Reduction.Data.Sizes`.
+to the data `D`. A table of the sizes is in `New.Foundation.Fields.Sizes`.
 
 ## Main definitions and results
 

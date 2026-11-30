@@ -2,7 +2,6 @@ module
 
 public import Lib.DiscreteSeries.FlenstedJensen.FlagDensities
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
-public import Lib.GLn.SchurModule.Basic
 
 /-!
 # Flensted-Jensen's integral, analyticity of c_λ and its Casimir eigenvalue

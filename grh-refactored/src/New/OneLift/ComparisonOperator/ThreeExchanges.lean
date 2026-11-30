@@ -1,13 +1,13 @@
 module
 
 public import Lib.SiegelWeil.Reproduction
-public import New.Determinant.Exchange.ExplicitMatching
+public import New.OneLift.ComparisonOperator.ExplicitMatching
 public import New.OneLift.ComparisonOperator.FirstFactors
 
 /-!
 # Three exchanges: the carrier, the third exchange and its left side as a theta series
 
-The exchange identity (`New.Rows.exists_mul_stdClassSum_eq_integral_modKernel`) is applied three
+The exchange identity (`New.Exchange.exists_classSum_eq_thetaIntegral_up_to_scale`) is applied three
 times, until only a number is left of the twist. The first two exchanges evaluate a class sum of
 twisted square kernels on the space S of signature (2m, m) as a multiple of the carrier φ° =
 `New.Rows.carrierForm`, the theta lift of the constant function 1 from the definite group U(0, m) to
@@ -228,13 +228,13 @@ lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_e
           (modKernelStdSpace (stdSpace E (Fin m)) α α 𝔪
             (fun x : Matrix (Fin m) (Fin m) 𝔪.ResidueRing ↦ χ x.det)
             (∏ τ : InfinitePlace E, variableMinor τ id id ^ k τ) g) = 1 := by
-  -- `exists_mul_stdClassSum_eq_integral_modKernel` equates a multiple of the class sum of the
+  -- `exists_classSum_eq_thetaIntegral_up_to_scale` equates a multiple of the class sum of the
   -- kernel of `(W, I_m)` with an integral of the kernel of `(V', W)`. For `W = I_m` and `V' = 0`
   -- the data `χ ∘ det` and `1` are matched functions, and the integral is `1`.
   obtain ⟨C, h_match⟩ :=
-    exists_mul_stdClassSum_eq_integral_modKernel (stdSpace E (Fin m)) (.sumEmpty Empty Empty)
+    exists_classSum_eq_thetaIntegral_up_to_scale (stdSpace E (Fin m)) (.sumEmpty Empty Empty)
       (stdSpace E Empty)
-      (.emptySum Empty (Fin m)) (.emptySum Empty (Fin m)) (.sumEmpty (Fin m) Empty) rfl (d := m / 2)
+      (.emptySum Empty (Fin m)) (.emptySum Empty (Fin m)) (.sumEmpty (Fin m) Empty) rfl (gap := m / 2)
       (by grind [Fintype.card_fin, Fintype.card_empty])
       (by grind [Fintype.card_fin, Fintype.card_empty, NeZero]) fun τ : InfinitePlace E ↦ Fin (k τ)
   refine ⟨C, fun {𝔪 α χ} h_tame ↦ ?_⟩
@@ -245,7 +245,7 @@ lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_e
   · simp [stackedDet, ← det_reindex_self (.emptySum Empty (Fin m)), det_apply, variableMinor,
       stackedDetProd]
   -- Up to the factor `α (det x)⁻¹` the kernel with the zero space has the standard characters.
-  · rw [← integral_modKernel_matchedPoly_of_isEmpty (stdSpace E (Fin m)) (.sumEmpty Empty Empty)
+  · rw [← integral_modKernel_signedBlockDeterminantPoly_of_isEmpty (stdSpace E (Fin m)) (.sumEmpty Empty Empty)
       (stdSpace E Empty) (.sumEmpty (Fin m) Empty) (𝔪 := 𝔪) (ι := fun τ ↦ Fin (k τ)) α 0 g]
     refine integral_congr_ae (.of_forall fun x ↦ ?_)
     simpa using (modKernel_twist _ _ 1 1 𝔪 1 α 1 _ x g).symm
@@ -307,16 +307,16 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
               1 x h) = carrierForm E m x := by
   -- Two exchanges are chained by `mul_stdClassSum_eq_integral_mul_modKernel`. The first is
   -- `exists_mul_stdClassSum_modKernelStdSpace_eq_one` for `c⁻¹`, conjugated so that it lives on
-  -- `I_m⁻`; the second is `exists_mul_stdClassSum_eq_integral_modKernel` with `W = I_m ⊕ S`,
+  -- `I_m⁻`; the second is `exists_classSum_eq_thetaIntegral_up_to_scale` with `W = I_m ⊕ S`,
   -- `V' = I_m⁻` and `V = I_{3m}`. The kernel on `W` then splits into the summand of `carrierCoeff`
   -- and the kernel on `S`. Below, `J` is `I_m` and `H` is `S`.
   let J : Space E (Fin m) 1 := stdSpace E (Fin m)
   let H := signedSpace E (1 ⊕ᵥ -1 : Fin (2 * m) ⊕ Fin m → ℤˣ)
   obtain ⟨C₁, h_full⟩ := exists_mul_stdClassSum_modKernelStdSpace_eq_one (m := m) E hm_even 0
   obtain ⟨C₂, h_match⟩ :=
-    exists_mul_stdClassSum_eq_integral_modKernel (J.sum H) (.emptySum Empty _) J.neg 1
+    exists_classSum_eq_thetaIntegral_up_to_scale (J.sum H) (.emptySum Empty _) J.neg 1
       (.trans (.emptySum ..) (.sumComm ..))
-      (.sumAssoc ..) (by aesop) (d := m) (by simp +arith)
+      (.sumAssoc ..) (by aesop) (gap := m) (by simp +arith)
       (by grind [Fintype.card_sum, Fintype.card_fin, NeZero]) fun _ : InfinitePlace E ↦ Empty
   let n := stdClassSumNegPhase E m
   obtain ⟨hn_norm, h_conj⟩ := stdClassSumNegPhase_spec E (m := m)
@@ -347,9 +347,9 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
   -- `(I_m⁻, H)` with datum 1.
   have h_move := mul_stdClassSum_eq_integral_mul_modKernel J.neg H (β' := 1) h_tame.1
     (P := ∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) (g := x) h_neg
-    (Ψ' := 1) (fun _ _ ↦ rfl) fun Φ Ψ h_partner h ↦ by
-      simpa [det_apply, two_mul, ← tsub_tsub, variableMinor, stackedDetProd, matchedPoly,
-        pairedDetProd] using! h_sum₂ 0 h_partner 1 (.sum ((1, h), x))
+    (Ψ' := 1) (fun _ _ ↦ rfl) fun Φ Ψ h_matched h ↦ by
+      simpa [det_apply, two_mul, ← tsub_tsub, variableMinor, stackedDetProd, signedBlockDeterminantPoly,
+        pairedDetProd] using! h_sum₂ 0 h_matched 1 (.sum ((1, h), x))
   simp_rw [mul_classSum, classSum_comm (G := Gf E (Fin m))] at h_move
   -- Split the kernel on `W`; the result is the claim times `c (det x)` on both sides.
   have h_split :
@@ -531,7 +531,7 @@ level `rowFixingLevel` is `J_Λ` and `columnDatum` is the datum `Ψ_Λ` on `W_j`
 
 section LineIdentity
 
-open Function Fintype Matrix Rows WeilData Sum Additive
+open Function Fintype Matrix Rows WeilData Sum Additive Exchange
 variable {P : Parameters} {D : Data P}
 
 open NumberField (InfinitePlace)
@@ -688,23 +688,23 @@ lemma isTameFor_twistedChiMPow_mul_carrierChar :
 `W' = W_j ⊕ (E^j)⁻ ⊕ E^{3m-j} ⊕ W♭`: the space `W_j = D.spaceW j`, its padding, and the definite
 space `W♭` on the `6m + 1` indices `D.FlatIndex`. The variables at an infinite place `τ` form a
 matrix with rows the basis of `W`, listed by sign through `signOrder j`, and `2m` positive and `m`
-negative columns. For complex matrices `η_{τ k}` with `2m` rows, `matchedPoly` is the product of a
+negative columns. For complex matrices `η_{τ k}` with `2m` rows, `signedBlockDeterminantPoly` is the product of a
 power of the determinant of the negative block and of the `det (η_{τ k} y_τ)`, with `y_τ` the
 positive block. The choice `i` consists of a class of `U(W♭)` and lists `i.rows τ k` of `2m` row
 indices, `k < D.reducedHalfGap`. The matrices `constantRows` have as rows either basis vectors of
 `W_j` and the padding, or the rows `i.rows τ k` of `D.shortRows i`, an invertible matrix over `E`
 with small rows in the lattice of the class, read at `τ` by the embedding `Φ τ`. For them
-`matchedPoly` involves only the rows of `W'`: it is `paddedMinorProd j`, a product of minors in the
+`signedBlockDeterminantPoly` involves only the rows of `W'`: it is `paddedMinorProd j`, a product of minors in the
 rows of `W_j` and the padding, times the determinants `pairedDetProd` in the rows of `W♭`. The maps
 `renameRowsCols` place each factor in its block of rows. -/
 lemma matchedPoly_constantRows (i : D.RowChoice) :
-    matchedPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows i)) =
+    signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows i)) =
       renameRowsCols inr id (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id
         (pairedDetProd
           (fun (τ : InfinitePlace D.E) (r : D.FlatIndex) (c : Fin (2 * D.m)) ↦ .X ⟨τ, r, inl c⟩)
           fun (τ : InfinitePlace D.E) (k : Fin D.reducedHalfGap) ↦
             ((D.shortRows i).map (Φ τ)).submatrix (i.rows τ k) id)) := by
-  simp [signOrder, matchedPoly, pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
+  simp [signOrder, signedBlockDeterminantPoly, pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
     prod_sigma,
     AlgHom.map_det, Matrix.map, ← Finset.prod_mul_distrib, negIndex, constantRows, regroupEquiv]
   -- What is left: the exponent of the negative minor, the positive minors of `paddedMinorProd`, and
@@ -763,7 +763,7 @@ lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn : ∃ (C : ℂ) (c : D.Twist 
     ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
     ∀ (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)),
       c ϑ * thirdExchangeLeftSide ϑ j i g = choiceFn j i g := by
-  -- Apply `exists_mul_stdClassSum_eq_integral_modKernel` to `W = E^{3m} ⊕ W'`, `V″` and the space
+  -- Apply `exists_classSum_eq_thetaIntegral_up_to_scale` to `W = E^{3m} ⊕ W'`, `V″` and the space
   -- of signature `(2m, m)`, and sum it over the classes of `E^{3m}`;
   -- `exists_mul_stdClassSum_eq_carrierForm` turns the square kernel of the latter space into the
   -- carrier. The datum `ψ^inv_Λ` costs the constant `N`.
@@ -773,7 +773,7 @@ lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn : ∃ (C : ℂ) (c : D.Twist 
   have h_large : 2 * card (Fin D.m) + 2 ≤ card (D.CarrierIndex ⊕ FirstFactorIndex j) := by
     grind [card_sum, card_fin]
   choose C₃ c₃ hc₃_norm h_third using
-    exists_mul_stdClassSum_eq_integral_modKernel
+    exists_classSum_eq_thetaIntegral_up_to_scale
       ((stdSpace D.E D.CarrierIndex).sum (enlargedSpace j)) (.refl _)
       (signedSpace D.E (1 ⊕ᵥ -1)) 1 (posEquiv j) (signOrder j) (signs_eq_blockSigns_signOrder j)
       card_V h_large (DetIndex j)
@@ -947,7 +947,7 @@ and `New.Data.kernelWeight j` the weight of the complementary theta kernel.
 
 section NaturalFormHolomorphic
 
-open Matrix Rows Function
+open Matrix Rows Function Exchange
 open NumberField (InfinitePlace)
 variable {P : Parameters} {D : Data P} {j : D.LiftIndex}
 

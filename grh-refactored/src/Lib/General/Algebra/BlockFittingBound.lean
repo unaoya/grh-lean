@@ -186,23 +186,24 @@ lemma addVal_le_length_torsionBy {X : Type} [AddCommGroup X] [Module O X] {a : O
   exact length_le_of_injective ((Ideal.span {a}).liftQ mulW h_ker.le)
     (LinearMap.ker_eq_bot.1 ((Ideal.span {a}).ker_liftQ_eq_bot' mulW h_ker))
 
-/-- Let O be a discrete valuation ring with normalized valuation v = `addVal O` and fraction field
-K, and write `DivisibleQuot O` for K/O. Let ψ : A → M_d(O) be onto and N an A-submodule of A^ι.
-If all w in ((K/O)^d)^ι with ∑ j, ψ(t j) • w_j = 0 for every t ∈ N lie in a submodule Z of length
-at most b, then some square matrix B with rows in N has v(det ψ(B)) ≤ b, where ψ(B) is read as a
-block matrix. A matrix acts on (K/O)^d by multiplication. -/
-lemma exists_rows_addVal_det_le_of_divisible {ι A d : Type} [Fintype ι] [DecidableEq ι] [Ring A]
-    [Algebra O A] [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O)
+omit [DVR O] in
+/-- The uniformizer power used to bound a divisible quotient by its finite length.
+Rewritten from `New.Selmer.exists_rows_addVal_det_le_of_divisible`. -/
+def divisibleLengthModulus (ϖ : O) (b : ℕ) : O := ϖ ^ (b + 1)
+
+/-- With a supplied uniformizer, the length comparison uses a specified quotient modulus. -/
+lemma exists_rows_addVal_det_le_of_divisible_of_uniformizer {ι A d : Type} [Fintype ι] [DecidableEq ι] [Ring A]
+    [Algebra O A] [Fintype d] [DecidableEq d]
+    (ϖ : O) (hϖ : Irreducible ϖ) (ψ : A →ₐ[O] Matrix d d O)
     (hψ : Function.Surjective ψ) (N : Submodule A (ι → A)) {b : ℕ}
     {Z : Submodule O (ι → d → DivisibleQuot O)} (hZ : length O Z ≤ b)
     (hZ_mem : ∀ w : ι → d → DivisibleQuot O, (∀ t ∈ N, ∑ j : ι, ψ (t j) • w j = 0) → w ∈ Z) :
     ∃ B : Matrix ι ι A,
       (∀ i : ι, B i ∈ N) ∧ addVal O (Matrix.comp ι ι d d O (B.map ψ)).det ≤ b := by
   -- Take `p = ϖ ^ (b + 1)`. Division by `p` embeds the vectors modulo `p` killed by `N` in `Z`.
-  obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
-  let p : O := ϖ ^ (b + 1)
+  let p : O := divisibleLengthModulus ϖ b
   have hp : p ≠ 0 := pow_ne_zero _ hϖ.ne_zero
-  have hb : (b : ℕ∞) < addVal O p := by simp [p, hϖ, ENat.lt_natCast_add_one_iff]
+  have hb : (b : ℕ∞) < addVal O p := by simp [p, divisibleLengthModulus, hϖ, ENat.lt_natCast_add_one_iff]
   let E : (ι → d → QuotSpan p) →ₗ[O] (ι → d → DivisibleQuot O) :=
     ((divQuot p).compLeft d).compLeft ι
   have hE : Function.Injective E := (divQuot_injective hp).comp_left.comp_left
@@ -214,5 +215,21 @@ lemma exists_rows_addVal_det_le_of_divisible {ι A d : Type} [Fintype ι] [Decid
   have h_comm (j : ι) : ψ (t j) • E w j = (divQuot p).compLeft d (ψ (t j) • w j) :=
     funext fun l ↦ by simp [E, map_sum, map_smul]
   simp only [h_comm, ← map_sum, hw t ht, map_zero]
+
+/-- Let O be a discrete valuation ring with normalized valuation v = `addVal O` and fraction field
+K, and write `DivisibleQuot O` for K/O. Let ψ : A → M_d(O) be onto and N an A-submodule of A^ι.
+If all w in ((K/O)^d)^ι with ∑ j, ψ(t j) • w_j = 0 for every t ∈ N lie in a submodule Z of length
+at most b, then some square matrix B with rows in N has v(det ψ(B)) ≤ b, where ψ(B) is read as a
+block matrix. A matrix acts on (K/O)^d by multiplication.
+HANDOFF: use `exists_rows_addVal_det_le_of_divisible_of_uniformizer` with a supplied uniformizer. -/
+lemma exists_rows_addVal_det_le_of_divisible {ι A d : Type} [Fintype ι] [DecidableEq ι] [Ring A]
+    [Algebra O A] [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O)
+    (hψ : Function.Surjective ψ) (N : Submodule A (ι → A)) {b : ℕ}
+    {Z : Submodule O (ι → d → DivisibleQuot O)} (hZ : length O Z ≤ b)
+    (hZ_mem : ∀ w : ι → d → DivisibleQuot O, (∀ t ∈ N, ∑ j : ι, ψ (t j) • w j = 0) → w ∈ Z) :
+    ∃ B : Matrix ι ι A,
+      (∀ i : ι, B i ∈ N) ∧ addVal O (Matrix.comp ι ι d d O (B.map ψ)).det ≤ b := by
+  obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
+  exact exists_rows_addVal_det_le_of_divisible_of_uniformizer ϖ hϖ ψ hψ N hZ hZ_mem
 
 end New.Selmer

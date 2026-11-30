@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.RationalPoints
-public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.Places.SUnitsAndClassNumber
 
 /-!
 # Transference, first minima and short bases of lattices of hermitian spaces
@@ -156,6 +156,23 @@ lemma weak_transference (Λ : Submodule ℤ E) [Module.Finite ℝ E] {ρ : ℝ} 
   rw [h_two] at two_pow_le
   exact two_pow_le.not_gt (one_lt_pow₀ one_lt_two hm.ne')
 
+/-- Round the remaining displacement along a supplied lattice vector after approximation in
+its orthogonal complement. Rewritten from `New.weak_transference_covering_radius`. -/
+noncomputable def coveringRadiusStep (u x b : E) : E :=
+  x + round (inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2) • b
+
+/-- Rounding costs at most half the length of the supplied lattice vector. -/
+lemma coveringRadiusStep_dist_le (u x b : E) :
+    let t := inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2
+    ‖u - coveringRadiusStep u x b‖ ≤ ‖u - x - t • b‖ + 1 / 2 * ‖b‖ := by
+  let t := inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2
+  change ‖u - (x + round t • b)‖ ≤ _
+  calc ‖u - (x + round t • b)‖
+    _ ≤ ‖u - x - t • b‖ + |t - round t| * ‖b‖ := by
+      grw [← sub_sub, norm_sub_le_norm_sub_add_norm_sub _ (t • b), ← Int.cast_smul_eq_zsmul ℝ,
+        ← sub_smul, norm_smul, Real.norm_eq_abs]
+    _ ≤ _ := by grw [abs_sub_round]
+
 /-- Covering radius. Let `Λ` be a subgroup of a Euclidean space of dimension `m`. If the nonzero
 vectors of its dual (the `y` with `⟪y, x⟫ ∈ ℤ` for all `x ∈ Λ`) have length at least `ρ > 0`, then
 every vector `u` lies within distance `m ^ 2 / ρ` of some vector of `Λ`.
@@ -180,15 +197,13 @@ lemma weak_transference_covering_radius (Λ : Submodule ℤ E) [Module.Finite �
     obtain ⟨_, ⟨x, hx, rfl⟩, norm_x⟩ :=
       ih Λ' h_dual' ((ℝ ∙ b)ᗮ.orthogonalProjectionOnto u) (finrank_orthogonal_span_singleton hb_ne)
     -- The projection of `u - x` is `u - x - t • b` for a real `t`; round `t` to an integer.
-    obtain ⟨t, ht⟩ : ∃ t : ℝ, ‖u - x - t • b‖ ≤ n ^ 2 / ρ :=
-      ⟨inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2, by
-        simpa [starProjection_singleton, sub_sub_sub_comm u, ← sub_smul] using norm_x⟩
-    refine ⟨x + round t • b, add_mem hx (smul_mem _ _ hb), ?_⟩
-    calc ‖u - (x + round t • b)‖
-      _ ≤ ‖u - x - t • b‖ + |t - round t| * ‖b‖ := by
-        grw [← sub_sub, norm_sub_le_norm_sub_add_norm_sub _ (t • b), ← Int.cast_smul_eq_zsmul ℝ,
-          ← sub_smul, norm_smul, Real.norm_eq_abs]
-      _ ≤ n ^ 2 / ρ + 1 / 2 * (2 * (n + 1 : ℕ) / ρ) := by grw [ht, abs_sub_round, norm_b, hn]
+    let t : ℝ := inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2
+    have ht : ‖u - x - t • b‖ ≤ n ^ 2 / ρ := by
+      simpa [t, starProjection_singleton, sub_sub_sub_comm u, ← sub_smul] using norm_x
+    refine ⟨coveringRadiusStep u x b, add_mem hx (smul_mem _ _ hb), ?_⟩
+    calc ‖u - coveringRadiusStep u x b‖
+      _ ≤ ‖u - x - t • b‖ + 1 / 2 * ‖b‖ := coveringRadiusStep_dist_le u x b
+      _ ≤ n ^ 2 / ρ + 1 / 2 * (2 * (n + 1 : ℕ) / ρ) := by grw [ht, norm_b, hn]
       _ ≤ (n + 1 : ℕ) ^ 2 / ρ := by
         field_simp
         push_cast
@@ -791,15 +806,37 @@ lemma firstMinimum_le_norm_of_inner_int {d : 𝓞 E} (hd : d ≠ 0)
     _ = ⟪x, V.archCoords ((2 / d.val) • ξ)⟫ := by simp [h_pair, hc, dotProduct, fst_sum]
     _ = k := hk
 
+/-- The predicate tested on a rational lattice vector at the archimedean places.
+Rewritten from `New.Space.exists_norm_sub_archCoords_le`. -/
+def IsArchApproximation (d : 𝓞 E) (u : EuclideanSpace ℂ (InfinitePlace E × n))
+    (a : n → E) : Prop :=
+  a ∈ V.baseLattice ∧ ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
+    (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum
+
+open scoped Classical in
+/-- Take the first adequate vector from a supplied enumeration of rational candidates.
+Rewritten from `New.Space.exists_norm_sub_archCoords_le`. -/
+noncomputable def firstArchApproximation {m : ℕ} (d : 𝓞 E)
+    (u : EuclideanSpace ℂ (InfinitePlace E × n)) (candidates : Fin m → n → E)
+    (h : ∃ i, V.IsArchApproximation d u (candidates i)) : n → E :=
+  candidates (Fin.find (fun i ↦ V.IsArchApproximation d u (candidates i)) h)
+
+open scoped Classical in
+/-- The selected rational candidate belongs to the lattice and meets the distance bound. -/
+lemma firstArchApproximation_spec {m : ℕ} (d : 𝓞 E)
+    (u : EuclideanSpace ℂ (InfinitePlace E × n)) (candidates : Fin m → n → E)
+    (h : ∃ i, V.IsArchApproximation d u (candidates i)) :
+    V.IsArchApproximation d u (V.firstArchApproximation d u candidates h) :=
+  Fin.find_spec h
+
 /-- Approximation by lattice vectors. Let `d` be a nonzero element of the different of `E`. Every
 point `u` of the archimedean coordinate space lies within `(2 f n)² / λ` of the archimedean
 coordinates of `(2 / d) a` for some `a` in the lattice `V.baseLattice`. Here `n` in the bound means
 `Fintype.card n`, and `f` is the number of infinite places. `λ` is the first minimum
 `V.firstMinimum` of `V`, cut off at `1`. -/
-lemma exists_norm_sub_archCoords_le {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ differentIdeal ℤ (𝓞 E))
+lemma exists_archApproximation {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ differentIdeal ℤ (𝓞 E))
     (u : EuclideanSpace ℂ (InfinitePlace E × n)) :
-    ∃ a ∈ V.baseLattice, ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
-      (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum := by
+    ∃ a, V.IsArchApproximation d u a := by
   -- Transference for `2 d⁻¹ L` in the coordinate space, of real dimension `2 f n`; a nonzero
   -- vector of its dual has length at least `V.firstMinimum`.
   let Λ : Submodule ℤ (EuclideanSpace ℂ (InfinitePlace E × n)) :=
@@ -811,8 +848,26 @@ lemma exists_norm_sub_archCoords_le {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ 
     V.firstMinimum_le_norm_of_inner_int hd h_diff hx_ne fun ξ hξ ↦
       let ⟨k, hk⟩ := hx _ ⟨ξ, hξ, rfl⟩
       ⟨k, by simpa using hk.symm⟩
-  simpa [Λ, ← mem_toAddSubgroup, finrank_real_of_complex] using
+  simpa [IsArchApproximation, Λ, ← mem_toAddSubgroup, finrank_real_of_complex] using
     weak_transference_covering_radius Λ V.firstMinimum_pos h_dual u
+
+/-- A rational lattice vector meets the covering bound at the given point.
+HANDOFF: use `firstArchApproximation` when the finite candidates are available. -/
+lemma exists_norm_sub_archCoords_le {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ differentIdeal ℤ (𝓞 E))
+    (u : EuclideanSpace ℂ (InfinitePlace E × n)) :
+    ∃ a ∈ V.baseLattice, ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
+      (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum :=
+  V.exists_archApproximation hd h_diff u
+
+/-- A list covering all adequate rational vectors contains a valid candidate. -/
+lemma exists_archApproximationCandidate {m : ℕ} {d : 𝓞 E} (hd : d ≠ 0)
+    (h_diff : d ∈ differentIdeal ℤ (𝓞 E)) (u : EuclideanSpace ℂ (InfinitePlace E × n))
+    (candidates : Fin m → n → E)
+    (h_cover : ∀ a, V.IsArchApproximation d u a → a ∈ Set.range candidates) :
+    ∃ i, V.IsArchApproximation d u (candidates i) := by
+  obtain ⟨a, h_app⟩ := V.exists_archApproximation hd h_diff u
+  obtain ⟨i, rfl⟩ := h_cover a h_app
+  exact ⟨i, h_app⟩
 
 /-- A set `S` of rational vectors spans `E ^ n` over `E` if the archimedean coordinates
 `V.archCoords ξ` (the components of `x⁻¹ ξ` at the infinite places, `x` the point of `V`) of its
@@ -854,20 +909,10 @@ noncomputable abbrev shortBasisConst (N : ℕ) : ℕ :=
 
 end
 
-/-- Short bases. `V` is a hermitian space with a point: a matrix `J` over `E` and `x ∈ GL_n(𝔸)` with
-`xᴴJx` equal to `diag(s)` at the infinite places and `1` at the finite places. Let `N ≠ 0` be a
-natural number in the different of `E`. The lattice `V.baseLattice` contains a basis of `E ^ n`, the
-columns of `Y`, whose vectors `y` have length `‖V.archCoords y‖` at most `6 N (f n)² / λ`. Here `n`
-in the bound means `Fintype.card n`, `f` is the number of infinite places and `λ` the first minimum
-of `V`, cut off at `1`. The constant `shortBasisConst E n N` is `N / 2` times the transference bound
-`3 (2 f n)²` in real dimension `2 f n`. -/
-lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
-    ∃ Y : GL n E, ∀ j : n,
-      Y.val.col j ∈ V.latticeBall (shortBasisConst E n N / V.firstMinimum) := by
-  -- The vectors `(2 / N) a`, for `a` in the lattice, come within `r` of every point. So those of
-  -- length at most `3 r` span, and then `a` has length at most `3 r N / 2`.
-  suffices h_top : span E (V.latticeBall (shortBasisConst E n N / V.firstMinimum)) = ⊤ from
-    exists_GL_col_mem_of_span _ h_top.ge
+/-- Vectors within the short basis bound span the rational space.
+Rewritten from `New.Space.exists_short_basis`. -/
+lemma span_latticeBall_shortBasis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
+    span E (V.latticeBall (shortBasisConst E n N / V.firstMinimum)) = ⊤ := by
   cases isEmpty_or_nonempty n
   · exact Subsingleton.elim _ _
   let r : ℝ := (2 * (Core.numInfPlaces E * card n)) ^ 2 / V.firstMinimum
@@ -879,8 +924,8 @@ lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
   have h_span : span ℝ {x ∈ (fun a : n → E ↦ (2 / N : ℝ) • V.archCoords a) '' V.baseLattice |
       ‖x‖ ≤ 3 * r} = ⊤ :=
     span_norm_le_eq_top_of_covering hr fun u ↦
-      let ⟨a, ha, h_near⟩ := V.exists_norm_sub_archCoords_le NeZero.out h_diff u
-      ⟨_, ⟨a, ha, (h_scale a).symm⟩, h_near⟩
+      let ⟨a, h_a⟩ := V.exists_archApproximation NeZero.out h_diff u
+      ⟨_, ⟨a, h_a.1, (h_scale a).symm⟩, h_a.2⟩
   refine V.span_eq_top_of_span_archCoords (top_unique (h_span.ge.trans (span_le.2 ?_)))
   rintro _ ⟨⟨a, ha, rfl⟩, h_short⟩
   rw [norm_smul, Real.norm_of_nonneg (by positivity)] at h_short
@@ -890,6 +935,20 @@ lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
     _ = shortBasisConst E n N / V.firstMinimum := by
       simp [r, shortBasisConst]
       field
+
+/-- Short bases. `V` is a hermitian space with a point: a matrix `J` over `E` and `x ∈ GL_n(𝔸)` with
+`xᴴJx` equal to `diag(s)` at the infinite places and `1` at the finite places. Let `N ≠ 0` be a
+natural number in the different of `E`. The lattice `V.baseLattice` contains a basis of `E ^ n`, the
+columns of `Y`, whose vectors `y` have length `‖V.archCoords y‖` at most `6 N (f n)² / λ`. Here `n`
+in the bound means `Fintype.card n`, `f` is the number of infinite places and `λ` the first minimum
+of `V`, cut off at `1`. The constant `shortBasisConst E n N` is `N / 2` times the transference bound
+`3 (2 f n)²` in real dimension `2 f n`.
+
+HANDOFF: Use `span_latticeBall_shortBasis` and `basisColumnGL` when a basis is supplied. -/
+lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
+    ∃ Y : GL n E, ∀ j : n,
+      Y.val.col j ∈ V.latticeBall (shortBasisConst E n N / V.firstMinimum) := by
+  exact exists_GL_col_mem_of_span _ (V.span_latticeBall_shortBasis h_diff).ge
 
 /-- Short bases in the standard space `New.stdSpace`, which has all signs `1` and so is definite.
 Let `N ≠ 0` be a natural number in the different of `E` and `g` a finite adelic unitary matrix. Some
@@ -960,5 +1019,46 @@ lemma New.Rows.inf_le_firstMinimum_sum {E n n' : Type*} [Field E] [CMType E] [Fi
       le_of_sq_le_sq (by simp [h_sq]) (norm_nonneg _)
 
 end FirstMinimumSum
+
+/-!
+## Effective approximation of adeles by elements of E
+
+`New.exists_principal_near_of_mem_differentIdeal`: every adele of the CM field `E` differs from an
+element of `E` by an adele that is integral at the finite places and of explicitly bounded size at
+the infinite ones. The bound comes from the covering radius of the dual of the lattice `𝓞 E`.
+-/
+
+section RationalNear
+
+open NumberField New.Space
+
+/-- Let `d ≠ 0` lie in the different of the CM field `E`, and let `f = Core.numInfPlaces E` be the
+number of infinite places. For every adele `(z, y)` there is `a` in `E` such that `y - a` lies
+in the ring `Ô E` of integral finite adeles and `‖z w - Φ w a‖ ≤ (2 * f) ^ 2 * ‖Φ w d‖` at all
+infinite places `w`, where `Φ w` is the chosen complex embedding at `w`. -/
+lemma New.exists_principal_near_of_mem_differentIdeal {E : Type} [Field E] [CMType E] {d : 𝓞 E}
+    (hd : d ≠ 0) (hd_diff : d ∈ differentIdeal ℤ (𝓞 E)) (z : InfinitePlace E → ℂ) (y : 𝔸f E) :
+    ∃ a : E,
+      y - algebraMap E (𝔸f E) a ∈ Ô E ∧
+      ∀ w : InfinitePlace E, ‖z w - Φ w a‖ ≤ (2 * Core.numInfPlaces E) ^ 2 * ‖Φ w d‖ := by
+  obtain ⟨b, hr⟩ := exists_finAdeleResidueNumerator y
+  let r := finAdeleResidueOfNumerator y b
+  change y - algebraMap E (𝔸f E) r ∈ Ô E at hr
+  -- Approximate `u = (z - r) / d` by `2 a / d` with `a` in the lattice of `stdSpace E Unit`, that
+  -- is, an integer of `E`; then `r + 2 a` is close to `z`.
+  let u : EuclideanSpace ℂ (InfinitePlace E × Unit) := .toLp 2 fun (w, _) ↦ (z w - Φ w r) / Φ w d
+  obtain ⟨a, h_a⟩ := (stdSpace E Unit).exists_archApproximation hd hd_diff u
+  obtain ⟨ha, h_near⟩ := h_a
+  refine ⟨r + 2 * a (), ?_, fun w ↦ ?_⟩
+  · rw [map_add, ← sub_sub]
+    exact sub_mem hr (by simpa [vecAtPoint] using nsmul_mem ha 2 ())
+  · -- This lattice has minimum at least `1`; read the bound at `w` and multiply by `‖Φ w d‖`.
+    have h_min : 1 ≤ (stdSpace E Unit).firstMinimum := one_le_firstMinimum fun _ _ ↦ rfl
+    grw [← h_min, ← PiLp.norm_apply_le _ (w, ())] at h_near
+    have h_w : ‖(z w - Φ w r) / Φ w d - Φ w (2 / d * a ())‖ ≤ (2 * Core.numInfPlaces E) ^ 2 := by
+      simpa [u, archCoords, vecAtPoint] using h_near
+    simpa [div_mul_eq_mul_div, ← sub_div, hd, div_le_iff₀, sub_sub] using h_w
+
+end RationalNear
 
 end

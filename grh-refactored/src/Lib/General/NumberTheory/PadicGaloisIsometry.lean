@@ -2,7 +2,12 @@ module
 
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 
-/-! # The p-adic valuation and the isometric Galois action on the algebraic closure -/
+/-!
+# Valuations and Galois isometries on the p-adic algebraic closure
+
+Relate the integral valuation to the norm and show that the p-adic Galois group acts by
+isometries.
+-/
 
 @[expose] public section
 

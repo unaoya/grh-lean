@@ -24,7 +24,7 @@ from jet_estimates_graph import reduce_edges  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {
-    "grh": ("Parameters.exists_hasNormalForm", ["HasNormalForm"],
+    "grh": ("Parameters.hasNormalForm_atRoot", ["HasNormalForm"],
             [("3", "③ jet の付値 ≥ s_fin", "Parameters.norm_jet_minorProd_jetSeries_le"),
              ("4", "④ 付値 ≤ s_fin（鋭さ）", "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff")]),
     "grh-compact": ("Parameters.thetaProducts_normal_form", ["IsIntegralOnNullCone"],

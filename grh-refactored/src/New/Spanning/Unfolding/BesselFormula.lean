@@ -37,7 +37,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Related work on Bessel periods and on second moments is listed in `New.Spanning.Unfolding.Moments`.
+Related work on Bessel periods and on second moments is listed in `New.Spanning.SecondMoment.Moments`.
 -/
 
 @[expose] public section
@@ -383,42 +383,42 @@ lemma prod_besselIntegrand (h : S.Fits V l kw Y η fitScale fitChange) (g y : GI
   -- Factor by factor this is the definition of `besselIntegrand`.
   rfl
 
-/-- **The Bessel function as one integral.** Let `E` be a CM field, fix a unitary matrix that
-carries the form of `G₁` to the diagonal form of signs `ε`, and suppose the hermitian space `V` with
-grading `Y` and central element `η` fits the filling data `S`; in particular the Bessel system of
-`S` at `v` has type `(l v, kw v)`. There are a point `g` of `GInf E ε = ∏_v U(diag ε)` and a linear
-form `t` on the Weyl module of weight `kw`, whose basis is indexed by `WeylIndex 𝔰.κ kw`, with the
-following property. Evaluate the tensor product `S.besselFn .full` of the local Bessel functions
-(not their cuts) at a point `y`, carried to `∏_v G₁` by `realHomeomorph`, and pair it with a vector
-`ζ` of the Weyl module, carried to the dual of the values of the Bessel function by
-`weylBesselEquiv`. The result is the integral of `conj (typeKernel l ε (g⁻¹ s y)) (besselChar s)⁻¹
-t(a ζ)` over `s = n a` in `Y.besselReal`, the real points of the Bessel group `R = U ⋊ H` of `Y`,
-against the Haar measure `haar`, whose normalisation is absorbed in `t`.
-Rewritten using `besselMeasureFactor`. -/
-theorem exists_besselFn_eq_integral (h : S.Fits V l kw Y η fitScale fitChange) :
-    ∃ (g : GInf E ε) (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ),
+/-- The functional of the Bessel period obtained by pairing with the tensor of the local vectors.
+The scalar is the product of the local normalizations times the Haar factor divided by the
+product of the formal degrees.
+Rewritten from `New.Filling.Fits.exists_besselFn_eq_integral`. -/
+noncomputable def besselAverageFunctional (h : S.Fits V l kw Y η fitScale fitChange)
+    (a : InfinitePlace E → ℝ)
+    (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index) :
+    (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ :=
+  let w : S.BesselCoord → ℂ := fun i ↦ ∏ v, u v (i v)
+  let C : ℂ := (∏ v, (a v : ℂ)) * h.besselMeasureFactor / ∏ v, ((l v).formalDegree : ℂ)
+  C • (dotProductBilin ℂ ℂ).flip w ∘ₗ h.weylBesselEquiv.toLinearMap
+
+/-- Period formula using the specified local Bessel averages. -/
+theorem besselFn_eq_integral_of_average (h : S.Fits V l kw Y η fitScale fitChange)
+    (a : InfinitePlace E → ℝ) (x : InfinitePlace E → 𝔰.G₁)
+    (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
+    (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x v) (u v) y)
+      𝔰.besselGraphMeasure)
+    (h_eq : ∀ v y, (S.besselSystem v).besselFn .full y =
+      a v • besselAverage (l v) (S.besselSystem v).rep (x v) (u v) y) :
+    let g := h.realHomeomorph.symm x
+    let t := h.besselAverageFunctional a u
       ∀ (y : GInf E ε) (ζ : WeylIndex 𝔰.κ kw → ℂ),
         h.weylBesselEquiv ζ ⬝ᵥ S.besselFn .full (h.realHomeomorph y) =
           ∫ s : Y.besselReal, conj (typeKernel l ε (g⁻¹ * s.val * y)) *
             ((h.besselChar (s.val, 1))⁻¹ *
               t (conjWeylRep kw 0 (Y.leviPart ⟨(s.val, 1), s.property⟩).fst ζ)) ∂haar := by
-  -- Take the point with components `x v` and pair with the tensor product of the vectors `u v`;
-  -- the constants `a v`, the formal degrees and the ratio `c` of the Haar measures go into `t`.
-  have h_avg (v : InfinitePlace E) :
-      ∃ (a : ℝ) (x : 𝔰.G₁) (u : EuclideanSpace ℂ (S.besselSystem v).Index), ∀ y : 𝔰.G₁,
-        Integrable (besselIntegrand (l v) (S.besselSystem v).rep x u y) 𝔰.besselGraphMeasure ∧
-          (S.besselSystem v).besselFn .full y =
-            a • besselAverage (l v) (S.besselSystem v).rep x u y :=
-    (h.isDiscreteSeriesBessel v).exists_eq_besselAverage
-  choose a x u h_int h_eq using h_avg
+  let g := h.realHomeomorph.symm x
+  let t := h.besselAverageFunctional a u
+  have h_recover : h.realHomeomorph g = x := h.realHomeomorph.apply_symm_apply x
   have hc := h.besselMeasureFactor_spec
-  set c := h.besselMeasureFactor
-  obtain ⟨g, rfl⟩ : ∃ g : GInf E ε, h.realHomeomorph g = x := h.realHomeomorph.surjective x
+  let c := h.besselMeasureFactor
   let w : S.BesselCoord → ℂ := fun i ↦ ∏ v, u v (i v)
   let C : ℂ := (∏ v, (a v : ℂ)) * c / ∏ v, ((l v).formalDegree : ℂ)
-  let t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ :=
-    C • (dotProductBilin ℂ ℂ).flip w ∘ₗ h.weylBesselEquiv.toLinearMap
-  refine ⟨g, t, fun y ζ ↦ ?_⟩
+  dsimp only
+  intro y ζ
   let f (v : InfinitePlace E) : 𝔰.besselGraph → EuclideanSpace ℂ (S.besselSystem v).Index :=
     besselIntegrand (l v) (S.besselSystem v).rep (h.realHomeomorph g v) (u v) (h.realHomeomorph y v)
   have h_prod (s : Y.besselReal) :
@@ -429,16 +429,21 @@ theorem exists_besselFn_eq_integral (h : S.Fits V l kw Y η fitScale fitChange) 
     h.prod_besselIntegrand g y u s
   have h_besselFn : S.besselFn .full (h.realHomeomorph y) = (∏ v, (a v : ℂ)) •
       fun i ↦ ∏ v, (∫ s, f v s ∂𝔰.besselGraphMeasure) (i v) := by
-    simp [funext_iff, Filling.besselFn, f, h_eq, besselAverage, Finset.prod_mul_distrib]
+    simp [funext_iff, Filling.besselFn, f, h_recover, h_eq, besselAverage, Finset.prod_mul_distrib]
+  have h_integrable (v : InfinitePlace E) : Integrable (f v) 𝔰.besselGraphMeasure := by
+    simpa [f, h_recover] using h_int v (h.realHomeomorph y v)
   have ht (ξ : WeylIndex 𝔰.κ kw → ℂ) : t ξ = C * h.weylBesselEquiv ξ ⬝ᵥ w := rfl
   calc _ = (∏ v, (a v : ℂ)) * c * ∫ s : Y.besselReal,
           h.weylBesselEquiv ζ ⬝ᵥ fun i ↦ ∏ v, f v (h.besselRealToPi s v) (i v) ∂haar := by
-        rw [h_besselFn, dotProduct_smul, dotProduct_prod_integral _ fun v ↦ h_int v _, hc,
+        rw [h_besselFn, dotProduct_smul, dotProduct_prod_integral _ h_integrable, hc,
           smul_eq_mul, mul_assoc]
     _ = _ := by
         -- Compare the integrands at `s` by the factorization `h_prod`.
         rw [← integral_const_mul]
         refine integral_congr_ae (.of_forall fun s ↦ ?_)
+        change _ = conj (typeKernel l ε (g⁻¹ * s.val * y)) *
+          ((h.besselChar (s.val, 1))⁻¹ *
+            t (conjWeylRep kw 0 (Y.leviPart ⟨(s.val, 1), s.property⟩).fst ζ))
         simp only [h_prod, mul_assoc g⁻¹, h.conj_typeKernel, ht, C, weylBesselEquiv_conjWeylRep,
           dotProduct_smul, dotProduct_mulVec, smul_eq_mul]
         field_simp [h.prod_formalDegree_ne_zero]

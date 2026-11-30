@@ -2,6 +2,7 @@ module
 
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+public import Lib.ClassField.Places.GaloisDefs
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 
 /-! # Representations over p-adic fields and restriction of scalars -/
@@ -22,6 +23,29 @@ noncomputable def baseChangePairing : A ⊗[ℤ_[p]] T →ₗ[A] A ⊗[ℤ_[p]] 
   (baseChangeHom ℤ_[p] A T' T'' ∘ₗ b).liftBaseChange A
 
 end New.Lift
+
+namespace New.Period
+
+/-- A group `Γ` together with a homomorphism `j` from `Γ` to `Gp p` = Gal(Q̄_p/Q_p) whose image
+is open. -/
+class OverGp (Γ : Type*) (p : outParam ℕ) [Fact p.Prime] [Group Γ] where
+  /-- The homomorphism from the group to `New.Gp p`. -/
+  toGp : Γ →* Gp p
+  /-- The image of the homomorphism is open in `New.Gp p`. -/
+  isOpen_range : Fact (IsOpen (SetLike.coe toGp.range))
+
+attribute [instance] OverGp.isOpen_range
+
+export OverGp (toGp)
+
+variable {p : ℕ} [ThePrime p]
+
+/-- `(s, m)` is a Weil pair: `s` in `Gp p` acts on the residue field of the valuation ring of Q̄_p
+as `x ↦ x ^ (1 / p ^ m)`, that is, `s⁻¹` is a Frobenius element for `p ^ m`; `m = 0` means
+inertia. -/
+def IsWeilPair (s : Gp p) (m : ℕ) : Prop := IsFrob (intQpBar p) (p ^ m) s⁻¹
+
+end New.Period
 
 namespace New.Period
 

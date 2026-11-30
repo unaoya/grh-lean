@@ -141,8 +141,10 @@ lemma colengthDvd_integralFormsAt_diagPointN :
   let A : Matrix J J embValRing := diagonal fun i ↦ D.N ^ ∑ τ, tableauWeight i.2 τ (.inr ())
   have h_diag : ColengthDvd (.map incl ⊤) (.map incl A.mulVecLin.range)
       (D.N ^ D.sumDegreeOf (.inr ())) :=
-    (ColengthDvd.of_det_dvd (by rw [det_diagonal, prod_pow_eq_pow_sum, sumDegreeOf]) le_rfl).map
-      incl le_sup_left le_rfl
+    (by
+      simpa only [A, prod_pow_eq_pow_sum, sumDegreeOf] using
+        (ColengthDvd.of_diagonal (fun i : J ↦ (D.N : embValRing) ^ ∑ τ, tableauWeight i.2 τ (.inr ()))).map
+          incl le_sup_left le_rfl)
   refine h_diag.comap ev ?_ ?_
   · -- The values at the `r c` of a form in `𝒜^∨` have integral coordinates.
     rintro φ ⟨-, hφ : GaugeLe (D.dualPointN 0) 1 φ⟩

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Analytic.Primes
+public import Lib.Analytic.PrimeNumberTheorem.Primes
 public import New.Spanning.RemainingTerms.Size
 public import New.Foundation.Objects.LabelsAndIndexTypes
 

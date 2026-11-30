@@ -4,7 +4,9 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.Construction.FourierInversion
+public import New.Derivatives.FormalGroup.CMCurve
 public import New.Foundation.Fields.WeilData
+public import New.Derivatives.Vacuum.AdelicRepresentatives
 
 /-!
 # Scale of theta Taylor series, tight frames, jet series along lines
@@ -82,23 +84,6 @@ namespace New.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
-/-- The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`.
-See `latticeModule_cmCurve`. -/
-def cmCurve : CMLattice P.d :=
-  (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose
-
-/-- The period of `K`: a nonzero complex number `Ω₀`, fixed once, such that the lattice of `cmCurve`
-is `Ω₀ 𝓞_K`. See `latticeModule_cmCurve`. -/
-def cmPeriod : ℂˣ :=
-  (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose_spec.choose
-
-variable {P} in
-/-- The lattice of the CM curve `cmCurve` is `Ω₀ 𝓞_K`, the multiple by `Ω₀` of the unit ideal of
-`K = ℚ(i√d)`. -/
-lemma latticeModule_cmCurve :
-    P.cmCurve.latticeModule = QuadField.scaledIdeal P.d (P.cmPeriod, 1) :=
-  (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose_spec.choose_spec
-
 /-- The number `u` chosen in the Chowla–Selberg formula `CMLattice.chowla_selberg` for
 `cmCurve`. See `norm_iota_chowlaSelbergUnit` and `area_mul_norm_chowlaSelbergUnit_sq`. -/
 def chowlaSelbergUnit : ℂ := P.cmCurve.chowla_selberg.choose
@@ -156,19 +141,38 @@ lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fint
 
 namespace Parameters
 
-/-- Let `φ : E →+* ℂ_[p]` be an embedding of the CM field `E = P.E s`, and let `adeleExtension φ` be
-its extension to the finite adeles. There is an element `y` of `𝔞₀⁻¹`, the inverse of the
-fractional ideal `𝔞₀` of the idele `α = P.α s`, such that the integral adele `α y` is a unit at the
-place of `φ`. -/
-lemma exists_norm_adeleExtension_alpha_mul_eq_one {P : Parameters} {s p : ℕ} [Fact p.Prime]
-    (φ : P.E s →+* ℂ_[p]) :
-    ∃ y : P.E s, (P.α s).val * y ∈ Ô (P.E s) ∧ ‖adeleExtension φ ((P.α s).val * y)‖ = 1 := by
-  -- `E` is dense in the finite adeles, so some `y` has `α y - 1 ∈ p Ô`.
+/-- The rational representative of `α⁻¹` at modulus `p N`, with `N α` integral.
+Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+noncomputable def vacuumRootRepresentative (P : Parameters) (s p : ℕ) {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) : P.E s :=
+  let N := minimumCommonDenominator (fun _ : Unit ↦ (P.α s).val)
+  finAdeleRepresentativeModulo basis (p * N) (P.α s)⁻¹.val
+
+/-- After multiplication by `α`, the representative is integral and is a unit above `p`.
+Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+lemma vacuumRootRepresentative_spec {P : Parameters} {s p k : ℕ} [Fact p.Prime]
+    (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) (φ : P.E s →+* ℂ_[p]) :
+    let y := P.vacuumRootRepresentative s p basis
+    (P.α s).val * y ∈ Ô (P.E s) ∧ ‖adeleExtension φ ((P.α s).val * y)‖ = 1 := by
+  intro y
+  let N := minimumCommonDenominator (fun _ : Unit ↦ (P.α s).val)
+  have hN := minimumCommonDenominator_spec (fun _ : Unit ↦ (P.α s).val)
   let pInv : 𝔸f (P.E s) := ((p : P.E s)⁻¹ : P.E s)
-  have h_open : IsOpen {x : 𝔸f (P.E s) | pInv * ((P.α s).val * x - 1) ∈ Ô (P.E s)} :=
-    isOpen_Ô.preimage (by fun_prop)
-  obtain ⟨y, hy⟩ : ∃ y : P.E s, pInv * ((P.α s).val * y - 1) ∈ Ô (P.E s) :=
-    denseRange_algebraMap_finAdele.exists_mem_open h_open ⟨(P.α s)⁻¹.val, by simp⟩
+  let z := finAdeleRepresentativeError basis (p * N) (P.α s)⁻¹.val
+  have h_rep := finAdeleRepresentativeModulo_spec basis (mul_ne_zero (Fact.out : p.Prime).ne_zero hN.1)
+    (P.α s)⁻¹.val
+  have h_diff : (y : 𝔸f (P.E s)) - (P.α s)⁻¹.val = (p * N : ℕ) * z := h_rep.2
+  have hy : pInv * ((P.α s).val * y - 1) ∈ Ô (P.E s) := by
+    have h_eq : pInv * ((P.α s).val * y - 1) = ((N : 𝔸f (P.E s)) * (P.α s).val) * z := by
+      have h_inverse : (P.α s).val * (P.α s)⁻¹.val = 1 := (P.α s).mul_inv
+      have hp : pInv * (p : 𝔸f (P.E s)) = 1 := by
+        rw [← map_natCast (algebraMap (P.E s) (𝔸f (P.E s))) p, ← map_mul,
+          inv_mul_cancel₀ (NeZero.ne _), map_one]
+      rw [← h_inverse, ← mul_sub, h_diff, Nat.cast_mul]
+      calc
+        _ = (pInv * (p : 𝔸f (P.E s))) * (((N : 𝔸f (P.E s)) * (P.α s).val) * z) := by ring
+        _ = _ := by rw [hp, one_mul]
+    exact h_eq ▸ mul_mem (hN.2 ()) h_rep.1
   have h_decomp : (P.α s).val * y = 1 + p * (pInv * ((P.α s).val * y - 1)) := by
     rw [← mul_assoc, ← map_natCast (algebraMap (P.E s) (𝔸f (P.E s))), ← map_mul,
       mul_inv_cancel₀ (NeZero.ne _), map_one, one_mul, add_sub_cancel]
@@ -182,7 +186,7 @@ lemma exists_norm_adeleExtension_alpha_mul_eq_one {P : Parameters} {s p : ℕ} [
   have h_int : (P.α s).val * y ∈ Ô (P.E s) := by
     rw [h_decomp]
     exact add_mem (one_mem _) (mul_mem (natCast_mem _ p) hy)
-  refine ⟨y, h_int, ?_⟩
+  refine ⟨h_int, ?_⟩
   -- In an ultrametric field, `‖1 + x‖ = 1` for `‖x‖ < 1`.
   rw [h_decomp, map_add, map_one, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
     (norm_one.trans_ne h_small.ne'), norm_one, max_eq_left h_small.le]
@@ -315,7 +319,9 @@ lemma span_vacuumRoot_eq (τ : P.Φ s) :
       ‖adeleExtension φ ((P.α s).val * y)‖ := by
     simp [φ, norm_iota_vacuumRoot τ, starRingEnd_apply y, mul_comm]
   refine le_antisymm ?_ (Submodule.span_le.2 ?_)
-  · obtain ⟨y, h_int, h_one⟩ := exists_norm_adeleExtension_alpha_mul_eq_one φ
+  · refine withNumberedIntegralBasis (E := P.E s) fun k basis ↦ ?_
+    let y := P.vacuumRootRepresentative s p basis
+    obtain ⟨h_int, h_one⟩ := vacuumRootRepresentative_spec basis φ
     have h_unit : ‖ιₚ (conj (Φ τ y) / P.vacuumRoot s)‖ = 1 := (h_ratio y).trans h_one
     have h_inv_norm_le : ‖ιₚ (P.vacuumRoot s / conj (Φ τ y))‖ ≤ 1 := by
       rw [← inv_div, map_inv₀, norm_inv, h_unit, inv_one]
@@ -757,8 +763,10 @@ lemma IsResolutionProduct.norm_iota_apply_le_one {C : CMLattice P.d} {b : ℂ} {
   refine prod_le_one₀ (by simp) fun i _ ↦ ?_
   -- The shift is a torsion point: `L * finiteImage γ` is integral for some `L ≠ 0`, so `N * L`
   -- times the shift is a period.
-  obtain ⟨L, hL, hLγ⟩ : ∃ L : ℕ, L ≠ 0 ∧ ∀ k : n, L * finiteImage γ k ∈ Ô (P.E s) :=
-    exists_forall_mul_mem_Ô (finiteImage γ)
+  let L := minimumCommonDenominator (finiteImage γ)
+  obtain ⟨hL, hLγ⟩ := minimumCommonDenominator_spec (finiteImage γ)
+  change L ≠ 0 at hL
+  change ∀ k : n, (L : 𝔸f (P.E s)) * finiteImage γ k ∈ Ô (P.E s) at hLγ
   have h_integral : finiteImage id (L * γ i.2) ∈ Ô (P.E s) := by
     simpa [finiteImage, mul_left_comm] using hLγ i.2
   let t : ℂ := ∑ τ : InfinitePlace (P.E s), Φ τ (L * γ i.2) * conj (Φ τ (w i.1))
@@ -831,25 +839,19 @@ lemma normalizedShift_prod_comp_of_mem_lattice
 
 end FrameProduct
 
-/-- Let `V` be a standard space (signs `1`, point the identity). Let `δ δ̄ = N ≠ 0` for an integer
-`δ` of `K`, and let `w` be a tight frame of length `M` with multiplicities `m`. Let
-`x i = (r, t, u)` be exponents of degree `r + 2 t + 3 u = m i.1` (`monomialDeg`). Let `C` be a CM
-lattice of area `|a|² M √d / (2 N)` that contains `a`. The monomial section of `x i` is
-`θ ^ r * (σ ^ 2) ^ t * G ^ u`, with `θ` the theta function and `σ` the sigma function of `C`. Here
-`G = translatedYThetaCube` is the entire function equal to `C.translatedY * θ ^ 3` away from poles.
-
-There is a vector `F` that is the resolution product of these sections along `w` at scale `a / δ̄`.
-That is, for every rational vector `γ`, the theta function of the translate of `F` by the finite
-image of `γ` is the product of twisted translates of the sections, evaluated at the linear forms of
-the frame. The values of `F` at finite adelic vectors are integral at every `p`-adic place `ιₚ` of
-`ℂ`. Let `entireTheta F` be the theta function of `F`, as an entire function on `ℂ^(Φ × n)`. It is a
-theta function for the lattice `δ̄ 𝔞₀ⁿ`. That is, it is entire and fixed by the translations
-`signedShift γ` (the translation by `γ` times its sign `± 1`) along the lattice. -/
-lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
+/-- Reconstruct the product using the two representative systems at the same period.
+Rewritten from `New.Parameters.exists_isResolutionProduct_of_isTightFrame`. -/
+lemma exists_isResolutionProduct_of_fourierRepresentatives (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
     {I : Type} [Fintype I] {w : I → P.E s} {m : I → ℕ} (δ : 𝓞 P.K) (hN_ne : N ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) (hw : IsTightFrame w m M) (x : I × n → ℕ × ℕ × ℕ)
     (hx : ∀ i : I × n, CMLattice.monomialDeg (x i) = m i.1)
-    ⦃C : CMLattice P.d⦄ ⦃a : ℂ⦄ (ha : a ∈ C.Λ) (h_area : C.area = ‖a‖ ^ 2 / N * M * √P.d / 2) :
+    ⦃C : CMLattice P.d⦄ ⦃a : ℂ⦄ (ha : a ∈ C.Λ) (h_area : C.area = ‖a‖ ^ 2 / N * M * √P.d / 2)
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] {reps : Y → n → P.E s} {periods : Γ → n → P.E s}
+    (h_reps : IsRepresentativeSystem reps ((algebraMap P.K (P.E s) δ)⁻¹ • idealLattice (P.E s) n)
+      (idealLattice (P.E s) n))
+    (h_periods : IsRepresentativeSystem periods (idealLattice (P.E s) n)
+      (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n))
+    {q : InfinitePlace (P.E s) × n → ℂ} (hq : entireTheta V.vacElem q ≠ 0) :
     ∃ F : 𝒮 V,
       IsResolutionProduct V C (a / conj (δ : ℂ)) w m (fun i : I × n ↦ C.monomialSection (x i)) F ∧
       (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)), ‖ιₚ (F (finVec y))‖ ≤ 1) ∧
@@ -903,9 +905,6 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
     (Φ 1).injective (by simpa using hN)
   have hδ_int := coe_mem_Ô (algebraMap (NumberField.RingOfIntegers P.K)
     (NumberField.RingOfIntegers (P.E s)) δ)
-  obtain ⟨Y, _, reps, h_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ_int hN_ne hN_E
-  obtain ⟨Γ, _, periods, h_periods⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ_int hN_ne hN_E
-  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
   let F := V.thetaFourierReconstruction reps periods N S q
   obtain ⟨hF, hΘ⟩ := V.thetaFourierReconstruction_spec h_reps h_periods hδ_int hN_ne hN_E hS_theta hq
   -- Translation by the finite image of `γ` shifts the factor `i` of `entireTheta F` by
@@ -920,6 +919,40 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
   refine ⟨F, h_prod, h_int, ?_⟩
   rw [hΘ]
   exact hS_theta
+
+/-- Let `V` be a standard space (signs `1`, point the identity). Let `δ δ̄ = N ≠ 0` for an integer
+`δ` of `K`, and let `w` be a tight frame of length `M` with multiplicities `m`. Let
+`x i = (r, t, u)` be exponents of degree `r + 2 t + 3 u = m i.1` (`monomialDeg`). Let `C` be a CM
+lattice of area `|a|² M √d / (2 N)` that contains `a`. The monomial section of `x i` is
+`θ ^ r * (σ ^ 2) ^ t * G ^ u`, with `θ` the theta function and `σ` the sigma function of `C`. Here
+`G = translatedYThetaCube` is the entire function equal to `C.translatedY * θ ^ 3` away from poles.
+
+There is a vector `F` that is the resolution product of these sections along `w` at scale `a / δ̄`.
+That is, for every rational vector `γ`, the theta function of the translate of `F` by the finite
+image of `γ` is the product of twisted translates of the sections, evaluated at the linear forms of
+the frame. The values of `F` at finite adelic vectors are integral at every `p`-adic place `ιₚ` of
+`ℂ`. Let `entireTheta F` be the theta function of `F`, as an entire function on `ℂ^(Φ × n)`. It is a
+theta function for the lattice `δ̄ 𝔞₀ⁿ`. That is, it is entire and fixed by the translations
+`signedShift γ` (the translation by `γ` times its sign `± 1`) along the lattice. -/
+lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
+    {I : Type} [Fintype I] {w : I → P.E s} {m : I → ℕ} (δ : 𝓞 P.K) (hN_ne : N ≠ 0)
+    (hN : δ * conj (δ : ℂ) = N) (hw : IsTightFrame w m M) (x : I × n → ℕ × ℕ × ℕ)
+    (hx : ∀ i : I × n, CMLattice.monomialDeg (x i) = m i.1)
+    ⦃C : CMLattice P.d⦄ ⦃a : ℂ⦄ (ha : a ∈ C.Λ) (h_area : C.area = ‖a‖ ^ 2 / N * M * √P.d / 2) :
+    ∃ F : 𝒮 V,
+      IsResolutionProduct V C (a / conj (δ : ℂ)) w m (fun i : I × n ↦ C.monomialSection (x i)) F ∧
+      (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)), ‖ιₚ (F (finVec y))‖ ≤ 1) ∧
+      IsThetaFunction (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n)
+        (entireTheta F) := by
+  have hN_E : algebraMap P.K (P.E s) δ * star (algebraMap P.K (P.E s) δ) = N :=
+    (Φ 1).injective (by simpa using hN)
+  have hδ_int := coe_mem_Ô (algebraMap (NumberField.RingOfIntegers P.K)
+    (NumberField.RingOfIntegers (P.E s)) δ)
+  obtain ⟨Y, _, reps, h_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ_int hN_ne hN_E
+  obtain ⟨Γ, _, periods, h_periods⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ_int hN_ne hN_E
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  exact exists_isResolutionProduct_of_fourierRepresentatives V δ hN_ne hN hw x hx ha h_area
+    h_reps h_periods hq
 
 end New.Parameters
 

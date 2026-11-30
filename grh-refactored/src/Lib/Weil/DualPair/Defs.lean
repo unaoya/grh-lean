@@ -2,9 +2,8 @@ module
 
 public import Lib.Weil.MixedModel.NamedData
 public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.Weil.DualPair.Kronecker
+public import Lib.Adelic.Unitary.Kronecker
 public import Lib.ClassField.Local.AdelesAtPlaces
-public import Lib.ClassField.Local.AdelicDeterminantComponents
 
 /-!
 # Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.LevelModulus
+public import Lib.Weil.DualPair.LevelModulus
 public import Lib.SiegelWeil.RallisInner.Doubling
 public import Lib.SiegelWeil.UnramifiedSeries.RallisSeries
 
@@ -22,9 +22,9 @@ Euler product.
   (`New.Space.petersson`) of two lifts is a real integral against the series
   `New.SiegelWeil.rallisSeries` of the places off `S₀`. The finite points are cut into cosets in
   `New.SiegelWeil.IsSharp.hasSum_integral_weilMatrixCoeff_mul`.
-* `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`: for `v` an edge (`New.IsEdge`) from
+* `New.SiegelWeil.petersson_formLift_eq_rallisSeries`: for `v` an edge (`New.IsEdge`) from
   type `e`, the lift is injective on `J`-invariant forms of type `e`, and the product of two lifts
-  is a multiple of the pairing with the series; `New.SiegelWeil.rallis_inner_product_cosetTerm`
+  is a multiple of the pairing with the series; `New.SiegelWeil.rallis_inner_product_cosetTerm_spec`
   expands the series.
 * `New.SiegelWeil.IsSharpFn.isSharp`: if all signs of `S` agree or 𝔪 ≠ (1), a function on matrices
   modulo 𝔪 that is sharp for a level J (`New.SiegelWeil.IsSharpFn`) gives a finite datum whose
@@ -360,6 +360,18 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
     simpa only [mul_one] using hasSum_petersson_rallisSeries (S := S) h_rank b S₀ᶜ y₁_bdd z_int 1
   simpa only [h_average, mul_zero, tsum_zero] using h_series.tsum_eq.symm
 
+/-- The real matrix-coefficient integral that occurs in Rallis' formula.
+Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+noncomputable def rallisArchimedeanFactor (γ₁ γ₂ : NumberField.InfinitePlace E → ℤ)
+    (e : GInf E s → ℂ) (v : PairFock E s t) : ℂ :=
+  ∫ x : GInf E s, fockInner v (realPairWeil γ₁ γ₂ (x, 1) v) * (starRingEnd ℂ (e x) / e 1)
+
+/-- The real factor multiplied by the volume of the target quotient.
+Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+noncomputable def rallisPeterssonFactor (T : Space E m t) (γ₁ γ₂ : NumberField.InfinitePlace E → ℤ)
+    (e : GInf E s → ℂ) (v : PairFock E s t) : ℂ :=
+  T.quotMeasure.real univ * rallisArchimedeanFactor γ₁ γ₂ e v
+
 /-- Injectivity and norm of the lift, in Weil's range `2 * card n < card m`. Let the vector `v` of
 the Fock space be an edge (a real datum that carries type `e` to type `e'`, such as the vector of
 the joint harmonic of corresponding parameters) for the weights `γ`, `γ'`. There is `C ≠ 0`,
@@ -367,11 +379,13 @@ depending only on these real data and the spaces, with the following property. L
 characters of weights `γ`, `γ'`, let the finite datum `F` be sharp for `J`
 off `S₀`, of mass `c` (see `IsSharp`), and let `L` be the lift by `v ⊗ F`. On the forms `y` of type
 `e` fixed by `J` the lift is injective, and `⟨L y', L y⟩` is `C c` times the Petersson product of
-`y'` with the series `rallisSeries` of `y` off `S₀`, for all forms `y'` of type `e`. -/
-theorem exists_petersson_formLift_eq_rallisSeries {γ : NumberField.InfinitePlace E → ℤ}
+`y'` with the series `rallisSeries` of `y` off `S₀`, for all forms `y'` of type `e`.
+Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+theorem petersson_formLift_eq_rallisSeries {γ : NumberField.InfinitePlace E → ℤ}
     {v : PairFock E s t} {e : GInf E s → ℂ} {e' : GInf E t → ℂ}
     (h_edge : IsEdge (realPairWeil γ γ') e e' v) (h_rank : 2 * card n < card m) :
-    ∃ C : ℂ, C ≠ 0 ∧ ∀ (a b : AutChar E) {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    let C := rallisPeterssonFactor T γ γ' e v
+    C ≠ 0 ∧ ∀ (a b : AutChar E) {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
       {S₀ : Set (FinPlace E)} {J : Subgroup (Gf E n)} {F : 𝒮 (S.hom T)} {c : ℂ}
       [a.HasWeight γ ψ] [b.HasWeight γ' ψ'], IsSharp b S₀ F J c →
       ∀ y : S.Form e, HasLevel y J →
@@ -382,10 +396,10 @@ theorem exists_petersson_formLift_eq_rallisSeries {γ : NumberField.InfinitePlac
           T.petersson (L y') (L y) = C * c * S.petersson y' (rallisSeries (card m) b S₀ᶜ y) := by
   -- The real integral `Z` of `⟨v, Ω(x) v⟩` against the coefficient of the type `e` is not zero for
   -- an edge.
-  let Z : ℂ :=
-    ∫ x : GInf E s, fockInner v (realPairWeil γ γ' (x, 1) v) * (starRingEnd ℂ (e x) / e 1)
+  intro C
+  let Z := rallisArchimedeanFactor γ γ' e v
   have hZ : Z ≠ 0 := h_edge.zetaIntegral_ne_zero
-  refine ⟨T.quotMeasure.real univ * Z, by simp [hZ, measureReal_univ_ne_zero], ?_⟩
+  refine ⟨mul_ne_zero (by simp [measureReal_univ_ne_zero]) hZ, ?_⟩
   intro a b ψ ψ' S₀ J F c _ _ hF y hJ
   -- Forms of type `e` are rapid, and on them `formLift` is the lift of functions.
   have h_arr : IsArrow (pairThetaKer S T a b) e e' ((S.hom T).integrated v F) :=
@@ -395,7 +409,7 @@ theorem exists_petersson_formLift_eq_rallisSeries {γ : NumberField.InfinitePlac
   have h_real (y' z : S.Form e) : ∫ x : GInf E s, fockInner v (realPairWeil γ γ' (x, 1) v) *
       S.petersson y' (fun g : G E s ↦ z.val (g * (x, 1))) = Z * S.petersson y' z := by
     simp [y'.property.petersson_real_translate h_edge.isCuspKernel_source z.property, ← mul_assoc,
-      Z, integral_mul_const]
+      Z, rallisArchimedeanFactor, integral_mul_const]
   -- The series `z` of `y` is a form of type `e`, so the real integral of the inner product formula
   -- is `h_real` for `z`.
   have y_level : HasLevel y (stdLevel E n ⊓ Gf.supportedOn n S₀ᶜ) :=
@@ -430,11 +444,13 @@ property. Let `a`, `b` be characters of weights `γ`, `γ'`, let the finite datu
 off `S₀`, of mass `c`, and let `L` be the lift by `v ⊗ F`. Then `L` is injective on the forms of
 type `e` fixed by `J`, and for such a form `y` and any form `y'` of type `e`, `⟨L y', L y⟩` is the
 absolutely convergent sum of `A * c` times `cosetTerm` (the vacuum coefficient at `q` times
-`⟨y', R(q) y⟩`) over the cosets `q` of the points integral off `S₀`. -/
-lemma rallis_inner_product_cosetTerm {γ : NumberField.InfinitePlace E → ℤ} {v : PairFock E s t}
+`⟨y', R(q) y⟩`) over the cosets `q` of the points integral off `S₀`.
+Rewritten from `New.SiegelWeil.rallis_inner_product_cosetTerm`. -/
+lemma rallis_inner_product_cosetTerm_spec {γ : NumberField.InfinitePlace E → ℤ} {v : PairFock E s t}
     {e : GInf E s → ℂ} {e' : GInf E t → ℂ} (h_edge : IsEdge (realPairWeil γ γ') e e' v)
     (h_rank : 2 * card n < card m) :
-    ∃ A : ℂ, A ≠ 0 ∧ ∀ (a b : AutChar E) {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    let A := rallisPeterssonFactor T γ γ' e v
+    A ≠ 0 ∧ ∀ (a b : AutChar E) {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
       {S₀ : Set (FinPlace E)} {J : Subgroup (Gf E n)} {F : 𝒮 (S.hom T)} {c : ℂ}
       [a.HasWeight γ ψ] [b.HasWeight γ' ψ'], IsSharp b S₀ F J c →
       ∀ y : S.Form e, HasLevel y J →
@@ -444,9 +460,10 @@ lemma rallis_inner_product_cosetTerm {γ : NumberField.InfinitePlace E → ℤ} 
         ∀ y' : S.Form e,
           HasSum (fun q : Gf E n ⧸ localLevel n S₀ᶜ ↦ A * c * cosetTerm (card m) b S₀ᶜ y' y q)
             (T.petersson (L y') (L y)) := by
-  obtain ⟨C, hC, h_rallis⟩ :=
-    exists_petersson_formLift_eq_rallisSeries (S := S) (T := T) h_edge h_rank
-  refine ⟨C, hC, ?_⟩
+  intro C
+  obtain ⟨hC, h_rallis⟩ :=
+    petersson_formLift_eq_rallisSeries (S := S) (T := T) h_edge h_rank
+  refine ⟨hC, ?_⟩
   intro a b ψ ψ' S₀ J F c _ _ hF y hJ L
   obtain ⟨h_inj, h_norm⟩ : (L y = 0 → y = 0) ∧ ∀ y' : S.Form e,
       T.petersson (L y') (L y) = C * c * S.petersson y' (rallisSeries (card m) b S₀ᶜ y) :=

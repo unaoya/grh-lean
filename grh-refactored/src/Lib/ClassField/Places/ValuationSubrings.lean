@@ -5,6 +5,7 @@ public import Lib.ClassField.Places.ProfiniteGalois
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.Topology
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
+public import Lib.General.NumberTheory.IntegralElementsNorm
 
 /-!
 # Valuation subrings over primes, primes from p-adic embeddings, and the efg formula
@@ -404,15 +405,6 @@ namespace New
 
 variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F] [PadicField F p] (σ : E →+* F)
-
-omit [Fact p.Prime] [CharZero F] [PadicField F p] in
-lemma norm_le_one_of_isIntegral {R : Type*} [CommRing R] (ι : R →+* F) {x : R}
-    (hx : IsIntegral ℤ x) : ‖ι x‖ ≤ 1 :=
-  -- The valuation ring of `‖ι ·‖` is integrally closed in `R`.
-  (integer.integers (valuation.comap ι)).mem_of_integral hx.tower_top
-
-omit [NumberField E] [CharZero F] in
-lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral σ x.prop
 
 /-! ### The prime induced by an embedding -/
 

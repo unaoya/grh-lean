@@ -1,4 +1,4 @@
-## grh-snapshot：一変数の正規形 `exists_exponent_tsum` の仮定の使われ方
+## grh-snapshot：一変数の正規形 `exponentAtRoot_spec` の仮定の使われ方
 
 ### 仮定を直接使う宣言（根の閉包の中）
 

@@ -329,12 +329,14 @@ lemma IsTameGeneratorFor.exists_apply_eq_nsmul (h : IsPlaceOver A v) (hm : ↑m 
   -- `γ` moves the root `y` of the uniformiser by a root of unity of order `m`.
   have h_prim : IsPrimitiveRoot (γ • (y.toMul : Ω) / y.toMul) m := by
     simpa [← hγy, ← IsPrimitiveRoot.coe_units_iff] using isPrimitiveRoot_rootPowHom_one Ω m
-  -- So, by the tame theorem, every value of `F` is a power of its value at `γ`.
-  obtain ⟨-, tame⟩ := h_local.tame_inertia (h_unif hπ) (h.valuation_natCast_eq_one_iff.2 hm)
-    (congrArg Units.val hy) F (hf _).preimage_val.preimage_val fun g ↦ char_nsmul_eq_zero m (f g)
-  have h_pow : ∀ g : inertiaGroup (decompGroup G A) A, ∃ c : ℕ, F g = F γ' ^ c :=
-    (tame γ').left h_prim
-  exact h_pow ⟨⟨τ, hτ.1⟩, hτ⟩
+  let τ' : inertiaGroup (decompGroup G A) A := ⟨⟨τ, hτ.1⟩, hτ⟩
+  have h_root : ((τ • (y.toMul : Ω)) / y.toMul) ^ m = 1 := by
+    have hy_pow : (y.toMul : Ω) ^ m = algebraMap K Ω π := congrArg (·.toMul.val) hy
+    simp [div_pow, ← smul_pow', hy_pow]
+  exact ⟨tameRootExponent h_prim h_root,
+    h_local.map_eq_pow_tameRootExponent (h_unif hπ) (h.valuation_natCast_eq_one_iff.2 hm)
+      (congrArg Units.val hy) F (hf _).preimage_val.preimage_val
+      (fun g ↦ char_nsmul_eq_zero m (f g)) γ' τ' h_prim h_root⟩
 
 open Pointwise in
 /-- Let `G` be the Galois group of the algebraic closure `Ω` over `K`, and let `V` be killed by `m`

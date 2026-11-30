@@ -14,10 +14,10 @@ group. All data are treated at once: a prime that is added for one datum has slo
 others, which means that their classes stay unramified there. Lengths count composition factors, so
 that each step lowers the sum of the lengths by at least `1`.
 
-* `New.Selmer.tilting`: off few residues of `a`, the kernel of `a • evγ - evφ` is short.
+* `New.Selmer.tiltingBadResidues`: off few residues of `a`, the kernel of `a • evγ - evφ` is short.
 * `New.Selmer.exists_slope_totalTiedLength_lt`: one step of the descent.
 * `New.Selmer.SelmerDatum.length_tiedSelmer_pow_le`: the bound when no step is possible.
-* `New.Selmer.exists_isTiedPrimes_card_le_and_length_le`: boundedly many new primes with slopes make
+* `New.Selmer.exists_isTiedPrimes_length_le_with_bound`: boundedly many new primes with slopes make
   the tied Selmer groups of finitely many data short.
 
 Throughout, `E` is a number field with a chosen embedding into the algebraic closure `Ω` of `ℚ`
@@ -63,12 +63,29 @@ open Module IsLocalRing LinearMap
 
 /-! ### Tilting -/
 
+/-- The residues for which some lift has a longer tilted kernel.
+Rewritten from `New.Selmer.tilting`. -/
+def tiltingBadResidues {O m B : Type*} [CommRing O] [IsLocalRing O] [AddCommGroup B]
+    [Module O B] {I : Ideal O} (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) :
+    Set (ResidueField O) :=
+  {r | ∃ a : O, residue O a = r ∧
+    length O ↥(C ⊓ evγ.ker ⊓ (C.map evγ).comap evφ) <
+      length O ↥(C ⊓ (a • evγ - evφ).ker)}
+
+/-- Outside the bad residues the tilted kernel has length at most the comparison module.
+Rewritten from `New.Selmer.tilting`. -/
+lemma tiltingBadResidues_spec {O m B : Type*} [CommRing O] [IsLocalRing O] [AddCommGroup B]
+    [Module O B] {I : Ideal O} (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) (a : O)
+    (ha : residue O a ∉ tiltingBadResidues evγ evφ C) :
+    length O ↥(C ⊓ (a • evγ - evφ).ker) ≤ length O ↥(C ⊓ evγ.ker ⊓ (C.map evγ).comap evφ) :=
+  le_of_not_gt fun h ↦ ha ⟨a, rfl, h⟩
+
 open Fintype Polynomial Submodule in
 /-- Tilting. Let `evγ, evφ` be linear maps to `(O / I) ^ m`, of finite length, and let `C` be a
 submodule of their source. For `a` outside at most `card m` residue classes, the kernel of
 `a • evγ - evφ` on `C` is no longer than the part of the kernel of `evγ` on `C` that `evφ` maps into
 `evγ C`. -/
-lemma tilting {O m B : Type*} [CommRing O] [DVR O] [Fintype m] [AddCommGroup B]
+private lemma exists_tilting_root_list {O m B : Type*} [CommRing O] [DVR O] [Fintype m] [AddCommGroup B]
     [Module O B] {I : Ideal O} [IsArtinian O (O ⧸ I)] (evγ evφ : B →ₗ[O] m → O ⧸ I)
     (C : Submodule O B) :
     ∃ bad : List (ResidueField O),
@@ -127,6 +144,21 @@ lemma tilting {O m B : Type*} [CommRing O] [DVR O] [Fintype m] [AddCommGroup B]
     _ = length O (C'.map evγ) + length O ↥(C' ⊓ evγ.ker) := by rw [h_split, h_split]
     _ ≤ length O (C'.map (a • evγ - evφ)) + length O ↥(C ⊓ evγ.ker ⊓ (C.map evγ).comap evφ) :=
       add_le_add (length_mono h_map) (length_mono h_ker)
+
+/-- The bad residues occur among the roots of the characteristic polynomial of a lift.
+Rewritten from `New.Selmer.tilting`. -/
+lemma tiltingBadResidues_finite_and_ncard_le {O m B : Type*} [CommRing O] [DVR O] [Fintype m]
+    [AddCommGroup B] [Module O B] {I : Ideal O} [IsArtinian O (O ⧸ I)]
+    (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) :
+    (tiltingBadResidues evγ evφ C).Finite ∧
+      (tiltingBadResidues evγ evφ C).ncard ≤ Fintype.card m := by
+  classical
+  obtain ⟨roots, h_card, h_kernel⟩ := exists_tilting_root_list evγ evφ C
+  have h_sub : tiltingBadResidues evγ evφ C ⊆ (roots.toFinset : Set (ResidueField O)) := by
+    rintro _ ⟨a, rfl, h⟩
+    exact List.mem_toFinset.2 (by_contra fun h_not ↦ (not_lt_of_ge (h_kernel a h_not)) h)
+  exact ⟨roots.toFinset.finite_toSet.subset h_sub,
+    (Set.ncard_le_ncard h_sub roots.toFinset.finite_toSet).trans (by simpa only [Set.ncard_coe_finset] using roots.toFinset_card_le.trans h_card)⟩
 
 /-! ### Levels and the exponent of a Selmer group -/
 
@@ -461,26 +493,46 @@ for datum `i`: it can be added to `J` with any slope for `i`. Let `φ = l.frob`,
 units `u` outside at most `2 · rank T` (`= 2 · card n`) residue classes, adding `𝔮` with slope `u⁻¹`
 gives a tied Selmer group no longer than the part of the old group `Sel(J)` in `T.frobInTameImage`:
 the `z` whose values at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a class with the ties of `J`
-that may ramify also at `𝔮` and `𝔮̄`. -/
-lemma exists_length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
+that may ramify also at `𝔮` and `𝔮̄`. Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+def tiedTiltBadResidues (J : Finset (FinPlace E))
+    (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (i : ι) (P : FinPlace E)
+    (l : AuxPrimeData E (ℓ ^ N)) (a : O) : Set (ResidueField O) :=
+  tiltingBadResidues (evalConjPair l.tameGenerator) (evalConjPair l.frob)
+    (T.tiedSelmer (insert P J) J x i a)
+
+/-- The finite set of slopes to exclude before comparing tied Selmer groups.
+Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+lemma tiedTiltBadResidues_finite_and_ncard_le
+    {P : FinPlace E} (l : AuxPrimeData E (ℓ ^ N)) (ha : a ∣ ℓ ^ M) :
+    (T.tiedTiltBadResidues J x i P l a).Finite ∧
+      (T.tiedTiltBadResidues J x i P l a).ncard ≤ 2 * Fintype.card n := by
+  classical
+  have : NeZero a := ⟨ne_zero_of_dvd_ne_zero (NeZero.ne _) ha⟩
+  simpa only [tiedTiltBadResidues, Fintype.card_prod, Fintype.card_bool] using
+    tiltingBadResidues_finite_and_ncard_le (m := Bool × n) (I := Ideal.span {a})
+      (evalConjPair l.tameGenerator) (evalConjPair l.frob) (T.tiedSelmer (insert P J) J x i a)
+
+open scoped Classical in
+/-- Inserting the new tie at a slope outside the bad set gives the length comparison.
+Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)}
-    (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (ha : a ∣ ℓ ^ M) :
-    ∃ bad : Finset (ResidueField O), #bad ≤ 2 * Fintype.card n ∧
-      ∀ u : Oˣ, residue O u ∉ bad →
-        length O (T.tiedSelmer (insert P J) (insert P J) (update x P (l, Pi.single i ↑u⁻¹)) i a) ≤
-          length O ↥(T.tiedSelmer J J x i a ⊓ T.frobInTameImage J x i a P l) := by
+    (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (ha : a ∣ ℓ ^ M)
+    (u : Oˣ) (hu : residue O u ∉ T.tiedTiltBadResidues J x i P l a) :
+    length O (T.tiedSelmer (insert P J) (insert P J) (update x P (l, Pi.single i ↑u⁻¹)) i a) ≤
+      length O ↥(T.tiedSelmer J J x i a ⊓ T.frobInTameImage J x i a P l) := by
   have : NeZero a := ⟨ne_zero_of_dvd_ne_zero (NeZero.ne _) ha⟩
   let C : Submodule O (Gal(Ω/E) → n → QuotSpan a) := T.tiedSelmer (insert P J) J x i a
-  obtain ⟨bad, h_card, h_bad⟩ := tilting (m := Bool × n) (I := Ideal.span {a})
-    (evalConjPair l.tameGenerator) (evalConjPair l.frob) C
-  refine ⟨bad.toFinset, bad.toFinset_card_le.trans (by simpa using h_card), fun u hu ↦ ?_⟩
+  let evγ := evalConjPair (O := O) (n := n) (B := QuotSpan a) l.tameGenerator
+  let evφ := evalConjPair (O := O) (n := n) (B := QuotSpan a) l.frob
+  change residue O (u : O) ∉ tiltingBadResidues (m := Bool × n) (I := Ideal.span {a}) evγ evφ C at hu
   -- The tie with slope `u⁻¹` says that `u • ev_γ = ev_φ`.
   calc
     _ ≤ length O ↥(C ⊓ ker ((u : O) • evalConjPair l.tameGenerator - evalConjPair l.frob)) := by
       refine length_mono ((T.tiedSelmer_update_le hl.notMem _).trans (inf_le_inf_left C ?_))
       simp +contextual [smul_smul, IsConcreteLE.le_iff, sub_eq_zero]
     _ ≤ length O ↥(C ⊓ ker (evalConjPair l.tameGenerator) ⊓ T.frobInTameImage J x i a P l) :=
-      h_bad u (mt List.mem_toFinset.2 hu)
+      tiltingBadResidues_spec (m := Bool × n) (I := Ideal.span {a}) evγ evφ C (u : O) hu
     _ ≤ length O ↥(T.tiedSelmer J J x i a ⊓ T.frobInTameImage J x i a P l) :=
       length_mono (inf_le_inf_right _ (T.tiedSelmer_insert_inf_ker_le hp hl ha))
 
@@ -506,7 +558,9 @@ lemma length_tiedSelmer_le_of_isUnit (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     length O (T.tiedSelmer J J x i a) ≤ T.globalTerm + T.placesTerm := by
   obtain ⟨z, hz, hz_unit⟩ := h_unit
   -- Counting compares `Sel(J)` with its dual, and reciprocity bounds the dual.
-  obtain ⟨A, R, h_count⟩ := T.exists_length_tiedSelmer_le hJ hV hN ha
+  let A (v : FinPlace E) : {A : ClosurePlace // IsPlaceOver A v} :=
+    ⟨T.tiedComparisonPlace J P₀ x v, T.tiedComparisonPlace_isPlaceOver hJ v⟩
+  obtain ⟨R, h_count⟩ := T.exists_length_tiedSelmer_comparison_le hJ hV hN ha
   calc length O (T.tiedSelmer J J x i a)
     _ ≤ length O (T.dualSelmer hJ hV hN ha A R) + T.placesTerm := h_count
     _ ≤ T.globalTerm + T.placesTerm := add_le_add_left
@@ -590,15 +644,22 @@ lemma exists_slope_totalTiedLength_lt [Fintype ι] [DecidableEq ι] {ϖ : O} {e 
     update x P (l, Pi.single i ↑u⁻¹)
   -- At each level `m`, at most `2 · card (n i)` residues in `bad m` are to be avoided, so some unit
   -- `u` is good for all levels.
-  choose! bad h_card h_bad using fun (m : ℕ) (hm : m ∈ Icc 1 e) ↦
-    (T i).exists_length_tiedSelmer_insert_le hJ hl (h_dvd m hm)
+  let bad (m : ℕ) : Finset (ResidueField O) :=
+    if hm : m ∈ Icc 1 e then
+      ((T i).tiedTiltBadResidues_finite_and_ncard_le (J := J) (x := x) (i := i) (P := P) l (h_dvd m hm)).1.toFinset
+    else ∅
+  have h_card (m : ℕ) (hm : m ∈ Icc 1 e) : #(bad m) ≤ 2 * Fintype.card (n i) := by
+    obtain ⟨hfin, hbound⟩ := (T i).tiedTiltBadResidues_finite_and_ncard_le (J := J) (x := x) (i := i) (P := P) l (h_dvd m hm)
+    rw [Set.ncard_eq_toFinset_card _ hfin] at hbound
+    simpa only [bad, dite_eq_left hm] using hbound
   have h_all : #((Icc 1 e).biUnion bad) ≤ 2 * Fintype.card (n i) * e := by
     simpa [mul_comm] using card_biUnion_le_card_mul (Icc 1 e) bad _ h_card
   obtain ⟨u, hu⟩ := exists_unit_residue_notMem ((Nat.add_le_add_right h_all 1).trans_lt h_room)
   have h_row (m : ℕ) (hm : m ∈ Icc 1 e) :
       length O ((T i).tiedSelmer (insert P J) (insert P J) (x' u) i (ϖ ^ m)) ≤
         length O ↥((T i).tiedSelmer J J x i (ϖ ^ m) ⊓ (T i).frobInTameImage J x i (ϖ ^ m) P l) :=
-    h_bad m hm u fun h ↦ hu (mem_biUnion.2 ⟨m, hm, h⟩)
+    (T i).length_tiedSelmer_insert_le hJ hl (h_dvd m hm) u fun h ↦
+      hu (mem_biUnion.2 ⟨m, hm, by simpa only [bad, dite_eq_left hm, Set.Finite.mem_toFinset] using h⟩)
   -- No group grows: for the other data the slope is `0`, so the new group lies in the old one.
   have h_le (j : ι) (m : ℕ) (hm : m ∈ Icc 1 e) :
       length O ((T j).tiedSelmer (insert P J) (insert P J) (x' u) j (ϖ ^ m)) ≤
@@ -702,6 +763,17 @@ lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W 
     (h_dvd k (mem_product.1 h_mem).2) fun v hv ↦ congrFun (h_slope v hv) i
 
 open IsDiscreteValuationRing in
+/-- The prime count is one plus the sum of the untied Selmer lengths at the powers of the
+maximal ideal up to the valuation of `ℓ ^ M`.
+Rewritten from `New.Selmer.exists_isTiedPrimes_card_le_and_length_le`. -/
+noncomputable def tiedPrimeCountBound [Finite ι] (M : ℕ) : ℕ :=
+  letI := Fintype.ofFinite ι
+  let e := (addVal O (ℓ ^ M)).toNat
+  1 + (∑ p ∈ (univ : Finset ι) ×ˢ Icc 1 e,
+    length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations
+      (O ⧸ (IsLocalRing.maximalIdeal O) ^ p.2))).toNat
+
+open IsDiscreteValuationRing in
 /-- Descent. Let `E` be a CM field, `Gal(Ω/E)` the Galois group of the algebraic closure `Ω` of
 `ℚ` over it, `ℓ` a prime, `O` the integer ring of a finite extension of `ℚ_ℓ`, and `T i` finitely
 many Selmer data: Galois lattices `O ^ (n i)` of rank `card (n i)` with local conditions, unramified
@@ -726,31 +798,40 @@ ties `z(γ_v) = (x v).2 i • z(φ_v)` between tame generator and Frobenius elem
 lengths of `Hom_G(T / a, (T / a)^{*c})`, with `*c` the dual twisted by complex conjugation, and
 `T.placesTerm` is the sum, over the places of `T.places` prime to `ℓ`, of the supremum over
 `a ≠ 0` of the excess length of the local cocycles over `T / a`. -/
-theorem exists_isTiedPrimes_card_le_and_length_le [Finite ι]
+theorem exists_isTiedPrimes_length_le_with_bound [Finite ι]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) (M : ℕ)
     (h_room : ∀ i : ι,
       2 * Fintype.card (n i) * addVal O (ℓ ^ M) + 1 < Nat.card (ResidueField O))
     {W : Set Gal(Ω/E)} (hW : W ∈ nhds g₀) :
-    ∃ s : ℕ, ∀ N > M, ∃ (P₀ : FinPlace E) (J : Finset (FinPlace E))
+    ∀ N > M, ∃ (P₀ : FinPlace E) (J : Finset (FinPlace E))
       (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)),
       IsTiedPrimes ℓ S₀ (fun (i : ι) (g : Gal(Ω/E)) ↦ reduceModPow ℓ M (T i).ρ g = 1) W N P₀ J x ∧
-      #J ≤ s ∧
+      #J ≤ tiedPrimeCountBound T M ∧
       ∀ i : ι,
         length O ((T i).tiedSelmer J J x i (ℓ ^ M)) ≤ (T i).globalTerm + (T i).placesTerm := by
   have : Fintype ι := Fintype.ofFinite ι
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
   obtain ⟨e, he⟩ : ∃ e : ℕ, Associated ((ℓ : O) ^ M) (ϖ ^ e) :=
     associated_pow_irreducible (NeZero.ne _) hϖ
-  rw [(addVal_eq_iff_associated _ _).2 he, hϖ.addVal_pow] at h_room
+  have hval : addVal O (ℓ ^ M) = (e : ℕ∞) :=
+    ((addVal_eq_iff_associated _ _).2 he).trans (hϖ.addVal_pow _)
+  rw [hval] at h_room
   let V (i : ι) (g : Gal(Ω/E)) : Prop := reduceModPow ℓ M (T i).ρ g = 1
-  let b := totalTiedLengthBound T ϖ e
-  refine ⟨1 + b, fun N hN ↦ ?_⟩
+  have hbound : tiedPrimeCountBound T M = 1 + totalTiedLengthBound T ϖ e := by
+    simp only [tiedPrimeCountBound, totalTiedLengthBound, hval, ENat.toNat_natCast]
+    refine congrArg (fun l : ℕ∞ ↦ 1 + l.toNat) (Finset.sum_congr (by ext p; simp) fun p _ ↦ ?_)
+    have h_ideal : IsLocalRing.maximalIdeal O ^ p.2 = Ideal.span {ϖ ^ p.2} := by
+      rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
+    exact congrArg (fun I : Ideal O ↦
+      length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations (O ⧸ I))) h_ideal
+  intro N hN
   -- Start from the first prime alone, with slopes `0`, and descend.
   obtain ⟨P₀, l, hJ⟩ := exists_isTiedPrimes_singleton (O := O) hg₀ hW V N
   obtain ⟨J, x, hJ', h_card, h_short⟩ := exists_isTiedPrimes_length_tiedSelmer_le T hϖ
     (fun i ↦ mod_cast h_room i) (fun _ _ ↦ Iff.rfl) hN he.symm.dvd hJ
   refine ⟨P₀, J, x, hJ', ?_, fun i ↦ ?_⟩
-  · exact_mod_cast h_card.trans (add_le_add_right (totalTiedLengthBound_spec T V W he.symm.dvd hJ fun _ _ ↦ rfl) _)
+  · rw [hbound]
+    exact_mod_cast h_card.trans (add_le_add_right (totalTiedLengthBound_spec T V W he.symm.dvd hJ fun _ _ ↦ rfl) _)
   · -- The ideals `(ℓ ^ M)` and `(ϖ ^ e)` are equal.
     refine le_of_eq_of_le ?_ (h_short i)
     unfold SelmerDatum.tiedSelmer QuotSpan

@@ -7,7 +7,7 @@ public import Lib.SiegelWeil.Tower.TestVector
 # The functional equation of the `L`-function of a tamely ramified character
 
 Tate's argument for the base change of a character of `[U(1)]` of positive weight `μ` that is tamely
-ramified at split places. The zeta integral `𝒵` of `exists_zetaIntegral`, whose values `𝒵(x)` and
+ramified at split places. The zeta integral `𝒵` `planeZetaIntegral`, whose values `𝒵(x)` and
 `𝒵(1 - x)` are for `x ≥ 1` the same expression in `x` up to a constant factor, is evaluated at the
 test function `∏ conj (a w) ^ (2 μ w) exp (-|a w|²)` (see `Lib.SiegelWeil.Tower.TestVector`). It
 continues `L` to real `x > -min μ` and compares the absolute values at `z` and `1 - z` for
@@ -312,18 +312,26 @@ lemma exists_analyticOnNhd_eq_L_mul_gammaIntegral (m : InfinitePlace E → ℕ) 
   let A : (hyperbolicSum Unit Z).Splitting Z Unit := removePlanes Unit Z
   let s : (Unit ⊕ Unit) ⊕ Empty → ℤˣ := Sum.elim (hyperbolicSigns Unit) 1
   have h_signs : Function.Bijective s := by decide
-  obtain ⟨a, ha, h_zeta⟩ := exists_zetaIntegral A A (Equiv.emptySum Empty _)
-    (Equiv.emptySum Empty Empty) (by simp) fun w : InfinitePlace E ↦ m w
+  let σ' : Empty ⊕ ((Unit ⊕ Unit) ⊕ Empty) ≃ (Unit ⊕ Unit) ⊕ Empty :=
+    Equiv.emptySum Empty _
+  let σ : Empty ⊕ Empty ≃ Empty := Equiv.emptySum Empty Empty
+  obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := s)
+  let c := lineStabilizerMeasureFactor A f₀
+  let a := zetaCoefficientModulus A A c
+  obtain ⟨ha, h_zeta⟩ := zetaIntegral_spec A A σ' σ (by simp) (fun w : InfinitePlace E ↦ m w)
+    f₀ hf₀ h₀ h_top
   -- The side `true` of Poisson's formula gives `𝒵(x)`, the side `false` gives `𝒵(1 - x)`.
   refine ⟨a true, a false, ha true, ha false, fun 𝔠 ↦ ?_⟩
-  obtain ⟨ε, hε, h_continuation⟩ := h_zeta 𝔠
+  let ε := zetaCoefficient A A σ' σ 𝔠 c
+  have hε (β : Bool) : ‖ε β‖ = a β := (h_zeta 𝔠).1 β
   -- Take the test vector, the empty matrix, the idele `1` and the identity of the group.
-  obtain ⟨𝒵, h_analytic, -, h_value⟩ :=
-    h_continuation (tateVector s m) (isSchwartzVector_tateVector s m) 0 nofun 1 1 (.inl rfl)
+  let 𝒵 := planeZetaIntegral A A σ' 𝔠 c (tateVector s m) 0 1 1
+  obtain ⟨h_analytic, -, h_value⟩ :=
+    (h_zeta 𝔠).2 (tateVector s m) (isSchwartzVector_tateVector s m) 0 nofun 1 1 (.inl rfl)
 
   let Φ : Matrix Empty Empty (LocProd 𝔠.ramifiedPlaces) → ℂ := stdColDatum 𝔠.semilocalChar 1
   -- There is only one empty matrix.
-  have h_datum : stdRowDatum (Equiv.emptySum Empty Empty) 𝔠.semilocalChar 0 = Φ :=
+  have h_datum : stdRowDatum σ 𝔠.semilocalChar 0 = Φ :=
     funext fun _ ↦ congrArg Φ (Subsingleton.elim _ _)
   have h_zero : Φ 0 = 1 := (congrArg Φ (Subsingleton.elim 0 1)).trans (stdColDatum_one_one 𝔠)
   have h_theta : thetaLarge Z Z 𝔠 vacVector Φ 1 ≠ 0 := by
@@ -341,6 +349,7 @@ lemma exists_analyticOnNhd_eq_L_mul_gammaIntegral (m : InfinitePlace E → ℕ) 
       (ideleAbs (WeilData.scaleIdele E) ^ x * ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ (x - 1 / 2) :
         ℝ) *
         𝔠.character.L 𝔠.ramifiedPlaces x * (gammaIntegral E m x * κ) := by
+    change planeZetaIntegral A A σ' 𝔠 c (tateVector s m) 0 1 1 _ = _
     rw [h_value β x hx, h_datum, h_cone]
   exact ⟨κ, ε true, ε false, 𝒵,
     mul_ne_zero (Complex.ofReal_ne_zero.2 measureReal_univ_ne_zero) h_theta, hε true, hε false,

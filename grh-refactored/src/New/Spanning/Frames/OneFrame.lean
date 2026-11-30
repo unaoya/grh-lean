@@ -47,21 +47,26 @@ variable {R ι : Type} {𝔰 : Shape} [CommRing R] [StarRing R] [TopologicalSpac
 
 /-! ### Estimates for pairing kernels -/
 
-/-- If `F.pivotL1Norm l k g y`, the θ_l-integral of |k_{l+1}(σg, σy)|, is not zero, then
-k(xg, xy) ≠ 0 for some x in G^(l) = `floorGroup l`. -/
-lemma exists_ne_zero_of_pivotL1Norm_ne_zero (h : F.pivotL1Norm l k g y ≠ 0) :
-    ∃ x ∈ floorGroup l, k (x * g) (x * y) ≠ 0 := by
-  obtain ⟨σ, hσ, h_ne⟩ :
-      ∃ σ ∈ floorGroup l, ‖F.partialCorrelation (l + 1) k (σ * g) (σ * y)‖ₑ ≠ 0 :=
-    exists_ne_zero_of_ae ae_floorMeasure_mem h
-  by_contra! h_zero
-  -- Otherwise the integrand of `F.partialCorrelation (l + 1) k (σ * g) (σ * y)` vanishes almost
-  -- everywhere, as `x * σ` lies in `floorGroup l`.
+/-- If the kernel vanishes along the floor orbit, its pivot integral is zero.
+Rewritten from `New.Floors.PlaceData.exists_ne_zero_of_pivotL1Norm_ne_zero`. -/
+lemma pivotL1Norm_eq_zero_of_vanishes
+    (h_zero : ∀ x ∈ floorGroup l, k (x * g) (x * y) = 0) :
+    F.pivotL1Norm l k g y = 0 := by
+  rw [pivotL1Norm]
+  refine lintegral_eq_zero_of_ae_eq_zero (ae_floorMeasure_mem.mono fun σ hσ ↦ ?_)
   have h_integrand (x : T.G) (hx : x ∈ floorGroup (l + 1)) :
       k (x * (σ * g)) (x * (σ * y)) = 0 := by
     simpa only [mul_assoc] using h_zero (x * σ) (mul_mem (floorGroup_anti l.le_succ hx) hσ)
-  exact enorm_ne_zero.1 h_ne
-    (integral_eq_zero_of_ae ((ae_descConv_mem ae_floorMeasure_mem).mono h_integrand))
+  have h_correlation : F.partialCorrelation (l + 1) k (σ * g) (σ * y) = 0 :=
+    integral_eq_zero_of_ae ((ae_descConv_mem ae_floorMeasure_mem).mono h_integrand)
+  change ‖F.partialCorrelation (l + 1) k (σ * g) (σ * y)‖ₑ = 0
+  rw [h_correlation, enorm_zero]
+
+/-- If the pivot integral is nonzero, the kernel is nonzero at some point of the floor orbit. -/
+lemma exists_ne_zero_of_pivotL1Norm_ne_zero (h : F.pivotL1Norm l k g y ≠ 0) :
+    ∃ x ∈ floorGroup l, k (x * g) (x * y) ≠ 0 := by
+  by_contra! h_zero
+  exact h (pivotL1Norm_eq_zero_of_vanishes h_zero)
 
 /-- For `l ≤ 𝔰.ϱ`, the integral over σ against θ_l = `F.floorMeasure l` of the squared modulus of
 the correlation `F.partialCorrelation (l + 1) k` from floor l + 1 on, taken at (σ g, σ (g x)), is at
@@ -161,12 +166,10 @@ lemma fixesLeft_weightedSquareSum_and_eq_zero (hk : F.IsPairingKernel j k d) (x 
       simpa only [mul_assoc] using lintegral_floorMeasure_mul_right le_top h_inv ⟨hs, ⟨⟩⟩
     · -- For `σ` in `floorGroup j` the point `σ g` is not near at `j + 1`, so the integrand
       -- vanishes.
-      by_contra h_ne
-      obtain ⟨σ, hσ, h_integrand⟩ : ∃ σ ∈ floorGroup j,
-          F.weightedSquare j k x (σ * g) + F.weightedSquareSum k x (j + 1) (σ * g) ≠ 0 :=
-        exists_ne_zero_of_ae F.ae_floorMeasure_mem h_ne
+      refine lintegral_eq_zero_of_ae_eq_zero (F.ae_floorMeasure_mem.mono fun σ hσ ↦ ?_)
       have h_far : ¬F.IsNear (j + 1) (σ * g) := fun h_near ↦ hg (h_near.of_floorGroup_mul hσ)
-      exact h_integrand (by rw [h_square_far _ h_far, h_sum_far _ h_far, add_zero])
+      change F.weightedSquare j k x (σ * g) + F.weightedSquareSum k x (j + 1) (σ * g) = 0
+      rw [h_square_far _ h_far, h_sum_far _ h_far, add_zero]
 
 /-- Cauchy–Schwarz on floor `l` for a pairing kernel `k`. Suppose that for every point z the
 θ_l-integral of u(σz) over the σ with σz near at `l + 1` is at most `K`, and that ‖k_{l+1}(σg,
@@ -413,41 +416,44 @@ lemma Gauge.measurable_cutSquare {k : T.G → T.G → ℂ} {d : T.G} (hK : F.IsP
   unfold cutSquare closeMass
   fun_prop
 
-/-- Let `g` be near at `a + 1`. Let `n₀` lie in the Heisenberg group `floorUnipotent a` and `ν₀` in
-`unipotentBelow a`, and let `g⁻¹ ν₀ n₀ y` lie in the position ball `Γ.positionsOfSize`. Then there
-are `t` in `partialUnitriangularGroup (a + 1) ⊓ floorGroup a` and `ν` in `unipotentBelow (a + 1)`
-with two properties. First, the matrix `t ν g` has size 1 for the gauge `Γ`. Second, for each `n` in
-the Heisenberg group with `n y` in `Γ.closeBelow a g`, some vector `v` differs from (t n₀ (t n)⁻¹ -
-1) e*_a by a combination of the e_b, b < a (`CongrBelow`), and has size 17 after division by the
-level unit `F.levelUnit`. -/
-lemma Gauge.exists_centre_of_isNear (Γ : Gauge F) (a : Fin 𝔰.ϱ) {g y n₀ ν₀ : T.G}
-    (h_near : F.IsNear (a + 1) g) (hn₀ : n₀ ∈ floorUnipotent a) (hν₀ : ν₀ ∈ unipotentBelow a)
+/-- The two factors and lift associated to the specified translate of the near point.
+Rewritten from `New.Floors.Gauge.exists_centre_of_isNear`. -/
+lemma Gauge.centre_of_nearTranslate_spec (Γ : Gauge F) (a : Fin 𝔰.ϱ) {g y n₀ ν₀ : T.G}
+    {ξ : T.G} (hξ : ξ ∈ partialUnitriangularGroup (a + 1)) (h_box : ξ * g ∈ F.boxSet)
+    (hn₀ : n₀ ∈ floorUnipotent a) (hν₀ : ν₀ ∈ unipotentBelow a)
     (hy₀ : g⁻¹ * (ν₀ * (n₀ * y)) ∈ Γ.positionsOfSize) :
-    ∃ t ∈ partialUnitriangularGroup (a + 1) ⊓ floorGroup a, ∃ ν ∈ unipotentBelow (a + 1),
+    let t := (floorFactors a ξ).1
+    let ν := (floorFactors a ξ).2
+    t ∈ partialUnitriangularGroup (a + 1) ⊓ floorGroup a ∧ ν ∈ unipotentBelow (a + 1) ∧
       Γ.HasMatrixSize 1 (t * ν * g).val.val ∧
       ∀ n ∈ floorUnipotent a, n * y ∈ Γ.closeBelow a g → ∃ v : 𝔰.BesselIndex → A,
         CongrBelow a (((t * n₀ * (t * n)⁻¹).val.val - 1) *ᵥ Pi.single (eStar a) 1) v ∧
         F.levelUnit⁻¹.val • v ∈ Γ.vecsOfSize 17 := by
-  -- Write the element `ξ` that moves `g` into the box as `t * ν`. The point `t ν ν₀ n₀ y` is close
-  -- to `ξ g`, and its translate by `t n (t n₀)⁻¹` lies in `Γ.closeBelow a (ξ g)`.
-  obtain ⟨ξ, hξ, h_box⟩ := h_near
-  obtain ⟨t, ht, ν, hν, rfl⟩ : ∃ t ∈ floorGroup a, ∃ ν ∈ unipotentBelow a, ξ = t * ν :=
-    exists_floorGroup_mul_unipotentBelow (partialUnitriangularGroup_anti a.val.le_succ hξ)
+  let t := (floorFactors a ξ).1
+  let ν := (floorFactors a ξ).2
+  obtain ⟨ht, hν, h_eq⟩ := floorFactors_spec (partialUnitriangularGroup_anti a.val.le_succ hξ)
+  rw [h_eq] at h_box
   have ht_mem : t ∈ partialUnitriangularGroup (a + 1) ⊓ floorGroup a :=
-    ⟨(mul_mem_cancel_right (unipotentBelow_le_partialUnitriangularGroup hν)).1 hξ, ht⟩
+    ⟨(mul_mem_cancel_right (unipotentBelow_le_partialUnitriangularGroup hν)).1 (h_eq ▸ hξ), ht⟩
   have hν_succ : ν ∈ unipotentBelow (a + 1) := by grind
-  refine ⟨t, ht_mem, ν, hν_succ, Γ.hasMatrixSize_boxSet h_box, ?_⟩
+  refine ⟨ht_mem, hν_succ, Γ.hasMatrixSize_boxSet h_box, ?_⟩
   rintro n hn ⟨μ, hμ, hy⟩
   -- Put `δ = n n₀⁻¹`; the translating element is `t δ t⁻¹`.
   let δ : T.G := n * n₀⁻¹
   have hδ : δ ∈ floorUnipotent a := mul_mem hn (inv_mem hn₀)
   have h_move : t * n * (t * n₀)⁻¹ ∈ floorUnipotent a := by
-    obtain ⟨s, hs, r, hr, rfl⟩ : ∃ s ∈ floorGroup (a + 1), ∃ r ∈ floorUnipotent a, t = s * r :=
-      exists_floorGroup_mul_floorUnipotent ht_mem
+    let s := (splitFloorStep a t).1
+    let r := (splitFloorStep a t).2
+    obtain ⟨hs, hr, htr⟩ := splitFloorStep_spec ht_mem
     have h_inner : r * δ * r⁻¹ ∈ floorUnipotent a := mul_mem (mul_mem hr hδ) (inv_mem hr)
     have h_outer : s * (r * δ * r⁻¹) * s⁻¹ ∈ floorUnipotent a :=
       conj_mem_floorUnipotent h_inner s hs
-    simpa [δ, mul_assoc] using h_outer
+    have h_eq : t * n * (t * n₀)⁻¹ = s * (r * δ * r⁻¹) * s⁻¹ := by
+      calc
+        _ = t * δ * t⁻¹ := by simp [δ, mul_assoc]
+        _ = (s * r) * δ * (s * r)⁻¹ := congrArg (fun v : T.G ↦ v * δ * v⁻¹) htr
+        _ = _ := by simp [mul_assoc]
+    exact h_eq.symm ▸ h_outer
   -- The translate is `t δ ν ν₀ n₀ y`, and `κ = t ν μ δ (ν ν₀)⁻¹ δ⁻¹ t⁻¹` moves it to `t ν μ n y`.
   let κ : T.G := t * (ν * μ * (δ * (ν * ν₀)⁻¹ * δ⁻¹)) * t⁻¹
   have h_conj : δ * (ν * ν₀)⁻¹ * δ⁻¹ ∈ unipotentBelow a :=
@@ -533,7 +539,10 @@ lemma Gauge.lintegral_cutSquare_le (Γ : Gauge F) {k : T.G → T.G → ℂ} {d :
             CongrBelow a (((t * n₀ * (t * n)⁻¹).val.val - 1) *ᵥ Pi.single (eStar a) 1) v ∧
             F.levelUnit⁻¹.val • v ∈ Γ.vecsOfSize 17 := by
       rintro n₀ ⟨hn₀, ⟨ν₀, hν₀, hy₀⟩, h_near⟩
-      obtain ⟨t, ht, ν, hν, h_size, h_lift⟩ := Γ.exists_centre_of_isNear a h_near hn₀ hν₀ hy₀
+      obtain ⟨ξ, hξ, h_box⟩ := h_near
+      let t := (floorFactors a ξ).1
+      let ν := (floorFactors a ξ).2
+      obtain ⟨ht, hν, h_size, h_lift⟩ := Γ.centre_of_nearTranslate_spec a hξ h_box hn₀ hν₀ hy₀
       exact ⟨t, ht, ν, hν, h_size, fun n ⟨hn, h_close, _⟩ ↦ h_lift n hn h_close⟩
     refine (Γ.parseval_heisenbergMeasure_le a (ξ := F.levelUnit⁻¹) (u := F.levelUnit) (ε := 0)
       (C := 1)
@@ -568,7 +577,7 @@ instance [F.groupMeasure.IsHaarMeasure] (l n : ℕ) :
   | zero => exact inferInstanceAs (SFinite (F.quotientMeasureFrom 0))
   | succ n ih =>
     rw [PlaceData.cutSquareTailMeasure]
-    haveI := ih (l + 1)
+    have := ih (l + 1)
     infer_instance
 
 /-- The measure left after the Heisenberg measures below floor `l` have been factored out.

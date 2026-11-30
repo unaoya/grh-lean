@@ -60,12 +60,11 @@ namespace New.Selmer
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
-/-- Let the prime `ℓ` exceed the square of `D.halfGap = D.r ^ 8`. Then some element `γ` of the
-absolute Galois group of `D.E` has an `ℓ`-adic cyclotomic character `u` with `u ^ a - 1` a unit of
-`ℤ_ℓ` for `0 < a < D.t`, where `D.t = 5 * D.r`. -/
-lemma exists_isUnit_cyclotomicChar_pow_sub_one {P : Parameters} (D : Data P) {ℓ : ℕ} [ThePrime ℓ]
-    (hℓ : D.halfGap ^ 2 < ℓ) :
-    ∃ γ : AbsGal D, ∀ a ∈ Set.Ioo 0 D.t, IsUnit ((cyclotomicChar Ω ℓ γ ^ a).val - 1) := by
+/-- At large primes the cyclotomic power-difference ideal contains one.
+Rewritten from `New.Selmer.exists_isUnit_cyclotomicChar_pow_sub_one`. -/
+lemma one_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : Data P) {ℓ : ℕ} [ThePrime ℓ]
+    (hℓ : D.halfGap ^ 2 < ℓ) (a : ℕ) (ha : a ∈ Set.Ioo 0 D.t) :
+    1 ∈ cyclotomicPowerDifferenceIdeal (cyclotomicChar Ω ℓ : AbsGal D →* _) a := by
   -- Take `γ` in an inertia group of `ℚ` at `ℓ` whose cyclotomic character reduces to a generator
   -- `b` of `(ZMod ℓ)ˣ`.
   obtain ⟨b, hb⟩ : ∃ b : (ZMod ℓ)ˣ, orderOf b = Nat.card (ZMod ℓ)ˣ :=
@@ -86,7 +85,8 @@ lemma exists_isUnit_cyclotomicChar_pow_sub_one {P : Parameters} (D : Data P) {�
   let σ : AbsGal D := {γ with commutes' := h_fixes}
   -- `σ` and `γ` are the same ring automorphism of `Ω`.
   have hσb : (cyclotomicChar Ω ℓ σ).val = (b : ZMod ℓ).val := hγb
-  refine ⟨σ, fun a ⟨ha_pos, ha_lt⟩ ↦ IsUnit.of_map toZMod _ ?_⟩
+  obtain ⟨ha_pos, ha_lt⟩ := ha
+  refine mem_cyclotomicPowerDifferenceIdeal_of_dvd _ a σ (IsUnit.dvd (IsUnit.of_map toZMod _ ?_))
   -- `b` has order `ℓ - 1` and `0 < a < t ≤ halfGap ^ 2 < ℓ`, so `b ^ a ≠ 1`.
   have h_order : orderOf (b : ZMod ℓ) = ℓ - 1 := by
     rw [orderOf_units, hb, Nat.card_units, Nat.card_zmod]
@@ -94,14 +94,12 @@ lemma exists_isUnit_cyclotomicChar_pow_sub_one {P : Parameters} (D : Data P) {�
   have h_ne : (b : ZMod ℓ) ^ a ≠ 1 := pow_ne_one_of_lt_orderOf ha_pos.ne' (by lia)
   simpa [hσb, sub_eq_zero] using h_ne
 
-/-- Some element `φ` of the absolute Galois group of `D.E` has an `ℓ`-adic cyclotomic character `u`
-such that for `0 < a < D.t` the number `u ^ a - 1` divides, in `ℤ_ℓ`, the `ℓ`-part of
-`D.chosenGroupOrder`, the product of the orders of `GL (D.r * D.t)` over the residue fields of the
-chosen places. -/
-lemma exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat {P : Parameters} (D : Data P) (ℓ : ℕ)
-    [ThePrime ℓ] :
-    ∃ φ : AbsGal D, ∀ a ∈ Set.Ioo 0 D.t,
-      (cyclotomicChar Ω ℓ φ ^ a).val - 1 ∣ ℓ ^ padicValNat ℓ D.chosenGroupOrder := by
+/-- The cyclotomic power-difference ideal contains the ℓ-part of the chosen group order.
+Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat`. -/
+lemma pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : Data P) (ℓ : ℕ)
+    [ThePrime ℓ] (a : ℕ) (ha : a ∈ Set.Ioo 0 D.t) :
+    (ℓ : ℤ_[ℓ]) ^ padicValNat ℓ D.chosenGroupOrder ∈
+      cyclotomicPowerDifferenceIdeal (cyclotomicChar Ω ℓ : AbsGal D →* _) a := by
   -- Take a Frobenius at a place `v` of norm `D.levelPrime i` not above `ℓ`.
   let v := offPrimeChosenPlace D ℓ
   let i := offPrimeLevelIndex D ℓ
@@ -110,7 +108,8 @@ lemma exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat {P : Parameters} (D 
     v.isPlaceOver_placeOver.exists_isFrob (AbsGal D)
   have h_cyc : (cyclotomicChar Ω ℓ φ).val = D.levelPrime i := by
     rw [hφ.cyclotomicChar_eq ℓ (v.isPlaceOver_placeOver.valuation_natCast_eq_one_iff.2 hv), hq]
-  refine ⟨φ, fun a ⟨ha_pos, ha_lt⟩ ↦ ?_⟩
+  obtain ⟨ha_pos, ha_lt⟩ := ha
+  refine mem_cyclotomicPowerDifferenceIdeal_of_dvd _ a φ ?_
   have h_dvd : D.levelPrime i ^ a - 1 ∣ D.chosenGroupOrder :=
     levelPrime_pow_sub_one_dvd_chosenGroupOrder D ⟨ha_pos, ha_lt.le.trans D.nat_le_of_hasLogBound⟩
   calc (cyclotomicChar Ω ℓ φ ^ a).val - 1
@@ -121,29 +120,45 @@ lemma exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat {P : Parameters} (D 
       have h_ne : (D.chosenGroupOrder : ℤ_[ℓ]) ≠ 0 := NeZero.out
       simpa [PadicInt.valuation] using (unitCoeff_spec h_ne).dvd
 
-/-- There are `h`, at most the `ℓ`-adic valuation of `D.chosenGroupOrder` and zero unless
-`ℓ ≤ D.halfGap ^ 2`, and a topological generator `γ` of the Galois group of `D.E` modulo the kernel
-of the cyclotomic character such that `u ^ a - 1` divides `ℓ ^ h` in `ℤ_ℓ` for `0 < a < D.t`, where
-`u` is the cyclotomic character of `γ`. -/
-lemma exists_cyclotomicChar_pow_sub_one_dvd {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ] :
-    ∃ h ≤ padicValNat ℓ D.chosenGroupOrder,
-      (ℓ ≤ D.halfGap ^ 2 ∨ h = 0) ∧
-      ∃ γ : AbsGal D, (cyclotomicChar Ω ℓ).IsGeneratorModKer γ ∧
-        ∀ a ∈ Set.Ioo 0 D.t, (cyclotomicChar Ω ℓ γ ^ a).val - 1 ∣ ℓ ^ h := by
+/-- The loss exponent is the valuation of the chosen group order at small primes and zero
+above the size threshold. Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+noncomputable def cyclotomicLossExponent {P : Parameters} (D : Data P) (ℓ : ℕ) : ℕ :=
+  if ℓ ≤ D.halfGap ^ 2 then padicValNat ℓ D.chosenGroupOrder else 0
+
+/-- The loss exponent is bounded by the valuation of the group order and vanishes at large primes.
+Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+lemma cyclotomicLossExponent_spec {P : Parameters} (D : Data P) (ℓ : ℕ) :
+    cyclotomicLossExponent D ℓ ≤ padicValNat ℓ D.chosenGroupOrder ∧
+      (ℓ ≤ D.halfGap ^ 2 ∨ cyclotomicLossExponent D ℓ = 0) := by
+  by_cases h : ℓ ≤ D.halfGap ^ 2 <;> simp [cyclotomicLossExponent, h]
+
+/-- Every supplied cyclotomic generator satisfies the divisibility at the explicit loss exponent.
+Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+lemma cyclotomicChar_generator_pow_sub_one_dvd {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
+    {γ : AbsGal D} (hγ : (cyclotomicChar Ω ℓ).IsGeneratorModKer γ) :
+    ∀ a ∈ Set.Ioo 0 D.t,
+      (cyclotomicChar Ω ℓ γ ^ a).val - 1 ∣ ℓ ^ cyclotomicLossExponent D ℓ := by
+  intro a ha
+  apply Ideal.mem_span_singleton.1
+  rw [← cyclotomicPowerDifferenceIdeal_spec hγ (continuous_cyclotomicChar ℓ)]
+  by_cases hℓ : ℓ ≤ D.halfGap ^ 2
+  · simpa only [cyclotomicLossExponent, ite_eq_left hℓ] using
+      pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal D ℓ a ha
+  · simpa only [cyclotomicLossExponent, ite_eq_right hℓ, pow_zero] using
+      one_mem_cyclotomicPowerDifferenceIdeal D (lt_of_not_ge hℓ) a ha
+
+/-- A generator of the cyclotomic image exists and satisfies the explicit loss bound.
+Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} (D : Data P) (ℓ : ℕ)
+    [ThePrime ℓ] :
+    ∃ γ : AbsGal D, (cyclotomicChar Ω ℓ).IsGeneratorModKer γ ∧
+      ∀ a ∈ Set.Ioo 0 D.t,
+        (cyclotomicChar Ω ℓ γ ^ a).val - 1 ∣ ℓ ^ cyclotomicLossExponent D ℓ := by
   have h_four : (2 ^ 2 : ℤ_[ℓ]) = 4 := by norm_num
-  obtain ⟨g₀, hg₀⟩ : ∃ g₀ : AbsGal D, (cyclotomicChar Ω ℓ).IsGeneratorModKer g₀ :=
+  obtain ⟨γ, hγ⟩ : ∃ γ : AbsGal D, (cyclotomicChar Ω ℓ).IsGeneratorModKer γ :=
     exists_isGeneratorModKer (continuous_cyclotomicChar ℓ) fun g ↦ by
       simpa [h_four] using four_dvd_cyclotomicChar_sub_one g
-  -- Any `γ` with the divisibility may be replaced by the generator `g₀`.
-  have h_gen (a : ℕ) (γ : AbsGal D) :
-      (cyclotomicChar Ω ℓ g₀ ^ a).val - 1 ∣ (cyclotomicChar Ω ℓ γ ^ a).val - 1 :=
-    hg₀.pow_sub_one_dvd (continuous_cyclotomicChar ℓ) a γ
-  rcases lt_or_ge (D.halfGap ^ 2) ℓ with hℓ | hℓ
-  · obtain ⟨γ, hγ⟩ := exists_isUnit_cyclotomicChar_pow_sub_one D hℓ
-    exact ⟨0, bot_le, .inr rfl, g₀, hg₀, fun a ha ↦ (h_gen a γ).trans (hγ a ha).dvd⟩
-  · obtain ⟨φ, hφ⟩ := exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat D ℓ
-    exact ⟨padicValNat ℓ D.chosenGroupOrder, le_rfl, .inl hℓ, g₀, hg₀,
-      fun a ha ↦ (h_gen a φ).trans (hφ a ha)⟩
+  exact ⟨γ, hγ, cyclotomicChar_generator_pow_sub_one_dvd D ℓ hγ⟩
 
 /-- The system `x` (an isotypic space of forms for the descent pair `O`) is a weak lift: at every
 Galois element the characteristic polynomial of its normalised representation has the root `1`. -/
@@ -429,6 +444,20 @@ lemma integralDetOneSub_spec {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [
   refine ⟨h_value, fun h_zero ↦ h_reg ?_⟩
   rw [Polynomial.IsRoot.def, Matrix.eval_charpoly, map_one, ← h_value, h_zero, map_zero]
 
+/-- The constant in the factor for a supplied group element is its integral determinant.
+Rewritten from `New.Selmer.exists_prod_sub_det_one_sub_eq_zero`. -/
+lemma integralDetOneSub_product_spec {ℓ : ℕ} [ThePrime ℓ] {K Y G n : Type} [Fintype K]
+    [Fintype n] [DecidableEq n] (u : Y → G → Matrix n n (PadicAlgCl ℓ))
+    (h_int : ∀ (x : Y) (g : G) (i : ℕ), ‖(u x g).charpoly.coeff i‖ ≤ 1)
+    (index : K → Y) (elt : K → G) (h_elt : ∀ k, ¬(u (index k) (elt k)).charpoly.IsRoot 1) :
+    let value (k : K) := integralDetOneSub (u (index k) (elt k)) (h_int (index k) (elt k))
+    (∀ k : K, value k ≠ 0) ∧ ∀ x ∈ Set.range index,
+      ∏ k : K, (algebraMap EllAdicIntegers (PadicAlgCl ℓ) (value k) - (1 - u x (elt k)).det) = 0 := by
+  have h_spec (k : K) := integralDetOneSub_spec (u (index k) (elt k)) (h_int (index k) (elt k)) (h_elt k)
+  refine ⟨fun k ↦ (h_spec k).2, ?_⟩
+  rintro x ⟨k, rfl⟩
+  exact Finset.prod_eq_zero (i := k) (by simp) (sub_eq_zero.2 (h_spec k).1)
+
 /-- Let `u x g` be matrices over `ℚ̄_ℓ` with integral characteristic polynomials, `x` in a finite
 type. There are finitely many elements `elt k` and nonzero elements `value k` of the valuation ring
 of `ℚ̄_ℓ` such that the product of the `value k - det (1 - u x (elt k))` vanishes at every `x` for
@@ -446,11 +475,9 @@ lemma exists_prod_sub_det_one_sub_eq_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Ty
   have h_reg (x : Reg) : ∃ g : G, ¬(u x.val g).charpoly.IsRoot 1 := x.prop
   choose elt h_elt using h_reg
   let value (x : Reg) := integralDetOneSub (u x.val (elt x)) (h_int x.val (elt x))
-  have h_spec (x : Reg) := integralDetOneSub_spec (u x.val (elt x)) (h_int x.val (elt x)) (h_elt x)
-  have h_value (x : Reg) := (h_spec x).1
-  have h_ne (x : Reg) := (h_spec x).2
-  refine ⟨Reg, Fintype.ofFinite Reg, elt, value, h_ne, fun x hx ↦ ?_⟩
-  exact Finset.prod_eq_zero (i := ⟨x, hx⟩) (by simp) (sub_eq_zero.2 (h_value ⟨x, hx⟩))
+  let : Fintype Reg := Fintype.ofFinite Reg
+  have h_spec := integralDetOneSub_product_spec u h_int (fun x : Reg ↦ x.val) elt h_elt
+  exact ⟨Reg, inferInstance, elt, value, h_spec.1, fun x hx ↦ h_spec.2 x ⟨⟨x, hx⟩, rfl⟩⟩
 
 /-- A nonzero `ℓ`-adic integer divides the indicated positive power of `ℓ`.
 Rewritten from `New.Selmer.exists_dvd_prime_pow_succ`. -/
@@ -589,7 +616,9 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {P : Parameters} {D : Dat
     simpa only [IsWeakLift, not_forall] using
       exists_prod_sub_det_one_sub_eq_zero (fun (x : B.Eigensystem ![]) g ↦ (N x g).val) h_int_base
   -- A triangle of places of level `ℓ ^ (ν + 1)`, a power that the constant `bound` divides.
-  obtain ⟨h, h_le, h_small, g₁, hg₁_gen, hg₁_dvd⟩ := exists_cyclotomicChar_pow_sub_one_dvd D ℓ
+  let h := cyclotomicLossExponent D ℓ
+  obtain ⟨h_le, h_small⟩ := cyclotomicLossExponent_spec D ℓ
+  obtain ⟨g₁, hg₁_gen, hg₁_dvd⟩ := exists_cyclotomicGenerator_pow_sub_one_dvd D ℓ
   obtain ⟨τ₀, R₀, hR₀, h_trace₀, _⟩ := h_lift x₀ hx₀
   obtain ⟨J, _, _, exponent, h_places⟩ :=
     exists_taylorWilesPlaces_hasRootChain hc hϑ B h_int_base hR₀ h_trace₀ h_small hg₁_gen hg₁_dvd

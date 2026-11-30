@@ -289,8 +289,9 @@ lemma exists_toAdele_add_eq_nsmul (E : Type) [Field E] [CMType E] :
     ∃ R : ℝ, 0 < R ∧ ∀ M : ℕ, M ≠ 0 → ∀ c : 𝔸 E,
       ∃ (a : E) (w : 𝔸 E), toAdele a + c = M • w ∧ ‖w.1‖ ≤ R ∧ w.2 ∈ Ô E := by
   -- `F` is a fundamental domain for `E` in its adeles, inside a ball of radius `R` times `Ô E`.
-  obtain ⟨R, hR, -, F, h_box, -, -, h_fund⟩ := exists_hasFundDomain_toAdele (E := E)
-  refine ⟨R, hR, fun M hM c ↦ ?_⟩
+  let R := adelicDomainRadius (mixedEquiv (E := E))
+  obtain ⟨-, F, h_box, -, -, h_fund⟩ := adelicDomain_toAdele_spec (E := E)
+  refine ⟨R, adelicDomainRadius_pos _, fun M hM c ↦ ?_⟩
   obtain ⟨a, ha⟩ : ∃ a : E, toAdele a + toAdele (M : E)⁻¹ * c ∈ F := (h_fund _).exists
   obtain ⟨h_ball, h_int⟩ := h_box ha
   refine ⟨M * a, adelicTranslationRemainder M c a, ?_, mem_closedBall_zero_iff.1 h_ball, h_int⟩

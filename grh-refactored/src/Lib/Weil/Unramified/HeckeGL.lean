@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.CongruenceLevels
-public import Lib.LocalGL.Iwahori.ParahoricStructure
+public import Lib.Adelic.Unitary.ResidueData
 public import Lib.Adelic.Unitary.MatrixConstructions
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
 public import Lib.Adelic.Unitary.OpenCongruenceLevels
@@ -149,11 +149,6 @@ lemma pow_pow_mem_localCongruence {q : ℕ} (hq : (q : NumberField.RingOfInteger
     simpa [P, Matrix.sum_apply, one_apply] using add_mem h_sum h_q
 
 /-! ### Reduction of matrices and the kernel of the reduction -/
-
-/-- The map from E_w to the residue field at w that reduces integral elements and sends all
-others to 0. -/
-def residueOrZero (x : LocField w) : ResField w :=
-  if h : v x ≤ 1 then residue (LocInt w) ⟨x, h⟩ else 0
 
 /-- The kernel, in column vectors over the residue field at w, of the entrywise reduction
 `New.residueOrZero` of the matrix z. -/

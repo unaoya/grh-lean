@@ -3,10 +3,10 @@ module
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
-public import Lib.General.Algebra.LevelModulus
+public import Lib.Weil.DualPair.LevelModulus
 public import New.Foundation.Objects.LiftChains
 public import New.Foundation.Objects.Weights
-public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.UpperBound.Objects.AdmissibleCombinations
 
 /-!
 # Levels of the chain, chain data, and the composite lift
@@ -446,6 +446,7 @@ noncomputable def gluedResidueClass (P : Finset (FinPlace E)) (hS : IsSplitLevel
     (t s : 𝔸f E) : S → ZMod N :=
   hS.residueTranslation (idem P * t + star (idem P * s))
 
+omit [WeilData E] in
 /-- Integrality criterion from `exists_sub_mem_and_sub_star_mem_iff`. -/
 lemma gluedResidueClass_spec [hP : IsSplitLevel P N] (hS : IsSplitLevel S N)
     {p : 𝔸f E} (hp : p = 1 + idem S * ((N : 𝔸f E) - 1)) (t s : 𝔸f E) :
@@ -747,41 +748,39 @@ lemma tallColumnBoxBound_spec :
     push_cast [sum_const, card_univ, smul_eq_mul, Real.log_pow]
     exact D.le_of_hasLogBound
 
-/-- There is an integer matrix `br` from the Weyl module on `X_m` to that on `Y_m` that is a
-branching map (`IsBranchingMap`). It is equivariant for the block matrices `diag (g, z)` up to the
-character `∏ τ, z τ ^ n_τ`, where `n_τ = D.branchExponent τ` is the sum of the entries of the weight
-on `X_m` at `τ` less that on `Y_m`. The square of its operator norm is at most `exp (x ^ 70)`, with
-`x = D.x` the length of the prime sum. Over `ℂ` it spans the maps that are equivariant for
-`diag (g, 1)`, `g` unitary.
-Rewritten using the explicit bound for tall columns. -/
-lemma exists_isBranchingMap :
-    ∃ br : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ,
-      D.IsBranchingMap br := by
+/-- The columns that lose a box and the columns that keep their height partition the source
+diagram. -/
+lemma branchingColumnSplit :
+    (D.columnCount - fun _ ↦ D.keptColumns) + (fun _ ↦ D.keptColumns) = D.columnCount :=
+  tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u
+
+/-- The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`.
+Rewritten from `New.Data.exists_isBranchingMap`. -/
+def branching : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ :=
+  branchingMatrix (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
+    D.columnsY D.k D.branchingColumnSplit
+
+/-- The branching map is equivariant for block matrices, satisfies the norm bound, and spans
+the unitary intertwiners. Rewritten from `New.Data.exists_isBranchingMap`. -/
+lemma isBranchingMap_branching : D.IsBranchingMap D.branching := by
   -- The weights interlace: the columns counted by `keptColumns` keep their height, the others lose
   -- a box. As `keptColumns` vanishes below height `k`, the norm bound omits the heights below `k`.
-  have h_split : (D.columnCount - fun _ ↦ D.keptColumns) + (fun _ ↦ D.keptColumns) =
-    D.columnCount :=
-    tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u
   have h_last (τ : D.Φ) :
       D.lastEntry D.m τ = D.lastEntry D.m τ + D.keptColumns (card (D.Y D.m)) := by
     rw [card_Y_m, keptColumns_n_sub_one, Nat.cast_zero, add_zero]
   have h_interlace (τ : D.Φ) (u : ℕ) (_ : u ∈ Ioo 0 (card (D.Y D.m))) :
       D.columnsY τ u = D.keptColumns u + (D.columnCount τ (u + 1) - D.keptColumns (u + 1)) := rfl
-  obtain ⟨br, h_equivariant, h_norm, h_span⟩ := exists_branching_matrix
+  obtain ⟨h_equivariant, h_norm, h_span⟩ := branchingMatrix_spec
     (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit)) D.columnsY D.k (D.lastEntry D.m)
-    (D.lastEntry D.m) h_split h_interlace (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last
-  refine ⟨br, fun R _ _ g z y hy ↦ ?_, fun ξ ↦ ?_, h_span⟩
+    (D.lastEntry D.m) D.branchingColumnSplit h_interlace
+    (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last
+  change D.IsBranchingMap (branchingMatrix (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
+    D.columnsY D.k D.branchingColumnSplit)
+  refine ⟨fun R _ _ g z y hy ↦ ?_, fun ξ ↦ ?_, h_span⟩
   · rw [h_equivariant R g z y hy]
     simp only [diagramWeight_apply, rankAt, card_X, branchExponent_eq_sum_columns, Pi.sub_apply]
   · obtain ⟨h_boxes, h_exp⟩ := D.tallColumnBoxBound_spec
     exact (h_norm D.tallColumnBoxBound h_boxes ξ).trans (mul_le_mul_of_nonneg_right h_exp (weylNormSq_nonneg ξ))
-
-/-- A fixed branching map `br` from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. -/
-def branching : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ :=
-  D.exists_isBranchingMap.choose
-
-lemma isBranchingMap_branching : D.IsBranchingMap D.branching :=
-  D.exists_isBranchingMap.choose_spec
 
 /-- The level of stage 0 is free: for the group `Γ` of rational points and this level `K`, the
 groups `Γ ∩ g K g⁻¹` are trivial. -/

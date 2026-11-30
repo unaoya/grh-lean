@@ -1,9 +1,10 @@
 module
 
-public import New.Derivatives.Divisibility.NormalForm
 public import New.Derivatives.FormalGroup.Exponent
+public import New.Derivatives.FormalGroup.NormalForm
 public import New.Derivatives.FormalGroup.Resolution
-public import New.Derivatives.Vacuum.TightFrames
+public import New.Derivatives.FormalGroup.CMCurve
+public import New.Foundation.Fields.PrimeDecomposition
 
 /-!
 # The normal form of theta products at non-split primes
@@ -24,7 +25,7 @@ a normal form for `∏ θ(u_j† z) ^ m j` times an integral series in the `y(u�
 * `New.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling`: at a non-split `p`, for a
   resolution of the identity by vectors `u` integral above `p`, the sum
   `∑ m j * (u_j† z) ^ p ^ e * (u_j† z)` is the coupling `Γ_e` modulo `π_p` for `e` in `I_p°`.
-* `New.Parameters.exists_hasNormalForm`: at a non-split prime `p`, for a resolution of the identity
+* `New.Parameters.hasNormalForm_atRoot`: at a non-split prime `p`, for a resolution of the identity
   by vectors `u` integral above `p`, the product `∏ θ(u_j† z) ^ m j` times an integral series in the
   `y(u† z)` has the normal form.
 
@@ -188,7 +189,10 @@ lemma norm_conj_pow_sub_partner_le {P : Parameters} {s p : ℕ} [Fact p.Prime] [
     ‖ιₚ (conj (Φ τ y)) ^ p ^ e - ιₚ (Φ (P.partner s p e τ) y)‖ ≤ ‖ιₚ (piPrime P.d p)‖ := by
   -- Write `y = α / N` with `N` prime to `p`, use the congruence for `conj α`, and cancel the unit
   -- `N ^ p ^ e ≡ N`.
-  obtain ⟨N, α, hN, hα⟩ : ∃ (N : ℕ) (α : 𝓞 (P.E s)), p.Coprime N ∧ N * y = α := hy.exists_mul_eq
+  let N := IsIntegralAbove.coprimeDenominator p y
+  obtain ⟨hN, h_intN⟩ := hy.coprimeDenominator_spec
+  let α : 𝓞 (P.E s) := ⟨(N : P.E s) * y, h_intN⟩
+  have hα : (N : P.E s) * y = (α : P.E s) := rfl
   let a : valRingCp p := ⟨ιₚ (conj (Φ τ y)), hy.norm_conj_le_one _⟩
   let b : valRingCp p := ⟨ιₚ (Φ (P.partner s p e τ) y), hy.norm_le_one (ιₚ.comp _)⟩
   have h_int : piPrimeInt P.d ∣ (N * a) ^ p ^ e - N * b := by
@@ -439,13 +443,16 @@ namespace Parameters
 /-- Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a
 prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite
 place `τ` of `E` let its partner `τ' = -p ^ e τ` be the product of `τ` with the class of `-p ^ e` in
-the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. There are `ϖ` of valuation `ρ_p = varpiValuation P.d p`
-and integers `λ_{e j}` of `ℂ_p`, with the `λ_{e 0}` for odd `e` units if `p` is inert, such that the
-following holds. Take any resolution of the identity by vectors `u_j` of `Eⁿ`, taken `m_j` times and
-integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an integral series in the `y(u_j† z)`
-has the normal form. -/
-lemma exists_hasNormalForm (P : Parameters) (s : ℕ) [PadicPlace p] (hp : chiK P.d p ≠ 1) :
-    ∃ (ϖ : ℂ_[p]) (l : ℕ → ℕ → valRingCp p),
+the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. At a given formal parameter scale root `ϖ`, the
+coefficients `λ_{e j}` are given by `exponentCouplingCoefficient`. The `λ_{e 0}` for odd `e` are
+units if `p` is inert. Take any resolution of the identity by vectors `u_j` of `Eⁿ`, taken `m_j`
+times and integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an integral series in
+the `y(u_j† z)` has the normal form.
+Rewritten from `New.Parameters.exists_hasNormalForm`. -/
+lemma hasNormalForm_atRoot (P : Parameters) (s : ℕ) [PadicPlace p] {ϖ : ℂ_[p]}
+    (hp : chiK P.d p ≠ 1)
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    let l := P.cmCurve.exponentCouplingCoefficient hp (P.cmCurve.scaledFormalSeries_spec h_root).1
     ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
     (chiK P.d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) ∧
     ∀ {n J : Type} [Fintype n] [DecidableEq n] [Fintype J] (u : J → n → P.E s) (m : J → ℕ),
@@ -454,8 +461,11 @@ lemma exists_hasNormalForm (P : Parameters) (s : ℕ) [PadicPlace p] (hp : chiK 
           HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l
             (P.cmCurve.thetaProd (daggerForms u) m * H) := by
   -- On one curve: `θ(ϖ z) = W exp (c_ϖ Ξ)` with `Ξ ≡ ∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j`.
-  obtain ⟨ϖ, Ξ, W, l, hϖ, hΞ_zero, h_theta, hΞ, h_unit⟩ := P.cmCurve.exists_exponent_tsum hp
-  refine ⟨ϖ, l, hϖ, h_unit, ?_⟩
+  obtain ⟨hϖ, hΞ_zero, h_theta, hΞ, h_unit⟩ := P.cmCurve.exponentAtRoot_spec hp h_root
+  let Ξ := P.cmCurve.integralExponentAtRoot hp h_root
+  let W := P.cmCurve.integralThetaFactor hϖ.le
+  let l := P.cmCurve.exponentCouplingCoefficient hp hϖ
+  refine ⟨hϖ, h_unit, ?_⟩
   intro n J _ _ _ u m h_res hu H hH
   -- The linear forms `u† z` are integral, so at `ϖ z` the series is an integral series times
   -- the exponential of `c_ϖ ∑ m_j Ξ(u_j† z)`.

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Lib.General.Geometry.DenseComplexPoints
 public import Lib.General.Geometry.AdditiveSchemes
 public import Lib.General.Geometry.SchemesOver

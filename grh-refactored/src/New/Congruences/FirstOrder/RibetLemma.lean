@@ -126,10 +126,10 @@ lemma exists_mulVec_eq_add_mul_of_mem_tiedRows {ι : Type} [Fintype ι] {gen : �
         (Set.range (MonoidAlgebra.of (MvPolynomial J O) G ∘ gen - 1)) := by
     simp only [V, rowValue, Fintype.linearCombination_apply]
     exact sum_mem fun i _ ↦ smul_mem _ _ (subset_span ⟨i, rfl⟩)
-  have h_gen (g : G) : ∃ m ∈ span (MvPolynomial J O)[G]
-      (Set.range (MonoidAlgebra.of (MvPolynomial J O) G ∘ gen - 1)),
-      ∀ x : Y, polyAction J (u x) (.single g 1) = polyAction J (u x) m + 1 := by
-    refine ⟨V (coordRows J ι (z g)), V_mem _, fun x ↦ ?_⟩
+  let coords (g : G) := V (coordRows J ι (z g))
+  have h_gen (g : G) (x : Y) :
+      polyAction J (u x) (.single g 1) = polyAction J (u x) (coords g) + 1 := by
+    dsimp only [coords]
     rw [polyAction_rowValue_coordRows, hz g, polyAction_single, one_smul, map_sub, map_one,
       sub_add_cancel]
   obtain ⟨b, hb, m, hm, h_sum⟩ : ∃ b ∈ traceLeftIdeal u 𝒥,
@@ -140,8 +140,12 @@ lemma exists_mulVec_eq_add_mul_of_mem_tiedRows {ι : Type} [Fintype ι] {gen : �
     simp [V, rowValue, mulVec, dotProduct, Fintype.linearCombination_apply]
   have h_aug (g : G) : polyChar J (1 : G →* O) (.single g 1) = 1 := by simp [polyChar_single]
   rw [h_row, ← h_sum]
-  exact exists_mem_span_add_mul_eq_add_mul 𝒥 (fun x ↦ polyAction J (u x)) (polyChar J 1) h_aug _
-    h_gen ρ₀ hb (RingHom.mem_ker.1 hm)
+  let m' := spanCoordinateCombination coords m
+  let b' := b + (m - m') * ρ₀
+  obtain ⟨hb', hm', h_eq⟩ :=
+    spanCoordinateCombination_spec 𝒥 (fun x ↦ polyAction J (u x)) (polyChar J 1) h_aug _
+      coords (fun g ↦ V_mem _) h_gen ρ₀ hb (RingHom.mem_ker.1 hm)
+  exact ⟨b', hb', m', hm', h_eq⟩
 
 /-- If `S` holds the variables `X j`, the map from `O[X j]` to the constant families factors through
 `S`.
@@ -335,23 +339,6 @@ lemma characterProjector_spec [Fintype J] {r : Type} [Fintype r] [DecidableEq r]
           MonoidAlgebra.single (γ x) 1) = 0 := by
       simp [polyAction_single, hργ, smul_one_eq_diagonal]
     rw [characterProjectorFactor, map_smul, h_block, smul_zero]
-
-/-- The projector to the characters: if every block `ρ x` has an element `γ x` acting by a scalar
-`y x` with `y x - 1` a unit, on which every character is `1`, then some element of `O[X j][G]` is
-`1` on every character and `0` on every block. -/
-lemma exists_character_projector [Fintype J] {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
-    {𝓧 : Type} [Fintype 𝓧] (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} {γ : 𝓧 → G} {y : 𝓧 → O}
-    (hργ : ∀ x : 𝓧, ρ x (γ x) = y x • 1) (hy_unit : ∀ x : 𝓧, IsUnit (y x - 1))
-    (hξγ : ∀ (x : 𝓧) (e : Fin t), ξ e (γ x) = 1) :
-    ∃ k : (MvPolynomial J O)[G],
-      (∀ e : Fin t, polyChar J (ξ e) k = 1) ∧
-      ∀ x : 𝓧, polyAction J (ρ x) k = 0 := by
-  classical
-  refine (Fintype.truncEquivFin 𝓧).recOnSubsingleton fun e ↦ ?_
-  let l := List.ofFn e.symm
-  obtain ⟨hη, hψ⟩ := characterProjector_spec (J := J) ρ hργ hy_unit hξγ l
-  exact ⟨characterProjector l γ y, hη, fun x ↦ hψ x
-    ((List.mem_ofFn' e.symm x).2 ⟨e x, e.symm_apply_apply x⟩)⟩
 
 /-- Finitely many generators. Let `u x` (`x : Y`) be finitely many matrix representations of `G`
 over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vectors `z g` over `O` with
@@ -636,8 +623,12 @@ lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
   -- Over `O[X j][G]`: a matrix `B₀` of tied rows whose determinant on the summand `ρ π` has bounded
   -- valuation at `X j = 0`, and matrices of tied rows giving a multiple of `∏ X j` on the
   -- characters, up to monomials that are not read, are glued by a projector `k` into one element.
-  obtain ⟨k, hkξ, hkρ⟩ : ∃ k : (MvPolynomial J O)[G], (∀ e : Fin t, polyChar J (ξ e) k = 1) ∧
-      ∀ x : 𝓧, polyAction J (ρ x) k = 0 := exists_character_projector ρ hργ hy_unit hξγ
+  refine (Fintype.truncEquivFin 𝓧).recOnSubsingleton fun blockOrder ↦ ?_
+  let blocks := List.ofFn blockOrder.symm
+  let k : (MvPolynomial J O)[G] := characterProjector blocks γ y
+  obtain ⟨hkξ, hk_blocks⟩ := characterProjector_spec (J := J) ρ hργ hy_unit hξγ blocks
+  have hkρ (x : 𝓧) : polyAction J (ρ x) k = 0 :=
+    hk_blocks x ((List.mem_ofFn' blockOrder.symm x).2 ⟨blockOrder x, blockOrder.symm_apply_apply x⟩)
   -- Elements `q e` that are `C` on the character `ξ e` and `0` on the other characters.
   let η (e : Fin t) := polyChar J (ξ e)
   have h_dvd (e : Fin t) :
@@ -652,7 +643,8 @@ lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
   obtain ⟨s₀, z, hz⟩ : ∃ (s₀ : Finset G) (z : G → W ⊕ s₀ ⊕ s → O),
       AreCoordinates u (ribetGenerators δ s₀ s) z := exists_areCoordinates_ribetGenerators u δ s
   -- With `c₁ = 1 / (y π - 1)`, the element `c₁ (γ π - 1)` of `tiedNormaliser` is `1` on `ρ π`.
-  obtain ⟨c₁, hc₁⟩ : ∃ c : O, c * (y π - 1) = 1 := (hy_unit π).exists_left_inv
+  let c₁ := Ring.inverse (y π - 1)
+  have hc₁ : c₁ * (y π - 1) = 1 := Ring.inverse_mul_cancel _ (hy_unit π)
   -- The block: tied rows `B₀` whose determinant on `ρ π`, at `X j = 0`, has valuation at most `b₀`.
   obtain ⟨B₀, hB₀, hB₀_val⟩ : ∃ B₀ : Matrix (W ⊕ s₀ ⊕ s) (W ⊕ s₀ ⊕ s) (MvPolynomial J O)[G],
       (∀ i, B₀ i ∈ tiedRows u (ribetGenerators δ s₀ s) p τ φ ε (tiedNormaliser J (γ π) a c₁)) ∧

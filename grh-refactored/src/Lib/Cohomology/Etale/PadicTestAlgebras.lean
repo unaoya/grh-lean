@@ -26,6 +26,25 @@ instance (priority := low) [Algebra A S] : Algebra (WittVector p A) (WittVector 
 
 end New.Period
 
+namespace New.Variety
+
+open CategoryTheory CommAlgCat WittVector
+
+variable {p : ℕ} [ThePrime p]
+
+/-- For a ring S with a map to W(k), by default S = W(k), the functor sending a k-algebra b to
+its p-typical Witt vectors W(b), as an S-algebra. -/
+def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S]
+    [Algebra S (WittVector p k)] : CommAlg k ⥤ CommAlg S where
+  -- `W(b)` is an `S`-algebra through `S → W(k) → W(b)`.
+  obj b := @CommAlgCat.of S _ (WittVector p b) _
+    ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
+  map f := by
+    use map f.hom
+    exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
+
+end New.Variety
+
 end
 
 namespace New.Variety
@@ -122,6 +141,14 @@ S → ℤ/p. -/
 def locConstAlg : CommRingCat ⥤ CommAlg (ZMod p) where
   obj A := CommAlgCat.of (ZMod p) (LocallyConstant (PrimeSpectrum A) (ZMod p))
   map f := CommAlgCat.ofHom (comapₐ (ZMod p) ⟨_, continuous_comap f.hom⟩)
+
+/-- For every commutative ring A, the algebra of locally constant functions Spec A → ℤ/p
+(`New.Variety.locConstAlg`) is perfect. -/
+instance perfectRing_locConstAlg (A : CommRingCat) : PerfectRing (locConstAlg A) p := by
+  -- Frobenius is the identity, by Fermat's little theorem at each point.
+  have h_frob : (fun x : locConstAlg A ↦ x ^ p) = _root_.id :=
+    funext fun x ↦ ext fun _ ↦ pow_card _
+  exact ⟨by simpa only [h_frob] using bijective_id⟩
 
 end New.Variety
 

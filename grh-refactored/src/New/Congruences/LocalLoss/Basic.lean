@@ -19,7 +19,7 @@ the CM type and `-1` if not.
 
 * `New.Selmer.crystallineLoss`, `New.Selmer.defectBound`: the crystalline loss, and the unit of the
   bound on the total loss of a lift.
-* `New.Selmer.ribetCocycles.exists_graph_subrepresentation`: for an element `a` of a noetherian ring
+* `New.Selmer.ribetCocycles.graphSubrepresentation_spec`: for an element `a` of a noetherian ring
   `O` and finitely many matrix representations `u x` of a group, a cocycle with values in `(O/aO)^d`
   that obeys every linear relation among the families `(u x g - 1)_x` comes from an equivariant map
   on a subrepresentation, given by its graph. Its domain contains the families `(u x g - 1)_x` and
@@ -411,50 +411,81 @@ lemma mem_ribetCocycles {a : O} {c : G → d → QuotSpan a} :
         linearCombination O (fun (g : G) (x : X) ↦ u x g - 1) θ = 0 → linearCombination O c θ = 0 :=
   and_congr_left' mem_obeying_cocycleRelations
 
-/-- For finite `X` and noetherian `O`, a cocycle `c : G → (O/a)^d` in `ribetCocycles u ρ a` extends
-to an equivariant map on a submodule: for some `k` there is a subrepresentation `Y` of (families of
-matrices) × `(O/a)^d`, with `g` acting by left multiplication with `(u x g)_x` and through `ρ`
-(`actionRep`), whose points are determined by their first component and which contains
-`((u x g - 1)_x + a ^ k • v, c g)` for all `g` and all families `v`.
+/-- The Artin–Rees lemma supplies a stabilization index for the matrix differences.
+Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+lemma exists_graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) :
+    let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
+    ∃ k : ℕ, ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
+      a ^ (n - k) • (a ^ k • ⊤ ⊓ L.range) := by
+  intro L
+  simpa only [span_singleton_pow, ideal_span_singleton_smul] using
+    (span {a}).exists_pow_inf_eq_pow_smul L.range
 
-This is a consequence of the Artin–Rees lemma for the principal ideal `(a)`: with `I` the span of
-the families `(u x g - 1)_x`, the elements of `I` divisible by `a ^ k` lie in `a • I` for some
-`k`. -/
-lemma ribetCocycles.exists_graph_subrepresentation [Finite X] [IsNoetherianRing O] {a : O}
-    {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) :
-    ∃ (k : ℕ) (Y : Subrepresentation ((actionRep O (X → Matrix σ σ O) (MonoidHom.pi u)).prod
-      (actionRep O (d → QuotSpan a) ρ))),
-      Function.Injective (fun y : Y.toSubmodule ↦ y.val.fst) ∧
-      ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ k • v, c g) ∈ Y := by
-  -- `Y` is the graph of the map that sends `u g - 1` to `c g`, extended by zero to `a ^ (k + 1)`
-  -- times everything. By Artin–Rees, for a suitable `k` the span of the `u g - 1` meets these
-  -- multiples inside `a` times the span, where the map vanishes as `a` kills its values.
+open Classical in
+/-- The least stabilization index for the Artin–Rees intersections with the span of the
+differences `u g - 1`. Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+noncomputable def ribetCocycles.graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) : ℕ :=
+  Nat.find (exists_graphStabilizationIndex u a)
+
+/-- Artin–Rees stabilization at the least index.
+Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+lemma ribetCocycles.graphStabilizationIndex_spec [Finite X] [IsNoetherianRing O] (a : O) :
+    let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
+    let k := graphStabilizationIndex u a
+    ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
+      a ^ (n - k) • (a ^ k • ⊤ ⊓ L.range) := by
+  classical
+  exact Nat.find_spec (exists_graphStabilizationIndex u a)
+
+/-- The graph map takes a formal linear combination of group elements and adds the prescribed
+multiple of a matrix family. Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+noncomputable def ribetCocycles.graphMap (a : O) (e : ℕ) (c : G → d → QuotSpan a) :
+    (G →₀ O) × (X → Matrix σ σ O) →ₗ[O] (X → Matrix σ σ O) × (d → QuotSpan a) :=
   let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
   let C : (G →₀ O) →ₗ[O] d → QuotSpan a := linearCombination O c
-  obtain ⟨h_coc, h_ker : ∀ θ : G →₀ O, L θ = 0 → C θ = 0⟩ := mem_ribetCocycles.1 hc
-  obtain ⟨k, hk⟩ : ∃ k : ℕ, ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
-      a ^ (n - k) • (a ^ k • ⊤ ⊓ L.range) := by
-    simpa only [span_singleton_pow, ideal_span_singleton_smul] using
-      (span {a}).exists_pow_inf_eq_pow_smul L.range
-  -- `N (θ, v) = (L θ + a ^ (k + 1) • v, C θ)`, and `Y` is its range
-  let N : (G →₀ O) × (X → Matrix σ σ O) →ₗ[O] (X → Matrix σ σ O) × (d → QuotSpan a) :=
-    (L.prod C).coprod (a ^ (k + 1) • inl O (X → Matrix σ σ O) (d → QuotSpan a))
-  -- the action of `g` on the target of `N` is induced by a linear map `shift g` of the source
+  (L.prod C).coprod (a ^ e • inl O (X → Matrix σ σ O) (d → QuotSpan a))
+
+/-- The image of the graph map is stable under the product representation.
+Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+noncomputable def ribetCocycles.graphSubrepresentation {a : O} (e : ℕ) {c : G → d → QuotSpan a}
+    (hc : c ∈ ribetCocycles u ρ a) :
+    Subrepresentation ((actionRep O (X → Matrix σ σ O) (MonoidHom.pi u)).prod
+      (actionRep O (d → QuotSpan a) ρ)) :=
+  let N := graphMap u a e c
+  have h_coc := (mem_ribetCocycles.1 hc).1
   let shift (g : G) : End O ((G →₀ O) × (X → Matrix σ σ O)) :=
     prodMap (lsum O fun h ↦ lsingle (g * h) - lsingle g) (mulLeft O fun x ↦ u x g)
   have h_shift (g : G) :
       ((actionRep O (X → Matrix σ σ O) (MonoidHom.pi u)).prod (actionRep O (d → QuotSpan a) ρ)) g
         ∘ₗ N = N ∘ₗ shift g := by
-    -- both components are checked on the generators, by the cocycle rule and `mul_sub`
-    ext <;> simp [N, L, C, shift, h_coc, mul_sub]
-  refine ⟨k + 1, ⟨N.range, ?_⟩, ?_, fun g v ↦ ?_⟩
-  · rintro g _ ⟨z, rfl⟩
-    exact ⟨shift g z, (LinearMap.congr_fun (h_shift g) z).symm⟩
+    ext <;> simp [N, graphMap, shift, h_coc, mul_sub]
+  ⟨N.range, by
+    rintro g _ ⟨z, rfl⟩
+    exact ⟨shift g z, (LinearMap.congr_fun (h_shift g) z).symm⟩⟩
+
+/-- At the stabilized exponent, the graph is determined by the matrix component and
+contains every prescribed pair.
+Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+lemma ribetCocycles.graphSubrepresentation_spec [Finite X] [IsNoetherianRing O] {a : O}
+    {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) :
+    let k := graphStabilizationIndex u a + 1
+    let Y := graphSubrepresentation u ρ k hc
+    Function.Injective (fun y : Y.toSubmodule ↦ y.val.fst) ∧
+    ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ k • v, c g) ∈ Y := by
+  let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
+  let C : (G →₀ O) →ₗ[O] d → QuotSpan a := linearCombination O c
+  let k := graphStabilizationIndex u a
+  let N := graphMap u a (k + 1) c
+  have hk := graphStabilizationIndex_spec u a
+  have h_ker : ∀ θ : G →₀ O, L θ = 0 → C θ = 0 := (mem_ribetCocycles.1 hc).2
+  change Function.Injective (fun y : N.range ↦ y.val.fst) ∧
+    ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ (k + 1) • v, c g) ∈ N.range
+  refine ⟨?_, fun g v ↦ ?_⟩
   · -- a point `N (θ, v)` of `Y` with first component zero is zero
     refine (injective_iff_map_eq_zero
       (domRestrict (fst O (X → Matrix σ σ O) (d → QuotSpan a)) N.range)).2 ?_
     rintro ⟨_, ⟨θ, v⟩, rfl⟩ (h_fst : (N (θ, v)).fst = 0)
-    have hv : L θ = a ^ (k + 1) • -v := by simpa [N, add_eq_zero_iff_eq_neg] using h_fst
+    have hv : L θ = a ^ (k + 1) • -v := by simpa [N, graphMap, add_eq_zero_iff_eq_neg] using h_fst
     -- by `hk`, `L θ = L (a • η)` for some `η`; so `C θ = a • C η = 0`
     have h_mem : L θ ∈ a ^ (k + 1) • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range :=
       ⟨⟨-v, Submodule.mem_top, hv.symm⟩, L.mem_range_self θ⟩
@@ -462,8 +493,8 @@ lemma ribetCocycles.exists_graph_subrepresentation [Finite X] [IsNoetherianRing 
     obtain ⟨w, ⟨-, η, hw : L η = w⟩, hη : a ^ (k + 1 - k) • w = L θ⟩ := h_mem
     have h_aη : a • C η = 0 := funext fun i : d ↦ smul_quot_eq_zero_of_dvd dvd_rfl (C η i)
     have h_snd : C θ = 0 := by simpa [h_aη] using h_ker (a • η - θ) (by simp [← hη, hw])
-    exact Subtype.ext (Prod.ext h_fst (by simpa [N] using h_snd))
-  · exact ⟨(.single g 1, v), by simp [N, L, C]⟩
+    exact Subtype.ext (Prod.ext h_fst (by simpa [N, graphMap, L, C] using h_snd))
+  · exact ⟨(.single g 1, v), by simp [N, graphMap]⟩
 
 end Cocycles
 

@@ -2,8 +2,8 @@ module
 
 public import New.Determinant.AuxiliaryForms.RegularParameters
 public import New.Spanning.MainTerm.BadTypes
-public import New.Spanning.Multiplicities.EqualMultiplicities
-public import New.Spanning.Unfolding.Moments
+public import New.Determinant.Multiplicities.EqualMultiplicities
+public import New.Spanning.SecondMoment.Moments
 public import New.Spanning.Unfolding.SeriesPeriod
 
 /-!
@@ -33,7 +33,7 @@ forms on `Y₀`. This file supplies the hypotheses of the lemma on one translate
 
 Notions from other files:
 * `New.Data.filling`: the data `New.Filling` attached to `D`: the level `N`, the two level primes
-  with their chosen places, and Bessel systems chosen from `New.Data.exists_besselSystem`.
+  with their chosen places, and Bessel systems constructed by `New.Data.besselSystem`.
 * `New.Filling.besselDegree`: the product `deg` of the formal degrees at the infinite places.
 * `New.mass`: the mass `mass_r` of the genus of the standard lattice of rank `r`.
 * `New.Data.paramW`: twice the parameter `New.Data.targetParameter`, indexed by the basis of `Y₀`.

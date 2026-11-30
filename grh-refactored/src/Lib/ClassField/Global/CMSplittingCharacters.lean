@@ -873,14 +873,15 @@ lemma IsFromU1.eq_one_of_mem_decompGroup (h : IsFromU1 S I χ) (hv : v ∈ S)
 `Gal(Ω/E)` with `IsFromU1 S I χ`. This means `χ(Art x) = η(x / x̄)` for an idele class character `η`
 of modulus `I` that is trivial on the local components at `S ∪ S̄`. Then `χ` kills inertia outside
 `I` and its conjugates: `χ g = 1` for `g` in the inertia group of a place of `Ω` above a place of
-`E` not in `I ∪ Ī`. -/
+`E` not in `I ∪ Ī`.
+Rewritten from `New.IsFromU1.eq_one_of_mem_inertiaAbove`. -/
 lemma IsFromU1.eq_one_of_mem_inertiaAbove (h : IsFromU1 S I χ) (g : Gal(Ω/E))
     (hg_inertia : g ∈ inertiaAbove I.conjClosureᶜ) : χ g = 1 := by
   obtain ⟨v, hv_not_mem, A, hA, hg⟩ := hg_inertia
   obtain ⟨η, -, hη_one, hχ⟩ := h.exists_ideleChar
-  -- the class of an inertia element is the local Artin symbol of a unit `x`
-  obtain ⟨x, hx_unit, hx⟩ := hA.exists_localArtin_eq_of_mem_inertiaGroup hg
-  have h_art : artinMap Gal(Ω/E) (locIdele v x) = g := by simp [hA.artinAt_eq_of_localArtin_eq hx]
+  refine hA.of_artinAt_units hg (P := fun g' ↦ χ g' = 1) (fun x hx_unit g' hx ↦ ?_)
+  have h_art : artinMap Gal(Ω/E) (locIdele v x) = g' := by
+    rw [artinMap_locIdele, hx]
   rw [hχ _ _ h_art, star_locIdele]
   -- `η` kills `x / x̄`: it is a unit everywhere, and `1` at the places of `I`, because
   -- `v ∉ I.conjClosure`

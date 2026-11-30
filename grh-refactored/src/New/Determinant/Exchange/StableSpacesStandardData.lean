@@ -54,17 +54,15 @@ variable {F a b m n : Type} [V : SemilocalField F] [Fintype a] [Fintype b] [Deci
   {P : Submodule ℂ (Matrix n b F → ℂ)} {Φ : Matrix a n F → ℂ} {Ψ : Matrix n b F → ℂ}
   [hχ : TameLocalChar χ] {e : b ⊕ a ≃ n} {U : Set (Matrix n b F)}
 
-/-- Let χ be tame, let A be an integral frame (an integral basis of Fⁿ with column blocks L, K, I,
-whose integral inverse has row blocks L', K', I'), and let σ order the n rows as L', K', I'. The row
-datum `stdRowDatum σ χ A.dualL` sends x to χ⁻¹ of the determinant of the square matrix with rows L'
-and x, ordered by σ, if that matrix is in GL_n(O), and to 0 otherwise. It equals c · χ⁻¹(det x (K
-I)) at integral x with det x (K I) a unit of O, and 0 elsewhere, for a constant c of modulus 1.
+/-- The integral basis with column blocks `L, K, I`, reindexed by `σ`. The choice of order
+here puts the block paired with `dualL` first. A frame also admits the order `K, I, L`, with
+dual rows in the corresponding order.
 Rewritten from `IntegralFrame.exists_stdRowDatum_eq_stdDatum` using the frame determinant. -/
 noncomputable def IntegralFrame.orderedBasisMatrix (A : IntegralFrame F n m b)
     (σ : b ⊕ b ⊕ m ≃ n) : Matrix n n F :=
   (A.L.fromCols (A.K.fromCols A.I)).submatrix id σ.symm
 
-/-- The scalar in `IntegralFrame.exists_stdRowDatum_eq_stdDatum`. -/
+/-- The value of `χ` on the determinant of the ordered integral basis `(L, K, I)`. -/
 noncomputable def IntegralFrame.rowDatumScalar (A : IntegralFrame F n m b) (χ : MulChar F ℂ)
     (σ : b ⊕ b ⊕ m ≃ n) : ℂ :=
   χ (A.orderedBasisMatrix σ).det
@@ -93,14 +91,21 @@ lemma IntegralFrame.rowDatumScalar_spec (A : IntegralFrame F n m b) (σ : b ⊕ 
     rw [invOnUnits_eq_mul_of_unit h_unit]
     simp [IntegralFrame.rowDatumScalar, IntegralFrame.orderedBasisMatrix, P, hL'K, hL'I, hL'L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
 
+/-- The least exponent giving translation invariance on integral matrices.
+Rewritten from `New.Exchange.exists_pow_smul_add_eq`. -/
+noncomputable def matchedTranslationExponent (Ψ : Matrix n b F → ℂ) : ℕ :=
+  sInf {c : ℕ | ∀ t : Matrix n b F, IsIntMatrix O t →
+    ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y}
+
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO) and let Ψ
 be locally constant with a matched function Φ for χ over O (`AreMatched`: for k in GL_n(O), Φ at the
 rows a of k⁻¹ is χ(det k) times Ψ at the columns b of k, in the order e, and both vanish
 elsewhere). Then for some c, the function Ψ is invariant under translation by ϖ ^ c times integral
-matrices. -/
-lemma exists_pow_smul_add_eq (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ) :
-    ∃ c : ℕ, ∀ t : Matrix n b F, IsIntMatrix O t →
-      ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y := by
+matrices. The exponent is specified by `matchedTranslationExponent`.
+Rewritten from `New.Exchange.exists_pow_smul_add_eq`. -/
+lemma matchedTranslationExponent_spec (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ) :
+    ∀ t : Matrix n b F, IsIntMatrix O t →
+      ∀ y : Matrix n b F, Ψ (V.ϖ ^ matchedTranslationExponent Ψ • t + y) = Ψ y := by
   classical
   -- `Ψ` is locally constant with compact support, so the `t` that fix it form an open set. It
   -- contains `0`; the integral matrices are compact and `ϖ ^ c` tends to `0`.
@@ -111,7 +116,10 @@ lemma exists_pow_smul_add_eq (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.
       (SetLike.coe V.O).matrix {t | (fun y ↦ Ψ (t + y)) = Ψ} :=
     (V.isTopologicallyNilpotent_ϖ.smul_const (.id _)).eventually <| ContinuousMap.eventually_mapsTo
       isCompact_O.matrix (h_translate.isOpen_fiber Ψ) (by simp_intro _ _)
-  exact h_maps.exists.imp fun c hc t ht ↦ congrFun (hc ht)
+  have h_nonempty : {c : ℕ | ∀ t : Matrix n b F, IsIntMatrix O t →
+      ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y}.Nonempty :=
+    h_maps.exists.imp fun c hc t ht ↦ congrFun (hc ht)
+  exact Nat.sInf_mem h_nonempty
 
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO), let Φ be
 a matched function of Ψ for χ over O (`AreMatched`: Φ at the rows a of k⁻¹ is χ(det k) times Ψ at
@@ -156,6 +164,24 @@ lemma match_mul_stdColDatum_translate (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : M
   rw [hΨy, h_value]
   simp [h_norm, field]
 
+/-- The matrix that keeps `x` fixed and scales the kernel of `s`.
+Rewritten from `New.Exchange.match_mem_of_stdColDatum`. -/
+noncomputable def matchingDatumDilationMatrix (c : ℕ) (x : Matrix n b F) (s : Matrix b n F) :
+    Matrix n n F :=
+  1 - x * (s - V.ϖ ^ c • s)
+
+/-- The dilation matrix is invertible when the supplied row matrix is a left inverse. -/
+lemma isUnit_det_matchingDatumDilationMatrix (c : ℕ) {x : Matrix n b F}
+    {s : Matrix b n F} (hsx : s * x = 1) : IsUnit (matchingDatumDilationMatrix c x s).det := by
+  simp [matchingDatumDilationMatrix, ↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]
+
+/-- The dilation in the averaging argument for the standard datum.
+Rewritten from `New.Exchange.match_mem_of_stdColDatum`. -/
+noncomputable def matchingDatumDilation (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
+    (hsx : s * x = 1) : GL n F :=
+  (V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (matchingDatumDilationMatrix c x s)
+    (isUnit_det_matchingDatumDilationMatrix c hsx)
+
 /-- Let χ be tame and let P be a GL_n(F)-stable space of functions on n × b matrices that are
 locally constant, compactly supported and zero outside a set U. Suppose that P contains
 p = r · `stdColDatum χ s`, where `stdColDatum χ s` is the standard datum of the integral matrix s
@@ -173,10 +199,10 @@ lemma match_mem_of_stdColDatum
   -- Average the translates `p (d * k * ·)` over `k` in `intGL n O` with weights `Ψ (k⁻¹ * x)`. Here
   -- `d` fixes `x` and expands the kernel of `s` by `ϖ ^ (-c)`, where `Ψ` is invariant mod `ϖ ^ c`.
   -- The average lies in `P` and is a positive multiple of `Ψ`.
-  obtain ⟨c, hc⟩ := exists_pow_smul_add_eq hΨ hΦΨ
-  obtain ⟨d, hd⟩ : ∃ d : GL n F, d.val = (V.ϖ ^ c)⁻¹ • (1 - x * (s - V.ϖ ^ c • s)) :=
-    ⟨(V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (1 - x * (s - V.ϖ ^ c • s))
-      (by simp [↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]), rfl⟩
+  let c := matchedTranslationExponent Ψ
+  have hc := matchedTranslationExponent_spec hΨ hΦΨ
+  let d := matchingDatumDilation c hsx
+  have hd : d.val = (V.ϖ ^ c)⁻¹ • (1 - x * (s - V.ϖ ^ c • s)) := rfl
   have : CompactSpace (intGL n V.O) := isCompact_iff_compactSpace.1 (isCompact_intGL isCompact_O)
   have h_translates :
       IsLocallyConstant fun (k : intGL n V.O) (y : Matrix n b F) ↦ p ((d * k : GL n F).val * y) :=
@@ -650,13 +676,28 @@ lemma New.Exchange.IsEquivariantLift.partialMean_shear
     simpa only [mul_assoc] using h_shift (y * y')
   exact ⟨h_mem, by simp only [partialMean, centreCoeff, h_assoc]⟩
 
+/-- Partial averaging and evaluation are linear on the domain of the equivariant lift.
+Rewritten from `New.Exchange.IsEquivariantLift.exists_linear_partialMean`. -/
+noncomputable def New.Exchange.IsEquivariantLift.partialMeanLinearForm
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) {W₀ : Space E ((b ⊕ b) ⊕ a) (hyperbolicSigns b ⊕ᵥ t)}
+    {A : X.Splitting W₀ Unit} {B : W₀.Splitting W b} {D : X.Splitting W₁ b}
+    (hD : D.kAdelic = A.iAdelic * B.kAdelic) (T : Matrix b b E) (x : G E r) :
+    M →ₗ[ℂ] ℂ where
+  toFun Ψ := A.partialMean B D T (𝒟 Ψ) x
+  map_add' Ψ Φ := by
+    simpa using partialMean_add hD (h_lift.isAutFunction Ψ.2) (h_lift.isAutFunction Φ.2) x
+  map_smul' := by simp [partialMean, centreCoeff, ← quotMean_const_mul, mul_left_comm]
+
 /-- Let `𝒟` be an equivariant lift on `M`. Let `A` split one isotropic line off `X`, `B` split `b`
 planes off what remains and `D` split `X` over `W₁`, and let the adelic isotropic frame `kAdelic` of
 `D` be the image under the embedding `A.iAdelic` of that of `B`. At each point `x`, the map
 `Ψ ↦ A.partialMean B D T (𝒟 Ψ) x` on `M` is the restriction of a linear form `L`, and `L` is
 invariant on `M` under composition with `y ↦ y + u w l y` for all rows `w`. Here `u` and `l` are the
 components at the ramified places of `x⁻¹ A.kAdelic` (the isotropic vector of `A`) and of
-`D.lCoord x`. -/
+`D.lCoord x`.
+Rewritten using `partialMeanLinearForm`. -/
 lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
@@ -669,19 +710,17 @@ lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
         L (fun y : Matrix m b (LocProd 𝔠.ramifiedPlaces) ↦
           Ψ (y + (x⁻¹.adeleMatrix * A.kAdelic).map (componentsAt 𝔠) *
             (w * ((D.lCoord * x.adeleMatrix).map (componentsAt 𝔠) * y)))) = L Ψ := by
-  let L₀ : M →ₗ[ℂ] ℂ :=
-    { toFun Ψ := A.partialMean B D T (𝒟 Ψ) x
-      map_add' Ψ Φ := by
-        simpa using partialMean_add hD (h_lift.isAutFunction Ψ.2) (h_lift.isAutFunction Φ.2) x
-      map_smul' := by simp [partialMean, centreCoeff, ← quotMean_const_mul, mul_left_comm] }
+  let L₀ := h_lift.partialMeanLinearForm hD T x
   obtain ⟨L, hL₀ : L ∘ₗ M.subtype = L₀⟩ := L₀.exists_extend
   have hL (Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΨ : Ψ ∈ M) :
       L Ψ = A.partialMean B D T (𝒟 Ψ) x := LinearMap.congr_fun hL₀ ⟨Ψ, hΨ⟩
   refine ⟨L, fun Ψ hΨ ↦ ⟨hL Ψ hΨ, fun w ↦ ?_⟩⟩
   -- Lift `w` to an adelic row `N`. The shift `ν` by the part of `N` on `𝔠.ramifiedPlaces` acts on
   -- the datum by the given map, and it fixes the partial mean.
-  obtain ⟨N, rfl⟩ : ∃ N : Matrix Unit b (𝔸 E), N.map (componentsAt 𝔠) = w :=
-    ⟨w.map (0, adeleOfLocal _ ·), ext fun i j ↦ evalPlaces_adeleOfLocal _ (w i j)⟩
+  let N : Matrix Unit b (𝔸 E) := w.map (0, adeleOfLocal _ ·)
+  have hN : N.map (componentsAt 𝔠) = w :=
+    Matrix.ext fun i j ↦ evalPlaces_adeleOfLocal _ (w i j)
+  rw [← hN]
   let e : 𝔸 E := idemAdele 𝔠.ramifiedPlaces
   let ν : G E r := A.symm.lineShift B (e • N)
   have h_coord : D.lCoord = B.lCoord * A.iCoord := lCoord_eq_lCoord_mul_iCoord hD
@@ -842,7 +881,14 @@ theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
   let τ : GL b (𝔸 E) :=
     (invDifferentIdele E)⁻¹ • (GeneralLinearGroup.mkOfDetNeZero T hdet).map toAdele
   have hτ : τ.1ᴴ = τ := by simp [τ, hT, Units.smul_def, star_invDifferentIdele_inv, Matrix.map_neg]
-  obtain ⟨l, z, q₀, g, rfl, hq₀, -⟩ := D.exists_eq_radicalElement_mul_levi hx
+  let q₀ := D.frameActionGL hx
+  let g := D.frameLeviElement hx
+  let l := D.frameRadicalColumn x q₀.val
+  let z := D.frameRadicalCenter x q₀.val
+  have h_split : x = D.radicalElement l z * D.levi (q₀, g) :=
+    D.eq_frameRadical_mul_levi (a := q₀) hx
+  have hq₀ : q₀.val = idemAdele S.conjClosure • γ + (1 - idemAdele S.conjClosure) • 1 := rfl
+  rw [h_split]
   -- The Gram matrix `siegelBracket T q₀` is `siegelBracket T γ` on `S` and `τ` off `S`, so it is
   -- unimodular at all finite places.
   let e : 𝔸 E := idemAdele S.conjClosure
@@ -864,12 +910,14 @@ theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
   obtain ⟨k, k_int, h_orth⟩ := exists_orthonormal_Ô ⟨Q_herm, isPrimitiveMatrix_iff.1 Q_prim⟩
   -- With `T = j • β` and `q₀ = scaleIdele • q`, the columns of `q * k` are orthonormal for `β`.
   obtain ⟨β, rfl⟩ : ∃ β : Matrix b b E, H.j • β = T := MulAction.surjective₀ H.j_ne_zero T
-  obtain ⟨q, rfl⟩ : ∃ q : GL b (𝔸 E), scaleIdele E • q = q₀ := MulAction.surjective _ q₀
+  let q : GL b (𝔸 E) := (scaleIdele E)⁻¹ • q₀
+  have h_scale_q : scaleIdele E • q = q₀ := by simp [q, smul_smul]
   have δ_eq : (scaleIdele E).1 * (toAdele H.j * star (scaleIdele E).1) = invDifferentIdele E := by
     simp [invDifferentIdele, mul_left_comm, mul_assoc]
   have hβ_det : β.det ≠ 0 := by simpa [j_ne_zero] using hdet
   have h_orth_β : k.valᴴ * ((q.valᴴ * (β.map toAdele * q.val)).map Prod.snd * k.val) = 1 := by
-    simpa [Q_eq, siegelBracket, δ_eq, Units.smul_def, map_smul', smul_smul, mul_assoc] using h_orth
-  exact D.centreCoeff_eq_zero_of_orthonormal V' h_aut h_van hβ_det k_int h_orth_β l z g
+    simpa [Q_eq, ← h_scale_q, siegelBracket, δ_eq, Units.smul_def, map_smul', smul_smul, mul_assoc] using h_orth
+  simpa only [h_scale_q] using
+    D.centreCoeff_eq_zero_of_orthonormal V' h_aut h_van hβ_det k_int h_orth_β l z g
 
 end StandardCoefficients

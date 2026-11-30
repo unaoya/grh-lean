@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.Geometry.PointsOfProperSchemes
+public import Lib.Shimura.AbelianScheme.Basic
 public import Lib.General.Geometry.LineBundles
 
 /-!

@@ -332,7 +332,7 @@ lemma neighbourTranslationPhase_spec (hπ : IsSplitSquarefree P (N : E) π)
     hz (Sum.inr i.1, i.2)
   unfold neighbourFirstTranslation neighbourSecondTranslation neighbourTranslationPhase
   refine ⟨(isOfFinOrder_ψf _).pow, ht₁, ht₂, ?_⟩
-  simp only [t₁, t₂, finHeisenbergOp_vacElem_eq_smul_arrowTensor, gluedTranslate,
+  simp only [finHeisenbergOp_vacElem_eq_smul_arrowTensor, gluedTranslate,
     arrowTensor_doubleLiftGluing hπ, map_smul, smul_sum]
 
 open scoped Classical in

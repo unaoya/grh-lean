@@ -1,6 +1,7 @@
 module
 
 public import Lib.GaloisRep.Main.Defs
+public import Lib.Adelic.Hecke.IntegralLatticeFunctions
 public import Lib.LocalGL.Iwahori.HeckeDegrees
 
 /-!

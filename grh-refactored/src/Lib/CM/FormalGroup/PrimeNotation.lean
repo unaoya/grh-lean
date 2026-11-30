@@ -2,7 +2,7 @@ module
 
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import Lib.ClassField.Places.ValuationSubrings
-public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.Places.SUnitsAndClassNumber
 
 /-!
 # Notation at a prime, and elements of prime-power norm at split primes

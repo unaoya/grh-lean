@@ -60,10 +60,14 @@ instance isSplitLevel_nonInducedPlaces : IsSplitLevel D.nonInducedPlaces D.N whe
   natCast_mem_iff w := by
     refine ⟨fun hw ↦ ?_, ?_⟩
     · -- Every place above `N` is an induced place or the conjugate of one.
-      obtain ⟨τ, hτ⟩ : ∃ τ : D.Φ, τ • D.inducedPlace 1 = w ∨ star (τ • D.inducedPlace 1) = w :=
-        P.exists_smul_eq_or_star (D.p_mem_inducedPlace 1) hw
+      classical
+      let := Fintype.ofFinite Gal(D.E/ℚ)
+      obtain ⟨order, -, h_order⟩ := ValuationPairOps.exists_fullOrder Gal(D.E/ℚ)
+      let τ := Parameters.primeOrbitPlace order (D.inducedPlace 1) w
+      have hτ : τ • D.inducedPlace 1 = w ∨ star (τ • D.inducedPlace 1) = w :=
+        Parameters.primeOrbitPlace_spec order h_order (D.p_mem_inducedPlace 1) hw
       rw [← inducedPlace_mul, one_mul] at hτ
-      rcases hτ with rfl | rfl <;> simp [D.star_inducedPlace_mem_nonInducedPlaces τ]
+      rcases hτ with hτ | hτ <;> rw [← hτ] <;> simp [D.star_inducedPlace_mem_nonInducedPlaces τ]
     · rintro (hw | hw) <;> simpa using D.natCast_mem_of_mem_nonInducedPlaces hw
 
 /-- The point supported above `N` that is `diag (1, …, 1, N)` at the places of `Σ_N` in `S`, and `1`

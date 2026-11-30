@@ -1,6 +1,7 @@
 module
 
 public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Adelic.Adeles.AdditiveCharacter
 public import New.Reduction.Data.FieldsAndPlaces
 
 /-!
@@ -727,34 +728,53 @@ lemma intValuation_natCast_eq_exp_neg_one (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asI
   simp [intValuation_eq_exp_neg_multiplicity, ne, mult]
 
 open scoped Pointwise in
-/-- The group `Gal(E/ℚ)` acts transitively on the finite places of `E` above a prime `p`. -/
-lemma exists_gal_smul_mem_iff (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal)
-    (hw' : (p : 𝓞 (P.E s)) ∈ w'.asIdeal) :
-    ∃ σ : Gal(P.E s/ℚ), ∀ x : 𝓞 (P.E s), σ • x ∈ w.asIdeal ↔ x ∈ w'.asIdeal := by
+open scoped Classical in
+/-- In the supplied order of Galois elements, take the first one that carries the source
+ideal to the target ideal. Rewritten from `New.Parameters.exists_gal_smul_mem_iff`. -/
+noncomputable def primeOrbitGalois (order : List Gal(P.E s/ℚ))
+    (w w' : FinPlace (P.E s)) : Gal(P.E s/ℚ) :=
+  (order.find? fun σ ↦ decide (w.asIdeal = σ • w'.asIdeal)).getD 1
+
+open scoped Pointwise in
+open scoped Classical in
+/-- Transitivity above a rational prime guarantees a match in an exhaustive order. -/
+lemma primeOrbitGalois_spec (order : List Gal(P.E s/ℚ)) (h_order : ∀ σ, σ ∈ order)
+    (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal) (hw' : (p : 𝓞 (P.E s)) ∈ w'.asIdeal) :
+    ∀ x : 𝓞 (P.E s), primeOrbitGalois order w w' • x ∈ w.asIdeal ↔ x ∈ w'.asIdeal := by
   have under_eq : w'.asIdeal.under ℤ = w.asIdeal.under ℤ := by
     ext n
     obtain ⟨k, rfl | rfl⟩ := n.eq_nat_or_neg <;>
       simp [w.natCast_mem_iff_dvd hw, w'.natCast_mem_iff_dvd hw']
   obtain ⟨σ, hσ⟩ : ∃ σ : Gal(P.E s/ℚ), w.asIdeal = σ • w'.asIdeal :=
     IsInvariant.exists_smul_of_under_eq ℤ _ Gal(P.E s/ℚ) w'.asIdeal w.asIdeal under_eq
-  exact ⟨σ, fun x ↦ by simp [hσ]⟩
+  let test (σ : Gal(P.E s/ℚ)) := decide (w.asIdeal = σ • w'.asIdeal)
+  cases h_find : order.find? test with
+  | none => exact ((List.find?_eq_none.mp h_find _ (h_order σ)) (decide_eq_true hσ)).elim
+  | some g =>
+    have h_selected : primeOrbitGalois order w w' = g := congrArg (fun o ↦ o.getD 1) h_find
+    have h_hit : test g = true := List.find?_some h_find
+    have hg : w.asIdeal = g • w'.asIdeal := of_decide_eq_true h_hit
+    exact fun x ↦ by rw [h_selected, hg]; simp
 
-/-- Let `w` and `w'` be finite places of `E` above the prime `p`. Then `w'` is `v • w` or its
-conjugate for some infinite place `v`, read as an element of `Gal(E/K)`. -/
-lemma exists_smul_eq_or_star (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal)
-    (hw' : (p : 𝓞 (P.E s)) ∈ w'.asIdeal) :
-    ∃ v : P.Φ s, v • w = w' ∨ star (v • w) = w' := by
-  -- Some `σ` in `Gal(E/ℚ)` moves `w'` to `w`. The chosen embedding `Φ u : E →+* ℂ` at a place `u`
-  -- is `Φ 1 ∘ galOfPlace u` (`phi_mul`). For the place `v` of `φ = Φ 1 ∘ σ`, `Φ v` is `φ` or its
-  -- conjugate (`Φ_mk_eq_or_star_eq`), so `galOfPlace v` is `σ` or `σ` composed with conjugation.
-  obtain ⟨σ, hσ⟩ : ∃ σ : Gal(P.E s/ℚ), ∀ x : 𝓞 (P.E s), σ • x ∈ w.asIdeal ↔ x ∈ w'.asIdeal :=
-    exists_gal_smul_mem_iff hw hw'
+/-- The infinite place of the conjugating Galois element read through the fixed embedding.
+Rewritten from `New.Parameters.exists_smul_eq_or_star`. -/
+noncomputable def primeOrbitPlace (order : List Gal(P.E s/ℚ)) (w w' : FinPlace (P.E s)) :
+    P.Φ s :=
+  .mk ((Φ 1).comp (primeOrbitGalois order w w').toRingHom)
+
+/-- The infinite place carries the first ideal to the second, up to conjugation. -/
+lemma primeOrbitPlace_spec (order : List Gal(P.E s/ℚ)) (h_order : ∀ σ, σ ∈ order)
+    (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal) (hw' : (p : 𝓞 (P.E s)) ∈ w'.asIdeal) :
+    let v := primeOrbitPlace order w w'
+    v • w = w' ∨ star (v • w) = w' := by
+  let σ := primeOrbitGalois order w w'
+  have hσ := primeOrbitGalois_spec order h_order hw hw'
   let φ : P.E s →+* ℂ := (Φ 1).comp σ.toRingHom
-  let v : P.Φ s := .mk φ
+  let v : P.Φ s := primeOrbitPlace order w w'
   have φ_apply (x : 𝓞 (P.E s)) : φ x = Φ 1 ((σ • x : 𝓞 (P.E s)) : P.E s) := rfl
   have Φ_apply (x : 𝓞 (P.E s)) : Φ v (x : P.E s) = Φ 1 (galOfPlaceInt v x : P.E s) := by
     rw [coe_galOfPlaceInt, ← phi_mul, one_mul]
-  refine ⟨v, (Φ_mk_eq_or_star_eq φ).imp (fun hφ : Φ v = φ ↦ ?_) (fun hφ : star (Φ v) = φ ↦ ?_)⟩
+  refine (Φ_mk_eq_or_star_eq φ).imp (fun hφ : Φ v = φ ↦ ?_) (fun hφ : star (Φ v) = φ ↦ ?_)
   · have gal_eq (x : 𝓞 (P.E s)) : galOfPlaceInt v x = σ • x :=
       RingOfIntegers.ext ((Φ 1).injective (by rw [← Φ_apply, ← φ_apply, hφ]))
     ext x

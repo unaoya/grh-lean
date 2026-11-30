@@ -534,22 +534,31 @@ noncomputable def freeLattice (c : S.Classes) (a : Fin 𝔰.ϱ) :
   (Variety.classLattice (freeBlock c a)⁻¹ ⊥
     (ContinuousLinearEquiv.smulLeft (isUnit_basisScale_ratio S a).unit)).toAddSubmonoid
 
-/-- Let `S` be a filling of shape `𝔰` over the CM field `E` containing a primitive 5040th root of
-unity, with `S` admissible. For `c` in `S.Classes`, the lattice `freeLattice c a` of free entries of
-the row e_a has a measurable strict fundamental domain. Its volume is `((∏ v, S.M ^
-2 / S.frameScaleSq v a) / volÔ E) ^ (a.rev + (𝔰.k + 1) + a.rev)`, the exponent being the number of
-free columns. -/
-lemma exists_fundamental_domain_freeLattice (c : S.Classes) (a : Fin 𝔰.ϱ) :
-    ∃ F : Set ({j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ),
-      MeasurableSet F ∧
+/-- The basis parallelotope of the free coordinates of row `a`.
+Rewritten from `New.Filling.exists_fundamental_domain_freeLattice`. -/
+noncomputable def freeLatticeDomain (c : S.Classes) (a : Fin 𝔰.ϱ) :
+    Set ({j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ) :=
+  let L := Variety.classLattice (freeBlock c a)⁻¹ ⊥
+    (ContinuousLinearEquiv.smulLeft (isUnit_basisScale_ratio S a).unit)
+  classLatticeDomain ((Module.finBasis ℤ L).ofZLatticeBasis ℝ)
+
+/-- The free row domain has the specified volume and has one translate per lattice class.
+Rewritten from `New.Filling.exists_fundamental_domain_freeLattice`. -/
+lemma freeLatticeDomain_spec (c : S.Classes) (a : Fin 𝔰.ϱ) :
+    let F := freeLatticeDomain c a
+    MeasurableSet F ∧
       volume.real F = ((∏ v : InfinitePlace E, (S.M : ℝ) ^ 2 / S.frameScaleSq v a) / volÔ E) ^
         (a.rev + (𝔰.k + 1) + a.rev : ℕ) ∧
       ∀ x : {j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ,
         ∃! l : freeLattice c a, l.val + x ∈ F := by
-  obtain ⟨F, hF_meas, hF_vol, hF_fund⟩ :=
-    exists_fundamental_domain_classLattice _ (isUnit_basisScale_ratio S a) (freeBlock c a)
-  exact ⟨F, hF_meas, by rw [hF_vol, genIndex_det_freeBlock, prod_norm_basisScale_sq_div_eq],
-    hF_fund⟩
+  let h_scale := isUnit_basisScale_ratio S a
+  let L := Variety.classLattice (freeBlock c a)⁻¹ ⊥ (ContinuousLinearEquiv.smulLeft h_scale.unit)
+  let b := (Module.finBasis ℤ L).ofZLatticeBasis ℝ
+  obtain ⟨h_meas, h_vol, h_fund⟩ :=
+    classLatticeDomain_spec _ h_scale (freeBlock c a) b (Module.Basis.ofZLatticeBasis_span ..)
+  refine ⟨h_meas, ?_, h_fund⟩
+  change volume.real (classLatticeDomain b) = _
+  rw [h_vol, genIndex_det_freeBlock, prod_norm_basisScale_sq_div_eq]
 
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. The free entries
 (`IsFreeEntry`) of the row e_a of the real image of any `γ ∈ S.classUnipotent c` lie in
@@ -596,15 +605,21 @@ lemma exists_rowCoords_fst_eq (c : S.Classes) (a : Fin 𝔰.ϱ)
     · revert j
       simp +contextual [vecMul_fromBlocks, h_basis]
   -- In the rows e_d, γ differs from 1 only in the row e_a and the column e*_a.
-  obtain ⟨γ, hγ⟩ :=
-    exists_eichler_classUnipotent c a (fun _ hj ↦ extend_val_apply' (g := x) hj) hx_int 0
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let row : 𝔰.BesselIndex → E := extend Subtype.val x 0
+  have h_free (j : 𝔰.BesselIndex) (hj : ¬IsFreeEntry (a, j)) : row j = 0 :=
+    extend_val_apply' (g := x) hj
+  obtain ⟨h_mem, hγ⟩ :=
+    classEichlerRows_spec c a h_free hx_int 0 hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  let γ : S.classUnipotent c :=
+    ⟨S.classEichlerRows a row 0 hζ.toInteger hζ.toInteger_isPrimitiveRoot h_free, h_mem⟩
   refine ⟨γ, ?_, fun d hd ↦ ?_, fun d hd ↦ ?_⟩
-  · simp [funext_iff, mul_assoc, ← hxl, freeRowCoords, coe_classUnipotentToInf_apply, basisScale,
+  · simp [γ, row, funext_iff, mul_assoc, ← hxl, freeRowCoords, coe_classUnipotentToInf_apply, basisScale,
       field, inl_ne_coe_isFreeEntry, coe_isFreeEntry_ne_eStar, hγ]
   · have h_col (j : {j : 𝔰.BesselIndex // IsFreeEntry (d, j)}) : j.val ≠ eStar a := by grind
-    simp [funext_iff, freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry, hγ,
+    simp [γ, row, funext_iff, freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry, hγ,
       h_col, hd.ne']
-  · simp [funext_iff, imRowCoords, coe_classUnipotentToInf_apply, hγ, hd.ne']
+  · simp [γ, row, funext_iff, imRowCoords, coe_classUnipotentToInf_apply, hγ, hd.ne']
 
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Suppose that at the
 place `v`, right multiplication by the image `classUnipotentToInf c γ v` of `γ ∈ S.classUnipotent c`
@@ -639,19 +654,32 @@ lemma exists_rowCoords_snd_eq (c : S.Classes) (a : Fin 𝔰.ϱ) {l : InfinitePla
       freeRowCoords (classUnipotentToInf c γ) = 0 ∧
       ∀ d : Fin 𝔰.ϱ, d ≠ a → imRowCoords (classUnipotentToInf c γ) d = 0 := by
   obtain ⟨s, hs, hsl⟩ := hl
-  obtain ⟨γ, hγ⟩ := exists_eichler_classUnipotent c a (l := 0) (by simp) (by simp) ⟨s, hs⟩
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let skew : skewAdjoint (𝓞 E) := ⟨s, hs⟩
+  obtain ⟨h_mem, hγ⟩ :=
+    classEichlerRows_spec c a (l := 0) (by simp) (by simp) skew hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  let γ : S.classUnipotent c :=
+    ⟨S.classEichlerRows a 0 skew hζ.toInteger hζ.toInteger_isPrimitiveRoot (by simp), h_mem⟩
   refine ⟨γ, ?_, ?_, fun d hd ↦ ?_⟩
-  · simp [pow_mul', funext_iff, mul_assoc, ← hsl, imRowCoords, coe_classUnipotentToInf_apply,
+  · simp [γ, skew, pow_mul', funext_iff, mul_assoc, ← hsl, imRowCoords, coe_classUnipotentToInf_apply,
       basisScale, field, hγ, -ofReal_div]
   · funext d j v
     by_cases hd : d = a
     · subst hd
-      simp [freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry,
+      simp [γ, skew, freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry,
         coe_isFreeEntry_ne_eStar, hγ]
-    · simp [freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry, hγ, hd]
-  · simp [funext_iff, imRowCoords, coe_classUnipotentToInf_apply, hγ, hd]
+    · simp [γ, skew, freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry, hγ, hd]
+  · simp [γ, skew, funext_iff, imRowCoords, coe_classUnipotentToInf_apply, hγ, hd]
 
 end Lattices
+
+lemma imRowScale_ne_zero [S.IsAdmissible] (a : Fin 𝔰.ϱ) (v : InfinitePlace E) :
+    S.M / S.frameScaleSq v a ≠ 0 := by simp [Nat.Prime.ne_zero]
+
+/-- The box for the imaginary coordinates of row `a` from the supplied imaginary unit. -/
+noncomputable def imRowDomain [S.IsAdmissible] (ι : 𝓞 E) (hι_sq : ι * ι = -1) (a : Fin 𝔰.ϱ) :
+    Set (InfinitePlace E → ℝ) :=
+  imSkewDomain (fun v ↦ S.M / S.frameScaleSq v a) ι hι_sq (imRowScale_ne_zero a)
 
 open scoped Classical in
 /-- Let `S` be admissible and `c` a class, with finite adelic representative h_c. The group
@@ -659,27 +687,31 @@ open scoped Classical in
 congruence subgroup of level `S.M`; let `Γ` be its image in the real unipotent group 𝖴_∞. In the
 basis e₁, …, e_ϱ, middle block, e*₁, …, e*_ϱ, the map `rowCoords` sends a point of 𝖴_∞ to the free
 entries of each row e_a and the imaginary parts of the entries at (e_a, e*_a), at all infinite
-places. There are measurable sets `F a` and `F' a` such that each coset `u Γ` has exactly one point
-with coordinates in the box over them. The product of the volumes of all `F a` and `F' a` is the
-explicit number `S.unipotentCovolume`, which does not depend on `c`. -/
-lemma exists_box_existsUnique_rowCoords_mem [HasPrimitiveRoot5040 E] [S.IsAdmissible]
-    (c : S.Classes) :
-    ∃ (F : ∀ a : Fin 𝔰.ϱ, Set ({j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ))
-      (F' : Fin 𝔰.ϱ → Set (InfinitePlace E → ℝ)),
-      (∀ a : Fin 𝔰.ϱ, MeasurableSet (F a)) ∧
+places. Each coset `u Γ` meets the box over the measurable free and imaginary row domains exactly
+once. The product of their volumes is
+`S.unipotentCovolume`, which does not depend on `c`.
+Rewritten from `New.Filling.exists_box_existsUnique_rowCoords_mem`. -/
+lemma rowDomains_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+    (c : S.Classes) (ι : 𝓞 E) (hι_sq : ι * ι = -1) (hι_star : star ι = -ι) :
+    let F := freeLatticeDomain c
+    let F' := imRowDomain (S := S) ι hι_sq
+    (∀ a : Fin 𝔰.ϱ, MeasurableSet (F a)) ∧
       (∀ a : Fin 𝔰.ϱ, MeasurableSet (F' a)) ∧
-      (∏ a : Fin 𝔰.ϱ, volume.real (F a)) * ∏ a : Fin 𝔰.ϱ, volume.real (F' a) = S.unipotentCovolume ∧
+      (∏ a : Fin 𝔰.ϱ, volume.real (F a)) * ∏ a : Fin 𝔰.ϱ, volume.real (F' a) =
+        S.unipotentCovolume ∧
       ∀ u : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU,
         ∃! γ : (classUnipotentToInf c).range,
           rowCoords (u * γ.val) ∈ Set.univ.pi F ×ˢ Set.univ.pi F' := by
-  -- The group translates the coordinates by explicit lattices, in a triangular way. So
-  -- `existsUnique_mul_mem_box` applies to fundamental domains of these lattices.
-  choose F hF_meas hF_vol hF_fund using exists_fundamental_domain_freeLattice c
-  choose F' hF'_meas hF'_vol hF'_fund using fun a : Fin 𝔰.ϱ ↦
-    exists_fundamental_domain_im_skew (fun v ↦ S.M / S.frameScaleSq v a)
-      (by simp [Nat.Prime.ne_zero])
-  refine ⟨F, F', hF_meas, hF'_meas, ?_, fun u ↦ ?_⟩
-  · simp only [hF_vol, hF'_vol, unipotentCovolume_eq_prod]
+  intro F F'
+  have hF_meas (a : Fin 𝔰.ϱ) := (freeLatticeDomain_spec c a).1
+  have hF_vol (a : Fin 𝔰.ϱ) := (freeLatticeDomain_spec c a).2.1
+  have hF_fund (a : Fin 𝔰.ϱ) := (freeLatticeDomain_spec c a).2.2
+  have h_im (a : Fin 𝔰.ϱ) :=
+    imSkewDomain_spec (fun v ↦ S.M / S.frameScaleSq v a) ι hι_sq hι_star (imRowScale_ne_zero a)
+  have hF'_vol (a : Fin 𝔰.ϱ) := (h_im a).2.1
+  have hF'_fund (a : Fin 𝔰.ϱ) := (h_im a).2.2
+  refine ⟨hF_meas, fun a ↦ (h_im a).1, ?_, fun u ↦ ?_⟩
+  · simp only [F, F', imRowDomain, hF_vol, hF'_vol, unipotentCovolume_eq_prod]
   -- The coordinates as one family: `inl a` for the free entries of the row e_a, `inr a` for the
   -- imaginary parts. The type names the additive group in which each coordinate lies.
   let coord (u : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU) : ∀ i : Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ,
@@ -752,11 +784,17 @@ lemma lintegral_classCutoff_eq_unipotentCovolume {E : Type} [Field E] [CMType E]
       .ofReal S.unipotentCovolume := by
   classical
   -- The integral is the measure of a box that meets each coset of `S.classUnipotent c` once.
-  obtain ⟨F, F', hF_meas, hF'_meas, h_vol, h_unique⟩ := exists_box_existsUnique_rowCoords_mem c
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let ι := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
+  obtain ⟨hι_sq, hι_star⟩ : ι * ι = -1 ∧ star ι = -ι :=
+    HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
+  let F := freeLatticeDomain c
+  let F' := imRowDomain (S := S) ι hι_sq
+  obtain ⟨hF_meas, hF'_meas, h_vol, h_unique⟩ := rowDomains_spec c ι hι_sq hι_star
   have h_box : MeasurableSet (Set.univ.pi F ×ˢ Set.univ.pi F') :=
     (MeasurableSet.univ_pi hF_meas).prod (.univ_pi hF'_meas)
   have h_real : ((∏ a, volume (F a)) * ∏ a, volume (F' a)).toReal = S.unipotentCovolume := by
-    simp [← h_vol, measureReal_def]
+    simp [F, F', ← h_vol, measureReal_def]
   rw [lintegral_classCutoff_eq_measure c y (measurePreserving_rowCoords.measurable h_box) h_unique,
     measurePreserving_rowCoords.measure_preimage h_box.nullMeasurableSet, Measure.prod_prod,
     volume_pi_pi, volume_pi_pi, ← h_real, ofReal_toReal]

@@ -2,8 +2,8 @@ module
 
 public import Lib.General.Groups.IndexOfProduct
 public import Lib.SiegelWeil.RallisInner.SharpData
-public import New.OneLift.HeckeValues.CharacterLift
-public import New.Spanning.Multiplicities.HeckeEigensystems
+public import New.UpperBound.Objects.Rows
+public import New.Determinant.Norms.LiftPairings
 
 /-!
 # The lift Θ_W, its adjoint and its norm
@@ -28,10 +28,10 @@ definite space V_j.
   `New.DescentPair.thetaLift`, for the Petersson product on `W` and the class sum product on `V`.
 * `New.Data.coe_adjoint_singleLift`, `New.Data.normalizedDescent_eq_zero_iff`: the adjoint of
   Θ_{j,ξ} is the descent θ, so θ kills exactly the forms orthogonal to the lifts.
-* `New.Data.singleLift_injective`, `New.Data.exists_hasSum_rallisTerm_inner_singleLift`: Θ_{j,ξ} is
+* `New.Data.singleLift_injective`, `New.Data.hasSum_rallisTerm_inner_singleLift`: Θ_{j,ξ} is
   injective, and its Gram form is a constant `A` times the factor `New.DescentPair.gramFactor` of
   the pair times the sum of the terms `New.Data.rallisTerm`.
-* `New.Data.exists_hasSum_inner_singleLift`: the same Gram form as a constant `c` times
+* `New.Data.hasSum_inner_singleLift`: the same Gram form as a constant `c` times
   `New.DescentPair.twistFactor` times the sum of the terms `cosetTerm`.
 
 Notions from other files:
@@ -903,9 +903,9 @@ theorem singleLift_injective (ϑ : D.TameChar) {j : D.LiftIndex} :
       (stdSpace D.E (D.RowIndex ⊕ Fin D.t)).Form (typeKernel O.paramV 1) :=
     formLift O.pairThetaKernel (typeKernel D.paramW O.signs) (typeKernel O.paramV 1)
       (O.fockDatum (highestVector O.columnCount O.paramV))
-  obtain ⟨C, -, h_rallis⟩ := rallis_inner_product_cosetTerm (S := D.spaceW j)
+  have h_rallis := (rallis_inner_product_cosetTerm_spec (S := D.spaceW j)
     (T := stdSpace D.E (D.RowIndex ⊕ Fin D.t)) (D.fitsParams_descentPair ϑ j).isEdge
-    D.two_mul_card_rowIndex_lt
+    D.two_mul_card_rowIndex_lt).2
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ ?_
   have h_inj : L y.val = 0 → y.val = 0 :=
     (h_rallis O.charW O.charV (O.isSharp_blockDatum (.inr nonempty_modulus_places)) y.val
@@ -919,6 +919,14 @@ Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
 def singleLiftRallisFactor (j : D.LiftIndex) (C : ℂ) : ℂ :=
   C * card (WeylIndex (D.Y 1) (D.descentPair .one j).columnCount)
 
+/-- The Petersson normalization of the real datum for a single lift.
+Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
+noncomputable def singleLiftPeterssonRallisFactor (j : D.LiftIndex) : ℂ :=
+  let O := D.descentPair .one j
+  rallisPeterssonFactor (stdSpace D.E (D.RowIndex ⊕ Fin D.t)) (fun _ ↦ Exchange.negCount O.signs)
+    (fun w ↦ (Fintype.card (D.RowIndex ⊕ Fin D.t) / 2 : ℕ) + O.weight w)
+    (typeKernel D.paramW O.signs) (O.fockPoly (highestVector O.columnCount O.paramV))
+
 /-- For `1 ≤ j ≤ m` there is a constant `A ≠ 0` such that for every tame character `ϑ` the Gram form
 `⟨Θ_j x, Θ_j y⟩` of the theta lift `Θ_j = D.singleLift ϑ j` on the forms of level `J_M` on `W_j` is
 `A` times `gramFactor` times the sum over `γ` of `mc(γ)⟨x, γ y⟩ / #matrices`. Here
@@ -926,9 +934,11 @@ def singleLiftRallisFactor (j : D.LiftIndex) (C : ℂ) : ℂ :=
 `γ` runs over the finite points (`Gf`) of `U(W_j)` modulo the subgroup `localLevel` of those that
 are integral away from the places of `π_M Q` and their conjugates. The coefficient is
 `mc(γ) = (charV(det γ) · finMultiplier(γ) ^ (r + t))⁻¹`, with `r + t` the rank of `V_j` and
-`#matrices` the number of `(r + t) × r` matrices modulo `π_M Q`. -/
-theorem exists_hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
-    ∃ A : ℂ, A ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+`#matrices` the number of `(r + t) × r` matrices modulo `π_M Q`.
+Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
+theorem hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
+    let A := D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j)
+    A ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           A * (D.descentPair ϑ j).gramFactor * D.rallisTerm ϑ j (D.spaceW j) x y γ)
@@ -936,11 +946,13 @@ theorem exists_hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
   -- The block datum is sharp for `J_M`, so Rallis' formula gives the Gram form of the lift `L`.
   -- The constant `C` depends only on the real data, which do not involve `ϑ`, as `ϑ` has weight
   -- `0`; they are written for the trivial character.
-  obtain ⟨C, hC, h_rallis⟩ := rallis_inner_product_cosetTerm (S := D.spaceW j)
-    (T := stdSpace D.E (D.RowIndex ⊕ Fin D.t)) (D.fitsParams_descentPair .one j).isEdge
-    D.two_mul_card_rowIndex_lt
+  intro A
+  let V₀ := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
+  let C := D.singleLiftPeterssonRallisFactor j
+  obtain ⟨hC, h_rallis⟩ := rallis_inner_product_cosetTerm_spec (S := D.spaceW j)
+    (T := V₀) (D.fitsParams_descentPair .one j).isEdge D.two_mul_card_rowIndex_lt
   let dim : ℂ := card (WeylIndex (D.Y 1) (D.descentPair .one j).columnCount)
-  refine ⟨D.singleLiftRallisFactor j C, mul_ne_zero hC NeZero.out, fun ϑ x y ↦ ?_⟩
+  refine ⟨mul_ne_zero hC NeZero.out, fun ϑ x y ↦ ?_⟩
   let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair ϑ j
   let V : Space D.E (D.RowIndex ⊕ Fin D.t) 1 := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
   let L : O.W.Form (typeKernel D.paramW O.signs) →ₗ[ℂ] V.Form (typeKernel O.paramV 1) :=
@@ -1000,6 +1012,12 @@ lemma singleLiftGramFactor_spec (j : D.LiftIndex) {A : ℂ} (hA : A ≠ 0)
   rw [singleLiftGramFactor, mul_assoc A, ← h_factor, rallisTerm]
   ring
 
+/-- The Gram constant combines the Petersson, dimension, and chosen-level factors.
+Rewritten from `New.Data.exists_hasSum_inner_singleLift` and
+`New.Data.exists_adjoint_singleLift_comp_eq`. -/
+noncomputable def singleLiftGramConstant (j : D.LiftIndex) : ℂ :=
+  D.singleLiftGramFactor j (D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j))
+
 /-- The Gram form of one lift, term by term: for `1 ≤ j ≤ m`, on the forms of level `J_M` on the
 rank `r` space `W_j` of the data `D`, `⟨Θ_j x, Θ_j y⟩ = ∑_γ c_j c_Q mc(γ) ⟨x, γ y⟩`, with
 `Θ_j = D.singleLift ϑ j` the theta lift to the definite space `V_j` of rank `r + t`. The constant
@@ -1010,69 +1028,35 @@ integral away from the places of `π_M Q = D.twistModulus ϑ 1` and their conjug
 which acts by right translation. Its coefficient `mc(γ) = (charV(det γ) · finMultiplier(γ) ^
 (r + t))⁻¹` (`New.SiegelWeil.vacuumCoeff`) is that by which `γ` changes the matrix coefficient of
 the unramified vector of the Weil representation, for the character
-`charV = (D.descentPair ϑ j).charV` on the side of `V_j`. -/
-theorem exists_hasSum_inner_singleLift (j : D.LiftIndex) :
-    ∃ c : ℂ, c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+`charV = (D.descentPair ϑ j).charV` on the side of `V_j`.
+Rewritten from `New.Data.exists_hasSum_inner_singleLift`. -/
+theorem hasSum_inner_singleLift (j : D.LiftIndex) :
+    let c := D.singleLiftGramConstant j
+    c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           c * (D.descentPair ϑ j).twistFactor *
             cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV
               (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val γ)
         (inner ℂ (D.singleLift ϑ j x) (D.singleLift ϑ j y)) := by
-  obtain ⟨A, hA, h_gram⟩ := D.exists_hasSum_rallisTerm_inner_singleLift j
-  exact ⟨D.singleLiftGramFactor j A, D.singleLiftGramFactor_spec j hA h_gram⟩
+  obtain ⟨hA, h_gram⟩ := D.hasSum_rallisTerm_inner_singleLift j
+  exact D.singleLiftGramFactor_spec j hA h_gram
 
 /-- **Norm of one lift.** For `1 ≤ j ≤ m` there is a constant `c_j ≠ 0` such that for every tame
 character `ϑ` the lift `Θ_j = D.singleLift ϑ j` satisfies `Θ_j^* Θ_j = c_j c_Q R` on the forms of
 level `J_M` on `W_j`. Here `c_Q` is `New.DescentPair.twistFactor` and `R` is the series of Rallis'
-formula (`New.Data.rallisOperator`). -/
-theorem exists_adjoint_singleLift_comp_eq (j : D.LiftIndex) :
-    ∃ c : ℂ, c ≠ 0 ∧ ∀ ϑ : D.TameChar,
+formula (`New.Data.rallisOperator`).
+Rewritten from `New.Data.exists_adjoint_singleLift_comp_eq`. -/
+theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
+    let c := D.singleLiftGramConstant j
+    c ≠ 0 ∧ ∀ ϑ : D.TameChar,
       (D.singleLift ϑ j).adjoint ∘ₗ D.singleLift ϑ j =
         (c * (D.descentPair ϑ j).twistFactor) • D.rallisOperator ϑ j (D.spaceW j) := by
-  obtain ⟨c, hc, h_gram⟩ := D.exists_hasSum_inner_singleLift j
-  refine ⟨c, hc, fun ϑ ↦ LinearMap.ext fun y ↦ ext_inner_left ℂ fun x ↦ ?_⟩
+  intro c
+  obtain ⟨hc, h_gram⟩ := D.hasSum_inner_singleLift j
+  refine ⟨hc, fun ϑ ↦ LinearMap.ext fun y ↦ ext_inner_left ℂ fun x ↦ ?_⟩
   rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right, LinearMap.smul_apply, inner_smul_right]
   exact (h_gram ϑ x y).unique ((D.hasSum_inner_rallisOperator ϑ j (D.spaceW j) x y).mul_left _)
-
-/-- Let `ϑ` be a tame character, let `1 ≤ j ≤ m`, and let `y` be a form of level `J_M` on `W_j` in
-`D.eigenPart (D.spaceW j) p`: each `D.heckeOperator (w, i)`, which is `T_{w,i}` at a split place `w`
-not above `M` and `0` elsewhere, acts on `y` by `p (w, i)`. Then at each split `w` with `w`, `w̄`
-off the chosen places and those of the twist, the lift `D.singleLift ϑ j y` is spherical. Its Hecke
-polynomial is the q-Pochhammer polynomial of rank `t` times the rank `r` polynomial of the
-eigenvalues `p (w, ·)`, both at rescaled variables. -/
-theorem hasLiftHeckePolynomial_singleLift (ϑ : D.TameChar) {j : D.LiftIndex}
-    {p : FinPlace D.E × ℕ → ℂ} {y : D.principalForms (D.spaceW j)}
-    (hy : y ∈ D.eigenPart (D.spaceW j) p) :
-    (D.descentPair ϑ j).HasLiftHeckePolynomial (D.singleLift ϑ j y) fun (w : FinPlace D.E) (i : ℕ) ↦
-      p (w, i) := by
-  intro w hw hw_off
-  -- The chosen places are among the places of the pair.
-  have h_off : w ∉ (Set.range D.chosenPlace).conjClosure := by simp_all [descentPair, levelPlaces]
-  rw [D.singleLift_apply]
-  exact (D.descentPair ϑ j).hasHeckePolynomial_thetaLift (D.fitsParams_descentPair ϑ j) hw hw_off
-    (D.hasHeckePolynomial_of_mem_eigenPart _ hy ⟨hw, h_off⟩)
-
-/-- Let `ϑ` be a tame character, let `1 ≤ j ≤ m`, and let `w` be a split place such that `w` and
-`w̄` are neither chosen places nor places of the twist. The Hecke polynomial operator
-`H_w(X) = ∑_i (−X)^i q^{i(i−1)/2} T_{w,i}` on the forms on `V_j`, at the value `X = (α q^{t−1})⁻¹`,
-kills the lift `D.singleLift ϑ j y` of every form `y` of level `J_M` on `W_j`. Here `q` is the norm
-of `w` and `α` is the Frobenius value at `w` of the character `(D.descentPair ϑ j).charW`, the
-character of the pair on the side of `W_j`. -/
-theorem heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero (ϑ : D.TameChar) {j : D.LiftIndex}
-    {w : FinPlace D.E} (hw : star w ≠ w) (hw_off : w ∉ (D.descentPair ϑ j).places.conjClosure)
-    (y : D.principalForms (D.spaceW j)) :
-    (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w)
-      (D.singleLift ϑ j y) = 0 := by
-  -- The forms with an eigensystem span, and the lift of such a form is killed.
-  let heckeCompLift : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
-    (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w) ∘ₗ
-      D.singleLift ϑ j
-  have h_eigen (p : FinPlace D.E × ℕ → ℂ) :
-      D.eigenPart (D.spaceW j) p ≤ LinearMap.ker heckeCompLift :=
-    fun x hx ↦ heckePolyOnForms_liftHeckeRoot_eq_zero hw hw_off
-      (D.hasLiftHeckePolynomial_singleLift ϑ hx)
-  exact (D.iSup_eigenPart_eq_top (D.spaceW j)).ge.trans (iSup_le h_eigen) Submodule.mem_top
 
 /-- The lift `D.singleLift ϑ j` commutes with the finite group `D.chosenGL = ∏ GL_r(k_w)` of the
 chosen places, which acts on the forms on `W_j` by `New.Data.principalRep` and on the forms on `V_j`

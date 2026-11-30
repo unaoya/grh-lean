@@ -100,19 +100,6 @@ lemma intertwiningMean_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopolo
     _ = ∫ g, S y * (S g * M * R g⁻¹) ∂ν := by simp [Matrix.mul_assoc, ← R.map_mul y⁻¹]
     _ = S y * B := h_lin (mulLinearMap ℂ (S y))
 
-/-- For matrix representations S, R of a compact group with a Haar measure ν and a matrix M such
-that g ↦ S(g)MR(g⁻¹) is continuous, there is B with BR(y) = S(y)B for all y and ∫ L(S(g) M R(g⁻¹))
-dν = L(B) for every linear L.
-HANDOFF: use `intertwiningMean` and `intertwiningMean_spec`. -/
-lemma exists_intertwining_mean {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] (ν : Measure G) [Measure.IsHaarMeasure ν]
-    (S : G →* Matrix Φ Φ ℂ) (R : G →* Matrix n n ℂ) (M : Matrix Φ n ℂ)
-    (h_cont : Continuous fun g : G ↦ S g * M * R g⁻¹) :
-    ∃ B : Matrix Φ n ℂ,
-      (∀ y : G, B * R y = S y * B) ∧
-      ∀ L : Matrix Φ n ℂ →ₗ[ℂ] ℂ, ∫ g : G, L (S g * M * R g⁻¹) ∂ν = L B := by
-  exact ⟨_, intertwiningMean_spec ν S R M h_cont⟩
-
 end New
 
 section QuotientMeasureDefs
@@ -717,15 +704,6 @@ lemma rightHaarScale_spec (μ : Measure G) [IsHaarMeasure μ] [μ.IsMulRightInva
     exact le_antisymm (iSup_le fun W ↦ (h_ratio W).le)
       (le_iSup_of_le ⟨V, hV_meas, hV_pos, hV_fin⟩ le_rfl)
   rwa [h_scale]
-
-omit [T2Space G] in
-/-- If the left Haar measure `μ` is also right invariant, every s-finite right invariant measure
-is `d • μ` for some `d` in `[0, ∞]`.
-HANDOFF: use `rightHaarScale` and `rightHaarScale_spec`. -/
-lemma exists_eq_smul_haar [μ.IsMulRightInvariant] {ν : Measure G} [SFinite ν]
-    (_hν : ν.IsMulRightInvariant) :
-    ∃ d : ENNReal, ν = d • μ :=
-  ⟨rightHaarScale μ ν, rightHaarScale_spec μ _hν⟩
 
 end New
 

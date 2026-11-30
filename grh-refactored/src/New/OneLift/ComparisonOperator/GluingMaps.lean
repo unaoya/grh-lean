@@ -3,7 +3,7 @@ module
 public import New.Determinant.Chain.NormOfChain
 public import New.OneLift.ComparisonOperator.GluedForms
 public import New.OneLift.ComparisonOperator.ProductsSpan
-public import New.OneLift.FalseLifts.PeriodsOfFalseLifts
+public import New.OneLift.ComparisonOperator.PeriodsOfFalseLifts
 public import New.Spanning.SecondMoment.SpanningTheorem
 
 /-!
@@ -1092,7 +1092,7 @@ lemma norm_twistFactor_sq_eq (j : D.LiftIndex) (ϑ : D.Twist) :
   have h_ne : heckeValueProd j 1 ≠ 0 := by
     intro h
     change (‖twistFactor j 1‖ : ℂ) ^ 2 = _ at h_one
-    simpa [h, twistFactor_ne_zero] using h_one
+    simp [h, twistFactor_ne_zero] at h_one
   rw [show (‖twistFactor j 1‖ : ℂ) ^ 2 = _ from h_one, div_mul_cancel₀ _ h_ne]
   exact (h_norm ϑ).1
 

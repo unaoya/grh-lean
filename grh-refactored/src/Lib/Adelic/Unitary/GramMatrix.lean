@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.PartnerAlgebra
+public import Lib.Adelic.Adeles.StrongApproximation
 
 /-!
 # The Gram matrix of a space is invertible and hermitian; group elements from isometries

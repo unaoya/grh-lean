@@ -181,7 +181,8 @@ to `X * (-w) ^ k`, where `w` inverts `1 + m X`. Some `θ`-fixed unit `g`, the cl
 `1 + m X ^ (1 - k) y` with `y` fixed by `θ`, has `g ^ (1 - k) * (1 + m X) * ρ g = g ^ k`. -/
 private lemma exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow {m c : O}
     (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
-    (hm_star : star m = m) (hm : τ m = m) {Q w : O[X]} (h_prof : IsProfiniteRing (AdjoinRoot Q))
+    (hm_star : star m = m) (hm : τ m = m) {Q w : O[X]} (hQ_monic : Q.Monic)
+    (h_prof : IsProfiniteRing (AdjoinRoot Q))
     {k : ℕ} (hk : k ≤ 1) {θ ρ : AdjoinRoot Q →+* AdjoinRoot Q}
     (hθ : ∀ q : O[X], θ (mk Q q) = mk Q (q.map τ))
     (hρ : ∀ q : O[X], ρ (mk Q q) = mk Q ((q.map (starRingEnd O)).comp (X * (-w) ^ k)))
@@ -244,7 +245,8 @@ private lemma exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow {m c : O}
       obtain ⟨g, hg_lev, hg⟩ := hr_tame.hilbert90_unit (.inr hF_prof) hu h_lev h_prod
       exact ⟨g, hg_lev, by simpa using hg⟩
   obtain ⟨y₀, hg_lev⟩ : ∃ y₀ : F, (g : F) - 1 = N k * y₀ := hg_dvd
-  obtain ⟨y, hy⟩ : ∃ y : O[X], mk Q y = y₀ := mk_surjective (y₀ : AdjoinRoot Q)
+  let y := AdjoinRoot.modByMonicHom hQ_monic (y₀ : AdjoinRoot Q)
+  have hy : mk Q y = y₀ := AdjoinRoot.mk_leftInverse hQ_monic _
   have hy_fix : mk Q (y.map τ) = mk Q y := by
     rw [← hθ, hy]
     exact y₀.prop
@@ -309,8 +311,8 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
   have h_prof : IsProfiniteRing (AdjoinRoot Q) :=
     hO.of_addEquiv_pi (powerBasisAux' hQ_monic).equivFun.toAddEquiv
   obtain ⟨y, g, hy_fix, hg_mk, hθg, hg_unit, hg_rel⟩ :=
-    exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow h_tame_zero hc hc_unit hm_star hm h_prof hk hθ
-      hρ hw h_comm hρ_sq
+    exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow h_tame_zero hc hc_unit hm_star hm hQ_monic
+      h_prof hk hθ hρ hw h_comm hρ_sq
   -- At tame level `m` the `θ`-fixed unit `g ≡ 1 mod m` is a norm along `θ`.
   have hg_lev : AdjoinRoot.of Q m ∣ g - 1 := by simp [hg_mk, ← C_mul']
   have h_norm (ht : IsTameAtLevel τ p m) : ∃ (u : (AdjoinRoot Q)ˣ) (z' z : O[X]),
@@ -320,9 +322,13 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
       (isTameAtLevel_adjoinRoot_of_forall_mk_eq_mk_map hθ ht).exists_prod_range_pow_apply_eq
         (.inr h_prof) hg_unit
         hθg hg_lev
-    -- write the cofactors of `m` in `u - 1` and `u⁻¹ - 1` as classes of polynomials
-    obtain ⟨z, rfl⟩ := mk_surjective a₁
-    obtain ⟨z', rfl⟩ := mk_surjective b₁
+    -- Represent each cofactor of `m` by its remainder modulo the monic polynomial `Q`.
+    let z := AdjoinRoot.modByMonicHom hQ_monic a₁
+    let z' := AdjoinRoot.modByMonicHom hQ_monic b₁
+    have hz : mk Q z = a₁ := AdjoinRoot.mk_leftInverse hQ_monic a₁
+    have hz' : mk Q z' = b₁ := AdjoinRoot.mk_leftInverse hQ_monic b₁
+    rw [← hz] at ha₁
+    rw [← hz'] at hb₁
     refine ⟨u, z', z, ?_, ?_, hu⟩
     · simpa [sub_eq_iff_eq_add', ← C_mul'] using ha₁
     · simpa [sub_eq_iff_eq_add', ← C_mul'] using hb₁
@@ -352,15 +358,20 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
     have hf_root : f (root Q) = B := by rw [← mk_X, hf, aeval_X]
     simpa [hf_g, hf_ρ_g, hf_of, hf_root, ← Algebra.smul_def] using h_rel_f
 
-/-- Orthonormal frame. Let `O` be profinite, let `τ` be tame at level `0` (`τ ^ p = 1`, `0 < p`,
-and some element has trace `1`), commute with `star` and fix `c`, with `c - star c` a unit. Then an
-invertible hermitian matrix `h` fixed by `τ` has an orthonormal frame fixed by `τ`: a matrix `g`
-with `gᴴ h g = 1` and `g.map τ = g`, of the form `g = 1 + W (h - 1)`. -/
-lemma exists_fixed_orthonormal_frame (hO : IsProfiniteRing O) {c : O}
+/-- The frame determined by a Hermitian matrix and its supplied correction.
+Rewritten from `New.exists_fixed_orthonormal_frame`. -/
+def fixedFrameOfCorrection (h W : Matrix n n O) : Matrix n n O :=
+  1 + W * (h - 1)
+
+/-- A twisted root supplies the correction of a fixed orthonormal frame.
+Rewritten from `New.exists_fixed_orthonormal_frame`. -/
+lemma exists_fixed_frame_correction (hO : IsProfiniteRing O) {c : O}
     (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
     (hτ : ∀ x : O, τ (star x) = star (τ x))
     {h : Matrix n n O} (hh_unit : IsUnit h) (h_herm : hᴴ = h) (h_fixed : h.map τ = h) :
-    ∃ g W : Matrix n n O, g = 1 + W * (h - 1) ∧ g.map τ = g ∧ gᴴ * h * g = 1 := by
+    ∃ W : Matrix n n O,
+      (fixedFrameOfCorrection h W).map τ = fixedFrameOfCorrection h W ∧
+      (fixedFrameOfCorrection h W)ᴴ * h * fixedFrameOfCorrection h W = 1 := by
   -- Apply `exists_isTwistedRoot_of_charpoly_eq` with `m = 1`, `k = 0`, `Y = h - 1` at the root
   -- `B = h - 1`: it gives `T = 1 + (h - 1) * y(h - 1)` with `T * h * Tᴴ = 1`, and `g = Tᴴ`.
   have h_charpoly : (h - 1).charpoly.map τ = (h - 1).charpoly := by
@@ -371,10 +382,26 @@ lemma exists_fixed_orthonormal_frame (hO : IsProfiniteRing O) {c : O}
     (Y := h - 1) rfl h_charpoly (k := 0) bot_le h_rel (by simpa)
   -- `y` is fixed by `τ` at `h - 1`, and `T * h * Tᴴ = 1`
   obtain ⟨hy_fix, -, -, h_polar⟩ := hy (h - 1).aeval_self_charpoly
-  refine ⟨1 + (y.aeval (h - 1))ᴴ * (h - 1), (y.aeval (h - 1))ᴴ, rfl, ?_, ?_⟩
-  · simp [conjTranspose_map _ hτ, map_aeval_matrix, h_fixed, hy_fix, Matrix.map_add, Matrix.map_sub]
-  · -- `g` is `Tᴴ`, as `h - 1` is hermitian
-    simpa [h_herm, star] using h_polar
+  refine ⟨(y.aeval (h - 1))ᴴ, ?_, ?_⟩
+  · simp [fixedFrameOfCorrection, conjTranspose_map _ hτ, map_aeval_matrix, h_fixed, hy_fix,
+      Matrix.map_add, Matrix.map_sub]
+  · -- The frame is the conjugate transpose of the twisted root.
+    simpa [fixedFrameOfCorrection, h_herm, star] using h_polar
+
+/-- Orthonormal frame. Let `O` be profinite, let `τ` be tame at level `0` (`τ ^ p = 1`, `0 < p`,
+and some element has trace `1`), commute with `star` and fix `c`, with `c - star c` a unit. Then an
+invertible hermitian matrix `h` fixed by `τ` has an orthonormal frame fixed by `τ`: a matrix `g`
+with `gᴴ h g = 1` and `g.map τ = g`, of the form `g = 1 + W (h - 1)`.
+
+HANDOFF: use `exists_fixed_frame_correction` and `fixedFrameOfCorrection`. -/
+lemma exists_fixed_orthonormal_frame (hO : IsProfiniteRing O) {c : O}
+    (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
+    (hτ : ∀ x : O, τ (star x) = star (τ x))
+    {h : Matrix n n O} (hh_unit : IsUnit h) (h_herm : hᴴ = h) (h_fixed : h.map τ = h) :
+    ∃ g W : Matrix n n O, g = 1 + W * (h - 1) ∧ g.map τ = g ∧ gᴴ * h * g = 1 := by
+  obtain ⟨W, h_frame_fixed, h_frame⟩ :=
+    exists_fixed_frame_correction hO h_tame_zero hc hc_unit hτ hh_unit h_herm h_fixed
+  exact ⟨fixedFrameOfCorrection h W, W, rfl, h_frame_fixed, h_frame⟩
 
 /-- Hilbert 90 for the unitary group `U 1` (matrices with `gᴴ g = 1`) at level `m`. Let `O` be
 profinite, let `τ` be tame at level `0` and at level `m`, commute with `star` and fix `c`, with
@@ -401,8 +428,11 @@ lemma unitary_hilbert90_at_level (hO : IsProfiniteRing O) {m c : O}
   have h_fix : (k.valᴴ * k.val).map τ = k.valᴴ * k.val := by
     simpa [conjTranspose_map _ hτ, ← inv_val_eq_conjTranspose, mul_assoc] using h_prod
   have hkk_unit : IsUnit (k.valᴴ * k.val) := (star k * k).isUnit
-  obtain ⟨g, V, hg, hg_fix, hg_frame⟩ :=
-    exists_fixed_orthonormal_frame hO h_tame_zero hc hc_unit hτ hkk_unit (by simp) h_fix
+  obtain ⟨V, hV_fix, hg_frame⟩ :=
+    exists_fixed_frame_correction hO h_tame_zero hc hc_unit hτ hkk_unit (by simp) h_fix
+  let g := fixedFrameOfCorrection (k.valᴴ * k.val) V
+  have hg : g = 1 + V * (k.valᴴ * k.val - 1) := rfl
+  have hg_fix : g.map τ = g := hV_fix
   have h_lev : k.valᴴ * k.val - 1 = m • (W + Wᴴ * k.val) := by
     simp [hk, hm_star, mul_add, add_mul, smul_add, smul_smul, add_comm, add_left_comm, add_assoc,
       sub_eq_iff_eq_add']

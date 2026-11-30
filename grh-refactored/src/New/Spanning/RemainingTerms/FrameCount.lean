@@ -654,30 +654,58 @@ lemma frameImage_sub_mul_adjugate_apply_eq_zero {γ γ' : S.G E}
   rw [Matrix.sub_mul, Matrix.sub_apply, sub_eq_zero]
   simpa only [sharedVectors, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
 
+/-- Add the skew shear on the rows of the isotropic subspace of the frame. -/
+noncomputable def frameRowShearMatrix (S : Filling E 𝔰) (σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E) :
+    Matrix 𝔰.BesselIndex 𝔰.BesselIndex E :=
+  let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
+  1 + (S.M : E) • (x * σ * (xᴴ * S.ratGram))
+
+lemma frameRowShearMatrix_isometry (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
+    (h_skew : σᴴ = -σ) :
+    (S.frameRowShearMatrix σ)ᴴ * S.ratGram * S.frameRowShearMatrix σ = S.ratGram := by
+  let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
+  have hxx : xᴴ * S.ratGram * x = 0 := by
+    ext b b'
+    simp [x, splitGram, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+  let τ : E := S.M / 2
+  have hτ : τ + star τ = (S.M : E) := by
+    simp [τ, div_eq_mul_inv]; ring
+  simpa [frameRowShearMatrix, x, Matrix.mul_assoc] using
+    (conjTranspose_eichler_mul_mul (J := S.ratGram) Floors.IsHermitianUnit.conjTranspose_eq
+      (x := x) (u := 0) (g := (S.M : E)) (by simp) hxx h_skew (by simp) hτ)
+
+/-- The unitary skew shear on the first block of rows.
+Rewritten from `New.Filling.exists_frameImage_mul_eq_add_fromRows`. -/
+noncomputable def frameRowShear (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
+    (h_skew : σᴴ = -σ) : S.G E :=
+  U.of Floors.IsHermitianUnit.isUnit (S.frameRowShearMatrix σ) (S.frameRowShearMatrix_isometry h_skew)
+
 /-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `σ` be
 a skew-hermitian matrix over `E` that is integral at every finite place, and let `P` be the first
 `ϱ` rows of `S.frameProducts γ`. Then an element of `S.classUnipotent₀ c`, the unipotent group of
 level `M` fixing the standard frame `f`, adds `M σ P` to the first block of rows of
 `γ f = frameImage γ`. Here `M = S.M` is the product of the two level primes. -/
-lemma exists_frameImage_mul_eq_add_fromRows [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     (c : S.Classes) (γ : S.G E) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E} (h_skew : σᴴ = -σ)
     (h_int : IsIntMatrix (Ô E) (finAdeleMatrix σ)) :
-    ∃ r ∈ S.classUnipotent₀ c, frameImage (r * γ).val.val =
+    let r := S.frameRowShear h_skew
+    r ∈ S.classUnipotent₀ c ∧ frameImage (r * γ).val.val =
       frameImage γ.val.val + fromRows (S.M • (σ * isotropicRows (S.frameProducts γ))) 0 := by
   let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
-  -- Take the Eichler map of `classEichlerElement_spec` whose part `u` in the
-  -- lattice of `c` is zero.
-  obtain ⟨r, hr_mem, hr_eq⟩ :
-      ∃ r ∈ S.classUnipotent₀ c, r.val.val = 1 + S.M • (x * σ * (xᴴ * S.ratGram)) := by
-    obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-    obtain ⟨-, hr_mem, hr_eq⟩ := S.classEichlerElement_spec hζ.toInteger hζ.toInteger_isPrimitiveRoot c id 0 σ
-      (x := x) (by simp) h_skew
-      (by simp [IsIntMatrix]) h_int rfl
-    exact ⟨_, hr_mem (by simp), by simp [hr_eq, classEichlerCorrection, ← Nat.cast_smul_eq_nsmul E]⟩
+  let r := S.frameRowShear h_skew
+  have hr_eq : r.val.val = 1 + (S.M : E) • (x * σ * (xᴴ * S.ratGram)) := rfl
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let u := S.classEichlerElement id 0 σ hζ.toInteger hζ.toInteger_isPrimitiveRoot (by simp) h_skew
+  obtain ⟨-, hu, hu_eq⟩ := S.classEichlerElement_spec hζ.toInteger hζ.toInteger_isPrimitiveRoot
+    c id 0 σ (x := x) (by simp) h_skew (by simp [IsIntMatrix]) h_int rfl
+  have h_eq : r = u := Subtype.ext <| Units.ext <| by
+    rw [hr_eq]
+    simpa [u, classEichlerCorrection, Matrix.mul_assoc] using hu_eq.symm
+  have hr_mem : r ∈ S.classUnipotent₀ c := h_eq.symm ▸ hu (by simp)
   have h_incl (A : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E) : x * A = fromRows A 0 := by
     ext (a | i) b <;> simp [x, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
-  exact ⟨r, hr_mem, by rw [frameImage_mul, hr_eq, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul,
-    Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage, Matrix.mul_assoc, ← Matrix.mul_smul,
+  exact ⟨hr_mem, by rw [frameImage_mul, hr_eq, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul,
+    Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage, Matrix.mul_assoc, ← Matrix.mul_smul, ← Nat.cast_smul_eq_nsmul E,
     h_incl]⟩
 
 /-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `γ` and
@@ -738,9 +766,12 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {�
   have hσ_solves : S.M • (skewSolution P X α Y.det * P) =
       S.frameModulus j (S.frameProducts γ) • X := by
     rw [skewSolution_mul h_gram h_solve, frameModulus, det_mul, det_conjTranspose, smul_assoc]
-  obtain ⟨r, hr_mem, hr_move⟩ : ∃ r ∈ S.classUnipotent₀ c, frameImage (r * γ).val.val =
-      frameImage γ.val.val + fromRows (S.M • (skewSolution P X α Y.det * P)) 0 :=
-    exists_frameImage_mul_eq_add_fromRows c γ (conjTranspose_skewSolution h_gram) hσ_int
+  have hσ_skew : (skewSolution P X α Y.det)ᴴ = -skewSolution P X α Y.det :=
+    conjTranspose_skewSolution h_gram
+  let r := S.frameRowShear hσ_skew
+  obtain ⟨hr_mem, hr_move⟩ := frameRowShear_spec c γ hσ_skew hσ_int
+  change frameImage (r * γ).val.val =
+    frameImage γ.val.val + fromRows (S.M • (skewSolution P X α Y.det * P)) 0 at hr_move
   exact ⟨r, hr_mem, by rw [hr_move, hσ_solves, h_add]⟩
 
 end New.Filling

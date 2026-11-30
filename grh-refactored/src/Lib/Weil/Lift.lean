@@ -847,19 +847,41 @@ lemma IsEdge.isForm_star_lift_swap [WeilData E] {γ γ' : NumberField.InfinitePl
     (h_swap (conjForm rfl y')).right.conj
   rwa [star_star] at h_conj
 
+open CompactlySupported in
+/-- The matrix coefficient of the real convolution on the fixed Petersson type.
+Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul`. -/
+noncomputable def realConvPeterssonFactor (e' : GInf E t → ℂ) (α : C_c(GInf E t, ℂ)) : ℂ :=
+  ∫ x : GInf E t, α x * (conj (e' x) / e' 1)
+
+open MvPolynomial NumberField CompactlySupported in
+/-- The linear functional obtained by integrating the supplied monomial convolvers.
+Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul`. -/
+noncomputable def peterssonLiftScale (e' : GInf E t → ℂ)
+    (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ)) :
+    MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ :=
+  (basisMonomials _ ℂ).constr ℂ fun m ↦ realConvPeterssonFactor e' (α m)
+
 open MvPolynomial NumberField CompactlySupported in
 /-- Let Φ be an edge e → e' for the real Weil representation of weights γ, γ'; that is, Φ is a half
-edge e → e', and also conj e' → conj e with the groups exchanged. There is a linear form κ on
-polynomials with the following property for all spaces S, T of signs s, t, all characters a, b of
+edge e → e', and also conj e' → conj e with the groups exchanged. The functional κ is
+`peterssonLiftScale e' α` for the supplied convolvers. For all spaces S, T of signs s, t, characters a, b of
 these weights, all f in the finite part of `S.hom T` (spanned by the finite Heisenberg translates of
 the vacuum), all polynomials P and all forms y, y' of types e, e'. With the theta kernel
 `pairThetaKer S T a b`, the Petersson product of y' with the lift of y by v_P ⊗ f is κ(P) times that
 with the lift by Φ ⊗ f, and likewise for the product of ȳ with the transposed lift of ȳ'. Here v_P
 is the Fock vector of P, v ⊗ f is `integrated (S.hom T) v f`, the transposed lift is the lift for
-`K.swap`, and ȳ is the complex conjugate of y. -/
-lemma IsEdge.exists_petersson_lift_eq_mul [WeilData E] {γ γ' : InfinitePlace E → ℤ}
-    {Φ : Fock.fockSpace (realSigns E (homSigns s t))} (hΦ : IsEdge (realPairWeil γ γ') e e' Φ) :
-    ∃ κ : MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ,
+`K.swap`, and ȳ is the complex conjugate of y.
+Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul` using supplied compactly supported
+convolution functions. -/
+lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : InfinitePlace E → ℤ}
+    {Φ : Fock.fockSpace (realSigns E (homSigns s t))} (hΦ : IsEdge (realPairWeil γ γ') e e' Φ)
+    (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ))
+    (hα : ∀ (m : InfinitePlace E × n' × n →₀ ℕ),
+      ∀ {V : Space E (n' × n) (homSigns s t)} {S : Space E n s} {T : Space E n' t} {y : G E s → ℂ}
+        {f : 𝒮 V} (Θ : ThetaKernel (𝒮 V) S T), Θ.HasRealPart (realPairWeil γ γ') → S.IsForm e y →
+        lift Θ (integrated V (Fock.polyVector (realSigns E (homSigns s t)) (monomial m 1)) f) y =
+          realConv (α m) (lift Θ (integrated V Φ f) y)) :
+    let κ := peterssonLiftScale e' α
       ∀ {S : Space E n s} {T : Space E n' t} {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ}
         (a b : AutChar E) [a.HasWeight γ ψ] [b.HasWeight γ' ψ'] {f : 𝒮 (S.hom T)},
         f ∈ (S.hom T).finitePart →
@@ -875,17 +897,8 @@ lemma IsEdge.exists_petersson_lift_eq_mul [WeilData E] {γ γ' : InfinitePlace E
   -- function `α m` of compact support. As `y'` and that form have type `e'`, this scales their
   -- product by a number `c m`. Extend these numbers linearly.
   have he' : IsCuspKernel 0 e' := by simpa using hΦ.swapped.isCuspKernel_source.star
-  have h_conv (m : InfinitePlace E × n' × n →₀ ℕ) : ∃ α : C_c(GInf E t, ℂ),
-      ∀ {V : Space E (n' × n) (homSigns s t)} {S : Space E n s} {T : Space E n' t} {y : G E s → ℂ}
-        {f : 𝒮 V} (Θ : ThetaKernel (𝒮 V) S T), Θ.HasRealPart (realPairWeil γ γ') → S.IsForm e y →
-        lift Θ (integrated V (Fock.polyVector (realSigns E (homSigns s t)) (monomial m 1)) f) y =
-          realConv α (lift Θ (integrated V Φ f) y) :=
-    hΦ.exists_lift_eq_realConv _ ⟨monomial m 1, rfl⟩
-  choose α hα using h_conv
-  let c (m : InfinitePlace E × n' × n →₀ ℕ) : ℂ := ∫ x : GInf E t, α m x * (conj (e' x) / e' 1)
-  let κ : MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ := (basisMonomials _ ℂ).constr ℂ c
-  refine ⟨κ, fun {S T ψ ψ'} a b _ _ f hf P y y' ↦ ?_⟩
-  intro K φ φ₀
+  let c (m : InfinitePlace E × n' × n →₀ ℕ) := realConvPeterssonFactor e' (α m)
+  intro κ S T ψ ψ' a b _ _ f hf P y y' K φ φ₀
   obtain ⟨hy, h_form⟩ : y.val ∈ S.rapidFunctions ∧ T.IsForm e' (lift K φ₀ y) :=
     (hΦ.isArrow a b hf).left y
   have hy' : y'.val ∈ T.rapidFunctions := y'.prop.mem_rapidFunctions he'
@@ -899,10 +912,14 @@ lemma IsEdge.exists_petersson_lift_eq_mul [WeilData E] {γ γ' : InfinitePlace E
     -- convolve with `α m`, then move the real translation to `y'`
     rw [h_L, hα m K (pairWeil_integrated S T a b) y.prop, petersson_realConv_right
       h_form.isBoundedMeasurable (α m).integrable y'.prop.isBoundedMeasurable]
-    simp only [c, ← MeasureTheory.integral_mul_const, y'.prop.petersson_real_translate he' h_form,
+    simp only [c, realConvPeterssonFactor, ← MeasureTheory.integral_mul_const, y'.prop.petersson_real_translate he' h_form,
       mul_assoc]
   have h_eq : L = κ.smulRight (T.petersson y' (lift K φ₀ y)) := (basisMonomials _ ℂ).ext fun m ↦ by
-    rw [smulRight_apply, Module.Basis.constr_basis, coe_basisMonomials, h_monomial, smul_eq_mul]
+    have h_basis : peterssonLiftScale e' α (basisMonomials _ ℂ m) = c m := by
+      simp only [peterssonLiftScale, Module.Basis.constr_basis, c]
+    change L (basisMonomials _ ℂ m) =
+      peterssonLiftScale e' α (basisMonomials _ ℂ m) * T.petersson y' (lift K φ₀ y)
+    rw [h_basis, coe_basisMonomials, h_monomial]
   have h_lift : T.petersson y' (lift K φ y) = κ P * T.petersson y' (lift K φ₀ y) := by
     rw [← h_L, h_eq, LinearMap.smulRight_apply, smul_eq_mul]
   -- Lift and transposed lift give the same integral.

@@ -1,6 +1,7 @@
 module
 
 public import New.Spanning.RemainingTerms.FrameParts
+public import New.UpperBound.Size.IntegralVectorCounts
 
 /-!
 # Counting frames over a lattice of small discriminant

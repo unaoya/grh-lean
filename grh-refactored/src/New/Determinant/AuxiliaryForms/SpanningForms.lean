@@ -24,12 +24,12 @@ are the level `D.M`, the order `D.q₁` of the root of unity that generates `E` 
 
 * `New.Data.lastPathPeriodDenominator_spec`, `New.Data.norm_lastPathPeriod_le`:
   denominators and conjugates of `Ξ`.
-* `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`: the index of the level times the
+* `New.Data.integral_lowerChainUpTo_eq_lastPathPeriod`: the index of the level times the
   pairing with the chain of lifts of a restriction is a constant multiple of `Ξ` divided by the
   constants of the turns.
-* `New.Data.exists_dualPairing_eq_mul_lastPathPeriod`: the values of the chain of lifts, read by
+* `New.Data.dualPairing_eq_mul_lastPathPeriod`: the values of the chain of lifts, read by
   delta forms, with one constant for all twists, points and forms.
-* `New.Data.exists_span_short_lifts_eq_top`: the space of forms on `Y₀` is spanned by forms with two
+* `New.Data.span_short_lifts_eq_top`: the space of forms on `Y₀` is spanned by forms with two
   properties: for every twist their scaled lifts are integral at the primes not dividing `Nm Q`, and
   for the trivial twist the conjugates of their lifts are small. The passage to target forms is
   `New.Data.exists_span_isAuxiliaryForm_eq_top`, in `New.Determinant.Twist.LongForms`.
@@ -419,45 +419,59 @@ lemma norm_lastPathPeriod_le {Ψ : EdgeTuple (1 : D.MFoldTwist) → ℂ}
 
 /-! ### Going back through the turns -/
 
-/-- There are constants `c ϑ`, path data `Ψ ϑ` on the last path, a number `β` and a restriction map
-`r` from `gridLevelForms` onto the forms on `Y₀` of principal level at the chosen places, such that
-the index of the level `levelY ϑ m` times the pairing of `y'` with the chain of lifts of `r φ`
-equals `β * Ξ / c ϑ`. Here `Ξ` is `lastPathPeriod` of `Ψ ϑ` at the pair `(y', φ)`, the sum over the
-tuples `S` of matrices on the last path of `Ψ ϑ S` times the integral of the pairing of the lifts of
-`y'` and `φ` along its two halves. `HasAbsUpToNormPower c f` says that `‖c ϑ‖²` is
-`C * ϑ.normQ ^ k * (f ϑ) ^ 2`, with `C` and `k` independent of `ϑ` and `ϑ.normQ` the product of the
-norms of the places in the set `Q` of `ϑ`, and `f` is the product over the `m ^ 2` turns of
-`turnRatio i j`, a product of ratios of Hecke values at the twist `ϑ`.
-Rewritten using the explicit first-path datum and factor. -/
-lemma exists_integral_lowerChainUpTo_eq_lastPathPeriod : ∃ c : D.MFoldTwist → ℂˣ,
+/-- The last-path data obtained by moving the fixed first-path datum.
+Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+def lastPathDatumFromFirst (D : Data P) : D.GridPathDatum :=
+  D.firstLastPathDatum firstPathDatum
+
+/-- The computed last-path datum has the root-of-unity bound of the last path.
+Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+lemma isPathDatum_lastPathDatumFromFirst (D : Data P) (ϑ : D.MFoldTwist) :
+    IsPathDatum (lastPathBound ϑ) (TwoGridPath.last D.m).edges (D.lastPathDatumFromFirst ϑ) := by
+  obtain ⟨c, -, h_turns⟩ := D.exists_transfersPeriods_first_last
+  exact (h_turns _ firstPathDatum isPathDatum_firstPathDatum).1 ϑ
+
+/-- The proportionality at the fixed restriction point after the period transfer.
+Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+def IsFirstPathPeriodTransfer (D : Data P) (c : D.MFoldTwist → ℂˣ) (β : ℂ) : Prop :=
+  ∀ x : D.PeriodTriple, gridPeriod (.first D.m) firstPathDatum D.gridRestrictionPoint x =
+    β * (lastPathPeriod (D.lastPathDatumFromFirst x.1) (fun z ↦ z.rec x.2.1 x.2.2) /
+      triangleGLCard false x.1 D.m / c x.1)
+
+/-- The analytic period transfer provides the factors and the proportionality at the restriction
+point. Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+lemma exists_firstPathPeriodTransfer (D : Data P) : ∃ c : D.MFoldTwist → ℂˣ,
     D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
       (∏ i ∈ range D.m, ∏ j ∈ range D.m, D.turnRatio i j) ∧
-    ∃ Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ,
-      (∀ ϑ : D.MFoldTwist, IsPathDatum (lastPathBound ϑ) (TwoGridPath.last D.m).edges (Ψ ϑ)) ∧
-      ∃ β : ℂ,
-        let r := D.flatRestriction D.gridRestrictionPoint
-        ∀ (ϑ : D.MFoldTwist) (y' : D.GridForm false 0 D.m) (φ : D.gridLevelForms D.m),
-          stdLevelIndex (D.levelY ϑ D.m) *
-              ∫ x : New.G D.E (D.signsY D.m),
-                y' x * D.lowerChainUpTo ϑ D.m (r φ) x ∂(D.spaceY D.m).quotMeasure =
-            β * (lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y' φ.val) / c ϑ) := by
-  -- Start from the data of the first path and carry them through the turns to the last path; a
-  -- multiple of the sum `lastPathPeriod` of the resulting data is then the period of the first
-  -- path.
-  let g := D.gridRestrictionPoint
-  let r := D.flatRestriction g
-  have hr := D.flatRestriction_spec g
+    ∃ β : ℂ, D.IsFirstPathPeriodTransfer c β := by
   obtain ⟨c, hc, h_turns⟩ := D.exists_transfersPeriods_first_last
-  obtain ⟨Ψ, hΨ, h_back⟩ := h_turns _ firstPathDatum isPathDatum_firstPathDatum
-  obtain ⟨β, hβ⟩ : ∃ β : ℂ, ∀ x : D.PeriodTriple, gridPeriod (.first D.m) firstPathDatum g x =
-      β * ((lastPathPeriod (Ψ x.1) fun z ↦ z.rec x.2.1 x.2.2) / triangleGLCard false x.1 D.m / c
-        x.1) :=
-    h_back _ (D.isProportional_lastPathPeriod Ψ) g
+  have h_back := (h_turns _ firstPathDatum isPathDatum_firstPathDatum).2
   rw [prod_product' (range D.m) (range D.m) D.turnRatio] at hc
-  refine ⟨c, hc, Ψ, hΨ, D.firstPathFactor * β, fun ϑ y' φ ↦ ?_⟩
+  exact ⟨c, hc, h_back _ (D.isProportional_lastPathPeriod D.lastPathDatumFromFirst) D.gridRestrictionPoint⟩
+
+/-- The first-path integral factor is the period transfer factor times the restriction factor.
+Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+def firstPathIntegralFactor (D : Data P) (β : ℂ) : ℂ :=
+  D.firstPathFactor * β
+
+/-- The indexed integral of the lower chain is the period of the computed last-path data with the
+explicit first-path integral factor.
+Rewritten from `New.Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod`. -/
+lemma integral_lowerChainUpTo_eq_lastPathPeriod (D : Data P) {c : D.MFoldTwist → ℂˣ} {β : ℂ}
+    (hβ : D.IsFirstPathPeriodTransfer c β) (ϑ : D.MFoldTwist)
+    (y' : D.GridForm false 0 D.m) (φ : D.gridLevelForms D.m) :
+    let r := D.flatRestriction D.gridRestrictionPoint
+    stdLevelIndex (D.levelY ϑ D.m) *
+        ∫ x : New.G D.E (D.signsY D.m), y' x * D.lowerChainUpTo ϑ D.m (r φ) x
+          ∂(D.spaceY D.m).quotMeasure =
+      D.firstPathIntegralFactor β *
+        (lastPathPeriod (D.lastPathDatumFromFirst ϑ) (fun z : Bool ↦ z.rec y' φ.val) / c ϑ) := by
+  intro r
+  have hr := D.flatRestriction_spec D.gridRestrictionPoint
   have h_index : triangleGLCard false ϑ D.m = stdLevelIndex (D.levelY ϑ D.m) :=
     LevelPlaces.card_GL_levelModulus (D.Y D.m) (D.levelPlaces ϑ)
-  rw [hr.integral_eq_firstPathPeriod, hβ, ← h_index]
+  rw [hr.integral_eq_firstPathPeriod, hβ (ϑ, y', φ.val), ← h_index]
+  unfold firstPathIntegralFactor
   field [show (triangleGLCard false ϑ D.m : ℂ) ≠ 0 from Nat.cast_ne_zero.2 Fintype.card_ne_zero]
 
 /-! ### Values of a form from its pairings -/
@@ -466,19 +480,18 @@ lemma exists_integral_lowerChainUpTo_eq_lastPathPeriod : ∃ c : D.MFoldTwist �
 abbrev DualVector : Type := WeylIndex (D.Y D.m) (D.lastPathColumns false) → ℂ
 
 /-- The integer matrix of the invariant pairing of the dual weight on `Y_m`, that of the conjugate
-forms, with the weight on `Y_m`. -/
+forms, with the weight on `Y_m`.
+Rewritten using `dualPairingMatrix` for `New.Data.dualPairing`. -/
 def dualPairing : Matrix (WeylIndex (D.Y D.m) (D.lastPathColumns false))
     (WeylIndex (D.Y D.m) D.columnsY) ℤ :=
-  (exists_isDualPairing_of_isHCParam D.isHCParam_paramY
-    (D.isHCParam_lastPathColumns false zero_le)).choose
+  dualPairingMatrix D.isHCParam_paramY (D.isHCParam_lastPathColumns false zero_le)
 
 /-- The matrix `dualPairing` is a duality between the weight `(columnsY, lastEntry m)` on `Y_m` and
 its dual weight `(lastPathColumns false, lastPathDetExp false 0)` (columns of the diagram, exponent
 of the determinant), normalised at the highest vector of the parameter `paramY m` of `Y_m`. -/
 lemma isDualPairing_dualPairing : IsDualPairing D.columnsY (D.lastPathColumns false)
     (D.lastEntry D.m) (D.lastPathDetExp false 0) (D.paramY D.m) D.dualPairing :=
-  (exists_isDualPairing_of_isHCParam D.isHCParam_paramY
-    (D.isHCParam_lastPathColumns false zero_le)).choose_spec
+  dualPairingMatrix_spec D.isHCParam_paramY (D.isHCParam_lastPathColumns false zero_le)
 
 /-- The hook number of the dual of the weight on `Y_m`: the square norm of the highest weight
 polynomial for the pairing by differentiation, a positive integer. -/
@@ -662,76 +675,78 @@ lemma weylNormSq_lastPathConjDelta_le (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)
 
 end Delta
 
-/-- There are constants `c ϑ`, whose modulus is, up to a constant and a fixed power of the norm
-`ϑ.normQ` of the places of `ϑ`, the product over the `m ^ 2` turns of `turnRatio`, functions `Ψ ϑ`
-of the matrices on the edges that are path data on the last path, a number `β` and a restriction map
-`r` from `gridLevelForms` onto the forms on `Y₀`, such that the pairing of `v` with the value at `x`
-of `(c ϑ / c 1) • lowerChain ϑ (r φ)` is `β` times `lastPathPeriod` at the pair `(δ_x(v), φ)`: the
-sum over the tuples `S` of `Ψ ϑ S` times the integrated pairing of the lifts of `φ` and of the delta
-form `δ_x(v) = lastPathConjDelta ϑ x v` along the two halves of the last path. -/
-lemma exists_dualPairing_eq_mul_lastPathPeriod : ∃ c : D.MFoldTwist → ℂˣ,
-    D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
-      (∏ i ∈ range D.m, ∏ j ∈ range D.m, D.turnRatio i j) ∧
-    ∃ Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ,
-      (∀ ϑ : D.MFoldTwist, IsPathDatum (lastPathBound ϑ) (TwoGridPath.last D.m).edges (Ψ ϑ)) ∧
-      ∃ β : ℂ,
-        let r := D.flatRestriction D.gridRestrictionPoint
-        ∀ (ϑ : D.MFoldTwist) (φ : D.gridLevelForms D.m) (x : Gf D.E (D.Y D.m))
-          (v : D.DualVector),
-          v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ((c ϑ / c 1 : ℂ) • D.lowerChain ϑ (r φ)).val x =
-            β * lastPathPeriod (Ψ ϑ) fun z : Bool ↦ z.rec (lastPathConjDelta ϑ x v) φ.val := by
-  obtain ⟨c, hc, Ψ, hΨ, β, h_period⟩ := D.exists_integral_lowerChainUpTo_eq_lastPathPeriod
-  let r := D.flatRestriction D.gridRestrictionPoint
-  refine ⟨c, hc, Ψ, hΨ, card (WeylIndex (D.Y D.m) D.columnsY) * β / c 1, fun ϑ φ x v ↦ ?_⟩
+/-- The pairing factor adds the Weyl dimension and divides by the factor at the trivial twist.
+Rewritten from `New.Data.exists_dualPairing_eq_mul_lastPathPeriod`. -/
+def lowerChainPairingFactor (D : Data P) (c : D.MFoldTwist → ℂˣ) (β : ℂ) : ℂ :=
+  card (WeylIndex (D.Y D.m) D.columnsY) * D.firstPathIntegralFactor β / c 1
+
+/-- The pairing at a point is the last-path period with the explicit dimension and level factors.
+Rewritten from `New.Data.exists_dualPairing_eq_mul_lastPathPeriod`. -/
+lemma dualPairing_eq_mul_lastPathPeriod (D : Data P) {c : D.MFoldTwist → ℂˣ} {β : ℂ}
+    (hβ : D.IsFirstPathPeriodTransfer c β)
+    (ϑ : D.MFoldTwist) (φ : D.gridLevelForms D.m) (x : Gf D.E (D.Y D.m)) (v : D.DualVector) :
+    let r := D.flatRestriction D.gridRestrictionPoint
+    v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ((c ϑ / c 1 : ℂ) • D.lowerChain ϑ (r φ)).val x =
+      D.lowerChainPairingFactor c β *
+        lastPathPeriod (D.lastPathDatumFromFirst ϑ) (fun z : Bool ↦ z.rec (lastPathConjDelta ϑ x v) φ.val) := by
+  intro r
   have h_value :
-      (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ (r φ)).1 x) / card
-        (WeylIndex (D.Y D.m) D.columnsY) =
-        β * (lastPathPeriod (Ψ ϑ) (fun z ↦ z.rec (lastPathConjDelta ϑ x v) φ.1) / c ϑ) :=
-    (integral_lastPathConjDelta_mul ϑ x v (r φ)).symm.trans (h_period ϑ _ φ)
-  simpa [field, mul_comm (c ϑ : ℂ), mulVec_smul, -Fintype.card_pi] using h_value
+      (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ (r φ)).1 x) /
+          card (WeylIndex (D.Y D.m) D.columnsY) =
+        D.firstPathIntegralFactor β *
+          (lastPathPeriod (D.lastPathDatumFromFirst ϑ) (fun z ↦ z.rec (lastPathConjDelta ϑ x v) φ.1) / c ϑ) :=
+    (integral_lastPathConjDelta_mul ϑ x v (r φ)).symm.trans
+      (D.integral_lowerChainUpTo_eq_lastPathPeriod hβ ϑ _ φ)
+  simpa [lowerChainPairingFactor, field, mul_comm (c ϑ : ℂ), mulVec_smul, -Fintype.card_pi] using h_value
 
 /-! ### Integrality and size of the values -/
 
-/-- There are constants `c ϑ` whose modulus is, up to a constant and a fixed power of the norm
-`ϑ.normQ` of the places of `ϑ`, the product of the ratios `turnRatio`, a restriction map `r` from
-`gridLevelForms` onto the forms on `Y₀` and a number `s ≠ 0` with two properties. (a) If the
-algebraic form `lastPathToAlgForm true φ` of `φ` has `p`-integral values at a prime `p` that does
-not divide `ϑ.normQ`, then `(c ϑ / c 1) • lowerChainAtLevel ϑ (s • r φ)` is in `integralForms`, the
-forms with `p`-integral values. (b) For the trivial twist and `σ` in `Aut(ℂ)`, if the `σ`-conjugates
-of the values of that algebraic form have squared norm `weylNormSq` at most `B`, then those of
-`lowerChain 1 (s • r φ)` have squared norm at most `exp (2 * x ^ 201 * b ^ 2) * B`. -/
-lemma exists_lowerChain_integral_and_weylNormSq_le : ∃ c : D.MFoldTwist → ℂˣ,
-    D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
-      (∏ i ∈ range D.m, ∏ j ∈ range D.m, D.turnRatio i j) ∧
-    ∃ s : ℂ,
-      let r := D.flatRestriction D.gridRestrictionPoint
-      s ≠ 0 ∧
-      (∀ (ϑ : D.MFoldTwist) (p : ℕ) [Fact p.Prime] (place : PadicPlace p)
-          (φ : D.gridLevelForms D.m),
-        p.Coprime ϑ.normQ → GaugeLe 1 1 (D.lastPathToAlgForm true φ.val) →
-        (c ϑ / c 1 : ℂ) • D.lowerChainAtLevel ϑ (s • r φ) ∈ integralForms (l := p) place) ∧
-      ∀ (σ : ℂ ≃+* ℂ) (φ : D.gridLevelForms D.m) (B : ℝ),
-        (∀ g : Gf D.E (D.LastPathIndex true 0),
-          weylNormSq (σ ∘ (D.lastPathToAlgForm true φ.val).val g) ≤ B) →
-        ∀ g : Gf D.E (D.Y D.m),
-          weylNormSq (σ ∘ (D.lowerChain .one (s • r φ)).val g) ≤
-            exp (2 * D.x ^ 201 * D.b ^ 2) * B := by
-  obtain ⟨c, hc, Ψ, hΨ, β, h_value⟩ := D.exists_dualPairing_eq_mul_lastPathPeriod
-  let r := D.flatRestriction D.gridRestrictionPoint
+open scoped Classical in
+/-- Scale the pairing coefficient to the hook number times the last-path denominator.
+Rewritten from `New.Data.exists_lowerChain_integral_and_weylNormSq_le`. -/
+def lowerChainIntegralScale (D : Data P) (β : ℂ) : ℂ :=
+  if β = 0 then 1 else D.dualHook * D.lastPathPeriodDenominator / β
+
+/-- The explicit scale makes the chains of integral forms integral and bounds the conjugate norms
+for the trivial twist. Rewritten from `New.Data.exists_lowerChain_integral_and_weylNormSq_le`. -/
+lemma lowerChain_integral_and_weylNormSq_le (D : Data P) {c : D.MFoldTwist → ℂˣ} {β₀ : ℂ}
+    (h_transfer : D.IsFirstPathPeriodTransfer c β₀) :
+    let r := D.flatRestriction D.gridRestrictionPoint
+    let s := D.lowerChainIntegralScale (D.lowerChainPairingFactor c β₀)
+    s ≠ 0 ∧
+    (∀ (ϑ : D.MFoldTwist) (p : ℕ) [Fact p.Prime] (place : PadicPlace p)
+        (φ : D.gridLevelForms D.m),
+      p.Coprime ϑ.normQ → GaugeLe 1 1 (D.lastPathToAlgForm true φ.val) →
+      (c ϑ / c 1 : ℂ) • D.lowerChainAtLevel ϑ (s • r φ) ∈ integralForms (l := p) place) ∧
+    ∀ (σ : ℂ ≃+* ℂ) (φ : D.gridLevelForms D.m) (B : ℝ),
+      (∀ g : Gf D.E (D.LastPathIndex true 0),
+        weylNormSq (σ ∘ (D.lastPathToAlgForm true φ.val).val g) ≤ B) →
+      ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain .one (s • r φ)).val g) ≤
+        exp (2 * D.x ^ 201 * D.b ^ 2) * B := by
+  intro r s
+  let Ψ := D.lastPathDatumFromFirst
+  let β := D.lowerChainPairingFactor c β₀
+  have hΨ := D.isPathDatum_lastPathDatumFromFirst
+  have h_value (ϑ : D.MFoldTwist) (φ : D.gridLevelForms D.m) (x : Gf D.E (D.Y D.m))
+      (v : D.DualVector) :
+      v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ((c ϑ / c 1 : ℂ) • D.lowerChain ϑ (r φ)).val x =
+        β * lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec (lastPathConjDelta ϑ x v) φ.val) :=
+    D.dualPairing_eq_mul_lastPathPeriod h_transfer ϑ φ x v
   let N := D.lastPathPeriodDenominator
   obtain ⟨hN_ne, hN_le, h_int⟩ := D.lastPathPeriodDenominator_spec
   change N ≠ 0 at hN_ne
   change (N : ℝ) ≤ _ at hN_le
   -- If `β = 0` all pairings vanish and `s = 1`, `ε = 0` will do; otherwise `s` turns `β` into the
   -- hook number times `N`.
-  let s : ℂ := if β = 0 then 1 else D.dualHook * N / β
   let ε : ℂ := if β = 0 then 0 else 1
   have hs_ne : s ≠ 0 := by
-    by_cases hβ : β = 0 <;> simp [s, hβ, hN_ne]
+    change (if β = 0 then 1 else (D.dualHook : ℂ) * N / β) ≠ 0
+    by_cases hβ : β = 0 <;> simp [hβ, hN_ne]
   have hε : ε = 0 ∨ ε = 1 := by
     by_cases hβ : β = 0 <;> simp [ε, hβ]
   have hs : s * β = D.dualHook * (ε * N) := by
-    by_cases hβ : β = 0 <;> simp [s, ε, hβ]
+    change (if β = 0 then 1 else (D.dualHook : ℂ) * N / β) * β = D.dualHook * (ε * N)
+    by_cases hβ : β = 0 <;> simp [ε, hβ]
   let Ξ (ϑ : D.MFoldTwist) (φ : D.gridLevelForms D.m) (x : Gf D.E (D.Y D.m))
       (v : D.DualVector) : ℂ :=
     lastPathPeriod (Ψ ϑ) fun z ↦ z.rec (lastPathConjDelta ϑ x v) φ.1
@@ -743,7 +758,7 @@ lemma exists_lowerChain_integral_and_weylNormSq_le : ∃ c : D.MFoldTwist → �
       _ = s * β * Ξ ϑ φ x v := by
         simp [r, Ξ, ← h_value, mulVec_smul, mul_left_comm, mul_assoc]
       _ = _ := by rw [hs, mul_assoc, mul_assoc]
-  refine ⟨c, hc, s, hs_ne, fun ϑ p _ _ φ hp hφ ↦ ?_, fun σ φ B hB x ↦ ?_⟩
+  refine ⟨hs_ne, fun ϑ p _ _ φ hp hφ ↦ ?_, fun σ φ B hB x ↦ ?_⟩
   · -- (a) At integral points the delta forms of integral vectors are integral.
     have hε_int : ε ∈ embValRing := by rcases hε with h | h <;> simp [h]
     have hΞ_int {x : Gf D.E (D.Y D.m)} (hx : x ∈ integralAbove (D.Y D.m) p)
@@ -808,26 +823,19 @@ lemma span_isShort_eq_top_gridLevelForms : span ℂ {φ : D.gridLevelForms D.m |
   rw [← e.range, e.range_eq_map, ← h_alg, map_span, LinearEquiv.coe_coe, e.image_eq_preimage_symm]
   simp only [Set.preimage_ofPred_eq, h_symm]
 
-/-- The space of forms on `Y₀` of principal level at the chosen places is spanned by auxiliary forms
-with integral and small lifts. There are constants `c ϑ`, whose modulus is, up to a constant and a
-fixed power of the norm `ϑ.normQ` of the places of `ϑ`, the product of the ratios `turnRatio`, such
-that this space is spanned by the forms `y` with two properties: for all twists `ϑ`,
-`(c ϑ / c 1) • lowerChainAtLevel ϑ y` has values integral at every prime not dividing `ϑ.normQ`, and
-all conjugates of the values of `lowerChain 1 y`, the chain of lifts for the trivial twist, have
-squared norm `weylNormSq` at most `exp (x ^ 202 * b ^ 2)`, with `x = D.x` the length of the prime
-sum and `b = D.b` the weight at the `b`-places. -/
-lemma exists_span_short_lifts_eq_top : ∃ c : D.MFoldTwist → ℂˣ,
-    D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
-      (∏ i ∈ range D.m, ∏ j ∈ range D.m, D.turnRatio i j) ∧
+/-- Short forms with integral lifts span the forms of principal level, for the given period
+transfer factors. Rewritten from `New.Data.exists_span_short_lifts_eq_top`. -/
+lemma span_short_lifts_eq_top (D : Data P) {c : D.MFoldTwist → ℂˣ} {β : ℂ}
+    (h_transfer : D.IsFirstPathPeriodTransfer c β) :
     span ℂ {y : D.principalForms (D.spaceY 0) |
       (∀ (ϑ : D.MFoldTwist) (l : ℕ) [Fact l.Prime] (place : PadicPlace l), l.Coprime ϑ.normQ →
         (c ϑ / c 1 : ℂ) • D.lowerChainAtLevel ϑ y ∈ integralForms (l := l) place) ∧
       ∀ (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)),
         weylNormSq (σ ∘ (D.lowerChain .one y).val g) ≤ exp (D.x ^ 202 * D.b ^ 2)} = ⊤ := by
   -- Short forms `φ` span and `r` is onto, so the forms `s • r φ` span.
-  obtain ⟨c, hc, s, hs_ne, h_int, h_small⟩ := D.exists_lowerChain_integral_and_weylNormSq_le
+  obtain ⟨hs_ne, h_int, h_small⟩ := D.lowerChain_integral_and_weylNormSq_le h_transfer
   let r := D.flatRestriction D.gridRestrictionPoint
-  refine ⟨c, hc, eq_top_mono ?_ D.flatRestriction_range_eq_top⟩
+  refine eq_top_mono ?_ D.flatRestriction_range_eq_top
   rw [r.range_eq_map, ← D.span_isShort_eq_top_gridLevelForms, map_span_le]
   intro φ ⟨hφ_int, hφ_small⟩
   refine (smul_mem_iff _ hs_ne).1 (subset_span

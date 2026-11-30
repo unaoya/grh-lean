@@ -1,0 +1,29 @@
+module
+
+public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.General.Algebra.FittingIdealsAndLengths
+
+/-! # Selmer modules with unramified conditions and linear relations -/
+
+@[expose] public section
+
+noncomputable section
+
+namespace New
+
+variable {E : Type} [Field E] [EmbeddedNumberField E]
+  {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n]
+
+variable (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
+  (B : Type*) [AddCommGroup B] [Module O B]
+
+/-- The Selmer module: locally constant cocycles for ρ with values in B^n, unramified outside S
+(zero on the inertia groups above the other places) and obeying the relations L. -/
+def selmerModule : Submodule O (Gal(Ω/E) → n → B) :=
+  obeying (cocycleRelations ρ ∪ (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ L) B ⊓
+    locConst (n → B)
+
+end New
+
+end

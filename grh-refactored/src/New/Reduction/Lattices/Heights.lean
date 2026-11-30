@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.NumberTheory.FinitePlaces
 public import Lib.General.NumberTheory.PadicLimitsValuation
 
 /-!

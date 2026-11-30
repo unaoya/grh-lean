@@ -111,7 +111,7 @@ noncomputable def constantUnit {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit 
     (valRingCp p)ˣ :=
   let a := W.constantCoeff
   have ha : ‖(a : ℂ_[p])‖ = 1 := isUnit_integer_iff_norm_eq_one.1 (isUnit_iff_constantCoeff.1 hW)
-  .mkOfMulEqOne a ⟨(a : ℂ_[p])⁻¹, (norm_inv _).trans_le (by simpa [ha])⟩
+  .mkOfMulEqOne a ⟨(a : ℂ_[p])⁻¹, (norm_inv _).trans_le (by simp [ha])⟩
     (Subtype.ext (mul_inv_cancel₀ (norm_ne_zero_iff.1 (ha.trans_ne one_ne_zero))))
 
 /-- The integral logarithmic derivative of the unit factor.
@@ -507,31 +507,46 @@ lemma isUnit_of_rescale_thetaProd_eq [PadicPlace p] {J X : Type} [Fintype J] [Fi
       (congrArg (coeff 0) hW).symm
   rw [isUnit_iff_constantCoeff, isUnit_integer_iff_norm_eq_one, h_const, norm_one]
 
-/-- Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, let the linear forms `μ` be integral, let
-`Θ = C.thetaProd μ m = ∏ θ(μ_i z) ^ m i`, where `θ` is the series over `ℂ_[p]` of the normalized
-theta function `C.θ` (`PadicPlace p` fixes an embedding of `ℂ` in `ℂ_[p]`), and let `v(ϖ) ≥ ρ_p`,
-where `ρ_p = varpiValuation d p` is `1 / (p - 1)`, `1 / (p² - 1)`, `1 / (2 p - 2)` for `p` split,
-inert, ramified in `ℚ(√-d)`. There are six integral `δ_c` with `δ 0 = 1` such that `∏ Θ(δ_c ϖ z)`
-is integral with constant term `1`. -/
-lemma exists_prod_rescale_rescale_thetaProd_eq [PadicPlace p] {J X : Type} [Fintype J]
-    [Fintype X] {μ : J → X → ℂ_[p]} (m : J → ℕ) {ϖ : ℂ_[p]}
+/-- The product of the scaled copies has integral coefficients when the squares of the
+scales sum to zero and the additional rescaling satisfies the valuation bound.
+Rewritten from `New.CMLattice.exists_prod_rescale_rescale_thetaProd_eq`. -/
+lemma rescale_scaledThetaProd_mem_range [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
+    {μ : J → X → ℂ_[p]} (m : J → ℕ) {δ : Fin 6 → ℤ_[p]} {ϖ : ℂ_[p]}
+    (hδ : ∑ c : Fin 6, δ c ^ 2 = 0)
     (hμ : ∀ (i : J) (x : X), ‖μ i x‖ ≤ 1) (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
-    ∃ (δ : Fin 6 → ℂ_[p]) (U : MvPowerSeries X (valRingCp p)),
-      δ 0 = 1 ∧ (∀ c : Fin 6, ‖δ c‖ ≤ 1) ∧ U.constantCoeff = 1 ∧
-      ∏ c : Fin 6, ((C.thetaProd μ m).rescale fun _ : X ↦ ϖ).rescale (fun _ : X ↦ δ c) =
-        seriesToCp U := by
-  -- the product lies in `C.multiSeriesRing μ`, whose rescaled series are integral
-  obtain ⟨δ, hδ, h_mem, -, h_const⟩ : ∃ δ : Fin 6 → ℤ_[p], δ 0 = 1 ∧
-      C.scaledThetaProd μ m δ ∈ C.multiSeriesRing μ ∧
-      C.scaledThetaProdInverse μ m δ ∈ C.multiSeriesRing μ ∧
-      constantCoeff (C.scaledThetaProd μ m δ) = 1 := C.exists_scaledThetaProd_mem_mul_eq_one μ m
-  obtain ⟨U, hU : seriesToCp U = (C.scaledThetaProd μ m δ).rescale fun _ : X ↦ ϖ⟩ :=
-    C.rescale_mem_range_seriesToCp_of_mem_multiSeriesRing hμ hϖ h_mem
-  have hU_const : (U.constantCoeff : ℂ_[p]) = 1 := by simpa [h_const] using congrArg (coeff 0) hU
-  refine ⟨fun c ↦ algebraMap ℚ_[p] ℂ_[p] (δ c), U, by simp [hδ], fun c ↦ ?_,
-    Subtype.ext hU_const, ?_⟩
-  · simpa using (δ c).norm_le_one
-  · simp only [hU, scaledThetaProd, map_prod, rescale_rescale, mul_comm]
+    (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range :=
+  C.rescale_mem_range_seriesToCp_of_mem_multiSeriesRing hμ hϖ (C.scaledThetaProd_mem μ m hδ)
+
+lemma norm_coeff_le_one_of_mem_seriesToCp_range {X : Type} {F : MvPowerSeries X ℂ_[p]}
+    (hF : F ∈ seriesToCp.range) (a : X →₀ ℕ) : ‖coeff a F‖ ≤ 1 := by
+  obtain ⟨G, rfl⟩ := hF
+  exact (coeff a G).property
+
+/-- Read the coefficients of the rescaled product in the valuation ring.
+Rewritten from `New.CMLattice.exists_prod_rescale_rescale_thetaProd_eq`. -/
+noncomputable def integralScaledThetaProd [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
+    (μ : J → X → ℂ_[p]) (m : J → ℕ) (δ : Fin 6 → ℤ_[p]) (ϖ : ℂ_[p])
+    (h : (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range) :
+    MvPowerSeries X (valRingCp p) :=
+  fun a ↦ ⟨coeff a ((C.scaledThetaProd μ m δ).rescale fun _ : X ↦ ϖ),
+    norm_coeff_le_one_of_mem_seriesToCp_range h a⟩
+
+omit [PrimeSevenModEight d] in
+/-- The integral product has constant term one and recovers the scaled product over `ℂ_p`. -/
+lemma integralScaledThetaProd_spec [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
+    (μ : J → X → ℂ_[p]) (m : J → ℕ) (δ : Fin 6 → ℤ_[p]) (ϖ : ℂ_[p])
+    (h : (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range) :
+    let U := C.integralScaledThetaProd μ m δ ϖ h
+    U.constantCoeff = 1 ∧
+      ∏ c : Fin 6, ((C.thetaProd μ m).rescale fun _ : X ↦ ϖ).rescale
+        (fun _ : X ↦ algebraMap ℚ_[p] ℂ_[p] (δ c)) = seriesToCp U := by
+  let U := C.integralScaledThetaProd μ m δ ϖ h
+  have hU : seriesToCp U = (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) := rfl
+  have hU_const : (U.constantCoeff : ℂ_[p]) = 1 := by
+    simpa [C.constantCoeff_scaledThetaProd μ m δ] using congrArg (coeff 0) hU
+  refine ⟨Subtype.ext hU_const, ?_⟩
+  change _ = seriesToCp U
+  simp only [hU, scaledThetaProd, map_prod, rescale_rescale, mul_comm]
 
 /-- Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]`
 of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at
@@ -573,11 +588,13 @@ lemma leastValLE_partnerDegree_of_isCouplingFamily [PadicPlace p] {J Φ : Type}
   have h_norm : ‖ϖ ^ (p + 1) / p‖ = p ^ (1 - 1 / (p - 1) : ℝ) :=
     norm_pow_div_of_inert h_inert hϖ
   -- The coefficient for the scaled series `Θ(ϖ z)`, with `∏ Θ(δ_c ϖ z) = U` integral.
-  obtain ⟨δ, U, hδ_zero, hδ_le, hU_const, h_prod⟩ :
-      ∃ (δ : Fin 6 → ℂ_[p]) (U : MvPowerSeries (Φ × Unit) (valRingCp p)),
-        δ 0 = 1 ∧ (∀ c : Fin 6, ‖δ c‖ ≤ 1) ∧ U.constantCoeff = 1 ∧
-        ∏ c : Fin 6, ((C.thetaProd μ m).rescale fun _ ↦ ϖ).rescale (fun _ ↦ δ c) = seriesToCp U :=
-    C.exists_prod_rescale_rescale_thetaProd_eq m hμ hϖ.le
+  obtain ⟨a, ha⟩ := padicInt_neg_one_sum_four_squares (p := p)
+  let δ₀ := sixSquareScales a
+  let δ (c : Fin 6) := algebraMap ℚ_[p] ℂ_[p] (δ₀ c)
+  have hδ_zero : δ 0 = 1 := by simp [δ, δ₀]
+  have hδ_le (c : Fin 6) : ‖δ c‖ ≤ 1 := by simpa [δ] using (δ₀ c).norm_le_one
+  have h_int := C.rescale_scaledThetaProd_mem_range m (sum_sq_sixSquareScales ha) hμ hϖ.le
+  obtain ⟨hU_const, h_prod⟩ := C.integralScaledThetaProd_spec μ m δ₀ ϖ h_int
   have h_scaled : ‖∏ x : Φ × Unit, ((ν'' x)! : ℂ_[p])‖ * ‖coeff (pairExponent ν' ν'')
       (∏ c : Fin 6, copySubst (couplingSubst δ c) ((C.thetaProd μ m).rescale fun _ ↦ ϖ))‖ =
         ‖ϖ ^ (p + 1) / p‖ ^ ∑ τ ∈ Φ₀, j τ :=

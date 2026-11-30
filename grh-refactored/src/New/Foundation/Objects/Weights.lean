@@ -1,6 +1,6 @@
 module
 
-public import New.Reduction.Data.LevelAndTwists
+public import New.Foundation.Fields.LevelAndTwists
 
 /-!
 # Harish-Chandra parameters, weights and lift diagrams of the definite spaces

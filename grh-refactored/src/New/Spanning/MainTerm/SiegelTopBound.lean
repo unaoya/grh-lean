@@ -515,6 +515,69 @@ lemma IsFillingData.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup (hF : S.
   exact ⟨hc', inv_mul_eq_one.mp <|
     eq_one_of_mem_floorGroup_inf ⟨fixes, (unipotentBelow_eq_besselU le_rfl).ge hU⟩ (by simp)⟩
 
+/-- Sum the extensions of the pairings at supplied scales and take the nonnegative real part.
+Rewritten from `New.Filling.IsFillingData.exists_step_sum_fiberPairing`. -/
+noncomputable def stepSumFiberPairing (Z : F.IntermediateGroup) {J : Type} [Fintype J]
+    (R : Matrix J J ℂ) (ω : J → ℕ → (LocProd T)ˣ) (u : J → J → (LocProd T)ˣ)
+    (e : 𝔰.BesselIndex → LocProd T) : ℝ≥0 :=
+  (∑ p, ∑ q, R p q * fiberPairingStep Z (ω p) (ω q) (u p q) e).re.toNNReal
+
+omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+lemma IsFillingData.stepSumFiberPairing_spec (hF : S.IsFillingData T F)
+    (Z : F.IntermediateGroup) {J : Type} [Fintype J] (R : Matrix J J ℂ)
+    (ω : J → ℕ → (LocProd T)ˣ) {u : J → J → (LocProd T)ˣ}
+    (hu : ∀ p q, FiberPairingStepScale Z (ω p) (ω q) (u p q)) :
+    let Ψ := stepSumFiberPairing Z R ω u
+    HasCompactSupport Ψ ∧
+    (∀ᶠ v : 𝔰.BesselIndex → LocProd T in 𝓝 0, ∀ x : 𝔰.BesselIndex → LocProd T, Ψ (x + v) = Ψ x) ∧
+    (∀ k ∈ besselH ⊓ F.congruenceSubgroup, ∀ x : 𝔰.BesselIndex → LocProd T,
+      Ψ (k.val.val *ᵥ x) = Ψ x) ∧
+    ∀ e ∈ lastVectorQuadric (S.latticeMiddle (LocProd T)),
+      Ψ e = ENNReal.ofReal (∑ p : J, ∑ q : J, R p q * F.fiberPairing Z (ω p) (ω q) e).re := by
+  let Ψpair (p q : J) := fiberPairingStep Z (ω p) (ω q) (u p q)
+  have pair_supp (p q : J) := (fiberPairingStep_spec Z (ω p) (ω q) (hu p q)).1
+  have pair_unif (p q : J) := (fiberPairingStep_spec Z (ω p) (ω q) (hu p q)).2.1
+  have pair_inv (p q : J) := (fiberPairingStep_spec Z (ω p) (ω q) (hu p q)).2.2.1
+  have pair_eq (p q : J) := (fiberPairingStep_spec Z (ω p) (ω q) (hu p q)).2.2.2
+  dsimp only [stepSumFiberPairing]
+  change HasCompactSupport (fun e ↦ (∑ p, ∑ q, R p q * Ψpair p q e).re.toNNReal) ∧ _
+  refine ⟨?_, ?_, fun k hk x ↦ ?_, fun e he ↦ ?_⟩
+  · refine .intro (isCompact_iUnion fun p ↦ isCompact_iUnion fun q ↦ pair_supp p q) fun e he ↦ ?_
+    simp only [mem_iUnion, not_exists] at he
+    have h_zero (p q : J) : Ψpair p q e = 0 :=
+      image_eq_zero_of_notMem_tsupport (he p q)
+    simp [h_zero]
+  · filter_upwards [eventually_all.2 fun p ↦ eventually_all.2 fun q ↦ pair_unif p q] with v hv x
+    simp only [hv]
+  · simp only [pair_inv _ _ k hk]
+  · simp only [pair_eq _ _ e he, ENNReal.ofReal]
+
+omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+lemma preimage_evalPlaces_mem_nhds_zero {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
+    evalPlaces T ⁻¹' U ∈ 𝓝 (0 : 𝔸f E) :=
+  (continuous_evalPlaces T).tendsto' 0 0 (map_zero _) hU
+
+omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+/-- The least positive natural multiplier whose diagonal image belongs to `U`. -/
+noncomputable def localMultiplier {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) : (LocProd T)ˣ :=
+  let h_near := preimage_evalPlaces_mem_nhds_zero hU
+  let hK := isCompact_singleton (x := (1 : 𝔸f E))
+  let N := minimumCompactMultiplier E hK h_near
+  let h_ne := (minimumCompactMultiplier_spec E hK h_near).1
+  (Units.mk0 (N : E) (Nat.cast_ne_zero.mpr h_ne)).map
+    ((evalPlaces T).comp (algebraMap E (𝔸f E))).toMonoidHom
+
+omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+lemma localMultiplier_mem {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
+    (localMultiplier hU : LocProd T) ∈ U := by
+  let h_near := preimage_evalPlaces_mem_nhds_zero hU
+  let hK := isCompact_singleton (x := (1 : 𝔸f E))
+  let N := minimumCompactMultiplier E hK h_near
+  have h_mem := (minimumCompactMultiplier_spec E hK h_near).2 1 (mem_singleton 1)
+  change evalPlaces T ((N : 𝔸f E) • (1 : 𝔸f E)) ∈ U at h_mem
+  change evalPlaces T (algebraMap E (𝔸f E) (N : E)) ∈ U
+  simpa only [smul_eq_mul, mul_one, map_natCast] using h_mem
+
 omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- Let `Z` be a group between the congruence group `F.congruenceSubgroup` and the integral
 isometries, `R` a matrix and `ω p` finitely many heads. The fiber pairing
@@ -532,17 +595,10 @@ lemma IsFillingData.exists_step_sum_fiberPairing (hF : S.IsFillingData T F)
         Ψ (k.val.val *ᵥ x) = Ψ x) ∧
       ∀ e ∈ lastVectorQuadric (S.latticeMiddle (LocProd T)),
         Ψ e = ENNReal.ofReal (∑ p : J, ∑ q : J, R p q * F.fiberPairing Z (ω p) (ω q) e).re := by
-  choose Ψpair pair_supp pair_unif pair_inv pair_eq using
-    fun p q : J ↦ exists_step_function_eqOn_fiberPairing Z (ω p) (ω q)
-  refine ⟨fun e ↦ (∑ p, ∑ q, R p q * Ψpair p q e).re.toNNReal, ?_, ?_, fun k hk x ↦ ?_,
-    fun e he ↦ ?_⟩
-  · refine .intro (isCompact_iUnion fun p ↦ isCompact_iUnion fun q ↦ pair_supp p q) fun e he ↦ ?_
-    simp only [mem_iUnion, not_exists] at he
-    simp [fun p q ↦ image_eq_zero_of_notMem_tsupport (he p q)]
-  · filter_upwards [eventually_all.2 fun p ↦ eventually_all.2 fun q ↦ pair_unif p q] with v hv x
-    simp only [hv]
-  · simp only [pair_inv _ _ k hk]
-  · simp only [pair_eq _ _ e he, ENNReal.ofReal]
+  let u (p q : J) := localMultiplier (fiberPairingMultipliers_mem_nhds Z (ω p) (ω q))
+  have hu (p q : J) : FiberPairingStepScale Z (ω p) (ω q) (u p q) :=
+    fiberPairingStepScale_of_mem Z (ω p) (ω q) (localMultiplier_mem _)
+  exact ⟨stepSumFiberPairing Z R ω u, hF.stepSumFiberPairing_spec Z R ω hu⟩
 
 /-- Let the inverse of the level `M = S.ideleM` be integral off `T`, and let `F` be a filling datum
 at `T`. Let `Z` be a group between the congruence group `F.congruenceSubgroup` and the integral

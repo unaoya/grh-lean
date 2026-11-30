@@ -178,6 +178,7 @@ protected noncomputable def wittTransport {X Y : Matrix n m E} (z : E)
     (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) : U V.J :=
   wittTransportOrdered V.conjTranspose_J (by simp) z hz L M order h_gram
 
+omit [Fintype m] in
 /-- The supplied order and left inverses give transport of the whole frame. -/
 lemma wittTransport_spec {X Y : Matrix n m E} (z : E) (hz : IsUnit (z - star z))
     {L M : Matrix m n E} (hL : L * X = 1) (hM : M * Y = 1) (order : List m)

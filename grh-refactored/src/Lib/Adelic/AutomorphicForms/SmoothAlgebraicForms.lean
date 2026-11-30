@@ -4,6 +4,7 @@ public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.SchurOrthogonality
 public import Lib.Adelic.Hecke.WeightsAndPolynomials
 public import Lib.Weil.Construction.ThetaJets
+public import Lib.Adelic.Unitary.StandardSpaces
 
 /-!
 # Algebraic forms on definite unitary groups, their pairing and Harish-Chandra parameters

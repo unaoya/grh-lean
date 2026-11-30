@@ -6,8 +6,8 @@ public import Lib.Adelic.Witt.IwasawaDecomposition
 public import Lib.Weil.Fock.OscillatorPair
 public import Lib.Weil.MixedModel.ThetaInvariance
 public import Lib.Weil.Periods.Grading
-public import Lib.Weil.DualPair.Kronecker
-public import Lib.ClassField.Local.AdelicDeterminantComponents
+public import Lib.Adelic.Unitary.Kronecker
+public import Lib.ClassField.Local.AdelesAtPlaces
 
 /-!
 # Laws of the Weil action of a pair: translations, real points, levels, rational maps
@@ -31,9 +31,8 @@ operators of `Hom(V, V')` in rational coordinates and defines theta lifts.
 * `New.pairWeil_integrated`, `New.pairWeil_integrated_all`: on `New.Space.integrated _ v f`, the
   vector `f` with its real vacuum replaced by `v`, real points act on `v` by `New.realPairWeil` and
   finite points act on `f`.
-* `New.exists_level_pairWeil`: a datum in the finite part `New.Space.finitePart` of `Hom(S, T)` (the
-  span of finite Heisenberg translates of the vacuum) is fixed under `New.pairWeil` by a product of
-  open subgroups of the two finite adelic unitary groups.
+* `New.pairWeilSourceLevel` and `New.pairWeilTargetLevel` give open subgroups of the two finite
+  adelic unitary groups whose product fixes the finite datum under `New.pairWeil`.
 * `New.Space.IsThetaLift`: a family of maps between spaces of forms computes the theta integrals
   between standard positive spaces.
 
@@ -737,22 +736,6 @@ lemma pairWeilLevels_spec (hf : f ∈ (S.hom T).finitePart) {k : Gf E n} {k' : G
   exact h
 
 end FinitePairLevel
-
-/-- Let `E` be a CM field with Weil data, `S`, `T` hermitian spaces with points, and `a`, `b`
-characters of U(1)(𝔸) trivial on its rational (norm-one) points. Suppose `f` lies in the finite
-part of 𝒮(Hom(S, T)), which is the span of the translates of the vacuum under the finite Heisenberg
-operators. Then there are open subgroups `K`, `K'` of the finite adelic unitary groups `Gf E n`,
-`Gf E n'` such that `pairWeil S T a b` fixes `f` at every `((1, k), 1, k')` with `k ∈ K` and
-`k' ∈ K'` (these elements are trivial at the infinite places).
-HANDOFF: use `pairWeilSourceLevel`, `pairWeilTargetLevel`, and `pairWeilLevels_spec`. -/
-lemma exists_level_pairWeil {E : Type*} {n n' : Type} {s : n → ℤˣ} {s' : n' → ℤˣ} [Field E]
-    [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {S : Space E n s} {T : Space E n' s'} (a b : AutChar E) {f : 𝒮 (S.hom T)}
-    (hf : f ∈ (S.hom T).finitePart) :
-    ∃ (K : OpenSubgroup (Gf E n)) (K' : OpenSubgroup (Gf E n')), ∀ k ∈ K, ∀ k' ∈ K',
-      pairWeil S T a b ((1, k), 1, k') f = f :=
-  ⟨pairWeilSourceLevel a b f hf, pairWeilTargetLevel a b f hf,
-    fun _ hk _ hk' ↦ pairWeilLevels_spec a b f hf hk hk'⟩
 
 end New
 

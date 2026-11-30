@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.DualPair.WeilAction
-public import Lib.Weil.DualPair.Kronecker
+public import Lib.Adelic.Unitary.Kronecker
 
 /-!
 # Mixed models and zero terms of a pair with one split space: Levi and radical laws

@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.Algebra.CohomologyBaseChange
-public import Lib.General.Algebra.AdicCompletion
+public import Lib.PadicComparison.Descent.CohomologyBaseChange
+public import Lib.General.Algebra.DerivedCompleteness
 
 /-!
 # Derived completeness, adic approximation of comparisons and completed base change
@@ -67,25 +67,6 @@ variable {C C' : Type 1} [Category C] [Category C'] {S : Type} [CommRing S]
   [AddCommGroup Y]
 
 /-! ### Derived completeness -/
-
-/-- A π-adically complete module is derived π-complete. -/
-lemma IsDerivedComplete.of_isAdicComplete (h_complete : IsAdicComplete (span {π}) X) :
-    IsDerivedComplete π X :=
-  ⟨out, out⟩
-
-/-- Successive approximation. Let `f : E → X` be a linear map of derived π-complete modules and
-`g : F → X` a family whose image lies in `f E + π • g F`. Then the image of `g` lies in `f E`. -/
-lemma IsDerivedComplete.exists_apply_eq_of_approx (hX : IsDerivedComplete π X)
-    (hE : IsDerivedComplete π E) (f : E →ₗ[W] X) (g : F → X)
-    (h_approx : ∀ x : F, ∃ (e : E) (y : F), g x = f e + π • g y) (x : F) :
-    ∃ e : E, f e = g x :=
-  mem_range_of_approx (s := ⟨hE.surjective⟩) (i := ⟨hX.injective⟩) f (fun e ↦ map_smul f π e) g
-    h_approx x
-
-lemma IsDerivedComplete.pi {ι : Type*} (h : IsDerivedComplete π X) :
-    IsDerivedComplete π (ι → X) :=
-  -- `shiftDiff` acts on sequences in `ι → X` coordinate by coordinate
-  (swap_bijective.comp h.comp_left).comp swap_bijective
 
 /-- A retract, up to a power of `π`, of a derived π-complete module is derived π-complete. -/
 lemma IsDerivedComplete.of_retract (hE : IsDerivedComplete π E) (m : ℕ) (a : E →ₗ[W] X)
@@ -208,11 +189,6 @@ lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a 
   exact (Comparison.bijective_iff_of_comm_sq square push_π push_π).1 push_δ
 
 /-! ### Reduction modulo a scalar and the adic step -/
-
-/-- The sequence `0 → Φ → Φ → G → 0` formed by multiplication by `a` and by `q` is short exact. -/
-abbrev ModShortExact (a : S) (q : moduleCoeff Φ ⟶ G) : Prop :=
-  ∃ zero_comp : End.asHom (act a) ≫ q = 0,
-    (ShortComplex.mk (End.asHom (act a)) q zero_comp).ShortExact
 
 /-- If every `Φ A` is `m`-torsion-free and `q` is a reduction modulo `m` at every `A`, then
 `0 → Φ → Φ → F → 0` is short exact (after the universe lift of `Ab`), the first map being

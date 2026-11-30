@@ -55,7 +55,7 @@ noncomputable section
 /-!
 ## Composites of chains and the stabiliser of a vector in a finite GL
 
-* `New.exists_GL_smul_single`: a vector with a unit entry is a column of an invertible matrix.
+* `New.pivotColumnGL`: a vector with a unit entry is a column of an invertible matrix.
 -/
 
 section CompositionChain
@@ -101,14 +101,6 @@ lemma New.pivotColumnGL_smul_single (v : n → R) (i j : n) (u : Rˣ) (hu : v j 
     pivotColumnGL v i j u hu • Pi.single i 1 = v := by
   funext k
   simp [pivotColumnGL, Units.smul_def]
-
-/-- Over a commutative ring, a vector with a unit entry is, for any `i`, the `i`-th column
-`g • Pi.single i 1` of an invertible matrix `g`.
-HANDOFF: use `New.pivotColumnGL` with a specified pivot and unit. -/
-lemma New.exists_GL_smul_single {v : n → R} (hv : ∃ j : n, IsUnit (v j)) (i : n) :
-    ∃ g : GL n R, g • Pi.single i 1 = v := by
-  obtain ⟨j, u, hu⟩ := hv
-  exact ⟨pivotColumnGL v i j u hu.symm, pivotColumnGL_smul_single v i j u hu.symm⟩
 
 /-- Over a finite field `F`, the stabiliser in `GL n F` of a nonzero vector has index
 `|F| ^ |n| - 1`, the number of nonzero vectors. -/

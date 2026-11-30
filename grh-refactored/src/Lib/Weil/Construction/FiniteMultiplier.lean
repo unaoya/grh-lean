@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.Adelic.Adeles.LocalFactors
 public import Lib.Adelic.Adeles.IdeleModulus

@@ -1,5 +1,6 @@
 module
 
+public import New.UpperBound.Objects.GoodProjection
 public import Lib.General.Groups.IndexOfProduct
 public import New.Spanning.Unfolding.FrameMass
 public import New.Spanning.Unfolding.PoincareSeries
@@ -113,14 +114,6 @@ def sourceFormCoords :
     ↥D.SourceForm ≃ₗ[ℂ] EuclideanSpace ℂ (D.filling.Classes × D.filling.BesselCoord) :=
   LinearEquiv.ofBijective (D.centralRep (D.latticeScale 0))
     (D.centralRep.apply_bijective (D.latticeScale 0)) ≪≫ₗ D.filling_fits.sourceFormCoords
-
-/-- For s in 𝖦, the linear map from forms of parameter ς and level M on Y₀ to the image of the good
-idempotent e₀. It is the translation by s, followed by |𝖦| times the action of e₀. -/
-abbrev goodProjTranslate (s : D.chosenGL) :
-    ↥(D.principalForms (D.spaceY 0)) →ₗ[ℂ]
-      LinearMap.range ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) :=
-  (Nat.card D.chosenGL : ℂ) •
-    ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ D.principalRep (D.spaceY 0) s
 
 end New.Data
 

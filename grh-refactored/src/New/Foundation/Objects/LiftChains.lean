@@ -3,7 +3,7 @@ module
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.Reduction.Data.Sizes
+public import New.Foundation.Fields.Sizes
 public import New.Foundation.Objects.LabelsAndIndexTypes
 public import New.Foundation.Objects.LiftLawsModuloN
 

@@ -672,7 +672,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <li><b>支配木</b>：各宣言を、それを支配する宣言のうち一番近いもの（直接の支配者）の子にした木。依存のグラフ（輪の無い有向グラフ）から一本の木が決まる。</li>
 <li><b>枝</b>：支配木で <code>star_inequality</code> の直下にある宣言 h（頂点）と、その下の部分木。<b>枝の中</b>は h の証明か中身のためだけにある宣言。<b>枝の外</b>は h を通らずに届く宣言で、ほかの枝や <code>star_inequality</code> 自身からも使われる（共有の土台など）。</li>
 <li><b>このことから</b>：枝の外から枝の中へ入る辺は、頂点への辺しかない（主定理から使われる宣言の中では）。枝の中から外へは自由に出る（共有の土台や Lib を使う）。だから、枝の中を読むには、頂点の主張と、枝が使う外の宣言（共有の土台と Lib）の主張があれば足りる。外を読むには、枝の中を知らなくてよい。</li>
-<li><b>例</b>：ベッセルの系の枝の 59 宣言は、どれも <code>exists_besselSystem</code> を通らないと届かない。この枝は、枝の外の New の宣言 226 個（filling やシーソーとも共有するもの）と、Lib の宣言 382 個を使う。</li>
+<li><b>例</b>：ベッセルの系の枝の 59 宣言は、どれも <code>besselSystem_spec</code> を通らないと届かない。この枝は、枝の外の New の宣言 226 個（filling やシーソーとも共有するもの）と、Lib の宣言 382 個を使う。</li>
 <li><b>注意</b>：中か外かは、どの辺でたどるかで変わる。表とグラフは全部の辺の見方。下の「辺の種類で見直す」のとおり、存在定理を <code>choose</code> する辺と <code>finrank_rows_ne_zero</code> の辺を除くと、filling・シーソー・ベッセルの系は A＋B の枝の中に入る（A＋B は 256 → 1,212 宣言）。外に見える宣言の一部は、数学としての共有ではなく、この二種類の辺のために外に出ている。</li>
 <li><b>支配木は依存の全部ではない</b>：支配木の親子は「子は親のためだけにある」ことを示すが、子が使う他の宣言（枝の外のもの）への辺は木には出ない。</li>
 </ol>
@@ -809,7 +809,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <ul class="how">
 <li><b>主張</b>（grh）：重さ κ ≤ l ≤ κ + x<sup>42</sup> の次数 l について、共役がすべて exp(f m b / k) 以下の 0 でない数 t があって、すべての素数 p と ι<sub>p</sub> について、指標のデータ <code>indicatorDatum</code> のテイラー級数の次数 l のある係数 × 真空の尺度<sup>12</sup> × Π l! の付値が S_p + v(t) 以下（S_p = <code>localPrimeSumTotal</code>）。③ の「付値 ≥」に対する「付値 ≤」で、ある係数で下界が達成されることを言う。</li>
 <li><b>部品</b>：(1) <b>タイトなフレームの存在</b> <code>exists_isTightFrame</code>。(2) <b>曲線への帰着</b> <code>exists_le_norm_coeff_indicatorDatum</code>：テータ積 × 整な級数 の積の係数を、整な値のベクトル（フーリエ反転で真空の平行移動に展開）のテイラー係数に直す。(3) <b>一つの曲線での鋭さ</b> <code>leastValLE_twelve</code>（閉包の大部分、New 570）：素数が分解する場合・小さい場合・それ以外に分けて（<code>Sharpness/Cases</code>）、形式群（Lib <code>CM.FormalGroup</code>）で最小の付値を数える。(4) <b>t の共役の大きさ</b> <code>norm_map_mul_intVacuum_le</code>。</li>
-<li><b>ほかの評価との関係</b>：④ の閉包には正規形（多変数 <code>exists_hasNormalForm</code>、一変数 <code>exists_exponent_tsum</code>）が入るが、③ の辞書（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）と真空の展開は入らない。曲線への帰着は辞書に似た形だが別の宣言。テータ積のベクトル <code>exists_isThetaProduct</code> とフレームからの積の分解は ①・② と共有。</li>
+<li><b>ほかの評価との関係</b>：④ の閉包には正規形（多変数 <code>hasNormalForm_atRoot</code>、一変数 <code>exponentAtRoot_spec</code>）が入るが、③ の辞書（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>）と真空の展開は入らない。曲線への帰着は辞書に似た形だが別の宣言。テータ積のベクトル <code>exists_isThetaProduct</code> とフレームからの積の分解は ①・② と共有。</li>
 </ul>
 <h3>部品ごとの大きさ</h3>
 <div class="md">{md_block(c['e4parts_md'].split(chr(10), 2)[-1])}</div>
@@ -883,7 +883,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">下界の依存のグラフでは C が ① にも依存し、しかも二本の道を通る。その道を橋として取り出した {TAG['der']}（<code>study/tools/upper_to_e3.py</code>、根 C、目標 ①）。</p>
 <ul class="how">
 <li><b>道 1：L 値の比の高さ</b>（grh）：C → 良いひねりの族（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）→ … → <code>heightLe_inv_ratio</code> → 対が小さい形式 <code>exists_isTestForm_le_norm_inner_trivialLift</code> → 代数的部分の積の根 <code>exists_root_prod_integralAlgebraicPart</code> → 平坦な組の代数的部分のすべての共役の評価 <code>norm_map_integralAlgebraicPart_le</code> → 平坦な組のテータ核の値の評価 <code>sqrt_weylNormSq_pointKernel_le</code> → ①。高さを抑えるには、L 値の代数的部分（代数的な数）のすべての共役が小さいことが要り、その評価にテータ核の値の大きさとして ① を使う（重さ 0、平坦な組）。② と ④ に届く鎖と同じ道の途中から分かれる。</li>
-<li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>exists_span_isAuxiliaryForm_eq_top</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>exists_span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>exists_lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
+<li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>exists_span_isAuxiliaryForm_eq_top</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
 <li>{TAG['ai']} ① は「すべての共役での大きさ」の評価なので、高さ（積公式）の議論があればどこでも使われる。上界では A(a) の一か所だけだが、下界では L 値の代数的部分の高さと、補助形式の整で小さい持ち上げの二か所で使われる。</li>
 </ul>
 <div class="md">{md_block(c['lower2e1_md'].split(chr(10), 2)[-1])}</div>
@@ -976,7 +976,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <ol class="how">
 <li><b>閉包</b>：頂点から依存をたどって届く宣言（New と Lib）。<b>New の中の最長の鎖</b>：頂点から New の葉までの最長の段数。<b>段ごとの幅</b>：頂点からの最短の段数ごとの New の宣言の数。<b>New から Lib へ出る辺</b>：New の宣言が直接使う Lib の宣言。</li>
 <li><b>⓪ 正規形は評価ではなく準備</b>：jet を計算しやすい形にする（フロベニウス合同から、テータ積を「整な級数 × 結合の級数の指数関数」に書く）。不等式ではなく、③ と ④ の両方の土台。</li>
-<li><b>③ は二段</b>：⓪ 正規形（<code>exists_hasNormalForm</code>）の上に、③ jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③′ 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。</li>
+<li><b>③ は二段</b>：⓪ 正規形（<code>hasNormalForm_atRoot</code>）の上に、③ jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③′ 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。</li>
 <li><b>④ は正規形から横に分かれる</b>：④ は ⓪（正規形）を使うが ③ は使わない（両版）。同じ正規形から、反対向きの評価として分かれる。</li>
 <li><b>① と ② は正規形を使わない</b>：③・④ と共有するのは共通の土台（データ・CM 体・素点・整な真空。各閉包の New のうち grh で 160〜200）だけ。② には L 値を持ち上げのノルムとして書く橋（持ち上げの対象、ヘッケ値）が入り、Lib の量が一番多い。</li>
 <li><b>全体の形</b>：どの評価も New の中は浅く広く（頂点からの段数は 10〜16）、閉包の大部分は Lib。ステップ固有の宣言（上の「部とステップ」）は ①・③・③′ で 2 個ずつしかなく、頂点の主張は共通の土台の上の薄い仕上げ {TAG['ai']}。</li>
@@ -1012,7 +1012,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="nfproof"><h2>正規形（⓪）の証明：一変数の場合</h2>
-<p class="lead">正規形の主張（<code>study/notes/mainproof.pdf</code> の jet の評価の章「有限素点：⓪ 正規形」）は、まず一つの曲線（一変数）で示し、恒等の分解で多変数に広げる。ここは一変数の場合の依存 {TAG['der']}（<code>study/tools/decl_graph.py</code>）。grh では命題 6 <code>CMLattice.exists_exponent_tsum</code>（<code>Derivatives/FormalGroup/Exponent.lean</code>）で、証明はファイルの注釈どおり四段：(1) 平均で −log θ の次数 ≡ p+1 (mod q_p−1) の部分 g♭ を取り出し、残りの exp は整、(2) フロベニウス合同から指数 Ξ₁ = −g♭(ϖz)/c_ϖ の関数方程式、(3) それを次数ごとに解いて Ξ₁ ≡ λY<sup>p+1</sup>（惰性）、(4) λ が単元。尺度 ϖ と Y ≡ Σ z<sup>q<sup>j</sup></sup> は Lib の <code>scaledFormalSeries_spec</code> から来る。</p>
+<p class="lead">正規形の主張（<code>study/notes/mainproof.pdf</code> の jet の評価の章「有限素点：⓪ 正規形」）は、まず一つの曲線（一変数）で示し、恒等の分解で多変数に広げる。ここは一変数の場合の依存 {TAG['der']}（<code>study/tools/decl_graph.py</code>）。grh では命題 6 <code>CMLattice.exponentAtRoot_spec</code>（<code>Derivatives/FormalGroup/Exponent.lean</code>）で、証明はファイルの注釈どおり四段：(1) 平均で −log θ の次数 ≡ p+1 (mod q_p−1) の部分 g♭ を取り出し、残りの exp は整、(2) フロベニウス合同から指数 Ξ₁ = −g♭(ϖz)/c_ϖ の関数方程式、(3) それを次数ごとに解いて Ξ₁ ≡ λY<sup>p+1</sup>（惰性）、(4) λ が単元。尺度 ϖ と Y ≡ Σ z<sup>q<sup>j</sup></sup> は Lib の <code>scaledFormalSeries_spec</code> から来る。</p>
 <div class="md">{md_block(c['nfproof_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
@@ -1022,7 +1022,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="nfmulti"><h2>正規形：一変数から多変数へ</h2>
-<p class="lead">多変数の正規形（<code>exists_hasNormalForm</code>）の証明の依存。一変数の正規形は箱として扱い、中には入らない {TAG['der']}（<code>study/tools/decl_graph.py --stop</code>）。</p>
+<p class="lead">多変数の正規形（<code>hasNormalForm_atRoot</code>）の証明の依存。一変数の正規形は箱として扱い、中には入らない {TAG['der']}（<code>study/tools/decl_graph.py --stop</code>）。</p>
 <div class="md">{md_block(c['nfmulti_md'].split(chr(10), 2)[-1])}</div>
 <h3>この段で新しく入るもの {TAG['der']}</h3>
 <p class="lead">一変数の正規形の閉包には無く、この段で新しく入る New のモジュールと Lib（<code>study/tools/nf_multi_inputs.py</code>）。grh では新しい Lib は 91 宣言で、ほとんどが円分拡大の素点とガロア群（<code>Lib.ClassField.Places</code>）と冪級数の補題。</p>
@@ -1035,9 +1035,9 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="e3parts"><h2>③ の組み立て：正規形を持つことと勘定</h2>
-<p class="lead">③ の証明を二つの部品に分けた {TAG['der']}（<code>study/tools/e3_parts.py</code>、図は <code>decl_graph.py</code>）。grh の ③ <code>norm_jet_minorProd_jetSeries_le</code> の証明本体は 2 行で、(1) 標準データのテータ級数が正規形を持つ（<code>exists_hasNormalForm_jetSeries</code>）を取り出し、(2) 勘定（<code>norm_jet_minorProd_le_of_hasNormalForm</code>。正規形の<b>定義</b>だけを仮定にとる）を当てる。勘定の閉包には正規形の存在定理が入らない（両版）。</p>
+<p class="lead">③ の証明を二つの部品に分けた {TAG['der']}（<code>study/tools/e3_parts.py</code>、図は <code>decl_graph.py</code>）。grh の ③ <code>norm_jet_minorProd_jetSeries_le</code> の証明本体は 2 行で、(1) 標準データのテータ級数が正規形を持つ（<code>hasNormalForm_jetSeries_atRoot</code>）を取り出し、(2) 勘定（<code>norm_jet_minorProd_le_of_hasNormalForm</code>。正規形の<b>定義</b>だけを仮定にとる）を当てる。勘定の閉包には正規形の存在定理が入らない（両版）。</p>
 <ul class="how">
-<li><b>(1) 正規形を持つこと</b>（grh）：多変数の正規形 <code>exists_hasNormalForm</code> と、標準データのテータ級数が「テータ積の N 乗 × 整な級数」になること（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>、<code>Vacuum/StandardDataProducts</code>。タイトなフレーム＝整な恒等の分解を作る <code>Vacuum/TightFrames</code>・<code>ShortVectors</code> を使う）と、尺度の変更（<code>HasNormalForm.rescale</code>）を組み合わせる。</li>
+<li><b>(1) 正規形を持つこと</b>（grh）：多変数の正規形 <code>hasNormalForm_atRoot</code> と、標準データのテータ級数が「テータ積の N 乗 × 整な級数」になること（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>、<code>Vacuum/StandardDataProducts</code>。タイトなフレーム＝整な恒等の分解を作る <code>Vacuum/TightFrames</code>・<code>ShortVectors</code> を使う）と、尺度の変更（<code>HasNormalForm.rescale</code>）を組み合わせる。</li>
 <li><b>(2) 勘定</b>（grh、<code>norm_jet_minorProd_le_of_isChargeExponent</code> の証明の注釈の三段）：<b>段 1</b> 新しい方向（<code>exists_congruenceDirectionInputs</code>、<code>Divisibility/NullFrames</code>）：各素点・各高さで整な行列 g を取り、新しい方向の結合 Γ_e が π_p で割り切れるようにする。行列式の付値は差し引き分（v(π_p)·Σ <code>deductionTerm</code>）以下。連鎖律（<code>norm_jet_columnDetProd_subst</code>）で、元の jet と新しい変数での jet の比を出す。<b>段 2</b> 正規形の性質「零錐の上の整数性」（<code>HasNormalForm.norm_coeff_subst_le_one</code>）で、代入した級数が次数 B で整。<b>段 3</b> ルジャンドルの評価（<code>norm_jet_le_of_isHomogeneous</code>）で付値 ≥ B/(p−1) − 誤差。合わせて γ_p·B − v(π_p)·Σ deductionTerm − 誤差。最後に <code>mul_sum_deductionTerm_le</code>（差し引き分 ≤ γ_p·B − D）で、予測される整除性 D の形にする。</li>
 </ul>
 <div class="md">{md_block(c['e3parts_md'].split(chr(10), 2)[-1])}</div>
@@ -1052,7 +1052,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">辞書 <code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>（<code>Derivatives/Vacuum/StandardDataProducts.lean:478</code>）の証明の依存 {TAG['der']}（<code>study/tools/dictionary_structure.py</code>、図は <code>decl_graph.py</code>）。</p>
 <ul class="how">
 <li><b>証明本体の形</b>：標準データ f は「整な真空の平行移動」の p 整な一次結合なので、生成元についての帰納法で、「θ の積の N 乗の倍数（× 整な級数）」の加群 <code>thetaMultiples</code> に入ることを示す。生成元は、真空の展開で一つのベクトル F の平行移動の和に書き、F の平行移動ごとに、一つの曲線の整数性を当てる。</li>
-<li><b>真空の展開</b>（<code>exists_isVacuumExpansion</code>、一番大きい部品）：(a) 長さが q₁ と p と素なタイトなフレームを作る（<code>exists_isTightFrame_coprime</code>、<code>ShortVectors</code>。1 の冪根と双対基底、跡の計算）。(b) フレームに沿って曲線の単項式の切断（θ、σ²、y·θ³ の積）を引き戻したものが、値が整なベクトル F のテータ関数になる（<code>exists_isResolutionProduct_of_isTightFrame</code>、<code>TightFrames</code>）。(c) フーリエ反転で、整な真空を F の平行移動の p 整な一次結合で書く（<code>exists_intVacuum_eq_sum_of_isThetaFunction</code>）。ここにヴェイユ表現の Lib（<code>Lib.Weil.MixedModel</code>・<code>Construction</code>）が集中する。</li>
+<li><b>真空の展開</b>（<code>exists_isVacuumExpansion</code>、一番大きい部品）：(a) 長さが q₁ と p と素なタイトなフレームを作る（<code>exists_isTightFrame_coprime</code>、<code>ShortVectors</code>。1 の冪根と双対基底、跡の計算）。(b) フレームに沿って曲線の単項式の切断（θ、σ²、y·θ³ の積）を引き戻したものが、値が整なベクトル F のテータ関数になる（<code>exists_isResolutionProduct_of_isTightFrame</code>、<code>TightFrames</code>）。(c) フーリエ反転で、整な真空を F の平行移動の p 整な一次結合で書く（<code>exists_intVacuum_eq_sum_of_fourierRepresentatives</code>）。ここにヴェイユ表現の Lib（<code>Lib.Weil.MixedModel</code>・<code>Construction</code>）が集中する。</li>
 <li><b>一つの曲線の整数性</b>（<code>mem_thetaMultiples_of_jetSeries_eq_prod</code> → <code>CMLattice.twistedTranslateThetaProdQuotient_spec</code>）：θ を δ 等分点で平行移動して δ̄z で見ると θ^N × 整な級数。Lib の CM の整数性（<code>Lib.CM.Integrality</code>）を使う。</li>
 <li><b>テータ級数とテイラー級数</b>（<code>TightFrames</code> の「直線に沿った jet series」）：フォックの座標のテータ級数を、整関数のテイラー級数の積として読む。</li>
 <li><b>定義が持ち込む分</b>：整な真空 <code>intVacuum</code> は尺度 <code>vacuumScale</code> を存在定理 <code>exists_mul_vacElem_integral_bounded</code> から choose して作るので、その証明が定義の閉包に入る（全部の辺で New 145・Lib 2336、定義の中の定理への辺を除くと New 32・Lib 338）。その存在定理自体も、タイトなフレームに沿った θ の積（<code>exists_isResolutionProduct_of_isTightFrame</code>）で示されている。</li>
@@ -1084,7 +1084,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="tool"><input type="search" id="q-choose" placeholder="定義・定理・分類で絞る" aria-label="choose を絞る"><span class="count" id="c-choose"></span></div>
 <div class="tw"><table class="big" id="t-choose"><thead><tr><th>定義</th><th>選ばれる定理</th><th>定理の閉包</th><th>分類</th><th>分類（詳細）</th><th>経路</th><th>関数</th></tr></thead><tbody></tbody></table></div>
 {'''<h3>choose されない「存在する」の主張 ''' + TAG['ai'] + '''</h3>
-<p>上の表は、定義の中で choose される所だけ。定理の主張が ∃ の形で、使う側が <code>obtain</code> で取り出すだけのものは出てこない。その例が正規形の一変数 <code>CMLattice.exists_exponent_tsum</code>（<code>Exponent.lean:702</code>）。主張は「ϖ、Ξ、W、λ が存在する」だが、本当に選んでいるのは ϖ（ϖ<sup>q<sub>p</sub>−1</sup> = −π<sub>p</sub>/b₁ の根を一つ。Lib の <code>scaledFormalSeries_spec</code>）だけで、Ξ = −g<sup>♭</sup>(ϖz)/c<sub>ϖ</sub>、W = exp(g<sup>♭</sup> − g)(ϖz)、λ（惰性では −1 × (q<sub>p</sub>g(z) − g(π<sub>p</sub>z))/π<sub>p</sub> の T<sup>p+1</sup> の係数）は ϖ から式で決まる。途中の補題も、上の多変数・③・④ の正規形も、全部 ∃ の形で積み重なる。値を定義に起こす案は <code>study/notes/refactor-ideas.md</code> の「案 1 への追記 2」（記録だけ。実施しない）。</p>
+<p>上の表は、定義の中で choose される所だけ。定理の主張が ∃ の形で、使う側が <code>obtain</code> で取り出すだけのものは出てこない。その例が正規形の一変数 <code>CMLattice.exponentAtRoot_spec</code>（<code>Exponent.lean:702</code>）。主張は「ϖ、Ξ、W、λ が存在する」だが、本当に選んでいるのは ϖ（ϖ<sup>q<sub>p</sub>−1</sup> = −π<sub>p</sub>/b₁ の根を一つ。Lib の <code>scaledFormalSeries_spec</code>）だけで、Ξ = −g<sup>♭</sup>(ϖz)/c<sub>ϖ</sub>、W = exp(g<sup>♭</sup> − g)(ϖz)、λ（惰性では −1 × (q<sub>p</sub>g(z) − g(π<sub>p</sub>z))/π<sub>p</sub> の T<sup>p+1</sup> の係数）は ϖ から式で決まる。途中の補題も、上の多変数・③・④ の正規形も、全部 ∃ の形で積み重なる。値を定義に起こす案は <code>study/notes/refactor-ideas.md</code> の「案 1 への追記 2」（記録だけ。実施しない）。</p>
 ''' if c['edition'] == 'grh' else ''}
 </section>
 

@@ -59,7 +59,7 @@ KEYS = [
     ("e3", "③ 付値の下界", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の評価", "e3", "標準データの jet の付値"),
     ("dict", "辞書", "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul", "jet の評価", "e3", "標準データのテータ級数 ＝ テータ積 × 整な級数"),
     ("e4", "④ 鋭さ", "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff", "jet の評価", "e4", "予測より多くは割り切れない jet がある"),
-    ("nf", "⓪ 正規形（多変数）", "New.Parameters.exists_hasNormalForm", "jet の評価", "nf", "テータ積の p 進の形"),
+    ("nf", "⓪ 正規形（多変数）", "New.Parameters.hasNormalForm_atRoot", "jet の評価", "nf", "テータ積の p 進の形"),
     ("conj", "jet のガロア共役", "New.Parameters.exists_isJetConjugation", "jet の評価", "e1proof", "CM の主定理で、共役を別の jet に"),
 ]
 

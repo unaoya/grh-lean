@@ -39,7 +39,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.Bessel.FillingData` for related work.
+See `New.Spanning.Unfolding.FillingData` for related work.
 -/
 
 /-!

@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.General.NumberTheory.FinitePlaces
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 
 /-! # CM types over a base field and splitting in imaginary quadratic subfields -/

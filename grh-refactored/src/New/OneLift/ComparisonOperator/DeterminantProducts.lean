@@ -2,7 +2,7 @@ module
 
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import New.UpperBound.Kernels.Substitutions
-public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.OneLift.ExchangeData
 
 /-!
 # Products of determinants and first-column coordinates under substitution
@@ -55,21 +55,26 @@ def New.detFromColsReduction (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
   complexPairSplit.clearColsOfOrder ((rows.map Sum.inl ++ cols.map Sum.inr).map e.symm)
     cols Zᴴ (Function.Embedding.inr.trans e.symm.toEmbedding)
 
-/-- The linear map and scalar that express the determinant after adjoining fixed columns.
+/-- The first block of the adjoint of the computed reduction matrix.
 Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
-def New.detFromColsFactors (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
-    (rows : List a) (cols : List N) : Matrix a L ℂ × ℂ :=
+def New.detFromColsLeftFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+    (rows : List a) (cols : List N) : Matrix a L ℂ :=
+  ((detFromColsReduction e Z rows cols).val.submatrix id e.symm).toCols₁ᴴ
+
+/-- The determinant of the fixed block divided by the determinant of the adjoint reduction.
+Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
+def New.detFromColsScalarFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+    (rows : List a) (cols : List N) : ℂ :=
   let V := detFromColsReduction e Z rows cols
-  let U := V.val.submatrix id e.symm
-  (U.toCols₁ᴴ, (U.toCols₂ᴴ * Z).det / star V.val.det)
+  ((V.val.submatrix id e.symm).toCols₂ᴴ * Z).det / star V.val.det
 
 /-- The computed factors express the determinant for every first block.
 Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
 lemma New.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (X : Matrix L a ℂ) :
-    let f := detFromColsFactors e Z rows cols
-    ((fromCols X Z).submatrix id e).det = f.2 * (f.1 * X)ᵀ.det := by
+    ((fromCols X Z).submatrix id e).det =
+      detFromColsScalarFactor e Z rows cols * (detFromColsLeftFactor e Z rows cols * X)ᵀ.det := by
   let colsZ : N ↪ L := Function.Embedding.inr.trans e.symm.toEmbedding
   let V := detFromColsReduction e Z rows cols
   have h_order (i : L) : i ∈ (rows.map Sum.inl ++ cols.map Sum.inr).map e.symm := by
@@ -94,16 +99,6 @@ lemma New.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     simp [← det_conjTranspose, ← det_mul, h_block]
   rw [det_transpose, div_mul_eq_mul_div, eq_div_iff (star_ne_zero.2 V.det_ne_zero)]
   linear_combination h_det
-
-/-- Let `Z` be a complex matrix with rows indexed by `L` and columns by `N`, and let `e` identify
-`L` with `a ⊕ N`. There are a matrix `Y` and a constant `γ` such that for all `X` the determinant
-of the square matrix `(X | Z)`, with columns ordered by `e`, is `γ * det (Y X)ᵀ`. -/
-lemma New.exists_det_fromCols_eq_mul_det (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ) :
-    ∃ (Y : Matrix a L ℂ) (γ : ℂ), ∀ X : Matrix L a ℂ,
-      ((fromCols X Z).submatrix id e).det = γ * (Y * X)ᵀ.det := by
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder a
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder N
-  exact ⟨_, _, detFromColsFactors_spec e Z rows cols hr hc hn⟩
 
 namespace New.Rows
 

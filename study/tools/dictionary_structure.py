@@ -24,7 +24,7 @@ ROLES = {
     "mem_thetaMultiples_of_jetSeries_eq_prod": "平行移動したものが θ の積の倍数に入る（一つの曲線の整数性を当てる）",
     "IsTightFrame.isResolution": "タイトなフレームから恒等の分解",
     "thetaMultiples": "θ の積の倍数の加群（帰納法で使う）",
-    "exists_rho_finiteImage_eq_and_coprime_mul_mem": "アデールの平行移動を有理点の平行移動に直す",
+    "exists_rho_finiteImage_eq_and_mem_integralAfter": "アデールの平行移動を有理点の平行移動に直す",
     "exists_finHeisenbergOp_rho_eq_smul": "ハイゼンベルク作用素の合成",
     "mul_neg_sum_mul_conj_mem_cmCurve_lattice": "平行移動の点が曲線の格子の点になる",
     "mem_integralAfter_of_nsmul_mem": "整数性の条件の扱い",

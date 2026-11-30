@@ -21,8 +21,8 @@ last path, which consists of the edges between the nodes `(z, j, m)`, `j ≤ m`.
 * `New.Exchange.IsBranchingPairing`: an integer matrix whose pairing is equivariant for block
   matrices, is bounded, and computes the period of two algebraic forms over the smaller definite
   group as a constant times the integral of the pairing of their values at finite points.
-* `New.Exchange.exists_isBranchingPairing`: such a matrix exists. It is the branching matrix of
-  `New.exists_branching_matrix` followed by the duality of `New.exists_isDualPairing_of_isHCParam`.
+* `New.Exchange.branchingPairingMatrix`: the branching matrix of `New.branchingMatrix` followed
+  by the normalized duality of `New.dualPairingMatrix`.
 * `New.Data.lastPathPeriodTermCount`: for a path datum, `Ξ` is a sum of a controlled
   number of terms, each with the bound that holds for the pairings of the vectors reached by the
   lifts.
@@ -162,6 +162,12 @@ def interlacingRemovedColumns (N : ℕ) (κ κ₀ : Φ → ℕ → ℕ) (e e₀ 
 def interlacingRetainedColumns (N : ℕ) (κ κ₀ : Φ → ℕ → ℕ) (e e₀ : Φ → ℤ) (τ : Φ) (q : ℕ) : ℕ :=
   min (κ τ q) (interlacingWeightDifference N κ κ₀ e e₀ τ (q - 1)).toNat
 
+/-- The removed and retained columns partition the original columns.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
+lemma interlacingColumns_add (N : ℕ) (κ κ₀ : Φ → ℕ → ℕ) (e e₀ : Φ → ℤ) :
+    interlacingRemovedColumns N κ κ₀ e e₀ + interlacingRetainedColumns N κ κ₀ e e₀ = κ :=
+  funext₂ fun τ q ↦ Nat.sub_add_min_cancel (κ τ q) _
+
 /-- The horizontal strip identities from `exists_add_eq_of_interlace` for the two column counts. -/
 lemma interlacingColumns_spec {N : ℕ} (hN : 0 < N)
     (h_interlace : ∀ w : Φ, ∀ q < N,
@@ -183,7 +189,7 @@ lemma interlacingColumns_spec {N : ℕ} (hN : 0 < N)
   let γ (τ : Φ) (q : ℕ) : ℕ := κ τ q - (d τ (q - 1)).toNat
   let κ₁ (τ : Φ) (q : ℕ) : ℕ := min (κ τ q) (d τ (q - 1)).toNat
   change γ + κ₁ = κ ∧ (∀ τ : Φ, ∀ q ∈ Ioo 0 N, κ₀ τ q = κ₁ τ q + γ τ (q + 1)) ∧ ∀ τ, e₀ τ = e τ + κ₁ τ N
-  refine ⟨funext₂ fun τ q ↦ Nat.sub_add_min_cancel (κ τ q) _, fun τ q hq ↦ ?_, fun τ ↦ ?_⟩
+  refine ⟨interlacingColumns_add N κ κ₀ e e₀, fun τ q hq ↦ ?_, fun τ ↦ ?_⟩
   · obtain _ | q := q
     · simp at hq
     have hq_lt : q + 1 < N := (mem_Ioo.1 hq).2
@@ -225,6 +231,41 @@ def branchingLineExponent (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePl
     (interlacingRemovedColumns (card n) κ (regularParameterColumns l) e (regularParameterDetExp l))
     (τ, 0) + e τ
 
+/-- The branching map for the columns obtained by interlacing with the smaller parameter.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
+noncomputable def parameterBranchingMatrix [DecidableEq n] [DecidableEq n']
+    (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
+    (l : InfinitePlace E → n → ℤ) : Matrix (WeylIndex n (regularParameterColumns l))
+      (WeylIndex n' κ) ℤ :=
+  branchingMatrix (fun _ ↦ σ) (regularParameterColumns l) 0
+    (interlacingColumns_add (card n) κ (regularParameterColumns l) e (regularParameterDetExp l))
+
+/-- The explicit smaller weight has the opposite parameter to its dual weight.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
+lemma isHCParam_regularParameter_of_neg {l : InfinitePlace E → n → ℤ}
+    (hl : IsHCParam κ' e' (-l)) : IsHCParam (regularParameterColumns l) (regularParameterDetExp l) l :=
+  weightsOfRegularParameter_spec fun w ↦ by simpa using (hl.hasGap w 0).neg
+
+/-- The normalized integer branching pairing is the duality matrix times the branching map.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
+noncomputable def branchingPairingMatrix [DecidableEq n] [DecidableEq n'] [Nonempty n]
+    (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
+    {l : InfinitePlace E → n → ℤ} (hl : IsHCParam κ' e' (-l)) :
+    Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ :=
+  dualPairingMatrix (isHCParam_regularParameter_of_neg hl) hl * parameterBranchingMatrix σ κ e l
+
+/-- Average the translated highest-weight functional against the explicit branching map.
+Rewritten from `New.Exchange.IsBranchingPairing.exists_integral_eq`. -/
+noncomputable def branchingPairingPeriodFactor [DecidableEq n] [DecidableEq n'] [Nonempty n]
+    (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
+    (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ)
+    (g : GInf E (1 : n' → ℤˣ)) : ℂ :=
+  blockPeriodCoefficient (regularParameterDetExp l) e
+    (by simp : (1 : n' → ℤˣ) ∘ σ = (1 : n → ℤˣ) ⊕ᵥ 1)
+    ((parameterBranchingMatrix σ κ e l).map (↑))
+    (gramForm (highestVector κ l') ∘ₗ conjWeylRep κ e g⁻¹)
+    (highestVector (regularParameterColumns l) l)
+
 /-- The properties of a branching pairing over the CM field `E`. Here `(κ, e)` is a weight of
 `GL n'` (column multiplicities and exponents of the determinant at the infinite places of `E`) with
 doubled Harish-Chandra parameter `l'`, and `(κ', e')` is a weight of the smaller group `GL n` with
@@ -237,7 +278,7 @@ functions, is a constant times an integral over finite points of the pairing of 
 structure IsBranchingPairing [DecidableEq n'] [DecidableEq n]
     {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'} (hσ : (s ⊕ᵥ r) ∘ σ.symm = t)
     (e e' : InfinitePlace E → ℤ) (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ)
-    (B : Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ) : Prop where
+    (B : Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ) (C : GInf E t → ℂ) : Prop where
   /-- The pairing is invariant under a unitary matrix `g` acting on the left and `diag (g, u)` on
   the right, up to `∏ τ, det (f τ u) ^ N τ`, where the exponents `N τ` are bounded.
   Rewritten from `New.Exchange.IsBranchingPairing.exists_equivariant`. -/
@@ -257,33 +298,35 @@ structure IsBranchingPairing [DecidableEq n'] [DecidableEq n]
     ∀ (v' : WeylIndex n κ' → ℂ) (v : WeylIndex n' κ → ℂ),
       ‖v' ⬝ᵥ B.map (↑) *ᵥ v‖ ≤ ((M ^ M) ^ 3 : ℕ) * √(New.weylNormSq v') * √(New.weylNormSq v)
   /-- The pairing gives the periods over the group of rank `n`. Read algebraic forms `η`, `φ` as
-  functions on the adelic groups by `ofAlgForm`. For each real point `g` there is a constant `c`
-  with this property. Let `V` be standard (`IsStd`: all signs are `1` and its point is the
+  functions on the adelic groups by `ofAlgForm`. The coefficient at a real point `g` is `C g`.
+  Let `V` be standard (`IsStd`: all signs are `1` and its point is the
   identity). The integral of `η(x) φ(diag (x, u) g)` over the adelic quotient of `V` is `c` over
   the index `stdLevelIndex K = [K₀ : K ∩ K₀]` of the level `K` in the integral points `K₀`, times
   the integral (`classIntegral`) of the pairing of `η(h)` and `φ(diag (h, u))` over the finite
-  points `h` modulo the rational points. -/
-  exists_integral_eq : ∀ g : GInf E t, ∃ c : ℂ,
+  points `h` modulo the rational points.
+  Rewritten from `New.Exchange.IsBranchingPairing.exists_integral_eq`. -/
+  integral_eq : ∀ g : GInf E t,
     ∀ (V : Space E n s) [V.IsStd] (η : AlgForm n κ' e') (φ : AlgForm n' κ e) (u : Gf E Unit)
       (K : Subgroup (Gf E n)) [IsLevel K],
     ∫ x : G E s, ofAlgForm (-l) s η x *
         ofAlgForm l' t φ (G.reindex σ hσ (G.sum (x, 1, u)) * (g, 1)) ∂V.quotMeasure =
-      c / stdLevelIndex K *
+      C g / stdLevelIndex K *
         classIntegral stdRatPoints K fun h : Gf E n ↦
           η.val h ⬝ᵥ B.map (↑) *ᵥ φ.val (U.block σ (h, u))
 
 /-- Let `(κ, e)` be a weight of `GL n'`, `#n' = #n + 1` by the bijection `σ`, with doubled
 Harish-Chandra parameter `l'`. Let `(κ', e')` be a weight of the smaller group `GL n` with doubled
 parameter `-l`, where `l` and `l'` interlace, and let all signs be `1`, so that the unitary groups
-are definite. Then there is an integer matrix `B` that is a branching pairing.
-Rewritten using `weightsOfRegularParameter`, `interlacingColumns`. -/
-lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
+are definite. The matrix `branchingPairingMatrix` is a branching pairing.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
+lemma branchingPairingMatrix_spec [DecidableEq n'] [DecidableEq n] [Nonempty n]
     {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
     {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'} (hσ : (s ⊕ᵥ r) ∘ σ.symm = t)
     (ht : t = 1) (hl' : IsHCParam κ e l') (hl : IsHCParam κ' e' (-l))
     (h_interlace : ∀ (w : InfinitePlace E) (x : ℤ),
       (#{j : n' | x < l' w j} - #{i : n | x < l w i} : ℤ) ∈ Icc 0 1) :
-    ∃ B : Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ, IsBranchingPairing hσ e e' l l' B := by
+    IsBranchingPairing hσ e e' l l' (branchingPairingMatrix σ κ e hl)
+      (fun g ↦ branchingPairingPeriodFactor σ κ e l l' (ht ▸ g)) := by
   -- Take the weight `(κ₀, e₀)` of parameter `l`. Interlacing makes `κ / κ₀` a horizontal strip
   -- `γ`, so there is a branching matrix `b` from `κ` to `κ₀`; compose it with the duality
   -- pairing `A` between `κ'` and `κ₀`.
@@ -291,7 +334,7 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
   obtain rfl : s = 1 := funext fun i ↦ by simpa using congrFun hσ (σ (.inl i))
   obtain rfl : r = 1 := funext fun i ↦ by simpa using congrFun hσ (σ (.inr i))
   have hn : card n' = card n + 1 := by simpa using card_congr σ.symm
-  have hl₀ := weightsOfRegularParameter_spec (l := l) fun w ↦ by simpa using (hl.hasGap w 0).neg
+  have hl₀ := isHCParam_regularParameter_of_neg hl
   set κ₀ := regularParameterColumns l
   set e₀ := regularParameterDetExp l
   have h_weights (w : InfinitePlace E) (q : ℕ) (hq : q < card n) :=
@@ -302,13 +345,16 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
   set γ := interlacingRemovedColumns (card n) κ κ₀ e e₀
   set κ₁ := interlacingRetainedColumns (card n) κ κ₀ e e₀
   obtain ⟨h_split, h_strip, h_last⟩ := spec
-  obtain ⟨A, hA⟩ := exists_isDualPairing_of_isHCParam hl₀ hl
+  let A := dualPairingMatrix hl₀ hl
+  have hA := dualPairingMatrix_spec hl₀ hl
   -- `b` is equivariant for `diag (g, u)` up to a power of `u` (`hb_inv`), has bounded norm
   -- (`hb_norm`) and satisfies multiplicity one (`hb_uniq`).
-  obtain ⟨b, hb_inv, hb_norm, hb_uniq⟩ :=
-    exists_branching_matrix (fun _ ↦ σ) κ₀ 0 e e₀ h_split h_strip nofun h_last
+  let b := branchingMatrix (fun _ ↦ σ) κ₀ 0 h_split
+  obtain ⟨hb_inv, hb_norm, hb_uniq⟩ :=
+    branchingMatrix_spec (fun _ ↦ σ) κ₀ 0 e e₀ h_split h_strip nofun h_last
   let N := branchingLineExponent (n' := n') κ e l
-  refine ⟨A * b, ⟨?_, fun τ ↦ ?_⟩, fun M hM v' v ↦ ?_, fun g ↦ ?_⟩
+  change IsBranchingPairing hσ e e' l l' (A * b) (branchingPairingPeriodFactor σ κ e l l')
+  refine ⟨⟨?_, fun τ ↦ ?_⟩, fun M hM v' v ↦ ?_, fun g ↦ ?_⟩
   · -- `b` turns `diag (g, u)` into `g` and a power of `u`; then `A` is invariant under `g`.
     intro S R _ _ _ _ f g u v' v
     have h_block : b.map (↑) *ᵥ weylRep κ e (fun τ ↦ (U.block σ (g, u)).val.map (f τ)) *ᵥ v =
@@ -342,12 +388,11 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
     let t := gramForm (highestVector κ l') ∘ₗ conjWeylRep κ e g⁻¹
     let v := highestVector κ₀ l
     have hσ : (1 : n' → ℤˣ) ∘ σ = (1 : n → ℤˣ) ⊕ᵥ 1 := by simp
-    let c := blockPeriodCoefficient e₀ e hσ (b.map (↑)) t v
     have hc := integral_algFormCoeff_blockEmb_std hσ hb_uniq t v
-    refine ⟨c, fun V _ η φ u K _ ↦ ?_⟩
+    intro V _ η φ u K _
     obtain rfl : V = stdSpace E n := IsStd.eq_stdSpace V
     -- By definition `G.blockEmb` is `G.sum` followed by `G.reindex`; its finite part is `U.block`.
-    simpa [t, algFormCoeff, map_intCast_mul_mulVec] using!
+    simpa [branchingPairingPeriodFactor, t, algFormCoeff, map_intCast_mul_mulVec] using!
       hc φ (ofAlgForm (-l) 1 η) u _ K (isAutomorphic_algFormCoeff η) (hA.ofAlgForm_eq_bilin 1 η)
 
 omit [CMType E] in
@@ -490,28 +535,32 @@ of data on the matrices (`hom`) between the standard spaces of the two ranks, th
 abbrev LastPathFiniteDatum : Type :=
   ((stdSpace D.E (D.LastPathIndex z j)).hom (stdSpace D.E (D.LastPathIndex z (j + 1)))).finitePart
 
-/-- An integer matrix, chosen from `exists_isBranchingPairing`, that is a branching pairing between
-the weight of the conjugate forms on `Y^m_m` (the node `(false, m, m)`) and the weight of the forms
-on `Ỹ^m_m` (the node `(true, m, m)`). Its properties are stated in
-`isBranchingPairing_lastPathBranching`. -/
+/-- The normalized integer branching pairing between the weights of the two last-path endpoints.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
 def lastPathBranching : Matrix (WeylIndex (D.LastPathIndex false D.m) (D.lastPathColumns false))
     (WeylIndex (D.LastPathIndex true D.m) (D.lastPathColumns true)) ℤ :=
-  (exists_isBranchingPairing (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
-    (D.gridSigns_eq_one le_rfl)
-    (D.isHCParam_lastPathColumns true le_rfl) (D.isHCParam_lastPathColumns false le_rfl)
-    D.gridParam_interlace).choose
+  branchingPairingMatrix (D.gridDiagEquiv D.m) (D.lastPathColumns true) (D.lastPathDetExp true D.m)
+    (D.isHCParam_lastPathColumns false le_rfl)
+
+/-- The explicit coefficient of the period at the last path's endpoints.
+Rewritten from `New.Data.exists_integral_eq_lastPathPairing`. -/
+def lastPathPeriodFactor (g : GInf D.E (D.gridSigns true 0 D.m D.m)) : ℂ :=
+  branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (D.lastPathColumns true)
+    (D.lastPathDetExp true D.m) (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m)
+    (D.gridSigns_eq_one le_rfl ▸ g)
 
 /-- The matrix `lastPathBranching` is a branching pairing for the weights and parameters at the
-nodes `(true, m, m)` and `(false, m, m)`. -/
+nodes `(true, m, m)` and `(false, m, m)`.
+Rewritten from `New.Exchange.exists_isBranchingPairing`. -/
 lemma isBranchingPairing_lastPathBranching :
     IsBranchingPairing (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
       (D.lastPathDetExp true D.m)
       (D.lastPathDetExp false D.m)
-      (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m) D.lastPathBranching :=
-  (exists_isBranchingPairing (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
+      (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m) D.lastPathBranching D.lastPathPeriodFactor :=
+  branchingPairingMatrix_spec (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
     (D.gridSigns_eq_one le_rfl)
     (D.isHCParam_lastPathColumns true le_rfl) (D.isHCParam_lastPathColumns false le_rfl)
-    D.gridParam_interlace).choose_spec
+    D.gridParam_interlace
 
 /-- The bilinear pairing `(v', v) ↦ v' ⬝ᵥ B *ᵥ v` of the matrix `B = D.lastPathBranching`. -/
 abbrev lastPathPairing : D.LastPathVector false D.m →ₗ[ℂ] D.LastPathVector true D.m →ₗ[ℂ] ℂ :=
@@ -561,15 +610,17 @@ lemma norm_dotProduct_lastPathBranching_mulVec_le {M : ℕ}
       ((M ^ M) ^ 3 : ℕ) * √(weylNormSq v') * √(weylNormSq v) :=
   D.isBranchingPairing_lastPathBranching.norm_le M hM v' v
 
-/-- The period at `(m, m)`. For a real point `g` of `Ỹ^m_m` there is a constant `c` with the
-following property. Read algebraic forms `η`, `φ` as functions on the adelic groups by `ofAlgForm`.
+/-- The period at `(m, m)`. At a real point `g` of `Ỹ^m_m`, the coefficient `c` is
+`D.lastPathPeriodFactor g`. Read algebraic forms `η`, `φ` as functions on the adelic groups by
+`ofAlgForm`.
 The integral of `η(x) φ(diag (x, u) g)` over the adelic quotient of a standard space `V` of the rank
 of `Y^m_m` is `c` over the index of the level `K` times the integral (`classIntegral`) of the
 branching pairing of `η(h)` and `φ(diag (h, u))` over the finite points `h` modulo the rational
-points. -/
-lemma exists_integral_eq_lastPathPairing (g : GInf D.E (D.gridSigns true 0 D.m D.m)) :
-    ∃ c : ℂ,
-      ∀ (V : Space D.E (D.LastPathIndex false D.m) (D.gridSigns false 0 D.m D.m)) [V.IsStd]
+points.
+Rewritten from `New.Data.exists_integral_eq_lastPathPairing`. -/
+lemma integral_eq_lastPathPairing (g : GInf D.E (D.gridSigns true 0 D.m D.m)) :
+    let c := D.lastPathPeriodFactor g
+    ∀ (V : Space D.E (D.LastPathIndex false D.m) (D.gridSigns false 0 D.m D.m)) [V.IsStd]
         (η : D.LastPathForm false D.m) (φ : D.LastPathForm true D.m) (u : Gf D.E Unit)
         (K : Subgroup (Gf D.E (D.LastPathIndex false D.m))) [IsLevel K],
       ∫ x : New.G D.E (D.gridSigns false 0 D.m D.m),
@@ -581,7 +632,7 @@ lemma exists_integral_eq_lastPathPairing (g : GInf D.E (D.gridSigns true 0 D.m D
         c / stdLevelIndex K *
           classIntegral stdRatPoints K fun h : Gf D.E (D.LastPathIndex false D.m) ↦
             D.lastPathPairing (η.val h) (φ.val (U.block (D.gridDiagEquiv D.m) (h, u))) :=
-  D.isBranchingPairing_lastPathBranching.exists_integral_eq g
+  D.isBranchingPairing_lastPathBranching.integral_eq g
 
 /-- The spaces of the last path are standard positive definite spaces. -/
 instance isStd_gridSpace_last {D : Data P} {z : Bool} {i : ℕ} :
@@ -1177,24 +1228,28 @@ theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j :
       _ = _ := by
           rw [h_lower, h_chain, map_smul T, map_smul, smul_smul, h_const, smul_smul, map_smul]
 
-/-- Let `Ψ` be a family of functions on edge tuples, one for each twist. At each real point `g`
-there is a number `β` such that, for every twist `ϑ`, conjugate form `y` on `Y_m` and form `φ` on
-`Ỹ^m_0`, the period of `Ψ` on the last path at `g` is `β` times the sum `lastPathPeriod (Ψ ϑ)` at
-`(y, φ)` divided by `triangleGLCard false ϑ m`. This last number is the order of the general linear
-group of the rank of `Y_m` modulo `𝔪₀ = ϖ Q`, with `ϖ = D.piM` and `Q` the product of the places of
-`ϑ`.
-Rewritten using the explicit triangle level factor. -/
-theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) :
-    IsProportional (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
-      lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m := by
-  intro g
+/-- The period factor for the last path at a real point, including the two lift coefficients
+and the level index ratio. Rewritten from `New.Data.isProportional_lastPathPeriod`. -/
+def lastPathProportionalFactor (g : GInf D.E (D.gridSigns true 0 D.m D.m)) : ℂ :=
+  D.lastPathPeriodFactor g * (∏ z : Bool, D.lastPathLiftCoeff z D.m) *
+    D.levelIndex 1 true D.m D.m / D.levelIndex 1 true 0 D.m * D.triangleLevelFactor D.m
+
+/-- At a real point the period along the last path is the finite pairing sum, multiplied by
+`lastPathProportionalFactor` and divided by the order of the general linear group at the level.
+Rewritten from `New.Data.isProportional_lastPathPeriod`. -/
+theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
+    (g : GInf D.E (D.gridSigns true 0 D.m D.m)) (x : D.PeriodTriple) :
+    gridPeriod (.last D.m) Ψ g x = D.lastPathProportionalFactor g *
+      (lastPathPeriod (Ψ x.1) (fun z : Bool ↦ z.rec x.2.1 x.2.2) /
+        triangleGLCard false x.1 D.m) := by
+  obtain ⟨ϑ, y, φ⟩ := x
   let c (z : Bool) := D.lastPathLiftCoeff z D.m
   have hc (z : Bool) := D.gridPathMap_eq_ofAlgForm_smul_lastPathChain z le_rfl
-  obtain ⟨β, hβ⟩ := D.exists_integral_eq_lastPathPairing g
+  let β := D.lastPathPeriodFactor g
+  have hβ := D.integral_eq_lastPathPairing g
   let κ := D.triangleLevelFactor D.m
   have hκ := D.triangleGLCard_eq_mul_levelIndex D.m
   let γ : ℂ := β * (∏ z : Bool, c z) * D.levelIndex 1 true D.m D.m / D.levelIndex 1 true 0 D.m
-  refine ⟨γ * κ, fun ⟨ϑ, y, φ⟩ ↦ ?_⟩
   -- Compare the two sides for each tuple `S`; `I S` is its term of `Ξ` without the factor `Ψ S`.
   let I (S : EdgeTuple ϑ) : ℂ := classIntegral stdRatPoints (lastPathLevel ϑ false D.m) fun h ↦
     D.lastPathPairing ((lastPathChain S false D.m y).1 h)
@@ -1216,6 +1271,8 @@ theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
     simp [I, γ, c, lastPathLevel, stdLevelIndex_levelOfSubgroup, levelIndex_eq_card_GL_untwisted,
       lastPathBlockPoint]
     field_simp [Subgroup.index_ne_zero_of_finite]
+    change (β * c true * c false) * I S = (c true * c false * I S) * β
+    rw [mul_assoc β, mul_assoc β, mul_comm β]
   -- The index of the level on `Y_m` and `triangleGLCard` differ by the constant `κ`.
   have h_index : γ / levelIndex ϑ false 0 D.m = γ * κ / triangleGLCard false ϑ D.m := by
     have h_order_ne : (triangleGLCard false ϑ D.m : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
@@ -1223,11 +1280,19 @@ theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
     rw [hκ ϑ, mul_comm γ κ, mul_div_mul_left _ _ hκ_ne]
   change gridPeriod (.last D.m) Ψ g (ϑ, y, φ) =
     γ * κ * (lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m)
-  rw [mul_div_assoc', ← div_mul_eq_mul_div, ← h_index, gridPeriod, lastPathPeriod, Finset.mul_sum]
+  delta gridPeriod lastPathPeriod
+  rw [mul_div_assoc', ← div_mul_eq_mul_div, ← h_index, Finset.mul_sum]
   refine Finset.sum_congr rfl fun S _ ↦ ?_
   rw [mul_left_comm, ← h_term S]
   -- The period along `TwoGridPath.last` is `diagonalPeriodForm` at `(m, m)` by definition.
   rfl
+
+/-- The last-path period factors through the finite pairing sum with the explicit real coefficient.
+Rewritten from `New.Data.isProportional_lastPathPeriod` using `lastPathProportionalFactor`. -/
+theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) :
+    IsProportional (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
+      lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m :=
+  fun g ↦ ⟨D.lastPathProportionalFactor g, D.gridPeriod_last_eq_proportionalFactor_mul Ψ g⟩
 
 end LastPathPeriods
 

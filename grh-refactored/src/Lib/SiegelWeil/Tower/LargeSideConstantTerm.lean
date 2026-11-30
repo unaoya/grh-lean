@@ -14,17 +14,17 @@ for the base change of the character.
 
 Neither side of Poisson's formula on the line has a term at `0`, so `𝒵` is analytic on the real
 line. For `x ≥ 1` its value is, up to an explicit factor, `L(x)` times the theta integral of
-`(W, V)` at a cone integral (`New.Exchange.exists_zetaIntegral`). This gives the constant term for
-`e ≥ 0` (`New.Exchange.exists_planeConstantTerm_eq_thetaLarge_cone`) and, through the other side of
-Poisson's formula, for `e < 0` (`New.Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone`).
+`(W, V)` at a cone integral (`New.Exchange.zetaIntegral_spec`). This gives the constant term for
+`e ≥ 0` (`New.Exchange.planeConstantTerm_eq_thetaLarge_cone_of_test`) and, through the other side of
+Poisson's formula, for `e < 0` (`New.Exchange.planeConstantTerm_eq_thetaLarge_dualCone_of_test`).
 
 ## Main definitions and results
 
-* `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_cone`: for `z = rk V - rk W / 2 ≥ 0`, with
+* `New.Exchange.planeConstantTerm_eq_thetaLarge_cone_of_test`: for `z = rk V - rk W / 2 ≥ 0`, with
   `rk W = card n` even, a Schwartz vector `v'` and integral `y`, the constant term along `A` of the
   theta integral of `(W', V')` is `γ` times the theta integral of `(W, V)` on
   `cone A X μ (z + 1) v'` and `stdRowDatum σ 𝔠.semilocalChar y`.
-* `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone`: the same for
+* `New.Exchange.planeConstantTerm_eq_thetaLarge_dualCone_of_test`: the same for
   `rk V - rk W / 2 = -z - 1 < 0`, at `u = 1`, with `dualCone A X μ (z + 1) v'` in place of the cone.
 
 Notions from other files:
@@ -190,8 +190,14 @@ theorem integrable_theta_cone [IsBaseAdapted X]
     have h_std : stdRowDatum σ 𝔠.semilocalChar y ∈ schwartzBruhat fun x ↦ HasLeftInv x.transpose :=
       stdRowDatum_mem σ 𝔠.semilocalChar (s := y)
     have ⟨_, _, h_support⟩ := h_std
-    obtain ⟨B, Q, C, h_decay⟩ := pairTheta_decay_of_onto W V ψ ψ _ 𝔠.readsAt.disjoint_star
-      (𝔠.readsAt.isSchwartzBruhat h_std) (fun _ h ↦ h_support h) 0
+    have h_schwartz := 𝔠.readsAt.isSchwartzBruhat h_std
+    let B := pairThetaTargetDecayHeightExponent W V ψ ψ 0
+    let Q := pairThetaTargetDecayMoment W V ψ ψ 0
+    let Ψ (v : r × n → 𝔸f E) := stdRowDatum σ 𝔠.semilocalChar y
+      ((vecToMatrix v).map (evalPlaces 𝔠.ramifiedPlaces))
+    let C := pairThetaTargetDecayBound W V ψ ψ 𝔠.ramifiedPlaces Ψ 0
+    have h_decay := pairThetaTargetDecay_spec W V ψ ψ _ 𝔠.readsAt.disjoint_star
+      h_schwartz (fun _ h ↦ h_support h) 0
     refine ⟨Q, |C * W.height g ^ B|, abs_nonneg _, fun h w hw ↦ ?_⟩
     calc _ ≤ C * (Fock.fockMoment Q w).toReal * W.height g ^ B := by simpa using h_decay w g h hw
       _ ≤ _ := by grw [mul_right_comm, le_abs_self (C * _)]
@@ -688,10 +694,14 @@ the character, with the following property. Let `𝔠` be a split tame character
 with finite Fock moments, `y` a matrix at the places `𝔠.ramifiedPlaces` and `(u, g)` a Levi point
 with `u = 1` or `rk V = rk W`. If Tate's integral `𝒵(e + 1)` of `planeDatum 𝔠 A σ' v y`, the
 integral of `Θ`, converges absolutely, then the constant term along `A` at `(u, g)` of the theta
-integral of `(W', V')` on this datum is `c 𝒵(e + 1)`. -/
-theorem exists_planeConstantTerm_eq_integral (A : W'.Splitting W Unit) (X : V'.Splitting V Unit)
-    [IsBaseAdapted A] [IsBaseAdapted X] (σ' : b ⊕ r' ≃ n') (hn : 2 ∣ card n) :
-    ∃ c : ℝ, c ≠ 0 ∧ ∀ {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
+integral of `(W', V')` on this datum is `c 𝒵(e + 1)`.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_integral`. -/
+theorem planeConstantTerm_eq_integral_of_test (A : W'.Splitting W Unit) (X : V'.Splitting V Unit)
+    [IsBaseAdapted A] [IsBaseAdapted X] (σ' : b ⊕ r' ≃ n') (hn : 2 ∣ card n)
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0)
+    (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    c ≠ 0 ∧ ∀ {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
       {v : PairFock E s' t'}, IsSchwartzVector v → ∀ (y : Matrix b n (LocProd 𝔠.ramifiedPlaces))
         (g : G E s)
       {u : (𝔸 E)ˣ}, u = 1 ∨ card r = card n →
@@ -701,8 +711,9 @@ theorem exists_planeConstantTerm_eq_integral (A : W'.Splitting W Unit) (X : V'.S
         planeConstantTerm 𝔠 V' A σ' v y u g =
           c * ∫ p : ((𝔸 E)ˣ × G E t) × maxCompact E t', Θ p ∂zetaMeasure V t' := by
   classical
-  obtain ⟨c, hc, h_unfold⟩ := exists_unfold_constant_term A X
-  refine ⟨c, hc, ?_⟩
+  intro c
+  obtain ⟨hc, h_unfold⟩ := unfold_constant_term_of_test A X f₀ hf₀ h₀ h_top
+  refine ⟨hc, ?_⟩
   intro μ 𝔠 v hv y g u hu Θ h_int
   let F (h : G E t') : 𝒮 (W'.hom V') := pairWeil W' V' (rankTwist 𝔠.character⁻¹ n')
     (rankTwist 𝔠.character⁻¹ n')
@@ -730,6 +741,32 @@ theorem exists_planeConstantTerm_eq_integral (A : W'.Splitting W Unit) (X : V'.S
 
 variable [Fintype b] [DecidableEq b]
 
+/-- The finite Haar volume in the zeta factor on a side of Poisson's formula.
+Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+def zetaFiniteVolume (E : Type) [Field E] [CMType E] (β : Bool) : ℝ :=
+  (finiteIdelePartsHaar E β).real (idelesUnitOff (K := E) ∅)
+
+/-- The modulus of the zeta coefficient, which is independent of the tame character.
+Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+def zetaCoefficientModulus (c : ℝ) (β : Bool) : ℝ :=
+  |c| * ‖(lineVacuumFactor A X β).val‖ * zetaFiniteVolume E β
+
+/-- The normalized Gauss and tame-character factors times the two Haar factors.
+Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+def zetaCoefficient (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
+    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (c : ℝ) (β : Bool) : ℂ :=
+  c * lineVacuumFactor A X β * zetaFiniteVolume E β *
+    (lineGaussFactor A σ' σ X 𝔠.readsAt 𝔠.semilocalChar *
+      √(∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ))) *
+    𝔠.character.baseChange.val (shiftIdele (ramifiedUniformizerIdele 𝔠))
+
+/-- The real-analytic Tate integral of the plane datum with its fixed unfolding factor.
+Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+def planeZetaIntegral (σ' : b ⊕ r' ≃ n') {μ : InfinitePlace E → ℤ}
+    (𝔠 : SplitTameChar E μ) (c : ℝ) (v : PairFock E s' t')
+    (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (u : (𝔸 E)ˣ) (g : G E s) (x : ℝ) : ℂ :=
+  c * ∫ p, zetaIntegrand 𝔠.character A X (planeDatum 𝔠 A σ' v y) g u x p ∂zetaMeasure V t'
+
 /-- Let `E` be a CM field, let `W`, `V`, `W'`, `V'` be hermitian spaces with frames indexed by `n`,
 `r`, `n'`, `r'` and signs `s`, `t`, `s'`, `t'`, let `A` and `X` split a plane off `W'` and `V'`, and
 let `σ : b ⊕ r ≃ n` and `σ' : b ⊕ r' ≃ n'` list the rows of the standard data. For a split tame
@@ -745,18 +782,22 @@ integral of `(W', V')` on the plane datum of `v`, `y` is `𝒵(e + 1)`. Moreover
 `𝒵(1 - x)` has the same form, with the cone integral on the other side of Poisson's formula
 (`β = false`). Here `O` is the ring of integers of the product of the completions at `S`,
 `α₀ = scaleIdele E`, and the modulus `C β` of the constant `ε β` of the side `β` does not depend on
-the character. -/
-theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
-    (μ : InfinitePlace E → ℤ) :
-    ∃ C : Bool → ℝ, (∀ β : Bool, 0 < C β) ∧ ∀ 𝔠 : SplitTameChar E μ, ∃ ε : Bool → ℂ,
-      (∀ β : Bool, ‖ε β‖ = C β) ∧
+the character.
+Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+theorem zetaIntegral_spec (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
+    (μ : InfinitePlace E → ℤ)
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    (∀ β : Bool, 0 < zetaCoefficientModulus A X c β) ∧ ∀ 𝔠 : SplitTameChar E μ,
+      (∀ β : Bool, ‖zetaCoefficient A X σ' σ 𝔠 c β‖ = zetaCoefficientModulus A X c β) ∧
       ∀ v : PairFock E s' t', IsSchwartzVector v → ∀ y : Matrix b n (LocProd 𝔠.ramifiedPlaces),
         IsIntMatrix O y →
         ∀ (u : (𝔸 E)ˣ) (g : G E s), u = 1 ∨ card r = card n →
-          ∃ 𝒵 : ℝ → ℂ, AnalyticOnNhd ℝ 𝒵 univ ∧
+          let 𝒵 := planeZetaIntegral A X σ' 𝔠 c v y u g
+          AnalyticOnNhd ℝ 𝒵 univ ∧
             planeConstantTerm 𝔠 V' A σ' v y u g = 𝒵 ((card r - card n / 2 : ℤ) + 1) ∧
             ∀ (β : Bool) (x : ℝ), 1 ≤ x → 𝒵 (cond β x (1 - x)) =
-              ε β * (ideleAbs (scaleIdele E) ^ x * ∏ w : 𝔠.ramifiedPlaces,
+              zetaCoefficient A X σ' σ 𝔠 c β * (ideleAbs (scaleIdele E) ^ x * ∏ w : 𝔠.ramifiedPlaces,
                 (w.val.q : ℝ) ^ (x - 1 / 2) : ℝ) *
                 𝔠.character.L 𝔠.ramifiedPlaces x *
                 thetaLarge W V 𝔠 (∫ p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ,
@@ -764,11 +805,12 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
                   (stdRowDatum σ 𝔠.semilocalChar y) g := by
   -- Unfold the constant term to `𝒵(e + 1)`. The datum factors along the line, so for `x > 1` the
   -- sum over `Eˣ` unfolds to a product; by continuity the value is the same at `x = 1`.
-  obtain ⟨cUnfold, h_cUnfold, h_unfold⟩ := exists_planeConstantTerm_eq_integral A X σ' hn
+  intro cUnfold
+  obtain ⟨h_cUnfold, h_unfold⟩ := planeConstantTerm_eq_integral_of_test A X σ' hn f₀ hf₀ h₀ h_top
   let lineConst := lineVacuumFactor A X
-  let vol (β : Bool) : ℝ := (finiteIdelePartsHaar E β).real (idelesUnitOff (K := E) ∅)
+  let vol := zetaFiniteVolume E
   have h_vol (β : Bool) : 0 < vol β := measureReal_idelesUnitOff_empty_pos (finiteIdelePartsHaar E β)
-  refine ⟨fun β ↦ |cUnfold| * ‖(lineConst β).val‖ * vol β, fun β ↦ ?_, fun 𝔠 ↦ ?_⟩
+  refine ⟨fun β ↦ ?_, fun 𝔠 ↦ ?_⟩
   · exact mul_pos (mul_pos (abs_pos.2 h_cUnfold) (norm_pos_iff.2 (lineConst β).ne_zero)) (h_vol β)
   let γ := lineGaussFactor A σ' σ X 𝔠.readsAt 𝔠.semilocalChar
   obtain ⟨hγ, hγ_factor⟩ : ‖γ‖ ^ 2 = (∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ))⁻¹ ∧
@@ -782,12 +824,12 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
   let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ)
   have hQ : 0 < Q := Finset.prod_pos fun w _ ↦ by simp [FinPlace.q_bounds]
   -- The Gauss sum `γ` has modulus `Q ^ (-1/2)`, and `|K| = Q |α₀|`.
-  refine ⟨fun β ↦ cUnfold * lineConst β * vol β * (γ * √Q) * 𝔠.character.baseChange.val K, fun β ↦
-    ?_,
-    fun v hv y hy u g hu ↦ ?_⟩
+  refine ⟨fun β ↦ ?_, fun v hv y hy u g hu ↦ ?_⟩
   · have h_norm : ‖γ‖ * √Q = 1 := by
       rw [← sqrt_sq (norm_nonneg γ), hγ, ← sqrt_mul (by positivity), inv_mul_cancel₀ hQ.ne',
         Real.sqrt_one]
+    change ‖(cUnfold : ℂ) * (lineConst β : ℂ) * vol β * (γ * √Q) * 𝔠.character.baseChange.val K‖ =
+      |cUnfold| * ‖(lineConst β).val‖ * vol β
     simp [abs_of_pos (h_vol β), abs_of_nonneg (sqrt_nonneg Q), h_norm, Circle.norm_coe]
   have h_factor : LineValueFactors 𝔠 A X σ v y g (planeDatum 𝔠 A σ' v y)
       fun β ↦ lineConst β * γ := hγ_factor v y hy g
@@ -797,8 +839,7 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
     (integral_zetaIntegrand_of_one_lt A X h_factor hc hn hv u (measurePreserving_ideleParts E β) hx).1
   obtain ⟨h_int, h_analytic⟩ :=
     analyticOnNhd_integral_zetaIntegrand A X (h_conv true) (h_conv false)
-  refine ⟨fun x ↦ cUnfold * ∫ p, zetaIntegrand 𝔠.character A X f g u x p ∂zetaMeasure V t',
-    analyticOnNhd_const.mul h_analytic, h_unfold 𝔠 hv y g hu (h_int _), fun β x hx ↦ ?_⟩
+  refine ⟨analyticOnNhd_const.mul h_analytic, h_unfold 𝔠 hv y g hu (h_int _), fun β x hx ↦ ?_⟩
   have h_value : ∫ p, zetaIntegrand 𝔠.character A X f g u (cond β x (1 - x)) p ∂zetaMeasure V t' =
       (∫ p, coneKernel 𝔠 A X σ v y g β x p ∂V.quotMeasure.prod (haar.prod haar)) *
         (lineConst β * γ * 𝔠.character.baseChange.val K * (ideleAbs K ^ x : ℝ) *
@@ -812,10 +853,25 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
     rw [hK, mul_rpow hQ.le ideleAbs_pos.le, finsetProd_rpow _ _ fun w _ ↦ by simp, sqrt_eq_rpow,
       rpow_sub hQ]
     field
-  beta_reduce
+  unfold planeZetaIntegral
+  change (cUnfold : ℂ) * _ = (cUnfold : ℂ) * (lineConst β : ℂ) * vol β * (γ * √Q) *
+    𝔠.character.baseChange.val K * _ * _ * _
   rw [h_value, integral_coneKernel A X y g β hv (one_pos.trans_le hx), h_abs]
   push_cast
   ring
+
+/-- The character-independent size of the cone contribution to the plane constant term.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+def planeConstantTermModulus (c : ℝ) (β : Bool) (z : ℕ) : ℝ :=
+  zetaCoefficientModulus A X c β * ideleAbs (scaleIdele E) ^ (z + 1 : ℝ)
+
+/-- The zeta coefficient times the partial L-value and its scale at exponent `z + 1`.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+def planeConstantTermFactor (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
+    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (c : ℝ) (β : Bool) (z : ℕ) : ℂ :=
+  let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ ((z : ℝ) + 1 - 1 / 2)
+  zetaCoefficient A X σ' σ 𝔠 c β * (ideleAbs (scaleIdele E) ^ (z + 1 : ℝ) * Q : ℝ) *
+    𝔠.character.L 𝔠.ramifiedPlaces (z + 1)
 
 /-- Let `rk W = card n` be even, `e = rk V - rk W / 2`, and let `e + 1` be `z + 1` (for `β = true`)
 or `1 - (z + 1)` (for `β = false`). There are `C > 0`, independent of `𝔠`, and `γ` with
@@ -825,11 +881,16 @@ or `1 - (z + 1)` (for `β = false`). There are `C > 0`, independent of `𝔠`, a
 `(W', V')` on `planeDatum` is `γ` times the theta integral of `(W, V)` on the datum with
 `stdRowDatum σ 𝔠.semilocalChar y` at `S` and real part the cone integral of side `β` of `v'`, which
 integrates `coneIntegrand` with exponent `z + 1` over `k` in the maximal compact subgroup of `U(V')`
-and the archimedean ideles. -/
-theorem exists_planeConstantTerm_eq_thetaLarge (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
+and the archimedean ideles.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+theorem planeConstantTerm_eq_thetaLarge_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ) (β : Bool) {z : ℕ}
-    (hz : ((card r - card n / 2 : ℤ) + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1))) :
-    ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ, ∃ γ : ℂ,
+    (hz : ((card r - card n / 2 : ℤ) + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1)))
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    let C := planeConstantTermModulus A X c β z
+    0 < C ∧ ∀ 𝔠 : SplitTameChar E μ,
+      let γ := planeConstantTermFactor A X σ' σ 𝔠 c β z
       ‖γ‖ = C * lSharp 𝔠 (z + 1) ∧
       ∀ v' : PairFock E s' t', IsSchwartzVector v' → ∀ y : Matrix b n (LocProd 𝔠.ramifiedPlaces),
         IsIntMatrix O y →
@@ -839,19 +900,18 @@ theorem exists_planeConstantTerm_eq_thetaLarge (σ' : b ⊕ r' ≃ n') (σ : b �
             coneIntegrand A X μ β (z + 1) v' p ∂haar.prod haar)
             (stdRowDatum σ 𝔠.semilocalChar y) g := by
   -- Take `x = z + 1` in the formula for Tate's integral.
-  obtain ⟨modulus, h_modulus, h_zeta⟩ := exists_zetaIntegral A X σ' σ hn μ
+  intro c C
+  obtain ⟨h_modulus, h_zeta⟩ := zetaIntegral_spec A X σ' σ hn μ f₀ hf₀ h₀ h_top
   have h_scale : 0 < ideleAbs (scaleIdele E) ^ (z + 1 : ℝ) := rpow_pos_of_pos ideleAbs_pos _
-  refine ⟨modulus β * ideleAbs (scaleIdele E) ^ (z + 1 : ℝ), mul_pos (h_modulus β) h_scale,
-    fun 𝔠 ↦ ?_⟩
-  obtain ⟨coeff, h_coeff, h_coeff_zeta⟩ := h_zeta 𝔠
-  let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ ((z : ℝ) + 1 - 1 / 2)
-  refine ⟨coeff β * (ideleAbs (scaleIdele E) ^ (z + 1 : ℝ) * Q : ℝ) * 𝔠.character.L 𝔠.ramifiedPlaces
-    (z + 1), ?_,
-    fun v hv y hy u g hu ↦ ?_⟩
-  · rw [norm_mul, norm_mul, h_coeff, norm_real, norm_of_nonneg (by positivity), lSharp]
+  refine ⟨mul_pos (h_modulus β) h_scale, fun 𝔠 ↦ ?_⟩
+  obtain ⟨h_coeff, h_coeff_zeta⟩ := h_zeta 𝔠
+  refine ⟨?_, fun v hv y hy u g hu ↦ ?_⟩
+  · unfold planeConstantTermFactor C planeConstantTermModulus
+    rw [norm_mul, norm_mul, h_coeff, norm_real, norm_of_nonneg (by positivity), lSharp]
     ring
-  · obtain ⟨𝒵, -, h_term, h_zeta_eq⟩ := h_coeff_zeta v hv y hy u g hu
+  · obtain ⟨-, h_term, h_zeta_eq⟩ := h_coeff_zeta v hv y hy u g hu
     rw [h_term, hz, h_zeta_eq β (z + 1) (by simp)]
+    rfl
 
 /-- One plane: let `z = rk V - rk W / 2 ≥ 0`, with `rk W = card n` even. For a Schwartz vector `v'`
 and integral `y`, the constant term along `A` of the theta integral of `(W', V')` is `γ` times the
@@ -860,10 +920,15 @@ cone is the real Tate integral of `v'` with exponent `z + 1` over the vectors `k
 spanning the isotropic line `X.k`. Here `|γ| = C L♯(z + 1)` with
 `L♯(z) = |L^S(z, ν)| ∏_{w ∈ S} q_w ^ (z - 1/2)` (`lSharp`) for `ν = 𝔠.character` and
 `S = 𝔠.ramifiedPlaces`, and `C > 0` does not depend on the character. This holds at the points
-`(1, g)` of the Levi subgroup, and at all its points `(u, g)` if `rk V = rk W`. -/
-theorem exists_planeConstantTerm_eq_thetaLarge_cone (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
-    (hn : 2 ∣ card n) (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = z) :
-    ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ, ∃ γ : ℂ,
+`(1, g)` of the Levi subgroup, and at all its points `(u, g)` if `rk V = rk W`.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_cone`. -/
+theorem planeConstantTerm_eq_thetaLarge_cone_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
+    (hn : 2 ∣ card n) (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = z)
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    let C := planeConstantTermModulus A X c true z
+    0 < C ∧ ∀ 𝔠 : SplitTameChar E μ,
+      let γ := planeConstantTermFactor A X σ' σ 𝔠 c true z
       ‖γ‖ = C * lSharp 𝔠 (z + 1) ∧
       ∀ v' : PairFock E s' t', IsSchwartzVector v' → ∀ y : Matrix b n (LocProd 𝔠.ramifiedPlaces),
         IsIntMatrix O y →
@@ -871,7 +936,7 @@ theorem exists_planeConstantTerm_eq_thetaLarge_cone (σ' : b ⊕ r' ≃ n') (σ 
           planeConstantTerm 𝔠 V' A σ' v' y u g =
           γ * thetaLarge W V 𝔠 (cone A X μ (z + 1) v') (stdRowDatum σ 𝔠.semilocalChar y) g := by
   simpa only [cone] using
-    exists_planeConstantTerm_eq_thetaLarge A X σ' σ hn μ true (z := z) (by simp [hz])
+    planeConstantTerm_eq_thetaLarge_of_test A X σ' σ hn μ true (z := z) (by simp [hz]) f₀ hf₀ h₀ h_top
 
 /-- One plane for `rk V - rk W / 2 = -z - 1 < 0`, with `rk W = card n` even: for a Schwartz vector
 `v'` and integral `y`, at `u = 1` (the case `rk V = rk W` cannot occur here), the constant term
@@ -881,11 +946,16 @@ integral over the isotropic cone of `V'`, and `dualCone` is this integral on the
 Poisson's formula. Here `|γ| = C L♯(z + 1)` with `L♯(z) = |L^S(z, ν)| ∏_{w ∈ S} q_w ^ (z - 1/2)`
 (`lSharp`) for `ν = 𝔠.character` and `S = 𝔠.ramifiedPlaces`, and `C > 0` does not depend on `𝔠`. As
 Poisson's formula is applied before the integral is evaluated, only values of `L` at points `≥ 1`
-occur, and the functional equation of `L` is not needed. -/
-theorem exists_planeConstantTerm_eq_thetaLarge_dualCone (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
+occur, and the functional equation of `L` is not needed.
+Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone`. -/
+theorem planeConstantTerm_eq_thetaLarge_dualCone_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n)
-    (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = -(z + 1)) :
-    ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ, ∃ γ : ℂ,
+    (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = -(z + 1))
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    let C := planeConstantTermModulus A X c false z
+    0 < C ∧ ∀ 𝔠 : SplitTameChar E μ,
+      let γ := planeConstantTermFactor A X σ' σ 𝔠 c false z
       ‖γ‖ = C * lSharp 𝔠 (z + 1) ∧
       ∀ v' : PairFock E s' t', IsSchwartzVector v' → ∀ y : Matrix b n (LocProd 𝔠.ramifiedPlaces),
         IsIntMatrix O y →
@@ -893,7 +963,7 @@ theorem exists_planeConstantTerm_eq_thetaLarge_dualCone (σ' : b ⊕ r' ≃ n') 
           planeConstantTerm 𝔠 V' A σ' v' y u g =
           γ * thetaLarge W V 𝔠 (dualCone A X μ (z + 1) v') (stdRowDatum σ 𝔠.semilocalChar y) g := by
   simpa only [dualCone] using
-    exists_planeConstantTerm_eq_thetaLarge A X σ' σ hn μ false (z := z) (by simp [hz])
+    planeConstantTerm_eq_thetaLarge_of_test A X σ' σ hn μ false (z := z) (by simp [hz]) f₀ hf₀ h₀ h_top
 
 end
 

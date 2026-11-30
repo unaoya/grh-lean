@@ -215,14 +215,6 @@ lemma New.lowerTriangularOrthonormalizer_spec {m : ℕ}
     have hG_eq : G = H.submatrix Fin.revPerm Fin.revPerm := by simp [H, ← Matrix.ext_iff]
     simp only [hG_eq, conjTranspose_submatrix, submatrix_mul_equiv, h_rev, submatrix_one_equiv]
 
-/-- Gram–Schmidt for a positive definite matrix `G`: there is a lower triangular matrix `Γ` whose
-columns are orthonormal for `G`.
-HANDOFF: use `New.lowerTriangularOrthonormalizer` and its `_spec`. -/
-lemma New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one {m : ℕ}
-    {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) :
-    ∃ Γ : Matrix (Fin m) (Fin m) ℂ, (∀ a b : Fin m, a < b → Γ a b = 0) ∧ Γᴴ * G * Γ = 1 := by
-  exact ⟨_, lowerTriangularOrthonormalizer_spec hG⟩
-
 end PosSemidefDet
 
 /-!

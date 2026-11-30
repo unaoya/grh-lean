@@ -51,7 +51,7 @@ Notions from other files:
 ## Relation to the literature
 
 The results on block sums belong to two steps: the bound for the second moment of the Poincaré
-series (`New.Spanning.Unfolding.Moments`, which lists related work) and the bound for degenerate
+series (`New.Spanning.SecondMoment.Moments`, which lists related work) and the bound for degenerate
 terms and pairs with different links (`New.Spanning.RemainingTerms.Sum`).
 -/
 
@@ -888,11 +888,14 @@ lemma amplitudeSum_besselU_mul (hT : S.IsStable T) {u u' : S.latticeStabilizer}
       ((S.unipotentChar u)⁻¹ * S.unipotentChar u') • S.amplitudeSum side T c s c' := by
   -- Approximate `u`, `u'` modulo `S.principalLevel` by rational `x`, `x'` in `besselU` with the
   -- same character; they lie over `(c, ū, c)` and `(c', ū', c')`. Move the block by them.
-  obtain ⟨x, hx, ⟨k, hk⟩, hψ⟩ := exists_rat_approx_unipotentChar_eq c hu
-  obtain ⟨x', hx', ⟨k', hk'⟩, hψ'⟩ := exists_rat_approx_unipotentChar_eq c' hu'
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  let x := classUnipotentApprox basis c hu
+  let x' := classUnipotentApprox basis c' hu'
+  obtain ⟨hx, ⟨k, hk⟩, hψ⟩ := classUnipotentApprox_spec basis c hu
+  obtain ⟨hx', ⟨k', hk'⟩, hψ'⟩ := classUnipotentApprox_spec basis c' hu'
   -- `h_c⁻¹ x h_c` is `u` times an element of the kernel of the reduction, and likewise for `x'`.
-  have hx_over : x ∈ S.termsOver c (S.reduction u) c := ⟨u * k, by simp_all⟩
-  have hx'_over : x' ∈ S.termsOver c' (S.reduction u') c' := ⟨u' * k', by simp_all⟩
+  have hx_over : x ∈ S.termsOver c (S.reduction u) c := ⟨u * k, by simp_all [x]⟩
+  have hx'_over : x' ∈ S.termsOver c' (S.reduction u') c' := ⟨u' * k', by simp_all [x']⟩
   -- The kernel changes by the scalar `ψ(x)⁻¹ ψ(x')`, and so does the block.
   simpa [hψ, hψ'] using amplitudeSum_mul_mul_inv hT
     (mem_partialUnitriangularGroup_of_mem_besselU hx) hx_over

@@ -47,6 +47,24 @@ variable {E : Type} [Field E] [NumberField E] {a b n : Type} [Fintype a] [Decida
   [Fintype b] [DecidableEq b] [Fintype n] [DecidableEq n] {s : n → ℤˣ} {t : a → ℤˣ}
   {μ : NumberField.InfinitePlace E → ℤ}
 
+/-- Witt transport for a single signed column, using its Gram dual as the left inverse.
+Rewritten from `New.Exchange.exists_unitary_mulVec_eq_single`. -/
+noncomputable def New.Exchange.signedVectorTransport (s : n → ℤˣ) (x y : n → ℂ)
+    (h : (replicateCol Unit x)ᴴ * signMatrix s * replicateCol Unit x =
+      (replicateCol Unit y)ᴴ * signMatrix s * replicateCol Unit y) : U (signMatrix s) :=
+  wittTransportOrdered Fock.conjTranspose_signMatrix IsHermitianInvolution.isUnit Complex.I (by simp)
+    ((replicateCol Unit x)ᴴ * signMatrix s) ((replicateCol Unit y)ᴴ * signMatrix s) [()] h
+
+/-- If both columns have length one, the transport maps the first column to the second.
+Rewritten from `New.Exchange.exists_unitary_mulVec_eq_single`. -/
+lemma New.Exchange.signedVectorTransport_spec (s : n → ℤˣ) {x y : n → ℂ}
+    (hx : (replicateCol Unit x)ᴴ * signMatrix s * replicateCol Unit x = 1)
+    (hy : (replicateCol Unit y)ᴴ * signMatrix s * replicateCol Unit y = 1) :
+    (signedVectorTransport s x y (hx.trans hy.symm)).val.val * replicateCol Unit x =
+      replicateCol Unit y :=
+  wittTransportOrdered_mul Fock.conjTranspose_signMatrix IsHermitianInvolution.isUnit Complex.I
+    (by simp) hx hy [()] (by simp) (by simp) (hx.trans hy.symm)
+
 /-- Let `s` be a vector of signs and `U (signMatrix s)` the unitary group of the diagonal Hermitian
 form with entries `s` (`u.val.val` is the matrix of `u`). If the Gram matrix of the columns of `x`
 for this form is not of the form `-cᴴ * c` for any `c`, then some element of the group carries a
@@ -60,20 +78,34 @@ lemma New.Exchange.exists_unitary_mulVec_eq_single {i : n} (hs_pos : s i = 1) {x
   have h_not_nsd : ¬(-(xᴴ * signMatrix s * x)).PosSemidef := fun h_psd ↦ by
     obtain ⟨c, hc⟩ := nonneg_iff_eq_star_mul_self.mp h_psd.nonneg
     exact hx ⟨c, by simpa [neg_eq_iff_eq_neg, star_eq_conjTranspose] using hc.symm⟩
-  obtain ⟨v, -, hv⟩ := exists_mem_dotProduct_mulVec_eq_one h_herm ⊤ fun h_nonpos ↦ h_not_nsd <|
+  have h_some : ¬ ∀ v ∈ (⊤ : Submodule ℂ (b → ℂ)),
+      star v ⬝ᵥ (xᴴ * signMatrix s * x) *ᵥ v ≤ 0 := fun h_nonpos ↦ h_not_nsd <|
     .of_dotProduct_mulVec_nonneg h_herm.neg fun v ↦ by simpa [neg_mulVec] using h_nonpos v trivial
+  obtain ⟨v₀, hv₀, h_not_le⟩ := not_forall₂.1 h_some
+  have h_real : (star v₀ ⬝ᵥ (xᴴ * signMatrix s * x) *ᵥ v₀).im = 0 :=
+    h_herm.im_star_dotProduct_mulVec_self v₀
+  have h_pos : 0 < (star v₀ ⬝ᵥ (xᴴ * signMatrix s * x) *ᵥ v₀).re := by
+    exact lt_of_not_ge fun h_le ↦ h_not_le (Complex.le_def.2 ⟨h_le, by simp [h_real]⟩)
+  let v := normalizeHermitianVector (xᴴ * signMatrix s * x) v₀
+  have hv : star v ⬝ᵥ (xᴴ * signMatrix s * x) *ᵥ v = 1 :=
+    (normalizeHermitianVector_spec h_herm ⊤ hv₀ h_pos).2
   -- `x v` and the basis vector `i` both have length `1`, so Witt's theorem maps one to the other
   have x_length : star (x *ᵥ v) ⬝ᵥ signMatrix s *ᵥ x *ᵥ v = 1 := by
     rw [← hv, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec]
   have i_length : star (basisFun ℂ n i) ⬝ᵥ signMatrix s *ᵥ basisFun ℂ n i = 1 := by
     simp [signMatrix, hs_pos]
-  obtain ⟨u, hu⟩ : ∃ u : U (signMatrix s),
-      u.val.val * replicateCol Unit (x *ᵥ v) = replicateCol Unit (basisFun ℂ n i) := by
-    refine witt ⟨.I, by simp⟩ hs_herm IsHermitianInvolution.isUnit
-      (.of_ne_zero fun h ↦ by simp [h] at x_length) (.of_ne_zero ((basisFun ℂ n).ne_zero i)) ?_
+  have h_x : (replicateCol Unit (x *ᵥ v))ᴴ * signMatrix s * replicateCol Unit (x *ᵥ v) = 1 := by
     ext
     simp only [conjTranspose_replicateCol, ← replicateRow_vecMul,
-      replicateRow_mul_replicateCol_apply, ← dotProduct_mulVec, x_length, i_length]
+      replicateRow_mul_replicateCol_apply, ← dotProduct_mulVec, x_length, Matrix.one_apply, ite_true]
+  have h_i : (replicateCol Unit (basisFun ℂ n i))ᴴ * signMatrix s *
+      replicateCol Unit (basisFun ℂ n i) = 1 := by
+    ext
+    simp only [conjTranspose_replicateCol, ← replicateRow_vecMul,
+      replicateRow_mul_replicateCol_apply, ← dotProduct_mulVec, i_length, Matrix.one_apply, ite_true]
+  let u := signedVectorTransport s (x *ᵥ v) (basisFun ℂ n i) (h_x.trans h_i.symm)
+  have hu : u.val.val * replicateCol Unit (x *ᵥ v) = replicateCol Unit (basisFun ℂ n i) :=
+    signedVectorTransport_spec s h_x h_i
   exact ⟨u, v, by simpa [← replicateCol_mulVec] using hu⟩
 
 /-- Let `s` have `card b` more negative signs than `t`, and let the positive basis vector `i` be in
@@ -93,7 +125,15 @@ lemma New.Exchange.exists_unit_dotProduct_col_eq_zero {a b n : Type} [Fintype a]
   suffices h_ker : ∃ r ∈ f.ker, star r ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ r = 1 by
     simpa [f, funext_iff, dotProduct_comm (star _), and_assoc, vecMul] using h_ker
   -- otherwise `f` is injective, so onto by `h_negCount`; but `hv` ties two of its coordinates
-  refine exists_mem_dotProduct_mulVec_eq_one isHermitian_one f.ker fun h_nonpos ↦ ?_
+  suffices h_some : ¬ ∀ r ∈ f.ker, star r ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ r ≤ 0 by
+    obtain ⟨r₀, hr₀, h_not_le⟩ := not_forall₂.1 h_some
+    have h_herm : (1 : Matrix n n ℂ).IsHermitian := isHermitian_one
+    have h_real : (star r₀ ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ r₀).im = 0 :=
+      h_herm.im_star_dotProduct_mulVec_self r₀
+    have h_pos : 0 < (star r₀ ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ r₀).re := by
+      exact lt_of_not_ge fun h_le ↦ h_not_le (Complex.le_def.2 ⟨h_le, by simpa using h_real⟩)
+    exact ⟨normalizeHermitianVector 1 r₀, normalizeHermitianVector_spec isHermitian_one f.ker hr₀ h_pos⟩
+  intro h_nonpos
   have f_inj : Function.Injective f := (injective_iff_map_eq_zero f).2 fun r hr ↦ by
     simpa [(dotProduct_star_self_nonneg r).ge_iff_eq'] using h_nonpos r hr
   have h_rank : Module.finrank ℂ (n → ℂ) =
@@ -107,16 +147,16 @@ lemma New.Exchange.exists_unit_dotProduct_col_eq_zero {a b n : Type} [Fintype a]
   have h_coord : r i = r ᵥ* x ⬝ᵥ v := by simp [← dotProduct_mulVec, hv]
   simp [r_x, r_eq_one i (by simp [hs_pos])] at h_coord
 
-/-- Let `s` be a vector of signs and `U (signMatrix s)` the unitary group of the diagonal Hermitian
-form with entries `s`; its maximal compact subgroup `maxCompactU s` consists of its elements that
-are also unitary for the standard form. Let `r` be a unit vector supported on the negative signs,
-and `|η| = 1`. The rotation by `conj η` of the line of `star r` lies in `maxCompactU s`.
-Rewritten from `exists_mem_maxCompactU_eq_rotation` as an explicit rank-one perturbation. -/
+/-- The rank-one perturbation of the identity by `(conj η - 1) (star r) rᵀ`.
+For a unit vector `r` it multiplies the line of `star r` by `conj η` and fixes its standard
+Hermitian orthogonal complement.
+Rewritten from `exists_mem_maxCompactU_eq_rotation`. -/
 noncomputable def New.Exchange.lineRotationMatrix (r : n → ℂ) (η : ℂ) : Matrix n n ℂ :=
   1 + (conj η - 1) • vecMulVec (star r) r
 
-/-- The two form identities from `exists_mem_maxCompactU_eq_rotation`. -/
-lemma New.Exchange.lineRotationMatrix_forms {r : n → ℂ}
+/-- Rotation of a unit line in the negative block preserves both Hermitian forms, the signed
+form and the standard positive form. -/
+lemma New.Exchange.lineRotationMatrix_preserves_signed_and_standard_forms {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) :
     let A := lineRotationMatrix r η
@@ -141,13 +181,13 @@ lemma New.Exchange.lineRotationMatrix_forms {r : n → ℂ}
 noncomputable def New.Exchange.lineRotation {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) : U (signMatrix s) :=
-  U.of IsHermitianInvolution.isUnit (lineRotationMatrix r η) (lineRotationMatrix_forms r_supp r_unit hη).1
+  U.of IsHermitianInvolution.isUnit (lineRotationMatrix r η) (lineRotationMatrix_preserves_signed_and_standard_forms r_supp r_unit hη).1
 
 /-- Compactness of the rotation from `exists_mem_maxCompactU_eq_rotation`. -/
 lemma New.Exchange.lineRotation_mem {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) : lineRotation r_supp r_unit hη ∈ maxCompactU s :=
-  (lineRotationMatrix_forms r_supp r_unit hη).2
+  (lineRotationMatrix_preserves_signed_and_standard_forms r_supp r_unit hη).2
 
 open NumberField (InfinitePlace)
 

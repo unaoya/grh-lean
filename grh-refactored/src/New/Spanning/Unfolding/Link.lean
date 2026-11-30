@@ -1,6 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bruhat.BigCell
+public import New.Spanning.Bessel.FrameDiscriminant
 public import New.Spanning.Unfolding.Terms
 
 /-!
@@ -140,6 +141,46 @@ lemma NormOnePairOccursFrom.inv {j : ℕ} {γ : T.G} (h_occurs : NormOnePairOccu
   · rw [mulVec_smul, mulVec_smul, hyx]
   · simp [hx_lead, mul_comm, hc]
 
+/-- Match the coefficients from index `j` up, using the given shared vectors in decreasing order.
+Rewritten from `New.Filling.exists_frameImage_eq_of_pairOccursAt`. -/
+def Filling.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
+    (target : Fin (𝔰.ϱ + 1) → F)
+    (shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)) :
+    (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F) :=
+  Fin.reverseInduction (0, 0) (fun a current ↦
+    let t := target a - current.2 a
+    (current.1 + t • (shared a).1, current.2 + t • (shared a).2)) j
+
+lemma Filling.frameCoefficientPair_spec {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
+    (y : Fin (𝔰.ϱ + 1) → F)
+    {shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)}
+    (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val →
+      frameImage 1 *ᵥ (shared a).1 = frameImage γ.val.val *ᵥ (shared a).2 ∧
+      (shared a).2 a = 1 ∧ ∀ b > a, (shared a).2 b = 0) :
+    let p := Filling.frameCoefficientPair j y shared
+    (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → p.2 a = y a) ∧
+      frameImage 1 *ᵥ p.1 = frameImage γ.val.val *ᵥ p.2 := by
+  induction j using reverseInduction with
+  | last =>
+    dsimp only [Filling.frameCoefficientPair, Fin.reverseInduction_last]
+    exact ⟨fun a ha ↦ absurd a.is_lt (not_lt.2 ha), by simp⟩
+  | cast j ih =>
+    obtain ⟨hzy, hxz⟩ := ih fun a ha ↦ h_shared a (le_of_lt ha)
+    obtain ⟨hXY, hY_one, hY_above⟩ := h_shared j le_rfl
+    let p := Filling.frameCoefficientPair j.succ y shared
+    have h_step : Filling.frameCoefficientPair j.castSucc y shared =
+        (p.1 + (y j - p.2 j) • (shared j).1, p.2 + (y j - p.2 j) • (shared j).2) :=
+      Fin.reverseInduction_castSucc j
+    dsimp only
+    rw [h_step]
+    refine ⟨fun a ha ↦ ?_, ?_⟩
+    · obtain rfl | hlt : j = a ∨ j < a := eq_or_lt_of_le ha
+      · simp [hY_one]
+      · simp [hY_above a hlt, hzy a hlt, p]
+    · change frameImage 1 *ᵥ (p.1 + (y j - p.2 j) • (shared j).1) =
+        frameImage γ.val.val *ᵥ (p.2 + (y j - p.2 j) • (shared j).2)
+      simp only [mulVec_add, mulVec_smul, p, hxz, hXY]
+
 /-- Let `f = frameImage 1` be the frame `(e₁, …, e_ϱ, z)`, and let `frameImage γ` be its image
 `γ f`. Suppose `PairOccursAt γ c 1 a` holds for each index `a ≥ j`: some combination of `f` equals
 some combination of `γ f`, with no coefficients above `a` and with coefficients `c` and `1` at `a`.
@@ -149,23 +190,17 @@ lemma Filling.exists_frameImage_eq_of_pairOccursAt {γ : T.G} {j : Fin (𝔰.ϱ 
     (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → PairOccursAt γ c 1 a) (y : Fin (𝔰.ϱ + 1) → F) :
     ∃ x y' : Fin (𝔰.ϱ + 1) → F, (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → y' a = y a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y' := by
-  -- Descending induction on `j`: the coefficients `Y` of a vector shared at `j` are `1` at `j` and
-  -- `0` above, so a multiple of them corrects the entry at `j` and leaves the later ones alone.
-  induction j using reverseInduction with
-  | last => exact ⟨0, 0, fun a ha ↦ absurd a.is_lt (not_lt.2 ha), by simp⟩
-  | cast j ih =>
-    obtain ⟨x, z, hzy, hxz⟩ : ∃ x z : Fin (𝔰.ϱ + 1) → F,
-        (∀ a : Fin (𝔰.ϱ + 1), j.succ.val ≤ a.val → z a = y a) ∧
-        frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ z :=
-      ih fun a ha ↦ h_shared a (le_of_lt ha)
-    obtain ⟨X, Y, hXY, -, hY_one, h_above⟩ : ∃ X Y : Fin (𝔰.ϱ + 1) → F,
-        frameImage 1 *ᵥ X = frameImage γ.val.val *ᵥ Y ∧ X j = c ∧ Y j = 1 ∧
-          ∀ b > j, X b = 0 ∧ Y b = 0 := h_shared j le_rfl
-    refine ⟨x + (y - z) j • X, z + (y - z) j • Y, fun a ha ↦ ?_, ?_⟩
-    · obtain rfl | hlt : j = a ∨ j < a := eq_or_lt_of_le ha
-      · simp [hY_one]
-      · simp [h_above a hlt, hzy a hlt]
-    · simp [mulVec_add, mulVec_smul, hxz, hXY]
+  have h_family (a : Fin (𝔰.ϱ + 1)) :
+      ∃ p : (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F), j.val ≤ a.val →
+        frameImage 1 *ᵥ p.1 = frameImage γ.val.val *ᵥ p.2 ∧
+          p.2 a = 1 ∧ ∀ b > a, p.2 b = 0 := by
+    by_cases ha : j.val ≤ a.val
+    · obtain ⟨x, z, hxz, -, hz, h_above⟩ := h_shared a ha
+      exact ⟨(x, z), fun _ ↦ ⟨hxz, hz, fun b hb ↦ (h_above b hb).2⟩⟩
+    · exact ⟨(0, 0), fun h ↦ (ha h).elim⟩
+  choose shared hshared using h_family
+  let p := Filling.frameCoefficientPair j y shared
+  exact ⟨p.1, p.2, Filling.frameCoefficientPair_spec y hshared⟩
 
 /-- Let `γ` satisfy the norm-one pair condition from some `j ≤ ϱ + 1` (for some `c` of norm `1`, the
 flags of the frame `f = (e₁, …, e_ϱ, z)` and of `γ f` share a vector with leading coefficients `c`
@@ -236,17 +271,6 @@ lemma Filling.link_inv_mul_mul_of_mem_besselU {γ u u' : T.G} (hu : u ∈ bessel
         mulVec_apply_inr_of_mem_besselU hv ht, mulVec_apply_inr_of_mem_besselU hw hgt]
   exact le_antisymm (by simpa [mul_assoc] using h_le (g := u⁻¹ * γ * u') hu hu')
     (by simpa using h_le (g := γ) (inv_mem hu) (inv_mem hu'))
-
-/-- For `u` and `u'` in the unipotent group `besselU`, the quantity `New.frameDisc N`, that is
-`|D_{ϱ+1}|² - N² |D_ϱ|²` in the leading minors `D_l`, of the frame Gram matrix is the same for
-`u⁻¹ γ u'` as for `γ`. -/
-lemma Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU {F : Type} [CommRing F] [StarRing F]
-    {T : 𝔰.Form F} {γ u u' : T.G} (hu : u ∈ besselU) (hu' : u' ∈ besselU) (N : F) :
-    frameDisc N (T.frameGram (u⁻¹ * γ * u').val) = frameDisc N (T.frameGram γ) := by
-  -- The determinant is the last of the leading minors.
-  have h_det : det (T.frameGram (u⁻¹ * γ * u').val) = det (T.frameGram γ) :=
-    leadingMinor_frameGram_besselU_mul hu hu' ⊤
-  simp only [frameDisc, h_det, leadingMinor_frameGram_besselU_mul hu hu']
 
 /-- Let `D_l` be the leading minors of the frame Gram matrix `S.frameProducts γ`, the matrix of the
 products `h(f_b, γ f_l)` of the frame `f = (e₁, …, e_ϱ, z_N)` with its image under `γ`, so that

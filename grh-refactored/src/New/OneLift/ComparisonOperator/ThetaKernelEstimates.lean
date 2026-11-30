@@ -2,7 +2,7 @@ module
 
 public import Lib.DiscreteSeries.Holomorphic.ModelFunction
 public import Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
-public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.OneLift.ExchangeData
 
 /-!
 # Decay of Fock matrix coefficients, sparse theta sums and the isolation estimate
@@ -212,7 +212,10 @@ theorem firstMinimum_mul_le_hom [Nonempty n] [Nonempty n']
     grw [firstMinimum_le_one, firstMinimum_le_one]
     · simp [Nat.cast_inv_le_one, ← Nat.cast_mul]
     all_goals simp [firstMinimum_pos, le_of_lt]
-  choose Y Y_mem Y_short using S.exists_short_basis hN_mem
+  obtain ⟨Y, hY⟩ := exists_GL_col_mem_of_span _ (S.span_latticeBall_shortBasis hN_mem).ge
+  have Y_mem (j : n) : Y.val.col j ∈ S.baseLattice := (hY j).1
+  have Y_short (j : n) :
+      ‖S.archCoords (Y.val.col j)‖ ≤ shortBasisConst E n N / S.firstMinimum := (hY j).2
   -- `k`, the matrix of `z` in adelic coordinates, takes the coordinates of `y` to those of `z y`
   let k : Matrix n' n (𝔸 E) := vecToMatrix ((S.hom T).vecAtPoint z)
   have vec_eq (y : n → E) : T.vecAtPoint (vecToMatrix z *ᵥ y) = k *ᵥ S.vecAtPoint y := by

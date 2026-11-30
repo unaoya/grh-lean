@@ -2,7 +2,11 @@ module
 
 public import Lib.Adelic.Adeles.StrongApproximation
 
-/-! # Gram matrix of the finite part of an adelic frame -/
+/-!
+# The finite Gram matrix of an adelic frame
+
+The finite part of an adelic point carries the Hermitian form to the identity matrix.
+-/
 
 @[expose] public section
 

@@ -154,10 +154,12 @@ lemma apply_mem_hodgeFil_of_forall_formsOfType (hx : x ∈ L.fracSpan)
       (∀ t : L.Carrier, μ₂ (DiagTensor.mk 1 (L.ρ g t)) = toGp g • μ₁ (DiagTensor.mk 1 t)) ↔
         basisValues μ₂ ᵥ* hodgeUnit.val = toGp g • basisValues μ₁ ᵥ* hodgeUnit.val :=
     equivariant_iff_basisValues hodgeUnit.isUnit (h_inv g)
-  have h_extend (m : ι) : ∃ ν : L.Functional, ∀ t, ν (DiagTensor.mk 1 t) =
+  obtain ⟨r, hr⟩ := exists_functionalRetraction (p := p)
+  let ν (m : ι) : L.Functional := functionalFromRetraction r
+    ((finBasis ℤ_[p] (Rep.of (overZp L.ρ))).constr ℕ (hodgeUnit.inv m))
+  have hν (m : ι) (t : L.Carrier) : ν m (DiagTensor.mk 1 t) =
       (finBasis ℤ_[p] (Rep.of (overZp L.ρ))).constr ℕ (hodgeUnit.inv m) t :=
-    L.exists_functional_extend _
-  choose ν hν using h_extend
+    functionalFromRetraction_apply_one r hr _ _
   have h_row (m : ι) : basisValues (ν m) = hodgeUnit.inv m :=
     funext (by simp [basisValues, hν])
   let D (m : ι) : L.Functional →ₗ[BdR] BdR :=
@@ -280,15 +282,19 @@ lemma smul_mem_ainfLattice_of_frobE_smul_mem (hx : x ∈ L.withOrders i (stdOrde
     simp [ainfLattice_eq_span_basis, mem_span_range_iff_exists_fun, e, ι]
   obtain ⟨coord, h_coord⟩ := h_mem.1 (by rwa [smul_comm] at hr)
   -- `μ s` extends the s-th coordinate functional of the basis.
-  have h_extend (s : ι) : ∃ μ : L.Functional, ∀ t, μ (DiagTensor.mk 1 t) =
-      algebraMap ℤ_[p] BdR (e.coord s t) := L.exists_functional_extend (Algebra.linearMap _ _ ∘ₗ _)
-  choose μ hμ using h_extend
+  obtain ⟨retract, h_retract⟩ := exists_functionalRetraction (p := p)
+  let μ (s : ι) : L.Functional :=
+    functionalFromRetraction retract (Algebra.linearMap _ _ ∘ₗ e.coord s)
+  have hμ (s : ι) (t : L.Carrier) :
+      μ s (DiagTensor.mk 1 t) = algebraMap ℤ_[p] BdR (e.coord s t) :=
+    functionalFromRetraction_apply_one retract h_retract _ _
   have hx_frac : (φ ^ a)⁻¹ • x ∈ L.fracSpan :=
     smul_mem_fracSpan _ (kisinLocAinf_le_fracSpan (withOrders_le_kisinLocAinf hx))
   -- In a Hodge basis, a term of jump κ is a coefficient of order ≥ κ times a value of order ≥ -κ.
   have h_int (s : ι) : valueAt a (μ s) x ∈ hodgeFil 0 := by
-    refine apply_mem_hodgeFil_of_forall_formsOfType (i := i.stepBack a) hx_frac fun κ ν hν D hD _ ↦
-      ?_
+    change μ s ((φ ^ a)⁻¹ • x) ∈ hodgeFil 0
+    refine apply_mem_hodgeFil_of_forall_formsOfType (i := i.stepBack a) hx_frac
+      fun κ ν hν D hD _ ↦ ?_
     have h_coeff : D (μ s) ∈ hodgeFil (0 + κ) :=
       hD (μ s) 0 fun t ↦ by rw [hμ]; exact algebraMap_mem_hodgeFil_zero
     have h_val : ν ((φ ^ a)⁻¹ • x) ∈ hodgeFil (-κ) := valueAt_mem_of_hodgeFil_le _ hx hν
@@ -608,10 +614,12 @@ lemma exists_sub_sum_smul_mem_withOrders_raiseOrder (o : ℕ → ℤ → ℤ) {u
   obtain ⟨r, hr, ν, h_red⟩ := exists_span_formsOfType_mod_pred (L := L) (l.stepBack b) u
   have h_jump_le : ∀ v ∈ L.jumpSet (l.stepBack b), v ≤ u → hodgeFil (o b v) ≤ hodgeFil (o b u) := by
     grind [hodgeFil_anti.imp]
-  have h_lead (j : Fin N) (m : Fin r) :
-      ∃ t : BdRPlus, algebraMap BdRPlus BdR t * (tUnit ^ o b u).val = valueAt b (ν m).val (x j) :=
-    mem_hodgeFil.1 (valueAt_mem_of_hodgeFil_le _ (hx j) (ν m).property h_jump_le)
-  choose t ht using h_lead
+  have h_lead (j : Fin N) (m : Fin r) : valueAt b (ν m).val (x j) ∈ hodgeFil (o b u) :=
+    valueAt_mem_of_hodgeFil_le _ (hx j) (ν m).property h_jump_le
+  let t (j : Fin N) (m : Fin r) : BdRPlus := hodgeFilCoefficient (h_lead j m)
+  have ht (j : Fin N) (m : Fin r) :
+      algebraMap BdRPlus BdR (t j m) * (tUnit ^ o b u).val = valueAt b (ν m).val (x j) := by
+    simpa only [Algebra.smul_def] using hodgeFilCoefficient_smul (h_lead j m)
   obtain ⟨d, hd, s, A, (h_theta : ∀ j m, thetaBdR (t j m - ∑ i, A j i • t (s i) m) = 0)⟩ :=
     exists_thetaBdR_sub_sum_smul_eq_zero t
   refine ⟨d, hd.trans hr, s, fun j m ↦ φ ^ b • A j m, fun j ↦ ?_⟩
@@ -642,36 +650,85 @@ lemma exists_sub_sum_smul_mem_withOrders_raiseOrder (o : ℕ → ℤ → ℤ) {u
     sum_mem fun m _ ↦ smul_of_tower_mem _ (κ m) (h_gen m)
   exact (sub_mem_iff_left _ h_sum).1 h_rest
 
-/-- Let `WittFq k.f = W(𝔽_q)`, `q = p ^ k.f`, be the ring of constants of the chart `k`; it has rank
-`k.f` over `ℤ_p`. For `d ≤ n`, any `k.f * n + 1` vectors in `W(𝔽_q)^d` satisfy a `ℤ_p`-linear
-relation in which one coefficient is `1`. -/
-lemma exists_eq_one_and_sum_smul_eq_zero {d n : ℕ} (hd : d ≤ n)
+omit Γ in
+/-- A finite nonempty coefficient family has a coefficient of least valuation. -/
+lemma padicRelationPivot_exists {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) :
+    ∃ j, ∀ i, a j ∣ a i := by
+  simpa [addVal_le_iff_dvd] using Finite.exists_min (addVal ℤ_[p] ∘ a)
+
+open scoped Classical in
+/-- The first coefficient of least valuation in the supplied finite relation.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+noncomputable def padicRelationPivot {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) : Fin (m + 1) :=
+  Fin.find _ (padicRelationPivot_exists a)
+
+open scoped Classical in
+omit Γ in
+/-- The coefficient at the chosen pivot divides all the other coefficients. -/
+lemma padicRelationPivot_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) (j : Fin (m + 1)) :
+    a (padicRelationPivot a) ∣ a j :=
+  Fin.find_spec (padicRelationPivot_exists a) j
+
+/-- Divide a coefficient of a relation by its pivot in the p-adic field.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+noncomputable def normalizedPadicRelationCoefficient {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
+    (j : Fin (m + 1)) : ℤ_[p] :=
+  ⟨(a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]), by
+    obtain ⟨q, hq⟩ := padicRelationPivot_spec a j
+    have hq' := congrArg (fun x : ℤ_[p] ↦ (x : ℚ_[p])) hq
+    by_cases h_zero : (a (padicRelationPivot a) : ℚ_[p]) = 0
+    · simp [h_zero]
+    · change (a j : ℚ_[p]) = (a (padicRelationPivot a) : ℚ_[p]) * (q : ℚ_[p]) at hq'
+      rw [hq', mul_comm, mul_div_cancel_right₀ _ h_zero]
+      exact PadicInt.norm_le_one q⟩
+
+omit Γ in
+/-- Multiplying the normalized coefficient by the nonzero pivot restores the original value. -/
+lemma normalizedPadicRelationCoefficient_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
+    (ha : a (padicRelationPivot a) ≠ 0) (j : Fin (m + 1)) :
+    a j = a (padicRelationPivot a) * normalizedPadicRelationCoefficient a j := by
+  apply Subtype.ext
+  change (a j : ℚ_[p]) = (a (padicRelationPivot a) : ℚ_[p]) *
+    ((a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]))
+  rw [mul_div_cancel₀ _ (PadicInt.coe_ne_zero.2 ha)]
+
+/-- Too many vectors of Witt coordinates admit a nonzero p-adic relation.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
     (w : Fin (k.f * n + 1) → Fin d → WittFq k.f) :
-    ∃ (c : Fin (k.f * n + 1) → ℤ_[p]) (j₀ : Fin (k.f * n + 1)),
-      c j₀ = 1 ∧ ∀ m : Fin d, ∑ j : Fin (k.f * n + 1), c j • w j m = 0 := by
+    ∃ a : Fin (k.f * n + 1) → ℤ_[p], (∑ j, a j • w j) = 0 ∧ ∃ j, a j ≠ 0 := by
   have h_dep : ¬LinearIndependent ℤ_[p] w := fun h_indep ↦ by
     have h_card : k.f * n + 1 ≤ d * k.f := by
       simpa [finrank_wittFq, finrank_pi_fintype] using h_indep.fintype_card_le_finrank
     nlinarith
-  obtain ⟨a, h_rel, j₁, hj₁⟩ := Fintype.not_linearIndependent_iff.1 h_dep
-  -- divide the relation by its coefficient `a j₀` of least valuation
-  obtain ⟨j₀, h_dvd⟩ : ∃ j₀, ∀ j, ∃ c : ℤ_[p], a j = a j₀ * c := by
-    simpa [addVal_le_iff_dvd, dvd_def] using Finite.exists_min (addVal ℤ_[p] ∘ a)
-  choose c hc using h_dvd
-  have ha₀ : a j₀ ≠ 0 := fun h_zero ↦ hj₁ (by rw [hc j₁, h_zero, zero_mul])
-  refine ⟨c, j₀, by simpa [ha₀] using hc j₀, fun m ↦ ?_⟩
-  have h_smul : a j₀ • ∑ j, c j • w j m = 0 := by
-    simpa [smul_sum, ← mul_smul, ← hc] using congrFun h_rel m
+  exact Fintype.not_linearIndependent_iff.1 h_dep
+
+/-- Normalizing a nonzero relation makes its pivot coefficient one and preserves the relation.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+lemma normalizedPadicRelation_spec {m d : ℕ} (w : Fin (m + 1) → Fin d → WittFq k.f)
+    (a : Fin (m + 1) → ℤ_[p]) (h_rel : (∑ j, a j • w j) = 0) (ha : ∃ j, a j ≠ 0) :
+    let j₀ := padicRelationPivot a
+    let c := normalizedPadicRelationCoefficient a
+    c j₀ = 1 ∧ ∀ i : Fin d, ∑ j, c j • w j i = 0 := by
+  let j₀ := padicRelationPivot a
+  let c := normalizedPadicRelationCoefficient a
+  obtain ⟨j₁, hj₁⟩ := ha
+  have ha₀ : a j₀ ≠ 0 := fun h_zero ↦ hj₁ (by
+    obtain ⟨q, hq⟩ := padicRelationPivot_spec a j₁
+    change a j₁ = a j₀ * q at hq
+    rw [hq, h_zero, zero_mul])
+  have hc (j) : a j = a j₀ * c j := normalizedPadicRelationCoefficient_spec a ha₀ j
+  refine ⟨by simpa [ha₀] using hc j₀, fun i ↦ ?_⟩
+  have h_smul : a j₀ • ∑ j, c j • w j i = 0 := by
+    simpa [smul_sum, ← mul_smul, ← hc] using congrFun h_rel i
   simpa [ha₀] using h_smul
 
-/-- If the Kummer chart `k` is unramified (`h_unram`), every `r` in `k.S` is congruent modulo `k.E`
-to a constant: there are `w` in `WittFq k.f` and `y` in `k.S` with `r - w • 1 = k.E * y`. -/
-lemma exists_sub_smul_one_eq_E_mul (h_unram : k.IsUnramified) (r : k.S) :
-    ∃ (w : WittFq k.f) (y : k.S), r - w • 1 = k.E * y := by
+/-- Division by `k.E` in an unramified chart has constant remainder.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_sub_smul_one_eq_E_mul`. -/
+lemma sub_constWeierstrassRemainder_eq_E_mul (h_unram : k.IsUnramified) (r : k.S) :
+    r - (k.weierstrassRemainder 0 r).coeff 0 • 1 = k.E * k.weierstrassQuotient 0 r := by
   obtain ⟨-, h_e, -⟩ := h_unram
-  obtain ⟨w, y, hy⟩ : ∃ w : Fin 1 → WittFq k.f, k.frobE 0 ∣ r - ∑ i, w i • k.z ^ i.val :=
-    k.exists_dvd_sub_sum_z_pow 0 (by simp [h_e]) r
-  exact ⟨w 0, y, by simpa [Chart.frobE] using hy⟩
+  simpa [Chart.frobE] using k.sub_sum_weierstrassRemainder 0 (N := 1) (by simp [h_e]) r
 
 /-- Let `L` be a lattice over an unramified Kummer chart `k` with constants `W(𝔽_q)`, `q = p ^ k.f`.
 Let `i = l.stepBack b` have at most `n` Hodge–Tate jumps equal to `u`, counted with multiplicity,
@@ -700,12 +757,20 @@ lemma exists_sum_smul_mem_locKisinPart_sup (o : ℕ → ℤ → ℤ) (h_unram : 
         L.withOrders l (raiseOrder o b u))⟩ :=
     exists_sub_sum_smul_mem_withOrders_raiseOrder o h_lt_lower (fun j ↦ x j) hx
   -- division of the coefficients by `E`, with remainders `w j m`
-  have h_rem (j : Fin (k.f * n + 1)) (m : Fin d) :
-      ∃ (w : WittFq k.f) (y : k.S), k.coord₀ (A j m) - w • 1 = k.E * y :=
-    exists_sub_smul_one_eq_E_mul h_unram (k.coord₀ (A j m))
-  choose w y hw using h_rem
-  obtain ⟨c, j₀, hc_one, (hc_rel : ∀ m : Fin d, ∑ j, c j • w j m = 0)⟩ :=
-    exists_eq_one_and_sum_smul_eq_zero (hd.trans hn) w
+  let w (j : Fin (k.f * n + 1)) (m : Fin d) :=
+    (k.weierstrassRemainder 0 (k.coord₀ (A j m))).coeff 0
+  let y (j : Fin (k.f * n + 1)) (m : Fin d) :=
+    k.weierstrassQuotient 0 (k.coord₀ (A j m))
+  have hw (j : Fin (k.f * n + 1)) (m : Fin d) :
+      k.coord₀ (A j m) - w j m • 1 = k.E * y j m :=
+    sub_constWeierstrassRemainder_eq_E_mul h_unram (k.coord₀ (A j m))
+  clear_value w
+  clear_value y
+  obtain ⟨a, h_rel, ha⟩ := exists_padicRelation (hd.trans hn) w
+  let c := normalizedPadicRelationCoefficient a
+  let j₀ := padicRelationPivot a
+  obtain ⟨hc_one, hc_rel⟩ : c j₀ = 1 ∧ ∀ m : Fin d, ∑ j, c j • w j m = 0 :=
+    normalizedPadicRelation_spec w a h_rel ha
   refine ⟨c, j₀, hc_one, ?_⟩
   have h_comb (a : Fin d → Ainf) : ∑ m, a m • (x (s m) : L.Ambient) ∈ L.withOrders l o :=
     sum_smul_mem _ a fun m _ ↦ hx (s m)

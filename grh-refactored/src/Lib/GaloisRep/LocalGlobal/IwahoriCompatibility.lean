@@ -1,6 +1,8 @@
 module
 
 public import Lib.GaloisRep.BaseChange.IwahoriEigenforms
+public import Lib.Adelic.Hecke.IntegralLatticeFunctions
+public import Lib.General.Algebra.PositiveDegreeDescent
 public import Lib.GaloisRep.Main.AllRanks
 public import Lib.LocalGL.Iwahori.SortedExponents
 public import Lib.LocalGL.Iwahori.SphericalExponents

@@ -15,9 +15,9 @@ character `ψ` (no multiple `ψ (r * ·)` with `r ≠ 0` is trivial).
   a nonzero linear form on vectors or on matrices is `0`.
 * `New.Exchange.matrixFourier`, `New.Exchange.matrixFourier_matrixFourier`: the transform
   `ρ ↦ ∑ v, f v * ψ (tr (ρ v))`, not normalised, and its inversion formula.
-* `New.exists_sum_smul_addChar_trace_eq`: every function on matrices is a linear combination of
+* `New.sum_smul_addChar_trace_eq`: every function on matrices is a linear combination of
   the characters `y ↦ ψ (tr (y u))`.
-* `New.Exchange.exists_matrixFourier_eq_mul_inv_det`: the transform of a function with
+* `New.Exchange.matrixGaussConstant_spec`: the transform of a function with
   `S (g d) = χ (det g) S d`, for a multiplicative character `χ` (zero off the units) that is
   primitive, `New.Exchange.IsPrimitiveMulChar`, and the modulus of the Gauss sum of `χ ∘ det`.
 
@@ -192,15 +192,6 @@ lemma sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ
   simpa [matrixFourierCoefficients, Exchange.matrixFourier, card_ne_zero] using
     Exchange.matrixFourier_matrixFourier hψ (fun t ↦ f (-t) / card (Matrix a N R)) y
 
-/-- For a primitive additive character ψ of a finite commutative ring R, every complex function
-f on N × a matrices over R is a linear combination of the characters y ↦ ψ(tr(yu)), for u
-ranging over the a × N matrices.
-HANDOFF: use `matrixFourierCoefficients` and `sum_smul_addChar_trace_eq`. -/
-lemma exists_sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ) :
-    ∃ c : Matrix a N R → ℂ,
-      ∑ u : Matrix a N R, c u • (fun y : Matrix N a R ↦ ψ (y * u).trace) = f := by
-  exact ⟨_, sum_smul_addChar_trace_eq hψ f⟩
-
 /-- The first step towards the matrix Gauss sums. Let `R` be a finite commutative ring and `χ` a
 primitive multiplicative character of `R` (`IsPrimitiveMulChar`: for no nonzero `a` is `χ` trivial
 on the units congruent to `1` modulo `a`). Let `S` be a function on square matrices over `R` with
@@ -303,23 +294,5 @@ lemma Exchange.matrixGaussConstant_spec (hψ : ψ.IsPrimitive)
   have h_one : matrixFourier ψ S 1 = γ * S 1 :=
     mul_left_cancel₀ h_ne (by rw [h_inversion, ← mul_assoc, h_conj_mul, mul_comm])
   rw [h_formula y, h_one, mul_left_comm, mul_assoc]
-
-/-- Gauss sums of square matrices over a finite ring `R`. Let `ψ` be primitive and `χ` primitive in
-the sense of `New.Exchange.IsPrimitiveMulChar`, and let `n` be the cardinality of `a`. There is a
-number `γ` with `|γ|² = #R ^ (n²)` such that every function `S` on `n × n` matrices with
-`S (g u) = χ (det g) S u` for all invertible `g` has the Fourier transform `y ↦ γ χ⁻¹(det y) S 1`,
-which is zero where `y` is not invertible.
-
-The value of `|γ|²` comes from Fourier inversion
-(`New.Exchange.star_matrixFourier_det_mul`), applied to `χ ∘ det`.
-HANDOFF: use `Exchange.matrixGaussConstant` and `Exchange.matrixGaussConstant_spec`. -/
-lemma Exchange.exists_matrixFourier_eq_mul_inv_det (hψ : ψ.IsPrimitive)
-    (hχ : IsPrimitiveMulChar χ) :
-    ∃ γ : ℂ,
-      ‖γ‖ ^ 2 = (Fintype.card R : ℝ) ^ Fintype.card a ^ 2 ∧
-      ∀ S : Matrix a a R → ℂ,
-        (∀ (g : GL a R) (u : Matrix a a R), S (g.val * u) = χ g.val.det * S u) →
-        ∀ y : Matrix a a R, matrixFourier ψ S y = γ * χ⁻¹ y.det * S 1 := by
-  exact ⟨_, Exchange.matrixGaussConstant_spec hψ hχ⟩
 
 end New

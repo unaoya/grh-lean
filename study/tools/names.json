@@ -115,7 +115,7 @@
  },
  "nf": {
   "label": "⓪ 正規形（多変数）",
-  "name": "New.Parameters.exists_hasNormalForm",
+  "name": "New.Parameters.hasNormalForm_atRoot",
   "group": "jet の評価"
  },
  "conj": {
@@ -299,21 +299,21 @@
   },
   "note": "置き換えの候補：New.Parameters.finHeisenbergOp_rho_eq_smul、New.Parameters.heisenbergTranslationPhase"
  },
- "exists_hasNormalForm_jetSeries": {
+ "hasNormalForm_jetSeries_atRoot": {
   "label": "",
-  "name": "New.Parameters.exists_hasNormalForm_jetSeries"
+  "name": "New.Parameters.hasNormalForm_jetSeries_atRoot"
  },
- "exists_intVacuum_eq_sum_of_isThetaFunction": {
+ "exists_intVacuum_eq_sum_of_fourierRepresentatives": {
   "label": "",
-  "name": "New.Parameters.exists_intVacuum_eq_sum_of_isThetaFunction"
+  "name": "New.Parameters.exists_intVacuum_eq_sum_of_fourierRepresentatives"
  },
  "exists_isResolutionProduct_of_isTightFrame": {
   "label": "",
   "name": "New.Parameters.exists_isResolutionProduct_of_isTightFrame"
  },
- "exists_rho_finiteImage_eq_and_coprime_mul_mem": {
+ "exists_rho_finiteImage_eq_and_mem_integralAfter": {
   "label": "",
-  "name": "New.Parameters.exists_rho_finiteImage_eq_and_coprime_mul_mem"
+  "name": "New.Parameters.exists_rho_finiteImage_eq_and_mem_integralAfter"
  },
  "finiteImage_resolutionVectors_mem": {
   "label": "",

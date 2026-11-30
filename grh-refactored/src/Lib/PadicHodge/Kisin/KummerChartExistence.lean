@@ -204,6 +204,21 @@ attribute [local instance low] Fintype.ofFinite
 
 variable {p : outParam ℕ} [ThePrime p] (Γ : outParam (GroupOverGp p))
 
+/-- Read the algebraic value of a component of the untilt tower using the inverse of
+the embedding on its range. Rewritten from `New.Lift.exists_smul_teichmuller_eq`. -/
+noncomputable def algebraicUntiltRoot (y : OFlat) (n : ℕ)
+    (h : (untiltRoot n y).val ∈ Set.range (algebraMap (PadicAlgCl p) ℂ_[p])) : PadicAlgCl p :=
+  (Equiv.ofInjective (algebraMap (PadicAlgCl p) ℂ_[p])
+    (algebraMap (PadicAlgCl p) ℂ_[p]).injective).symm ⟨(untiltRoot n y).val, h⟩
+
+/-- The algebraic component maps back to the original component of the tower.
+Rewritten from `New.Lift.exists_smul_teichmuller_eq`. -/
+lemma algebraicUntiltRoot_coe (y : OFlat) (n : ℕ)
+    (h : (untiltRoot n y).val ∈ Set.range (algebraMap (PadicAlgCl p) ℂ_[p])) :
+    (algebraicUntiltRoot y n h : ℂ_[p]) = (untiltRoot n y).val := by
+  rw [coe_eq]
+  exact Equiv.apply_ofInjective_symm (algebraMap (PadicAlgCl p) ℂ_[p]).injective ⟨_, h⟩
+
 /-- Let C be a closed subgroup of G_p that is transitive on the n-th roots of π ∈ Q̄_p for every
 n > 0 (`h_transitive`). Let u, v ∈ O^♭ and e > 0 be such that the untilt u^♯ of u satisfies
 (u^♯)^e = π and the untilt of v has the same e-th power. Then some g in C sends the Teichmüller
@@ -226,23 +241,33 @@ lemma exists_smul_teichmuller_eq (C : Subgroup (Gp p)) [hC : IsClosed (C : Set (
     simpa [← coe_eq, sub_eq_zero] using IsAbsIntegrallyClosed.exists_root_map_eq
       (f := algebraMap ..)
       (Polynomial.monic_X_pow_sub_C π (ne (p ^ n * e))) h_root_eval
-  -- `b y n` is the `n`-th component of `y`, as an element of `ℚ̄_p`.
-  choose! b hb_pow hb using h_alg
-  let X (n : ℕ) : Set (Gp p) := C.carrier ∩ {g | ↑(g • b u n) = (v.untiltRoot n).val}
+  let b (y : OFlat) (hy : y.untilt ^ e = u.untilt ^ e) (n : ℕ) : PadicAlgCl p :=
+    algebraicUntiltRoot y n (by
+      obtain ⟨x, _, hx⟩ := h_alg y hy n
+      exact ⟨x, by simpa only [coe_eq] using hx⟩)
+  have hb (y : OFlat) (hy : y.untilt ^ e = u.untilt ^ e) (n : ℕ) :
+      (b y hy n : ℂ_[p]) = (untiltRoot n y).val := algebraicUntiltRoot_coe y n _
+  have hb_pow (y : OFlat) (hy : y.untilt ^ e = u.untilt ^ e) (n : ℕ) :
+      b y hy n ^ (p ^ n * e) = π := by
+    obtain ⟨x, hx_pow, hx⟩ := h_alg y hy n
+    have heq : b y hy n = x :=
+      (algebraMap (PadicAlgCl p) ℂ_[p]).injective (by simpa only [← coe_eq] using (hb y hy n).trans hx.symm)
+    exact (congrArg (· ^ (p ^ n * e)) heq).trans hx_pow
+  let X (n : ℕ) : Set (Gp p) := C.carrier ∩ {g | ↑(g • b u rfl n) = (v.untiltRoot n).val}
   have hX_closed (n : ℕ) : IsClosed (X n) :=
-    hC.inter (isClosed_setOf_smul (b u n) fun x ↦ ↑x = (v.untiltRoot n).val)
+    hC.inter (isClosed_setOf_smul (b u rfl n) fun x ↦ ↑x = (v.untiltRoot n).val)
   -- the `n`-th component is the `p`-th power of the next one
   have hX_anti (n : ℕ) : X (n + 1) ⊆ X n := by
     refine Set.inter_subset_inter_right _ fun g h_next ↦ ?_
-    have h_eq : ((g • b u (n + 1) : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot (n + 1)).val := h_next
+    have h_eq : ((g • b u rfl (n + 1) : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot (n + 1)).val := h_next
     -- `↓`: with the plain lemma simp unfolds one Frobenius too many on each side
     simpa [← smul_coe_Cp, hb, untiltRoot, ↓Function.iterate_succ',
       ← untilt_iterate_frobeniusEquiv_symm_pow (_^[n] _) 1] using congrArg (· ^ p) h_eq
   have hX_ne (n : ℕ) : (X n).Nonempty := by
-    have h_pow_eq : b v n ^ (p ^ n * e) = b u n ^ (p ^ n * e) := by simp [hb_pow, hv]
-    obtain ⟨g, hg_C, hg_smul⟩ : ∃ g ∈ C, g • b u n = b v n :=
+    have h_pow_eq : b v hv n ^ (p ^ n * e) = b u rfl n ^ (p ^ n * e) := by simp [hb_pow]
+    obtain ⟨g, hg_C, hg_smul⟩ : ∃ g ∈ C, g • b u rfl n = b v hv n :=
       h_transitive (pos _) (hb_pow u rfl n) h_pow_eq
-    have hg_root : ((g • b u n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := by
+    have hg_root : ((g • b u rfl n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := by
       rw [hg_smul, hb v hv n]
     exact ⟨g, hg_C, hg_root⟩
   have h_inter : (⋂ n, X n).Nonempty :=
@@ -254,7 +279,7 @@ lemma exists_smul_teichmuller_eq (C : Subgroup (Gp p)) [hC : IsClosed (C : Set (
   -- the `n`-th coefficient is the class of the `n`-th component modulo `p`
   -- `erw`: `OFlat` is the perfection of `O_C / p` only up to unfolding
   erw [map_pow, pow_one, ← coeff_tiltMap _ (mk_untiltRoot ..), ← mk_untiltRoot]
-  have hg_n : ((g • b u n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := (hg n).right
+  have hg_n : ((g • b u rfl n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := (hg n).right
   have h_root_eq : g • untiltRoot n u = untiltRoot n v :=
     Subtype.ext (by simpa [← hb, smul_coe_Cp] using hg_n)
   exact congrArg _ h_root_eq
@@ -364,8 +389,18 @@ lemma exists_kummerChart (Γ : Type) [Group Γ] [𝒥 : OverGp Γ p] :
   -- `toGp.range`. `K` is local (`L`), with `e * f` the index, residue field of order `p ^ f`, order
   -- function `e` times that of `ℚ_[p]`, and `e = 1` if `toGp.range` contains inertia.
   -- These facts come from the fields of `IsLocalExtension`.
-  obtain ⟨L, ⟨e, f, ⟨h_index, h_card, h_ord⟩, h_unram⟩, -⟩ :=
+  have h_ext :=
     IsLocalGalois.of_finite (k := ℚ_[p]) (A := intQpBar p) ⟨𝒥.toGp.range, 𝒥.isOpen_range.out⟩
+  have L := h_ext.isLocalGalois
+  let e := localRamificationIndex ℚ_[p] (localFieldOf Γ) (intQpBar p) 𝒥.toGp.range.index
+  let f := localResidueDegree ℚ_[p] (localFieldOf Γ) (intQpBar p)
+  have h_data : IsRamificationData ℚ_[p] (intQpBar p) (localFieldOf Γ) 𝒥.toGp.range.index e f :=
+    h_ext.ramificationData.1
+  have h_unram : inertiaGroup (Gp p) (intQpBar p) ≤ 𝒥.toGp.range → e = 1 :=
+    h_ext.ramificationData.2
+  clear_value e
+  clear_value f
+  obtain ⟨h_index, h_card, h_ord⟩ := h_data
   rw [residueCard_padic] at h_card
   -- a finite field has more than `p ^ 0 = 1` element
   have h_f_ne : f ≠ 0 := fun hf ↦ by simpa [hf, h_card] using L.finite_residue.one_lt_card

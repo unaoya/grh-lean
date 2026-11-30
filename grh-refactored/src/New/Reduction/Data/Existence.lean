@@ -1,6 +1,6 @@
 module
 
-public import Lib.Analytic.Primes
+public import Lib.Analytic.PrimeNumberTheorem.Primes
 public import New.Reduction.Data.AdmissibleData
 
 /-!
@@ -444,6 +444,102 @@ lemma firstPrimeInLogWindow_spec {m : ℕ} {L U : ℝ}
     rw [h_first]
     exact of_decide_eq_true h_result
 
+/-- The coordinates in the basis `1, β` of the imaginary quadratic integers. -/
+private lemma exists_intCoordinates_betaK (d : ℕ) [PrimeSevenModEight d] (x : 𝓞 (QuadField d)) :
+    ∃ a b : ℤ, x = (a : 𝓞 (QuadField d)) + b * betaK d := by
+  have hx : x ∈ Algebra.adjoin ℤ ({betaK d} : Set (𝓞 (QuadField d))) := by
+    rw [(different_eq_span_and_adjoin_betaK (d := d)).2]
+    trivial
+  have h_sq : betaK d ^ 2 = betaK d - (((d + 1) / 4 : ℕ) : 𝓞 (QuadField d)) := by
+    linear_combination -betaK_mul_one_sub d
+  refine Algebra.adjoin_induction (p := fun x _ ↦ ∃ a b : ℤ, x = a + b * betaK d)
+    ?_ ?_ ?_ ?_ hx
+  · intro x hx
+    rw [Set.mem_singleton_iff] at hx
+    exact ⟨0, 1, by simpa using hx⟩
+  · intro a
+    exact ⟨a, 0, by simp⟩
+  · rintro _ _ _ _ ⟨a, b, rfl⟩ ⟨c, e, rfl⟩
+    exact ⟨a + c, b + e, by push_cast; ring⟩
+  · rintro _ _ _ _ ⟨a, b, rfl⟩ ⟨c, e, rfl⟩
+    refine ⟨a * c - b * e * ((d + 1) / 4 : ℕ), a * e + b * c + b * e, ?_⟩
+    simp only [Int.cast_sub, Int.cast_mul, Int.cast_add, Int.cast_natCast]
+    linear_combination ((b : 𝓞 (QuadField d)) * e) * h_sq
+
+/-- The norm of `a + b β` with `β + β̄ = 1`. -/
+def betaKNorm (d : ℕ) (a b : ℤ) : ℤ :=
+  a ^ 2 + a * b + ((d + 1) / 4 : ℕ) * b ^ 2
+
+private lemma betaKNorm_spec (d : ℕ) [PrimeSevenModEight d] (a b : ℤ) :
+    ((a : 𝓞 (QuadField d)) + b * betaK d) * star ((a : 𝓞 (QuadField d)) + b * betaK d) =
+      (betaKNorm d a b : 𝓞 (QuadField d)) := by
+  simp only [star_add, star_mul', star_intCast, star_betaK, betaKNorm, Int.cast_add, Int.cast_pow,
+    Int.cast_mul, Int.cast_natCast]
+  linear_combination ((b : 𝓞 (QuadField d)) ^ 2) * betaK_mul_one_sub d
+
+/-- Candidate coordinates in increasing order, with an integral bound on either coordinate.
+Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+def primePairNormCandidates (N : ℕ) : List (ℤ × ℤ) :=
+  let B := 2 * N + 1
+  let coords := (List.range (2 * B + 1)).map (fun j : ℕ ↦ (j : ℤ) - B)
+  coords.flatMap fun a ↦ coords.map fun b ↦ (a, b)
+
+/-- Read the first integral solution to the binary quadratic norm equation.
+Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+noncomputable def primePairNormElement (d : ℕ) [PrimeSevenModEight d] (N : ℕ) : 𝓞 (QuadField d) :=
+  let ab := ((primePairNormCandidates N).find? fun ab ↦ betaKNorm d ab.1 ab.2 == (N : ℤ)).getD (0, 0)
+  (ab.1 : 𝓞 (QuadField d)) + ab.2 * betaK d
+
+/-- Any solution of the norm equation guarantees that the bounded search succeeds.
+Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+lemma primePairNormElement_spec (d : ℕ) [PrimeSevenModEight d] {N : ℕ}
+    (h : ∃ α : 𝓞 (QuadField d), α * star α = N) :
+    primePairNormElement d N * star (primePairNormElement d N) = N := by
+  obtain ⟨α, hα⟩ := h
+  obtain ⟨a, b, rfl⟩ := exists_intCoordinates_betaK d α
+  have h_norm : betaKNorm d a b = (N : ℤ) := by
+    rw [betaKNorm_spec] at hα
+    exact_mod_cast hα
+  have hd : d % 8 = 7 := PrimeSevenModEight.mod_eight
+  have hc : (1 : ℤ) ≤ ((d + 1) / 4 : ℕ) := by omega
+  have hab : a ^ 2 + b ^ 2 ≤ 2 * (N : ℤ) := by
+    have h_nonneg := mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg b)
+    unfold betaKNorm at h_norm
+    nlinarith [sq_nonneg (a + b)]
+  let B := 2 * N + 1
+  have h_coord (z : ℤ) (hz : z ^ 2 ≤ 2 * (N : ℤ)) :
+      z ∈ (List.range (2 * B + 1)).map (fun j : ℕ ↦ (j : ℤ) - B) := by
+    have hB : (B : ℤ) = 2 * N + 1 := by simp [B]
+    have hlo : -(B : ℤ) ≤ z := by
+      by_contra! hlt
+      nlinarith [mul_nonneg (show 0 ≤ -z - 1 by omega) (show 0 ≤ -z by omega)]
+    have hhi : z ≤ B := by
+      by_contra! hlt
+      nlinarith [mul_nonneg (show 0 ≤ z - 1 by omega) (show 0 ≤ z by omega)]
+    let j := (z + B).toNat
+    have hj : (j : ℤ) = z + B := Int.toNat_of_nonneg (by omega)
+    have hj_lt : j < 2 * B + 1 := by omega
+    have hj_sub : (j : ℤ) - B = z := by omega
+    rw [← hj_sub]
+    exact List.mem_map_of_mem (f := fun j : ℕ ↦ (j : ℤ) - B) (List.mem_range.mpr hj_lt)
+  have h_mem : (a, b) ∈ primePairNormCandidates N :=
+    List.mem_flatMap.mpr ⟨a, h_coord a (by nlinarith [sq_nonneg b]), List.mem_map.mpr
+      ⟨b, h_coord b (by nlinarith [sq_nonneg a]), rfl⟩⟩
+  let test (ab : ℤ × ℤ) := betaKNorm d ab.1 ab.2 == (N : ℤ)
+  cases h_find : (primePairNormCandidates N).find? test with
+  | none =>
+    exact False.elim ((List.find?_eq_none.mp h_find _ h_mem) (by simp [test, h_norm]))
+  | some ab =>
+    have h_result : betaKNorm d ab.1 ab.2 = (N : ℤ) := by
+      simpa [test] using List.find?_some h_find
+    have h_eq : primePairNormElement d N = (ab.1 : 𝓞 (QuadField d)) + ab.2 * betaK d := by
+      unfold primePairNormElement
+      change (((primePairNormCandidates N).find? test).getD (0, 0)).1 +
+        (((primePairNormCandidates N).find? test).getD (0, 0)).2 * betaK d = _
+      rw [h_find]
+      rfl
+    rw [h_eq, betaKNorm_spec, h_result, Int.cast_natCast]
+
 /-- The primes `p₀`, `p₁`. Let `0 < W` and `(2 h + 2) W ≤ L`, with `h` the class number of `K`.
 If each window `[U, U + W]` with `10 L ≤ U ≤ 11 L` holds the logarithm of a prime `≡ 1` modulo
 `q₂² = P.q₂ s ^ 2`, there are two distinct such primes `p₀`, `p₁` in `[b ^ 10, b ^ 11]`,
@@ -485,7 +581,7 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
   -- each `p i` is `≡ 1` mod `q₁ d`, so it splits in `K` as `I i * J i`
   have h_place (i : Fin (classNumber P.K + 1)) :
       ∃ I : FinPlace P.K, (p i : 𝓞 P.K) ∈ I.asIdeal := by
-    letI : Fact (p i).Prime := ⟨hp i⟩
+    let : Fact (p i).Prime := ⟨hp i⟩
     exact FinPlace.exists_natCast_mem P.K (p i)
   choose I hI using h_place
   let J (i : Fin (classNumber P.K + 1)) : FinPlace P.K :=
@@ -493,7 +589,7 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
     cofactorPlace (I i) (hI i)
   have h_split (i : Fin (classNumber P.K + 1)) :
       (I i).q = p i ∧ (J i).q = p i ∧ Ideal.span {↑(p i)} = (I i).asIdeal * (J i).asIdeal := by
-    letI : Fact (p i).Prime := ⟨hp i⟩
+    let : Fact (p i).Prime := ⟨hp i⟩
     have hI_norm : (I i).q = p i := by
       simp [q_eq_iff_chiK_ne_neg_one (I i) (hI i),
         P.chiK_eq_one_of_modEq_one ((h_mod i).of_dvd (P.q₁_mul_d_dvd_q₂.pow two_ne_zero))]
@@ -504,8 +600,11 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
   let ij := firstRepeatedPrimeClass I
   obtain ⟨hij, α, hα : (I ij.1).asIdeal * (J ij.2).asIdeal = .span {α}⟩ :=
     firstRepeatedPrimeClass_spec (I := I) (J := J) fun i ↦ ⟨p i, (h_split i).2.2.symm⟩
-  exact ⟨p ij.1, p ij.2, α, h_inj.ne hij, h_level ij.1, h_level ij.2,
-    by simp [← absNorm_span_eq_mul_star, ← hα, (h_split ij.1).1, (h_split ij.2).2.1]⟩
+  let N := p ij.1 * p ij.2
+  have h_norm : ∃ a : 𝓞 P.K, a * star a = N := ⟨α, by
+    simp [N, ← absNorm_span_eq_mul_star, ← hα, (h_split ij.1).1, (h_split ij.2).2.1]⟩
+  exact ⟨p ij.1, p ij.2, primePairNormElement P.d N, h_inj.ne hij,
+    h_level ij.1, h_level ij.2, by simpa [N] using primePairNormElement_spec P.d h_norm⟩
 
 /-- First coordinate of a two-square representation, in increasing order.
 Rewritten from `Parameters.exists_mul_star_eq_prime`. -/

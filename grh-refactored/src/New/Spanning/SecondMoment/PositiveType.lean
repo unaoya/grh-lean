@@ -25,7 +25,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.Unfolding.Moments` for related work.
+See `New.Spanning.SecondMoment.Moments` for related work.
 -/
 
 @[expose] public section

@@ -2,6 +2,7 @@ module
 
 public import Lib.General.Geometry.GeometricPoints
 public import Lib.General.Geometry.PointsOfProperSchemes
+public import Lib.Shimura.AbelianScheme.Basic
 
 /-!
 # Isogenies: factorisation of homomorphisms, finiteness and flatness

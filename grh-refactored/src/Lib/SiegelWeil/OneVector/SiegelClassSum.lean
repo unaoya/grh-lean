@@ -249,7 +249,10 @@ lemma New.exists_fundamentalDomain_real {E : Type} [Field E] [CMType E] [WeilDat
   -- `R + selfAdjointCodifferent E 1` is everything: with `c = stdLattice.traceOneAdele`, if
   -- `c z - a` is integral, then so is `z - (a + star a)`, because `c + star c = 1`.
   have h_span (z : selfAdjoint (𝔸f E)) : ∃ a : R, z - (ι a).2 ∈ selfAdjointCodifferent E 1 := by
-    obtain ⟨a, ha⟩ := exists_sub_mem_Ô (stdLattice.traceOneAdele * z.val)
+    let x := stdLattice.traceOneAdele * z.val
+    obtain ⟨b, hb⟩ := exists_finAdeleResidueNumerator x
+    let a := finAdeleResidueOfNumerator x b
+    have ha : stdLattice.traceOneAdele * z.val - (a : 𝔸f E) ∈ Ô E := hb
     refine ⟨Algebra.trace R E a, fun x hx ↦ ψf_eq_one_of_mem (mul_mem ?_ hx)⟩
     simpa [← add_mul, ← map_add, sub_add_sub_comm, ← trace_maximalRealSubfield_eq_add_star, ι_snd,
       R,
@@ -258,12 +261,13 @@ lemma New.exists_fundamentalDomain_real {E : Type} [Field E] [CMType E] [WeilDat
     (IsCMField.equivInfinitePlace E).trans (Equiv.subtypeUnivEquiv IsTotallyReal.isReal).symm
   let e := mixedEquivMaximalRealSubfield σ
   obtain ⟨he, h_re⟩ := mixedEquivMaximalRealSubfield_spec σ (by simp [σ, ← InfinitePlace.comap_mk, mk_Φ])
-  obtain ⟨Ω, hΩ, h_bdd, h_vol, h_unique⟩ :=
-    exists_fundDomain_prod ι (selfAdjointCodifferent E 1) J h_meet
-    h_span e he fun a ↦ (h_re a).trans (funext fun v ↦ (ι_fst a v).symm)
+  let Ω := fractionalProductDomain J e
+  obtain ⟨hΩ, h_bdd, h_vol, h_unique⟩ :=
+    fractionalProductDomain_spec ι (selfAdjointCodifferent E 1) J h_meet
+      h_span e he fun a ↦ (h_re a).trans (funext fun v ↦ (ι_fst a v).symm)
   refine ⟨Ω, hΩ, h_bdd, ?_, h_unique⟩
   -- The volume of `Ω` is `N(J) √|D_R| = |D_R|^{-1/2}`, and `|D_E| = D_R²`.
-  simp [h_vol, J, Int.norm_eq_abs, ← cast_abs, abs_discr_eq_discr_maximalRealSubfield_sq, field, R,
+  simp [Ω, h_vol, J, Int.norm_eq_abs, ← cast_abs, abs_discr_eq_discr_maximalRealSubfield_sq, field, R,
     sqrt_sq_eq_abs,
     coeIdeal_absNorm, absNorm_differentIdeal R, measureReal_def, discr_ne_zero]
 

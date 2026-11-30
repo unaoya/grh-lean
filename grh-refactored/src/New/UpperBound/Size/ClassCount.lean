@@ -1,6 +1,8 @@
 module
 
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import New.Spanning.RemainingTerms.Box
+public import New.UpperBound.Size.IntegralVectorCounts
 public import New.UpperBound.Size.ShortColumns
 
 /-!

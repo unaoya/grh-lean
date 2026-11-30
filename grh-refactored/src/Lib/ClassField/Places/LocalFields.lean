@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.Places.DecompositionCyclotomic
 public import Lib.ClassField.Places.ValuationSubrings
-public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.ClassField.GaloisCohomology.ProfiniteCharacters
 
 /-!
 # Local fields: Frobenius, uniformisers, normalised valuation, extensions, unramified characters
@@ -25,7 +25,7 @@ so that `π` has order `1`; it is defined on `DiscreteUnits Ω`, which is `Ωˣ`
 * `New.IsLocalGalois.of_finite`: a finite extension `k'` of `k` is local, and its ramification index
   `e` and residue degree `f` satisfy `e * f = [k' : k]`. Moreover `e = 1` if the group of `k'`
   contains inertia.
-* `New.existsUnique_unramified_char`: for a local field `k` and `r ∈ ℚ/ℤ` there is exactly one
+* `New.unramifiedChar`: for a local field `k` and `r ∈ ℚ/ℤ` there is exactly one
   continuous character of its absolute Galois group that is trivial on inertia and sends a given
   Frobenius to `r`. It comes from the action on roots of unity of order dividing `q ^ m - 1`, `m`
   the order of `r`.
@@ -220,7 +220,7 @@ namespace New
 ## Uniformisers and the normalised additive valuation
 
 The idea: the product of the conjugates of x ∈ Ω lies in k and has the valuation of a power of x
-(`New.Cohomology.exists_val_eq_pow_index`), so the order of x is a rational number.
+(`New.Cohomology.valuation_orbitProductInBase`), so the order of x is a rational number.
 -/
 
 section LocalValuation
@@ -255,24 +255,56 @@ lemma isUniformiser_iff_irreducible [IsDiscreteValuationRing (valRingBelow k A)]
   exact if hx : v x ≤ 1 then h_unif x hx
     else iff_of_false (fun h_lt ↦ hx h_lt.le) (fun h_le ↦ hx (h_le.trans hπ_le))
 
-/-- If all of Γ = Gal(Ω / k) maps the valuation subring A to itself, then for x ∈ Ω the power
-x ^ m, with m the number of conjugates of x (the index of its stabiliser), has the valuation of an
-element of k. -/
-lemma Cohomology.exists_val_eq_pow_index [h_galois : IsProGalois Γ k Ω]
+/-- The product over the distinct conjugates of an element of the algebraic extension.
+Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+noncomputable def Cohomology.orbitProduct [IsProGalois Γ k Ω] (x : Ω) : Ω :=
+  letI : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
+  ∏ y : orbit Γ x, (y : Ω)
+
+/-- The product over the orbit is fixed by the group.
+Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+lemma Cohomology.smul_orbitProduct [IsProGalois Γ k Ω] (x : Ω) (g : Γ) :
+    g • orbitProduct (Γ := Γ) (k := k) x = orbitProduct (Γ := Γ) (k := k) x := by
+  let fintypeOrbit : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
+  exact smul_prod'.trans (Equiv.prod_comp (toPerm g) fun y : orbit Γ x ↦ (y : Ω))
+
+/-- The orbit product belongs to the image of the base field.
+Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+lemma Cohomology.orbitProduct_mem_range [G : IsProGalois Γ k Ω] (x : Ω) :
+    orbitProduct (Γ := Γ) (k := k) x ∈ (algebraMap k Ω).range :=
+  G.isInvariant.isInvariant _ (smul_orbitProduct (Γ := Γ) (k := k) x)
+
+/-- The algebra map of fields viewed as an equivalence onto its image.
+Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+noncomputable def Cohomology.algebraMapRangeEquiv (k Ω : Type*) [Field k] [Field Ω] [Algebra k Ω] :
+    k ≃ (algebraMap k Ω).range :=
+  let f := algebraMap k Ω
+  Equiv.ofBijective (f.rangeRestrict : k → f.range)
+    ⟨fun _ _ h ↦ f.injective (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
+
+/-- Read the product of the conjugates in the base field by inverting the diagonal embedding onto
+its image. Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+noncomputable def Cohomology.orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) : k :=
+  (algebraMapRangeEquiv k Ω).symm
+    ⟨orbitProduct (Γ := Γ) (k := k) x, orbitProduct_mem_range (Γ := Γ) (k := k) x⟩
+
+/-- Applying the algebra map to the base-field element gives the orbit product.
+Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+lemma Cohomology.algebraMap_orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) :
+    algebraMap k Ω (orbitProductInBase (Γ := Γ) x) = orbitProduct (Γ := Γ) (k := k) x :=
+  congrArg Subtype.val ((algebraMapRangeEquiv k Ω).apply_symm_apply _)
+
+/-- If the group preserves the valuation, this product has the valuation of `x` to the power
+given by the size of the orbit. Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+lemma Cohomology.valuation_orbitProductInBase [IsProGalois Γ k Ω]
     (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A) (x : Ω) :
-    ∃ c : k, valuationVia k A c = A.valuation x ^ (stabilizer Γ x).index := by
-  -- The product of the finitely many conjugates of `x` is fixed by `Γ`, so it comes from `k`.
-  have fintype_orbit : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
-  have h_fixed (g : Γ) : g • ∏ y : orbit Γ x, (y : Ω) = ∏ y : orbit Γ x, (y : Ω) :=
-    smul_prod'.trans (Equiv.prod_comp (toPerm g) fun y : orbit Γ x ↦ (y : Ω))
-  obtain ⟨c, hc⟩ : ∃ c : k, algebraMap k Ω c = ∏ y : orbit Γ x, (y : Ω) :=
-    h_galois.isInvariant.isInvariant _ h_fixed
-  -- All of `Γ` is the decomposition group, so every conjugate has the valuation of `x`.
+    valuationVia k A (orbitProductInBase (Γ := Γ) x) = A.valuation x ^ (stabilizer Γ x).index := by
+  let fintypeOrbit : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
   have h_val : ∀ y : orbit Γ x, A y = A x := by
     rintro ⟨_, g, rfl⟩
     exact decompGroup.val_smul (h_decomp g) x
-  refine ⟨c, ?_⟩
-  calc valuationVia k A c = ∏ y : orbit Γ x, A y := by simp [valuationVia, hc]
+  calc valuationVia k A (orbitProductInBase (Γ := Γ) x) = ∏ y : orbit Γ x, A y := by
+          simp [valuationVia, algebraMap_orbitProductInBase, orbitProduct]
     _ = A x ^ (stabilizer Γ x).index := by simp [h_val, index_stabilizer]
 
 /-- If π is a uniformiser of k for A and x in the valuation ring 𝒪 of k has the valuation of
@@ -300,18 +332,42 @@ lemma IsUniformiser.card_quotient_span_eq_pow (L : IsLocalGalois Γ k A) {π : k
     Nat.card (valRingBelow k A ⧸ IsLocalRing.maximalIdeal (valRingBelow k A)) ^ a
   rw [h_span, ← Submodule.cardQuot_apply, h_card, Submodule.cardQuot_apply]
 
-/-- A non-zero element of the local field k has the valuation of an integral power of the
-uniformiser π. -/
-lemma IsUniformiser.exists_valuationVia_eq_zpow (L : IsLocalGalois Γ k A) {π : kˣ}
+open Classical in
+/-- The normalized integer order on the local field. On the valuation ring it is `addVal`;
+outside the valuation ring it is minus `addVal` of the reciprocal.
+Rewritten from `New.IsUniformiser.exists_valuationVia_eq_zpow`. -/
+noncomputable def localFieldOrder (L : IsLocalGalois Γ k A) (x : k) : ℤ :=
+  letI := L.isDiscreteValuationRing
+  if hx : x ∈ valRingBelow k A then
+    ((IsDiscreteValuationRing.addVal (valRingBelow k A) ⟨x, hx⟩).toNat : ℤ)
+  else
+    -((IsDiscreteValuationRing.addVal (valRingBelow k A)
+      ⟨x⁻¹, ((valRingBelow k A).mem_or_inv_mem x).resolve_left hx⟩).toNat : ℤ)
+
+/-- The integer order is the exponent of the valuation of any uniformiser.
+Rewritten from `New.IsUniformiser.exists_valuationVia_eq_zpow`. -/
+lemma IsUniformiser.valuationVia_eq_zpow_localFieldOrder (L : IsLocalGalois Γ k A) {π : kˣ}
     (h : IsUniformiser A π.val) (x : k) (hx : x ≠ 0) :
-    ∃ a : ℤ, valuationVia k A x = valuationVia k A π ^ a := by
-  -- In the discrete valuation ring, `x = u • π ^ a` with a unit `u`, of valuation `1`.
+    valuationVia k A x = valuationVia k A π ^ localFieldOrder L x := by
   have h_dvr : IsDiscreteValuationRing (valRingBelow k A) := L.isDiscreteValuationRing
   obtain ⟨hπ_mem, hπ_irr⟩ := isUniformiser_iff_irreducible.mp h
-  obtain ⟨a, u, rfl⟩ := exists_units_eq_smul_zpow_of_irreducible hπ_irr hx
-  have hu : valuationVia k A (u : valRingBelow k A) = 1 :=
-    (valuationSubring.integers _).valuation_unit u
-  exact ⟨a, by simp [Units.smul_def, Algebra.smul_def, valuationVia, hu]⟩
+  have h_integral (z : valRingBelow k A) (hz : (z : k) ≠ 0) :
+      valuationVia k A (z : k) = valuationVia k A π ^
+        ((IsDiscreteValuationRing.addVal (valRingBelow k A) z).toNat : ℤ) := by
+    obtain ⟨n, u, hu⟩ := eq_unit_mul_pow_irreducible
+      (fun h ↦ hz (congrArg Subtype.val h)) hπ_irr
+    have hu_val : valuationVia k A (u : valRingBelow k A) = 1 :=
+      (valuationSubring.integers _).valuation_unit u
+    rw [addVal_def _ _ hπ_irr _ hu, ENat.toNat_natCast, zpow_natCast]
+    rw [show (z : k) = _ from congrArg (fun z : valRingBelow k A ↦ (z : k)) hu]
+    simp [valuationVia, hu_val]
+  by_cases hx_mem : x ∈ valRingBelow k A
+  · simp only [localFieldOrder, dite_eq_left hx_mem]
+    exact h_integral ⟨x, hx_mem⟩ hx
+  · simp only [localFieldOrder, dite_eq_right hx_mem, zpow_neg]
+    have h_inv := h_integral ⟨x⁻¹, ((valRingBelow k A).mem_or_inv_mem x).resolve_left hx_mem⟩
+      (inv_ne_zero hx)
+    simpa [valuationVia] using congrArg Inv.inv h_inv
 
 /-- Let `Γ` be the Galois group of `Ω / k`, where `Ω` is algebraically closed of characteristic 0,
 `Γ` stabilises the valuation subring `A`, and `A ∩ k` is a discrete valuation ring with finite
@@ -331,15 +387,16 @@ lemma IsUniformiser.exists_addMonoidHom_valuation_pow_eq_iff (L : IsLocalGalois 
   have hm (x : DiscreteUnits Ω) : m x ≠ 0 :=
     index_ne_zero_iff_finite.mpr (quotient_finite_of_isOpen _ (L.isOpen_stabilizer _))
   have hm_ne (x : DiscreteUnits Ω) : (m x : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (hm x)
-  have h_norm (x : DiscreteUnits Ω) :
-      ∃ b : ℤ, A.valuation x.toMul ^ m x = valuationVia k A π ^ b := by
-    obtain ⟨c, hc⟩ := exists_val_eq_pow_index L.mem_decompGroup (x.toMul : Ω)
-    have hc_ne : c ≠ 0 := by
-      rintro rfl
-      simpa [valuationVia] using hc.ge
-    rw [← hc]
-    exact h.exists_valuationVia_eq_zpow L c hc_ne
-  choose b hb using h_norm
+  let c (x : DiscreteUnits Ω) : k := orbitProductInBase (Γ := Γ) (x.toMul : Ω)
+  have hc (x : DiscreteUnits Ω) : valuationVia k A (c x) = A.valuation x.toMul ^ m x :=
+    valuation_orbitProductInBase L.mem_decompGroup (x.toMul : Ω)
+  let b (x : DiscreteUnits Ω) : ℤ := localFieldOrder L (c x)
+  have hb (x : DiscreteUnits Ω) : A.valuation x.toMul ^ m x = valuationVia k A π ^ b x := by
+    have hc_ne : c x ≠ 0 := by
+      intro hz
+      simpa [hz, valuationVia] using (hc x).ge
+    exact (hc x).symm.trans (h.valuationVia_eq_zpow_localFieldOrder L _ hc_ne)
+  clear_value b
   -- In both steps clear denominators and use that `a ↦ v(π) ^ a` is injective, as `0 < v(π) < 1`.
   have hπ_pos : 0 < valuationVia k A π := by simp [pos_iff]
   have h_inj : Function.Injective fun a : ℤ ↦ valuationVia k A π ^ a :=
@@ -392,10 +449,12 @@ lemma IsLocalGalois.exists_isUniformiser (L : IsLocalGalois Γ k A) :
   exact ⟨.mk0 (π : k) (by simpa using hπ.ne_zero),
     isUniformiser_iff_irreducible.mpr ⟨π.property, hπ⟩⟩
 
+/-- Elements of order zero are exactly the valuation units.
+Rewritten from `New.IsLocalGalois.ordRat_eq_zero`. -/
 lemma IsLocalGalois.ordRat_eq_zero (L : IsLocalGalois Γ k A) {x : DiscreteUnits Ω} :
     ordRat k A x = 0 ↔ A x.toMul = 1 := by
-  simpa using (L.exists_isUniformiser.choose_spec.valuation_pow_eq_zpow_iff_mul_ordRat_eq L 1
-    0).symm
+  obtain ⟨π, hπ⟩ := L.exists_isUniformiser
+  simpa using (hπ.valuation_pow_eq_zpow_iff_mul_ordRat_eq L (x := x) 1 0).symm
 
 end LocalValuation
 
@@ -431,15 +490,30 @@ structure IsRamificationData (k' : Type*) [Field k'] [Algebra k' Ω] (n e f : �
   /-- The normalised additive valuations satisfy `ord' = e • ord`. -/
   ordRat_eq : ordRat k' A = e • ordRat k A
 
+/-- The residue degree is the logarithm of the larger residue cardinality to the smaller base.
+Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+noncomputable def localResidueDegree (k k' : Type*) [Field k] [Field k']
+    [Algebra k Ω] [Algebra k' Ω] (A : ValuationSubring Ω) : ℕ :=
+  Nat.log (residueCard k A) (residueCard k' A)
+
+/-- The ramification index is the extension degree divided by the residue degree.
+Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+noncomputable def localRamificationIndex (k k' : Type*) [Field k] [Field k']
+    [Algebra k Ω] [Algebra k' Ω] (A : ValuationSubring Ω) (n : ℕ) : ℕ :=
+  n / localResidueDegree k k' A
+
 variable (k A) in
 /-- The field `k'` inside `Ω` is local with group `V ≤ Γ`, and its ramification index, residue
 degree and valuation ring are those of an extension of `k` of degree `V.index`. -/
 structure IsLocalExtension (V : Subgroup Γ) (k' : Type*) [Field k'] [Algebra k' Ω] : Prop where
   /-- The field `k'` is local with group `V`. -/
   isLocalGalois : IsLocalGalois V k' A
-  /-- There are `e` and `f` with `e * f = V.index`, and `e = 1` if `V` contains inertia. -/
-  exists_isRamificationData :
-    ∃ e f : ℕ, IsRamificationData k A k' V.index e f ∧ (inertiaGroup Γ A ≤ V → e = 1)
+  /-- The ramification index and residue degree multiply to `V.index`. If `V` contains inertia,
+  the ramification index is `1`. Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+  ramificationData :
+    IsRamificationData k A k' V.index (localRamificationIndex k k' A V.index)
+      (localResidueDegree k k' A) ∧
+      (inertiaGroup Γ A ≤ V → localRamificationIndex k k' A V.index = 1)
   /-- For the valuation rings, `#(O' / n) = #(O / n) ^ V.index`; an infinite order is `0`. -/
   card_quotient (n : ℕ) :
     Nat.card (valRingBelow k' A ⧸ span {(n : valRingBelow k' A)}) =
@@ -537,14 +611,17 @@ lemma IsLocalGalois.isLocalExtension (V : OpenSubgroup Γ) (k' : Type*) [Field k
         (basis (O ⧸ span {x}) (finBasis O P)).equivFun.toEquiv)
     simpa [map_span, card_fun, h_index, IsFractionRing.finrank_eq O k P k'] using h_equiv
   -- The ramification index `e`: `π` has the valuation of `π' ^ e`, and `e ≥ 0` as `π` is integral.
-  obtain ⟨e, he⟩ : ∃ e : ℤ, valuationVia k' A (algebraMap k k' π) = valuationVia k' A π' ^ e :=
-    hπ'.exists_valuationVia_eq_zpow L _ (by simp)
+  let eInt := localFieldOrder L (algebraMap k k' (π : k))
+  have heInt : valuationVia k' A (algebraMap k k' (π : k)) = valuationVia k' A π' ^ eInt :=
+    hπ'.valuationVia_eq_zpow_localFieldOrder L _ (by simp)
   -- `v(π') ^ e = v(π) ≤ 1` and `v(π') < 1`.
-  have he_nonneg : 0 ≤ e := by
-    simpa [zero_lt_iff, hπ'.valuationVia_lt_one, valuationVia, he,
+  have he_nonneg : 0 ≤ eInt := by
+    simpa [zero_lt_iff, hπ'.valuationVia_lt_one, valuationVia, heInt,
       IsScalarTower.algebraMap_apply k k' Ω]
       using hπ.valuationVia_lt_one.le
-  lift e to ℕ using he_nonneg
+  let e := eInt.toNat
+  have he : valuationVia k' A (algebraMap k k' (π : k)) = valuationVia k' A π' ^ (e : ℤ) := by
+    simpa only [e, Int.toNat_of_nonneg he_nonneg] using heInt
   let f : ℕ := finrank (ResidueField O) (ResidueField P)
   have hq : residueCard k' A = residueCard k A ^ f := natCard_eq_pow_finrank
   -- Put `q = residueCard k A`. By `IsUniformiser.card_quotient_span_eq_pow`, `O / π` has `q`
@@ -555,15 +632,21 @@ lemma IsLocalGalois.isLocalExtension (V : OpenSubgroup Γ) (k' : Type*) [Field k
       rw [← h_card π₀, hπ'.card_quotient_span_eq_pow L e he]
     refine Nat.pow_right_injective h_fin.one_lt_card ?_
     simpa [O, π₀, pow_mul', hq, hπ.card_quotient_span_eq_pow G 1] using h_count
-  refine ⟨L, ⟨e, f, ⟨h_ef, hq, ordRat_eq_nsmul_ordRat_of_valuationVia_eq_zpow L hπ hπ' he⟩,
-    fun (h_ine : inertiaGroup Γ A ≤ (V : Subgroup Γ)) ↦ ?_⟩, fun n ↦ mod_cast h_card n⟩
+  have h_pos : 0 < V.index := h_index.trans_gt finrank_pos
+  have h_f_pos : 0 < f := by lia
+  have h_f_eq : localResidueDegree k k' A = f := by
+    rw [localResidueDegree, hq, Nat.log_pow h_fin.one_lt_card]
+  have h_e_eq : localRamificationIndex k k' A V.index = e := by
+    rw [localRamificationIndex, h_f_eq, ← h_ef, Nat.mul_div_cancel _ h_f_pos]
+  refine ⟨L, ?_, fun n ↦ mod_cast h_card n⟩
+  rw [h_e_eq, h_f_eq]
+  refine ⟨⟨h_ef, hq, ordRat_eq_nsmul_ordRat_of_valuationVia_eq_zpow L hπ hπ' he⟩, fun h_ine ↦ ?_⟩
   -- `σ ^ f` and a Frobenius `τ ∈ V` of `k'` differ by an element of inertia.
   obtain ⟨τ, hτ⟩ : ∃ τ : (V : Subgroup Γ), IsFrob A (residueCard k' A) τ := L.exists_isFrob
   have h_pow : σ ^ f ∈ (V : Subgroup Γ) := by
     have h_frob : IsFrob A (residueCard k' A) (σ ^ f) := by simpa only [hq] using hσ.pow f
     simpa [mul_mem_cancel_right τ.property] using h_ine (h_frob.inv_mul_mem_inertiaGroup hτ)
-  have h_pos : 0 < V.index := h_index.trans_gt finrank_pos
-  have neZero_f : NeZero f := ⟨by lia⟩
+  have neZero_f : NeZero f := ⟨h_f_pos.ne'⟩
   have h_le : V.index ≤ f := index_le_of_isFrob_pow_mem hσ h_ine h_pow
   -- `0 < e * f = V.index ≤ f` forces `e = 1`.
   nlinarith
@@ -584,40 +667,38 @@ lemma IsLocalGalois.isLocalExtension_fixedFieldOf (V : OpenSubgroup Γ) :
   G.isLocalExtension V (fixedFieldOf (V : Subgroup Γ))
 
 /-- Over a local field `k`, an element of `Ωˣ` fixed by the inertia group has integral order,
-for the order normalised on `k`. -/
-lemma IsLocalGalois.exists_ordRat_eq_intCast {x : DiscreteUnits Ω}
+for the order normalised on `k`, so it equals its numerator.
+Rewritten from `New.IsLocalGalois.exists_ordRat_eq_intCast`. -/
+lemma IsLocalGalois.ordRat_eq_num {x : DiscreteUnits Ω}
     (h_fixed : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) :
-    ∃ n : ℤ, ordRat k A x = n := by
+    ordRat k A x = ((ordRat k A x).num : ℚ) := by
   -- The field fixed by the stabiliser `V` of `x` contains `x` and is unramified over `k`, so its
   -- normalised order agrees with that of `k`.
-  obtain ⟨V, hV⟩ :
-      ∃ V : OpenSubgroup Γ, ∀ g : Γ, g ∈ (V : Subgroup Γ) ↔ g • (x.toMul : Ω) = x.toMul :=
-    ⟨⟨MulAction.stabilizer Γ _, G.isOpen_stabilizer _⟩, fun _ ↦ .rfl⟩
+  let V : OpenSubgroup Γ := ⟨MulAction.stabilizer Γ (x.toMul : Ω), G.isOpen_stabilizer _⟩
+  have hV (g : Γ) : g ∈ (V : Subgroup Γ) ↔ g • (x.toMul : Ω) = x.toMul := Iff.rfl
   have h_ext : IsLocalExtension k A (V : Subgroup Γ) (fixedFieldOf (V : Subgroup Γ)) :=
     G.isLocalExtension_fixedFieldOf V
   have h_local : IsLocalGalois (V : Subgroup Γ) (fixedFieldOf (V : Subgroup Γ)) A :=
     h_ext.isLocalGalois
-  obtain ⟨e, f, h_data, h_unram⟩ : ∃ e f : ℕ,
-      IsRamificationData k A (fixedFieldOf (V : Subgroup Γ)) (V : Subgroup Γ).index e f ∧
-        (inertiaGroup Γ A ≤ (V : Subgroup Γ) → e = 1) :=
-    h_ext.exists_isRamificationData
+  obtain ⟨h_data, h_unram⟩ := h_ext.ramificationData
   -- The inertia group fixes `x`, so it lies in `V`, and the extension is unramified.
   have h_inertia_le : inertiaGroup Γ A ≤ (V : Subgroup Γ) := fun g hg ↦
     (hV g).mpr (congrArg (fun y : DiscreteUnits Ω ↦ y.toMul.val) (h_fixed g hg))
-  obtain rfl : e = 1 := h_unram h_inertia_le
-  have h_ord : ordRat (fixedFieldOf (V : Subgroup Γ)) A = ordRat k A :=
-    h_data.ordRat_eq.trans (one_smul _ _)
+  have h_ord : ordRat (fixedFieldOf (V : Subgroup Γ)) A = ordRat k A := by
+    simpa only [h_unram h_inertia_le, one_smul] using h_data.ordRat_eq
   obtain ⟨π, hπ⟩ : ∃ π : (fixedFieldOf (V : Subgroup Γ))ˣ, IsUniformiser A π.val :=
     h_local.exists_isUniformiser
   -- In that field `x` has the valuation of an integral power `π ^ n`.
   let y : fixedFieldOf (V : Subgroup Γ) := ⟨x.toMul, fun g ↦ (hV g).mp g.property⟩
   have hy_ne : y ≠ 0 := fun h_zero ↦ x.toMul.ne_zero (congrArg Subtype.val h_zero)
-  obtain ⟨n, hn⟩ : ∃ n : ℤ, A.valuation (x.toMul : Ω) =
+  let n := localFieldOrder h_local y
+  have hn : A.valuation (x.toMul : Ω) =
       valuationVia (fixedFieldOf (V : Subgroup Γ)) A π.val ^ n :=
-    hπ.exists_valuationVia_eq_zpow h_local y hy_ne
+    hπ.valuationVia_eq_zpow_localFieldOrder h_local y hy_ne
   have h_eq : (1 : ℕ) * ordRat (fixedFieldOf (V : Subgroup Γ)) A x = n :=
     (hπ.valuation_pow_eq_zpow_iff_mul_ordRat_eq h_local 1 n).mp ((pow_one _).trans hn)
-  exact ⟨n, by simpa [h_ord] using h_eq⟩
+  have h_int : ordRat k A x = (n : ℚ) := by simpa [h_ord] using h_eq
+  rw [h_int, Rat.num_intCast]
 
 end LocalExtension
 
@@ -689,55 +770,111 @@ end TranslationStabilizers
 
 section UnramifiedCharacters
 
+open Subgroup
+
 variable {Γ Ω k : Type*} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A]
 
-/-- Let `Γ` be the absolute Galois group of a local field `k` and `φ` an arithmetic Frobenius
-(`New.IsFrob` for `q = residueCard k A`). For every `r` in `QZ = ℚ/ℤ` there is exactly one
-continuous character `χ : Γ → ℚ/ℤ` (an element of `New.QZChar Γ`, applied as `χ.val`) that is
-trivial on inertia and has `χ φ = r`. -/
-lemma existsUnique_unramified_char {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
-    ∃! χ : QZChar Γ, (∀ g ∈ inertiaGroup Γ A, χ.val g = 0) ∧ χ.val φ = r := by
-  -- Let `m` be the order of `r` and `N = q ^ m - 1`. The action on the `N`-th roots of unity is
-  -- unramified, and a character of `(ℤ/N)ˣ` takes the image of `φ` to `r`.
+/-- The modulus for detecting an unramified character of order `addOrderOf r`.
+Rewritten from `New.existsUnique_unramified_char`. -/
+noncomputable def unramifiedCyclotomicModulus (k : Type*) [Field k] [Algebra k Ω]
+    (A : ValuationSubring Ω) [L : IsLocalGalois Γ k A] (r : QZ) : ℕ+ :=
+  ⟨residueCard k A ^ addOrderOf r - 1,
+    haveI := L.finite_residue
+    have hq : 1 < residueCard k A := Finite.one_lt_card
+    by simp [hq, r.isAddTorsion]⟩
+
+/-- The modulus for the unramified character is a valuation unit.
+Rewritten from `New.existsUnique_unramified_char`. -/
+lemma valuation_unramifiedCyclotomicModulus (r : QZ) :
+    A (unramifiedCyclotomicModulus (Γ := Γ) k A r) = 1 := by
   have h_fin : Finite (IsLocalRing.ResidueField (valRingBelow k A)) := L.finite_residue
   have hq : 1 < residueCard k A := Finite.one_lt_card
-  have hN_pos : 0 < residueCard k A ^ addOrderOf r - 1 := by simp [hq, r.isAddTorsion]
-  let N : ℕ+ := ⟨residueCard k A ^ addOrderOf r - 1, hN_pos⟩
-  -- `N` is a unit of `A`, as `q` lies in the maximal ideal.
-  have hN : A N = 1 := by
-    simp [N, Valuation.map_sub_eq_of_lt_right, pow_lt_one', r.isAddTorsion,
-      valuation_residueCard_lt_one]
-  -- Let `n` be the order of the image of `φ`. Then `φ ^ n`, a `q ^ n`-Frobenius, fixes the `N`-th
-  -- roots of unity, so `q ^ m - 1 ∣ q ^ n - 1`, and `m ∣ n`.
-  have order_dvd : addOrderOf r ∣ orderOf (cyclotomicCharMod Ω N φ) := by
-    have h_mod : residueCard k A ^ orderOf (cyclotomicCharMod Ω N φ) ≡ 1 [MOD N] :=
-      ((hφ.pow _).mem_ker_cyclotomicCharMod_iff hN).mp (by simp)
-    simpa [Nat.dvd_iff_mod_eq_zero, Nat.sub_eq_iff_eq_add, NeZero.one_le, N, hq.ne'] using
-      h_mod.symm.dvd'
-  -- So `i ↦ i • r` factors through the powers of the image of `φ`, and it extends to `(ℤ/N)ˣ`
-  -- because `ℚ/ℤ` is divisible.
-  have h_ker : (zmultiplesHom (Additive (ZMod N)ˣ) (.ofMul (cyclotomicCharMod Ω N φ))).ker ≤
-      (zmultiplesHom QZ r).ker := by
-    simpa [zmultiplesHom_ker_eq, Int.mem_zmultiples_iff, Int.ofNat_dvd] using order_dvd
-  obtain ⟨e, he⟩ :
-      ∃ e : Additive (ZMod N)ˣ →+ QZ, ∀ i : ℤ, e (i • .ofMul (cyclotomicCharMod Ω N φ)) = i • r :=
-    QZ.exists_extend _ _ h_ker
-  let χ : QZChar Γ :=
-    ⟨(e ∘ .ofMul) ∘ cyclotomicCharMod Ω N, .comp (by fun_prop) (.of_isOpen_ker _ Fact.out), by simp⟩
-  refine existsUnique_of_exists_of_unique ⟨χ, fun g hg ↦ ?_, ?_⟩ fun a b ha hb ↦ ?_
-  · simp [χ, cyclotomicCharMod_eq_one_of_mem_inertiaGroup hg hN]
-  · simpa [χ] using he 1
-  · -- The elements `φ ^ n * g` with `g` in inertia are dense, and `a`, `b` agree on them.
-    have h_dense : DenseRange fun p : ℕ × inertiaGroup Γ A ↦ φ ^ p.1 * (p.2 : Γ) :=
-      L.denseRange_frob_pow_mul_inertia hφ
-    obtain ⟨ha_cont, ha_add⟩ : (a : Γ → QZ) ∈ QZChar Γ := a.property
-    obtain ⟨hb_cont, hb_add⟩ : (b : Γ → QZ) ∈ QZChar Γ := b.property
-    refine Subtype.ext (h_dense.equalizer ha_cont hb_cont ?_)
-    ext ⟨n, g⟩
-    induction n with
-    | zero => simp_all
-    | succ n ih => simp_all [pow_succ]
+  change A ((residueCard k A ^ addOrderOf r - 1 : ℕ) : Ω) = 1
+  rw [Nat.cast_sub (one_le_pow₀ hq.le)]
+  simp [Valuation.map_sub_eq_of_lt_right, pow_lt_one', r.isAddTorsion, valuation_residueCard_lt_one]
+
+/-- The cyclotomic image of Frobenius generates the image of the unramified finite action.
+Rewritten from `New.existsUnique_unramified_char`. -/
+lemma unramifiedCyclotomicRange_generated {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
+    let f : Γ →* (ZMod (unramifiedCyclotomicModulus (Γ := Γ) k A r))ˣ :=
+      cyclotomicCharMod Ω (unramifiedCyclotomicModulus (Γ := Γ) k A r)
+    ∀ x : f.range, x ∈ zpowers (f.rangeRestrict φ) := by
+  intro f x
+  obtain ⟨g, hg⟩ := x.property
+  have h_cont : Continuous f := .of_isOpen_ker f Fact.out
+  have h_closed : IsClosed {g : Γ | f g ∈ zpowers (f φ)} :=
+    (isClosed_discrete _).preimage h_cont
+  have h_image : f g ∈ zpowers (f φ) :=
+    (L.denseRange_frob_pow_mul_inertia hφ).induction_on g h_closed fun ⟨n, u⟩ ↦ by
+      have hu : f u = 1 :=
+        cyclotomicCharMod_eq_one_of_mem_inertiaGroup u.property
+          (valuation_unramifiedCyclotomicModulus (Γ := Γ) (k := k) (A := A) r)
+      simp [hu]
+  obtain ⟨n, hn⟩ := mem_zpowers_iff.mp h_image
+  exact mem_zpowers_iff.mpr ⟨n, Subtype.ext (hn.trans hg)⟩
+
+/-- The order of the Frobenius image is divisible by the order of the specified value.
+Rewritten from `New.existsUnique_unramified_char`. -/
+lemma unramifiedCyclotomicRange_order {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
+    let N := unramifiedCyclotomicModulus (Γ := Γ) k A r
+    let f : Γ →* (ZMod N)ˣ := cyclotomicCharMod Ω N
+    orderOf (Multiplicative.ofAdd r) ∣ orderOf (f.rangeRestrict φ) := by
+  intro N f
+  have h_fin : Finite (IsLocalRing.ResidueField (valRingBelow k A)) := L.finite_residue
+  have hq : 1 < residueCard k A := Finite.one_lt_card
+  have hN : A N = 1 := valuation_unramifiedCyclotomicModulus (Γ := Γ) (k := k) (A := A) r
+  have h_mod : residueCard k A ^ orderOf (f φ) ≡ 1 [MOD N] :=
+    ((hφ.pow _).mem_ker_cyclotomicCharMod_iff hN).mp (by
+      change f (φ ^ orderOf (f φ)) = 1
+      rw [map_pow, pow_orderOf_eq_one])
+  have h_order : orderOf (f φ) = orderOf (f.rangeRestrict φ) :=
+    orderOf_injective f.range.subtype Subtype.coe_injective (f.rangeRestrict φ)
+  rw [orderOf_ofAdd_eq_addOrderOf, ← h_order]
+  simpa [Nat.dvd_iff_mod_eq_zero, Nat.sub_eq_iff_eq_add, NeZero.one_le, N, hq.ne',
+    unramifiedCyclotomicModulus] using h_mod.symm.dvd'
+
+/-- The unramified character with value `r` on the given Frobenius. It is obtained from the
+cyclotomic image by sending its generator to `r`.
+Rewritten from `New.existsUnique_unramified_char`. -/
+noncomputable def unramifiedChar {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) : QZChar Γ :=
+  let f : Γ →* (ZMod (unramifiedCyclotomicModulus (Γ := Γ) k A r))ˣ :=
+    cyclotomicCharMod Ω (unramifiedCyclotomicModulus (Γ := Γ) k A r)
+  let e := monoidHomOfForallMemZpowers (unramifiedCyclotomicRange_generated hφ r)
+    (unramifiedCyclotomicRange_order hφ r)
+  ⟨fun g ↦ (e (f.rangeRestrict g)).toAdd,
+    (continuous_of_discreteTopology : Continuous fun x : f.range ↦ (e x).toAdd).comp
+      ((Continuous.of_isOpen_ker f Fact.out).subtype_mk _), by simp⟩
+
+/-- The unramified character is trivial on inertia and has the specified value on Frobenius.
+Rewritten from `New.existsUnique_unramified_char`. -/
+lemma unramifiedChar_spec {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
+    (∀ g ∈ inertiaGroup Γ A, (unramifiedChar hφ r).val g = 0) ∧
+      (unramifiedChar hφ r).val φ = r := by
+  refine ⟨fun g hg ↦ ?_, ?_⟩
+  · have he :
+        (cyclotomicCharMod Ω (unramifiedCyclotomicModulus (Γ := Γ) k A r)).rangeRestrict g = 1 :=
+      Subtype.ext (cyclotomicCharMod_eq_one_of_mem_inertiaGroup hg
+        (valuation_unramifiedCyclotomicModulus (Γ := Γ) (k := k) (A := A) r))
+    simp only [unramifiedChar, he, map_one]
+    rfl
+  · exact congrArg Multiplicative.toAdd (monoidHomOfForallMemZpowers_apply_gen
+      (unramifiedCyclotomicRange_generated hφ r) (unramifiedCyclotomicRange_order hφ r))
+
+/-- Continuous characters trivial on inertia agree if they agree on Frobenius.
+Rewritten from `New.existsUnique_unramified_char`. -/
+lemma unramifiedChar_eq_of_eval_eq {φ : Γ} (hφ : IsFrob A (residueCard k A) φ)
+    {a b : QZChar Γ} (ha : ∀ g ∈ inertiaGroup Γ A, a.val g = 0)
+    (hb : ∀ g ∈ inertiaGroup Γ A, b.val g = 0) (h_eval : a.val φ = b.val φ) : a = b := by
+  have h_dense : DenseRange fun p : ℕ × inertiaGroup Γ A ↦ φ ^ p.1 * (p.2 : Γ) :=
+    L.denseRange_frob_pow_mul_inertia hφ
+  obtain ⟨ha_cont, ha_add⟩ : (a : Γ → QZ) ∈ QZChar Γ := a.property
+  obtain ⟨hb_cont, hb_add⟩ : (b : Γ → QZ) ∈ QZChar Γ := b.property
+  refine Subtype.ext (h_dense.equalizer ha_cont hb_cont ?_)
+  ext ⟨n, g⟩
+  induction n with
+  | zero => simp_all
+  | succ n ih => simp_all [pow_succ]
 
 end UnramifiedCharacters
 

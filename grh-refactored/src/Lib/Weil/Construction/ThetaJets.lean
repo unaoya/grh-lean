@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.PolarDecomposition
+public import Lib.Weil.Construction.TightFrames
 public import Lib.Shimura.ComplexTheta.DimensionFormula
 public import Lib.Weil.Construction.RealComplexForms
 public import Lib.Weil.DualPair.Defs

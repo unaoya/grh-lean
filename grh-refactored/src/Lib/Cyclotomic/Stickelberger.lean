@@ -150,8 +150,10 @@ lemma stickelberger (hB : B.valuation p < 1) {ψ : AddChar (ZMod p) (𝓞 Ω)}
   obtain ⟨K, hK⟩ := exists_galUnitsRep_gaussSum_eq g hg
   -- Inertia fixes the `r`-th roots of unity, so it multiplies `g t` by the character `K σ t` and
   -- fixes `g (a + b) / (g a * g b)`, whose order is therefore an integer.
-  have ord_add (a b : ZMod r) : ∃ n : ℤ, ordRat ℚ B (g (a + b) - (g a + g b)) = n := by
-    refine hv.exists_ordRat_eq_intCast (Γ := Gal(Ω/ℚ)) fun σ hσ ↦ ?_
+  have ord_add (a b : ZMod r) :
+      let q := ordRat ℚ B (g (a + b) - (g a + g b))
+      q = (q.num : ℚ) := by
+    refine hv.ordRat_eq_num (Γ := Gal(Ω/ℚ)) fun σ hσ ↦ ?_
     have hK_inert (s : ZMod r) : galUnitsRep σ (g s) = K σ s + g s := by
       simp [hK, cyclotomicCharMod_eq_one_of_mem_inertiaGroup hσ, h_cop.valuation_eq_one hB]
     simp only [map_sub, map_add, hK_inert]
@@ -159,7 +161,8 @@ lemma stickelberger (hB : B.valuation p < 1) {ψ : AddChar (ZMod p) (𝓞 Ω)}
   -- So the class of `ord (g t)` in `ℚ/ℤ` is additive in `t`.
   have S_add (a b : ZMod r) :
       QZ.mk (ordRat ℚ B (g (a + b))) = QZ.mk (ordRat ℚ B (g a)) + QZ.mk (ordRat ℚ B (g b)) := by
-    obtain ⟨n, hn⟩ := ord_add a b
+    let n := (ordRat ℚ B (g (a + b) - (g a + g b))).num
+    have hn : ordRat ℚ B (g (a + b) - (g a + g b)) = n := ord_add a b
     rw [← map_add, ← map_add]
     exact eq_iff_sub_mem.mpr (AddSubgroup.mem_zmultiples_iff.mpr ⟨n, by simp [← hn]⟩)
   let S : ZMod r →+ QZ := mk' (fun t ↦ QZ.mk (ordRat ℚ B (g t))) S_add

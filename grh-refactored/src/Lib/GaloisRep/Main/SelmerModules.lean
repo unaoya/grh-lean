@@ -5,7 +5,8 @@ public import Lib.ClassField.Global.AlbertBrauerHasseNoether
 public import Lib.General.Algebra.FittingIdealsAndLengths
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 public import Lib.ClassField.Places.Ideles
-public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+public import Lib.ClassField.GaloisCohomology.SelmerModules
+public import Lib.ClassField.HeckeCharacter.NormOneCharacters
 
 /-!
 # Selmer modules, Tate twists, components of cocycles and places above a prime
@@ -113,38 +114,12 @@ def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
   MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
     (by aesop)
 
-/-! ### Characters that come from the norm-one torus -/
-
-/-- The Galois character `χ` comes from the norm-one torus: `χ(Art x) = η(x / x̄)` for an idele
-class character `η` of modulus `I` that is trivial on the local components at `S ∪ S̄`. Here `S`
-and `I` are sets of finite places of `E`, `S ∪ S̄` is `Set.conjClosure S`, `x̄` is `star x` and
-`Art` is the Artin map `New.artinMap`. -/
-structure IsFromU1 (S I : Set (FinPlace E)) (χ : Gal(Ω/E) →* C) where
-  /-- `χ` is locally constant. -/
-  isLocallyConstant : IsLocallyConstant χ
-  /-- `χ(Art x) = η(x / x̄)` for a character `η` of the finite ideles that is trivial on `Eˣ` and on
-  the ideles that are units off `S ∪ S̄` and `≡ 1` at the places of `I` off `S ∪ S̄`. -/
-  exists_ideleChar : ∃ η : (𝔸f E)ˣ →* C,
-    (∀ x : Eˣ, η (principalIdele x) = 1) ∧
-    (∀ a ∈ idelesUnitOff (Set.conjClosure S),
-      (∀ w ∈ I \ S.conjClosure, Valued.v ((ideleAt w a).val - 1) < 1) → η a = 1) ∧
-    ∀ (x : (𝔸f E)ˣ) (g : Gal(Ω/E)), artinMap Gal(Ω/E) x = g → χ g = η (x / star x)
-
 /-! ### Twists and Selmer modules -/
 
 /-- Given a ring map e:O→O', a character ψ:G→O' and a matrix representation ρ over O, the
 representation g ↦ ψ(g)·e(ρ(g)) over O'. -/
 def twistRep (e : O →+* O') (ψ : G →* O') (ρ : G →* Matrix n n O) : G →* Matrix n n O' :=
   smulMonoidHom.comp (ψ.prod (e.mapMatrix.toMonoidHom.comp ρ))
-
-variable (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
-  (B : Type*) [AddCommGroup B] [Module O B]
-
-/-- The Selmer module: locally constant cocycles for ρ with values in B^n, unramified outside S
-(zero on the inertia groups above the other places) and obeying the relations L. -/
-def selmerModule : Submodule O (Gal(Ω/E) → n → B) :=
-  obeying (cocycleRelations ρ ∪ (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ L) B ⊓
-    locConst (n → B)
 
 end New
 

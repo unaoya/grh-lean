@@ -1,7 +1,7 @@
 module
 
+public import New.Spanning.Bessel.FrameDiscriminant
 public import New.Spanning.Bessel.SobolevBound
-public import New.Spanning.Unfolding.Link
 
 /-!
 # Bounds near a point of Ω and the open cell bound for a Bessel system
@@ -19,7 +19,7 @@ provided that some `y` and `γ⁻¹ y` both lie in a frame box of large enough s
   at most `M ^ 2`, a power of `M` bounds the matrix, its inverse and `1 / ν`.
 * `New.RealPlace.gramDiscReal_div_two_le_and_isBoundedInCell`: on a small ball about such a `Z` the
   matrix stays in Ω with these bounds, and 𝗀 drops by at most a factor two.
-* `New.BesselSystem.exists_isOpenCellBound`: the family of shifted kernels is a contraction from
+* `New.BesselSystem.openCellBound_spec`: the family of shifted kernels is a contraction from
   `L²(ν)` to `L²(m)`, with `m` a probability measure and `ν` of total mass at most `pairingBoundSq`
   (`New.BesselSystem.IsOpenCellBound`).
 
@@ -43,7 +43,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.Bessel.FillingData` for related work.
+See `New.Spanning.Unfolding.FillingData` for related work.
 -/
 
 /-!
@@ -518,29 +518,44 @@ lemma New.norm_inv_mul_le_of_besselLength_le {𝔰 : Shape} {M R : ℝ} {Z : �
   rw [show v⁻¹ * z = embedH h * ((v * embedH h)⁻¹ * z) by simp [mul_assoc], norm_embedH_mul]
   exact norm_le_of_besselLength_gramSection_mul_le h_size_le h_pow_le h_disc hZ_inv h_box h_length
 
-/-- Let `realFrameGram γ`, the matrix of the products `h(f_j, γ f_l)` of the frame
-`(f_i) = (e₁, …, e_ϱ, z)` with its translate by `γ`, lie in the open cell `𝔰.openCell`. This means
-it is invertible and its inverse has last diagonal entry of absolute value less than 1. Let
-`γ_Z = gramSection (realFrameGram γ)` be its section. Then there are `s` in the Bessel subgroup
-`besselS` and a measurable map `t`. The map `t` goes from `FixerFactors` (pairs `(h, v)` in
-`U(κ) × besselU0`) into the fixer `besselFixer`, the elements fixing each frame vector. They satisfy
-`γ t(h, v) = s γ_Z (v h)⁻¹` for all `h` and `v`. -/
-lemma New.exists_mul_eq_mul_gramSection_mul {𝔰 : Shape} {γ : 𝔰.G₁}
+/-- The left frame fixer in the Gram-section factorization. -/
+noncomputable def New.RealPlace.gramSectionLeftFactor {𝔰 : Shape} {γ : 𝔰.G₁}
+    (hγ : realFrameGram γ ∈ 𝔰.openCell) : 𝔰.G₁ :=
+  (gramSectionTransport hγ γ rfl)⁻¹
+
+/-- The frame-fixing shift that puts the translated frame pair in Gram-section coordinates.
+Rewritten from `New.exists_mul_eq_mul_gramSection_mul`. -/
+noncomputable def New.RealPlace.gramSectionShift {𝔰 : Shape} {γ : 𝔰.G₁}
+    (hγ : realFrameGram γ ∈ 𝔰.openCell) (x : 𝔰.FixerFactors) : 𝔰.G₁ :=
+  ((gramSection (realFrameGram γ))⁻¹ * gramSectionTransport hγ γ rfl * γ)⁻¹ *
+    (x.2 * embedH x.1)⁻¹
+
+lemma New.RealPlace.gramSectionShift_spec {𝔰 : Shape} {γ : 𝔰.G₁}
     (hγ : realFrameGram γ ∈ 𝔰.openCell) :
-    ∃ s ∈ besselS, ∃ t : 𝔰.FixerFactors → 𝔰.G₁,
-      Measurable t ∧
-      (∀ x : 𝔰.FixerFactors, t x ∈ besselFixer) ∧
-      ∀ x : 𝔰.FixerFactors,
-        γ * t x = s * (gramSection (realFrameGram γ) * (x.2 * embedH x.1)⁻¹) := by
-  -- Write `γ = u k γ_Z (u' k')⁻¹`, and take `s = u k` and `t(h, v) = u' k' h⁻¹ v⁻¹`.
-  obtain ⟨u, k, u', k', hγ_eq⟩ := exists_eq_mul_gramSection_mul (Z := realFrameGram γ) hγ rfl
-  refine ⟨unipotentOf u * embedH k,
-    mem_besselS_of_mem_besselFixer (mul_embedH_mem_besselFixer (unipotentOf_mem_besselU0 u) k),
-    fun (h, v) ↦ unipotentOf u' * embedH (k' * h⁻¹) * (v⁻¹ : besselU0), by fun_prop,
-    fun (h, v) ↦ mul_mem (mul_embedH_mem_besselFixer (unipotentOf_mem_besselU0 u') _)
-      (mem_besselFixer_of_mem_besselU0 v⁻¹.prop), ?_⟩
-  generalize realFrameGram γ = Z at hγ_eq ⊢
-  simp [hγ_eq, mul_assoc]
+    gramSectionLeftFactor hγ ∈ besselS ∧ Measurable (gramSectionShift hγ) ∧
+      (∀ x, gramSectionShift hγ x ∈ besselFixer) ∧
+      ∀ x : 𝔰.FixerFactors, γ * gramSectionShift hγ x =
+        gramSectionLeftFactor hγ * (gramSection (realFrameGram γ) * (x.2 * embedH x.1)⁻¹) := by
+  let g := gramSectionTransport hγ γ rfl
+  let g' := (gramSection (realFrameGram γ))⁻¹ * g * γ
+  obtain ⟨hg, hg_move⟩ := gramSectionTransport_spec hγ γ rfl
+  have hg' : g'.val.val * 𝔰.frameCols = 𝔰.frameCols := by
+    simp [g', ← show gramSectionTransport hγ γ rfl = g from rfl, hg_move, Matrix.mul_assoc]
+  have mem_fixer {u : 𝔰.G₁} (hu : u.val.val * 𝔰.frameCols = 𝔰.frameCols) :
+      u ∈ besselFixer := by
+    rintro i j ⟨a, rfl⟩
+    change u.val.val * inclMatrix ℂ 𝔰.besselFrame = inclMatrix ℂ 𝔰.besselFrame at hu
+    rw [mul_inclMatrix] at hu
+    simpa [inclMatrix, Matrix.one_apply] using
+      congrArg (fun M : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) ℂ ↦ M i a) hu
+  refine ⟨mem_besselS_of_mem_besselFixer (inv_mem (mem_fixer hg)), ?_, ?_, ?_⟩
+  · unfold gramSectionShift
+    fun_prop
+  · intro x
+    exact mul_mem (inv_mem (mem_fixer hg')) (inv_mem (mul_embedH_mem_besselFixer x.2.prop x.1))
+  · intro x
+    unfold gramSectionShift gramSectionLeftFactor
+    group
 
 /-- The conclusion of the open cell bound at `γ` in `G₁` and scale `ρ`, for the uncut function
 `W = X.besselFn .full` of a Bessel system `X`. The shifts `t x`, with `x` drawn from `m`, fix the
@@ -599,6 +614,31 @@ structure New.BesselSystem.IsKernelBound {𝔰 : Shape} {B : ℝ} {f : ℕ} (X :
   ae_mem_of_besselLength_le :
     ∀ᵐ x : T ∂m, ∀ z ∈ frameBox M, besselLength (g x * z) ≤ M → z ∈ A
 
+/-- The integration domain for the kernel at scale `M`.
+Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+noncomputable def New.Shape.gramKernelDomain (𝔰 : Shape) (M : ℝ) : Set 𝔰.G₁ :=
+  tubeSet ((M ^ (9 * 𝔰.n)) ^ 5)
+
+/-- The probability measure used to average the kernel shifts.
+Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+noncomputable def New.Shape.gramKernelShiftMeasure (𝔰 : Shape) (M : ℝ)
+    (Z : 𝔰.FrameMatrix) : Measure 𝔰.FixerFactors :=
+  (ENNReal.ofReal (𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1)) •
+    volume.prod 𝔰.besselHaar₀)[|.univ ×ˢ tubeBall ((M ^ (9 * 𝔰.n)) ^ 5)]
+
+/-- The weighted Haar measure that bounds the kernel in the integral over the tube.
+Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+noncomputable def New.BesselSystem.gramKernelBoundMeasure {𝔰 : Shape} {B : ℝ} {f : ℕ}
+    (X : BesselSystem 𝔰 B f) (M : ℝ) (Z : 𝔰.FrameMatrix) : Measure 𝔰.G₁ :=
+  let T := (M ^ (9 * 𝔰.n)) ^ 5
+  let μ : Measure 𝔰.FixerFactors :=
+    ENNReal.ofReal (𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1)) •
+      volume.prod 𝔰.besselHaar₀
+  let K : ℝ≥0∞ := .ofReal ((T ^ 𝔰.n) ^ (2000 * 𝔰.n ^ 2)) *
+    (.ofReal X.deg⁻¹ * card X.Index)
+  ((μ (.univ ×ˢ tubeBall T))⁻¹ * K) •
+    volume.withDensity fun y ↦ (𝔰.gramKernelDomain M).indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
+
 /-- The open cell bound at the section `γ_Z = gramSection Z`, for the uncut function
 `W = X.besselFn .full` of a Bessel system `X` with scale `B`. Here `n = ϱ + 1` and `I = X.Index`.
 
@@ -611,16 +651,15 @@ volume on `A`, has norm at most one from `L²(ν)` to `L²(m)` (`IsL2Contraction
 at most `M ^ (10⁵ n⁴) |I|² / (X.deg · openCellConst · (gramDiscReal Z / 2) ^ (k - 1))`, where
 `k = |κ|` and `openCellConst` is vol U(k) · (2π^k/(k−1)!) / vol U(r), `r` the rank of `G₁`. Almost
 surely `A` contains every `z` with all `‖z⁻¹ f_a‖ ≤ M` and `besselLength (g x * z) ≤ M`. -/
-lemma New.BesselSystem.exists_isKernelBound_gramSection {𝔰 : Shape} {B M : ℝ} {f : ℕ}
+lemma New.BesselSystem.gramKernelBound_spec {𝔰 : Shape} {B M : ℝ} {f : ℕ}
     (X : BesselSystem 𝔰 B f) {Z : 𝔰.FrameMatrix} (hBM : B ≤ M) (h_disc : M⁻¹ ≤ gramDiscReal Z)
     (hZ : ∀ a c : Fin (𝔰.ϱ + 1), ‖Z a c‖ ≤ M ^ 2) {s : 𝔰.G₁} (hs : s ∈ besselS)
     {g t : 𝔰.FixerFactors → 𝔰.G₁} (ht : ∀ x : 𝔰.FixerFactors, t x ∈ besselS)
     (hg_eq : ∀ x : 𝔰.FixerFactors, g x = s * (gramSection Z * (x.2 * embedH x.1)⁻¹)) :
-    ∃ (A : Set 𝔰.G₁) (ν : Measure 𝔰.G₁) (m : Measure 𝔰.FixerFactors),
-      X.IsKernelBound g t M
-        (M ^ (10 ^ 5 * 𝔰.n ^ 4) *
-          (card X.Index ^ 2 / (X.deg * 𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1))))
-        A ν m := by
+    X.IsKernelBound g t M
+      (M ^ (10 ^ 5 * 𝔰.n ^ 4) *
+        (card X.Index ^ 2 / (X.deg * 𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1))))
+      (𝔰.gramKernelDomain M) (X.gramKernelBoundMeasure M Z) (𝔰.gramKernelShiftMeasure M Z) := by
   -- Take for `A` a tube over a set `Ω ⊆ besselU0`, for `m` Haar measure conditioned on `v ∈ Ω`, and
   -- for `ν` a multiple of `‖W‖²` on `A`; Schur's bound gives the contraction.
   have hB : 8 * 𝔰.r ≤ B := X.eight_mul_rank_le
@@ -657,7 +696,8 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {𝔰 : Shape} {B M : �
   have hμ_ne_zero : μ (.univ ×ˢ Ω) ≠ 0 := by simp [hμΩ, h_tube.measure_ne_zero, hc]
   have hμ_ne_top : μ (.univ ×ˢ Ω) ≠ ∞ := by simp [hμΩ, h_tube.measure_ne_top, mul_eq_top]
   let ν₀ : Measure 𝔰.G₁ := volume.withDensity fun y ↦ A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
-  refine ⟨A, ((μ (.univ ×ˢ Ω))⁻¹ * K) • ν₀, μ[|.univ ×ˢ Ω], h_tube.isCompact, ?_,
+  change X.IsKernelBound g t M _ A (((μ (.univ ×ˢ Ω))⁻¹ * K) • ν₀) (μ[|.univ ×ˢ Ω])
+  refine ⟨h_tube.isCompact, ?_,
     cond_isProbabilityMeasure_of_finite hμ_ne_zero hμ_ne_top, ?_, ?_, ?_⟩
   · -- the contraction: the sizes stay bounded by `P` near `Z`, so Schur's bound applies
     have hΩA (v : besselU0) (hv : v ∈ Ω) : (v : 𝔰.G₁) ∈ A := by
@@ -687,6 +727,11 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {𝔰 : Shape} {B M : �
       (norm_inv_mul_le_of_besselLength_le hM_eight le_rfl h_disc h_cell.norm_inv_le hs v.prop hz
         hgz)
 
+/-- The scale of the Gram kernel expressed in terms of the frame bound and Gram discriminant.
+Rewritten from `New.BesselSystem.exists_isOpenCellBound`. -/
+noncomputable def New.RealPlace.openCellKernelScale {𝔰 : Shape} (γ : 𝔰.G₁) (ρ : ℝ) : ℝ :=
+  ρ ^ (9 * 𝔰.n) / gramDiscReal (realFrameGram γ)
+
 /-- The open cell bound, for the uncut function `W = X.besselFn .full` of a Bessel system `X` of
 scale `B`. Let `Z = realFrameGram γ`, the matrix of products of the frame `f_a` with its translate
 by `γ`, have `0 < gramDiscReal Z`. Let `B ≤ ρ`, and let some `y` have all `‖y⁻¹ f_a‖` and
@@ -698,11 +743,13 @@ most `∫ ‖φ‖ ^ 2 dν` for all bounded measurable `φ`. Almost surely `A` c
 `z ∈ frameBox ρ` with `besselLength (γ t z) ≤ ρ`. With `𝗀 = gramDiscReal Z`, `n = ϱ + 1`, `k = |κ|`
 and `I = X.Index`, the number `pairingBoundSq` is `(ρ ^ (9 n) / 𝗀) ^ (10⁵ n⁴)
 |I|² / (X.deg · openCellConst · (𝗀 / 2) ^ (k - 1))`. -/
-lemma New.BesselSystem.exists_isOpenCellBound {𝔰 : Shape} {B : ℝ} {f : ℕ} {ρ : ℝ} {γ y : 𝔰.G₁}
+lemma New.BesselSystem.openCellBound_spec {𝔰 : Shape} {B : ℝ} {f : ℕ} {ρ : ℝ} {γ y : 𝔰.G₁}
     (X : BesselSystem 𝔰 B f) (hγ : 0 < gramDiscReal (realFrameGram γ))
     (hy : y ∈ frameBox ρ) (hγy : γ⁻¹ * y ∈ frameBox ρ) (hρ : B ≤ ρ) :
-    ∃ (A : Set 𝔰.G₁) (ν : Measure 𝔰.G₁) (m : Measure 𝔰.FixerFactors) (t : 𝔰.FixerFactors → 𝔰.G₁),
-      X.IsOpenCellBound γ ρ A ν m t := by
+    let M := openCellKernelScale γ ρ
+    let Z := realFrameGram γ
+    X.IsOpenCellBound γ ρ (𝔰.gramKernelDomain M) (X.gramKernelBoundMeasure M Z)
+      (𝔰.gramKernelShiftMeasure M Z) (gramSectionShift (mem_openCell_iff.2 hγ)) := by
   -- Reduce to the section: with `Z` the Gram matrix of the two frames, the shifts `t` satisfy
   -- `γ t(h, v) = s γ_Z (v h)⁻¹`. Use the scale `M = ρ ^ (9 n) / gramDiscReal Z`.
   have hn_rank : (𝔰.n : ℝ) ≤ 𝔰.r := Nat.cast_le.2 (by simp +arith)
@@ -711,21 +758,17 @@ lemma New.BesselSystem.exists_isOpenCellBound {𝔰 : Shape} {B : ℝ} {f : ℕ}
   have hZρ (a c : Fin (𝔰.ϱ + 1)) : ‖realFrameGram γ a c‖ ≤ ρ ^ 2 := by
     grw [norm_realFrameGram_le_mul γ y a c, hy a, hγy c, ← sq]
   set Z : 𝔰.FrameMatrix := realFrameGram γ
-  let M : ℝ := ρ ^ (9 * 𝔰.n) / gramDiscReal Z
+  let M := openCellKernelScale γ ρ
   have hρM : ρ ≤ M := le_pow_div_gramDiscReal hγ hρ_n hρ_one hZρ
   have hZM (a c : Fin (𝔰.ϱ + 1)) : ‖Z a c‖ ≤ M ^ 2 := by grw [hZρ, hρM]
-  obtain ⟨s, hs, t, h_meas, h_fixer, h_shift⟩ : ∃ s ∈ besselS, ∃ t : 𝔰.FixerFactors → 𝔰.G₁,
-      Measurable t ∧ (∀ x, t x ∈ besselFixer) ∧
-        ∀ x, γ * t x = s * (gramSection Z * (x.2 * embedH x.1)⁻¹) :=
-    exists_mul_eq_mul_gramSection_mul (mem_openCell_iff.2 hγ)
-  obtain ⟨A, ν, m, h_bound⟩ : ∃ (A : Set 𝔰.G₁) (ν : Measure 𝔰.G₁) (m : Measure 𝔰.FixerFactors),
-      X.IsKernelBound (fun x ↦ γ * t x) t M (pairingBoundSq γ X.deg ρ (card X.Index)) A ν m :=
-    X.exists_isKernelBound_gramSection (hρ.trans hρM) (inv_pow_div_gramDiscReal_le hγ hρ_one _)
+  obtain ⟨hs, h_meas, h_fixer, h_shift⟩ := gramSectionShift_spec (mem_openCell_iff.2 hγ)
+  have h_bound :=
+    X.gramKernelBound_spec (hρ.trans hρM) (inv_pow_div_gramDiscReal_le hγ hρ_one _)
       hZM hs (fun x ↦ mem_besselS_of_mem_besselFixer (h_fixer x)) h_shift
-  exact ⟨A, ν, m, t, { h_bound with
+  exact { h_bound with
     measurable := h_meas
     mem_besselFixer := h_fixer
     ae_mem_of_besselLength_le := h_bound.ae_mem_of_besselLength_le.mono fun x hx z hz_box hz_size ↦
-      hx z (fun a ↦ (hz_box a).trans hρM) (hz_size.trans hρM) }⟩
+      hx z (fun a ↦ (hz_box a).trans hρM) (hz_size.trans hρM) }
 
 end OpenCellBound

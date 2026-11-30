@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Dual
-public import Lib.General.Algebra.LevelModulus
+public import Lib.Weil.DualPair.LevelModulus
 public import Lib.Weil.Unramified.HeckeTransfer
 
 /-!

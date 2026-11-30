@@ -20,7 +20,7 @@ from summarize_decls import read_tsv, resolve, role  # noqa: E402
 
 ROOT = "star_inequality"
 LABEL = {"Data.integral_forms_long": "C", "Data.exists_family_covolumeSq_le": "A＋B",
-         "Data.ramifiedColumns_fill_rows": "filling", "Data.seesaw": "シーソー", "Data.exists_besselSystem": "ベッセル",
+         "Data.ramifiedColumns_fill_rows": "filling", "Data.seesaw": "シーソー", "Data.besselSystem_spec": "ベッセル",
          "exchange_theorem": "交換", "IsTwoFactor.laplace_method": "ラプラス"}
 T = 5
 

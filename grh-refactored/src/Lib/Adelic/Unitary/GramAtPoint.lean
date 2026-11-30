@@ -2,7 +2,12 @@ module
 
 public import Lib.Adelic.Unitary.GramMatrix
 
-/-! # Gram matrices in adelic frames -/
+/-!
+# Gram matrices at adelic points
+
+Compare the Gram pairing of vectors in adelic coordinates with the adelic image of the
+rational Gram pairing.
+-/
 
 @[expose] public section
 

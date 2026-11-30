@@ -1,5 +1,6 @@
 module
 
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 public import Lib.General.Analysis.MeanValueAndTaylor
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.Shimura.ComplexTheta.AppellHumbertData

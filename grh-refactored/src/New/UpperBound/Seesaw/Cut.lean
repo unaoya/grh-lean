@@ -41,20 +41,32 @@ lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by
 
 /-! ### The cuts -/
 
-/-- Let `x` be a finite adelic point of the unitary group of the space `Y_j` whose component
-`x.atPlace w` is in `localIntGL = GL(O_w)` at every place `w` outside `ϑ.Q` and its conjugate. Then
-there is an `n` such that, for all `u` in `levelY ϑ j`, the `q ^ n`-th power of `x u x⁻¹` lies in
-the stabiliser `stdLevel` of the standard lattice. -/
-lemma exists_conj_pow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
-    (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
-    ∃ n : ℕ, ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ n ∈ stdLevel D.E (D.Y j) := by
-  -- At `w ∈ ϑ.Q`, conjugation by `x` keeps elements close to `1` integral, and high powers of
-  -- `u ≡ 1` are close to `1` by lifting the exponent.
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
+/-- Some local congruence level at all places of `Q` stays integral after conjugation. -/
+lemma exists_conj_localCongruence_le {j : ℕ} (x : Gf D.E (D.Y j)) :
+    ∃ n : ℕ, ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
       x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
-    (ϑ.Q.eventually_all.2 fun w _ ↦ eventually_localCongruence_subset
-      (((isOpen_localIntGL w).preimage (continuous_conj (x.atPlace w))).mem_nhds (by simp))).exists
-  refine ⟨n, fun u hu ↦ mem_stdLevel_iff.2 fun w ↦ ?_⟩
+  (ϑ.Q.eventually_all.2 fun w _ ↦ eventually_localCongruence_subset
+    (((isOpen_localIntGL w).preimage (continuous_conj (x.atPlace w))).mem_nhds (by simp))).exists
+
+open scoped Classical in
+/-- The least local congruence level at all places of `Q` that stays integral after conjugation.
+Rewritten from `New.Data.exists_conj_pow_mem_stdLevel`. -/
+def conjCongruenceExponent {j : ℕ} (x : Gf D.E (D.Y j)) : ℕ :=
+  Nat.find (exists_conj_localCongruence_le ϑ x)
+
+open scoped Classical in
+/-- If `x` is integral outside `Q ∪ Q̄`, the specified power of a conjugate of an element in
+`levelY ϑ j` lies in the lattice stabiliser.
+Rewritten from `New.Data.exists_conj_pow_mem_stdLevel`. -/
+lemma conjPow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
+    (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
+    ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ conjCongruenceExponent ϑ x ∈
+      stdLevel D.E (D.Y j) := by
+  let n := conjCongruenceExponent ϑ x
+  have hn : ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
+      x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
+    Nat.find_spec (exists_conj_localCongruence_le ϑ x)
+  refine fun u hu ↦ mem_stdLevel_iff.2 fun w ↦ ?_
   have hu_int := mem_stdLevel_iff.1 (levelOf_le_stdLevel hu)
   have h_onQ (w : FinPlace D.E) (hw : w ∈ ϑ.Q) :
       ((x * u * x⁻¹) ^ ϑ.normQ ^ n).atPlace w ∈ localIntGL (D.Y j) w := by
@@ -116,15 +128,20 @@ lemma exists_isStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
   have h_int : ∀ x ∈ C * (stdLevel D.E (D.Y j) : Set (Gf D.E (D.Y j))),
       x ∈ localLevel (D.Y j) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} := fun x hx w hw ↦
     h_off x hx w fun hwQ ↦ hw (D.normQ_mem_and_notMem_of_mem_Q ϑ hwQ).1
-  -- A cut on these points: its multiplicity divides a power of `q` also where the bounds are met.
-  obtain ⟨T, h_stable, h_integral, h_dvd⟩ :=
-    exists_finset_coverMultiplicity_dvd_pow (J := levelY ϑ j) levelOf_le_stdLevel
-      (hC_finite.isCompact.mul isCompact_stdLevel) stdLevel_le_localLevel
-      (fun x hx ↦ ⟨h_int x hx, exists_conj_pow_mem_stdLevel ϑ (h_off x hx)⟩) hC_meets
-  refine ⟨T, h_stable, h_integral, fun x hx ↦ (h_dvd x (.inl hx)).elim fun _ h ↦
-    Seesaw.divisorPowerExponent_spec h, fun x hx ↦ ?_⟩
-  obtain ⟨n, hn⟩ := h_dvd x (.inr hx)
-  exact ne_zero_of_dvd_ne_zero (pow_ne_zero n (by simp [prod_eq_zero_iff])) hn
+  -- Supply representatives of the orbits that meet the compact set and take their saturation.
+  let A := stdLevel D.E (D.Y j)
+  let S := (D.gradingY j hj).besselFin
+  let J := levelY ϑ j
+  let classes := QuotientGroup.mk (s := J) '' (C * (A : Set (Gf D.E (D.Y j))))
+  obtain ⟨R, hR, h_reps⟩ := Set.exists_subset_bijOn classes (orbit S)
+  have h_compact := hC_finite.isCompact.mul (isCompact_stdLevel (E := D.E) (n := D.Y j))
+  let T := coverCut (S := S) (A := A) h_compact hR
+  obtain ⟨h_stable, h_integral, h_dvd⟩ :=
+    coverCut_spec (J := J) levelOf_le_stdLevel h_compact hR h_reps stdLevel_le_localLevel
+      (conjCongruenceExponent ϑ) (fun x hx ↦ ⟨h_int x hx, conjPow_mem_stdLevel ϑ (h_off x hx)⟩)
+      hC_meets
+  exact ⟨T, h_stable, h_integral, fun x hx ↦ h_dvd x (.inl hx), fun x hx ↦
+    ne_zero_of_dvd_ne_zero (pow_ne_zero _ (by simp [prod_eq_zero_iff])) (h_dvd x (.inr hx))⟩
 
 /-- The classes `Ω_j` modulo `levelY ϑ j` over which the `j`-th outer variable is summed: the
 classes of the elements of `D.chosenLevel` (integral points that reduce to `1` at the chosen places)

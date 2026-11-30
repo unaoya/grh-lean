@@ -1,6 +1,6 @@
 module
 
-public import New.Spanning.RemainingTerms.BorderedDeterminant
+public import New.Spanning.Unfolding.BorderedDeterminant
 
 /-!
 # The weight of Schur's test at one real place
@@ -482,18 +482,45 @@ noncomputable def RealPlace.triangularFrameBasis {i : ℕ} (hi_le : i ≤ 𝔰.�
     Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ :=
   (𝔰.J₁ * (frameLeftInverse y)ᴴ * dualProducts hi_le Z) * L
 
+/-- The Gram matrix of the unnormalized dual frame in the coordinates at `y`. -/
+def RealPlace.triangularFrameGram {𝔰 : Shape} {i : ℕ} (hi_le : i ≤ 𝔰.ϱ)
+    (y : 𝔰.G₁) (Z : 𝔰.FrameMatrix) : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ :=
+  let W := y⁻¹.val.val * (𝔰.J₁ * (frameLeftInverse y)ᴴ * dualProducts hi_le Z)
+  Wᴴ * W
+
+lemma RealPlace.triangularFrameGram_posDef {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
+    (y : 𝔰.G₁) (hδ : (subframeBlock hi_le Z).det ≠ 0) :
+    (triangularFrameGram hi_le y Z).PosDef := by
+  -- `ω₀` is the basis that is dual to the subframe, and `W = y⁻¹ ω₀` lies in `V₋`.
+  let ω₀ : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ :=
+    𝔰.J₁ * (frameLeftInverse y)ᴴ * dualProducts hi_le Z
+  let W : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ := y⁻¹.val.val * ω₀
+  have h_products : 𝔰.frameColsᴴ * 𝔰.J₁ * ω₀ = dualProducts hi_le Z := by
+    simp [ω₀, Matrix.mul_assoc, mul_mul_eq_of_mul_eq mul_self, ← conjTranspose_mul,
+      frameLeftInverse_mul_frameCols, ← Matrix.mul_assoc 𝔰.frameColsᴴ]
+  have h_left :
+      (inclMatrix ℂ (subframeIndex hi_le))ᴴ * (𝔰.frameColsᴴ * 𝔰.J₁ * y.val.val) * W = 1 := by
+    simp [← inclMatrix_mul_dualProducts hi_le hδ, ← h_products, W, Matrix.mul_assoc]
+  have h_inj : Function.Injective W.mulVec := HasLeftInv.injective_mulVec ⟨_, h_left⟩
+  exact PosDef.conjTranspose_mul_self W h_inj
+
+/-- The lower triangular change from the dual frame to an orthonormal negative frame.
+Rewritten from `New.RealPlace.exists_triangularFrameChange`. -/
+noncomputable def RealPlace.triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
+    (y : 𝔰.G₁) (hδ : (subframeBlock hi_le Z).det ≠ 0) :
+    Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ :=
+  lowerTriangularOrthonormalizer (triangularFrameGram_posDef hi_le y hδ)
+
 /-- Let `i ≤ ϱ` and let `Z` be a square matrix indexed by the frame whose block
 `B = subframeBlock hi_le Z` at the indices of the subframe `e₁, …, e_i, z` has nonzero determinant.
-The matrix `dualProducts hi_le Z` consists of the columns of `Z` at these indices, times `B⁻¹`. Then
-at every point `y ∈ G₁` there is a triangular basis: vectors `ω` in `y V₋` with `J₁`-Gram matrix
-`-1` whose products with the frame are `dualProducts hi_le Z * L`, with `L` lower triangular and
-invertible. It comes from the Gram–Schmidt process applied to the vectors of `y V₋` with products
-`dualProducts hi_le Z`.
-Rewritten from `New.RealPlace.exists_isTriangularBasis`. -/
-lemma RealPlace.exists_triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
+At `y ∈ G₁`, the basis obtained with `triangularFrameChange` lies in `y V₋` and has
+`J₁`-Gram matrix `-1`. Its products with the frame are `dualProducts hi_le Z * L` for the invertible
+lower triangular matrix `L` given by Gram–Schmidt.
+Rewritten from `New.RealPlace.exists_triangularFrameChange`. -/
+lemma RealPlace.triangularFrameChange_spec {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
     (y : 𝔰.G₁) (hδ : (subframeBlock hi_le Z).det ≠ 0) :
-    ∃ L : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ,
-      IsTriangularBasis hi_le y Z (triangularFrameBasis hi_le y Z L) L := by
+    let L := triangularFrameChange hi_le y hδ
+    IsTriangularBasis hi_le y Z (triangularFrameBasis hi_le y Z L) L := by
   -- `ω₀` is the basis that is dual to the subframe, and `W = y⁻¹ ω₀` lies in `V₋`.
   let ω₀ : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ :=
     𝔰.J₁ * (frameLeftInverse y)ᴴ * dualProducts hi_le Z
@@ -507,14 +534,10 @@ lemma RealPlace.exists_triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatrix} (h
       frameLeftInverse_mul_frameCols, ← Matrix.mul_assoc 𝔰.frameColsᴴ]
   have h_gram : ω₀ᴴ * 𝔰.J₁ * ω₀ = -(Wᴴ * W) := by
     rw [← U.gram_invariant y⁻¹, Matrix.mul_assoc, hW, Matrix.mul_neg]
-  have h_left :
-      (inclMatrix ℂ (subframeIndex hi_le))ᴴ * (𝔰.frameColsᴴ * 𝔰.J₁ * y.val.val) * W = 1 := by
-    simp [← inclMatrix_mul_dualProducts hi_le hδ, ← h_products, W, Matrix.mul_assoc]
-  have h_inj : Function.Injective W.mulVec := HasLeftInv.injective_mulVec ⟨_, h_left⟩
-  have h_pos : (Wᴴ * W).PosDef := PosDef.conjTranspose_mul_self W h_inj
-  let L := lowerTriangularOrthonormalizer h_pos
-  obtain ⟨h_triangular, hL : Lᴴ * (Wᴴ * W) * L = 1⟩ := lowerTriangularOrthonormalizer_spec h_pos
-  refine ⟨L, ?_⟩
+  let L := triangularFrameChange hi_le y hδ
+  obtain ⟨h_triangular, hL⟩ :=
+    lowerTriangularOrthonormalizer_spec (triangularFrameGram_posDef hi_le y hδ)
+  change Lᴴ * (Wᴴ * W) * L = 1 at hL
   change IsTriangularBasis hi_le y Z (ω₀ * L) L
   refine
     { J₁_mul := ?_, gram_eq_neg_one := ?_, products_eq := ?_, triangular := h_triangular,
@@ -724,6 +747,58 @@ lemma RealPlace.differenceX₀_eq_add (hδ : (subframeBlock hi Z).det ≠ 0) {γ
   rw [differenceX₀, differenceX₀, Matrix.mul_sub, Matrix.mul_sub, h_part, h_part, h_shift,
     Matrix.add_mul, Matrix.mul_assoc Aᴴ, h_rows, add_sub_right_comm]
 
+/-- Restrict the coefficients of a frame vector to the subframe.
+Rewritten from `New.RealPlace.exists_common_vector_of_normOnePairOccursFrom`. -/
+def RealPlace.subframeCoefficients (hi_le : i ≤ 𝔰.ϱ) (x : Fin 𝔰.n → ℂ) :
+    Fin (i + 1) → ℂ :=
+  x ∘ subframeIndex hi_le
+
+/-- The shared vector has the indicated coordinates and products on the subframe. -/
+lemma RealPlace.subframeCoefficients_spec (hi_le : i ≤ 𝔰.ϱ)
+    (hZ : realFrameGram γ = Z) {x x' : Fin 𝔰.n → ℂ}
+    (hx' : ∀ a : Fin 𝔰.n, i ≤ a.val → x' a = Pi.single (M := fun _ ↦ ℂ) 𝔰.top 1 a)
+    (h_shared : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ x') :
+    let c := RealPlace.subframeCoefficients hi_le x'
+    ‖x 𝔰.top‖ = 1 ∧
+      c (last i) = 1 ∧
+      ((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * subframeCols hi_le) *ᵥ c = 𝔰.frameCols *ᵥ x ∧
+      subframeBlock hi_le Z *ᵥ c = Pi.single (last i) (-x 𝔰.top) := by
+  have h_frames : γ.val.val *ᵥ 𝔰.frameCols *ᵥ x' = 𝔰.frameCols *ᵥ x := by
+    rw [mulVec_mulVec, mul_inclMatrix]
+    exact h_shared.symm
+  have hx'_top : x' 𝔰.top = 1 := (hx' _ hi_le).trans (Pi.single_eq_same ..)
+  have hx : ‖x 𝔰.top‖ = 1 := by
+    rw [← (conjTranspose_realFrameGram_mulVec h_frames).2, hx'_top, norm_one]
+  -- `x'` is supported on the subframe.
+  let c := RealPlace.subframeCoefficients hi_le x'
+  have hc : inclMatrix ℂ (subframeIndex hi_le) *ᵥ c = x' := by
+    ext b
+    by_cases hb : b ∈ Set.range (subframeIndex hi_le)
+    · obtain ⟨l, rfl⟩ := hb
+      simp [c, RealPlace.subframeCoefficients, inclMatrix, mulVec, dotProduct, Matrix.one_apply,
+        (subframeIndex_injective hi_le).eq_iff]
+    · obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
+      simp_all [c, RealPlace.subframeCoefficients, inclMatrix, mulVec, dotProduct, eq_comm]
+  have h_block_mulVec : subframeBlock hi_le Z *ᵥ c = Pi.single (last i) (-x 𝔰.top) := by
+    have hZx' : Z *ᵥ x' = Pi.single 𝔰.top (-x 𝔰.top) := by
+      rw [← hZ, realFrameGram_eq, ← mulVec_mulVec, ← mulVec_mulVec x', h_frames, mulVec_mulVec,
+        frameCols_J₁_gram]
+      ext a
+      rw [mulVec_diagonal]
+      cases a using lastCases <;> simp
+    rw [← hc, mulVec_mulVec, mul_inclMatrix] at hZx'
+    ext l
+    -- The block is made of the rows of the subframe in `Z.submatrix id (subframeIndex hi_le)`.
+    change (Z.submatrix id (subframeIndex hi_le) *ᵥ c) (subframeIndex hi_le l) = _
+    rw [hZx']
+    cases l using lastCases
+    · simp
+    · rw [subframeIndex_castSucc, Pi.single_eq_of_ne (castSucc_ne_last _),
+        Pi.single_eq_of_ne (castSucc_ne_last _)]
+  refine ⟨hx, by simpa [c, RealPlace.subframeCoefficients] using hx'_top, ?_, h_block_mulVec⟩
+  change ((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * subframeCols hi_le) *ᵥ c = 𝔰.frameCols *ᵥ x
+  rw [← mulVec_mulVec, ← mulVec_mulVec, hc, h_frames]
+
 /-- Let norm-one pairs occur for `γ ∈ G₁` from level `i ≤ ϱ`, with matrix `Z` of products of the two
 frames. The spans of the two frames share a vector `f x` that is a combination `c` of the image of
 the subframe, with coefficient `1` at `γ z`. The coefficient `x z` of `z` has modulus `1`, and the
@@ -741,40 +816,8 @@ lemma RealPlace.exists_common_vector_of_normOnePairOccursFrom (hi_le : i ≤ �
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ x' :=
     Filling.exists_frameImage_eq_of_normOnePairOccursFrom (j := ⟨i, by lia⟩) hγ
       (Pi.single 𝔰.top (1 : ℂ))
-  have h_frames : γ.val.val *ᵥ 𝔰.frameCols *ᵥ x' = 𝔰.frameCols *ᵥ x := by
-    rw [mulVec_mulVec, mul_inclMatrix]
-    exact h_shared.symm
-  have hx'_top : x' 𝔰.top = 1 := (hx' _ hi_le).trans (Pi.single_eq_same ..)
-  have hx : ‖x 𝔰.top‖ = 1 := by
-    rw [← (conjTranspose_realFrameGram_mulVec h_frames).2, hx'_top, norm_one]
-  -- `x'` is supported on the subframe.
-  let c : Fin (i + 1) → ℂ := x' ∘ subframeIndex hi_le
-  have hc : inclMatrix ℂ (subframeIndex hi_le) *ᵥ c = x' := by
-    ext b
-    by_cases hb : b ∈ Set.range (subframeIndex hi_le)
-    · obtain ⟨l, rfl⟩ := hb
-      simp [c, inclMatrix, mulVec, dotProduct, Matrix.one_apply,
-        (subframeIndex_injective hi_le).eq_iff]
-    · obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
-      simp_all [inclMatrix, mulVec, dotProduct, eq_comm]
-  have h_block_mulVec : subframeBlock hi_le Z *ᵥ c = Pi.single (last i) (-x 𝔰.top) := by
-    have hZx' : Z *ᵥ x' = Pi.single 𝔰.top (-x 𝔰.top) := by
-      rw [← hZ, realFrameGram_eq, ← mulVec_mulVec, ← mulVec_mulVec x', h_frames, mulVec_mulVec,
-        frameCols_J₁_gram]
-      ext a
-      rw [mulVec_diagonal]
-      cases a using lastCases <;> simp
-    rw [← hc, mulVec_mulVec, mul_inclMatrix] at hZx'
-    ext l
-    -- The block is made of the rows of the subframe in `Z.submatrix id (subframeIndex hi_le)`.
-    change (Z.submatrix id (subframeIndex hi_le) *ᵥ c) (subframeIndex hi_le l) = _
-    rw [hZx']
-    cases l using lastCases
-    · simp
-    · rw [subframeIndex_castSucc, Pi.single_eq_of_ne (castSucc_ne_last _),
-        Pi.single_eq_of_ne (castSucc_ne_last _)]
-  refine ⟨x, c, hx, by simpa [c] using hx'_top, ?_, h_block_mulVec⟩
-  rw [← mulVec_mulVec, ← mulVec_mulVec, hc, h_frames]
+  exact ⟨x, RealPlace.subframeCoefficients hi_le x',
+    RealPlace.subframeCoefficients_spec hi_le hZ hx' h_shared⟩
 
 end TriangularBasis
 

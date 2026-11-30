@@ -1,7 +1,7 @@
 module
 
 public import New.Congruences.GaloisRepresentations.SelmerHypotheses
-public import New.OneLift.HeckeValues.TwistedRatio
+public import New.OneLift.TwistRatios.TwistedRatio
 
 /-!
 # Lift settings and conjugate self-duality of attached Galois representations
@@ -299,6 +299,27 @@ variable {D ℓ} {R : AbsGal D →* GL n (PadicAlgCl ℓ)} {u : AbsGal D →* Ma
 
 /-! ### Lattices in a representation -/
 
+/-- Include the entries into the algebraic closure and conjugate by the supplied matrix.
+Rewritten from `New.Selmer.IsLatticeIn.exists_algHom`. -/
+noncomputable def latticeMatrixMap (Q : ConjAct (GL n (PadicAlgCl ℓ))) :
+    Matrix n n O →ₐ[O] Matrix n n (PadicAlgCl ℓ) :=
+  (MulSemiringAction.toAlgHom O _ Q).comp (Algebra.ofId O (PadicAlgCl ℓ)).mapMatrix
+
+/-- The entry inclusion and conjugation preserve the representation, determinant and trace.
+Rewritten from `New.Selmer.IsLatticeIn.exists_algHom`. -/
+lemma latticeMatrixMap_spec (Q : ConjAct (GL n (PadicAlgCl ℓ)))
+    (hQ : ∀ g : AbsGal D, Q⁻¹ • (R g).val = (u g).map O.val.val) :
+    Function.Injective (latticeMatrixMap (O := O) Q) ∧
+      (∀ g : AbsGal D, latticeMatrixMap Q (u g) = R g) ∧
+      ∀ A : Matrix n n O, (latticeMatrixMap Q A).det = A.det.val ∧
+        (latticeMatrixMap Q A).trace = A.trace.val := by
+  refine ⟨(MulAction.injective Q).comp (map_injective Subtype.coe_injective),
+    fun g ↦ (eq_inv_smul_iff (g := Q)).1 (hQ g).symm, fun A ↦ ?_⟩
+  let q : GL n (PadicAlgCl ℓ) := ConjAct.ofConjAct Q
+  change (q.val * A.map O.val.val * q⁻¹.val).det = _ ∧ (q.val * A.map O.val.val * q⁻¹.val).trace = _
+  rw [det_units_conj, trace_units_conj]
+  simp [trace, det_apply]
+
 /-- If u is a lattice in R over O (`New.Selmer.IsLatticeIn`: R is conjugate to the image of u over
 ℚ̄_ℓ), some injective O-algebra map F from matrices over O to matrices over ℚ̄_ℓ sends u(g) to R(g)
 and preserves determinants and traces. -/
@@ -310,14 +331,8 @@ lemma IsLatticeIn.exists_algHom (h : IsLatticeIn R u) :
       -- (b) `F` keeps determinants and traces
       ∀ A : Matrix n n O, (F A).det = A.det.val ∧ (F A).trace = A.trace.val := by
   obtain ⟨Q : ConjAct (GL n (PadicAlgCl ℓ)), hQ⟩ := h
-  -- `F` maps the entries into the algebraic closure and then conjugates by `Q`.
-  refine ⟨(MulSemiringAction.toAlgHom O _ Q).comp (Algebra.ofId O (PadicAlgCl ℓ)).mapMatrix,
-    (MulAction.injective Q).comp (map_injective Subtype.coe_injective),
-    fun g ↦ (eq_inv_smul_iff (g := Q)).1 (hQ g).symm, fun A ↦ ?_⟩
-  let q : GL n (PadicAlgCl ℓ) := ConjAct.ofConjAct Q
-  change (q.val * A.map O.val.val * q⁻¹.val).det = _ ∧ (q.val * A.map O.val.val * q⁻¹.val).trace = _
-  rw [det_units_conj, trace_units_conj]
-  simp [trace, det_apply]
+  obtain ⟨h_inj, h_map, h_det_trace⟩ := latticeMatrixMap_spec Q hQ
+  exact ⟨latticeMatrixMap Q, h_inj, h_map, h_det_trace⟩
 
 /-- A lattice in a continuous representation is continuous. -/
 lemma IsLatticeIn.continuous (h : IsLatticeIn R u) (hR : Continuous R) : Continuous u := by

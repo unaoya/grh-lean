@@ -1,6 +1,6 @@
 module
 
-public import New.Determinant.AuxiliaryForms.PathData
+public import New.Determinant.Chain.PathData
 public import New.Determinant.Chain.Moduli
 public import New.OneLift.ComparisonOperator.GluedLattices
 public import New.UpperBound.Seesaw.LevelIdeles

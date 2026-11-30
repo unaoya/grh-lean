@@ -20,7 +20,7 @@ losses are powers of `Γ.loss = 2 / modulus α`.
   unless the leading products of both heads are integral.
 * `New.Floors.IntegralPlace.IsLargeLatticeData.formMajorantGaugeScale_spec`: a scale
   adapted to two heads.
-* `New.Floors.IntegralPlace.IsLargeLatticeData.exists_volume_stableProducts_le`: a large denominator
+* `New.Floors.IntegralPlace.IsLargeLatticeData.smallStableProductIndices_nonempty`: a large denominator
   of `(x - 1) / g` forces a deep vector.
 
 Notions from other files:
@@ -79,43 +79,57 @@ theorem inv_two_pow_le_groupMeasure {B : ℝ≥0∞}
   grw [h_units, ← h.box_eq]
   exact h.le_partialGroupMeasure_boxSet 𝔰.ϱ 0 (zero_add _)
 
-/-- For a large lattice datum, the set 𝔡_a = `F.stableProducts a x y` (the coordinates at the dual
-of e_a of the vectors that are stable, `F.IsStable a`, at the points x and x y) is c R for some unit
-c of A, where R = `integers`. -/
-theorem exists_stableProducts_eq_unit_mul_integers (a : Fin 𝔰.ϱ) (x y : T.G) :
-    ∃ c : Aˣ, F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers} := by
-  -- A stable vector `w` with second lift `w + d` is a point `(w, d)` of the lattice on which `X`
-  -- is integral. The weight `wt` makes the coordinate of `w` at `e*_a` the leading one: larger
-  -- weights belong to the `e*_b`, `b < a`, and to the coordinates of `d` off the `e_b`, `b < a`.
+/-- The two integrality conditions for a stable vector and the difference of its two lifts. -/
+def stableProductMatrix (F : PlaceData ι T (m + 1)) (x y : T.G) :
+    Matrix (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) A :=
   let M (z : T.G) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A := z
-  let X : Matrix (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) A :=
-    fromBlocks (M x⁻¹) 0 (F.levelUnit⁻¹.val • (M x⁻¹ - M (x * y)⁻¹))
-      (-F.levelUnit⁻¹.val • M (x * y)⁻¹)
-  let wt : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex → ℕ :=
-    BesselIndex.level ⊕ᵥ fun k ↦ if BesselIndex.level k < a then 0 else 2 * 𝔰.ϱ + 1
-  have hX : HasLeftInv X := by
-    refine ⟨fromBlocks (M x) 0 (M (x * y) - M x) (-F.levelUnit.val • M (x * y)), ?_⟩
-    simp [X, M, fromBlocks_multiply, smul_smul, mul_sub, sub_mul, mul_assoc]
+  fromBlocks (M x⁻¹) 0 (F.levelUnit⁻¹.val • (M x⁻¹ - M (x * y)⁻¹))
+    (-F.levelUnit⁻¹.val • M (x * y)⁻¹)
+
+/-- Weights for which the relevant dual coordinate is the only one of its weight. -/
+def stableProductWeight (a : Fin 𝔰.ϱ) : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex → ℕ :=
+  BesselIndex.level ⊕ᵥ fun k ↦ if BesselIndex.level k < a then 0 else 2 * 𝔰.ϱ + 1
+
+theorem stableProductMatrix_hasLeftInv (F : PlaceData ι T (m + 1)) (x y : T.G) :
+    HasLeftInv (stableProductMatrix F x y) := by
+  let M (z : T.G) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A := z
+  refine ⟨fromBlocks (M x) 0 (M (x * y) - M x) (-F.levelUnit.val • M (x * y)), ?_⟩
+  simp [stableProductMatrix, M, fromBlocks_multiply, smul_smul, mul_sub, sub_mul, mul_assoc]
+
+theorem stableProductWeight_unique (a : Fin 𝔰.ϱ) :
+    ∀ l : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex,
+      stableProductWeight a l = stableProductWeight a (.inl (eStar a)) → l = .inl (eStar a) := by
+  simp only [stableProductWeight, BesselIndex.level, Sum.forall, Sum.elim_inl, Sum.elim_inr,
+    Sum.inl.injEq]
+  grind
+
+/-- Read the generator of the stable products from a supplied triangular integral frame.
+Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_stableProducts_eq_unit_mul_integers`. -/
+theorem stableProducts_eq_leadingCoordinateUnit (a : Fin 𝔰.ϱ) (x y : T.G)
+    (b : GL (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) A)
+    (hb : b.val.BlockTriangular (stableProductWeight a))
+    (hXb : IsIntMatrix integers (stableProductMatrix F x y * b.val))
+    {L : Matrix (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) A}
+    (hL : IsIntMatrix integers L) (hLXb : L * (stableProductMatrix F x y * b.val) = 1) :
+    let c := leadingCoordinateUnit b (stableProductWeight a) (.inl (eStar a)) hb
+      (stableProductWeight_unique a)
+    F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers} := by
+  let M (z : T.G) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A := z
+  let X := stableProductMatrix F x y
+  let wt := stableProductWeight a
   have h_close (w d : 𝔰.BesselIndex → A) : X *ᵥ (w ⊕ᵥ d) ∈ intVectors P.integers _ ↔
       (M x⁻¹ *ᵥ w, M (x * y)⁻¹ *ᵥ (w + d)) ∈ F.closePairs := by
-    simp [closePairs_eq, X, fromBlocks_mulVec, smul_mulVec, sub_mulVec, neg_mulVec, mulVec_add,
-      intVectors, mul_sub, sub_add_eq_sub_sub, ← sub_eq_add_neg]
+    simp [closePairs_eq, X, stableProductMatrix, M, fromBlocks_mulVec, smul_mulVec, sub_mulVec,
+      neg_mulVec, mulVec_add, intVectors, mul_sub, sub_add_eq_sub_sub, ← sub_eq_add_neg]
   have h_zero (w d : 𝔰.BesselIndex → A) :
       (∀ l : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex, wt (.inl (eStar a)) < wt l → (w ⊕ᵥ d) l = 0) ↔
         IsOrthogonalBelow a w ∧ CongrBelow a w (w + d) := by
-    simp only [wt, IsOrthogonalBelow, CongrBelow, BesselIndex.level, Sum.forall, Sum.elim_inl,
-      Sum.elim_inr, Pi.add_apply]
+    simp only [wt, stableProductWeight, IsOrthogonalBelow, CongrBelow, BesselIndex.level,
+      Sum.forall, Sum.elim_inl, Sum.elim_inr, Pi.add_apply]
     grind
-  have h_alone : ∀ l : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex,
-      wt l = wt (.inl (eStar a)) → l = .inl (eStar a) := by
-    simp only [wt, BesselIndex.level, Sum.forall, Sum.elim_inl, Sum.elim_inr, Sum.inl.injEq]
-    grind
-  obtain ⟨c, hc⟩ : ∃ c : Aˣ, ∀ t : A,
-      (∃ v : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex → A, X *ᵥ v ∈ intVectors P.integers _ ∧
-        (∀ l, wt (.inl (eStar a)) < wt l → v l = 0) ∧
-        v (.inl (eStar a)) = t) ↔ c⁻¹.val * t ∈ integers :=
-    exists_unit_leadingCoord_iff_mem_integers hX wt (.inl (eStar a)) h_alone
-  refine ⟨c, Set.ext fun t ↦ Iff.trans ?_ (hc t)⟩
+  have h_lead := IntegralPlace.leadingCoordinateUnit_spec wt (.inl (eStar a))
+    (stableProductWeight_unique a) b hb hXb hL hLXb
+  refine Set.ext fun t ↦ Iff.trans ?_ (h_lead t)
   constructor
   · rintro ⟨w, ⟨h_orth, w', h_congr, hw⟩, rfl⟩
     have h_add : w + (w' - w) = w' := add_sub_cancel w w'
@@ -129,6 +143,19 @@ theorem exists_stableProducts_eq_unit_mul_integers (a : Fin 𝔰.ϱ) (x y : T.G)
       (h_zero (v ∘ .inl) (v ∘ .inr)).1 hv_zero
     exact ⟨v ∘ .inl,
       ⟨h_orth, v ∘ .inl + v ∘ .inr, h_congr, (h_close (v ∘ .inl) (v ∘ .inr)).1 hv_int⟩, rfl⟩
+
+/-- For a large lattice datum, the set 𝔡_a = `F.stableProducts a x y` (the coordinates at the dual
+of e_a of the vectors that are stable, `F.IsStable a`, at the points x and x y) is c R for some unit
+c of A, where R = `integers`. -/
+theorem exists_stableProducts_eq_unit_mul_integers (a : Fin 𝔰.ϱ) (x y : T.G)
+    (ops : Option (ValuationPairOps P.integers) := none) :
+    ∃ c : Aˣ, F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers} := by
+  have hX := stableProductMatrix_hasLeftInv F x y
+  obtain ⟨b, hb, hXb, L, hL, hLXb⟩ := match ops with
+    | some split => split.exists_primitiveMultiplier hX (stableProductWeight a)
+    | none => isValuationPair.exists_isPrimitiveMatrix_mul hX (stableProductWeight a)
+  exact ⟨leadingCoordinateUnit b (stableProductWeight a) (.inl (eStar a)) hb
+    (stableProductWeight_unique a), stableProducts_eq_leadingCoordinateUnit a x y b hb hXb hL hLXb⟩
 
 /-- For a large lattice datum, let x be near at a + 1. Then the set 𝔡_a = `F.stableProducts a x y`,
 the coordinates at the dual of e_a of the vectors that are stable at x and x y, lies in the ring of
@@ -145,16 +172,13 @@ theorem stableProducts_subset {a : Fin 𝔰.ϱ} (h_near : F.IsNear (a + 1) x) :
     simpa [mul_assoc] using hξx_int.isIntMatrix.mulVec hw_int (eStar a)
   rwa [partialUnitriangularGroup_mulVec_eStar hξ a.val.lt_succ_self h_orth] at h_int
 
-/-- For a large lattice datum and a group Z between the congruence subgroup K(g) and the integral
-group K, if the finite Bessel vectors `Z.besselVector` at two points x and z are not orthogonal,
-then for each a and each y the set 𝔡_a = `F.stableProducts a x y` contains a unit c of A lying in
-the ring `integers`, and has volume at most the modulus of c. -/
-theorem exists_unit_mem_stableProducts (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
-    (h_inner : ⟪Z.besselVector x, Z.besselVector z⟫_ℂ ≠ 0) :
-    ∃ c : Aˣ, c.val ∈ integers ∧ c.val ∈ F.stableProducts a x y ∧
+/-- Integrality and the volume bound for a given stable product generator.
+Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts`. -/
+theorem stableProductGenerator_spec (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
+    (h_inner : ⟪Z.besselVector x, Z.besselVector z⟫_ℂ ≠ 0)
+    {c : Aˣ} (hc : F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers}) :
+    c.val ∈ integers ∧ c.val ∈ F.stableProducts a x y ∧
       volume (F.stableProducts a x y) ≤ P.modulus c := by
-  obtain ⟨c, hc⟩ : ∃ c : Aˣ, F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers} :=
-    exists_stableProducts_eq_unit_mul_integers a x y
   obtain ⟨u, hu, v, hv, hux, -⟩ : ∃ u ∈ besselU, ∃ v ∈ besselU,
       u * x ∈ unitaryLevel integers 1 T.splitGram ∧ (u * x)⁻¹ * (v * z) ∈ F.congruenceSubgroup :=
     exists_mem_congruenceSubgroup_of_inner_ne_zero Z h_inner
@@ -163,7 +187,20 @@ theorem exists_unit_mem_stableProducts (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
   have hc_mem : c.val ∈ F.stableProducts a x y := hc.ge (by simp)
   have h_volume : volume (F.stableProducts a x y) = P.modulus c := by
     rw [hc, volume_setOf_mul_mem, modulus_inv, inv_inv]
-  exact ⟨c, stableProducts_subset h_near hc_mem, hc_mem, h_volume.le⟩
+  exact ⟨stableProducts_subset h_near hc_mem, hc_mem, h_volume.le⟩
+
+/-- For a large lattice datum and a group Z between the congruence subgroup K(g) and the integral
+group K, if the finite Bessel vectors `Z.besselVector` at two points x and z are not orthogonal,
+then for each a and each y the set 𝔡_a = `F.stableProducts a x y` contains a unit c of A lying in
+the ring `integers`, and has volume at most the modulus of c. -/
+theorem exists_unit_mem_stableProducts (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
+    (h_inner : ⟪Z.besselVector x, Z.besselVector z⟫_ℂ ≠ 0)
+    (ops : Option (ValuationPairOps P.integers) := none) :
+    ∃ c : Aˣ, c.val ∈ integers ∧ c.val ∈ F.stableProducts a x y ∧
+      volume (F.stableProducts a x y) ≤ P.modulus c := by
+  obtain ⟨c, hc⟩ : ∃ c : Aˣ, F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers} :=
+    exists_stableProducts_eq_unit_mul_integers a x y ops
+  exact ⟨c, stableProductGenerator_spec Z a y h_inner hc⟩
 
 /-- Let `F` be a large lattice datum with level unit `F.levelUnit`. Let `Z` be a group between the
 congruence subgroup K(g) and the integral group K. Let `Γ` be a gauge, a notion of size together
@@ -342,7 +379,7 @@ theorem formMajorantGaugeScale_mem {F : PlaceData ι T (m + 1)} [h : IsLargeLatt
 
 /-- The scale is fixed by the involution.
 Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.formMajorantGaugeScale_spec`. -/
-theorem formMajorantGaugeScale_star {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
+theorem formMajorantGaugeScale_star {F : PlaceData ι T (m + 1)} [_h : IsLargeLatticeData F]
     (j : ℕ) (p q : ℕ → Aˣ) :
     star (formMajorantGaugeScale F j p q).val = (formMajorantGaugeScale F j p q).val := by
   simp [formMajorantGaugeScale, star_levelUnit, mul_comm, mul_left_comm]
@@ -501,6 +538,26 @@ lemma selfAdjointCommonMultiple_spec {j : ℕ} {d : Fin 𝔰.ϱ → Aˣ}
       prod_le_prod fun i hi ↦ pow_le_pow_left' (hd_modulus i (by simpa using hi)) 2
     _ = P.modulus C := by simp [C, sq]
 
+open scoped Classical in
+/-- The frame indices from `j` on for which the volume of the stable products is at most `σ²`.
+Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_volume_stableProducts_le`. -/
+noncomputable def smallStableProductIndices (F : PlaceData ι T (m + 1)) (j : ℕ)
+    (σ : ℝ≥0∞) (y x : T.G) : Finset (Fin 𝔰.ϱ) :=
+  univ.filter fun i : Fin 𝔰.ϱ ↦ j ≤ i.val ∧ volume (F.stableProducts i y x) ≤ σ ^ 2
+
+/-- The first index passing the volume bound. -/
+noncomputable def smallStableProductIndex {F : PlaceData ι T (m + 1)} {j : ℕ}
+    {σ : ℝ≥0∞} {y x : T.G} (h : (smallStableProductIndices F j σ y x).Nonempty) : Fin 𝔰.ϱ :=
+  Finset.min' _ h
+
+lemma smallStableProductIndex_spec {F : PlaceData ι T (m + 1)} {j : ℕ} {σ : ℝ≥0∞}
+    {y x : T.G} (h : (smallStableProductIndices F j σ y x).Nonempty) :
+    j ≤ (smallStableProductIndex h).val ∧
+      volume (F.stableProducts (smallStableProductIndex h) y x) ≤ σ ^ 2 := by
+  have hi := Finset.min'_mem (smallStableProductIndices F j σ y x) h
+  simpa only [smallStableProductIndices, smallStableProductIndex, Finset.mem_filter,
+    Finset.mem_univ, true_and] using hi
+
 /-- Let `F` be a large lattice datum with level unit `g`, let `Z` be a group between the congruence
 subgroup of level `g` and the group of integral points, let `n = 𝔰.n`, and let `Γ` be the gauge of
 scale `α`, in which size 1 means that `α` times the element lies in `integers` and
@@ -512,7 +569,7 @@ Weyl elements `weylElem j p` and `weylElem j q`, are near at `j`. Then for some 
 `F.stableProducts i y x`, the coordinates at the dual of e_i of the vectors that are stable at `y`
 and `y * x`, has volume at most `σ ^ 2`.
 Rewritten using `selfAdjointCommonMultiple`. -/
-theorem exists_volume_stableProducts_le {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
+theorem smallStableProductIndices_nonempty {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
     {x y : T.G} (Z : F.IntermediateGroup) {j : ℕ} {p q : ℕ → Aˣ} {Γ : Gauge F} (hj : j ≤ 𝔰.ϱ)
     {α : Aˣ} {hα_mem : α.val ∈ integers} {hα_star : star α.val = α.val}
     (hΓ : Γ = h.gauge α hα_mem hα_star) (hp_head : Γ.IsHead j p) (hq_head : Γ.IsHead j q)
@@ -524,7 +581,10 @@ theorem exists_volume_stableProducts_le {F : PlaceData ι T (m + 1)} [h : IsLarg
     (h_pair : ⟪Z.besselVector y, Z.besselVector (y * x)⟫_ℂ ≠ 0)
     (hp_near : F.IsNear j ((weylElem j p)⁻¹ * y))
     (hq_near : F.IsNear j ((weylElem j q)⁻¹ * (y * x))) :
-    ∃ i : Fin 𝔰.ϱ, j ≤ i ∧ volume (F.stableProducts i y x) ≤ σ ^ 2 := by
+    (smallStableProductIndices F j σ y x).Nonempty := by
+  classical
+  change ∃ i, i ∈ smallStableProductIndices F j σ y x
+  simp only [smallStableProductIndices, Finset.mem_filter, Finset.mem_univ, true_and]
   by_contra! h_large
   -- Each ideal holds a unit `d i` lying in `integers` whose modulus bounds the volume of the ideal.
   have h_units (i : Fin 𝔰.ϱ) : ∃ d : Aˣ, d.val ∈ integers ∧ d.val ∈ F.stableProducts i y x ∧

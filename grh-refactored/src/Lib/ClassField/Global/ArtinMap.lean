@@ -135,46 +135,67 @@ lemma range_abelianLift_comp_artinAt :
       h.denseRange_localArtin.exists_mem_open fibre_open ⟨_, g_mem⟩
     exact ⟨x, (h.abelianLift_artinAt χ x).trans hx⟩
 
+/-- A property of local symbols of units holds at every element of inertia.
+Rewritten from `New.IsPlaceOver.exists_localArtin_eq_of_mem_inertiaGroup`. -/
+lemma of_artinAt_units {g : Γ} (hg : g ∈ inertiaGroup Γ A) {P : Γ → Prop}
+    (h_unit : ∀ x : (LocField v)ˣ, Valued.v x.val = 1 → ∀ g' : Γ,
+      New.artinAt Γ v x = g' → P g') : P g := by
+  obtain ⟨x, hx_unit, hx_art⟩ := h.exists_localArtin_eq_of_mem_inertiaGroup hg
+  exact h_unit x hx_unit g (h.artinAt_eq_of_localArtin_eq hx_art)
+
 /-- Let `A` be a place of `Ω` over `v`. A character `χ` kills all local symbols at `v` exactly when
 it is trivial on the decomposition group of `A`. -/
 lemma artinAt_trivial_iff_decompGroup_le :
     (∀ x : (LocField v)ˣ, abelianLift χ (New.artinAt Γ v x) = 1) ↔ decompGroup Γ A ≤ ker χ := by
   simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_comp_artinAt, Subgroup.eq_bot_iff_forall]
 
+/-- A character trivial on inertia kills the local symbol of every unit.
+Rewritten from `New.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`. -/
+lemma abelianLift_artinAt_unit_eq_one (h_ine : inertiaGroup Γ A ≤ ker χ)
+    {x : (LocField v)ˣ} (hx : Valued.v x.val = 1) :
+    abelianLift χ (New.artinAt Γ v x) = 1 := by
+  obtain ⟨g, hg_ine, hg_art⟩ := h.exists_mem_inertiaGroup_localArtin_eq (Γ := Γ) hx
+  rw [h.artinAt_eq_of_localArtin_eq hg_art, ← mem_ker_iff_abelianLift_eq_one]
+  exact h_ine hg_ine
+
 /-- Let `A` be a place of `Ω` over `v`. A character `χ` kills the local symbols of the units of
 `K_v` exactly when it is trivial on the inertia group of `A`.
 
 This is one side of the mutual annihilation of unramified classes (Milne, Arithmetic Duality
-Theorems, I.2.6), for global characters. -/
+Theorems, I.2.6), for global characters.
+Rewritten from `New.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`. -/
 lemma artinAt_units_trivial_iff_inertiaGroup_le :
     (∀ x : (LocField v)ˣ, Valued.v x.val = 1 → abelianLift χ (New.artinAt Γ v x) = 1) ↔
       inertiaGroup Γ A ≤ ker χ := by
   -- The symbols of the units are exactly the classes of the elements of the inertia group.
   refine ⟨fun h_unit g hg ↦ ?_, fun h_ine x hx ↦ ?_⟩
   · -- An element of the inertia group is the symbol of a unit.
-    obtain ⟨x, hx_unit, hx_art⟩ := h.exists_localArtin_eq_of_mem_inertiaGroup hg
-    rw [mem_ker_iff_abelianLift_eq_one, ← h.artinAt_eq_of_localArtin_eq hx_art]
-    exact h_unit x hx_unit
-  · -- The symbol of a unit is the class of an element `g` of inertia, which `χ` kills.
-    obtain ⟨g, hg_ine, hg_art⟩ := h.exists_mem_inertiaGroup_localArtin_eq (Γ := Γ) hx
-    rw [h.artinAt_eq_of_localArtin_eq hg_art, ← mem_ker_iff_abelianLift_eq_one]
-    exact h_ine hg_ine
+    refine h.of_artinAt_units hg (P := fun g ↦ g ∈ ker χ) (fun x hx g' h_art ↦ ?_)
+    rw [mem_ker_iff_abelianLift_eq_one, ← h_art]
+    exact h_unit x hx
+  · exact h.abelianLift_artinAt_unit_eq_one χ h_ine hx
 
 /-- The local symbol of an unramified character. Let `A` be a place of `Ω` over `v`, let `χ` be
 trivial on the inertia group of `A`, and let `φ` be a Frobenius element at `A`. Then `χ` takes the
 local symbol at `v` of `x ∈ Kˣ` to `(v.valuation K x).log • χ φ`, that is `-(ord_v x • χ φ)` where
 `ord_v x = -(v.valuation K x).log`.
 This is a form of the local reciprocity map in the unramified case (Serre, Local Fields).
-Uniformisers go to geometric Frobenius, hence the minus sign. -/
+Uniformisers go to geometric Frobenius, hence the minus sign.
+Rewritten from `New.IsPlaceOver.abelianLift_artinAt_of_inertiaGroup_le_ker`. -/
 lemma abelianLift_artinAt_of_inertiaGroup_le_ker (h_unr : inertiaGroup Γ A ≤ ker χ) {φ : Γ}
     (hφ : IsFrob A v.q φ) (x : Kˣ) :
     abelianLift χ (New.artinAt Γ v (ideleAt v (principalIdele x))) =
       Multiplicative.ofAdd ((v.valuation K x).log • χ.val φ) := by
-  -- A uniformiser `π` of the completion whose local symbol is the class of `φ⁻¹`.
-  obtain ⟨π, hπ_val, hπ_art⟩ := h.exists_localArtin_eq_of_isFrob (by rwa [inv_inv] :
-    IsFrob A v.q φ⁻¹⁻¹)
-  have h_art_π : New.artinAt Γ v π = ((φ⁻¹ : Γ) : TopologicalAbelianization Γ) :=
+  let π := uniformizer v
+  have hπ_val : Valued.v π.val = WithZero.exp (-1) := v_uniformizer v
+  obtain ⟨ψ, hψ, hπ_art⟩ := h.exists_isFrob_localArtin_eq_inv (Γ := Γ) hπ_val
+  have h_art_π : New.artinAt Γ v π = (((ψ : Γ)⁻¹ : Γ) : TopologicalAbelianization Γ) :=
     h.artinAt_eq_of_localArtin_eq hπ_art
+  have h_same : χ.val (ψ : Γ) = χ.val φ := by
+    have hχ : toHom χ ((ψ : Γ)⁻¹ * φ) = 1 := h_unr (hψ.inv_mul_mem_inertiaGroup hφ)
+    have h_eq : toHom χ (ψ : Γ) = toHom χ φ := by
+      simpa only [map_mul, map_inv, inv_mul_eq_one] using hχ
+    exact congrArg Multiplicative.toAdd h_eq
   -- Multiplying `x` by the power of `π` that cancels its valuation gives a unit, and an
   -- unramified `χ` kills the symbol of a unit.
   let u : (LocField v)ˣ := ideleAt v (principalIdele x) * π ^ (v.valuation K x).log
@@ -182,9 +203,7 @@ lemma abelianLift_artinAt_of_inertiaGroup_le_ker (h_unr : inertiaGroup Γ A ≤ 
     have h_cancel : v.valuation K x * WithZero.exp (-(v.valuation K x).log) = 1 := by
       rw [WithZero.exp_neg, WithZero.exp_log (by simp), mul_inv_cancel₀ (by simp)]
     simpa [u, ideleAt, hπ_val] using h_cancel
-  have h_unit_symbol : abelianLift χ (New.artinAt Γ v u) = 1 :=
-    (h.artinAt_units_trivial_iff_inertiaGroup_le χ).mpr h_unr u hu
-  simpa [u, h_art_π, mul_inv_eq_one] using h_unit_symbol
+  simpa [u, h_art_π, h_same, mul_inv_eq_one] using h.abelianLift_artinAt_unit_eq_one χ h_unr hu
 
 end IsPlaceOver
 

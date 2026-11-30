@@ -34,7 +34,7 @@ ROLE_BY_SUFFIX = [("integral_forms_long", "C：整な形式は長い"), ("exists
                   ("span_short_integralRamified_eq_top", "A：短い形式（張る）"), ("indexLe_normalizedPoincare", "A：短い形式（指数）"),
                   ("short_forms", "A：短い形式"), ("enough_forms", "B：十分な形式"),
                   ("ramifiedColumns_fill_rows", "filling"), ("isSpread_goodPoincare", "filling"), ("seesaw", "シーソー恒等式"),
-                  ("seesaw_identity", "シーソー恒等式"), ("exists_besselSystem", "ベッセルの系"), ("exchange_theorem", "交換恒等式"),
+                  ("seesaw_identity", "シーソー恒等式"), ("besselSystem_spec", "ベッセルの系"), ("exchange_theorem", "交換恒等式"),
                   ("exchange_identity", "交換恒等式"), ("laplace_method", "ラプラス法")]
 
 

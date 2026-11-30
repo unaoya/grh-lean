@@ -19,7 +19,7 @@ that is, with `κ(τ) ≤ l_τ ≤ κ(τ) + x ^ 42` at all places `τ`. Here `v`
 * `New.Data.isResolution_resolutionVectors`: a tight frame of length `M`, divided by an integer of
   `K` of norm `M`, is a resolution of the identity.
 * `New.Data.leastValLE_six_zero_of_inert`: at an inert prime, `val₆(ν) ≤ 0` in all degrees.
-* `New.Data.exists_hasNormalForm_resolutionForms`: at an inert prime the theta product along the
+* `New.Data.hasNormalForm_resolutionForms_atRoot`: at an inert prime the theta product along the
   frame has a normal form with unit leading coefficients.
 * `New.Data.leastValLE_twelve`: `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime `p`.
 
@@ -233,16 +233,22 @@ For a tight frame `w` of length `M = D.M` with multiplicities `c`, the theta pro
 the series `W` in the variables `z_τ` and the numbers `λ_(e j) = lam e j` are integral,
 `c_ϖ = ϖ ^ (p + 1) / p`, and `Γ_e` is the coupling `∑ z_τ ^ p ^ e * z_(-p ^ e * τ)` of the places
 `τ` with their partners, for `e` in `partnerExponents P.d p`, the set of odd numbers. Moreover `ϖ`
-has valuation `ρ_p = varpiValuation P.d p = 1 / (p² - 1)`, and `λ_(e 0)` is a unit for odd `e`. -/
-lemma exists_hasNormalForm_resolutionForms (D : Data P) {w : J → D.E} {c : J → ℕ}
-    (hw : IsTightFrame w c D.M) (h_inert : chiK P.d p = -1) :
-    ∃ (ϖ : ℂ_[p]) (lam : ℕ → ℕ → valRingCp p),
-      ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
+has valuation `ρ_p = varpiValuation P.d p = 1 / (p² - 1)`, and `λ_(e 0)` is a unit for odd `e`.
+Rewritten from `New.Data.exists_hasNormalForm_resolutionForms`. -/
+lemma hasNormalForm_resolutionForms_atRoot (D : Data P) {w : J → D.E} {c : J → ℕ}
+    (hw : IsTightFrame w c D.M) (h_inert : chiK P.d p = -1) {ϖ : ℂ_[p]}
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    let hp : chiK P.d p ≠ 1 := by norm_num [h_inert]
+    let hϖ := (P.cmCurve.scaledFormalSeries_spec h_root).1
+    let scale : valRingCp p := ⟨D.taylorScale, (D.norm_taylorScale hp).le⟩
+    let lam (e j : ℕ) := scale ^ ((p ^ e + 1) * p ^ j) * P.cmCurve.exponentCouplingCoefficient hp hϖ e j
+    ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
       (∀ e : ℕ, Odd e → IsUnit (lam e 0)) ∧
       HasNormalForm (partnerExponents P.d p) (P.partner D.towerExp p) ϖ lam
         (P.cmCurve.thetaProd (P.resolutionForms D.towerExp w) c) := by
   have h_nonsplit : chiK P.d p ≠ 1 := by norm_num [h_inert]
-  obtain ⟨ϖ, lam, hϖ, h_lam_unit, h_form⟩ := P.exists_hasNormalForm D.towerExp h_nonsplit
+  obtain ⟨hϖ, h_lam_unit, h_form⟩ := P.hasNormalForm_atRoot D.towerExp h_nonsplit h_root
+  let lam := P.cmCurve.exponentCouplingCoefficient h_nonsplit hϖ
   have hΘ : HasNormalForm (partnerExponents P.d p) (P.partner D.towerExp p) ϖ lam
       (P.cmCurve.thetaProd (daggerForms (D.resolutionVectors w)) c) := by
     simpa only [mul_one] using h_form (D.resolutionVectors w) c
@@ -251,8 +257,7 @@ lemma exists_hasNormalForm_resolutionForms (D : Data P) {w : J → D.E} {c : J �
   -- the scale `𝔰` is a unit, so it keeps the `λ_(e 0)` units
   let 𝔰 : valRingCp p := ⟨D.taylorScale, (D.norm_taylorScale h_nonsplit).le⟩
   have h𝔰 : IsUnit 𝔰 := isUnit_integer_iff_norm_eq_one.2 (D.norm_taylorScale h_nonsplit)
-  refine ⟨ϖ, fun e j ↦ 𝔰 ^ ((p ^ e + 1) * p ^ j) * lam e j, hϖ,
-    fun e he ↦ (h𝔰.pow _).mul (h_lam_unit h_inert e he), ?_⟩
+  refine ⟨hϖ, fun e he ↦ (h𝔰.pow _).mul (h_lam_unit h_inert e he), ?_⟩
   rw [resolutionForms_eq_smul, CMLattice.thetaProd_smul]
   exact hΘ.rescale 𝔰
 
@@ -549,8 +554,8 @@ lemma leastValLE_twelve_of_lt (D : Data P) {p : ℕ} [hp : Fact p.Prime] {l : D.
     exact ⟨(D.partner_bijective p 1).injective h_end, rfl⟩
   obtain ⟨η, h_decomp⟩ :=
     exists_add_of_le (D.powerDegree_add_partnerDegree_le_of_k_lt (j := j) hl hk fun _ ↦ rfl)
-  obtain ⟨ϖ, lam, hϖ, h_lam_unit, h_normal⟩ :=
-    D.exists_hasNormalForm_resolutionForms (p := p) hw h_inert
+  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, h_lam_unit, h_normal⟩ := D.hasNormalForm_resolutionForms_atRoot hw h_inert h_root
   have h_couple : P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 6
       (powerDegree p univ 1 j + partnerDegree (P.partner D.towerExp p) univ 1 j)
         (-∑ τ : D.Φ, (j τ : ℝ)) :=
@@ -598,8 +603,8 @@ lemma leastValLE_six_of_isNearPair (D : Data P) {p : ℕ} [Fact p.Prime] [PadicP
   · -- Without near pairs, in particular for `p = d`, the degree is `0`.
     simpa [powerDegree, partnerDegree] using leastValLE_zero
   have h_inert : chiK P.d p = -1 := (he τ hτ).inert
-  obtain ⟨ϖ, lam, hϖ, h_lam_unit, h_normal⟩ :=
-    D.exists_hasNormalForm_resolutionForms (p := p) hw h_inert
+  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, h_lam_unit, h_normal⟩ := D.hasNormalForm_resolutionForms_atRoot hw h_inert h_root
   exact (P.cmCurve.leastValLE_six_of_isCouplingFamily h_inert hp2 (D.norm_resolutionForms_le_one hw)
     hϖ h_lam_unit h_normal (D.isCouplingFamily_of_isNearPair h_nonsplit hk he) j).2
 

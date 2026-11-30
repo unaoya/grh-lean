@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.ClassField.GaloisCohomology.ProfiniteCharacters
 
 /-!
 # Shapiro's lemma, corestriction and reduction of H² statements to steps of prime index

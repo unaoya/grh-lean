@@ -24,7 +24,8 @@ def decls(root,rel):
     return cache[k]
 def remap(rel,line):
     a=decls(OLD,rel); b=decls(NEW,rel)
-    if a is None or b is None: return None,'nofile'
+    if a is None: return None,'nofile'
+    if b is None: b=[]   # 新しい版にファイルが無い（ファイルごと移った）：宣言の名前で探す
     prev=[(l,n) for l,n in a if l<=line]
     if not prev: return None,'nodecl'
     l0,name=prev[-1]

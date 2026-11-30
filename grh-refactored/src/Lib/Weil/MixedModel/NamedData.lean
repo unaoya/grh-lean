@@ -75,6 +75,15 @@ def heisenbergCombination (S : Set (FinPlace E)) : ((n → 𝔸f E) →₀ ℂ) 
   Finsupp.lift (𝒮 V →L[ℂ] 𝒮 V) ℂ (n → 𝔸f E) fun y ↦
     V.ϱ (finVec (idem S.conjClosure • y)) ∘L V.projOn S
 
+/-- Name a function using a supplied section and retraction for the Schrödinger combinations.
+Rewritten from `New.Space.schrodingerOp`. -/
+def schrodingerOpFromRangeSection (S : Set (FinPlace E))
+    (sectionMap : (schrodingerCombination (n := n) S).range →ₗ[ℂ] (n → 𝔸f E) →₀ ℂ)
+    (retraction : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] (schrodingerCombination (n := n) S).range) :
+    ((n → 𝔸f E) → ℂ) →ₗ[ℂ] 𝒮 V →L[ℂ] 𝒮 V :=
+  V.heisenbergCombination S ∘ₗ generalizedInverseFromRange (schrodingerCombination S)
+    sectionMap retraction
+
 /-- The linear map Ψ ↦ Ψ⊗ from functions on finite adelic vectors to operators on 𝒮(V):
 `New.Space.heisenbergCombination` of chosen coefficients c, with `New.schrodingerCombination` c = Ψ
 when such exist. -/
@@ -279,6 +288,25 @@ lemma schrodingerOp_schrodingerCombination (c : (n → 𝔸f E) →₀ ℂ) (f :
   -- chooses.
   refine sub_eq_zero.mp (V.eq_zero_of_dataInner_self ?_)
   grind [schrodingerOp, dataInner_heisenbergCombination, LinearMap.comp_apply]
+
+/-- On the range of the combination map the supplied splitting gives the same naming operator.
+Rewritten from `New.Space.schrodingerOp_schrodingerCombination`. -/
+lemma schrodingerOpFromRangeSection_spec
+    (sectionMap : (schrodingerCombination (n := n) S).range →ₗ[ℂ] (n → 𝔸f E) →₀ ℂ)
+    (retraction : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] (schrodingerCombination (n := n) S).range)
+    (h_section : ∀ y, (schrodingerCombination S).rangeRestrict (sectionMap y) = y)
+    (h_retraction : ∀ y : (schrodingerCombination S).range, retraction y.val = y)
+    (hΨ : Ψ ∈ (schrodingerCombination S).range) :
+    V.schrodingerOpFromRangeSection S sectionMap retraction Ψ = V.schrodingerOp S Ψ := by
+  obtain ⟨c, rfl⟩ := hΨ
+  let d := generalizedInverseFromRange (schrodingerCombination S) sectionMap retraction
+    (schrodingerCombination S c)
+  have hd : schrodingerCombination S d = schrodingerCombination S c :=
+    generalizedInverseFromRange_spec (schrodingerCombination S) sectionMap retraction
+      h_section h_retraction c
+  ext f : 1
+  change V.heisenbergCombination S d f = V.schrodingerOp S (schrodingerCombination S c) f
+  rw [← V.schrodingerOp_schrodingerCombination hS d f, hd]
 
 /-- Let `S` be disjoint from its conjugate. Then `schrodingerOp S` of the Schrödinger translate
 `schrodingerAct S y` of the indicator `boxIndicator n S` sends `f` to `V.ϱ (finVec y₊)` applied to

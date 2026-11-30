@@ -1,8 +1,8 @@
 module
 
-public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
-public import Lib.Weil.Construction.WeilData
+public import Lib.General.LinearAlgebra.ComplexUnitaryMatrices
 public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
 
 /-!
 # Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one
@@ -18,7 +18,6 @@ The last gives a condition under which a Hermitian form takes the value `1` on a
 * `New.exists_orthonormal_mul`: the columns of a complex matrix with a left inverse
   (`New.HasLeftInv`) become orthonormal after right multiplication by an invertible matrix `b` that
   is block triangular for a given weight `wt` on the columns: `b i j = 0` whenever `wt j < wt i`.
-* `New.IsTightFrame`: vectors of `𝔞₀`, with multiplicities, that form a tight frame of `ℂ^Φ`.
 * `New.exists_polar`: `g = k * z` with `k` unitary and `z` positive definite and an exponential.
 * `New.isAccretive_blockDiagPart_inv_mul`: the block diagonal part of `g` is invertible and
   `(blockDiagPart ε g)⁻¹ * g` is accretive.
@@ -31,7 +30,6 @@ Notions from other files:
 * `New.unitaryLie J`: the Lie algebra of this group for `J = signMatrix ε`: the real vector space
   of complex matrices `X` with `Xᴴ * J + J * X = 0`; `New.expU X` is `exp X` in the group.
 * `Matrix.IsAccretive z`: the matrix `z + zᴴ` is positive definite.
-* `New.WeilData E`: data on a CM field `E`; only its finite idele `α` is used here.
 -/
 
 /-! ## Gram–Schmidt with a block triangular change of basis -/
@@ -109,41 +107,6 @@ lemma New.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [Decid
   exact ⟨_, orderedOrthonormalMultiplier_spec hwt hX_inj⟩
 
 end GramSchmidt
-
-/-!
-## Tight frames in the lattice 𝔞₀
-
-For a CM field `E` with CM type `Φ` (`New.CMType`) and the finite idele `α` of `New.WeilData`,
-`𝔞₀ = E ∩ α Ô` is a lattice in `ℂ^Φ`; `New.Ô` is the ring of integral finite adeles.
--/
-
-namespace New
-
-variable {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I]
-
-/-- The finite image of a family w of elements of E: the finite adelic vector α⁻¹w, with α the
-idele of the Weil data. -/
-noncomputable def finiteImage : (I → E) →ₗ[E] I → 𝔸f E :=
-  ((WeilData.α (E := E))⁻¹.val • Algebra.linearMap E (𝔸f E)).compLeft I
-
-/-- The w_i lie in the lattice E ∩ αÔ and, taken m_i times, form a tight frame with frame bound M.
-That is, ∑ m_i Φσ(w_i)·conj(Φτ(w_i)) = Mδ_{στ} for all infinite places σ, τ of E, with Φ the CM
-type. -/
-structure IsTightFrame (m : I → ℕ) (M : ℕ) : Prop where
-  /-- Each w_i lies in the lattice E ∩ αÔ. -/
-  finiteImage_mem : ∀ i : I, finiteImage w i ∈ Ô E
-  /-- The matrix ∑ m_i Φσ(w_i)·conj(Φτ(w_i)) is M times the identity. -/
-  sum_mul_conj : ∀ σ τ : NumberField.InfinitePlace E,
-    ∑ i : I, m i * (Φ σ (w i) * starRingEnd ℂ (Φ τ (w i))) = if σ = τ then (M : ℂ) else 0
-
-/-- Let E be a CM field with CM type Φ and Weil data. If the w_i, taken with multiplicities m_i, are
-a tight frame with bound M (they lie in the lattice E ∩ αÔ and ∑ m_i Φσ(w_i)·conj(Φτ(w_i)) = Mδ_στ),
-then so is the family with each w_i repeated m_i times, all with multiplicity one. -/
-lemma IsTightFrame.repeat_vectors {m : I → ℕ} {M : ℕ} (hw : IsTightFrame w m M) :
-    IsTightFrame (fun x : Σ i : I, Fin (m i) ↦ w x.1) 1 M :=
-  ⟨fun x ↦ hw.finiteImage_mem x.1, fun σ τ ↦ by simpa [Fintype.sum_sigma] using hw.sum_mul_conj σ τ⟩
-
-end New
 
 /-! ## Polar decomposition in U(p,q) and accretive matrices -/
 
@@ -259,8 +222,28 @@ section HermitianRepresentsOne
 
 open Matrix ComplexOrder
 
+/-- Rescale a supplied vector by the inverse square root of its real form value.
+Rewritten from `New.exists_mem_dotProduct_mulVec_eq_one`. -/
+noncomputable def New.normalizeHermitianVector {m : Type*} [Fintype m]
+    (β : Matrix m m ℂ) (v : m → ℂ) : m → ℂ :=
+  ((√((star v ⬝ᵥ β *ᵥ v).re))⁻¹ : ℂ) • v
+
+/-- A vector of positive form value normalizes to form value one in the same subspace. -/
+lemma New.normalizeHermitianVector_spec {m : Type*} [Fintype m] {β : Matrix m m ℂ}
+    (hβ : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) {v : m → ℂ}
+    (hv : v ∈ S) (h_pos : 0 < (star v ⬝ᵥ β *ᵥ v).re) :
+    let w := normalizeHermitianVector β v
+    w ∈ S ∧ star w ⬝ᵥ β *ᵥ w = 1 := by
+  have h_real : (star v ⬝ᵥ β *ᵥ v).im = 0 := hβ.im_star_dotProduct_mulVec_self v
+  set c : ℝ := (star v ⬝ᵥ β *ᵥ v).re with hc
+  have h_scale : (√c)⁻¹ * ((√c)⁻¹ * c) = 1 := by simp [field, Real.sq_sqrt h_pos.le]
+  change ((√c)⁻¹ : ℂ) • v ∈ S ∧ _
+  refine ⟨S.smul_mem _ hv, ?_⟩
+  simp [normalizeHermitianVector, Complex.ext_iff, h_real, mulVec_smul, ← hc, h_scale]
+
 /-- If the form `v ↦ star v ⬝ᵥ β *ᵥ v` of a Hermitian matrix `β` is not negative semidefinite on a
-subspace `S`, then it takes the value `1` on `S`. -/
+subspace `S`, then it takes the value `1` on `S`.
+HANDOFF: use `New.normalizeHermitianVector` with a supplied vector of positive value. -/
 lemma New.exists_mem_dotProduct_mulVec_eq_one {m : Type*} [Fintype m] {β : Matrix m m ℂ}
     (hβ : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) (hS : ¬∀ v ∈ S, star v ⬝ᵥ β *ᵥ v ≤ 0) :
     ∃ v ∈ S, star v ⬝ᵥ β *ᵥ v = 1 := by
@@ -268,9 +251,6 @@ lemma New.exists_mem_dotProduct_mulVec_eq_one {m : Type*} [Fintype m] {β : Matr
   obtain ⟨v, hv, h_not_le⟩ := not_forall₂.1 hS
   have h_real : (star v ⬝ᵥ β *ᵥ v).im = 0 := hβ.im_star_dotProduct_mulVec_self v
   have h_pos : 0 < (star v ⬝ᵥ β *ᵥ v).re := by simpa [Complex.le_def, h_real] using h_not_le
-  set c : ℝ := (star v ⬝ᵥ β *ᵥ v).re with hc
-  have h_scale : (√c)⁻¹ * ((√c)⁻¹ * c) = 1 := by simp [field, Real.sq_sqrt h_pos.le]
-  exact ⟨((√c)⁻¹ : ℂ) • v, S.smul_mem _ hv, by
-    simp [Complex.ext_iff, h_real, mulVec_smul, ← hc, h_scale]⟩
+  exact ⟨normalizeHermitianVector β v, normalizeHermitianVector_spec hβ S hv h_pos⟩
 
 end HermitianRepresentsOne

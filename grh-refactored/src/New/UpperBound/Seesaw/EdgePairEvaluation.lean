@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges
 public import Lib.Weil.MixedModel.AdaptedSplitting
@@ -544,40 +544,44 @@ lemma mem_zeroTermLattice_iff {D : V.Splitting V₀ p} {g : Gf E n₀} {c : Matr
 
 end
 
-/-- Let `D` be a splitting of `V` over `V₀`, with finite parts `i = D.iFin` of the embedding of `V₀`
-and `k = D.isotropicBasisFin` of the isotropic frame, whose columns are indexed by `p`. There are a
-finite point `g` of the unitary group of `V₀` and a matrix `c` such that `i g + k c` has entries in
-`Ô`. -/
-lemma exists_isIntMatrix_iFin_mul_add_isotropicBasisFin_mul (D : V.Splitting V₀ p) :
-    ∃ (g : Gf E n₀) (c : Matrix p n₀ (𝔸f E)),
-      IsIntMatrix (Ô E) (D.iFin * (g : Matrix n₀ n₀ (𝔸f E)) + D.isotropicBasisFin * c) := by
-  -- Take `h` adapted to the splitting with `h⁻¹` a radical element times a Levi element. The lift
-  -- is the finite part of `h⁻¹ i`, a block of the adapted frame.
-  obtain ⟨c, b, a, g, h, h_adapted, h_one⟩ : ∃ (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E))
-      (a : GL p (𝔸 E)) (g : G E s₀) (h : G E s),
-      D.IsAdapted h 1 ∧ 1 = D.radicalElement c b * D.levi (a, g) * h :=
-    D.exists_eq_radicalElement_mul_levi_mul_isAdapted 1
+/-- The finite radical correction to the middle block of the inverse adapted frame.
+Rewritten from `New.Seesaw.exists_isIntMatrix_iFin_mul_add_isotropicBasisFin_mul`. -/
+def adaptedZeroTermCorrection (c : Matrix n₀ p (𝔸 E)) (g : G E s₀) :
+    Matrix p n₀ (𝔸f E) :=
+  (cᴴ * stdForm E s₀ * g.adeleMatrix).map snd
+
+/-- The middle block of the inverse adapted frame is integral. The radical correction and the
+finite part of the Levi factor give its two summands.
+Rewritten from `New.Seesaw.exists_isIntMatrix_iFin_mul_add_isotropicBasisFin_mul`. -/
+lemma isIntMatrix_iFin_mul_add_adaptedZeroTermCorrection (D : V.Splitting V₀ p)
+    {c : Matrix n₀ p (𝔸 E)} {b : Matrix p p (𝔸 E)} {a : GL p (𝔸 E)}
+    {g : G E s₀} {h : G E s} (h_adapted : D.IsAdapted h 1)
+    (h_one : 1 = D.radicalElement c b * D.levi (a, g) * h) :
+    IsIntMatrix (Ô E) (D.iFin * (g.2 : Matrix n₀ n₀ (𝔸f E)) +
+      D.isotropicBasisFin * adaptedZeroTermCorrection c g) := by
   have h_inv : D.radicalElement c b * D.levi (a, g) = h⁻¹ := eq_inv_of_mul_eq_one_left h_one.symm
   set c' : Matrix p n₀ (𝔸 E) := cᴴ * stdForm E s₀ * g.adeleMatrix with hc'
   have h_col : h⁻¹.adeleMatrix * D.iAdelic = D.iAdelic * g.adeleMatrix + D.kAdelic * c' := by
     rw [← h_inv, G.adeleMatrix_mul, Matrix.mul_assoc, levi_mul_iAdelic,
       ← Matrix.mul_assoc, radicalElement_mul_iAdelic, Matrix.add_mul, hc',
         Matrix.mul_assoc D.kAdelic]
-  refine ⟨g.2, c'.map snd, fun i j ↦ ?_⟩
+  intro i j
   have h_entry : (D.iFin * (g.2 : Matrix n₀ n₀ (𝔸f E)) + D.isotropicBasisFin * c'.map snd) i j =
       ((h⁻¹.adeleMatrix * D.iAdelic) i j).2 := by
     rw [h_col]
     simp [Matrix.mul_apply, Prod.snd_sum]
+  change (D.iFin * (g.2 : Matrix n₀ n₀ (𝔸f E)) + D.isotropicBasisFin * c'.map snd) i j ∈ Ô E
   simpa [h_entry, frameAt, Matrix.mul_fromCols] using h_adapted.2 i (Sum.inr j)
 
-/-- The lattice `L' = zeroTermLattice D` is the image of the standard lattice of `V₀` under a finite
-point of the unitary group. -/
-lemma exists_zeroTermLattice_eq_map (D : V.Splitting V₀ p) :
-    ∃ g : Gf E n₀,
-      zeroTermLattice D = (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g) := by
-  obtain ⟨g, c, hB⟩ := exists_isIntMatrix_iFin_mul_add_isotropicBasisFin_mul D
-  exact ⟨g, le_antisymm (fun w hw ↦ ⟨g⁻¹ • w, (mem_zeroTermLattice_iff rfl hB).1 hw,
-    smul_inv_smul g w⟩) (map_stdLattice_le_zeroTermLattice rfl hB)⟩
+omit [WeilData E] in
+/-- An integral frame identifies the zero-term lattice with the image of the standard lattice.
+Rewritten from `New.Seesaw.exists_zeroTermLattice_eq_map`. -/
+lemma zeroTermLattice_eq_map_of_intFrame {D : V.Splitting V₀ p} {g : Gf E n₀}
+    {c : Matrix p n₀ (𝔸f E)}
+    (hB : IsIntMatrix (Ô E) (D.iFin * (g : Matrix n₀ n₀ (𝔸f E)) + D.isotropicBasisFin * c)) :
+    zeroTermLattice D = (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g) :=
+  le_antisymm (fun w hw ↦ ⟨g⁻¹ • w, (mem_zeroTermLattice_iff rfl hB).1 hw,
+    smul_inv_smul g w⟩) (map_stdLattice_le_zeroTermLattice rfl hB)
 
 /-- For a finite point `g` of the unitary group, the image `g Ô ^ n` of the standard lattice is its
 own dual: it consists of the `w` with `selfDualAddChar E (x* w) = 1` for all `x` in it. Here
@@ -601,8 +605,10 @@ lemma mem_map_stdLattice_iff_selfDualAddChar (g : Gf E n) {w : n → 𝔸f E} :
 `selfDualAddChar E (x* w) = 1` for all `x` in `L'`. -/
 lemma mem_zeroTermLattice_iff_selfDualAddChar (D : V.Splitting V₀ p) {w : n₀ → 𝔸f E} :
     w ∈ zeroTermLattice D ↔ ∀ x ∈ zeroTermLattice D, selfDualAddChar E (star x ⬝ᵥ w) = 1 := by
-  obtain ⟨g, hg⟩ := exists_zeroTermLattice_eq_map D
-  simpa only [hg] using mem_map_stdLattice_iff_selfDualAddChar g
+  obtain ⟨c, b, a, g, h, h_adapted, h_one⟩ := D.exists_eq_radicalElement_mul_levi_mul_isAdapted 1
+  have h_frame := isIntMatrix_iFin_mul_add_adaptedZeroTermCorrection D h_adapted h_one
+  have h_map := zeroTermLattice_eq_map_of_intFrame h_frame
+  simpa only [h_map] using mem_map_stdLattice_iff_selfDualAddChar g.2
 
 /-- If `L' = zeroTermLattice D` contains the image of the standard lattice under a unitary element,
 the two lattices are equal, because each is its own dual. -/

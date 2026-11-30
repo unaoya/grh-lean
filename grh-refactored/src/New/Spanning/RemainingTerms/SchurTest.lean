@@ -2,6 +2,7 @@ module
 
 public import New.Spanning.RemainingTerms.OneRealPlace
 public import New.Spanning.Unfolding.AmplitudeSums
+public import New.Spanning.RemainingTerms.Box
 
 /-!
 # Schur's test: Cauchy–Schwarz and integration in stages

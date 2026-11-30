@@ -1,10 +1,10 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
 public import Lib.PadicHodge.Characters
-public import Lib.PadicHodge.Limit.TraceLimit
+public import Lib.GaloisRep.Main.TraceLimit
 public import Lib.Shimura.HeckeTower.HeckeData
 
 /-!

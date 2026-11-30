@@ -5,8 +5,8 @@ public import New.Derivatives.FormalGroup.ThetaProducts
 /-!
 # Derivatives of integral expansions
 
-* `New.exists_monomial_max_norm_coeff`: among the integral series in the `f i`, times a fixed
-  series, a monomial of degree at most `|α|` has the largest coefficient at `α`.
+* `New.monomialCoeffMax`: the largest possible norm of a coefficient in an integral series in the
+  `f i` times a fixed series, computed over the monomials of degree at most `|α|`.
 * `New.CMLattice.katz_divisibility_bound`: for every `n` some `g ∈ 𝒪[[y]]` has `v(g⁽ⁿ⁾(0)) ≤ γ_p n`,
   where `γ_p = 1 / (p - 1) - ρ_p`.
 
@@ -42,21 +42,87 @@ namespace New
 
 variable {p : ℕ} [Fact p.Prime] {I X : Type} [Fintype X]
 
-/-- Let the `f i` be finitely many series over `ℂ_p` without constant term (`HasSubst f`), and let
-`s` be a series. There is a monomial `∏ f i ^ m i` with `|m| ≤ |α|` such that the coefficient at `α`
-of `(∏ f i ^ m i) * s` is at least as large in norm as that of `G(f) * s`, for every series `G` over
-the valuation ring of `ℂ_p`; `seriesToCp G` is `G` read over `ℂ_p`. -/
-lemma exists_monomial_max_norm_coeff [Fintype I] {f : I → MvPowerSeries X ℂ_[p]} (hf : HasSubst f)
-    (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) :
-    ∃ m : I →₀ ℕ, m.degree ≤ α.degree ∧ ∀ G : MvPowerSeries I (valRingCp p),
-      ‖coeff α ((seriesToCp G).subst f * s)‖ ≤ ‖coeff α ((∏ i : I, f i ^ m i) * s)‖ := by
-  -- Only the monomials of degree at most `|α|` contribute to the coefficient at `α`. Take the one
-  -- with the largest contribution; integral combinations are no larger (ultrametric inequality).
+/-- The monomial exponents of degree at most `n`. -/
+noncomputable def boundedMonomials (I : Type) [Finite I] (n : ℕ) : Finset (I →₀ ℕ) :=
+  (finite_of_degree_le n).toFinset
+
+@[simp]
+lemma mem_boundedMonomials [Finite I] {n : ℕ} {m : I →₀ ℕ} :
+    m ∈ boundedMonomials I n ↔ m.degree ≤ n := by
+  simp [boundedMonomials]
+
+lemma boundedMonomials_nonempty (I : Type) [Finite I] (n : ℕ) :
+    (boundedMonomials I n).Nonempty :=
+  ⟨0, by simp⟩
+
+/-- Take the greatest coefficient norm among the monomials of degree at most `|α|`.
+Rewritten from `New.exists_monomial_max_norm_coeff`. -/
+noncomputable def monomialCoeffMax [Fintype I] (f : I → MvPowerSeries X ℂ_[p])
+    (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) : ℝ :=
+  (boundedMonomials I α.degree).sup' (boundedMonomials_nonempty I α.degree) fun m ↦
+    ‖coeff α ((∏ i : I, f i ^ m i) * s)‖
+
+omit [Fintype X] in
+/-- A uniform upper bound over the bounded monomials bounds their coefficient maximum.
+Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+lemma monomialCoeffMax_le [Fintype I] (f : I → MvPowerSeries X ℂ_[p])
+    (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) {B : ℝ}
+    (h : ∀ m : I →₀ ℕ, m.degree ≤ α.degree →
+      ‖coeff α ((∏ i : I, f i ^ m i) * s)‖ ≤ B) :
+    monomialCoeffMax f s α ≤ B :=
+  Finset.sup'_le _ _ fun m hm ↦ h m (mem_boundedMonomials.1 hm)
+
+/-- Take the first maximizing monomial among the entries of the supplied order
+with degree at most `α.degree`.
+Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+noncomputable def monomialCoeffMaximizer [Fintype I] (order : List (I →₀ ℕ))
+    (f : I → MvPowerSeries X ℂ_[p]) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) : I →₀ ℕ :=
+  ((order.filter fun m ↦ decide (m.degree ≤ α.degree)).argmax fun m ↦
+    ‖coeff α ((∏ i : I, f i ^ m i) * s)‖).getD 0
+
+omit [Fintype X] in
+/-- A complete order yields a bounded exponent that attains the maximum.
+Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+lemma monomialCoeffMaximizer_spec [Fintype I] (order : List (I →₀ ℕ))
+    (f : I → MvPowerSeries X ℂ_[p]) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ)
+    (h_cover : ∀ m : I →₀ ℕ, m.degree ≤ α.degree → m ∈ order) :
+    let e := monomialCoeffMaximizer order f s α
+    e.degree ≤ α.degree ∧ monomialCoeffMax f s α = ‖coeff α ((∏ i : I, f i ^ e i) * s)‖ := by
+  let candidates := order.filter fun m ↦ decide (m.degree ≤ α.degree)
+  let v (m : I →₀ ℕ) := ‖coeff α ((∏ i : I, f i ^ m i) * s)‖
+  have h_mem (m : I →₀ ℕ) (hm : m.degree ≤ α.degree) : m ∈ candidates :=
+    List.mem_filter.mpr ⟨h_cover m hm, decide_eq_true hm⟩
+  cases h_arg : candidates.argmax v with
+  | none =>
+    have h_zero : (0 : I →₀ ℕ) ∈ candidates := h_mem 0 (by simp)
+    rw [List.argmax_eq_none.mp h_arg] at h_zero
+    exact False.elim (List.not_mem_nil h_zero)
+  | some e =>
+    have h_e : e ∈ candidates.argmax v := by simp [h_arg]
+    have he_deg : e.degree ≤ α.degree :=
+      of_decide_eq_true (List.mem_filter.mp (List.argmax_mem h_e)).2
+    have h_value : monomialCoeffMaximizer order f s α = e := by
+      change (candidates.argmax v).getD 0 = e
+      rw [h_arg]
+      rfl
+    dsimp only
+    rw [h_value]
+    refine ⟨he_deg, le_antisymm (monomialCoeffMax_le f s α fun m hm ↦ ?_)
+      (Finset.le_sup' v (mem_boundedMonomials.2 he_deg))⟩
+    change v m ≤ v e
+    exact List.le_of_mem_argmax (h_mem m hm) h_e
+
+/-- For integral coefficients, substitution into series with zero constant coefficient is bounded
+at `α` by the maximum over the contributing monomials.
+Rewritten from `New.exists_monomial_max_norm_coeff`. -/
+lemma norm_coeff_subst_mul_le_monomialCoeffMax [Fintype I] {f : I → MvPowerSeries X ℂ_[p]}
+    (hf : HasSubst f) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ)
+    (G : MvPowerSeries I (valRingCp p)) :
+    ‖coeff α ((seriesToCp G).subst f * s)‖ ≤ monomialCoeffMax f s α := by
   let a (d : I →₀ ℕ) : ℂ_[p] := coeff α ((∏ i : I, f i ^ d i) * s)
-  obtain ⟨m, hm_deg, hm_max⟩ : ∃ m ∈ {d : I →₀ ℕ | d.degree ≤ α.degree},
-      ∀ d ∈ {d : I →₀ ℕ | d.degree ≤ α.degree}, ‖a d‖ ≤ ‖a m‖ :=
-    Set.exists_max_image _ _ (finite_of_degree_le _) ⟨0, by simp⟩
-  refine ⟨m, hm_deg, fun G ↦ ?_⟩
+  have h_nonneg : 0 ≤ monomialCoeffMax f s α :=
+    (norm_nonneg (a 0)).trans (le_sup' (fun m ↦ ‖a m‖)
+      (show (0 : I →₀ ℕ) ∈ boundedMonomials I α.degree by simp))
   have h_trunc (x : MvPowerSeries X ℂ_[p]) :
       (truncTotal (α.degree + 1) x * truncTotal (α.degree + 1) s).coeff α = coeff α (x * s) :=
     coeff_truncTotal_mul_truncTotal_eq_coeff_mul x s α.degree.lt_add_one
@@ -68,10 +134,12 @@ lemma exists_monomial_max_norm_coeff [Fintype I] {f : I → MvPowerSeries X ℂ_
     simp [a, subst_coe, truncTotal, truncFinset, Finset.sum_mul, MvPolynomial.aeval_monomial,
       Finsupp.prod_pow, ← Algebra.smul_def]
   rw [h_sum]
-  refine norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun d hd ↦ ?_
+  refine norm_sum_le_of_forall_le_of_nonneg h_nonneg fun d hd ↦ ?_
   have hd_deg : d.degree ≤ α.degree := by simpa [Nat.lt_succ_iff] using hd
   have h_coeff : ‖coeff d (seriesToCp G)‖ ≤ 1 := (coeff d G).property
-  simpa only [one_mul] using norm_mul_le_of_le h_coeff (hm_max d hd_deg)
+  have h_le : ‖a d‖ ≤ monomialCoeffMax f s α :=
+    le_sup' (fun m ↦ ‖a m‖) (mem_boundedMonomials.2 hd_deg)
+  simpa only [one_mul] using norm_mul_le_of_le h_coeff h_le
 
 end New
 
@@ -192,17 +260,20 @@ lemma maxDerivPower_spec (n : ℕ) : IsGreatest
   refine ⟨Set.mem_image_of_mem _ (pow_mem C.isSeriesGenerator_translatedY.generator_mem _),
     Set.forall_mem_image.2 fun g hg ↦ ?_⟩
   have hy : HasSubst (taylorVia ιₚ C.translatedY) := .of_constantCoeff_zero' (by simp)
-  obtain ⟨e, he_deg, he⟩ := exists_monomial_max_norm_coeff hy.const 1 (.single () n)
-  have he_le : e () ≤ n := by
-    have h_e : Finsupp.single () (e ()) = e := Finsupp.ext fun i ↦ by
-      cases i
-      simp
-    rw [← Finsupp.degree_single () (e ()), h_e]
-    simpa only [Finsupp.degree_single] using he_deg
-  have h_g : ‖coeff n g‖ ≤ a (e ()) := by
+  have h_g : ‖coeff n g‖ ≤ a (C.maxDerivPower (p := p) n) := by
     obtain ⟨G, rfl⟩ := C.mem_integralSeriesRing.1 hg
-    simpa [a, PowerSeries.subst, PowerSeries.coeff] using he G
-  simpa [a, norm_mul] using mul_le_mul_of_nonneg_left (h_g.trans (h_max _ he_le)) (norm_nonneg _)
+    calc
+      ‖coeff n _‖ ≤ monomialCoeffMax (fun _ : Unit ↦ taylorVia ιₚ C.translatedY) 1 (.single () n) := by
+        simpa [PowerSeries.subst, PowerSeries.coeff] using
+          norm_coeff_subst_mul_le_monomialCoeffMax hy.const 1 (.single () n) G
+      _ ≤ _ := by
+        refine monomialCoeffMax_le _ _ _ fun e he_deg ↦ ?_
+        have h_e : Finsupp.single () (e ()) = e := Finsupp.ext fun i ↦ by cases i; simp
+        have he_le : e () ≤ n := by
+          rw [← Finsupp.degree_single () (e ()), h_e]
+          simpa only [Finsupp.degree_single] using he_deg
+        simpa [a, PowerSeries.coeff] using h_max (e ()) he_le
+  simpa [a, norm_mul] using mul_le_mul_of_nonneg_left h_g (norm_nonneg _)
 
 /-- The maximum derivative is the derivative of the explicitly chosen power.
 Rewritten from `New.CMLattice.exists_norm_deriv_eq_maxDerivNorm`. -/
@@ -248,59 +319,61 @@ lemma maxDerivNorm_zero : C.maxDerivNorm (p := p) 0 = 1 :=
   (C.maxDerivNorm_le_one 0).antisymm (by simpa using norm_deriv_le_maxDerivNorm (one_mem _) 0)
 
 omit [PrimeSevenModEight d] in
-/-- Let `μ_i z = linearSeries (μ i)` be the linear form with coefficients `μ i`. For some monomial
-`∏ y(μ_i z) ^ e i`, the norm of its coefficient at `α` bounds that of every element of
-`C.multiSeriesRing μ`, the ring of power series in the `y(μ_i z)` over the valuation ring of
-`ℂ_p`. -/
-lemma exists_norm_coeff_le_norm_coeff_prod_pow {I σ : Type} [Fintype I] [Fintype σ]
-    (μ : I → σ → ℂ_[p]) (α : σ →₀ ℕ) : ∃ e : I → ℕ, ∀ g ∈ C.multiSeriesRing μ,
-    ‖MvPowerSeries.coeff α g‖ ≤ ‖MvPowerSeries.coeff α
-      (∏ i : I, (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)) ^ e i)‖ := by
-  obtain ⟨e, -, he⟩ := exists_monomial_max_norm_coeff (C.hasSubst_translatedY_subst μ) 1 α
-  refine ⟨e, fun g hg ↦ ?_⟩
+/-- For integral series in `y(μ_i z)`, the coefficient at `α` is bounded by the finite maximum.
+Rewritten from `New.CMLattice.exists_norm_coeff_le_norm_coeff_prod_pow`. -/
+lemma norm_coeff_le_multiSeriesMonomialCoeffMax {I σ : Type} [Fintype I] [Fintype σ]
+    (μ : I → σ → ℂ_[p]) (α : σ →₀ ℕ) {g : MvPowerSeries σ ℂ_[p]} (hg : g ∈ C.multiSeriesRing μ) :
+    ‖MvPowerSeries.coeff α g‖ ≤ monomialCoeffMax
+      (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) 1 α := by
   obtain ⟨G, rfl⟩ := C.mem_multiSeriesRing_iff.1 hg
-  simpa only [mul_one] using he G
+  simpa only [mul_one] using
+    norm_coeff_subst_mul_le_monomialCoeffMax (C.hasSubst_translatedY_subst μ) 1 α G
 
-/-- Substituting `linearSeries ![1, 1]` replaces `z` by `z₀ + z₁`. The coefficient of
-`z₀ ^ m z₁ ^ n` in `y(z₀ + z₁) ^ j` has norm at most that of `coeff m (y ^ a) * coeff n (y ^ b)` for
-some `a` and `b`. -/
-lemma exists_norm_coeff_subst_add_le (j m n : ℕ) : ∃ a b : ℕ,
-    ‖MvPowerSeries.coeff (.single 0 m + .single 1 n)
+/-- The derivative obtained by substituting `z₀ + z₁` is bounded by the product of the
+one-variable derivative maxima.
+Rewritten from `New.CMLattice.exists_norm_coeff_subst_add_le`. -/
+lemma norm_factorial_coeff_subst_add_le (j m n : ℕ) :
+    ‖(m ! * n ! : ℂ_[p])‖ * ‖MvPowerSeries.coeff (.single 0 m + .single 1 n)
       ((taylorVia ιₚ C.translatedY ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]))‖ ≤
-      ‖coeff m (taylorVia ιₚ C.translatedY ^ a) * coeff n (taylorVia ιₚ C.translatedY ^ b)‖ := by
-  set y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY
-  have h_mem : (y ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]) ∈ C.multiSeriesRing
-      ![![1, 0], ![0, 1]] := by
+      C.maxDerivNorm m * C.maxDerivNorm n := by
+  let y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY
+  let μ : Fin 2 → Fin 2 → ℂ_[p] := ![![1, 0], ![0, 1]]
+  let α : Fin 2 →₀ ℕ := .single 0 m + .single 1 n
+  have hy : y ∈ C.integralSeriesRing := C.isSeriesGenerator_translatedY.generator_mem
+  have h_mem : (y ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]) ∈ C.multiSeriesRing μ := by
     rw [subst_pow (by simp), show (![1, 1] : Fin 2 → ℂ_[p]) = 1 by simp [funext_iff]]
     exact pow_mem C.translatedY_add_mem_multiSeriesRing j
-  obtain ⟨e, he⟩ : ∃ e : Fin 2 → ℕ, ∀ g ∈ C.multiSeriesRing ![![1, 0], ![0, 1]],
-      ‖MvPowerSeries.coeff (.single 0 m + .single 1 n) g‖ ≤
-        ‖MvPowerSeries.coeff (.single 0 m + .single 1 n) (∏ i : Fin 2,
-          y.subst (linearSeries (![![(1 : ℂ_[p]), 0], ![0, 1]] i)) ^ e i)‖ :=
-    C.exists_norm_coeff_le_norm_coeff_prod_pow _ _
-  refine ⟨e 0, e 1, (he _ h_mem).trans_eq ?_⟩
-  simp [Fin.prod_univ_two, ← subst_pow, coeff_subst_mul_subst]
+  have h_coeff := C.norm_coeff_le_multiSeriesMonomialCoeffMax μ α h_mem
+  let B : ℝ := C.maxDerivNorm m * C.maxDerivNorm n
+  let q : ℝ := ‖(m ! * n ! : ℂ_[p])‖
+  have hq : 0 < q := norm_pos_iff.2 (mul_ne_zero
+    (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)) (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)))
+  have h_max : monomialCoeffMax (fun i ↦ y.subst (linearSeries (μ i))) 1 α ≤ B / q := by
+    refine monomialCoeffMax_le _ _ _ fun e _ ↦ (le_div_iff₀ hq).2 ?_
+    have h_pair : MvPowerSeries.coeff α ((∏ i : Fin 2, y.subst (linearSeries (μ i)) ^ e i) * 1) =
+        coeff m (y ^ e 0) * coeff n (y ^ e 1) := by
+      simp [μ, α, Fin.prod_univ_two, ← subst_pow, coeff_subst_mul_subst]
+    rw [h_pair, mul_comm]
+    calc q * ‖coeff m (y ^ e 0) * coeff n (y ^ e 1)‖ =
+        ‖m ! * coeff m (y ^ e 0)‖ * ‖n ! * coeff n (y ^ e 1)‖ := by
+          simp [q, mul_mul_mul_comm]
+      _ ≤ B := mul_le_mul (norm_deriv_le_maxDerivNorm (pow_mem hy _) m)
+          (norm_deriv_le_maxDerivNorm (pow_mem hy _) n) (norm_nonneg _) (C.maxDerivNorm_nonneg m)
+  change q * ‖MvPowerSeries.coeff α ((y ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]))‖ ≤ B
+  exact (mul_comm q _).trans_le ((le_div_iff₀ hq).1 (h_coeff.trans h_max))
 
 /-- The greatest norm `C.maxDerivNorm n` of `g⁽ⁿ⁾(0)`, for `g` a power series in `y` over the
 valuation ring of `ℂ_p`, is submultiplicative in `n`: the least valuation is superadditive. -/
 lemma maxDerivNorm_add_le (m n : ℕ) :
     C.maxDerivNorm (p := p) (m + n) ≤ C.maxDerivNorm (p := p) m * C.maxDerivNorm (p := p) n := by
-  -- Differentiate `y(z₀ + z₁) ^ j`, an integral series in `y(z₀)` and `y(z₁)`, `m` times in `z₀`
-  -- and `n` times in `z₁`.
   let y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY
-  have hy : y ∈ C.integralSeriesRing := C.isSeriesGenerator_translatedY.generator_mem
   let j := C.maxDerivPower (p := p) (m + n)
-  have hj := C.maxDerivPower_spec (p := p) (m + n)
-  obtain ⟨a, b, h_coeff⟩ := C.exists_norm_coeff_subst_add_le (p := p) j m n
-  calc C.maxDerivNorm (m + n) = ‖(m + n)! * coeff (m + n) (y ^ j)‖ := hj.csSup_eq
+  calc C.maxDerivNorm (m + n) = ‖(m + n)! * coeff (m + n) (y ^ j)‖ :=
+      (C.maxDerivPower_spec (p := p) (m + n)).csSup_eq
     _ = ‖(m ! * n ! : ℂ_[p])‖ * ‖MvPowerSeries.coeff (.single 0 m + .single 1 n)
           ((y ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]))‖ := by
       rw [← factorial_mul_coeff_subst_add, norm_mul]
-    _ ≤ ‖(m ! * n ! : ℂ_[p])‖ * ‖coeff m (y ^ a) * coeff n (y ^ b)‖ := by gcongr
-    _ = ‖m ! * coeff m (y ^ a)‖ * ‖n ! * coeff n (y ^ b)‖ := by simp [mul_mul_mul_comm]
-    _ ≤ C.maxDerivNorm m * C.maxDerivNorm n :=
-      mul_le_mul (norm_deriv_le_maxDerivNorm (pow_mem hy a) m)
-        (norm_deriv_le_maxDerivNorm (pow_mem hy b) n) (norm_nonneg _) (C.maxDerivNorm_nonneg m)
+    _ ≤ _ := C.norm_factorial_coeff_subst_add_le j m n
 
 /-- Let `π_p` be `√-d` if `p = d` and `p` otherwise, and let `piPrimeInt d` be its image under the
 map `ιₚ : ℂ →+* ℂ_[p]` of `PadicPlace p`, an integer of norm less than `1`. An integer of `ℂ_p`

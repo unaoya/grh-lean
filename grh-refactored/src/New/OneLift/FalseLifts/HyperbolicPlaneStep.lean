@@ -2,7 +2,6 @@ module
 
 public import Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-public import New.OneLift.ComparisonOperator.GluedLattices
 public import New.OneLift.FalseLifts.BottomOfTower
 
 /-!
@@ -27,7 +26,7 @@ is definite of large rank and `Y` is killed by a Hecke polynomial at a suitable 
 
 * The inductive step `New.SiegelWeil.descentsVanish_add_planes`: the zero term contributes nothing
   (`New.SiegelWeil.DescentsVanish.integral_homSlice_eq_zero`), the rest is bounded
-  (`New.SiegelWeil.exists_norm_theta_sub_zeroTerm_le`), the descent inherits a Hecke equation
+  (`New.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation`), the descent inherits a Hecke equation
   (`New.SiegelWeil.lift_eq_zero_of_heckePolyOp_eq_zero`), and its root is too small
   (`New.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`).
 
@@ -190,28 +189,48 @@ lemma theta_sub_zeroTerm_rho_ratMap (D : W'.Splitting W Unit) (z : Matrix n Unit
   simp only [_root_.sub_apply, ContinuousLinearMap.comp_apply, h_theta]
   rw [h_span, zeroTerm_rho_kAdelic]
 
-omit [WeilData E] in
-/-- Let `D` split one hyperbolic plane off `W'`, with isotropic vector `k`. The height of a point
-`g` is the inverse of the first minimum, cut off at `1`, of the space moved by `g` (`W'.move g`).
-For every point `g` there is a rational `γ` such that, if that height exceeds `2`, then `k` lies in
-the lattice of the space moved by `γ g` and has length at most `2 / height g` there. -/
-lemma exists_col_k_mem_latticeBall (D : W'.Splitting W Unit) (g : G E t) :
-    ∃ γ : U W'.J, 2 < W'.height g → ∀ j : Unit,
-      D.k.col j ∈ (W'.move (W'.ratEmbed γ * g)).latticeBall (2 / W'.height g) := by
-  obtain h_low | h_high := le_or_gt (W'.height g) 2
-  · exact ⟨1, fun h ↦ absurd h h_low.not_gt⟩
-  -- By Witt's theorem a rational `γ` carries a short isotropic vector `ξ` at `g` to `k`.
-  obtain ⟨v_short, hv_short⟩ := W'.shortLatticeVectors_nonempty h_high
-  let ξ := shortLatticeColumn v_short
-  have ⟨hξ_ne, hξ_iso, hξ_short⟩ := W'.shortLatticeColumn_spec h_high hv_short
-  have hξ_inv : HasLeftInv ξ := .of_ne_zero fun h_col ↦ hξ_ne (ext_col fun () ↦ h_col)
-  obtain ⟨γ, hγ⟩ : ∃ γ : U W'.J, (γ : Matrix m m E) * ξ = D.k :=
-    W'.witt hξ_inv ⟨_, D.gram_lk⟩ (hξ_iso.trans D.gram_kk.symm)
-  refine ⟨γ, fun _ j ↦ ?_⟩
-  -- `γ` carries the lattice and the length at `g` to those at `γ g`.
-  obtain ⟨h_mem, h_short⟩ := hξ_short j
+/-- The conjugate row of a vector divided by its ordinary Hermitian norm squared.
+Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+noncomputable def shortLatticeDualRow (v : m → E) : Matrix Unit m E :=
+  Matrix.of fun _ i ↦ (star v ⬝ᵥ v)⁻¹ * star (v i)
+
+omit [WeilData E] [DecidableEq m] in
+/-- The normalized row is a left inverse of the given nonzero column.
+Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+lemma shortLatticeDualRow_mul {v : m → E} (hv : v ≠ 0) :
+    shortLatticeDualRow v * shortLatticeColumn v = 1 := by
+  have h_norm : star v ⬝ᵥ v ≠ 0 := fun h ↦ hv (eq_zero_of_star_dotProduct_self h)
+  ext i j
+  have h_entry : (1 : Matrix Unit Unit E) i j = 1 := by cases i; cases j; simp
+  rw [h_entry]
+  simpa only [shortLatticeDualRow, shortLatticeColumn, mul_apply, of_apply, replicateCol_apply,
+    mul_assoc, dotProduct, Pi.star_apply, Finset.mul_sum] using inv_mul_cancel₀ h_norm
+
+/-- The rational transport of a supplied short vector to the splitting line, by ordered Witt
+transport. Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+noncomputable def shortIsotropicTransport (D : W'.Splitting W Unit) (v : m → E)
+    (h_iso : (shortLatticeColumn v)ᴴ * W'.J * shortLatticeColumn v = 0) : U W'.J :=
+  wittTransportOrdered W'.conjTranspose_J (by simp) (j : E)
+    (by rw [star_j, sub_neg_eq_add, ← two_mul]; exact
+      (two_ne_zero' E).isUnit.mul (j_ne_zero (E := E)).isUnit)
+    (shortLatticeDualRow v) (D.lᴴ * W'.J) [()] (h_iso.trans D.gram_kk.symm)
+
+/-- After the computed transport, the splitting line has the same short column at the moved
+space. Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+lemma col_k_mem_latticeBall_of_shortVector (D : W'.Splitting W Unit) (g : G E t)
+    (h_high : 2 < W'.height g) {v : m → E} (hv : v ∈ W'.shortLatticeVectors g) :
+    let γ := shortIsotropicTransport D v (W'.shortLatticeColumn_spec h_high hv).2.1
+    ∀ j : Unit, D.k.col j ∈ (W'.move (W'.ratEmbed γ * g)).latticeBall (2 / W'.height g) := by
+  let ξ := shortLatticeColumn v
+  have ⟨_, hξ_iso, hξ_short⟩ := W'.shortLatticeColumn_spec h_high hv
+  intro γ i
+  have hγ : (γ : Matrix m m E) * ξ = D.k :=
+    wittTransportOrdered_mul W'.conjTranspose_J (by simp) (j : E) _
+      (shortLatticeDualRow_mul hv.2) D.gram_lk [()] (by simp) (by simp)
+      (hξ_iso.trans D.gram_kk.symm)
+  obtain ⟨h_mem, h_short⟩ := hξ_short i
   rw [← hγ]
-  change (γ : Matrix m m E) *ᵥ ξ.col j ∈ _
+  change (γ : Matrix m m E) *ᵥ ξ.col i ∈ _
   constructor
   · rw [← SetLike.mem_coe, baseLattice_move_ratEmbed_mul]
     exact Set.mem_image_of_mem _ h_mem
@@ -264,33 +283,62 @@ lemma subspaceMean_theta_sub_zeroTerm_eq_zero (D : W'.Splitting W Unit) {d : Mat
   rw [quotMean, integral_sub h_int (integrable_const _), zeroTerm_apply]
   simp [quotMean]
 
+/-- The absolute bound for the difference between a theta function and its zero term.
+Rewritten from `New.SiegelWeil.exists_norm_theta_sub_zeroTerm_le`. -/
+noncomputable def thetaZeroTermDifferenceBound (χ : AutChar E)
+    {A : Set (FinPlace E)} (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ)
+    (Ψ : (n × m → 𝔸f E) → ℂ) [IsSchwartzBruhat A Ψ] : ℝ :=
+  let K := (pairThetaKer W' V χ 1).swap
+  let i := K.growthExponent
+  pairWeilSchrodingerDecayBound (S := W') (T := V) (P := A) (Ψ := Ψ)
+    vacElem_mem_finitePart 0 i (K.growthBound + K.growthBound) (Space.differentShortBasisConst E n) n Unit *
+      (fockMoment i (polyVector (realSigns E (homSigns t 1)) P)).toReal
+
 /-- Let `D` split one hyperbolic plane off `W'`, and let `φ = v_P ⊗ Ψ ⊗ vac` be the datum made of
 the Fock vector of a polynomial `P`, a function `Ψ` that is Schwartz–Bruhat at a set `A` of finite
 places disjoint from its conjugate, and the vacuum at the other places. Twist the theta kernel by
 `χ (det h)`, for any automorphic character `χ` of `U(1)`. After a rational translation `γ` of
 `g ∈ U(W')(𝔸)`, the kernel of `φ` minus its zero term along the isotropic frame is bounded
-uniformly in `g` and in `h ∈ U(V)(𝔸)`. -/
-lemma exists_norm_theta_sub_zeroTerm_le (D : W'.Splitting W Unit) (χ : AutChar E)
+uniformly in `g` and in `h ∈ U(V)(𝔸)`.
+Rewritten from `New.SiegelWeil.exists_norm_theta_sub_zeroTerm_le`. -/
+lemma norm_theta_sub_zeroTerm_le_after_translation (D : W'.Splitting W Unit) (χ : AutChar E)
     {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
     (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ) (Ψ : (n × m → 𝔸f E) → ℂ)
     [IsSchwartzBruhat A Ψ] :
-    ∃ K : ℝ, ∀ g : G E t, ∃ γ ∈ W'.Γ, ∀ h : G E (1 : n → ℤˣ),
+    ∀ g : G E t, ∃ γ ∈ W'.Γ, ∀ h : G E (1 : n → ℤˣ),
       ‖(θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm) (pairWeil W' V χ 1 (γ * g, h)
         (integrated (W'.hom V) (polyVector (realSigns E (homSigns t 1)) P)
-          (schrodingerOp (W'.hom V) A Ψ (vacElem (W'.hom V)))))‖ ≤ K := by
+          (schrodingerOp (W'.hom V) A Ψ (vacElem (W'.hom V)))))‖ ≤
+        thetaZeroTermDifferenceBound (W' := W') (V := V) χ (A := A) P Ψ := by
   -- The functional `ℓ = θ - θ₀` grows like a power of the height of `g`. Where that height exceeds
   -- two, `D.k` is short after a rational translation, and the decay cancels the growth. The
-  -- estimate `exists_norm_pairWeil_schrodingerOp_mul_pow_le` treats small and large heights
+  -- estimate `pairWeilSchrodingerDecayBound_spec` treats small and large heights
   -- together.
   let ℓ : 𝒮 (W'.hom V) →L[ℂ] ℂ := θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm
   let v : fockSpace (realSigns E (homSigns t 1)) := polyVector (realSigns E (homSigns t 1)) P
-  obtain ⟨C, i, h_growth⟩ := (pairThetaKer W' V χ 1).swap.moderate_growth
-  obtain ⟨c, h_basis⟩ := V.exists_short_basis_matrix
-  obtain ⟨C', h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (S := W') (T := V) (p := n)
-    (q := Unit) χ 1
-    hA (Ψ := Ψ) vacElem_mem_finitePart 0 i (C + C) c
-  refine ⟨C' * (fockMoment i v).toReal, fun g ↦ ?_⟩
-  obtain ⟨γ, h_frame⟩ := exists_col_k_mem_latticeBall D g
+  let K := (pairThetaKer W' V χ 1).swap
+  let C := K.growthBound
+  let i := K.growthExponent
+  have h_growth (h : G E (1 : n → ℤˣ)) (g : G E t) (φ : 𝒮 (W'.hom V)) :
+      ‖θ (W'.hom V) (pairWeil W' V χ 1 (g, h) φ)‖ ≤ C * ‖φ‖ * (V.height h * W'.height g) ^ i :=
+    K.moderate_growth_spec h g φ
+  let c := Space.differentShortBasisConst E n
+  have h_basis (h : G E (1 : n → ℤˣ)) : ∃ d : GL n E, ∀ j : n,
+      d.val.col j ∈ (V.move h).latticeBall (c * V.height h) :=
+    V.exists_differentShortBasis h
+  let C' := pairWeilSchrodingerDecayBound (S := W') (T := V) (P := A) (Ψ := Ψ)
+    vacElem_mem_finitePart 0 i (C + C) c n Unit
+  have h_decay := pairWeilSchrodingerDecayBound_spec (S := W') (T := V) (p := n) (q := Unit)
+    χ 1 hA (Ψ := Ψ) vacElem_mem_finitePart 0 i (C + C) c
+  intro g
+  have h_transport : ∃ γ : U W'.J, 2 < W'.height g → ∀ i : Unit,
+      D.k.col i ∈ (W'.move (W'.ratEmbed γ * g)).latticeBall (2 / W'.height g) := by
+    by_cases h_high : 2 < W'.height g
+    · obtain ⟨v, hv⟩ := W'.shortLatticeVectors_nonempty h_high
+      exact ⟨shortIsotropicTransport D v (W'.shortLatticeColumn_spec h_high hv).2.1,
+        fun _ ↦ col_k_mem_latticeBall_of_shortVector D g h_high hv⟩
+    · exact ⟨1, fun h ↦ (h_high h).elim⟩
+  obtain ⟨γ, h_frame⟩ := h_transport
   refine ⟨W'.ratEmbed γ, ⟨γ, rfl⟩, fun h ↦ ?_⟩
   set g' : G E t := W'.ratEmbed γ * g
   -- `γ` is rational, so the kernel at `g' = γ g` is the kernel at `g`.
@@ -320,6 +368,9 @@ lemma exists_norm_theta_sub_zeroTerm_le (D : W'.Splitting W Unit) (χ : AutChar 
       (one_le_height ..) (W'.height_pos g) h_norm fun h_high ↦ ⟨_, _, _, _, h_pair h_high⟩
   -- The height on the definite space `V` is one.
   have h_height : V.height h = 1 := by rw [height, firstMinimum_move_eq_one (by simp), inv_one]
+  change ‖ℓ (pairWeil W' V χ 1 (g', h)
+    (integrated (W'.hom V) v (schrodingerOp (W'.hom V) A Ψ (vacElem (W'.hom V)))))‖ ≤
+      C' * (fockMoment i v).toReal
   simpa only [h_height, pow_zero, one_pow, mul_one, zero_add] using h_est
 
 /-- Let `D` be an adapted splitting of `W'` into `W` and one hyperbolic plane, and let `A` be a set
@@ -342,7 +393,8 @@ lemma DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   have hφ : projOn (W'.hom V) A.conjClosureᶜ φ = φ := by
     rw [projOn_integrated, projOn_schrodingerOp_vacElem _ disjoint_compl_right]
   let ℓ : 𝒮 (W'.hom V) →L[ℂ] ℂ := θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm
-  obtain ⟨K, hK⟩ := exists_norm_theta_sub_zeroTerm_le D (a * upsilonU1) hA P Ψ
+  let K := thetaZeroTermDifferenceBound (W' := W') (V := V) (a * upsilonU1) (A := A) P Ψ
+  have hK := norm_theta_sub_zeroTerm_le_after_translation (V := V) D (a * upsilonU1) hA P Ψ
   have hY_rapid : Y ∈ V.rapidFunctions := hY.mem_rapidFunctions fun _ _ ↦ rfl
   let B := formSupNorm Y
   have hB := hY_rapid.2.norm_le_formSupNorm

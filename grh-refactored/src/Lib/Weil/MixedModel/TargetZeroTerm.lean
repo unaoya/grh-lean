@@ -20,7 +20,7 @@ vectors in the mixed models of the Weil representation at the real places.
 * `New.Exchange.lineTermReal_true_eq_realTargetZeroTerm`: the real part of the line term is this
   zero term of a slice.
 * `New.Exchange.targetZeroSection_spec`: every Schwartz vector is such a zero term.
-* `New.Exchange.realSlice_realPairWeil`, `New.Exchange.exists_realTargetZeroTerm_realPairWeil`: real
+* `New.Exchange.realSlice_realPairWeil`, `New.Exchange.realTargetZeroTerm_realPairWeil`: real
   points of the target group act on slices, and those with `lineVector X` as an eigenvector at every
   place act on zero terms when `2 ∣ card n`.
 
@@ -211,7 +211,7 @@ end TargetZeroTerm
 The slice along `A` of `h v` at `x` is `h` applied to the slice of `v` at `h⁻¹ x`, for real `h`
 (`realSlice_realPairWeil`). A real point that preserves the line `B` acts on the zero term along
 `Hom(W, B)` through a real point of `U(V)`, a phase and a power of the modulus
-(`exists_realTargetZeroTerm_realPairWeil`). Both statements are the real parts of the adelic laws of
+(`realTargetZeroTerm_realPairWeil`). Both statements are the real parts of the adelic laws of
 the mixed models.
 -/
 
@@ -265,53 +265,82 @@ lemma realSlice_realPairWeil [IsBaseAdapted A] (γ : InfinitePlace E → ℤ) (h
 /-- The component at the infinite place `w` of the vector that spans the isotropic line of `X`. -/
 def lineVector (w : InfinitePlace E) : r' → ℂ := fun i : r' ↦ (X.kAdelic i ()).1 w
 
-/-- If a real point `g` of `U(V')` acts on the frame of the line `B` by `m`, its block
-`X.iCoord * g * X.iAdelic` on `V` (where `X.iCoord * X.iAdelic = 1`) is a real point of `U(V)`. -/
-lemma exists_real_block_of_actsOnFrame {g : GInf E t'} {m : Matrix Unit Unit (𝔸 E)}
+/-- The real part of the middle Levi block of a real frame stabilizer.
+Rewritten from `New.Exchange.exists_real_block_of_actsOnFrame`. -/
+def realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (𝔸 E)}
+    (h_frame : X.ActsOnFrame (g, 1) m) : GInf E t :=
+  (X.frameLeviElement h_frame).1
+
+omit [WeilData E] in
+/-- The adelic middle block of the real stabilizer is the real Levi block with finite part one.
+Rewritten from `New.Exchange.exists_real_block_of_actsOnFrame`. -/
+lemma adeleMatrix_realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (𝔸 E)}
     (h_frame : X.ActsOnFrame (g, 1) m) :
-    ∃ h : GInf E t,
-      X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) = G.adeleMatrix
-        ((h, 1) : G E t) := by
-  -- The block comes from the Levi decomposition of the stabiliser of `B`.
-  obtain ⟨⟨h, k⟩, h_block⟩ :
-      ∃ g₀ : G E t, g₀.adeleMatrix = X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) := by
-    obtain ⟨-, -, -, g₀, -, -, h_block⟩ := X.exists_eq_radicalElement_mul_levi h_frame
-    exact ⟨g₀, h_block⟩
-  -- The finite part of the block is `X.iCoord * X.iAdelic = 1`.
-  obtain rfl : k = 1 := by
+    X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) = G.adeleMatrix
+      ((realFrameLeviElement X h_frame, 1) : G E t) := by
+  let u := X.frameLeviElement h_frame
+  have h_block : u.adeleMatrix = X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) :=
+    X.adeleMatrix_frameLeviElement h_frame
+  -- The finite part of the block is the finite part of `X.iCoord * X.iAdelic = 1`.
+  have h_k : u.2 = 1 := by
     have h_coord : X.iCoord * X.iAdelic = 1 := by simp [X.coord_mul_frame]
     refine Gf.val_ext _ _ (Units.ext (Matrix.ext fun i j ↦ ?_))
-    have h_entry : (G.adeleMatrix ((h, k) : G E t) i j).2 = ((X.iCoord * X.iAdelic) i j).2 := by
+    have h_entry : (u.adeleMatrix i j).2 = ((X.iCoord * X.iAdelic) i j).2 := by
       simp [h_block, mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
     simpa [h_coord, G.adeleMatrix_snd, Gf.coe_one, one_apply, apply_ite Prod.snd] using h_entry
-  exact ⟨h, h_block.symm⟩
+  change _ = G.adeleMatrix ((u.1, 1) : G E t)
+  rw [← h_k]
+  exact h_block.symm
+
+omit [WeilData E] in
+/-- Convert the action on each archimedean line into an action on the adelic frame.
+Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+lemma realTargetFrameAction [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
+    (hg : ∀ w : InfinitePlace E,
+      (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) :
+    X.ActsOnFrame (g, 1) (GeneralLinearGroup.scalar Unit (realIdele a)).val := by
+  refine Matrix.ext fun i j ↦ Prod.ext (funext fun w ↦ ?_) ?_
+  · simpa [mul_apply, Prod.fst_sum, G.adeleMatrix_fst, mulVec, dotProduct, lineVector,
+      mul_comm] using congrFun (hg w) i
+  · simp [mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
+
+/-- The real Levi action on the smaller target.
+Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+def realTargetLeviElement [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
+    (hg : ∀ w : InfinitePlace E,
+      (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) : GInf E t :=
+  realFrameLeviElement X (realTargetFrameAction X hg)
+
+/-- The phase and dilation contributed by the line in the zero term.
+Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+noncomputable def realTargetZeroTermFactor (n : Type) [Fintype n] (μ : InfinitePlace E → ℤ)
+    (a : (InfinitePlace E → ℂ)ˣ) : ℂ :=
+  (∏ w : InfinitePlace E, (a.val w / ‖a.val w‖) ^ (-2 * μ w)) *
+    √(ideleAbs (realIdele a)) ^ card n
 
 /-- Let `card n` be even, and let the real point `g` of `U(V')` multiply the vector `lineVector X w`
 spanning the line `B` at each infinite place `w` by a number `a w ≠ 0`. Then there is a real point
 `h` of `U(V)` such that, under the zero term along `Hom(W, B)`, `g` with the weight
 `targetWeight n μ` (at `w`: `card n / 2 - μ w`) acts as `h` with the same weight, times the phase
-`∏ w, (a w / |a w|) ^ (-2 μ w)` and the power `card n / 2` of the idele norm of `a`. -/
-lemma exists_realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card n)
+`∏ w, (a w / |a w|) ^ (-2 μ w)` and the power `card n / 2` of the idele norm of `a`.
+Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+lemma realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ) {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,
       (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) :
-    ∃ h : GInf E t, ∀ v : PairFock E s t',
+    let h := realTargetLeviElement X hg
+    ∀ v : PairFock E s t',
       realTargetZeroTerm W X (realPairWeil (targetWeight n μ) 0 (1, g) v) =
-        ((∏ w : InfinitePlace E, (a.val w / ‖a.val w‖) ^ (-2 * μ w)) *
-            √(ideleAbs (realIdele a)) ^ card n) •
+        realTargetZeroTermFactor n μ a •
           realPairWeil (targetWeight n μ) 0 (1, h) (realTargetZeroTerm W X v) := by
   -- The point `(g, 1)` acts on the frame of `B` by the idele `(a, 1)`. Its block on `V` is a real
   -- point `h`, and `det g = (a / star a) det h`. The adelic law for the zero term gives the claim
   -- in the weight `card n / 2`; the determinants give the phase for general `μ`.
   let m : GL Unit (𝔸 E) := GeneralLinearGroup.scalar Unit (realIdele a)
-  have h_frame : X.ActsOnFrame (g, 1) m.val := by
-    refine Matrix.ext fun i j ↦ Prod.ext (funext fun w ↦ ?_) ?_
-    · simpa [m, mul_apply, Prod.fst_sum, G.adeleMatrix_fst, mulVec, dotProduct, lineVector,
-        mul_comm] using congrFun (hg w) i
-    · simp [m, mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
-  obtain ⟨h, h_block⟩ : ∃ h : GInf E t,
-      X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) = G.adeleMatrix ((h, 1) : G E t) :=
-    exists_real_block_of_actsOnFrame X h_frame
+  intro h
+  have h_frame : X.ActsOnFrame (g, 1) m.val := realTargetFrameAction X hg
+  have h_block : X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) =
+      G.adeleMatrix ((h, 1) : G E t) := adeleMatrix_realFrameLeviElement X h_frame
   let u (w : InfinitePlace E) : ℂ := a.val w / ‖a.val w‖
   have h_det (w : InfinitePlace E) :
       (g w : Matrix r' r' ℂ).det = u w ^ (2 : ℤ) * (h w : Matrix r r ℂ).det := by
@@ -349,7 +378,8 @@ lemma exists_realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card 
       ← pairWeil_integrated_right (a := χ) (b := upsilonU1), h_move,
       zeroTerm_integrated (isAdapted_homTarget W X), pairWeil_integrated_right, map_smul,
       _root_.smul_apply]
-  refine ⟨h, fun v ↦ ?_⟩
+  intro v
+  unfold realTargetZeroTermFactor
   rw [realPairWeil_target_eq_smul (targetWeight n μ) fun _ : InfinitePlace E ↦ (card n / 2 : ℕ),
     map_smul, h_zero,
     realPairWeil_target_eq_smul (targetWeight n μ) fun _ : InfinitePlace E ↦ (card n / 2 : ℕ),

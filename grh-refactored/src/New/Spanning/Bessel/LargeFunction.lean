@@ -23,7 +23,7 @@ coefficient over `R` converges absolutely (`integrable_besselIntegrand`). It is 
 * `New.DiscreteSeries.UnitarySignFrame`: a unitary frame taking `J₁` to the diagonal matrix of signs
   `ε`.
 * `New.Filling.IsDiscreteSeriesBessel`: the Bessel system has type `(l, kw)`.
-* `New.DiscreteSeries.IsSteep.exists_stationary_point`: a point `x` of bounded length at which the
+* `New.DiscreteSeries.IsSteep.stationaryBesselPoint`: a point `x` of bounded length at which the
   period over `R` is large. It carries the stationary position of `U(X₀)` to the standard frame.
 
 Notions from other files:
@@ -242,25 +242,10 @@ lemma norm_frame_mulVec_le {M : ℝ} (hM : 0 ≤ M) {w : 𝔰.BesselIndex → �
   grw [CStarRing.norm_of_mem_unitary p.mem_unitary, one_mul, EuclideanSpace.norm_eq, h_sum,
     Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq hM]
 
-/-- Take a position (`IsPosition`) of `H = U(X₀)` in `U(ε)`: independent vectors `v₁, …, v_n` (the
-columns of `v`) whose products for the form `signMatrix ε` vanish except that of `v_n` with itself,
-and an isometry `i₀` of `X₀` into their orthogonal complement. Let `v_n` have norm `-1`. Let
-`w 0 = v₁, …, w (n - 1) = v_n` continue to a sequence such that `w 0, …, w (2 n - 2)` have entries
-of modulus at most `M ≥ 1`, and the product of `w a` and `w b` is `0` for `a + b < 2 n - 2` and `-1`
-for `a + b = 2 n - 2`. Then there is an `x` in `G₁` such that `x p`, where `p` is the frame of signs
-`ε`, takes `i₀` to the inclusion of `X₀` and `v₁, …, v_n` to `e₁, …, e_ϱ, z`, and such that
-`besselLength x`, the infimum of `‖s x‖ + 1` over `s` in the Bessel group, is at most `8 n √r M`.
-Rewritten using the explicit coordinate left inverse. -/
-lemma IsPosition.exists_mul_eq_frameCols_and_besselLength_le (hP : IsPosition ε 1 𝔰.ϱ v i₀)
-    (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) {M : ℝ} (hM : 1 ≤ M)
-    {w : ℕ → 𝔰.BesselIndex → ℂ} (hw : ∀ a : Fin (𝔰.ϱ + 1), w a = v.col a)
-    (hw_le : ∀ a ≤ 2 * 𝔰.ϱ, ∀ i : 𝔰.BesselIndex, ‖w a i‖ ≤ M)
-    (hw_dual : ∀ a b : ℕ, a + b ≤ 2 * 𝔰.ϱ →
-      star (w a) ⬝ᵥ signMatrix ε *ᵥ w b = if a + b = 2 * 𝔰.ϱ then -1 else 0) :
-    ∃ x : 𝔰.G₁,
-      (x.val * p.matrix).val * i₀ = 𝔰.definiteCols ∧
-      (x.val * p.matrix).val * v = 𝔰.frameCols ∧
-      besselLength x ≤ 8 * 𝔰.n * (√𝔰.r * M) := by
+lemma IsPosition.gram_eq_frameCols (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+    (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) :
+    (p.matrix.val * fromCols i₀ v)ᴴ * 𝔰.J₁ * (p.matrix.val * fromCols i₀ v) =
+      (fromCols 𝔰.definiteCols 𝔰.frameCols)ᴴ * 𝔰.J₁ * fromCols 𝔰.definiteCols 𝔰.frameCols := by
   -- The columns of `i₀` and `v₁, …, v_n` have the Gram matrix of the basis of `X₀` and the frame.
   have h_entry (a b : Fin (𝔰.ϱ + 1)) :
       (vᴴ * signMatrix ε * v) a b = if a = last 𝔰.ϱ ∧ b = last 𝔰.ϱ then -1 else 0 := by
@@ -270,26 +255,63 @@ lemma IsPosition.exists_mul_eq_frameCols_and_besselLength_le (hP : IsPosition ε
   have h_frame : vᴴ * signMatrix ε * v = 𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols := by
     simp_rw [← Matrix.ext_iff, h_entry]
     simp [mul_apply, inclMatrix, splitGram, middleGram, forall_fin_succ', Matrix.one_apply]
-  have h_gram : (p.matrix.val * fromCols i₀ v)ᴴ * 𝔰.J₁ * (p.matrix.val * fromCols i₀ v) =
-      (fromCols 𝔰.definiteCols 𝔰.frameCols)ᴴ * 𝔰.J₁ * fromCols 𝔰.definiteCols 𝔰.frameCols := by
-    rw [gram_mul, p.gram_eq]
-    simp only [conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul, mul_fromCols]
-    rw [hP.isometry, hP.orthogonal, hP.vec_orthogonal, h_frame]
-    simp [← Matrix.ext_iff, mul_apply, inclMatrix, splitGram, middleGram, forall_fin_succ',
-      Matrix.one_apply]
-  -- Both families are independent, so Witt's theorem gives `x`.
-  have h_indep : HasLeftInv (p.matrix.val * fromCols i₀ v) := by
-    exact ⟨IsPosition.positionCoordinates ε 1 v i₀ * p.matrix⁻¹.val, by
-      rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ p.matrix.val, Units.inv_mul, Matrix.one_mul, hP.positionCoordinates_mul]⟩
-  have h_indep' : HasLeftInv (fromCols 𝔰.definiteCols 𝔰.frameCols) :=
-    ⟨(fromCols 𝔰.definiteCols 𝔰.frameCols)ᴴ, by
-      simp [← Matrix.ext_iff, mul_apply, inclMatrix, Matrix.one_apply, forall_fin_succ', eq_comm]⟩
-  obtain ⟨x, hx⟩ : ∃ x : 𝔰.G₁,
-      x.val.val * (p.matrix.val * fromCols i₀ v) = fromCols 𝔰.definiteCols 𝔰.frameCols :=
-    witt ⟨Complex.I, by simp⟩ isHermitian.eq IsHermitianInvolution.isUnit h_indep h_indep' h_gram
+  rw [gram_mul, p.gram_eq]
+  simp only [conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul, mul_fromCols]
+  rw [hP.isometry, hP.orthogonal, hP.vec_orthogonal, h_frame]
+  simp [← Matrix.ext_iff, mul_apply, inclMatrix, splitGram, middleGram, forall_fin_succ',
+    Matrix.one_apply]
+
+/-- The ordered Witt transport carrying a normalized position to the specified frame.
+Rewritten from `New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le`. -/
+noncomputable def IsPosition.framePoint (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+    (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) : 𝔰.G₁ :=
+  wittTransportOrdered isHermitian.eq IsHermitianInvolution.isUnit Complex.I (by simp)
+    (IsPosition.positionCoordinates ε 1 v i₀ * p.matrix⁻¹.val)
+    (fromCols 𝔰.definiteCols 𝔰.frameCols)ᴴ
+    (List.ofFn (Fintype.equivFin (𝔰.κ ⊕ Fin (𝔰.ϱ + 1))).symm)
+    (hP.gram_eq_frameCols h_norm)
+
+/-- Take a position (`IsPosition`) of `H = U(X₀)` in `U(ε)`: independent vectors `v₁, …, v_n` (the
+columns of `v`) whose products for the form `signMatrix ε` vanish except that of `v_n` with itself,
+and an isometry `i₀` of `X₀` into their orthogonal complement. Let `v_n` have norm `-1`. Let
+`w 0 = v₁, …, w (n - 1) = v_n` continue to a sequence such that `w 0, …, w (2 n - 2)` have entries
+of modulus at most `M ≥ 1`, and the product of `w a` and `w b` is `0` for `a + b < 2 n - 2` and `-1`
+for `a + b = 2 n - 2`. With `x = hP.framePoint h_norm` and `p` the frame of signs `ε`,
+`x p` takes `i₀` to the inclusion of `X₀` and `v₁, …, v_n` to `e₁, …, e_ϱ, z`.
+The length `besselLength x`, the infimum of `‖s x‖ + 1` in the Bessel group, is at most `8 n √r M`.
+Rewritten using the explicit coordinate left inverse. -/
+lemma IsPosition.framePoint_spec (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+    (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) {M : ℝ} (hM : 1 ≤ M)
+    {w : ℕ → 𝔰.BesselIndex → ℂ} (hw : ∀ a : Fin (𝔰.ϱ + 1), w a = v.col a)
+    (hw_le : ∀ a ≤ 2 * 𝔰.ϱ, ∀ i : 𝔰.BesselIndex, ‖w a i‖ ≤ M)
+    (hw_dual : ∀ a b : ℕ, a + b ≤ 2 * 𝔰.ϱ →
+      star (w a) ⬝ᵥ signMatrix ε *ᵥ w b = if a + b = 2 * 𝔰.ϱ then -1 else 0) :
+    let x := hP.framePoint h_norm
+    (x.val * p.matrix).val * i₀ = 𝔰.definiteCols ∧
+      (x.val * p.matrix).val * v = 𝔰.frameCols ∧
+      besselLength x ≤ 8 * 𝔰.n * (√𝔰.r * M) := by
+  -- Extend the matching of the two frames in the order of their finite column indices.
+  let X := p.matrix.val * fromCols i₀ v
+  let Y := fromCols 𝔰.definiteCols 𝔰.frameCols
+  let L := IsPosition.positionCoordinates ε 1 v i₀ * p.matrix⁻¹.val
+  have h_indep : L * X = 1 := by
+    change (IsPosition.positionCoordinates ε 1 v i₀ * p.matrix⁻¹.val) * (_ * _) = 1
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ p.matrix.val, Units.inv_mul, Matrix.one_mul,
+      hP.positionCoordinates_mul]
+  have h_indep' : Yᴴ * Y = 1 := by
+    simp [Y, ← Matrix.ext_iff, mul_apply, inclMatrix, Matrix.one_apply, forall_fin_succ', eq_comm]
+  let e := Fintype.equivFin (𝔰.κ ⊕ Fin (𝔰.ϱ + 1))
+  let order := List.ofFn e.symm
+  have hI : IsUnit (Complex.I - star Complex.I) := by simp
+  let x := hP.framePoint h_norm
+  have h_gram := hP.gram_eq_frameCols (p := p) h_norm
+  have hx : x.val.val * (p.matrix.val * fromCols i₀ v) = fromCols 𝔰.definiteCols 𝔰.frameCols :=
+    wittTransportOrdered_mul isHermitian.eq IsHermitianInvolution.isUnit Complex.I hI h_indep h_indep'
+      order (List.nodup_ofFn.2 e.symm.injective) (fun i ↦ List.mem_ofFn.2 ⟨e i, e.symm_apply_apply i⟩)
+      h_gram
   rw [← Matrix.mul_assoc, ← Units.val_mul, mul_fromCols, fromCols_ext_iff] at hx
   obtain ⟨hx_isometry, hx_frame⟩ := hx
-  refine ⟨x, hx_isometry, hx_frame, ?_⟩
+  refine ⟨hx_isometry, hx_frame, ?_⟩
   -- For `a ≤ 2 n - 2` the vectors `p (w a)` have length at most `√r M`, and their products for
   -- `J₁` are those of the `w a` for `signMatrix ε`.
   have h_vec (a : Fin (𝔰.ϱ + 1)) : frameVector x a = WithLp.toLp 2 (p.matrix.val *ᵥ w a) := by
@@ -393,7 +415,7 @@ lemma besselPairHom_positionBesselGraphPair_fst
 
 end Point
 
-/-- The bound `8 n √r M` of `IsPosition.exists_mul_eq_frameCols_and_besselLength_le` at
+/-- The bound `8 n √r M` of `IsPosition.framePoint_spec` at
 `M = (3 B + a) ^ (2 n)` is at most `b ^ (5 n)` when `1 ≤ B`, `3 B + a ≤ b ^ 2` and `8 n r ≤ b`. -/
 lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B + a ≤ b ^ 2)
     (hb_rank : 8 * 𝔰.n * 𝔰.r ≤ b) :
@@ -407,6 +429,45 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
     _ ≤ b * b ^ (4 * (𝔰.ϱ + 1)) := by gcongr
     _ ≤ b ^ (5 * 𝔰.n) := (pow_succ' b _).ge.trans (pow_le_pow_right₀ hb_one (by lia))
 
+open scoped Classical in
+omit p in
+lemma IsSteep.stationaryBesselMatrices_spec {X : Type} [Fintype X] {l : HCParam ε}
+    {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
+    {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
+    (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
+    (hB : 1 ≤ B) :
+    let e' := ((Equiv.refl X).sumCongr finOneEquiv).trans τ
+    let v := stationaryVectors l u e e' 𝔰.ϱ
+    let i₀ := stationaryIsometry l u e e'
+    IsStationary l u e e' 𝔰.ϱ v i₀ ∧
+      (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1 ∧
+      ∀ c : ℕ, c ≤ 2 * 𝔰.ϱ → ∀ i : 𝔰.BesselIndex,
+        ‖(intDiagonal l.lowestKType ^ c *ᵥ v.col 0) i‖ ≤
+          (3 * B + a) ^ (2 * 𝔰.ϱ + 2) := by
+  classical
+  -- The stationary position with `n` vectors, where the weight of `u` lies in `[0, a]`; there are
+  -- `2 n` coordinates of `G₁` and one coordinate of `H` outside `X`.
+  let e' : X ⊕ Fin 1 ≃ 𝔰.κ := ((Equiv.refl X).sumCongr finOneEquiv).trans τ
+  have hX_sign (y : X) : (1 : 𝔰.κ → ℤˣ) (e' (Sum.inl y)) = 1 := Pi.one_apply _
+  have hX_zero (y : X) : u.lowestKType (e' (Sum.inl y)) = 0 := by simp [e', ha]
+  let v := stationaryVectors l u e e' 𝔰.ϱ
+  let i₀ := stationaryIsometry l u e e'
+  obtain ⟨hP, h_norm, -, -, h_pow_le⟩ :=
+    h_steep.stationaryMatrices_spec (k := u) (e' := e') (d := 𝔰.ϱ) (B' := a) hB (by omega) hX_sign
+      hX_zero (by simp) (Subsingleton.strictMono _) a.cast_nonneg (by simp [e', ha])
+  exact ⟨hP, by simpa using h_norm, h_pow_le⟩
+
+open scoped Classical in
+/-- The Bessel point at the stationary position determined by the two parameters.
+Rewritten from `New.DiscreteSeries.IsSteep.exists_stationary_point`. -/
+noncomputable def IsSteep.stationaryBesselPoint {X : Type} [Fintype X] {l : HCParam ε}
+    {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
+    {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
+    (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
+    (hB : 1 ≤ B) : 𝔰.G₁ :=
+  (h_steep.stationaryBesselMatrices_spec τ ha hB).1.toIsPosition.framePoint
+    (h_steep.stationaryBesselMatrices_spec τ ha hB).2.1
+
 /-- Split the coordinates of `G₁` into `X` and `2 n` more (by `e`), and those of `H` into `X` and
 one more (by `τ`). Let the parameter `l` of `U(ε)` be steep with bound `B ≥ 1` (its lowest `K`-type
 has weight `0` on `X` and decreasing weight in `[-3 B, -B]` on the others, where the signs
@@ -414,14 +475,14 @@ alternate), and let the lowest `K`-type of the parameter `u` of `H` have weight 
 coordinate and `0` on `X`. Let both parameters have entries of modulus at most `L` and large gap
 (`HasLargeGap`: for `2λ` with `N` coordinates, entries of `λ` at coordinates of opposite sign differ
 by at least `500 N³ + excess`), where `10 ^ 30 ((r + k)² log β)³ ≤ excess`. If `10 ^ 12 ≤ β`,
-`r + k + L ≤ β`, `3 B + a ≤ b ^ 2` and `8 n r ≤ b`, there is a point `x` whose length
-`besselLength x`, the infimum of `‖s x‖ + 1` over `s` in `R`, is at most `b ^ (5 n)`, and such that
+`r + k + L ≤ β`, `3 B + a ≤ b ^ 2` and `8 n r ≤ b`, the stationary Bessel point `x` has length
+`besselLength x`, the infimum of `‖s x‖ + 1` over `s` in `R`, at most `b ^ (5 n)`, and
 the volume of `{‖x⁻¹ s x - 1‖ ≤ 1}` in `R` is at most `β ^ (20 (r + k)²)` times the modulus of the
 period. The period is the integral over `s` in `R`, with image `t` in `H`, of `c_l(x⁻¹ s x)` times
 the conjugate of `c_u(t)` times `exp (conj σ - σ)`. Here `c_l = l.dsCoeff` and `c_u = u.dsCoeff` are
 the discrete series coefficients, and `σ = simpleRootSum s` is the sum of the entries of `s` just
 above the diagonal on the frame `e₁, …, e_ϱ, z`. -/
-theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
+theorem IsSteep.stationaryBesselPoint_spec {X : Type} [Fintype X] {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b β : ℝ}
     {a L excess : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
@@ -430,8 +491,8 @@ theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
     (hL : ∀ i : 𝔰.BesselIndex, |l i| ≤ L) (hK : ∀ i : 𝔰.κ, |u i| ≤ L)
     (hβ : 10 ^ 12 ≤ β) (h_rank : 𝔰.r + 𝔰.k + L ≤ β)
     (h_excess : 10 ^ 30 * ((𝔰.r + 𝔰.k) ^ 2 * β.log) ^ 3 ≤ excess) :
-    ∃ x : 𝔰.G₁,
-      besselLength x ≤ b ^ (5 * 𝔰.n) ∧
+    let x := h_steep.stationaryBesselPoint τ ha hB
+    besselLength x ≤ b ^ (5 * 𝔰.n) ∧
       𝔰.besselGraphMeasure.real
           {s : 𝔰.besselGraph | ‖(subOnePair (besselPairHom (ε := ε) x) s).fst‖ ≤ 1} ≤
         β ^ (20 * (𝔰.r + 𝔰.k) ^ 2) *
@@ -443,26 +504,16 @@ theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
   have : IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure :=
     𝔰.besselGraphMeasure_finiteOnCompacts
   have : Nonempty 𝔰.κ := ⟨τ (Sum.inr ())⟩
-  -- The stationary position with `n` vectors, where the weight of `u` lies in `[0, a]`; there are
-  -- `2 n` coordinates of `G₁` and one coordinate of `H` outside `X`.
   let e' : X ⊕ Fin 1 ≃ 𝔰.κ := ((Equiv.refl X).sumCongr finOneEquiv).trans τ
   have hX_sign (y : X) : (1 : 𝔰.κ → ℤˣ) (e' (Sum.inl y)) = 1 := Pi.one_apply _
   have hX_zero (y : X) : u.lowestKType (e' (Sum.inl y)) = 0 := by simp [e', ha]
-  let v := stationaryVectors l u e e' 𝔰.ϱ
-  let i₀ := stationaryIsometry l u e e'
-  obtain ⟨hP, h_norm, -, -, h_pow_le⟩ :=
-    h_steep.stationaryMatrices_spec (k := u) (e' := e') (d := 𝔰.ϱ) (B' := a) hB (by omega) hX_sign
-      hX_zero (by simp) (Subsingleton.strictMono _) a.cast_nonneg (by simp [e', ha])
-  -- The point: with `μ` the weight of the lowest `K`-type of `l` as a diagonal matrix, the vectors
-  -- `μ ^ c v₁` continue `v₁, …, v_n`.
+  obtain ⟨hP, h_norm, h_pow_le⟩ := h_steep.stationaryBesselMatrices_spec τ ha hB
+  let x := h_steep.stationaryBesselPoint τ ha hB
   have h_one_le : 1 ≤ 3 * B + a := by linarith [a.cast_nonneg (α := ℝ)]
-  rw [pow_one] at h_norm
-  obtain ⟨x, h_isometry, h_frame, h_len⟩ : ∃ x : 𝔰.G₁,
-      (x.val * p.matrix).val * i₀ = 𝔰.definiteCols ∧ (x.val * p.matrix).val * v = 𝔰.frameCols ∧
-        besselLength x ≤ 8 * 𝔰.n * (√𝔰.r * (3 * B + a) ^ (2 * 𝔰.ϱ + 2)) :=
-    hP.exists_mul_eq_frameCols_and_besselLength_le h_norm (one_le_pow₀ h_one_le)
+  obtain ⟨h_isometry, h_frame, h_len⟩ :=
+    hP.toIsPosition.framePoint_spec h_norm (one_le_pow₀ h_one_le)
       hP.pow_mulVec_col_zero h_pow_le fun c c' hc ↦ by rw [hP.gram_pow_mulVec hc, h_norm]
-  refine ⟨x, h_len.trans (mul_sqrt_mul_pow_le_pow hB hb hb_rank), ?_⟩
+  refine ⟨h_len.trans (mul_sqrt_mul_pow_le_pow hB hb hb_rank), ?_⟩
   -- The group of the position is `x⁻¹ R x`. The period over it bounds the volume of the set where
   -- both components have norm at most `β + 1`.
   let Large : Set 𝔰.besselGraph := {s : 𝔰.besselGraph |

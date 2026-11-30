@@ -214,20 +214,27 @@ lemma exists_isTameExponent (hA : IsPlaceOver A w) (f : ℕ) :
   have hρζ : IsPrimitiveRoot (ρ hζ.toInteger) N := by
     rw [← isRoot_cyclotomic_iff, ← map_cyclotomic N ρ]
     exact (isRoot_cyclotomic_iff.2 hζ.toInteger_isPrimitiveRoot).map
-  obtain ⟨j, -, hj, hTj⟩ :
-      ∃ j < N, j.Coprime N ∧ T (ρ hζ.toInteger) ^ j = Complex.exp (2 * Real.pi * Complex.I / N) :=
-    (hρζ.map_of_injective IsFaithfulMulChar.injective).isPrimitiveRoot_iff.1
-      (Complex.isPrimitiveRoot_exp N hN.1)
+  have hTζ : IsPrimitiveRoot (T (ρ hζ.toInteger)) N :=
+    hρζ.map_of_injective IsFaithfulMulChar.injective
+  have h_exp := Complex.isPrimitiveRoot_exp N hN.1
+  let j := tameRootExponent hTζ h_exp.pow_eq_one
+  have hTj : T (ρ hζ.toInteger) ^ j = Complex.exp (2 * Real.pi * Complex.I / N) :=
+    (tameRootExponent_spec hTζ h_exp.pow_eq_one).2
+  have hj : j.Coprime N := (hTζ.pow_iff_coprime hN.pos j).1 (hTj.symm ▸ h_exp)
   have hζj : IsPrimitiveRoot ((hA.tameGenerator • z / z) ^ j) N := hζ.pow_of_coprime j hj
   have tame_of_eq (s : inertiaGroup Gal(Ω/E) A) (a : ℕ)
       (hsa : ((hA.tameGenerator • z / z) ^ j) ^ a = s.val z / z) :
       IsTameExponent w A T f.factorial s a :=
     ⟨hA, f.factorial_ne_zero, s.2, ρ, π, z, (hζ.toInteger ^ j) ^ a, hρ_cen, hρ_int, hπ, hz, hsa,
-      by simp only [map_pow, hTj, N]⟩
+      by
+        simp only [map_pow]
+        exact congrArg (fun x : ℂ ↦ x ^ a) hTj⟩
   refine ⟨⟨hA.tameGenerator ^ j, tame_of_eq _ 1 <|
     (pow_one _).trans (inertia_pow_smul_div hA.tameGenerator.2 hN_val hz j).symm⟩, fun s hs ↦ ?_⟩
   -- `s z / z` is an `N`-th root of unity, so a power of `ζ ^ j`
-  obtain ⟨a, -, ha⟩ := hζj.eq_pow_of_pow_eq_one (ξ := s z / z) (by simp [div_pow, ← map_pow, hz])
+  have h_ratio : (s z / z) ^ N = 1 := by simp [div_pow, ← map_pow, hz]
+  let a := tameRootExponent hζj h_ratio
+  have ha := (tameRootExponent_spec hζj h_ratio).2
   refine ⟨a, tame_of_eq ⟨s, hs⟩ a ha, fun hs_gen ↦ (hζj.pow_iff_coprime hN.pos a).1 ?_⟩
   rwa [ha, hs_gen]
 

@@ -2,7 +2,11 @@ module
 
 public import Lib.Adelic.Unitary.Defs
 
-/-! # Standard unitary spaces -/
+/-!
+# Standard adelic unitary spaces
+
+A standard space has all signs equal to one and the identity adelic point.
+-/
 
 @[expose] public section
 

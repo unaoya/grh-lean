@@ -1,7 +1,6 @@
 module
 
 public import Lib.General.LinearAlgebra.HermiteForm
-public import Lib.Adelic.Witt.WittTheorem
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 
 /-!

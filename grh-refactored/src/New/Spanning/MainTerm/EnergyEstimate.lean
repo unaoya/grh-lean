@@ -615,7 +615,10 @@ lemma sum_norm_sum_cosetAmplitude_sq_le [S.IsAdmissible] (Sg : Finset (S.chosenP
   -- whose normalised forms are a system for the sieve, with the density at the last entry as top
   -- form
   obtain ⟨P, G, hG⟩ := S.exists_isFillingData T
-  obtain ⟨Y, hY_mem, hY_sys⟩ := hG.exists_intermediateGroup_sieveSystem Sg D
+  have hY := hG.vectorFixerOnPlaces_spec Sg D hT_M.out
+  let Y : G.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg D, hY.1⟩
+  have hY_mem := hY.2.1
+  have hY_sys := hG.sieveSystem_vectorFixerOnPlaces Sg D
   -- the heads at the infinite place `v` and at `T`, and the weighted sum of the top densities
   let x (v : NumberField.InfinitePlace E) (p : Fin 𝔰.ϱ → T₀) (t : Eˣ) (a : ℕ) : ℂˣ :=
     unitOrOne (S.frameScaleSq v a * Φ v (padTuple (fun b ↦ (p b).val) t a).val)
@@ -668,7 +671,9 @@ theorem linkSecondMoment_isOpenElement_le [S.IsAdmissible] (Sg : Finset (S.chose
   -- nonzero blocks; each is a finite sum of double coset sums over the tuples `p` of entries in
   -- `S.entrySet`. These entries are units off the set `T` of places, and the inverses of the level
   -- and of `N` are integral there.
-  obtain ⟨T, _, hT₀, hT_M, hT_basis, hT_N⟩ := S.exists_places_integralOff S.entrySet
+  let T := S.integralOffPlaces S.entrySet
+  obtain ⟨hT_star, hT₀, hT_M, hT_basis, hT_N⟩ := S.integralOffPlaces_spec S.entrySet
+  let : T.StarStable := hT_star
   simp_rw [linkSecondMoment, ← ENNReal.tsum_prod]
   refine (tsum_subtype_support _).ge.trans (ENNReal.summable.tsum_le_of_sum_le fun F ↦ ?_)
   -- a block `j` has two classes, a reduction and a link

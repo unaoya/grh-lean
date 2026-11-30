@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.General.Geometry.HolomorphicJets
 public import Lib.General.Geometry.LineBundles
 
 /-!

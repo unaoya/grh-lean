@@ -19,7 +19,7 @@ theta integral over the unitary group of the target space.
 * `New.Exchange.radicalSubgroup`, `New.Exchange.radicalHaar`: the radical of the stabiliser of a
   line of the target space and its Haar measure; `New.Exchange.lintegral_radicalHaar_conj_lineLevi`
   gives the module of conjugation by the Levi factor.
-* `New.Exchange.exists_unfold_constant_term`: if the term of the zero vector vanishes and the
+* `New.Exchange.unfold_constant_term_of_test`: if the term of the zero vector vanishes and the
   integrand is integrable, the sum unfolds along the isotropic lines (one orbit, by Witt's theorem)
   to an integral in Iwasawa coordinates.
 
@@ -459,16 +459,24 @@ lemma continuous_lineLevi : Continuous (lineLevi X) := by
 
 end
 
-/-- The Iwasawa decomposition for the isotropic line of `X`: every `g` is the product of an element
-of the radical, a Levi element and an element of the maximal compact subgroup. -/
-lemma exists_eq_radicalElement_mul_lineLevi_mul (g : G E t') :
-    ∃ (c : Matrix r Unit (𝔸 E)) (z : Matrix Unit Unit (𝔸 E)) (m : (𝔸 E)ˣ × G E t)
-      (κ : maxCompact E t'), g = X.radicalElement c z * lineLevi X m * κ := by
-  obtain ⟨κ, hκ, a, -, -, c, z, g₀, hg⟩ := X.iwasawa g (wt := 0)
-  -- The block `a` is a scalar `u⁻¹`, so `X.levi (a, g₀)` is by definition `lineLevi X (u, g₀)`.
-  obtain ⟨u, rfl⟩ : ∃ u : (𝔸 E)ˣ, GeneralLinearGroup.scalar Unit u⁻¹ = a :=
-    ⟨a.det⁻¹, by ext <;> simp⟩
-  exact ⟨c, z, (u, g₀), ⟨κ, hκ⟩⁻¹, eq_mul_inv_of_mul_eq hg⟩
+/-- The idele parameter of the line Levi factor is the inverse determinant of the frame action.
+Rewritten from `New.Exchange.exists_eq_radicalElement_mul_lineLevi_mul`. -/
+def lineLeviIdele (a : GL Unit (𝔸 E)) : (𝔸 E)ˣ := a.det⁻¹
+
+/-- The line Iwasawa factors, in splitting coordinates after right translation by a supplied
+compact factor. Rewritten from `New.Exchange.exists_eq_radicalElement_mul_lineLevi_mul`. -/
+lemma eq_radicalElement_mul_lineLevi_mul_of_frame {g : G E t'} (κ : maxCompact E t')
+    {a : GL Unit (𝔸 E)} (h : X.ActsOnFrame (g * κ) a.val) :
+    g = X.radicalElement (X.frameRadicalColumn (g * κ) a.val)
+        (X.frameRadicalCenter (g * κ) a.val) *
+      lineLevi X (lineLeviIdele a, X.frameLeviElement h) * (↑κ⁻¹ : G E t') := by
+  have ha : GeneralLinearGroup.scalar Unit (lineLeviIdele a)⁻¹ = a := by
+    ext <;> simp [lineLeviIdele]
+  have h_levi : lineLevi X (lineLeviIdele a, X.frameLeviElement h) =
+      X.levi (a, X.frameLeviElement h) :=
+    congrArg (fun b ↦ X.levi (b, X.frameLeviElement h)) ha
+  rw [h_levi]
+  exact eq_mul_inv_of_mul_eq (X.eq_frameRadical_mul_levi (a := a) h)
 
 omit [WeilData E] in
 /-- The Levi element of a principal idele `u` and a rational point `g₀` lies in the rational
@@ -483,15 +491,29 @@ lemma lineLevi_mem_lineStabilizer {u : (𝔸 E)ˣ} (hu : u ∈ principalAdeleUni
   exact (mem_lineStabilizer_iff X _).2
     ⟨by simpa only [h_levi] using X.levi_mem_Gamma _ hg₀, ξ⁻¹, X.actsOnFrame_levi _ g₀⟩
 
-/-- An element of the rational stabiliser of the isotropic line of `X` is moved into the radical by
-the Levi element of a principal idele and a rational point. -/
-lemma exists_radicalElement_eq_mul_lineLevi {g : G E t'} (hg : g ∈ lineStabilizer X) :
-    ∃ u ∈ principalAdeleUnits E, ∃ g₀ ∈ V.Γ,
-      ∃ (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit Unit (𝔸 E)),
-        X.radicalElement c b = g * lineLevi X (u, g₀) := by
-  obtain ⟨⟨γ, hγ⟩, ξ, hξ⟩ := (mem_lineStabilizer_iff X g).1 hg
-  -- Levi decomposition `g = radicalElement c b * levi (ξ, g₀)`; the block `g₀` is rational.
-  obtain ⟨c, b, a, g₀, h_eq, ha, hg₀⟩ := X.exists_eq_radicalElement_mul_levi hξ
+/-- The inverse of the smaller Levi block is the unitary factor that cancels the rational
+stabilizer's action. Rewritten from `New.Exchange.exists_radicalElement_eq_mul_lineLevi`. -/
+def lineLeviCorrection {g : G E t'} {ξ : Eˣ}
+    (hξ : X.ActsOnFrame g (scalar Unit (toAdele ξ.val))) : G E t :=
+  (X.frameLeviElement hξ)⁻¹
+
+/-- The Levi correction is rational and multiplication by it gives the computed radical element.
+Rewritten from `New.Exchange.exists_radicalElement_eq_mul_lineLevi`. -/
+lemma radicalElement_eq_mul_lineLevi_of_frame {g : G E t'} (hg : g ∈ V'.Γ) {ξ : Eˣ}
+    (hξ : X.ActsOnFrame g (scalar Unit (toAdele ξ.val))) :
+    let a : GL Unit (𝔸 E) := .scalar Unit (ξ.map toAdele.toMonoidHom)
+    lineLeviCorrection X hξ ∈ V.Γ ∧
+      X.radicalElement (X.frameRadicalColumn g a.val) (X.frameRadicalCenter g a.val) =
+        g * lineLevi X (ξ.map toAdele.toMonoidHom, lineLeviCorrection X hξ) := by
+  obtain ⟨γ, hγ⟩ := hg
+  intro a
+  let g₀ := X.frameLeviElement hξ
+  let c := X.frameRadicalColumn g a.val
+  let b := X.frameRadicalCenter g a.val
+  have h_eq : g = X.radicalElement c b * X.levi (a, g₀) :=
+    X.eq_frameRadical_mul_levi (a := a) hξ
+  have hg₀ : g₀.adeleMatrix = X.iCoord * (g.adeleMatrix * X.iAdelic) :=
+    X.adeleMatrix_frameLeviElement hξ
   have hg₀_rat : g₀ ∈ V.Γ := by
     -- The block of the rational point `γ` at `V`, in the rational coordinates of `V`.
     let M : Matrix r r E := V.J⁻¹ * X.iᴴ * V'.J * γ.val.val * X.i
@@ -499,9 +521,9 @@ lemma exists_radicalElement_eq_mul_lineLevi {g : G E t'} (hg : g ∈ lineStabili
       simp [M, ← hγ, iCoord, hg₀, iAdelic, adeleMatrix_ratEmbed, V'.map_J, map_J_inv, Space.ratMap,
         Matrix.mul_assoc, conjTranspose_map_toAdele]
     exact V.mem_Gamma_iff_range.2 (mem_ratMatrices.1 ⟨M, hM⟩)
-  obtain rfl : a = .scalar Unit (ξ.map toAdele.toMonoidHom) := Units.ext ha
-  refine ⟨_, ⟨ξ, rfl⟩, g₀⁻¹, inv_mem hg₀_rat, c, b, ?_⟩
-  simp [lineLevi, ← Prod.inv_mk, h_eq]
+  change g₀⁻¹ ∈ V.Γ ∧ X.radicalElement c b =
+    g * lineLevi X (ξ.map toAdele.toMonoidHom, g₀⁻¹)
+  exact ⟨inv_mem hg₀_rat, by simp [lineLevi, ← Prod.inv_mk, h_eq, a]⟩
 
 /-- The radical is compact modulo its intersection with the rational stabiliser of the isotropic
 line of `X`. -/
@@ -547,12 +569,16 @@ lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measu
   have h_iwasawa (g : G E t') :
       ∃ (n : radicalSubgroup X) (m : (𝔸 E)ˣ × G E t) (κ : maxCompact E t'),
         g = n * lineLevi X m * κ := by
-    obtain ⟨c, z, h_eq⟩ := exists_eq_radicalElement_mul_lineLevi_mul X g
-    exact ⟨⟨_, radicalElement_mem_radicalSubgroup X c z⟩, h_eq⟩
+    obtain ⟨κ, hκ, a, -, h_frame⟩ := X.exists_mem_maxCompact_actsOnFrame g (wt := 0)
+    exact ⟨⟨_, radicalElement_mem_radicalSubgroup X _ _⟩,
+      (lineLeviIdele a, X.frameLeviElement h_frame), ⟨κ, hκ⟩⁻¹,
+      eq_radicalElement_mul_lineLevi_mul_of_frame X ⟨κ, hκ⟩ h_frame⟩
   have h_decomp (g : G E t') (hg : g ∈ lineStabilizer X) :
       ∃ d : principalAdeleUnits E × V.Γ, g * lineLevi X (δ d) ∈ radicalSubgroup X := by
-    obtain ⟨u, hu, g₀, hg₀, h_rad⟩ := exists_radicalElement_eq_mul_lineLevi X hg
-    exact ⟨(⟨u, hu⟩, ⟨g₀, hg₀⟩), (mem_radicalSubgroup_iff X _).2 h_rad⟩
+    obtain ⟨hg_rat, ξ, h_frame⟩ := (mem_lineStabilizer_iff X g).1 hg
+    obtain ⟨h_corr, h_rad⟩ := radicalElement_eq_mul_lineLevi_of_frame X hg_rat h_frame
+    exact ⟨(⟨_, ⟨ξ, rfl⟩⟩, ⟨lineLeviCorrection X h_frame, h_corr⟩),
+      (mem_radicalSubgroup_iff X _).2 ⟨_, _, h_rad⟩⟩
   have : LocallyCompactSpace (radicalSubgroup X) := (isClosed_radicalSubgroup X).locallyCompactSpace
   have h_finite : IsFiniteMeasure
       (((lineStabilizer X).subgroupOf (radicalSubgroup X)).quotMeasure (radicalHaar X)) :=
@@ -577,33 +603,28 @@ lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measu
   obtain ⟨x, y, rfl⟩ := (mem_radicalSubgroup_iff X n).1 hn
   exact h_rad x y h
 
-/-- Iwasawa coordinates modulo the rational stabiliser `P` of the isotropic line of `X`. Let `F` be
-measurable and left invariant under the radical (the `X.radicalElement x y`) and under `P`. Put
-`Θ ((u, h), κ) = |u| ^ (rk V + 1) F (lineLevi X (u, h) κ)`, and let `ν` be the product of the
-quotient measures for ideles `u` modulo `Eˣ` and for `h` modulo the rational points, and of the
-Haar measure for `κ` in the maximal compact subgroup. If `Θ` is integrable, then `F` is integrable
-modulo `P`, and its integral is `c` times that of `Θ`, where `c ≠ 0` does not depend on `F`.
-Rewritten using `lineStabilizerMeasureFactor`. -/
-lemma exists_integral_lineStabilizer :
-    ∃ c ≠ (0 : ℝ), ∀ F : G E t' → ℂ, Measurable F →
-      (∀ (x : Matrix r Unit (𝔸 E)) (y : Matrix Unit Unit (𝔸 E)) (h : G E t'),
-        F (X.radicalElement x y * h) = F h) →
-      (lineStabilizer X).FixesLeft F →
-      let Θ : ((𝔸 E)ˣ × G E t) × maxCompact E t' → ℂ := fun ((u, h), κ) ↦
-        (ideleAbs u ^ (Fintype.card r + 1) : ℝ) * F (lineLevi X (u, h) * κ)
-      let ν : Measure (((𝔸 E)ˣ × G E t) × maxCompact E t') :=
-        (((principalAdeleUnits E).quotMeasure haar).prod V.quotMeasure).prod haar
-      Integrable Θ ν →
-        Integrable F ((lineStabilizer X).quotMeasure volume) ∧
-        ∫ h : G E t', F h ∂(lineStabilizer X).quotMeasure volume = c * integral ν Θ := by
-  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : G E t')
-  let f₀ : G E t' → ENNReal := C.indicator 1
+omit [WeilData E] in
+/-- The indicator of a compact identity neighborhood has finite nonzero Haar integral.
+Rewritten from `New.Exchange.exists_integral_lineStabilizer`. -/
+lemma lineStabilizerTestIndicator_spec (C : Set (G E t')) (hC : IsCompact C)
+    (hC_nhds : C ∈ nhds 1) :
+    let f := C.indicator (1 : G E t' → ENNReal)
+    Measurable f ∧ (∫⁻ g, f g) ≠ 0 ∧ (∫⁻ g, f g) ≠ ⊤ := by
+  classical
+  intro f
   have hC_meas := hC.measurableSet
-  have h_int : (∫⁻ g, f₀ g) = volume C := by simp [f₀, lintegral_indicator hC_meas]
-  have h₀ : (∫⁻ g, f₀ g) ≠ 0 := h_int.trans_ne (volume.measure_pos_of_mem_nhds hC_nhds).ne'
-  have h_top : (∫⁻ g, f₀ g) ≠ ⊤ := h_int.trans_ne hC.measure_ne_top
-  exact ⟨lineStabilizerMeasureFactor X f₀,
-    integral_lineStabilizer_of_test X (measurable_one.indicator hC_meas) h₀ h_top⟩
+  have h_int : (∫⁻ g, f g) = volume C := by simp [f, lintegral_indicator hC_meas]
+  exact ⟨measurable_one.indicator hC_meas,
+    h_int.trans_ne (volume.measure_pos_of_mem_nhds hC_nhds).ne',
+    h_int.trans_ne hC.measure_ne_top⟩
+
+omit [WeilData E] in
+/-- A compact identity neighborhood supplies a Haar test with finite nonzero integral.
+Rewritten from `New.Exchange.exists_integral_lineStabilizer`. -/
+lemma exists_lineStabilizerTest :
+    ∃ f : G E t' → ENNReal, Measurable f ∧ (∫⁻ g, f g) ≠ 0 ∧ (∫⁻ g, f g) ≠ ⊤ := by
+  obtain ⟨C, hC, h_nhds⟩ := exists_compact_mem_nhds (1 : G E t')
+  exact ⟨C.indicator 1, lineStabilizerTestIndicator_spec C hC h_nhds⟩
 
 section Lines
 
@@ -718,9 +739,12 @@ of the theta values of `lineTerm A X true ξ` at `F (lineLevi X (u, h) κ)`, whi
 vectors `ξ • X.k` that span the isotropic line of `X`. If the term `constTermAt A` of the zero
 vector vanishes and `Θ` is integrable, then the integral of the sum of the terms of all rational
 vectors, over the group of `V'` modulo its rational points, is `c` times the integral of `Θ`, where
-`c ≠ 0` depends only on the splittings `A` and `X`. -/
-lemma exists_unfold_constant_term :
-    ∃ c ≠ (0 : ℝ), ∀ (a b : AutChar E) (f : 𝒮 (W'.hom V')) (g : G E s'),
+`c ≠ 0` depends only on the splittings `A` and `X`.
+Rewritten from `New.Exchange.exists_unfold_constant_term`. -/
+lemma unfold_constant_term_of_test (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀)
+    (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀
+    c ≠ 0 ∧ ∀ (a b : AutChar E) (f : 𝒮 (W'.hom V')) (g : G E s'),
       let F (h : G E t') : 𝒮 (W'.hom V') := pairWeil W' V' a b (g, h) f
       let Θ : ((𝔸 E)ˣ × G E t) × maxCompact E t' → ℂ := fun ((u, h), κ) ↦
         (ideleAbs u ^ (Fintype.card r + 1) : ℝ) * ∑' ξ : Eˣ,
@@ -732,8 +756,9 @@ lemma exists_unfold_constant_term :
           c * integral ν Θ := by
   -- Group the terms by the line they span. Only the lines in the orbit of `splittingLine X`
   -- contribute, so the integral unfolds to its stabiliser; then pass to Iwasawa coordinates.
-  obtain ⟨c, hc, h_iwasawa⟩ := exists_integral_lineStabilizer X
-  refine ⟨c, hc, fun a b f g ↦ ?_⟩
+  intro c
+  obtain ⟨hc, h_iwasawa⟩ := integral_lineStabilizer_of_test X hf₀ h₀ h_top
+  refine ⟨hc, fun a b f g ↦ ?_⟩
   intro F Θ ν h_zero h_int
   have h_countable : Countable (Submodule E (r' → E)) :=
     Surjective.countable (f := fun S : Finset (r' → E) ↦ span E (S : Set (r' → E)))

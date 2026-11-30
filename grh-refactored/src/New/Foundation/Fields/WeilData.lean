@@ -162,10 +162,14 @@ lemma nonempty_infinitePlace_equiv_finPlace (hp_mod : p ≡ 1 [MOD P.q₁ s * P.
     exact eq_of_smul_eq_or_smul_eq_star hp_mod hw h_or
   · -- `w'` is `v • w` or its conjugate for some `v`, and `a` lies in just one of the two
     obtain ⟨w', ha_mem, hp_mem⟩ := w'
-    obtain ⟨v, rfl | rfl⟩ : ∃ v : P.Φ s, v • w = w' ∨ star (v • w) = w' :=
-      exists_smul_eq_or_star hw hp_mem
-    · exact ⟨v, Subtype.ext (ite_eq_left ha_mem)⟩
-    · exact ⟨v, Subtype.ext (ite_eq_right ((star_iff v).1 ha_mem))⟩
+    let := Fintype.ofFinite Gal(P.E s/ℚ)
+    obtain ⟨order, -, h_order⟩ := ValuationPairOps.exists_fullOrder Gal(P.E s/ℚ)
+    let v := primeOrbitPlace order w w'
+    rcases primeOrbitPlace_spec order h_order hw hp_mem with h_v | h_v
+    · have h_mem : a ∈ (v • w).asIdeal := by rwa [h_v]
+      exact ⟨v, Subtype.ext ((ite_eq_left h_mem).trans h_v)⟩
+    · have h_mem : a ∈ (star (v • w)).asIdeal := by rwa [h_v]
+      exact ⟨v, Subtype.ext ((ite_eq_right ((star_iff v).1 h_mem)).trans h_v)⟩
 
 end SplitPrimes
 

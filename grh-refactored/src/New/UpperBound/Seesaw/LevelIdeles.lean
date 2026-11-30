@@ -1,6 +1,6 @@
 module
 
-public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.OneLift.ExchangeData
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 
 /-!

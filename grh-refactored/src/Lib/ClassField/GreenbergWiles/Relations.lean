@@ -17,7 +17,7 @@ pairing of `y` with a cocycle `z`.
 * `New.SplitPrime`, `New.RelationSetting`: split primes, and the module with its local conditions.
 * `New.RelationSetting.relations`: the relations off a finite set `T`; there are finitely many if
   `M` is finite.
-* `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`: one family of split primes
+* `New.RelationSetting.exists_splitPlaces_relationFromCoset`: one family of split primes
   gives relations at all split primes.
 * `New.RelationSetting.exists_card_cocycles_le`: a lower bound for the number of relations.
 
@@ -513,6 +513,19 @@ lemma avoids_one : D.Avoids 1 :=
     simpa using (Ideal.ne_top_iff_one _).1 v.isPrime.ne_top
   ⟨m.coprime_one_right, fun v _ ↦ h_one v, fun v hv ↦ absurd hv (h_one v)⟩
 
+open Classical in
+/-- Extend a family on the cosets by zero off the subgroup of the relation setting.
+Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+noncomputable def relationFromCoset (O : OpenNormalSubgroup Gal(Ω/K))
+    (ν : Gal(Ω/K) ⧸ O.toSubgroup → CharacterModule M) : Gal(Ω/K) → CharacterModule M :=
+  fun g ↦ if g ∈ D.subgroup then ν g else 0
+
+/-- The level places and the supplied split places support the constructed relation.
+Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+noncomputable def relationSupport {ι : Type*} [Finite ι] (q : ℕ) [NeZero q]
+    (v : ι → FinPlace K) : Finset (FinPlace K) :=
+  ((finite_natCast_mem (K := K) q).union (Set.finite_range v)).toFinset
+
 open IsLargeLevel in
 /-- One family of split primes gives relations at all split primes. Let `p` be a natural number
 that can be avoided. There are a level `q`, a finite family `s` of split primes with Frobenius
@@ -522,10 +535,15 @@ such that every linear form `ν` that kills the values at the `γ i` of the cocy
 `S` divide `q`, and an `m`-th root of a `q`-unit of the field of `U` that all `s.φ i` fix is fixed
 by `U`. The set `I` is the union of the inertia groups above the primes that are prime to `q` and
 not in the family. The proof rests on Artin's reciprocity law for Kummer characters of units, in
-place of the reciprocity law for local pairings. -/
-theorem exists_splitPlaces_forall_exists_mem_relations {p : ℕ} [NeZero p] (hp : D.Avoids p) :
-    ∃ (q : ℕ) (_ : NeZero q) (ι : Type) (_ : Fintype ι) (I : Set Gal(Ω/K))
-      (s : SplitPlaces m q I D.subgroup ι) (γ : ι → Gal(Ω/K)) (T : Finset (FinPlace K)),
+place of the reciprocity law for local pairings.
+Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+theorem exists_splitPlaces_relationFromCoset {p : ℕ} [NeZero p] (hp : D.Avoids p) :
+    ∃ (q : ℕ) (_ : NeZero q) (O : OpenNormalSubgroup Gal(Ω/K))
+      (_ : Fintype (Gal(Ω/K) ⧸ O.toSubgroup)) (I : Set Gal(Ω/K))
+      (s : SplitPlaces m q I D.subgroup (Gal(Ω/K) ⧸ O.toSubgroup))
+      (γ : Gal(Ω/K) ⧸ O.toSubgroup → Gal(Ω/K)),
+      let ι := Gal(Ω/K) ⧸ O.toSubgroup
+      let T := relationSupport q s.v
       -- (a) the primes of `S` divide `q`
       (∀ v ∈ D.localPrimes, ↑q ∈ v.asIdeal) ∧
       -- (b) `T` contains `S`
@@ -539,17 +557,18 @@ theorem exists_splitPlaces_forall_exists_mem_relations {p : ℕ} [NeZero p] (hp 
       -- (f) a form that kills the values of the cocycles at the `γ i` comes from a relation off `T`
       ∀ ν : ι → CharacterModule M,
         (∀ z ∈ D.cocycles (Set.range s.v), ∑ i : ι, ν i (z (γ i)) = 0) →
-        ∃ y ∈ D.relations T, ∀ i : ι, y (s.φ i) = ν i := by
+        D.relationFromCoset O ν ∈ D.relations T ∧
+          ∀ i : ι, D.relationFromCoset O ν (s.φ i) = ν i := by
   classical
   -- Take `q` large, `O` open normal fixing the `m`-th roots of the `q`-units fixed by `U`, and one
   -- split prime for each coset of `O`, with Frobenius element in that coset if it meets `U`.
   obtain ⟨q, hq, hqp, hS, exists_spl⟩ := selmerZ1.exists_splitPlaces_frob_mem_coset
     D.cyclotomicCharMod_eq_one D.localPrimes
     hp.coprime hp.notMem hp.inertiaGroup_le
-  obtain ⟨O, hO⟩ : ∃ O : OpenNormalSubgroup Gal(Ω/K),
-      ∀ g h : Gal(Ω/K), (g : Gal(Ω/K) ⧸ O.toSubgroup) = h →
-        ∀ y : DiscreteUnits Ω, m • y ∈ fixedSUnits q D.subgroup → unitsRep h y = unitsRep g y :=
-    selmerZ1.exists_fix_roots_of_units D.subgroup q
+  let O := selmerZ1.unitRootOpenNormalSubgroup D.subgroup q m
+  have hO : ∀ g h : Gal(Ω/K), (g : Gal(Ω/K) ⧸ O.toSubgroup) = h →
+      ∀ y : DiscreteUnits Ω, m • y ∈ fixedSUnits q D.subgroup → unitsRep h y = unitsRep g y :=
+    selmerZ1.unitRootOpenNormalSubgroup_spec D.subgroup q m
   let : Fintype (Gal(Ω/K) ⧸ O.toSubgroup) := ofFinite _
   obtain ⟨I, s, hsp, φ_coset⟩ : ∃ (I : Set Gal(Ω/K))
       (s : SplitPlaces m q I D.subgroup (Gal(Ω/K) ⧸ O.toSubgroup)),
@@ -560,23 +579,22 @@ theorem exists_splitPlaces_forall_exists_mem_relations {p : ℕ} [NeZero p] (hp 
     exists_isTameGeneratorFor Gal(Ω/K) m (s.isPlaceOver i)
   choose γ hγ using exists_tame
   -- `T` consists of the primes dividing `q` and the primes of the family.
-  let T : Finset (FinPlace K) :=
-    ((finite_natCast_mem (K := K) q).union (Set.finite_range s.v)).toFinset
-  have hqT (v : FinPlace K) (hv : ↑q ∈ v.asIdeal) : v ∈ T := by simp [T, hv]
-  have hsT (i : Gal(Ω/K) ⧸ O.toSubgroup) : s.v i ∈ T := by simp [T]
+  let T := relationSupport q s.v
+  have hqT (v : FinPlace K) (hv : ↑q ∈ v.asIdeal) : v ∈ T := by simp [T, relationSupport, hv]
+  have hsT (i : Gal(Ω/K) ⧸ O.toSubgroup) : s.v i ∈ T := by simp [T, relationSupport]
   have hTp (v : FinPlace K) (hv : v ∈ T) : ↑p ∉ v.asIdeal := by
-    obtain hqv | ⟨i, rfl⟩ : ↑q ∈ v.asIdeal ∨ v ∈ Set.range s.v := by simpa [T] using hv
+    obtain hqv | ⟨i, rfl⟩ : ↑q ∈ v.asIdeal ∨ v ∈ Set.range s.v := by simpa [T, relationSupport] using hv
     · exact natCast_notMem_of_coprime hqp hqv
     · exact hsp i
   have h_detect : s.FrobeniiDetectRoots := fun y hy h_fix g hg ↦ by
     -- `g ∈ U` acts on `y` as the Frobenius element in its coset.
     rw [hO _ _ (φ_coset g hg) y hy, h_fix]
-  refine ⟨q, hq, _, inferInstance, I, s, γ, T, hS, fun v hv ↦ hqT v (hS v hv), hTp, h_detect, hγ,
+  refine ⟨q, hq, O, inferInstance, I, s, γ, hS, fun v hv ↦ hqT v (hS v hv), hTp, h_detect, hγ,
     fun ν hν ↦ ?_⟩
   -- The relation is `g ↦ ν (g O)` on `U`; its value at each Frobenius element is the one of `ν`.
-  refine ⟨_, D.isRelation_ite_form hS hO φ_coset hγ hν hqT hsT, fun i ↦ ?_⟩
+  refine ⟨D.isRelation_ite_form hS hO φ_coset hγ hν hqT hsT, fun i ↦ ?_⟩
   obtain ⟨-, hi_mem⟩ := s.isFrob i
-  simp only [ite_eq_left hi_mem, D.form_frobenius_eq hS hO φ_coset hγ hν i]
+  simp only [relationFromCoset, ite_eq_left hi_mem, D.form_frobenius_eq hS hO φ_coset hγ hν i]
 
 /-- A case of the formula of Greenberg and Wiles (Darmon–Diamond–Taylor, Theorem 2.19), giving only
 a lower bound. Let `K` be totally complex, `M` finite and killed by `ℓ ^ r` with `r ≠ 0`, and let
@@ -593,8 +611,10 @@ theorem exists_card_cocycles_le {ℓ r : ℕ} [Fact ℓ.Prime] [IsTotallyComplex
       Nat.card (D.cocycles ∅) * Nat.card M ^ (#D.localPrimes + card (InfinitePlace K)) ≤
         Nat.card (D.relations T) * Nat.card M * ∏ v ∈ D.localPrimes,
           Nat.card (D.localCocycles v) := by
-  obtain ⟨q, _, ι, _, I, s, γ, T, hS, hST, hTp, h_detect, hγ, h_forms⟩ :=
-    D.exists_splitPlaces_forall_exists_mem_relations hp
+  obtain ⟨q, _, O, _, I, s, γ, hS, hST, hTp, h_detect, hγ, h_forms⟩ :=
+    D.exists_splitPlaces_relationFromCoset hp
+  let ι := Gal(Ω/K) ⧸ O.toSubgroup
+  let T := relationSupport q s.v
   refine ⟨T, hST, hTp, ?_⟩
   -- There are few trivialised cocycles, hence many forms that kill the values at the `γ i`.
   have h_inj : Injective ⇑(M.ρ σ - ((1 : ℕ) : Module.End R M)) :=
@@ -610,10 +630,10 @@ theorem exists_card_cocycles_le {ℓ r : ℕ} [Fact ℓ.Prime] [IsTotallyComplex
       fun z hz i ↦ D.apply_eq_zero_of_notMem hS s (hγ i) hz (Set.notMem_empty _)
   -- Every form is the restriction of a relation to the Frobenius elements.
   have h_le : Nat.card F ≤ Nat.card (D.relations T) := by
-    choose y hy y_val using fun ν : F ↦ h_forms ν.1 ν.2
-    refine Nat.card_le_card_of_injective (fun ν : F ↦ ⟨y ν, hy ν⟩) fun ν ν' h ↦
-      Subtype.ext (funext fun i ↦ ?_)
-    rw [← y_val ν i, ← y_val ν' i, Subtype.mk.inj h]
+    refine Nat.card_le_card_of_injective
+      (fun ν : F ↦ ⟨D.relationFromCoset O ν.val, (h_forms ν.val ν.prop).1⟩) fun ν ν' h ↦
+        Subtype.ext (funext fun i ↦ ?_)
+    rw [← (h_forms ν.val ν.prop).2 i, ← (h_forms ν'.val ν'.prop).2 i, Subtype.mk.inj h]
   exact h_count.trans (by gcongr)
 
 end RelationSetting

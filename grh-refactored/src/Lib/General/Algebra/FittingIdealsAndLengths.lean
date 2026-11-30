@@ -611,23 +611,6 @@ lemma fittingIdeal.adjoinSpan_spec {J : Type*} [LinearOrder J] {I : Finset J} {v
     · rw [Finset.prod_insert fun he_mem ↦ (h_max e he_mem).false, ← mul_assoc, mul_comm d]
       exact hK (r e * d) (mul_mem_of_smul_mem he d hd)
 
-/-- Let `I` be a finite ordered set of indices. Suppose that for each `j ∈ I`, every submodule
-`K ≥ N` that contains the `v i` with `i ∈ I`, `i < j` also contains `r j • v j`. Then there is
-`K ≥ N` containing all `v j`, `j ∈ I`, such that `∏ j ∈ I, r j` multiplies `fittingIdeal K` into
-`fittingIdeal N`.
-
-This is the submultiplicativity of Fitting ideals along exact sequences, in the form
-`fittingIdeal.mul_mem_of_smul_mem`, iterated along the filtration by the `v j`, whose steps are
-cyclic modules killed by the `r j`.
-HANDOFF: use `fittingIdeal.adjoinSpan` and `fittingIdeal.adjoinSpan_spec`. -/
-lemma fittingIdeal.exists_ge_mul_prod_mem {J : Type*} [LinearOrder J] {I : Finset J} {v : J → ι → R}
-    (r : J → R)
-    (h_step : ∀ j ∈ I, ∀ K : Submodule R (ι → R), N ≤ K → ↑I ∩ Set.Iio j ⊆ v ⁻¹' K →
-      r j • v j ∈ K) :
-    ∃ K : Submodule R (ι → R), N ≤ K ∧ ↑I ⊆ v ⁻¹' K ∧
-      ∀ d ∈ fittingIdeal K, d * ∏ j ∈ I, r j ∈ fittingIdeal N := by
-  exact ⟨_, fittingIdeal.adjoinSpan_spec (N := N) r h_step⟩
-
 end FittingIdeal
 
 /-!
@@ -761,32 +744,42 @@ lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] 
   calc Ψ (a • v) = Ψ' (a • v) := by rw [map_smul, map_smul, h_eq]
     _ = 0 := hΨ' h_mem
 
-/-- Let `p ≠ 0`, `Φ (p • O^n) ⊆ N`, and let `V` be an `O`-module of functions on `G` with values in
-`O / p`. There are `c : O` and `K ≥ N` such that (a) the valuation of `c` is at most the length
-modulo `V` of `formsMod Φ z N p`, the functions `g ↦ Ψ (z g)` for the linear `Ψ : O^n → O / p`
-that vanish on `Φ⁻¹ N`; (b) `K` contains `Φ v` whenever every linear `Ψ` with `Ψ ∘ z ∈ V` kills
-`v`; (c) `c` multiplies `fittingIdeal K`, the zeroth Fitting ideal of `R^ι / K`, into
-`fittingIdeal N`.
+omit [DVR O] in
+/-- Adjoin the images of the vectors killed by every form with values in the prescribed module.
+Rewritten from `New.Selmer.fittingIdeal.exists_addVal_le_relLength`. -/
+def fittingIdeal.relativeClosure (V : Submodule O (G → Unit → QuotSpan p)) :
+    Submodule R (ι → R) :=
+  N ⊔ span R (Φ '' {v | ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0})
 
-This is a relative, dual form of the bound of a Fitting ideal by length over a discrete valuation
-ring, for Noetherian `R`. -/
-lemma fittingIdeal.exists_addVal_le_relLength [Fintype n] (hp : p ≠ 0)
+omit [DVR O] in
+/-- The relative closure is the least submodule containing the original module and these images. -/
+lemma fittingIdeal.relativeClosure_spec (V : Submodule O (G → Unit → QuotSpan p))
+    (K : Submodule R (ι → R)) :
+    relativeClosure z (Φ := Φ) (N := N) V ≤ K ↔
+      N ≤ K ∧ ∀ ⦃v : n → O⦄, (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p,
+        Ψ ∘ z ∈ V → Ψ v = 0) → Φ v ∈ K := by
+  rw [relativeClosure, sup_le_iff, span_le]
+  constructor
+  · rintro ⟨hNK, hΦ⟩
+    exact ⟨hNK, fun v hv ↦ hΦ ⟨v, hv, rfl⟩⟩
+  · rintro ⟨hNK, hΦ⟩
+    exact ⟨hNK, by rintro _ ⟨v, hv, rfl⟩; exact hΦ hv⟩
+
+/-- Bound the relative Fitting cost with the target submodule fixed in advance. -/
+lemma fittingIdeal.exists_relativeClosureMultiplier [Fintype n] (hp : p ≠ 0)
     (hN : ∀ v : n → O, Φ (p • v) ∈ N) [IsNoetherianRing R] [Fintype ι] [DecidableEq ι]
     (V : Submodule O (G → Unit → QuotSpan p)) :
-    ∃ (c : O) (K : Submodule R (ι → R)), N ≤ K ∧
-      -- (a)
-      addVal O c ≤ relLength (formsMod Φ z N p) V ∧
-      -- (b)
-      (∀ ⦃v : n → O⦄, (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0) → Φ v ∈ K) ∧
-      -- (c)
-      ∀ d ∈ fittingIdeal K, c • d ∈ fittingIdeal N := by
+    ∃ c : O, addVal O c ≤ relLength (formsMod Φ z N p) V ∧
+      ∀ d ∈ fittingIdeal (relativeClosure z (Φ := Φ) (N := N) V), c • d ∈ fittingIdeal N := by
   -- Noetherian induction on `N`. If `K = N` fails (b), enlarge `N` by one vector `x` with
   -- `ϖ • x ∈ N`, `ϖ` a uniformiser: `ϖ` takes the new Fitting ideal into the old one, and the
   -- length of `formsMod` modulo `V` drops.
   induction N using IsNoetherian.induction with | _ N ih => ?_
   by_cases! h_base : ∀ v : n → O,
     (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0) → Φ v ∈ N
-  · exact ⟨1, N, le_rfl, by simp, h_base, by simp⟩
+  · have h_eq : relativeClosure z (Φ := Φ) (N := N) V = N :=
+      le_antisymm ((relativeClosure_spec z V N).2 ⟨le_rfl, h_base⟩) le_sup_left
+    exact ⟨1, by simp, by simp [h_eq]⟩
   obtain ⟨v, hv, hvN⟩ := h_base
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
   -- `p` is a power of `ϖ` up to a unit and `Φ (p • O^n) ⊆ N`, so some `Φ (ϖ ^ k • v)` is outside
@@ -797,9 +790,14 @@ lemma fittingIdeal.exists_addVal_le_relLength [Fintype n] (hp : p ≠ 0)
   have hk : Φ (ϖ ^ k • v) ∉ N := (beforeFirstPowerIn_spec h_pow hvN).1
   have hk_succ : Φ (ϖ ^ (k + 1) • v) ∈ N := (beforeFirstPowerIn_spec h_pow hvN).2
   let N' : Submodule R (ι → R) := N ⊔ R ∙ Φ (ϖ ^ k • v)
-  obtain ⟨c, K, hK, h_len, h_mem, h_fitting⟩ :=
+  obtain ⟨c, h_len, h_fitting⟩ :=
     ih N' (lt_sup_iff_notMem.2 hk) fun w ↦ mem_sup_left (hN w)
-  refine ⟨c * ϖ, K, le_sup_left.trans hK, ?_, h_mem, fun d hd ↦ ?_⟩
+  have h_ideals : fittingIdeal (relativeClosure z (Φ := Φ) (N := N) V) ≤
+      fittingIdeal (relativeClosure z (Φ := Φ) (N := N') V) := by
+    apply Ideal.span_mono
+    apply Set.image_mono
+    exact fun B hB i ↦ sup_le_sup_right (show N ≤ N' from le_sup_left) _ (hB i)
+  refine ⟨c * ϖ, ?_, fun d hd ↦ ?_⟩
   · -- The image of `formsMod` modulo `V` is strictly smaller for `N'` than for `N`, so the length
     -- for `N` exceeds that for `N'` by at least 1, the valuation of `ϖ`.
     have h_drop : map V.mkQ (formsMod Φ z N' p) < map V.mkQ (formsMod Φ z N p) :=
@@ -807,7 +805,47 @@ lemma fittingIdeal.exists_addVal_le_relLength [Fintype n] (hp : p ≠ 0)
     grw [addVal_mul, addVal_uniformizer hϖ, h_len]
     simpa only [relLength_eq_length_map_mkQ, length_submodule] using Order.height_add_one_le h_drop
   · have h_smul : (ϖ • 1 : R) • Φ (ϖ ^ k • v) ∈ N := by simpa [pow_succ', mul_smul] using hk_succ
-    simpa [mul_smul] using mul_mem_of_smul_mem h_smul _ (h_fitting d hd)
+    simpa [mul_smul] using mul_mem_of_smul_mem h_smul _ (h_fitting d (h_ideals hd))
+
+/-- A power of the supplied uniformizer with exponent bounding the relative length suffices. -/
+lemma fittingIdeal.relativeClosure_pow_smul [Fintype n] (hp : p ≠ 0)
+    (hN : ∀ v : n → O, Φ (p • v) ∈ N) [IsNoetherianRing R] [Fintype ι] [DecidableEq ι]
+    (V : Submodule O (G → Unit → QuotSpan p)) {ϖ : O} (hϖ : Irreducible ϖ) {L : ℕ}
+    (hL : relLength (formsMod Φ z N p) V ≤ L) :
+    ∀ d ∈ fittingIdeal (relativeClosure z (Φ := Φ) (N := N) V), ϖ ^ L • d ∈ fittingIdeal N := by
+  obtain ⟨c, hc, hmul⟩ := exists_relativeClosureMultiplier z hp hN V
+  have h_dvd : c ∣ ϖ ^ L := addVal_le_iff_dvd.1 (by
+    simpa [addVal_pow, addVal_uniformizer hϖ] using hc.trans hL)
+  obtain ⟨a, ha⟩ := h_dvd
+  intro d hd
+  rw [ha, mul_comm, mul_smul]
+  exact smul_of_tower_mem (fittingIdeal N) a (hmul d hd)
+
+/-- Let `p ≠ 0`, `Φ (p • O^n) ⊆ N`, and let `V` be an `O`-module of functions on `G` with values in
+`O / p`. There are `c : O` and `K ≥ N` such that (a) the valuation of `c` is at most the length
+modulo `V` of `formsMod Φ z N p`, the functions `g ↦ Ψ (z g)` for the linear `Ψ : O^n → O / p`
+that vanish on `Φ⁻¹ N`; (b) `K` contains `Φ v` whenever every linear `Ψ` with `Ψ ∘ z ∈ V` kills
+`v`; (c) `c` multiplies `fittingIdeal K`, the zeroth Fitting ideal of `R^ι / K`, into
+`fittingIdeal N`.
+
+This is a relative, dual form of the bound of a Fitting ideal by length over a discrete valuation
+ring, for Noetherian `R`.
+HANDOFF: use `fittingIdeal.relativeClosure` and `fittingIdeal.relativeClosure_pow_smul` when the
+uniformizer and a finite length bound are available. -/
+lemma fittingIdeal.exists_addVal_le_relLength [Fintype n] (hp : p ≠ 0)
+    (hN : ∀ v : n → O, Φ (p • v) ∈ N) [IsNoetherianRing R] [Fintype ι] [DecidableEq ι]
+    (V : Submodule O (G → Unit → QuotSpan p)) :
+    ∃ (c : O) (K : Submodule R (ι → R)), N ≤ K ∧
+      -- (a)
+      addVal O c ≤ relLength (formsMod Φ z N p) V ∧
+      -- (b)
+      (∀ ⦃v : n → O⦄, (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0) → Φ v ∈ K) ∧
+      -- (c)
+      ∀ d ∈ fittingIdeal K, c • d ∈ fittingIdeal N := by
+  let K := relativeClosure z (Φ := Φ) (N := N) V
+  obtain ⟨c, hc, hmul⟩ := exists_relativeClosureMultiplier z hp hN V
+  obtain ⟨hNK, hmem⟩ := (relativeClosure_spec z V K).1 le_rfl
+  exact ⟨c, K, hNK, hc, hmem, hmul⟩
 
 end FittingDuality
 

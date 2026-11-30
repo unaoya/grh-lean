@@ -2,7 +2,7 @@ module
 
 public import New.Congruences.FitTwistsExist
 public import New.Determinant.AuxiliaryForms.SpanningForms
-public import New.OneLift.LiftVolumeHeight
+public import New.OneLift.ComparisonHeights.LiftVolumeHeight
 public import New.Determinant.Twist.TargetLattice
 public import New.UpperBound.Size.ArchimedeanSize
 
@@ -70,7 +70,8 @@ theorem exists_span_isAuxiliaryForm_eq_top :
   -- Apply `D.goodProjTranslate 1`, a multiple of the projection to the target, to the spanning
   -- forms on `Y₀` with short lifts. The lifts stay integral, and the logarithms of their squared
   -- norms are at most `x ^ 99 + x ^ 202 b²`.
-  obtain ⟨scalar, h_modulus, h_span⟩ := D.exists_span_short_lifts_eq_top
+  obtain ⟨scalar, h_modulus, β, h_transfer⟩ := D.exists_firstPathPeriodTransfer
+  have h_span := D.span_short_lifts_eq_top h_transfer
   set F : D.MFoldTwist → ℝ := ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j
   have hF (ϑ : D.MFoldTwist) :
       F ϑ = ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ := by

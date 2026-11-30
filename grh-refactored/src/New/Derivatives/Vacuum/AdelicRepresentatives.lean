@@ -1,0 +1,85 @@
+module
+
+public import Lib.Adelic.Adeles.Basic
+
+/-! # Rational representatives for finite adelic congruences -/
+
+@[expose] public section
+
+open NumberField Set Filter
+open scoped Topology
+
+namespace New
+
+variable {E : Type*} [Field E] [NumberField E]
+
+/-- Use the integral basis already furnished by Mathlib, numbering it inside a proof. -/
+lemma withNumberedIntegralBasis {Q : Prop}
+    (h : ∀ k, Module.Basis (Fin k) ℤ (𝓞 E) → Q) : Q := by
+  classical
+  let I := Module.Free.ChooseBasisIndex ℤ (𝓞 E)
+  let : Fintype I := Fintype.ofFinite I
+  exact Trunc.induction_on (Fintype.truncEquivFin I) fun order ↦
+    h _ ((RingOfIntegers.basis E).reindex order)
+
+/-- Scale an integral residue representative to the specified integer modulus.
+Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+noncomputable def finAdeleRepresentativeModulo {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (N : ℕ) (x : 𝔸f E) : E :=
+  N * finAdeleResidueRepresentative basis (algebraMap E (𝔸f E) ((N : E)⁻¹) * x)
+
+/-- The integral error of the scaled residue representative.
+Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+noncomputable def finAdeleRepresentativeError {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (N : ℕ) (x : 𝔸f E) : 𝔸f E :=
+  let z := algebraMap E (𝔸f E) ((N : E)⁻¹) * x
+  algebraMap E (𝔸f E) (finAdeleResidueRepresentative basis z) - z
+
+/-- The error is integral and multiplying by the modulus recovers the difference. -/
+lemma finAdeleRepresentativeModulo_spec {k N : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (hN : N ≠ 0) (x : 𝔸f E) :
+    finAdeleRepresentativeError basis N x ∈ Ô E ∧
+      algebraMap E (𝔸f E) (finAdeleRepresentativeModulo basis N x) - x =
+        (N : 𝔸f E) * finAdeleRepresentativeError basis N x := by
+  let z := algebraMap E (𝔸f E) ((N : E)⁻¹) * x
+  let a := finAdeleResidueRepresentative basis z
+  have h_scale : (N : 𝔸f E) * z = x := by
+    rw [show z = algebraMap E (𝔸f E) ((N : E)⁻¹) * x from rfl,
+      ← mul_assoc, ← map_natCast (algebraMap E (𝔸f E)) N, ← map_mul,
+      mul_inv_cancel₀ (Nat.cast_ne_zero.2 hN), map_one, one_mul]
+  constructor
+  · change algebraMap E (𝔸f E) a - z ∈ Ô E
+    rw [← neg_sub]
+    exact neg_mem (finAdeleResidueRepresentative_spec basis z)
+  · change algebraMap E (𝔸f E) ((N : E) * a) - x = (N : 𝔸f E) * (algebraMap E (𝔸f E) a - z)
+    rw [mul_sub, h_scale, map_mul, map_natCast]
+
+/-- Use the least integer modulus whose translated integral multiples stay in the neighborhood.
+Rewritten from `New.Parameters.exists_rational_translate_eq` and
+`New.Parameters.exists_rho_finiteImage_eq_and_mem_integralAfter`. -/
+noncomputable def finAdeleVectorRepresentative {k : ℕ} {n : Type*}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (x : n → 𝔸f E) {U : Set (n → 𝔸f E)}
+    (hU : U ∈ nhds x) : n → E :=
+  let h_zero := (show Continuous (fun y : n → 𝔸f E ↦ x + y) by fun_prop).tendsto' 0 x (add_zero x) hU
+  let N := minimumCompactMultiplier E (isCompact_univ_pi fun _ : n ↦ isCompact_Ô) h_zero
+  fun i ↦ finAdeleRepresentativeModulo basis N (x i)
+
+/-- The coordinatewise congruence representative lies in the given neighborhood. -/
+lemma finAdeleVectorRepresentative_spec {k : ℕ} {n : Type*}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (x : n → 𝔸f E) {U : Set (n → 𝔸f E)}
+    (hU : U ∈ nhds x) :
+    (fun i ↦ algebraMap E (𝔸f E) (finAdeleVectorRepresentative basis x hU i)) ∈ U := by
+  let h_zero := (show Continuous (fun y : n → 𝔸f E ↦ x + y) by fun_prop).tendsto' 0 x (add_zero x) hU
+  let hK := isCompact_univ_pi fun _ : n ↦ (isCompact_Ô (E := E))
+  let N := minimumCompactMultiplier E hK h_zero
+  obtain ⟨hN, h_small⟩ := minimumCompactMultiplier_spec E hK h_zero
+  let z (i : n) := finAdeleRepresentativeError basis N (x i)
+  have h_mod (i : n) := finAdeleRepresentativeModulo_spec basis hN (x i)
+  have h_repr : (fun i ↦ algebraMap E (𝔸f E) (finAdeleVectorRepresentative basis x hU i)) =
+      x + (N : 𝔸f E) • z := by
+    funext i
+    exact sub_eq_iff_eq_add'.mp (h_mod i).2
+  rw [h_repr]
+  exact h_small z (mem_univ_pi.2 fun i ↦ (h_mod i).1)
+
+end New

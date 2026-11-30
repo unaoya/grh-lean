@@ -2,7 +2,8 @@ module
 
 public import Lib.Adelic.Reduction.MinkowskiTheorems
 public import Lib.Adelic.Unitary.WeakApproximation
-public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.Places.SUnitsAndClassNumber
+public import Lib.DiscreteSeries.Haar.CayleyChart
 
 /-!
 # Adelic reduction theory, Mahler's criterion and finite volume of the arithmetic quotient

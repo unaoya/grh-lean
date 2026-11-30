@@ -4,7 +4,7 @@ public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.ClassField.Global.Chebotarev
 public import Lib.ClassField.Global.ExistenceTheorem
 public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
-public import Lib.General.NumberTheory.CMFields
+public import Lib.Adelic.Adeles.CMFields
 public import Lib.General.NumberTheory.FrobeniusOrbits
 
 /-!

@@ -264,7 +264,9 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
   let ρ : Rep ℂ (GL (Fin a) (LocField w.val)) := Rep.of (smoothVectorRep (π.comp (conjAtSplit w)))
   obtain ⟨t, ht, hU_inj⟩ := exists_iwahoriHeckeHom_injective ρ (v_uniformizer _)
   -- A central `z = N⁻¹` makes the inverse of `z t` integral.
-  obtain ⟨N, hN, h_int⟩ := exists_forall_mul_mem_Ô (conjAtSplit w (diagGL t)).inv.uncurry
+  let N := minimumCommonDenominator (conjAtSplit w (diagGL t)).inv.uncurry
+  obtain ⟨hN, h_int⟩ := minimumCommonDenominator_spec (conjAtSplit w (diagGL t)).inv.uncurry
+  change N ≠ 0 at hN
   let z : GL (Fin a) (𝔸f E) :=
     (GeneralLinearGroup.scalar _ (principalIdele (.mk0 N (mod_cast hN))))⁻¹
   have z_central (g : GL (Fin a) (𝔸f E)) : Commute g z := (commute_scalar_GL _ g).inv_right

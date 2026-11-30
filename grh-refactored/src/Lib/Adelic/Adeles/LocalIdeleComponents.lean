@@ -2,7 +2,12 @@ module
 
 public import Lib.Adelic.Adeles.IdeleMaps
 
-/-! # Local idele components and unit conditions outside a set -/
+/-!
+# Local components of ideles
+
+Embed a unit of a local field as an idele supported at its place, and describe the subgroup of
+finite ideles that are units away from a specified set of places.
+-/
 
 @[expose] public section
 

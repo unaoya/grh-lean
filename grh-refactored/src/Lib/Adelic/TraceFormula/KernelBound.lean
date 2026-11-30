@@ -212,10 +212,10 @@ theorem exists_eq_one_of_norm_sub_one_le : ∃ c ≥ (1 : ℝ), ∀ (x : G E s) 
     (∀ w : InfinitePlace E,
       ‖((x⁻¹ * V.ratEmbed γ * x).1 w).val.val - 1‖ ≤ (c * V.height x ^ 2)⁻¹) → γ = 1 := by
   -- `γ` fixes a basis of `Eⁿ` consisting of short lattice vectors at `x`.
-  obtain ⟨b, h_short⟩ := V.exists_short_basis_matrix
+  let b := differentShortBasisConst E n
   refine ⟨b + 1, le_add_of_nonneg_left b.cast_nonneg, fun x γ h_int h_close ↦ ?_⟩
   obtain ⟨Y, hY⟩ : ∃ Y : GL n E, ∀ j : n,
-      Y.val.col j ∈ (V.move x).latticeBall (b * V.height x) := h_short x
+      Y.val.col j ∈ (V.move x).latticeBall (b * V.height x) := V.exists_differentShortBasis x
   have h_mul : γ.val.val * Y.val = 1 * Y.val := ext_col fun j ↦ by
     rw [one_mul]
     exact V.mulVec_eq_self_of_norm_sub_one_le h_int h_close (hY j)

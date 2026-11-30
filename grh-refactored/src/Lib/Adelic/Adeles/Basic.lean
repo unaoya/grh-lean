@@ -1,7 +1,8 @@
 module
 
 public import Lib.Base
-public import Lib.General.NumberTheory.NumberFieldEmbeddings
+public import Lib.General.NumberTheory.FinitePlaces
+public import Lib.General.NumberTheory.CMRootsOfUnity
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Algebra.AdicCompletion
 
@@ -70,9 +71,6 @@ variable (E : Type*) [Field E]
 
 variable [NumberField E]
 
-/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
-abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
-
 /-- The ring of finite adeles of the number field E. -/
 abbrev 𝔸f : Type _ := FiniteAdeleRing (𝓞 E) E
 
@@ -107,24 +105,6 @@ instance : @IsLocalRing (LocInt w) CommRing.toCommSemiring.toSemiring := inferIn
 @[instance_reducible]
 def ResField : Type _ := IsLocalRing.ResidueField (LocInt w)
   deriving Field, Algebra (𝓞 E)
-
-/-- The absolute norm of the prime ideal w, that is, the order of its residue field. -/
-abbrev FinPlace.q : ℕ := w.asIdeal.absNorm
-
-@[simp] lemma FinPlace.one_lt_q : 1 < w.q := one_lt_absNorm w
-
-lemma FinPlace.q_sub_one_pos : 0 < w.q - 1 := Nat.sub_pos_of_lt w.one_lt_q
-
-lemma FinPlace.one_le_q : 1 ≤ w.q := w.one_lt_q.le
-
-lemma FinPlace.q_pos : 0 < w.q := zero_lt_one.trans w.one_lt_q
-
-lemma FinPlace.q_ne_zero : w.q ≠ 0 := w.q_pos.ne'
-
-/-- The four consequences of `1 < w.q` for the order `w.q` of the residue field at `w`, collected
-for `simp`. -/
-@[simp] lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
-  ⟨w.q_sub_one_pos, w.q_ne_zero, w.one_le_q, w.q_pos⟩
 
 /-- A chosen uniformiser of the completion of E at the finite place w. -/
 def uniformizer : (adicCompletion E w)ˣ :=
@@ -199,10 +179,6 @@ lemma v_algebraMap_eq_one {w : FinPlace K} {x : 𝓞 K} (hx : x ∉ w.asIdeal) :
 
 @[local fun_prop] lemma continuous_v {w : FinPlace K} : Continuous (v : LocField w → ℤᵐ⁰) :=
   continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective K)
-
-/-- Only finitely many finite places of K divide a given nonzero natural number n. -/
-lemma finite_natCast_mem (n : ℕ) [NeZero n] : {v : FinPlace K | (n : 𝓞 K) ∈ v.asIdeal}.Finite := by
-  simp [← dvd_span_singleton, finite_factors, NeZero.ne]
 
 /-! ### Functoriality in the number field -/
 
@@ -352,96 +328,7 @@ lemma map_star_CM [IsCMField K] [IsCMField L] (x : K) : f (star x) = star (f x) 
   let φ : L →+* ℂ := Φ Classical.ofNonempty
   exact φ.injective ((map_star_complex (φ.comp f) x).trans (map_star_complex φ (f x)).symm)
 
-instance : InvolutiveStar (FinPlace E) where
-  star := comap (starRingEnd (𝓞 E)) star_involutive.surjective
-  star_involutive w := by aesop
-
-/-- The finite place w of the CM field E is split over the maximal real subfield: it differs
-from its complex conjugate. -/
-abbrev FinPlace.IsSplit (w : FinPlace E) : Prop := star w ≠ w
-
-@[simp]
-lemma mem_star_place {w : FinPlace E} {x : 𝓞 E} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
-
 variable {u w : FinPlace E} (h : star u = w)
-
-/-- Complex conjugation `star` inverts the roots of unity in the ring of integers `𝓞 E` of a CM
-number field `E`. -/
-lemma star_mul_self_of_isPrimitiveRoot {n : ℕ} {y : 𝓞 E} (hn : n ≠ 0)
-    (hy : IsPrimitiveRoot y n) : star y * y = 1 := by
-  let u : (𝓞 E)ˣ := (hy.isUnit hn).unit
-  have hu : IsOfFinOrder u := (hy.isUnit_unit hn).isOfFinOrder hn
-  have h_conj : unitsComplexConj E u = u⁻¹ := unitsComplexConj_torsion E ⟨u, hu⟩
-  calc star y * y = (unitsComplexConj E u * u : (𝓞 E)ˣ) := rfl
-    _ = 1 := by rw [h_conj, inv_mul_cancel, Units.val_one]
-
-namespace HasPrimitiveRoot5040
-
-/-- Integral primitive root of divisor order obtained by taking a power.
-Rewritten from `exists_isPrimitiveRoot_of_dvd`. -/
-def divisorRoot (ζ : 𝓞 E) (n : ℕ) : 𝓞 E := ζ ^ (5040 / n)
-
-omit [NumberField E] [IsCMField E] in
-/-- The power has precisely the specified order. Rewritten from `exists_isPrimitiveRoot_of_dvd`. -/
-lemma divisorRoot_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) {n : ℕ} (hn : n ∣ 5040) :
-    IsPrimitiveRoot (divisorRoot ζ n) n :=
-  hζ.pow (by norm_num) (Nat.div_mul_cancel hn).symm
-
-/-- Integral square root of minus one. Rewritten from `exists_mul_self_eq_neg_one`. -/
-def fourthRoot (ζ : 𝓞 E) : 𝓞 E := divisorRoot ζ 4
-
-/-- Square and conjugation of the fourth root. Rewritten from `exists_mul_self_eq_neg_one`. -/
-lemma fourthRoot_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
-    fourthRoot ζ * fourthRoot ζ = -1 ∧ star (fourthRoot ζ) = -fourthRoot ζ := by
-  let i := fourthRoot ζ
-  have hi : IsPrimitiveRoot i 4 := divisorRoot_spec hζ (by norm_num)
-  have hi_sq : i ^ 2 = -1 := (hi.pow (by norm_num) rfl).eq_neg_one_of_two_right
-  have h_inv : star i * i = 1 := star_mul_self_of_isPrimitiveRoot (by norm_num) hi
-  change i * i = -1 ∧ star i = -i
-  constructor <;> grind
-
-/-- Negative quadratic Gaussian period of the seventh root.
-Rewritten from `exists_add_star_eq_one_mul_star_eq_two`. -/
-def quadraticPeriod (ζ : 𝓞 E) : 𝓞 E :=
-  let η := divisorRoot ζ 7
-  Neg.neg (η + η ^ 2 + η ^ 4)
-
-/-- Trace and norm of the quadratic period.
-Rewritten from `exists_add_star_eq_one_mul_star_eq_two`. -/
-lemma quadraticPeriod_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
-    quadraticPeriod ζ + star (quadraticPeriod ζ) = 1 ∧
-      quadraticPeriod ζ * star (quadraticPeriod ζ) = 2 := by
-  let η := divisorRoot ζ 7
-  have hη : IsPrimitiveRoot η 7 := divisorRoot_spec hζ (by norm_num)
-  have h_pow : η ^ 7 = 1 := hη.pow_eq_one
-  have h_sum : 1 + η + η ^ 2 + η ^ 3 + η ^ 4 + η ^ 5 + η ^ 6 = 0 := by
-    simpa [Finset.sum_range_succ] using hη.geom_sum_eq_zero (by norm_num)
-  have h_inv : star η * η = 1 := star_mul_self_of_isPrimitiveRoot (by norm_num) hη
-  have h_star : star η = η ^ 6 := by linear_combination η ^ 6 * h_inv - star η * h_pow
-  have h_conj : star (-(η + η ^ 2 + η ^ 4)) = -(η ^ 3 + η ^ 5 + η ^ 6) := by
-    simp only [star_neg, star_add, star_pow, h_star]
-    linear_combination (-η ^ 5 - η ^ 3 * (η ^ 14 + η ^ 7 + 1)) * h_pow
-  change -(η + η ^ 2 + η ^ 4) + star (-(η + η ^ 2 + η ^ 4)) = 1 ∧
-    -(η + η ^ 2 + η ^ 4) * star (-(η + η ^ 2 + η ^ 4)) = 2
-  constructor
-  · linear_combination h_conj - h_sum
-  · linear_combination -(η + η ^ 2 + η ^ 4) * h_conj + h_sum + (3 + η + η ^ 2 + η ^ 3) * h_pow
-
-/-- An integer with unit difference from its conjugate. Rewritten from `exists_isUnit_sub_star`. -/
-def skewUnitGenerator (ζ : 𝓞 E) : 𝓞 E := fourthRoot ζ * quadraticPeriod ζ
-
-/-- The difference is the fourth root itself. Rewritten from `exists_isUnit_sub_star`. -/
-lemma skewUnitGenerator_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
-    IsUnit (skewUnitGenerator ζ - star (skewUnitGenerator ζ)) := by
-  obtain ⟨hi_sq, hi_star⟩ := fourthRoot_spec hζ
-  have h_trace := (quadraticPeriod_spec hζ).1
-  have h_sub : skewUnitGenerator ζ - star (skewUnitGenerator ζ) = fourthRoot ζ := by
-    unfold skewUnitGenerator
-    rw [star_mul', hi_star]
-    linear_combination fourthRoot ζ * h_trace
-  exact .of_mul_eq_one (-fourthRoot ζ) (by rw [h_sub, mul_neg, hi_sq, neg_neg])
-
-end HasPrimitiveRoot5040
 
 /-- For finite places u, w with ū = w, the homomorphism E_u → E_w of completions induced by
 complex conjugation. -/
@@ -617,8 +504,6 @@ instance : CharZero (LocField w) := algebraRat.charZero _
 
 deriving instance PolishSpace for LocField
 
-instance (priority := low) : Countable E := (integralBasis E).repr.injective.countable
-
 instance : Countable (FinPlace E) :=
   -- there are finitely many ideals of each norm
   .of_preimage_singleton fun n ↦
@@ -762,16 +647,6 @@ lemma integralMultipleNeighborhood_spec {E : Type*} [Field E] [NumberField E]
   rw [(isUnit_natCast_finAdele hc).mul_left_cancel h_mul]
   exact sub_mem hz hz'
 
-/-- Let `c ≠ 0` be a natural number. Every finite adele `y₀` of a number field `E` has a
-neighbourhood `U` such that `(x - x') / c` is integral for any two elements `x`, `x'` of `E` whose
-images lie in `U`.
-HANDOFF: use `integralMultipleNeighborhood` and `integralMultipleNeighborhood_spec`. -/
-lemma exists_mem_nhds_isIntegral_sub_div {E : Type*} [Field E] [NumberField E] (y₀ : 𝔸f E) {c : ℕ}
-    (hc : c ≠ 0) :
-    ∃ U ∈ nhds y₀, ∀ x x' : E, algebraMap E (𝔸f E) x ∈ U → algebraMap E (𝔸f E) x' ∈ U →
-      IsIntegral ℤ ((x - x') / c) := by
-  exact ⟨_, integralMultipleNeighborhood_spec y₀ hc⟩
-
 @[simp]
 lemma finAdele_mul_apply (x y : 𝔸f E) (w : HeightOneSpectrum (𝓞 E)) : (x * y) w = x w * y w := rfl
 
@@ -859,9 +734,102 @@ lemma denseRange_algebraMap_finAdele : DenseRange ((↑) : E → 𝔸f E) := by
   exact (C.smul_mem_iff (cast_ne_zero.2 hN : (N : E) ≠ 0)).1
     (by simpa [cast_smul_eq_nsmul] using h_int (hx ()))
 
-/-- Every finite adele is the sum of an element of `E` and an integral finite adele. -/
+/-- Divide a supplied integral numerator by the least common denominator of the adele.
+Rewritten from `New.exists_sub_mem_Ô`. -/
+def finAdeleResidueOfNumerator (x : 𝔸f E) (b : 𝓞 E) : E :=
+  (b : E) / minimumCommonDenominator (fun _ : Unit ↦ x)
+
+/-- The finite Chinese remainder theorem supplies a numerator for the integral residue class. -/
+lemma exists_finAdeleResidueNumerator (x : 𝔸f E) :
+    ∃ b : 𝓞 E, x - algebraMap E (𝔸f E) (finAdeleResidueOfNumerator x b) ∈ Ô E := by
+  let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+  obtain ⟨hN, hx⟩ := minimumCommonDenominator_spec (fun _ : Unit ↦ x)
+  let Nx : Ô E := ⟨(N : 𝔸f E) * x, hx ()⟩
+  obtain ⟨b, y, hy⟩ := exists_dvd_algebraMap_sub (a := (N : 𝓞 E)) (by exact_mod_cast hN) Nx
+  have hy' : algebraMap E (𝔸f E) (b : E) - (N : 𝔸f E) * x =
+      (N : 𝔸f E) * (y : 𝔸f E) := by
+    simpa [Nx] using congrArg Subtype.val hy
+  have h_frac : (N : 𝔸f E) * algebraMap E (𝔸f E) (finAdeleResidueOfNumerator x b) =
+      algebraMap E (𝔸f E) (b : E) := by
+    change (N : 𝔸f E) * algebraMap E (𝔸f E) ((b : E) / (N : E)) = _
+    rw [← map_natCast (algebraMap E (𝔸f E)), ← map_mul, mul_div_cancel₀ _ (by exact_mod_cast hN)]
+  have h_eq : (N : 𝔸f E) * (x - algebraMap E (𝔸f E) (finAdeleResidueOfNumerator x b)) =
+      (N : 𝔸f E) * -(y : 𝔸f E) := by
+    rw [mul_sub, h_frac, ← neg_sub (algebraMap E (𝔸f E) (b : E)), hy', mul_neg]
+  exact ⟨b, (isUnit_natCast_finAdele hN).mul_left_cancel h_eq ▸ neg_mem y.property⟩
+
+/-- Read one candidate numerator from its base-`N` digits in the supplied ordered integral basis.
+Rewritten from `New.exists_sub_mem_Ô`. -/
+def finAdeleResidueCandidate {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (N : ℕ)
+    (i : Fin (N ^ k)) : 𝓞 E :=
+  basis.equivFun.symm fun j ↦ ((finFunctionFinEquiv.symm i j).val : ℤ)
+
+/-- The candidates cover all residue classes modulo the common denominator. -/
+lemma finAdeleResidueCandidate_exists {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (x : 𝔸f E) :
+    let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+    ∃ i : Fin (N ^ k), x - algebraMap E (𝔸f E)
+      (finAdeleResidueOfNumerator x (finAdeleResidueCandidate basis N i)) ∈ Ô E := by
+  let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+  obtain ⟨hN, -⟩ := minimumCommonDenominator_spec (fun _ : Unit ↦ x)
+  obtain ⟨b, hb⟩ := exists_finAdeleResidueNumerator x
+  have hN_pos : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
+  let r (j : Fin k) := basis.equivFun b j % (N : ℤ)
+  have hr (j : Fin k) : 0 ≤ r j := Int.emod_nonneg _ hN_pos.ne'
+  let digits (j : Fin k) : Fin N :=
+    ⟨(r j).toNat, by
+      have h_lt : r j < (N : ℤ) := Int.emod_lt_of_pos _ hN_pos
+      exact_mod_cast (show ((r j).toNat : ℤ) < (N : ℤ) by rwa [Int.toNat_of_nonneg (hr j)])⟩
+  let i := finFunctionFinEquiv digits
+  let c := basis.equivFun.symm (fun j ↦ basis.equivFun b j / (N : ℤ))
+  have h_res : basis.equivFun (finAdeleResidueCandidate basis N i) = r := by
+    rw [finAdeleResidueCandidate, LinearEquiv.apply_symm_apply]
+    funext j
+    change ((finFunctionFinEquiv.symm (finFunctionFinEquiv digits) j).val : ℤ) = r j
+    rw [Equiv.symm_apply_apply]
+    exact Int.toNat_of_nonneg (hr j)
+  have h_c : basis.equivFun c = fun j ↦ basis.equivFun b j / (N : ℤ) :=
+    basis.equivFun.apply_symm_apply _
+  have h_b : b = finAdeleResidueCandidate basis N i + (N : ℤ) • c := by
+    apply basis.equivFun.injective
+    rw [map_add, map_smul, h_res, h_c]
+    funext j
+    exact (Int.emod_add_mul_ediv (basis.equivFun b j) (N : ℤ)).symm
+  have h_div : finAdeleResidueOfNumerator x b =
+      finAdeleResidueOfNumerator x (finAdeleResidueCandidate basis N i) + (c : E) := by
+    unfold finAdeleResidueOfNumerator
+    change (b : E) / (N : E) = _ / (N : E) + (c : E)
+    rw [h_b]
+    push_cast
+    rw [add_div, ← Int.cast_smul_eq_zsmul E, smul_eq_mul, Int.cast_natCast,
+      mul_div_cancel_left₀ _ (by exact_mod_cast hN)]
+  refine ⟨i, ?_⟩
+  rw [h_div, map_add, ← sub_sub] at hb
+  simpa using add_mem hb (coe_mem_Ô c)
+
+open scoped Classical in
+/-- The representative with the first matching base-`N` digits in the supplied integral basis.
+Rewritten from `New.exists_sub_mem_Ô`. -/
+noncomputable def finAdeleResidueRepresentative {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (x : 𝔸f E) : E :=
+  let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+  let i := Fin.find (fun i : Fin (N ^ k) ↦ x - algebraMap E (𝔸f E)
+    (finAdeleResidueOfNumerator x (finAdeleResidueCandidate basis N i)) ∈ Ô E)
+    (finAdeleResidueCandidate_exists basis x)
+  finAdeleResidueOfNumerator x (finAdeleResidueCandidate basis N i)
+
+open scoped Classical in
+/-- The first matching candidate has the same residue as the input adele. -/
+lemma finAdeleResidueRepresentative_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (x : 𝔸f E) : x - algebraMap E (𝔸f E) (finAdeleResidueRepresentative basis x) ∈ Ô E :=
+  Fin.find_spec (finAdeleResidueCandidate_exists basis x)
+
+/-- Every finite adele is the sum of an element of `E` and an integral finite adele.
+HANDOFF: use `finAdeleResidueRepresentative` with a supplied integral basis, or use
+`exists_finAdeleResidueNumerator` and `finAdeleResidueOfNumerator` for the CRT argument. -/
 lemma exists_sub_mem_Ô (x : 𝔸f E) : ∃ a : E, x - a ∈ Ô E :=
-  denseRange_algebraMap_finAdele.exists_mem_open (isOpen_Ô.preimage (by fun_prop)) ⟨x, by simp⟩
+  let ⟨b, hb⟩ := exists_finAdeleResidueNumerator x
+  ⟨finAdeleResidueOfNumerator x b, hb⟩
 
 attribute [local instance] rightUniformSpace isUniformAddGroup_of_addCommGroup
   completeSpace_of_weaklyLocallyCompactSpace in

@@ -1,5 +1,7 @@
 module
 
+public import Lib.General.Algebra.FockPolynomialOperations
+public import Lib.Adelic.Hecke.MatrixWeightsAndSubstitutions
 public import Lib.Base
 public import Lib.General.Algebra.PolynomialOperators
 public import Lib.Adelic.Hecke.WeightsAndPolynomials
@@ -98,15 +100,7 @@ abbrev Tableau (N : ℕ) (k : ℕ → ℕ) : Type := ∀ h : Fin N, Fin (k h) �
 
 variable {m} {h N : ℕ} {k : ℕ → ℕ}
 
-/-- The bilinear form on polynomials ⟨P,Q⟩ = P(∂)Q(0), for which monomials are orthogonal and
-⟨x^d,x^d⟩ = d!. -/
-@[local simp]
-def fockPairing : LinearMap.BilinForm R (MvPolynomial σ R) :=
-  (jet R).compl₂ (coeToMvPowerSeries.algHom R).toLinearMap
-
-/-- For an h-tuple I of rows, the polynomial determinant of the h×h matrix of variables in rows
-I and the first h columns. -/
-def minor (I : Fin h → m) : MatrixPoly m R := det (of fun a b ↦ X (I a, b))
+attribute [local simp] fockPairing
 
 /-- For a row colouring `c : m → Φ` and a weight `l`, the module of Borel semi-invariants: the
 polynomials `f` with `f(yβ) = ∏ β_{τ,ii}^{l(τ,i)} f(y)` for generic upper triangular matrices `β_τ`,
@@ -233,27 +227,10 @@ def GL.genericMatrixAt : Matrix (n τ) (n τ) (MvPolynomial ((τ : Φ) × n τ �
 principal h×h minors raised to κ_τ(h), h<N_τ. -/
 def hookNumber (N : Φ → ℕ) : ℤ := fockPairing ℤ (highestPoly ℤ κ N) (highestPoly ℤ κ N)
 
-/-- The natural number κ_τ(|n_τ|) if |n_τ| < |n'_τ|, and 0 otherwise, as a function of the place
-τ. Under `FitsRanks` and for |n_τ| > 0 it is the length of row number |n_τ|, counted from 1, of the
-diagram with κ_τ(h) columns of height h < |n'_τ|. -/
-def schurDetExp : ℕ := if rankAt n τ < rankAt n' τ then κ τ (rankAt n τ) else 0
-
-/-- The condition, at every place τ, that |n_τ| ≤ |n'_τ| and κ_τ(h) = 0 for |n_τ| < h < |n'_τ|:
-the diagram with κ_τ(h) columns of height h < |n'_τ| has at most |n_τ| rows. -/
-@[grind]
-def FitsRanks : Prop :=
-  ∀ τ : Φ, rankAt n τ ≤ rankAt n' τ ∧ ∀ h ∈ Ioo (rankAt n τ) (rankAt n' τ), κ τ h = 0
-
 variable {R n n'} (y : (Σ τ : Φ, n τ) × ℕ → R) (α : σ →₀ ℕ) (a : R) (f g : MvPolynomial σ R) (i : σ)
   (F : MvPowerSeries σ R)
 
 /-! ### Substitutions and evaluations -/
-
-/-- For matrices z_τ of size n'_τ×n_τ, the algebra homomorphism f ↦ f(zy) sending variable
-y_{(τ,b),i} to Σ_a z_τ(b,a) y_{(τ,a),i}; here `x = (⟨τ, b⟩, i)`. -/
-def rowSubst (z : (τ : Φ) → Matrix (n' τ) (n τ) R) :
-    MatrixPoly (Σ τ : Φ, n' τ) R →ₐ[R] MatrixPoly (Σ τ : Φ, n τ) R :=
-  aeval fun x ↦ ∑ a : n x.fst.fst, z x.fst.fst x.fst.snd a • X (⟨x.fst.fst, a⟩, x.snd)
 
 /-- A numbering of the rows is read as a map to `ℕ`. -/
 instance : CoeOut (∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) (∀ τ : Φ, n τ → ℕ) := ⟨(· · ·)⟩
@@ -276,43 +253,9 @@ lemma GL.genericMatrixAt_map_evalMatrix (z : ∀ τ : Φ, Matrix (n τ) (n τ) R
   ext a b
   simp [genericMatrixAt]
 
-/-- For a polynomial `f` and a power series `F`, the pairing `jet R f F`, that is `f(∂) F (0)`, is
-the sum of `f.coeff d * d! * F.coeff d` over the monomials `d` of `f`, where `d!` is the product of
-the factorials of the exponents. -/
-@[local simp↓ low]
-lemma jet_eq_sum :
-    jet R f F = ∑ d ∈ f.support, f.coeff d * (d.prod fun (_k : σ) (j : ℕ) ↦ ↑j !) * F.coeff d := by
-  simp [jet, Basis.constr_apply]
-  -- Both sides are the same sum; the factors of each term are in a different order.
-  ac_rfl
+attribute [local simp↓ low] jet_eq_sum
 
-/-- The pairing of the monomial `a * X ^ α` with the power series `F` is `a * α! * F.coeff α`,
-where `α!` is the product of the factorials of the exponents. -/
-lemma jet_monomial :
-    jet R (monomial α a) F = a * (α.prod fun (_k : σ) (j : ℕ) ↦ ↑j !) * F.coeff α := by
-  classical
-  aesop
-
-/-- Raising the exponent at `i` by one multiplies `d!` by `d i + 1`. -/
-private lemma prod_factorial_add_single (d : σ →₀ ℕ) (i : σ) :
-    ((d + Finsupp.single i 1).prod fun (_k : σ) (j : ℕ) ↦ (j ! : R)) =
-      ((d i : R) + 1) * d.prod fun (_k : σ) (j : ℕ) ↦ (j ! : R) := by
-  rw [← mul_prod_erase' (d + Finsupp.single i 1) i _ (by simp), ← mul_prod_erase' d i _ (by simp),
-    Finsupp.erase_add, Finsupp.erase_single, add_zero, Finsupp.add_apply, Finsupp.single_eq_same,
-    factorial_succ]
-  push_cast
-  ring
-
-/-- For the pairing `jet R f F = f(∂) F (0)` of a polynomial with a power series, multiplication of
-`f` by `X i` is adjoint to the derivative of `F` in `X i`. -/
-@[local simp↓]
-lemma jet_mul_X : jet R (f * X i) F = jet R f (F.pderiv i) := by
-  -- The monomials of `f * X i` are those of `f` shifted by `X i`; compare term by term.
-  rw [jet_eq_sum, jet_eq_sum, support_mul_X, sum_map]
-  refine sum_congr rfl fun x _ ↦ ?_
-  -- At the exponent `x + single i 1`: `(x i + 1)! = (x i + 1) * (x i)!` matches the derivative.
-  rw [addRightEmbedding_apply, coeff_mul_X, prod_factorial_add_single, F.coeff_pderiv]
-  ring
+attribute [local simp↓] jet_mul_X
 
 /-- The Fock pairing `⟨a * X ^ α, g⟩` is `α! * a * g.coeff α`, where `α!` is the product of the
 factorials of the exponents. -/
@@ -478,11 +421,6 @@ lemma linSubst_one : linSubst 1 f = f := by simp [linSubst_eq_bind₁]
 omit [DecidableEq σ] in
 lemma linSubst_mul : linSubst (A * B) f = linSubst A (linSubst B f) := by
   simp [linSubst_eq_bind₁, bind₁_bind₁, ← toMvPolynomial_mul]
-
-omit [DecidableEq σ] in
-lemma map_linSubst :
-    MvPolynomial.map ψ (linSubst A f) = linSubst (A.map ψ) (MvPolynomial.map ψ f) := by
-  simp [linSubst, map_bind₁, ← C_mul']
 
 variable {a f} {S : Type _} [Fintype S] [DecidableEq S] (α : Monomials σ a)
 
@@ -732,15 +670,6 @@ lemma fockPairing_star_self_pos [PartialOrder R] [StarRing R] [StarOrderedRing R
     (isRegular_iff_ne_zero.mpr (mem_support_iff.mp hd))
 
 /-! ### The weight, and change of coefficients -/
-
-/-- The weight at `(τ, i)` is the number `∑ i < h < N τ, κ τ h` of columns of colour `τ` higher
-than `i`. -/
-lemma diagramWeight_apply (τ : Φ) (i : ℕ) : diagramWeight N κ (τ, i) = (Ioo i (N τ)).sum (κ τ) := by
-  classical
-  -- Only the heights `h` at the place `τ` with `i < h` count.
-  have h_eval : diagramWeight N κ (τ, i) = ∑ h ∈ range (N τ), if i < h then κ τ h else 0 := by
-    simp [Finsupp.single_apply, diagramWeight, smul_sum, ite_and]
-  rw [h_eval, ← sum_filter, show (range (N τ)).filter (fun h ↦ i < h) = Ioo i (N τ) by grind]
 
 lemma diagramWeight_add : diagramWeight N (κ + κ') = diagramWeight N κ + diagramWeight N κ' := by
   simp [diagramWeight, smul_sum, sum_add_distrib]

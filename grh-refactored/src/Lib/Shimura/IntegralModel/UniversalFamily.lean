@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Geometry.GaloisCovers
-public import Lib.General.Geometry.SerreTheorem
+public import Lib.Shimura.ThetaNormality.SerreSaturation
 public import Lib.Shimura.HeckeTower.Model
 public import Lib.Shimura.Uniformisation.TorusModel
 

@@ -1,6 +1,7 @@
 module
 
 public import New.Derivatives.Sharpness.OneCurve
+public import Mathlib.NumberTheory.Padics.Hensel
 
 /-!
 # Least valuations of coefficients of theta products
@@ -33,7 +34,7 @@ The imported notions used in the statements are:
 * `New.CMLattice.LeastValLE.add`, `New.CMLattice.leastValLE_of_copySubst`: the two rules, for
   products and for integral substitutions.
 * `New.CMLattice.scaledThetaProd`: the product `∏ Θ(δ_c z)` of scaled copies of `Θ`.
-* `New.CMLattice.exists_scaledThetaProd_mem_mul_eq_one`: six scaled copies of `Θ` multiply to a unit
+* `New.sixSquareScales`: six scales that make the product of copies of `Θ` a unit
   of the ring of integral series in the `y(μ_j z)`.
 * `New.CMLattice.leastValLE_of_unit_coefficients`, `New.CMLattice.leastValLE_zero_of_span`: two
   bounds for `val₆` in all degrees, when one form has unit coefficients and when integral
@@ -247,6 +248,87 @@ lemma padicInt_sum_four_squares {p : ℕ} [Fact p.Prime] (x : ℤ_[p]) :
   obtain ⟨a, b, c, e, h_sum⟩ := k.sum_four_squares
   exact ⟨![a, b, c, e], by simp [Fin.sum_univ_four, ← h_sum]⟩
 
+/-- For the argument `-1`, four squares can be produced by Hensel lifting a finite residue
+solution. Rewritten from `New.padicInt_sum_four_squares`. -/
+lemma padicInt_neg_one_sum_four_squares {p : ℕ} [Fact p.Prime] :
+    ∃ a : Fin 4 → ℤ_[p], ∑ i : Fin 4, a i ^ 2 = -1 := by
+  by_cases hp : p = 2
+  · subst p
+    let f : Polynomial ℤ_[2] := Polynomial.X ^ 2 + Polynomial.C 7
+    have h2 : ‖(2 : ℤ_[2])‖ = (1 / 2 : ℝ) := (PadicInt.norm_p (p := 2)).trans (by norm_num)
+    have h8 : ‖(8 : ℤ_[2])‖ = (1 / 8 : ℝ) := by
+      rw [show (8 : ℤ_[2]) = (2 : ℤ_[2]) ^ 3 by norm_num, norm_pow, h2]
+      norm_num
+    have h_start : ‖f.aeval (1 : ℤ_[2])‖ < ‖f.derivative.aeval (1 : ℤ_[2])‖ ^ 2 := by
+      norm_num [f, Polynomial.derivative_pow, h2, h8]
+    obtain ⟨b, hb, -⟩ := hensels_lemma h_start
+    have h_b : b ^ 2 + 7 = 0 := by simpa [f] using hb
+    refine ⟨![1, 1, 2, b], ?_⟩
+    rw [Fin.sum_univ_four]
+    change (1 : ℤ_[2]) ^ 2 + 1 ^ 2 + 2 ^ 2 + b ^ 2 = -1
+    linear_combination h_b
+  · have hp_gt : 2 < p := lt_of_le_of_ne (Fact.out : p.Prime).two_le (fun h ↦ hp h.symm)
+    obtain ⟨a, b, c, d, habcd⟩ := (p - 1).sum_four_squares
+    let v : Fin 4 → ℕ := ![a, b, c, d]
+    have h_sum : ∑ i, v i ^ 2 = p - 1 := by simpa [v, Fin.sum_univ_four] using habcd
+    obtain ⟨j, hj⟩ : ∃ j, v j ≠ 0 := by
+      by_contra! h_zero
+      simp [h_zero] at h_sum
+      omega
+    let w := v ∘ Equiv.swap 0 j
+    have h_sumw : ∑ i, w i ^ 2 = p - 1 :=
+      (Equiv.sum_comp (Equiv.swap (0 : Fin 4) j) (fun i ↦ v i ^ 2)).trans h_sum
+    have h_w0 : 0 < w 0 := by simpa [w, pos_iff_ne_zero] using hj
+    have h_wlt : w 0 < p := by
+      have h_sq : w 0 ^ 2 ≤ p - 1 :=
+        (Finset.single_le_sum (f := fun i : Fin 4 ↦ w i ^ 2)
+          (fun i _ ↦ Nat.zero_le _) (Finset.mem_univ 0)).trans_eq h_sumw
+      nlinarith [Nat.sub_le p 1]
+    let A : ℕ := w 1 ^ 2 + w 2 ^ 2 + w 3 ^ 2 + 1
+    let f : Polynomial ℤ_[p] := Polynomial.X ^ 2 + Polynomial.C (A : ℤ_[p])
+    have h_eval : f.aeval (w 0 : ℤ_[p]) = (p : ℤ_[p]) := by
+      simp only [Fin.sum_univ_four] at h_sumw
+      have h_p : w 0 ^ 2 + A = p := by dsimp [A]; omega
+      exact_mod_cast (show f.aeval (w 0 : ℤ_[p]) = ((w 0 ^ 2 + A : ℕ) : ℤ_[p]) by simp [f]).trans
+        (congrArg (fun x : ℕ ↦ (x : ℤ_[p])) h_p)
+    have h_deriv : ‖f.derivative.aeval (w 0 : ℤ_[p])‖ = 1 := by
+      have h2 : ‖(2 : ℤ_[p])‖ = 1 := PadicInt.norm_natCast_eq_one_iff.2
+        ((Fact.out : p.Prime).coprime_iff_not_dvd.2
+          (fun h ↦ (not_le_of_gt hp_gt) (Nat.le_of_dvd (by decide) h)))
+      have hw : ‖(w 0 : ℤ_[p])‖ = 1 := PadicInt.norm_natCast_eq_one_iff.2
+        ((Fact.out : p.Prime).coprime_iff_not_dvd.2
+          (fun h ↦ (not_le_of_gt h_wlt) (Nat.le_of_dvd h_w0 h)))
+      simp [f, Polynomial.derivative_pow, norm_mul, h2, hw]
+    have h_start : ‖f.aeval (w 0 : ℤ_[p])‖ < ‖f.derivative.aeval (w 0 : ℤ_[p])‖ ^ 2 := by
+      rw [h_eval, h_deriv, one_pow]
+      exact (PadicInt.norm_lt_one_iff_dvd _).2 dvd_rfl
+    obtain ⟨x, hx, -⟩ := hensels_lemma h_start
+    have h_x : x ^ 2 + (A : ℤ_[p]) = 0 := by simpa [f] using hx
+    refine ⟨![x, (w 1 : ℤ_[p]), (w 2 : ℤ_[p]), (w 3 : ℤ_[p])], ?_⟩
+    rw [Fin.sum_univ_four]
+    change x ^ 2 + (w 1 : ℤ_[p]) ^ 2 + (w 2 : ℤ_[p]) ^ 2 + (w 3 : ℤ_[p]) ^ 2 = -1
+    dsimp only [A] at h_x
+    push_cast at h_x
+    linear_combination h_x
+
+/-- Pad four square summands with an initial one and a final zero.
+Rewritten from `New.CMLattice.exists_scaledThetaProd_mem_mul_eq_one`. -/
+noncomputable def sixSquareScales {p : ℕ} [Fact p.Prime] (a : Fin 4 → ℤ_[p]) : Fin 6 → ℤ_[p] :=
+  ![1, a 0, a 1, a 2, a 3, 0]
+
+@[simp]
+lemma sixSquareScales_zero {p : ℕ} [Fact p.Prime] (a : Fin 4 → ℤ_[p]) :
+    sixSquareScales a 0 = 1 := rfl
+
+/-- If the four supplied squares add to `-1`, the six scales have square sum zero. -/
+lemma sum_sq_sixSquareScales {p : ℕ} [Fact p.Prime] {a : Fin 4 → ℤ_[p]}
+    (ha : ∑ i : Fin 4, a i ^ 2 = -1) :
+    ∑ c : Fin 6, sixSquareScales a c ^ 2 = 0 := by
+  rw [Fin.sum_univ_four] at ha
+  simp only [sixSquareScales, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  linear_combination ha
+
 namespace CMLattice
 
 variable {d : ℕ} {p : ℕ} [Fact p.Prime] [PadicPlace p]
@@ -362,7 +444,8 @@ lemma leastValLE_of_rescale {C : CMLattice d} {μ : J → X → ℂ_[p]} {m : J 
 of degree `ν` in some product `∏ (H_c Θ)(z_c)` over `n` copies `z_c` of the variables, for some
 `H_c ∈ C.multiSeriesRing μ`, has `p`-adic valuation at most `r`. Then the same holds with each `H_c`
 a monomial `∏ y(μ_j z) ^ e c j` of degree at most `|ν|`; the coefficient is the product of the
-coefficients of `z ^ α c` in `H_c Θ`, and `linearSeries (μ j)` is the form `μ_j z`. -/
+coefficients of `z ^ α c` in `H_c Θ`, and `linearSeries (μ j)` is the form `μ_j z`.
+Rewritten from `New.CMLattice.LeastValLE.exists_monomial` using finite coefficient maxima. -/
 lemma LeastValLE.exists_monomial {C : CMLattice d} {μ : J → X → ℂ_[p]} {m : J → ℕ} {n : ℕ}
     {ν : X →₀ ℕ} {r : ℝ} (hν : C.LeastValLE μ m n ν r) :
     ∃ (α : Fin n → X →₀ ℕ) (e : Fin n → J →₀ ℕ),
@@ -375,17 +458,22 @@ lemma LeastValLE.exists_monomial {C : CMLattice d} {μ : J → X → ℂ_[p]} {m
   -- the monomial with exponents `e β` in the `y(μ_j z)`, times `Θ`, has the largest coefficient
   -- at `β`
   let y (i : J) : MvPowerSeries X ℂ_[p] := (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))
-  have h_exists : ∀ β : X →₀ ℕ, ∃ e : J →₀ ℕ, e.degree ≤ β.degree ∧
-      ∀ G : MvPowerSeries J (valRingCp p), ‖coeff β ((seriesToCp G).subst y * C.thetaProd μ m)‖ ≤
-        ‖coeff β ((∏ i : J, y i ^ e i) * C.thetaProd μ m)‖ :=
-    exists_monomial_max_norm_coeff (C.hasSubst_translatedY_subst μ) (C.thetaProd μ m)
-  choose e he_deg he_max using h_exists
-  refine ⟨α, fun c ↦ e (α c), rfl, fun c ↦ (he_deg _).trans ?_, h_le.trans ?_⟩
-  · exact Finsupp.degree_mono (single_le_sum (f := α) (fun _ _ ↦ zero_le) (mem_univ c))
+  obtain ⟨order, -, h_order⟩ := Finset.exists_list_nodup_eq (boundedMonomials J (∑ c, α c).degree)
+  let e (c : Fin n) := monomialCoeffMaximizer order y (C.thetaProd μ m) (α c)
+  have h_deg (c : Fin n) : (α c).degree ≤ (∑ c, α c).degree :=
+    Finsupp.degree_mono (single_le_sum (f := α) (fun _ _ ↦ zero_le) (mem_univ c))
+  have he (c : Fin n) := monomialCoeffMaximizer_spec order y (C.thetaProd μ m) (α c)
+    (fun z hz ↦ List.mem_toFinset.1 (h_order.symm ▸ mem_boundedMonomials.2 (hz.trans (h_deg c))))
+  refine ⟨α, e, rfl, fun c ↦ (he c).1.trans (h_deg c), h_le.trans ?_⟩
   · refine prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun c _ ↦ ?_
     obtain ⟨G, hG⟩ : ∃ G : MvPowerSeries J (valRingCp p), (seriesToCp G).subst y = H c :=
       C.mem_multiSeriesRing_iff.1 (hH c)
-    simpa only [hG] using he_max (α c) G
+    have h : ‖coeff (α c) ((seriesToCp G).subst y * C.thetaProd μ m)‖ ≤
+        monomialCoeffMax y (C.thetaProd μ m) (α c) :=
+      norm_coeff_subst_mul_le_monomialCoeffMax
+        (C.hasSubst_translatedY_subst μ) (C.thetaProd μ m) (α c) G
+    rw [hG, (he c).2] at h
+    exact h
 
 /-- Let `θ` and `y` be the Taylor series of `C.θ` and `C.translatedY`, read in `ℂ_p` through the
 place `ιₚ`, for a lattice `C` with multiplication by the integers of `ℚ(√-d)`: `C.θ` is its
@@ -502,25 +590,6 @@ lemma scaledThetaProdInverse_mem (C : CMLattice d) (μ : J → X → ℂ_[p]) (m
   rw [hEq]
   exact prod_mem fun i _ ↦ pow_mem (subst_mem_multiSeriesRing μ hv i) _
 
-/-- There are six `p`-adic integers `δ 0 = 1, δ 1, …, δ 5` such that the product
-`C.scaledThetaProd μ m δ` of the scaled copies `Θ(δ_c z)` of `Θ = ∏ θ(μ_j z) ^ m j` is a unit of
-`C.multiSeriesRing μ` with constant term `1`. Rewritten in
-`exists_scaledThetaProd_mem_mul_eq_one` to specify the inverse as `scaledThetaProdInverse`. -/
-lemma exists_scaledThetaProd_mem_mul_eq_one (C : CMLattice d) (μ : J → X → ℂ_[p]) (m : J → ℕ) :
-    ∃ δ : Fin 6 → ℤ_[p], δ 0 = 1 ∧
-    C.scaledThetaProd μ m δ ∈ C.multiSeriesRing μ ∧
-    C.scaledThetaProdInverse μ m δ ∈ C.multiSeriesRing μ ∧
-    constantCoeff (C.scaledThetaProd μ m δ) = 1 := by
-  -- the squares of `1`, four numbers with square sum `-1`, and `0` add up to zero
-  obtain ⟨a, ha⟩ : ∃ a : Fin 4 → ℤ_[p], ∑ i : Fin 4, a i ^ 2 = -1 := padicInt_sum_four_squares _
-  let δ : Fin 6 → ℤ_[p] := ![1, a 0, a 1, a 2, a 3, 0]
-  have hδ : ∑ c : Fin 6, δ c ^ 2 = 0 := by
-    rw [Fin.sum_univ_four] at ha
-    simp only [δ, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
-    linear_combination ha
-  exact ⟨δ, rfl, C.scaledThetaProd_mem μ m hδ, C.scaledThetaProdInverse_mem μ m hδ,
-    C.constantCoeff_scaledThetaProd μ m δ⟩
-
 /-- If one of the forms `μ_j` has unit coefficients, then `val₆(ν) ≤ γ_p |ν| - v(ν!)`: some
 coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)` over six copies `z_c` of the variables,
 with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_c ∈ C.multiSeriesRing μ`, has valuation at most
@@ -536,7 +605,10 @@ lemma leastValLE_of_unit_coefficients (C : CMLattice d) {μ : J → X → ℂ_[p
   have hg : g ∈ C.integralSeriesRing := pow_mem C.isSeriesGenerator_translatedY.generator_mem _
   have hg_deriv := C.katz_divisibility_bound (p := p) ν.degree
   -- `δ 0 = 1`, and `V` is an inverse of `∏ Θ(δ_c z)` in `C.multiSeriesRing μ`
-  obtain ⟨δ, hδ₀, -, hV, -⟩ := C.exists_scaledThetaProd_mem_mul_eq_one μ m
+  obtain ⟨a, ha⟩ := padicInt_neg_one_sum_four_squares (p := p)
+  let δ := sixSquareScales a
+  have hδ₀ : δ 0 = 1 := sixSquareScales_zero a
+  have hV := C.scaledThetaProdInverse_mem μ m (sum_sq_sixSquareScales ha)
   let V := C.scaledThetaProdInverse μ m δ
   have hV_inv : C.scaledThetaProd μ m δ * V = 1 := C.scaledThetaProd_mul_inverse μ m δ
   let G : MvPowerSeries X ℂ_[p] := g.subst (linearSeries (μ i₀))

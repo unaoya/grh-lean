@@ -1,9 +1,10 @@
 module
 
+public import Lib.General.LinearAlgebra.ComplexUnitaryMatrices
 public import Lib.DiscreteSeries.Haar.CayleyChart
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.Adelic.Hecke.WeightsAndPolynomials
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.Unitary.NegativeSignCounts
 
 /-!
 # Harish-Chandra parameters, c_λ, deg_λ, e_λ and holomorphic discrete series
@@ -70,20 +71,6 @@ namespace New
 
 variable {n : Type} [Fintype n] [DecidableEq n] (ε : n → ℤˣ) (l : n → ℤ) (J g : Matrix n n ℂ)
 
-/-! ### The Lie algebra and the exponential map -/
-
-/-- For `X` with `Xᴴ * J + J * X = 0`, the matrix exponential of `X` as an element of the group
-`U(J)`. -/
-@[simps! coe_val]
-def expU {J : Matrix n n ℂ} (X : unitaryLie J) : U J where
-  val := X.1.isUnit_exp.unit
-  property := by
-    -- Exponentiate the relation `J * X = -Xᴴ * J`.
-    have h_semiconj : SemiconjBy J X.1 (-X.1ᴴ) :=
-      (eq_neg_of_add_eq_zero_right X.2).trans (neg_mul X.1ᴴ J).symm
-    -- `using!`: the two sides differ in the topology instance under which `exp` is taken.
-    simpa [U, ← exp_conjTranspose] using! h_semiconj.exp_neg_mul_mul_exp_eq_self
-
 /-! ### Parameters and weights -/
 
 /-- The gap `500 n³ + A`, where `n` is the number of indices. -/
@@ -106,21 +93,10 @@ def weylDimensionPoly : ℝ :=
 
 /-! ### The compact subgroup -/
 
-/-- The subgroup U(diag ε)∩U(n) of U(diag ε), consisting of the elements that are unitary
-matrices. -/
-def maxCompactU : Subgroup (U (signMatrix ε)) := (U 1).subgroupOf (U (signMatrix ε))
-
-instance : CompactSpace (maxCompactU ε) :=
-  ((isClosed_U _).isClosedEmbedding_subtypeVal.restrictPreimage _).compactSpace (Y := U 1)
-
 /-- The Haar measure of total mass one on the compact group K=U(diag ε)∩U(n). -/
 def haarK : Measure (maxCompactU ε) := Measure.haarMeasure ⊤
 
 /-! ### Block diagonal parts, parameters and discrete series coefficients -/
-
-/-- For signs ε, the continuous linear map that keeps the entries (i, j) of a matrix with ε_i=ε_j
-and puts zero elsewhere. -/
-def blockDiagPart : Matrix n n ℂ →L[ℂ] Matrix n n ℂ := entryMask fun i j ↦ ε i = ε j
 
 /-- Integer vectors indexed by n, attached to the signs ε; they serve as doubled Harish-Chandra
 parameters l = 2λ and as integral weights of U(diag ε). -/
@@ -196,13 +172,6 @@ variable {α β : Type*} [Fintype α] [Fintype β] (a : α → ℤˣ) {b : β �
 attribute [local simp] negCount
 
 /-! ### Counting negative signs -/
-
-lemma negCount_neg_add : negCount (-a) + negCount a = Fintype.card α := by
-  simp [← units_ne_iff_eq_neg, card_subtype_le]
-
-@[simp]
-lemma negCount_sumElim : negCount (a ⊕ᵥ b) = negCount a + negCount b :=
-  (card_congr subtypeSum).trans card_sum
 
 lemma negCount_one : negCount (1 : α → ℤˣ) = 0 := by simp
 

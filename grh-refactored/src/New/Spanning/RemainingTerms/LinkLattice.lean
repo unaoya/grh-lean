@@ -45,12 +45,20 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {τ : Type}
 
 /-! ### The discriminant of `L¹` -/
 
-/-- The first columns of an orthogonal lift, a basis of `I = A ∩ γ A`, extend to a basis of `I^⊥`
-over `E` for the form `S.ratGram`: for some `y` the columns of `(u₁ | y)`, with `u₁` these first
-columns, have a left inverse, are orthogonal to `I`, and are as many as the dimension of `I^⊥`. -/
-lemma IsOrthogonalLift.exists_basis_orthogonal {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E}
+/-- The remaining columns of the basis of the orthogonal complement of the first lift columns.
+Rewritten from `New.Filling.IsOrthogonalLift.exists_basis_orthogonal`. -/
+noncomputable def orthogonalBasisRemainder (x : Matrix 𝔰.BesselIndex (IndexNotBelow j) E) :
+    Matrix 𝔰.BesselIndex
+      (Fin (Module.finrank E ↥((xᴴ * S.ratGram).mulVecLin.ker ⊓
+        ((eStarCols E j)ᴴ * S.ratGram).mulVecLin.ker))) E :=
+  kernelExtensionColumns ((eStarCols E j)ᴴ * S.ratGram) (xᴴ * S.ratGram).mulVecLin.ker
+
+lemma IsOrthogonalLift.orthogonalBasisRemainder_spec {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E}
     {u : Matrix 𝔰.BesselIndex (IndexNotBelow j ⊕ τ) E} (hu : IsOrthogonalLift j γ v u) :
-    ∃ (r : ℕ) (y : Matrix 𝔰.BesselIndex (Fin r) E), HasLeftInv (fromCols u.toCols₁ y) ∧
+    let y := orthogonalBasisRemainder (S := S) u.toCols₁
+    let r := Module.finrank E ↥(((u.toCols₁ᴴ * S.ratGram).mulVecLin.ker) ⊓
+      ((eStarCols E j)ᴴ * S.ratGram).mulVecLin.ker)
+    HasLeftInv (fromCols u.toCols₁ y) ∧
       u.toCols₁ᴴ * S.ratGram * fromCols u.toCols₁ y = 0 ∧
       card 𝔰.BesselIndex = card (IndexNotBelow j ⊕ Fin r) + card (IndexNotBelow j) := by
   -- The pairing with `u₁` is onto, as the vectors `e*_b`, `b ≥ j`, are dual to `u₁`, so its kernel
@@ -63,8 +71,14 @@ lemma IsOrthogonalLift.exists_basis_orthogonal {v : Matrix (𝔰.MiddleIndex ⊕
     rintro _ ⟨x, rfl⟩
     simp [φ, mulVec_mulVec, ← Matrix.mul_assoc, h_self]
   have h_det : ((eStarCols E j)ᴴ * S.ratGram * u.toCols₁).det ≠ 0 := by simp [h_dual]
-  obtain ⟨r, y, h⟩ := exists_isKernelExtension h_det h_le
-  refine ⟨r, y, h.hasLeftInv, mul_eq_zero_of_colSpan_le_ker h.colSpan_fromCols.le, ?_⟩
+  let y := orthogonalBasisRemainder (S := S) u.toCols₁
+  let r := Module.finrank E ↥(φ.ker ⊓ ((eStarCols E j)ᴴ * S.ratGram).mulVecLin.ker)
+  have h : IsKernelExtension ((eStarCols E j)ᴴ * S.ratGram) u.toCols₁ φ.ker y :=
+    kernelExtensionColumns_spec h_det h_le
+  change HasLeftInv (fromCols u.toCols₁ y) ∧
+    u.toCols₁ᴴ * S.ratGram * fromCols u.toCols₁ y = 0 ∧
+    card 𝔰.BesselIndex = card (IndexNotBelow j ⊕ Fin r) + card (IndexNotBelow j)
+  refine ⟨h.hasLeftInv, mul_eq_zero_of_colSpan_le_ker h.colSpan_fromCols.le, ?_⟩
   have h_right : u.toCols₁ᴴ * S.ratGram * eStarCols E j = 1 := by
     simpa [Matrix.mul_assoc, Floors.IsHermitianUnit.conjTranspose_eq] using congrArg conjTranspose
       h_dual
@@ -80,6 +94,16 @@ lemma IsOrthogonalLift.exists_basis_orthogonal {v : Matrix (𝔰.MiddleIndex ⊕
       φ.finrank_range_add_finrank_ker.symm
     _ = card (IndexNotBelow j ⊕ Fin r) + card (IndexNotBelow j) := by
       rw [h_range, finrank_top, h_ker, Module.finrank_fintype_fun_eq_card, add_comm]
+
+/-- The first columns of an orthogonal lift, a basis of `I = A ∩ γ A`, extend to a basis of `I^⊥`
+over `E` for the form `S.ratGram`: for some `y` the columns of `(u₁ | y)`, with `u₁` these first
+columns, have a left inverse, are orthogonal to `I`, and are as many as the dimension of `I^⊥`. -/
+lemma IsOrthogonalLift.exists_basis_orthogonal {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E}
+    {u : Matrix 𝔰.BesselIndex (IndexNotBelow j ⊕ τ) E} (hu : IsOrthogonalLift j γ v u) :
+    ∃ (r : ℕ) (y : Matrix 𝔰.BesselIndex (Fin r) E), HasLeftInv (fromCols u.toCols₁ y) ∧
+      u.toCols₁ᴴ * S.ratGram * fromCols u.toCols₁ y = 0 ∧
+      card 𝔰.BesselIndex = card (IndexNotBelow j ⊕ Fin r) + card (IndexNotBelow j) := by
+  exact ⟨_, orthogonalBasisRemainder (S := S) u.toCols₁, hu.orthogonalBasisRemainder_spec⟩
 
 section Classes
 
@@ -149,6 +173,36 @@ lemma classCoord_mul_listPair :
     S.classCoord c * finAdeleMatrix (listPair j γ) = listPair j (S.translateByClassReps c c' γ) :=
   Matrix.ext fun x _ ↦ congrFun₂ classCoord_mul_isotropicFramePair x _
 
+/-- Correct the lifted columns by the component along the isotropic subspace.
+Rewritten from `New.Filling.IsOrthogonalLift.exists_mul_classOf_eq_and_linkMatrix_mul_eq`. -/
+noncomputable def orthogonalLiftCorrection [DecidableEq τ]
+    (a : GL (IndexNotBelow j) (𝔸f E)) (l : Matrix (IndexNotBelow j) 𝔰.BesselIndex (𝔸f E))
+    (t : Matrix 𝔰.BesselIndex τ (𝔸f E)) : Matrix (IndexNotBelow j ⊕ τ) τ (𝔸f E) :=
+  fromRows (-(a.val * (l * t))) 1
+
+omit [DecidableEq μ] in
+lemma IsOrthogonalLift.orthogonalLiftCorrection_spec [Fintype τ] [DecidableEq τ]
+    (hu : IsOrthogonalLift j γ v u)
+    (l : Matrix (IndexNotBelow j) 𝔰.BesselIndex (𝔸f E))
+    (hl : let t := S.classCoord c * finAdeleMatrix u.toCols₂
+      t = S.classCoord c * finAdeleMatrix u.toCols₁ * a.val * (l * t) + B * (q * t)) :
+    let w := orthogonalLiftCorrection a l (S.classCoord c * finAdeleMatrix u.toCols₂)
+    B * classOf c q u.toCols₂ = S.classCoord c * finAdeleMatrix u * w ∧
+      finAdeleMatrix (linkMatrix γ * u) * w = finAdeleMatrix v := by
+  set t : Matrix 𝔰.BesselIndex τ (𝔸f E) := S.classCoord c * finAdeleMatrix u.toCols₂
+  have h_split : S.classCoord c * finAdeleMatrix u =
+      fromCols (S.classCoord c * finAdeleMatrix u.toCols₁) t :=
+    (fromCols_toCols _).symm
+  have h_class : t = S.classCoord c * finAdeleMatrix u.toCols₁ * a.val * (l * t) + B * (q * t) := hl
+  dsimp only [orthogonalLiftCorrection]
+  change B * classOf c q u.toCols₂ = S.classCoord c * finAdeleMatrix u * fromRows (-(a.val * (l * t))) 1 ∧ _
+  refine ⟨?_, ?_⟩
+  · rw [h_split, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one, ← Matrix.mul_assoc _ a.val]
+    exact eq_neg_add_of_add_eq h_class.symm
+  · change finAdeleMatrix (linkMatrix γ * u) * fromRows (-(a.val * (l * t))) 1 = finAdeleMatrix v
+    rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_fromRows]
+    simp
+
 /-- Let `u` be an orthogonal lift of `v`, and let `B` be a basis with coordinates `q` of the
 quotient `(Λ ∩ I^⊥)/(Λ ∩ I)` of the lattice `Λ` of the class `c`. The representatives `B q t` of the
 classes of the lifts `t = u.toCols₂` of `v` are adelic combinations `u w` of the columns of `u`, and
@@ -162,17 +216,9 @@ lemma IsOrthogonalLift.exists_mul_classOf_eq_and_linkMatrix_mul_eq [Fintype τ] 
       finAdeleMatrix (linkMatrix γ * u) * w = finAdeleMatrix v := by
   -- A vector `x` orthogonal to `I` is `ι (l x) + B (q x)`, for the basis `ι` of `I`.
   obtain ⟨l, -, hl⟩ := hq.exists_eq_add
-  set t : Matrix 𝔰.BesselIndex τ (𝔸f E) := S.classCoord c * finAdeleMatrix u.toCols₂
-  have h_split : S.classCoord c * finAdeleMatrix u =
-      fromCols (S.classCoord c * finAdeleMatrix u.toCols₁) t :=
-    (fromCols_toCols _).symm
-  have h_class : t = S.classCoord c * finAdeleMatrix u.toCols₁ * a.val * (l * t) + B * (q * t) :=
-    hl (classCoord_orthogonal hu.toCols₁_mul_toCols₂ a)
-  refine ⟨fromRows (-(a.val * (l * t))) 1, ?_, ?_⟩
-  · rw [h_split, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one, ← Matrix.mul_assoc _ a.val]
-    exact eq_neg_add_of_add_eq h_class.symm
-  · rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_fromRows]
-    simp
+  let t := S.classCoord c * finAdeleMatrix u.toCols₂
+  exact ⟨orthogonalLiftCorrection a l t,
+    hu.orthogonalLiftCorrection_spec l (hl (classCoord_orthogonal hu.toCols₁_mul_toCols₂ a))⟩
 
 /-- Let `u` be an orthogonal lift of `v` at `j`. Its first columns `u₁ = u.toCols₁`, one for each
 `b ≥ j`, then lie in `A`. Let `a` be an invertible matrix over the finite adeles `𝔸f E`. Write the
@@ -304,6 +350,7 @@ lemma IsOrthogonalLift.linkDiscSq_mul_sq_eq [HasPrimitiveRoot5040 E] [Fintype τ
           latticeIndex ^ 2 *
           genIndex N.val ^ card (Unit ⊕ Unit) = genIndex (finAdeleMatrix G).det :=
     jacobi_perp_discriminant hJ₀ hF_int h_prim h_orth h_rank p N hG_gram (.inr hG_ne)
+      (some (ValuationPairOps.finAdele (E := E)))
   constructor
   · -- The map to the complement of the two lists is an isometry for `S.linkMetric`.
     have h_det : (finAdeleMatrix (vᴴ * S.linkMetric * v)).det =
@@ -365,18 +412,36 @@ lemma exists_lifts_linkDiscSq_le [HasPrimitiveRoot5040 E] [DecidableEq τ]
   let ι₀ : Matrix 𝔰.BesselIndex (IndexNotBelow j) (𝔸f E) :=
     S.classCoord c * finAdeleMatrix u.toCols₁
   let y' : Matrix 𝔰.BesselIndex (Fin r) (𝔸f E) := S.classCoord c * finAdeleMatrix y
-  have hy_inv : HasLeftInv (fromCols ι₀ y') := by
-    refine ⟨finAdeleMatrix l * (classBasis c).val, ?_⟩
+  let M := fromCols ι₀ y'
+  let L := finAdeleMatrix l * (classBasis c).val
+  have hL' : L * M = 1 := by
+    dsimp only [L, M]
     rw [← mul_fromCols, ← fromCols_map]
     simp [classCoord, ← Matrix.map_mul, hl, Matrix.mul_assoc]
   have hy'_orth : ι₀ᴴ * (S.latticeMiddle (𝔸f E)).splitGram * fromCols ι₀ y' = 0 := by
     rw [← mul_fromCols, ← fromCols_map, classCoord_gram, hy_orth]
     simp
-  obtain ⟨a, B, q, hι_int, hq⟩ : ∃ (a : GL (IndexNotBelow j) (𝔸f E))
-      (B : Matrix 𝔰.BesselIndex (Fin r) (𝔸f E)) (q : Matrix (Fin r) 𝔰.BesselIndex (𝔸f E)),
-      IsIntMatrix (Ô E) (ι₀ * a.val) ∧
-        IsQuotientBasis (Ô E) (S.latticeMiddle (𝔸f E)).splitGram (ι₀ * a.val) B q :=
-    exists_isQuotientBasis S.isUnimodular_latticeMiddle.splitGram hy_inv hy'_orth h_card
+  -- Compute the integral triangular normalization and its left inverse by Hermite reduction.
+  obtain ⟨rowOrder, -, h_rowOrder⟩ := ValuationPairOps.exists_fullOrder 𝔰.BesselIndex
+  obtain ⟨colOrder, h_nodup, h_colOrder⟩ := ValuationPairOps.exists_fullOrder (IndexNotBelow j ⊕ Fin r)
+  let split := ValuationPairOps.finAdele (E := E)
+  let blocks := primitiveBlocks split rowOrder colOrder h_rowOrder h_colOrder h_nodup M L hL'
+  let a := blocks.1
+  let e₀ := blocks.2.1
+  let z := blocks.2.2
+  let b := split.primitiveMultiplier rowOrder colOrder h_rowOrder h_colOrder h_nodup M L hL' (0 ⊕ᵥ 1)
+  let Q := split.primitiveLeftInverse rowOrder colOrder M (0 ⊕ᵥ 1)
+  obtain ⟨h_tri, h_int, hQ_int, hQ⟩ :=
+    split.primitiveMultiplier_leftInverse_spec rowOrder colOrder h_rowOrder h_colOrder h_nodup
+      M L hL' (0 ⊕ᵥ 1)
+  have h_blocks : fromBlocks a.val z 0 e₀.val = b.val :=
+    fromBlocks_upperBlockUnits b (Matrix.ext fun _ _ ↦ h_tri (_root_.zero_lt_one : (0 : ℕ) < 1))
+  let B := quotientBasisRepresentatives ι₀ y' z e₀
+  let q := Q.toRows₂
+  obtain ⟨hι_int, hq⟩ : IsIntMatrix (Ô E) (ι₀ * a.val) ∧
+      IsQuotientBasis (Ô E) (S.latticeMiddle (𝔸f E)).splitGram (ι₀ * a.val) B q :=
+    quotientBasisRepresentatives_spec S.isUnimodular_latticeMiddle.splitGram hy'_orth h_card
+      a e₀ z (by rwa [h_blocks]) Q hQ_int (by rwa [h_blocks])
   obtain ⟨w', h_rep, h_image⟩ : ∃ w' : Matrix (IndexNotBelow j ⊕ τ) τ (𝔸f E),
       B * classOf c q u.toCols₂ = S.classCoord c * finAdeleMatrix u * w' ∧
         finAdeleMatrix (linkMatrix γ * u) * w' = finAdeleMatrix v :=
@@ -392,7 +457,6 @@ lemma exists_lifts_linkDiscSq_le [HasPrimitiveRoot5040 E] [DecidableEq τ]
     simp
   obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder (Fin r)
   obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder τ
-  let split := ValuationPairOps.finAdele (E := E)
   let Y := classOf c q u.toCols₂
   let e := split.primitiveMultiplier rows cols hr hc hn Y J hJ
   have h_prim : IsPrimitiveMatrix (Ô E) (Y * e.val) :=
@@ -749,7 +813,8 @@ and let `m` have integral entries. Column `a` of `P` holds the products of `e_a`
 `k e₁, …, k e_ϱ, k z`; let `L` be the lattice spanned by the columns. Then some invertible integral
 `B` has `P m x ∈ M L` for each of its columns `x`, and `genIndex (det B)`, the index of its lattice
 in the integral vectors, is at most `M ^ (2 i f)`. Here `M = S.M` is the level, `i = min ϱ j` and
-`f` is the number of infinite places. -/
+`f` is the number of infinite places.
+Rewritten from `New.Filling.exists_basis_mulVec_mem_ideleM_smul` using `finiteIndexBasis`. -/
 lemma exists_basis_mulVec_mem_ideleM_smul {s : S.ResidueGL} (hγ : γ ∈ S.termsOver c s c')
     (hj : S.HasCellRank j γ) {m : Matrix (Fin 𝔰.ϱ) τ (𝔸f E)} (hm : IsIntMatrix (Ô E) m) :
     let P : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) (𝔸f E) :=
@@ -776,8 +841,9 @@ lemma exists_basis_mulVec_mem_ideleM_smul {s : S.ResidueGL} (hγ : γ ∈ S.term
         submoduleIndex_ideleM_smul_isotropicRows_dvd hγ hj
   have hM : S.M ≠ 0 := by simp [Nat.Prime.ne_zero]
   obtain ⟨h_index_ne, h_index_le⟩ := ne_zero_and_le_of_dvd (pow_ne_zero _ hM) h_dvd
-  obtain ⟨B, hB⟩ : ∃ B : GL τ (𝔸f E), colLattice (Ô E) B.val = K :=
-    exists_colLattice_eq_of_submoduleIndex_ne_zero inf_le_left h_index_ne
+  let B := finiteIndexBasis (M := K) inf_le_left h_index_ne
+  have hB : colLattice (Ô E) B.val = K :=
+    colLattice_finiteIndexBasis (M := K) inf_le_left h_index_ne
   have hB_mem (b : τ) : B.val.col b ∈ K := hB.le (col_mem_colLattice b)
   have hB_int : IsIntMatrix (Ô E) B.val := fun a b ↦ (mem_inf.1 (hB_mem b)).1 a
   refine ⟨B, hB_int, fun b ↦ ?_, ?_⟩

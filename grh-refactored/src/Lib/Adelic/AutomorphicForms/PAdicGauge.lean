@@ -2,8 +2,10 @@ module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.General.LinearAlgebra.MatrixNormBounds
+public import Lib.GLn.SchurModule.GramMatrix
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Weil.Unramified.SplitHecke
+public import Lib.Adelic.Unitary.SphericalVectors
 
 /-!
 # The p-adic gauge of algebraic forms, class sums, and integral forms of a level
@@ -89,7 +91,8 @@ lemma adeleExtension_mem_intGL (σ : E →+* ℂ_[p]) {k : Gf E n} (hk : k ∈ i
 variable (p) in
 /-- Weak approximation above `p`: for finite adelic points `g`, `d` there is a rational point `γ` of
 the definite space `V` (by default the standard one), embedded by `V.embFin`, such that `γ g` and
-`d (γ g) d⁻¹` are integral at all primes above `p`. -/
+`d (γ g) d⁻¹` are integral at all primes above `p`.
+HANDOFF: use `weylGauge_le_one_of_translated_integralAbove` when a translate is supplied. -/
 lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
     ∃ γ : U V.J,
       V.embFin γ * g ∈ integralAbove n p ∧
@@ -192,6 +195,18 @@ noncomputable def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) (d : Gf E
 lemma stdLevel_le_localLevel {S : Set (FinPlace E)} : stdLevel E n ≤ localLevel n S := fun _ hk ↦
   mem_localLevel.2 fun w _ ↦ mem_stdLevel_iff.1 hk w
 
+/-- Integral coordinates on a supplied rational translate give a gauge bound at the original point.
+Rewritten from `New.exists_mul_mem_integralAbove`. -/
+lemma weylGauge_le_one_of_translated_integralAbove (φ : AlgForm (E := E) n κ e)
+    (g : Gf E n) (γ : U (stdSpace E n).J)
+    (hγ : (stdSpace E n).embFin γ * g ∈ integralAbove n p)
+    (h_coord : ∀ i : WeylIndex n κ, ‖ιₚ (φ.val ((stdSpace E n).embFin γ * g) i)‖ ≤ 1) :
+    weylGauge κ e g (φ.val g) ≤ 1 := by
+  have h_equivariant : φ.val ((stdSpace E n).embFin γ * g) =
+      (stdSpace E n).weightRep κ e γ (φ.val g) := φ.property.2 γ g
+  rw [← weylGauge_embFin g γ, ← h_equivariant]
+  exact (weylGauge_le_one_iff _ hγ).2 h_coord
+
 /-- If the values of an algebraic form `φ` at the points integral above `p` have `ι`-integral
 coordinates, then `φ g` has gauge at most `1` at `g` for every `g`. -/
 lemma weylGauge_le_one_of_integralAbove (φ : AlgForm (E := E) n κ e)
@@ -199,10 +214,7 @@ lemma weylGauge_le_one_of_integralAbove (φ : AlgForm (E := E) n κ e)
     weylGauge κ e g (φ.val g) ≤ 1 := by
   -- Move `g` by a rational `γ` to an element integral above `p`; the gauge does not change.
   obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p g 1
-  have h_equivariant : φ.val ((stdSpace E n).embFin γ * g) =
-      (stdSpace E n).weightRep κ e γ (φ.val g) := φ.property.2 γ g
-  rw [← weylGauge_embFin g γ, ← h_equivariant]
-  exact (weylGauge_le_one_iff _ hγ).2 (h_coord _ hγ)
+  exact weylGauge_le_one_of_translated_integralAbove φ g γ hγ (h_coord _ hγ)
 
 end New
 

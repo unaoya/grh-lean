@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Lib.Cohomology.Etale.BijectiveComparisons
 public import Lib.General.Algebra.FunctorConstructions
 
@@ -317,24 +318,6 @@ lemma pointMap_bijective_of_existsUnique {L : C} (U : Subfunctor (reprBy A)) (z 
   -- equality in `U.toFunctor D` is equality of the underlying maps
   exact (Equiv.ulift.existsUnique_congr fun _ ↦ Subtype.ext_iff.trans ULift.ext_iff).mpr
     (h_unique D _ y.property)
-
-/-- Let `f : E → B` satisfy `New.Variety.IsComparableRing`: any `a`, `b` in `B` have an idempotent
-`e` of `E` with `a ∣ f e * b` and `b ∣ (1 - f e) * a`. Then an element `g` outside a maximal ideal
-`m` divides some `f e` outside `m` with `e` idempotent. -/
-lemma exists_dvd_idempotent_of_notMem {E B : Type*} [Mul E] [CommRing B] {f : E → B}
-    (h_compare : IsComparableRing f) {m : Ideal B} {g : B} (hm : IsMaximal m) (hg : g ∉ m) :
-    ∃ e : E, f e ∉ m ∧ IsIdempotentElem e ∧ g ∣ f e := by
-  -- Write `b * g + d = 1` with `d ∈ m`, and compare `g` with `d`.
-  obtain ⟨b, d, hd, h_one⟩ := hm.exists_inv hg
-  obtain ⟨e, he, ⟨a, ha⟩, h_dvd⟩ := h_compare g d
-  refine ⟨e, fun hfe ↦ hg ?_, he, a + b * f e, ?_⟩
-  · -- `g = (1 - f e) * g + f e * g`; the first term is a multiple of `d ∈ m`, and `f e ∈ m`
-    -- would put the second in `m`.
-    have h_split : g = (1 - f e) * g + f e * g := by ring
-    rw [h_split]
-    exact add_mem (mem_of_dvd _ h_dvd hd) (mul_mem_right g _ hfe)
-  · -- `f e = f e * (b * g + d)` and `f e * d = g * a`.
-    linear_combination ha - f e * h_one
 
 /-- For a functor `ι` from `C` to commutative rings and `e` in `ι A`, the subfunctor of `reprBy A`
 (the maps out of `A`) of the maps `f : A ⟶ B` with `ι.map f e = 0`. -/

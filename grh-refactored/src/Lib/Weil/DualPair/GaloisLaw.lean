@@ -132,12 +132,14 @@ Rewritten from `exists_unitary_mul_unit`. -/
 noncomputable def cutUnitaryFactor (R : Set (FinPlace E)) (y : 𝔸f E) : 𝔸f E :=
   y + idem R * (1 - y) - star (idem R * (1 - y)) * y
 
+omit [WeilData E] in
 /-- The cut of an integral adele is integral. Rewritten from `exists_unitary_mul_unit`. -/
 lemma cutUnitaryFactor_mem (R : Set (FinPlace E)) {y : 𝔸f E} (hy : y ∈ Ô E) :
     cutUnitaryFactor R y ∈ Ô E := by
   have h_part : idem R * (1 - y) ∈ Ô E := mul_mem (idem_mem_Ô R) (sub_mem (one_mem _) hy)
   exact sub_mem (add_mem hy h_part) (mul_mem (star_mem_Ô h_part) hy)
 
+omit [WeilData E] in
 /-- Cutting a unit and its inverse gives inverse integral elements.
 Rewritten from `exists_unitary_mul_unit`. -/
 lemma cutUnitaryFactor_mul_inv {R : Set (FinPlace E)} (hR : R.IsConjDisjoint) (x : (Ô E)ˣ) :
@@ -159,6 +161,7 @@ noncomputable def integralUnitFactor {R : Set (FinPlace E)} (hR : R.IsConjDisjoi
   .mkOfMulEqOne ⟨cutUnitaryFactor R x.val, cutUnitaryFactor_mem R x.val.2⟩
     ⟨cutUnitaryFactor R x⁻¹.val, cutUnitaryFactor_mem R x⁻¹.val.2⟩ (Subtype.ext (cutUnitaryFactor_mul_inv hR x))
 
+omit [WeilData E] in
 /-- The quotient by the integral factor has norm one. Rewritten from `exists_unitary_mul_unit`. -/
 lemma unitaryFactor_norm {b : 𝔸f E} {R : Set (FinPlace E)} (hR : R.IsConjDisjoint) {x : (Ô E)ˣ}
     (hx : star x.val.val * x.val.val = b * star b) :
@@ -182,6 +185,7 @@ noncomputable def unitaryFactor (b : 𝔸f E) {R : Set (FinPlace E)} (hR : R.IsC
     (x : (Ô E)ˣ) (hx : star x.val.val * x.val.val = b * star b) : unitary (𝔸f E) :=
   ⟨b * cutUnitaryFactor R x⁻¹.val, (mul_comm _ _).trans (unitaryFactor_norm hR hx), unitaryFactor_norm hR hx⟩
 
+omit [WeilData E] in
 /-- The two factors multiply to the input, and the integral factor is one on `R`.
 Rewritten from `exists_unitary_mul_unit`. -/
 lemma unitaryFactor_spec (b : 𝔸f E) {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)

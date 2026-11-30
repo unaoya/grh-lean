@@ -1,7 +1,7 @@
 module
 
-public import New.Spanning.RemainingTerms.Box
-public import New.Spanning.RemainingTerms.SiegelLemma
+public import New.Spanning.Unfolding.Box
+public import New.Spanning.Unfolding.AdelicMatrices
 public import New.Spanning.Unfolding.BesselLevelStructure
 
 /-!

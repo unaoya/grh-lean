@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.DualPair.MixedModel
-public import Lib.Weil.DualPair.Kronecker
+public import Lib.Adelic.Unitary.Kronecker
 
 /-!
 # Adapted splittings: hyperbolic polarisation, Hom spaces, composition and stages

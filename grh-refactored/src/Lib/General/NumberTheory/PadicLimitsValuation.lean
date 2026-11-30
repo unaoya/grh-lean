@@ -1,10 +1,10 @@
 module
 
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
-public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.NumberTheory.CountableEmbeddings
 public import Lib.General.NumberTheory.CoefficientRings
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
-public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.General.NumberTheory.IntegralElementsNorm
 
 /-!
 # Algebraicity from ℓ-adic bounds, roots of unity as limits, and the ℓ-adic valuation

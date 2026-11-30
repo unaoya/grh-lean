@@ -1,7 +1,7 @@
 module
 
 public import Lib.LocalGL.Green.LabelCharacters
-public import New.Reduction.Data.LevelAndTwists
+public import New.Foundation.Fields.LevelAndTwists
 
 /-!
 # Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀

@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import Lib.Adelic.Adeles.SemilocalProducts
 public import Lib.Adelic.AutomorphicForms.UnipotentRadical
 public import Lib.Weil.Construction.AdelicRepresentation
@@ -441,6 +442,18 @@ lemma Space.exists_mem_Gamma_adeleMatrix_mul_eq_radicalElem (W : Space E n s)
   refine ⟨c, d, γ, ⟨W.mem_Gamma_of_adeleMatrix_eq_radicalElem _ X (by rwa [h_param]), hx_rad⟩, ?_⟩
   rwa [nsmul_eq_mul, ← mul_assoc, M.cast_comm, adeleMatrix_mul]
 
+/-- The orthogonal correction uses half the supplied generalized inverse.
+Rewritten from `New.exists_orthogonal_one_sub`. -/
+def halfGeneralizedInverse (σ : Matrix n n E) : Matrix n n E := (2⁻¹ : E) • σ
+
+/-- The correction puts every resulting column in the orthogonal complement. -/
+lemma halfGeneralizedInverse_spec (J X σ : Matrix n n E)
+    (h_inv : Xᴴ * J * (σ * (Xᴴ * J)) = Xᴴ * J) :
+    Xᴴ * (J * (1 - 2 * halfGeneralizedInverse σ * (Xᴴ * J))) = 0 := by
+  have h_half : 2 * halfGeneralizedInverse σ = σ := by
+    norm_num [halfGeneralizedInverse, two_mul, ← add_smul]
+  rw [h_half, ← mul_assoc, mul_sub, mul_one, h_inv, sub_self]
+
 /-- Some matrix `b` over `E` makes the columns of `1 - 2 b Xᴴ J` orthogonal to those of `X` for `J`:
 take `2 b` to be a generalised inverse of `Xᴴ J`. -/
 lemma exists_orthogonal_one_sub (J X : Matrix n n E) :
@@ -448,8 +461,7 @@ lemma exists_orthogonal_one_sub (J X : Matrix n n E) :
   obtain ⟨σ, hσ⟩ := exists_generalized_inverse (Xᴴ * J).toLin'
   have h_inv : Xᴴ * J * (σ.toMatrix' * (Xᴴ * J)) = Xᴴ * J := ext_iff_mulVec.2 fun v ↦ by
     simpa only [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, toLin'_apply] using hσ v
-  have h_half : 2 * ((2⁻¹ : E) • σ.toMatrix') = σ.toMatrix' := by norm_num [two_mul, ← add_smul]
-  exact ⟨(2⁻¹ : E) • σ.toMatrix', by rw [h_half, ← mul_assoc, mul_sub, mul_one, h_inv, sub_self]⟩
+  exact ⟨halfGeneralizedInverse σ.toMatrix', halfGeneralizedInverse_spec J X σ.toMatrix' h_inv⟩
 
 /-- Let `A` be a rational isotropic subspace of the hermitian space `W`, spanned by the columns of
 `X`. The group `Γ ∩ N_A` of rational points is cocompact in the adelic unipotent radical `N_A`.

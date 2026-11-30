@@ -272,8 +272,8 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ : QZChar Γ} (hχ_tors : n • χ 
     · exact h_triv
     · -- `r` has an integer order `k`, so `ord_v x = n * k`, and `n • χ = 0`.
       have hP : IsPlaceOver (placeOver v) v := v.isPlaceOver_placeOver
-      obtain ⟨k, hk⟩ : ∃ k : ℤ, ordRat K (placeOver v) r = k :=
-        hP.exists_ordRat_eq_intCast hr_fixed
+      let k := (ordRat K (placeOver v) r).num
+      have hk : ordRat K (placeOver v) r = k := hP.ordRat_eq_num hr_fixed
       obtain ⟨F, hF⟩ : ∃ F : Γ, IsFrob (placeOver v) v.q F := hP.exists_isFrob Γ
       have h_ord : -(v.valuation K x).log = n * k := by
         have h_ord_zero :
@@ -903,11 +903,17 @@ lemma artinMap_ker_le_of_principal [IsTotallyComplex K] [T1Space C] (θ : (𝔸f
   intro a ha
   suffices key : ∀ ψ : QZChar (𝔸f K)ˣ, (∀ x : Kˣ, ψ.val (principalIdele x) = 0) → ψ.val a = 0 by
     by_contra h_not
-    obtain ⟨ψ, hψ, hψa⟩ : ∃ ψ : QZChar (𝔸f K)ˣ, (∀ b ∈ θ.ker, ψ.val b = 0) ∧ ψ.val a ≠ 0 := by
-      have h_closed : IsClosed (θ.ker : Set (𝔸f K)ˣ) := isClosed_singleton.preimage hθ
-      rw [← ker_mk' θ.ker] at h_closed h_not ⊢
-      exact exists_apply_ne_zero_of_notMem_ker (mk' θ.ker) a h_closed h_not
-    exact hψa (key ψ fun x ↦ hψ _ (hθ_rat x))
+    let π := mk' θ.ker
+    have h_closed : IsClosed (π.ker : Set (𝔸f K)ˣ) := by
+      have hθ_closed : IsClosed (θ.ker : Set (𝔸f K)ˣ) := isClosed_singleton.preimage hθ
+      simpa only [π, ker_mk'] using hθ_closed
+    have ha_not : a ∉ π.ker := by simpa [π, ker_mk'] using h_not
+    obtain ⟨V, u, hu⟩ := QZChar.exists_openQuotientCharacter π a h_closed ha_not
+    let ψ := QZChar.ofOpenQuotient π V u
+    have hψ_rat (x : Kˣ) : ψ.val (principalIdele x) = 0 := by
+      have hπ : π (principalIdele x) = 1 := (QuotientGroup.eq_one_iff _).2 (hθ_rat x)
+      simp [ψ, hπ]
+    exact hu (key ψ hψ_rat)
   intro ψ hψ_rat
   -- `ker ψ` is open and contains `Kˣ`, so it has a finite index `n`, and `n` kills `ψ`.
   have hψ_fin : (ker ψ).FiniteIndex := finiteIndex_idele_subgroup_of_isOpen (ker ψ) (isOpen_ker ψ)
@@ -977,6 +983,13 @@ private lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
     _ ∣ classNumber K * N.index :=
       mul_dvd_mul h_class (h_rel.trans (relIndex_dvd_index_of_normal N _))
 
+/-- Lift the generator of one factor of a supplied cyclic decomposition.
+Rewritten from `New.OddPart.exists_detecting_points_hom`. -/
+def OddPart.detectingPointFromCyclicProduct {C G ι : Type*} [Group C] [DecidableEq ι]
+    {n : ι → ℕ}
+    (ε : C ≃* ((i : ι) → Multiplicative (ZMod (n i)))) (lift : C → G) (i : ι) : G :=
+  lift (ε.symm (mulSingle i (.ofAdd 1)))
+
 /-- Let `K` be totally complex, `Γ` the Galois group of `Ω/K` and `S` a set of finite places of `K`,
 and let the group of finite ideles that are `m`-th powers at the places of `S` have finite index.
 There are finitely many points `p i ∈ Γ` and integers `n i ≥ 2`, with `∏ n i` dividing the class
@@ -1009,7 +1022,7 @@ lemma OddPart.exists_detecting_points_hom [IsTotallyComplex K] (m : ℕ)
       Nonempty ((TopologicalAbelianization Γ ⧸ H) ≃* ((i : ι) → Multiplicative (ZMod (n i)))) :=
     CommGroup.equiv_prod_multiplicative_zmod_of_finite _
   -- `p i` is a representative in `Γ` of a representative in `Γ^ab` of the generator of factor `i`
-  let p (i : ι) : Γ := (ε.symm (mulSingle i (.ofAdd 1))).out.out
+  let p := OddPart.detectingPointFromCyclicProduct ε (fun x ↦ x.out.out : _ → Γ)
   have hn_ne (i : ι) : NeZero (n i) := ⟨(Nat.zero_lt_of_lt (hn i)).ne'⟩
   have h_card : H.index = ∏ i : ι, n i :=
     calc H.index = Nat.card ((i : ι) → Multiplicative (ZMod (n i))) := Nat.card_congr ε.toEquiv
@@ -1034,12 +1047,12 @@ lemma OddPart.exists_detecting_points_hom [IsTotallyComplex K] (m : ℕ)
     fun h_zero ↦ funext fun g ↦ eq_zero_of_forall_hom_eq_zero fun f ↦ ?_⟩
   · -- `p i ^ n i` lies in `H`
     have h_pow : ε (mk (mk (p i) ^ n i)) = 1 := by
-      simp [p, ← mulSingle_pow, ← ofAdd_nsmul, ZMod.natCast_self]
+      simp [p, OddPart.detectingPointFromCyclicProduct, ← mulSingle_pow, ← ofAdd_nsmul, ZMod.natCast_self]
     simpa [χ, ← ofAdd_nsmul, ← map_nsmul] using h_ker f h_pow
   · -- modulo `H`, `g` is a product of powers of the `p i`
     have h_prod : ε (mk (mk g / ∏ i, mk (p i) ^ (ε (mk g) i).toAdd.valMinAbs)) = 1 := by
       ext
-      simp [p, mulSingle, update]
+      simp [p, OddPart.detectingPointFromCyclicProduct, mulSingle, update]
     simpa [χ, h_zero] using h_ker f h_prod
 
 end ExistenceTheorem

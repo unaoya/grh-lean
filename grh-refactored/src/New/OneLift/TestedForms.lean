@@ -90,33 +90,54 @@ structure IsPointLift (Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeA
       (ResField (O.placeAt (Sum.inr i))) e =
       inclMatrix (ResField (O.placeAt (Sum.inr i))) O.incl
 
-/-- Given matrices `Y i` of full column rank over the residue fields at the places of
-`O.ChosenIndex` and `r` distinct rows `e`, there is an element `k` of the integral level
-`New.stdLevel` with `IsPointLift Y e k`: it is supported on the places of `O`, has the columns `Y i`
-at `O.ChosenIndex`, and has unit vectors in the rows `e` at `O.TwistIndex`. -/
+/-- Complete the prescribed columns at the chosen places and the prescribed rows at the twist
+places in the supplied coordinate orders.
+Rewritten from `New.Rows.exists_isPointLift`. -/
+noncomputable def pointLiftResidueFamily {m t u : ℕ} (order : Fin m ≃ n)
+    (chosenPositions : r ⊕ Fin t ≃ n) (twistPositions : r ⊕ Fin u ≃ n)
+    {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
+    (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) :
+    (i : O.ChosenIndex ⊕ O.TwistIndex) → GL n (ResField (O.placeAt i)) :=
+  Sum.rec (fun i ↦ orderedColumnCompletion order chosenPositions (b := Y i) (hY i))
+    (fun i ↦ transposeGL (orderedColumnCompletion order twistPositions
+      (inclMatrix_mulVecLin_injective O.incl (ResField (O.placeAt (Sum.inr i))))))
+
+/-- The completed residue matrices have the specified columns and rows.
+Rewritten from `New.Rows.exists_isPointLift`. -/
+lemma pointLiftResidueFamily_spec {m t u : ℕ} (order : Fin m ≃ n)
+    (chosenPositions : r ⊕ Fin t ≃ n) (twistPositions : r ⊕ Fin u ≃ n)
+    {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
+    (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n)
+    (h_chosen : ∀ j, chosenPositions (Sum.inl j) = O.incl j)
+    (h_twist : ∀ j, twistPositions (Sum.inl j) = e j) :
+    let A := pointLiftResidueFamily order chosenPositions twistPositions hY
+    (∀ i : O.ChosenIndex, (A (Sum.inl i)).val * inclMatrix _ O.incl = Y i) ∧
+      (∀ i : O.TwistIndex, (A (Sum.inr i)).valᵀ * inclMatrix _ e = inclMatrix _ O.incl) :=
+  ⟨fun i ↦ orderedColumnCompletion_spec O.incl order chosenPositions (hY i) h_chosen,
+    fun i ↦ by
+      let hi := inclMatrix_mulVecLin_injective O.incl (ResField (O.placeAt (Sum.inr i)))
+      let B := orderedColumnCompletion order twistPositions hi
+      change (B.valᵀ)ᵀ * inclMatrix _ e = inclMatrix _ O.incl
+      rw [transpose_transpose]
+      exact orderedColumnCompletion_spec e order twistPositions hi h_twist⟩
+
+/-- Lift the completed residue family to the standard level, with the prescribed support.
+Rewritten from `New.Rows.exists_isPointLift` to use the ordered residue matrices. -/
 lemma exists_isPointLift {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
     (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) :
     ∃ k : stdLevel E n, IsPointLift Y e k := by
-  -- At the places of `O.ChosenIndex` extend `Y i` to an invertible matrix `A i`; at those of
-  -- `O.TwistIndex` take `B i` whose columns `e` are the unit vectors `O.incl`. Lift the family
-  -- `(A, Bᵀ)` to one element of `stdLevel`.
-  have h_chosen (i : O.ChosenIndex) : ∃ A : GL n (ResField (O.placeAt (.inl i))),
-      A.val * inclMatrix _ O.incl = Y i :=
-    exists_GL_mul_inclMatrix O.incl (hY i)
-  choose A hA using h_chosen
-  have h_twist (i : O.TwistIndex) : ∃ B : GL n (ResField (O.placeAt (.inr i))),
-      B.val * inclMatrix _ e = inclMatrix _ O.incl :=
-    exists_GL_mul_inclMatrix e (inclMatrix_mulVecLin_injective O.incl _)
-  choose B hB using h_twist
-  obtain ⟨k, hk_supp, h_red⟩ : ∃ k : stdLevel E n, k.val ∈ Gf.supportedOn n O.places ∧
-      stdLevel.reduceFamily O.placeAt k = Sum.rec A fun i ↦ transposeGL (B i) :=
-    exists_reduceFamily_eq _
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  obtain ⟨_, chosenPositions, h_chosen⟩ := exists_columnCompletionPositions O.incl
+  obtain ⟨_, twistPositions, h_twist⟩ := exists_columnCompletionPositions e
+  let A := pointLiftResidueFamily order.symm chosenPositions twistPositions hY
+  obtain ⟨h_cols, h_rows⟩ :=
+    pointLiftResidueFamily_spec order.symm chosenPositions twistPositions hY e h_chosen h_twist
+  obtain ⟨k, hk_supp, h_red⟩ := exists_reduceFamily_eq A
   refine ⟨k, hk_supp, fun i ↦ ?_, fun i ↦ ?_⟩
-  · rw [show stdLevel.reduceAt (O.placeAt (.inl i)) k = A i from congrFun h_red (.inl i)]
-    exact hA i
-  · rw [show stdLevel.reduceAt (O.placeAt (.inr i)) k = transposeGL (B i)
-      from congrFun h_red (.inr i)]
-    exact hB i
+  · rw [show stdLevel.reduceAt (O.placeAt (.inl i)) k = A (.inl i) from congrFun h_red (.inl i)]
+    exact h_cols i
+  · rw [show stdLevel.reduceAt (O.placeAt (.inr i)) k = A (.inr i) from congrFun h_red (.inr i)]
+    exact h_rows i
 
 variable (O) in
 /-- The map sending `v` to the form `δ_h (v)` on `V = I_n` (`New.deltaForm`), supported on the class

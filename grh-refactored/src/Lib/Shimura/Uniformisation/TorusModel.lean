@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.AbelianScheme.IsogenyFlatness
-public import Lib.Shimura.ArcExtension
+public import Lib.Shimura.Uniformisation.ArcExtension
 public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
 public import Lib.Shimura.Uniformisation.AppellHumbert
 public import Lib.Shimura.Uniformisation.BallModel
@@ -332,7 +332,9 @@ lemma exists_unit_on_roots_of_unity (φ : O →+* ℂ) :
     apply (isClosed_eq _ (.subtype_val _)).and (isClosed_eq ..) <;> fun_prop
   have h_fin (U : Finset (𝔸f E)) : ((Ô ℚ : Set _) ×ˢ (Ô ℚ : Set _) ∩ ⋂ t ∈ U, C t).Nonempty := by
     -- All `ψf E t`, `t ∈ U`, are `N`-th roots of unity.
-    obtain ⟨N, hN, hU⟩ := exists_forall_mul_mem_Ô fun t : U ↦ (t : 𝔸f E)
+    let N := minimumCommonDenominator fun t : U ↦ (t : 𝔸f E)
+    obtain ⟨hN, hU⟩ := minimumCommonDenominator_spec fun t : U ↦ (t : 𝔸f E)
+    change ∀ t : U, (N : 𝔸f E) * (t : 𝔸f E) ∈ Ô E at hU
     have hN_ne : NeZero N := ⟨hN⟩
     have h_inj : Function.Injective (algebraMap O ℂ) := IsFractionRing.injective O ℂ
     obtain ⟨ω, hω⟩ : ∃ ω : ℂ, IsPrimitiveRoot ω N := ⟨_, isPrimitiveRoot_exp N hN⟩

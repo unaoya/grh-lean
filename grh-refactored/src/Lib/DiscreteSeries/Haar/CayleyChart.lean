@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.LinearAlgebra.ComplexUnitaryMatrices
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Measure.HaarNormalisation
 
@@ -77,12 +78,6 @@ theorem det_mulLeft_mulRight_real {m : Type _} [Fintype m] [DecidableEq m] (P : 
 of U(J). -/
 theorem exists_U_coe_eq (h_form : xᴴ * J * x = J) : ∃ g : U J, g = x :=
   ⟨U.of isUnit x h_form, rfl⟩
-
-/-- For a hermitian involution J, a map to U(J) is continuous if and only if it is continuous as a
-map to matrices. -/
-theorem continuous_U_iff_matrix {X : Type*} [TopologicalSpace X] {f : X → U J} :
-    Continuous f ↔ Continuous fun x : X ↦ (f x : Matrix n n ℂ) :=
-  isClosedEmbedding_U.continuous_iff
 
 section
 

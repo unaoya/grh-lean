@@ -123,10 +123,48 @@ lemma New.Selmer.cyclicReductionChar_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Pri
     have h_ne : (κ g).val ≠ -1 := fun h ↦ h_not_four (by simpa only [h] using hκ_four g)
     exact Units.val_eq_one.mp ((sq_eq_one_iff.mp h_sq).resolve_right h_ne)
 
+/-- The image of the cyclotomic character at a specified finite level.
+Rewritten from `New.Selmer.exists_procyclic_generator`. -/
+noncomputable def New.Selmer.finiteCyclotomicReduction {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+    (κ : Γ →* ℤ_[ℓ]ˣ) (k : ℕ) : Γ →* (ZMod (ℓ ^ (k + 2)))ˣ :=
+  (Units.map (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom).comp
+    (cyclicReductionChar κ)
+
+/-- Each finite image is cyclic without using a cluster point in the original group. -/
+lemma New.Selmer.finiteCyclotomicReduction_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+    [TopologicalSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
+    (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) (k : ℕ) :
+    IsCyclic (finiteCyclotomicReduction κ k).range :=
+  (cyclicReductionChar_spec κ hκ hκ_four).1 k
+
+open scoped Classical in
+/-- The first element of a supplied ordered finite quotient that generates the image.
+Rewritten from `New.Selmer.exists_procyclic_generator`. -/
+noncomputable def New.Selmer.firstCyclicImageGenerator {Γ A : Type*} [Group Γ] [Group A]
+    {m : ℕ} (order : Fin m ≃ A) (f : Γ →* A) (h : IsCyclic f.range) : A :=
+  order (Fin.find (fun i ↦ order i ∈ f.range ∧ f.range ≤ zpowers (order i))
+    (by
+      obtain ⟨u, hu⟩ := h.exists_generator
+      exact ⟨order.symm u.val, by
+        rw [order.apply_symm_apply]
+        refine ⟨u.prop, fun g hg ↦ ?_⟩
+        obtain ⟨j, hj⟩ := mem_zpowers_iff.mp (hu ⟨g, hg⟩)
+        exact mem_zpowers_iff.mpr ⟨j, congrArg Subtype.val hj⟩⟩))
+
+open scoped Classical in
+/-- The selected element belongs to the image and generates it. -/
+lemma New.Selmer.firstCyclicImageGenerator_spec {Γ A : Type*} [Group Γ] [Group A]
+    {m : ℕ} (order : Fin m ≃ A) (f : Γ →* A) (h : IsCyclic f.range) :
+    firstCyclicImageGenerator order f h ∈ f.range ∧
+      f.range ≤ zpowers (firstCyclicImageGenerator order f h) := by
+  unfold firstCyclicImageGenerator
+  exact Fin.find_spec (p := fun i ↦ order i ∈ f.range ∧ f.range ≤ zpowers (order i)) _
+
 /-- Let ℓ be a prime and κ a continuous homomorphism from a compact group Γ to ℤ_ℓ^× with values in
 1 + 4ℤ_ℓ (for odd ℓ this is no condition, as 4 is a unit of ℤ_ℓ; for ℓ = 2 it keeps κ away from
 −1). Then κ has procyclic image: for some γ, every open subgroup S that contains γ and ker κ is all
-of Γ. -/
+of Γ.
+HANDOFF: use `finiteCyclotomicReduction` when a single finite level suffices. -/
 lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [CompactSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
@@ -140,8 +178,13 @@ lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.P
   obtain ⟨μ_cyclic, μ_cont, μ_ker⟩ := cyclicReductionChar_spec κ hκ hκ_four
   have exists_gen (k : ℕ) : ∃ γ : Γ, ∀ g : Γ,
       ∃ n : ℤ, (red k).comp μ γ ^ n = (red k).comp μ g := by
-    obtain ⟨⟨_, γ, rfl⟩, hγ⟩ := (μ_cyclic k).exists_generator
-    exact ⟨γ, fun g ↦ (mem_zpowers_iff.mp (hγ ⟨_, g, rfl⟩)).imp fun n hn ↦ Subtype.ext_iff.mp hn⟩
+    obtain ⟨order⟩ := Fintype.truncEquivFin (ZMod (ℓ ^ (k + 2)))ˣ
+    have h_spec := firstCyclicImageGenerator_spec order.symm (finiteCyclotomicReduction κ k) (μ_cyclic k)
+    obtain ⟨γ, hγ⟩ := h_spec.1
+    refine ⟨γ, fun g ↦ ?_⟩
+    have hg := h_spec.2 (Set.mem_range_self g)
+    rw [← hγ] at hg
+    exact mem_zpowers_iff.mp hg
   choose γ hγ using exists_gen
   obtain ⟨δ, hδ⟩ : ∃ δ : Γ, ClusterPt δ (atTop.map γ) := exists_clusterPt_of_compactSpace _
   refine ⟨δ, fun S S_ker S_open hδS g ↦ ?_⟩
@@ -177,8 +220,44 @@ lemma MonoidHom.IsGeneratorModKer.inv {Γ A : Type*} [Group Γ] [TopologicalSpac
     {κ : Γ →* A} {γ : Γ} (hγ : κ.IsGeneratorModKer γ) : κ.IsGeneratorModKer γ⁻¹ :=
   fun S S_closed S_ker h_mem ↦ hγ S S_closed S_ker (inv_mem_iff.1 h_mem)
 
+/-- Remove a specified representative of the image of a group element.
+Rewritten from `MonoidHom.IsGeneratorModKer.exists_mul_eq`. -/
+def MonoidHom.kernelComponent {Γ : Type*} [Group Γ] (g q : Γ) : Γ := g * q⁻¹
+
+/-- The removed component belongs to the kernel if both elements have the same image. -/
+lemma MonoidHom.kernelComponent_spec {Γ A : Type*} [Group Γ] [Group A] (κ : Γ →* A)
+    {g q : Γ} (h : κ g = κ q) :
+    kernelComponent g q ∈ κ.ker ∧ kernelComponent g q * q = g := by
+  simp [kernelComponent, h]
+
+open scoped Classical in
+/-- Find the exponent of an element in a finite cyclic group, bounded by the generator's order.
+Rewritten from `MonoidHom.IsGeneratorModKer.exists_mul_eq`. -/
+noncomputable def MonoidHom.finiteCyclicExponent {A : Type*} [Group A] [Finite A]
+    (u a : A) (ha : a ∈ zpowers u) : Fin (orderOf u) :=
+  Fin.find (fun i : Fin (orderOf u) ↦ u ^ i.val = a)
+    (by
+      obtain ⟨j, hj, hj_eq⟩ := Finset.mem_image.1
+        (((isOfFinOrder_of_finite u).mem_zpowers_iff_mem_range_orderOf).1 ha)
+      exact ⟨⟨j, Finset.mem_range.1 hj⟩, hj_eq⟩)
+
+open scoped Classical in
+/-- The first exponent evaluates to the specified element of the cyclic group. -/
+lemma MonoidHom.finiteCyclicExponent_spec {A : Type*} [Group A] [Finite A]
+    (u a : A) (ha : a ∈ zpowers u) : u ^ (finiteCyclicExponent u a ha).val = a := by
+  unfold finiteCyclicExponent
+  exact Fin.find_spec (p := fun i : Fin (orderOf u) ↦ u ^ i.val = a) _
+
+/-- In a finite cyclic image, remove the appropriate power without taking any closure. -/
+lemma MonoidHom.finiteKernelComponent_spec {Γ A : Type*} [Group Γ] [Group A] [Finite A]
+    (κ : Γ →* A) (g γ : Γ) (h : κ g ∈ zpowers (κ γ)) :
+    let q := γ ^ (finiteCyclicExponent (κ γ) (κ g) h).val
+    kernelComponent g q ∈ κ.ker ∧ kernelComponent g q * q = g :=
+  kernelComponent_spec κ (by rw [map_pow, finiteCyclicExponent_spec])
+
 /-- Let γ generate the compact group Γ modulo the closed kernel of κ. Then every g is a product
-h q with h in ker κ and q in the closure of the powers of γ. -/
+h q with h in ker κ and q in the closure of the powers of γ.
+HANDOFF: use `finiteKernelComponent_spec` when the target quotient is finite. -/
 lemma MonoidHom.IsGeneratorModKer.exists_mul_eq {Γ A : Type*} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [CompactSpace Γ] [Group A] {κ : Γ →* A} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (h_ker : IsClosed (κ.ker : Set Γ)) (g : Γ) :
@@ -187,7 +266,10 @@ lemma MonoidHom.IsGeneratorModKer.exists_mul_eq {Γ A : Type*} [Group Γ] [Topol
     simpa [normal_mul] using h_ker.mul_right_of_isCompact (isClosed_topologicalClosure _).isCompact
   have h_top : κ.ker ⊔ (zpowers γ).topologicalClosure = ⊤ :=
     hγ _ h_closed le_sup_left (mem_sup_right (le_topologicalClosure _ (mem_zpowers γ)))
-  exact mem_sup_of_normal_left.1 (h_top.ge (mem_top g))
+  obtain ⟨h, hh, q, hq, rfl⟩ := mem_sup_of_normal_left.1 (h_top.ge (mem_top g))
+  obtain ⟨h_ker, h_eq⟩ := κ.kernelComponent_spec (g := h * q) (q := q) (by
+    simp [show κ h = 1 from hh])
+  exact ⟨_, h_ker, q, hq, h_eq⟩
 
 /-- If γ generates Γ modulo the kernel of a continuous character κ with values in ℤ_ℓ^×, then
 κ(γ)^a − 1 divides κ(g)^a − 1 for every g. -/
@@ -206,8 +288,31 @@ lemma MonoidHom.IsGeneratorModKer.pow_sub_one_dvd {ℓ : ℕ} {Γ : Type*} [Fact
   have h_top : S = ⊤ := hγ S S_closed ker_le ((mem_S γ).2 (Ideal.mem_span_singleton_self _))
   exact Ideal.mem_span_singleton.1 ((mem_S g).1 (h_top.ge (mem_top g)))
 
+/-- The ideal generated by all cyclotomic power differences.
+Rewritten from `New.Selmer.exists_isGeneratorModKer`. -/
+noncomputable def New.Selmer.cyclotomicPowerDifferenceIdeal {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+    (κ : Γ →* ℤ_[ℓ]ˣ) (a : ℕ) : Ideal ℤ_[ℓ] :=
+  Ideal.span (Set.range fun g ↦ (κ g ^ a).val - 1)
+
+/-- A bound divisible by a single power difference belongs to the ideal, without a group generator. -/
+lemma New.Selmer.mem_cyclotomicPowerDifferenceIdeal_of_dvd {ℓ : ℕ} {Γ : Type*}
+    [Fact ℓ.Prime] [Group Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (a : ℕ) (g : Γ) {b : ℤ_[ℓ]}
+    (h : (κ g ^ a).val - 1 ∣ b) : b ∈ cyclotomicPowerDifferenceIdeal κ a :=
+  (cyclotomicPowerDifferenceIdeal κ a).mem_of_dvd h
+    (Ideal.subset_span (Set.mem_range_self g))
+
+/-- A generator modulo the kernel generates the same power-difference ideal. -/
+lemma New.Selmer.cyclotomicPowerDifferenceIdeal_spec {ℓ : ℕ} {Γ : Type*}
+    [Fact ℓ.Prime] [Group Γ] [TopologicalSpace Γ] {κ : Γ →* ℤ_[ℓ]ˣ} {γ : Γ}
+    (hγ : κ.IsGeneratorModKer γ) (hκ : Continuous κ) (a : ℕ) :
+    cyclotomicPowerDifferenceIdeal κ a = Ideal.span {(κ γ ^ a).val - 1} :=
+  le_antisymm
+    (Ideal.span_le.2 (by rintro _ ⟨g, rfl⟩; exact Ideal.mem_span_singleton.2 (hγ.pow_sub_one_dvd hκ a g)))
+    ((Ideal.span_singleton_le_iff_mem _).2 (Ideal.subset_span (Set.mem_range_self γ)))
+
 /-- A profinite group has a generator modulo the kernel of a continuous character with values in
-1 + 4ℤ_ℓ. -/
+1 + 4ℤ_ℓ.
+HANDOFF: use `cyclotomicPowerDifferenceIdeal` for statements about power differences alone. -/
 lemma New.Selmer.exists_isGeneratorModKer {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ]
     {κ : Γ →* ℤ_[ℓ]ˣ} (hκ : Continuous κ) (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :

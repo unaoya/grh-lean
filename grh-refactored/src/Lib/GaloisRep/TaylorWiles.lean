@@ -751,27 +751,30 @@ lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   rw [localAevalHecke_apply]
   exact congrArg T (ha' y)
 
-/-- Let `Γ`, `K` be subgroups of `G`, let `π` map `K` and let `ψ` embed a finite group `Δ` into
-`H`, and let `c` be a multiple of the orders of all the groups `classAut Γ K g` = Γ ∩ gKg⁻¹. Then
-there are weights `u q d` in ℕ, for `q` in `G ⧸ Γ` and `d` in `Δ`, such that
-`u (y⁻¹ • q) 1 = u q d` whenever `y` in `K` has `π y = ψ d⁻¹`, and the weights `u q d` add up to
-`c` over `d` for each `q`. -/
-lemma exists_orbit_weight {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
-    {Γ K : Subgroup G} (π : K →* H) {ψ : Δ →* H} (hψ : Function.Injective ψ) {c : ℕ}
-    (h_aut : ∀ g : G, Nat.card (classAut Γ K g) ∣ c) :
-    ∃ u : G ⧸ Γ → Δ → ℕ,
-      (∀ (q : G ⧸ Γ) (y : K) (d : Δ), π y = ψ d⁻¹ → u (y⁻¹ • q) 1 = u q d) ∧
-      ∀ q : G ⧸ Γ, ∑ d : Δ, u q d = c := by
+open scoped Classical in
+/-- The weight from a supplied transport to an orbit representative.
+Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+noncomputable def orbitWeightOfTransport {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
+    {Γ K : Subgroup G} (π : K →* H) (ψ : Δ →* H) (c : ℕ)
+    (x : G ⧸ Γ → comap π ψ.range) (q : G ⧸ Γ) (d : Δ) : ℕ :=
+  let A := (stabilizer K ((x q).val • q)).map π
+  if π (x q) / ψ d ∈ A then c / card (A.comap ψ) else 0
+
+/-- Weights from transport to a common orbit representative satisfy the shift and sum identities.
+Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+lemma orbitWeightOfTransport_spec {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
+    {Γ K : Subgroup G} (π : K →* H) {ψ : Δ →* H}
+    (hψ : Function.Injective ψ) {c : ℕ}
+    (h_aut : ∀ g : G, Nat.card (classAut Γ K g) ∣ c)
+    (x : G ⧸ Γ → comap π ψ.range)
+    (hx : ∀ q : G ⧸ Γ, x q • q = (⟦q⟧ : Quotient (orbitRel (comap π ψ.range) (G ⧸ Γ))).out) :
+    (∀ (q : G ⧸ Γ) (y : K) (d : Δ), π y = ψ d⁻¹ →
+      orbitWeightOfTransport π ψ c x (y⁻¹ • q) 1 = orbitWeightOfTransport π ψ c x q d) ∧
+    ∀ q : G ⧸ Γ, ∑ d : Δ, orbitWeightOfTransport π ψ c x q d = c := by
   classical
-  -- The preimage of `ψ.range` in `K` acts on `G ⧸ Γ`. Choose `x q` that moves `q` to the chosen
-  -- point of its orbit, and let `A q` be the image of the stabiliser of that point. The weight is
-  -- `c / #(ψ⁻¹ (A q))` on the coset of the `d` with `π (x q) / ψ d ∈ A q`, and `0` elsewhere.
-  have h_out : ∀ a : G ⧸ Γ, orbitRel (comap π ψ.range) (G ⧸ Γ) ⟦a⟧.out a :=
-    Quotient.mk_out (s := orbitRel (ψ.range.comap π) (G ⧸ Γ))
-  choose x hx using h_out
   let A (q : G ⧸ Γ) : Subgroup H := (stabilizer K ((x q).val • q)).map π
-  refine ⟨fun q d ↦ if π (x q) / ψ d ∈ A q then c / card ((A q).comap ψ) else 0, fun q y d hy ↦ ?_,
-    fun q ↦ ?_⟩
+  simp only [orbitWeightOfTransport]
+  refine ⟨fun q y d hy ↦ ?_, fun q ↦ ?_⟩
   · -- `y⁻¹ • q` and `q` lie in one orbit, so they have the same chosen point
     have h_point : (x (y⁻¹ • q)).val • y⁻¹ • q = (x q).val • q := by
       simp only [← Subgroup.smul_def, hx]
@@ -800,10 +803,36 @@ lemma exists_orbit_weight {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Finty
     obtain ⟨k, hk⟩ : ∃ k : Δ, ψ k = π (x q) := (x q).prop
     have h_cond (d : Δ) : π (x q) / ψ ((Equiv.divLeft k).symm d) ∈ A q ↔ d ∈ (A q).comap ψ := by
       simp [← hk]
+    change (∑ d : Δ, if π (x q) / ψ d ∈ A q then c / card ((A q).comap ψ) else 0) = c
     rw [← (Equiv.divLeft k).symm.sum_comp]
     simp_rw [h_cond]
     -- the weight `c / #(ψ⁻¹ (A q))` is summed over `ψ⁻¹ (A q)`, which has order dividing `c`
     simpa [Finset.sum_ite, Fintype.card_subtype] using Nat.mul_div_cancel' h_dvd
+
+/-- Choose the transport to each orbit's representative supplied by the orbit quotient.
+Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+private lemma exists_orbitTransport {G H Δ : Type*} [Group G] [Group H] [Group Δ]
+    (Γ : Subgroup G) {K : Subgroup G} (π : K →* H) (ψ : Δ →* H) :
+    ∃ x : G ⧸ Γ → comap π ψ.range,
+      ∀ q, x q • q = (⟦q⟧ : Quotient (orbitRel (comap π ψ.range) (G ⧸ Γ))).out := by
+  have h_out : ∀ a : G ⧸ Γ, orbitRel (comap π ψ.range) (G ⧸ Γ) ⟦a⟧.out a :=
+    Quotient.mk_out (s := orbitRel (ψ.range.comap π) (G ⧸ Γ))
+  choose x hx using h_out
+  exact ⟨x, hx⟩
+
+/-- Let `Γ`, `K` be subgroups of `G`, let `π` map `K` and let `ψ` embed a finite group `Δ` into
+`H`, and let `c` be a multiple of the orders of all the groups `classAut Γ K g` = Γ ∩ gKg⁻¹. Then
+there are weights `u q d` in ℕ, for `q` in `G ⧸ Γ` and `d` in `Δ`, such that
+`u (y⁻¹ • q) 1 = u q d` whenever `y` in `K` has `π y = ψ d⁻¹`, and the weights `u q d` add up to
+`c` over `d` for each `q`. -/
+lemma exists_orbit_weight {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
+    {Γ K : Subgroup G} (π : K →* H) {ψ : Δ →* H} (hψ : Function.Injective ψ) {c : ℕ}
+    (h_aut : ∀ g : G, Nat.card (classAut Γ K g) ∣ c) :
+    ∃ u : G ⧸ Γ → Δ → ℕ,
+      (∀ (q : G ⧸ Γ) (y : K) (d : Δ), π y = ψ d⁻¹ → u (y⁻¹ • q) 1 = u q d) ∧
+      ∀ q : G ⧸ Γ, ∑ d : Δ, u q d = c := by
+  obtain ⟨x, hx⟩ := exists_orbitTransport Γ π ψ
+  exact ⟨orbitWeightOfTransport π ψ c x, orbitWeightOfTransport_spec π hψ h_aut x hx⟩
 
 /-- Higman's criterion up to c, for auxiliary places `w j` off the base level: for a finite group Δ
 embedded by φ in ∏_j GL_N(k_{w_j}), N = |n|, some operator Ψ on forms of principal level that keeps
@@ -814,11 +843,15 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (φ : Δ →* ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) (hφ : Function.Injective φ) :
     ∃ Ψ : D.integralEnd Q.place, ∑ g : Δ,
       D.residueRep Q (φ g⁻¹) * Ψ * D.residueRep Q (φ g) = c := by
-  -- `Ψ` multiplies a form by the weight `g ↦ u g⁻¹ 1` of `exists_orbit_weight`. Conjugated by
+  -- `Ψ` multiplies a form by the weight `g ↦ u g⁻¹ 1`. Conjugated by
   -- `φ d` it multiplies by `u g⁻¹ d`, and these numbers add up to `c`.
-  obtain ⟨u, h_shift, h_sum⟩ := exists_orbit_weight (reduceFamily Q.place)
-    (ψ := (reindexResidueGL Q).toMonoidHom.comp φ) ((reindexResidueGL Q).injective.comp hφ)
-    D.card_aut_dvd
+  let π := reduceFamily (n := n) Q.place
+  let ψ := (reindexResidueGL (n := n) Q).toMonoidHom.comp φ
+  obtain ⟨transport, h_transport⟩ := exists_orbitTransport V.Γf π ψ
+  have hψ : Function.Injective ψ := (reindexResidueGL Q).injective.comp hφ
+  have h_weight := orbitWeightOfTransport_spec π hψ D.card_aut_dvd transport h_transport
+  generalize orbitWeightOfTransport π ψ c transport = u at h_weight
+  obtain ⟨h_shift, h_sum⟩ := h_weight
   -- cutting off the components at `D.places` does not change the reductions at the auxiliary places
   have h_cut (x : stdLevel E n) :
       reduceFamily Q.place ⟨_, componentOn_mem_stdLevel (S := (.conjClosure D.places)ᶜ) x.prop⟩ =

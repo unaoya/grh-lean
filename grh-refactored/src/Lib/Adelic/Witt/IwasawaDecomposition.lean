@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Adelic.Landherr
 public import Lib.Cohomology.Etale.Basic
@@ -19,7 +19,7 @@ and further choices).
 
 ## Main definitions and results
 
-* `New.Space.exists_splitting`: every isotropic frame `k` of a hermitian space `V` is part of a
+* `New.Space.exists_splitting_of_orders`: every isotropic frame `k` of a hermitian space `V` is part of a
   splitting `V = range l ⊕ V₀ ⊕ range k` (`New.Space.Splitting`, a Witt decomposition). The proof
   compares `V` with the sum of a hyperbolic space and a standard space by Landherr's theorem
   (`New.Space.landherr`) and moves the frame by Witt's theorem (`New.Space.witt`).
@@ -255,24 +255,6 @@ lemma New.Space.exists_splitting_of_orders {E : Type} [Field E] [CMType E] [Weil
   refine ⟨splittingOfGram (g.val.val * M) h_moved h_dim, ?_⟩
   change (g.val.val * M).toCols₁.toCols₂ = k
   simpa [M, mul_fromCols] using hg
-
-/-- Let `k` be a left invertible `n × p` matrix over `E` whose columns span an isotropic subspace of
-`V`, that is, `kᴴ J k = 0` for the Gram matrix `J`. Then `k` is the frame `D.k` of a splitting `D`
-of `V` (dual isotropic frames `D.k`, `D.l` and a copy of `V₀` orthogonal to both) over some space
-`V₀` with coordinates indexed by `Fin m`.
-Rewritten from `New.Space.exists_splitting`.
-HANDOFF: with coordinate orders, use `New.Space.exists_splitting_of_orders`. -/
-lemma New.Space.exists_splitting {E : Type} [Field E] [CMType E] [WeilData E] {n : Type*}
-    [Fintype n] [DecidableEq n] {s : n → ℤˣ} {p : Type} [Fintype p] [DecidableEq p]
-    (V : Space E n s) {k : Matrix n p E} (hk : HasLeftInv k) (h_iso : kᴴ * V.J * k = 0) :
-    ∃ (m : ℕ) (s₀ : Fin m → ℤˣ) (V₀ : Space E (Fin m) s₀) (D : V.Splitting V₀ p), D.k = k := by
-  classical
-  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
-  refine (Fintype.truncEquivFin p).induction_on fun planeOrder ↦ ?_
-  have h_count (ε : ℤˣ) : card p ≤ card {i : n // s i = ε} :=
-    (V.card_le_card_preimage_of_isotropic hk h_iso ε).trans_eq
-      (card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
-  exact ⟨_, _, _, V.exists_splitting_of_orders order.symm planeOrder.symm h_count hk h_iso⟩
 
 end SplittingExists
 
@@ -660,10 +642,9 @@ lemma iwasawa (g : G E s) (wt : p → ℕ) :
       ∃ (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸 E)) (u : G E s₀),
         g * κ = H.radicalElement c z * H.levi (b, u) := by
   obtain ⟨κ, hκ, b, h_triangular, h_frame⟩ := H.exists_mem_maxCompact_actsOnFrame g wt
-  -- An element that stabilises the span of the frame is a radical element times a Levi element.
-  obtain ⟨c, z, t, u, h_eq, ht : t.val = b.val, -⟩ := H.exists_eq_radicalElement_mul_levi h_frame
-  obtain rfl : t = b := Units.ext ht
-  exact ⟨κ, hκ, t, h_triangular, h_frame, c, z, u, h_eq⟩
+  exact ⟨κ, hκ, b, h_triangular, h_frame, H.frameRadicalColumn (g * κ) b.val,
+    H.frameRadicalCenter (g * κ) b.val, H.frameLeviElement h_frame,
+    H.eq_frameRadical_mul_levi (a := b) h_frame⟩
 
 /-- The Iwasawa decomposition with an adapted factor: every `g` is an element of the radical times a
 Levi element times an element `h` adapted to the splitting `H` and the basis `1`.
@@ -690,11 +671,14 @@ lemma exists_eq_radicalElement_mul_levi_mul_isAdapted {E n n₀ p : Type} [Field
   have h_parabolic : H.ActsOnFrame (g * κ * (h₁ * κ₁)⁻¹) (a.val * a₁⁻¹.val) := by
     rw [ActsOnFrame, G.adeleMatrix_mul, Matrix.mul_assoc, h_inv, ← Matrix.mul_assoc, ha,
       Matrix.mul_assoc]
-  obtain ⟨c, b, t, g₀, h_eq : g * κ * (h₁ * κ₁)⁻¹ = H.radicalElement c b * H.levi (t, g₀), -⟩ :=
-    H.exists_eq_radicalElement_mul_levi h_parabolic
-  refine ⟨c, b, t, g₀, h₁ * (κ₁ * κ⁻¹),
+  let q := g * κ * (h₁ * κ₁)⁻¹
+  let t := a * a₁⁻¹
+  have h_frame : H.ActsOnFrame q t.val := h_parabolic
+  refine ⟨H.frameRadicalColumn q t.val, H.frameRadicalCenter q t.val, t,
+    H.frameLeviElement h_frame, h₁ * (κ₁ * κ⁻¹),
     h_adapted.mul_of_mem_maxCompact (mul_mem hκ₁ (inv_mem hκ)), ?_⟩
-  rw [← h_eq]
+  rw [← H.eq_frameRadical_mul_levi (a := t) h_frame]
+  dsimp [q]
   group
 
 end New.Space.Splitting

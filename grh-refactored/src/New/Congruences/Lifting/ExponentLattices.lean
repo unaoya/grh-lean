@@ -234,22 +234,6 @@ lemma exists_isDepthStep (a : ℕ) {n : ℤ} (hn : n ≠ 0) :
   · simp [frobE_dvd_iff, hυ, mul_comm]
   · simp [ω', ← hX, smul_sub, ← map_zpow]
 
-/-- The statement of `exists_isDepthStep` with the four fields of `IsDepthStep` written out: for
-n ≠ 0 there are g in Γ' (`k.galMonoid`), a unit ω and υ, X in A_inf such that g p_a = ω p_a, g acts
-trivially on the ring S of the chart modulo p_a = φ^a(E) (`k.frobE a`), υX ≡ p^c modulo p_a, and
-zτX = ω^n − 1, where τ = [ε^{1/p}] − 1. The exponent c = `cost a n` is v_p(n) + d + 3a, where
-d = `k.differentBound` is 0 if the ramification index e of the chart is 1, and v_p(e) + 1
-otherwise. -/
-lemma exists_smul_frobE_eq_mul_and_zTau_mul_eq (a : ℕ) {n : ℤ} (hn : n ≠ 0) :
-    ∃ (g : k.galMonoid) (ω : Ainfˣ) (υ X : Ainf),
-      g • (k.frobE a).val = ω.val * (k.frobE a).val ∧
-      (∀ s : k.S, (k.frobE a).val ∣ g • s.val - s.val) ∧
-      (k.frobE a).val ∣ υ * X - p ^ cost a n ∧
-      k.zTau * X = (ω ^ n).val - 1 :=
-  let ⟨g, ω, υ, X, h⟩ := exists_isDepthStep a hn
-  ⟨g, ω, υ, X, h.smul_frobE, h.frobE_dvd_smul_sub, h.frobE_dvd_mul_sub_pow,
-    h.zTau_mul_eq_pow_sub_one⟩
-
 omit [KummerChart Γ] in
 /-- The image under `thetaPhiInv a = θ ∘ φ^{-a}` of the Teichmüller lift `[ε]` of
 `epsTilt = (1, ζ_p, ζ_{p²}, …)` is a primitive `p ^ a`-th root of unity. -/
@@ -288,9 +272,11 @@ lemma exists_frobE_dvd_smul_sum_sub_sum (a : ℕ) :
     Classical.skolem.1 k.exists_smul_z
   refine ⟨fun l ↦ ⟨_, t l, rfl⟩, ?_⟩
   rintro ⟨_, g, rfl⟩ s
-  obtain ⟨w, hw⟩ : ∃ w : Fin (p ^ a * k.e) → WittFq k.f,
-      thetaPhiInv a s = ∑ m : Fin (p ^ a * k.e), thetaPhiInv a (w m • k.z.val ^ m.val) := by
-    simpa [frobE_dvd_iff, k.dvd_iff_coe_dvd, sub_eq_zero] using k.exists_dvd_sub_sum_z_pow a rfl s
+  let w (i : Fin (p ^ a * k.e)) := (k.weierstrassRemainder a s).coeff i
+  have h_dvd : k.frobE a ∣ s - ∑ i : Fin (p ^ a * k.e), w i • k.z ^ i.val :=
+    ⟨k.weierstrassQuotient a s, k.sub_sum_weierstrassRemainder a rfl s⟩
+  have hw : thetaPhiInv a s = ∑ m : Fin (p ^ a * k.e), thetaPhiInv a (w m • k.z.val ^ m.val) := by
+    simpa [frobE_dvd_iff, k.dvd_iff_coe_dvd, sub_eq_zero] using h_dvd
   let avg (y : OC) : OC := ∑ l : Fin (p ^ cost a 0), toGp (t l).val • y
   let term (m : Fin (p ^ a * k.e)) : OC := thetaPhiInv a (w m • k.z.val ^ m.val)
   suffices h_term : ∀ m : Fin (p ^ a * k.e), toGp g.val • avg (term m) = avg (term m) by
@@ -1110,16 +1096,16 @@ ramification index `e_k` of the chart is `1` or not. Let `x` lie in the Kisin mo
 with all `φ^b E` inverted, and let `μ` in `L.forms` be an `A_inf`-linear map from `W(C^♭) ⊗ L` to
 `B_dR` that is `Γ'`-equivariant on `1 ⊗ L`. If its value `valueAt a μ x = μ (φ^{-a} x)` is congruent
 modulo `hodgeFil n = Filⁿ B_dR` to a constant `c` in the fixed field `localFieldOf k.subgroup`,
-then its value on the image of `x` is congruent to `p ^ e • c` modulo `hodgeFil (n + 1)`. -/
-lemma exists_valueAt_depthStepOperator_sub_smul_mem {n : ℤ} (a : ℕ) (hn : n ≠ 0) :
-    ∃ (t : k.galMonoid) (υ : Ainf), ∀ x ∈ L.kisinLoc, ∀ μ ∈ L.forms, ∀ c : localFieldOf k.subgroup,
-      valueAt a μ x - c ∈ hodgeFil n →
-      valueAt a μ (L.depthStepOperator (cost a n) υ ![t] x) - p ^ cost a n • (c : BdR) ∈
-        hodgeFil (n + 1) := by
-  -- Put `y = valueAt a μ x - c` and `w = (t x - x) / zTau`. Then `t` acts on `y` by `ω ^ n` to
-  -- first order, so `valueAt a μ w ≡ X y`, and `υ X ≡ p ^ cost` cancels `p ^ cost * y`.
-  obtain ⟨t, ω, υ, X, hω, ht, h_cost, hX⟩ := exists_isDepthStep (k := k) a hn
-  refine ⟨t, -υ, fun x hx μ hμ c h_close ↦ ?_⟩
+then its value on the image of `x` is congruent to `p ^ e • c` modulo `hodgeFil (n + 1)`.
+Rewritten from `New.Lift.KummerChart.JumpLattice.exists_valueAt_depthStepOperator_sub_smul_mem`. -/
+lemma valueAt_depthStepOperator_sub_smul_mem_spec {n : ℤ} {a : ℕ}
+    {t : k.galMonoid} {ω : Ainfˣ} {υ X : Ainf} (step : IsDepthStep a n t ω υ X)
+    {x : L.Ambient} (hx : x ∈ L.kisinLoc) {μ : L.Functional} (hμ : μ ∈ L.forms)
+    {c : localFieldOf k.subgroup} (h_close : valueAt a μ x - c ∈ hodgeFil n) :
+    valueAt a μ (L.depthStepOperator (cost a n) (-υ) ![t] x) - p ^ cost a n • (c : BdR) ∈
+      hodgeFil (n + 1) := by
+  -- To first order t acts on y by ω^n, and υX ≡ p^cost cancels the leading term.
+  obtain ⟨hω, ht, h_cost, hX⟩ := step
   set y : BdR := valueAt a μ x - c with hy
   set w : L.Ambient := k.zTauUnit⁻¹ • (t • x - x) with hw
   have hy_field : y ∈ valueField a := sub_mem (valueAt_mem_valueField hμ hx) (by simp)
@@ -1167,9 +1153,10 @@ lemma exists_valueAt_sub_mem_hodgeFil_succ (a : ℕ) (n : ℤ) :
         valueAt a μ (L.depthStepOperator (cost a n) υ t x) - c ∈ hodgeFil (n + 1) := by
   obtain hn | rfl := ne_or_eq n 0
   · -- For `n ≠ 0` one element `t` is enough, and the new constant is `p ^ cost a n • c`.
-    obtain ⟨t, υ, h_raise⟩ := exists_valueAt_depthStepOperator_sub_smul_mem (L := L) a hn
-    exact ⟨1, ![t], υ, fun x hx μ hμ ⟨c, h_close⟩ ↦
-      ⟨p ^ cost a n • c, by simpa using h_raise x hx μ hμ c h_close⟩⟩
+    obtain ⟨t, ω, υ, X, step⟩ := exists_isDepthStep (k := k) a hn
+    exact ⟨1, ![t], -υ, fun x hx μ hμ ⟨c, h_close⟩ ↦
+      ⟨p ^ cost a n • c, by simpa using
+        valueAt_depthStepOperator_sub_smul_mem_spec step hx hμ h_close⟩⟩
   · -- For `n = 0` take `υ = zTau`. The image of `x` is `∑ l, t l • x`, for `p ^ cost a 0` elements
     -- `t l` whose sum is invariant on `S` modulo `k.frobE a`. So its value is invariant modulo
     -- `hodgeFil 1`.

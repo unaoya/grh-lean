@@ -6,7 +6,6 @@ public import Lib.General.Measure.HaarModulus
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 public import Lib.Adelic.Unitary.MatrixConstructions
-public import Lib.Weil.Construction.HeisenbergModel
 
 /-!
 # Adelic frames over a CM field, torsion classes, period lattices and period maps
@@ -245,9 +244,10 @@ lemma torsionClass_induction {p : AdelicTorsion E n → Prop} :
 variable [Fintype n]
 
 lemma exists_nsmul_adelicTorsion_eq_zero (s : AdelicTorsion E n) : ∃ m : ℕ, m ≠ 0 ∧ m • s = 0 := by
-  -- Take a common denominator of the entries of a representative (`exists_forall_mul_mem_Ô`).
-  induction s using torsionClass_induction
-  simp [← map_nsmul, exists_forall_mul_mem_Ô _]
+  induction s using torsionClass_induction with | _ y =>
+    let m := minimumCommonDenominator y
+    obtain ⟨hm, h_integral⟩ := minimumCommonDenominator_spec y
+    exact ⟨m, hm, by simpa [← map_nsmul] using h_integral⟩
 
 /-- `AdelicTorsion E n` is discrete: the preimage of every set under `torsionClass` is open. -/
 lemma isOpen_preimage_torsionClass (s : Set (AdelicTorsion E n)) :

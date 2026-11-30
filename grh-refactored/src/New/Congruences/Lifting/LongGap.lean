@@ -207,20 +207,25 @@ lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) (i : k.Letter)
     simp [shiftedStdOrders, stdOrders, hl]
   rwa [valueAt_smul_sub h_value hμ_form, h_exponent, valueAt_zero]
 
-/-- On an unramified chart (`E = z + p`), every `s` in the ring `k.S = Λ⟦z⟧` has an expansion in
-powers of `E` with coefficients in `Λ = WittFq k.f = W(𝔽_{p^f})`: there are `w n` such that
-`s = ∑ n < N, E ^ n * w n` modulo `E ^ N` for all `N`. -/
-lemma exists_expansion_pow_E (hk : k.IsUnramified) (s : k.S) :
-    ∃ w : ℕ → WittFq k.f, ∀ N : ℕ, ∃ t : k.S,
-      s = ∑ n ∈ range N, k.E ^ n * (w n : k.S) + k.E ^ N * t := by
-  -- As `e = 1`, division by `E` leaves a remainder in `W(𝔽_{p^f})`; divide repeatedly.
+/-- The coefficient of `E ^ n` is the constant remainder after taking `n` successive quotients.
+Rewritten from `New.Lift.KummerChart.exists_expansion_pow_E`. -/
+noncomputable def expansionPowECoeff (s : k.S) (n : ℕ) : WittFq k.f :=
+  (k.weierstrassRemainder 0 ((k.weierstrassQuotient 0)^[n] s)).coeff 0
+
+/-- The finite expansion of an element of an unramified chart with its iterated quotient.
+Rewritten from `New.Lift.KummerChart.exists_expansion_pow_E`. -/
+lemma expansionPowECoeff_spec (hk : k.IsUnramified) (s : k.S) (N : ℕ) :
+    s = ∑ n ∈ range N, k.E ^ n * (expansionPowECoeff s n : k.S) +
+      k.E ^ N * (k.weierstrassQuotient 0)^[N] s := by
   obtain ⟨-, he, -⟩ := hk
-  have h_rem (r : k.S) : ∃ (w : WittFq k.f) (t : k.S), r - w = k.E * t := by
-    obtain ⟨w, hw⟩ := k.exists_dvd_sub_sum_z_pow 0 (N := 1) (by simp [he]) r
-    exact ⟨w 0, by simpa [Algebra.smul_def, Chart.frobE, dvd_def] using hw⟩
-  choose w t h_div using h_rem
-  -- The remainders of the iterated quotients `t^[n] s` are the digits.
-  refine ⟨fun n : ℕ ↦ w (t^[n] s), fun N ↦ ⟨t^[N] s, ?_⟩⟩
+  let w (r : k.S) := (k.weierstrassRemainder 0 r).coeff 0
+  let t (r : k.S) := k.weierstrassQuotient 0 r
+  have h_div (r : k.S) : r - w r = k.E * t r := by
+    simpa [w, t, Algebra.smul_def, Chart.frobE] using
+      k.sub_sum_weierstrassRemainder 0 (N := 1) (by simp [he]) r
+  change s = ∑ n ∈ range N, k.E ^ n * (w (t^[n] s) : k.S) + k.E ^ N * t^[N] s
+  clear_value w
+  clear_value t
   induction N with
   | zero => simp
   | succ N ih =>
@@ -259,10 +264,13 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
     exact letterProj_mem_constantsModE hl i hv_points hv_forms
   have h_comb : p ^ (4 * δ) • x = ∑ a : Fin m, r a • b a := by
     simpa [b, mem_letterPart_iff_letterProj.1 h_letter] using congrArg (L.letterProj i) h_sum.symm
-  have h_expand : ∀ a : Fin m, ∃ w : ℕ → WittFq k.f, ∀ N : ℕ, ∃ t : k.S,
-      r a = ∑ n ∈ range N, k.E ^ n * (w n : k.S) + k.E ^ N * t :=
-    fun a ↦ exists_expansion_pow_E hk (r a)
-  choose w t h_digits using h_expand
+  let w (a : Fin m) := expansionPowECoeff (r a)
+  let t (a : Fin m) (N : ℕ) := (k.weierstrassQuotient 0)^[N] (r a)
+  have h_digits (a : Fin m) (N : ℕ) :
+      r a = ∑ n ∈ range N, k.E ^ n * (w a n : k.S) + k.E ^ N * t a N :=
+    expansionPowECoeff_spec hk (r a) N
+  clear_value w
+  clear_value t
   refine ⟨fun n : ℕ ↦ ∑ a : Fin m, (w a n : k.S) • b a,
     fun n ↦ sum_mem fun a _ ↦ wittFq_smul_mem_constantsModE (w a n) (hb a),
     fun N ↦ ⟨∑ a : Fin m, t a N • b a, sum_smul_mem _ _ fun a _ ↦ (hb a).left, ?_⟩⟩

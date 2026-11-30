@@ -1,6 +1,7 @@
 module
 
 public import Lib.Cohomology.SmoothBaseChange
+public import Lib.Cohomology.Etale.ChartedSchemes
 
 /-!
 # The primitive comparison theorem and finiteness of p-adic cohomology

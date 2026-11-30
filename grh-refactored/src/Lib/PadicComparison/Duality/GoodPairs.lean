@@ -2,7 +2,6 @@ module
 
 public import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
 public import Lib.PadicComparison.Duality.LineIntegration
-public import Lib.Cohomology.TorsionTheories
 
 /-!
 # Good pairs: excision, Thom retraction and Alexander duality for principal opens
@@ -92,11 +91,6 @@ lemma map_multihomogeneousIdeal (Φ : MvPolynomial (Fin d) A) {J : Ideal A} {φ 
   refine sum_congr rfl fun m hm ↦ congrArg _ (prod_congr rfl fun i _ ↦ ?_)
   rw [← pow_mul_pow_sub (l i : R) (Φ.monomial_le_degreeOf i hm)]
   ring
-
-/-- A point ψ of Spec T with values in a test A-algebra c, viewed as an A-algebra homomorphism
-T → c. -/
-abbrev testSpec.asAlgHom {c : ObjectProperty.FullSubcategory fun (x : CommAlg A) ↦ IsTest x}
-    (ψ : testSpec A T c) : T →ₐ[A] c.obj := ψ.down.hom
 
 /-- For a in T, the subfunctor of Spec T (on tests over A) of the points ψ at which ψ(a) is a
 unit. -/

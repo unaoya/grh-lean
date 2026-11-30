@@ -24,7 +24,7 @@ homogeneous integral polynomials.
 
 * `New.Parameters.norm_jet_jetSeries_le_pow`: a lower bound for the valuations of the derivatives of
   the Taylor series of standard data along homogeneous integral polynomials.
-* `New.Parameters.exists_hasNormalForm_jetSeries`: at a non-split prime the Taylor series of
+* `New.Parameters.hasNormalForm_jetSeries_atRoot`: at a non-split prime the Taylor series of
   standard data of level one has the normal form.
 * `New.Parameters.norm_jet_minorProd_jetSeries_le`: so its derivatives along products of minors have
   the predicted divisibility up to a loss of `card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ
@@ -157,6 +157,14 @@ lemma isIntegralAbove_of_finiteImage_mem (hp_not_dvd : ¬p ∣ P.q₁ s) {y : n 
         simpa using congrArg (fun x : 𝔸f (P.E s) ↦ Valued.v (x w)) h_global
     _ ≤ 1 := mul_le_one' hα (by simpa using hy i w hw)
 
+/-- The integral scale multiplying the coupling coefficients of the standard jet series. -/
+noncomputable def jetCouplingScale (P : Parameters) (s : ℕ) [PadicPlace p]
+    (hp : chiK P.d p ≠ 1) {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1) : valRingCp p :=
+  ⟨ιₚ (c * P.periodFactor s), by
+    have h_not_dvd : ¬p ∣ P.q₁ s := fun h ↦ hp (P.chiK_eq_one_of_dvd Fact.out h)
+    change ‖ιₚ (c * P.periodFactor s)‖ ≤ 1
+    rwa [map_mul, norm_mul, P.norm_iota_periodFactor_eq_one s h_not_dvd, mul_one]⟩
+
 /-- **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic
 extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity
 matrix), and let `p` be non-split: the character `chiK` of `ℚ(√-d)` is not `1` at `p`. Let `f` be
@@ -170,31 +178,33 @@ has coefficients in the valuation ring `valRingCp p` of `ℂ_[p]`, as are all `l
 over `partnerExponents P.d p` (`e` odd, or any `e` if `p = d`), the coupling `Γ_e` is the sum of all
 `z_(τ,i) ^ p ^ e * z_(τ',i)` with `τ' = P.partner s p e τ` the place `τ` moved by the class of
 `-p ^ e`, and `ϖ` has valuation `varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and
-`1 / (2 p - 2)` if `p = d`. -/
-theorem exists_hasNormalForm_jetSeries [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
+`1 / (2 p - 2)` if `p = d`.
+Rewritten from `New.Parameters.exists_hasNormalForm_jetSeries`. -/
+theorem hasNormalForm_jetSeries_atRoot [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
     {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p] (hp_nonsplit : chiK P.d p ≠ 1) {f : 𝒮 V}
-    (hf : f ∈ standardData V 1) {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1) :
-    ∃ (ϖ : ℂ_[p]) (l : ℕ → ℕ → valRingCp p), ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
-      HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l
-        ((V.jetSeries (c * P.jetScale s) f).map ιₚ) := by
+    (hf : f ∈ standardData V 1) {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1) {ϖ : ℂ_[p]}
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    let hϖ := (P.cmCurve.scaledFormalSeries_spec h_root).1
+    let scale := P.jetCouplingScale s hp_nonsplit hc
+    let l (e j : ℕ) := scale ^ ((p ^ e + 1) * p ^ j) * P.cmCurve.exponentCouplingCoefficient hp_nonsplit hϖ e j
+    ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧ HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l
+      ((V.jetSeries (c * P.jetScale s) f).map ιₚ) := by
   -- A resolution writes the series as a theta product times an integral series; such series have
   -- the normal form, and scaling by a `p`-integral number keeps it.
   have hp_not_dvd : ¬p ∣ P.q₁ s := fun h_dvd ↦
     hp_nonsplit (P.chiK_eq_one_of_dvd Fact.out h_dvd)
-  obtain ⟨ϖ, l, hϖ, -, h_normalForm_thetaProd⟩ := P.exists_hasNormalForm s hp_nonsplit
+  obtain ⟨hϖ, -, h_normalForm_thetaProd⟩ := P.hasNormalForm_atRoot s hp_nonsplit h_root
   obtain ⟨J, _, u, m, h_resolution, hu, H, hH, h_theta⟩ :=
     exists_jetSeries_map_eq_thetaProd_pow_mul (N := 1) one_ne_zero (by simp) hf
   have h_integral (j : J) : ∀ i : n, IsIntegralAbove p (u j i) :=
     isIntegralAbove_of_finiteImage_mem hp_not_dvd (hu j)
   have h_series : (V.jetSeries (P.areaScale / P.cmPeriod) f).map ιₚ =
       P.cmCurve.thetaProd (daggerForms u) m * H := by simpa using h_theta
-  have h_scale : ‖ιₚ (c * P.periodFactor s)‖ ≤ 1 := by
-    rwa [map_mul, norm_mul, P.norm_iota_periodFactor_eq_one s hp_not_dvd, mul_one]
   have h_factor : c * P.jetScale s = c * P.periodFactor s * (P.areaScale / P.cmPeriod) := by
     rw [jetScale, mul_assoc, mul_div_assoc]
   rw [h_factor, V.jetSeries_mul_eq_rescale, map_rescale, h_series]
-  exact ⟨ϖ, _, hϖ,
-    (h_normalForm_thetaProd u m h_resolution h_integral H hH).rescale ⟨_, h_scale⟩⟩
+  exact ⟨hϖ, (h_normalForm_thetaProd u m h_resolution h_integral H hH).rescale
+    (P.jetCouplingScale s hp_nonsplit hc)⟩
 
 variable [Fintype n] [DecidableEq n] [PadicPlace p] {n' : Type} [Fintype n'] [DecidableEq n']
   {κ : P.Φ s → ℕ → ℕ}
@@ -226,7 +236,8 @@ theorem norm_jet_minorProd_jetSeries_le
           (c * P.jetScale s) f).map ιₚ)‖ ≤
       p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
         card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ))) : ℝ) := by
-  obtain ⟨ϖ, l, hϖ, h_form⟩ := exists_hasNormalForm_jetSeries hp_nonsplit hf hc
+  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, h_form⟩ := hasNormalForm_jetSeries_atRoot hp_nonsplit hf hc h_root
   exact P.norm_jet_minorProd_le_of_hasNormalForm s hp_nonsplit hϖ h_form i' y
 
 /-- **Divisibility of Schur entries at a non-split prime `p`.** Let `f` be standard data of level
@@ -264,15 +275,17 @@ theorem norm_schurJet_jetSeries_le_of_charges
           gammaPrime P.d p * (B - boxes (eraseHeightOne κ erasedPlaces) N) -
           card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ))) : ℝ) := by
   -- Bound the Schur entry by a derivative along a product of minors, then use the normal form.
-  obtain ⟨ϖ, l, hϖ, h_form⟩ := exists_hasNormalForm_jetSeries hp_nonsplit hf hc
+  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, h_form⟩ := hasNormalForm_jetSeries_atRoot hp_nonsplit hf hc h_root
   set F : MvPowerSeries (P.Φ s × n' × n) ℂ :=
     ((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries (c * P.jetScale s) f
-  obtain ⟨y, h_le_minorProd⟩ :=
-    exists_norm_schurJet_le_norm_jet_minorProd hκ (F.map ιₚ) i' i
   rw [show ιₚ (schurJet κ F i' i) = schurJet κ (F.map ιₚ) i' i by
     simp [schurJet, map_jet, map_schur hκ]]
-  exact h_le_minorProd.trans (P.norm_jet_minorProd_le_of_charges s hp_nonsplit hϖ h_form
-    erasedPlaces chargeExp (fun e he τ h b _ _ ↦ h_charge e he τ h b) i' y)
+  simpa only [one_mul] using
+    (mul_norm_schurJet_le_of_minorProd_bound hκ (F.map ιₚ) i' i (c := 1) zero_le_one fun y ↦
+      (one_mul _).trans_le (P.norm_jet_minorProd_le_of_charges s hp_nonsplit hϖ h_form
+        erasedPlaces chargeExp (fun e he τ h b _ _ ↦ h_charge e he τ h b) i' y))
+
 
 end New.Parameters
 

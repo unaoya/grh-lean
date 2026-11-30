@@ -339,6 +339,19 @@ lemma isPlaceOver_placeOfEmb :
     IsPlaceOver ((intQpBar p).comap j) (placeOfEmb (j.comp (algebraMap K Ω))) := by
   simp [IsPlaceOver, comap_apply_lt_one_iff]
 
+/-- Precompose a p-adic embedding with the inverse of the specified Galois automorphism.
+Rewritten from `New.exists_comap_intQpBar_eq`. -/
+noncomputable def padicEmbeddingTwist (ι : Ω →+* PadicAlgCl p) (g : Gal(Ω/ℚ)) :
+    Ω →+* PadicAlgCl p :=
+  ι.comp (toRingHom Gal(Ω/ℚ) Ω g⁻¹)
+
+open Pointwise in
+/-- The twisted embedding induces the corresponding translate of the original place.
+Rewritten from `New.exists_comap_intQpBar_eq`. -/
+lemma padicEmbeddingTwist_comap (ι : Ω →+* PadicAlgCl p) (g : Gal(Ω/ℚ)) :
+    (intQpBar p).comap (padicEmbeddingTwist ι g) = g • (intQpBar p).comap ι :=
+  (ValuationSubring.comap_comap _ _ _).symm.trans smul_eq_comap.symm
+
 open Pointwise in
 /-- For `Ω` an algebraic closure of `ℚ`, every valuation subring `A` of `Ω` in which `p` has
 valuation below `1` (`A p` is the valuation of `p` at `A`) is the preimage of the integers of
@@ -351,7 +364,7 @@ lemma exists_comap_intQpBar_eq (h_val_lt_one : A p < 1) :
   let ι : Ω →+* PadicAlgCl p := Classical.ofNonempty
   obtain ⟨g, hg⟩ : ∃ g : Gal(Ω/ℚ), g • (intQpBar p).comap ι = A :=
     (h_over _ (valuation_comap_intQpBar_lt_one ι)).exists_smul Gal(Ω/ℚ) (h_over A h_val_lt_one)
-  exact ⟨ι.comp (toRingHom Gal(Ω/ℚ) Ω g⁻¹), smul_eq_comap.symm.trans hg⟩
+  exact ⟨padicEmbeddingTwist ι g, (padicEmbeddingTwist_comap ι g).trans hg⟩
 
 /-- Let `Ω` be `New.Ω`, the algebraic closure of `ℚ`, let `Γ` be the Galois group of `Ω` over the
 number field `K`, and let `A` be a place of `Ω`. Suppose the completion `LocField v` embeds
@@ -427,21 +440,35 @@ lemma IsPadicAt.isUniformiser_iff {π : LocField v} (h_at : IsPadicAt v p A j) :
   isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring _ _).mpr h_at.valRingBelow_eq)
     ⟨(uniformizer v).val, v_uniformizer v⟩
 
-/-- If the place `A` of `Ω` lies over the prime `v` of `K`, then for some prime `p` there are
-embeddings of `K_v = LocField v` and of `Ω` in `ℚ̄_p`, the second inducing `A`, that make the
-decomposition group of `A` the absolute Galois group of `K_v` (`IsCompletionEmb`). -/
-lemma IsPlaceOver.exists_isCompletionEmb (h_over : IsPlaceOver A v) :
-    ∃ (p : ℕ) (hp_prime : Fact (Nat.Prime p)) (h_algebra : Algebra (LocField v) (PadicAlgCl p))
-        (j : Ω →+* PadicAlgCl p),
-      Nonempty (IsCompletionEmb (f := hp_prime) (a := h_algebra) v p Γ A j) := by
-  -- `v` lies over a prime `p`, so `A` is induced by an embedding `j` of `Ω` in `ℚ̄_p`, and `v` by
-  -- the restriction of `j` to `K`.
-  obtain ⟨p, -, -, hp_mem : (p : NumberField.RingOfIntegers K) ∈ v.asIdeal, hp : p.Prime, -⟩ :=
-    v.asIdeal.exists_prime_and_absNorm_eq_pow
-  have hp_fact : Fact p.Prime := ⟨hp⟩
-  obtain ⟨j, rfl⟩ : ∃ j : Ω →+* PadicAlgCl p, (intQpBar p).comap j = A :=
-    exists_comap_intQpBar_eq (h_over.valuation_natCast_lt_one_iff.mpr hp_mem)
-  obtain rfl : placeOfEmb (j.comp (algebraMap K Ω)) = v := (isPlaceOver_placeOfEmb j).unique h_over
+/-- The prime below a finite place is the least prime factor of its ideal norm.
+Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+noncomputable def residuePrimeOfPlace {K : Type*} [Field K] [NumberField K] (v : FinPlace K) : ℕ :=
+  v.asIdeal.absNorm.minFac
+
+/-- The residue prime is prime and its image belongs to the ideal of the place.
+Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+lemma residuePrimeOfPlace_spec {F : Type*} [Field F] [NumberField F] (v : FinPlace F) :
+    (residuePrimeOfPlace v).Prime ∧
+      (residuePrimeOfPlace v : NumberField.RingOfIntegers F) ∈ v.asIdeal := by
+  obtain ⟨q, n, hn, hq_mem, hq, h_norm⟩ := v.asIdeal.exists_prime_and_absNorm_eq_pow
+  have h_eq : residuePrimeOfPlace v = q := by
+    rw [residuePrimeOfPlace, h_norm, hq.pow_minFac hn.ne']
+  exact h_eq.symm ▸ ⟨hq, hq_mem⟩
+
+/-- Extend the restriction of the embedding to the specified completion.
+Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+noncomputable def completionRingHomOfEmbedding (j : Ω →+* PadicAlgCl p)
+    (h_place : placeOfEmb (j.comp (algebraMap K Ω)) = v) : LocField v →+* PadicAlgCl p :=
+  h_place ▸ placeOfEmbExtension (j.comp (algebraMap K Ω))
+
+omit a in
+/-- The completed embedding satisfies the local Galois and valuation properties.
+Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+lemma nonempty_isCompletionEmb_of_embedding (j : Ω →+* PadicAlgCl p)
+    (h_place : placeOfEmb (j.comp (algebraMap K Ω)) = v) (h_induced : (intQpBar p).comap j = A) :
+    Nonempty (IsCompletionEmb (a := (completionRingHomOfEmbedding j h_place).toAlgebra) v p Γ A j) := by
+  subst v
+  subst A
   -- That restriction extends to a continuous `φ` on the completion inducing its valuation.
   let φ : LocField (placeOfEmb (j.comp (algebraMap K Ω))) →+* PadicAlgCl p :=
     placeOfEmbExtension (j.comp (algebraMap K Ω))
@@ -459,7 +486,23 @@ lemma IsPlaceOver.exists_isCompletionEmb (h_over : IsPlaceOver A v) :
       RingHom.algebraMap_toAlgebra] using hφ_val x 1
   have h_at : IsPadicAt (placeOfEmb (j.comp (algebraMap K Ω))) p ((intQpBar p).comap j) j :=
     ⟨hφ_cont, h_ring, rfl, fun x ↦ (hφ_ext x).symm⟩
-  exact ⟨p, hp_fact, φ.toAlgebra, j, nonempty_isCompletionEmb_of_isPadicAt Γ j h_at⟩
+  exact nonempty_isCompletionEmb_of_isPadicAt Γ j h_at
+
+/-- If the place `A` of `Ω` lies over the prime `v` of `K`, then for some prime `p` there are
+embeddings of `K_v = LocField v` and of `Ω` in `ℚ̄_p`, the second inducing `A`, that make the
+decomposition group of `A` the absolute Galois group of `K_v` (`IsCompletionEmb`). -/
+lemma IsPlaceOver.exists_isCompletionEmb (h_over : IsPlaceOver A v) :
+    ∃ (p : ℕ) (hp_prime : Fact (Nat.Prime p)) (h_algebra : Algebra (LocField v) (PadicAlgCl p))
+        (j : Ω →+* PadicAlgCl p),
+      Nonempty (IsCompletionEmb (f := hp_prime) (a := h_algebra) v p Γ A j) := by
+  let p := residuePrimeOfPlace v
+  have hp_fact : Fact (Nat.Prime p) := ⟨(residuePrimeOfPlace_spec v).1⟩
+  obtain ⟨j, h_induced⟩ : ∃ j : Ω →+* PadicAlgCl p, (intQpBar p).comap j = A :=
+    exists_comap_intQpBar_eq (h_over.valuation_natCast_lt_one_iff.mpr (residuePrimeOfPlace_spec v).2)
+  have h_place : placeOfEmb (j.comp (algebraMap K Ω)) = v :=
+    ((h_induced ▸ isPlaceOver_placeOfEmb j) : IsPlaceOver A _).unique h_over
+  exact ⟨p, hp_fact, (completionRingHomOfEmbedding j h_place).toAlgebra, j,
+    nonempty_isCompletionEmb_of_embedding Γ j h_place h_induced⟩
 
 end CompletionEmbedding
 
@@ -732,12 +775,14 @@ lemma ordRat_smul (h : IsPlaceOver A v) (g : Γ) (x : DiscreteUnits Ω) :
   simpa [pos, ← den_mul_eq_num] using h_int
 
 /-- Let A lie over v. If x in Ωˣ is fixed by every element of the inertia group of A, then the
-order of x at A, normalised on K, is an integer. -/
-lemma exists_ordRat_eq_intCast (h : IsPlaceOver A v) {x : DiscreteUnits Ω}
-    (hx : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) : ∃ n : ℤ, ordRat K A x = n := by
+order of x at A, normalised on K, equals its numerator.
+Rewritten from `New.IsPlaceOver.exists_ordRat_eq_intCast`. -/
+lemma ordRat_eq_num (h : IsPlaceOver A v) {x : DiscreteUnits Ω}
+    (hx : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) :
+    ordRat K A x = ((ordRat K A x).num : ℚ) := by
   rw [← h.ordRat_fixedFieldOf_decompGroup Γ]
   -- Inertia of `A` inside the decomposition group is inertia of `A` in `Γ`.
-  exact (h.isLocalGalois_decompGroup Γ).exists_ordRat_eq_intCast fun g hg ↦ hx g hg
+  exact (h.isLocalGalois_decompGroup Γ).ordRat_eq_num fun g hg ↦ hx g hg
 
 /-! ### Towers and generation of the decomposition group -/
 
@@ -767,8 +812,20 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
   obtain ⟨π, hπ, -⟩ := h.exists_uniformiser Γ
   -- `id` keeps `V` folded, so that instance search finds the Galois structure over its fixed field.
   let V : OpenSubgroup (decompGroup Γ A) := id ⟨U.subgroupOf _, hU_open.out.preimage_val⟩
-  obtain ⟨-, ⟨e, f, ⟨h_ef, hq, h_ord⟩, h_unram⟩, -⟩ :=
-    (h.isLocalGalois_decompGroup Γ).of_finite V
+  have h_ext := (h.isLocalGalois_decompGroup Γ).of_finite V
+  let k₀ := fixedFieldOf (decompGroup Γ A)
+  let k₁ := fixedFieldOf (V : Subgroup (decompGroup Γ A))
+  let e := localRamificationIndex k₀ k₁ A V.index
+  let f := localResidueDegree k₀ k₁ A
+  have h_ef : e * f = V.index := h_ext.ramificationData.1.mul_eq
+  have hq : residueCard (fixedFieldOf (V : Subgroup (decompGroup Γ A))) A =
+      residueCard (fixedFieldOf (decompGroup Γ A)) A ^ f := h_ext.ramificationData.1.residueCard_eq
+  have h_ord : ordRat (fixedFieldOf (V : Subgroup (decompGroup Γ A))) A =
+      e • ordRat (fixedFieldOf (decompGroup Γ A)) A := h_ext.ramificationData.1.ordRat_eq
+  have h_unram : inertiaGroup (decompGroup Γ A) A ≤ (V : Subgroup (decompGroup Γ A)) → e = 1 :=
+    h_ext.ramificationData.2
+  clear_value e
+  clear_value f
   -- The fixed field of `V` is the decomposition field of `A` over `L`.
   have h_same_set : (fixedFieldOf (decompGroup U A) : Set Ω) =
       fixedFieldOf (U.subgroupOf (decompGroup Γ A)) := by aesop

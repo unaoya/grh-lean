@@ -95,7 +95,14 @@ lemma New.Exchange.exists_torus_mul_quasiReflection_fixes {D : G E s → ℂ}
       simp only [← map_mul, ← map_add, ← map_neg, ← map_sub, ← map_one toAdele]
       grind [σ.ne_zero, star_eq_zero]
   -- So it is a point of the radical of `H` times `H.levi (t, x)`, with `x` its `W₀`-block.
-  obtain ⟨c', z', t, x, h_eq, -, hx⟩ := H.exists_eq_radicalElement_mul_levi h_line
+  let t := H.frameActionGL h_line
+  let x := H.frameLeviElement h_line
+  let c' := H.frameRadicalColumn u t.val
+  let z' := H.frameRadicalCenter u t.val
+  have h_eq : u = H.radicalElement c' z' * H.levi (t, x) :=
+    H.eq_frameRadical_mul_levi (a := t) h_line
+  have hx : x.adeleMatrix = H.iCoord * (u.adeleMatrix * H.iAdelic) :=
+    H.adeleMatrix_frameLeviElement h_line
   have h_reflection : (W₀.ratEmbed ρ).adeleMatrix = 1 - toAdele (σ : E)⁻¹ •
     (c * (cᴴ * stdForm E s₀)) := by
     simp [c, ρ, quasiReflection, Matrix.map_sub, map_smul', vecMulVec_eq Unit, W₀.map_J,
@@ -105,12 +112,12 @@ lemma New.Exchange.exists_torus_mul_quasiReflection_fixes {D : G E s → ℂ}
     simp [h_reflection, u, M, radicalElement, hc, Matrix.mul_assoc, smul_smul, Matrix.mul_add,
       Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]
     match_scalars <;> grind
-  obtain rfl : x = W₀.ratEmbed ρ := ext_adeleMatrix (hx.trans h_block)
+  have hx_eq : x = W₀.ratEmbed ρ := ext_adeleMatrix (hx.trans h_block)
   refine ⟨t, fun g ↦ ?_⟩
   -- Cut `h_eq` to `R`: cut points of the radicals are points of the radicals, which fix `D`.
   have h_fix : D (closurePart R u * g) = D g := by
     simp [u, M, closurePart_radicalElement, h_rad, mul_assoc]
-  simpa [h_eq, closurePart_radicalElement, h_rad, ρ, mul_assoc] using h_fix
+  simpa [h_eq, hx_eq, closurePart_radicalElement, h_rad, ρ, mul_assoc] using h_fix
 
 /-- Let `D` be left invariant under the radical elements of every splitting of a hyperbolic plane
 off `W` with complement `W₀`. Then for each set `R` of finite places and each rational point `γ` of

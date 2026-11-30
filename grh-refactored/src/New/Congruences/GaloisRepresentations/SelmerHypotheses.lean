@@ -594,7 +594,8 @@ noncomputable def liftSettingExponent (ϑ : D.Twist) : ℕ :=
 
 /-- An admissible representation of the tame part makes the least exponent admissible.
 Rewritten from `New.Selmer.IsLiftSetting.exists_tamePart_eq_chiMLocal_zpow_mul`. -/
-lemma liftSettingExponent_spec {ϑ : D.Twist} {j : ℕ}
+lemma liftSettingExponent_spec {P : Parameters} {D : Data P} {r n : Type} [Fintype r]
+    [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n) {ϑ : D.Twist} {j : ℕ}
     (hj : j ∈ Set.Icc 1 D.m) (he : O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart) :
     liftSettingExponent O ϑ ∈ Set.Icc 1 D.m ∧
       O.tamePart = D.chiMLocal ^ (liftSettingExponent O ϑ : ℤ) * ϑ.tamePart := by

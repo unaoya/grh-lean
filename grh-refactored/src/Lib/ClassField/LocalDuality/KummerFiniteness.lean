@@ -135,9 +135,9 @@ lemma New.IsLocalGalois.exists_surjective_ord {Γ L Ω : Type} [Group Γ] [Topol
       A.valuation.comap (algebraMap L Ω) (y a).toMul = A.valuation.comap (algebraMap L Ω) π ^ n ↔
         f a = n := by
   set w : Valuation L A.ValueGroup := A.valuation.comap (algebraMap L Ω)
-  have h_ord_exists : ∀ a : Y, ∃ n : ℤ, w (y a).toMul = w π ^ n :=
-    fun a ↦ hπ.exists_valuationVia_eq_zpow hLocal _ (y a).toMul.ne_zero
-  choose ord h_ord using h_ord_exists
+  let ord (a : Y) := localFieldOrder hLocal (y a).toMul.val
+  have h_ord (a : Y) : w (y a).toMul = w π ^ ord a :=
+    hπ.valuationVia_eq_zpow_localFieldOrder hLocal _ (y a).toMul.ne_zero
   have hπ_pos : 0 < w π := by simp [w, pos_iff]
   have ord_eq {a : Y} {n : ℤ} (h_val : w (y a).toMul = w π ^ n) : ord a = n :=
     zpow_right_injective₀ hπ_pos hπ.valuationVia_lt_one.ne ((h_ord a).symm.trans h_val)

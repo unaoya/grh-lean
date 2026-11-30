@@ -95,15 +95,12 @@ lemma exists_derivative_dvd_p_pow :
       k.E ∣ aeval k.z P ∧ theta (aeval k.z P.derivative).val ∣ p ^ k.differentBound := by
   -- Take `P = X ^ e - R`, with `R` the remainder of `z ^ e` modulo `E`. If `θ (P'(z))` did not
   -- divide `p ^ (v_p e + 1)`, this power would divide `P'`, whose top coefficient is `e`.
-  -- Weierstrass division: `rem s` is the one polynomial of degree `< e` with `E ∣ s - (rem s)(z)`.
-  have h_division : ∀ s : k.S, ∃ r : (WittFq k.f)[X]_k.e, k.frobE 0 ∣ s - r.val.aeval k.z ∧
-      ∀ r' : (WittFq k.f)[X]_k.e, k.frobE 0 ∣ s - r'.val.aeval k.z → r' = r :=
-    k.weierstrass_division 0 (one_mul k.e)
-  choose rem h_rem h_uniq using h_division
-  set R : (WittFq k.f)[X] := (rem (k.z ^ k.e)).val
-  have hR : k.frobE 0 ∣ k.z ^ k.e - R.aeval k.z := h_rem (k.z ^ k.e)
+  set R := k.weierstrassRemainder 0 (k.z ^ k.e)
+  have hR : k.frobE 0 ∣ k.z ^ k.e - R.aeval k.z :=
+    ⟨k.weierstrassQuotient 0 (k.z ^ k.e), sub_eq_iff_eq_add.mpr (k.weierstrass_spec 0 (k.z ^ k.e)).2⟩
   have hR_deg : ∀ i, k.e ≤ i → R.coeff i = 0 := by
-    simpa [degreeLT] using (rem (k.z ^ k.e)).property
+    have h_degree : R.degree < k.e := by simpa [R] using (k.weierstrass_spec 0 (k.z ^ k.e)).1
+    exact fun i hi ↦ coeff_eq_zero_of_degree_lt (h_degree.trans_le (Nat.cast_le.2 hi))
   have hP_dvd : k.E ∣ aeval k.z (X ^ k.e - R) := by simpa [Chart.frobE] using hR
   refine ⟨X ^ k.e - R, hP_dvd, ?_⟩
   unfold differentBound
@@ -131,19 +128,18 @@ lemma exists_derivative_dvd_p_pow :
     simp only [degreeLT, Submodule.mem_iInf, LinearMap.mem_ker, lcoeff_apply]
     intro i hi
     simp [coeff_derivative, coeff_X_pow, hR_deg (i + 1) (by omega), show i + 1 ≠ k.e by omega]
-  -- the polynomials are left to unification: written out, elaboration times out
-  have h_left : (⟨_, h_deg⟩ : (WittFq k.f)[X]_k.e) = rem (p ^ m * x) :=
-    h_uniq (p ^ m * x) ⟨_, h_deg⟩ (dvd_sub_comm.mp hx)
-  have h_mul : k.frobE 0 ∣ p ^ m * x - (p ^ m • rem x).val.aeval k.z := by
-    simpa [mul_sub] using (h_rem x).mul_left (p ^ m)
-  have h_right : p ^ m • rem x = rem (p ^ m * x) := h_uniq (p ^ m * x) _ h_mul
-  have h_eq : (X ^ k.e - R).derivative = p ^ m • (rem x).val :=
-    congrArg Subtype.val (h_left.trans h_right.symm)
+  have h_left : (X ^ k.e - R).derivative = k.weierstrassRemainder 0 (p ^ m * x) :=
+    k.eq_weierstrassRemainder_of_dvd 0 _ (by simpa using mem_degreeLT.mp h_deg) (dvd_sub_comm.mp hx)
+  have h_right : k.weierstrassRemainder 0 (p ^ m * x) = p ^ m • k.weierstrassRemainder 0 x := by
+    simpa [Algebra.smul_def, nsmul_eq_mul] using
+      k.weierstrassRemainder_smul 0 ((p ^ m : ℕ) : WittFq k.f) x
+  have h_eq : (X ^ k.e - R).derivative = p ^ m • k.weierstrassRemainder 0 x :=
+    h_left.trans h_right
   -- the coefficient of `X ^ (e - 1)` in `P'` is `e`, so `p ^ m` divides `e` in `Λ`
   have h_coeff : ((p ^ m : ℕ) : WittFq k.f) ∣ (k.e : WittFq k.f) := by
     have h_top : (X ^ k.e - R).derivative.coeff (k.e - 1) = (k.e : WittFq k.f) := by
       simp [coeff_derivative, hR_deg, NeZero.one_le]
-    exact ⟨(rem x).val.coeff (k.e - 1), by rw [← h_top, h_eq, coeff_smul, nsmul_eq_mul]⟩
+    exact ⟨(k.weierstrassRemainder 0 x).coeff (k.e - 1), by rw [← h_top, h_eq, coeff_smul, nsmul_eq_mul]⟩
   -- pass from `Λ` to `O_C` by `θ`, and on to `ℕ` by `p`-adic norms
   have h_coeff_OC : ((p ^ m : ℕ) : OC) ∣ (k.e : OC) := by
     simpa using (theta.comp (algebraMap (WittFq k.f) Ainf)).map_dvd h_coeff

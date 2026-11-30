@@ -2,8 +2,8 @@ module
 
 public import Lib.ClassField.Global.Chebotarev
 public import Lib.Weil.Unramified.SplitHecke
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
-public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.Adelic.AutomorphicForms.HeckePolynomials
+public import Lib.ClassField.Places.FrobeniusFilters
 
 /-!
 # Weights, Hecke polynomials, eigenforms and the filter of most Frobenii
@@ -62,31 +62,12 @@ namespace New
 variable {E n M : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   (f : Gf E n → M → ℂ) {w : FinPlace E} (hw : star w ≠ w)
 
-/-- `f` is spherical at the split place `w` with Hecke polynomial `P`: the maximal compact subgroup
-`maxCompactAt n w` at `w` and `star w` fixes `f`, the `j`-th Hecke operator at `w` (`heckeSplit`)
-acts on `f` by a scalar `t j`, and `P = heckePoly q (Fintype.card n) t`, that is
-`P = Σ_j (−1)^j q^{j(j−1)/2} t_j X^{n−j}`, with `q` the order of the residue field at `w`. -/
-def HasHeckePolyAt (w : FinPlace E) (hw : star w ≠ w) (P : ℂ[X]) : Prop :=
-  f ∈ levelSpace (rightRegular ℂ (Gf E n) (M → ℂ)) (maxCompactAt n w) ∧
-  ∃ t : ℕ → ℂ,
-    P = heckePoly w.q (Fintype.card n) t ∧
-      ∀ j : ℕ, heckeSplit (rightRegular ℂ (Gf E n) (M → ℂ)) hw j f = t j • f
-
 /-- `f` is an eigenform for the system `P` of polynomials: `f ≠ 0`, and for all but finitely many
 places `w`, if the norm of `w` is prime then `w` is split (`star w ≠ w`) and `f` is spherical
 at `w` with Hecke polynomial `P w` (`New.HasHeckePolyAt`). Splitting is part of the assertion. -/
 def IsEigenform (P : FinPlace E → ℂ[X]) : Prop :=
   f ≠ 0 ∧
   ∀ᶠ w : FinPlace E in Filter.cofinite, w.q.Prime → ∃ hw : star w ≠ w, HasHeckePolyAt f w hw (P w)
-
-/-- `f` is spherical off the finite set `S` of places with Hecke polynomials `P`: `f ≠ 0`, `f` is
-fixed by the integral points `stdLevel E n` that are trivial at the places of `S`
-(`Gf.trivialOn n S`), and `f` has Hecke polynomial `P w` (`New.HasHeckePolyAt`) at every split
-place `w` with `w ∉ S` and `star w ∉ S`. -/
-def IsSphericalOff (S : Finset (FinPlace E)) (f : Gf E n → M → ℂ) (P : FinPlace E → ℂ[X]) : Prop :=
-  f ≠ 0 ∧
-  (∀ k ∈ stdLevel E n ⊓ Gf.trivialOn n S, rightRegular ℂ (Gf E n) (M → ℂ) k f = f) ∧
-  ∀ (w : FinPlace E) (hw : star w ≠ w), w ∉ S → star w ∉ S → HasHeckePolyAt f w hw (P w)
 
 /-- `f` has the label `Ξ`, a function on `GL n (ResField w)` with `ResField w` the residue field at
 the split place `w`: the kernel of the reduction `reduceGL` from the integral matrices
@@ -98,17 +79,6 @@ def HasLabel (Ξ : GL n (ResField w) → ℂ) : Prop :=
   ∑ᶠ x : GL n (ResField w),
     star (Ξ x) •
       rightRegular ℂ (Gf E n) (M → ℂ) (ofSplitPlace hw (surjInv reduceGL_surjective x).val) f ≠ 0
-
-open scoped Classical in
-/-- The multiset {j − 1 − λ_j} if σ is in the CM type `Φ`, that is if σ equals `Φ v`, the embedding
-that `Φ` picks at the place v of σ, else {λ_j + N − j}, 1 ≤ j ≤ N, with λ the highest weight of κ at
-the place v of σ: λ_j = `κ.2 v` + Σ_{j ≤ h < N} `κ.1 v h`. The index in the code is j − 1, and `u`
-is λ_j + N − j. -/
-def jumps {E : Type} [Field E] [CMType E] (κ : Weight E) (N : ℕ) (σ : E →+* ℂ) : Multiset ℤ :=
-  (Multiset.range N).map fun j ↦
-    let u : ℤ :=
-      κ.2 (InfinitePlace.mk σ) + ∑ h ∈ Finset.Ioo j N, κ.1 (InfinitePlace.mk σ) h + (N - 1 - j)
-    (if σ = Φ (InfinitePlace.mk σ) then N - 1 - u else u)
 
 end New
 
@@ -126,18 +96,6 @@ section HeckePolyMonic
 open Polynomial Finset
 
 variable {E n : Type} {M : Type} [Field E] [New.CMType E] [Fintype n]
-
-/-- The coefficient of `X ^ j` in `heckePoly q N t` is
-`(-1) ^ (N - j) q ^ (N - j choose 2) t (N - j)` for `j ≤ N`, and `0` otherwise. -/
-@[simp]
-lemma New.coeff_heckePoly {R : Type} [CommRing R] (q N : ℕ) (t : ℕ → R) (j : ℕ) :
-    (heckePoly q N t).coeff j =
-      (if j ≤ N then (-1) ^ (N - j) * q ^ (N - j).choose 2 else 0 : ℤ) * t (N - j) := by
-  rw [heckePoly, finsetSum_coeff]
-  simp_rw [coeff_C_mul_X_pow]
-  push_cast
-  -- Only the term of index `N - j` can have degree `j`.
-  grind [sum_eq_single (N - j)]
 
 /-- Let `f ≠ 0` be a function on the finite adelic unitary group `Gf E n`, and let `P` be its Hecke
 polynomial at the split place `w` (`New.HasHeckePolyAt`). Then `P` is monic of degree
@@ -181,31 +139,6 @@ open Filter Topology
 namespace New
 
 variable (E : Type) [Field E] [EmbeddedNumberField E]
-
-/-- The filter 'most Frobenii' on `New.FrobeniusDatum E`. A set `X` of data `(w, A, s)` belongs to
-it if each nonempty open `V ⊆ Gal(Ω/E)` has a nonempty open part `O` such that, for almost all `w`,
-`X` contains every datum `(w, A, s)` with `s ∈ O`. -/
-def mostFrobenii : Filter (FrobeniusDatum E) where
-  sets :=
-    {X : Set (FrobeniusDatum E) |
-      ∀ V : Set Gal(Ω/E), IsOpen V → V.Nonempty → ∃ O ⊆ V,
-        IsOpen O ∧ O.Nonempty ∧
-        ∀ᶠ w : FinPlace E in cofinite,
-          ∀ (A : ClosurePlace) (s : Gal(Ω/E)) (hp : w.q.Prime) (hA : IsPlaceOver A w)
-            (hs : IsFrob A w.q s⁻¹),
-          s ∈ O →
-          ⟨w, A, s, hp, hA, hs⟩ ∈ X}
-  univ_sets V hV hV_ne := ⟨V, subset_rfl, hV, hV_ne, by simp⟩
-  sets_of_superset hX hXY V hV hV_ne := by
-    obtain ⟨O, hOV, hO, hO_ne, h_ev⟩ := hX V hV hV_ne
-    exact ⟨O, hOV, hO, hO_ne, h_ev.mono fun w hw A s hp hA hs hsO ↦ hXY (hw A s hp hA hs hsO)⟩
-  inter_sets hX hY V hV hV_ne := by
-    -- shrink `V` twice: to `O` for the first set, then to `O'` inside `O` for the second
-    obtain ⟨O, hOV, hO, hO_ne, hX_ev⟩ := hX V hV hV_ne
-    obtain ⟨O', hO'O, hO', hO'_ne, hY_ev⟩ := hY O hO hO_ne
-    refine ⟨O', hO'O.trans hOV, hO', hO'_ne, ?_⟩
-    filter_upwards [hX_ev, hY_ev] with w hwX hwY A s hp hA hs hsO'
-    exact ⟨hwX A s hp hA hs (hO'O hsO'), hwY A s hp hA hs hsO'⟩
 
 /-- The filter of most Frobenii tending to `g`: `New.mostFrobenii` on data `(w, A, s)`, refined by
 the condition that `s` lies near `g`. -/

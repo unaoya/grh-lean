@@ -456,18 +456,65 @@ lemma eventually_fiberPairing_eq {F : PlaceData ι T (m + 1)} (Z : F.Intermediat
     rw [← mul_assoc, hq σ_mem _ hkl]
   simp only [hp_eq, hq_eq]
 
-/-- At a large lattice datum `F`, the fiber pairing agrees on the last vector quadric with a
-function `Φ` of compact support that is invariant under small translations and under
-`besselH ⊓ F.congruenceSubgroup`, the fixer of the hyperbolic pairs and the last frame vector in the
-congruence subgroup. -/
-lemma exists_step_function_eqOn_fiberPairing {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+/-- A scale is valid when one translated integral box preserves a pairing value on the quadric. -/
+def FiberPairingStepScale {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) (u : Aˣ) : Prop :=
+  ∀ x ∈ lastVectorQuadric T, ∀ y ∈ orbitPoint 𝔰.top '' fiberPairingSupport Z p ∩ lastVectorQuadric T,
+    u⁻¹ • (x - y) ∈ intVectors P.integers 𝔰.BesselIndex →
+      fiberPairing Z p q x = fiberPairing Z p q y
+
+/-- Scalar multipliers whose integral boxes preserve the fiber pairing.
+Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_fiberPairingStepScale`. -/
+def fiberPairingMultipliers {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) : Set A :=
+  {b | ∀ z ∈ (orbitPoint 𝔰.top '' fiberPairingSupport Z p) ×ˢ intVectors P.integers 𝔰.BesselIndex,
+    z.1 ∈ lastVectorQuadric T → z.1 + b • z.2 ∈ lastVectorQuadric T →
+      fiberPairing Z p q (z.1 + b • z.2) = fiberPairing Z p q z.1}
+
+lemma fiberPairingMultipliers_mem_nhds {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] [IsOpenUnits A] :
-    ∃ Φ : (𝔰.BesselIndex → A) → ℂ,
-      HasCompactSupport Φ ∧
-      (∀ᶠ v : 𝔰.BesselIndex → A in nhds 0, ∀ x : 𝔰.BesselIndex → A, Φ (x + v) = Φ x) ∧
-      (∀ k ∈ besselH ⊓ F.congruenceSubgroup, ∀ x : 𝔰.BesselIndex → A,
-        Φ ((k : GL 𝔰.BesselIndex A).val *ᵥ x) = Φ x) ∧
-      ∀ e ∈ lastVectorQuadric T, Φ e = fiberPairing Z p q e := by
+    fiberPairingMultipliers Z p q ∈ nhds 0 := by
+  let C := fiberPairingSupport Z p
+  obtain ⟨hC, hC_floor, -⟩ := fiberPairingSupport_spec Z p q
+  have h_loc : ∀ e ∈ orbitPoint 𝔰.top '' C, ∀ᶠ x in nhds e, x ∈ lastVectorQuadric T →
+      fiberPairing Z p q x = fiberPairing Z p q e := by
+    rintro _ ⟨l, hl, rfl⟩
+    exact eventually_fiberPairing_eq Z p q (hC_floor hl)
+  have h_compact := hC.image (continuous_orbitPoint (b := 𝔰.top))
+  exact eventually_forall_apply_add_smul_eq h_compact
+    (P.isOpen_isCompact_volume_intVectors (ι := 𝔰.BesselIndex)).2.1 h_loc
+
+lemma fiberPairingStepScale_of_mem {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) {u : Aˣ} (hu : (u : A) ∈ fiberPairingMultipliers Z p q) :
+    FiberPairingStepScale Z p q u := by
+  intro x hx y hy hxy
+  have he : y + (u : A) • (u⁻¹ • (x - y)) = x := by simp [← Units.smul_def]
+  have h_val := hu (y, u⁻¹ • (x - y)) ⟨hy.1, hxy⟩ hy.2
+  rw [he] at h_val
+  exact h_val hx
+
+lemma exists_fiberPairingStepScale {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] [IsOpenUnits A] :
+    ∃ u : Aˣ, FiberPairingStepScale Z p q u := by
+  obtain ⟨_, ⟨u, rfl⟩, hu⟩ : ∃ b : A, IsUnit b ∧ b ∈ fiberPairingMultipliers Z p q :=
+    (dense_of_ae P.ae_isUnit).inter_nhds_nonempty (fiberPairingMultipliers_mem_nhds Z p q)
+  exact ⟨u, fiberPairingStepScale_of_mem Z p q hu⟩
+
+/-- Extend the fiber pairing at a supplied scale.
+Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_step_function_eqOn_fiberPairing`. -/
+noncomputable def fiberPairingStep {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) (u : Aˣ) (x : 𝔰.BesselIndex → A) : ℂ :=
+  stepFunctionExtension (fiberPairing Z p q) u x
+
+lemma fiberPairingStep_spec {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] {u : Aˣ}
+    (hu : FiberPairingStepScale Z p q u) :
+    let Φ := fiberPairingStep Z p q u
+    HasCompactSupport Φ ∧
+    (∀ᶠ v : 𝔰.BesselIndex → A in nhds 0, ∀ x : 𝔰.BesselIndex → A, Φ (x + v) = Φ x) ∧
+    (∀ k ∈ besselH ⊓ F.congruenceSubgroup, ∀ x : 𝔰.BesselIndex → A,
+      Φ ((k : GL 𝔰.BesselIndex A).val *ᵥ x) = Φ x) ∧
+    ∀ e ∈ lastVectorQuadric T, Φ e = fiberPairing Z p q e := by
   let C := fiberPairingSupport Z p
   obtain ⟨hC, hC_floor, h_supp⟩ :
       IsCompact C ∧ C ⊆ T.floorGroup 𝔰.ϱ ∧
@@ -480,21 +527,29 @@ lemma exists_step_function_eqOn_fiberPairing {F : PlaceData ι T (m + 1)} (Z : F
         IsIntMatrix P.integers (F.levelUnit⁻¹ • ((k : GL 𝔰.BesselIndex A).val - 1)) :=
       Subgroup.mem_inf.1 hk
     exact h_int
-  have h_loc : ∀ e ∈ orbitPoint 𝔰.top '' C, ∀ᶠ x in nhds e, x ∈ lastVectorQuadric T →
-      fiberPairing Z p q x = fiberPairing Z p q e := by
-    rintro _ ⟨l, hl, rfl⟩
-    exact eventually_fiberPairing_eq Z p q (hC_floor hl)
   have h_compact := hC.image (continuous_orbitPoint (b := 𝔰.top))
-  obtain ⟨u, hu⟩ := exists_unit_forall_apply_eq_of_inv_smul_sub_mem h_compact
-    (P.isOpen_isCompact_volume_intVectors (ι := 𝔰.BesselIndex)).2.1 h_loc
-  refine ⟨stepFunctionExtension (fiberPairing Z p q) u,
-    stepFunctionExtension_spec h_integral h_compact ?_ ?_ hu⟩
+  refine stepFunctionExtension_spec h_integral h_compact ?_ ?_ hu
   · intro x hx
     obtain ⟨l, hl, rfl⟩ : ∃ l ∈ C, orbitPoint 𝔰.top l = x := h_supp x hx
     exact ⟨mem_image_of_mem _ hl, orbitPoint_mem_lastVectorQuadric (hC_floor hl)⟩
   · intro k hk x hx
     obtain ⟨l, hl, rfl⟩ : ∃ l ∈ C, orbitPoint 𝔰.top l = x := h_supp x hx
     exact fiberPairing_mulVec Z p q hk (hC_floor hl)
+
+/-- At a large lattice datum `F`, the fiber pairing agrees on the last vector quadric with a
+function `Φ` of compact support that is invariant under small translations and under
+`besselH ⊓ F.congruenceSubgroup`, the fixer of the hyperbolic pairs and the last frame vector in the
+congruence subgroup. -/
+lemma exists_step_function_eqOn_fiberPairing {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+    (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] [IsOpenUnits A] :
+    ∃ Φ : (𝔰.BesselIndex → A) → ℂ,
+      HasCompactSupport Φ ∧
+      (∀ᶠ v : 𝔰.BesselIndex → A in nhds 0, ∀ x : 𝔰.BesselIndex → A, Φ (x + v) = Φ x) ∧
+      (∀ k ∈ besselH ⊓ F.congruenceSubgroup, ∀ x : 𝔰.BesselIndex → A,
+        Φ ((k : GL 𝔰.BesselIndex A).val *ᵥ x) = Φ x) ∧
+      ∀ e ∈ lastVectorQuadric T, Φ e = fiberPairing Z p q e := by
+  obtain ⟨u, hu⟩ := exists_fiberPairingStepScale Z p q
+  exact ⟨fiberPairingStep Z p q u, fiberPairingStep_spec Z p q hu⟩
 
 /-- At a large lattice datum `F`, the form `F.floorForm 𝔰.ϱ` with the weight `ψ (ξ θ)` on the last
 diagonal entry `θ` of the frame Gram matrix is the integral, over the points `e` of the last vector

@@ -17,7 +17,7 @@ theta kernel on `U(S) × U(T)`.
 
 ## Main definitions and results
 
-* `New.pairTheta_decay_of_onto`: rapid decay of the theta kernel on U(T) when Ψ is supported on
+* `New.pairThetaTargetDecay_spec`: rapid decay of the theta kernel on U(T) when Ψ is supported on
   surjective maps.
 * `New.pairTheta_decay_of_injective`: rapid decay of the theta kernel on U(S) when Ψ is supported on
   injective maps.
@@ -245,6 +245,14 @@ lemma IsShortPair.invariant_span {ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ} {Ψ : (n' 
 
 end ShortPair
 
+/-- The mean-subtraction bound for the datum after the Schrödinger operator.
+Rewritten from `New.exists_norm_schrodingerOp_le_of_isShortPair`. -/
+noncomputable def schrodingerShortPairBound {S : Space E n s} {T : Space E n' s'}
+    {P : Set (FinPlace E)}
+    {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
+    (hf₀ : f₀ ∈ finitePart (S.hom T)) (l : ℕ) (p q : Type) [Fintype p] [Fintype q] : ℝ :=
+  (S.hom T).heisenbergSubspaceMeanBound (schrodingerOp_mem_finitePart P Ψ hf₀) l (p × q)
+
 /-- Let `E` be a CM field with Weil data, `a`, `b` automorphic characters, `Ψ` Schwartz–Bruhat above
 a set `P` of finite places disjoint from its conjugate, `f₀` in the finite part of the data space of
 Hom(S, T), and `l` a natural number. There is `C ≥ 0`, independent of `g`, `h`, `ℓ`, `d`, `c`, `x`,
@@ -252,12 +260,14 @@ Hom(S, T), and `l` a natural number. There is `C ≥ 0`, independent of `g`, `h`
 conditions of the decay estimate at `(g, h)` on rational matrices `d` for `T` and `c` for `S`, the
 functional `ℓ`, `Ψ` and reals `x`, `y`, `t`), every Fock-space vector `v` with finite moment
 `fockMoment l v` satisfies `‖ℓ (ω (g, h) (v ⊗ Ψ⊗ f₀))‖ ≤ C ‖ℓ ∘ ω (g, h)‖ |t| ^ l ‖v‖_l`, where
-`ω = pairWeil S T a b`, `Ψ⊗` is `schrodingerOp` and `v ⊗ ·` is `integrated`. -/
-lemma exists_norm_schrodingerOp_le_of_isShortPair {S : Space E n s} {T : Space E n' s'}
+`ω = pairWeil S T a b`, `Ψ⊗` is `schrodingerOp` and `v ⊗ ·` is `integrated`.
+Rewritten from `New.exists_norm_schrodingerOp_le_of_isShortPair`. -/
+lemma schrodingerShortPairBound_spec {S : Space E n s} {T : Space E n' s'}
     (a b : AutChar E) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P)
     (Ψ : (n' × n → 𝔸f E) → ℂ) [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
     (hf₀ : f₀ ∈ finitePart (S.hom T)) (l : ℕ) (p q : Type) [Fintype p] [Fintype q] :
-    ∃ C : ℝ, 0 ≤ C ∧
+    let C := schrodingerShortPairBound (P := P) (Ψ := Ψ) hf₀ l p q
+    0 ≤ C ∧
       ∀ (g : G E s) (h : G E s') (ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ) (d : Matrix n' p E) (c : Matrix n q E)
         (x y t : ℝ),
       IsShortPair g h ℓ Ψ d c x y t →
@@ -268,9 +278,9 @@ lemma exists_norm_schrodingerOp_le_of_isShortPair {S : Space E n s} {T : Space E
   -- The maps `dᵢ ⟨cⱼ, ·⟩` are short vectors of Hom(S, T) with isotropic span `Z`, and the mean over
   -- `Z` vanishes at `ω (g, h) (v ⊗ Ψ ⊗ f₀)`, by the support condition or by assumption.
   have h_fin := schrodingerOp_mem_finitePart P Ψ hf₀
-  let C := (S.hom T).heisenbergSubspaceMeanBound h_fin l (p × q)
+  intro C
   obtain ⟨hC, h_short⟩ := (S.hom T).heisenbergSubspaceMeanBound_spec h_fin l (p × q)
-  refine ⟨C, hC, fun g h ℓ d c x y t h_pair v hv ↦ ?_⟩
+  refine ⟨hC, fun g h ℓ d c x y t h_pair v hv ↦ ?_⟩
   let k : G E (homSigns s s') := onHom (g, h)
   let Z : Submodule E (n' × n → E) := Submodule.span E (Set.range (S.rankOneMaps d c).col)
   let Λ : 𝒮 (S.hom T) →L[ℂ] ℂ := pairChar a b (g, h) • ℓ
@@ -305,6 +315,18 @@ lemma exists_norm_schrodingerOp_le_of_isShortPair {S : Space E n s} {T : Space E
     h_short k |t| _ Z Λ Λ₀ (abs_nonneg t) h_ball rfl h_iso h_inv h_mean v hv
   rwa [_root_.sub_apply, h_zero, sub_zero, ← ContinuousLinearMap.comp_apply, ← hΛ] at h_bound
 
+/-- The decay bound from the short-pair constant, the norm of the integrated datum and the
+growth and height constants.
+Rewritten from `New.exists_norm_pairWeil_schrodingerOp_mul_pow_le`. -/
+noncomputable def pairWeilSchrodingerDecayBound {S : Space E n s} {T : Space E n' s'}
+    {P : Set (FinPlace E)}
+    {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
+    (hf₀ : f₀ ∈ finitePart (S.hom T)) (N A : ℕ) (Y Z : ℝ)
+    (p q : Type) [Fintype p] [Fintype q] : ℝ :=
+  (schrodingerShortPairBound (P := P) (Ψ := Ψ) hf₀ (N + A) p q * |Z| ^ (N + A) +
+      ‖(integrated (S.hom T)).flip (schrodingerOp (S.hom T) P Ψ f₀)‖) *
+    |Y| * 2 ^ (N + A)
+
 /-- Decay estimate. Let `Ψ` be Schwartz–Bruhat above a set `P` of finite places disjoint from its
 conjugate, and let `f₀` lie in the finite part of 𝒮(Hom(S,T)), the span of the finite Heisenberg
 translates of the vacuum. Then there is C, independent of `v`, `g`, `h`, `ℓ`, `ρ`, `H`, with the
@@ -312,12 +334,14 @@ following property: if ρ ≥ 1, H > 0, the moment
 ‖v‖_{N+A} = `fockMoment (N + A) v` = ∫(1+‖y‖)^{N+A}|v(y)| dy is finite, L = ℓ ∘ ω(g, h)
 (ω = `pairWeil S T a b`) satisfies ‖L f‖ ≤ Y ‖f‖ (ρH)^A for all f, and for H > 2 there are rational
 matrices d (n' × p), c (n × q) and reals x, y with `IsShortPair g h ℓ Ψ d c x y (Z ρ (2 / H))`, then
-‖L(v ⊗ Ψ ⊗ f₀)‖ H^N ≤ C ‖v‖_{N+A} ρ^{N+2A}, where v ⊗ Ψ ⊗ f₀ = ∫ v(y) ϱ(y)(Ψ⊗ f₀) dy. -/
-lemma exists_norm_pairWeil_schrodingerOp_mul_pow_le {S : Space E n s} {T : Space E n' s'}
+‖L(v ⊗ Ψ ⊗ f₀)‖ H^N ≤ C ‖v‖_{N+A} ρ^{N+2A}, where v ⊗ Ψ ⊗ f₀ = ∫ v(y) ϱ(y)(Ψ⊗ f₀) dy.
+Rewritten from `New.exists_norm_pairWeil_schrodingerOp_mul_pow_le`. -/
+lemma pairWeilSchrodingerDecayBound_spec {S : Space E n s} {T : Space E n' s'}
     (a b : AutChar E) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P) {Ψ : (n' × n → 𝔸f E) → ℂ}
     [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)} (hf₀ : f₀ ∈ finitePart (S.hom T)) (N A : ℕ)
     (Y Z : ℝ) :
-    ∃ C : ℝ, ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (h : G E s')
+    let C := pairWeilSchrodingerDecayBound (P := P) (Ψ := Ψ) hf₀ N A Y Z p q
+    ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (h : G E s')
         (ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ) (ρ H : ℝ),
       fockMoment (N + A) v ≠ ⊤ → 1 ≤ ρ → 0 < H →
       (∀ f : 𝒮 (S.hom T), ‖ℓ (pairWeil S T a b (g, h) f)‖ ≤ Y * ‖f‖ * (ρ * H) ^ A) →
@@ -327,12 +351,14 @@ lemma exists_norm_pairWeil_schrodingerOp_mul_pow_le {S : Space E n s} {T : Space
         H ^ N ≤ C * (fockMoment (N + A) v).toReal * ρ ^ (N + 2 * A) := by
   -- For `H > 2` the short pair gains the factor `|Z ρ (2 / H)| ^ (N + A)` over the norm of `L`. For
   -- `H ≤ 2` the norm of `L` suffices.
-  obtain ⟨C, hC, h_pair⟩ := exists_norm_schrodingerOp_le_of_isShortPair a b hP Ψ hf₀ (N + A) p q
+  intro bound
+  let C := schrodingerShortPairBound (P := P) (Ψ := Ψ) hf₀ (N + A) p q
+  obtain ⟨hC, h_pair⟩ := schrodingerShortPairBound_spec a b hP Ψ hf₀ (N + A) p q
   -- `J v = v ⊗ Ψ ⊗ f₀`.
   let J : fockSpace (realSigns E (homSigns s s')) →L[ℂ] 𝒮 (S.hom T) :=
     (integrated (S.hom T)).flip (schrodingerOp (S.hom T) P Ψ f₀)
   let C' : ℝ := C * |Z| ^ (N + A) + ‖J‖
-  refine ⟨C' * |Y| * 2 ^ (N + A), fun v g h ℓ ρ H hv hρ hH h_growth h_short ↦ ?_⟩
+  intro v g h ℓ ρ H hv hρ hH h_growth h_short
   let L : 𝒮 (S.hom T) →L[ℂ] ℂ := ℓ ∘L pairWeil S T a b (g, h)
   let m : ℝ := (fockMoment (N + A) v).toReal
   have hm : 0 ≤ m := toReal_nonneg
@@ -367,28 +393,57 @@ lemma exists_norm_pairWeil_schrodingerOp_mul_pow_le {S : Space E n s} {T : Space
     _ = C' * |Y| * 2 ^ (N + A) * m * ρ ^ (N + 2 * A) := by
       simp [mul_pow, div_pow, pow_add, two_mul, field]
 
+/-- The height exponent in target decay at order `N`.
+Rewritten from `New.pairTheta_decay_of_onto`. -/
+noncomputable def pairThetaTargetDecayHeightExponent (S : Space E n s) (T : Space E n' s')
+    (a b : AutChar E) (N : ℕ) : ℕ :=
+  N + 2 * (pairThetaKer S T a b).growthExponent
+
+/-- The Fock moment needed in target decay at order `N`.
+Rewritten from `New.pairTheta_decay_of_onto`. -/
+noncomputable def pairThetaTargetDecayMoment (S : Space E n s) (T : Space E n' s')
+    (a b : AutChar E) (N : ℕ) : ℕ :=
+  N + (pairThetaKer S T a b).growthExponent
+
+/-- The target decay coefficient for the vacuum at the untreated places.
+Rewritten from `New.pairTheta_decay_of_onto`. -/
+noncomputable def pairThetaTargetDecayBound (S : Space E n s) (T : Space E n' s')
+    (a b : AutChar E) (P : Set (FinPlace E)) (Ψ : (n' × n → 𝔸f E) → ℂ)
+    [IsSchwartzBruhat P Ψ] (N : ℕ) : ℝ :=
+  pairWeilSchrodingerDecayBound (S := S) (T := T) (P := P) (Ψ := Ψ) vacElem_mem_finitePart N
+    (pairThetaKer S T a b).growthExponent (pairThetaKer S T a b).growthBound
+    (Space.differentShortBasisConst E n) Unit n
+
 /-- Data on surjective maps decay rapidly on the target group. Let `Ψ` be Schwartz–Bruhat above a
 set `P` of finite places disjoint from its conjugate. Suppose that every map `y` with `Ψ y ≠ 0` has
 a right inverse after the ring map `φ` to a nonzero ring (for evaluation at a place `w`: `y` is
 surjective at `w`). Then the theta kernel of `v ⊗ Ψ ⊗ vac` at `(g, k)`, times the `N`-th power of
 the height of `k`, is at most a constant times a moment of `v` (`fockMoment`) times a power of the
-height of `g`. -/
-lemma pairTheta_decay_of_onto (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
+height of `g`.
+Rewritten from `New.pairTheta_decay_of_onto`. -/
+lemma pairThetaTargetDecay_spec (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
     (φ : 𝔸f E →+* R) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P)
     {Ψ : (n' × n → 𝔸f E) → ℂ} (hΨ : IsSchwartzBruhat P Ψ)
     (h_onto : ∀ y : n' × n → 𝔸f E, Ψ y ≠ 0 → HasLeftInv ((vecToMatrix y).map φ)ᵀ) (N : ℕ) :
-    ∃ (B M : ℕ) (C : ℝ), ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (k : G E s'),
+    let B := pairThetaTargetDecayHeightExponent S T a b N
+    let M := pairThetaTargetDecayMoment S T a b N
+    let C := pairThetaTargetDecayBound S T a b P Ψ N
+    ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (k : G E s'),
       fockMoment M v ≠ ⊤ →
       ‖pairTheta S T a b (integrated (S.hom T) v (schrodingerOp (S.hom T) P Ψ (vacElem (S.hom T))))
           (g, k)‖ * T.height k ^ N ≤
         C * (fockMoment M v).toReal * S.height g ^ B := by
-  -- `exists_norm_pairWeil_schrodingerOp_mul_pow_le` for `ℓ = θ`, `ρ = height g`, `H = height k`,
+  -- `pairWeilSchrodingerDecayBound_spec` for `ℓ = θ`, `ρ = height g`, `H = height k`,
   -- with a short isotropic vector of `T` and a short basis of `S`.
-  obtain ⟨Y, A, h_growth⟩ : ∃ (Y : ℝ) (A : ℕ), ∀ (g : G E s) (k : G E s') (f : 𝒮 (S.hom T)),
+  let A := (pairThetaKer S T a b).growthExponent
+  let Y := (pairThetaKer S T a b).growthBound
+  have h_growth (g : G E s) (k : G E s') (f : 𝒮 (S.hom T)) :
       ‖θ (S.hom T) (pairWeil S T a b (g, k) f)‖ ≤ Y * ‖f‖ * (S.height g * T.height k) ^ A :=
-    (pairThetaKer S T a b).moderate_growth
-  obtain ⟨Z, h_basis⟩ : ∃ Z : ℕ, ∀ g : G E s, ∃ c : GL n E, ∀ j : n,
-      c.val.col j ∈ (S.move g).latticeBall (Z * S.height g) := S.exists_short_basis_matrix
+    (pairThetaKer S T a b).moderate_growth_spec g k f
+  let Z := Space.differentShortBasisConst E n
+  have h_basis (g : G E s) : ∃ c : GL n E, ∀ j : n,
+      c.val.col j ∈ (S.move g).latticeBall (Z * S.height g) :=
+    S.exists_differentShortBasis g
   have h_pair (g : G E s) (k : G E s') (hk : 2 < T.height k) :
       ∃ (d : Matrix n' Unit E) (c : Matrix n n E) (x y : ℝ),
         IsShortPair g k (θ (S.hom T)) Ψ d c x y (Z * S.height g * (2 / T.height k)) := by
@@ -409,11 +464,10 @@ lemma pairTheta_decay_of_onto (S : Space E n s) (T : Space E n' s') (a b : AutCh
         isotropic := .inl hd_iso
         invariant := by simp [← vecAtPoint_hom]
         ne_zero_or_mean_eq_zero := .inl h_ne }⟩
-  obtain ⟨C, h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (p := Unit) (q := n) (S := S)
-    (T := T)
+  have h_decay := pairWeilSchrodingerDecayBound_spec (p := Unit) (q := n) (S := S) (T := T)
     (Ψ := Ψ) a b hP vacElem_mem_finitePart N A Y Z
-  exact ⟨N + 2 * A, N + A, C, fun v g k hv ↦ h_decay v g k (θ (S.hom T)) (S.height g) (T.height k)
-    hv (one_le_height g) (height_pos k) (h_growth g k) (h_pair g k)⟩
+  exact fun v g k hv ↦ h_decay v g k (θ (S.hom T)) (S.height g) (T.height k)
+    hv (one_le_height g) (height_pos k) (h_growth g k) (h_pair g k)
 
 /-- Data on injective maps decay rapidly on the source group. Let `Ψ` be Schwartz–Bruhat above a
 set `P` of finite places disjoint from its conjugate. Suppose that every map `y` with `Ψ y ≠ 0` has
@@ -430,13 +484,17 @@ lemma pairTheta_decay_of_injective (S : Space E n s) (T : Space E n' s') (a b : 
       ‖pairTheta S T a b (integrated (S.hom T) v (schrodingerOp (S.hom T) P Ψ (vacElem (S.hom T))))
           (g, k)‖ * S.height g ^ N ≤
         C * (fockMoment M v).toReal * T.height k ^ B := by
-  -- `exists_norm_pairWeil_schrodingerOp_mul_pow_le` for `ℓ = θ`, `ρ = height k`, `H = height g`,
+  -- `pairWeilSchrodingerDecayBound_spec` for `ℓ = θ`, `ρ = height k`, `H = height g`,
   -- with a short basis of `T` and a short isotropic vector of `S`.
-  obtain ⟨Y, A, h_growth⟩ : ∃ (Y : ℝ) (A : ℕ), ∀ (k : G E s') (g : G E s) (f : 𝒮 (S.hom T)),
+  let A := (pairThetaKer S T a b).swap.growthExponent
+  let Y := (pairThetaKer S T a b).swap.growthBound
+  have h_growth (k : G E s') (g : G E s) (f : 𝒮 (S.hom T)) :
       ‖θ (S.hom T) (pairWeil S T a b (g, k) f)‖ ≤ Y * ‖f‖ * (T.height k * S.height g) ^ A :=
-    (pairThetaKer S T a b).swap.moderate_growth
-  obtain ⟨Z, h_basis⟩ : ∃ Z : ℕ, ∀ k : G E s', ∃ d : GL n' E, ∀ j : n',
-      d.val.col j ∈ (T.move k).latticeBall (Z * T.height k) := T.exists_short_basis_matrix
+    (pairThetaKer S T a b).swap.moderate_growth_spec k g f
+  let Z := Space.differentShortBasisConst E n'
+  have h_basis (k : G E s') : ∃ d : GL n' E, ∀ j : n',
+      d.val.col j ∈ (T.move k).latticeBall (Z * T.height k) :=
+    T.exists_differentShortBasis k
   have h_pair (g : G E s) (k : G E s') (hg : 2 < S.height g) :
       ∃ (d : Matrix n' n' E) (c : Matrix n Unit E) (x y : ℝ),
         IsShortPair g k (θ (S.hom T)) Ψ d c x y (Z * T.height k * (2 / S.height g)) := by
@@ -457,8 +515,9 @@ lemma pairTheta_decay_of_injective (S : Space E n s) (T : Space E n' s') (a b : 
         isotropic := .inr hc_iso
         invariant := by simp [← vecAtPoint_hom]
         ne_zero_or_mean_eq_zero := .inl h_ne }⟩
-  obtain ⟨C, h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (p := n') (q := Unit)
-    (S := S) (T := T)
+  let C := pairWeilSchrodingerDecayBound (S := S) (T := T) (P := P) (Ψ := Ψ)
+    vacElem_mem_finitePart N A Y Z n' Unit
+  have h_decay := pairWeilSchrodingerDecayBound_spec (p := n') (q := Unit) (S := S) (T := T)
     (Ψ := Ψ) a b hP vacElem_mem_finitePart N A Y Z
   exact ⟨N + 2 * A, N + A, C, fun v g k hv ↦ h_decay v g k (θ (S.hom T)) (T.height k) (S.height g)
     hv (one_le_height k) (height_pos g) (h_growth k g) (h_pair g k)⟩
@@ -565,6 +624,13 @@ lemma pairTheta_modDatum_decay (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueR
     𝔪.isConjDisjoint_places (𝔪.isSchwartzBruhat_liftFn (Ψ ∘ vecToMatrix)) h_inj M
   exact ⟨B, N, C, fun v h g hv ↦ h_decay v g h hv⟩
 
+/-- The target decay coefficient of a datum given modulo the ideal.
+Rewritten from `New.pairTheta_modDatum_decay_of_rightInv`. -/
+noncomputable def modDatumTargetDecayBound (a b : AutChar E)
+    (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (M : ℕ) : ℝ :=
+  letI := 𝔪.isSchwartzBruhat_liftFn (Ψ ∘ vecToMatrix)
+  pairThetaTargetDecayBound S T a b 𝔪.places (𝔪.liftFn (Ψ ∘ vecToMatrix)) M
+
 /-- Let `E` be a CM field with Weil data, `a`, `b` automorphic characters in `AutChar E`, and `Ψ` a
 function on `n' × n` matrices modulo `𝔪` supported on right invertible matrices (the transpose has a
 left inverse), with some place dividing `𝔪`. Let `K` be the theta kernel `pairTheta S T a b` of
@@ -572,23 +638,27 @@ left inverse), with some place dividing `𝔪`. Let `K` be the theta kernel `pai
 `Ψ` at the places dividing `𝔪`, and the vacuum at the other finite places. For each exponent `M`
 there are `B`, `N`, `C`, independent of `v`, `g`, `h`, such that for every `v` with finite moment
 `fockMoment N v` = ∫ (1 + ‖y‖)^N |v(y)| dy, we have
-`‖K (g, h)‖ T.height h ^ M ≤ C (fockMoment N v) S.height g ^ B`. -/
-lemma pairTheta_modDatum_decay_of_rightInv (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueRing → ℂ}
+`‖K (g, h)‖ T.height h ^ M ≤ C (fockMoment N v) S.height g ^ B`.
+Rewritten from `New.pairTheta_modDatum_decay_of_rightInv`. -/
+lemma modDatumTargetDecay_spec (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueRing → ℂ}
     (h_ne : Nonempty 𝔪.places) (hΨ : Ψ.support ⊆ {y : Matrix n' n 𝔪.ResidueRing | HasLeftInv yᵀ})
     (M : ℕ) :
-    ∃ (B N : ℕ) (C : ℝ), ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (h : G E s'),
+    let B := pairThetaTargetDecayHeightExponent S T a b M
+    let N := pairThetaTargetDecayMoment S T a b M
+    let C := modDatumTargetDecayBound S T a b Ψ M
+    ∀ (v : fockSpace (realSigns E (homSigns s s'))) (g : G E s) (h : G E s'),
       fockMoment N v ≠ ⊤ →
       ‖pairTheta S T a b (modDatum S T 𝔪 Ψ v) (g, h)‖ * T.height h ^ M ≤
         C * (fockMoment N v).toReal * S.height g ^ B := by
   -- At a place `w` of `𝔪`, the finite adelic maps in the support of the lift of `Ψ` are right
-  -- invertible, so `pairTheta_decay_of_onto` applies.
+  -- invertible, so `pairThetaTargetDecay_spec` applies.
   obtain ⟨w, hw⟩ := h_ne
   have h_onto (y : n' × n → 𝔸f E) (hy : 𝔪.liftFn (Ψ ∘ vecToMatrix) y ≠ 0) :
       HasLeftInv ((vecToMatrix y).map (evalAt w))ᵀ := by
     obtain ⟨-, L, -, hL⟩ := isPrimitiveMatrix_of_liftFn_ne_zero
       (of fun (j : n) (i : n') ↦ (i, j)) (fun _ hx ↦ hΨ hx) hw hy
     exact ⟨L, hL⟩
-  exact pairTheta_decay_of_onto S T a b (evalAt w) 𝔪.isConjDisjoint_places
+  exact pairThetaTargetDecay_spec S T a b (evalAt w) 𝔪.isConjDisjoint_places
     (𝔪.isSchwartzBruhat_liftFn (Ψ ∘ vecToMatrix)) h_onto M
 
 end ModularDataDecay

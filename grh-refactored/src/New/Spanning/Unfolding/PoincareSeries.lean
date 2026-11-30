@@ -446,13 +446,6 @@ private theorem mul_poincareSeries_eq_sum (y : New.G E ε → ℂ) :
       ∑ a : S.Classes × S.BesselCoord, φ a * (y g * ∑' γ : V.Γ, X.cutBessel a (γ * g)) := by
   simp only [poincareSeries, Finset.mul_sum, mul_left_comm]
 
-/-- For admissible filling data and a form y on V of any type e (a bounded automorphic function),
-the product of y with the Poincaré series of φ is integrable on Γ∖G. -/
-theorem integrable_mul_poincareSeries {e : GInf E ε → ℂ} {y : New.G E ε → ℂ} (hy : V.IsForm e y) :
-    Integrable (fun g : New.G E ε ↦ y g * X.poincareSeries φ g) V.Γ.quotMeasure := by
-  simp only [mul_poincareSeries_eq_sum]
-  exact integrable_finsetSum _ fun a _ ↦ (integrable_mul_tsum_cutBessel a hy).const_mul (φ a)
-
 /-- Unfolding, for admissible filling data and a form y on V of any type e (a bounded automorphic
 function): the integral over Γ∖G of y times the Poincaré series of φ is
 ∑_a φ_a ∫_G y·`X.cutBessel a`. -/
@@ -916,19 +909,6 @@ lemma finiteEquiv_inclXFin (X : S.Fits V l kw Y η fitScale fitChange) (a : Gf E
   -- `Y.inclXFin a` is by definition the finite component of `Y.inclX (1, a)`.
   X.finiteEquiv_inclX (1, a)
 
-/-- If `X` says that `V` with grading `Y` fits `S`, then for `a` in `Gf E 𝔰.κ` (finite adelic
-U(X₀)), `Y.inclXFin a` lies in `stdLevel`, the stabiliser of the standard lattice, if and only if
-`S.inclHFin a` lies in `S.latticeStabilizer`. -/
-lemma inclXFin_mem_stdLevel_iff (X : S.Fits V l kw Y η fitScale fitChange) (a : Gf E 𝔰.κ) :
-    Y.inclXFin a ∈ stdLevel E 𝔰.BesselIndex ↔ S.inclHFin a ∈ S.latticeStabilizer := by
-  rw [← X.finiteEquiv_mem_latticeStabilizer_iff, finiteEquiv_inclXFin]
-
-/-- A finite adelic point of U(X₀), embedded by the grading Y, lies in the principal level of V at
-the chosen places if and only if its image `S.inclHFin a` lies in the principal level of S. -/
-lemma inclXFin_mem_stdPrincipalLevel_iff (X : S.Fits V l kw Y η fitScale fitChange) (a : Gf E 𝔰.κ) :
-    Y.inclXFin a ∈ S.stdPrincipalLevel ↔ S.inclHFin a ∈ S.principalLevel := by
-  rw [X.mem_stdPrincipalLevel_iff, finiteEquiv_inclXFin]
-
 /-- At each infinite place v, the embedding `Y.inclX` of the adelic unitary group U(X₀) on κ,
 rescaled into `𝔰.G₁`, is the embedding `toBesselH` applied to the component at v. -/
 lemma adelicToInf_inclX (X : S.Fits V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
@@ -941,6 +921,57 @@ lemma adelicToInf_inclX (X : S.Fits V l kw Y η fitScale fitChange) (a : New.G E
   ext v (i | (i | i) | i) (j | (j | j) | j) <;>
     simp +contextual [adelicToInf_apply, coe_adelicEquiv_inclX, basisScale, toBesselH, h_fst,
       Matrix.one_apply, Nat.Prime.ne_zero, apply_ite Prod.fst, ite_apply]
+
+/-- The tensor product of the local changes of coordinates on the values of the Bessel functions.
+Rewritten from `New.Filling.Fits.exists_weylBesselEquiv`. -/
+noncomputable def weylBesselEquivOfLocalMatrices
+    (A : (v : NumberField.InfinitePlace E) →
+      Matrix (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) (S.besselSystem v).Index ℂ)
+    (A' : (v : NumberField.InfinitePlace E) →
+      Matrix (S.besselSystem v).Index (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) ℂ)
+    (hAA' : ∀ v, A v * A' v = 1) (hA'A : ∀ v, A' v * A v = 1) : (WeylIndex 𝔰.κ kw → ℂ) ≃ₗ[ℂ] (S.BesselCoord → ℂ) :=
+  let I (v : NumberField.InfinitePlace E) : Type := WeylIndex 𝔰.κ fun _ : Unit ↦ kw v
+  -- `e` reads a global index as a tuple of local indices.
+  let e : WeylIndex 𝔰.κ kw ≃ ∀ v, I v := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
+  let M : Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ := (kroneckerPi A).submatrix e id
+  toLinearEquivRight'OfInv (M := (kroneckerPi A').submatrix id e) (M' := M)
+    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hA'A])
+    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hAA'])
+
+/-- Equivariance of the tensor product under the local unitary actions. -/
+lemma weylBesselEquivOfLocalMatrices_spec
+    (A : (v : NumberField.InfinitePlace E) →
+      Matrix (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) (S.besselSystem v).Index ℂ)
+    (A' : (v : NumberField.InfinitePlace E) →
+      Matrix (S.besselSystem v).Index (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) ℂ)
+    (hAA' : ∀ v, A v * A' v = 1) (hA'A : ∀ v, A' v * A v = 1)
+    (hA : ∀ (v : NumberField.InfinitePlace E) (g : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)),
+      A v * ((S.besselSystem v).rep g).val =
+        (schur (fun _ ↦ kw v) fun _ : Unit ↦ (g : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * A v)
+    (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (x : WeylIndex 𝔰.κ kw → ℂ) :
+    let B := weylBesselEquivOfLocalMatrices A A' hAA' hA'A
+    B x ᵥ* kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
+      B (schur kw (fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ) *ᵥ x) := by
+  let I (v : NumberField.InfinitePlace E) : Type := WeylIndex 𝔰.κ fun _ : Unit ↦ kw v
+  -- `e` reads a global index as a tuple of local indices.
+  let e : WeylIndex 𝔰.κ kw ≃ ∀ v, I v := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
+  let M : Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ := (kroneckerPi A).submatrix e id
+  have h_schur (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
+      (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ =
+        (kroneckerPi fun v ↦
+          (schur (fun _ ↦ kw v) fun _ : Unit ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ).submatrix e e := by
+    ext i j
+    rw [transpose_apply, schur_apply_eq_prod .refl]
+    rfl
+  have h_law :
+      M * kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
+        (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * M := by
+    rw [h_schur, submatrix_mul_equiv, ← kroneckerPi_mul]
+    simp only [← hA, kroneckerPi_mul]
+    rfl
+  change x ᵥ* M ᵥ* kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
+    (schur kw (fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ) *ᵥ x) ᵥ* M
+  rw [vecMul_vecMul, h_law, ← vecMul_vecMul, vecMul_transpose]
 
 /-- If the graded hermitian space V fits the filling data S, there is a linear isomorphism A from
 functions on `WeylIndex 𝔰.κ kw` to functions on `S.BesselCoord` with this property. For every family
@@ -966,28 +997,8 @@ lemma exists_weylBesselEquiv (X : S.Fits V l kw Y η fitScale fitChange) :
             (schur (fun _ ↦ kw v) fun _ : Unit ↦ (g : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * A :=
     (X.isDiscreteSeriesBessel v).exists_conj_rep_eq_schur
   choose A A' hAA' hA'A hA using h_local
-  -- `e` reads a global index as a tuple of local indices.
-  let e : WeylIndex 𝔰.κ kw ≃ ∀ v, I v := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
-  let M : Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ := (kroneckerPi A).submatrix e id
-  have h_schur (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
-      (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ =
-        (kroneckerPi fun v ↦
-          (schur (fun _ ↦ kw v) fun _ : Unit ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ).submatrix e e := by
-    ext i j
-    rw [transpose_apply, schur_apply_eq_prod .refl]
-    rfl
-  have h_law (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
-      M * kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
-        (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * M := by
-    rw [h_schur, submatrix_mul_equiv, ← kroneckerPi_mul]
-    simp only [← hA, kroneckerPi_mul]
-    rfl
-  refine ⟨toLinearEquivRight'OfInv (M := (kroneckerPi A').submatrix id e) (M' := M)
-    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hA'A])
-    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hAA']), fun g x ↦ ?_⟩
-  change x ᵥ* M ᵥ* kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
-    (schur kw (fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ) *ᵥ x) ᵥ* M
-  rw [vecMul_vecMul, h_law, ← vecMul_vecMul, vecMul_transpose]
+  exact ⟨weylBesselEquivOfLocalMatrices A A' hAA' hA'A,
+    weylBesselEquivOfLocalMatrices_spec A A' hAA' hA'A hA⟩
 
 /-- A fixed change of coordinates as in `exists_weylBesselEquiv`, from the values of forms to the
 dual of the values of the Bessel function. -/

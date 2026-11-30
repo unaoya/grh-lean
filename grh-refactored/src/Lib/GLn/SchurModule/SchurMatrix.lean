@@ -1024,24 +1024,6 @@ lemma oneRowMonomialEquiv_spec {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq 
   rw [← h_bij.sum_comp (fun β : Monomials σ a ↦ f.coeff β • monomial (β : σ →₀ ℕ) 1)] at h_subst
   simpa [f, hφ, monomial_eq, reindex_equiv q, symPowMatrix, linSubst, rowSubst] using h_subst
 
-/-- One place (Φ = Unit) with a row type m of size |m| > 1, and column multiplicities k with
-k(1) = a and k(h) = 0 for 1 < h < |m|: the shape is one row of length a. `New.WeylIndexFamily`
-indexes the basis `nablaBasis` b, and S_k(z) (`New.schur`) is the matrix whose row i holds chosen
-coordinates of b_i(z y) in the family b_j(y)·det(y)^d. Let q : σ ≃ m be a bijection. Then there is a
-bijection φ from these basis indices to the exponents of degree a in σ (`New.Monomials`) such that,
-for all complex c and square z, c^a·S_k(z)_{ij} is the (φ j, φ i) entry of the a-th symmetric power
-`New.symPowMatrix` of c·zᵀ reindexed along q.
-
-HANDOFF: use `oneRowMonomialEquiv` and `oneRowMonomialEquiv_spec`. -/
-lemma exists_equiv_schur_one_row_eq_symPowMatrix {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
-    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
-    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
-    ∃ φ : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k) ≃ Monomials σ a,
-      ∀ (c : ℂ) (z : Matrix m m ℂ) (i j : WeylIndexFamily (fun _ : Unit ↦ m) fun _ : Unit ↦ k),
-        c ^ a * schur (fun () ↦ k) (fun _ ↦ z) i j =
-          symPowMatrix a (c • zᵀ.submatrix q q) (φ j) (φ i) :=
-  ⟨oneRowMonomialEquiv q h_card h_k_eq, oneRowMonomialEquiv_spec q h_card h_k_eq⟩
-
 end New
 
 /-! ## Continuity of Schur matrices -/

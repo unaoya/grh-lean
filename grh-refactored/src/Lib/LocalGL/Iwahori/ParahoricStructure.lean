@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Unitary.IntegralPermutationMatrices
 public import Lib.Adelic.Hecke.ClassSums
 public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.Adelic.Unitary.Defs
@@ -91,8 +92,6 @@ namespace New
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] (σ : Perm n) {O : Subring R}
 
 /-! ### Permutation matrices and residues -/
-
-lemma permGL_mem_intGL : permGL σ ∈ intGL n O := ⟨permGL σ, by aesop⟩
 
 lemma diagGL_mul_permGL (t : n → Rˣ) (σ : Perm n) :
     diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by

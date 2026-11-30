@@ -120,9 +120,9 @@ lemma exists_star_eq_neg_and_im_pos {E : Type} [Field E] [CMBase E]
   obtain ⟨μ, hμ, rfl⟩ : ∃ μ ∈ differentIdeal ℤ (𝓞 F), algebraMap (𝓞 F) F μ = μ₀ :=
     (coeIdeal_differentIdeal ℤ ℚ F (𝓞 F)).ge ((le_div_iff_mul_le (by simp [codiffF])).mpr
       (le_add_self.trans_eq h_sum) (mem_spanSingleton_self (nonZeroDivisors (𝓞 F)) μ₀))
-  -- By `exists_hasFundDomain_toAdele`, every point of `ℂ ^ f` (`f` the number of infinite places)
-  -- is moved by an integer into a ball of fixed radius `C`.
-  obtain ⟨C, -, -, D, hD, -, -, h_fund⟩ := exists_hasFundDomain_toAdele (E := E)
+  -- Each point at infinity is moved by an integer into the ball given by the Minkowski embedding.
+  let C := adelicDomainRadius (mixedEquiv (E := E))
+  obtain ⟨-, D, hD, -, -, h_fund⟩ := adelicDomain_toAdele_spec (E := E)
   obtain ⟨z, hz⟩ : ∃ z : 𝓞 E, ∀ v : InfinitePlace E,
       ‖Φ v (z : E) + (Φ v (a * γ / 2 / s : E) - ⟨0, C + 1⟩)‖ ≤ C := by
     obtain ⟨y, hy, -⟩ : ∃! y : E,

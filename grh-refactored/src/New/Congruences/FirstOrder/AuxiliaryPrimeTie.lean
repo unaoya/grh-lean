@@ -17,7 +17,7 @@ lifts.
 
 * `New.Patching.BaseLevel.exists_mul_traceElement_tameGenerator_eq_frob`: the first-order term `∂`
   at one place.
-* `New.Patching.BaseLevel.exists_deformed_norm_family`: the family `∏ (Nm j + α j ∂ j)`, with `Nm j`
+* `New.Patching.BaseLevel.exists_deformed_norm_family_of_higman`: the family `∏ (Nm j + α j ∂ j)`, with `Nm j`
   the sum over `GL_n` of the residue field of `Q.place j` and `α j` variables, kills the ideal of
   the tied relations and, up to powers of a Hecke operator `δ`, factors through the base level; both
   hold modulo `ℓ ^ ν / (2 n!)`.
@@ -250,15 +250,18 @@ coefficients of `𝒩 = ∑ 𝒩 S α_S` with `α_S = ∏_{j ∈ S} α j`, that 
 `Y ∅ = δ ^ #J`: one factor `δ` for each place. The first congruence is stated for the coefficient of
 `∏ α j`. As `𝔞` is an ideal, this covers all square-free monomials (multiply by `α_{Sᶜ}`), which are
 all that count where `α j ^ 2 = 0`.
-Rewritten using `normFamilyCoefficients`, `normFamilyFactor`, `map_pow_mul_family_eq_mul_norm`. -/
-theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+The full residue group uses the supplied Higman operator.
+Rewritten from `New.Patching.BaseLevel.exists_deformed_norm_family`. -/
+theorem exists_deformed_norm_family_of_higman (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
     (h_chain : ∀ (j : J) (x : D.Eigensystem Q.place), x.val ∈ D.Eigensystem ![] → δ'.val x ≠ 0 →
       HasRootChain (x.val.heckePolyAt (Q.place j)) ((H j).map (algebraMap EllAdicIntegers ℂ))
         (Q.place j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t)
     {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
-    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (Fintype.card n)!)) :
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (Fintype.card n)!))
+    {Ψ : D.integralEnd Q.place}
+    (hΨ : ∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c) :
     ∃ 𝒩 Y : Finset J → D.integralEnd Q.place,
       (∀ (s : D.heckeAlgebra Q.place) (S : Finset J), Commute (heckeAction s) (𝒩 S)) ∧
       𝒩 ∅ = ∑ g : (j : J) → GL (Fin (Fintype.card n)) (ResField (Q.place j)), D.residueRep Q g ∧
@@ -278,7 +281,6 @@ theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j
     (fun _ ↦ residueRep_mem_localOperators hQ) der_mem
   have hecke_comm (s : D.heckeAlgebra Q.place) (S : Finset J) : Commute (heckeAction s) (𝒩 S) :=
     comm _ (fun _ _ h ↦ localOperators.commute_heckeAction h s) S
-  obtain ⟨Ψ, hΨ⟩ := exists_higman_operator hQ (.id _) Function.injective_id
   let Y := normFamilyFactor c (card J) (heckeAction δ') Ψ 𝒩
   have factor (S : Finset J) := map_pow_mul_family_eq_mul_norm hΨ
     (commute_heckeAction_residueRep Q hQ δ') (hecke_comm δ') h_empty (fun j U hj ↦ ⟨_, h_last j U hj⟩) der_mul_sub_one S
@@ -312,18 +314,13 @@ section
 
 omit [Nonempty n] [V.IsStd] [WeilData E]
 
-/-- Assume that the auxiliary places `Q.place j` are off the level of the base data `D`. Then `c`
-times a form of base level `![]` is a norm: an integral operator `Ψ` has `Nm (Ψ y) = c y` for all
-such forms `y`, where `Nm` is the sum of the action `residueRep` of the finite group
-`∏ GL_n(𝔽_{w j})` and `c` is the common multiple of the stabiliser orders in `D`. -/
-lemma exists_norm_apply_eq_smul (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :
-    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →
-      ((∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g) * Ψ).val y =
-        c • y := by
-  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∑ g,
-    D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c :=
-    exists_higman_operator hQ (.id _) Function.injective_id
-  refine ⟨Ψ, fun y hy ↦ ?_⟩
+/-- The full residue group's Higman operator sends base-level forms to preimages under the norm.
+Rewritten from `New.Patching.BaseLevel.exists_norm_apply_eq_smul`. -/
+lemma norm_apply_eq_smul_spec {Ψ : D.integralEnd Q.place}
+    (hΨ : ∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c)
+    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![]) :
+    ((∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g) * Ψ).val y =
+      c • y := by
   have fixed (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) : (D.residueRep Q g).1 y = y :=
     mem_formsOfLevel_empty_iff_residueRep_fixed.1 hy g
   rw [← Equiv.sum_comp (.inv _) (D.residueRep Q)]
@@ -491,8 +488,11 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q
   obtain ⟨hσ, ker⟩ : IsReductionMod σ (ℓ ^ ν) (2 * (Fintype.card n)!) ∧ _ :=
     scalarReduction_spec modulus (isSMulRegular_integralEnd (D := D) Q (by positivity))
   -- The family `𝒩` kills `𝔞` under `σ`, with `δ ^ i 𝒩 S ≡ Y S Nm` and `Y ∅ = δ ^ i`.
+  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∑ g,
+    D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c :=
+    exists_higman_operator hQ (.id _) Function.injective_id
   obtain ⟨𝒩, Y, comm, -, tied, factor, Y_empty⟩ :=
-    exists_deformed_norm_family Q hQ hN ha ht (A * δ₀) h_chain hσ
+    exists_deformed_norm_family_of_higman Q hQ hN ha ht (A * δ₀) h_chain hσ hΨ
   rw [← map_nsmul] at factor Y_empty
   let G : D.integralEnd Q.place := ∑ S, 𝒩 Sᶜ * heckeAction (coef S)
   let G' : D.integralEnd Q.place := ∑ S, Y Sᶜ * ((∑ g, D.residueRep Q g) * heckeAction (δ * coef S))
@@ -520,13 +520,9 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q
       _ = σ (Y Sᶜ * ((∑ g, D.residueRep Q g) * heckeAction (δ * coef S))) := by
           rw [σ.map_mul, factor, ← σ.map_mul, mul_assoc]
   obtain ⟨W, hW⟩ := ker _ _ (congr_ideal.trans congr_factor)
-  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∀ z : D.formsOfLevel Q.place,
-    z.1 ∈ D.formsOfLevel ![] →
-      ((∑ g, D.residueRep Q g) * Ψ).1 z = c • z :=
-    exists_norm_apply_eq_smul Q hQ
   let u : D.formsOfLevel Q.place := Ψ.1 (d • l)
   have norm_u : (∑ g, D.residueRep Q g).1 u = d • c • l := by
-    rw [← integralEnd_mul_apply, map_nsmul, hΨ l hl]
+    rw [← integralEnd_mul_apply, map_nsmul, norm_apply_eq_smul_spec Q hΨ l hl]
   -- Only the term for `S = J` remains.
   have top : G'.1 u = n₁ ^ (i + 1) • d • c • (heckeAction (A ^ (i + 1) * coef univ)).1 y :=
     sum_mul_residueRep_apply_eq_smul Q hQ norm_u h_proj h_lift Y_empty h_low
@@ -684,8 +680,12 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
   -- Apply `smul_top_coeff_mem_ellIntegralForms` with `δ₀ = ∏ k, (liftValue k - β (sel k))`, `n₀`,
   -- where `β i` in the Hecke algebra has the values `δ i`, and with the indicator function `A` of
   -- the systems congruent to `π`.
-  obtain ⟨A, A_one, A_zero⟩ :=
-    exists_indicator_isCongruent hN h_int ((π : D.Eigensystem Q.place) : Isotypic V κ)
+  let A : D.heckeAlgebra Q.place :=
+    ⟨congruenceIndicator (N := N) π, congruenceIndicator_spec hN h_int π⟩
+  have A_one (x : D.Eigensystem Q.place) (hx : IsCongruent N x π) : A.val x = 1 := by
+    simp [A, congruenceIndicator, hx]
+  have A_zero (x : D.Eigensystem Q.place) (hx : ¬IsCongruent N x π) : A.val x = 0 := by
+    simp [A, congruenceIndicator, hx]
   -- Ribet's element `f`, read as a polynomial over the Hecke algebra.
   obtain ⟨β, f, hβ, hI, h_zero, h_low, h_top⟩ :=
     exists_heckeAlgebra_ribetElement Q hN δ 𝓧 π H h_ribet

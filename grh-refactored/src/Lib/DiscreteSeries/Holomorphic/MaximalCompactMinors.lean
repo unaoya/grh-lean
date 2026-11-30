@@ -51,18 +51,6 @@ theorem DiscreteSeries.mem_blockDiagAlg_iff_commute {x : Matrix n n ℂ} :
 theorem DiscreteSeries.diagonal_mem_blockDiagAlg (d : n → ℂ) : diagonal d ∈ blockDiagAlg ε :=
   mem_blockDiagAlg_iff_commute.mpr (commute_diagonal _ d)
 
-/-- With `J = signMatrix ε`, the diagonal matrix with entries `ε i`, the block diagonal part of `x`,
-that is the matrix of the entries `x i j` with `ε i = ε j`, is `(x + J * x * J) / 2`. -/
-theorem blockDiagPart_eq (x : Matrix n n ℂ) :
-    blockDiagPart ε x = (2⁻¹ : ℂ) • (x + signMatrix ε * x * signMatrix ε) := by
-  -- entrywise: `(1 + ε i * ε j) / 2` is `1` if `ε i = ε j` and `0` otherwise
-  ext i j
-  have h_entry : (signMatrix ε * x * signMatrix ε) i j = (ε i : ℤ) * (ε j : ℤ) * x i j := by
-    simp [signMatrix, mul_right_comm]
-  rw [Matrix.smul_apply, Matrix.add_apply, h_entry]
-  obtain hi | hi := Int.units_eq_one_or (ε i) <;> obtain hj | hj := Int.units_eq_one_or (ε j) <;>
-    simp [blockDiagPart, hi, hj, ← two_mul]
-
 /-- A matrix lies in `New.blockDiagAlg ε` exactly when its entry at `(i, j)` vanishes whenever
 `ε i ≠ ε j`. -/
 @[local simp]

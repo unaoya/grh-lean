@@ -1,6 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.SiegelWeil.Mass
 
 /-!
@@ -136,15 +137,6 @@ theorem principalIntegralIdeal_spec (c : Aˣ) (hc_mem : ↑c ∈ P.integers) :
       ← c.eq_mul_inv_iff_mul_eq, mul_comm]
   · rw [modulus_eq_inv_genIndex, inv_inv, ← h_index, ofReal_natCast]
 
-/-- For an integral unit of the ambient ring, there is an ideal with the inverse-modulus index.
-HANDOFF: use `principalIntegralIdeal` and `principalIntegralIdeal_spec`. -/
-theorem exists_ideal_cardQuot_eq (c : Aˣ) (hc_mem : ↑c ∈ P.integers) :
-    ∃ I : Ideal P.integers,
-      I.cardQuot ≠ 0 ∧
-      integers.subtype '' I = {x : A | c⁻¹.val * x ∈ integers} ∧
-      I.cardQuot = (P.modulus c)⁻¹ :=
-  ⟨principalIntegralIdeal c hc_mem, principalIntegralIdeal_spec c hc_mem⟩
-
 /-- For a self-adjoint unit `u`, the skew elements of `u⁻¹ O` have measure
 `modulus u ^ (-1 / 2)`. -/
 lemma skewMeasure_setOf_mul_mem (u : Aˣ) (h : star u.val = u) :
@@ -208,6 +200,7 @@ theorem modulus_det_eq_one {V : GL ι A} (hV : V ∈ intGL ι P.integers) : modu
 Rewritten from `exists_content`. -/
 def contentRow (V : GL ι A) (i : ι) : ι → A := V⁻¹.val i
 
+omit [StarRing A] P in
 /-- The inverse of the content scalar is the diagonal entry times the inverse of the supplied unit.
 Rewritten from `exists_content`. -/
 lemma contentScalar_mul_inv (u : Aˣ) {v c : A} (h : v * c = u.val) : c * (v * u⁻¹.val) = 1 := by
@@ -219,8 +212,11 @@ def contentScalarUnit (u : Aˣ) (v c : A) (h : v * c = u.val) : Aˣ :=
   Units.mkOfMulEqOne c (v * u⁻¹.val) (contentScalar_mul_inv u h)
 
 /-- Content: if some entry of `p` is a unit of `A`, there are a unit `t` of `A` and a row `r` over
-`integers` with `r ⬝ᵥ p = t` such that `c • p` is integral exactly when `t * c ∈ integers`. -/
-theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i)) :
+`integers` with `r ⬝ᵥ p = t` such that `c • p` is integral exactly when `t * c ∈ integers`.
+With supplied splitting operations, the Hermite computation determines the row.
+Rewritten from `New.Floors.IntegralPlace.exists_content`. -/
+theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i))
+    (ops : Option (ValuationPairOps P.integers) := none) :
     ∃ t : Aˣ, ∃ r ∈ intVectors integers ι,
       r ⬝ᵥ p = t ∧
       ∀ c : A, (∀ j : ι, c * p j ∈ integers) ↔ t * c ∈ integers := by
@@ -228,7 +224,9 @@ theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i)) :
   -- `i` of `V`, the scalar being the product of row `i` of `V⁻¹` with `p`.
   obtain ⟨V, (hV : V ∈ intGL ι P.integers), _, -,
       (h_column : replicateCol Unit p = V.val.submatrix id (Embedding.punit i) * _), rfl⟩ :=
-    P.isAdelic.isValuationPair.hermite (.punit i) (replicateCol Unit p)
+    match ops with
+    | some split => split.exists_hermite (.punit i) (replicateCol Unit p)
+    | none => P.isAdelic.isValuationPair.hermite (.punit i) (replicateCol Unit p)
   have h_col (j : ι) : p j = V.1 j i * V⁻¹.1 i ⬝ᵥ p := by
     simpa [mul_apply, dotProduct, Embedding.punit, -coe_units_inv] using congrFun₂ h_column j ()
   -- Supply the unit entry of the column, then take the content scalar and its explicit inverse.
@@ -271,7 +269,8 @@ over the w with βw integral is at most ζ_O(μ)·md(β)^(−d), where md is the
 integers, GL_ι(O) is `intGL ι integers` and ζ_O is `New.idealZeta integers`. -/
 theorem lintegral_contentIndex_pow_le {s μ : ℕ} (hμ : idealZeta P.integers μ ≤ 2) {n : Type*}
     {k d : ℕ} [Fintype n] (σ : n ⊕ κ ≃ ι) (i : κ) {V : GL ι A} (β : Aˣ) (hV : V ∈ intGL ι integers)
-    (hd : card n + k = d ∧ card κ = s + k ∧ μ ≤ k) :
+    (hd : card n + k = d ∧ card κ = s + k ∧ μ ≤ k)
+    (ops : Option (ValuationPairOps P.integers) := none) :
     ∫⁻ w : ι → A in {w : ι → A | ∀ j : ι, β.val * w j ∈ integers},
         contentIndex i (fun j : κ ↦ (V.valᴴ *ᵥ w) (σ (inr j))) ^ s ≤
       idealZeta P.integers μ * (P.modulus β)⁻¹ ^ d := by
@@ -290,7 +289,7 @@ theorem lintegral_contentIndex_pow_le {s μ : ℕ} (hμ : idealZeta P.integers �
     with w (hw_unit : IsUnit ((V.1ᴴ *ᵥ w) (σ (inr i)))) hw_int
   obtain ⟨t, -, -, -, (ht : ∀ c : A, (∀ j : κ, c * (V.1ᴴ *ᵥ w) (σ (inr j)) ∈ integers) ↔ t * c ∈
     integers)⟩ :=
-    exists_content (p := fun j ↦ (V.1ᴴ *ᵥ w) (σ (inr j))) hw_unit
+    exists_content (p := fun j ↦ (V.1ᴴ *ᵥ w) (σ (inr j))) hw_unit ops
   have hy_int (j : ι) : β.1 * (V.1ᴴ *ᵥ w) j ∈ P.integers := by
     simpa [mulVec_smul] using hV.isIntMatrix.conjTranspose.mulVec (v := β.1 • w) hw_int j
   have h_generator : (t * β).val ∈ P.integers := by simp [← ht, hy_int]

@@ -437,9 +437,14 @@ lemma zeroTerm_omega {a : Matrix p p (𝔸 E)} (hk : D.ActsOnFrame g a) (d : (�
   -- Write `g = radicalElement c b * levi (a, g₀)`. The Levi factor is `zeroTerm_omega_levi`; the
   -- scalar by which `radicalElement c b` acts on `zeroTerm` is trivial, because
   -- `radicalElement c b` is a commutator (`exists_levi_mul_radicalElement_eq`).
-  obtain ⟨c, b, a', g₀', rfl, rfl, hg₀⟩ := D.exists_eq_radicalElement_mul_levi hk
-  obtain rfl : a'.det = d := Units.ext h_det
-  obtain rfl : g₀' = g₀ := ext_adeleMatrix (hg₀.trans hi)
+  let a' := D.frameActionGL hk
+  let g₀' := D.frameLeviElement hk
+  let c := D.frameRadicalColumn g a
+  let b := D.frameRadicalCenter g a
+  have h_split : g = D.radicalElement c b * D.levi (a', g₀') :=
+    D.eq_frameRadical_mul_levi (a := a') hk
+  have h_a : a'.det = d := Units.ext h_det
+  have h_g : g₀' = g₀ := ext_adeleMatrix ((D.adeleMatrix_frameLeviElement hk).trans hi)
   have h_scalar (b₁ : Matrix p p (𝔸 E)) :
       ∃ z : ℂ, ∀ u : 𝒮 V, D.zeroTerm (V.ω (D.radicalElement c b₁) u) = z • D.zeroTerm u := by
     obtain ⟨h_frame, h_block⟩ : D.ActsOnFrame (D.radicalElement c b₁) 1 ∧
@@ -460,7 +465,7 @@ lemma zeroTerm_omega {a : Matrix p p (𝔸 E)} (hk : D.ActsOnFrame g a) (d : (�
       _ = D.zeroTerm (V.ω m u) := by
         simp [m, h_comm, hz, zeroTerm_omega_levi]
   -- `ω m` is onto, so `radicalElement c b` can be dropped in front of the Levi factor too.
-  rw [← zeroTerm_omega_levi]
+  rw [h_split, ← h_a, ← h_g, ← zeroTerm_omega_levi]
   simpa only [rep_apply_apply, mul_assoc, mul_inv_cancel_left] using
     h_unip (V.ω (m⁻¹ * D.levi (a', g₀')) f)
 

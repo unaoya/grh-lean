@@ -2,8 +2,8 @@ module
 
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Cohomology.Etale.RelativeChains
-public import Lib.Cohomology.LerayHirsch
-public import Lib.General.Algebra.CohomologyBaseChange
+public import Lib.Cohomology.Hodge.LerayHirsch
+public import Lib.PadicComparison.Descent.CohomologyBaseChange
 public import Lib.PadicComparison.HodgeTate.ExtCocycles
 
 /-!
@@ -1012,5 +1012,12 @@ open CategoryTheory ObjectProperty CommAlgCat
 abbrev testSpec (A T : Type) [CommRing A] [CommRing T] [Algebra A T] :
     (ObjectProperty.FullSubcategory fun (x : CommAlg A) ↦ IsTest x) ⥤ Type 1 :=
   (ObjectProperty.ι _ : TestOver A ⥤ CommAlg A) ⋙ reprBy (of A T)
+
+variable {A T : Type} [CommRing A] [CommRing T] [Algebra A T]
+
+/-- A point ψ of Spec T with values in a test A-algebra c, viewed as an A-algebra homomorphism
+T → c. -/
+abbrev testSpec.asAlgHom {c : ObjectProperty.FullSubcategory fun (x : CommAlg A) ↦ IsTest x}
+    (ψ : testSpec A T c) : T →ₐ[A] c.obj := ψ.down.hom
 
 end New.Variety

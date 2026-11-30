@@ -38,6 +38,45 @@ namespace New
 
 open Subgroup QZChar QuotientGroup Set Module Function IsScalarTower Algebra
 
+section ExtensionCharacter
+
+variable {K L : Type} [Field K] [EmbeddedNumberField K] [Field L] [EmbeddedNumberField L]
+  [Algebra K L] [IsScalarTower K L Ω]
+
+/-- The action on the tower fixes the image of the ground field.
+Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+lemma fixes_groundField_of_tower (g : Gal(Ω/K)) (x : K) :
+    g • algebraMap L Ω (algebraMap K L x) = algebraMap L Ω (algebraMap K L x) := by
+  simp [← algebraMap_apply]
+
+variable [IsGalois K L]
+
+/-- Pull back the supplied character of the finite extension along Galois restriction.
+Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+noncomputable def pullbackExtensionChar (ψ : QZChar Gal(L/K)) : QZChar Gal(Ω/K) :=
+  comap (galoisRestrict Gal(L/K) Gal(Ω/K) (algebraMap L Ω)
+    (fixes_groundField_of_tower (K := K) (L := L))) ψ
+
+/-- A faithful character of the finite extension pulls back to one with the indicated fixed field.
+Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+lemma pullbackExtensionChar_spec (ψ : QZChar Gal(L/K)) (hψ : ker ψ = ⊥) :
+    IsProGalois (ker (pullbackExtensionChar ψ)) L Ω := by
+  let φ := galoisRestrict Gal(L/K) Gal(Ω/K) (algebraMap L Ω)
+    (fixes_groundField_of_tower (K := K) (L := L))
+  have hφ := galoisRestrict_spec Gal(L/K) Gal(Ω/K) (algebraMap L Ω)
+    (fixes_groundField_of_tower (K := K) (L := L))
+  refine .of_fixingSubgroup_eq (K := K) ?_
+  -- `g` fixes `L` pointwise iff `φ g = 1` iff `ψ (φ g)` is trivial.
+  ext g
+  have h_fix_iff : g ∈ fixingSubgroup Gal(Ω/K) (Set.range (algebraMap L Ω)) ↔ φ g = 1 := by
+    simp only [mem_fixingSubgroup_iff, forall_mem_range, AlgEquiv.ext_iff, AlgEquiv.one_apply]
+    refine forall_congr' fun x ↦ ?_
+    rw [← hφ, (algebraMap L Ω).injective.eq_iff, AlgEquiv.smul_def]
+  rw [h_fix_iff, ← Subgroup.mem_bot, ← hψ]
+  rfl
+
+end ExtensionCharacter
+
 variable (Γ : Type)
   {K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]
   [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
@@ -111,23 +150,9 @@ variable {Γ} [IsScalarTower K L Ω] [hχ : IsProGalois (ker χ) L Ω] [IsGalois
 a continuous character χ : Gal(Ω/K) → ℚ/ℤ whose kernel acts on Ω as the Galois group of Ω/L. -/
 lemma exists_isProGalois_ker_of_isCyclic (h_cyc : IsCyclic Gal(L/K)) :
     ∃ χ : QZChar Gal(Ω/K), IsProGalois (ker χ) L Ω := by
-  -- Pull back a faithful character `ψ` of the cyclic group `Gal(L/K)` along restriction `φ`.
-  have h_fix (g : Gal(Ω/K)) (x : K) :
-      g • algebraMap L Ω (algebraMap K L x) = algebraMap L Ω (algebraMap K L x) := by
-    simp [← algebraMap_apply]
-  let φ := galoisRestrict Gal(L/K) Gal(Ω/K) (algebraMap L Ω) h_fix
-  have hφ := galoisRestrict_spec Gal(L/K) Gal(Ω/K) (algebraMap L Ω) h_fix
   obtain ⟨ψ, hψ⟩ : ∃ ψ : QZChar Gal(L/K), ker ψ = ⊥ :=
     exists_ker_eq_of_isCyclic ⟨⊥, by simp⟩ (quotientBot.isCyclic.mpr h_cyc)
-  refine ⟨comap φ ψ, .of_fixingSubgroup_eq (K := K) ?_⟩
-  -- `g` fixes `L` pointwise iff `φ g = 1` iff `ψ (φ g)` is trivial.
-  ext g
-  have h_fix_iff : g ∈ fixingSubgroup Gal(Ω/K) (Set.range (algebraMap L Ω)) ↔ φ g = 1 := by
-    simp only [mem_fixingSubgroup_iff, forall_mem_range, AlgEquiv.ext_iff, AlgEquiv.one_apply]
-    refine forall_congr' fun x ↦ ?_
-    rw [← hφ, (algebraMap L Ω).injective.eq_iff, AlgEquiv.smul_def]
-  rw [h_fix_iff, ← Subgroup.mem_bot, ← hψ]
-  rfl
+  exact ⟨pullbackExtensionChar ψ, pullbackExtensionChar_spec ψ hψ⟩
 
 omit [EmbeddedNumberField K] [EmbeddedNumberField L] in
 variable [NumberField K] [NumberField L] in

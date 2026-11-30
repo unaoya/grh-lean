@@ -1,6 +1,7 @@
 module
 
-public import Lib.GaloisRep.BaseChange.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Groups.TwistedNorm
 
 /-!
 # Minors, polynomials of matrices and twisted norms

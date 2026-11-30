@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cyclotomic.OddSha
+public import Lib.Cyclotomic.Kolyvagin.OddSha
 public import Lib.GaloisRep.TaylorWiles
 public import New.Congruences.FirstOrder.KummerMaps
 

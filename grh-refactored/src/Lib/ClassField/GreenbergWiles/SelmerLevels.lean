@@ -70,6 +70,19 @@ def IsTameGeneratorFor (A : ClosurePlace) (γ : G) : Prop :=
     m • y = ↑(DiscreteUnits.ofBase G Ω (Additive.ofMul π)) ∧
     unitsRep γ y - y = (rootPowHom Ω m).1 1
 
+/-- Rotate a supplied root by the fixed primitive root of unity.
+Rewritten from `New.exists_isTameGeneratorFor`. -/
+noncomputable def tameRotatedRoot (m : ℕ) [NeZero m] (y : DiscreteUnits Ω) : DiscreteUnits Ω :=
+  (rootPowHom Ω m).val 1 + y
+
+/-- An inertia element realizing this rotation is a tame generator.
+Rewritten from `New.exists_isTameGeneratorFor`. -/
+lemma IsTameGeneratorFor.of_rotatedRoot {γ : G} (hγ : γ ∈ inertiaGroup G B)
+    {π : Kˣ} {y : DiscreteUnits Ω} (hπ : IsUniformiser B π.val)
+    (hy : m • y = ↑(DiscreteUnits.ofBase G Ω (Additive.ofMul π)))
+    (hγy : unitsRep γ y = tameRotatedRoot m y) : IsTameGeneratorFor m B γ :=
+  ⟨hγ, π, y, hπ, hy, by rw [hγy, tameRotatedRoot, add_sub_cancel_right]⟩
+
 variable (G) in
 /-- Let the profinite group `G` act on `Ω` as the Galois group of `Ω/K`, and let the valuation
 subring `B` of `Ω` lie over the prime `v` of `K`. Then, for every `m ≠ 0`, some `γ ∈ G` is a tame
@@ -80,17 +93,16 @@ lemma exists_isTameGeneratorFor (h : IsPlaceOver B v) : ∃ γ : G, IsTameGenera
   -- Take a uniformiser `π` of `K` that stays one in the decomposition field, and `y ^ m = π`.
   obtain ⟨π, hπ, hπ_local⟩ := h.exists_uniformiser G
   obtain ⟨y, hy⟩ := (DiscreteUnits.ofBase G Ω (.ofMul π)).val.exists_nsmul (n := m) out
-  let ζ : DiscreteUnits Ω := (rootPowHom Ω m).val 1
   have hy_pow : (y.toMul : Ω) ^ m = algebraMap K Ω π := congrArg (·.toMul.val) hy
   -- With `ζ` the fixed `m`-th root of unity, `ζ * y` is another `m`-th root of `π`, and inertia
   -- is transitive on these roots.
-  have same_pow : ((ζ + y).toMul : Ω) ^ m = (y.toMul : Ω) ^ m :=
-    mod_cast by simp [ζ, mul_pow, (isPrimitiveRoot_rootPowHom_one ..).pow_eq_one]
+  have same_pow : ((tameRotatedRoot m y).toMul : Ω) ^ m = (y.toMul : Ω) ^ m :=
+    mod_cast by simp [tameRotatedRoot, mul_pow, (isPrimitiveRoot_rootPowHom_one ..).pow_eq_one]
   obtain ⟨h_galois, -, -⟩ := h.isLocalGalois_and_residueCard_eq_and_isUniformiser G
   -- so some `γ` in inertia carries `y` to `ζ * y`
   obtain ⟨γ, hγ, hγy⟩ := h_galois.exists_inertia_smul_eq_of_pow_eq hπ_local (pos m) hy_pow same_pow
-  have h_act : unitsRep (γ : G) y = ζ + y := Additive.toMul.injective (Units.ext hγy)
-  exact ⟨γ, hγ, π, y, h.isUniformiser_iff.2 hπ, hy, by rw [h_act, add_sub_cancel_right]⟩
+  exact ⟨(γ : G), IsTameGeneratorFor.of_rotatedRoot (G := G) m hγ (h.isUniformiser_iff.2 hπ) hy
+    (Additive.toMul.injective (Units.ext hγy))⟩
 
 /-- The places of Ω above N and infinity: valuation subrings in which N has valuation below 1,
 together with the infinite places. -/

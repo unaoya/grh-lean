@@ -374,8 +374,9 @@ private lemma toAlgForm_formLift_ne_zero {κ κ' : InfinitePlace E → ℕ → �
   intro h_zero
   have hy_level : HasLevel y J := fun k hk ↦ by
     simp [← ofAlgForm_toAlgForm hl, algFormCoeff, hJ hk _]
-  obtain ⟨A, -, h_rallis⟩ := rallis_inner_product_cosetTerm h_edge h_rank
-  have hy : y = 0 := (h_rallis 1 b h_sharp y hy_level).1
+  have h_rallis := rallis_inner_product_cosetTerm_spec (S := stdSpace E n)
+    (T := stdSpace E (Fin (card n + s))) h_edge h_rank
+  have hy : y = 0 := (h_rallis.2 1 b h_sharp y hy_level).1
     ((toAlgForm _ hl').map_eq_zero_iff.mp (Submodule.coe_eq_zero.mp h_zero))
   simp [hy] at hy_ne
 

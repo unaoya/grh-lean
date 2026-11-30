@@ -3,7 +3,12 @@ module
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Adelic.Hecke.Basic
 
-/-! # Spherical vectors -/
+/-!
+# Spherical vectors at finite places
+
+The level submodule fixed by the standard maximal compact subgroup at a specified finite
+place.
+-/
 
 @[expose] public section
 

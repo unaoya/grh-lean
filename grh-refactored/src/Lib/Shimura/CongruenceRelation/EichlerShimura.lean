@@ -1,6 +1,7 @@
 module
 
 public import Lib.Cohomology.SmoothBaseChange
+public import Lib.Cohomology.Etale.ChartedSchemes
 
 /-!
 # The congruence relation and the trivial action of inertia on ℓ-adic cohomology

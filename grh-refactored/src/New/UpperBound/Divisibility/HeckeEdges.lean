@@ -248,36 +248,121 @@ lemma edgeStep_inv_mul_mem_localIntGL_iff (q : n ≃ Fin k) (hp : l.valuation E 
   rw [← conj_blockScaling_mem_localIntGL_iff q hp]
   simp [edgeStep, mul_assoc]
 
-/-- Let `p` be a uniformizer at the split place `l` and let `g` be integral above `p`. Every coset
-in the double coset of the Hecke operator of index `r < k` at `l` is the coset of
-`edgeStep q p r g β = g_l⁻¹ β d` for some `β` over the valuation ring of `l`, where `g_l` is the
-component of `g` at `l` and `d = diag(p, …, p, 1, …, 1)` has `p` at the first `r` coordinates. -/
-lemma exists_edgeStep_eq (q : n ≃ Fin k) (hl : l.IsSplit) (hp : l.valuation E p = exp (-1))
-    (hr : r < k) {g : Gf E n} (hg : g ∈ integralAbove n p) {z : GL n (LocField l)}
+/-- The rational local integers map to the integers of the completion.
+Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+private def edgeLocalIntegers (l : FinPlace E) : valuationRingAt l →+* LocInt l :=
+  ((algebraMap E (LocField l)).comp (valuationRingAt l).subtype).codRestrict (LocInt l).toSubring
+    fun a ↦ by
+      change Valued.v (algebraMap E (LocField l) (a : E)) ≤ 1
+      rw [v_algebraMap_eq_valuation]
+      exact a.property
+
+/-- Rational local integers lift any residue, already via the global integers.
+Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+private lemma edgeLocalResidue_surjective :
+    Function.Surjective ((IsLocalRing.residue (LocInt l)).comp (edgeLocalIntegers l)) := by
+  intro x
+  obtain ⟨a, ha⟩ := algebraMap_ResField_surjective l x
+  let b : valuationRingAt l := ⟨(a : E), by
+    change l.valuation E a ≤ 1
+    rw [IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
+    exact l.intValuation_le_one a⟩
+  exact ⟨b, ha⟩
+
+/-- Conjugation by the depth-one diagonal keeps the kernel of reduction integral.
+Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+private lemma conj_blockScaling_mem_of_reduceGL_eq_one (q : n ≃ Fin k)
+    (hp : l.valuation E p = exp (-1)) (u : localIntGL n l)
+    (hu : reduceGL u = 1) :
+    (localGL l (blockScaling E q p r))⁻¹ * u.val * localGL l (blockScaling E q p r) ∈
+      localIntGL n l := by
+  let d := localGL l (blockScaling E q p r)
+  have hp_local : Valued.v (p : LocField l) = exp (-1) := by
+    simpa only [map_natCast] using ((v_algebraMap_eq_valuation (w := l) (p : E)).trans hp)
+  have hd (i j : n) (x : GL n (LocField l)) :
+      Valued.v ((d⁻¹ * x * d) i j) =
+        (if q i < r then exp 1 else 1) * Valued.v (x i j) *
+          if q j < r then exp (-1) else 1 := by
+    simp [d, localGL, -coe_units_inv, ← map_inv, coe_blockScaling, coe_blockScaling_inv,
+      hp_local, apply_ite (algebraMap E (LocField l)), apply_ite Valued.v]
+  have h_entry (x : localIntGL n l) (hx : reduceGL x = 1) (i j : n) :
+      (d⁻¹ * x.val * d) i j ∈ (LocInt l).toSubring := by
+    change Valued.v ((d⁻¹ * x.val * d) i j) ≤ 1
+    have h_int : Valued.v (x.val i j) ≤ 1 := (mem_intGL.mp x.property).1 i j
+    rw [hd]
+    split_ifs with hi hj hj
+    · simpa [mul_right_comm, ← exp_add] using h_int
+    · have h_ne : i ≠ j := by rintro rfl; exact hj hi
+      have h_zero : IsLocalRing.residue (LocInt l) (intGL.toMatrix x i j) = 0 := by
+        have h := congrArg (fun z : GL n (ResField l) ↦ z i j) hx
+        change intGL.map (IsLocalRing.residue (LocInt l)) x i j = (1 : GL n (ResField l)) i j at h
+        rw [intGL.map_apply] at h
+        simpa only [Units.val_one, Matrix.one_apply, ite_eq_right h_ne] using h
+      have h_lt : Valued.v (x.val i j) < 1 :=
+        (Valuation.mem_maximalIdeal_iff (LocField l) Valued.v).1
+          ((IsLocalRing.residue_eq_zero_iff _).1 h_zero)
+      rw [mul_one, ← le_inv_mul_iff₀ exp_pos, ← WithZero.exp_neg, ← lt_mul_exp_iff_le (by simp)]
+      simpa [← exp_add] using h_lt
+    · simpa using mul_le_one' h_int (exp_le_exp.2 (by norm_num : (-1 : ℤ) ≤ 0))
+    · simpa using h_int
+  have h_inv : (d⁻¹ * u.val * d)⁻¹ = d⁻¹ * u⁻¹.val * d := by simp [mul_assoc]
+  refine mem_intGL.2 ⟨h_entry u hu, ?_⟩
+  rw [h_inv]
+  refine h_entry u⁻¹ ?_
+  change intGL.map (IsLocalRing.residue (LocInt l)) u⁻¹ = 1
+  rw [map_inv]
+  change (reduceGL u)⁻¹ = 1
+  rw [hu, inv_one]
+
+/-- Every right coset in the depth-one Hecke double coset has an edge representative.
+Only the residue of the local integral matrix is needed.
+Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+lemma exists_edgeStep_eq_of_localIntegral (q : n ≃ Fin k) (hp : l.valuation E p = exp (-1))
+    (hr : r < k) {g : Gf E n} (hg : g.atPlace l ∈ localIntGL n l) {z : GL n (LocField l)}
     (hz : z ∈ basicDoubleCoset n l r) :
     ∃ β : GL (Fin k) (valuationRingAt l),
       (edgeStep q p r g β : GL n (LocField l) ⧸ localIntGL n l) = z := by
   set d : GL n (LocField l) := localGL l (blockScaling E q p r)
-  have hpl : (p : 𝓞 E) ∈ l.asIdeal := natCast_mem_of_valuation_eq hp
   obtain ⟨u₁, hu₁, u₂, hu₂, rfl⟩ : ∃ u₁ ∈ localIntGL n l, ∃ u₂ ∈ localIntGL n l,
     z = u₁ * d * u₂ := by
     rwa [basicDoubleCoset_eq (blockScaling_mem_basicDoubleCoset q hp hr),
       DoubleCoset.mem_doubleCoset] at hz
-  -- By weak approximation above `p`, a rational `η` makes `η g u₁` and its conjugate by `d`
-  -- integral. Then `η` is integral at `l`, so it comes from some `β`, and `β⁻¹` is as required.
-  obtain ⟨η, hη, hη_conj⟩ := exists_mul_mem_integralAbove p (g * ofSplitPlace hl u₁)
-    (ofSplitPlace hl d⁻¹)
-  have hη_l : localGL l η * (g.atPlace l * u₁) ∈ localIntGL n l := by
-    simpa [atPlace_embFin] using hη l hpl
-  have hη_conj_l : d⁻¹ * (localGL l η * (g.atPlace l * u₁)) * d ∈ localIntGL n l := by
-    simpa [atPlace_embFin] using hη_conj l hpl
-  obtain ⟨β, hβ⟩ : η.val ∈ (latticeGL q l).range :=
-    (localGL_mem_localIntGL_iff_mem_range q).1
-      ((mul_mem_cancel_right (mul_mem (hg l hpl) hu₁)).1 hη_l)
-  have h_eq : (edgeStep q p r g β⁻¹)⁻¹ * (u₁ * d * u₂) =
-      d⁻¹ * (localGL l η * (g.atPlace l * u₁)) * d * u₂ := by
-    simp [edgeStep, hβ, d, mul_assoc]
-  exact ⟨β⁻¹, QuotientGroup.eq.2 (by simpa only [h_eq] using mul_mem hη_conj_l hu₂)⟩
+  let x : localIntGL n l := ⟨g.atPlace l * u₁, mul_mem hg hu₁⟩
+  let ρ := (IsLocalRing.residue (LocInt l)).comp (edgeLocalIntegers l)
+  have : IsLocalHom ρ := by
+    constructor
+    intro a ha
+    by_contra hn
+    have h_lt : l.valuation E (a : E) < 1 := (Valuation.mem_maximalIdeal_iff E (l.valuation E)).1 hn
+    have h_zero : ρ a = 0 := (IsLocalRing.residue_eq_zero_iff _).2
+      ((Valuation.mem_maximalIdeal_iff (LocField l) Valued.v).2 (by
+        change Valued.v (algebraMap E (LocField l) (a : E)) < 1
+        rwa [v_algebraMap_eq_valuation]))
+    exact not_isUnit_zero (h_zero ▸ ha)
+  obtain ⟨B, hB⟩ := GL_map_surjective (n := n) ρ edgeLocalResidue_surjective (reduceGL x)
+  let β := reindexGL q B
+  let b : localIntGL n l := ⟨localGL l (latticeGL q l β), localGL_latticeGL_mem_localIntGL q l β⟩
+  have hb : reduceGL b = reduceGL x := by
+    rw [← hB]
+    ext i j
+    change IsLocalRing.residue (LocInt l) (intGL.toMatrix b i j) = ρ (B i j)
+    change IsLocalRing.residue (LocInt l) (intGL.toMatrix b i j) =
+      IsLocalRing.residue (LocInt l) (edgeLocalIntegers l (B i j))
+    apply congrArg (IsLocalRing.residue (LocInt l))
+    apply Subtype.ext
+    simp [b, localGL, latticeGL_apply, β, edgeLocalIntegers]
+  let u := b⁻¹ * x
+  have hu : reduceGL u = 1 := by
+    change intGL.map (IsLocalRing.residue (LocInt l)) (b⁻¹ * x) = 1
+    rw [map_mul, map_inv]
+    change (reduceGL b)⁻¹ * reduceGL x = 1
+    rw [hb, inv_mul_cancel]
+  have h_conj := conj_blockScaling_mem_of_reduceGL_eq_one (r := r) q hp u hu
+  have h_eq : (edgeStep q p r g β)⁻¹ * (u₁ * d * u₂) = (d⁻¹ * u.val * d) * u₂ := by
+    simp [edgeStep, d, u, b, x, mul_assoc]
+  refine ⟨β, QuotientGroup.eq.2 ?_⟩
+  rw [h_eq]
+  exact mul_mem h_conj hu₂
 
 /-- The edges at `l` and level `K`: pairs of a class at level `K`, the terminus of the edge, and a
 coset in `GL_k(W)` of the parahoric subgroup with blocks of sizes `r` and `k - r`, where `W` is the
@@ -339,12 +424,23 @@ differs from `β d`. -/
 lemma nonempty_heckeEdges (q : n ≃ Fin k) (hpl : (p : 𝓞 E) ∈ l.asIdeal) :
     Nonempty (HeckeEdges k p r K hl) := by
   obtain ⟨ρ, hρ, hρ_int⟩ := exists_reps_integralAbove (K := K) p
-  have h_origin (e : ClassEdges K l k r) :
-      ∃ (y : StdClasses K) (γ : U (stdSpace E n).J) (u : K),
-        ρ e.1 * ofSplitPlace hl (edgeStep q p r (ρ e.1) e.2.out) = (stdSpace E n).embFin γ * ρ y *
-          u :=
-    exists_eq_map_mul_rep_mul _ K hρ _
-  choose origin γ u h_eq using h_origin
+  let liftedEdge (e : ClassEdges K l k r) :=
+    ρ e.1 * ofSplitPlace hl (edgeStep q p r (ρ e.1) e.2.out)
+  let origin (e : ClassEdges K l k r) : StdClasses K :=
+    DoubleCoset.mk (stdSpace E n).Γf K (liftedEdge e)
+  have h_left (e : ClassEdges K l k r) :
+      ∃ γ : U (stdSpace E n).J,
+        doubleCosetRightFactor (stdSpace E n).embFin K ρ (liftedEdge e) γ ∈ K := by
+    obtain ⟨_, ⟨γ, rfl⟩, v, hv, h_eq⟩ := DoubleCoset.eq.1 (hρ (origin e))
+    have h_right := (doubleCosetRightFactor_spec (stdSpace E n).embFin K ρ (liftedEdge e) γ v).2 h_eq
+    exact ⟨γ, h_right.symm ▸ hv⟩
+  choose γ hγ using h_left
+  let u (e : ClassEdges K l k r) : K :=
+    ⟨doubleCosetRightFactor (stdSpace E n).embFin K ρ (liftedEdge e) (γ e), hγ e⟩
+  have h_eq (e : ClassEdges K l k r) :
+      ρ e.1 * ofSplitPlace hl (edgeStep q p r (ρ e.1) e.2.out) =
+        (stdSpace E n).embFin (γ e) * ρ (origin e) * (u e : Gf E n) :=
+    (doubleCosetRightFactor_spec (stdSpace E n).embFin K ρ (liftedEdge e) (γ e) (u e)).1 rfl
   -- At `l` the origin is `β d`, so `γ⁻¹ β d` is integral at `l`.
   have h_basisChange (e : ClassEdges K l k r) :
       (γ e).val⁻¹ * (latticeGL q l e.2.out * blockScaling E q p r) ∈ (latticeGL q l).range := by
@@ -475,7 +571,8 @@ lemma heckeSplit_apply_rep [Fintype (ParahoricCosets (valuationRingAt l) k r)]
       (C.rep_mem_integralAbove x l (natCast_mem_of_valuation_eq hp)) β) 1
   have h_cover (z : GL n (LocField l)) (hz : f z ≠ 0) :
       ∃ β : GL (Fin k) (valuationRingAt l), (δ β : GL n (LocField l) ⧸ localIntGL n l) = z :=
-    exists_edgeStep_eq _ hl hp hr (C.rep_mem_integralAbove x) (Set.mem_of_indicator_ne_zero hz)
+    exists_edgeStep_eq_of_localIntegral _ hp hr
+      (C.rep_mem_integralAbove x l (natCast_mem_of_valuation_eq hp)) (Set.mem_of_indicator_ne_zero hz)
   have h_sum : heckeSplit (algFormRep κ c) hl r φ =
       ∑ b : ParahoricCosets (valuationRingAt l) k r,
         algFormRep κ c (ofSplitPlace hl (δ b.out)) φ := by
@@ -888,6 +985,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
     simp [finrank_levelSpace_smoothFormRep D.classAut_levelX_zero_eq_bot]
   rw [h_dim, ← range_sourceFormOfValues C.mk_rep C.rep_mem_integralAbove]
   exact T.elementary_divisors hp_nonunit h_size J 𝓔 f h_lift j₀
+    (some (EdgeFactorizationOps.ofValuationSubring embValRing))
 
 end New.Columns
 

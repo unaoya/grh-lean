@@ -458,13 +458,16 @@ theorem exists_pow_le_card_reductions [Finite M] (hm : ℓ ∣ m)
   classical
   -- A family of split primes whose Frobenius elements detect roots, such that every family of
   -- characters that kills the values of the cocycles at the `γ i` comes from a relation off `T`.
-  obtain ⟨q, _, ι, _, I, s, γ, T, hS, hST, -, h_detect, -, h_forms⟩ :=
-    D.exists_splitPlaces_forall_exists_mem_relations D.avoids_one
+  obtain ⟨q, _, O, _, I, s, γ, hS, hST, -, h_detect, -, h_forms⟩ :=
+    D.exists_splitPlaces_relationFromCoset D.avoids_one
+  let ι := Gal(Ω/K) ⧸ O.toSubgroup
+  let T := relationSupport q s.v
   set t : ℕ := Nat.card (Submodule.torsionBy ℕ (D.cocycles (Set.range s.v)) ℓ)
   have h_few : t * ℓ ^ (#{v ∈ D.localPrimes | ↑ℓ ∉ v.1} + 1) ≤ ℓ ^ card ι :=
     D.card_torsionBy_cocycles_mul_pow_le hκ hκ_four hm h_places hU h_card h_allowed hS s h_detect
   have h_many : ℓ ^ card ι ≤ Nat.card (D.reductions ℓ T) * t := by
-    simpa only [h_card] using D.pow_le_card_reductions_mul ℓ (Set.finite_range s.v) h_forms
+    simpa only [h_card] using D.pow_le_card_reductions_mul ℓ (φ := s.φ) (γ := γ)
+      (Set.finite_range s.v) (T := T) (fun ν hν ↦ ⟨D.relationFromCoset O ν, h_forms ν hν⟩)
   have t_pos : 0 < t := Nat.pos_of_mul_pos_left ((pow_pos (NeZero.pos ℓ) _).trans_le h_many)
   exact ⟨T, hST, Nat.le_of_mul_le_mul_left (h_few.trans (h_many.trans_eq (mul_comm _ _))) t_pos⟩
 

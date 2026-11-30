@@ -1,6 +1,7 @@
 module
 
 public import Lib.PadicComparison.Crystalline.DividedPowerEnvelope
+public import Lib.Cohomology.Etale.ChartedSchemes
 public import Lib.PadicComparison.Primitive.PeriodCoefficients
 
 /-!

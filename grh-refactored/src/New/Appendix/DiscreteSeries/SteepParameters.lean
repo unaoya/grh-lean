@@ -1,5 +1,6 @@
 module
 
+public import New.Foundation.Objects.SteepParameters
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 
 /-!
@@ -73,22 +74,6 @@ variable {n m X S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m
 are the weights of the lowest `K`-types of `l` and `k`, as diagonal matrices. -/
 def _root_.New.HCParam.phase (x : Matrix n n ℂ × Matrix m m ℂ) : ℂ :=
   (intDiagonal l.lowestKType * x.1).trace - (intDiagonal k.lowestKType * x.2).trace
-
-/-- The parameter `l` for the signs `ε` is steep with respect to `B` and the splitting
-`e : X ⊕ Fin M ≃ n` of the coordinates: on `X` the sign is `+1` and the weight of the lowest
-`K`-type is `0`; on the other `M` coordinates the signs are `+, -, +, …` and the weight decreases
-strictly in `[-3 B, -B]`. -/
-structure IsSteep : Prop where
-  /-- The sign `ε` is `+1` on `X`. -/
-  sign_inl (x : X) : ε (e (Sum.inl x)) = 1
-  /-- On the other `M` indices the signs alternate, starting with `+1`. -/
-  sign_inr (i : Fin M) : ε (e (Sum.inr i)) = (-1) ^ (i : ℕ)
-  /-- The weight `l.lowestKType` of the lowest `K`-type is `0` on `X`. -/
-  weight_eq_zero (x : X) : l.lowestKType (e (Sum.inl x)) = 0
-  /-- On the other `M` indices the weight is strictly decreasing. -/
-  weight_strictAnti : StrictAnti fun i : Fin M ↦ l.lowestKType (e (Sum.inr i))
-  /-- On the other `M` indices the weight lies between `-3 B` and `-B`. -/
-  weight_mem (i : Fin M) : (l.lowestKType (e (Sum.inr i)) : ℝ) ∈ Set.Icc (-3 * B) (-B)
 
 /-- The pair `(g - 1, g' - 1)` for the two components `g`, `g'` of `j s`. -/
 abbrev subOnePair (s : S) : Matrix n n ℂ × Matrix m m ℂ :=

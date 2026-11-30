@@ -97,29 +97,47 @@ variable {A κ : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] [Fi
 lemma card_eq_card_pair_sum (h : 2 ≤ card κ) : card κ = card (Fin 2 ⊕ Fin (card κ - 2)) := by
   rw [card_sum, card_fin, card_fin, Nat.add_sub_cancel' h]
 
-/-- At a finite place, the standard hermitian form of rank at least two has a basis that begins
-with a hyperbolic pair and ends with orthonormal vectors: its Gram matrix is `planeSumGram 1`. -/
-lemma IntegralPlace.exists_hyperbolic_basis (h : 2 ≤ card κ) :
-    ∃ B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A, Bᴴ * B = planeSumGram 1 := by
-  -- With `c̄ c = -1` and `τ + τ̄ = 1`, two orthonormal vectors `x`, `y` give the hyperbolic pair
-  -- `x + c y`, `τ̄ x - τ c y`.
-  obtain ⟨c, -, hc⟩ : ∃ c : A, c ∈ P.integers ∧ star c * c = -1 := P.isAdelic.exists_norm_neg_one
-  have hτ : P.element + star P.element = 1 := P.element_add_star
-  let e : κ ≃ Fin 2 ⊕ Fin (card κ - 2) := equivOfCardEq (card_eq_card_pair_sum h)
-  let C : Matrix (Fin 2) (Fin 2) A := !![1, star P.element; c, -(P.element * c)]
+/-- The two plane columns associated with a trace-one element and a norm-minus-one element.
+Rewritten from `New.Floors.IntegralPlace.exists_hyperbolic_basis`. -/
+def hyperbolicPlaneColumns (τ c : A) : Matrix (Fin 2) (Fin 2) A :=
+  !![1, star τ; c, -(τ * c)]
+
+/-- The standard hyperbolic basis with the plane first, for supplied coordinates and elements.
+Rewritten from `New.Floors.IntegralPlace.exists_hyperbolic_basis`. -/
+def hyperbolicBasisOfNormElement (e : κ ≃ Fin 2 ⊕ Fin (card κ - 2)) (τ c : A) :
+    Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A :=
+  (fromBlocks (hyperbolicPlaneColumns τ c) 0 0 1).submatrix e id
+
+omit P in
+/-- The supplied trace and norm identities give the plane and standard summand Gram matrix.
+Rewritten from `New.Floors.IntegralPlace.exists_hyperbolic_basis`. -/
+lemma hyperbolicBasisOfNormElement_spec (e : κ ≃ Fin 2 ⊕ Fin (card κ - 2))
+    {τ c : A} (hτ : τ + star τ = 1) (hc : star c * c = -1) :
+    (hyperbolicBasisOfNormElement e τ c)ᴴ * hyperbolicBasisOfNormElement e τ c = planeSumGram 1 := by
+  let C := hyperbolicPlaneColumns τ c
   have hC : Cᴴ * C = !![0, 1; 1, 0] :=
     calc
-      Cᴴ * C = !![1 + star c * c, star P.element - P.element * (star c * c);
-          P.element - star P.element * (star c * c),
-            P.element * star P.element + P.element * star P.element * (star c * c)] := by
-        simp [C, ← ext_iff, mul_apply, sub_eq_add_neg, mul_comm, mul_left_comm, mul_assoc]
-      _ = !![0, 1; 1, 0] := by simp [hc, hτ, add_comm (star P.element)]
-  -- The basis is `C` on the first two vectors and the identity on the rest.
+      Cᴴ * C = !![1 + star c * c, star τ - τ * (star c * c);
+          τ - star τ * (star c * c), τ * star τ + τ * star τ * (star c * c)] := by
+        simp [C, hyperbolicPlaneColumns, ← ext_iff, mul_apply, sub_eq_add_neg, mul_comm,
+          mul_left_comm, mul_assoc]
+      _ = !![0, 1; 1, 0] := by simp [hc, hτ, add_comm (star τ)]
   let D : Matrix (Fin 2 ⊕ Fin (card κ - 2)) (Fin 2 ⊕ Fin (card κ - 2)) A := fromBlocks C 0 0 1
   have hD : Dᴴ * D = planeSumGram 1 := by
     simp [D, fromBlocks_conjTranspose, fromBlocks_multiply, hC]
-  refine ⟨D.submatrix e id, ?_⟩
+  change (D.submatrix e id)ᴴ * D.submatrix e id = _
   rw [conjTranspose_submatrix, submatrix_mul_equiv, hD, submatrix_id_id]
+
+/-- At a finite place, the standard hermitian form of rank at least two has a basis with a
+hyperbolic pair followed by orthonormal vectors.
+HANDOFF: use `hyperbolicBasisOfNormElement` when coordinates and a norm-minus-one element are given.
+Rewritten from `New.Floors.IntegralPlace.exists_hyperbolic_basis`. -/
+lemma IntegralPlace.exists_hyperbolic_basis (h : 2 ≤ card κ) :
+    ∃ B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A, Bᴴ * B = planeSumGram 1 := by
+  obtain ⟨c, -, hc⟩ : ∃ c : A, c ∈ P.integers ∧ star c * c = -1 := P.isAdelic.exists_norm_neg_one
+  let e : κ ≃ Fin 2 ⊕ Fin (card κ - 2) := equivOfCardEq (card_eq_card_pair_sum h)
+  exact ⟨hyperbolicBasisOfNormElement e P.element c,
+    hyperbolicBasisOfNormElement_spec e P.element_add_star hc⟩
 
 variable [DecidableEq κ]
 
@@ -137,37 +155,52 @@ lemma IntegralPlace.isDisintegration_of_hyperbolic_basis (h_rank : 2 ≤ card κ
   isDisintegration_map_quadricMeasure h_gram (card_eq_card_pair_sum h_rank) h_det
     conjTranspose_one (mul_one 1)
 
+/-- Apply the supplied hyperbolic basis to the flat quadric chart.
+Rewritten from `New.Floors.IntegralPlace.exists_kernel_isDisintegration_le`. -/
+def standardQuadricChart (B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A)
+    (q : skewAdjoint A × (A × (Fin (card κ - 2) → A)) × skewAdjoint A) : κ → A :=
+  B *ᵥ flatChart 1 q.1 q.2
+
+/-- The pushforward kernel of the flat chart in the supplied hyperbolic basis.
+Rewritten from `New.Floors.IntegralPlace.exists_kernel_isDisintegration_le`. -/
+noncomputable def IntegralPlace.standardQuadricKernel
+    (B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A) : Kernel (skewAdjoint A) (κ → A) :=
+  familyMapKernel (volume.prod P.skewMeasure) (standardQuadricChart B)
+
 /-- Let A be a finite place whose additive character ψ is trivial on traces x + x̄, let ζ_R(μ) ≤ 2,
 and let κ have r + 1 ≥ 2μ + 2 elements. Then the volume of A^κ disintegrates along the standard
 form x ↦ x* x into an s-finite kernel l, with l β on the quadric x* x = δ⁻¹ β for skew β, and for a
 unit u the set `coordinateBox` of the points y with all u y_i in R has mass at most ζ_R(μ) |u|^(-r)
-for each l β. Here R is the ring of integers of A, δ = `skewUnit`, ζ_R(μ) = `idealZeta R μ` is the
+for each l β.
+The kernel is evaluated in the supplied hyperbolic basis. Here R is the ring of integers of A,
+δ = `skewUnit`, ζ_R(μ) = `idealZeta R μ` is the
 sum of [R : I]^(-μ) over the ideals I of finite index, and |x| = `modulus x` is the factor by which
-multiplication by x scales the volume of A. -/
-theorem IntegralPlace.exists_kernel_isDisintegration_le {μ r : ℕ}
+multiplication by x scales the volume of A.
+Rewritten from `New.Floors.IntegralPlace.exists_kernel_isDisintegration_le`. -/
+theorem IntegralPlace.standardQuadricKernel_spec {μ r : ℕ}
     (hψ : ∀ x : A, P.ψ (x + star x) = 1) (hμ : idealZeta P.integers μ ≤ 2) (h_card : card κ = r + 1)
-    (h_rank : 2 * μ + 1 ≤ r) :
-    ∃ l : Kernel (skewAdjoint A) (κ → A), IsSFiniteKernel l ∧
+    (h_rank : 2 * μ + 1 ≤ r) {B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A}
+    (hB : Bᴴ * B = planeSumGram 1) :
+    let l := P.standardQuadricKernel B
+    IsSFiniteKernel l ∧
       P.IsDisintegration volume (1 : Matrix κ κ A) l ∧
       ∀ (β : skewAdjoint A) (u : Aˣ), l β (coordinateBox κ {x : A | u.val * x ∈ P.integers}) ≤
         idealZeta P.integers μ * (P.modulus u)⁻¹ ^ r := by
+  intro l
   have h_two : 2 ≤ card κ := by lia
-  obtain ⟨B, hB⟩ : ∃ B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A, Bᴴ * B = planeSumGram 1 :=
-    P.exists_hyperbolic_basis h_two
-  -- The kernel is the image of the measure of the parameters under the flat chart, followed by B.
-  let K (q : skewAdjoint A × (A × (Fin (card κ - 2) → A)) × skewAdjoint A) :=
-    B *ᵥ flatChart 1 q.1 q.2
-  let l := familyMapKernel (volume.prod P.skewMeasure) K
-  have h_sfinite := familyMapKernel_isSFinite (volume.prod P.skewMeasure) K
-  have hl := familyMapKernel_apply (volume.prod P.skewMeasure) (K := K) (by fun_prop)
+  have h_sfinite := familyMapKernel_isSFinite (volume.prod P.skewMeasure) (standardQuadricChart B)
+  have hl := familyMapKernel_apply (volume.prod P.skewMeasure) (K := standardQuadricChart B)
+    (by unfold standardQuadricChart; fun_prop)
   have h_dis : P.IsDisintegration volume (1 : Matrix κ κ A) l := by
     have h_eq : (l : skewAdjoint A → Measure (κ → A)) =
         fun b : skewAdjoint A ↦ (P.quadricMeasure 1 b).map (B *ᵥ ·) := by
       ext1 b
+      change familyMapKernel (volume.prod P.skewMeasure) (standardQuadricChart B) b = _
       rw [hl, Measure.map_map (by fun_prop) (by fun_prop), comp_def]
+      rfl
     rw [h_eq]
     exact P.isDisintegration_of_hyperbolic_basis h_two hB
-  refine ⟨l, h_sfinite, h_dis, fun β u ↦ ?_⟩
+  refine ⟨h_sfinite, h_dis, fun β u ↦ ?_⟩
   -- These points are the class of 0 modulo u⁻¹, of volume |u|^(-(r+1)).
   have h_class : coordinateBox κ {x : A | u.val * x ∈ P.integers} = residueClass u⁻¹ 0 := by
     simp [Set.ext_iff, residueClass, mem_latticeMultiple]
@@ -183,5 +216,25 @@ theorem IntegralPlace.exists_kernel_isDisintegration_le {μ r : ℕ}
       rw [volume_residueClass, h_card, modulus_inv, inv_inv, pow_succ']
       ring
     _ = idealZeta P.integers μ * (P.modulus u)⁻¹ ^ r := by rw [h_cancel, mul_one]
+
+/-- Let A be a finite place whose additive character ψ is trivial on traces x + x̄, let ζ_R(μ) ≤ 2,
+and let κ have r + 1 ≥ 2μ + 2 elements. Then the volume of A^κ disintegrates along the standard
+form x ↦ x* x into an s-finite kernel l, with l β on the quadric x* x = δ⁻¹ β for skew β, and for a
+unit u the set `coordinateBox` of the points y with all u y_i in R has mass at most ζ_R(μ) |u|^(-r)
+for each l β. Here R is the ring of integers of A, δ = `skewUnit`, ζ_R(μ) = `idealZeta R μ` is the
+sum of [R : I]^(-μ) over the ideals I of finite index, and |x| = `modulus x` is the factor by which
+multiplication by x scales the volume of A.
+HANDOFF: use `IntegralPlace.standardQuadricKernel` if the hyperbolic basis is supplied. -/
+theorem IntegralPlace.exists_kernel_isDisintegration_le {μ r : ℕ}
+    (hψ : ∀ x : A, P.ψ (x + star x) = 1) (hμ : idealZeta P.integers μ ≤ 2) (h_card : card κ = r + 1)
+    (h_rank : 2 * μ + 1 ≤ r) :
+    ∃ l : Kernel (skewAdjoint A) (κ → A), IsSFiniteKernel l ∧
+      P.IsDisintegration volume (1 : Matrix κ κ A) l ∧
+      ∀ (β : skewAdjoint A) (u : Aˣ), l β (coordinateBox κ {x : A | u.val * x ∈ P.integers}) ≤
+        idealZeta P.integers μ * (P.modulus u)⁻¹ ^ r := by
+  have h_two : 2 ≤ card κ := by lia
+  obtain ⟨B, hB⟩ : ∃ B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A, Bᴴ * B = planeSumGram 1 :=
+    P.exists_hyperbolic_basis h_two
+  exact ⟨P.standardQuadricKernel B, P.standardQuadricKernel_spec hψ hμ h_card h_rank hB⟩
 
 end New.Floors

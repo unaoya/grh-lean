@@ -46,7 +46,7 @@ Notions from other files:
 ## Relation to the literature
 
 Part of the bound on the open cell for the Bessel integrals at a real place; see
-`New.Spanning.Bessel.FillingData`. For fibre measures of the Gram map compare Siegel, Über die
+`New.Spanning.Unfolding.FillingData`. For fibre measures of the Gram map compare Siegel, Über die
 analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 

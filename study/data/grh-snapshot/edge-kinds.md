@@ -8,10 +8,10 @@
 
 | 種類 | New → New | New → Lib | Lib → Lib |
 |---|---:|---:|---:|
-| 主張 | 59331 | 84129 | 122099 |
-| 証明 | 50052 | 53237 | 102288 |
-| 定義の中の証明 | 1044 | 1282 | 2862 |
-| 存在を構成に | 48 | 24 | 72 |
+| 主張 | 60826 | 86806 | 123329 |
+| 証明 | 51371 | 54085 | 102972 |
+| 定義の中の証明 | 1202 | 1418 | 2952 |
+| 存在を構成に | 26 | 19 | 70 |
 
 ## 2. 存在定理を選んで作る定義
 
@@ -19,11 +19,10 @@
 
 | 定義 | モジュール | 選ばれる定理 | 定理のモジュール | 主張で使う宣言 | 定理は枝の頂点か |
 |---|---|---|---|---:|---|
-| `New.Data.spaceY` | New.UpperBound.Objects.Rows | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.UpperBound.Objects.Rows | 156 |  |
-| `New.Data.filling` | New.Spanning.Bessel.FillingData | `New.Data.exists_besselSystem` | New.Spanning.Bessel.FillingData | 43 | ベッセルの系 |
-| `New.Parameters.cmCurve` | New.Derivatives.Vacuum.TightFrames | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 21 |  |
-| `New.Parameters.cmCurve` | New.Derivatives.Vacuum.TightFrames | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction | 21 |  |
-| `New.Parameters.vacuumScale` | New.Derivatives.Vacuum.IntegralVacuum | `New.Parameters.vacuumBoundConst_spec` | New.Derivatives.Vacuum.IntegralVacuum | 16 |  |
+| `New.Data.spaceY` | New.UpperBound.Objects.Rows | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.UpperBound.Objects.Rows | 160 |  |
+| `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 24 |  |
+| `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction | 24 |  |
+| `New.Parameters.vacuumScale` | New.Derivatives.Vacuum.IntegralVacuum | `New.Parameters.vacuumBoundConst_spec` | New.Derivatives.Vacuum.IntegralVacuum | 17 |  |
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.IsPlaceOver.valuation_natCast_lt_one_iff` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
@@ -32,72 +31,46 @@
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.exists_inducesPlace` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
 | `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.instIsProGaloisAlgEquivOfIsGalois` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.Vacuum.TightFrames | `New.Parameters.cmCurve` | New.Derivatives.Vacuum.TightFrames | 9 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.Vacuum.TightFrames | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 9 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.Vacuum.TightFrames | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction | 9 |  |
+| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | 11 |  |
+| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 11 |  |
+| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.GoodReduction | 11 |  |
 | `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 8 |  |
 | `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 8 |  |
 | `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Rows.exists_mul_firstFactorPairing_eq` | New.OneLift.ComparisonOperator.GluingMaps | 8 |  |
 | `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.exists_isStageCut` | New.UpperBound.Seesaw.Cut | 7 |  |
 | `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 7 |  |
 | `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.Parameters.conductor_mem_differentIdeal` | New.Foundation.Fields.PrimeDecomposition | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.Parameters.instNeZeroNatQ₀` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.Parameters.instNeZeroNatTowerDeg` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.QuadField.instFactEqNatHModOfNatOfPrimeSevenModEight` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.QuadField.instNeZeroNat` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ComparisonOperator.ExchangeData | `New.Space.exists_short_basis_stdSpace` | Lib.Adelic.Reduction.FirstMinimumShortBases | 7 |  |
-| `New.commonCosetRep` | New.Determinant.Exchange.MatchingPartners | `New.exists_isCommonCosetRep` | New.Determinant.Exchange.MatchingPartners | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.Parameters.conductor_mem_differentIdeal` | New.Foundation.Fields.PrimeDecomposition | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.Parameters.instNeZeroNatQ₀` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.Parameters.instNeZeroNatTowerDeg` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.QuadField.instFactEqNatHModOfNatOfPrimeSevenModEight` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.QuadField.instNeZeroNat` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
+| `New.Data.shortRows` | New.OneLift.ExchangeData | `New.Space.exists_short_basis_stdSpace` | Lib.Adelic.Reduction.FirstMinimumShortBases | 7 |  |
+| `New.Exchange.commonCosetRep` | New.Determinant.Exchange.MatchingPartners | `New.Exchange.exists_isCommonCosetRep` | New.Determinant.Exchange.MatchingPartners | 7 |  |
 | `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 6 |  |
 | `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 6 |  |
 | `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Rows.DividedSplitting.exists_isGlued` | New.OneLift.ComparisonOperator.GluedLattices | 6 |  |
 | `New.fillingCharge` | New.Derivatives.Divisibility.Count | `New.minorProd` | New.Derivatives.Divisibility.Count | 6 |  |
-| `New.Data.dualPairing` | New.Determinant.AuxiliaryForms.SpanningForms | `New.Data.instNonemptyY` | New.UpperBound.Objects.RowChain | 5 |  |
-| `New.Data.dualPairing` | New.Determinant.AuxiliaryForms.SpanningForms | `New.Data.isHCParam_lastPathColumns` | New.Determinant.AuxiliaryForms.LastPath | 5 |  |
-| `New.Data.dualPairing` | New.Determinant.AuxiliaryForms.SpanningForms | `New.Data.isHCParam_paramY` | New.UpperBound.Objects.Rows | 5 |  |
-| `New.Data.dualPairing` | New.Determinant.AuxiliaryForms.SpanningForms | `New.exists_isDualPairing_of_isHCParam` | Lib.GLn.Dual | 5 |  |
 | `New.Filling.Fits.weylBesselEquiv` | New.Spanning.Unfolding.PoincareSeries | `New.Filling.Fits.exists_weylBesselEquiv` | New.Spanning.Unfolding.PoincareSeries | 5 |  |
 | `New.columnDetProd` | New.Derivatives.Divisibility.Count | `New.minorProd` | New.Derivatives.Divisibility.Count | 4 |  |
 | `New.Data.chiM` | New.Foundation.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.Foundation.Fields.ChosenPlaces | 3 |  |
 | `New.Data.chiM` | New.Foundation.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Data.gridParam_interlace` | New.Foundation.Objects.Parameters | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Data.gridSigns_eq_one` | New.Foundation.Objects.Parameters | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Data.instNonemptyGridIndex` | New.Foundation.Objects.Parameters | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Data.isHCParam_lastPathColumns` | New.Determinant.AuxiliaryForms.LastPath | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Data.sumElim_gridSigns_comp_gridDiagEquiv_symm` | New.Foundation.Objects.Parameters | 3 |  |
-| `New.Data.lastPathBranching` | New.Determinant.AuxiliaryForms.LastPath | `New.Exchange.exists_isBranchingPairing` | New.Determinant.AuxiliaryForms.LastPath | 3 |  |
 | `New.Rows.pointLift` | New.OneLift.TestedForms | `New.Rows.exists_isPointLift` | New.OneLift.TestedForms | 3 |  |
-| `New.Data.chiMLocalRoot` | New.Foundation.Fields.ChosenPlaces | `New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen` | New.Foundation.Fields.ChosenPlaces | 2 |  |
 | `New.Parameters.chowlaSelbergUnit` | New.Derivatives.Vacuum.TightFrames | `New.CMLattice.chowla_selberg` | Lib.CM.ChowlaSelberg | 2 |  |
 | `New.Parameters.chowlaSelbergUnit` | New.Derivatives.Vacuum.TightFrames | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 2 |  |
-| `New.Data.branching` | New.UpperBound.Objects.Columns | `New.Data.exists_isBranchingMap` | New.UpperBound.Objects.Columns | 1 |  |
 | `New.Data.chiZero` | New.Foundation.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.Foundation.Fields.ChosenPlaces | 1 |  |
 | `New.Data.chiZero` | New.Foundation.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 1 |  |
+| `New.Exchange.commonCosetSum` | New.Determinant.Exchange.MatchingPartners | `New.Exchange.exists_linearMap_eq_sum` | New.Determinant.Exchange.MatchingPartners | 1 |  |
 | `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
 | `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
 | `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.Filling.exists_cutoff_classUnipotent` | New.Spanning.Unfolding.Setup | 1 |  |
 | `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
-| `New.commonCosetSum` | New.Determinant.Exchange.MatchingPartners | `New.exists_linearMap_eq_sum` | New.Determinant.Exchange.MatchingPartners | 1 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.exists_poincareAt_eq_poincareMap_comp` | New.Spanning.Unfolding.SeriesPeriod | 0 | New.Data.exists_poincareAt_eq_poincareMap_comp |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.filling_fits` | New.Spanning.Unfolding.FillingAdmissible | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.hasLogBound_natCast` | New.Reduction.Data.Magnitudes | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue` | New.Reduction.Data.Magnitudes | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.instIsAdmissibleEFilling` | New.Spanning.Unfolding.FillingAdmissible | 0 | New.Data.instIsAdmissibleEFilling |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.nat_le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.Parameters.instHasPrimitiveRoot5040E` | New.Foundation.Fields.PrimeDecomposition | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.instIsTopologicalGroupGf` | Lib.Adelic.Unitary.Defs | 0 |  |
-| `New.Data.besselForm` | New.Spanning.Unfolding.SeriesPeriod | `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 0 |  |
-| `New.Data.besselPoint` | New.Spanning.Unfolding.SeriesPeriod | `New.Data.exists_poincareAt_eq_poincareMap_comp` | New.Spanning.Unfolding.SeriesPeriod | 0 | New.Data.exists_poincareAt_eq_poincareMap_comp |
 | `New.Data.seesawConst` | New.Reduction.ShortAndEnough | `New.Data.seesaw_identity` | New.UpperBound.Seesaw.SeesawIdentity | 0 | シーソー恒等式 |
 
-Lib の定義の分：97 件（表は `edge-kinds.json`）。
+Lib の定義の分：95 件（表は `edge-kinds.json`）。
 
 ## 3. 見方ごとに、C と A＋B から道具の枝に届くか
 
@@ -109,13 +82,13 @@ New の宣言だけを、その見方の辺でたどる。
 |---|---|---|---|---|
 | シーソー恒等式 | ×○○○ | ×○×○ | ×○×○ | ×○×○ |
 | New.Filling.enorm_amplitudeSum_mul_le | ○×○× | ○×○× | ○×○× | ○×○× |
-| ベッセルの系 | ○○○○ | ○○○○ | ○×○× | ○×○× |
-| New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | ○○○○ | ○○○○ | ○×○× | ○×○× |
 | New.Filling.sum_termSize_mul_le | ○×○× | ○×○× | ○×○× | ○×○× |
-| New.Parameters.exists_hasNormalForm | ○○×× | ○○×× | ○○×× | ○○×× |
-| New.Data.exists_poincareAt_eq_poincareMap_comp | ○○○○ | ○×○× | ○×○× | ○×○× |
+| New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | ○○○○ | ○○○○ | ○×○× | ○×○× |
+| New.Data.besselSystem | ○○○○ | ○○○○ | ○○○○ | ○○○○ |
+| New.Data.hasAmplitudeBlocks_scaledPoincare | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Filling.nonempty_linkSplitting | ○×○× | ○×○× | ○×○× | ○×○× |
-| New.Data.instIsAdmissibleEFilling | ○○○○ | ○○○○ | ○×○× | ○×○× |
+| New.Parameters.hasNormalForm_atRoot | ○○×× | ○○×× | ○○×× | ○○×× |
+| New.Data.instIsAdmissibleEFilling | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | ○○○○ | ○○○○ | ○×○× | ○×○× |
 | New.Filling.sqrt_secondMoment_compl_besselS_le | ○×○× | ○×○× | ○×○× | ○×○× |
 | New.Floors.Gauge.lintegral_le_of_shells | ○○○○ | ○○○○ | ○×○× | ○×○× |
@@ -127,13 +100,13 @@ New の宣言だけを、その見方の辺でたどる。
 
 New の宣言だけの部分グラフで、`star_inequality` を根に支配木を作り、直下の枝（New の宣言 10 以上）を出す。
 
-**全部**：New の宣言 10566。枝：C：整な形式は長い 4222、A：短い形式（指数） 967、シーソー恒等式 479、B：十分な形式 426、New.Filling.enorm_amplitudeSum_mul_le 348、ベッセルの系 253、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Filling.sum_termSize_mul_le 186、New.Parameters.exists_hasNormalForm 91、New.Filling.nonempty_linkSplitting 72、New.Data.exists_poincareAt_eq_poincareMap_comp 72、New.Data.instIsAdmissibleEFilling 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 35、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 34、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 21、`New.Parameters.pairedOrbitLength_spec` 20、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 19、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 13、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Parameters.exists_isJetConjugation` 10、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2595
+**全部**：New の宣言 10966。枝：C：整な形式は長い 4387、A：短い形式（指数） 987、シーソー恒等式 493、B：十分な形式 448、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 82、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 20、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Parameters.exists_isJetConjugation` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2746
 
-**存在を除く**：New の宣言 10566。枝：C：整な形式は長い 4224、A：短い形式（指数） 967、`New.Data.exists_lowerChain_poincare_eq` 480、B：十分な形式 426、New.Filling.enorm_amplitudeSum_mul_le 348、ベッセルの系 253、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Filling.sum_termSize_mul_le 186、`New.Data.hasAmplitudeBlocks_scaledPoincare` 94、New.Parameters.exists_hasNormalForm 91、New.Filling.nonempty_linkSplitting 72、New.Data.instIsAdmissibleEFilling 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 35、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 34、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 21、`New.Parameters.pairedOrbitLength_spec` 20、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 19、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 13、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Parameters.exists_isJetConjugation` 10、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2570
+**存在を除く**：New の宣言 10966。枝：C：整な形式は長い 4387、A：短い形式（指数） 987、`New.Data.exists_lowerChain_poincare_eq` 494、B：十分な形式 448、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 85、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 20、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Parameters.exists_isJetConjugation` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2742
 
-**定義の中の定理を除く**：New の宣言 10429。枝：C：整な形式は長い 4199、A：短い形式（指数） 991、`New.Data.exists_lowerChain_poincare_eq` 473、B：十分な形式 426、New.Filling.enorm_amplitudeSum_mul_le 346、ベッセルの系 230、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 187、`New.Data.hasAmplitudeBlocks_scaledPoincare` 97、New.Parameters.exists_hasNormalForm 91、New.Filling.nonempty_linkSplitting 72、New.Data.instIsAdmissibleEFilling 53、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 35、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 34、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 23、`New.Filling.exists_isFillingData` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 21、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 19、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 13、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Parameters.exists_isJetConjugation` 10、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2443
+**定義の中の定理を除く**：New の宣言 10673。枝：C：整な形式は長い 4362、A：短い形式（指数） 1011、`New.Data.exists_lowerChain_poincare_eq` 487、B：十分な形式 476、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、`New.Parameters.norm_jet_le_of_isVacuumCombination` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Parameters.exists_isJetConjugation` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2515
 
-**仮に整理の案 2 も**：New の宣言 10429。枝：C：整な形式は長い 4199、A：短い形式（指数） 991、`New.Data.exists_lowerChain_poincare_eq` 473、B：十分な形式 426、New.Filling.enorm_amplitudeSum_mul_le 346、ベッセルの系 230、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 187、`New.Data.hasAmplitudeBlocks_scaledPoincare` 97、New.Parameters.exists_hasNormalForm 91、New.Filling.nonempty_linkSplitting 72、New.Data.instIsAdmissibleEFilling 53、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 35、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 34、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 23、`New.Filling.exists_isFillingData` 22、`New.Parameters.norm_jet_le_of_isVacuumCombination` 21、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 19、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 13、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Parameters.exists_isJetConjugation` 10、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2443
+**仮に整理の案 2 も**：New の宣言 10673。枝：C：整な形式は長い 4362、A：短い形式（指数） 1011、`New.Data.exists_lowerChain_poincare_eq` 487、B：十分な形式 476、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、A：短い形式（張る） 40、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、`New.Parameters.norm_jet_le_of_isVacuumCombination` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Parameters.exists_isJetConjugation` 15、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2515
 
 ## 5. 枝の頂点を、外から直接使う定理
 
@@ -143,27 +116,27 @@ New の宣言だけの部分グラフで、`star_inequality` を根に支配木�
 |---|---|---|---:|
 | `New.DiscreteSeries.IsSteep.stationaryMatrices_even` | New.Appendix.DiscreteSeries.PositionGroup | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 7 |
 | `New.DiscreteSeries.IsSteep.stationaryPeriodPoint_spec` | New.Appendix.DiscreteSeries.PositionGroup | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 11 |
+| `New.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 15 |
 | `New.Data.finrank_targetForms_ne_zero` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 18 |
-| `New.Data.isDiscreteSeriesBessel_filling_besselSystem` | New.Spanning.Bessel.FillingData | ベッセルの系 | 19 |
 | `New.Data.hasAmplitudeBlocks_scaledPoincare` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.instIsAdmissibleEFilling | 24 |
 | `New.Filling.linkSecondMoment_le_of_le_meetNorm` | New.Spanning.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 24 |
 | `New.Filling.sum_termSize_mul_not_inSameLinkClass_le` | New.Spanning.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 24 |
-| `New.Data.exists_hasNormalForm_resolutionForms` | New.Derivatives.Sharpness.Cases | New.Parameters.exists_hasNormalForm | 25 |
-| `New.DiscreteSeries.IsSteep.exists_stationary_point` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 26 |
-| `New.DiscreteSeries.IsSteep.exists_stationary_point` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 26 |
+| `New.DiscreteSeries.IsSteep.stationaryBesselPoint_spec` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 27 |
 | `New.Filling.sum_termSize_mul_inSameLinkClass_le` | New.Spanning.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 27 |
 | `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` | New.Spanning.RemainingTerms.Gain | New.Filling.nonempty_linkSplitting | 28 |
-| `New.Parameters.exists_hasNormalForm_jetSeries` | New.Derivatives.Vacuum.Divisibility | New.Parameters.exists_hasNormalForm | 28 |
-| `New.Floors.IsCutBessel.formConst_mul_lintegral_le` | New.Spanning.Frames.RealShells | New.Floors.Gauge.lintegral_le_of_shells | 29 |
+| `New.Floors.IsCutBessel.formConst_mul_lintegral_le` | New.Spanning.Archimedean.RealShells | New.Floors.Gauge.lintegral_le_of_shells | 29 |
 | `New.Filling.torsionIndex_mul_discriminant_commonPart_le` | New.Spanning.RemainingTerms.Gain | New.Filling.nonempty_linkSplitting | 30 |
+| `New.Data.hasNormalForm_resolutionForms_atRoot` | New.Derivatives.Sharpness.Cases | New.Parameters.hasNormalForm_atRoot | 35 |
 | `New.Filling.enorm_amplitudeSum_sq_le` | New.Spanning.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 35 |
-| `New.Filling.secondMoment_fixer_isOpenElement_le` | New.Spanning.Unfolding.MomentBounds | New.Filling.sqrt_secondMoment_compl_besselS_le | 35 |
-| `New.Filling.secondMoment_fixer_univ_le` | New.Spanning.Unfolding.MomentBounds | New.Filling.sqrt_secondMoment_compl_besselS_le | 36 |
-| `_private.New.Spanning.Unfolding.FillingAdmissible.0.New.Data.gradedLatticeBasis_filling_eq` | New.Spanning.Unfolding.FillingAdmissible | ベッセルの系 | 37 |
-| `New.Filling.secondMoment_compl_besselS_le` | New.Spanning.Unfolding.SquareExpansion | New.Filling.sqrt_secondMoment_compl_besselS_le | 39 |
-| `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` | New.Spanning.Frames.FiniteShells | New.Floors.Gauge.lintegral_le_of_shells | 41 |
+| `New.Filling.secondMoment_fixer_isOpenElement_le` | New.Spanning.SecondMoment.MomentBounds | New.Filling.sqrt_secondMoment_compl_besselS_le | 35 |
+| `New.Filling.secondMoment_fixer_univ_le` | New.Spanning.SecondMoment.MomentBounds | New.Filling.sqrt_secondMoment_compl_besselS_le | 36 |
+| `_private.New.Spanning.Unfolding.FillingAdmissible.0.New.Data.gradedLatticeBasis_filling_eq` | New.Spanning.Unfolding.FillingAdmissible | New.Data.besselSystem | 37 |
+| `New.Parameters.hasNormalForm_jetSeries_atRoot` | New.Derivatives.Vacuum.Divisibility | New.Parameters.hasNormalForm_atRoot | 38 |
+| `New.Filling.secondMoment_compl_besselS_le` | New.Spanning.RemainingTerms.SquareExpansion | New.Filling.sqrt_secondMoment_compl_besselS_le | 39 |
 | `New.Data.isSpread_goodPoincare` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 42 |
+| `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` | New.Spanning.Frames.FiniteShells | New.Floors.Gauge.lintegral_le_of_shells | 42 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.hasAmplitudeBlocks_scaledPoincare | 45 |
 | `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.instIsAdmissibleEFilling | 45 |
+| `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.hasAmplitudeBlocks_scaledPoincare | 47 |
 | `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.instIsAdmissibleEFilling | 47 |
-| `New.Data.exists_lowerChain_poincare_eq` | New.Reduction.ShortAndEnough | シーソー恒等式 | 53 |
 

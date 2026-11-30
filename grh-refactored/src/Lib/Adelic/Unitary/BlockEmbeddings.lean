@@ -3,7 +3,12 @@ module
 public import Lib.Adelic.Unitary.RationalPoints
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
 
-/-! # Rational points and topology of unitary block embeddings -/
+/-!
+# Block embeddings of adelic unitary groups
+
+Characterize rational points in a block embedding and show that the embedding has closed image
+and induces the topology on its domain.
+-/
 
 @[expose] public section
 

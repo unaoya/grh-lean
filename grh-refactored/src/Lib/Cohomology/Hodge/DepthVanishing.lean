@@ -1,6 +1,7 @@
 module
 
 public import Lib.Cohomology.Hodge.Site
+public import Lib.Cohomology.Etale.BijectiveComparisons
 public import Lib.PadicComparison.Descent.AlmostDescent
 
 /-!

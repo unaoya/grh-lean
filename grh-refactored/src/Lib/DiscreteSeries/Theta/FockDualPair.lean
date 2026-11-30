@@ -3,7 +3,7 @@ module
 public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Algebra.MultivariatePolynomials
-public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Fock.DualPairOperations
 
 /-!
 # Fock space oscillator actions, joint harmonics and Fischer decomposition
@@ -106,16 +106,6 @@ theorem Fock.canonical_commutation (η : R → ℤˣ) (a b : R) (P : MvPolynomia
 
 /-! ### Dual pair data and signs of the variables -/
 
-/-- The dual pair data with sign `σ = 1`, integers `γ` and `γ' + card R`, and variables indexed by
-`R × C` itself. Then `E a b` acts on the rows by `∑ c, raiseOp (a, c) * lowerOp (b, c) + γ δ_ab` and
-on the columns by `-∑ r, raiseOp (r, b) * lowerOp (r, a) + γ' δ_ab`. -/
-abbrev FockDualPair.std [Fintype R]
-    (ε : R → ℤˣ) (ε' : C → ℤˣ) (γ γ' : ℤ) : FockDualPair ε ε' (R × C) where
-  globalSign := 1
-  rowShift := γ
-  columnShift := γ' + Fintype.card R
-  varEquiv := Equiv.refl (R × C)
-
 variable [Fintype R]
 
 variable {ε : R → ℤˣ} {ε' : C → ℤˣ} (T : FockDualPair ε ε' ι) (l : HCParam ε) (l' : HCParam ε')
@@ -123,21 +113,10 @@ variable {ε : R → ℤˣ} {ε' : C → ℤˣ} (T : FockDualPair ε ε' ι) (l 
 
 namespace FockDualPair
 
-/-- The data with rows and columns exchanged: the sign `-σ`, the integers `γ'` and `γ` in this
-order, and the variable of `(c, r)` named as that of `(r, c)`. -/
-abbrev swap : FockDualPair ε' ε ι where
-  globalSign := -T.globalSign
-  rowShift := T.columnShift
-  columnShift := T.rowShift
-  varEquiv := (Equiv.prodComm C R).trans T.varEquiv
-
 omit [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C] [Fintype ι] in
 theorem swap_swap : T.swap.swap = T := by
   simp only [swap, neg_neg]
   rfl
-
-/-- The sign `σ * ε r * ε' c` of the variable in row `r` and column `c`. -/
-abbrev varSign : R × C → ℤˣ := pairSign T.globalSign ε ε'
 
 /-- The signs of the variables as a function on `ι`: the variable `T.varEquiv (r, c)` has the sign
 `σ * ε r * ε' c`. -/
@@ -145,11 +124,6 @@ abbrev varSign : R × C → ℤˣ := pairSign T.globalSign ε ε'
 abbrev indexSign : ι → ℤˣ := T.varSign ∘ T.varEquiv.symm
 
 /-! ### Vacuum weight, the row action, Laplacians and polarisation -/
-
-/-- The weight of the vacuum (the constant polynomial `1`) at a row of sign `s` for the action
-`New.FockDualPair.oscRows`: `γ` minus the number of columns `c` with `σ * s * ε' c ≠ 1`. Each such
-column contributes `-∂ (X * 1) = -1` to `E r r 1`. -/
-def vacuumWeight (s : ℤˣ) : ℤ := T.rowShift - #{c : C | T.globalSign * s * ε' c ≠ 1}
 
 /-- The entry in row `r` of the lowest `K`-type for `l = 2λ`, minus the weight of the vacuum on a
 row of sign `ε r`. -/
@@ -314,11 +288,6 @@ def polarisation (a b : R) (s : ℤˣ) : MvPolynomial ι ℂ :=
 abbrev IsMatchedPair (r : R) (c : C) : Prop :=
   T.centredParam l r = -T.swap.centredParam l' c ∧
     |(Fintype.card R - Fintype.card C : ℤ)| < T.varSign (r, c) * T.centredParam l r
-
-/-- `∂_{a c} ∂_{b c} Φ = 0` whenever `ε a ≠ ε b`. This says that no monomial of `Φ` contains two
-variables of one column `c` from rows of opposite signs. -/
-def IsTermwiseHarmonic : Prop :=
-  ∀ (a b : R) (c : C), ε a ≠ ε b → pderiv (T.varEquiv (a, c)) (pderiv (T.varEquiv (b, c)) Φ) = 0
 
 /-- `Φ` is killed by the Laplacians of the rows: for `ε a ≠ ε b`, the sum of `∂_{a c} ∂_{b c} Φ`
 over the columns `c` where the variable `(a, c)` has sign `-1` is zero. -/

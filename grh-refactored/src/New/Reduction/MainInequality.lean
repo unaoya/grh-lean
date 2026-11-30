@@ -66,7 +66,7 @@ Notions from other files:
 
 The index enters twice, and the table shows the doubled amount. The family has `n ≥ dim / 2`
 members, so `m rem` is at most twice the sum, and twice the sum is at most `f a log⁵ b`. The scales
-are listed in `New.Reduction.Data.Sizes`.
+are listed in `New.Foundation.Fields.Sizes`.
 
 ## Relation to the literature
 

@@ -217,12 +217,6 @@ noncomputable def firstColumnExponent (α : ∀ τ : Φ, n τ → ℕ) : ((τ : 
   (Finsupp.equivFunOnFinite.symm fun x : (τ : Φ) × n τ ↦ α x.1 x.2).embDomain
     (Function.Embedding.sectL ((τ : Φ) × n τ) 0)
 
-lemma firstColumnExponent_injective : Function.Injective (firstColumnExponent (n := n)) := by
-  intro α β h_eq
-  funext τ b
-  exact congrFun (Finsupp.equivFunOnFinite.symm.injective (Finsupp.embDomain_injective _ h_eq))
-    ⟨τ, b⟩
-
 /-- A product over the exponent `firstColumnExponent α` runs over the variables in the first
 columns. -/
 lemma prod_firstColumnExponent {M : Type} [CommMonoid M] (α : ∀ τ : Φ, n τ → ℕ)
@@ -231,12 +225,6 @@ lemma prod_firstColumnExponent {M : Type} [CommMonoid M] (α : ∀ τ : Φ, n τ
   rw [firstColumnExponent, Finsupp.prod_embDomain, Finsupp.prod_fintype _ _ fun x ↦ hf _,
     Fintype.prod_sigma]
   rfl
-
-/-- The polynomial `∏_τ (|α_τ|! / α_τ!) z_τ ^ α_τ` in the first columns `z_τ` of variables, where
-`|α_τ|` is the sum of the exponents at `τ` and `α_τ!` the product of their factorials. -/
-noncomputable def multinomialMonomial (R : Type) [CommRing R] (α : ∀ τ : Φ, n τ → ℕ) :
-    MatrixPoly ((τ : Φ) × n τ) R :=
-  monomial (firstColumnExponent α) (∏ τ : Φ, multinomial univ (α τ) : ℕ)
 
 variable [∀ τ : Φ, DecidableEq (n τ)]
 
@@ -275,94 +263,6 @@ lemma hookNumber_one_row [DecidableEq Φ] {N : Φ → ℕ} (hN : ∀ τ : Φ, 1 
 
 variable [DecidableEq Φ] [Field R] [CharZero R]
 
-/-- Over a field `R` of characteristic zero, assume every row type `n τ` has more than one element
-(`1 < rankAt n τ`) and `κ τ h = 0` for `1 < h < rankAt n τ`, so the weight is one row of length
-`κ τ 1` at each place. Then there is an injective assignment `α` from basis indices
-`i : WeylIndexFamily n κ` to exponent families, with `∑ b, α i τ b = κ τ 1` for every τ. For every
-vector ξ, its polynomial `toPoly n κ ξ = Σ_i (Gξ)_i b_i` (G the Gram matrix, b_i the basis minor
-products) equals `∑ i, ξ i • multinomialMonomial R (α i)`, where `multinomialMonomial R α = ∏_τ
-(|α_τ|!/α_τ!) z_τ^{α_τ}` in the first columns `z_τ` of the variables. -/
-lemma exists_toPoly_eq_sum_multinomialMonomial (h_card : ∀ τ : Φ, 1 < rankAt n τ)
-    (hκ : ∀ (τ : Φ) (h : ℕ), 1 < h → h < rankAt n τ → κ τ h = 0) :
-    ∃ α : WeylIndexFamily n κ → ∀ τ : Φ, n τ → ℕ,
-      Function.Injective α ∧
-      (∀ (i : WeylIndexFamily n κ) (τ : Φ), ∑ b : n τ, α i τ b = κ τ 1) ∧
-      ∀ ξ : WeylIndexFamily n κ → R,
-        toPoly n κ ξ = ∑ i : WeylIndexFamily n κ, ξ i • multinomialMonomial R (α i) := by
-  -- The basis products are distinct monomials. The Fock pairing with them gives the coefficients
-  -- of `toPoly n κ ξ`.
-  let α (i : WeylIndexFamily n κ) (τ : Φ) (b : n τ) : ℕ :=
-    #{j | (i τ).1 ⟨1, h_card τ⟩ j (0 : Fin 1) = b}
-  have h_basis (i : WeylIndexFamily n κ) :
-      nablaBasis R n κ i = monomial (firstColumnExponent (α i)) 1 :=
-    prod_tableauPoly_one_row h_card hκ fun τ ↦ (i τ).1
-  have h_inj : Function.Injective α := fun i j hij ↦
-    (linearIndependent_nablaBasis (R := R)).injective (by rw [h_basis, h_basis, hij])
-  have h_sum (i : WeylIndexFamily n κ) (τ : Φ) : ∑ b : n τ, α i τ b = κ τ 1 := by
-    rw [← card_eq_sum_card_fiberwise fun _ _ ↦ mem_coe.2 (mem_univ _), Finset.card_fin]
-  refine ⟨α, h_inj, h_sum, fun ξ ↦ ?_⟩
-  obtain ⟨c, h_expand⟩ : ∃ c : WeylIndexFamily n κ → R, toPoly n κ ξ =
-      ∑ i : WeylIndexFamily n κ, c i • monomial (firstColumnExponent (α i)) (1 : R) :=
-    ⟨weylGramOver *ᵥ ξ, by simp [toPoly, Fintype.linearCombination_apply, h_basis]⟩
-  -- Pairing with a basis monomial gives `α! * c i = (∏ (κ τ 1)!) * ξ i`.
-  have h_coeff (i : WeylIndexFamily n κ) :
-      c i = ξ i * (∏ τ : Φ, multinomial univ (α i τ) : ℕ) := by
-    let d : R := ∏ τ : Φ, ∏ b : n τ, ((α i τ b)! : R)
-    have h_value : (toPoly n κ ξ).coeff (firstColumnExponent (α i)) = c i := by
-      simp [h_expand, firstColumnExponent_injective.eq_iff, h_inj.eq_iff]
-    have h_factorial : (∏ τ : Φ, (κ τ 1)!) =
-        (∏ τ : Φ, ∏ b : n τ, (α i τ b)!) * ∏ τ : Φ, multinomial univ (α i τ) := by
-      simp only [← prod_mul_distrib, multinomial_spec, h_sum]
-    refine mul_left_cancel₀ (a := d) (by simp [d, prod_ne_zero_iff, factorial_ne_zero]) ?_
-    calc d * c i = fockPairing R (toPoly n κ ξ) (nablaBasis R n κ i) := by
-          rw [fockPairing_comm, h_basis, fockPairing_monomial,
-            prod_firstColumnExponent _ _ fun _ ↦ by simp]
-          simp [d, h_value]
-      _ = (∏ τ : Φ, (κ τ 1)! : ℕ) * ξ i := by
-          rw [fockPairing_toPoly_nablaBasis, hookNumber_one_row h_card hκ, Int.cast_natCast]
-      _ = d * (ξ i * (∏ τ : Φ, multinomial univ (α i τ) : ℕ)) := by
-          simp only [h_factorial, d, cast_mul, cast_prod]
-          ring
-  simp [h_expand, h_coeff, multinomialMonomial, smul_monomial]
-
-/-- Over a field `R` of characteristic zero, assume every row type `n τ` has more than one element
-(`1 < rankAt n τ`) and `κ τ h = 0` for `1 < h < rankAt n τ`, so the weight is one row of length
-`κ τ 1` at each place. Let `A` be a subring of `R`. A vector ξ has all coordinates `ξ i` in `A` if
-and only if its polynomial `toPoly n κ ξ = Σ_i (Gξ)_i b_i` (G the Gram matrix, b_i the basis minor
-products) lies in the `A`-span of the `multinomialMonomial R α` with `∑ b, α τ b = κ τ 1` for all τ.
-Here `multinomialMonomial R α = ∏_τ (|α_τ|!/α_τ!) z_τ^{α_τ}` in the first columns `z_τ` of the
-variables. -/
-lemma toPoly_mem_span_multinomialMonomial_iff (h_card : ∀ τ : Φ, 1 < rankAt n τ)
-    (hκ : ∀ (τ : Φ) (h : ℕ), 1 < h → h < rankAt n τ → κ τ h = 0) (A : Subring R)
-    (ξ : WeylIndexFamily n κ → R) :
-    toPoly n κ ξ ∈ Submodule.span A
-        (multinomialMonomial R '' {α | ∀ τ : Φ, ∑ b : n τ, α τ b = κ τ 1}) ↔
-      ∀ i : WeylIndexFamily n κ, ξ i ∈ A := by
-  obtain ⟨α, h_inj, h_sum, h_eq⟩ := exists_toPoly_eq_sum_multinomialMonomial (R := R) h_card hκ
-  rw [h_eq]
-  refine ⟨fun h_mem i ↦ ?_, fun h_int ↦ Submodule.sum_mem _ fun i _ ↦
-    Submodule.smul_mem _ (⟨ξ i, h_int i⟩ : A) (Submodule.subset_span ⟨α i, h_sum i, rfl⟩)⟩
-  let w : R := (∏ τ : Φ, multinomial univ (α i τ) : ℕ)
-  have hw_ne : w ≠ 0 := cast_ne_zero.2 (prod_ne_zero_iff.2 fun τ _ ↦ (multinomial_pos _ _).ne')
-  -- On the span, the coefficient at the exponent `α i` lies in `A * w`.
-  have h_coeff {f : MatrixPoly ((τ : Φ) × n τ) R} (hf : f ∈ Submodule.span A
-      (multinomialMonomial R '' {α | ∀ τ : Φ, ∑ b : n τ, α τ b = κ τ 1})) :
-      f.coeff (firstColumnExponent (α i)) / w ∈ A := by
-    induction hf using Submodule.span_induction with
-    | mem f hf =>
-      obtain ⟨β, -, rfl⟩ := hf
-      rw [multinomialMonomial, coeff_monomial]
-      split_ifs with hβ
-      · simp only [firstColumnExponent_injective hβ, w, div_self hw_ne, A.one_mem]
-      · simp
-    | zero => simp
-    | add f g _ _ hf hg => simpa [add_div] using A.add_mem hf hg
-    | smul a f _ hf => simpa [mul_div_assoc, Subring.smul_def] using A.mul_mem a.prop hf
-  have h_value : (∑ j : WeylIndexFamily n κ, ξ j • multinomialMonomial R (α j)).coeff
-      (firstColumnExponent (α i)) = ξ i * w := by
-    simp [multinomialMonomial, firstColumnExponent_injective.eq_iff, h_inj.eq_iff, w]
-  simpa only [h_value, mul_div_cancel_right₀ _ hw_ne] using h_coeff h_mem
-
 end New
 
 end OneRow
@@ -373,7 +273,7 @@ end OneRow
 * `New.weylNormSq`: the squared norm `re (ξ* G ξ)` of a complex coordinate vector `ξ`.
 * `New.GL.weylNormSq_weylEval_permArray`: the evaluation vector `New.weylEval` at the permutation
   array of enumerations of the rows has norm `1`.
-* `New.GL.exists_tightFrame`: the hook number times the orthogonal projections of the basis tensors
+* `New.GL.tightFrameVector` and `New.GL.tightFrameVector_spec`: the hook number times the orthogonal projections of the basis tensors
   to the Weyl module form a tight frame of integral vectors; `New.GL.card_columnFilling_le` bounds
   the number of basis tensors.
 -/
@@ -494,19 +394,6 @@ lemma tightFrameVector_spec :
       Finset.single_le_sum (fun S _ ↦ mul_self_nonneg (w S)) (Finset.mem_univ T)
     have h_le : η T ⬝ᵥ weylGram n κ *ᵥ η T ≤ hk ^ 2 := by nlinarith [sq_nonneg (hk - w T)]
     simpa [weylNormSq, dotProduct, mulVec] using (Int.cast_le (R := ℝ)).2 h_le
-
-/-- A tight frame of integral vectors. Let `hk` be the hook number and `⟨ξ, ξ'⟩ = ξ* G ξ'` the form
-of the Gram matrix. There are integral vectors `η T`, one for each basis tensor `T`
-(`New.ColumnFilling`), with `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ` and of norm at most `hk`.
-
-HANDOFF: use `tightFrameVector` and `tightFrameVector_spec`. -/
-lemma exists_tightFrame : ∃ η : ColumnFilling n κ → WeylIndexFamily n κ → ℤ,
-    (∀ ξ : WeylIndexFamily n κ → ℂ,
-      ∑ T : ColumnFilling n κ, (star (Int.cast ∘ η T) ⬝ᵥ weylGramOver *ᵥ ξ) • (Int.cast ∘ η T) =
-        (hookNumber κ (rankAt n) : ℂ) ^ 2 • ξ) ∧
-    ∀ T : ColumnFilling n κ,
-      weylNormSq (Int.cast ∘ η T) ≤ (hookNumber κ (rankAt n) : ℝ) ^ 2 :=
-  ⟨tightFrameVector, tightFrameVector_spec⟩
 
 omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- If all ranks are at most `t ≥ 1` and the diagrams have at most `L` boxes in total, there are at
@@ -735,5 +622,65 @@ variable {Φ n a S : Type} [Fintype Φ] [Fintype n] [CommRing S] [Algebra ℂ S]
 complex a×n matrices η_{τk}. -/
 noncomputable def pairedDetProd : S :=
   ∏ τ : Φ, ∏ k : ι τ, ((η τ k).map (algebraMap ℂ S) * of (Y τ)).det
+
+end New
+
+/-!
+## Duality for Gram norms
+
+For an automorphism `σ` of `ℂ`, we bound the values at `σ ∘ v` of the Gram norm
+`ξ ↦ √(weylNormSq ξ)`, where `New.weylNormSq ξ` is the real part of `ξ* G ξ` for the integer Gram
+matrix `G`. The coordinates are indexed by `New.WeylIndex n κ`: families, one for each `τ : T`, of
+basis tableaux with entries indexed by `n` and column multiplicities `κ τ`.
+-/
+
+namespace New
+
+open Matrix «GL»
+
+variable {T n : Type} [Fintype T] [DecidableEq T] [Fintype n] [DecidableEq n] {κ : T → ℕ → ℕ}
+  (σ : ℂ ≃+* ℂ)
+
+/-- Duality for the Gram norm `ξ ↦ √(weylNormSq ξ)` after an automorphism `σ` of `ℂ`, on vectors
+indexed by `WeylIndex n κ` (families of basis tableaux): here `weylNormSq ξ` is `Re (ξ* G ξ)` for
+the positive definite integer Gram matrix `G = weylGram n κ` of the Weyl-module basis given by these
+tableaux (entries in `n`, column multiplicities `κ τ` for each `τ : T`). If `‖σ (c ⬝ᵥ v)‖ ≤ C` for
+every vector `c` with `‖σ (c ⬝ᵥ w)‖ ≤ √(weylNormSq (σ ∘ w))` for all `w`, then the Gram norm of
+`σ ∘ v` is at most `C`. -/
+lemma sqrt_weylNormSq_le_of_dual {v : WeylIndex n κ → ℂ} {C : ℝ}
+    (h_dual : ∀ c : WeylIndex n κ → ℂ,
+      (∀ w : WeylIndex n κ → ℂ, ‖σ (c ⬝ᵥ w)‖ ≤ √(weylNormSq (σ ∘ w))) → ‖σ (c ⬝ᵥ v)‖ ≤ C) :
+    √(weylNormSq (σ ∘ v)) ≤ C := by
+  -- Test with the functional `w ↦ ⟨σ v, σ w⟩ / N` pulled back through `σ`, where `⟨·, ·⟩` is the
+  -- Gram pairing and `N = √⟨σ v, σ v⟩`.
+  set N : ℝ := √(weylNormSq (σ ∘ v)) with hN
+  let c : WeylIndex n κ → ℂ := σ.symm ∘ ((N : ℂ)⁻¹ • star (σ ∘ v) ᵥ* weylGramOver)
+  have hc (w : WeylIndex n κ → ℂ) :
+      ‖σ (c ⬝ᵥ w)‖ = ‖star (σ ∘ v) ⬝ᵥ weylGramOver *ᵥ (σ ∘ w)‖ / N := by
+    have h_pull (x y : WeylIndex n κ → ℂ) : σ (σ.symm ∘ x ⬝ᵥ y) = x ⬝ᵥ σ ∘ y := by simp [dotProduct]
+    simp [c, h_pull, ← dotProduct_mulVec, inv_mul_eq_div, hN, abs_of_nonneg]
+  -- Cauchy–Schwarz for the positive definite Gram matrix: `c` has norm at most one.
+  have h_norm (w : WeylIndex n κ → ℂ) : ‖σ (c ⬝ᵥ w)‖ ≤ √(weylNormSq (σ ∘ w)) := by
+    rw [hc w]
+    refine div_le_of_le_mul₀ (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) ?_
+    have h_sq : ‖star (σ ∘ v) ⬝ᵥ weylGramOver *ᵥ (σ ∘ w)‖ ^ 2 ≤
+        weylNormSq (σ ∘ w) * weylNormSq (σ ∘ v) :=
+      posDef_cauchy_schwarz weylGramOver_posDef (σ ∘ v) (σ ∘ w)
+    simpa [weylNormSq_nonneg, hN] using Real.abs_le_sqrt h_sq
+  -- At `w = v` the value is `N ^ 2 / N = N`.
+  refine le_of_eq_of_le ?_ (h_dual c h_norm)
+  simp [hc, ← coe_weylNormSq, abs_of_nonneg (weylNormSq_nonneg _), hN]
+
+/-- Triangle inequality for the Gram norm `ξ ↦ √(weylNormSq ξ)` on vectors indexed by
+`WeylIndex n κ` (families of basis tableaux, entries in `n`, column multiplicities `κ τ`), where
+`weylNormSq ξ = Re (ξ* G ξ)` for the positive definite integer Gram matrix `G = weylGram n κ`, after
+an automorphism `σ` of `ℂ`: the Gram norm of `σ` applied to a finite sum of vectors is at most the
+sum of their Gram norms after `σ`. -/
+lemma sqrt_weylNormSq_sum_le {α : Type*} (s : Finset α) (f : α → WeylIndex n κ → ℂ) :
+    √(weylNormSq (σ ∘ ∑ a ∈ s, f a)) ≤ ∑ a ∈ s, √(weylNormSq (σ ∘ f a)) := by
+  -- By duality it suffices to bound a functional `c` of norm at most one on the sum.
+  refine sqrt_weylNormSq_le_of_dual σ fun c hc ↦ ?_
+  calc ‖σ (c ⬝ᵥ ∑ a ∈ s, f a)‖ = ‖∑ a ∈ s, σ (c ⬝ᵥ f a)‖ := by rw [dotProduct_sum, map_sum]
+    _ ≤ ∑ a ∈ s, √(weylNormSq (σ ∘ f a)) := norm_sum_le_of_le s fun a _ ↦ hc (f a)
 
 end New

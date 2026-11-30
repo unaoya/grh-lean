@@ -1,6 +1,7 @@
 module
 
 public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.Cohomology.Etale.ChartedSchemes
 public import Lib.PadicComparison.HodgeTate.GaloisWeight
 public import Lib.PadicComparison.Primitive.ComparisonTheorem
 public import Lib.PadicComparison.Primitive.Periods

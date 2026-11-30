@@ -170,7 +170,8 @@ lemma New.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadFi
   obtain ⟨p, _, -, hp_mem, hp, -⟩ := w.asIdeal.exists_prime_and_absNorm_eq_pow
   -- The places over `p` are `w` and `J` (possibly equal), and `star w` is one of them. Either
   -- `w = J` with `w.q = p ^ 2`, or `w.q = J.q = p` and `(p) = w J`.
-  obtain ⟨J, h_over, h_cases⟩ := QuadField.prime_inert_or_eq_mul (hp := ⟨hp⟩) w hp_mem
+  let : Fact p.Prime := ⟨hp⟩
+  obtain ⟨h_over, h_cases⟩ := QuadField.cofactorPlace_spec w hp_mem
   -- `w` contains `QuadField.betaK d - b` but not its conjugate, which is coprime to it.
   have h_ne : star w ≠ w := by
     intro h_eq
@@ -180,7 +181,9 @@ lemma New.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadFi
       mem_star_place.mp h_mem_star
     exact w.isPrime.notMem_of_isCoprime_of_mem hx_coprime hx h_star_mem
   have hp_star : (p : 𝓞 (QuadField d)) ∈ (star w).asIdeal := by simpa using hp_mem
-  obtain rfl : star w = J := ((h_over (star w)).mp hp_star).resolve_left h_ne
+  have h_star : star w = QuadField.cofactorPlace w hp_mem :=
+    ((h_over (star w)).mp hp_star).resolve_left h_ne
+  rw [← h_star] at h_over h_cases
   -- The inert case `w = J` is excluded, so `w.q = p`.
   obtain rfl : w.q = p := by
     rcases h_cases with ⟨h_inert, -⟩ | ⟨h_norm, -⟩

@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.Periods.StringPowers
-public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.UpperBound.Objects.AdmissibleCombinations
 
 /-!
 # The standard lattice of a graded space, line by line
@@ -286,6 +286,7 @@ lemma mem_lattice_iff {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u) :
   rw [(hL.gradedBasisCoords_spec y).2]
   simp [Y.indexEquiv.surjective.forall, gradedBasisCoords, Sum.forall, and_assoc]
 
+omit [Fintype X] in
 /-- The grading `Y` of the hermitian space `V` gives each basis vector an integer grade: `0` on
 `X ⊕ Unit` and `s - 1 - 2 b` at the vector `b` of the string of length `s`. If the lattice
 `V.lattice 1` has the standard basis for `a`, `π`, `u` (the basis vectors rescaled, except that for
@@ -311,6 +312,7 @@ lemma isGraded (hL : Y.SpansLattice a π u) : Y.IsGraded (V.lattice 1) := by
     · rw [ite_eq_right hb, sub_zero] at h_line ⊢
       simp [mul_ite, ite_mem, h_line]
 
+omit [Fintype X] in
 /-- Let the lattice be spanned by `New.gradedLatticeBasis`. Its intersection
 `Λ⁻ = Y.latticeMinus 1` with the span of the string, onto which `Y.stringProj` projects, is the sum
 of its lines: the multiples of the string vector `b` by the fractional ideal of
@@ -322,6 +324,7 @@ lemma mem_latticeMinus_iff {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u) :
   refine and_congr_right fun hy ↦ ?_
   simp [stringProj_eq_self_iff.1 hy]
 
+omit [Fintype X] in
 /-- Let `Λ = V.lattice 1` have the standard basis for the ideles `a`, `π` and the unitary scale `u`,
 in which the string vector `b` is multiplied by `lineIdele a u b` and, for odd `s`, the last vector
 of `X ⊕ Unit` is combined with the middle one. Let `N = π π̄` be split and squarefree, `P` being the
@@ -483,6 +486,7 @@ noncomputable def stringPoles (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f E)ˣ)
   (Finset.univ ×ˢ (P ∪ P.image star)).filter fun p ↦
     p.1 = p.1.rev ∧ 1 < v (stringLineValue Y a u y p.1 p.2)
 
+omit [Fintype X] in
 lemma mem_stringPoles {y : ι → 𝔸f E} {m : Fin s} {w : FinPlace E} :
     (m, w) ∈ stringPoles Y a u P y ↔
       m = m.rev ∧ (w ∈ P ∨ star w ∈ P) ∧ 1 < v (stringLineValue Y a u y m w) := by
@@ -495,6 +499,7 @@ lemma mem_stringPoles {y : ι → 𝔸f E} {m : Fin s} {w : FinPlace E} :
   · rintro ⟨hm, hw, hv⟩
     exact ⟨hw.imp_right (fun h ↦ ⟨star w, h, star_star _⟩), hm, hv⟩
 
+omit [Fintype X] in
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
 projection to the span of the string of the lattice with standard basis `gradedLatticeBasis` for
 `a`, `π` and any unitary scale `u`, in which the string vector `b` is multiplied by
@@ -521,6 +526,7 @@ lemma stringPoles_nonempty {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
         hπ.v_algebraMap, ite_eq_right hw, one_mul] using mem_Ô.1 (hy_line m) w)
   exact ⟨(m, w), mem_stringPoles.2 ⟨hm, hw, h_pole⟩⟩
 
+omit [Fintype X] in
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
 projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`, and let
 `N = π π̄` be split and squarefree. If some vector of `Λ⁺` lies outside `Λ⁻`, then the length `s`
@@ -538,6 +544,7 @@ noncomputable def localPoleQuotient (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f
     (u : unitary (𝔸f E)) (m : Fin s) (w : FinPlace E) (z y : ι → 𝔸f E) : 𝔸f E :=
   singleAdele w (stringLineValue Y a u z m w / stringLineValue Y a u y m w)
 
+omit [Fintype X] in
 /-- Suppose `Y.SpansLattice a π u`: the lattice of `1` has, up to `GL(Ô)`, the basis
 `gradedLatticeBasis` built from `a`, `π` and the unitary scale `u`. Let `Λ⁻ = Y.latticeMinus 1` and
 `Λ⁺ = Y.latticePlus 1` be its intersection with and its projection to the span of the string. Let
@@ -582,7 +589,7 @@ lemma localPoleQuotient_spec {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
     ext1 w'
     obtain rfl | hne := eq_or_ne w' w
     · change idem {w'} w' * coord z m w' = coord y m w' * singleAdele w' (coord z m w' / coord y m w') w'
-      simp [idem_apply, mul_div_cancel₀ _ h_ne]
+      simp [mul_div_cancel₀ _ h_ne]
     · simp [finAdele_mul_apply, c, localPoleQuotient, singleAdele_of_ne hne, hne]
   refine ⟨hc, hL.mem_latticeMinus_iff.2 ⟨by simp [hy_string, hz_string], fun b ↦ ?_⟩⟩
   suffices idem {w} * (coord z b - c * coord y b) ∈ Ô E by
@@ -594,6 +601,7 @@ lemma localPoleQuotient_spec {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
   · exact mul_mem (idem_mem_Ô _) (sub_mem (by simpa [hb] using hz_line b)
       (mul_mem hc (by simpa [hb] using hy_line b)))
 
+omit [Fintype X] in
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
 projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`. If `y` is
 a vector of `Λ⁺` outside `Λ⁻`, then `s` is odd and `y` generates `Λ⁺` over `Λ⁻` at some place `w`

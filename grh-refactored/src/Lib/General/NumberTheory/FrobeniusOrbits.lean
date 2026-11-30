@@ -1,6 +1,7 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
+public import Lib.General.NumberTheory.FinitePlaces
+public import Lib.General.NumberTheory.CMRootsOfUnity
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 public import Lib.General.LinearAlgebra.HermitianMatrices
 

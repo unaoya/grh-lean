@@ -3,6 +3,7 @@ module
 public import Lib.Adelic.Adeles.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.Spanning.Unfolding.Setup
+public import New.Derivatives.Vacuum.AdelicRepresentatives
 
 /-!
 # Bessel data: level subgroup, Eichler maps and strong approximation for the unipotent group
@@ -27,11 +28,7 @@ with `S.translateByClassReps c d γ` integral of reduction s.
   the frame vectors of index below a and v is orthogonal to these vectors, then the Eichler map
   along x and v, with ς = τ h(v, v), lies in the unipotent group `New.Shape.Form.besselU`; the lemma
   also computes its `New.simpleRootSum`.
-* `New.besselU_dense`, `New.Filling.exists_besselU_approx`: strong approximation for 𝖴.
-* `New.Filling.mem_reducedImage_besselU_iff_exists_termsOver`,
-  `New.Filling.prod_wave_eq_star_unipotentChar`: the rational points of 𝖴 that are integral for a
-  class map onto the reduction of the integral points of 𝖴(𝔸_f), and on them the character at
-  infinity is the conjugate of the finite character at an integral point with the same reduction.
+* `New.besselU_dense`, `New.Filling.besselUApprox_spec`: strong approximation for 𝖴.
 * `New.Filling.exists_besselS_mem_termsOver`: each reduction `s` of an integral element of
   `New.Shape.Form.besselS` is reached from each class c by a rational element of
   `New.Shape.Form.besselS`.
@@ -134,18 +131,28 @@ lemma inclHFin_mem_besselH (k : U 1) : S.inclHFin k ∈ besselH := by
   simp [besselLatticeBasis, floorGroup, inclHFin, toLatticeBasis, Subgroup.mem_subgroupOf,
     val_toBesselH_apply_coe, fromBlocks_multiply, fromCols_mul_fromBlocks, Matrix.one_apply]
 
+/-- The rational-coordinate matrix of a finite adelic Bessel Levi element fixes the same basis
+vectors outside the definite part. -/
+lemma toLatticeBasis_symm_mem_besselH {x : S.GFin} (hx : x ∈ besselH) :
+    S.toLatticeBasis.symm x ∈ besselH := by
+  apply mul_mem (mul_mem _ hx.out) <;> aesop (add simp Matrix.one_apply)
+
+/-- Read the definite block of a finite adelic Bessel Levi element in the rational coordinates.
+Rewritten from `New.Filling.exists_besselS_mem_termsOver`. -/
+noncomputable def besselHFinFactor {x : S.GFin} (hx : x ∈ besselH) : Gf E 𝔰.κ :=
+  besselHFactor (toLatticeBasis_symm_mem_besselH hx) (by simp [← piN_mul_star])
+
+lemma inclHFin_besselHFinFactor {x : S.GFin} (hx : x ∈ besselH) :
+    S.inclHFin (besselHFinFactor hx) = x :=
+  S.toLatticeBasis.eq_symm_apply.1
+    (eq_toBesselHFactor (toLatticeBasis_symm_mem_besselH hx) (by simp [← piN_mul_star])).symm
+
 /-- The image of `S.inclHFin`, the inclusion of the finite adelic points of the unitary group of
 `X₀ = span κ` in the lattice basis, is the group `besselH` of isometries that fix the basis vectors
 outside `κ`. -/
 lemma range_inclHFin : S.inclHFin.range = besselH := by
   refine le_antisymm (Set.range_subset_iff.2 inclHFin_mem_besselH) fun x hx ↦ ?_
-  -- In rational coordinates `x` still fixes the basis vectors outside `κ`, as `S.latticeBasis` and
-  -- its inverse do (the two goals left by `mul_mem`), so it comes from `toBesselH`.
-  have h_mem : S.toLatticeBasis.symm x ∈ besselH := by
-    apply mul_mem (mul_mem _ hx.out) <;> aesop (add simp Matrix.one_apply)
-  have h_unit : IsUnit (S.N : 𝔸f E) := by simp [← piN_mul_star]
-  exact ⟨besselHFactor h_mem h_unit,
-    S.toLatticeBasis.eq_symm_apply.1 (eq_toBesselHFactor h_mem h_unit).symm⟩
+  exact ⟨besselHFinFactor hx, inclHFin_besselHFinFactor hx⟩
 
 /-- The finite image of the rational `toBesselH` of `γ ∈ U(X₀)` is the inclusion `S.inclHFin` of the
 finite adelic image of `γ`. -/
@@ -701,7 +708,7 @@ end New.Filling
 ## Strong approximation for 𝖴, rational terms of given reduction, and freeness
 
 * `New.Filling.unipotentChar_eq_of_mem_principalLevel`,
-  `New.Filling.exists_rat_approx_unipotentChar_eq`: approximation keeps the character
+  `New.Filling.classUnipotentApprox_spec`: approximation keeps the character
   `S.unipotentChar`.
 -/
 
@@ -786,6 +793,89 @@ lemma New.besselU_dense {T : 𝔰.Form E} [IsHermitianUnit T] {T' : 𝔰.Form (�
   obtain ⟨-, h_below⟩ := heisenbergElem_mem_floorUnipotent (T := T) a (v, skewPart t)
   exact ⟨_, unipotentBelow_le_besselU h_below, map_heisenbergElem_finAdele hT a v t⟩
 
+abbrev BesselCoordinate (𝔰 : Shape) :=
+  Σ a : Fin 𝔰.ϱ, Option {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}
+
+/-- Multiply the inverse Heisenberg corrections from the first `j` floors, in descending order. -/
+def besselWord {A : Type} [CommRing A] [StarRing A] [TraceOne A]
+    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : BesselCoordinate 𝔰 → A) :
+    ℕ → T.G
+  | 0 => 1
+  | j + 1 =>
+    if hj : j < 𝔰.ϱ then
+      let a : Fin 𝔰.ϱ := ⟨j, hj⟩
+      (heisenbergElem a (fun i ↦ p ⟨a, some i⟩, skewPart (p ⟨a, none⟩)))⁻¹ * besselWord p j
+    else besselWord p j
+
+private lemma besselWord_mem {A : Type} [CommRing A] [StarRing A] [TraceOne A]
+    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : BesselCoordinate 𝔰 → A) (j : ℕ) :
+    besselWord (T := T) p j ∈ besselU := by
+  induction j with
+  | zero => exact one_mem _
+  | succ j ih =>
+    by_cases hj : j < 𝔰.ϱ
+    · rw [besselWord, dite_eq_left hj]
+      exact mul_mem (inv_mem (unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent _ _).2)) ih
+    · simpa only [besselWord, dite_eq_right hj] using ih
+
+private lemma continuous_besselWord (T : 𝔰.Form (𝔸f E)) [IsHermitianUnit T.splitGram] (j : ℕ) :
+    Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦ besselWord (T := T) p j) := by
+  induction j with
+  | zero => exact continuous_const
+  | succ j ih =>
+    by_cases hj : j < 𝔰.ϱ
+    · let a : Fin 𝔰.ϱ := ⟨j, hj⟩
+      simp only [besselWord, dite_eq_left hj]
+      have h_vec : Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦
+          fun i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} ↦ p ⟨a, some i⟩) :=
+        continuous_pi fun i ↦ continuous_apply (⟨a, some i⟩ : BesselCoordinate 𝔰)
+      have h_skew : Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦ skewPart (p ⟨a, none⟩)) :=
+        (show Continuous (skewPart : 𝔸f E → skewAdjoint (𝔸f E)) by fun_prop).comp
+          (continuous_apply (⟨a, none⟩ : BesselCoordinate 𝔰))
+      exact ((continuous_heisenbergElem_finAdele (T := T) a).comp (h_vec.prodMk h_skew)).inv.mul ih
+    · simpa only [besselWord, dite_eq_right hj] using ih
+
+private lemma map_besselWord {T : 𝔰.Form E} [IsHermitianUnit T]
+    {T' : 𝔰.Form (𝔸f E)} [IsHermitianUnit T'.splitGram]
+    (hT : T.splitGram.map (↑) = T'.splitGram) (p : BesselCoordinate 𝔰 → E) (j : ℕ) :
+    (U.map (algebraMap E (𝔸f E)) (h := hT)) (besselWord (T := T) p j) =
+      besselWord (T := T') (fun i ↦ (p i : 𝔸f E)) j := by
+  induction j with
+  | zero => exact map_one _
+  | succ j ih =>
+    by_cases hj : j < 𝔰.ϱ
+    · simp only [besselWord, dite_eq_left hj, map_mul, map_inv, map_heisenbergElem_finAdele hT, ih]
+    · simp only [besselWord, dite_eq_right hj, ih]
+
+def besselCoordinates {T : 𝔰.Form (𝔸f E)} [IsHermitianUnit T.splitGram]
+    (x : T.G) (i : BesselCoordinate 𝔰) : 𝔸f E :=
+  let a := i.1
+  let p := heisenbergParamsOfColumn a (floorFactors a x).1⁻¹ (eStar a) 1
+  i.2.elim (element * (p.2 : 𝔸f E)) p.1
+
+private lemma besselWord_coordinates {T : 𝔰.Form (𝔸f E)} [IsHermitianUnit T.splitGram]
+    (x : T.G) (j : ℕ) :
+    besselWord (besselCoordinates x) j = (floorFactors j x).2 := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    by_cases hj : j < 𝔰.ϱ
+    · simp [besselWord, floorFactors, splitFloorStep, dite_eq_left hj, ih, besselCoordinates,
+        skewPart, ← add_mul]
+    · simp [besselWord, floorFactors, splitFloorStep, dite_eq_right hj, ih]
+
+private lemma besselWord_coordinates_top {T : 𝔰.Form (𝔸f E)} [IsHermitianUnit T.splitGram]
+    {x : T.G} (hx : x ∈ besselU) :
+    besselWord (besselCoordinates x) 𝔰.ϱ = x := by
+  rw [besselWord_coordinates]
+  obtain ⟨h_floor, h_unip, h_eq⟩ :=
+    floorFactors_spec (j := 𝔰.ϱ) (mem_partialUnitriangularGroup_of_mem_besselU hx)
+  rw [← unipotentBelow_eq_besselU (l := 𝔰.ϱ) le_rfl, h_eq] at hx
+  have h_one := eq_one_of_mem_floorGroup_inf
+    ⟨h_floor, (mul_mem_cancel_right h_unip).1 hx⟩ (.inl le_rfl)
+  rw [h_one, one_mul] at h_eq
+  exact h_eq.symm
+
 end Density
 
 namespace New.Filling
@@ -796,34 +886,59 @@ variable {𝔰 : Shape} {E : Type} [Field E] [CMType E] {S : Filling E 𝔰}
 lemma unipotentChar_one : S.unipotentChar 1 = 1 := by
   simp [unipotentChar, simpleRootSum_eq_zero_of_mem_besselH]
 
-/-- Strong approximation for the unipotent group 𝖴 = `besselU` of block upper unitriangular
-isometries. `K(M) = S.principalLevel` is the group of integral points of `S.GFin` that are congruent
-to `1` modulo `M`. For `x ∈ 𝖴(𝔸_f)` and any `y` in `S.GFin`, some rational `u ∈ 𝖴` has `y⁻¹ x⁻¹ u y`
-in `K(M)`. -/
-lemma exists_besselU_approx {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
-    ∃ u : S.G E, u ∈ besselU ∧ y⁻¹ * (x⁻¹ * S.ratToFin u) * y ∈ S.principalLevel := by
-  -- In rational coordinates `x` lies in the closure of the rational points of `besselU`, and `V` is
-  -- an open neighbourhood of it.
-  let f (z : S.G (𝔸f E)) : S.GFin := y⁻¹ * (x⁻¹ * S.toLatticeBasis z) * y
-  let V : Set (S.G (𝔸f E)) := f ⁻¹' S.principalLevel
-  have h_open : IsOpen V := by
-    refine IsOpen.preimage (f := f) (.subtype_mk ?_ _) ?_
+instance ratMiddleFinHermitian : IsHermitianUnit (S.ratMiddle (𝔸f E)).splitGram := by
+  rw [← S.map_splitGram_ratMiddle E (algebraMap E (𝔸f E))]
+  exact ⟨IsHermitian.map conjTranspose_eq _ fun _ ↦ by simp, isUnit.map (mapMatrix _)⟩
+
+/-- The Heisenberg coordinates whose associated point is in the prescribed congruence coset. -/
+def besselApproxNeighborhood (x y : S.GFin) : Set (BesselCoordinate 𝔰 → 𝔸f E) :=
+  {p | y⁻¹ * (x⁻¹ * S.toLatticeBasis (besselWord p 𝔰.ϱ)) * y ∈ S.principalLevel}
+
+lemma besselApproxNeighborhood_mem_nhds {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
+    besselApproxNeighborhood x y ∈ nhds (besselCoordinates (S.toLatticeBasis.symm x)) := by
+  have h_cont := continuous_besselWord (S.ratMiddle (𝔸f E)) 𝔰.ϱ
+  have h_open : IsOpen (besselApproxNeighborhood x y) := by
+    unfold besselApproxNeighborhood
+    refine IsOpen.preimage (f := fun p ↦ y⁻¹ * (x⁻¹ * S.toLatticeBasis (besselWord p 𝔰.ϱ)) * y)
+      (.subtype_mk ?_ _) ?_
     · simp only [Subgroup.coe_mul, InvMemClass.coe_inv]
       fun_prop
     · rw [S.principalLevel_eq_unitaryLevel]
       exact (isOpen_intGL isOpen_Ô).preimage_val.and isOpen_Ô.matrix.preimage_of_continuous
-  have hxV : S.toLatticeBasis.symm x ∈ V := by simp [V, f, one_mem]
-  have hx_bes : S.toLatticeBasis.symm x ∈ besselU :=
+  refine h_open.mem_nhds ?_
+  have h_bessel : S.toLatticeBasis.symm x ∈ besselU :=
     toLatticeBasis_mem_besselU.1 (by simpa using hx)
+  simp [besselApproxNeighborhood, besselWord_coordinates_top h_bessel]
+
+/-- A rational unipotent point in the prescribed congruence neighborhood, obtained from the
+finite adelic Heisenberg coordinates and a numbered integral basis.
+Rewritten from `New.Filling.exists_besselU_approx`. -/
+noncomputable def besselUApprox {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) : S.G E :=
+  besselWord (finAdeleVectorRepresentative basis (besselCoordinates (S.toLatticeBasis.symm x))
+    (besselApproxNeighborhood_mem_nhds hx y)) 𝔰.ϱ
+
+/-- The approximating point is unipotent and has the required congruence.
+Rewritten from `New.Filling.exists_besselU_approx`. -/
+lemma besselUApprox_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
+    besselUApprox basis hx y ∈ besselU ∧
+      y⁻¹ * (x⁻¹ * S.ratToFin (besselUApprox basis hx y)) * y ∈ S.principalLevel := by
+  let z := besselCoordinates (S.toLatticeBasis.symm x)
+  let p := finAdeleVectorRepresentative basis z (besselApproxNeighborhood_mem_nhds hx y)
+  refine ⟨besselWord_mem p _, ?_⟩
   let φ : S.G E →* S.G (𝔸f E) :=
     U.map (algebraMap E (𝔸f E)) (h := S.map_splitGram_ratMiddle E (algebraMap E (𝔸f E)))
-  obtain ⟨_, hzV, u, hu, rfl⟩ : (V ∩ besselU.map φ).Nonempty :=
-    mem_closure_iff.1 (besselU_dense (S.map_splitGram_ratMiddle E _) hx_bes) V h_open hxV
-  have h_map : S.ratToFin u = S.toLatticeBasis (φ u) := by
+  have h_map (u : S.G E) : S.ratToFin u = S.toLatticeBasis (φ u) := by
     apply S.toLatticeBasis.symm.injective
     ext
     simp [φ, ratToFin, adelicToFin, ratToAdelic, U.map]
-  exact ⟨u, hu, by simpa [V, f, h_map] using hzV⟩
+  change y⁻¹ * (x⁻¹ * S.ratToFin (besselWord p 𝔰.ϱ)) * y ∈ S.principalLevel
+  rw [h_map]
+  have h_word := map_besselWord (S.map_splitGram_ratMiddle E (algebraMap E (𝔸f E))) p 𝔰.ϱ
+  change φ (besselWord p 𝔰.ϱ) = _ at h_word
+  rw [h_word]
+  exact finAdeleVectorRepresentative_spec basis z (besselApproxNeighborhood_mem_nhds hx y)
 
 /-- Let `u`, `v` lie in the unipotent group `besselU` inside the finite adelic unitary group
 `S.GFin`. Let `g` be a finite adelic point of U(X₀), the unitary group `U 1` of the identity form on
@@ -866,20 +981,6 @@ lemma mem_termsOver_reduction_iff {c d : S.Classes} {γ : S.G E} {k : S.latticeS
   · rintro ⟨k', h_kernel, h_position⟩
     exact ⟨k * k', by simp [MonoidHom.mem_ker.1 h_kernel], eq_inv_mul_iff_mul_eq.1 h_position⟩
 
-/-- Let `γ` be a rational point of `𝖴 = besselU` with `h_c⁻¹ γ h_c` integral, where `h_c` represents
-the class `c`, and let `k` be an integral point of `𝖴(𝔸_f)` with the same reduction at the chosen
-places as `h_c⁻¹ γ h_c`. Let `σ = simpleRootSum` be the sum of the entries just above the diagonal
-on the frame e₁, …, e_ϱ, z, and `γ_v = S.ratToInf γ v` the image of `γ` at the infinite place `v`,
-in the rescaled basis. With `wave x = exp (x - x̄)`, the product of the numbers `wave (σ γ_v)` over
-all `v` is the complex conjugate of `S.unipotentChar k = ψ_f(-σ(k) / (M ϖ))`. Here `ψ_f` is the
-standard character of the finite adeles, `M = S.M` is the level and `ϖ` generates the different. -/
-theorem prod_wave_eq_star_unipotentChar {c : S.Classes} {γ : S.G E} (hγ : γ ∈ besselU)
-    {k : S.latticeStabilizer} (hk : (k : S.GFin) ∈ besselU)
-    (h_over : γ ∈ S.termsOver c (S.reduction k) c) :
-    ∏ v : InfinitePlace E, wave (simpleRootSum (S.ratToInf γ v)) = star (S.unipotentChar k) := by
-  rw [prod_wave_simpleRootSum_ratToInf, unipotentChar_eq_of_mem_principalLevel hk
-    (ratToFin_mem_besselU_iff.2 hγ) c.out (mem_termsOver_reduction_iff.1 h_over)]
-
 /-- Let `c`, `d` be classes, that is, double cosets in U(X₀)(E⁺) \ U(X₀)(𝔸_f) / `S.sourceLevel`,
 with chosen representatives `h_c = S.classRep c` and `h_d`. Let `S` satisfy the standing hypotheses
 `S.IsAdmissible`; they include that `S.sourceLevel` is the preimage in U(X₀)(𝔸_f) of the principal
@@ -910,39 +1011,29 @@ lemma eq_and_mem_classUnipotent_of_besselS [hS : S.IsAdmissible] {c d : S.Classe
     eq_and_eq_one_of_doubleCoset_rep Quotient.out_eq h_free η h_level
   exact ⟨rfl, by simpa using hu, by simpa [translateByClassReps] using hγ_level⟩
 
-/-- Let `S` be admissible (`S.IsAdmissible`), `c` a class in `S.Classes` with representative `h_c`,
-and `u` in `𝖴(𝔸_f)`. There is a rational `u₀ ∈ 𝖴` such that
-`S.translateByClassReps c c u₀ = h_c⁻¹ u₀ h_c` lies in `u K(M)`, with `K(M) = S.principalLevel`.
-Moreover `S.unipotentChar`, the character u ↦ ψ_f(−σ(u)/(Mϖ)), takes the same value at
-`S.ratToFin u₀` and at `u`. -/
-lemma exists_rat_approx_unipotentChar_eq [_hS : S.IsAdmissible] (c : S.Classes) {u : S.GFin}
-    (hu : u ∈ besselU) :
-    ∃ u₀ : S.G E, u₀ ∈ besselU ∧
-      u⁻¹ * S.translateByClassReps c c u₀ ∈ S.principalLevel ∧
+/-- Approximate a finite adelic unipotent point after conjugating by the class representative.
+Rewritten from `New.Filling.exists_rat_approx_unipotentChar_eq`. -/
+noncomputable def classUnipotentApprox {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (c : S.Classes) {u : S.GFin} (hu : u ∈ besselU) : S.G E :=
+  besselUApprox basis ((besselS_le_normalizer_besselU (classRep_mem_besselS c) u).1 hu) (S.classRep c)
+
+/-- The approximating point preserves the character as well as the congruence.
+Rewritten from `New.Filling.exists_rat_approx_unipotentChar_eq`. -/
+lemma classUnipotentApprox_spec [_hS : S.IsAdmissible] {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) {u : S.GFin} (hu : u ∈ besselU) :
+    let u₀ := classUnipotentApprox basis c hu
+    u₀ ∈ besselU ∧ u⁻¹ * S.translateByClassReps c c u₀ ∈ S.principalLevel ∧
       S.unipotentChar (S.ratToFin u₀) = S.unipotentChar u := by
-  -- Approximate `h_c u h_c⁻¹`, which is unipotent as `besselS` normalises `besselU`.
+  intro u₀
   have h_conj : S.classRep c * u * (S.classRep c)⁻¹ ∈ besselU :=
     (besselS_le_normalizer_besselU (classRep_mem_besselS c) u).1 hu
-  obtain ⟨u₀, hu₀, h_approx⟩ := exists_besselU_approx h_conj (S.classRep c)
+  obtain ⟨hu₀, h_approx⟩ := besselUApprox_spec basis h_conj (S.classRep c)
   have h_level : u⁻¹ * S.translateByClassReps c c u₀ ∈ S.principalLevel := by
+    change (S.classRep c)⁻¹ * ((S.classRep c * u * (S.classRep c)⁻¹)⁻¹ *
+      S.ratToFin u₀) * S.classRep c ∈ S.principalLevel at h_approx
     simpa [translateByClassReps, mul_assoc] using h_approx
-  exact ⟨u₀, hu₀, h_level,
+  exact ⟨hu₀, h_level,
     unipotentChar_eq_of_mem_principalLevel hu (ratToFin_mem_besselU_iff.2 hu₀) c.out h_level⟩
-
-/-- Let `S` be admissible. For each class `c` with representative `h_c`, the rational points `γ` of
-`𝖴 = besselU` with `h_c⁻¹ γ h_c` integral map onto `S.reducedImage besselU`, the reduction of the
-integral points of `𝖴(𝔸_f)`: an element `s` lies in this group if and only if it is the reduction of
-some `h_c⁻¹ γ h_c`. -/
-theorem mem_reducedImage_besselU_iff_exists_termsOver [hS : S.IsAdmissible] (c : S.Classes)
-    {s : S.ResidueGL} :
-    s ∈ S.reducedImage besselU ↔ ∃ γ : S.G E, γ ∈ besselU ∧ γ ∈ S.termsOver c s c := by
-  constructor
-  · rintro ⟨k, hk, rfl⟩
-    obtain ⟨γ, hγ, h_level, -⟩ := exists_rat_approx_unipotentChar_eq c hk
-    exact ⟨γ, hγ, mem_termsOver_reduction_iff.2 h_level⟩
-  · rintro ⟨γ, hγ, k, rfl, h_position⟩
-    exact ⟨k, by simpa [mem_subgroupOf, h_position] using hγ.translateByClassReps_mem_besselU c,
-                   rfl⟩
 
 /-- Let `S` satisfy the standing hypotheses `S.IsAdmissible`. They include that `S.sourceLevel` is
 the preimage in U(X₀)(𝔸_f) of `S.principalLevel`, the kernel of reduction at the chosen places. Let
@@ -956,11 +1047,17 @@ lemma exists_besselS_mem_termsOver [hS : S.IsAdmissible] (c : S.Classes) {s : S.
   obtain ⟨k, hk, rfl⟩ := hs
   -- Split `h_c k = u * S.inclHFin g`, approximate `u` by a rational `x`, and write `g` as
   -- `stdEmbFin η * d.out * a` with `η` rational, `d` a class and `a ∈ S.sourceLevel`.
-  obtain ⟨u, hu, h, hh, h_split⟩ :
-      ∃ u ∈ besselU, ∃ h ∈ besselH, S.classRep c * (k : S.GFin) = u * h :=
-    mem_besselS.1 (mul_mem (classRep_mem_besselS c) hk)
-  obtain ⟨g, rfl⟩ := S.range_inclHFin.ge hh
-  obtain ⟨x, hx, h_approx⟩ := exists_besselU_approx hu (S.inclHFin g)
+  let factors := Floors.FloorGroups.besselGroupFactors (S.classRep c * (k : S.GFin))
+  obtain ⟨hu, hh, h_factors⟩ :=
+    Floors.FloorGroups.besselGroupFactors_spec (mul_mem (classRep_mem_besselS c) hk)
+  let u := factors.1
+  let g := besselHFinFactor hh
+  have h_split : S.classRep c * (k : S.GFin) = u * S.inclHFin g := by
+    rw [inclHFin_besselHFinFactor hh]
+    exact h_factors
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  let x := besselUApprox basis hu (S.inclHFin g)
+  obtain ⟨hx, h_approx⟩ := besselUApprox_spec basis hu (S.inclHFin g)
   obtain ⟨d, η, a, hg⟩ : ∃ (d : S.Classes) (η : U (stdSpace E 𝔰.κ).J) (a : S.sourceLevel),
       g = stdEmbFin η * d.out * a :=
     exists_eq_map_mul_rep_mul stdEmbFin S.sourceLevel Quotient.out_eq g

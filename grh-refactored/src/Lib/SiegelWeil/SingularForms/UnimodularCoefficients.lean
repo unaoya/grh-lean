@@ -475,7 +475,14 @@ lemma exists_eq_radicalElement_mul_actsOnFrame {g : G E s} {α : Matrix Unit Uni
       g.adeleMatrix * (A.iAdelic * B.kAdelic) = A.kAdelic * β + A.iAdelic * (B.kAdelic * γ) := by
     simpa [comp_kAdelic, fromCols_ext_iff, fromCols_mul_fromBlocks, Matrix.mul_assoc] using hg
   -- `A` splits `g` as a radical element times a Levi element, with `g₀` on the complement.
-  obtain ⟨c, z, t, g₀, hg_eq, -, hg₀⟩ := A.exists_eq_radicalElement_mul_levi h_line
+  let t := A.frameActionGL h_line
+  let g₀ := A.frameLeviElement h_line
+  let c := A.frameRadicalColumn g t.val
+  let z := A.frameRadicalCenter g t.val
+  have hg_eq : g = A.radicalElement c z * A.levi (t, g₀) :=
+    A.eq_frameRadical_mul_levi (a := t) h_line
+  have hg₀ : g₀.adeleMatrix = A.iCoord * (g.adeleMatrix * A.iAdelic) :=
+    A.adeleMatrix_frameLeviElement h_line
   have h_compl :
       (A.levi (t, g₀)).adeleMatrix * (A.iAdelic * B.kAdelic) = A.iAdelic * (B.kAdelic * γ) := by
     simp [Splitting.levi, hg₀, h_rest, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add]

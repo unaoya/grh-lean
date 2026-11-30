@@ -1,7 +1,7 @@
 module
 
 public import New.UpperBound.Divisibility.ChainValuation
-public import New.UpperBound.Objects.CharactersAtLevel
+public import New.UpperBound.Divisibility.CharactersAtLevel
 
 /-!
 # Valuations of lifts at non-split primes
@@ -176,6 +176,17 @@ lemma IsMarked.neighborCharge_ne_zero_or_partner (hΛ : D.IsMarked Λ) {ι : Typ
     · exact .inl (h_marked hτ hb 1)
     · exact .inr (h_unmarked h_partner (by rwa [h_same (.inr hτ)]))
 
+/-- The first `i` indices in the supplied numbering for a neighbouring lattice.
+Rewritten from `New.Data.IsMarked.exists_eq_mul_neighborDiagonal_mul`. -/
+def neighborPrefix {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
+    (i : ℕ) (hi : i ≤ Fintype.card ι) : Finset ι :=
+  univ.map ((Fin.castLEEmb hi).trans order.symm.toEmbedding)
+
+@[simp]
+lemma card_neighborPrefix {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
+    (i : ℕ) (hi : i ≤ Fintype.card ι) : #(neighborPrefix order i hi) = i := by
+  simp [neighborPrefix]
+
 /-- Suppose that each component `g l` lies in the double coset `basicDoubleCoset ι l i` of
 `diag(ϖ 1_i, 1)` under the group `localIntGL` of integral invertible matrices, for some `i ≤ 𝔯`.
 Then `g` is, up to integral invertible factors on both sides, the diagonal `neighborDiagonal p Λ J`
@@ -189,10 +200,15 @@ lemma IsMarked.exists_eq_mul_neighborDiagonal_mul (hΛ : D.IsMarked Λ) {ι : Ty
       (∀ l : Λ, b l ∈ localIntGL ι l.val) ∧
       g = a * neighborDiagonal p Λ J * b := by
   classical
-  choose i hi hg using hg
-  have h_subset (l : FinPlace D.E) (hl : l ∈ Λ) : ∃ J ⊆ (univ : Finset ι), #J = i ⟨l, hl⟩ :=
-    exists_subset_card_eq (le_card_of_mem_basicDoubleCoset (hg ⟨l, hl⟩))
-  choose! J _ hJ using h_subset
+  let i (l : Λ) := Nat.find (hg l)
+  have hi (l : Λ) := (Nat.find_spec (hg l)).1
+  have hg' (l : Λ) : g l ∈ basicDoubleCoset ι l.val (i l) := (Nat.find_spec (hg l)).2
+  have h_card (l : Λ) : i l ≤ Fintype.card ι := le_card_of_mem_basicDoubleCoset (hg' l)
+  refine Trunc.induction_on (Fintype.truncEquivFin ι) fun order ↦ ?_
+  let J (l : FinPlace D.E) : Finset ι :=
+    if hl : l ∈ Λ then neighborPrefix order (i ⟨l, hl⟩) (h_card ⟨l, hl⟩) else ∅
+  have hJ (l : FinPlace D.E) (hl : l ∈ Λ) : #(J l) = i ⟨l, hl⟩ := by
+    simp [J, hl]
   have h_coset (l : Λ) :
       g l ∈ DoubleCoset.doubleCoset (neighborDiagonal p Λ J l) (localIntGL ι l.val)
         (localIntGL ι l.val) := by
@@ -200,7 +216,7 @@ lemma IsMarked.exists_eq_mul_neighborDiagonal_mul (hΛ : D.IsMarked Λ) {ι : Ty
       simp [← v_algebraMap_eq_valuation, ← hΛ.valuation_natCast_eq_exp_neg_one l.2]
     rw [neighborDiagonal, ← basicDoubleCoset_eq (diagGL_mem_basicDoubleCoset h_unif (J l)).1,
       hJ l l.2]
-    exact hg l
+    exact hg' l
   have h_decomp (l : Λ) :
       ∃ a ∈ localIntGL ι l.val, ∃ b ∈ localIntGL ι l.val,
         g l = a * neighborDiagonal p Λ J l * b :=
@@ -871,7 +887,7 @@ lemma IsWeakChainDatum.heckeTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ) {p :
   · obtain ⟨-, h_chain⟩ := h_chain x hx φ hφ
     have h_power : (p : ℂ) ^ D.transferExponent p = p ^ (D.transferExponent p - u : ℤ) * p ^ u := by
       rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (NeZero.ne _), sub_add_cancel]
-    simp [IsMarked.heckeTransferCoeff, h_power, mul_smul, ← h_chain, smul_sum, c, u]
+    simp [IsMarked.heckeTransferCoeff, h_power, mul_smul, ← h_chain, smul_sum, u]
 
 /-! ## The valuation on the image of the scaled Hecke operators -/
 

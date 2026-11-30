@@ -28,7 +28,7 @@ form p^κ E^s and z^a are shown to lie in it.
   a path of safe moves.
 * `New.Lift.KummerChart.PairingSide.liftIdeal`, `New.Lift.KummerChart.PairingSide.KillsCokernel`:
   the ideal J_l(i); p^κ E^s lies in J_0(i) with r = 0.
-* `New.Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal`: z^a ∈ J_0(i) with r = p^{κ+1} and
+* `New.Lift.KummerChart.PairingSide.liftIdealExponent_spec`: z^a ∈ J_0(i) with r = p^{κ+1} and
   (p − 1)a ≤ e(ω + κ), where the jumps are ≤ ω and e is the ramification index.
 * `New.Lift.KummerChart.PairingSide.killsCokernel_of_isUnramified`: on an unramified chart with p ≥
   5, p^s E^t ∈ J_0(i), r = 0, when the jumps are ≤ (p − 3)(s + t).
@@ -949,15 +949,10 @@ lemma mem_liftIdeal_of_mul_E_pow {S : PairingSide O} {r : ℕ} {i : Letter} {a c
     exact mem_of_dvd _ (mul_dvd_mul (pow_dvd_pow _ (by omega)) (pow_dvd_pow _ (by omega))) h_base
   | succ n ih =>
     -- Choose `g` with `g E = ω E` and `zτ q = ω ^ (n + 1) - 1`, where `υ q = p ^ cost + E b₁`.
-    obtain ⟨g, ω, υ, q, hE, -, h_div, hq⟩ :
-        ∃ (g : k.galMonoid) (ω : Ainfˣ) (υ q : Ainf),
-          g • (k.frobE 0).val = ω.val * (k.frobE 0).val ∧
-          (∀ s : k.S, (k.frobE 0).val ∣ g • s.val - s.val) ∧
-          (k.frobE 0).val ∣ υ * q - p ^ cost 0 (n + 1) ∧
-          k.zTau * q = (ω : Ainf) ^ (n + 1) - 1 :=
-      exists_smul_frobE_eq_mul_and_zTau_mul_eq 0 n.cast_add_one_ne_zero
-    obtain ⟨b₁, hb₁⟩ := h_div
-    have hE' : g • k.E.1 = ω * k.E := by simpa [Chart.frobE] using hE
+    obtain ⟨g, ω, υ, q, step⟩ :=
+      exists_isDepthStep (k := k) (n := ↑(n + 1 : ℕ)) 0 (by exact_mod_cast n.succ_ne_zero)
+    obtain ⟨b₁, hb₁⟩ := step.frobE_dvd_mul_sub_pow
+    have hE' : g • k.E.1 = ω * k.E := by simpa [Chart.frobE] using step.smul_frobE
     have hb₁' : υ * q - p ^ cost 0 (n + 1) = k.E * b₁ := by simpa [Chart.frobE] using hb₁
     -- `g` multiplies `z` by `1 + τ E v`, hence `z ^ a` by `1 + τ E v b₂`.
     obtain ⟨v, hv⟩ : k.zTau * k.E ∣ g • k.z - k.z := zTau_mul_E_dvd_smul_sub g k.z
@@ -970,7 +965,7 @@ lemma mem_liftIdeal_of_mul_E_pow {S : PairingSide O} {r : ℕ} {i : Letter} {a c
         p ^ c * (k.z.1 ^ a * (1 + tau * k.E * v * b₂)) * (ω ^ (n + 1) * k.E.1 ^ (n + 1)) := by
       simp [hE', hz, mul_pow, eq_add_of_sub_eq hb₂, add_comm]
     have hq' : k.z.1 * tau * q = (ω : Ainf) ^ (n + 1) - 1 := by
-      simpa [zTau, mul_comm tau] using hq
+      simpa only [zTau, mul_comm tau, zpow_natCast, Units.val_pow_eq_pow_val] using step.zTau_mul_eq_pow_sub_one
     -- The derivation by `g`, with multiplier `z υ`, trades one `E` for `p ^ cost z`.
     let β : Ainf := k.z * b₁ + υ * v * b₂ * ω ^ (n + 1)
     have h_der : k.zTau * k.E *
@@ -1109,21 +1104,27 @@ lemma initialLiftIdealExponent_spec (S : PairingSide O) (κ : ℕ) (i : Letter) 
       ((a.val * c + b.val) ^ κ) (p_pow_mem_liftIdeal_self (S := S) (i := i) (l := 0))
   · omega
 
-/-- Let `S` be a side, and for every letter `i` let every element of `S.jumpSet i`, the jump set of
-`S` at `i`, be at most `ω`. Then some power `z ^ a` of the coordinate `z = k.z` of the Kummer chart
-`k` with `(p - 1) * a ≤ e * (ω + κ)`, where `e = k.e` is the ramification index, lies in
-`S.liftIdeal (p ^ (κ + 1)) 0 i` for every letter `i`. -/
-lemma exists_z_pow_mem_liftIdeal {S : PairingSide O} {ω : ℕ}
+open scoped Classical in
+/-- The least power of the chart coordinate which belongs to every lift ideal at this modulus.
+Rewritten from `New.Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal`. -/
+noncomputable def liftIdealExponent (S : PairingSide O) (κ : ℕ) : ℕ :=
+  Nat.find (show ∃ a : ℕ, ∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i from
+    ⟨S.initialLiftIdealExponent (κ + 1), S.initialLiftIdealExponent_spec (κ + 1)⟩)
+
+open scoped Classical in
+/-- The least power belongs to every lift ideal and satisfies the jump bound.
+Rewritten from `New.Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal`. -/
+lemma liftIdealExponent_spec {S : PairingSide O} {ω : ℕ}
     (h_jumps : ∀ i : Letter, ∀ u ∈ S.jumpSet i, u ≤ ω) (κ : ℕ) :
-    ∃ a : ℕ, (∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i) ∧
+    let a := S.liftIdealExponent κ
+    (∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i) ∧
       (p - 1) * a ≤ k.e * (ω + κ) := by
-  -- Take the least `a` with `z ^ a` in the ideals. As `z ^ e ∈ (E, p)`, the power
-  -- `z ^ (a + e * (ω + κ))` lies in the ideals of level one; coming down gives
-  -- `z ^ ((a + e * (ω + κ)) / p)`, so this exponent is at least `a`.
-  obtain ⟨a, h_min⟩ : ∃ a : ℕ, Minimal
-      (fun a : ℕ ↦ ∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i) a :=
-    exists_minimal_of_wellFoundedLT _
-      ⟨S.initialLiftIdealExponent (κ + 1), S.initialLiftIdealExponent_spec (κ + 1)⟩
+  -- Increasing the exponent by e(ω + κ) gives membership at level one. Descent divides
+  -- the resulting exponent by p, and the least exponent is no larger than this quotient.
+  let a := S.liftIdealExponent κ
+  have h_start : ∃ b : ℕ, ∀ i : Letter, k.z.val ^ b ∈ S.liftIdeal (p ^ (κ + 1)) 0 i :=
+    ⟨S.initialLiftIdealExponent (κ + 1), S.initialLiftIdealExponent_spec (κ + 1)⟩
+  have h_mem : ∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i := Nat.find_spec h_start
   obtain ⟨u, v, h_span⟩ : ∃ u v : k.S, u * k.E + v * p = k.z ^ k.e :=
     Ideal.mem_span_pair.1 k.z_pow_mem_span
   have h_z_pow : u.val * k.E.val + v.val * p = k.z.val ^ k.e := by
@@ -1132,14 +1133,15 @@ lemma exists_z_pow_mem_liftIdeal {S : PairingSide O} {ω : ℕ}
       S.liftIdeal (p ^ (κ + 1)) 1 (k.letterFrob i) := by
     rw [pow_add k.z.val, pow_mul, ← h_z_pow]
     exact mul_add_pow_mem_of_mul_pow_mem
-      (mul_E_pow_mem_liftIdeal_one (h_min.prop _) (h_jumps _)) p_pow_mem_liftIdeal_self
+      (mul_E_pow_mem_liftIdeal_one (h_mem _) (h_jumps _)) p_pow_mem_liftIdeal_self
   have h_down (i : Letter) : k.z.val ^ ((a + k.e * (ω + κ)) / p) ∈
       S.liftIdeal (p ^ (κ + 1)) 0 i := by
     simpa using mem_liftIdeal_zero_of_mem_liftIdeal_one_letterFrob 0 0 (Nat.mul_div_le _ p)
       (by simpa using h_up i)
       (by rw [padicValNat_mul_div_factorial])
-  have h_mul_le : a * p ≤ a + k.e * (ω + κ) := Nat.mul_le_of_le_div p _ _ (h_min.le h_down)
-  refine ⟨a, h_min.prop, ?_⟩
+  have h_le : a ≤ (a + k.e * (ω + κ)) / p := Nat.find_min' h_start h_down
+  have h_mul_le : a * p ≤ a + k.e * (ω + κ) := Nat.mul_le_of_le_div p _ _ h_le
+  refine ⟨h_mem, ?_⟩
   rw [Nat.sub_one_mul, Nat.mul_comm p a]
   omega
 
@@ -1153,11 +1155,13 @@ lemma killsCokernel_zero_zero_of_small_jumps {S : PairingSide O} {ω : ℕ}
     (h_wt : ∀ i : Letter, ∀ u ∈ S.jumpSet i, u ≤ ω) (h_small : k.e * ω ≤ p - 2) (i : Letter) :
     S.KillsCokernel i 0 0 := by
   -- Some `z ^ a` with `(p - 1) a ≤ e ω` lies in the ideals modulo `p`; here this forces `a = 0`.
-  obtain ⟨a, h_mem, h_le : (p - 1) * a ≤ k.e * ω⟩ := exists_z_pow_mem_liftIdeal h_wt 0
+  let a := S.liftIdealExponent 0
+  obtain ⟨h_mem, h_le⟩ : (∀ j : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (0 + 1)) 0 j) ∧
+      (p - 1) * a ≤ k.e * ω := by simpa only [Nat.add_zero] using liftIdealExponent_spec h_wt 0
   have h_two : 2 ≤ p := (Fact.out : p.Prime).two_le
-  obtain rfl : a = 0 := Nat.lt_one_iff.1 (Nat.lt_of_mul_lt_mul_left (a := p - 1) (by omega))
+  have ha : a = 0 := Nat.lt_one_iff.1 (Nat.lt_of_mul_lt_mul_left (a := p - 1) (by omega))
   -- Nakayama's lemma drops the modulus `p`.
-  exact killsCokernel_of_p_pow_mem_liftIdeal (by simpa using h_mem i)
+  exact killsCokernel_of_p_pow_mem_liftIdeal (by simpa [ha] using h_mem i)
 
 /-- Let the Kummer chart `k` be unramified (`k.E = k.z + p` and `k.e = 1`) and `p ≥ 5`. If at every
 letter `j` all elements of `S.jumpSet j`, the jump set of the lattice Y of `S`, are at most
@@ -1169,10 +1173,11 @@ lemma killsCokernel_of_isUnramified {S : PairingSide O} {i : Letter} (s t : ℕ)
     (hp : 5 ≤ p) : S.KillsCokernel i s t := by
   -- All `p ^ (s + t - m) * z ^ m` lie in the ideal modulo `p ^ (s + t + 1)`. By Nakayama the
   -- modulus can be dropped, and `p ^ s * (z + p) ^ t` is a combination of these monomials.
-  obtain ⟨b, hb_mem, hb_le⟩ : ∃ b : ℕ,
+  let b := S.liftIdealExponent (s + t)
+  obtain ⟨hb_mem, hb_le⟩ :
       (∀ i : Letter, k.z.1 ^ b ∈ S.liftIdeal (p ^ (s + t + 1)) 0 i) ∧
         (p - 1) * b ≤ k.e * ((p - 3) * (s + t) + (s + t)) :=
-    exists_z_pow_mem_liftIdeal h_jumps (s + t)
+    liftIdealExponent_spec h_jumps (s + t)
   obtain ⟨hE : k.E = k.z + p, he : k.e = 1, -⟩ := h_unram
   -- Legendre's formula gives `(p - 1) v_p(b!) ≤ b`.
   have legendre : (p - 1) * padicValNat p b.factorial ≤ b :=
@@ -1261,10 +1266,11 @@ lemma killsCokernel_zero_of_jumps_le {S : PairingSide O} {ω ω' J κ : ℕ} {i 
     S.KillsCokernel i κ 0 := by
   -- Start from a power `z ^ a` in the ideals modulo `p ^ (κ + 1)`, come back through the `J`
   -- letters, remove the power of `z` that is left, and use Nakayama's lemma.
-  obtain ⟨a, ha_mem, ha_le⟩ : ∃ a : ℕ,
+  let a := S.liftIdealExponent κ
+  obtain ⟨ha_mem, ha_le⟩ :
       (∀ j : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 j) ∧
         (p - 1) * a ≤ k.e * (ω + κ) :=
-    exists_z_pow_mem_liftIdeal h_jumps κ
+    liftIdealExponent_spec h_jumps κ
   let c := stepBackPrimeExponent k ω' J
   let n := stepBackRootExponent p ω' J a
   obtain ⟨h_mem, hn_le⟩ := stepBackExponents_spec ha_mem h_next

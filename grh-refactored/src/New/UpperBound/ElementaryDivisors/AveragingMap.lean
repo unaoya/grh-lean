@@ -227,7 +227,7 @@ lemma firstExceptionalExponent_spec {N k : ℕ} [NeZero N]
     let ν := firstExceptionalExponent h
     ν.curry j = α ∧ ¬z ∣ f.coeff ν ∧ ∀ i ≠ j, l i (monomial (ν.curry i) 1) ≠ 0 := by
   classical
-  letI := LinearOrder.lift' blockExponentKey (blockExponentKey_injective (N := N) (k := k))
+  let := LinearOrder.lift' blockExponentKey (blockExponentKey_injective (N := N) (k := k))
   exact exceptionalExponents_spec ((exceptionalExponents l j f z α).min'_mem
     (exceptionalExponents_nonempty h))
 

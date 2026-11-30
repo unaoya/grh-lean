@@ -67,7 +67,13 @@ lemma exists_fourierChar_riemannForm_eq_ψf_xiForm {V : Type} [FinComplexSpace V
   refine ⟨ε, fun y z ↦ ?_⟩
   -- Take `N` with `N m y`, `N m z` integral and write `y = N y'`, `z = N z'`; then `N²` kills
   -- the classes of `m y'` and `m z'`.
-  obtain ⟨N, hN, h_int⟩ := exists_forall_mul_mem_Ô (m *ᵥ frameCoords 1 y ⊕ᵥ m *ᵥ frameCoords 1 z)
+  let x := m *ᵥ frameCoords 1 y ⊕ᵥ m *ᵥ frameCoords 1 z
+  let N := minimumCommonDenominator x
+  obtain ⟨hN, h_int⟩ := minimumCommonDenominator_spec x
+  change N ≠ 0 at hN
+  change ∀ i, (N : 𝔸f E) * x i ∈ Ô E at h_int
+  dsimp only [x] at h_int
+  clear_value N
   have hN_int : (N : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hN
   obtain ⟨y', rfl⟩ := DivisibleBy.surjective_smul (D.Index → E) ℤ hN_int y
   obtain ⟨z', rfl⟩ := DivisibleBy.surjective_smul (D.Index → E) ℤ hN_int z

@@ -410,14 +410,9 @@ lemma ruleBound_zero_le_inf_add_standardDepth {l : ℕ} (hl : 0 < l) (t η a : �
   simp only [Pi.inf_apply, ruleBound, stopOrders, stdOrders, raisedOrdersAtZero, standardDepth]
   split_ifs <;> omega
 
-/-- The moves at a cut (a marked letter) `i` whose predecessor among the cuts is `l` steps back, at
-`i.stepBack l`; the cut before that is `l₀` steps further back. Let `x₀`, `x₀'` and `x`, `x'` be
-standard points at the two cuts, and let `p ^ κ * E ^ t₀`, `p ^ κ * E ^ t` kill the cokernels of the
-Tate dual side there. If one side has a stop at which it can rest while the other moves safely, then
-for some `w`, `w'` over the same constants (`LiesOver`) four safe moves, of one side with the other
-at rest, lead from `(φ ^ l x₀, φ ^ l x₀')` by `(w, φ ^ l x₀')` and `(w, w')` and `(x, w')` to
-`(x, x')` (`IsSafePath`). -/
-lemma SidePairing.exists_isSafePath_of_stop {c' : S'.paramLattice} {P : S.SidePairing S'}
+/-- Use the first side's stop and the second side's endpoint as the intermediate points.
+Rewritten from `New.Lift.KummerChart.PairingSide.SidePairing.exists_isSafePath_of_stop`. -/
+lemma SidePairing.isSafePath_of_fstStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
     (hl : 0 < l) (hl₀ : 0 < l₀) (h_kill : P.tateDualSide.KillsCokernel i κ t)
@@ -425,38 +420,51 @@ lemma SidePairing.exists_isSafePath_of_stop {c' : S'.paramLattice} {P : S.SidePa
     (hx : x ∈ S.standardPoints c i e t η l) (hx' : x' ∈ S'.standardPoints c' i e' t η l)
     (hx₀ : x₀ ∈ S.standardPoints c (i.stepBack l) e t₀ η l₀)
     (hx₀' : x₀' ∈ S'.standardPoints c' (i.stepBack l) e' t₀ η l₀)
-    (h_stop : (∃ q ∈ S.stopPoints c i e η l, P.IsSafeMoveSnd κ q (φ ^ l • x₀' - x')) ∨
-      ∃ q' ∈ S'.stopPoints c' i e' η l, P.IsSafeMoveFst κ (φ ^ l • x₀ - x) q') :
-    ∃ (w : S.extensionLattice.Ambient) (w' : S'.extensionLattice.Ambient),
-      S.LiesOver c i e w ∧ S'.LiesOver c' i e' w' ∧
-      P.IsSafePath κ (φ ^ l • x₀) w x (φ ^ l • x₀') w' x' := by
-  -- The moves from `φ ^ l x₀` and `φ ^ l x₀'` to a stop satisfy the rule for `l`, those from a stop
-  -- to `x` and `x'` the rule for `0`; the remaining move is zero.
+    {q : S.extensionLattice.Ambient} (hq : q ∈ S.stopPoints c i e η l)
+    (h_rest : P.IsSafeMoveSnd κ q (φ ^ l • x₀' - x')) :
+    S.LiesOver c i e q ∧ S'.LiesOver c' i e' x' ∧
+      P.IsSafePath κ (φ ^ l • x₀) q x (φ ^ l • x₀') x' x' := by
   have hy : φ ^ l • x₀ ∈ S.pointsOver c i e (shiftedOrders l 0 (raisedOrdersAtZero (-η)))
       (shiftedOrders l 1 (standardDepth t₀ η l₀)) := phi_pow_smul_mem_pointsOver hx₀
   have hy' : φ ^ l • x₀' ∈ S'.pointsOver c' i e' (shiftedOrders l 0 (raisedOrdersAtZero (-η)))
       (shiftedOrders l 1 (standardDepth t₀ η l₀)) := phi_pow_smul_mem_pointsOver hx₀'
-  obtain ⟨q, hq, h_rest⟩ | ⟨q', hq', h_rest⟩ := h_stop
-  · -- The first side leads: it moves to `q`, rests there, and goes on to `x`.
-    have h_first : P.IsSafeMoveFst κ (φ ^ l • x₀ - q) (φ ^ l • x₀') :=
-      P.isSafeMoveFst_of_killsCokernel h_kill₀ (sub_mem_kerWithOrders_of_pointsOver hq hy) hy'
-        fun a u _ v _ ↦ ruleBound_le_inf_add_shiftedOrders hl₀ t₀ η a u v
-    have h_third : P.IsSafeMoveFst κ (q - x) x' :=
-      P.isSafeMoveFst_of_killsCokernel (l := 0) h_kill
-        (sub_mem_kerWithOrders_of_pointsOver hx hq) hx'
-        fun a u _ v _ ↦ ruleBound_zero_le_inf_add_standardDepth hl t η a u v
-    exact ⟨q, x', liesOver_of_mem_pointsOver hq, liesOver_of_mem_pointsOver hx',
-      h_first, h_rest, h_third, fun g ↦ by simp [IsSafe]⟩
-  · -- The second side leads: it moves to `q'`, rests there, and goes on to `x'`.
-    have h_second : P.IsSafeMoveSnd κ (φ ^ l • x₀) (φ ^ l • x₀' - q') :=
-      P.isSafeMoveSnd_of_killsCokernel h_kill₀ (sub_mem_kerWithOrders_of_pointsOver hq' hy') hy
-        fun a u _ v _ ↦ ruleBound_le_inf_add_shiftedOrders hl₀ t₀ η a u v
-    have h_fourth : P.IsSafeMoveSnd κ x (q' - x') :=
-      P.isSafeMoveSnd_of_killsCokernel (l := 0) h_kill
-        (sub_mem_kerWithOrders_of_pointsOver hx' hq') hx
-        fun a u _ v _ ↦ ruleBound_zero_le_inf_add_standardDepth hl t η a u v
-    exact ⟨φ ^ l • x₀, q', liesOver_of_mem_pointsOver hy, liesOver_of_mem_pointsOver hq',
-      fun g ↦ by simp [IsSafe], h_second, h_rest, h_fourth⟩
+  have h_first : P.IsSafeMoveFst κ (φ ^ l • x₀ - q) (φ ^ l • x₀') :=
+    P.isSafeMoveFst_of_killsCokernel h_kill₀ (sub_mem_kerWithOrders_of_pointsOver hq hy) hy'
+      fun a u _ v _ ↦ ruleBound_le_inf_add_shiftedOrders hl₀ t₀ η a u v
+  have h_third : P.IsSafeMoveFst κ (q - x) x' :=
+    P.isSafeMoveFst_of_killsCokernel (l := 0) h_kill
+      (sub_mem_kerWithOrders_of_pointsOver hx hq) hx'
+      fun a u _ v _ ↦ ruleBound_zero_le_inf_add_standardDepth hl t η a u v
+  exact ⟨liesOver_of_mem_pointsOver hq, liesOver_of_mem_pointsOver hx',
+    h_first, h_rest, h_third, fun g ↦ by simp [IsSafe]⟩
+
+/-- Use the first side's starting point and the second side's stop as the intermediate points.
+Rewritten from `New.Lift.KummerChart.PairingSide.SidePairing.exists_isSafePath_of_stop`. -/
+lemma SidePairing.isSafePath_of_sndStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
+    {κ e e' η l l₀ t t₀ : ℕ}
+    {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
+    (hl : 0 < l) (hl₀ : 0 < l₀) (h_kill : P.tateDualSide.KillsCokernel i κ t)
+    (h_kill₀ : P.tateDualSide.KillsCokernel (i.stepBack l) κ t₀)
+    (hx : x ∈ S.standardPoints c i e t η l) (hx' : x' ∈ S'.standardPoints c' i e' t η l)
+    (hx₀ : x₀ ∈ S.standardPoints c (i.stepBack l) e t₀ η l₀)
+    (hx₀' : x₀' ∈ S'.standardPoints c' (i.stepBack l) e' t₀ η l₀)
+    {q' : S'.extensionLattice.Ambient} (hq' : q' ∈ S'.stopPoints c' i e' η l)
+    (h_rest : P.IsSafeMoveFst κ (φ ^ l • x₀ - x) q') :
+    S.LiesOver c i e (φ ^ l • x₀) ∧ S'.LiesOver c' i e' q' ∧
+      P.IsSafePath κ (φ ^ l • x₀) (φ ^ l • x₀) x (φ ^ l • x₀') q' x' := by
+  have hy : φ ^ l • x₀ ∈ S.pointsOver c i e (shiftedOrders l 0 (raisedOrdersAtZero (-η)))
+      (shiftedOrders l 1 (standardDepth t₀ η l₀)) := phi_pow_smul_mem_pointsOver hx₀
+  have hy' : φ ^ l • x₀' ∈ S'.pointsOver c' i e' (shiftedOrders l 0 (raisedOrdersAtZero (-η)))
+      (shiftedOrders l 1 (standardDepth t₀ η l₀)) := phi_pow_smul_mem_pointsOver hx₀'
+  have h_second : P.IsSafeMoveSnd κ (φ ^ l • x₀) (φ ^ l • x₀' - q') :=
+    P.isSafeMoveSnd_of_killsCokernel h_kill₀ (sub_mem_kerWithOrders_of_pointsOver hq' hy') hy
+      fun a u _ v _ ↦ ruleBound_le_inf_add_shiftedOrders hl₀ t₀ η a u v
+  have h_fourth : P.IsSafeMoveSnd κ x (q' - x') :=
+    P.isSafeMoveSnd_of_killsCokernel (l := 0) h_kill
+      (sub_mem_kerWithOrders_of_pointsOver hx' hq') hx
+      fun a u _ v _ ↦ ruleBound_zero_le_inf_add_standardDepth hl t η a u v
+  exact ⟨liesOver_of_mem_pointsOver hy, liesOver_of_mem_pointsOver hq',
+    fun g ↦ by simp [IsSafe], h_second, h_rest, h_fourth⟩
 
 /-- Let `P` be a pairing of the sides `S`, `S'`, and let `0 < l`. Let `x`, `x'` be standard points
 (`standardPoints`) of `S`, `S'` over `p ^ e c`, `p ^ e' c'` at the letter `d` steps before `i`.
@@ -630,8 +638,12 @@ lemma SidePairing.isScaledCupCoboundary_of_stops {S S' : PairingSide O} {c : S.p
         (φ ^ l i • x' (i.stepBack (l i))) w' (φ ^ d i • x' (i.stepBack (d i))) := by
     by_cases hi : cut i
     · simp only [d, ite_eq_left hi, pow_zero, one_smul, stepBack_zero]
-      exact P.exists_isSafePath_of_stop (hl_pos i) (hl_pos _) (h_kill i hi) (h_kill _ (hl_cut i))
-        (hx i hi) (hx' i hi) (hx _ (hl_cut i)) (hx' _ (hl_cut i)) (h_stop i hi)
+      obtain ⟨q, hq, h_rest⟩ | ⟨q', hq', h_rest⟩ := h_stop i hi
+      · exact ⟨q, x' i, P.isSafePath_of_fstStop_spec (hl_pos i) (hl_pos _) (h_kill i hi)
+          (h_kill _ (hl_cut i)) (hx i hi) (hx' i hi) (hx _ (hl_cut i)) (hx' _ (hl_cut i)) hq h_rest⟩
+      · exact ⟨φ ^ l i • x (i.stepBack (l i)), q',
+          P.isSafePath_of_sndStop_spec (hl_pos i) (hl_pos _) (h_kill i hi)
+            (h_kill _ (hl_cut i)) (hx i hi) (hx' i hi) (hx _ (hl_cut i)) (hx' _ (hl_cut i)) hq' h_rest⟩
     · simp only [d, ite_eq_right hi]
       exact ⟨φ ^ l i • x (i.stepBack (l i)), φ ^ l i • x' (i.stepBack (l i)),
         h_over (hl_cut i), h_over' (hl_cut i), isSafePath_refl _ _⟩

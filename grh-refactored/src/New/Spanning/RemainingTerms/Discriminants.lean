@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.SiegelWeil.Mass
 public import New.Spanning.RemainingTerms.SiegelLemma
@@ -229,15 +229,17 @@ lemma columnCoordinates_spec [Fintype l] {B : Matrix l m A} {C : Matrix l n A}
     exact ⟨hv_int, hv⟩
   exact ⟨fun i j ↦ (h_coords j).1 i, ext_col fun j ↦ (h_coords j).2⟩
 
-/-- If the lattice of the columns of `C` lies in that of the columns of `B`, then `C = B U` for
-some matrix `U` with entries in `R`. -/
-lemma exists_isIntMatrix_mul_eq {B : Matrix l m A} {C : Matrix l n A}
+/-- Inclusion of integral column lattices implies inclusion of the corresponding linear ranges.
+Rewritten from `New.Filling.exists_isIntMatrix_mul_eq`. -/
+private lemma range_mulVecLin_le_of_colLattice_le {B : Matrix l m A} {C : Matrix l n A}
     (h_le : colLattice R C ≤ colLattice R B) :
-    ∃ U : Matrix m n A, IsIntMatrix R U ∧ B * U = C := by
+    LinearMap.range C.mulVecLin ≤ LinearMap.range B.mulVecLin := by
   classical
-  have h_col (j : n) : ∃ v ∈ intVectors R m, B *ᵥ v = C.col j := h_le (col_mem_colLattice j)
-  choose v hv_int hv using h_col
-  exact ⟨(of v)ᵀ, fun i j ↦ hv_int j i, ext_col hv⟩
+  rw [Matrix.range_mulVecLin]
+  refine Submodule.span_le.2 ?_
+  rintro _ ⟨j, rfl⟩
+  obtain ⟨v, -, hv⟩ := h_le (col_mem_colLattice j)
+  exact ⟨v, hv⟩
 
 /-- If `U` has entries in `R`, then the lattice of the columns of `B * U` lies in that of the
 columns of `B`. -/
@@ -369,18 +371,27 @@ lemma genIndex_det_gram_eq_of_colLattice_eq {B C : Matrix κ (Fin r) (𝔸f E)} 
   obtain ⟨l, hl⟩ : ∃ l : Matrix (Fin r) κ (𝔸f E), l * B = 1 := hB
   let U := columnCoordinates l C
   obtain ⟨hU_int, hU⟩ := columnCoordinates_spec hl h_eq.ge
-  obtain ⟨V, hV_int, hV⟩ : ∃ V : Matrix (Fin r) (Fin r) (𝔸f E),
-      IsIntMatrix (Ô E) V ∧ C * V = B :=
-    exists_isIntMatrix_mul_eq h_eq.le
-  rw [← hU] at hV ⊢
-  have hUV : U * V = 1 :=
-    calc U * V = l * B * (U * V) := by rw [hl, Matrix.one_mul]
-      _ = l * (B * U * V) := by rw [Matrix.mul_assoc l, Matrix.mul_assoc B]
-      _ = 1 := by rw [hV, hl]
+  have h_range := range_mulVecLin_le_of_colLattice_le h_eq.le
+  have hU_unit : IsUnit U := Matrix.mulVec_surjective_iff_isUnit.1 fun w ↦ by
+    obtain ⟨v, hv⟩ : B *ᵥ w ∈ LinearMap.range C.mulVecLin := h_range ⟨w, rfl⟩
+    change C *ᵥ v = B *ᵥ w at hv
+    rw [← hU, ← mulVec_mulVec] at hv
+    refine ⟨v, ?_⟩
+    simpa only [mulVec_mulVec, ← Matrix.mul_assoc, hl, Matrix.one_mul, one_mulVec]
+      using congrArg l.mulVec hv
+  have h_det := (Matrix.isUnit_iff_isUnit_det U).1 hU_unit
+  have hCU : (U⁻¹ * l) * C = 1 := by
+    rw [← hU, Matrix.mul_assoc, ← Matrix.mul_assoc l, hl, Matrix.one_mul,
+      Matrix.nonsing_inv_mul U h_det]
+  have hV_int : IsIntMatrix (Ô E) U⁻¹ := by
+    have h_coords := (columnCoordinates_spec hCU h_eq.le).1
+    simpa only [columnCoordinates, Matrix.mul_assoc, hl, Matrix.mul_one] using h_coords
+  rw [← hU]
   have h_gram : (B * U)ᴴ * (B * U) = Uᴴ * (Bᴴ * B) * U := by
     simp only [conjTranspose_mul, Matrix.mul_assoc]
   rw [h_gram]
-  exact genIndex_det_conj_of_isIntMatrix hU_int hV_int (mul_eq_one_comm.1 hUV) hUV
+  exact genIndex_det_conj_of_isIntMatrix hU_int hV_int
+    (Matrix.nonsing_inv_mul U h_det) (Matrix.mul_nonsing_inv U h_det)
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. Let `x` be a matrix over `E` with a left inverse, `a` an invertible matrix over
@@ -442,6 +453,7 @@ noncomputable def extraColumns {n : Type} [Fintype n] (M : Submodule (Ô E) (n �
     (C : Matrix n n (𝔸f E)) : Matrix n (ExtraColumnIndex M C) (𝔸f E) :=
   of fun i q ↦ q.out.val i
 
+omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- Let `E` be a number field, `𝔸f E` its finite adeles and `Ô E` the integral ones. If an
 `Ô E`-submodule `M` of `(𝔸f E) ^ n` contains the `Ô E`-span `colLattice (Ô E) C` of the columns of
 `C` with finite index (`submoduleIndex` is not `0`), then `M` is spanned by the columns of `C` and
@@ -453,7 +465,7 @@ lemma colLattice_fromCols_extraColumns {n : Type} [Fintype n] {M : Submodule (Ô
     colLattice (Ô E) (fromCols C (extraColumns M C)) = M := by
   classical
   let K : AddSubgroup M.toAddSubgroup := (colLattice (Ô E) C).toAddSubgroup.addSubgroupOf _
-  letI : Fintype (M.toAddSubgroup ⧸ K) := AddSubgroup.fintypeOfIndexNeZero h_index
+  let : Fintype (M.toAddSubgroup ⧸ K) := AddSubgroup.fintypeOfIndexNeZero h_index
   let reps : Matrix n (M.toAddSubgroup ⧸ K) (𝔸f E) := of fun i q ↦ q.out.val i
   change colLattice (Ô E) (fromCols C reps) = M
   refine le_antisymm (colLattice_le ?_) fun v hv ↦ ?_
@@ -471,6 +483,91 @@ lemma colLattice_fromCols_extraColumns {n : Type} [Fintype n] {M : Submodule (Ô
       exact col_mem_colLattice _
     exact (add_mem_cancel_right (hC_le k.2)).1 h_rep
 
+/-- The scalar matrix of the index of a full lattice of integral vectors. -/
+noncomputable def indexScalarMatrix {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)}
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) : GL n (𝔸f E) :=
+  (Units.mk0 (submoduleIndex M (intVectors (Ô E) n) : E)
+    (Nat.cast_ne_zero.2 h_index)).map (algebraMap E (𝔸f E)).toMonoidHom • 1
+
+lemma indexScalarMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
+    let C := indexScalarMatrix h_index
+    colLattice (Ô E) C.val ≤ M ∧ submoduleIndex (colLattice (Ô E) C.val) M ≠ 0 := by
+  let N := submoduleIndex M (intVectors (Ô E) n)
+  let C := indexScalarMatrix h_index
+  have h_scalar : C.val = (N : 𝔸f E) • 1 := by
+    simp [C, indexScalarMatrix, N, Units.smul_def]
+  have hC_le : colLattice (Ô E) C.val ≤ M := colLattice_le fun j ↦ by
+    have h_col : C.val.col j = N • (Pi.single j 1 : n → 𝔸f E) := by
+      rw [h_scalar]
+      ext i
+      simp [one_apply, Pi.single_apply]
+    rw [h_col]
+    exact M.toAddSubgroup.nsmul_relIndex_mem (K := (intVectors (Ô E) n).toAddSubgroup)
+      (single_mem_intVectors j)
+  have hC_index : submoduleIndex (colLattice (Ô E) C.val) (intVectors (Ô E) n) ≠ 0 := by
+    have h_int : IsIntMatrix (Ô E) C.val := by
+      rw [h_scalar]
+      exact .smul (by simp) .one
+    rw [← Nat.cast_ne_zero (R := ℝ), submoduleIndex_colLattice_intVectors h_int]
+    exact (genIndex_pos C.det).ne'
+  have h_index' : submoduleIndex (colLattice (Ô E) C.val) M ≠ 0 :=
+    mt (AddSubgroup.relIndex_eq_zero_of_le_right h_le) hC_index
+  exact ⟨hC_le, h_index'⟩
+
+open scoped Classical in
+/-- The Hermite basis matrix for an integral lattice of finite index.
+Rewritten from `New.Filling.exists_colLattice_eq_of_submoduleIndex_ne_zero`. -/
+noncomputable def finiteIndexBasisMatrix {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) : Matrix n n (𝔸f E) :=
+  let C := indexScalarMatrix h_index
+  letI := AddSubgroup.fintypeOfIndexNeZero (indexScalarMatrix_spec h_le h_index).2
+  let rows := List.ofFn (Fintype.equivFin (n ⊕ (n ⊕ ExtraColumnIndex M C.val))).symm
+  let cols := List.ofFn (Fintype.equivFin n).symm
+  squareColLatticeMatrix (ValuationPairOps.finAdele (E := E)) rows cols
+    (fromCols C.val (extraColumns M C.val))
+
+lemma finiteIndexBasisMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
+    let D := finiteIndexBasisMatrix h_le h_index
+    colLattice (Ô E) D = M ∧ IsUnit D := by
+  classical
+  let C := indexScalarMatrix h_index
+  have hC_le := (indexScalarMatrix_spec h_le h_index).1
+  have h_index' := (indexScalarMatrix_spec h_le h_index).2
+  let : Fintype (ExtraColumnIndex M C.val) := AddSubgroup.fintypeOfIndexNeZero h_index'
+  let e := Fintype.equivFin (n ⊕ (n ⊕ ExtraColumnIndex M C.val))
+  let f := Fintype.equivFin n
+  let D := finiteIndexBasisMatrix h_le h_index
+  have hD : colLattice (Ô E) D = M := by
+    refine (squareColLatticeMatrix_spec (ValuationPairOps.finAdele (E := E))
+      (List.ofFn e.symm) (List.ofFn f.symm)
+      (fun i ↦ List.mem_ofFn.2 (e.symm.surjective i))
+      (fun i ↦ List.mem_ofFn.2 (f.symm.surjective i))
+      (List.nodup_ofFn.2 f.symm.injective)
+      (fromCols C.val (extraColumns M C.val))).trans ?_
+    exact colLattice_fromCols_extraColumns C.val hC_le h_index'
+  have h_range := range_mulVecLin_le_of_colLattice_le (hC_le.trans hD.ge)
+  refine ⟨hD, Matrix.mulVec_surjective_iff_isUnit.1 fun w ↦ ?_⟩
+  exact h_range (Matrix.mulVec_surjective_iff_isUnit.2 C.isUnit w)
+
+/-- The invertible basis matrix of a full sublattice of the integral vectors. -/
+noncomputable def finiteIndexBasis {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) : GL n (𝔸f E) :=
+  GeneralLinearGroup.mk'' (finiteIndexBasisMatrix h_le h_index)
+    ((Matrix.isUnit_iff_isUnit_det _).1 (finiteIndexBasisMatrix_spec h_le h_index).2)
+
+lemma colLattice_finiteIndexBasis {n : Type} [Fintype n] [DecidableEq n]
+    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
+    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
+    colLattice (Ô E) (finiteIndexBasis h_le h_index).val = M :=
+  (finiteIndexBasisMatrix_spec h_le h_index).1
+
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. If an `Ô E`-submodule `M` of the module `intVectors (Ô E) n` of vectors in
 `(𝔸f E) ^ n` with entries in `Ô E` has finite index, then it has a basis: it is the `Ô E`-span
@@ -479,40 +576,7 @@ lemma exists_colLattice_eq_of_submoduleIndex_ne_zero {n : Type} [Fintype n] [Dec
     {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
     (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
     ∃ A : GL n (𝔸f E), colLattice (Ô E) A.val = M := by
-  -- With `N` the index, `M` contains `N Ô ^ n`, spanned by the columns of `C = N • 1`, with finite
-  -- index. So `M` is spanned by the columns of `C` and finitely many coset representatives, hence
-  -- by the columns of a square matrix `D`; and `D` divides `C`.
-  set N : ℕ := submoduleIndex M (intVectors (Ô E) n)
-  obtain ⟨c, hc⟩ : IsUnit (N : 𝔸f E) := by
-    simpa using (Nat.cast_ne_zero.2 h_index).isUnit.map (algebraMap E (𝔸f E))
-  let C : GL n (𝔸f E) := c • 1
-  have hC_le : colLattice (Ô E) C.val ≤ M := colLattice_le fun j ↦ by
-    have h_col : C.val.col j = N • (Pi.single j 1 : n → 𝔸f E) := by
-      ext i
-      simp [C, Units.smul_def, one_apply, Pi.single_apply, hc]
-    rw [h_col]
-    exact M.toAddSubgroup.nsmul_relIndex_mem (K := (intVectors (Ô E) n).toAddSubgroup)
-      (single_mem_intVectors j)
-  have hC_index : submoduleIndex (colLattice (Ô E) C.val) (intVectors (Ô E) n) ≠ 0 := by
-    rw [← Nat.cast_ne_zero (R := ℝ),
-      submoduleIndex_colLattice_intVectors (.smul (by simp [hc]) .one)]
-    exact (genIndex_pos C.det).ne'
-  have h_index' : submoduleIndex (colLattice (Ô E) C.val) M ≠ 0 :=
-    mt (AddSubgroup.relIndex_eq_zero_of_le_right h_le) hC_index
-  let : Fintype (ExtraColumnIndex M C.val) := AddSubgroup.fintypeOfIndexNeZero h_index'
-  let reps := extraColumns M C.val
-  have h_reps : colLattice (Ô E) (fromCols C.val reps) = M :=
-    colLattice_fromCols_extraColumns C.val hC_le h_index'
-  classical
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder (n ⊕ (n ⊕ ExtraColumnIndex M C.val))
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder n
-  let split := ValuationPairOps.finAdele (E := E)
-  let D := squareColLatticeMatrix split rows cols (fromCols C.val reps)
-  have hD : colLattice (Ô E) D = M :=
-    (squareColLatticeMatrix_spec split rows cols hr hc hn (fromCols C.val reps)).trans h_reps
-  obtain ⟨U, -, hU : D * U = C.val⟩ := exists_isIntMatrix_mul_eq (hC_le.trans hD.ge)
-  obtain ⟨A, hA⟩ : IsUnit D := isUnit_of_mul_isUnit_left (y := U) (by simp [hU])
-  exact ⟨A, hA ▸ hD⟩
+  exact ⟨finiteIndexBasis h_le h_index, colLattice_finiteIndexBasis h_le h_index⟩
 
 /-- For an adelic matrix `B` and an invertible adelic matrix `A`, passing from `B` to `B * A`
 multiplies the square root of the generalised index `genIndex` of the Gram determinant by the
@@ -545,8 +609,8 @@ lemma exists_colLattice_mul_eq_of_le {B : Matrix κ (Fin r) (𝔸f E)} (hB : Has
   have h₀_index : submoduleIndex M₀ (intVectors (Ô E) (Fin r)) =
       submoduleIndex M (colLattice (Ô E) B) :=
     M.toAddSubgroup.relIndex_comap B.mulVecLin.toAddMonoidHom _
-  obtain ⟨A, hA : colLattice (Ô E) A.val = M₀⟩ :=
-    exists_colLattice_eq_of_submoduleIndex_ne_zero h₀_le (h₀_index.trans_ne h_index)
+  let A := finiteIndexBasis h₀_le (h₀_index.trans_ne h_index)
+  have hA : colLattice (Ô E) A.val = M₀ := colLattice_finiteIndexBasis h₀_le (h₀_index.trans_ne h_index)
   have hA_int : IsIntMatrix (Ô E) A.val := fun i j ↦ h₀_le (hA.le (col_mem_colLattice j)) i
   refine ⟨A, ?_, ?_⟩
   · rw [colLattice_mul, hA, Submodule.map_comap_eq_self (h_le.trans LinearMap.map_le_range)]
@@ -658,22 +722,78 @@ section Saturated
 
 variable {H' : Matrix κ P (𝔸f E)} {H : Matrix P κ (𝔸f E)}
 
+/-- The rational vectors in the finite adelic linear span of a lattice. -/
+def rationalSpan (L : Submodule (Ô E) (κ → 𝔸f E)) : Submodule E (κ → E) :=
+  let emb : (κ → E) →ₗ[E] κ → 𝔸f E :=
+    LinearMap.pi fun i ↦ (Algebra.linearMap E (𝔸f E)).comp (LinearMap.proj i)
+  ((Submodule.span (𝔸f E) (L : Set (κ → 𝔸f E))).restrictScalars E).comap emb
+
+omit [IsCMField E] [HasPrimitiveRoot5040 E] [DecidableEq κ] in
+lemma rationalSpan_colLattice {x : Matrix κ (Fin r) E} (hx : HasLeftInv x)
+    (a : GL (Fin r) (𝔸f E)) :
+    rationalSpan (colLattice (Ô E) (finAdeleMatrix x * a.val)) = colSpan x := by
+  let B := finAdeleMatrix x * a.val
+  have h_span : Submodule.span (𝔸f E) (colLattice (Ô E) B : Set (κ → 𝔸f E)) = colSpan B := by
+    refine le_antisymm (Submodule.span_le.2 ?_) ?_
+    · rintro _ ⟨v, -, rfl⟩
+      exact ⟨v, rfl⟩
+    · rw [colSpan, Matrix.range_mulVecLin]
+      exact Submodule.span_le.2 fun _ ⟨i, hi⟩ ↦ hi ▸ Submodule.subset_span (col_mem_colLattice i)
+  have h_comp : colSpan B = colSpan (finAdeleMatrix x) := by
+    refine le_antisymm ?_ ?_
+    · rintro _ ⟨v, rfl⟩
+      exact ⟨a.val *ᵥ v, by
+        change finAdeleMatrix x *ᵥ (a.val *ᵥ v) = (finAdeleMatrix x * a.val) *ᵥ v
+        rw [mulVec_mulVec]⟩
+    · rintro _ ⟨v, rfl⟩
+      refine ⟨a⁻¹.val *ᵥ v, ?_⟩
+      change (finAdeleMatrix x * a.val) *ᵥ (a⁻¹.val *ᵥ v) = finAdeleMatrix x *ᵥ v
+      rw [mulVec_mulVec, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]
+  ext v
+  change (algebraMap E (𝔸f E) ∘ v) ∈
+      Submodule.span (𝔸f E) (colLattice (Ô E) B : Set (κ → 𝔸f E)) ↔ v ∈ colSpan x
+  rw [h_span, h_comp]
+  constructor
+  · rintro ⟨w, hw : finAdeleMatrix x *ᵥ w = _⟩
+    obtain ⟨l, hl⟩ := hx
+    let z := l *ᵥ v
+    have h_l : finAdeleMatrix l * finAdeleMatrix x = 1 := by
+      rw [← Matrix.map_mul, hl]
+      simp
+    have hz : algebraMap E (𝔸f E) ∘ z = w := by
+      change (algebraMap E (𝔸f E) ∘ (l *ᵥ v)) = w
+      calc _ = finAdeleMatrix l *ᵥ (algebraMap E (𝔸f E) ∘ v) :=
+             funext ((algebraMap E (𝔸f E)).map_mulVec l v)
+        _ = w := by rw [← hw, mulVec_mulVec, h_l, one_mulVec]
+    refine ⟨z, funext fun i ↦ (algebraMap E (𝔸f E)).injective ?_⟩
+    have h_map : (algebraMap E (𝔸f E) ∘ (x *ᵥ z)) = algebraMap E (𝔸f E) ∘ v :=
+      (funext ((algebraMap E (𝔸f E)).map_mulVec x z)).trans
+        (show finAdeleMatrix x *ᵥ (algebraMap E (𝔸f E) ∘ z) = _ by rw [hz, hw])
+    exact congrFun h_map i
+  · rintro ⟨z, rfl⟩
+    exact ⟨algebraMap E (𝔸f E) ∘ z, (funext ((algebraMap E (𝔸f E)).map_mulVec x z)).symm⟩
+
 /-- The saturated lattice of a subspace `V` of `E ^ κ` for a matrix `H` with left inverse `H'`: the
 `Ô`-span of the chosen basis `sublatticeBasis u V`, where `u` is the identity `H' * H = 1`. Its
 columns are adelic points of `V`, and their image under `H` is a primitive integral matrix. -/
 def saturatedLattice (u : H' * H = 1) (V : Submodule E (κ → E)) : Submodule (Ô E) (κ → 𝔸f E) :=
-  colLattice (Ô E) (sublatticeBasis u V).val
+  colLattice (Ô E) (sublatticeBasis u V)
 
+omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- The matrix `H`, which has the left inverse `H'`, maps the saturated lattice of `V` to integral
 vectors. -/
 lemma saturatedLattice_le (h_left_inv : H' * H = 1) (V : Submodule E (κ → E)) :
     saturatedLattice h_left_inv V ≤ preimageLattice (Ô E) H :=
   colLattice_le_preimageLattice_iff.2 (isPrimitiveMatrix_mul_sublatticeBasis h_left_inv V).left
 
+omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- The saturated lattice of `V` is a lattice whose rank is the dimension of `V`. -/
 lemma isLatticeOfRank_saturatedLattice (h_left_inv : H' * H = 1) (V : Submodule E (κ → E)) :
     IsLatticeOfRank (finrank E V) (saturatedLattice h_left_inv V) := by
-  obtain ⟨y, a, hy_inv, -, h_basis⟩ := exists_sublatticeBasis_eq_finAdeleMatrix_mul h_left_inv V
+  let y := subspaceColumnBasis V
+  let a := sublatticeMultiplier h_left_inv V
+  have hy_inv : HasLeftInv y := ⟨_, (subspaceColumnBasis_spec V).1⟩
+  have h_basis := sublatticeBasis_eq h_left_inv V
   exact ⟨y, a, hy_inv, by rw [saturatedLattice, h_basis]⟩
 
 /-- The discriminant of the saturated lattice of `V` is `sublatticeDiscriminant h_left_inv V`, the
@@ -681,7 +801,10 @@ square root of the generalised index of the Gram determinant of its chosen basis
 lemma discriminant_saturatedLattice (h_left_inv : H' * H = 1) (V : Submodule E (κ → E)) :
     discriminant (finrank E V) (saturatedLattice h_left_inv V) =
       sublatticeDiscriminant h_left_inv V := by
-  obtain ⟨y, a, hy_inv, -, h_basis⟩ := exists_sublatticeBasis_eq_finAdeleMatrix_mul h_left_inv V
+  let y := subspaceColumnBasis V
+  let a := sublatticeMultiplier h_left_inv V
+  have hy_inv : HasLeftInv y := ⟨_, (subspaceColumnBasis_spec V).1⟩
+  have h_basis := sublatticeBasis_eq h_left_inv V
   rw [saturatedLattice, sublatticeDiscriminant, h_basis, discriminant_colLattice hy_inv]
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
@@ -697,7 +820,7 @@ lemma one_le_sublatticeDiscriminant (h_left_inv : H' * H = 1) (V : Submodule E (
   have h_pos : 0 < sublatticeDiscriminant h_left_inv V := by
     simpa [discriminant_saturatedLattice] using
       (isLatticeOfRank_saturatedLattice h_left_inv V).discriminant_pos
-  set m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_left_inv V).val with hm
+  set m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_left_inv V) with hm
   rw [sublatticeDiscriminant, ← hm] at h_pos ⊢
   have h_unit : IsUnit (mᴴ * m).det := genIndex.apply_ne_zero_iff.1 (Real.sqrt_pos.1 h_pos).ne'
   have h_gram_int : IsIntMatrix (Ô E) (mᴴ * m) :=
@@ -720,7 +843,7 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul {L : Submodule (�
     ∃ (W : Submodule E (κ → E)) (A : GL (Fin (finrank E W)) (𝔸f E)),
       finrank E W = r ∧
       IsIntMatrix (Ô E) A.val ∧
-      colLattice (Ô E) ((sublatticeBasis h_left_inv W).val * A.val) = L ∧
+      colLattice (Ô E) ((sublatticeBasis h_left_inv W) * A.val) = L ∧
       discriminant r L = sublatticeDiscriminant h_left_inv W * genIndex A.val.det := by
   classical
   -- Let `x a` be a basis of `L`, and `S = y b` the basis of the saturated lattice of the span `W`
@@ -729,18 +852,10 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul {L : Submodule (�
   obtain ⟨W, hW⟩ : ∃ W : Submodule E (κ → E), colSpan x = W := ⟨colSpan x, rfl⟩
   obtain rfl : finrank E W = r := by
     rw [← hW, LinearMap.finrank_range_of_inj hx.injective_mulVec, Module.finrank_fin_fun]
-  obtain ⟨y, b, ⟨l, hl⟩, hy_span, h_basis⟩ :=
-    exists_sublatticeBasis_eq_finAdeleMatrix_mul h_left_inv W
-  set S : Matrix κ (Fin (finrank E W)) (𝔸f E) := (sublatticeBasis h_left_inv W).val with hS
-  let T := columnPreimages l.mulVecLin x
-  have hT : y * T = x :=
-    columnPreimages_spec l.mulVecLin (by simp [mulVec_mulVec, hl]) fun i ↦
-      hy_span.ge (hW.le ⟨Pi.single i 1, x.mulVec_single_one i⟩)
-  have ⟨xInv, hxInv⟩ := hx
-  have hT_unit : IsUnit T := .of_mul_eq_one_right (xInv * y) (by rw [Matrix.mul_assoc, hT, hxInv])
-  let A : GL (Fin (finrank E W)) (𝔸f E) :=
-    b⁻¹ * GeneralLinearGroup.map (algebraMap E (𝔸f E)) hT_unit.unit * a
-  have hA : S * A.val = finAdeleMatrix x * a.val := by simp [h_basis, ← hT, A, Matrix.mul_assoc]
+  set S : Matrix κ (Fin (finrank E W)) (𝔸f E) := sublatticeBasis h_left_inv W with hS
+  let A := sublatticeCoordinateChange h_left_inv hW.le (det_gram_ne_zero hx) a
+  have hA : S * A.val = finAdeleMatrix x * a.val :=
+    (sublatticeCoordinateChange_spec h_left_inv hW.le (det_gram_ne_zero hx) a).symm
   -- `A` is integral: it is an integral left inverse of `H S` times the integral matrix `H (x a)`.
   have hA_int : IsIntMatrix (Ô E) A.val := by
     obtain ⟨p, hp_int, hp : p * (H * S) = 1⟩ :=
@@ -750,6 +865,22 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul {L : Submodule (�
     rwa [← hA, ← Matrix.mul_assoc H, ← Matrix.mul_assoc p, hp, Matrix.one_mul] at h_int
   refine ⟨W, A, rfl, hA_int, by rw [← hS, hA], ?_⟩
   rw [discriminant_colLattice hx, ← hA, sqrt_genIndex_det_gram_mul, sublatticeDiscriminant, ← hS]
+
+/-- The saturation is taken in the rational span of the input lattice.
+Rewritten from `New.Filling.IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul`. -/
+lemma IsLatticeOfRank.exists_sublatticeBasis_mul {L : Submodule (Ô E) (κ → 𝔸f E)}
+    (h_left_inv : H' * H = 1) (hL : IsLatticeOfRank r L) (h_le : L ≤ preimageLattice (Ô E) H) :
+    let V := rationalSpan L
+    ∃ A : GL (Fin (finrank E V)) (𝔸f E),
+      finrank E V = r ∧ IsIntMatrix (Ô E) A.val ∧ colLattice (Ô E) (sublatticeBasis h_left_inv V * A.val) = L ∧
+        discriminant r L = sublatticeDiscriminant h_left_inv V * genIndex A.val.det := by
+  obtain ⟨V, A, h_dim, hA, h_lattice, h_disc⟩ := hL.exists_eq_colLattice_sublatticeBasis_mul h_left_inv h_le
+  have hV : rationalSpan L = V := by
+    rw [← h_lattice, sublatticeBasis_eq, Matrix.mul_assoc, ← Units.val_mul,
+      rationalSpan_colLattice ⟨_, (subspaceColumnBasis_spec V).1⟩, (subspaceColumnBasis_spec V).2]
+  dsimp only
+  rw [hV]
+  exact ⟨A, h_dim, hA, h_lattice, h_disc⟩
 
 end Saturated
 

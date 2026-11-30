@@ -1,6 +1,7 @@
 module
 
 public import New.Spanning.RemainingTerms.Data
+public import New.Derivatives.Vacuum.AdelicRepresentatives
 public import New.Spanning.RemainingTerms.FrameCount
 
 /-!
@@ -24,7 +25,7 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Filling.exists_framePartX₀_mul_eq_sub_smul`: every row `η` of vectors of `Λ ∩ X₀` gives a
+* `New.Filling.framePartX₀Move`: every row `η` of vectors of `Λ ∩ X₀` gives a
   move, which subtracts `M η Ξ₀` from the part in `X₀` of a frame.
 * `New.Filling.exists_isLift`, `New.Filling.rowProductVectors_spec`: if `L` lies in
   the lattice of a term, it lifts linearly to vectors orthogonal to the frame; two lifts in one
@@ -53,10 +54,24 @@ lemma finAdeleMatrix_add {m n : Type} (A B : Matrix m n E) :
     finAdeleMatrix (A + B) = finAdeleMatrix A + finAdeleMatrix B :=
   Matrix.map_add _ (map_add (algebraMap E (𝔸f E))) A B
 
+/-- Read entries indexed by row and column as a matrix. -/
+def matrixOfEntries {m n R : Type} (p : m × n → R) : Matrix m n R :=
+  of fun i j ↦ p (i, j)
+
+/-- Select rational coefficients in the given neighborhood of the adelic kernel coefficients.
+Rewritten from `New.Filling.exists_mul_eq_of_finAdeleMatrix_mul_eq`. -/
+noncomputable def rationalKernelCoefficients {p ι : Type} {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (z : Matrix p ι (𝔸f E))
+    {V : Set (Matrix p ι (𝔸f E))}
+    (h_near : matrixOfEntries ⁻¹' V ∈ nhds (fun i : p × ι ↦ z i.1 i.2)) : Matrix p ι E :=
+  matrixOfEntries (finAdeleVectorRepresentative basis (fun i : p × ι ↦ z i.1 i.2) h_near)
+
 /-- A linear system `M w = T` over `E` that has a solution `s` over the finite adeles
 (`finAdeleMatrix` reads a rational matrix there) has rational solutions near `s`: every open set
-that contains `s` contains one. -/
-lemma exists_mul_eq_of_finAdeleMatrix_mul_eq {m n ι : Type} [Fintype m] [Fintype n]
+that contains `s` contains one.
+Rewritten from `New.Filling.exists_mul_eq_of_finAdeleMatrix_mul_eq`. -/
+lemma exists_rationalSolutionNear {m n ι : Type} [Fintype m] [Fintype n] {k : ℕ}
+    (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     {M : Matrix m n E}
     {T : Matrix m ι E} {U : Set (Matrix n ι (𝔸f E))} (hU : IsOpen U) {s : Matrix n ι (𝔸f E)}
     (hs : s ∈ U) (h_solves : finAdeleMatrix M * s = finAdeleMatrix T) :
@@ -65,8 +80,8 @@ lemma exists_mul_eq_of_finAdeleMatrix_mul_eq {m n ι : Type} [Fintype m] [Fintyp
   -- `y t + b T`, and `t` can be approximated by a rational matrix.
   classical
   let d : ℕ := finrank E M.mulVecLin.ker
-  obtain ⟨y, -, hy⟩ : ∃ y : Matrix n (Fin d) E, HasLeftInv y ∧ colSpan y = M.mulVecLin.ker :=
-    exists_hasLeftInv_colSpan_eq M.mulVecLin.ker
+  let y : Matrix n (Fin d) E := subspaceColumnBasis M.mulVecLin.ker
+  have hy : colSpan y = M.mulVecLin.ker := (subspaceColumnBasis_spec M.mulVecLin.ker).2
   obtain ⟨e, b, h_one⟩ : ∃ (e : Matrix (Fin d) n E) (b : Matrix n m E), y * e + b * M = 1 :=
     exists_mul_add_mul_eq_one hy.ge
   have h_ker : M * y = 0 := mul_eq_zero_of_colSpan_le_ker hy.le
@@ -87,10 +102,14 @@ lemma exists_mul_eq_of_finAdeleMatrix_mul_eq {m n ι : Type} [Fintype m] [Fintyp
       _ = finAdeleMatrix T := by rw [h_split, h_solves]
   let V : Set (Matrix (Fin d) ι (𝔸f E)) := {t | finAdeleMatrix y * t + finAdeleMatrix (b * T) ∈ U}
   have h_mem : finAdeleMatrix e * s ∈ V := by rwa [Set.mem_ofPred_eq, h_split]
-  have h_dense : DenseRange (finAdeleMatrix : Matrix (Fin d) ι E → Matrix (Fin d) ι (𝔸f E)) :=
-    .piMap fun _ ↦ .piMap fun _ ↦ denseRange_algebraMap_finAdele
-  obtain ⟨t, ht⟩ : ∃ t : Matrix (Fin d) ι E, finAdeleMatrix t ∈ V :=
-    h_dense.exists_mem_open (hU.preimage (by fun_prop)) ⟨finAdeleMatrix e * s, h_mem⟩
+  let z := finAdeleMatrix e * s
+  have h_cont : Continuous (matrixOfEntries : (Fin d × ι → 𝔸f E) → Matrix (Fin d) ι (𝔸f E)) :=
+    continuous_matrix fun i j ↦ continuous_apply (i, j)
+  have h_near : matrixOfEntries ⁻¹' V ∈ nhds (fun i : Fin d × ι ↦ z i.1 i.2) :=
+    ((hU.preimage (by fun_prop)).preimage h_cont).mem_nhds h_mem
+  let t := rationalKernelCoefficients basis z h_near
+  have ht : finAdeleMatrix t ∈ V :=
+    finAdeleVectorRepresentative_spec basis (fun i : Fin d × ι ↦ z i.1 i.2) h_near
   refine ⟨y * t + b * T, ?_, ?_⟩
   · rwa [finAdeleMatrix_add, finAdeleMatrix_mul]
   · rw [Matrix.mul_add, ← Matrix.mul_assoc, h_ker, Matrix.zero_mul, zero_add, h_special]
@@ -177,6 +196,7 @@ section Saturated
 variable {κ P : Type} [Fintype κ] [DecidableEq κ] [Fintype P] {H' : Matrix κ P (𝔸f E)}
   {H : Matrix P κ (𝔸f E)}
 
+omit [HasPrimitiveRoot5040 E] in
 /-- Let the adelic matrix `H` have a left inverse. A rational vector of the subspace `V` that `H`
 makes integral lies in the saturated lattice of `V`, the lattice of the vectors in the adelic span
 of `V` that `H` makes integral. -/
@@ -186,15 +206,18 @@ lemma coe_mem_saturatedLattice (h_inv : H' * H = 1) {V : Submodule E (κ → E)}
   classical
   -- The vector has coordinates `s` in the basis `m` of the saturated lattice. They are integral,
   -- since `H m` has an integral left inverse `p`.
-  let m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_inv V).val
-  obtain ⟨⟨-, p, hp_int, hp⟩, y, a, -, hy, hm⟩ : IsPrimitiveMatrix (Ô E) (H * m) ∧
-      ∃ᵉ (y : Matrix κ (Fin (finrank E V)) E) (a : GL (Fin (finrank E V)) (𝔸f E)),
-        HasLeftInv y ∧ colSpan y = V ∧ m = finAdeleMatrix y * a.val :=
-    (sublatticeBasis h_inv V).property
+  let m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_inv V)
+  obtain ⟨-, p, hp_int, hp : p * (H * m) = 1⟩ := isPrimitiveMatrix_mul_sublatticeBasis h_inv V
+  let y := subspaceColumnBasis V
+  let a := sublatticeMultiplier h_inv V
+  have hy := (subspaceColumnBasis_spec V).2
+  have hm : m = finAdeleMatrix y * a.val := sublatticeBasis_eq h_inv V
   obtain ⟨t, rfl⟩ : ∃ t : Fin (finrank E V) → E, y *ᵥ t = v := hy.ge hv
-  obtain ⟨s, hs⟩ : ∃ s : Fin (finrank E V) → 𝔸f E, m *ᵥ s = ((↑) : E → 𝔸f E) ∘ (y *ᵥ t) :=
-    ⟨a⁻¹.val *ᵥ (((↑) : E → 𝔸f E) ∘ t), funext fun i ↦ by
-      simp [hm, Matrix.mul_assoc, (algebraMap E (𝔸f E)).map_mulVec]⟩
+  let s := a⁻¹.val *ᵥ (((↑) : E → 𝔸f E) ∘ t)
+  have hs : m *ᵥ s = ((↑) : E → 𝔸f E) ∘ (y *ᵥ t) := by
+    change m *ᵥ (a⁻¹.val *ᵥ (((↑) : E → 𝔸f E) ∘ t)) = _
+    rw [mulVec_mulVec, hm, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]
+    exact (funext ((algebraMap E (𝔸f E)).map_mulVec y t)).symm
   have hs_int : p *ᵥ H *ᵥ m *ᵥ s ∈ intVectors (Ô E) (Fin (finrank E V)) := by
     rw [hs]
     exact hp_int.mulVec hv_int
@@ -211,7 +234,7 @@ lemma submoduleIndex_smul_saturatedLattice (h_inv : H' * H = 1) (V : Submodule E
     (submoduleIndex (d • saturatedLattice h_inv V) (saturatedLattice h_inv V) : ℝ) =
       genIndex d.val ^ finrank E V := by
   -- If `m` is the basis of `Λ`, then `d Λ` has the basis `m A`, with `A` the scalar matrix of `d`.
-  let m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_inv V).val
+  let m : Matrix κ (Fin (finrank E V)) (𝔸f E) := (sublatticeBasis h_inv V)
   let A : GL (Fin (finrank E V)) (𝔸f E) := d • 1
   obtain ⟨p, -, hp : p * (H * m) = 1⟩ := (isPrimitiveMatrix_mul_sublatticeBasis h_inv V).right
   have hm : HasLeftInv m := ⟨p * H, by rw [Matrix.mul_assoc, hp]⟩
@@ -257,14 +280,20 @@ lemma apply_inr_besselFrame_eq {γ γ' : S.G E} (hZ : S.frameProducts γ' = S.fr
   · simpa [frameProducts_top_apply, S.N_prime.ne_zero] using congrFun₂ hZ 𝔰.top a
   · simpa [frameProducts_castSucc_apply] using congrFun₂ hZ i.castSucc a
 
-/-- Let `E` contain a primitive 5040th root of unity, let `S` be a filling of shape `𝔰` with the
-congruence level `M = S.M`, and let the `ϱ` columns of `η` be rational vectors of `Λ ∩ X₀`. Then
-there is a move `u`, that is, a rational unipotent element of level `M` for `Λ` that fixes the
-standard frame, with the following property. For every `γ`, the coordinates in `X₀` of the frame of
-`u γ` (`framePartX₀`) are those of the frame of `γ` minus `M η Ξ₀`. -/
-lemma exists_framePartX₀_mul_eq_sub_smul (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E}
+/-- The Eichler move associated with columns in the definite summand.
+Rewritten from `New.Filling.exists_framePartX₀_mul_eq_sub_smul`. -/
+noncomputable def framePartX₀Move (S : Filling E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
+    (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) : S.G E :=
+  let v : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := fromRows 0 ((η.fromRows 0).fromRows 0)
+  S.classEichlerElement id v 0 ζ hζ (by simp [v]) (by simp)
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The Eichler move fixes the frame and subtracts the indicated product on the definite summand. -/
+lemma framePartX₀Move_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E}
+    (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hη : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix η)) :
-    ∃ u ∈ S.classUnipotent₀ c, ∀ γ : S.G E,
+    let u := S.framePartX₀Move η ζ hζ
+    u ∈ S.classUnipotent₀ c ∧ ∀ γ : S.G E,
       framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) •
         (η * isotropicRows (S.frameProducts γ)) := by
   -- The Eichler map made from `η` fixes the standard frame, as `η` is orthogonal to it.
@@ -275,20 +304,20 @@ lemma exists_framePartX₀_mul_eq_sub_smul (c : S.Classes) {η : Matrix 𝔰.κ 
   have hv_frame (b : Fin 𝔰.ϱ) (a : Fin (𝔰.ϱ + 1)) :
       (vᴴ * S.ratGram) b (𝔰.besselFrame a) = 0 := by
     cases a using Fin.lastCases <;> simp [v, Shape.Form.splitGram, Shape.middleGram, mul_apply]
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
   have hzero : ∀ (a : Fin 𝔰.ϱ) (b b' : Fin 𝔰.ϱ), a ≤ id b' → v (eStar a) b = 0 := by simp [v]
-  let u := S.classEichlerElement id v 0 hζ.toInteger hζ.toInteger_isPrimitiveRoot hzero (by simp)
+  let u := S.framePartX₀Move η ζ hζ
   obtain ⟨-, hu, hu_eq⟩ :=
-    S.classEichlerElement_spec hζ.toInteger hζ.toInteger_isPrimitiveRoot c id v 0 hzero (by simp) hv_int
+    S.classEichlerElement_spec ζ hζ c id v 0 hzero (by simp) hv_int
       (x := x) (by simp [IsIntMatrix]) rfl
-  refine ⟨u, hu hv_frame, fun γ ↦ Matrix.ext fun i b ↦ ?_⟩
+  refine ⟨hu hv_frame, fun γ ↦ Matrix.ext fun i b ↦ ?_⟩
   -- In the coordinates of `X₀` the rows of `x` vanish, and those of `v` are those of `η`.
   change (u.val.val * frameImage γ.val.val) (𝔰.indexX₀ i) b =
     (framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ))) i b
   have h_products :
       xᴴ * (S.ratGram * frameImage γ.val.val) = isotropicRows (S.frameProducts γ) := by
     rw [← Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage]
-  simp only [u, hu_eq, classEichlerCorrection, Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc,
+  change u.val.val = _ at hu_eq
+  simp only [hu_eq, classEichlerCorrection, Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc,
     Matrix.one_mul, h_products]
   simp [x, v, framePartX₀, frameMiddle, inclMatrix, mul_apply, sub_eq_add_neg]
 
@@ -388,7 +417,8 @@ lemma exists_isLift {c c' : S.Classes} {γ : S.G E} {r : ℕ} {y : Matrix 𝔰.�
   -- The lifts solve a rational linear system, so there is a rational one near `-W a⁻¹`.
   obtain ⟨w, hw_int, hw⟩ : ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E,
       IsIntMatrix (Ô E) (finAdeleMatrix w * a.val) ∧ lift * w = -((framePartX₀ γ)ᴴ * y) := by
-    refine exists_mul_eq_of_finAdeleMatrix_mul_eq (U := {s | IsIntMatrix (Ô E) (s * a.val)})
+    refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+    refine exists_rationalSolutionNear basis (U := {s | IsIntMatrix (Ô E) (s * a.val)})
       (isOpen_Ô.matrix.preimage (by fun_prop)) (s := -(W * a⁻¹.val))
       (by simpa [Matrix.mul_assoc] using hW_int.neg) ?_
     rw [Matrix.mul_neg, ← Matrix.mul_assoc, hW]
@@ -483,9 +513,11 @@ lemma IsLift.exists_conjTranspose_framePartX₀_mul_eq_neg {c : S.Classes} {r : 
     refine rowProductVectors_spec hy h_le fun i ↦ ?_
     rw [h_sub, Matrix.sub_mul]
     exact h_congr i
-  obtain ⟨u, hu, h_moved⟩ : ∃ u ∈ S.classUnipotent₀ c, ∀ γ : S.G E,
-      framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) :=
-    exists_framePartX₀_mul_eq_sub_smul c hη
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let u := S.framePartX₀Move η hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  obtain ⟨hu, h_moved⟩ := framePartX₀Move_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
+  change ∀ γ : S.G E,
+    framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) at h_moved
   have h_orth : (framePartX₀ γ)ᴴ * y = -((S.M : E) • ((isotropicRows (S.frameProducts γ))ᴴ * w)) :=
     eq_neg_of_add_eq_zero_left hw.orthogonal
   refine ⟨u, hu, ?_⟩
@@ -504,6 +536,7 @@ noncomputable def complementLattice (S : Filling E 𝔰) {r : ℕ} (c : S.Classe
     (y : Matrix 𝔰.κ (Fin r) E) : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
   saturatedLattice (S.gram_classCoordX₀ c) (LinearMap.ker yᴴ.mulVecLin)
 
+omit [HasPrimitiveRoot5040 E] in
 /-- Let `Λ` be the lattice of the class `c`. A rational vector of `Λ ∩ X₀` that is orthogonal to the
 columns of `y` lies in the lattice `P = complementLattice c y`. -/
 lemma coe_mem_complementLattice {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E} {v : 𝔰.κ → E}
@@ -640,9 +673,11 @@ lemma HasCellRank.exists_framePartX₀_mul_eq_of_sub_mem {d : (𝔸f E)ˣ} (hγ 
       IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix η) ∧
         framePartX₀ γ' - framePartX₀ γ = (S.M : E) • (η * isotropicRows (S.frameProducts γ)) :=
     hγ.frameDifferenceColumns_spec hγ' hZ hd hZ_int h_congr
-  obtain ⟨u, hu, h_moved⟩ : ∃ u ∈ S.classUnipotent₀ c, ∀ γ : S.G E,
-      framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) :=
-    exists_framePartX₀_mul_eq_sub_smul c hη
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let u := S.framePartX₀Move η hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  obtain ⟨hu, h_moved⟩ := framePartX₀Move_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
+  change ∀ γ : S.G E,
+    framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) at h_moved
   exact ⟨u, hu, by rw [h_moved, hZ, ← h_diff, _root_.sub_sub_cancel]⟩
 
 /-! ## The moduli of the second and the third round -/

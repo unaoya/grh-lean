@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.General.LinearAlgebra.Eigenvalues
-public import Lib.General.NumberTheory.CMFields
+public import Lib.Adelic.Adeles.CMFields
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Adelic.Unitary.MatrixConstructions
 

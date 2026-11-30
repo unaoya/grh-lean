@@ -79,12 +79,11 @@ lemma exists_mem_fittingIdeal_addVal_constantCoeff_le [DecidableEq G] [Finite J]
   set T₀ : Submodule (MvPolynomial J O) (s → MvPolynomial J O) :=
     T ⊔ RingHom.ker (constantCoeff : MvPolynomial J O →+* O) • ⊤
   have hTT₀ : T ≤ T₀ := le_sup_left
-  obtain ⟨f, K, hT₀K, hf, hC, hFittK⟩ : ∃ f : O, ∃ K ≥ T₀,
-      addVal O f ≤ relLength (formsMod Φ z T₀ p) (torsionBy O (G → Unit → QuotSpan p) C) ∧
-      (∀ ⦃w : n → O⦄, (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p,
-        Ψ ∘ z ∈ torsionBy O (G → Unit → QuotSpan p) C → Ψ w = 0) → Φ w ∈ K) ∧
-      ∀ d ∈ fittingIdeal K, f • d ∈ fittingIdeal T₀ :=
-    fittingIdeal.exists_addVal_le_relLength z hp (fun w ↦ hTT₀ (hT_smul_p w)) _
+  let V := torsionBy O (G → Unit → QuotSpan p) C
+  let K := fittingIdeal.relativeClosure z (Φ := Φ) (N := T₀) V
+  obtain ⟨hT₀K, hC⟩ := (fittingIdeal.relativeClosure_spec (Φ := Φ) (N := T₀) z V K).1 le_rfl
+  obtain ⟨f, hf, hFittK⟩ :=
+    fittingIdeal.exists_relativeClosureMultiplier z hp (fun w ↦ hTT₀ (hT_smul_p w)) V
   have h_rows (g : s) : (C • (1 : Matrix s s (MvPolynomial J O))) g ∈ K := by
     have hCg : Φ (C • z g) ∈ K := hC fun Ψ hΨ ↦ by simpa using congrFun hΨ g
     have h_row : (C • (1 : Matrix s s (MvPolynomial J O))) g =
@@ -151,17 +150,15 @@ lemma exists_mul_prod_X_mem_fittingIdeal [DecidableEq G] [Finite J] {z : G → n
       addVal O (constantCoeff F) ≤ b + (#I + #s) * addVal O C ∧
       F * ∏ j ∈ I, X j ∈ fittingIdeal N := by
   -- Enlarge `N` in three stages and follow the Fitting ideal back. The first, to `K`, costs a
-  -- length (`fittingIdeal.exists_addVal_le_relLength`). The second, to `T`, is a triangle
+  -- length (`fittingIdeal.exists_relativeClosureMultiplier`). The second, to `T`, is a triangle
   -- (`fittingIdeal.adjoinSpan_spec`). In the third, what remains is read at `X j = 0`
   -- (`exists_mem_fittingIdeal_addVal_constantCoeff_le`).
   obtain ⟨A, h_tri, h_len⟩ := h_cost
   -- First stage: `K` adds the relations that make the forms vanish on `A`, at the cost `e`.
-  obtain ⟨e, K, hNK, he, hA, hFittK⟩ : ∃ e : O, ∃ K ≥ N,
-      addVal O e ≤ relLength (formsMod Φ z N p) (.pi A ⊥) ∧
-      (∀ ⦃w : n → O⦄, (∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ Submodule.pi A ⊥ → Ψ w = 0) →
-        Φ w ∈ K) ∧
-      ∀ d ∈ fittingIdeal K, e • d ∈ fittingIdeal N :=
-    fittingIdeal.exists_addVal_le_relLength z hp hN_smul_p (.pi A ⊥)
+  let V : Submodule O (G → Unit → QuotSpan p) := .pi A ⊥
+  let K := fittingIdeal.relativeClosure z (Φ := Φ) (N := N) V
+  obtain ⟨hNK, hA⟩ := (fittingIdeal.relativeClosure_spec (Φ := Φ) (N := N) z V K).1 le_rfl
+  obtain ⟨e, he, hFittK⟩ := fittingIdeal.exists_relativeClosureMultiplier z hp hN_smul_p V
   have sol_le {K' : Submodule (MvPolynomial J O) (s → MvPolynomial J O)} (hK' : K ≤ K') :
       formsMod Φ z K' p ≤ formsMod Φ z N p ⊓ .pi A ⊥ := by
     refine le_inf (formsMod_anti z (hNK.trans hK')) fun f hf g hg ↦ ?_
@@ -597,49 +594,53 @@ lemma coeff_mul_prod_of_mem_colon [Fintype J] [LinearOrder J] {t : ℕ} (ty : J 
   rw [h_prod, mul_sub, MvPolynomial.coeff_sub, h_zero, sub_zero, h_main, coeff_mul_monomial']
   simp +contextual [hi.ge_iff_eq', ← constantCoeff_eq]
 
-/-- Let `χ x` (`x : Y`) be representations of the group algebra `Λ[G]` by `σ × σ` matrices and `η₀`
-the augmentation, and let every `g - 1` be, up to elements that every `χ x` kills, in the left ideal
-spanned by the `y i`. Further let `S` be an algebra of families `Y → L[X j]`, where `L[X j]` is
-`MvPolynomial J L`, and `𝒥` an `S`-module of such families, and let `b` lie in the left ideal
-spanned by the `w` with `x ↦ tr (χ x (w g))` in `𝒥` for every `g`. If `η₀ m = 0`, then
-`b + m ρ₀ = b' + m' ρ₀` with `b'` in that left ideal and `m'` in the left ideal spanned by the
-`y i`. -/
-lemma exists_mem_span_add_mul_eq_add_mul {S : Subalgebra O (Y → MvPolynomial J L)}
+/-- Extend the supplied group-ring coordinates by their finite coefficient sum.
+Rewritten from `New.Selmer.exists_mem_span_add_mul_eq_add_mul`. -/
+noncomputable def spanCoordinateCombination {Λ : Type} [CommRing Λ]
+    (f : G → Λ[G]) : Λ[G] →ₗ[Λ] Λ[G] :=
+  (Finsupp.linearCombination Λ f).comp (MonoidAlgebra.coeffLinearEquiv Λ).toLinearMap
+
+/-- The supplied coordinates split the augmented term and leave its trace contribution unchanged.
+Rewritten from `New.Selmer.exists_mem_span_add_mul_eq_add_mul`. -/
+lemma spanCoordinateCombination_spec {S : Subalgebra O (Y → MvPolynomial J L)}
     (𝒥 : Submodule S (Y → MvPolynomial J L)) {Λ ι : Type} [CommRing Λ]
     [Algebra Λ (MvPolynomial J L)] (χ : Y → Λ[G] →ₐ[Λ] Matrix σ σ Λ) (η₀ : Λ[G] →ₐ[Λ] Λ)
-    (hη₀ : ∀ g : G, η₀ (.single g 1) = 1) (y : ι → Λ[G])
-    (hy : ∀ g : G, ∃ m ∈ span Λ[G] (Set.range y), ∀ x : Y, χ x (.single g 1) = χ x m + 1)
+    (hη₀ : ∀ g : G, η₀ (.single g 1) = 1) (y : ι → Λ[G]) (f : G → Λ[G])
+    (hf_mem : ∀ g, f g ∈ span Λ[G] (Set.range y))
+    (hf_eval : ∀ g x, χ x (.single g 1) = χ x (f g) + 1)
     (ρ₀ : Λ[G]) {b m : Λ[G]}
     (hb : b ∈ span Λ[G] {w : Λ[G] | ∀ g : G,
       (fun x : Y ↦ algebraMap Λ (MvPolynomial J L) (χ x w * χ x (.single g 1)).trace) ∈ 𝒥})
     (hm : η₀ m = 0) :
-    ∃ b' ∈ span Λ[G] {w : Λ[G] | ∀ g : G,
-        (fun x : Y ↦ algebraMap Λ (MvPolynomial J L) (χ x w * χ x (.single g 1)).trace) ∈ 𝒥},
-      ∃ m' ∈ span Λ[G] (Set.range y), b + m * ρ₀ = b' + m' * ρ₀ := by
-  -- Under every `χ x`, an element `l` is some `l'` in the span plus the scalar `η₀ l`.
-  have h_aug (l : Λ[G]) : ∃ l' ∈ span Λ[G] (Set.range y),
-      ∀ x : Y, χ x l = χ x l' + algebraMap Λ (Matrix σ σ Λ) (η₀ l) := by
+    let m' := spanCoordinateCombination f m
+    let b' := b + (m - m') * ρ₀
+    b' ∈ span Λ[G] {w : Λ[G] | ∀ g : G,
+      (fun x : Y ↦ algebraMap Λ (MvPolynomial J L) (χ x w * χ x (.single g 1)).trace) ∈ 𝒥} ∧
+      m' ∈ span Λ[G] (Set.range y) ∧ b + m * ρ₀ = b' + m' * ρ₀ := by
+  let F := spanCoordinateCombination f
+  have h_eval (l : Λ[G]) (x : Y) :
+      χ x l = χ x (F l) + algebraMap Λ (Matrix σ σ Λ) (η₀ l) := by
     induction l using MonoidAlgebra.induction_on with
-    | of g => simpa [hη₀] using hy g
+    | of g =>
+      change χ x (.single g 1) = χ x (linearCombination Λ f (.single g 1)) +
+        algebraMap Λ (Matrix σ σ Λ) (η₀ (.single g 1))
+      simpa only [Finsupp.linearCombination_single, one_smul, hη₀, map_one] using hf_eval g x
     | add l₁ l₂ ih₁ ih₂ =>
-      obtain ⟨l₁', hl₁', hl₁'_eq⟩ := ih₁
-      obtain ⟨l₂', hl₂', hl₂'_eq⟩ := ih₂
-      refine ⟨l₁' + l₂', add_mem hl₁' hl₂', fun x ↦ ?_⟩
-      simp only [map_add, hl₁'_eq, hl₂'_eq]
+      simp only [map_add, ih₁, ih₂]
       abel
     | smul c l ih =>
-      obtain ⟨l', hl', hl'_eq⟩ := ih
-      refine ⟨c • l', smul_of_tower_mem _ c hl', fun x ↦ ?_⟩
-      simp only [hl'_eq, map_mul, Algebra.smul_def, mul_add, AlgHom.commutes,
+      rw [map_smul F c l]
+      simp only [ih, map_mul, Algebra.smul_def, mul_add, AlgHom.commutes,
         Algebra.algebraMap_self_apply]
-  -- As `η₀ m = 0`, the difference `(m - m') ρ₀` is killed by every `χ x`.
-  obtain ⟨m', hm', hm'_eq⟩ : ∃ m' ∈ span Λ[G] (Set.range y), ∀ x : Y, χ x m = χ x m' := by
-    simpa [hm] using h_aug m
-  have h_kill : (m - m') * ρ₀ ∈ span Λ[G] {w : Λ[G] | ∀ g : G,
+  have hm'_eq (x : Y) : χ x m = χ x (F m) := by
+    simpa [hm] using h_eval m x
+  have hm'_mem : F m ∈ span Λ[G] (Set.range y) := by
+    simp only [F, spanCoordinateCombination, LinearMap.comp_apply, Finsupp.linearCombination_apply]
+    exact sum_mem fun g _ ↦ smul_of_tower_mem _ _ (hf_mem g)
+  have h_kill : (m - F m) * ρ₀ ∈ span Λ[G] {w : Λ[G] | ∀ g : G,
       (fun x : Y ↦ algebraMap Λ (MvPolynomial J L) (χ x w * χ x (.single g 1)).trace) ∈ 𝒥} :=
     subset_span fun g ↦ by simp [hm'_eq, ← Pi.zero_def]
-  refine ⟨b + (m - m') * ρ₀, add_mem hb h_kill, m', hm', ?_⟩
-  rw [sub_mul, add_assoc, sub_add_cancel]
+  exact ⟨add_mem hb h_kill, hm'_mem, by rw [sub_mul, add_assoc, sub_add_cancel]⟩
 
 /-- Rows with a determinant of bounded valuation under a representation `ρ` whose matrices span. Let
 `O` be a discrete valuation ring and `u x` (`x : Y`) matrix representations of `G` over `O`. Let

@@ -62,22 +62,64 @@ the translate of its sigma function by a point of order two, normalised to `θ 0
 translate `twistedTranslate 1 u θ`, of degree one, is `z ↦ exp (-π (z ū + |u|² / 2) / A) θ (z + u)`,
 with `A` the area of the lattice. For the torsion points `u = x Ω₀`, `x ∈ K`, the conjugates over
 `K` of its values at `z = 0` are bounded.
-Rewritten from `New.Parameters.exists_norm_gal_torsion_value_le`. -/
+Rewritten from `New.Parameters.exists_norm_gal_torsion_value_le` and
+`New.CMLattice.exists_finAdele_taylorVia_twistedTranslate_theta`. -/
 lemma norm_gal_torsion_value_le (P : Parameters) (σ : Gal(ℂ/K P)) (x : K P) :
     ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖ ≤
       normTwistedThetaBound P.d := by
-  -- By complex multiplication these are torsion values for the conjugate lattices.
-  obtain ⟨𝔠, γ, β, h_data⟩ := P.cmCurve.exists_complexMultiplicationData σ latticeModule_cmCurve
-  let Ω := (P.cmCurve.galConjugate σ).squareIdealPeriod 𝔠 γ
-  -- For `x'` near `β x`, `σ` maps the Taylor series of the translate by `x cmPeriod` to that of the
-  -- translate by `x' Ω`; compare the constant terms.
-  obtain ⟨U, hU, h_translate⟩ := h_data.taylorVia_twistedTranslate_theta x
-  obtain ⟨x', hx'⟩ := denseRange_algebraMap_finAdele.mem_nhds hU
+  -- This evaluation requires the transport of one point only.
+  obtain ⟨n, w, -, h_translate⟩ := P.cmCurve.exists_transportedThetaPeriod (P.cmCurve.galConjugate σ)
+    σ (P.cmCurve.galConjugate_a₁ σ) P.cmPeriod
+    (by simp [latticeModule_cmCurve, QuadField.mem_scaledIdeal, quadInt]) {x}
   have h_value : σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0) =
-      (P.cmCurve.galConjugate σ).twistedTranslate 1 (x' * Ω) (P.cmCurve.galConjugate σ).θ 0 := by
-    simpa using congrArg PowerSeries.constantCoeff (h_translate x' hx')
+      (P.cmCurve.galConjugate σ).twistedTranslate 1
+        (x * (2 * (n : ℂ) ^ 2 * w)) (P.cmCurve.galConjugate σ).θ 0 := by
+    simpa using congrArg PowerSeries.constantCoeff (h_translate x (Finset.mem_singleton_self x))
   rw [h_value]
   exact normTwistedThetaBound_spec _ _
+
+open scoped Classical in
+/-- Search the supplied order for the first nonzero Fourier coefficient.
+Rewritten from `New.Parameters.exists_smul_vac_eq_sum`. -/
+noncomputable def firstNonzeroFourierIndex {Y : Type} [Fintype Y]
+    (order : Fin (card Y) ≃ Y) (c : Y → ℂ) : Option Y :=
+  (List.ofFn order).find? fun i ↦ decide (c i ≠ 0)
+
+/-- Expand the vacuum with representatives already used for the theta product.
+Rewritten from `New.Parameters.exists_smul_vac_eq_sum`. -/
+lemma exists_smul_vac_eq_sum_of_fourierRepresentatives {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+    [DecidableEq n] {ε : n → ℤˣ} {V : Space E n ε} [V.IsStd] {δ : E} {N : ℕ}
+    (hδ : ↑δ ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {F : 𝒮 V}
+    (hF : IsThetaFunction (star δ • idealLattice E n) (entireTheta F)) (hθ : V.θ F = 1)
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
+    (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
+    (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n)) :
+    ∃ c ≠ (0 : ℂ), ∃ (Γ : Type) (_ : Fintype Γ) (a : Γ → n → 𝔸f E) (b : n → 𝔸f E),
+      card Γ = N ^ card (NumberField.InfinitePlace E × n) ∧
+      c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := by
+  classical
+  let c (i : Y) := V.weilFourierCoefficient γ F (y i)
+  have h_card := (card_representatives_idealLattice hy hγ hδ hN_ne hN).2
+  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hF
+  -- `h_average`: each `c i • vacElem` is a sum of translates of `F`; `h_inversion`: `F` times a
+  -- power of `N` is the combination of translates of the vacuum with the coefficients `c i`.
+  -- As `θ F = 1`, some Fourier coefficient is nonzero.
+  obtain ⟨i, hi⟩ : ∃ i : Y, c i ≠ 0 := by
+    by_contra! h_zero
+    have h_zero' (i : Y) : V.weilFourierCoefficient γ F (y i) = 0 := h_zero i
+    simpa [h_zero', hθ, hN_ne] using (congrArg V.θ h_inversion).symm
+  refine Trunc.induction_on (Fintype.truncEquivFin Y) fun numbering ↦ ?_
+  have h_some : (firstNonzeroFourierIndex numbering.symm c).isSome := by
+    unfold firstNonzeroFourierIndex
+    exact List.find?_isSome.mpr
+      ⟨i, List.mem_ofFn.2 ⟨numbering i, numbering.symm_apply_apply i⟩, by simp [hi]⟩
+  cases h_first : firstNonzeroFourierIndex numbering.symm c with
+  | none => simp [h_first] at h_some
+  | some j =>
+    have hj : c j ≠ 0 := by
+      unfold firstNonzeroFourierIndex at h_first
+      simpa using List.find?_some h_first
+    exact ⟨c j, hj, Γ, inferInstance, _, _, h_card, h_average j⟩
 
 /-- Let `E` be a CM field with Weil data (the element `ȷ`, the idele `α` and the splitting character
 that define the Weil representation), let `V` be standard and let `δ` be integral (in the finite
@@ -97,17 +139,7 @@ lemma exists_smul_vac_eq_sum {E n : Type} [Field E] [CMType E] [WeilData E] [Fin
       c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := by
   obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
   obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  let c (i : Y) := V.weilFourierCoefficient γ F (y i)
-  have h_card := (card_representatives_idealLattice hy hγ hδ hN_ne hN).2
-  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hF
-  -- `h_average`: each `c i • vacElem` is a sum of translates of `F`; `h_inversion`: `F` times a
-  -- power of `N` is the combination of translates of the vacuum with the coefficients `c i`.
-  -- As `θ F = 1`, some Fourier coefficient is nonzero.
-  obtain ⟨i, hi⟩ : ∃ i : Y, c i ≠ 0 := by
-    by_contra! h_zero
-    have h_zero' (i : Y) : V.weilFourierCoefficient γ F (y i) = 0 := h_zero i
-    simpa [h_zero', hθ, hN_ne] using (congrArg V.θ h_inversion).symm
-  exact ⟨c i, hi, Γ, inferInstance, _, _, h_card, h_average i⟩
+  exact exists_smul_vac_eq_sum_of_fourierRepresentatives hδ hN_ne hN hF hθ hy hγ
 
 /-- The coordinate `-u† y ∈ K` of `y ∈ E` along the vector `u = ζᵏ / q₁` of the frame of powers of
 `ζ`, that is minus the trace from `E` to `K` of `y * star ζᵏ`, divided by `q₁`. -/
@@ -170,17 +202,23 @@ lemma IsThetaProduct.theta_eq_one [DecidableEq n] {V : Space (P.E s) n ε} {C : 
     {Ω : ℂˣ} {e : ℕ+} {F : 𝒮 V} (hF : IsThetaProduct V C Ω e F) : V.θ F = 1 := by
   simpa [zetaCoordThetaTranslate, zetaCoord] using hF.theta_translate 0
 
-/-- Let `V` be standard and let `C` be a CM lattice of area `|Ω|² √d / 2` that contains a multiple
-`Ω e`. Then `V` has a theta product for `C`, `Ω` and `e`. -/
-lemma exists_isThetaProduct [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
-    {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2) :
+/-- Use the given period representatives when constructing the theta product.
+Rewritten from `New.Parameters.exists_isThetaProduct`. -/
+lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
+    {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2)
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] {points : Y → n → P.E s} {periods : Γ → n → P.E s}
+    (hy : IsRepresentativeSystem points (((P.q₁ s * (e : ℕ) : P.E s))⁻¹ • idealLattice (P.E s) n)
+      (idealLattice (P.E s) n))
+    (hγ : IsRepresentativeSystem periods (idealLattice (P.E s) n)
+      (star (P.q₁ s * (e : ℕ) : P.E s) • idealLattice (P.E s) n))
+    {q : NumberField.InfinitePlace (P.E s) × n → ℂ} (hq : entireTheta V.vacElem q ≠ 0) :
     ∃ F : 𝒮 V, IsThetaProduct V C Ω e F := by
-  -- Apply `exists_isResolutionProduct_of_isTightFrame` to `δ = q₁ e`, the frame of the repeated
+  -- Apply `exists_isResolutionProduct_of_fourierRepresentatives` to `δ = q₁ e`, the frame of the repeated
   -- powers of `ζ` and the monomial `θ` of degree one.
   let δ : NumberField.RingOfIntegers P.K := P.q₁ s * e
-  obtain ⟨F, hF, h_int, h_periods⟩ := exists_isResolutionProduct_of_isTightFrame V δ
+  obtain ⟨F, hF, h_int, h_periods⟩ := exists_isResolutionProduct_of_fourierRepresentatives V δ
     (ne ((P.q₁ s * e) ^ 2)) (by simp [δ, sq]) (P.isTightFrame_zeta_pow s (P.q₁ s)).repeat_vectors
-    (fun _ ↦ (1, 0, 0)) (by simp) he (by simp [h_area, field, ne])
+    (fun _ ↦ (1, 0, 0)) (by simp) he (by simp [h_area, field, ne]) (by simpa [δ] using hy) (by simpa [δ] using hγ) hq
   have h_scale : Ω.val * e / starRingEnd ℂ δ = Ω.val / P.q₁ s := by simp [δ, field]
   have h_coord (k : Fin (P.q₁ s)) (y : P.E s) :
       Ω.val / P.q₁ s * -∑ τ, Φ τ y * starRingEnd ℂ (Φ τ (P.ζ s ^ k.val)) =
@@ -194,6 +232,20 @@ lemma exists_isThetaProduct [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {
   · simp +unfoldPartialApp [hF.jetSeries_translate, h_scale, ← h_coord, resolutionShift,
       monomialSection, resolutionFormCoeff, Fintype.prod_prod_type, Fintype.prod_sigma,
       Finset.prod_pow, zetaCoordThetaTranslate, zetaLinearSeries]
+
+/-- Let `V` be standard and let `C` be a CM lattice of area `|Ω|² √d / 2` that contains a multiple
+`Ω e`. Then `V` has a theta product for `C`, `Ω` and `e`. -/
+lemma exists_isThetaProduct [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
+    {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2) :
+    ∃ F : 𝒮 V, IsThetaProduct V C Ω e F := by
+  let δ : P.E s := P.q₁ s * (e : ℕ)
+  have hδ : (δ : 𝔸f (P.E s)) ∈ Ô (P.E s) := by simp [δ, mul_mem]
+  have hN_ne := ne ((P.q₁ s * e) ^ 2)
+  have hN : δ * star δ = ((P.q₁ s * e) ^ 2 : ℕ) := by simp [δ, sq]
+  obtain ⟨Y, _, points, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
+  obtain ⟨Γ, _, periods, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  exact exists_isThetaProduct_of_fourierRepresentatives V he h_area hy hγ hq
 
 /-- A standard space has a theta product of level one for the lattice `cmPeriod 𝓞_K` of
 `cmCurve`. -/
@@ -216,6 +268,31 @@ lemma IsThetaProduct.exists_smul_vacElem_eq_sum [DecidableEq n] {V : Space (P.E 
       c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) :=
   exists_smul_vac_eq_sum (δ := (P.q₁ s * (1 : ℕ+) : P.E s)) (by simp [mul_mem])
     (ne (P.q₁ s ^ 2)) (by simp [sq]) hF.isThetaFunction hF.theta_eq_one
+
+/-- The rank-one normalization and the conjugation argument can use the same period
+representatives for the CM theta product and its vacuum expansion.
+Rewritten from `New.Parameters.IsThetaProduct.exists_smul_vacElem_eq_sum`. -/
+private lemma exists_isThetaProduct_cmCurve_and_vacuumExpansion [DecidableEq n]
+    (V : Space (P.E s) n ε) [V.IsStd] :
+    ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F ∧
+      ∃ c ≠ (0 : ℂ), ∃ (Γ : Type) (_ : Fintype Γ) (a : Γ → n → 𝔸f (P.E s)) (b : n → 𝔸f (P.E s)),
+        card Γ = (P.q₁ s ^ 2) ^ card (NumberField.InfinitePlace (P.E s) × n) ∧
+        c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := by
+  let δ : P.E s := P.q₁ s
+  have hδ : (δ : 𝔸f (P.E s)) ∈ Ô (P.E s) := by
+    simp only [δ, map_natCast]
+    exact natCast_mem _ _
+  have hN_ne := ne (P.q₁ s ^ 2)
+  have hN : δ * star δ = (P.q₁ s ^ 2 : ℕ) := by simp [δ, sq]
+  obtain ⟨Y, _, points, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
+  obtain ⟨Γ, _, periods, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  obtain ⟨F, hF⟩ := exists_isThetaProduct_of_fourierRepresentatives V (e := 1)
+    (by simpa using cmPeriod_mem_cmCurve_lattice (P := P))
+    (by simp [QuadField.area_eq_of_eq_scaledIdeal latticeModule_cmCurve])
+    (by simpa [δ] using hy) (by simpa [δ] using hγ) hq
+  exact ⟨F, hF, exists_smul_vac_eq_sum_of_fourierRepresentatives hδ hN_ne hN
+    (by simpa [δ] using hF.isThetaFunction) hF.theta_eq_one hy hγ⟩
 
 end ThetaProduct
 
@@ -241,9 +318,16 @@ def torsionValueBound (P : Parameters) : ℝ :=
 torsion-value supremum plus two. -/
 def vacuumBoundConst (P : Parameters) : ℕ := ⌈P.torsionValueBound⌉₊ + 2
 
-/-- The fixed vacuum bound admits a nonzero scale in each rank-one space. Rewritten to
-use the supremum bound and take finite-sum witnesses at each point individually. -/
-lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
+/-- A supplied Fourier expansion proves integrality and the conjugate bound for its scale.
+Rewritten from `New.Parameters.vacuumBoundConst_spec`. -/
+lemma vacuumBounds_of_fourierExpansion (P : Parameters) (s : ℕ)
+    {F : 𝒮 (stdSpace (P.E s) Unit)}
+    (hF : IsThetaProduct (stdSpace (P.E s) Unit) P.cmCurve P.cmPeriod 1 F)
+    {c : ℂ} {Γ : Type} [Fintype Γ] {a : Γ → Unit → 𝔸f (P.E s)} {b : Unit → 𝔸f (P.E s)}
+    (h_card : card Γ = (P.q₁ s ^ 2) ^ card (NumberField.InfinitePlace (P.E s) × Unit))
+    (hc : c • (stdSpace (P.E s) Unit).vacElem = ∑ j : Γ,
+      (stdSpace (P.E s) Unit).finHeisenbergOp (a j)
+        ((stdSpace (P.E s) Unit).ϱ (finVec b) F)) :
     (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (x : Unit → 𝔸f (P.E s)),
       ‖ιₚ (c * (stdSpace (P.E s) Unit).vacElem (finVec x))‖ ≤ 1) ∧
     -- (b) their conjugates are bounded
@@ -258,14 +342,6 @@ lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
       (le_ciSup (⟨b, Set.forall_mem_range.mpr (fun τ ↦ ciSup_le (hb τ))⟩) σ)
   set N : ℕ := P.q₁ s
   let V : Space (P.E s) Unit 1 := stdSpace (P.E s) Unit
-  -- The vector `F` is the theta product for the lattice of `cmCurve` with the period `cmPeriod`.
-  obtain ⟨F, hF : IsThetaProduct V P.cmCurve P.cmPeriod 1 F⟩ := exists_isThetaProduct_cmCurve V
-  obtain ⟨c, hc_ne, Γ, _, a, b, h_card, hc⟩ := hF.exists_smul_vacElem_eq_sum
-  -- A value of `c • vacElem` is a sum of `card Γ` values of `F` times roots of unity.
-  have h_sum (x : Unit → 𝔸f (P.E s)) :
-      ∃ (w : Γ → 𝔸f (P.E s)) (y : Γ → Unit → 𝔸f (P.E s)), c * V.vacElem (finVec x) =
-        ∑ k, stdLattice.selfDualAddChar (P.E s) (w k) * F (finVec (y k)) := by
-    simpa only [← hc, V.smul_apply] using V.exists_sum_finHeisenbergOp_apply_eq a b x F
   -- A value of `F` is a product of `N²` torsion values of `θ`.
   have h_value (σ : Gal(ℂ/K P)) (z : Unit → 𝔸f (P.E s)) :
       ‖σ (F (finVec z))‖ ≤ rexp M ^ (N * N) := by
@@ -281,9 +357,14 @@ lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
         gcongr
         exact (hM σ _).trans (by linarith [add_one_le_exp M])
       _ = rexp M ^ (N * N) := by simp [pow_mul]
-  refine ⟨c, hc_ne, fun p _ _ x ↦ ?_, fun σ x ↦ ?_⟩
+  refine ⟨fun p _ _ x ↦ ?_, fun σ x ↦ ?_⟩
   · exact V.norm_mul_vacElem_le_one_of_eq_sum (hF.norm_le_one p) hc x
-  · obtain ⟨w, y, hxy⟩ := h_sum x
+  · let y (j : Γ) := finTranslatePoint (a j) b x
+    have h_expand : c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := hc
+    have hxy : c * V.vacElem (finVec x) =
+        ∑ j : Γ, stdLattice.selfDualAddChar (P.E s) (finTranslatePhase (a j) b x) *
+          F (finVec (y j)) := by
+      simpa only [← h_expand, V.smul_apply, y] using V.sum_finHeisenbergOp_apply_eq a b x F
     calc ‖σ (c * V.vacElem (finVec x))‖
       _ ≤ ∑ k : Γ, ‖σ (F (finVec (y k)))‖ := by
         grw [hxy, map_sum, norm_sum_le]
@@ -294,6 +375,18 @@ lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
       _ = rexp ((⌈M⌉₊ + 2 : ℕ) * N ^ 2) := by
         simp only [← exp_nat_mul, ← exp_add]
         grind
+
+/-- The rank-one Fourier expansion supplies a nonzero scale for the fixed vacuum bound. -/
+lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
+    (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (x : Unit → 𝔸f (P.E s)),
+      ‖ιₚ (c * (stdSpace (P.E s) Unit).vacElem (finVec x))‖ ≤ 1) ∧
+    -- (b) their conjugates are bounded
+    ∀ (σ : Gal(ℂ/K P)) (x : Unit → 𝔸f (P.E s)),
+      ‖σ (c * (stdSpace (P.E s) Unit).vacElem (finVec x))‖ ≤ rexp (P.vacuumBoundConst * P.q₁ s ^ 2) := by
+  let V := stdSpace (P.E s) Unit
+  obtain ⟨F, hF, c, hc_ne, Γ, _, a, b, h_card, hc⟩ :=
+    exists_isThetaProduct_cmCurve_and_vacuumExpansion V
+  exact ⟨c, hc_ne, P.vacuumBounds_of_fourierExpansion s hF h_card hc⟩
 
 end RankOne
 
@@ -565,7 +658,7 @@ lemma exists_rational_translate_eq {V : Space (P.E s) n ε} {F : 𝒮 V} (hF_mem
         V.ϱ (finVec (finiteImage (a • γ))) F ∧
       ∀ (k : Fin (P.q₁ s)) (i : n),
         algebraMap P.K (𝔸f P.K) (a * P.zetaCoord s k (γ i)) ∈ U (P.zetaCoord s k (γ i)) := by
-  -- Both conditions hold on a neighbourhood of `β`, and `K` is dense in its finite adeles.
+  -- A rational representative of a sufficiently small congruence class preserves both conditions.
   have h_lc : IsLocallyConstant
       fun β' : 𝔸f P.K ↦ V.ϱ (finVec (finAdeleIncl P.K (P.E s) β' • finiteImage γ)) F :=
     (isLocallyConstant_rho_finVec hF_mem).comp_continuous (by fun_prop)
@@ -573,9 +666,13 @@ lemma exists_rational_translate_eq {V : Space (P.E s) n ε} {F : 𝒮 V} (hF_mem
       β' * algebraMap P.K (𝔸f P.K) (P.zetaCoord s k (γ i)) ∈ U (P.zetaCoord s k (γ i)) :=
     Filter.eventually_all.2 fun k ↦ Filter.eventually_all.2 fun i ↦
       (continuous_mul_const _).continuousAt.preimage_mem_nhds (hU _)
-  obtain ⟨a, ha_translate, ha_coord⟩ :=
-    denseRange_algebraMap_finAdele.mem_nhds ((h_lc.eventually_eq β).and h_coord)
-  refine ⟨a, ?_, by simpa only [map_mul] using ha_coord⟩
+  refine withNumberedIntegralBasis (E := P.K) fun _ basis ↦ ?_
+  have h_nhds := (h_lc.eventually_eq β).and h_coord
+  have h_product := (continuous_apply ()).continuousAt.preimage_mem_nhds (x := fun _ : Unit ↦ β) h_nhds
+  let v := finAdeleVectorRepresentative basis (fun _ : Unit ↦ β) h_product
+  have h_rep := finAdeleVectorRepresentative_spec basis (fun _ : Unit ↦ β) h_product
+  obtain ⟨ha_translate, ha_coord⟩ := h_rep
+  refine ⟨v (), ?_, by simpa only [map_mul] using ha_coord⟩
   rw [← ha_translate, adeleMap_algebraMap, algebraMap_smul, ← map_smul, algebraMap_smul]
 
 /-- Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for
@@ -609,6 +706,11 @@ lemma IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq {V : Space (P.E s) n 
 
 end FixedSpace
 
+/-- The conjugate jet scale at a supplied CM period.
+Rewritten from `New.Parameters.exists_isJetConjugate_translates`. -/
+noncomputable def conjugateJetScale (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) (Ω : ℂˣ) : ℂ :=
+  σ (P.periodFactor s) / Ω * P.areaScale
+
 /-- For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every
 standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates
 `ϱ(finVec x) F` span the finite part, and, for each `σ`, a vector `F'` of the finite part and a
@@ -639,17 +741,14 @@ lemma exists_isJetConjugate_translates (P : Parameters) (s : ℕ) :
     (h_data σ).exists_mul_mem_latticeModule
   choose U hU h_translate using fun σ ↦ (h_data σ).taylorVia_twistedTranslate_theta
   refine ⟨fun σ ↦ finAdeleIncl P.K (P.E s) (β σ), fun {n _ _ ε} V _ ↦ ?_⟩
-  obtain ⟨F, hF⟩ : ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F :=
-    exists_isThetaProduct_cmCurve V
-  refine ⟨F, hF.mem_finitePart, hF.theta_eq_one, ?_, fun σ ↦ ?_⟩
-  · -- The vacuum is a combination of translates of `F`, and so are its translates.
-    obtain ⟨c, hc_ne, Γ, _, a, b, -, hc⟩ := hF.exists_smul_vacElem_eq_sum
-    exact finitePart_le_span_translates hc_ne hc
+  obtain ⟨F, hF, c, hc_ne, Γ, _, a, b, -, hc⟩ :=
+    exists_isThetaProduct_cmCurve_and_vacuumExpansion V
+  refine ⟨F, hF.mem_finitePart, hF.theta_eq_one, finitePart_le_span_translates hc_ne hc, fun σ ↦ ?_⟩
   obtain ⟨e, he⟩ := h_multiple σ
   obtain ⟨F', hF'⟩ : ∃ F' : 𝒮 V, IsThetaProduct V (C σ) (Ω σ) e F' :=
     exists_isThetaProduct V he (h_area σ)
   let B : 𝔸f (P.E s) := finAdeleIncl P.K (P.E s) (β σ)
-  let t : ℂ := σ (P.periodFactor s) / Ω σ * P.areaScale
+  let t := P.conjugateJetScale s σ (Ω σ)
   refine ⟨t, F', hF'.mem_finitePart, P.norm_gal_periodFactor_div_mul_areaScale_sq s (h_area σ),
     fun y ↦ ?_⟩
   -- Both sides are locally constant in `y` and the rational points are dense, so let `y` be a

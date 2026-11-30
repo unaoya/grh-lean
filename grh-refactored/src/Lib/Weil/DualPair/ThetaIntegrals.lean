@@ -1,6 +1,7 @@
 module
 
-public import Lib.SiegelWeil.SingularForms.CentreCoefficients
+public import Lib.Weil.DualPair.AutomorphicFunctions
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPair.MixedModel
@@ -243,7 +244,7 @@ lemma exists_tsum_thetaTerm_schrodingerOp_le {P : Set (FinPlace E)} (hP : Set.Is
       ∑' x : Matrix n' p E, ‖D.thetaTerm T a b
         (integrated (S.hom T) v (schrodingerOp (S.hom T) P Ψ (vacElem (S.hom T)))) g x k‖ₑ ≤ C := by
   -- A sum over finitely many `x` is the value of a functional `ℓ = ∑ u_x θ(·[x])` with phases
-  -- `u_x`. The decay estimate `exists_norm_pairWeil_schrodingerOp_mul_pow_le`, with `N = 0`,
+  -- `u_x`. The decay estimate `pairWeilSchrodingerDecayBound_spec`, with `N = 0`,
   -- `ρ = 1` and `H` the height of `k`, turns the bound `|C| ‖f‖ H ^ B` for `ℓ ∘ ω` into a bound
   -- free of `H` at the datum `F`.
   obtain ⟨C, B, h_sum⟩ : ∃ (C : ℝ) (B : ℕ), ∀ (f : 𝒮 (S.hom T)) (k : G E s'),
@@ -260,9 +261,10 @@ lemma exists_tsum_thetaTerm_schrodingerOp_le {P : Set (FinPlace E)} (hP : Set.Is
       (2 < T.height k → ∃ (x : Matrix n' Unit E) (c : Matrix n (p ⊕ n₀) E) (r r' : ℝ),
         IsShortPair g k ℓ Ψ x c r r' (Z * (2 / T.height k))) →
       ‖ℓ (pairWeil S T a b (g, k) F)‖ ≤ K := by
-    obtain ⟨K, h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (p := Unit) (q := p ⊕ n₀)
-      (S := S) (T := T)
-      (Ψ := Ψ) a b hP vacElem_mem_finitePart 0 B |C| Z
+    let K := pairWeilSchrodingerDecayBound (S := S) (T := T) (P := P) (Ψ := Ψ)
+      vacElem_mem_finitePart 0 B |C| Z Unit (p ⊕ n₀)
+    have h_decay := pairWeilSchrodingerDecayBound_spec (p := Unit) (q := p ⊕ n₀)
+      (S := S) (T := T) (Ψ := Ψ) a b hP vacElem_mem_finitePart 0 B |C| Z
     refine ⟨K * (Fock.fockMoment (0 + B) v).toReal, fun k ℓ hℓ h_ex ↦ ?_⟩
     simpa using h_decay v g k ℓ 1 (T.height k) (hv (0 + B)) le_rfl (height_pos k)
       (by simpa using hℓ) (by simpa using h_ex)
@@ -410,13 +412,30 @@ def IsTargetBounded (f : 𝒮 (S.hom T)) : Prop :=
   ∃ (B : ℕ) (C : ℝ), ∀ (α β : AutChar E) (g : G E s) (h : G E s'),
     ‖pairTheta S T α β f (g, h)‖ ≤ C * S.height g ^ B
 
+/-- Integration after evaluating the Weil kernel, given an extension of integration.
+Rewritten from `exists_linear_thetaIntegral`. -/
+noncomputable def thetaIntegralOfExtension (α β : AutChar E)
+    (I : (G E s' → ℂ) →ₗ[ℂ] ℂ) : 𝒮 (S.hom T) →ₗ[ℂ] G E s → ℂ :=
+  .pi fun g ↦ I ∘ₗ .pi fun h ↦ θ (S.hom T) ∘L pairWeil S T α β (g, h)
+
+/-- An extension of integration evaluates the theta integral on integrable data.
+Rewritten from `exists_linear_thetaIntegral`. -/
+lemma thetaIntegralOfExtension_spec (α β : AutChar E) {I : (G E s' → ℂ) →ₗ[ℂ] ℂ}
+    (hI : ∀ u : G E s' → ℂ, Integrable u T.quotMeasure → I u = ∫ h, u h ∂T.quotMeasure)
+    {f : 𝒮 (S.hom T)} (hf : IsTargetBounded S T f) :
+    thetaIntegralOfExtension S T α β I f = thetaIntegral S T α β f := by
+  obtain ⟨B, C, h_bound⟩ := hf
+  funext g
+  have h_int : Integrable (fun h ↦ pairTheta S T α β f (g, h)) T.quotMeasure :=
+    .of_bound (by fun_prop) _ (.of_forall (h_bound α β g))
+  exact hI _ h_int
+
 /-- On the data that satisfy `New.Exchange.IsTargetBounded` the theta integral agrees with a linear
 map. -/
 lemma exists_linear_thetaIntegral (α β : AutChar E) :
     ∃ Λ : 𝒮 (S.hom T) →ₗ[ℂ] G E s → ℂ, ∀ {f : 𝒮 (S.hom T)}, IsTargetBounded S T f →
       Λ f = thetaIntegral S T α β f := by
-  -- Integration is linear on the subspace of integrable functions; extend it to a linear form
-  -- `I` on all functions and apply `I` to the kernel, which is linear in `f`.
+  -- Extend integration from the subspace of integrable functions.
   let L : Submodule ℂ (G E s' → ℂ) := .ofLinearComb {u | Integrable u T.quotMeasure}
     ⟨0, integrable_zero (G E s') ℂ T.quotMeasure⟩ fun _ hu _ hv a b ↦ (hu.smul a).add (hv.smul b)
   let int : L →ₗ[ℂ] ℂ :=
@@ -424,13 +443,8 @@ lemma exists_linear_thetaIntegral (α β : AutChar E) :
       map_add' u v := integral_add u.property v.property
       map_smul' c u := integral_smul c (u : G E s' → ℂ) }
   obtain ⟨I, hI⟩ := int.exists_extend
-  use .pi fun g ↦ I ∘ₗ .pi fun h ↦ θ (S.hom T) ∘L pairWeil S T α β (g, h)
-  intro f ⟨B, C, h_bound⟩
-  funext g
-  -- under `IsTargetBounded S T f` the kernel is bounded in `h`, hence integrable
-  have h_int : Integrable (fun h ↦ pairTheta S T α β f (g, h)) T.quotMeasure :=
-    .of_bound (by fun_prop) _ (.of_forall (h_bound α β g))
-  exact LinearMap.congr_fun hI ⟨_, h_int⟩
+  exact ⟨thetaIntegralOfExtension S T α β I,
+    thetaIntegralOfExtension_spec S T α β (fun u hu ↦ LinearMap.congr_fun hI ⟨u, hu⟩)⟩
 
 /-- The product of the local fields at the nonempty set `𝔠.ramifiedPlaces` is nontrivial. -/
 instance : Nontrivial (LocProd 𝔠.ramifiedPlaces) := Pi.nontrivial_at 𝔠.nonempty.coe_sort.some
@@ -492,13 +506,16 @@ locally constant of compact support and vanishes off the right invertible matric
 lemma ReadsAt.isTargetBounded (r : ReadsAt A π) [Nontrivial F] (hv : IsSchwartzVector v)
     (hφ : φ ∈ schwartzBruhat fun x : Matrix n' n F ↦ HasLeftInv xᵀ) :
     IsTargetBounded S T (localDatum S T v φ r) := by
-  -- `pairTheta_decay_of_onto` bounds `‖θ (g, h)‖ * height h ^ N` by
+  -- `pairThetaTargetDecay_spec` bounds `‖θ (g, h)‖ * height h ^ N` by
   -- `C * fockMoment M v * height g ^ B`; take `N = 0` and the trivial characters.
   have h_onto (y : n' × n → 𝔸f E) (hy : φ ((vecToMatrix y).map π) ≠ 0) :
       HasLeftInv ((vecToMatrix y).map π)ᵀ :=
     hφ.2.2 hy
-  obtain ⟨B, M, C, h_decay⟩ :=
-    pairTheta_decay_of_onto S T 1 1 π r.disjoint_star (r.isSchwartzBruhat hφ) h_onto 0
+  have h_schwartz := r.isSchwartzBruhat hφ
+  let B := pairThetaTargetDecayHeightExponent S T 1 1 0
+  let M := pairThetaTargetDecayMoment S T 1 1 0
+  let C := pairThetaTargetDecayBound S T 1 1 A (fun y ↦ φ ((vecToMatrix y).map π)) 0
+  have h_decay := pairThetaTargetDecay_spec S T 1 1 π r.disjoint_star h_schwartz h_onto 0
   refine ⟨B, C * (Fock.fockMoment M v).toReal, fun α β g h ↦ ?_⟩
   -- The characters only contribute a factor of modulus one to the kernel.
   simpa [pairWeil, pairTheta, Circle.norm_coe] using h_decay v g h (hv M)

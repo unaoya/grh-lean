@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.TraceFormula.OrbitalUnfolding
 public import New.Appendix.DiscreteSeries.PositionGroup
 public import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
-public import New.Determinant.AuxiliaryForms.PathData
+public import New.Determinant.Chain.PathData
 public import New.UpperBound.Objects.RowChain
 
 /-!

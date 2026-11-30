@@ -3,7 +3,7 @@ module
 public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
 public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.Cohomology.Etale.Basic
-public import Lib.Weil.DualPair.Kronecker
+public import Lib.Adelic.Unitary.Kronecker
 
 /-!
 # Harmonic matrix coefficients of the Weil representation and oscillator pairs on matrices

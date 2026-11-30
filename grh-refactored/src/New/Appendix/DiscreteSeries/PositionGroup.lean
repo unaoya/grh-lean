@@ -443,7 +443,7 @@ theorem IsStationary.isLaplaceDatum [Fintype X] [DecidableEq X] {l : HCParam ε}
       (inclMatrix ℂ (e ∘ Sum.inl))ᴴ := by
     rw [← formAdjoint_inclMatrix (τ := e' ∘ Sum.inl) h_sign_inl, ← formAdjoint_mul, h_inc,
       formAdjoint_inclMatrix (τ := e ∘ Sum.inl) h_steep.sign_inl]
-  simp only [IsStationary.diagonalLift, dif_pos hu]
+  simp only [IsStationary.diagonalLift, dite_eq_left hu]
   refine Prod.ext ?_ ?_
   swap
   · change ((hP.inducedHom g : USign η) : Matrix m m ℂ) - 1 = _

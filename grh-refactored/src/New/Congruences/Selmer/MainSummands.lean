@@ -1,7 +1,7 @@
 module
 
 public import New.Congruences.GaloisRepresentations.AttachedRepresentations
-public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.GaloisRepresentations.LocalLattices
 public import New.Congruences.Selmer.SelmerData
 
 /-!
@@ -264,6 +264,28 @@ lemma IsMainSummandLike.normLength_placeTerms_add_firstPrimeTerms_le
         grw [map_add, h_places, h_card, hrow.normLength_firstPrimeTerms_le hu hw_chosen hw]
     _ = _ := by simp [b, add_mul, mul_assoc]
 
+/-- Read a scalar action from a specified diagonal entry of the integral lattice.
+Rewritten from `New.Selmer.IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit`. -/
+def latticeScalarAt (γ : AbsGal D) (i : n) : ↑O :=
+  u γ i i
+
+/-- If the ambient action is scalar, the specified entry describes the integral action as well.
+Rewritten from `New.Selmer.IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit`. -/
+lemma IsLatticeIn.latticeScalarAt_spec {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+    [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n] {R : GalRep ℓ D.E n}
+    {O : CoeffRing ℓ} {u : AbsGal D →* Matrix n n O}
+    (hu : IsLatticeIn R u) {γ : AbsGal D}
+    {y : PadicAlgCl ℓ} (hRγ : (R γ).1 = y • 1) (i : n) :
+    (latticeScalarAt (u := u) γ i : PadicAlgCl ℓ) = y ∧
+      u γ = latticeScalarAt (u := u) γ i • 1 := by
+  obtain ⟨Q, hQ⟩ := hu
+  have h_conj : (u γ).map O.val.val = y • 1 := (hQ γ).symm.trans (by simp [hRγ])
+  have h_diag : (latticeScalarAt (u := u) γ i : PadicAlgCl ℓ) = y := by
+    simpa [latticeScalarAt] using congrFun₂ h_conj i i
+  refine ⟨h_diag, Matrix.ext fun j k ↦ Subtype.ext ?_⟩
+  by_cases hjk : j = k <;>
+    simpa [Matrix.one_apply, hjk, h_diag] using congrFun₂ h_conj j k
+
 /-- For an `O`-lattice `u` (`IsLatticeIn R u`) in a main summand `R`, some element `γ` of an inertia
 group (`inertiaAbove`) at a place above the primes `p₀ p₁` of the data `D` and prime to `ℓ` acts
 through `u` by a scalar `ζ` in `O` such that `ζ ^ 2 - 1` is a unit. -/
@@ -272,16 +294,11 @@ lemma IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit
     ∃ γ ∈ inertiaAbove (placesAboveM D \ placesDividing D.E ℓ), ∃ ζ : ↑O,
       u γ = ζ • 1 ∧ IsUnit (ζ ^ 2 - 1) := by
   obtain ⟨i⟩ := hrow.nonempty
-  obtain ⟨Φ, hΦ_inj, hΦ_u : ∀ g, Φ (u g) = R g, -⟩ := hu.exists_algHom
   obtain ⟨γ, hγ, y, hRγ : (R γ).1 = y • 1, hy⟩ := hrow.exists_scalar_inertia
   have hy_unit : ‖y ^ 2 - 1‖ = 1 := by simpa using hy 0 2 ⟨one_le_two, le_add_self⟩
-  -- The scalar `y` lies in `O`, being a diagonal entry of `u γ`, a conjugate of `R γ`.
-  obtain ⟨ζ, rfl⟩ : ∃ ζ : ↑O, (ζ : PadicAlgCl ℓ) = y := by
-    obtain ⟨Q, hQ⟩ := hu
-    have h_conj : (u γ).map O.val.val = y • 1 := (hQ γ).symm.trans (by simp [hRγ])
-    exact ⟨u γ i i, by simpa using congrFun₂ h_conj i i⟩
-  exact ⟨γ, hγ, ζ, hΦ_inj (by simpa [hΦ_u]),
-    (O.isUnit_iff_norm_eq_one _).2 (by simpa using hy_unit)⟩
+  have ⟨h_diag, h_scalar⟩ := hu.latticeScalarAt_spec hRγ i
+  exact ⟨γ, hγ, latticeScalarAt (u := u) γ i, h_scalar,
+    (O.isUnit_iff_norm_eq_one _).2 (by simpa [h_diag] using hy_unit)⟩
 
 /-- Main summands are Selmer data. Let `D` be the data for the parameters `P`, with field `D.E`, and
 let `n` be a finite index type. Fix a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ` (`PadicIso ℓ`). Let

@@ -1,10 +1,11 @@
 module
 
-public import Lib.Cohomology.Etale.DenseSubfunctors
+public import Lib.General.Algebra.RepresentablePointFunctors
+public import Lib.General.Geometry.AlgebraPoints
 public import Lib.General.Algebra.FunctorConstructions
 
 /-!
-# Functors of points on algebras: open subfunctors, étale charts, atlases, charted schemes
+# Functors of points on algebras: open subfunctors, étale charts and atlases
 
 A space over `k` is a functor `X` from commutative `k`-algebras (`New.Variety.CommAlg k`) to types.
 `New.Variety.reprBy A` is the functor represented by `A`, and `New.Variety.pointMap y` is the map
@@ -22,16 +23,6 @@ the calculus of charts and shows that an atlas yields a cover by pieces étale o
   with étale coordinates, and covers of the field-valued points by charts.
 * `New.Variety.etale_polyEval_iff`: for `k` Noetherian and `R` of finite type, coordinates are étale
   iff maps lift uniquely along square-zero extensions once the values of the coordinates are lifted.
-* `New.Variety.HasAtlas.exists_isCharting`: an atlas gives a subfunctor satisfying
-  `New.Variety.IsCharting`. It is found as a finite union of charts whose coordinates are units,
-  that is, of pieces étale over a torus.
-* `New.Variety.Comparison.isClosedClass`: for a comparison of cohomologies on categories over `D`,
-  the functors on `D` for which it is bijective form a closed class
-  (`New.Variety.IsClosedClass`: contains `0` and, given a short exact sequence whose first term is
-  in it, contains the second term iff the third).
-* `New.Variety.IsCharted`: a scheme is charted if its functor of points has a subfunctor satisfying
-  `New.Variety.IsCharting`.
-
 Notions from other files:
 * `New.Variety.IsPointwiseSurjective p`: the map `p : E ⟶ Y` of functors is surjective on `A`-points
   for every object `A`.
@@ -919,21 +910,6 @@ lemma IsChartCovered.comap [IsChartCovered d X] (hu : IsOpenSubfunctor (Subfunct
   obtain ⟨a, hx, y, hy⟩ := hu.exists_mem_locus_and_point_mem (d := d) hK (x := u.app K x) ⟨x, rfl⟩
   exact ⟨a.comap u y hy, (a.range_pointMap_eq_preimage_locus u hy).ge _ hx⟩
 
-/-! ### Covering by pieces étale over tori -/
-
-/-- Two properties of a subfunctor `V` of `X`.
-(a) `V` is locally everything: for each `y ∈ X(A)` and maximal ideal `m` of `A` there is an
-`a ∉ m` such that `y` maps into `V` along every `A → B` that makes `a` a unit.
-(b) `ℤ[V]` lies in every class `P` of functors to abelian groups that satisfies
-`New.Variety.IsClosedClass` and contains `ℤ[Hom(R, -)]` for the ring `R` of each chart of `X` (of
-any dimension) whose coordinates are all units, that is, étale over a torus. -/
-def IsCharting (V : Subfunctor X) : Prop :=
-  IsZariskiLocallyTop (forget₂ (CommAlg k) CommRingCat) V ∧
-  ∀ P : CommAlg k ⥤ Ab → Prop, IsClosedClass P →
-    (∀ {d : ℕ} (b : EtaleChart d X),
-      (∀ j : Fin d, IsUnit (b.coordinate j)) → P (freeAb (reprBy b.coordRing))) →
-    P (freeAb V.toFunctor)
-
 open Classical in
 /-- Over a Noetherian ring k, the coordinates of a chart stay étale when those with index in `S` are
 shifted by 1. -/
@@ -946,121 +922,6 @@ lemma EtaleChart.etale_polyEval_coordinate_add_ite (a : EtaleChart d X) (S : Set
     by_cases hj : j ∈ S <;> simpa [v', hj, sub_eq_iff_eq_add] using hv j
   simpa [v', eq_sub_iff_add_eq] using etale_polyEval_iff.1 a.etale π hπ ζ v' hv'
 
-/-- Let k be Noetherian, `X` separated and `u` a finite family of charts of `X` whose coordinates
-are units. Let `P` be a closed class of functors to abelian groups (it contains `0` and, given a
-short exact sequence whose first term is in it, contains the second term iff the third). If `P`
-contains the free abelian functor `ℤ[Hom(b.coordRing, -)]` for each chart `b` whose coordinates are
-units, it contains `ℤ[⋃ (u p).locus]`. -/
-lemma IsClosedClass.freeAb_iSup_locus [IsSeparatedFunctor X] {P : CommAlg k ⥤ Ab → Prop}
-    (hP : IsClosedClass P)
-    (h_unit : ∀ b : EtaleChart d X, (∀ j : Fin d, IsUnit (b.coordinate j)) →
-      P (freeAb (reprBy b.coordRing)))
-    {ι : Type} [Finite ι] (u : ι → EtaleChart d X)
-    (hu : ∀ (p : ι) (j : Fin d), IsUnit ((u p).coordinate j)) :
-    P (freeAb (⨆ p : ι, (u p).locus).toFunctor) := by
-  -- Apply `IsClosedClass.freeAb_iSup` to the set of images of the charts inside some `u p`.
-  let S : Set (Subfunctor X) := {V | ∃ b : EtaleChart d X, b.locus = V ∧ ∃ p, V ≤ (u p).locus}
-  have h_mem (p : ι) : (u p).locus ∈ S := ⟨u p, rfl, p, le_rfl⟩
-  have h_class : ∀ V ∈ S, P (freeAb V.toFunctor) := by
-    -- On `b.coordRing` the coordinates of `u p` give a chart `b'` whose coordinates are units.
-    rintro _ ⟨b, rfl, p, hb⟩
-    obtain ⟨φ, hφ⟩ := (u p).mem_locus_iff.1 (hb b.coordRing b.point_mem_locus)
-    let b' : EtaleChart d X := (u p).restrict hφ b.injective b.isOpenSubfunctor
-    exact (hP.iff_of_isIso (freeAb.map (Subfunctor.toRange (pointMap b.point)))).1
-      (h_unit b' fun j ↦ (hu p j).map φ.hom)
-  have h_inf : ∀ V ∈ S, ∀ W ∈ S, V ⊓ W ∈ S := by
-    -- `X` is separated, so the intersection of two charts is a chart.
-    rintro _ ⟨b, rfl, p, hb⟩ _ ⟨c, rfl, -⟩
-    exact (b.exists_locus_eq_inf c).imp fun e he ↦ ⟨he, p, inf_le_left.trans hb⟩
-  exact hP.freeAb_iSup S h_class h_inf h_mem
-
-/-- Let `k` be Noetherian and let `X` be a functor on commutative `k`-algebras with an atlas of
-dimension `d` (`HasAtlas d X`): `X` is separated and has finitely many charts, each with exactly `d`
-étale coordinates, that together contain every field-valued point. Then some subfunctor `V` of `X`
-satisfies `IsCharting`. (a) For each `y ∈ X(A)` and maximal ideal `m` of `A` there is an `a ∉ m`
-such that `y` maps into `V` along every `A → B` that makes `a` a unit. (b) The free abelian group
-functor `ℤ[V]` lies in every class of functors to abelian groups that satisfies `IsClosedClass` and
-contains `ℤ[Hom(R, -)]` for the ring `R` of each chart of `X`, of any dimension, whose coordinates
-are units. -/
-lemma HasAtlas.exists_isCharting (hX : HasAtlas d X) : ∃ V : Subfunctor X, IsCharting V := by
-  classical
-  -- Shift some coordinates of each chart by 1 and invert the product of the new coordinates: the
-  -- resulting charts have unit coordinates and still cover all field points. The subfunctor is
-  -- their union.
-  obtain ⟨n, a, h_cover⟩ := hX.exists_finite_charts
-  let x (i : Fin n) (S : Set (Fin d)) (j : Fin d) : (a i).coordRing :=
-    (a i).coordinate j + if j ∈ S then 1 else 0
-  have h_etale (i : Fin n) (S : Set (Fin d)) : (polyEval (k := k) (x i S)).Etale :=
-    (a i).etale_polyEval_coordinate_add_ite S
-  let u (p : Fin n × Set (Fin d)) : EtaleChart d X :=
-    away { a p.1 with coordinate := x p.1 p.2, etale := h_etale p.1 p.2 } (∏ j, x p.1 p.2 j)
-  have hu_unit (p : Fin n × Set (Fin d)) (j : Fin d) : IsUnit ((u p).coordinate j) := by
-    change IsUnit (algebraMap _ (Localization.Away (∏ j, x p.1 p.2 j)) (x p.1 p.2 j))
-    exact isUnit_of_dvd_unit (map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)))
-      (algebraMap_isUnit _)
-  have hu_cover (K : CommAlg k) (hK : IsField K) (y : X.obj K) :
-      ∃ p : Fin n × Set (Fin d), y ∈ (u p).locus K := by
-    -- At a field point `φ` of a chart, shift exactly the coordinates that vanish there.
-    obtain ⟨i, hi⟩ := h_cover K hK y
-    obtain ⟨φ, rfl⟩ := (a i).mem_locus_iff.1 hi
-    let S : Set (Fin d) := {j | φ ((a i).coordinate j) = 0}
-    let : Field K := hK.toField
-    have h_ne (j : Fin d) : φ (x i S j) ≠ 0 := by
-      by_cases hj : φ ((a i).coordinate j) = 0 <;> simp [x, S, hj]
-    have h_prod : IsUnit (φ (∏ j, x i S j)) := by simp [Finset.prod_ne_zero_iff, h_ne]
-    exact ⟨(i, S), (mem_locus_away _ _ φ).2 h_prod⟩
-  refine ⟨⨆ p, (u p).locus, ?_, fun P hP h_unit ↦ hP.freeAb_iSup_locus h_unit u hu_unit⟩
-  exact isZariskiLocallyTop_of_open_cover (Θ := 𝟭 _) fun K hK y ↦
-    have ⟨p, hp⟩ := hu_cover K hK y
-    ⟨(u p).locus, (u p).isOpenSubfunctor, hp, le_iSup_of_le p le_rfl⟩
-
 end New.Variety
-
-/-!
-## Closed classes of bijective comparisons and charted schemes
-
-The functors `N` (first arguments of `Extⁿ`) on which a comparison of cohomologies is bijective form
-a closed class, as used in the definition of charting subfunctors; a scheme is charted if it has
-such a subfunctor. A comparison `c` (`New.Variety.Comparison`) is a functor `φ : C' ⥤ C` with a map
-`φ ⋙ F ⟶ F'`. `c.IsBijective α` says that `Extⁿ(N, F) → Extⁿ(N', F')` along `α : N' ⟶ φ ⋙ N` is
-bijective for all `n`. Both sides lie over a category `D` through `ψ`, `ψ'` and `η : ψ' ⟶ φ ⋙ ψ`.
--/
-
-section ChartedSchemes
-
-open CategoryTheory Functor AlgebraicGeometry
-
-namespace New.Variety
-
-variable {C C' : Type 1} {D : Type*} [Category C] [Category C'] [Category D]
-  {F : AbFunctor C} {F' : AbFunctor C'} (c : Comparison F F') {ψ : C ⥤ D} {ψ' : C' ⥤ D}
-  (η : ψ' ⟶ c.functor ⋙ ψ)
-
-/-- Let the comparison `c` consist of a functor `c.functor : C' ⥤ C` and a map of coefficients from
-`F` on `C` to `F'` on `C'`. The functors `N : D ⥤ Ab` for which the maps
-`Extⁿ(ψ ⋙ N, F) → Extⁿ(ψ' ⋙ N, F')` induced by `c` and `η` are bijective for all n form a closed
-class: it contains `0` and, given a short exact sequence whose first term is in it, contains the
-second term iff the third. -/
-lemma Comparison.isClosedClass :
-    IsClosedClass fun N : D ⥤ Ab ↦ c.IsBijective (N := ψ ⋙ N) (whiskerRight η N) :=
-  -- Precomposition with `ψ` and with `ψ'` is exact and `η` gives the map between the two results:
-  -- use `Comparison.devissage`.
-  (c.devissage ((whiskeringLeft C D Ab).obj ψ) ((whiskeringLeft C' D Ab).map η)).isClosedClass
-
-/-- The comparison `c` is bijective on the set-valued functor `P` on `D`: the maps
-`Hⁿ(ψ ⋙ P, F) → Hⁿ(ψ' ⋙ P, F')` induced along `η` are bijective for all `n`. -/
-abbrev Comparison.IsBijectiveOn (P : D ⥤ Type 1) : Prop :=
-  c.IsBijective (freeAbMap (Y := ψ ⋙ P) (whiskerRight η P))
-
-/-- The scheme `Y` over `R` is *charted* over the `R`-algebra `k`: the functor of points of `Y` on
-`k`-algebras has a subfunctor `V` with `New.Variety.IsCharting V`. -/
-class IsCharted {R : CommRingCat} (Y : Over (Spec R)) (k : Type) [CommRing k] [Algebra R k] :
-    Prop where
-  /-- The functor of points of `Y` has a subfunctor `V` with `New.Variety.IsCharting V`. -/
-  exists_isCharting : ∃ V : Subfunctor (algPointsOf k R Y), IsCharting V
-
-end New.Variety
-
-end ChartedSchemes
 
 end

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Lib.General.Algebra.AbsIntegrallyClosed
 
 /-!
@@ -13,7 +13,7 @@ form.
 
 ## Main definitions and results
 
-* `New.exists_le_weight_of_mem_vanishingIdeal_pow`: a nonzero polynomial that vanishes to order `d`
+* `New.le_maximumMonomialWeight_of_mem_vanishingIdeal_pow`: a nonzero polynomial that vanishes to order `d`
   at enough suitable points has a monomial of cost at least `d`.
 * `New.exists_isHomogeneous_sub_one_dvd_sub` replaces a polynomial `P` of total degree at most `N`
   by a form `G`, homogeneous of degree `N`, congruent to `P` modulo `F - 1` for a given linear form
@@ -33,7 +33,7 @@ form.
 
 ## Relation to the literature
 
-All results are known. `New.exists_le_weight_of_mem_vanishingIdeal_pow` is a form of the
+All results are known. The bound on maximum monomial weight is a form of the
 Combinatorial Nullstellensatz with multiplicity, over any field. Each variable u has a positive
 integer κ(u) and the weight 1/κ(u). In place of a grid it uses a set of at least ∏κ(u) points at
 which each u^κ(u) agrees with a polynomial of lower weighted degree. A nonzero polynomial vanishing
@@ -294,21 +294,6 @@ theorem New.le_maximumMonomialWeight_of_mem_vanishingIdeal_pow {K ι S : Type} [
     exact b_span β γ hβ (Nat.cast_lt.1 h_degree)
   exact hf_ne ((range_ker_disjoint h_indep).le_bot ⟨hf_span, mem_ker hf⟩)
 
-/-- Combinatorial Nullstellensatz with multiplicity. Give the variable `u` the cost `1 / κ u`; the
-cost of a monomial is its `weight`. Take at least `∏ κ u` distinct points `z t` at which each
-`X u ^ κ u` agrees with a polynomial `g u` whose monomials cost less than `1`. Then every `f ≠ 0`
-that vanishes to order `d` at these points has a monomial of cost at least `d`.
-HANDOFF: use `New.le_maximumMonomialWeight_of_mem_vanishingIdeal_pow` for the weight bound. -/
-theorem New.exists_le_weight_of_mem_vanishingIdeal_pow {K ι S : Type} [Field K] [Fintype ι]
-    [Fintype S] (κ : ι → ℕ) (hκ : ∀ u : ι, 0 < κ u) (z : S → ι → K) (hz_inj : z.Injective)
-    (h_card : ∏ u : ι, κ u ≤ Fintype.card S) (g : ι → MvPolynomial ι K)
-    (hg_cost : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
-    (hg_eval : ∀ (u : ι) (t : S), eval (z t) (g u) = z t u ^ κ u)
-    (d : ℕ) (f : MvPolynomial ι K) (hf_ne : f ≠ 0) (hf : ∀ t : S, f ∈ vanishingIdeal K {z t} ^ d) :
-    ∃ α ∈ f.support, (d : ℝ) ≤ weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α := by
-  exact (le_maximumMonomialWeight hf_ne).1
-    (le_maximumMonomialWeight_of_mem_vanishingIdeal_pow κ hκ z hz_inj h_card g hg_cost hg_eval d f hf_ne hf)
-
 end ZerosCostDegree
 
 /-! ## Homogenization with respect to a linear form -/
@@ -491,8 +476,13 @@ lemma New.Variety.IsAbsIntegrallyClosedLocal.multivariate_hensel {A : Type*} [Co
   let π' : Away f →ₐ[A] ResidueField A := liftAlgHom f (.mk0 (π f) hf)
   obtain ⟨hroot, hg⟩ : P.HasMap (π' P.x) := P.hasMap.map π'
   -- Lift the residual root to a root `a` of `P.f` in `A`; `P.g` is a unit at `a`.
-  obtain ⟨a, ha, hres⟩ : ∃ a : A, P.f.IsRoot a ∧ algebraMap A (ResidueField A) a = π' P.x :=
-    IsAbsIntegrallyClosed.exists_root_map_eq P.monic_f hroot
+  obtain ⟨_, roots, h_factors⟩ := IsAbsIntegrallyClosed.exists_orderedMonicFactors P.monic_f
+  let h_match := IsAbsIntegrallyClosed.exists_matchingRootIndex roots h_factors hroot
+  let a := IsAbsIntegrallyClosed.firstMatchingRoot roots (algebraMap A (ResidueField A)) (π' P.x) h_match
+  obtain ⟨ha, hres⟩ := IsAbsIntegrallyClosed.firstMatchingRoot_spec
+    roots (algebraMap A (ResidueField A)) (π' P.x) h_match h_factors
+  change P.f.IsRoot a at ha
+  change algebraMap A (ResidueField A) a = π' P.x at hres
   rw [← hres, Polynomial.aeval_algebraMap_apply] at hg
   have hga : IsUnit (Polynomial.aeval a P.g) := isUnit_of_map_unit (residue A) _ hg
   -- Sending `P.x` to `a` gives an `A`-point of `A[X] / (X - p)`: a solution of `X = p(X)`.

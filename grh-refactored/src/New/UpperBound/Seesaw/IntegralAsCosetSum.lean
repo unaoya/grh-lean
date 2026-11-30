@@ -9,7 +9,7 @@ A finite set of cosets serves as a weighted fundamental domain. For subgroups `S
 and a finite `T ⊆ H ⧸ J`:
 * `New.Seesaw.coverMultiplicity`: the number of classes in `S ⧸ (S ⊓ A)` that have a
   representative `r` with `t ∈ r • T` (zero if infinite).
-* `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`: for `H = New.Gf E ι`, levels `J ≤ A` and a
+* `New.Seesaw.coverCut_spec`: for `H = New.Gf E ι`, levels `J ≤ A` and a
   compact `D` on which the `q ^ n`-th powers of conjugates of `J` fall into `A`, a `T` stable under
   `S ⊓ A` whose multiplicities divide powers of `q` at the points of `T` and at the points with a
   given property that forces their `S`-orbit to meet `D`.
@@ -173,38 +173,49 @@ lemma stabilizerIndex_dvd_explicit_pow {S A J : Subgroup (Gf E ι)} [hA : IsLeve
   have h_pow : (z : Gf E ι) ^ q ^ n ∈ A := by simpa [mul_assoc] using hx _ (h_conj hz)
   simpa [mem_subgroupOf] using h_pow
 
-/-- Let `S` and `J ≤ A ≤ B` be subgroups of the finite adelic unitary group `Gf E ι` with `J` and
-`A` levels, and `q` a natural number. Let `D` be compact, such that each `x ∈ D` lies in `B` and has
-an `n` with `(x * u * x⁻¹) ^ q ^ n ∈ A` for all `u ∈ J`. Let `W` be a property of points that forces
-their `S`-orbit to meet `D`: if `W x` then `r * x ∈ D` for some `r ∈ S`. Then some finite set `T` of
-cosets of `J` (a "cut") has three properties: (a) it is stable under `S ⊓ A`; (b) every `x` with
-`x J ∈ T` lies in `B`; (c) whenever `x J ∈ T` or `W x`, the multiplicity
-`coverMultiplicity S A T x`, the number of classes of `r ∈ S` modulo `S ⊓ A` with `r⁻¹ x J ∈ T`,
-divides a power of `q`. -/
-lemma exists_finset_coverMultiplicity_dvd_pow {S A J : Subgroup (Gf E ι)} [hA : IsLevel A]
-    [hJ : IsLevel J]
+/-- The saturation of the supplied orbit representatives under `S ⊓ A`. -/
+def coverCutSet {J : Subgroup (Gf E ι)} (S A : Subgroup (Gf E ι))
+    (C : Set (Gf E ι ⧸ J)) : Set (Gf E ι ⧸ J) :=
+  {t | ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C}
+
+lemma coverCutSet_finite {S A J : Subgroup (Gf E ι)} [hA : IsLevel A] [hJ : IsLevel J]
+    {D : Set (Gf E ι)} (hD : IsCompact D) {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D) :
+    (coverCutSet S A C).Finite := by
+  -- The saturation lies in the image of the compact set `A * D` modulo the open subgroup `J`.
+  refine (finite_quotient_image_of_isCompact hJ.isOpen (hA.isCompact.mul hD)).subset ?_
+  intro t ht
+  change ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C at ht
+  obtain ⟨p, hp, hpt⟩ := ht
+  obtain ⟨d, hd, hd_eq⟩ := hC hpt
+  exact ⟨p * d, mul_mem_mul hp hd, eq_inv_smul_iff.1 hd_eq⟩
+
+/-- The finite cut obtained from the supplied orbit representatives.
+Rewritten from `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`. -/
+noncomputable def coverCut {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
+    {D : Set (Gf E ι)} (hD : IsCompact D) {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D) :
+    Finset (Gf E ι ⧸ J) :=
+  (coverCutSet_finite (S := S) (A := A) hD hC).toFinset
+
+/-- If `C` represents the orbits meeting the compact set `D`, the cut from `C` is stable under
+`S ⊓ A`, lies over `B`, and has multiplicities dividing powers of `q` on the cut or on any orbit
+meeting `D` by the condition `W`.
+Rewritten from `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`. -/
+lemma coverCut_spec {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
     (hJA : J ≤ A) {D : Set (Gf E ι)} {q : ℕ} {B : Subgroup (Gf E ι)} (hD_compact : IsCompact D)
-    {W : Gf E ι → Prop} (hAB : A ≤ B)
-    (hD_mem_pow : ∀ x ∈ D, x ∈ B ∧ ∃ n : ℕ, ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n ∈ A)
+    {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D)
+    (h_reps : BijOn (orbit S) C (orbit S '' (mk '' D)))
+    {W : Gf E ι → Prop} (hAB : A ≤ B) (n : Gf E ι → ℕ)
+    (hD_mem_pow : ∀ x ∈ D, x ∈ B ∧ ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n x ∈ A)
     (hW_orbit : ∀ x : Gf E ι, W x → ∃ r ∈ S, r * x ∈ D) :
-    ∃ T : Finset (Gf E ι ⧸ J),
-      (∀ p : S, ↑p ∈ A → ∀ t : Gf E ι ⧸ J, t ∈ T ↔ p • t ∈ T) ∧
-      (∀ ⦃x : Gf E ι⦄, ↑x ∈ T → x ∈ B) ∧
-      ∀ x : Gf E ι, ↑x ∈ T ∨ W x → ∃ j : ℕ, coverMultiplicity S A T x ∣ q ^ j := by
-  -- Let `C` be a set of representatives of the `S`-orbits that meet the image of `D` modulo `J`,
-  -- and `T` its saturation under `S ⊓ A`. At a coset `x J` in `C` the multiplicity is the index of
-  -- `Z ⊓ A` in its stabiliser `Z` in `S`, and `hD_mem_pow` makes it divide a power of `q`.
-  obtain ⟨C, hC, h_reps⟩ : ∃ C ⊆ mk (s := J) '' D, BijOn (orbit S) C (orbit S '' (mk '' D)) :=
-    exists_subset_bijOn (mk '' D) (orbit S)
-  -- `T` is finite: it lies in the image of the compact set `A * D` modulo the open subgroup `J`.
-  obtain ⟨T, mem_T⟩ : ∃ T : Finset (Gf E ι ⧸ J),
-      ∀ t : Gf E ι ⧸ J, t ∈ T ↔ ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C := by
-    refine Finite.exists_finset
-      ((finite_quotient_image_of_isCompact hJ.isOpen (hA.isCompact.mul hD_compact)).subset ?_)
-    intro t ⟨p, hp, hpt⟩
-    obtain ⟨d, hd, hd_eq⟩ := hC hpt
-    exact ⟨p * d, mul_mem_mul hp hd, eq_inv_smul_iff.1 hd_eq⟩
-  refine ⟨T, fun p hp t ↦ ?_, fun x hx ↦ ?_, fun y hy ↦ ?_⟩
+    let T := coverCut (S := S) (A := A) hD_compact hC
+    (∀ p : S, ↑p ∈ A → ∀ t : Gf E ι ⧸ J, t ∈ T ↔ p • t ∈ T) ∧
+    (∀ ⦃x : Gf E ι⦄, ↑x ∈ T → x ∈ B) ∧
+    ∀ x : Gf E ι, ↑x ∈ T ∨ W x →
+      coverMultiplicity S A T x ∣ q ^ divisorPowerExponent (coverMultiplicity S A T x) := by
+  let T := coverCut (S := S) (A := A) hD_compact hC
+  have mem_T (t : Gf E ι ⧸ J) : t ∈ T ↔ ∃ p : S, ↑p ∈ A ∧ p⁻¹ • t ∈ C :=
+    Set.Finite.mem_toFinset _
+  refine ⟨fun p hp t ↦ ?_, fun x hx ↦ ?_, fun y hy ↦ ?_⟩
   · -- Substitute `r ↦ p * r` in the description of `T`.
     rw [mem_T, mem_T]
     refine (Equiv.mulLeft p).exists_congr fun r ↦ ?_
@@ -226,8 +237,7 @@ lemma exists_finset_coverMultiplicity_dvd_pow {S A J : Subgroup (Gf E ι)} [hA :
     obtain ⟨r, hr⟩ : ∃ r : S, r • t = y := orbit_eq_iff.1 h_orbit.symm
     obtain ⟨x, hx, rfl⟩ : ∃ x ∈ D, (x : Gf E ι ⧸ J) = t := hC ht
     rw [← hr, coverMultiplicity_smul, coverMultiplicity_eq_index_stabilizer T h_reps.injOn mem_T ht]
-    obtain ⟨n, hn⟩ : ∃ n : ℕ, ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n ∈ A := (hD_mem_pow x hx).2
-    exact ⟨_, stabilizerIndex_dvd_explicit_pow hJA hn⟩
+    exact stabilizerIndex_dvd_explicit_pow hJA (hD_mem_pow x hx).2
 
 /-- Let `A` and `J` be levels in the finite adelic unitary group `Gf E ι`, let `η` be a left
 invariant measure on the subgroup `S` giving `S ⊓ A` mass one, and let the finite set `T` of cosets

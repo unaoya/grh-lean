@@ -26,9 +26,9 @@ def main():
         builtins.print(*a)
         buf.append(" ".join(str(x) for x in a))
     g = Graph(ED, drop_shared_proofs=True)
-    nf = g.resolve("Parameters.exists_hasNormalForm")
+    nf = g.resolve("Parameters.hasNormalForm_atRoot")
     parts = [("勘定", g.resolve("Parameters.norm_jet_minorProd_le_of_hasNormalForm")),
-             ("正規形を持つこと", g.resolve("Parameters.exists_hasNormalForm_jetSeries"))]
+             ("正規形を持つこと", g.resolve("Parameters.hasNormalForm_jetSeries_atRoot"))]
     data = lambda n: g.module(n).startswith(("New.Reduction.Data", "New.Derivatives.Field"))
     print("## grh：③ の部品が使う Lib\n")
     rows = []
@@ -51,8 +51,8 @@ def main():
     dic = g.resolve("Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul")
     cd = g.closure([dic])
     Nd = g.closure([dic], ban={n for n in cd if not g.is_new(n)})
-    checks = [("多変数の正規形 `exists_hasNormalForm`（定理 5）", "Parameters.exists_hasNormalForm"),
-              ("一変数の正規形 `CMLattice.exists_exponent_tsum`（命題 6）", "CMLattice.exists_exponent_tsum"),
+    checks = [("多変数の正規形 `hasNormalForm_atRoot`（定理 5）", "Parameters.hasNormalForm_atRoot"),
+              ("一変数の正規形 `CMLattice.exponentAtRoot_spec`（命題 6）", "CMLattice.exponentAtRoot_spec"),
               ("フロベニウス合同 `thetaFrobeniusRemainder_spec`", "CMLattice.thetaFrobeniusRemainder_spec"),
               ("正規形の定義 `HasNormalForm`", "HasNormalForm"),
               ("一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec`", "CMLattice.twistedTranslateThetaProdQuotient_spec"),
@@ -62,7 +62,7 @@ def main():
     cj = g.closure([js])
     rows = [[lab, "○" if g.resolve(n) in cd else "—", "○" if g.resolve(n) in cj else "—"] for lab, n in checks]
     print(f"辞書 `{dic.removeprefix('New.')}`（{g.module(dic)}:{g.decls[dic]['line']}）の閉包：New の宣言 {len(Nd)}、"
-          f"Lib の宣言 {sum(1 for n in cd if not g.is_new(n))}。辞書と、正規形を持つこと（`exists_hasNormalForm_jetSeries`）の閉包に入るか：\n")
+          f"Lib の宣言 {sum(1 for n in cd if not g.is_new(n))}。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：\n")
     print(md_table(["宣言", "辞書の閉包", "正規形を持つことの閉包"], rows) + "\n")
     print("辞書は正規形（一変数・多変数・定義）もフロベニウス合同も使わない。正規形を持つことの部品は、辞書と多変数の正規形を組み合わせ、"
           "一変数の正規形は多変数の正規形を経由してだけ使う。\n")

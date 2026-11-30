@@ -1,6 +1,7 @@
 module
 
 public import Lib.Cohomology.ProjectiveLine.ConstantLineFormula
+public import Lib.Cohomology.Etale.ChartedSchemes
 public import Lib.PadicComparison.Duality.GoodPairs
 
 /-!

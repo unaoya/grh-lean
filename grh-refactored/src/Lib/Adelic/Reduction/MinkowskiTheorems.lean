@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Adeles.IdeleModulus
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.General.NumberTheory.FrobeniusOrbits
 
@@ -282,6 +283,48 @@ lemma exists_min_of_finite_le {V : Type*} {S : Set V} (len : V → ℝ)
     Set.exists_min_image {u ∈ S | len u ≤ len v₀} len (h_finite _) ⟨v₀, hv₀, le_rfl⟩
   exact ⟨v, hv.1, by grind⟩
 
+private lemma successiveMinima_snoc_spec {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    {L : Set V} (len : V → ℝ) {k : ℕ} (y : Fin k → V) (v : V)
+    (hy_mem : ∀ j, y j ∈ L) (hy_indep : LinearIndependent K y)
+    (hy_least : ∀ j : Fin k, ∀ u ∈ L, u ∉ Submodule.span K (y '' Set.Iio j) → len (y j) ≤ len u)
+    (hv_mem : v ∈ L) (hv_out : v ∉ Submodule.span K (Set.range y))
+    (hv_least : ∀ u ∈ L \ Submodule.span K (Set.range y), len v ≤ len u) :
+    let z := Fin.snoc y v
+    (∀ j, z j ∈ L) ∧ LinearIndependent K z ∧
+      ∀ j : Fin (k + 1), ∀ u ∈ L, u ∉ Submodule.span K (z '' Set.Iio j) → len (z j) ≤ len u := by
+  have h_image (S : Set (Fin k)) :
+      (Fin.snoc y v : Fin (k + 1) → V) '' (Fin.castSucc '' S) = y '' S := by
+    simp [Set.image_image]
+  refine ⟨by simp [Fin.forall_fin_succ', hy_mem, hv_mem],
+    linearIndependent_finSnoc.2 ⟨hy_indep, hv_out⟩, fun j ↦ ?_⟩
+  induction j using Fin.lastCases with
+  | last =>
+    have h_last : Set.Iio (Fin.last k) = Fin.castSucc '' Set.univ := by
+      simp [Set.ext_iff, Fin.lt_def]
+    rw [h_last, h_image, Set.image_univ, Fin.snoc_last]
+    exact fun u hu_mem hu_out ↦ hv_least u ⟨hu_mem, hu_out⟩
+  | cast j => simpa [← Fin.image_castSucc_Iio, h_image] using hy_least j
+
+/-- Extend the family by the first least-length vector in the supplied enumeration.
+Rewritten from `New.Core.exists_successive_minima`. -/
+noncomputable def extendSuccessiveMinima {V : Type*} {k m : ℕ} (len : V → ℝ)
+    (y : Fin k → V) (candidates : Fin (m + 1) → V) : Fin (k + 1) → V :=
+  Fin.snoc y (minimumLengthCandidate len candidates)
+
+/-- A complete enumeration below a length bound suffices to extend the successive minima. -/
+lemma extendSuccessiveMinima_spec {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    {L : Set V} (len : V → ℝ) {k m : ℕ} (y : Fin k → V)
+    (hy_mem : ∀ j, y j ∈ L) (hy_indep : LinearIndependent K y)
+    (hy_least : ∀ j : Fin k, ∀ u ∈ L, u ∉ Submodule.span K (y '' Set.Iio j) → len (y j) ≤ len u)
+    (bound : ℝ) (candidates : Fin (m + 1) → V)
+    (h_mem : ∀ i, candidates i ∈ L \ Submodule.span K (Set.range y) ∧ len (candidates i) ≤ bound)
+    (h_cover : ∀ u ∈ L \ Submodule.span K (Set.range y), len u ≤ bound → u ∈ Set.range candidates) :
+    let z := extendSuccessiveMinima len y candidates
+    (∀ j, z j ∈ L) ∧ LinearIndependent K z ∧
+      ∀ j : Fin (k + 1), ∀ u ∈ L, u ∉ Submodule.span K (z '' Set.Iio j) → len (z j) ≤ len u := by
+  obtain ⟨⟨hv_mem, hv_out⟩, hv_least⟩ := minimumLengthCandidate_spec len bound candidates h_mem h_cover
+  exact successiveMinima_snoc_spec len y _ hy_mem hy_indep hy_least hv_mem hv_out hv_least
+
 /-- Successive minima. Let `L` be a spanning set of a vector space `V` with finitely many vectors
 below each bound for the length `len`. For `k` at most the dimension of `V` there are `k`
 independent vectors in `L`, each of least length among the vectors of `L` outside the span of the
@@ -305,18 +348,8 @@ lemma exists_successive_minima {K V : Type*} [Field K] [AddCommGroup V] [Module 
     -- Take `v` of least length among such vectors.
     obtain ⟨v, ⟨hv_mem, hv_out⟩, hv_least⟩ :=
       exists_min_of_finite_le len (fun r ↦ (h_finite r).subset (by grind)) h_nonempty
-    have h_image (S : Set (Fin k)) :
-        (Fin.snoc y v : Fin (k + 1) → V) '' (Fin.castSucc '' S) = y '' S := by
-      simp [Set.image_image]
-    refine ⟨Fin.snoc y v, by simp [Fin.forall_fin_succ', hy_mem, hv_mem],
-      linearIndependent_finSnoc.2 ⟨hy_indep, hv_out⟩, fun j ↦ ?_⟩
-    induction j using Fin.lastCases with
-    | last =>
-      have h_last : Set.Iio (Fin.last k) = Fin.castSucc '' Set.univ := by
-        simp [Set.ext_iff, Fin.lt_def]
-      rw [h_last, h_image, Set.image_univ, Fin.snoc_last]
-      exact fun u hu_mem hu_out ↦ hv_least u ⟨hu_mem, hu_out⟩
-    | cast j => simpa [← Fin.image_castSucc_Iio, h_image] using hy_least j
+    exact ⟨Fin.snoc y v, successiveMinima_snoc_spec len y v hy_mem hy_indep hy_least
+      hv_mem hv_out hv_least⟩
 
 /-- The lattice `E ^ n ∩ z_f Ô ^ n` of an adelic frame `z`: the rational vectors `ξ` such that
 `z⁻¹ ξ` is integral at the finite places. -/
@@ -551,30 +584,18 @@ lemma ideleAbs_det_mul_prod_le_of_le_frameLength (g : GL n (𝔸 E)) {ι : Type*
           ((2 * rootDiscr E) ^ numInfPlaces E) ^ card n := by gcongr
     _ = (2 * (numInfPlaces E * card n) * rootDiscr E) ^ (numInfPlaces E * card n) := by ring
 
-/-- Minkowski's second theorem over `E`. For `z` in `GL n (𝔸 E)` the lattice `frameLattice z`, of
-the rational `ξ` with `z⁻¹ ξ` integral at the finite places, contains a basis `y 0, …, y (n - 1)`
-of `E ^ n`, ordered by length, with `|det z| * ∏ j, ‖y j‖ ^ (2 f) ≤ (2 f n rd) ^ (f n)`. Here
-`‖ξ‖ = frameLength z ξ` is the Euclidean norm of `z⁻¹ ξ` at all infinite places together, `f` is
-the number of infinite places, `n` stands for `card n`, `rd` is the root discriminant and
-`|det z|` the adelic absolute value. Only the upper bound of the theorem is proved. -/
-theorem minkowski_second_theorem (z : GL n (𝔸 E)) :
-    ∃ y : Fin (Fintype.card n) → n → E,
-      LinearIndependent E y ∧
-      (∀ j : Fin (Fintype.card n), y j ∈ frameLattice z) ∧
-      (Monotone fun j : Fin (Fintype.card n) ↦ frameLength z (y j)) ∧
-      ideleAbs z.det * ∏ j : Fin (Fintype.card n), frameLength z (y j) ^ (2 * numInfPlaces E) ≤
-        (2 * (numInfPlaces E * Fintype.card n) * rootDiscr E) ^
-          (numInfPlaces E * Fintype.card n) := by
-  -- Choose the `y j` in turn, each of least length outside the span of the earlier ones.
-  obtain ⟨y, hy_mem, hy_indep, hy_least⟩ : ∃ y : Fin (card n) → n → E,
-      (∀ j : Fin (card n), y j ∈ frameLattice z) ∧ LinearIndependent E y ∧
-        ∀ j : Fin (card n), ∀ v ∈ frameLattice z, v ∉ Submodule.span E (y '' Set.Iio j) →
-          frameLength z (y j) ≤ frameLength z v :=
-    exists_successive_minima (span_frameLattice z) (frameLength z)
-      (finite_frameLattice_of_frameLength_le z) (Module.finrank_fintype_fun_eq_card E).ge
+/-- Minkowski's upper product bound for a supplied family of successive minima.
+Rewritten from `New.Core.minkowski_second_theorem`. -/
+theorem successiveMinima_product_bound (z : GL n (𝔸 E)) (y : Fin (Fintype.card n) → n → E)
+    (hy_indep : LinearIndependent E y) (hy_mem : ∀ j, y j ∈ frameLattice z)
+    (hy_least : ∀ j : Fin (card n), ∀ v ∈ frameLattice z, v ∉ Submodule.span E (y '' Set.Iio j) →
+      frameLength z (y j) ≤ frameLength z v) :
+    (Monotone fun j : Fin (Fintype.card n) ↦ frameLength z (y j)) ∧
+    ideleAbs z.det * ∏ j : Fin (Fintype.card n), frameLength z (y j) ^ (2 * numInfPlaces E) ≤
+      (2 * (numInfPlaces E * Fintype.card n) * rootDiscr E) ^ (numInfPlaces E * Fintype.card n) := by
   have h_mono : Monotone fun j : Fin (card n) ↦ frameLength z (y j) := fun i j hij ↦
     hy_least i (y j) (hy_mem j) (hy_indep.notMem_span_image (by simpa using hij))
-  refine ⟨y, hy_indep, hy_mem, h_mono, ?_⟩
+  refine ⟨h_mono, ?_⟩
   -- Pass to coordinates in this basis: `Y` has the columns `y (e a)`, and `g = Y⁻¹ z`.
   let e : n ≃ Fin (card n) := equivFin n
   obtain ⟨Y, hY⟩ : IsUnit (of fun i a : n ↦ y (e a) i) :=
@@ -606,6 +627,32 @@ theorem minkowski_second_theorem (z : GL n (𝔸 E)) :
     rw [h_sum, Submodule.add_mem_iff_left _ h_earlier, Submodule.smul_mem_iff _ hj]
     exact hy_indep.notMem_span_image (by simp)
   simpa only [frameLength, h_coord] using hy_least (e j) _ h_mem h_out
+
+/-- Minkowski's second theorem over `E`. For `z` in `GL n (𝔸 E)` the lattice `frameLattice z`, of
+the rational `ξ` with `z⁻¹ ξ` integral at the finite places, contains a basis `y 0, …, y (n - 1)`
+of `E ^ n`, ordered by length, with `|det z| * ∏ j, ‖y j‖ ^ (2 f) ≤ (2 f n rd) ^ (f n)`. Here
+`‖ξ‖ = frameLength z ξ` is the Euclidean norm of `z⁻¹ ξ` at all infinite places together, `f` is
+the number of infinite places, `n` stands for `card n`, `rd` is the root discriminant and
+`|det z|` the adelic absolute value. Only the upper bound of the theorem is proved.
+
+HANDOFF: Use `successiveMinima_product_bound` with a family of successive minima. -/
+theorem minkowski_second_theorem (z : GL n (𝔸 E)) :
+    ∃ y : Fin (Fintype.card n) → n → E,
+      LinearIndependent E y ∧
+      (∀ j : Fin (Fintype.card n), y j ∈ frameLattice z) ∧
+      (Monotone fun j : Fin (Fintype.card n) ↦ frameLength z (y j)) ∧
+      ideleAbs z.det * ∏ j : Fin (Fintype.card n), frameLength z (y j) ^ (2 * numInfPlaces E) ≤
+        (2 * (numInfPlaces E * Fintype.card n) * rootDiscr E) ^
+          (numInfPlaces E * Fintype.card n) := by
+  -- Choose the `y j` in turn, each of least length outside the span of the earlier ones.
+  obtain ⟨y, hy_mem, hy_indep, hy_least⟩ : ∃ y : Fin (card n) → n → E,
+      (∀ j : Fin (card n), y j ∈ frameLattice z) ∧ LinearIndependent E y ∧
+        ∀ j : Fin (card n), ∀ v ∈ frameLattice z, v ∉ Submodule.span E (y '' Set.Iio j) →
+          frameLength z (y j) ≤ frameLength z v :=
+    exists_successive_minima (span_frameLattice z) (frameLength z)
+      (finite_frameLattice_of_frameLength_le z) (Module.finrank_fintype_fun_eq_card E).ge
+  have ⟨h_mono, h_bound⟩ := successiveMinima_product_bound z y hy_indep hy_mem hy_least
+  exact ⟨y, hy_indep, hy_mem, h_mono, h_bound⟩
 
 /-- Minkowski's second theorem with dyadic bounds. For `y` in `GL n (𝔸 E)` there are an invertible
 matrix `Y` over `E` and integers `x j` such that each row `Y j` lies in `frameLattice y` (the

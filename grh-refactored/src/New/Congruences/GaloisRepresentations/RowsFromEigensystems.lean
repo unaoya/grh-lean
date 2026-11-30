@@ -1,7 +1,7 @@
 module
 
 public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
-public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.OneLift.ExchangeData
 public import New.Spanning.SecondMoment.SpanningTheorem
 
 /-!

@@ -68,7 +68,7 @@ noncomputable section
 
 section RowStabilizer
 
-open Matrix MulAction
+open Matrix MulAction New.Exchange
 
 namespace New.Rows
 
@@ -199,19 +199,19 @@ lemma areMatched_det_mul {𝔪 : Modulus E} (χ : MulChar 𝔪.ResidueRing ℂ)
     AreMatched ⊤ (.refl (b ⊕ n)) χ⁻¹
       (fun x : Matrix n (b ⊕ n) 𝔪.ResidueRing ↦ χ x.toCols₂.det * Ψ' (x.toCols₂⁻¹ * x.toCols₁))
       (fun y : Matrix (b ⊕ n) b 𝔪.ResidueRing ↦ χ y.toRows₁.det * Ψ' y.toRows₂) := by
-  -- `areMatched_block` gives the matched function `χ (det y') Ψ' (-y'' y'⁻¹)`, and the invariance
+  -- `areMatched_blockDeterminantFns` gives the matched function `χ (det y') Ψ' (-y'' y'⁻¹)`, and the invariance
   -- of `Ψ'` removes the factor `-y'⁻¹`.
   have h_row : (fun x : Matrix n (b ⊕ n) 𝔪.ResidueRing ↦
-      χ x.toCols₂.det * Ψ' (x.toCols₂⁻¹ * x.toCols₁)) = blockRowDatum (.refl (b ⊕ n)) χ⁻¹ Ψ' := by
-    simp [funext_iff, blockRowDatum]
+      χ x.toCols₂.det * Ψ' (x.toCols₂⁻¹ * x.toCols₁)) = blockDeterminantRowFn (.refl (b ⊕ n)) χ⁻¹ Ψ' := by
+    simp [funext_iff, blockDeterminantRowFn]
   have h_col : (fun y : Matrix (b ⊕ n) b 𝔪.ResidueRing ↦ χ y.toRows₁.det * Ψ' y.toRows₂) =
-      blockColDatum (.refl (b ⊕ n)) χ⁻¹ Ψ' := funext fun y ↦ by
+      blockDeterminantColFn (.refl (b ⊕ n)) χ⁻¹ Ψ' := funext fun y ↦ by
     by_cases hy : IsUnit y.toRows₁.det
     · rw [← hΨ' _ (-(GeneralLinearGroup.mk'' _ hy)⁻¹)]
-      simp [blockColDatum]
-    · simp [blockColDatum, χ.map_nonunit hy]
+      simp [blockDeterminantColFn]
+    · simp [blockDeterminantColFn, χ.map_nonunit hy]
   rw [h_row, h_col]
-  exact areMatched_block (.refl (b ⊕ n)) χ⁻¹ Ψ'
+  exact areMatched_blockDeterminantFns (.refl (b ⊕ n)) χ⁻¹ Ψ'
 
 /-- One exchange. Let `V'` and `W'` be hermitian spaces with bases indexed by `b` and `n` and signs
 `t` and `s` at the infinite places, with adelic unitary groups `G E t` and `G E s`. Let `E^b` be the

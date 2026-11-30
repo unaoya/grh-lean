@@ -238,13 +238,12 @@ lemma besselOrbitalIntegral_congr {G I : Type*} [Group G] [MeasurableSpace G] (�
   · simp [hy]
   · simp only [h_eq y hy]
 
-/-- If the orbital integral tensor `∫ W y ⊗ (W (γ⁻¹ * y))^* ∂μ` is not zero, then `W y` and
-`W (γ⁻¹ * y)` are both nonzero for some `y`. -/
-lemma exists_ne_zero_of_besselOrbitalIntegral_ne_zero {G I : Type*} [Group G] [MeasurableSpace G]
-    {μ : Measure G} {W : G → EuclideanSpace ℂ I} {γ : G} (h_ne : besselOrbitalIntegral μ W γ ≠ 0) :
-    ∃ y : G, W y ≠ 0 ∧ W (γ⁻¹ * y) ≠ 0 := by
-  by_contra! h_zero
-  refine h_ne (PiLp.ext fun (i, j) ↦ ?_)
+/-- The orbital integral vanishes if the two translates of the support do not meet.
+Rewritten from `New.Floors.exists_ne_zero_of_besselOrbitalIntegral_ne_zero`. -/
+lemma besselOrbitalIntegral_eq_zero_of_disjoint_support {G I : Type*} [Group G] [MeasurableSpace G]
+    {μ : Measure G} {W : G → EuclideanSpace ℂ I} {γ : G}
+    (h_zero : ∀ y, W y ≠ 0 → W (γ⁻¹ * y) = 0) : besselOrbitalIntegral μ W γ = 0 := by
+  refine PiLp.ext fun (i, j) ↦ ?_
   rw [besselOrbitalIntegral_apply]
   refine integral_eq_zero_of_ae (.of_forall fun y ↦ ?_)
   by_cases hy : W y = 0
@@ -482,9 +481,14 @@ lemma scaledOrbitalSupport_spec {F : PlaceData ι T (m + 1)}
   refine ⟨hC.of_isClosed_subset isClosed_closure (closure_minimal ?_ hC.isClosed),
     fun l hl h_ne ↦ subset_closure ⟨hl, h_ne⟩⟩
   rintro l ⟨hl, h_ne⟩
-  obtain ⟨y, hy, hy'⟩ : ∃ y : T.G, Z.besselVector y ≠ 0 ∧
-      Z.besselVector ((weylElem 𝔰.ϱ p * l⁻¹)⁻¹ * y) ≠ 0 :=
-    exists_ne_zero_of_besselOrbitalIntegral_ne_zero (right_ne_zero_of_smul h_ne)
+  by_contra h_out
+  have h_integral_ne :
+      besselOrbitalIntegral F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹) ≠ 0 :=
+    right_ne_zero_of_smul h_ne
+  apply h_integral_ne
+  refine besselOrbitalIntegral_eq_zero_of_disjoint_support fun y hy ↦ ?_
+  by_contra hy'
+  apply h_out
   have y_mem : y ∈ S := Γ.hasMatrixSize_of_ne_zero h_cut hp (inv_mem hl) hy hy'
   set y' : T.G := (weylElem 𝔰.ϱ p * l⁻¹)⁻¹ * y
   -- The two points change roles for the head `star p` and the link `l`.

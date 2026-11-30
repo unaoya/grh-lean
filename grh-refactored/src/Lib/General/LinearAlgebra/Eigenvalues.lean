@@ -646,23 +646,6 @@ lemma adjugateOfCharpolyLift_spec (w : Λ) {Q : B[X]}
     simpa [v, adjugateOfCharpolyLift, ← aeval_algHom_apply] using congrArg (aeval (-ρ w)) (X_mul (p := Q.divX))
   exact ⟨det_eq, cayley_hamilton, comm.trans cayley_hamilton⟩
 
-/-- Let ρ be a B-algebra map from Λ to square matrices over a commutative B-algebra A. If all
-characteristic polynomials of the ρ(w) have coefficients in the image of B, then for each w there
-are F in B with det ρ(w) = F and v in Λ with ρ(v) ρ(w) = ρ(w) ρ(v) = F • 1.
-
-This is a consequence of the Cayley–Hamilton theorem for ρ(w): when the characteristic polynomial
-has coefficients from B, the determinant of ρ(w) is ρ(v) ρ(w) with v in Λ.
-HANDOFF: use `adjugateOfCharpolyLift` with a supplied characteristic polynomial lift. -/
-lemma exists_adjugate_of_charpoly_mem
-    (h_coeff : ∀ (w : Λ) (k : ℕ), (ρ w).charpoly.coeff k ∈ (algebraMap B A).range) (w : Λ) :
-    ∃ (v : Λ) (F : B), (ρ w).det = algebraMap B A F ∧ ρ v * ρ w = F • 1 ∧ ρ w * ρ v = F • 1 := by
-  -- Let `Q` over `B` lift the characteristic polynomial of `ρ (-w)`, and write
-  -- `Q = divX Q * X + C (Q.coeff 0)`. Then `Q.coeff 0` maps to `det (ρ w)`, and by Cayley–Hamilton
-  -- `divX Q` at `-w` is the required adjugate.
-  obtain ⟨Q, hQ⟩ : ∃ Q : B[X], Q.map (algebraMap B A) = (ρ (-w)).charpoly :=
-    (lifts_iff_coeff_lifts _).2 (h_coeff (-w))
-  exact ⟨_, _, adjugateOfCharpolyLift_spec ρ w hQ⟩
-
 /-- Amitsur's theorem. Let ρ be a B-algebra map from Λ to square matrices over a commutative
 B-algebra A. If Λ is spanned over B by the elements s for which the characteristic polynomial of
 ρ(s) has all coefficients in the image of B in A, then every w in Λ has this property. -/

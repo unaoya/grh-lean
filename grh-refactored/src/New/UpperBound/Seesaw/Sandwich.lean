@@ -249,6 +249,7 @@ lemma HasBoundedOrbit.of_forall [HasPrimitiveRoot5040 E] {Y : Grading V N X s} {
   have hu_bessel : u ∈ Y.besselFin := Y.unipotent_le_besselGroup hu
   exact ⟨u, hu_bessel, h_graded, h_bounds u hu_bessel h_graded⟩
 
+omit [Fintype X] in
 /-- Let the lattice of `1`, spanned by the finite frame `V.xFin`, have the basis
 `gradedLatticeBasis` with parameters `a`, `π`, `u`. If the orbit of the finite point `x` under the
 finite Bessel subgroup `Y.besselFin` has an integral point `r x ∈ stdLevel E ι`, then some point of

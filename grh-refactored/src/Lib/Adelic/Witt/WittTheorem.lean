@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.Adelic.Adeles.IdeleModulus
 public import Lib.GaloisRep.Hilbert90.UnitaryGroups
@@ -456,6 +456,7 @@ lemma witt_of_quasiReflection_mem (hz : ∃ z : R, IsUnit (z - star z)) {J : Mat
   obtain ⟨hg, hcols⟩ := wittTransportOrdered_spec hJ hJ' z hz hL_X hL_Y order h_order h_gram H hH
   exact ⟨_, hg, ext_col fun i ↦ hcols i (List.mem_ofFn.2 ⟨e i, e.symm_apply_apply i⟩)⟩
 
+omit [Fintype k] in
 /-- An order listing every column yields the full frame transport.
 Rewritten from `New.witt`. -/
 lemma wittTransportOrdered_mul (hJ : Jᴴ = J) (hJ' : IsUnit J) (z : R)

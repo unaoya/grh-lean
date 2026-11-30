@@ -1,6 +1,6 @@
 module
 
-public import New.Spanning.RemainingTerms.BorderedDeterminant
+public import New.Spanning.Unfolding.BorderedDeterminant
 public import New.Spanning.RemainingTerms.Discriminants
 public import New.Spanning.RemainingTerms.OrbitSize
 
@@ -109,6 +109,10 @@ integral and of reduction `s`; there are none unless `s` agrees. -/
 def nearRepresentativesOver (T : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes) :
     Set (S.G E) :=
   {γ : S.G E | γ ∈ T ∩ S.termsOver c s c' ∧ S.Agrees s ∧ S.IsNearRepresentativeAtCellRank c c' γ}
+
+/-- The discriminant (`New.Filling.sublatticeDiscriminant`) of `Λ ∩ V`, for the lattice `Λ` of the
+class `c` and a subspace `V` of `X₀`. -/
+def latticeDisc : Submodule E (𝔰.κ → E) → ℝ := sublatticeDiscriminant (S.gram_classCoordX₀ c)
 
 variable {S c}
 

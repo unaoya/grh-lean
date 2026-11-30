@@ -1,5 +1,6 @@
 module
 
+public import New.UpperBound.Seesaw.IntegralMatrixScaling
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import New.Spanning.Unfolding.AmplitudeSums
 
@@ -313,14 +314,6 @@ namespace New.Filling
 open NumberField Matrix Valued
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
 
-/-- The matrix `l` with row `o` multiplied by `a` is integral iff that row times `a` and the other
-rows of `l` are integral. -/
-lemma isIntMatrix_scaleAt_mul_iff {κ m R : Type*} [Fintype κ] [DecidableEq κ] [CommRing R]
-    {O : Subring R} {a : R} {o : κ} {l : Matrix κ m R} :
-    IsIntMatrix O (scaleAt a o * l) ↔ (∀ j : m, a * l o j ∈ O) ∧ ∀ i ≠ o, ∀ j : m, l i j ∈ O := by
-  simp only [IsIntMatrix, diagonal_mul]
-  grind
-
 /-- Let `S.piN` be the integral idele of the filling data `S`, and let `l` be a matrix over the
 finite adeles with rows indexed by `𝔰.κ`; a matrix is integral (`IsIntMatrix (Ô E)`) if its entries
 are integral finite adeles. The columns of `middleInclusionMatrix 𝔰 S.piN` are the orthonormal basis
@@ -393,36 +386,6 @@ lemma forall_inclHFin_sub_one_iff {k : U (1 : Matrix 𝔰.κ 𝔰.κ (𝔸f E))}
           Matrix (𝔰.κ ⊕ Unit) 𝔰.κ (𝔸f E)) a b) := by
   rw [inclHFin_sub_one_eq]
   simp [hP]
-
-/-- Let the idele `p` be a unit at `w` or at the conjugate of `w`, for each place `w` (`v` is the
-valuation). If the finite adelic unitary matrix `k` is integral with row `o` congruent to that of
-`1` modulo `p`, then `k - 1` stays integral after dividing row `o` by `p` and column `o` by
-`p̄`. -/
-lemma isIntMatrix_scaleAt_mul_sub_one_mul_scaleAt {κ : Type*} [Fintype κ] [DecidableEq κ]
-    (p : (𝔸f E)ˣ) (o : κ)
-    (hp : ∀ w : FinPlace E, v (p.val w) = 1 ∨ v (p.val (star w)) = 1) {k : Gf E κ}
-    (hk : k.val ∈ congruenceGL (Ô E ∙ p.val) fun () ↦ o) :
-    IsIntMatrix (Ô E) (scaleAt p⁻¹.val o * ((k.val.val - 1) * scaleAt (star p⁻¹.val) o)) := by
-  -- Row `o` of `M = k - 1` is divisible by `p`. The same holds for `k⁻¹ = kᴴ`, so column `o` of
-  -- `M` is divisible by `star p`. All entries of `M` are integral.
-  set M : Matrix κ κ (𝔸f E) := k.val.val - 1 with hM
-  obtain ⟨-, hk_inv_row⟩ := inv_mem hk
-  obtain ⟨hk_int, hk_row⟩ := hk
-  have h_int : IsIntMatrix (Ô E) M := hk_int.isIntMatrix.sub .one
-  have h_row (j : κ) : p⁻¹.val * M o j ∈ Ô E := mem_span_unit_iff.1 (hk_row () j)
-  have h_col (i : κ) : M i o * star p⁻¹.val ∈ Ô E := by
-    have h_inv : p⁻¹.val * Mᴴ o i ∈ Ô E := by
-      rw [hM, conjTranspose_sub, conjTranspose_one, ← U.inv_val_eq_conjTranspose]
-      exact mem_span_unit_iff.1 (hk_inv_row () i)
-    simpa [star_mul] using star_mem_Ô h_inv
-  -- The entry `(o, o)` is divided twice, but at each place one of the two divisors is a unit.
-  have h_corner : p⁻¹.val * (M o o * star p⁻¹.val) ∈ Ô E := mem_Ô.2 fun w ↦ by
-    obtain h_unit | h_unit := hp w
-    · simpa [idele_inv_apply_and_ne_zero, h_unit] using mem_Ô.1 (h_col o) w
-    · simpa [idele_inv_apply_and_ne_zero, h_unit] using mem_Ô.1 (h_row o) w
-  refine isIntMatrix_scaleAt_mul_iff.2 ⟨fun j ↦ ?_, fun i _ j ↦ ?_⟩
-  · by_cases hj : j = o <;> simp [hj, h_corner, h_row]
-  · by_cases hj : j = o <;> simp [hj, h_col, h_int i j]
 
 /-- The diagonal matrix with `a ∈ O` at `o` and `1` elsewhere has entries in the subring `O`. -/
 lemma isIntMatrix_scaleAt {A κ : Type*} [CommRing A] [DecidableEq κ] {O : Subring A} {a : A}
@@ -894,6 +857,46 @@ end
 
 variable {E W : Type} {𝔰 : Shape} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {S : Filling E 𝔰}
 
+/-- The finite adelic Eichler map for a given row and integral trace-one element.
+Rewritten from `New.Filling.exists_eichler_mem_latticeStabilizer`. -/
+noncomputable def latticeStabilizerEichler [Floors.TraceOne (Ô E)]
+    (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x : Fin (𝔰.ϱ + 1) → Ô E)
+    (m : 𝔰.BesselIndex → Ô E) (hx : ∀ b ≥ a, x b = 0) (hm : ∀ b < a, m (𝔰.besselFrame b) = 0) :
+    S.GFin :=
+  let hv := hermitianRowVector_spec (S.latticeMiddle (Ô E)).splitGram m
+  let u := frameEichler a x r hx (fun b hb ↦ hv.symm ▸ hm b hb)
+  U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
+
+omit [HasPrimitiveRoot5040 E] in
+lemma latticeStabilizerEichler_spec [Floors.TraceOne (Ô E)] (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x : Fin (𝔰.ϱ + 1) → Ô E)
+    (m : 𝔰.BesselIndex → Ô E) (hx : ∀ b ≥ a, x b = 0) (hm : ∀ b < a, m (𝔰.besselFrame b) = 0) :
+    let u := latticeStabilizerEichler (S := S) a r x m hx hm
+    u ∈ S.latticeStabilizer ∧ u ∈ besselU ∧
+      simpleRootSum u = r * (m ∘ 𝔰.besselFrame ⬝ᵥ cons 0 (init x) : Ô E) ∧
+      ∀ (_hu : u ∈ S.latticeStabilizer) (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool),
+        (∀ i : Fin (𝔰.ϱ + 1), S.reduceAboveM w (star (x i)) = 0) →
+        (intGL.map (S.reduceAboveM w) ⟨u, _hu⟩).val =
+          1 + S.reduceAboveM w r •
+            vecMulVec (frameImage 1 *ᵥ S.reduceAboveM w ∘ x) (S.reduceAboveM w ∘ m) := by
+  -- Take the Eichler map over `Ô` for the vector `v` with `h(v, ·) = m` and an integral `τ` of
+  -- trace `1`, and push it into the finite adeles.
+  let v := hermitianRowVector (S.latticeMiddle (Ô E)).splitGram m
+  have hv := hermitianRowVector_spec (S.latticeMiddle (Ô E)).splitGram m
+  let u := frameEichler a x r hx (fun b hb ↦ hv.symm ▸ hm b hb)
+  obtain ⟨hu, hu_sum, hu_eq⟩ := frameEichler_spec a x r hv hx hm
+  change u.val.val = _ at hu_eq
+  change simpleRootSum u = _ at hu_sum
+  let u' : S.GFin := U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
+  have hu'_sum : simpleRootSum u' = (simpleRootSum u : Ô E) := (map_sum (Ô E).subtype _ _).symm
+  change u' ∈ S.latticeStabilizer ∧ u' ∈ besselU ∧ _
+  refine ⟨⟨u, rfl⟩, hu.map_mem_agreeWithOneOn _, ?_, fun _ w hw ↦ ?_⟩
+  · change simpleRootSum u' = _
+    rw [hu'_sum, hu_sum, Subring.coe_mul]
+  · change u.val.val.map (S.reduceAboveM w) = _
+    -- The last term of `eichlerMap` carries the factor `star x`, so it vanishes modulo `w`.
+    simp [hu_eq, eichlerMap, hv, hw, vecMulVec_apply, apply_ite, ← ext_iff, dotProduct, mulVec,
+      vecMul, Matrix.one_apply]
+
 /-- Let the coordinates `x` in the frame vanish from `a` on, and let the linear form `m` kill the
 frame vectors below `a`; both are integral, and so is `r`. Then some `u` in the stabilizer of the
 lattice, an Eichler map, lies in the Bessel unipotent group, and the sum of its superdiagonal
@@ -910,24 +913,10 @@ lemma exists_eichler_mem_latticeStabilizer (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x
         (intGL.map (S.reduceAboveM w) ⟨u, u.property⟩).val =
           1 + S.reduceAboveM w r •
             vecMulVec (frameImage 1 *ᵥ S.reduceAboveM w ∘ x) (S.reduceAboveM w ∘ m) := by
-  -- Take the Eichler map over `Ô` for the vector `v` with `h(v, ·) = m` and an integral `τ` of
-  -- trace `1`, and push it into the finite adeles.
-  let v := hermitianRowVector (S.latticeMiddle (Ô E)).splitGram m
-  have hv := hermitianRowVector_spec (S.latticeMiddle (Ô E)).splitGram m
   obtain ⟨-, -, τ, hτ_mem, -, -, hτ⟩ := exists_skew_unit (A := 𝔸f E)
   have : Floors.TraceOne (Ô E) := ⟨⟨τ, hτ_mem⟩, Subtype.ext hτ⟩
-  let u := frameEichler a x r hx (fun b hb ↦ hv.symm ▸ hm b hb)
-  obtain ⟨hu, hu_sum, hu_eq⟩ := frameEichler_spec a x r hv hx hm
-  change u.val.val = _ at hu_eq
-  change simpleRootSum u = _ at hu_sum
-  let u' : S.GFin := U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
-  have hu'_sum : simpleRootSum u' = (simpleRootSum u : Ô E) := (map_sum (Ô E).subtype _ _).symm
-  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by rw [hu'_sum, hu_sum, Subring.coe_mul],
-    fun w hw ↦ ?_⟩
-  change u.val.val.map (S.reduceAboveM w) = _
-  -- The last term of `eichlerMap` carries the factor `star x`, so it vanishes modulo `w`.
-  simp [hu_eq, eichlerMap, hv, hw, vecMulVec_apply, apply_ite, ← ext_iff, dotProduct, mulVec,
-    vecMul, Matrix.one_apply]
+  obtain ⟨hu, h_bessel, h_sum, h_reduce⟩ := latticeStabilizerEichler_spec (S := S) a r x m hx hm
+  exact ⟨⟨_, hu⟩, h_bessel, h_sum, h_reduce hu⟩
 
 /-- Work modulo a place `w` above `M`. Let `k` stabilize the lattice, let its reduction agree, and
 write `γ` for `S.actionAt (S.reduction k) w`, the matrix of `k` modulo `w`. Suppose that

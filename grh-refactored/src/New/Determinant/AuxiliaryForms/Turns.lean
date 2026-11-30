@@ -1,6 +1,7 @@
 module
 
-public import New.Determinant.AuxiliaryForms.PathData
+public import Lib.Adelic.Adeles.AdelicPairSplit
+public import New.Determinant.Chain.PathData
 public import New.Determinant.Chain.Moduli
 public import New.Determinant.Exchange.OneSquare
 
@@ -412,7 +413,10 @@ lemma areMatched_columnFourier (hc : c.IsTurn ϑ w) (v' : Matrix T B (gridModulu
   refine areMatched_matchOf (fun y hy ↦ ?_) fun y k ↦ ?_
   · -- The support condition: one of the blocks of `y` lies on a vertical edge.
     obtain ⟨h_fst, h_snd, -⟩ := hc.hasLeftInv_of_columnFourier_ne_zero y v' hΨ' hy
+    obtain ⟨entries, -, h_entries⟩ := ValuationPairOps.exists_fullOrder (gridModulus ϑ).ResidueRing
+    let split := ValuationPairOps.residueRingOfOrder (gridModulus ϑ) entries h_entries
     exact exists_eq_firstCols (Modulus.isValuationPair_residueRing _) ε (by grind [hc.vertical])
+      (some split)
   · -- The character condition: invariance under the identity family, with `k` at `V'`.
     simpa [tupleAction_one, edgeCharProd, ← Prod.one_eq_mk] using
       hc.columnFourier_tupleAction y v' hΨ' (g := 1)
@@ -460,22 +464,17 @@ lemma turned_tupleAction (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges 
 
 /-! ### The turned datum and the sum over a square -/
 
-/-- Let the corner `c` be a turn (`hc`) and `Ψ'` a path datum on the old edges (`hΨ'`). If
-`c.turned ε ψ Ψ' S` is nonzero, then there is an invertible matrix `γ` with
-`c.newMatrix S = invLastRows ε γ`, the matrix on the new edges. For this `γ` the value
-`c.turned ε ψ Ψ' S` is `χ(det γ)`, for `χ = c.char ϑ`, times `c.columnFourier ψ Ψ' S` taken at the
-row `c.newRow S` and at `firstCols ε γ`. -/
-lemma exists_turned_eq {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
+/-- Every invertible completion of the new rows gives the same value of the turned datum.
+Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq`. -/
+lemma turned_eq_of_mem_lastRowsFibre {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
     (hΨ' : IsPathDatum N (c.oldEdges w) Ψ')
-    (ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B)
-    (hS : c.turned ε ψ Ψ' S ≠ 0) :
-    ∃ γ : GL (D.NodeIndex c.fst ⊕ B) (gridModulus ϑ).ResidueRing,
-      c.newMatrix S = invLastRows ε γ ∧
-      c.turned ε ψ Ψ' S =
-        c.char ϑ γ.val.det * c.columnFourier ψ Ψ' S (c.newRow S) (firstCols ε γ) := by
+    {ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B}
+    {γ : GL (D.NodeIndex c.fst ⊕ B) (gridModulus ϑ).ResidueRing}
+    (hγ : γ ∈ lastRowsFibre ε (c.newMatrix S)) :
+    c.turned ε ψ Ψ' S =
+      c.char ϑ γ.val.det * c.columnFourier ψ Ψ' S (c.newRow S) (firstCols ε γ) := by
   have h_match := hc.areMatched_columnFourier (ψ := ψ) (c.newRow S) hΨ' ε S
-  obtain ⟨γ, hγ, hx⟩ := h_match.supp_left _ hS
-  exact ⟨γ, hx, by rw [turned, hx, h_match.apply_eq γ hγ]⟩
+  rw [turned, (mem_lastRowsFibre.1 hγ).symm, h_match.apply_eq γ (by simp [mem_intGL])]
 
 /-- Let the corner be a turn, `Ψ'` a path datum on the old path and `ε` the bijection between the
 indices of the removed and added nodes and those of the two kept nodes, for which the turned datum
@@ -486,7 +485,10 @@ lemma hasLeftInv_of_turned_ne_zero {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
     (ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B)
     (hS : c.turned ε ψ Ψ' S ≠ 0) :
     ∀ e ∈ c.newEdges w, IsVerticalEdge e.1 e.2 → HasLeftInv (S e) := by
-  obtain ⟨γ, hx, h_value⟩ := hc.exists_turned_eq hΨ' ε hS
+  obtain ⟨γ, hγ⟩ := lastRowsFibre_nonempty_of_matchOf_ne_zero
+    (show matchOf (c.char ϑ) ε (c.columnFourier ψ Ψ' S (c.newRow S)) (c.newMatrix S) ≠ 0 from hS)
+  have hx := (mem_lastRowsFibre.1 hγ).symm
+  have h_value := hc.turned_eq_of_mem_lastRowsFibre (S := S) (ψ := ψ) hΨ' hγ
   obtain ⟨h_fst, h_snd, h_w⟩ := hc.hasLeftInv_of_columnFourier_ne_zero (firstCols ε γ)
     (c.newRow S) hΨ' (right_ne_zero_of_mul (h_value.symm.trans_ne hS))
   obtain ⟨h_cols₂, h_cols₁⟩ :
@@ -517,7 +519,9 @@ lemma isSumOfRootsOfUnity_turned (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.o
       (c.turned ε ψ Ψ' S) := by
   by_cases hS : c.turned ε ψ Ψ' S = 0
   · simpa only [hS] using IsSumOfRootsOfUnity.zero
-  obtain ⟨γ, -, h_value⟩ := hc.exists_turned_eq hΨ' ε hS
+  obtain ⟨γ, hγ⟩ := lastRowsFibre_nonempty_of_matchOf_ne_zero
+    (show matchOf (c.char ϑ) ε (c.columnFourier ψ Ψ' S (c.newRow S)) (c.newMatrix S) ≠ 0 from hS)
+  have h_value := hc.turned_eq_of_mem_lastRowsFibre (S := S) (ψ := ψ) hΨ' hγ
   have h_char : IsOfFinOrder (c.char ϑ γ.val.det) :=
     (c.char ϑ).isOfFinOrder (isUnits_det_units γ).isOfFinOrder
   have h_psi (r : (gridModulus ϑ).ResidueRing) : IsOfFinOrder (ψ r) :=
@@ -662,6 +666,19 @@ lemma card_gridIndex_square (z : Bool) (a b : ℕ) :
       card (D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) := by
   cases z <;> simp [card_gridIndex] <;> grind
 
+/-- Number the two pairs of opposite corners in the same order using the grid indices.
+Rewritten from `New.Data.exists_squareLaw_grid_hasAbsUpToNormPower`. -/
+def gridSquareEquiv (D : Data P) (z : Bool) (a b : ℕ) :
+    D.GridIndex z a b ⊕ D.GridIndex z (a + 1) (b + 1) ≃
+      D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b :=
+  let left := ((D.gridIndexNumber z a b).sumCongr (D.gridIndexNumber z (a + 1) (b + 1))).trans
+    finSumFinEquiv
+  let right := ((D.gridIndexNumber z a (b + 1)).sumCongr (D.gridIndexNumber z (a + 1) b)).trans
+    finSumFinEquiv
+  left.trans ((finCongr (by
+    simpa only [Fintype.card_sum, card_gridIndex] using card_gridIndex_square (D := D) z a b)).trans
+    right.symm)
+
 /-- The character of the residue ring with given tame parts is multiplicative in the tame parts. -/
 lemma charOfTamePart_gridModulus_mul {ϑ : D.MFoldTwist}
     (ψ ψ' : ∀ w : FinPlace D.E, MulChar (ResField w) ℂ) :
@@ -721,22 +738,21 @@ lemma card_gridIndex_square_le (z : Bool) (ha : a < D.m) (hb : b < D.m)
   grw [card_gridIndex_le, card_gridIndex_le, h_n] <;> grind
 
 /-- Crossing the square `(a, b)` of the grid `z`, for `a, b < m`: there are a constant `κ`, a
-bijection `σ` between the indices of the two pairs of opposite corners and numbers `c ϑ ≠ 0` with
-the following property. Let `f` be a form at the node `(a, b + 1)` and `l` a functional on the forms
-at the node `(a + 1, b)`. Then the values of `l` at the images of `f` through `(a + 1, b + 1)`, by a
+numbers `c ϑ ≠ 0` with the following property, using `gridSquareEquiv` for the indices. Let `f`
+be a form at the node `(a, b + 1)` and `l` a functional on the forms at the node `(a + 1, b)`. Then the values of `l` at the images of `f` through `(a + 1, b + 1)`, by a
 lift and a transposed lift, each by a matrix modulo `gridModulus ϑ`, and through `(a, b)`, by a
 transposed lift and a lift, satisfy the square law with constant `κ / c ϑ`; the constant `κ` may be
 `0`. The character of the law is the inverse of the product of the characters `edgeChar` of the
 edges from `(a, b)` to `(a, b + 1)` (`columnEdge`) and to `(a + 1, b)` (`rowEdge`). The numbers
 `c ϑ` have absolute value `turnRatio` up to a constant and a power of the norm of the modulus of
-`ϑ`. -/
+`ϑ`. Rewritten from `New.Data.exists_squareLaw_grid_hasAbsUpToNormPower` to fix the bijection. -/
 lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : b < D.m) :
-    ∃ (κ : ℂ) (σ : D.GridIndex z a b ⊕ D.GridIndex z (a + 1) (b + 1) ≃
-        D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) (c : D.MFoldTwist → ℂˣ),
+    ∃ (κ : ℂ) (c : D.MFoldTwist → ℂˣ),
       D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
         (if z then D.turnRatio b a else D.turnRatio a b) ∧
       ∀ (ϑ : D.MFoldTwist) (f : D.GridForm z a (b + 1)) (l : D.GridForm z (a + 1) b →ₗ[ℂ] ℂ),
-        SquareLaw (edgeChar ϑ (columnEdge z a b) * edgeChar ϑ (rowEdge z a b))⁻¹ σ (κ / c ϑ)
+        SquareLaw (edgeChar ϑ (columnEdge z a b) * edgeChar ϑ (rowEdge z a b))⁻¹
+          (D.gridSquareEquiv z a b) (κ / c ϑ)
           -- the lift of `f`, then the transposed lift
           (fun x : Matrix (D.GridIndex z (a + 1) (b + 1))
               (D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) (gridModulus ϑ).ResidueRing ↦
@@ -760,7 +776,6 @@ lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : 
       if z then D.turnRatio b a else D.turnRatio a b := by
     funext ϑ
     cases z <;> simp [pair, n, squarePair, turnRatio, mul_comm (D.untwistedLiftChar (b + 1))]
-  have h_card := card_gridIndex_square (D := D) z a b
   -- On the two kept corners together at least two more signs are positive than negative.
   have h_few_neg :
       2 * negCount (Sum.elim (D.gridSigns z 0 a (b + 1)) (D.gridSigns z 0 (a + 1) b)) + 2 ≤
@@ -777,18 +792,18 @@ lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : 
         (pair.character * ϑ.toAutChar ^ n.val)⁻¹ D.t ∧
       ∀ (f : D.GridForm z a (b + 1)) (l : D.GridForm z (a + 1) b →ₗ[ℂ] ℂ),
         SquareLaw ((gridModulus ϑ).charOfTamePart (pair.tamePart * ϑ.tamePart ^ n.val))⁻¹
-          (equivOfCardEq h_card)
+          (D.gridSquareEquiv z a b)
           (κ / c) (fun x ↦ l (transposedMove x.toCols₂ (liftMove x.toCols₁ f)))
           (fun y ↦ l (liftMove y.toRows₂ (transposedMove y.toRows₁ f))) :=
     one_square_identity_of_isEdgeFamily (D.gridSpace 0 z a b) (D.gridSpace 0 z (a + 1) (b + 1))
       (D.gridSpace 0 z a (b + 1))
       (D.gridSpace 0 z (a + 1) b) (isEdgeFamily_grid_succ_right id ha hb)
       (isEdgeFamily_grid_succ_left id ha hb) (isEdgeFamily_grid_succ_left id ha hb.le)
-      (isEdgeFamily_grid_succ_right id ha.le hb) (equivOfCardEq h_card) h_signs D.t h_rank h_few_neg
+      (isEdgeFamily_grid_succ_right id ha.le hb) (D.gridSquareEquiv z a b) h_signs D.t h_rank h_few_neg
       (card_gridIndex_square_le z ha hb)
       (pair.isTameFor_inv_mul_pow (isRamified_squarePair ha hb) D.natB n) h_chars
   choose C κ c hc_ne hc_norm h_law using h_square
-  refine ⟨κ, equivOfCardEq h_card, fun ϑ ↦ Units.mk0 (c ϑ) (hc_ne ϑ), ?_, fun ϑ f l ↦ ?_⟩
+  refine ⟨κ, fun ϑ ↦ Units.mk0 (c ϑ) (hc_ne ϑ), ?_, fun ϑ f l ↦ ?_⟩
   · simpa only [h_ratio, Units.val_mk0] using
       pair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd D.natB n hc_norm
   · rw [edgeChar_columnEdge_mul_rowEdge z ha hb ϑ]
@@ -808,41 +823,48 @@ open Fintype Finset Matrix Function Exchange
 
 variable {P : Parameters} {D : Data P} {a b : ℕ}
 
-/-- The property of turns and their composites, for any two paths `Γ'`, `Γ`: path data `Ψ'` on `Γ'`
-give path data `Ψ` on `Γ` with the bound for the number of roots of unity in a value multiplied by
-`k`, and if `Ψ` is proportional to `Ξ`, then `Ψ'` is proportional to `Ξ / c`. A triple
-(`D.PeriodTriple`) is a twist and two forms, one at the start of each half of a path; `Ψ` is
-proportional to `Ξ` (`IsProportional`) if at each real point its period, a function of the
-triples, is a multiple of `Ξ` by a number independent of the triple. -/
-def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : D.MFoldTwist → ℂˣ) :
-    Prop :=
-  ∀ (N : D.MFoldTwist → ℕ) (Ψ' : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ),
+/-- The functions of the edge tuples, one for each twist. -/
+abbrev GridPathDatum (D : Data P) : Type :=
+  (ϑ : D.MFoldTwist) → EdgeTuple ϑ → ℂ
+
+/-- A transfer `F` takes path data on `Γ'` to path data on `Γ`, multiplying the bound for the
+number of roots of unity by `k`. If the period of the transferred data is proportional to `Ξ`,
+then the original period is proportional to `Ξ / c`.
+Rewritten from `New.Data.TransfersPeriods` to take the transfer map explicitly. -/
+def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : D.MFoldTwist → ℂˣ)
+    (F : D.GridPathDatum → D.GridPathDatum) : Prop :=
+  ∀ (N : D.MFoldTwist → ℕ) (Ψ' : D.GridPathDatum),
     (∀ ϑ : D.MFoldTwist, IsPathDatum (N ϑ) Γ'.edges (Ψ' ϑ)) →
-    ∃ Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ,
-      (∀ ϑ : D.MFoldTwist, IsPathDatum (k ϑ * N ϑ) Γ.edges (Ψ ϑ)) ∧
-      ∀ Ξ : D.PeriodTriple → ℂ, IsProportional Γ Ψ Ξ →
+    (∀ ϑ : D.MFoldTwist, IsPathDatum (k ϑ * N ϑ) Γ.edges (F Ψ' ϑ)) ∧
+      ∀ Ξ : D.PeriodTriple → ℂ, IsProportional Γ (F Ψ') Ξ →
         IsProportional Γ' Ψ' fun x : D.PeriodTriple ↦ Ξ x / c x.1
 
-lemma TransfersPeriods.refl (Γ : TwoGridPath D.m) : TransfersPeriods Γ Γ 1 1 :=
-  fun N Ψ hΨ ↦ ⟨Ψ, by simpa using hΨ, by simp⟩
+/-- The identity on path data transfers periods with bound and factor one.
+Rewritten from `New.Data.TransfersPeriods.refl`. -/
+lemma TransfersPeriods.refl (Γ : TwoGridPath D.m) : TransfersPeriods Γ Γ 1 1 (fun Ψ ↦ Ψ) :=
+  fun N Ψ hΨ ↦ ⟨by simpa using hΨ, by simp⟩
 
 /-- A pair of paths that transfers periods with bound `k` also transfers them with every larger
-bound `k'`. -/
+bound `k'`. Rewritten from `New.Data.TransfersPeriods.mono`. -/
 lemma TransfersPeriods.mono {Γ' Γ : TwoGridPath D.m} {k k' : D.MFoldTwist → ℕ}
-    {c : D.MFoldTwist → ℂˣ} (h_transfer : TransfersPeriods Γ' Γ k c) (hk : k ≤ k') :
-    TransfersPeriods Γ' Γ k' c := by
-  refine fun N Ψ' hΨ' ↦ (h_transfer N Ψ' hΨ').imp fun Ψ ⟨hΨ, h_prop⟩ ↦ ⟨fun ϑ ↦ ?_, h_prop⟩
-  exact (hΨ ϑ).mono (Nat.mul_le_mul_right (N ϑ) (hk ϑ))
+    {c : D.MFoldTwist → ℂˣ} {F : D.GridPathDatum → D.GridPathDatum}
+    (h_transfer : TransfersPeriods Γ' Γ k c F) (hk : k ≤ k') :
+    TransfersPeriods Γ' Γ k' c F := by
+  intro N Ψ' hΨ'
+  obtain ⟨hΨ, h_prop⟩ := h_transfer N Ψ' hΨ'
+  exact ⟨fun ϑ ↦ (hΨ ϑ).mono (Nat.mul_le_mul_right (N ϑ) (hk ϑ)), h_prop⟩
 
-/-- Period transfers compose: the bounds and the constants multiply. -/
+/-- Period transfers compose, and the bounds and constants multiply.
+Rewritten from `New.Data.TransfersPeriods.trans`. -/
 lemma TransfersPeriods.trans {Γ₁ Γ₂ Γ₃ : TwoGridPath D.m} {k k' : D.MFoldTwist → ℕ}
-    {c c' : D.MFoldTwist → ℂˣ} (h₁₂ : TransfersPeriods Γ₁ Γ₂ k c)
-    (h₂₃ : TransfersPeriods Γ₂ Γ₃ k' c') :
-    TransfersPeriods Γ₁ Γ₃ (k * k') (c * c') := by
+    {c c' : D.MFoldTwist → ℂˣ} {F F' : D.GridPathDatum → D.GridPathDatum}
+    (h₁₂ : TransfersPeriods Γ₁ Γ₂ k c F) (h₂₃ : TransfersPeriods Γ₂ Γ₃ k' c' F') :
+    TransfersPeriods Γ₁ Γ₃ (k * k') (c * c') (F' ∘ F) := by
   intro N Ψ₁ hΨ₁
-  obtain ⟨Ψ₂, hΨ₂, h_prop₁₂⟩ := h₁₂ N Ψ₁ hΨ₁
-  obtain ⟨Ψ₃, hΨ₃, h_prop₂₃⟩ := h₂₃ (fun ϑ : D.MFoldTwist ↦ k ϑ * N ϑ) Ψ₂ hΨ₂
-  refine ⟨Ψ₃, by simpa only [Pi.mul_apply, mul_assoc, mul_left_comm] using hΨ₃, fun Ξ hΞ ↦ ?_⟩
+  obtain ⟨hΨ₂, h_prop₁₂⟩ := h₁₂ N Ψ₁ hΨ₁
+  obtain ⟨hΨ₃, h_prop₂₃⟩ := h₂₃ (fun ϑ : D.MFoldTwist ↦ k ϑ * N ϑ) (F Ψ₁) hΨ₂
+  refine ⟨by simpa only [Function.comp_apply, Pi.mul_apply, mul_assoc, mul_left_comm] using hΨ₃,
+    fun Ξ hΞ ↦ ?_⟩
   simpa only [Pi.mul_apply, Units.val_mul, div_div, mul_comm] using h_prop₁₂ _ (h_prop₂₃ Ξ hΞ)
 
 variable (D) in
@@ -857,6 +879,12 @@ abbrev innerCorner (z : Bool) (a b : ℕ) : D.Corner (D.GridIndex z (a + 1) b) E
   sndEquiv := .refl _
   lowEquiv := .sumEmpty _ Empty
   highEquiv := .sumEmpty _ Empty
+
+/-- The Fourier transform and matching of the datum at an off-diagonal corner.
+Rewritten from `New.Data.exists_transfersPeriods_off_diagonal`. -/
+def offDiagonalTurnDatum (D : Data P) (z : Bool) (a b : ℕ)
+    (Ψ' : D.GridPathDatum) (ϑ : D.MFoldTwist) : EdgeTuple ϑ → ℂ :=
+  (D.innerCorner z a b).turned (D.gridSquareEquiv z a b) 1 (Ψ' ϑ)
 
 /-- Let `a < b < m`, let `z` select one of the two grids and let `ϑ` be any `m`-fold twist. If the
 edges `w` avoid the node `(z, a, b)` and do not end at `(z, a + 1, b + 1)`, then the corner at
@@ -959,7 +987,8 @@ with bound `1` and nonzero numbers `c ϑ`, one for each `m`-fold twist `ϑ`, who
 up to a constant and a power of the norm of the modulus of `ϑ`, the ratio of Hecke values
 `turnRatio` of the square (at `(b, a)` if `z`): the old half is `q`, the two sides through `(a, b)`,
 then `r`, and the new half passes through `(a + 1, b + 1)` instead.
-Rewritten using `isPathDatum_turned`. -/
+Rewritten from `New.Data.exists_transfersPeriods_off_diagonal` using the explicit
+`offDiagonalTurnDatum`. -/
 lemma exists_transfersPeriods_off_diagonal (z : Bool) (hab : a < b) (hb : b < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ,
       D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
@@ -967,10 +996,12 @@ lemma exists_transfersPeriods_off_diagonal (z : Bool) (hab : a < b) (hb : b < D.
       ∀ (Γ' : TwoGridPath D.m) (q : GridPath 0 D.m a (b + 1))
         (r : GridPath (a + 1) b Γ'.diagonalIndex Γ'.diagonalIndex),
         Γ'.half z = q.down.right.append r →
-        TransfersPeriods Γ' ⟨Γ'.diagonalIndex, update Γ'.half z (q.right.down.append r)⟩ 1 c := by
+        TransfersPeriods Γ' ⟨Γ'.diagonalIndex, update Γ'.half z (q.right.down.append r)⟩ 1 c
+          (D.offDiagonalTurnDatum z a b) := by
   -- The exchange on the square, applied to the form that arrives at it along `q`, shows that the
   -- period of `Ψ'` is `κ / c` times that of the turned datum `Ψ`, with a constant `κ`.
-  obtain ⟨κ, σ, c, hc, h_law⟩ := exists_squareLaw_grid_hasAbsUpToNormPower z (hab.trans hb) hb
+  obtain ⟨κ, c, hc, h_law⟩ := exists_squareLaw_grid_hasAbsUpToNormPower z (hab.trans hb) hb
+  let σ := D.gridSquareEquiv z a b
   refine ⟨c, hc, fun Γ' q r hΓ' N Ψ' hΨ' ↦ ?_⟩
   let Γ : TwoGridPath D.m := ⟨Γ'.diagonalIndex, update Γ'.half z (q.right.down.append r)⟩
   let w : Finset (GridNode × GridNode) := q.edges z ∪ r.edges z ∪ (Γ'.half !z).edges !z
@@ -989,7 +1020,7 @@ lemma exists_transfersPeriods_off_diagonal (z : Bool) (hab : a < b) (hb : b < D.
     rw [h_old] at hΨ'
     -- The line is empty, so there is only one column matrix and the bound is unchanged.
     simpa [h_new, card_congr of.symm] using (h_turn ϑ).isPathDatum_turned (hΨ' ϑ) σ 1
-  refine ⟨Ψ, fun ϑ ↦ (h_datum ϑ).1, fun Ξ hΞ g ↦ ?_⟩
+  refine ⟨fun ϑ ↦ (h_datum ϑ).1, fun Ξ hΞ g ↦ ?_⟩
   -- The exchange for a form `F` that starts in the grid `z`, read by functionals `l S` that depend
   -- on the other half of the path only.
   have h_cross (ϑ : D.MFoldTwist) (F : D.GridForm z 0 D.m)

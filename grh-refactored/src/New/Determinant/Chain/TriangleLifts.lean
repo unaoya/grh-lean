@@ -1,6 +1,7 @@
 module
 
-public import New.Determinant.AuxiliaryForms.PathData
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import New.Determinant.Chain.PathData
 public import New.Determinant.Exchange.RemovingPlanes
 
 /-!
@@ -23,9 +24,9 @@ along the reversed pair.
   `New.Data.triangleBase`, `New.Data.triangleEmbedding`: the forms at `(i, n)`, the lift to
   `(i, n + 1)`, the copies at `(i, 0)` of the forms at `(0, 0)`, the subspace of fixed level, and
   its embedding at `(i, 0)`.
-* `New.Data.triangleFirstLift`, `New.Data.exists_hasSum_inner_triangleFirstLift`: the first lift of
+* `New.Data.triangleFirstLift`, `New.Data.triangleFirstLiftRallis_spec`: the first lift of
   a row, read on forms at `(0, 0)`; for `i < m`, its injectivity and norm on the subspace of fixed
-  level, by Rallis' formula `New.SiegelWeil.rallis_inner_product_cosetTerm`.
+  level, by Rallis' formula `New.SiegelWeil.rallis_inner_product_cosetTerm_spec`.
 
 Notions from other files:
 * `New.Data.gridSpace`: The hermitian space at the node (i, j) of grid z with offset o, for the
@@ -184,7 +185,9 @@ theorem Exchange.IsEdgeFamily.exists_inner_modLift_eq_inner_modTransposedLift
   let b : ∀ (M : Type) [Fintype M], AutChar E := oppositeChar (a j)
   let c := thetaNegSourcePhase S T
   have h_neg := (conj_modKernel_eq_mul_modKernel_neg S T).2
-  obtain ⟨κ, hκ⟩ := h_neg_edge.petersson_lift_eq_mul_inner_modTransposedLift (Φ.map conj)
+  obtain ⟨α, hα⟩ := h_neg_edge.exists_lift_eq_realConv (Φ.map conj)
+  let κ := star (realConvPeterssonFactor (k' true) α)
+  have hκ := h_neg_edge.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv (Φ.map conj) hα
   let Ψ₀ (x : Matrix N' N 𝔪.ResidueRing) : ℂ := conj (Ψ (𝔪.normNegOne⁻¹ • x))
   refine ⟨c • conj κ • Ψ₀, fun y x ↦ ?_⟩
   let y' : S.neg.Form (typeKernel l (-s)) := formNegEquiv S l y
@@ -492,34 +495,47 @@ lemma eq_zero_of_triangleFirstLift_eq_zero {P : Parameters} (D : Data P) (z : Bo
     (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (y : D.triangleBase z)
     (hy : D.triangleFirstLift z ϑ i y = 0) : y = 0 := by
   -- The point datum `pointDatum` is sharp for a level that fixes the copy of `y`.
-  obtain ⟨C, -, h_rallis⟩ :=
-    rallis_inner_product_cosetTerm (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
+  have h_rallis :=
+    (rallis_inner_product_cosetTerm_spec (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
       (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
         (.inr rfl)).isEdge_jointHarmonic
-      (D.two_mul_card_gridIndex_zero_lt z)
+      (D.two_mul_card_gridIndex_zero_lt z)).2
   have h_copy : D.triangleNegEquiv z i y = 0 :=
     (h_rallis _ _ (D.isSharp_pointDatum z ϑ i) _ (D.hasLevel_triangleNegEquiv z ϑ i y)).1 hy
   simpa using h_copy
+
+/-- The Rallis factor at the first edge of the indicated row of the triangle.
+Rewritten from `New.Data.exists_hasSum_triangleRallisTerm` and
+`New.Data.exists_hasSum_inner_triangleFirstLift`. -/
+noncomputable def triangleFirstLiftRallisFactor {P : Parameters} (D : Data P) (z : Bool) (i : ℕ) : ℂ :=
+  let γ := D.gridWeight (!z) (0 + i) (D.GridIndex z 0 0)
+  let γ' := D.gridWeight (!z) (0 + i) (D.GridIndex z 0 (0 + 1))
+  let e := typeKernel (D.gridParam z i 0 0) (D.gridSigns z i 0 0)
+  let v := jointHarmonic γ γ' (D.gridParam z i 0 0) (D.gridParam z i 0 (0 + 1))
+    (D.gridSigns z i 0 0) (D.gridSigns z i 0 (0 + 1))
+  rallisPeterssonFactor (D.gridSpace i z 0 (0 + 1)) γ γ' e v
 
 /-- The inner product formula for `a = triangleFirstLift z ϑ i`, which copies a form from the corner
 `(0, 0)` of the triangle `z` to `(i, 0)` and lifts it to `(i, 1)`. Here `i < D.m`, the number of
 lifts of the data `D`. There is a constant `C` such that for every twist `ϑ`, every form `y` at the
 corner fixed by the base level (`triangleBase`) and every form `x` at the corner, the series of the
 terms `C * triangleRallisTerm` converges to `triangleGLCard z ϑ 0 * ⟪a x, a y⟫`; the first factor is
-the order of the general linear group of the corner modulo `𝔪 = triangleModulus z ϑ`. -/
-lemma exists_hasSum_triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
+the order of the general linear group of the corner modulo `𝔪 = triangleModulus z ϑ`.
+Rewritten from `New.Data.exists_hasSum_triangleRallisTerm`. -/
+lemma hasSum_triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
     (hi : i < D.m) :
-    ∃ C : ℂ, ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z) (x : D.TriangleForm z 0 0),
+    let C := D.triangleFirstLiftRallisFactor z i
+    ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z) (x : D.TriangleForm z 0 0),
       HasSum (fun γ : D.TriangleCoset z ϑ ↦ C * D.triangleRallisTerm z ϑ i x y γ)
         (triangleGLCard z ϑ 0 * ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫) := by
   -- Apply Rallis' inner product formula to the first edge of row `i` with the point datum
   -- `pointDatum`, which is sharp for a level that fixes the copy of `y`.
-  obtain ⟨C, -, h_rallis⟩ :=
-    rallis_inner_product_cosetTerm (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
+  intro C ϑ y x
+  have h_rallis :=
+    (rallis_inner_product_cosetTerm_spec (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
       (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
         (.inr rfl)).isEdge_jointHarmonic
-      (D.two_mul_card_gridIndex_zero_lt z)
-  refine ⟨C, fun ϑ y x ↦ ?_⟩
+      (D.two_mul_card_gridIndex_zero_lt z)).2
   let term (γ : D.TriangleCoset z ϑ) : ℂ :=
     cosetTerm (card (D.GridIndex z 0 (0 + 1))) (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
       (triangleModulus z ϑ).places.conjClosureᶜ (D.triangleNegEquiv z i x)
@@ -542,10 +558,12 @@ satisfies `⟪v, x⟫ = ⟪a y, a x⟫` for all `x`, then `v` lies in `triangleB
 multiples of `⟪x, g y⟫`, over the cosets `TriangleCoset` of the finite points `g` modulo those
 integral off `𝔪 = triangleModulus z ϑ` and its conjugate, converges to
 `triangleGLCard z ϑ 0 * ⟪a x, a y⟫`; the first factor is the order of the general linear group of
-the corner modulo `𝔪`. -/
-theorem exists_hasSum_inner_triangleFirstLift {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
+the corner modulo `𝔪`.
+Rewritten from `New.Data.exists_hasSum_inner_triangleFirstLift`. -/
+theorem triangleFirstLiftRallis_spec {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
     (hi : i < D.m) :
-    ∃ C : ℂ, ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z),
+    let C := D.triangleFirstLiftRallisFactor z i
+    ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z),
       (∀ v : D.TriangleForm z 0 0,
         (∀ x : D.TriangleForm z 0 0, ⟪v, x⟫ = ⟪D.triangleFirstLift z ϑ i y,
           D.triangleFirstLift z ϑ i x⟫) →
@@ -553,8 +571,8 @@ theorem exists_hasSum_inner_triangleFirstLift {P : Parameters} (D : Data P) (z :
       ∀ x : D.TriangleForm z 0 0,
         HasSum (fun γ : D.TriangleCoset z ϑ ↦ C * D.triangleRallisTerm z ϑ i x y γ)
           (triangleGLCard z ϑ 0 * ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫) := by
-  obtain ⟨C, h_sum⟩ := D.exists_hasSum_triangleRallisTerm z i hi
-  refine ⟨C, fun ϑ y ↦ ⟨fun v hv ↦ ⟨?_, fun hv_zero ↦ ?_⟩, h_sum ϑ y⟩⟩
+  intro C ϑ y
+  refine ⟨fun v hv ↦ ⟨?_, fun hv_zero ↦ ?_⟩, D.hasSum_triangleRallisTerm z i hi ϑ y⟩
   · exact D.mem_triangleBase_of_inner_eq_inner_triangleFirstLift z ϑ i hi y hv
   · -- if `v = 0` then the lift of `y` has norm zero
     apply D.eq_zero_of_triangleFirstLift_eq_zero z ϑ i hi y

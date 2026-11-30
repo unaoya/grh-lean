@@ -45,7 +45,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-References on Bessel functions and kernels are in `New.Spanning.Bessel.FillingData`; references on
+References on Bessel functions and kernels are in `New.Spanning.Unfolding.FillingData`; references on
 the decay of discrete series coefficients are in `New.Spanning.Bessel.CutTailBound`.
 -/
 

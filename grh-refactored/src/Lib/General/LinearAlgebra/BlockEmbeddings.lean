@@ -1,9 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-public import Lib.Weil.Unramified.HeckeGL
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
 
 /-!
 # Extending columns, block matrices and block embeddings
@@ -23,8 +22,6 @@ diagonal matrix is the larger of those of its blocks, for the L² operator norm.
 * `New.index_rangeParabolic_mul_card_GL`, `New.index_stabilizer_inclMatrix`: the index of the
   opposite parabolic times |GL_r(R)| is the index of the group that fixes the basis vectors of
   the first block, and over a finite field the latter index is computed.
-* `New.residueDatum`: a function of adelic matrices given by their reductions at a family of
-  places.
 * `New.DiscreteSeries.isProperMap_inl`: the embedding `a ↦ diag(a, 1)` is a proper map.
 
 Notions from other files:
@@ -54,27 +51,120 @@ lemma inclMatrix_mulVecLin_injective (k : Type*) [Field k] :
     Function.Injective (inclMatrix k ι).mulVecLin :=
   mulVec_injective_iff.2 ((linearIndependent_cols_of_isUnit isUnit_one).comp ι ι.injective)
 
+/-- Complete the prescribed columns with the indicated coordinate vectors.
+Rewritten from `New.exists_GL_mul_inclMatrix`. -/
+def columnCompletionCandidate {k : Type*} [Field k] {m t : ℕ}
+    (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) (b : Matrix n r k)
+    (digits : Fin t → Fin m) : Matrix n n k :=
+  fun i j ↦ Sum.elim (b i) (fun a ↦ if i = order (digits a) then 1 else 0) (positions.symm j)
+
+omit [Fintype r] in
+/-- Every candidate agrees with the prescribed columns, regardless of its extra columns. -/
+lemma columnCompletionCandidate_spec {k : Type*} [Field k] {m t : ℕ}
+    (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) (b : Matrix n r k)
+    (digits : Fin t → Fin m) (h_pos : ∀ j, positions (.inl j) = ι j) :
+    columnCompletionCandidate order positions b digits * inclMatrix k ι = b := by
+  rw [mul_inclMatrix]
+  ext i j
+  simp [columnCompletionCandidate, ← h_pos]
+
+/-- Some choice of coordinate vectors completes the independent columns. -/
+lemma columnCompletionCandidate_exists {k : Type*} [Field k] {m t : ℕ}
+    (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) {b : Matrix n r k}
+    (h : Function.Injective b.mulVecLin) :
+    ∃ i : Fin (m ^ t), IsUnit (columnCompletionCandidate order positions b
+      (finFunctionFinEquiv.symm i)) := by
+  classical
+  let q : Submodule k (n → k) := span k (Set.range b.col)
+  let S : Set (n → k) := Set.range (Pi.basisFun k n)
+  have hS : span k S = ⊤ := (Pi.basisFun k n).span_eq
+  have h_qspan : span k (q.mkQ '' S) = ⊤ := by
+    simp [span_image, hS, range_mkQ]
+  obtain ⟨v, hv, -, hv_indep⟩ := exists_fun_fin_finrank_span_eq k (q.mkQ '' S)
+  have hb : LinearIndependent k b.col := mulVec_injective_iff.1 h
+  have h_eq : Module.finrank k (span k (q.mkQ '' S)) = t := by
+    rw [h_qspan, finrank_top]
+    have h_rank := q.finrank_quotient_add_finrank
+    rw [show Module.finrank k q = Fintype.card r from finrank_span_eq_card hb,
+      Module.finrank_fintype_fun_eq_card] at h_rank
+    have h_card := Fintype.card_congr positions
+    simp only [Fintype.card_sum, Fintype.card_fin] at h_card
+    omega
+  let e := finCongr h_eq.symm
+  have h_digit (a : Fin t) : ∃ i : Fin m, q.mkQ (Pi.basisFun k n (order i)) = v (e a) := by
+    obtain ⟨_, ⟨c, rfl⟩, h_c⟩ := hv (e a)
+    exact ⟨order.symm c, by simpa using h_c⟩
+  let digits (a : Fin t) := Fin.find _ (h_digit a)
+  let w (a : Fin t) := Pi.basisFun k n (order (digits a))
+  have hw : q.mkQ ∘ w = v ∘ e := funext fun a ↦ Fin.find_spec (h_digit a)
+  have h_indep : LinearIndependent k (Sum.elim b.col w) :=
+    (linearIndependent_span hb).sumElim_of_quotient w (by
+      change LinearIndependent k (q.mkQ ∘ w)
+      rw [hw]
+      exact hv_indep.comp e e.injective)
+  have h_cols : (columnCompletionCandidate order positions b
+      (finFunctionFinEquiv.symm (finFunctionFinEquiv digits))).col =
+      (Sum.elim b.col w) ∘ positions.symm := by
+    rw [Equiv.symm_apply_apply]
+    funext j i
+    change Sum.elim (b i) (fun a ↦ if i = order (digits a) then 1 else 0) (positions.symm j) =
+      (Sum.elim b.col w (positions.symm j)) i
+    cases positions.symm j with
+    | inl a => rfl
+    | inr a => simp [w, Pi.basisFun_apply, Pi.single_apply]
+  exact ⟨finFunctionFinEquiv digits, linearIndependent_col_iff_isUnit.1
+    (h_cols ▸ h_indep.comp positions.symm positions.symm.injective)⟩
+
+open scoped Classical in
+/-- Use the first invertible completion in the supplied coordinate order.
+Rewritten from `New.exists_GL_mul_inclMatrix`. -/
+noncomputable def orderedColumnCompletion {k : Type*} [Field k] {m t : ℕ}
+    (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) {b : Matrix n r k}
+    (h : Function.Injective b.mulVecLin) : GL n k :=
+  let candidates := fun i : Fin (m ^ t) ↦ columnCompletionCandidate order positions b
+    (finFunctionFinEquiv.symm i)
+  let i := Fin.find (fun i ↦ IsUnit (candidates i)) (columnCompletionCandidate_exists order positions h)
+  let A := candidates i
+  Units.mkOfMulEqOne A (A.det⁻¹ • A.adjugate) (by
+    have h_unit : IsUnit A := Fin.find_spec (columnCompletionCandidate_exists order positions h)
+    have h_det : A.det ≠ 0 := (A.isUnit_iff_isUnit_det.mp h_unit).ne_zero
+    rw [Matrix.mul_smul, mul_adjugate, smul_smul, inv_mul_cancel₀ h_det, one_smul])
+
+open scoped Classical in
+/-- The completion agrees with the prescribed columns at their specified positions. -/
+lemma orderedColumnCompletion_spec {k : Type*} [Field k] {m t : ℕ}
+    (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) {b : Matrix n r k}
+    (h : Function.Injective b.mulVecLin) (h_pos : ∀ j, positions (.inl j) = ι j) :
+    (orderedColumnCompletion order positions h).val * inclMatrix k ι = b := by
+  exact columnCompletionCandidate_spec ι order positions b _ h_pos
+
+/-- Complete the positions of the prescribed columns by an enumeration of the complement. -/
+lemma exists_columnCompletionPositions :
+    ∃ t, ∃ positions : r ⊕ Fin t ≃ n, ∀ j, positions (.inl j) = ι j := by
+  classical
+  obtain ⟨complement⟩ := Fintype.truncEquivFin {j : n // j ∉ Set.range ι}
+  let positions := (Equiv.sumCongr (Equiv.ofInjective ι ι.injective) complement.symm).trans
+    (Equiv.Set.sumCompl (Set.range ι))
+  exact ⟨_, positions, fun _ ↦ rfl⟩
+
 /-- A matrix b over a field with linearly independent columns extends to an invertible matrix u:
-column ι(j) of u is column j of b. -/
+column ι(j) of u is column j of b.
+HANDOFF: use `orderedColumnCompletion` when the coordinate order and complement positions are given. -/
 lemma exists_GL_mul_inclMatrix {k : Type*} [Field k] {b : Matrix n r k}
     (h : Function.Injective b.mulVecLin) :
     ∃ u : GL n k, u.val * inclMatrix k ι = b := by
-  -- Both matrices are injective as linear maps, so their ranges are isomorphic. Extend this
-  -- isomorphism to an automorphism `g` of `n → k` and take its matrix.
-  let e : (r → k) ≃ₗ[k] LinearMap.range (inclMatrix k ι).mulVecLin :=
-    ofInjective _ (inclMatrix_mulVecLin_injective ι k)
-  obtain ⟨g, hg⟩ := exists_linearEquiv_restrict_eq (e.symm ≪≫ₗ ofInjective b.mulVecLin h)
-  have h_apply (v : r → k) : g (inclMatrix k ι *ᵥ v) = b *ᵥ v := by
-    simpa [e] using (hg (e v)).symm
-  refine ⟨.mk'' g.toMatrix' (by simp [← coe_det]), ?_⟩
-  simp [ext_iff_mulVec, ← mulVec_mulVec, h_apply]
+  classical
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  obtain ⟨_, positions, h_pos⟩ := exists_columnCompletionPositions ι
+  exact ⟨orderedColumnCompletion order.symm positions h,
+    orderedColumnCompletion_spec ι order.symm positions h h_pos⟩
 
 end New
 
 end ExtendColumns
 
 /-!
-## The embedding diag(g, 1), the opposite parabolic and residue data
+## The embedding diag(g, 1) and the opposite parabolic
 
 Here `u : r → n` is a map of index sets, mostly an embedding.
 -/
@@ -89,8 +179,7 @@ lemma map_inclMatrix (f : R →+* S) (u : r → n) [DecidableEq n] :
     (inclMatrix R u).map f = inclMatrix S u := by
   rw [inclMatrix, ← submatrix_map, Matrix.map_one f f.map_zero f.map_one, inclMatrix]
 
-variable {E : Type*} [Field E] [NumberField E]
-  {T : Matrix n n' R} [Fintype n] [DecidableEq n]
+variable {T : Matrix n n' R} [Fintype n] [DecidableEq n]
 
 /-- For an embedding u of index sets, multiplying T on the left by the transpose of
 `inclMatrix R u` selects the rows of T indexed by u. -/
@@ -111,16 +200,6 @@ variable [Fintype r]
 lemma inclMatrix_transpose_mul_cancel_left [DecidableEq r] (u : r ↪ n) (A : Matrix r n' R) :
     (inclMatrix R u)ᵀ * (inclMatrix R u * A) = A := by
   rw [← Matrix.mul_assoc, inclMatrix_transpose_mul_self, Matrix.one_mul]
-
-open scoped Classical in
-/-- For a family of places `w i` of E, the function on finite adelic matrices x
-(given as vectors on index pairs) equal to f of the family of the reductions of x at the places
-`w i` if x is integral at all of them, and 0 otherwise. -/
-def residueDatum (w : ι → FinPlace E) (f : ((i : ι) → Matrix n' n (ResField (w i))) → ℂ)
-    (x : n' × n → 𝔸f E) : ℂ :=
-  if ∀ (i : ι) (p : n' × n), x p (w i) ∈ LocInt (w i) then
-    f fun i ↦ (vecToMatrix x : Matrix n' n (𝔸f E)).map (residueOrZero ∘ evalAt (w i))
-  else 0
 
 /-- For an embedding u of index sets, the homomorphism GL_r(R) → GL_n(R), g ↦ diag(g, 1), with g
 acting on the indices in the image of u. -/
@@ -298,8 +377,13 @@ lemma orbit_col_inclMatrix (k : Type*) [Field k] (u : r ↪ n) :
     rw [← mulVec_injective_iff, ← coe_mulVecLin, mulVecLin_mul]
     exact (mulVec_injective_iff_isUnit.2 g.isUnit).comp (inclMatrix_mulVecLin_injective u k)
   · intro hs
-    obtain ⟨g, hg⟩ := exists_GL_mul_inclMatrix u (b := (of s)ᵀ) (mulVec_injective_iff.2 hs)
-    exact ⟨g, congrArg col hg⟩
+    obtain ⟨order⟩ := Fintype.truncEquivFin n
+    obtain ⟨_, positions, h_pos⟩ := exists_columnCompletionPositions u
+    have h : Function.Injective ((of s)ᵀ : Matrix n r k).mulVecLin := mulVec_injective_iff.2 hs
+    obtain ⟨i, hi⟩ := columnCompletionCandidate_exists order.symm positions h
+    exact ⟨hi.unit, congrArg col (by
+      rw [hi.unit_spec]
+      exact columnCompletionCandidate_spec u order.symm positions _ (finFunctionFinEquiv.symm i) h_pos)⟩
 
 variable {k : Type*} [Field k] [Finite k]
 
@@ -402,7 +486,9 @@ theorem New.DiscreteSeries.isProperMap_inl : IsProperMap (U.inl ε ε') := by
   have h_val (g : U (signMatrix ε)) : (U.inl ε ε' g).val.val = fromBlocks g.val.val 0 0 1 := by
     simp
   have h_cont : Continuous (U.inl ε ε') := by
-    simp only [continuous_U_iff_matrix, h_val]
+    refine (isClosedEmbedding_U (J := signMatrix (Sum.elim ε ε'))).continuous_iff.2 ?_
+    change Continuous fun g : U (signMatrix ε) ↦ (U.inl ε ε' g).val.val
+    simp only [h_val]
     fun_prop
   exact isProperMap_of_comp_of_t2 h_cont (g := fun g ↦ g.val.val.submatrix .inl .inl)
     (by fun_prop) isClosedEmbedding_U.isProperMap

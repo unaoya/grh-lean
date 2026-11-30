@@ -1,7 +1,10 @@
 module
 
-public import Lib.General.Algebra.AbsIntegrallyClosed
-public import Lib.General.Algebra.FunctorConstructions
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
+public import Lib.General.Geometry.AlgebraPoints
+public import Lib.General.Algebra.PreValuationTestRings
+public import Lib.General.Algebra.AbelianFunctorOperations
+public import Lib.General.Algebra.RepresentablePointFunctors
 public import Lib.General.Geometry.SchemesOver
 
 /-!
@@ -87,10 +90,6 @@ def cech (m : ℕ) : D ⥤ Type 1 where
 def cech.proj (m : ℕ) (j : Fin (m + 1)) : cech p m ⟶ E where
   app _ := ↾fun e ↦ e.1 j
 
-/-- The inclusion of X_i into the disjoint union of the family of functors X. -/
-def sigma.ι (i : J) : X i ⟶ sigma X where
-  app _ := ↾fun x ↦ ⟨i, x⟩
-
 variable {Y E W : C ⥤ Type 1} (ι : C ⥤ CommRingCat.{0}) (R : Type*) [Ring R]
   (N F G : AbFunctor C) (n : ℕ) (U : Subfunctor Y) (φ : C' ⥤ C) (u : W ⟶ Y) (p : E ⟶ Y)
 
@@ -105,18 +104,6 @@ abbrev H : Type 2 := Abelian.Ext N F n
 /-- A functor from C to small abelian groups, regarded as taking values in abelian groups of the
 next universe. -/
 def liftCoeff (F : C ⥤ Ab.{0}) : AbFunctor C := F ⋙ AddCommGrpCat.uliftFunctor
-
-/-- The contravariant functor sending an object A of C to the set-valued functor h_A = Hom(A,−),
-lifted to the next universe. -/
-def reprFunctor : Cᵒᵖ ⥤ C ⥤ Type 1 := uliftCoyoneda.{1} (C := C)
-
-/-- The functor h_A = Hom(A,−) represented by the object A. -/
-abbrev reprBy (A : C) : C ⥤ Type 1 := reprFunctor ⟨A⟩
-
-/-- For a morphism f: A → B of C, the map of representable functors h_B → h_A given by
-precomposition with f. -/
-abbrev reprMap {A B : C} (f : A ⟶ B) :
-    reprFunctor.obj (Opposite.op B) ⟶ reprFunctor.obj (Opposite.op A) := reprFunctor.map f.op
 
 /-- For α: N' → N, the homomorphism Ext^n(N,F) → Ext^n(N',F) given by precomposition with α. -/
 def H.map {N N' : AbFunctor C} (F : AbFunctor C) (α : N' ⟶ N) (n : ℕ) : H N F n →+ H N' F n :=
@@ -144,14 +131,6 @@ instance [CoeffAction R F] (n : ℕ) : Module R (H N F n) :=
 /-- α: N' → N is an equivalence for F: the pull-back Ext^n(N,F) → Ext^n(N',F) is bijective for
 every n. -/
 def IsCohomEquiv {N N' : AbFunctor C} (α : N' ⟶ N) : Prop := ∀ n : ℕ, Bijective (H.map F α n)
-
-/-- A comparison from F on C to F' on C': a functor φ: C' → C (the field `functor`) with a natural
-transformation (the field `coeffHom`) β: F∘φ → F'. -/
-structure Comparison (F' : AbFunctor C') where of ::
-  /-- The functor `C' ⥤ C` between the categories of tests. -/
-  functor : C' ⥤ C
-  /-- The map from the restriction of `F` along `functor` to `F'`. -/
-  coeffHom : functor ⋙ F ⟶ F'
 
 /-- The comparison from F to itself given by the identity functor of C and the identity of F. -/
 abbrev Comparison.id : Comparison F F := of (𝟭 C) (𝟙 F)
@@ -188,15 +167,6 @@ def fibreProd.fst : fibreProd u p ⟶ W where
 /-- The second projection from the fibre product of W and E over Y to E. -/
 def fibreProd.snd : fibreProd u p ⟶ E where
   app _ := ↾fun x ↦ x.1.2
-
-/-- The map h_A → Y corresponding to a point y of Y(A) by the Yoneda lemma. -/
-def pointMap {A : C} (y : Y A) : reprBy A ⟶ Y := uliftCoyonedaEquiv.symm y
-
-/-- For maps f_i: X_i → Y of set-valued functors, the map from the disjoint union of the X_i to
-Y that is f_i on X_i. -/
-def sigma.desc {ι : Type 1} {X : ι → C ⥤ Type 1} (f : ∀ i : ι, X i ⟶ Y) : sigma X ⟶ Y where
-  app A := ↾fun x ↦ (f x.1).app A x.2
-  naturality := by aesop (add simp sigma)
 
 /-- The subfunctor U of Y is dense for F: for every point h_A → Y, the inclusion of the preimage
 of U in h_A is an equivalence for F. -/
@@ -247,10 +217,6 @@ lemma IsZariskiLocallyTop.whisker {ι : C ⥤ CommRingCat} {U : Subfunctor Y}
 
 variable {R φ} {ι : Type} (F : ι → AbFunctor C) {I V V' : Type*} [Fintype I]
 
-/-- For u: Y' → Y∘φ, the induced map of free abelian group functors Z[Y'] → Z[Y]∘φ. -/
-abbrev freeAbMap {Y : C ⥤ Type 1} {Y' : C' ⥤ Type 1} (u : Y' ⟶ φ ⋙ Y) : freeAb Y' ⟶ φ ⋙ freeAb Y :=
-  freeAb.map u
-
 /-- The integers `m i` add up to zero on every fibre of `v`, that is, `∑ m i • [v i] = 0` in the
 free abelian group on `V`. -/
 def Cancels (m : I → ℤ) (v : I → V) : Prop := ∑ i : I, m i • FreeAbelianGroup.of (v i) = 0
@@ -269,25 +235,10 @@ lemma Cancels.mono {m : I → ℤ} {v : I → V} {v' : I → V'} (h : Cancels m 
         simp [_root_.map_sum, _root_.map_zsmul, lift_apply_of, hg]
     _ = 0 := by rw [h, map_zero]
 
-/-- For a family `F : ι → AbFunctor C` of abelian-group-valued functors on C (here `ι` is an index
-type), the functor sending A to the product of the groups F_i(A). -/
-def piAbFunctor : AbFunctor C :=
-  CategoryTheory.Functor.mk _ fun f ↦ ofHom (AddMonoidHom.piMap fun i ↦ ((F i).map f).hom)
-
 /-- The projection from the product of the family `F : ι → AbFunctor C` of functors to its i-th
 factor F_i. -/
 def piAbFunctor.π (i : ι) : piAbFunctor F ⟶ F i where
   app _ := ofHom (Pi.evalAddMonoidHom _ i)
-
-/-- A natural transformation with values in a concrete category whose forgetful functor reflects
-isomorphisms is an isomorphism if it is bijective at every object. -/
-abbrev isoOfAppBijective {C : Type*} [Category C] {P : D → D → Type _} {T : D → Type _}
-    [∀ X Y, FunLike (P X Y) (T X) (T Y)] {F G : C ⥤ D} [ConcreteCategory D P]
-    [(forget D).ReflectsIsomorphisms] (γ : F ⟶ G) (h : AllBijective fun A : C ↦ γ A) :
-    F ≅ G :=
-  haveI h_iso : IsIso γ := by
-    simpa [γ.isIso_iff_isIso_app, ConcreteCategory.isIso_iff_bijective] using h
-  asIso γ
 
 end New.Variety
 
@@ -310,15 +261,6 @@ variable (A : Type*) [CommRing A] (Λ : Ab.{0})
 
 /-! ### Test rings -/
 
-/-- A is a test ring: reduced, absolutely integrally closed, and any a, b admit an idempotent e
-with a ∣ eb and b ∣ (1 − e)a. -/
-structure IsTest extends IsAbsIntegrallyClosed A where
-  /-- Any two elements of `A` are comparable for divisibility after a partition by an idempotent
-  (`New.Variety.IsComparableRing` for the identity map of `A`). -/
-  isComparableRing : IsComparableRing (· : A → A)
-  /-- The ring `A` has no nonzero nilpotent elements. -/
-  isReduced : IsReduced A
-
 /-- The category of test rings (`New.Variety.IsTest`), as a full subcategory of commutative
 rings. -/
 abbrev TestRing : Type 1 := FullSubcategory (C := CommRingCat.{0}) (IsTest ·)
@@ -328,10 +270,6 @@ rings. -/
 abbrev testIncl : TestRing ⥤ CommRingCat := ObjectProperty.ι _
 
 /-! ### Spaces and their cohomology -/
-
-/-- The category of covariant functors from (small) commutative rings to sets of the next
-universe. -/
-abbrev PointFunctor : Type 2 := CommRingCat.{0} ⥤ Type 1
 
 variable {X Y : PointFunctor} (u : X ⟶ Y) {R : CommRingCat} (s : X ⟶ reprBy R) (I : Set R)
   {B : CommRingCat} (φ : R ⟶ B)
@@ -368,31 +306,6 @@ coefficient functor of locally constant functions Spec A → Λ. -/
 abbrev HasCohomDenseImage : Prop := IsCohomDense (locConstCoeff Λ) (range (mapOnTests u))
 
 /-! ### Spaces over a ring -/
-
-/-- For a morphism s: X → Spec R, the map from the functor of points of X to h_R sending a
-point x ∈ X(A) to the ring map R → A whose spectrum is s∘x. -/
-def pointsToBase {X : Scheme} {R : CommRingCat} (s : X ⟶ Spec R) :
-    Scheme.Spec.rightOp ⋙ uliftYoneda.obj X ⟶ reprBy R where
-  -- a point `x : Spec B ⟶ X` goes to the ring map `R ⟶ B` whose spectrum is `x ≫ s`
-  app B := ↾fun x ↦ ULift.up (Spec.preimage (x.1 ≫ s))
-  naturality := by
-    -- the goal is the naturality of `Spec.preimage` under precomposition, after unfolding `h_R`
-    delta reprBy reprFunctor
-    aesop
-
-/-- For s: X → h_R and a point x ∈ X(B), the ring homomorphism R → B that is the image of x
-under s. -/
-def baseRingMap (x : X B) : R ⟶ B := (s B x).down
-
-/-- The map of `h_R` along `f : B ⟶ B'` sends a ring map `R ⟶ B` to its composite with `f`. -/
-private lemma reprBy_map_down {B' : CommRingCat} (f : B ⟶ B') (y : (reprBy R).obj B) :
-    ((reprBy R).map f y).down = y.down ≫ f :=
-  rfl
-
-@[simp]
-lemma baseRingMap_map {B' : CommRingCat} (f : B ⟶ B') (x : X.obj B) :
-    baseRingMap s (X.map (X := B) (Y := B') f x) = baseRingMap s x ≫ f := by
-  simp [baseRingMap, NatTrans.naturality_apply, reprBy_map_down]
 
 /-- For s: X → h_R and a subset I of R, the subfunctor of points x ∈ X(B) whose structure map
 R → B sends I to 0. -/
@@ -434,13 +347,6 @@ universe u
 variable {A : Type u}
   {B : Type*} [CommRing A] [CommRing B]
   {M : Submonoid A} {f : A →+* B} (K : Type*) [Field K] [IsAlgClosed K]
-
-/-- An algebraically closed field is an absolutely integrally closed local domain. -/
-instance : IsAbsIntegrallyClosedLocal K := {}
-
-/-- A valuation subring of an algebraically closed field is an absolutely integrally closed local
-domain. -/
-instance (V : ValuationSubring K) : IsAbsIntegrallyClosedLocal V := {of_isIntegrallyClosedIn K with}
 
 /-- The group of locally constant functions `Spec A → Λ` is generated by the functions equal to
 a constant `a` on the basic open set `D(e)` of an idempotent `e` and to `0` elsewhere: a subgroup
@@ -487,19 +393,6 @@ lemma exists_map_dvd_of_mem_map [PreValuationRing A] {J : Ideal A} {x : B}
   | smul a x _ ih =>
     obtain ⟨i, hi, h_dvd_x⟩ := ih
     exact ⟨i, hi, h_dvd_x.mul_left a⟩
-
-/-- An absolutely integrally closed domain `A` in which of any two elements one divides the other
-(`PreValuationRing A`) is a test ring: the idempotent `e` can be taken to be `1` or `0`. -/
-lemma isTest_of_preValuationRing [IsDomain A] [PreValuationRing A] [IsAbsIntegrallyClosed A] :
-    IsTest A where
-  toIsAbsIntegrallyClosed := inferInstance
-  isComparableRing := by
-    -- take `e = 1` if `a ∣ b` and `e = 0` if `b ∣ a`
-    intro a b
-    obtain h_dvd | h_dvd := dvd_total a b
-    · exact ⟨1, .one, by simpa using h_dvd, by simp⟩
-    · exact ⟨0, .zero, by simp, by simpa using h_dvd⟩
-  isReduced := inferInstance
 
 /-! ### Products, localisations and quotients of test rings -/
 
@@ -611,10 +504,6 @@ lemma IsTest.exists_valuationSubring_atPrime (h : IsTest A) (p : Ideal A) [p.IsP
   exact ⟨h_aic_local, inferInstance, FractionRing L, inferInstance, h_test_frac.isAlgClosed, O,
     h_alg, h_loc⟩
 
-/-- The residue field of an absolutely integrally closed local domain is algebraically closed. -/
-instance [IsAbsIntegrallyClosedLocal A] : IsAlgClosed (ResidueField A) :=
-  isAlgClosed (.of_surjective residue_surjective)
-
 end TestRings
 
 /-!
@@ -641,10 +530,6 @@ variable {D : Type _}
 
 /-! ### Induction on classes and exact functors -/
 
-/-- The functor is exact: it is additive and preserves finite limits and finite colimits. -/
-class abbrev IsExactFunctor :=
-  Additive Ξ, PreservesFiniteLimits Ξ, PreservesFiniteColimits Ξ
-
 /-- A ring `R` acting on `F` acts on `Ext^n(N,F)` by push-forward along the endomorphism of `F`
 by which `r` acts. -/
 lemma H.smul_eq_push [CoeffAction R F] (r : R) (x : H N F n) : r • x = push N
@@ -653,11 +538,6 @@ lemma H.smul_eq_push [CoeffAction R F] (r : R) (x : H N F n) : r • x = push N
 variable (R)
   {Φ Ψ : (C ⥤ Ab) ⥤ AbFunctor C'} [IsExactFunctor (D := C) (C' := C') Φ] [IsExactFunctor Ψ]
   {Θ : (C' ⥤ Ab) ⥤ AbFunctor C''} [IsExactFunctor (D := C') (C' := C'') Θ] (η : Φ ⟶ Ψ) (x : H N F n)
-
-/-- Functors from `C` to abelian groups form a Grothendieck abelian category. -/
-instance : IsGrothendieckAbelian.{1} (AbFunctor C) :=
-  { ab5OfSize := { ofShape := fun _ ↦ inferInstance }
-    hasSeparator := .of_equivalence (opOpEquivalence C).congrLeft }
 
 /-- Induction on Ext classes out of `N`: a property `P` holds for every class `x` in `Ext^n(N,F)` if
 it holds for the classes `mk₀ f` of morphisms `f : N ⟶ F` (`h₀`) and, for each short exact
@@ -851,36 +731,6 @@ instance : CoeffAction k (moduleCoeff F) where
     .comp ⟨((whiskeringRight ..) (forget₂ .. ⋙ AddCommGrpCat.uliftFunctor)).mapEnd F, rfl, by tauto⟩
       (algebraMap ..)
 
-/-! ### Commutative algebras and functors of points -/
-
-/-- A ring map of k-algebras that respects the structure maps, as a morphism of k-algebras. -/
-abbrev CommAlg.homOfRingHom {A T : CommAlg k} (f : A →+* T)
-    (e : ∀ (r : k), f.toFun ((algebraMap k A) r) = (algebraMap k T) r) : A ⟶ T :=
-  (ConcreteCategory.ofHom ⟨f, e⟩ : A ⟶ T)
-
-variable (k) (k' : Type) [CommRing k'] [Algebra k k'] (R : CommRingCat.{0}) [Algebra R k]
-
-/-- Restriction of scalars along k → k': the functor regarding a commutative k'-algebra as a
-k-algebra. -/
-def restrictAlg : CommAlg k' ⥤ CommAlg k :=
-  CategoryTheory.Functor.mk
-    (id (@CommAlgCat.of k _ · _ {Algebra.restrictScalars .. with smul := (algebraMap k k' · • ·)}))
-    (@id _ fun f ↦ CommAlg.homOfRingHom f.hom'.toRingHom fun _ ↦ f.hom'.commutes' _)
-
-/-- For an R-algebra k, the contravariant functor from commutative k-algebras to schemes over
-Spec R sending A to Spec A, with structure map given by R → k → A. -/
-def specAlg : CommAlg k ⥤ (Over (Spec R))ᵒᵖ :=
-  { restrictAlg R k ⋙ (algSpec R).rightOp with
-    obj A := ⟨Over.mk (Spec.map (ofHom ((algebraMap k A).comp (algebraMap R k))))⟩ }
-
-/-- For an R-algebra k, the functor sending a scheme X over Spec R to its functor of points
-A ↦ X(A) on commutative k-algebras A. -/
-def algPoints : Over (Spec R) ⥤ CommAlg k ⥤ Type 1 := uliftYoneda.{1} ⋙ restrictAlong (specAlg k R)
-
-/-- For an R-algebra k and a scheme X over Spec R, the functor sending a commutative k-algebra A
-to the set X(A) of morphisms Spec A → X over Spec R. -/
-abbrev algPointsOf : Over (Spec R) → CommAlg k ⥤ Type 1 := (algPoints k R).obj
-
 end New.Variety
 
 end AlgebraPoints
@@ -946,15 +796,6 @@ lemma fst_surjective_and_kerIdeal_sq_eq_bot :
 /-- The k-algebra homomorphism k ⊕ M → k from the trivial square-zero extension, sending (a, m)
 to a. -/
 def SqZeroExt.fst : of k (TrivSqZeroExt k M) ⟶ of k k := ofHom (fstHom k k M)
-
-/-- The points X(A) of a scheme X over Spec R with values in the k-algebra A, that is, the
-morphisms Spec A → X over Spec R. -/
-abbrev PointsIn (X : Over (Spec R)) (A : CommAlg k) : Type 1 := algPointsOf k R X A
-
-/-- For a k-algebra homomorphism φ: A → B and a point y in W(A), the point in W(B) obtained by
-composing y with Spec φ. -/
-noncomputable abbrev PointsIn.map (φ : A ⟶ B) : PointsIn W A → PointsIn W B :=
-  (algPointsOf k R W).map φ
 
 /-- `P` is a tangent polynomial of the maps `c, u : W ⟶ Z` at the point `y ∈ W(k)`, the algebraic
 form of `P t = P 0 * det (1 - t (dc)⁻¹ du)`; here `W` and `Z` are functors of points on
@@ -1164,5 +1005,19 @@ lemma relFreeAb.hom_ext {f g : relFreeAb U ⟶ F}
 end New.Variety
 
 end Representable
+
+namespace New.Variety
+
+open CategoryTheory CoeffAction
+
+variable {C : Type 1} [Category C] {S : Type} [CommRing S]
+  {Φ : C ⥤ ModuleCat S} {G : AbFunctor C}
+
+/-- The sequence `0 → Φ → Φ → G → 0` formed by multiplication by `a` and by `q` is short exact. -/
+abbrev ModShortExact (a : S) (q : moduleCoeff Φ ⟶ G) : Prop :=
+  ∃ zero_comp : End.asHom (act a) ≫ q = 0,
+    (ShortComplex.mk (End.asHom (act a)) q zero_comp).ShortExact
+
+end New.Variety
 
 end

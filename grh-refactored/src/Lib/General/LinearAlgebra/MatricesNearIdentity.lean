@@ -2,7 +2,6 @@ module
 
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Topology
-public import Lib.DiscreteSeries.FlenstedJensen.Defs
 
 /-!
 # Matrices near the identity: Jacobi's formula and norm estimates

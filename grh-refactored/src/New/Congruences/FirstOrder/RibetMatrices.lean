@@ -806,11 +806,14 @@ lemma exists_unit_rows_mem_tiedRows [DVR O] [DecidableEq G] {t : ℕ} {ξ : Fin 
     exact exists_unit_row (polyChar J (ξ e)) N (coordRows J (W ⊕ s₀ ⊕ s)) (ribetGenerators δ s₀ s) z
       hp (smul_mem_tiedRows u) (coordRows_gen_sub_single_mem_tiedRows u hz) (fun _ ↦ rfl) F
       (fun _ _ ↦ rfl) (h_detect e Z hZ) i
-  have h_all (i : s₀) : ∃ w ∈ N, ∀ (e : Fin t) (j : s₀),
-      polyChar J (ξ e) (w (inr (inl j))) = if j = i then 1 else 0 :=
-    exists_common_unit_row (fun e ↦ polyChar J (ξ e)) N (fun j : s₀ ↦ inr (inl j)) h_one i
-  choose ν hν hν_eq using h_all
-  exact ⟨ν, hν, fun e i j ↦ hν_eq i e j⟩
+  choose rows h_rows h_eval using h_one
+  let order := List.ofFn (id : Fin t → Fin t)
+  let ν := commonUnitRow (fun j : s₀ ↦ inr (inl j)) order rows
+  have h_row (i : s₀) :=
+    commonUnitRow_spec (fun e ↦ polyChar J (ξ e)) N (fun j : s₀ ↦ inr (inl j)) order
+      rows h_rows h_eval i
+  exact ⟨ν, fun i ↦ (h_row i).1, fun e i ↦
+    (h_row i).2 e ((List.mem_ofFn' (id : Fin t → Fin t) e).2 ⟨e, rfl⟩)⟩
 
 /-- Let the rows `ν i ∈ N` be the unit vectors on the `S₀`-coordinates under the character `χ`
 (`polyChar`). Read `N` on `χ` (`evalRowAtChar`) and eliminate the `S₀`-coordinates by the `ν i`. An

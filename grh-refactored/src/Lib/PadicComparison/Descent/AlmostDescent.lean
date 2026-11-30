@@ -1,7 +1,7 @@
 module
 
 public import Lib.Cohomology.Etale.RelativeChains
-public import Lib.General.Algebra.PerfectAlgebras
+public import Lib.PadicComparison.Descent.PerfectAlgebras
 
 /-!
 # Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points

@@ -182,30 +182,53 @@ lemma _root_.New.natCast_notMem_of_coprime {F : Type} [Field F] [NumberField F] 
   refine (Ideal.ne_top_iff_one _).1 v.isPrime.ne_top ?_
   simpa [h_one] using add_mem (v.1.mul_mem_left c hq) (v.1.mul_mem_left d hp)
 
-/-- Let `p ≠ 0` be prime to `m` and lie in no prime of `S`, and let the primes dividing `p` be
-unramified in the field of `U`. There is a multiple `q ≠ 0` of `m`, prime to `p`, that lies in all
-primes of `S` and in all primes ramified in the field of `U`, and such that the primes dividing `q`
-generate the class group of every number field between `K` and the field of `U`. -/
-lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω/K))
+/-- Form the level from all positive integers up to the supplied bound that are prime to `p`.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+def coprimeLevelProduct (p k : ℕ) : ℕ :=
+  ∏ n ∈ Finset.Icc 1 k with n.Coprime p, n
+
+/-- Every admissible positive integer up to the bound divides the level.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+lemma dvd_coprimeLevelProduct {p k n : ℕ} (hn : n ≠ 0) (hnp : n.Coprime p) (hk : n ≤ k) :
+    n ∣ coprimeLevelProduct p k :=
+  Finset.dvd_prod_of_mem _ (Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨hn.pos, hk⟩, hnp⟩)
+
+/-- The bounded product is positive and prime to the excluded prime.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+lemma coprimeLevelProduct_spec (p k : ℕ) :
+    coprimeLevelProduct p k ≠ 0 ∧ (coprimeLevelProduct p k).Coprime p := by
+  refine ⟨?_, Nat.Coprime.prod_left fun n hn ↦ (Finset.mem_filter.1 hn).2⟩
+  grind [coprimeLevelProduct, Finset.prod_ne_zero_iff]
+
+/-- A level containing the required primes, outside which the extension is unramified and
+whose prime divisors generate the class groups of the intermediate fields.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+def IsCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K)) (S : Finset (FinPlace K))
+    (m p q : ℕ) : Prop :=
+  q ≠ 0 ∧ m ∣ q ∧ q.Coprime p ∧ (∀ v ∈ S, ↑q ∈ v.1) ∧
+    (∀ {v : FinPlace K} {B : ClosurePlace}, ↑q ∉ v.1 → IsPlaceOver B v →
+      inertiaGroup Gal(Ω/K) B ≤ U) ∧
+    ∀ (F : IntermediateField K Ω) [NumberField F], F ≤ fixedFieldOf U.1.1 →
+      (principalIdele (K := F)).range ⊔ idelesUnitOff {w : FinPlace F | ↑q ∈ w.1} = ⊤
+
+/-- A sufficiently large bounded product is an admissible level.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+lemma exists_isCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
     (S : Finset (FinPlace K)) (m : ℕ)
     [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
     (hU : ∀ v : FinPlace K, ↑p ∈ v.1 → ∀ B : ClosurePlace, IsPlaceOver B v →
       inertiaGroup Gal(Ω/K) B ≤ U) :
-    ∃ q : ℕ, NeZero q ∧ m ∣ q ∧ q.Coprime p ∧ (∀ v ∈ S, ↑q ∈ v.1) ∧
-      (∀ {v : FinPlace K} {B : ClosurePlace}, ↑q ∉ v.1 → IsPlaceOver B v →
-        inertiaGroup Gal(Ω/K) B ≤ U) ∧
-      ∀ (F : IntermediateField K Ω) [NumberField F], F ≤ fixedFieldOf U.1.1 →
-        (principalIdele (K := F)).range ⊔ idelesUnitOff {w : FinPlace F | ↑q ∈ w.1} = ⊤ := by
+    ∃ k : ℕ, IsCoprimeSelmerLevel U S m p (coprimeLevelProduct p k) := by
   -- Take the product `Q k` of the integers in `[1, k]` that are prime to `p`, with `k` large: it
   -- lies in any finite set of primes, of any number field, that do not divide `p`.
-  let Q (k : ℕ) : ℕ := ∏ n ∈ Finset.Icc 1 k with n.Coprime p, n
+  let Q := coprimeLevelProduct p
   have dvd_large {n : ℕ} (hn : n ≠ 0) (hnp : n.Coprime p) : ∀ᶠ k : ℕ in atTop, n ∣ Q k :=
-    (eventually_ge_atTop n).mono fun k hk ↦
-      Finset.dvd_prod_of_mem _ (Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨hn.pos, hk⟩, hnp⟩)
+    (eventually_ge_atTop n).mono fun _ hk ↦ dvd_coprimeLevelProduct hn hnp hk
   have mem_large {F : Type} [Field F] [NumberField F] {T : Set (FinPlace F)} (hT : T.Finite)
       (hTp : ∀ v ∈ T, ↑p ∉ v.1) : ∀ᶠ k : ℕ in atTop, ∀ v ∈ T, ↑(Q k) ∈ v.1 := by
     refine hT.eventually_all.2 fun v hv ↦ ?_
-    obtain ⟨r, -, -, hr_mem, hr, -⟩ := v.1.exists_prime_and_absNorm_eq_pow
+    let r := residuePrimeOfPlace v
+    obtain ⟨hr, hr_mem⟩ := residuePrimeOfPlace_spec v
     have hrp : r.Coprime p :=
       hr.coprime_iff_not_dvd.2 fun h ↦ hTp v hv (v.1.mem_of_dvd h.natCast hr_mem)
     exact (dvd_large hr.ne_zero hrp).mono fun k hk ↦ v.1.mem_of_dvd hk.natCast hr_mem
@@ -228,27 +251,72 @@ lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω
   have h_bad_p : ∀ v ∈ bad, ↑p ∉ v.1 := fun v hv hp ↦ hv (hU v hp)
   obtain ⟨k, hQ_S, hQ_m, h_ram, h_class⟩ := ((mem_large S.finite_toSet hS).and
     ((dvd_large (NeZero.ne m) hm).and ((mem_large h_bad h_bad_p).and class_large))).exists
-  have hQ_ne : Q k ≠ 0 := by grind [Finset.prod_ne_zero_iff]
-  have hQ_coprime : (Q k).Coprime p :=
-    Nat.Coprime.prod_left fun n hn ↦ (Finset.mem_filter.1 hn).2
-  refine ⟨Q k, ⟨hQ_ne⟩, hQ_m, hQ_coprime, hQ_S, ?_, ?_⟩
+  obtain ⟨hQ_ne, hQ_coprime⟩ := coprimeLevelProduct_spec p k
+  refine ⟨k, hQ_ne, hQ_m, hQ_coprime, hQ_S, ?_, ?_⟩
   · intro v B hv hB
     have h_good : v ∉ bad := fun h ↦ hv (h_ram v h)
     exact not_not.mp h_good B hB
   · exact fun F hF h_le ↦ h_class F ⟨IntermediateField.restrict h_le, F.lift_restrict h_le⟩ hF
 
-/-- There is an open normal subgroup `O` such that the action of `g` on the `m`-th roots of the
-`q`-units of the fixed field of `U` (the `y` with `m • y ∈ fixedSUnits q U`) depends only on the
-coset of `g` modulo `O`. -/
-lemma exists_fix_roots_of_units {m : ℕ} [NeZero m] (U : OpenNormalSubgroup Gal(Ω/K)) (q : ℕ)
-    [NeZero q] :
-    ∃ O : OpenNormalSubgroup Gal(Ω/K), ∀ g h : Gal(Ω/K),
-      (g : Gal(Ω/K) ⧸ O.toOpenSubgroup.toSubgroup) = h →
-      ∀ y : DiscreteUnits Ω, m • y ∈ fixedSUnits q U → unitsRep h y = unitsRep g y := by
-  -- The roots form a finitely generated group: multiplication by `m` maps it into the finitely
-  -- generated group of units, with kernel the `m`-th roots of unity.
+open Classical in
+/-- The level given by the first bound for which the bounded product is admissible.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+noncomputable def coprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
+    (S : Finset (FinPlace K)) (m : ℕ)
+    [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
+    (hU : ∀ v : FinPlace K, ↑p ∈ v.1 → ∀ B : ClosurePlace, IsPlaceOver B v →
+      inertiaGroup Gal(Ω/K) B ≤ U) : ℕ :=
+  coprimeLevelProduct p (Nat.find (exists_isCoprimeSelmerLevel U S m hm hS hU))
+
+/-- The chosen level satisfies the ramification and class-group constraints.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+lemma coprimeSelmerLevel_spec (U : OpenNormalSubgroup Gal(Ω/K))
+    (S : Finset (FinPlace K)) (m : ℕ)
+    [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
+    (hU : ∀ v : FinPlace K, ↑p ∈ v.1 → ∀ B : ClosurePlace, IsPlaceOver B v →
+      inertiaGroup Gal(Ω/K) B ≤ U) :
+    IsCoprimeSelmerLevel U S m p (coprimeSelmerLevel U S m hm hS hU) := by
+  classical
+  exact Nat.find_spec (exists_isCoprimeSelmerLevel U S m hm hS hU)
+
+/-- Let `p ≠ 0` be prime to `m` and lie in no prime of `S`, and let the primes dividing `p` be
+unramified in the field of `U`. There is a multiple `q ≠ 0` of `m`, prime to `p`, that lies in all
+primes of `S` and in all primes ramified in the field of `U`, and such that the primes dividing `q`
+generate the class group of every number field between `K` and the field of `U`.
+Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω/K))
+    (S : Finset (FinPlace K)) (m : ℕ)
+    [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
+    (hU : ∀ v : FinPlace K, ↑p ∈ v.1 → ∀ B : ClosurePlace, IsPlaceOver B v →
+      inertiaGroup Gal(Ω/K) B ≤ U) :
+    ∃ q : ℕ, NeZero q ∧ m ∣ q ∧ q.Coprime p ∧ (∀ v ∈ S, ↑q ∈ v.1) ∧
+      (∀ {v : FinPlace K} {B : ClosurePlace}, ↑q ∉ v.1 → IsPlaceOver B v →
+        inertiaGroup Gal(Ω/K) B ≤ U) ∧
+      ∀ (F : IntermediateField K Ω) [NumberField F], F ≤ fixedFieldOf U.1.1 →
+        (principalIdele (K := F)).range ⊔ idelesUnitOff {w : FinPlace F | ↑q ∈ w.1} = ⊤ := by
+  obtain ⟨hq, h_dvd, h_coprime, hS', h_unr, h_class⟩ :=
+    coprimeSelmerLevel_spec U S m hm hS hU
+  exact ⟨coprimeSelmerLevel U S m hm hS hU, ⟨hq⟩, h_dvd, h_coprime, hS', h_unr, h_class⟩
+
+/-- The module of elements whose `m`-fold multiple is a fixed `q`-unit.
+Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+noncomputable def fixedUnitRoots (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ) :
+    Submodule ℤ (DiscreteUnits Ω) :=
+  (fixedSUnits q U).comap (m • LinearMap.id)
+
+/-- The subgroup of elements that fix every root of a fixed unit, expressed by the action map.
+Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+noncomputable def unitRootStabilizer (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ) : Subgroup Gal(Ω/K) :=
+  rightTranslationStabilizer
+    (fun p : Gal(Ω/K) × fixedUnitRoots U q m ↦ unitsRep p.1 p.2.val)
+
+/-- The normal core of the stabilizer is open, as the unit roots are finitely generated.
+Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+lemma isOpen_normalCore_unitRootStabilizer {m : ℕ} [NeZero m]
+    (U : OpenNormalSubgroup Gal(Ω/K)) (q : ℕ) [NeZero q] :
+    IsOpen (↑(unitRootStabilizer U q m).normalCore : Set Gal(Ω/K)) := by
   let mul : DiscreteUnits Ω →ₗ[ℤ] DiscreteUnits Ω := m • .id
-  let roots : Submodule ℤ (DiscreteUnits Ω) := (fixedSUnits q U).comap mul
+  let roots := fixedUnitRoots U q m
   have h_ker : (roots ⊓ LinearMap.ker mul).FG :=
     .of_le (fg_range (rootPowHom Ω m).val.toIntLinearMap) fun y hy ↦
       ((rootPowHom Ω m).prop.2 y).mpr hy.2
@@ -261,18 +329,49 @@ lemma exists_fix_roots_of_units {m : ℕ} [NeZero m] (U : OpenNormalSubgroup Gal
     (unitsModule Gal(Ω/K)).continuous.comp (continuous_id.prodMap continuous_subtype_val)
   let O := openNormalTranslationStabilizer h_cont
   have hO := openNormalTranslationStabilizer_spec h_cont
-  refine ⟨O, fun g h hgh y hy ↦ LinearMap.eqOn_span (fun x hx ↦ ?_) (ht.ge hy)⟩
-  have h_fix : unitsRep (g⁻¹ * h) x = x := by
-    simpa using hO (g⁻¹ * h) (QuotientGroup.eq.mp hgh : g⁻¹ * h ∈ O) ⟨x, hx⟩
-  -- Apply `g` to `(g⁻¹ h) x = x`.
+  refine Subgroup.isOpen_mono (H₁ := O.toSubgroup)
+    (Subgroup.normal_le_normalCore.mpr ?_) O.isOpen'
+  intro u hu g y
+  have h_fix : unitsRep u y.val = y.val := by
+    refine LinearMap.eqOn_span
+      (f := unitsRep u) (g := (LinearMap.id : DiscreteUnits Ω →ₗ[ℤ] DiscreteUnits Ω))
+      (fun x hx ↦ ?_) (ht.ge y.property)
+    simpa using hO u hu ⟨x, hx⟩
   simpa using congrArg (unitsRep g) h_fix
+
+/-- The open normal subgroup fixing all roots of fixed units.
+Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+noncomputable def unitRootOpenNormalSubgroup (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ)
+    [NeZero q] [NeZero m] : OpenNormalSubgroup Gal(Ω/K) where
+  toSubgroup := (unitRootStabilizer U q m).normalCore
+  isOpen' := isOpen_normalCore_unitRootStabilizer U q
+
+/-- The action on the roots of fixed units depends only on the class in this quotient.
+Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+lemma unitRootOpenNormalSubgroup_spec (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ)
+    [NeZero q] [NeZero m] :
+    ∀ g h : Gal(Ω/K), (g : Gal(Ω/K) ⧸ (unitRootOpenNormalSubgroup U q m).toSubgroup) = h →
+      ∀ y : DiscreteUnits Ω, m • y ∈ fixedSUnits q U → unitsRep h y = unitsRep g y := by
+  intro g h hgh y hy
+  have h_mem : g⁻¹ * h ∈ (unitRootStabilizer U q m).normalCore := QuotientGroup.eq.mp hgh
+  have h_eq := (unitRootStabilizer U q m).normalCore_le h_mem
+  change ∀ b (y : fixedUnitRoots U q m),
+    unitsRep (b * (g⁻¹ * h)) y.val = unitsRep b y.val at h_eq
+  simpa using h_eq g ⟨y, hy⟩
+
+/-- Collect inertia outside the supplied split places and the primes dividing the level.
+Rewritten from `New.selmerZ1.exists_splitPlaces_frob_mem_coset`. -/
+def splitPlaceInertiaSupport {ι : Type*} (q : ℕ) (v : ι → FinPlace K) : Set Gal(Ω/K) :=
+  {g | ∃ w : FinPlace K, ↑q ∉ w.asIdeal ∧ w ∉ Set.range v ∧
+    ∃ B : ClosurePlace, IsPlaceOver B w ∧ g ∈ inertiaGroup Gal(Ω/K) B}
 
 /-- Let `U` fix the `m`-th roots of unity, that is, the cyclotomic character modulo `m` is trivial
 on `U`, and let `p ≠ 0` be prime to `m`, lie in no prime of `S`, and have its primes unramified in
 the field of `U`. There is a `q ≠ 0`, prime to `p` and in all primes of `S`, such that for every
 open normal subgroup `O` there is a family of split places (`SplitPlaces`: primes of `K` not
 dividing `q` with Frobenius elements `s.φ` in `U`) indexed by the cosets of `O`, none dividing
-`p`, such that the Frobenius element at the coset of `g ∈ U` lies in that coset. -/
+`p`, such that the Frobenius element at the coset of `g ∈ U` lies in that coset.
+Rewritten from `New.selmerZ1.exists_splitPlaces_frob_mem_coset`. -/
 lemma exists_splitPlaces_frob_mem_coset {m : ℕ} [NeZero m] {U : OpenNormalSubgroup Gal(Ω/K)}
     (hU : ∀ g ∈ U, cyclotomicCharMod Ω m g = 1)
     (S : Finset (FinPlace K)) {p : ℕ} [NeZero p] (hmp : m.Coprime p) (hSp : ∀ v ∈ S, ↑p ∉ v.1)
@@ -286,8 +385,10 @@ lemma exists_splitPlaces_frob_mem_coset {m : ℕ} [NeZero m] {U : OpenNormalSubg
         ∀ g ∈ U, (s.φ g : Gal(Ω/K) ⧸ O.toOpenSubgroup.toSubgroup) = g := by
   -- Take a large multiple `q` of `m`. Chebotarev gives, outside any finite set, a prime for each
   -- coset; repeating this makes the primes of different cosets distinct.
-  obtain ⟨q, hq, hm, hqp, hS, h_unr, h_class⟩ :=
-    exists_dvd_coprime_sup_idelesUnitOff_eq_top U S m hmp hSp hUp
+  let q := coprimeSelmerLevel U S m hmp hSp hUp
+  obtain ⟨hq_ne, hm, hqp, hS, h_unr, h_class⟩ :
+      IsCoprimeSelmerLevel U S m p q := coprimeSelmerLevel_spec U S m hmp hSp hUp
+  let hq : NeZero q := ⟨hq_ne⟩
   refine ⟨q, hq, hqp, hS, fun O ↦ ?_⟩
   let ι := Gal(Ω/K) ⧸ O.toOpenSubgroup.toSubgroup
   -- `r c ∈ U` represents the coset `c` whenever `c` meets `U`.
@@ -321,9 +422,7 @@ lemma exists_splitPlaces_frob_mem_coset {m : ℕ} [NeZero m] {U : OpenNormalSubg
     simpa [Set.mem_seq_iff] using (hv c).2
   have u_inj : Injective fun c : ι ↦ u (e c) c := by grind [Injective]
   have hv_off (c : ι) : ↑q ∉ (u (e c) c).asIdeal ∧ ↑p ∉ (u (e c) c).asIdeal := (hv c).1
-  let I : Set Gal(Ω/K) := {g | ∃ w : FinPlace K, ↑q ∉ w.asIdeal ∧
-    w ∉ Set.range (fun c ↦ u (e c) c) ∧
-    ∃ B : ClosurePlace, IsPlaceOver B w ∧ g ∈ inertiaGroup Gal(Ω/K) B}
+  let I := splitPlaceInertiaSupport q (fun c ↦ u (e c) c)
   let s : SplitPlaces m q I U ι :=
     { cyclotomicCharMod_eq_one := hU
       dvd_level := hm

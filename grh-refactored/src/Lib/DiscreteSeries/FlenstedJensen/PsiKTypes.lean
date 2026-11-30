@@ -1,5 +1,6 @@
 module
 
+public import Lib.Adelic.Adeles.ComplexUnitarySigmaCompact
 public import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
 public import Lib.General.NumberTheory.FrobeniusOrbits
 
@@ -75,9 +76,6 @@ theorem weightMinors_unitary_inv (g : USign ε) (w : n → ℤ) :
 theorem weightMinors_unitary_neg (g : USign ε) (w : n → ℤ) :
     weightMinors (-w) g = conj (weightMinors w g) := by
   rw [weightMinors_neg, weightMinors_unitary_inv]; simp [GeneralLinearGroup.det_ne_zero]
-
-/-- The group U(J) of a matrix J is σ-compact. -/
-instance {J : Matrix n n ℂ} : SigmaCompactSpace (U J) := inferInstance
 
 /-- The function c_λ = `l.dsCoeff` takes the value 1 at the identity. -/
 @[simp]

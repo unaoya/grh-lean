@@ -8,161 +8,161 @@
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 225 | 0 | 225 | 212 | 1445 | 1445 |
-| `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 224 | 0 | 224 | 211 | 1444 | 1444 |
-| `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 136 | 0 | 136 | 135 | 1352 | 1352 |
-| `New.Data.nat_le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 96 | 3 | 93 | 91 | 1365 | 1365 |
-| `New.Data.m_eq_two_mul_varrho_add_two` | New.UpperBound.Objects.Columns | 94 | 1 | 93 | 93 | 810 | 810 |
-| `New.Data.r_add_one` | New.Reduction.Data.Magnitudes | 89 | 0 | 89 | 86 | 1244 | 1244 |
-| `New.Filling.N_prime` | New.Spanning.Unfolding.Setup | 74 | 0 | 74 | 69 | 770 | 770 |
-| `New.Data.k_pos` | New.Reduction.Data.Magnitudes | 70 | 0 | 70 | 70 | 1123 | 1123 |
-| `New.Filling.one_le_b` | New.Spanning.Unfolding.Setup | 66 | 0 | 66 | 66 | 264 | 264 |
-| `New.Data.k_even` | New.Reduction.Data.Magnitudes | 64 | 0 | 64 | 64 | 951 | 951 |
-| `New.Data.hundred_mul_m_le_k` | New.Reduction.Data.Magnitudes | 55 | 0 | 55 | 55 | 943 | 943 |
-| `New.Data.k_add_t_add_one_le_halfGap` | New.Reduction.Data.Magnitudes | 46 | 0 | 46 | 46 | 618 | 618 |
-| `New.Data.card_rowIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 45 | 0 | 45 | 43 | 919 | 919 |
-| `New.Data.r_odd` | New.Reduction.Data.Magnitudes | 44 | 0 | 44 | 41 | 1244 | 1244 |
-| `New.Data.liftWeight_eq` | New.Reduction.Data.Magnitudes | 40 | 0 | 40 | 40 | 874 | 874 |
-| `New.Floors.IsCutBessel.toRealPlaceSizes` | New.Spanning.Frames.RealShells | 38 | 25 | 13 | 18 | 131 | 131 |
-| `New.Data.k_le_r` | New.Reduction.Data.Magnitudes | 38 | 0 | 38 | 38 | 1067 | 1067 |
-| `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 34 | 0 | 34 | 31 | 1335 | 1335 |
-| `New.Filling.thousand_le_b` | New.Spanning.Unfolding.Setup | 32 | 0 | 32 | 32 | 256 | 256 |
-| `New.Filling.levelPrime_prime_and_ne` | New.Spanning.Unfolding.Setup | 29 | 0 | 29 | 26 | 721 | 721 |
-| `New.Data.t_odd` | New.Reduction.Data.Magnitudes | 28 | 0 | 28 | 28 | 717 | 717 |
-| `New.Parameters.isPrimitiveRoot_zeta` | New.Reduction.Data.FieldsAndPlaces | 28 | 0 | 28 | 24 | 1956 | 1956 |
-| `New.Data.m_even` | New.Reduction.Data.Magnitudes | 27 | 0 | 27 | 25 | 1253 | 1253 |
-| `New.Data.card_X` | New.UpperBound.Objects.Columns | 27 | 0 | 27 | 22 | 234 | 234 |
-| `New.FrobeniusCycle.prime` | New.UpperBound.ElementaryDivisors.TwistingData | 25 | 0 | 25 | 19 | 110 | 110 |
+| `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 227 | 0 | 227 | 214 | 1483 | 1483 |
+| `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 226 | 0 | 226 | 213 | 1482 | 1482 |
+| `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 138 | 0 | 138 | 137 | 1389 | 1389 |
+| `New.Data.nat_le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 97 | 3 | 94 | 92 | 1404 | 1404 |
+| `New.Data.m_eq_two_mul_varrho_add_two` | New.UpperBound.Objects.Columns | 96 | 2 | 94 | 95 | 841 | 841 |
+| `New.Data.r_add_one` | New.Reduction.Data.Magnitudes | 89 | 0 | 89 | 86 | 1282 | 1282 |
+| `New.Filling.N_prime` | New.Spanning.Unfolding.Setup | 73 | 0 | 73 | 68 | 788 | 788 |
+| `New.Data.k_pos` | New.Reduction.Data.Magnitudes | 70 | 0 | 70 | 70 | 1160 | 1160 |
+| `New.Filling.one_le_b` | New.Spanning.Unfolding.Setup | 66 | 0 | 66 | 66 | 238 | 238 |
+| `New.Data.k_even` | New.Reduction.Data.Magnitudes | 64 | 0 | 64 | 64 | 983 | 983 |
+| `New.Data.hundred_mul_m_le_k` | New.Reduction.Data.Magnitudes | 55 | 0 | 55 | 55 | 975 | 975 |
+| `New.Data.k_add_t_add_one_le_halfGap` | New.Reduction.Data.Magnitudes | 46 | 0 | 46 | 46 | 641 | 641 |
+| `New.Data.card_rowIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 45 | 0 | 45 | 43 | 956 | 956 |
+| `New.Data.r_odd` | New.Reduction.Data.Magnitudes | 44 | 0 | 44 | 41 | 1282 | 1282 |
+| `New.Data.liftWeight_eq` | New.Reduction.Data.Magnitudes | 40 | 0 | 40 | 40 | 899 | 899 |
+| `New.Floors.IsCutBessel.toRealPlaceSizes` | New.Spanning.Archimedean.RealShells | 38 | 25 | 13 | 18 | 137 | 137 |
+| `New.Data.k_le_r` | New.Reduction.Data.Magnitudes | 38 | 0 | 38 | 38 | 1104 | 1104 |
+| `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 34 | 0 | 34 | 31 | 1373 | 1373 |
+| `New.Filling.thousand_le_b` | New.Spanning.Unfolding.Setup | 32 | 0 | 32 | 32 | 230 | 230 |
+| `New.Filling.levelPrime_prime_and_ne` | New.Spanning.Unfolding.Setup | 29 | 0 | 29 | 26 | 734 | 734 |
+| `New.Data.t_odd` | New.Reduction.Data.Magnitudes | 28 | 0 | 28 | 28 | 745 | 745 |
+| `New.Parameters.isPrimitiveRoot_zeta` | New.Reduction.Data.FieldsAndPlaces | 28 | 0 | 28 | 24 | 2028 | 2028 |
+| `New.Data.m_even` | New.Reduction.Data.Magnitudes | 27 | 0 | 27 | 25 | 1291 | 1291 |
+| `New.Data.card_X` | New.UpperBound.Objects.Columns | 27 | 0 | 27 | 22 | 243 | 243 |
+| `New.FrobeniusCycle.prime` | New.UpperBound.ElementaryDivisors.TwistingData | 25 | 0 | 25 | 19 | 113 | 113 |
 
 ### Lib の定理（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings | 108 | 0 | 108 | 108 | 6946 | 4337 |
-| `New.besselFrame_castSucc` | Lib.Adelic.Witt.WittTheorem | 103 | 0 | 103 | 99 | 1989 | 1892 |
-| `New.reindex_equiv` | Lib.General.Groups.CongruenceSubgroups | 95 | 0 | 95 | 95 | 3166 | 1941 |
-| `New.mem_Ô` | Lib.Adelic.Adeles.Basic | 92 | 0 | 92 | 81 | 9358 | 4680 |
-| `New.besselFrame_top` | Lib.Adelic.Witt.WittTheorem | 88 | 0 | 88 | 85 | 2025 | 1922 |
-| `New.mem_intGL` | Lib.General.Groups.CongruenceSubgroups | 87 | 1 | 86 | 83 | 4938 | 2929 |
-| `New.rep_apply_apply` | Lib.General.Analysis.HolomorphicIntegrals | 74 | 0 | 74 | 74 | 1548 | 1010 |
-| `New.Gf.mem_supportedOn` | Lib.Adelic.Unitary.ComponentsAndBlockSums | 74 | 0 | 74 | 66 | 2616 | 1593 |
-| `New.star_mem_Ô` | Lib.Adelic.Adeles.Basic | 73 | 0 | 73 | 72 | 5510 | 3665 |
-| `New.mem_levelSpace` | Lib.Adelic.Hecke.Basic | 71 | 0 | 71 | 69 | 992 | 585 |
-| `New.star_algebraMap_finAdele` | Lib.Adelic.Adeles.Basic | 70 | 5 | 65 | 68 | 6194 | 3681 |
-| `New.pairChar_apply` | Lib.Weil.DualPair.WeilAction | 66 | 0 | 66 | 59 | 1068 | 802 |
-| `New.Exchange.SplitTameChar.readsAt` | Lib.ClassField.HeckeCharacter.SplitTameCharacters | 64 | 32 | 32 | 64 | 201 | 158 |
-| `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 64 | 8 | 56 | 64 | 1920 | 1558 |
-| `New.G.adeleMatrix_one` | Lib.Adelic.Unitary.Defs | 64 | 0 | 64 | 64 | 1516 | 963 |
-| `New.v_uniformizer` | Lib.Adelic.Adeles.Basic | 63 | 0 | 63 | 63 | 4405 | 2402 |
-| `New.IsIntMatrix.mul` | Lib.General.LinearAlgebra.IntegralLattices | 62 | 0 | 62 | 59 | 1103 | 920 |
-| `New.Space.Splitting.coord_mul_frame` | Lib.Weil.MixedModel.IsotropicSplitting | 59 | 0 | 59 | 47 | 1412 | 927 |
+| `New.map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings | 109 | 0 | 109 | 109 | 7142 | 4488 |
+| `New.besselFrame_castSucc` | Lib.Adelic.Witt.WittTheorem | 103 | 0 | 103 | 99 | 2061 | 1964 |
+| `New.reindex_equiv` | Lib.General.Groups.CongruenceSubgroups | 95 | 0 | 95 | 95 | 3216 | 1982 |
+| `New.mem_Ô` | Lib.Adelic.Adeles.Basic | 92 | 0 | 92 | 81 | 9628 | 4878 |
+| `New.besselFrame_top` | Lib.Adelic.Witt.WittTheorem | 90 | 0 | 90 | 87 | 2104 | 2001 |
+| `New.mem_intGL` | Lib.General.Groups.CongruenceSubgroups | 90 | 1 | 89 | 86 | 5056 | 3029 |
+| `New.rep_apply_apply` | Lib.General.Analysis.HolomorphicIntegrals | 74 | 0 | 74 | 74 | 1588 | 1037 |
+| `New.Gf.mem_supportedOn` | Lib.Adelic.Unitary.ComponentsAndBlockSums | 74 | 0 | 74 | 66 | 2672 | 1641 |
+| `New.star_mem_Ô` | Lib.Adelic.Adeles.Basic | 73 | 0 | 73 | 72 | 5680 | 3793 |
+| `New.star_algebraMap_finAdele` | Lib.Adelic.Adeles.Basic | 73 | 6 | 67 | 71 | 6479 | 3919 |
+| `New.mem_levelSpace` | Lib.Adelic.Hecke.Basic | 71 | 0 | 71 | 69 | 1001 | 594 |
+| `New.Exchange.SplitTameChar.readsAt` | Lib.ClassField.HeckeCharacter.SplitTameCharacters | 68 | 33 | 35 | 68 | 213 | 164 |
+| `New.pairChar_apply` | Lib.Weil.DualPair.WeilAction | 66 | 0 | 66 | 59 | 1081 | 807 |
+| `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 65 | 9 | 56 | 65 | 2061 | 1697 |
+| `New.v_uniformizer` | Lib.Adelic.Adeles.Basic | 64 | 0 | 64 | 64 | 4614 | 2570 |
+| `New.G.adeleMatrix_one` | Lib.Adelic.Unitary.Defs | 64 | 0 | 64 | 64 | 1549 | 984 |
+| `New.IsIntMatrix.mul` | Lib.General.LinearAlgebra.IntegralLattices | 62 | 0 | 62 | 59 | 1119 | 930 |
+| `New.Space.Splitting.coord_mul_frame` | Lib.Weil.MixedModel.IsotropicSplitting | 61 | 0 | 61 | 47 | 1446 | 936 |
 | `New.Variety.freeAb.hom_ext` | Lib.Cohomology.Etale.Basic | 58 | 0 | 58 | 57 | 422 | 60 |
-| `New.card_ResField` | Lib.Adelic.Adeles.Basic | 56 | 0 | 56 | 55 | 9538 | 4809 |
-| `New.FinPlace.q_bounds` | Lib.Adelic.Adeles.Basic | 55 | 0 | 55 | 54 | 9620 | 4845 |
-| `New.mem_U` | Lib.General.Groups.CongruenceSubgroups | 53 | 0 | 53 | 46 | 6938 | 4079 |
-| `New.smul_algebraMap_eq_algebraMap_smul` | Lib.General.Algebra.AdicCompletion | 53 | 0 | 53 | 52 | 2765 | 1865 |
-| `New.mem_star_place` | Lib.Adelic.Adeles.Basic | 53 | 0 | 53 | 52 | 2820 | 1951 |
-| `New.FinPlace.one_lt_q` | Lib.Adelic.Adeles.Basic | 52 | 0 | 52 | 49 | 9632 | 4845 |
+| `New.card_ResField` | Lib.Adelic.Adeles.Basic | 57 | 0 | 57 | 56 | 9821 | 5017 |
+| `New.FinPlace.q_bounds` | Lib.General.NumberTheory.FinitePlaces | 56 | 0 | 56 | 56 | 9900 | 5053 |
+| `New.Floors.IsHermitianUnit.conjTranspose_eq` | Lib.General.LinearAlgebra.IntegralLattices | 54 | 17 | 37 | 54 | 1291 | 1210 |
+| `New.mem_U` | Lib.General.Groups.CongruenceSubgroups | 53 | 0 | 53 | 46 | 7109 | 4214 |
+| `New.smul_algebraMap_eq_algebraMap_smul` | Lib.General.Algebra.AdicCompletion | 53 | 0 | 53 | 52 | 2913 | 2007 |
+| `New.mem_star_place` | Lib.General.NumberTheory.FinitePlaces | 53 | 0 | 53 | 53 | 2901 | 2022 |
 
 ### instance（New・Main と Lib）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7178 | 6370 | 808 | 7177 | 9777 | 5773 |
-| `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 5777 | 4859 | 918 | 5777 | 9508 | 5687 |
-| `New.instGroupGf` | Lib.Adelic.Unitary.Defs | 3055 | 2287 | 768 | 3005 | 6237 | 3569 |
-| `New.ThePrime.toFact` | Lib.General.Algebra.AdicCompletion | 2755 | 2550 | 205 | 2753 | 3247 | 1223 |
-| `New.Shape.fintypeIndex` | Lib.General.Groups.BesselGroups | 2560 | 2419 | 141 | 2552 | 3537 | 3156 |
-| `New.instStarRing𝔸f` | Lib.Adelic.Adeles.Basic | 2541 | 1244 | 1297 | 2529 | 8801 | 4606 |
-| `New.Shape.decEqIndex` | Lib.General.Groups.BesselGroups | 2513 | 2353 | 160 | 2507 | 2963 | 2579 |
-| `New.Parameters.instFieldE` | New.Reduction.Data.FieldsAndPlaces | 2376 | 2006 | 370 | 2348 | 3179 | 3179 |
-| `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1785 | 1288 | 497 | 1782 | 10871 | 6232 |
-| `New.Parameters.instCMTypeE` | New.Reduction.Data.FieldsAndPlaces | 1504 | 1206 | 298 | 1500 | 3060 | 3060 |
-| `New.instFieldΩ` | Lib.ClassField.Places.GaloisDefs | 1493 | 1428 | 65 | 1488 | 4800 | 3769 |
-| `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 1452 | 981 | 471 | 1447 | 2171 | 2171 |
-| `New.instFieldResField` | Lib.Adelic.Adeles.Basic | 1410 | 885 | 525 | 1402 | 9747 | 4852 |
-| `New.CMType.toPlaceEmbedding` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1299 | 568 | 731 | 1299 | 8146 | 4554 |
-| `New.instContinuousAddComplex_lib` | Lib.General.Topology | 1177 | 281 | 896 | 1177 | 7936 | 4526 |
-| `New.instDecidableEqInfinitePlace_lib` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1170 | 590 | 580 | 1170 | 6251 | 4047 |
-| `New.Period.instCommRingOFlat` | Lib.PadicHodge.PeriodRings.Ainf | 1150 | 909 | 241 | 1062 | 1895 | 599 |
-| `New.EmbeddedNumberField.toAlgebra` | Lib.ClassField.Places.DecompositionCompletion | 1144 | 1065 | 79 | 1119 | 2811 | 2030 |
-| `New.instMeasurableSpaceMatrix_lib` | Lib.General.Groups.CongruenceSubgroups | 1104 | 717 | 387 | 1102 | 5028 | 3564 |
-| `New.instNormedAddCommGroup𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1096 | 815 | 281 | 1056 | 1977 | 1166 |
-| `New.instNormedSpaceComplex𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1086 | 805 | 281 | 1048 | 1975 | 1166 |
-| `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 1021 | 693 | 328 | 1021 | 1889 | 1889 |
-| `New.instTopologicalSpaceGf` | Lib.Adelic.Unitary.Defs | 951 | 533 | 418 | 932 | 4630 | 3076 |
-| `New.instInvolutiveStarFinPlace` | Lib.Adelic.Adeles.Basic | 857 | 345 | 512 | 844 | 7541 | 4673 |
-| `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 776 | 612 | 164 | 743 | 2702 | 2014 |
+| `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7350 | 6512 | 838 | 7349 | 10039 | 5960 |
+| `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 5889 | 4955 | 934 | 5889 | 9746 | 5860 |
+| `New.instGroupGf` | Lib.Adelic.Unitary.Defs | 3070 | 2292 | 778 | 3020 | 6393 | 3687 |
+| `New.ThePrime.toFact` | Lib.General.Algebra.AdicCompletion | 2808 | 2603 | 205 | 2806 | 3313 | 1273 |
+| `New.Shape.fintypeIndex` | Lib.General.Groups.BesselGroups | 2652 | 2493 | 159 | 2644 | 3664 | 3286 |
+| `New.Shape.decEqIndex` | Lib.General.Groups.BesselGroups | 2599 | 2423 | 176 | 2593 | 3074 | 2693 |
+| `New.instStarRing𝔸f` | Lib.Adelic.Adeles.Basic | 2590 | 1278 | 1312 | 2578 | 9044 | 4790 |
+| `New.Parameters.instFieldE` | New.Reduction.Data.FieldsAndPlaces | 2434 | 2056 | 378 | 2406 | 3267 | 3267 |
+| `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1814 | 1315 | 499 | 1811 | 11141 | 6442 |
+| `New.instFieldΩ` | Lib.ClassField.Places.GaloisDefs | 1546 | 1481 | 65 | 1541 | 4938 | 3880 |
+| `New.Parameters.instCMTypeE` | New.Reduction.Data.FieldsAndPlaces | 1534 | 1228 | 306 | 1530 | 3149 | 3149 |
+| `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleData | 1485 | 1005 | 480 | 1480 | 2241 | 2241 |
+| `New.instFieldResField` | Lib.Adelic.Adeles.Basic | 1434 | 906 | 528 | 1426 | 10035 | 5064 |
+| `New.CMType.toPlaceEmbedding` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1310 | 574 | 736 | 1310 | 8341 | 4695 |
+| `New.instDecidableEqInfinitePlace_lib` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1194 | 599 | 595 | 1194 | 6493 | 4249 |
+| `New.EmbeddedNumberField.toAlgebra` | Lib.ClassField.Places.DecompositionCompletion | 1186 | 1107 | 79 | 1159 | 2906 | 2108 |
+| `New.instContinuousAddComplex_lib` | Lib.General.Topology | 1165 | 279 | 886 | 1165 | 8144 | 4723 |
+| `New.Period.instCommRingOFlat` | Lib.PadicHodge.PeriodRings.Ainf | 1163 | 920 | 243 | 1075 | 1912 | 602 |
+| `New.instMeasurableSpaceMatrix_lib` | Lib.General.Groups.CongruenceSubgroups | 1126 | 730 | 396 | 1124 | 5181 | 3694 |
+| `New.instNormedAddCommGroup𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1122 | 837 | 285 | 1082 | 2017 | 1193 |
+| `New.instNormedSpaceComplex𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1112 | 827 | 285 | 1074 | 2015 | 1193 |
+| `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleData | 1037 | 708 | 329 | 1037 | 1950 | 1950 |
+| `New.instTopologicalSpaceGf` | Lib.Adelic.Unitary.Defs | 953 | 536 | 417 | 934 | 4750 | 3179 |
+| `New.instInvolutiveStarFinPlace` | Lib.General.NumberTheory.FinitePlaces | 864 | 346 | 518 | 862 | 7728 | 4822 |
+| `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 805 | 635 | 170 | 770 | 2793 | 2091 |
 
 ### New・Main の定義（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Parameters` | New.Reduction.Data.FieldsAndPlaces | 3265 | 3264 | 1 | 3205 | 3284 | 3284 |
-| `New.Data` | New.Reduction.Data.AdmissibleData | 2766 | 2765 | 1 | 2691 | 2786 | 2786 |
-| `New.Data.towerExp` | New.Reduction.Data.AdmissibleData | 2097 | 1735 | 362 | 2070 | 2569 | 2569 |
-| `New.Data.E` | New.Reduction.Data.AdmissibleData | 1985 | 1660 | 325 | 1977 | 2394 | 2394 |
-| `New.Filling` | New.Spanning.Unfolding.Setup | 1358 | 1355 | 3 | 1208 | 1468 | 1468 |
-| `New.Data.m` | New.Reduction.Data.AdmissibleData | 819 | 539 | 280 | 814 | 1985 | 1985 |
-| `New.Data.Φ` | New.Reduction.Data.AdmissibleData | 790 | 589 | 201 | 784 | 1742 | 1742 |
-| `New.Data.t` | New.Reduction.Data.AdmissibleData | 781 | 467 | 314 | 779 | 1827 | 1827 |
-| `New.Filling.G` | New.Spanning.Unfolding.Setup | 701 | 660 | 41 | 669 | 983 | 983 |
-| `New.Data.RowIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 684 | 570 | 114 | 670 | 1137 | 1137 |
-| `New.Parameters.E` | New.Reduction.Data.FieldsAndPlaces | 637 | 409 | 228 | 608 | 3180 | 3180 |
-| `New.Parameters.d` | New.Reduction.Data.FieldsAndPlaces | 544 | 182 | 362 | 518 | 3266 | 3266 |
-| `New.Data.n` | New.Reduction.Data.AdmissibleData | 523 | 329 | 194 | 523 | 1445 | 1445 |
-| `New.DescentPair.toLevelPlaces` | New.Foundation.Objects.AuxiliaryPair | 503 | 429 | 74 | 479 | 681 | 681 |
-| `New.Filling.Classes` | New.Spanning.Unfolding.Setup | 483 | 458 | 25 | 459 | 707 | 707 |
-| `New.Floors.PlaceData` | New.Spanning.Frames.Levels | 472 | 469 | 3 | 408 | 646 | 646 |
-| `New.DescentPair` | New.Foundation.Objects.AuxiliaryPair | 453 | 426 | 27 | 387 | 891 | 891 |
-| `New.Filling.ratMiddle` | New.Spanning.Unfolding.Setup | 446 | 247 | 199 | 432 | 1026 | 1026 |
-| `New.Data.InitIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 393 | 284 | 109 | 386 | 1328 | 1328 |
-| `New.Parameters.q₀` | New.Reduction.Data.FieldsAndPlaces | 378 | 42 | 336 | 348 | 3279 | 3279 |
-| `New.Data.Twist.toTameChar` | New.Reduction.Data.LevelAndTwists | 373 | 228 | 145 | 366 | 805 | 805 |
-| `New.Data.MFoldTwist` | New.Reduction.Data.LevelAndTwists | 371 | 344 | 27 | 365 | 430 | 430 |
-| `New.Filling.GFin` | New.Spanning.Unfolding.Setup | 367 | 220 | 147 | 338 | 983 | 983 |
-| `New.Data.TameChar` | New.Reduction.Data.LevelAndTwists | 360 | 317 | 43 | 339 | 1156 | 1156 |
-| `New.Filling.N` | New.Spanning.Unfolding.Setup | 360 | 193 | 167 | 335 | 1318 | 1318 |
+| `New.Parameters` | New.Reduction.Data.FieldsAndPlaces | 3352 | 3351 | 1 | 3292 | 3372 | 3372 |
+| `New.Data` | New.Reduction.Data.AdmissibleData | 2839 | 2838 | 1 | 2764 | 2860 | 2860 |
+| `New.Data.towerExp` | New.Reduction.Data.AdmissibleData | 2145 | 1774 | 371 | 2118 | 2643 | 2643 |
+| `New.Data.E` | New.Reduction.Data.AdmissibleData | 2031 | 1698 | 333 | 2023 | 2464 | 2464 |
+| `New.Filling` | New.Spanning.Unfolding.Setup | 1406 | 1403 | 3 | 1256 | 1526 | 1526 |
+| `New.Data.m` | New.Reduction.Data.AdmissibleData | 834 | 550 | 284 | 829 | 2033 | 2033 |
+| `New.Data.Φ` | New.Reduction.Data.AdmissibleData | 809 | 605 | 204 | 803 | 1781 | 1781 |
+| `New.Data.t` | New.Reduction.Data.AdmissibleData | 789 | 472 | 317 | 787 | 1881 | 1881 |
+| `New.Filling.G` | New.Spanning.Unfolding.Setup | 715 | 672 | 43 | 683 | 1072 | 1072 |
+| `New.Data.RowIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 696 | 577 | 119 | 682 | 1178 | 1178 |
+| `New.Parameters.E` | New.Reduction.Data.FieldsAndPlaces | 649 | 422 | 227 | 620 | 3268 | 3268 |
+| `New.Parameters.d` | New.Reduction.Data.FieldsAndPlaces | 550 | 185 | 365 | 524 | 3354 | 3354 |
+| `New.Data.n` | New.Reduction.Data.AdmissibleData | 534 | 336 | 198 | 534 | 1489 | 1489 |
+| `New.DescentPair.toLevelPlaces` | New.Foundation.Objects.AuxiliaryPair | 504 | 430 | 74 | 480 | 688 | 688 |
+| `New.Floors.PlaceData` | New.Spanning.Frames.Levels | 498 | 494 | 4 | 434 | 679 | 679 |
+| `New.Filling.Classes` | New.Spanning.Unfolding.Setup | 489 | 466 | 23 | 465 | 690 | 690 |
+| `New.DescentPair` | New.Foundation.Objects.AuxiliaryPair | 458 | 430 | 28 | 392 | 898 | 898 |
+| `New.Filling.ratMiddle` | New.Spanning.Unfolding.Setup | 456 | 250 | 206 | 442 | 1109 | 1109 |
+| `New.Data.InitIndex` | New.Foundation.Objects.LabelsAndIndexTypes | 404 | 291 | 113 | 397 | 1372 | 1372 |
+| `New.Parameters.q₀` | New.Reduction.Data.FieldsAndPlaces | 382 | 42 | 340 | 352 | 3367 | 3367 |
+| `New.Data.MFoldTwist` | New.Foundation.Fields.LevelAndTwists | 382 | 353 | 29 | 376 | 450 | 450 |
+| `New.Data.Twist.toTameChar` | New.Foundation.Fields.LevelAndTwists | 375 | 229 | 146 | 368 | 835 | 835 |
+| `New.Filling.GFin` | New.Spanning.Unfolding.Setup | 372 | 225 | 147 | 343 | 1019 | 1019 |
+| `New.Data.TameChar` | New.Foundation.Fields.LevelAndTwists | 366 | 323 | 43 | 345 | 1185 | 1185 |
+| `New.Filling.N` | New.Spanning.Unfolding.Setup | 365 | 193 | 172 | 340 | 1368 | 1368 |
 
 ### Lib の定義（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.CMType` | Lib.General.NumberTheory.NumberFieldEmbeddings | 6119 | 6070 | 49 | 6115 | 9889 | 5831 |
-| `New.𝔸f` | Lib.Adelic.Adeles.Basic | 5266 | 4036 | 1230 | 5168 | 9795 | 4741 |
-| `New.FinPlace` | Lib.Adelic.Adeles.Basic | 4478 | 3770 | 708 | 4371 | 11043 | 5362 |
-| `New.Gf` | Lib.Adelic.Unitary.Defs | 3426 | 2862 | 564 | 3358 | 6237 | 3569 |
-| `New.Shape` | Lib.General.Groups.BesselGroups | 3083 | 3041 | 42 | 3058 | 4217 | 3771 |
-| `New.ThePrime` | Lib.General.Algebra.AdicCompletion | 2965 | 2953 | 12 | 2959 | 3295 | 1223 |
-| `New.U` | Lib.General.Groups.CongruenceSubgroups | 2867 | 1675 | 1192 | 2840 | 8387 | 4742 |
-| `New.Shape.ϱ` | Lib.General.Groups.BesselGroups | 2817 | 2559 | 258 | 2802 | 4170 | 3742 |
-| `New.Shape.κ` | Lib.General.Groups.BesselGroups | 2733 | 2483 | 250 | 2718 | 4137 | 3698 |
-| `New.Space` | Lib.Adelic.Unitary.Defs | 2719 | 2619 | 100 | 2707 | 5788 | 3583 |
-| `New.Shape.MiddleIndex` | Lib.General.Groups.BesselGroups | 2674 | 2438 | 236 | 2661 | 4113 | 3682 |
-| `New.Shape.BesselIndex` | Lib.General.Groups.BesselGroups | 2565 | 2485 | 80 | 2553 | 4084 | 3667 |
-| `New.USign` | Lib.General.Groups.CongruenceSubgroups | 2271 | 1708 | 563 | 2271 | 5945 | 3520 |
-| `New.𝔸` | Lib.Adelic.Adeles.Basic | 2226 | 1454 | 772 | 2221 | 7651 | 4285 |
-| `New.WeilData` | Lib.Weil.Construction.WeilData | 2079 | 2062 | 17 | 2062 | 3640 | 2067 |
-| `New.GInf` | Lib.Adelic.Unitary.Defs | 1938 | 1503 | 435 | 1920 | 5441 | 3373 |
-| `New.G` | Lib.Adelic.Unitary.Defs | 1885 | 1574 | 311 | 1869 | 5336 | 3317 |
-| `New.LocField` | Lib.Adelic.Adeles.Basic | 1565 | 1051 | 514 | 1530 | 10162 | 4927 |
-| `New.Ω` | Lib.ClassField.Places.GaloisDefs | 1494 | 1430 | 64 | 1488 | 4801 | 3769 |
-| `New.ResField` | Lib.Adelic.Adeles.Basic | 1433 | 925 | 508 | 1423 | 9748 | 4852 |
-| `New.Ô` | Lib.Adelic.Adeles.Basic | 1364 | 734 | 630 | 1332 | 9427 | 4703 |
-| `New.Shape.Form.splitGram` | Lib.General.Groups.BesselGroups | 1265 | 833 | 432 | 1263 | 2880 | 2529 |
-| `New.𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1167 | 943 | 224 | 1112 | 1996 | 1166 |
-| `New.Period.OFlat` | Lib.PadicHodge.PeriodRings.Ainf | 1156 | 920 | 236 | 1063 | 1898 | 599 |
-| `New.Shape.Form.G` | Lib.General.Groups.BesselGroups | 1146 | 912 | 234 | 1142 | 2755 | 2442 |
+| `New.CMType` | Lib.General.NumberTheory.NumberFieldEmbeddings | 6292 | 6243 | 49 | 6288 | 10152 | 6019 |
+| `New.𝔸f` | Lib.Adelic.Adeles.Basic | 5401 | 4140 | 1261 | 5299 | 10084 | 4946 |
+| `New.FinPlace` | Lib.General.NumberTheory.FinitePlaces | 4587 | 3869 | 718 | 4576 | 11352 | 5576 |
+| `New.Gf` | Lib.Adelic.Unitary.Defs | 3458 | 2882 | 576 | 3390 | 6393 | 3687 |
+| `New.Shape` | Lib.General.Groups.BesselGroups | 3188 | 3146 | 42 | 3163 | 4371 | 3927 |
+| `New.ThePrime` | Lib.General.Algebra.AdicCompletion | 3026 | 3014 | 12 | 3020 | 3361 | 1273 |
+| `New.Shape.ϱ` | Lib.General.Groups.BesselGroups | 2914 | 2651 | 263 | 2899 | 4317 | 3891 |
+| `New.U` | Lib.General.Groups.CongruenceSubgroups | 2900 | 1691 | 1209 | 2873 | 8597 | 4913 |
+| `New.Shape.κ` | Lib.General.Groups.BesselGroups | 2832 | 2567 | 265 | 2817 | 4288 | 3852 |
+| `New.Space` | Lib.Adelic.Unitary.Defs | 2781 | 2680 | 101 | 2769 | 5944 | 3699 |
+| `New.Shape.MiddleIndex` | Lib.General.Groups.BesselGroups | 2765 | 2516 | 249 | 2752 | 4261 | 3833 |
+| `New.Shape.BesselIndex` | Lib.General.Groups.BesselGroups | 2653 | 2567 | 86 | 2641 | 4228 | 3814 |
+| `New.USign` | Lib.General.Groups.CongruenceSubgroups | 2299 | 1720 | 579 | 2299 | 6101 | 3633 |
+| `New.𝔸` | Lib.Adelic.Adeles.Basic | 2280 | 1497 | 783 | 2275 | 7930 | 4512 |
+| `New.WeilData` | Lib.Weil.Construction.WeilData | 2104 | 2087 | 17 | 2087 | 3736 | 2140 |
+| `New.GInf` | Lib.Adelic.Unitary.Defs | 1973 | 1529 | 444 | 1955 | 5594 | 3483 |
+| `New.G` | Lib.Adelic.Unitary.Defs | 1926 | 1611 | 315 | 1910 | 5485 | 3426 |
+| `New.LocField` | Lib.Adelic.Adeles.Basic | 1602 | 1080 | 522 | 1567 | 10470 | 5147 |
+| `New.Ω` | Lib.ClassField.Places.GaloisDefs | 1547 | 1483 | 64 | 1541 | 4939 | 3880 |
+| `New.ResField` | Lib.Adelic.Adeles.Basic | 1457 | 946 | 511 | 1447 | 10036 | 5064 |
+| `New.Ô` | Lib.Adelic.Adeles.Basic | 1401 | 752 | 649 | 1365 | 9700 | 4904 |
+| `New.Shape.Form.splitGram` | Lib.General.Groups.BesselGroups | 1312 | 863 | 449 | 1310 | 2986 | 2637 |
+| `New.𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1197 | 967 | 230 | 1142 | 2036 | 1193 |
+| `New.Shape.Form.G` | Lib.General.Groups.BesselGroups | 1178 | 934 | 244 | 1174 | 2860 | 2549 |
+| `New.Period.OFlat` | Lib.PadicHodge.PeriodRings.Ainf | 1171 | 933 | 238 | 1078 | 1915 | 602 |
 
 ## 2. 引用数の分布（定理）
 
 | 直接使う宣言の数 | New・Main の定理 | Lib の定理 |
 |---|---:|---:|
-| 0 | 127 | 351 |
-| 1 | 4375 | 4459 |
-| 2〜4 | 2904 | 5092 |
-| 5〜19 | 629 | 2605 |
-| 20〜99 | 73 | 409 |
+| 0 | 129 | 350 |
+| 1 | 4446 | 4498 |
+| 2〜4 | 2979 | 5138 |
+| 5〜19 | 642 | 2604 |
+| 20〜99 | 74 | 413 |
 | 100 以上 | 15 | 57 |
 
 使われる数が 0 の定理は、主定理か、どこからも使われない定理。1 の定理は、一つの証明のための補題。
@@ -171,13 +171,13 @@
 
 宣言の辺をまとめた辺で、ファイルの根 `Main`（`src/Main.lean`。どこからも import されない唯一のファイル）から何段で届くか。
 
-- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：36、距離 4：161、距離 5：192、距離 6：194、距離 7：101、距離 8：49、距離 9：26、距離 10：33、距離 11：31、距離 12：8、距離 13：1
-- ディレクトリ：距離 0：1、距離 1：3、距離 2：13、距離 3：11、距離 4：2
+- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：36、距離 4：165、距離 5：205、距離 6：211、距離 7：105、距離 8：54、距離 9：25、距離 10：37、距離 11：39、距離 12：8、距離 13：1
+- ディレクトリ：距離 0：1、距離 1：3、距離 2：10、距離 3：12、距離 4：4
 
 ディレクトリ（距離 1 と 2）：
 
 - 距離 1：`New.Reduction`、`Statements`、`New.Main`
-- 距離 2：`New.Spanning`、`Lib.General`、`Lib.Weil`、`Lib.Adelic`、`New.UpperBound`、`Lib.Shimura`、`Lib.ClassField`、`New.Determinant`、`Lib.Cohomology`、`New.Derivatives`、`New.Foundation`、`Lib.GLn`、`Lib.Analytic`
+- 距離 2：`New.Spanning`、`Lib.Adelic`、`Lib.General`、`New.UpperBound`、`Lib.ClassField`、`New.Determinant`、`New.Derivatives`、`New.Foundation`、`Lib.GLn`、`Lib.Analytic`
 
 ## 4. 背骨：根から、閉包の一番大きい子をたどる
 
@@ -185,79 +185,79 @@
 
 | 段 | 宣言 | 閉包 | 一番大きい子 | 新しく加わる | そのモジュール |
 |---:|---|---:|---|---:|---|
-| 0 | `riemannHypothesis` | 27150 | `New.grh` | 1 | New.Main 1 |
-| 1 | `New.grh` | 27148 | `New.eventually_primeRemainder_le_rpow` | 97 | Lib.Analytic.QuadraticTwist 35、Lib.Analytic.DirichletTheta 34、Lib.Analytic.PolyaVinogradov 9、Lib.Analytic.Landau 7 ほか |
-| 2 | `New.eventually_primeRemainder_le_rpow` | 27050 | `New.eventually_primeRemainder_natCast_le` | 3 | New.Reduction.OneSidedBound 3 |
-| 3 | `New.eventually_primeRemainder_natCast_le` | 27046 | `New.Data.primeRemainder_le` | 190 | New.Reduction.Data.Existence 117、Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth 18、Lib.Analytic.Primes 12、Lib.Analytic.PrimeNumberTheorem.Tauberian 12 ほか |
-| 4 | `New.Data.primeRemainder_le` | 26855 | `New.star_inequality` | 15 | New.Reduction.PrimeSums 10、New.Reduction.Zeros.PrimeError 4、New.Reduction.Data.FieldsAndPlaces 1 |
-| 5 | `New.star_inequality` | 26839 | `New.Data.integral_forms_long` | 2457 | New.UpperBound.Seesaw.EdgePairEvaluation 99、New.UpperBound.ElementaryDivisors.RootLemma 98、New.UpperBound.Seesaw.NeighbourLattice 94、New.Foundation.Objects.LiftLawsModuloN 82 ほか |
-| 6 | `New.Data.integral_forms_long` | 24381 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 1244 | New.Determinant.AuxiliaryForms.PathData 89、New.Determinant.AuxiliaryForms.Turns 79、New.Determinant.AuxiliaryForms.LastPath 62、New.Determinant.Chain.TriangleLifts 54 ほか |
-| 7 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 23136 | `New.exists_isRegularFamily` | 5677 | New.Spanning.Unfolding.Setup 146、New.OneLift.FalseLifts.BottomOfTower 110、New.Spanning.Bessel.Basic 107、Lib.DiscreteSeries.Bruhat.FloorGroups 93 ほか |
-| 8 | `New.exists_isRegularFamily` | 17458 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 61 | New.Congruences.FitTwistsExist 10、New.Reduction.Data.AdmissibleData 7、New.Determinant.Twist.FitTwists 7、New.Reduction.Data.LevelAndTwists 7 ほか |
-| 9 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 17396 | `New.Selmer.denominatorLe_range_goodLift` | 3146 | New.Congruences.Selmer.SelmerData 76、Lib.CM.Sigma.ThetaSections 66、Lib.Weil.Construction.ThetaDictionary 57、Lib.SiegelWeil.SingularForms.CentreCoefficients 56 ほか |
-| 10 | `New.Selmer.denominatorLe_range_goodLift` | 14249 | `New.Selmer.denominatorLe_clearingBound` | 1028 | Lib.Adelic.TraceFormula.LineStabiliser 82、Lib.Adelic.TraceFormula.CoprimeFactors 57、Lib.DiscreteSeries.Character.WeylCharacterFormula 46、Lib.Adelic.TraceFormula.FibreIntegral 46 ほか |
-| 11 | `New.Selmer.denominatorLe_clearingBound` | 13220 | `New.Selmer.exists_operator_det_clearingBound` | 66 | Lib.GLn.Dual 31、New.Foundation.Objects.AuxiliaryPair 9、Lib.GLn.SchurModule.GramMatrix 6、Lib.Weil.DualPair.Defs 6 ほか |
-| 12 | `New.Selmer.exists_operator_det_clearingBound` | 13153 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 20 | Lib.Adelic.AutomorphicForms.PAdicGauge 5、Lib.GLn.SchurModule.TensorModel 4、New.Congruences.FirstOrder.TraceRelations 3、New.Congruences.FirstOrder.DenominatorBound 1 ほか |
-| 13 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 13132 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForms` | 11 | Lib.General.Algebra.SeriesBounds 7、New.Congruences.FirstOrder.HeckeStrings 2、New.Congruences.FirstOrder.DenominatorBound 2 |
-| 14 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForms` | 13120 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForms` | 544 | Lib.LocalGL.Green.HallAlgebra 73、Lib.General.Groups.CharacterTheory 66、Lib.LocalGL.Shintani.CosetDescent 37、Lib.Adelic.AutomorphicForms.PAdicGauge 32 ほか |
-| 15 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForms` | 12575 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 1899 | Lib.PadicHodge.Kisin.Modules 91、New.Congruences.Lifting.ExponentLattices 85、Lib.PadicHodge.Kisin.FrameTheorem 79、New.Congruences.FirstOrder.RibetMatrices 69 ほか |
-| 16 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 10675 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 529 | New.Congruences.FirstOrder.KummerMaps 74、Lib.ClassField.GreenbergWiles.Relations 48、Lib.ClassField.GreenbergWiles.SelmerLevels 39、New.Congruences.FirstOrder.TrianglePrimes 38 ほか |
-| 17 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 10145 | `New.Selmer.eventually_exists_hasRootChain` | 86 | New.Reduction.Data.AdmissibleData 15、New.Congruences.GaloisRepresentations.SelmerHypotheses 13、Lib.GaloisRep.TaylorWiles 12、Lib.GaloisRep.Main.SelmerModules 7 ほか |
-| 18 | `New.Selmer.eventually_exists_hasRootChain` | 10058 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 11 | New.Congruences.FirstOrder.HeckeStrings 6、Lib.GaloisRep.Main.AllRanks 3、Lib.GaloisRep.Main.SelmerModules 1、New.Congruences.GaloisRepresentations.SelmerHypotheses 1 |
-| 19 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 10046 | `New.Selmer.isRoot_hecke_chain` | 0 |  |
-| 20 | `New.Selmer.isRoot_hecke_chain` | 10045 | `New.Patching.Isotypic.attached_galRep` | 307 | Lib.CM.Sigma.Basic 64、New.Reduction.Data.FieldsAndPlaces 46、Lib.LocalGL.Iwahori.HeckeDegrees 26、New.Foundation.Fields.PrimeDecomposition 24 ほか |
-| 21 | `New.Patching.Isotypic.attached_galRep` | 9737 | `New.Patching.Isotypic.exists_attached` | 2 | Lib.GaloisRep.Main.AllRanks 2 |
-| 22 | `New.Patching.Isotypic.exists_attached` | 9734 | `New.GaloisRep.sphericalCompat_std` | 9 | Lib.GaloisRep.Main.AllRanks 9 |
-| 23 | `New.GaloisRep.sphericalCompat_std` | 9724 | `_private.Lib.GaloisRep.Main.AllRanks.0.New.GaloisRep.exists_attached_mul_prod_X_sub_C` | 30 | Lib.ClassField.HeckeCharacter.Basic 20、Lib.GaloisRep.Main.AllRanks 8、Lib.GaloisRep.Main.AttachedRepresentations 1、Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations 1 |
-| 24 | `_private.Lib.GaloisRep.Main.AllRanks.0.New.GaloisRep.exists_attached_mul_prod_X_sub_C` | 9693 | `New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040` | 2509 | Lib.Weil.MixedModel.IsotropicSplitting 110、Lib.Weil.Construction.FiniteMultiplier 91、Lib.Weil.Construction.HeisenbergModel 87、Lib.Weil.Construction.AdelicRepresentation 85 ほか |
-| 25 | `New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040` | 7183 | `New.GaloisRep.avatarCompatAt_of_isSplit` | 3 | Lib.ClassField.Local.ArtinMap 2、Lib.ClassField.Avatar.LocalGlobalCompatibility 1 |
-| 26 | `New.GaloisRep.avatarCompatAt_of_isSplit` | 7179 | `New.GaloisRep.sphericalCompat_of_odd` | 48 | Lib.Adelic.Unitary.CongruenceLevels 16、Lib.GaloisRep.Main.AttachedRepresentations 10、Lib.PadicHodge.Characters 4、Lib.General.Groups.ProfiniteCharacters 3 ほか |
-| 27 | `New.GaloisRep.sphericalCompat_of_odd` | 7130 | `New.GaloisRep.sphericalCompat_of_split` | 411 | Lib.GaloisRep.BaseChange.CommutingHeckeFamilies 49、Lib.GaloisRep.BaseChange.CongruenceLevelMatching 46、Lib.GaloisRep.BaseChange.PrimeDegreeTransfer 46、Lib.GaloisRep.BaseChange.TwistedTraceIdentity 41 ほか |
-| 28 | `New.GaloisRep.sphericalCompat_of_split` | 6718 | `_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight` | 367 | Lib.GaloisRep.Hilbert90.TameActions 49、Lib.Adelic.Reduction.FirstMinimumShortBases 36、Lib.Adelic.AutomorphicForms.HeckeEigenforms 21、Lib.GaloisRep.Main.SplitCase 20 ほか |
-| 29 | `_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight` | 6350 | `New.GaloisRep.exists_rep_of_cuspidal_type` | 20 | Lib.GaloisRep.Main.SplitCase 12、Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 3、Lib.GaloisRep.WeightCongruence 2、Lib.Adelic.Adeles.Basic 1 ほか |
-| 30 | `New.GaloisRep.exists_rep_of_cuspidal_type` | 6329 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding` | 286 | Lib.PadicHodge.Kisin.PeriodMatrixBasis 46、Lib.PadicHodge.Limit.TraceLimit 33、Lib.PadicHodge.Limit.CrystallineLimit 24、Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations 23 ほか |
-| 31 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding` | 6042 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel` | 1148 | Lib.Shimura.TraceFormula.MarkedDefiniteSums 61、Lib.ClassField.GaloisCohomology.ContinuousCocycles 60、Lib.PadicHodge.Characters 45、Lib.Adelic.Hecke.ClassSums 42 ほか |
-| 32 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel` | 4893 | `New.Variety.Model.exists_galois_rep` | 1444 | Lib.Shimura.ThetaModuli.PELThetaTori 106、Lib.Shimura.Uniformisation.HolomorphicFamilies 66、Lib.Shimura.ComplexTheta.AppellHumbertData 65、Lib.Shimura.ThetaModuli.ThetaFamilyRigidity 54 ほか |
-| 33 | `New.Variety.Model.exists_galois_rep` | 3448 | `New.Variety.Model.jumpsRelAt_of_isEigenQuotient` | 503 | Lib.PadicHodge.Kisin.Charts 71、Lib.PadicComparison.Crystalline.ComparisonMap 45、Lib.PadicComparison.ToricTower 39、Lib.General.LinearAlgebra.SmithAlgorithm 38 ほか |
-| 34 | `New.Variety.Model.jumpsRelAt_of_isEigenQuotient` | 2944 | `New.Variety.Model.isNullHecke_mul_of_kills_weight` | 328 | Lib.PadicHodge.PeriodRings.CrystallineRings 82、Lib.ClassField.Places.GaloisDefs 32、Lib.PadicHodge.PeriodRings.DeRhamPeriods 27、Lib.ClassField.Places.LocalFields 25 ほか |
-| 35 | `New.Variety.Model.isNullHecke_mul_of_kills_weight` | 2615 | `New.Variety.exists_hasHodgeTateWeight` | 1092 | Lib.Adelic.Adeles.Basic 109、Lib.General.Geometry.LineBundles 78、Lib.Cohomology.Hodge.GrothendieckSymbol 53、Lib.Shimura.Uniformisation.AdelicFrames 50 ほか |
-| 36 | `New.Variety.exists_hasHodgeTateWeight` | 1522 | `New.Variety.exists_period_map` | 181 | Lib.PadicComparison.HodgeTate.Map 41、Lib.PadicComparison.HodgeTate.GenericFibre 30、Lib.General.Geometry.EtaleCharts 25、Lib.Cohomology.Hodge.Site 18 ほか |
-| 37 | `New.Variety.exists_period_map` | 1340 | `New.Variety.finite_padic_cohomology` | 74 | Lib.PadicComparison.Primitive.Periods 15、Lib.PadicComparison.Completion 15、Lib.PadicComparison.Primitive.PeriodCoefficients 11、Lib.General.Algebra.AdicCompletion 8 ほか |
-| 38 | `New.Variety.finite_padic_cohomology` | 1265 | `New.Variety.finite_and_primitive_comparison` | 27 | Lib.PadicComparison.Completion 11、Lib.ClassField.Places.GaloisDefs 5、Lib.Cohomology.Etale.EllAdicCohomology 3、Lib.General.Algebra.AdicCompletion 3 ほか |
-| 39 | `New.Variety.finite_and_primitive_comparison` | 1237 | `New.Variety.hasLineFormula_locallyConstant` | 136 | Lib.PadicComparison.Duality.LineIntegration 42、Lib.PadicComparison.Duality.GoodPairs 25、Lib.General.Geometry.EtaleCharts 11、Lib.General.Geometry.PointsOfProperSchemes 9 ほか |
-| 40 | `New.Variety.hasLineFormula_locallyConstant` | 1100 | `New.Variety.hasLineFormula_of_lerayHirsch_ne_zero` | 341 | Lib.PadicHodge.PeriodRings.Ainf 60、Lib.PadicComparison.Descent.AlmostDescent 38、Lib.Cohomology.ProjectiveLine.PerfectLine 36、Lib.PadicComparison.Descent.TestCategory 36 ほか |
-| 41 | `New.Variety.hasLineFormula_of_lerayHirsch_ne_zero` | 758 | `New.Variety.etaOneClass_residueTest_bot_eq_zero` | 161 | Lib.Cohomology.ProjectiveLine.ChernClass 35、Lib.Cohomology.TorsionTheories 26、Lib.Cohomology.Hodge.CupProduct 21、Lib.Cohomology.LerayHirsch 17 ほか |
-| 42 | `New.Variety.etaOneClass_residueTest_bot_eq_zero` | 596 | `New.Variety.isDetectedAtPoints_projLine` | 118 | Lib.Cohomology.Hodge.CupProduct 29、Lib.Cohomology.ProjectiveLine.ChernClass 27、Lib.Cohomology.TorsionTheories 22、Lib.Cohomology.Etale.RelativeChains 10 ほか |
-| 43 | `New.Variety.isDetectedAtPoints_projLine` | 477 | `New.Variety.IdealFamily.isDetectedAtPoints_of_proper` | 5 | Lib.Cohomology.ProjectiveLine.ChernClass 4、Lib.Cohomology.ProperBaseChange.Theorem 1 |
-| 44 | `New.Variety.IdealFamily.isDetectedAtPoints_of_proper` | 471 | `New.Variety.IsProperOver.isOpen_zero_set_and_eq_zero` | 27 | Lib.Cohomology.TorsionTheories 15、Lib.Cohomology.ProperBaseChange.Theorem 6、Lib.Cohomology.Etale.FilteredLimits 2、Lib.Cohomology.Etale.Basic 1 ほか |
-| 45 | `New.Variety.IsProperOver.isOpen_zero_set_and_eq_zero` | 443 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.exists_notMem_map_unitPoints_ι_eq_zero_of_map_residue_eq_zero` | 4 | Lib.Cohomology.ProperBaseChange.Theorem 3、Lib.Cohomology.Etale.DenseSubfunctors 1 |
-| 46 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.exists_notMem_map_unitPoints_ι_eq_zero_of_map_residue_eq_zero` | 438 | `New.Variety.IsProperOver.injective_map_residue` | 3 | Lib.Cohomology.ProperBaseChange.Theorem 3 |
-| 47 | `New.Variety.IsProperOver.injective_map_residue` | 434 | `New.Variety.IsProperOver.proper_base_change` | 5 | Lib.Cohomology.Etale.FilteredLimits 2、Lib.Cohomology.Etale.ProperFunctors 2、Lib.Cohomology.Etale.Basic 1 |
-| 48 | `New.Variety.IsProperOver.proper_base_change` | 428 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre` | 4 | Lib.Cohomology.Etale.ProperFunctors 3、Lib.General.LinearAlgebra.TensorChains 1 |
-| 49 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre` | 423 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces` | 1 | Lib.Cohomology.ProperBaseChange.Theorem 1 |
-| 50 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces` | 421 | `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` | 3 | Lib.Cohomology.Etale.FilteredLimits 2、Lib.General.Algebra.FunctorConstructions 1 |
-| 51 | `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` | 417 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting` | 72 | Lib.Cohomology.ProperBaseChange.SubringSplitting 29、Lib.Cohomology.ProperBaseChange.LineCharts 17、Lib.Cohomology.ProperBaseChange.Theorem 7、Lib.Cohomology.ProperBaseChange.PlaceSpace 6 ほか |
-| 52 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting` | 344 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting` | 16 | Lib.Cohomology.ProperBaseChange.SubringSplitting 11、Lib.Cohomology.Etale.ProperFunctors 3、Lib.Cohomology.ProperBaseChange.Theorem 2 |
-| 53 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting` | 327 | `New.Variety.IsCohomDense.of_affine_cover` | 51 | Lib.Cohomology.ProperBaseChange.PlaceSpace 39、Lib.General.Algebra.AbsIntegrallyClosed 6、Lib.Cohomology.Etale.Basic 3、Lib.Cohomology.ProperBaseChange.SubringSplitting 3 |
+| 0 | `riemannHypothesis` | 27775 | `New.grh` | 1 | New.Main 1 |
+| 1 | `New.grh` | 27773 | `New.eventually_primeRemainder_le_rpow` | 97 | Lib.Analytic.QuadraticTwist 35、Lib.Analytic.DirichletTheta 34、Lib.Analytic.PolyaVinogradov 9、Lib.Analytic.Landau 7 ほか |
+| 2 | `New.eventually_primeRemainder_le_rpow` | 27675 | `New.eventually_primeRemainder_natCast_le` | 3 | New.Reduction.OneSidedBound 3 |
+| 3 | `New.eventually_primeRemainder_natCast_le` | 27671 | `New.Data.primeRemainder_le` | 196 | New.Reduction.Data.Existence 123、Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth 18、Lib.Analytic.PrimeNumberTheorem.Primes 12、Lib.Analytic.PrimeNumberTheorem.Tauberian 12 ほか |
+| 4 | `New.Data.primeRemainder_le` | 27474 | `New.star_inequality` | 15 | New.UpperBound.Size.PrimeSums 10、New.Reduction.Zeros.PrimeError 4、New.Reduction.Data.FieldsAndPlaces 1 |
+| 5 | `New.star_inequality` | 27458 | `New.Data.integral_forms_long` | 2516 | New.UpperBound.Seesaw.EdgePairEvaluation 100、New.UpperBound.ElementaryDivisors.RootLemma 98、New.UpperBound.Seesaw.NeighbourLattice 94、New.Foundation.Objects.LiftLawsModuloN 82 ほか |
+| 6 | `New.Data.integral_forms_long` | 24941 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 1288 | New.Determinant.Chain.PathData 89、New.Determinant.AuxiliaryForms.Turns 82、New.Determinant.AuxiliaryForms.LastPath 70、New.Determinant.Chain.TriangleLifts 55 ほか |
+| 7 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 23652 | `New.exists_isRegularFamily` | 5881 | New.Spanning.Unfolding.Setup 146、New.OneLift.FalseLifts.BottomOfTower 114、New.Spanning.Bessel.Basic 107、Lib.DiscreteSeries.Bruhat.FloorGroups 93 ほか |
+| 8 | `New.exists_isRegularFamily` | 17770 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 61 | New.Congruences.FitTwistsExist 10、New.Reduction.Data.AdmissibleData 7、New.Determinant.Twist.FitTwists 7、New.Foundation.Fields.LevelAndTwists 7 ほか |
+| 9 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 17708 | `New.Selmer.denominatorLe_range_goodLift` | 3267 | New.Congruences.Selmer.SelmerData 76、Lib.CM.Sigma.ThetaSections 66、Lib.General.NumberTheory.GaussValuation 57、Lib.Weil.Construction.ThetaDictionary 57 ほか |
+| 10 | `New.Selmer.denominatorLe_range_goodLift` | 14440 | `New.Selmer.denominatorLe_clearingBound` | 1035 | Lib.Adelic.TraceFormula.LineStabiliser 82、Lib.Adelic.TraceFormula.CoprimeFactors 57、Lib.DiscreteSeries.Character.WeylCharacterFormula 46、Lib.Adelic.TraceFormula.FibreIntegral 46 ほか |
+| 11 | `New.Selmer.denominatorLe_clearingBound` | 13404 | `New.Selmer.exists_operator_det_clearingBound` | 70 | Lib.GLn.Dual 32、New.Foundation.Objects.AuxiliaryPair 9、Lib.Weil.DualPair.Defs 7、Lib.GLn.SchurModule.GramMatrix 6 ほか |
+| 12 | `New.Selmer.exists_operator_det_clearingBound` | 13333 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 20 | Lib.Adelic.AutomorphicForms.PAdicGauge 5、Lib.GLn.SchurModule.TensorModel 4、New.Congruences.FirstOrder.TraceRelations 3、New.Congruences.FirstOrder.DenominatorBound 1 ほか |
+| 13 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 13312 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForms` | 11 | Lib.General.Algebra.SeriesBounds 7、New.Congruences.FirstOrder.HeckeStrings 2、New.Congruences.FirstOrder.DenominatorBound 2 |
+| 14 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForms` | 13300 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForms` | 548 | Lib.LocalGL.Green.HallAlgebra 73、Lib.General.Groups.CharacterTheory 66、Lib.LocalGL.Shintani.CosetDescent 37、Lib.Adelic.AutomorphicForms.PAdicGauge 36 ほか |
+| 15 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForms` | 12751 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 1936 | Lib.PadicHodge.Kisin.Modules 93、New.Congruences.Lifting.ExponentLattices 83、Lib.PadicHodge.Kisin.FrameTheorem 82、New.Congruences.FirstOrder.RibetMatrices 69 ほか |
+| 16 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 10814 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 575 | New.Congruences.FirstOrder.KummerMaps 74、Lib.ClassField.GreenbergWiles.Relations 50、Lib.ClassField.GreenbergWiles.SelmerLevels 41、New.Congruences.FirstOrder.TrianglePrimes 38 ほか |
+| 17 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 10238 | `New.Selmer.eventually_exists_hasRootChain` | 79 | New.Reduction.Data.AdmissibleData 15、New.Congruences.GaloisRepresentations.SelmerHypotheses 13、Lib.GaloisRep.TaylorWiles 12、Lib.ClassField.Local.ArtinMap 5 ほか |
+| 18 | `New.Selmer.eventually_exists_hasRootChain` | 10158 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 11 | New.Congruences.FirstOrder.HeckeStrings 6、Lib.GaloisRep.Main.AllRanks 3、Lib.GaloisRep.Main.SelmerModules 1、New.Congruences.GaloisRepresentations.SelmerHypotheses 1 |
+| 19 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 10146 | `New.Selmer.isRoot_hecke_chain` | 0 |  |
+| 20 | `New.Selmer.isRoot_hecke_chain` | 10145 | `New.Patching.Isotypic.attached_galRep` | 307 | Lib.CM.Sigma.Basic 64、New.Reduction.Data.FieldsAndPlaces 46、Lib.LocalGL.Iwahori.HeckeDegrees 26、New.Foundation.Fields.PrimeDecomposition 24 ほか |
+| 21 | `New.Patching.Isotypic.attached_galRep` | 9837 | `New.Patching.Isotypic.exists_attached` | 2 | Lib.GaloisRep.Main.AllRanks 2 |
+| 22 | `New.Patching.Isotypic.exists_attached` | 9834 | `New.GaloisRep.sphericalCompat_std` | 9 | Lib.GaloisRep.Main.AllRanks 9 |
+| 23 | `New.GaloisRep.sphericalCompat_std` | 9824 | `_private.Lib.GaloisRep.Main.AllRanks.0.New.GaloisRep.exists_attached_mul_prod_X_sub_C` | 38 | Lib.ClassField.HeckeCharacter.Basic 28、Lib.GaloisRep.Main.AllRanks 8、Lib.GaloisRep.Main.AttachedRepresentations 1、Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations 1 |
+| 24 | `_private.Lib.GaloisRep.Main.AllRanks.0.New.GaloisRep.exists_attached_mul_prod_X_sub_C` | 9785 | `New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040` | 2530 | Lib.Weil.MixedModel.IsotropicSplitting 120、Lib.Weil.Construction.FiniteMultiplier 91、Lib.Weil.Construction.HeisenbergModel 87、Lib.Weil.Construction.AdelicRepresentation 85 ほか |
+| 25 | `New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040` | 7254 | `New.GaloisRep.avatarCompatAt_of_isSplit` | 3 | Lib.ClassField.Local.ArtinMap 2、Lib.ClassField.Avatar.LocalGlobalCompatibility 1 |
+| 26 | `New.GaloisRep.avatarCompatAt_of_isSplit` | 7250 | `New.GaloisRep.sphericalCompat_of_odd` | 50 | Lib.Adelic.Unitary.CongruenceLevels 16、Lib.GaloisRep.Main.AttachedRepresentations 10、Lib.ClassField.GaloisCohomology.ProfiniteCharacters 4、Lib.PadicHodge.Characters 4 ほか |
+| 27 | `New.GaloisRep.sphericalCompat_of_odd` | 7199 | `New.GaloisRep.sphericalCompat_of_split` | 419 | Lib.GaloisRep.BaseChange.CongruenceLevelMatching 46、Lib.GaloisRep.BaseChange.PrimeDegreeTransfer 46、Lib.GaloisRep.BaseChange.CommutingHeckeFamilies 41、Lib.GaloisRep.BaseChange.TwistedTraceIdentity 41 ほか |
+| 28 | `New.GaloisRep.sphericalCompat_of_split` | 6779 | `_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight` | 375 | Lib.GaloisRep.Hilbert90.TameActions 52、Lib.Adelic.Reduction.FirstMinimumShortBases 40、Lib.Adelic.AutomorphicForms.HeckeEigenforms 21、Lib.GaloisRep.Main.SplitCase 20 ほか |
+| 29 | `_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight` | 6403 | `New.GaloisRep.exists_rep_of_cuspidal_type` | 20 | Lib.GaloisRep.Main.SplitCase 12、Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 3、Lib.GaloisRep.WeightCongruence 2、Lib.Adelic.Adeles.Basic 1 ほか |
+| 30 | `New.GaloisRep.exists_rep_of_cuspidal_type` | 6382 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding` | 288 | Lib.PadicHodge.Kisin.PeriodMatrixBasis 46、Lib.GaloisRep.Main.TraceLimit 33、Lib.PadicHodge.Limit.CrystallineLimit 24、Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations 23 ほか |
+| 31 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding` | 6093 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel` | 1169 | Lib.Shimura.TraceFormula.MarkedDefiniteSums 61、Lib.ClassField.GaloisCohomology.ContinuousCocycles 60、Lib.PadicHodge.Characters 45、Lib.Adelic.Hecke.ClassSums 42 ほか |
+| 32 | `_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel` | 4923 | `New.Variety.Model.exists_galois_rep` | 1445 | Lib.Shimura.ThetaModuli.PELThetaTori 106、Lib.Shimura.ComplexTheta.AppellHumbertData 65、Lib.Shimura.ThetaModuli.ThetaFamilyRigidity 54、Lib.Shimura.IntegralModel.UniversalFamily 52 ほか |
+| 33 | `New.Variety.Model.exists_galois_rep` | 3477 | `New.Variety.Model.jumpsRelAt_of_isEigenQuotient` | 511 | Lib.PadicHodge.Kisin.Charts 75、Lib.PadicComparison.Crystalline.ComparisonMap 45、Lib.PadicComparison.ToricTower 39、Lib.General.LinearAlgebra.SmithAlgorithm 38 ほか |
+| 34 | `New.Variety.Model.jumpsRelAt_of_isEigenQuotient` | 2965 | `New.Variety.Model.isNullHecke_mul_of_kills_weight` | 342 | Lib.PadicHodge.PeriodRings.CrystallineRings 82、Lib.ClassField.Places.LocalFields 34、Lib.ClassField.Places.GaloisDefs 32、Lib.PadicHodge.PeriodRings.DeRhamPeriods 27 ほか |
+| 35 | `New.Variety.Model.isNullHecke_mul_of_kills_weight` | 2622 | `New.Variety.exists_hasHodgeTateWeight` | 1093 | Lib.Adelic.Adeles.Basic 98、Lib.General.Geometry.LineBundles 78、Lib.Cohomology.Hodge.GrothendieckSymbol 53、Lib.Shimura.Uniformisation.AdelicFrames 50 ほか |
+| 36 | `New.Variety.exists_hasHodgeTateWeight` | 1528 | `New.Variety.exists_period_map` | 181 | Lib.PadicComparison.HodgeTate.Map 41、Lib.PadicComparison.HodgeTate.GenericFibre 30、Lib.General.Geometry.EtaleCharts 25、Lib.Cohomology.Hodge.Site 18 ほか |
+| 37 | `New.Variety.exists_period_map` | 1346 | `New.Variety.finite_padic_cohomology` | 74 | Lib.PadicComparison.Primitive.Periods 15、Lib.PadicComparison.Completion 15、Lib.PadicComparison.Primitive.PeriodCoefficients 11、Lib.General.Algebra.AdicCompletion 8 ほか |
+| 38 | `New.Variety.finite_padic_cohomology` | 1271 | `New.Variety.finite_and_primitive_comparison` | 27 | Lib.PadicComparison.Completion 7、Lib.ClassField.Places.GaloisDefs 5、Lib.Cohomology.Etale.EllAdicCohomology 3、Lib.General.Algebra.DerivedCompleteness 3 ほか |
+| 39 | `New.Variety.finite_and_primitive_comparison` | 1243 | `New.Variety.hasLineFormula_locallyConstant` | 137 | Lib.PadicComparison.Duality.LineIntegration 42、Lib.PadicComparison.Duality.GoodPairs 24、Lib.General.Geometry.PointsOfProperSchemes 9、Lib.General.Geometry.EtaleCharts 8 ほか |
+| 40 | `New.Variety.hasLineFormula_locallyConstant` | 1105 | `New.Variety.hasLineFormula_of_lerayHirsch_ne_zero` | 341 | Lib.PadicHodge.PeriodRings.Ainf 60、Lib.PadicComparison.Descent.AlmostDescent 38、Lib.Cohomology.ProjectiveLine.PerfectLine 36、Lib.PadicComparison.Descent.TestCategory 33 ほか |
+| 41 | `New.Variety.hasLineFormula_of_lerayHirsch_ne_zero` | 763 | `New.Variety.etaOneClass_residueTest_bot_eq_zero` | 161 | Lib.Cohomology.ProjectiveLine.ChernClass 35、Lib.Cohomology.TorsionTheories 26、Lib.Cohomology.Hodge.CupProduct 21、Lib.Cohomology.Hodge.LerayHirsch 17 ほか |
+| 42 | `New.Variety.etaOneClass_residueTest_bot_eq_zero` | 601 | `New.Variety.isDetectedAtPoints_projLine` | 118 | Lib.Cohomology.Hodge.CupProduct 32、Lib.Cohomology.ProjectiveLine.ChernClass 27、Lib.Cohomology.TorsionTheories 22、Lib.Cohomology.Etale.RelativeChains 10 ほか |
+| 43 | `New.Variety.isDetectedAtPoints_projLine` | 482 | `New.Variety.IdealFamily.isDetectedAtPoints_of_proper` | 5 | Lib.Cohomology.ProjectiveLine.ChernClass 4、Lib.Cohomology.ProperBaseChange.Theorem 1 |
+| 44 | `New.Variety.IdealFamily.isDetectedAtPoints_of_proper` | 476 | `New.Variety.IsProperOver.isOpen_zero_set_and_eq_zero` | 27 | Lib.Cohomology.TorsionTheories 15、Lib.Cohomology.ProperBaseChange.Theorem 6、Lib.Cohomology.Etale.FilteredLimits 2、Lib.General.Geometry.AlgebraPoints 1 ほか |
+| 45 | `New.Variety.IsProperOver.isOpen_zero_set_and_eq_zero` | 448 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.exists_notMem_map_unitPoints_ι_eq_zero_of_map_residue_eq_zero` | 4 | Lib.Cohomology.ProperBaseChange.Theorem 3、Lib.Cohomology.Etale.DenseSubfunctors 1 |
+| 46 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.exists_notMem_map_unitPoints_ι_eq_zero_of_map_residue_eq_zero` | 443 | `New.Variety.IsProperOver.injective_map_residue` | 3 | Lib.Cohomology.ProperBaseChange.Theorem 3 |
+| 47 | `New.Variety.IsProperOver.injective_map_residue` | 439 | `New.Variety.IsProperOver.proper_base_change` | 5 | Lib.Cohomology.Etale.FilteredLimits 2、Lib.Cohomology.ProperBaseChange.ProperFunctors 2、Lib.Cohomology.Etale.Basic 1 |
+| 48 | `New.Variety.IsProperOver.proper_base_change` | 433 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre` | 4 | Lib.Cohomology.ProperBaseChange.ProperFunctors 3、Lib.General.LinearAlgebra.TensorChains 1 |
+| 49 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre` | 428 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces` | 1 | Lib.Cohomology.ProperBaseChange.Theorem 1 |
+| 50 | `New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces` | 426 | `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` | 3 | Lib.Cohomology.Etale.FilteredLimits 2、Lib.General.Algebra.FunctorConstructions 1 |
+| 51 | `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` | 422 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting` | 77 | Lib.Cohomology.ProperBaseChange.SubringSplitting 29、Lib.Cohomology.ProperBaseChange.LineCharts 17、Lib.General.Algebra.AbsIntegrallyClosed 9、Lib.Cohomology.ProperBaseChange.Theorem 7 ほか |
+| 52 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting` | 344 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting` | 16 | Lib.Cohomology.ProperBaseChange.SubringSplitting 11、Lib.Cohomology.ProperBaseChange.ProperFunctors 3、Lib.Cohomology.ProperBaseChange.Theorem 2 |
+| 53 | `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting` | 327 | `New.Variety.IsCohomDense.of_affine_cover` | 51 | Lib.Cohomology.ProperBaseChange.PlaceSpace 35、Lib.General.Algebra.AbsIntegrallyClosed 6、Lib.General.Geometry.ProperFunctors 4、Lib.Cohomology.ProperBaseChange.SubringSplitting 3 ほか |
 | 54 | `New.Variety.IsCohomDense.of_affine_cover` | 275 | `New.Variety.IsRelAffine.hasCohomDenseImage_of_lifts` | 4 | Lib.Cohomology.Etale.DenseSubfunctors 2、Lib.Cohomology.Etale.Basic 1、Lib.General.Algebra.FunctorConstructions 1 |
-| 55 | `New.Variety.IsRelAffine.hasCohomDenseImage_of_lifts` | 270 | `New.Variety.IsTestCohomEquiv.of_connected` | 51 | Lib.Cohomology.Etale.FilteredLimits 24、Lib.Cohomology.Etale.Basic 12、Lib.Cohomology.Etale.DenseSubfunctors 6、Lib.Cohomology.Etale.BijectiveComparisons 4 ほか |
-| 56 | `New.Variety.IsTestCohomEquiv.of_connected` | 218 | `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` | 19 | Lib.Cohomology.Etale.FilteredLimits 10、Lib.Cohomology.Etale.ProperFunctors 7、Lib.Cohomology.Etale.Basic 1、Lib.Cohomology.Etale.DenseSubfunctors 1 |
-| 57 | `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` | 198 | `New.Variety.TestCohomology.mayer_vietoris_bijective` | 13 | Lib.Cohomology.Etale.ProperFunctors 7、Lib.Cohomology.Etale.DenseSubfunctors 5、Lib.Cohomology.Etale.FilteredLimits 1 |
-| 58 | `New.Variety.TestCohomology.mayer_vietoris_bijective` | 184 | `New.Variety.HasPartitions.eq_zero_of_zero_ring` | 35 | Lib.Cohomology.Etale.Basic 17、Lib.General.Algebra.AbsIntegrallyClosed 5、Lib.Cohomology.Etale.DenseSubfunctors 5、Lib.Cohomology.Etale.ProperFunctors 2 ほか |
+| 55 | `New.Variety.IsRelAffine.hasCohomDenseImage_of_lifts` | 270 | `New.Variety.IsTestCohomEquiv.of_connected` | 51 | Lib.Cohomology.Etale.FilteredLimits 24、Lib.Cohomology.Etale.Basic 9、Lib.Cohomology.Etale.DenseSubfunctors 5、Lib.Cohomology.Etale.BijectiveComparisons 4 ほか |
+| 56 | `New.Variety.IsTestCohomEquiv.of_connected` | 218 | `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` | 19 | Lib.Cohomology.Etale.FilteredLimits 10、Lib.Cohomology.ProperBaseChange.ProperFunctors 7、Lib.Cohomology.Etale.Basic 1、Lib.Cohomology.Etale.DenseSubfunctors 1 |
+| 57 | `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` | 198 | `New.Variety.TestCohomology.mayer_vietoris_bijective` | 13 | Lib.Cohomology.ProperBaseChange.ProperFunctors 7、Lib.Cohomology.Etale.DenseSubfunctors 5、Lib.Cohomology.Etale.FilteredLimits 1 |
+| 58 | `New.Variety.TestCohomology.mayer_vietoris_bijective` | 184 | `New.Variety.HasPartitions.eq_zero_of_zero_ring` | 35 | Lib.Cohomology.Etale.Basic 12、Lib.General.Algebra.AbsIntegrallyClosed 5、Lib.Cohomology.Etale.DenseSubfunctors 5、Lib.General.Algebra.PreValuationTestRings 4 ほか |
 | 59 | `New.Variety.HasPartitions.eq_zero_of_zero_ring` | 148 | `New.Variety.H.push_bijective_of_points` | 3 | Lib.Cohomology.Etale.Basic 3 |
 | 60 | `New.Variety.H.push_bijective_of_points` | 144 | `New.Variety.Comparison.HasUniversalPoints.isBijective` | 1 | Lib.Cohomology.Etale.Basic 1 |
 | 61 | `New.Variety.Comparison.HasUniversalPoints.isBijective` | 142 | `New.Variety.Comparison.HasUniversalPoints.isBijective_of_isPullback` | 0 |  |
 | 62 | `New.Variety.Comparison.HasUniversalPoints.isBijective_of_isPullback` | 141 | `New.Variety.Comparison.isBijective_of_fibres` | 13 | Lib.Cohomology.Etale.BijectiveComparisons 10、Lib.Cohomology.Etale.Basic 3 |
-| 63 | `New.Variety.Comparison.isBijective_of_fibres` | 127 | `New.Variety.Comparison.bijectiveUpTo_of_cech_pred` | 37 | Lib.Cohomology.Etale.Basic 19、Lib.Cohomology.Etale.BijectiveComparisons 10、Lib.General.Algebra.LongExactSequences 5、Lib.General.Algebra.FunctorConstructions 3 |
-| 64 | `New.Variety.Comparison.bijectiveUpTo_of_cech_pred` | 89 | `New.Variety.Comparison.devissage` | 34 | Lib.Cohomology.Etale.Basic 16、Lib.Cohomology.Etale.BijectiveComparisons 15、Lib.General.Algebra.LongExactSequences 2、Lib.General.Algebra.FunctorConstructions 1 |
-| 65 | `New.Variety.Comparison.devissage` | 54 | `New.Variety.LongExactSeq.Hom.five_lemma` | 22 | Lib.Cohomology.Etale.Basic 13、Lib.General.Algebra.LongExactSequences 4、Lib.Cohomology.Etale.BijectiveComparisons 3、Lib.General.Algebra.FunctorConstructions 2 |
-| 66 | `New.Variety.LongExactSeq.Hom.five_lemma` | 31 | `New.Variety.LongExactSeq.Hom.four_lemma` | 2 | Lib.General.Algebra.LongExactSequences 1、Lib.General.Algebra.FunctorConstructions 1 |
-| 67 | `New.Variety.LongExactSeq.Hom.four_lemma` | 28 | `New.Variety.LongExactSeq.Hom.rotate` | 9 | Lib.General.Algebra.LongExactSequences 9 |
-| 68 | `New.Variety.LongExactSeq.Hom.rotate` | 18 | `New.Variety.LongExactSeq.rotateMap` | 4 | Lib.General.Algebra.LongExactSequences 4 |
+| 63 | `New.Variety.Comparison.isBijective_of_fibres` | 127 | `New.Variety.Comparison.bijectiveUpTo_of_cech_pred` | 37 | Lib.Cohomology.Etale.Basic 13、Lib.Cohomology.Etale.BijectiveComparisons 9、Lib.Cohomology.Etale.LongExactSequences 5、Lib.General.Algebra.RepresentablePointFunctors 4 ほか |
+| 64 | `New.Variety.Comparison.bijectiveUpTo_of_cech_pred` | 89 | `New.Variety.Comparison.devissage` | 34 | Lib.Cohomology.Etale.BijectiveComparisons 15、Lib.Cohomology.Etale.Basic 14、Lib.Cohomology.Etale.LongExactSequences 2、Lib.General.Algebra.AbelianFunctorOperations 2 ほか |
+| 65 | `New.Variety.Comparison.devissage` | 54 | `New.Variety.LongExactSeq.Hom.five_lemma` | 22 | Lib.General.Algebra.AbelianFunctorOperations 8、Lib.Cohomology.Etale.Basic 6、Lib.Cohomology.Etale.LongExactSequences 4、Lib.General.Algebra.FunctorConstructions 2 ほか |
+| 66 | `New.Variety.LongExactSeq.Hom.five_lemma` | 31 | `New.Variety.LongExactSeq.Hom.four_lemma` | 2 | Lib.Cohomology.Etale.LongExactSequences 1、Lib.General.Algebra.FunctorConstructions 1 |
+| 67 | `New.Variety.LongExactSeq.Hom.four_lemma` | 28 | `New.Variety.LongExactSeq.Hom.rotate` | 9 | Lib.Cohomology.Etale.LongExactSequences 9 |
+| 68 | `New.Variety.LongExactSeq.Hom.rotate` | 18 | `New.Variety.LongExactSeq.rotateMap` | 4 | Lib.Cohomology.Etale.LongExactSequences 4 |
 | 69 | `New.Variety.LongExactSeq.rotateMap` | 13 | `New.Variety.LongExactSeq.rotate` | 0 |  |
-| 70 | `New.Variety.LongExactSeq.rotate` | 12 | `New.Variety.LongExactSeq.exact_g_delta` | 4 | Lib.General.Algebra.LongExactSequences 4 |
-| 71 | `New.Variety.LongExactSeq.exact_g_delta` | 7 | `New.Variety.LongExactSeq.g` | 2 | Lib.General.Algebra.LongExactSequences 2 |
-| 72 | `New.Variety.LongExactSeq.g` | 4 | `New.Variety.LongExactSeq.B` | 1 | Lib.General.Algebra.LongExactSequences 1 |
+| 70 | `New.Variety.LongExactSeq.rotate` | 12 | `New.Variety.LongExactSeq.exact_g_delta` | 4 | Lib.Cohomology.Etale.LongExactSequences 4 |
+| 71 | `New.Variety.LongExactSeq.exact_g_delta` | 7 | `New.Variety.LongExactSeq.g` | 2 | Lib.Cohomology.Etale.LongExactSequences 2 |
+| 72 | `New.Variety.LongExactSeq.g` | 4 | `New.Variety.LongExactSeq.B` | 1 | Lib.Cohomology.Etale.LongExactSequences 1 |
 | 73 | `New.Variety.LongExactSeq.B` | 2 | `New.Variety.LongExactSeq` | 0 |  |
 | 74 | `New.Variety.LongExactSeq` | 1 | （ここで枝分かれ） | 0 |  |
 
@@ -278,20 +278,20 @@
 <details><summary>段 4 `New.Data.primeRemainder_le` で新しく加わる 15 宣言</summary>
 
 - thm `New.Parameters.placeClass_placeOfInt_eq_neg_one_iff`（New.Reduction.Data.FieldsAndPlaces）
-- thm `New.Data.card_aPlaces_mul_mainPrimeSum`（New.Reduction.PrimeSums）
-- thm `New.Data.card_filter_mem_bPlaces`（New.Reduction.PrimeSums）
-- thm `New.Data.f_eq_card_aPlaces_mul`（New.Reduction.PrimeSums）
-- thm `New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces`（New.Reduction.PrimeSums）
-- thm `New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart`（New.Reduction.PrimeSums）
-- thm `New.Data.sum_aPlaces_primeSum`（New.Reduction.PrimeSums）
-- thm `New.Data.sum_log_weight`（New.Reduction.PrimeSums）
-- thm `New.Data.totalRemainder_eq`（New.Reduction.PrimeSums）
-- thm `New.lambdaKResidueClass_eq_ite`（New.Reduction.PrimeSums）
-- thm `New.sum_lambdaKResidueClass_mul_posPart`（New.Reduction.PrimeSums）
 - def `New.lambdaKSum`（New.Reduction.Zeros.PrimeError）
 - def `New.primeRemainder`（New.Reduction.Zeros.PrimeError）
 - thm `New.primeRemainder_eq_sum`（New.Reduction.Zeros.PrimeError）
 - thm `New.primeRemainder_eq_sum_posPart`（New.Reduction.Zeros.PrimeError）
+- thm `New.Data.card_aPlaces_mul_mainPrimeSum`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.card_filter_mem_bPlaces`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.f_eq_card_aPlaces_mul`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.sum_aPlaces_primeSum`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.sum_log_weight`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.totalRemainder_eq`（New.UpperBound.Size.PrimeSums）
+- thm `New.lambdaKResidueClass_eq_ite`（New.UpperBound.Size.PrimeSums）
+- thm `New.sum_lambdaKResidueClass_mul_posPart`（New.UpperBound.Size.PrimeSums）
 
 </details>
 
@@ -321,6 +321,14 @@
 - inductive `New.Data.IsRegularFamily`（New.Determinant.Twist.FitTwists）
 - def `New.Data.denominatorBudget`（New.Determinant.Twist.FitTwists）
 - def `New.Data.regularDenominatorBound`（New.Determinant.Twist.FitTwists）
+- thm `New.Data.instHasLogBoundLogCastRealNHAddHDivLogXOfNatLogBIteEqBoolTrue`（New.Foundation.Fields.LevelAndTwists）
+- def `New.Data.logLevelTarget`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.logLevelTarget_eq_logLevelMin`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.logLevelTarget_mem_Icc`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.log_N_mem_Icc`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.log_N_mem_Icc_logLevelTarget`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.weight_le_b`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.log_classNumber_le`（New.Foundation.Fields.Sizes）
 - thm `New.Data.card_GL_resField_eq_card_GL_zmod`（New.Foundation.Objects.LiftChains）
 - thm `New.Data.card_pi_GL_chosenPlace`（New.Foundation.Objects.LiftChains）
 - thm `New.Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX`（New.Foundation.Objects.LiftChains）
@@ -333,24 +341,15 @@
 - thm `New.one_le_rootDiscr`（New.Reduction.Data.AdmissibleData）
 - thm `New.rootDiscr_mem_Icc`（New.Reduction.Data.AdmissibleData）
 - thm `New.sum_log_div_card_mem_Icc`（New.Reduction.Data.AdmissibleData）
-- thm `New.Data.instHasLogBoundLogCastRealNHAddHDivLogXOfNatLogBIteEqBoolTrue`（New.Reduction.Data.LevelAndTwists）
-- def `New.Data.logLevelTarget`（New.Reduction.Data.LevelAndTwists）
-- thm `New.Data.logLevelTarget_eq_logLevelMin`（New.Reduction.Data.LevelAndTwists）
-- thm `New.Data.logLevelTarget_mem_Icc`（New.Reduction.Data.LevelAndTwists）
-- thm `New.Data.log_N_mem_Icc`（New.Reduction.Data.LevelAndTwists）
-- thm `New.Data.log_N_mem_Icc_logLevelTarget`（New.Reduction.Data.LevelAndTwists）
-- thm `New.Data.weight_le_b`（New.Reduction.Data.LevelAndTwists）
 - thm `New.Data.M_mem_Icc`（New.Reduction.Data.Magnitudes）
 - thm `New.Data.instHasLogUpperLogCastRealFactorialOfHMul`（New.Reduction.Data.Magnitudes）
 - thm `New.Data.instHasLogUpperLogHPowRealNatOfHMulCast`（New.Reduction.Data.Magnitudes）
-- thm `New.Data.log_classNumber_le`（New.Reduction.Data.Sizes）
 - def `New.HeightLe`（New.Reduction.Lattices.Heights）
 - thm `New.HeightLe.of_le`（New.Reduction.Lattices.Heights）
 - thm `New.HeightLe.of_mul_le`（New.Reduction.Lattices.Heights）
 - inductive `New.PrimePadicIso`（New.Reduction.Lattices.Heights）
 - def `New.PrimePadicIso.iso`（New.Reduction.Lattices.Heights）
 - def `New.PrimePadicIso.prime`（New.Reduction.Lattices.Heights）
-- thm `New.Filling.encard_le_of_isIntegral_norm_le`（New.Spanning.RemainingTerms.Box）
 - thm `New.Space.card_stdClasses_le`（New.UpperBound.Size.ClassCount）
 - thm `New.Space.isIntegral_conjTranspose_mul_apply`（New.UpperBound.Size.ClassCount）
 - thm `New.Space.norm_gram_apply_le_cube`（New.UpperBound.Size.ClassCount）
@@ -358,15 +357,15 @@
 - thm `New.Space.stdClasses_eq_of_gram_eq`（New.UpperBound.Size.ClassCount）
 - thm `New.Data.card_stdClasses_le_exp`（New.UpperBound.Size.Estimates）
 - thm `New.Data.card_stdClasses_le_exp_mul_log`（New.UpperBound.Size.Estimates）
+- thm `New.Filling.encard_le_of_isIntegral_norm_le`（New.UpperBound.Size.IntegralVectorCounts）
 
 </details>
 
-<details><summary>段 11 `New.Selmer.denominatorLe_clearingBound` で新しく加わる 66 宣言</summary>
+<details><summary>段 11 `New.Selmer.denominatorLe_clearingBound` で新しく加わる 70 宣言</summary>
 
 - def `New.Rows.evalForm`（Lib.Adelic.AutomorphicForms.PAdicGauge）
 - inductive `New.GL.IsDualIsometry`（Lib.GLn.Dual）
 - thm `New.GL.IsDualIsometry.equivariant`（Lib.GLn.Dual）
-- thm `New.GL.IsDualIsometry.exists_inv`（Lib.GLn.Dual）
 - thm `New.GL.IsDualIsometry.gram_eq`（Lib.GLn.Dual）
 - thm `New.GL.IsDualIsometry.mulVec_weylEval`（Lib.GLn.Dual）
 - inductive `New.GL.MixedCartanEmbedding`（Lib.GLn.Dual）
@@ -376,9 +375,12 @@
 - thm `New.GL.columnComplementSign_spec`（Lib.GLn.Dual）
 - thm `New.GL.complementary_columns_symm`（Lib.GLn.Dual）
 - thm `New.GL.diagramWeight_zero_eq_sum_min_mul`（Lib.GLn.Dual）
-- thm `New.GL.exists_int_duality_matrix`（Lib.GLn.Dual）
+- def `New.GL.dualityMatrix`（Lib.GLn.Dual）
+- thm `New.GL.dualityMatrix_isometry`（Lib.GLn.Dual）
+- thm `New.GL.dualityMatrix_spec`（Lib.GLn.Dual）
 - def `New.GL.hodgeStarMatrix`（Lib.GLn.Dual）
 - thm `New.GL.hodgeStarMatrix_spec`（Lib.GLn.Dual）
+- def `New.GL.inverseDualityMatrix`（Lib.GLn.Dual）
 - thm `New.GL.map_intCast_mul`（Lib.GLn.Dual）
 - thm `New.GL.prod_columns_eq_prod_complementary`（Lib.GLn.Dual）
 - thm `New.GL.sign_mul_det_complementary_minor`（Lib.GLn.Dual）
@@ -388,7 +390,6 @@
 - thm `New.columnComplement_injective`（Lib.GLn.Dual）
 - def `New.complementaryMinorColumnEquiv`（Lib.GLn.Dual）
 - def `New.complementaryMinorRowEquiv`（Lib.GLn.Dual）
-- thm `New.exists_isDualIsometry`（Lib.GLn.Dual）
 - def `New.fillingComplement`（Lib.GLn.Dual）
 - thm `New.fillingComplement_apply`（Lib.GLn.Dual）
 - thm `New.fillingComplement_bijective`（Lib.GLn.Dual）
@@ -403,11 +404,10 @@
 - thm `New.GL.hasLeftInv_comulMatrix`（Lib.GLn.SchurModule.GramMatrix）
 - thm `New.GL.vecMul_comulMatrix_eq_iff`（Lib.GLn.SchurModule.GramMatrix）
 - thm `New.schur_mulVec_weylEval_of_schurDetExp_eq_zero`（Lib.GLn.SchurModule.SchurMatrix）
-- def `New.Rows.levelResidueAt`（Lib.General.Algebra.LevelModulus）
-- thm `New.Rows.places_levelModulus`（Lib.General.Algebra.LevelModulus）
 - thm `New.Space.add_apply`（Lib.Weil.Construction.AdelicRepresentation）
 - thm `New.Space.projOn_mem_finitePart`（Lib.Weil.Construction.VacuumProjections）
 - thm `New.Space.rho_finVec_mem_finitePart`（Lib.Weil.Construction.VacuumProjections）
+- inductive `New.Modulus`（Lib.Weil.DualPair.Defs）
 - def `New.Modulus.ResidueRing`（Lib.Weil.DualPair.Defs）
 - def `New.Modulus.ideal`（Lib.Weil.DualPair.Defs）
 - def `New.Modulus.liftFn`（Lib.Weil.DualPair.Defs）
@@ -416,6 +416,10 @@
 - def `New.Modulus.reduction`（Lib.Weil.DualPair.Defs）
 - def `New.Rows.modulusResidue`（Lib.Weil.DualPair.KernelDecay）
 - def `New.vacuumDatum`（Lib.Weil.DualPair.KernelLaws）
+- def `New.LevelPlaces.levelModulus`（Lib.Weil.DualPair.LevelModulus）
+- def `New.Rows.levelResidueAt`（Lib.Weil.DualPair.LevelModulus）
+- thm `New.Rows.places_levelModulus`（Lib.Weil.DualPair.LevelModulus）
+- thm `New.Rows.prod_places_le_iff`（Lib.Weil.DualPair.LevelModulus）
 - thm `New.Space.schrodingerOp_mem_finitePart`（Lib.Weil.MixedModel.NamedData）
 - thm `New.Space.schrodingerOp_mem_finitePart_of_mem`（Lib.Weil.MixedModel.NamedData）
 - def `New.DescentPair.W`（New.Foundation.Objects.AuxiliaryPair）
@@ -447,7 +451,7 @@
 - thm `New.rowSubst_fillingPoly`（Lib.GLn.SchurModule.TensorModel）
 - thm `New.weylGramOver_mul_schur`（Lib.GLn.SchurModule.WeylKernel）
 - thm `New.ellVal_le_iff`（Lib.General.NumberTheory.PadicLimitsValuation）
-- def `New.Selmer.clearingBound`（New.Congruences.ClearingBound）
+- def `New.Selmer.clearingBound`（New.Congruences.FirstOrder.ClearingBound）
 - thm `New.Selmer.exp_le_norm_det_smul_of_ellVal_le`（New.Congruences.FirstOrder.DenominatorBound）
 - thm `New.Selmer.pow_finrank_le_nnnorm_det`（New.Congruences.FirstOrder.HeckeStrings）
 - thm `New.Selmer.add_denominatorError_le_mul_clearingBound`（New.Congruences.FirstOrder.TraceRelations）
@@ -470,6 +474,90 @@
 - thm `New.Selmer.preservesHeckeEigenspaces_toLin_diagonal`（New.Congruences.FirstOrder.DenominatorBound）
 - thm `New.Selmer.exists_diagonal_mem_norm_ge`（New.Congruences.FirstOrder.HeckeStrings）
 - thm `New.Selmer.exists_integral_combination_norm_ge`（New.Congruences.FirstOrder.HeckeStrings）
+
+</details>
+
+<details><summary>段 17 `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` で新しく加わる 79 宣言</summary>
+
+- thm `New.IsFromU1.eq_one_of_mem_inertiaAbove`（Lib.ClassField.Global.CMSplittingCharacters）
+- thm `New.Selmer.cyclotomicChar_eq_one_of_mem_inertiaAbove`（Lib.ClassField.Global.CMSplittingCharacters）
+- thm `New.conjGal_mem_inertiaGroup_iff`（Lib.ClassField.Global.CMSplittingCharacters）
+- thm `New.conjPlace_conjPlace`（Lib.ClassField.Global.CMSplittingCharacters）
+- inductive `New.IsFromU1`（Lib.ClassField.HeckeCharacter.NormOneCharacters）
+- thm `New.IsFromU1.exists_ideleChar`（Lib.ClassField.HeckeCharacter.NormOneCharacters）
+- thm `New.IsFromU1.isLocallyConstant`（Lib.ClassField.HeckeCharacter.NormOneCharacters）
+- thm `New.IsPlaceOver.exists_tameGenerator`（Lib.ClassField.Local.ArtinMap）
+- thm `New.IsPlaceOver.isClosed_tameGeneratorGoodSet`（Lib.ClassField.Local.ArtinMap）
+- def `New.IsPlaceOver.tameGenerator`（Lib.ClassField.Local.ArtinMap）
+- def `New.IsPlaceOver.tameGeneratorGoodSet`（Lib.ClassField.Local.ArtinMap）
+- def `New.IsTameGenerator`（Lib.ClassField.Local.ArtinMap）
+- def `New.placesDividing`（Lib.ClassField.Places.Ideles）
+- thm `New.Cohomology.smul_root_eq_ratio_mul`（Lib.ClassField.Places.TameInertia）
+- thm `New.Patching.Isotypic.iSupIndep_val`（Lib.GaloisRep.Main.AllRanks）
+- thm `New.CMFieldWithRoot5040.toIsCMField`（Lib.GaloisRep.Main.SelmerModules）
+- inductive `New.Patching.BaseLevel`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.Eigensystem`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.IsOffLevel`（Lib.GaloisRep.TaylorWiles）
+- thm `New.Patching.BaseLevel.eventually_isOffLevel`（Lib.GaloisRep.TaylorWiles）
+- thm `New.Patching.BaseLevel.exists_level`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.forms`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.formsOfLevel`（Lib.GaloisRep.TaylorWiles）
+- thm `New.Patching.BaseLevel.instFiniteDimensionalComplexSubtypeForallGfForallWeylIndexInfinitePlaceFstForallForallNatForallIntMemSubmoduleFormsFormsOfLevel`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.instFintypeElemIsotypicEigensystem`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.places`（Lib.GaloisRep.TaylorWiles）
+- def `New.Patching.BaseLevel.repOff`（Lib.GaloisRep.TaylorWiles）
+- thm `New.Patching.Isotypic.eventually_le_eigenformsAt_of_fg`（Lib.GaloisRep.TaylorWiles）
+- def `New.ellVal`（Lib.General.NumberTheory.PadicAlgebraicClosure）
+- def `New.IsAuxiliary`（New.Congruences.Auxiliary.PrimeSets）
+- def `New.Selmer.IsWeakLift`（New.Congruences.FirstOrder.DenominatorBound）
+- thm `New.Selmer.invAvatar_eq_one_of_mem_inertiaAbove`（New.Congruences.FirstOrder.DenominatorBound）
+- thm `New.Selmer.eventually_rootAvoidingIndex_spec`（New.Congruences.FirstOrder.HeckeStrings）
+- def `New.Selmer.rootAvoidingIndex`（New.Congruences.FirstOrder.HeckeStrings）
+- thm `New.Selmer.rootAvoidingIndex_spec`（New.Congruences.FirstOrder.HeckeStrings）
+- def `New.Selmer.rootAvoidingIndices`（New.Congruences.FirstOrder.HeckeStrings）
+- inductive `New.Selmer.IsConjSelfDual`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsConjSelfDual.continuous`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsConjSelfDualOfLevel`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsConjSelfDualOfLevel.toIsConjSelfDual`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsMainSummandLike`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsMainSummandLike.exists_scalar_inertia`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsMainSummandLike.toIsConjSelfDualOfLevel`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.badPlaces`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.conjGal_inv_mem_inertia`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.levelInertiaExponent`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.levelInertiaGenerator`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.placesAboveM`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.placesDividing_union_subset_badPlaces`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsMainSummandWeights`（New.Congruences.LocalLoss.Basic）
+- def `New.Selmer.cmSign`（New.Congruences.LocalLoss.Basic）
+- def `New.Selmer.mainSummandFitsWeight`（New.Congruences.LocalLoss.Basic）
+- def `New.Selmer.mainSummandWeightIndex`（New.Congruences.LocalLoss.Basic）
+- def `New.Selmer.IsAuxTwist`（New.Congruences.Selmer.AuxiliaryTwists）
+- def `New.Selmer.IsTameGeneratorFamily`（New.Congruences.Selmer.AuxiliaryTwists）
+- def `New.Data.ChosenPlace`（New.Foundation.Fields.ChosenPlaces）
+- def `New.Data.IsChosen`（New.Foundation.Fields.ChosenPlaces）
+- def `New.Data.piM`（New.Foundation.Fields.ChosenPlaces）
+- def `New.Data.TameChar.Q`（New.Foundation.Fields.LevelAndTwists）
+- inductive `New.Data.Twist`（New.Foundation.Fields.LevelAndTwists）
+- def `New.Data.Twist.toTameChar`（New.Foundation.Fields.LevelAndTwists）
+- thm `New.Data.instFactPrimeN`（New.Foundation.Fields.LevelAndTwists）
+- def `New.Data.chosenPlace`（New.Foundation.Objects.LabelsAndIndexTypes）
+- def `New.Data.chosenGroupOrder`（New.Foundation.Objects.LiftChains）
+- thm `New.Data.N_prime`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.gap`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.halfGap`（New.Reduction.Data.AdmissibleData）
+- thm `New.Data.instFactPrimeLevelPrime`（New.Reduction.Data.AdmissibleData）
+- thm `New.Data.instNeZeroNatM`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.k`（New.Reduction.Data.AdmissibleData）
+- thm `New.Data.levelPrime_prime`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.liftWeight`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.m`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.piMBar`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.r`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.shiftedWeight`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.t`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.weight`（New.Reduction.Data.AdmissibleData）
+- def `New.Data.Φ`（New.Reduction.Data.AdmissibleData）
 
 </details>
 
@@ -510,26 +598,34 @@
 
 </details>
 
-<details><summary>段 23 `New.GaloisRep.sphericalCompat_std` で新しく加わる 30 宣言</summary>
+<details><summary>段 23 `New.GaloisRep.sphericalCompat_std` で新しく加わる 38 宣言</summary>
 
 - thm `New.AutChar.HasWeight.exists_pow_eq_prod`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.AutChar.eq_of_mem_integralU1`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.AutChar.exists_hasWeight_of_prod_eq_one`（Lib.ClassField.HeckeCharacter.Basic）
+- def `New.AutChar.integralWeightHom`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.AutChar.norm_one_and_continuous_of_weightFormula`（Lib.ClassField.HeckeCharacter.Basic）
 - def `New.AutChar.ofComplexHom`（Lib.ClassField.HeckeCharacter.Basic）
+- def `New.AutChar.ofIntegralWeightExtension`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.AutChar.ofIntegralWeightExtension_spec`（Lib.ClassField.HeckeCharacter.Basic）
 - def `New.AutChar.ofWeightFormula`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.AutChar.ofWeightFormula_spec`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.AutChar.weightConditions_of_extension`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.divStar_principalIdele_mem_sup`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.exists_mk_divStar_eq`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.exists_snd_div_divStar_finIdeleIncl_eq_one`（Lib.ClassField.HeckeCharacter.Basic）
-- thm `New.exists_unitary_of_mem_rationalU1`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.finite_u1_classGroup`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.isOpen_integralU1`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.mem_integralU1_of_snd_eq_one`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.norm_map_unitary`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.pow_torsionOrder_eq_one`（Lib.ClassField.HeckeCharacter.Basic）
+- def `New.rationalAdeleEquiv`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.rationalAdeleEquiv_symm_mem_unitary`（Lib.ClassField.HeckeCharacter.Basic）
 - def `New.rationalU1`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `New.reduceAt_eq_one_of_mem_integralU1`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.snd_div_divStar_finIdeleIncl_eq_one_of_mul_star_eq`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.toAdele_unitaryOfRationalAdele`（Lib.ClassField.HeckeCharacter.Basic）
+- def `New.unitaryOfRationalAdele`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `_private.Lib.ClassField.HeckeCharacter.Basic.0.New.mem_integralU1_iff`（Lib.ClassField.HeckeCharacter.Basic）
 - thm `_private.Lib.ClassField.HeckeCharacter.Basic.0.New.reduceAt_eq_one_iff`（Lib.ClassField.HeckeCharacter.Basic）
 - def `New.AlgHeckeChar.heckeChar`（Lib.GaloisRep.Main.AllRanks）
@@ -553,7 +649,7 @@
 
 </details>
 
-<details><summary>段 26 `New.GaloisRep.avatarCompatAt_of_isSplit` で新しく加わる 48 宣言</summary>
+<details><summary>段 26 `New.GaloisRep.avatarCompatAt_of_isSplit` で新しく加わる 50 宣言</summary>
 
 - thm `New.deltaForm_apply`（Lib.Adelic.AutomorphicForms.HeckeEigenforms）
 - def `New.freeLevelEquiv`（Lib.Adelic.AutomorphicForms.HeckeEigenforms）
@@ -579,7 +675,12 @@
 - thm `New.stdSpace_J`（Lib.Adelic.Unitary.Defs）
 - thm `New.GaloisRep.exists_eigenform_rank_one`（Lib.ClassField.Avatar.LocalGlobalCompatibility）
 - def `New.instDivisibleByDiscreteUnitsInt`（Lib.ClassField.GaloisCohomology.KummerCyclicClasses）
+- thm `New.QZ.exists_extend`（Lib.ClassField.GaloisCohomology.ProfiniteCharacters）
+- thm `New.exists_monoidHom_extend`（Lib.ClassField.GaloisCohomology.ProfiniteCharacters）
+- def `New.quotientCharacterPullback`（Lib.ClassField.GaloisCohomology.ProfiniteCharacters）
+- thm `New.quotientCharacterPullback_spec`（Lib.ClassField.GaloisCohomology.ProfiniteCharacters）
 - def `New.divStar`（Lib.ClassField.HeckeCharacter.Basic）
+- thm `New.IsPlaceOver.exists_localArtin_eq_of_isFrob`（Lib.ClassField.Local.ArtinMap）
 - thm `New.GaloisRep.Attached.exists_det_eq_avatar`（Lib.GaloisRep.Main.AttachedRepresentations）
 - thm `New.HasHeckePolyAt.rightRegular_ofSplitPlace_scalar`（Lib.GaloisRep.Main.AttachedRepresentations）
 - inductive `New.IsRankOneCharacter`（Lib.GaloisRep.Main.AttachedRepresentations）
@@ -590,9 +691,6 @@
 - thm `New.continuous_scalarFin_divStar`（Lib.GaloisRep.Main.AttachedRepresentations）
 - thm `New.exists_character_of_eigenvalues`（Lib.GaloisRep.Main.AttachedRepresentations）
 - thm `New.scalarFin_divStar_locIdele`（Lib.GaloisRep.Main.AttachedRepresentations）
-- thm `New.exists_monoidHom_extend`（Lib.General.Groups.ProfiniteCharacters）
-- def `New.quotientCharacterPullback`（Lib.General.Groups.ProfiniteCharacters）
-- thm `New.quotientCharacterPullback_spec`（Lib.General.Groups.ProfiniteCharacters）
 - thm `New.AlgHeckeChar.avatar_frob`（Lib.PadicHodge.Characters）
 - thm `New.AlgHeckeChar.eventually_avatar_frob`（Lib.PadicHodge.Characters）
 - thm `New.GaloisRep.IsFiniteTypeAt.twist`（Lib.PadicHodge.Characters）
@@ -646,7 +744,6 @@
 - def `New.adicMap`（Lib.General.Algebra.AdicCompletion）
 - thm `New.adicMap_algebraMap`（Lib.General.Algebra.AdicCompletion）
 - thm `New.evalₐ_adicMap`（Lib.General.Algebra.AdicCompletion）
-- thm `New.Variety.Comparison.IsBijective.baseChangeMap_bijective_iff`（Lib.General.Algebra.CohomologyBaseChange）
 - thm `New.Variety.Comparison.IsBijective.of_mod`（Lib.PadicComparison.Completion）
 - thm `New.Variety.HasFlatBaseChange.isBijective_of_isReductionMod`（Lib.PadicComparison.Completion）
 - thm `New.Variety.IsCompleteTorsionFree.isSMulRegular_natCast`（Lib.PadicComparison.Completion）
@@ -662,6 +759,7 @@
 - thm `_private.Lib.PadicComparison.Completion.0.New.Variety.exists_dvd_sub_algebraMap`（Lib.PadicComparison.Completion）
 - def `_private.Lib.PadicComparison.Completion.0.New.Variety.partialSums`（Lib.PadicComparison.Completion）
 - def `_private.Lib.PadicComparison.Completion.0.New.Variety.partialSums.match_1.splitter`（Lib.PadicComparison.Completion）
+- thm `New.Variety.Comparison.IsBijective.baseChangeMap_bijective_iff`（Lib.PadicComparison.Descent.CohomologyBaseChange）
 - thm `New.Variety.IsReductionMod.bijective_rTensor`（Lib.PadicComparison.Descent.TestCategory）
 - thm `New.Variety.IsReductionMod.lTensor`（Lib.PadicComparison.Descent.TestCategory）
 - thm `New.Variety.IsReductionMod.surjective`（Lib.PadicComparison.Descent.TestCategory）
@@ -717,28 +815,28 @@
 - thm `New.instIsAlgClosedΩ`（Lib.ClassField.Places.GaloisDefs）
 - thm `New.instIsAlgebraicRatΩ`（Lib.ClassField.Places.GaloisDefs）
 - def `New.Ω`（Lib.ClassField.Places.GaloisDefs）
-- def `New.Variety.piAbFunctor`（Lib.Cohomology.Etale.Basic）
+- def `New.Variety.ModShortExact`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.piAbFunctor.π`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.ellAdicCoeff`（Lib.Cohomology.Etale.EllAdicCohomology）
 - thm `New.Variety.exists_ellAdicCoeff_modShortExact`（Lib.Cohomology.Etale.EllAdicCohomology）
 - thm `New.Variety.finite_H_ellAdicCoeff`（Lib.Cohomology.Etale.EllAdicCohomology）
+- thm `New.Variety.H.pi_bijective`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.piAbFunctor.lift`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.perfectRing_locConstAlg`（Lib.Cohomology.Etale.PadicTestAlgebras）
+- def `New.Variety.piAbFunctor`（Lib.General.Algebra.AbelianFunctorOperations）
 - thm `New.Variety.IsCompleteTorsionFree.complete`（Lib.General.Algebra.AdicCompletion）
 - def `New.Variety.IsDerivedComplete`（Lib.General.Algebra.AdicCompletion）
 - thm `New.isAdicComplete_over_base`（Lib.General.Algebra.AdicCompletion）
-- thm `New.Variety.H.pi_bijective`（Lib.General.Algebra.LongExactSequences）
-- def `New.Variety.piAbFunctor.lift`（Lib.General.Algebra.LongExactSequences）
+- thm `New.Variety.IsDerivedComplete.exists_apply_eq_of_approx`（Lib.General.Algebra.DerivedCompleteness）
+- thm `New.Variety.IsDerivedComplete.of_isAdicComplete`（Lib.General.Algebra.DerivedCompleteness）
+- thm `New.Variety.IsDerivedComplete.pi`（Lib.General.Algebra.DerivedCompleteness）
 - thm `New.Variety.IsCompleteTorsionFree.isDerivedComplete`（Lib.PadicComparison.Completion）
 - thm `New.Variety.IsDerivedComplete.cohomology`（Lib.PadicComparison.Completion）
 - thm `New.Variety.IsDerivedComplete.congr`（Lib.PadicComparison.Completion）
-- thm `New.Variety.IsDerivedComplete.exists_apply_eq_of_approx`（Lib.PadicComparison.Completion）
-- thm `New.Variety.IsDerivedComplete.of_isAdicComplete`（Lib.PadicComparison.Completion）
 - thm `New.Variety.IsDerivedComplete.of_retract`（Lib.PadicComparison.Completion）
-- thm `New.Variety.IsDerivedComplete.pi`（Lib.PadicComparison.Completion）
-- def `New.Variety.ModShortExact`（Lib.PadicComparison.Completion）
 - thm `New.Variety.ModShortExact.exists_smul_eq_of_push_eq_zero`（Lib.PadicComparison.Completion）
 - thm `New.Variety.modShortExact_of_isReductionMod`（Lib.PadicComparison.Completion）
 - thm `New.Variety.modShortExact_of_isSMulRegular_of_isReductionMod`（Lib.PadicComparison.Completion）
-- thm `New.Variety.perfectRing_locConstAlg`（Lib.PadicComparison.Descent.TestCategory）
 
 </details>
 
@@ -754,7 +852,6 @@
 
 <details><summary>段 44 `New.Variety.IdealFamily.isDetectedAtPoints_of_proper` で新しく加わる 27 宣言</summary>
 
-- def `New.Variety.CommAlg.homOfRingHom`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsCohomContinuous.isFilteredColimit_adjoin`（Lib.Cohomology.Etale.FilteredLimits）
 - thm `_private.Lib.Cohomology.Etale.FilteredLimits.0.New.Variety.IsCohomContinuous.baseChange_cocone`（Lib.Cohomology.Etale.FilteredLimits）
 - def `New.Variety.testOfPoint`（Lib.Cohomology.ProjectiveLine.ChernClass）
@@ -781,6 +878,7 @@
 - def `New.Variety.sectionLift`（Lib.Cohomology.TorsionTheories）
 - def `New.Variety.CommAlg`（Lib.General.Algebra.FunctorConstructions）
 - thm `New.nullstellensatz_exists_le_ker`（Lib.General.Algebra.MultivariatePolynomials）
+- def `New.Variety.CommAlg.homOfRingHom`（Lib.General.Geometry.AlgebraPoints）
 
 </details>
 
@@ -806,16 +904,16 @@
 - def `New.Variety.baseChangeOf`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.baseChangeFunctor`（Lib.Cohomology.Etale.FilteredLimits）
 - def `New.Variety.baseChangeTransition`（Lib.Cohomology.Etale.FilteredLimits）
-- thm `New.Variety.IsProperOver.baseChange`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.isProperOver_id_reprBy`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.IsProperOver.baseChange`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.isProperOver_id_reprBy`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 
 </details>
 
 <details><summary>段 48 `New.Variety.IsProperOver.proper_base_change` で新しく加わる 4 宣言</summary>
 
-- thm `New.Variety.IsProperOver.exists_valuativeLift_hasCohomDenseImage`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsProperOver.hasCohomDenseImage_of_surjective`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsProperOver.of_isPullback`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.IsProperOver.exists_valuativeLift_hasCohomDenseImage`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsProperOver.hasCohomDenseImage_of_surjective`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsProperOver.of_isPullback`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 - thm `New.Variety.instFlatOfIsDomainOfIsBezoutOfIsTorsionFree_lib`（Lib.General.LinearAlgebra.TensorChains）
 
 </details>
@@ -834,14 +932,11 @@
 
 </details>
 
-<details><summary>段 51 `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` で新しく加わる 72 宣言</summary>
+<details><summary>段 51 `New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn` で新しく加わる 77 宣言</summary>
 
 - thm `New.Variety.exists_map_dvd_of_mem_map`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.instIsAlgClosedResidueField_lib`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsCohomContinuous.of_isRelAffine`（Lib.Cohomology.Etale.FilteredLimits）
 - thm `New.Variety.exists_ringHom_of_locallyConstant`（Lib.Cohomology.Etale.PadicTestAlgebras）
-- thm `New.Variety.IsProperOver.isCohomContinuous`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsProperOver.isRelAffine_pointMap`（Lib.Cohomology.Etale.ProperFunctors）
 - def `New.Variety.IsLineChartCase`（Lib.Cohomology.ProperBaseChange.LineCharts）
 - thm `New.Variety.eventually_mem_span_closure`（Lib.Cohomology.ProperBaseChange.LineCharts）
 - thm `New.Variety.exists_common_lift_of_isIdempotentElem`（Lib.Cohomology.ProperBaseChange.LineCharts）
@@ -859,12 +954,13 @@
 - thm `_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.exists_pow_smul_mem_range_of_pow_succ_smul_mem_range`（Lib.Cohomology.ProperBaseChange.LineCharts）
 - thm `_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.isPrimitiveRoot_map_of_isRoot_cyclotomic`（Lib.Cohomology.ProperBaseChange.LineCharts）
 - thm `_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.mem_span_range_zpowers_of_mem_adjoin`（Lib.Cohomology.ProperBaseChange.LineCharts）
-- thm `New.Variety.IsProperOver.valuative_cover`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - thm `New.Variety.ResiduePlace.baseRingMap_mem_placeGraph`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - thm `New.Variety.ResiduePlace.exists_eq_projHom_comp_of_le_finiteValueSubring`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - thm `New.Variety.ResiduePlace.isProperOver_placeSpace`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - thm `New.Variety.ResiduePlace.isRelAffine_killingPlaces`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - thm `New.Variety.ResiduePlace.mem_fractionGraph_projHom`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
+- thm `New.Variety.IsProperOver.isCohomContinuous`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsProperOver.isRelAffine_pointMap`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_notMem_and_inv_notMem`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
 - thm `New.Variety.IsAbsIntegrallyClosed.isLocalization_away`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
 - thm `New.Variety.IsAbsIntegrallyClosed.isLocalization_away_integralClosureAdjoin`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
@@ -901,21 +997,28 @@
 - def `New.Variety.ResiduePlace.valueMap`（Lib.Cohomology.ProperBaseChange.Theorem）
 - thm `New.Variety.absIntegrallyClosedSubrings.exists_cocone_iSup`（Lib.Cohomology.ProperBaseChange.Theorem）
 - thm `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.residueValue_apply`（Lib.Cohomology.ProperBaseChange.Theorem）
+- thm `New.Variety.IsAbsIntegrallyClosed.exists_matchingRootIndex`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.IsAbsIntegrallyClosed.exists_orderedMonicFactors`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_pow_eq`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_pow_sub_mul_eq`（Lib.General.Algebra.AbsIntegrallyClosed）
-- thm `New.Variety.IsAbsIntegrallyClosed.exists_root_map_eq`（Lib.General.Algebra.AbsIntegrallyClosed）
+- def `New.Variety.IsAbsIntegrallyClosed.firstMatchingRoot`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.IsAbsIntegrallyClosed.firstMatchingRoot_spec`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.mem_range_of_isIntegralElem`（Lib.General.Algebra.AbsIntegrallyClosed）
+- def `New.Variety.IsAbsIntegrallyClosed.powerRootPolynomial`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.IsAbsIntegrallyClosed.powerRootPolynomial_spec`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.instIsAlgClosedResidueField_lib`（Lib.General.Algebra.AbsIntegrallyClosedLocalInstances）
 - inductive `New.ThePrime`（Lib.General.Algebra.AdicCompletion）
 - thm `New.ThePrime.toFact`（Lib.General.Algebra.AdicCompletion）
 - thm `New.Variety.IsAbsIntegrallyClosedLocal.multivariate_hensel`（Lib.General.Algebra.MultivariatePolynomials）
+- thm `New.Variety.IsProperOver.valuative_cover`（Lib.General.Geometry.ProperFunctors）
 
 </details>
 
 <details><summary>段 52 `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting` で新しく加わる 16 宣言</summary>
 
-- thm `New.Variety.TestCohomology.mayer_vietoris_injective`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.TestCohomology.mayer_vietoris_injective_of_sub_surjective`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.map_biprod_lift_neg_biprodAddEquiv_symm`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.TestCohomology.mayer_vietoris_injective`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.TestCohomology.mayer_vietoris_injective_of_sub_surjective`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.map_biprod_lift_neg_biprodAddEquiv_symm`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 - inductive `New.Variety.IsMayerVietorisExact`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
 - thm `New.Variety.IsMayerVietorisExact.exists_eq_sub`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
 - thm `New.Variety.IsMayerVietorisExact.exists_glue`（Lib.Cohomology.ProperBaseChange.SubringSplitting）
@@ -934,13 +1037,6 @@
 
 <details><summary>段 53 `_private.Lib.Cohomology.ProperBaseChange.Theorem.0.New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting` で新しく加わる 51 宣言</summary>
 
-- thm `New.Variety.instIsAbsIntegrallyClosedLocal`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.instIsAbsIntegrallyClosedLocalSubtypeMemValuationSubring`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.isTest_of_preValuationRing`（Lib.Cohomology.Etale.Basic）
-- inductive `New.Variety.IsProperOver`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
-- thm `New.Variety.IsProperOver.diagonal_closed`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
-- thm `New.Variety.IsProperOver.ext_of_jointly_injective`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
-- thm `New.Variety.IsProperOver.injective_map_valuationSubring`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - inductive `New.Variety.ResiduePlace`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - def `New.Variety.ResiduePlace.PlaceField`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
 - inductive `New.Variety.ResiduePlace.ValuativeLift`（Lib.Cohomology.ProperBaseChange.PlaceSpace）
@@ -985,6 +1081,13 @@
 - thm `New.Variety.IsAbsIntegrallyClosedLocal.toIsDomain`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosedLocal.toIsLocalRing`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.instIsAbsIntegrallyClosedOfIsAlgClosed`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.instIsAbsIntegrallyClosedLocal`（Lib.General.Algebra.AbsIntegrallyClosedLocalInstances）
+- thm `New.Variety.instIsAbsIntegrallyClosedLocalSubtypeMemValuationSubring`（Lib.General.Algebra.AbsIntegrallyClosedLocalInstances）
+- thm `New.Variety.isTest_of_preValuationRing`（Lib.General.Algebra.PreValuationTestRings）
+- inductive `New.Variety.IsProperOver`（Lib.General.Geometry.ProperFunctors）
+- thm `New.Variety.IsProperOver.diagonal_closed`（Lib.General.Geometry.ProperFunctors）
+- thm `New.Variety.IsProperOver.ext_of_jointly_injective`（Lib.General.Geometry.ProperFunctors）
+- thm `New.Variety.IsProperOver.injective_map_valuationSubring`（Lib.General.Geometry.ProperFunctors）
 
 </details>
 
@@ -1004,11 +1107,8 @@
 - thm `New.Variety.IsTest.exists_valuationSubring_atPrime`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsTest.localization`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsTest.pi`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.baseRingMap`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.baseRingMap_map`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.exists_associated_localization`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.locallyConstant_mem_of_indicator`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.reprMap`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.unitPoints`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.zeroPoints`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.Comparison.bijectiveUpTo_congr`（Lib.Cohomology.Etale.BijectiveComparisons）
@@ -1018,7 +1118,6 @@
 - thm `New.Variety.HasPartitions.isCohomDense_partition`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.bijective_map_prod_map_of_idempotent`（Lib.Cohomology.Etale.DenseSubfunctors）
 - def `New.Variety.elemKillingMaps`（Lib.Cohomology.Etale.DenseSubfunctors）
-- thm `New.Variety.exists_dvd_idempotent_of_notMem`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.pointMap_bijective_of_existsUnique`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.preimage_pointMap_elemKillingMaps_sup`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.ContinuousUpTo.of_cech`（Lib.Cohomology.Etale.FilteredLimits）
@@ -1045,11 +1144,15 @@
 - thm `New.Variety.map_locConstClass`（Lib.Cohomology.Etale.FilteredLimits）
 - def `New.Variety.pullbackOver`（Lib.Cohomology.Etale.FilteredLimits）
 - thm `New.Variety.unitPoints_le_range_reprMap`（Lib.Cohomology.Etale.FilteredLimits）
-- thm `New.Variety.isZeroLocusFamily_zeroPoints`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.isZeroLocusFamily_zeroPoints`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_eval₂_eq_zero`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.isAlgClosed`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.of_isLocalization`（Lib.General.Algebra.AbsIntegrallyClosed）
 - inductive `New.Variety.IsAbsIntegrallyClosedLocal`（Lib.General.Algebra.AbsIntegrallyClosed）
+- thm `New.Variety.exists_dvd_idempotent_of_notMem`（Lib.General.Algebra.AbsIntegrallyClosedLocalInstances）
+- def `New.Variety.baseRingMap`（Lib.General.Algebra.RepresentablePointFunctors）
+- thm `New.Variety.baseRingMap_map`（Lib.General.Algebra.RepresentablePointFunctors）
+- def `New.Variety.reprMap`（Lib.General.Algebra.RepresentablePointFunctors）
 
 </details>
 
@@ -1067,17 +1170,17 @@
 - def `New.Variety.cohomologyFunctor`（Lib.Cohomology.Etale.FilteredLimits）
 - thm `New.Variety.isFilteredColimit_iff_bijective`（Lib.Cohomology.Etale.FilteredLimits）
 - def `New.Variety.onTests`（Lib.Cohomology.Etale.FilteredLimits）
-- thm `New.Variety.IsRelAffine.preimage`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.isRelAffine`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.mem_bot`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.forall_gt_of_chain_counterexample`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.injective_of_isFilteredColimit_of_map_eq_zero`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.surjective_of_isFilteredColimit_of_exists_lift`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.bijective_map_fromPreimage_or_exists_isIdempotentElem`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.IsRelAffine.preimage`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.isRelAffine`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.mem_bot`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.forall_gt_of_chain_counterexample`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.injective_of_isFilteredColimit_of_map_eq_zero`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.surjective_of_isFilteredColimit_of_exists_lift`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.bijective_map_fromPreimage_or_exists_isIdempotentElem`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 
 </details>
 
-<details><summary>段 57 `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` で新しく加わる 13 宣言</summary>
+<details><summary>段 57 `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.bijective_prod_map_sup_span_of_isCohomDense` で新しく加わる 13 宣言</summary>
 
 - thm `New.Variety.IsCohomDense.mono`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.IsCohomDense.of_preimage_le`（Lib.Cohomology.Etale.DenseSubfunctors）
@@ -1085,13 +1188,13 @@
 - thm `New.Variety.IsCohomDense.preimage`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.IsCohomDense.trans`（Lib.Cohomology.Etale.DenseSubfunctors）
 - def `New.Variety.IsRelAffine`（Lib.Cohomology.Etale.FilteredLimits）
-- inductive `New.Variety.IsZeroLocusFamily`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.antitone`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.antitone_preimage`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.mem_sSup_iff`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.mem_sup_iff`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.subsingleton_of_mem_span_of_mem_span_one_sub`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `New.Variety.IsZeroLocusFamily.subsingleton_of_mem_top`（Lib.Cohomology.Etale.ProperFunctors）
+- inductive `New.Variety.IsZeroLocusFamily`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.antitone`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.antitone_preimage`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.mem_sSup_iff`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.mem_sup_iff`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.subsingleton_of_mem_span_of_mem_span_one_sub`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `New.Variety.IsZeroLocusFamily.subsingleton_of_mem_top`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 
 </details>
 
@@ -1100,13 +1203,8 @@
 - def `New.Variety.IsCohomDense`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsCohomEquiv.comp_iff`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsComparableRing.id`（Lib.Cohomology.Etale.Basic）
-- inductive `New.Variety.IsTest`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsTest.isComparableRing`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsTest.isComparableRing_of_associated`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsTest.isReduced`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.IsTest.quotient`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsTest.toIsAbsIntegrallyClosed`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.PointFunctor`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.TestCohomology.map`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.TestRing`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.liftCoeff`（Lib.Cohomology.Etale.Basic）
@@ -1120,18 +1218,23 @@
 - thm `New.Variety.hasPartitions_locConstCoeff`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.isCohomEquiv_iff_range`（Lib.Cohomology.Etale.DenseSubfunctors）
 - thm `New.Variety.mayer_vietoris_shortExact`（Lib.Cohomology.Etale.DenseSubfunctors）
-- thm `New.Variety.TestCohomology.isCohomEquiv_sup_of_isCohomDense`（Lib.Cohomology.Etale.ProperFunctors）
-- thm `_private.Lib.Cohomology.Etale.ProperFunctors.0.New.Variety.TestCohomology.prod_map_homOfLe_eq_comp`（Lib.Cohomology.Etale.ProperFunctors）
+- thm `New.Variety.LongExactSeq.f_injective_of_g_surjective`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.isCohomEquiv_quotient_of_acyclic`（Lib.Cohomology.Etale.LongExactSequences）
 - def `New.Variety.H.add`（Lib.Cohomology.Hodge.CupProduct）
 - def `New.Variety.addCommGroupH`（Lib.Cohomology.Hodge.CupProduct）
+- thm `New.Variety.TestCohomology.isCohomEquiv_sup_of_isCohomDense`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
+- thm `_private.Lib.Cohomology.ProperBaseChange.ProperFunctors.0.New.Variety.TestCohomology.prod_map_homOfLe_eq_comp`（Lib.Cohomology.ProperBaseChange.ProperFunctors）
 - inductive `New.Variety.IsAbsIntegrallyClosed`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_root`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.exists_root_of_coeffs_subset_range`（Lib.General.Algebra.AbsIntegrallyClosed）
 - thm `New.Variety.IsAbsIntegrallyClosed.of_surjective`（Lib.General.Algebra.AbsIntegrallyClosed）
 - def `New.Variety.IsComparableRing`（Lib.General.Algebra.AbsIntegrallyClosed）
 - def `CategoryTheory.Subfunctor.whisker`（Lib.General.Algebra.FunctorConstructions）
-- thm `New.Variety.LongExactSeq.f_injective_of_g_surjective`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.isCohomEquiv_quotient_of_acyclic`（Lib.General.Algebra.LongExactSequences）
+- inductive `New.Variety.IsTest`（Lib.General.Algebra.PreValuationTestRings）
+- thm `New.Variety.IsTest.isComparableRing`（Lib.General.Algebra.PreValuationTestRings）
+- thm `New.Variety.IsTest.isReduced`（Lib.General.Algebra.PreValuationTestRings）
+- thm `New.Variety.IsTest.toIsAbsIntegrallyClosed`（Lib.General.Algebra.PreValuationTestRings）
+- def `New.Variety.PointFunctor`（Lib.General.Algebra.RepresentablePointFunctors）
 
 </details>
 
@@ -1181,13 +1284,7 @@
 - def `New.Variety.fibreProd`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.fibreProd.fst`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.fibreProd.snd`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.instIsGrothendieckAbelianAbFunctor`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.mapExactFunctor_mapExactFunctor`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.pointMap`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.reprBy`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.reprFunctor`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.sigma.desc`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.sigma.ι`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.Comparison.IsBijective.precomp_of_bijective`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.Comparison.IsBijective.trans`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.Comparison.IsBijective.trans_iff`（Lib.Cohomology.Etale.BijectiveComparisons）
@@ -1197,15 +1294,21 @@
 - thm `New.Variety.isCohomEquiv_iff_isBijective`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.isPullback_fibreProd`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.isPullback_iff`（Lib.Cohomology.Etale.BijectiveComparisons）
-- thm `New.Variety.pointMap_comp`（Lib.Cohomology.Etale.BijectiveComparisons）
+- thm `New.Variety.Comparison.bijective_iff_of_comm_sq`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.Comparison.pull_hom_covariant`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.H.sigma_bijective`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.bijective_succ_family`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.LongExactSeq.covariant`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.instIsGrothendieckAbelianAbFunctor`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.sigma.desc`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.sigma.ι`（Lib.General.Algebra.AbelianFunctorOperations）
 - def `New.Variety.IsPointwiseSurjective`（Lib.General.Algebra.FunctorConstructions）
 - def `New.Variety.freeAb.homEquiv`（Lib.General.Algebra.FunctorConstructions）
 - def `New.Variety.sigma`（Lib.General.Algebra.FunctorConstructions）
-- thm `New.Variety.Comparison.bijective_iff_of_comm_sq`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.Comparison.pull_hom_covariant`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.H.sigma_bijective`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.bijective_succ_family`（Lib.General.Algebra.LongExactSequences）
-- def `New.Variety.LongExactSeq.covariant`（Lib.General.Algebra.LongExactSequences）
+- def `New.Variety.pointMap`（Lib.General.Algebra.RepresentablePointFunctors）
+- thm `New.Variety.pointMap_comp`（Lib.General.Algebra.RepresentablePointFunctors）
+- def `New.Variety.reprBy`（Lib.General.Algebra.RepresentablePointFunctors）
+- def `New.Variety.reprFunctor`（Lib.General.Algebra.RepresentablePointFunctors）
 
 </details>
 
@@ -1221,9 +1324,7 @@
 - def `New.Variety.cechFunctor`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.exact_of_app`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.freeAb.hom_ext`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.freeAbMap`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.instEpiFunctorAbπ`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.isoOfAppBijective`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.shortExact_of_app`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.sum_app_apply`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.toArrowFunctor`（Lib.Cohomology.Etale.Basic）
@@ -1242,88 +1343,90 @@
 - def `New.Variety.witnessed.reindexWitness`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.witnessed.shortExact_boundaryFromCoker`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.witnessed.shortExact_boundaryFromCoker_π`（Lib.Cohomology.Etale.BijectiveComparisons）
+- thm `New.Variety.BijectiveUpTo.congr`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.StepwiseFourLemma.bijectiveUpTo_quotient`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.freeAbMap`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.isoOfAppBijective`（Lib.General.Algebra.AbelianFunctorOperations）
 - def `New.Variety.freeAb`（Lib.General.Algebra.FunctorConstructions）
-- thm `New.Variety.BijectiveUpTo.congr`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.StepwiseFourLemma.bijectiveUpTo_quotient`（Lib.General.Algebra.LongExactSequences）
 
 </details>
 
 <details><summary>段 65 `New.Variety.Comparison.devissage` で新しく加わる 22 宣言</summary>
 
-- inductive `New.Variety.Comparison`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.Comparison.coeffHom`（Lib.Cohomology.Etale.Basic）
-- def `New.Variety.Comparison.functor`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.Comparison.pull`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.H`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.H.map`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.H.push`（Lib.Cohomology.Etale.Basic）
 - def `New.Variety.HasAbFunctorExt`（Lib.Cohomology.Etale.Basic）
-- inductive `New.Variety.IsExactFunctor`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsExactFunctor.toAdditive`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsExactFunctor.toPreservesFiniteColimits`（Lib.Cohomology.Etale.Basic）
-- thm `New.Variety.IsExactFunctor.toPreservesFiniteLimits`（Lib.Cohomology.Etale.Basic）
 - thm `New.Variety.instHasAbFunctorExt`（Lib.Cohomology.Etale.Basic）
 - inductive `New.Variety.Devissage`（Lib.Cohomology.Etale.BijectiveComparisons）
 - thm `New.Variety.H.subsingleton_of_id_eq_zero`（Lib.Cohomology.Etale.BijectiveComparisons）
-- def `New.Variety.IsClosedClass`（Lib.Cohomology.Etale.BijectiveComparisons）
+- thm `New.Variety.Comparison.pull_hom_contravariant`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.LongExactSeq.contravariant`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.exact_of_shortComplex_exact`（Lib.Cohomology.Etale.LongExactSequences）
+- inductive `New.Variety.StepwiseFourLemma`（Lib.Cohomology.Etale.LongExactSequences）
+- inductive `New.Variety.Comparison`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.Comparison.coeffHom`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.Comparison.functor`（Lib.General.Algebra.AbelianFunctorOperations）
+- def `New.Variety.IsClosedClass`（Lib.General.Algebra.AbelianFunctorOperations）
+- inductive `New.Variety.IsExactFunctor`（Lib.General.Algebra.AbelianFunctorOperations）
+- thm `New.Variety.IsExactFunctor.toAdditive`（Lib.General.Algebra.AbelianFunctorOperations）
+- thm `New.Variety.IsExactFunctor.toPreservesFiniteColimits`（Lib.General.Algebra.AbelianFunctorOperations）
+- thm `New.Variety.IsExactFunctor.toPreservesFiniteLimits`（Lib.General.Algebra.AbelianFunctorOperations）
 - def `New.Variety.AbFunctor`（Lib.General.Algebra.FunctorConstructions）
 - def `New.Variety.restrictAlong`（Lib.General.Algebra.FunctorConstructions）
-- thm `New.Variety.Comparison.pull_hom_contravariant`（Lib.General.Algebra.LongExactSequences）
-- def `New.Variety.LongExactSeq.contravariant`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.exact_of_shortComplex_exact`（Lib.General.Algebra.LongExactSequences）
-- inductive `New.Variety.StepwiseFourLemma`（Lib.General.Algebra.LongExactSequences）
 
 </details>
 
 <details><summary>段 66 `New.Variety.LongExactSeq.Hom.five_lemma` で新しく加わる 2 宣言</summary>
 
+- thm `New.Variety.allBijective_iff_forall_bijectiveUpTo`（Lib.Cohomology.Etale.LongExactSequences）
 - def `New.Variety.AllBijective`（Lib.General.Algebra.FunctorConstructions）
-- thm `New.Variety.allBijective_iff_forall_bijectiveUpTo`（Lib.General.Algebra.LongExactSequences）
 
 </details>
 
 <details><summary>段 67 `New.Variety.LongExactSeq.Hom.four_lemma` で新しく加わる 9 宣言</summary>
 
-- def `New.Variety.BijectiveUpTo`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.BijectiveUpTo.injective`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.BijectiveUpTo.surjective`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.eq_zero_of_delta_eq_zero`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.exists_preimage`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.exists_preimage_mod_f`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.rotateMap_injective`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.rotateMap_surjective`（Lib.General.Algebra.LongExactSequences）
-- def `_private.Lib.General.Algebra.LongExactSequences.0.New.Variety.LongExactSeq.rotate.match_1.splitter`（Lib.General.Algebra.LongExactSequences）
+- def `New.Variety.BijectiveUpTo`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.BijectiveUpTo.injective`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.BijectiveUpTo.surjective`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.eq_zero_of_delta_eq_zero`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.exists_preimage`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.exists_preimage_mod_f`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.rotateMap_injective`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.rotateMap_surjective`（Lib.Cohomology.Etale.LongExactSequences）
+- def `_private.Lib.Cohomology.Etale.LongExactSequences.0.New.Variety.LongExactSeq.rotate.match_1.splitter`（Lib.Cohomology.Etale.LongExactSequences）
 
 </details>
 
 <details><summary>段 68 `New.Variety.LongExactSeq.Hom.rotate` で新しく加わる 4 宣言</summary>
 
-- inductive `New.Variety.LongExactSeq.Hom`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.comm_delta`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.comm_f`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.Hom.comm_g`（Lib.General.Algebra.LongExactSequences）
+- inductive `New.Variety.LongExactSeq.Hom`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.comm_delta`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.comm_f`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.Hom.comm_g`（Lib.Cohomology.Etale.LongExactSequences）
 
 </details>
 
 <details><summary>段 70 `New.Variety.LongExactSeq.rotate` で新しく加わる 4 宣言</summary>
 
-- thm `New.Variety.LongExactSeq.exact_delta_f`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.exact_f_g`（Lib.General.Algebra.LongExactSequences）
-- def `New.Variety.LongExactSeq.f`（Lib.General.Algebra.LongExactSequences）
-- thm `New.Variety.LongExactSeq.injective_f`（Lib.General.Algebra.LongExactSequences）
+- thm `New.Variety.LongExactSeq.exact_delta_f`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.exact_f_g`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.LongExactSeq.f`（Lib.Cohomology.Etale.LongExactSequences）
+- thm `New.Variety.LongExactSeq.injective_f`（Lib.Cohomology.Etale.LongExactSequences）
 
 </details>
 
 <details><summary>段 71 `New.Variety.LongExactSeq.exact_g_delta` で新しく加わる 2 宣言</summary>
 
-- def `New.Variety.LongExactSeq.A`（Lib.General.Algebra.LongExactSequences）
-- def `New.Variety.LongExactSeq.δ`（Lib.General.Algebra.LongExactSequences）
+- def `New.Variety.LongExactSeq.A`（Lib.Cohomology.Etale.LongExactSequences）
+- def `New.Variety.LongExactSeq.δ`（Lib.Cohomology.Etale.LongExactSequences）
 
 </details>
 
 <details><summary>段 72 `New.Variety.LongExactSeq.g` で新しく加わる 1 宣言</summary>
 
-- def `New.Variety.LongExactSeq.C`（Lib.General.Algebra.LongExactSequences）
+- def `New.Variety.LongExactSeq.C`（Lib.Cohomology.Etale.LongExactSequences）
 
 </details>
 

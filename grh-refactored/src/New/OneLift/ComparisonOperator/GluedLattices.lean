@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.AdelicPairSplit
+public import Lib.Adelic.Adeles.AdelicPairSplit
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import New.OneLift.ComparisonOperator.OneExchange
 public import New.OneLift.TestedForms
@@ -771,16 +771,43 @@ lemma isBlockNormalised_mul_iff (V : DividedSplitting N m a O z)
     ← Matrix.mul_assoc, V.mul_congruenceGroup_eq_smul_iff]
 
 open scoped Classical in
-/-- The two factors and the reduction maps for the stack of a lifted matrix over the generator.
+/-- The Hermite frame of a lift stacked over the scalar generator.
 Rewritten from `New.Rows.DividedSplitting.exists_divisor_assoc_stackOverGenScalar`. -/
-def stackOverGenScalarFactors (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
-    Matrix N N (Ô E) × Matrix N N (Ô E) × Matrix (a ⊕ N) N O.chosenModulusSq.ResidueRing ×
-      Matrix N (a ⊕ N) O.chosenModulusSq.ResidueRing :=
-  let split := (ValuationPairOps.finAdele (E := E)).top
-  let h := split.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr) cols .inr
-    (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0
-  (h.1.val.toBlocks₂₂, h.2, (h.1.val.submatrix id inr).map O.chosenModulusSq.reduction,
-    (h.1⁻¹.val.submatrix inr id).map O.chosenModulusSq.reduction)
+def stackOverGenScalarFrame (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
+    GL (a ⊕ N) (Ô E) :=
+  ((ValuationPairOps.finAdele (E := E)).top.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr)
+    cols .inr (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0).1
+
+open scoped Classical in
+/-- The Hermite divisor of the lift stacked over the generator.
+Rewritten from `New.Rows.DividedSplitting.exists_divisor_assoc_stackOverGenScalar`. -/
+def stackOverGenScalarDivisor (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
+    Matrix N N (Ô E) :=
+  ((ValuationPairOps.finAdele (E := E)).top.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr)
+    cols .inr (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0).2
+
+open scoped Classical in
+/-- The bottom right block of the Hermite frame, which completes the divisor to the generator.
+Rewritten from `New.Rows.DividedSplitting.exists_divisor_assoc_stackOverGenScalar`. -/
+def stackOverGenScalarCofactor (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
+    Matrix N N (Ô E) :=
+  (stackOverGenScalarFrame (O := O) rows cols t).val.toBlocks₂₂
+
+open scoped Classical in
+/-- Reduction of the last columns of the Hermite frame.
+Rewritten from `New.Rows.DividedSplitting.exists_divisor_assoc_stackOverGenScalar`. -/
+def stackOverGenScalarColumnMap (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
+    Matrix (a ⊕ N) N O.chosenModulusSq.ResidueRing :=
+  ((stackOverGenScalarFrame (O := O) rows cols t).val.submatrix id inr).map
+    O.chosenModulusSq.reduction
+
+open scoped Classical in
+/-- Reduction of the last rows of the inverse Hermite frame.
+Rewritten from `New.Rows.DividedSplitting.exists_divisor_assoc_stackOverGenScalar`. -/
+def stackOverGenScalarRowMap (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
+    Matrix N (a ⊕ N) O.chosenModulusSq.ResidueRing :=
+  ((stackOverGenScalarFrame (O := O) rows cols t)⁻¹.val.submatrix inr id).map
+    O.chosenModulusSq.reduction
 
 open scoped Classical in
 omit [DecidableEq n] [DecidableEq m] in
@@ -790,18 +817,22 @@ after reduction. Rewritten from
 lemma stackOverGenScalarFactors_spec (V : DividedSplitting N m a O z)
     (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (t : Matrix a N (Ô E)) :
-    let f := stackOverGenScalarFactors (O := O) rows cols t
+    let B := stackOverGenScalarCofactor (O := O) rows cols t
+    let D := stackOverGenScalarDivisor (O := O) rows cols t
     let s := t.map O.chosenModulusSq.reduction
-    f.1 * f.2.1 = O.genIntAdele • 1 ∧
-      V.stackOverGenScalar s = f.2.2.1 * f.2.1.map O.chosenModulusSq.reduction ∧
-      f.2.1.map O.chosenModulusSq.reduction = f.2.2.2 * V.stackOverGenScalar s := by
+    B * D = O.genIntAdele • 1 ∧
+      V.stackOverGenScalar s =
+        stackOverGenScalarColumnMap (O := O) rows cols t * D.map O.chosenModulusSq.reduction ∧
+      D.map O.chosenModulusSq.reduction =
+        stackOverGenScalarRowMap (O := O) rows cols t * V.stackOverGenScalar s := by
   let split := (ValuationPairOps.finAdele (E := E)).top
   have h_order : ∀ i : a ⊕ N, i ∈ rows.map Sum.inl ++ cols.map Sum.inr := by
     rintro (i | i) <;> simp [hr, hc]
   obtain ⟨-, -, hP, hQ⟩ :=
     split.hermiteOfOrder_spec _ cols h_order hc hn (.inr : N ↪ a ⊕ N)
       (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0
-  dsimp only [stackOverGenScalarFactors]
+  dsimp only [stackOverGenScalarCofactor, stackOverGenScalarDivisor, stackOverGenScalarColumnMap,
+    stackOverGenScalarRowMap, stackOverGenScalarFrame]
   -- Reduction takes `t` stacked over `ϖ` to the matrix `V.stackOverGenScalar s`.
   have h_stack : (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))).map
       O.chosenModulusSq.reduction = V.stackOverGenScalar (t.map O.chosenModulusSq.reduction) := by
@@ -811,26 +842,6 @@ lemma stackOverGenScalarFactors_spec (V : DividedSplitting N m a O z)
     exact congrArg (fun X ↦ X.map O.chosenModulusSq.reduction) hP
   · rw [← h_stack, ← Matrix.map_mul]
     exact (congrArg (fun X ↦ X.map O.chosenModulusSq.reduction) hQ).symm
-
-omit [DecidableEq n] [DecidableEq m] in
-/-- Let `ϖ = O.genIntAdele` be the integral finite adele (element of `Ô E`) that generates the
-product of the chosen places of `O`, and let `s` be an `a × N` matrix over the residue ring modulo
-`ϖ²`. There are integral `N × N` matrices `B` and `D` with `B D = ϖ • 1` such that, modulo `ϖ²`,
-each of `D` and `V.stackOverGenScalar s` is a left multiple of the other. -/
-lemma exists_divisor_assoc_stackOverGenScalar (V : DividedSplitting N m a O z)
-    (s : Matrix a N O.chosenModulusSq.ResidueRing) :
-    ∃ (B D : Matrix N N (Ô E)) (P : Matrix (a ⊕ N) N O.chosenModulusSq.ResidueRing)
-      (Q : Matrix N (a ⊕ N) O.chosenModulusSq.ResidueRing),
-      B * D = O.genIntAdele • 1 ∧
-      V.stackOverGenScalar s = P * D.map O.chosenModulusSq.reduction ∧
-      D.map O.chosenModulusSq.reduction = Q * V.stackOverGenScalar s := by
-  classical
-  -- Lift `s` to a matrix `t` over `Ô E`, take a Hermite form of `t` stacked over `ϖ`, and reduce.
-  obtain ⟨t, rfl⟩ : ∃ t : Matrix a N (Ô E), t.map O.chosenModulusSq.reduction = s := by
-    exact ((reduction_surjective O.chosenModulusSq).comp_left.comp_left) s
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder a
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder N
-  exact ⟨_, _, _, _, V.stackOverGenScalarFactors_spec rows cols hr hc hn t⟩
 
 open scoped Classical in
 /-- Clear the columns of the top block outside the divided embedding by residue-ring
@@ -866,20 +877,6 @@ lemma clearStackOverGenScalar_spec (V : DividedSplitting N m a O z)
   cases i with
   | inl i => simp [stackOverGenScalar, hK i y hy]
   | inr i => simp [stackOverGenScalar, ← mul_assoc, h_sq]
-
-open scoped Classical in
-omit [DecidableEq n] [DecidableEq m] in
-/-- There is an invertible `K` such that the columns of `V.stackOverGenScalar s * K` outside
-`V.dividedEmb` vanish modulo `ϖ`, that is, are killed by `V.genResidue` modulo `ϖ²`. -/
-lemma exists_genResidue_mul_stackOverGenScalar_eq_zero (V : DividedSplitting N m a O z)
-    (s : Matrix a N O.chosenModulusSq.ResidueRing) :
-    ∃ K : GL N O.chosenModulusSq.ResidueRing, ∀ i : a ⊕ N, ∀ y ∉ range V.dividedEmb,
-      V.genResidue * (V.stackOverGenScalar s * K.val) i y = 0 := by
-  obtain ⟨entries, -, h_entries⟩ :=
-    ValuationPairOps.exists_fullOrder O.chosenModulusSq.ResidueRing
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder N
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder a
-  exact ⟨_, V.clearStackOverGenScalar_spec entries h_entries rows cols hr hc hn s⟩
 
 open scoped Classical in
 omit [DecidableEq n] [Fintype a] in
@@ -941,9 +938,8 @@ lemma exists_isGlued (V : DividedSplitting N m a O z)
     exact ((reduction_surjective O.chosenModulusSq).comp_left.comp_left) s
   obtain ⟨rows, hnr, hr⟩ := ValuationPairOps.exists_fullOrder a
   obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder N
-  let f := stackOverGenScalarFactors (O := O) rows cols t
-  let B := f.1
-  let D := f.2.1
+  let B := stackOverGenScalarCofactor (O := O) rows cols t
+  let D := stackOverGenScalarDivisor (O := O) rows cols t
   obtain ⟨hBD, hP, hQ⟩ := V.stackOverGenScalarFactors_spec rows cols hr hc hn t
   rw [ht] at hP hQ
   have h_rows (X Y : Matrix N r O.chosenModulusSq.ResidueRing) :

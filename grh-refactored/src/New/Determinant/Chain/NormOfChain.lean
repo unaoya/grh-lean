@@ -1,7 +1,7 @@
 module
 
 public import New.Determinant.Chain.ChainNorms
-public import New.Spanning.Multiplicities.EqualMultiplicities
+public import New.Determinant.Multiplicities.EqualMultiplicities
 
 /-!
 # The volume of ι on the target forms as a product of volumes of theta lifts
@@ -14,7 +14,7 @@ lifts.
 
 * `New.Data.liftDeterminant`, `New.Data.chainDeterminant`: the volumes of the lift on the good forms
   and of `ι` on the target forms.
-* `New.Data.exists_normDet_goodLift_sq_eq`: the volume of one lift in terms of the determinant on
+* `New.Data.normDet_goodLift_sq_eq`: the volume of one lift in terms of the determinant on
   the target forms of the series of Rallis' formula.
 * `New.Data.exists_adjoint_chain_comp_eq_smul_rallisProduct`: on the target forms `ι* ι` is the
   product `New.Data.rallisProduct` of these series times `c_Q ^ m`, up to a factor `c ϑ`, where the
@@ -122,14 +122,17 @@ times a determinant, where `targetDim` is the dimension of the target forms. Tha
 one of `rallisOnGood`, the series of Rallis' formula for the `j`-th lift for `ϑ`, acting as a
 spherical Hecke operator on the target forms, the good forms on `Y₀ = D.spaceY 0`. Here `c_Q` is the
 constant `New.DescentPair.twistFactor` of `D.descentPair ϑ j`, the pair of spaces and the data of
-that lift. -/
-lemma exists_normDet_goodLift_sq_eq (j : D.LiftIndex) :
-    ∃ A : ℂ, A ≠ 0 ∧ ∀ ϑ : D.TameChar,
+that lift.
+Rewritten from `New.Data.exists_normDet_goodLift_sq_eq`. -/
+lemma normDet_goodLift_sq_eq (j : D.LiftIndex) :
+    let A := D.singleLiftGramConstant j
+    A ≠ 0 ∧ ∀ ϑ : D.TameChar,
       ((D.goodLift ϑ j).normDet : ℂ) ^ 2 =
         (A * (D.descentPair ϑ j).twistFactor) ^ D.targetDim *
           (D.rallisOnGood (D.spaceY 0) ϑ j).det := by
-  obtain ⟨A, hA, h_norm⟩ := D.exists_adjoint_singleLift_comp_eq j
-  refine ⟨A, hA, fun ϑ ↦ ?_⟩
+  intro A
+  obtain ⟨hA, h_norm⟩ := D.adjoint_singleLift_comp_eq j
+  refine ⟨hA, fun ϑ ↦ ?_⟩
   -- The series has the same determinant on the target forms and on the good forms on `W_j`.
   rw [D.targetDim_eq_finrank_goodForms_spaceW j, D.det_rallisOnGood_eq (D.spaceY 0) (D.spaceW j)]
   refine normDet_sq_eq_pow_mul_det _ _ fun x y ↦ ?_
@@ -176,7 +179,13 @@ lemma exists_inner_weightedChain_eq :
     (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
   let rallisFactor (ϑ : D.MFoldTwist) (i : ℕ) : End ℂ D.targetForms :=
     D.rallisOnGood (D.spaceY 0) (ϑ.pow (i + 1)) (i + 1)
-  choose! C _ hC_sum using D.exists_hasSum_inner_triangleFirstLift false
+  let C := D.triangleFirstLiftRallisFactor false
+  have hC_sum (i : ℕ) (hi : i < D.m) (ϑ : D.MFoldTwist)
+      (y : D.triangleBase false) (x : D.TriangleForm false 0 0) :
+      HasSum (fun γ : D.TriangleCoset false ϑ ↦ C i * D.triangleRallisTerm false ϑ i x y γ)
+        (triangleGLCard false ϑ 0 *
+          inner ℂ (D.triangleFirstLift false ϑ i x) (D.triangleFirstLift false ϑ i y)) :=
+    (D.triangleFirstLiftRallis_spec false i hi ϑ y).2 x
   have h_first (i : ℕ) (hi : i < D.m) (ϑ : D.MFoldTwist) (x : D.principalForms (D.spaceY 0))
       (y : D.targetForms) :
       triangleGLCard false ϑ 0 *
@@ -381,8 +390,9 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
   -- Take determinants in the norms of the chain and of the single lifts. The determinants of the
   -- series and the factor `c_Q` cancel.
   obtain ⟨C, e, c, hC, hc, h_chain⟩ := D.exists_adjoint_chain_comp_eq_smul_rallisProduct
-  choose A hA h_lift using fun i : Fin D.m ↦ D.exists_normDet_goodLift_sq_eq ⟨i + 1, by simp⟩
-  have hA_prod : ∏ i, A i ≠ 0 := prod_ne_zero_iff.2 fun i _ ↦ hA i
+  let index (i : Fin D.m) : D.LiftIndex := ⟨i + 1, by simp⟩
+  let A (i : Fin D.m) := D.singleLiftGramConstant (index i)
+  have hA_prod : ∏ i, A i ≠ 0 := prod_ne_zero_iff.2 fun i _ ↦ (D.normDet_goodLift_sq_eq (index i)).1
   refine ⟨D.chainDeterminantFactor C A, e, by unfold chainDeterminantFactor; positivity, fun ϑ ↦ ?_⟩
   unfold chainDeterminantFactor
   let cQ : ℂ := (D.descentPair ϑ 1).twistFactor
@@ -390,7 +400,7 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
   -- The powers of `ϑ` have the same modulus `Q`, hence the same `c_Q`.
   have h_liftDet (i : Fin D.m) :
       D.liftDeterminant ϑ (i + 1) = (A i * cQ) ^ D.targetDim * rallisDet i :=
-    h_lift i (ϑ.pow (i + 1))
+    (D.normDet_goodLift_sq_eq (index i)).2 (ϑ.pow (i + 1))
   have h_det : (D.rallisProduct ϑ).det = ∏ i : Fin D.m, rallisDet i := by
     simp [rallisProduct, rallisDet, map_list_prod, Function.comp_def, prod_range,
       ← List.prod_toFinset _ List.nodup_range, List.toFinset_range]

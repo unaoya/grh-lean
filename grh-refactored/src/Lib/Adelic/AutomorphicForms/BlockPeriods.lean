@@ -16,7 +16,7 @@ intertwiner from weight `(κ, e)` to weight `(κ₀, e₀)`, which multiplicity 
 
 ## Main definitions and results
 
-* `New.Seesaw.integral_algFormCoeff_blockEmb`: the period over a block subgroup as a class sum.
+* `New.Seesaw.integral_algFormCoeff_blockEmb_std`: the period over a block subgroup as a class sum.
 * `New.Seesaw.isAutomorphic_algFormCoeff_blockEmb`: for a finite point `u` of rank one, the
   restriction `h ↦ ψ_t(diag(h, u))` to a block is automorphic on the smaller standard space.
 
@@ -231,34 +231,6 @@ lemma integral_algFormCoeff_blockEmb_std {σ : ι ⊕ Unit ≃ X}
       (hB_int (L g ∘ₗ toLin'.toLinearMap.flip v)).symm
     _ = ∫ x, Φ (x, g) * algFormCoeff 1 t ψ (j ((x, g), 1, u)) :=
       integral_congr_ae (.of_forall h_integrand)
-
--- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum Finset.prod Finset.univ in
-/-- Let `V` be standard, `diag = G.blockEmb hσ` the embedding of the product of the block and the
-rank-one group, and `A` a matrix of which every intertwiner from weight `(κ, e)` to weight
-`(κ₀, e₀)` is a multiple (`SpansBranchingMaps`). For a linear form `t` and a vector `c` there is
-`C` such that, for algebraic forms `ψ`, finite points `u` of rank one, every level `K` (an open
-subgroup of `stdLevel`) and automorphic `Φ(x, g) = L_g(ρ₀(x) c)`, the integral of
-`Φ(h) ψ_t(diag(h, u))` over `Γ \ G` is `C / [stdLevel : K]` times the class integral at level `K` of
-`g ↦ L_g(A ψ(diag(g, u)))`. Here `ρ₀ = conjWeylRep κ₀ e₀`, `ψ_t = algFormCoeff 1 t ψ` and
-`[stdLevel : K] = stdLevelIndex K`.
-HANDOFF: for the standard space use `blockPeriodCoefficient` and `integral_algFormCoeff_blockEmb_std`. -/
-lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
-    (V : Space E ι s) [hV : V.IsStd] {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → ℤˣ) ∘ σ = s ⊕ᵥ 1)
-    {A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ}
-    (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A)
-    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (c : WeylIndex ι κ₀ → ℂ) :
-    ∃ C : ℂ,
-      ∀ (ψ : AlgForm X κ e) (Φ : G E s → ℂ) (u : Gf E Unit)
-        (L : Gf E ι → (WeylIndex ι κ₀ → ℂ) →ₗ[ℂ] ℂ) (K : Subgroup (Gf E ι)) [IsLevel K],
-      V.IsAutomorphic Φ →
-      (∀ (x : GInf E s) (g : Gf E ι), Φ (x, g) = L g (conjWeylRep κ₀ e₀ x c)) →
-      ∫ h : G E s, Φ h * algFormCoeff 1 t ψ (G.blockEmb hσ (h, 1, u)) ∂V.quotMeasure =
-        C / stdLevelIndex K *
-          classIntegral stdRatPoints K fun g : Gf E ι ↦
-            L g (A *ᵥ ψ.val (G.blockEmb hσ ((1, g), 1, u)).2) := by
-  induction hV
-  exact ⟨_, integral_algFormCoeff_blockEmb_std hσ hA t c⟩
 
 end New.Seesaw
 

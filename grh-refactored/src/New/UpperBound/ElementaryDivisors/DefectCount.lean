@@ -366,7 +366,7 @@ lemma FrobeniusCycle.firstPackingTerm_spec (T : FrobeniusCycle N W K)
     α = m • exponentOf p.2 + ε ∧ (T.letterRep n g *ᵥ F p.1) p.2 ≠ 0 ∧
       ∀ s : ZMod N, ∑ b : Fin k, ε (b, s) ∈ Set.Icc (m * k) (m * k + m) := by
   classical
-  letI := LinearOrder.lift' packingKey (packingKey_injective (N := N) (k := k) (m := m) (n := n))
+  let := LinearOrder.lift' packingKey (packingKey_injective (N := N) (k := k) (m := m) (n := n))
   let p := T.firstPackingTerm h
   have hδ : (monomial (m • exponentOf p.2) ((T.letterRep n g *ᵥ F p.1) p.2) *
       T.polyAction g (monomial (residueExponent a p.1) 1)).coeff α ≠ 0 :=
@@ -520,6 +520,16 @@ lemma FrobeniusCycle.coeff_polyAction_of_mem_parahoric (T : FrobeniusCycle N W K
     mem_adicFiltration_iff.1 (mem_gaussFiltration_iff.1 h_gain α)
   simpa [sqrtPrime_eq_zero, sub_eq_zero, h_diag] using h_dvd
 
+/-- The signed height of a variable in the defect filtration. -/
+def FrobeniusCycle.defectOrderWeight (T : FrobeniusCycle N W K) (y : Fin k × ZMod N) : ℝ :=
+  if T.isEven y.2 then y.1 else -y.1
+
+/-- The minimum height among the monomials in a finite orbit support.
+Rewritten from `New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos`. -/
+noncomputable def FrobeniusCycle.minimumDefectMonomialHeight (T : FrobeniusCycle N W K)
+    (S : Finset (Fin k × ZMod N →₀ ℕ)) (hS : S.Nonempty) : ℝ :=
+  S.inf' hS (weight T.defectOrderWeight)
+
 /-- Let `L = levi W τ` be the group of matrices whose entry `(b, c)` vanishes for `τ b ≠ τ c`, and
 let `R` represent the right cosets in `L` of its intersection with the lower Iwahori subgroup
 `parahoric W Fin.val` of matrices that are lower triangular modulo the maximal ideal. Some translate
@@ -532,15 +542,24 @@ lemma FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos (T : Froben
     ∃ (x : R) (α : Fin k × ZMod N →₀ ℕ), (T.polyAction x f).coeff α ≠ 0 ∧
       ∀ (i : ZMod N) (b b' : Fin k), b.val + 1 = b' → τ b = τ b' →
         weight (T.defectWeight i b b') α ≤ 0 := by
-  -- Take a term of least height among all translates of `f` by `L`. It occurs at a representative,
-  -- and `weight_defectWeight_nonpos_of_least` applies to each simple root inside a block.
-  let height (y : Fin k × ZMod N) : ℝ := if T.isEven y.2 then y.1 else -y.1
+  -- The support has a finite minimum height. Take a term attaining it and a translate on
+  -- which that term occurs.
+  let height := T.defectOrderWeight (k := k)
   let S : Set (Fin k × ZMod N →₀ ℕ) := {α | ∃ g ∈ levi W τ, (T.polyAction g f).coeff α ≠ 0}
   have h_finite : S.Finite := (finite_of_degree_le f.totalDegree).subset fun α ⟨g, _, hα⟩ ↦
     (le_totalDegree (MvPolynomial.mem_support_iff.2 hα)).trans (T.totalDegree_polyAction_le g f)
   have h_nonempty : S.Nonempty :=
     (MvPolynomial.support_nonempty.2 hf).imp fun α hα ↦ ⟨1, one_mem _, by simpa using hα⟩
-  obtain ⟨α, ⟨g, hg, hα⟩, h_min⟩ := Set.exists_min_image S (weight height) h_finite h_nonempty
+  have h_nonempty_fin : h_finite.toFinset.Nonempty := by
+    obtain ⟨α, hα⟩ := h_nonempty
+    exact ⟨α, (h_finite.mem_toFinset).2 hα⟩
+  obtain ⟨α, hαS, hα_min⟩ := Finset.exists_mem_eq_inf' h_nonempty_fin (weight height)
+  obtain ⟨g, hg, hα⟩ : α ∈ S := (h_finite.mem_toFinset).1 hαS
+  have h_height : T.minimumDefectMonomialHeight h_finite.toFinset h_nonempty_fin = weight height α :=
+    hα_min
+  have h_min (β : Fin k × ZMod N →₀ ℕ) (hβ : β ∈ S) : weight height α ≤ weight height β := by
+    rw [← h_height]
+    exact Finset.inf'_le (weight height) ((h_finite.mem_toFinset).2 hβ)
   have h_least (g' : GL (Fin k) W) (hg' : g' ∈ levi W τ) :
       T.polyAction g' f ∈ gaussFiltration (adicFiltration T.sqrtPrime) height (weight height α) :=
     fun α' ↦ mem_adicFiltration_of_nonpos fun hα' ↦ sub_nonpos.2 (h_min α' ⟨g', hg', hα'⟩)
@@ -556,7 +575,7 @@ lemma FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos (T : Froben
   refine ⟨x, α, h_occurs, fun i b b' hb h_block ↦ ?_⟩
   have h_ne : b ≠ b' := fun h_eq ↦ by simp [h_eq] at hb
   have h_step (s : ZMod N) : height (T.rootVar b b' s) - height (T.rootVar b' b s) = 1 := by
-    cases h_even : T.isEven s <;> simp [height, rootVar, h_even, ← hb]
+    cases h_even : T.isEven s <;> simp [height, FrobeniusCycle.defectOrderWeight, rootVar, h_even, ← hb]
   refine T.weight_defectWeight_nonpos_of_least i h_ne h_step (fun g' hg' ↦ ?_) h_occurs
   rw [← AlgHom.mul_apply, ← map_mul]
   exact h_least _ (mul_mem (rootSL_le_levi h_block hg') x.val.property)

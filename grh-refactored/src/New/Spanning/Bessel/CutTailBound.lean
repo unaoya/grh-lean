@@ -38,7 +38,7 @@ explicit tail bound. Related work: Muić, Fourier coefficients of automorphic fo
 discrete series, 2015; Miličić, Asymptotic behavior of matrix coefficients of the discrete series,
 1977; Wallach, Real Reductive Groups II, 1992.
 
-See `New.Spanning.Bessel.FillingData` for related work.
+See `New.Spanning.Unfolding.FillingData` for related work.
 -/
 
 @[expose] public section

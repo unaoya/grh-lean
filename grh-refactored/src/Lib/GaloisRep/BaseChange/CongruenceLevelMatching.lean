@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.ClassField.Local.ArtinMap
 public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
 
 /-!

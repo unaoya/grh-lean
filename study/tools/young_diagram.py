@@ -28,7 +28,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 DIAGRAM = {"grh": "New.Data.columnCount", "grh-compact": "Data.κ"}
 THEORY = "Lib.GLn.SchurModule"
 KEYS = {
-    "grh": [("⓪ 正規形（多変数）", "Parameters.exists_hasNormalForm"),
+    "grh": [("⓪ 正規形（多変数）", "Parameters.hasNormalForm_atRoot"),
             ("① 大きさ", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
             ("② 大きさ＝L 値", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"),
             ("③ 標準データの jet", "Parameters.norm_jet_minorProd_jetSeries_le"),

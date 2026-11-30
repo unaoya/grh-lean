@@ -57,14 +57,6 @@ section Defs
 
 open TensorProduct Module DistribSMul RingHomClass
 
-/-- A group `Γ` together with a homomorphism `j` from `Γ` to `Gp p` = Gal(Q̄_p/Q_p) whose image
-is open. -/
-class OverGp (Γ : Type*) (p : outParam ℕ) [Fact p.Prime] [Group Γ] where
-  /-- The homomorphism from the group to `New.Gp p`. -/
-  toGp : Γ →* Gp p
-  /-- The image of the homomorphism is open in `New.Gp p`. -/
-  isOpen_range : Fact (IsOpen (SetLike.coe toGp.range))
-
 /-- A group `G` bundled with a homomorphism from `G` to `Gp p` = Gal(Q̄_p/Q_p) whose image is
 open. -/
 class GroupOverGp (p : outParam ℕ) [Fact p.Prime] where
@@ -75,10 +67,7 @@ class GroupOverGp (p : outParam ℕ) [Fact p.Prime] where
   /-- The homomorphism from `G` to `New.Gp p` with open image. -/
   [overGp : OverGp G p]
 
-attribute [instance] OverGp.isOpen_range
 attribute [instance_reducible, instance] GroupOverGp.group GroupOverGp.overGp
-
-export OverGp (toGp)
 
 variable {p : ℕ} [ThePrime p]
   {Γ R T : Type*} [Group Γ] [CommRing R] [AddCommGroup T] [Module R T] [Algebra ℤ_[p] R]
@@ -133,11 +122,6 @@ def crysCocycles : Submodule R (Γ → T) where
     rw [← h_tmul, hy, map_sub, h_comm]
 
 /-! ### Weil pairs and potentially crystalline representations -/
-
-/-- `(s, m)` is a Weil pair: `s` in `Gp p` acts on the residue field of the valuation ring of Q̄_p
-as `x ↦ x ^ (1 / p ^ m)`, that is, `s⁻¹` is a Frobenius element for `p ^ m`; `m = 0` means
-inertia. -/
-def IsWeilPair (s : Gp p) (m : ℕ) : Prop := IsFrob (intQpBar p) (p ^ m) s⁻¹
 
 /-- For `s` in `Gp p` = Gal(ℚ̄_p/ℚ_p), `(s, 0)` is a Weil pair (that is, `s` acts trivially on the
 residue field of the valuation ring of ℚ̄_p) if and only if `s` lies in the inertia group of that

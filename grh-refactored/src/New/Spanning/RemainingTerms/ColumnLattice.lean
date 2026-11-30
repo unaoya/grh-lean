@@ -11,7 +11,7 @@ least `1`.
 
 ## Main definitions and results
 
-* `New.Filling.columnLattice`, `New.Filling.exists_isAddFundamentalDomain_columnLattice`: the
+* `New.Filling.columnLattice`, `New.Filling.columnLatticeDomain_spec`: the
   lattice of tuples of vectors of `Λ ∩ X₀` and its fundamental domain.
 
 Notions from other files:
@@ -249,38 +249,69 @@ lemma intSumEmbeddingRe_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot50
   have h_sum_re : ∑ v : InfinitePlace E, (Φ v x).re = (n : ℝ) := by linarith
   rw [intSumEmbeddingRe, h_sum_re, Int.floor_intCast]
 
+/-- The standard real coordinates of the tuple of complex columns. -/
+noncomputable def columnLatticeCoordinateBasis (E : Type) [Field E] [CMType E]
+    (𝔰 : Shape) (ι : Type) [Fintype ι] :
+    Basis (Σ _ : InfinitePlace E, Σ _ : ι, Σ _ : 𝔰.κ, Fin 2) ℝ
+      (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
+  Pi.basis fun _ ↦ Pi.basis fun _ ↦ Pi.basis fun _ ↦ Complex.basisOneI
+
+/-- The integral basis used to form the domain of the column lattice. -/
+noncomputable def columnLatticeIntegralBasis {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
+    Basis (Σ _ : InfinitePlace E, Σ _ : ι, Σ _ : 𝔰.κ, Fin 2) ℤ
+      (S.columnLattice ι c).toIntSubmodule :=
+  let L := (S.columnLattice ι c).toIntSubmodule
+  letI : DiscreteTopology L := inferInstanceAs (DiscreteTopology (S.columnLattice ι c))
+  letI : IsZLattice ℝ L := ⟨span_columnLattice⟩
+  letI := ZLattice.module_finite ℝ L
+  letI := ZLattice.module_free ℝ L
+  let e := columnLatticeCoordinateBasis E 𝔰 ι
+  (Module.Free.chooseBasis ℤ L).reindex <| equivOfCardEq <| by
+    rw [← finrank_eq_card_chooseBasisIndex, ZLattice.rank ℝ L, finrank_eq_card_basis e]
+
+/-- The fundamental domain in the coordinates of an integral basis of the column lattice.
+Rewritten from `New.Filling.exists_isAddFundamentalDomain_columnLattice`. -/
+noncomputable def columnLatticeDomain {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible] : Set (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
+  let L := (S.columnLattice ι c).toIntSubmodule
+  letI : DiscreteTopology L := inferInstanceAs (DiscreteTopology (S.columnLattice ι c))
+  letI : IsZLattice ℝ L := ⟨span_columnLattice⟩
+  integralLatticeDomain L (S.columnLatticeIntegralBasis ι c)
+
 /-- Let `E` be a CM field that contains a primitive root of unity of order `5040`. Let `S` be
 admissible filling data over `E`: the level in `U(X₀)`, for `X₀ = E ^ 𝔰.κ`, is the preimage of the
 principal congruence subgroup of level `S.M`, reduction at the chosen places is onto, and size
 bounds in terms of `S.b` hold. The subgroup `S.columnLattice ι c` is the image of the `ι`-tuples of
 vectors of `Λ ∩ X₀` under the conjugates of the chosen complex embeddings, one for each infinite
-place. It has a measurable fundamental domain whose Lebesgue measure is finite and at least `1`. -/
-theorem exists_isAddFundamentalDomain_columnLattice {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+place. The domain from an integral basis is measurable, with finite Lebesgue measure at least `1`. -/
+theorem columnLatticeDomain_spec {E : Type} [Field E] [CMType E] {𝔰 : Shape}
     (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
     [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
-    ∃ D : Set (InfinitePlace E → ι → 𝔰.κ → ℂ),
-      MeasurableSet D ∧
+    let D := S.columnLatticeDomain ι c
+    MeasurableSet D ∧
       IsAddFundamentalDomain (S.columnLattice ι c) D volume ∧
-      1 ≤ volume D ∧
-      volume D ≠ ⊤ := by
+      1 ≤ volume D ∧ volume D ≠ ⊤ := by
+  classical
   -- In the coordinates of the standard real basis `e`, the euclidean product of two lattice points
   -- is half the trace of an algebraic integer of `E`, hence an integer.
   let L : Submodule ℤ (InfinitePlace E → ι → 𝔰.κ → ℂ) := (S.columnLattice ι c).toIntSubmodule
   have : DiscreteTopology L := inferInstanceAs (DiscreteTopology (S.columnLattice ι c))
   have : IsZLattice ℝ L := ⟨span_columnLattice⟩
-  let e : Basis (Σ _ : InfinitePlace E, Σ _ : ι, Σ _ : 𝔰.κ, Fin 2) ℝ
-      (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
-    Pi.basis fun _ ↦ Pi.basis fun _ ↦ Pi.basis fun _ ↦ Complex.basisOneI
+  let e := columnLatticeCoordinateBasis E 𝔰 ι
+  let b := S.columnLatticeIntegralBasis ι c
   have h_volume : volume (ZSpan.fundamentalDomain e) = 1 :=
     volume_fundamentalDomain_pi_basis _ fun _ ↦ volume_fundamentalDomain_pi_basis _ fun _ ↦
       volume_fundamentalDomain_pi_basis _ fun _ ↦ volume_fundamentalDomain_basisOneI
-  refine exists_isAddFundamentalDomain_of_integral volume e h_volume L ?_
+  refine integralLatticeDomain_spec volume e h_volume L b ?_
   intro x hx y hy
   obtain ⟨q, hq, rfl⟩ := mem_columnLattice.1 hx
   obtain ⟨q', hq', rfl⟩ := mem_columnLattice.1 hy
   have h_int : IsIntegral ℤ (∑ l : ι, (qᴴ * q') l l) :=
     .sum _ fun l _ ↦ isIntegral_conjTranspose_mul hq hq' l l
   refine ⟨intSumEmbeddingRe (∑ l : ι, (qᴴ * q') l l), .trans ?_ (intSumEmbeddingRe_spec h_int)⟩
-  simp [e, Fintype.sum_sigma, mul_apply, Finset.sum_add_distrib]
+  simp [e, columnLatticeCoordinateBasis, Fintype.sum_sigma, mul_apply, Finset.sum_add_distrib]
 
 end New.Filling

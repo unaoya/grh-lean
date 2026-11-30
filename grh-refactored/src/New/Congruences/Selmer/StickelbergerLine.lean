@@ -269,6 +269,25 @@ lemma le_ellVal_one_add_pow_sub_one {ρ : ℚ≥0} (hρ : ρ ≤ 1) {y : intQpBa
     _ ≤ ellVal ((1 + y) ^ ℓ ^ N - 1).val :=
       dvd_iff_ellVal_le.1 (Dvd.intro _ (geom_sum_mul (1 + y) (ℓ ^ N)))
 
+/-- A point that is generic for the comparison polynomial also gives the desired bound.
+Rewritten from `New.Selmer.exists_ellVal_eval_le_gaussVal`. -/
+lemma ellVal_eval_le_gaussVal_of_generic {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : ℕ} {P R : (intQpBar ℓ)[X]}
+    (h_congr : (1 + X) ^ ℓ ^ N - 1 ∣ (1 + X) ^ j * P - R) (hR : gaussVal ρ R < N * (ρ : ℝ≥0))
+    {y : intQpBar ℓ} (hy : (ρ : ℝ≥0) ≤ ellVal (y : PadicAlgCl ℓ))
+    (h_generic : ellVal (R.eval y).val = gaussVal ρ R) :
+    ellVal (P.eval y).val ≤ gaussVal ρ R := by
+  have h_dvd : (1 + y) ^ ℓ ^ N - 1 ∣ (1 + y) ^ j * P.eval y - R.eval y := by
+    simpa using eval_dvd (x := y) h_congr
+  have h_lt : ellVal (R.eval y).val < ellVal ((1 + y) ^ j * P.eval y - R.eval y).val :=
+    calc ellVal (R.eval y).val = gaussVal ρ R := h_generic
+      _ < N * (ρ : ℝ≥0) := hR
+      _ ≤ ellVal ((1 + y) ^ ℓ ^ N - 1).val := le_ellVal_one_add_pow_sub_one hρ hy N
+      _ ≤ ellVal ((1 + y) ^ j * P.eval y - R.eval y).val := dvd_iff_ellVal_le.1 h_dvd
+  calc ellVal (P.eval y).val
+      ≤ ellVal ((1 + y) ^ j * P.eval y).val := dvd_iff_ellVal_le.1 (dvd_mul_left _ _)
+    _ = ellVal (R.eval y).val := ellVal_eq_of_lt_ellVal_sub (by rwa [← AddSubgroupClass.coe_sub])
+    _ = gaussVal ρ R := h_generic
+
 /-- Let `(1 + X) ^ j P ≡ R` modulo `(1 + X) ^ ℓ ^ N - 1`, where the Gauss valuation `v_ρ(R)` is less
 than `N ρ` and `ρ ≤ 1`. Then `v(P(y)) ≤ v_ρ(R)` at some point `y` with `v(y) ≥ ρ`. -/
 lemma exists_ellVal_eval_le_gaussVal {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : ℕ} {P R : (intQpBar ℓ)[X]}
@@ -278,18 +297,7 @@ lemma exists_ellVal_eval_le_gaussVal {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : ℕ}
   obtain ⟨y, hy, h_generic⟩ : ∃ y : intQpBar ℓ, (ρ : ℝ≥0) ≤ ellVal (y : PadicAlgCl ℓ) ∧
       ellVal (R.eval y).val = gaussVal ρ R := by
     simpa only [forall_const] using exists_forall_ellVal_eval_eq_gaussVal ρ fun _ : Unit ↦ R
-  have h_dvd : (1 + y) ^ ℓ ^ N - 1 ∣ (1 + y) ^ j * P.eval y - R.eval y := by
-    simpa using eval_dvd (x := y) h_congr
-  have h_lt : ellVal (R.eval y).val < ellVal ((1 + y) ^ j * P.eval y - R.eval y).val :=
-    calc ellVal (R.eval y).val = gaussVal ρ R := h_generic
-      _ < N * (ρ : ℝ≥0) := hR
-      _ ≤ ellVal ((1 + y) ^ ℓ ^ N - 1).val := le_ellVal_one_add_pow_sub_one hρ hy N
-      _ ≤ ellVal ((1 + y) ^ j * P.eval y - R.eval y).val := dvd_iff_ellVal_le.1 h_dvd
-  refine ⟨y, hy, ?_⟩
-  calc ellVal (P.eval y).val
-      ≤ ellVal ((1 + y) ^ j * P.eval y).val := dvd_iff_ellVal_le.1 (dvd_mul_left _ _)
-    _ = ellVal (R.eval y).val := ellVal_eq_of_lt_ellVal_sub (by rwa [← AddSubgroupClass.coe_sub])
-    _ = gaussVal ρ R := h_generic
+  exact ⟨y, hy, ellVal_eval_le_gaussVal_of_generic hρ h_congr hR hy h_generic⟩
 
 end Congruence
 

@@ -667,7 +667,13 @@ private lemma exists_isFrob_and_dense [TopologicalSpace Γ]
         ∀ g : Γ, toGp g ∈ U → g ∈ S := by
   -- `V` is the absolute Galois group of a finite extension of `ℚ_p`, of residue degree `f`
   let V : OpenSubgroup (Gp p) := U ⊓ ⟨𝒥.toGp.range, h_emb.isOpen_range⟩
-  obtain ⟨h_local, ⟨e, f, ⟨hef, hq, -⟩, -⟩, -⟩ := IsLocalGalois.of_finite V
+  have h_ext := IsLocalGalois.of_finite V
+  have h_local := h_ext.isLocalGalois
+  let f := localResidueDegree ℚ_[p] (fixedFieldOf (V : Subgroup (Gp p))) (intQpBar p)
+  have hef : localRamificationIndex ℚ_[p] (fixedFieldOf (V : Subgroup (Gp p)))
+      (intQpBar p) V.index * f = V.index := h_ext.ramificationData.1.mul_eq
+  have hq : residueCard (fixedFieldOf (V : Subgroup (Gp p))) (intQpBar p) =
+      residueCard ℚ_[p] (intQpBar p) ^ f := h_ext.ramificationData.1.residueCard_eq
   obtain ⟨⟨⟨_, hφU, φ, rfl⟩, hφ⟩, h_dense, -⟩ := h_local.frobenius_spec
   refine ⟨f, φ, right_ne_zero_of_mul (hef.trans_ne index_ne_zero_of_finite), hφU,
     by rwa [hq, residueCard_padic] at hφ, fun S hS h_mem g hg ↦ ?_⟩

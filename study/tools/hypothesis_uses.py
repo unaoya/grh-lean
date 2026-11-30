@@ -19,7 +19,7 @@ HYP = [("d ≡ 7 (mod 8)", "PrimeSevenModEight.mod_eight"), ("Λ は O_K で安�
        ("ωt, ω̄t ∉ Λ", "CMLattice.quadGen_mul_t_notMem"), ("2t ∈ Λ", "CMLattice.two_t_mem"), ("t ∉ Λ", "CMLattice.t_notMem"),
        ("℘''(t) = 2（g₂ の式）", "CMLattice.g₂_eq"), ("a₁² = 12℘(t)", "CMLattice.a₁_sq")]
 CFG = {
-    "grh": ("CMLattice.exists_exponent_tsum",
+    "grh": ("CMLattice.exponentAtRoot_spec",
             ["CMLattice.norm_disc_eq_one", "CMLattice.norm_a₁_le_one", "CMLattice.expSubst_sub_rescale_mem",
              "CMLattice.exists_rescale_theta_eq_pow_mul_of_mem_quadInt", "CMLattice.insepDegree_piPrime_le",
              "CMLattice.scaledFormalSeries_spec", "CMLattice.thetaFrobeniusRemainder_spec",

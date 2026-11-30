@@ -1,7 +1,9 @@
 module
 
+public import Lib.General.NumberTheory.PrimePowerRootNorms
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
+public import Mathlib.Data.List.MinMax
 
 /-!
 # The Gauss valuation of a polynomial over the ring of integers of ℚ̄_ℓ
@@ -514,12 +516,17 @@ theorem ellVal_eval_eq_add_sum_roots (g : (intQpBar ℓ)[X]) (y : intQpBar ℓ) 
 
 /-! ### Powers of elements near `1`, geometric sums and roots of unity -/
 
-/-- Let `x` be integral with `v(x) ≥ ρ`, for the valuation `v` = `ellVal`, and let `1 ≤ j ≤ m`.
-Then some integral `x'` with `(1 + x') ^ j = 1 + x` has `v(x') ≥ ρ / m`: the `j` solutions have
-the product `± x`. -/
-lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar ℓ}
-    (hx : (ρ : ℝ≥0) ≤ ellVal x.1) :
-    ∃ x' : intQpBar ℓ, (1 + x') ^ j - 1 = x ∧ (↑(ρ / m) : ℝ≥0) ≤ ellVal x'.1 := by
+/-- Select the first root of maximal valuation from a supplied ordered list of roots.
+Rewritten from `New.Selmer.exists_one_add_pow_eq`. -/
+noncomputable def highestValuationRoot (roots : List (intQpBar ℓ)) : intQpBar ℓ :=
+  (roots.argmax fun a ↦ ellVal a.1).getD 0
+
+/-- A root selected from the full list solves the equation and meets the valuation bound. -/
+lemma highestValuationRoot_spec {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar ℓ}
+    (hx : (ρ : ℝ≥0) ≤ ellVal x.1) (roots : List (intQpBar ℓ))
+    (h_roots : (roots : Multiset (intQpBar ℓ)) = ((X + C 1) ^ j - C (1 + x)).roots) :
+    let a := highestValuationRoot roots
+    (1 + a) ^ j - 1 = x ∧ (↑(ρ / m) : ℝ≥0) ≤ ellVal a.1 := by
   obtain ⟨hj_pos, hj_le⟩ := hj
   let g : (intQpBar ℓ)[X] := (X + C 1) ^ j - C (1 + x)
   have hg : g.IsMonicOfDegree j := by
@@ -531,18 +538,46 @@ lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar �
   have h_sum : ellVal x.1 = (g.roots.map fun α ↦ ellVal α.1).sum := by
     simp only [← ellVal_neg x, h_prod, ellVal_multiset_prod, Multiset.map_map, Function.comp_def,
       ellVal_neg]
-  -- take a root of largest valuation
-  obtain ⟨x', hx', h_max⟩ := g.roots.exists_max_image (fun α : intQpBar ℓ ↦ ellVal α.1)
-    (Multiset.card_pos.1 (hj_pos.trans_eq h_card.symm))
+  let x' := highestValuationRoot roots
+  have h_roots' : (roots : Multiset (intQpBar ℓ)) = g.roots := h_roots
+  have h_nonempty : roots ≠ [] := by
+    intro h
+    have h_empty : g.roots = 0 := by simpa [h] using h_roots'.symm
+    rw [h_empty, Multiset.card_zero] at h_card
+    omega
+  have h_selected : x' ∈ List.argmax (fun a : intQpBar ℓ ↦ ellVal a.1) roots := by
+    cases h : roots.argmax (fun a : intQpBar ℓ ↦ ellVal a.1) with
+    | none => exact (h_nonempty (List.argmax_eq_none.1 h)).elim
+    | some a => simp [x', highestValuationRoot, h]
+  have hx' : x' ∈ g.roots := by
+    rw [← h_roots']
+    exact List.argmax_mem h_selected
+  have h_max (a : intQpBar ℓ) (ha : a ∈ g.roots) : ellVal a.1 ≤ ellVal x'.1 := by
+    rw [← h_roots'] at ha
+    exact List.le_of_mem_argmax (f := fun a : intQpBar ℓ ↦ ellVal a.1)
+      (show a ∈ roots from ha) h_selected
   have h_le : (ρ : ℝ≥0) ≤ ellVal x'.1 * m :=
     calc ((ρ : ℝ≥0) : ℝ≥0∞) ≤ (g.roots.map fun α ↦ ellVal α.1).sum := hx.trans_eq h_sum
       _ ≤ j * ellVal x'.1 := by
         simpa [h_card] using Multiset.sum_map_le_sum_map _ (fun _ ↦ ellVal x'.1) h_max
       _ ≤ ellVal x'.1 * m := by grw [mul_comm, hj_le]
-  refine ⟨x', ?_, ?_⟩
+  change (1 + x') ^ j - 1 = x ∧ (↑(ρ / m) : ℝ≥0) ≤ ellVal x'.1
+  constructor
   · simpa [g, sub_eq_zero, sub_eq_iff_eq_add', add_comm] using isRoot_of_mem_roots hx'
   · rw [NNRat.cast_div, NNRat.cast_natCast, ENNReal.coe_div (Nat.cast_ne_zero.2 (by omega))]
     exact ENNReal.div_le_of_le_mul h_le
+
+/-- Let `x` be integral with `v(x) ≥ ρ`, for the valuation `v` = `ellVal`, and let `1 ≤ j ≤ m`.
+Then some integral `x'` with `(1 + x') ^ j = 1 + x` has `v(x') ≥ ρ / m`: the `j` solutions have
+the product `± x`.
+HANDOFF: use `highestValuationRoot` with a supplied ordered list of the roots. -/
+lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar ℓ}
+    (hx : (ρ : ℝ≥0) ≤ ellVal x.1) :
+    ∃ x' : intQpBar ℓ, (1 + x') ^ j - 1 = x ∧ (↑(ρ / m) : ℝ≥0) ≤ ellVal x'.1 := by
+  obtain ⟨roots, h_roots⟩ :
+      ∃ roots : List (intQpBar ℓ), (roots : Multiset (intQpBar ℓ)) = ((X + C 1) ^ j - C (1 + x)).roots :=
+    Quotient.exists_rep _
+  exact ⟨highestValuationRoot roots, highestValuationRoot_spec hj hx roots h_roots⟩
 
 /-- The geometric sum of length `a b` is the geometric sum of length `a` times the geometric sum of
 length `b` in `α ^ a`. -/

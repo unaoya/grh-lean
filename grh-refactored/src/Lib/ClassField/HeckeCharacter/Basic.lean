@@ -29,7 +29,7 @@ all `w`.
   characters of weight 0 and level `S` are those of the class group, and they are finitely many.
 * `New.AutChar.finite_setOf_hasWeight`: there are finitely many characters of a given weight and
   tame part.
-* `New.AutChar.HasWeight.exists_conj`: for an automorphism σ of ℂ that permutes the embeddings of
+* `New.AutChar.HasWeight.conjChar`: for an automorphism σ of ℂ that permutes the embeddings of
   the CM type, σ ∘ μ on points with archimedean component 1 extends to a character with permuted
   weight and tame part σ ∘ ψ.
 
@@ -210,6 +210,17 @@ lemma mem_integralU1_of_snd_eq_one {S : Finset (FinPlace E)} (hu : (u : 𝔸 E).
     u ∈ integralU1 S := by
   simp [mem_integralU1_iff, reduceAt_eq_one_iff, hu]
 
+/-- A supplied finite Hilbert–90 unit gives the required finite part.
+Rewritten from `New.exists_snd_div_divStar_finIdeleIncl_eq_one`. -/
+lemma snd_div_divStar_finIdeleIncl_eq_one_of_mul_star_eq {y : (𝔸f E)ˣ}
+    (hy : (u : 𝔸 E).snd * star (y.val : 𝔸f E) = y.val) :
+    ((u / divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).snd = 1 := by
+  have h_fin : ((divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).snd =
+      y.val * star (↑(y⁻¹) : 𝔸f E) := rfl
+  change (u : 𝔸 E).snd * star ((divStar (finIdeleIncl y)).val : 𝔸 E).snd = 1
+  rw [h_fin, star_mul', star_star, ← mul_assoc, hy]
+  exact congrArg Units.val (mul_inv_cancel y)
+
 /-- Every `u` in U(1)(𝔸) has a finite idele `y` such that `u / divStar (finIdeleIncl y)` has finite
 part `1`. In other words, the finite part of `u` equals y / ȳ; here `finIdeleIncl y` is the idele
 with archimedean part 1 and finite part `y`.
@@ -226,14 +237,9 @@ lemma exists_snd_div_divStar_finIdeleIncl_eq_one :
       IsUnit c ∧ (u : 𝔸 E).snd * adeleMap (complexConj E : E →+* E) c = c :=
     hilbert90_finite_idele
       (by simpa [orderOf_complexConj, Finset.range, AlgEquiv.aut_one] using h_norm)
-  refine ⟨hc_unit.unit, ?_⟩
-  -- The finite part of `u / (c / c̄)` is `u c̄ c⁻¹ = c c⁻¹`.
-  have h_fin : ((divStar (finIdeleIncl hc_unit.unit) : unitary (𝔸 E)) : 𝔸 E).snd =
-      c * star (↑(hc_unit.unit⁻¹) : 𝔸f E) := rfl
-  change (u : 𝔸 E).snd * star ((divStar (finIdeleIncl hc_unit.unit)).val : 𝔸 E).snd = 1
+  refine ⟨hc_unit.unit, snd_div_divStar_finIdeleIncl_eq_one_of_mul_star_eq u ?_⟩
   have h_star_c : star c = adeleMap (complexConj E : E →+* E) c := rfl
-  rw [h_fin, star_mul', star_star, ← mul_assoc, h_star_c, hc]
-  exact hc_unit.mul_val_inv
+  simpa [h_star_c] using hc
 
 /-- If an idele `y` satisfies `y = u * ȳ` for some `u` in `U(1)(𝔸)`, then `y / ȳ = u`. -/
 lemma divStar_eq_of_eq_mul_star {y : (𝔸 E)ˣ} {u : unitary (𝔸 E)}
@@ -478,14 +484,34 @@ end
 variable {E : Type*} [Field E] [CMType E] {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
   (u : unitary (𝔸 E)) {S : Finset (FinPlace E)} {μ ν : AutChar E} {e e' : InfinitePlace E → ℤ}
 
-/-- A rational point `u` of `U(1)(𝔸)` is the image of an element `y` of `E` with `y ȳ = 1`. -/
-lemma exists_unitary_of_mem_rationalU1 {u : unitary (𝔸 E)} (hu : u ∈ rationalU1) :
-    ∃ y : unitary E, toAdele (y : E) = (u : 𝔸 E) := by
-  obtain ⟨y, hy⟩ : ∃ y : E, toAdele y = (u : 𝔸 E) := hu
-  -- `toAdele` is injective and commutes with conjugation, so `y` is unitary with its image.
-  have h_image : toAdele (star y * y) = toAdele 1 := by
-    rw [map_mul, ← star_toAdele, hy, star_mul_self_of_mem u.property, map_one]
-  exact ⟨⟨y, mem_iff_star_mul_self.mpr (toAdele.injective h_image)⟩, hy⟩
+/-- The diagonal embedding as an equivalence onto the rational adeles.
+Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+noncomputable def rationalAdeleEquiv (E : Type*) [Field E] [CMType E] :
+    E ≃ (toAdele (E := E)).range :=
+  let f : E →+* 𝔸 E := toAdele
+  Equiv.ofBijective (f.rangeRestrict : E → f.range)
+    ⟨fun _ _ h ↦ f.injective (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
+
+/-- The inverse on rational adeles is unitary on rational unitary points.
+Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+lemma rationalAdeleEquiv_symm_mem_unitary {u : unitary (𝔸 E)} (hu : u ∈ rationalU1) :
+    (rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩ ∈ unitary E := by
+  let y := (rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩
+  have hy : toAdele y = (u : 𝔸 E) :=
+    congrArg Subtype.val ((rationalAdeleEquiv E).apply_symm_apply _)
+  apply mem_iff_star_mul_self.mpr (toAdele.injective _)
+  rw [map_mul, ← star_toAdele, hy, star_mul_self_of_mem u.property, map_one]
+
+/-- The rational point of the unitary group underlying a rational unitary adele.
+Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+noncomputable def unitaryOfRationalAdele (u : unitary (𝔸 E)) (hu : u ∈ rationalU1) : unitary E :=
+  ⟨(rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩, rationalAdeleEquiv_symm_mem_unitary hu⟩
+
+/-- The diagonal image of the rational point recovers the original adele.
+Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+lemma toAdele_unitaryOfRationalAdele (u : unitary (𝔸 E)) (hu : u ∈ rationalU1) :
+    toAdele (unitaryOfRationalAdele u hu : E) = (u : 𝔸 E) :=
+  congrArg Subtype.val ((rationalAdeleEquiv E).apply_symm_apply _)
 
 namespace AutChar
 
@@ -618,39 +644,73 @@ lemma ofWeightFormula_spec (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 
     S.finite_toSet.subset fun w hw ↦ by_contra fun h_notMem ↦ hw (hS w h_notMem)
   exact ⟨⟨h_finite, hχ⟩, fun _ ↦ rfl⟩
 
+/-- The local weight formula as a character of the integral unitary points.
+Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+noncomputable def integralWeightHom (S : Finset (FinPlace E)) (e : InfinitePlace E → ℤ)
+    (ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ) :
+    integralU1 (∅ : Finset (FinPlace E)) →* ℂ :=
+  { toFun u := (∏ v, ((u : unitary (𝔸 E)) : 𝔸 E).fst v ^ e v) * ∏ w ∈ S, ψ w (reduceU1 w u)
+    map_one' := by simp
+    map_mul' := by simp [mul_zpow, Finset.prod_mul_distrib, field] }
+
+/-- A unit-valued extension of the local weight formula satisfies the complex weight formula.
+Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+lemma weightConditions_of_extension (χ : unitary (𝔸 E) →* ℂˣ)
+    (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
+    (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      χ u = (integralWeightHom S e ψ).toHomUnits u) :
+    let η := (coeHom ℂ).comp χ
+    rationalU1 ≤ η.ker ∧
+      ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
+        η u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
+          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩) := by
+  intro η
+  refine ⟨fun u hu ↦ by simp [η, MonoidHom.mem_ker.mp (h_rat hu)], fun u hu ↦ ?_⟩
+  rw [finprod_tame_eq_prod_reduceU1 u hS hu]
+  exact congrArg Units.val (hχ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)
+
+/-- The automorphic character specified by an extension of the integral weight formula.
+Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+noncomputable def ofIntegralWeightExtension (χ : unitary (𝔸 E) →* ℂˣ)
+    (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
+    (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      χ u = (integralWeightHom S e ψ).toHomUnits u) : AutChar E :=
+  let h := weightConditions_of_extension χ h_rat hS hχ
+  ofWeightFormula ((coeHom ℂ).comp χ) h.1 hS h.2
+
+/-- The supplied extension has the prescribed weight and tame part.
+Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+lemma ofIntegralWeightExtension_spec (χ : unitary (𝔸 E) →* ℂˣ)
+    (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
+    (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      χ u = (integralWeightHom S e ψ).toHomUnits u) :
+    HasWeight (ofIntegralWeightExtension χ h_rat hS hχ) e ψ :=
+  let h := weightConditions_of_extension χ h_rat hS hχ
+  (ofWeightFormula_spec ((coeHom ℂ).comp χ) h.1 hS h.2).1
+
 /-- Let ψ be trivial off a finite set S. If ∏_v Φ_v(u)^{e(v)} · ∏_{w∈S} ψ_w(u mod w) = 1 for every
 integer u of E with uū = 1 (Φ_v the embedding of E chosen at v), then some character of U(1)(𝔸),
-trivial on rational points, has weight e and tame part ψ. -/
+trivial on rational points, has weight e and tame part ψ.
+HANDOFF: use `ofIntegralWeightExtension` when the unit-valued extension is supplied. -/
 lemma exists_hasWeight_of_prod_eq_one (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (h_one : ∀ (u : unitary E) (hu : algebraMap E (𝔸f E) u ∈ Ô E),
       (∏ v : InfinitePlace E, Φ v (u : E) ^ e v) *
         ∏ w ∈ S, ψ w (reduceAt w ⟨algebraMap E (𝔸f E) u, hu⟩) = 1) :
     ∃ μ : AutChar E, HasWeight μ e ψ := by
-  -- The formula defines a character θ of the points with integral finite part.
-  let θ : integralU1 (∅ : Finset (FinPlace E)) →* ℂ :=
-    { toFun u := (∏ v, ((u : unitary (𝔸 E)) : 𝔸 E).fst v ^ e v) * ∏ w ∈ S, ψ w (reduceU1 w u)
-      map_one' := by simp
-      map_mul' := by simp [mul_zpow, Finset.prod_mul_distrib, field] }
+  let θ := integralWeightHom S e ψ
   -- By `h_one` it kills the rational integral points, so it extends to a character χ of U(1)(𝔸)
   -- that kills all rational points.
   have h_θ_rat : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
       (u : unitary (𝔸 E)) ∈ rationalU1 → θ.toHomUnits u = 1 := by
     rintro ⟨⟨x, hx_unitary⟩, hx_int⟩ hx_rat
-    obtain ⟨y, rfl⟩ := exists_unitary_of_mem_rationalU1 hx_rat
+    have h_rational : ∃ y : unitary E, toAdele (y : E) = x :=
+      ⟨unitaryOfRationalAdele _ hx_rat, toAdele_unitaryOfRationalAdele _ hx_rat⟩
+    obtain ⟨y, rfl⟩ := h_rational
     exact ext (h_one y (snd_mem_Ô_of_mem_integralU1 hx_int))
   obtain ⟨χ, h_rat, hχ⟩ : ∃ χ : unitary (𝔸 E) →* ℂˣ, rationalU1 ≤ χ.ker ∧
       ∀ u : integralU1 (∅ : Finset (FinPlace E)), χ u = θ.toHomUnits u :=
     exists_monoidHom_extend (integralU1 ∅).subtype θ.toHomUnits rationalU1 h_θ_rat
-  have h_rat_ℂ : rationalU1 ≤ ((coeHom ℂ).comp χ).ker :=
-    fun u hu ↦ by simp [MonoidHom.mem_ker.mp (h_rat hu)]
-  have h_formula : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
-      (coeHom ℂ).comp χ u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
-        ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩) := fun u hu ↦ by
-    rw [finprod_tame_eq_prod_reduceU1 u hS hu]
-    -- At `u`, `χ` is `θ`, which is the formula.
-    exact congrArg Units.val (hχ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)
-  exact ⟨ofWeightFormula ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula,
-    (ofWeightFormula_spec ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula).1⟩
+  exact ⟨ofIntegralWeightExtension χ h_rat hS hχ, ofIntegralWeightExtension_spec χ h_rat hS hχ⟩
 
 /-- For a finite set S of finite places, the group of pairs (μ, ψ): μ a character of U(1)(𝔸) of
 weight 0 with tame part ψ, and ψ trivial outside S. -/
@@ -660,10 +720,68 @@ noncomputable def tameChars (S : Finset (FinPlace E)) :
     HasWeight μ.1 0 μ.2 ∧ ∀ w ∉ S, μ.2 w = 1} ⟨1, HasWeight.one, by simp⟩
     fun _ ⟨hμ, _⟩ _ ⟨hν, _⟩ ↦ ⟨(hμ.mul hν.inv :), by simp_all⟩
 
+/-- The tame components of a character of the residue product.
+Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+noncomputable def tamePartOfResidueExtension
+    (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ) :
+    ∀ w : FinPlace E, MulChar (ResField w) ℂ :=
+  letI := Classical.decEq (FinPlace E)
+  let φ := Pi.monoidHomMulEquiv (fun w : S ↦ (ResField (w : FinPlace E))ˣ) ℂˣ θ
+  updateFinset 1 S fun w ↦ .ofUnitHom (φ w)
+
+/-- The quotient pullback is rationally trivial and obeys the weight-zero formula of the supplied
+residue extension. Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+lemma tameResidueExtension_conditions (χ : AdelicU1ClassGroup S →* ℂ)
+    (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
+    (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      θ (fun w ↦ reduceU1 (w : FinPlace E) u) = χ.toHomUnits (u : unitary (𝔸 E))) :
+    let ψ := tamePartOfResidueExtension θ
+    rationalU1 ≤ (χ.comp (mk' _)).ker ∧ (∀ w : FinPlace E, w ∉ S → ψ w = 1) ∧
+      ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
+        χ.comp (mk' _) u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ (0 : InfinitePlace E → ℤ) v) *
+          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩) := by
+  classical
+  intro ψ
+  have hψ : ∀ w : FinPlace E, w ∉ S → ψ w = 1 := by
+    simp +contextual [ψ, tamePartOfResidueExtension, updateFinset]
+  refine ⟨le_sup_left.trans (le_comap_mk' _ χ.ker), hψ, fun u hu ↦ ?_⟩
+  let e_pi := Pi.monoidHomMulEquiv (fun w : S ↦ (ResField (w : FinPlace E))ˣ) ℂˣ
+  let φ := e_pi θ
+  have h_χ_u : χ.comp (mk' _) u =
+      (e_pi.symm φ (fun w ↦ reduceU1 (w : FinPlace E)
+        ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩) : ℂ) := by
+    rw [show e_pi.symm φ = θ from e_pi.symm_apply_apply θ]
+    exact (congrArg Units.val (hθ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)).symm
+  rw [finprod_tame_eq_prod_reduceU1 u hψ, h_χ_u]
+  simp [e_pi, φ, ψ, tamePartOfResidueExtension, updateFinset, ← S.prod_coe_sort, Pi.monoidHomMulEquiv]
+
+/-- The weight-zero automorphic character attached to a residue extension of an idele class
+character. Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+noncomputable def ofTameResidueExtension (χ : AdelicU1ClassGroup S →* ℂ)
+    (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
+    (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      θ (fun w ↦ reduceU1 (w : FinPlace E) u) = χ.toHomUnits (u : unitary (𝔸 E))) : AutChar E :=
+  let h := tameResidueExtension_conditions χ θ hθ
+  ofWeightFormula (e := 0) (χ.comp (mk' _)) h.1 h.2.1 h.2.2
+
+/-- The constructed character has weight zero and is the pullback of the given class character.
+Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+lemma ofTameResidueExtension_spec (χ : AdelicU1ClassGroup S →* ℂ)
+    (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
+    (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
+      θ (fun w ↦ reduceU1 (w : FinPlace E) u) = χ.toHomUnits (u : unitary (𝔸 E))) :
+    HasWeight (ofTameResidueExtension χ θ hθ) 0 (tamePartOfResidueExtension θ) ∧
+      (∀ w : FinPlace E, w ∉ S → tamePartOfResidueExtension θ w = 1) ∧
+      ∀ u : unitary (𝔸 E), ((ofTameResidueExtension χ θ hθ).val u : ℂ) = χ ↑u :=
+  let h := tameResidueExtension_conditions χ θ hθ
+  let hs := ofWeightFormula_spec (e := 0) (χ.comp (mk' _)) h.1 h.2.1 h.2.2
+  ⟨hs.1, h.2.1, hs.2⟩
+
 /-- Let `χ` be a complex character of the class group `U(1)(𝔸) / (rationalU1 ⊔ integralU1 S)` of
 level `S`. Its pullback to `U(1)(𝔸)` is a continuous unitary character of weight 0 whose tame part
 is trivial outside `S`. That is, some pair `(μ, ψ)` in `New.AutChar.tameChars S` has `μ u = χ ↑u`
-for all `u`, where `↑u` is the class of `u`. -/
+for all `u`, where `↑u` is the class of `u`.
+HANDOFF: use `ofTameResidueExtension` when the character of the residue product is supplied. -/
 lemma exists_mem_tameChars (χ : unitary (𝔸 E) ⧸ (rationalU1 ⊔ integralU1 S) →* ℂ) :
     -- `μ.val.fst` is the character of the pair `μ`, and `↑u` is the class of `u`
     ∃ μ : tameChars S, ∀ u : unitary (𝔸 E),
@@ -682,26 +800,9 @@ lemma exists_mem_tameChars (χ : unitary (𝔸 E) ⧸ (rationalU1 ⊔ integralU1
     have h_mem : (u : unitary (𝔸 E)) ∈ integralU1 S := ⟨snd_mem_Ô_of_mem_integralU1 u.2,
       fun w hw ↦ congrArg Units.val (congrFun (Subgroup.mem_bot.1 hu) ⟨w, hw⟩)⟩
     exact ext (le_comap_mk' _ χ.ker (mem_sup_right h_mem))
-  let e_pi := Pi.monoidHomMulEquiv (fun w : S ↦ (ResField (w : FinPlace E))ˣ) ℂˣ
-  obtain ⟨φ, rfl⟩ := e_pi.symm.surjective θ
-  -- The tame part is φ on `S` and trivial elsewhere.
-  let ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ := updateFinset 1 S fun w ↦ .ofUnitHom (φ w)
-  have hψ : ∀ w : FinPlace E, w ∉ S → ψ w = 1 := by simp +contextual [ψ, updateFinset]
-  have h_rat : rationalU1 ≤ (χ.comp (mk' _)).ker := le_sup_left.trans (le_comap_mk' _ χ.ker)
-  have h_formula : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
-      χ.comp (mk' _) u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ (0 : InfinitePlace E → ℤ) v) *
-        ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩) := by
-    intro u hu
-    -- At `u`, χ is θ at the reductions of `u`, that is, the product of the `φ_w` over `S`.
-    have hu_int : u ∈ integralU1 (∅ : Finset (FinPlace E)) := mem_integralU1_empty_of_snd_mem_Ô hu
-    have h_χ_u : χ.comp (mk' _) u =
-        (e_pi.symm φ (fun w ↦ reduceU1 (w : FinPlace E) ⟨u, hu_int⟩) : ℂ) :=
-      (congrArg Units.val (hθ ⟨u, hu_int⟩)).symm
-    rw [finprod_tame_eq_prod_reduceU1 u hψ, h_χ_u]
-    simp [e_pi, ψ, updateFinset, ← S.prod_coe_sort, Pi.monoidHomMulEquiv]
-  let μ := ofWeightFormula (e := 0) _ h_rat hψ h_formula
-  obtain ⟨hμ, hμχ⟩ := ofWeightFormula_spec (e := 0) _ h_rat hψ h_formula
-  exact ⟨⟨(μ, ψ), hμ, hψ⟩, hμχ⟩
+  exact ⟨⟨(ofTameResidueExtension χ θ hθ, tamePartOfResidueExtension θ),
+    (ofTameResidueExtension_spec χ θ hθ).1, (ofTameResidueExtension_spec χ θ hθ).2.1⟩,
+    (ofTameResidueExtension_spec χ θ hθ).2.2⟩
 
 /-- Let `μ` be a character of `U(1)(𝔸)` of weight 0 whose tame part `ψ` is trivial outside a finite
 set `S` of finite places. Then `μ` is the pullback of a character `χ` of the class group
@@ -770,7 +871,9 @@ lemma HasWeight.exists_pow_eq_prod (h : μ.HasWeight e ψ) (hu : (u : 𝔸 E).fs
   let H : Subgroup (unitary (𝔸 E)) := rationalU1 ⊔ integralU1 T
   obtain ⟨g, hg, z, hz, hgz⟩ : ∃ g ∈ rationalU1, ∃ z ∈ integralU1 T, g * z = u ^ H.index :=
     mem_sup.mp (pow_index_mem H u)
-  obtain ⟨γ, hγ⟩ := exists_unitary_of_mem_rationalU1 (inv_mem hg)
+  let γ := unitaryOfRationalAdele g⁻¹ (inv_mem hg)
+  have hγ : toAdele (γ : E) = (g⁻¹ : unitary (𝔸 E)) :=
+    toAdele_unitaryOfRationalAdele g⁻¹ (inv_mem hg)
   have hz_eq : z = g⁻¹ * u ^ H.index := eq_inv_mul_of_mul_eq hgz
   refine ⟨H.index, Nat.pos_of_ne_zero index_ne_zero_of_finite, γ, fun w ↦ ?_, ?_⟩
   · -- z is integral with nonzero reduction at w.
@@ -803,31 +906,36 @@ variable {E : Type*} [Field E] [CMType E]
   {μ : AutChar E} {e : NumberField.InfinitePlace E → ℤ}
   {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
 
-/-- Let μ have weight e and tame part ψ, and let σ be an automorphism of ℂ that permutes the
-embeddings of the CM type through a permutation p of the infinite places: σ ∘ Φ_v = Φ_{p(v)}.
-Then some character ν has weight e ∘ p⁻¹ and tame part w ↦ σ ∘ ψ_w, and ν(u) = σ(μ(u)) for every
-u with archimedean component 1. -/
-lemma exists_conj (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
+/-- Permute the archimedean monomial and conjugate the remaining factor.
+Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+noncomputable def conjugateWeightHom (μ : AutChar E) (e : NumberField.InfinitePlace E → ℤ)
+    (σ : ℂ ≃+* ℂ) (p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E) :
+    unitary (𝔸 E) →* ℂ :=
+  { toFun u := (∏ v, (u : 𝔸 E).fst (p v) ^ e v) * σ (μ.val u / ∏ v, (u : 𝔸 E).fst v ^ e v)
+    map_one' := by simp
+    map_mul' := by
+      simp [mul_zpow, Finset.prod_mul_distrib, mul_div_mul_comm, mul_mul_mul_comm] }
+
+/-- The conjugated homomorphism is trivial on rational points and satisfies the permuted formula.
+Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+lemma conjugateWeightHom_conditions (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
     (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) :
-    ∃ ν : AutChar E,
-      -- (a) the weight is permuted by p and the tame part is composed with σ
-      HasWeight ν (e ∘ p.symm) (fun w : FinPlace E ↦ (ψ w).ringHomComp σ) ∧
-      -- (b) where the archimedean part is 1, the values are those of μ moved by σ
-      ∀ u : unitary (𝔸 E), (u : 𝔸 E).fst = 1 → ν.val u = σ (μ.val u) := by
-  -- Permute the archimedean monomial by p and apply σ to the rest of μ.
-  let χ : unitary (𝔸 E) →* ℂ :=
-    { toFun u := (∏ v, (u : 𝔸 E).fst (p v) ^ e v) * σ (μ.val u / ∏ v, (u : 𝔸 E).fst v ^ e v)
-      map_one' := by simp
-      map_mul' := by
-        simp [mul_zpow, Finset.prod_mul_distrib, mul_div_mul_comm, mul_mul_mul_comm] }
+    let χ := conjugateWeightHom μ e σ p
+    rationalU1 ≤ χ.ker ∧
+      (∀ w : FinPlace E, w ∉ h.finite_ramification.toFinset → (ψ w).ringHomComp (σ : ℂ →+* ℂ) = 1) ∧
+      ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
+        χ u = (∏ v : NumberField.InfinitePlace E, (u : 𝔸 E).fst v ^ (e ∘ p.symm) v) *
+          ∏ᶠ w : FinPlace E, (ψ w).ringHomComp (σ : ℂ →+* ℂ) (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩) := by
+  intro χ
   have hχ (u : unitary (𝔸 E)) :
       χ u = (∏ v, (u : 𝔸 E).fst (p v) ^ e v) * σ (μ.val u / ∏ v, (u : 𝔸 E).fst v ^ e v) :=
     rfl
   -- On a rational point μ is 1 and σ permutes the embeddings, so the two monomials cancel.
   have h_rat : rationalU1 ≤ χ.ker := by
     intro u hu
-    obtain ⟨y, hy⟩ := exists_unitary_of_mem_rationalU1 hu
+    let y := unitaryOfRationalAdele u hu
+    have hy : toAdele (y : E) = (u : 𝔸 E) := toAdele_unitaryOfRationalAdele u hu
     have hμ_u : μ.val u = 1 := μ.property u hu
     have h_arch (v : NumberField.InfinitePlace E) : (u : 𝔸 E).fst v = Φ v (y : E) := by
       simp [← hy]
@@ -843,9 +951,30 @@ lemma exists_conj (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     intro u hu
     rw [hχ, ← p.symm.prod_comp]
     simp [h.apply_eq u hu, ← norm_ne_zero_iff, MulEquivClass.map_finprod]
-  let ν := ofWeightFormula (e := e ∘ p.symm) χ h_rat h_level h_formula
+  exact ⟨h_rat, h_level, h_formula⟩
+
+/-- The automorphic character obtained by conjugating the finite factor and permuting the weight.
+Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+noncomputable def conjChar (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
+    {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
+    (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) : AutChar E :=
+  let χ := conjugateWeightHom μ e σ p
+  have hχ := h.conjugateWeightHom_conditions hσp
+  ofWeightFormula (e := e ∘ p.symm) χ hχ.1 hχ.2.1 hχ.2.2
+
+/-- The conjugated character has the permuted weight and agrees with conjugation on finite points.
+Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+lemma conjChar_spec (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
+    {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
+    (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) :
+    HasWeight (h.conjChar hσp) (e ∘ p.symm) (fun w : FinPlace E ↦ (ψ w).ringHomComp σ) ∧
+      ∀ u : unitary (𝔸 E), (u : 𝔸 E).fst = 1 → (h.conjChar hσp).val u = σ (μ.val u) := by
+  let χ := conjugateWeightHom μ e σ p
+  obtain ⟨h_rat, h_level, h_formula⟩ := h.conjugateWeightHom_conditions hσp
   obtain ⟨hν, hνχ⟩ := ofWeightFormula_spec (e := e ∘ p.symm) χ h_rat h_level h_formula
-  exact ⟨ν, hν, fun u hu ↦ (hνχ u).trans (by simp [hχ, hu])⟩
+  refine ⟨hν, fun u hu ↦ (hνχ u).trans ?_⟩
+  change (∏ v, (u : 𝔸 E).fst (p v) ^ e v) * σ (μ.val u / ∏ v, (u : 𝔸 E).fst v ^ e v) = _
+  simp [hu]
 
 end New.AutChar.HasWeight
 
