@@ -4303,7 +4303,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \begin{equation}\label{eq:e2part1}
   \|\widehat\varphi_\vartheta\|^2 \;=\; \bigl|c_P^{\,n}\bigr|^2\cdot M^{J}\cdot\langle A_\vartheta, A_\vartheta\rangle .
 \end{equation}
-これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\vartheta = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A_\vartheta$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{norm_trivialLift_sq_eq_mul_inner}（証明は十行ほど）。
+これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\vartheta = c_P^{\,n}\,\bar\pi_M^{\,J}\cdot A_\vartheta$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{norm_trivialLift_sq_eq_mul_inner} で、定理~\ref{thm:e2goal} の証明の一か所でだけ使う。証明は十行ほどあるが、行数は、定数の並べ替え（$A_\vartheta$ に名前が無いため）と、実数と複素数の行き来（主張を、後で $\sigma$ を当てるために、複素数の等式で書いてあるため）に使われていて、中身は「定数倍のノルムは、定数の絶対値倍」の一行である。
 
 \begin{theorem}[部品 2：ガロア共役は、行の長さを並べ替えたデータの持ち上げの、定数倍]\label{thm:e2part2}
 \leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul}、\lean{LValueData.map_trivialLift}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:224、New/OneLift/HeckeValues/CharacterLift.lean:666}
