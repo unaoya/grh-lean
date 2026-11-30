@@ -1184,6 +1184,7 @@ jet の評価 & ①（大きさは高々）、③（付値は少なくとも） 
 \item \textbf{\ref{ch:young} 章　ヤング図形}：重さ（ヤング図形と行列式のべき）、定値と定値でない場合の保型形式の重さ、テータ持ち上げが重さを動かす規則、jet（行の長さは微分の階数）、Alpöge の証明のヤング図形 $c$ とその形の理由、間隔 $\Delta$。
 \item \textbf{\ref{ch:rows} 章　長い行と短い行}：二つの言葉が Lean の何を指すか、持ち上げ一本ごとの大きさと整除性（上界の一本の核の評価）、主な量との対応、下界の側のヤング図形と「鎖 $\to$ 段 $\to$ 組」の分かれ方、長い行がなぜ要り、なぜ誤差項になるか。
 \item \textbf{\ref{ch:relations} 章　テータ持ち上げたちの関係}：四つの系列（上の鎖、下の鎖、補助の持ち上げ、組の持ち上げ）。上の鎖と下の鎖を結ぶシーソー恒等式、下の鎖と補助の持ち上げを結ぶ三角形。
+\item \textbf{\ref{ch:exchange} 章　交換の恒等式}：二つの空間からのテータ持ち上げが、定数倍を除いて等しく、定数の大きさが $L$ 値の積であること。主張、二つの出口（四角形、定値の空間）、証明の流れ、定数の流れ。
 \item \textbf{\ref{ch:estimates} 章　検討：不等式の議論と、パラメータの整理}：誤差の出どころ（側ごと）、途中の主張から具体的な誤差の値を外せるか、パラメータの相互の関係を数学として整理できるか。論点を書いた章。
 \item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：一般論（エルミート空間、ヴェイユ表現、テータ核、持ち上げ、定値の場合の有限和、周期の移り方）と、Alpöge の証明で核に入れるデータ。
 \item \textbf{\ref{ch:jets} 章　jet の評価}：登場するテータ関数の整理と、四つの評価 ①〜④ とその土台の正規形 ⓪ の、証明の構造。
@@ -2562,6 +2563,127 @@ $t$ を、源の保型形式の値の空間の上の一次形式、$g$ を $Y_0$
 \begin{itemize}[leftmargin=*]
 \item \textbf{重複度が等しいことは、跡公式の比較で示されている。}球ヘッケ作用素の、良い形式の上での跡が、$Y_0$ と $W_j$ で等しい（\lean{trace_heckeOnGood_eq}）。証明は、一つの分解する素点で尖点的な試験関数についての、二つの空間の跡の比較（Lib の \lean{trace_eq_of_isCuspidalAt}）を使う。跡がすべての球ヘッケ作用素で等しいので、固有値の組とその重複度が等しく、行列式も次元も等しい（恒等作用素の跡が次元。定理~\ref{thm:rallisdet} (b)）。
 \item \textbf{もう一本の鎖は、行列式の公式には入らない。補助の形式を運ぶために使う。}三角形には、旗が \texttt{true} の鎖がある：$\tilde Y^0_0 = Y_0 \oplus (\text{直線})$ から始まり、ひねりが無く、塊の長さが $t - 1$ の鎖である。この鎖は、レベル $\mathfrak{b} = \pi_M^{\,b}$ の形式の上で単射である（\lean{eq_zero_of_weightedChain_triangleLift_eq_zero}。三角形の条件 \lean{IsTriangle} だけを使い、$L$ 値の比は使わない）。そこから、$\tilde Y^m_0$（定値）の上のレベル $\mathfrak{b}$ の形式から、$Y_0$ の上の主レベルの形式への、全射な線形写像が得られる（\lean{flatRestriction_range_eq_top}）。定理 C で、整な保型形式の族を基底に補うための\textbf{補助の形式}（\lean{IsAuxiliaryForm}）は、この道で、定値の空間の短い整な形式から作られる。塊の長さが $t - 1$ なのは、対角線の上で階数が $Y$ の側よりちょうど $1$ 大きく、一つ隣で一致するようにするためだと、調査の報告は読んでいる（メインは確かめていない）。
+\end{itemize}
+
+\section{交換の恒等式}\label{ch:exchange}
+
+一つのユニタリ群へのテータ持ち上げを、階数の違う二つの空間から行うと、定数倍を除いて同じものになる。その定数の大きさは、ヘッケ $L$ 関数の値の積である。これが\textbf{交換の恒等式}で、Alpöge の証明の中で $L$ 値が出てくる所の道具である。Lean では、フォルダ \src{New/Determinant/Exchange}（$12$ ファイル、宣言 $349$ 個）にある。
+
+この章は、土台として書いた。主張と、ファイルの冒頭の注釈を読んだ。\textbf{証明は読んでいない。}定数の流れ（\ref{sec:ex-const}）は、調査の報告によるもので、要の所だけをソースで確かめた。
+
+\subsection{ゴール}
+
+$E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。主張に出る言葉を、先に並べる。
+\begin{definition}[$L$ 値の積、穏やかな指標、対応する関数]\label{def:ex-terms}
+\leanhead{\lean{Exchange.lValueProd}、\lean{Exchange.IsTameFor}、\lean{AreMatched}、\lean{Exchange.thetaIntegral}、\lean{modDatum}}{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:53、Lib/ClassField/HeckeCharacter/TameModulus.lean:341、Lib/General/LinearAlgebra/PartnerAlgebra.lean:77、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314、Lib/Weil/DualPair/Defs.lean:247}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$L$ 値の積}：$U(1)$ の保型指標 $\nu$、素点の有限集合 $S$、自然数 $e$ について
+\[
+  L_*(e) = L_*(S, \nu, e) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2}\ \prod_{z = 1}^{e}\bigl|L^S(z, \nu)\bigr|^2
+\]
+（$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。
+\item \textbf{穏やかな指標}：法 $\mathfrak{m}$、整数の組 $\mu = (\mu_\tau)$、剰余環 $O_E/\mathfrak{m}$ の乗法の指標 $\chi$ について、$\nu$ が $(\mathfrak{m}, \chi)$ で穏やかとは、無限素点での重さが $\mu$ で、穏やかな部分が、$\mathfrak{m}$ を割る素点でだけ非自明で、$\chi$ を定めること。
+\item \textbf{対応する関数}：添字の集合を $n = b \sqcup a$ と分ける。$a \times n$ 行列の関数 $\Phi$ と $n \times b$ 行列の関数 $\Psi$（剰余環の上）が\textbf{対応する}とは、可逆な $k$ について、$\Phi$ は $k^{-1}$ の行 $a$ の所だけ、$\Psi$ は $k$ の列 $b$ の所だけで $0$ でなく、そこで $\Phi = \chi(\det k)\,\Psi$ となること。
+\item \textbf{テータ積分}：二つの空間 $S$、$T$ について、テータ核を $[U(T)]$ の上で積分して得る、$U(S)$ の上の関数。
+\item \textbf{法 $\mathfrak{m}$ のデータ}：無限素点の成分をフォックのベクトル $x$、$\mathfrak{m}$ を割る素点の成分を関数 $\Phi$、ほかの有限素点の成分を真空としたもの。
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[交換の恒等式]\label{thm:exchange}
+\leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1097、New/Determinant/Exchange/TheoremForPartners.lean:1020}
+$W$、$V$、$V'$ をエルミート空間とし、階数を $|n| = |a| + |b|$、$|a| = |b| + 2e$（$e \ge 0$）とする（$W$ が $|n|$、$V$ が $|a|$、$V'$ が $|b|$）。$W$ の負の符号の数 $q$ は、$V$ と $V'$ の負の符号の数の和に等しいとし、
+\[
+  2q + 2 \;\le\; |n| \;\le\; 2\mu_\tau + 2q \qquad (\text{すべての無限素点 } \tau)
+\]
+とする。$v$ を、組 $(V', W)$ のシュワルツのベクトル（無限素点の成分）とする。
+
+このとき、正の実数 $C$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって、次が成り立つ。$C$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる。重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ のすべての指標 $\nu$ について、複素数 $c$ があって、
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{大きさ}：$|c|^2 = C\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$。とくに $c \ne 0$。
+\item \textbf{等式}：$V$、$V'$ の指標 $\alpha$、$\alpha'$ が、積が $\nu$ の底変換の逆になるものなら、対応するすべての関数 $\Phi$、$\Psi$（法 $\mathfrak{m}$）について、$U(W)$ の上の関数として
+\[
+  \int_{[U(V)]}\theta^{W, V}(x \otimes \Phi)(g, h)\,dh \;=\; c\cdot\int_{[U(V')]}\theta^{V', W}(v \otimes \Psi)(h, g)\,dh .
+\]
+\end{enumerate}
+$W$ の指標は $\nu^{-1}\upsilon^{\lfloor |n|/2\rfloor}$ である。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{読み方。}左辺は、大きい方の空間 $V$（階数 $|b| + 2e$）からの持ち上げ、右辺は、小さい方の空間 $V'$（階数 $|b|$）からの持ち上げである。二つは、同じ $U(W)$ の上の関数を、定数倍を除いて与える。階数の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。
+\item \textbf{$e = 0$ のとき}は、$L_*(0) = 1$ で、定数は $\nu$ によらない大きさを持つ。
+\item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
+\item Lean の主張では、(a) は「$|c|^2 = C\,L_*$」と「$C\,L_* \ne 0$」の二つの節で書いてある。後ろは、$C > 0$ のもとで $c \ne 0$ と同じである。
+\end{itemize}
+
+\subsection{どこで使われるか}\label{sec:ex-use}
+
+フォルダの外（\textsf{New} のほかのフォルダ）から使われる宣言は $14$ 個で、定理は実質二つである（印 \texttt{snap-20261130-1} の依存のデータ）。定理~\ref{thm:exchange} そのものは、外から直接は使われない。二つの形に直してから使われる。
+
+\begin{theorem}[出口 1：四角形。上がって下がる $=$ 下がって上がる]\label{thm:ex-square}
+\leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}}{New/Determinant/Exchange/OneSquare.lean:900、New/Determinant/Exchange/OneSquare.lean:997、New/Determinant/Exchange/OneSquare.lean:730}
+四つのエルミート空間 $A'$、$A$、$U_1$、$U_2$ があって、$A$ の階数は $A'$ の階数 $+ 2t$ とする。$U_1$ の上の保型形式を $U_2$ の上の保型形式へ送る道が、二つある。
+\begin{itemize}[nosep]
+\item $\Theta$：$U_1$ から $A$ へ持ち上げ、$A$ から $U_2$ へ下ろす（大きい空間 $A$ を通る）。
+\item $\Theta'$：$U_1$ から $A'$ へ下ろし、$A'$ から $U_2$ へ持ち上げる（小さい空間 $A'$ を通る）。
+\end{itemize}
+符号、重さ、指標についての条件（\lean{IsSquare}）のもとで、正の実数 $C$ と、複素数 $\kappa$（$0$ でもよい）があって、穏やかな指標 $\nu_i$ のそれぞれに、$|c|^2 = C\,L_*(\nu_i, t) \ne 0$ となる $c$ があり、対応するすべての関数 $\Psi$、$\Psi'$ について
+\[
+  \sum_y \Psi'(y)\,\Theta'_i(y) \;=\; \frac{\kappa}{c}\ \sum_x \Psi(x)\,\Theta_i(x) .
+\]
+$C$ と $\kappa$ は、$i$ によらない。
+\end{theorem}
+これは、定理~\ref{thm:exchange} を空間 $W = U_1 \oplus U_2$ に当てたものである（核が、$U_1$ の核と $U_2$ の核の積になる）。使うのは、三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理である。鎖のノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。
+
+\begin{theorem}[出口 2：定値の空間と、行列式のデータ]\label{thm:ex-explicit}
+\leanhead{\lean{Rows.exists_stdClassSum_eq_mul_integral_modKernel}}{New/Determinant/Exchange/ExplicitMatching.lean:739}
+$W$（階数 $|n|$）と $V'$（階数 $|b|$）が、どちらも負の符号を $l$ 個持ち、$V = I_a$ を標準の定値空間とする（$|n| = |a| + |b|$、$|a| = |b| + 2d$、$|n| = 2l + 2s_0$、$s_0 \ge 1$）。このとき、正の実数 $C$ と、複素数 $c'$（$0$ でもよい）があって、穏やかな指標 $\alpha$ のそれぞれに、$|c|^2 = C\,L_*\bigl((\alpha/\upsilon^{s_0})^{-1}, d\bigr) \ne 0$ となる $c$ があり、対応するすべての関数 $\Phi$、$\Psi$ について
+\[
+  c'\cdot\Bigl(U(I_a) \text{ の類の上の、} (W, I_a) \text{ の核の和}\Bigr) \;=\; c\cdot\alpha(\det g)\cdot\int_{[U(V')]}\bigl((V', W) \text{ の核}\bigr) .
+\]
+無限素点のデータは、行列式の積の形の、具体的な多項式である（左辺は \lean{stackedDetProd}、右辺は \lean{matchedPoly}）。
+\end{theorem}
+これは、定理~\ref{thm:exchange} を $V = I_a$ に当て、無限素点のベクトルを具体的な多項式に取り替えたものである。左辺が有限和（定値の群の類の和）になる。使うのは、比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
+
+\textbf{独立していること。}このフォルダは、\textsf{New} のほかのフォルダの宣言を $8$ 個しか使わない（行列式の積の定義、代入、四角形の関係の定義など）。残りは Lib（アデールとユニタリ群、ヴェイユ表現の双対対と混合模型、ヘッケ指標、ジーゲル--ヴェイユの塔）と Mathlib である。データ $D$ を使わない、一般の CM 体についての定理である。
+
+\subsection{証明の流れ（ファイルの注釈から）}\label{sec:ex-proof}
+
+主定理は、次の順に組み上がる（各ファイルの冒頭の注釈と、定理の名前による。証明は読んでいない）。
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+段 & 目標 & ファイル \\
+\midrule
+1 & \textbf{塔の上で示す。}$W$ に双曲平面を足して大きくした空間 $X$ で、テータ核を、等方的な枠に沿って展開する。項は有理行列で番号が付き、小さい組のテータ汎関数で書ける。$V = V' \oplus W_1$ のとき、汎関数は積に分かれる。標準のデータについての恒等式（\lean{RowColExchangeIdentity}）が、$[U(W_1)]$ の上の周期の恒等式から出る & \textsf{LargeTriple}、\textsf{RealVectors}（無限素点のデータの構成、ウィットの定理の滑らかな形）、\textsf{NegativeIndices}（負定値でない形式でのフーリエ係数の消滅） \\
+2 & \textbf{双曲平面を取り除いて、下ろす。}大きい空間の組での恒等式から、平面を除いた組での恒等式を出す。消滅も下りる（新しい等方的な直線に沿った定数項が、テイトの積分の値になる） & \textsf{RemovingPlanes}、\textsf{VanishingDescends}、\textsf{ConeImage}（錐の積分の像） \\
+3 & \textbf{標準のデータから、対応する関数の全部へ。}二つの側の差が、$\Psi$ だけの線形写像で、同変であることを示し、標準のデータで消えれば全部で消えることを示す & \textsf{EquivariantDifference}、\textsf{StableSpacesStandardData}、\textsf{MatchingPartners} \\
+4 & \textbf{等しい階数の場合の値。}等しい階数のテータ積分の絶対値の二乗を、$L$ 値の積で割ったもの（\lean{equalRankThetaRatio}）は、指標によらない、$0$ でない定数である & \textsf{TheoremForPartners} \\
+5 & \textbf{まとめ。}1〜3 から「定数は、$L$ 値の積と、4 の比で測られる」（\lean{exchange_of_matches}）。4 と合わせて主定理（定理~\ref{thm:exchange}） & \textsf{TheoremForPartners} \\
+6 & \textbf{二つの出口。}四角形の形（定理~\ref{thm:ex-square}）と、定値の空間の形（定理~\ref{thm:ex-explicit}） & \textsf{OneSquare}、\textsf{ExplicitMatching} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{定数の流れ}\label{sec:ex-const}
+
+主定理の定数 $c$ と $C$ が、段の中でどう運ばれるかを調べた（調査の報告による。\textbf{確かめた}と書いた所だけ、ソースで確かめた）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{生まれる所では、式が分かっている。}段 1 で、定数は具体的な積として与えられる。外に出るのは絶対値だけで、位相は捨てられる。
+\item \textbf{同じ定数が、形を変えながら取り直される。}定数は、およそ $11$ か所で、別々に「…があって」と述べ直される。途中で二乗されたり、別の数で割られたりするが、その変わり方は主張に書かれていない。大きさの書き方は $8$ 通りある（$|C| = K|I_0|$、$C|c|^2 = L_*\cdot\ell$、$|c|^2 = C\,L_*$ かつ $c \ne 0$、$|c|^2 = C\,L_*$ かつ $C\,L_* \ne 0$、など）。
+\item \textbf{$C > 0$ は、場合分けで作っている}（確かめた。\src{TheoremForPartners.lean:1130}）。前の段の定理は、$C$ の符号を言わない。主定理の証明は、「$C \le 0$ なら、条件を満たす $(\mathfrak{m}, \nu)$ が無いので、$C$ を $1$ に取り替える」と場合分けする。
+\item \textbf{$c \ne 0$ は、主張の中で形を変える。}一つ前の定理は $c \ne 0$ と言う。主定理は、それを「$C\,L_* \ne 0$」に言い換えて結論に入れる。その節は、二つの出口の定理にも、そのまま写されている。使う側は、それを $c \ne 0$ に戻して使う。
+\item \textbf{出口の先でも、定数は名無しのまま運ばれる。}出口 2 の先（三回の交換）では、定数が掛け合わされ、最後に、ひねりの因子 $c'_\vartheta$ として choose で取り出される（確かめた。\src{New/OneLift/ComparisonOperator/GluingMaps.lean:308}）。$c'_\vartheta \ne 0$ は、途中では失われていて、最後に、持ち上げの単射性と次元が $0$ でないことから示し直す（確かめた。同 $1079$ 行）。
+\end{itemize}
+使う側が要るのは、どこでも、定数の\textbf{値}ではなく、\textbf{$0$ でないこと}と、\textbf{絶対値の二乗が（ひねりによらない定数）$\times$（$L$ 値の積）であること}の二つである。
+
+\subsection{まだ書いていない所}
+
+\begin{itemize}[leftmargin=*]
+\item 段 1〜4 の証明の中身。とくに、$L$ 値がどこで現れるか（テイトの積分、定数項）。
+\item 条件 $2q + 2 \le |n| \le 2\mu_\tau + 2q$ の意味（収束の範囲か、重さの範囲か）。
+\item 無限素点のベクトル $x$ が、$v$ からどう決まるか。出口 2 で、それを具体的な多項式に取り替える所（定数 $c'$ が $0$ でもよいのは、なぜか）。
+\item 出口 1 の定数 $\kappa$（$0$ でもよい）が、鎖の側でどう扱われるか。
+\item 定数を一つの対象として述べ直す案（コードの整理の候補）。
 \end{itemize}
 
 \section{検討：不等式の議論と、パラメータの整理}\label{ch:estimates}
