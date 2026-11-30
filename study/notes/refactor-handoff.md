@@ -255,6 +255,25 @@
 
 **知らせてほしいこと。**(1)(2) で名前や主張が変わった宣言（差分のメモでよい）。(2) で、上の「確かめたこと」と違っていた点。(3) の案。途中で、数学として新しい証明が要ると分かった所。
 
+### 依頼：一般の事実 3 個を、交換の恒等式のフォルダから、対象の定義の隣へ移す（2026-11-30、人が決めた）
+
+交換の恒等式のフォルダ（`New/Determinant/Exchange`）の宣言のうち、フォルダの外から使われるものを、印 `snap-20261130-3` で数え直すと 31 個だった。そのうち次の 3 個は、交換の恒等式の中身ではなく、ユニタリ群と保型形式についての一般の事実で、たまたまこのフォルダで最初に要ったものである。対象の定義の隣（Lib）へ移す。決まりは `code-quality.md`（7.6「一般の事実は、最初に要った所ではなく、対象の定義の隣に置く」）。
+
+- `New.Exchange.neg_mem_neg_Gamma_iff`（`RemovingPlanes.lean`）：符号の反転 `G.neg` は、空間 `W` の有理点を、反対の符号の空間 `W.neg` の有理点に移す。
+- `New.Exchange.isForm_neg_iff_and_integral_neg`（`RemovingPlanes.lean`）：符号 `s`、`-s` の二つの空間で、有理点が `G.neg` で対応するなら、保型形式（型 `typeKernel l s`）と、商の上の積分が、引き戻しで対応する。
+- `New.Exchange.integral_one_quotMeasure_of_isEmpty`（`TheoremForPartners.lean`）：階数 0 のエルミート空間では、`[U]` の体積は 1。
+
+使う側：前の二つは `New/Determinant/Chain/TriangleLifts.lean`（二か所）と、このフォルダの中。三つ目は `New/OneLift/ComparisonOperator/ExplicitMatching.lean` と、このフォルダの中。
+
+お願いすること：
+- 移す先は、`Space.neg` の定義（`Lib/Adelic/Unitary/ComponentsAndBlockSums.lean`）と、商の測度 `quotMeasure` の定義の近く。正確な場所は、依存を見て決めてほしい（`typeKernel`、`IsForm` がどこにあるかによる）。Lib の二段めのフォルダの読み合いを増やさない場所にする。
+- 主張は変えない。名前空間は、移す先に合わせて変えてよい（`New.Exchange.` を外す、など）。名前を変えたら、古い名前と新しい名前を記録に書く。
+- 二つ目の補題は、二つの主張（保型形式の対応と、積分の一致）を「かつ」でまとめている。分ける方が自然なら、二つの補題に分けてよい（分けたら記録に書く）。
+- 証明の中に `change` や、言い直しの `show` があれば、移すついでに直す（`code-quality.md` の第 3 節）。
+- いま、レーン C が Lib の置き場所を動かしている。ぶつからないように、誰が、いつ行うかは、監視が決めてほしい。
+
+これで、このフォルダの外から使われる宣言は 28 個になる：`SquareLaw.lean` の 22 個（有限環の上の行列についての「四角形の法則」の道具）、定理の出口 2 個（`exchange_identity`、`one_square_identity_of_isEdgeFamily`）、行列式から作る対応する組 3 個、範囲の条件 `ExchangeRange` 1 個。`SquareLaw.lean` を、交換の側・使う側・独立したまとまり、のどれに置くかは、まだ決めていない（次に考える）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
