@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.9 Lean での現れ方 — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a><ol><li><a href="s-2-1.html" class=""><span class="no">2.1</span>ヤング図形と、重さ</a></li><li><a href="s-2-2.html" class=""><span class="no">2.2</span>保型形式の重さ：定値の場合と、定値でない場合</a></li><li><a href="sec-youngtheta.html" class=""><span class="no">2.3</span>テータ持ち上げと、重さ</a></li><li><a href="sec-youngjet.html" class=""><span class="no">2.4</span>jet：ヤング図形で決まる微分</a></li><li><a href="sec-youngc.html" class=""><span class="no">2.5</span>Alpöge の証明のヤング図形</a></li><li><a href="sec-youngprops.html" class=""><span class="no">2.6</span>ヤング図形 <span class="math inline">\(c\)</span> の性質は、どこに効くか</a></li><li><a href="sec-younggap.html" class=""><span class="no">2.7</span>間隔 <span class="math inline">\(\Delta\)</span> は何のためにあるか</a></li><li><a href="sec-youngfour.html" class=""><span class="no">2.8</span>同じ重さの、四通りの読み方</a></li><li><a href="s-2-9.html" class="cur"><span class="no">2.9</span>Lean での現れ方</a></li></ol></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-young.html">2 ヤング図形</a></div>
+<h2 id="s-2-9"><span class="secno" data-lv="1">2.9</span> Lean での現れ方</h2>
+<p>ヤング図形に関わる定義を使う宣言を、主不等式の閉包の中で数えた（印 <code>snap-20261129-6</code>）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:82%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">役割</th>
+<th style="text-align: left;">定義</th>
+<th style="text-align: right;">使う宣言</th>
+<th style="text-align: left;">主にある所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">値の空間</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L194"><code>WeylIndex</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(905\)</span></td>
+<td style="text-align: left;">上界、下界、ガロア表現、保型形式の一般論</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定値の保型形式</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L114"><code>AlgForm</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(203\)</span></td>
+<td style="text-align: left;">上界、下界の鎖</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定値でない空間の保型形式</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L251"><code>Space.Form</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L70"><code>typeKernel</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(373\)</span>、<span class="math inline">\(350\)</span></td>
+<td style="text-align: left;">下界、定理 B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">核と持ち上げ</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L132"><code>Kernel</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L190"><code>Kernel.lift</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L77"><code>IsLiftWeight</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span>、<span class="math inline">\(34\)</span>、<span class="math inline">\(25\)</span></td>
+<td style="text-align: left;">上界</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jet</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L113"><code>schurJet</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L277"><code>schur</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L120"><code>minorProd</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span>、<span class="math inline">\(138\)</span>、<span class="math inline">\(11\)</span></td>
+<td style="text-align: left;">①③、核を当てる所</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">数の勘定</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/Hecke/WeightsAndPolynomials.lean#L75"><code>diagramWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L108"><code>boxes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L420"><code>predictedDivisibility</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(90\)</span>、<span class="math inline">\(49\)</span>、<span class="math inline">\(12\)</span></td>
+<td style="text-align: left;">①の指数、③の予測、上界</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">パラメータ</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/SchurOrthogonality.lean#L89"><code>IsHCParam</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/Hecke/MatrixWeightsAndSubstitutions.lean#L54"><code>hcParameter</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(56\)</span>、<span class="math inline">\(42\)</span></td>
+<td style="text-align: left;">保型形式の一般論、下界、定理 B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ヤング図形 <span class="math inline">\(c\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L52"><code>columnCount</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(234\)</span></td>
+<td style="text-align: left;">上界</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">一本の持ち上げのヤング図形</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L223"><code>DescentPair.columnCount</code></a></td>
+<td style="text-align: right;"><span class="math inline">\(338\)</span></td>
+<td style="text-align: left;">下界、良いひねりの存在</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>重さを持つ保型形式は、テータ持ち上げと切り離しても現れる。</strong>重さを持つ保型形式の型が主張に現れる宣言のうち、同じ主張に持ち上げ（核、鎖、一本の持ち上げなど）も現れるものは、定値の保型形式で <span class="math inline">\(143\)</span> 個のうち <span class="math inline">\(61\)</span> 個、値の空間の添字で <span class="math inline">\(710\)</span> 個のうち <span class="math inline">\(96\)</span> 個、定値でない空間の保型形式で <span class="math inline">\(308\)</span> 個のうち <span class="math inline">\(80\)</span> 個である。持ち上げを伴わない所は、保型形式とヘッケ作用素の一般論、ガロア表現（<span class="math inline">\(127\)</span> 個。持ち上げを伴うもの <span class="math inline">\(0\)</span>）、良いひねりの存在（<span class="math inline">\(60\)</span> 個、<span class="math inline">\(0\)</span>）、定理 B の側（<span class="math inline">\(70\)</span> 個、<span class="math inline">\(0\)</span>）である。上界のフォルダでは、<span class="math inline">\(71\)</span> 個のうち <span class="math inline">\(48\)</span> 個が持ち上げを伴う。数えたのは、主張に直接現れるものだけである。</p>
+<p>依存を調べた結果（HTML の節「ヤング図形の位置」）：</p>
+<ul>
+<li><p>jet の評価 ⓪〜④ は、特定のヤング図形 <span class="math inline">\(c\)</span> に依存しない。一般のヤング図形についての理論（Lib の <span class="src">Lib/GLn/SchurModule</span>）だけを使う。</p></li>
+<li><p>ヤング図形 <span class="math inline">\(c\)</span> に依存するのは、上界の章で一本の核に当てる所（「衝突だけが失う」、合成持ち上げの大きさと整除性）から上で、定理 A(a)・A(b)・B、下界の定理 C、主不等式がそうである。</p></li>
+<li><p>ヤング図形 <span class="math inline">\(c\)</span> を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の <span class="math inline">\(4\%\)</span> ほど。</p></li>
+</ul>
+
+<div class="pager"><span><a href="sec-youngfour.html">← 2.8 同じ重さの、四通りの読み方</a></span><span><a href="ch-rows.html">3 長い行と短い行 →</a></span></div></main></div></body></html>

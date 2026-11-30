@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 四つの系列 — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a><ol><li><a href="sec-threekinds.html" class="cur"><span class="no">4.1</span>四つの系列</a></li><li><a href="sec-samekernels.html" class=""><span class="no">4.2</span>核は同じ種類：違うのは、重さ・ひねり・データ</a></li><li><a href="sec-seesaw.html" class=""><span class="no">4.3</span>上の鎖と下の鎖：四角形とシーソー恒等式</a></li><li><a href="sec-chainrallis.html" class=""><span class="no">4.4</span>下の鎖と補助の持ち上げ：下の鎖のグラム作用素は、段ごとの Rallis の級数の積</a></li><li><a href="s-4-5.html" class=""><span class="no">4.5</span>等式は、段ごとに分かれるか</a></li><li><a href="s-4-6.html" class=""><span class="no">4.6</span>なぜ <span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> か</a></li><li><a href="s-4-7.html" class=""><span class="no">4.7</span>全体の順</a></li><li><a href="s-4-8.html" class=""><span class="no">4.8</span>読んでいない所</a></li><li><a href="sec-relfilled.html" class=""><span class="no">4.9</span>調査で埋まった所</a></li></ol></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-relations.html">4 テータ持ち上げたちの関係：シーソーと、三角形</a></div>
+<h2 id="sec:threekinds"><span class="secno" data-lv="1">4.1</span> 四つの系列</h2>
+<p><span class="anchor"></span></p>
+<div class="center">
+<div class="tablewrap"><table style="width:86%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 21%" />
+<col style="width: 9%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">空間</th>
+<th style="text-align: left;">階数</th>
+<th style="text-align: left;">定値か</th>
+<th style="text-align: left;">役割</th>
+<th style="text-align: left;">jet の評価</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上の鎖</td>
+<td style="text-align: left;"><span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span>。最後に <span class="math inline">\(Y_m\)</span> に制限</td>
+<td style="text-align: left;"><span class="math inline">\(k + j(t+1)\)</span></td>
+<td style="text-align: left;">全部定値（有限和）</td>
+<td style="text-align: left;">上界。源の保型形式を入れる</td>
+<td style="text-align: left;">①・③</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">下の鎖</td>
+<td style="text-align: left;"><span class="math inline">\(Y_0 \to Y_1 \to \cdots \to Y_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(r + j\,t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Y_m\)</span> だけ定値（積分）</td>
+<td style="text-align: left;">格子の定義。上界と下界で共通。目標の保型形式を入れる</td>
+<td style="text-align: left;">直接は当てない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">補助の持ち上げ</td>
+<td style="text-align: left;"><span class="math inline">\(W_j \to V_j\)</span>（<span class="math inline">\(j = 1, \dots, m\)</span>。一本ずつ、つながっていない）</td>
+<td style="text-align: left;"><span class="math inline">\(r \to r + t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(W_j\)</span> は <span class="math inline">\(j &lt; m\)</span> で定値でない、<span class="math inline">\(V_j\)</span> は定値（積分）</td>
+<td style="text-align: left;">下界。下の鎖の <span class="math inline">\(j\)</span> 段目の大きさを測る、身代わり</td>
+<td style="text-align: left;">直接は当てない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">組の持ち上げ</td>
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の定値空間 <span class="math inline">\(\to\)</span> 標準の定値空間</td>
+<td style="text-align: left;"><span class="math inline">\(1 \to 2z\)</span></td>
+<td style="text-align: left;">定値（有限和）</td>
+<td style="text-align: left;">下界。ノルムの二乗が <span class="math inline">\(L\)</span> 値になる</td>
+<td style="text-align: left;">②・④</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>上の鎖と下の鎖</strong>は、どちらも <span class="math inline">\(m\)</span> 回持ち上げる。二本の関係はシーソー恒等式（<a class="ref" href="sec-seesaw.html#sec:seesaw">4.3</a>）である。源の保型形式 <span class="math inline">\(\varphi\)</span> を上の鎖で <span class="math inline">\(X_m\)</span> に送り、<span class="math inline">\(Y_m\)</span> に制限したものは、目標の保型形式 <span class="math inline">\(c^{-1}\mathcal{P}\varphi\)</span> を下の鎖で送ったものに等しい。シーソー恒等式の主張は、鎖全体どうしの等式一つである。その証明は、一段のシーソーを <span class="math inline">\(m\)</span> 回くり返す形になっている（注意 <a class="ref" href="sec-seesaw.html#rem:seesawsteps">4.7</a>）。</p></li>
+<li><p><strong>下の鎖</strong>を、目標の保型形式に制限したものを <span class="math inline">\(\Theta_\vartheta\)</span> と書く（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L94"><code>Data.Θ</code></a>。<strong>格子の持ち上げ</strong>）。<span class="math inline">\(\vartheta\)</span> は <span class="math inline">\(m\)</span> 重のひねり（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L374"><code>MFoldTwist</code></a>。定義 <a class="ref" href="sec-twists.html#def:twist">1.25</a>）で、鎖の <span class="math inline">\(j\)</span> 本目の持ち上げが <span class="math inline">\(\vartheta^j\)</span> でひねられる。Lean の定義は <span class="math inline">\(\Theta_\vartheta = \mathrm{lowerChainAtLevel}_\vartheta \circ (\text{目標の保型形式の空間の包含})\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/RowChain.lean#L405"><code>lowerChainAtLevel</code></a> は、下の鎖 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/RowChain.lean#L179"><code>lowerChain</code></a> の行き先を、<span class="math inline">\(Y_m\)</span> の上の決まったレベルと指標を持つ代数的保型形式の空間に取り直したもの。だから、格子の持ち上げと、シーソー恒等式の左辺の下の鎖は、同じ写像である。</p></li>
+<li><p><strong>補助の持ち上げ</strong> <span class="math inline">\(W_j \to V_j\)</span> は、<strong>下の鎖の一部ではない。</strong><span class="math inline">\(W_j\)</span> から <span class="math inline">\(W_{j+1}\)</span> への写像は無い。<span class="math inline">\(j\)</span> ごとに別々の、一本きりの持ち上げである。<span class="math inline">\(W_j\)</span> は <span class="math inline">\(j &lt; m\)</span> で定値でないので、<a class="ref" href="sec-general.html#sec:whatis">7.1.1</a> の一般の形（積分）の持ち上げである。</p></li>
+<li><p>添字 <span class="math inline">\(j\)</span> は、下の鎖の <span class="math inline">\(j\)</span> 段目 <span class="math inline">\(Y_{j-1} \to Y_j\)</span> に対応する。下の鎖の <span class="math inline">\(j\)</span> 段目は、指標 <span class="math inline">\(\mu_j\)</span>（重さ <span class="math inline">\(-w_j\)</span>）を使って、長さ <span class="math inline">\(t\)</span> の<strong>塊</strong>（<span class="math inline">\(t\)</span> 個の基底ベクトル）を一つ足す。補助の持ち上げ <span class="math inline">\(W_j \to V_j\)</span> は、同じ指標 <span class="math inline">\(\mu_j\)</span> を使って、階数 <span class="math inline">\(r\)</span> の空間に、同じ塊を一つだけ足す。</p></li>
+<li><p><strong>組の持ち上げ</strong>は、<span class="math inline">\(U(1)\)</span> からの、階数 <span class="math inline">\(1\)</span> の空間からの持ち上げ（<a class="ref" href="sec-general.html#sec:rankone">7.1.11</a>、定義 <a class="ref" href="sec-lowerdiagrams.html#def:onerow">3.14</a>）。両側が定値なので、値はテータ関数の jet の有限和で、重さは短い行一本だけ。主な組（定義 <a class="ref" href="sec-pairs.html#def:pair">1.27</a>）に当てる。補助の持ち上げの体積が、どうやってこの <span class="math inline">\(L\)</span> 値に結びつくかは、<a class="ref" href="sec-steptoL.html#sec:steptoL">3.10</a> と <a class="ref" href="ch-lower.html#ch:lower">12</a> 章で述べる。</p></li>
+</ul>
+<div class="env def" data-num="4.1" id="def:WV"><p class="env-head"><span class="env-name">定義 4.1</span><span class="env-title">（補助の持ち上げの空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span> と、持ち上げ）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/LabelsAndIndexTypes.lean#L309"><code>signsW</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Rows.lean#L340"><code>spaceW</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Norms/AdjointThetaLift.lean#L257"><code>Data.singleLift</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/FitTwists.lean#L107"><code>goodLift</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Rows.lean#L370"><code>Data.descentPair</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/LabelsAndIndexTypes.lean#L297"><span class="src">New/Foundation/Objects/LabelsAndIndexTypes.lean:297</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Rows.lean#L340"><span class="src">New/UpperBound/Objects/Rows.lean:340</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Norms/AdjointThetaLift.lean#L257"><span class="src">New/Determinant/Norms/AdjointThetaLift.lean:257</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/FitTwists.lean#L107"><span class="src">New/Determinant/Twist/FitTwists.lean:107</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Rows.lean#L370"><span class="src">New/UpperBound/Objects/Rows.lean:370</span></a></p>
+<p><span class="math inline">\(1 \le j \le m\)</span> とする。</p>
+<ul>
+<li><p><span class="math inline">\(W_j\)</span>：階数 <span class="math inline">\(r\)</span> の、対角のエルミート空間。基底ベクトルの符号は、番号が <span class="math inline">\(k + j - 1\)</span> 未満のものが <span class="math inline">\(+1\)</span>、それ以上が <span class="math inline">\(-1\)</span>。すなわち符号は <span class="math inline">\((k + j - 1,\ m - j)\)</span> である（<span class="math inline">\(r = k + m - 1\)</span>）。<span class="math inline">\(Y_0\)</span> と同じ階数で、符号が違う。<span class="math inline">\(j\)</span> ごとに違う空間である。</p></li>
+<li><p><span class="math inline">\(V_j\)</span>：階数 <span class="math inline">\(r + t\)</span> の標準の定値空間。</p></li>
+<li><p>持ち上げ <span class="math inline">\(\Theta_{j,\vartheta}\)</span>：<span class="math inline">\(W_j\)</span> の上の主レベルの形式（パラメータは目標のパラメータ <span class="math inline">\(\varsigma\)</span>。定義 <a class="ref" href="sec-lowerdiagrams.html#def:descentpair">3.17</a>）から、<span class="math inline">\(V_j\)</span> の上の代数的保型形式への、降下のデータ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Rows.lean#L370"><code>Data.descentPair</code></a>（定義 <a class="ref" href="sec-lowerdiagrams.html#def:descentpair">3.17</a>）のテータ持ち上げ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Norms/AdjointThetaLift.lean#L257"><code>singleLift</code></a>）。良い形式に制限したものを <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/FitTwists.lean#L107"><code>goodLift</code></a> と書く。</p></li>
+</ul>
+</div>
+<div class="env def" data-num="4.2" id="def:gramdets"><p class="env-head"><span class="env-name">定義 4.2</span><span class="env-title">（グラム行列式）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L104"><code>chainDeterminant</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L75"><code>liftDeterminant</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/RowChain.lean#L405"><code>lowerChainAtLevel</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L104"><span class="src">New/Determinant/Chain/NormOfChain.lean:104</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L75"><span class="src">New/Determinant/Chain/NormOfChain.lean:75</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/RowChain.lean#L405"><span class="src">New/UpperBound/Objects/RowChain.lean:405</span></a></p>
+<p>線形写像 <span class="math inline">\(u\)</span> の<strong>体積</strong>（グラム行列式）を <span class="math inline">\(\det(u^*u)\)</span> とする。</p>
+<ul>
+<li><p><span class="math inline">\(Z(\vartheta) = \det(\Theta_\vartheta^*\Theta_\vartheta)\)</span>：下の鎖全体 <span class="math inline">\(\Theta_\vartheta : Y_0 \to Y_m\)</span> を、目標の保型形式に制限したものの体積。</p></li>
+<li><p><span class="math inline">\(Z_j(\vartheta) = \det(\Theta_{j,\vartheta^j}^*\Theta_{j,\vartheta^j})\)</span>：補助の持ち上げ <span class="math inline">\(W_j \to V_j\)</span>（ひねりは <span class="math inline">\(\vartheta^j\)</span>）を、<span class="math inline">\(W_j\)</span> の上の良い形式に制限したものの体積。</p></li>
+</ul>
+</div>
+<p>下界の定理 C は、<span class="math inline">\(Z(1)/Z(\vartheta)\)</span> の高さの評価から出る（<a class="ref" href="ch-lower.html#ch:lower">12</a> 章）。下界の側でこの章が扱うのは、<span class="math inline">\(Z\)</span> を <span class="math inline">\(Z_j\)</span> の積に直す所である（<a class="ref" href="sec-chainrallis.html#sec:chainrallis">4.4</a> から）。</p>
+
+<div class="pager"><span><a href="ch-relations.html">← 4 テータ持ち上げたちの関係：シーソーと、三角形</a></span><span><a href="sec-samekernels.html">4.2 核は同じ種類：違うのは、重さ・ひねり・データ →</a></span></div></main></div></body></html>

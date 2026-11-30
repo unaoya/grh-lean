@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 compact 版との違い — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class=""><span class="no">6</span>要点</a></li><li><a href="s-7.html" class="cur"><span class="no">7</span>compact 版との違い</a></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="s-7"><span class="secno" data-lv="0">7</span> compact 版との違い</h1>
+<p>compact 版（<span class="src">grh-compact/</span>）も同じ骨格だが、</p>
+<ul>
+<li><p>補題 <a class="ref" href="s-4-2.html#lem:x1">4.8</a> の素数定理の代わりに、<span class="lean"><code>IsPolar.exists_window_sub_mul_le</code></span>（<span class="src">New/Endgame/OneSidedCriterion.lean</span>）で、<span class="math inline">\(\log x_1\)</span> を窓 <span class="math inline">\([t,t^2]\)</span> の中の、<span class="math inline">\(R_{d,N_0} - c\,R_{d,1} \le e^{-t}\)</span> となる点に動かす。</p></li>
+<li><p>前半の段階 1・2 を一つの補題 <span class="lean"><code>eventually_primeError_le_rpow</code></span>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean"><span class="src">New/Main.lean</span></a>）にまとめている。主不等式の右辺は <span class="math inline">\((\log b)^2\cdot fa(\log b)^3\)</span> の形（<span class="lean"><code>D.logB ^ 2 * D.budget</code></span>）。</p></li>
+</ul>
+
+<div class="pager"><span><a href="s-6.html">← 6 要点</a></span><span><a href="s-8.html">8 読んでいない所 →</a></span></div></main></div></body></html>

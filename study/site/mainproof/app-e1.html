@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.1 ① の証明：四つの段 — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a><ol><li><a href="app-e1.html" class="cur"><span class="no">A.1</span>① の証明：四つの段</a></li><li><a href="app-nf.html" class=""><span class="no">A.2</span>⓪ 正規形：一変数の証明の流れ</a></li><li><a href="app-e3.html" class=""><span class="no">A.3</span>③ の証明：辞書と勘定</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="s-A.html">A 付録：長い証明の流れ</a></div>
+<h2 id="app:e1"><span class="secno" data-lv="1">A.1</span> ① の証明：四つの段</h2>
+<p><span class="anchor"></span></p>
+<p><a class="ref" href="sec-e1.html#sec:e1">8.3</a> の定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a>（① シューア jet の大きさ）の証明を、四つの段に分け、各段のゴール（主張）を順に書く。各段の中の証明は扱わない。</p>
+<h3 id="zztok2694zz-主張どうしの関係"><span class="secno" data-lv="2">A.1.1</span> 主張どうしの関係</h3>
+<p>下の図は、① の証明の主張の間の依存を描いたもの。矢印 X → Y は「X の証明が Y を使う」。矢印の記号 [1]〜[14] は、何を受け渡すかを下の表に書いた。上の段は下の段を使う（段の番号は下の「各段のゴール」）。色は種類：灰は組み立て、緑は組合せ、青は解析、赤は代数。</p>
+<div class="center">
+<p><div class="figure"><img src="fig-c4351e9fc153.svg" alt="図"></div></p>
+</div>
+<p><span>点線 [15] は「仮定として受け取る」関係：定理 <a class="ref" href="#e1:thm:vacsize">A.15</a> は <span class="math inline">\(\Lambda\)</span> が定義 <a class="ref" href="#e1:def:conj">A.11</a> を満たすことを仮定にとり、その <span class="math inline">\(\Lambda\)</span> は定理 <a class="ref" href="#e1:thm:conj">A.12</a> が与える。点線 [16]：補題 <a class="ref" href="#e1:lem:integral">A.9</a> の仮定 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L131"><code>IsJetConjugate</code></a> は、定理 <a class="ref" href="#e1:thm:conj">A.12</a> の <span class="math inline">\(\Lambda\)</span> の性質 (c) が与える（命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> の証明の中で組み合わせる）。</span></p>
+<h3 id="zztok2703zz-受け渡しの表"><span class="secno" data-lv="2">A.1.2</span> 受け渡しの表</h3>
+<div class="center">
+<div class="tablewrap"><table style="width:87%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">辺</th>
+<th style="text-align: left;">使う側</th>
+<th style="text-align: left;">使われる側</th>
+<th style="text-align: left;">何を受け渡すか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:dual">A.1</a></td>
+<td style="text-align: left;">行列 <span class="math inline">\(\mathrm{schurJet}\,\kappa\,F\)</span> を <span class="math inline">\(\xi\)</span> に当てたもののノルムを、条件を満たす余ベクトル <span class="math inline">\(y\)</span> ごとのスカラー <span class="math inline">\(\|\sigma(y \cdot \mathrm{schurJet}\,\kappa\,F\,\xi)\|\)</span> の評価に直す。そのスカラーは多項式 <span class="math inline">\(Q = \mathrm{schurCoeffPoly}(y,\xi)\)</span> の jet</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:a">A.3</a></td>
+<td style="text-align: left;"><span class="math inline">\(y\)</span> に [1] の余ベクトル、<span class="math inline">\(u = \log(\|\sigma c\|^2/\Omega)\)</span> を入れて、<span class="math inline">\(Q\)</span> の増え方 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L567"><code>HasConjugateGrowth</code></a>（<span class="math inline">\(T = e^u\)</span>、<span class="math inline">\(w = w(\kappa,L,u)\)</span>、<span class="math inline">\(A = \sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)}\)</span>）を得る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:b">A.6</a></td>
+<td style="text-align: left;">の増え方を仮定として渡し、<span class="math inline">\(\|\sigma(\mathrm{jet}\,Q\,F)\| \le \mathrm{jetSizeBound}(B,L,w)\,A\)</span> を得る。これが [1] の <span class="math inline">\(C\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:a">A.3</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:schurnorm">A.4</a></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> で写した行列 <span class="math inline">\(\sigma(z_\tau)\)</span> について、<span class="math inline">\(\rho\)</span> と <span class="math inline">\(\mathrm{weylNormSq}(\mathrm{schur}\,\kappa\,\xi&#39;) \le \prod \rho^\lambda \cdot \mathrm{weylNormSq}(\xi&#39;)\)</span>（<span class="math inline">\(\lambda\)</span> はヤング図形の行の長さ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:a">A.3</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:elem">A.5</a></td>
+<td style="text-align: left;"><span class="math inline">\(\sum\rho \le \sum\|\sigma z\|^2 \le e^u(2L+2)R\)</span> から <span class="math inline">\(\sqrt{\prod\rho^\lambda} \le e^{w + LR}\)</span>。これで増え方の定義 <a class="ref" href="#e1:def:growth">A.2</a> の形になる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:b">A.6</a></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:cauchy">A.7</a></td>
+<td style="text-align: left;"><span class="math inline">\(f = \sum r_x \cdot (\text{平行移動})\,\theta^\circ\)</span> の各項（ヴェイユ作用を「1 のべき根倍 × 平行移動」に直したもの）に、同じ <span class="math inline">\(Q, T, L, w, A\)</span> で当てる。係数の共役の和 <span class="math inline">\(\le B\)</span> を掛けて足す</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:cauchy">A.7</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:integral">A.9</a></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma(\text{jet}) = \int Q&#39;(t\bar y)\,\mathrm{realVac}(y)\,(\Lambda F)(\mathrm{realVec}\,y)\,d\mu\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:cauchy">A.7</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:gauss">A.10</a></td>
+<td style="text-align: left;">被積分関数 <span class="math inline">\(\le A e^{M+w} e^{-|y|^2/(2L+2)}\)</span> から、積分 <span class="math inline">\(\le A e^{M+w}(2L+2)^{\dim}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:cauchy">A.7</a></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:conj">A.12</a></td>
+<td style="text-align: left;"><span class="math inline">\(\Lambda\)</span> と <span class="math inline">\(t\)</span>。<span class="math inline">\(|t|^2 = 1/\Omega\)</span> は、積分の変数 <span class="math inline">\(y\)</span> と多項式の変数 <span class="math inline">\(z\)</span> の取り替え（<span class="math inline">\(\sum\|\sigma z\|^2 = (\|\sigma c\|^2/\Omega)\sum|y|^2\)</span>）に使う</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:cauchy">A.7</a></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:vacsize">A.15</a></td>
+<td style="text-align: left;">被積分関数の <span class="math inline">\((\Lambda F)(\mathrm{realVec}\,y)\)</span> の上界 <span class="math inline">\(e^M\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:conj">A.12</a></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:translates">A.13</a></td>
+<td style="text-align: left;">生成元 <span class="math inline">\(F\)</span>、共役な側の <span class="math inline">\(F&#39;\)</span>、平行移動の倍率 <span class="math inline">\(B(\sigma)\)</span>、尺度 <span class="math inline">\(t\)</span>。<span class="math inline">\(F\)</span> の平行移動が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> を張るので、線形に延ばして <span class="math inline">\(\Lambda\)</span> を作る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">命題 <a class="ref" href="#e1:prop:translates">A.13</a></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:cm">A.14</a></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> のテータ関数は CM テータ関数の積なので、積の各因子（一変数）に CM の主定理を当てて <span class="math inline">\(\sigma\)</span> の作用を計算する</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:vacsize">A.15</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:galvac">A.16</a></td>
+<td style="text-align: left;"><span class="math inline">\(\Lambda\theta^\circ = a\cdot(\text{動かした単位の真空})\)</span> のスカラー <span class="math inline">\(|a|\)</span> を、<span class="math inline">\(\theta^\circ\)</span> の値の共役の大きさで抑える</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">定理 <a class="ref" href="#e1:thm:vacsize">A.15</a></td>
+<td style="text-align: left;">補題 <a class="ref" href="#e1:lem:omegavac">A.17</a></td>
+<td style="text-align: left;">動かした単位の真空の値の上界</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>各段のゴールは、次のとおりである。</p>
+<p>証明は四つの段に分かれる（HTML の節「① の証明の構造」）。上の段は下の段を使う。第 1 段のゴールは目標（定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a>）そのもの。</p>
+<h3 id="zztok2736zz-第-1-段根行列の評価を多項式一つの-jet-の評価に直す"><span class="secno" data-lv="2">A.1.3</span> 第 1 段：根（行列の評価を、多項式一つの jet の評価に直す）</h3>
+<p>目標の証明は 39 行で、次の双対性の補題で、行列の評価を「係数の多項式 <span class="math inline">\(Q = \mathrm{schurCoeffPoly}(y, \xi)\)</span>（<span class="math inline">\(y^{\mathsf T} \cdot \mathrm{schur}\,\kappa(z) \cdot \xi\)</span>）の jet の評価」に直し、第 2 段の二つの部品を合わせる。</p>
+<div class="env thm" data-num="A.1" id="e1:lem:dual"><p class="env-head"><span class="env-name">補題 A.1</span><span class="env-title">（双対性、Lib）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/GramMatrix.lean#L644"><code>sqrt_weylNormSq_le_of_dual</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/GramMatrix.lean#L650"><span class="src">Lib/GLn/SchurModule/GramMatrix.lean:650</span></a></p>
+<p><span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>、<span class="math inline">\(v\)</span> は <code>WeylIndex n κ</code> 上のベクトル、<span class="math inline">\(C \in \mathbb{R}\)</span> とする。<span class="math inline">\(\|\sigma(c \cdot w)\| \le \sqrt{\mathrm{weylNormSq}(\sigma\circ w)}\)</span>（すべての <span class="math inline">\(w\)</span>）を満たすすべての <span class="math inline">\(c\)</span> について <span class="math inline">\(\|\sigma(c \cdot v)\| \le C\)</span> なら、<span class="math inline">\(\sqrt{\mathrm{weylNormSq}(\sigma \circ v)} \le C\)</span>。</p>
+</div>
+<h3 id="zztok2745zz-第-2-段-aシューア行列の係数の増え方組合せ"><span class="secno" data-lv="2">A.1.4</span> 第 2 段 (a)：シューア行列の係数の増え方（組合せ）</h3>
+<div class="env def" data-num="A.2" id="e1:def:growth"><p class="env-head"><span class="env-name">定義 A.2</span><span class="env-title">（共役の増え方）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L567"><code>HasConjugateGrowth</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L567"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:567</span></a></p>
+<p><span class="math inline">\(\sigma : \mathbb{C} \to \mathbb{C}\)</span>、多項式 <span class="math inline">\(Q\)</span>、実数 <span class="math inline">\(T, w, A\)</span>、自然数 <span class="math inline">\(L\)</span> について、<code>HasConjugateGrowth σ Q T L w A</code> とは、すべての <span class="math inline">\(z\)</span> と実数 <span class="math inline">\(R\)</span> について <span class="math display">\[\sum_i \|\sigma(z_i)\|^2 \le T (2L+2) R \;\Longrightarrow\; \|\sigma(Q(z))\| \le A \exp(w + LR).\]</span></p>
+</div>
+<div class="env thm" data-num="A.3" id="e1:prop:a"><p class="env-head"><span class="env-name">命題 A.3</span><span class="env-title">（シューア行列の係数の増え方）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L858"><code>Parameters.hasConjugateGrowth_schurCoeffPoly</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L866"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:866</span></a></p>
+<p><span class="math inline">\(\kappa, e_b, e\)</span> は <code>IsLiftWeight n n’ κ eb e</code> を満たし、<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>、<span class="math inline">\(y\)</span> は <code>WeylIndex n’ κ</code> 上の余ベクトルで、すべての <span class="math inline">\(\eta\)</span> について <span class="math inline">\(\|\sigma(y \cdot \eta)\| \le \sqrt{\mathrm{weylNormSq}(\sigma \circ \eta)}\)</span> とする。<span class="math inline">\(\xi\)</span> は <code>WeylIndex n κ</code> 上のベクトル、<span class="math inline">\(L\)</span> は正の整数、<span class="math inline">\(u \in \mathbb{R}\)</span> とする。このとき <span class="math display">\[\mathrm{HasConjugateGrowth}\Bigl(\sigma,\ \mathrm{schurCoeffPoly}(y,\xi),\ e^u,\ L,\ w(\kappa, L, u),\ \sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)}\Bigr).\]</span></p>
+</div>
+<p>使う二つの事実：</p>
+<div class="env thm" data-num="A.4" id="e1:lem:schurnorm"><p class="env-head"><span class="env-name">補題 A.4</span><span class="env-title">（シューア行列のノルム、Lib）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/SchurNorm.lean#L205"><code>weylNormSq_schur_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/SchurNorm.lean#L205"><span class="src">Lib/GLn/SchurModule/SchurNorm.lean:205</span></a></p>
+<p><span class="math inline">\(z_\tau\)</span> は複素 <span class="math inline">\(n&#39; \times n\)</span> 行列、<code>FitsRanks n n’ κ</code> を仮定する。このとき <span class="math inline">\(\rho(\tau, i) \ge 0\)</span> があって、(a) <span class="math inline">\(\sum_{i &lt; |n|} \rho(\tau,i) \le \sum_{a,b} |z_{\tau,ab}|^2\)</span>、(b) すべての <span class="math inline">\(\xi\)</span> について <span class="math display">\[\mathrm{weylNormSq}(\mathrm{schur}\,\kappa(z)\,\xi) \le \Bigl(\prod_\tau \prod_{i &lt; |n|} \rho(\tau,i)^{\lambda(\tau,i)}\Bigr) \mathrm{weylNormSq}(\xi),\]</span> <span class="math display">\[\lambda(\tau, i) = \mathrm{diagramWeight}(|n&#39;|, \kappa)(\tau, i).\]</span> （証明の中では <span class="math inline">\(\rho\)</span> は <span class="math inline">\(z_\tau\)</span> の特異値の二乗を並べたもの。）</p>
+</div>
+<div class="env thm" data-num="A.5" id="e1:lem:elem"><p class="env-head"><span class="env-name">補題 A.5</span><span class="env-title">（初等的な不等式）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L817"><code>sqrt_prod_pow_le_exp</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L821"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:821</span></a></p>
+<p><span class="math inline">\(L &gt; 0\)</span>、<span class="math inline">\(u, R \in \mathbb{R}\)</span>、<span class="math inline">\(\rho(\tau, i) \ge 0\)</span>（<span class="math inline">\(\tau \in \Phi\)</span>、<span class="math inline">\(i \in I\)</span>）で <span class="math inline">\(\sum \rho \le e^u (2L+2) R\)</span> なら、すべての指数 <span class="math inline">\(l(\tau,i) \in \mathbb{N}\)</span> について <span class="math display">\[\sqrt{\textstyle\prod \rho^{l}} \le \exp\Bigl( \tfrac12 \textstyle\sum (l/L + \log l! + l u) + LR \Bigr).\]</span></p>
+</div>
+<p>ヤング図形が入るのはこの段だけ（行の長さ <span class="math inline">\(\lambda(\tau, i)\)</span>）。</p>
+<h3 id="zztok2772zz-第-2-段-b一般の多項式の-jet-の評価組み立て"><span class="secno" data-lv="2">A.1.5</span> 第 2 段 (b)：一般の多項式の jet の評価（組み立て）</h3>
+<div class="env thm" data-num="A.6" id="e1:prop:b"><p class="env-head"><span class="env-name">命題 A.6</span><span class="env-title">（jet の大きさ）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L759"><code>Parameters.norm_jet_le_of_isVacuumCombination</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L768"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:768</span></a></p>
+<p>目標の (i)(ii) と、<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>、<span class="math inline">\(c \in \mathbb{C}\)</span>、<span class="math inline">\(g \in G_f(n)\)</span>、<span class="math inline">\(h \in G_f(n&#39;)\)</span> を仮定する。<span class="math inline">\(Q\)</span> は <span class="math inline">\(\Phi \times n&#39; \times n\)</span> を変数とする複素係数の多項式、<span class="math inline">\(L \in \mathbb{N}\)</span>、<span class="math inline">\(w, A, T \in \mathbb{R}\)</span> で、<span class="math inline">\(0 \le A\)</span>、<span class="math inline">\(\|\sigma c\|^2 / \Omega \le T\)</span>、<code>HasConjugateGrowth σ Q T L w A</code> とする。<span class="math inline">\(F\)</span> は目標と同じとする。このとき <span class="math display">\[\bigl\|\sigma\bigl(\mathrm{jet}\,Q\, F\bigr)\bigr\| \le \mathrm{jetSizeBound}(B, L, w) \cdot A.\]</span></p>
+</div>
+<p>証明は、<span class="math inline">\(f\)</span> を平行移動の和に展開し、<span class="math inline">\(\sigma\)</span> を絶対値を変えずに <span class="math inline">\(K\)</span> 上の自己同型に取り替え、有限の点でのヴェイユ作用を「1 のべき根倍 × 平行移動」に直して（Lib <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/WeilAction.lean#L233"><code>pairWeil_apply</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L127"><code>exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho</code></a>。指標の値の共役は絶対値 1、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L748"><code>norm_map_pairChar</code></a>）、各項に第 3 段を当てる。和の係数の大きさが <span class="math inline">\(B\)</span>。右辺の <span class="math inline">\(B, L, w, A\)</span> と左辺の <span class="math inline">\(f, Q, c\)</span> の関係は節「記号の意味：<span class="math inline">\(F\)</span> と jet」の表のとおり。</p>
+<h3 id="zztok2785zz-第-3-段平行移動一つのコーシーの評価解析"><span class="secno" data-lv="2">A.1.6</span> 第 3 段：平行移動一つのコーシーの評価（解析）</h3>
+<div class="env thm" data-num="A.7" id="e1:prop:cauchy"><p class="env-head"><span class="env-name">命題 A.7</span><span class="env-title">（コーシーの評価）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L646"><code>Parameters.norm_jet_translate_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L652"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:652</span></a></p>
+<p><span class="math inline">\(V\)</span> は <span class="math inline">\(\Phi\)</span> の上の <span class="math inline">\(n&#39; \times n\)</span> 行列の、符号がすべて <span class="math inline">\(+1\)</span> の標準の空間、<span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span>、<span class="math inline">\(c \in \mathbb{C}\)</span>、<span class="math inline">\(Q\)</span> は多項式、<span class="math inline">\(L \in \mathbb{N}\)</span>、<span class="math inline">\(w, A, T \in \mathbb{R}\)</span> で、<span class="math inline">\(0 \le A\)</span>、<span class="math inline">\(\|\sigma c\|^2 / \Omega \le T\)</span>、<code>HasConjugateGrowth σ Q T L w A</code> とする。有限アデールのベクトル <span class="math inline">\(x\)</span> と <span class="math inline">\(g \in G_f(n&#39; \times n)\)</span> について <span class="math display">\[\begin{aligned}
+ &amp;\Bigl\| \sigma\Bigl( \mathrm{jet}\,Q\; \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr) \Bigr) \Bigr\| \\ &amp;\qquad\le \exp\bigl(c_P (q_1 |n&#39; \times n| + 1)^2 + w\bigr) (2L+2)^{|\Phi \times n&#39; \times n|} \cdot A. \end{aligned}\]</span></p>
+</div>
+<h3 id="zztok2800zz-読み方sigma-1-の評価と一般の-sigma-への移し方"><span class="secno" data-lv="2"></span> 読み方：<span class="math inline">\(\sigma = 1\)</span> の評価と、一般の <span class="math inline">\(\sigma\)</span> への移し方</h3>
+<p>命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> の主張は最初から「任意の <span class="math inline">\(\sigma\)</span> について」で、Lean には <span class="math inline">\(\sigma = 1\)</span> の場合を別に扱う補題はない（<span class="math inline">\(\sigma = 1\)</span> のときも、定理 <a class="ref" href="#e1:thm:conj">A.12</a> で <span class="math inline">\(\Lambda\)</span> をとり、定理 <a class="ref" href="#e1:thm:vacsize">A.15</a> で <span class="math inline">\(\Lambda F\)</span> の値を抑える同じ道を通る）。しかし証明の中身は、次の二つに分けて読める。下の命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> は Lean の宣言ではなく、命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> の証明から取り出した形（<strong>解釈</strong>（推測を含む）：の整理。証明の各段は Lean のとおり）。</p>
+<p><strong>次の命題には、対応する Lean の宣言が無い。</strong>Lean は最初から任意の <span class="math inline">\(\sigma\)</span> について証明しており、<span class="math inline">\(\sigma = 1\)</span> の場合を別に述べた補題は無い。それでも、① の証明の解析の部分（ガウス積分による評価）だけを取り出して見るために、理解のための主張として、ここに置く。Lean で検証された主張ではなく、Lean の補題（補題 <a class="ref" href="#e1:lem:integral">A.9</a>、補題 <a class="ref" href="#e1:lem:gauss">A.10</a>）を <span class="math inline">\(\sigma = 1\)</span> に特殊化して、この文書が組み立てたものである。</p>
+<div class="env thm" data-num="A.8" id="e1:prop:sigma1"><p class="env-head"><span class="env-name">命題 A.8</span><span class="env-title">（<span class="math inline">\(\sigma = 1\)</span> の評価（解析だけ）。Lean の宣言は無い。理解のための主張）</span></p>
+<p> <span class="math inline">\(V\)</span> は命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> と同じ標準の空間、<span class="math inline">\(G \in \mathcal{S}(V)\)</span>、<span class="math inline">\(t \in \mathbb{C}\)</span>、<span class="math inline">\(M, w, A \in \mathbb{R}\)</span>（<span class="math inline">\(A \ge 0\)</span>）、<span class="math inline">\(L \in \mathbb{N}\)</span>、<span class="math inline">\(P\)</span> は多項式で、すべての実ベクトル <span class="math inline">\(y\)</span>（Fock 座標）について <span class="math display">\[|G(\mathrm{realVec}\,y)| \le e^{M}, \qquad |P(t\,\bar y)| \le A\,\exp\Bigl(w + L\,\frac{|y|^2}{2L+2}\Bigr)\]</span> とする。このとき <span class="math display">\[\bigl|\mathrm{jet}\,P\;\mathrm{jetSeries}_V(t)\,G\bigr| \le A\,e^{M+w}\,(2L+2)^{\dim}.\]</span></p>
+</div>
+<p><em>証明の流れ</em>（補題 <a class="ref" href="#e1:lem:integral">A.9</a> の <span class="math inline">\(\sigma = 1\)</span> の場合と補題 <a class="ref" href="#e1:lem:gauss">A.10</a>）：jet をガウス積分で書くと <span class="math inline">\(\mathrm{jet}\,P\,\mathrm{jetSeries}_V(t)\,G = \int P(t\bar y)\,e^{-|y|^2/2}\,G(\mathrm{realVec}\,y)\,d\mu(y)\)</span>。被積分関数は <span class="math inline">\(A e^{M+w} e^{-|y|^2/(2L+2)}\)</span> 以下なので、補題 <a class="ref" href="#e1:lem:gauss">A.10</a>（<span class="math inline">\(a = 2L+2\)</span>）で積分は <span class="math inline">\(A e^{M+w}(2L+2)^{\dim}\)</span> 以下。ここには <span class="math inline">\(\sigma\)</span> も、<span class="math inline">\(G\)</span> がどこから来たかも出てこない。</p>
+<p><strong>一般の <span class="math inline">\(\sigma\)</span> を <span class="math inline">\(\sigma = 1\)</span> に移す（代数）</strong>：<span class="math inline">\(F = \varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\)</span> とする。</p>
+<ol class="ol-plain">
+<li><p>尺度の <span class="math inline">\(c\)</span> を多項式に移す：<span class="math inline">\(\mathrm{jet}\,Q\,\mathrm{jetSeries}(c\cdot\mathrm{jetScale})F = \mathrm{jet}\,Q(c\,\cdot)\,\mathrm{jetSeries}(\mathrm{jetScale})F\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L603"><code>jet_jetSeries_mul</code></a>）。</p></li>
+<li><p>定理 <a class="ref" href="#e1:thm:conj">A.12</a> の <span class="math inline">\(\Lambda, t\)</span> をとる。定義 <a class="ref" href="#e1:def:conj">A.11</a> (c) により <span class="math inline">\(\sigma(F \text{ の尺度 jetScale での jet}) = (\Lambda F \text{ の尺度 } t \text{ での jet})\)</span>（素点の名前は <span class="math inline">\(\sigma\)</span> で付け替え）。したがって <span class="math display">\[\sigma\bigl(\mathrm{jet}\,Q\,\mathrm{jetSeries}(c\cdot\mathrm{jetScale})F\bigr) = \mathrm{jet}\,Q^\sigma\;\mathrm{jetSeries}_V(t)\,\Lambda F.\]</span> <span class="math inline">\(Q^\sigma\)</span> は <span class="math inline">\(Q(c\,\cdot)\)</span> の係数に <span class="math inline">\(\sigma\)</span> を当て、変数を付け替えた多項式。</p></li>
+<li><p>命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> を <span class="math inline">\(G = \Lambda F\)</span>、<span class="math inline">\(P = Q^\sigma\)</span> に当てる。<span class="math inline">\(|G(\mathrm{realVec}\,y)| \le e^M\)</span>（<span class="math inline">\(M = c_P(q_1|n&#39;\times n|+1)^2\)</span>）は定理 <a class="ref" href="#e1:thm:vacsize">A.15</a>。<span class="math inline">\(P\)</span> の増え方は、<span class="math inline">\(Q\)</span> の仮定 <code>HasConjugateGrowth σ Q T L w A</code> から出る。<span class="math inline">\(z = c\,\sigma^{-1}(t\bar y)\)</span>（変数を付け替えて）とおくと、<span class="math inline">\(|t|^2 = 1/\Omega\)</span> から <span class="math inline">\(\sum|\sigma z_i|^2 = (\|\sigma c\|^2/\Omega)\,|y|^2 \le T\,|y|^2 = T(2L+2)R\)</span>、<span class="math inline">\(R = |y|^2/(2L+2)\)</span>。</p></li>
+</ol>
+<p><strong>この見方で、主張の形が読める</strong>：</p>
+<ul>
+<li><p>増え方の仮定が「<span class="math inline">\(\sigma Q\)</span> の増え方」なのは、手順 2 で多項式が <span class="math inline">\(Q^\sigma\)</span> に変わり、命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> ではそれの増え方が要るから。<span class="math inline">\(\sigma = 1\)</span> ならただの <span class="math inline">\(Q\)</span> の増え方。</p></li>
+<li><p>係数の仮定が「すべての <span class="math inline">\(\sigma&#39;\)</span> で <span class="math inline">\(\sum\|\sigma&#39;(r_x)\| \le B\)</span>」なのは、<span class="math inline">\(\sigma\)</span> が和の係数 <span class="math inline">\(r_x\)</span> にも当たるから（命題 <a class="ref" href="#e1:prop:b">A.6</a>）。</p></li>
+<li><p>定数が <span class="math inline">\(\sigma\)</span> によらないのは、手順 3 の <span class="math inline">\(e^M\)</span> が <span class="math inline">\(\sigma\)</span> について一様だから（定理 <a class="ref" href="#e1:thm:vacsize">A.15</a>）。積公式の議論では、すべての <span class="math inline">\(\sigma\)</span> で同じ上界が要る。</p></li>
+<li><p>尺度について、<span class="math inline">\(|t|^2 = 1/\Omega\)</span> が <span class="math inline">\(\sigma\)</span> によらないので、<span class="math inline">\(\|\sigma c\|^2/\Omega \le T\)</span> の形が <span class="math inline">\(\sigma\)</span> で変わらない。</p></li>
+</ul>
+<p><strong>解釈</strong>（推測を含む）：Lean が <span class="math inline">\(\sigma = 1\)</span> でも <span class="math inline">\(\Lambda\)</span> を通るのは、場合分けを避けて、一様な定数を一度に得るためと思われる。</p>
+<h3 id="zztok2821zz-命題-e1propsigma1-の仮定はどこで満たされるか"><span class="secno" data-lv="2"></span> 命題 <a href="#e1:prop:sigma1" data-reference-type="ref" data-reference="e1:prop:sigma1">[e1:prop:sigma1]</a> の仮定はどこで満たされるか</h3>
+<p>命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> は「仮定の二つの上界から、jet の上界を出す」形で、途中はガウス積分による表示（補題 <a class="ref" href="#e1:lem:integral">A.9</a>）と積分の評価（補題 <a class="ref" href="#e1:lem:gauss">A.10</a>）だけ。補題 <a class="ref" href="#e1:lem:gauss">A.10</a> の仮定（被積分関数 <span class="math inline">\(\le C e^{-|y|^2/a}\)</span>）は、命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> の二つの仮定と <span class="math inline">\(|\mathrm{realVac}(y)| = e^{-|y|^2/2}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L597"><code>norm_realVac</code></a>）を掛け合わせて出る（<span class="math inline">\(C = A e^{M+w}\)</span>、<span class="math inline">\(a = 2L+2\)</span>）。命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> の二つの仮定は、次のように上の段と下の段で満たされる（Lean の受け渡しで確かめた）。</p>
+<ol class="ol-romanparen">
+<li><p><strong>値の上界 <span class="math inline">\(|G(\mathrm{realVec}\,y)| \le e^M\)</span></strong>（<span class="math inline">\(G = \Lambda F\)</span>）：第 4 段の定理 <a class="ref" href="#e1:thm:vacsize">A.15</a> が与える。その中身は二つ。</p>
+<ul>
+<li><p>整な真空の値の共役の大きさ（補題 <a class="ref" href="#e1:lem:galvac">A.16</a>）。これは整な真空の尺度 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L418"><code>vacuumScale</code></a> を作るときに保証してある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L404"><code>IsVacuumScale</code></a> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L414"><code>norm_gal_le</code></a>）。尺度は存在の主張 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L379"><code>vacuumBoundConst_spec</code></a> から choose したもので、その証明はテータ積と、CM の主定理から来る等分点での値の共役の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L60"><code>norm_gal_torsion_value_le</code></a>）を使う。</p></li>
+<li><p>動かした真空の値の評価（補題 <a class="ref" href="#e1:lem:omegavac">A.17</a>）。値の絶対値の二乗を格子の上のガウス関数の和に書き、詰め込みの評価で抑える（解析）。</p></li>
+</ul></li>
+<li><p><strong>多項式の増え方 <span class="math inline">\(|P(t\bar y)| \le A\,e^{w + L|y|^2/(2L+2)}\)</span></strong>（<span class="math inline">\(P = Q^\sigma\)</span>）：命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> の仮定 <code>HasConjugateGrowth σ Q T L w A</code> と <span class="math inline">\(\|\sigma c\|^2/\Omega \le T\)</span>、<span class="math inline">\(|t|^2 = 1/\Omega\)</span>（定理 <a class="ref" href="#e1:thm:conj">A.12</a>）から出る（読み方の手順 3）。その <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L567"><code>HasConjugateGrowth</code></a> は、命題 <a class="ref" href="#e1:prop:cauchy">A.7</a> → 命題 <a class="ref" href="#e1:prop:b">A.6</a> と仮定のまま上に渡され、目標（定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.8</a>）の証明で命題 <a class="ref" href="#e1:prop:a">A.3</a>（シューア行列の係数の増え方）が満たす（<span class="math inline">\(T = e^u\)</span>、<span class="math inline">\(u = \log(\|\sigma c\|^2/\Omega)\)</span>）。命題 <a class="ref" href="#e1:prop:a">A.3</a> の仮定のうち、余ベクトル <span class="math inline">\(y\)</span> の条件は双対性（補題 <a class="ref" href="#e1:lem:dual">A.1</a>）が与え、重さの条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L77"><code>IsLiftWeight</code></a> は目標の仮定。</p></li>
+</ol>
+<p>目標の仮定（<span class="math inline">\(f\)</span> が大きさ <span class="math inline">\(B\)</span> の真空の組み合わせ、<span class="math inline">\(\kappa\)</span> が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean#L77"><code>IsLiftWeight</code></a> を満たす）は、① を使う所で満たされる。上界の持ち上げ一本（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L204"><code>sqrt_weylNormSq_jetMap_le</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean"><span class="src">New/UpperBound/Size/ArchimedeanSize.lean</span></a>）では、<span class="math inline">\(f\)</span> は真空の平行移動一つ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L722"><code>isVacuumCombination_finHeisenbergOp</code></a>）、<span class="math inline">\(\kappa\)</span> は特定のヤング図形 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L52"><code>columnCount</code></a>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Columns.lean#L859"><code>isLiftWeight_columnCount</code></a>）、<span class="math inline">\(c\)</span> は <span class="math inline">\(\bar\pi_M\)</span>（共役の絶対値の二乗が <span class="math inline">\(M\)</span>）。</p>
+<p>使う三つの事実（Lean の宣言）：</p>
+<div class="env thm" data-num="A.9" id="e1:lem:integral"><p class="env-head"><span class="env-name">補題 A.9</span><span class="env-title">（共役した jet のガウス積分の表示）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L616"><code>Parameters.map_jet_eq_integral</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L616"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:616</span></a></p>
+<p><span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span>、<span class="math inline">\(t \in \mathbb{C}\)</span>、<span class="math inline">\(F, F&#39; \in \mathcal{S}(V)\)</span> で、<code>IsJetConjugate σ (placePerm s σ) (jetScale) t F F’</code>（<span class="math inline">\(F\)</span> の尺度 jetScale での jet の <span class="math inline">\(\sigma\)</span> 共役が、<span class="math inline">\(F&#39;\)</span> の尺度 <span class="math inline">\(t\)</span> での jet で、素点の名前を <span class="math inline">\(\sigma\)</span> で付け替えたもの）とする。このとき多項式 <span class="math inline">\(Q\)</span> について <span class="math display">\[\sigma\bigl(\mathrm{jet}\,Q\,\mathrm{jetSeries}_V(\mathrm{jetScale})\,F\bigr) = \int Q&#39;(t\,\bar y)\; \mathrm{realVac}(y)\; F&#39;(\mathrm{realVec}\,y)\; d\mu(y).\]</span> ここで <span class="math inline">\(Q&#39;\)</span> は <span class="math inline">\(Q\)</span> の係数に <span class="math inline">\(\sigma\)</span> を当て変数を付け替えた多項式、<span class="math inline">\(\mathrm{realVac}(y) = \exp(-y^* y/2)\)</span>、<span class="math inline">\(\mu\)</span> はルベーグ測度を <span class="math inline">\(\pi^{\dim}\)</span> で割ったもの（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Analysis/GaussianIntegral.lean#L137"><code>normalizedVolume</code></a>）。</p>
+</div>
+<p>中身は三段：</p>
+<ol class="ol-plain">
+<li><p><span class="math inline">\(\mathrm{jet}\,Q\,(\mathrm{jetSeries}_V(a)\,\varphi) = \theta_V(v_{Q(a\,\cdot)} \otimes \varphi)\)</span>（Lib <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L89"><code>jet_jetSeries_eq_theta</code></a>）。jetSeries の係数の定義で、階乗が打ち消し合うだけ。</p></li>
+<li><p><span class="math inline">\(\theta_V(v \otimes \varphi) = \int v(y)\,\varphi(\mathrm{realVec}\,y)\,d\mu(y)\)</span>（Lib <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/MixedModel/RealTheta.lean#L101"><code>theta_integrated</code></a>）。フォック模型のベクトルは <span class="math inline">\(v_P(y) = P(\bar y)\,e^{-|y|^2/2}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Fock/Basic.lean#L765"><code>polyVector</code></a>）。1 と合わせると <span class="math inline">\(Q(\partial)\Theta_\varphi(a\,\cdot)|_0 = \int Q(a\bar y)\,\Theta_\varphi(y)\,e^{-|y|^2}\,d\mu(y)\)</span>。<strong>解釈</strong>（推測を含む）：正則関数の微分をガウスの重みでの積分で取り出す式（バーグマン・フォック模型版のコーシーの積分公式）。</p></li>
+<li><p>共役：仮定 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L131"><code>IsJetConjugate</code></a> で、<span class="math inline">\(\sigma(\text{jet})\)</span> を <span class="math inline">\(F&#39;\)</span> の jet に置き換えて 1, 2 を当てる。</p></li>
+</ol>
+<p><span class="math inline">\(\sigma = 1\)</span> なら 3 は不要で、1, 2 だけ（命題 <a class="ref" href="#e1:prop:sigma1">A.8</a> で使う形）。補題 <a class="ref" href="#e1:lem:integral">A.9</a> は解析の式だが、テータの構造（フォック模型とハイゼンベルク表現）の上に立つ。</p>
+<p class="leanhead">Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L623"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:623</span></a></p>
+<div class="env thm" data-num="A.10" id="e1:lem:gauss"><p class="env-head"><span class="env-name">補題 A.10</span><span class="env-title">（ガウス型の関数の積分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L585"><code>norm_integral_normalizedVolume_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L585"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:585</span></a></p>
+<p><span class="math inline">\(a &gt; 0\)</span> で <span class="math inline">\(|f(y)| \le C \exp(-|y|^2/a)\)</span>（すべての <span class="math inline">\(y\)</span>）なら <span class="math inline">\(\bigl|\int f\, d\mu\bigr| \le C a^{\dim}\)</span>。</p>
+</div>
+<p>テータ関数にもデータにも関係しない、<span class="math inline">\(\mathbb{C}^N\)</span> の上の関数の積分の評価。</p>
+<p class="leanhead">Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L588"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:588</span></a></p>
+<p>証明の要点：被積分関数は、多項式の増え方 <span class="math inline">\(e^{LR}\)</span>（<span class="math inline">\(R = |y|^2/(2L+2)\)</span>）と真空の <span class="math inline">\(e^{-|y|^2/2}\)</span> を掛けて <span class="math inline">\(e^{-R}\)</span> 以下、<span class="math inline">\(F&#39; = \Lambda F\)</span> の値は第 4 段で <span class="math inline">\(e^{M}\)</span> 以下。</p>
+<h3 id="zztok2874zz-第-4-段jet-のガロア共役と真空の大きさ代数"><span class="secno" data-lv="2">A.1.7</span> 第 4 段：jet のガロア共役と、真空の大きさ（代数）</h3>
+<div class="env def" data-num="A.11" id="e1:def:conj"><p class="env-head"><span class="env-name">定義 A.11</span><span class="env-title">（jet の共役写像）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L74"><code>IsJetConjugation</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L74"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:74</span></a></p>
+<p><span class="math inline">\(V\)</span> は <span class="math inline">\(E\)</span> 上の空間、<span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span>、<span class="math inline">\(t \in \mathbb{C}\)</span>、<span class="math inline">\(b\)</span> は有限アデール、<span class="math inline">\(\Lambda : \mathcal{S}(V) \to \mathcal{S}(V)\)</span> は <span class="math inline">\(\sigma\)</span> 半線形とする。<code>IsJetConjugation V σ t b Λ</code> とは次の三つ。</p>
+<ol class="ol-alphparen">
+<li><p><span class="math inline">\(|t|^2 = 1/\Omega\)</span>。</p></li>
+<li><p><span class="math inline">\(\Lambda\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> を保ち、そこで有限の <span class="math inline">\(x\)</span> による平行移動を <span class="math inline">\(b x\)</span> による平行移動に変える。また <span class="math inline">\(\sigma(\text{自己双対な加法指標}(z)) = (\text{同じ指標})(b\bar b z)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/DualPair/GaloisLaw.lean#L247"><code>ScalesTranslations</code></a>）。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> の <span class="math inline">\(f\)</span> について、<span class="math inline">\(\Lambda f\)</span> の尺度 <span class="math inline">\(t\)</span> での jet は、<span class="math inline">\(f\)</span> の尺度 jetScale での jet の <span class="math inline">\(\sigma\)</span> 共役（素点は <code>placePerm s σ</code> で付け替え）。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="A.12" id="e1:thm:conj"><p class="env-head"><span class="env-name">定理 A.12</span><span class="env-title">（jet のガロア共役）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L168"><code>Parameters.exists_isJetConjugation</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L179"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:179</span></a></p>
+<p><span class="math inline">\(V\)</span> は <span class="math inline">\(E\)</span> 上の標準の空間（符号がすべて <span class="math inline">\(+1\)</span>、点が単位行列）、<span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span> とする。このとき <span class="math inline">\(t\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(\Lambda\)</span> があって <code>IsJetConjugation V σ t b Λ</code>。</p>
+</div>
+<p>これは次から来る。</p>
+<div class="env thm" data-num="A.13" id="e1:prop:translates"><p class="env-head"><span class="env-name">命題 A.13</span><span class="env-title">（平行移動の共役）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L714"><code>Parameters.exists_isJetConjugate_translates</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L722"><span class="src">New/Derivatives/Vacuum/IntegralVacuum.lean:722</span></a></p>
+<p>各 <span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span> に有限アデール <span class="math inline">\(B(\sigma)\)</span> があって、すべての標準の空間 <span class="math inline">\(V\)</span> について、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> の <span class="math inline">\(F\)</span> で、<span class="math inline">\(\theta_V(F) = 1\)</span>、<span class="math inline">\(F\)</span> の平行移動 <span class="math inline">\(\varrho(\mathrm{finVec}\,x)F\)</span> が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> を張り、さらに各 <span class="math inline">\(\sigma\)</span> について <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a> の <span class="math inline">\(F&#39;\)</span> と <span class="math inline">\(|t|^2 = 1/\Omega\)</span> の <span class="math inline">\(t\)</span> があって、すべての <span class="math inline">\(x\)</span> で <span class="math inline">\(\varrho(\mathrm{finVec}\,x)F\)</span> の（尺度 jetScale の）jet の <span class="math inline">\(\sigma\)</span> 共役が <span class="math inline">\(\varrho(\mathrm{finVec}(B(\sigma)x))F&#39;\)</span> の（尺度 <span class="math inline">\(t\)</span> の）jet になるものがある。</p>
+</div>
+<div class="env thm" data-num="A.14" id="e1:thm:cm"><p class="env-head"><span class="env-name">定理 A.14</span><span class="env-title">（CM の主定理の一つの場合、Lib）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/ChowlaSelberg.lean#L389"><code>CMLattice.exists_complexMultiplicationData</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/ChowlaSelberg.lean#L389"><span class="src">Lib/CM/ChowlaSelberg.lean:389</span></a></p>
+<p><span class="math inline">\(d\)</span> は <span class="math inline">\(d \equiv 7 \pmod 8\)</span> の素数、<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、CM 格子 <span class="math inline">\(C\)</span> の格子は <span class="math inline">\(\Omega_0 \mathcal{O}_K\)</span>、<span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span> とする。このとき数 <span class="math inline">\(\Omega\)</span>、0 でない整イデアル <span class="math inline">\(\mathfrak{c}\)</span>、<span class="math inline">\(K\)</span> の有限アデール <span class="math inline">\(\beta\)</span> があって、共役な曲線の格子は <span class="math inline">\(\Omega \mathfrak{c}^2/N(\mathfrak{c})\)</span>、その面積は <span class="math inline">\(|\Omega|^2\sqrt d/2\)</span>、<span class="math inline">\(\Omega\)</span> の正の整数倍を含み、各 <span class="math inline">\(x \in K\)</span> と、有限アデールで <span class="math inline">\(\beta x\)</span> に十分近い <span class="math inline">\(x&#39; \in K\)</span> について、<span class="math inline">\(\sigma\)</span> は <span class="math inline">\(\theta\)</span> の <span class="math inline">\(x\Omega_0\)</span> による平行移動のテイラー級数を、共役な曲線のテータ関数の <span class="math inline">\(x&#39;\Omega\)</span> による平行移動のテイラー級数に移す。（Shimura 1971 の定理 5.4。相互法則は含まない。）</p>
+</div>
+<div class="env thm" data-num="A.15" id="e1:thm:vacsize"><p class="env-head"><span class="env-name">定理 A.15</span><span class="env-title">（共役した真空の大きさ）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L471"><code>IsJetConjugation.norm_map_intVacuum_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L479"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:479</span></a></p>
+<p><span class="math inline">\(V\)</span> は <span class="math inline">\(E\)</span> 上の階数 <span class="math inline">\(|n|\)</span> の標準の空間、<code>IsJetConjugation V σ t b Λ</code> とする。有限アデールのベクトル <span class="math inline">\(x\)</span>、<span class="math inline">\(g \in G_f(n)\)</span>、アデールのベクトル <span class="math inline">\(y\)</span> について <span class="math display">\[\bigl| \Lambda\bigl(\varrho(\mathrm{finVec}\,x)\,\omega(1,g)\,\theta^\circ\bigr)(y) \bigr| \le \exp\bigl(c_P (q_1 |n| + 1)^2\bigr).\]</span></p>
+</div>
+<p>これは次の二つ（と、<span class="math inline">\(\Lambda\)</span> が真空をスカラー倍の単位の真空に移すこと、<span class="lean"><code>exists_map_schrodingerOp</code></span>）から来る。</p>
+<div class="env thm" data-num="A.16" id="e1:lem:galvac"><p class="env-head"><span class="env-name">補題 A.16</span><span class="env-title">（整な真空の共役）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L485"><code>norm_gal_intVacuum_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L487"><span class="src">New/Derivatives/Vacuum/IntegralVacuum.lean:487</span></a></p>
+<p><span class="math inline">\(\sigma \in \mathrm{Gal}(\mathbb{C}/K)\)</span> と有限アデールのベクトル <span class="math inline">\(x\)</span> について <span class="math inline">\(|\sigma(\theta^\circ(\mathrm{finVec}\,x))| \le \exp(C q_1^2)^{|n|}\)</span>（<span class="math inline">\(C\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L317"><code>vacuumBoundConst</code></a>）。</p>
+</div>
+<div class="env thm" data-num="A.17" id="e1:lem:omegavac"><p class="env-head"><span class="env-name">補題 A.17</span><span class="env-title">（動かした真空の値（解析））</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L414"><code>Parameters.norm_omega_vac_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L419"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean:419</span></a></p>
+<p>定符号（符号がすべて <span class="math inline">\(+1\)</span>）の空間 <span class="math inline">\(V\)</span>、そのアデールのユニタリ群の点 <span class="math inline">\(g\)</span>、アデールのベクトル <span class="math inline">\(y\)</span> について <span class="math inline">\(|\omega(g)\,\mathrm{vacElem}(y)| \le \exp\bigl((2d+6)(q_1|n|+1)^2\bigr)\)</span>。（証明は、値の絶対値の二乗を格子の上のガウス関数の和に書き、詰め込みの評価で抑える。）</p>
+</div>
+
+<div class="pager"><span><a href="s-A.html">← A 付録：長い証明の流れ</a></span><span><a href="app-nf.html">A.2 ⓪ 正規形：一変数の証明の流れ →</a></span></div></main></div></body></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.9 段 6：二つを合わせる。正規化の定数 \(c_B\) と、定理 A(a)・A(b) — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a><ol><li><a href="s-11-1.html" class=""><span class="no">11.1</span>ゴール</a></li><li><a href="sec-ubframe.html" class=""><span class="no">11.2</span>証明の形：jet の積の和を、二つの物差しで測る</a></li><li><a href="s-11-3.html" class=""><span class="no">11.3</span>記号と変数</a></li><li><a href="s-11-4.html" class=""><span class="no">11.4</span>段 0・段 1：対象は一つ。jet の積の和に展開する</a></li><li><a href="ub-sec-bridge1.html" class=""><span class="no">11.5</span>段 2：一本の核を測る（<a href="#ch:rows" data-reference-type="ref" data-reference="ch:rows">[ch:rows]</a> 章の定理）</a></li><li><a href="s-11-6.html" class=""><span class="no">11.6</span>段 3：<span class="math inline">\(m\)</span> 本を合わせる（共通の補題）</a></li><li><a href="s-11-7.html" class=""><span class="no">11.7</span>段 4：<span class="math inline">\(Y_m\)</span> に制限する</a></li><li><a href="s-11-8.html" class=""><span class="no">11.8</span>段 5：仕上げ：鎖全体の定理（ここが二つの側で違う）</a></li><li><a href="sec-ubshape.html" class="cur"><span class="no">11.9</span>段 6：二つを合わせる。正規化の定数 <span class="math inline">\(c_B\)</span> と、定理 A(a)・A(b)</a></li><li><a href="sec-ubdeps.html" class=""><span class="no">11.10</span>上界が使う既知の理論</a></li><li><a href="s-11-11.html" class=""><span class="no">11.11</span>まだ書いていない所</a></li></ol></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-upper.html">11 上界</a></div>
+<h2 id="sec:ubshape"><span class="secno" data-lv="1">11.9</span> 段 6：二つを合わせる。正規化の定数 <span class="math inline">\(c_B\)</span> と、定理 A(a)・A(b)</h2>
+<p><span class="anchor"></span></p>
+<p>大きさの側の結論（定理 <a class="ref" href="s-11-8.html#ub:thm:compsize">11.4</a>）と、整除性の側の結論（定理 <a class="ref" href="s-11-8.html#ub:thm:err">11.5</a>）を、正規化の定数 <span class="math inline">\(c_B\)</span> を通して合わせ、定理 A(a)・A(b) を出す。</p>
+<p>正規化したポアンカレ写像には、整除性の分だけ割る定数 <span class="math inline">\(c_B\)</span> が掛かっている（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L206"><code>normalizedPoincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L114"><code>invGainFactor</code></a>）： <span class="math display">\[s\mathfrak{p}\,\varphi = c_B\cdot c_{\mathrm{ss}}^{-1}\cdot\#\bar{\mathsf G}\cdot e_0\, s\,\mathcal{P}\varphi,\qquad
+  c_B = \prod_{l} l^{-g_l},\quad g_l = \lfloor \mathrm{gain}_l - \mathrm{err}_l\rfloor ,\]</span> <span class="math inline">\(l\)</span> は <span class="math inline">\(x_1\)</span> より小さい分解しない素数とレベル <span class="math inline">\(N\)</span> を動く（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L110"><code>gainExponent</code></a>）。 合成持ち上げを <span class="math inline">\(c_B\)</span> で割っても整で（整除性の側。定理 A(b)）、大きさは <span class="math inline">\(2\sum_l g_l\log l\)</span> だけ減る（定理 A(a)）。</p>
+<p>① と ③ が、どの定理に効くかを表にする。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">①（大きさ）</th>
+<th style="text-align: left;">③（整除性）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A(a) 短い保型形式</td>
+<td style="text-align: left;"><strong>使う</strong>：合成持ち上げの大きさ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/CompositeLiftSize.lean#L104"><code>weylNormSq_compositeLift_le</code></a>）</td>
+<td style="text-align: left;"><strong>中身は使わない</strong>。<span class="math inline">\(c_B\)</span> の大きさ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L148"><code>log_invGainFactor_le</code></a>）で、<span class="math inline">\(\mathrm{err}_p \ge 0\)</span> と <span class="math inline">\(\sum\mathrm{err}_p\log p \le fa(\log b)^3\)</span>（定理 <a class="ref" href="s-11-8.html#ub:thm:err">11.5</a> の (a)(c)）だけを使う</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A(b) 指数</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;"><strong>使う</strong>：<span class="math inline">\(c_B\)</span> で割っても整（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L303"><code>normalizedPoincare_mem_integralVectors</code></a>）と、失う分による指数（定理 <a class="ref" href="s-11-8.html#ub:thm:err">11.5</a> の (d)、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L75"><code>localRamifiedSourceModule_spec</code></a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B 十分な保型形式</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">使わない（定義の中の <span class="math inline">\(c_B\)</span> を経由して依存に入るだけ。定義の中の定理への辺を除くと届かない）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>A(a) が使うのは、<span class="math inline">\(c_B\)</span> の大きさと、<span class="math inline">\(\mathrm{err}_p\)</span> の性質 (a)(c) だけである。どちらも ③ を使わない。だから、A(a) は ③ の中身に依らない。依存のデータでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 <span class="lean"><code>snap-20261129-6</code></span>）。元の grh 版では、<span class="math inline">\(\mathrm{err}_p\)</span> を、(a)〜(d) を一つにまとめた存在定理から choose で取り出していたので、依存の上では A(a) にも ③ が入っていた。</p>
+<div class="proof">
+<p><em>定理 <a class="ref" href="sec-ubgoal.html#ub:thm:Aa">1.34</a>（A(a)）の証明の順.</em> A(a)（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L247"><code>span_short_integralRamified_eq_top</code></a>）の証明は次の順。</p>
+<ol class="ol-plain">
+<li><p><strong>短い保型形式が張る</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L1040"><code>span_isShort_ramifiedSourceForms_eq_top</code></a>）：分岐した源の保型形式は、すべての素数で整で、値の共役のノルムの二乗がすべて <span class="math inline">\(\exp(\mathrm{errorUnit})\)</span> 以下の形式で張られる。だから <span class="math inline">\(B = \mathrm{errorUnit}\)</span> の形式だけ見ればよい。</p></li>
+<li><p><strong>シーソー恒等式</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L217"><code>exists_lowerChain_poincare_eq</code></a>）：下の鎖の持ち上げ <span class="math inline">\(\iota_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\)</span> は合成持ち上げ <span class="math inline">\(\mathrm{compositeLift}(\Psi, \varphi)\)</span> に等しい。そこに定理 <a class="ref" href="s-11-8.html#ub:thm:compsize">11.4</a>。</p></li>
+<li><p><strong>良い部分への射影</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L402"><code>normSqAt_goodProjTranslate_le</code></a>）：目標の保型形式 <span class="math inline">\(\#\bar{\mathsf G}\,e_0\,s\,z\)</span> に移ると、<span class="math inline">\(x^{99}\)</span> だけ増える。</p></li>
+<li><p><strong><span class="math inline">\(c_B\)</span> を掛ける</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L232"><code>normSqAt_normalizedPoincare</code></a>）：ノルムの二乗が <span class="math inline">\(\exp(2\log c_B)\)</span> 倍。<span class="math inline">\(\log c_B \le -\sum_l\mathrm{gain}_l\log l + \mathrm{errorUnit} + b\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L148"><code>log_invGainFactor_le</code></a>）なので、(3) の <span class="math inline">\(2\sum\mathrm{gain}_p\log p\)</span> が打ち消される（証明のコメント “the gains cancel”）。</p></li>
+<li><p>残りの誤差（<span class="math inline">\(x^{99} + 4\,\mathrm{errorUnit} + 2b\)</span>）は <span class="math inline">\(fa(\log b)^4\)</span> 以下（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/Magnitudes.lean#L409"><code>le_of_hasLogBound</code></a>）。結論 <span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\,\mathrm{rem} + fa(\log b)^4)\)</span>。</p></li>
+</ol>
+<p> ◻</p>
+</div>
+<p>定理 A(b) と B については、次のとおりである。</p>
+<ul>
+<li><p>A(b)：<span class="math inline">\(c_B\)</span> を掛けた <span class="math inline">\(s\mathfrak{p}\varphi\)</span> が整であること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L303"><code>normalizedPoincare_mem_integralVectors</code></a>）と、失う分 <span class="math inline">\(\mathrm{err}_p\)</span> による指数（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L75"><code>localRamifiedSourceModule_spec</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/ShortAndEnough.lean#L343"><code>indexLe_of_mem_image_normalizedPoincare</code></a>）。</p></li>
+<li><p>B：定理 B の主張には <span class="math inline">\(s\mathfrak{p}\)</span> が出るので、定義の中の <span class="math inline">\(c_B\)</span> を経由して依存に入る。B の数学は <span class="math inline">\(c_B\)</span> の値を使わない（<a class="ref" href="ch-thmB.html#ch:thmB">9</a> 章）。</p></li>
+</ul>
+<div class="env ex" data-num="11.6"><p class="env-head"><span class="env-name">注意 11.6</span><span class="env-title">（① と ③ の噛み合い）</span></p>
+<p>A(a) で ① の側の大きさと ③ の側の <span class="math inline">\(c_B\)</span> が出会う。<span class="math inline">\(c_B\)</span> の大きさに使うのは <span class="math inline">\(\mathrm{err}_p\)</span> の性質 (a)(c) だけ（上の表）。① の側は「<span class="math inline">\(c_B\)</span> を掛けると、すべての <span class="math inline">\(\sigma\)</span> で小さい」、③ の側（A(b)）は「<span class="math inline">\(c_B\)</span> を掛けても整」を示す。<strong>解釈</strong>（推測を含む）：同じ因子 <span class="math inline">\(c_B\)</span> で、無限素点では小さく、有限素点では整、という積公式の形。</p>
+</div>
+<p>合わせた結果を、行ごとに見る。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(m\)</span> 本の合計</th>
+<th style="text-align: left;">長い行（a-place <span class="math inline">\(\tau\)</span> ごと）</th>
+<th style="text-align: left;">短い行（素点 <span class="math inline">\(\tau\)</span> ごと）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">大きさ</td>
+<td style="text-align: left;"><span class="math inline">\(m\,s_\infty(a) - a\log N \approx m\,s_{\mathrm{main}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(mk\,s_\infty(w(\tau))\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">整除性（割る分）</td>
+<td style="text-align: left;"><span class="math inline">\(m\,s_{\mathrm{fin}}(a, \tau)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(mk\,s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">差</td>
+<td style="text-align: left;"><span class="math inline">\(-m\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(mk\,(s_\infty - s_{\mathrm{fin}})(w(\tau))\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">素点について足す</td>
+<td style="text-align: left;"><span class="math inline">\(-m\cdot\mathrm{rem}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>短い行</strong>では、大きさも整除性も、jet の評価どおりの値で、差が主項 main になる。main は下界にも同じ形で現れる（下界の側には短い行しか無い。<a class="ref" href="sec-threekinds.html#sec:threekinds">4.1</a>）。<strong>長い行</strong>では、大きさのほうだけ、jet の評価の値 <span class="math inline">\(s_\infty(a)\)</span> をそのまま使わず、レベル <span class="math inline">\(N\)</span> の得で期待値 <span class="math inline">\(s_{\mathrm{main}}\)</span> まで下げてある。整除性のほうは、実際の素数の和 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> のままである。この食い違いが誤差項 rem で、次の <a class="ref" href="sec-rem.html#sec:rem">1.6</a> で詳しく述べる。</p>
+<p><strong>解釈</strong>（推測を含む）：上界は、同じ一つの合成持ち上げについて、すべての無限素点（①）と各素数（③）で「核の作用素ノルム」を測り、積公式の形で合わせる議論と読める。持ち上げの骨組み（核、データ、鎖の展開、核の積の補題）は共通で、測る物差しと、その物差しで一本の核を評価する道具（① と ③）、そして仕上げ（段 5）が違う。</p>
+<p>誤差項 rem が上の鎖の評価のどこから出てくるか（長い行の列を、大きさ、整除性、差し引きの順にたどる説明）は、<a class="ref" href="sec-rem.html#sec:rem">1.6</a> に置いた。</p>
+
+<div class="pager"><span><a href="s-11-8.html">← 11.8 段 5：仕上げ：鎖全体の定理（ここが二つの側で違う）</a></span><span><a href="sec-ubdeps.html">11.10 上界が使う既知の理論 →</a></span></div></main></div></body></html>

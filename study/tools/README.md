@@ -57,6 +57,8 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `check_edition_docs.py` | （標準出力） | 版に付いている説明の文書（README、GUIDE、INDEX、CONTENTS など）が、その版のソースと合っているか：パス、宣言の名前、一覧の行数と題、載っていないファイル。使い方：`<版のフォルダ> <データの版> <文書.md>…` |
 | `sync_edition_contents.py` | （文書を書き換える） | 版の CONTENTS.md（ファイルの一覧）を、ソースに合わせる：行数、題、無くなったファイル、足されたファイル。最後に大きさのまとめを出す。使い方：`<版のフォルダ> <データの版> [--apply]` |
 | `fix_edition_paths.py` | （文書を書き換える） | 版に付いている説明の文書（README、GUIDE、INDEX、CONTENTS）の中の、動いたファイルのパスを付け替える。同じファイル名のファイルが src/ にちょうど一つあるときだけ。決まらないものは一覧で出す。使い方：`<版のフォルダ> <文書.md>… [--apply]` |
+| `tex_to_html.py` | 引数のフォルダ（セクションごとの `*.html`、`fig-*.svg`、`style.css`） | TeX の文書（study/notes の様式）から、セクションごとに分けた HTML のページを作る。PDF と同じソースから作るための道具。番号（章、セクション、定理環境、式、図）は TeX と同じ決まりで数え直すので、PDF と一致する。`\ref` は行き先のページへのリンク、`\lean{名前}` と場所は、版の宣言の表で引いてソースの行へのリンクにする。図は lualatex と pdftocairo で SVG に。本文の変換は pandoc。使い方：`<文書.tex> <出力のフォルダ> [--edition 版] [--source-url URL] [--pdf 相対パス]` |
+| `build_site.sh` | `study/site/` | 文書（`mainproof`、`endgame-grh`）の HTML のページと、文書の一覧のページを作り直す。使い方：`sh study/tools/build_site.sh [版] [ソースの URL]`。文書を直したら、`latexmk`（PDF）とこの道具（HTML）の両方を回す |
 | `dup_fingerprints.lean` | `study/data/<版>/dup-fingerprints.tsv` | 重複を探すための、宣言の型と値の指紋（定理は型、定義は型と値、値の大きさ、値の先頭の定数）。使い方：対象のフォルダで `lake env lean --run ../study/tools/dup_fingerprints.lean <モジュールの一覧> <モジュール名の先頭> <出力.tsv>`。数分かかる |
 | `dup_decls.py` | `study/data/<版>/dup-decls.md` | 上の指紋から、主張の式が同じ定理の組、型も値も同じ定義の組、薄い包み（値の小さい定義）を出す。使い方：`<版>` |
 | `fill_leanhead.py` | （文書を書き換える） | 文書（TeX）の `\leanhead{宣言}{場所}` のうち場所が空のものを、版の宣言の表から「ファイル:行」で埋める。使い方：`<版> <文書.tex>…`。`--refresh` を付けると、場所が版と合わないもの（ファイルが無い、その行の近くに宣言の名前が無い）を、名前から作り直す |

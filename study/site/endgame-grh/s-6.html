@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 要点 — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class="cur"><span class="no">6</span>要点</a></li><li><a href="s-7.html" class=""><span class="no">7</span>compact 版との違い</a></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="s-6"><span class="secno" data-lv="0">6</span> 要点</h1>
+<ul>
+<li><p><strong>指数 <span class="math inline">\(1/2\)</span> の出どころ</strong>：主不等式の左辺の <span class="math inline">\(m \ge \sqrt x\)</span> が、誤差項の評価に節約 <span class="math inline">\(1/m \le x^{-1/2}\)</span> を与え（系 <a class="ref" href="s-4-1.html#cor:Rx">4.2</a>、命題 <a class="ref" href="s-4-2.html#prop:int">4.9</a>）、片側の評価の指数 <span class="math inline">\(-1/2\)</span> になる。これが判定法の <span class="math inline">\(\beta - 1\)</span> を通して <span class="math inline">\(\operatorname{Re}s &gt; 1/2\)</span> に対応する。</p></li>
+<li><p><strong>二つの切り口</strong>：b-places の重み <span class="math inline">\(b\)</span> が <span class="math inline">\(x\)</span> までの和を、それ以外の重み <span class="math inline">\(a/x_1\)</span> が <span class="math inline">\(x_1\)</span> までの和を選び出し（補題 <a class="ref" href="s-4-1.html#lem:rem">4.1</a>）、主不等式は <span class="math inline">\(R(x)\)</span> を、ずっと大きい <span class="math inline">\(x_1\)</span> での値と比べる形になる。<span class="math inline">\(x_1\)</span> では素数定理で <span class="math inline">\(R\)</span> がほぼ <span class="math inline">\(0\)</span>（補題 <a class="ref" href="s-4-2.html#lem:x1">4.8</a>）。</p></li>
+<li><p><strong>非負性</strong>：<span class="math inline">\(\lambda \ge 0\)</span> と、ひねった <span class="math inline">\(L\)</span> の零点を避ける <span class="math inline">\(d\)</span> の選び方で、留数の符号がそろい、Landau の補題が使える。</p></li>
+<li><p><strong>データの存在にも数論が要る</strong>：Behrend 型の構成、ジーゲル–ウォルフィッツ、類群（命題 <a class="ref" href="s-4-2.html#prop:exists">4.3</a> の後の注意）。</p></li>
+<li><p><strong>議論の新しい中身は定理 <a class="ref" href="s-2-2.html#thm:star">2.6</a> だけ</strong>。</p></li>
+</ul>
+
+<div class="pager"><span><a href="s-5-3.html">← 5.3 段階 3：臨界線と、リーマン予想</a></span><span><a href="s-7.html">7 compact 版との違い →</a></span></div></main></div></body></html>

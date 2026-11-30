@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.6 定数がどう運ばれるか — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a><ol><li><a href="sec-ex-words.html" class=""><span class="no">5.1</span>言葉と文字</a></li><li><a href="s-5-2.html" class=""><span class="no">5.2</span>ゴール</a></li><li><a href="sec-ex-use.html" class=""><span class="no">5.3</span>どこで使われるか</a></li><li><a href="sec-ex-proof.html" class=""><span class="no">5.4</span>証明の段：段ごとの定理</a></li><li><a href="sec-ex-plane.html" class=""><span class="no">5.5</span>段 2 の中身：平面を一枚除くと、<span class="math inline">\(L\)</span> 値が一個出る</a></li><li><a href="sec-ex-const.html" class="cur"><span class="no">5.6</span>定数がどう運ばれるか</a></li><li><a href="s-5-7.html" class=""><span class="no">5.7</span>まだ書いていない所</a></li></ol></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-exchange.html">5 交換の恒等式</a></div>
+<h2 id="sec:ex-const"><span class="secno" data-lv="1">5.6</span> 定数がどう運ばれるか</h2>
+<p><span class="anchor"></span></p>
+<p>交換の係数 <span class="math inline">\(c\)</span> と、その大きさの定数は、段から段へ、主張の中で運ばれる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:78%;">
+<colgroup>
+<col />
+<col style="width: 36%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">係数 <span class="math inline">\(c\)</span></th>
+<th style="text-align: left;">大きさの定数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 頂上</td>
+<td style="text-align: left;"><span class="math inline">\(|c| = K_0\,|I_0|\)</span></td>
+<td style="text-align: left;">分母 <span class="math inline">\(K_0^{-2}\)</span>。比は、等しい階数の周期 <span class="math inline">\(\ell\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 平面を一枚除く</td>
+<td style="text-align: left;"><span class="math inline">\(c \mapsto c\,\kappa_0/\gamma\)</span></td>
+<td style="text-align: left;">分母に <span class="math inline">\(\mathrm{planeSize}/|\kappa_0|^2\)</span> が掛かる。<span class="math inline">\(|\gamma|^2\)</span> が <span class="math inline">\(L_*\)</span> を一段進める</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 全部の関数へ</td>
+<td style="text-align: left;">同じ <span class="math inline">\(c\)</span>（向きを戻すとき、絶対値 <span class="math inline">\(1\)</span> の位相が掛かる）</td>
+<td style="text-align: left;">変わらない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 等しい階数</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(\ell = C_0 &gt; 0\)</span>（指標によらない）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5 まとめ</td>
+<td style="text-align: left;"><span class="math inline">\(c \ne 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(|c|^2 = (P/D)\,L_*(\mathrm{gap})\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6 出口</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa/c\)</span>、<span class="math inline">\(c&#39;\)</span> と <span class="math inline">\(c\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K = P/D\)</span>。<span class="math inline">\(\kappa\)</span>、<span class="math inline">\(c&#39;\)</span> は <span class="math inline">\(0\)</span> でもよい</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong><span class="math inline">\(c \ne 0\)</span> の理由</strong>は二つである：平面の因子 <span class="math inline">\(\gamma \ne 0\)</span>（<span class="math inline">\(L^S(z, \nu)\)</span> は <span class="math inline">\(z \ge 1\)</span> で <span class="math inline">\(0\)</span> にならない）と、等しい階数の周期が正であること（段 4）。</p></li>
+<li><p><strong>使う側が要るのは、定数の値ではない。</strong>要るのは、<span class="math inline">\(c \ne 0\)</span> と、<span class="math inline">\(|c|^2\)</span> が（ひねりによらない正の数）<span class="math inline">\(\times\)</span>（<span class="math inline">\(L\)</span> 値の積）であること、の二つである。</p></li>
+<li><p><strong>出口の定数 <span class="math inline">\(\kappa\)</span>、<span class="math inline">\(c&#39;\)</span> が <span class="math inline">\(0\)</span> でもよい理由。</strong>主定理は、大きい側の無限素点のベクトル <span class="math inline">\(x\)</span> を「…があって」で与える。出口では、それを具体的な多項式のベクトルに取り替える。<span class="math inline">\(x\)</span> についての積分は、多項式のベクトルについての積分の定数倍になり（重さが同じなので、一次元の空間に入る）、その比が <span class="math inline">\(\kappa\)</span>（四角形の側）、<span class="math inline">\(c&#39;\)</span>（定値の側）である。<span class="math inline">\(c \ne 0\)</span> なので、<span class="math inline">\(\kappa \ne 0\)</span> は「小さい側を通る道 <span class="math inline">\(\Theta&#39;\)</span> が <span class="math inline">\(0\)</span> でない」ことと同じで、このフォルダの中では決まらない。使う側が、持ち上げの単射性から示す（ひねりの因子 <span class="math inline">\(c&#39;_\vartheta\)</span> について、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/GluingMaps.lean"><span class="src">New/OneLift/ComparisonOperator/GluingMaps.lean</span></a> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ComparisonOperator/GluingMaps.lean#L1077"><code>twistFactor_ne_zero</code></a>）。</p></li>
+</ul>
+<p><strong>書き直す前は、どうなっていたか</strong>（印 <code>snap-20261130-1</code> まで）。定数は、段ごとに「実数 <span class="math inline">\(C\)</span> があって、<span class="math inline">\(C\cdot|c|^2 = L_*\cdot\ell\)</span>」の形で述べ直されていた。<span class="math inline">\(C\)</span> の符号も、<span class="math inline">\(0\)</span> でないことも言わず、段の間での変わり方は証明の中にしかなかった。同じ定数が <span class="math inline">\(10\)</span> か所以上で別々に取られ、大きさの書き方が <span class="math inline">\(8\)</span> 通りあった。主定理の証明は、「<span class="math inline">\(C \le 0\)</span> なら、<span class="math inline">\(1\)</span> に取り替える」と場合分けしていた。主定理の結論には、<span class="math inline">\(c \ne 0\)</span> の代わりに「<span class="math inline">\(C\,L_* \ne 0\)</span>」という節があった。いまの形は、これを、係数を述語の引数に出し、変わり方を等式で書くことで直したものである。新しい数学は入っていない（正であることは、段 4 と、平面の因子の正値から出る）。</p>
+
+<div class="pager"><span><a href="sec-ex-plane.html">← 5.5 段 2 の中身：平面を一枚除くと、\(L\) 値が一個出る</a></span><span><a href="s-5-7.html">5.7 まだ書いていない所 →</a></span></div></main></div></body></html>
