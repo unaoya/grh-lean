@@ -821,17 +821,32 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 \textbf{使われる範囲}（印 \texttt{snap-20261201-1} の依存のデータ）。組を使うのは、下界（定理 C）の側だけである。上界（定理 A(a)、A(b)）と定理 B は、組に依存しない。Lean の \lean{CriticalPair} を直接使う宣言は $172$ 個（全体は約 $28{,}600$ 個）で、置き場所は、$U(1)$ からの持ち上げと $L$ 値（\textsf{New/OneLift/HeckeValues}、\textsf{TwistRatios}。$79$ 個）、下の鎖と補助の形式の四角形（\textsf{New/Determinant}。$40$ 個）、良いひねりの存在（\textsf{New/Congruences}。$40$ 個）、定義（\textsf{New/Foundation}。$11$ 個）、比較の作用素（$2$ 個）である。
 
 \begin{definition}[組]\label{def:pair}
-\leanhead{\lean{CriticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:371}
-データ $D$ を固定する（$t = 5r$、$b$ は $D$ の数。\ref{sec:setting}）。\textbf{組} $p = (\nu, z)$ とは、次の四つからなるものである。
-\begin{itemize}[nosep]
-\item $[U(1)]$ の指標 $\nu : U(1)(\mathbb{A}) \to \{w \in \mathbb{C} : |w| = 1\}$（\ref{sec:ex-lifts}）。
-\item 関数 $c : \Phi \to \mathbb{N}$（$\Phi$ は無限素点の集合）。$\nu$ の重さが $-c$ であるもの。Lean では \lean{negWeight}。
-\item $\nu$ の穏やかな部分 $\psi = (\psi_w)_w$：有限素点 $w$ ごとの、剰余体の乗法の指標（定義~\ref{def:twist}）。選んだ素点（$\pi_M$ を割る素点）の外では $\psi_w = 1$。
-\item 整数 $z$。
-\end{itemize}
-条件は、$1 \le z \le t$ と、すべての $\tau \in \Phi$ で $z \le c(\tau) \le 4b$ である。
+\leanhead{\lean{CriticalPair}、\lean{finite_criticalPair}}{New/Foundation/Fields/ChosenPlaces.lean:371、New/Foundation/Fields/ChosenPlaces.lean:408}
+前提として、CM 体 $E$、その無限素点の集合 $\Phi$、$E$ の有限素点の有限集合 $S_0$（\textbf{選んだ素点}。データ $D$ では、$\pi_M$ を割る素点）が与えられているとする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{組} $p = (\nu, z)$ とは、$[U(1)]$ の指標 $\nu : U(1)(\mathbb{A}) \to \{w \in \mathbb{C} : |w| = 1\}$（\ref{sec:ex-lifts}）と、整数 $z \ge 1$ の対で、次を満たすものである。$\nu$ の重さを $-c$（$c : \Phi \to \mathbb{Z}$）、$\nu$ の穏やかな部分を $\psi = (\psi_w)_w$（有限素点 $w$ ごとの、剰余体の乗法の指標。定義~\ref{def:twist}）と書くとき、
+  \begin{itemize}[nosep]
+  \item すべての $\tau \in \Phi$ で $c(\tau) \ge z$。
+  \item $S_0$ の外の $w$ で $\psi_w = 1$。
+  \end{itemize}
+\item データ $D$ の数 $r$、$b$ について、\textbf{$D$ の組}とは、組のうち、さらに
+\[
+  z \le 5r,\qquad c(\tau) \le 4b\quad(\tau \in \Phi)
+\]
+を満たすものである。以下、単に組と言えば、$D$ の組のことである。
+\end{enumerate}
 \end{definition}
-組は、指標と整数だけでできていて、エルミート空間を含まない。条件 $z \le c(\tau)$ は、下の行の長さ $c(\tau) - z$ が $0$ 以上になるためのもの、$1 \le z \le t$ は、$L$ 値の点の範囲である。
+\begin{itemize}[leftmargin=*]
+\item \textbf{組は、指標 $\nu$ と整数 $z$ だけで決まる。}$c$ と $\psi$ は、$\nu$ から読み取る量である。エルミート空間は含まない。Lean の構造体 \lean{CriticalPair} は、$\nu$、$c$、$\psi$、$z$ を成分に持ち、「$\nu$ の重さが $-c$ で、穏やかな部分が $\psi$」を条件として持つ。$c$ は Lean では \lean{negWeight} で、(2) の条件も込みにしてある。
+\item \textbf{下からの条件は、定義に本質的である。}$z \ge 1$ は、$L$ 値の点が、オイラー積の範囲にあること。$c(\tau) \ge z$ は、下の行の長さ $c(\tau) - z$ が $0$ 以上になることで、これが無いと、組の持ち上げが定義できない。
+\end{itemize}
+
+\textbf{注意：上からの抑え $z \le 5r$、$c(\tau) \le 4b$ は、組を有限個にするための枠である。}この二つは、組という概念そのものには要らない。後で使うために、定義に入れてある。Lean で使われている所は、次のとおりである。
+\begin{itemize}[leftmargin=*]
+\item \textbf{$D$ の組は、有限個しかない}（\lean{finite_criticalPair}）。$z$ の範囲と $c$ の範囲が有限で、重さと穏やかな部分を決めた指標は有限個しかないからである。$c(\tau) \le 4b$ が使われるのは、ここだけである。$z \le 5r$ も、ここで使う。
+\item $z \le 5r$ は、ほかに、鎖の所で、$L$ 値の比を高々 $5r$ 個掛けた積の高さを抑える所と、$z$ についての対数の上界に使う。
+\end{itemize}
+有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さは $4b$ 以下）は、使う側で、そのつど確かめる。
 
 \begin{definition}[組から決まるもの]\label{def:pairdata}
 \leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.rowLengthSum}、\lean{CriticalPair.lValueData}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:75、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
