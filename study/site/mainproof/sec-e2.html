@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <p><span class="math inline">\(U(1)\)</span> からの階数 <span class="math inline">\(1\)</span> の持ち上げ（組の持ち上げ。<a class="ref" href="sec-threekinds.html#sec:threekinds">4.1</a>）のノルムの二乗の、ガロア共役の大きさを、<strong>等式で</strong>（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が <span class="math inline">\(L\)</span> 値で書けることによる。</p>
 <p class="note"><strong>この節の証明は読んでいない。</strong>主張は Lean の定理から、証明の形は Lean の注釈から書いた（<span class="src">New/OneLift/HeckeValues</span>）。</p>
-<h3 id="zztok1789zz-対象組-nu-z-の持ち上げ"><span class="secno" data-lv="2">8.4.1</span> 対象：組 <span class="math inline">\((\nu, z)\)</span> の持ち上げ</h3>
+<h3 id="zztok1793zz-対象組-nu-z-の持ち上げ"><span class="secno" data-lv="2">8.4.1</span> 対象：組 <span class="math inline">\((\nu, z)\)</span> の持ち上げ</h3>
 <p>組 <span class="math inline">\(p = (\nu, z)\)</span> と、その種類（空の行を持つ組、主な組、分岐した組）は、定義 <a class="ref" href="sec-pairs.html#def:pair">1.27</a> で述べた。組の持ち上げは、次のように作る。</p>
 <ul>
 <li><p><strong>持ち上げる先</strong>：階数 <span class="math inline">\(n = 2z\)</span> の標準の定値空間。<span class="math inline">\(z \ge 2\)</span> を仮定する（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L68"><code>HasLiftRank</code></a>）。</p></li>
@@ -18,7 +18,7 @@
 <li><p><strong>正規化した持ち上げ</strong> <span class="math inline">\(\varphi\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftNorm.lean#L99"><code>CriticalPair.trivialLift</code></a>、<span class="src">CharacterLiftNorm.lean:105</span>）： <span class="math display">\[\varphi = c_P^{\,n}\cdot\bigl(\bar\pi_M\cdot\mathrm{jetScale}\bigr)^{J}\cdot\varphi_0 .\]</span> <span class="math inline">\(c_P^{\,n}\)</span> は真空を整にする定数（<a class="ref" href="sec-general.html#sec:intdata">7.1.6</a>）、<span class="math inline">\(\bar\pi_M\cdot\mathrm{jetScale}\)</span> は微分の尺度（上界の鎖の核の尺度と同じ。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.11</a>）で、微分の階数の和 <span class="math inline">\(J\)</span> だけ掛ける。</p></li>
 </ul>
 <p><span class="math inline">\(\varphi\)</span> の値は、ワイル加群（各素点で対称冪 <span class="math inline">\(\mathrm{Sym}^{\ell_\tau}\)</span>）のベクトルで、成分は、ブロックのデータのテータ関数を、素点 <span class="math inline">\(\tau\)</span> の変数について <span class="math inline">\(\ell_\tau\)</span> 階微分した jet の、類の上の有限和である。</p>
-<h3 id="zztok1801zz-証明の三つの部品"><span class="secno" data-lv="2">8.4.2</span> 証明の三つの部品</h3>
+<h3 id="zztok1805zz-証明の三つの部品"><span class="secno" data-lv="2">8.4.2</span> 証明の三つの部品</h3>
 <p>主張の証明は、次の三つを合わせる（同じファイル）。</p>
 <ol class="ol-plain">
 <li><p><strong>正規化</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean#L200"><code>norm_trivialLift_sq_eq_mul_inner</code></a>）：<span class="math inline">\(A = \mathrm{jetScale}^J\cdot\varphi_0\)</span> と置くと <span class="math display">\[\|\varphi\|^2 = \bigl|c_P^{\,n}\bigr|^2\cdot M^J\cdot\langle A, A\rangle .\]</span> <span class="math inline">\(M^J\)</span> は、<span class="math inline">\(\bar\pi_M\)</span> の絶対値の二乗が <span class="math inline">\(M\)</span> であることから出る。</p></li>
@@ -42,7 +42,7 @@
 <li><p>注釈は全体を「CM 体の臨界的なヘッケ <span class="math inline">\(L\)</span> 値は、<span class="math inline">\(U(1)\)</span> からのテータ持ち上げのノルムの二乗」という既知の型の結果とし、出典に Shimura 1975、方法に T. Yang 1997、Harris–Li–Skinner 2005、Finis 2006 を挙げる。この形式化が文献の主張と正確に一致するかは、確かめていない。</p></li>
 </ul>
 </div>
-<h3 id="zztok1815zz-テータ関数との関係①-との違い"><span class="secno" data-lv="2">8.4.3</span> テータ関数との関係、① との違い</h3>
+<h3 id="zztok1819zz-テータ関数との関係①-との違い"><span class="secno" data-lv="2">8.4.3</span> テータ関数との関係、① との違い</h3>
 <ul>
 <li><p><strong>どのテータ関数か</strong>：ヴェイユ表現の側（<a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の (A)）。階数 <span class="math inline">\(1\)</span> の空間から階数 <span class="math inline">\(n\)</span> の空間への <span class="math inline">\(\mathrm{Hom}\)</span> の上の、ブロックのデータ (A3) のテータ関数。持ち上げの値は、その jet の有限和。</p></li>
 <li><p><strong>(B) の使い方</strong>：部品 2 のガロア共役の計算にだけ使う（関係 1）。② の依存の閉包には、① の第 4 段の jet のガロア共役（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L168"><code>exists_isJetConjugation</code></a>）と CM の主定理が入り、辞書と正規形は入らない（依存を調べて確かめた。HTML の節「② の証明の構造」）。</p></li>

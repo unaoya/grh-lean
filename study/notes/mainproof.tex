@@ -2598,39 +2598,53 @@ $K$ & 交換の係数の大きさに掛かる、正の数。平面を除くと�
 
 \subsection{テータ核、保型形式の持ち上げ、指標の持ち上げ}\label{sec:ex-lifts}
 
-主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。まず、使う物を並べる（一般論は \ref{sec:weil}）。$W$、$V$ を、$E$ の上のエルミート空間とする。
+主張を述べる前に、核と、二種類の持ち上げを、指標を明示して書く。まず、使う物を、どこからどこへの写像かと一緒に並べる（一般論は \ref{sec:weil}）。$W$、$V$ を、$E$ の上のエルミート空間とする。
 \begin{itemize}[leftmargin=*]
-\item \textbf{角括弧。}群 $G$ について、$[G] = G(E)\backslash G(\mathbb{A})$ と書く（有理点で割った、アデールの点）。$U(1)(\mathbb{A})$ は、ノルム $1$ のイデールの群である。
-\item \textbf{$[U(1)]$ の指標}とは、$U(1)(\mathbb{A})$ の連続な指標で、$U(1)(E)$ の上で $1$ になるもの。値は、絶対値 $1$ の複素数である（\lean{AutChar}）。
-\item \textbf{データ}とは、ヴェイユ表現が働く空間 $\mathcal{S}(\mathrm{Hom}(W, V))$ の元のことである。無限素点の成分はフォックのベクトル（定義~\ref{def:ex-schwartz}）、有限素点の成分は、行列の上の関数である。この章で使うデータは、$x \otimes \Phi$ の形のものだけである：無限素点にフォックのベクトル $x$、$\mathfrak{m}$ を割る素点に、$O_E/\mathfrak{m}$ の成分の $(\dim V) \times (\dim W)$ 行列の上の関数 $\Phi$、ほかの素点には真空のベクトルを置く（\lean{modDatum}）。
-\item \textbf{ヴェイユ表現 $\omega$}：群 $U(W)(\mathbb{A}) \times U(V)(\mathbb{A})$ の、$\mathcal{S}(\mathrm{Hom}(W, V))$ への表現。$(g, h)$ は、$\mathrm{Hom}(W, V)$ に $x \mapsto h\,x\,g^{-1}$ で働く。積の群の表現にするための分裂は、分裂指標 $\upsilon$ で決めてある。
-\item \textbf{テータ汎関数 $\theta$}：$\mathcal{S}(\mathrm{Hom}(W, V))$ から $\mathbb{C}$ への線形写像（有理点の上の和）。
+\item \textbf{角括弧。}群 $G$ について、$[G] = G(E)\backslash G(\mathbb{A})$（アデールの点の群を、有理点の群で左から割った集合）。「$[G]$ の上の関数」とは、関数 $G(\mathbb{A}) \to \mathbb{C}$ で、$G(E)$ の元を左から掛けても値が変わらないもののことである。$U(1)(\mathbb{A})$ は、$E$ のイデールのうちノルムが $1$ のものの群、$U(1)(E)$ は、$E$ の元のうちノルムが $1$ のものの群である。
+\item \textbf{行列式} $\det : U(V)(\mathbb{A}) \to U(1)(\mathbb{A})$（$U(W)$ についても同じ）。
+\item \textbf{$[U(1)]$ の指標}：連続な群の準同型 $\alpha : U(1)(\mathbb{A}) \to \{z \in \mathbb{C} : |z| = 1\}$ で、$U(1)(E)$ の上で $1$ になるもの（\lean{AutChar}）。だから $\alpha\circ\det : U(V)(\mathbb{A}) \to \{|z| = 1\}$ は、$[U(V)]$ の上の関数で、$U(V)(\mathbb{A})$ の指標である。
+\item \textbf{ヴェイユ表現の空間} $\mathcal{S}(\mathrm{Hom}(W, V))$：行列の空間 $M_{\dim V \times \dim W}(\mathbb{A}_E)$ の上の、複素数値の可積分な関数のうち、再生の式を満たすものがなすバナッハ空間（Lean の定義の注釈による。\src{Lib/Weil/Construction/AdelicRepresentation.lean}）。Lean は、この空間の元を「データ」と呼ぶ。
+\item \textbf{フォック空間} $\mathcal{F}(W, V)$：$\mathcal{S}(\mathrm{Hom}(W, V))$ の、無限素点の部分にあたる空間（定義~\ref{def:ex-schwartz}）。$x \in \mathcal{F}(W, V)$ と、関数 $\Phi : M_{\dim V \times \dim W}(O_E/\mathfrak{m}) \to \mathbb{C}$ から、元 $x \otimes \Phi \in \mathcal{S}(\mathrm{Hom}(W, V))$ が決まる：無限素点に $x$、$\mathfrak{m}$ を割る素点に $\Phi$、ほかの素点に真空のベクトルを置いたものである（\lean{modDatum}）。この章で核に入れる元は、この形のものだけである。
+\item \textbf{ヴェイユ表現} $\omega : U(W)(\mathbb{A}) \times U(V)(\mathbb{A}) \to \mathrm{GL}\bigl(\mathcal{S}(\mathrm{Hom}(W, V))\bigr)$：群の準同型（行き先は、連続な線形作用素で逆を持つものの群）。$(g, h)$ は、$\mathrm{Hom}(W, V)$ に $x \mapsto h\,x\,g^{-1}$ で働く。積の群の表現にするための分裂は、分裂指標 $\upsilon$ で決めてある。
+\item \textbf{テータ汎関数} $\theta : \mathcal{S}(\mathrm{Hom}(W, V)) \to \mathbb{C}$：連続な線形写像（有理点の上の和）。
 \end{itemize}
 
 \begin{definition}[指標つきのテータ核、持ち上げ、指標の持ち上げ]\label{def:ex-kernel}
 \leanhead{\lean{pairWeil}、\lean{pairTheta}、\lean{Space.lift}、\lean{Exchange.thetaIntegral}}{Lib/Weil/DualPair/Defs.lean:164、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/ThetaLiftConvergence.lean:295、Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314}
-$\alpha$、$\beta$ を $[U(1)]$ の指標、$f$ を $\mathrm{Hom}(W, V)$ のデータとする。$g \in U(W)(\mathbb{A})$、$h \in U(V)(\mathbb{A})$ について
-\[
-  \theta^{W,V}_{\beta,\alpha}(f)(g, h) \;=\; \beta(\det h)\,\alpha(\det g)^{-1}\cdot\theta\bigl(\omega(g, h)\,f\bigr)
-\]
-を\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y$ について、$U(W)$ の上の関数
-\[
-  \Theta^{W,V}_{\beta,\alpha}(f;\, y)(g) \;=\; \int_{[U(V)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y(h)\,dh
-\]
+$\alpha$、$\beta$ を $[U(1)]$ の指標、$f \in \mathcal{S}(\mathrm{Hom}(W, V))$ とする。関数
+\begin{align*}
+  \theta^{W,V}_{\beta,\alpha}(f) &: U(W)(\mathbb{A}) \times U(V)(\mathbb{A}) \to \mathbb{C}, \\
+  \theta^{W,V}_{\beta,\alpha}(f)(g, h) &= \beta(\det h)\,\alpha(\det g)^{-1}\cdot\theta\bigl(\omega(g, h)\,f\bigr)
+\end{align*}
+を\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y : U(V)(\mathbb{A}) \to \mathbb{C}$ について、関数
+\begin{align*}
+  \Theta^{W,V}_{\beta,\alpha}(f;\, y) &: U(W)(\mathbb{A}) \to \mathbb{C}, \\
+  \Theta^{W,V}_{\beta,\alpha}(f;\, y)(g) &= \int_{[U(V)]}\theta^{W,V}_{\beta,\alpha}(f)(g, h)\,y(h)\,dh
+\end{align*}
 を、$y$ の（$V$ から $W$ への）\textbf{持ち上げ}という。
 \begin{itemize}[leftmargin=*]
 \item $y$ が保型形式のとき、\textbf{保型形式の持ち上げ}という。
-\item $y = 1$ のとき、\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\beta,\alpha}(f) = \Theta^{W,V}_{\beta,\alpha}(f;\, 1)$ と書く。指標を外に出すと
-\[
-  I^{W,V}_{\beta,\alpha}(f)(g) \;=\; \alpha(\det g)^{-1}\int_{[U(V)]}\theta\bigl(\omega(g, h)\,f\bigr)\,\beta(\det h)\,dh
-\]
-で、これは、$U(V)$ の指標 $h \mapsto \beta(\det h)$ を、指標を付けない核で $U(W)$ へ持ち上げて、$U(W)$ の指標 $\alpha(\det g)^{-1}$ を掛けたものである。「指標の持ち上げ」の指標は、この $\beta\circ\det$ のことである。
+\item $y = 1$（定数関数）のとき、\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\beta,\alpha}(f) = \Theta^{W,V}_{\beta,\alpha}(f;\, 1) : U(W)(\mathbb{A}) \to \mathbb{C}$ と書く。
 \end{itemize}
 \end{definition}
+
+\textbf{「指標の持ち上げ」の指標は、どこにあるか。}$y = 1$ とした式には、持ち上げる相手が見えない。相手は、核の中の $\beta$ である。指標を核の外に出すと
+\begin{align*}
+  I^{W,V}_{\beta,\alpha}(f)(g) &= \alpha(\det g)^{-1}\int_{[U(V)]}\theta\bigl(\omega(g, h)\,f\bigr)\,\beta(\det h)\,dh \\
+  &= \alpha(\det g)^{-1}\cdot\Theta^{W,V}_{1,1}\bigl(f;\ \beta\circ\det\bigr)(g)
+\end{align*}
+である。つまり、
 \begin{itemize}[leftmargin=*]
-\item \textbf{二つは、同じ式の、$y$ の取り方の違いである。}核は同じで、$y$ に保型形式を入れるか、$1$ を入れるかだけが違う。$y = 1$ のとき、持ち上げられているのは、核の中に入っている指標 $\beta\circ\det$ である。$\beta\circ\det$ は、$U(V)$ の上の保型形式（一次元の表現を張るもの）なので、指標の持ち上げは、保型形式の持ち上げの特別な場合である。
-\item \textbf{二つの空間の順。}上つきの $W, V$ の順は、$\mathrm{Hom}(W, V)$ の向き（$W$ が源、$V$ が行き先）である。核は二つの群の上の関数なので、どちらの群で積分してもよい。$[U(W)]$ の方で積分すると、$V$ の上の関数（$W$ から $V$ への持ち上げ）になる。Lean では、保型形式の持ち上げ \lean{Space.lift} は一つ目の空間の群で積分し、指標の持ち上げ \lean{thetaIntegral} は二つ目の空間の群で積分する、という形で書いてある。この章の大きい側は組 $(W, V)$、小さい側は組 $(V', W)$ で、共通の空間 $W$ が入る場所が違う（定義~\ref{def:ex-LS}）。
-\item \textbf{下つきの指標の順と、掛かる相手。}下つきの一つ目 $\beta$ は、二つ目の群の元 $h$ に掛かり、二つ目 $\alpha$ は、一つ目の群の元 $g$ に、逆で掛かる（Lean の \lean{pairTheta} の引数の順。Lean の注釈は、二つを「作用をひねる指標」と呼ぶ）。$\beta$ を上つきの $W$ と同じ場所に書くのは、$\beta$ の標準の値が $W$ から決まるからである：標準の値は、$\upsilon$ の、$W$ の負の符号の数のべき（\lean{stdChar}）で、交換の恒等式では $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$ である。「$U(V)$ の元に掛かる指標が、相手の空間 $W$ の次元から決まる」のは、双対対のヴェイユ表現の分裂の、ふつうの形である。以下、この意味で「$W$ に付く指標 $\beta$」「$V$ に付く指標 $\alpha$」と言う。
+\item 持ち上げられているのは、$[U(V)]$ の上の関数 $\beta\circ\det$（$U(V)(\mathbb{A})$ の指標）である。指標を付けない核 $\theta^{W,V}_{1,1}$ で、$U(W)$ へ持ち上げる。
+\item もう一つの指標 $\alpha$ は、持ち上げた後の関数に、$U(W)(\mathbb{A})$ の指標 $\alpha(\det g)^{-1}$ を掛けるだけである。
+\item $\beta\circ\det$ は、$[U(V)]$ の上の保型形式である（一次元の表現を張る。尖点形式ではない）。だから、指標の持ち上げは、保型形式の持ち上げの特別な場合で、「核に指標を入れて $1$ を持ち上げる」と書いても、「指標を付けない核で $\beta\circ\det$ を持ち上げる」と書いても、同じ関数である。Lean は、前の書き方をする。
+\item 持ち上げた結果 $I^{W,V}_{\beta,\alpha}(f)$ は、$U(W)(\mathbb{A})$ の上の関数で、一般には指標ではない。
+\end{itemize}
+
+\textbf{記号についての注。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{二つの空間の順。}上つきの $W, V$ の順は、$\mathrm{Hom}(W, V)$ の向き（$W$ が源、$V$ が行き先）である。核は二つの群の上の関数なので、どちらの群で積分してもよい。$[U(W)]$ の方で積分すると、$U(V)(\mathbb{A})$ の上の関数（$W$ から $V$ への持ち上げ）になる。Lean では、保型形式の持ち上げ \lean{Space.lift} は一つ目の空間の群で積分し、指標の持ち上げ \lean{thetaIntegral} は二つ目の空間の群で積分する、という形で書いてある。この章の大きい側は組 $(W, V)$、小さい側は組 $(V', W)$ で、共通の空間 $W$ が入る場所が違う（定義~\ref{def:ex-LS}）。
+\item \textbf{二つの指標は、掛かる群で区別する。}下つきの一つ目 $\beta$ は、二つ目の群 $U(V)$ の元 $h$ に掛かる。二つ目 $\alpha$ は、一つ目の群 $U(W)$ の元 $g$ に、逆で掛かる（Lean の \lean{pairTheta} の引数の順。Lean の注釈は、二つを「作用をひねる指標」と呼ぶ）。$U(V)$ の元に掛かる $\beta$ の標準の値は、相手の空間 $W$ から決まる：$\upsilon$ の、$W$ の負の符号の数のべき（\lean{stdChar}）で、交換の恒等式では $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$ である。これは、双対対のヴェイユ表現の分裂の、ふつうの形である。
 \item \textbf{$L$ 値が出る所には、どれも指標の持ち上げがある。}
 \begin{center}
 \small
@@ -2667,7 +2681,7 @@ Rallis の内積公式（一般の階数） & 倍にした空間 $V \oplus V^-$�
 主定理（定理~\ref{thm:exchange}）と、それを使う形に直した二つの定理（出口 1、出口 2）を、同じ記号で述べる。三つは、同じ一つの等式である。
 
 $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。
-\begin{definition}[$L$ 値の積、穏やかな指標、法 $\mathfrak{m}$ のデータ、空間の指標]\label{def:ex-terms}
+\begin{definition}[$L$ 値の積、穏やかな指標、元 $x \otimes \Phi$、階数から決まるヘッケ指標]\label{def:ex-terms}
 \leanhead{\lean{Exchange.lValueProd}、\lean{Exchange.IsTameFor}、\lean{modDatum}、\lean{rankTwist}、\lean{AutChar.spaceChar}、\lean{Exchange.ExchangeRange}}{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:53、Lib/ClassField/HeckeCharacter/TameModulus.lean:335、Lib/Weil/DualPair/Defs.lean:246、Lib/Weil/DualPair/Defs.lean:142、Lib/Weil/DualPair/Defs.lean:137、New/Determinant/Exchange/Setup.lean:47}
 \begin{itemize}[leftmargin=*]
 \item \textbf{$L$ 値の積}：$[U(1)]$ の指標 $\nu$、素点の有限集合 $S$、自然数 $e$ について
@@ -2676,7 +2690,7 @@ $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂�
 \]
 （$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。$L_*(0) = 1$。
 \item \textbf{穏やかな指標}：法 $\mathfrak{m}$、整数の組 $\mu = (\mu_\tau)$、剰余環 $O_E/\mathfrak{m}$ の乗法の指標 $\chi$ について、$\nu$ が $(\mathfrak{m}, \chi)$ で穏やかとは、無限素点での重さが $\mu$ で、穏やかな部分が、$\mathfrak{m}$ を割る素点でだけ非自明で、$\chi$ を定めること。
-\item \textbf{法 $\mathfrak{m}$ のデータ} $x \otimes \Phi$：無限素点の成分をフォックのベクトル $x$、$\mathfrak{m}$ を割る素点の成分を、剰余環 $O_E/\mathfrak{m}$ の成分の行列の上の関数 $\Phi$（から決まる関数）、ほかの有限素点の成分を真空としたもの。$\mathrm{Hom}(S, T)$ のデータなら、$\Phi$ は $(\dim T) \times (\dim S)$ 行列の上の関数である。
+\item \textbf{元 $x \otimes \Phi \in \mathcal{S}(\mathrm{Hom}(W, V))$}：フォックのベクトル $x \in \mathcal{F}(W, V)$ と、関数 $\Phi : M_{\dim V \times \dim W}(O_E/\mathfrak{m}) \to \mathbb{C}$ から決まる元で、無限素点の成分が $x$、$\mathfrak{m}$ を割る素点の成分が $\Phi$ から決まる関数、ほかの有限素点の成分が真空のベクトルであるもの（\ref{sec:ex-lifts}。\lean{modDatum}）。
 \item \textbf{階数 $k$ の空間の指標から決まるヘッケ指標}：$[U(1)]$ の指標 $a$ と自然数 $k$ について、$E$ のヘッケ指標 $a_{[k]}(x) = a(x/\bar x)\,\upsilon(x)^{-k}$（$a$ の底変換を、$\upsilon^k$ で割ったもの。\lean{spaceChar}）。
 \end{itemize}
 \end{definition}
@@ -2721,35 +2735,35 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 \]
 を満たし、$W$ の負の符号の数 $q$ が、$V$ と $V'$ の負の符号の数の和に等しい。
 \item \textbf{重さの範囲}：整数の組 $\mu = (\mu_\tau)$ が、すべての無限素点 $\tau$ で $2q + 2 \le \dim W \le 2\mu_\tau + 2q$ を満たす（\lean{ExchangeRange}）。
-\item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。$W$ の指標は $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$V$ の指標 $\alpha$ と $V'$ の指標 $\alpha'$ は、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu \text{ の底変換})^{-1}$ を満たす。
+\item \textbf{指標}：$\nu$ は、重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やかな、$[U(1)]$ の指標。核の指標は三つある（定義~\ref{def:ex-kernel}）。相手の群（$U(V)$、$U(V')$）の元に掛かる指標は、両側で同じ $\beta = \nu^{-1}\upsilon^{\lfloor\dim W/2\rfloor}$。$U(W)$ の元に掛かる指標は、大きい側が $\alpha$、小さい側が $\alpha'$ で、$\alpha_{[\dim V]}\cdot\alpha'_{[\dim V']} = (\nu \text{ の底変換})^{-1}$ を満たす。
 \item \textbf{有限のデータ}：$\Phi$、$\Psi$ は、$\chi$ について対応する関数（定義~\ref{def:ex-matched}。$R = O_E/\mathfrak{m}$、$A = \dim V$、$B = \dim V'$）。$\Phi$ は $(\dim V) \times (\dim W)$ 行列の上、$\Psi$ は $(\dim W) \times (\dim V')$ 行列の上の関数である。
 \end{itemize}
 
 \begin{definition}[大きい側、小さい側の、指標の持ち上げ]\label{def:ex-LS}
 \leanhead{\lean{Exchange.thetaIntegral}、\lean{pairTheta}、\lean{modDatum}}{Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:314、Lib/Weil/DualPair/Defs.lean:171、Lib/Weil/DualPair/Defs.lean:246}
-設定 (E) で、無限素点のフォックのベクトル $x$（組 $(W, V)$ の）、$v$（組 $(V', W)$ の）について、$U(W)$ の上の関数
+設定 (E) で、フォックのベクトル $x \in \mathcal{F}(W, V)$、$v \in \mathcal{F}(V', W)$ について、関数 $\mathcal{L}_x(\Phi),\ \mathcal{S}_v(\Psi) : U(W)(\mathbb{A}) \to \mathbb{C}$ を
 \begin{align*}
   \mathcal{L}_x(\Phi)(g) &= \int_{[U(V)]}\theta^{W, V}_{\beta, \alpha}(x \otimes \Phi)(g, h)\,dh, \\
   \mathcal{S}_v(\Psi)(g) &= \int_{[U(V')]}\theta^{V', W}_{\alpha', \beta}(v \otimes \Psi)(h, g)\,dh
 \end{align*}
-を置く（核は定義~\ref{def:ex-kernel}）。大きい側は、定義~\ref{def:ex-kernel} の記号で $\mathcal{L}_x(\Phi) = I^{W,V}_{\beta,\alpha}(x \otimes \Phi)$ である。小さい側は、組 $(V', W)$ の核を、一つ目の群 $U(V')$ で積分したものである。$\mathcal{L}$ が\textbf{大きい側}（$U(V)$ からの、指標の持ち上げ）、$\mathcal{S}$ が\textbf{小さい側}（$U(V')$ からの、指標の持ち上げ）である。どちらも、$\Phi$、$\Psi$ について線形である。行列 $x_0$ の所だけで $1$ になる関数を $\delta_{x_0}$ と書くと、$\Phi = \sum_{x_0}\Phi(x_0)\,\delta_{x_0}$ なので、$\mathcal{L}_x(\Phi) = \sum_{x_0}\Phi(x_0)\,\mathcal{L}_x(\delta_{x_0})$。
+で定める（核は定義~\ref{def:ex-kernel}）。大きい側は、定義~\ref{def:ex-kernel} の記号で $\mathcal{L}_x(\Phi) = I^{W,V}_{\beta,\alpha}(x \otimes \Phi)$ である。小さい側は、組 $(V', W)$ の核を、一つ目の群 $U(V')$ で積分したものである。$\mathcal{L}$ が\textbf{大きい側}（$U(V)$ からの、指標の持ち上げ）、$\mathcal{S}$ が\textbf{小さい側}（$U(V')$ からの、指標の持ち上げ）である。どちらも、$\Phi$、$\Psi$ について線形である。行列 $x_0$ の所だけで $1$ になる関数を $\delta_{x_0}$ と書くと、$\Phi = \sum_{x_0}\Phi(x_0)\,\delta_{x_0}$ なので、$\mathcal{L}_x(\Phi) = \sum_{x_0}\Phi(x_0)\,\mathcal{L}_x(\delta_{x_0})$。
 \end{definition}
 
 \begin{theorem}[交換の恒等式]\label{thm:exchange}
 \leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1157、New/Determinant/Exchange/TheoremForPartners.lean:1072}
-設定 (E) の空間と重さの範囲を取り、$v$ を、組 $(V', W)$ のシュワルツのベクトルとする。このとき、正の実数 $K$ と、組 $(W, V)$ のシュワルツのベクトル $x$ があって（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）、設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、
-\begin{enumerate}[label=(\alph*)]
-\item \textbf{大きさ}：$c \ne 0$ で、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$。
-\item \textbf{等式}：設定 (E) のすべての $\alpha$、$\alpha'$ と、対応するすべての $\Phi$、$\Psi$ について
-\[
-  \mathcal{L}_x(\Phi) \;=\; c\cdot\mathcal{S}_v(\Psi) .
-\]
-\end{enumerate}
+設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}(V', W)$ を、シュワルツのベクトルとする。このとき、正の実数 $K$ と、シュワルツのベクトル $x \in \mathcal{F}(W, V)$ があって（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）、設定 (E) のすべての指標 $\nu$ について、次が成り立つ。
+
+$U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、小さい側の持ち上げの定数倍で、その比の絶対値の二乗は、$K$ と $L$ 値の積である：$0$ でない複素数 $c$ があって、設定 (E) のすべての $\alpha$、$\alpha'$ と、対応するすべての $\Phi$、$\Psi$ について
+\begin{align*}
+  \mathcal{L}_x(\Phi) &= c\cdot\mathcal{S}_v(\Psi), \\
+  |c|^2 &= K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e) = K\cdot\Bigl(\prod_{w \mid \mathfrak{m}} q_w\Bigr)^{e^2}\prod_{z=1}^{e}\bigl|L^S(z, \nu)\bigr|^2 .
+\end{align*}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
+\item \textbf{なぜ、比に $c$ という名前を付けて述べるか。}$\mathcal{L}_x(\Phi)$ と $\mathcal{S}_v(\Psi)$ は、数ではなく、$U(W)(\mathbb{A})$ の上の関数である。「比」が一つの数として意味を持つこと（二つの関数が比例すること）が、主張の半分である。もう半分が、比の大きさ $|c|^2 = K\,L_*$ である。さらに、$c$ は、$\alpha$、$\alpha'$、$\Phi$、$\Psi$ によらない一つの数である。出口 1 は、$\Phi$、$\Psi$ を動かして和を取った作用素の等式なので、大きさだけでなく、$c$ が共通であること（位相も含めて）を使う。下界の議論で最後に使うのは、大きさ $|c|^2$ だけである。
 \item \textbf{読み方。}大きい側の群 $U(V)$ の指標を $U(W)$ へ持ち上げたものと、小さい側の群 $U(V')$ の指標を $U(W)$ へ持ち上げたものは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。次元の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。$e = 0$ なら $L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
 \item \textbf{結論の定数の大きさに出る数は、$e$ だけである。}次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。
-\item \textbf{指標。}$W$ の指標 $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。$V$ と $V'$ の指標は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
+\item \textbf{指標。}相手の群に掛かる $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。持ち上げられているのは、大きい側では $U(V)$ の指標 $\beta\circ\det$、小さい側では $U(V')$ の指標 $(\beta\circ\det)^{-1}$ である。$U(W)$ の元に掛かる $\alpha$、$\alpha'$ は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
 \item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x$ がシュワルツであることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
 \item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $B$ 列、最後の $A$ 行」に使う）。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
