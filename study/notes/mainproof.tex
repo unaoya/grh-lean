@@ -3934,6 +3934,36 @@ Lean の証明（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を読
 
 \subsection{ゴール}
 
+主張に現れる「ひねり」と「$\iota$」を、先に書く。ひねりの定義は 1 章の定義~\ref{def:twist} と同じもので、ここにもう一度書く。
+
+\begin{definition}[ひねり、$m$ 重のひねり（定義~\ref{def:twist} の再掲）]\label{def:twistagain}
+\leanhead{\lean{TameChar}、\lean{Twist}、\lean{MFoldTwist}、\lean{TameChar.normQ}}{New/Reduction/Data/LevelAndTwists.lean:261、New/Reduction/Data/LevelAndTwists.lean:283、New/Reduction/Data/LevelAndTwists.lean:374、New/Reduction/Data/LevelAndTwists.lean:280}
+$E$ を、データ $D$ の CM 体、$U(1)$ を、$E$ のノルム $1$ の元の群とする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{穏やかな指標}（分岐が有限個の素点に収まる指標。\lean{TameChar}）とは、次の三つの組である。
+  \begin{itemize}[nosep]
+  \item $U(1)(\mathbb{A})$ の指標 $\vartheta$ で、有理点 $U(1)(E)$ の上で自明で、重さが $0$（無限素点で自明）のもの。
+  \item $E$ の有限素点の有限集合 $Q$（\textbf{モジュラス}。法）。
+  \item 各有限素点 $w$ での、剰余体の乗法群の指標 $\psi_w : \mathbb{F}_w^\times \to \mathbb{C}^\times$（\textbf{穏やかな部分}）。$\vartheta$ の、$w$ での単数への制限は、剰余体への還元と $\psi_w$ の合成である。
+  \end{itemize}
+  これに、三つの条件を課す。
+  \begin{itemize}[nosep]
+  \item $w \notin Q$ では $\psi_w = 1$（$Q$ の外では不分岐）。
+  \item $Q$ は、その複素共役 $\bar Q$ と交わらない。
+  \item $Q$ の素点のノルムの積 $N(Q) = \prod_{w \in Q}q_w$（$q_w$ は剰余体の元の数）は、$M\cdot N$ と素である（$M = p_0p_1$ は主レベル、$N$ はレベルの素数）。
+  \end{itemize}
+\item \textbf{ひねり}（\lean{Twist}）とは、穏やかな指標のうち、$Q$ のすべての素点 $w$ で $\psi_w \ne 1$ のものである。このとき、$Q$ は、ちょうど $\vartheta$ が分岐する素点の集合である。
+\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）とは、ひねりのうち、$1 \le n \le m$ と $w \in Q$ のすべてについて $\psi_w^{\,n} \ne 1$ のものである（$m$ は、鎖の持ち上げの本数）。このとき、冪 $\vartheta^n$（$1 \le n \le m$）は、同じモジュラス $Q$ のひねりである。
+\item \textbf{自明なひねり} $1$ は、自明な指標で、$Q = \emptyset$。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item ひねりは、保型形式を変えるのではなく、\textbf{持ち上げに使う指標を変える}。鎖の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う。ひねり $\vartheta$ を入れると、これが $\mu_j\vartheta^j$ になる。$j$ 本目に $j$ 乗が掛かるので、$\vartheta, \vartheta^2, \dots, \vartheta^m$ のどれもが $Q$ で分岐していること（$m$ 重）が要る。
+\item ひねりを入れると、レベルも変わる：$Q$ の素点が、レベルの素点に加わる。
+\item \textbf{$\iota$ とは}：素数 $l$ と、体の同型 $\mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組である（\lean{PrimePadicIso}）。複素数を、$l$ 進の大きさで測るために使う。素数 $l$ ごとに、同型はたくさんある。
+\item \textbf{族}とは、すべての $\iota$ について、$m$ 重のひねり $\vartheta_\iota$ を一つずつ選んだものである。素数ごと（さらに同型ごと）に、別のひねりを使ってよい。ひねりのモジュラス $Q_\iota$ も、$\iota$ ごとに違ってよい。
+\end{itemize}
+
 \begin{definition}[良いひねりの族]\label{def:regular}
 \leanhead{\lean{IsRegularFamily}、\lean{HasSmallRatios}}{New/Determinant/Twist/FitTwists.lean:223, 241}
 各 $\iota$（素数 $l$）に $m$ 重のひねり $\vartheta_\iota$（モジュラス $Q_\iota$）を一つ選んだ族が\textbf{良い}（\lean{IsRegularFamily}）とは、次の三つを満たすこと。
