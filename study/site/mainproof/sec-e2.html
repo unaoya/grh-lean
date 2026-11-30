@@ -30,7 +30,7 @@
 <li><p><span class="math inline">\(r\)</span> は、<span class="math inline">\(Y\)</span> の、ワイル加群の次元の対数と、<span class="math inline">\(L\)</span> 値の対数の和である（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean#L293"><code>trivialLiftLogError</code></a>。式で定義してある）。<span class="math inline">\(r\)</span> が組 <span class="math inline">\(p\)</span> による、というのは、<span class="math inline">\(Y\)</span> を通してである。</p></li>
 <li><p>だから、<span class="math inline">\(c_\sigma\)</span> と <span class="math inline">\(r\)</span> のうち、式になっていないのは、部品 2 の <span class="math inline">\(a\)</span> と <span class="math inline">\(Y\)</span> だけである。部品 2 の主張を、<span class="math inline">\(a\)</span> と <span class="math inline">\(Y\)</span> を式で与える形にできれば、この定理も、「あって」の無い形で述べられる（Lean の書き換えの候補として記録した）。</p></li>
 </ul>
-<h3 id="zztok2224zz-証明の三つの部品"><span class="secno" data-lv="2">8.4.1</span> 証明の三つの部品</h3>
+<h3 id="zztok2225zz-証明の三つの部品"><span class="secno" data-lv="2">8.4.1</span> 証明の三つの部品</h3>
 <p>定理 <a class="ref" href="#thm:e2goal">8.2</a> の証明は、次の三つの定理を合わせる（同じファイル <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean"><span class="src">New/OneLift/HeckeValues/AlgebraicPartSize.lean</span></a>）。<span class="math inline">\(p = (\nu, z)\)</span> を組（<span class="math inline">\(z \ge 2\)</span>）、<span class="math inline">\(n = 2z\)</span>、<span class="math inline">\(J = |\ell| = \sum_\tau\ell_\tau\)</span> を行の長さの和とする。組の持ち上げ <span class="math inline">\(\varphi_\vartheta\)</span> に、微分の尺度だけを掛けたものを <span class="math display">\[A_\vartheta \;=\; \mathrm{jetScale}^{\,J}\cdot\varphi_\vartheta\]</span> と書く。</p>
 <div class="env thm" data-num="8.3" id="thm:e2part1"><p class="env-head"><span class="env-name">定理 8.3</span><span class="env-title">（部品 1：正規化を外す）</span></p>
 
@@ -80,7 +80,7 @@
 <li><p>注釈は全体を「CM 体の臨界的なヘッケ <span class="math inline">\(L\)</span> 値は、<span class="math inline">\(U(1)\)</span> からのテータ持ち上げのノルムの二乗」という既知の型の結果とし、出典に Shimura 1975、方法に T. Yang 1997、Harris–Li–Skinner 2005、Finis 2006 を挙げる。この形式化が文献の主張と正確に一致するかは、確かめていない。</p></li>
 </ul>
 </div>
-<h3 id="zztok2272zz-テータ関数との関係①-との違い"><span class="secno" data-lv="2">8.4.2</span> テータ関数との関係、① との違い</h3>
+<h3 id="zztok2273zz-テータ関数との関係①-との違い"><span class="secno" data-lv="2">8.4.2</span> テータ関数との関係、① との違い</h3>
 <ul>
 <li><p><strong>どのテータ関数か</strong>：ヴェイユ表現の側（<a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の (A)）。階数 <span class="math inline">\(1\)</span> の空間から階数 <span class="math inline">\(n\)</span> の空間への <span class="math inline">\(\mathrm{Hom}\)</span> の上の、ブロックのデータ (A3) のテータ関数。持ち上げの値は、その jet の有限和。</p></li>
 <li><p><strong>(B) の使い方</strong>：部品 2 のガロア共役の計算にだけ使う（関係 1）。② の依存の閉包には、① の第 4 段の jet のガロア共役（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L168"><code>exists_isJetConjugation</code></a>）と CM の主定理が入り、辞書と正規形は入らない（依存を調べて確かめた。HTML の節「② の証明の構造」）。</p></li>
