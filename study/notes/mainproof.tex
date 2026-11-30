@@ -172,7 +172,7 @@
 \item \textbf{$D$ を一つ決めると、体 $E$ も $\Phi$ も一つに決まる。}$E$ が動くのは、$D$ を動かすとき、つまり尺度 $x$ を大きくするときである（$m \approx \sqrt x$ なので、$s \approx 11\log_2 x$。$x$ とともに体が大きくなる）。主不等式の証明の中では、$D$ を一つ固定するので、$E$ は動かない。
 \item \textbf{$D$ は存在する。}十分大きいどの整数 $x$ にも、その $x$ を尺度に持つ許容されるデータがある（\lean{eventually_exists_data}、\src{New/Reduction/Data/Existence.lean}）。$x_1$、$b$、$m$、$r$ は $x$ から具体的に決め、b-place は Behrend 型の集合から、素数 $p_0$、$p_1$、$N$ は算術級数の素数の定理（ジーゲル--ウォルフィッツ）から取る。この文書では扱わない（文書「主不等式からリーマン予想まで」にある）。
 \item \textbf{大きさの順。}$\log b \ll x \ll x_1 \ll b \ll a = xb$、$m \approx \sqrt x$、$r \approx x^5$、$p_i \approx b^{10}$。証明の中の誤差は $f\,a\,(\log b)^k$ の形で、主項は $x^4fa$ 以上である（$x \ge (\log b)^{100}$ なので、主項の方がずっと大きい）。
-\item \textbf{それぞれの成分が何のためにあるか}は、HTML の節「データ $D$ の成分は、何のためにあるか」に、Lean での使われ方を数えてまとめてある。要点だけ書く。$m$、$r$、$k$、$t$ は、テータ持ち上げの鎖の形を決める：$m$ が鎖の中の持ち上げの本数、$r$ が目標の空間の階数、$k$ が源の空間の階数、$t + 1$ が隣り合う空間の階数の差（\ref{sec:data}）。$E$ と $\Phi$ は、すべての対象の土台。a-place は長い行を置く素点で、レベル $N$ は長い行の大きさの超過を打ち消すためにあり、どちらも上界のためのもの。b-place の三つの条件は、使い手がそれぞれ違う：類が $-1$ であることから、rem の式に法 $q_0$ の算術級数の素数の和が出る。疎であることは、jet の評価 ④ と、良いひねりの存在で使う。十分多いことは、主項が大きいことと、主不等式の後で使う。主レベル $M$ は、保型形式のレベル、指標の分岐、jet の尺度を決める。
+\item \textbf{それぞれの成分が何のためにあるか}は、HTML の節「データ $D$ の成分は、何のためにあるか」に、Lean での使われ方を数えてまとめてある。要点だけ書く。$m$、$r$、$k$、$t$ は、テータ持ち上げの鎖の形を決める：$m$ が鎖の中の持ち上げの本数、$r$ が目標の空間の階数、$k$ が源の空間の階数、$t + 1$ が隣り合う空間の階数の差（定義~\ref{def:data}、\ref{sec:spaces}）。$E$ と $\Phi$ は、すべての対象の土台。a-place は長い行を置く素点で、レベル $N$ は長い行の大きさの超過を打ち消すためにあり、どちらも上界のためのもの。b-place の三つの条件は、使い手がそれぞれ違う：類が $-1$ であることから、rem の式に法 $q_0$ の算術級数の素数の和が出る。疎であることは、jet の評価 ④ と、良いひねりの存在で使う。十分多いことは、主項が大きいことと、主不等式の後で使う。主レベル $M$ は、保型形式のレベル、指標の分岐、jet の尺度を決める。
 \end{itemize}
 
 \subsection{主要な量：main と rem}\label{sec:quantities}
@@ -679,7 +679,7 @@ Alpöge の証明の要点の一つは、\textbf{上の鎖の評価の中に、�
 
 \subsubsection{長い行はどこから来るか}
 \begin{itemize}[leftmargin=*]
-\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:weight}）。
+\item 長い行があるのは、上の鎖 $X_0 \to \cdots \to X_m$ だけ。源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る（\ref{sec:youngc}）。
 \item 格子の側（$Y_m$ の上の保型形式）には、長い行が無い。制限で消える（上の (1)）。
 \item 下界のファイル（\src{New/Determinant}、\src{New/OneLift}、\src{New/Congruences}）には、a-place も rem も一度も出てこない（検索で確かめた）。
 \end{itemize}
@@ -757,7 +757,7 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 二本の鎖の出発点にある保型形式に、名前を付ける。
 \begin{itemize}[leftmargin=*]
 \item \textbf{目標の保型形式}：定値でない鎖の出発点の空間 $Y_0$ の上の保型形式のうち、選んだ素点 $p_0$、$p_1$ で主レベルを持ち、決まった冪等元の像に入るもの（Lean の \lean{targetForms}。$Y_0$ の上の \lean{goodForms}。\src{New/UpperBound/Objects/Rows.lean:361}）。その全体は有限次元の複素線形空間。主不等式は、この空間についての主張から出る：この空間を格子と見て、上界と下界を比べる（\ref{ch:goal} 章）。「目標」は、証明が調べたい対象、という意味。
-\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(c, e_0)$（\ref{sec:weight}）の保型形式で、段 $0$ のレベルで不変なもの（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:796}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。
+\item \textbf{源の保型形式}：定値の鎖の出発点の空間 $X_0$ の上の、重さ $(c, e_0)$（\ref{sec:youngc}）の保型形式で、段 $0$ のレベルで不変なもの（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:796}）。上界で、鎖 $X_0 \to \cdots \to X_m$ に入れる入力。一般に、$X_j$ の上の、重さ $(c, e_j)$ の保型形式を \lean{FormX} と書く。
 \end{itemize}
 どちらも、鎖に入れる側（入力）の保型形式である。目標の保型形式は鎖 $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は鎖 $X_0 \to \cdots \to X_m$ の入力。鎖の出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の鎖の関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、持ち上げの鎖で定値の群に移してから測るのは、このためである（\ref{ch:goal} 章）。
 \end{definition}
@@ -783,7 +783,7 @@ $E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
 \item \textbf{自明なひねり} $1$ は、自明な指標で、$Q = \emptyset$。
 \end{enumerate}
 \end{definition}
-ひねりは、保型形式そのものを変えるのではなく、\textbf{持ち上げに使う指標を変える}。鎖の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う（\ref{sec:data}）。ひねり $\vartheta$ の鎖 $\Theta_\vartheta$ は、これを $\mu_j\vartheta^j$ に取り替えたものである（\lean{chainChar}）。$j$ 本目に $j$ 乗が掛かるので、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも $Q$ で分岐していること、つまり $m$ 重であることを求める。目標の格子（定義~\ref{def:target}）のひねりの集合 $T$ は、$m$ 重のひねりの全体で、$\vartheta$ が素数 $l$ で許されるとは、$N(Q)$ が $l$ と素なことである。以下 $\vartheta_\iota^{\,j}$ は、$\iota$ のために選んだ一つのひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
+ひねりは、保型形式そのものを変えるのではなく、\textbf{持ち上げに使う指標を変える}。鎖の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う（重さは \ref{sec:younggap}）。ひねり $\vartheta$ の鎖 $\Theta_\vartheta$ は、これを $\mu_j\vartheta^j$ に取り替えたものである（\lean{chainChar}）。$j$ 本目に $j$ 乗が掛かるので、$\vartheta, \vartheta^2, \dots, \vartheta^m$ がどれも $Q$ で分岐していること、つまり $m$ 重であることを求める。目標の格子（定義~\ref{def:target}）のひねりの集合 $T$ は、$m$ 重のひねりの全体で、$\vartheta$ が素数 $l$ で許されるとは、$N(Q)$ が $l$ と素なことである。以下 $\vartheta_\iota^{\,j}$ は、$\iota$ のために選んだ一つのひねり $\vartheta_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
 
 \begin{remark}[ひねりは何で、どこで使われるか]\label{rem:twistuse}
 \leavevmode
@@ -828,7 +828,7 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
   \begin{itemize}[nosep]
   \item $m < z \le r$。
   \item 分岐の部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
-  \item すべての $\tau$ で $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（$w_j$ は $j$ 本目の持ち上げの指標の重さ。\ref{sec:weight}）。
+  \item すべての $\tau$ で $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（$w_j$ は $j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
   \end{itemize}
   主な組は分岐した組である（\lean{IsMainPair.isRamified}）。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。
 \end{enumerate}
@@ -2420,7 +2420,7 @@ Alpöge の証明の中心の道具であるテータ持ち上げを、Lean の�
 \end{itemize}
 どの持ち上げも、この章で述べる同じ種類の核から作る。定義は Lib の \src{Lib/Weil/CompactLift/ThetaKernelDefs.lean} と \src{Lib/Adelic/Unitary/Defs.lean}、上界で使う具体的な核は New の \src{New/UpperBound/Objects/Columns.lean} にある。
 
-この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。後半（\ref{sec:thisproof}）は、Alpöge の証明のパラメータ $P$ とデータ $D$ に依存するもの：体と数の取り方、空間、重さ、核に入れるデータ、シーソー恒等式、三種類の持ち上げ。
+この章は二つの部分からなる。前半（\ref{sec:general}）は一般論で、CM 体 $E$、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。後半（\ref{sec:thisproof}）は、Alpöge の証明のパラメータ $P$ とデータ $D$ に依存するもの：核に入れるデータ、シーソー恒等式、三種類の持ち上げ。体とデータ、ひねり、鎖の空間、組と $L$ 値は \ref{ch:goal} 章に、重さとヤング図形は \ref{ch:young} 章にある。
 
 \subsection{一般論}\label{sec:general}
 
@@ -2767,25 +2767,7 @@ $X$ が定値で、$\varphi$ を $U(X)$ の上の代数的保型形式、$t$ を
 
 \subsection{Alpöge の証明で使う持ち上げ}\label{sec:thisproof}
 
-証明で使う空間、重さ、持ち上げの種類と、その間の関係を述べる。
-
-\subsubsection{体、データ、ひねり}\label{sec:data}
-
-前半では $E$ は一般の CM 体だった。Alpöge の証明では、$E$ と、空間の階数などの数を、次のように取る。
-
-パラメータ $P = (q_0, d)$、体 $K$、$E = K(\zeta_{q_1})$、無限素点の集合 $\Phi$、許容されるデータ $D$ は、\ref{sec:setting} で定義した（定義~\ref{def:params}、\ref{def:data}）。
-
-持ち上げの本数 $m$、目標の階数 $r$、源の階数 $k = r + 1 - m$、$t = 5r$、鎖の $j$ 番目の空間の階数 $n_j = k + j(t+1)$ は、定義~\ref{def:data} のものである。
-
-ひねり（持ち上げの指標に掛ける、重さ $0$ の指標 $\vartheta$）の定義と、ひねりがどこで使われるかは、\ref{sec:twists} に置いた（定義~\ref{def:twist}、注意~\ref{rem:twistuse}）。
-
-\subsubsection{空間 $X_j$ と $Y_j$}
-
-鎖の空間 $X_j$、$Y_j$ と、目標の保型形式・源の保型形式の定義は、\ref{sec:spaces} に置いた。
-
-\subsubsection{Alpöge の証明で使う重さ：ヤング図形と、長い行}\label{sec:weight}
-
-上界の鎖で使うヤング図形 $c$ の定義、形の理由、長い行と短い行は、\ref{ch:young} 章（定義~\ref{def:columncount}、図~\ref{fig:young}、\ref{sec:youngc}、\ref{sec:youngprops}）で述べた。データ（a-place、b-place、重さ $w$、間隔 $\Delta$）は定義~\ref{def:data} と \ref{sec:younggap} にある。上界で使うのは、$X_j$ の上の、重さ $(c, e_j)$ の保型形式（\lean{FormX}）。源の保型形式（\lean{SourceForm}）は、$X_0$ の上の重さ $(c, e_0)$ の保型形式のうち、決まったレベルで不変なもの。
+核に入れるデータ、持ち上げの種類と、その間の関係を述べる。前半では $E$ は一般の CM 体だった。ここからは、$E$、階数、重さは、Alpöge の証明のもの（定義~\ref{def:data}、\ref{sec:spaces}、\ref{sec:youngc}）である。
 
 \subsubsection{核に入れるデータと、尺度}\label{sec:intdata}
 
@@ -2970,7 +2952,7 @@ jet が出てくる所は、上界と下界で違う。
 \item \textbf{下界}：鎖 (1) も一本ずつの持ち上げ (3a) も積分で、直接には jet にならない。体積を Rallis の内積公式で $L$ 値に直し、その $L$ 値を、小さな定値の持ち上げ (3b) の jet で計算する。
 \end{itemize}
 
-長い行があるのは、上の鎖だけである。上の鎖 (2) の重さはヤング図形 $c$（定義~\ref{def:columncount}）で、a-place に長さ $a$ の長い行がある（\ref{sec:weight}）。長い行は、源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。これに対して、(3b) の重さは短い行一本だけである。つまり、
+長い行があるのは、上の鎖だけである。上の鎖 (2) の重さはヤング図形 $c$（定義~\ref{def:columncount}）で、a-place に長さ $a$ の長い行がある（\ref{sec:youngc}）。長い行は、源の保型形式が a-place で $\mathrm{Sym}^a$ に値を取ることから来る。これに対して、(3b) の重さは短い行一本だけである。つまり、
 \begin{itemize}[leftmargin=*,nosep]
 \item 上界の道には、短い行の jet と長い行の jet の両方が現れる。
 \item 下界の道には、短い行の jet しか現れない。
@@ -3002,10 +2984,6 @@ jet が出てくる所は、上界と下界で違う。
 
 % ---------------------------------------------------------------------------
 \end{remark}
-\subsubsection{組と、$L$ 値}
-
-組 $(\nu, z)$（空の行を持つ組、分岐した組、主な組）と $L$ 値の定義は、\ref{sec:pairs} に置いた（定義~\ref{def:pair}、定義~\ref{def:Lvalue}）。
-
 \section{jet の評価}\label{ch:jets}
 % 抜き出す元：archive/estimate1（① の主張と四つの段、F と jet の意味、平行移動、σ = 1 の評価）、archive/estimate3（③、辞書、勘定）、archive/normalform（正規形）、HTML の節「② の証明の構造」「④ の証明の構造」
 
@@ -4345,7 +4323,7 @@ $\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数な�
 定理~\ref{ub:thm:only} の道具 1--3 は、三つとも\textbf{この特定のヤング図形の列の数}についての不等式（2 にはさらに、どの素点が a-place か、相手 $-p^e\tau$ がまた a-place かという、$(\mathbb{Z}/q_1)^\times$ の中の類の組み合わせが入る）。ヤング図形の列の本数（高さ $k$ の列や間隔 $\Delta$ の列）がなぜその値なのか（持ち上げの重さ \lean{liftWeight} との関係）は、まだ読んでいない。
 \end{remark}
 
-ヤング図形 $c$ の行は、a-place の長い行（長さ $a$）と、各素点の短い行（長さ $w(\tau)$。勘定の上で $k$ 本分）である（\ref{sec:weight}）。一本の核について、
+ヤング図形 $c$ の行は、a-place の長い行（長さ $a$）と、各素点の短い行（長さ $w(\tau)$。勘定の上で $k$ 本分）である（\ref{sec:youngc}）。一本の核について、
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
@@ -4767,7 +4745,7 @@ $\Lambda_j$ の比は、$k/2$ 個の主な組の $L$ 値の比の二乗と、分
 \subsubsection{主な組の $L$ 値の比：四つの因子}\label{sec:mainpair}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{組 $p = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組は重さ $c(\tau)$ を持ち、行の長さ $\ell_\tau = c(\tau) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:weight}）だけが現れる。長い行（長さ $a$）は現れない。
+\item \textbf{組 $p = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組は重さ $c(\tau)$ を持ち、行の長さ $\ell_\tau = c(\tau) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。長い行（長さ $a$）は現れない。
 \item \textbf{階数 $1$ の持ち上げ $\varphi_\vartheta$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\vartheta$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\vartheta$ ごとに一つある。$\varphi_1$ はひねらないもの（$\vartheta = 1$）、$\varphi = \varphi_\vartheta$ はひねったものである。両側が定値なので、$\varphi_\vartheta$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
 \item \textbf{$L$ 値の比} $\mathrm{ratio}_p(\vartheta) = |L(z, (\nu\vartheta)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
 \end{itemize}
