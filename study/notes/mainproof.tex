@@ -4345,6 +4345,13 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねり
   \item $b_\sigma = z_\sigma\cdot(\text{整な単数})$ と分ける（\lean{exists_eq_unitary_mul_unit}。$z_\sigma$ は、ノルム $1$ の有限アデール。分け方は、$\bar x x = \bar b_\sigma b_\sigma$ となる単数 $x$ を一つ選ぶと、式で決まる）。\textbf{もう一つ、ここで選んでいる}。
   \item $u_\sigma = z_\sigma^{-1}$、$l_\sigma$ は、$\omega(z_\sigma)^{-1}\circ\Lambda_\sigma$ が真空を移す先の、真空の係数（定義 \lean{schrodingerVacuumCoeff}）。$l_\sigma \ne 0$ は、$\Lambda_\sigma$ が単射であることから。
   \end{enumerate}
+  \textbf{「選ぶ」の中身}（\src{Lib/CM/ChowlaSelberg.lean}、\src{Lib/CM/ConjugateCurve.lean}、\src{Lib/Adelic/Witt/WittTheorem.lean} の主張と証明の骨組みを読んだ）。どれも、外から渡すパラメータではなく、「存在が証明されているものを、一つ取る」である。ただし、性質が三通りある。
+  \begin{itemize}[nosep]
+  \item \emph{共役な曲線の格子 $\Lambda^\sigma$}：不変量が $\sigma(g_2)$、$\sigma(g_3)$ である格子。Lean では、すでに、存在から取った定義である（\lean{CMLattice.galConjugate}）。
+  \item \emph{$(\mathfrak{c}_\sigma, \gamma_\sigma)$：格子の書き方の選び方。}$\Lambda^\sigma$ は $\mathcal{O}_K$ の作用で閉じた格子なので、$\Lambda^\sigma = \Omega_\sigma\cdot\mathfrak{c}^2/N(\mathfrak{c})$ と書ける（\lean{exists_squareIdealGenerator}）。この書き方は一通りではない（$\mathfrak{c}$ はイデアル類の代表の選び方、$\Omega_\sigma$ はそれに応じて、絶対値 $1$ の数だけ動く）。$|\Omega_\sigma|$ は、格子の面積で決まるので、選び方によらない。基底を選ぶのと同じ種類の選び方である。
+  \item \emph{$\beta_\sigma$：決まっているが、式が証明されていないもの。}$\sigma$ は、曲線の等分点（$x\,\Omega_0$、$x \in K$ の平行移動）を、共役な曲線の等分点（$x'\,\Omega_\sigma$、$x'$ は $\beta_\sigma x$ に近い）に移す。$\beta_\sigma$ は、この働きを表す $K$ の有限アデールである。文献（CM の主定理。Lean の注釈は Shimura 1971, Theorem 5.4 を引く）では、$\beta_\sigma$ は、類体論の相互写像で $\sigma$ に対応するイデールから、式で与えられる。Lean は、「相互法則を除いた形」で、存在だけを証明している（注釈に「without the reciprocity law」とある）。
+  \item \emph{単数 $x$：ノルムの逆像の選び方。}$b_\sigma\bar b_\sigma$ は、すべての素点で単数で、共役で不変なので、整な単数 $x$ のノルム $\bar x x$ である（不分岐な拡大では、単数はノルム。\lean{exists_unit_star_mul_self_eq}）。$x$ は、ノルム $1$ の整な単数の分だけ、一通りでない。
+  \end{itemize}
   だから、(i) と (iv) の二か所の選び方に名前を付ければ、$t_\sigma$、$l_\sigma$、$u_\sigma$ は定義になり、この定理は「あって」の無い形で述べられる。$t_\sigma$ と $b_\sigma$ は、空間によらない。$l_\sigma$、$u_\sigma$ は、$n$ と素点の集合 $S$ による。
 \item \textbf{文献}（Lean の注釈による）：Shimura（1975）ほか（定理~\ref{thm:pairrallis} の文献と同じ注釈が、「持ち上げのガロア共役は、共役な指標に属する」と書く）。jet のガロア共役は、付録~\ref{app:e1} の第 4 段。
 \end{itemize}
