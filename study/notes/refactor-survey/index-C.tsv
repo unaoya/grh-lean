@@ -1,0 +1,370 @@
+report	id	topic	types	place	decls	summary	certainty
+determinant-onelift	1	T09	F2,F5	Determinant/Chain/NormOfChain.lean:375; Determinant/Twist/LongForms.lean:165	exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant, exists_div_chainDeterminant_one_eq, exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq, exists_chainDeterminant_one_div_eq	鎖の行列式の分解が名無しの指数 e を持つほぼ同じ主張で 4 本ある	確
+determinant-onelift	2	T09	F2,F7	Determinant/Chain/Moduli.lean:128; :180	HasAbsUpToNormPower, normDivLogExponent, normDivExponent, normDivExponent_spec	HasAbsUpToNormPower が定数 C と指数 k を ∃ に隠し、指数を後から対数で復元している	確
+determinant-onelift	3	T10	F2,F5	Determinant/Norms/AdjointThetaLift.lean:930; Determinant/Chain/NormOfChain.lean:126	exists_hasSum_rallisTerm_inner_singleLift, exists_adjoint_singleLift_comp_eq, singleLiftGramFactor_spec, exists_normDet_goodLift_sq_eq	一本の持ち上げのグラム形式が 4 つの形で述べられ、定数はどれも ∃	確
+determinant-onelift	4	T10	F6	Determinant/Chain/NormOfChain.lean:239; Determinant/Norms/AdjointThetaLift.lean:629	DescentPair.twistFactor, descentPair	Q・r・t だけで決まる c_Q が「j=1 の組の twistFactor」として書かれている	混
+determinant-onelift	5	T09	F3	Determinant/AuxiliaryForms/PathData.lean:80; :152	triangleTwist, triangleExponent, gridSpace, GridForm	旗 z : Bool が二つの格子 Y・Ỹ を選び、その意味が何か所にも散らばる	確
+determinant-onelift	6	T09	F3	Determinant/AuxiliaryForms/PathData.lean:174; :162	gridChar, gridKernel	さらに二つの Bool 旗（辺の種類、形式か共役か）があり !z で変換されている	確
+determinant-onelift	7	T11	F3	OneLift/ComparisonOperator/ThreeExchanges.lean:146; :185	exchangePair, heckeValueProd, signPoint	三回の交換を Option ℤˣ で番号づけ、点やひねりを getD・if で取り出している	確
+determinant-onelift	8	T12	F1	OneLift/HeckeValues/TwistedValueHeights.lean:1148; OneLift/LiftVolumeHeight.lean:755	heightLe_inv_heckeValueProd_div, heightLe_inv_ratio, heightLe_liftDeterminant_ratio	ヘッケ値の高さの評価に 10*m*x₁ と 6*denominatorBudget が直に出て出所が読めない	確
+determinant-onelift	9	T10	F1,F4	OneLift/LiftVolumeHeight.lean:182; OneLift/ComparisonOperator/GluingMaps.lean:334	IsComparisonOperator	比較の作用素の定義に exp(3·f m b logB²) という具体的な大きさが欄として入る	確
+determinant-onelift	10a	T09	F1	Determinant/AuxiliaryForms/SpanningForms.lean:308; Determinant/Twist/LongForms.lean:47	IsAuxiliaryForm	補助の形式の側で x^99・x^200・x^201・x^202 と指数が直書きで一つずつ上がる	混
+determinant-onelift	10b	T11	F1	OneLift/HeckeValues/AlgebraicPartSize.lean:128; OneLift/HeckeValues/TwistedValueHeights.lean:750		L 値の側で x^33・x^34・x^42 などの指数が直書きされる	確
+determinant-onelift	11	T11	F5,F2	Determinant/Chain/Moduli.lean:61; Determinant/Twist/FitTwists.lean:83	lRatioProd, CriticalPair.ratio, lValueProd_mul_inv_eq, L_mul_inv	L 値の比の積が二つの名前であり、同じ分解の補題が 3 本、同一主張の補題が 2 本ある	確
+determinant-onelift	12	T11	F5	Determinant/Chain/Moduli.lean:337; Determinant/AuxiliaryForms/Turns.lean:621	quotientRatio, turnRatio, IsRamifiedRatio	quotientRatio・turnRatio・IsRamifiedRatio が同じ形なのに別々に定義されている	確
+determinant-onelift	13	T11	F5	OneLift/HeckeValues/TwistedRatio.lean:76; OneLift/HeckeValues/AlgebraicPartSize.lean:304	trivialLiftNormFactor, trivialLiftVolumeFactor, inner_trivialLift_self_eq_L	U(1)→U(2z) の持ち上げのノルムの定数が 3 回書かれている	確
+determinant-onelift	14a	T13	F5,F2	Determinant/Twist/FitTwists.lean:169; OneLift/TestedForms.lean:440	ClearsProjection, Selmer.DenominatorLe	「射影の分母を払う」が ClearsProjection と DenominatorLe の二つの定義である	確
+determinant-onelift	14b	T10	F5	OneLift/TestedForms.lean:419; OneLift/LiftVolumeHeight.lean	IsTestForm, normalizedDescent	偽の持ち上げの Z が normalizedDescent.ker と goodLift.rangeᗮ の二通りで書かれる	推
+determinant-onelift	15	T09	F5,F2	Determinant/Chain/ChainNorms.lean:428; :478	exists_inner_triangleTransposedLift_eq, exists_inner_triangleReversedLift_eq	随伴の補題が左右を入れ替えただけで 2 本あり、定数はどちらも名無しの ∃	確
+determinant-onelift	16	T18	F7	Determinant/Chain/Moduli.lean:438; OneLift/HeckeValues/TwistedValueHeights.lean:1101	isTameFor_mul_and_lValueProd_eq, heckeValueRatioFactors_spec, HasEmptyRow	性質を連言で束ねた主張と let…; A ∧ B ∧ … の形の _spec が多い	混
+determinant-onelift	17	T11	F4	Determinant/Twist/FitTwists.lean:105; :129	RankOneIndex, IsMainPair, HasLiftRank	主な組 IsMainPair が、試験形式を作る 4 つの塊の添字型 RankOneIndex を欄に含む	確
+determinant-onelift	18a	T18	F8	OneLift/HeckeValues/TwistedRatio.lean:402; Determinant/Norms/AdjointThetaLift.lean:260	lowerPoint, quotientRatio, singleLift, liftDeterminant	全域化のため範囲外の添字を切り捨て・0 でつぶして型を合わせている	混
+determinant-onelift	18b	T09	F7	Determinant/Chain/NormOfChain.lean:364; Determinant/Chain/ChainNorms.lean:581	chainDeterminantFactor, triangleAdjointSquareFactor, weightedChainStepFactor, chainGramIndexConstant	任意の関数を受け取って掛け合わせる、証明から切り出した因子の定義がある	推
+determinant-onelift	19	T18	F6	OneLift/HeckeValues/CharacterLiftNorm.lean:72; Determinant/AuxiliaryForms/FirstPath.lean:352	HasEmptyRow, FlatIndex, flatRestriction, flatChainMap	「flat」「♭」が空の行の組・W♭・res♭・Θ♭ の 4 つの別のものに使われている	確
+determinant-onelift	20	T11	F6,F5	Reduction/Data/LevelAndTwists.lean:365; Determinant/Chain/NormOfChain.lean:77	TameChar.pow, MFoldTwist.powTwist, liftDeterminant	ひねりの冪と自明なひねりが何通りもあり、liftDeterminant ϑ j は実は ϑ^j での値	確
+determinant-onelift	21	T11	F6,F5	OneLift/HeckeValues/CharacterLiftNorm.lean:104; OneLift/HeckeValues/CharacterLift.lean	LValueData.trivialLift, CriticalPair.trivialLift	trivialLift の trivial は定数関数 1 の意味で自明なひねりでなく、同名が 2 つある	混
+determinant-onelift	22	T11	F7,F2,F6	OneLift/ComparisonOperator/GluingMaps.lean:294; :308	exists_mul_firstFactorPairing_eq, twistFactor, heckeValueProd_div_eq	貼り合わせの twistFactor c′_ϑ が choose で取られ、ヘッケ値との関係の定数 C が名無し	確
+determinant-onelift	23	T11	F2	Determinant/Exchange/TheoremForPartners.lean:1107; Determinant/Exchange/LargeTriple.lean:450	exchange_identity, RowColExchangeIdentity, SquareCommutes	交換の恒等式の定数の符号と零が主張の中で宙に浮き、非零の節が重複している	混
+determinant-onelift	24	T09	F5,F3	Determinant/AuxiliaryForms/PathData.lean:780; Determinant/AuxiliaryForms/LastPath.lean:699	PeriodTriple, lastPathPeriod	同じ二つの形式の組が積と ∀ z : Bool の二通りで書かれ、詰め替えが要る	混
+determinant-onelift	25	T09	F4,F2	Determinant/Chain/TriangleNorms.lean:181; :168	HasSquareModuli, IsTriangle	HasSquareModuli が一般的な乗法性を欄に持ち、β が IsTriangle と別に ∃ で取られる	確
+determinant-onelift	11-1	T09	F6	Determinant/AuxiliaryForms/PathData.lean:148	gridSpace	gridSpace の添字の向きが z で入れ替わり、ずらし o が三角形の行 i を兼ねる	不明
+determinant-onelift	11-2	T09	F4,F2	Determinant/AuxiliaryForms/Turns.lean:817; Determinant/AuxiliaryForms/PathData.lean:794	TransfersPeriods, IsProportional	TransfersPeriods が二方向の主張を一つに入れ、IsProportional の β が名無し	不明
+determinant-onelift	11-3	T09	F1	Determinant/AuxiliaryForms/GridFirstColumns.lean:724	IsPathDatum, edgeMatrixCountBound	IsPathDatum の個数 N に edgeMatrixCountBound ϑ^(2m) が直に入る	不明
+determinant-onelift	11-4	T09	F5	Determinant/Chain/NormOfChain.lean:99; Determinant/AuxiliaryForms/SpanningForms.lean:824	Θ, lowerChainAtLevel, lowerChain, lowerChainUpTo	鎖 ι_ϑ の制限 Θ が 5 つの形で現れ、一つの主張の中でも使い分けられる	不明
+determinant-onelift	11-5	T18	F7,F9	Determinant/Chain/ChainNorms.lean:795; OneLift/HeckeValues/TwistedRatio.lean:186	…Factor, …Constant, …_spec	「Rewritten from …」で切り出された定義の docstring が元の補題名を指すだけ	不明
+2-determinant-exchange	1	T11	F2,F5	Exchange/TheoremForPartners.lean:1107; Exchange/OneSquare.lean:768	exists_rowColExchangeIdentity_sum, exchange_of_matches, exchange_theorem, exchange_identity	交換の定数がほぼ同じ形で 10 か所に別々に ∃ され、大きさの書き方が 5 通りある	確
+2-determinant-exchange	2	T11	F2,F7	Exchange/LargeTriple.lean:1171; :1108	rowColExchangeIdentity_of_periods, exists_thetaLarge_eq_smul_of_isPeriodIdentity	頂上の恒等式で L 値を掛けて割って入れ、定数の実体 ‖c‖=K‖I₀‖ が主張から消える	確
+2-determinant-exchange	3	T11	F4,F2	Exchange/LargeTriple.lean:450	RowColExchangeIdentity	RowColExchangeIdentity がシュワルツ性・名無しの定数・符号の無い C・任意の ℓ を束ねる	確
+2-determinant-exchange	4	T11	F2	Exchange/TheoremForPartners.lean:1107; :1031	exchange_identity, exchange_theorem	0<C を場合分けで作り、C*lValueProd≠0 が結論に重ねて入っている	確
+2-determinant-exchange	5	T11	F2	Exchange/OneSquare.lean:785; Exchange/ExplicitMatching.lean:774	standardMatchedPolynomial_classSum, exists_eq_mul_of_forall_polyVector	零かもしれない定数 κ・c′ が出どころの見えないまま主張に出る	混
+2-determinant-exchange	6	T11	F6,F1	Exchange/TheoremForPartners.lean:1031; Exchange/RemovingPlanes.lean:574	exchange_theorem	「階数の差の半分」が e・t・d・z・添字式の 5 通りで書かれ、文字も他の意味と重なる	確
+2-determinant-exchange	7	T11	F1,F5	Exchange/TheoremForPartners.lean:1032; Exchange/OneSquare.lean:718	exchange_identity, IsSquare	負の符号の数と重みの同じ条件が 3 通りの数式で書かれる	確
+2-determinant-exchange	8	T11	F1,F3,F7	Exchange/RemovingPlanes.lean:571; :517	RowColExchangeIdentity.cone, .dualCone, removePlaneVector, of_planeConstantTerm_eq	錐の指数 z+1 が名無しで、Poisson の側を Bool と match で cone/dualCone に分けている	確
+2-determinant-exchange	9	T11	F5	Exchange/LargeTriple.lean:198; :297	thetaTerm_localDatum_of_eq_stdDatum, thetaTerm_eq_and_centreCoeff_eq_zero, thetaTerm_stdRowDatum_eq, thetaTerm_stdColDatum_eq	テータ核の項の公式が 4 回書かれ、前の因子と if…vacuumFactor に名前がない	確
+2-determinant-exchange	10	T11	F4	Exchange/OneSquare.lean:711	IsSquare	IsSquare が欄 13・引数 21 で全部が条件、指標 8 個のうち自由なのは実質 2 族	確
+2-determinant-exchange	11	T11	F4,F7	Exchange/RealVectors.lean:283; :264	IsWittBump, wittSpanCoefficient	IsWittBump が選ぶもの・結論の式・他から決まる欄を持ち、名前は bump だけを指す	混
+2-determinant-exchange	12	T11	F4,F7	Exchange/LargeTriple.lean:778	IsPeriodIdentity	IsPeriodIdentity が証明の途中の式をそのまま述語にし、周期 0 の道具も兼ねる	確
+2-determinant-exchange	13a	T11	F7	Exchange/RealVectors.lean:72; Exchange/ExplicitMatching.lean:371	…_spec	let x := 定義; A ∧ B ∧ C の形の _spec が 21 本ある	確
+2-determinant-exchange	13b	T11	F9	Exchange/StableSpacesStandardData.lean:57; Exchange/ExplicitMatching.lean:444	IntegralFrame.orderedBasisMatrix, standardMatchedPolynomial, lineRotationMatrix, modKernelIntegralForm	定義の docstring が中身でなく元の存在定理の文のままになっている	確
+2-determinant-exchange	14a	T11	F7	Exchange/ExplicitMatching.lean:592	modKernelIntegralForm	modKernelIntegralForm が可積分性のためだけに h_matched を引数に取る	確
+2-determinant-exchange	14b	T11	F7,F5	Exchange/RealVectors.lean:621; :649	unitaryFrameFirst, unitaryFrameComplement	定義が 5 行の存在の仮定 hframe を引数に取り、同じ仮定が 4 回くり返される	確
+2-determinant-exchange	14c	T11	F7	Exchange/MatchingPartners.lean:204; :210	commonCosetRep, commonCosetSum	commonCosetRep・commonCosetSum が choose で作られている	確
+2-determinant-exchange	15	T11	F7,F9	Exchange/MatchingPartners.lean:140; :263	exists_linearMap_eq_sum, commonCosetSum, localSection, sameSectionPairs	剰余類の和が choose で全関数に延ばした汎関数で、sameSectionPairs の意味が読めない	確
+2-determinant-exchange	16a	T11	F3	Exchange/OneSquare.lean:996	one_square_identity_of_isEdgeFamily, IsEdgeFamily	d : Bool と Bool → … の族が「型かその共役か」を選ぶ	確
+2-determinant-exchange	16b	T11	F3	Exchange/LargeTriple.lean:1023; :1113	SlicesVanishOutside	二つの別の使い道が一つの仮定の ∨ になっている	確
+2-determinant-exchange	16c	T11	F3	Exchange/StableSpacesStandardData.lean:534	IsSelfDualTestPair	IsSelfDualTestPair が自己双対格子と表現されない添字の二種類を ∨ で持つ	確
+2-determinant-exchange	16d	T11	F3	Exchange/LargeTriple.lean:865; Exchange/ExplicitMatching.lean:247	frameTorus	if で値や指数を切り替えている	確
+2-determinant-exchange	17a	T11	F6	Exchange/LargeTriple.lean; Exchange/OneSquare.lean		三つの空間（共通・大きい側・小さい側）の名前がファイルごとに 6 通りある	確
+2-determinant-exchange	17b	T11	F6	Exchange/RealVectors.lean:284; Exchange/RemovingPlanes.lean:522		X・A・σ・γ・κ・ν・j・C・M が別々の対象を指す	確
+2-determinant-exchange	18	T11	F6	Exchange/MatchingPartners.lean:55; :61	AreMatched, sameSectionPairs, stdColDatum, modDatum	matched・partner・same-section pair、datum が何種類もの意味で使われる	確
+2-determinant-exchange	19	T11	F6	Exchange/EquivariantDifference.lean:51; Lib/Weil/DualPair/ThetaIntegrals.lean:400	thetaSmall, thetaLarge	thetaLarge/thetaSmall の大小は階数でなく指標と読む場所の違い	確
+2-determinant-exchange	20	T11	F6,F2	Exchange/LargeTriple.lean:436; Exchange/TheoremForPartners.lean:838	equalRankThetaRatio, exists_equalRankThetaRatio_eq_const	equalRankThetaRatio は正規化した二乗で、定数が三つの符号の約束で出る	確
+2-determinant-exchange	21	T11	F8	Exchange/RemovingPlanes.lean:138; Exchange/TheoremForPartners.lean:166	adjointDatumPhase, frameTorus	絶対値 1 の数が Circle・‖·‖=1・η conj η=1 など 4 通りに書かれる	確
+2-determinant-exchange	22	T11	F8,F2	Exchange/OneSquare.lean:167; :153	fockMoment, integrableKernelBound	フォック・ベクトルのモーメントが ENNReal で ≠⊤ と toReal がくり返され、定数は毎回 ∃	確
+2-determinant-exchange	23	T11	F8	Exchange/RealVectors.lean:692; Exchange/TheoremForPartners.lean:569	SplitTameChar, exchangeSection	重み μ が ℤ と ℕ を行き来する	確
+2-determinant-exchange	24a	T11	F8	Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:56; Exchange/LargeTriple.lean:455	lValueProd, lValueProdInt	途中は lValueProdInt（ℤ）、最後は lValueProd（ℕ）で変換が要る	確
+2-determinant-exchange	24b	T11	F8,F1	Exchange/ExplicitMatching.lean:143	matchedPoly	matchedPoly の指数が ℕ の切り捨ての引き算で、docstring が断っている	確
+2-determinant-exchange	24c	T11	F6	Exchange/LargeTriple.lean:208; Exchange/ConeImage.lean:186		|·|^(n/2) が √(ideleAbs …)^card n と書かれ名前がない	確
+2-determinant-exchange	25	T11	F5,F1	Exchange/LargeTriple.lean:788; Exchange/ConeImage.lean:357	targetWeight	実ヴェイユ表現の重み ⌊n/2⌋−μ が 3 通りに書かれ、hγ の形で仮定に渡される	確
+2-determinant-exchange	26	T11	F5,F7	Exchange/RemovingPlanes.lean:517; :674	of_planeConstantTerm_eq, removePlaneVector_spec, exists_…_removing_planes	降下の主張が 5 段に重なり、最後は removePlaneVector を忘れて ∃ x₀ になる	確
+2-determinant-exchange	27	T11	F4	Exchange/LargeTriple.lean:661; Exchange/StableSpacesStandardData.lean:73	IntegralFrame.rowDatumScalar_spec	いつも成り立つ等式 h_std を、ε を自由にしたまま仮定に取っている	確
+2-determinant-exchange	28	T11	F1,F5	Exchange/TheoremForPartners.lean:633; Exchange/ExplicitMatching.lean:945	integral_one_quotMeasure_of_isEmpty	[U(0)] の体積が 1 と分かっているのに記号のまま主張に出る	混
+2-determinant-exchange	29a	T11	F5	Exchange/RealVectors.lean:759; Exchange/LargeTriple.lean:617	gram_signMatrix_fromRows_one_zero, gram_sum_fromRows_one_zero	枠 (1;0) のグラム行列の補題が二つある	確
+2-determinant-exchange	29b	T11	F5	Exchange/TheoremForPartners.lean:131; Exchange/RemovingPlanes.lean:65	neg_mem_flipSpace_Gamma_iff, neg_mem_neg_Gamma_iff	反対の空間 flipSpace U と W.neg が二つあり、同じ形の補題がある	混
+2-determinant-exchange	29c	T11	F5	Exchange/LargeTriple.lean:823; Exchange/RealVectors.lean:747	adeleMatrix_inv_sum_mul_mul_fromRows, map_snd_adeleMatrix_inv_mul, atRealPlace_inv_sum_mul_fromRows	adeleMatrix の逆と fromRows の積の補題が 3 本ある	確
+2-determinant-exchange	29d	T11	F5	Exchange/LargeTriple.lean:957; :984	hasIntegrableTerms_and_centreCoeff_thetaLarge_eq_zero	thetaLarge 版と thetaSmall 版がほぼ同じ補題として並ぶ	確
+2-determinant-exchange	29e	T11	F5	Exchange/ConeImage.lean:433; :482	exists_thetaLarge_cone_eq_mul, exists_thetaLarge_cone_eq	後者は前者を (B z)⁻¹ • v に使うだけ	確
+2-determinant-exchange	29f	T11	F5	Exchange/ConeImage.lean:422; :171	coneMellin, HasPosMellinTransform.integral_pos	coneMellin と integral_pos の中に同じ積分がある	確
+2-determinant-exchange	29g	T11	F5	Exchange/ExplicitMatching.lean:371; :394; Exchange/OneSquare.lean:159	evalStackedDetFactors_spec, exists_eval_stackedDet_eq, integrableKernelBound_spec, exists_integrable_kernel_bound	明示版の _spec と存在版の補題が組で並ぶ	確
+2-determinant-exchange	29h	T11	F5	Exchange/RemovingPlanes.lean:135; :191		後者は前者の 3 行の特殊化	確
+2-determinant-exchange	29i	T11	F5	Exchange/OneSquare.lean:256; :299	modKernel_single_sum_left, upIntegrand, downIntegrand, pairLift_comp_pairTransposedLift_mul	up/down の鏡像の補題が対で並び、up だけ評価の補題が 3 本ある	確
+2-determinant-exchange	30	T11	F7	Exchange/LargeTriple.lean:297; Exchange/OneSquare.lean:918	isForm_neg_iff_and_integral_neg, equivariant_and_exists_sum_eq_of_areMatched	既にある補題を連言で束ねた主張がある	確
+2-determinant-exchange	31	T11	F6,F9	Exchange/ExplicitMatching.lean:769; Exchange/TheoremForPartners.lean:781	exists_stdClassSum_eq_mul_integral_modKernel	階数の関係が添字型 6・同値 4・等式 2 に散らばり、読む人が解く必要がある	確
+2-determinant-exchange	32a	T11	F1	Exchange/ConeImage.lean:154; :205		殻の 2⁻¹ と 2 が bump の台を決める任意の数として直書きされる	確
+2-determinant-exchange	32b	T11	F1	Exchange/ExplicitMatching.lean:247; Exchange/RealVectors.lean:436	frameTorus	トーラスの指数 2・1 などが名前なしで書かれる	混
+2-determinant-exchange	33	T11	F1	Exchange/OneSquare.lean:117	IsTameFor.inv_rankTwist_inv	重みが -(-μ + ⌊N/2⌋) という整理されていない式で出る	確
+2-determinant-exchange	34a	T11	F6	Exchange/RealVectors.lean:448; :662	frameBumpSection_spec, unitaryFrameBlocks_spec	_spec の名前に当たる定義が存在しない	確
+2-determinant-exchange	34b	T11	F6	Exchange/ExplicitMatching.lean:769; :861	exists_stdClassSum_eq_mul_integral_modKernel, exists_mul_stdClassSum_eq_integral_modKernel	mul の位置だけが違う紛らわしい名前の二本がある	確
+2-determinant-exchange	34c	T11	F6	Exchange/LargeTriple.lean:391; Exchange/NegativeIndices.lean:119	thetaLarge_eq_apply_one_of_even_rank, lineRotationMatrix_forms	名前が中身（定数であること等）を表さない	確
+2-determinant-exchange	34d	T18	F9	Exchange/TheoremForPartners.lean:138; Exchange/MatchingPartners.lean:61	AreMatched.right_eq_pow_mul_apply_smul	名前空間の外の _root_ 宣言があり、名前空間がファイルごとにばらばら	確
+2-determinant-exchange	35a	T18	F9	Exchange/StableSpacesStandardData.lean:57; :225	IntegralFrame	枠のブロックの並びが docstring どうしで食い違う	確
+2-determinant-exchange	35b	T18	F9	Exchange/ConeImage.lean:35; Exchange/VanishingDescends.lean:20	SplitTameChar	SplitTameChar の重みの正値性の説明が docstring ごとに違う	確
+2-determinant-exchange	35c	T18	F6	Exchange/ExplicitMatching.lean:852		docstring が重みの μ と同じ文字を指標に使う	確
+2-determinant-exchange	36	T11	F2,F4	Exchange/ConeImage.lean:171; :339	HasPosMellinTransform, coneDensity, exists_coneIntegrand_eq_smul, coneMellin	実体 coneDensity・coneMellin が主張では ∃ ρ・∃ B になり関係が読めない	混
+2-determinant-exchange	37	T11	F5,F6	Exchange/TheoremForPartners.lean:308; :346	exchange_of_matches, exists_rowColExchangeIdentity_of_even_rank	二本で符号の条件と y の型が違い、同じ u が別の符号を指す	確
+2-determinant-auxforms-chain-norms	候補 1	T09	F2,F5	AuxiliaryForms/Turns.lean:733; AuxiliaryForms/SpanningForms.lean:432	exists_squareLaw_grid_hasAbsUpToNormPower, exists_transfersPeriods_first_last, exists_integral_lowerChainUpTo_eq_lastPathPeriod, exists_span_isAuxiliaryForm_eq_top	同じ定数 c・道のデータ Ψ・β が段ごとに別々の ∃ で出し直されている	混
+2-determinant-auxforms-chain-norms	候補 2	T09	F1	AuxiliaryForms/SpanningForms.lean:244; :819	lastPathPeriodDenominator_spec, norm_lastPathPeriod_le, exists_span_short_lifts_eq_top, IsAuxiliaryForm	x^98→x^99→x^200→x^201→x^202→2x₁² と指数が積み上がり、同じ exp(x^99 b²) が意味の違う五か所に出る	確
+2-determinant-auxforms-chain-norms	候補 3	T09	F3,F6	AuxiliaryForms/PathData.lean:189; :174	GridNode, GridIndex, gridChar, IsVerticalEdge	旗 z : Bool が格子・縦横・負のパラメータ・0/1 の数の四役をし、呼び出しが読めない	確
+2-determinant-auxforms-chain-norms	候補 4	T09	F4	AuxiliaryForms/DeepLevelVanishing.lean:131; :649	HasDeepLevelSizes, peterssonRestrictPoint_spec	HasDeepLevelSizes が 8 個の不等式の束で、パラメータは使う所で全部 D から決まる	確
+2-determinant-auxforms-chain-norms	候補 5	T09	F1	AuxiliaryForms/DeepLevelVanishing.lean:175; AuxiliaryForms/DeepLevelPoincarePeriod.lean:665	pow_places_le_div, integral_typeKernelMajorant_le, norm_poincare_period_sub_le, HasLargeGap	消滅判定の仮定と誤差が具体的な数の式で、同じ式が複数の主張に写されている	混
+2-determinant-auxforms-chain-norms	候補 6	T09	F7,F9	AuxiliaryForms/RegularParameters.lean:171; AuxiliaryForms/LastPath.lean:923	regularParameterMinimum, lastPathPeriodTermCount, diagonalPeterssonFunctional, peterssonRestrictPoint	定義に元の存在定理の docstring がそのまま付き、名前は量・説明は定理になっている	確
+2-determinant-auxforms-chain-norms	候補 7	T09	F7	AuxiliaryForms/GridPaths.lean:316; :358	Turn.corner_of_lt, Turn.corner_of_gt, Turn.diagonal_cases	存在の主張を ∀ P, (∀ q r, … → P) → P の続きの形に置き換えてある	確
+2-determinant-auxforms-chain-norms	候補 8	T09	F7,F3	AuxiliaryForms/GridPaths.lean:150; :382	turnCorner, cornerSquare, cornerPath, nextTurnPath	「次の曲がり角」を Option と走査で定義し、起きない場合は元の道を返す	確
+2-determinant-auxforms-chain-norms	候補 9	T09	F4	AuxiliaryForms/Turns.lean:75; :126	Corner, IsTurn, innerCorner, diagonalCorner	Corner（9 欄）と IsTurn（8 欄）の中身は二つの使い道とも (z,a,b) か j から全部決まる	混
+2-determinant-auxforms-chain-norms	候補 10	T09	F4,F5	AuxiliaryForms/LastPath.lean:226; :483	IsBranchingPairing, exists_isBranchingPairing, lastPathBranching, branchingLineExponent	IsBranchingPairing が不変性・大きさの上界・周期の定理の束で、同じ三つがもう一度書かれる	混
+2-determinant-auxforms-chain-norms	候補 11a	T02	F5	AuxiliaryForms/LastPath.lean:395; :448	lastPathWeights_spec, isLiftWeight_lastPathColumns, gridWeight_eq_lastPathDetExp	三連言の _spec とその成分の補題が両方ある	確
+2-determinant-auxforms-chain-norms	候補 11b	T09	F5	AuxiliaryForms/LastPath.lean:492; :522	isBranchingPairing_lastPathBranching, lastPathBranchingExponent_spec	isBranchingPairing の束とばらした三本が両方ある	確
+2-determinant-auxforms-chain-norms	候補 11c	T09	F5	Chain/TriangleLifts.lean:546; :464	exists_hasSum_inner_triangleFirstLift, eq_zero_of_triangleFirstLift_eq_zero, exists_hasSum_triangleRallisTerm	三角形の第一の持ち上げの (a)(b) の束とばらした補題が両方ある	確
+2-determinant-auxforms-chain-norms	候補 11d	T09	F5	Chain/TriangleNorms.lean:292; :385	chainAdjoint_spec, exists_chainAdjoint, chainCommutes_spec, exists_chainCommutes_and_chainAdjoint	二つの事実が _spec 版と ∃ 版などで合計 7 本ある	確
+2-determinant-auxforms-chain-norms	候補 11e	T09	F5	AuxiliaryForms/DeepLevelVanishing.lean:596; AuxiliaryForms/FirstPath.lean:303	eq_zero_of_petersson_translate_eq_zero, peterssonRestrictPoint_spec, gridRestrictionPoint_spec, eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero	同じ消滅の定理が型の移し替えや書き方を変えて複数ある	確
+2-determinant-auxforms-chain-norms	候補 12	T10	F5,F2	Norms/AdjointThetaLift.lean:930; :974	exists_hasSum_rallisTerm_inner_singleLift, singleLiftGramFactor_spec, singleLiftRallisFactor, singleLiftGramFactor	一本の持ち上げのグラム形式が四通りの規格化で述べられ、定数が名無しを受け取る定義になる	確
+2-determinant-auxforms-chain-norms	候補 13	T09	F5,F6	AuxiliaryForms/PathData.lean:167; Chain/TriangleLifts.lean:226	GridForm, TriangleForm, gridKernel, triangleDatumLift	節点の形式・核が格子用と三角形用で二組あり、持ち上げは 7 つの定義、ずらしが行番号を兼ねる	確
+2-determinant-auxforms-chain-norms	候補 14	T09	F5	Chain/TriangleLifts.lean:162; :597	oppositeChar, leftPairChar	同じ式が同じファイルで oppositeChar と leftPairChar として二度定義されている	確
+2-determinant-auxforms-chain-norms	候補 15	T10	F5	Chain/TriangleLifts.lean:446; Norms/AdjointThetaLift.lean:731	triangleRallisTerm, rallisTerm, TriangleCoset, isSharp_blockDatum	Rallis の項・剰余類の型・階数の補題・質量が鎖用と一本の持ち上げ用で二つずつある	混
+2-determinant-auxforms-chain-norms	候補 16	T10	F6	Norms/AdjointThetaLift.lean:734; :920	cosetTerm, WeylIndex	card (D.Y 1) を V_j の階数 r+t として代用している	確
+2-determinant-auxforms-chain-norms	候補 17	T18	F6	AuxiliaryForms/DeepLevelVanishing.lean:131; AuxiliaryForms/PathData.lean:796	HasDeepLevelSizes, IsProportional, IsPathDatum, gridChar	m・β・N・z・S・c・L・w・t・d が場所ごとに別の意味で使われる	確
+2-determinant-auxforms-chain-norms	候補 18a	T09	F6	AuxiliaryForms/PathData.lean:80; Chain/TriangleLifts.lean:240	triangleModulus, triangleGLCard, TriangleForm, IsTriangle	triangle が「格子の第一列の法」と「三角形」の二つの意味で使われる	確
+2-determinant-auxforms-chain-norms	候補 18b	T09	F6	AuxiliaryForms/PathData.lean:466	IsVerticalEdge, columnEdge, rowEdge, GridPath	vertical が「捻りが乗る辺」の意味で、同じ一歩に四つの言い方がある	確
+2-determinant-auxforms-chain-norms	候補 18c	T09	F6	AuxiliaryForms/LastPath.lean	gridPeriod, diagonalPeriodForm, lastPathPeriod, lastPathPeriodDenominator	period が積分の和・双線形形式・有限和・項の数・自然数などに使われる	確
+2-determinant-auxforms-chain-norms	候補 18d	T09	F6	AuxiliaryForms/PathData.lean:210	principalForms, principalLevel, gridLevelForms, chosenLevel	principal・level の語が別々の水準の意味で使われる	確
+2-determinant-auxforms-chain-norms	候補 18e	T09	F5,F6	AuxiliaryForms/LastPath.lean:626; AuxiliaryForms/SpanningForms.lean:548	lastPathLevel, levelY, FixedByOuterLevels, fixedByOuterLevels_lastPathConjDelta	Y_m の水準が J(𝔪) と J(𝔪₀) の二つあり、橋を掛けて使っている	確
+2-determinant-auxforms-chain-norms	候補 18f	T09	F6	AuxiliaryForms/FirstPath.lean:333	IsFlatRestriction, flatRestriction, flatChainMap	flat が res♭・Θ♭ に使われ、Θ♭ 自体の名前は transposedChain 1 true 0	確
+2-determinant-auxforms-chain-norms	候補 18g	T18	F9	AuxiliaryForms/DeepLevelVanishing.lean	HasDeepLevelSizes, IsBranchingPairing, IsTriangle	New.Exchange 名前空間に交換と関係のない宣言が入っている	確
+2-determinant-auxforms-chain-norms	候補 19	T09	F4,F2	AuxiliaryForms/Turns.lean:817; AuxiliaryForms/PathData.lean:794	TransfersPeriods, IsProportional	TransfersPeriods が向きの逆な二主張を束ね、周期の等式を比例の移りに弱めている	混
+2-determinant-auxforms-chain-norms	候補 20a	T09	F7,F3	AuxiliaryForms/PathData.lean:301; Norms/AdjointThetaLift.lean:260	transposedChain, singleLift	transposedChain・singleLift が範囲外の添字で 0 を返す	確
+2-determinant-auxforms-chain-norms	候補 20b	T10	F7	Norms/AdjointThetaLift.lean:742; :791	liftSeries, rallisOperator, rallisSeries	rallisSeries は収束しなければ 0、rallisOperator は定義の中に線形性の証明がある	確
+2-determinant-auxforms-chain-norms	候補 20c	T09	F7	Chain/SquareLaw.lean:234	matchOf	matchOf が extend で定義され、代表 γ の選び方の断りがある	確
+2-determinant-auxforms-chain-norms	候補 20d	T09	F7	AuxiliaryForms/GridPaths.lean:57	GridPath.column	column が Nat.decreasingInduction で定義されている	確
+2-determinant-auxforms-chain-norms	候補 21	T02	F7	AuxiliaryForms/LastPath.lean:384; AuxiliaryForms/RegularParameters.lean:96	lastPathColumns, lastPathDetExp, columnGaps, columnsFromHalves	lastPathColumns・lastPathDetExp の定義から何のウェイトか読めない	混
+2-determinant-auxforms-chain-norms	候補 22a	T09	F5	AuxiliaryForms/DiagonalTurns.lean:404; Chain/TriangleLifts.lean:656	modKernel_eq_sum_single, modTransposedLift_eq_sum, triangleTransposedLift_eq_sum, pointTransposedLift_eq_sum	有限データについての線形性（一点の指示関数の和）が 5 回述べられる	確
+2-determinant-auxforms-chain-norms	候補 22b	T09	F5	AuxiliaryForms/PathData.lean:568; Chain/SquareLaw.lean:91	sum_tuplesOn_insert, sum_tuplesOn_union, sum_tuplesOn_oldEdges, sum_eq_sum_fromRows	和の分解の補題が何本も別々にある	確
+2-determinant-auxforms-chain-norms	候補 23	T09	F1,F4	AuxiliaryForms/PathData.lean:485; AuxiliaryForms/SpanningForms.lean:67	edgeMatrixCountBound, vectorCountBound, lastPathBound, IsPathDatum	冪根の個数の上界が実際の数でなく一様な数式で書かれ、IsPathDatum の N を更新していく	確
+2-determinant-auxforms-chain-norms	候補 24	T09	F1	AuxiliaryForms/SpanningForms.lean:76; AuxiliaryForms/LastPath.lean:605	liftDenominator, lastPathPairingDenominator, lastPathPeriodDenominator, boxes_lastPathColumns_le_natB_mul	最後の道の分母の定義に 2·n_m や natB·r⁴ という上界が入り、本当の値でない	混
+2-determinant-auxforms-chain-norms	候補 25a	T09	F8	AuxiliaryForms/PathData.lean:184; Norms/AdjointThetaLift.lean:597	triangleGLCard, levelIndex, triangleGLCard_eq_mul_levelIndex, blockMass	位数が ℕ と ℂ を行き来し、Nat.card・Fintype.card・card が混在する	確
+2-determinant-auxforms-chain-norms	候補 25b	T09	F8	AuxiliaryForms/SpanningForms.lean:174; :244; :322	lastPathPairingDenominator_spec, lastPathPeriodDenominator_spec, weylNormSq	分母が対数と指数の二様式、大きさが二乗ノルムとノルムで混在する	確
+2-determinant-auxforms-chain-norms	候補 25c	T09	F8	Chain/Moduli.lean:128	HasAbsUpToNormPower, turnRatio	c : → ℂˣ を毎回ラムダで ℂ に変換し、ℤ 乗と実数乗が混在する	確
+2-determinant-auxforms-chain-norms	候補 25d	T09	F8	AuxiliaryForms/DeepLevelPoincarePeriod.lean:76; AuxiliaryForms/RegularParameters.lean	gridChar	b と natB、x と ⌈x⌉、ℕ の切り捨て引き算や割り算・toNat が式に入る	確
+2-determinant-auxforms-chain-norms	候補 26	T09	F4	AuxiliaryForms/PathData.lean:460; :498	EdgeTuple, IsAdmissibleFamily, IsPathDatum, tuplesOn	辺の上のデータを全域の関数で表し、道が通らない節点にも条件を課している	確
+2-determinant-auxforms-chain-norms	候補 27	T09	F4,F2	Chain/TriangleNorms.lean:181; :168	HasSquareModuli, IsTriangle	HasSquareModuli が抽象関係 M の公理と正方形の主張を同じ構造体に持ち、β が二度 ∃	確
+2-determinant-auxforms-chain-norms	候補 28	T09	F2	Chain/TriangleNorms.lean:275; :476	chainSquareProduct, weightedChainStepFactor, exists_squareFactorFamily	正方形の定数が ∃ なので族を選ぶ補題が要り、重みの因子が式のまま 6 か所に出る	確
+2-determinant-auxforms-chain-norms	候補 29	T10	F5	Norms/AdjointThetaLift.lean:301; :832; Norms/VectorKernel.lean:108	inner_thetaLift, inner_singleLift, thetaLift_eq_integral, vectorKernel_equivariant	DescentPair 版と Data 版で同じ補題が二本ずつある	確
+2-determinant-auxforms-chain-norms	候補 30	T09	F5	AuxiliaryForms/FirstPath.lean:333; AuxiliaryForms/GridFirstColumns.lean:220	IsFlatRestriction, flatRestriction_spec, diagonalPeterssonFunctional_spec	IsFlatRestriction は実例が一つの述語で、diagonalPeterssonFunctional_spec と同じ文	確
+2-determinant-auxforms-chain-norms	候補 31	T09	F5	AuxiliaryForms/DiagonalTurns.lean:184; AuxiliaryForms/GridPaths.lean:230	downPath, rightPath, Turn.diagonal, oldEdges	対角線上の道や辺の集合の同じ式が複数の場所に直書きされている	確
+2-determinant-auxforms-chain-norms	候補 32	T18	F9	AuxiliaryForms/PathData.lean; Chain/SquareLaw.lean	PathData, SquareLaw	Chain と AuxiliaryForms の依存が入り組み、共通の土台が二つのファイルに分かれている	確
+2-determinant-auxforms-chain-norms	候補 33a	T18	F9	AuxiliaryForms/RegularParameters.lean:18	weightsOfRegularParameter	見出しと docstring が存在しない宣言名 weightsOfRegularParameter を挙げる	確
+2-determinant-auxforms-chain-norms	候補 33b	T18	F9	AuxiliaryForms/LastPath.lean:27	lastPathPeriodTermCount	見出しが自然数の定義を定理のように説明している	確
+2-determinant-auxforms-chain-norms	候補 33c	T18	F9	AuxiliaryForms/LastPath.lean:219	IsBranchingPairing	docstring が言う仮定を構造体が持っていない	確
+2-determinant-auxforms-chain-norms	候補 33d	T18	F9	Norms/AdjointThetaLift.lean:789	rallisOperator, liftSeries	rallisOperator の docstring が書き換えの説明で、作用素が何かは別の所にある	確
+2-determinant-auxforms-chain-norms	候補 33e	T18	F9	Chain/TriangleLifts.lean:330	GridIndex	型の中に (0 + 1)・(0 + i) という式が残っている	確
+2-determinant-auxforms-chain-norms	候補 33f	T18	F9	AuxiliaryForms/Turns.lean:12; AuxiliaryForms/PathData.lean:174	gridChar, untwistedLiftChar	見出しと gridChar の定義で番号が 1 ずれることが gridChar の docstring にしかない	確
+2-determinant-auxforms-chain-norms	候補 33g	T18	F9	AuxiliaryForms/PathData.lean:299	transposedChain	「b = m で恒等」がタクティクの型の移し替えで実装されている	確
+2-determinant-auxforms-chain-norms	候補 33h	T18	F9	Chain/SquareLaw.lean:62	SquareLaw	structure SquareLaw に : Prop がない	混
+2-determinant-auxforms-chain-norms	候補 34	T09	F7	AuxiliaryForms/GridFirstColumns.lean:200; AuxiliaryForms/DeepLevelVanishing.lean:708	diagonalPeterssonFunctional, gridStationaryPoints	定義の中に証明用の have と型クラスの局所的な証明が入っている	確
+2-determinant-auxforms-chain-norms	候補 35	T09	F7	AuxiliaryForms/PathData.lean:272; AuxiliaryForms/DiagonalTurns.lean:53	orderedSubdiagonalMatching, subdiagEquiv, gridDiagEquiv	対角線の同一視を、塊の構造と無関係な「同じ符号を番号順に」の全単射で選んでいる	混
+2-determinant-auxforms-chain-norms	候補 36	T11	F4,F5	AuxiliaryForms/Turns.lean:628; :621	squarePair, turnRatio, isRamifiedRatio_turnRatio	squarePair の 9 欄のうち選ぶのは指標と z だけで、turnRatio は squarePair を通さず直に書かれる	確
+2-determinant-auxforms-chain-norms	候補 37	T09	F1	Chain/SquareLaw.lean:457; AuxiliaryForms/DiagonalTurns.lean:437	nextDatumFourierFactor, columnLineFactor, nextDatum	四角形の法則のフーリエ版の指数が直書きで、= と ·=1 の二様式がある	混
+2-determinant-auxforms-chain-norms	候補 38	T09	F7	AuxiliaryForms/GridFirstColumns.lean:649; :666	LevelCosets, LevelCosets.out, firstPathDatum	firstPathDatum が剰余類の代表を Quotient.out で選んで平均し、数え過ぎを勘定に入れる	確
+2-determinant-auxforms-chain-norms	候補 39a	T09	F2	AuxiliaryForms/LastPath.lean:1069	exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain	解析的と代数的な持ち上げの比 c が (z,j) ごとの名無しの定数	確
+2-determinant-auxforms-chain-norms	候補 39b	T09	F2	AuxiliaryForms/LastPath.lean:255; AuxiliaryForms/PathData.lean:796	IsBranchingPairing.exists_integral_eq, IsProportional	実点ごとの定数が ∀ g, ∃ c／∃ β で名無し	確
+2-determinant-auxforms-chain-norms	候補 39c	T09	F2	AuxiliaryForms/DiagonalTurns.lean:355; :388	columnPeriod	columnPeriod の比例定数 β が ∃	確
+2-determinant-auxforms-chain-norms	候補 39d	T09	F2	Chain/TriangleLifts.lean:172; :510	exists_inner_modLift_eq_inner_modTransposedLift, fourierDatum	随伴の有限データ Ψ′ と三角形の Rallis 定数 C が ∃	混
+2-determinant-auxforms-chain-norms	候補 39e	T09	F2	Chain/TriangleNorms.lean:170; Chain/Moduli.lean:128	IsTriangle.square_commutes, HasAbsUpToNormPower	正方形の β、結論の κ、HasAbsUpToNormPower の C k が ∃	確
+2-determinant-auxforms-chain-norms	候補 39f	T09	F7	AuxiliaryForms/SpanningForms.lean:470; AuxiliaryForms/LastPath.lean:483	dualPairing, lastPathBranching	dualPairing・lastPathBranching が choose で取られる	確
+2-determinant-auxforms-chain-norms	候補 40	T09	F6	AuxiliaryForms/GridPaths.lean:221; AuxiliaryForms/Turns.lean:126	Turn, IsTurn, isTurn_innerCorner	「曲がり角」が道の関係 Turn と群作用の条件 IsTurn の別のものに使われ、座標も違う	確
+2-determinant-auxforms-chain-norms	候補 41	T09	F3	AuxiliaryForms/PathData.lean:152	gridSpace, isStd_gridSpace_last	gridSpace が四つの場合分けで格子と三角形の空間を兼ねる	確
+2-determinant-auxforms-chain-norms	候補 42	T09	F1	AuxiliaryForms/LastPath.lean:954	lastPathPeriodTermCount_spec	Ξ が項の数個の和であることを集合のスカラー倍で述べ、項の数が式で入る	混
+2-determinant-auxforms-chain-norms	候補 43	T09	F6,F9	Chain/SquareLaw.lean:82; :224	nextDatum, pointDatum, swapFirstTwo, blockInlGL	nextDatum の名前が中身を表さず、blockInlGL が無関係な SquareLaw に置かれ、添字の記号もばらばら	確
+2-determinant-auxforms-chain-norms	候補 44	T02	F8,F1	AuxiliaryForms/DeepLevelPoincarePeriod.lean:67	abs_targetParameter_sub_lowestKType_le_and_eq	最低 K 型の公式が切り捨て引き算と % 2 の式で、名前が中身を言わない	確
+2-determinant-auxforms-chain-norms	候補 45	T09	F7	AuxiliaryForms/DeepLevelPoincarePeriod.lean:313	IsLastColumn, rationalLineLastColumn	IsLastColumn の定義が使う形の全称になっていて「y は γ の最後の列」と読めない	確
+2-determinant-auxforms-chain-norms	候補 46	T09	F5	Chain/TriangleLifts.lean:263; AuxiliaryForms/PathData.lean:210	triangleBaseLevel, triangleBase, gridLevelForms, principalForms	同じ決まった水準の形式の空間に三つの名前がある	混
+2-determinant-auxforms-chain-norms	候補 47	T09	F6,F5	AuxiliaryForms/PathData.lean:662; AuxiliaryForms/LastPath.lean:691	formMap, lastPathChain, transposedChain, weightedChain	「鎖」が 7 種類あり、どれがどれの特殊化・随伴か名前から分からない	確
+2-onelift	A-1	T11	F2,F7,F8	ComparisonOperator/ThreeExchanges.lean:762; ComparisonOperator/GluingMaps.lean:308	exists_mul_stdClassSum_modKernelStdSpace_eq_one, exists_mul_thirdExchangeLeftSide_eq_choiceFn, twistFactor, norm_twistFactor_sq_eq	ひねりの定数 c′_ϑ が三段の ∃ と choose で運ばれ、三回の交換の定数も全部名無し	混
+2-onelift	A-2	T11	F3,F1	ComparisonOperator/ThreeExchanges.lean:146; :91	signPoint, mainPairPoint, exchangePair, heckeValueProd	三つの組が Option ℤˣ で番号づけられ、点 m・m/2・7(m/2)+k/2 と指数が直書き	混
+2-onelift	A-3	T10	F1	ComparisonOperator/FirstFactors.lean:171; ComparisonOperator/GluingMaps.lean:750	firstFactorSize_sq_le_exp, normSqAt_glue_le, IsIntegralAndSmall	exp(f m b log² b) が同じ式で 13 か所に出て、別々の三つの量の予算になっている	確
+2-onelift	A-4	T10	F4,F7,F6	ComparisonOperator/GluingMaps.lean:215; :178	glueLattice, splittingV, gluingLevel, conj_normalizedDescent_glue	貼り合わせの対象が ϑ に依らないのに型が ϑ に依り、格子は choose、主張に余分な ϑ′ が出る	混
+2-onelift	A-5	T10	F7	ComparisonOperator/GluingMaps.lean:1028; :1043	periodLift, inner_periodLift, twistFactor_smul_adjoint_glue_comp	Θ°（periodLift）がひねり 1 での左辺として定義され、中身の式は補題にある	混
+2-onelift	A-6	T10	F6	TestedForms.lean:400; ComparisonOperator/GluingMaps.lean:1052	falseLiftsAt, IsOrthogonalToFalseLifts, IsTestForm, Selmer.DenominatorLe	偽の持ち上げの Z の向き（持ち上げ側か補空間か）と e₀ が場所ごとに違う	混
+2-onelift	A-7	T10	F4	ComparisonOperator/FirstFactors.lean:517	IsIntegralAndSmall	IsIntegralAndSmall が結論二つを束ね、自明なひねりを ϑ.Q = ∅ で言う	確
+2-onelift	A-8-1	T10	F5	ComparisonOperator/ThreeExchanges.lean:572; ComparisonOperator/ExchangeData.lean:315	enlargedSpace, choiceFn, integral_carrierForm_mul_eq_card_mul_choiceFn	enlargedSpace と同じ空間・同じ式が choiceFn の中などに別々に書かれる	確
+2-onelift	A-8-2	T10	F5,F9	ComparisonOperator/GluingMaps.lean:239	firstFactorScale, leftSideSeriesScale	firstFactorScale は leftSideSeriesScale の単なる別名で docstring が自分の名前を指す	確
+2-onelift	A-8-3	T10	F5	ComparisonOperator/ThreeExchanges.lean:255; ComparisonOperator/FirstFactors.lean:579	stdClassSumNegPhase, leftSidePhase, thetaNegSourcePhase	同じ thetaNegSourcePhase の特殊化が二つあり、それぞれ _spec を持つ	確
+2-onelift	A-8-4	T11	F5	ComparisonOperator/GluingMaps.lean:294; ComparisonOperator/ThreeExchanges.lean:762	exists_mul_firstFactorPairing_eq, exists_mul_thirdExchangeLeftSide_eq_choiceFn	前者は後者の両辺に c″ を掛けただけ	確
+2-onelift	A-8-5	T11	F5	ComparisonOperator/ThreeExchanges.lean:632; ComparisonOperator/ExchangeData.lean:697	twistedChiMod, isTameFor_twistedChiMPow	twistedChiMod と同じ式が別の補題の結論に生で出る	確
+2-onelift	A-8-6	T07	F5	TestedForms.lean:128; :205; GluedForms.lean:247	classForm, pointForm, normalizedDescent_classForm, residueBlockDatum	点形式まわりの補題が同じ形の三つ組で、データも三通りに書かれる	確
+2-onelift	A-8-7	T07	F5	TestedForms.lean:535; :365	adjointHeckePolyOnForms, innerAt_heckePolyOnForms	adjointHeckePolyOnForms と同じ式が別の補題の右辺に生で書かれる	確
+2-onelift	A-8-8	T02	F5	ComparisonOperator/ExchangeData.lean:482; ComparisonOperator/ThreeExchanges.lean:985	firstFactorCharExp, card_detIndex_add_firstFactorCharExp, kernelWeight	重さの同じ量 card (DetIndex j τ) が符号違いを含め三通り以上に書かれる	確
+2-onelift	A-8-9	T10	F6	ComparisonOperator/ThreeExchanges.lean:664; ComparisonOperator/GluingMaps.lean:382	firstFactorChar_mul_upsilonU1_pow, firstFactorChar_mul_upsilonU1_zpow	名前が一字違いで別の事実を述べる二本	確
+2-onelift	A-9	T10	F6	ComparisonOperator/ExchangeData.lean:299; LineCoordinates.lean:292	ChoiceIndex, ChoiceIndex.matrix, RowChoice	同じ行列 Λ に名前が五つあり、組の成分の取り方が三通り	確
+2-onelift	A-10	T10	F6	ComparisonOperator/GluingMaps.lean:308; Determinant/Norms/AdjointThetaLift.lean	Rows.twistFactor, DescentPair.twistFactor, glueFactor, firstFactorScale	twistFactor が c′_ϑ と c_Q の二つの別の量に使われ、factor・scale・phase・scalar が混ざる	確
+2-onelift	A-11	T10	F1	ComparisonOperator/ExchangeData.lean:173; ComparisonOperator/GluingMaps.lean:864	CarrierIndex, FlatIndex, SecondFactorIndex, PadIndex	添字集合の大きさとパラメータの不等式（6m+1、300n_*、x^999 など）が生の数	混
+2-onelift	A-12	T11	F7,F2	ComparisonOperator/ThreeExchanges.lean:388; :484	carrierForm_mem_rapidOfLevel_and_isAdelicHol, carrierForm_ne_zero	担い手の性質の主張が結論に出ない指標を仮定に取り、順序 o は ∃、二つの結論を束ねる	混
+2-onelift	A-13	T11	F7	ComparisonOperator/OneExchange.lean:227; :272	integrable_and_mul_stdClassSum_eq_integral_mul, mul_stdClassSum_eq_integral_mul_modKernel	交換の等式そのものを無名の K と c について仮定 h_exchange として受け直している	混
+2-onelift	A-14a	T10	F3	ComparisonOperator/ExchangeData.lean:407; :387	orderW, staircaseWeight	orderW などが符号の if で「正のベクトルを先に逆順で」を ℤ の値で表す	確
+2-onelift	A-14b	T10	F3	ComparisonOperator/ExchangeData.lean:232; :238	negIndex, posRowIndex	どの塊に入るかを if で選んでいる	確
+2-onelift	A-14c	T10	F7	ComparisonOperator/ExchangeData.lean:187	rowIndexOfNumber	範囲外の番号を r−1 に丸めて全域の関数にしている	確
+2-onelift	A-14d	T01	F3	ComparisonOperator/ExchangeData.lean:161	untwistedModulus, twistModulus	untwistedModulus の false が「Q の因子を除く」を表す	確
+2-onelift	A-14e	T10	F3	ComparisonOperator/OneExchange.lean:97; ComparisonOperator/ThreeExchanges.lean:809; TestedForms.lean:226	columnDatum, productDatum, pointFormDatum	台の条件と値が一つの if … then 指標の値 else 0 に入る	確
+2-onelift	A-14f	T11	F3	ComparisonOperator/OneExchange.lean:381	signedRowSubst	signedRowSubst が if s j = 1 で二つの式を切り替える	確
+2-onelift	A-15a	T10	F7	ComparisonOperator/FirstFactors.lean:596; ComparisonOperator/ExchangeData.lean:786	stdClassSumNegPhase_spec, leftSidePhase_spec, leftSideSeriesScale_spec, integralWeylCoefficients_spec	_spec で性質を束ねた連言が多く、leftSidePhase_spec は主張だけで 26 行	確
+2-onelift	A-15b	T10	F7	ComparisonOperator/FirstFactors.lean:389	integrable_and_mul_stdClassSum_eq_integral_mul, card_le_gap	_and_ で結論を束ねた主張がある	確
+2-onelift	A-15c	T10	F7	ComparisonOperator/ExchangeData.lean:201; TestedForms.lean:190	shortRows, pointLift, glueLattice, dividedEmb	shortRows・pointLift などが choose／some で選ばれる	確
+2-onelift	A-15d	T10	F7	ComparisonOperator/FirstFactors.lean:596	leftSidePhase_spec, modKernelScale, stackedMinorDenominator	leftSidePhase_spec が証明の段取りのため任意のスカラーと整数についての恒等式になっている	確
+2-onelift	A-16	T10	F8	ComparisonOperator/GluingMaps.lean:1088; ComparisonOperator/ThreeExchanges.lean:544	heckeValueProd, firstFactorCharExp, exchangePair, DenominatorLe	定数の ℝ/ℂ、指数の ℕ/ℤ、濃度の書き方、大きさの実数/p 進などが行き来する	確
+2-onelift	A-17	T11	F6,F8	ComparisonOperator/ThreeExchanges.lean:543; ComparisonOperator/ExchangeData.lean:161	TameChar, Twist, twistedChiMPow, forgetTwist	ϑ の型が TameChar と Twist で行き来し、「ひねりなし」が三通りに書かれる	確
+2-onelift	A-18	T10	F6	ComparisonOperator/ThreeExchanges.lean:220; ComparisonOperator/GluedForms.lean		m・c・γ・w・b・n・χ・Ψ・K・e₀・h などの文字が別々の対象に使い回される	確
+2-onelift	A-19a	T10	F6	ComparisonOperator/ExchangeData.lean:311	choiceFn, ChoiceIndex, RowChoice	choiceFn・ChoiceIndex が「選択」としか言わず中身を表さない	確
+2-onelift	A-19b	T11	F6	ComparisonOperator/ThreeExchanges.lean; ComparisonOperator/FirstFactors.lean	thirdExchangeLeftSide, leftSideSeries, leftSideSeriesScale, leftSidePhase	「左辺」の名前が何の左辺か分からない	確
+2-onelift	A-19c	T10	F6	ComparisonOperator/ExchangeData.lean:176	FlatIndex, HasEmptyRow	flat が W♭ と「行が空の対」の両方に使われる	確
+2-onelift	A-19d	T10	F6	ComparisonOperator/GluingMaps.lean; ComparisonOperator/FirstFactors.lean	firstFactor, SecondFactorIndex	First が「第一因子」と「一回目の交換」で紛れる	確
+2-onelift	A-19e	T11	F6	ComparisonOperator/ExchangeData.lean	carrierCoeff	carrierCoeff の 𝖺 そのものに名前の付いた定義がない	確
+2-onelift	A-19f	T18	F6	ComparisonOperator/ThreeExchanges.lean:532; ComparisonOperator/FirstFactors.lean:62	LineIdentity, LineLeftSide, NaturalFormHolomorphic	節の名前の Line・Natural form に当たる対象がない	確
+2-onelift	A-19g	T10	F6	ComparisonOperator/ExchangeData.lean	enlargedSpace, paddedSpace, AddedIndex	enlarged・padded・added が別々の空間を指す	確
+2-onelift	A-19h	T10	F6	ComparisonOperator/GluingMaps.lean:1028	periodLift	periodLift の中身は貼り合わせの随伴∘持ち上げで、period とも lift とも呼ばれる	確
+2-onelift	A-19i	T07	F6,F9	TestedForms.lean:419; :440	IsTestForm, Selmer.DenominatorLe	ファイル名 TestedForms に試験形式の構成がなく、別の名前空間の定義が置かれる	確
+2-onelift	A-19j	T02	F6	ComparisonOperator/ExchangeData.lean:27	conjHolomorphicWeight, kernelWeight, holomorphicWeight, flatKernelWeight	五つの「重さ」の名前が並ぶ	確
+2-onelift	A-19k	T10	F5,F6	ComparisonOperator/ExchangeData.lean	DescentPair.groupAlgAction, formAction, chosenGLRep	同じ作用の入口が三つある	確
+2-onelift	A-20a	T18	F9	ComparisonOperator/ExchangeData.lean:763	weylColumnExponent	定義に 8 行の定理の docstring が付いている	確
+2-onelift	A-20b	T18	F9	ComparisonOperator/ExchangeData.lean:775	integralWeylCoefficients	docstring が宣言に付いていない可能性があり、今は無い補題名を引く	混
+2-onelift	A-20c	T18	F9	ComparisonOperator/GluingMaps.lean:235	firstFactorScale	docstring が「Rewritten from firstFactorScale」と自分の名前を指す	確
+2-onelift	A-20d	T18	F9	ComparisonOperator/FirstFactors.lean:578; ComparisonOperator/ThreeExchanges.lean:253	leftSidePhase, leftSideSeriesScale, stdClassSumNegPhase	定義の docstring が一行で、何の数かは _spec 側にある	確
+2-onelift	A-20e	T18	F9	TestedForms.lean:307	invariantFormPairing	定義の docstring が定理の文で、中身は証明 hG を抱える式	確
+2-onelift	A-20f	T18	F9	ComparisonOperator/FirstFactors.lean:18; :111	leftSideSeriesScale_spec, stackedMinorDegreeAndDenominator	冒頭が名前から内容の分からない補題を主結果とし、存在しない宣言名を引く	確
+2-onelift	A-20g	T18	F9	ComparisonOperator/ThreeExchanges.lean:16	heckeValueProd	冒頭の説明が主張（‖c‖²=C/Γ_j）と逆向きの関係を書く	確
+2-onelift	A-20h	T18	F9	ComparisonOperator/GluingMaps.lean:16	glue	「glue_ϑ は ϑ=1 で short」の意味が上界の主張でしか分からない	確
+2-onelift	A-20i	T18	F9	TestedForms.lean:419	IsTestForm	docstring が階数 1 を言うが定義は階数を仮定しない	確
+2-onelift	A-21	T10	F4	ComparisonOperator/GluingMaps.lean:79; :345	FormTuples, SecondFactorFormValues, IsIntegralFormTuple, formTupleNormSq	水準が十分小さいことが型の作り方に入り、V° 側の形式・整性・ノルムを別に定義し直している	混
+2-onelift	A-22	T13	F4	TestedForms.lean:440	Selmer.DenominatorLe	DenominatorLe が存在する作用素 Λ と結論の不等式二つを一つの述語にしている	確
+2-onelift	A-23	T10	F5,F6	ComparisonOperator/GluedForms.lean:178; :454	liftFn_datum_point_inv_mul, denominatorExponent, dividedEmb	一つの等式の両辺で同じ素点を二通りに書き、dividedEmb は濃度だけ使われる	確
+2-onelift	A-24	T10	F2	ComparisonOperator/GluingMaps.lean:860; :907	stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt, sum_slice_eq_zero_of_mem_falseLiftsAt	h_kernels の ∃ c g b φ の仮定を C 節の定理から書き直した 27 行の主張がある	混
+2-onelift	A-25	T18	F9	ComparisonOperator/ExchangeData.lean		ExchangeData に五つ以上の別々の話が同居し、依存が逆向きに見える	混
+2-onelift	A-26	T10	F5	ComparisonOperator/GluingMaps.lean:247; ComparisonOperator/ThreeExchanges.lean:845	untwistedDescentPair, descentPair, colsPlus, colsMinus	ひねりに依らない図形 μ⁺・μ⁻ を untwistedDescentPair と descentPair ϑ の両方で書く	確
+2-onelift	A-27	T02	F1	ComparisonOperator/ExchangeData.lean:420; :477	kernelWeight, conjHolomorphicWeight_eq_add_kernelWeight, mul_nStar_le_sum_colsMinus	kernelWeight などの重さのずらしが指標の重さとして名前でなく数で書かれる	混
+2-onelift	A-28	T07	F7	TestedForms.lean:78; :190	IsPointLift, exists_isPointLift, pointLift, pointForm	点形式が存在定理の choose で取った pointLift を使う	混
+2-onelift	A-29	T11	F3,F9	ComparisonOperator/OneExchange.lean:79; :106	FixesColsOff, rowStabilizer, columnDatum	行の固定群を Subgroup.copy で作り、主張の両辺に if がある	確
+2-onelift	A-30	T10	F5	ComparisonOperator/ThreeExchanges.lean:391; ComparisonOperator/GluingMaps.lean:276	rapidOfLevel, rapidFunctions, IsRapid	「保型で急減少」が三つの語で書かれ、可積分性の補題が筋に混ざる	混
+2-onelift	A-31	T10	F7	ComparisonOperator/ThreeExchanges.lean:582; ComparisonOperator/GluingMaps.lean:182	signOrder, splittingV	添字の並べ替えが ofBijective・equivFinOfCardEq で、どの基底がどれに当たるかが任意	確
+2-onelift	A-32	T10	F9	ComparisonOperator/GluingMaps.lean:346; :367	glue, inner_adjoint_glue	glue の定義と補題で同じ和が三つの書き方になっている	確
+2-onelift	A-33	T10	F5,F1	ComparisonOperator/ExchangeData.lean:452; ComparisonOperator/FirstFactors.lean:389	card_firstFactorIndex, card_le_gap	一つの階数の等式から用途ごとの上界を出す小さい補題が散らばる	確
+2-onelift	A-34	T10	F9	ComparisonOperator/GluingMaps.lean:794; :824	hyperplaneSum_apply_eq_zero, normalizedDescent_eq_zero_of_mem_orthogonal	偽の持ち上げの橋渡しの補題が descentPair ϑ j に特殊化されて GluingMaps に置かれている	混
+2-onelift	B-1	T10	F1	ComparisonOperator/ProductsSpan.lean:537; ComparisonOperator/ThetaKernelEstimates.lean:1006	inv_pow_le_firstMinimum_mul, inv_pow_twenty_mul_pow_nStar, two_pow_mul_pow_f_le_b_pow_nStar, averagedKernelDatum_error_le	5b・b²³・b¹³・20n_*・19n_*・6n_*・300n_* の指数の連鎖が主張に生の数で書かれ、必要な関係が読めない	確（下請け）
+2-onelift	B-2	T10	F1	ComparisonOperator/LineCoordinates.lean:447; :735	prod_sum_norm_sq_le_M_pow, IsSmallSpecialization, hasWeightNormSqLeIf_stackedDet, stackedMinorDegreeAndDenominator_spec	LineCoordinates に M⁴・M⁹・12m+1・10m+1・(d^d)³ が名前なしで出る	確（下請け）
+2-onelift	B-3	T10	F7,F2	ComparisonOperator/LineCoordinates.lean:60; :97	HasWeightNormSqLe, HasWeightNormSqLeIf, hasWeightNormSqLeIf_iff	一つに決まる座標ベクトルを ∃ で包み、条件のために If 版まで作っている	混（下請け）
+2-onelift	B-4	T10	F7,F2	ComparisonOperator/GluedLattices.lean:933; :776	exists_isGlued, stackOverGenScalarFactors, clearStackOverGenScalar, exists_det_fromCols_eq_mul_det	貼り合わせた格子が最後は choose で、部品は List 引数と 4 つ組、読める ∃ 版は未使用	確（下請け）
+2-onelift	B-5	T10	F7,F3	ComparisonOperator/GluedLattices.lean:584; :754	blockNormalizer, IsGlued, isBlockNormalised_mul_iff	「ただ一つの Y」を if つきの関数 blockNormalizer と _spec の欄で言い換えている	確（下請け）
+2-onelift	B-6	T10	F7	ComparisonOperator/GluedLattices.lean:505; :539	congruenceGroup, IsBlockNormalised, stackOverGenScalar, genResidue_smul_eq_inclMatrix_iff	「ϖ を法として合同」を「ϖ を掛けて ϖ² を法として等しい」で書いている	確（下請け）
+2-onelift	B-7	T10	F7	ComparisonOperator/LineCoordinates.lean:310	posEquiv, regroupEquiv	行列式の行と列の対応を濃度が等しいことから equivOfCardEq で選んでいる	混（下請け）
+2-onelift	B-8a	T18	F9	ComparisonOperator/LineCoordinates.lean:146; ComparisonOperator/ThetaKernelEstimates.lean:505	singleColumnUnit, stackedMinorDegree, averagedKernelDatum, gluingChangeMatrix	定義に元の存在定理の docstring がそのまま付いている	確（下請け）
+2-onelift	B-8b	T18	F9	ComparisonOperator/LineCoordinates.lean:29; ComparisonOperator/ThetaKernelEstimates.lean:23	stackedMinorDegreeAndDenominator, averagedKernelDatum	冒頭の Main results に実在しない名前や定義を定理として紹介している	確（下請け）
+2-onelift	B-9-1	T10	F5	ComparisonOperator/LineCoordinates.lean:341; ComparisonOperator/FirstFactors.lean	stackedDetProd, posEquiv, constantRows	P_V に名前がなく同じ式が 14 行に出る	確（下請け）
+2-onelift	B-9-2	T10	F5	ComparisonOperator/ProductsSpan.lean:400; ComparisonOperator/ExchangeData.lean	paddedSpace, choiceFn	W̃ の paddedSpace と同じ式が choiceFn の中に書き下される	確（下請け）
+2-onelift	B-9-3	T10	F5	ComparisonOperator/GluedLattices.lean:77; ComparisonOperator/ExchangeData.lean:161	chosenModulusSq, untwistedModulus, levelModulus, twistModulus	ϖ² の法が二つの名前で書かれる	確（下請け）
+2-onelift	B-9-4	T10	F5	ComparisonOperator/GluedLattices.lean:107; ComparisonOperator/LineCoordinates.lean:345	reduceToChosenModulusSq, forgetTwist	還元 O/ϖ²Q → O/ϖ² が二つの名前で書かれる	確（下請け）
+2-onelift	B-9-5	T10	F5	ComparisonOperator/ExchangeData.lean:220; ComparisonOperator/LineCoordinates.lean:299	PadIndex, AddedIndex, paddedSpace	E^{3m−j} の Fin (2m + (m − j)) が三か所に生で出る	確（下請け）
+2-onelift	B-9-6	T10	F5	ComparisonOperator/ProductsSpan.lean:740; ComparisonOperator/GluingMaps.lean:383	firstFactorChar	V° 側の指標 υ^(m/2−j) に名前がなく生で出る	確（下請け）
+2-onelift	B-9-7	T10	F5	ComparisonOperator/ProductsSpan.lean:739; ComparisonOperator/GluingMaps.lean:427	thetaKernelPairing	thetaKernelPairing の一項と同じ式が証明の中で書き直されている	確（下請け）
+2-onelift	B-9-8	T10	F5	ComparisonOperator/LineCoordinates.lean:132		「τ に高さ h の列が一本」の重み Pi.single τ (Pi.single h 1) に名前がない	確（下請け）
+2-onelift	B-9-9	T10	F5	ComparisonOperator/LineCoordinates.lean:488	hasWeightNormSqLeIf_stackedDet, DetIndex	DetIndex の列の高さを返す関数がなく仮定に生で書く	確（下請け）
+2-onelift	B-10a	T10	F4,F5	ComparisonOperator/ThetaKernelEstimates.lean:818; ComparisonOperator/ProductsSpan.lean:346	flatKernelWeight_antiholomorphicWeight_bounds	重みの組の仮定 7 本の束が多くの定理でくり返される	確（下請け）
+2-onelift	B-10b	T10	F4,F5	ComparisonOperator/ThetaKernelEstimates.lean:327; :511		離れの尺度の仮定 (c, hc_ne, m, hm_pos, hm) が 4 か所でくり返される	確（下請け）
+2-onelift	B-10c	T10	F9	ComparisonOperator/ThetaKernelEstimates.lean:979; :643	norm_apply_one_le_of_forall_isPeak, eight_mul_pow_mul_two_pow_le	b・t・n_* だけに依る評価が Data D 全体を引数に取っている	混（下請け）
+2-onelift	B-11a	T10	F4	ComparisonOperator/GluedLattices.lean:139	DividedSplitting	DividedSplitting が添字の分割と別の話の条件を同居させ、dividedEmb は濃度しか使われない	混（下請け）
+2-onelift	B-11b	T10	F4,F6	ComparisonOperator/GluedLattices.lean:304; :321	DividedLattice, weilScalar	DividedLattice は docstring では格子だが中身は点 γ	確（下請け）
+2-onelift	B-11c	T10	F4,F2	ComparisonOperator/GluedLattices.lean:595	IsGlued	IsGlued の三つ目の欄が、式で作れる可逆行列を ∃ K で持つ	確（下請け）
+2-onelift	B-11d	T10	F4	ComparisonOperator/LineCoordinates.lean:471	IsSmallSpecialization	IsSmallSpecialization は HasWeightNormSqLeIf の条件に渡すためだけにある	確（下請け）
+2-onelift	B-11e	T10	F4	ComparisonOperator/LineCoordinates.lean:711	IsHomogeneousOverEntries	IsHomogeneousOverEntries は一か所でしか使われない	確（下請け）
+2-onelift	B-12a	T10	F5	ComparisonOperator/LineCoordinates.lean:436; :405	card_detIndex, card_detIndex_eq_sum, card_detIndex_le	card_detIndex が他の二本の連言で、三つとも使われている	確（下請け）
+2-onelift	B-12b	T10	F5	ComparisonOperator/ThetaKernelEstimates.lean:818; :372	integral_norm_holMinorsPi_mul_pow_le, tsum_inv_norm_realCoord_pow_le	結論の一部が既にある補題そのもの	確（下請け）
+2-onelift	B-12c	T10	F5	ComparisonOperator/LineCoordinates.lean:637; :594	toPoly_stackedDetProdCoords, toPoly_comp_eval_stackedDetProdCoords, comp_eval_stackedDetProdCoords_eq_of_toPoly_eq	「P_V の座標が ζ」を三通りに言っている	確（下請け）
+2-onelift	B-12d	T10	F5	ComparisonOperator/LineCoordinates.lean:659; ComparisonOperator/ThetaKernelEstimates.lean:94		斉次性の書き方が三つあり Mathlib の IsHomogeneous を使っていない	確（下請け）
+2-onelift	B-12e	T10	F5	ComparisonOperator/LineCoordinates.lean:661; :727	aeval_smul_X_stackedDetProdCoords, stackedMinorDegree	次数の式が二度書かれる	確（下請け）
+2-onelift	B-13	T10	F7	ComparisonOperator/ProductsSpan.lean:94; ComparisonOperator/GluedLattices.lean:790	negIndex_posRowIndex_injective_and_padSigns, flatKernelWeight_antiholomorphicWeight_bounds, stackedMinorDegreeAndDenominator_spec, stackOverGenScalarFactors_spec	連言でまとめた定理・_and_ の名前が多く、射影が結論になるものは特に読みにくい	確（下請け）
+2-onelift	B-14	T10	F2	ComparisonOperator/ProductsSpan.lean:615; :431	exists_choiceFn_approx, exists_isPeak_carrierForm, exists_sum_choiceFn_eq_integral, IsGlued.exists_cols_eq_zero	F₀・C・g₁・B・c・K など名無しの定数や関数が ∃ で出る	混（下請け）
+2-onelift	B-15a	T10	F6	ComparisonOperator/LineCoordinates.lean; ComparisonOperator/GluedLattices.lean		ζ・Y・γ・m・N・M・b・Φ・V・K・F・u・L・c が別々の意味で使われる	確（下請け）
+2-onelift	B-15b	T10	F6	ComparisonOperator/LineCoordinates.lean:10; ComparisonOperator/ProductsSpan.lean:285	FirstFactorIndex, CarrierIndex	FirstFactorIndex の呼び名が三つあり、CarrierIndex が符号の違う二つの空間の添字を兼ねる	確（下請け）
+2-onelift	B-15c	T10	F6	ComparisonOperator/ThetaKernelEstimates.lean	exists_choiceFn_approx, antiholomorphicWeight, flatKernelWeight, conjHolomorphicWeight	(u, u′) が二度別の重みの組として使われる	確（下請け）
+2-onelift	B-16a	T18	F6	ComparisonOperator/LineCoordinates.lean	LineCoordinates	ファイル名 LineCoordinates の Line に当たる対象がない	確（下請け）
+2-onelift	B-16b	T10	F6	ComparisonOperator/LineCoordinates.lean:371	leftSideSeries, addedDatum, stackedDetProdCoords, choiceFn	leftSideSeries などの名前が中身を表さない	確（下請け）
+2-onelift	B-16c	T02	F6	ComparisonOperator/ProductsSpan.lean:269; :279	flatKernelWeight, holomorphicWeight, antiholomorphicWeight	一般的な名前 holomorphic weight が特定の重みを指し、重さの名前が多い	確（下請け）
+2-onelift	B-16d	T10	F6	ComparisonOperator/GluedLattices.lean:139; :304	DividedLattice, DividedSplitting	divided の名前が構造体の主な中身を表さない	確（下請け）
+2-onelift	B-16e	T10	F9	ComparisonOperator/GluedLattices.lean:188; :505	genResidue, congruenceGroup	記法のために O にしか依らない量が V を引数に取る	確（下請け）
+2-onelift	B-16f	T10	F6	ComparisonOperator/LineCoordinates.lean	inFirstCols, firstColsCoord	最初の p 列が何かが使う側でしか分からない	確（下請け）
+2-onelift	B-16g	T18	F9	ComparisonOperator/GluedLattices.lean:259; ComparisonOperator/LineCoordinates.lean:52	kernelVector, kernelClassSum, rowFixingLevel	格子と無関係な内容や一般論が GluedLattices・LineCoordinates・DeterminantProducts に置かれる	確（下請け）
+2-onelift	B-16h	T18	F9	ComparisonOperator/ProductsSpan.lean	firstMinimum_mul_le_hom, averagedKernelDatum	一般の補題が New.Rows、b と t だけの評価が New.Data の名前空間にある	確（下請け）
+2-onelift	B-17a	T01	F3	ComparisonOperator/GluedLattices.lean:78; ComparisonOperator/ExchangeData.lean:161	levelModulus, chosenModulusSq	levelModulus c false の Bool で ϖ^c か ϖ^c·Q かを選び、false が生で出る	確（下請け）
+2-onelift	B-17b	T10	F3	ComparisonOperator/LineCoordinates.lean:321	constantRows	constantRows が ⊕ᵥ と if で列の種類を分け、ブロックに名前がない	確（下請け）
+2-onelift	B-17c	T10	F3	ComparisonOperator/ExchangeData.lean	DetIndex, card_detIndex_eq_sum	DetIndex が高さ r₊ の列だけ Sum で別扱いし、数え方と食い違う	確（下請け）
+2-onelift	B-17d	T10	F3	ComparisonOperator/GluedLattices.lean:655; :894	glueMatrix, gluingChangeMatrix	対角を if i ∈ range z で選んでいる	確（下請け）
+2-onelift	B-18	T10	F8	ComparisonOperator/LineCoordinates.lean:453; ComparisonOperator/ProductsSpan.lean:123	prod_sum_norm_sq_le_M_pow, paddedMinorDegree, stackedMinorDenominator	ℕ・ℤ・ℝ のキャスト、b と natB、逆数と平方根の書き方が docstring と違う	混（下請け）
+2-onelift	B-19	T10	F2,F9	ComparisonOperator/GluedLattices.lean:592; :610	IsGlued, dividedEmb	IsGlued の三つ目の欄が基底変換 K を ∃ にし、「整」を ϖ 倍で書き、像の書き方も二通り	確（下請け）
+2-onelift	B-20	T10	F1,F9	ComparisonOperator/ProductsSpan.lean:525; ComparisonOperator/ThetaKernelEstimates.lean:665	inv_pow_twenty_mul_pow_nStar, two_pow_mul_pow_f_le_b_pow_nStar, eight_mul_card_sq_lt	一度しか使われない数の不等式の補題が多く、名前が式の読み上げ	混（下請け）
+2-onelift	C-1	T10	F5,F6,F4	FalseLifts/PeriodsOfFalseLifts.lean:131; TestedForms.lean:400	descentsVanish_hyperbolicSum, falseLiftsAt, HyperplaneSumsAnnihilate	偽の持ち上げの仮定の束 9 個が 7 つの主張にばらで書かれ、定義 falseLiftsAt と別の形になっている	確（下請け）
+2-onelift	C-2	T10	F1	FalseLifts/HyperbolicPlaneStep.lean:448; FalseLifts/PeriodsOfFalseLifts.lean:155	descentsVanish_add_planes, lift_eq_zero_of_heckePolyOp_eq_zero, liftHeckeRoot	2r+2N+3<n と ‖X‖=(√q^r·q^(n−r−1))⁻¹ が直書きで、等式の仮定のうち使うのは上からの評価だけ	確（下請け）
+2-onelift	C-3	T10	F8,F1	FalseLifts/HyperbolicPlaneStep.lean:70; :448	eq_zero_of_heckePolyOp_eq_zero, qPochhammer_ne_zero	根の大きさが √q の冪と q の冪を行き来し、同じ量が三通りに書かれる	確（下請け）
+2-onelift	C-4	T10	F6,F9	FalseLifts/PeriodsOfFalseLifts.lean:131; :243	hyperbolicSum, integral_conj_pairTheta_mul_algFormCoeff_eq_zero	N がブロック I_N の添字と双曲平面の枚数を兼ねることが文字の使い回しでしか表されない	混（下請け）
+2-onelift	C-5	T10	F5	FalseLifts/BottomOfTower.lean:1133; FalseLifts/HyperbolicPlaneStep.lean:278	BlockDescentVanishes, descentPairing, polyVector	データ v_P⊗Ψ⊗vac に名前がなく毎回展開され、BlockDescentVanishes と descentPairing は同じものの二つの書き方	確（下請け）
+2-onelift	C-6	T10	F6	FalseLifts/BottomOfTower.lean:1129; FalseLifts/PeriodsOfFalseLifts.lean:80	normalizedDescent, Space.lift, descentPairing, lift_polyVector_blockDatum_eq_zero	「降下」「持ち上げ」が複数の意味で使われ、二つの降下の関係が等式で書かれていない	混（下請け）
+2-onelift	C-7	T10	F3	FalseLifts/BottomOfTower.lean:270; :283	HasIntegralBlockRatio, IsAnnihilatingRow	選んだ素点かどうかを chosen : Prop と j.isLeft で渡し、二つの述語で向きが逆	確（下請け）
+2-onelift	C-8	T10	F7,F9	FalseLifts/BottomOfTower.lean:1355; :1347	HyperplaneSumsAnnihilate, blockAction, hyperplaneSum	HyperplaneSumsAnnihilate が指標を掛けて戻していて、χ が本質的に入るように見える	推（下請け）
+2-onelift	C-9	T10	F2,F8	FalseLifts/HyperbolicPlaneStep.lean:277; :336	exists_norm_theta_sub_zeroTerm_le, bddAbove_lift, norm_theta_sub_zeroTerm_le	定数 K と有理点 γ が名無しで、有界性が ∃ K・BddAbove・引数 B の三通り	確（下請け）
+2-onelift	C-10	T10	F7,F1	FalseLifts/HyperbolicPlaneStep.lean:198	exists_col_k_mem_latticeBall	存在の中に含意があり、数 2 と 2/height が直書き	確（下請け）
+2-onelift	C-11a	T10	F7	FalseLifts/BottomOfTower.lean:920; :1236	translatedBlockLevel_spec, blockDatumPhase_spec, finiteOrbitMean_spec	_spec の結論が連言で、let で始まる主張が 10 組ある	確（下請け）
+2-onelift	C-11b	T18	F9	FalseLifts/BottomOfTower.lean:305; :1235	maximalMinorAnnihilatingRow_spec, blockDatumPhase_spec, assembleAtPlaces_spec	docstring が存在しない補題名を指すだけ	確（下請け）
+2-onelift	C-11c	T18	F9	FalseLifts/BottomOfTower.lean:293; :1223	maximalMinorAnnihilatingRow, blockDatumPhase	定義の docstring が補題の主張になっていて、何の数か分からない	確（下請け）
+2-onelift	C-11d	T10	F9	FalseLifts/BottomOfTower.lean:817	integralBoxEntries_spec	_spec が rfl	確（下請け）
+2-onelift	C-12	T10	F6	FalseLifts/BottomOfTower.lean:298	maximalMinorAnnihilatingRow	名前に minor とあるが中身は行を最大の成分で割ったもの	混（下請け）
+2-onelift	C-13	T10	F7	FalseLifts/BottomOfTower.lean:467; :1306	factorialIdele, factorialBox, mem_of_nested_cosets	証明の都合で選んだ i! を法とする類の列が主張に出て、他の場合と言い方が違う	確（下請け）
+2-onelift	C-14	T10	F5,F2	FalseLifts/PeriodsOfFalseLifts.lean:347; :352	stdClassSum_gramForm_kernelVector_eq_zero	同変な共役線形写像 C の条件と h_kernels の ∃ c g b φ が長い式のまま何度もくり返される	混（下請け）
+2-onelift	C-15	T10	F7	FalseLifts/PeriodsOfFalseLifts.lean:358; :558	stdClassSum_period_eq_zero	最終定理の結論が let f …; 不変性 ∧ 周期が 0 の連言	確（下請け）
+2-onelift	C-16a	T10	F6	FalseLifts/BottomOfTower.lean:1437; FalseLifts/PeriodsOfFalseLifts.lean:132		同じ仮定の名前（hQ/h_ramified/h_twist、h_sums/h_hyperplane/h_reflect）が 3 ファイルで違う	確（下請け）
+2-onelift	C-16b	T10	F6	FalseLifts/BottomOfTower.lean:1357; FalseLifts/PeriodsOfFalseLifts.lean:578	placeAt, chosenPlace	形式・剰余指標・素点・分裂・線形形式の記号がファイルごとに違う	確（下請け）
+2-onelift	C-16c	T10	F6	FalseLifts/HyperbolicPlaneStep.lean:103; :443	DescentsVanish, projOn, schrodingerOp, cosetIndicator	S が「真空である素点」と「真空でない素点」、空間の両方に使われ、ι・k・t・v・m も多義	確（下請け）
+2-onelift	C-16d	T10	F6	FalseLifts/BottomOfTower.lean	levelGroup, stdLevel, principalLevel	level が素点の集合と部分群の両方を指す	確（下請け）
+2-onelift	C-17	T10	F9	FalseLifts/PeriodsOfFalseLifts.lean:131; FalseLifts/BottomOfTower.lean:1567	descentsVanish_hyperbolicSum, eq_zero_of_forall_map_translate_highestVector_eq_zero	「最高ベクトルで示して全ベクトルに広げる」一歩が補題にならず証明の後半に埋まっている	確（下請け）
+2-onelift	C-18	T10	F7,F9	FalseLifts/PeriodsOfFalseLifts.lean:637	stdClassSum_period_eq_zero	引数が 20 個を超え、f を等式の仮定で受け、K の条件が連言と存在の入れ子	確（下請け）
+2-onelift	C-19	T10	F4	FalseLifts/PeriodsOfFalseLifts.lean:693; ComparisonOperator/GluedLattices.lean:139	DividedSplitting	DividedSplitting の引数 z : r ↪ l に条件がなく使われない	確（下請け）
+2-onelift	C-20	T10	F5	FalseLifts/BottomOfTower.lean:730; UpperBound/Objects/AuxiliaryPair.lean:217	translatedBlockFn, residueBlockDatum, blockDatum, blockDatum_val	ブロックデータ Ψ_bl が三つの顔で書かれ、A=1 の関数に名前がない	混（下請け）
+2-onelift	C-21	T10	F9	FalseLifts/BottomOfTower.lean:717; :1070	mem_levelGroup_of_reduceAt	三角性を inclMatrix との積の等式や成分の条件で書き、同じ補題で二つの書き方が混ざる	混（下請け）
+2-onelift	C-22	T10	F7	FalseLifts/BottomOfTower.lean:434	finiteOrbitMean, finite_range_levelTranslate	finiteOrbitMean が有限性の証明を引数に取る場当たりの平均として定義されている	混（下請け）
+2-onelift	C-23	T10	F1	FalseLifts/HyperbolicPlaneStep.lean:68	eq_zero_of_heckePolyOp_eq_zero	小さい根の閾値 q^(card m + 1) の意味が主張にない	確（下請け）
+2-onelift	C-24	T10	F9	FalseLifts/HyperbolicPlaneStep.lean:445; FalseLifts/PeriodsOfFalseLifts.lean:167	descentsVanish_add_planes	w の四つの条件が「レベル外」の一語にまとまらず、それぞれの役割が読めない	確（下請け）
+2-onelift	C-25	T10	F9	FalseLifts/BottomOfTower.lean:270	HasIntegralBlockRatio	ブロック比 x″x′⁻¹ が対象として定義されず、成分の付値で毎回書かれる	確（下請け）
+2-onelift	C-26	T10	F5	FalseLifts/BottomOfTower.lean:194; Lib/LocalGL/Green/TauFunctions.lean:154	hyperplaneGroup, hyperplaneSum, coeff_hyperplaneSum_eq_ite	同じ集合が Lib では if の条件、New では部分群として二度現れる	混（下請け）
+2-onelift	C-27a	T18	F9	FalseLifts/PeriodsOfFalseLifts.lean:24	lift_polyVector_blockDatum_eq_zero	冒頭の「調和多項式」が主張に出てこない	混（下請け）
+2-onelift	C-27b	T18	F9	FalseLifts/BottomOfTower.lean:1228	blockDatumPhase	docstring の条件と仮定 supportedOn の関係が確かめられない	推（下請け）
+2-onelift	C-27c	T18	F9	FalseLifts/BottomOfTower.lean:9; :1126	descentPairing	冒頭が言う u・P・g が variable で入り、量化の場所が分からない	確（下請け）
+2-onelift	C-27d	T18	F9	FalseLifts/HyperbolicPlaneStep.lean:386		docstring は q の冪、Lean は √q の冪で書く	確（下請け）
+2-onelift	C-27e	T18	F9	FalseLifts/PeriodsOfFalseLifts.lean:193	realShiftedVacuum	realShiftedVacuum 周りの docstring が短く、何のための対象か分からない	混（下請け）
+2-onelift	C-28	T10	F9	FalseLifts/HyperbolicPlaneStep.lean:427; :452	DescentsVanish.of_isEmpty, descentsVanish_add_planes	一枚足す補題が独立しておらず、帰納の途中で添字型を取り替えている	確（下請け）
+2-onelift	D-1	T11	F2,F7	HeckeValues/CharacterLift.lean:737; HeckeValues/AlgebraicPartSize.lean:371	map_trivialLift, exists_norm_map_inner_trivialLift_eq_mul, exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize, trivialLiftLogConstant	共役のノルムの式で定数が三段の ∃ になり、半分は既に名前があるのに主張は ∃ のまま	確（下請け）
+2-onelift	D-2	T11	F1	HeckeValues/AlgebraicPartSize.lean:89; :142	normSqAt_trivialLift_le, chosenGroupOrder_mul_denomBound_sq_le, norm_map_integralAlgebraicPart_le, trivialLiftLogConstant_spec	x^30・x^33・x^34・4f・8f が主張に直書きで積み上がる	確（下請け）
+2-onelift	D-3	T07	F1,F4,F7	HeckeValues/TwistedValueHeights.lean:353; :602; Determinant/Twist/FitTwists.lean:105	RankOneIndex, monomialKernelTestForm, monomialKernelTestForm_spec, IsMainPair	ブロック 12・4・4・2z−20 が型と主張に直書きで、z ≥ 10 が card = 2z に隠れている	確（下請け）
+2-onelift	D-4	T11	F6,F5	HeckeValues/CharacterLift.lean:252; HeckeValues/CharacterLiftNorm.lean:104	LValueData.trivialLift, CriticalPair.trivialLift	trivialLift が二つあり、trivial が何を指すか docstring ごとに違う	確（下請け）
+2-onelift	D-5	T12	F5,F8,F6	HeckeValues/AlgebraicPartIntegrality.lean:186; HeckeValues/CentralAction.lean:283	weylGauge, integralForms, integralAway, embValRing	「ℓ で整」の言い方が五通り、ℓ 進の埋め込みの型が四通りある	混（下請け）
+2-onelift	D-6	T12	F4,F6	HeckeValues/AlgebraicPartIntegrality.lean:63	TameChar.IsIntegralMeasure, kernelPairing, TrivialLiftIndex, pointDatum	IsIntegralMeasure は ϑ を取るが Q しか使わず、中身は群環の元なのに ∃ で展開してある	確（下請け）
+2-onelift	D-7	T11	F4	HeckeValues/CharacterLift.lean:123; Derivatives/Field/ChosenPlaces.lean:287	LValueData, CriticalPair, TameChar, detPeriod	指標とその重さ・tame part を並べて持ち HasWeight で結ぶ形で、決まる量も欄にある	混（下請け）
+2-onelift	D-8	T11	F7	HeckeValues/CharacterLift.lean:114; HeckeValues/TwistedValueHeights.lean:319	arbitraryIndexEmbedding, nonempty_unit_embedding, descentPair, testColumn	直線を入れる添字が Nonempty.some で選ばれ、選び方によらないことが主張にない	確（下請け）
+2-onelift	D-9	T11	F5,F6	HeckeValues/CharacterLift.lean:167; HeckeValues/TwistedValueHeights.lean:298	kernelValue, kernelForm, pointKernel, modKernelStdSpace	同じテータ核の別の姿に別の名前が付き、どれがどれの特殊化か読めない	混（下請け）
+2-onelift	D-10	T11	F5,F8	HeckeValues/CharacterLift.lean:247; HeckeValues/CentralAction.lean:283	LValueData.chosenLevel, Data.chosenLevel, TrivialLiftIndex, liftPoint	U(1) の類数・類の添字・主合同レベル・安定化群の条件が別々の形で出る	確（下請け）
+2-onelift	D-11a	T18	F9	HeckeValues/AlgebraicPartSize.lean:298; :315	trivialLiftVolumeFactor, trivialLiftLogConstant_spec, trivialLiftLogConstant	trivialLiftVolumeFactor の docstring が古い存在定理の文で、_spec は無い定理名を指す	確（下請け）
+2-onelift	D-11b	T11	F6	HeckeValues/AlgebraicPartSize.lean:294	trivialLiftLogError	trivialLiftLogError は error という名前だが中身は L 値の対数で、k が自由変数	確（下請け）
+2-onelift	D-12a	T11	F7	HeckeValues/AlgebraicPartSize.lean:315	trivialLiftLogConstant_spec	定数の仕様という名の _spec に別々の三つの事実が束ねられている	確（下請け）
+2-onelift	D-12b	T11	F7,F6	HeckeValues/AlgebraicPartSize.lean:188	starConjugateEmbedding_spec	starConjugateEmbedding_spec の連言で一つ目は rfl に近く、名前の Embedding も合わない	確（下請け）
+2-onelift	D-12c	T11	F7	HeckeValues/AlgebraicPartSize.lean:462	emptyRowPair_spec	emptyRowPair_spec が連言で束ねられている	確（下請け）
+2-onelift	D-12d	T07	F7	HeckeValues/TwistedValueHeights.lean:602	monomialKernelTestForm_spec	monomialKernelTestForm_spec が内積の公式と IsTestForm の連言	確（下請け）
+2-onelift	D-13	T11	F6,F4	HeckeValues/CharacterLiftNorm.lean:72; HeckeValues/AlgebraicPartSize.lean:472	HasEmptyRow, HasLiftRank, HasEmptyRow.hasLiftRank	HasEmptyRow・flat・行の長さ 0 の三通りの言い方があり、HasLiftRank を抱えている	確（下請け）
+2-onelift	D-14	T11	F6	HeckeValues/CharacterLift.lean; HeckeValues/CentralAction.lean		m・q・p・l・z・c・X・H・j・t・ψ・χ や tame character・normalized が別々の意味で使われる	確（下請け）
+2-onelift	D-15	T01	F3	HeckeValues/TwistedValueHeights.lean:320; UpperBound/Objects/Rows.lean:113	levelModulus, twistModulus	levelModulus c (b : Bool) の真偽値で法 M か M·Q かを選び、false が何を消すか読めない	確（下請け）
+2-onelift	D-16	T04	F1	HeckeValues/AlgebraicPartSize.lean:57; :148	sqrt_weylNormSq_pointKernel_le	核の値の上界が主張に式のまま書かれ、証明でもう一度書かれる	確（下請け）
+2-onelift	D-17	T12	F1	HeckeValues/CharacterLiftNorm.lean:81; HeckeValues/AlgebraicPartIntegrality.lean:184	denomBound	denomBound の指数が名前のない式で、2z は階数 card n なのに p.z で書かれる	確（下請け）
+2-onelift	D-18	T07	F7	HeckeValues/TwistedValueHeights.lean:456	isTestForm_trivialLiftClassSum_pointForm, integralWeylCoefficients	仮定 h_fix が全ての標数 0 の体上の GL の族で全称化された証明の都合の形	混（下請け）
+2-onelift	D-19a	T11	F5	HeckeValues/CentralAction.lean:117; :125	commute_algFormRep_scalarFin, algFormRep_scalarFin_apply_comm	Commute の補題とその適用形が二本ある	確（下請け）
+2-onelift	D-19b	T11	F5	HeckeValues/CentralAction.lean:276; :328		仮定がまったく同じ二つの定理があり、前者は後者のためだけに使われる	確（下請け）
+2-onelift	D-19c	T18	F9	HeckeValues/CentralAction.lean; HeckeValues/AlgebraicPartIntegrality.lean		docstring の同じ前置きが六回・九回くり返される	確（下請け）
+2-onelift	D-19d	T11	F5	HeckeValues/CharacterLift.lean:405; HeckeValues/TwistedValueHeights.lean:292	kernelForm_of_rowLength_eq_zero, kernelForm_eq_modKernelStdSpace_of_hasEmptyRow	行が空のときの核の座標の補題が二本ある	確（下請け）
+2-onelift	D-19e	T11	F5	HeckeValues/AlgebraicPartIntegrality.lean:133; HeckeValues/CharacterLiftNorm.lean:105	smul_kernelForm_apply, CriticalPair.trivialLift, algPartLiftScale	正規化の係数 vacuumScale^n (π̄·jetScale)^J が三か所に同じ式で出る	混（下請け）
+2-onelift	D-20	T11	F8	HeckeValues/AlgebraicPartIntegrality.lean:316; HeckeValues/AlgebraicPartSize.lean:377	algPart, normSqAt, trivialLift	‖φ‖² の型が ℂ・ℝ・inner など場所ごとに違う	確（下請け）
+2-onelift	D-21	T07	F2	HeckeValues/TwistedValueHeights.lean:105; :164	exists_norm_le_norm_twisted_classSum, exists_mul_eq_norm_map_le_norm_map_mul	鳩の巣で z・χ・φ を ∃ で選び、元の直交関係の等式が主張になっていない	推（下請け）
+2-onelift	D-22a	T18	F9	HeckeValues/PeriodAtOne.lean	detPeriod, detPeriod_insert	PeriodAtOne の題・名前空間・ファイル名が中身と合わず、他の OneLift から使われない	混（下請け）
+2-onelift	D-22b	T18	F9	HeckeValues/CharacterLift.lean:89; :540	LevelPlaces.LevelForm.inner_eq_petersson, DescentPair.heckePolyOnForms_liftHeckeRoot_eq_zero	CharacterLift に一般の補題が同居している	確（下請け）
+2-onelift	D-22c	T11	F6	HeckeValues/CharacterLift.lean:123	LValueData, CriticalPair.lValueData	LValueData の名前が中身（U(1) からの持ち上げのデータ）を表さない	確（下請け）
+2-onelift	D-22d	T11	F6	UpperBound/Objects/LiftChains.lean:426	chosenGroupOrder	chosenGroupOrder の名前から安定化群の位数の公倍数という役割が読めない	確（下請け）
+2-onelift	D-22e	T18	F9	HeckeValues/TwistedValueHeights.lean:78; :164		一般補題や純粋な群論の補題が New.Data 名前空間に置かれている	確（下請け）
+2-onelift	D-23	T11	F7,F5	HeckeValues/CharacterLift.lean:617; :737	map_trivialLift, map_pairWeilFinite_blockDatum	共役データを等式の仮定でつなぎ、同じ共役データを二通りに述べている	混（下請け）
+2-onelift	D-24a	T11	F5	HeckeValues/AlgebraicPartIntegrality.lean:106	vacuumScale	vacuumScale ^ card (n × Unit) と ^ card n が同じ数を二通りに書く	確（下請け）
+2-onelift	D-24b	T01	F3,F9	HeckeValues/AlgebraicPartIntegrality.lean:94; Reduction/Data/Magnitudes.lean:174	HasLogUpper, HasLogBound, le_of_hasLogBound	名前のない instance が真偽値で上界／下界を選び、大きさの不等式が型クラス探索で出る	確（下請け）
+2-onelift	D-24c	T11	F9	HeckeValues/TwistedValueHeights.lean:372; :615	TameChar.one	主張の中の略記だけの let u := TameChar.one で .one と u が混ざる	確（下請け）
+2-onelift	D-24d	T11	F6	HeckeValues/TwistedValueHeights.lean:319	testColumn	testColumn の引数名がほかと違う	確（下請け）
+2-onelift	D-24e	T18	F9	HeckeValues/AlgebraicPartSize.lean:472	HasEmptyRow.hasLiftRank	HasEmptyRow.hasLiftRank に docstring がない	確（下請け）
+2-onelift	D-24f	T11	F9	HeckeValues/AlgebraicPartSize.lean:440	emptyRowPair	emptyRowPair の docstring が中身を言わず、偶数性は _spec 側で要求する	確（下請け）
+2-onelift	D-24g	T11	F8	HeckeValues/CentralAction.lean:44	centralRep, normalizedCentralOp	U(1) の元の表し方が三つあり、変換が主張に出る	確（下請け）
+2-onelift	D-24h	T11	F9	HeckeValues/CharacterLift.lean:183	charW_hasWeight, charV_hasWeight	X に依存する事実を instance で運んでいる	確（下請け）

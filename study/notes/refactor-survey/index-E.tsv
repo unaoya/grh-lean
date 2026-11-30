@@ -1,0 +1,262 @@
+report	id	topic	types	place	decls	summary	certainty
+spanning	1a	T16	F4,F9	Unfolding/Setup.lean:62	Filling,ten_pow_five_le_varrho,pow_le_k,pow_chain	Filling は 42 フィールドで、Shape だけの条件や導けそうな重複（one_le_b など）を含む	混
+spanning	1b	T16	F4	Unfolding/Setup.lean:527	Filling.sourceLevel,IsAdmissible.sourceLevel_eq	選ぶもの sourceLevel が IsAdmissible で principalLevel.comap と等式で決まる	確
+spanning	2	T16	F4,F1	Unfolding/Setup.lean:525	Filling.IsAdmissible,five_le_N,N_le,scaledSiegelConst_le	大きさの仮定が Filling と IsAdmissible に分かれ、6 定数を組んだ一つの不等式もある	確
+spanning	3	T15	F4,F1	Bessel/Basic.lean:1067	BesselSystem,bandLimit,deg,hasSchurBound	BesselSystem は 14 フィールドで評価用データを含み、deg は型から決まり、b^5 などを直に持つ	確
+spanning	4	T15	F7,F2	Bessel/FillingData.lean:344	exists_besselSystem,Data.filling,IsDiscreteSeriesBessel.exists_eq_besselAverage	Data.filling の Bessel 系が choose で取られ、W=besselAverage の作り方が定義から見えない	確
+spanning	5	T15	F5,F4,F1	Frames/RealShells.lean:75	IsCutBessel,RealPlaceSizes,rho_eq,BesselSystem.irreducible	IsCutBessel と BesselSystem が同じ束を二度持ち、ρ が等式で決まり、大きさ条件が強さを変えて並ぶ	確
+spanning	6	T15	F1	Bessel/Basic.lean:881	InCut,IsCutPair.lt_besselLength_of_ne,scaledBesselLength,residueDomain	切断の半径 b^(6n+2)、b^26、b^27、b^(37n) などが名前なしで直書きでくり返される	確
+spanning	7	T16	F5,F6	Bessel/Basic.lean:669	frameDisc,gramDiscReal,termDisc,frameProducts	枠のグラム行列 Z と判別式 𝗀 が何重にも別の名前で定義されている	混
+spanning	8	T16	F5,F9	RemainingTerms/OrbitSize.lean:62	orbitBound,levelGauge,termSize,maxGauge	M^(2min(ϱ,j)f)·gauge が orbitBound と levelGauge に別々に書かれ、termSize の説明と定義がずれる	確
+spanning	9	T15	F5	Bessel/OpenCellBound.lean:551	IsOpenCellBound,IsKernelBound	IsOpenCellBound と IsKernelBound はほぼ同じ構造体	確
+spanning	10	T16	F5,F1	Unfolding/MomentBounds.lean:445	sum_secondMoment_le,HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le	同じ第二モーメントの評価が四つの層でくり返され、誤差 b⁻¹² などが直書き	混
+spanning	11	T16	F1	SecondMoment/FewTranslates.lean:411	IsSpread,isSpread_of_second_moment	補題が IsSpread B (3/2·ε) の形で仮定し、結論に 16ε、5/2 などが出る	確
+spanning	12	T15	F3	Bessel/Basic.lean:957	FullOrCut,FullOrCut.select,BesselSystem.besselFn,IsCutPair	FullOrCut で W と W♭ を選び、使う側は片方だけを使う	確
+spanning	13	T16	F3	Unfolding/Climbing.lean:167	actionAt,FrameVector,vectorFixer,MeetsAt	M の上の共役な素点を Bool で選び、作用を Bool で切り替える	確
+spanning	14	T16	F3	RemainingTerms/Data.lean:87	cellRank,cellRankSecondMoment,HasCellRank,termSize	胞体の階数は無いとき 0、モーメントは if で切り替え、最上の胞体かを大小比較で表す	確
+spanning	15	T16	F6	Frames/Correlations.lean:138	Floors.Gauge,PlaceData.IsNear,Filling.IsStable,IsCutPair	gauge・near・stable・cut・Size・Data・admissible などの語が別の意味で使われる	混
+spanning	16	T17	F4	Frames/Levels.lean:71	PlaceData,Gauge,IsLatticeData	PlaceData と Gauge で選ぶものが後で等式で決まり、連言がフィールドに束ねてある	確
+spanning	17	T15	F1	Bessel/Basic.lean:943	HasLocalBounds,pairingBoundSq,HasSchurBound,IsDecayMajorant	局所評価の定数（2000n⁹、n⁷、10⁵n⁴ など）が定義の中に直書きされている	確
+spanning	18	T17	F1	MainTerm/FillingLevel.lean:98	IsFillingData,IsLargeLatticeData,positionBall	Frames と MainTerm で次元や指数（6ϱ+13、99n、P^20 など）が直書きされている	確
+spanning	19	T16	F4	Unfolding/PoincareSeries.lean:73	Fits,IsDiscreteSeriesBessel,fitScale,fitChange	Fits は引数 8・フィールド 7 で証人が引数に出て、l だけの条件も混ざる	確
+spanning	20	T16	F5,F6	SecondMoment/SpanningTheorem.lean:130	chosenGL,ResidueGL,levelRepresentation,poincare	有限群・表現・冪等元・ポアンカレ写像が D 側と S 側で二重になっている	混
+spanning	21	T16	F5,F8	RemainingTerms/Size.lean:75	secondMoment,linkSecondMoment	secondMoment と linkSecondMoment で正規化も型（ℝ と ℝ≥0∞）も違う	確
+spanning	22	T16	F7	Unfolding/Setup.lean:410	orbitMinima,residueDomain,residueShift,IsCutPair.majorant_spec	代表系を埋め込みの最小元で定義するなど、証明の都合で決まった定義	確
+spanning	23	T16	F4	RemainingTerms/Cut.lean:456	LinkSplitting,nonempty_linkSplitting	LinkSplitting が結論の判別式の不等式までフィールドに持つ	混
+spanning	24	T18	F9	Unfolding/Moments.lean:450	HasPrimitiveRoot5040,WeilData	HasPrimitiveRoot5040 と WeilData が全体に通され、どこで本当に要るか読めない	混
+spanning	25a	T16	F9	RemainingTerms/Sum.lean	termSize	Sum.lean 冒頭の termSize の説明と定義がずれる（候補 8）	確
+spanning	25b	T16	F9	Unfolding/AmplitudeSums.lean	Filling.IsAdmissible	IsAdmissible の要約がファイルごとに違い、実際のフィールドと合わない	確
+spanning	25c	T18	F9	Unfolding/Moments.lean:88	HasAmplitudeBlocks	HasAmplitudeBlocks の意味を述べる同じ段落が 9 回くり返される	確
+spanning	25d	T16	F9,F4	Unfolding/Setup.lean:62	Filling,M_le_b_pow,le_M	Filling の docstring が他から導ける M の上下界を独立の条件として書く	推
+2-spanning-bessel-mainterm	1	T15	F1	Bessel/FillingData.lean:344	exists_besselSystem,InCut,IsDecayMajorant,mul_sqrt_mul_pow_le_pow	ベッセル関数の存在で指数（b^(5n)、9r²、400r² など）が段ごとに積み上がり主張に直書き	確
+2-spanning-bessel-mainterm	2	T15	F1	Bessel/OpenCellBound.lean:478	scale_mul_le_pow,lintegral_gramSection_integral_le,pairingBoundSq,HasSchurBound	開胞体の評価で P の冪が 12→18・25→…→10⁵n⁴ と鎖になり直書きされる	確
+2-spanning-bessel-mainterm	3	T16	F1	MainTerm/GlobalSieve.lean:1149	sieve,boundsDecay_prod,sq_sum_globalWeight_le,sieve_constant_le	篩の誤差の指数 2000n⁹→2403n⁹f→(1+b⁻⁴) が直書きで積み上がる	確
+2-spanning-bessel-mainterm	4	T16	F1	SecondMoment/SpanningTheorem.lean:269	isNearIsometry_e₀_comp_scaledPoincare,isSpread_goodPoincare,IsSpread	第二モーメントから enough_forms まで 5b⁻⁴、9b⁻⁴、(8b²)⁻¹、3/2 などが直書き	確
+2-spanning-bessel-mainterm	5	T16	F4,F6,F7	MainTerm/SieveSystem.lean:63	SieveSystem,integrable_and_integral_update,integrable_and_integral_sum_update	SieveSystem は連言のフィールド、ℕ 添字の頭、ファイルごとに違う質量の界の名前を持つ	確
+2-spanning-bessel-mainterm	6	T16	F5,F6	MainTerm/GlobalSieve.lean:1158	sieve,gramScalar_mul_headDensity,prod_bandLimit_eq_gram,scaledHead	頭の表し方が 5 通りあり、同じ let x … let y … が 4 つの主張にくり返される	確
+2-spanning-bessel-mainterm	7	T16	F4,F7	MainTerm/SiegelTopBound.lean:647	sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity,NamesLink,siegel_constant_eq	ジーゲルの段の 5 つの主張が同じ長い仮定の列を持ち、R を等式の仮定で入れる	確
+2-spanning-bessel-mainterm	8a	T16	F4	MainTerm/FillingLevel.lean:121	exists_places_integralOff,exists_integralPlace,exists_isFillingData	T が十分大きいという条件が 5 つの仮定に分かれて通され、説明文も 10 回くり返す	確
+2-spanning-bessel-mainterm	8b	T17	F1	MainTerm/FillingLevel.lean:98	IsFillingData,PlaceData	PlaceData の型（6ϱ+13 など）が 18 行に直書きされる	確
+2-spanning-bessel-mainterm	9	T15	F4,F5,F7	Bessel/Basic.lean:971	IsDecayMajorant,IsCutPair,cutDecayMajorant,cutDecayBound	IsCutPair の優関数が選ぶものの形なのに最小のものに固定され、定義から出るフィールドもある	確
+2-spanning-bessel-mainterm	10	T15	F7,F2	Bessel/FillingData.lean:344	exists_besselSystem,Data.besselSystem,normalizedBesselAverage,IsDiscreteSeriesBessel	ベッセル系の choose に入るのは 3 つの存在だけで、残りはもう定義になっている	確
+2-spanning-bessel-mainterm	11	T15	F4,F5	Bessel/OpenCellBound.lean:551	IsOpenCellBound,IsKernelBound,exists_isOpenCellBound	IsOpenCellBound・IsKernelBound は結論を束ねた述語で、証人が引数に出ている	確
+2-spanning-bessel-mainterm	12	T15	F4	Bessel/GramSection.lean:71	IsBoundedInCell,mem_openCell_iff	IsBoundedInCell が一つの P で三つの量を抑え、𝗀 の下界の仮定と二重の書き方になる	確
+2-spanning-bessel-mainterm	13a	T17	F4	MainTerm/FillingLevel.lean:98	IsFillingData,psi_eq,levelUnit_eq	IsFillingData の P.ψ と F.levelUnit が選ぶものの顔をして等式で決まる	確
+2-spanning-bessel-mainterm	13b	T15	F4,F7	Bessel/LargeFunction.lean:57	UnitarySignFrame,unitarySignFrameY	UnitarySignFrame の枠が Nonempty.some で取られる	確
+2-spanning-bessel-mainterm	13c	T15	F4,F5,F2	Bessel/LargeFunction.lean:64	IsDiscreteSeriesBessel,deg_eq,integral_dsKernel_mul	IsDiscreteSeriesBessel が決まる deg、∃ のフィールド、二つの形の再生性を持つ	確
+2-spanning-bessel-mainterm	13d	T15	F2,F5	Bessel/Basic.lean:910	HasSchurBound,HasDerivWords,derivativeKernel	HasSchurBound が定義の中に微分の族の ∃ を持ち、HasDerivWords と並ぶ	確
+2-spanning-bessel-mainterm	14	T16	F5	MainTerm/GlobalToLocal.lean:653	besselOrbitalIntegral,normalizedOrbitalIntegral	無限素点の軌道積分と正規化のスカラーに名前がなく、展開形でくり返される	確
+2-spanning-bessel-mainterm	15	T16	F5,F7,F9	MainTerm/SiegelTopBound.lean:255	scaledSiegelConst_eq_and_massRatio_le,scaledSiegelConst	連言の真ん中が定義の言い換えで、docstring は存在の形で説明する	確
+2-spanning-bessel-mainterm	16a	T16	F6	MainTerm/FillingLevel.lean:58	cosetAmplitude,hasSum_besselOrbitalIntegral_cosetAmplitude,entry_mem_entrySet	cosetAmplitude の符号の向き（u γ u'⁻¹ など）が補題ごとに違う	確
+2-spanning-bessel-mainterm	16b	T16	F5	MainTerm/GlobalToLocal.lean:213	entry_mem_entrySet,head_and_last_mem_entrySet,orbitPoint_top_translateByClassReps_inv,mem_unitaryLevel_iff	有限素点の同じ対象についてほぼ同じ補題が二つ・三つある	確
+2-spanning-bessel-mainterm	17	T15	F5	Bessel/GramSection.lean:258	norm_sectionMatrix_le_pow,piKernel,pairKernel,exists_eq_mul_gramSection_mul	Bessel にほぼ同じ補題（sectionMatrix の評価、piKernel と pairKernel など）が多い	確
+2-spanning-bessel-mainterm	18	T15	F5	Bessel/SobolevBound.lean:141	fixerHaar,Shape.fixerMeasure,Shape.FixerFactors,gramSectionMeasure	枠の固定群の測度と型が二通り以上あり、略記が後のファイルで初めて定義される	確
+2-spanning-bessel-mainterm	19a	T15	F5	Bessel/Orthonormality.lean:82	BesselSystem.irreducible,formalDegree,dsCoeffInFrame	e_λ の核、既約性、U(κ) が名前なしでくり返し書かれる	確
+2-spanning-bessel-mainterm	19b	T10	F5	Multiplicities/EqualMultiplicities.lean	formRep,typeKernel,HasGap	Multiplicities で長い型やインスタンス引数が名前なしでくり返される	確
+2-spanning-bessel-mainterm	20	T10	F7,F5	Multiplicities/EqualMultiplicities.lean:172	rallisTermCoefficient,rallisHeckeOperator,rallisOnGood	ラリスの項で係数を割ってから同じ数を掛け戻し、Hecke 作用素が ∃ のまま	混
+2-spanning-bessel-mainterm	21	T10	F3,F7	Multiplicities/HeckeEigensystems.lean:288	heckeOperator,eigenPart,heckeEigenvalue	heckeOperator と eigenPart の添字に分裂しない素点と i>r が入り、固有値を内積の商で定義	確
+2-spanning-bessel-mainterm	22	T16	F3	MainTerm/FillingLevel.lean:58	cosetAmplitude,FullOrCut	side : FullOrCut を持ち回るが MainTerm の主張は .cut だけ	確
+2-spanning-bessel-mainterm	23	T16	F3,F7	Bessel/GramSection.lean:585	gramSection,headWeight,kloostermanSum,unitOrOne	if … then … else 0 で外側に値を付ける定義が多い	確
+2-spanning-bessel-mainterm	24	T16	F3	MainTerm/FiniteSieveSystem.lean:122	norm_floorForm_div_massRatio_le	一つの補題に二つの場合を ∨ の仮定で入れている	確
+2-spanning-bessel-mainterm	25	T16	F3	MainTerm/FiniteSieveSystem.lean:225	goodIdempotentAbove,chosenPlaces	二つの水準素数を Fin 2 で持ち、0 番だけが得を取る別の役をする	混
+2-spanning-bessel-mainterm	26	T16	F6	Bessel/GramSection.lean:62	Shape.openCell,IsOpenElement,termDisc	胞体・開が三つの別の条件を指し、大胞体に定義がない	確
+2-spanning-bessel-mainterm	27	T16	F6	MainTerm/GlobalSieve.lean:544	lastEntryDensity,densitySum,massRatio,sphereMass	density・mass が多くの別の量に付く	確
+2-spanning-bessel-mainterm	28	T16	F6	MainTerm/HeckeEigensystems.lean:49	S,T,D,M	S・T・D・b・M・N・f・ρ などの一文字の名前が別の意味で衝突する	確
+2-spanning-bessel-mainterm	29	T02	F6	Bessel/LargeFunction.lean:38	HCParam.HasLargeGap,HCParam.HasGap,gapThreshold	三つの隙間の述語があり、その関係が書かれていない	混
+2-spanning-bessel-mainterm	30a	T16	F6	Bessel/GramSection.lean:125	oneSubNormSqInvCorner,bandLimit,besselGraph,normalizingConst	名前が中身を表さない定義（ν²、篩の形式 bandLimit、各種定数など）	確
+2-spanning-bessel-mainterm	30b	T16	F9	MainTerm/BadTypes.lean	BadTypes,PositiveType,FillingLevel	ファイルの中身と名前・使い先が合わない（Basic.lean に大域の対象など）	確
+2-spanning-bessel-mainterm	31	T16	F6,F5	MainTerm/Frequencies.lean:292	sum_height_inv_cube_le,frequency_term_le	高さ [ν]_v に定義がなく、式が毎回展開される	確
+2-spanning-bessel-mainterm	32a	T16	F7	Bessel/CutTailBound.lean:344	besselAverageMajorant,cutDecayMajorant,denominatorCosetNumerator,derivativeKernel_spec	Rewritten from exists_… で証人を定義にして _spec の連言を付けたものが多い	確
+2-spanning-bessel-mainterm	32b	T16	F9	Bessel/Orthonormality.lean:166	cutPairingScalar,integralOffLift,translatePairingOperator	書き換えた定義の docstring が元の存在定理の文のまま	確
+2-spanning-bessel-mainterm	33	T16	F7	Bessel/CutTailBound.lean:93	hM,hP,hR,hC	等式の仮定（hM : M = 9r² など）で名前を入れている主張	確
+2-spanning-bessel-mainterm	34	T16	F7	MainTerm/EnergyEstimate.lean:180	kPred,normalizingConst,sieve_constant_le	𝔰.k−1 を避けるための引数 kPred が通される	確
+2-spanning-bessel-mainterm	35	T10	F7	Multiplicities/HeckeEigensystems.lean:188	heckeAlgebra,sphericalAlgebra,trace_mul_tupleIdem_eq	heckeAlgebra がすべての空間に一斉に働く作用素の族として定義されている	確
+2-spanning-bessel-mainterm	36a	T16	F7	Bessel/GramSection.lean:108	sectionMatrix,IsSpread,densitySum,BoundsDecay	sectionMatrix の二変数化、BoundsDecay の全称など証明の都合で決まった形	確
+2-spanning-bessel-mainterm	36b	T18	F9	Bessel/Basic.lean:132	seal Finset.sum	seal Finset.sum in などの検査を通すための注釈が点在する	確
+2-spanning-bessel-mainterm	37	T16	F8	Bessel/LargeFunction.lean:496	besselBallVolume,massRatio,linkSecondMoment,pairingBoundSq	ℝ と ℝ≥0∞（と ℝ≥0、ℂ）の行き来が多い	確
+2-spanning-bessel-mainterm	38a	T16	F2	MainTerm/FiniteSieveSystem.lean:219	exists_intermediateGroup_norm_floorForm_div_le,exists_intermediateGroup_sieveSystem	同じ中間群 Z が二つの主張で別々の ∃ として出る	混
+2-spanning-bessel-mainterm	38b	T16	F2	MainTerm/GlobalToLocal.lean:743	exists_isOpenCellBound,exists_unitary_schur_rep,exists_injective_mem_besselU_and_isIntegralOff,exists_amplitudeSum_eq_sum_cosetAmplitude	対象が ∃ で出てくる主張（多連言のものを含む）が多い	確
+2-spanning-bessel-mainterm	39a	T15	F9	Bessel/CutTailBound.lean:364	besselAverageMajorant_spec,normalizedBesselAverage_spec	docstring の m ≤ 301r² と仮定 m+99r² ≤ 400r² の形が違う	確
+2-spanning-bessel-mainterm	39b	T16	F9	MainTerm/SieveSystem.lean	SieveSystem	SieveSystem 冒頭の B₀ と構造体の引数 En が違う	確
+2-spanning-bessel-mainterm	39c	T16	F9	MainTerm/SiegelTopBound.lean:41	Filling.IsAdmissible	IsAdmissible の要約がファイルごとに違う	確
+2-spanning-bessel-mainterm	39d	T15	F6	Bessel/OpenCellBound.lean	BesselSystem	OpenCellBound の説明は scale B、Basic は size parameter b と記号が違う	確
+2-spanning-bessel-mainterm	39e	T16	F6	MainTerm/FiniteSieveSystem.lean:127	pow_chain,half_pow_le_inv_pow_six	証明の中で Filling の別のフィールドと同じ名前を付けている	確
+2-spanning-bessel-mainterm	39f	T17	F9	MainTerm/KloostermanSum.lean:21	PlaceData,HyperbolicBasis	双曲対の数の説明がファイルによって食い違う	推
+2-spanning-bessel-mainterm	39g	T15	F9	Bessel/LargeFunction.lean:401	IsSteep.exists_stationary_point,laplaceIntegrand	停留点の docstring の位相の符号がコードと合うか分からない	推
+2-spanning-bessel-mainterm	39h	T16	F9	SecondMoment/SpanningTheorem.lean:127	goodPoincare,goodProjTranslate	goodPoincare の docstring と定義が合うか確かめられていない	推
+2-spanning-bessel-mainterm	40a	T18	F9	MainTerm/FiniteSieveSystem.lean	FiniteSieveSystem	主張の前の変数が毎回くり返され、名前空間を開かない	確
+2-spanning-bessel-mainterm	40b	T18	F9	MainTerm/GlobalSieve.lean	omit	omit [WeilData E] などが点在し、どの主張がどの仮定を使うかが宣言ごとに違う	確
+2-spanning-bessel-mainterm	40c	T18	F9	Bessel/OpenCellBound.lean	sieve,lintegral_gramSection_integral_le	docstring が主張全体を英文で言い直して長く、同じ記号の説明がくり返される	確
+2-spanning-bessel-mainterm	40d	T16	F9	Bessel/GramSection.lean:137	mem_openCell_iff,gramDiscReal_eq_norm_det_sq_mul,scale_mul_le_pow,exponent_add_le_mul_sq_r	筋の上で要の関係が補題の名前からは見つけにくい所にある	確
+2-spanning-bessel-mainterm	40e	T10	F9	Multiplicities/EqualMultiplicities.lean:475	targetDim_eq_finrank_goodForms_spaceW,targetDim	targetDim が Y₀ の良い形式の次元だと主張からは分からない	確
+2-spanning-frames	C1	T17	F1,F4	Frames/Levels.lean:259	IsCommonBound.lintegral_le,volume_pow_mul_le,correlation_plancherel	99n が構造体 IsCommonBound の条件に入り、そこから j+2、j+6 などと全体に広がる	混
+2-spanning-frames	C2	T17	F1,F4	Frames/Shells.lean:63	Gauge.IsShell	IsShell の条件に 9n、高さの 2 乗、1200n²、400n² が直に入っている	混
+2-spanning-frames	C3	T17	F1	Frames/Shells.lean:247	IsShell.setLIntegral_le,lintegral_le_of_shells	殻の和の指数（2·10⁶n³、10⁵n²、3·10⁸n⁴ など）が段ごとに積み上がる	確
+2-spanning-frames	C4	T17	F1	Frames/Depth.lean:300	floorMassLe_depth_pow,floorsConst,floorConst,headDensity_mul_lintegral_le_mul_pairingNormSq	深さと一つの枠の定数 10⁴n、10⁶n²、4600n、4900n などが直書きされ名前が使われない	確
+2-spanning-frames	C5	T17	F1	Frames/TwoGauges.lean:374	Size.sum_mem_ofSize,GaugesDifferLe.of_succ,floorMassLe_of_chart,closeBelowLift_spec	大きさの番号（5、7、11、17、60n²、99n など）が固定で、別の由来の同じ数 99n もある	混
+2-spanning-frames	C6a	T17	F1	Frames/RealShells.lean:421	floorMassLe,one_le_massBound	階の質量の上界 (πρ²⁴)^k ρ^(9999n) が名前なしで何度も出る	確
+2-spanning-frames	C6b	T17	F1	Frames/RealShells.lean:526	formConst_mul_lintegral_le	殻の和の上界の長い式が名前なしで何度も出る	確
+2-spanning-frames	C6c	T17	F1,F5	Frames/RealBandLimits.lean:664	HasLocalBounds,headWeight,dampedPower	減衰 b^(2000n⁹)·dampedPower と重みの同じ式が 4 回書かれる	確
+2-spanning-frames	C6d	T17	F4	Frames/RealBandLimits.lean:489	deg_pos,h_coeff,deg_le,h_degree	形式次数についての仮定の束が同じ文字で 3 回くり返される	確
+2-spanning-frames	C6e	T17	F1	Frames/RealBandLimits.lean:436	positionBall	位置の球の尺度 b^(6r)ρ^(11n) などが直書きされる	確
+2-spanning-frames	C6f	T17	F1	Frames/RealPlaceGauge.lean:296	RealPlaceSizes	RealPlaceSizes の数（6n+2、8r、s+3n+6、10⁸ など）が直書き	混
+2-spanning-frames	C11a	T17	F1,F4	Frames/StandardLevel.lean:191	IsLargeLatticeData.zeta_le_and_le_card,Gauge.pairs_le	IsLargeLatticeData に 1+2⁻ⁿ、m<9n、53n ≤ card ι が直に入る	確
+2-spanning-frames	C11b	T17	F1	Frames/FixedLines.lean:251	PlaceData,IsFillingData	PlaceData (Fin (k−(6ϱ+13))) … (ϱ+1+2ϱ+5) の型が同じ字面で 6 回以上出る	確
+2-spanning-frames	C11c	T17	F1	Frames/FiniteShells.lean:277	lintegral_shells_le,enorm_floorForm_le	有限素点の殻と深さに 10⁸n⁴、10¹⁰n⁴、200n² などが直書き	混
+2-spanning-frames	C11d	T17	F1	Frames/FixedLines.lean:293	fixedLineExponent,onePlaceVectorFixer	FixedLines に b^10、b^9、b^(6k)、p^r−1 などが直書き	混
+2-spanning-frames	C12a	T17	F2,F5	Frames/FiniteDepth.lean:86	exists_stableProducts_eq_unit_mul_integers,exists_unit_mem_stableProducts,exists_denominator_ideal,exists_gauge_isHead	同じ生成元・尺度・比が別々の ∃ で名無しのまま出る	確
+2-spanning-frames	C12b	T17	F2,F4	Frames/Correlations.lean:138	Gauge.exists_blockKernel,Gauge.exists_commonBound,IsShell.exists_cover	構造体のフィールドの中に ∃ がある	確
+2-spanning-frames	C12c	T17	F2	Frames/StandardLevel.lean:494	exists_isLatticeData,exists_unit_formIntegrandL1Norm_sq_le,exists_centre_of_isNear	基底が ∃ なので PlaceData なども ∃ で出る	確
+2-spanning-frames	C7	T17	F4	Frames/Correlations.lean:138	Gauge,pairs_le,closePairUnit,two_mul_blockRank_le	Gauge に尺度と無関係な条件と証明用のデータ closePairUnit が入っている	混
+2-spanning-frames	C8	T17	F4	Frames/Levels.lean:71	PlaceData,IsLatticeData,boxSet_eq,closePairs_eq	PlaceData の選ぶもの三つが具体化では等式で決まり、条件 4 つが連言の束	確
+2-spanning-frames	C9	T17	F4,F6	Frames/RealPlaceGauge.lean:294	RealPlaceSizes,IsCutBessel,rho_eq,k_eq	RealPlaceSizes・IsCutBessel の引数 ρ、s が等式で決まり、名前が Size と紛れる	確
+2-spanning-frames	C10	T17	F4,F5	Frames/StandardLevel.lean:160	PlaceData.star_levelUnit,IsLatticeData.integral_data	star levelUnit = levelUnit の同じ条件が二度ある	確
+2-spanning-frames	C13a	T17	F4	Frames/Gains.lean:71	partialUnitriangularGroup,IsNear	「左不変で近くない点で 0」の仮定の束が名無しでくり返される	確
+2-spanning-frames	C13b	T17	F4	Frames/Depth.lean:837	HasMatrixSize	「x と xy が M を法として近い」の仮定の束が名無しでくり返される	確
+2-spanning-frames	C13c	T17	F4	Frames/TwoGauges.lean:213	IsNear	TwoGauges の四つ組の仮定が 5 補題にくり返される	確
+2-spanning-frames	C13d	T17	F4	Frames/FiniteDepth.lean:515	IsHead,gauge	頭 p,q に合った尺度の仮定の束が実・有限素点でくり返される	確
+2-spanning-frames	C14	T17	F5,F4	Frames/Lengths.lean:405	Size.IsBalanced,HasShortDual,IsOrthogonalBelow	同じ三条件を IsBalanced は引数 ζ で、HasShortDual は ∃ で書く	確
+2-spanning-frames	C15	T17	F3	Frames/FiniteShells.lean:397	exists_unit_formIntegrandL1Norm_sq_le,enorm_floorForm_le	重みと周波数の二つの型が選言の仮定で二度書かれる	確
+2-spanning-frames	C16	T17	F3,F7	Frames/QuadricVolumes.lean:104	floorModelMeasure	測度が階全体の体積か二次曲面の測度かを測度の等式の if で判定している	確
+2-spanning-frames	C17	T17	F3	Frames/QuadricPlancherel.lean:259	heisenbergElem	自然数 ε と ε ≤ 1 で真偽値を表している	確
+2-spanning-frames	C18	T17	F3	Frames/Levels.lean:153	floorMeasure,weightedSquareSum,climbConst,cutBesselLocalCorrelation	if の連鎖で階の種類を選び、範囲外に dirac 1 などを置く	確
+2-spanning-frames	C19	T17	F3	Frames/Shells.lean:252	lintegral_le_of_shells,formMajorant_sq_le	e < 1 →、j ≠ 0 → などの条件つきの仮定で場合をまとめている	確
+2-spanning-frames	C20	T17	F3	Frames/FixedLines.lean:389	onePlaceVectorFixer,selectedPlaceIndex?,conjugatePlaceBlock?	素点のブロック分けに Option と o.elim を使っている	確
+2-spanning-frames	C21	T17	F7	Frames/BesselVector.lean:64	extendedBesselChar,fiberPairing,stepFunctionExtension	∑ᶠ で一つしかない値を取り出す定義が三つあり、意味が読めない	確
+2-spanning-frames	C22a	T17	F7,F9	Frames/StandardLevel.lean:221	besselSubgroupMeasure_spec,closeBelowLift_spec,minorScalingUnit	Rewritten の定義と _spec の対が 29 あり、定義の docstring が定理の文のまま	確
+2-spanning-frames	C22b	T17	F7	Frames/Depth.lean:549	closeBelowLift,heisenbergSectionCoefficient,stableProductUnit,haarRatio	証明の項をそのまま定義にした読みにくい式（n⁻¹⁻¹ など）がある	確
+2-spanning-frames	C23	T17	F7	Frames/RealShells.lean:328	realDepthIndex,dyadicShell,dyadicShellIndex	最小の添字、最小の 2 冪による定義があり、殻が実・有限で別の形	確
+2-spanning-frames	C24	T17	F7	Frames/OneFrame.lean:379	cutSquare,closeMass	cutSquare が指示関数を ∞*m と ⊓ で書いている	確
+2-spanning-frames	C25	T17	F7	Frames/FiberMeasures.lean:86	Place.normFiberMeasure	normFiberMeasure が Classical.epsilon で定義されている	確
+2-spanning-frames	C26	T17	F9	Frames/Levels.lean:185	PlaceData.blockRank,PlaceData.headDensity,floorModelMeasure	使わない引数 _F でドット記法だけを得ている定義がある	確
+2-spanning-frames	C27	T17	F5	Frames/RealShells.lean:94	dyadicShell,isShell_dyadicShell,lintegral_formMajorant_ne_top,headGaugeRadius_spec	実素点と有限素点で殻・深さ・殻の和などの同じ形が二度書かれる	混
+2-spanning-frames	C28	T17	F5	Frames/StandardLevel.lean:580	boxSet_eq,box_eq,mem_gauge_ofSize_iff,leadingMinor_mem_ofSize	完全に同じ主張・ほぼ同じ主張・連言で束ねただけの補題が多い	確
+2-spanning-frames	C29a	T17	F5	Frames/Lengths.lean:181	floorModulus,headDensity,sectionMeasure	Heisenberg 群の階数 r_l に定義がなく式が何度も書かれる	確
+2-spanning-frames	C29b	T17	F5	Frames/BesselVector.lean:202	unipotentMass,shellNormalization	∏ floorModulus が有限素点だけで名付けられ、他では書き下される	確
+2-spanning-frames	C29c	T17	F5	Frames/Densities.lean:88	pairingNormSq	‖k‖² が W の場合だけ名付けられ、一般の k では書き下される	確
+2-spanning-frames	C29d	T17	F5	Frames/Correlations.lean:128	descConv,quotientMeasureFrom	θ_(j−1)∗⋯∗θ_0 に名前がなく毎回 descConv で書く	確
+2-spanning-frames	C29e	T17	F5,F6	Frames/Levels.lean:181	IsShortFrom,IsStable,Size.AgreesModulo	二点からの近さが三通りの述語で書かれる	確
+2-spanning-frames	C29f	T17	F5,F6	Frames/Correlations.lean:209	positionsOfSize,positionBall	position ball が二つの別の定義を指し関係が証明の中にしかない	混
+2-spanning-frames	C30	T17	F5	Frames/RealPlaceGauge.lean:1212	lengthAt,inducedLength,realDepth,Size.LengthLeAt	実素点の本物の長さと抽象の長さの述語をつなぐ橋の補題がない	確
+2-spanning-frames	C31	T17	F6	Frames/Correlations.lean:138	Gauge,Size.GaugesDifferLe,TwoGauges	gauge が三つの意味で使われ、Gauge の定義の場所もファイル名から探せない	確
+2-spanning-frames	C32	T17	F6	Frames/Densities.lean:110	floorForm,floorConst,floorsConst,levelUnit	floor・level・cut・near/close・head の語が多義で使われる	確
+2-spanning-frames	C33a	T17	F6	Frames/Levels.lean:230	depthWeight,volumeExponent,weightedSquareProduct,shellNormalization	depthWeight など名前が中身と逆・ずれている定義がある	確
+2-spanning-frames	C33b	T17	F6,F9	Frames/FixedLines.lean	FixedLines,TopFloor,BesselVector,RealPlaceSizes	ファイル名や名前空間が中身を表さない	確
+2-spanning-frames	C33c	T17	F6	Frames/Correlations.lean:57	IsPairingKernel	IsPairingKernel の第三引数の名が w、d、weylRatio と場所で違う	確
+2-spanning-frames	C34	T17	F6	Frames/RealShells.lean	F,K,T,S	F・K・T・S などの一文字の名前が場所によって別のもの	確
+2-spanning-frames	C35	T17	F6	Frames/Correlations.lean:113	weightedSquare,weightedSquareSum,depth,IsStable	引数の順と、二点か点と位置かの使い分けが揃っていない	確
+2-spanning-frames	C36	T17	F8	Frames/RealPlaceGauge.lean:1319	PlaceData.depth,realDepth,floorModulus,genIndex	ℕ・ℝ・ℝ≥0∞ の行き来が深さ・モジュラス・定数で多い	確
+2-spanning-frames	C37	T17	F9	Frames/Lengths.lean:17	Lengths	フォルダの案内が依存の順でなく、無い定理を挙げ、出口の SieveSystem を書かない	確
+2-spanning-frames	C38a	T17	F9	Frames/TopFloor.lean:563	PlaceData.lastEntryDensity	lastEntryDensity が q を読まず p と q で対称でないと docstring が断る	確
+2-spanning-frames	C38b	T17	F9	Frames/RealShells.lean:97	dyadicShellIndex,secondBlockIndex,fiberPairing_off_orbit	docstring が無い補題・定義や書き換えの経緯を指す	確
+2-spanning-frames	C38c	T17	F9	Frames/TopFloor.lean:337	fiberPairingSupport,IsCutBessel.norm_floorForm_le,IsFillingData	docstring と名前・式の形がずれている	確
+2-spanning-frames	C38d	T17	F9	Frames/Depth.lean:159	le_depth_iff,lengthAt_nonneg,measurableSet_positionBall	docstring の無い補題がある	確
+2-spanning-frames	C39	T17	F9	Frames/RealPlaceGauge.lean:600	volume_closedBall_pi_complex,setLIntegral_inv_pow_sphereDensity_le,sum_sum_mul_integral	一般の補題と数の不等式が筋の定理と同じ並びに置かれている	確
+2-spanning-frames	C40	T17	F9	Frames/Densities.lean:499	integrable_and_integral_succ_eq_mul_floorForm,exists_volume_stableProducts_le,identDistrib_unfoldedPairing	主張が長く結論までに仮定が十以上並ぶ定理がある	確
+2-spanning-frames	C41	T17	F4,F7	Frames/Correlations.lean:71	IsPairingKernel,pairingIntegralBound,lintegral_enorm_unfoldedPairing_le	上界の存在を上限の有限性に書き換え、連言で定数として引き回す	確
+2-spanning-frames	C42	T17	F1	Frames/Lengths.lean:122	Size.sum_mem_ofSize	和で大きさが +1 になる法則が実素点だけのためで、有限素点では不要	確
+2-spanning-frames	C43	T17	F3,F6	Frames/Densities.lean:630	unitOrOne	update p a (unitOrOne c) で測度 0 の集合の値を埋めている	確
+2-spanning-frames	C44	T17	F5,F6	Frames/Densities.lean:75	Place.IsBessel,PlaceData.IsCut,IsBesselFunction	Bessel 関数の述語が抽象と実素点で別に定義されている	推
+2-spanning-frames	C45	T17	F4	Frames/Shells.lean:54	Gauge.IsShell	IsShell の条件の多くは W,p,q を使わず、覆いと深さの二つが混ざる	混
+2-spanning-frames	C46	T17	F7	Frames/QuadricVolumes.lean:87	firstBlockIndex,secondBlockIndex,PlaceData.freeIndex	添字を equivFin の番号で切って三つのブロックに分ける	確
+2-spanning-frames	C47	T17	F1	Frames/RealPlaceGauge.lean:676	IsCommonBound	実素点の IsCommonBound に定数 36 が直書きされる	確
+2-spanning-frames	C48	T17	F5	Frames/Gains.lean:344	formMajorant_sq_le,formMajorant_zero_sq_le_of_hasDeepVector	formMajorant_sq_le の四つの補題が並び、j=0 だけ指数が 2 倍で合わない	確
+2-spanning-frames	表-IsPairingKernel	T17	F9	Frames/Correlations.lean:82	PlaceData.IsPairingKernel	IsPairingKernel の引数 j を使うのは conj_eq_self だけ	確
+2-spanning-remainingterms	1	T16	F1	RemainingTerms/Sum.lean:252	tailScale,cellRankSecondMoment,orbitBound,sum_termSize_mul_le	τ=tailScale の指数の勘定（2、l+2、6、10、16、32）が主張の中に数として散らばる	確
+2-spanning-remainingterms	2	T16	F1	RemainingTerms/FrameCount.lean:201	residueDomain,frameBoxRadius,InCut,two_mul_count_exponent_le	箱と切断の半径 b^26→b^27→…→b^(10⁵n⁹f) が各補題の具体的な指数として積み上がる	混
+2-spanning-remainingterms	3	T16	F1	RemainingTerms/SchurOrbit.lean:215	volumeRatioMajorant_spec,kernelBound,kernelBound_le,b_pow_div_M_sq_le	OneRealPlace は半径を引数に取るが kernelBound で数に戻り (b^13/M²)^… が 4 回出る	混
+2-spanning-remainingterms	4	T16	F4	RemainingTerms/Cut.lean:456	LinkSplitting,nonempty_linkSplitting,isLatticeOfRank_commonPart	LinkSplitting に選ぶデータ・条件・データに依らない結論・結論の不等式が一つに入る	確
+2-spanning-remainingterms	5	T16	F4	RemainingTerms/Count.lean:67	IsLabelledPair,residueBlockLabel_spec,pairLattice	IsLabelledPair の 6 フィールドのうち 4 つは定義や別の定理から決まる	確
+2-spanning-remainingterms	6a	T16	F4	RemainingTerms/SiegelLemma.lean:85	IsKernelExtension	IsKernelExtension の 6 フィールドのうち 3 つは他から決まる	確
+2-spanning-remainingterms	6b	T16	F4,F9	RemainingTerms/OrthogonalLifts.lean:67	IsOrthogonalLift	IsOrthogonalLift の一番大事な性質がフィールドにも補題名にも無い	確
+2-spanning-remainingterms	6c	T16	F4	RemainingTerms/OneRealPlace.lean:461	RealPlace.IsTriangularBasis,exists_triangularFrameChange	IsTriangularBasis の引数 ω と L が互いに決まる	確
+2-spanning-remainingterms	7	T16	F3,F7	RemainingTerms/Data.lean:87	cellRank,HasCellRank	cellRank は無ければ 0 だが 0 は意味のある階数で、使う側が ¬HasCellRank 0 を仮定する	確
+2-spanning-remainingterms	8	T16	F5,F6	RemainingTerms/Data.lean:94	IsNearRepresentative,IsNearTermAt,nearRepresentativesOver,frameTermReduction	数える項の述語が 6 通りあり、決まるブロックの s を毎回 ∃ s で書く	確
+2-spanning-remainingterms	9	T16	F2,F7	RemainingTerms/LinkLattice.lean:503	HasIntegralLifts,HasLevelLifts,exists_hasLevelLifts_linkDiscSq_le	格子 L¹・L⁺_γ が定義されず、型についての存在の述語でしか述べられない	確
+2-spanning-remainingterms	10	T16	F5,F3	RemainingTerms/BorderedDeterminant.lean:451	maxGauge,maxGauge_eq,isotropicRowsIndex_top	maxGauge の定義の形と使う形が違い、別の形が何度も書かれる	確
+2-spanning-remainingterms	11	T16	F5	RemainingTerms/Data.lean:78	levelGauge,orbitBound,termSize,termSize_sq_le	levelGauge の因子 M^(2min(ϱ,j)f) が orbitBound の中にも入っている	確
+2-spanning-remainingterms	12	T16	F3	RemainingTerms/Gain.lean:385	minorNorm,orbitBound,pairDiscriminant_sq_le	頂上かどうかを j−ϱ の切り捨て、if、x ≠ 1 → の仮定で選んでいる	確
+2-spanning-remainingterms	13	T16	F1	RemainingTerms/Size.lean:190	secondMoment_sub_cut_le,card_residueGL_mul_b_pow_le	切る前後の差の b⁻⁴⁰ は意味の無い数で、尾 b^(−k³f) が 3 か所に同じ式	確
+2-spanning-remainingterms	14a	T16	F7	RemainingTerms/Discriminants.lean:336	discriminant,frameTermReduction,sublatticeBasis,torsionIndex	存在を sInf、if、Nonempty.some、out、無限なら 0 に置き換えた定義が多い	確
+2-spanning-remainingterms	14b	T16	F6,F7	RemainingTerms/OneRealPlace.lean:959	volumeRatioMajorant_spec,schurProductMajorant_spec,frameDifferenceColumns_spec	明示された定義の定理名がすべて _spec で、何を言う定理かが名前から消えている	確
+2-spanning-remainingterms	15	T16	F5,F6	RemainingTerms/FrameParts.lean:233	framePartX₀,RealPlace.frameX₀Part	γf の X₀ 成分が語順だけ違う二つの名前と第三の書き方で出る	確
+2-spanning-remainingterms	16a	T16	F5	RemainingTerms/SchurOrbit.lean:141	frameProducts,realFrameGram,frameGram	積の行列が E・ℂ・アデールで三つの名前を持つ	確
+2-spanning-remainingterms	16b	T16	F5	RemainingTerms/BorderedDeterminant.lean:429	subframeIndices,RealPlace.subframeIndex,IndexBelow,initialIsotropicIndex	部分枠とその小行列式が五通りの書き方で出る	確
+2-spanning-remainingterms	16c	T16	F5	RemainingTerms/OrthogonalLifts.lean:54	lastPair,lastFramePair,zFormIndex	z と γz の二本が添字の型と順の違う二つの定義で出る	確
+2-spanning-remainingterms	16d	T16	F5	RemainingTerms/FrameCount.lean:333	sharedFrameCoords,sharedAdjugateFrameCoords,sharedVectors	共有ベクトルが三つの版で定義されている	確
+2-spanning-remainingterms	16e	T16	F5	RemainingTerms/BorderedDeterminant.lean:404	sublatticeDiscriminant,discriminant,latticeDisc,linkDiscSq	格子の判別式が五通りに定義されている	確
+2-spanning-remainingterms	16f	T16	F5	RemainingTerms/SiegelLemma.lean:193	sublatticeIndex,submoduleIndex,submoduleIndex_termLattice	指数が sublatticeIndex と submoduleIndex の二通り	確
+2-spanning-remainingterms	16g	T16	F5	RemainingTerms/Data.lean:44	classLatticeX₀,integralColumns,classCoordX₀	Λ∩X₀ が二つの定義と仮定の直書きで出る	確
+2-spanning-remainingterms	16h	T16	F5	RemainingTerms/LatticesOfCorank.lean:140	BoundedDiscSublattice,ClassBoundedDiscLattice,sum_discriminant_inv_le	判別式が有界な格子の型が二つの名前と直書きで出る	確
+2-spanning-remainingterms	16i	T16	F5,F9	RemainingTerms/Discriminants.lean:232	exists_isIntMatrix_mul_eq,exists_isIntMatrix_mul_eq_of_col_mem,columnCoordinates_spec,finAdeleMatrix_mul	同じ主張の補題が二つ三つあり、基本補題の置き場所も違う	確
+2-spanning-remainingterms	16j	T16	F5	RemainingTerms/Discriminants.lean:546	of_le_and_discriminant_eq_mul_index,map_of_unitary,linearIndependent_linkVectors_and_prod_norm_det	二つの補題とその連言が並んでいる	確
+2-spanning-remainingterms	16k	T16	F5	RemainingTerms/Sum.lean:314	InSameLinkClass,piece,termsOfLink,linkSecondMoment	リンクごとの項が四通りに書かれ、linkSecondMoment の T はいつも {𝗀≠0}	確
+2-spanning-remainingterms	17	T16	F8	RemainingTerms/Size.lean:75	secondMoment,linkSecondMoment,discriminant,linkDiscSq	二次モーメント・大きさ・判別式・個数で ℝ と ℝ≥0∞、ℕ、二乗と平方根が混ざる	確
+2-spanning-remainingterms	18a	T16	F9	RemainingTerms/Denominators.lean	linearIndependent_mkQ_frameImage_coe_and_sup_eq	Denominators.lean の全宣言がファイルの外で使われていない	確
+2-spanning-remainingterms	18b	T16	F9	RemainingTerms/LinkVectors.lean:195	exists_lift_mem_linkedX₀_iff_exists_orthogonal,linkVectors_mulVec_eq_zero_iff	termLattice の意味を述べる定理などがファイルの外で使われていない	確
+2-spanning-remainingterms	18c	T16	F9	RemainingTerms/Discriminants.lean:208	columnCoordinates,columnLatticeMap,IsValuationPair.isBezout	columnCoordinates などが外で使われていない	確
+2-spanning-remainingterms	19a	T16	F6,F9	RemainingTerms/BorderedDeterminant.lean	BorderedDeterminant,OrbitSize,Size,Denominators	ファイル名と中身が合わない（BorderedDeterminant、Denominators など）	確
+2-spanning-remainingterms	19b	T16	F9	RemainingTerms/Box.lean	Box,SiegelLemma,BorderedDeterminant	Unfolding と RemainingTerms が互いに import し合い、Box は残りの項専用でない	確
+2-spanning-remainingterms	20a	T16	F6	RemainingTerms/Data.lean:73	termDisc,discriminantBound,linkCorank,minorGauge	判別式・ゲージ・余階数・レベル・大きさ・ブロックの語が別の意味で使われる	確
+2-spanning-remainingterms	20b	T16	F6	RemainingTerms/SchurOrbit.lean:927	ν,τ,f,z	ν、τ/α、f、A/X、z、i などの記号が場所によって別のもの	確
+2-spanning-remainingterms	20c	T16	F6	RemainingTerms/Sum.lean:314	InSameLinkClass,IsNearTermAt,tailScale,RowVanishesModPiN	名前が中身を表していない定義がある	確
+2-spanning-remainingterms	21	T16	F1,F2	RemainingTerms/LatticesOfCorank.lean:608	tsum_sublatticeDiscriminant_inv_le,sum_tsum_discWeightIfRowVanishes_le	名前の無い定数（200fk·rd の冪、N^f、b^(366n⁴f)、2ϱ+4+2）がくり返される	確
+2-spanning-remainingterms	22a	T16	F2,F4	RemainingTerms/Discriminants.lean:704	IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul,exists_saturatedLattice_encard_rowVanishesModPiN_le	格子 L から決まる有理的な張る空間 V を ∃ で述べている	確
+2-spanning-remainingterms	22b	T16	F2	RemainingTerms/Sum.lean:256	sum_termSize_mul_le,sum_termSize_mul_inSameLinkClass_le	sum_termSize_mul_le の仮定 ∃ η D に入るのは三通りの決まった値	確
+2-spanning-remainingterms	23	T16	F3	RemainingTerms/Sum.lean:496	Piece,piece,sharedVectors,subspaceDiscWeight	Option、指示関数、if による場合分けが多い	確
+2-spanning-remainingterms	24	T16	F1	RemainingTerms/Count.lean:203	sum_pairDiscriminant_inv_le,corank_le_and_pairDiscriminant_le	余階数の上界 l ≤ n³ が数学的な上界ではなく評価の副産物	確
+2-spanning-remainingterms	25	T16	F1	RemainingTerms/Gain.lean:129	pairDiscriminant_sq_le	Gain の 2/M と (2²)^(2if) が名前なしでくり返される	確
+2-spanning-remainingterms	26	T16	F1	RemainingTerms/OrbitSize.lean:146	pairingBoundConst,OrbitSize	出どころを確かめていない数（270n²f、92n³、1/5、7 ≤ k など）が主張に直書き	混
+2-spanning-remainingterms	27a	T16	F9	RemainingTerms/FrameParts.lean:564	frameDifferenceQuotient,linkLastCoordinate,sharedFrameCoords,residueBlockLabel	定義の docstring が定理の文のままか Rewritten from だけ	確
+2-spanning-remainingterms	27b	T16	F9	RemainingTerms/SchurOrbit.lean:551	schurLocalMajorant,cellRank,maxGauge	+0 の残りかす、途中で切れた docstring、次の定義を説明する docstring がある	確
+2-spanning-remainingterms	27c	T18	F9	RemainingTerms/FrameCount.lean:5	FrameCount,ColumnLattice,Size	Relation to the literature の節に中身が無い	確
+2-spanning-remainingterms	28	T16	F4,F9	RemainingTerms/FramesOverLattice.lean:294	IsFrameSet.encard_le,encard_le_of_colouring	仕分けの補題が長い仮定の列を引きずり、各段で何を固定するかが読めない	確
+2-spanning-remainingterms	29	T16	F6	RemainingTerms/LatticesOfCorank.lean:92	RowVanishesModPiN,LatticeStabilizerCoset,InverseRowsCongruent	類の格子を一行が π̄ を法として消えると行列の操作の名前で書く	確
+2-spanning-remainingterms	30	T16	F6,F5	RemainingTerms/Gain.lean:79	linkCorank,le_finrank_commonLink_add,commonLink	リンクの余階数 c⁺ と格子の余階数 l の関係が主張の中の式でしか分からない	確
+2-spanning-remainingterms	31	T16	F9	RemainingTerms/Denominators.lean:90	HasCellRank	HasCellRank の説明文が全体で 20 回以上くり返される	確
+2-spanning-unfolding	A1	T16	F1	Unfolding/Moments.lean:1270	sqrt_secondMoment_compl_besselS_le,secondMoment_compl_besselS_le,isNearIsometry_piTensorElem_comp	ほぼ等長までの誤差の鎖が b⁻¹⁵、b⁻¹²、b⁻⁸/2、5b⁻⁴ など段ごとに違う具体的な数で書かれる	確
+2-spanning-unfolding	A2	T16	F1	Unfolding/MomentBounds.lean:445	sum_secondMoment_le,le_one_add_nine_mul_of_le_add,sum_not_isOpenElement_le	全体の第二モーメントの鎖で 1+9/b⁴、b^(−6k)、3/b¹⁰ などが直書きで、証明内の名前 stabFactor が主張に出ない	混
+2-spanning-unfolding	A3	T16	F1	Unfolding/Setup.lean:400	frameBoxRadius,residueDomain,IsBoxPartitionOfUnity.mem_frameBox_besselLength,IsNear.norm_frameProducts_le	箱と長さの数 b^26、b^27、b^(6n+2)、b^(37n)、b^(134n)、b^(270n²) が直書き	混
+2-spanning-unfolding	A4	T16	F1	Unfolding/AmplitudeSums.lean:421	cut_exponent_le,classCutoffSumBound,tsum_classCutoff_mul_inv_pow_le	AmplitudeSums の指数 r³f、3r³f、12n³rf、400r²、k³f と切断の誤差が名前なしでくり返される	確
+2-spanning-unfolding	A5	T16	F1,F4	Unfolding/Setup.lean:539	Filling.IsAdmissible,mainSecondMoment_div_identitySecondMoment_mem_Icc	IsAdmissible の b^(11kf)、(M/b⁶)^(kf)、1+b⁻⁹ の出どころが主張から読めない	確
+2-spanning-unfolding	A6	T16	F4	Unfolding/Setup.lean:95	Filling,le_M,M_le_b_pow,pow_chain	Filling のフィールドに他のフィールドから出るもの（le_M、one_le_b など）がある	確
+2-spanning-unfolding	A7	T17	F1	Unfolding/Moments.lean:826	PlaceData,IsFillingData	型の中の数 6ϱ+13、3ϱ+6 が三つの補題の引数にそのまま出る	確
+2-spanning-unfolding	A8	T16	F1	Unfolding/FrameMass.lean:118	unitSphereMass,tailScale	FrameMass と Terms に 18l、2/N、10⁵n⁹f、40 ≤ kf などの数が直書き	混
+2-spanning-unfolding	A9	T16	F1	Unfolding/Setup.lean:505	unipotentOrder,card_freeEntry_besselIndex	unipotentOrder は数に意味が付いている良い例だが定義は式のまま	確
+2-spanning-unfolding	B1	T16	F5,F7	Unfolding/SeriesPeriod.lean:775	poincareMap,Data.poincare,besselPoint,besselForm	ポアンカレ写像が七段あり、Data.poincare が choose の点での poincareAt として定義される	確
+2-spanning-unfolding	B2	T16	F2,F7	Unfolding/SeriesPeriod.lean:727	exists_besselFn_eq_integral,exists_poincareAt_eq_poincareMap_comp,besselMeasureFactor,exists_integral_besselMeasure_eq_sum	同じ (g₀,t) が四回 ∃ され最後に choose、名前を付けた定数がまた ∃ に吸い込まれる	確
+2-spanning-unfolding	B3	T16	F4,F5	Unfolding/Setup.lean:429	IsResidueDomain,IsBoxPartitionOfUnity,reducedIndicator,residueDomain	IsResidueDomain と IsBoxPartitionOfUnity は実例が一つずつしかない抽象	確
+2-spanning-unfolding	B4a	T16	F7	Unfolding/Setup.lean:417	residueDomain,residueShift,reducedChar,topFrameIndex	代表系や一意な元を最小点・有限和・sInf で定義している	確
+2-spanning-unfolding	B4b	T16	F7	Unfolding/Setup.lean:670	classFixerCutoff,weylBesselEquiv	classFixerCutoff、weylBesselEquiv などが choose で定義される	確
+2-spanning-unfolding	B4c	T16	F7	Unfolding/Setup.lean:264	unipotentCovolume,sourceDim,unipotentOrder,scaledSiegelConst	閉じた式で定義し、余体積・次元などの意味は後の定理になっている	確
+2-spanning-unfolding	B5	T16	F7	Unfolding/Climbing.lean:1312	classFixerCutoff_spec,firstNormOnePairIndex_spec,firstFrameScalar_spec,frameEichler_spec	_spec で束ねた補題が 26 個あり、要の定理が _spec の名前で定義の言い直しも含む	確
+2-spanning-unfolding	B6a	T16	F9	Unfolding/Terms.lean:272	nonpositiveFrameCoordinates,middleClassBlock,principalLeviFactor,besselMeasureFactor	定義なのに docstring が定理の文になっている	確
+2-spanning-unfolding	B6b	T16	F9	Unfolding/SeriesPeriod.lean	principalLevelFactors_spec,singleResidueLift_spec,chosenResidueSum_spec	_spec の docstring が Reconstruction from … だけで中身が読めない	確
+2-spanning-unfolding	B7	T16	F4,F9	Unfolding/Moments.lean:96	HasAmplitudeBlocks	HasAmplitudeBlocks を使う定理が毎回ユニタリ・正定値型の仮定を別に取り、docstring の共役が式から読みにくい	確
+2-spanning-unfolding	C1	T16	F3	Unfolding/BesselLevelStructure.lean:557	reduceAboveM,idOrInvAdjoint,FrameVector,chosenPlacesAndConj	M の上の素点が (Σ i, chosenPlaces i) × Bool で、Finset による別の表し方もある	確
+2-spanning-unfolding	C2	T16	F3	Unfolding/Moments.lean:452	fixer,IsOpenElement,trace_besselTranslate_eq_mul_reducedChar	二つの素数が Fin 2 で「もう一方」が i+1、役割の非対称が型から読めない	確
+2-spanning-unfolding	C3	T16	F3	Unfolding/Setup.lean:185	ResidueGL,reducedImageBesselHEquiv,chosenGL	有限群 ResidueGL がカリー化と Σ 添字の二つの形で出る	確
+2-spanning-unfolding	C4	T16	F3	Unfolding/AmplitudeSums.lean:929	amplitudeSum_besselS_one_eq_ite,amplitudeSum_besselS_apply,cutBessel,exists_eichler_classUnipotent	if … then … else 0 で書いた主張や定義がある	確
+2-spanning-unfolding	D1	T16	F5	Unfolding/MomentBounds.lean:445	sum_secondMoment_le,HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le,secondMoment_compl_besselS_le,linkSecondMoment	同じ第二モーメントの評価が作用素の形と塊の形で二度ずつ述べられる	確
+2-spanning-unfolding	D2	T16	F5	Unfolding/Climbing.lean:680	PairOccursAt,PairOccursInColumnsAt,CharsAgree,Agrees	旗の共通ベクトルの理論が E の上と剰余体の上で二つある	混
+2-spanning-unfolding	D3	T16	F5	Unfolding/Link.lean:899	frameImage_mulVec,mulVec_frameImage_one_mulVec,termDisc_eq_zero_iff,tsum_classCutoff_mul_const_mul_inv_pow_le	左右を入れ替えただけなど同じ主張の補題が多い	確
+2-spanning-unfolding	D4	T16	F5	Unfolding/Terms.lean:293	norm_sq_middle_part_eq,ker_perpToPositive_and_surjective,card_mul_prod_frameMass_le,finrank_levelSpace_eq_sourceDim	いくつかの定理を連言でまとめ直しただけの定理がある	確
+2-spanning-unfolding	D5	T16	F5	Unfolding/Link.lean:382	isotropicSpan,flagSpan,isotropicPerp,framePerp	同じ空間が isotropicSpan と flagSpan など別名で定義され、補題も対で並ぶ	混
+2-spanning-unfolding	D6	T16	F5	Unfolding/PoincareSeries.lean:99	stdPrincipalLevel,principalLevel,latticeStabilizer,unitaryLevel	同じ水準の部分群に三つ以上の名前があり、行き来の補題が列をなす	確
+2-spanning-unfolding	D7	T16	F5	Unfolding/Packing.lean:141	tsum_classCutoff_eq_one,lintegral_classCutoff_eq_unipotentCovolume,integral_classCutoff_eq_unipotentCovolume	classCutoff の和が 1・積分が ν が形を変えて何度も述べられる	確
+2-spanning-unfolding	D8	T16	F5	Unfolding/BesselLevelStructure.lean:448	frameEichler,classEichlerElement,classEichlerCorrection	アイヒラー写像を二度作り、等長性も二系統ある	混
+2-spanning-unfolding	E1	T16	F6	Unfolding/PoincareSeries.lean:266	cutBessel,classCutoff,FullOrCut.cut,boxedPoints	cut が三つの意味で使われ、cutBessel の中身は .full	確
+2-spanning-unfolding	E2	T16	F6	Unfolding/SeriesPeriod.lean	classRep,classPoint,besselU0,realM	h_c、𝖴⁰、Λ、κ、R̄₀、D_l などの記号が別のものを指し、添字の始まりもずれる	確
+2-spanning-unfolding	E3	T16	F6,F4	Unfolding/PoincareSeries.lean:73	Fits	Fits の仮定の名前が X と h で揺れ、7 個の引数の列が 81 回書かれる	確
+2-spanning-unfolding	E4	T16	F6	Unfolding/Setup.lean:766	selfDualChar,unipotentChar,reducedChar,besselChar	指標の名前が六つ以上あり、指標の条件 hj_genericConst が名前なしで引数に出る	確
+2-spanning-unfolding	E5a	T16	F6	Unfolding/CutoffIntegral.lean:279	reducedPoints,reducedImage,frameMass,classUnipotentToInf	reduced・near・frame・class の語が別の意味に使われ、同じ写像の二つの版もある	確
+2-spanning-unfolding	E5b	T16	F6	Unfolding/Setup.lean	identitySecondMoment,mainSecondMoment,pairCountScale,tailScale	identitySecondMoment などはモーメントでなく比べる相手の数で、名前から中身が読めない	確
+2-spanning-unfolding	E6	T16	F6	Unfolding/SquareExpansion.lean:507	M,N,b,k	M・N・b・k・s・r・T・W・P などの一文字の名前が衝突する	確
+2-spanning-unfolding	E7	T16	F6	Unfolding/Terms.lean:139	Agrees,CharsAgree,Filling.IsStable	Agrees と CharsAgree の版の違いが名前から分からず、IsStable は何について安定か名前にない	確
+2-spanning-unfolding	F1	T16	F8	Unfolding/Setup.lean:700	classCutoff,classCutoffSumBound,unipotentCovolume,linkSecondMoment	重みと評価が ℝ・ℝ≥0∞・NNReal・ℕ を行き来する	確
+2-spanning-unfolding	G1	T18	F9	Unfolding/Moments.lean	HasAmplitudeBlocks,IsFillingData,HasCellRank,IsDecayMajorant	10 行ほどの前提の段落が 16 個の docstring にくり返され、一か所で σ が τ になっている	確
+2-spanning-unfolding	G2	T16	F9	Unfolding/FillingAdmissible.lean	FrameMass,FillingAdmissible,finHeadWeight,ReducedPoints	抽象と Data への適用が同じフォルダに混じり、一般の補題や無関係な定義が散らばる	確
+2-spanning-unfolding	G3	T18	F9	Unfolding/Moments.lean	HasPrimitiveRoot5040,WeilData,IsAdmissible	型クラスの仮定が補題ごとにばらばらに付いたり omit されたりする	確
+2-spanning-unfolding	G4	T16	F9	Unfolding/Moments.lean:96	termsOver,petersson_poincare,HasAmplitudeBlocks,besselTranslate	termsOver と塊の添字・内積の左右の対応を追うのに三つの定義を見比べる必要がある	混
+2-spanning-unfolding	G5	T16	F7	Unfolding/Setup.lean:261	unipotentCovolume,lintegral_classCutoff_eq_unipotentCovolume	類ごとの余体積が c に依らないという二段の主張が定義の時点で一つに畳まれている	確
+2-spanning-unfolding	G6	T16	F4	Unfolding/Setup.lean:555	IsAdmissible.scaledSiegelConst_le	IsAdmissible.scaledSiegelConst_le は結論の不等式で、その意味が仮定の式から読めない	確

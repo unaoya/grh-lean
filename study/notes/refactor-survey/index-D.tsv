@@ -1,0 +1,357 @@
+report	id	topic	types	place	decls	summary	certainty
+congruences	1a	T13	F4	Determinant/Twist/FitTwists.lean:241	IsRegularFamily, IsDenominatorBound, regularDenominatorBound	IsDenominatorBound は上界 γ を取るのに IsRegularFamily のフィールドが regularDenominatorBound に固定し import を増やす	確
+congruences	1b	T13	F1,F5	Congruences/FitTwistsExist.lean:493, 539	exists_isRegularFamily, exists_mFoldTwist_hasDenominatorsLe, sum_clearingBound_add_padicValNat_le	出口が regularDenominatorBound の名を使わず同じ式を三か所に直書きしている	確
+congruences	2a	T13	F6,F1	Congruences/GaloisRepresentations/SelmerHypotheses.lean:312	twistError, liftValuationBound	twistError が分岐・セルマー長・L 値比の三つの上界を兼ね、ram と sel にも同じ値を入れる	確
+congruences	2b	T13	F1	Congruences/ClearingBound.lean:43	clearingBound, add_denominatorError_le_mul_clearingBound	clearingBound の (1+2t)·twistError が sel 1 個と ram 2t 個の和だと式から読めない	確
+congruences	3a	T13	F5,F2	Determinant/Twist/FitTwists.lean:169	ClearsProjection, Selmer.DenominatorLe, exists_operator_det_clearingBound, denominatorLe_clearingBound	「分母を払う作用素がある」が四通りに書かれ、展開形の定理と包み直しが並ぶ	確
+congruences	3b	T12	F5	Determinant/Twist/FitTwists.lean:169	ClearsProjection, PadicPlace.ofIso	ClearsProjection が PadicPlace.ofIso を使わず埋め込みを二度展開して書いている	確
+congruences	4	T13	F4,F5	Determinant/Twist/FitTwists.lean:185	HasDenominatorsLe, ClearsProjection, mainPair	性質の違う clearsProjection と mainPair を同じ β で束ね、片方をわざわざ弱めて合わせる	確
+congruences	5a	T14	F7,F3	Congruences/GaloisRepresentations/SelmerHypotheses.lean:606	liftSettingExponent, liftSettingPrimeIndex, mainSummandWeightIndex, summandJumpIndex	「ある添字が存在する」が最小の添字（無ければ 0 や 1）の定義と *_spec フィールドに置き換わっている	確
+congruences	5b	T13	F7	Congruences/ClearingBound.lean:21	oddClassBound	oddClassBound が Nat.find による最小の値として定義されている	確
+congruences	6a	T14	F6	Congruences/GaloisRepresentations/SelmerHypotheses.lean:458, 706	IsMainSummandLike, IsMainSummand	IsMainSummandLike と IsMainSummand の名前・docstring が揺れ、同じものを row とも呼び、ファイル名もずれる	混
+congruences	6b	T14	F6,F7	Congruences/GaloisRepresentations/RowsFromEigensystems.lean:386	mainSummandRep, mainPairSummandRep, exists_isMainSummand_descentPair	mainSummandRep は R をひねる関数で、階数 1 は定義・階数 r は存在＋choose と非対称	確
+congruences	7a	T14	F4,F5	Congruences/GaloisRepresentations/SelmerHypotheses.lean:458	IsMainSummandLike, inertia_above_M_spec, levelInertiaGenerator	inertia_above_M_spec が 5 連言で、第一節は levelInertiaGenerator の定義から従うように見える	混
+congruences	7b	T14	F1	Congruences/GaloisRepresentations/SelmerHypotheses.lean:488	exists_scalar_inertia, exists_scalar_cyclotomicChar	4 * card n + 2 や levelPrime i ^ card n が述語のフィールドに直書きされている	確
+congruences	7c	T14	F8	Congruences/GaloisRepresentations/SelmerHypotheses.lean:297	IsConjSelfDual, trace_conj	trace_conj が自然数の引き算 t - 1 を使い「t = 0 は t = 1 と読む」と断っている	確
+congruences	7d	T14	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:425	IsConjSelfDualOfLevel, local_conditions	local_conditions の条件の掛かる範囲が集合の差と否定で二重否定になっている	確
+congruences	8a	T14	F5	Congruences/GaloisRepresentations/SelmerHypotheses.lean:318	selmerCocycles, crystallineSelmerLength, twistedSelmer, tiedSelmer	セルマー群が selmerModule に場所・関係式・係数を入れた形で層ごとに別名で定義されている	混
+congruences	8b	T14	F6	Congruences/GaloisRepresentations/SelmerHypotheses.lean:365	selmerCocycles, crystallineSelmerLength, classRelations	「γ で消える」が proj の核と single γ 1 の関係式の二通りで書かれる	確
+congruences	8c	T14	F5	Congruences/Selmer/Line.lean:143	TwistedLengthLe, HasDivisibleSelmerLengthLe, HasTwistedLattice	長さの上界が SelmerDatum 側と Data 側の二つあり橋渡し補題でつなぐ	混
+congruences	9a	T14	F5	Congruences/Selmer/GeneralTheorem.lean:74	IsSmallTwist, IsAuxTwist, IsSmallTwist.isAuxTwist	IsSmallTwist と IsAuxTwist が U(1) 由来と分岐の和の小ささを形を変えて重複して持つ	確
+congruences	9b	T14	F7	Congruences/FirstOrder/EvenClasses.lean:134	IsAuxTwist, IsTameGeneratorFamily	IsAuxTwist が ν = 0、φ = 1 のダミー引数で IsTameGeneratorFamily を流用している	確
+congruences	10a	T13	F4,F7	Congruences/FirstOrder/DenominatorBound.lean:750	LiftGeneratorData, IsLiftGenerator, liftGenerators	LiftGeneratorData に docstring がなく、IsLiftGenerator は _spec の連言で結局 ∃ に戻る	確
+congruences	10b	T13	F3	Congruences/FirstOrder/DenominatorBound.lean:168	IsLiftWithTwistedLattice	IsLiftWithTwistedLattice に x = x₀ で場合を選ぶ節がある	確
+congruences	10c	T13	F6	Congruences/FirstOrder/DenominatorBound.lean:766	IsLiftGenerator	群環の元の引数名が E で体 D.E と紛らわしく、ほかでは e₀ と呼ぶ	確
+congruences	11	T13	F9	Congruences/FirstOrder/DenominatorBound.lean:1154	PreservesHeckeEigenspaces, exists_operator_ellVal_le_liftValuationBound	結論の PreservesHeckeEigenspaces を唯一の呼び出し側が捨てている	確
+congruences	12a	T14	F5	Congruences/FitTwistsExist.lean:390	exists_mFoldTwist_selmerLengthLe_inv_ratio_le, exists_mFoldTwist_hasDivisibleSelmerLengthLe	ひねりの定理を階数 r と階数 1 の族に分けて型合わせのためだけに述べ直している	確
+congruences	12b	T14	F3,F7	Congruences/LocalLoss/Basic.lean:472	SummandCoordIndex	証明で Option (Fin t) → Type の SummandCoordIndex を別目的に流用して族をまとめる	確
+congruences	12c	T14	F8	Congruences/FitTwistsExist.lean:390	exists_mFoldTwist_selmerLengthLe_inv_ratio_le	L 値の比の結論を ellVal ≤ twistError から ‖…‖ ≤ exp(…) に言い換えている	確
+congruences	13	T14	F2,F9	Congruences/Selmer/TwistingTheorem.lean:375	exists_mFoldTwist_hasDivisibleSelmerLengthLe, exists_selmerData_isTorsionLevel, IsPrimeTriangle.exists_test_points	中心の定理の結論が let…; A ∧ B ∧ C で、名前のある T.γ・T.ζ が名無しの ∃ γ ζ で出る	確
+congruences	14	T14	F3	Congruences/Selmer/SelmerData.lean:99	idOrConjInv, firstPrimeTerms, ρ_eq_smul_one, withConjInv	Bool で g と g^{-c} を選ぶ idOrConjInv が 109 回現れ、真偽値で読ませる	確
+congruences	15	T01	F3,F5	Congruences/GaloisRepresentations/AttachedRepresentations.lean:271	offPrimeLevelIndex, levelPrimeIndex, offPrimeChosenPlace	ℓ でない方／ℓ である方の水準素数を選ぶ関数が逆向きに二つあり、意味のない値も返す	確
+congruences	16a	T14	F1	Congruences/LocalLoss/Basic.lean:147, 154	crystallineLoss, defectBound	crystallineLoss の 30h³、defectBound の 10⁶ など素の数が多い	確
+congruences	16b	T13	F1	Congruences/ClearingBound.lean:27, 34	denominatorError, localDefectBound, IsNegligible, oddClassBound	denominatorError の四項や無視できる補題の指数 2000・999 などが名無しの数で並ぶ	確
+congruences	17	T13	F8	Congruences/ClearingBound.lean:34, 43	denominatorError, clearingBound, twistError, regularDenominatorBound	同種の量が ℕ・NNReal・ENNReal・ℝ を行き来し、自然数の denominatorError が ENNReal	確
+congruences	18a	T14	F6	Congruences/GaloisRepresentations/SelmerHypotheses.lean:774	IsLiftSetting.isSymmetric_typeProjection, IsLiftSetting.typeProjection_eq_self_of_mem_range	IsLiftSetting を仮定しない補題が IsLiftSetting. の名前空間にある	確
+congruences	18b	T14	F9	Congruences/LocalLoss/Basic.lean:114	IsLiftSetting, IsMainSummandWeights	structure に : Prop の注釈がなく Type になっているかは未確認	推
+congruences	19a	T14	F5	Congruences/Selmer/SelmerData.lean:323	IsNewAuxiliaryPrime, IsAuxiliary, IsAuxPrimeDataAt	IsNewAuxiliaryPrime のフィールドが IsAuxiliary の P での条件を成分ごとに書き直している	混
+congruences	19b	T14	F4	Congruences/Selmer/AuxiliaryPrimes.lean:495	IsTiedPrimes, AuxPrimeData	補助素点のデータを全素点上の関数と傾きの対で持ち射影で読み、意味は別の述語が付ける	混
+congruences	20a	T07	F5	OneLift/TestedForms.lean:419, 440	IsTestForm, DenominatorLe, IsOrthogonalToFalseLifts	偽の持ち上げの空間が DenominatorLe と IsTestForm で二通りに指定されている	混
+congruences	20b	T12	F5	OneLift/TestedForms.lean:419, 440	IsTestForm, DenominatorLe	整性が一方は ι での整性、他方は全ての PadicPlace での整性と食い違う	確
+congruences	21a	T14	F4	Congruences/Selmer/SelmerData.lean:109	SelmerDatum, g₀	SelmerDatum が 20 フィールドでデータと性質が混ざり、g₀ は局所項と β にしか出ない	混
+congruences	21b	T14	F6	Congruences/Selmer/StickelbergerSystems.lean:260	SelmerDatum.β, StickelbergerSystem.β, clearingBound	二つの β が同じ文字で別の量で、docstring は clearingBound も β_ℓ と呼ぶ	確
+congruences	22a	T14	F1	Congruences/LocalLoss/CrystallineCocycles.lean:244	CrystallineSizes	CrystallineSizes に 99 * … が 4 か所あり「A ≪ B は 99A ≤ B」と docstring で説明	推
+congruences	22b	T14	F3,F4	Congruences/Lifting/SidePoints.lean:267	standardDepth, stopOrders, cutOrders, CutSizes	位数の関数が if の組合せで十種類ほどあり、述語が 8〜11 個の自然数を引数に取る	推
+congruences	23a	T13	F9	Determinant/Twist/FitTwists.lean:238	IsRegularFamily	IsRegularFamily の docstring が上界の regularDenominatorBound への固定に触れていない	確
+congruences	23b	T13	F9	Congruences/FitTwistsExist.lean:481	exists_mFoldTwist_hasDenominatorsLe	docstring が本文で three properties、末尾で four properties と言う	確
+congruences	23c	T14	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:455	IsMainSummandLike	「four more conditions」の数え方が継承分と合わせて読み取りにくい	確
+congruences	23d	T14	F9	Congruences/FirstOrder/EvenClasses.lean:129	IsAuxTwist	docstring の「Q の素点は ℓ の上にない」が独立の節でなく別の述語の中にある	確
+congruences	p進-1	T12	F9	Determinant/Twist/FitTwists.lean:241	IsRegularFamily, HasDenominatorsLe, DenominatorLe, IsTestForm	出口の述語は順方向 ‖ι x‖ と integralForms だけで逆写像は定義に出ない（要らない）	確
+congruences	p進-2	T12	F9	Congruences/Selmer/ClassSums.lean:488	exists_tameChar_invAvatar_eq	ℓ 進指標から複素指標を作る所は逆向きが本質だが、1 の冪根の範囲の逆で足りるはず	混
+congruences	p進-3	T12	F9	Congruences/FirstOrder/HeckeStrings.lean:88	exists_diagonal_mem_norm_ge	ℓ 進係数で複素作用素を足し合わせる所（分母を払う作用素）は逆写像が要る	確
+congruences	p進-4	T12	F9	Congruences/FirstOrder/TiedTraces.lean:450	EllAdicIntegers, heckeAction	ℓ 進ヘッケ環の元を複素の形式に働かせる所と EllAdicIntegers の Algebra は逆写像が要る	確
+congruences	p進-5	T12	F5	Congruences/FirstOrder/HeckeStrings.lean:374	normalizingAvatar, normalizingAvatar_eq_of_isFrob_inv	ιℓ.symm (normalizingAvatar O y.frob) は複素数 frobValue⁻¹ を直に書けるはず（要らなさそう）	推
+congruences	p進-6	T12	F9	Congruences/LocalLoss/Basic.lean:81	complexEmbeddingOf	complexEmbeddingOf は ιℓ ∘ σ = g⁻¹ ∘ e と順方向で特徴づけられる（要らなさそう）	推
+congruences	p進-7	T12	F9	Congruences/FirstOrder/HeckeStrings.lean:449	EllAdicIntegers	ℓ 進整数係数の多項式を複素係数に写す所は代数的係数なら埋め込みで足りるかもしれない	推
+congruences	p進-8	T12	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:141	TameChar.invAvatar, normalizingAvatar, HasLiftTrace	invAvatar、HasLiftTrace、L 値比の評価などは順方向だけで済んでいる	確
+congruences	p進-9	T12	F6	Congruences/FitTwistsExist.lean:390	invAvatar, PadicIso, ιℓ	invAvatar がインスタンス経由の ι に依存し、明示の ι とインスタンスの ιℓ が同じ定理に混ざる	確
+congruences	p進-10	T12	F9	Congruences/FitTwistsExist.lean:548	PrimePadicIso, PadicIso	出口で PrimePadicIso の κ.2 を PadicIso κ.1 に包み直している（型が三つの件）	確
+2-congruences-firstorder	d1	T12	F9	Congruences/FirstOrder/HeckeStrings.lean:88	exists_diagonal_mem_norm_ge	仮定 h_comb の ιℓ.symm (d p) は d : ℂ で書けば要らず、結論と向きが混ざる	混
+2-congruences-firstorder	d2	T12	F5	Congruences/FirstOrder/HeckeStrings.lean:374, 410	prod_X_sub_C_dvd_comp_of_hasHeckePolyAt, eventually_exists_hasRootChain, exists_taylorWilesPlaces_hasRootChain	鎖の起点の ιℓ.symm (normalizingAvatar …) は frobValue に等しく要らなさそう	混
+2-congruences-firstorder	d3	T12	F9	Congruences/FirstOrder/DenominatorBound.lean:1016	diagOp_toSmoothForm_typeProjection, diagOp	Ribet の元の ℓ 進係数を複素の形式に掛ける所で ιℓ.symm は本当に要る	確
+2-congruences-firstorder	d4	T12	F9	Congruences/FirstOrder/TiedTraces.lean:450, 507, 572	weightedSum_mul_heckeAction_eq_of_eigen, tameTrace_smul_eq_diamond_sub_one, tameTrace_smul_eq_aevalHecke	ℓ 進の跡を形式に掛ける所は要るが、heckeAction で書けば式から消える	確
+2-congruences-firstorder	d5	T12	F9	Congruences/FirstOrder/DenominatorBound.lean:1122	exists_operator_ellVal_le_liftValuationBound	証明内の固有値の往復と整多項式 e を ℂ に戻す所は本当に要る	確
+2-congruences-firstorder	d6	T12	F5	Congruences/FirstOrder/TiedTraces.lean:767	EllAdicIntegers, normalizingAvatar, frobValue	algebraMap EllAdicIntegers ℂ も同じことで、応用では同じ複素数が三通りに書かれる	混
+2-congruences-firstorder	1a	T13	F1	Congruences/FirstOrder/RibetLemma.lean:603	exists_isCommonRibetElement_addVal_le, ellVal_add_le_of_addVal_le, ribet_columns, add_denominatorError_le_mul_clearingBound	付値の予算が五段に分かれ、段ごとに具体的な式が書き直されている	確
+2-congruences-firstorder	1b	T13	F5	Congruences/FirstOrder/RibetElement.lean:346	ribet_columns, liftValuationBound	ribet_columns は liftValuationBound を使わず式を開いて書いている	確
+2-congruences-firstorder	2a	T13	F1	Congruences/FirstOrder/DenominatorBound.lean:321	IsPrimeTriangle, clearingBound	halfGap * h と halfGap ^ 22 * h が名無しで 6 か所以上にくり返される	確
+2-congruences-firstorder	2b	T13	F2	Congruences/FirstOrder/DenominatorBound.lean:128	exists_cyclotomicChar_pow_sub_one_dvd, ribet_columns	h が ∃ で名無しに出て、その性質が仮定として五つの定理を渡り歩く	混
+2-congruences-firstorder	2c	T13	F3	Congruences/FirstOrder/DenominatorBound.lean:128	exists_cyclotomicChar_pow_sub_one_dvd	「ℓ ≤ halfGap² ∨ h = 0」の選言で大きい ℓ では損失なしの場合分けをしている	確
+2-congruences-firstorder	3	T13	F1	Congruences/FirstOrder/TraceRelations.lean:939	exists_tame_relations, ellVal_add_le_of_addVal_le	馴の費用 2 * ram + 8 * D.f * v(N) が名無しで三か所に書かれる	確
+2-congruences-firstorder	4	T13	F1	Congruences/FirstOrder/AuxiliaryPrimeTie.lean:141	IsReductionMod, exists_diagOp_mem_ellIntegralForms	法の 2 * (card n)! が名無しで 6 か所にあり、ν が大きいという条件も式のまま	確
+2-congruences-firstorder	5a	T13	F1	Congruences/FirstOrder/DenominatorBound.lean:573	exists_ellVal_le_and_diagOp_mem_ellIntegralForms, normFamilyFactor	c² と N • N • の掛け算で全体に N³ が掛かるが、主張では 2v(N) と v(N) に分かれて見える	確
+2-congruences-firstorder	5b	T13	F6	Congruences/FirstOrder/AuxiliaryPrimeTie.lean:266	BaseLevel, chosenGroupOrder	同じ整数が c・n・N・D.chosenGroupOrder と四通りに呼ばれる	確
+2-congruences-firstorder	6a	T12	F5	Congruences/FirstOrder/HeckeStrings.lean:333	frobValue, normalizingAvatar, liftHeckeRoot	フロベニウスの値という同じ複素数が三通りに書かれている	確
+2-congruences-firstorder	6b	T12	F5,F6	Congruences/FirstOrder/RibetElement.lean:337	EllAdicIntegers, intQpBar, integralDetOneSub	同じ環が EllAdicIntegers と intQpBar ℓ の二つの名前で書かれる	確
+2-congruences-firstorder	7	T13	F6	Congruences/FirstOrder/RibetMatrices.lean:182	traceIdeal, traceLeftIdeal, tieIdeal, tiedIdeal, IsTraceIdeal	紐のイデアルが似た名前で別の環の別物になり、IsTraceIdeal は名前と中身がずれる	確
+2-congruences-firstorder	8	T13	F7,F2	Congruences/FirstOrder/AuxiliaryPrimeTie.lean:580	exists_heckeAlgebra_ribetElement, IsCommonRibetElement, tiedIdeal	全ての跡のイデアルについての高階の仮定を一組にしか使わず、∃ f をほどき直している	確
+2-congruences-firstorder	9a	T13	F5	Congruences/FirstOrder/DenominatorBound.lean:486	exists_isCommonRibetElement_addVal_le, ribet_columns, exists_isCommonRibetElement_ellVal_le	Ribet の元の存在が三つの名前で重なり、三つ目は言い換えだけ	確
+2-congruences-firstorder	9b	T13	F5	Congruences/FirstOrder/DenominatorBound.lean:1287	exists_operator_det_clearingBound, denominatorLe_clearingBound	出口の二定理で前者は DenominatorLe を量化の順を変えて開いただけ	確
+2-congruences-firstorder	9c	T13	F5,F8	Congruences/FirstOrder/HeckeStrings.lean:109	pow_finrank_le_nnnorm_det, exp_le_norm_det_smul_of_ellVal_le	固有値の評価から行列式の評価への補題が ‖·‖₊ 版と ellVal・exp 版の二つある	確
+2-congruences-firstorder	9d	T13	F5,F9	Congruences/FirstOrder/DenominatorBound.lean:150	IsNonzeroIn, IsWeakLift, IsCongruent, HasLiftTrace	述語とそれをほどいた形が並び、定義が使う側のファイルより後ろにある	確
+2-congruences-firstorder	10a	T13	F4,F6	Congruences/FirstOrder/EvenClasses.lean:97	IsPrimeTriangle, prod_dvd, four_mul_sq_dvd	IsPrimeTriangle に素点と無関係な a の性質が入り、同じ数を二通りに書き分ける	確
+2-congruences-firstorder	10b	T13	F2,F7	Congruences/FirstOrder/EvenClasses.lean:97	IsPrimeTriangle.exists_test_points	添字集合の構造である試験点 s が ∃ の中に隠れている	確
+2-congruences-firstorder	10c	T13	F4	Congruences/FirstOrder/EvenClasses.lean:97	IsPrimeTriangle	結論の不等式 (card J + (s.card + 1)) * h ≤ c が構造体に入っている	確
+2-congruences-firstorder	10d	T13	F6	Congruences/FirstOrder/TraceRelations.lean:582	IsPrimeTriangle	一文字の h・c が応用側で sep・b などと呼び方が変わる	確
+2-congruences-firstorder	10e	T13	F9	Congruences/FirstOrder/DenominatorBound.lean:321	IsPrimeTriangle	構造体の中で a⁻¹ を取り外で逆元を渡す二重の反転になっている	確
+2-congruences-firstorder	11a	T13	F4,F6	Congruences/FirstOrder/DenominatorBound.lean:750	LiftGeneratorData	6 フィールドに docstring がなく、別の降下対 pair の役割が名前から読めない	確
+2-congruences-firstorder	11b	T13	F7	Congruences/FirstOrder/DenominatorBound.lean:764	IsLiftGenerator	type_spec 3 連言・hecke_spec 4 連言で、もとの ∃ を _spec に束ねた形	確
+2-congruences-firstorder	11c	T13	F3,F5	Congruences/FirstOrder/DenominatorBound.lean:168	IsLiftWithTwistedLattice	同じ中身を ∃ で持つ abbrev で、基点 x₀ でだけ Selmer の評価を場合で選ぶ	確
+2-congruences-firstorder	11d	T13	F3	Congruences/FirstOrder/DenominatorBound.lean:981	IsLiftGenerator.exists_weights_hasTwistedLattice	つなぎの補題の主張が let d' := if x = x₀ then … で始まり Decidable を取る	確
+2-congruences-firstorder	11e	T13	F6	Congruences/FirstOrder/DenominatorBound.lean:757	LiftGeneratorData, ribet_columns	惰性の元とスカラーが inertiaElement/scalar、γ/y、γ/ζ などファイルごとに呼び名が違う	確
+2-congruences-firstorder	12	T13	F4,F7	Congruences/FirstOrder/RibetMatrices.lean:817	CharacterRows, nonempty_characterRows	CharacterRows が 16 引数・13 フィールドの存在の証人の束で、決まる量も入っている	確
+2-congruences-firstorder	13a	T13	F4,F6	Congruences/FirstOrder/FittingBlock.lean:50	HasTriangleCost	名前は費用だが三角形の条件も入り、b は結論の不等式	確
+2-congruences-firstorder	13b	T13	F9,F6	Congruences/FirstOrder/FittingBlock.lean:133	HasTriangleCost	定義の言い換えが docstring 5 か所に全文コピーされ、集合の名前も A と L で違う	確
+2-congruences-firstorder	14a	T13	F3	Congruences/FirstOrder/EvenClasses.lean:77	withConjInv, idOrConjInv	J × Bool で τ j と共役の逆を選び、別の所では四つ組に変換している	確
+2-congruences-firstorder	14b	T13	F3,F5	Congruences/FirstOrder/TraceRelations.lean:349	summandRep, summandCoordIndexEquiv, blockEquiv	主成分と指標の添字が Option (Fin t) と r ⊕ Fin t の二通りで橋渡しが要る	確
+2-congruences-firstorder	14c	T13	F3	Congruences/FirstOrder/RibetLemma.lean:231	exists_isCommonRibetElement_addVal_le	自明指標を Fin t の 0 番で表し、素点の指数の型も {e // 0 < e} と Fin t で違う	確
+2-congruences-firstorder	14d	T01	F3	Congruences/FirstOrder/TraceRelations.lean:635	levelPrimeIndex	levelPrimeIndex が ℓ がどちらの水準素数でもないときも 1 を返す	確
+2-congruences-firstorder	14e	T14	F3	Congruences/FirstOrder/EvenClasses.lean:64	shaLocalSet, evenClasses	shaLocalSet の自然数の引数が 0 かどうかの旗として使われている	確
+2-congruences-firstorder	14f	T13	F3	Congruences/FirstOrder/TraceRelations.lean:455	blockDiagonalLatticeFamily, normFamilyFactor, galPlusRepresentative	if hx … else fallback、if S = ∅ と自然数の引き算などの if で場合を選ぶ定義	確
+2-congruences-firstorder	15a	T13	F6	Congruences/FirstOrder/RibetLemma.lean:587	IsTraceIdeal, ribet_columns	紐の多項式・変数・馴生成元・分離元・基点などの記号がファイルごとに違う	確
+2-congruences-firstorder	15b	T13	F6	Congruences/FirstOrder/AuxiliaryPrimeTie.lean:577	normFamilyFactor	δ・c・N・P・S・E・ψ などの一文字が別の意味で使い回されている	確
+2-congruences-firstorder	16a	T13	F2,F7	Congruences/FirstOrder/TrianglePrimes.lean:685	exists_isPrimeTriangle, exists_taylorWilesPlaces_hasRootChain	添字の型 J と ty が ∃ で出るが、実際は指数×試験点と第一成分で明示できる	確
+2-congruences-firstorder	16b	T13	F2	Congruences/FirstOrder/DenominatorBound.lean:439	exists_ellVal_le_and_diagOp_mem_ellIntegralForms, exists_prod_sub_det_one_sub_eq_zero, exists_tame_relations	素点や元の添字集合 J・K・W を ∃ (Type) で出しているが明示できる	混
+2-congruences-firstorder	16c	T13	F2	Congruences/FirstOrder/DenominatorBound.lean:66	exists_areCoordinates_ribetGenerators, eventually_exists_inClass_sum_dualDefect_le, exists_cyclotomicChar_pow_sub_one_dvd	∃ s₀ z、∃ F C U、円分指標の元の三段の ∃ など名無しの存在が渡り歩く	確
+2-congruences-firstorder	17a	T13	F7	Congruences/FirstOrder/OnePrime.lean:229	integralDetOneSub, normalizedIntegralMultiple, cosetDerivativeFactor, characterIsolator	もとは ∃ の補題を def と _spec の対にしたものが 20 組以上あり、証明を引数に取る定義もある	確
+2-congruences-firstorder	17b	T13	F9	Congruences/FirstOrder/OnePrime.lean:830	cosetShiftMultiplier, cosetDerivativeFactor, normFamilyCoefficients	定義の docstring が定理の文のままで、定義される量が何か書いていない	確
+2-congruences-firstorder	17c	T13	F9	Congruences/FirstOrder/OnePrime.lean:275	familyCofactor, residueLogarithm, polynomialCoefficientHom	docstring が src に存在しない消えた補題の名前だけで説明している	確
+2-congruences-firstorder	17d	T13	F7	Congruences/FirstOrder/HeckeStrings.lean:222	rootAvoidingIndex, familyPlaceIndex, relationKummerMap	最小の添字（無ければ 0）、choose、逆写像を和で書く定義がある	確
+2-congruences-firstorder	17e	T13	F9	Congruences/FirstOrder/RibetElement.lean:255	mainLatticeSelmerBound_spec, clearPivotRow_spec, normFamilyCoefficients_spec	_spec などの主張が let で始まるものが十個ほどある	確
+2-congruences-firstorder	17f	T13	F7	Congruences/FirstOrder/TraceRelations.lean:76	oddClassBound	oddClassBound := Nat.find … の性質を Classical つきの三つの補題で取り出す	確
+2-congruences-firstorder	18a	T13	F8	Congruences/FirstOrder/DenominatorBound.lean:185	ellVal, addVal, liftValuationBound, denominatorError	付値と上界が ENNReal・ℕ∞・ℕ・NNReal・ℝ を行き来し、自然数の量が ENNReal になっている	確
+2-congruences-firstorder	18b	T13	F8	Congruences/FirstOrder/DenominatorBound.lean:505	liftValuationBound, ribet_columns	sel ram : ENNReal に sel ≠ ⊤ の仮定が付いて回る	確
+2-congruences-firstorder	18c	T13	F8	Congruences/FirstOrder/RibetElement.lean:216	mainLatticeSelmerBound, exists_isCommonRibetElement_addVal_le	長さが ℕ と ℕ∞ に分かれ、toNat で落として _spec で失われないと言い直す	確
+2-congruences-firstorder	18d	T13	F8	Congruences/FirstOrder/HeckeStrings.lean:111	primePowDivisibilityBound	分離の量（指数と元 C）、⌈·⌉₊ の上界、‖·‖ と ‖·‖₊ が混ざる	確
+2-congruences-firstorder	19a	T13	F7	Congruences/FirstOrder/DenominatorBound.lean:568	exists_ellVal_le_and_diagOp_mem_ellIntegralForms, exists_diagOp_mem_ellIntegralForms	「y は 𝓧 に支えを持つ」などを試験関数についての全称で書いている	確
+2-congruences-firstorder	19b	T13	F7	Congruences/FirstOrder/DenominatorBound.lean:1067	exists_linearMap_eq_smul_mem_integralForms	像の性質を値の大きい空間からの逆像の条件として述べている	確
+2-congruences-firstorder	19c	T13	F7	Congruences/FirstOrder/RibetElement.lean:167	eventually_exists_twistedLattice_and_block_lattices, exists_diagonal_mem_norm_ge	抽象的な性質 Good を引数に取りモデルに付いて回る性質を運ぶ	確
+2-congruences-firstorder	19d	T13	F9	Congruences/FirstOrder/FittingBlock.lean:290	IsCharacterCocycle	IsCharacterCocycle の (c) は証明由来の条件で数学的な意味が書かれていない	混
+2-congruences-firstorder	19e	T13	F7	Congruences/FirstOrder/EvenClasses.lean:139	IsTameGeneratorFamily	IsTameGeneratorFamily 0 q δ 1 とダミーの引数で条件を外している	確
+2-congruences-firstorder	19f	T13	F3	Congruences/FirstOrder/KummerMaps.lean:180	ofGalPlus, ofGalPlus_mul_eq_or, cyclotomicPlus	ofGalPlus は準同型でなく ∨ で述べ、半直積として書けば場合分けが消えそう	混
+2-congruences-firstorder	19g	T13	F7	Congruences/FirstOrder/TrianglePrimes.lean:386	TriangleEntry.kummerCandidate	先の成分に続く時に限り Kummer 写像で、Nonempty の証人は零写像	確
+2-congruences-firstorder	19h	T13	F6	Congruences/FirstOrder/TiedTraces.lean:764	HasRootChain, heckeAction_mul_norm_mul_eq_zero	一か所だけ鎖の長さが t + 1 で、ほかは長さ t と t ≠ 0	確
+2-congruences-firstorder	20a	T13	F4	Congruences/FirstOrder/FittingBlock.lean:303	IsCommonRibetElement	IsCommonRibetElement に f でなく β の性質と f から決まる c が入っている	確
+2-congruences-firstorder	20b	T14	F4,F2	Congruences/FirstOrder/EvenClasses.lean:134	IsAuxTwist	IsAuxTwist で馴生成元が ∃、上界 c が引数になっている	確
+2-congruences-firstorder	20c	T13	F4	Congruences/FirstOrder/FittingBlock.lean:236	IsTraceIdeal	IsTraceIdeal の引数 k は id と Prod.fst などの三通りでしか使わない	確
+2-congruences-firstorder	20d	T13	F4	Congruences/FirstOrder/TiedTraces.lean:73	LocalChoice, residueLogarithm	LocalChoice のデータ ind は tameUnit から決まる量	確
+2-congruences-firstorder	20e	T13	F4	Congruences/FirstOrder/TrianglePrimes.lean:377	TriangleEntry, MayFollow	TriangleEntry にデータと証明、MayFollow に条件 10 個と損失の引数 n が入る	確
+2-congruences-firstorder	21a	T01	F1	Congruences/FirstOrder/DenominatorBound.lean:63	D.t, D.halfGap	D.t = 5 * D.r、D.halfGap = D.r ^ 8 などが docstring と主張に直書き	確
+2-congruences-firstorder	21b	T13	F1	Congruences/FirstOrder/HeckeStrings.lean:269	eventually_rootAvoidingIndex_spec, rootAvoidingIndex_spec	仮定の範囲 4 * card n + 2 の出どころが主張から読めない	混
+2-congruences-firstorder	21c	T14	F1	Congruences/FirstOrder/TraceRelations.lean:658	isTameType_atLevelPrime	(D.r + D.t) * D.r と ℓ^i - 1 の最小公倍数が直書きされている	確
+2-congruences-firstorder	21d	T13	F1	Congruences/FirstOrder/TraceRelations.lean:83	oddClassBound_le	oddClassBound の上界 2^(4(N+t+3)^27)·classNumber が直書き	確
+2-congruences-firstorder	21e	T01	F1,F5	Congruences/FirstOrder/KummerMaps.lean:874	Core.numInfPlaces, D.f	4 ≤ 無限素点の数が三つの名前で書かれる	確
+2-congruences-firstorder	21f	T13	F1	Congruences/FirstOrder/TrianglePrimes.lean:80	CMFieldWithRoot5040, mul_prod_pow_sub_pow_dvd	5040、4(…)²、ℓ^(3h)、t + 2 ≤ y、2 • などの数が並ぶ（出どころは読める）	確
+2-congruences-firstorder	21g	T14	F1	Congruences/FirstOrder/TraceRelations.lean:742	sum_index_mul_defectBound_le, localDefectBound	指標一個の費用 defectBound / D.t と localDefectBound の 4f の出どころ	推
+2-congruences-firstorder	21h	T13	F1,F6	Congruences/FirstOrder/DenominatorBound.lean:1288	twistError	役割の違う sel と ram の上界に同じ twistError を使う	確
+2-congruences-firstorder	22a	T13	F9	Congruences/FirstOrder/RibetLemma.lean:561	exists_isCommonRibetElement_addVal_le, ribet_columns, exists_ellVal_le_and_diagOp_mem_ellIntegralForms	主張が長く、仮定 (1)–(7) や結論の (a)(b)(c) がコメントだけ	確
+2-congruences-firstorder	22b	T13	F5	Congruences/FirstOrder/DenominatorBound.lean:551	h_isRepOfType, h_quad	型つき表現と二次関係の「全ての水準で」の二条件が四か所に対で出る	確
+2-congruences-firstorder	23a	T13	F9	Congruences/FirstOrder/OnePrime.lean:1	OnePrime	OnePrime.lean は中身が純代数で名前空間は New.Patching	確
+2-congruences-firstorder	23b	T13	F9	Congruences/FirstOrder/RibetMethod.lean:1	New.Selmer, New.Patching	名前空間が New.Selmer・New.Patching・New・ルートと混在し手書きの接頭辞もある	確
+2-congruences-firstorder	23c	T13	F9	Congruences/FirstOrder/RibetLemma.lean:17	exists_isCommonRibetElement_addVal_le	表題コメントが応用先ではなく同じファイルの主定理を挙げている	確
+2-congruences-firstorder	23d	T13	F6	Congruences/FirstOrder/TraceRelations.lean:64	RibetElement, RibetFirstOrder	節名 RibetElement が別ファイルと同名で、三ファイルの節名が同じ RibetFirstOrder	確
+2-congruences-firstorder	23e	T13	F9	Congruences/ClearingBound.lean:30	denominatorError	denominatorError の三つ目の項の説明が、このフォルダでの c² の現れ方と直接は結びつかない	混
+2-congruences-firstorder	24	T14	F6	Congruences/FirstOrder/RibetElement.lean:160	IsConjSelfDual	IsConjSelfDual の t（自然数の引き算）と指標の数・鎖の長さ・D.t が同じ t	確
+2-congruences-firstorder	25	T13	F6	Congruences/FirstOrder/DenominatorBound.lean:1156	weightedSum, aevalHecke	Λ・X などが作用素・代数・環・変数と別の意味で使われ、docstring の L f は定義名 weightedSum	確
+2-congruences-lifting-localloss	C1a	T14	F3,F5	Congruences/Lifting/SidePoints.lean:60	raisedOrdersAtZero, shiftedStdOrders, raiseOrdersAt, standardDepth	位数の関数が 15 個の定義と無名のラムダで if の組合せとして書かれ、同じものが別の形で出る	確
+2-congruences-lifting-localloss	C1b	T14	F6	Congruences/Lifting/HodgeExpansion.lean:116	raiseOrdersAt, raisedOrdersAtZero, shiftedOrders, shiftedStdOrders	raiseOrdersAt と raisedOrdersAtZero、shiftedOrders と shiftedStdOrders の名前が紛らわしい	確
+2-congruences-lifting-localloss	C1c	T14	F6	Congruences/Lifting/SidePoints.lean:60	raisedOrdersAtZero	「上げる」に負の数を入れて極を表し、docstring が毎回言い直している	確
+2-congruences-lifting-localloss	C1d	T14	F9	Congruences/Lifting/SidePoints.lean:260	pointsOver	位数と深さが同じ型で pointsOver の引数の位置だけで区別される	確
+2-congruences-lifting-localloss	C2a	T14	F7,F6	Congruences/LocalLoss/Basic.lean:143	crystallineLoss, two_mul_lt_mul_crystallineLoss_succ, cube_le_crystallineLoss_of_dvd	crystallineLoss は二つの性質を持つ算術的な数として作られ、名前が中身を表さない	確
+2-congruences-lifting-localloss	C2b	T14	F1	Congruences/LocalLoss/Basic.lean:147	crystallineLoss, CrystallineSizes.noMultipleNear	crystallineLoss の 30 は余裕で、13 程度で足りるはず	推
+2-congruences-lifting-localloss	C3	T14	F1	Congruences/Lifting/CutExponentBounds.lean:163	CutSizes.cost_lt, isScaledCupCoboundary_of_cut_windows, defectBound	定数が段ごとに 12 → 25κ → 51κ → 10³/10⁴ → 10⁵ → 10⁶ と積み上がる	混
+2-congruences-lifting-localloss	C4a	T14	F4	Congruences/LocalLoss/CrystallineCocycles.lean:244	CrystallineSizes, crystallineSizes_data	CrystallineSizes の自然数 8 個のうち η・W・δ・Q はデータでは他から決まる	確
+2-congruences-lifting-localloss	C4b	T14	F1	Congruences/LocalLoss/CrystallineCocycles.lean:244	CrystallineSizes	99 が 4 回現れ、docstring が A ≪ B を 99A ≤ B と説明する	確
+2-congruences-lifting-localloss	C4c	T14	F6	Congruences/LocalLoss/CrystallineDefect.lean:448	CrystallineSizes, crystallineSizes_data	欄 m に D.m が log b の上界として入り、h も二役を持つ	確
+2-congruences-lifting-localloss	C4d	T14	F9	Congruences/LocalLoss/CrystallineCocycles.lean:361	CrystallineSizes	条件の一覧が docstring に 4 回文章で写されている	確
+2-congruences-lifting-localloss	C5a	T14	F4	Congruences/Lifting/CutExponentBounds.lean:159	CutSizes, cutSizes_zero_shift, cutSizes_of_isUnramified	CutSizes の κ・X・δ・n・s₀ は代入ではいつも他から決まる量	確
+2-congruences-lifting-localloss	C5b	T14	F4,F9	Congruences/Lifting/CutExponentBounds.lean:256	killsCokernel_zero_of_next_le, CutSizes	docstring が s₀ は効かないと書く、使わない欄を持つ述語を仮定している	確
+2-congruences-lifting-localloss	C5c	T14	F1	Congruences/Lifting/CutExponentBounds.lean:687	cutSizes_zero_shift, cutSizes_of_isUnramified	代入の側に 4(J+1+d)W、3K、7K、12K などの新しい定数が出る	確
+2-congruences-lifting-localloss	C5d	T14	F4	Congruences/Lifting/CutExponentBounds.lean:96	Letter.IsLongGap	IsLongGap に図表と素数の性質が入り、t は l と J から決まる	確
+2-congruences-lifting-localloss	C6a	T14	F5,F4	Congruences/Lifting/FewLowJumps.lean:427	NoMultipleNear, FitsWindows	窓の幾何の同じ仮定の束が 10 以上の補題にくり返される	確
+2-congruences-lifting-localloss	C6b	T14	F1	Congruences/Lifting/DeepPoints.lean:397	NoMultipleNear	6 * (a + η + W) が 25 回以上現れ、6 の出どころは読み取れない	確
+2-congruences-lifting-localloss	C6c	T14	F6	Congruences/Lifting/FewLowJumps.lean:427	hb_le, hb_gt, hb_gap	同じ仮定の名前がファイルで違う（hb_le と h_height など）	確
+2-congruences-lifting-localloss	C7a	T14	F3	Congruences/Lifting/SidePoints.lean:52	FitsWindows	窓の符号を ℤˣ で持ち、窓の始まりを if th g then b else G などで選ぶ	確
+2-congruences-lifting-localloss	C7b	T14	F5	Congruences/Lifting/CutExponentBounds.lean:245	FitsWindows.le_add, FitsWindows.le_add_add, jump_le_of_fitsWindows, tateDualSide_jump_le	「窓に入る集合の元は ≤ …」という窓の上界の補題が 11 個ある	確
+2-congruences-lifting-localloss	C7c	T14	F9	Congruences/Lifting/SafeMoves.lean:684	isSafeMoveSnd_of_up	「上」「下」の語が docstring にだけあり述語になっていない	確
+2-congruences-lifting-localloss	C8a	T14	F5	Congruences/Lifting/ExponentLattices.lean:630	zTauDisplacementQuotient, depthStepOperator, PairingSide.depthOperator	(g − 1)/(zτ) という同じ作用素が三つの定義になっている	確
+2-congruences-lifting-localloss	C8b	T14	F2	Congruences/Lifting/SidePoints.lean:653	exists_isOperatorOfCost_mem_hodgeFil_succ, exists_isOperatorOfCost_and_mem_deepElements	深さを上げる作用素が毎回 ∃ で取り直される	確
+2-congruences-lifting-localloss	C8c	T14	F5	Congruences/Lifting/ExponentLattices.lean:189	exists_isDepthStep, exists_smul_frobE_eq_mul_and_zTau_mul_eq	段のデータの存在定理と、その欄を書き下しただけの定理が並ぶ	確
+2-congruences-lifting-localloss	C8d	T14	F1	Congruences/Lifting/ExponentLattices.lean:77	cost	費用 cost a n の 3a の出どころ（a と 2a の和）	推
+2-congruences-lifting-localloss	C9a	T14	F5	Congruences/Lifting/SidePoints.lean:739	pointsOver_nonempty_of_costs, pointsOver_nonempty_of_sum_cost_le, pointsOver_nonempty_of_noMultipleNear	深さを上げて点を作る補題が 5 通り、点が有るは Set.Nonempty で 12 回	確
+2-congruences-lifting-localloss	C9b	T14	F6	Congruences/Lifting/CutExponentBounds.lean:198	pointsOver_nonempty_of_costs	段の表し方が (_ : ℕ) × ℤ、Σ _ : ℕ, ℤ、Finset ℤ と三通りある	確
+2-congruences-lifting-localloss	C10a	T14	F7	Congruences/LocalLoss/Basic.lean:94	mainSummandWeightIndex, IsMainSummandWeights	「ある j ≤ m」の存在が min'（無ければ 0）と _spec の欄に置き換わっている	確
+2-congruences-lifting-localloss	C10b	T14	F7,F3	Congruences/LocalLoss/CrystallineDefect.lean:390	summandJumpIndex, IsSummandClass	「どれかの成分の跳び」が Option を返す最小添字の定義になり、束ねない版と違う	確
+2-congruences-lifting-localloss	C10c	T14	F7	Congruences/Lifting/CutExponentBounds.lean:122	Letter.firstThinCut, IsNearestCut	firstThinCut が min.untopD 0 で、意味のある「一番近い切り口」と結びついていない	確
+2-congruences-lifting-localloss	C10d	T14	F7	Congruences/LocalLoss/LocalLattices.lean:198	jumpSetAt	jumpSetAt が surjInv で g を選び、選び方に依らないかは主張から読めない	確
+2-congruences-lifting-localloss	C10e	T14	F7	Congruences/LocalLoss/Basic.lean:520	localChart	埋め込みの選択が choose_spec で、instance なので見えにくい	確
+2-congruences-lifting-localloss	C11a	T14	F7	Congruences/Lifting/LongGap.lean:284	monicDepthPolynomial, stepBackRootExponent, ramificationRootFixer	構成として読める定義＋_spec だが docstring が構成の説明になっていない	確
+2-congruences-lifting-localloss	C11b	T14	F9	Congruences/Lifting/FewLowJumps.lean:954	scaledCupLattice	scaledCupLattice の docstring が元の存在定理の主張のままで一行の定義と合わない	確
+2-congruences-lifting-localloss	C11c	T14	F7	Congruences/Lifting/CupProductBound.lean:1070	initialLiftIdealExponent, zTauDisplacementQuotient, dividedLatticeCoboundary, integralRamificationRoot	「可逆元で割る」一手などの証明の途中の式に名前を付けただけの定義	確
+2-congruences-lifting-localloss	C11d	T14	F7,F9	Congruences/Lifting/ExponentLattices.lean:804	coordRetractWithSpec, coordRetract	線形写像をタクティクのブロックで定義し部分型で仕様を抱えている	確
+2-congruences-lifting-localloss	C11e	T14	F7	Congruences/Lifting/SidePoints.lean:565	wittFst_kerWithOrders_spec	定義の無い _spec で中身は三つの連言	確
+2-congruences-lifting-localloss	C12a	T14	F5	Congruences/LocalLoss/CrystallineDefect.lean:579	normLength_dualDefect_le_of_isSummandClass, summand_defect_le_at_place, hasJumps_and_inClass_localLattice, dualDefect_eq_zero_and_dualDefect_le	束ねた版と束ねない版、連言でまとめた版などほぼ同じ主張が並ぶ	確
+2-congruences-lifting-localloss	C12b	T14	F5	Congruences/Lifting/FewLowJumps.lean:907	relLength_iInf_comap_deepConstants_le, scaledCupLattice_spec	scaledCupLattice そのものの ⨅ について同じ式の補題が二つある	確
+2-congruences-lifting-localloss	C12c	T14	F5	Congruences/Lifting/SafeMoves.lean:277	mem_pointsOver_of_le, mem_pointsOver_of_exponent_le, mem_stopPoints_of_le	所属の補題がほぼ同じ形で対になって二つずつある	確
+2-congruences-lifting-localloss	C12d	T14	F5,F6	Congruences/Lifting/SafeMoves.lean:717	isSafeMoveFst_of_neg_le_jumps, isSafeMoveSnd_of_up	左右の鏡像の補題の対が多く、一組は名前が対になっていない	確
+2-congruences-lifting-localloss	C12e	T14	F5	Congruences/Lifting/CupProductBound.lean:501	PairingSide.add_add_padicValNat_factorial_le, killsCokernel_zero_of_jumps_le	同じ形の仮定 8 * e ≤ p^(J+1) などが二度書かれる	確
+2-congruences-lifting-localloss	C12f	T14	F5	Congruences/Lifting/FewLowJumps.lean:105	mem_deepElements_iff_mem_range_and_invariantsMod, mem_twoWindows_union_iff	定義の言い換えだけの補題がある	確
+2-congruences-lifting-localloss	C12g	T14	F6	Congruences/Lifting/CupOrthogonalityBounds.lean:117	fitsWindows_letterJumps	短い名前が同じ fitsWindows_letterJumps が名前空間違いで別の補題	確
+2-congruences-lifting-localloss	C13a	T14	F5	Congruences/Lifting/ExponentLattices.lean:940	invariantsMod, deepElements, constantsModE, deepConstants	「深い」という同じ考えが四通りに定義されている	確
+2-congruences-lifting-localloss	C13b	T14	F5,F6	Congruences/Lifting/SidePoints.lean:299	LiesOver, pointsOver, deepElements, kerWithOrders	「定数 c の上にある」が四通りに書かれている	確
+2-congruences-lifting-localloss	C14a	T14	F6	Congruences/Lifting/CupOrthogonalityBounds.lean:388	CrystallineSizes, CutSizes	m・M・W・b・a・t など同じ記号が別の意味で使われ、隣の定理で M の意味が違う	確
+2-congruences-lifting-localloss	C14b	T14	F6	Congruences/LocalLoss/Basic.lean:81	ThePrime	素数が LocalLoss で ℓ、Lifting で p で、型クラスの書き方も混じる	確
+2-congruences-lifting-localloss	C15a	T14	F6	Congruences/Lifting/CupOrthogonalityBounds.lean:390	IsBLetter, HasThinSuccessors, LettersReadThick	「厚い／b」が th・T・IsBLetter・thick letter・b-place と 5 通りに呼ばれる	確
+2-congruences-lifting-localloss	C15b	T14	F6	Congruences/Lifting/ExponentLattices.lean:328	withOrders, stdOrders	位数がファイル名・定義・docstring・変数名で orders と exponents などに分かれる	確
+2-congruences-lifting-localloss	C15c	T14	F6	Congruences/Lifting/SafeMoves.lean:674	jump, HasJumps, jumpSet, dualDefect_le_of_few_low_weights	跳びの語と型が jump・U・jumpSet・weights などに分かれ、jumpSet は跳びの集合でない	確
+2-congruences-lifting-localloss	C15d	T14	F6	Congruences/Lifting/SidePoints.lean:267	standardPoints, stopPoints, KillsCokernel, IsKillingCut	標準・止まり場・切り口・余核などの名前と中身がずれている	確
+2-congruences-lifting-localloss	C15e	T14	F6	Congruences/Lifting/CupProductBound.lean:65	PairingSide.kerLattice, paramLattice, tateDualSide	docstring の Y, C, Ỹ に対して定義名が kerLattice・paramLattice・tateDualSide	確
+2-congruences-lifting-localloss	C15f	T14	F9	Congruences/LocalLoss/CrystallineCocycles.lean:276	CrystallineSizes, LettersReadThick, FitsWindows, NoMultipleNear	同じ種類の局所 p 進ホッジ理論が New.Selmer と New.Lift に分かれる	確
+2-congruences-lifting-localloss	C15g	T14	F6	Congruences/LocalLoss/CrystallineCocycles.lean:429	CrystallineSizes.sq_le, hasCupExponent_of_cube_le, isLongGap_two_zero	欄や補題の名前が仮定の断片になっている	確
+2-congruences-lifting-localloss	C15h	T14	F9	Congruences/Lifting/CupProductBound.lean:161	IsSafeMoveFst, IsSafeMoveSnd	IsSafeMoveSnd だけ動く側に g が掛かり、定義に説明がない	確
+2-congruences-lifting-localloss	C16a	T14	F4	Congruences/LocalLoss/CrystallineCocycles.lean:276	LettersReadThick	LettersReadThick に図表の大きさ・文字から読めること・場合分け・まばらさが混ざる	確
+2-congruences-lifting-localloss	C16b	T14	F4,F6	Congruences/LocalLoss/CrystallineCocycles.lean:262	HasFewLowJumps	HasFewLowJumps は二つの条件を持つが名前は後者だけを指す	確
+2-congruences-lifting-localloss	C16c	T14	F4	Congruences/LocalLoss/Basic.lean:114	IsMainSummandWeights, IsSummandClass	J についてでない条件や類と成分の条件が一つの構造体に入っている	確
+2-congruences-lifting-localloss	C16d	T14	F4	Congruences/Lifting/TameCharts.lean:60	TameChart, IsDepthStep	TameChart はデータ 4・性質 7、IsDepthStep の X は他から決まる	確
+2-congruences-lifting-localloss	C16e	T14	F9	Congruences/Lifting/CupProductBound.lean:186	IsScaledCupCoboundary	位相を引数に持たないために位相を全称で束ねている	確
+2-congruences-lifting-localloss	C17a	T14	F3,F5	Congruences/LocalLoss/CrystallineDefect.lean:429	IsSummandClass, summand_defect_le_at_place	馴か結晶的かの ∨ が二か所に同文で書かれる	確
+2-congruences-lifting-localloss	C17b	T14	F3,F5	Congruences/Lifting/DeepPoints.lean:392	HasFewLowJumps	「小さい負の跳びが無い ∨ 双対側が非正」の場合分けがくり返される	確
+2-congruences-lifting-localloss	C17c	T14	F3	Congruences/Lifting/CutExponentBounds.lean:722	LettersReadThick.isUnramified_or_sign_eq	「不分岐で p ≥ 7 ∨ 符号が一定」が付く条件を少しずつ変えてくり返される	確
+2-congruences-lifting-localloss	C17d	T14	F3,F5	Congruences/Lifting/SafeMoves.lean:428	stopPoints, IsSafeMoveSnd, IsSafeMoveFst	止まり場がどちらかの側にあるという ∨ が 5 回書かれる	確
+2-congruences-lifting-localloss	C17e	T14	F3	Congruences/Lifting/CutExponentBounds.lean:623	HasSignBefore, IsLongGap	「同符号 ∨ 長い隙間」の場合分けが名無しの ∨	確
+2-congruences-lifting-localloss	C17f	T14	F3	Congruences/LocalLoss/Basic.lean:472	SummandCoordIndex, summandRep	成分の添字を Option (Fin t) の none で主成分として選ぶ	確
+2-congruences-lifting-localloss	C17g	T14	F3	Congruences/LocalLoss/LocalLattices.lean:184	crystallinityFilter	「M の上なら ⊥、そうでなければ ⊤」を命題を添字にした下限で書いている	確
+2-congruences-lifting-localloss	C17h	T14	F5	Congruences/Lifting/CutExponentBounds.lean:131	LettersReadThick.not_thick_pow	まばらさの条件が同じ式で 5 回、別の形でも三か所に書かれる	確
+2-congruences-lifting-localloss	C18a	T14	F8	Congruences/Lifting/CupOrthogonalityBounds.lean:301	dualDefect, normLength, length_quotient_mul_length_residueField	欠損に正規化しない版と正規化した版の二つがあり型も ℕ∞ と ℝ≥0∞	確
+2-congruences-lifting-localloss	C18b	T14	F8	Congruences/LocalLoss/CrystallineDefect.lean:362	defectBound, crystalline_bound_le_defectBound	defectBound の NNReal の割り算と ℕ の切り捨て割り算が混ざる	確
+2-congruences-lifting-localloss	C18c	T14	F8	Congruences/LocalLoss/Basic.lean:88	jump, IsMainSummandWeights	跳びが Multiset・Finset・重複度関数で持たれ、ℕ と ℤ、natAbs と |·| が混じる	確
+2-congruences-lifting-localloss	C18d	T14	F8	Congruences/Lifting/FewLowJumps.lean:455	crystallineLoss	自然数の切り捨ての引き算 b - 30h³、a - s、p - 3 などが使われる	確
+2-congruences-lifting-localloss	C18e	T14	F8	Congruences/LocalLoss/CrystallineCocycles.lean:215	CrystallineSizes.log_lt, natLog_lt_of_two_mul_log_lt	対数が Real.log と Nat.log に分かれ、一部の主張は ℝ	確
+2-congruences-lifting-localloss	C18f	T14	F8	Congruences/Lifting/SidePoints.lean:60	raisedOrdersAtZero, standardDepth	位数の値は ℤ、費用・指数は ℕ で型が分かれる	確
+2-congruences-lifting-localloss	C18g	T12	F8,F6	Congruences/LocalLoss/CrystallineDefect.lean:226	coefficientEmbedding, complexEmbeddingOf, letterJumps	同じ「埋め込み」が g・γ・σ・文字の四つの型で現れ、跳びの添字の型もそろわない	確
+2-congruences-lifting-localloss	C18h	T14	F9	Congruences/LocalLoss/CrystallineDefect.lean:137	GroupOverGp, CoeffRing, PadicIntegerRing	群と係数環の持ち方が束ねた形と型クラスの形で混ざる	確
+2-congruences-lifting-localloss	C19a	T14	F1	Congruences/LocalLoss/CrystallineDefect.lean:73	farWindowStart, card_small_le	η = halfGap² + 1 や 4 * D.t が名前なしで 8 回ほど書かれる	確
+2-congruences-lifting-localloss	C19b	T14	F1	Congruences/LocalLoss/CrystallineDefect.lean:431	isTameType_of_roots	馴型の次数の上界 (D.r + D.t) * D.r が名前なしで書かれる	混
+2-congruences-lifting-localloss	C19c	T14	F1	Congruences/LocalLoss/CrystallineDefect.lean:336	two_mul_tame_exponent_le_defectBound, hasCupExponent_of_isTameType	3r²(N+1)² + 150(η+W+1) に代入した式がそのまま主張に書かれる	混
+2-congruences-lifting-localloss	C19d	T14	F1	Congruences/LocalLoss/CrystallineCocycles.lean:340	CrystallineSizes.differentBound_mul_add_log_le, isScaledCupCoboundary_sparse_thick	別の定理の仮定に代入した写しが 20、5 などの数とともに書かれる	混
+2-congruences-lifting-localloss	C19e	T14	F1	Congruences/LocalLoss/CrystallineDefect.lean:362	crystalline_bound_le_defectBound, normLength_dualDefect_le_of_crystallineSizes	左辺が別の定理の仮定 hy に代入した写し	確
+2-congruences-lifting-localloss	C19f	T14	F1,F6	Congruences/LocalLoss/Basic.lean:88	IsMainSummandWeights.low_or_high	低い跳びの境が主張と docstring で別の単位で書かれる	確
+2-congruences-lifting-localloss	C20a	T14	F1	Congruences/Lifting/FewLowJumps.lean:918	scaledCupLattice, negativeWindowDepth, fewLowJumpsDepth	11 * ∑(…) や深さの式など FewLowJumps の定数（出どころは読める）	確
+2-congruences-lifting-localloss	C20b	T14	F1	Congruences/Lifting/CutExponentBounds.lean:199	SidePoints, DeepPoints, LongGap, CupProductBound	SidePoints・DeepPoints・LongGap・CupProductBound・TameCharts などに出どころ不明の定数が多い	確
+2-congruences-lifting-localloss	C20c	T14	F1,F6	Congruences/Lifting/CupOrthogonalityBounds.lean:497	IsLongGap, IsKillingCut, LettersReadThick	素数の下界が 5 ≤ p、7 ≤ p、3 ≤ p、r < p と場所で違う	確
+2-congruences-lifting-localloss	C21a	T14	F2	Congruences/LocalLoss/CrystallineDefect.lean:225	eventually_exists_lettersReadThick	「O が十分大きい」に名前がなく、図表などの四つ組が ∃ で出る	確
+2-congruences-lifting-localloss	C21b	T14	F2	Congruences/LocalLoss/TateDualBound.lean:61	ComesFromClass, ribetCocycles.exists_graph_subrepresentation, IsTameType	ComesFromClass の三重の ∃、Artin–Rees の ∃ k Y などが名無し	確
+2-congruences-lifting-localloss	C21c	T14	F2	Congruences/Lifting/TameCharts.lean:624	exists_tameChart, exists_taylor_expansion_of_mem_stdOrdersPart, exists_z_pow_mem_liftIdeal	図表・展開・指数などの存在が名無しの ∃ で出る	確
+2-congruences-lifting-localloss	C21d	T14	F2	Congruences/Lifting/SafeMoves.lean:420	exists_isSafePath_of_stop, exists_stop_of_isLongGap	道は決まっているのに exists_isSafePath_of_stop が ∃ w w' で出す	確
+2-congruences-lifting-localloss	C21e	T14	F2	Congruences/Lifting/SidePoints.lean:380	exists_extend_form, exists_sum_smul_sub_mem_deepElements	線形代数の存在（名前を付ける必要は薄い）	確
+2-congruences-lifting-localloss	C22a	T14	F9	Congruences/LocalLoss/CrystallineCocycles.lean:590	normLength_dualDefect_le_of_crystallineSizes	主定理の三つの場合分けが主張に見えず証明の注釈にしかない	確
+2-congruences-lifting-localloss	C22b	T14	F9	Congruences/LocalLoss/CrystallineDefect.lean:331	defectBound	defectBound の説明や「Notions from other files」が複数の docstring に同文で写されている	確
+2-congruences-lifting-localloss	C22c	T14	F9	Congruences/Lifting/FewLowJumps.lean:477	pow_smul_constantAt_mem_deepConstants, sum_cost_one_Ico_negativeWindowDepth_le, LettersReadThick	使わない仮定や任意の引数がある	確
+2-congruences-lifting-localloss	C22d	T14	F5,F9	Congruences/Lifting/SidePoints.lean:63	twoWindows, NoMultipleNear	二つの窓の twoWindows が三つの窓として使われ、同じ集合を別の式でも書く	確
+2-congruences-lifting-localloss	C22e	T14	F9	Congruences/Lifting/CupProductBound.lean:81	PairingSide.extensionLattice, trivialLattice	abbrev が証明つきの欄を持ち、embJumps _ := {-0} の断りがある	確
+2-congruences-lifting-localloss	C22f	T14	F9	Congruences/Lifting/CupOrthogonalityBounds.lean:94	universalSide	universalSide の仮定 hF の意味が式から読みにくい	確
+2-congruences-lifting-localloss	C22g	T14	F6	Congruences/Lifting/CupOrthogonalityBounds.lean:538	hasCupExponent_of_isTameType	Tate 双対のどちらが元の格子かを決める語がなく、符号と逆元の向きが場所で違う	確
+2-congruences-lifting-localloss	C22h	T14	F9	Congruences/LocalLoss/Basic.lean:1	crystallineLoss, ribetCocycles, SummandCoordIndex	Basic.lean に 8 つの話題が一つのファイルに入っている	確
+2-congruences-lifting-localloss	C22i	T14	F9	Congruences/Lifting/ExponentLattices.lean:941	invariantsMod	invariantsMod が .copy で所属条件を整えている	確
+2-congruences-selmer-galoisreps	1a	T14	F4	Congruences/GaloisRepresentations/SelmerHypotheses.lean:458	IsMainSummandLike, IsRepOfType.isMainSummandLike	IsMainSummandLike は数学の定義でなく IsRepOfType などから証明される帰結の一覧	確
+2-congruences-selmer-galoisreps	1b	T14	F1,F4,F5	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:317	inertia_above_M_spec, IsRepOfType.levelInertiaExponent_spec	inertia_above_M_spec が別の定理の結論の写しで、上界の不等式を二つ含む	確
+2-congruences-selmer-galoisreps	1c	T14	F6	Congruences/Selmer/MainSummands.lean:10	IsMainSummandLike, IsMainSummand	「主成分」の説明が三通りあり、一つでは主成分は格子で R は row	確
+2-congruences-selmer-galoisreps	2	T14	F1	Congruences/Selmer/MainSummands.lean:302	twistError, eventually_exists_selmerDatum, exists_stickelbergerSystem_β_le_and_norm_eq	twistError の出どころ（β_T の内訳、L 値側の 4、ε）が主張から見えず一つに丸められている	確
+2-congruences-selmer-galoisreps	3a	T14	F7,F6	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:317	IsRepOfType.levelInertiaExponent_spec, selmerAtPointMinors_spec, baseLevelOfLabels_spec	存在定理を def ＋ _spec に置き換えた結果、定理の名前から内容が消えている	確
+2-congruences-selmer-galoisreps	3b	T14	F9	Congruences/GaloisRepresentations/BaseLevelOfLabel.lean:593	baseLevelOfLabels	_spec の docstring が消えた定理を指し、定義の docstring に元の存在定理が残る	確
+2-congruences-selmer-galoisreps	3c	T14	F7	Congruences/GaloisRepresentations/SelmerHypotheses.lean:612	liftSettingExponent, inertiaSpectrumDegree, sparseRadiusExponent, smallTwistExponent	最小性に意味のない「最小の添字（無ければ 0 や 1）」の定義がある	確
+2-congruences-selmer-galoisreps	3d	T14	F6	Congruences/Selmer/Descent.lean:217	selmerAnnihilatingExponent	最小性に意味がある selmerAnnihilatingExponent は「指数」と名付ければ数学の定義	確
+2-congruences-selmer-galoisreps	4a	T14	F4	Congruences/Selmer/AuxiliaryPrimes.lean:495	IsTiedPrimes	IsTiedPrimes は 8 引数・8 フィールドで、選ぶものと外から与えるものが混ざる	確
+2-congruences-selmer-galoisreps	4b	T14	F4	Congruences/Selmer/AuxiliaryPrimes.lean:495	IsTiedPrimes, AuxPrimeData	データ x が全素点上の関数で J の外は使わず、データと傾きの対を射影で読む	確
+2-congruences-selmer-galoisreps	4c	T14	F4,F5	Congruences/Selmer/Descent.lean:734	IsTiedPrimes	一般の述語 U に入るのは一つの式だけで、その同値 hV を 26 か所で持ち回る	確
+2-congruences-selmer-galoisreps	4d	T14	F9	Congruences/Selmer/Line.lean:563	IsTiedPrimes, first_frob_mem	W は一つのフィールドにしか出ず、一部しか使わないことを docstring が断る補題が多い	確
+2-congruences-selmer-galoisreps	4e	T14	F7	Congruences/Selmer/AuxiliaryPrimes.lean:495	IsTiedPrimes.notMem_placesDividing	notMem_placesDividing は Greenberg–Wiles の都合の条件	確
+2-congruences-selmer-galoisreps	4f	T14	F6	Congruences/Selmer/OneSystem.lean:117	IsTiedPrimes	引数の名前が U と V、x と d でファイルごとに違う	確
+2-congruences-selmer-galoisreps	5a	T14	F9	Congruences/Selmer/GeneralTheorem.lean:82	IsSmallTwist.pow_spec, smallTwistExponent	pow_spec は証明して使っていない	確
+2-congruences-selmer-galoisreps	5b	T14	F7,F2	Congruences/Selmer/GeneralTheorem.lean:74	IsSmallTwist, ramificationElement	「各素点で分岐」の存在を引数 ramificationElement に移し、結論に意味のない ∃ g が並ぶ	確
+2-congruences-selmer-galoisreps	5c	T14	F5	Congruences/Selmer/GeneralTheorem.lean:74	IsSmallTwist.sum_le_of_isTameGenerator, IsAuxTwist	分岐の和の節が IsAuxTwist と量化の形が違う	確
+2-congruences-selmer-galoisreps	5d	T14	F7	Congruences/Selmer/Line.lean:495	IsTorsionLevel	一般定理の仮定の M が結論に現れない証明用の量	確
+2-congruences-selmer-galoisreps	6a	T02	F1,F5	Congruences/GaloisRepresentations/RowsFromEigensystems.lean:79	map_jumps_sub_eq_map_targetParameter	主成分の跳びの式 t/2 − ε(λ_q + w_j) が名前なしで 5 回書かれている	確
+2-congruences-selmer-galoisreps	6b	T02	F5,F8	Congruences/GaloisRepresentations/BaseLevelOfLabel.lean:343	normalisedJumps	同じ数が切り捨ての D.t / 2 と割り切れる割り算の別の式で書かれる	確
+2-congruences-selmer-galoisreps	6c	T02	F1	Congruences/GaloisRepresentations/RowsFromEigensystems.lean:406	mainSummandRep	跳びのずらし量がそのまま 3 回出て、ひねりの無限型だと書かれていない	確
+2-congruences-selmer-galoisreps	7a	T14	F4	Congruences/Selmer/SelmerData.lean:109	SelmerDatum	SelmerDatum の 20 フィールドで ζ は ρ と γ から決まる	確
+2-congruences-selmer-galoisreps	7b	T14	F4	Congruences/Selmer/SelmerData.lean:145	congruenceTerm_ne_top, localTerms_ne_top	上界を有限性に弱めて構造体に入れ、後でまた上界を言い直している	確
+2-congruences-selmer-galoisreps	7c	T14	F4	Congruences/Selmer/SelmerData.lean:109	SelmerDatum, S₀, g₀	引数 S₀ と g₀ がそれぞれ一つのフィールド（と β）にしか効かない	混
+2-congruences-selmer-galoisreps	7d	T14	F3	Congruences/Selmer/SelmerData.lean:160	ρ_eq_smul_one	ρ_eq_smul_one が Bool で γ と γ^{-c} を表す	確
+2-congruences-selmer-galoisreps	7e	T14	F9	Congruences/Selmer/SelmerData.lean:109	sum_finrank_Z_le	sum_finrank_Z_le の docstring とフィールドの式の形が違う	確
+2-congruences-selmer-galoisreps	8a	T14	F4	Congruences/Selmer/Line.lean:507	TwistPolynomials, systemPoly	TwistPolynomials の systemPoly は決まる量	混
+2-congruences-selmer-galoisreps	8b	T14	F4,F7	Congruences/Selmer/Line.lean:507	datumPoint, systemPoint	datumPoint と systemPoint は存在の証人で後の補題の入力にしかならない	確
+2-congruences-selmer-galoisreps	8c	T14	F7	Congruences/Selmer/Line.lean:507	inertiaElement, inertiaElement_spec	inertiaElement と _spec は ∃ を外したもの	確
+2-congruences-selmer-galoisreps	8d	T14	F9	Congruences/Selmer/Line.lean:653	TwistPolynomials	Type 値の構造体で、使う側は Nonempty だけ	確
+2-congruences-selmer-galoisreps	8e	T14	F4	Congruences/Selmer/GeneralTheorem.lean:186	TwistPolynomials.twist	引数 s₀ と r は定義に効かないと docstring が断っている	確
+2-congruences-selmer-galoisreps	9a	T14	F7,F4	Congruences/Selmer/Count.lean:279	dualSelmer, tiedSetting	双対 Selmer 群が四つの証明・素点の選び・有限集合に依存する形で定義されている	確
+2-congruences-selmer-galoisreps	9b	T14	F2	Congruences/Selmer/Count.lean:530	exists_length_tiedSelmer_le	A と R が ∃ A R で名無しのまま出てくる	確
+2-congruences-selmer-galoisreps	9c	T14	F7	Congruences/Selmer/Count.lean:34	dualSelmer	Sel^* を双対コサイクルでなく関係式の加群で与えるのは証明の都合	確
+2-congruences-selmer-galoisreps	9d	T14	F5	Congruences/Selmer/Mirror.lean:410	frobInTameImage	「新しい補助素点で z ∈ frobInTameImage」の 3 行の仮定が名前なしで 7 回くり返される	確
+2-congruences-selmer-galoisreps	10a	T14	F1	Congruences/Selmer/Descent.lean:579	tilting, exists_unit_residue_notMem	2 * card n * e + 1 < #剰余体 が 4 か所に同じ式で出る	確
+2-congruences-selmer-galoisreps	10b	T14	F1,F6	Congruences/Selmer/Line.lean:592	gaussVal_tiePolynomial_le	s₀ が三つの上界の役を一つで兼ねている	確
+2-congruences-selmer-galoisreps	10c	T14	F1	Congruences/Selmer/Line.lean:497	IsTorsionLevel.β_lt	β + 1 < M とその帰結 M = c + 2 の出どころ	確
+2-congruences-selmer-galoisreps	10d	T14	F1	Congruences/Selmer/StickelbergerSystems.lean:262	StickelbergerSystem.β	Stickelberger の β の exponents.length * (2 * ellVal …) と L 値側の 4 * ellVal	確
+2-congruences-selmer-galoisreps	10e	T11	F1,F3	Congruences/Selmer/ClassSums.lean:146	IsTwistMeasure	IsTwistMeasure の {p.z} 0 と {0, 1} 1、if p.z = 1 then 2 else 1 の数	確
+2-congruences-selmer-galoisreps	10f	T11	F5	Congruences/Selmer/ClassSums.lean:173	detPeriod, detPeriodMeasure	z = 1 の U(2) の周期の同じ 4 行の式が 9 回書かれている	確
+2-congruences-selmer-galoisreps	10g	T14	F1	Congruences/GaloisRepresentations/SelmerHypotheses.lean:488	exists_scalar_inertia	4 * card n + 2 の出どころは範囲外で、Selmer 側は ζ² − 1 が単元であることだけ使う	確
+2-congruences-selmer-galoisreps	10h	T14	F1	Congruences/GaloisRepresentations/SelmerHypotheses.lean:451	levelInertiaExponent, IsRepOfType.labelled, IsLiftSetting.card_le	q ^ rank.factorial − 1、(card r).factorial、2 * D.n D.m、2z − 1 などの数	混
+2-congruences-selmer-galoisreps	10i	T14	F1	Congruences/Selmer/RootsOfUnity.lean:248	rationalRadius	RootsOfUnity の δ < 1、h + 1 や rationalRadius の式	確
+2-congruences-selmer-galoisreps	10j	T14	F1	Congruences/GaloisRepresentations/SelmerHypotheses.lean:312	twistError, isNegligible_twistError	twistError の (1/2)^ℓ は ε の値	確
+2-congruences-selmer-galoisreps	10k	T01	F1	Congruences/Selmer/TwistingTheorem.lean:70	CMFieldWithRoot5040	CMFieldWithRoot5040 の 5040 = 7!	推
+2-congruences-selmer-galoisreps	10l	T14	F1	Congruences/Selmer/MainSummands.lean:161	IsMainSummandLike.inertia_above_M_spec	MainSummands の三つの上界と inertia_above_M_spec に card n * v(N) が直に入り誤差の形になっていない	確
+2-congruences-selmer-galoisreps	11a	T14	F6	Congruences/Selmer/SelmerData.lean:181	SelmerDatum.β, StickelbergerSystem.β	β・γ・ζ・ϑ・R・T・O・J・Q・S・τ などの文字が別の意味で使われている	確
+2-congruences-selmer-galoisreps	11b	T14	F6	Congruences/Selmer/Untied.lean:170	lineDirection, lineChar, firstPrimeTerms	twist・system・level・line・first prime・chosen・auxiliary・label の語が別の意味で使われる	確
+2-congruences-selmer-galoisreps	11c	T14	F6,F5	Congruences/GaloisRepresentations/SelmerHypotheses.lean:706	IsMainSummand, exists_isMainSummand_descentPair	ヘッケの固有値系の持ち方が z・p・b・H と四通りある	確
+2-congruences-selmer-galoisreps	11d	T14	F6	Congruences/Selmer/SelmerData.lean:169	localTerm, placeTerms, placesTerm, localTerms	s のつく名前 localTerm・placeTerms・placesTerm・localTerms などが紛らわしい	確
+2-congruences-selmer-galoisreps	12a	T14	F5	Congruences/Selmer/SelmerData.lean:169	congruenceTerm, globalTerm, placeTerms, firstPrimeTerms	abbrev の対で同じ量が二つの名前を持ち、応用側と降下側で使い分ける	確
+2-congruences-selmer-galoisreps	12b	T14	F5	Congruences/Selmer/AuxiliaryPrimes.lean:477	pointChar, TwistPolynomials.twist	指標 ∏ ζ_j^{λ_j} が三通りに書かれる	確
+2-congruences-selmer-galoisreps	12c	T14	F5	Congruences/Selmer/Line.lean:184	restrictToLine, freeCoordinate, lineChar	「直線への制限」が三通りに書かれる	確
+2-congruences-selmer-galoisreps	12d	T14	F5	Congruences/Selmer/AuxiliaryPrimes.lean:470	unionWithConj, Set.conjClosure, selmerCocycles	S ∪ J ∪ J̄ が三通りに書かれ、一つの定義の中でも混ざる	確
+2-congruences-selmer-galoisreps	12e	T14	F5	Congruences/Selmer/AuxiliaryPrimes.lean:470	placesDividing	「ℓ と素」が五通りに書かれる	確
+2-congruences-selmer-galoisreps	12f	T14	F5	Congruences/Selmer/StickelbergerSystems.lean:12	IsFromU1	「Q の指標」に Lean の名前がなく IsFromU1 (placesDividing … ℓ) … が 15 回	確
+2-congruences-selmer-galoisreps	12g	T10	F5	Congruences/GaloisRepresentations/BaseLevelOfLabel.lean:80	levelSpace, translationAtPlaces	降下の組の水準の空間の長い式が 11 回、forms の式も 10 回以上名前なしで書かれる	確
+2-congruences-selmer-galoisreps	12h	T14	F5	Congruences/GaloisRepresentations/AttachedRepresentations.lean:682	isRepOfType_of_hasProductLabel, isRepOfType_normalisedRep, baseLevelOfLabels_spec	同じ主張が四段にあり、長い結論の式が 3 回そのまま	確
+2-congruences-selmer-galoisreps	12i	T14	F5	Congruences/GaloisRepresentations/SelmerHypotheses.lean:495	IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one, eventually_span_eq_top_and_exists_scalar_of_tame_pair	二つのフィールドの連言の補題と結論が同じ補題がある	確
+2-congruences-selmer-galoisreps	12j	T14	F5,F9	Congruences/Selmer/Line.lean:118	twistedSelmer, tiedSelmer	twistedSelmer は一つの証明でしか使われずすぐ展開され、tiedSelmer は三通りの呼び名	確
+2-congruences-selmer-galoisreps	12k	T14	F5	Congruences/Selmer/LValueSystems.lean:316, 401	exists_stickelbergerSystem_β_le_and_norm_eq, exists_stickelbergerSystem_ellVal_ratio_le	同じ系を二つの存在定理が別々に ∃ し、後者は前者の 5 行の系	確
+2-congruences-selmer-galoisreps	13a	T14	F3	Congruences/Selmer/AuxiliaryPrimes.lean:540	idOrConjInv, tieRelations, evalConjPair, tiePolynomial	idOrConjInv b g で g と g^{-c} を選ぶのが 98 回	確
+2-congruences-selmer-galoisreps	13b	T14	F3	Congruences/Selmer/Untied.lean:172	lineDirection, char_frob_eq_ite, twistInertiaElement	w = P₀ などの if で値を選ぶ定義がある	確
+2-congruences-selmer-galoisreps	13c	T14	F3	Congruences/GaloisRepresentations/SelmerHypotheses.lean:443	levelInertiaGenerator	選ばれた素点かその共役かを if で選ぶ	確
+2-congruences-selmer-galoisreps	13d	T11	F3	Congruences/Selmer/ClassSums.lean:378	criticalTwistMeasure	z = 1（U(2) の周期）と z ≥ 2（テータ持ち上げ）の二つの場合を if で書く	確
+2-congruences-selmer-galoisreps	13e	T14	F3	Congruences/GaloisRepresentations/SelmerHypotheses.lean:633	IsLiftSettingPrimeLabel	階数 r の降下の組と U(1) の主対の二つの場合を一つの述語の ∨ で持つ	確
+2-congruences-selmer-galoisreps	13f	T01	F3	Congruences/GaloisRepresentations/AttachedRepresentations.lean:271	offPrimeLevelIndex	二つの水準素数を Fin 2 で持ち if で番号を選ぶ	確
+2-congruences-selmer-galoisreps	13g	T11	F3,F6	Congruences/Selmer/LValueSystems.lean:316	cmSign	同じ「L 値の符号」が δ と s の別の名前の ℤˣ で書かれる	確
+2-congruences-selmer-galoisreps	13h	T14	F3,F6	Congruences/GaloisRepresentations/BaseLevelOfLabel.lean:85	baseLevelOfLabels	ブロックの番号が同じ分け方で 0/1 と 2/1 と違う	確
+2-congruences-selmer-galoisreps	13i	T14	F8	Congruences/GaloisRepresentations/SelmerHypotheses.lean:305	IsConjSelfDual	自然数の引き算 t − 1 や (b − 1 : ℕ) で場合を隠している	確
+2-congruences-selmer-galoisreps	14a	T14	F2	Congruences/Selmer/Descent.lean:732	totalTiedLengthBound	∃ s、∃ s₀、∃ h₀ の定数が名前のある量のはずなのに主張に出ない	推
+2-congruences-selmer-galoisreps	14b	T11	F2	Congruences/Selmer/ClassSums.lean:172	detPeriod	∃ C : ℝ の定数の性質 C ≠ 0 が ∀ ϑ の内側にある	確
+2-congruences-selmer-galoisreps	14c	T14	F2	Congruences/GaloisRepresentations/RowsFromEigensystems.lean:497	exists_isMainSummand_descentPair, mainSummandRep	主成分を j ごとに ∃ し、一つの R を指標でひねったものであることが消えている	確
+2-congruences-selmer-galoisreps	14d	T14	F2	Congruences/Selmer/TwistingTheorem.lean:312	IsMainSummandLike	分かっている跳びを ∃ (t J) や ∃ τ で隠している	確
+2-congruences-selmer-galoisreps	14e	T14	F2	Congruences/Selmer/TwistingTheorem.lean:384	HasDivisibleSelmerLengthLe	∃ γ ζ が名前のある T.γ・T.ζ なのに名無し	確
+2-congruences-selmer-galoisreps	14f	T14	F2	Congruences/Selmer/TwistingTheorem.lean:315	exists_selmerData_isTorsionLevel	∃ O T と 5 連言で係数環とデータを出す	確
+2-congruences-selmer-galoisreps	14g	T14	F2	Congruences/Selmer/Descent.lean:74	tilting	∃ Θ や ∃ bad のリスト・Finset が名無しで出る	確
+2-congruences-selmer-galoisreps	14h	T14	F2	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:216	IsInertiaSpectrum	∃ μ が外からの性質で述べられ、中身はラベルの根の冪と思われる	推
+2-congruences-selmer-galoisreps	15a	T14	F8	Congruences/Selmer/SelmerData.lean:181	SelmerDatum.β, StickelbergerSystem.β, normLength	同じ β が正規化前の ℕ∞ と正規化済みの ℝ≥0∞ で単位が違う	確
+2-congruences-selmer-galoisreps	15b	T14	F8	Congruences/Selmer/MainSummands.lean:187	addVal, ellVal	付値が addVal と ellVal でファイルの前後で分かれる	確
+2-congruences-selmer-galoisreps	15c	T14	F8	Congruences/Selmer/RootsOfUnity.lean:56	rootRadius	半径 r : ℚ≥0 を ℝ≥0、ℝ≥0∞ に上げて使う	確
+2-congruences-selmer-galoisreps	15d	T14	F8	Congruences/Selmer/TwistingTheorem.lean:61	twistError, IsAuxTwist	誤差が ℝ≥0・NNReal・ENNReal・ℕ・ℝ に分かれる	確
+2-congruences-selmer-galoisreps	15e	T14	F8	Congruences/Selmer/Descent.lean:667	totalTiedLength, totalTiedLengthBound, primePowDivisibilityBound	totalTiedLength の ℕ∞ を toNat で落とし、⌈·⌉₊ の上界もある	確
+2-congruences-selmer-galoisreps	15f	T11	F8	Congruences/Selmer/LValueSystems.lean:267	StickelbergerSystem.exponents, IsTwistMeasure	オイラー指数が List ℤ と Finset ℕ、非負実数の F が ℂ 値	確
+2-congruences-selmer-galoisreps	15g	T14	F8	Congruences/Selmer/AuxiliaryPrimes.lean:60	AuxPrimeData	ℤ/q への指標を Multiplicative (ZMod q) で持ち代表元で冪を取る	確
+2-congruences-selmer-galoisreps	16a	T14	F4	Congruences/GaloisRepresentations/SelmerHypotheses.lean:668	IsLiftSetting	IsLiftSetting に O についての条件と c についての条件が一緒に入る	確
+2-congruences-selmer-galoisreps	16b	T14	F4,F9	Congruences/GaloisRepresentations/AttachedRepresentations.lean:609	IsRepOfType.twist_avatar, isRepOfType_of_hasProductLabel	別のラベル d の IsLiftSetting を仮定するが、要るのは選ばれた素点という部分だけ	確
+2-congruences-selmer-galoisreps	16c	T14	F4	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:170	IsInertiaSpectrum	IsInertiaSpectrum が 8 引数で、全ての表現についての全称を中に持つ	確
+2-congruences-selmer-galoisreps	16d	T14	F4	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:366	IsCommonRootPower, IsFormOfType, IsTwistMeasure	IsCommonRootPower・IsFormOfType などの引数とフィールドの内訳	確
+2-congruences-selmer-galoisreps	16e	T14	F4	Congruences/GaloisRepresentations/SelmerHypotheses.lean:330	IsTwistedLattice	IsTwistedLattice の ψ' と ζ' は決まる量	確
+2-congruences-selmer-galoisreps	16f	T14	F4	Congruences/Selmer/SelmerData.lean:323	IsNewAuxiliaryPrime, IsAuxPrimeDataAt	IsNewAuxiliaryPrime は 10 フィールド、IsAuxPrimeDataAt の tame_gen は 3 連言	確
+2-congruences-selmer-galoisreps	16g	T14	F4	Congruences/Selmer/StickelbergerSystems.lean:226	StickelbergerSystem	StickelbergerSystem の引数 g₀ は一つの条件と β にだけ出る	確
+2-congruences-selmer-galoisreps	17	T14	F7	Congruences/Selmer/SelmerData.lean:192	localRelations, classRelations, tieRelations, selmerModuleRelations	局所条件が関係式の集合で表され、H¹_f に当たるものが部分群として出てこない	混
+2-congruences-selmer-galoisreps	18	T14	F9,F7	Congruences/Selmer/Line.lean:143	TwistedLengthLe, HasDivisibleSelmerLengthLe, eventually_exists_selmerDatum	「十分大きい係数環すべてで」とモデルの存在が六つの述語でくり返される	確
+2-congruences-selmer-galoisreps	19a	T11	F9	Congruences/Selmer/ClassSums.lean:1	ClassSums	ClassSums.lean の中身は L 値の測度とアバターで、class sums の語が出ない	確
+2-congruences-selmer-galoisreps	19b	T14	F9	Congruences/Selmer/Untied.lean:1	lineDirection, tiePolynomial, TwistPolynomials	Untied と Line のファイル名と中身が入れ替わったようになっている	確
+2-congruences-selmer-galoisreps	19c	T14	F6,F9	Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean:1	baseLevelOfLabels, RowColumnDefs	BaseLevelOfLabel の単複、RowsAndColumns の column に当たる対象が無い	確
+2-congruences-selmer-galoisreps	19d	T14	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:1	twistError, HasDivisibleSelmerLengthLe, IsLiftSetting	SelmerHypotheses が仮定と言いながら結論の上界や持ち上げの設定まで 824 行入る	確
+2-congruences-selmer-galoisreps	19e	T14	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:1	IsLiftSetting, typeProjection, normalisedRep	GaloisRepresentations の 5 ファイルがすべて namespace New.Selmer	確
+2-congruences-selmer-galoisreps	19f	T14	F9	Congruences/Selmer/StickelbergerSystems.lean:59	IsFromU1.mono, IsAuxiliary.mono	IsFromU1 の補題や一般的な補題がファイルの途中に置かれている	確
+2-congruences-selmer-galoisreps	19g	T14	F6	Congruences/Selmer/TwistingTheorem.lean:375	exists_mFoldTwist_hasDivisibleSelmerLengthLe, exists_point_ellVal_universalChar_le	定理名が三つの結論の一つや主張の形だけで役が出ない	確
+2-congruences-selmer-galoisreps	20a	T14	F9	Congruences/Selmer/Mirror.lean:585	baseLevelOfLabels, conjugateDualSelmerMap, pointTwistRepresentation, localDiscreteLog	定義の docstring が「Then there is …」と存在定理の主張のまま	確
+2-congruences-selmer-galoisreps	20b	T14	F9	Congruences/Selmer/Descent.lean:31	SelmerDatum	Descent の SelmerDatum の説明がフィールドの中身（局所項の有限性も含む）とずれる	確
+2-congruences-selmer-galoisreps	20c	T11	F9	Congruences/Selmer/TwistingTheorem.lean:370	exists_mFoldTwist_hasDivisibleSelmerLengthLe, CriticalPair	docstring の不等式が主張ではなく CriticalPair の定義の中にあるはず	混
+2-congruences-selmer-galoisreps	20d	T14	F9	Congruences/Selmer/GeneralTheorem.lean:186	TwistPolynomials.twist	「…play no part」と主張が広すぎることを docstring で補っている	確
+2-congruences-selmer-galoisreps	20e	T14	F9	Congruences/Selmer/LValueSystems.lean:22	badPlaces	badPlaces の docstring の言い方が定義 ℓ * (D.M * D.N) と直接対応しない	確
+2-congruences-selmer-galoisreps	21	T14	F4,F7	Congruences/Selmer/AuxiliaryPrimes.lean:60	AuxPrimeData, IsAuxPrimeDataAt	馴分岐の生成元は place から決まる量なのに置いてあるだけのデータで、節が冗長	混
+2-congruences-selmer-galoisreps	22	T14	F5	Congruences/Selmer/Line.lean:391	TwistPolynomials, IsSmallTwist.length_le, IsSmallTwist.ellVal_value_le	一般定理がデータと系の二本立てで、同じ形の主張が二つずつある	混
+2-congruences-selmer-galoisreps	23	T14	F9,F6	Congruences/GaloisRepresentations/SelmerHypotheses.lean:696	HasLiftTrace, IsMainSummand	IsMainSummand の (b) が五つの暗黙の ∀ を持ち、跡の等式だけで述べる	確
+2-congruences-selmer-galoisreps	24	T14	F9	Congruences/GaloisRepresentations/SelmerHypotheses.lean:425	IsConjSelfDualOfLevel	水準 S の引き算が効く使い方が一つもなさそう	混
+2-congruences-selmer-galoisreps	25	T14	F7	Congruences/Selmer/AuxiliaryPrimes.lean:395	exists_isAuxPrimeDataAt, IsNewAuxiliaryPrime.anticyclotomic	最大の T で足りるのに「すべての部分集合 T で」と述べている	混

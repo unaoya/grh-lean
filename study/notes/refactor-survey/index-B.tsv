@@ -1,0 +1,248 @@
+report	id	topic	types	place	decls	summary	certainty
+upperbound	1	T02	F5	Objects/Weights.lean:57, :150	columnCount, lastEntry, paramX, weightX	X_j の重さが (columnCount, lastEntry) と paramX→weightX→liftDiagram の二系統で定義されている	確
+upperbound	2	T02	F5,F6	Objects/Weights.lean:75; Objects/Parameters.lean:150	lastEntry, gridWeight, isLiftWeight_columnCount	「階数の半分 − liftWeight」という指標の重さに名前が無く三通りに書かれている	確
+upperbound	3	T02	F5	Objects/Weights.lean:403; Objects/Parameters.lean:143	sortedParamY, paramY, paramW	Y_m のパラメータが paramY と sortedParamY、Y_0 が paramY 0 と paramW の二つずつあり、等しいと言う補題が無い	混
+upperbound	4	T04	F1	Size/ArchimedeanSize.lean:373; Size/Estimates.lean:252	weylNormSq_restrictedChain_le	大きさの評価に x^29〜x^99 が直に書かれ段ごとに積み上がり、補題が具体的な指数で固定されている	確
+upperbound	5	T05	F1,F6	Divisibility/JetExponent.lean:211; Objects/Columns.lean:1038	IsWeakChainDatum, lowColumns_le, lowBoxes_le	D.x^60 が係数の上界と低い列・箱の数の誤差という無関係な二つの意味で使われている	確
+upperbound	6a	T03	F5	Size/ShortColumns.lean:87; Size/ArchimedeanSize.lean:218	gain, chainSize, mainAmount	「主な行にわたる和」という同じ形が gain、chainSize などに名前なしで書かれている	混
+upperbound	6b	T03	F1	Size/ArchimedeanSize.lean:368, :445	mainAmount, totalRemainder, errorUnit	同じ指数 mainAmount − m·totalRemainder + … が二つの定理にそのまま書かれている	確
+upperbound	7a	T05	F3	Size/Estimates.lean:322; Divisibility/LocalDivisibility.lean:403	allowedLoss, localSourceExponent, localSourceModule, localSourceModule_spec	素数の四つの場合分けが三つの定義に別々の if で書かれ、証明でも作り直している	確
+upperbound	7b	T05	F1	Size/Estimates.lean:322	allowedLoss, loss	allowedLoss = 2·loss の 2 が素数の種類ごとに別の理由から来るが定義から読めない	確
+upperbound	8	T08	F4,F5	Objects/Columns.lean:995, :1036; Seesaw/AdmissibleCombinations.lean:114	IsChainDatum, IsWeakChainDatum, IsAdmissibleCoeffs	IsChainDatum と IsWeakChainDatum の違いが位置引数と別々の不変性の定義に散らばっている	確
+upperbound	9a	T09	F3	Objects/Parameters.lean:150, :158	gridWeight, gridHarmonic, paramsCorrespond_grid_succ_left	gridWeight の丸めの旗に格子を選ぶ旗 z を流用し、gridHarmonic は真偽値三つが並ぶ	確
+upperbound	9b	T11	F3	Objects/Rows.lean:113	twistModulus	twistModulus が真偽値の引数 b で法を選んでいる	確
+upperbound	9c	T01	F3	Objects/Rows.lean:70	HasLogBound	HasLogBound の u が上界か下界かを真偽値で選んでいる	混
+upperbound	10	T02	F6	Objects/Columns.lean:697; Size/ArchimedeanSize.lean:211	weight, liftWeight, diagramWeight, gridWeight	「weight」という語が六つ以上の別のものに使われ、diagramWeight は行の長さ	混
+upperbound	11	T02	F6	Objects/Weights.lean:36; Objects/Rows.lean:14	liftWeight, gap, halfGap, targetParameter	同じ量の記号（κ_j と w_j、Δ と h、λ^Y と ς など）がファイルごとに違う	確
+upperbound	12	T08	F6,F9	Objects/Columns.lean:1009; Seesaw/SeesawIdentity.lean:71	restrictToYOfEq, chainOfTensor, restrictToFormY, lastGrading	m が D.m、2ϱ+2、「m に等しい M」の三通りで書かれ、型を合わせる定義が三つある	混
+upperbound	13	T08	F5	Objects/LiftChains.lean:71; Objects/Columns.lean:918, :1027	chain, restrictedChain, compositeLift, lowerChainAtLevel	鎖を作る定義が多く、互いの関係が定義から読めない	確
+upperbound	14	T05	F5,F6	Divisibility/JetExponent.lean:75; Size/ShortColumns.lean:76	partnerTerm, partner, placeOfInt, IsCollision	相手の場所 (−p^e)τ が partner と placeOfInt の積の二通りに書かれ、「−τ」も partner で表す	混
+upperbound	15a	T05	F1,F4	Divisibility/JetExponent.lean:60	divisibilityBound	divisibilityBound の定義に証明から来る技術的な誤差項が入っている	確
+upperbound	15b	T05	F6	Divisibility/ValuationAtNonSplitPrimes.lean:62; Size/ShortColumns.lean:100	liftLoss, loss, allowedLoss, errorUnit	「loss」の名前が種類の違う四つの量に付いている	確
+upperbound	16	T05	F4	Divisibility/MarkedPrimes.lean:62	IsMarked	IsMarked Λ に Λ ではなく p についての条件が入っている	確
+upperbound	17	T02	F5	Objects/Weights.lean:393; Objects/Parameters.lean:343	targetParameter_k_sub_one_add, targetParameter_sub_one_add	同じ主張の補題が二つある	確
+upperbound	18	T02	F5	Objects/Weights.lean:131; Objects/Parameters.lean:296	liftWeight_add, liftWeight_add_gap_le, gap_le_liftWeight_succ	liftWeight の差の補題が、等式一つから出る不等式として五本ある	確
+upperbound	19	T05	F7	Divisibility/LocalDivisibility.lean:431; Objects/Columns.lean:734	localSourceModule_spec, tallColumnBoxBound_spec, liftQuotient_spec, aPlaceOrbit_spec	中心の定理が let … ; A ∧ B ∧ C の _spec の形で、定義と性質が別々に置かれている	混
+upperbound	20	T04	F4,F1	Objects/Columns.lean:705	IsBranchingMap, branching	IsBranchingMap が同変性・大きさ・張ることを束ね、大きさは x^70 で固定	確
+upperbound	21	T18	F9	Divisibility/ValuationAtNonSplitPrimes.lean:485; Divisibility/ValuationAtLevel.lean:454	liftHeckePolynomial, gluedDoubleLiftChainFactor, aPlaceOrbit	定義の docstring が存在定理の文のまま、または何の係数かを説明していない	確
+upperbound	22	T04	F1	Size/ArchimedeanSize.lean:274, :109; Size/Estimates.lean:186	sum_range_jetSize_add_eq, mul_jetSize_sub_mainPrimeSum_sub_le, rowSlack	行の長さの誤差 25·logB、埋め合わせ 32、内訳 23 と 8 が直書きで、rowSlack に大きめの上界が入る	混
+upperbound	23	T09	F3	Objects/Parameters.lean:93	gridParam, gridParam_false, neg_gridParam_true	gridParam は二つの格子を一つの式にするため符号と添字を入れ替えて定義されている	確
+upperbound	24	T09	F3,F7	Objects/LabelsAndIndexTypes.lean:298	entrySign, entrySign_eq_neg_one_pow, entrySign_eq_ite	entrySign の第一の枝が式ではなく定義で等しくなるように入れてあり、閉じた式は補題二つにある	混
+upperbound	25	T05	F1	ElementaryDivisors/ElementaryDivisorTheorem.lean:386; ElementaryDivisors/TwistingData.lean:71	IsLargeDegree, congruencePrecision, defectThreshold	ElementaryDivisors の閾値が小さい定数の積として定義に埋まっている	混
+2-upperbound-seesaw	A1	T08	F2,F7	Seesaw/SeesawIdentity.lean:669	seesaw_identity, normUnit, vacuumProjectionScale	主定理の c:ℂˣ は非零を示して得たものでなく、定数が 0 なら等式は 0 = 0 になる	確
+2-upperbound-seesaw	A2	T08	F1	Objects/Columns.lean:995; Seesaw/SeesawIdentity.lean:695	IsChainDatum, residueMatrixCount, normUnit_smul	IsChainDatum の大きさ M^(3f m n_m²) は B^4、B^(2m)、B^m の積から来るが名前が無い	確
+2-upperbound-seesaw	A3	T08	F7,F3	Seesaw/Cut.lean:132, :145	cutPoints, cutMultiplicity, seesawDatum, evaluatedTensor	Ω_j が .choose で取った集合で 0 段だけ別扱い、選び方によらないことが主張されていない	確
+2-upperbound-seesaw	A4a	T08	F4,F7	Seesaw/Cut.lean:77; Seesaw/IntegralAsCosetSum.lean:67	IsStageCut, divisorPowerExponent	IsStageCut の「m は q のべきを割る」が証明の都合の指数 divisorPowerExponent で書かれている	確
+2-upperbound-seesaw	A4b	T08	F1	Seesaw/Cut.lean:77	IsStageCut, HasBoundedOrbit	IsStageCut の界で q の指数が段の番号 j そのものとして現れる	確
+2-upperbound-seesaw	A5	T08	F6	Seesaw/UnfoldingStages.lean:634, :642	unfoldStage, unfoldStageOn, unfoldedPeriod	unfoldStage k が 𝒲_{k+1} で添字がずれ、「On」の意味が名前から読めない	確
+2-upperbound-seesaw	A6	T08	F7,F9	Seesaw/SeesawIdentity.lean:449; Seesaw/Cut.lean:258	lowerChainCutScale_spec, cutSum, unfoldStageOn_update	外側の変数を ℕ 全体の組で持ち、update と「m 番目は 1」で調整している	確
+2-upperbound-seesaw	A7	T08	F2	Seesaw/UnfoldingStages.lean:480; Seesaw/SeesawIdentity.lean:582	exists_integral_constTermAtStringMap_mul_eq, exists_lowerChainUpTo_poincareAt_eq	名無しの定数・線形形式・Fock ベクトルが段ごとに ∃ され、正体は証明の中にしかない	確
+2-upperbound-seesaw	A8a	T08	F6,F7	Seesaw/GoodDatum.lean:581; Seesaw/SeesawIdentity.lean:633	gluedVacuumScale_spec, evaluatedDatumScale_spec, lowerChainCutScale_spec, gluedVacuumScale_seesawDatum_spec	…Scale の _spec が実は主定理級の主張なのに「定数の性質」の名前になっている	確
+2-upperbound-seesaw	A8b	T08	F7	Seesaw/AdmissibleEvaluation.lean:595	vacuumProjectionScale, evaluationScale	vacuumProjectionScale は定数を内積の比で取り出す式で、意味も「≠ 0」も失われる	確
+2-upperbound-seesaw	A8c	T08	F7	Seesaw/SeesawIdentity.lean:429	lowerChainCutScale, stageCutoffs_exist	β によらないはずの lowerChainCutScale が cutoff β つきで定義されている	推
+2-upperbound-seesaw	B1a	T08	F1	Seesaw/EdgePairEvaluation.lean:1275; Seesaw/GoodDatum.lean:458	residueMatrixCount	residueMatrixCount とそのべき（^4、^k、^(2ϱ+2)、^(2m)）が当てはめの所に直に書かれている	確
+2-upperbound-seesaw	B1b	T08	F9	Seesaw/EdgePairEvaluation.lean:1275	residueMatrixCount	行列の数 residueMatrixCount が辺の組の評価のファイル末尾にあり、使うのは Cut 以降	確
+2-upperbound-seesaw	B2	T12	F1,F5	Seesaw/StandardLines.lean:96; Objects/Rows.lean:170	divStar, latticeScale, lineIdele_divStar_pow, SpansLattice	格子の尺度の指数が (s+2)/2、(m−j+1)/2 などと三通りに書かれている	確
+2-upperbound-seesaw	B3	T12	F3,F1	Seesaw/StandardLines.lean:113; Seesaw/AdmissibleCombinations.lean:86	eq_rev_iff, eq_rev_iff_of_odd, gradeOf	列の「真ん中」「前半」「次数の正負」が 5 通りの不等式で書かれている	確
+2-upperbound-seesaw	B4	T01	F1	Seesaw/Sandwich.lean:242	HasPrimitiveRoot5040, HasBoundedOrbit.of_forall, normNegOne	HasPrimitiveRoot5040 の 5040 がなぜ要るかが主張から読めない	混
+2-upperbound-seesaw	B5a	T08	F1,F6	Seesaw/Cut.lean:39; Seesaw/UnfoldingStages.lean:687	lt_m_of_le, restrictToFormY, lastGrading	段の数が 2ϱ+1、2ϱ+2、D.m、M と書き分けられ、m に等しい M を取る写像が三つある	確
+2-upperbound-seesaw	B5b	T08	F5	Seesaw/SeesawIdentity.lean:80	lowerChain_eq_of_lowerChainUpTo_eq, restrictToFormY	同じ写像が代数的形式版と保型形式版で二つある	確
+2-upperbound-seesaw	B6	T08	F1	Seesaw/NeighbourVacuum.lean:96; Seesaw/NeighbourLattice.lean:860	IsAdmissibleEval, card_awayLatticeQuotient_dvd, evaluationScale	一組の評価の分母 Nat.card(…⧸span{β}) が IsAdmissibleEval の定義に直書きされている	確
+2-upperbound-seesaw	B7a	T08	F1	Seesaw/NeighbourVacuum.lean:234; Seesaw/GoodDatum.lean:294	semichar, finHeisenbergOp_vacElem_eq_smul_arrowTensor	位相 semichar の 2 乗が直に書かれている	確
+2-upperbound-seesaw	B7b	T12	F1	Seesaw/StandardLines.lean:74	powerIdele	powerIdele の指数 a^(s−i)·ā^(−1−i) の出どころが書かれていない	推
+2-upperbound-seesaw	B7c	T12	F1	Seesaw/AdmissibleCombinations.lean:323, :403	stringSign, negCount	stringSign と negCount = (s+1)/2 に数が直に書かれている	確
+2-upperbound-seesaw	B7d	T08	F1	Seesaw/AdmissibleCombinations.lean:833	card_residueRing_pi_dvd	剰余環の個数の上界の式が直に書かれている	確
+2-upperbound-seesaw	B7e	T08	F3	Seesaw/EdgePairEvaluation.lean:867	HasConsecutiveStrings	中の組と最後の組の区別が s'' = s' − 1 の切り捨ての引き算に隠れている	確
+2-upperbound-seesaw	B7f	T08	F5	Seesaw/Cut.lean:84; Seesaw/GoodDatum.lean:229	placesAwayFrom	「q の外の素点」の集合が約 20 か所に直書きされている	確
+2-upperbound-seesaw	C1	T08	F3,F4	Seesaw/AdmissibleCombinations.lean:114, :505	IsAdmissibleCombination, IsAdmissibleCoeffs	IsAdmissibleCombination が大きさの界の有無を p:Prop で切り替え、位置引数が 6 つ	確
+2-upperbound-seesaw	C2	T08	F3	Seesaw/EdgePairEvaluation.lean:668; Seesaw/AdmissibleEvaluation.lean:525	IsOfFinOrder	「0 か 1 の冪根」が ζ = 0 ∨ IsOfFinOrder ζ と書かれている	確
+2-upperbound-seesaw	C3	T08	F3,F5	Seesaw/EdgePairEvaluation.lean:1257; Seesaw/GoodDatum.lean:159	doubleLiftEvalY, evaluatedDatumScale	中の組／最後の組／範囲外を if で選ぶ同じ三分岐が二か所にある	確
+2-upperbound-seesaw	C4	T08	F3	Seesaw/EdgePairEvaluation.lean:875, :1124, :1176	DoubleLiftData, middleDoubleLift, lastDoubleLift	組の種類が型引数 q = Unit/Empty、X'' = X₀/X₀⊕Unit で表されている	確
+2-upperbound-seesaw	C5	T12	F3	Seesaw/AdmissibleCombinations.lean:82; Seesaw/GluedLevel.lean:66	gradedLatticeBasis, lineIdele, gluedGram, gluedFrameRows_spec	奇数の s と偶数の s の別の構成が一つの式の if に入っている	混
+2-upperbound-seesaw	C6	T08	F6	Seesaw/NeighbourLattice.lean:49	selfOrConj	selfOrConj の名前が意味（V⁻ 側は β、V'' 側は β̄）を表さない	確
+2-upperbound-seesaw	C7	T08	F3	Seesaw/IntegralAsCosetSum.lean:53	coverMultiplicity, IsStageCut.ne_zero_of_hasBoundedOrbit	coverMultiplicity は無限なら 0 で、「有限かつ正」を一つの数で表している	混
+2-upperbound-seesaw	C8	T08	F7	Seesaw/EdgePairEvaluation.lean:207, :227	zeroTermFinLatticeComponent, zeroTermFinVacuumComponents	添字の並べ方 rows cols と証明 hr hc hn が定義と主張の引数に出ている	確
+2-upperbound-seesaw	D1	T08	F4	Seesaw/EdgePairEvaluation.lean:875, :716, :860	DoubleLiftData, GradeZeroPart, HasConsecutiveStrings	DoubleLiftData に選ぶもの・条件・ほかから決まるものが混ざっている	混
+2-upperbound-seesaw	D2	T08	F4,F6	Seesaw/NeighbourLattice.lean:132	IsScalingAtM, isScalingAtM_one, lastScaling	IsScalingAtM の 6 フィールドに β,δ だけの条件と κ の条件が混ざり、名前も合わない	確
+2-upperbound-seesaw	D3	T08	F4	Seesaw/NeighbourLattice.lean:115	IsNeighbourVector	IsNeighbourVector の一番目 δ·c = c は x の出ない台の条件	混
+2-upperbound-seesaw	D4	T08	F4,F5	Seesaw/AdmissibleCombinations.lean:146; Objects/LiftLawsModuloN.lean:54	IsSplitSquarefree, IsSplitLevel, IsScalingAtM	重なる条件の IsSplitSquarefree と IsSplitLevel がいつも組で現れ、docstring が繰り返される	確
+2-upperbound-seesaw	D5	T08	F4	Seesaw/NeighbourVacuum.lean:83	IsAdmissibleEval, selfOrConj, evaluationScale	IsAdmissibleEval が長い ∀ の主張で、引数 d と C はいつも同じ値	確
+2-upperbound-seesaw	D6	T08	F9	Seesaw/EdgePairEvaluation.lean:1234	gradingY	gradingY の証明の引数 hk が既定値つきで、書き方が使う所で変わる	確
+2-upperbound-seesaw	E1	T12	F5	Seesaw/AdmissibleCombinations.lean:87; Seesaw/StandardLines.lean:70	lineIdele, gradedLatticeBasis	lineIdele は gradedLatticeBasis の対角成分の写し	確
+2-upperbound-seesaw	E2	T12	F5	Seesaw/StandardLines.lean:505	stringLineValue, gradedBasisCoords, mem_lattice_iff	stringLineValue と同じ式が前の主張に直書きされている	確
+2-upperbound-seesaw	E3	T12	F5,F8	Seesaw/EdgePairEvaluation.lean:480; Seesaw/AdmissibleEvaluation.lean:75	stdLattice, V.lattice, zeroTermLattice, neighbourLattice	「g Λ」の書き方が四通り、格子の型が AddSubgroup と Submodule の二通り	確
+2-upperbound-seesaw	E4	T08	F5	Seesaw/NeighbourVacuum.lean:300; Seesaw/GoodDatum.lean:286	neighbourFirstTranslation, arrowTranslation, neighbourTranslationPhase, arrowTranslationPhase	二つの辺と一つの空間の対応が向きごとに別名で定義され、逆である補題が無い	確
+2-upperbound-seesaw	E5	T08	F5	Seesaw/AdmissibleEvaluation.lean:587; Seesaw/NeighbourVacuum.lean:367	neighbourVacuumSum, exists_zeroTermFin_splitting_vacElem_eq_sum	neighbourVacuumSum と同じ和が直書きされている	確
+2-upperbound-seesaw	E6	T08	F5	Seesaw/NeighbourVacuum.lean:166; Seesaw/NeighbourLattice.lean:1026	translationAtPlaces, translationAway, awayRemainder_mem, awayRemainderClass	「N の上の部分／外の部分」の同じ分解に名前が二組ある	確
+2-upperbound-seesaw	E7	T08	F5,F7	Seesaw/EdgePairEvaluation.lean:284, :227; Seesaw/AdmissibleCombinations.lean:514	exists_sub_orthogonal_of_zeroTermFin_ne_zero, zeroTermFinLatticeComponent_spec, sumCoeffs_spec	存在の形と _spec の形の補題が両方残っている組がある	確
+2-upperbound-seesaw	E8	T08	F5	Seesaw/GluedLevel.lean:48; Seesaw/AdmissibleEvaluation.lean:160	gluedFrameRows, gradeZeroRows	gluedFrameRows と gradeZeroRows はどちらも枠の X⊕Unit に当たる行で、一致するはず	混
+2-upperbound-seesaw	E9	T12	F5	Seesaw/AdmissibleEvaluation.lean:64; Seesaw/StandardLines.lean:281	inv_xFin_mulVec_mem_of_spansLattice, mem_lattice_iff	inv_xFin_mulVec_mem_of_spansLattice は mem_lattice_iff の特別な場合に見える	推
+2-upperbound-seesaw	E10	T08	F5	Seesaw/SeesawIdentity.lean:71; Objects/Columns.lean:1009	restrictToFormY, restrictToYOfEq, lowerChain, lowerChainUpTo	代数的形式版と保型形式版で同じ二つの写像が二組ある	確
+2-upperbound-seesaw	E11	T08	F9	Seesaw/AdmissibleCombinations.lean:130; Seesaw/NeighbourLattice.lean:56	translations, weightedTranslations	translations の補題が三つのファイルに散っている	確
+2-upperbound-seesaw	E12	T08	F8	Seesaw/GoodDatum.lean:68, :373	piM	β = piM が algebraMap の形とキャストの形の二通りに書かれ、同じ主張の中で混ざる	確
+2-upperbound-seesaw	F1'	T08	F6	Seesaw/UnfoldingStages.lean:739; Seesaw/AdmissibleCombinations.lean	q, p, M, m	q、p、M、m、s、β、κ、a、D、R、ξ、t、N などの文字が別々の意味で使われている	確
+2-upperbound-seesaw	F2'	T08	F6	Seesaw/Cut.lean; Seesaw/NeighbourVacuum.lean:261	IsStageCut, IsCutoff, gluedGram, doubleLiftGluing	level、cut、glue、translations、datum、zero term、stage などの語が別の意味で使われている	確
+2-upperbound-seesaw	F3'	T08	F6	Seesaw/NeighbourLattice.lean:573, :662; Seesaw/UnfoldingStages.lean:305	kroneckerOne, latticeUnitary, starResidueClass, stackedDifference	名前が中身を表さない宣言やファイル名（Sandwich、Frequency）がある	確
+2-upperbound-seesaw	F4'	T08	F9	Seesaw/EdgePairEvaluation.lean; Seesaw/UnfoldingStages.lean	gradingY, twistIdele	EdgePairEvaluation などの一つのファイルに別の主題が入っている	確
+2-upperbound-seesaw	G1	T08	F7	Seesaw/NeighbourVacuum.lean:184; Seesaw/NeighbourLattice.lean:1054	translationAway_spec, neighbourTranslationPhase_spec, neighbourCosetRep_spec	数学の主張が定義した成分の性質の連言 _spec になっているものが 25 個ある	確
+2-upperbound-seesaw	G2	T08	F7	Seesaw/EdgePairEvaluation.lean:100; Reduction/ShortAndEnough.lean:192	zeroTermFin, neighbourCosetRep, seesawConst	zeroTermFin などの定義が .choose に依り、選び方によらないことが主張されていない	混
+2-upperbound-seesaw	G3	T08	F7	Seesaw/IntegralAsCosetSum.lean:67; Seesaw/Cut.lean:88	divisorPowerExponent	divisorPowerExponent は存在を証明の都合の指数に置き換えたもの（A4 と同じ）	確
+2-upperbound-seesaw	G4	T12	F7	Seesaw/StandardLines.lean:512, :578	stringPoles, localPoleQuotient_spec	「ある素点 w で …」という存在を有限集合 stringPoles の Nonempty で述べている	確
+2-upperbound-seesaw	H1	T08	F8	Seesaw/AdmissibleCombinations.lean	IsAdmissibleCoeffs, residueMatrixCount	大きさ B が ℝ で、実際の値は自然数なので絶対値が付いて回る	混
+2-upperbound-seesaw	H2	T08	F8	Seesaw/IntegralAsCosetSum.lean:238, :271	coverMultiplicity, cutSumAt, IsCutoff	重複度が ℕ → NNReal → ℂ、cutoff が ENNReal、ψ が NNReal と型を行き来する	確
+2-upperbound-seesaw	H3	T12	F8	Seesaw/EdgePairEvaluation.lean; Seesaw/StandardLines.lean	stdLattice, latticePlus	格子が AddSubgroup と Submodule (Ô E) の二つの型で持たれている（E3）	確
+2-upperbound-seesaw	H4	T08	F8	Seesaw/AdmissibleEvaluation.lean; Seesaw/EdgePairEvaluation.lean:1234	Grading, gradingY, gluedGram	N が E の元と自然数の両方で使われ暗黙のキャストが入る	確
+2-upperbound-seesaw	H5	T12	F8	Seesaw/LevelIdeles.lean:53; Seesaw/GoodDatum.lean:73	MatchesDenominators, powerIdele	「同じ付値を持つ」が ∀ w, v(x w) = v(y w) と直書きされ、付値の書き方も二通り	確
+2-upperbound-seesaw	I1	T08	F9	Seesaw/NeighbourLattice.lean:655; Seesaw/NeighbourVacuum.lean:307	starResidueClass, neighbourResidues, neighbourTranslationPhase	docstring が定義でなく定理を述べ、存在しない宣言や自分自身だけを指している	確
+2-upperbound-seesaw	I2	T08	F9	Seesaw/NeighbourVacuum.lean:76; Seesaw/Cut.lean:169	IsAdmissibleEval, cutIntegral_spec, seesaw_identity	docstring が「定数が存在する」と言うが主張は具体的な定数の等式、などの小さなずれ	確
+2-upperbound-seesaw	I3	T08	F2,F4	Seesaw/UnfoldingStages.lean:250, :432	arrowProduct	テータの積の定数 z が定理ではなく仮定 hz、hθ として渡されている	混
+2-upperbound-seesaw	I4	T08	F9	Seesaw/UnfoldingStages.lean:1125; Seesaw/Sandwich.lean:242	hasLatticeBounds_of_unfoldStage_ne_zero, HasLatticeBounds, HasBoundedOrbit	支持の補題の二つの述語 HasLatticeBounds と HasBoundedOrbit の関係が主張から読みにくい	混
+2-upperbound-seesaw	I5	T08	F9	Seesaw/NeighbourLattice.lean	neighbourLattice, AwayLatticeQuotient, evaluationScale	IsScalingAtM などの証明を引数に取る定義が多く、和の添字の型が証明項に依存する	確
+2-upperbound-seesaw	I6	T08	F9	Seesaw/EdgePairEvaluation.lean:1247	lastGrading	lastGrading が構造体を等式 e ▸ で移して定義している	確
+2-upperbound-seesaw	I7	T12	F2	Seesaw/AdmissibleCombinations.lean:93	Grading.SpansLattice	SpansLattice が ∃ k ∈ intGL の存在で、補題は毎回 k を取り出して使う	混
+2-upperbound-kernels-elementarydivisors	1	T05	F7,F4	ElementaryDivisors/ElementaryDivisorTheorem.lean:693, :722	edgeRightIndex, edgeIntegralConditions, edgeAveragingMatrix, edgeConditionData_spec	一つの存在定理が 5 つの定義と _spec にばらされ、定義が証明 h_large を引数に取る	確
+2-upperbound-kernels-elementarydivisors	2	T05	F4	ElementaryDivisors/ElementaryDivisorTheorem.lean:621	IsEdgeCondition	IsEdgeCondition は 6 フィールドで、一つは結論の不等式、θ はそこにしか現れない	確
+2-upperbound-kernels-elementarydivisors	3	T05	F7	ElementaryDivisors/AveragingMap.lean:199; ElementaryDivisors/DefectCount.lean:303	blockExponentKey, firstExceptionalExponent, packingKey, firstPackingTerm	「どれか一つ」の選択を三重リストの辞書式順序の最小元にしている	確
+2-upperbound-kernels-elementarydivisors	4a	T05	F7	ElementaryDivisors/DefectCount.lean:603, :614	defectShiftInteger, defectConeShift, defectConeShift_spec	defectConeShift_spec が 4 連言で、整数ベクトルを言うため同じベクトルを ℤ 値で再定義している	確
+2-upperbound-kernels-elementarydivisors	4b	T05	F7	ElementaryDivisors/DefectCount.lean:843	defectSlabDegrees, defectSlabDegrees_spec	defectSlabDegrees_spec が let D := … で始まる連言	確
+2-upperbound-kernels-elementarydivisors	4c	T05	F7	ElementaryDivisors/AveragingMap.lean:633; ElementaryDivisors/InvariantAverage.lean:974	defectAverage, invariantAverage	行列の定義 defectAverage が証明 2 つを引数に取る	確
+2-upperbound-kernels-elementarydivisors	4d	T05	F7	ElementaryDivisors/Edges.lean:400, :410	edgePairingWeights, edgePairingWeights_spec	edgePairingWeights は組の定義と _spec に分けられている	確
+2-upperbound-kernels-elementarydivisors	4e	T05	F7	ElementaryDivisors/InvariantAverage.lean:127, :140	adjointWeight, adjointWeight_spec	adjointWeight は if の定義と let ＋ 2 連言の _spec で、中身は p^{mf}/多項係数	確
+2-upperbound-kernels-elementarydivisors	4f	T05	F7	ElementaryDivisors/Depth.lean:80, :313, :391	evenLetterOffset, shallowTranslation, interpolationGraph, deepPowerPolynomial	Depth の補助の多項式などが定義と _spec にされ、GL の元をタクティクで定義している	混
+2-upperbound-kernels-elementarydivisors	4g	T05	F7	ElementaryDivisors/PieriCone.lean:171, :183	signedStepShift, triangularStep, permStepDetFactor, permStepDetFactor_spec	値が使われない定数 permStepDetFactor が定義と _spec になっている	確
+2-upperbound-kernels-elementarydivisors	4h	T04	F7	Kernels/JetConjugatesAndBounds.lean:303, :314	archSquaredLength, archSquaredLength_spec	「長さの二乗は整数」が床関数の定義と _spec になっている	確
+2-upperbound-kernels-elementarydivisors	4i	T04	F7	Kernels/DefiniteKernelSize.lean:371	modKernelScale_spec	modKernelScale_spec が ≠ 0 と IsModKernelScale の連言	確
+2-upperbound-kernels-elementarydivisors	5	T05	F7	ElementaryDivisors/Edges.lean:335, :460	allEdgesForms, originFunctions	allEdgesForms と originFunctions が「分母を払えば」を ∃ m で書いた定義	確
+2-upperbound-kernels-elementarydivisors	6	T04	F4,F5,F7	Kernels/DefiniteKernelSize.lean:333	IsModKernelScale, modKernelScale, norm_modKernelScale_mul_modKernelStdSpace_le	IsModKernelScale は ∃ c の中身を構造体にしたもので、フィールドは補題の主張の写し	確
+2-upperbound-kernels-elementarydivisors	7	T04	F2,F7	Kernels/JetConjugatesAndBounds.lean:153, :82	exists_isJetConjugation, IsJetConjugation, exists_map_schrodingerOp, norm_map_intVacuum_le	exists_isJetConjugation が ∃ t b L で、b が V によらないことや c の大きさが主張から消えている	確
+2-upperbound-kernels-elementarydivisors	8	T05	F6,F7	Kernels/ThetaLiftGauge.lean:77	Kernel.raises	Kernel.raises は「上げる」の名前だが中身は max c 0 倍以下で、max は 0 を元にする細工	確
+2-upperbound-kernels-elementarydivisors	9	T05	F1	ElementaryDivisors/TwistingData.lean:71; ElementaryDivisors/AveragingMap.lean:482	defectThreshold, abs_defect_sub_copyWeight_le	欠損の閾値が c*、3c*、2c*P^ℓ、3j、3t、4t と段ごとに書かれ、c* = 3kc は丸め	混
+2-upperbound-kernels-elementarydivisors	10	T05	F1	ElementaryDivisors/FrobeniusFactors.lean:366; ElementaryDivisors/AveragingMap.lean:624	substitutionOperator_mem	N n k (ℓ+2) が損失・仮定・次数の三役で 10 回以上書かれ、積の順序も変わる	混
+2-upperbound-kernels-elementarydivisors	11	T05	F1	ElementaryDivisors/ElementaryDivisorTheorem.lean:386, :413; ElementaryDivisors/Depth.lean:724	IsLargeDegree, congruencePrecision, divisorConstant, multinomialExponent	主定理の大きさの条件と定数（n^4 ≤ q、5 乗、5Nc₀、3c_div）が丸めた形で書かれている	混
+2-upperbound-kernels-elementarydivisors	12	T05	F1,F4	ElementaryDivisors/TwistingData.lean:94	FrobeniusCycle, five_le_P	フロベニウスの輪の定義に根の補題の評価に要る 5 ≤ p^frobExp が入っている	確
+2-upperbound-kernels-elementarydivisors	13	T05	F1	ElementaryDivisors/RootLemma.lean:163, :471	algHom_sub_mem_of_mem_gaussFiltration, HasBoundedIncrements	一般の補題に 1/20 が直に書かれ、[1/2, 1]、+2 も同じ系統	混
+2-upperbound-kernels-elementarydivisors	14	T04	F1	Kernels/JetConjugatesAndBounds.lean:396, :706; Kernels/DefiniteKernelSize.lean:261	constantBound, jetSizeBound, norm_omega_vac_le	P.constantBound·(q₁ n + 1)² が 6 か所に書き下されている	確
+2-upperbound-kernels-elementarydivisors	15	T04	F1,F7	Kernels/JetConjugatesAndBounds.lean:542	HasConjugateGrowth	HasConjugateGrowth の定義に積分の計算が閉じる形の (2L+2) が入っている	確
+2-upperbound-kernels-elementarydivisors	16	T04	F1	Kernels/DefiniteKernelSize.lean:218, :286	norm_modKernelScale_mul_modKernelStdSpace_le, le_of_hasLogBound	多重円板の半径 M^4、上界 exp x₁ などが直書きで、どの因子が効くか読めない	確
+2-upperbound-kernels-elementarydivisors	17	T05	F1	Kernels/ThetaLiftGauge.lean:347, :373, :431	norm_jet_minorProd_jetSeries_le, norm_jet_jetSeries_le_pow	ThetaLiftGauge に f N³(1 + log_p …)、(N d)^boxes、N^(2f|n|) が直書きされ、③ の誤差を写している	確
+2-upperbound-kernels-elementarydivisors	18	T05	F1,F5	ElementaryDivisors/Depth.lean:109, :661	deepOrder, exists_le_weight_of_mem_deepForms, divisorConstant	deepOrder という名前があるのに深い変数の費用の式が 10 か所に書き下されている	確
+2-upperbound-kernels-elementarydivisors	19	T05	F4	ElementaryDivisors/TwistingData.lean:80	FrobeniusCycle	FrobeniusCycle はフィールド 11 個で、決まる isEven、補助の sqrtPrime、大きさの条件が混ざる	確
+2-upperbound-kernels-elementarydivisors	20	T05	F4,F6	ElementaryDivisors/RootLemma.lean:216, :946; ElementaryDivisors/Edges.lean:662	RootAt, defect_nonpos_of_extreme_term, defectCone, deepIndicator	根 (a, a') と切れ目 r の渡し方が 5 通りある	確
+2-upperbound-kernels-elementarydivisors	21	T05	F4	ElementaryDivisors/ElementaryDivisorTheorem.lean:386	IsLargeDegree	IsLargeDegree の 6 フィールドに形の条件と大きさの条件が混ざる	確
+2-upperbound-kernels-elementarydivisors	22	T05	F4	ElementaryDivisors/ElementaryDivisorTheorem.lean:349	EdgeCoordinates, edgeHeckeOperator	EdgeCoordinates は 6 フィールドで、docstring の半分は構造体に入っていない対象の説明	混
+2-upperbound-kernels-elementarydivisors	23	T05	F4	ElementaryDivisors/Edges.lean:368	IsEdgePairing, edgePairingWeights, nearInverse	IsEdgePairing の b' は b から決まる証明用のデータ	確
+2-upperbound-kernels-elementarydivisors	24	T05	F4	ElementaryDivisors/InvariantAverage.lean:296	IsAverage, evalAtOne, invariantAverage_spec	IsAverage はパラメータ 7 個で、三つ目のフィールドが ∀ J と ∀ a の入れ子で書かれている	確
+2-upperbound-kernels-elementarydivisors	25	T05	F5,F8	ElementaryDivisors/TwistingData.lean:63, :137, :146	Exponents, polyAction, letterRep, defectWeight	単項式・形式・作用の表し方が二系統ずつあり、欠損が三通りに書かれ defect の定義が無い	確
+2-upperbound-kernels-elementarydivisors	26	T05	F5	ElementaryDivisors/Edges.lean:251; ElementaryDivisors/ElementaryDivisorTheorem.lean:772	depthScaling, depthPower, diagonal_pow_depth	同じ対角行列が w^depth、p^depth、t^depth で別々に定義されている	確
+2-upperbound-kernels-elementarydivisors	27	T05	F5	ElementaryDivisors/RootLemma.lean:877, :946, :1060	weight_zeroOrder_mul_card_le, defect_nonpos_of_extreme_term, weight_defectWeight_nonpos_of_least	根の補題が三つの形、「欠損が大きい ⇒ 割り切れる」が五段で、仮定と docstring をくり返す	確
+2-upperbound-kernels-elementarydivisors	28	T04	F5,F3	Kernels/JetConjugatesAndBounds.lean:675; Kernels/ThetaLiftGauge.lean:486	IsVacuumCombination, IsAdmissibleCombination	IsVacuumCombination は IsAdmissibleCombination に univ・0・0・True を入れたものと同じ	混
+2-upperbound-kernels-elementarydivisors	29	T05	F5	Kernels/ThetaLiftGauge.lean:190, :264	omega_mem_raises_of_schurJet_le, omega_mem_raises_of_jet_minorProd_le	二つの補題の仮定 15 行が同じ	確
+2-upperbound-kernels-elementarydivisors	30	T05	F5,F9	ElementaryDivisors/Edges.lean:152, :169, :176	monomialLattice, dividedPowerLattice, dividedPowerCoeff	monomialLattice などは定義だけで使われず、docstring は「安定」と言う	確
+2-upperbound-kernels-elementarydivisors	31	T05	F5,F8	ElementaryDivisors/TwistingData.lean:116; ElementaryDivisors/RootLemma.lean:253	FrobeniusCycle.q	q の書き方が T.q、P^N、Nat.card、D.card などの 4 通り	確
+2-upperbound-kernels-elementarydivisors	32	T05	F5,F3	ElementaryDivisors/TwistingData.lean:249, :260, :271	p_dvd_letterMatrix_of_mem_parahoric	p_dvd_letterMatrix_of_mem_parahoric が偶数・奇数・まとめの 3 本ある	確
+2-upperbound-kernels-elementarydivisors	33	T05	F3,F8	ElementaryDivisors/TwistingData.lean:88, :155; ElementaryDivisors/PieriCone.lean:50	isEven, deepIndicator, twoBlock, rootVar	標準か双対かの一つの区別が Bool、±1、0/1、if の入れ替えに形を変えて現れる	確
+2-upperbound-kernels-elementarydivisors	34	T05	F3	ElementaryDivisors/Depth.lean:262, :266	entryRow, entryCol	位置の番号 Fin r × Fin (m+1) が二種類の位置を 0 とそれ以外で押し込んでいる	確
+2-upperbound-kernels-elementarydivisors	35	T05	F3	ElementaryDivisors/ElementaryDivisorTheorem.lean:640; Kernels/ThetaLiftGauge.lean:80	adicFiltration, packingRemainder	切り捨ての引き算と max が場合分けの代わりに使われている	確
+2-upperbound-kernels-elementarydivisors	36	T05	F6	ElementaryDivisors; Kernels	P, T, N, L	P、T、N、L、h、r、τ、d、c、D、b、w の一文字の名前が同じフォルダで別の意味に使われている	確
+2-upperbound-kernels-elementarydivisors	37	T05	F6	ElementaryDivisors/FrobeniusFactors.lean:112; ElementaryDivisors/InvariantAverage.lean	defectWeight, copyWeight, entryWeight, adjointWeight	「weight」が 10 通り以上に使われ、copyWeight と entryWeight は同じ重みの二つの式	確
+2-upperbound-kernels-elementarydivisors	38	T05	F6	ElementaryDivisors/TwistingData.lean:163; ElementaryDivisors/RootLemma.lean:231	rootVar, varX, varY	同じ二変数に X_s, Y_s と u_s, ū_s、同じ ℤ/N に「文字」と「写し」が使われる	確
+2-upperbound-kernels-elementarydivisors	39a	T05	F6	ElementaryDivisors/RootLemma.lean:65; ElementaryDivisors/Edges.lean:452	stepanov_count, evalAtOne, edgeRestriction, divisorConstant	stepanov_count、evalAtOne、edgeRestriction、divisorConstant などの名前が中身と合わない	確
+2-upperbound-kernels-elementarydivisors	39b	T18	F9	Kernels/DefiniteKernelSize.lean:41; Kernels/ThetaLiftGauge.lean	New.Rows	名前空間 New.Rows が行と無関係で、ThetaLiftGauge.lean の前後半が別の話題	確
+2-upperbound-kernels-elementarydivisors	40	T04	F6,F8	Kernels/JetConjugatesAndBounds.lean:542, :745	HasConjugateGrowth, norm_jet_le_of_isVacuumCombination, normPreservingAut	σ の型が 4 通りで、ノルムを保つ自己同型への取り替えが主張に現れない	確
+2-upperbound-kernels-elementarydivisors	41	T05	F8	ElementaryDivisors/FrobeniusFactors.lean:107; ElementaryDivisors/AveragingMap.lean:444	rootVector, indexWeight, defectThreshold, divisorConstant	重みと閾値が ℕ・ℤ・ℝ を行き来する	確
+2-upperbound-kernels-elementarydivisors	42	T05	F8	ElementaryDivisors/PieriCone.lean:232; ElementaryDivisors/DefectCount.lean:905	volume, Fintype.card, Nat.card	体積が volume、volume.real、‖·‖ₑ の三通り、個数が Fintype.card と Nat.card	確
+2-upperbound-kernels-elementarydivisors	43	T05	F2	ElementaryDivisors/Edges.lean:79, :565; ElementaryDivisors/ElementaryDivisorTheorem.lean:921	exists_originFunctions_factorization_det_dvd, IsLargeDegree.exists_basis_det_dvd	基底 Q・左逆 R・d が三つの主張で別々に ∃ される	確
+2-upperbound-kernels-elementarydivisors	44	T05	F2	ElementaryDivisors/Edges.lean:272	exists_depthScaling_mul_letterRep_eq	決まっている A = Δρ(u)Δ⁻¹ を ∃ A で述べている	確
+2-upperbound-kernels-elementarydivisors	45a	T05	F9	ElementaryDivisors/PieriCone.lean:165; ElementaryDivisors/DefectCount.lean:599	signedStepShift, defectShiftInteger, defectSlabDegrees, edgeRightIndex	定義の docstring にもとの存在定理の主張が残っている	確
+2-upperbound-kernels-elementarydivisors	45b	T05	F9	ElementaryDivisors/ElementaryDivisorTheorem.lean:29, :1115	edgeConditionData, exists_isEdgeCondition	docstring が今は無い宣言の名前を参照している	確
+2-upperbound-kernels-elementarydivisors	45c	T05	F9	ElementaryDivisors/Depth.lean:389	interpolationGraph, interpolationMatrix	Depth の補助の多項式の docstring から何の多項式かが分からない	確
+2-upperbound-kernels-elementarydivisors	46	T04	F9	Kernels/JetConjugatesAndBounds.lean:625	norm_jet_translate_le	norm_jet_translate_le に使われない仮定 _hA があり、使う側がそのために仮定を作っている	確
+2-upperbound-kernels-elementarydivisors	47	T05	F9	ElementaryDivisors/ElementaryDivisorTheorem.lean:1272	elementary_divisors_length	elementary_divisors_length は使われていないが、主定理の読み方として先頭に置く候補	確
+2-upperbound-kernels-elementarydivisors	48	T05	F9	ElementaryDivisors/ElementaryDivisorTheorem.lean:264, :842	regroup, edgewise, pairingMap, nearInverse	辺の関数の添字が三つの型の間を regroup で行き来し、H が辺に混ぜられている	確
+2-upperbound-kernels-elementarydivisors	49	T05	F9	ElementaryDivisors/ElementaryDivisorTheorem.lean:110, :1213	valuedIn, IsOntoUpToColength, ColengthDvd	主定理の結論が IsOntoUpToColength と ColengthDvd の二重の言い換えを経て docstring から遠い	確
+2-upperbound-kernels-elementarydivisors	50	T18	F9	Kernels/ThetaLiftGauge.lean:176; ElementaryDivisors/DefectCount.lean:690	—	対象に名前が無いため、長い docstring で設定を主張ごとに言い直している	確
+2-upperbound-kernels-elementarydivisors	51	T05	F9	ElementaryDivisors/PieriCone.lean:76	positiveStepSet, volume_positiveStepSet, sum_indicator_positiveStepSet	positiveStepSet は 4 引数の証明用の集合で、最後の定理には出ない	確
+2-upperbound-objects-divisibility	A1	T05	F1	Divisibility/ValuationAtLevel.lean:198, :567	schrodingerOpAt_directDatum_mem_raises, norm_gluedFactor_le, gaugeLe_compositeLift_at_N	N 進の損失が段ごとに N^(fb) などの具体的な式で書かれ、本当の指数を f b に丸めて積み上げている	確
+2-upperbound-objects-divisibility	A2	T05	F1	Divisibility/ValuationAtNonSplitPrimes.lean:681, :829	pow_mul_pow_choose_two_dvd, mul_le_transferExponent, heckeTransferCoeff	非分裂の素数での損失 p^(f𝔯t)、ν_p、liftLoss が丸められて積み上がり、差を p のべきで埋めている	確
+2-upperbound-objects-divisibility	A3	T05	F1	Divisibility/MarkOperator.lean:59, :113	isLargeDegree_of_le_card, three_mul_divisorConstant_le	スケールしたヘッケ作用素の余長の定数 12A/(mp)、1/(m² f) が具体化され、12 の出どころが読めない	確
+2-upperbound-objects-divisibility	A4	T08	F1	Objects/Columns.lean:995, :1036; Divisibility/ChainDatumExpansion.lean:202	IsChainDatum, IsWeakChainDatum, card_gluingClasses_le, gluingClassCoeffs_spec	鎖のデータの大きさ M^(3fmn_m²)、N^(fmn_m)、exp(x^60) が直書きで、上界が緩いように見える	混
+2-upperbound-objects-divisibility	A5	T01	F1	Objects/LiftChains.lean:427, :523	chosenGroupOrder	有界な階数が r t、2 n_m、4 n_m の三つの式で書かれている	確
+2-upperbound-objects-divisibility	A6	T01	F1	Objects/LiftChains.lean:582, :610	chiMLocal_zpow_ne_one_iff_isChosen, log_chosenGroupOrder_le	LiftChains に 8m、logB/9、x^32 などの大きさの定数が直書きされている	混
+2-upperbound-objects-divisibility	A7	T02	F1	Objects/InsertBlock.lean:297, :316	IsBlockRule	ブロックの規則の隙間 500 (n + n')³ が仮定に二度直書きされている	混
+2-upperbound-objects-divisibility	A8a	T01	F1,F3	Objects/Rows.lean:70	HasLogBound	HasLogBound に logX/2 + (if u then 2 else −4) が直書きされている	確
+2-upperbound-objects-divisibility	A8b	T09	F1,F8	Objects/Rows.lean:170	latticeScale	latticeScale の指数が ℕ の引き算と割り算 (m − j + 1)/2 で書かれている	確
+2-upperbound-objects-divisibility	A8c	T10	F1	Objects/AuxiliaryPair.lean:349	blockDatum, identityBlockIndicator	blockDatum が levelModulus 2 を使い、2 にする理由が書かれていない	確
+2-upperbound-objects-divisibility	A8d	T04	F1	Divisibility/ChainValuation.lean:373	weylNormSq_restrictToY_le	制限の大きさに exp(x^70 − …) が直書きされている	確
+2-upperbound-objects-divisibility	A8e	T05	F1	Divisibility/ColengthAtLevel.lean:236	upIntegralExponent	upIntegralExponent に sumDegreeOf·(ϱ+1+1) が直書きされている	確
+2-upperbound-objects-divisibility	A8f	T05	F1	Divisibility/MarkedPrimes.lean:131, :123	l₀	27s より上の最小の 3 のべき l₀ や 2^s = m^22 が直書きされている	確
+2-upperbound-objects-divisibility	B1	T05	F7,F9	Divisibility/ValuationAtLevel.lean:454; Divisibility/MarkOperator.lean:334	gluedDoubleLiftChainFactor, liftHeckePolynomial, aPlaceOrbit, markedFrobeniusCycle	「定義＋_spec」で、定義の docstring が定理の文のまま	確
+2-upperbound-objects-divisibility	B2	T05	F7	Divisibility/ValuationAtNonSplitPrimes.lean:493, :980	liftHeckePolynomial_spec, heckeTransferCoeff_spec, datumTransfer_spec	_spec が 2〜3 個の別々の主張を連言にし、球面性が三回同じ形で入っている	確
+2-upperbound-objects-divisibility	B3a	T05	F7	Divisibility/MarkedPrimes.lean:233, :253, :353	cyclotomicPlaceOrder, orderedInducedPrimes, fullMark, inducingAPlace	満ちた印や誘導する a-素点を、ラベルやリストの順で先に出る方として選んでいる	確
+2-upperbound-objects-divisibility	B3b	T05	F7	Divisibility/ValuationAtLevel.lean:102	inducedBetaRepresentative	最小の非負の代表を if の和で書いている	確
+2-upperbound-objects-divisibility	B3c	T05	F7	Objects/Columns.lean:392, :397	integralResidueInput, residueTranslation	整でなければ 0 とする選び方が定義に入っている	確
+2-upperbound-objects-divisibility	B3d	T05	F7	Objects/LiftLawsModuloN.lean:158, :178, :208	matrixWithLastRowCol, lastRowColGL, upOperator	upOperator の定義が surjInv で選んだ持ち上げ lastRowColGL に依っている	混
+2-upperbound-objects-divisibility	B3e	T09	F7,F3	Objects/Rows.lean:249, :175	spaceY, indexEquivY, spaceYFiniteChange	spaceY が if m ≤ j で分け、残りを .choose、indexEquivY を任意の全単射で取っている	確
+2-upperbound-objects-divisibility	B3f	T08	F7	Objects/LiftChains.lean:387, :186	chosenEquiv, classPoints	chosenEquiv が Nonempty の .some、classPoints が代表の out で決まる	確
+2-upperbound-objects-divisibility	B3g	T08	F7	Objects/PoincareMap.lean:76	Form.levelTrace	levelTrace が剰余類の代表 q.out についての和で定義されている	確
+2-upperbound-objects-divisibility	B4	T10	F2	Objects/AuxiliaryPair.lean:962	FitsParams.exists_isJointHarmonic, productOfMinors, fockPoly_highestVector	明示的な証人 productOfMinors があるのに、わざわざ ∃ に包み直している	確
+2-upperbound-objects-divisibility	B5	T08	F7,F5	Objects/LiftChains.lean:179	IsJointlyInvariant, isJointlyInvariant_of_plainTensor	不変性の定義がすべての線形写像 β で試す形で、テンソルの等式の形と二つある	確
+2-upperbound-objects-divisibility	B6a	T05	F7,F2	Reduction/Lattices/Colength.lean:108	IsOntoUpToColength	IsOntoUpToColength の中に ∃ l ≤ c があり、余長の指数が取り出せない	確
+2-upperbound-objects-divisibility	B6b	T05	F2	Objects/LiftLawsModuloN.lean:230	IsSplitLevel.ramified	ramified が各 w について ∃ x で定義され、docstring の言い方から遠い	確
+2-upperbound-objects-divisibility	C1	T05	F4	Divisibility/MarkedPrimes.lean:62	IsMarked	IsMarked に p だけの条件が入っている	確
+2-upperbound-objects-divisibility	C2	T05	F4,F5	Divisibility/MarkedPrimes.lean:309	HasExceptionalOrbits, IsExceptional.hasExceptionalOrbits	HasExceptionalOrbits は IsExceptional の帰結の束で、大半が独立の補題と同じ内容	確
+2-upperbound-objects-divisibility	C3	T10	F4	Objects/AuxiliaryPair.lean:172; Objects/Rows.lean:374	DescentPair, FitsParams, numbering	DescentPair に numbering、weight、tamePart などの決まる量が入り、FitsParams で後から合わせている	確
+2-upperbound-objects-divisibility	C4	T05	F4,F7	Divisibility/HeckeEdges.lean:294	HeckeEdges, nonempty_heckeEdges	HeckeEdges は存在の証人の束で、等式に選んだ代表 b.out が入っている	混
+2-upperbound-objects-divisibility	C5	T05	F4	Divisibility/HeckeEdges.lean:773	isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle	主定理の仮定が 12 個並び、一つの内容を表している	確
+2-upperbound-objects-divisibility	C6	T05	F4	Objects/LiftLawsModuloN.lean:54; Objects/Columns.lean:431	IsSplitLevel	IsSplitLevel は class だが明示の仮定としても使われている（フィールドの数の一覧）	確
+2-upperbound-objects-divisibility	D1	T09	F3	Objects/InsertBlock.lean:50; Objects/Parameters.lean:536	CentreSystem.isUp, gridCentres, gridWeight	up/down と格子の種類が Bool で表され、false 0 0 0 のような呼び出しが読めない	確
+2-upperbound-objects-divisibility	D2	T10	F3,F5	Objects/AuxiliaryPair.lean:828, :728	colsPlus, colsMinus, fockRowSubst	符号 η = ±1 で k⁺/k⁻ を選ぶ if が 4 回書かれている	確
+2-upperbound-objects-divisibility	D3a	T11	F3	Objects/Rows.lean:113	twistModulus	twistModulus の Bool の引数で ϖ^c Q と ϖ^c を選んでいる	確
+2-upperbound-objects-divisibility	D3b	T01	F3	Objects/Rows.lean:70	HasLogBound	HasLogBound の u が上界か下界かを選ぶ Bool	確
+2-upperbound-objects-divisibility	D3c	T05	F3	Divisibility/MarkOperator.lean:343; Divisibility/HeckeEdges.lean:518	FrobeniusCycle.isEven, markedFrobeniusCycle	偶／奇（𝔩 の側／𝔩̄ の側）が Bool の isEven と if で表されている	確
+2-upperbound-objects-divisibility	D4	T05	F3	Divisibility/ValuationAtNonSplitPrimes.lean:83, :91; Divisibility/MarkOperator.lean:209	markedIndices, neighborExponent, neighborCharge, embeddingToward	無限素点の三分類（Λ を誘導／共役を誘導／どちらでもない）を毎回所属の if で書いている	確
+2-upperbound-objects-divisibility	D5	T05	F3,F5	Objects/LiftLawsModuloN.lean:88; Divisibility/SetupAtLevel.lean:101	diagN, diagPointN	diag(1,…,1,N) を if i.isLeft で書く同じ式が 4 回ある	確
+2-upperbound-objects-divisibility	E1	T08	F5	Objects/LiftChains.lean:71, :150; Objects/Columns.lean:1027	chain, TensorChain.lift, doubleLiftChain, compositeLift	鎖の作り方が 7 通りあり、それに応じて同じ内容の補題が並ぶ	確
+2-upperbound-objects-divisibility	E2	T05	F5	Divisibility/MarkedPrimes.lean:181, :189, :226	IsExceptional.q_eq_pow_orderOf, IsExceptional.star_ne, IsMarked.not_dvd_M_mul_N	「ノルムは p^o」「共役と違う」「奇数べきで共役へ」「p は MN を割らない」が何度も述べられる	確
+2-upperbound-objects-divisibility	E3	T05	F5,F8	Objects/LiftChains.lean:394; Divisibility/MarkedPrimes.lean:498	v_N_eq_exp_neg_one, intValuation_piN, IsMarked.valuation_natCast_eq_exp_neg_one	素元であることが三つの付値の書き方で述べられている	確
+2-upperbound-objects-divisibility	E4	T05	F5,F6	Objects/LiftLawsModuloN.lean:230; Size/ShortColumns.lean:779	IsSplitLevel.ramified, ramifiedSourceForms, mem_ramified_of_mem_ramifiedSourceForms	「分岐した」が局所と大域の二つの定義で、橋は片方向の含みだけ	確
+2-upperbound-objects-divisibility	E5	T05	F5,F9	Objects/LiftLawsModuloN.lean:339; Divisibility/SetupAtLevel.lean:120	directDatum_apply, directDatum_ne_zero_iff, lastRowDatum_apply	直接のデータの条件を付値で書いた補題が 5 つあり、一般論が D の側にある	確
+2-upperbound-objects-divisibility	E6	T05	F5	Divisibility/ValuationAtLevel.lean:305, :316, :541	liftAtN, schrodingerOpAtN, schrodingerOpAtN_directDatum_mem_raises	liftAtN と lift (schrodingerOpAtN …) が同じもので、同じ評価の補題が二つある	確
+2-upperbound-objects-divisibility	E7a	T10	F5	Objects/AuxiliaryPair.lean:112; Objects/RowChain.lean:132	descentResidueLevel, levelGroup, lastResidueLevel, principalForms	「レベル＋剰余の部分群＋指標」の組が四つ別々に作られている	確
+2-upperbound-objects-divisibility	E7b	T10	F5	Objects/AuxiliaryPair.lean:278, :90; Objects/LabelsAndIndexTypes.lean:334	chosenGLRep, principalRep, LevelPlaces.ChosenGL, chosenGL	chosenGLRep と principalRep が同じ作り、ChosenGL と chosenGL が同じ群の二つの名前	確
+2-upperbound-objects-divisibility	E7c	T10	F5,F6	Objects/AuxiliaryPair.lean:117; Objects/RowChain.lean:138	rangeParabolic, parabolic	Q での放物型の向きが二通りに書かれている	確
+2-upperbound-objects-divisibility	E8a	T10	F5	Objects/AuxiliaryPair.lean:874, :708	DescentPair.weight, negCount, FitsParams	重さ −(card n/2 + O.weight) が 6 回など同じ式がくり返され、符号も場所で変わる	確
+2-upperbound-objects-divisibility	E8b	T10	F5	Objects/AuxiliaryPair.lean:225, :210	mixedWeight, columnCount, levelGroup	mixedWeight と columnCount、levelOf … と levelGroup の展開形と名前が混ざる	確
+2-upperbound-objects-divisibility	E8c	T09	F5	Objects/RowChain.lean:134; Objects/Rows.lean:435	LevelReductionsY	RowChain で同じ ∀ x : ChosenIndex ⊕ TwistIndex が 10 回以上書かれている	確
+2-upperbound-objects-divisibility	E8d	T05	F5	Divisibility/ValuationAtNonSplitPrimes.lean	algFormRep, liftKernel, translateDatum, IsWeakChainDatum	algFormRep … が 20 回以上くり返され、5 つ組の仮定が 7 つの定理で同じ	確
+2-upperbound-objects-divisibility	E9a	T09	F5	Objects/RowChain.lean:96, :142, :246, :327	isArrow_datumY, mem_lastResidueLevel, formRep_lowerChainUpTo_eq_lowerChainUpTo_smul, algFormRep_lowerChain	RowChain に連言とその成分、lowerChainUpTo と lowerChain 版などの小さな重複がある	確
+2-upperbound-objects-divisibility	E9b	T05	F5	Objects/LiftLawsModuloN.lean:728, :751, :780	mirror_eq_upOperator_direct, upOperator_direct	LiftLawsModuloN の三つ目の等式は前の二つを等号でつないだもの	確
+2-upperbound-objects-divisibility	E9c	T10	F5	Objects/AuxiliaryPair.lean:217, :463, :497	residueBlockDatum, identityBlockIndicator, twistResidue_inl	同じ条件を三回書いたものや rfl の小さい補題 5 つがある	確
+2-upperbound-objects-divisibility	F1	T05	F6	Objects/LiftLawsModuloN.lean:91; Divisibility/MarkedPrimes.lean	IsSplitLevel, IsMarked	Λ が IsSplitLevel のインスタンス名と印の付いた素点の集合の両方に使われている	確
+2-upperbound-objects-divisibility	F2	T05	F6	Objects/LiftLawsModuloN.lean:10; Divisibility/ValuationAtNonSplitPrimes.lean:83	IsMarked, markedIndices	「印（marked）」が格子、素点の集合、添字の三つの無関係な意味で使われる	確
+2-upperbound-objects-divisibility	F3	T18	F6	Objects/LiftChains.lean:387	chosenPlace, chosenLevel, chosenEquiv, chosenGL	「chosen」が固有名と「任意に一つ選んだ」の両方の意味で使われる	確
+2-upperbound-objects-divisibility	F4	T18	F6	Objects; Divisibility	M, N, P, Q	M、N、P、Q がそれぞれ複数の別のものに使われている	確
+2-upperbound-objects-divisibility	F5	T18	F6	Objects; Divisibility	r, n, k, t	r、n、k、t、h、π、Φ、ψ/Ψ、ω、θ/ϑ が複数の別の意味で使われている	確
+2-upperbound-objects-divisibility	F6	T18	F6	Objects; Divisibility	levelX, IsSplitLevel	「レベル」が素数、部分群、場所、述語など複数の意味で使われる	確
+2-upperbound-objects-divisibility	F7	T05	F6	Divisibility/SetupAtLevel.lean:38; Divisibility/ValuationAtLevel.lean:369	liftAtN, diagPointN, nonInducedPlaces, piNPlaces	接尾辞 N の意味が揃わず、nonInducedPlaces の名前が中身（誘導された素点の共役）と逆	確
+2-upperbound-objects-divisibility	F8a	T08	F6	Objects/Columns.lean; Divisibility/CharactersAtLevel.lean:43	liftKernel, liftY	持ち上げの添字が ファイルごとに一つずれて呼ばれる	確
+2-upperbound-objects-divisibility	F8b	T11	F6	Objects/Rows.lean:455	liftChar, chainChar, liftTamePart, chainTamePart	「lift」と「chain」の指標の名前の使い分けの規則が読めない	確
+2-upperbound-objects-divisibility	F8c	T01	F6	Objects/Rows.lean:13	piM, piMBar	piM を π̄₀π̄₁、piMBar を π₀π₁ と書き、名前の Bar と記号の横棒が逆	確
+2-upperbound-objects-divisibility	F9	T18	F9	Objects/AuxiliaryPair.lean; Divisibility/HeckeEdges.lean	DescentPair, HeckeEdges	ファイル名・名前空間・節の名前が中身と合わない（AuxiliaryPair、Rows/Columns、namespace New.Columns など）	確
+2-upperbound-objects-divisibility	F10	T18	F6	Objects; Divisibility	liftKernel, liftGL, Kernel.raises, numbering	lift、kernel、weight、numbering、rep、raises が別々の意味に使われている	確
+2-upperbound-objects-divisibility	F11	T10	F6,F9	Objects/AuxiliaryPair.lean:371, :1048	normalizedDescent, thetaLift, normalizedDescent_eq_smul_star_lift_swap	降下が持ち上げの随伴という関係が定義の側に無く、thetaLift が別フォルダにある	確
+2-upperbound-objects-divisibility	F12	T02	F5,F6	Objects/PoincareMap.lean:215; Objects/Rows.lean:346	paramW, paramY	Y₀ の同じパラメータに paramW と paramY 0 の二つの名前があるように見える	推
+2-upperbound-objects-divisibility	G1	T05	F8	Divisibility/ValuationAtNonSplitPrimes.lean:313, :829	heckeScalingExponent, transferExponent, liftLoss, divisibilityBound	損失の指数が ℕ・ℤ・ℝ を行き来し、べきの取り方も実数べき・整数べき・割り算と混ざる	確
+2-upperbound-objects-divisibility	G2	T05	F8	Divisibility; Reduction/Lattices/Colength.lean	GaugeLe, Kernel.raises, ColengthDvd, IsOntoUpToColength	「p のべきを失う」の表し方がノルム・付値・ゲージ・余長の四通り	確
+2-upperbound-objects-divisibility	G3	T18	F8	Objects/Rows.lean:170, :805; Divisibility/ChainDatumExpansion.lean:202	latticeScale, markedHalfDegree	切り捨ての引き算・割り算が多く、Rows の docstring 同士で式の書き方が違う	確
+2-upperbound-objects-divisibility	G4	T05	F8	Objects/LiftLawsModuloN.lean:66, :95	residueOverN, reduction_eq_iff, residueEquiv	ZMod N の値を局所体で読む変換が入っている	確
+2-upperbound-objects-divisibility	G5	T05	F8	Divisibility/ValuationAtLevel.lean; Divisibility/ValuationAtNonSplitPrimes.lean	gluedFactor, gluedDoubleLiftChainFactor, chainTransferCoeff, heckeTransferCoeff	係数の型が ℂˣ、ℂ、embValRing と揃っていない	確
+2-upperbound-objects-divisibility	H1	T08	F9	Objects/Columns.lean:1009; Objects/LiftLawsModuloN.lean:911	Translations, chain, restrictToYOfEq, compUpTo	添字が ℕ 全体で m より先はごみ、二重持ち上げの添字が書き分けられて橋が要る	確
+2-upperbound-objects-divisibility	H2	T18	F9	Objects/LiftChains.lean; Divisibility/HeckeEdges.lean	—	一般論と D の話が同じファイルにある	確
+2-upperbound-objects-divisibility	H3a	T05	F9	Divisibility/ColengthAtLevel.lean:14; Divisibility/ChainValuation.lean:11	—	docstring が無い内容を紹介し、空の namespace や空の section が残っている	確
+2-upperbound-objects-divisibility	H3b	T10	F9	Objects/AuxiliaryPair.lean:409	rankDiff	rankDiff が引数を使わない	確
+2-upperbound-objects-divisibility	H3c	T10	F9	Objects/AuxiliaryPair.lean:411	liftHeckeRoot	liftHeckeRoot の docstring の式と定義の一致が読めない	推
+2-upperbound-objects-divisibility	H3d	T01	F9	Objects/LiftChains.lean:423	chosenGroupOrder	chosenGroupOrder の docstring「D.t = 5 r」が定義と合わない	混
+2-upperbound-objects-divisibility	H3e	T05	F9	Divisibility/ValuationAtLevel.lean:555	gaugeLe_compositeLift_at_N	docstring に主張に現れない M が出る	確
+2-upperbound-objects-divisibility	H4	T18	F9	Objects/AuxiliaryPair.lean:383; Objects/PoincareMap.lean:159	heckePolyOnForms, thetaLift, scaledHeckeOperator, besselPeriod	証明が定義の中に入っている	確
+2-upperbound-objects-divisibility	H5	T05	F9	Divisibility/ValuationAtNonSplitPrimes.lean:954, :1092	datumTransfer	作用素の積が順序を選んだ List Λ の積で書かれている	確
+2-upperbound-objects-divisibility	H6	T05	F2	Divisibility/HeckeEdges.lean:594, :615, :656	exists_schur_eq_symPowMatrix, exists_weylIndex_equiv, exists_schur_eq_map	HeckeEdges の三つの exists_… は同じ対応を別々に ∃ している可能性がある	推

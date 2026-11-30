@@ -53,6 +53,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `divisibility_error_experiment.py`・`divisibility_error_experiment_axioms.lean` | `data/grh-edit/divisibilityError-experiment/` の前後比較 | `divisibilityError` 実験の型指紋・公理・依存比較。実行手順は [実験報告](../notes/findings-divisibilityError-experiment.md) を参照。 |
 | `upper_to_e3.py` | `data/<版>/upper-to-e3.md`、`--out` で `upper-to-e1.md`・`lower-to-e1.md`・`lower-to-e2.md`・`lower-to-e4.md` など | 根（上界・下界の不等式）から目標（jet の評価）までの橋と、橋が使うほかの入力。既定は上界から ③。`--edition`・`--roots`・`--targets` で任意の根と目標に使える |
 | `check_doc_refs.py` | （標準出力） | 文書（TeX）が名前を挙げている宣言が、ある版のソースに在るか。`--diff` で監視の差分の表と突き合わせる。使い方：`<版のフォルダ> <文書.tex>…` |
+| `survey_index.py` | `study/notes/refactor-survey/index.tsv`、`GROUPED.md` | 整理の候補の一覧（`index-*.tsv`）を一つにまとめ、主題 × 型の集計と、主題ごとの一覧を作る。分類の決まりは同じフォルダの `GROUPING.md` |
 | `check_edition_docs.py` | （標準出力） | 版に付いている説明の文書（README、GUIDE、INDEX、CONTENTS など）が、その版のソースと合っているか：パス、宣言の名前、一覧の行数と題、載っていないファイル。使い方：`<版のフォルダ> <データの版> <文書.md>…` |
 | `sync_edition_contents.py` | （文書を書き換える） | 版の CONTENTS.md（ファイルの一覧）を、ソースに合わせる：行数、題、無くなったファイル、足されたファイル。最後に大きさのまとめを出す。使い方：`<版のフォルダ> <データの版> [--apply]` |
 | `dup_fingerprints.lean` | `study/data/<版>/dup-fingerprints.tsv` | 重複を探すための、宣言の型と値の指紋（定理は型、定義は型と値、値の大きさ、値の先頭の定数）。使い方：対象のフォルダで `lake env lean --run ../study/tools/dup_fingerprints.lean <モジュールの一覧> <モジュール名の先頭> <出力.tsv>`。数分かかる |

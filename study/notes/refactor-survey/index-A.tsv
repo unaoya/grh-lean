@@ -1,0 +1,253 @@
+report	id	topic	types	place	decls	summary	certainty
+reduction-derivatives	1a	T06	F5	Derivatives/Vacuum/TightFrames.lean:651; Derivatives/Vacuum/IntegralVacuum.lean:129	resolutionFormCoeff, zetaLinearSeries, dagger_resolutionVectors, Parameters.resolutionForms	枠のベクトルの一次形式「定数×conj(Φ_τ(w))」が少なくとも五つの形で別々に定義されている	混
+reduction-derivatives	1b	T06	F5	Derivatives/Vacuum/IntegralVacuum.lean:108; Derivatives/Vacuum/TightFrames.lean:646	zetaCoord, resolutionShift, IsVacuumExpansion.jetSeries_eq_prod	平行移動の点も zetaCoord・resolutionShift・じか書きの三通りで書かれている	確
+reduction-derivatives	2	T06	F5,F4	Derivatives/Vacuum/IntegralVacuum.lean:139; Derivatives/Vacuum/TightFrames.lean:693	IsThetaProduct, IsResolutionProduct, IsVacuumExpansion	「テータ関数が枠に沿った積になる」構造体が三つあり、同じ形のフィールドを持つ	混
+reduction-derivatives	3	T06	F6	Derivatives/Vacuum/StandardDataProducts.lean:66; Derivatives/Sharpness/Cases.lean:95	New.resolutionVectors, New.Data.resolutionVectors	resolutionVectors という同じ名前が、添字も割る数も違う二つの定義に使われている	確
+reduction-derivatives	4a	T01	F5	Reduction/Data/Existence.lean:878; Reduction/Data/AdmissibleData.lean:86	AdmissibleFieldBounds, Data	AdmissibleFieldBounds の 17 フィールドは Data の不等式フィールドを log で書き直した写し	確
+reduction-derivatives	4b	T01	F5	Reduction/Data/Existence.lean:691, 370	Parameters.IsAdmissibleData, IsPrincipalLevelPrime	IsAdmissibleData がレベル素数の三つ組を並べるが、同じ三つ組の IsPrincipalLevelPrime がある	確
+reduction-derivatives	4c	T01	F5,F7	Reduction/Data/Existence.lean:694, 497; Reduction/Data/AdmissibleData.lean:127	reductionBinaryRank, binaryPowerIndex_spec, Data.HasFields	m の決め方が IsLeast・reductionBinaryRank・Data のフィールドの三通りで書かれている	確
+reduction-derivatives	4d	T01	F6,F7	Reduction/Data/AdmissibleData.lean:77	rankPowerIndex	rankPowerIndex は存在を消す道具で、名前は rank なのに m にも使われる	確
+reduction-derivatives	5	T01	F5	Reduction/Data/AdmissibleData.lean:72; Reduction/Data/LevelAndTwists.lean:202	logLevelMin, logLevelTarget, logLevelTarget_eq_logLevelMin, log_N_mem_Icc	logLevelTarget と logLevelMin は同じ式で、log N の範囲も三度述べられている	確
+reduction-derivatives	6a	T03	F5	Reduction/ShortAndEnough.lean:45; UpperBound/Size/Estimates.lean:322	divisibilityError, allowedLoss	divisibilityError は allowedLoss の別名で、三つの補題も言い直し	確
+reduction-derivatives	6b	T03	F9	Reduction/ShortAndEnough.lean:48, 54, 64	divisibilityError	三補題の docstring が「The proof now applies …」という経過の説明で終わっている	確
+reduction-derivatives	7	T03	F1	Reduction/ShortAndEnough.lean:261; Reduction/MainInequality.lean:92	errorUnit, star_inequality	主不等式まわりの誤差が数のままじか書きで、errorUnit を使わず表の誤差も主張に出ない	混
+reduction-derivatives	8a	T02	F1	Reduction/Data/LevelAndTwists.lean:77, 93, 114	shiftedWeight_mem_Icc	x^42 が三つのファイルにくり返し現れ、重みのずれの上限に名前がない	混
+reduction-derivatives	8b	T07	F5,F8	Derivatives/Sharpness/Cases.lean:304; Derivatives/Sharpness/BoundAttained.lean:386	IsNearWeights, exists_rpow_neg_localPrimeSumTotal_le_norm_coeff	IsNearWeights があるのに最終定理の仮定は添字の型の違いで同じ条件をじか書き	確
+reduction-derivatives	9	T07	F1	Derivatives/Sharpness/BoundAttained.lean:135; Derivatives/Sharpness/LeastValuation.lean:509	twelveSpace, twelveTaylor, LeastValLE	12 個と 6 個の写しが数のまま型と主張に入り、LeastValLE の n は使う側で固定	混
+reduction-derivatives	10a	T05	F5	Derivatives/Divisibility/Count.lean:316; Derivatives/Divisibility/NullFrames.lean:138	IsChargeExponent, IsExemptPair, norm_jet_minorProd_le_of_charges	IsChargeExponent は IsExemptPair の h=1 の場合で、定理の一つは同じ条件をじか書き	確
+reduction-derivatives	10b	T05	F6	Derivatives/Divisibility/Count.lean:316	IsChargeExponent	同じ集合が ev／marked／erasedPlaces、同じ指数が w／chargeExp と呼ばれる	確
+reduction-derivatives	11a	T05	F3	Derivatives/Divisibility/NullFrames.lean:143, 210, 238	CongruenceChoice, imposes, coveringCongruenceChoice	CongruenceChoice は ℕ→Bool 四つで、合同の種類を Option で選び命題を Bool に落とす	確
+reduction-derivatives	11b	T05	F5	Derivatives/Divisibility/NullFrames.lean:129; Derivatives/Divisibility/Count.lean:404	deductionTerm, coveringCongruenceChoice, heightOneColumns, lowColumnCount	高さ1の列数などの同じ三つの数が局所定義で三度書かれている	確
+reduction-derivatives	12	T06	F3	Derivatives/Vacuum/StandardDataProducts.lean:218, 233	squareFrameBase, squareFrameIndex, squareFrameVector	squareFrame* は Bool（p∣q₁ か）で二つの枠を選び、添字に *1 が残る	確
+reduction-derivatives	13a	T01	F3	Reduction/Data/Magnitudes.lean:53	HasLogBound, HasLogUpper, HasLogLower	HasLogBound は上界と下界を Bool で選び、インスタンスの指数も if u で書かれる	確
+reduction-derivatives	13b	T01	F7	Reduction/Data/Magnitudes.lean:365	HasLogBound	log F のインスタンスの指数に証明の都合（max(99+log logB, …)+1）がそのまま出ている	確
+reduction-derivatives	14	T05	F3	Derivatives/FormalGroup/Exponent.lean:56, 131; Derivatives/Divisibility/Count.lean:426	leastFlatDegree, ramified_or_inert, predictedDivisibility, chiK_eq_neg_one_of_ne	分解しない素数の惰性か分岐かが、その都度 if p = d や連言の選言で書かれる	混
+reduction-derivatives	15	T06	F3	Derivatives/Field/PrimeDecomposition.lean:477, 481	frobElem, IsIdOrConjWithSign	IsIdOrConjWithSign と frobElem は c から決まる符号を整数 ℤ の別引数で持つ	確
+reduction-derivatives	16a	T06	F9	Derivatives/Vacuum/ShortVectors.lean	finiteImage	「y が格子 𝔞₀ に入る」が finiteImage id y ∈ Ô のじか書きで 26 行	確
+reduction-derivatives	16b	T06	F9,F5	Derivatives/FormalGroup/Resolution.lean:71; Derivatives/Vacuum/IntegralVacuum.lean:338	IsIntegralAbove, integralAfter, integralAbove	「p の上で整」が IsIntegralAbove・integralAfter・integralAbove の三通り	確
+reduction-derivatives	16c	T06	F9	Derivatives/Field/PrimeDecomposition.lean; Derivatives/Field/WeilData.lean	w.asIdeal	「w が p の上にある」が (p : 𝓞 E) ∈ w.asIdeal のじか書きでほぼ全補題の仮定	確
+reduction-derivatives	17a	T05	F9	Derivatives/FormalGroup/Exponent.lean:596, 609	piPrimeInt, primeNorm	Y ≡ ∑ z^{q^j} の仮定 hY が名前なしで 5 回くり返される	確
+reduction-derivatives	17b	T05	F9	Derivatives/Divisibility/NormalForm.lean:53	varpiValuation, seriesToCp	rescale ϖ の式と ‖ϖ‖ = p^(-varpiValuation) が名前なしで多数（後者 23 行）	確
+reduction-derivatives	17c	T05	F9,F1	Derivatives/Divisibility/NormalForm.lean:148, 279	HasNormalForm	c_ϖ = ϖ^(p+1)/p と上界 p^(-1/(p-1)) は docstring にあるのに定義がない	確
+reduction-derivatives	17d	T01	F9	Reduction/Data/Existence.lean:392, 656, 1035		素数の「窓」∃ p, p ≡ 1, log p ∈ Icc の仮定が Existence で三度	確
+reduction-derivatives	18	T06	F5,F8	Derivatives/Vacuum/ShortVectors.lean:471, 557	dualResolutionFactor, pairedOrbitLength, orbitSquaredLength, realIntegerCoord	枠の長さが複素数と自然数で二度定義され、整数に戻す切り捨てが定義に入っている	混
+reduction-derivatives	19a	T18	F7	Reduction/ShortAndEnough.lean:192; Derivatives/Vacuum/TightFrames.lean:87	seesawConst, chiM, vacuumScale, cmCurve	周期・指標・定数などが .choose による選択で定義されている	確
+reduction-derivatives	19b	T18	F7,F8	Reduction/Data/FieldsAndPlaces.lean:487; Derivatives/Vacuum/ShortVectors.lean:653	zetaExponent, lastIndex, cyclotomicBlockCount, colengthExponent	「見つからなければ 0」の探索で定義され、中身は _spec を読まないと分からない	確
+reduction-derivatives	19c	T06	F7	Derivatives/Field/PrimeDecomposition.lean:308	zetaFactorPhase	zetaFactorPhase が def … := by classical; … とタクティクで定義されている	確
+reduction-derivatives	19d	T06	F7	Derivatives/Vacuum/IntegralVacuum.lean:240, 306	vacuumBoundConst, vacuumBoundConst_spec, IsVacuumScale	vacuumBoundConst の +2、_spec が後の IsVacuumScale の中身を書き出した ∃	確
+reduction-derivatives	20a	T02	F6	Reduction/Data/AdmissibleData.lean:256, 259; Reduction/Data/LevelAndTwists.lean:35	shiftedWeight, liftWeight, targetParameter, targetParameter_eq	重みの添字が整数 i・半整数 s・整数 j の三つの数え方でファイルごとに違う	確
+reduction-derivatives	20b	T02	F6	Derivatives/Field/ChosenPlaces.lean:268, 283		同じ重みを w₀、w_j(σ) と書き、w は有限素点・枠ベクトル・チャージ指数にも使われる	確
+reduction-derivatives	20c	T11	F9,F1	Derivatives/Field/ChosenPlaces.lean:287	CriticalPair	CriticalPair の docstring は「A pair」だけで、negWeight ≤ 4b の 4b に説明がない	確
+reduction-derivatives	21a	T06	F6	Derivatives/FormalGroup/Resolution.lean:64; Derivatives/Vacuum/ShortVectors.lean	IsTightFrame, IsResolution, dualResolutionFactor	枠の定数 M が length・frame bound・factor と呼ばれ、tight frame と resolution の呼び分けもずれる	確
+reduction-derivatives	21b	T06	F6	Derivatives/Vacuum/TightFrames.lean:119; Derivatives/Sharpness/Cases.lean:100	areaScale, periodFactor, jetScale, taylorScale	尺度が areaScale・periodFactor・jetScale・taylorScale・vacuumScale などに散らばる	確
+reduction-derivatives	21c	T06	F6	Derivatives/Field/WeilData.lean	vacuumRoot	vacuumRoot が docstring で s₀ と呼ばれ、s・s_∞・s_fin と紛れる	確
+reduction-derivatives	21d	T18	F9	Derivatives/Vacuum/ShortVectors.lean; Derivatives/Vacuum/TightFrames.lean		ShortVectors と TightFrames のファイル名と見出し・中身がずれている	確
+reduction-derivatives	22a	T06	F5	Derivatives/FormalGroup/Exponent.lean:98, 259	integralCoeffSeries, integralCoefficients	integralCoeffSeries と integralCoefficients は同じ作りで、整性の証明の渡し方だけ違う	確
+reduction-derivatives	22b	T06	F5	Derivatives/FormalGroup/Resolution.lean:163; Derivatives/FormalGroup/ThetaProducts.lean:75	rescale_subst_linearSeries_eq_subst_smul, rescale_subst_linearSeries, rescale_subst_linearSeries_coe	「g(∑cz) の変数を a 倍する」が三通りの補題で述べられる	混
+reduction-derivatives	22c	T06	F5	Derivatives/FormalGroup/ThetaProducts.lean:383; Derivatives/Sharpness/LeastValuation.lean:609	rescale_mem_range_of_mem_multiSeriesRing, rescale_mem_range_seriesToCp_of_mem_multiSeriesRing	結論が同じで μ の整性の書き方だけ違う二補題	混
+reduction-derivatives	22d	T06	F5	Derivatives/Vacuum/IntegralVacuum.lean:387, 422	norm_gal_intVacuum_le, norm_ringEquiv_intVacuum_le	同じ上界で、前者は後者の特別な場合	混
+reduction-derivatives	22e	T06	F5	Derivatives/Vacuum/Divisibility.lean:61, 104	norm_jet_jetSeries_le_one, norm_jet_jetSeries_le_pow	ほぼ同じ jet の整性の補題が二つ	混
+reduction-derivatives	22f	T06	F5	Derivatives/Field/WeilData.lean:423, 471	v_neg_inv_sqrtNegDInE_mul_alpha_mul_star, v_weilData_j_mul_alpha_mul_star	weilData_j_eq が rfl なので同じ主張の二補題	確
+reduction-derivatives	22g	T07	F5	Derivatives/Sharpness/Couplings.lean:513; Derivatives/Sharpness/LeastValuation.lean:509	exists_prod_rescale_rescale_thetaProd_eq, exists_scaledThetaProd_mem_mul_eq_one	どちらも「六つの尺度をかけた写しの積が単数」の二補題	混
+reduction-derivatives	23	T06	F5	Derivatives/Field/PrimeDecomposition.lean:160, 254	differentIdeal_eq_span_and_adjoin_eq_top, relDifferent_spec, relDifferentGen_dvd_q₁	相対差積の主張が束ねた形と射影・特殊化で重なり、同じ式が主張に 8 回	確
+reduction-derivatives	24a	T08	F5	Reduction/ShortAndEnough.lean:415, 453	exists_le_finrank_iSup_range_normalizedPoincare, enough_forms	enough_forms は前の補題に 0 < targetDim を足しただけ	確
+reduction-derivatives	24b	T02	F5	Reduction/Data/Magnitudes.lean:110, 116; Derivatives/Sharpness/NearPairs.lean:356	Data.weight_eq, weight_eq_ite, cast_weight, weight_of_mem	重みの値の補題が五か所に重なっている	確
+reduction-derivatives	24c	T01	F5	Derivatives/Field/ChosenPlaces.lean:83, 90; Derivatives/Sharpness/Cases.lean:103	piMBar_mul_star, piM_mul_star, piMBar_mul_conj, coe_piMBar_ne_zero	π_M のノルムと非零の補題が複数の場所で重なる	確
+reduction-derivatives	24d	T01	F5,F6	Reduction/Data/Magnitudes.lean:148, 153; Reduction/Data/LevelAndTwists.lean:226	levelPrime_modEq_one_q₂_sq, levelPrime_modEq_one, dvd_levelPrime_sub_one, N_modEq_one	合同条件の補題が重なり、同じ法を D.cyclotomicConductor とも書く	確
+reduction-derivatives	24e	T03	F5	Reduction/Zeros/PrimeError.lean:196, 213; Reduction/PrimeSums.lean:49	primeRemainder_eq_sum_posPart, primeRemainder_eq_sum, sum_lambdaKResidueClass_mul_posPart	素数和の同じ恒等式が三つの補題に	確
+reduction-derivatives	24f	T03	F1	Reduction/PrimeSums.lean; Reduction/Zeros/PrimeError.lean:164	logDerivMean, re_logDerivMean_one	定数 c₁ = (logDerivMean d 1 1).re が名前なしで 4 回現れる	確
+reduction-derivatives	24g	T01	F9	Reduction/Data/Existence.lean:1119, 510; Reduction/Data/Magnitudes.lean:81	eventually_exists_data, reductionRanks_spec, scale_inequalities, shortPairedOrbit_spec	長い連言の主張（5〜7 個）が並ぶ	確
+reduction-derivatives	25a	T12	F5	Reduction/Lattices/Colength.lean:38, 108; Reduction/Lattices/TwistedLattice.lean:79, 163	ColengthDvd, IsOntoUpToColength, PrimePadicIso.Carries, IndexLe	「行列で族を運ぶ」概念が四つあり、関係が書かれていない	確
+reduction-derivatives	25b	T12	F8,F7	Reduction/Lattices/Colength.lean:108, 257	IsOntoUpToColength, colengthExponent, colengthExponent_spec	実数 c を取って中で自然数に戻し、⌊c⌋ の定義の docstring が主張とずれる	確
+reduction-derivatives	25c	T12	F9	Reduction/Lattices/Heights.lean:45; Reduction/Lattices/TwistedLattice.lean:166	HeightLe, IndexLe, indexLe_of_colengthDvd	「素数の有限集合ごとの和が c 以下」が名前なしで五度書かれる	確
+reduction-derivatives	25d	T12	F6	Reduction/Lattices/TwistedLattice.lean:265; Reduction/IntegralTargetForms.lean:106	normSqAt	normSqAt が TwistedLattice と LevelForm の二つで同じ名前	確
+reduction-derivatives	N1	T08	F5	Reduction/ShortAndEnough.lean:196-208	scaledInclusion, projectedPoincare, normalizedPoincare, goodPoincare	Poincaré 写像がスカラー違いの五段になっている	確
+reduction-derivatives	N2	T01	F1	Reduction/Data/Existence.lean:760-779, 533	IsLargeScale, Data	IsLargeScale の 5184・7776 などや Data の 1e12 などの由来が主張から読めない	不明
+reduction-derivatives	N3	T01	F9	Reduction/Data/AdmissibleData.lean:55	constantBound	constantBound は性質の違う定数五つの和	不明
+reduction-derivatives	N4	T03	F7	Reduction/Zeros/PrimeError.lean:53	lambdaKSum	lambdaKSum (r : ℕ) は r = 0 と 1 にだけ使うと docstring にある	不明
+reduction-derivatives	N5	T01	F7	Reduction/Data/FieldsAndPlaces.lean:291	placeOfInt, primeSum	placeOfInt は q₁ と素でない整数に単位元を返し、primeSum がそれに頼る	不明
+reduction-derivatives	N6	T06	F5	Derivatives/Field/ChosenPlaces.lean:79	ChosenPlace, IsChosen	ChosenPlace は IsChosen を使わず中身を書き出している	不明
+reduction-derivatives	N7a	T01	F9	Reduction/Data/Magnitudes.lean:163, 455; Reduction/Data/Existence.lean	HasFields.m_eq	docstring で m を「The rank m」と呼ぶ所がある（ほかでは持ち上げの回数）	不明
+reduction-derivatives	N7b	T01	F9	Reduction/Data/Existence.lean:956-958	toData	toData の docstring が空行で定義から離れている	不明
+reduction-derivatives	N7c	T05	F9	Derivatives/Divisibility/Count.lean:406	lowColumnCount	lowColumnCount の docstring が高さ 0 の列も数えると断り、定義が意図より広い	不明
+reduction-derivatives	N8	T07	F5	Derivatives/Sharpness/NearPairs.lean:67, 83, 99	Parameters.partner, placeOfInt	partner があるのに NearPairs では placeOfInt (-p^e) * σ とじか書き	不明
+2-appendix-derivatives	A1	T15	F1,F2	Appendix/DiscreteSeries/Periods.lean:496; Appendix/DiscreteSeries/PositionGroup.lean:475	laplace_method, integrable_periodIntegrand_and_measure_le, period_lower_bound_of_surjective	スケール β・L・h の仮定の束と結論 β^(20N²) が名前なしで 9 回以上くり返される	混
+2-appendix-derivatives	A2	T15	F4,F5	Appendix/DiscreteSeries/SteepParameters.lean:119; Appendix/DiscreteSeries/StationaryPosition.lean:732	IsLaplaceDatum, stationaryMatrices_spec, stationaryMatrices_even	相手側 k の条件が三通りに書かれ、フィールドと仮定で束ね方が違う	確
+2-appendix-derivatives	A3a	T15	F4	Appendix/DiscreteSeries/SteepParameters.lean:108	IsLaplaceDatum, phase_eq	IsLaplaceDatum は j・l・k から決まる φ を引数に取り phase_eq で縛る	確
+2-appendix-derivatives	A3b	T15	F7	Appendix/DiscreteSeries/SteepParameters.lean:108; Appendix/DiscreteSeries/PositionGroup.lean:385	IsLaplaceDatum, diagonal_spec, IsStationary.diagonalLift	存在を消すため切断 lift を引数に上げ、作る側は if で全域関数にしている	確
+2-appendix-derivatives	A3c	T15	F6	Appendix/DiscreteSeries/PositionGroup.lean:413	IsLaplaceDatum, IsStationary	τ : X → m が IsStationary の e' と揃わず、呼ぶ側が e' ∘ Sum.inl を渡す	確
+2-appendix-derivatives	A4a	T15	F4	Appendix/DiscreteSeries/SteepParameters.lean:81	IsSteep	IsSteep に l によらない符号の条件 sign_inl・sign_inr が入っている	確
+2-appendix-derivatives	A4b	T15	F1	Appendix/DiscreteSeries/SteepParameters.lean:81	IsSteep	区間 [-3B, -B] の 3 が定義にじか書きで、3B・6B などに伝わる	確
+2-appendix-derivatives	A4c	T15	F4	Appendix/DiscreteSeries/Localization.lean:565; Appendix/DiscreteSeries/Periods.lean:329	IsSteep	いつも一緒に要る 1 ≤ B（と Even M）が IsSteep の外の仮定になっている	確
+2-appendix-derivatives	A5	T15	F7	Appendix/DiscreteSeries/PositionGroup.lean:126; Appendix/DiscreteSeries/Positions.lean:66	positionSum, LowersFlag, loweringCoordinates	位置の群の上の和 σ が finsum を使った「存在を消す」定義になっている	混
+2-appendix-derivatives	A6	T15	F5	Appendix/DiscreteSeries/Periods.lean:496; Appendix/DiscreteSeries/PositionGroup.lean:322	laplaceIntegrand, periodIntegrand, laplace_method	同じ結論の定理が三段あり、被積分関数も二つの名前で同じ式	混
+2-appendix-derivatives	A7	T15	F7,F2	Appendix/DiscreteSeries/MinorSecondOrder.lean:270, 282; Appendix/DiscreteSeries/OneMinor.lean:570	principalMinorRemainder, logMinorRemainder, expMinorError, weightMinorRemainder	余りが 9 個、明示的な式で定義され _spec が証明の段取りそのもの	確
+2-appendix-derivatives	A8a	T15	F5	Appendix/DiscreteSeries/MinorSecondOrder.lean:290, 319	expMinorError_spec, expMinor_eq_cexp_logMinorQuadratic_add_logMinorRemainder	三つの指数関数の小行列式の展開が、余りの違う二通りで述べられている	確
+2-appendix-derivatives	A8b	T15	F5	Appendix/DiscreteSeries/MinorSecondOrder.lean:274, 259	minorLinearPart, expMinor	minorLinearPart や expMinor が主定理では使われず展開して書かれる	確
+2-appendix-derivatives	A9	T15	F6	Appendix/DiscreteSeries/StationaryPosition.lean:47; Appendix/DiscreteSeries/PositionGroup.lean:476		L・M・N・k・τ・σ・ρ・S・Q・h などの記号がファイルごとに別の意味	確
+2-appendix-derivatives	A10a	T15	F4	Appendix/DiscreteSeries/Positions.lean:46, 80	IsPosition, IsStationary	IsStationary・IsPosition の内訳で、L = L'+2d+1 が構造体の中で結び付いていない	確
+2-appendix-derivatives	A10b	T15	F3	Appendix/DiscreteSeries/Positions.lean:46	IsPosition, gram_last_eq_sign, gram_eq_zero	グラムの符号が = 1 ∨ = -1 の選言で持たれ、実際の値は別に出る	確
+2-appendix-derivatives	A11a	T15	F7	Appendix/DiscreteSeries/PositionGroup.lean:773	IsSteep.stationaryPeriodPoint	stationaryPeriodPoint はユニタリの証明のため仮定 5 本を引数に取る定義	確
+2-appendix-derivatives	A11b	T15	F7,F9	Appendix/DiscreteSeries/PositionGroup.lean:333	IsPosition.extendPositionUnitary	extendPositionUnitary の本体に 18 行の証明が入り、docstring はもとの存在定理	確
+2-appendix-derivatives	A11c	T15	F5,F6	Appendix/DiscreteSeries/Localization.lean:267; Appendix/DiscreteSeries/PositionGroup.lean:333	extendPositiveUnitary, extendPositionUnitary	名前が一字違いの二つの「延長」が同じ作り方	確
+2-appendix-derivatives	A12	T15	F8,F4	Appendix/DiscreteSeries/StationaryPosition.lean:51, 275	AreOppositeNodes, AreSeparatedNodes, stationaryNodes	節点が実数で整数の重みから毎回渡され、「1 以上離れる」は整数なら自動	混
+2-appendix-derivatives	A13	T15	F1	Appendix/DiscreteSeries/OneMinor.lean:561; Appendix/DiscreteSeries/GaussianShape.lean:327	principalMinorRemainder, mul_norm_exp_sub_one_le	評価の定数 10⁴→10⁵→5·10⁵→10⁶ などがじか書きで段ごとに積み上がる	混
+2-appendix-derivatives	A14	T15	F3,F5	Appendix/DiscreteSeries/Localization.lean:182	offBlockIndicator, coordProj	offBlockIndicator は 0/1 の整数ベクトルで射影を表すが射影 coordProj が別にある	混
+2-appendix-derivatives	A15	T15	F3	Appendix/DiscreteSeries/Localization.lean:308	IsLaplaceDatum.phase_pow_mul	0 ^ i * φ s で i = 0 かどうかの場合分けを表している	確
+2-appendix-derivatives	A16	T15	F6,F1	Appendix/DiscreteSeries/Localization.lean:540; Lib/DiscreteSeries/FlenstedJensen/Defs.lean:146	HasLargeGap, HasGap, gapThreshold	HasLargeGap が仮定とインスタンスの両方で渡され、500n³ が Lib に埋まり役が違う	混
+2-appendix-derivatives	A17a	T15	F5	Appendix/DiscreteSeries/Positions.lean:155-174	orthogonal_initCols, initCols_isotropic, vec_orthogonal	IsPosition の直交の補題が転置違いで 4 つ	確
+2-appendix-derivatives	A17b	T15	F5,F7	Appendix/DiscreteSeries/Positions.lean:179, 197, 209; Appendix/DiscreteSeries/PositionGroup.lean:162	flagCoordinates, initFlagCoordinates, positionCoordinates, loweringCoordinates	座標写像が 4 つあり、flagCoordinates は存在を消すための明示的な左逆	確
+2-appendix-derivatives	A18	T15	F5	Appendix/DiscreteSeries/Positions.lean:456, 478, 500	IsPosition.trace_eq, IsStationary.phase_eq, IsStationary.trace_eq_and_phase_eq	「二つのトレース」が個別二つと連言一つで三度述べられる	確
+2-appendix-derivatives	A19a	T15	F5,F1	Appendix/DiscreteSeries/StationaryPosition.lean:730; Appendix/DiscreteSeries/PositionGroup.lean:749	IsSteep.stationaryMatrices_spec, IsSteep.stationaryMatrices_even	停留の位置の定理が一般の d と d=0 の二つで、Even M の役が書かれていない	混
+2-appendix-derivatives	A19b	T15	F5	Appendix/DiscreteSeries/StationaryPosition.lean:396, 708-719	positionVec, positionIsometry, stationaryVectors, stationaryIsometry	行列の定義が position* と stationary* の二層になっている	確
+2-appendix-derivatives	A20a	T15	F8	Appendix/DiscreteSeries/Periods.lean:503; Appendix/DiscreteSeries/PositionGroup.lean:811	laplace_method, stationaryPeriodPoint_spec	結論の体積が ENNReal.ofReal と volume.real を行き来し、球の形も変わる	確
+2-appendix-derivatives	A20b	T15	F6	Appendix/DiscreteSeries/GaussianShape.lean; Appendix/DiscreteSeries/Periods.lean:246, 279		ノルムが Frobenius と作用素ノルムで節ごとに切り替わり同じ記法の意味が違う	確
+2-appendix-derivatives	A20c	T15	F8	Appendix/DiscreteSeries/Periods.lean		ギャップ h : ℕ や L : ℕ を実数の不等式で比べる（キャスト）	確
+2-appendix-derivatives	A21	T15	F9	Appendix/DiscreteSeries/GaussianShape.lean:348; Appendix/DiscreteSeries/StationaryPosition.lean:645	gaussianAmplitude, gaussianAmplitude_spec, positionWeightCorrection, diagonal_spec	docstring が定義ではなく「もとの定理」を説明し、消えた名前を指す	確
+2-appendix-derivatives	A22a	T15	F9	Appendix/DiscreteSeries/SteepParameters.lean:48	polarFactors_spec	一般の線形代数の極分解の補題が「急なパラメータ」のファイルにある	確
+2-appendix-derivatives	A22b	T15	F7,F5	Appendix/DiscreteSeries/Localization.lean:684, 621	polarTranslate, blockTranslate, polarTranslate_spec	polarTranslate は k をじか書きし、局所化の存在を t の式に置き換えている	確
+2-appendix-derivatives	A23	T15	F5	Appendix/DiscreteSeries/Periods.lean:274, 327, 392, 426	le_mul_re_add_of_near, le_mul_re_add, le_two_mul_re_add_mul_pow, le_two_mul_re_add	Periods の錐の補題が同じ結論で四段あり、名前から違いが読めない	確
+2-appendix-derivatives	A24	T15	F5,F6	Appendix/DiscreteSeries/SteepParameters.lean:94; Appendix/DiscreteSeries/Periods.lean:279	subOnePair	subOnePair とじか書きの (g : Matrix) − 1 が混在	確
+2-appendix-derivatives	A25	T15	F3	Appendix/DiscreteSeries/SteepParameters.lean:85; Appendix/DiscreteSeries/StationaryPosition.lean:71	alternatingSignForm, IsSteep	交代する符号が (−1)^i、(−1)^L' などの自然数の冪で持ち回られる	確
+2-appendix-derivatives	A26	T15	F4	Appendix/DiscreteSeries/MinorSecondOrder.lean:129	IsExpansion	IsExpansion は全部不等式の 3 フィールドで、L・S は人が与える展開の項	確
+2-appendix-derivatives	A27	T15	F7,F2	Appendix/DiscreteSeries/Positions.lean:66, 73; Appendix/DiscreteSeries/PositionGroup.lean:116	positionGroup, InducesOn, LowersFlag, positionWeightCorrection	∃ を含む述語のあとに明示的な証人が別に定義され、同じ形の仮定が二通り	確
+2-appendix-derivatives	A28a	T15	F6	Appendix/DiscreteSeries/SteepParameters.lean:38; Appendix/DiscreteSeries/PositionGroup.lean:580		節の名前（section Localization、Restriction to U(ε)）と中身がずれている	確
+2-appendix-derivatives	A28b	T15	F6	Spanning/Bessel/LargeFunction.lean:404	IsSteep.exists_stationary_point, stationaryPeriodPoint	「停留点」の語が Spanning にだけあり、位置と点の対応が Appendix から読めない	混
+2-appendix-derivatives	A29	T15	F2	Appendix/DiscreteSeries/GaussianShape.lean:72, 361	gaussianAmplitude_spec, one_le_pow_mul_kTypeNormSq	T の三つの下界が毎回ばらの仮定で並び、Periods の式とのつなぎが証明の中	確
+2-appendix-derivatives	A30	T15	F1	Appendix/DiscreteSeries/Localization.lean:567, 701	norm_sq_add_re_trace_le	Localization の 6、4r、r ≤ 1/6 がじか書き	混
+2-appendix-derivatives	C1	T05	F7,F1,F4	Derivatives/Divisibility/Count.lean:426, 509	predictedDivisibility, deductionAt, mul_tsum_deductionAt	predictedDivisibility は γ_p·B − v(π_p)·控除を開いた式で定義され、由来は補題の証明の中	確
+2-appendix-derivatives	C2	T06	F2	Derivatives/FormalGroup/Exponent.lean:775; Derivatives/FormalGroup/ThetaProducts.lean:447	exists_exponent_tsum, exists_hasNormalForm, exists_hasNormalForm_jetSeries, HasNormalForm	ϖ と λ が段ごとに別々に ∃ され、単数であることは途中で捨てられる	混
+2-appendix-derivatives	C3	T05	F1,F8	Derivatives/Divisibility/Count.lean:601; Derivatives/Vacuum/Divisibility.lean:228	card_directionVar_le, norm_jet_le_of_isHomogeneous	誤差 card Φ * N^3 * (1 + log_p …) が名前なしで 5 つの主張にあり形が二通り	確
+2-appendix-derivatives	C4a	T06	F7	Derivatives/FormalGroup/Exponent.lean:63-326	integralCoeffSeries_congruent, integralThetaFactor, classRemainder_spec	Exponent に「存在」を消すための定義と _spec が並び、主張が証明の都合の形	混
+2-appendix-derivatives	C4b	T05	F7,F4	Derivatives/Divisibility/NormalForm.lean:171-202	normalPrefactor, HasNormalForm.substFactor, substFactor_spec	substFactor は HasNormalForm の ∃ W を使わず W を作り直している	確
+2-appendix-derivatives	C5a	T06	F7,F2	Derivatives/FormalGroup/Exponent.lean:775	exists_exponent_tsum	exists_exponent_tsum は分岐の場合の係数の形（λ/2、λ、2λ）を捨てている	確
+2-appendix-derivatives	C5b	T06	F4	Derivatives/FormalGroup/Exponent.lean:518, 736	exists_seriesToCp_eq_exponentSeries_of_ramified, exists_exponentSeries_tsum_of_ramified	分岐の補題が 2 の逆元 half と hY から出るはずの hY_two を引数に取る	混
+2-appendix-derivatives	C6a	T05	F6	Derivatives/Divisibility/Count.lean:589, 666, 711	norm_jet_minorProd_le_of_isChargeExponent, norm_jet_minorProd_le_of_charges, norm_jet_minorProd_le_of_hasNormalForm	数え上げの定理が三つあり、名前が結論の形の違いを表していない	確
+2-appendix-derivatives	C6b	T05	F5	Derivatives/Divisibility/Count.lean:666; Derivatives/Vacuum/Divisibility.lean:250	norm_jet_minorProd_le_of_charges, norm_schurJet_jetSeries_le_of_charges	κ に限った弱い仮定の版が、唯一の外の使用者で前提を捨てて使われている	確
+2-appendix-derivatives	C6c	T05	F6	Derivatives/Divisibility/Count.lean:316	IsChargeExponent	IsChargeExponent は e を固定した partner、ほかは pr : ℕ → Φ → Φ	確
+2-appendix-derivatives	C7	T05	F1	Derivatives/Divisibility/NormalForm.lean:57, 279	HasNormalForm, norm_pow_succ_div_mul_piPrimeInt	c_ϖ と収束半径 p^(-1/(p-1)) が一般の述語 HasNormalForm にじかに入っている	確
+2-appendix-derivatives	C8	T05	F6	Derivatives/Divisibility/NullFrames.lean:131, 240; Derivatives/Divisibility/Count.lean:404	deductionTerm, coveringCongruenceChoice, predictedDivisibility	同じ三つの数に文字が三組あり、l・B・n'・c も別の意味で重なる	確
+2-appendix-derivatives	C9	T05	F6	Derivatives/Divisibility/Count.lean:119; Derivatives/Divisibility/NullFrames.lean:141	minorProd, CongruenceChoice, cost	「列」「行」「高さ」が図形と行列の両方に使われる	確
+2-appendix-derivatives	C10	T05	F8,F6	Derivatives/FormalGroup/Exponent.lean:425; Derivatives/Divisibility/NormalForm.lean:136	piPrime, piPrimeInt, reducePiPrime, piPrimeValuation	π_p と「π_p を法とする合同」の書き方がそれぞれ三通り以上	確
+2-appendix-derivatives	C11	T05	F7,F6	Derivatives/Divisibility/Count.lean:430, 441; Derivatives/Divisibility/NormalForm.lean:48	deductionAt, partnerExponents, positivePartnerExponents	「e ∈ I についての和」の書き方が三通りで、deductionAt は if … else 0	混
+2-appendix-derivatives	C12	T06	F9,F7	Derivatives/FormalGroup/Resolution.lean:124; Derivatives/FormalGroup/ThetaProducts.lean:218	IsResolution.sum_smul_linearSeries, dvd_pow_sub_sum_partner, daggerForms	整な持ち上げ μ と「それが持ち上げである」等式を仮定で渡している	確
+2-appendix-derivatives	C13	T05	F7,F9	Derivatives/Divisibility/NullFrames.lean:230-255	coveringCongruenceChoice, coveringCongruenceChoice_spec	定義の docstring が存在定理の文で、_spec の docstring は中身を言わない	混
+2-appendix-derivatives	C14a	T18	F6	Derivatives/Divisibility/NullFrames.lean		NullFrames の題は「The change of directions」で null frame の語が本文に出ない	確
+2-appendix-derivatives	C14b	T18	F9	Derivatives/Divisibility/NormalForm.lean:300-431	partnerPowerSum	NormalForm 後半は Sharpness 専用の補題	確
+2-appendix-derivatives	C14c	T18	F9	Derivatives/FormalGroup/ThetaProducts.lean:111	Parameters.partner, exists_hasNormalForm	ThetaProducts が Divisibility と Vacuum を import し、FormalGroup が逆向きに依存	確
+2-appendix-derivatives	C14d	T18	F6	Derivatives/FormalGroup/Resolution.lean	IsResolution, IsIntegralAbove, thetaProd	FormalGroup/Resolution の中身は形式群の話ではない	確
+2-appendix-derivatives	C14e	T18	F9	Derivatives/FormalGroup/FrobeniusCongruence.lean:286-431	norm_coeff_taylorVia_translatedX_eq_one	FrobeniusCongruence の後半は Sharpness 用の別の話	確
+2-appendix-derivatives	C14f	T18	F6	Derivatives/Vacuum/Divisibility.lean	norm_jet_jetSeries_le_one	Vacuum/Divisibility.lean と Divisibility/ フォルダが同じ語で、別の評価も入っている	確
+2-appendix-derivatives	C14g	T18	F9	Derivatives/Divisibility/Count.lean:725-829		Count の Schur 行列から小行列式への節は数え上げと独立	確
+2-appendix-derivatives	C14h	T18	F9	Derivatives/Divisibility/NullFrames.lean:3		NullFrames が Lib.Cohomology.Etale.Basic を import する（中身は行列の消去）	混
+2-appendix-derivatives	C15	T05	F9,F1	Derivatives/Vacuum/Divisibility.lean:39-41, 61, 104	norm_jet_jetSeries_le_one, norm_jet_jetSeries_le_pow	節の説明と補題の尺度が合わず、尺度の P.d がじか書きで理由が読めない	混
+2-appendix-derivatives	C16	T05	F4,F7	Derivatives/Divisibility/Count.lean:123, 776; Derivatives/Divisibility/NullFrames.lean:378	minorProd, minorProd_eq_sum, newDirection, deductionTerm	y・g・κ の添字が全部の自然数で、使う範囲は主張の外で決まる	混
+2-appendix-derivatives	C17	T05	F3	Derivatives/FormalGroup/Exponent.lean:56; Lib/CM/FormalGroup/PrimeNotation.lean:55	leastFlatDegree, primeNormExponent, partnerExponents	非分裂の場合分けが補題ごとに四通りの仮定で渡され、判定の軸も二つ	確
+2-appendix-derivatives	C18	T06	F5,F2	Derivatives/FormalGroup/FrobeniusCongruence.lean:228, 261; Derivatives/FormalGroup/Exponent.lean:352-421	exists_negLogTheta_frobenius_congruence, exists_functional_equation_exponentSeries	Frobenius 合同が五つの形で述べ直され、そのたびに ∃ と値の表がくり返される	混
+2-appendix-derivatives	C19	T06	F1	Derivatives/FormalGroup/Exponent.lean:189, 478; Derivatives/FormalGroup/FrobeniusCongruence.lean:151	norm_piPrime_pow_div_le, norm_coeff_exponentSeries_sub_le	数 2 と「n > 2」がじか書き	確
+2-appendix-derivatives	C20	T05	F6	Derivatives/Divisibility/Count.lean:316, 322	IsChargeExponent, fillingCharge	「チャージ」「印」「免除」の語と名前が中身を表していない	確
+2-appendix-derivatives	C21a	T18	F9	Derivatives/Divisibility/NullFrames.lean:42-45; Derivatives/FormalGroup/Exponent.lean:66-69	exists_det_dvd_and_dvd_mulVec, congruencePart_eq_smul_X_pow_add	docstring の末尾が「Rewritten using …」という証明の経過	確
+2-appendix-derivatives	C21b	T18	F9	Derivatives/FormalGroup/Exponent.lean; Derivatives/Divisibility/Count.lean		docstring のない補題が多数ある	確
+2-appendix-derivatives	C21c	T06	F9	Derivatives/FormalGroup/Resolution.lean:136-141	thetaProd, CMLattice	thetaProd の docstring で CMLattice d の d が 0 でもよい作りが初めて出る	確
+2-appendix-derivatives	C21d	T06	F9	Derivatives/FormalGroup/ThetaProducts.lean:106-110	Parameters.partner	partner は p ∣ q₁ のとき恒等写像になるが定義からは読めない	確
+2-appendix-derivatives	C21e	T05	F9	Derivatives/Divisibility/Count.lean:419-425; Derivatives/Vacuum/Divisibility.lean:213	predictedDivisibility	同じ式の説明が docstring に三度あり記号 ₊ と ⁺ が混じる	確
+2-appendix-derivatives	C21f	T18	F9	Derivatives/Divisibility/Count.lean:731	exists_norm_le_norm_sum_mul_eval	剰余体上の一次独立から整な点を取る一般の補題で Lib 向き	確
+2-appendix-derivatives	D1	T07	F1	Derivatives/Sharpness/LeastValuation.lean:509; Derivatives/Sharpness/BoundAttained.lean:135	LeastValLE, twelveSpace, twelveTaylor, exists_scaledThetaProd_mem_mul_eq_one	12 と 6 が数のまま型・主張に入り、6 のうち 1 個は詰め物、12 は OneLift まで伝わる	混
+2-appendix-derivatives	D2a	T07	F2	Derivatives/Sharpness/BoundAttained.lean:385, 403	exists_rpow_neg_localPrimeSumTotal_le_norm_coeff	④ の主定理の t は式で決まっているのに ∃ で、中身が主張から読めない	確
+2-appendix-derivatives	D2b	T07	F1	Derivatives/Sharpness/BoundAttained.lean:403; Derivatives/Sharpness/Cases.lean:683	leastValLE_twelve, padicValNat_factorial_sub_min_le	B_τ^2 の 2 は一つの場合から来て、ほかの場合を .mono で 2 に揃えている	確
+2-appendix-derivatives	D2c	T07	F1	Derivatives/Sharpness/BoundAttained.lean:336, 367	norm_map_mul_intVacuum_le	上界 exp(f m b / k) の勘定が証明の中の自動比較にあり内訳が見えない	確
+2-appendix-derivatives	D3	T02	F1	Reduction/Data/LevelAndTwists.lean:78, 94, 104; Derivatives/Sharpness/NearPairs.lean:261	x_pow_le_lossFactorCount, IsNearWeights	x^42 についての不等式が四つ別々の場所で出て、Sharpness が使うのは二つだけ	混
+2-appendix-derivatives	D4a	T07	F7,F5	Derivatives/Sharpness/LeastValuation.lean:263; Derivatives/Sharpness/OneCurve.lean:164	LeastValLE, maxDerivNorm	「最小の付値」は定義されず ∃ の述語で、OneCurve の同種の量は sSup で定義	確
+2-appendix-derivatives	D4b	T07	F9	Derivatives/Sharpness/Cases.lean:683	leastValLE_twelve, leastValLE_six_of_isCouplingFamily	主張は v(l!) を右辺に移した形で、r が 3〜4 行の式になる	確
+2-appendix-derivatives	D5a	T07	F2,F4	Derivatives/Sharpness/LeastValuation.lean:509	exists_scaledThetaProd_mem_mul_eq_one	六つの δ の ∃ の結論のうち二つは全ての δ で成り立ち、使う側が捨てる	確
+2-appendix-derivatives	D5b	T07	F5	Derivatives/Sharpness/Couplings.lean:513	exists_prod_rescale_rescale_thetaProd_eq	同じ δ を Couplings で ℂ_p 値としてもう一度 ∃ し、p だけで決まることが見えない	確
+2-appendix-derivatives	D5c	T07	F9	Derivatives/Sharpness/LeastValuation.lean:470-482	scaledThetaProdInverse, scaledThetaProd_mul_inverse, scaledThetaProdInverse_mem	docstring が存在しない名前と自分自身を指す	確
+2-appendix-derivatives	D6	T07	F1	Derivatives/Sharpness/NearPairs.lean:234, 425, 453; Derivatives/Sharpness/Cases.lean:381	lossFactorCount, partnerMinSum_le, error_le_padicValNat_lossProduct	Legendre の誤差と損の勘定（3f(log b+2)、⌈6b/k⌉ など）が数のまま主張に並ぶ	混
+2-appendix-derivatives	D7a	T07	F6,F5	Derivatives/Sharpness/Cases.lean:530, 548, 624, 683	leastValLE_twelve_of_split, leastValLE_twelve_of_lt, leastValLE_twelve_localPrimeSumTotal_of_le	三つの場合の定理の名前・仮定・損がそろっていない	確
+2-appendix-derivatives	D7b	T07	F3	Derivatives/Sharpness/Cases.lean:285-291	leastValLE_twelve, nat_le_of_hasLogBound, thirteen_le_of_chiK_ne_one	場合分けが尽くされる根拠が証明の中にあり主張から読めない	確
+2-appendix-derivatives	D7c	T07	F7	Derivatives/Sharpness/Cases.lean:624, 407	leastValLE_twelve_localPrimeSumTotal_of_le, gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add	近い指数を「最小の添字、無ければ 0」で作り、手前の補題がそれに合わせた仮定を取る	確
+2-appendix-derivatives	D8	T07	F7	Derivatives/Sharpness/Couplings.lean:110-366	constantUnit, logDerivative, iteratedDeriv, copyDeriv	Couplings の「存在を消す」定義 5 個と let 始まりの _spec、リストで微分の順序を持つ	確
+2-appendix-derivatives	D9	T07	F9,F5	Derivatives/Sharpness/Couplings.lean:548, 623; Derivatives/Sharpness/Cases.lean:249	leastValLE_partnerDegree_of_isCouplingFamily, leastValLE_six_of_isCouplingFamily, exists_hasNormalForm_resolutionForms	惰性の正規形の仮定の束が 2 定理で 7 行ずつ、docstring が 15 行ずつくり返される	混
+2-appendix-derivatives	D10	T07	F4	Derivatives/Sharpness/NearPairs.lean:117, 136	IsNearPair, IsNearPair.inert_and_odd, exponent_unique	IsNearPair は p = d を許すが実際は惰性だけで、補題の h_nonsplit は余分	混
+2-appendix-derivatives	D11	T07	F6	Derivatives/Sharpness/	IsNearPair, IsNearWeights	near・b・k・c・e・j・l・γ・ν・δ・κ・loss・scale などが Sharpness の中で別の意味	確
+2-appendix-derivatives	D12a	T07	F8	Derivatives/Sharpness/Cases.lean:304; Derivatives/Sharpness/BoundAttained.lean:385	IsNearWeights	階数 1 の変数の型が Φ × Unit で、主定理だけ Φ → ℕ と書き証明で直す	確
+2-appendix-derivatives	D12b	T07	F8	Derivatives/Sharpness/NearPairs.lean:234, 308	lossFactorCount, partnerMinTerm	重み・次数・padicValNat を ℕ→ℝ に写して比べ、自然数の引き算と割り算で切り捨てる	確
+2-appendix-derivatives	D12c	T07	F8	Derivatives/Sharpness/	norm_coeff_formalParam_of_eq_primeNorm_pow	docstring は付値、主張はノルムで書かれ向きが違う	確
+2-appendix-derivatives	D13	T07	F5,F4	Derivatives/Sharpness/Cases.lean:304; Derivatives/Sharpness/BoundAttained.lean:337, 386	IsNearWeights, norm_map_mul_intVacuum_le	④ の主定理の仮定は IsNearWeights と同じ内容のじか書きで、補助の定理は上半分だけ	混
+2-appendix-derivatives	D14	T07	F2	Derivatives/Sharpness/BoundAttained.lean:173, 228, 292	exists_integral_isThetaFunction_twelveTaylor_eq, exists_norm_le_norm_indicatorDatum	F とその三つの性質が名無しの束で受け渡され、IsResolutionProduct の情報が潰れる	確
+2-appendix-derivatives	D15a	T07	F5	Derivatives/Sharpness/NearPairs.lean:136-156	IsNearPair.inert_and_odd, inert, odd, pow_mul_mem	連言の補題とその射影、フィールドの書き直しが並ぶ	確
+2-appendix-derivatives	D15b	T07	F5	Derivatives/Sharpness/LeastValuation.lean:275; Derivatives/Sharpness/Couplings.lean:258	isLowestTerm_thetaProd, isLowestTerm_zero_one	前者は後者と constantCoeff_thetaProd から出る形	確
+2-appendix-derivatives	D15c	T07	F5	Derivatives/Sharpness/Cases.lean:201, 217	norm_taylorScale_eq_one_of_not_dvd, norm_taylorScale	一行の系が別の補題として並ぶ	確
+2-appendix-derivatives	D15d	T07	F5	Derivatives/Sharpness/NearPairs.lean:245, 302	padicValNat_factorial_lossFactorCount_le, lossFactorCount_div_sub_one_le	ほぼ同じ損の補題の組	確
+2-appendix-derivatives	D15e	T07	F5	Derivatives/Sharpness/Cases.lean:598	leastValLE_six_of_isNearPair, leastValLE_six_of_isCouplingFamily	Couplings の結論を Data の言葉で言い直した定理	確
+2-appendix-derivatives	D15f	T07	F5	Derivatives/Sharpness/Cases.lean:465, 507	powerDegree_add_partnerDegree_le_of_isNearPair, powerDegree_add_partnerDegree_le_of_k_lt	二つの場合の「結合の次数の和は l 以下」が別々の補題	確
+2-appendix-derivatives	D15g	T18	F9	Derivatives/Sharpness/LeastValuation.lean:118, 122	copySubst_apply, copySubst, IsLowestTerm, padicInt_sum_four_squares	定義の展開の補題と、New 直下にある Lib 向きの一般の補題	確
+2-appendix-derivatives	D16	T07	F9,F5	UpperBound/Size/ShortColumns.lean:76, 82; Derivatives/Divisibility/Count.lean:426	localPrimeSumTotal, predictedDivisibility, mul_sum_weight_sub_localPrimeSumTotal, mul_tsum_deductionAt	④ の目標 S_p は UpperBound で定義され、③ の予測と結ぶ主張が Derivatives に無い	混
+2-appendix-derivatives	D17	T07	F2,F7	Derivatives/Sharpness/BoundAttained.lean:154, 389	indicatorDatum, Modulus	法 𝔪 が「イデアルが (π_M) のもの全部」について条件つきで量化される	混
+2-appendix-derivatives	D18a	T07	F9	Derivatives/Sharpness/LeastValuation.lean:470-482	exists_scaledThetaProd_mul_eq_one	存在しない名前を指す docstring 3 か所と自分を指す 1 か所	確
+2-appendix-derivatives	D18b	T07	F9	Derivatives/Sharpness/LeastValuation.lean:43-48		冒頭の説明のすぐ後に同じ題の節の説明がもう一つある	確
+2-appendix-derivatives	D18c	T07	F9	Derivatives/Sharpness/Couplings.lean:175-178	iteratedDeriv_spec	docstring は集合 T、主張はリスト L	確
+2-appendix-derivatives	D18d	T07	F9	Derivatives/Sharpness/NearPairs.lean:367-369	partnerMinTerm_add_le	docstring と主張で同じ値を別の形（2b/p^n/2/2^e）で書く	確
+2-appendix-derivatives	D18e	T07	F9	Derivatives/Sharpness/NearPairs.lean:453	error_le_padicValNat_lossProduct	左辺は l に依らず、docstring の比較が主張に出ない	確
+2-appendix-derivatives	D18f	T07	F9	Derivatives/Sharpness/Cases.lean:441-442; Derivatives/Sharpness/BoundAttained.lean:330	CriticalPair	docstring で m を rank と呼ぶ（ほかでは持ち上げの回数）	確
+2-appendix-derivatives	D18g	T07	F9	Derivatives/Sharpness/Cases.lean:622-623	leastValLE_twelve_localPrimeSumTotal_of_le	docstring の末尾が「Rewritten using …」という証明の経過	確
+2-appendix-derivatives	D18h	T01	F9	Derivatives/Sharpness/NearPairs.lean:18	l₀	l₀ と s・m の関係が一行で書かれ、ほかの説明と突き合わせる価値がある	確
+2-appendix-derivatives	D18i	T07	F9	Derivatives/Sharpness/OneCurve.lean:197; Derivatives/Sharpness/NearPairs.lean:141		docstring のない補題が並ぶ	確
+2-appendix-derivatives	D19a	T18	F9	Derivatives/Sharpness/NearPairs.lean		NearPairs は曲線も級数も出ない素点の組合せと Legendre の勘定	確
+2-appendix-derivatives	D19b	T18	F9	Derivatives/Sharpness/Cases.lean:44-283	resolutionForms, resolutionVectors, taylorScale	Cases の前半は枠と尺度の話で、場合分けは後半だけ	確
+2-appendix-derivatives	D19c	T18	F9	Derivatives/Sharpness/LeastValuation.lean:58-248	IsLowestTerm, copySubst	LeastValuation の前半は一般の級数の補題	確
+2-appendix-derivatives	D19d	T18	F9	Derivatives/Vacuum/Scale.lean; Derivatives/Sharpness/Cases.lean		Vacuum/Scale の冒頭が挙げる補題が Cases にある	確
+2-appendix-derivatives	B1	T06	F2,F7	Derivatives/Vacuum/IntegralVacuum.lean:618, 587	exists_isJetConjugate_translates, IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq	① の入口が B・F・F'・t を名無しの ∃∀∃ で出し、手前の補題の式と性質が消える	混
+2-appendix-derivatives	B2a	T06	F4,F5	Derivatives/Vacuum/IntegralVacuum.lean:139, 169	IsThetaProduct, exists_isThetaProduct, IsResolutionProduct	IsThetaProduct の 5 フィールドは IsResolutionProduct の帰結と存在定理の結論を束ねたもの	確
+2-appendix-derivatives	B2b	T06	F4	Derivatives/Vacuum/StandardDataProducts.lean:325	IsVacuumExpansion, exists_isVacuumExpansion	IsVacuumExpansion は枠・F・展開の条件を 6 フィールドに束ね、一か所でだけ使う	混
+2-appendix-derivatives	B3a	T06	F2	Derivatives/Vacuum/StandardDataProducts.lean:403	exists_isVacuumExpansion, squareFrameBase, squareFrameVector	式で定義済みの枠 b・w まで 9 個の ∃ で隠している	確
+2-appendix-derivatives	B3b	T06	F2	Derivatives/Vacuum/StandardDataProducts.lean:524	exists_jetSeries_map_eq_thetaProd_pow_mul, resolutionVectors	③ へ渡す結論で u = resolutionVectors、m = k*k が ∃ で隠れる	混
+2-appendix-derivatives	B3c	T06	F2	Derivatives/Vacuum/IntegralVacuum.lean:89	exists_smul_vac_eq_sum	添字の型 Γ まで ∃ で出し個数だけを等式で言う	確
+2-appendix-derivatives	B4	T06	F3,F7	Derivatives/Vacuum/StandardDataProducts.lean:240	squareFrameVector_spec	squareFrameVector_spec は Bool で枠を選び、長さの平方と * 1 が残る	混
+2-appendix-derivatives	B5a	T06	F7,F5	Derivatives/Vacuum/ShortVectors.lean:100, 531, 569, 854	pairedFrameLength_spec, pairedOrbitVector_spec, pairedOrbitLength_spec, shortPairedOrbit_spec	組にした軌道の枠の _spec が四段重なり、同じ主張が三度出る	確
+2-appendix-derivatives	B5b	T06	F9	Derivatives/Vacuum/ShortVectors.lean:854, 897	shortPairedOrbit_spec, levelFrame_spec	最上段の連言 5 個のうち 2 個は唯一の使用者で使われない	確
+2-appendix-derivatives	B5c	T06	F6	Derivatives/Vacuum/ShortVectors.lean:854	unitLinearVector_spec, shortPairedOrbit_spec	同じ選言の向きが二通り（y = 1 ∨ … と 1 = y ∨ …）	確
+2-appendix-derivatives	B6	T06	F3,F5	Derivatives/Vacuum/ShortVectors.lean:615, 887	unitLinearVector, levelUnitIndex, HasUnitLinearForm	p での単位ベクトルを選ぶ条件がノルムの不等式の if で二度書かれている	混
+2-appendix-derivatives	B7	T06	F1,F8	Derivatives/Vacuum/ShortVectors.lean:883, 897	levelFrameCopies, levelFrame_spec	枠の重複度の下限 6fb（= 3·f·2b）がじか書きで、天井と実数の行き来がある	確
+2-appendix-derivatives	B8	T06	F7	Derivatives/Vacuum/ShortVectors.lean:650-667	frameRemainder, cyclotomicBlockCount, orbitBlockCount, frameCopies	二元一次不定方程式の解を「最大の a を探す」で定義している	確
+2-appendix-derivatives	B9	T06	F1,F2,F8	Derivatives/Vacuum/IntegralVacuum.lean:231, 236, 240	torsionValueBound, vacuumBoundConst, vacuumBoundConst_spec, sq_q₁_pow_card_infinitePlace_le	vacuumBoundConst = ⌈sup⌉₊ + 2 と上界 exp(C q₁²) の出どころが主張から読めない	確
+2-appendix-derivatives	B10	T06	F1	Derivatives/Vacuum/Divisibility.lean:61, 104; Derivatives/Vacuum/JetIntegrality.lean:165	norm_jet_jetSeries_le_pow, pderiv_mem_jetRing	整性の上界の P.d が「微分の分母」だと主張から読めず、d が二役	混
+2-appendix-derivatives	B11	T11	F4,F8,F1	Derivatives/Field/ChosenPlaces.lean:287	CriticalPair	CriticalPair の 9 フィールドで、選ぶもの 4 のうち 2 は指標から決まる	混
+2-appendix-derivatives	B12	T06	F1,F7	Derivatives/Field/ChosenPlaces.lean:366, 375, 419	differentCyclotomicFactor, differentCyclotomicFactor_spec, hasLogBound_deltaE, rootDisc_mem_Icc	差積の大きさ x^10・x^12 の出どころが読めず、_spec は三つの主張の束	混
+2-appendix-derivatives	B13	T06	F6	Derivatives/Field/PrimeDecomposition.lean:377; Derivatives/Field/ChosenPlaces.lean:369	deltaE	deltaE が ϖ とも δ とも呼ばれ、δ・ϖ はほかの意味でも使われる	確
+2-appendix-derivatives	B14	T06	F6	Derivatives/Vacuum/Scale.lean:110; Derivatives/Vacuum/ShortVectors.lean:29	levelPrime, levelFrame	「level」「exponent」「index」が s・δ・e・M に使われる	確
+2-appendix-derivatives	B15	T06	F5,F6	Derivatives/Vacuum/TightFrames.lean:416; Derivatives/Vacuum/StandardDataProducts.lean:99	isTightFrame_zeta_pow, isResolution_resolutionVectors_zeta_pow, IsTightFrame.repeat_vectors	重複度が関数 m と添字のくり返しの二通りで表される	確
+2-appendix-derivatives	B16a	T06	F5	Derivatives/Vacuum/TightFrames.lean:342; Derivatives/Vacuum/Scale.lean:117	norm_periodFactor_mul_conj_le_one, norm_periodFactor_mul_daggerForms_le_one	periodFactor の整性の補題が二つで、後者は弱めた成分ごとの版	混
+2-appendix-derivatives	B16b	T06	F5	Derivatives/Vacuum/TightFrames.lean:334, 275	norm_iota_periodFactor, norm_iota_vacuumRoot	右辺が同じで前者は後者の一行の系	混
+2-appendix-derivatives	B16c	T06	F5	Derivatives/Vacuum/IntegralVacuum.lean:89, 206	exists_smul_vac_eq_sum, IsThetaProduct.exists_smul_vacElem_eq_sum	後者は前者の δ = q₁、N = q₁² の場合	混
+2-appendix-derivatives	B16d	T06	F5	Derivatives/Field/PrimeDecomposition.lean:664, 681, 688, 783	smul_eq_iff_exists_frobElem_pow	Frobenius 元の冪の補題とその特別な場合が並ぶ	混
+2-appendix-derivatives	B16e	T06	F5,F2	Derivatives/Field/WeilData.lean:504, 512	exists_chiFin_alpha_pow_mem, exists_vacuumRoot_pow_mem	n = f·k と読める二補題で、指数は名無し	混
+2-appendix-derivatives	B17	T06	F9	Derivatives/Vacuum/TightFrames.lean:792, 860; Derivatives/Vacuum/IntegralVacuum.lean:170	exists_isResolutionProduct_of_isTightFrame	「面積が |Ω|²√d/2」という仮定が名前なしで 5 回	混
+2-appendix-derivatives	B18	T06	F8	Derivatives/Vacuum/TightFrames.lean:92, 119, 126	cmPeriod, areaScale, periodFactor, jetScale	周期・尺度・レベルが ℂˣ／ℂ／ℝ、ℕ+／𝓞 K＋ℕ／E を行き来する	確
+2-appendix-derivatives	B19a	T06	F7,F1	Derivatives/Field/PrimeDecomposition.lean:308, 316	zetaFactorPhase, zetaFactorPhase_spec	zetaFactorPhase は最小の e を探して ζ^(q₁/4)（= i）で位相を作り、数学が定義から読めない	混
+2-appendix-derivatives	B19b	T06	F7,F1	Derivatives/Field/WeilData.lean:372, 383, 393	zetaCorrectionBase, zetaCorrectionUnit, zetaCorrectionUnit_spec	zetaCorrection* は i(ζ−1) の冪で、ノルム 1 の書き方も二通り	混
+2-appendix-derivatives	B20	T06	F7	Derivatives/Vacuum/JetIntegrality.lean:297	omega_finHeisenbergOp_intVacuum	主張の中に代表元の選択 y.out と ∑ᶠ がある	確
+2-appendix-derivatives	B21	T05	F3,F2	Derivatives/Vacuum/Divisibility.lean:174, 219	exists_hasNormalForm_jetSeries	非分裂が chiK ≠ 1 で、ϖ と l が名無しの ∃	確
+2-appendix-derivatives	B22	T05	F1,F8	Derivatives/Vacuum/Divisibility.lean:219-228, 258-265	norm_jet_minorProd_jetSeries_le, norm_schurJet_jetSeries_le_of_charges	③ の主定理の損失の式が二つの定理にじか書きで、同じ説明が二か所にある	確
+2-appendix-derivatives	B23a	T06	F9	Derivatives/Field/WeilData.lean:80, 97, 130	star_mem_iff_notMem, intValuation_eq_of_mul_star, piM_mul_star_eq_levelPrime_mul_coprime	「a ā = p c、c は p と素」という仮定の組が名前なしで 3 補題に	確
+2-appendix-derivatives	B23b	T06	F2	Derivatives/Field/WeilData.lean:130	nonempty_infinitePlace_equiv_finPlace	無限素点と有限素点の全単射を名無しの Nonempty で出す	確
+2-appendix-derivatives	B23c	T01	F6	Derivatives/Field/ChosenPlaces.lean:68	piM, piMBar	piMBar が元で piM がその共役と、名前が逆向き	確
+2-appendix-derivatives	B24a	T06	F9	Derivatives/Vacuum/ShortVectors.lean:470, 825	dualResolutionFactor, le_b_of_eq_dualResolutionFactor	docstring がもう無い exists_isTightFrame_coprime を指す	確
+2-appendix-derivatives	B24b	T06	F9	Derivatives/Vacuum/Scale.lean:14-16	norm_conj_piMBar_mul_jetScale_sq, norm_taylorScale_eq_one_of_not_dvd	Scale の冒頭が挙げる補題が Cases にあり Scale にない	確
+2-appendix-derivatives	B24c	T06	F9	Derivatives/Vacuum/ShortVectors.lean:459, 490-521	generatorPowerTrace_spec, orbitFrameIndex, lastPairedOrbitIndex	docstring が「Rewritten from …」だけで主張や定義の説明がない	確
+2-appendix-derivatives	B24d	T06	F9	Derivatives/Field/ChosenPlaces.lean:375; Derivatives/Vacuum/ShortVectors.lean:569	differentCyclotomicFactor_spec, pairedOrbitLength_spec, levelFrame_spec	docstring は存在の形で、主張は定義済みの対象についての式	確
+2-appendix-derivatives	B24e	T06	F9	Derivatives/Vacuum/TightFrames.lean:820	normalizedShift_prod_comp_of_mem_lattice, normalizedShift	主張にある第二引数 conj (quadGen d) • 1 が docstring に出てこない	確
+2-appendix-derivatives	B24f	T06	F9	Derivatives/Vacuum/ShortVectors.lean:852	shortPairedOrbit_spec	docstring は「some y among …」、主張は二つの決まった元のどちらか	確
+2-appendix-derivatives	B24g	T06	F9	Derivatives/Vacuum/IntegralVacuum.lean:243	vacuumBoundConst_spec	主張の途中に (b) の注釈があり (a) がない	確
+2-appendix-derivatives	B25a	T18	F9	Derivatives/Vacuum/JetIntegrality.lean:5; UpperBound/Kernels/JetConjugatesAndBounds.lean:885	Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination, norm_finMultiplier_eq_one	① の主定理は UpperBound にあり、逆に Vacuum が UpperBound/Seesaw を import する	混
+2-appendix-derivatives	B25b	T18	F6	Derivatives/Vacuum/Scale.lean:3; Derivatives/Vacuum/Divisibility.lean:3		Vacuum が FormalGroup と Divisibility に依存し、Vacuum/Divisibility の名前がフォルダと同じ語	確
+2-appendix-derivatives	B25c	T18	F6	Derivatives/Vacuum/ShortVectors.lean	IsTightFrame	ShortVectors の見出しは Tight frames で、TightFrames の中心は尺度と IsResolutionProduct	確
+2-appendix-derivatives	B26	T06	F1	Derivatives/Vacuum/ShortVectors.lean:706-826	le_b_of_eq_dualResolutionFactor, ceilLogQ₁	h ≤ b への道の粗い上界の数（2^q₀、3s+10、1/100 など）が主張に一つずつ出る	混
+2-appendix-derivatives	B27a	T06	F1	Derivatives/Field/PrimeDecomposition.lean:143-154	towerRoot5040, HasPrimitiveRoot5040	5040 が型クラスと定義の名前に入り、何のためか読めない	不明
+2-appendix-derivatives	B27b	T06	F1	Derivatives/Field/PrimeDecomposition.lean:844	natCast_eq_neg_one_of_star_eq	結論の法 2^(s+1) の理由が主張から読めない	不明
+2-appendix-derivatives	B27c	T11	F7	Derivatives/Field/ChosenPlaces.lean:245	exists_char_hasWeight	一般の (a, n) で述べるが使うのは (1,0) と (0,1) だけ	不明
+2-appendix-derivatives	B27d	T01	F7	Derivatives/Field/ChosenPlaces.lean:113	chosenLevelPrimeIndex	「p₀ を含めば 0、さもなければ 1」は _spec と isChosen_iff のためだけの定義	不明
+2-appendix-derivatives	B27e	T06	F3	Derivatives/Vacuum/TightFrames.lean:752, 858	monomialDeg	単項式の指数が名無しの三つ組 ℕ × ℕ × ℕ	不明
+2-appendix-derivatives	B27f	T06	F3,F7	Derivatives/Vacuum/IntegralVacuum.lean:404	normPreservingAut	「σ か σ∘共役が K を固定する」の場合分けを dite で定義にしている	不明
+2-appendix-derivatives	B27g	T06	F7,F8	Derivatives/Vacuum/ShortVectors.lean:140, 163, 232, 93	QuadField.rationalPart, realIntegerCoord, orbitSquaredLength, pairedFrameLength	切り捨ての定義と「切り捨てても等しい」を仮定つきで言い直す _spec	不明
+2-appendix-derivatives	B27h	T06	F9	Derivatives/Field/PrimeDecomposition.lean:476	frobElem	定義に @[simp] が付き、補題では展開された形が出る	不明
