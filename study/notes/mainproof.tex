@@ -4342,6 +4342,12 @@ $k \ge 2$ を整数、$n = 2k$ とする。持ち上げのデータ（\lean{LVal
 \item \textbf{一般の層の定理である。}主張は、データ $D$ を使わない、一般の CM 体の上のデータについてのもので、組からでなく直接作ったデータ（ガロア共役なデータ）にも使う（\ref{sec:pairliftwhere}）。行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。
 \item \textbf{$\log j!$ は、フック数から来る。}フック数は、最高ウェイトの多項式の、フォック模型での自分自身との対である（\lean{hookNumber_eq_prod_factorial}）。
 \item \textbf{証明の形}（Lean の証明の骨組みによる）：組の持ち上げは、定数関数 $1$ のテータ持ち上げ $\Theta(1)$ の $\prod_{w \in S_0}(q_w - 1)$ 倍である（\lean{trivialLift_eq_smul_thetaLift}）。$\Theta(1)$ のノルムは、二重化による内積公式で、局所の量の積になる（\lean{inner_thetaLift_constForm_self}）。階数 $1$ では、局所の和が、$L$ 値をオイラー積で割ったものになる（下の注）。
+\item \textbf{Lean での置き場所。}一般の内積公式は Lib にある：二重化による Rallis の内積公式（\src{Lib/SiegelWeil/RallisInner/Doubling.lean}）と、それを「あるレベルで鋭い」有限のデータについて、局所の量の和の形にしたもの（\src{Lib/SiegelWeil/RallisInner/SharpData.lean} の \lean{petersson_lift_eq_integral}）、階数 $1$ の場合の局所の和（同じファイルの \lean{vacuumSum_eq_L_div_eulerProd}）。それを、組の持ち上げのデータに当てて、六つの因子の形に書いたこの定理は、\textsf{New}（\src{New/OneLift/HeckeValues/CharacterLiftNorm.lean}）にある。
+\item \textbf{文献}（Lean のファイルの冒頭の注釈による。形式化が、文献の主張と正確に一致するかは、確かめていない）。
+  \begin{itemize}[nosep]
+  \item 二重化による内積公式：S.~Rallis, \emph{L-functions and the oscillator representation}, LNM 1245 (1987)。J.-S.~Li, Crelle 428 (1992)。ユニタリ群での展開は、Y.~Liu (2011) Prop.~2.3、Eischen--Harris--Li--Skinner 4.1.4 に書いてある、と注釈にある。Lean では、ヴェイユの範囲だけを扱い、尖点形式ではなく、急減少な形式について述べてある。
+  \item CM 体の臨界的なヘッケ $L$ 値が、$U(1)$ からのテータ持ち上げのノルムの二乗であること：G.~Shimura, \emph{On some arithmetic properties of modular forms of one and several variables}, Ann.\ of Math.\ 102 (1975)。方法は、T.~Yang, \emph{Theta liftings and Hecke L-functions}, J.\ reine angew.\ Math.\ 485 (1997)、Harris--Li--Skinner, \emph{The Rallis inner product formula and p-adic L-functions} (2005)、Finis, Ann.\ of Math.\ 163 (2006)。
+  \end{itemize}
 \end{itemize}
 
 \begin{lemma}[オイラー積は、$s \ge 2$ で、$1$ から遠くない]\label{lem:eulerbound}
@@ -4352,7 +4358,7 @@ $K$ を数体、$a = (a_v)_v$ を、$K$ の有限素点ごとの複素数で、�
 \]
 を満たす。
 \end{lemma}
-$K = E$（$[E : \mathbb{Q}] = 2f$）、$\sigma = 2$ とすると、右辺は $4f$ である。係数によらない評価で、指標が何であっても同じである。関数等式や解析接続は使わない（オイラー積が絶対収束する範囲の話である）。
+$K = E$（$[E : \mathbb{Q}] = 2f$）、$\sigma = 2$ とすると、右辺は $4f$ である。Lib の補題で（\src{Lib/ClassField/HeckeL/EulerProduct.lean}）、既知の、初等的な評価である（Lean の注釈は「Known」と書く）。係数によらない評価で、指標が何であっても同じである。関数等式や解析接続は使わない（オイラー積が絶対収束する範囲の話である）。
 
 \begin{corollary}[部品 3：ひねらない組の持ち上げのノルムの、対数の大きさ]\label{thm:e2part3}
 \leanhead{\lean{Data.trivialLiftLogConstant_spec}、\lean{Data.trivialLiftLogConstant}、\lean{Data.trivialLiftVolumeFactor}、\lean{trivialLiftLogError}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:315、New/OneLift/HeckeValues/AlgebraicPartSize.lean:310、New/OneLift/HeckeValues/AlgebraicPartSize.lean:299、New/OneLift/HeckeValues/AlgebraicPartSize.lean:293}
