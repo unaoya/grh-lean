@@ -76,6 +76,71 @@
 <li><p>Lean では、次元は、基底の添字の集合の元の数として書いてあり、<span class="math inline">\(\dim W = \dim V + \dim V&#39;\)</span> は、<span class="math inline">\(W\)</span> の添字を「<span class="math inline">\(V&#39;\)</span> の分」と「<span class="math inline">\(V\)</span> の分」に分ける対応として与えてある（定義 <a class="ref" href="#def:ex-matched">5.4</a> の「最初の <span class="math inline">\(b\)</span> 列、最後の <span class="math inline">\(a\)</span> 行」に使う）。</p></li>
 <li><p><strong>文献</strong>（ファイルの注釈による）：指標が自明な場合は、ジーゲル–ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan–Qiu–Takeda（2014。正則化したジーゲル–ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは <span class="math inline">\(|c|^2\)</span> だけで、計算していない因子を除いてである」と書く。</p></li>
 </ul>
+<p><strong>証明の方針</strong>（定理 <a class="ref" href="#thm:exchange">5.6</a> について。段ごとの主張は <a class="ref" href="sec-ex-proof.html#sec:ex-proof">5.5</a>）。証明は、空間を分解していくのではない。逆に、いったん大きい空間に移って、等式を一回計算し、そこから、元の大きさまで戻ってくる。</p>
+<ol class="ol-plain">
+<li><p><strong>空間を大きくする。</strong>共通の空間 <span class="math inline">\(W\)</span> に双曲平面を足して、大きい側の空間が「小さい側 <span class="math inline">\(\oplus\)</span> 余り」の形（<span class="math inline">\(V&#39; \oplus W_1\)</span>）になる所まで行く（塔の頂上）。</p></li>
+<li><p><strong>そこで、一番簡単な関数について、等式を一回計算する。</strong>頂上では、小さい側の空間 <span class="math inline">\(V&#39;\)</span> が、大きい側の空間の直和因子になっている。だから、大きい側の群 <span class="math inline">\(U(V&#39; \oplus W_1)\)</span> の上の積分を、部分群 <span class="math inline">\(U(V&#39;) \times U(W_1)\)</span> を通して段に分けて解ける。内側の <span class="math inline">\(U(W_1)\)</span> の上の積分が一つの数 <span class="math inline">\(I_0\)</span> になって外に出て、残りが、小さい側の積分と同じ形になる。係数 <span class="math inline">\(c\)</span> は、ここで生まれる（定理 <a class="ref" href="sec-ex-proof.html#thm:ex-s1c">5.12</a>）。元の空間 <span class="math inline">\((W, V, V&#39;)\)</span> では、<span class="math inline">\(V\)</span> はこういう直和の形をしていないので、この計算はできない。空間の直和の分解を使うのは、ここだけである。</p></li>
+<li><p><strong>空間を元の大きさまで戻し、関数を一般のものに広げる。</strong>平面を一枚ずつ除く（定数項を取る）。そのたびに、係数に <span class="math inline">\(L\)</span> 値が一個ずつ入る。関数は、標準の組の一つから、標準の組の全部へ、さらに、対応する組の全部へ広げる。</p></li>
+</ol>
+<p>等式が生まれるのは 2 の一回だけで、ほかの段は、それを運ぶか、広げるかである。段ごとに、何を固定して、何を変えるか（太字が、その段で変えるもの）：</p>
+<div class="center">
+<div class="tablewrap"><table style="width:86%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 18%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">空間</th>
+<th style="text-align: left;">有限素点の関数</th>
+<th style="text-align: left;">比べるもの</th>
+<th style="text-align: left;">係数 <span class="math inline">\(c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">出発点（定理 <a class="ref" href="sec-ex-proof.html#thm:ex-s1c">5.12</a>）</td>
+<td style="text-align: left;">頂上 <span class="math inline">\(X\)</span>、<span class="math inline">\(V&#39; \oplus W_1\)</span>、<span class="math inline">\(V&#39;\)</span> に固定</td>
+<td style="text-align: left;">標準の組の一つ（枠 <span class="math inline">\(z_0\)</span>）</td>
+<td style="text-align: left;">フーリエ係数</td>
+<td style="text-align: left;">ここで生まれる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">関数へ、標準の組の全部へ（段 1）</td>
+<td style="text-align: left;">同じ</td>
+<td style="text-align: left;"><strong>一つの <span class="math inline">\(z_0\)</span> から、すべての整な <span class="math inline">\(z\)</span> へ</strong></td>
+<td style="text-align: left;"><strong>フーリエ係数から、関数へ</strong></td>
+<td style="text-align: left;">同じ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">平面を除く（段 2）</td>
+<td style="text-align: left;"><strong>平面を一枚ずつ減らす</strong>（小さい側 <span class="math inline">\(V&#39;\)</span> は固定）</td>
+<td style="text-align: left;">標準の組のまま</td>
+<td style="text-align: left;">関数（定数項を取る）</td>
+<td style="text-align: left;"><strong>一枚ごとに <span class="math inline">\(\kappa_0/\gamma\)</span> 倍</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">対応する組の全部へ（段 3）</td>
+<td style="text-align: left;">同じ</td>
+<td style="text-align: left;"><strong>標準の組から、対応するすべての組へ</strong></td>
+<td style="text-align: left;">関数</td>
+<td style="text-align: left;">同じ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">まとめ（段 5）</td>
+<td style="text-align: left;">同じ</td>
+<td style="text-align: left;">同じ</td>
+<td style="text-align: left;">関数</td>
+<td style="text-align: left;">大きさを <span class="math inline">\(K\,L_*(e)\)</span> と確定。<strong>核の指標を、一般の <span class="math inline">\(\alpha\)</span>、<span class="math inline">\(\alpha&#39;\)</span> へ</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>無限素点のベクトルは、空間と一緒に動く：頂上で作り、平面を除くたびに、大きい側は錐の積分、小さい側は <span class="math inline">\(0\)</span> での切り口に取り替える（<a class="ref" href="sec-ex-inputs.html#sec:ex-inputs">5.4</a>）。段 4（頂上の周期の大きさ）は、この流れとは別の枝で、出発点の <span class="math inline">\(c\)</span> に入っている数 <span class="math inline">\(I_0\)</span> の大きさを調べる。等式そのものは動かさない。「頂上で、大きい側が直和だから計算できる」という説明は、<span class="math inline">\(c\)</span> を置く補題の証明の中の注釈と、周期の恒等式の定義の注釈による。内側の積分の計算は読んでいない。</p>
 <p><strong>二つの出口の形。</strong>どちらも、主定理に、次の二つの操作をしたものである。</p>
 <ol class="ol-plain">
 <li><p><span class="math inline">\(x\)</span> を、使う側の多項式のベクトル <span class="math inline">\(P\)</span> に取り替える。同じ重さなので、定数倍の違いしか出ない：<span class="math inline">\(\mathcal{L}_x = \kappa\cdot\mathcal{L}_P\)</span>。この <span class="math inline">\(\kappa\)</span> は、<span class="math inline">\(0\)</span> かもしれない。</p></li>
