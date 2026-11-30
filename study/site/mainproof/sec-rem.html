@@ -36,7 +36,7 @@
 <p>定義を並べるだけで、次の恒等式が出る。 <span class="math display">\[\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\,\#\Phi_a\,s_{\mathrm{main}} + mk\sum_\tau s_\infty(w(\tau))\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L156"><code>mainAmount_sub_add_two_mul_sum_gain</code></a>、178 行）。</p>
 <ul>
 <li><p>右辺が、(1) の大きさの評価の実体。</p></li>
-<li><p>目標の保型形式は、合成持ち上げを定数 <span class="math inline">\(c_B\)</span> で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は <span class="math inline">\(2\sum_l g_l\log l\)</span> だけ減る。</p></li>
+<li><p>目標の保型形式は、合成持ち上げを定数 <span class="math inline">\(c_B\)</span> で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は <span class="math inline">\(2\sum_p g_p\log p\)</span> だけ減る。</p></li>
 <li><p>恒等式の左辺から <span class="math inline">\(2\sum\mathrm{gain}_p\log p\)</span> が消えて、<span class="math inline">\(\mathrm{main} - m\cdot\mathrm{rem}\)</span> が残る。これが定理 A(a) の指数 <span class="math inline">\(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4\)</span> である。</p></li>
 </ul>
 <p>つまり rem は、<strong>整除性の側で長い行の実際の整除性 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の分だけ割り、大きさの側では期待値 <span class="math inline">\(s_{\mathrm{main}}\)</span> の分しか払っていない</strong>、その差である。rem の数値は、大きさの評価と <span class="math inline">\(c_B\)</span> の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。</p>
