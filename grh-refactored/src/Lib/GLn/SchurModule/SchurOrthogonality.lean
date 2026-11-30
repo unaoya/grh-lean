@@ -141,7 +141,7 @@ end CompactRep
 /-!
 ## Matrix coefficients and Schur's orthogonality relations on U(n)^Φ
 
-* `New.exists_intertwining_mean`: averaging a matrix over a compact group gives an intertwiner.
+* `New.intertwiningMean_spec`: averaging a matrix over a compact group gives an intertwiner.
 -/
 
 section SchurOrthogonality
@@ -182,17 +182,23 @@ lemma ext_gramForm_left {ξ η : WeylIndex n κ → ℂ}
   by_contra h_ne
   exact (weylGramOver_posDef.dotProduct_mulVec_pos (sub_ne_zero.2 h_ne)).ne' h_self
 
+/-- Number indices by decreasing value of the injective vector `l`.
+Rewritten from `New.exists_equiv_decreasingPosition`. -/
+def decreasingPositionEquiv {l : n → ℤ} (hl : l.Injective) : n ≃ Fin (Fintype.card n) :=
+  (increasingIndexEquiv (neg_injective.comp hl)).symm
+
 omit [DecidableEq n] in
-/-- For injective l, the position in decreasing order is a bijection onto {0, …, |n| − 1}, and
-that for −l is the reversed one. -/
-lemma exists_equiv_decreasingPosition {l : n → ℤ} (hl : l.Injective) :
-    ∃ e : n ≃ Fin (Fintype.card n), ∀ a : n,
-      decreasingPosition l a = e a ∧ decreasingPosition (-l) a = (e a).rev := by
-  -- Enumerate `n` by `e` in the decreasing order of `l`; then `a` indices precede `e a` and
-  -- `card n - 1 - a` follow it.
-  obtain ⟨e, he⟩ : ∃ e : Fin (card n) ≃ n, ∀ a b, l (e b) < l (e a) ↔ a < b := by
-    simpa using exists_equiv_fin_lt_iff (neg_injective.comp hl)
-  refine ⟨e.symm, e.forall_congr_right.1 fun a ↦ ?_⟩
+/-- For an injective vector, the decreasing position of an index is its position under
+`decreasingPositionEquiv`. For the negated vector the position is reversed.
+Rewritten from `New.exists_equiv_decreasingPosition`. -/
+lemma decreasingPositionEquiv_spec {l : n → ℤ} (hl : l.Injective) (a : n) :
+    decreasingPosition l a = decreasingPositionEquiv hl a ∧
+      decreasingPosition (-l) a = (decreasingPositionEquiv hl a).rev := by
+  let e := increasingIndexEquiv (neg_injective.comp hl)
+  have he (a b : Fin (card n)) : l (e b) < l (e a) ↔ a < b := by
+    simpa [e] using increasingIndexEquiv_lt_iff (neg_injective.comp hl) a b
+  change decreasingPosition l a = e.symm a ∧ decreasingPosition (-l) a = (e.symm a).rev
+  obtain ⟨j, rfl⟩ := e.surjective a
   simp [decreasingPosition, card_filter, ← e.sum_comp, filter_gt_eq_Iio, he, filter_lt_eq_Ioi,
     Nat.sub_sub, add_comm 1]
 
@@ -270,9 +276,12 @@ lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[
     -- Both factors are, by definition, products of determinant powers and Schur matrices.
     simp [-Pi.inv_apply, weylRep]
     fun_prop
-  obtain ⟨B, h_comm : ∀ y : Φ → USign (1 : n → ℤˣ),
+  let B := intertwiningMean (G := Φ → USign (1 : n → ℤˣ)) volume
+    (conjWeylMatrix κ e) (conjWeylMatrix κ e)
+    ((gramForm a).smulRight c).toMatrix'
+  obtain ⟨h_comm : ∀ y : Φ → USign (1 : n → ℤˣ),
       B * conjWeylMatrix κ e y = conjWeylMatrix κ e y * B, h_mean⟩ :=
-    exists_intertwining_mean volume (conjWeylMatrix κ e) (conjWeylMatrix κ e)
+    intertwiningMean_spec volume (conjWeylMatrix κ e) (conjWeylMatrix κ e)
       ((gramForm a).smulRight c).toMatrix' h_cont
   -- For unitary `g`, each `(g τ).map conj` is unitary, and `conjWeylMatrix` there is a unit
   -- multiple of `schur κ g`; so `B` commutes with `schur κ g`.
@@ -285,7 +294,12 @@ lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[
     let u : Φ → USign (1 : n → ℤˣ) := fun τ ↦ U.of (by simp) ((g τ).map conj) (h_conj_unitary τ)
     show B * schur κ g = schur κ g * B
     simpa [u, smul_left_cancel_iff, weylRep, Function.comp_def] using h_comm u
-  obtain ⟨z, rfl⟩ : B ∈ Set.range (scalar _) := mem_range_scalar_of_commute_schur h_commute
+  obtain ⟨z, h_scalar⟩ : B ∈ Set.range (scalar _) := mem_range_scalar_of_commute_schur h_commute
+  change ∀ L : Matrix (WeylIndex n κ) (WeylIndex n κ) ℂ →ₗ[ℂ] ℂ,
+    (∫ x : Φ → USign (1 : n → ℤˣ),
+      L (conjWeylMatrix κ e x * ((gramForm a).smulRight c).toMatrix' * conjWeylMatrix κ e x⁻¹)) =
+      L B at h_mean
+  rw [← h_scalar] at h_mean
   -- The trace of the integrand is `gramForm a c` at every point, and the group has volume one.
   have hz : gramForm a c = z * card (WeylIndex n κ) := by
     simpa [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_toLin'_eq, ← smul_one_eq_diagonal]
@@ -304,7 +318,8 @@ v⁺ is a unit vector for `gramForm`, the form `(ξ, η) ↦ ξ* G η` with `G` 
 lemma gramForm_highestVector_self (hl : ∀ w : Φ, (l w).Injective) :
     gramForm (highestVector κ l) (highestVector κ l) = 1 := by
   -- The highest vector is the evaluation at a permutation array, and these have norm one.
-  choose p hp using fun w : Φ ↦ exists_equiv_decreasingPosition (hl w)
+  let p (w : Φ) := decreasingPositionEquiv (hl w)
+  have hp (w : Φ) := decreasingPositionEquiv_spec (hl w)
   simp [← coe_weylNormSq, highestVector, hp, weylNormSq_weylEval_permArray, gramForm_apply]
 
 end New

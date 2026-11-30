@@ -1,16 +1,16 @@
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（OneLift.LiftVolumeHeight:746）。根の閉包（New の中の辺）：New の宣言 5562。直接使う New の宣言 101、Lib・Mathlib の宣言 13。
+根 `heightLe_liftDeterminant_ratio`（OneLift.LiftVolumeHeight:771）。根の閉包（New の中の辺）：New の宣言 5593。直接使う New の宣言 101、Lib・Mathlib の宣言 13。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `isComparisonOperator_comparisonOp` | OneLift.LiftVolumeHeight:556 | thm | 4873 | 3600 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
-| `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 1707 | 557 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `IsComparisonOperator.norm_map_det_liftCompression_le` | OneLift.LiftVolumeHeight:713 | thm | 611 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
-| `IsComparisonOperator.norm_padic_det_liftCompression_le` | OneLift.LiftVolumeHeight:668 | thm | 551 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_l` for a prime `l` that does not divide `ϑ.normQ`. |
+| `isComparisonOperator_comparisonOp` | OneLift.LiftVolumeHeight:581 | thm | 4900 | 3628 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
+| `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 1710 | 561 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
+| `IsComparisonOperator.norm_map_det_liftCompression_le` | OneLift.LiftVolumeHeight:738 | thm | 611 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
+| `IsComparisonOperator.norm_padic_det_liftCompression_le` | OneLift.LiftVolumeHeight:693 | thm | 551 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_l` for a prime `l` that does not divide `ϑ.normQ`. |
 | `IsRegularFamily.denominatorBound_spec` | Determinant.Twist.FitTwists:244 | thm | 546 | 1 |  |  |  |  |  |
 | `IsRegularFamily.toHasSmallRatios` | Determinant.Twist.FitTwists:241 | thm | 546 | 1 |  |  |  |  |  |
-| `IsComparisonOperator.comparisonDet_spec` | OneLift.LiftVolumeHeight:638 | thm | 545 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
+| `IsComparisonOperator.comparisonDet_spec` | OneLift.LiftVolumeHeight:663 | thm | 545 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
 | `IsRegularFamily` | Determinant.Twist.FitTwists:238 | inductive・主張 | 545 | 1 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
 | `IsDenominatorBound` | Determinant.Twist.FitTwists:199 | inductive | 527 | 1 |  |  |  |  | The reals `γ ℓ`, one for each prime `ℓ`, bound the logarithms of the denominators (`HasDenominatorsLe`) for the `j`-th powers of the twists `θ ι`, and their sum stays within the budget `denominatorBudget`. |
 | `HasDenominatorsLe.clearsProjection` | Determinant.Twist.FitTwists:188 | thm | 516 | 1 |  |  |  |  |  |
@@ -27,8 +27,8 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 `isComparisonOperator_comparisonOp` | — | 1080 | 561 | 540 | 489 | 489 | 540 | 489 | 486 | 483 | 483 | 507 | 502 | 502 |
-| 2 `heightLe_inv_heckeValueProd_div` | 1080 | — | 534 | 537 | 546 | 546 | 533 | 545 | 527 | 515 | 515 | 400 | 500 | 500 |
+| 1 `isComparisonOperator_comparisonOp` | — | 1079 | 561 | 540 | 489 | 489 | 540 | 489 | 486 | 483 | 483 | 507 | 502 | 502 |
+| 2 `heightLe_inv_heckeValueProd_div` | 1079 | — | 534 | 537 | 546 | 546 | 533 | 545 | 527 | 515 | 515 | 400 | 500 | 500 |
 | 3 `norm_map_det_liftCompression_le` | 561 | 534 | — | 544 | 483 | 483 | 541 | 483 | 482 | 481 | 481 | 325 | 502 | 502 |
 | 4 `norm_padic_det_liftCompression_le` | 540 | 537 | 544 | — | 486 | 486 | 541 | 486 | 486 | 482 | 482 | 324 | 502 | 502 |
 | 5 `denominatorBound_spec` | 489 | 546 | 483 | 486 | — | 545 | 482 | 545 | 527 | 515 | 515 | 307 | 482 | 482 |

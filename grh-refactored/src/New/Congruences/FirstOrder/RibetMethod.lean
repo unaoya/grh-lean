@@ -126,9 +126,11 @@ lemma Selmer.exists_adjugate_polynomial (ρ : Λ →ₐ[R] Matrix σ σ L)
   -- Cayley–Hamilton for the block matrix `φX B` gives `B'` and the determinant `P`.
   let φX : Matrix N N Λ[X] →ₐ[R[X]] Matrix (N × σ) (N × σ) L[X] :=
     (blockFlattenAlgEquiv N).toAlgHom.comp ρX.mapMatrix
-  obtain ⟨B', P, hP, hB', -⟩ : ∃ (B' : Matrix N N Λ[X]) (P : R[X]),
-      (φX B).det = algebraMap R[X] L[X] P ∧ φX B' * φX B = P • 1 ∧ φX B * φX B' = P • 1 :=
-    exists_adjugate_of_charpoly_mem φX (amitsur_charpoly_comp_coeff_mem_range ρX h_coeffX) B
+  obtain ⟨F, hF⟩ : ∃ F : R[X][X], F.map (algebraMap R[X] L[X]) = (φX (-B)).charpoly :=
+    (lifts_iff_coeff_lifts _).2 (amitsur_charpoly_comp_coeff_mem_range ρX h_coeffX (-B))
+  let P := F.coeff 0
+  let B' := adjugateOfCharpolyLift F B
+  obtain ⟨hP, hB', -⟩ := adjugateOfCharpolyLift_spec φX B hF
   have h_mul : φX (B' * B) = φX (P • 1) := by rw [map_mul, hB', map_smul, map_one]
   have hφX (M : Matrix N N Λ[X]) (i j : N) (a b : σ) : φX M (i, a) (j, b) = ρX (M i j) a b := rfl
   have h_entry (i j : N) : ρX ((B' * B) i j) = ρX ((P • (1 : Matrix N N Λ[X])) i j) :=
@@ -276,6 +278,15 @@ lemma Selmer.exists_ribet_polynomial [Nonempty σ] (ρ : Λ →ₐ[R] Matrix σ 
         one_mul, mul_smul_comm, ← map_mul ρ ρ₁ (aeval ρ₀ P)]
     rw [h_prod, trace_smul, Algebra.smul_def]
 
+private lemma charpoly_coeffs_subset_subalgebra (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
+    (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
+    (a : S[G]) : (↑(ρ a).charpoly.coeffs : Set (Y → L)) ⊆ S.toSubring := by
+  intro c hc
+  obtain ⟨k, -, rfl⟩ := Polynomial.mem_coeffs_iff.mp hc
+  obtain ⟨z, hz⟩ := h_charpoly a k
+  rw [← hz]
+  exact z.property
+
 /-- Let `u x` (`x : Y`) be representations of `O[G]` such that the coefficients of the
 characteristic polynomials of the group elements, as functions `Y → L` of `x`, lie in the subalgebra
 `S`, and let `κ : O → S` send an element of `O` to the constant function. Then the family lifts to
@@ -370,7 +381,16 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
   have h_det : (fun x : Y ↦ algebraMap O L (u x w).det) = (ρ (mapRingHom G κ w)).det := by
     ext x
     simp [hρ, det_apply']
-  obtain ⟨-, D, hD, -, -⟩ := exists_adjugate_of_charpoly_mem ρ h_charpoly (mapRingHom G κ w)
+  let a := mapRingHom G κ w
+  let F : S[X] :=
+    (ρ (-a)).charpoly.toSubring S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
+    apply Polynomial.ext
+    intro k
+    rw [Polynomial.coeff_map, S.algebraMap_apply]
+    exact Polynomial.coeff_toSubring _ S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  let D := F.coeff 0
+  have hD : (ρ a).det = algebraMap S (Y → L) D := (adjugateOfCharpolyLift_spec ρ a hF).1
   rw [h_det, hD, S.algebraMap_apply]
   exact D.property
 
@@ -445,12 +465,19 @@ lemma Selmer.exists_mul_eq_algebraMap_det (u : Y → O[G] →ₐ[O] Matrix σ σ
     (w : O[G]) :
     ∃ D : S, ((D : Y → L) = fun x : Y ↦ algebraMap O L (u x w).det) ∧
       ∃ v : S[G], ρ (v * mapRingHom G κ w) = algebraMap S (Matrix σ σ (Y → L)) D := by
-  obtain ⟨v, D, hD, hv, -⟩ : ∃ (v : S[G]) (D : S),
-      (ρ (mapRingHom G κ w)).det = algebraMap S (Y → L) D ∧
-      ρ v * ρ (mapRingHom G κ w) = D • 1 ∧ ρ (mapRingHom G κ w) * ρ v = D • 1 :=
-    exists_adjugate_of_charpoly_mem ρ h_charpoly (mapRingHom G κ w)
+  let a := mapRingHom G κ w
+  let F : S[X] :=
+    (ρ (-a)).charpoly.toSubring S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
+    apply Polynomial.ext
+    intro k
+    rw [Polynomial.coeff_map, S.algebraMap_apply]
+    exact Polynomial.coeff_toSubring _ S.toSubring (charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  let v := adjugateOfCharpolyLift F a
+  let D := F.coeff 0
+  obtain ⟨hD, hv, -⟩ := adjugateOfCharpolyLift_spec ρ a hF
   refine ⟨D, funext fun x ↦ ?_, v, ?_⟩
-  · simpa [hρ, det_apply'] using (congrFun hD x).symm
+  · simpa [a, D, hρ, det_apply'] using (congrFun hD x).symm
   · rw [map_mul, hv, Algebra.algebraMap_eq_smul_one]
 
 /-- A ring homomorphism `f` sends the left ideal spanned by the `y i` into the left ideal spanned by

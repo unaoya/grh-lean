@@ -67,14 +67,35 @@ lemma exists_equiv_comp_inr_eq {α κ : Type} [Finite κ] {j : α → κ} (hj : 
     (((Equiv.ofInjective j hj).sumCongr (.refl _)).trans (.sumCompl (· ∈ range j)))
   exact ⟨{k : κ // k ∉ range j}, .ofFinite _, e, funext fun _ ↦ rfl⟩
 
-/-- The images of an s-finite measure under a measurable family of maps form an s-finite kernel. -/
+/-- Push a fixed measure forward through a family of maps indexed by the kernel source.
+Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+noncomputable def familyMapKernel {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    [MeasurableSpace Z] (ζ : Measure Z) (K : X × Z → Y) : Kernel X Y :=
+  (Kernel.id ×ₖ Kernel.const X ζ).map K
+
+/-- The pushforward kernel is s-finite when the fixed measure is s-finite.
+Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+lemma familyMapKernel_isSFinite {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] (K : X × Z → Y) :
+    IsSFiniteKernel (familyMapKernel ζ K) :=
+  inferInstanceAs (IsSFiniteKernel ((Kernel.id ×ₖ Kernel.const X ζ).map K))
+
+/-- The kernel at a parameter is the pushforward of the fixed measure by the section at that point.
+Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+lemma familyMapKernel_apply {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] {K : X × Z → Y} (hK : Measurable K) (x : X) :
+    familyMapKernel ζ K x = ζ.map (fun z : Z ↦ K (x, z)) := by
+  rw [familyMapKernel, Kernel.map_apply _ hK, Kernel.prod_apply, Kernel.id_apply, Kernel.const_apply,
+    dirac_prod, Measure.map_map hK measurable_prodMk_left]
+  rfl
+
+/-- The images of an s-finite measure under a measurable family of maps form an s-finite kernel.
+
+HANDOFF: use `familyMapKernel`, `familyMapKernel_isSFinite` and `familyMapKernel_apply`. -/
 lemma exists_kernel_eq_map {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] {K : X × Z → Y} (hK : Measurable K) :
-    ∃ l : Kernel X Y, IsSFiniteKernel l ∧ ∀ x : X, l x = ζ.map fun z : Z ↦ K (x, z) := by
-  refine ⟨(Kernel.id ×ₖ Kernel.const X ζ).map K, inferInstance, fun x ↦ ?_⟩
-  rw [Kernel.map_apply _ hK, Kernel.prod_apply, Kernel.id_apply, Kernel.const_apply, dirac_prod,
-    Measure.map_map hK measurable_prodMk_left]
-  rfl
+    ∃ l : Kernel X Y, IsSFiniteKernel l ∧ ∀ x : X, l x = ζ.map fun z : Z ↦ K (x, z) :=
+  ⟨familyMapKernel ζ K, familyMapKernel_isSFinite ζ K, familyMapKernel_apply ζ hK⟩
 
 /-- Joining two vectors along a bijection of indices preserves the volume. -/
 lemma measurePreserving_sumElim_comp_symm {η : Type} [Fintype η] (e : η ⊕ B ≃ κ) :
@@ -247,9 +268,11 @@ theorem IsDisintegration.isSolvedIn_quadricMeasure [DecidableEq B] [DecidableEq 
       flatChart T β ((t, (w ⊕ᵥ z) ∘ e.symm), a) =
         join (flatChart T₂ (β - quadricIndex (star z ⬝ᵥ 1 *ᵥ z)) ((t, w), a), z) :=
     flatChart_sumElim_comp_symm h_split β t w z a
-  obtain ⟨q, _, hq⟩ : ∃ q : Kernel (skewAdjoint A) (Fin 2 ⊕ κ₂ → A), IsSFiniteKernel q ∧
-      ∀ b : skewAdjoint A, q b = quadricMeasure T₂ b :=
-    exists_kernel_eq_map (volume.prod skewMeasure) (measurable_flatChart (T := T₂))
+  let chart (p : skewAdjoint A × (A × (κ₂ → A)) × skewAdjoint A) := flatChart T₂ p.1 p.2
+  let q := familyMapKernel (volume.prod skewMeasure) chart
+  have _ : IsSFiniteKernel q := familyMapKernel_isSFinite (volume.prod skewMeasure) chart
+  have hq (b : skewAdjoint A) : q b = quadricMeasure T₂ b :=
+    familyMapKernel_apply (volume.prod skewMeasure) (measurable_flatChart (T := T₂)) b
   have h_dis : IsDisintegration volume (planeSumGram T₂) q := by
     rw [funext hq]
     exact isDisintegration_quadricMeasure hT₂

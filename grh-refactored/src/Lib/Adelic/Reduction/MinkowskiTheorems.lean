@@ -243,6 +243,35 @@ lemma ideleAbs_det_map_toAdele (Y : GL n E) : ideleAbs (Y.map toAdele).det = 1 :
 
 /-! ### Successive minima -/
 
+private lemma minimumLength_reached {V : Type*} {m : ℕ} (len : V → ℝ)
+    (candidates : Fin (m + 1) → V) :
+    ∃ i, len (candidates i) = Finset.univ.inf' Finset.univ_nonempty (len ∘ candidates) :=
+  let ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty (len ∘ candidates)
+  ⟨i, hi.symm⟩
+
+/-- The first least-length vector in the supplied nonempty enumeration.
+Rewritten from `New.Core.exists_min_of_finite_le`. -/
+noncomputable def minimumLengthCandidate {V : Type*} {m : ℕ} (len : V → ℝ)
+    (candidates : Fin (m + 1) → V) : V :=
+  candidates (Fin.find
+    (fun i ↦ len (candidates i) = Finset.univ.inf' Finset.univ_nonempty (len ∘ candidates))
+    (by exact minimumLength_reached len candidates))
+
+/-- An enumeration of the candidates up to a bound gives a minimum over the whole set. -/
+lemma minimumLengthCandidate_spec {V : Type*} {S : Set V} {m : ℕ} (len : V → ℝ) (bound : ℝ)
+    (candidates : Fin (m + 1) → V) (h_mem : ∀ i, candidates i ∈ S ∧ len (candidates i) ≤ bound)
+    (h_cover : ∀ v ∈ S, len v ≤ bound → v ∈ Set.range candidates) :
+    minimumLengthCandidate len candidates ∈ S ∧
+      ∀ v ∈ S, len (minimumLengthCandidate len candidates) ≤ len v := by
+  let index := Fin.find _ (minimumLength_reached len candidates)
+  refine ⟨(h_mem index).1, fun v hv ↦ ?_⟩
+  change len (candidates index) ≤ len v
+  by_cases h_le : len v ≤ bound
+  · obtain ⟨i, rfl⟩ := h_cover v hv h_le
+    rw [show len (candidates index) = _ from Fin.find_spec (minimumLength_reached len candidates)]
+    exact Finset.inf'_le (len ∘ candidates) (Finset.mem_univ i)
+  · exact (h_mem index).2.trans (le_of_not_ge h_le)
+
 /-- A real function `len` attains its minimum on a nonempty set `S` that has only finitely many
 points below each bound. -/
 lemma exists_min_of_finite_le {V : Type*} {S : Set V} (len : V → ℝ)
@@ -311,11 +340,13 @@ spans `E ^ n` over `E`. -/
 lemma span_frameLattice (z : GL n (𝔸 E)) : Submodule.span E (frameLattice z) = ⊤ := by
   -- A multiple `N • ξ` that clears the denominators of `z⁻¹ ξ` lies in the lattice.
   refine top_unique fun ξ _ ↦ ?_
-  obtain ⟨N, hN, h_integral⟩ :=
-    exists_forall_mul_mem_Ô fun i : n ↦ ((z⁻¹.val *ᵥ toAdele ∘ ξ) i).2
+  let x (i : n) := ((z⁻¹.val *ᵥ toAdele ∘ ξ) i).2
+  let N := minimumCommonDenominator x
+  have hN : N ≠ 0 := (minimumCommonDenominator_spec x).1
+  have h_integral (i : n) : (N : 𝔸f E) * x i ∈ Ô E := (minimumCommonDenominator_spec x).2 i
   have h_mem : (N : E) • ξ ∈ frameLattice z := fun i ↦ by
     simpa [show toAdele ∘ ((N : E) • ξ) = (N : 𝔸 E) • toAdele ∘ ξ from funext fun j ↦ by simp,
-      mulVec_smul] using h_integral i
+      mulVec_smul, x] using h_integral i
   exact (Submodule.smul_mem_iff _ (Nat.cast_ne_zero.2 hN)).1 (Submodule.subset_span h_mem)
 
 /-- Only finitely many vectors of the lattice `frameLattice z` have length `frameLength z` at most

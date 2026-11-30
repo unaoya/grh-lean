@@ -3,6 +3,8 @@ module
 public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.Weil.Construction.AdelicRepresentation
 public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Unitary.OrthoIntegral
+public import Lib.Adelic.Unitary.GramAtPoint
 
 /-!
 # Hyperbolic space and splittings of a hermitian space along isotropic subspaces
@@ -31,7 +33,7 @@ coordinates of the splitting in adelic form, the Levi and unipotent elements of 
   (`New.Space.Splitting.exists_eq_radicalElement_mul_levi`), and the unipotent elements make up the
   unipotent radical (`New.Space.Splitting.exists_eq_radicalElement_iff`).
 * `New.Space.Splitting.IsAdapted`: elements of `G` adapted to a splitting and to `t` in `GL_p(𝔸)`;
-  they exist (`New.Space.Splitting.exists_isAdapted_and_frame_eq`).
+  `New.Space.Splitting.adaptedPoint` constructs one from a sign-preserving index equivalence.
 * `New.Space.Splitting.siegelParabolic_sup_symm_eq_top`: if `V₀` is zero, the stabilizers of the
   spans of `k` and of `l` generate the rational unitary group of `V`.
 * `New.Space.Splitting.exists_isCompact_rat_mul_radicalElement_mem`: the rational points of the
@@ -144,10 +146,6 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace :
 namespace Exchange.IsOrthoIntegral
 
 omit [WeilData E] in
-lemma of_stdForm [Fintype n] (s : n → ℤˣ) : IsOrthoIntegral (stdForm E s) := by
-  simp [stdForm, apply_ite, ← Int.cast_mul, diagonal_apply]
-
-omit [WeilData E] in
 lemma one [Fintype n] :
     IsOrthoIntegral (1 : Matrix n n (𝔸 E)) := by aesop (add simp Matrix.one_apply)
 
@@ -249,13 +247,6 @@ vector `x⁻¹ (i y)`. -/
 lemma Space.ratMap_mulVec_vecAtPoint (i : Matrix n n₁ E) (y : n₁ → E) :
     V.ratMap V₁ i *ᵥ V₁.vecAtPoint y = V.vecAtPoint (i *ᵥ y) := by
   simp [ratMap, vecAtPoint, comp_def, RingHom.map_mulVec]
-
-/-- For matrices `A`, `B` over `E`, the Gram matrix of `x⁻¹ A` and `x⁻¹ B` for the standard form is
-the adelic image of the Gram matrix `Aᴴ J B` of `V`; here `x` is the adelic frame of `V`. -/
-lemma Space.gram_at_point_eq_map {a b : Type*} (A : Matrix n a E) (B : Matrix n b E) :
-    (V.x⁻¹.val * A.map toAdele)ᴴ * stdForm E s * (V.x⁻¹.val * B.map toAdele) =
-      (Aᴴ * V.J * B).map toAdele := by
-  simp [map_J, Matrix.mul_assoc]
 
 /-- A Gram matrix `Aᴴ J B` of `V`, mapped to the adeles, in the right-bracketed form of a product
 of the mapped factors. -/
@@ -898,12 +889,17 @@ lemma exists_adaptedIndexEquiv :
       signMatrix (hyperbolicSigns p ⊕ᵥ s₀) := by
     simpa [Matrix.map_mul, stdForm, signMatrix, ← conjTranspose_map (evalInf w) (fun _ ↦ rfl)]
       using congrArg (·.map (evalInf w)) h_gram
-  obtain ⟨τ, hτ⟩ : ∃ τ : Equiv.Perm n, ∀ i : n, s (τ i) = (hyperbolicSigns p ⊕ᵥ s₀) (σ i) :=
-    sylvester_law_of_inertia (h := (m.map (evalInf w)).submatrix id σ) <| by
-      simpa [signMatrix, comp_def, submatrix_mul _ _ σ id _ bijective_id]
-        using congrArg (·.submatrix σ σ) h_gram_w
+  let t₀ := (hyperbolicSigns p ⊕ᵥ s₀) ∘ σ
+  have h_form : ((m.map (evalInf w)).submatrix id σ)ᴴ * signMatrix s *
+      (m.map (evalInf w)).submatrix id σ = signMatrix t₀ := by
+    simpa [t₀, signMatrix, comp_def, submatrix_mul _ _ σ id _ bijective_id]
+      using congrArg (·.submatrix σ σ) h_gram_w
+  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
+  let τ := signMatchingPerm order.symm s t₀ (card_sign_fibres_eq_of_conjTranspose_mul h_form)
+  have hτ (j : n) : s (τ j) = t₀ j :=
+    signMatchingPerm_spec order.symm s t₀ (card_sign_fibres_eq_of_conjTranspose_mul h_form) j
   let e : (p ⊕ p) ⊕ n₀ ≃ n := σ.symm.trans τ
-  exact ⟨e, funext fun i ↦ by simp [e, hτ]⟩
+  exact ⟨e, funext fun i ↦ by simpa [e, t₀] using hτ (σ.symm i)⟩
 
 /-- Reindexing the columns by a matching of signs gives a unitary matrix.
 Rewritten from `exists_isAdapted_and_frame_eq`. -/
@@ -938,23 +934,6 @@ lemma adaptedPoint_spec (e : (p ⊕ p) ⊕ n₀ ≃ n) (he : s ∘ e = hyperboli
   refine ⟨?_, hγ⟩
   exact .of_eq_submatrix_mul_of_injective .one e e.injective
     (isOrthoIntegral_hyperbolicSpace_x_inv.block_diag .one) h_frame
-
-/-- Adapted points exist. Let `D` be a Witt decomposition `V = (l E^p ⊕ k E^p) ⊥ i V₀`, where `E` is
-a CM field with Weil data, and let `t` be in `GL_p(𝔸)`. Then there are `γ` in `G` and a bijection
-`e : (p ⊕ p) ⊕ n₀ ≃ n` of index sets such that: `γ` is adapted to `t` (`γ⁻¹ (l (t⁻¹)ᴴ, k t, i)`,
-where `l`, `k`, `i` are the adelic frames `D.lAdelic`, `D.kAdelic`, `D.iAdelic`, has orthonormal
-columns at every infinite place and integral finite entries); the signs `s` of `V` reordered by `e`
-are `hyperbolicSigns p` followed by `s₀`; and the adelic matrix of `γ` with columns reordered by `e`
-equals `((l (t⁻¹)ᴴ, k t) x, i)` (that is, `D.frameAt 1 t` times `x ⊕ 1`), with `x` the adelic frame
-of `hyperbolicSpace E p`. HANDOFF: use `exists_adaptedIndexEquiv` and `adaptedPoint_spec`. -/
-lemma exists_isAdapted_and_frame_eq :
-    ∃ γ : G E s, D.IsAdapted γ t ∧
-      ∃ e : (p ⊕ p) ⊕ n₀ ≃ n, s ∘ e = hyperbolicSigns p ⊕ᵥ s₀ ∧
-        D.frameAt 1 t * fromBlocks (o := n₀) (hyperbolicSpace E p).x.val 0 0 1 =
-          γ.adeleMatrix.submatrix id e := by
-  obtain ⟨e, he⟩ := D.exists_adaptedIndexEquiv
-  obtain ⟨ha, hf⟩ := D.adaptedPoint_spec t e he
-  exact ⟨D.adaptedPoint t e he, ha, e, he, hf⟩
 
 /-! ### Rational elements -/
 

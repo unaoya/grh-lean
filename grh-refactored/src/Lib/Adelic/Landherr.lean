@@ -62,6 +62,18 @@ section SumOfTwoSquares
 
 open Algebra QuadraticAlgebra Set NumberField
 
+/-- A split quadratic algebra represents a prescribed norm using a square root of `-1`.
+Rewritten from `New.exists_norm_eq_of_forall_mem_closure`. -/
+noncomputable def New.splitTwoSquaresNorm {M : Type} [Field M] (x r : M) :
+    QuadraticAlgebra M (-1) 0 :=
+  ⟨x + 4⁻¹, (x - 4⁻¹) * r⟩
+
+/-- The element built from the square root has the prescribed norm. -/
+lemma New.splitTwoSquaresNorm_spec {M : Type} [Field M] [CharZero M] (x r : M)
+    (hr : r ^ 2 = -1 + 0 * r) : (splitTwoSquaresNorm x r).norm = x := by
+  rw [splitTwoSquaresNorm, norm_def]
+  linear_combination (x - 4⁻¹) ^ 2 * hr
+
 /-- Hasse principle for sums of two squares: a totally positive element `x` of a number field `M`
 that is a limit of sums of two squares in the completion at each finite place is a sum of two
 squares. Sums of two squares are written as norms from `M[X] / (X² + 1)`. -/
@@ -72,9 +84,7 @@ lemma New.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [NumberField
     ∃ z : QuadraticAlgebra M (-1) 0, z.norm = x := by
   -- If `-1` is a square in `M`, every element is a sum of two squares.
   obtain ⟨r, hr⟩ | h_square := Classical.em (∃ r : M, r ^ 2 = -1 + 0 * r)
-  · refine ⟨⟨x + 4⁻¹, (x - 4⁻¹) * r⟩, ?_⟩
-    rw [norm_def]
-    linear_combination (x - 4⁻¹) ^ 2 * hr
+  · exact ⟨splitTwoSquaresNorm x r, splitTwoSquaresNorm_spec x r hr⟩
   obtain rfl | hx_ne := eq_or_ne x 0
   · exact ⟨0, by simp⟩
   -- Otherwise `M(√-1)` is a quadratic extension of `M`, and Hasse's norm theorem applies.
@@ -85,6 +95,26 @@ lemma New.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [NumberField
   obtain ⟨z, hz⟩ : ∃ z : (QuadraticAlgebra M (-1) 0)ˣ, z.map (norm M) = .mk0 x hx_ne :=
     hasse_norm _ (by simpa [norm_eq] using h_local) hx_pos
   exact ⟨z, (norm_eq z).symm.trans (congrArg Units.val hz)⟩
+
+/-- Trace coordinates of a CM element relative to a supplied imaginary unit.
+Rewritten from `New.exists_norm_eq_sq_add_sq`. -/
+noncomputable def New.normTwoSquaresCoordinates {E : Type} [Field E] [NumberField E] [IsCMField E]
+    (x I : E) : maximalRealSubfield E × maximalRealSubfield E :=
+  (trace (maximalRealSubfield E) E (x / 2), trace (maximalRealSubfield E) E ((x * I) / 2))
+
+/-- The norm to the maximal real subfield is the sum of the squares of the trace coordinates. -/
+lemma New.normTwoSquaresCoordinates_spec {E : Type} [Field E] [NumberField E] [IsCMField E]
+    (x I : E) (hI_sq : I * I = -1) (hI_conj : star I = -I) :
+    let c := normTwoSquaresCoordinates x I
+    norm (maximalRealSubfield E) x = c.1 ^ 2 + c.2 ^ 2 := by
+  let T (y : E) : maximalRealSubfield E := trace (maximalRealSubfield E) E (y / 2)
+  have hT (y : E) : (T y : E) = (y + star y) / 2 := by
+    simp [T, trace_maximalRealSubfield_eq_add_star, add_div]
+  change norm (maximalRealSubfield E) x = T x ^ 2 + T (x * I) ^ 2
+  apply Subtype.ext
+  push_cast
+  rw [norm_maximalRealSubfield_eq_mul_star, hT, hT, star_mul', hI_conj]
+  linear_combination (-(x - star x) ^ 2 / 4) * hI_sq
 
 /-- Let `E` be a CM field with a primitive root of unity of order `5040` and maximal real subfield
 `F`. The norm to `F` of an element of `E` is a sum of two squares in `F`. -/
@@ -98,13 +128,7 @@ lemma New.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMFie
   obtain ⟨hI, hI_star⟩ : I * I = -1 ∧ star I = -I := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
   have hI_sq : (I : E) * I = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hI
   have hI_conj : star (I : E) = -I := by simpa using congrArg (algebraMap (𝓞 E) E) hI_star
-  let T (y : E) : maximalRealSubfield E := trace (maximalRealSubfield E) E (y / 2)
-  have hT (y : E) : (T y : E) = (y + star y) / 2 := by
-    simp [T, trace_maximalRealSubfield_eq_add_star, add_div]
-  refine ⟨T x, T (x * I), Subtype.ext ?_⟩
-  push_cast
-  rw [norm_maximalRealSubfield_eq_mul_star, hT, hT, star_mul', hI_conj]
-  linear_combination (-(x - star x) ^ 2 / 4) * hI_sq
+  exact ⟨_, _, normTwoSquaresCoordinates_spec x (I : E) hI_sq hI_conj⟩
 
 /-- Let `E` be a CM field with a primitive root of unity of order `5040` and maximal real subfield
 `F`, and let `u` be a finite place of `E` above the place `v` of `F`. Let `a` be a finite adele of
@@ -184,7 +208,15 @@ lemma New.exists_sq_add_sq_quadraticAlgebra {E : Type} [Field E] [CMType E] [Has
   refine map_mem_closure ((continuous_locMap i rfl).const_mul _)
     (mem_closure_range_norm_of_apply_eq ha_real ha_unit hu ha_u) ?_
   rintro _ ⟨x, rfl⟩
-  obtain ⟨b, c, hbc⟩ := exists_norm_eq_sq_add_sq x
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  let I := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
+  obtain ⟨hI, hI_star⟩ := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
+  have hI_sq : (I : E) * I = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hI
+  have hI_conj : star (I : E) = -I := by simpa using congrArg (algebraMap (𝓞 E) E) hI_star
+  let b := (normTwoSquaresCoordinates x (I : E)).1
+  let c := (normTwoSquaresCoordinates x (I : E)).2
+  have hbc : norm (maximalRealSubfield E) x = b ^ 2 + c ^ 2 :=
+    normTwoSquaresCoordinates_spec x (I : E) hI_sq hI_conj
   have h_norm : (z * ⟨i b, i c⟩).norm = z.norm * i (norm (maximalRealSubfield E) x) := by
     rw [map_mul, hbc]
     simp [norm_def, sq]
@@ -440,6 +472,17 @@ lemma Core.exists_rat_frame_of_adelic (t : Finset n) {J : Matrix n n E} {X : Mat
     rw [Finset.sum_insert hj, add_comm, ← hA]
     exact exists_gram_eq_gram_compl_add_single hJ (by simp [c]) (by simp [c, ← Int.cast_mul]) hw A j
 
+/-- Combine two changes of basis into a common form.
+Rewritten from `New.Space.landherr`. -/
+def landherrChangeOfBasis (a b : GL n E) : GL n E := a * b⁻¹
+
+/-- If both matrices carry their forms to the same form, their quotient relates the forms. -/
+lemma landherrChangeOfBasis_spec {V W : Space E n s} {a b : GL n E}
+    (ha : a.valᴴ * V.J * a = (signedSpace E s).J)
+    (hb : b.valᴴ * W.J * b = (signedSpace E s).J) :
+    (landherrChangeOfBasis a b).valᴴ * V.J * landherrChangeOfBasis a b = W.J :=
+  gram_mul_of_gram_eq ha (gram_inv_of_gram_eq hb)
+
 /-- A case of Landherr's theorem. Let `E` be a CM field containing a primitive root of unity of
 order `5040`, and let a `Space E n s` be a Hermitian matrix `J` over `E` together with an adelic
 `x : GL n (𝔸 E)` such that `xᴴ J x` is `diag(s)` at the infinite places and `1` at the finite
@@ -458,7 +501,25 @@ lemma Space.landherr (V W : Space E n s) : ∃ a : GL n E, a.valᴴ * V.J * a = 
       (by simp [hA, signedSpace, Pi.isUnit_iff])).unit, hA⟩
   obtain ⟨a, ha⟩ := h_diag V
   obtain ⟨b, hb⟩ := h_diag W
-  exact ⟨a * b⁻¹, gram_mul_of_gram_eq ha (gram_inv_of_gram_eq hb)⟩
+  exact ⟨landherrChangeOfBasis a b, landherrChangeOfBasis_spec ha hb⟩
+
+/-- The adelic unitary element relating the points after a supplied rational change of basis.
+Rewritten from `New.Space.exists_x_eq_and_ratEmbed_conj_eq`. -/
+noncomputable def Space.landherrPoint (V W : Space E n s) (a : GL n E)
+    (ha : a.valᴴ * V.J * a = W.J) : G E s :=
+  G.toUnitary.symm ⟨V.x⁻¹ * (a.map toAdele * W.x),
+    gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_point)
+      (gram_mul_of_gram_eq (by simp [← ha, Matrix.mul_assoc]) W.gram_point)⟩
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The point relation and conjugacy on rational unitary groups for the supplied basis change. -/
+lemma Space.landherrPoint_spec (V W : Space E n s) (a : GL n E)
+    (ha : a.valᴴ * V.J * a = W.J) :
+    let g := V.landherrPoint W a ha
+    W.x = (a.map toAdele)⁻¹ * V.x * g.toUnitary ∧
+      ∀ γ : U W.J, V.ratEmbed (U.conj a ha γ) = g * W.ratEmbed γ * g⁻¹ := by
+  refine ⟨by simp [landherrPoint, mul_assoc], fun γ ↦ ?_⟩
+  simp [landherrPoint, ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
 
 /-- Landherr's theorem for spaces with a point, for a CM field `E` satisfying
 `New.HasPrimitiveRoot5040`. A space `Space E n s` is a Hermitian matrix `J` over `E` with a point
@@ -467,18 +528,14 @@ places. Two spaces `V`, `W` with the same signs `s` differ by a rational change 
 moving the point by some `g` in the adelic unitary group `G E s`: `aᴴ V.J a = W.J`,
 `W.x = a⁻¹ V.x g`, and under the embeddings `New.Space.ratEmbed` into `G E s` (sending `γ` to
 `x⁻¹ γ x`), the map `γ ↦ a γ a⁻¹` from `U W.J` to `U V.J` becomes conjugation by `g`. Here
-`g.toUnitary` is `g` as a matrix over `𝔸 E`, and `toAdele` embeds `E` in `𝔸 E`. -/
+`g.toUnitary` is `g` as a matrix over `𝔸 E`, and `toAdele` embeds `E` in `𝔸 E`.
+HANDOFF: use `Space.landherrPoint` with a supplied rational change of basis. -/
 lemma Space.exists_x_eq_and_ratEmbed_conj_eq (V W : Space E n s) :
     ∃ (a : GL n E) (g : G E s) (h : a.valᴴ * V.J * a = W.J),
       W.x = (a.map toAdele)⁻¹ * V.x * g.toUnitary ∧
       ∀ γ : U W.J, V.ratEmbed (U.conj a h γ) = g * W.ratEmbed γ * g⁻¹ := by
   obtain ⟨a, ha⟩ := V.landherr W
-  -- `a * W.x` is a second frame of `V.J`, so `V.x⁻¹ * a * W.x` preserves the standard form.
-  have h_unitary : V.x⁻¹ * (a.map toAdele * W.x) ∈ U (stdForm E s) :=
-    gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_point)
-      (gram_mul_of_gram_eq (by simp [← ha, Matrix.mul_assoc]) W.gram_point)
-  refine ⟨a, G.toUnitary.symm ⟨_, h_unitary⟩, ha, by simp [mul_assoc], fun γ ↦ ?_⟩
-  simp [ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
+  exact ⟨a, V.landherrPoint W a ha, ha, V.landherrPoint_spec W a ha⟩
 
 end New
 

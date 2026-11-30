@@ -8,7 +8,7 @@ public import New.Derivatives.Vacuum.ShortVectors
 
 * `New.IsTightFrame.isResolution`: a tight frame of length `b²` gives a resolution of the identity
   on `Eⁿ`.
-* `New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul`: a product of translates of `θ` by
+* `New.CMLattice.twistedTranslateThetaProdQuotient_spec`: a product of translates of `θ` by
   `δ`-division points, taken at `δ̄ z`, is a power of a product of copies of `θ` times an integral
   series.
 * `New.Parameters.exists_isVacuumExpansion`: the integral vacuum is an integral combination of
@@ -104,32 +104,42 @@ lemma Parameters.isResolution_resolutionVectors_zeta_pow (P : Parameters) (s : �
   simpa only [mul_one] using (P.isTightFrame_zeta_pow s (P.q₁ s)).repeat_vectors.isResolution
     (NeZero.ne (P.q₁ s)) one_ne_zero
 
+/-- Multiply the integral theta quotients after substituting the given linear forms.
+Rewritten from `New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul`. -/
+noncomputable def CMLattice.twistedTranslateThetaProdQuotient {d : ℕ} [PrimeSevenModEight d]
+    (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
+    (μ : I → X → ℂ_[p]) (δ : ℂ) (N : ℕ) (y : I → ℂ) : MvPowerSeries X ℂ_[p] :=
+  ∏ i : I, (C.thetaTaylorQuotient N (fun z ↦ C.twistedTranslate 1 (y i) C.θ (conj δ * z))).subst
+    (linearSeries (μ i))
+
 /-- Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the
 integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. Write `T_y` for the twisted
 translation `C.twistedTranslate 1 y`, whose degree `1` is that of the theta function `θ` of `C`. If
 `δ y_i` is a period of `C` for every `i`, the product of the `(T_{y_i} θ)(δ̄ z_i)` along linear
 forms `z_i = μ_i z` is `∏ θ(z_i) ^ N` times an integral series in the parameters at the `z_i`, an
-element of `C.multiSeriesRing μ`. -/
-lemma CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul {d : ℕ} [PrimeSevenModEight d]
+element of `C.multiSeriesRing μ`.
+Rewritten from `New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul`. -/
+lemma CMLattice.twistedTranslateThetaProdQuotient_spec {d : ℕ} [PrimeSevenModEight d]
     (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
     (μ : I → X → ℂ_[p])
     {δ : ℂ} {N : ℕ} (hδ : δ ∈ quadInt d) (hδ_ne : δ ≠ 0) (hN : δ * conj δ = N) {y : I → ℂ}
     (hy : ∀ i : I, δ * y i ∈ C.Λ) :
-    ∃ H ∈ C.multiSeriesRing μ,
+    C.twistedTranslateThetaProdQuotient μ δ N y ∈ C.multiSeriesRing μ ∧
       ∏ i : I, (taylorVia ιₚ (C.twistedTranslate 1 (y i) C.θ)).subst
-        (linearSeries (ιₚ (conj δ) • μ i)) = C.thetaProd μ (fun _ : I ↦ N) * H := by
+        (linearSeries (ιₚ (conj δ) • μ i)) =
+        C.thetaProd μ (fun _ : I ↦ N) * C.twistedTranslateThetaProdQuotient μ δ N y := by
   have h_isogeny : C.IsIsogeny C.periodPair (conj δ) N :=
     ⟨fun _ hx ↦ C.mul_mem_of_quadInt (conj_mem_quadInt hδ) hx, by simp [← hN, mul_comm]⟩
   -- On one curve the `i`-th factor, as a series in `z_i`, is `θ ^ N` times an integral series.
-  choose u hu h_factor using fun i : I ↦ C.exists_rescale_twistedTranslate_eq_theta_pow_mul (p := p)
-    h_isogeny hδ_ne (hy i)
-  refine ⟨∏ i : I, (u i).subst (linearSeries (μ i)),
-    prod_mem fun i _ ↦ subst_mem_multiSeriesRing μ (hu i) i, ?_⟩
+  have h_quotient (i : I) :=
+    C.rescale_twistedTranslate_thetaTaylorQuotient_spec (p := p) h_isogeny hδ_ne (hy i)
+  unfold twistedTranslateThetaProdQuotient
+  refine ⟨prod_mem (fun i _ ↦ subst_mem_multiSeriesRing μ (h_quotient i).1 i), ?_⟩
   rw [CMLattice.thetaProd, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
   have h_smul : linearSeries (ιₚ (conj δ) • μ i) = ιₚ (conj δ) • linearSeries (μ i) := by
     simp [linearSeries, Finset.smul_sum, mul_smul]
-  rw [h_smul, ← subst_rescale_eq_subst_smul _ (hasSubst_linearSeries _), h_factor,
+  rw [h_smul, ← subst_rescale_eq_subst_smul _ (hasSubst_linearSeries _), (h_quotient i).2,
     PowerSeries.subst_mul (hasSubst_linearSeries _),
     PowerSeries.subst_pow (hasSubst_linearSeries _)]
 
@@ -363,9 +373,17 @@ lemma exists_intVacuum_eq_sum_of_isThetaFunction {b : ℕ} (hb : p.Coprime b) {F
   -- Fourier inversion gives points `pt i` in `b⁻¹ 𝔞₀ⁿ`, periods `period j` and coefficients
   -- `coeff i`: each `coeff i • vacuum` is the sum over the periods of translates of `F` by `-pt i`,
   -- and `∑ coeff i • (translate of the vacuum by pt i)` is `M • F`, with `M` a power of `b * b`.
-  obtain ⟨Y, Γ, _, _, pt, period, coeff, hpt, hperiod, -, h_average, h_inversion⟩ :=
-    V.exists_fourier_coefficients (δ := (b : P.E s)) (by simp) hbb_ne (by simp)
-      (by rwa [star_natCast])
+  have hb_int : ((b : P.E s) : 𝔸f (P.E s)) ∈ Ô (P.E s) := by simp
+  have hb_norm : (b : P.E s) * star (b : P.E s) = (b * b : ℕ) := by simp
+  obtain ⟨Y, _, pt, hpt_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hb_int hbb_ne hb_norm
+  obtain ⟨Γ, _, period, hperiod_reps⟩ :=
+    exists_isRepresentativeSystem_star_smul (n := n) hb_int hbb_ne hb_norm
+  let coeff (i : Y) := V.weilFourierCoefficient period F (pt i)
+  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hpt_reps hperiod_reps
+    hb_int hbb_ne hb_norm (by rwa [star_natCast])
+  have hpt (i : Y) := (mem_inv_smul_idealLattice (ne_zero_of_mul_star_eq hbb_ne hb_norm)).1
+    (hpt_reps.mem i)
+  have hperiod := hperiod_reps.mem
   set M : ℂ := (b * b : ℕ) ^ card (InfinitePlace (P.E s) × n) with hM
   -- Apply the theta functional `V.θ` to `h_inversion`, then insert `h_average` in the vacuum.
   have h_values : ∑ i : Y, coeff i * V.vacElem (finVec (finiteImage (pt i))) = M := by
@@ -499,11 +517,9 @@ lemma mem_thetaMultiples_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N : ℕ} (hδ_ne 
   set μ : I × n → InfinitePlace (P.E s) × n → ℂ_[p] := daggerForms (resolutionVectors w (b * k))
   have h_norm : (k * δ : ℂ) * conj (k * δ : ℂ) = (k * k * N : ℕ) := by
     simp [← hN, mul_mul_mul_comm]
-  obtain ⟨H, hH, h_prod⟩ : ∃ H ∈ P.cmCurve.multiSeriesRing μ,
-      ∏ i : I × n, (taylorVia ιₚ (P.cmCurve.twistedTranslate 1 (t i) P.cmCurve.θ)).subst
-        (linearSeries (ιₚ (conj (k * δ : ℂ)) • μ i)) =
-        P.cmCurve.thetaProd μ (fun _ ↦ k * k * N) * H :=
-    P.cmCurve.exists_prod_twistedTranslate_eq_thetaProd_mul μ ⟨k * δ, by simp⟩ (by simp [hk, hδ_ne])
+  let H := P.cmCurve.twistedTranslateThetaProdQuotient μ (k * δ) (k * k * N) t
+  obtain ⟨hH, h_prod⟩ :=
+    P.cmCurve.twistedTranslateThetaProdQuotient_spec μ ⟨k * δ, by simp⟩ (by simp [hk, hδ_ne])
       h_norm ht
   have h_power : P.cmCurve.thetaProd μ (fun _ ↦ k * k) ^ N =
       P.cmCurve.thetaProd μ fun _ ↦ k * k * N := by simp [thetaProd, ← Finset.prod_pow, pow_mul]

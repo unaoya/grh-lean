@@ -122,10 +122,14 @@ lemma HasLevelLifts.exists_orthogonal_split [Fintype τ] [DecidableEq τ] {r : �
       S.linkDiscSq m a * S.linkDiscSq y v = S.linkDiscSq (fromCols m y) f := by
   -- An integral change of basis `V` makes `f * V` block triangular; both block columns of
   -- `finAdeleMatrix (fromCols m y) * f * V` lift.
-  obtain ⟨a, v, z, h_prim⟩ :
-      ∃ (a : GL τ (𝔸f E)) (v : GL (Fin r) (𝔸f E)) (z : Matrix τ (Fin r) (𝔸f E)),
-        IsPrimitiveMatrix (Ô E) (f⁻¹.val * fromBlocks a.val z 0 v.val) :=
-    exists_isPrimitiveMatrix_mul_fromBlocks f⁻¹.val ⟨f.val, f.mul_inv⟩
+  obtain ⟨order, hn, h_order⟩ := ValuationPairOps.exists_fullOrder (τ ⊕ Fin r)
+  let split := ValuationPairOps.finAdele (E := E)
+  let blocks := primitiveBlocks split order order h_order h_order hn f⁻¹.val f.val f.mul_inv
+  let a := blocks.1
+  let v := blocks.2.1
+  let z := blocks.2.2
+  have h_prim : IsPrimitiveMatrix (Ô E) (f⁻¹.val * fromBlocks a.val z 0 v.val) :=
+    primitiveFromBlocks_of_ops split order order h_order h_order hn f⁻¹.val f.val f.mul_inv
   obtain ⟨V, hV, hV_eq⟩ :
       ∃ V ∈ intGL (τ ⊕ Fin r) (Ô E), V.val = f⁻¹.val * fromBlocks a.val z 0 v.val :=
     isPrimitiveMatrix_iff.1 h_prim

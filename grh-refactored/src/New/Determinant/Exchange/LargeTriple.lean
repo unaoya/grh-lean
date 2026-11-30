@@ -1048,7 +1048,8 @@ lemma exists_centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
     unfold ρ'
     rwa [ite_eq_left ⟨1, by rwa [map_one, one_mul]⟩]
   -- `R ≠ 0` is the constant of unfolding in stages for `ρ'`
-  obtain ⟨R, hR, h_stages⟩ := exists_integral_stages_eq_mul W₁.Γ volume volume volume G.sum
+  let R := unfoldingInStagesFactor volume volume volume G.sum ρ'
+  obtain ⟨hR, h_stages⟩ := integral_stages_eq_mul W₁.Γ volume volume volume G.sum
     G.isClosedEmbedding_sum ρ' hρ'_nonneg hρ'_ne
   let d₀ : (𝔸 E)ˣ := (scaleIdele E • V'.x).det
   let κ₀ : ℂ := vacuumFactor (isAdapted_homSource D (V'.sum W₁)) /

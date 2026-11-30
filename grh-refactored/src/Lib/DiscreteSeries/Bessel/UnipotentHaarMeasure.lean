@@ -28,7 +28,7 @@ parametrisations.
 * `New.RealPlace.homogeneousBall`: the balls ‖ω‖ ≤ ρ, ‖μ‖ ≤ ρ² in 𝖴⁰. Radii add under multiplication
   (`New.RealPlace.mul_mem_homogeneousBall`), and the volume is proportional to a power of the radius
   (`New.RealPlace.besselHaar₀_homogeneousBall`).
-* `New.RealPlace.exists_tube`: there is a compact set whose slices along 𝖴⁰ have controlled measure
+* `New.RealPlace.tubeSet_spec`: the explicit compact tube has slices along 𝖴⁰ of controlled measure
   (`New.RealPlace.IsTube`).
 
 Notions from other files:
@@ -297,16 +297,19 @@ theorem IsUnimodularHaar.of_freeEntries {S : Subgroup 𝔰.G₁}
     simpa [map_map hν.measurable, measurable_mul_const, hν.map_eq, comp_def, hT_act] using
       (hT.comp hν).map_eq⟩
   have := hν.sigmaFinite
-  obtain ⟨c, rfl⟩ : ∃ c : ℝ≥0∞, ν = c • haar := exists_eq_smul_haar haar h_right
+  let c := rightHaarScale (haar : Measure S) ν
+  have h_scale : ν = c • haar := rightHaarScale_spec haar h_right
   -- A Gaussian in the coordinates has integral `1`, so `c` is neither `0` nor `∞`.
   have : (volume (α := (Subtype p → ℂ) × (Fin 𝔰.ϱ → ℝ))).IsAddHaarMeasure :=
     prod.instIsAddHaarMeasure ..
   have hc : c ≠ 0 ∧ c ≠ ∞ := by
     have h_int := (hν.lintegral_comp (by fun_prop)).trans
       (lintegral_gaussian_eq_one (V := (Subtype p → ℂ) × (Fin 𝔰.ϱ → ℝ)))
-    rw [lintegral_smul_measure, smul_eq_mul] at h_int
+    rw [h_scale, lintegral_smul_measure, smul_eq_mul] at h_int
     exact isUnit_iff.1 (.of_mul_eq_one _ h_int)
-  have := IsHaarMeasure.smul (G := S) haar hc.1 hc.2
+  have h_haar : ν.IsHaarMeasure := by
+    rw [h_scale]
+    exact IsHaarMeasure.smul (G := S) haar hc.1 hc.2
   exact { hasCutoff_of_proper with }
 
 /-- `New.RealPlace.unipotentOf`, the parametrisation of 𝖴⁰, is continuous. -/
@@ -891,15 +894,23 @@ lemma IsTube.lintegral_indicator_le {T : ℝ} {B : Set 𝔰.G₁}
       3 * 𝔰.besselHaar₀ Ω :=
   (lintegral_indicator_one_le _).trans (h_tube.measure_slice_le y)
 
+/-- The ball of frame-fixing unipotent elements used to form the tube at scale `T`.
+Rewritten from `New.RealPlace.exists_tube`. -/
+def tubeBall (T : ℝ) : Set (𝔰.middleGram (1 : ℂ)).besselU0 :=
+  homogeneousBall (𝔰.r ^ 2 * T ^ 2)
+
 open scoped Pointwise in
-/-- Tubes exist. If `T ≥ 8 r`, where r is the number of basis indices of `𝔰.G₁`, then there are a
-set `B` in the unitary group G₁ and a set `Ω` in 𝖴⁰ (the elements of the Bessel unipotent group
-fixing each frame vector) with the following properties. `B` is compact, its elements have operator
-norm at most `T ^ 10`, and it contains the `Ω`-translates of the elements of norm at most `T`. It
-also meets every 𝖴⁰-orbit in `New.Shape.besselHaar₀`-measure at most three times that of `Ω`. -/
-theorem exists_tube {T : ℝ} (hT : 8 * 𝔰.r ≤ T) :
-    ∃ (B : Set 𝔰.G₁) (Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0), IsTube T B Ω := by
-  -- Take for `Ω` the ball of radius `ρ = r ^ 2 T ^ 2` and put `B = Ω • {‖y‖ ≤ T}`.
+/-- The tube at scale `T` is the union of the translates of the norm ball by `tubeBall T`.
+Rewritten from `New.RealPlace.exists_tube`. -/
+def tubeSet (T : ℝ) : Set 𝔰.G₁ :=
+  tubeBall (𝔰 := 𝔰) T • {y : 𝔰.G₁ | ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ T}
+
+open scoped Pointwise in
+/-- At scale `T ≥ 8 r`, the tube is compact with norm bounded by `T ^ 10`. Each orbit meets it in
+Haar measure at most three times that of `tubeBall T`.
+Rewritten from `New.RealPlace.exists_tube`. -/
+theorem tubeSet_spec {T : ℝ} (hT : 8 * 𝔰.r ≤ T) :
+    IsTube T (tubeSet (𝔰 := 𝔰) T) (tubeBall (𝔰 := 𝔰) T) := by
   have hr_one : (1 : ℝ) ≤ 𝔰.r := mod_cast card_pos
   have hT_one : 1 ≤ T := by linarith
   let ρ : ℝ := 𝔰.r ^ 2 * T ^ 2
@@ -907,14 +918,15 @@ theorem exists_tube {T : ℝ} (hT : 8 * 𝔰.r ≤ T) :
   let Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0 := homogeneousBall ρ
   have hΩ : IsCompact Ω := isCompact_homogeneousBall ρ
   let B : Set 𝔰.G₁ := Ω • {y : 𝔰.G₁ | ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ T}
-  refine ⟨B, Ω,
+  change IsTube T B Ω
+  refine
     { isCompact := hΩ.smul_set (isCompact_U_norm_le T)
       measurableSet := hΩ.measurableSet
       measure_ne_zero := besselHaar₀_homogeneousBall_ne_zero (one_pos.trans_le hρ_one)
       measure_ne_top := hΩ.measure_ne_top
       norm_le := ?_
       mul_mem := fun u hu y hy ↦ Set.smul_mem_smul hu hy
-      measure_slice_le := fun y ↦ ?_ }⟩
+      measure_slice_le := fun y ↦ ?_ }
   · rintro _ ⟨u, hu, z, hz, rfl⟩
     have hρ_le : 1 + ρ ≤ T ^ 4 :=
       calc 1 + ρ ≤ (8 * 𝔰.r) ^ 2 * T ^ 2 := by linarith

@@ -381,7 +381,7 @@ lemma exists_lifts_linkDiscSq_le [HasPrimitiveRoot5040 E] [DecidableEq τ]
       B * classOf c q u.toCols₂ = S.classCoord c * finAdeleMatrix u * w' ∧
         finAdeleMatrix (linkMatrix γ * u) * w' = finAdeleMatrix v :=
     hu.exists_mul_classOf_eq_and_linkMatrix_mul_eq hq
-  have h_inv : HasLeftInv (classOf c q u.toCols₂) := by
+  obtain ⟨J, hJ⟩ : HasLeftInv (classOf c q u.toCols₂) := by
     obtain ⟨l', hl'⟩ := hv
     have h_coord : finAdeleMatrix (linkMatrix γ) * (classBasis c).val *
         (S.classCoord c * finAdeleMatrix u) = finAdeleMatrix (linkMatrix γ * u) := by
@@ -390,10 +390,13 @@ lemma exists_lifts_linkDiscSq_le [HasPrimitiveRoot5040 E] [DecidableEq τ]
     rw [Matrix.mul_assoc, Matrix.mul_assoc _ B, h_rep, ← Matrix.mul_assoc _ _ w', h_coord,
       h_image, ← Matrix.map_mul, hl']
     simp
-  obtain ⟨e, -, h_prim⟩ : ∃ e : GL τ (𝔸f E),
-      preimageLattice (Ô E) (classOf c q u.toCols₂) = colLattice (Ô E) e.val ∧
-        IsPrimitiveMatrix (Ô E) (classOf c q u.toCols₂ * e.val) :=
-    exists_preimageLattice_eq_colLattice h_inv
+  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder (Fin r)
+  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder τ
+  let split := ValuationPairOps.finAdele (E := E)
+  let Y := classOf c q u.toCols₂
+  let e := split.primitiveMultiplier rows cols hr hc hn Y J hJ
+  have h_prim : IsPrimitiveMatrix (Ô E) (Y * e.val) :=
+    (primitivePreimageLattice_spec split rows cols hr hc hn J hJ).2
   have hk_int : IsIntMatrix (Ô E) (framePair k) :=
     isIntMatrix_framePair (termsOver.isIntMatrix_translateByClassReps hγ)
   have h_rank : card (Fin r) = card (IndexBelow j ⊕ IndexBelow j) + card τ := by
@@ -450,10 +453,8 @@ lemma isotropicRowsIndex_mul_torsionIndex_ne_zero [HasPrimitiveRoot5040 E]
     S.isotropicRowsIndex j (S.translateByClassReps c c' γ) * S.isotropicRowsIndex j
       (S.translateByClassReps c c' γ)⁻¹ *
       S.torsionIndex (S.translateByClassReps c c' γ) ≠ 0 := by
-  obtain ⟨v, hv_inv, hv_span⟩ : ∃ v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)
-      (Fin (Module.finrank E (link γ))) E, HasLeftInv v ∧ colSpan v = link γ :=
-    exists_hasLeftInv_colSpan_eq (link γ)
-  obtain ⟨-, -, -, h_ne⟩ := exists_lifts_linkDiscSq_le hγ hj hv_inv hv_span
+  obtain ⟨hv_inv, hv_span⟩ := linkBasisMatrix_spec γ
+  obtain ⟨-, -, -, h_ne⟩ := exists_lifts_linkDiscSq_le hγ hj ⟨_, hv_inv⟩ hv_span
   exact_mod_cast h_ne
 
 /-- For a term of cell rank `j`, the index `isotropicRowsIndex` at `h_c⁻¹ γ h_c'` is finite, hence
@@ -699,12 +700,9 @@ lemma hasLevelLifts_of_col_mem (hj : S.HasCellRank j γ) {ρ : Type} [Fintype ρ
       S.ideleM • colLattice (Ô E) (isotropicRows (finAdeleMatrix (S.frameProducts γ)))ᴴ) :
     HasLevelLifts c γ (finAdeleMatrix (linkMatrix γ * t) * w) := by
   classical
-  obtain ⟨v, -, hv⟩ : ∃ v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)
-      (Fin (Module.finrank E (link γ))) E, HasLeftInv v ∧ colSpan v = link γ :=
-    exists_hasLeftInv_colSpan_eq (link γ)
-  obtain ⟨u, hu⟩ : ∃ u : Matrix 𝔰.BesselIndex
-      (IndexNotBelow j ⊕ Fin (Module.finrank E (link γ))) E, IsOrthogonalLift j γ v u :=
-    exists_orthogonal_lift hj hv
+  obtain ⟨u, hu⟩ : ∃ u : Matrix 𝔰.BesselIndex (IndexNotBelow j ⊕ 𝔰.MiddleIndex) E,
+      IsOrthogonalLift j γ (linkBasisMatrix γ) u :=
+    exists_orthogonal_lift hj (linkBasisMatrix_spec γ).2
   set n : Matrix 𝔰.BesselIndex τ (𝔸f E) := S.classCoord c * finAdeleMatrix t * w with hn
   set P : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) (𝔸f E) :=
     (isotropicRows (finAdeleMatrix (S.frameProducts γ)))ᴴ

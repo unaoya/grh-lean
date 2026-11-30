@@ -18,7 +18,7 @@ bounded when the source form is ramified.
 
 ## Main definitions and results
 
-* `New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq`: take the product of two
+* `New.Seesaw.DoubleLiftData.doubleBesselMeanFactor_spec`: take the product of two
   constant terms. Integrate it over the Bessel subgroup `New.Grading.besselGroup` of `Y'`, and over
   that of `Y` against an equivariant function `W`. The result is an integral over the unitary group
   of `X`. Its integrand is `W` times a constant times a theta integral over the unitary group of
@@ -464,9 +464,15 @@ lemma DoubleLiftData.zeroTerm_stackedStringMap_planes (D : DoubleLiftData X'' q 
   simp [D.constTerm_mul_constTerm_eq_inv_mul_zeroTerm hz hθ, stackedStringMap, Matrix.mul_sub,
     ← homHeisenbergOp_arrowProduct, formAdjoint_ratCoordMatrix_mul, GradeZeroPart.splitting]
 
+/-- The two Bessel descents multiply their quotient-measure factors and divide by the
+phase of the joining map.
+Rewritten from `New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq`. -/
+noncomputable def doubleBesselMeanFactor (Y : Grading V N X s) (Y' : Grading V' N X' s') : ℂ :=
+  (Y.besselMeasureMeanFactor : ℂ) * (Y'.besselMeasureMeanFactor : ℂ) * (arrowProductPhase V V')⁻¹
+
 /-- Let `Y, Y', Y''` be gradings of the hermitian spaces `V, V', V''` over `E` with definite parts
-`X, X', X₀`, and let `D` be data for two consecutive lifts. There is a constant `z` with the
-following property. Let `a`, `b` be automorphic characters of U(1), which normalise the two Weil
+`X, X', X₀`, and let `D` be data for two consecutive lifts. The factor `z = doubleBesselMeanFactor Y Y'` governs the two descents. Let `a`, `b` be
+automorphic characters of U(1), which normalise the two Weil
 actions; let `f`, `f'` be data on `Hom(V, V')` and `Hom(V', V'')`, and `k` a point of U(X₀). Let `W`
 be a continuous function on the Bessel (Fourier–Jacobi) subgroup of `Y`, invariant under rational
 points and equivariant for the unipotent character (`Y.IsEquivariant W`). Let `F g r` be `W g` times
@@ -477,9 +483,10 @@ datum is made from the join `arrowProduct f f'` on `Hom(V', V⁻ ⊕ V'')`: tran
 `stackedStringMap Y Y' Y''`, the map V' → V⁻ ⊕ V'' along the strings; cut down to
 `Hom(X', X⁻ ⊕ X'')` by the mean over the isotropic part of `D.splitting` (`zeroTerm`); and act by
 `(g, r, D.embX k)` under the joint Weil action `tripleWeil a b`. -/
-lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
+lemma DoubleLiftData.doubleBesselMeanFactor_spec
     (D : DoubleLiftData X'' q Y Y' Y'') :
-    ∃ z : ℂ, ∀ (a b : AutChar E) (f : 𝒮 (V.hom V')) (f' : 𝒮 (V'.hom V''))
+    let z := doubleBesselMeanFactor Y Y'
+    ∀ (a b : AutChar E) (f : 𝒮 (V.hom V')) (f' : 𝒮 (V'.hom V''))
       (k : G E (1 : X₀ → ℤˣ)) (W : Y.besselGroup → ℂ), Y.IsEquivariant W →
       let F (g : Y.besselGroup) (r : Y'.besselGroup) :=
         W g * Y.constTermAtStringMap Y' (rankTwist a) f g r *
@@ -492,7 +499,8 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
               (D.splitting.zeroTerm (homHeisenbergOp (stackedStringMap Y Y' Y'')
                 (arrowProduct f f'))))
             ∂(stdSpace E X').quotMeasure) ∂(stdSpace E X).quotMeasure := by
-  -- Apply `integral_besselMeasure_eq_of_mean` twice. Over the unipotent group of `Y` the character
+  intro z_factor
+  -- Apply `integral_besselMeasure_eq_of_mean_spec` twice. Over the unipotent group of `Y` the character
   -- of the kernel cancels that of `W`. Over that of `Y'` the mean turns the zero term along
   -- `D.homZeroPart.splitting` into the zero term along `D.splitting`.
   let z := arrowProductPhase V V'
@@ -503,10 +511,14 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
   -- `hκ`, `hκ'`: if `φ (n * x) = f x (row n)` for unipotent n and x in U(X) or U(X'), where the
   -- row is a block of `n - 1`, and `f x` has mean `M x`, then `∫ φ = κ * ∫ M` (under continuity and
   -- invariance hypotheses)
-  obtain ⟨κ, hκ⟩ := Y.integral_besselMeasure_eq_of_mean (.refl _)
-  obtain ⟨κ', hκ'⟩ := Y'.integral_besselMeasure_eq_of_mean D.gradeOne
-  refine ⟨κ * κ' * z⁻¹, fun a b f f' k W hW ↦ ?_⟩
+  let κ : ℂ := Y.besselMeasureMeanFactor
+  have hκ {φ f M} :=
+    Y.integral_besselMeasure_eq_of_mean_spec (.refl _) (φ := φ) (f := f) (M := M)
+  have hκ' {φ f M} :=
+    Y'.integral_besselMeasure_eq_of_mean_spec D.gradeOne (φ := φ) (f := f) (M := M)
+  intro a b f f' k W hW
   intro F
+  rw [show z_factor = κ * (Y'.besselMeasureMeanFactor : ℂ) * z⁻¹ from rfl]
   have h_cont : Continuous ↿F := by
     have := hW.continuous
     simp only [F, mul_assoc, D.constTerm_mul_constTerm_eq_inv_mul_zeroTerm hz_ne hθ]
@@ -724,26 +736,50 @@ lemma integral_unfoldStageOn (ϑ : D.TameChar)
       (isEquivariant_unfoldStageOn ϑ t φ ξ y k hk) hz_aut hz_rapid
 
 set_option synthInstance.maxSize 512 in
+/-- The real Fock factor in the zero term of the two moved edge data.
+Rewritten from `New.Data.exists_zeroTerm_eq_integrated`. -/
+noncomputable def doubleLiftRealFactor (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
+    (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1) {X q : Type} {s : ℕ}
+    [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
+    {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
+    (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi) Y)
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (x : GInf D.E (D.signsY (2 * i + 2))) :=
+  let v := realPairWeil (D.gridWeight true (2 * i) (D.Y (2 * i)))
+    (D.gridWeight true (2 * i) (D.Y (2 * i + 1))) (ξ (2 * i), ξ (2 * i + 1))
+    (Fock.polyVector _ (D.harmonicY (2 * i)))
+  let v' := realPairWeil (D.gridWeight true (2 * i + 1) (D.Y (2 * i + 1)))
+    (D.gridWeight true (2 * i + 1) (D.Y (2 * i + 2))) (ξ (2 * i + 1), x)
+    (Fock.polyVector _ (D.harmonicY (2 * i + 1)))
+  let z := (D.spaceY (2 * i + 1)).homAtPoint (flipSum (D.spaceY (2 * i)) (D.spaceY (2 * i + 2)))
+    (stackedStringMap (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi) Y)
+  zeroTermRealFactor R.splitting gₐ z
+    (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl))
+      ((flipCoords star_normNegOne_mul_self rfl).realMap v) v')
+
+set_option synthInstance.maxSize 512 in
 /-- Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with the
-grading `Y`. Suppose that the linear map `D.doubleLiftEvalY i` on finite data is `R.finEval`, the
+grading `Y`. Suppose that the linear map `D.doubleLiftEvalY i` on finite data is `R.finEval gₐ`, the
 finite analogue of the translation and zero term below. Fix archimedean points `ξ k` of U(Y_k) and
 `x` of U(Y_{2i+2}). Move the data `datumY` of lifts `2 i + 1` and `2 i + 2` under the Weil action by
 `(ξ k, y k)` for `k = 2 i, 2 i + 1` and by `(x, y (2 i + 2))`. Join them (`arrowProduct`), translate
 by the map `stackedStringMap` along the strings, and cut down to
 `Hom(X_{2i+1}, X_{2i}⁻ ⊕ X_{2i+2})` by the mean over the isotropic part of `R.splitting`
 (`zeroTerm`). The result is a pure tensor (`integrated`) of a vector `v` of the Fock space,
-independent of the tame character `ϑ` and the finite points `y`, and of `evaluatedDatum ϑ y i`, the
-value of `D.doubleLiftEvalY i` on the finite factors, carried to this space by `arrowTensor`. -/
-lemma exists_zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
+given by `doubleLiftRealFactor` independently of `ϑ` and `y`, and of `evaluatedDatum ϑ y i`,
+carried to this space by `arrowTensor`.
+Rewritten from `New.Data.exists_zeroTerm_eq_integrated`. -/
+lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1) {X q : Type} {s : ℕ}
     [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (hR : D.doubleLiftEvalY i = R.finEval) (x : GInf D.E (D.signsY (2 * i + 2))) :
-    ∃ v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns D.E
-      (homSigns (1 : D.X (2 * i + 1) → ℤˣ)
-        (Sum.elim (-(1 : D.X (2 * i) → ℤˣ)) (1 : D.X (2 * i + 2) → ℤˣ))))),
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (hgₐ : R.splitting.IsAdapted gₐ 1)
+    (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2))) :
       ∀ (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)),
       R.splitting.zeroTerm (homHeisenbergOp
         (stackedStringMap (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi) Y)
@@ -753,24 +789,25 @@ lemma exists_zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
           (twistedPairWeil (rankTwist (D.chainChar ϑ (2 * i + 1 + 1)))
             ((ξ (2 * i + 1), y (2 * i + 1)), x, y (2 * i + 2)) (datumY ϑ (2 * i + 1))))) =
         integrated ((stdSpace D.E (D.X (2 * i + 1))).hom
-            (flipSum (stdSpace D.E (D.X (2 * i))) (stdSpace D.E (D.X (2 * i + 2))))) v
-          (arrowTensor (evaluatedDatum ϑ y i)) := by
+            (flipSum (stdSpace D.E (D.X (2 * i))) (stdSpace D.E (D.X (2 * i + 2)))))
+          (doubleLiftRealFactor ξ i hi R gₐ x) (arrowTensor (evaluatedDatum ϑ y i)) := by
   -- Each operation acts separately on the real and on the finite factor. On the real factor the
   -- characters act through their weights, which do not depend on `ϑ`.
   -- The zero term of a translated pure tensor has real factor `u w v`.
-  choose u ev_eq using exists_zeroTerm_rho_integrated_eq R.splitting
-  simp only [evaluatedDatum, hR, R.arrowTensor_finEval]
+  intro ϑ y
+  have ev_eq := zeroTermAt_rho_integrated_eq R.splitting gₐ hgₐ
+  simp only [evaluatedDatum, hR, R.arrowTensor_finEval gₐ hgₐ]
   simp +instances only [pairWeil_integrated_all, arrowProduct, ContinuousLinearMap.comp_apply,
     CoordChange.map_integrated, boxProd_integrated, ev_eq]
-  -- Both sides are now pure tensors with one finite factor; `v` is the real factor on the left.
-  exact ⟨_, fun _ _ ↦ rfl⟩
+  all_goals rfl
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
+set_option synthInstance.maxSize 512 in
 seal Finset.univ in
 /-- A double unfolding step. Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the
 last space with a grading `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear
 map that turns finite data for the spaces `Y_k` into finite data for their definite parts `X_k`, is
-the map `R.finEval` of `R`. Fix archimedean points `ξ k` of U(Y_k) and `x` of U(Y_{2i+2}), and a
+the map `R.finEval gₐ` of `R`. Fix archimedean points `ξ k` of U(Y_k) and `x` of U(Y_{2i+2}), and a
 linear form `l` on the values of algebraic forms on U(X_{2i}). There is a linear form `l''`,
 independent of `ϑ`, `t`, `φ`, `y` and `ψ`, with the following property. Suppose the function
 `unfoldStageOn` on the Bessel group of the grading of `Y_{2i}` is `sourceFn l ψ`. This is the
@@ -785,7 +822,10 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (hR : D.doubleLiftEvalY i = R.finEval) (x : GInf D.E (D.signsY (2 * i + 2)))
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (hgₐ : R.splitting.IsAdapted gₐ 1)
+    (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2)))
     (l : (WeylIndex (D.X (2 * i)) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
     ∃ l'' : (WeylIndex (D.X (2 * i + 2)) D.columnCount → ℂ) →ₗ[ℂ] ℂ,
       ∀ (ϑ : D.TameChar) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
@@ -800,8 +840,10 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
   -- U(X_{2i}) × U(X_{2i+1}) (`h_mean`). Its datum is a real vector `v` times the evaluated finite
   -- datum (`hv`), and such an integral against the coefficient `l` is a coefficient `l''` of the
   -- double lift (`hl''`).
-  choose z h_mean using R.exists_integral_constTermAtStringMap_mul_eq
-  choose v hv using exists_zeroTerm_eq_integrated ξ i hi R hR x
+  let z := doubleBesselMeanFactor (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
+  have h_mean := R.doubleBesselMeanFactor_spec
+  let v := doubleLiftRealFactor ξ i hi R gₐ x
+  have hv := zeroTerm_eq_integrated ξ i hi R gₐ hgₐ hR x
   have lift (j : ℕ) : IsThetaLift D.columnCount (D.lastEntry j) (D.lastEntry (j + 1))
       (fun ϑ : D.TameChar ↦ rankTwist (D.chainChar ϑ (j + 1)))
       fun ϑ : D.TameChar ↦ (D.liftKernel ϑ j).lift :=
@@ -815,9 +857,10 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
   simp only [unfoldStage, unfoldStageOn_succ, unfoldStep, constTermAtStringMap_movedDatum,
     ← integral_mul_const]
   refine (h_mean _ _ _ _ _ _ (isEquivariant_unfoldStageOn ϑ t φ ξ y (2 * i) hi.le)).trans ?_
-  simp [hψ, hv, sourceFn_inclX, integral_const_mul]
+  simp [hψ, hv, v, z, sourceFn_inclX, integral_const_mul]
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
+set_option synthInstance.maxSize 512 in
 seal Finset.univ in
 /-- At an even stage `2 i` there is a linear form `l`, independent of the tame character `ϑ`, the
 source form `φ` and the finite points `y`, such that the function `unfoldStageOn` that `2 i`
@@ -836,8 +879,10 @@ lemma exists_unfoldStageOn_even_eq_sourceFn (t : (WeylIndex (D.X 0) D.columnCoun
   | zero => exact ⟨t, fun _ _ _ ↦ rfl⟩
   | succ i ih =>
     choose l hl using ih (by omega)
+    have hi' : i < D.ϱ := by omega
     choose l'' hl'' using exists_unfoldStage_eq_algFormCoeff_of_sourceFn ξ i
-      (show 2 * i < 2 * D.ϱ + 1 by omega) _ (dite_eq_left (by omega)) (ξ (2 * i + 2)) l
+      (show 2 * i < 2 * D.ϱ + 1 by omega) (D.middlePairData i hi') (D.middlePairPoint i hi')
+      (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) (dite_eq_left hi') (ξ (2 * i + 2)) l
     -- The function is equivariant for the unipotent character (`IsEquivariant`), so it is
     -- determined by its values on the image of U(X_{2i+2}) under `inclX`.
     exact ⟨l'', fun ϑ φ y ↦ (isEquivariant_unfoldStageOn ϑ t φ ξ y _ hi).eq_sourceFn
@@ -848,7 +893,7 @@ seal Finset.univ in
 set_option synthInstance.maxSize 512 in
 /-- Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with a grading
 `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear map that turns finite data
-for the spaces `Y_k` into finite data for their definite parts `X_k`, is the map `R.finEval` of `R`.
+for the spaces `Y_k` into finite data for their definite parts `X_k`, is the map `R.finEval gₐ` of `R`.
 Fix a linear form `t` on the values of source forms and archimedean points `ξ k` of U(Y_k) and `x`
 of U(Y_{2i+2}). There is a linear form `l`, independent of `ϑ`, `φ` and `y`, such that for `g` in
 U(X) the value of `𝒲_{2i+2}` (`unfoldStage`) at `Y.inclX g * (x, y (2 i + 2))` is the coefficient
@@ -862,7 +907,10 @@ lemma exists_unfoldStage_eq_algFormCoeff (t : (WeylIndex (D.X 0) D.columnCount �
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (hR : D.doubleLiftEvalY i = R.finEval) (x : GInf D.E (D.signsY (2 * i + 2))) :
+    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+      (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
+    (hgₐ : R.splitting.IsAdapted gₐ 1)
+    (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2))) :
     ∃ l : (WeylIndex (D.X (2 * i + 2)) D.columnCount → ℂ) →ₗ[ℂ] ℂ,
       ∀ (ϑ : D.TameChar) (φ : D.SourceForm) (y : ∀ k : ℕ, Gf D.E (D.Y k))
         (g : New.G D.E (1 : X → ℤˣ)),
@@ -870,7 +918,7 @@ lemma exists_unfoldStage_eq_algFormCoeff (t : (WeylIndex (D.X 0) D.columnCount �
         algFormCoeff 1 l (doubleLiftChain (D.liftKernel ϑ) (evaluatedDatum ϑ y) (i + 1) φ)
           (R.embX g) := by
   choose l hl using exists_unfoldStageOn_even_eq_sourceFn t ξ i hi.le
-  choose l'' hl'' using exists_unfoldStage_eq_algFormCoeff_of_sourceFn ξ i hi R hR x l
+  choose l'' hl'' using exists_unfoldStage_eq_algFormCoeff_of_sourceFn ξ i hi R gₐ hgₐ hR x l
   exact ⟨l'', fun ϑ φ y ↦ hl'' ϑ t φ y _ (hl ϑ φ y)⟩
 
 /-- Elements of the levels at `Y_k` and `Y_{k+1}` fix the datum `pointDatumY ϑ k` of lift `k + 1` of
@@ -885,6 +933,7 @@ lemma liftWeilFin_pointDatumY (k : ℕ) {u : Gf D.E (D.Y k)} {u' : Gf D.E (D.Y (
   simpa using! thetaKernelY_omega_pointDatumY_eq_smul ϑ k hu_red hu'_red fun _ ↦
     (Matrix.mul_one _).symm
 
+set_option synthInstance.maxSize 512 in
 /-- The map `D.doubleLiftEvalY i` sends the join `arrowProduct Φ Φ'` of finite data `Φ`, `Φ'` on
 `Hom(Y_{2i}, Y_{2i+1})` and `Hom(Y_{2i+1}, Y_{2i+2})` to a tensor of finite data on
 `Hom(X_{2i}, X_{2i+1})` and `Hom(X_{2i+1}, X_{2i+2})`. If `2 i + 2 ≤ 2 ϱ + 1`, so that `Y_{2i+2}` is
@@ -900,14 +949,17 @@ lemma doubleLiftEvalY_inclXFin (i : ℕ) (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) (
         (D.doubleLiftEvalY i (arrowProduct Φ.1 Φ'.1)) := by
   -- Before the last pair, `doubleLiftEvalY i` is by definition the evaluation of a double lift
   -- datum `R`.
-  obtain ⟨q, _, _, R, hR, h_emb⟩ : ∃ (q : Type) (_ : Fintype q) (_ : DecidableEq q)
-      (R : DoubleLiftData (D.X (2 * i + 1 + 1)) q
-        (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY _ hi)),
-      D.doubleLiftEvalY i = R.finEval ∧ R.embX (1, u) = (1, u) :=
-    ⟨_, _, _, _, dite_eq_left (by omega), rfl⟩
+  have hi' : i < D.ϱ := by omega
+  let R := D.middlePairData i hi'
+  let gₐ := D.middlePairPoint i hi'
+  have hgₐ := R.evaluationPoint_isAdapted (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
+    (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
+    ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
+  have hR : D.doubleLiftEvalY i = R.finEval gₐ := dite_eq_left hi'
+  have h_emb : R.embX (1, u) = (1, u) := rfl
   -- `using!`: the two index types `2 * i + 1 + 1` and `2 * i + 2` agree only after unfolding.
   simpa only [hR, MonoidHom.map_one, Prod.mk_one_one, Module.End.one_apply] using!
-    R.finEval_arrowProduct_equivariant 1 b (g := 1) (g' := 1) h_emb Φ Φ'
+    R.finEval_arrowProduct_equivariant gₐ hgₐ 1 b (g := 1) (g' := 1) h_emb Φ Φ'
 
 /-- If `z`, conjugated by `y (j + 1)`, lies in the level `levelY ϑ (j + 1)`, then `(1, z)` fixes the
 translated datum `translatedPointDatumY ϑ y j` of lift `j + 1` under the finite Weil representation

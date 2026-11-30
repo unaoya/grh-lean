@@ -320,18 +320,23 @@ lemma IsPairEdge.exists_lift_eq_realConv (hP : IsPairEdge a b e e' P)
   rw [(hP.isArrow_lift S T Ψ i).coe_formLift]
   exact hα _ (pairWeil_integrated S T (a i) (b i)) y.prop
 
+omit [WeilData E] in
+/-- The coefficient of the pairing of real averages of two forms of conjugate types.
+Rewritten from `exists_integral_realConv_mul_realConv`. -/
+noncomputable def realConvPairingCoeff (e' : GInf E s' → ℂ)
+    (α β : C_c(GInf E s', ℂ)) : ℂ :=
+  ∫ x, ∫ z, α x * β z * (e' (x⁻¹ * z) / star (e' 1))
+
 variable (T) in
 omit [WeilData E] in
-/-- Real averages against `α` and `β` multiply the pairing of forms of conjugate cuspidal types by
-one number. -/
-lemma exists_integral_realConv_mul_realConv (he' : IsCuspKernel 0 (star e'))
-    (α β : C_c(GInf E s', ℂ)) :
-    ∃ r : ℂ, ∀ (y : T.Form e') (y' : T.Form (star e')),
-      ∫ g : G E s', realConv α y g * realConv β y' g ∂T.quotMeasure =
-        r * ∫ g : G E s', y g * y' g ∂T.quotMeasure := by
-  refine ⟨∫ x, ∫ z, α x * β z * (e' (x⁻¹ * z) / star (e' 1)), fun y y' ↦ ?_⟩
+/-- The pairing of real averages equals the original pairing times its convolution coefficient.
+Rewritten from `exists_integral_realConv_mul_realConv`. -/
+lemma integral_realConv_mul_realConv (he' : IsCuspKernel 0 (star e'))
+    (α β : C_c(GInf E s', ℂ)) (y : T.Form e') (y' : T.Form (star e')) :
+    ∫ g : G E s', realConv α y g * realConv β y' g ∂T.quotMeasure =
+      realConvPairingCoeff e' α β * ∫ g : G E s', y g * y' g ∂T.quotMeasure := by
   -- The left side is the Petersson product of the averages of the conjugate of `y` and of `y'`.
-  simpa [petersson, realConv, ← integral_conj] using (conjForm rfl y).prop
+  simpa [realConvPairingCoeff, petersson, realConv, ← integral_conj] using (conjForm rfl y).prop
     |>.petersson_realConv_realConv he' y'.prop (star α).integrable β.integrable
 
 end Pair

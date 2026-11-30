@@ -229,21 +229,56 @@ lemma isSchwartzVector_realBoxProd {ι ι₁ ι₂ : Type*} [Fintype ι] [Decida
   exact ne_top_of_le_ne_top (mul_ne_top (mul_ne_top (isSchwartzVector_vacVector N) (hw N)) (hv N))
     outer_le
 
-/-- Matrix inversion agrees, near a matrix `A₀` of nonzero determinant, with a function that is
-smooth on all matrices. -/
-lemma exists_contDiff_eventuallyEq_inv {A₀ : Matrix b b ℂ} (hdet : A₀.det ≠ 0) :
-    ∃ γ : Matrix b b ℂ → Matrix b b ℂ,
-      ContDiff ℝ ∞ γ ∧ γ =ᶠ[nhds A₀] fun A : Matrix b b ℂ ↦ A⁻¹ := by
-  -- The inverse is the adjugate, a polynomial in the entries, divided by the determinant.
-  have det_smooth : ContDiffAt ℝ ω (fun A : Matrix b b ℂ ↦ A.det) A₀ := by
+/-- The cutoff starts below one third of the base determinant's squared norm and is one
+above two thirds of that squared norm.
+Rewritten from `exists_contDiff_eventuallyEq_inv`. -/
+noncomputable def matrixInverseCutoffArg (A₀ A : Matrix b b ℂ) : ℝ :=
+  3 * Complex.normSq A.det / Complex.normSq A₀.det - 1
+
+/-- The inverse multiplied by a smooth cutoff that vanishes around singular matrices.
+Rewritten from `exists_contDiff_eventuallyEq_inv`. -/
+noncomputable def smoothMatrixInverse (A₀ A : Matrix b b ℂ) : Matrix b b ℂ :=
+  Real.smoothTransition (matrixInverseCutoffArg A₀ A) • A⁻¹
+
+/-- The cutoff makes inversion smooth globally and leaves it unchanged near the base matrix.
+Rewritten from `exists_contDiff_eventuallyEq_inv`. -/
+lemma smoothMatrixInverse_spec {A₀ : Matrix b b ℂ} (hdet : A₀.det ≠ 0) :
+    ContDiff ℝ ∞ (smoothMatrixInverse A₀) ∧
+      smoothMatrixInverse A₀ =ᶠ[nhds A₀] fun A : Matrix b b ℂ ↦ A⁻¹ := by
+  have det_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det) := by
     simp only [det_apply]
     fun_prop
-  have adjugate_smooth : ContDiffAt ℝ ω (fun A : Matrix b b ℂ ↦ A.adjugate) A₀ := by
-    refine contDiffAt_pi.2 fun i : b ↦ contDiffAt_pi.2 fun j : b ↦ ?_
-    simp only [adjugate_apply, det_apply, updateRow_apply, prod_ite]
-    fun_prop
-  simp only [Matrix.inv_def, Ring.inverse_eq_inv']
-  exact exists_contDiff_eventuallyEq ((det_smooth.inv hdet).smul adjugate_smooth)
+  have re_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det.re) :=
+    (Complex.reCLM.contDiff : ContDiff ℝ ∞ Complex.re).comp det_smooth
+  have im_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det.im) :=
+    (Complex.imCLM.contDiff : ContDiff ℝ ∞ Complex.im).comp det_smooth
+  have normSq_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ Complex.normSq A.det) := by
+    simpa only [Complex.normSq_apply] using (re_smooth.mul re_smooth).add (im_smooth.mul im_smooth)
+  have arg_smooth : ContDiff ℝ ∞ (matrixInverseCutoffArg A₀) :=
+    (((contDiff_const (c := (3 : ℝ))).mul normSq_smooth).div_const
+      (Complex.normSq A₀.det)).sub contDiff_const
+  refine ⟨contDiff_iff_contDiffAt.2 fun A ↦ ?_, ?_⟩
+  · by_cases hA : A.det = 0
+    · have h_neg : matrixInverseCutoffArg A₀ A < 0 := by simp [matrixInverseCutoffArg, hA]
+      refine (contDiffAt_const (c := (0 : Matrix b b ℂ))).congr_of_eventuallyEq ?_
+      filter_upwards [arg_smooth.continuous.continuousAt.eventually_lt continuousAt_const h_neg]
+        with B hB
+      simp [smoothMatrixInverse, Real.smoothTransition.zero_of_nonpos hB.le]
+    · have adjugate_smooth : ContDiffAt ℝ ∞ (fun B : Matrix b b ℂ ↦ B.adjugate) A := by
+        refine contDiffAt_pi.2 fun i : b ↦ contDiffAt_pi.2 fun j : b ↦ ?_
+        simp only [adjugate_apply, det_apply, updateRow_apply, prod_ite]
+        fun_prop
+      have h_inv : ContDiffAt ℝ ∞ (fun B : Matrix b b ℂ ↦ B⁻¹) A := by
+        simp only [Matrix.inv_def, Ring.inverse_eq_inv']
+        exact (det_smooth.contDiffAt.inv hA).smul adjugate_smooth
+      exact (Real.smoothTransition.contDiff.comp arg_smooth).contDiffAt.smul h_inv
+  · have h_base : 1 < matrixInverseCutoffArg A₀ A₀ := by
+      unfold matrixInverseCutoffArg
+      rw [mul_div_cancel_right₀ _ (Complex.normSq_pos.2 hdet).ne']
+      norm_num
+    filter_upwards [continuousAt_const.eventually_lt arg_smooth.continuous.continuousAt h_base]
+      with B hB
+    simp [smoothMatrixInverse, Real.smoothTransition.one_of_one_le hB.le]
 
 /-- If `x * A` has an invertible Gram matrix for `J` and equals `g * x₀ * c` with `g` in the unitary
 group `U J`, then `x` has the same form `g * x₀ * c'`, and `c'` carries the Gram matrix of `x₀` to
@@ -316,7 +351,8 @@ lemma exists_contDiff_witt_and_bump {ι : Type*} [Fintype ι] {J : Matrix m m �
     {x₀ : Matrix m b ℂ} (hdet : (x₀ᴴ * J * x₀).det ≠ 0) :
     ∃ (γ : Matrix b b ℂ → Matrix b b ℂ) (k : Matrix m b ℂ → U J) (σ : (ι → Matrix m b ℂ) → ℝ),
       IsWittBump J x₀ γ k σ := by
-  obtain ⟨γ, γ_smooth, γ_inv⟩ := exists_contDiff_eventuallyEq_inv hdet
+  let γ := smoothMatrixInverse (x₀ᴴ * J * x₀)
+  obtain ⟨γ_smooth, γ_inv⟩ := smoothMatrixInverse_spec hdet
   obtain ⟨k, k_smooth, span_near⟩ := exists_contDiff_witt hJ hdet
   have gram_near : ∀ᶠ y : Matrix m b ℂ in nhds x₀,
       γ (yᴴ * J * y) = (yᴴ * J * y)⁻¹ ∧ (yᴴ * J * y).det ≠ 0 :=

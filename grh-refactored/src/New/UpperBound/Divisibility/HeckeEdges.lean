@@ -17,7 +17,7 @@ four steps:
 * The variables: at an a-place that induces `l` or its conjugate, an edge acts by letter matrices
   and powers of `p` (`New.Columns.kroneckerPi_symPowMatrix_eq_letterRep`).
 * The weight space splits into monomials at these a-places and a factor on which the edges act
-  integrally (`New.Columns.exists_weylIndex_equiv`, `New.Columns.exists_schur_eq_map`).
+  integrally (`New.Columns.columnWeylEquiv_spec`, `New.Columns.columnIntegralSchur_spec`).
 * The module: integral source forms are families of integral vectors indexed by the classes
   (`New.Columns.range_sourceFormOfValues`).
 
@@ -586,111 +586,141 @@ end Variables
 
 /-! ### The weight space and the module of integral source forms -/
 
-/-- On the `k` coordinates `D.X 0`, numbered by `q`, the weight `D.columnCount τ` has one row, of
-length `b = a` if the infinite place `τ` is an a-place (in `D.aPlaces`) and `b = 0` otherwise. So
-there is a matching `ψ` of the basis with the monomials of degree `b` such that, for all `c` and
-`z`, `c ^ b` times the Schur matrix of `z` is the transpose of the `b`-th symmetric power of `c zᵀ`,
-with coordinates renumbered by `q`. -/
-lemma exists_schur_eq_symPowMatrix {P : Parameters} {D : Data P} (q : D.X 0 ≃ Fin D.k)
-    {τ : D.Φ} {b : ℕ} (hb : (if τ ∈ D.aPlaces then D.a else 0) = b) :
-    ∃ ψ : WeylIndex (D.X 0) (fun _ : Unit ↦ D.columnCount τ) ≃ Monomials (Fin D.k) b,
-      ∀ (c : ℂ) (z : Matrix (D.X 0) (D.X 0) ℂ)
-        (i j : WeylIndex (D.X 0) fun _ : Unit ↦ D.columnCount τ),
-        c ^ b * schur (fun _ : Unit ↦ D.columnCount τ) (fun _ : Unit ↦ z) i j =
-          symPowMatrix b (c • zᵀ.submatrix q.symm q.symm) (ψ j) (ψ i) := by
-  have h_card : Fintype.card (D.X 0) = D.k := by simpa using Fintype.card_congr q
-  have h_row : ∀ i > 0, i < Fintype.card (D.X 0) → D.columnCount τ i = if i = 1 then b else 0 := by
-    -- by the definition of the weight `D.columnCount`, given the value `hb` of `b`
-    grind only [columnCount]
-  exact exists_equiv_schur_one_row_eq_symPowMatrix q.symm
-    (D.nat_le_of_hasLogBound.trans_eq h_card.symm) h_row
+/-- The number of coordinates of the first definite space exceeds one. -/
+lemma columnWeylRank {P : Parameters} (D : Data P) : 1 < Fintype.card (D.X 0) := by
+  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0, Data.n]
+  exact D.one_lt_k.trans_eq h_card.symm
 
-/-- Let `q` number the `D.k` coordinates `D.X 0`, and let `t` number a set `Q` of a-places among the
-infinite places `D.Φ` of `D.E`. At an a-place the weight `D.columnCount` is one row of length
-`a = D.a`. So a basis index of the weight space splits, by `J`, into monomials of degree `a` at the
-places `t s` and an index for the places outside `Q`. Let `z` be a family of matrices, one for each
-place, which acts on the weight space by its Schur matrix (`schur`), and let `c s` be scalars. Then
-`(∏ s, c s) ^ a` times this matrix is the tensor product of the transposed `a`-th symmetric powers
-of the `c s • (z (t s))ᵀ`, in the numbering `q`, and the Schur matrix of `z` outside `Q`. -/
-lemma exists_weylIndex_equiv {P : Parameters} {D : Data P} {N : ℕ} [NeZero N] {Q : D.Φ → Prop}
-    [DecidablePred Q] (q : D.X 0 ≃ Fin D.k) (t : ZMod N ≃ Subtype Q)
+/-- The positive column heights below the rank of the first definite space are confined to one. -/
+lemma columnWeightOneRow {P : Parameters} {D : Data P} {τ : D.Φ} {b : ℕ}
+    (hb : (if τ ∈ D.aPlaces then D.a else 0) = b) :
+    ∀ i > 0, i < Fintype.card (D.X 0) → D.columnCount τ i = if i = 1 then b else 0 := by
+  intro i _ hi
+  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0, Data.n]
+  rw [h_card] at hi
+  by_cases hn : i = 1
+  · rw [ite_eq_left hn, hn, D.columnCount_one]
+    exact hb
+  · rw [ite_eq_right hn]
+    exact D.columnCount_eq_zero_of_lt_k τ hn hi
+
+/-- The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials
+in the numbering `q`.
+Rewritten from `New.Columns.exists_schur_eq_symPowMatrix`. -/
+noncomputable def schurMonomialEquiv {P : Parameters} {D : Data P} (q : D.X 0 ≃ Fin D.k)
+    {τ : D.Φ} {b : ℕ} (hb : (if τ ∈ D.aPlaces then D.a else 0) = b) :
+    WeylIndex (D.X 0) (fun _ : Unit ↦ D.columnCount τ) ≃ Monomials (Fin D.k) b :=
+  oneRowMonomialEquiv q.symm (columnWeylRank D) (columnWeightOneRow hb)
+
+/-- In the monomial coordinates, the scaled Schur matrix is the transpose of the symmetric
+power of the scaled transposed matrix. -/
+lemma schurMonomialEquiv_spec {P : Parameters} {D : Data P} (q : D.X 0 ≃ Fin D.k)
+    {τ : D.Φ} {b : ℕ} (hb : (if τ ∈ D.aPlaces then D.a else 0) = b)
+    (c : ℂ) (z : Matrix (D.X 0) (D.X 0) ℂ)
+    (i j : WeylIndex (D.X 0) fun _ : Unit ↦ D.columnCount τ) :
+    c ^ b * schur (fun _ : Unit ↦ D.columnCount τ) (fun _ : Unit ↦ z) i j =
+      symPowMatrix b (c • zᵀ.submatrix q.symm q.symm)
+        (schurMonomialEquiv q hb j) (schurMonomialEquiv q hb i) := by
+  exact oneRowMonomialEquiv_spec q.symm (columnWeylRank D) (columnWeightOneRow hb) c z i j
+
+/-- Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices
+at the remaining places.
+Rewritten from `New.Columns.exists_weylIndex_equiv`. -/
+noncomputable def columnWeylEquiv {P : Parameters} {D : Data P} {N : ℕ} [NeZero N]
+    {Q : D.Φ → Prop} [DecidablePred Q] (q : D.X 0 ≃ Fin D.k) (t : ZMod N ≃ Subtype Q)
     (h_aPlace : ∀ s : ZMod N, (t s).val ∈ D.aPlaces) :
-    ∃ J : WeylIndex (D.X 0) D.columnCount ≃
-        Exponents N D.k D.a × WeylIndex (D.X 0) fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ,
-      ∀ (c : ZMod N → ℂ) (z : D.Φ → Matrix (D.X 0) (D.X 0) ℂ)
-        (i j : WeylIndex (D.X 0) D.columnCount),
-        (∏ s : ZMod N, c s) ^ D.a * schur D.columnCount z i j =
-          schur (fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ) (fun τ : {τ : D.Φ // ¬Q τ} ↦ z τ)
-              (J i).2 (J j).2 *
-            kroneckerPi
-              (fun s : ZMod N ↦ symPowMatrix D.a (c s • (z (t s))ᵀ.submatrix q.symm q.symm))
-              (J j).1 (J i).1 := by
-  have h_place (s : ZMod N) :
-      ∃ ψ : WeylIndex (D.X 0) (fun _ : Unit ↦ D.columnCount (t s).val) ≃ Monomials (Fin D.k) D.a,
-        ∀ (c : ℂ) (z : Matrix (D.X 0) (D.X 0) ℂ)
-          (i j : WeylIndex (D.X 0) fun _ : Unit ↦ D.columnCount (t s).val),
-          c ^ D.a * schur (fun _ : Unit ↦ D.columnCount (t s).val) (fun _ : Unit ↦ z) i j =
-            symPowMatrix D.a (c • zᵀ.submatrix q.symm q.symm) (ψ j) (ψ i) :=
-    exists_schur_eq_symPowMatrix q (ite_eq_left (h_aPlace s))
-  choose ψ hψ using h_place
-  let J : WeylIndex (D.X 0) D.columnCount ≃
+    WeylIndex (D.X 0) D.columnCount ≃
       Exponents N D.k D.a × WeylIndex (D.X 0) fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ :=
-    (Equiv.piEquivPiSubtypeProd Q _).trans
-      ((t.piCongr fun s ↦ (ψ s).symm.trans (Equiv.piUnique _)).symm.prodCongr (Equiv.refl _))
-  have hJ_fst (i : WeylIndex (D.X 0) D.columnCount) (s : ZMod N) : (J i).1 s = ψ s fun _ ↦
-    i (t s) := rfl
-  have hJ_snd (i : WeylIndex (D.X 0) D.columnCount) (τ : {τ : D.Φ // ¬Q τ}) : (J i).2 τ = i τ := rfl
-  refine ⟨J, fun c z i j ↦ ?_⟩
+  (Equiv.piEquivPiSubtypeProd Q _).trans
+    ((t.piCongr fun s ↦ (schurMonomialEquiv q (ite_eq_left (h_aPlace s))).symm.trans
+      (Equiv.piUnique _)).symm.prodCongr (Equiv.refl _))
+
+/-- In the coordinates of `columnWeylEquiv`, the Schur matrix factors as the transposed
+symmetric powers at the selected places and the Schur matrix outside them. -/
+lemma columnWeylEquiv_spec {P : Parameters} {D : Data P} {N : ℕ} [NeZero N]
+    {Q : D.Φ → Prop} [DecidablePred Q] (q : D.X 0 ≃ Fin D.k) (t : ZMod N ≃ Subtype Q)
+    (h_aPlace : ∀ s : ZMod N, (t s).val ∈ D.aPlaces)
+    (c : ZMod N → ℂ) (z : D.Φ → Matrix (D.X 0) (D.X 0) ℂ)
+    (i j : WeylIndex (D.X 0) D.columnCount) :
+    let J := columnWeylEquiv q t h_aPlace
+    (∏ s : ZMod N, c s) ^ D.a * schur D.columnCount z i j =
+      schur (fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ) (fun τ : {τ : D.Φ // ¬Q τ} ↦ z τ)
+          (J i).2 (J j).2 *
+        kroneckerPi
+          (fun s : ZMod N ↦ symPowMatrix D.a (c s • (z (t s))ᵀ.submatrix q.symm q.symm))
+          (J j).1 (J i).1 := by
+  have hψ (s : ZMod N) := schurMonomialEquiv_spec q (ite_eq_left (h_aPlace s))
+  have hJ_fst (i : WeylIndex (D.X 0) D.columnCount) (s : ZMod N) :
+      ((columnWeylEquiv q t h_aPlace) i).1 s =
+        schurMonomialEquiv q (ite_eq_left (h_aPlace s)) (fun _ ↦ i (t s)) := rfl
+  have hJ_snd (i : WeylIndex (D.X 0) D.columnCount) (τ : {τ : D.Φ // ¬Q τ}) :
+      ((columnWeylEquiv q t h_aPlace) i).2 τ = i τ := rfl
+  change (∏ s : ZMod N, c s) ^ D.a * schur D.columnCount z i j = _
   -- Both Schur matrices are products over places; split the places into `Q` and the others.
   rw [schur_apply_eq_prod .refl, schur_apply_eq_prod .refl,
     ← Fintype.prod_subtype_mul_prod_subtype Q, ← t.prod_comp, ← mul_assoc, ← prod_pow,
     ← prod_mul_distrib, mul_comm]
   simp only [hψ, kroneckerPi, of_apply, hJ_fst, hJ_snd]
 
-/-- Let `S` be a set of infinite places of `E = D.E`. A place `τ` has a chosen complex embedding
-`Φ τ`, and with `ιₚ : ℂ → ℂ_p` it induces a prime `inducedPlace τ` above `p`. Let `γ` be an
-invertible matrix over `E` that lies in `GL(O_v)` for the conjugate `v` of each prime induced by an
-a-place (`D.aPlaces`) in `S`. Embed `γ` by `Φ τ ∘ conj` at `τ`. Then its Schur matrix (`schur`), the
-action on the factor at `S` of the weight space of weight `D.columnCount`, is an invertible matrix
-over `embValRing`, the ring of complex numbers that are integral under `ιₚ`. -/
-lemma exists_schur_eq_map {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+/-- At an a-place, lift the given matrix to the valuation ring of the conjugate place
+and embed its entries in the integral complex numbers. At other places use the identity
+matrix, since the Schur weight has degree zero. -/
+noncomputable def columnLocalMatrix {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {S : D.Φ → Prop} {γ : GL (D.X 0) D.E}
+    (hγ : ∀ τ ∈ D.aPlaces, S τ →
+      localGL (star (inducedPlace τ)) γ ∈ localIntGL (D.X 0) (star (inducedPlace τ)))
+    (τ : Subtype S) : GL (D.X 0) embValRing :=
+  if hτ : τ.val ∈ D.aPlaces then
+    let v : FinPlace D.E := placeOfEmb (weightEmbedding ιₚ τ.val)
+    let ι : valuationRingAt v →+* embValRing :=
+      ((Φ τ.val).comp conj).restrict _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2
+    have h_star : star (inducedPlace τ.val) = v := (placeOfEmb_comp_star _).symm
+    intGL.map ι ⟨γ, localGL_mem_localIntGL_iff.1 (h_star ▸ hγ τ hτ τ.2)⟩
+  else 1
+
+/-- The integral Schur matrix on the chosen places is the untwisted Weyl representation
+of their integral matrices.
+Rewritten from `New.Columns.exists_schur_eq_map`. -/
+noncomputable def columnIntegralSchur {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {S : D.Φ → Prop} [DecidablePred S] {γ : GL (D.X 0) D.E}
     (hγ : ∀ τ ∈ D.aPlaces, S τ →
       localGL (star (inducedPlace τ)) γ ∈ localIntGL (D.X 0) (star (inducedPlace τ))) :
-    ∃ m : GL (WeylIndex (D.X 0) fun τ : Subtype S ↦ D.columnCount τ) embValRing,
-      schur (fun τ : Subtype S ↦ D.columnCount τ)
-          (fun τ : Subtype S ↦ γ.val.map ((Φ τ.val).comp conj)) =
-        m.val.map embValRing.subtype := by
-  have h_place (τ : Subtype S) : ∃ m : GL (D.X 0) embValRing,
+    GL (WeylIndex (D.X 0) fun τ : Subtype S ↦ D.columnCount τ) embValRing :=
+  (MonoidHom.toHomUnits (weylRep (fun τ : Subtype S ↦ D.columnCount τ) 0)) (columnLocalMatrix hγ)
+
+/-- The entries of the integral Schur matrix agree with the Schur matrix over the complex numbers. -/
+lemma columnIntegralSchur_spec {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {S : D.Φ → Prop} [DecidablePred S] {γ : GL (D.X 0) D.E}
+    (hγ : ∀ τ ∈ D.aPlaces, S τ →
+      localGL (star (inducedPlace τ)) γ ∈ localIntGL (D.X 0) (star (inducedPlace τ))) :
+    schur (fun τ : Subtype S ↦ D.columnCount τ)
+        (fun τ : Subtype S ↦ γ.val.map ((Φ τ.val).comp conj)) =
+      (columnIntegralSchur hγ).val.map embValRing.subtype := by
+  have h_place (τ : Subtype S) :
       schur (fun _ : Unit ↦ D.columnCount τ) (fun _ ↦ γ.val.map ((Φ τ.val).comp conj)) =
-        schur (fun _ : Unit ↦ D.columnCount τ) fun _ ↦ m.val.map embValRing.subtype := by
+      schur (fun _ : Unit ↦ D.columnCount τ) (fun _ ↦ (columnLocalMatrix hγ τ).val.map
+        embValRing.subtype) := by
     by_cases hτ : τ.val ∈ D.aPlaces
-    · -- The embedding `Φ τ ∘ conj` maps the valuation ring of its prime `v` into `embValRing`.
-      let v : FinPlace D.E := placeOfEmb (weightEmbedding ιₚ τ.val)
-      have h_star : star (inducedPlace τ.val) = v := (placeOfEmb_comp_star _).symm
-      obtain ⟨m, hm⟩ : γ ∈ intGL (D.X 0) (valuationRingAt v).toSubring := by
-        rw [← localGL_mem_localIntGL_iff, ← h_star]
-        exact hγ τ hτ τ.2
-      let ι : valuationRingAt v →+* embValRing :=
-        ((Φ τ.val).comp conj).restrict _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2
-      refine ⟨GeneralLinearGroup.map ι m, ?_⟩
-      rw [← hm]
+    · rw [columnLocalMatrix, dite_eq_left hτ]
       rfl
-    · -- In degree `0` the Schur matrix does not depend on its argument: take the scalar `0`.
+    · rw [columnLocalMatrix, dite_eq_right hτ]
       have q : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0, Data.n])
-      obtain ⟨ψ, hψ⟩ := exists_schur_eq_symPowMatrix q (ite_eq_right hτ)
+      let ψ := schurMonomialEquiv q (b := 0) (ite_eq_right hτ)
+      have hψ := schurMonomialEquiv_spec q (b := 0) (ite_eq_right hτ)
       have h_const (z : Matrix (D.X 0) (D.X 0) ℂ)
-        (i j : WeylIndex (D.X 0) fun _ : Unit ↦ D.columnCount τ) :
-          schur (fun _ : Unit ↦ D.columnCount τ) (fun _ ↦ z) i j = symPowMatrix 0 0 (ψ j)
-            (ψ i) := by
-        simpa using hψ 0 z i j
-      exact ⟨1, Matrix.ext fun i j ↦ (h_const _ i j).trans (h_const _ i j).symm⟩
-  choose m hm using h_place
-  obtain ⟨M, hM⟩ : IsUnit (schur (fun τ : Subtype S ↦ D.columnCount τ) fun τ ↦ (m τ).val) := by
-    simpa [weylRep] using (Group.isUnit m).map (weylRep (fun τ : Subtype S ↦ D.columnCount τ) 0)
-  refine ⟨M, Matrix.ext fun i j ↦ ?_⟩
-  rw [hM, ← schur_map .refl, schur_apply_eq_prod .refl, schur_apply_eq_prod .refl]
-  simp only [hm]
+          (i j : WeylIndex (D.X 0) fun _ : Unit ↦ D.columnCount τ) :
+          schur (fun _ : Unit ↦ D.columnCount τ) (fun _ ↦ z) i j =
+            symPowMatrix 0 0 (ψ j) (ψ i) := by
+        simpa only [pow_zero, one_mul, zero_smul, ψ] using hψ 0 z i j
+      exact Matrix.ext fun i j ↦ (h_const _ i j).trans (h_const _ i j).symm
+  have h_val : (columnIntegralSchur hγ).val =
+      schur (fun τ : Subtype S ↦ D.columnCount τ) fun τ ↦ (columnLocalMatrix hγ τ).val := by
+    change weylRep _ 0 (columnLocalMatrix hγ) = _
+    simp [weylRep]
+  rw [h_val, ← schur_map .refl]
+  refine Matrix.ext fun i j ↦ ?_
+  rw [schur_apply_eq_prod .refl, schur_apply_eq_prod .refl]
+  simp only [h_place]
 
 section Columns
 
@@ -803,26 +833,18 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
     nonempty_heckeEdges r (D.levelX 0) hl q (hΛ.natCast_mem_asIdeal hlΛ)
   have h_aPlace (i : ZMod N) : (t i).val ∈ D.aPlaces := ((hQ (t i)).1 (t i).2).1
   let H : Type := WeylIndex (D.X 0) fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ
-  obtain ⟨J, hJ⟩ : ∃ J : WeylIndex (D.X 0) D.columnCount ≃ Exponents N D.k D.a × H,
-      ∀ (c : ZMod N → ℂ) (z : D.Φ → Matrix (D.X 0) (D.X 0) ℂ)
-        (i j : WeylIndex (D.X 0) D.columnCount),
-        (∏ s : ZMod N, c s) ^ D.a * schur D.columnCount z i j =
-          schur (fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ) (fun τ ↦ z τ) (J i).2 (J j).2 *
-            kroneckerPi (fun s : ZMod N ↦
-              symPowMatrix D.a (c s • (z (t s))ᵀ.submatrix C.numbering.symm C.numbering.symm))
-              (J j).1 (J i).1 :=
-    exists_weylIndex_equiv C.numbering t h_aPlace
-  have h_off (e : ClassEdges (D.levelX 0) l D.k r) :
-      ∃ m : GL H embValRing,
-        schur (fun τ : {τ : D.Φ // ¬Q τ} ↦ D.columnCount τ)
-          (fun τ ↦ (C.rationalPart e).val.val.map ((Φ τ.val).comp conj)) =
-            m.val.map embValRing.subtype := by
-    refine exists_schur_eq_map fun τ hτ hτQ ↦ ?_
+  let J := columnWeylEquiv C.numbering t h_aPlace
+  have hJ := columnWeylEquiv_spec C.numbering t h_aPlace
+  have h_off (e : ClassEdges (D.levelX 0) l D.k r) (τ : D.Φ) (hτ : τ ∈ D.aPlaces)
+      (hτQ : ¬Q τ) :
+      localGL (star (inducedPlace τ)) (C.rationalPart e).val ∈
+        localIntGL (D.X 0) (star (inducedPlace τ)) := by
     obtain ⟨h_ne, h_ne_star⟩ : inducedPlace τ ≠ l ∧ inducedPlace τ ≠ star l := by
       simpa [hQ, hτ] using hτQ
     exact C.localGL_rationalPart_mem_localIntGL e (by simpa using D.p_mem_inducedPlace τ)
       (star_involutive.eq_iff.not.2 h_ne_star) (by rwa [star_star])
-  choose m hm using h_off
+  let m (e : ClassEdges (D.levelX 0) l D.k r) : GL H embValRing := columnIntegralSchur (h_off e)
+  have hm (e : ClassEdges (D.levelX 0) l D.k r) := columnIntegralSchur_spec (h_off e)
   let 𝓔 : EdgeCoordinates (valuationRingAt l) embValRing D.k r (StdClasses (D.levelX 0)) H :=
     { origin := C.origin
       originBasisChange := C.originBasisChange

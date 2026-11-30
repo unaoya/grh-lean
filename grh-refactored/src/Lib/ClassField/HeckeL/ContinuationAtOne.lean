@@ -301,7 +301,13 @@ lemma integral_mul_finIdeleAbs_rpow_eq_eulerProd_mul (hψ : IsHeckeOfType ψ n)
   obtain ⟨χ, hχ_zero, hχ_prime, hχ_norm⟩ := hψ.exists_monoidHom_asIdeal_eq_heckeCoeff S
   -- The divisor map `d`: `x` is integral at `w` exactly when the exponent of `w` in `d x` is
   -- nonnegative, the kernel is `Ô^×`, and a uniformiser at `w` goes to the prime `w`.
-  obtain ⟨d, hd_count, hd_ker, hd_unif, -⟩ := exists_idele_divisor_hom (K := K)
+  let d := ideleDivisor (K := K)
+  have hd_count (a : (𝔸f K)ˣ) (w : FinPlace K) : v (a.val w) ≤ 1 ↔ 0 ≤ count K w (d a).val :=
+    (ideleDivisor_spec (K := K)).1 a w
+  have hd_ker : d.ker = idelesUnitOff ∅ := (ideleDivisor_spec (K := K)).2.1
+  have hd_unif (w : FinPlace K) : d (locIdele w (uniformizer w)) =
+      FractionalIdeal.mk0 K ⟨w.asIdeal, mem_nonZeroDivisors_of_ne_zero w.ne_bot⟩ :=
+    (ideleDivisor_spec (K := K)).2.2.1 w
   have h_integral {x : (𝔸f K)ˣ} {I : Ideal (𝓞 K)} (hx : (d x).val = I) : x.val ∈ Ô K :=
     mem_Ô.mpr fun w ↦ (hd_count x w).mpr (by simp [hx, count_coe_nonneg])
   set W : Set (𝔸f K)ˣ := (idelesUnitOff ∅ : Subgroup (𝔸f K)ˣ) ∩ V with hW

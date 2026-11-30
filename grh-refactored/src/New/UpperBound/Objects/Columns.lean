@@ -4,8 +4,8 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.General.Algebra.LevelModulus
-public import New.UpperBound.Objects.LiftChains
-public import New.UpperBound.Objects.Weights
+public import New.Foundation.Objects.LiftChains
+public import New.Foundation.Objects.Weights
 public import New.UpperBound.Seesaw.AdmissibleCombinations
 
 /-!

@@ -197,20 +197,18 @@ lemma linkIsometry_comp_indexX₀ (hy : y ∈ framePerp γ) :
     linkIsometry_linkSource (linkMatrix_mulVec_mem_link hy_perp)
   rwa [linkSource_linkMatrix_mulVec, linkTarget_linkMatrix_mulVec, hy_z, hγy_z] at h_image
 
-/-- Let `Υ_γ` be the link isometry of `X₀ ⊥ E z⁺`, where `z⁺` is a vector of norm `N`: for `y`
-orthogonal to `A` and `γ A` it sends `y₀ + λ z⁺` to `y₀' + λ' z⁺`, where `y₀`, `y₀'` are the
-`X₀`-parts of `y`, `γ⁻¹ y` and `λ'`, `λ` their coordinates at `z_N`. Then every `v` in `X₀` is the
-`X₀`-part of some such `y` with `λ = 0`, and the coefficient of `Υ_γ v` at `z⁺` is `λ'`. -/
-lemma exists_mem_isotropicPerp_comp_eq (γ : S.G E) (v : 𝔰.κ → E) :
-    ∃ y ∈ isotropicPerp γ, y ∘ 𝔰.indexX₀ = v ∧ (γ⁻¹.val.val *ᵥ y) 𝔰.z = 0 ∧
-      linkIsometry γ (v ⊕ᵥ 0) (inr ()) = y 𝔰.z := by
-  obtain ⟨⟨y, hy⟩, h_source⟩ : ∃ y : isotropicPerp γ, perpToPositive γ y = v ⊕ᵥ 0 :=
-    (ker_perpToPositive_and_surjective γ).2.2 _
+/-- A lift of `v ⊕ᵥ 0` through `perpToPositive` has `X₀` coordinates `v` and zero `z`
+coordinate after applying `γ⁻¹`. Its `z` coordinate is determined by the link isometry.
+Rewritten from `New.Filling.exists_mem_isotropicPerp_comp_eq`. -/
+lemma perpToPositive_lift_spec {y : isotropicPerp γ} {v : 𝔰.κ → E}
+    (h_source : perpToPositive γ y = v ⊕ᵥ 0) :
+    y.val ∘ 𝔰.indexX₀ = v ∧ (γ⁻¹.val.val *ᵥ y.val) 𝔰.z = 0 ∧
+      linkIsometry γ (v ⊕ᵥ 0) (inr ()) = y.val 𝔰.z := by
   rw [perpToPositive_apply] at h_source
-  have h_link : linkIsometry γ (v ⊕ᵥ 0) = linkTarget E 𝔰 (linkMatrix γ *ᵥ y) := by
-    rw [← h_source, linkIsometry_linkSource (linkMatrix_mulVec_mem_link hy)]
+  have h_link : linkIsometry γ (v ⊕ᵥ 0) = linkTarget E 𝔰 (linkMatrix γ *ᵥ y.val) := by
+    rw [← h_source, linkIsometry_linkSource (linkMatrix_mulVec_mem_link y.property)]
   rw [linkSource_linkMatrix_mulVec] at h_source
-  refine ⟨y, hy, funext fun i ↦ congrFun h_source (inl i), congrFun h_source (inr ()), ?_⟩
+  refine ⟨funext fun i ↦ congrFun h_source (inl i), congrFun h_source (inr ()), ?_⟩
   rw [h_link, linkTarget_linkMatrix_mulVec, elim_inr]
 
 /-- The image of the map `framePerpToX₀ γ` (`y ↦ y₀`, taking the coordinates in `X₀`) is
@@ -223,19 +221,9 @@ theorem range_framePerpToX₀ (γ : S.G E) : (framePerpToX₀ γ).range = linked
   refine ⟨?_, fun hv ↦ ?_⟩
   · rintro ⟨⟨y, hy⟩, rfl⟩
     rw [framePerpToX₀_apply, linkIsometry_comp_indexX₀ hy, elim_inr, Pi.zero_apply]
-  · obtain ⟨y, hy_perp, hy_X₀, hγy_z, h_link⟩ := exists_mem_isotropicPerp_comp_eq γ v
-    exact ⟨⟨y, mem_framePerp.2 ⟨hy_perp, h_link.symm.trans hv, hγy_z⟩⟩, hy_X₀⟩
-
-/-- The map `y ↦ y₀` from `(A⁺_γ)^⊥` to `X₀` sends the form `S.ratGram` of the whole space to the
-standard hermitian product of `X₀`. -/
-theorem form_framePerpToX₀ (y y' : framePerp γ) :
-    star (framePerpToX₀ γ y) ⬝ᵥ framePerpToX₀ γ y' = star y.val ⬝ᵥ S.ratGram *ᵥ y'.val := by
-  obtain ⟨hy_perp, hy_z, -⟩ := mem_framePerp.1 y.2
-  obtain ⟨hy_dual, -⟩ := mem_isotropicPerp.1 hy_perp
-  obtain ⟨hy'_dual, -⟩ := mem_isotropicPerp.1 (mem_framePerp.1 y'.2).1
-  -- The product of `y` and `y'` is that of their middle blocks, and the `z_N`-part of `y` vanishes.
-  rw [ratGram_form_of_eStar_eq_zero hy_dual hy'_dual, dotProduct_ratMiddle_mulVec_eq_sum_sub, hy_z]
-  simp [framePerpToX₀_apply, dotProduct]
+  · obtain ⟨y, hy⟩ := (ker_perpToPositive_and_surjective γ).2.2 (v ⊕ᵥ 0)
+    obtain ⟨hy_X₀, hγy_z, h_link⟩ := perpToPositive_lift_spec hy
+    exact ⟨⟨y.val, mem_framePerp.2 ⟨y.property, h_link.symm.trans hv, hγy_z⟩⟩, hy_X₀⟩
 
 /-- The space `I_γ = A ∩ γ A` is orthogonal to both frames. -/
 lemma commonIsotropic_le_framePerp (γ : S.G E) : commonIsotropic γ ≤ framePerp γ := by
@@ -259,20 +247,6 @@ theorem ker_framePerpToX₀ (γ : S.G E) :
       simp [funext_iff]
     _ ↔ (⟨y, hy⟩ : framePerp γ) ∈ (commonIsotropic γ).submoduleOf (framePerp γ) := by
       simp [h_ker, Submodule.submoduleOf]
-
-/-- A vector `y` of `framePerp γ = (A⁺_γ)^⊥` is isotropic for the form `S.ratGram` if and only if it
-lies in `commonIsotropic γ = A ∩ γ A`, where `A = ⟨e_1, …, e_ϱ⟩`. -/
-lemma form_self_eq_zero_iff_mem_commonIsotropic (hy : y ∈ framePerp γ) :
-    star y ⬝ᵥ S.ratGram *ᵥ y = 0 ↔ y ∈ commonIsotropic γ := by
-  have h_ker : framePerpToX₀ γ ⟨y, hy⟩ = 0 ↔ y ∈ commonIsotropic γ := by
-    simp [← LinearMap.mem_ker, ker_framePerpToX₀, Submodule.submoduleOf]
-  rw [← h_ker, ← form_framePerpToX₀ ⟨y, hy⟩ ⟨y, hy⟩]
-  refine ⟨fun h_norm ↦ ?_, fun h ↦ by rw [h, dotProduct_zero]⟩
-  -- The form of `X₀ ⊥ E z⁺` has no nonzero isotropic vector, hence neither has that of `X₀`.
-  have h_zero : (framePerpToX₀ γ ⟨y, hy⟩ ⊕ᵥ 0 : 𝔰.MiddleIndex → E) = 0 :=
-    eq_zero_of_positiveGram_form_eq_zero (S := S)
-      (by rw [dotProduct_positiveGram_mulVec_eq_sum_add]; simpa [dotProduct] using h_norm)
-  exact funext fun i ↦ congrFun h_zero (inl i)
 
 omit [CMType E] in
 /-- The space `M A`, spanned by `M e_1, …, M e_ϱ`, lies in `M A⁺`, the span of the columns of
@@ -395,9 +369,10 @@ lemma HasCellRank.linkedX₀_eq_top {j : Fin (𝔰.ϱ + 2)} (h_rank : S.HasCellR
   have hj_le : j.val ≤ 𝔰.ϱ := h_rank.le_of_termDisc_eq_zero h_disc
   obtain ⟨⟨ζ, hζ, h_pairs⟩, -, -⟩ := h_rank
   refine Submodule.eq_top_iff'.2 fun v ↦ ?_
-  obtain ⟨y, hy, -, hγy_z, h_link⟩ := exists_mem_isotropicPerp_comp_eq γ v
+  obtain ⟨y, hy⟩ := (ker_perpToPositive_and_surjective γ).2.2 (v ⊕ᵥ 0)
+  obtain ⟨-, hγy_z, h_link⟩ := perpToPositive_lift_spec hy
   -- Here `0 = λ = ζ̄ λ'` with `ζ̄ ≠ 0`, so `λ' = 0`.
-  rw [inv_mulVec_z_eq_of_pairOccursAt (h_pairs 𝔰.top hj_le) hy] at hγy_z
+  rw [inv_mulVec_z_eq_of_pairOccursAt (h_pairs 𝔰.top hj_le) y.property] at hγy_z
   rw [mem_linkedX₀, h_link]
   exact (mul_eq_zero_iff_left (right_ne_zero_of_mul_eq_one hζ)).1 hγy_z
 
@@ -618,27 +593,6 @@ lemma HasCellRank.isLeast_normOnePairOccursFrom {j : Fin (𝔰.ϱ + 2)} (h_rank 
     (h_above b (Fin.lt_def.2 (hij.trans_le hb))).right
   exact h_minor (leadingMinor_eq_zero_of_mulVec_eq_zero hx'_ne h_products hx'_above)
 
-/-- Let `E` contain a primitive root of unity of order `5040`. Let `S.CharsAgree γ` hold: the
-character `unipotentChar` takes the same value at `u` and at `γ⁻¹ u γ` for every rational `u` in
-`U₀ ∩ γ U₀ γ⁻¹`. Let `j` be least with `NormOnePairOccursFrom j γ`: for one `ζ` with `ζ ζ̄ = 1`, at
-every index from `j` on, the flags of the frame `e_1, …, e_ϱ, z_N` and of its image under `γ` share
-a vector with leading coefficients `ζ` and `1`. Then `flagSpan 1 j`, the span of the first `j` frame
-vectors, meets `colSpan (frameImage γ)`, the span of the image of the frame under `γ`, only in
-`0`. -/
-lemma CharsAgree.disjoint_flagSpan_one {j : Fin (𝔰.ϱ + 2)} [HasPrimitiveRoot5040 E]
-    (h_agree : S.CharsAgree γ) (h_least : IsLeast {i : ℕ | NormOnePairOccursFrom i γ} j.val) :
-    Disjoint (flagSpan 1 j)
-      (colSpan (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))) := by
-  refine Submodule.disjoint_def.2 fun w hw hw' ↦ ?_
-  obtain ⟨x, hx, rfl⟩ := mem_flagSpan.1 hw
-  obtain ⟨x', hx' : frameImage γ *ᵥ x' = frameImage 1 *ᵥ x⟩ := hw'
-  by_contra h_ne
-  have hx_ne : x ≠ 0 := fun h ↦ h_ne (by rw [h, mulVec_zero])
-  let l := topFrameIndex x x'
-  obtain ⟨hl, hxl : x l ≠ 0, -⟩ := h_agree.topFrameIndex_common h_least
-    hx'.symm hx_ne
-  exact hxl (hx l hl)
-
 /-- Let `E` contain a primitive root of unity of order `5040`. Let `γ` satisfy `S.CharsAgree γ`: the
 character `unipotentChar` takes the same value at `u` and at `γ⁻¹uγ` for every rational `u` in
 `U₀ ∩ γU₀γ⁻¹`. Let `j` be least with `NormOnePairOccursFrom j γ`: for one `ζ` with `ζ ζ̄ = 1`, at
@@ -658,14 +612,6 @@ lemma CharsAgree.disjoint_flagSpan_coe {j : Fin (𝔰.ϱ + 2)} [HasPrimitiveRoot
   obtain ⟨hl, -, hx'l : x' l ≠ 0⟩ := h_agree.topFrameIndex_common h_least hx
     hx_ne
   exact hx'l (hx' l hl)
-
-/-- Let `gr(γ) = S.termDisc γ` vanish and let `γ` have the cell rank `j`. Then `A = A_{≤j} + I_γ`,
-where `A = ⟨e_1, …, e_ϱ⟩`, `A_{≤j} = ⟨e_1, …, e_j⟩` and `I_γ = A ∩ γ A`. -/
-theorem HasCellRank.flagSpan_one_sup_commonIsotropic {j : Fin (𝔰.ϱ + 2)}
-    (h_rank : S.HasCellRank j γ) (h_disc : S.termDisc γ = 0) :
-    flagSpan 1 j ⊔ commonIsotropic γ = isotropicSpan 1 :=
-  h_rank.normOnePairOccursFrom.flagSpan_one_sup_commonIsotropic
-    (h_rank.le_of_termDisc_eq_zero h_disc)
 
 /-- Let `gr(γ) = S.termDisc γ` vanish and let `γ` have the cell rank `j`. Then
 `γ A = γ A_{≤j} + I_γ`, where `A = ⟨e_1, …, e_ϱ⟩`, `A_{≤j} = ⟨e_1, …, e_j⟩` and `I_γ = A ∩ γ A`. -/

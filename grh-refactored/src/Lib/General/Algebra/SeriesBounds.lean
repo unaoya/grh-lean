@@ -2,6 +2,7 @@ module
 
 public import Lib.CM.FormalGroup.IntegralParameter
 public import Lib.General.Algebra.AbsIntegrallyClosed
+public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 
 /-!
 # Integrality of exponentials, logarithms and roots of power series
@@ -56,9 +57,161 @@ infinite, there is a point at which none of the reductions vanishes.
 section IntegralityPrinciple
 
 open Finset IsLocalRing MvPolynomial New.Variety.IsAbsIntegrallyClosed
+open scoped NNRat
+
+/-- A nonzero polynomial cannot vanish everywhere on a grid with more points per direction than
+its total degree. -/
+lemma New.exists_eval_ne_zero_on_grid {F : Type*} [Field F] {d : ℕ}
+    {P : MvPolynomial (Fin d) F} (hP : P ≠ 0) (S : Finset F)
+    (h_degree : P.totalDegree < S.card) :
+    ∃ x : Fin d → F, (∀ j, x j ∈ S) ∧ eval x P ≠ 0 := by
+  classical
+  by_contra! h
+  have h_filter :
+      {x ∈ Fintype.piFinset (fun _ : Fin d ↦ S) | eval x P = 0} =
+        Fintype.piFinset (fun _ : Fin d ↦ S) :=
+    Finset.filter_eq_self.2 fun x hx ↦ h x (Fintype.mem_piFinset.1 hx)
+  have h_card_pos : (0 : ℚ≥0) < S.card := by
+    exact_mod_cast (Nat.zero_lt_of_lt h_degree)
+  have h_bound := schwartz_zippel_totalDegree hP S
+  simp only [h_filter, Fintype.card_piFinset_const, Nat.cast_pow,
+    div_self (pow_ne_zero _ h_card_pos.ne')] at h_bound
+  have h_lt : (P.totalDegree : ℚ≥0) / S.card < 1 :=
+    (div_lt_one₀ h_card_pos).2 (by exact_mod_cast h_degree)
+  exact h_lt.not_ge h_bound
+
+/-- The ordered grid can be searched by testing the product of the reduced polynomials. -/
+lemma New.exists_integralGridIndex {K : Type*} [Field K] (v : Valuation K NNReal)
+    {n d m M : ℕ} {g : Fin n → MvPolynomial (Fin d) v.valuationSubring}
+    (points : Fin m → v.valuationSubring) (gridOrder : Fin M ≃ (Fin d → Fin m))
+    (h_distinct : Function.Injective (residue v.valuationSubring ∘ points))
+    (h_reduction : ∀ i : Fin n, map (residue v.valuationSubring) (g i) ≠ 0)
+    (h_degree : (∏ i : Fin n, map (residue v.valuationSubring) (g i)).totalDegree < m) :
+    ∃ k : Fin M, eval (fun j ↦ residue v.valuationSubring (points (gridOrder k j)))
+      (∏ i : Fin n, map (residue v.valuationSubring) (g i)) ≠ 0 := by
+  classical
+  let P := ∏ i : Fin n, map (residue v.valuationSubring) (g i)
+  let red := residue v.valuationSubring ∘ points
+  let S := Finset.univ.image red
+  have h_card : S.card = m := by
+    change (Finset.univ.image red).card = m
+    rw [Finset.card_image_of_injective _ (show red.Injective from h_distinct), card_univ, Fintype.card_fin]
+  obtain ⟨x, hx, h_eval⟩ :=
+    exists_eval_ne_zero_on_grid (P := P) (Finset.prod_ne_zero_iff.2 fun i _ ↦ h_reduction i) S
+      (h_card ▸ h_degree)
+  let toS (i : Fin m) : S := ⟨red i, Finset.mem_image_of_mem red (mem_univ i)⟩
+  have h_surj : Function.Surjective toS := by
+    intro y
+    obtain ⟨i, -, hi⟩ := Finset.mem_image.1 y.property
+    exact ⟨i, Subtype.ext hi⟩
+  obtain ⟨lift, h_lift⟩ := h_surj.hasRightInverse
+  let gridPoint (j : Fin d) : Fin m := lift ⟨x j, hx j⟩
+  refine ⟨gridOrder.symm gridPoint, ?_⟩
+  change eval (fun j ↦ red (gridOrder (gridOrder.symm gridPoint) j)) P ≠ 0
+  rw [Equiv.apply_symm_apply]
+  have h_point : (fun j ↦ red (gridPoint j)) = x :=
+    funext fun j ↦ congrArg Subtype.val (h_lift ⟨x j, hx j⟩)
+  rwa [h_point]
+
+/-- Search the supplied grid in order for a point where every normalized polynomial evaluates to a
+unit. The degree bound ensures the search terminates with a point.
+Rewritten from `New.exists_val_coeff_le_val_eval`. -/
+noncomputable def New.integralEvalPointOfGrid {K : Type*} [Field K] (v : Valuation K NNReal)
+    [DecidableEq (ResidueField v.valuationSubring)]
+    {n d m M : ℕ} {g : Fin n → MvPolynomial (Fin d) v.valuationSubring}
+    (points : Fin m → v.valuationSubring) (gridOrder : Fin M ≃ (Fin d → Fin m))
+    (h_distinct : Function.Injective (residue v.valuationSubring ∘ points))
+    (h_reduction : ∀ i : Fin n, map (residue v.valuationSubring) (g i) ≠ 0)
+    (h_degree : (∏ i : Fin n, map (residue v.valuationSubring) (g i)).totalDegree < m) :
+    Fin d → v.valuationSubring :=
+  fun j ↦ points (gridOrder (Fin.find _
+    (exists_integralGridIndex v points gridOrder h_distinct h_reduction h_degree)) j)
+
+/-- Evaluating a normalized polynomial at a unit value bounds the valuations of its coefficients. -/
+private lemma val_coeff_le_val_eval_of_isUnit {K σ : Type*} [Field K]
+    (v : Valuation K NNReal) {f : MvPolynomial σ K} {g : MvPolynomial σ v.valuationSubring}
+    {c : K} {y : σ → v.valuationSubring} (h_scale : f = c • g.map (algebraMap _ K))
+    (h_unit : IsUnit (eval y g)) (t : σ →₀ ℕ) :
+    v (f.coeff t) ≤ v (eval (algebraMap v.valuationSubring K ∘ y) f) := by
+  have h_le : v (algebraMap v.valuationSubring K (g.coeff t)) ≤
+      v (algebraMap v.valuationSubring K (eval y g)) :=
+    (Valuation.integer.integers v).le_of_dvd h_unit.dvd
+  grw [h_scale, coeff_smul, coeff_map, smul_eval, eval_map, ← eval₂_comp, smul_eq_mul, map_mul,
+    map_mul, h_le]
+
+/-- The point found on the grid realizes all the coefficient valuation bounds. -/
+lemma New.integralEvalPointOfGrid_spec {K : Type*} [Field K] (v : Valuation K NNReal)
+    [DecidableEq (ResidueField v.valuationSubring)]
+    {n d m M : ℕ} {f : Fin n → MvPolynomial (Fin d) K}
+    {g : Fin n → MvPolynomial (Fin d) v.valuationSubring} {c : Fin n → K}
+    (h_scale : ∀ i, f i = c i • (g i).map (algebraMap v.valuationSubring K))
+    (points : Fin m → v.valuationSubring) (gridOrder : Fin M ≃ (Fin d → Fin m))
+    (h_distinct : Function.Injective (residue v.valuationSubring ∘ points))
+    (h_reduction : ∀ i : Fin n, map (residue v.valuationSubring) (g i) ≠ 0)
+    (h_degree : (∏ i : Fin n, map (residue v.valuationSubring) (g i)).totalDegree < m)
+    (i : Fin n) (t : Fin d →₀ ℕ) :
+    let y := integralEvalPointOfGrid v points gridOrder h_distinct h_reduction h_degree
+    v ((f i).coeff t) ≤ v (eval (algebraMap v.valuationSubring K ∘ y) (f i)) := by
+  let y := integralEvalPointOfGrid v points gridOrder h_distinct h_reduction h_degree
+  have h_eval : eval (residue v.valuationSubring ∘ y)
+      (∏ i : Fin n, map (residue v.valuationSubring) (g i)) ≠ 0 :=
+    Fin.find_spec (exists_integralGridIndex v points gridOrder h_distinct h_reduction h_degree)
+  rw [map_prod, Finset.prod_ne_zero_iff] at h_eval
+  have h_unit : IsUnit (eval y (g i)) := by
+    rw [← residue_ne_zero_iff_isUnit]
+    simpa [eval_map, ← eval₂_comp] using h_eval i (mem_univ i)
+  exact val_coeff_le_val_eval_of_isUnit v (h_scale i) h_unit t
+
+/-- Divide a polynomial by a specified nonzero coefficient of greatest valuation, so the
+normalized coefficients belong to the valuation ring.
+Rewritten from `New.exists_val_coeff_le_val_eval`. -/
+noncomputable def New.valuationNormalizedPolynomial {K σ : Type*} [Field K]
+    (v : Valuation K NNReal) (f : MvPolynomial σ K) (k : σ →₀ ℕ)
+    (h_max : ∀ i ∈ f.support, v.valuationSubring.valuation (f.coeff i) ≤
+      v.valuationSubring.valuation (f.coeff k)) : MvPolynomial σ v.valuationSubring :=
+  ∑ i ∈ f.support.attach, monomial i.val
+    ⟨f.coeff i.val / f.coeff k, by
+      by_cases h_zero : f.coeff k = 0
+      · simp [h_zero]
+      · obtain ⟨q, hq⟩ := (v.valuationSubring.valuation_le_iff _ _).1 (h_max i.val i.property)
+        rw [← hq, mul_div_cancel_right₀ _ h_zero]
+        exact q.property⟩
+
+/-- The normalized polynomial has nonzero reduction and reconstructs the original polynomial. -/
+lemma New.valuationNormalizedPolynomial_spec {K σ : Type*} [Field K]
+    (v : Valuation K NNReal) (f : MvPolynomial σ K) {k : σ →₀ ℕ} (hk : k ∈ f.support)
+    (h_max : ∀ i ∈ f.support, v.valuationSubring.valuation (f.coeff i) ≤
+      v.valuationSubring.valuation (f.coeff k)) :
+    let g := valuationNormalizedPolynomial v f k h_max
+    map (residue v.valuationSubring) g ≠ 0 ∧ f = f.coeff k • g.map (algebraMap _ K) := by
+  classical
+  let g := valuationNormalizedPolynomial v f k h_max
+  have hk_ne := mem_support_iff.1 hk
+  have hg (i : σ →₀ ℕ) : (g.coeff i).val = f.coeff i / f.coeff k := by
+    rw [show g = valuationNormalizedPolynomial v f k h_max from rfl,
+      valuationNormalizedPolynomial, coeff_sum]
+    by_cases hi : i ∈ f.support
+    · rw [Finset.sum_eq_single (⟨i, hi⟩ : f.support)]
+      · simp
+      · intro j _ hji
+        rw [coeff_monomial, ite_eq_right]
+        exact fun h ↦ hji (Subtype.ext h)
+      · simp
+    · have hs (j : f.support) : j.val ≠ i := fun h ↦ hi (h ▸ j.property)
+      simp [coeff_monomial, hs, notMem_support_iff.1 hi]
+  change map (residue v.valuationSubring) g ≠ 0 ∧ f = f.coeff k • g.map (algebraMap _ K)
+  refine ⟨?_, ?_⟩
+  · have h_one : g.coeff k = 1 := Subtype.ext (by simp [hg, hk_ne])
+    exact ne_of_apply_ne (·.coeff k) (by simp [coeff_map, h_one])
+  · apply MvPolynomial.ext
+    intro i
+    rw [coeff_smul, coeff_map, smul_eq_mul]
+    change f.coeff i = f.coeff k * (g.coeff i).val
+    rw [hg, mul_comm, div_mul_cancel₀ _ hk_ne]
 
 /-- Over an algebraically closed valued field there is an integral point at which each of finitely
-many polynomials takes a value at least as large as all its coefficients. -/
+many polynomials takes a value at least as large as all its coefficients.
+HANDOFF: use `New.integralEvalPointOfGrid` and its specification when integral grid points are supplied. -/
 lemma New.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlgClosed K]
     (v : Valuation K NNReal) (f : Fin n → MvPolynomial σ K) :
     ∃ y : σ → v.valuationSubring,
@@ -71,24 +224,11 @@ lemma New.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlg
   set V : ValuationSubring K := v.valuationSubring
   have h_scale (q : MvPolynomial σ K) :
       ∃ (c : K) (g : MvPolynomial σ V), map (residue V) g ≠ 0 ∧ q = c • g.map (algebraMap V K) := by
-    -- A coefficient `q.coeff k` of largest valuation divides the others, with quotients `w m`.
-    obtain ⟨k, hk⟩ : ∃ k : σ →₀ ℕ, ∀ m ∈ q.support,
-        V.valuation (q.coeff m) ≤ V.valuation (q.coeff k) :=
-      Set.exists_upper_bound_image q.support (V.valuation ∘ q.coeff) (Set.toFinite _)
-    have h_dvd : ∀ m ∈ q.support, ∃ w : V, (w : K) * q.coeff k = q.coeff m :=
-      fun m hm ↦ (V.valuation_le_iff _ _).1 (hk m hm)
-    choose! w hw using h_dvd
-    let g : MvPolynomial σ V := monomial k 1 + ∑ d ∈ q.support.erase k, monomial d (w d)
-    have h_coeff (d : σ →₀ ℕ) :
-        g.coeff d = if k = d then 1 else if d ∈ q.support then w d else 0 := by
-      obtain rfl | hkd := eq_or_ne k d <;> simp [g, coeff_monomial, eq_comm, *]
-    refine ⟨q.coeff k, g, ne_of_apply_ne (·.coeff k) (by simp [coeff_map, h_coeff]), ?_⟩
-    ext d
-    rw [coeff_smul, coeff_map, h_coeff]
-    split_ifs with hkd hd
-    · simp [hkd]
-    · simp [← hw d hd, mul_comm]
-    · simpa using hd
+    obtain rfl | hq := eq_or_ne q 0
+    · exact ⟨0, 1, by simp, by simp⟩
+    obtain ⟨k, hk, h_max⟩ :=
+      q.support.exists_max_image (V.valuation ∘ q.coeff) (support_nonempty.2 hq)
+    exact ⟨q.coeff k, _, valuationNormalizedPolynomial_spec v q hk h_max⟩
   -- Now `f i = c i • g i`, and the reduction of each `g i` is not zero.
   choose c g hg hfg using fun i : Fin n ↦ h_scale (f i)
   have : IsAlgClosed (ResidueField V) :=
@@ -102,12 +242,7 @@ lemma New.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlg
     rw [map_prod, map_zero, prod_ne_zero_iff] at hy₀
     rw [← residue_ne_zero_iff_isUnit]
     simpa [eval_map, ← eval₂_comp] using hy₀ i (mem_univ i)
-  refine ⟨y, fun i m ↦ ?_⟩
-  -- The factor `c i` is common, and the unit `eval y (g i)` divides every coefficient of `g i`.
-  have h_le : v (algebraMap V K ((g i).coeff m)) ≤ v (algebraMap V K (eval y (g i))) :=
-    (Valuation.integer.integers v).le_of_dvd (h_unit i).dvd
-  grw [hfg i, coeff_smul, coeff_map, smul_eval, eval_map, ← eval₂_comp, smul_eq_mul, map_mul,
-    map_mul, h_le]
+  exact ⟨y, fun i m ↦ val_coeff_le_val_eval_of_isUnit v (hfg i) (h_unit i) m⟩
 
 end IntegralityPrinciple
 

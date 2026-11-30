@@ -3,6 +3,7 @@ module
 public import Lib.ClassField.Places.Ideles
 public import Lib.Adelic.Unitary.MatrixConstructions
 public import Lib.Adelic.Adeles.IdeleMaps
+public import Lib.General.LinearAlgebra.AdelicPairSplitCore
 
 /-!
 # The module of an idele, Haar measure scaling and the norm map on finite adeles
@@ -314,7 +315,7 @@ lemma map_mulVec_haar_finAdele (μ : Measure (n → 𝔸f E)) [IsAddHaarMeasure 
     _ = ENNReal.ofReal (distribHaarChar (n → 𝔸f E) a : ℝ)⁻¹ • μ :=
       map_smul_eq_inv_distribHaarChar_smul a
     _ = ENNReal.ofReal (genIndex a.det.val) • μ := by
-      rw [inv_distribHaarChar_GL_eq_genIndex_det isOpen_Ô isCompact_Ô isValuationPair_Ô,
+      rw [inv_distribHaarChar_GL_eq_genIndex_det_of_ops isOpen_Ô isCompact_Ô ValuationPairOps.finAdele,
         GeneralLinearGroup.val_det_apply]
     _ = ENNReal.ofReal (finIdeleAbs a.det)⁻¹ • μ := by rw [genIndex_eq_inv_finIdeleAbs]
 

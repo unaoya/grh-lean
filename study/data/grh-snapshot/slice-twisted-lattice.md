@@ -41,7 +41,7 @@
 | 宣言 | 種類 | モジュール | 主張に現れる定義 | ★ |
 |---|---|---|---|---|
 | `Data.integral_forms_long` | thm | New.Determinant.Twist.LongForms | `·CovolumeLe`、`·IndexLe` | ★ |
-| `Data.volume_targetLattice` | thm | New.Reduction.IntegralTargetForms | `·volume` |  |
+| `Data.volume_targetLattice` | thm | New.Determinant.Twist.TargetLattice | `·volume` |  |
 | `Data.indexLe_normalizedPoincare` | thm | New.Reduction.ShortAndEnough | `·IndexLe` | ★ |
 | `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.Reduction.ShortAndEnough | `·IndexLe` | ★ |
 
@@ -49,7 +49,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 26352 | 10477 |
-| `Data.integral_forms_long` | 23953 | 8373 |
-| `Data.span_short_integralRamified_eq_top` | 9970 | 3132 |
+| `star_inequality` | 26839 | 10571 |
+| `Data.integral_forms_long` | 24381 | 8427 |
+| `Data.span_short_integralRamified_eq_top` | 10233 | 3167 |
 

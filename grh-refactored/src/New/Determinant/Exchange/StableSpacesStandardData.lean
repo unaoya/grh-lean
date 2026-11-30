@@ -256,7 +256,7 @@ lemma sum_mul_addChar_lift_eq_zero {R : Type} [CommRing R] [Fintype R] [Decidabl
     (h_det : η (T.map π).det = 0) :
     ∑ r : Matrix b b R, η r.det * ψ (↑V.ϖ⁻¹ * (T.map Subtype.val * (l r).map Subtype.val).trace) =
       0 := by
-  obtain ⟨γ, -, h_fourier⟩ := exists_matrixFourier_eq_mul_inv_det (a := b) hφ h_prim
+  have h_fourier := (matrixGaussConstant_spec (a := b) hφ h_prim).2
   calc
     _ = matrixFourier φ (fun r ↦ η r.det) (T.map π) := by
       refine sum_congr rfl fun r _ ↦ congrArg _ ?_
@@ -344,13 +344,18 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
   have : Fintype R := Fintype.ofFinite R
   obtain ⟨hL', -, hK, hL, -, -, hK'K, -, hL'K, -, -, -, hK'L, -, hL'L⟩ := A.blockRelations
   -- `x ↦ ψ (ϖ⁻¹ x)` descends to a primitive character `φ` of the residue ring.
-  obtain ⟨φ, hφ, hφπ⟩ : ∃ φ : AddChar R ℂ, φ.IsPrimitive ∧ ∀ x : V.O, φ (π x) = ψ (V.ϖ⁻¹.1 * x) :=
-    exists_primitive_residue_addChar hχ.reduction_surjective_and_eq_zero_iff hψ.right
+  let lift := surjInv h_surj
+  have h_lift : RightInverse lift π := surjInv_eq h_surj
+  let φ := residueAddCharOfSection lift h_lift hχ.reduction_surjective_and_eq_zero_iff.right hψ.right
+  obtain ⟨hφ, hφπ⟩ :=
+    residueAddCharOfSection_spec lift h_lift hχ.reduction_surjective_and_eq_zero_iff.right hψ.right
   -- `l r` is a lift of `r` to `O`, with `l 1 = 1`.
-  let l (r : Matrix b b R) : Matrix b b V.O := if r = 1 then 1 else r.map (surjInv h_surj)
+  let l (r : Matrix b b R) : Matrix b b V.O := if r = 1 then 1 else r.map lift
   have hl (r : Matrix b b R) : (l r).map π = r := by
     ext i j
-    by_cases hr : r = 1 <;> simp [l, hr, one_apply, apply_ite π, surjInv_eq h_surj]
+    by_cases hr : r = 1
+    · simp [l, hr, one_apply, apply_ite π]
+    · simpa [l, hr] using h_lift (r i j)
   let f (r : Matrix b b R) : Matrix n b F → ℂ := η r.det • S (V.ϖ.inv • (l r).map Subtype.val)
   have h_avg : ∑ r, f r ∈ P := by
     refine h_kill _ (sum_mem fun r _ ↦ M.smul_mem _ (h_shear_mem _)) ?_
@@ -590,8 +595,13 @@ lemma New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal
         signMatrix t' := gram_inv_of_gram_eq (ha v)
   have h_finite : (q.map (.snd ..) * k).valᴴ * β.map (↑) * (q.map (.snd ..) * k).val = 1 := by
     simpa [← coe_snd, mul_assoc] using! h_orth
-  obtain ⟨c, w, rfl : _ = β, hw, -⟩ :=
-    V'.exists_x_eq_and_ratEmbed_conj_eq ⟨β, _, gram_mkAdelicGL h_infinite h_finite⟩
+  let B : Space E b t' := ⟨β, _, gram_mkAdelicGL h_infinite h_finite⟩
+  obtain ⟨c, hc⟩ := V'.landherr B
+  let w := V'.landherrPoint B c hc
+  have hw : B.x = (c.map toAdele)⁻¹ * V'.x * w.toUnitary :=
+    (V'.landherrPoint_spec B c hc).1
+  have hβ_eq : c.valᴴ * V'.J * c.val = β := hc
+  rw [← hβ_eq]
   -- Move `c` from the index to the point (`centreCoeff_rat_mul` for the rational point
   -- `D.levi (c, 1)`), then commute that point past the radical: the new Levi part is
   -- `scaleIdele E • (c * q)`.

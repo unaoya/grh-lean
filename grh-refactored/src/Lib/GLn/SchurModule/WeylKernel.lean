@@ -441,7 +441,8 @@ lemma weylGramOver_posDef :
     (weylGramOver : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) ℂ).PosDef := by
   -- The form is restricted from tensors along a real matrix `F` with a left inverse.
   let F : Matrix (ColumnFilling n κ) (WeylIndexFamily n κ) ℂ := fillingMatrixOver ℂ n κ
-  obtain ⟨Q, hQ⟩ := exists_fillingMatrix_leftInverse (n := n) (κ := κ)
+  let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
+  have hQ : Q * fillingMatrix n κ = 1 := fillingMatrixLeftInverse_spec
   have h_left : Q.map (Int.cast : ℤ → ℂ) * F = 1 :=
     (Matrix.map_mul (f := Int.castRingHom ℂ)).symm.trans (by simp [hQ])
   have h_inj : Injective F.mulVec := LeftInverse.injective (g := (Q.map Int.cast).mulVec) fun ξ ↦ by

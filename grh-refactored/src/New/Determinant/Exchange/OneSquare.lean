@@ -213,19 +213,34 @@ lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s�
   exact ⟨N, integrableKernelBound C D D',
     integrableKernelBound_spec hφ₁_cont hφ₂_cont ν₀ hD hD' h_le hK_cont⟩
 
+/-- A proportionality coefficient read at a reference index.
+Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
+noncomputable def proportionalityCoeff {J : Type*} (f ρ : J → ℂ) (j₀ : J) : ℂ :=
+  f j₀ / ρ j₀
+
+/-- At a nonzero reference value the coefficient of a proportional family is its ratio there.
+Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
+lemma proportionalityCoeff_spec {J : Type*} {f ρ : J → ℂ} {j₀ : J} (h₀ : ρ j₀ ≠ 0)
+    (h : f ∈ Submodule.span ℂ {ρ}) (j : J) :
+    f j = proportionalityCoeff f ρ j₀ * ρ j := by
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 h
+  simp [proportionalityCoeff, mul_div_cancel_right₀ _ h₀]
+
 /-- Let `s` be a sign vector on a finite index type `n`, so that a polynomial `P` in variables
 indexed by `n` has a Fock vector `polyVector s P`. Let numbers `Λ j v` depend on a Fock vector `v`,
 each being Lipschitz for one moment `fockMoment N v = ∫ (1 + ‖z‖) ^ N * |v z| dz`. If, for every
 polynomial `P`, the numbers `Λ j (polyVector s P)` are one multiple of given numbers `ρ j`, the same
-holds for every vector `x` whose moments are all finite. -/
-lemma exists_eq_mul_of_forall_polyVector {J : Type*} {Λ : J → fockSpace s → ℂ} {ρ : J → ℂ}
+holds for every vector `x` whose moments are all finite.
+Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
+lemma mem_span_of_forall_polyVector {J : Type*} {Λ : J → fockSpace s → ℂ} {ρ : J → ℂ}
     (h_lipschitz : ∀ j : J, ∃ (N : ℕ) (D : ℝ), ∀ v w : fockSpace s,
       fockMoment N v ≠ ⊤ → fockMoment N w ≠ ⊤ → fockMoment N (w - v) ≠ ⊤ →
       ‖Λ j v - Λ j w‖ ≤ D * (fockMoment N (w - v)).toReal)
     (h_poly : ∀ P : MvPolynomial n ℂ, ∃ r : ℂ, ∀ j : J, Λ j (polyVector s P) = r * ρ j)
-    {x : fockSpace s} (hx : IsSchwartzVector x) : ∃ κ : ℂ, ∀ j : J, Λ j x = κ * ρ j := by
+    {x : fockSpace s} (hx : IsSchwartzVector x) : (fun j : J ↦ Λ j x) ∈ Submodule.span ℂ {ρ} := by
   -- The functions `j ↦ Λ j (polyVector s (P m))` lie on the line through `ρ`, which is closed.
-  obtain ⟨P, hP⟩ := exists_tendsto_fockMoment hx
+  let P := fockMomentPolynomial (x)
+  have hP := tendsto_fockMomentPolynomial hx
   have h_tendsto (j : J) :
       Filter.Tendsto (fun m : ℕ ↦ Λ j (polyVector s (P m))) .atTop (nhds (Λ j x)) := by
     obtain ⟨N, D, h_le⟩ := h_lipschitz j
@@ -238,8 +253,8 @@ lemma exists_eq_mul_of_forall_polyVector {J : Type*} {Λ : J → fockSpace s →
   have h_span (v : fockSpace s) :
       (fun j : J ↦ Λ j v) ∈ Submodule.span ℂ {ρ} ↔ ∃ r : ℂ, ∀ j : J, Λ j v = r * ρ j := by
     simp [Submodule.mem_span_singleton, funext_iff, eq_comm]
-  exact (h_span x).1 ((Submodule.closed_of_finiteDimensional _).isSeqClosed
-    (fun m ↦ (h_span _).2 (h_poly (P m))) (tendsto_pi_nhds.2 h_tendsto))
+  exact (Submodule.closed_of_finiteDimensional _).isSeqClosed
+    (fun m ↦ (h_span _).2 (h_poly (P m))) (tendsto_pi_nhds.2 h_tendsto)
 
 /-! ### The kernels multiply -/
 
@@ -546,7 +561,8 @@ lemma exists_integral_upIntegrand_eq_mul_integral_lift {ν₀ : I → AutChar E}
       -- multiplies the pairing on `A` by a number fixed by the real data.
       obtain ⟨α₁, h_lift₁⟩ := h₁.exists_lift_eq_realConv Q₁
       obtain ⟨α₂, h_lift₂⟩ := h₂.exists_lift_eq_realConv Q₂
-      obtain ⟨r, h_avg⟩ := exists_integral_realConv_mul_realConv A h₁.isCuspKernel_star α₁ α₂
+      let h_avg := integral_realConv_mul_realConv A h₁.isCuspKernel_star α₁ α₂
+      let r := realConvPairingCoeff e α₁ α₂
       refine ⟨r, fun ⟨i, x, f₁, f₂⟩ ↦ ?_⟩
       refine (integral_upIntegrand A U₁ U₂ (ν₀ i) (hb i) (h_int ⟨i, x, f₁, f₂⟩ _)).trans ?_
       rw [h_lift₁, h_lift₂, h_avg]
@@ -556,10 +572,19 @@ lemma exists_integral_upIntegrand_eq_mul_integral_lift {ν₀ : I → AutChar E}
       obtain ⟨i, x, f₁, f₂⟩ := j
       simp only [F, upIntegrand_add, Pi.add_apply]
   -- The integral is Lipschitz in the real datum, so the relation passes from polynomials to `w`.
-  obtain ⟨κ, hκ⟩ : ∃ κ : ℂ, ∀ j : Case, ∫ q, F j w q ∂μA = κ * path j := by
-    refine exists_eq_mul_of_forall_polyVector (Λ := fun j v ↦ ∫ q, F j v q ∂μA)
+  let value (j : Case) : ℂ := ∫ q, F j w q ∂μA
+  have h_span : value ∈ Submodule.span ℂ {path} := by
+    refine mem_span_of_forall_polyVector (Λ := fun j v ↦ ∫ q, F j v q ∂μA)
       (fun ⟨i, x, f₁, f₂⟩ ↦ ?_) h_poly hw
     exact exists_norm_integral_upIntegrand_sub_le A U₁ U₂ _ _ _ (h𝔪 i) (hf₁ f₁) (hf₂ f₂) x.prop
+  have h_coeff : ∃ κ : ℂ, ∀ j : Case, value j = κ * path j := by
+    by_cases h : ∃ j : Case, path j ≠ 0
+    · obtain ⟨j₀, hj₀⟩ := h
+      exact ⟨proportionalityCoeff value path j₀, proportionalityCoeff_spec hj₀ h_span⟩
+    · have h_zero : path = 0 := funext fun j ↦ not_ne_iff.mp (fun hj ↦ h ⟨j, hj⟩)
+      have hv_zero : value = 0 := by simpa [h_zero] using h_span
+      exact ⟨0, fun j ↦ by simp [hv_zero]⟩
+  obtain ⟨κ, hκ⟩ := h_coeff
   refine ⟨κ, fun i x hx f₁ f₂ ↦ (hκ ⟨i, ⟨x, hx⟩, f₁, f₂⟩).trans (congrArg (κ * ·) ?_)⟩
   -- the lift from `U₂` to `A` is adjoint to the transposed lift
   obtain ⟨h_arrow, -⟩ := h₂.isArrow (S := U₂) (T := A) (Ψ := Pi.single x.toCols₂ 1) i

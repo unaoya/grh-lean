@@ -13,7 +13,7 @@ unity; otherwise it passes to a cyclic extension of `K` inside `K(μ_n)` and com
 `Γ` is the Galois group of `Ω/K`, where `Ω` is the fixed algebraic closure of `ℚ`.
 `New.idelesPowAt S n` is the group of finite ideles that are `n`-th powers at the places of `S`.
 
-* `New.exists_comp_artinMap`: the existence theorem.
+* `New.artinMapLiftOfPrincipal`: the Galois character in the existence theorem.
 * `New.exists_kummer_chars`: Kummer characters, and the ideles killed by those of the `S`-units.
 * `New.index_pow_local_le`, `New.index_idelesPowAt_ne_zero_and_le`: bounds on the index of local
   `n`-th powers.
@@ -710,14 +710,18 @@ variable (Γ : Type) {K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [Numb
   [NeZero n] (S : Set (FinPlace K)) [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
   {C : Type u_3} [Group C] [TopologicalSpace C]
 
-/-- Let `Γ` be the Galois group of `Ω/K`, and let `θ` be a continuous homomorphism from the finite
-ideles of `K` to a group `C` with a topology whose kernel contains the kernel of the Artin map
-`artinMap Γ`, which takes values in the abelianisation `Γ^ab`. Then there is a continuous
-homomorphism `μ : Γ → C` with `μ g = θ x` whenever the class of `g` in `Γ^ab` is the Artin symbol of
-`x`. -/
-lemma exists_comp_artinMap_of_ker_le (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ)
+/-- Factor the idele character through the Artin map and the abelianization.
+Rewritten from `New.exists_comp_artinMap_of_ker_le`. -/
+noncomputable def artinMapLift (θ : (𝔸f K)ˣ →* C) (h_ker : (artinMap Γ).ker ≤ θ.ker) :
+    Γ →* C :=
+  ((artinMap Γ).liftOfSurjective (artinMap_surjective Γ) ⟨θ, h_ker⟩).comp (mk' _)
+
+/-- The factorization is continuous and agrees with the given idele character.
+Rewritten from `New.exists_comp_artinMap_of_ker_le`. -/
+lemma artinMapLift_spec (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ)
     (h_ker : (artinMap Γ).ker ≤ θ.ker) :
-    ∃ μ : Γ →* C, Continuous μ ∧ ∀ (x : (𝔸f K)ˣ) (g : Γ), artinMap Γ x = g → μ g = θ x := by
+    Continuous (artinMapLift Γ θ h_ker) ∧
+      ∀ (x : (𝔸f K)ˣ) (g : Γ), artinMap Γ x = g → artinMapLift Γ θ h_ker g = θ x := by
   -- `artinMap` is onto, so `θ = μ ∘ artinMap` for a homomorphism `μ` on the abelianisation;
   -- `artinMap` is an open map, hence a quotient map, so `μ` is continuous.
   have h_surj : Surjective (artinMap (K := K) Γ) := artinMap_surjective Γ
@@ -729,8 +733,9 @@ lemma exists_comp_artinMap_of_ker_le (θ : (𝔸f K)ˣ →* C) (hθ : Continuous
   have hμ : Continuous μ :=
     (h_open.isQuotientMap continuous_artinMap h_surj).continuous_iff.mpr
       (hθ.congr fun x ↦ (hμ_comp x).symm)
-  refine ⟨μ.comp (mk' _), hμ.comp continuous_mk, fun x g h_art ↦ ?_⟩
-  rw [MonoidHom.comp_apply, mk'_apply, ← h_art, hμ_comp]
+  refine ⟨hμ.comp continuous_mk, fun x g h_art ↦ ?_⟩
+  change μ (g : TopologicalAbelianization Γ) = θ x
+  rw [← h_art, hμ_comp]
 
 /-- Let `χ` be a continuous character of the group `G` with a topology with values in `ℚ/ℤ`, such
 that `G ⧸ ker χ` is finite. Then the commutator subgroup of `G` lies in `⁅G, ker χ⁆`. -/
@@ -825,9 +830,18 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
     · exact apply_eq_zero_of_artinMap_eq_one h_triv ψ hψ_rat hψ_pow ha
     -- Otherwise a character `χ ≠ 0` of `Gal(K(μ_n)/K)` cuts out `L`, and `a` is a norm from `L`
     -- times a principal idele.
-    obtain ⟨χ, hχ_ker, hχ_ne⟩ :
-        ∃ χ : QZChar Γ, (∀ g ∈ (cyclotomicCharMod Ω n).ker, χ.val g = 0) ∧ χ.val g₀ ≠ 0 :=
-      exists_apply_ne_zero_of_notMem_ker (cyclotomicCharMod Ω n) g₀ inferInstance hg₀
+    let f := cyclotomicCharMod (Γ := Γ) Ω n
+    let V : OpenSubgroup Γ := ⟨f.ker, isOpen_ker_cyclotomicCharMod.out⟩
+    have hV : V.map f = ⊥ := Subgroup.map_ker_self f
+    have h_ne : Additive.ofMul (mk' (V.map f) (f g₀)) ≠ 0 := by
+      intro h_zero
+      exact hg₀ (Subgroup.mem_bot.mp (hV.le ((QuotientGroup.eq_one_iff (f g₀)).mp h_zero)))
+    obtain ⟨u, hu⟩ := not_forall.1 (mt eq_zero_of_forall_hom_eq_zero h_ne)
+    let χ := QZChar.ofOpenQuotient f V u
+    have hχ_ker (g : Γ) (hg : g ∈ f.ker) : χ.val g = 0 := by
+      rw [QZChar.ofOpenQuotient_apply, MonoidHom.mem_ker.mp hg]
+      simp
+    have hχ_ne : χ.val g₀ ≠ 0 := hu
     let U : Subgroup Γ := ker χ
     let L : IntermediateField K Ω := fixedFieldOf U
     have hL_cplx : IsTotallyComplex L := isTotallyComplex_of_algebra K L
@@ -855,9 +869,8 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
     have hρ_pow (b : (𝔸f L)ˣ) : toHom ρ b ^ n = 1 := by rw [hρ_apply, hψ_pow]
     have h_ker_ρ : (artinMap U).ker ≤ (toHom ρ).ker := fun b hb ↦
       (mem_ker_iff_val_eq_zero ρ b).mpr (ih _ h_lt U ρ hρ_rat hρ_pow hb rfl)
-    obtain ⟨μ, hμ_cont, hμ⟩ : ∃ μ : U →* Multiplicative QZ, Continuous μ ∧
-        ∀ (b : (𝔸f L)ˣ) (k : U), artinMap U b = k → μ k = toHom ρ b :=
-      exists_comp_artinMap_of_ker_le U (toHom ρ) ρ.property.left h_ker_ρ
+    let μ := artinMapLift U (toHom ρ) h_ker_ρ
+    obtain ⟨hμ_cont, hμ⟩ := artinMapLift_spec U (toHom ρ) ρ.property.left h_ker_ρ
     -- `μ` is invariant under conjugation by `Γ`, so it kills what is trivial in `Γ^ab`.
     have hμ_conj : ∀ (g : Γ) (k : U), μ (MulAut.conjNormal g k) = μ k :=
       map_conjNormal_eq_of_forall_artinMap_eq Γ χ ψ μ hμ
@@ -880,17 +893,14 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
       exact (mem_ker_iff_val_eq_zero ψ _).mpr (hψ_rat x)
     exact (mem_ker_iff_val_eq_zero ψ _).mp hψ_a
 
-/-- The existence theorem for totally complex `K`. Let `Γ` be the Galois group of `Ω/K`. A
-continuous homomorphism `θ` from the finite ideles to a group `C` with a `T₁` topology that is
-trivial on `Kˣ` factors through the Artin map: there is a continuous homomorphism `μ : Γ → C` with
-`μ g = θ x` whenever the class of `g` in `Γ^ab` is the Artin symbol of `x`. -/
-lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ)
-    (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
-    ∃ μ : Γ →* C, Continuous μ ∧ ∀ (x : (𝔸f K)ˣ) (g : Γ), artinMap Γ x = g → μ g = θ x := by
-  -- It is enough that `θ` kills the kernel of `artinMap`. Characters `ψ` with values in `ℚ/ℤ`
-  -- separate closed subgroups from points, and each `ψ` that vanishes on `Kˣ` kills the kernel of
-  -- `artinMap`, by Kummer theory and an induction on `[K(μ_n) : K]`.
-  refine exists_comp_artinMap_of_ker_le Γ θ hθ fun a (ha : artinMap Γ a = 1) ↦ ?_
+/-- An idele character trivial on principal ideles kills the Artin kernel.
+Rewritten from `New.exists_comp_artinMap`. -/
+lemma artinMap_ker_le_of_principal [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ →* C)
+    (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
+    (artinMap Γ).ker ≤ θ.ker := by
+  -- Q/Z characters separate closed subgroups from points. Those trivial on principal ideles
+  -- kill the Artin kernel by Kummer theory and induction on the cyclotomic degree.
+  intro a ha
   suffices key : ∀ ψ : QZChar (𝔸f K)ˣ, (∀ x : Kˣ, ψ.val (principalIdele x) = 0) → ψ.val a = 0 by
     by_contra h_not
     obtain ⟨ψ, hψ, hψa⟩ : ∃ ψ : QZChar (𝔸f K)ˣ, (∀ b ∈ θ.ker, ψ.val b = 0) ∧ ψ.val a ≠ 0 := by
@@ -906,6 +916,21 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ �
   have hψ_pow : ∀ b : (𝔸f K)ˣ, toHom ψ b ^ (ker ψ).index = 1 := by
     simpa using (ker ψ).pow_index_mem
   exact QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one Γ ψ hψ_rat hψ_pow ha
+/-- The Galois character arising from an idele character trivial on principal ideles.
+Rewritten from `New.exists_comp_artinMap`. -/
+noncomputable def artinMapLiftOfPrincipal [IsTotallyComplex K] [T1Space C]
+    (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
+    Γ →* C :=
+  artinMapLift Γ θ (artinMap_ker_le_of_principal Γ θ hθ hθ_rat)
+
+/-- The lift is continuous and its values at Artin symbols are the idele character values.
+Rewritten from `New.exists_comp_artinMap`. -/
+lemma artinMapLiftOfPrincipal_spec [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ →* C)
+    (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
+    Continuous (artinMapLiftOfPrincipal Γ θ hθ hθ_rat) ∧
+      ∀ (x : (𝔸f K)ˣ) (g : Γ), artinMap Γ x = g → artinMapLiftOfPrincipal Γ θ hθ hθ_rat g = θ x :=
+  artinMapLift_spec Γ θ hθ (artinMap_ker_le_of_principal Γ θ hθ hθ_rat)
+
 
 variable {Γ} in
 /-- Let `Γ` be the Galois group of `Ω/K` and `S` a set of finite places of `K`. The map `x : Γ → B`
@@ -935,8 +960,8 @@ private lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
   -- `A ⊔ idelesUnitOff S` contains the kernel of the map `c` to the class group, which is
   -- generated by the principal ideles and the ideles that are units everywhere.
   have h_class : (A ⊔ idelesUnitOff S).index ∣ classNumber K := by
-    obtain ⟨c, hc⟩ : ∃ c : (𝔸f K)ˣ →* ClassGroup (𝓞 K),
-        c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := exists_idele_classGroup_hom
+    let c := ideleClassGroup (K := K)
+    have hc : c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
     have h_ker_le : c.ker ≤ A ⊔ idelesUnitOff S :=
       hc.trans_le (sup_le_sup le_sup_left (idelesUnitOff_mono (Set.empty_subset S)))
     calc (A ⊔ idelesUnitOff S).index ∣ c.ker.index := index_dvd_of_le h_ker_le

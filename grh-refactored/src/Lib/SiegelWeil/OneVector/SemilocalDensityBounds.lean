@@ -127,9 +127,8 @@ lemma lintegral_enorm_classGaussSum_le_idealZeta (hJ : IsUnimodular P.integers J
     exact ⟨η⁻¹, by simpa only [inv_inv] using hη⟩
   have h_one_mem : w⁻¹.val * w.val ∈ P.integers := by simp
   have hw_int : w.val ∈ P.integers := ((hw w).1 h_one_mem).left
-  obtain ⟨I, hI_ne, hI_eq, hI_card⟩ : ∃ I : Ideal P.integers, I.cardQuot ≠ 0 ∧
-      P.integers.subtype '' I = {x : A | w⁻¹.val * x ∈ P.integers} ∧ I.cardQuot = (P.modulus w)⁻¹ :=
-    exists_ideal_cardQuot_eq w hw_int
+  let I := principalIntegralIdeal w hw_int
+  have ⟨hI_ne, hI_eq, hI_card⟩ := principalIntegralIdeal_spec w hw_int
   have hb_mem : b ∈ S I := fun c hc ↦ ((hw c).1 (hI_eq.subset hc)).right
   have h_gauss : ‖classGaussSum J g x₀ α b‖ₑ ^ 2 ≤
       P.modulus g ^ card κ * (P.modulus g * P.modulus w) ^ card κ :=

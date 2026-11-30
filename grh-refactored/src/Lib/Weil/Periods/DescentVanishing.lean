@@ -658,11 +658,14 @@ lemma exists_theta_homSlice_eq_mul_frameChar (T : Set (FinPlace E)) (u : n × n�
     refine ⟨isOrthoIntegral_hyperbolicSpace.2.of_eq_submatrix_mul (id ⊕ᵥ Empty.elim) .one ?_⟩
     simp [lAdelic, kAdelic, A, hyperbolicSplitting, Matrix.mul_apply, ← ext_iff, Matrix.one_apply]
   -- In the mixed model the vacuum is a nonzero constant times the square norm of `vacuumFn`.
-  obtain ⟨c, hc_ne, h_vac⟩ : ∃ c ≠ (0 : ℂ), ∀ z : n × n₁ → 𝔸 E,
+  let c := (A.homSource V).sliceVacuumCoefficient 1
+  have h_adapted := isAdapted_homSource A V (h := h_base)
+  have hc_ne := h_adapted.sliceVacuumCoefficient_ne_zero
+  have h_vac (z : n × n₁ → 𝔸 E) :
       (A.homSource V).slice z ((hyperbolicSpace E n₁).hom V).vacElem =
         (c * ‖vacuumFn ((adaptedHomBasis n₁ V).valᴴ *ᵥ z)‖ ^ 2) •
           ((stdSpace E Empty).hom V).vacElem := by
-    simpa using (isAdapted_homSource A V (h := h_base)).slice_omega_vacElem
+    simpa [c] using h_adapted.sliceVacuumCoefficient_spec z
   refine ⟨c, hc_ne, fun x ↦ ?_⟩
   have h_slice : A.homSlice V ((scaleIdele E).val • x) ((hyperbolicSpace E n₁).hom V).vacElem =
       (c * frameWeight x) • ((stdSpace E Empty).hom V).vacElem := by

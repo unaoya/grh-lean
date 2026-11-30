@@ -379,7 +379,9 @@ theorem exists_classIntegral_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
   obtain ⟨W, rfl, hy, h_diag⟩ := exists_ratEmbed_eq_diagTorus hx hz
   -- Landherr: `b` is a rational isometry from `W.J` to `V.J`, and conjugation by `b` becomes
   -- conjugation by `g ∈ G` under the embeddings.
-  obtain ⟨b, g, hb, -, emb_conj⟩ := V.exists_x_eq_and_ratEmbed_conj_eq W
+  obtain ⟨b, hb⟩ := V.landherr W
+  let g := V.landherrPoint W b hb
+  have emb_conj := (V.landherrPoint_spec W b hb).2
   set conj : U W.J ≃* U V.J := U.conj b hb
   let γ : U V.J := conj ⟨y, hy⟩
   have class_eq : frameClass (V.xFin, γ.1) = frameClass (W.xFin, y) :=
@@ -558,8 +560,10 @@ lemma card_perm_posDef {γ : U V.J} (hγ : IsEllipticSimilitude 1 γ V.J) (w : I
     · simp [ε, Complex.lt_def, (hd_re i).le_iff_lt, hd_im i]
   -- By Sylvester's law `ε` is a rearrangement `s ∘ τ` of `s`.
   obtain ⟨k', hk', -⟩ := h_basis ε fun i ↦ (h_sign i _).2 rfl
-  obtain ⟨τ, hτ⟩ : ∃ τ : Perm n, ∀ i, s (τ i) = ε i :=
-    sylvester_law_of_inertia (gram_mul_of_gram_eq h_frame hk')
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  let h_card := card_sign_fibres_eq_of_conjTranspose_mul (gram_mul_of_gram_eq h_frame hk')
+  let τ := signMatchingPerm order.symm s ε h_card
+  have hτ := signMatchingPerm_spec order.symm s ε h_card
   -- `σ` counts on the left iff `s ∘ σ⁻¹ = ε = s ∘ τ`, that is, iff `τ σ` fixes `s`.
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   refine Nat.card_congr (subtypeEquiv (.mulLeft τ) fun σ ↦ ?_)

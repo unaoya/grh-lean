@@ -65,7 +65,7 @@ lemma isPrimitiveMatrix_of_mulVec_mem_iff {κ : Type} [Fintype κ] [DecidableEq 
     IsPrimitiveMatrix (Ô E) P := by
   -- Some invertible `b` makes `P * b` primitive, with left inverse `L`. Then `b` is integral.
   obtain ⟨b, -, hPb_int : IsIntMatrix (Ô E) (P * b.val), L, hL_int : IsIntMatrix (Ô E) L,
-    hLb : L * (P * b.val) = 1⟩ := isValuationPair_Ô.exists_isPrimitiveMatrix_mul h_inv
+    hLb : L * (P * b.val) = 1⟩ := (ValuationPairOps.finAdele (E := E)).exists_primitiveMultiplier h_inv
   have hP : IsIntMatrix (Ô E) P :=
     fun i j ↦ by simpa using (h_int (Pi.single j 1)).2 (single_mem_intVectors j) i
   have hb : IsIntMatrix (Ô E) b.val := fun i j ↦ by
@@ -446,12 +446,16 @@ lemma star_smul_latticePlus_le_latticeMinus (h_le : c • Y.latticePlus x ≤ Y.
   smul_le_iff_forall.2 fun _ hz ↦ (mem_latticeMinus_iff_formFin
     (stringProj_smul_of_mem_latticePlus hz)).2 (formFin_star_smul_mem h_le hz)
 
-/-- A finite point `g` whose matrix `V.ratCoordMatrixFin g` in rational coordinates fixes `X^⊥`
-(the span of the string) pointwise is in the image of the embedding `Y.inclXFin` of the unitary
-group of `X`. -/
-lemma exists_inclXFin_eq_of_mulVec_eq {g : Gf E ι}
+/-- The block on the coordinates of `X` of the matrix of a finite point.
+Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+def finXBlock (g : Gf E ι) : Matrix X X (𝔸f E) :=
+  (V.ratCoordMatrixFin g).submatrix (Y.indexEquiv ∘ Sum.inl) (Y.indexEquiv ∘ Sum.inl)
+
+/-- Fixing the string pointwise leaves precisely the block on `X` and an identity block.
+Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+lemma finXBlock_decomp {g : Gf E ι}
     (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
-    ∃ a : Gf E X, Y.inclXFin a = g := by
+    V.ratCoordMatrixFin g = gradedBlocks Y.indexEquiv Y.indexEquiv (Y.finXBlock g) 1 := by
   -- The matrix `M` of `g` is an isometry and is the identity on `X^⊥`, so it is block diagonal
   -- with an isometry `A` of `X` in the first block.
   let M : Matrix ι ι (𝔸f E) := V.ratCoordMatrixFin g
@@ -462,7 +466,6 @@ lemma exists_inclXFin_eq_of_mulVec_eq {g : Gf E ι}
       _ = V.formFin y z := by
         rw [Space.formFin, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec,
           Space.ratCoordMatrixFin_isometry, Space.formFin]
-  let A : Matrix X X (𝔸f E) := of fun a b ↦ M (Y.indexEquiv (.inl a)) (Y.indexEquiv (.inl b))
   have h_row (a : Fin s) (j : ι) :
       M (Y.indexEquiv (.inr a)) j = (1 : Matrix ι ι (𝔸f E)) (Y.indexEquiv (.inr a)) j := by
     simpa [stringProj_apply_inr, one_apply, Pi.single_apply] using
@@ -471,21 +474,38 @@ lemma exists_inclXFin_eq_of_mulVec_eq {g : Gf E ι}
       M i (Y.indexEquiv (.inr b)) = (1 : Matrix ι ι (𝔸f E)) i (Y.indexEquiv (.inr b)) := by
     simpa [one_apply, Pi.single_apply] using congrFun
       (hg (Pi.single (Y.indexEquiv (.inr b)) 1) (stringProj_eq_self_iff.2 (by simp))) i
-  have h_blocks : M = gradedBlocks Y.indexEquiv Y.indexEquiv A 1 := by
-    ext1 i j
-    obtain ⟨i' | i', rfl⟩ := Y.indexEquiv.surjective i <;>
-      obtain ⟨j' | j', rfl⟩ := Y.indexEquiv.surjective j <;> simp [A, h_row, h_col, one_apply]
-  have hA : Aᴴ * 1 * A = 1 := by
-    have h_isom := Space.ratCoordMatrixFin_isometry (V := V) g
-    rw [show V.ratCoordMatrixFin g = _ from h_blocks, Y.gram_eq] at h_isom
-    -- Read off the block of `X`, on which the form is standard (the Gram matrix is `1`).
-    simpa [gradedGram, ← submatrix_map, fromBlocks_map, submatrix_mul_equiv, fromBlocks_multiply,
-      fromBlocks_conjTranspose] using
-      congrArg (fun Z ↦ (Z.submatrix Y.indexEquiv Y.indexEquiv).toBlocks₁₁) h_isom
-  let a : Gf E X := ⟨(Units.mkOfMulEqOne (Aᴴ * 1) A hA)⁻¹, hA⟩
-  -- The points have the same matrix, and conjugation by `V.xFin` is injective.
-  exact ⟨a, Subtype.ext (mul_left_cancel (mul_right_cancel (b := V.xFin⁻¹) (Units.ext
-    ((Y.ratCoordMatrixFin_inclXFin a).trans h_blocks.symm))))⟩
+  change M = gradedBlocks Y.indexEquiv Y.indexEquiv (Y.finXBlock g) 1
+  ext1 i j
+  obtain ⟨i' | i', rfl⟩ := Y.indexEquiv.surjective i <;>
+    obtain ⟨j' | j', rfl⟩ := Y.indexEquiv.surjective j <;>
+      simp [finXBlock, M, h_row, h_col, one_apply]
+
+/-- The block on `X` is unitary when the finite point fixes the string.
+Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+lemma finXBlock_isometry {g : Gf E ι}
+    (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
+    (Y.finXBlock g)ᴴ * 1 * Y.finXBlock g = 1 := by
+  have h_isom := Space.ratCoordMatrixFin_isometry (V := V) g
+  rw [Y.finXBlock_decomp hg, Y.gram_eq] at h_isom
+  -- Read off the block of `X`, on which the form is standard (the Gram matrix is `1`).
+  simpa [gradedGram, ← submatrix_map, fromBlocks_map, submatrix_mul_equiv, fromBlocks_multiply,
+    fromBlocks_conjTranspose] using
+    congrArg (fun Z ↦ (Z.submatrix Y.indexEquiv Y.indexEquiv).toBlocks₁₁) h_isom
+
+/-- The finite point of `X` obtained by restricting a point fixing the string.
+Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+def restrictFinToX (g : Gf E ι)
+    (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) : Gf E X :=
+  ⟨(Units.mkOfMulEqOne ((Y.finXBlock g)ᴴ * 1) (Y.finXBlock g) (Y.finXBlock_isometry hg))⁻¹,
+    Y.finXBlock_isometry hg⟩
+
+/-- Embedding the restricted point recovers the original point.
+Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+lemma inclXFin_restrictFinToX {g : Gf E ι}
+    (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
+    Y.inclXFin (Y.restrictFinToX g hg) = g :=
+  Subtype.ext (mul_left_cancel (mul_right_cancel (b := V.xFin⁻¹) (Units.ext
+    ((Y.ratCoordMatrixFin_inclXFin (Y.restrictFinToX g hg)).trans (Y.finXBlock_decomp hg).symm))))
 
 /-- Assume that `E` contains a primitive root of unity of order 5040
 (`[HasPrimitiveRoot5040 E]`). If the lattices of two points have the same intersection with
@@ -521,10 +541,12 @@ lemma exists_lattice_inclXFin_mul_eq [HasPrimitiveRoot5040 E]
     calc V.ratCoordMatrixFin (x' * k * x⁻¹) * B = (V.xFin * x'.val).val * (k.val.val * T x) := by
           simp [T, Space.ratCoordMatrixFin, Matrix.mul_assoc]
       _ = B := by rw [hkB, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
-  obtain ⟨a, ha⟩ : ∃ a : Gf E X, Y.inclXFin a = x' * k * x⁻¹ := by
-    refine exists_inclXFin_eq_of_mulVec_eq fun y hy ↦ ?_
+  have h_fix_string (y : ι → 𝔸f E) (hy : Y.stringProj y = y) :
+      V.ratCoordMatrixFin (x' * k * x⁻¹) *ᵥ y = y := by
     obtain ⟨c, rfl⟩ := (hB_span y).1 hy
     rw [mulVec_mulVec, h_fix]
+  let a := Y.restrictFinToX (x' * k * x⁻¹) h_fix_string
+  have ha : Y.inclXFin a = x' * k * x⁻¹ := Y.inclXFin_restrictFinToX h_fix_string
   refine ⟨a, (Space.lattice_eq_iff.2 ?_).symm⟩
   rwa [ha, inv_mul_cancel_right, inv_mul_cancel_left]
 

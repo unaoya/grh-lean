@@ -143,9 +143,9 @@ lemma range_inclHFin : S.inclHFin.range = besselH := by
   -- its inverse do (the two goals left by `mul_mem`), so it comes from `toBesselH`.
   have h_mem : S.toLatticeBasis.symm x ∈ besselH := by
     apply mul_mem (mul_mem _ hx.out) <;> aesop (add simp Matrix.one_apply)
-  obtain ⟨k, hk⟩ : ∃ k : Gf E 𝔰.κ, S.toLatticeBasis.symm x = toBesselH 𝔰 (S.N : 𝔸f E) k :=
-    exists_eq_toBesselH h_mem (by simp [← piN_mul_star])
-  exact ⟨k, S.toLatticeBasis.eq_symm_apply.1 hk.symm⟩
+  have h_unit : IsUnit (S.N : 𝔸f E) := by simp [← piN_mul_star]
+  exact ⟨besselHFactor h_mem h_unit,
+    S.toLatticeBasis.eq_symm_apply.1 (eq_toBesselHFactor h_mem h_unit).symm⟩
 
 /-- The finite image of the rational `toBesselH` of `γ ∈ U(X₀)` is the inclusion `S.inclHFin` of the
 finite adelic image of `γ`. -/

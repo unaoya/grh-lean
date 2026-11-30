@@ -120,8 +120,9 @@ lemma exists_inertia_cyclotomicChar_eq (hB : B l < 1) (ha : l.Coprime a) :
   -- `B` is pulled back from the integers of `ℚ̄_l` along an embedding `e`, and `res` restricts the
   -- local Galois group along `e`. It carries local inertia into inertia and keeps `cyclotomicChar`.
   obtain ⟨e, rfl⟩ := exists_comap_intQpBar_eq hB
-  obtain ⟨res, h_res⟩ : ∃ res : Gp l →ₜ* Gal(Ω/ℚ), ∀ (g : Gp l) (x : Ω), e (res g • x) = g • e x :=
-    exists_galois_restrict _ _ e fun g x ↦ by simp
+  have h_fix (g : Gp l) (x : ℚ) : g • e (algebraMap ℚ Ω x) = e (algebraMap ℚ Ω x) := by simp
+  let res := galoisRestrict Gal(Ω/ℚ) (Gp l) e h_fix
+  have h_res := galoisRestrict_spec Gal(Ω/ℚ) (Gp l) e h_fix
   -- the local statement: `ℚ_l(μ_{l^∞})` is totally ramified
   have h_prime : ThePrime l := ThePrime.mk
   obtain ⟨g, hg_ine, hg_val⟩ := exists_inertia_cyclotomicGp_eq a ha

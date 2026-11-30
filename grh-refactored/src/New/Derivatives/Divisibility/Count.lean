@@ -609,9 +609,9 @@ theorem norm_jet_minorProd_le_of_isChargeExponent [DecidableEq n'] (hp : chiK P.
   -- Step 1: new directions, and the chain rule.
   let S : Finset ℕ := {e ≤ p.log B | e ∈ partnerExponents P.d p}
   let D : ℝ := ∑ e ∈ S, ∑ τ : P.Φ s, deductionTerm p κ N marked τ (P.partner s p e τ) e
-  obtain ⟨g, h_pair, h_det : ‖(π : ℂ_[p])‖ ^ D ≤
-      ∏ τ : P.Φ s, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h⟩ :=
-    exists_newDirection_dvd hπ_dvd (P.partner s p) S N κ marked y
+  obtain ⟨root, indices, h_pair, h_det⟩ :=
+    exists_congruenceDirectionInputs hπ_dvd (P.partner s p) S N κ marked y
+  let g := congruenceDirectionMatrices π (P.partner s p) S N κ marked y root indices
   let z := directionSubst (N := N) (fun τ h b ↦ (p : valRingCp p) ^ w τ h b) (newDirection g y)
   let G : MvPowerSeries (DirectionVar (P.Φ s) n' N) ℂ_[p] :=
     F.subst fun x ↦ ϖ • seriesToCp (linearSeries (z x))

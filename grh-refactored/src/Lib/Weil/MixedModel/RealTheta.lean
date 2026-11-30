@@ -26,7 +26,7 @@ The last part computes the real vacuum and the map `T 0` in a mixed Schrödinger
 * `New.Space.Splitting.IsAdapted.omega_projReal_of_isMixedLaw`: in a mixed Schrödinger model `T`,
   the value `T x (ω(g) P f)` is a Gaussian in the real point `x`, for `P` the real vacuum projection
   and `g` adapted to the splitting.
-* `New.Space.Splitting.IsAdapted.exists_apply_zero_omega_integrated_eq`: `T 0 ∘ ω(g)` acts on the
+* `New.Space.Splitting.IsAdapted.fockSlice_spec`: `T 0 ∘ ω(g)` acts on the
   real part by a bounded map of Fock spaces. Here `V.integrated v f`, written v ⊗ f, gives `f` the
   real part `v`, and `V.projReal` is the case of the real vacuum.
 
@@ -464,42 +464,62 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw (hT : D.IsMixedLaw T) {g : G E s}
   rw [h_zero]
   exact key a 1
 
-/-- Let `T` obey the law of a mixed model (`IsMixedLaw`) for the splitting `D`, and let `g` be
-adapted to `t` (`IsAdapted`). Then there is a bounded map `L` between the Fock spaces of `V` and
-`V₀` with `T 0 (ω(g)(v ⊗ f)) = L v ⊗ T 0 (ω(g) P f)`, where `P` is the projection on the real
-vacuum and `⊗` stands for `New.Space.integrated`. -/
-lemma IsAdapted.exists_apply_zero_omega_integrated_eq (hT : D.IsMixedLaw T) {g : G E s}
-    {t : GL p (𝔸 E)} (hg : D.IsAdapted g t) :
-    ∃ L : Model (realHeisenberg (realSigns E s)) →L[ℂ] Model (realHeisenberg (realSigns E s₀)),
-      ∀ (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V),
-      T 0 (V.ω g (V.integrated v f)) = V₀.integrated (L v) (T 0 (V.ω g (V.projReal f))) := by
-  -- L is determined by the images K y of the translated vacua ρ(y) vac. Let g `realVec y` have the
-  -- parts c, w, b along l, V₀, k. The law gives the character `χ y` and ϱ(w), and
-  -- `omega_projReal_of_isMixedLaw` gives a Gaussian in `a y`, the real vector t* c.
-  let a (y : InfinitePlace E × n → ℂ) : InfinitePlace E × p → ℂ :=
-    realMatrix (t.valᴴ * D.lCoord * g.adeleMatrix) *ᵥ y
-  let χ (y : InfinitePlace E × n → ℂ) : ℂ :=
-    (adelicHeisenberg E 1).β ((D.lCoord * g.adeleMatrix) *ᵥ realVec y)
-      ((D.kCoord * g.adeleMatrix) *ᵥ realVec y)
-  let K (y : InfinitePlace E × n → ℂ) : fockSpace (realSigns E s₀) :=
-    (χ y * exp (-(star (a y) ⬝ᵥ a y))) •
-      realHeisenbergOp (realMatrix (D.iCoord * g.adeleMatrix) *ᵥ y) Fock.vacVector
+/-- The coordinate of the translated real vector along the dual isotropic frame.
+Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+noncomputable def fockSliceDualCoord (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E))
+    (y : InfinitePlace E × n → ℂ) : InfinitePlace E × p → ℂ :=
+  realMatrix (t.valᴴ * D.lCoord * g.adeleMatrix) *ᵥ y
+
+/-- The bicharacter of the two isotropic coordinates in the mixed model.
+Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+noncomputable def fockSlicePhase (D : V.Splitting V₀ p) (g : G E s)
+    (y : InfinitePlace E × n → ℂ) : ℂ :=
+  (adelicHeisenberg E 1).β ((D.lCoord * g.adeleMatrix) *ᵥ realVec y)
+    ((D.kCoord * g.adeleMatrix) *ᵥ realVec y)
+
+/-- The translated vacuum in the mixed model is a phase times a Gaussian times a translated
+vacuum in the residual space. Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+noncomputable def fockSliceKernel (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E))
+    (y : InfinitePlace E × n → ℂ) : fockSpace (realSigns E s₀) :=
+  let a := D.fockSliceDualCoord g t y
+  (D.fockSlicePhase g y * exp (-(star a ⬝ᵥ a))) •
+    realHeisenbergOp (realMatrix (D.iCoord * g.adeleMatrix) *ᵥ y) Fock.vacVector
+
+/-- Integrate the translated vacuum to obtain the real slice operator.
+Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+noncomputable def fockSlice (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E)) :
+    fockSpace (realSigns E s) →L[ℂ] fockSpace (realSigns E s₀) :=
+  liftIntegral (D.fockSliceKernel g t)
+
+/-- An adapted real slice evaluates the mixed law on integrated vectors.
+Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+lemma IsAdapted.fockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
+    {t : GL p (𝔸 E)} (hg : D.IsAdapted g t)
+    (v : fockSpace (realSigns E s)) (f : 𝒮 V) :
+    T 0 (V.ω g (V.integrated v f)) =
+      V₀.integrated (D.fockSlice g t v) (T 0 (V.ω g (V.projReal f))) := by
+  let a := D.fockSliceDualCoord g t
+  let χ := D.fockSlicePhase g
+  let K := D.fockSliceKernel g t
   have h_vec (M : Matrix p n (𝔸 E)) :
       Continuous fun y : InfinitePlace E × n → ℂ ↦ M *ᵥ realVec y := by fun_prop
   have hχ_cont : Continuous χ := (adelicHeisenberg E 1).cont.comp₂ (h_vec _) (h_vec _)
-  have hK_cont : Continuous K := by fun_prop
+  have hK_cont : Continuous K := by
+    change Continuous fun y ↦ (χ y * exp (-(star (a y) ⬝ᵥ a y))) •
+      realHeisenbergOp (realMatrix (D.iCoord * g.adeleMatrix) *ᵥ y) Fock.vacVector
+    unfold a fockSliceDualCoord
+    fun_prop
   have hK_bdd (y : InfinitePlace E × n → ℂ) :
       ‖K y‖ ≤ ‖(Fock.vacVector : fockSpace (realSigns E s₀))‖ := by
     -- `χ y` has modulus one, the Heisenberg operator is isometric and the Gaussian is at most 1.
     have h_gauss_le : Real.exp (-(star (a y) ⬝ᵥ a y).re) ≤ 1 := by
       grw [← norm_sq_le_re_star_dotProduct_self, ← sq_nonneg]
       simp
-    simpa [K, χ, norm_smul, norm_exp, norm_eq_one, Rep.norm_map] using
+    simpa [K, fockSliceKernel, fockSlicePhase, a, norm_smul, norm_exp, norm_eq_one, Rep.norm_map] using
       mul_le_of_le_one_left (norm_nonneg _) h_gauss_le
-  -- `exists_lift` gives a bounded `L` with `M ∘ L = N` once `M (K y) = N (ρ(y) vacuum)` for all
+  -- `liftIntegral_spec` gives a bounded `L` with `M ∘ L = N` once `M (K y) = N (ρ(y) vacuum)` for all
   -- `y`.
-  obtain ⟨L, hL⟩ := exists_lift (H := realHeisenberg (realSigns E s)) (Y := 𝒮 V₀) hK_cont hK_bdd
-  refine ⟨L, fun v f ↦ ?_⟩
+  have hL := liftIntegral_spec (H := realHeisenberg (realSigns E s)) (Y := 𝒮 V₀) hK_cont hK_bdd
   set u : 𝒮 V := V.ω g (V.projReal f)
   have h_translate (y : InfinitePlace E × n → ℂ) :
       V₀.integrated (K y) (T 0 u) =
@@ -508,51 +528,46 @@ lemma IsAdapted.exists_apply_zero_omega_integrated_eq (hT : D.IsMixedLaw T) {g :
     let w : n₀ → 𝔸 E := (D.iCoord * g.adeleMatrix) *ᵥ realVec y
     have h_gauss : T c u = exp (-(star (a y) ⬝ᵥ a y)) • V₀.projReal (T 0 u) := by
       rw [← hg.omega_projReal_of_isMixedLaw hT (a y) f]
-      simp [u, a, c, realVec_realMatrix_mulVec, ← Matrix.mul_assoc, ← conjTranspose_mul]
+      simp [u, a, fockSliceDualCoord, c, realVec_realMatrix_mulVec, ← Matrix.mul_assoc, ← conjTranspose_mul]
     calc V₀.integrated (K y) (T 0 u)
         = χ y • V₀.ϱ w (exp (-(star (a y) ⬝ᵥ a y)) • V₀.projReal (T 0 u)) := by
-          simp [K, w, realVec_realMatrix_mulVec, integrated_realHeisenbergOp, smul_smul]
-      _ = T 0 (V.ϱ (g.adeleMatrix *ᵥ realVec y) u) := by simp [hT, ← h_gauss, χ, c, w]
+          simp [K, fockSliceKernel, χ, a, w, realVec_realMatrix_mulVec, integrated_realHeisenbergOp, smul_smul]
+      _ = T 0 (V.ϱ (g.adeleMatrix *ᵥ realVec y) u) := by simp [hT, ← h_gauss, χ, fockSlicePhase, c, w]
       _ = T 0 (V.ω g (V.integrated (realHeisenbergOp y Fock.vacVector) f)) := by
           rw [integrated_realHeisenbergOp, omega_rho]
   exact (hL (V₀.integrated.flip (T 0 u)) (T 0 ∘L V.ω g ∘L V.integrated.flip f) h_translate v).symm
 
-/-- Let `D` split `V` as `(l E^p ⊕ k E^p) ⊥ i V₀`, and let the maps `T x : 𝒮 V → 𝒮 V₀` (`x` in
-`𝔸^p`) obey the law of the mixed Schrödinger model (`IsMixedLaw`). Let `g` in `G E s`, acting on
-𝒮(V) by `ω` with ω(g)ϱ(y) = ϱ(g y)ω(g), be adapted to `t` (`D.frameAt g t` is orthonormal at
-infinity and integral) in `GL_p(𝔸)`. Then there is a bounded map `L` from the Fock space of `V` to
-that of `V₀` that sends the vacuum (Gaussian) to the vacuum and satisfies
-`T 0 (ω(g)(v ⊗ f)) = L v ⊗ T 0 (ω(g)(P f))` for all `v` and `f`, where `v ⊗ f = ∫ v(y) ϱ(y)f dy` is
-`New.Space.integrated` and `P` is the real vacuum projection `projReal`. -/
-lemma IsAdapted.exists_map_vacVector_apply_zero_omega_eq (hT : D.IsMixedLaw T) {g : G E s}
-    {t : GL p (𝔸 E)} (hg : D.IsAdapted g t) :
-    ∃ L : Model (realHeisenberg (realSigns E s)) →L[ℂ] Model (realHeisenberg (realSigns E s₀)),
-      L Fock.vacVector = Fock.vacVector ∧
-      ∀ (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V),
-        T 0 (V.ω g (V.integrated v f)) = V₀.integrated (L v) (T 0 (V.ω g (V.projReal f))) := by
-  -- Take `L` from `exists_apply_zero_omega_integrated_eq` and put u = T₀ ω(g) P f. Then L vac ⊗ u =
-  -- u = vac ⊗ u, which gives L vac = vac as soon as some u is nonzero.
-  obtain ⟨L, hL⟩ :
-      ∃ L : Model (realHeisenberg (realSigns E s)) →L[ℂ] Model (realHeisenberg (realSigns E s₀)),
-        ∀ (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V),
-          T 0 (V.ω g (V.integrated v f)) = V₀.integrated (L v) (T 0 (V.ω g (V.projReal f))) :=
-    hg.exists_apply_zero_omega_integrated_eq hT
-  by_cases h_all : ∀ f : 𝒮 V, T 0 (V.ω g (V.projReal f)) = 0
-  · -- Both sides of the identity vanish for every map; take v ↦ ⟨vac, v⟩ vac.
-    have h_inner : fockInner (Fock.vacVector : fockSpace (realSigns E s)) Fock.vacVector = 1 := by
-      simp [realVac]
-    refine ⟨(fockInner Fock.vacVector).smulRight Fock.vacVector, ?_, fun v f ↦ ?_⟩
-    · rw [ContinuousLinearMap.smulRight_apply, h_inner, one_smul]
-    · rw [hL v f, h_all f, map_zero, map_zero]
-  · obtain ⟨f, hf⟩ := not_forall.mp h_all
-    set u : 𝒮 V₀ := T 0 (V.ω g (V.projReal f))
-    have h_fix : V₀.projReal u = u := by
-      simpa using (hg.omega_projReal_of_isMixedLaw hT 0 f).symm
-    have h_L : V₀.integrated (L Fock.vacVector) u = u := (hL Fock.vacVector f).symm
-    have h_vac : V₀.integrated Fock.vacVector u = u := h_fix
-    have h_kill : V₀.integrated (L Fock.vacVector - Fock.vacVector) u = 0 := by
-      rw [map_sub, _root_.sub_apply, h_L, h_vac, sub_self]
-    exact ⟨L, sub_eq_zero.1
-      (V₀.eq_zero_of_integrated_eq_zero _ u (by rwa [h_fix]) h_kill), hL⟩
+set_option synthInstance.maxHeartbeats 150000 in
+/-- Correct the real slice on the vacuum line by a rank-one operator.
+Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+noncomputable def vacuumPreservingFockSlice (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E)) :
+    fockSpace (realSigns E s) →L[ℂ] fockSpace (realSigns E s₀) :=
+  D.fockSlice g t +
+    (fockInner (Fock.vacVector : fockSpace (realSigns E s))).smulRight
+      (Fock.vacVector - D.fockSlice g t Fock.vacVector)
+
+/-- The rank-one correction sends the vacuum to the vacuum.
+Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+lemma vacuumPreservingFockSlice_vac {g : G E s} {t : GL p (𝔸 E)} :
+    D.vacuumPreservingFockSlice g t Fock.vacVector = Fock.vacVector := by
+  simp [vacuumPreservingFockSlice, realVac]
+
+/-- The rank-one correction vanishes after integrating against the residual vector.
+Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+lemma IsAdapted.vacuumPreservingFockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
+    {t : GL p (𝔸 E)} (hg : D.IsAdapted g t)
+    (v : fockSpace (realSigns E s)) (f : 𝒮 V) :
+    T 0 (V.ω g (V.integrated v f)) =
+      V₀.integrated (D.vacuumPreservingFockSlice g t v) (T 0 (V.ω g (V.projReal f))) := by
+  let u := T 0 (V.ω g (V.projReal f))
+  have h_fix : V₀.projReal u = u := by
+    simpa [u] using (hg.omega_projReal_of_isMixedLaw hT 0 f).symm
+  have h_L : V₀.integrated (D.fockSlice g t Fock.vacVector) u = u :=
+    (hg.fockSlice_spec hT Fock.vacVector f).symm
+  have h_vac : V₀.integrated Fock.vacVector u = u := h_fix
+  rw [hg.fockSlice_spec hT v f]
+  change V₀.integrated (D.fockSlice g t v) u =
+    V₀.integrated (D.vacuumPreservingFockSlice g t v) u
+  simp [vacuumPreservingFockSlice, h_vac, h_L]
 
 end New.Space.Splitting

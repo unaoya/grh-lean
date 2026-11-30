@@ -4,6 +4,7 @@ public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.Weil.Unramified.HeckeGL
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.SphericalVectors
 
 /-!
 # Hecke operators and Hecke polynomials at split places; spherical eigenvectors
@@ -67,10 +68,6 @@ lemma heckeSplit_eq_heckeFun (hw : w.IsSplit) (j : ℕ) :
     heckeSplit π hw j =
       heckeFun (π.comp (ofSplitPlace hw)) (localIntGL n w) ((basicDoubleCoset n w j).indicator 1) :=
         rfl
-
-/-- For a representation π of G_f, the vectors spherical at w: those fixed by all elements of K₀
-whose components away from w and w̄ are 1. -/
-noncomputable abbrev sphericalAt (w : FinPlace E) : Submodule A W := levelSpace π (maxCompactAt n w)
 
 variable {π} {σ : A →+* A}
 

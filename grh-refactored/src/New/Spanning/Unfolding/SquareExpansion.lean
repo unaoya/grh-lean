@@ -410,21 +410,36 @@ lemma besselFn_mul_of_eq_embedH {side : FullOrCut} {u η : S.G E} (hu : u ∈ be
   ext
   simp [besselFn, hk, h_map, kroneckerPi, mulVec, dotProduct, Fintype.prod_sum, prod_mul_distrib]
 
-/-- For `side` either the full Bessel function or its cut, an element `γ` of the Bessel subgroup
-`besselS` acts on the values of `besselFn side` by a unitary matrix. That is, there is a unitary `M`
-indexed by `BesselCoord` with `besselFn side (ratToInf γ * y) = M *ᵥ besselFn side y` for all
-`y`. -/
-lemma exists_unitary_besselFn_mul {side : FullOrCut} {γ : S.G E} (hγ : γ ∈ besselS) :
-    ∃ M ∈ unitaryGroup S.BesselCoord ℂ, ∀ y : NumberField.InfinitePlace E → 𝔰.G₁,
-      S.besselFn side (S.ratToInf γ * y) = M *ᵥ S.besselFn side y := by
-  obtain ⟨u, hu, η, hη, rfl⟩ := mem_besselS.1 hγ
-  have h_comp (v : NumberField.InfinitePlace E) :
-      ∃ k : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), S.ratToInf η v = RealPlace.embedH k :=
-    exists_eq_toBesselH (hη.ratToInf_mem_agreeWithOneOn v) isUnit_one
-  choose k hk using h_comp
-  let M : Matrix S.BesselCoord S.BesselCoord ℂ := (S.unipotentChar (S.ratToFin u))⁻¹ •
-    kroneckerPi fun v : NumberField.InfinitePlace E ↦ ((S.besselSystem v).rep (k v)).1
-  refine ⟨M, ?_, besselFn_mul_of_eq_embedH hu hk⟩
+/-- The matrix of a Bessel element on the Bessel function values.
+Rewritten from `New.Filling.exists_unitary_besselFn_mul`. -/
+noncomputable def besselFnActionMatrix {γ : S.G E} (hγ : γ ∈ besselS) :
+    Matrix S.BesselCoord S.BesselCoord ℂ :=
+  let q := Floors.FloorGroups.besselGroupFactors γ
+  let hη := (Floors.FloorGroups.besselGroupFactors_spec hγ).2.1
+  (S.unipotentChar (S.ratToFin q.1))⁻¹ • kroneckerPi fun v : NumberField.InfinitePlace E ↦
+    ((S.besselSystem v).rep (besselHFactor (hη.ratToInf_mem_agreeWithOneOn v) isUnit_one)).val
+
+/-- The action matrix is unitary and acts by translation on both versions of the Bessel function.
+Rewritten from `New.Filling.exists_unitary_besselFn_mul`. -/
+lemma besselFnActionMatrix_spec {side : FullOrCut} {γ : S.G E} (hγ : γ ∈ besselS) :
+    besselFnActionMatrix hγ ∈ unitaryGroup S.BesselCoord ℂ ∧
+      ∀ y : NumberField.InfinitePlace E → 𝔰.G₁,
+        S.besselFn side (S.ratToInf γ * y) = besselFnActionMatrix hγ *ᵥ S.besselFn side y := by
+  obtain ⟨hu, hη, h_eq⟩ := Floors.FloorGroups.besselGroupFactors_spec hγ
+  let u := (Floors.FloorGroups.besselGroupFactors γ).1
+  let η := (Floors.FloorGroups.besselGroupFactors γ).2
+  let k (v : NumberField.InfinitePlace E) :=
+    besselHFactor (hη.ratToInf_mem_agreeWithOneOn v) isUnit_one
+  have hk (v : NumberField.InfinitePlace E) : S.ratToInf η v = RealPlace.embedH (k v) :=
+    eq_toBesselHFactor (hη.ratToInf_mem_agreeWithOneOn v) isUnit_one
+  change ((S.unipotentChar (S.ratToFin u))⁻¹ • kroneckerPi fun v ↦ ((S.besselSystem v).rep (k v)).val)
+    ∈ unitaryGroup S.BesselCoord ℂ ∧ _
+  refine ⟨?_, fun y ↦ ?_⟩
+  swap
+  · calc S.besselFn side (S.ratToInf γ * y)
+        = S.besselFn side (S.ratToInf (u * η) * y) :=
+          congrArg (fun t ↦ S.besselFn side (S.ratToInf t * y)) h_eq
+      _ = besselFnActionMatrix hγ *ᵥ S.besselFn side y := besselFn_mul_of_eq_embedH hu hk y
   -- A scalar of modulus one times a tensor product of unitary matrices is unitary.
   have h_star : star (kroneckerPi fun v ↦ ((S.besselSystem v).rep (k v)).1) =
       kroneckerPi fun v ↦ star ((S.besselSystem v).rep (k v)).1 := by
@@ -483,7 +498,11 @@ lemma amplitudeSum_besselS_inv [HasPrimitiveRoot5040 E] [S.IsAdmissible] (c d : 
   by_cases h : ∃ γ ∈ (S.ratMiddle E).besselS, γ ∈ S.termsOver c s d
   · -- If `γ` acts by the unitary matrix `M`, then `γ⁻¹` acts by its adjoint.
     obtain ⟨γ, hγ, hγ_over⟩ := h
-    obtain ⟨M, hM_unitary, hM⟩ := exists_unitary_besselFn_mul (side := .full) hγ
+    let M := besselFnActionMatrix hγ
+    obtain ⟨hM_unitary, hM⟩ : M ∈ unitaryGroup S.BesselCoord ℂ ∧
+        ∀ y : NumberField.InfinitePlace E → 𝔰.G₁,
+          S.besselFn .full (S.ratToInf γ * y) = M *ᵥ S.besselFn .full y :=
+      besselFnActionMatrix_spec hγ
     have hM_inv (y : NumberField.InfinitePlace E → 𝔰.G₁) :
         S.besselFn .full (S.ratToInf γ⁻¹ * y) = star M *ᵥ S.besselFn .full y := by
       rw [← mul_inv_cancel_left (S.ratToInf γ) y, hM]

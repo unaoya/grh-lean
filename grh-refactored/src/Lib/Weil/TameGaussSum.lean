@@ -40,7 +40,7 @@ Notions from other files:
 Known result: Gauss sums of a character of the determinant over matrix rings. Only one-dimensional
 ramified characters are treated, and the exact value is not computed. For matrices over a finite
 ring, the eigen-relation, the vanishing at singular index and the modulus are proved in another file
-(`New.Exchange.exists_matrixFourier_eq_mul_inv_det`, used here). This file proves the scalar case
+(`New.Exchange.matrixGaussConstant_spec`, used here). This file proves the scalar case
 over the integers of a product of local fields, with the modulus. Source: T. Kondo, On Gaussian sums
 attached to the general linear groups over finite fields, J. Math. Soc. Japan 15 (1963) 244–255; for
 the scalar case over finite rings, E. Lamprecht, Math. Nachr. 9 (1953), see K. Conrad, Gauss and
@@ -178,7 +178,8 @@ lemma localGaussSum_spec {χ : MulChar F ℂ} (hχ : TameLocalChar χ) {ψ : Add
   obtain ⟨h_prim, hη⟩ := hχ.isPrimitive_resChar_and_invOnUnits_eq
   have h_cont : Continuous (invOnUnits χ) := hχ.isLocallyConstant_invOnUnits.continuous
   let S (y : Matrix Unit Unit hχ.ResidueRing) : ℂ := hχ.resChar y.det
-  obtain ⟨Γ, h_norm, h_fourier⟩ := exists_matrixFourier_eq_mul_inv_det (a := Unit) hφ_prim h_prim
+  let Γ := matrixGaussConstant (a := Unit) φ hχ.resChar
+  obtain ⟨h_norm, h_fourier⟩ := matrixGaussConstant_spec (a := Unit) hφ_prim h_prim
   have h_twist (y : Matrix Unit Unit hχ.ResidueRing) :
       matrixFourier φ S y = Γ * hχ.resChar⁻¹ y.det * S 1 :=
     h_fourier S (by simp [S, -det_unique]) y

@@ -1,6 +1,6 @@
 module
 
-public import New.UpperBound.Objects.AuxiliaryPair
+public import New.Foundation.Objects.AuxiliaryPair
 
 /-!
 # The theta kernel of a descent pair with values in the weight representation

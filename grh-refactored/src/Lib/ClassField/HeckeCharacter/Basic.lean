@@ -360,8 +360,8 @@ lemma card_u1_classGroup_dvd_classNumber :
   let N : Subgroup (unitary (𝔸 E)) := rationalU1 ⊔ integralU1 (∅ : Finset (FinPlace E))
   let g : (𝔸f E)ˣ →* unitary (𝔸 E) ⧸ N := (mk' N).comp (divStar.1.comp finIdeleIncl)
   have hg_surj : Function.Surjective g := exists_mk_divStar_eq ∅
-  obtain ⟨c, hc⟩ : ∃ c : (𝔸f E)ˣ →* ClassGroup (𝓞 E),
-      c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := exists_idele_classGroup_hom
+  let c := ideleClassGroup (K := E)
+  have hc : c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
   have h_ker : c.ker ≤ g.ker := by
     rw [hc, sup_le_iff]
     constructor
@@ -555,15 +555,15 @@ lemma HasWeight.zpow (h : μ.HasWeight e ψ) (n : ℤ) : (μ ^ n).HasWeight (n �
 
 /-! ### Existence and finiteness -/
 
-/-- Let ψ be trivial off a finite set S. A homomorphism χ : U(1)(𝔸) → ℂ, trivial on rational
-points and equal to ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) on integral u, is a continuous unitary
-character of weight e and tame part ψ. -/
-lemma exists_hasWeight (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
+/-- On the whole unitary group, `χ` is continuous and has norm one if it is trivial on the
+rational points and satisfies the weight formula on integral points.
+Rewritten from `New.AutChar.exists_hasWeight`. -/
+lemma norm_one_and_continuous_of_weightFormula (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
     (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
       χ u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
           ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩)) :
-    ∃ μ : AutChar E, HasWeight μ e ψ ∧ ∀ u : unitary (𝔸 E), μ.val u = χ u := by
+    (∀ u, ‖χ u‖ = 1) ∧ Continuous χ := by
   -- On the open subgroup `integralU1 S` the tame part is trivial and χ is the archimedean monomial.
   have h_arch : ∀ u ∈ integralU1 S, χ u = ∏ v, (u : 𝔸 E).fst v ^ e v :=
     eq_of_mem_integralU1 hS hχ
@@ -584,13 +584,39 @@ lemma exists_hasWeight (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ 
     have h_monomial : ContinuousAt (fun u : unitary (𝔸 E) ↦ ∏ v, (u : 𝔸 E).fst v ^ e v) 1 := by
       fun_prop (disch := simp)
     exact continuous_of_continuousAt_one χ (h_monomial.congr h_near.symm)
-  let χ' : unitary (𝔸 E) →ₜ* Circle :=
-    ⟨χ.codRestrict _ fun u ↦ mem_sphere_zero_iff_norm.mpr (h_norm u), h_cont.subtype_mk _⟩
-  have h_trivial : χ' ∈ charsTrivialOnPrincipal E (unitary (𝔸 E)) Subtype.val :=
-    fun u hu ↦ ext (h_rat hu)
+  exact ⟨h_norm, h_cont⟩
+
+/-- Restrict the codomain of a continuous homomorphism of norm one to the circle, and record
+triviality on rational points.
+Rewritten from `New.AutChar.exists_hasWeight`. -/
+def ofComplexHom (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
+    (h_norm : ∀ u, ‖χ u‖ = 1) (h_cont : Continuous χ) : AutChar E :=
+  ⟨⟨χ.codRestrict _ fun u ↦ mem_sphere_zero_iff_norm.mpr (h_norm u), h_cont.subtype_mk _⟩,
+    fun _ hu ↦ ext (h_rat hu)⟩
+
+/-- Regard a homomorphism satisfying the integral weight formula as a unitary character.
+Rewritten from `New.AutChar.exists_hasWeight`. -/
+def ofWeightFormula (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
+    (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
+    (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
+      χ u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
+          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩)) :
+    AutChar E :=
+  let h := norm_one_and_continuous_of_weightFormula χ h_rat hS hχ
+  ofComplexHom χ h_rat h.1 h.2
+
+/-- The unitary character has the stated weight and agrees pointwise with the original map.
+Rewritten from `New.AutChar.exists_hasWeight`. -/
+lemma ofWeightFormula_spec (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
+    (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
+    (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
+      χ u = (∏ v : InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
+          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩)) :
+    HasWeight (ofWeightFormula χ h_rat hS hχ) e ψ ∧
+      ∀ u : unitary (𝔸 E), (ofWeightFormula χ h_rat hS hχ).val u = χ u := by
   have h_finite : {w : FinPlace E | ψ w ≠ 1}.Finite :=
     S.finite_toSet.subset fun w hw ↦ by_contra fun h_notMem ↦ hw (hS w h_notMem)
-  exact ⟨⟨χ', h_trivial⟩, ⟨h_finite, hχ⟩, fun _ ↦ rfl⟩
+  exact ⟨⟨h_finite, hχ⟩, fun _ ↦ rfl⟩
 
 /-- Let ψ be trivial off a finite set S. If ∏_v Φ_v(u)^{e(v)} · ∏_{w∈S} ψ_w(u mod w) = 1 for every
 integer u of E with uū = 1 (Φ_v the embedding of E chosen at v), then some character of U(1)(𝔸),
@@ -623,8 +649,8 @@ lemma exists_hasWeight_of_prod_eq_one (hS : ∀ w : FinPlace E, w ∉ S → ψ w
     rw [finprod_tame_eq_prod_reduceU1 u hS hu]
     -- At `u`, `χ` is `θ`, which is the formula.
     exact congrArg Units.val (hχ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)
-  obtain ⟨μ, hμ, -⟩ := exists_hasWeight (e := e) ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula
-  exact ⟨μ, hμ⟩
+  exact ⟨ofWeightFormula ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula,
+    (ofWeightFormula_spec ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula).1⟩
 
 /-- For a finite set S of finite places, the group of pairs (μ, ψ): μ a character of U(1)(𝔸) of
 weight 0 with tame part ψ, and ψ trivial outside S. -/
@@ -673,7 +699,8 @@ lemma exists_mem_tameChars (χ : unitary (𝔸 E) ⧸ (rationalU1 ⊔ integralU1
       (congrArg Units.val (hθ ⟨u, hu_int⟩)).symm
     rw [finprod_tame_eq_prod_reduceU1 u hψ, h_χ_u]
     simp [e_pi, ψ, updateFinset, ← S.prod_coe_sort, Pi.monoidHomMulEquiv]
-  obtain ⟨μ, hμ, hμχ⟩ := exists_hasWeight (e := 0) _ h_rat hψ h_formula
+  let μ := ofWeightFormula (e := 0) _ h_rat hψ h_formula
+  obtain ⟨hμ, hμχ⟩ := ofWeightFormula_spec (e := 0) _ h_rat hψ h_formula
   exact ⟨⟨(μ, ψ), hμ, hψ⟩, hμχ⟩
 
 /-- Let `μ` be a character of `U(1)(𝔸)` of weight 0 whose tame part `ψ` is trivial outside a finite
@@ -726,15 +753,6 @@ lemma finite_setOf_hasWeight (e : InfinitePlace E → ℤ)
   refine Finite.of_injective quot fun μ μ' h_eq ↦ ?_
   have h_mul : μ.val * ν⁻¹ = μ'.val * ν⁻¹ := congrArg (fun χ ↦ χ.val.fst) h_eq
   exact Subtype.ext (mul_right_cancel h_mul)
-
-/-- The values of a character of `U(1)(𝔸)` of weight 0 are roots of unity. -/
-lemma HasWeight.isOfFinOrder_apply (h : μ.HasWeight 0 ψ) (u : unitary (𝔸 E)) :
-    IsOfFinOrder (μ.val u : ℂ) := by
-  -- `μ` comes from a character of the finite class group of its level.
-  let S : Finset (FinPlace E) := h.finite_ramification.toFinset
-  obtain ⟨χ, hχ⟩ := exists_classGroup_char_eq_of_hasWeight_zero h (S := S) (by simp [S])
-  rw [← hχ u]
-  exact coeHom.isOfFinOrder (χ.isOfFinOrder (isOfFinOrder_of_finite _))
 
 /-- Let `μ` have weight `e` and tame part `ψ`, and let `u` in `U(1)(𝔸)` have archimedean part 1.
 There are `n > 0` and `γ` in `E` with `γ γ̄ = 1` such that (a) `uⁿ γ` is a unit at every finite
@@ -817,7 +835,7 @@ lemma exists_conj (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
   have h_level : ∀ w : FinPlace E, w ∉ h.finite_ramification.toFinset →
       (ψ w).ringHomComp (σ : ℂ →+* ℂ) = 1 := by
     simp +contextual
-  -- `exists_hasWeight` makes χ a unitary character once it has the right formula on integral
+  -- `ofWeightFormula` makes χ a unitary character once it has the right formula on integral
   -- points; there μ divided by its monomial is the tame product.
   have h_formula : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
       χ u = (∏ v : NumberField.InfinitePlace E, (u : 𝔸 E).fst v ^ (e ∘ p.symm) v) *
@@ -825,8 +843,9 @@ lemma exists_conj (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     intro u hu
     rw [hχ, ← p.symm.prod_comp]
     simp [h.apply_eq u hu, ← norm_ne_zero_iff, MulEquivClass.map_finprod]
-  obtain ⟨ν, hν, hνχ⟩ := exists_hasWeight (e := e ∘ p.symm) χ h_rat h_level h_formula
-  exact ⟨ν, hν, fun u hu ↦ by simp [hνχ, hχ, hu]⟩
+  let ν := ofWeightFormula (e := e ∘ p.symm) χ h_rat h_level h_formula
+  obtain ⟨hν, hνχ⟩ := ofWeightFormula_spec (e := e ∘ p.symm) χ h_rat h_level h_formula
+  exact ⟨ν, hν, fun u hu ↦ (hνχ u).trans (by simp [hχ, hu])⟩
 
 end New.AutChar.HasWeight
 

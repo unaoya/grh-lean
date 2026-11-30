@@ -42,41 +42,71 @@ section GramSchmidt
 
 open Matrix InnerProductSpace
 
+/-- Apply ordered Gram–Schmidt to the columns of an injective matrix.
+Rewritten from `New.exists_orthonormal_mul`. -/
+noncomputable def New.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) : Matrix k k ℂ :=
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let _pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let _pulledInner := induced X.toEuclideanLin
+  of fun i j ↦ gramSchmidtNormed ℂ B j i
+
+/-- The ordered Gram–Schmidt matrix makes the columns orthonormal. -/
+lemma New.orderedGramSchmidtMatrix_orthonormal {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) :
+    (X * orderedGramSchmidtMatrix hX)ᴴ * (X * orderedGramSchmidtMatrix hX) = 1 := by
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let pulledInner := induced X.toEuclideanLin
+  have h_gram : (X * orderedGramSchmidtMatrix hX)ᴴ * (X * orderedGramSchmidtMatrix hX) =
+      gram ℂ (gramSchmidtNormed ℂ B) :=
+    Matrix.ext fun _ _ ↦ dotProduct_comm _ _
+  exact h_gram.trans (gram_eq_one_iff_orthonormal.2 (gramSchmidtNormed_orthonormal B.linearIndependent))
+
+/-- The square change of basis, with its explicit left inverse, as a general linear element. -/
+noncomputable def New.orderedOrthonormalMultiplier {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) : GL k ℂ :=
+  let G := orderedGramSchmidtMatrix hX
+  (Units.mkOfMulEqOne ((X * G)ᴴ * X) G (by
+    rw [Matrix.mul_assoc, orderedGramSchmidtMatrix_orthonormal hX]))⁻¹
+
+/-- If weights are nondecreasing in the chosen order, the change of basis is block triangular. -/
+lemma New.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] [LinearOrder α] {wt : k → α}
+    (hwt : Monotone wt) {X : Matrix n k ℂ} (hX : Function.Injective X.toEuclideanLin) :
+    (orderedOrthonormalMultiplier hX).val.BlockTriangular wt ∧
+      (X * (orderedOrthonormalMultiplier hX).val)ᴴ * (X * (orderedOrthonormalMultiplier hX).val) = 1 := by
+  let G := orderedGramSchmidtMatrix hX
+  change G.BlockTriangular wt ∧ (X * G)ᴴ * (X * G) = 1
+  refine ⟨fun i j hij ↦ ?_, orderedGramSchmidtMatrix_orthonormal hX⟩
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let pulledInner := induced X.toEuclideanLin
+  have h_lt : j < i := lt_of_not_ge fun h ↦ hij.not_ge (hwt h)
+  have h_zero : gramSchmidt ℂ B j i = 0 := gramSchmidt_triangular h_lt B
+  change gramSchmidtNormed ℂ B j i = 0
+  simp [gramSchmidtNormed, h_zero]
+
 /-- Gram–Schmidt: if the complex n × k matrix X has a left inverse and wt is a weight on its
 columns with values in a linear order, then there is an invertible matrix b, block upper triangular
-for wt, such that the columns of X b are orthonormal. -/
+for wt, such that the columns of X b are orthonormal.
+HANDOFF: use `New.orderedOrthonormalMultiplier` and its `_spec` with an order refining `wt`. -/
 lemma New.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [DecidableEq k]
     [LinearOrder α] (wt : k → α) {X : Matrix n k ℂ} (hX : HasLeftInv X) :
     ∃ b : GL k ℂ, b.val.BlockTriangular wt ∧ (X * b.val)ᴴ * (X * b.val) = 1 := by
-  -- Run Gram–Schmidt on the standard basis of `ℂ^k` for the inner product `⟪X u, X v⟫`, with the
-  -- basis vectors ordered by increasing weight. The resulting vectors are the columns of `b`.
   obtain ⟨L, hL⟩ : ∃ L : Matrix k n ℂ, L * X = 1 := hX
-  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
-  -- A linear order on `k` refining `wt`: ties are broken by a fixed embedding into the cardinals.
   let order : LinearOrder k :=
     .lift' (fun i : k ↦ toLex (wt i, embeddingToCardinal i)) (fun _ _ _ ↦ by simp_all)
   let finiteOrder : LocallyFiniteOrderBot k := (monoEquivOfFin k rfl).symm.locallyFiniteOrderBot
-  -- `X` is injective as it has a left inverse, so the norm and inner product pull back along it.
   have hX_inj : Function.Injective X.toEuclideanLin := Function.LeftInverse.injective
     (g := fun v : EuclideanSpace ℂ n ↦ WithLp.toLp 2 (L *ᵥ v.ofLp)) fun v ↦ by simp [hL]
-  let pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX_inj
-  -- No type is written: it would refer to the standard norm instead of `pulledNorm`.
-  let pulledInner := induced X.toEuclideanLin
-  let G : Matrix k k ℂ := of fun i j ↦ gramSchmidtNormed ℂ B j i
-  -- Both entries pair a column of `X * G` with a conjugated column; only the order differs.
-  have h_gram : (X * G)ᴴ * (X * G) = gram ℂ (gramSchmidtNormed ℂ B) :=
-    Matrix.ext fun _ _ ↦ dotProduct_comm _ _
-  have h_orth : (X * G)ᴴ * (X * G) = 1 :=
-    h_gram.trans (gram_eq_one_iff_orthonormal.2 (gramSchmidtNormed_orthonormal B.linearIndependent))
-  -- If `wt j < wt i` then `j < i` in the refined order, so coordinate `i` of vector `j` vanishes.
-  have h_tri : G.BlockTriangular wt := by
+  have hwt : Monotone wt := by
     intro i j hij
-    have h_lt : j < i := Prod.Lex.toLex_lt_toLex.2 (Or.inl hij)
-    have h_zero : gramSchmidt ℂ B j i = 0 := gramSchmidt_triangular h_lt B
-    simp [G, gramSchmidtNormed, h_zero]
-  -- `(X * G)ᴴ * X` is a left inverse of the square matrix `G`, so `G` is invertible.
-  have h_inv : (X * G)ᴴ * X * G = 1 := by rw [Matrix.mul_assoc, h_orth]
-  exact ⟨(Units.mkOfMulEqOne _ G h_inv)⁻¹, h_tri, h_orth⟩
+    exact le_of_not_gt fun h ↦ (not_lt_of_ge hij) (Prod.Lex.toLex_lt_toLex.2 (Or.inl h))
+  exact ⟨_, orderedOrthonormalMultiplier_spec hwt hX_inj⟩
 
 end GramSchmidt
 

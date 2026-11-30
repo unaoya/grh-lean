@@ -555,9 +555,13 @@ lemma isNormCompatible (ψ : Γ →* Γ') (j : Ω →+* Ω)
   let D' := decompGroup Γ' (A.comap j)
   have gal_W : IsProGalois D W (PadicAlgCl p) := emb_w.toIsProGalois
   have gal_V : IsProGalois D' V (PadicAlgCl p) := emb_u.toIsProGalois
-  obtain ⟨⟨φ, φ_cont⟩, hφ : ∀ (g : D) (x : PadicAlgCl p), φ g • x = g • x⟩ :=
-    exists_galois_restrict D' (G := gal_V) D (L := W) (.id _)
-      fun g _ ↦ smul_algebraMap g (_ : W)
+  have h_fix (g : D) (x : V) : g • algebraMap V (PadicAlgCl p) x = algebraMap V _ x :=
+    smul_algebraMap g (_ : W)
+  let res := galoisRestrict D' (G := gal_V) D (L := W) (.id _) h_fix
+  let φ := res.toMonoidHom
+  have φ_cont : Continuous φ := res.continuous_toFun
+  have hφ (g : D) (x : PadicAlgCl p) : φ g • x = g • x :=
+    galoisRestrict_spec D' (G := gal_V) D (L := W) (.id _) h_fix g x
   have over_u : IsPlaceOver (A.comap j) u := by
     simp [IsPlaceOver, hj, comap_apply_lt_one_iff, ← h _, u]
   have art_u : IsLocalArtin D' V (intQpBar p) (localArtin Γ' (A.comap j) u) :=

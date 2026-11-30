@@ -92,9 +92,17 @@ lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [DecidableEq Φ] [Fin
       Icc (e w + diagramWeight (fun _ : Φ ↦ card n') κ (w, q + 1) : ℤ)
         (e w + diagramWeight (fun _ : Φ ↦ card n') κ (w, q)) := by
   -- Take the index `i` at position `q` of `l w` and `j`, `j'` at positions `q`, `q + 1` of `l' w`.
-  obtain ⟨i, hi_pos, hi_val, hi_count⟩ := hl.exists_decreasingPosition_eq w hq
-  obtain ⟨j, hj_pos, hj_val, -⟩ := hl'.exists_decreasingPosition_eq w (q := q) (by lia)
-  obtain ⟨j', -, hj'_val, hj'_count⟩ := hl'.exists_decreasingPosition_eq w (q := q + 1) (by lia)
+  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
+  refine (Fintype.truncEquivFin n').induction_on fun order' ↦ ?_
+  let i := decreasingPositionIndex (hl.injective w) order.symm ⟨q, hq⟩
+  let j := decreasingPositionIndex (hl'.injective w) order'.symm ⟨q, by lia⟩
+  let j' := decreasingPositionIndex (hl'.injective w) order'.symm ⟨q + 1, by lia⟩
+  obtain ⟨hi_pos, hi_val, hi_count⟩ :=
+    hl.decreasingPositionIndex_spec w order.symm ⟨q, hq⟩
+  obtain ⟨hj_pos, hj_val, -⟩ :=
+    hl'.decreasingPositionIndex_spec w order'.symm ⟨q, by lia⟩
+  obtain ⟨-, hj'_val, hj'_count⟩ :=
+    hl'.decreasingPositionIndex_spec w order'.symm ⟨q + 1, by lia⟩
   rw [decreasingPosition] at hi_pos hj_pos
   have h_upper : l w i ≤ l' w j := by
     by_contra! h_lt
@@ -106,6 +114,9 @@ lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [DecidableEq Φ] [Fin
     -- More than `q + 1` entries of `l' w`, but only `q` entries of `l w`, would exceed `l w i`.
     have h_many : q + 1 < #{k : n' | l w i < l' w k} := hj'_count _ h_lt
     linarith [(mem_Icc.1 (h_interlace w (l w i))).2]
+  change l w i = hcParameter κ₀ e₀ (card n) w q at hi_val
+  change l' w j = hcParameter κ e (card n') w q at hj_val
+  change l' w j' = hcParameter κ e (card n') w (q + 1) at hj'_val
   simp only [hi_val, hj_val, hj'_val, hcParameter] at h_upper h_lower
   rw [mem_Icc]
   lia
@@ -328,12 +339,15 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
       _ = _ := by simp [field, sqrt_sq_eq_abs]
   · -- Right translation by `(g, 1)` only changes the linear form that is integrated. By
     -- multiplicity one, the integral over the real points is a multiple of the pairing.
-    obtain ⟨c, hc⟩ := integral_algFormCoeff_blockEmb (stdSpace E n) (by simp) hb_uniq
-      (gramForm (highestVector κ l') ∘ₗ conjWeylRep κ e g⁻¹) (highestVector κ₀ l)
+    let t := gramForm (highestVector κ l') ∘ₗ conjWeylRep κ e g⁻¹
+    let v := highestVector κ₀ l
+    have hσ : (1 : n' → ℤˣ) ∘ σ = (1 : n → ℤˣ) ⊕ᵥ 1 := by simp
+    let c := blockPeriodCoefficient e₀ e hσ (b.map (↑)) t v
+    have hc := integral_algFormCoeff_blockEmb_std hσ hb_uniq t v
     refine ⟨c, fun V _ η φ u K _ ↦ ?_⟩
     obtain rfl : V = stdSpace E n := IsStd.eq_stdSpace V
     -- By definition `G.blockEmb` is `G.sum` followed by `G.reindex`; its finite part is `U.block`.
-    simpa [algFormCoeff, map_intCast_mul_mulVec] using!
+    simpa [t, algFormCoeff, map_intCast_mul_mulVec] using!
       hc φ (ofAlgForm (-l) 1 η) u _ K (isAutomorphic_algFormCoeff η) (hA.ofAlgForm_eq_bilin 1 η)
 
 omit [CMType E] in
@@ -1058,42 +1072,66 @@ open Space Fintype Modulus
 
 variable {P : Parameters} (D : Data P)
 
+/-- The harmonic lift coefficient for one edge of the last path.
+Rewritten from `exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain`. -/
+noncomputable def lastPathHarmonicCoeff (D : Data P) (z : Bool) (j : ℕ) : ℂ :=
+  harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (j + 1))
+    (D.gridWeight z j (D.LastPathIndex z (j + 1))) (-D.gridParam z 0 j D.m)
+    (-D.gridParam z 0 (j + 1) D.m) (1 * P.jetScale D.towerExp)
+
+/-- The normalization of the vacuum datum at one edge.
+Rewritten from `exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain`. -/
+noncomputable def lastPathVacuumScale (D : Data P) (z : Bool) (j : ℕ) : ℂ :=
+  P.vacuumScale D.towerExp ^ card (D.LastPathIndex z (j + 1) × D.LastPathIndex z j)
+
+/-- The product of the normalized harmonic coefficients of the first `j` last-path edges.
+Rewritten from `exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain`. -/
+noncomputable def lastPathLiftCoeff (D : Data P) (z : Bool) : ℕ → ℂ
+  | 0 => 1
+  | j + 1 => D.lastPathHarmonicCoeff z j * D.lastPathLiftCoeff z j /
+      D.lastPathVacuumScale z j / D.levelIndex 1 z (j + 1) D.m
+
 /-- Let `D` be admissible data with `m = D.m` lifts, let `z` be a half of the last path, through
 the nodes `(z, i, m)`, and let `j ≤ m`. Here `GridPath.row m j` is the path along the first `j`
 edges of this half, from the node `(z, 0, m)` to `(z, j, m)`, and its map `formMap` is the composite
 of the theta lifts along these edges, for the data given by a tuple `S` of matrices on the
-edges. There is a constant `c` such that, for every twist `ϑ`, tuple `S` and form `F` at
-`(z, 0, m)`, the function of the lifted form is that given by `ofAlgForm` from `c` times the ratio
-of the indices of the levels at the two ends (`levelIndex`) times the algebraic chain of lifts
-`lastPathChain S z j F`. -/
-theorem exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j : ℕ}
+edges. The coefficient is `lastPathLiftCoeff`. For every twist `ϑ`, tuple `S` and form `F` at
+`(z, 0, m)`, the function of the lifted form is that given by `ofAlgForm` from that coefficient times the ratio
+of the two level indices (`levelIndex`), times the algebraic chain of lifts
+`lastPathChain S z j F`. Rewritten from `exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain`. -/
+theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j : ℕ}
     (hj : j ≤ D.m) :
-    ∃ c : ℂ, ∀ (ϑ : D.MFoldTwist) (S : EdgeTuple ϑ) (F : D.GridForm z 0 D.m),
+    ∀ (ϑ : D.MFoldTwist) (S : EdgeTuple ϑ) (F : D.GridForm z 0 D.m),
       ((GridPath.row D.m j).formMap S z F).val =
         ofAlgForm (-D.gridParam z 0 j D.m) (D.gridSigns z 0 j D.m)
-          ((c * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) • lastPathChain S z j F) := by
+          ((D.lastPathLiftCoeff z j * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) • lastPathChain S z j F) := by
   -- Each edge multiplies the lift by a constant over the index of the level at its lower end, and
   -- the index at its upper end does not depend on `ϑ`.
   induction j with
   | zero =>
     -- No lift is made, and `F` is recovered from its algebraic form by `ofAlgForm`.
-    refine ⟨1, fun ϑ S F ↦ ?_⟩
+    intro ϑ S F
     suffices h_form :
         F.val = ofAlgForm (-D.gridParam z 0 0 D.m) (D.gridSigns z 0 0 D.m)
           (lastPathChain S z 0 F) by
-      simpa [GridPath.row, GridPath.formMap, Subgroup.index_ne_zero_of_finite] using h_form
+      simpa [lastPathLiftCoeff, GridPath.row, GridPath.formMap, Subgroup.index_ne_zero_of_finite] using h_form
     -- By definition `lastPathChain S z 0 F` is the algebraic form of `F`.
     exact (ofAlgForm_toAlgForm (D.isHCParam_lastPathColumns z hj) F).symm
   | succ j ih =>
     have hj_le : j ≤ D.m := Nat.le_of_succ_le hj
-    obtain ⟨c, hc⟩ := ih hj_le
-    obtain ⟨β, hβ⟩ := exists_lift_ofAlgForm_eq_smul
+    let c := D.lastPathLiftCoeff z j
+    have hc := ih hj_le
+    let β := D.lastPathHarmonicCoeff z j
+    have hβ := lift_ofAlgForm_eq_smul
       (D.isHCParam_lastPathColumns z hj_le) (D.isHCParam_lastPathColumns z hj)
       (D.isLiftWeight_lastPathColumns z j) (c := 1 * P.jetScale D.towerExp) (by simp)
     -- `s` is the factor of the vacuum in `lastPathEdgeDatum`.
-    let s : ℂ :=
-      P.vacuumScale D.towerExp ^ card (D.LastPathIndex z (j + 1) × D.LastPathIndex z j)
-    refine ⟨β * c / s / D.levelIndex 1 z (j + 1) D.m, fun ϑ S F ↦ ?_⟩
+    let s := D.lastPathVacuumScale z j
+    intro ϑ S F
+    change ((GridPath.row D.m (j + 1)).formMap S z F).val =
+      ofAlgForm (-D.gridParam z 0 (j + 1) D.m) (D.gridSigns z 0 (j + 1) D.m)
+        ((β * c / s / D.levelIndex 1 z (j + 1) D.m * levelIndex ϑ z (j + 1) D.m /
+          levelIndex ϑ z 0 D.m) • lastPathChain S z (j + 1) F)
     -- `f` is the datum of the last edge without the factor `s`, and `T` its algebraic lift.
     let f : D.LastPathFiniteDatum z j :=
       vacuumDatum (stdSpace D.E (D.LastPathIndex z j)) (stdSpace D.E (D.LastPathIndex z (j + 1)))
@@ -1125,7 +1163,7 @@ theorem exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Boo
     have h_const : β / levelIndex ϑ z j D.m * (c * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) =
         β * c / s / D.levelIndex 1 z (j + 1) D.m * levelIndex ϑ z (j + 1) D.m /
           levelIndex ϑ z 0 D.m * s := by
-      have hs : s ≠ 0 := by simp [s]
+      have hs : s ≠ 0 := by simp [s, lastPathVacuumScale]
       have h_index (ϑ' : D.MFoldTwist) (i : ℕ) : levelIndex ϑ' z i D.m ≠ 0 :=
         Nat.cast_ne_zero.2 Subgroup.index_ne_zero_of_finite
       rw [h_upper]
@@ -1150,13 +1188,8 @@ theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
     IsProportional (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
       lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m := by
   intro g
-  have h_chain (z : Bool) : ∃ c : ℂ,
-      ∀ (ϑ : D.MFoldTwist) (S : EdgeTuple ϑ) (F : D.GridForm z 0 D.m),
-        ((GridPath.row D.m D.m).formMap S z F).1 =
-          ofAlgForm (-D.gridParam z 0 D.m D.m) (D.gridSigns z 0 D.m D.m)
-            ((c * levelIndex ϑ z D.m D.m / levelIndex ϑ z 0 D.m) • lastPathChain S z D.m F) :=
-    D.exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain z le_rfl
-  choose c hc using h_chain
+  let c (z : Bool) := D.lastPathLiftCoeff z D.m
+  have hc (z : Bool) := D.gridPathMap_eq_ofAlgForm_smul_lastPathChain z le_rfl
   obtain ⟨β, hβ⟩ := D.exists_integral_eq_lastPathPairing g
   let κ := D.triangleLevelFactor D.m
   have hκ := D.triangleGLCard_eq_mul_levelIndex D.m
@@ -1180,7 +1213,7 @@ theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
     -- `erw`, as the grid spaces at `(m, m)` agree with those of `hc` and `hβ` by definition.
     erw [hc, hc, hβ _ _ _ _ (lastPathLevel ϑ false D.m)]
     -- The index at `Y^m_m` cancels, and those in the grid of the `Ỹ` do not depend on the twist.
-    simp [I, γ, lastPathLevel, stdLevelIndex_levelOfSubgroup, levelIndex_eq_card_GL_untwisted,
+    simp [I, γ, c, lastPathLevel, stdLevelIndex_levelOfSubgroup, levelIndex_eq_card_GL_untwisted,
       lastPathBlockPoint]
     field_simp [Subgroup.index_ne_zero_of_finite]
   -- The index of the level on `Y_m` and `triangleGLCard` differ by the constant `κ`.

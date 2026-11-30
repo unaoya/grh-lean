@@ -161,7 +161,8 @@ theorem exists_mul_traceElement_tameGenerator_eq_frob (hQ : ∀ j : J, D.IsOffLe
   let ρ : GL (Fin (card n)) (ResField (Q.place j)) →* D.integralEnd Q.place := D.placeRep Q j
   let K : Subgroup _ := residueLineStabilizer (ResField (Q.place j)) (card n)
   let p : EllAdicIntegers[X] := (X - C ((Q.place j).q ^ t' : EllAdicIntegers)) * H
-  obtain ⟨B, B_mem, hB⟩ := exists_aevalHecke_weightedSum (a := a) hQ P p
+  let B := aevalHeckeWeightedSum (a := a) hQ P p
+  obtain ⟨B_mem, hB⟩ := aevalHeckeWeightedSum_spec (a := a) hQ P p
   have ρ_mem (k : GL (Fin (card n)) (ResField (Q.place j))) : ρ k ∈ D.localOperators Q j :=
     residueRep_mem_localOperators hQ k
   have Tr_mem : cosetNorm ρ K ∈ D.localOperators Q j := sum_mem fun _ _ ↦ ρ_mem _

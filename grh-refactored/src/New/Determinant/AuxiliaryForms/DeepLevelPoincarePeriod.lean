@@ -2,7 +2,7 @@ module
 
 public import New.Appendix.DiscreteSeries.SteepParameters
 public import New.UpperBound.Objects.Columns
-public import New.UpperBound.Objects.Parameters
+public import New.Foundation.Objects.Parameters
 
 /-!
 # Steep parameters of Y₀ and Ỹ^0_0; periods of Poincaré series of deep level

@@ -324,9 +324,12 @@ lemma mem_of_cosets (P : Submodule ℂ ((n → 𝔸f E) → ℂ))
   obtain ⟨W, hW, h_ball_subset⟩ : ∃ W ∈ uniformity (n → 𝔸f E), ∀ x ∈ C, ∃ y : n → 𝔸f E,
       UniformSpace.ball x W ⊆ {z | Ψ z = Ψ y ∧ (Ψ y ≠ 0 → z ∈ U y)} :=
     lebesgue_number_lemma_nhds hC fun y _ ↦ h_nhds y
-  obtain ⟨N, hN, h_smul_mem⟩ : ∃ N : ℕ, N ≠ 0 ∧ ∀ x ∈ (stdLattice E n).carrier,
+  have h_small_near : {z | ∀ ⦃p : (n → 𝔸f E) × (n → 𝔸f E)⦄, p.2 + -p.1 = z → p ∈ W} ∈ nhds 0 :=
+    mem_comap'.mp hW
+  let N := minimumCompactMultiplier E isCompact_stdLattice h_small_near
+  obtain ⟨hN, h_smul_mem⟩ : N ≠ 0 ∧ ∀ x ∈ (stdLattice E n).carrier,
       (N : 𝔸f E) • x ∈ {z | ∀ ⦃p : (n → 𝔸f E) × (n → 𝔸f E)⦄, p.2 + -p.1 = z → p ∈ W} :=
-    exists_natCast_smul_mem_of_isCompact E isCompact_stdLattice (mem_comap'.mp hW)
+    minimumCompactMultiplier_spec E isCompact_stdLattice h_small_near
   obtain ⟨t, ht⟩ : ∃ t : (𝔸f E)ˣ, (t : 𝔸f E) = N := isUnit_natCast_finAdele hN
   have h_coset_center (q : n → 𝔸f E) (hq : Ψ q ≠ 0) : ∃ y : n → 𝔸f E, ∀ x : n → 𝔸f E,
       t⁻¹.val • (x - q) ∈ integralBox n S →

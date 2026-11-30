@@ -44,6 +44,31 @@ lemma _root_.IsCompact.relIndex_ne_zero (hK : IsCompact (K : Set G))
   have : CompactSpace K := isCompact_iff_compactSpace.1 hK
   exact (quotient_finite_of_isOpen (H.subgroupOf K) hH.preimage_val).card_pos.ne'
 
+namespace New
+
+open MeasureTheory
+
+/-- For `K` compact, `H` open and `μ` left invariant, `[K : H ∩ K] · μ (H ∩ K) = μ K`. -/
+@[to_additive]
+lemma relIndex_mul_measure_inf (hK : IsCompact (K : Set G)) (hH : IsOpen (H : Set G))
+    [MeasurableSpace G] [BorelSpace G] [T2Space G] (μ : Measure G) [μ.IsMulLeftInvariant] :
+    H.relIndex K * μ ↑(H ⊓ K) = μ K := by
+  -- Pull `μ` back to the group `K`; there `H ⊓ K` is a measurable subgroup of finite index,
+  -- and its cosets, all of the same measure, partition `K`.
+  have h_emb : MeasurableEmbedding K.subtype := .subtype_coe hK.measurableSet
+  have : (H.subgroupOf K).FiniteIndex := ⟨hK.relIndex_ne_zero hH⟩
+  have : (μ.comap K.subtype).IsMulLeftInvariant := .comap _ h_emb
+  have h_index :
+      (H.subgroupOf K).index * μ.comap K.subtype (H.subgroupOf K) = μ.comap K.subtype Set.univ :=
+    Subgroup.index_mul_measure _ (h_emb.measurable hH.measurableSet) _
+  -- Push the identity forward: `μ.comap` of a subset of `K` is `μ` of its image in `G`.
+  have h_image : K.subtype '' (H.subgroupOf K) = ↑(H ⊓ K) := by
+    rw [← coe_map, subgroupOf_map_subtype]
+  rwa [h_emb.comap_apply, h_emb.comap_apply, h_image, Set.image_univ, coe_subtype,
+    Subtype.range_coe] at h_index
+
+end New
+
 end
 
 section HaarUnique

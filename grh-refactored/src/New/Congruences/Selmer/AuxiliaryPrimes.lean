@@ -330,8 +330,9 @@ lemma New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots {E : Type} [Field
       simp [principalIdele]
     change θ (principalIdele x / star (principalIdele x)) = 1
     rw [h_conj, ← map_div, hθ_rat]
-  obtain ⟨χ, hχ_cont, hχ⟩ := exists_comp_artinMap Gal(Ω/E) θ'
-    (hθ_cont.comp (continuous_id.div' continuous_star)) hθ'_rat
+  have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
+  let χ := artinMapLiftOfPrincipal Gal(Ω/E) θ' hθ'_cont hθ'_rat
+  obtain ⟨hχ_cont, hχ⟩ := artinMapLiftOfPrincipal_spec Gal(Ω/E) θ' hθ'_cont hθ'_rat
   refine ⟨χ, θ, hχ_cont, ?_, hθ_rat, fun a ha ha_one ↦ (hθ a ha).trans (hlg_one _ ha_one), hχ⟩
   -- the tame generator is the Artin symbol of `u₀` at `P`; its conjugate has component `1` at `P`
   have h_art : artinMap Gal(Ω/E) (locIdele P u₀) = hA.tameGenerator.1 := by

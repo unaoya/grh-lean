@@ -179,13 +179,15 @@ lemma IsWeakBaseChange.attached_comp_stepKerInclusion
     eventually_mostFrobenii_of_isOpenEmbedding h_res (FinPlace.below E)
       ((hr'.eventually_norm_coeff_le hη).and h_most')]
   rintro x ⟨⟨hx_split, h_hecke⟩, h_inertia, h_off⟩ h_above s (hs_eq : s.val = x.frob)
-  obtain ⟨u, hu, h_below⟩ := x.isPlaceOver.exists_above (L := stepField χ)
+  let u := x.isPlaceOver.placeAbove (L := stepField χ)
+  obtain ⟨hu, h_below⟩ : IsPlaceOver x.valuationSubring u ∧ u.below E = x.place :=
+    x.isPlaceOver.placeAbove_spec (L := stepField χ)
   -- Inertia and the Frobenius element lie in `stepKer χ`, hence so does the decomposition group.
   -- So `x.place` is matched, and `f'` has the polynomial `P x.place` at `u`.
   have h_dec : decompGroup Gal(Ω/E) x.valuationSubring ≤ stepKer χ :=
     x.isPlaceOver.decompGroup_le x.isFrob_inv (isOpen_stepKer χ) h_inertia (by simp [← hs_eq])
   obtain ⟨hq, hu_split, h_hecke_u⟩ :=
-    hs.hasHeckePolyAt_of_decompGroup_le h_off x.isPlaceOver h_dec h_below h_hecke
+    hs.hasHeckePolyAt_of_decompGroup_le h_off x.isPlaceOver h_dec (u := u) h_below h_hecke
   -- The image of `s` is a geometric Frobenius element of `L` at `u`.
   have hu_prime : u.q.Prime := by simpa [hq] using x.prime_q
   have hu_frob : IsFrob x.valuationSubring u.q (stepKerInclusion χ s)⁻¹ :=
@@ -463,9 +465,12 @@ lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso 
     exists_weak_baseChange (h_step T) hf he.1
   choose F P' hF h_bc using exists_form
   -- For `A` over the place `x` of `E`, `u T hA` is a place of step `T` between them.
-  have exists_place (T : ℕ) {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x) :
-      ∃ u : FinPlace (stepField (χ T)), IsPlaceOver A u ∧ u.below E = x := hA.exists_above
-  choose u hu h_below using exists_place
+  let u (T : ℕ) {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x) :=
+    hA.placeAbove (L := stepField (χ T))
+  have hu (T : ℕ) {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x) : IsPlaceOver A (u T hA) :=
+    (hA.placeAbove_spec (L := stepField (χ T))).1
+  have h_below (T : ℕ) {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x) : (u T hA).below E = x :=
+    (hA.placeAbove_spec (L := stepField (χ T))).2
   -- The split case applies to step `T` at every place dividing `n T`, as `ℓ ∣ n T`.
   have h_split_case (T : ℕ) {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x)
       (hx : ↑(n T) ∈ x.asIdeal) :

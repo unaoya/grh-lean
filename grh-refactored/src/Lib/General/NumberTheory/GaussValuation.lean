@@ -140,6 +140,23 @@ lemma exists_eval_eq_zero_of_monic {g : (intQpBar ℓ)[X]} (hg : g.Monic) (h_deg
     ∃ α : intQpBar ℓ, g.eval α = 0 :=
   (splits_of_monic hg).exists_eval_eq_zero h_deg
 
+/-- The polynomial whose roots realize the rational valuation `ρ`.
+Rewritten from `New.Selmer.exists_ellVal_eq`. -/
+def valuationRadiusPolynomial (ρ : ℚ≥0) : (intQpBar ℓ)[X] :=
+  X ^ ρ.den - C ((ℓ : intQpBar ℓ) ^ ρ.num)
+
+/-- Every supplied root of the radius polynomial has valuation `ρ`. -/
+lemma ellVal_eq_of_valuationRadiusPolynomial_root (ρ : ℚ≥0) {π : intQpBar ℓ}
+    (hπ : (valuationRadiusPolynomial ρ).IsRoot π) : ellVal π.1 = (ρ : ℝ≥0) := by
+  change (valuationRadiusPolynomial ρ).eval π = 0 at hπ
+  have h_pow : π.1 ^ ρ.den = (ℓ : PadicAlgCl ℓ) ^ ρ.num := by
+    simpa [valuationRadiusPolynomial, sub_eq_zero, Subtype.ext_iff] using hπ
+  have h_val : (ρ.den : ℝ≥0∞) * ellVal π.1 = ρ.num := by
+    rw [← ellVal_pow, h_pow, ellVal_pow, ellVal_ell, mul_one]
+  have h_den : (ρ.den : ℝ≥0∞) * (ρ : ℝ≥0) = ρ.num :=
+    mod_cast congrArg (NNRat.cast : ℚ≥0 → ℝ≥0) ρ.den_mul_eq_num
+  exact (ENNReal.mul_right_inj (by simp) (by simp)).1 (h_val.trans h_den.symm)
+
 /-- Every nonnegative rational number `ρ` is the valuation `v = ellVal`, normalised by `v(ℓ) = 1`,
 of some element `π` of `ℤ̄_ℓ = intQpBar ℓ`. -/
 lemma exists_ellVal_eq (ρ : ℚ≥0) : ∃ π : intQpBar ℓ, ellVal π.1 = (ρ : ℝ≥0) := by
@@ -147,13 +164,7 @@ lemma exists_ellVal_eq (ρ : ℚ≥0) : ∃ π : intQpBar ℓ, ellVal π.1 = (ρ
   obtain ⟨π, hπ⟩ := exists_eval_eq_zero_of_monic
     (monic_X_pow_sub_C ((ℓ : intQpBar ℓ) ^ ρ.num) ρ.den_ne_zero)
     ((degree_X_pow_sub_C ρ.den_pos _).trans_ne (mod_cast ρ.den_ne_zero))
-  have h_pow : π.1 ^ ρ.den = (ℓ : PadicAlgCl ℓ) ^ ρ.num := by
-    simpa [sub_eq_zero, Subtype.ext_iff] using hπ
-  have h_val : (ρ.den : ℝ≥0∞) * ellVal π.1 = ρ.num := by
-    rw [← ellVal_pow, h_pow, ellVal_pow, ellVal_ell, mul_one]
-  have h_den : (ρ.den : ℝ≥0∞) * (ρ : ℝ≥0) = ρ.num :=
-    mod_cast congrArg (NNRat.cast : ℚ≥0 → ℝ≥0) ρ.den_mul_eq_num
-  exact ⟨π, (ENNReal.mul_right_inj (by simp) (by simp)).1 (h_val.trans h_den.symm)⟩
+  exact ⟨π, ellVal_eq_of_valuationRadiusPolynomial_root ρ hπ⟩
 
 /-- The residue field of `ℤ̄_ℓ = intQpBar ℓ`, the ring of integral elements of `ℚ̄_ℓ`, is
 algebraically closed. -/
@@ -209,6 +220,54 @@ lemma gaussVal_zero_comp_C_mul_X {π : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : 
   rw [comp_C_mul_X_coeff, ellVal_val_mul, SubmonoidClass.coe_pow, ellVal_pow, hπ]
   simp [mul_comm]
 
+/-- Divide each coefficient by the specified coefficient of least valuation.
+Rewritten from `New.Selmer.exists_eq_C_mul_map_residue_ne_zero`. -/
+def gaussNormalizedPolynomial (g : (intQpBar ℓ)[X]) (k : ℕ)
+    (hk : k ∈ g.support) (h_min : ∀ i ∈ g.support, ellVal (g.coeff k).1 ≤ ellVal (g.coeff i).1) :
+    (intQpBar ℓ)[X] :=
+  ∑ i ∈ g.support.attach, monomial i.val
+    ⟨(g.coeff i.val).val / (g.coeff k).val, by
+      obtain ⟨a, ha⟩ := dvd_iff_ellVal_le.2 (h_min i.val i.property)
+      have h_val : (g.coeff i.val).val = (g.coeff k).val * a.val := congrArg Subtype.val ha
+      rw [h_val, mul_comm ((g.coeff k).val), mul_div_cancel_right₀ _]
+      · exact a.property
+      · exact fun h ↦ (mem_support_iff.1 hk) (Subtype.ext h)⟩
+
+/-- The specified coefficient gives a factorization whose normalized reduction is nonzero. -/
+lemma gaussNormalizedPolynomial_spec (g : (intQpBar ℓ)[X]) {k : ℕ}
+    (hk : k ∈ g.support) (h_min : ∀ i ∈ g.support, ellVal (g.coeff k).1 ≤ ellVal (g.coeff i).1) :
+    g = C (g.coeff k) * gaussNormalizedPolynomial g k hk h_min ∧
+      (gaussNormalizedPolynomial g k hk h_min).map (residue (intQpBar ℓ)) ≠ 0 ∧
+      ellVal (g.coeff k).1 = gaussVal 0 g := by
+  have hk_ne : (g.coeff k).val ≠ 0 := fun h ↦ (mem_support_iff.1 hk) (Subtype.ext h)
+  let q := gaussNormalizedPolynomial g k hk h_min
+  have hq (i : ℕ) : (q.coeff i).val = (g.coeff i).val / (g.coeff k).val := by
+    classical
+    rw [show q = gaussNormalizedPolynomial g k hk h_min from rfl, gaussNormalizedPolynomial,
+      finsetSum_coeff]
+    by_cases hi : i ∈ g.support
+    · rw [Finset.sum_eq_single (⟨i, hi⟩ : g.support)]
+      · simp
+      · intro j _ hji
+        rw [coeff_monomial, ite_eq_right]
+        exact fun h ↦ hji (Subtype.ext h)
+      · simp
+    · have hs (j : g.support) : j.val ≠ i := fun h ↦ hi (h ▸ j.property)
+      simp [coeff_monomial, hs, notMem_support_iff.1 hi]
+  refine ⟨?_, ?_, le_antisymm ?_ ?_⟩
+  · ext i
+    rw [coeff_C_mul]
+    change (g.coeff i).val = (g.coeff k).val * (q.coeff i).val
+    rw [hq, mul_comm, div_mul_cancel₀ _ hk_ne]
+  · change q.map (residue (intQpBar ℓ)) ≠ 0
+    have h_one : q.coeff k = 1 := Subtype.ext (by simp [hq, hk_ne])
+    exact ne_of_apply_ne (·.coeff k) (by simp [coeff_map, h_one])
+  · refine le_iInf fun i ↦ ?_
+    by_cases hi : i ∈ g.support
+    · exact (h_min i hi).trans le_self_add
+    · simp [notMem_support_iff.1 hi, ellVal_zero]
+  · simpa using gaussVal_le_coeff (ρ := 0) g k
+
 /-- Scaling: a polynomial `g` over `ℤ̄_ℓ = intQpBar ℓ` is `c` times a polynomial `q` whose reduction
 to the residue field is nonzero, and `v(c)`, where `v = ellVal`, is the Gauss valuation `v₀(g)` of
 radius `0`. -/
@@ -217,36 +276,111 @@ lemma exists_eq_C_mul_map_residue_ne_zero (g : (intQpBar ℓ)[X]) :
       g = C c * q ∧ q.map (residue (intQpBar ℓ)) ≠ 0 ∧ ellVal c.1 = gaussVal 0 g := by
   obtain rfl | hg := eq_or_ne g 0
   · exact ⟨0, 1, by simp, by simp, by simp [gaussVal, ellVal_zero]⟩
-  -- take for `c` a coefficient of least valuation
   obtain ⟨k, hk, h_min⟩ :=
     g.support.exists_min_image (fun i ↦ ellVal (g.coeff i).1) (support_nonempty.2 hg)
-  have h_dvd (i : ℕ) : g.coeff k ∣ g.coeff i := by
-    by_cases hi : i ∈ g.support
-    · exact dvd_iff_ellVal_le.2 (h_min i hi)
-    · simp [notMem_support_iff.1 hi]
-  obtain ⟨q, hq⟩ : C (g.coeff k) ∣ g := (C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd
-  have h_one : q.coeff k = 1 :=
-    mul_left_cancel₀ (mem_support_iff.1 hk) (by rw [← coeff_C_mul, ← hq, mul_one])
-  refine ⟨g.coeff k, q, hq, support_nonempty.1 ⟨k, by simp [h_one]⟩, le_antisymm ?_ ?_⟩
-  · exact le_iInf fun i ↦ (dvd_iff_ellVal_le.1 (h_dvd i)).trans le_self_add
-  · simpa using gaussVal_le_coeff (ρ := 0) g k
+  exact ⟨g.coeff k, _, gaussNormalizedPolynomial_spec g hk h_min⟩
 
-/-- Finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` with nonzero reductions take unit values at
-one point: the reductions have finitely many roots, and the residue field is algebraically closed,
-hence infinite. -/
+/-- The product of the reductions is the polynomial whose roots the ordered search avoids. -/
+def residuePolynomialProduct [Fintype ι] (q : ι → (intQpBar ℓ)[X]) :
+    (ResidueField (intQpBar ℓ))[X] :=
+  ∏ i, (q i).map (residue (intQpBar ℓ))
+
+/-- A list of distinct residue values longer than the degree contains a nonroot. -/
+lemma exists_nonroot_residuePolynomialProduct [Fintype ι] {q : ι → (intQpBar ℓ)[X]} {m : ℕ}
+    {points : Fin m → intQpBar ℓ} (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
+    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
+    (h_degree : (residuePolynomialProduct q).natDegree < m) :
+    ∃ j, (residuePolynomialProduct q).eval (residue (intQpBar ℓ) (points j)) ≠ 0 := by
+  have h_nonzero : residuePolynomialProduct q ≠ 0 :=
+    Finset.prod_ne_zero_iff.2 fun i _ ↦ hq i
+  by_contra! h_roots
+  exact h_nonzero (eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ h_distinct h_roots
+    (by simpa using h_degree))
+
+/-- Take the first integral candidate at which every polynomial has a unit value.
+The candidates must have pairwise distinct residues, and their number must exceed the degree
+of the product of the reductions.
+Rewritten from `New.Selmer.exists_forall_isUnit_eval`. -/
+def unitEvalPointOfCandidates [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
+    {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
+    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
+    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
+    (h_degree : (residuePolynomialProduct q).natDegree < m) : intQpBar ℓ :=
+  points (Fin.find _ (exists_nonroot_residuePolynomialProduct h_distinct hq h_degree))
+
+/-- All the evaluations at the selected point are units. -/
+lemma unitEvalPointOfCandidates_spec [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
+    {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
+    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
+    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
+    (h_degree : (residuePolynomialProduct q).natDegree < m) (i : ι) :
+    IsUnit ((q i).eval (unitEvalPointOfCandidates points h_distinct hq h_degree)) := by
+  let y := unitEvalPointOfCandidates points h_distinct hq h_degree
+  have h_nonzero : (residuePolynomialProduct q).eval (residue (intQpBar ℓ) y) ≠ 0 :=
+    Fin.find_spec (exists_nonroot_residuePolynomialProduct h_distinct hq h_degree)
+  rw [residuePolynomialProduct, eval_prod, Finset.prod_ne_zero_iff] at h_nonzero
+  rw [← residue_ne_zero_iff_isUnit, ← eval_map_apply]
+  exact h_nonzero i (mem_univ i)
+
+/-- Finitely many polynomials with nonzero reductions take unit values at one integral point.
+The infinite residue field supplies enough distinct candidates. -/
 lemma exists_forall_isUnit_eval [Finite ι] {q : ι → (intQpBar ℓ)[X]}
     (hq : ∀ i : ι, (q i).map (residue (intQpBar ℓ)) ≠ 0) :
     ∃ y : intQpBar ℓ, ∀ i : ι, IsUnit ((q i).eval y) := by
-  have h_finite : (⋃ i, {z | ((q i).map (residue (intQpBar ℓ))).IsRoot z}).Finite :=
-    Set.finite_iUnion fun i ↦ finite_setOfPred_isRoot (hq i)
-  obtain ⟨y, hy⟩ := residue_surjective.exists.1 h_finite.exists_notMem
-  refine ⟨y, fun i ↦ ?_⟩
-  rw [← residue_ne_zero_iff_isUnit, ← eval_map_apply]
-  exact fun h_root ↦ hy (Set.mem_iUnion.2 ⟨i, h_root⟩)
+  classical
+  let := Fintype.ofFinite ι
+  let m := (residuePolynomialProduct q).natDegree + 1
+  obtain ⟨lift, h_lift⟩ := (residue_surjective (R := intQpBar ℓ)).hasRightInverse
+  let e : ℕ ↪ ResidueField (intQpBar ℓ) := Infinite.natEmbedding _
+  let points (j : Fin m) : intQpBar ℓ := lift (e j.val)
+  have h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points) := by
+    intro i j hij
+    change residue (intQpBar ℓ) (lift (e i.val)) = residue (intQpBar ℓ) (lift (e j.val)) at hij
+    rw [h_lift (e i.val), h_lift (e j.val)] at hij
+    exact Fin.ext (e.injective hij)
+  exact ⟨_, unitEvalPointOfCandidates_spec points h_distinct hq (Nat.lt_succ_self _)⟩
+
+/-- Rescale a point selected by finite evaluation by the supplied element of valuation `ρ`.
+Rewritten from `New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`. -/
+def gaussEvalPointOfCandidates [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
+    (π : intQpBar ℓ) {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
+    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
+    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
+    (h_degree : (residuePolynomialProduct q).natDegree < m) : intQpBar ℓ :=
+  π * unitEvalPointOfCandidates points h_distinct hq h_degree
+
+/-- A point obtained from unit evaluations gives the Gauss valuations after rescaling. -/
+lemma ellVal_eval_eq_gaussVal_of_isUnit {π y : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : ℝ≥0))
+    {g q : (intQpBar ℓ)[X]} {c : intQpBar ℓ}
+    (h_eq : g.comp (C π * X) = C c * q)
+    (hc : ellVal c.1 = gaussVal 0 (g.comp (C π * X))) (hy : IsUnit (q.eval y)) :
+    ellVal (g.eval (π * y)).1 = gaussVal ρ g := by
+  have h_eval : g.eval (π * y) = c * q.eval y :=
+    calc g.eval (π * y) = (g.comp (C π * X)).eval y := by simp
+      _ = c * q.eval y := by rw [h_eq, eval_mul, eval_C]
+  rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 hy, add_zero, hc,
+    gaussVal_zero_comp_C_mul_X hπ]
+
+/-- The trial point realizes the Gauss valuation for every supplied normalized polynomial. -/
+lemma gaussEvalPointOfCandidates_spec [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
+    {π : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : ℝ≥0))
+    {g q : ι → (intQpBar ℓ)[X]} {c : ι → intQpBar ℓ}
+    (h_eq : ∀ i, (g i).comp (C π * X) = C (c i) * q i)
+    (hc : ∀ i, ellVal (c i).1 = gaussVal 0 ((g i).comp (C π * X)))
+    {m : ℕ} (points : Fin m → intQpBar ℓ)
+    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
+    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
+    (h_degree : (residuePolynomialProduct q).natDegree < m) :
+    let y := gaussEvalPointOfCandidates π points h_distinct hq h_degree
+    (ρ : ℝ≥0) ≤ ellVal y.1 ∧ ∀ i, ellVal ((g i).eval y).1 = gaussVal ρ (g i) := by
+  refine ⟨by simp only [gaussEvalPointOfCandidates, ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
+  exact ellVal_eval_eq_gaussVal_of_isUnit hπ (h_eq i) (hc i)
+    (unitEvalPointOfCandidates_spec points h_distinct hq h_degree i)
 
 /-- Generic points: for finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` there is one point `y`
 with `v(y) ≥ ρ` at which `v(g(y)) = v_ρ(g)` for all of them; here `v = ellVal`, and
-`v_ρ = gaussVal ρ` is the Gauss valuation of radius `ρ`. -/
+`v_ρ = gaussVal ρ` is the Gauss valuation of radius `ρ`.
+HANDOFF: use `gaussEvalPointOfCandidates` and its `_spec` with supplied candidates. -/
 lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι → (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ,
       (ρ : ℝ≥0) ≤ ellVal y.1 ∧
@@ -259,12 +393,8 @@ lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι �
     exists_eq_C_mul_map_residue_ne_zero _
   choose c q h_eq hq hc using h_scale
   obtain ⟨y', hy'⟩ := exists_forall_isUnit_eval hq
-  refine ⟨π * y', by simp only [ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
-  have h_eval : (g i).eval (π * y') = c i * (q i).eval y' :=
-    calc (g i).eval (π * y') = ((g i).comp (C π * X)).eval y' := by simp
-      _ = c i * (q i).eval y' := by rw [h_eq, eval_mul, eval_C]
-  rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 (hy' i), add_zero, hc,
-    gaussVal_zero_comp_C_mul_X hπ]
+  exact ⟨π * y', by simp only [ellVal_val_mul, hπ, le_self_add], fun i ↦
+    ellVal_eval_eq_gaussVal_of_isUnit hπ (h_eq i) (hc i) (hy' i)⟩
 
 lemma gaussVal_one : gaussVal ρ (1 : (intQpBar ℓ)[X]) = 0 := by
   simpa using gaussVal_le_of_isUnit_coeff (ρ := ρ) (g := (1 : (intQpBar ℓ)[X])) (d := 0) (by simp)

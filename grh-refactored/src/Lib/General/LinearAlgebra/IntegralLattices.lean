@@ -2,6 +2,7 @@ module
 
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Groups.BesselGroups
+public import Lib.General.LinearAlgebra.SmithAlgorithm
 
 /-!
 # Integral matrices over subrings: Smith normal form, Gelfand's condition and lattices
@@ -78,29 +79,64 @@ lemma New.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGrou
   obtain ⟨s, rfl⟩ := g.exists_extend
   exact ⟨s, fun x ↦ congrArg Subtype.val (LinearMap.congr_fun hg ⟨f x, x, rfl⟩)⟩
 
+/-- Apply a supplied generalized inverse to each column.
+Rewritten from `New.Filling.exists_mul_eq_of_col_mem_range`. -/
+def New.Filling.columnPreimages (solve : (m → k) →ₗ[k] n → k)
+    (y : Matrix m l k) : Matrix n l k :=
+  Matrix.of fun i j ↦ solve (y.col j) i
+
+/-- The column preimages reproduce the target matrix when all its columns are in range. -/
+lemma New.Filling.columnPreimages_spec {y : Matrix m l k}
+    (solve : (m → k) →ₗ[k] n → k)
+    (h_solve : ∀ v : n → k, x *ᵥ solve (x *ᵥ v) = x *ᵥ v)
+    (h_col : ∀ j : l, y.col j ∈ x.mulVecLin.range) :
+    x * columnPreimages solve y = y := by
+  apply ext_col
+  intro j
+  obtain ⟨v, hv⟩ : ∃ v : n → k, x *ᵥ v = y.col j := h_col j
+  change x *ᵥ solve (y.col j) = y.col j
+  rw [← hv, h_solve]
+
 /-- Let `x` and `y` be matrices over a field. If every column of `y` lies in the column space of
-`x`, then y = x * s for some matrix s. -/
+`x`, then y = x * s for some matrix s.
+HANDOFF: use `Filling.columnPreimages` with a supplied generalized inverse. -/
 lemma New.Filling.exists_mul_eq_of_col_mem_range {y : Matrix m l k}
     (h_col : ∀ b : l, y.col b ∈ x.mulVecLin.range) : ∃ s : Matrix n l k, x * s = y := by
-  choose c hc using h_col
-  exact ⟨of fun i b ↦ c b i, ext_col hc⟩
+  obtain ⟨solve, h_solve⟩ := exists_generalized_inverse x.mulVecLin
+  exact ⟨columnPreimages solve y, columnPreimages_spec solve h_solve h_col⟩
+
+/-- Lift the projection onto the kernel through the column space of the other matrix.
+Rewritten from `New.exists_mul_add_mul_eq_one`. -/
+def New.kernelComplementFactor [Fintype m] [DecidableEq m] [DecidableEq n]
+    (x : Matrix m n k) (b : (m → k) →ₗ[k] n → k) (s : (n → k) →ₗ[k] l → k) :
+    Matrix l n k :=
+  Filling.columnPreimages s (1 - b.toMatrix' * x)
+
+/-- The lifted projection and the generalized inverse give a matrix Bézout identity. -/
+lemma New.kernelComplementFactor_spec [Fintype l] [Fintype m] [DecidableEq m] [DecidableEq n]
+    {y : Matrix n l k} (h_range : x.mulVecLin.ker ≤ y.mulVecLin.range)
+    (b : (m → k) →ₗ[k] n → k) (hb : ∀ v : n → k, x *ᵥ b (x *ᵥ v) = x *ᵥ v)
+    (s : (n → k) →ₗ[k] l → k) (hs : ∀ v : l → k, y *ᵥ s (y *ᵥ v) = y *ᵥ v) :
+    y * kernelComplementFactor x b s + b.toMatrix' * x = 1 := by
+  have h_ker (v : n → k) : v - b (x *ᵥ v) ∈ x.mulVecLin.ker := by
+    simp [mulVec_sub, hb]
+  apply add_eq_of_eq_sub
+  apply Filling.columnPreimages_spec s hs
+  intro j
+  rw [← mulVec_single_one, sub_mulVec, one_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
+  exact h_range (h_ker (Pi.single j 1))
 
 /-- Let `x` and `y` be matrices over a field. If the kernel of `x` lies in the column space of `y`,
-then `y * e + b * x = 1` for some matrices `e` and `b`. -/
+then `y * e + b * x = 1` for some matrices `e` and `b`.
+HANDOFF: use `kernelComplementFactor` with supplied generalized inverses. -/
 lemma New.exists_mul_add_mul_eq_one [Fintype l] [Fintype m] [DecidableEq n] {y : Matrix n l k}
     (h_range : x.mulVecLin.ker ≤ y.mulVecLin.range) :
     ∃ (e : Matrix l n k) (b : Matrix n m k), y * e + b * x = 1 := by
   classical
-  -- Take a generalised inverse `b` of `x`. Then `v - b (x v)` is killed by `x`, so it lies in the
-  -- column space of `y`; that is, the columns of `1 - b x` lie there.
-  obtain ⟨b, hb⟩ : ∃ b : (m → k) →ₗ[k] n → k, ∀ v : n → k, x *ᵥ b (x *ᵥ v) = x *ᵥ v :=
-    exists_generalized_inverse x.toLin'
-  have h_ker (v : n → k) : v - b (x *ᵥ v) ∈ x.mulVecLin.ker := by simp [mulVec_sub, hb]
-  obtain ⟨e, he⟩ : ∃ e : Matrix l n k, y * e = 1 - b.toMatrix' * x := by
-    refine Filling.exists_mul_eq_of_col_mem_range fun j ↦ ?_
-    rw [← mulVec_single_one, sub_mulVec, one_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
-    exact h_range (h_ker (Pi.single j 1))
-  exact ⟨e, b.toMatrix', add_eq_of_eq_sub he⟩
+  classical
+  obtain ⟨b, hb⟩ := exists_generalized_inverse x.mulVecLin
+  obtain ⟨s, hs⟩ := exists_generalized_inverse y.mulVecLin
+  exact ⟨kernelComplementFactor x b s, b.toMatrix', kernelComplementFactor_spec h_range b hb s hs⟩
 
 end GeneralizedInverse
 
@@ -113,29 +149,6 @@ Cutting along an idempotent `e` of `A` replaces a matrix `g` by `e g + (1 - e)`.
 namespace New
 
 variable {A : Type*} [CommRing A] (R : Subring A) {n : Type*} [Fintype n] [DecidableEq n] {e : A}
-
-/-- For all `a b : A` there is an idempotent `e` of `R` such that `a` and `b` are `R`-multiples of
-`(1 - e) a + e b`. For a valuation ring take `e = 0` or `e = 1`. -/
-abbrev IsValuationPair : Prop :=
-  ∀ a b : A, ∃ e : R, e.val * e = e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
-
-/-- A valuation subring `O` of a field `F` satisfies `New.IsValuationPair`: of two elements of `F`
-one is an `O`-multiple of the other. -/
-lemma isValuationPair_valuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
-    IsValuationPair O.toSubring := by
-  intro a b
-  suffices ∃ e : F, e * e = e ∧ (∃ y ∈ O, a = (a - e * (a - b)) * y) ∧ e ∈ O ∧
-      ∃ y ∈ O, b = (a - e * (a - b)) * y by simpa
-  -- one of `a`, `b` divides the other; the idempotent `1` picks `b`, the idempotent `0` picks `a`
-  have h_dvd : (∃ y ∈ O, a = b * y) ∨ ∃ y ∈ O, b = a * y := by
-    grind [O.mem_or_inv_mem (a / b), O.zero_mem]
-  rcases h_dvd with ⟨y, hy, rfl⟩ | ⟨y, hy, rfl⟩
-  · exact ⟨1, one_mul 1, ⟨y, hy, by ring⟩, O.one_mem, 1, O.one_mem, by ring⟩
-  · exact ⟨0, zero_mul 0, ⟨1, O.one_mem, by ring⟩, O.zero_mem, y, hy, by ring⟩
-
-/-- If `R ⊆ A` satisfies `New.IsValuationPair`, so does `R` as a subring of itself. -/
-lemma IsValuationPair.top : IsValuationPair R → IsValuationPair (⊤ : Subring R) := by
-  simp_all [Subtype.ext_iff, IsValuationPair]
 
 /-- For an idempotent e of the commutative ring A, the endomorphism g ↦ e·g + (1−e)·1 of GL_n(A). -/
 def cutGL (he : IsIdempotentElem e) : GL n A →* GL n A :=
@@ -311,17 +324,40 @@ lemma invTransposeGL_apply (g : GL n R) : invTransposeGL g = transposeGL g⁻¹ 
 lemma invTransposeGL_mem_intGL (k : GL n R) : invTransposeGL k ∈ intGL n O ↔ k ∈ intGL n O := by
   rw [invTransposeGL_apply, transposeGL_mem_intGL_iff, inv_mem_iff]
 
+/-- Form the congruence matrix from the two outer factors of the Smith decomposition.
+Rewritten from `New.exists_invTransposeGL_inv_eq`. -/
+def transposeSmithFactor (k l : GL n R) : GL n R := l⁻¹ * transposeGL k
+
+/-- When the supplied factors are integral, the transpose factor is integral as well. -/
+lemma transposeSmithFactor_spec {g k l : GL n R} (hk : k ∈ intGL n O) (hl : l ∈ intGL n O)
+    {d : n → R} (h_smith : g.val = k.val * diagonal d * l.val) :
+    let a := transposeSmithFactor k l
+    a ∈ intGL n O ∧ invTransposeGL g⁻¹ = invTransposeGL a * g * a := by
+  refine ⟨mul_mem (inv_mem hl) ((transposeGL_mem_intGL_iff k).2 hk), Units.ext ?_⟩
+  simp [transposeSmithFactor, invTransposeGL, transposeGL, h_smith, mul_assoc, -coe_units_inv]
+
+/-- Compute the transpose factor from the Smith reduction in the supplied order.
+Rewritten from `New.exists_invTransposeGL_inv_eq`. -/
+def transposeSmithFactorOfOrder (split : ValuationPairOps O) {m : ℕ}
+    (order : Fin m ≃ n) (g : GL n R) : GL n R :=
+  let f := split.smithOfEquiv order g.val
+  transposeSmithFactor (f.left.map O.subtype) (f.right.map O.subtype)
+
+/-- The ordered transpose factor identifies the original matrix with its transpose. -/
+lemma transposeSmithFactorOfOrder_spec (split : ValuationPairOps O) {m : ℕ}
+    (order : Fin m ≃ n) (g : GL n R) :
+    let a := transposeSmithFactorOfOrder split order g
+    a ∈ intGL n O ∧ invTransposeGL g⁻¹ = invTransposeGL a * g * a :=
+  let f := split.smithOfEquiv order g.val
+  transposeSmithFactor_spec ⟨f.left, rfl⟩ ⟨f.right, rfl⟩ (split.smithOfEquiv_spec order g.val)
+
 /-- If `O ⊆ R` satisfies `New.IsValuationPair`, the transpose `invTransposeGL g⁻¹` of any
-`g ∈ GL n R` is `(kᵀ)⁻¹ * g * k` for some `k` in the subgroup `intGL n O` of integral points. -/
+`g ∈ GL n R` is `(kᵀ)⁻¹ * g * k` for some `k` in the subgroup `intGL n O` of integral points.
+HANDOFF: use `transposeSmithFactorOfOrder` with supplied valuation pair operations and an order. -/
 lemma exists_invTransposeGL_inv_eq (hO : IsValuationPair O) (g : GL n R) :
     ∃ k ∈ intGL n O, invTransposeGL g⁻¹ = invTransposeGL k * g * k := by
-  -- `invTransposeGL g⁻¹` is the transpose of `g`. In Smith normal form `g = k * d * l` with `d`
-  -- diagonal, the transpose is `lᵀ * d * kᵀ = (lᵀ * k⁻¹) * g * (l⁻¹ * kᵀ)`, and `lᵀ * k⁻¹` is the
-  -- inverse transpose of `l⁻¹ * kᵀ`.
   obtain ⟨k, hk, l, hl, d, h_smith⟩ := hO.smith_normal_form g.val
-  refine ⟨l⁻¹ * transposeGL k, mul_mem (inv_mem hl) ((transposeGL_mem_intGL_iff k).2 hk),
-    Units.ext ?_⟩
-  simp [invTransposeGL, transposeGL, h_smith, mul_assoc, -coe_units_inv]
+  exact ⟨transposeSmithFactor k l, transposeSmithFactor_spec hk hl h_smith⟩
 
 variable {A W W' F : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W] [AddCommMonoid W']
   [Module A W'] [Field F]
@@ -352,8 +388,12 @@ lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubrin
   set K : Subgroup (GL n F) := intGL n O.toSubring
   have transpose_term_eq (g : GL n F) :
       f (invTransposeGL g)⁻¹ = f g ∧ B v (π' (invTransposeGL g) v') = B (π g v) v' := by
-    obtain ⟨k, hk, hg⟩ : ∃ k ∈ K, invTransposeGL g = invTransposeGL k * g⁻¹ * k := by
-      simpa using exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g⁻¹
+    obtain ⟨order⟩ := Fintype.truncEquivFin n
+    let split := ValuationPairOps.ofValuationSubring O
+    let k := transposeSmithFactorOfOrder split order.symm g⁻¹
+    have hk : k ∈ K := (transposeSmithFactorOfOrder_spec split order.symm g⁻¹).1
+    have hg : invTransposeGL g = invTransposeGL k * g⁻¹ * k := by
+      simpa only [inv_inv, k] using (transposeSmithFactorOfOrder_spec split order.symm g⁻¹).2
     have hk' : invTransposeGL k ∈ K := (invTransposeGL_mem_intGL k).2 hk
     -- Move `invTransposeGL k` and `g⁻¹` to the left side of `B`; `k` fixes `v'` and
     -- `(invTransposeGL k)⁻¹` fixes `v`.
@@ -378,7 +418,12 @@ invariant under `K = GL n O` and supported on finitely many cosets `g K` takes t
 and at its transpose `invTransposeGL g⁻¹`. -/
 lemma IsHeckeFunction.apply_invTransposeGL_inv (hf : IsHeckeFunction (intGL n O.toSubring) f)
     (g : GL n F) : f (invTransposeGL g⁻¹) = f g := by
-  obtain ⟨k, hk, hg⟩ := exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  let split := ValuationPairOps.ofValuationSubring O
+  let k := transposeSmithFactorOfOrder split order.symm g
+  have hk : k ∈ intGL n O.toSubring := (transposeSmithFactorOfOrder_spec split order.symm g).1
+  have hg : invTransposeGL g⁻¹ = invTransposeGL k * g * k :=
+    (transposeSmithFactorOfOrder_spec split order.symm g).2
   obtain ⟨-, hf_inv⟩ := hf
   simp [hg, hf_inv, hk, -map_inv]
 
@@ -415,8 +460,12 @@ lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) 
   -- Both composites are operators of convolutions; compare these at each `x`.
   rw [hf'.heckeFun_heckeFun_eq_finsum hf hv, hf.heckeFun_heckeFun_eq_finsum hf' hv]
   congr with x
-  obtain ⟨b, hb_mem, hb_eq⟩ : ∃ b ∈ K, invTransposeGL x⁻¹ = invTransposeGL b * x * b :=
-    exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) x
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  let split := ValuationPairOps.ofValuationSubring O
+  let b := transposeSmithFactorOfOrder split order.symm x
+  have hb_mem : b ∈ K := (transposeSmithFactorOfOrder_spec split order.symm x).1
+  have hb_eq : invTransposeGL x⁻¹ = invTransposeGL b * x * b :=
+    (transposeSmithFactorOfOrder_spec split order.symm x).2
   have hb_mem' : invTransposeGL b ∈ K := (invTransposeGL_mem_intGL b).2 hb_mem
   -- The bijection `e : q ↦ x * b * invTransposeGL q` of the coset space exchanges the two
   -- convolutions term by term.
@@ -571,6 +620,18 @@ abbrev HasLeftInv : Prop := ∃ L : Matrix k n R, L * X = 1
 
 /-- The matrix X has entries in the subring O and a left inverse with entries in O. -/
 def IsPrimitiveMatrix : Prop := IsIntMatrix O X ∧ ∃ L : Matrix k n R, IsIntMatrix O L ∧ L * X = 1
+
+/-- A square matrix is primitive over the subring `O` (it and some left inverse have entries in `O`)
+iff it is invertible and both it and its inverse have entries in `O`. -/
+lemma isPrimitiveMatrix_iff {O : Subring R} {g : Matrix n n R} :
+    IsPrimitiveMatrix O g ↔ ∃ x ∈ intGL n O, x.val = g := by
+  constructor
+  · -- a left inverse `L` of a square matrix is its inverse: `g` is the inverse of the unit `L`
+    rintro ⟨hg, L, hL, hLg⟩
+    exact ⟨(Units.mkOfMulEqOne L g hLg)⁻¹, mem_intGL.2 ⟨hg, hL⟩, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    obtain ⟨hx_int, hx_inv_int⟩ := mem_intGL.1 hx
+    exact ⟨hx_int, ↑x⁻¹, hx_inv_int, x.inv_mul⟩
 
 end New
 

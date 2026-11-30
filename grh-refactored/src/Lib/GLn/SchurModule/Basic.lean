@@ -47,12 +47,18 @@ namespace New
 
 variable {n : Type _} [Fintype n]
 
-/-- The indices can be numbered so that an injective integer vector l is strictly increasing. -/
-theorem exists_equiv_fin_lt_iff {l : n → ℤ} (hl : l.Injective) :
-    ∃ e : Fin (Fintype.card n) ≃ n, ∀ a b : Fin (Fintype.card n), l (e a) < l (e b) ↔ a < b := by
-  -- Enumerate `n` increasingly for the linear order pulled back along `l`.
+/-- The ordering of the indices by their values under an injective integer vector `l`.
+Rewritten from `New.exists_equiv_fin_lt_iff`. -/
+def increasingIndexEquiv {l : n → ℤ} (hl : l.Injective) : Fin (Fintype.card n) ≃ n :=
   let _ : LinearOrder n := .lift' l hl
-  exact ⟨(monoEquivOfFin n rfl).toEquiv, fun a b ↦ (monoEquivOfFin n rfl).lt_iff_lt⟩
+  (monoEquivOfFin n rfl).toEquiv
+
+/-- Comparing the values of two numbered indices is equivalent to comparing their positions.
+Rewritten from `New.exists_equiv_fin_lt_iff`. -/
+theorem increasingIndexEquiv_lt_iff {l : n → ℤ} (hl : l.Injective)
+    (a b : Fin (Fintype.card n)) : l (increasingIndexEquiv hl a) < l (increasingIndexEquiv hl b) ↔ a < b := by
+  let _ : LinearOrder n := .lift' l hl
+  exact (monoEquivOfFin n rfl).lt_iff_lt
 
 end New
 

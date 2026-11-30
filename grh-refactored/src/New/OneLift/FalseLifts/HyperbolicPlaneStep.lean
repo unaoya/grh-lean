@@ -344,7 +344,8 @@ lemma DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   let ℓ : 𝒮 (W'.hom V) →L[ℂ] ℂ := θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm
   obtain ⟨K, hK⟩ := exists_norm_theta_sub_zeroTerm_le D (a * upsilonU1) hA P Ψ
   have hY_rapid : Y ∈ V.rapidFunctions := hY.mem_rapidFunctions fun _ _ ↦ rfl
-  obtain ⟨B, hB⟩ := hY_rapid.2.bounded
+  let B := formSupNorm Y
+  have hB := hY_rapid.2.norm_le_formSupNorm
   refine ⟨K * B * V.quotMeasure.real .univ, Set.forall_mem_range.2 fun g ↦ ?_⟩
   obtain ⟨γ, hγ, h_rest⟩ := hK g
   let F (h : G E (1 : n → ℤˣ)) : ℂ := ℓ (pairWeil W' V (a * upsilonU1) 1 (γ * g, h) φ) * Y h

@@ -351,10 +351,8 @@ def RealPlaceSizes.complexData : PlaceData {i // i ≠ 𝔰.k₀} (𝔰.middleGr
                             refine ⟨?_, fun s hs ↦ ?_, fun _ ↦ prob_le_one⟩
                             · exact (ae_map_iff (by fun_prop) measurableSet_floorGroup).2
                                 (.of_forall toBesselH_mem)
-                            · obtain ⟨u, rfl⟩ : ∃ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ),
-                                s = toBesselH 𝔰 1 u :=
-                                exists_eq_toBesselH hs isUnit_one
-                              exact map_embedH_mconv_dirac u
+                            · rw [eq_toBesselHFactor hs isUnit_one]
+                              exact map_embedH_mconv_dirac (besselHFactor hs isUnit_one)
   star_levelUnit := by simp
   isOpen_closePairs_and_zero_mem_and_isCompact_closure := by
                                          refine ⟨isOpen_lt (by fun_prop) continuous_const, by simp,
@@ -500,7 +498,9 @@ datum at `ℂ` is `haarRatio` times the Haar measure of `G₁`. Rewritten by eva
 measures on the fixed ball of finite positive volume. -/
 lemma RealPlaceSizes.groupMeasure_eq_haarRatio_smul (hF : RealPlaceSizes 𝔰 ρ s b) :
     hF.complexData.groupMeasure = hF.haarRatio • volume := by
-  obtain ⟨c, hc⟩ := exists_eq_smul_haar volume hF.complexData.isMulRightInvariant_groupMeasure
+  let c := rightHaarScale volume hF.complexData.groupMeasure
+  have hc : hF.complexData.groupMeasure = c • volume :=
+    rightHaarScale_spec volume hF.complexData.isMulRightInvariant_groupMeasure
   let B : Set 𝔰.G₁ := {g | ‖(g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ 2}
   have hB₀ : volume B ≠ 0 := measure_sublevel_ne_zero volume
   have hB_top : volume B ≠ ∞ := (isCompact_U_norm_le (J := 𝔰.J₁) 2).measure_ne_top

@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.Periods.DescentVanishing
-public import New.UpperBound.Objects.AuxiliaryPair
+public import New.Foundation.Objects.AuxiliaryPair
 
 /-!
 # The bottom of the tower: from the block datum to all data
@@ -539,9 +539,8 @@ lemma eventually_const (x : m → 𝔸f E) :
   -- `Ψ(· + idem S • x)` is constant, and `N ∣ i!` for `i ≥ N`.
   have h_nhds : {u : m → 𝔸f E | Ψ (u + idem S • x) = Ψ (0 + idem S • x)} ∈ nhds 0 :=
     (hΨ.comp_add (idem S • x)).locally_constant.eventually_eq 0
-  obtain ⟨N, hN, h_small⟩ : ∃ N : ℕ, N ≠ 0 ∧ ∀ u ∈ (stdLattice E m : Set (m → 𝔸f E)),
-      Ψ ((N : 𝔸f E) • u + idem S • x) = Ψ (0 + idem S • x) :=
-    exists_natCast_smul_mem_of_isCompact E stdLattice.isCompact_stdLattice h_nhds
+  let N := minimumCompactMultiplier E stdLattice.isCompact_stdLattice h_nhds
+  obtain ⟨hN, h_small⟩ := minimumCompactMultiplier_spec E stdLattice.isCompact_stdLattice h_nhds
   filter_upwards [eventually_ge_atTop N] with i hi y hy
   obtain ⟨u, hu, h_eq⟩ : ∃ u ∈ stdLattice E m, idem S • (y - x) = (i.factorial : 𝔸f E) • u :=
     mem_factorialBox_iff_exists.1 hy

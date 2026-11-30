@@ -73,15 +73,9 @@ def IsTameGeneratorFamily (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(�
     ∃ A : ValuationSubring Ω, ∃ h : IsPlaceOver A (w j), h.tameGenerator = τ j
 
 /-- The family indexed by two copies `J × Bool` of `J`, with value `τ j` at `(j, true)` and
-`(conjGal (τ j))⁻¹` at `(j, false)`; see `withConjInv_true` and `withConjInv_false`. -/
+`(conjGal (τ j))⁻¹` at `(j, false)`. -/
 noncomputable abbrev withConjInv (τ : J → Gal(Ω/E)) (k : J × Bool) : Gal(Ω/E) :=
   idOrConjInv k.2 (τ k.1)
-
-lemma withConjInv_true (τ : J → Gal(Ω/E)) (j : J) : withConjInv τ (j, true) = τ j := rfl
-
-lemma withConjInv_false (τ : J → Gal(Ω/E)) (j : J) :
-    withConjInv τ (j, false) = (conjGal (τ j))⁻¹ :=
-  rfl
 
 /-- A triangle of primes: places `w j` off `ℓ`, with elements `τ j` and `φ j`, indexed by a finite
 linear order `J`. The place `w j` serves the exponent `ty j`, where `0 < ty j < t` and `ty` is
@@ -218,10 +212,12 @@ lemma IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero {ℓ : ℕ} [ThePri
     rintro g ⟨v', rfl, B, hB, hgB⟩
     exact hρ_inertia_cyc_ker g ⟨v', hv.2, B, hB, hgB⟩
       (cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨v', hv_off, B, hB, hgB⟩)
-  -- By `exists_conj_side_detects`, for one of the two elements `withConjInv τ (j, b)` a cocycle
+  -- By `conjSideDetects_spec`, for one of the two elements `withConjInv τ (j, b)` a cocycle
   -- that kills it vanishes on inertia above `v`; and `c` kills both.
   have h_torsion : ∀ x : QuotSpan (ℓ ^ e : Λ), ℓ ^ e • x = 0 := nsmul_quot_eq_zero dvd_rfl
-  obtain ⟨b, A', -, h_side⟩ := exists_conj_side_detects h_torsion hA h_off h_unram hvj
+  classical
+  let b := conjDetectionSide (w j) v
+  obtain ⟨-, h_side⟩ := conjSideDetects_spec h_torsion hA h_off h_unram hvj
   rw [hτ] at h_side
   exact (h_side c hc (hτ_zero (j, b))).1
 

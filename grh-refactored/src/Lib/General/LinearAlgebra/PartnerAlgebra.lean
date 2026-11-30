@@ -2,6 +2,7 @@ module
 
 public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.Adelic.Witt.WittTheorem
+public import Lib.General.LinearAlgebra.HermiteAlgorithm
 
 /-!
 # Rows and columns of integral matrices, primitive matrices and the law of partners
@@ -224,22 +225,35 @@ lemma exists_mul_eq_firstCols_iff {g : GL b R} (hg : g ∈ intGL b O) :
     obtain ⟨j, hj, hj_cols, -⟩ := exists_firstCols_eq_mul e k O g hg 1 (one_mem _) hk
     exact ⟨j, hj, hj_cols.symm⟩
 
-/-- If the subring `O` of `R` satisfies `New.IsValuationPair` (any two elements `u`, `v` of `R` are
-`O`-multiples of `(1 - ε) u + ε v` for an idempotent `ε` of `O`), then an `n × b` matrix `y` is the
-block of the columns `b` of an element of `GL n O` exactly when `y` has entries in `O` and a left
-inverse over `O`. -/
-lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
+private lemma exists_firstCols_iff_of_hermite
+    (h_hermite : ∃ᵉ (k ∈ intGL n O) (D : Matrix b b R),
+      D.BlockTriangular (fun _ ↦ 0) ∧ y = firstCols e k * D ∧
+        k⁻¹.val.submatrix (Embedding.inl.trans e.toEmbedding) id * y = D) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y := by
   refine ⟨?_, fun hy ↦ ?_⟩
   · rintro ⟨k, hk, rfl⟩
     exact isPrimitiveMatrix_firstCols e hk
   -- Hermite form: `y = firstCols e k * D` with `k` integral and `D` square.
-  obtain ⟨k, hk, D, -, rfl : y = firstCols e k * D, -⟩ :=
-    hO.hermite (Embedding.inl.trans e.toEmbedding) y
+  obtain ⟨k, hk, D, -, rfl : y = firstCols e k * D, -⟩ := h_hermite
   -- The square factor `D` is primitive, so it is an element `g` of `GL b O`.
   obtain ⟨g, hg, rfl⟩ := isPrimitiveMatrix_iff.1 ((isPrimitiveMatrix_firstCols e hk).mul_iff.1 hy)
   -- The factor `g` is absorbed into the basis.
   exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
+
+/-- If the subring `O` of `R` satisfies `New.IsValuationPair` (any two elements `u`, `v` of `R` are
+`O`-multiples of `(1 - ε) u + ε v` for an idempotent `ε` of `O`), then an `n × b` matrix `y` is the
+block of the columns `b` of an element of `GL n O` exactly when `y` has entries in `O` and a left
+inverse over `O`.
+HANDOFF: use `ValuationPairOps.exists_firstCols_iff` when splitting operations are available. -/
+lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
+    (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
+  exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)
+
+/-- Use Hermite factors from a supplied valuation pair operation to complete the first columns.
+Rewritten from `New.IsValuationPair.exists_firstCols_iff`. -/
+lemma _root_.New.ValuationPairOps.exists_firstCols_iff (split : ValuationPairOps O) :
+    (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
+  exists_firstCols_iff_of_hermite e (split.exists_hermite (Embedding.inl.trans e.toEmbedding) y)
 
 end Blocks
 

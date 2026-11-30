@@ -178,36 +178,51 @@ lemma heisenbergElem_mul :
   rw [eq_sub_of_add_eq' (element_add_star (A := A))]
   module
 
-/-- An isotropic vector w that vanishes on the floors below a and has coordinate 1 at e*_a is
-ν(v, β)e*_a for some Heisenberg element ν(v, β) of floor a. -/
-lemma exists_heisenbergElem_mulVec_eq {w : 𝔰.BesselIndex → A}
+/-- Read the Heisenberg parameters at floor `a` from a vector.
+Rewritten from `New.Floors.FloorGroups.exists_heisenbergElem_mulVec_eq`. -/
+def heisenbergParamsOfVector (a : Fin 𝔰.ϱ) (w : 𝔰.BesselIndex → A) :
+    ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → A) × skewAdjoint A :=
+  (fun i ↦ w i.val, skewPart (star element * w (inl a)))
+
+/-- The parameters recover an isotropic vector supported at and above floor `a` with
+coordinate one at `eStar a`.
+Rewritten from `New.Floors.FloorGroups.exists_heisenbergElem_mulVec_eq`. -/
+lemma heisenbergParamsOfVector_spec {w : 𝔰.BesselIndex → A}
     (h_lower : ∀ j : 𝔰.BesselIndex, floorOf j < a → w j = 0) (h_top : w (eStar a) = 1)
     (h_isotropic : star w ⬝ᵥ T.splitGram *ᵥ w = 0) :
-    ∃ p : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → A) × skewAdjoint A,
-      w = (heisenbergElem (T := T) a p).val.val *ᵥ Pi.single (eStar a) 1 := by
-  obtain ⟨v, d, rfl⟩ : ∃ (v : {j // a + 1 ≤ floorOf j} → A) (d : A), w = Pi.single (eStar a) 1 +
-      inclMatrix A (fun j : {j // a + 1 ≤ floorOf j} ↦ j.1) *ᵥ v + d • Pi.single (inl a) 1 := by
-    refine ⟨fun j ↦ w j, w (inl a), ?_⟩
-    simp [funext_iff, Pi.single_apply, inclMatrix_val_mulVec] at h_lower ⊢
+    w = (heisenbergElem (T := T) a (heisenbergParamsOfVector a w)).val.val *ᵥ Pi.single (eStar a) 1 := by
+  let v : {j : 𝔰.BesselIndex // a + 1 ≤ floorOf j} → A := fun j ↦ w j.val
+  let d := w (inl a)
+  have hw : w = Pi.single (eStar a) 1 + inclMatrix A Subtype.val *ᵥ v + d • Pi.single (inl a) 1 := by
+    simp [v, d, funext_iff, Pi.single_apply, inclMatrix_val_mulVec] at h_lower ⊢
     grind
+  change w = (heisenbergElem (T := T) a (v, skewPart (star element * d))).val.val *ᵥ
+    Pi.single (eStar a) 1
+  rw [hw] at h_isotropic ⊢
   -- isotropy determines `d + star d`, and the skew parameter supplies the rest of `d`
   have h_trace : d + star d = -(star (inclMatrix A (↑) *ᵥ v) ⬝ᵥ T.splitGram *ᵥ
       inclMatrix A (↑) *ᵥ v) := by
     simp [mulVec_add, mulVec_smul, inclMatrix_val_mulVec, -mulVec_mulVec] at h_isotropic
     grind
-  use ⟨v, skewPart (star element * d)⟩
   have h_coef : star element * d - element * star d - element * star (inclMatrix A (↑) *ᵥ v) ⬝ᵥ
     T.splitGram *ᵥ
       inclMatrix A (↑) *ᵥ v = d := by
     grind
   simp [inclMatrix_val_mulVec, h_coef, -mulVec_mulVec]
 
-/-- Let g lie in G_a and let i be the index of e_a or e*_a. If c times column i of g has coordinate
-1 at e*_a, then it equals ν(v, β)e*_a for some Heisenberg element ν(v, β) of floor a. -/
-lemma exists_col_eq_heisenbergElem (i : 𝔰.BesselIndex) (c : A) (h : g ∈ floorGroup a)
+/-- Read the Heisenberg parameters from the scaled column `i` of `g`.
+Rewritten from `New.Floors.FloorGroups.exists_col_eq_heisenbergElem`. -/
+def heisenbergParamsOfColumn (a : Fin 𝔰.ϱ) (g : T.G) (i : 𝔰.BesselIndex) (c : A) :
+    ({j : 𝔰.BesselIndex // a + 1 ≤ floorOf j} → A) × skewAdjoint A :=
+  heisenbergParamsOfVector a (g.val.val *ᵥ Pi.single i c)
+
+/-- The scaled column at floor `a` is recovered by the corresponding Heisenberg element when
+its `eStar a` entry is one.
+Rewritten from `New.Floors.FloorGroups.exists_col_eq_heisenbergElem`. -/
+lemma heisenbergParamsOfColumn_spec (i : 𝔰.BesselIndex) (c : A) (h : g ∈ floorGroup a)
     (h_floor : floorOf i = a) (h_entry : g.val (eStar a) i * c = 1) :
-    ∃ p : ({ i // a + 1 ≤ floorOf i } → A) × skewAdjoint A,
-      g *ᵥ Pi.single i c = (heisenbergElem (T := T) a p).val.val *ᵥ Pi.single (eStar a) 1 := by
+    g *ᵥ Pi.single i c =
+      (heisenbergElem (T := T) a (heisenbergParamsOfColumn a g i c)).val.val *ᵥ Pi.single (eStar a) 1 := by
   set w : 𝔰.BesselIndex → A := g.val.val *ᵥ Pi.single i c
   -- `w` vanishes on the floors below `a`, has the entry `1` at `e*_a`, and is isotropic
   have lower (j : 𝔰.BesselIndex) (hj : floorOf j < a) : w j = 0 := by
@@ -219,7 +234,7 @@ lemma exists_col_eq_heisenbergElem (i : 𝔰.BesselIndex) (c : A) (h : g ∈ flo
       simp [h_floor]
       grind [oppositeIndex_involutive_and_floorOf_level]
     exact (form_mulVec_mulVec g _ _).trans h_zero
-  exact exists_heisenbergElem_mulVec_eq lower top isotropic
+  exact heisenbergParamsOfVector_spec lower top isotropic
 
 omit [TraceOne A] [IsHermitianUnit T.splitGram] in
 /-- If g⁻¹s lies in Q_{a+1} ∩ G_a and ge*_a = se*_a, then g⁻¹s lies in G_{a+1}. -/
@@ -236,49 +251,109 @@ lemma inv_mul_mem_floorGroup_succ (h : g⁻¹ * s ∈ partialUnitriangularGroup 
   · -- the other columns of floor at most `a` are those of the identity matrix by `h`
     grind [level_le_or_exists_eq_eStar, mem_inf, Fin.ext_iff]
 
-/-- For a < ϱ and g in Q_{a+1} ∩ G_a, there is a Heisenberg element ν(v, β) of floor a such that
-g⁻¹ν(v, β) lies in G_{a+1}. -/
-lemma exists_heisenbergElem_mem_floorGroup
+/-- The Heisenberg correction read from the distinguished column raises the floor.
+Rewritten from `New.Floors.FloorGroups.exists_heisenbergElem_mem_floorGroup`. -/
+lemma heisenbergParamsOfColumn_floorGroup
     (h : g ∈ partialUnitriangularGroup (a + 1) ⊓ floorGroup a) :
-    ∃ p : ({ i // a + 1 ≤ floorOf i } → A) × skewAdjoint A,
-      g⁻¹ * heisenbergElem a p ∈ floorGroup (a + 1) := by
+    g⁻¹ * heisenbergElem a (heisenbergParamsOfColumn a g (eStar a) 1) ∈ floorGroup (a + 1) := by
   -- `g e*_a` has the entry `1` at `e*_a`, so it is the image of `e*_a` under some
   -- `heisenbergElem a p`
   have entry : g.val (eStar a) (eStar a) * 1 = 1 := by
     grind [partialUnitriangularGroup_apply_eStar h.1, one_apply_eq]
-  obtain ⟨p, hp⟩ : ∃ p : ({ i // a + 1 ≤ floorOf i } → A) × skewAdjoint A,
-      g.val.val *ᵥ Pi.single (eStar a) 1 =
-        (heisenbergElem (T := T) a p).val.val *ᵥ Pi.single (eStar a) 1 :=
-    exists_col_eq_heisenbergElem (eStar a) 1 h.2 rfl entry
+  let p := heisenbergParamsOfColumn a g (eStar a) 1
+  have hp : g.val.val *ᵥ Pi.single (eStar a) 1 =
+      (heisenbergElem (T := T) a p).val.val *ᵥ Pi.single (eStar a) 1 :=
+    heisenbergParamsOfColumn_spec (eStar a) 1 h.2 rfl entry
   obtain ⟨h_floor, h_unip⟩ := heisenbergElem_mem_floorUnipotent (T := T) a p
   have h_mem : g⁻¹ * heisenbergElem a p ∈ partialUnitriangularGroup (a + 1) ⊓ floorGroup a :=
     mul_mem (inv_mem h) ⟨unipotentBelow_le_partialUnitriangularGroup h_unip, h_floor⟩
-  exact ⟨p, inv_mul_mem_floorGroup_succ h_mem hp⟩
+  exact inv_mul_mem_floorGroup_succ h_mem hp
+
+/-- Split off the Heisenberg correction at floor `l`.
+Rewritten from `New.Floors.FloorGroups.exists_floorGroup_mul_floorUnipotent`. -/
+def splitFloorStep (l : ℕ) (s : T.G) : T.G × T.G :=
+  if hl : l < 𝔰.ϱ then
+    let a : Fin 𝔰.ϱ := ⟨l, hl⟩
+    let ν : T.G := heisenbergElem a (heisenbergParamsOfColumn a s⁻¹ (eStar a) 1)
+    (s * ν, ν⁻¹)
+  else (s, 1)
+
+/-- The first factor fixes the next floor and the second is the unipotent correction at `l`.
+Rewritten from `New.Floors.FloorGroups.exists_floorGroup_mul_floorUnipotent`. -/
+lemma splitFloorStep_spec (h : s ∈ partialUnitriangularGroup (l + 1) ⊓ floorGroup l) :
+    (splitFloorStep l s).1 ∈ floorGroup (l + 1) ∧
+      (splitFloorStep l s).2 ∈ floorUnipotent l ∧
+      s = (splitFloorStep l s).1 * (splitFloorStep l s).2 := by
+  by_cases hl : l < 𝔰.ϱ
+  · let a : Fin 𝔰.ϱ := ⟨l, hl⟩
+    let p := heisenbergParamsOfColumn a s⁻¹ (eStar a) 1
+    have hp := heisenbergParamsOfColumn_floorGroup (a := a) (g := s⁻¹) (inv_mem h)
+    rw [splitFloorStep, dite_eq_left hl]
+    change s * heisenbergElem a p ∈ floorGroup (l + 1) ∧
+      (heisenbergElem (T := T) a p)⁻¹ ∈ floorUnipotent l ∧
+      s = s * heisenbergElem a p * (heisenbergElem a p)⁻¹
+    exact ⟨by simpa only [inv_inv] using hp,
+      inv_mem (heisenbergElem_mem_floorUnipotent a p), by simp⟩
+  · rw [splitFloorStep, dite_eq_right hl]
+    exact ⟨by grind [mem_inf], one_mem _, by simp⟩
+
+/-- Apply the one-floor correction successively to the first `j` floors.
+Rewritten from `New.Floors.FloorGroups.exists_floorGroup_mul_unipotentBelow`. -/
+def floorFactors : ℕ → T.G → T.G × T.G
+  | 0, s => (s, 1)
+  | j + 1, s =>
+    let p := floorFactors j s
+    let q := splitFloorStep j p.1
+    (q.1, q.2 * p.2)
+
+/-- The factors lie in the floor stabilizer and the unipotent group below `j`, respectively.
+Rewritten from `New.Floors.FloorGroups.exists_floorGroup_mul_unipotentBelow`. -/
+lemma floorFactors_spec {j : ℕ} (hs : s ∈ partialUnitriangularGroup j) :
+    (floorFactors j s).1 ∈ floorGroup j ∧ (floorFactors j s).2 ∈ unipotentBelow j ∧
+      s = (floorFactors j s).1 * (floorFactors j s).2 := by
+  induction j with
+  | zero => simp [floorFactors]
+  | succ j ih =>
+    have hs_j : s ∈ partialUnitriangularGroup j := by grind
+    obtain ⟨hγ, hν, h_eq⟩ := ih hs_j
+    let γ := (floorFactors j s).1
+    let ν := (floorFactors j s).2
+    have h_prod : γ * ν ∈ partialUnitriangularGroup (j + 1) := h_eq ▸ hs
+    have hγ_unitri : γ ∈ partialUnitriangularGroup (j + 1) :=
+      (mul_mem_cancel_right (unipotentBelow_le_partialUnitriangularGroup hν)).1 h_prod
+    obtain ⟨hg, hn, hγ_eq⟩ := splitFloorStep_spec ⟨hγ_unitri, hγ⟩
+    let q := splitFloorStep j γ
+    change q.1 ∈ floorGroup (j + 1) ∧ q.2 * ν ∈ unipotentBelow (j + 1) ∧ s = q.1 * (q.2 * ν)
+    refine ⟨hg, mul_mem hn.2 (unipotentBelow_le_succ hν), ?_⟩
+    calc s = γ * ν := h_eq
+      _ = (q.1 * q.2) * ν := congrArg (· * ν) hγ_eq
+      _ = q.1 * (q.2 * ν) := mul_assoc ..
 
 /-- An element of `Q_(l+1) ∩ G_l` is a product of an element of `G_(l+1)` and one of `N_l`. -/
 lemma exists_floorGroup_mul_floorUnipotent
     (h : s ∈ partialUnitriangularGroup (l + 1) ⊓ floorGroup l) :
-    ∃ g ∈ floorGroup (l + 1), ∃ ν ∈ floorUnipotent l, s = g * ν := by
-  by_cases hl : l < 𝔰.ϱ
-  · obtain ⟨p, hp⟩ := exists_heisenbergElem_mem_floorGroup (a := ⟨l, hl⟩) (inv_mem h)
-    refine ⟨s⁻¹⁻¹ * heisenbergElem ⟨l, hl⟩ p, hp, (heisenbergElem ⟨l, hl⟩ p)⁻¹, ?_, by simp⟩
-    exact inv_mem (heisenbergElem_mem_floorUnipotent ⟨l, hl⟩ p)
-  · -- floor `l` has no hyperbolic pair, and `s` itself lies in `floorGroup (l + 1)`
-    exact ⟨s, by grind [mem_inf], 1, one_mem _, by simp⟩
+    ∃ g ∈ floorGroup (l + 1), ∃ ν ∈ floorUnipotent l, s = g * ν :=
+  ⟨_, (splitFloorStep_spec h).1, _, (splitFloorStep_spec h).2.1, (splitFloorStep_spec h).2.2⟩
 
-/-- Every element s of Q_j (unitriangular on the first j frame vectors) is a product s = γν with γ
-in G_j (fixing the basis vectors of floor below j) and ν in N_(<j) (`unipotentBelow j`). -/
+/-- An element of `Q_j` factors through the floor stabilizer and the unipotent group below `j`. -/
 lemma exists_floorGroup_mul_unipotentBelow {j : ℕ} (hs : s ∈ partialUnitriangularGroup j) :
-    ∃ γ ∈ floorGroup j, ∃ ν ∈ unipotentBelow j, s = γ * ν := by
-  induction j with
-  | zero => exact ⟨s, by simp, 1, one_mem _, (mul_one s).symm⟩
-  | succ j ih =>
-    obtain ⟨γ, hγ, ν, hν, rfl⟩ := ih (by grind)
-    have hν_succ : ν ∈ unipotentBelow (j + 1) := unipotentBelow_le_succ hν
-    have hγ_unitri : γ ∈ partialUnitriangularGroup (j + 1) :=
-      (mul_mem_cancel_right (unipotentBelow_le_partialUnitriangularGroup hν)).1 hs
-    obtain ⟨g, hg, n, hn, rfl⟩ := exists_floorGroup_mul_floorUnipotent ⟨hγ_unitri, hγ⟩
-    exact ⟨g, hg, n * ν, mul_mem hn.2 hν_succ, mul_assoc g n ν⟩
+    ∃ γ ∈ floorGroup j, ∃ ν ∈ unipotentBelow j, s = γ * ν :=
+  ⟨_, (floorFactors_spec hs).1, _, (floorFactors_spec hs).2.1, (floorFactors_spec hs).2.2⟩
+
+/-- The Bessel subgroup factors in unipotent-then-stabilizer order.
+Rewritten from `New.mem_besselS`. -/
+def besselGroupFactors (s : T.G) : T.G × T.G :=
+  let q := floorFactors 𝔰.n s
+  (q.1 * q.2 * q.1⁻¹, q.1)
+
+/-- The explicit Bessel factors belong to `besselU` and `besselH`, respectively.
+Rewritten from `New.mem_besselS`. -/
+lemma besselGroupFactors_spec (hs : s ∈ besselS) :
+    (besselGroupFactors s).1 ∈ besselU ∧ (besselGroupFactors s).2 ∈ besselH ∧
+      s = (besselGroupFactors s).1 * (besselGroupFactors s).2 := by
+  obtain ⟨hh, hν, h_eq⟩ := floorFactors_spec hs
+  refine ⟨unipotentBelow_le_besselU (conj_mem_unipotentBelow hh hν), hh, ?_⟩
+  simpa [besselGroupFactors, mul_assoc] using h_eq
 
 /-- Let `A` have a trace-one element and let the Gram matrix `T.splitGram` of the whole space be
 hermitian and invertible. Then an isometry s lies in the Bessel subgroup `besselS`, the subgroup
@@ -288,10 +363,9 @@ in `besselH`, the isometries fixing every basis vector of floor at most ϱ (the 
 `z`). -/
 lemma _root_.New.mem_besselS : s ∈ besselS ↔ ∃ u ∈ besselU, ∃ h ∈ besselH, s = u * h := by
   constructor
-  · -- `s = h * ν = (h * ν * h⁻¹) * h`, and `h` normalises `unipotentBelow`
-    intro hs
-    obtain ⟨h, hh, ν, hν, rfl⟩ := exists_floorGroup_mul_unipotentBelow hs
-    exact ⟨h * ν * h⁻¹, unipotentBelow_le_besselU (conj_mem_unipotentBelow hh hν), h, hh, by simp⟩
+  · intro hs
+    obtain ⟨hu, hh, h_eq⟩ := besselGroupFactors_spec hs
+    exact ⟨_, hu, _, hh, h_eq⟩
   · rintro ⟨u, hu, h, hh, rfl⟩
     exact mul_mem (mem_partialUnitriangularGroup_of_mem_besselU hu)
       (mem_partialUnitriangularGroup_of_mem_floorGroup hh)
@@ -342,9 +416,9 @@ stabiliser by Eichler–Siegel transformations. It gives existence only, for one
 uniqueness of parameters. -/
 lemma exists_eq_heisenbergElem_of_mem (h : g ∈ floorUnipotent a) :
     ∃ p : ({ i // a + 1 ≤ floorOf i } → A) × skewAdjoint A, g = heisenbergElem a p := by
-  obtain ⟨p, hp⟩ : ∃ p : ({ i // a + 1 ≤ floorOf i } → A) × skewAdjoint A,
-      g⁻¹ * heisenbergElem a p ∈ floorGroup (a + 1) :=
-    exists_heisenbergElem_mem_floorGroup ⟨unipotentBelow_le_partialUnitriangularGroup h.2, h.1⟩
+  let p := heisenbergParamsOfColumn a g (eStar a) 1
+  have hp : g⁻¹ * heisenbergElem a p ∈ floorGroup (a + 1) :=
+    heisenbergParamsOfColumn_floorGroup ⟨unipotentBelow_le_partialUnitriangularGroup h.2, h.1⟩
   -- `g⁻¹ * heisenbergElem a p` lies in both `floorGroup (a + 1)` and `unipotentBelow (a + 1)`, so
   -- it is `1`
   have h_nilp : g⁻¹ * heisenbergElem a p ∈ unipotentBelow (a + 1) :=
@@ -386,7 +460,9 @@ lemma bijOn_mulVec_eStar (a : Fin 𝔰.ϱ) :
     have h_floor : u⁻¹ * v ∈ floorGroup (a + 1) :=
       inv_mul_mem_floorGroup_succ ⟨unipotentBelow_le_partialUnitriangularGroup h_mem.2, h_mem.1⟩ huv
     exact inv_mul_eq_one.1 (eq_one_of_mem_floorGroup_inf ⟨h_floor, h_mem.2⟩ (.inl le_rfl))
-  · obtain ⟨p, hp⟩ := exists_heisenbergElem_mulVec_eq h_lower ((h_pair y).symm.trans h_top) h_iso
+  · let p := heisenbergParamsOfVector a y
+    have hp : y = (heisenbergElem (T := T) a p).val.val *ᵥ Pi.single (eStar a) 1 :=
+      heisenbergParamsOfVector_spec h_lower ((h_pair y).symm.trans h_top) h_iso
     exact ⟨heisenbergElem a p, heisenbergElem_mem_floorUnipotent a p, hp.symm⟩
 
 omit [TraceOne A] H in

@@ -164,15 +164,6 @@ instance {E : Type} [Field E] [NumberField E] [IsCMField E] {S : Set (FinPlace E
     IsStarStable (closureIntegers S) :=
   ⟨fun h ↦ by simpa [closureIntegers] using star_mem_Ô h⟩
 
-/-- The matrix of `closurePart S g` is that of `g` on S ∪ S̄ and the identity elsewhere. -/
-@[simp]
-lemma adeleMatrix_closurePart (g : G E s) :
-    (closurePart (s := s) S g).adeleMatrix =
-      idemAdele S.conjClosure • g.adeleMatrix + (1 - idemAdele S.conjClosure) • 1 := by
-  -- compare entries at the infinite and at the finite places
-  ext i k <;> by_cases h : i = k <;>
-    simp [closurePart, componentOn, U.cutAt, cutGL, h]
-
 variable [WeilData E]
 
 lemma snd_invDifferentIdele :

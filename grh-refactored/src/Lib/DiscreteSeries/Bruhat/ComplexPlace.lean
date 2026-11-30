@@ -280,9 +280,8 @@ lemma cartan_decomposition {c : ℂ} {σ : (𝔰.middleGram (1 : ℂ)).G} (hσ :
   -- both lie in `floorGroup ϱ` and their quotient fixes `z`, so it comes from `U(X₀)`
   have h_mem := inv_mul_mem_of_orbitPoint_eq
     (mul_mem (embedH_mem_floorGroup u) cellChart_mem_floorGroup) hσ h_eq
-  obtain ⟨k', hk' : (embedH u * cellChart 𝔰 𝔰.ϱ c)⁻¹ * σ = embedH k'⟩ :=
-    exists_eq_toBesselH (partialUnitriangularGroup_inf_floorGroup_last.le h_mem) isUnit_one
-  exact ⟨u, k', eq_mul_of_inv_mul_eq hk'⟩
+  have hH := partialUnitriangularGroup_inf_floorGroup_last.le h_mem
+  exact ⟨u, besselHFactor hH isUnit_one, eq_mul_of_inv_mul_eq (eq_toBesselHFactor hH isUnit_one)⟩
 
 /-- The point √(Γ + |c|²) h x + c z of X₀ ⊕ ℂz, in the coordinates `BesselIndex` of the whole space
 (`definiteCols` puts X₀ into them), for a real level Γ and a pair (c, h), x being the basis vector

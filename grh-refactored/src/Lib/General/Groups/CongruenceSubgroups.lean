@@ -451,6 +451,22 @@ end U
 
 end Unitary
 
+section
+
+variable {m n R : Type*} [DecidableEq m] [DecidableEq n] [CommRing R]
+  [Fintype m] [Fintype n] [StarRing R] {J : Matrix m m R}
+
+/-- The block embedding `U J × U J' → U J''`, `(g, h) ↦ diag(g, h)`, where `J''` is the block
+diagonal sum of `J` and `J'`. -/
+def U.sum {J' : Matrix n n R}
+    {J'' : Matrix (m ⊕ n) (m ⊕ n) R} (h : fromBlocks J 0 0 J' = J'') :
+    U J × U J' →* U J'' :=
+  (blockGL.comp ((U J).subtype.prodMap (U J').subtype)).codRestrict (U J'') <| by
+    aesop (add simp [mem_U, fromBlocks_conjTranspose, fromBlocks_multiply])
+
+end
+
+
 /-! ### Topology of unitary groups -/
 
 section Topology

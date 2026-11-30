@@ -227,19 +227,34 @@ namespace New
 variable {X l m o : Type*}
   {N : ℕ∞ω} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype l] [Fintype m]
 
+/-- Multiply the local map by a supplied bump function.
+Rewritten from `New.exists_contDiff_eventuallyEq`. -/
+noncomputable def smoothCutoff {Y : Type*} [HasContDiffBump X] [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] {x : X} (b : ContDiffBump x) (f : X → Y) : X → Y :=
+  fun y ↦ b y • f y
+
+/-- The bump extends the local analytic map smoothly and agrees with it near its center. -/
+lemma smoothCutoff_spec {Y : Type*} [HasContDiffBump X] [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] {x : X} (b : ContDiffBump x) (f : X → Y)
+    (h_supp : Metric.closedBall x b.rOut ⊆ {y : X | ContDiffAt ℝ ω f y}) :
+    ContDiff ℝ ∞ (smoothCutoff b f) ∧ smoothCutoff b f =ᶠ[nhds x] f := by
+  refine ⟨?_, b.eventuallyEq_one.mono fun y (hy : b y = 1) ↦ by simp [smoothCutoff, hy]⟩
+  refine (contMDiff_of_tsupport fun y hy ↦ ?_).contDiff
+  have hy' : y ∈ tsupport b := tsupport_smul_subset_left _ _ hy
+  have hf_y : ContDiffAt ℝ ω f y := h_supp (b.tsupport_eq ▸ hy')
+  exact b.contDiffAt.contMDiffAt.smul (hf_y.contMDiffAt.of_le le_top)
+
 /-- A map from a finite-dimensional real normed space to a real normed space that is of class
-`C^ω` at `x` (analytic, if the target is complete) agrees near `x` with a globally smooth map. -/
+`C^ω` at `x` (analytic, if the target is complete) agrees near `x` with a globally smooth map.
+HANDOFF: use `smoothCutoff` with bump radii contained in the analytic neighborhood. -/
 lemma exists_contDiff_eventuallyEq {Y : Type*} [FiniteDimensional ℝ X] [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {f : X → Y} {x : X} (hf : ContDiffAt ℝ ω f x) :
     ∃ g : X → Y, ContDiff ℝ ∞ g ∧ g =ᶠ[nhds x] f := by
-  -- Multiply `f` by a bump function supported in the neighbourhood of `x` where `f` is analytic.
   have h_near : {y : X | ContDiffAt ℝ ω f y} ∈ nhds x := hf.eventually (by simp)
-  obtain ⟨b, -, (h_supp : tsupport b ⊆ {y : X | ContDiffAt ℝ ω f y})⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := modelWithCornersSelf ℝ X) x).mem_iff.1 h_near
-  refine ⟨fun y ↦ b y • f y, ?_, b.eventuallyEq_one.mono fun y (hy : b y = 1) ↦ by simp [hy]⟩
-  refine (contMDiff_of_tsupport fun y hy ↦ ?_).contDiff
-  have hf_y : ContDiffAt ℝ ω f y := h_supp (tsupport_smul_subset_left _ _ hy)
-  exact b.contMDiffAt.smul (hf_y.contMDiffAt.of_le le_top)
+  obtain ⟨r, hr, h_ball⟩ := Metric.mem_nhds_iff.1 h_near
+  let b : ContDiffBump x := ⟨r / 2 / 2, r / 2, half_pos (half_pos hr), half_lt_self (half_pos hr)⟩
+  exact ⟨smoothCutoff b f, smoothCutoff_spec b f
+    (Metric.closedBall_subset_ball (half_lt_self hr) |>.trans h_ball)⟩
 
 /-- Complex conjugation is smooth over `ℝ`, of every order `N`. -/
 @[fun_prop]

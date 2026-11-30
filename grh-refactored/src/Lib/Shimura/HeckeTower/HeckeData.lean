@@ -6,6 +6,7 @@ public import Lib.Weil.Unramified.HeckeGL
 public import Lib.Adelic.Unitary.MatrixConstructions
 public import Lib.Adelic.Hecke.Basic
 public import Lib.ClassField.Places.CMExtensions
+public import Lib.Adelic.Hecke.SpanProducts
 
 /-!
 # Hecke elements in group rings, marked triples, local terms and neat levels
@@ -135,18 +136,6 @@ lemma spanOn.exists_mem_of_cosetFn_ne_zero (ha : a ∈ spanOn k D) {q : G ⧸ K}
   | zero => simp
   | add x y hx_mem hy_mem hx hy => simp_all
   | smul r x hx_mem hx => simp_all
-
-/-- If `a` is supported on `D`, `b` on `D'`, and `D * D' ⊆ D''`, then `a * b` is supported on
-`D''`. -/
-lemma spanOn.mul (ha : a ∈ spanOn k D) (hb : b ∈ spanOn k D')
-    (h_mul : ∀ g ∈ D, ∀ g' ∈ D', g * g' ∈ D'') :
-    a * b ∈ spanOn k D'' := by
-  have h_prod : a * b ∈ spanOn k D * spanOn k D' := mul_mem_mul ha hb
-  rw [spanOn, spanOn, span_mul_span] at h_prod
-  -- `[g] [g'] = [g g']`, and `g g' ∈ D''`
-  refine span_mono (Set.mul_subset_iff.mpr ?_) h_prod
-  rintro _ ⟨g, hg, rfl⟩ _ ⟨g', hg', rfl⟩
-  exact ⟨g * g', h_mul g hg g' hg', map_mul (of k G) g g'⟩
 
 end New.Variety
 

@@ -4,6 +4,8 @@ public import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.General.Analysis.FourierTransforms
 public import Lib.General.Topology
 public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.General.FullRankLattices
+public import Lib.Weil.Construction.RealComplexForms
 
 /-!
 # Theta functions on complex tori: Appell–Humbert data and factors of automorphy
@@ -53,16 +55,7 @@ namespace New
 open Complex LinearMap Submodule FourierTransform
 open scoped Real
 
-/-- The continuous complex-valued forms B(u, v) on V that are real-linear in u and
-complex-linear in v. -/
-abbrev RealComplexForm (V : Type*) [FinComplexSpace V] : Type _ := V →L[ℝ] V →L[ℂ] ℂ
-
 instance {V V' : Type*} [FinComplexSpace V] [FinComplexSpace V'] : FinComplexSpace (V × V') where
-
-/-- The subgroup `L` of `V` is a lattice of full rank: it is discrete and spans `V` over the
-reals. -/
-class abbrev IsFullRankLattice {V : Type*} [FinComplexSpace V] (L : Submodule ℤ V) :=
-  DiscreteTopology L, IsZLattice ℝ L
 
 variable {V V' : Type*} [FinComplexSpace V] [FinComplexSpace V'] {L : Submodule ℤ V}
   (φ : V' →L[ℂ] V) (B : RealComplexForm V) (χ : V → ℂ) (u v : V)

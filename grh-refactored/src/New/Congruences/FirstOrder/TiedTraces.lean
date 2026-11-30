@@ -648,30 +648,42 @@ lemma weightedSum_indLine_mem_levelSpace (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
     rw [mul_weightedSum]
     simp [hk]
 
-/-- Let the auxiliary places be off the base level and let `P` be a local choice at
-`w = Q.place j`, with uniformiser `P.ϖ` and a logarithm modulo `ℓ ^ ν` on `𝔽_wˣ`, read on the first
-entry as `P.indLine`. Let `L f` be the norm over the stabiliser of a line in `GL_n(𝔽_w)` with weight
-`f ∘ P.indLine`, and let `a` be a character of the Galois group with values in the ℓ-adic integers.
-There is an additive map `B` from weights to integral operators made of translates at `w`
-(`localOperators`) with `B f = p(Ũ) L f`. Here `p(Ũ)` is `aevalHecke`, with `Ũ = a(φ) U` for the
-Frobenius element `φ` and the Hecke operator `U` of `diag (P.ϖ, 1, …, 1)`. -/
-lemma exists_aevalHecke_weightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+/-- The polynomial action after the weighted norm is additive in the weight.
+Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+lemma aevalHecke_weightedSum_add (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
-    ∃ B : (ZMod (ℓ ^ ν) → ℤ) →+ D.integralEnd Q.place,
-      (∀ f : ZMod (ℓ ^ ν) → ℤ, B f ∈ D.localOperators Q j) ∧
-      ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
-        aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y) := by
-  have exists_op (f : ZMod (ℓ ^ ν) → ℤ) : ∃ b ∈ D.localOperators Q j, ∀ y : D.formsOfLevel Q.place,
-      (b.1 y).1 = aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).1 y).1 := by
-    have norm_mem : weightedSum (D.lineRep Q j) P.indLine f ∈ D.localOperators Q j :=
-      sum_mem fun k _ ↦ zsmul_mem (residueRep_mem_localOperators hQ k.1) _
-    exact exists_localOperators_aeval_hecke hQ norm_mem (diagGL (mulSingle 0 P.ϖ))
-      (p.comp (C (a (Q.frobData j).frob) * X)) (weightedSum_indLine_mem_levelSpace hQ P f)
-  choose B B_mem B_apply using exists_op
-  have B_add (f f' : ZMod (ℓ ^ ν) → ℤ) : B (f + f') = B f + B f' := by
-    ext
-    simp [B_apply]
-  exact ⟨.mk' B B_add, B_mem, B_apply⟩
+    let B (f : ZMod (ℓ ^ ν) → ℤ) :=
+      localAevalHecke hQ (weightedSum (D.lineRep Q j) P.indLine f)
+        (diagGL (mulSingle 0 P.ϖ)) (p.comp (C (a (Q.frobData j).frob) * X))
+        (weightedSum_indLine_mem_levelSpace hQ P f)
+    ∀ f f', B (f + f') = B f + B f' := by
+  intro B f f'
+  ext
+  simp [B, localAevalHecke_apply]
+
+/-- From a weight, first form the weighted norm over the line stabilizer and then
+apply the indicated polynomial in the twisted Hecke operator.
+Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+noncomputable def aevalHeckeWeightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
+    (ZMod (ℓ ^ ν) → ℤ) →+ D.integralEnd Q.place :=
+  .mk' (fun f ↦ localAevalHecke hQ (weightedSum (D.lineRep Q j) P.indLine f)
+    (diagGL (mulSingle 0 P.ϖ)) (p.comp (C (a (Q.frobData j).frob) * X))
+    (weightedSum_indLine_mem_levelSpace hQ P f)) (aevalHecke_weightedSum_add (a := a) hQ P p)
+
+/-- The weighted operator is local and evaluates by the twisted Hecke polynomial.
+Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+lemma aevalHeckeWeightedSum_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
+    (∀ f, aevalHeckeWeightedSum (a := a) hQ P p f ∈ D.localOperators Q j) ∧
+      ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place),
+        ((aevalHeckeWeightedSum (a := a) hQ P p f).val y : V.forms κ) =
+          aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y) := by
+  refine ⟨fun f ↦ ?_, fun f y ↦ rfl⟩
+  have norm_mem : weightedSum (D.lineRep Q j) P.indLine f ∈ D.localOperators Q j :=
+    sum_mem fun k _ ↦ zsmul_mem (residueRep_mem_localOperators hQ k.1) _
+  exact localAevalHecke_mem hQ norm_mem (diagGL (mulSingle 0 P.ϖ))
+    (p.comp (C (a (Q.frobData j).frob) * X)) (weightedSum_indLine_mem_levelSpace hQ P f)
 
 variable {P : Q.LocalChoice j} {p : EllAdicIntegers[X]}
   {B : (ZMod (ℓ ^ ν) → ℤ) →+ D.integralEnd Q.place}

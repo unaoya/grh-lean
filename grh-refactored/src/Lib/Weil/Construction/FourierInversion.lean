@@ -341,18 +341,28 @@ lemma IsThetaFunction.sum_ratShift_sum_signedShift
     _ = (Fintype.card Y : ℂ) • signedShift (-γ j₀) F := by
         simp [fun j ↦ sum_ratPhase_inv_smul hy hδ_ne (neg_mem (hγ.mem j)), hj₀]
     _ = (Fintype.card Y : ℂ) • F := by rw [hF.signedShift_eq _ (neg_mem ((hj₀ j₀).2 rfl))]
+/-- The Fourier coefficient of the theta function, read by evaluating the averaged translate and
+the vacuum at a reference point.
+Rewritten from `Space.exists_smul_entireTheta_vacElem_eq`. -/
+noncomputable def Space.thetaFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
+    (γ : Γ → n → E) (F : (InfinitePlace E × n → ℂ) → ℂ) (y : n → E)
+    (q : InfinitePlace E × n → ℂ) : ℂ :=
+  (∑ j : Γ, signedShift (-γ j) (ratShift y F) q) / entireTheta V.vacElem q
+
 /-- Fourier inversion for theta functions in a standard space `V` (all signs are `+1`, the point is
 the identity). Let `δ` be integral with `δ δ̄ = N ≠ 0` and `F` a theta function for `δ̄ 𝔞₀ⁿ`, where
 `𝔞₀ⁿ = idealLattice E n`: `F` is entire and fixed by the signed translations `signedShift` along
 `δ̄ 𝔞₀ⁿ`. Let `y`, `γ` represent `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ` and `𝔞₀ⁿ⧸δ̄ 𝔞₀ⁿ`. With `T_y = ratShift y`, the sum
 of the `signedShift (-γ) (T_y F)` is a multiple `c_y ϑ` of the theta function `ϑ` of the vacuum, and
-`∑ c_y T_(-y) ϑ = N ^ r F`, with `r` the number of elements of `InfinitePlace E × n`. -/
-lemma Space.exists_smul_entireTheta_vacElem_eq {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+`∑ c_y T_(-y) ϑ = N ^ r F`, with `r` the number of elements of `InfinitePlace E × n`.
+Rewritten from `Space.exists_smul_entireTheta_vacElem_eq`. -/
+lemma Space.thetaFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N)
-    (hF : IsThetaFunction (star δ • idealLattice E n) F) :
-    ∃ c : Y → ℂ,
+    (hF : IsThetaFunction (star δ • idealLattice E n) F) {q : InfinitePlace E × n → ℂ}
+    (hq : entireTheta V.vacElem q ≠ 0) :
+    let c (i : Y) := V.thetaFourierCoefficient γ F (y i) q;
       (∀ i : Y, c i • entireTheta V.vacElem = ∑ j : Γ, signedShift (-γ j) (ratShift (y i) F)) ∧
       ∑ i : Y, c i • ratShift (-y i) (entireTheta V.vacElem) =
         (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • F := by
@@ -362,13 +372,29 @@ lemma Space.exists_smul_entireTheta_vacElem_eq {ε : n → ℤˣ} (V : Space E n
     have h_phase : ∀ x ∈ star δ • idealLattice E n, ratPhase x (y i) = 1 :=
       fun x hx ↦ (mem_star_smul_idealLattice_iff hδ_ne).1 hx _ (hy.mem i)
     exact V.isThetaFunction_iff.1 ((hF.ratShift h_phase).sum_signedShift hγ)
-  choose c hc using h_multiple
-  refine ⟨c, hc, ?_⟩
+  intro c
+  have hc (i : Y) : c i • entireTheta V.vacElem =
+      ∑ j : Γ, signedShift (-γ j) (ratShift (y i) F) := by
+    obtain ⟨a, ha⟩ := h_multiple i
+    have h_eval := congrFun ha q
+    have h_coeff : c i = a := by
+      apply (div_eq_iff hq).2
+      simpa [c, thetaFourierCoefficient, Finset.sum_apply] using h_eval.symm
+    rw [h_coeff, ha]
+  refine ⟨hc, ?_⟩
   calc _ = ∑ i : Y, ratShift (-y i) (∑ j : Γ, signedShift (-γ j) (ratShift (y i) F)) := by
         simp only [← map_smul, hc]
     _ = (Fintype.card Y : ℂ) • F := hF.sum_ratShift_sum_signedShift hy hγ hδ_ne
     _ = (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • F := by
         rw [(card_representatives_idealLattice hy hγ hδ hN_ne hN).1, Nat.cast_pow]
+
+/-- The Fourier coefficient of a Weil vector is the inner product of the vacuum with the
+finite average of its translated vectors.
+Rewritten from `Space.fourier_inversion`. -/
+noncomputable def Space.weilFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
+    (γ : Γ → n → E) (φ : 𝒮 V) (y : n → E) : ℂ :=
+  V.dataInner V.vacElem
+    (∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j)) (V.ϱ (finVec (finiteImage (-y))) φ))
 
 /-- Fourier inversion in a standard space `V` (all signs are `+1`, the point is the identity). Let
 `δ` be integral with `δ δ̄ = N ≠ 0` and let the theta function `entireTheta φ` of a vector `φ` of
@@ -382,45 +408,82 @@ and `finVec` multiplies by it) and infinite part zero, and `r` is the number of 
 
 This is used instead of the upper bound in Frobenius's formula for the dimension of a space of
 classical theta functions (the Pfaffian of the Riemann form), for the lattice `δ̄ 𝔞₀ⁿ` and theta
-functions of the form `entireTheta φ` only. -/
-theorem Space.fourier_inversion {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+functions of the form `entireTheta φ` only.
+Rewritten from `Space.fourier_inversion`. -/
+theorem Space.weilFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {φ : 𝒮 V}
     (hφ : IsThetaFunction (star δ • idealLattice E n) (entireTheta φ)) :
-    ∃ c : Y → ℂ,
+    let c (i : Y) := V.weilFourierCoefficient γ φ (y i);
       (∀ i : Y, c i • V.vacElem =
         ∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j)) (V.ϱ (finVec (finiteImage (-y i))) φ)) ∧
       ∑ i : Y, c i • V.ϱ (finVec (finiteImage (y i))) V.vacElem =
         (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • φ := by
   -- Both equations may be checked on theta functions, as `φ ↦ entireTheta φ` is injective.
-  obtain ⟨c, h_average, h_inversion⟩ := V.exists_smul_entireTheta_vacElem_eq hy hγ hδ hN_ne hN hφ
-  refine ⟨c, fun i ↦ V.injective_entireThetaHom ?_, V.injective_entireThetaHom ?_⟩
-  · simpa only [map_sum, map_smul, entireThetaHom_apply, entireTheta_finHeisenbergOp,
+  intro c
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  obtain ⟨h_average, h_inversion⟩ := V.thetaFourierCoefficient_spec hy hγ hδ hN_ne hN hφ hq
+  have h_theta (i : Y) : V.thetaFourierCoefficient γ (entireTheta φ) (y i) q • V.vacElem =
+        ∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j)) (V.ϱ (finVec (finiteImage (-y i))) φ) := by
+    apply V.injective_entireThetaHom
+    simpa only [map_sum, map_smul, entireThetaHom_apply, entireTheta_finHeisenbergOp,
       entireTheta_rho, neg_neg] using h_average i
-  · simpa only [map_sum, map_smul, entireThetaHom_apply, entireTheta_rho] using h_inversion
+  have h_coeff (i : Y) : c i = V.thetaFourierCoefficient γ (entireTheta φ) (y i) q := by
+    rw [show c i = V.weilFourierCoefficient γ φ (y i) from rfl, weilFourierCoefficient,
+      ← h_theta i]
+    simp [dataInner_vacElem_vacElem]
+  simp_rw [h_coeff]
+  refine ⟨h_theta, V.injective_entireThetaHom ?_⟩
+  simpa only [map_sum, map_smul, entireThetaHom_apply, entireTheta_rho] using h_inversion
 
 end Inversion
+
+/-- Reconstruct the Weil vector of a theta function from the supplied representatives and
+a reference point of the vacuum theta function.
+Rewritten from `Space.exists_entireTheta_eq_of_isThetaFunction`. -/
+noncomputable def Space.thetaFourierReconstruction {ε : n → ℤˣ} (V : Space E n ε)
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] (y : Y → n → E) (γ : Γ → n → E)
+    (N : ℕ) (F : (InfinitePlace E × n → ℂ) → ℂ)
+    (q : InfinitePlace E × n → ℂ) : 𝒮 V :=
+  ((N : ℂ) ^ Fintype.card (InfinitePlace E × n))⁻¹ •
+    ∑ i : Y, V.thetaFourierCoefficient γ F (y i) q • V.ϱ (finVec (finiteImage (y i))) V.vacElem
+
+/-- The reconstructed vector lies in the finite part and has the given theta function.
+Rewritten from `Space.exists_entireTheta_eq_of_isThetaFunction`. -/
+lemma Space.thetaFourierReconstruction_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
+    (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
+    (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
+    (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N)
+    (hF : IsThetaFunction (star δ • idealLattice E n) F) {q : InfinitePlace E × n → ℂ}
+    (hq : entireTheta V.vacElem q ≠ 0) :
+    let φ := V.thetaFourierReconstruction y γ N F q
+    φ ∈ V.finitePart ∧ entireTheta φ = F := by
+  have h_inversion := (V.thetaFourierCoefficient_spec hy hγ hδ hN_ne hN hF hq).2
+  constructor
+  all_goals unfold thetaFourierReconstruction
+  · exact Submodule.smul_mem _ _ <| sum_mem fun i _ ↦
+      Submodule.smul_mem _ _ (rho_finVec_mem_finitePart _ vacElem_mem_finitePart)
+  · rw [← entireThetaHom_apply, map_smul, map_sum]
+    simp [entireThetaHom_apply, entireTheta_rho, h_inversion, smul_smul, hN_ne]
 
 /-- Let `δ` be integral with `δ δ̄ = N ≠ 0` and let `V` be a standard space (all signs are `+1` and
 the point is the identity). Every theta function `F` for the lattice
 `δ̄ 𝔞₀ⁿ = star δ • idealLattice E n`, that is, every entire function fixed by the signed
 translations along it, is the theta function `entireTheta φ` of a vector `φ` of the finite part
 `V.finitePart` (a subspace containing the vacuum and stable under the translations `V.ϱ (finVec _)`)
-of `𝒮 V`. -/
+of `𝒮 V`.
+HANDOFF: use `thetaFourierReconstruction` with supplied representatives and a reference point. -/
 theorem Space.exists_entireTheta_eq_of_isThetaFunction {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N)
     (hF : IsThetaFunction (star δ • idealLattice E n) F) :
     ∃ φ ∈ V.finitePart, entireTheta φ = F := by
   obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
   obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  obtain ⟨c, -, h_inversion⟩ := V.exists_smul_entireTheta_vacElem_eq hy hγ hδ hN_ne hN hF
-  refine ⟨((N : ℂ) ^ Fintype.card (InfinitePlace E × n))⁻¹ •
-    ∑ i : Y, c i • V.ϱ (finVec (finiteImage (y i))) V.vacElem, ?_, ?_⟩
-  · exact Submodule.smul_mem _ _ <| sum_mem fun i _ ↦
-      Submodule.smul_mem _ _ (rho_finVec_mem_finitePart _ vacElem_mem_finitePart)
-  · rw [← entireThetaHom_apply, map_smul, map_sum]
-    simp [entireThetaHom_apply, entireTheta_rho, h_inversion, smul_smul, hN_ne]
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  exact ⟨V.thetaFourierReconstruction y γ N F q,
+    V.thetaFourierReconstruction_spec hy hγ hδ hN_ne hN hF hq⟩
 
 /-- Let `V` be a standard space (all signs are `+1` and the point is the identity), let `δ` be
 integral with `δ δ̄ = N ≠ 0`, and let the theta function `entireTheta φ` of `φ` be one for `δ̄ 𝔞₀ⁿ`
@@ -429,7 +492,8 @@ families of `y` with `δ y ∈ 𝔞₀ⁿ` and, indexed by `N ^ r` elements, of 
 `c_y`, such that `c_y vac` is the signed sum of the translates of `ρ(-y) φ` by the `γ`, and
 `∑ c_y ρ(y) vac = N ^ r φ`. Here `r` is the number of elements of `InfinitePlace E × n`, `vac` the
 vacuum `V.vacElem`, `ρ(y)` the translation `V.ϱ` by the vector `finVec (finiteImage y)` with
-infinite part zero, and `V.finHeisenbergOp` the signed translation. -/
+infinite part zero, and `V.finHeisenbergOp` the signed translation.
+HANDOFF: use `weilFourierCoefficient` and its specification with supplied representatives. -/
 theorem Space.exists_fourier_coefficients {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {φ : 𝒮 V}
     (hφ : IsThetaFunction (star δ • idealLattice E n) (entireTheta φ)) :
@@ -443,36 +507,48 @@ theorem Space.exists_fourier_coefficients {ε : n → ℤˣ} (V : Space E n ε) 
         (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • φ := by
   obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
   obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  obtain ⟨c, h_average, h_inversion⟩ := V.fourier_inversion hy hγ hδ hN_ne hN hφ
+  let c (i : Y) := V.weilFourierCoefficient γ φ (y i)
+  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hφ
   exact ⟨Y, Γ, inferInstance, inferInstance, y, γ, c,
     fun i ↦ (mem_inv_smul_idealLattice (ne_zero_of_mul_star_eq hN_ne hN)).1 (hy.mem i),
     hγ.mem, (card_representatives_idealLattice hy hγ hδ hN_ne hN).2, h_average, h_inversion⟩
 
-/-- Let `E` be a CM field with Weil data, `V : Space E n ε` a hermitian space, `φ` a vector of
-`𝒮 V`, and `a j`, `b`, `x` finite adelic vectors. Write `ρ(b) φ = V.ϱ (finVec b) φ` for the
-translate of `φ` by `finVec b`, the adelic vector with finite part `α b` and infinite part zero,
-where `α` is the finite idele of the Weil data. The value at `finVec x` of the sum over `j` of the
-operators `V.finHeisenbergOp (a j)` (scalar-twisted translates) applied to `ρ(b) φ` equals a sum
-over `j` of values of `φ` at some vectors `finVec (z j)`, each multiplied by the value at some `w j`
-of the finite-adelic character `selfDualAddChar`. -/
+/-- The additive character argument for two successive finite translations.
+Rewritten from `exists_sum_finHeisenbergOp_apply_eq`. -/
+noncomputable def finTranslatePhase (a b x : n → 𝔸f E) : 𝔸f E :=
+  traceOneAdele * half * star a ⬝ᵥ a + (half * star b ⬝ᵥ a + half * star (a + b) ⬝ᵥ x)
+
+/-- The evaluation point for two successive finite translations.
+Rewritten from `exists_sum_finHeisenbergOp_apply_eq`. -/
+noncomputable def finTranslatePoint (a b x : n → 𝔸f E) : n → 𝔸f E :=
+  x + (a + b)
+
+/-- The sum of finite translated vectors evaluates at the translated points with character phases.
+Rewritten from `exists_sum_finHeisenbergOp_apply_eq`. -/
+lemma Space.sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {J : Type}
+    [Fintype J] (a : J → n → 𝔸f E) (b x : n → 𝔸f E) (φ : 𝒮 V) :
+    (∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (finVec x) =
+      ∑ j : J, selfDualAddChar E (finTranslatePhase (a j) b x) *
+        φ (finVec (finTranslatePoint (a j) b x)) := by
+  let w (j : J) := finTranslatePhase (a j) b x
+  have h_term (j : J) : V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ) (finVec x) =
+      selfDualAddChar E (w j) * φ (finVec (x + (a j + b))) := by
+    rw [← theta_rho]
+    simp only [w, finTranslatePhase, finHeisenbergOp, semichar, _root_.smul_apply, map_smul,
+      rho_finVec_rho_finVec,
+      smul_eq_mul, ← mul_assoc, ← AddChar.map_add_eq_mul, theta_rho]
+  rw [← theta_rho]
+  simp only [map_sum, theta_rho, h_term, finTranslatePoint, w]
+
+/-- The phases and evaluation points of finite translates.
+HANDOFF: use `finTranslatePhase`, `finTranslatePoint`, and `Space.sum_finHeisenbergOp_apply_eq`. -/
 lemma Space.exists_sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {J : Type}
     [Fintype J] (a : J → n → 𝔸f E) (b x : n → 𝔸f E) (φ : 𝒮 V) :
     ∃ (w : J → 𝔸f E) (z : J → n → 𝔸f E),
       (∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (finVec x) =
-        ∑ j : J, selfDualAddChar E (w j) * φ (finVec (z j)) := by
-  -- Composing the translations gives one by `a j + b`, so `φ` is evaluated at `x + (a j + b)`, and
-  -- the phases add up.
-  let w (j : J) : 𝔸f E := traceOneAdele * half * star (a j) ⬝ᵥ a j +
-    (half * star b ⬝ᵥ a j + half * star (a j + b) ⬝ᵥ x)
-  have h_term (j : J) : V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ) (finVec x) =
-      selfDualAddChar E (w j) * φ (finVec (x + (a j + b))) := by
-    rw [← theta_rho]
-    simp only [w, finHeisenbergOp, semichar, _root_.smul_apply, map_smul,
-      rho_finVec_rho_finVec,
-      smul_eq_mul, ← mul_assoc, ← AddChar.map_add_eq_mul, theta_rho]
-  refine ⟨w, fun j ↦ x + (a j + b), ?_⟩
-  rw [← theta_rho]
-  simp only [map_sum, theta_rho, h_term]
+        ∑ j : J, selfDualAddChar E (w j) * φ (finVec (z j)) :=
+  ⟨fun j ↦ finTranslatePhase (a j) b x, fun j ↦ finTranslatePoint (a j) b x,
+    V.sum_finHeisenbergOp_apply_eq a b x φ⟩
 
 /-- Let the values of a vector `φ` of `𝒮 V` at the points `finVec x` with infinite part zero be
 integral at `p`, that is, of norm at most `1` under the embedding `ιₚ : ℂ → ℂ_[p]` given by the
@@ -485,7 +561,9 @@ lemma Space.norm_mul_vacElem_le_one_of_eq_sum {ε : n → ℤˣ} (V : Space E n 
     (hc : c • V.vacElem = ∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (x : n → 𝔸f E) :
     ‖ιₚ (c * V.vacElem (finVec x))‖ ≤ 1 := by
   -- The value is a sum of values of `φ` times roots of unity.
-  obtain ⟨w, z, h_sum⟩ := V.exists_sum_finHeisenbergOp_apply_eq a b x φ
+  let w (j : J) := finTranslatePhase (a j) b x
+  let z (j : J) := finTranslatePoint (a j) b x
+  have h_sum := V.sum_finHeisenbergOp_apply_eq a b x φ
   have h_root (j : J) : ‖ιₚ (selfDualAddChar E (w j))‖ = 1 :=
     ((ιₚ : ℂ →* ℂ_[p]).isOfFinOrder (isOfFinOrder_ψf _)).norm_eq_one
   rw [← V.smul_apply, hc, h_sum, map_sum]

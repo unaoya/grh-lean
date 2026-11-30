@@ -403,10 +403,11 @@ lemma exists_torusModel
   -- model.
   obtain ⟨u⟩ := x.isProjEmbedding.nonempty_uniformisation x.smoothOfRelativeDimension
   -- an integral basis of `E` is a real basis of `E ⊗ ℝ`
-  obtain ⟨d, hd⟩ :
-      ∃ d : Module.Basis (Module.Free.ChooseBasisIndex ℤ (𝓞 E)) ℝ (InfinitePlace E → ℂ),
-        ∀ i : Module.Free.ChooseBasisIndex ℤ (𝓞 E), d i = cmEmbedding (basis E i).val :=
-    exists_mixedEquiv.imp' (mixedEmbedding.latticeBasis E).map (by aesop)
+  let d := (mixedEmbedding.latticeBasis E).map (mixedEquiv (E := E))
+  have hd (i : Module.Free.ChooseBasisIndex ℤ (𝓞 E)) : d i = cmEmbedding (basis E i).val := by
+    funext v
+    simpa [d, cmEmbedding, RingHom.pi_apply, RingOfIntegers.coe_eq_algebraMap] using
+      congrFun ((mixedEquiv_spec (E := E)).2 (basis E i).val) v
   have hβ : (Φ v₀ D.β.val).im ≠ 0 := by simpa [conj_eq_iff_im] using D.emb_star_beta_ne
   -- a Lie chart of `x.groupScheme` in which the signature condition `h_rk` holds
   obtain ⟨U, z_chart, m_chart, h_jac, h_rk⟩ := X.signature 0 x

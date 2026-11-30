@@ -77,12 +77,11 @@ lemma New.strongIntegral_apply_of_exists
   obtain ⟨A, hA⟩ := h_exists
   exact congrFun (invFun_eq ⟨A, funext hA⟩) x
 
-/-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
-integrable for every `x`, the map `x ↦ ∫ y, F y x ∂μ` is a bounded operator. No bound on the
-norms of the `F y` is assumed: the closed graph theorem gives the boundedness. -/
-lemma New.exists_continuousLinearMap_apply_eq_integral [CompleteSpace X] [CompleteSpace Z]
-    (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) :
-    ∃ A : X →L[ℂ] Z, ∀ x : X, A x = ∫ y : Y, F y x ∂μ := by
+/-- Integrate a family of bounded operators whose evaluations are integrable. The closed
+graph theorem supplies continuity for the map into the space of integrable functions.
+Rewritten from `New.exists_continuousLinearMap_apply_eq_integral`. -/
+noncomputable def New.integratedOperator [CompleteSpace X] [CompleteSpace Z]
+    (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) : X →L[ℂ] Z := by
   -- The linear map `T : X → L¹(μ, Z)`, `x ↦ fun y ↦ F y x`, has a closed graph, so it is bounded.
   let T : X →ₗ[ℂ] Lp Z 1 μ :=
     { toFun := fun x ↦ (h_int x).toL1
@@ -100,17 +99,29 @@ lemma New.exists_continuousLinearMap_apply_eq_integral [CompleteSpace X] [Comple
     have h_limit : (fun y : Y ↦ F y x) =ᵐ[μ] g :=
       h_ae.mono fun y hy ↦ tendsto_nhds_unique ((F y).cont.seqContinuous (hu.comp hφ)) hy
     exact Lp.ext ((h_int x).coeFn_toL1.trans h_limit).symm
-  -- Compose with the integral on `L¹`.
-  refine ⟨L1.integralCLM' ℂ ∘L .ofSeqClosedGraph h_closed, fun v : X ↦ ?_⟩
+  exact L1.integralCLM' ℂ ∘L .ofSeqClosedGraph h_closed
+
+/-- Evaluation of the integrated operator is integration of the evaluations. -/
+lemma New.integratedOperator_apply [CompleteSpace X] [CompleteSpace Z]
+    (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) (v : X) :
+    integratedOperator μ F h_int v = ∫ y : Y, F y v ∂μ := by
   change L1.integralCLM' ℂ ((h_int v).toL1) = ∫ y : Y, F y v ∂μ
   rw [integral_eq _ (h_int v), L1.integral_eq' ℂ]
+
+/-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
+integrable for every `x`, the map `x ↦ ∫ y, F y x ∂μ` is a bounded operator.
+HANDOFF: use `New.integratedOperator` and `New.integratedOperator_apply`. -/
+lemma New.exists_continuousLinearMap_apply_eq_integral [CompleteSpace X] [CompleteSpace Z]
+    (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) :
+    ∃ A : X →L[ℂ] Z, ∀ x : X, A x = ∫ y : Y, F y x ∂μ :=
+  ⟨integratedOperator μ F h_int, integratedOperator_apply μ F h_int⟩
 
 /-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
 integrable for every `x`, the strong integral sends `x` to `∫ y, F y x ∂μ`. -/
 lemma New.strongIntegral_apply [CompleteSpace X] [CompleteSpace Z]
     (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) (x : X) :
     strongIntegral μ F x = ∫ y : Y, F y x ∂μ :=
-  strongIntegral_apply_of_exists μ F (exists_continuousLinearMap_apply_eq_integral μ F h_int) x
+  strongIntegral_apply_of_exists μ F ⟨_, integratedOperator_apply μ F h_int⟩ x
 
 end OperatorIntegral
 

@@ -128,20 +128,35 @@ lemma besselLength_le_norm_mul_add_one (hs : s ∈ besselS) :
     besselLength y ≤ ‖(s * y).val.val‖ + 1 :=
   csInf_le ⟨1, Set.forall_mem_range.mpr (by simp)⟩ ⟨⟨s, hs⟩, rfl⟩
 
+/-- The inverse of the unipotent factor of `s⁻¹`.
+Rewritten from `New.RealPlace.exists_norm_le_of_besselLength_le`. -/
+def RealPlace.besselNormUnipotent (s : (𝔰.middleGram (1 : ℂ)).besselS) : 𝔰.G₁ :=
+  (Floors.FloorGroups.besselGroupFactors (s⁻¹).val).1⁻¹
+
+/-- Replacing a Bessel element by its unipotent factor in this order keeps the norm of its product. -/
+lemma RealPlace.besselNormUnipotent_spec (s : (𝔰.middleGram (1 : ℂ)).besselS) (y : 𝔰.G₁) :
+    besselNormUnipotent s ∈ besselU ∧ ‖(besselNormUnipotent s * y).val.val‖ = ‖(s.val * y).val.val‖ := by
+  let u := (Floors.FloorGroups.besselGroupFactors (s⁻¹).val).1
+  let w := besselSUnitaryFactor (s⁻¹).property isUnit_one
+  obtain ⟨hu : u ∈ besselU, hs_eq : s.val⁻¹ = u * embedH w⟩ :=
+    besselSUnitaryFactor_spec (s⁻¹).property isUnit_one
+  have h_inv : embedH w * s.val = u⁻¹ := by
+    calc
+      _ = u⁻¹ * ((u * embedH w) * s.val) := by simp [mul_assoc]
+      _ = _ := by rw [← hs_eq, inv_mul_cancel, mul_one]
+  refine ⟨inv_mem hu, ?_⟩
+  change ‖(u⁻¹ * y).val.val‖ = ‖(s.val * y).val.val‖
+  rw [← h_inv, mul_assoc, norm_embedH_mul]
+
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
 /-- If `besselLength y ≤ T`, then some `u` in the unipotent group `besselU` gives `‖u * y‖ ≤ T` in
 operator norm. -/
 lemma RealPlace.exists_norm_le_of_besselLength_le {T : ℝ} (hT : besselLength y ≤ T) :
     ∃ u ∈ besselU, ‖(u * y).val.val‖ ≤ T := by
-  -- The infimum gives `s` in `besselS` with `‖s * y‖ + 1 < T + 1`. Write `s⁻¹ = u * embedH w` with
-  -- `u` in `besselU`; then `embedH w * s = u⁻¹`, and `embedH w` does not change the norm.
   obtain ⟨s, hs⟩ := exists_lt_of_ciInf_lt (hT.trans_lt (lt_add_one T))
-  obtain ⟨u, hu, w, hs_eq⟩ := exists_besselU_mul_toBesselH s⁻¹.2 isUnit_one
-  have h_inv : embedH w * s.val = u⁻¹ := by simp_all [inv_eq_iff_eq_inv]
-  refine ⟨u⁻¹, inv_mem hu, ?_⟩
-  rw [← h_inv, mul_assoc, norm_embedH_mul]
-  linarith
+  obtain ⟨h_mem, h_norm⟩ := besselNormUnipotent_spec s y
+  exact ⟨besselNormUnipotent s, h_mem, h_norm.trans_le (by linarith)⟩
 
 lemma besselLength_besselS_mul (hs : s ∈ besselS) : besselLength (s * y) = besselLength y :=
   (Equiv.mulRight ⟨s, hs⟩).iInf_congr (by simp [mul_assoc])
@@ -348,15 +363,30 @@ lemma frameVector_eq_sum_orthoFrame :
   simpa [gramSchmidtMatrix, unitriangularMatrix, orthoFrame, add_comm (gramSchmidt ..), sum_ite,
     filter_gt_eq_Iio, filter_filter] using gramSchmidt_def'' ℂ (frameVector y) b
 
-/-- There is a `u` in the Bessel unipotent group `besselU` whose submatrix `frameMatrix u` on the
-rows and columns of the frame is `gramSchmidtMatrix y`, and for which `frameVector (u * y)` is
-`orthoFrame y`. -/
-lemma exists_frameVector_mul_eq_orthoFrame (y : 𝔰.G₁) :
-    ∃ u ∈ besselU, frameMatrix u = gramSchmidtMatrix y ∧ frameVector (u * y) = orthoFrame y := by
-  obtain ⟨u, hu, h_matrix⟩ : ∃ u ∈ besselU, frameMatrix u = gramSchmidtMatrix y :=
-    exists_mem_besselU_frameMatrix_eq isUnit_one fun a b hba ↦ by
+/-- Lift the upper unitriangular matrix of the Gram–Schmidt decomposition to the Bessel group.
+Rewritten from `New.exists_frameVector_mul_eq_orthoFrame`. -/
+noncomputable def gramSchmidtLift (y : 𝔰.G₁) : 𝔰.G₁ :=
+  letI : Floors.IsHermitianUnit (𝔰.middleGram (↑(1 : ℂˣ) : ℂ)).splitGram := by
+    simpa only [Units.val_one] using
+      (inferInstance : Floors.IsHermitianUnit (𝔰.middleGram (1 : ℂ)).splitGram)
+  besselFrameLift (𝔰 := 𝔰) (1 : ℂˣ) (gramSchmidtMatrix y)
+
+/-- The lift is unipotent, has the prescribed frame matrix, and moves the frame to its
+Gram–Schmidt frame.
+Rewritten from `New.exists_frameVector_mul_eq_orthoFrame`. -/
+lemma gramSchmidtLift_spec (y : 𝔰.G₁) :
+    gramSchmidtLift y ∈ besselU ∧ frameMatrix (gramSchmidtLift y) = gramSchmidtMatrix y ∧
+      frameVector (gramSchmidtLift y * y) = orthoFrame y := by
+  let _ : Floors.IsHermitianUnit (𝔰.middleGram (↑(1 : ℂˣ) : ℂ)).splitGram := by
+    simpa only [Units.val_one] using
+      (inferInstance : Floors.IsHermitianUnit (𝔰.middleGram (1 : ℂ)).splitGram)
+  let u := gramSchmidtLift y
+  obtain ⟨hu, h_matrix⟩ : u ∈ besselU ∧ frameMatrix u = gramSchmidtMatrix y :=
+    besselFrameLift_spec (𝔰 := 𝔰) (1 : ℂˣ) (M := gramSchmidtMatrix y) fun a b hba ↦ by
       simp [gramSchmidtMatrix, unitriangularMatrix, hba.not_gt, Matrix.one_apply]
-  refine ⟨u, hu, h_matrix, funext fun b ↦ ?_⟩
+  refine ⟨hu, h_matrix, ?_⟩
+  change frameVector (u * y) = orthoFrame y
+  funext b
   -- compare the two expansions of `frameVector y b`, by induction on `b`
   induction b using WellFoundedLT.induction with | ind b ih
   have h_expansions_eq : ∑ a : Fin (𝔰.ϱ + 1), gramSchmidtMatrix y a b • frameVector (u * y) a =
@@ -401,9 +431,9 @@ lemma norm_orthoFrame_le : ‖orthoFrame y a‖ ≤ ‖frameVector y a‖ := by
 length at least `‖y‖⁻¹`, with the operator norm of `y`. -/
 lemma one_le_norm_mul_norm_orthoFrame : 1 ≤ ‖y.val.val‖ * ‖orthoFrame y a‖ := by
   -- `y` maps `orthoFrame y a` to the frame vector `f_a` plus a combination of the earlier ones
-  obtain ⟨u, hu, -, h_frame⟩ : ∃ u ∈ besselU,
-      frameMatrix u = gramSchmidtMatrix y ∧ frameVector (u * y) = orthoFrame y :=
-    exists_frameVector_mul_eq_orthoFrame y
+  let u := gramSchmidtLift y
+  obtain ⟨hu, -, h_frame⟩ : u ∈ besselU ∧ _ ∧ frameVector (u * y) = orthoFrame y :=
+    gramSchmidtLift_spec y
   have h_expand : orthoFrame y a = ∑ b, frameMatrix u⁻¹ b a • frameVector y b := by
     rw [← h_frame, frameVector_eq_sum a (inv_mem hu), inv_mul_cancel_left]
   have h_entry : ‖frameMatrix u⁻¹ a a‖ ≤ ‖y.val.val‖ * ‖orthoFrame y a‖ := by
@@ -489,9 +519,9 @@ theorem besselLength_le_of_norm_orthoFrame (y : 𝔰.G₁) {M : ℝ} (hM : 1 ≤
   -- Make the frame orthogonal by some `u` in `besselU`, with vectors `f a`. The dual frame
   -- `J (f a) / ‖f a‖ ^ 2` is the image of `(e*_a)` under `(u * y)⁻¹ * unipotentOf q` for some `q`,
   -- so `norm_add_one_le_of_mem_frameBox` bounds `(unipotentOf q)⁻¹ * u * y`.
-  obtain ⟨u, hu, -, h_frame⟩ : ∃ u ∈ besselU,
-      frameMatrix u = gramSchmidtMatrix y ∧ frameVector (u * y) = orthoFrame y :=
-    exists_frameVector_mul_eq_orthoFrame y
+  let u := gramSchmidtLift y
+  obtain ⟨hu, -, h_frame⟩ : u ∈ besselU ∧ _ ∧ frameVector (u * y) = orthoFrame y :=
+    gramSchmidtLift_spec y
   have h_orth {a b : Fin (𝔰.ϱ + 1)} (hab : a ≠ b) : ⟪orthoFrame y a, orthoFrame y b⟫_ℂ = 0 :=
     inner_orthoFrame_eq_zero_of_ne y hab
   generalize orthoFrame y = f at h_frame h_orth h_len
@@ -523,9 +553,9 @@ theorem besselLength_le_of_norm_orthoFrame (y : 𝔰.G₁) {M : ℝ} (hM : 1 ≤
     simp only [B, Matrix.mul_assoc, mul_mul_eq_of_mul_eq IsHermitianInvolution.mul_self,
       Matrix.one_mul]
     exact (dotProduct_comm ..).trans (inner_eq_zero_symm.1 (hv_iso a b))
-  obtain ⟨q, hq⟩ : ∃ q : 𝔰.UnipotentParams,
-      ((u * y)⁻¹ * unipotentOf q).val.val * 𝔰.dualCols = B :=
-    exists_mul_unipotentOf_dualCols_eq h_dual_cols h_isotropic
+  let q := dualColsCorrection (u * y)⁻¹ B
+  have hq : ((u * y)⁻¹ * unipotentOf q).val.val * 𝔰.dualCols = B :=
+    dualColsCorrection_spec h_dual_cols h_isotropic
   have h_mem : (unipotentOf q)⁻¹ ∈ besselU0 := inv_mem (unipotentOf_mem_besselU0 q)
   have h_box : (unipotentOf q)⁻¹ * (u * y) ∈ frameBox M := fun a ↦ by
     simpa [frameVector_mul_of_mem_besselFixer (mem_besselFixer_of_mem_besselU0 h_mem), h_frame]
@@ -561,7 +591,9 @@ theorem besselLength_le_of_dual (hM : 1 ≤ M) (V : ℕ → EuclideanSpace ℂ �
   -- orthogonal to these. So it is not longer than `V a`, and it still pairs to `-1` with
   -- `V (2 ϱ - a)`.
   refine besselLength_le_of_norm_orthoFrame y hM fun a ↦ ⟨?_, ?_⟩
-  · obtain ⟨u, hu, -, h_frame⟩ := exists_frameVector_mul_eq_orthoFrame y
+  · let u := gramSchmidtLift y
+    obtain ⟨hu, -, h_frame⟩ : u ∈ besselU ∧ _ ∧ frameVector (u * y) = orthoFrame y :=
+      gramSchmidtLift_spec y
     have h_pair : ⟪V (2 * 𝔰.ϱ - a.val), toEuclideanLin 𝔰.J₁ (orthoFrame y a)⟫_ℂ = -1 := by
       -- expand in the frame at `y`: terms after `a` vanish by unitriangularity, earlier by `h_dual`
       rw [← h_frame, frameVector_eq_sum a (inv_mem hu), inv_mul_cancel_left, map_sum, inner_sum,

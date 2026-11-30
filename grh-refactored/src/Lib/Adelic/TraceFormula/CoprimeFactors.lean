@@ -2,6 +2,8 @@ module
 
 public import Lib.Adelic.TraceFormula.FibreIntegral
 public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.LinearAlgebra.SmithAlgorithm
+public import Lib.General.LinearAlgebra.AdelicPairSplitCore
 
 /-!
 # Coprime factors
@@ -242,6 +244,90 @@ lemma columnSpace_diagonal {d : n → F} {T : Finset n} (hT : ∀ i : n, i ∈ T
     by_cases hi : d i = 0 <;> simp [t, hT, hi]
   rw [columnSpace_eq_smul 1 (diagGL t) h_factor, one_smul]
 
+open scoped Classical in
+private lemma support_card_eq_of_smith (e : Matrix n n F) (T : Finset n) (hT : T.card = e.rank)
+    (a b : GL n F) (d : n → F) (h_smith : e = a.val * diagonal d * b.val) :
+    T.card = (Finset.univ.filter fun i : n ↦ d i ≠ 0).card := by
+  classical
+  rw [hT, h_smith, rank_mul_eq_left_of_isUnit_det _ _ (isUnits_det_units b),
+    rank_mul_eq_right_of_isUnit_det _ _ (isUnits_det_units a), rank_diagonal,
+    Fintype.card_subtype]
+
+open scoped Classical in
+private lemma columnSpace_eq_of_smith (e : Matrix n n F) (T : Finset n)
+    (a b : GL n F) (d : n → F) (h_smith : e = a.val * diagonal d * b.val)
+    (σ : Equiv.Perm n) (hσ : T.map σ.toEmbedding = Finset.univ.filter fun i : n ↦ d i ≠ 0) :
+    columnSpace e = (a * permGL σ) • columnSpace (coordProjector T) := by
+  classical
+  calc columnSpace e = a • columnSpace (diagonal d) :=
+        columnSpace_eq_smul a b⁻¹ (by simp [h_smith])
+    _ = a • columnSpace (coordProjector (T.map σ.toEmbedding)) := by
+        rw [hσ, columnSpace_diagonal Finset.mem_filter_univ]
+    _ = (a * permGL σ) • columnSpace (coordProjector T) := by
+        rw [columnSpace_coordProjector_map, mul_smul]
+
+/-- Enumerate a finite set by pulling it back along the specified order. -/
+def orderedFinsetEquiv {m : ℕ} (order : Fin m ≃ n) (S : Finset n) :
+    Fin S.card ≃ S :=
+  let T := Finset.univ.filter fun j : Fin m ↦ order j ∈ S
+  let e : T ≃ S := order.subtypeEquiv fun j ↦ by simp [T]
+  let h : T.card = S.card := (Fintype.card_coe T).symm.trans
+    ((Fintype.card_congr e).trans (Fintype.card_coe S))
+  (T.orderIsoOfFin h).toEquiv.trans e
+
+/-- Match two equally sized supports and their complements in the supplied order. -/
+def orderedSupportPerm {m : ℕ} (order : Fin m ≃ n) (S T : Finset n)
+    (h : S.card = T.card) : Equiv.Perm n :=
+  let e := (orderedFinsetEquiv order S).symm.trans
+    ((finCongr h).trans (orderedFinsetEquiv order T))
+  let h_compl : (Sᶜ : Finset n).card = (Tᶜ : Finset n).card := by simp [Finset.card_compl, h]
+  let e_compl := (orderedFinsetEquiv order Sᶜ).symm.trans
+    ((finCongr h_compl).trans (orderedFinsetEquiv order Tᶜ))
+  let eS : (Sᶜ : Finset n) ≃ {i : n // i ∉ S} :=
+    Equiv.subtypeEquivRight fun i ↦ Finset.mem_compl
+  let eT : (Tᶜ : Finset n) ≃ {i : n // i ∉ T} :=
+    Equiv.subtypeEquivRight fun i ↦ Finset.mem_compl
+  (Equiv.sumCompl (· ∈ S)).symm.trans
+    ((Equiv.sumCongr e (eS.symm.trans (e_compl.trans eT))).trans (Equiv.sumCompl (· ∈ T)))
+
+private lemma orderedSupportPerm_spec {m : ℕ} (order : Fin m ≃ n) (S T : Finset n)
+    (h : S.card = T.card) : S.map (orderedSupportPerm order S T h).toEmbedding = T := by
+  refine Finset.eq_of_subset_of_card_le (fun j hj ↦ ?_) (by simp [h])
+  obtain ⟨i, hi, rfl⟩ := Finset.mem_map.mp hj
+  change orderedSupportPerm order S T h i ∈ T
+  simp only [orderedSupportPerm, Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_pos hi,
+    Equiv.sumCongr_apply, Sum.map_inl, Equiv.sumCompl_apply_inl]
+  exact Subtype.property _
+
+open scoped Classical in
+/-- Match the coordinate subspace to the image using ordered Smith factors.
+Rewritten from `New.exists_columnSpace_eq_smul_coordProjector`. -/
+noncomputable def columnSpaceMatcher {O : Subring F} (split : ValuationPairOps O)
+    {m : ℕ} (order : Fin m ≃ n) (e : Matrix n n F) (T : Finset n) (hT : T.card = e.rank) :
+    GL n F :=
+  let f := split.smithOfEquiv order e
+  let a := f.left.map O.subtype
+  let b := f.right.map O.subtype
+  let S := Finset.univ.filter fun i : n ↦ f.diag i ≠ 0
+  let h : T.card = S.card := by
+    exact support_card_eq_of_smith e T hT a b f.diag (split.smithOfEquiv_spec order e)
+  a * permGL (orderedSupportPerm order T S h)
+
+open scoped Classical in
+lemma columnSpaceMatcher_spec {O : Subring F} (split : ValuationPairOps O)
+    {m : ℕ} (order : Fin m ≃ n) (e : Matrix n n F) (T : Finset n) (hT : T.card = e.rank) :
+    let a := columnSpaceMatcher split order e T hT
+    a ∈ intGL n O ∧ columnSpace e = a • columnSpace (coordProjector T) := by
+  let f := split.smithOfEquiv order e
+  let a := f.left.map O.subtype
+  let b := f.right.map O.subtype
+  let S := Finset.univ.filter fun i : n ↦ f.diag i ≠ 0
+  have h_smith : e = a.val * diagonal f.diag * b.val := split.smithOfEquiv_spec order e
+  let h := support_card_eq_of_smith e T hT a b f.diag h_smith
+  let σ := orderedSupportPerm order T S h
+  exact ⟨mul_mem ⟨f.left, rfl⟩ (permGL_mem_intGL σ),
+    columnSpace_eq_of_smith e T a b f.diag h_smith σ (orderedSupportPerm_spec order T S h)⟩
+
 /-- **Iwasawa decomposition, for subspaces.** Let `O` be a subring of `F` with `IsValuationPair O`
 (of any two elements of `F` one is a multiple of the other by an element of `O`, for instance a
 valuation subring), and let `T` be a set of coordinates with as many elements as the rank
@@ -253,22 +339,35 @@ lemma exists_columnSpace_eq_smul_coordProjector {O : Subring F} (hO : IsValuatio
   classical
   -- Write `e = a d b` in Smith normal form and permute `T` onto the support of `d`.
   obtain ⟨a, ha, b, -, d, h_smith⟩ := hO.smith_normal_form e
-  have h_rank : T.card = (Finset.univ.filter fun i : n ↦ d i ≠ 0).card := by
-    rw [hT, h_smith, rank_mul_eq_left_of_isUnit_det _ _ (isUnits_det_units b),
-      rank_mul_eq_right_of_isUnit_det _ _ (isUnits_det_units a), rank_diagonal,
-      Fintype.card_subtype]
+  have h_rank := support_card_eq_of_smith e T hT a b d h_smith
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_map_finset_eq _ _ h_rank
-  refine ⟨a * permGL σ, mul_mem ha (permGL_mem_intGL σ), ?_⟩
-  calc columnSpace e = a • columnSpace (diagonal d) :=
-        columnSpace_eq_smul a b⁻¹ (by simp [h_smith])
-    _ = a • columnSpace (coordProjector (T.map σ.toEmbedding)) := by
-        rw [hσ, columnSpace_diagonal Finset.mem_filter_univ]
-    _ = (a * permGL σ) • columnSpace (coordProjector T) := by
-        rw [columnSpace_coordProjector_map, mul_smul]
+  exact ⟨a * permGL σ, mul_mem ha (permGL_mem_intGL σ), columnSpace_eq_of_smith e T a b d h_smith σ hσ⟩
 
 lemma rank_coordProjector (T : Finset n) : (coordProjector T : Matrix n n F).rank = T.card := by
   classical
   simp [coordProjector, rank_diagonal]
+
+/-- Compose the change of image with the radical that matches the two projections.
+Rewritten from `New.exists_mem_iwasawaSet_semiconjBy`. -/
+noncomputable def projectionIwasawaElement (e : Matrix n n F) (T : Finset n) (a : GL n F) : GL n F :=
+  a * radicalHom (isIdempotentElem_coordProjector T)
+    (ofAdd (coordProjector T - a⁻¹.val * e * a.val))
+
+lemma projectionIwasawaElement_spec {O : Subring F} {e : Matrix n n F}
+    (he : IsIdempotentElem e) {T : Finset n} {a : GL n F} (ha : a ∈ intGL n O)
+    (h_col : columnSpace e = a • columnSpace (coordProjector T)) :
+    let g := projectionIwasawaElement e T a
+    g ∈ iwasawaSet (isIdempotentElem_coordProjector T) O ∧ SemiconjBy g.val (coordProjector T) e := by
+  set e' : Matrix n n F := a⁻¹.1 * e * a.1 with he'
+  have h_semiconj : SemiconjBy a.1 e' e := by simp [SemiconjBy, he', mul_assoc]
+  have h_idem : IsIdempotentElem e' := by
+    simp [IsIdempotentElem, he', mul_assoc, ← mul_assoc e, he.eq]
+  have h_col' : columnSpace e' = columnSpace (coordProjector T) := by
+    rw [columnSpace_eq_smul a⁻¹ a⁻¹ h_semiconj.units_inv_symm_left.eq.symm, h_col, inv_smul_smul]
+  refine ⟨Set.mul_mem_mul ha ⟨_, rfl⟩, h_semiconj.mul_left ?_⟩
+  exact semiconjBy_radicalHom_sub _ (mul_eq_of_columnSpace_eq (isIdempotentElem_coordProjector T)
+    h_col')
+    (mul_eq_of_columnSpace_eq h_idem h_col'.symm)
 
 /-- **Iwasawa decomposition, for idempotents.** Let `O` be a subring of `F` with `IsValuationPair O`
 (for instance a valuation subring). An idempotent `e` of rank `|T|` is `g ε g⁻¹`, with `ε` the
@@ -279,23 +378,12 @@ lemma exists_mem_iwasawaSet_semiconjBy {O : Subring F} (hO : IsValuationPair O) 
       SemiconjBy g.1 (coordProjector T) e := by
   -- An integral `a` matches the images; then `a⁻¹ e a` projects onto the coordinate subspace.
   obtain ⟨a, ha, h_col⟩ := exists_columnSpace_eq_smul_coordProjector hO e hT
-  set e' : Matrix n n F := a⁻¹.1 * e * a.1 with he'
-  have h_semiconj : SemiconjBy a.1 e' e := by simp [SemiconjBy, he', mul_assoc]
-  have h_idem : IsIdempotentElem e' := by
-    simp [IsIdempotentElem, he', mul_assoc, ← mul_assoc e, he.eq]
-  have h_col' : columnSpace e' = columnSpace (coordProjector T) := by
-    rw [columnSpace_eq_smul a⁻¹ a⁻¹ h_semiconj.units_inv_symm_left.eq.symm, h_col, inv_smul_smul]
-  refine ⟨a * radicalHom (isIdempotentElem_coordProjector T) (ofAdd (coordProjector T - e')),
-    Set.mul_mem_mul ha ⟨_, rfl⟩, h_semiconj.mul_left ?_⟩
-  exact semiconjBy_radicalHom_sub _ (mul_eq_of_columnSpace_eq (isIdempotentElem_coordProjector T)
-    h_col')
-    (mul_eq_of_columnSpace_eq h_idem h_col'.symm)
+  exact ⟨projectionIwasawaElement e T a, projectionIwasawaElement_spec he ha h_col⟩
 
-/-- **Iwasawa decomposition.** Let `O` be a subring of `F` with `IsValuationPair O` (for instance a
-valuation subring). Every invertible matrix lies in `GL_n(O) N H`, with `N` the radical and `H` the
-block diagonal group of the coordinate projector of `T`. -/
-lemma exists_mul_mem_iwasawaSet {O : Subring F} (hO : IsValuationPair O) (T : Finset n)
-    (g : GL n F) : ∃ h ∈ blockDiagonalGroup (coordProjector T),
+private lemma exists_mul_mem_iwasawaSet_of_columnSpace {O : Subring F}
+    (matchSpace : ∀ (e : Matrix n n F) (T : Finset n), T.card = e.rank →
+      ∃ a ∈ intGL n O, columnSpace e = a • columnSpace (coordProjector T))
+    (T : Finset n) (g : GL n F) : ∃ h ∈ blockDiagonalGroup (coordProjector T),
       g * h ∈ iwasawaSet (isIdempotentElem_coordProjector T) O := by
   set e : Matrix n n F := g.1 * coordProjector T * g⁻¹.1 with he
   have h_semiconj : SemiconjBy g.1 (coordProjector T) e := by simp [SemiconjBy, he]
@@ -305,8 +393,28 @@ lemma exists_mul_mem_iwasawaSet {O : Subring F} (hO : IsValuationPair O) (T : Fi
   have h_rank : T.card = e.rank := by
     rw [he, rank_mul_eq_left_of_isUnit_det _ _ (isUnits_det_units g⁻¹),
       rank_mul_eq_right_of_isUnit_det _ _ (isUnits_det_units g), rank_coordProjector]
-  obtain ⟨u, hu, hu_semiconj⟩ := exists_mem_iwasawaSet_semiconjBy hO h_idem h_rank
+  obtain ⟨a, ha, h_col⟩ := matchSpace e T h_rank
+  let u := projectionIwasawaElement e T a
+  obtain ⟨hu, hu_semiconj⟩ := projectionIwasawaElement_spec h_idem ha h_col
   exact ⟨g⁻¹ * u, h_semiconj.units_inv_symm_left.mul_left hu_semiconj, by simpa using hu⟩
+
+/-- **Iwasawa decomposition.** Let `O` be a subring of `F` with `IsValuationPair O` (for instance a
+valuation subring). Every invertible matrix lies in `GL_n(O) N H`, with `N` the radical and `H` the
+block diagonal group of the coordinate projector of `T`. -/
+lemma exists_mul_mem_iwasawaSet {O : Subring F} (hO : IsValuationPair O) (T : Finset n)
+    (g : GL n F) : ∃ h ∈ blockDiagonalGroup (coordProjector T),
+      g * h ∈ iwasawaSet (isIdempotentElem_coordProjector T) O :=
+  exists_mul_mem_iwasawaSet_of_columnSpace
+    (fun e _ hT ↦ exists_columnSpace_eq_smul_coordProjector hO e hT) T g
+
+/-- The ordered Smith decomposition puts a right block-diagonal translate in the Iwasawa set. -/
+lemma exists_mul_mem_iwasawaSet_of_order {O : Subring F} (split : ValuationPairOps O)
+    {m : ℕ} (order : Fin m ≃ n) (T : Finset n) (g : GL n F) :
+    ∃ h ∈ blockDiagonalGroup (coordProjector T),
+      g * h ∈ iwasawaSet (isIdempotentElem_coordProjector T) O :=
+  exists_mul_mem_iwasawaSet_of_columnSpace
+    (fun e T hT ↦ ⟨columnSpaceMatcher split order e T hT,
+      columnSpaceMatcher_spec split order e T hT⟩) T g
 
 /-- Over an algebraically closed field the trace of `p(y)` is the sum of `p` over the roots of the
 characteristic polynomial of `y`, with multiplicity. -/
@@ -509,9 +617,14 @@ lemma isSlice_blockLocus (huv : u * A + v * B = 1) {T : Finset n} (hT : T.card =
     (Units.continuous_val.comp (Gf.continuous_atPlace w))
   mem_iff x := by
     refine ⟨fun hx ↦ ?_, fun ⟨g, hg⟩ ↦ ((conj_mem_blockLocus_iff hw).1 hg).1⟩
-    obtain ⟨g, -, hg⟩ := exists_mem_iwasawaSet_semiconjBy
-      (isValuationPair_valuationSubring (LocInt w)) (isIdempotentElem_aeval_of_charpoly_eq huv hx)
-      (hT.trans (rank_aeval_eq_natDegree huv hx).symm)
+    obtain ⟨order⟩ := Fintype.truncEquivFin n
+    let split := ValuationPairOps.ofValuationSubring (LocInt w)
+    let e := aeval (x.atPlace w).val (v * B)
+    let h_rank := hT.trans (rank_aeval_eq_natDegree huv hx).symm
+    let a := columnSpaceMatcher split order.symm e T h_rank
+    obtain ⟨ha, h_col⟩ := columnSpaceMatcher_spec split order.symm e T h_rank
+    let g := projectionIwasawaElement e T a
+    have hg := (projectionIwasawaElement_spec (isIdempotentElem_aeval_of_charpoly_eq huv hx) ha h_col).2
     exact ⟨g, (conj_mem_blockLocus_iff hw).2 ⟨hx, hg⟩⟩
   conj_mem_iff y hy g := by
     rw [atSplitContinuous_apply, conj_mem_blockLocus_iff, hy.2, and_iff_right hy.1,
@@ -604,8 +717,10 @@ lemma integral_indicator_iwasawaSet_mul (T : Finset n)
         (iwasawaSet (isIdempotentElem_coordProjector T) (LocInt w).toSubring).indicator (fun _ ↦ c)
           (g * h) ∂ν =
       ν.real ((localIntGL n w).subgroupOf (blockDiagonalGroup (coordProjector T))) • c := by
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
   obtain ⟨h₀, hh₀, hg⟩ :=
-    exists_mul_mem_iwasawaSet (isValuationPair_valuationSubring (LocInt w)) T g
+    exists_mul_mem_iwasawaSet_of_order (ValuationPairOps.ofValuationSubring (LocInt w))
+      order.symm T g
   have h_int : (coordProjector T : Matrix n n (LocField w)) ∈ (LocInt w).toSubring.matrix :=
     fun i j ↦ by by_cases h : i = j <;> simp [coordProjector, h, apply_ite]
   rw [← integral_mul_left_eq_self _ (⟨h₀, hh₀⟩ : blockDiagonalGroup (coordProjector T)),

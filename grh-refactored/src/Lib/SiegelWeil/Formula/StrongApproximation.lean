@@ -139,8 +139,11 @@ lemma New.Exchange.exists_torus_mul_rational_fixes {D : G E s → ℂ}
       quasiReflection W₀.conjTranspose_J (by simp) v σ hσ ∈ Γ :=
     (mem_Γ _).2 (exists_torus_mul_quasiReflection_fixes H h_rad R _ v σ hσ)
   -- Witt's theorem for the frames `1` and `γ` gives `γ' ∈ Γ` with `γ' * 1 = γ`.
+  have h_skew : IsUnit ((j : E) - star j) := by
+    rw [star_j, sub_neg_eq_add, ← two_mul]
+    exact ((two_ne_zero' E).isUnit).mul (j_ne_zero (E := E)).isUnit
   obtain ⟨γ', hγ'Γ, hγ⟩ :=
-    witt_of_quasiReflection_mem exists_isUnit_sub_star W₀.conjTranspose_J (by simp)
+    witt_of_quasiReflection_mem ⟨(j : E), h_skew⟩ W₀.conjTranspose_J (by simp)
       (X := (1 : Matrix m m E)) (Y := γ.val.val) ⟨1, one_mul 1⟩ ⟨γ.val.inv, γ.val.inv_val⟩
       (by simp [mem_U.1]) Γ hΓ
   obtain rfl : γ = γ' := Subtype.ext (Units.ext (by simp [← hγ]))

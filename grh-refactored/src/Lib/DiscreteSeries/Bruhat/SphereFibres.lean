@@ -72,10 +72,13 @@ theorem exists_isDisintegration_le_sphereDensity {κ : Type} [Fintype κ] [Decid
     simp [star_trivial √r, ← Complex.ofReal_mul, mul_self_sqrt hr]
   have h_zero {r : ℝ} (hr : r ≤ 0) : mass r = 0 := by
     simp [mass, sphereDensity, posPart_eq_zero.2 hr, Nat.sub_ne_zero_of_lt hκ]
-  obtain ⟨l, _, hl⟩ : ∃ l : Kernel (skewAdjoint ℂ) (κ → ℂ), IsSFiniteKernel l ∧
-      ∀ β : skewAdjoint ℂ, l β = volume.map (point (2 * β.val.im)) :=
-    exists_kernel_eq_map volume
-      (K := fun p : skewAdjoint ℂ × U 1 ↦ point (2 * p.1.val.im) p.2) (by fun_prop)
+  let chart (p : skewAdjoint ℂ × U (1 : Matrix κ κ ℂ)) := point (2 * p.1.val.im) p.2
+  let l := familyMapKernel volume chart
+  have _ : IsSFiniteKernel l := familyMapKernel_isSFinite volume chart
+  have hl (β : skewAdjoint ℂ) : l β = volume.map (point (2 * β.val.im)) :=
+    familyMapKernel_apply volume (K := chart) (by
+      change Measurable (fun p : skewAdjoint ℂ × U (1 : Matrix κ κ ℂ) ↦ point (2 * p.1.val.im) p.2)
+      fun_prop) β
   have h_lintegral (β : skewAdjoint ℂ) {F : (κ → ℂ) → ENNReal} (hF : Measurable F) :
       ∫⁻ x : κ → ℂ, F x ∂l.withDensity (fun β _ ↦ mass (2 * β.val.im)) β =
         mass (2 * β.val.im) * ∫⁻ h : U (1 : Matrix κ κ ℂ), F (point (2 * β.val.im) h) := by

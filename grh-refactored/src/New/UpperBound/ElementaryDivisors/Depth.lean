@@ -31,7 +31,7 @@ Notions from other files:
 * `New.FrobeniusCycle.entryFormValue`: the point attached to residues `y t` at the positions. Its
   coordinates are linear forms in lifts of the `y t`, with coefficients
   `New.FrobeniusCycle.entryCoeff`, each zero or a variable up to sign.
-* `New.FrobeniusCycle.exists_le_weight_of_mem_deepForms`: a non-zero form in
+* `New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms`: a non-zero form in
   `New.FrobeniusCycle.deepForms` has a monomial of large weight.
 * `New.FrobeniusCycle.sum_finrank_deepForms_le`: the dimensions of the spaces of forms all of whose
   translates have depth at least `1, 2, …, M` add up to at most `New.FrobeniusCycle.divisorConstant`
@@ -102,7 +102,7 @@ theorem residue_eq_of_embedding_eq {s : ZMod N} {u v : W}
 variable [NeZero N]
 
 /-- The degree given to the variable `v = (b, s)` in the count of common zeros behind
-`New.FrobeniusCycle.exists_le_weight_of_mem_deepForms`, a power of `P = T.P`: it is `P ^ (2 r)` if
+`New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms`, a power of `P = T.P`: it is `P ^ (2 r)` if
 `v` is deep for `r` (`T.deepIndicator r v = 1`) and `2 r ≤ b`, `P` if `v` is deep and `b < 2 r`, and
 `1` if `v` is not deep. -/
 def deepOrder (r : ℕ) (v : Fin k × ZMod N) : ℕ :=
@@ -193,15 +193,24 @@ theorem specializeShallow_polyOfCoeffs_ne_zero {L : Type} [CommRing L] {n : ℕ}
   rw [map_ne_zero_iff _ (T.specializeShallow_injective r hx), MvPolynomial.ne_zero_iff]
   exact ⟨exponentOf β, h_coeff.trans_ne hβ⟩
 
-/-- The ring map `T.specializeShallow r x` keeps the deep variables and reads the others in `L`
-through `x`. Each monomial `α` of its value at the polynomial with coefficients `F` is the deep part
-(the exponents at the variables with `T.deepIndicator r v ≠ 0`) of the exponent vector
-`exponentOf β` of a monomial `β` with `F β ≠ 0`. -/
-theorem exists_eq_of_mem_support_specializeShallow {L : Type} [CommRing L] {n r : ℕ}
+/-- Keep the deep coordinates of an exponent vector and set its shallow coordinates to zero. -/
+noncomputable def deepExponent (r : ℕ) {n : ℕ} (β : Exponents N k n) :
+    Fin k × ZMod N →₀ ℕ := by
+  classical
+  exact Finsupp.indicator {v | T.deepIndicator r v ≠ 0} fun v _ ↦ exponentOf β v
+
+/-- The finite set of monomials with nonzero input coefficient and the given deep exponent.
+Rewritten from `New.FrobeniusCycle.exists_eq_of_mem_support_specializeShallow`. -/
+noncomputable def sourceMonomials {n : ℕ} (r : ℕ) (F : Exponents N k n → K)
+    (α : Fin k × ZMod N →₀ ℕ) : Finset (Exponents N k n) := by
+  classical
+  exact univ.filter fun β ↦ F β ≠ 0 ∧ α = T.deepExponent r β
+
+/-- A term of the specialization has an input monomial with the same deep exponent. -/
+theorem sourceMonomials_nonempty {L : Type} [CommRing L] {n r : ℕ}
     {x : MvPolynomial (Fin k × ZMod N) K →+* L} {F : Exponents N k n → K}
     {α : Fin k × ZMod N →₀ ℕ} (hα : α ∈ (T.specializeShallow r x (polyOfCoeffs F)).support) :
-    ∃ β : Exponents N k n, F β ≠ 0 ∧
-      ∀ v : Fin k × ZMod N, α v = if T.deepIndicator r v = 0 then 0 else exponentOf β v := by
+    (T.sourceMonomials r F α).Nonempty := by
   let deep : Finset (Fin k × ZMod N) := {v | ¬T.deepIndicator r v = 0}
   let deepPart (β : Exponents N k n) : Fin k × ZMod N →₀ ℕ :=
     Finsupp.indicator deep fun v _ ↦ exponentOf β v
@@ -214,8 +223,12 @@ theorem exists_eq_of_mem_support_specializeShallow {L : Type} [CommRing L] {n r 
     simpa [h_expand, coeff_sum, coeff_prod_X_pow] using hα
   obtain ⟨β, h_eq, hc⟩ : ∃ β : Exponents N k n, α = deepPart β ∧ c β ≠ 0 := by
     simpa using exists_ne_zero_of_sum_ne_zero h_coeff
-  exact ⟨β, fun h_zero ↦ by simp [c, h_zero] at hc,
-    fun v ↦ by simp [h_eq, deepPart, deep, Finsupp.indicator_apply]⟩
+  have h_deep : deepPart β = T.deepExponent r β := by
+    ext v
+    simp [deepPart, deepExponent, deep, Finsupp.indicator_apply]
+  exact ⟨β, by
+    have hβ : F β ≠ 0 := fun h_zero ↦ by simp [c, h_zero] at hc
+    simp [sourceMonomials, hβ, h_eq.trans h_deep]⟩
 
 /-- Let the variable `v u b` determine `b`, and let the exponents `e u` be positive and distinct.
 The determinant of the matrix of the powers `X (v u b) ^ e u` is a signed sum of distinct
@@ -654,20 +667,30 @@ lemma specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow {n r m τ : ℕ} (hm
   · simp [h_shallow]
   · simp [g, hg v (h_deep.trans_ne one_ne_zero), h_deep]
 
+/-- Weight of an input monomial, ignoring shallow variables. -/
+noncomputable def deepFormWeight (r : ℕ) {n : ℕ} (β : Exponents N k n) : ℝ :=
+  (exponentOf β).weight fun v : Fin k × ZMod N ↦
+    (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ)
+
+open scoped Classical in
+/-- Maximum weight among the nonzero coefficients of a deep form.
+Rewritten from `New.FrobeniusCycle.exists_le_weight_of_mem_deepForms`. -/
+noncomputable def deepFormMaxWeight {n : ℕ} (r : ℕ) {F : Exponents N k n → K} (hF : F ≠ 0) : ℝ :=
+  (univ.filter (fun β ↦ F β ≠ 0)).sup'
+    (by obtain ⟨β, hβ⟩ := Function.ne_iff.1 hF; exact ⟨β, mem_filter.2 ⟨mem_univ β, hβ⟩⟩)
+    (T.deepFormWeight r)
+
 /-- Let `K` have characteristic `p` and `2 r ≤ k`. A non-zero `F` in `T.deepForms k n r τ` has
 `F β ≠ 0` for a monomial `β` of weight at least `τ`. The weight is the sum over the variables of the
 exponent (`exponentOf β`) times `P ^ (-2 r)` for a deep variable with `2 r ≤ b`, `1 / P` for a deep
 one with `b < 2 r`, and `0` for the others. -/
-theorem exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
+theorem le_deepFormMaxWeight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
     {F : Exponents N k n → K} (hk : 2 * r ≤ k)
     (hF : F ∈ T.deepForms k n r τ) (hF_ne : F ≠ 0) :
-    ∃ β : Exponents N k n,
-      F β ≠ 0 ∧
-      τ ≤ (exponentOf β).weight fun v : Fin k × ZMod N ↦
-          (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ) := by
+    τ ≤ T.deepFormMaxWeight r hF_ne := by
   -- Read `F` as a polynomial `f` in the deep variables over the field of rational functions. Each
   -- `1 + A`, with `A` in rows `< r` and columns `≥ r`, gives a zero of order `≥ τ`, and
-  -- `exists_le_weight_of_mem_vanishingIdeal_pow` turns these zeros into a costly monomial. The
+  -- The bound on the maximum monomial weight turns these zeros into a weight bound. The
   -- variables that are not deep are carried along with degree `1`.
   have : Finite (ResidueField W) := T.finite_residueField
   have : Fintype (ResidueField W) := ofFinite (ResidueField W)
@@ -679,7 +702,6 @@ theorem exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
   let κ : Fin k × ZMod N → ℕ := T.deepOrder r
   have hκ (v : Fin k × ZMod N) : 0 < κ v := pow_pos (pow_pos T.prime.pos _) _
   let point : (Fin r × Fin (m + 1) → ResidueField W) → Fin k × ZMod N → L := T.entryFormValue hm x
-  let cost : (Fin k × ZMod N →₀ ℕ) →+ ℝ := weight (fun v : Fin k × ZMod N ↦ (κ v : ℝ))⁻¹
   let g := T.deepPowerPolynomial hm x
   have hg_cost (v : Fin k × ZMod N) := (T.deepPowerPolynomial_spec hm hx v).1
   have hg_eval (v : Fin k × ZMod N) := (T.deepPowerPolynomial_spec hm hx v).2
@@ -691,20 +713,27 @@ theorem exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
   have h_order (y : Fin r × Fin (m + 1) → ResidueField W) :
       f ∈ vanishingIdeal L {point y} ^ τ :=
     T.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow hm x hF y
-  obtain ⟨α, hα, h_cost⟩ : ∃ α ∈ f.support, τ ≤ cost α :=
-    exists_le_weight_of_mem_vanishingIdeal_pow κ hκ point (T.entryFormValue_injective hm hx) h_card
-      g hg_cost hg_eval τ f h_ne h_order
-  obtain ⟨β, hβ, hαβ⟩ : ∃ β : Exponents N k n, F β ≠ 0 ∧
-      ∀ v : Fin k × ZMod N, α v = if T.deepIndicator r v = 0 then 0 else exponentOf β v :=
-    T.exists_eq_of_mem_support_specializeShallow hα
+  have h_max := le_maximumMonomialWeight_of_mem_vanishingIdeal_pow κ hκ
+    point (T.entryFormValue_injective hm hx) h_card g hg_cost hg_eval τ f h_ne h_order
+  obtain ⟨α, hα, h_cost⟩ := (le_maximumMonomialWeight h_ne).1 h_max
+  obtain ⟨β, hβ⟩ := T.sourceMonomials_nonempty hα
+  have ⟨hβ_ne, hα_eq⟩ : F β ≠ 0 ∧ α = T.deepExponent r β := by
+    simpa [sourceMonomials] using hβ
+  have hαβ (v : Fin k × ZMod N) :
+      α v = if T.deepIndicator r v = 0 then 0 else exponentOf β v := by
+    simp [hα_eq, deepExponent, Finsupp.indicator_apply]
   -- `α` is the deep part of `exponentOf β`, so its cost is the weight of `β`.
   have h_term (v : Fin k × ZMod N) : (α v : ℝ) * (κ v : ℝ)⁻¹ =
       exponentOf β v * (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ) := by
     obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v
     · simp [hαβ, h_shallow]
     · simp [hαβ, κ, deepOrder, h_deep]
-  refine ⟨β, hβ, h_cost.trans_eq ?_⟩
-  simp only [cost, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply, h_term]
+  have h_weight : weight (fun v : Fin k × ZMod N ↦ (κ v : ℝ))⁻¹ α = T.deepFormWeight r β := by
+    simp only [deepFormWeight, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply, h_term]
+  rw [h_weight] at h_cost
+  classical
+  have h_support : β ∈ univ.filter (fun γ ↦ F γ ≠ 0) := mem_filter.2 ⟨mem_univ β, hβ_ne⟩
+  exact h_cost.trans (le_sup' (T.deepFormWeight r) h_support)
 
 end Weight
 
@@ -814,10 +843,14 @@ lemma New.FrobeniusCycle.sum_finrank_deepForms_le (T : FrobeniusCycle N W K) [Ch
   set total : ℝ := Fintype.card (Monomials (Fin k) n) ^ N
   have h_rank (d : ℕ) :
       finrank K (T.deepForms k n r (d + 1)) ≤ #{β : Exponents N k n | d < ⌊cost β⌋₊} := by
+    classical
     refine finrank_le_card_of_forall_exists_ne_zero fun F hF hF_ne ↦ ?_
-    obtain ⟨β, hβ, h_cost⟩ : ∃ β : Exponents N k n, F β ≠ 0 ∧ (d + 1 : ℕ) ≤ cost β :=
-      T.exists_le_weight_of_mem_deepForms hk hF hF_ne
-    exact ⟨β, mem_filter.2 ⟨mem_univ β, le_floor h_cost⟩, hβ⟩
+    have h_max := T.le_deepFormMaxWeight_of_mem_deepForms hk hF hF_ne
+    rw [deepFormMaxWeight, le_sup'_iff] at h_max
+    obtain ⟨β, hβ, h_cost⟩ := h_max
+    have h_cost' : ((d + 1 : ℕ) : ℝ) ≤ cost β := by
+      simpa only [cost, c, deepFormWeight] using h_cost
+    exact ⟨β, mem_filter.2 ⟨mem_univ β, le_floor h_cost'⟩, (mem_filter.1 hβ).2⟩
   have h_count (β : Exponents N k n) : (#{d ∈ range M | d < ⌊cost β⌋₊} : ℝ) ≤ cost β := by
     have h_nonneg : 0 ≤ cost β := by
       simp only [cost, weight_eq_sum]

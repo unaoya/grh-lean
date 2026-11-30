@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ④ 付値 ≤ s_fin（鋭さ）
 
-評価の頂点 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:375）。閉包（New の部分。正規形の存在定理と定義は箱）：632 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 618。正規形の側が直接使うほかの入力（入口）122。
+評価の頂点 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:382）。閉包（New の部分。正規形の存在定理と定義は箱）：633 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 619。正規形の側が直接使うほかの入力（入口）122。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -26,25 +26,25 @@ flowchart TD
     subgraph f0["Derivatives.Divisibility"]
       o0[/"NormalForm（6、12）"/]
     end
-    subgraph f1["Derivatives.Field"]
-      o1[/"ChosenPlaces（1、52）"/]
-      o2[/"WeilData（1、85）"/]
+    subgraph f1["Derivatives.FormalGroup"]
+      o1[/"Resolution（4、5）"/]
+      o2[/"ThetaProducts（1、33）"/]
     end
-    subgraph f2["Derivatives.FormalGroup"]
-      o3[/"Resolution（4、5）"/]
-      o4[/"ThetaProducts（1、33）"/]
+    subgraph f2["Derivatives.Sharpness"]
+      o3[/"BoundAttained（6、301）"/]
+      o4[/"Cases（20、369）"/]
+      o5[/"Couplings（17、75）"/]
+      o6[/"LeastValuation（7、51）"/]
+      o7[/"NearPairs（7、87）"/]
     end
-    subgraph f3["Derivatives.Sharpness"]
-      o5[/"BoundAttained（6、301）"/]
-      o6[/"Cases（20、368）"/]
-      o7[/"Couplings（17、75）"/]
-      o8[/"LeastValuation（7、50）"/]
-      o9[/"NearPairs（7、87）"/]
+    subgraph f3["Derivatives.Vacuum"]
+      o8[/"IntegralVacuum（3、157）"/]
+      o9[/"ShortVectors（9、270）"/]
+      o10[/"TightFrames（1、7）"/]
     end
-    subgraph f4["Derivatives.Vacuum"]
-      o10[/"IntegralVacuum（3、157）"/]
-      o11[/"ShortVectors（9、270）"/]
-      o12[/"TightFrames（1、7）"/]
+    subgraph f4["Foundation.Fields"]
+      o11[/"ChosenPlaces（1、52）"/]
+      o12[/"WeilData（1、85）"/]
     end
     subgraph f5["Reduction.Data"]
       o13[/"AdmissibleData（19、67）"/]
@@ -105,14 +105,14 @@ flowchart TD
 | `HasNormalForm.substFactor_spec` | Derivatives.Divisibility.NormalForm:199 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `HasNormalForm.rescale` | Derivatives.Divisibility.NormalForm:225 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `exists_hasNormalForm` | Derivatives.FormalGroup.ThetaProducts:439 | 箱 | 39 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:375 | 評価の頂点 | 77 | Sharpness. |
-| `exists_hasNormalForm_resolutionForms` | Derivatives.Sharpness.Cases:241 | 存在定理を使う | 29 | Let `D` be admissible data for the parameters `P` and `p` a prime that is inert in `K = ℚ(√-d)`. |
-| `leastValLE_twelve_of_lt` | Derivatives.Sharpness.Cases:544 | 存在定理を使う | 39 | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
-| `leastValLE_six_of_isNearPair` | Derivatives.Sharpness.Cases:589 | 存在定理を使う | 28 | Let `D` be admissible data for the parameters `P`, `p` a prime with `2 < p ≤ k = D.k` that does not split in `ℚ(√-d)`, `w` a tight frame of length `M = D.M` with multiplicities `c`, and `(τ, e τ)` a near pair for each `τ ∈ Φ₀`: `e τ` lies i |
-| `leastValLE_twelve_localPrimeSumTotal_of_le` | Derivatives.Sharpness.Cases:618 | 存在定理を使う | 61 | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
-| `leastValLE_twelve` | Derivatives.Sharpness.Cases:680 | 存在定理を使う | 18 | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
-| `leastValLE_partnerDegree_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:533 | 性質（定義だけ） | 74 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
-| `leastValLE_six_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:610 | 性質（定義だけ） | 52 | Couplings. |
+| `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:382 | 評価の頂点 | 77 | Sharpness. |
+| `exists_hasNormalForm_resolutionForms` | Derivatives.Sharpness.Cases:229 | 存在定理を使う | 29 | Let `D` be admissible data for the parameters `P` and `p` a prime that is inert in `K = ℚ(√-d)`. |
+| `leastValLE_twelve_of_lt` | Derivatives.Sharpness.Cases:532 | 存在定理を使う | 39 | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
+| `leastValLE_six_of_isNearPair` | Derivatives.Sharpness.Cases:577 | 存在定理を使う | 28 | Let `D` be admissible data for the parameters `P`, `p` a prime with `2 < p ≤ k = D.k` that does not split in `ℚ(√-d)`, `w` a tight frame of length `M = D.M` with multiplicities `c`, and `(τ, e τ)` a near pair for each `τ ∈ Φ₀`: `e τ` lies i |
+| `leastValLE_twelve_localPrimeSumTotal_of_le` | Derivatives.Sharpness.Cases:606 | 存在定理を使う | 61 | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
+| `leastValLE_twelve` | Derivatives.Sharpness.Cases:668 | 存在定理を使う | 18 | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
+| `leastValLE_partnerDegree_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:536 | 性質（定義だけ） | 74 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
+| `leastValLE_six_of_isCouplingFamily` | Derivatives.Sharpness.Couplings:613 | 性質（定義だけ） | 52 | Couplings. |
 
 ### ほかの入力の入口（モジュール順）
 
@@ -124,53 +124,51 @@ flowchart TD
 | `normalPrefactor` | Derivatives.Divisibility.NormalForm:169 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
 | `rescale_couplingSum` | Derivatives.Divisibility.NormalForm:117 | thm | 8 | HasNormalForm.rescale |
 | `subst_expSubst` | Derivatives.Divisibility.NormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
-| `piM` | Derivatives.Field.ChosenPlaces:66 | def | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `instWeilDataE` | Derivatives.Field.WeilData:442 | def | 85 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `thetaProd` | Derivatives.FormalGroup.Resolution:136 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms |
 | `daggerForms` | Derivatives.FormalGroup.Resolution:114 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:106 | def | 33 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:276 | thm | 196 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:283 | thm | 196 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `indicatorDatum` | Derivatives.Sharpness.BoundAttained:150 | def | 104 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:327 | thm | 274 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:334 | thm | 274 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:122 | thm | 1 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `twelveSpace` | Derivatives.Sharpness.BoundAttained:130 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `twelveTaylor` | Derivatives.Sharpness.BoundAttained:139 | def | 108 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `thetaProd_smul` | Derivatives.Sharpness.Cases:71 | thm | 4 | exists_hasNormalForm_resolutionForms |
-| `IsNearWeights` | Derivatives.Sharpness.Cases:302 | inductive | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | Derivatives.Sharpness.Cases:395 | thm | 164 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `isCouplingFamily_of_isNearPair` | Derivatives.Sharpness.Cases:441 | thm | 84 | leastValLE_six_of_isNearPair |
-| `isIntegralAbove_resolutionVectors` | Derivatives.Sharpness.Cases:168 | thm | 122 | exists_hasNormalForm_resolutionForms |
-| `isResolution_resolutionVectors` | Derivatives.Sharpness.Cases:126 | thm | 113 | exists_hasNormalForm_resolutionForms |
-| `leastValLE_six_zero_of_inert` | Derivatives.Sharpness.Cases:221 | thm | 158 | leastValLE_twelve_of_lt |
-| `leastValLE_twelve_of_split` | Derivatives.Sharpness.Cases:526 | thm | 160 | leastValLE_twelve |
-| `norm_resolutionForms_le_one` | Derivatives.Sharpness.Cases:271 | thm | 114 | leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
-| `norm_taylorScale` | Derivatives.Sharpness.Cases:215 | thm | 127 | exists_hasNormalForm_resolutionForms |
-| `padicValNat_factorial_sub_min_le` | Derivatives.Sharpness.Cases:345 | thm | 146 | leastValLE_twelve_of_lt |
-| `partner_bijective` | Derivatives.Sharpness.Cases:499 | thm | 49 | leastValLE_twelve_of_lt |
-| `powerDegree_add_partnerDegree_le_of_isNearPair` | Derivatives.Sharpness.Cases:460 | thm | 146 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `powerDegree_add_partnerDegree_le_of_k_lt` | Derivatives.Sharpness.Cases:503 | thm | 137 | leastValLE_twelve_of_lt |
-| `resolutionForms_eq_smul` | Derivatives.Sharpness.Cases:146 | thm | 119 | exists_hasNormalForm_resolutionForms |
+| `IsNearWeights` | Derivatives.Sharpness.Cases:290 | inductive | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | Derivatives.Sharpness.Cases:383 | thm | 164 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `isCouplingFamily_of_isNearPair` | Derivatives.Sharpness.Cases:429 | thm | 84 | leastValLE_six_of_isNearPair |
+| `isIntegralAbove_resolutionVectors` | Derivatives.Sharpness.Cases:156 | thm | 122 | exists_hasNormalForm_resolutionForms |
+| `isResolution_resolutionVectors` | Derivatives.Sharpness.Cases:114 | thm | 113 | exists_hasNormalForm_resolutionForms |
+| `leastValLE_six_zero_of_inert` | Derivatives.Sharpness.Cases:209 | thm | 158 | leastValLE_twelve_of_lt |
+| `leastValLE_twelve_of_split` | Derivatives.Sharpness.Cases:514 | thm | 161 | leastValLE_twelve |
+| `norm_resolutionForms_le_one` | Derivatives.Sharpness.Cases:259 | thm | 114 | leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
+| `norm_taylorScale` | Derivatives.Sharpness.Cases:203 | thm | 127 | exists_hasNormalForm_resolutionForms |
+| `padicValNat_factorial_sub_min_le` | Derivatives.Sharpness.Cases:333 | thm | 146 | leastValLE_twelve_of_lt |
+| `partner_bijective` | Derivatives.Sharpness.Cases:487 | thm | 49 | leastValLE_twelve_of_lt |
+| `powerDegree_add_partnerDegree_le_of_isNearPair` | Derivatives.Sharpness.Cases:448 | thm | 146 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `powerDegree_add_partnerDegree_le_of_k_lt` | Derivatives.Sharpness.Cases:491 | thm | 137 | leastValLE_twelve_of_lt |
+| `resolutionForms_eq_smul` | Derivatives.Sharpness.Cases:134 | thm | 119 | exists_hasNormalForm_resolutionForms |
 | `resolutionVectors` | Derivatives.Sharpness.Cases:93 | def | 49 | exists_hasNormalForm_resolutionForms |
-| `sum_padicValNat_factorial_le_add` | Derivatives.Sharpness.Cases:376 | thm | 111 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `sum_padicValNat_factorial_le_add` | Derivatives.Sharpness.Cases:364 | thm | 111 | leastValLE_twelve_localPrimeSumTotal_of_le |
 | `taylorScale` | Derivatives.Sharpness.Cases:98 | def | 103 | exists_hasNormalForm_resolutionForms |
 | `resolutionForms` | Derivatives.Sharpness.Cases:80 | def | 90 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `chiK_eq_neg_one_of_ne` | Derivatives.Sharpness.Cases:584 | thm | 1 | leastValLE_twelve |
-| `exists_prod_rescale_rescale_thetaProd_eq` | Derivatives.Sharpness.Couplings:507 | thm | 16 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `isUnit_of_rescale_thetaProd_eq` | Derivatives.Sharpness.Couplings:493 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `norm_pow_div_of_inert` | Derivatives.Sharpness.Couplings:467 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `one_lt_norm_pow_div_of_inert` | Derivatives.Sharpness.Couplings:481 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `varpiValuation_mul_add_one_of_inert` | Derivatives.Sharpness.Couplings:458 | thm | 1 | leastValLE_six_of_isCouplingFamily |
+| `chiK_eq_neg_one_of_ne` | Derivatives.Sharpness.Cases:572 | thm | 1 | leastValLE_twelve |
+| `exists_prod_rescale_rescale_thetaProd_eq` | Derivatives.Sharpness.Couplings:510 | thm | 16 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `isUnit_of_rescale_thetaProd_eq` | Derivatives.Sharpness.Couplings:496 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `norm_pow_div_of_inert` | Derivatives.Sharpness.Couplings:470 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `one_lt_norm_pow_div_of_inert` | Derivatives.Sharpness.Couplings:484 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `varpiValuation_mul_add_one_of_inert` | Derivatives.Sharpness.Couplings:461 | thm | 1 | leastValLE_six_of_isCouplingFamily |
 | `IsCouplingFamily` | Derivatives.Sharpness.Couplings:53 | inductive | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_twelve_of_lt |
-| `IsCouplingFamily.norm_coeff_pairExponent` | Derivatives.Sharpness.Couplings:387 | thm | 49 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `IsCouplingFamily.norm_coeff_pairExponent` | Derivatives.Sharpness.Couplings:390 | thm | 49 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `IsCouplingFamily.odd` | Derivatives.Sharpness.Couplings:58 | thm | 2 | leastValLE_six_of_isCouplingFamily |
-| `coeff_prod_copySubst_rescale` | Derivatives.Sharpness.Couplings:334 | thm | 5 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `couplingSubst` | Derivatives.Sharpness.Couplings:302 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `coeff_prod_copySubst_rescale` | Derivatives.Sharpness.Couplings:337 | thm | 5 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `couplingSubst` | Derivatives.Sharpness.Couplings:305 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `degree_partnerDegree` | Derivatives.Sharpness.Couplings:89 | thm | 2 | leastValLE_six_of_isCouplingFamily |
 | `degree_powerDegree` | Derivatives.Sharpness.Couplings:85 | thm | 2 | leastValLE_six_of_isCouplingFamily |
 | `mapDomain_fst_pairExponent` | Derivatives.Sharpness.Couplings:201 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `norm_couplingSubst_le_one` | Derivatives.Sharpness.Couplings:308 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `norm_couplingSubst_le_one` | Derivatives.Sharpness.Couplings:311 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `pairExponent` | Derivatives.Sharpness.Couplings:197 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `partnerDegree` | Derivatives.Sharpness.Couplings:68 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `powerDegree` | Derivatives.Sharpness.Couplings:64 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
@@ -178,7 +176,7 @@ flowchart TD
 | `LeastValLE.add` | Derivatives.Sharpness.LeastValuation:298 | thm | 3 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `LeastValLE.mono` | Derivatives.Sharpness.LeastValuation:282 | thm | 3 | leastValLE_six_of_isCouplingFamily、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `leastValLE_of_copySubst` | Derivatives.Sharpness.LeastValuation:312 | thm | 9 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `leastValLE_of_unit_coefficients` | Derivatives.Sharpness.LeastValuation:524 | thm | 47 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `leastValLE_of_unit_coefficients` | Derivatives.Sharpness.LeastValuation:524 | thm | 48 | leastValLE_twelve_localPrimeSumTotal_of_le |
 | `leastValLE_zero` | Derivatives.Sharpness.LeastValuation:291 | thm | 4 | leastValLE_six_of_isNearPair |
 | `copySubst` | Derivatives.Sharpness.LeastValuation:107 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `IsNearPair` | Derivatives.Sharpness.NearPairs:115 | inductive | 52 | leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le |
@@ -188,9 +186,9 @@ flowchart TD
 | `lossFactorCount` | Derivatives.Sharpness.NearPairs:232 | def | 51 | leastValLE_twelve_of_lt |
 | `lossProduct` | Derivatives.Sharpness.NearPairs:236 | def | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `lossProduct_ne_zero` | Derivatives.Sharpness.NearPairs:241 | thm | 53 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:449 | thm | 157 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `intVacuum` | Derivatives.Vacuum.IntegralVacuum:332 | def | 151 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `vacuumScale` | Derivatives.Vacuum.IntegralVacuum:318 | def | 150 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:456 | thm | 157 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `intVacuum` | Derivatives.Vacuum.IntegralVacuum:339 | def | 151 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `vacuumScale` | Derivatives.Vacuum.IntegralVacuum:325 | def | 150 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `levelFrameCopies` | Derivatives.Vacuum.ShortVectors:882 | def | 76 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `levelFrameIndex` | Derivatives.Vacuum.ShortVectors:875 | def | 51 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `levelFrameVector` | Derivatives.Vacuum.ShortVectors:878 | def | 64 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
@@ -201,37 +199,39 @@ flowchart TD
 | `orbitFramePair` | Derivatives.Vacuum.ShortVectors:498 | def | 22 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `pairedOrbitIndex` | Derivatives.Vacuum.ShortVectors:503 | def | 23 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `cmCurve` | Derivatives.Vacuum.TightFrames:85 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `piM` | Foundation.Fields.ChosenPlaces:66 | def | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `instWeilDataE` | Foundation.Fields.WeilData:442 | def | 85 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `Data` | Reduction.Data.AdmissibleData:79 | inductive | 45 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `E` | Reduction.Data.AdmissibleData:193 | def | 47 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `M` | Reduction.Data.AdmissibleData:247 | def | 47 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `b` | Reduction.Data.AdmissibleData:190 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `f` | Reduction.Data.AdmissibleData:203 | def | 49 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve_localPrimeSumTotal_of_le |
-| `instIsCMFieldE` | Reduction.Data.AdmissibleData:194 | thm | 50 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `instNeZeroNatM` | Reduction.Data.AdmissibleData:248 | thm | 50 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `instNumberFieldE` | Reduction.Data.AdmissibleData:194 | thm | 48 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `k` | Reduction.Data.AdmissibleData:212 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `E` | Reduction.Data.AdmissibleData:188 | def | 47 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `M` | Reduction.Data.AdmissibleData:242 | def | 47 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `b` | Reduction.Data.AdmissibleData:185 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `f` | Reduction.Data.AdmissibleData:198 | def | 49 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve_localPrimeSumTotal_of_le |
+| `instIsCMFieldE` | Reduction.Data.AdmissibleData:189 | thm | 50 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `instNeZeroNatM` | Reduction.Data.AdmissibleData:243 | thm | 50 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `instNumberFieldE` | Reduction.Data.AdmissibleData:189 | thm | 48 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `k` | Reduction.Data.AdmissibleData:207 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `logB` | Reduction.Data.AdmissibleData:97 | def | 46 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le |
 | `logX` | Reduction.Data.AdmissibleData:93 | def | 46 | leastValLE_twelve |
 | `logX₁` | Reduction.Data.AdmissibleData:95 | def | 46 | leastValLE_twelve |
 | `m` | Reduction.Data.AdmissibleData:116 | def | 46 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `q₁` | Reduction.Data.AdmissibleData:199 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `q₁` | Reduction.Data.AdmissibleData:194 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `towerExp` | Reduction.Data.AdmissibleData:120 | def | 46 | exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `weight` | Reduction.Data.AdmissibleData:144 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_twelve_of_lt |
-| `x` | Reduction.Data.AdmissibleData:184 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `Φ` | Reduction.Data.AdmissibleData:196 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `x` | Reduction.Data.AdmissibleData:179 | def | 47 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `Φ` | Reduction.Data.AdmissibleData:191 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `constantBound` | Reduction.Data.AdmissibleData:50 | def | 12 | leastValLE_twelve |
-| `Parameters` | Reduction.Data.FieldsAndPlaces:62 | inductive | 1 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `E` | Reduction.Data.FieldsAndPlaces:197 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `d` | Reduction.Data.FieldsAndPlaces:72 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 23 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `instFieldE` | Reduction.Data.FieldsAndPlaces:200 | def | 8 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | thm | 9 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | thm | 6 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `q₀` | Reduction.Data.FieldsAndPlaces:70 | def | 2 | leastValLE_twelve |
-| `q₁` | Reduction.Data.FieldsAndPlaces:113 | def | 4 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
-| `thirteen_le_of_chiK_ne_one` | Reduction.Data.FieldsAndPlaces:165 | thm | 15 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `Φ` | Reduction.Data.FieldsAndPlaces:202 | def | 9 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `l₀` | Reduction.Data.FieldsAndPlaces:93 | def | 1 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `Parameters` | Reduction.Data.FieldsAndPlaces:61 | inductive | 1 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `E` | Reduction.Data.FieldsAndPlaces:196 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `d` | Reduction.Data.FieldsAndPlaces:71 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:306 | def | 23 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `instFieldE` | Reduction.Data.FieldsAndPlaces:199 | def | 8 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:199 | thm | 9 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:85 | thm | 6 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `q₀` | Reduction.Data.FieldsAndPlaces:69 | def | 2 | leastValLE_twelve |
+| `q₁` | Reduction.Data.FieldsAndPlaces:112 | def | 4 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
+| `thirteen_le_of_chiK_ne_one` | Reduction.Data.FieldsAndPlaces:164 | thm | 15 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `Φ` | Reduction.Data.FieldsAndPlaces:201 | def | 9 | exists_hasNormalForm、exists_hasNormalForm_resolutionForms、exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `l₀` | Reduction.Data.FieldsAndPlaces:92 | def | 1 | leastValLE_twelve_localPrimeSumTotal_of_le |
 | `weight_add_x_pow_le_two_mul_b` | Reduction.Data.LevelAndTwists:76 | thm | 102 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff |
 | `hasLogBound_natCast` | Reduction.Data.Magnitudes:219 | thm | 52 | leastValLE_twelve |
 | `instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg` | Reduction.Data.Magnitudes:467 | thm | 91 | leastValLE_twelve |

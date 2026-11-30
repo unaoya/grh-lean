@@ -9,7 +9,7 @@ public import Lib.CM.GoodReduction
   in `ℂ` underlie a CM lattice for `K = ℚ(√-d)`.
 * `New.CMLattice.theta_eq_of_latticeModule_eq`: the theta function `θ` depends only on the lattice;
   in particular it does not depend on the representative `t` of the point of order two.
-* `New.CMLattice.exists_norm_twistedTranslate_theta_le`: the values `(T_u θ)(0)` are bounded
+* `New.CMLattice.normTwistedThetaBound_spec`: the values `(T_u θ)(0)` are bounded
   uniformly in the CM lattice and in `u`.
 
 Each CM lattice is a multiple of one of finitely many ideals, and the scaling `℘''(t) = 2` fixes the
@@ -134,8 +134,9 @@ lemma finite_range_latticeModule :
     QuadField.scaledIdeal d (c, 1) * (B 𝒞).latticeModule
   refine (h_roots.image2 multiple Set.finite_univ).subset ?_
   rintro _ ⟨C, rfl⟩
-  obtain ⟨⟨u, 𝔟⟩, hC : C.latticeModule = QuadField.scaledIdeal d (u, 𝔟)⟩ :=
-    C.exists_latticeModule_eq_scaledIdeal
+  let u := C.latticeScaleAndIdeal.1
+  let 𝔟 := C.latticeScaleAndIdeal.2
+  have hC : C.latticeModule = QuadField.scaledIdeal d (u, 𝔟) := C.latticeScaleAndIdeal_spec
   obtain ⟨c, hc_pow, hc⟩ : ∃ c : ℂˣ,
       c ^ 4 = 1 ∧ C.latticeModule = multiple c (ClassGroup.mk (QuadField d) 𝔟) :=
     IsInClass.exists_pow_four_eq_one_and_eq_scaledIdeal_mul ⟨u, 𝔟, rfl, hC⟩ (hB _)
@@ -144,7 +145,7 @@ lemma finite_range_latticeModule :
 /-- Two CM lattices with the same underlying lattice have the same area of a period
 parallelogram. -/
 lemma area_eq_of_latticeModule_eq (h : C.latticeModule = D.latticeModule) : C.area = D.area := by
-  obtain ⟨x, hx⟩ := D.exists_latticeModule_eq_scaledIdeal
+  have hx := D.latticeScaleAndIdeal_spec
   rw [QuadField.area_eq_of_eq_scaledIdeal hx, QuadField.area_eq_of_eq_scaledIdeal (h.trans hx)]
 
 /-- The theta function `θ` of a CM lattice depends only on the underlying lattice. -/
@@ -163,12 +164,16 @@ lemma theta_eq_of_latticeModule_eq (h : C.latticeModule = D.latticeModule) : C.�
   have hc_one : c = 1 := by simpa [theta_zero] using congrFun hc 0
   simpa [hc_one] using hc
 
+/-- The values of degree-one theta translates for CM lattices of discriminant `-d`. -/
+def twistedThetaNorms (d : ℕ) : Set ℝ :=
+  {r | ∃ (C : CMLattice d) (u : ℂ), r = ‖C.twistedTranslate 1 u C.θ 0‖}
+
+/-- The supremum of the norms of the degree-one theta translates.
+Rewritten from `New.CMLattice.exists_norm_twistedTranslate_theta_le`. -/
+noncomputable def normTwistedThetaBound (d : ℕ) : ℝ := sSup (twistedThetaNorms d)
+
 variable (d) in
-/-- For a prime `d ≡ 7 mod 8`, the values `(T_u θ)(0) = exp(-π |u|² / (2 A)) θ(u)` are bounded
-uniformly in the CM lattice `C` and in `u : ℂ`. Here `θ = C.θ` is the theta function of `C`,
-`A = C.area`, and `T_u = C.twistedTranslate 1 u` is the twisted translation of degree one. -/
-lemma exists_norm_twistedTranslate_theta_le :
-    ∃ M : ℝ, ∀ (C : CMLattice d) (u : ℂ), ‖C.twistedTranslate 1 u C.θ 0‖ ≤ M := by
+private lemma bddAbove_twistedThetaNorms : BddAbove (twistedThetaNorms d) := by
   -- For one lattice the modulus is continuous and periodic in `u`, so bounded; it depends only
   -- on the lattice, and there are finitely many.
   let values (C : CMLattice d) : Set ℝ := Set.range fun u : ℂ ↦ ‖C.twistedTranslate 1 u C.θ 0‖
@@ -185,8 +190,16 @@ lemma exists_norm_twistedTranslate_theta_le :
   choose B hB using h_rep
   obtain ⟨M, hM⟩ : BddAbove (⋃ x : lattices, values (B x)) :=
     (isCompact_iUnion fun x ↦ h_compact (B x)).bddAbove
-  refine ⟨M, fun C u ↦ hM (Set.mem_iUnion.2 ⟨⟨C.latticeModule, C, rfl⟩, ?_⟩)⟩
+  refine ⟨M, ?_⟩
+  rintro _ ⟨C, u, rfl⟩
+  apply hM (Set.mem_iUnion.2 ⟨⟨C.latticeModule, C, rfl⟩, ?_⟩)
   exact (h_congr _ C (hB _)).ge ⟨u, rfl⟩
+
+/-- Every degree-one theta translate has norm at most the uniform bound.
+Rewritten from `New.CMLattice.exists_norm_twistedTranslate_theta_le`. -/
+lemma normTwistedThetaBound_spec (C : CMLattice d) (u : ℂ) :
+    ‖C.twistedTranslate 1 u C.θ 0‖ ≤ normTwistedThetaBound d :=
+  le_csSup (bddAbove_twistedThetaNorms d) ⟨C, u, rfl⟩
 
 end CMLattice
 

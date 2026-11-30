@@ -1,10 +1,10 @@
 ## grh-snapshot：exists_span_isAuxiliaryForm_eq_top の直接の入力
 
-根 `exists_span_isAuxiliaryForm_eq_top`（Determinant.Twist.LongForms:57）。根の閉包（New の中の辺）：New の宣言 2301。直接使う New の宣言 75、Lib・Mathlib の宣言 26。
+根 `exists_span_isAuxiliaryForm_eq_top`（Determinant.Twist.LongForms:57）。根の閉包（New の中の辺）：New の宣言 2314。直接使う New の宣言 75、Lib・Mathlib の宣言 26。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | exists_rpow_neg_localPrimeSu | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_span_short_lifts_eq_top` | Determinant.AuxiliaryForms.SpanningForms:811 | thm | 2244 | 1621 | ○ |  |  |  | The space of forms on `Y₀` of principal level at the chosen places is spanned by auxiliary forms with integral and small lifts. |
+| `exists_span_short_lifts_eq_top` | Determinant.AuxiliaryForms.SpanningForms:811 | thm | 2257 | 1634 | ○ |  |  |  | The space of forms on `Y₀` of principal level at the chosen places is spanned by auxiliary forms with integral and small lifts. |
 | `normSqAt_goodProjTranslate_le` | UpperBound.Size.ArchimedeanSize:521 | thm | 625 | 25 |  |  |  |  | Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. |
 | `IsAuxiliaryForm` | Determinant.Twist.LongForms:44 | inductive・主張 | 554 | 2 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
 | `goodProjTranslate_mem_integralForms` | UpperBound.Size.ArchimedeanSize:492 | thm | 548 | 1 |  |  |  |  | Passage to the good part keeps integrality. |

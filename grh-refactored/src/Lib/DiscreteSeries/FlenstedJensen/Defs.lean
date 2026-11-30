@@ -238,14 +238,6 @@ lemma _root_.New.equivOfNegCountEq_spec [LinearOrder α] [LinearOrder β] {a : �
     b ∘ equivOfNegCountEq h_card h_neg = a :=
   funext (ofFiberEquiv_map _)
 
-/-- Sign vectors on index types of the same size with equally many negative signs (`negCount`, the
-number of entries `-1`) differ by a bijection of the indices.
-HANDOFF: use `New.equivOfNegCountEq` and its specification when orders of the indices are fixed. -/
-lemma _root_.New.exists_equiv_comp_eq_of_negCount_eq {a : α → ℤˣ}
-    (h_card : Fintype.card α = Fintype.card β)
-    (h_neg : negCount a = negCount b) : ∃ e : α ≃ β, b ∘ e = a :=
-  ⟨ofFiberEquiv fun c ↦ equivOfCardEq (signFiberCard_eq h_card h_neg c), funext (ofFiberEquiv_map _)⟩
-
 end Exchange
 
 end New

@@ -138,9 +138,9 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
   have h_le_ker : ψ.ker ⊓ U ≤ θ.ker := fun a ⟨ha_ker, ha_U⟩ ↦ (hθ ⟨a, ha_U⟩).trans ha_ker
   have hθ_cont : Continuous θ :=
     .of_isOpen_ker _ ((ψ.ker ⊓ U).isOpen_mono h_le_ker (hψ_open.inter hU_open))
-  obtain ⟨μ, hμ_cont : Continuous μ,
-    hμ : ∀ (a : (𝔸f E)ˣ) (g : Gal(Ω/E)), artinMap Gal(Ω/E) a = g → μ g = θ a⟩ :=
-    exists_comp_artinMap Gal(Ω/E) θ hθ_cont fun x ↦ hθ_rat ⟨x, rfl⟩
+  have hθ_principal (x : Eˣ) : θ (principalIdele x) = 1 := hθ_rat ⟨x, rfl⟩
+  let μ := artinMapLiftOfPrincipal Gal(Ω/E) θ hθ_cont hθ_principal
+  obtain ⟨hμ_cont, hμ⟩ := artinMapLiftOfPrincipal_spec Gal(Ω/E) θ hθ_cont hθ_principal
   -- `θ ^ p` kills the principal ideles and the ideles that are units outside `T` (their `p`-th
   -- powers lie in `U`), and these two subgroups generate all finite ideles.
   have hθ_pow (a : (𝔸f E)ˣ) : θ a ^ p = 1 := by
@@ -342,8 +342,9 @@ instance : IsCMField (stepField χ) := by
     have h_agree : (J.comp cmConj).comp (algebraMap E Ω) = (star J).comp (algebraMap E Ω) := by
       ext e
       simpa using map_star_complex (J.comp _) _
-    obtain ⟨g, hg⟩ : ∃ g : Gal(Ω/E), ∀ x : Ω, J.comp cmConj (g • x) = star J x :=
-      exists_apply_smul_eq_of_comp_algebraMap_eq _ (J.comp cmConj) (star J) h_agree
+    let g := galoisOfEmbeddings Gal(Ω/E) (J.comp cmConj) (star J) h_agree
+    have hg (x : Ω) : J.comp cmConj (g • x) = star J x :=
+      galoisOfEmbeddings_spec Gal(Ω/E) (J.comp cmConj) (star J) h_agree x
     -- by `hg` at `cmConj (g • x)` and at `x`, `J` agrees at `(conjGal g * g) • x` and at `x`
     have h_inv : conjGal g * g = 1 := by
       ext x
@@ -891,8 +892,8 @@ lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumbe
   have h_sym_g₀_ne : toHom (symmetrise ν) g₀ ≠ 1 := hg₀_eq.trans_ne hx₀
   have h_sym_ne : symmetrise ν ≠ 0 := fun h_zero ↦
     h_sym_g₀_ne (congrArg (fun s : QZChar Gal(Ω/E) ↦ toHom s g₀) h_zero)
-  obtain ⟨u, hAu, hu_below⟩ : ∃ u : FinPlace (stepField ν), IsPlaceOver A u ∧ u.below E = w :=
-    hA.exists_above
+  let u := hA.placeAbove (L := stepField ν)
+  obtain ⟨hAu, hu_below⟩ := hA.placeAbove_spec (L := stepField ν)
   obtain ⟨h_step, h_deg⟩ :
       IsStep (stepField ν) (ideleChar ν) ∧ Module.finrank E (stepField ν) = p :=
     isStep_stepField ν hp hν.nsmul_eq_zero h_sym_ne fun hB hu ↦ h_unram hB (.inr hu)

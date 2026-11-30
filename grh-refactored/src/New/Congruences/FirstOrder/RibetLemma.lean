@@ -300,6 +300,42 @@ lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r]
       simp [η, hkξ]
     simp [hf_eq, hκS_apply, h_block, h_chars, map_sum, ψ, η, Λ]
 
+/-- The factor for one block of the character projector is a scalar multiple of
+`y - γ` with scalar the inverse of `y - 1`.
+Rewritten from `New.Selmer.exists_character_projector`. -/
+noncomputable def characterProjectorFactor (γ : G) (y : O) : (MvPolynomial J O)[G] :=
+  (MvPolynomial.C (Ring.inverse (y - 1)) : MvPolynomial J O) •
+    ((MvPolynomial.C y : MvPolynomial J O) • 1 - MonoidAlgebra.single γ 1)
+
+/-- Multiply the projector factors in the given block order.
+Rewritten from `New.Selmer.exists_character_projector`. -/
+noncomputable def characterProjector {𝓧 : Type} (l : List 𝓧) (γ : 𝓧 → G) (y : 𝓧 → O) :
+    (MvPolynomial J O)[G] :=
+  orderedFactorProduct l (fun x ↦ characterProjectorFactor (γ x) (y x))
+
+/-- The ordered product is one on every character and zero on each listed block.
+Rewritten from `New.Selmer.exists_character_projector`. -/
+lemma characterProjector_spec [Fintype J] {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
+    {𝓧 : Type} (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} {γ : 𝓧 → G} {y : 𝓧 → O}
+    (hργ : ∀ x : 𝓧, ρ x (γ x) = y x • 1) (hy_unit : ∀ x : 𝓧, IsUnit (y x - 1))
+    (hξγ : ∀ (x : 𝓧) (e : Fin t), ξ e (γ x) = 1) (l : List 𝓧) :
+    (∀ e : Fin t, polyChar J (ξ e) (characterProjector l γ y) = 1) ∧
+      ∀ x ∈ l, polyAction J (ρ x) (characterProjector l γ y) = 0 := by
+  apply orderedFactorProduct_spec (fun e ↦ polyChar J (ξ e)) (fun x ↦ polyAction J (ρ x))
+  · intro x e
+    have h_char :
+        polyChar J (ξ e) ((MvPolynomial.C (y x) : MvPolynomial J O) • 1 -
+          MonoidAlgebra.single (γ x) 1) = MvPolynomial.C (y x - 1) := by
+      simp [polyChar_single, hξγ]
+    rw [characterProjectorFactor, map_smul, h_char, smul_eq_mul, ← map_mul,
+      Ring.inverse_mul_cancel _ (hy_unit x), map_one]
+  · intro x
+    have h_block :
+        polyAction J (ρ x) ((MvPolynomial.C (y x) : MvPolynomial J O) • 1 -
+          MonoidAlgebra.single (γ x) 1) = 0 := by
+      simp [polyAction_single, hργ, smul_one_eq_diagonal]
+    rw [characterProjectorFactor, map_smul, h_block, smul_zero]
+
 /-- The projector to the characters: if every block `ρ x` has an element `γ x` acting by a scalar
 `y x` with `y x - 1` a unit, on which every character is `1`, then some element of `O[X j][G]` is
 `1` on every character and `0` on every block. -/
@@ -310,19 +346,12 @@ lemma exists_character_projector [Fintype J] {r : Type} [Fintype r] [DecidableEq
     ∃ k : (MvPolynomial J O)[G],
       (∀ e : Fin t, polyChar J (ξ e) k = 1) ∧
       ∀ x : 𝓧, polyAction J (ρ x) k = 0 := by
-  refine exists_forall_eq_one_and_forall_eq_zero (fun e ↦ polyChar J (ξ e))
-    (fun x ↦ polyAction J (ρ x))
-    fun x ↦ ?_
-  obtain ⟨c, hc⟩ : ∃ c : O, c * (y x - 1) = 1 := (hy_unit x).exists_left_inv
-  let w : (MvPolynomial J O)[G] :=
-    (MvPolynomial.C (y x) : MvPolynomial J O) • 1 - MonoidAlgebra.single (γ x) 1
-  have h_char (e : Fin t) : polyChar J (ξ e) w = MvPolynomial.C (y x - 1) := by
-    simp [w, polyChar_single, hξγ]
-  have h_block : polyAction J (ρ x) w = 0 := by
-    simp [w, polyAction_single, hργ, smul_one_eq_diagonal]
-  refine ⟨(MvPolynomial.C c : MvPolynomial J O) • w, fun e ↦ ?_, ?_⟩
-  · rw [map_smul, h_char, smul_eq_mul, ← map_mul, hc, map_one]
-  · rw [map_smul, h_block, smul_zero]
+  classical
+  refine (Fintype.truncEquivFin 𝓧).recOnSubsingleton fun e ↦ ?_
+  let l := List.ofFn e.symm
+  obtain ⟨hη, hψ⟩ := characterProjector_spec (J := J) ρ hργ hy_unit hξγ l
+  exact ⟨characterProjector l γ y, hη, fun x ↦ hψ x
+    ((List.mem_ofFn' e.symm x).2 ⟨e x, e.symm_apply_apply x⟩)⟩
 
 /-- Finitely many generators. Let `u x` (`x : Y`) be finitely many matrix representations of `G`
 over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vectors `z g` over `O` with

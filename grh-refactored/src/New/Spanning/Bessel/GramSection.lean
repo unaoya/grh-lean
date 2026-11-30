@@ -681,11 +681,12 @@ lemma exists_eq_mul_gramSection_mul {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.open
     simpa [fromCols_ext_iff, ← mul_inclMatrix] using hg
   have h_fix : ((gramSection Z)⁻¹ * g * γ).val.val * 𝔰.frameCols = 𝔰.frameCols := by
     simp [hg_move, Matrix.mul_assoc]
-  obtain ⟨q, k, hk⟩ : ∃ (q : 𝔰.UnipotentParams) (k : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)),
-      g * unipotentOf q = embedH k := exists_embedH_eq_of_fix_frameCols hg_fix
-  obtain ⟨r, l, hl⟩ : ∃ (r : 𝔰.UnipotentParams) (l : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)),
-      (gramSection Z)⁻¹ * g * γ * unipotentOf r = embedH l :=
-    exists_embedH_eq_of_fix_frameCols h_fix
+  let q := dualColsCorrection g 𝔰.dualCols
+  let k := frameFixerFactor hg_fix
+  have hk : g * unipotentOf q = embedH k := frameFixerFactor_spec hg_fix
+  let r := dualColsCorrection ((gramSection Z)⁻¹ * g * γ) 𝔰.dualCols
+  let l := frameFixerFactor h_fix
+  have hl : (gramSection Z)⁻¹ * g * γ * unipotentOf r = embedH l := frameFixerFactor_spec h_fix
   refine ⟨q, k⁻¹, r, l⁻¹, ?_⟩
   simp only [map_inv, ← hk, ← hl]
   group

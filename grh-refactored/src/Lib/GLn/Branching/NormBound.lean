@@ -229,19 +229,24 @@ lemma leadingWedge_extremalFilling {p : Φ → ℕ}
       by_cases hj : (j : ℕ) < κ' τ (p τ + k) <;>
         simp [Fin.append_right, extremalFilling, hj, add_assoc]
 
+/-- The sign of moving the pivot row to the front of an extremal column.
+Rewritten from `New.GL.exists_minor_extremalRows_eq_smul`. -/
+noncomputable def extremalMinorSign (h p j k : ℕ) : ℤˣ :=
+  if h = 0 then 1 else if j < k then Equiv.Perm.sign (frontPermutation h p).symm else 1
+
 omit [Fintype Φ] [∀ τ, DecidableEq (n τ)] in
-/-- Let a column of height `h` hold the positions `f s = s` if `s < p τ` or `j < k`, and
-`f s = s + 1` otherwise, where `j < k` does not occur for `0 < h ≤ p τ`. After the row at position
-`p τ` is moved to the front, its minor is that on `extremalRows k h j` up to sign. -/
-lemma exists_minor_extremalRows_eq_smul {τ : Φ} {p : Φ → ℕ} {h : Fin (rankAt n τ)}
+/-- The sign of the pivot renaming relates the two extremal minors.
+Rewritten from `New.GL.exists_minor_extremalRows_eq_smul`. -/
+lemma extremalMinorSign_spec {τ : Φ} {p : Φ → ℕ} {h : Fin (rankAt n τ)}
     (hp : p τ < rankAt n τ) {j k : ℕ} {f : Fin h → Fin (rankAt n τ)}
     (hf : ∀ s : Fin h, (f s : ℕ) = if (s : ℕ) < p τ ∨ j < k then (s : ℕ) else (s : ℕ) + 1)
     (h_low : 0 < (h : ℕ) → (h : ℕ) ≤ p τ → k ≤ j) :
-    ∃ ε : ℤˣ, minor ℤ (Sigma.mk τ ∘ extremalRows k h j) =
-      (ε : ℤ) • minor ℤ (Sigma.mk τ ∘ frontRenaming n p τ ∘ (rowEquivFin n τ).symm ∘ f) := by
+    minor ℤ (Sigma.mk τ ∘ extremalRows k h j) =
+      (extremalMinorSign h (p τ) j k : ℤ) •
+        minor ℤ (Sigma.mk τ ∘ frontRenaming n p τ ∘ (rowEquivFin n τ).symm ∘ f) := by
   obtain h_zero | h_pos : (h : ℕ) = 0 ∨ 0 < (h : ℕ) := Nat.eq_zero_or_pos h
   · have h_empty : IsEmpty (Fin h) := ⟨fun s ↦ s.pos.ne' h_zero⟩
-    exact ⟨1, by simp [minor]⟩
+    simp [extremalMinorSign, h_zero, minor]
   by_cases hj : j < k
   · -- As `p τ < h`, the renaming permutes the first `h` rows among themselves.
     have hp_lt : p τ < h := lt_of_not_ge fun h_le ↦ (h_low h_pos h_le).not_gt hj
@@ -251,7 +256,7 @@ lemma exists_minor_extremalRows_eq_smul {τ : Φ} {p : Φ → ℕ} {h : Fin (ran
       obtain ⟨t, rfl⟩ := (frontPermutation h (p τ)).surjective s
       simp [extremalRows, frontRenaming, ρ, Fin.ext_iff, hj, hf, frontPermutation_val hp_lt,
         frontPermutation_val hp]
-    refine ⟨Equiv.Perm.sign ρ, ?_⟩
+    simp only [extremalMinorSign, ite_eq_right h_pos.ne', ite_eq_left hj]
     rw [h_rows, minor, minor, zsmul_eq_mul]
     exact det_permute ρ (of fun s t : Fin h ↦ MvPolynomial.X (R := ℤ)
       ((⟨τ, frontRenaming n p τ ((rowEquivFin n τ).symm (f s))⟩ : Σ σ : Φ, n σ), (t : ℕ)))
@@ -263,58 +268,89 @@ lemma exists_minor_extremalRows_eq_smul {τ : Φ} {p : Φ → ℕ} {h : Fin (ran
       have h_front : (frontPermutation (rankAt n τ) (p τ) (f s) : ℕ) = s + 1 := by
         grind [frontPermutation_val]
       simpa [extremalRows, frontRenaming, Fin.ext_iff, hj] using h_rotate.trans h_front.symm
-    exact ⟨1, by simp [h_rows]⟩
+    simp [extremalMinorSign, h_pos.ne', hj, h_rows]
 
-/-- Let `p τ` be below the number of rows `rankAt n τ` whenever there are rows, and let `h_rank`
-say that the first `p τ` rows and the remaining `rankAt n τ - p τ` make up all the rows. Let `κ'`
-have no column of height `h` with `0 < h ≤ p τ`, and let `κ₀ τ h = κ' τ h + γ τ h` for
-`0 < h < rankAt n τ`. Put the first `p τ` rows on top of `extremalFilling p κ₀ κ'` and move the row
-at position `p τ` to the front. Up to sign, the product of minors becomes the product of the kernel
-of `γ` at the row order shifted by one and the kernel of `κ'` at the row order `rowEquivFin`. -/
-lemma exists_smul_rowSubst_extremalFilling {p : Φ → ℕ}
+/-- The sign of the row renaming is the product of the signs on the individual columns.
+Rewritten from `New.GL.exists_smul_rowSubst_extremalFilling`. -/
+noncomputable def extremalFillingSign (p : Φ → ℕ) : ℤˣ :=
+  ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ₀ τ h), extremalMinorSign h (p τ) j (κ' τ h)
+
+/-- Renaming the rows of an extremal filling gives the product of the two Weyl kernels up to
+the product of the column signs.
+Rewritten from `New.GL.exists_smul_rowSubst_extremalFilling`. -/
+lemma extremalFillingSign_spec {p : Φ → ℕ}
     (h_rank : ∀ τ : Φ, p τ + rankAt (fun σ : Φ ↦ Fin (rankAt n σ - p σ)) τ = rankAt n τ)
     (hp : ∀ τ : Φ, 0 < rankAt n τ → p τ < rankAt n τ)
     (h_low : ∀ (τ : Φ) (h : ℕ), 0 < h → h ≤ p τ → κ' τ h = 0)
     (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = (κ' + γ) τ h) :
-    ∃ ε : ℤˣ, (ε : ℤ) • rowSubst (fun τ : Φ ↦ (frontRenaming n p τ).permMatrix ℤ)
-        (fillingPoly ℤ (leadingWedge h_rank (extremalFilling p κ₀ κ'))) =
+    (extremalFillingSign (n := n) (κ₀ := κ₀) (κ' := κ') p : ℤ) •
+        rowSubst (fun τ : Φ ↦ (frontRenaming n p τ).permMatrix ℤ)
+          (fillingPoly ℤ (leadingWedge h_rank (extremalFilling p κ₀ κ'))) =
       weylKernel n γ (permArray fun (τ : Φ) (a : n τ) ↦
           ((finRotate (rankAt n τ)).symm (rowEquivFin n τ a) : ℕ)) *
         weylKernel n κ' (permArray fun (τ : Φ) (a : n τ) ↦ (rowEquivFin n τ a : ℕ)) := by
   set T : ColumnFilling n κ₀ := leadingWedge h_rank (extremalFilling p κ₀ κ')
-  have h_column : ∀ (τ : Φ) (h : Fin (rankAt n τ)) (j : Fin (κ₀ τ h)), ∃ ε : ℤˣ,
+  have h_column (τ : Φ) (h : Fin (rankAt n τ)) (j : Fin (κ₀ τ h)) :
       minor ℤ (Sigma.mk τ ∘ extremalRows (κ' τ h) h j) =
-        (ε : ℤ) • minor ℤ (Sigma.mk τ ∘ frontRenaming n p τ ∘ fillingRows T τ h j) :=
-    fun τ h j ↦ exists_minor_extremalRows_eq_smul (hp τ h.pos)
-      (leadingWedge_extremalFilling h_rank τ h j) fun h_pos h_le ↦ by simp [h_low τ h h_pos h_le]
-  choose ε hε using h_column
+        (extremalMinorSign h (p τ) j (κ' τ h) : ℤ) •
+          minor ℤ (Sigma.mk τ ∘ frontRenaming n p τ ∘ fillingRows T τ h j) :=
+    extremalMinorSign_spec (hp τ h.pos) (leadingWedge_extremalFilling h_rank τ h j)
+      fun h_pos h_le ↦ by simp [h_low τ h h_pos h_le]
   have h_subst : rowSubst (fun τ : Φ ↦ (frontRenaming n p τ).permMatrix ℤ) (fillingPoly ℤ T) =
       ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ₀ τ h),
         minor ℤ (Sigma.mk τ ∘ frontRenaming n p τ ∘ fillingRows T τ h j) := by
     simp only [fillingPoly, tableauPoly, map_prod, rowSubst_permMatrix_minor]
-  refine ⟨∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ₀ τ h), ε τ h j, ?_⟩
-  rw [weylKernel_mul_weylKernel_eq_prod_minor hκ₀, h_subst]
-  simp only [hε, zsmul_eq_mul, Units.coe_prod, Int.cast_prod, Finset.prod_mul_distrib]
+  rw [extremalFillingSign, weylKernel_mul_weylKernel_eq_prod_minor hκ₀, h_subst]
+  simp only [h_column, zsmul_eq_mul, Units.coe_prod, Int.cast_prod, Finset.prod_mul_distrib]
+
+/-- The number of leading rows removed at each place before computing the hook factor. -/
+def branchingKernelLeadingRows (n : Φ → Type) [∀ τ, Fintype (n τ)] (q : ℕ) : Φ → ℕ :=
+  fun τ ↦ min (q - 1) (rankAt n τ - 1)
+
+omit [Fintype Φ] in
+lemma branchingKernelLeadingRows_rank (n : Φ → Type) [∀ τ, Fintype (n τ)] (q : ℕ) (τ : Φ) :
+    branchingKernelLeadingRows n q τ +
+      rankAt (fun σ : Φ ↦ Fin (rankAt n σ - branchingKernelLeadingRows n q σ)) τ =
+        rankAt n τ := by
+  simp only [rankAt, branchingKernelLeadingRows, ← Nat.card_eq_fintype_card, Nat.card_fin]
+  exact Nat.add_sub_of_le ((min_le_right _ _).trans (Nat.sub_le _ _))
+
+/-- The hook number of the diagram remaining after the leading rows are removed.
+Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+def branchingKernelScale (n : Φ → Type) [∀ τ, Fintype (n τ)]
+    (κ₀ : Φ → ℕ → ℕ) (q : ℕ) : ℤ :=
+  let p := branchingKernelLeadingRows n q
+  hookNumber (flatColumns p κ₀) (rankAt fun τ : Φ ↦ Fin (rankAt n τ - p τ))
+
+/-- The hook-scaled Weyl vector of the branching kernel, with the rows in their original order.
+Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+noncomputable def branchingKernelVector [DecidableEq Φ] (n : Φ → Type) [∀ τ, Fintype (n τ)]
+    [∀ τ, DecidableEq (n τ)] (κ₀ κ' : Φ → ℕ → ℕ) (q : ℕ) : WeylIndexFamily n κ₀ → ℤ :=
+  let p := branchingKernelLeadingRows n q
+  let η := hookScaledLeadingWedgeCoords (branchingKernelLeadingRows_rank n q) (extremalFilling p κ₀ κ')
+  let ε := extremalFillingSign (n := n) (κ₀ := κ₀) (κ' := κ') p
+  let P (τ : Φ) : Matrix (n τ) (n τ) ℤ := (frontRenaming n p τ).permMatrix ℤ
+  (ε : ℤ) • schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η
 
 /-- Let `κ'` have no column of height below `q`, and let `κ₀ τ h = κ' τ h + γ τ h` for
 `0 < h < rankAt n τ`. Here `weylKernel n κ y` is the polynomial `f(yᵀx)` in `x`, with `f` the
 product of leading minors for `κ`, and `toPoly n κ₀ η` is `Σ_i (Gη)_i b_i` for a Weyl vector `η`
-(Gram matrix `G`, basis minor products `b_i`). Then some integer `c` with `0 < c` (a hook number)
-satisfies two claims. (a) `c ≤ (L ^ L) ^ 3` for every bound `L` of the number of boxes of `κ₀` in
+(Gram matrix `G`, basis minor products `b_i`). The hook number `branchingKernelScale` is positive and satisfies two claims. (a) `c ≤ (L ^ L) ^ 3` for every bound `L` of the number of boxes of `κ₀` in
 the columns of height `h` with `q ≤ h < rankAt n τ`. (b) `c` times `weylKernel n γ` at the
 permutation array of `rowEquivFin` shifted cyclically by one, times `weylKernel n κ'` at that of
-`rowEquivFin`, equals `toPoly n κ₀ η` for some `η : WeylIndexFamily n κ₀ → ℤ`. -/
-lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
+`rowEquivFin`, equals `toPoly n κ₀ η` for `η = branchingKernelVector n κ₀ κ' q`.
+Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+lemma branchingKernelVector_spec [DecidableEq Φ] {q : ℕ}
     (hq : ∀ τ : Φ, ∀ i < q, κ' τ i = 0)
     (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = (κ' + γ) τ h) :
-    ∃ c : ℤ, 0 < c ∧
+    let c := branchingKernelScale n κ₀ q
+    let η := branchingKernelVector n κ₀ κ' q
+    0 < c ∧
       (∀ L : ℕ, ∑ τ : Φ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L → c ≤ (L ^ L) ^ 3) ∧
-      ∃ η : WeylIndexFamily n κ₀ → ℤ,
-        c • (weylKernel n γ (permArray fun (τ : Φ) (a : n τ) ↦
-              ((finRotate (rankAt n τ)).symm (rowEquivFin n τ a) : ℕ)) *
-            weylKernel n κ' (permArray fun (τ : Φ) (a : n τ) ↦ (rowEquivFin n τ a : ℕ)) :
-              MatrixPoly (Σ τ : Φ, n τ) ℤ) =
-          toPoly n κ₀ η := by
+      c • (weylKernel n γ (permArray fun (τ : Φ) (a : n τ) ↦
+            ((finRotate (rankAt n τ)).symm (rowEquivFin n τ a) : ℕ)) *
+          weylKernel n κ' (permArray fun (τ : Φ) (a : n τ) ↦ (rowEquivFin n τ a : ℕ)) :
+            MatrixPoly (Σ τ : Φ, n τ) ℤ) = toPoly n κ₀ η := by
   -- Let `p` be `q - 1`, capped at the last position. Every column of height above `p` contains the
   -- rows at the positions `1, …, p`, and a column of height `h ≤ p` holds those at `1, …, h`. Up to
   -- a renaming of the rows and a sign, the product is thus that of a filling with `p` leading rows,
@@ -326,16 +362,17 @@ lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
   have hp (τ : Φ) (h_pos : 0 < rankAt n τ) : p τ < rankAt n τ := by grind
   have h_low (τ : Φ) (h : ℕ) (h_pos : 0 < h) (h_le : h ≤ p τ) : κ' τ h = 0 := hq τ h (by grind)
   let c : ℤ := hookNumber (flatColumns p κ₀) (rankAt fun τ : Φ ↦ Fin (rankAt n τ - p τ))
-  obtain ⟨η, hη⟩ : ∃ η : WeylIndexFamily n κ₀ → ℤ,
-      toPoly n κ₀ η = c • fillingPoly ℤ (leadingWedge h_rank (extremalFilling p κ₀ κ')) :=
-    exists_toPoly_eq_hookNumber_smul_leadingWedge h_rank _
-  obtain ⟨ε, hε⟩ := exists_smul_rowSubst_extremalFilling h_rank hp h_low hκ₀
+  let η := hookScaledLeadingWedgeCoords h_rank (extremalFilling p κ₀ κ')
+  have hη : toPoly n κ₀ η = c • fillingPoly ℤ (leadingWedge h_rank (extremalFilling p κ₀ κ')) :=
+    hookScaledLeadingWedgeCoords_spec h_rank _
+  let ε := extremalFillingSign (n := n) (κ₀ := κ₀) (κ' := κ') p
+  have hε := extremalFillingSign_spec h_rank hp h_low hκ₀
   -- The Schur matrix of the transposed permutation matrices acts as the renaming of the rows.
   let P (τ : Φ) : Matrix (n τ) (n τ) ℤ := (frontRenaming n p τ).permMatrix ℤ
   have h_rename :
       toPoly n κ₀ (schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η) = rowSubst P (toPoly n κ₀ η) := by
     simp [toPoly_schur FitsRanks.refl, detPow]
-  refine ⟨c, hookNumber_pos, fun L hL ↦ ?_, (ε : ℤ) • schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η, ?_⟩
+  refine ⟨hookNumber_pos, fun L hL ↦ ?_, ?_⟩
   · -- A column of height `h ≥ p τ` leaves `h - p τ` boxes below the first `p τ` rows, which is
     -- `0` if `h < q`.
     have h_boxes (τ : Φ) :
@@ -352,7 +389,8 @@ lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
           gcongr
           exact Nat.sub_le _ _
     exact hookNumber_le ((sum_le_sum fun τ _ ↦ h_boxes τ).trans hL)
-  · rw [map_smul, h_rename, hη, map_smul, smul_comm (ε : ℤ) c, hε]
+  · change c • _ = toPoly n κ₀ ((ε : ℤ) • schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η)
+    rw [map_smul, h_rename, hη, map_smul, smul_comm (ε : ℤ) c, hε]
 
 end New.GL
 

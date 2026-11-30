@@ -322,8 +322,8 @@ lemma classOfInvariant_bijective : Bijective (classOfInvariant Γ k A) := by
   -- is split by an open normal subgroup `W`, and the class of `1 / [Γ : W]` generates the classes
   -- split by `W`.
   refine ⟨isClassOfInvariant_classOfInvariant.left, Quot.ind fun ⟨x, x_cont, x_cocycle⟩ ↦ ?_⟩
-  obtain ⟨W, hW⟩ : ∃ W : OpenNormalSubgroup Γ, ∀ h ∈ W, ∀ g : Γ, x (g, h) = x (g, 1) :=
-    exists_openNormalSubgroup_apply_eq (x_cont.comp continuous_swap)
+  let W := openNormalTranslationStabilizer (x_cont.comp continuous_swap)
+  have hW := openNormalTranslationStabilizer_spec (x_cont.comp continuous_swap)
   have hW_index : NeZero W.index := ⟨index_ne_zero_of_finite⟩
   let r : QZ := ofZMod W.index 1
   have r_split : (unitsModule Γ).resH2 W.toOpenSubgroup (classOfInvariant Γ k A r) = 0 :=

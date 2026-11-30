@@ -652,39 +652,31 @@ private lemma reindexGL_atPlace_mem_proIwahori_of_mem_levelOf {k : Gf E n}
   grind
 
 omit [Fintype J] in
-/-- Let `w j = Q.place j` be the Taylor–Wiles places, all off the base level (`D.IsOffLevel ![]`).
-Let `a` be an operator at `w j`, i.e. an element of `D.localOperators Q j`: an endomorphism of the
-forms `formsOfLevel Q.place` that keeps the integral forms and agrees with an
-`EllAdicIntegers`-combination of translations supported at `w j` and its conjugate. If the values of
-`a` are fixed by the pro-p Iwahori group I₁ = `proIwahori` in the representation
-ρ = `New.Patching.localFormRep` of GL_N(E_{w j}), N = |n|, then for g in GL_N(E_{w j}) (stated over
-`(Q.frobData j).place`, which is `Q.place j` by definition) and G in `EllAdicIntegers[X]` there is
-an operator `b` at `w j` with b(y) = G([I₁gI₁])(a(y)) for all y, where
-[I₁gI₁] = `heckeCoset ρ.ρ proIwahori g` is the Hecke operator of the double coset I₁gI₁. -/
-lemma exists_localOperators_aeval_hecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
-    {a : D.integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
-    (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (G : EllAdicIntegers[X]) :
+/-- A Hecke polynomial is supported at the indicated place and preserves the Iwahori invariants.
+Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+lemma heckeAeval_mem_local_and_preserving
+    (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X]) :
     let ρ := localFormRep V κ (Q.apart.star_ne j j)
-    (∀ y : ↥(formsOfLevel Q.place), (a.val y).val ∈ levelSpace ρ.ρ proIwahori) →
-    ∃ b ∈ D.localOperators Q j,
-      ∀ y : ↥(formsOfLevel Q.place),
-        (b.val y).val = aeval (heckeCoset ρ.ρ proIwahori g) G (a.val y).val := by
-  -- The operator `T = G([I₁gI₁])` lies in the algebra of operators at `w j`. It keeps the type
-  -- `D.forms`, and on forms fixed by I₁ at `w j` it commutes with the principal level; so `T ∘ a`
-  -- keeps the forms of principal level, and it is an operator at `w j`.
-  intro ρ ha_fix
-  obtain ⟨h_w_notMem, h_star_w_notMem, h_ell_notMem, -⟩ := hQ j
-  -- a polynomial in the Hecke operator comes from the group at `w j` and keeps the forms fixed
-  -- by `proIwahori`, since the Hecke operator does
-  obtain ⟨T_local, T_fix⟩ :
-      aeval (heckeCoset ρ.ρ proIwahori g) G ∈
-        localGroupAlgebra (Q.place j) ⊓
-          endPreserving (.restrictScalars EllAdicIntegers (levelSpace ρ.ρ proIwahori)) := by
-    refine adjoin_singleton_le ?_ (G.aeval_mem_adjoin_singleton EllAdicIntegers _)
-    exact ⟨heckeFun_mem_localGroupAlgebra (Q.apart.star_ne j j) _, fun _ ↦
-      (isHeckeFunction_doubleCoset isOpen_proIwahori g).heckeFun_mem⟩
-  -- The operator is abstracted with `generalize`: otherwise the kernel unfolds the Hecke operator.
-  generalize aeval (heckeCoset ρ.ρ proIwahori g) G = T at *
+    aeval (heckeCoset ρ.ρ proIwahori g) P ∈
+      localGroupAlgebra (Q.place j) ⊓
+        endPreserving (.restrictScalars EllAdicIntegers (levelSpace ρ.ρ proIwahori)) := by
+  intro ρ
+  refine adjoin_singleton_le ?_ (P.aeval_mem_adjoin_singleton EllAdicIntegers _)
+  exact ⟨heckeFun_mem_localGroupAlgebra (Q.apart.star_ne j j) _, fun _ ↦
+    (isHeckeFunction_doubleCoset isOpen_proIwahori g).heckeFun_mem⟩
+
+omit [Fintype J] in
+/-- Composing two operators with the given local support and invariance preserves the level space.
+Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+lemma localOperatorComp_mem_formsOfLevel
+    (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) (a : D.integralEnd Q.place)
+    (T : Module.End ℂ (V.forms κ)) (T_local : T ∈ localGroupAlgebra (Q.place j)) :
+    let ρ := localFormRep V κ (Q.apart.star_ne j j)
+    (∀ z ∈ levelSpace ρ.ρ proIwahori, T z ∈ levelSpace ρ.ρ proIwahori) →
+    (∀ y : D.formsOfLevel Q.place, (a.val y).val ∈ levelSpace ρ.ρ proIwahori) →
+    ∀ y : D.formsOfLevel Q.place, T (a.val y).val ∈ D.formsOfLevel Q.place := by
+  intro ρ T_fix ha_fix
+  obtain ⟨h_w_notMem, h_star_w_notMem, -, -⟩ := hQ j
   -- `T` commutes with the components at `D.places`, which are trivial at `w j`: it keeps the type
   -- `D.forms`
   have mem_type (y : D.formsOfLevel Q.place) : T (a.val y).val ∈ D.forms := by
@@ -712,13 +704,51 @@ lemma exists_localOperators_aeval_hecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pla
         rw [x_fix _ (T_fix _ (ha_fix y))]
       _ = T (D.repOff k (V.formTranslation κ x (a.val y).val)) := LinearMap.congr_fun h_comm.eq _
       _ = _ := by rw [x_fix _ (ha_fix y), mem_levelSpace.1 hy_level k, map_smul]
-  -- the operator is `T ∘ a`; it keeps integral forms, as `w j` is not above `ℓ`
+  exact fun y ↦ ⟨mem_type y, mem_level y⟩
+
+/-- The polynomial in the Hecke double-coset operator, composed with an endomorphism whose values
+are fixed by the pro-p Iwahori. The composition preserves the level and its integral forms.
+Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (a : D.integralEnd Q.place)
+    (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
+    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+      (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori) :
+    D.integralEnd Q.place :=
+  let ρ := localFormRep V κ (Q.apart.star_ne j j)
+  let T := aeval (heckeCoset ρ.ρ proIwahori g) P
+  have hT := heckeAeval_mem_local_and_preserving g P
+  ⟨(T ∘ₗ (D.formsOfLevel Q.place).subtype ∘ₗ a.val).codRestrict _
+      (localOperatorComp_mem_formsOfLevel hQ a T hT.1 (fun z hz ↦ hT.2 z hz) ha_fix),
+    fun y hy ↦ localGroupAlgebra_le_endPreserving (hQ j).2.2.1 hT.1 _ (a.prop y hy)⟩
+
+omit [Fintype J] in
+/-- The composition acts by polynomial evaluation on the value of the original operator.
+Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (a : D.integralEnd Q.place)
+    (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
+    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+      (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori)
+    (y : D.formsOfLevel Q.place) :
+    ((localAevalHecke hQ a g P ha_fix).val y).val =
+      aeval (heckeCoset (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori g) P (a.val y).val :=
+  rfl
+
+omit [Fintype J] in
+/-- If the original endomorphism is local at the indicated place, the composition is also local.
+Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    {a : D.integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
+    (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
+    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+      (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori) :
+    localAevalHecke hQ a g P ha_fix ∈ D.localOperators Q j := by
+  let ρ := localFormRep V κ (Q.apart.star_ne j j)
+  let T := aeval (heckeCoset ρ.ρ proIwahori g) P
   obtain ⟨a', ha'⟩ := ha
-  let b : D.integralEnd Q.place :=
-    ⟨(T ∘ₗ (D.formsOfLevel Q.place).subtype ∘ₗ a.val).codRestrict _ fun y ↦
-      ⟨mem_type y, mem_level y⟩,
-      fun y hy ↦ localGroupAlgebra_le_endPreserving h_ell_notMem T_local _ (a.prop y hy)⟩
-  refine ⟨b, ⟨⟨T, T_local⟩ * a', fun y ↦ ?_⟩, fun y ↦ rfl⟩
+  refine ⟨⟨T, (heckeAeval_mem_local_and_preserving g P).1⟩ * a', fun y ↦ ?_⟩
+  rw [localAevalHecke_apply]
   exact congrArg T (ha' y)
 
 /-- Let `Γ`, `K` be subgroups of `G`, let `π` map `K` and let `ψ` embed a finite group `Δ` into

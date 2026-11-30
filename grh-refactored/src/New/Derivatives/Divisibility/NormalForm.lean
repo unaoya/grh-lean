@@ -335,21 +335,28 @@ lemma coeff_partnerPowerSum_self (e : ℕ) (x : Φ × c) :
   simp [partnerPowerSum, coeff_X_pow,
     Finsupp.single_left_inj (pow_ne_zero e (Fact.out : p.Prime).ne_zero)]
 
-/-- The only monomials of `partnerPowerSum pr e y` are the `z_x ^ p ^ e` with `y` the partner of
-`x` for `e`. -/
-lemma exists_single_of_coeff_partnerPowerSum_ne_zero {e : ℕ} {y : Φ × c} {d : Φ × c →₀ ℕ}
+/-- A nonzero coefficient of a partner power sum has singleton support, which gives its variable.
+Rewritten from `New.exists_single_of_coeff_partnerPowerSum_ne_zero`. -/
+lemma support_of_coeff_partnerPowerSum_ne_zero {e : ℕ} {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : coeff d (partnerPowerSum (p := p) pr e y) ≠ 0) :
-    ∃ x : Φ × c, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
+    d.support.Nonempty ∧
+      ∀ x ∈ d.support, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
   classical
   rw [partnerPowerSum, map_sum] at h_ne
   obtain ⟨x, hx, h_coeff⟩ := Finset.exists_ne_zero_of_sum_ne_zero h_ne
-  exact ⟨x, (Finset.mem_filter.1 hx).2, by simpa [coeff_X_pow] using h_coeff⟩
+  have h_pair := (Finset.mem_filter.1 hx).2
+  have hd : d = .single x (p ^ e) := by simpa [coeff_X_pow] using h_coeff
+  rw [hd, Finsupp.support_single _ (pow_ne_zero e (Fact.out : p.Prime).ne_zero)]
+  exact ⟨⟨x, Finset.mem_singleton_self _⟩, fun x' hx' ↦ by
+    obtain rfl := Finset.mem_singleton.1 hx'
+    exact ⟨h_pair, rfl⟩⟩
 
 /-- The series `partnerPowerSum pr e y` has order at least `p ^ e`. -/
 lemma le_order_partnerPowerSum (e : ℕ) (y : Φ × c) :
     ((p ^ e : ℕ) : ℕ∞) ≤ (partnerPowerSum (p := p) pr e y).order := by
   refine le_order fun d hd ↦ by_contra fun h_ne ↦ ?_
-  obtain ⟨x, -, rfl⟩ := exists_single_of_coeff_partnerPowerSum_ne_zero h_ne
+  obtain ⟨⟨x, hx⟩, h_support⟩ := support_of_coeff_partnerPowerSum_ne_zero h_ne
+  rw [(h_support x hx).2] at hd
   simp at hd
 
 /-- The sum `∑_{e ∈ S} λ_{e 0} * partnerPowerSum pr e y`, where `λ_{e 0} = l e 0` and
@@ -412,7 +419,8 @@ lemma residue_coeff_pderiv_couplingSum (hS : 0 ∉ S) {e : ℕ} (he : e ∈ S) (
   have h_zero (e' : S) (h_ne : e' ≠ ⟨e, he⟩) :
       coeff (.single x (p ^ e)) (partnerPowerSum (p := p) pr e' (pr e x.1, x.2)) = 0 := by
     by_contra h_ne_zero
-    obtain ⟨x', -, h_eq⟩ := exists_single_of_coeff_partnerPowerSum_ne_zero h_ne_zero
+    obtain ⟨⟨x', hx'⟩, h_support⟩ := support_of_coeff_partnerPowerSum_ne_zero h_ne_zero
+    have h_eq := (h_support x' hx').2
     have h_pow : p ^ (e' : ℕ) = p ^ e := by
       rw [← Finsupp.degree_single x (p ^ e), h_eq, Finsupp.degree_single]
     exact h_ne (Subtype.ext (Nat.pow_right_injective (Fact.out : p.Prime).two_le h_pow))
@@ -421,13 +429,24 @@ lemma residue_coeff_pderiv_couplingSum (hS : 0 ∉ S) {e : ℕ} (he : e ∈ S) (
 
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. If `0 ∉ S`, then
 modulo the maximal ideal of `𝒪 = valRingCp p` the series `∂Ξ / ∂z_y` has only monomials
-`z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`. -/
-lemma exists_eq_single_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
+`z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`.
+Rewritten from `New.exists_eq_single_of_residue_coeff_pderiv_ne_zero`. -/
+lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
-    ∃ e ∈ S, ∃ x : Φ × c, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
-  by_contra h_none
-  have h_zero (e : S) : coeff d (partnerPowerSum (p := p) pr e y) = 0 :=
-    by_contra fun he ↦ h_none ⟨e, e.property, exists_single_of_coeff_partnerPowerSum_ne_zero he⟩
-  simp [residue_coeff_pderiv_couplingSum_eq hS, h_zero] at h_ne
+    let e := Nat.log p d.degree
+    e ∈ S ∧ d.support.Nonempty ∧
+      ∀ x ∈ d.support, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
+  classical
+  have h_some : ∃ e : S, coeff d (partnerPowerSum (p := p) pr e y) ≠ 0 := by
+    by_contra! h_zero
+    simp [residue_coeff_pderiv_couplingSum_eq hS, h_zero] at h_ne
+  obtain ⟨e, he⟩ := h_some
+  obtain ⟨h_support, h_monomial⟩ := support_of_coeff_partnerPowerSum_ne_zero he
+  obtain ⟨x, hx⟩ := h_support
+  have h_log : Nat.log p d.degree = e := by
+    rw [(h_monomial x hx).2, Finsupp.degree_single, Nat.log_pow (Fact.out : p.Prime).one_lt]
+  dsimp only
+  rw [h_log]
+  exact ⟨e.property, ⟨x, hx⟩, h_monomial⟩
 
 end New

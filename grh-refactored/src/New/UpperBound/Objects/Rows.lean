@@ -1,9 +1,9 @@
 module
 
 public import Lib.Weil.Seesaw
-public import New.UpperBound.Objects.AuxiliaryPair
+public import New.Foundation.Objects.AuxiliaryPair
 public import New.UpperBound.Objects.Columns
-public import New.UpperBound.Objects.Parameters
+public import New.Foundation.Objects.Parameters
 
 /-!
 # Spaces Y_j and W_j, the forms on them, and the target parameter

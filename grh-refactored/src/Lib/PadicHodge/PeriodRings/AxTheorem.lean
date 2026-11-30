@@ -3,7 +3,8 @@ module
 public import Lib.ClassField.Places.ProfiniteGalois
 public import Lib.General.Algebra.AbsIntegrallyClosed
 public import Lib.General.Algebra.AdicCompletion
-public import Lib.General.NumberTheory.PadicAlgebraicClosure
+public import Lib.General.NumberTheory.PadicGaloisIsometry
+public import Lib.ClassField.Places.PadicRootsOfUnity
 public import Lib.Cohomology.Etale.PadicTestAlgebras
 
 /-!
@@ -210,18 +211,9 @@ variable {p : ℕ} [Fact p.Prime] (g : Gp p)
 
 open UniformSpace.Completion Variety IsLocalization
 
-/-- The valuation of the valuation ring `intQpBar p` of `ℚ̄_p` orders elements as the norm does. -/
-lemma Selmer.valuation_intQpBar_le_iff (x y : PadicAlgCl p) :
-    intQpBar p x ≤ intQpBar p y ↔ ‖x‖ ≤ ‖y‖ :=
-  v.isEquiv_valuation_valuationSubring.symm x y
-
 @[simp]
 lemma Selmer.valuation_intQpBar_lt_one_iff {z : PadicAlgCl p} : intQpBar p z < 1 ↔ ‖z‖ < 1 := by
   simpa using (valuation_intQpBar_le_iff 1 z).not
-
-instance : IsIsometricSMul (Gp p) (PadicAlgCl p) where
-  isometry_smul g :=
-    AddMonoidHomClass.isometry_of_norm g fun x ↦ (spectralNorm_eq_of_equiv g x).symm
 
 instance : UniformContinuousConstSMul (Gp p) (PadicAlgCl p) :=
   ⟨fun g ↦ (isometry_smul _ g).uniformContinuous⟩
@@ -256,13 +248,6 @@ instance : MulSemiringAction (Gp p) OC := (IsInvariantSubring.mk (by simp)).toMu
 @[simp]
 lemma OC.coe_smul : (g • x).val = g • x := rfl
 
-/-- The p-adic cyclotomic character of the absolute Galois group of Q_p, obtained from its
-action on the algebraic closure of Q_p. -/
-abbrev cyclotomicGp : Gp p →* ℤ_[p]ˣ := cyclotomicChar (Γ := Gp p) (PadicAlgCl p) p
-
-/-- `p` is not a unit in `O_C`, as `‖p‖ < 1`. -/
-instance : Fact ¬IsUnit (p : OC) :=
-  ⟨by simp [isUnit_iff_dvd_one, valRingCp.dvd_iff_norm_le, norm_p_lt_one]⟩
 
 /-- In `O_C`, a nonzero element `t` divides some power of any non-unit `s`. -/
 lemma OC.exists_dvd_pow {s t : OC} (hs_nonunit : ¬IsUnit s) (ht_ne_zero : t ≠ 0) :

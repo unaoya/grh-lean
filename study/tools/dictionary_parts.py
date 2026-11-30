@@ -23,7 +23,7 @@ PARTS = collections.OrderedDict([
     ("B 真空の展開（フーリエ反転）", ("(a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く",
         ["New.Parameters.exists_intVacuum_eq_sum_of_isThetaFunction"])),
     ("C 一つの曲線の整数性", ("(b) 整数性：θ の平行移動を δ̄ 倍した点で読むと θ^N × 整な級数",
-        ["New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul"])),
+        ["New.CMLattice.twistedTranslateThetaProdQuotient_spec"])),
     ("D フレームの存在（p と素な長さ）", ("(c) と前提：長さが p と素なタイトなフレーム",
         ["New.Parameters.exists_coprime_isTightFrame_sq"])),
     ("E 分解の整数性", ("(c) 恒等の分解 u_j が p の上で整",

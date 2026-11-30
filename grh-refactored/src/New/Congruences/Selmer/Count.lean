@@ -187,7 +187,8 @@ lemma mem_selmerModule_erase (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : a
     fun g ⟨u, hu, h_inertia⟩ ↦ T.unramified g ⟨u, by simp_all, h_inertia⟩
   obtain ⟨-, -, h_tame : h_aux.isPlaceOver.tameGenerator = (x P₀).1.tameGenerator⟩ :=
     h_aux.tame_gen
-  obtain ⟨side, B, -, h_side⟩ := exists_conj_side_detects (nsmul_quot_eq_zero ha)
+  let side := conjDetectionSide P₀ v
+  obtain ⟨-, h_side⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
     h_aux.isPlaceOver h_aux.notMem h_unr hv₀
   rw [h_tame] at h_side
   exact (h_side z hz (T.apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer hp hz side)).1
@@ -299,7 +300,9 @@ lemma exists_length_localCocycles_tied_le (hp : IsTiedPrimes ℓ S₀ V W N P₀
   have h_aux : IsAuxPrimeDataAt (placesDividing E ℓ) w (x w).1 := hp.isAuxPrimeDataAt w hw
   obtain ⟨-, -, h_tame : h_aux.isPlaceOver.tameGenerator = (x w).1.tameGenerator⟩ :=
     h_aux.tame_gen
-  obtain ⟨side, B, hB, h_side⟩ := exists_conj_side_detects (nsmul_quot_eq_zero ha)
+  let side := conjDetectionSide w v
+  let B := conjDetectionPlace (x w).1.place w v
+  obtain ⟨hB, h_side⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
     h_aux.isPlaceOver h_aux.notMem h_unr hvw
   rw [h_tame] at h_side
   let Z : Submodule O (Gal(Ω/E) → n → QuotSpan a) :=

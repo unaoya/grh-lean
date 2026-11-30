@@ -415,8 +415,24 @@ decreasing order of `a` is taken by some index. Here `decreasingPosition a i` co
 with a i < a k, so positions start at 0. -/
 lemma exists_decreasingPosition_eq_of_injective {a : n → ℤ} (ha : a.Injective) {q : ℕ}
     (hq : q < Fintype.card n) : ∃ i : n, decreasingPosition a i = q := by
-  obtain ⟨f, hf⟩ := exists_equiv_decreasingPosition ha
-  exact ⟨f.symm ⟨q, hq⟩, by simp [(hf _).1]⟩
+  let f := decreasingPositionEquiv ha
+  refine ⟨f.symm ⟨q, hq⟩, ?_⟩
+  simpa [f] using (decreasingPositionEquiv_spec ha (f.symm ⟨q, hq⟩)).1
+
+/-- Scan the supplied enumeration for the unique index at the requested decreasing position.
+Rewritten from `New.exists_decreasingPosition_eq_of_injective`. -/
+def decreasingPositionIndex {a : n → ℤ} (ha : a.Injective)
+    (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) : n :=
+  order (Fin.find (fun j ↦ decreasingPosition a (order j) = q.val) (by
+    obtain ⟨i, hi⟩ := exists_decreasingPosition_eq_of_injective ha q.isLt
+    exact ⟨order.symm i, by simpa using hi⟩))
+
+/-- The selected index has the requested decreasing position. -/
+lemma decreasingPositionIndex_spec {a : n → ℤ} (ha : a.Injective)
+    (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) :
+    decreasingPosition a (decreasingPositionIndex ha order q) = q.val := by
+  unfold decreasingPositionIndex
+  exact Fin.find_spec (p := fun j ↦ decreasingPosition a (order j) = q.val) _
 
 /-- If `x < a i`, then the number of entries of `a` that exceed `x` is larger than the position of
 `i` in the decreasing order of `a`. -/
@@ -452,17 +468,32 @@ lemma IsHCParam.eq_hcParameter (h : IsHCParam κ e l) (w : Φ) (i : n) :
     exact card_bijective v hv_bij (by simp [hv, hcParameter_strictAnti.lt_iff_gt])
   rw [h_position, hv]
 
+/-- With an enumeration of the indices, evaluate the parameter entry at a specified position.
+Rewritten from `New.IsHCParam.exists_decreasingPosition_eq`. -/
+lemma IsHCParam.decreasingPositionIndex_spec (h : IsHCParam κ e l) (w : Φ)
+    (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) :
+    let i := decreasingPositionIndex (h.injective w) order q
+    decreasingPosition (l w) i = q.val ∧
+      l w i = hcParameter κ e (Fintype.card n) w q.val ∧
+      ∀ x : ℤ, x < l w i → q.val < #{k : n | x < l w k} := by
+  let i := decreasingPositionIndex (h.injective w) order q
+  have hi : decreasingPosition (l w) i = q.val := New.decreasingPositionIndex_spec _ _ _
+  exact ⟨hi, (h.eq_hcParameter w i).trans (congrArg _ hi), fun x hx ↦
+    hi ▸ decreasingPosition_lt_card_of_lt hx⟩
+
 /-- For a parameter `l` of `(κ, e)`, every position q < |n| is taken: some index i is at position q
 in the decreasing order of `l w`, its entry is entry q of the parameter, and for each x below that
-entry more than q entries of `l w` exceed x. -/
+entry more than q entries of `l w` exceed x.
+HANDOFF: use `decreasingPositionIndex` and `IsHCParam.decreasingPositionIndex_spec`. -/
 lemma IsHCParam.exists_decreasingPosition_eq (h : IsHCParam κ e l) (w : Φ) {q : ℕ}
     (hq : q < Fintype.card n) :
     ∃ i : n,
       decreasingPosition (l w) i = q ∧
       l w i = hcParameter κ e (Fintype.card n) w q ∧
       ∀ x : ℤ, x < l w i → q < #{k : n | x < l w k} := by
-  obtain ⟨i, rfl⟩ := exists_decreasingPosition_eq_of_injective (h.injective w) hq
-  exact ⟨i, rfl, h.eq_hcParameter w i, fun x hx ↦ decreasingPosition_lt_card_of_lt hx⟩
+  classical
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  exact ⟨_, h.decreasingPositionIndex_spec w order.symm ⟨q, hq⟩⟩
 
 /-- The entries of `l w` are the first `card n` entries of the decreasing parameter. -/
 lemma IsHCParam.image_eq (h : IsHCParam κ e l) (w : Φ) :
@@ -514,7 +545,9 @@ lemma IsHCParam.gramForm_conjWeylRep_eq_dsCoeff (h : IsHCParam κ e l) (x : Φ �
     gramForm (highestVector κ l) (conjWeylRep κ e (s := 1) x (highestVector κ l)) =
       ∏ w : Φ, conj ((l w).dsCoeff (x w)) := by
   -- `f w` orders the indices by decreasing `l w`, and `y` is the entrywise conjugate of `x`.
-  choose f hf using fun w : Φ ↦ exists_equiv_decreasingPosition (h.injective w)
+  let f (w : Φ) := decreasingPositionEquiv (h.injective w)
+  have hf (w : Φ) (i : n) : decreasingPosition (l w) i = f w i :=
+    (decreasingPositionEquiv_spec (h.injective w) i).1
   let y (w : Φ) : GL n ℂ := Matrix.GeneralLinearGroup.map (starRingEnd ℂ) (x w)
   -- On the compact group, `conj dsCoeff` is `weightMinors` for the highest weight, taken at `y`.
   have h_psi (w : Φ) : conj ((l w).dsCoeff (x w)) =

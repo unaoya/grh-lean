@@ -398,7 +398,8 @@ lemma conjTranspose_stringFrame_one_mul_self : (stringFrame s 1)ᴴ * stringFram
 Let `J` be the image under `φ` of `New.gradedGram e N`, the form that is the identity on `X ⊕ Unit`
 and pairs string vectors `b` and `s - 1 - b` to `1`, or to `-N` if they are equal. If exactly
 `⌊(s + 1) / 2⌋` of the signs `ε i` are `-1`, then `yᴴ J y = diag(ε)` (`New.signMatrix ε`) for some
-complex matrix `y`, which is unitary if `N = 1`. -/
+complex matrix `y`, which is unitary if `N = 1`.
+Rewritten from `New.exists_equiv_comp_eq_of_negCount_eq`. -/
 lemma exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix (e : (X ⊕ Unit) ⊕ Fin s ≃ ι)
     (φ : R →+* ℂ) (hN : 0 < N) {ε : ι → ℤˣ} (hε : negCount ε = (s + 1) / 2) :
     ∃ y : Matrix ι ι ℂ, yᴴ * (gradedGram e (N : R)).map φ * y = signMatrix ε ∧
@@ -409,8 +410,17 @@ lemma exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix (e : (X ⊕ Unit) �
   have h_card : negCount σ = (s + 1) / 2 := by
     rw [negCount_sumElim]
     simp [stringSign, negCount, card_fin_lt_of_le (show (s + 1) / 2 ≤ s by lia)]
-  obtain ⟨f, rfl⟩ : ∃ f : ι ≃ (X ⊕ Unit) ⊕ Fin s, σ ∘ f = ε :=
-    exists_equiv_comp_eq_of_negCount_eq (card_congr e.symm) (hε.trans h_card.symm)
+  refine Trunc.induction_on (Fintype.truncEquivFin X) (fun orderX ↦ ?_)
+  let order :=
+    ((((orderX.sumCongr finOneEquiv.symm).trans finSumFinEquiv).sumCongr
+      (Equiv.refl (Fin s))).trans finSumFinEquiv)
+  let sourceOrder := e.symm.trans order
+  let := LinearOrder.lift' sourceOrder sourceOrder.injective
+  let := LinearOrder.lift' order order.injective
+  let f : ι ≃ (X ⊕ Unit) ⊕ Fin s :=
+    equivOfNegCountEq (b := σ) (card_congr e.symm) (hε.trans h_card.symm)
+  have hf : σ ∘ f = ε := equivOfNegCountEq_spec (card_congr e.symm) (hε.trans h_card.symm)
+  rw [← hf]
   refine ⟨gradedBlocks e f.symm 1 (stringFrame s N), ?_, fun hN1 ↦ ?_⟩
   · rw [map_gradedGram, map_natCast, gradedGram]
     simp [σ, fromBlocks_conjTranspose, fromBlocks_multiply, gram_stringFrame_eq_signMatrix hN,
@@ -445,24 +455,6 @@ lemma Seesaw.localLevel_le_integralAbove_of_coprime (hl : l.Coprime q) :
     localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal} ≤ integralAbove n l :=
   -- A place above `l` is not above `q`.
   fun _ hg w hw ↦ hg w (w.isPrime.notMem_of_isCoprime_of_mem hl.cast hw)
-
-/-- Let `E` be a CM field with Weil data, of which only the splitting character `υ` (a Hecke
-character of `E`) is used. For `g` in the finite adelic unitary group `New.Gf E n` of matrices
-indexed by `n`, the multiplier `New.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
-chosen invertible finite adelic matrix with `u Ôⁿ = Ôⁿ ∩ g⁻¹ Ôⁿ`. If `g` and `g⁻¹` are integral at
-the places above the prime `l`, its image under every ring homomorphism `ι : ℂ → ℂ_l` has norm
-`1`. -/
-lemma Parameters.norm_finMultiplier_eq_one {ι : ℂ →+* ℂ_[l]} {g : Gf E n} [WeilData E]
-    (hg : g ∈ integralAbove n l) : ‖ι (finMultiplier g)‖ = 1 := by
-  -- The factor is the value of the algebraic character `υ |·|^(-1/2)` at `det u`, with `u` the
-  -- saturating matrix chosen by `saturatingElem`, so it is enough that `det u` is a unit above `l`.
-  -- At such a place `g` is integral, so `1` is saturating as well, and `det u` has the valuation
-  -- of `det 1` (`IsSaturating.v_det_saturatingElem`).
-  rw [finMultiplier, glMultiplier, ← WeilData.chiFinAlgebraic_apply]
-  refine WeilData.chiFinAlgebraic.norm_padic_eq_one _ ι fun w hw ↦ ?_
-  have h_one : IsSaturating (LocInt w).matrix (g.atPlace w) 1 :=
-    .of_mem (mem_subring_matrix_iff.2 (mem_intGL.1 (hg w hw)).1)
-  simpa using IsSaturating.v_det_saturatingElem (b := g.val) h_one
 
 /-- Let the automorphic character `a` of the norm-one adeles have weight `e` (its exponents at the
 infinite places) and tame part `ψ` (its characters of the residue fields), and let the finite adelic

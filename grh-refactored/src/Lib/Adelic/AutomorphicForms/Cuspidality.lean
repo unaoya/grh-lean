@@ -619,7 +619,8 @@ isotropic subspaces vanish. -/
 theorem Space.IsForm.isCuspidal (hF : V.IsForm e F) (he : IsCuspKernel B e) : V.IsCuspidal F := by
   refine ⟨hF.continuous, hF.rat_mul, fun g X hX_ne hX ↦ ?_⟩
   have : Nonempty n := (Function.ne_iff.1 hX_ne).nonempty
-  obtain ⟨T, hT⟩ := hF.bounded
+  let T := formSupNorm F
+  have hT : ∀ g, ‖F g‖ ≤ T := hF.norm_le_formSupNorm
   have h_inv : ((V.move g).Γ ⊓ (V.move g).radical X).FixesLeft fun x : G E s ↦ F (g * x) :=
     fun γ hγ ↦ Space.fixesLeft_move hF.rat_mul g γ hγ.1
   have h_fin : IsFiniteMeasure
@@ -866,7 +867,8 @@ any power of the height is bounded. -/
 theorem IsForm.mem_rapidFunctions (he : IsCuspKernel B e) (hF : V.IsForm e F) :
     F ∈ V.rapidFunctions := by
   obtain ⟨K, h_level⟩ := hF.exists_level
-  obtain ⟨c, hc⟩ := hF.bounded
+  let c := formSupNorm F
+  have hc : ∀ g, ‖F g‖ ≤ c := hF.norm_le_formSupNorm
   refine ⟨hF.toIsAutomorphic, fun A ↦ ?_⟩
   obtain ⟨R, h_decay⟩ := V.exists_norm_mul_height_pow_le he K A
   exact ⟨c * R, h_decay hF h_level hc⟩
@@ -888,8 +890,7 @@ theorem finite_levelSpace (he : IsCuspKernel B e) (K : OpenSubgroup (Gf E n)) :
     ⟨1, mem_interior_iff_mem_nhds.2 (eventually_norm_realConv_sub_le K he.integrable one_half_pos)⟩
   have h_vanish {F : G E s → ℂ} (hF : V.IsForm e F) (h_level : HasLevel F K)
       (h_zero : ∀ a ∈ t, F a⁻¹ = 0) (g : G E s) : ‖F g‖ ≤ 0 := by
-    obtain ⟨M₀, hM₀⟩ := hF.bounded
-    refine le_of_halving hM₀ le_rfl (fun M hM_nonneg hM g ↦ .inl ?_) g
+    refine le_of_halving hF.norm_le_formSupNorm le_rfl (fun M hM_nonneg hM g ↦ .inl ?_) g
     by_contra! h_big
     -- From `M / 2 < ‖F g‖` and `‖F g‖ * V.height g ≤ M * R`.
     have h_height : V.height g ≤ 2 * R := by nlinarith [V.height_pos g, h_decay hF h_level hM g]

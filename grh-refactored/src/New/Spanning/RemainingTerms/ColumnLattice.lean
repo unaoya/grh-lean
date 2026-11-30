@@ -162,10 +162,11 @@ lemma span_columnLattice {E : Type} [Field E] [CMType E] {𝔰 : Shape} {ι : Ty
       Submodule.span ℝ (S.columnLattice ι c : Set (InfinitePlace E → ι → 𝔰.κ → ℂ)) := by
     rintro _ ⟨q, rfl⟩
     -- A common denominator of the finitely many coordinates makes them all integral.
-    obtain ⟨N, hN, h_mem⟩ : ∃ N : ℕ, N ≠ 0 ∧
-        ∀ x ∈ Set.range (S.classCoordX₀ c * finAdeleMatrix q).uncurry, (N : 𝔸f E) • x ∈ Ô E :=
-      exists_natCast_smul_mem_of_isCompact E (Set.finite_range _).isCompact
-        (isOpen_Ô.mem_nhds (zero_mem _))
+    have hK : IsCompact (Set.range (S.classCoordX₀ c * finAdeleMatrix q).uncurry) :=
+      (Set.finite_range _).isCompact
+    have hU : (Ô E : Set (𝔸f E)) ∈ nhds 0 := isOpen_Ô.mem_nhds (zero_mem _)
+    let N := minimumCompactMultiplier E hK hU
+    obtain ⟨hN, h_mem⟩ := minimumCompactMultiplier_spec E hK hU
     have h_int : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix (N • q)) := fun a l ↦ by
       simpa [Function.uncurry, mul_apply, Finset.mul_sum, mul_left_comm] using
         h_mem _ ⟨(a, l), rfl⟩

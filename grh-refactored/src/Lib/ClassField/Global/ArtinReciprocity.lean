@@ -19,7 +19,7 @@ Class field theory, local duality and Hecke `L`-functions, in the cases that the
 * `New.IsLocalGalois.classOfInvariant_bijective`: for a henselian local field `k` of characteristic
   `0`, not necessarily complete, the map from `ℚ/ℤ` to `H²(Γ, k̄ˣ)` is bijective. So the Brauer
   group of `k` is `ℚ/ℤ`.
-* `New.exists_comp_artinMap`: for totally complex `K`, a continuous homomorphism from the finite
+* `New.artinMapLiftOfPrincipal`: for totally complex `K`, a continuous homomorphism from the finite
   ideles `𝔸_fˣ` to a `T₁` group that is trivial on `Kˣ` factors continuously through `Art`.
 * `New.card_mul_card_le_of_orthogonal`: let `k` be local with valuation ring `O`, `l` a prime with
   `#(O/l) = l ^ d`, and `M` a finite Galois module killed by `l ^ r`. Suppose `M` is fixed by a
@@ -190,7 +190,11 @@ lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < 
     exists_ker_eq_of_isCyclic ⟨cycloGalGroup q, isOpen_ker_cyclotomicCharMod.out⟩
       (isCyclic_of_injective _ (QuotientGroup.kerLift_injective _))
   -- `v` is the place of `q`: `q` is a uniformiser at `v` and a unit at the other places.
-  obtain ⟨v, ⟨rfl, hq_unit⟩, hq_val, -⟩ := exists_rat_place_of_prime P.out
+  have hq_place := q_ratPlace P.out
+  have hq_unit (w : FinPlace ℚ) (hw : w ≠ ratPlace P.out) := valuation_eq_one_of_ne_ratPlace P.out hw
+  have hq_val := valuation_ratPlace P.out
+  generalize h_place : ratPlace P.out = v at hq_place hq_unit hq_val
+  obtain rfl := hq_place
   have h_over (w : FinPlace ℚ) : IsPlaceOver (placeOver w) w := w.isPlaceOver_placeOver
   have h_frob (w : FinPlace ℚ) : ∃ σ : Gal(Ω/ℚ), IsFrob (placeOver w) w.q σ :=
     (h_over w).exists_isFrob Gal(Ω/ℚ)
@@ -235,7 +239,11 @@ lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < 
     exact (abelianLift_artinMap_eq_finprod ξ (principalIdele x)).trans
       (finprod_eq_prod_of_mulSupport_subset (fun u ↦ Floc u x) h_support)
   have h_prime (p : ℕ) (hp : p.Prime) (h0 : (p : ℚ) ≠ 0) : F (.mk0 p h0) = 1 := by
-    obtain ⟨w, ⟨rfl, hp_unit⟩, hp_val, -⟩ := exists_rat_place_of_prime hp
+    have hp_place := q_ratPlace hp
+    have hp_unit (u : FinPlace ℚ) (hu : u ≠ ratPlace hp) := valuation_eq_one_of_ne_ratPlace hp hu
+    have hp_val := valuation_ratPlace hp
+    generalize h_place : ratPlace hp = w at hp_place hp_unit hp_val
+    obtain rfl := hp_place
     rw [h_two w (.mk0 _ h0) hp_unit]
     obtain rfl | hw := eq_or_ne w v
     · -- `q` is the norm of `ζ - 1` from the field cut out by `ξ`, so its symbol vanishes.

@@ -102,7 +102,10 @@ Then some `g` in the adelic unitary group `G E s` carries the rational points of
 lemma exists_mapsTo_ratVectors : ∃ g : G E s, ∀ γ ∈ V.ratVectors, g • γ ∈ W.ratVectors := by
   -- By Landherr's theorem `V.x = a⁻¹ * W.x * g` with `a` rational, so `g` sends the rational point
   -- `y` of `V` to the rational point `a *ᵥ y` of `W`.
-  obtain ⟨a, g, -, hx, -⟩ := W.exists_x_eq_and_ratEmbed_conj_eq V
+  obtain ⟨a, ha⟩ := W.landherr V
+  let g := W.landherrPoint V a ha
+  have hx : V.x = (a.map toAdele)⁻¹ * W.x * g.toUnitary :=
+    (W.landherrPoint_spec V a ha).1
   refine ⟨g, ?_⟩
   rintro γ ⟨y, rfl⟩
   exact ⟨a *ᵥ y, by simp [hx, adeleMatrix, RingHom.map_mulVec, vecAtPoint, comp_def]⟩

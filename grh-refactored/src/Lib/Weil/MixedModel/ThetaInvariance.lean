@@ -251,8 +251,11 @@ lemma exists_zeroTerm_omega_eq_smul :
       Matrix.mul_assoc]
   have h_law : D.IsMixedLaw fun x : p → 𝔸 E ↦ L ∘L V.ϱ (D.lAdelic *ᵥ x) :=
     D.isMixedLaw_comp_rho L hL_k hL_i
-  obtain ⟨c', hc'_ne, hc'⟩ := h_adapted.slice_omega_vacElem
-  obtain ⟨c, hc⟩ := h_adapted.exists_omega_vacElem_of_isMixedLaw h_law
+  let c' := D.sliceVacuumCoefficient k
+  have hc'_ne := h_adapted.sliceVacuumCoefficient_ne_zero
+  have hc' := h_adapted.sliceVacuumCoefficient_spec
+  let c := mixedVacuumCoefficient (fun x ↦ L ∘L V.ϱ (D.lAdelic *ᵥ x)) 0 k
+  have hc := h_adapted.mixedVacuumCoefficient_spec h_law
   have hL : L = (c / c') • D.zeroTerm := by
     have hc_ratio (x : p → 𝔸 E) : (L ∘L V.ϱ (D.lAdelic *ᵥ x)) (V.ω k V.vacElem) =
         (c / c' * (c' * ‖vacuumFn ((1 : GL p (𝔸 E)).valᴴ *ᵥ x)‖ ^ 2)) • V₀.vacElem := by
@@ -263,7 +266,7 @@ lemma exists_zeroTerm_omega_eq_smul :
         simp [omega_rho]
       _ = ((c / c') • D.zeroTerm) (V.ω k (V.ϱ y V.vacElem)) := by
         rw [h_law]
-        simp [↓hc_ratio, hc', smul_smul, ← slice_zero, omega_rho, mul_left_comm]
+        simp [↓hc_ratio, hc', c', smul_smul, ← slice_zero, omega_rho, mul_left_comm]
   exact ⟨c / c', fun f ↦ by
     simpa [L, rep_apply_apply] using congrArg (V₀.ω g₀) (DFunLike.congr_fun hL f)⟩
 
@@ -348,8 +351,10 @@ lemma zeroTerm_omega_levi (f : 𝒮 V) :
   let u : 𝒮 V := V.ω k V.vacElem
   let v : 𝒮 V := V.ω g u
   let φ (x : p → 𝔸 E) : ℝ := ‖vacuumFn x‖ ^ 2
-  obtain ⟨w, hw, hu⟩ : ∃ w ≠ (0 : ℂ), ∀ x, D.slice x u = (w * φ x) • V₀.vacElem := by
-    simpa [φ] using h_adapted.slice_omega_vacElem
+  let w := D.sliceVacuumCoefficient k
+  have hw : w ≠ 0 := h_adapted.sliceVacuumCoefficient_ne_zero
+  have hu (x : p → 𝔸 E) : D.slice x u = (w * φ x) • V₀.vacElem := by
+    simpa [φ, u, w] using h_adapted.sliceVacuumCoefficient_spec x
   -- The element `g` moves `l aᴴ x` to `l x`.
   have hv (x : p → 𝔸 E) : D.slice x v = c • V₀.ω g₀ (D.slice (aᴴ *ᵥ x) u) := by
     rw [slice, ContinuousLinearMap.comp_apply,
@@ -361,10 +366,16 @@ lemma zeroTerm_omega_levi (f : 𝒮 V) :
   let J : ℝ := ∫ x, φ (a.valᴴ *ᵥ x) * φ x
   have hI : 0 < I := by
     -- the integrand of the pair `(u, u)` has norm `‖w‖² φ²`, which is not zero at `0`
-    simpa [hu, hw, φ, I, mul_mul_mul_comm ‖w‖, integral_const_mul] using
-      integral_pos_of_integrable_nonneg_nonzero (x := 0) (by fun_prop)
-        (D.integrable_dataInner_slice u u).norm (fun _ ↦ norm_nonneg _)
-        (by simp [hu, hw, φ, vacuumFn])
+    have h_pos := integral_pos_of_integrable_nonneg_nonzero (x := (0 : p → 𝔸 E))
+      (by fun_prop) (D.integrable_dataInner_slice u u).norm (fun _ ↦ norm_nonneg _)
+      (by simp [hu, hw, φ, vacuumFn])
+    have h_norm (x : p → 𝔸 E) :
+        ‖V₀.dataInner (D.slice x u) (D.slice x u)‖ = (‖w‖ * ‖w‖) * (φ x * φ x) := by
+      simp [hu, φ]
+      ring
+    rw [show (∫ x, ‖V₀.dataInner (D.slice x u) (D.slice x u)‖) = (‖w‖ * ‖w‖) * I by
+      simp_rw [h_norm, integral_const_mul, I]] at h_pos
+    exact (mul_pos_iff_of_pos_left (mul_pos (norm_pos_iff.mpr hw) (norm_pos_iff.mpr hw))).mp h_pos
   have hφ_cont : Continuous φ := (cont (adelicHeisenberg E 1)).norm.pow 2
   have h_scale : ∫ x, φ (a.valᴴ *ᵥ x) * φ (a.valᴴ *ᵥ x) = (ideleAbs a.det)⁻¹ * I :=
     integral_comp_conjTranspose_mulVec a (hφ_cont.mul hφ_cont)

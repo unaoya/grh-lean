@@ -70,7 +70,9 @@ places of `L` over `v` times the index of `U ⊓ D` in the decomposition group `
 lemma ncard_above_mul_relIndex_eq_finrank :
     {u : FinPlace L | u.below K = v}.ncard * U.relIndex (decompGroup Γ A) = finrank K L := by
   -- For the place `u` of `L` under `A` the index is `e f`, and `e f g = n`.
-  obtain ⟨u, hu, rfl⟩ := h.exists_above (L := L)
+  have h_u := h.placeAbove_spec (L := L)
+  generalize h_eq : h.placeAbove (L := L) = u at h_u
+  obtain ⟨hu, rfl⟩ := h_u
   obtain ⟨-, -, h_index : U.relIndex (decompGroup Γ A) =
       u.asIdeal.ramificationIdx (NumberField.RingOfIntegers K) *
         u.asIdeal.inertiaDeg (NumberField.RingOfIntegers K)⟩ :=
@@ -277,8 +279,10 @@ lemma artinMap_map_adeleNorm {Γ' : Type} [Group Γ'] [TopologicalSpace Γ'] [Mu
   -- Both `a ↦ χ (Art (N a))` and `a ↦ χ (φ (Art a))` are continuous homomorphisms, where `φ` is
   -- the restriction along `j`; they agree on ideles with one component, hence everywhere
   -- (`mem_of_locIdele_mem`).
-  obtain ⟨φ, hφ⟩ : ∃ φ : Γ' →ₜ* Γ, ∀ (s : Γ') (z : Ω), j (φ s • z) = s • j z :=
-    exists_galois_restrict Γ Γ' j fun s x ↦ by rw [hj, smul_algebraMap]
+  have h_fix (s : Γ') (x : K) : s • j (algebraMap K Ω x) = j (algebraMap K Ω x) := by
+    rw [hj, smul_algebraMap]
+  let φ := galoisRestrict Γ Γ' j h_fix
+  have hφ := galoisRestrict_spec Γ Γ' j h_fix
   -- `φ g'` and `g` act in the same way on `Ω`.
   obtain rfl : φ g' = g := G.faithful.1 fun z ↦ j.injective ((hφ g' z).trans (hg z).symm)
   refine abelianization_ext fun χ ↦ ?_

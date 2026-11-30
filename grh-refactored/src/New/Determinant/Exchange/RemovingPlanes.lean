@@ -141,11 +141,12 @@ lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V�
   -- Landherr's theorem gives `c'`, `k'` that move `V₁` to `V`. Left translation by `(k, k')`
   -- carries the theta kernel of `(W, V)` to that of `(W₁, V₁)`, up to the value
   -- `β (det k) / α (det k')` of the characters.
-  obtain ⟨c', k', hc', hk', emb_conj⟩ :
-      ∃ (c' : GL a E) (k' : G E t) (hc' : c'.valᴴ * V₁.J * c'.val = V.J),
-        V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary ∧
-        ∀ γ : U V.J, V₁.ratEmbed (U.conj c' hc' γ) = k' * V.ratEmbed γ * k'⁻¹ :=
-    V₁.exists_x_eq_and_ratEmbed_conj_eq V
+  obtain ⟨c', hc'⟩ := V₁.landherr V
+  let k' := V₁.landherrPoint V c' hc'
+  have h_point : V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary ∧
+      ∀ γ : U V.J, V₁.ratEmbed (U.conj c' hc' γ) = k' * V.ratEmbed γ * k'⁻¹ :=
+    V₁.landherrPoint_spec V c' hc'
+  obtain ⟨hk', emb_conj⟩ := h_point
   -- A space enters `θ` only through its rational vectors.
   have θ_eq (f : 𝒮 ((W₁.move k).hom (V₁.move k'))) :
       (W.hom V).θ f = ((W₁.move k).hom (V₁.move k')).θ f := by
@@ -214,7 +215,10 @@ theorem exists_thetaLarge_thetaSmall_eq_circle_mul (W W₁ : Space E n s) (V V�
         thetaSmall W₁ V'₁ 𝔠 v' Ψ g = u' * thetaSmall W V' 𝔠 v' Ψ (γ * g) := by
   -- Landherr's theorem moves the point of `W` to that of `W₁`; then both integrals are cases of
   -- `exists_circle_thetaIntegral_localDatum_eq_mul`.
-  obtain ⟨c, γ, -, hγ, -⟩ := W.exists_x_eq_and_ratEmbed_conj_eq W₁
+  obtain ⟨c, hc⟩ := W.landherr W₁
+  let γ := W.landherrPoint W₁ c hc
+  have hγ : W₁.x = (c.map toAdele)⁻¹ * W.x * γ.toUnitary :=
+    (W.landherrPoint_spec W₁ c hc).1
   refine ⟨γ, fun 𝔠 ↦ ⟨exists_thetaLarge_eq_mul_thetaLarge W₁ W V₁ V c γ hγ 𝔠, ?_⟩⟩
   exact (exists_circle_thetaIntegral_localDatum_eq_mul W₁ W V'₁ V' c γ hγ (rankTwist 𝔠.character n)
     (WeilData.upsilonU1 ^ Fintype.card b) 𝔠.readsAt.star).imp
@@ -241,6 +245,29 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n' r r' p b : Type} [Fi
   [DecidableEq r'] [Fintype p] [DecidableEq p] [Fintype b] [DecidableEq b] {s : n → ℤˣ}
   {s' : n' → ℤˣ} {t : r → ℤˣ} {t' : r' → ℤˣ} {u : b → ℤˣ} {W : Space E n s} {W' : Space E n' s'}
 
+/-- The hyperbolic extension with its coordinates ordered by a sign matching.
+Rewritten from `exists_isBaseAdapted`. -/
+noncomputable def hyperbolicExtension (ε : r ≃ (p ⊕ p) ⊕ n) (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
+    Space E r t :=
+  (hyperbolicSum p W).reindex ε.symm hε
+
+/-- The splitting given by the permuted rational frame of the hyperbolic sum.
+Rewritten from `exists_isBaseAdapted`. -/
+noncomputable def hyperbolicExtensionSplitting (ε : r ≃ (p ⊕ p) ⊕ n) (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
+    (hyperbolicExtension (W := W) ε hε).Splitting W p :=
+  splittingOfGram (submatrix 1 ε id) (by simp [hyperbolicExtension])
+    (by simpa +arith using card_congr ε)
+
+/-- Reordering the rational frame preserves base adaptedness.
+Rewritten from `exists_isBaseAdapted`. -/
+lemma hyperbolicExtensionSplitting_adapted (ε : r ≃ (p ⊕ p) ⊕ n)
+    (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
+    IsBaseAdapted (hyperbolicExtensionSplitting (W := W) ε hε) := by
+  refine ⟨.of_eq_submatrix_mul .one ε.symm (IsBaseAdapted.isOrthoIntegral (D := removePlanes p W)) ?_⟩
+  simp [hyperbolicExtensionSplitting, hyperbolicExtension, ← ext_iff, Matrix.mul_apply, lAdelic,
+    kAdelic, iAdelic, Space.ratMap, removePlanes, splittingOfGram, Space.reindex,
+    val_reindexGL_apply, reindex_equiv ε.symm, Matrix.one_apply]
+
 variable (p W) in
 /-- Let the signs `t` have the rank and the number of minus signs (`negCount`) of `W` plus `card p`
 hyperbolic planes. Then there is a space `W'` with signs `t` and a splitting of `W'` over `W` with
@@ -250,16 +277,17 @@ lemma exists_isBaseAdapted (t : r → ℤˣ) (h_rank : card r = card n + 2 * car
     (h_neg : negCount t = card p + negCount s) :
     ∃ (W' : Space E r t) (A : W'.Splitting W p), IsBaseAdapted A := by
   -- Relabel `hyperbolicSum p W` along a bijection of index sets that matches the signs.
-  obtain ⟨ε, hε⟩ : ∃ ε : r ≃ (p ⊕ p) ⊕ n, (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t :=
-    exists_equiv_comp_eq_of_negCount_eq (by simpa +arith)
-      (by simpa [negCount_sumElim, negCount_one_and_neg_one])
-  let W' : Space E r t := (hyperbolicSum p W).reindex ε.symm hε
-  let A : W'.Splitting W p := splittingOfGram (submatrix 1 ε id) (by simp [W']) h_rank
-  -- The frame of `A` is that of `removePlanes` with the rows permuted.
-  refine ⟨W', A,
-    ⟨.of_eq_submatrix_mul .one ε.symm (IsBaseAdapted.isOrthoIntegral (D := removePlanes p W)) ?_⟩⟩
-  simp [W', A, ← ext_iff, Matrix.mul_apply, lAdelic, kAdelic, iAdelic, Space.ratMap, removePlanes,
-    splittingOfGram, Space.reindex, val_reindexGL_apply, reindex_equiv ε.symm, Matrix.one_apply]
+  refine (Fintype.truncEquivFin r).induction_on fun left ↦ ?_
+  refine (Fintype.truncEquivFin ((p ⊕ p) ⊕ n)).induction_on fun right ↦ ?_
+  let leftOrder := LinearOrder.lift' left left.injective
+  let rightOrder := LinearOrder.lift' right right.injective
+  have hc : card r = card ((p ⊕ p) ⊕ n) := by simpa +arith
+  have hn : negCount t = negCount (hyperbolicSigns p ⊕ᵥ s) := by
+    simpa [negCount_sumElim, negCount_one_and_neg_one]
+  let ε := equivOfNegCountEq hc hn
+  have hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t := equivOfNegCountEq_spec hc hn
+  exact ⟨hyperbolicExtension (W := W) ε hε, hyperbolicExtensionSplitting ε hε,
+    hyperbolicExtensionSplitting_adapted ε hε⟩
 
 /-- Let `A`, `B` be adapted splittings of `W'` over `W`, and suppose that (`hBA`) the isotropic
 frame `B.k` consists of the columns `e` of `A.k` and the inclusions `B.i`, `A.i` of `W` are equal.
@@ -457,7 +485,15 @@ lemma integral_thetaSmall_lineRadical_eq_mul_thetaSmall (U : Space E b u) (A : W
     by_cases! h_iso : (replicateCol Unit x)ᴴ * U.J * replicateCol Unit x ≠ 0
     · exact ite_eq_right h_iso
     -- An isotropic `x` is the frame of a splitting `X` of `U`.
-    obtain ⟨m, s₀, U₀, X, hX⟩ := exists_splitting U (.of_ne_zero hx) h_iso
+    refine (Fintype.truncEquivFin b).induction_on fun order ↦ ?_
+    classical
+    have counts := U.card_le_card_preimage_of_isotropic (HasLeftInv.of_ne_zero hx) h_iso
+    let planeOrder : Fin (Fintype.card Unit) ≃ Unit := (finCongr (by simp)).trans finOneEquiv
+    have hcount (ε : ℤˣ) : Fintype.card Unit ≤ Fintype.card {i : b // u i = ε} :=
+      (counts ε).trans_eq (Fintype.card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
+    let U₀ := signedSpace E (hyperbolicRemainderSigns order.symm planeOrder u hcount)
+    obtain ⟨X, hX⟩ : ∃ X : U.Splitting U₀ Unit, X.k = replicateCol Unit x :=
+      U.exists_splitting_of_orders order.symm planeOrder hcount (HasLeftInv.of_ne_zero hx) h_iso
     have h_term : constTermAt A X.k F =
         θ (W.hom U₀) ((X.homTarget W).zeroTerm (A.homSlice U X.kAdelic F)) := by
       simpa [lineTerm] using constTermAt_smul_k A X one_ne_zero (f := F)

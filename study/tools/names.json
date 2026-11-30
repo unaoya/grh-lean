@@ -133,7 +133,7 @@
  },
  "exists_prod_twistedTranslate_eq_thetaProd_mul": {
   "label": "",
-  "name": "New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul"
+  "name": "New.CMLattice.twistedTranslateThetaProdQuotient_spec"
  },
  "Data": {
   "label": "",

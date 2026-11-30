@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）。閉包（New の部分。正規形の存在定理と定義は箱）：358 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 346。正規形の側が直接使うほかの入力（入口）61。
+評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:202）。閉包（New の部分。正規形の存在定理と定義は箱）：364 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 352。正規形の側が直接使うほかの入力（入口）63。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -24,20 +24,20 @@ flowchart TD
     subgraph f0["Derivatives.Divisibility"]
       o0[/"Count（18、39）"/]
       o1[/"NormalForm（9、15）"/]
-      o2[/"NullFrames（4、33）"/]
+      o2[/"NullFrames（6、38）"/]
     end
-    subgraph f1["Derivatives.Field"]
-      o3[/"WeilData（1、85）"/]
+    subgraph f1["Derivatives.FormalGroup"]
+      o3[/"Resolution（6、7）"/]
+      o4[/"ThetaProducts（2、34）"/]
     end
-    subgraph f2["Derivatives.FormalGroup"]
-      o4[/"Resolution（6、7）"/]
-      o5[/"ThetaProducts（2、34）"/]
+    subgraph f2["Derivatives.Vacuum"]
+      o5[/"Divisibility（1、89）"/]
+      o6[/"IntegralVacuum（2、153）"/]
+      o7[/"StandardDataProducts（1、246）"/]
+      o8[/"TightFrames（6、103）"/]
     end
-    subgraph f3["Derivatives.Vacuum"]
-      o6[/"Divisibility（1、89）"/]
-      o7[/"IntegralVacuum（2、153）"/]
-      o8[/"StandardDataProducts（1、245）"/]
-      o9[/"TightFrames（6、103）"/]
+    subgraph f3["Foundation.Fields"]
+      o9[/"WeilData（1、85）"/]
     end
     subgraph f4["Reduction.Data"]
       o10[/"FieldsAndPlaces（11、29）"/]
@@ -119,11 +119,12 @@ flowchart TD
 | `normalPrefactor` | Derivatives.Divisibility.NormalForm:169 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
 | `rescale_couplingSum` | Derivatives.Divisibility.NormalForm:117 | thm | 8 | HasNormalForm.rescale |
 | `subst_expSubst` | Derivatives.Divisibility.NormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
-| `IsExemptPair` | Derivatives.Divisibility.NullFrames:136 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
-| `deductionTerm` | Derivatives.Divisibility.NullFrames:123 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
-| `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 33 | norm_jet_minorProd_le_of_isChargeExponent |
-| `newDirection` | Derivatives.Divisibility.NullFrames:376 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
-| `instWeilDataE` | Derivatives.Field.WeilData:442 | def | 85 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
+| `IsExemptPair` | Derivatives.Divisibility.NullFrames:175 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
+| `PairingSide` | Derivatives.Divisibility.NullFrames:192 | inductive | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `congruenceDirectionMatrices` | Derivatives.Divisibility.NullFrames:430 | def | 17 | norm_jet_minorProd_le_of_isChargeExponent |
+| `deductionTerm` | Derivatives.Divisibility.NullFrames:162 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
+| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:442 | thm | 38 | norm_jet_minorProd_le_of_isChargeExponent |
+| `newDirection` | Derivatives.Divisibility.NullFrames:415 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
 | `thetaProd` | Derivatives.FormalGroup.Resolution:136 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
@@ -133,24 +134,25 @@ flowchart TD
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 7 | exists_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:106 | def | 33 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `isIntegralAbove_of_finiteImage_mem` | Derivatives.Vacuum.Divisibility:139 | thm | 89 | exists_hasNormalForm_jetSeries |
-| `integralAfter` | Derivatives.Vacuum.IntegralVacuum:335 | def | 11 | exists_hasNormalForm_jetSeries |
-| `standardData` | Derivatives.Vacuum.IntegralVacuum:345 | def | 153 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:516 | thm | 245 | exists_hasNormalForm_jetSeries |
+| `integralAfter` | Derivatives.Vacuum.IntegralVacuum:342 | def | 11 | exists_hasNormalForm_jetSeries |
+| `standardData` | Derivatives.Vacuum.IntegralVacuum:352 | def | 153 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:532 | thm | 246 | exists_hasNormalForm_jetSeries |
 | `areaScale` | Derivatives.Vacuum.TightFrames:118 | def | 7 | exists_hasNormalForm_jetSeries |
 | `cmCurve` | Derivatives.Vacuum.TightFrames:85 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_jetSeries |
 | `cmPeriod` | Derivatives.Vacuum.TightFrames:90 | def | 7 | exists_hasNormalForm_jetSeries |
 | `jetScale` | Derivatives.Vacuum.TightFrames:128 | def | 92 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
 | `norm_iota_periodFactor_eq_one` | Derivatives.Vacuum.TightFrames:349 | thm | 100 | exists_hasNormalForm_jetSeries |
 | `periodFactor` | Derivatives.Vacuum.TightFrames:121 | def | 89 | exists_hasNormalForm_jetSeries |
-| `Parameters` | Reduction.Data.FieldsAndPlaces:62 | inductive | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `E` | Reduction.Data.FieldsAndPlaces:197 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `K` | Reduction.Data.FieldsAndPlaces:174 | def | 3 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
-| `chiK_eq_one_of_dvd` | Reduction.Data.FieldsAndPlaces:145 | thm | 14 | exists_hasNormalForm_jetSeries |
-| `d` | Reduction.Data.FieldsAndPlaces:72 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 23 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
-| `instFieldE` | Reduction.Data.FieldsAndPlaces:200 | def | 8 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:200 | thm | 9 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:86 | thm | 6 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `q₁` | Reduction.Data.FieldsAndPlaces:113 | def | 4 | exists_hasNormalForm_jetSeries |
-| `Φ` | Reduction.Data.FieldsAndPlaces:202 | def | 9 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `instWeilDataE` | Foundation.Fields.WeilData:442 | def | 85 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
+| `Parameters` | Reduction.Data.FieldsAndPlaces:61 | inductive | 1 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `E` | Reduction.Data.FieldsAndPlaces:196 | def | 7 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `K` | Reduction.Data.FieldsAndPlaces:173 | def | 3 | exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
+| `chiK_eq_one_of_dvd` | Reduction.Data.FieldsAndPlaces:144 | thm | 14 | exists_hasNormalForm_jetSeries |
+| `d` | Reduction.Data.FieldsAndPlaces:71 | def | 2 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:306 | def | 23 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le |
+| `instFieldE` | Reduction.Data.FieldsAndPlaces:199 | def | 8 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:199 | thm | 9 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:85 | thm | 6 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `q₁` | Reduction.Data.FieldsAndPlaces:112 | def | 4 | exists_hasNormalForm_jetSeries |
+| `Φ` | Reduction.Data.FieldsAndPlaces:201 | def | 9 | exists_hasNormalForm、exists_hasNormalForm_jetSeries、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 

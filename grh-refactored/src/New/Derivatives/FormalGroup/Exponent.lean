@@ -254,17 +254,6 @@ lemma smul_exponentSeries {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0) :
     (ϖ ^ (p + 1) / p) • C.exponentSeries ϖ = -rescale ϖ C.negLogThetaPart := by
   simp [exponentSeries, smul_smul, hϖ0, (Fact.out : p.Prime).ne_zero]
 
-/-- Read a series known to have integral coefficients over the valuation ring.
-Rewritten from `exists_rescale_theta_eq_mul_expSubst`. -/
-noncomputable def integralCoefficients {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧)
-    (hf : f ∈ seriesToCp.range) : (valRingCp p)⟦X⟧ :=
-  PowerSeries.mk fun n ↦ ⟨coeff n f, mem_range_seriesToCp.1 hf n⟩
-
-lemma integralCoefficients_spec {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) (hf : f ∈ seriesToCp.range) :
-    seriesToCp (integralCoefficients f hf) = f := by
-  ext n
-  simp [integralCoefficients, coeff_seriesToCp]
-
 /-- Integral factor in the rescaled theta series.
 Rewritten from `exists_rescale_theta_eq_mul_expSubst`. -/
 noncomputable def integralThetaFactor {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
@@ -290,23 +279,10 @@ lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
 
 /-! ## Step 2: the functional equation -/
 
-/-- Inverse coordinate of the normalized formal parameter.
-Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
-noncomputable def inverseParameter : ℂ_[p]⟦X⟧ :=
-  C.formalParam.substInvOfIsUnit (by simp [C.coeff_one_formalParam])
-
-lemma inParameter_mem {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) :
-    subst C.inverseParameter H ∈ seriesToCp.range := by
-  obtain ⟨G, rfl⟩ := C.mem_integralSeriesRing_iff_exists_subst_formalParam.1 hH
-  have hT : HasSubst (C.formalParam : ℂ_[p]⟦X⟧) := .of_constantCoeff_zero' C.constantCoeff_formalParam
-  have hZ : HasSubst (C.inverseParameter : ℂ_[p]⟦X⟧) := .of_constantCoeff_zero' (by simp [inverseParameter])
-  exact ⟨G, by rw [subst_comp_subst_apply hT hZ, inverseParameter,
-    subst_substInvOfIsUnit_right _ C.constantCoeff_formalParam, X_subst]⟩
-
 /-- The coefficients in the formal parameter, before splitting by congruence class.
 Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
 noncomputable def inParameter {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
-  integralCoefficients _ (C.inParameter_mem hH)
+  integralCoefficients _ (C.subst_inverseFormalParameter_mem_range hH)
 
 /-- Leading coefficient in the congruence class of `i`.
 Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
@@ -331,16 +307,24 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
         C.formalParam ^ (i + (primeNorm d p - 1)) * C.classRemainder hH i := by
   let G := C.inParameter hH
   have hT : HasSubst (C.formalParam : ℂ_[p]⟦X⟧) := .of_constantCoeff_zero' C.constantCoeff_formalParam
-  have hZ : HasSubst (C.inverseParameter : ℂ_[p]⟦X⟧) := .of_constantCoeff_zero' (by simp [inverseParameter])
+  have hZ : HasSubst (C.inverseFormalParameter : ℂ_[p]⟦X⟧) :=
+    .of_constantCoeff_zero' C.constantCoeff_inverseFormalParameter
   have h_coord : subst C.formalParam (seriesToCp G) = H := by
-    rw [show seriesToCp G = subst C.inverseParameter H from integralCoefficients_spec _ _,
-      subst_comp_subst_apply hZ hT, inverseParameter, subst_substInvOfIsUnit_left _ C.constantCoeff_formalParam,
-      X_subst]
+    rw [show seriesToCp G = subst C.inverseFormalParameter H from integralCoefficients_spec _ _,
+      subst_comp_subst_apply hZ hT, C.inverseFormalParameter_subst, X_subst]
   refine ⟨C.mem_integralSeriesRing_iff_exists_subst_formalParam.2 ⟨_, rfl⟩, ?_⟩
   conv_lhs => rw [← h_coord]
   rw [congruencePart_subst_formalParam, congruencePart_eq_smul_X_pow_add hi G,
     subst_add hT, subst_smul hT, subst_mul hT, subst_pow hT, subst_pow hT, subst_X hT]
   rfl
+
+/-- The leading coefficient of the congruence-class component of the Frobenius quotient. -/
+noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : valRingCp p :=
+  C.classLeadingCoeff (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
+
+/-- The tail of the same component, expressed in the formal parameter. -/
+noncomputable def exponentFrobeniusTail (hp : chiK d p ≠ 1) : ℂ_[p]⟦X⟧ :=
+  C.classRemainder (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
 
 /-- The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees
 `≡ p + 1` mod `q_p - 1`. Let `d ≡ 7` mod `8` be a prime and `p` a prime that does not split in
@@ -349,23 +333,27 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
 `T = C.formalParam` is the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of the
 coordinate function `y = C.translatedY`. Then `q_p g^♭(z) - g^♭(ιₚ π_p z) = ιₚ π_p (l T ^ i₀ + T ^
 (i₀ + q_p - 1) H)` for some `l ∈ 𝒪` and `H ∈ 𝒪[[T]]`. -/
-lemma exists_smul_negLogThetaPart_sub_rescale_eq (hp : chiK d p ≠ 1) :
-    ∃ l : valRingCp p, ∃ H ∈ C.integralSeriesRing,
+lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
+    let l := C.exponentLeadingCoeff hp
+    let H := C.exponentFrobeniusTail hp
+    H ∈ C.integralSeriesRing ∧
       (primeNorm d p : ℂ_[p]) • C.negLogThetaPart - rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
         ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
           C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H) := by
-  obtain ⟨G, hG, h_frob⟩ : ∃ G ∈ C.integralSeriesRing,
-      (primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta =
-        ιₚ (piPrime d p) • G :=
-    C.exists_negLogTheta_frobenius_congruence hp
+  let G := C.negLogThetaFrobeniusQuotient
+  obtain ⟨hG, h_frob⟩ := C.negLogThetaFrobeniusQuotient_spec hp
   let l := C.classLeadingCoeff hG (leastFlatDegree d p)
   let H := C.classRemainder hG (leastFlatDegree d p)
   obtain ⟨hH, h_part⟩ := C.classRemainder_spec (leastFlatDegree_lt hp) hG
-  refine ⟨l, H, hH, ?_⟩
+  refine ⟨hH, ?_⟩
   have h_mod (n : ℕ) :
       n ≡ p + 1 [MOD primeNorm d p - 1] ↔ n ≡ leastFlatDegree d p [MOD primeNorm d p - 1] :=
     ⟨(·.trans (add_one_modEq_leastFlatDegree hp)),
       (·.trans (add_one_modEq_leastFlatDegree hp).symm)⟩
+  change (primeNorm d p : ℂ_[p]) • C.negLogThetaPart -
+    rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
+      ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
+        C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H)
   rw [← h_part]
   ext n
   have h_coeff : primeNorm d p * coeff n C.negLogTheta -
@@ -377,31 +365,43 @@ lemma exists_smul_negLogThetaPart_sub_rescale_eq (hp : chiK d p ≠ 1) :
   · exact h_coeff
   · exact sub_zero _
 
+/-- Rescale the Frobenius tail and read its coefficients in the valuation ring. -/
+noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}
+    (Y : (valRingCp p)⟦X⟧) (hp : chiK d p ≠ 1)
+    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) : (valRingCp p)⟦X⟧ :=
+  Y ^ (leastFlatDegree d p + (primeNorm d p - 1)) *
+    integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ (C.exponentFrobeniusTail_spec hp).1)
+
 /-- The Frobenius congruence for `f(z) = g^♭(ϖ z)`. Let `p` be a prime that does not split in
 `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastFlatDegree d p`,
 `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if `p = d`, and `p`, `p²`, `p + 1`,
 `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ ≤ p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
 `q_p f(z) - f(π_p z) = π_p ϖ ^ i₀ (λ' Y ^ i₀ + ϖ ^ (q_p - 1) R)` for some `λ' ∈ 𝒪` and
 `R ∈ 𝒪[[z]]`. -/
-lemma exists_smul_rescale_negLogThetaPart_sub_rescale_eq {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hp : chiK d p ≠ 1) (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
-    ∃ (l : valRingCp p) (R : (valRingCp p)⟦X⟧),
-      (primeNorm d p : ℂ_[p]) • rescale ϖ C.negLogThetaPart -
-          rescale (ιₚ (piPrime d p)) (rescale ϖ C.negLogThetaPart) =
-        (ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p) •
-          ((l : ℂ_[p]) • seriesToCp (Y ^ leastFlatDegree d p) +
-            ϖ ^ (primeNorm d p - 1) • seriesToCp R) := by
+    let l := C.exponentLeadingCoeff hp
+    let R := C.scaledExponentFrobeniusTail Y hp hϖ
+    (primeNorm d p : ℂ_[p]) • rescale ϖ C.negLogThetaPart -
+        rescale (ιₚ (piPrime d p)) (rescale ϖ C.negLogThetaPart) =
+      (ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p) •
+        ((l : ℂ_[p]) • seriesToCp (Y ^ leastFlatDegree d p) +
+          ϖ ^ (primeNorm d p - 1) • seriesToCp R) := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
   set q : ℕ := primeNorm d p
   set i : ℕ := leastFlatDegree d p
-  obtain ⟨l, H, hH, h_frob⟩ : ∃ l : valRingCp p, ∃ H ∈ C.integralSeriesRing,
-      (q : ℂ_[p]) • C.negLogThetaPart - rescale π C.negLogThetaPart =
-        π • ((l : ℂ_[p]) • C.formalParam ^ i + C.formalParam ^ (i + (q - 1)) * H) :=
-    C.exists_smul_negLogThetaPart_sub_rescale_eq hp
-  obtain ⟨V, hV⟩ : ∃ V : (valRingCp p)⟦X⟧, seriesToCp V = rescale ϖ H :=
-    C.rescale_mem_range_seriesToCp hϖ hH
-  refine ⟨l, Y ^ (i + (q - 1)) * V, ?_⟩
+  let l := C.exponentLeadingCoeff hp
+  let H := C.exponentFrobeniusTail hp
+  obtain ⟨hH, h_frob⟩ := C.exponentFrobeniusTail_spec hp
+  change (q : ℂ_[p]) • C.negLogThetaPart - rescale π C.negLogThetaPart =
+    π • ((l : ℂ_[p]) • C.formalParam ^ i + C.formalParam ^ (i + (q - 1)) * H) at h_frob
+  let V := integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ hH)
+  have hV : seriesToCp V = rescale ϖ H := integralCoefficients_spec _ _
+  change (q : ℂ_[p]) • rescale ϖ C.negLogThetaPart -
+    rescale π (rescale ϖ C.negLogThetaPart) =
+      (π * ϖ ^ i) • ((l : ℂ_[p]) • seriesToCp (Y ^ i) +
+        ϖ ^ (q - 1) • seriesToCp (Y ^ (i + (q - 1)) * V))
   calc
     _ = rescale ϖ ((q : ℂ_[p]) • C.negLogThetaPart - rescale π C.negLogThetaPart) := by
       rw [map_sub, rescale_smul, rescale_rescale, rescale_rescale, mul_comm]
@@ -412,16 +412,28 @@ lemma exists_smul_rescale_negLogThetaPart_sub_rescale_eq {ϖ : ℂ_[p]} {Y : (va
       simp only [map_mul, map_pow, smul_pow, smul_mul_assoc]
       module
 
+/-- The integral leading coefficient after normalization in the exponent's functional equation.
+Rewritten from `New.CMLattice.exists_functional_equation_exponentSeries`. -/
+noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
+    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : valRingCp p :=
+  let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p /
+    ((primeNorm d p : ℂ_[p]) * (ϖ ^ (p + 1) / p)))
+  let hu : ‖u‖ = 1 :=
+    (norm_neg _).trans (norm_piPrime_mul_pow_leastFlatDegree_div hp (ne_zero_of_norm_eq_rpow hϖ)
+      (by rw [hϖ, norm_piPrime_eq_rpow_pow]))
+  ⟨u, hu.le⟩ * C.exponentLeadingCoeff hp
+
 /-- The functional equation, modulo `π_p`, for the exponent `Ξ₁`. Let `p` be a prime that does not
 split in `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`,
 `i₀ = leastFlatDegree d p`, `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if
 `p = d`, and `p`, `p²`, `p + 1`, `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ = p ^ (-ρ_p)` and
 `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then there is `λ ∈ 𝒪` with
 `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ λ [z ^ n] Y ^ i₀` modulo `π_p 𝒪` for all `n`. -/
-lemma exists_functional_equation_exponentSeries {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hp : chiK d p ≠ 1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
-    ∃ l : valRingCp p, ∀ n : ℕ,
+    let l := C.exponentCongruenceCoeff hp hϖ
+    ∀ n : ℕ,
       ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
         (l * coeff n (Y ^ leastFlatDegree d p)).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
   -- Divide the Frobenius congruence for `g^♭(ϖ z)` by `-q c_ϖ`. On the right a unit `u` appears,
@@ -433,13 +445,15 @@ lemma exists_functional_equation_exponentSeries {ϖ : ℂ_[p]} {Y : (valRingCp p
   have hq0 : (q : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (one_lt_primeNorm d p).ne_bot
   have hϖ0 : ϖ ≠ 0 := ne_zero_of_norm_eq_rpow hϖ
   have hϖπ : ‖ϖ‖ ^ (q - 1) = ‖π‖ := by rw [hϖ, norm_piPrime_eq_rpow_pow]
-  obtain ⟨l, R, h_scaled⟩ : ∃ (l : valRingCp p) (R : (valRingCp p)⟦X⟧),
-      (q : ℂ_[p]) • rescale ϖ C.negLogThetaPart - rescale π (rescale ϖ C.negLogThetaPart) =
-        (π * ϖ ^ i) • ((l : ℂ_[p]) • seriesToCp (Y ^ i) + ϖ ^ (q - 1) • seriesToCp R) :=
-    C.exists_smul_rescale_negLogThetaPart_sub_rescale_eq hp hϖ.le hY
+  let l := C.exponentLeadingCoeff hp
+  let R := C.scaledExponentFrobeniusTail Y hp hϖ.le
+  have h_scaled : (q : ℂ_[p]) • rescale ϖ C.negLogThetaPart - rescale π (rescale ϖ C.negLogThetaPart) =
+      (π * ϖ ^ i) • ((l : ℂ_[p]) • seriesToCp (Y ^ i) + ϖ ^ (q - 1) • seriesToCp R) :=
+    C.scaledExponentFrobeniusTail_spec hp hϖ.le hY
   let u : ℂ_[p] := -(π * ϖ ^ i / (q * (ϖ ^ (p + 1) / p)))
   have hu : ‖u‖ = 1 := (norm_neg _).trans (norm_piPrime_mul_pow_leastFlatDegree_div hp hϖ0 hϖπ)
-  refine ⟨⟨u, hu.le⟩ * l, fun n ↦ ?_⟩
+  dsimp only
+  intro n
   have h_scaled_coeff : q * coeff n (rescale ϖ C.negLogThetaPart) -
       π ^ n * coeff n (rescale ϖ C.negLogThetaPart) =
         π * ϖ ^ i * (l * (coeff n (Y ^ i)).val + ϖ ^ (q - 1) * (coeff n R).val) := by
@@ -498,10 +512,8 @@ lemma exists_seriesToCp_eq_exponentSeries_of_inert {ϖ : ℂ_[p]} {Y : (valRingC
   have hpd_ne : p ≠ d := fun hd ↦ by simp [chiK_eq_zero_of_ramified hd] at h_inert
   have hp_two_le : 2 ≤ p := (Fact.out : p.Prime).two_le
   have h_degree : leastFlatDegree d p = p + 1 := ite_eq_right hpd_ne
-  obtain ⟨l, hl⟩ : ∃ l : valRingCp p, ∀ n : ℕ,
-      ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
-        (l * coeff n (Y ^ leastFlatDegree d p)).val‖ ≤ ‖ιₚ (piPrime d p)‖ :=
-    C.exists_functional_equation_exponentSeries hp hϖ hY
+  let l := C.exponentCongruenceCoeff hp hϖ
+  have hl := C.exponentCongruenceCoeff_spec hp hϖ hY
   have h_coeff (n : ℕ) : ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • Y ^ (p + 1))).val‖ ≤
       ‖ιₚ (piPrime d p)‖ :=
     C.norm_coeff_exponentSeries_sub_le hp (by omega)
@@ -526,10 +538,11 @@ lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRi
   have hp : chiK d p ≠ 1 := by simp [h_chi]
   have hq : primeNorm d p = p := by simp [primeNorm, h_chi]
   have h_degree : leastFlatDegree d p = 2 := ite_eq_left hd
-  obtain ⟨l, hl⟩ : ∃ l : valRingCp p, ∀ n : ℕ,
+  let l := C.exponentCongruenceCoeff hp hϖ
+  have hl (n : ℕ) :
       ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
         (l * coeff n (Y ^ 2)).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
-    simpa only [h_degree] using C.exists_functional_equation_exponentSeries hp hϖ hY
+    simpa only [h_degree] using C.exponentCongruenceCoeff_spec hp hϖ hY n
   suffices h_coeff : ∀ n : ℕ, ‖coeff n (C.exponentSeries ϖ) -
       (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤ ‖ιₚ (piPrime d p)‖ by
     let Ξ := integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d) h_coeff)
@@ -781,7 +794,8 @@ theorem CMLattice.exists_exponent_tsum (hp : chiK d p ≠ 1) :
         l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
       (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) := by
   -- Scale by `ϖ` so that `Y = T(ϖ z) / ϖ` is integral, and split `exp (c_ϖ Ξ₁)` off `θ(ϖ z)`.
-  obtain ⟨ϖ, Y, hϖ, hTY, -, hY⟩ := C.exists_scaled_formalParam (p := p)
+  obtain ⟨ϖ, h_root⟩ := C.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, hTY, -, hY⟩ := C.scaledFormalSeries_spec h_root
   let W := C.integralThetaFactor hϖ.le
   have hW := C.integralThetaFactor_spec (ne_zero_of_norm_eq_rpow hϖ) hϖ.le
   have h_zero {Ξ : (valRingCp p)⟦X⟧} (hΞ : seriesToCp Ξ = C.exponentSeries ϖ) :

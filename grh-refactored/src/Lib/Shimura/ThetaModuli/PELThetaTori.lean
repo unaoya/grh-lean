@@ -1,5 +1,6 @@
 module
 
+public import Lib.Shimura.AbelianScheme.Basic
 public import Lib.Shimura.ThetaModuli.FlatClosure
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 public import Lib.Shimura.Uniformisation.AdelicFrames

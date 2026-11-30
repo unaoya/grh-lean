@@ -45,7 +45,7 @@ def code_lines(path):
 def title(path):
     t = open(path, encoding="utf-8").read()
     m = re.search(r"/-!\s*\n?#\s*(.+)", t)
-    return m.group(1).strip() if m else ""
+    return re.sub(r"\s*-/$", "", m.group(1).strip()) if m else ""
 
 
 def main():

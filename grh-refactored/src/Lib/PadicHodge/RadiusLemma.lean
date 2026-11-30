@@ -411,8 +411,10 @@ private lemma exists_algHom_z_pow_eq_p_pow_two_mul {l : ℕ} (hl : 3 * c.e ≤ p
     ∃ ev₀ : c.S⟦X⟧ →ₐ[c.S] Amax,
       ainfToBPlus c.z ^ p ^ l = p ^ 2 * algebraMap Amax BPlus (ev₀ X) := by
   obtain ⟨T, hT⟩ := exists_z_pow_eq ((mul_comm c.e 3).trans_le hl)
-  obtain ⟨ev₀, h₀⟩ : ∃ ev₀ : c.S⟦X⟧ →ₐ[c.S] Amax, ev₀ X = p * T :=
-    exists_algHom_X_eq c.S (mem_span_singleton.mpr (dvd_mul_right (p : Amax) T))
+  have h_mem : (p : Amax) * T ∈ span {(p : Amax)} :=
+    mem_span_singleton.mpr (dvd_mul_right (p : Amax) T)
+  let ev₀ := adicPowerSeriesEval c.S h_mem
+  have h₀ : ev₀ X = p * T := adicPowerSeriesEval_X c.S h_mem
   exact ⟨ev₀, by simp [h₀, hT, pow_succ, mul_assoc]⟩
 
 /-- Let `Z` be a matrix over `S_B` with `Z' * Z = E ^ h`. Then there are a matrix `B` over `BPlus`

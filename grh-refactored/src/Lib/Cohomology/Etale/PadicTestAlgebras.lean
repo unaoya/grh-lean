@@ -48,6 +48,12 @@ namespace New
 the prime `p` fixed by the class `ThePrime p`. -/
 abbrev OC {p : ℕ} [ThePrime p] : Type := ↥(valRingCp p)
 
+variable {p : ℕ} [ThePrime p]
+
+/-- `p` is not a unit in `O_C`, as `‖p‖ < 1`. -/
+instance : Fact ¬IsUnit (p : OC) :=
+  ⟨by simp [isUnit_iff_dvd_one, valRingCp.dvd_iff_norm_le, norm_p_lt_one]⟩
+
 end New
 
 namespace New.Variety

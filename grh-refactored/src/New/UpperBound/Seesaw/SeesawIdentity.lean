@@ -83,32 +83,47 @@ lemma lowerChain_eq_of_lowerChainUpTo_eq (hM : D.m = M) {ϑ : D.TameChar}
   subst hM
   exact (toAlgForm _ D.isHCParam_paramY).eq_symm_apply.1 h_lift
 
-/-- Let `M = m`, the number of lifts. For every linear form `t` on the values of forms on `X_m`
-there is a constant `C` as follows. Let `x` be a form on `Y_m`, `ψ` one on `X_m` and `F` a function
+/-- The coefficient of the top restriction period, including the normalization of the Weyl
+inner product and the branching power of the CM generator.
+Rewritten from `New.Data.exists_integral_eq_mul_inner_restrictToFormY`. -/
+noncomputable def topRestrictionCoefficient (hM : D.m = M) :
+    ((WeylIndex (D.X M) D.columnCount → ℂ) →ₗ[ℂ] ℂ) → ℂ :=
+  hM ▸ fun t ↦
+    blockPeriodCoefficient (D.lastEntry D.m) (D.lastEntry D.m)
+      (σ := D.lastIndexEquiv.sumCongr (.refl Unit)) (by simp) (D.branching.map (↑)) t
+      (highestVector D.columnsY (D.paramY D.m)) *
+      card (WeylIndex (D.Y D.m) D.columnsY) *
+      ∏ τ, New.Φ τ (star ↑D.piN) ^ D.branchExponent τ
+
+/-- Let `M = m`, the number of lifts. For a linear form `t` on the values of forms on `X_m`,
+let `C` be `topRestrictionCoefficient hM t`. Let `x` be a form on `Y_m`, `ψ` one on `X_m` and `F` a function
 on `G_m = U(Y_m)`, whose signs at infinity are `D.signsY M`. The last grading `D.lastGrading hM`
 identifies `Y_m` with the standard definite space on `D.InitIndex M`, the `n_m - 1` basis indices of
 `X_m` other than the last, and `inclX` is the resulting map of unitary groups. Suppose that at the
 image of `k` under `inclX` the value of `F` is the coefficient `t (ψ (diag (k, 1)))`. Then the
 integral of `F` times the conjugate of `x` over `[G_m]` is `C` times `⟨x, res ψ⟩`, where `res` is
-`restrictToFormY`. -/
-lemma exists_integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
+`restrictToFormY`.
+Rewritten from `New.Data.exists_integral_eq_mul_inner_restrictToFormY`. -/
+lemma integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
     (t : (WeylIndex (D.X M) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
-    ∃ C : ℂ, ∀ (x : D.FormY M) {ψ : D.FormX M} {F : New.G D.E (D.signsY M) → ℂ}
+    ∀ (x : D.FormY M) {ψ : D.FormX M} {F : New.G D.E (D.signsY M) → ℂ}
       (_hF : ∀ k : New.G D.E (1 : D.InitIndex M → ℤˣ), F ((D.lastGrading hM).inclX k) =
         algFormCoeff 1 t ψ (.blockEmb (e := .refl (D.InitIndex M ⊕ Unit)) Sum.elim_one_one.symm
           (k, 1))),
       ∫ g : New.G D.E (D.signsY M), (F * star x.val) g ∂(D.lastGrading hM).ratBessel.quotMeasure =
-        C * inner ℂ x (restrictToFormY hM ψ) := by
+        topRestrictionCoefficient hM t * inner ℂ x (restrictToFormY hM ψ) := by
   subst hM
   have hs : D.signsY D.m = 1 := D.isStd_spaceY_last.signs_eq_one
   have hw : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) := D.isHCParam_paramY
   -- The integral over `[G_m]` of an automorphic function made from the highest vector against the
   -- matrix coefficient `h ↦ t (ψ (diag (h, 1)))` is `C` times a mean over the finite points.
-  obtain ⟨C, hC⟩ := integral_algFormCoeff_blockEmb (D.spaceY D.m) (by simp [hs])
-    D.isBranchingMap_branching.spans t
-    (highestVector D.columnsY (D.paramY D.m))
+  let v := highestVector D.columnsY (D.paramY D.m)
+  let σ := D.lastIndexEquiv.sumCongr (.refl Unit)
+  let C := blockPeriodCoefficient (D.lastEntry D.m) (D.lastEntry D.m)
+    (σ := σ) (by simp) (D.branching.map (↑)) t v
   let c : ℂ := ∏ τ, New.Φ τ (star ↑D.piN) ^ D.branchExponent τ
-  refine ⟨C * card (WeylIndex (D.Y D.m) D.columnsY) * c, fun x ψ F hF ↦ ?_⟩
+  intro x ψ F hF
+  change _ = (C * card (WeylIndex (D.Y D.m) D.columnsY) * c) * _
   -- `x̄` is the pairing of its algebraic form `xAlg` with the translates of the highest vector.
   let xAlg : AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) := toAlgForm _ hw x
   have h_conj (a : GInf D.E (D.signsY D.m)) (g : Gf D.E (D.Y D.m)) : star (x.1 (a, g)) =
@@ -132,13 +147,20 @@ lemma exists_integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
   have hΓ : (lastGrading rfl).ratBessel = (D.spaceY D.m).Γ :=
     inf_eq_left.2 fun g _ ↦ by simp [mem_besselGroup_iff, lastGrading]
   have h_left : ∫ g, F g * star (x.1 g) ∂(D.spaceY D.m).quotMeasure = C * avg := by
+    let L := fun g ↦ gramForm (xAlg.1 g)
+    have h_period {s : D.Y D.m → ℤˣ} {V : Space D.E (D.Y D.m) s} (hV : V.IsStd)
+        (hσ : (1 : D.X D.m → ℤˣ) ∘ σ = Sum.elim s 1) (f : New.G D.E s → ℂ)
+        (hf : V.IsAutomorphic f)
+        (h_ev : ∀ a g, f (a, g) = L g (conjWeylRep D.columnsY (D.lastEntry D.m) a v)) :
+        ∫ g, f g * algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1, 1)) ∂V.quotMeasure = C * avg := by
+      induction hV
+      refine (integral_algFormCoeff_blockEmb_std hσ D.isBranchingMap_branching.spans t v ψ f 1 L
+        (stdLevel D.E (D.Y D.m)) hf h_ev).trans ?_
+      have h_index : stdLevelIndex (stdLevel D.E (D.Y D.m)) = 1 := by simp
+      rw [h_index, Nat.cast_one, div_one]
+      rfl
     simp_rw [mul_comm (F _), hF']
-    refine (hC ψ (star x.1) 1 (fun g ↦ gramForm (xAlg.1 g)) (stdLevel D.E (D.Y D.m))
-      x.2.conj.toIsAutomorphic h_conj).trans ?_
-    -- The index of `stdLevel` in itself is `1`, and `D.borderU h` is the point `diag (h, 1)`.
-    have h_index : stdLevelIndex (stdLevel D.E (D.Y D.m)) = 1 := by simp
-    rw [h_index, Nat.cast_one, div_one]
-    rfl
+    exact h_period D.isStd_spaceY_last (by simp [hs]) _ x.2.conj.toIsAutomorphic h_conj
   -- The inner product is the mean divided by the dimension, and `D.restrictToY` is the branching
   -- map divided by `c`.
   have h_right : inner ℂ x (restrictToFormY rfl ψ) =
@@ -567,10 +589,12 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) : (seesawDatum ϑ).IsInvariant �
   rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi' | rfl
   · -- An earlier double lift is evaluated by a middle pair, which commutes with its three groups.
     simp (disch := lia) only [doubleLiftEvalY, dite_eq_left, h_lower]
-    exact DoubleLiftData.finEval_arrowProduct_equivariant _ _ _ rfl _ _
+    exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
+      (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ rfl _ _
   · -- The last double lift is evaluated by the last pair; there both `bY` and `b` end in `1`.
     simp (disch := lia) only [doubleLiftEvalY, dite_eq_left, dite_eq_right, h_lower, h_top, hb_top]
-    exact DoubleLiftData.finEval_arrowProduct_equivariant _ _ _ (map_one _) _ _
+    exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
+      (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
 
 /-- Fix an archimedean point `g` of `U(Y_0)` and a linear form `t`, and let `m = 2 ϱ + 2`. There is
 a number `c₀` such that, for every tame character `ϑ` and every ramified source form `φ` on `X_0`,
@@ -583,9 +607,10 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
       lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
         c₀ • restrictToFormY D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (seesawDatum ϑ)) := by
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
-  choose c integral_top using exists_integral_eq_mul_inner_restrictToFormY hm
+  let c := topRestrictionCoefficient hm
+  have integral_top := integral_eq_mul_inner_restrictToFormY hm
   -- The top function is the coefficient at `l ξ` of the chain of `ϱ + 1` double lifts, on the block
-  -- embedding of `exists_integral_eq_mul_inner_restrictToFormY`.
+  -- embedding of `integral_eq_mul_inner_restrictToFormY`.
   have h_top_coeff (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) :
       ∃ l : (WeylIndex (D.X (2 * D.ϱ + 2)) D.columnCount → ℂ) →ₗ[ℂ] ℂ,
         ∀ (ϑ : D.TameChar) (φ : D.SourceForm) (y : ∀ i : ℕ, Gf D.E (D.Y i)), y (2 * D.ϱ + 2) = 1 →
@@ -596,7 +621,9 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
                   (k, 1)) := by
     -- The evaluation `doubleLiftEvalY` of the double lift `i = ϱ` is by definition that of the last
     -- pair.
-    obtain ⟨l, hl⟩ := exists_unfoldStage_eq_algFormCoeff t ξ D.ϱ (by omega) _
+    obtain ⟨l, hl⟩ := exists_unfoldStage_eq_algFormCoeff t ξ D.ϱ (by omega)
+      (D.lastPairData D.ϱ rfl) (D.lastPairPoint D.ϱ rfl)
+      (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _)
       (hR := (dite_eq_right (lt_irrefl D.ϱ)).trans (dite_eq_left rfl)) (x := 1)
     refine ⟨l, fun ϑ φ y hy k ↦ ?_⟩
     have h_eq := hl ϑ φ y k
@@ -612,7 +639,7 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
   have h_top (ξ : ∀ i, GInf D.E (D.signsY i)) (y : ∀ i, Gf D.E (D.Y i)) (hy : y (2 * D.ϱ + 2) = 1) :
       unfoldedPeriod ϑ t φ ξ y _ le_rfl (D.lastGrading hm) ⟨_, x.2.conj⟩ =
         c (l ξ) * L (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) :=
-    (integral_top _ x (h_stage ξ ϑ φ y hy)).trans (by simp [L, doubleLiftChain])
+    (integral_top _ x (h_stage ξ ϑ φ y hy)).trans (by simp [c, L, doubleLiftChain])
   calc
     _ = c₀ * cutSum ϑ _ le_rfl fun q ↦ L (evaluatedTensor ϑ q) :=
       h_sum ϑ φ ⟨_, x.2.conj⟩ _ fun ξ y _ hy ↦ by

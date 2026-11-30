@@ -15,38 +15,41 @@
 | `coupling` | Derivatives.Divisibility.NormalForm:39 | def | ⓪③③′④ |
 | `couplingSum` | Derivatives.Divisibility.NormalForm:44 | def | ⓪③③′④ |
 | `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:254 | thm | ③③′ |
-| `dvd_pderiv_couplingSum_sub` | Derivatives.Divisibility.NormalForm:366 | thm | ④ |
+| `dvd_pderiv_couplingSum_sub` | Derivatives.Divisibility.NormalForm:373 | thm | ④ |
 | `dvd_pderiv_coupling_sub` | Derivatives.Divisibility.NormalForm:315 | thm | ④ |
 | `dvd_pderiv_pow_pow` | Derivatives.Divisibility.NormalForm:309 | thm | ④ |
-| `exists_eq_single_of_residue_coeff_pderiv_ne_zero` | Derivatives.Divisibility.NormalForm:422 | thm | ④ |
-| `exists_single_of_coeff_partnerPowerSum_ne_zero` | Derivatives.Divisibility.NormalForm:338 | thm | ④ |
 | `hasSum_couplingSum` | Derivatives.Divisibility.NormalForm:91 | thm | ⓪③③′④ |
 | `hasSum_subst_couplingSum` | Derivatives.Divisibility.NormalForm:105 | thm | ③③′④ |
 | `le_order_coupling` | Derivatives.Divisibility.NormalForm:82 | thm | ⓪③③′④ |
-| `le_order_partnerPowerSum` | Derivatives.Divisibility.NormalForm:348 | thm | ④ |
+| `le_order_partnerPowerSum` | Derivatives.Divisibility.NormalForm:354 | thm | ④ |
 | `le_order_subst_coupling_pow` | Derivatives.Divisibility.NormalForm:241 | thm | ③③′ |
 | `norm_coeff_expSubst_smul_le_one` | Derivatives.Divisibility.NormalForm:131 | thm | ⓪③③′④ |
 | `normalPrefactor` | Derivatives.Divisibility.NormalForm:169 | def | ③③′④ |
 | `partnerPowerSum` | Derivatives.Divisibility.NormalForm:303 | def | ④ |
 | `rescale_coupling` | Derivatives.Divisibility.NormalForm:75 | thm | ③③′④ |
 | `rescale_couplingSum` | Derivatives.Divisibility.NormalForm:117 | thm | ③③′④ |
-| `residue_coeff_pderiv_couplingSum` | Derivatives.Divisibility.NormalForm:405 | thm | ④ |
-| `residue_coeff_pderiv_couplingSum_eq` | Derivatives.Divisibility.NormalForm:389 | thm | ④ |
+| `residue_coeff_pderiv_couplingSum` | Derivatives.Divisibility.NormalForm:412 | thm | ④ |
+| `residue_coeff_pderiv_couplingSum_eq` | Derivatives.Divisibility.NormalForm:396 | thm | ④ |
 | `subst_coupling` | Derivatives.Divisibility.NormalForm:69 | thm | ③③′④ |
 | `subst_expSubst` | Derivatives.Divisibility.NormalForm:62 | thm | ⓪③③′④ |
-| `summable_smul_partnerPowerSum` | Derivatives.Divisibility.NormalForm:355 | thm | ④ |
-| `CMLattice.coeff_two_mul_taylorVia_translatedX_pow` | Derivatives.FormalGroup.FrobeniusCongruence:370 | thm | ⓪③③′④ |
-| `CMLattice.derivative_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:311 | thm | ⓪③③′④ |
-| `CMLattice.derivative_pow_mul_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:324 | thm | ⓪③③′④ |
-| `CMLattice.derivative_taylorVia_translatedX_sq` | Derivatives.FormalGroup.FrobeniusCongruence:303 | thm | ⓪③③′④ |
-| `CMLattice.exists_negLogTheta_frobenius_congruence` | Derivatives.FormalGroup.FrobeniusCongruence:259 | thm | ⓪③③′④ |
-| `CMLattice.exists_rescale_theta_eq_pow_mul_aeval` | Derivatives.FormalGroup.FrobeniusCongruence:146 | thm | ⓪③③′④ |
-| `CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul` | Derivatives.FormalGroup.FrobeniusCongruence:225 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:380 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_pow_taylorVia_translatedX_recursion_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:347 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:201 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:417 | thm | ⓪③③′④ |
-| `CMLattice.norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:172 | thm | ⓪③③′④ |
+| `summable_smul_partnerPowerSum` | Derivatives.Divisibility.NormalForm:362 | thm | ④ |
+| `support_of_coeff_partnerPowerSum_ne_zero` | Derivatives.Divisibility.NormalForm:338 | thm | ④ |
+| `support_of_residue_coeff_pderiv_ne_zero` | Derivatives.Divisibility.NormalForm:430 | thm | ④ |
+| `CMLattice.coeff_two_mul_taylorVia_translatedX_pow` | Derivatives.FormalGroup.FrobeniusCongruence:387 | thm | ⓪③③′④ |
+| `CMLattice.derivative_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:328 | thm | ⓪③③′④ |
+| `CMLattice.derivative_pow_mul_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:341 | thm | ⓪③③′④ |
+| `CMLattice.derivative_taylorVia_translatedX_sq` | Derivatives.FormalGroup.FrobeniusCongruence:320 | thm | ⓪③③′④ |
+| `CMLattice.negLogThetaFrobeniusQuotient` | Derivatives.FormalGroup.FrobeniusCongruence:270 | def | ⓪③③′④ |
+| `CMLattice.negLogThetaFrobeniusQuotient_spec` | Derivatives.FormalGroup.FrobeniusCongruence:276 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:397 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_pow_taylorVia_translatedX_recursion_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:364 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:207 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:434 | thm | ⓪③③′④ |
+| `CMLattice.norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:178 | thm | ⓪③③′④ |
+| `CMLattice.rescaledThetaPolynomial` | Derivatives.FormalGroup.FrobeniusCongruence:146 | def | ⓪③③′④ |
+| `CMLattice.rescaledThetaPolynomial_spec` | Derivatives.FormalGroup.FrobeniusCongruence:152 | thm | ⓪③③′④ |
+| `CMLattice.thetaFrobeniusRemainder` | Derivatives.FormalGroup.FrobeniusCongruence:231 | def | ⓪③③′④ |
+| `CMLattice.thetaFrobeniusRemainder_spec` | Derivatives.FormalGroup.FrobeniusCongruence:237 | thm | ⓪③③′④ |
 | `lt_primeNorm_of_chiK_eq_neg_one` | Derivatives.FormalGroup.FrobeniusCongruence:68 | thm | ⓪③③′④ |
 | `ne_two_of_chiK_ne_one` | Derivatives.FormalGroup.FrobeniusCongruence:55 | thm | ⓪③③′④ |
 | `norm_piPrime_le_norm_mul_succ` | Derivatives.FormalGroup.FrobeniusCongruence:129 | thm | ⓪③③′④ |
@@ -73,13 +76,13 @@
 | `rescale_subst_linearSeries_coe` | Derivatives.FormalGroup.ThetaProducts:357 | thm | ⓪③③′④ |
 | `seriesToCp_subst` | Derivatives.FormalGroup.ThetaProducts:366 | thm | ⓪③③′④ |
 
-⓪ の閉包（New）172。ほかの評価との共通部分：
+⓪ の閉包（New）175。ほかの評価との共通部分：
 
 | 評価 | 閉包（New） | ⓪ と共通 | 共通部分のフォルダ |
 |---|---:|---:|---:|
-| ① | 237 | 54 | New.Reduction.Data（39）、New.Derivatives.Field（14）、New.Derivatives.Vacuum（1） |
-| ② | 461 | 65 | New.Reduction.Data（43）、New.Derivatives.Field（21）、New.Derivatives.Vacuum（1） |
-| ③ | 457 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
-| ③′ | 477 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
-| ④ | 728 | 172 | New.Derivatives.FormalGroup（97）、New.Reduction.Data（43）、New.Derivatives.Field（22）、New.Derivatives.Divisibility（9） |
+| ① | 235 | 54 | New.Reduction.Data（39）、New.Foundation.Fields（14）、New.Derivatives.Vacuum（1） |
+| ② | 458 | 65 | New.Reduction.Data（43）、New.Foundation.Fields（21）、New.Derivatives.Vacuum（1） |
+| ③ | 466 | 175 | New.Derivatives.FormalGroup（100）、New.Reduction.Data（43）、New.Foundation.Fields（22）、New.Derivatives.Divisibility（9） |
+| ③′ | 486 | 175 | New.Derivatives.FormalGroup（100）、New.Reduction.Data（43）、New.Foundation.Fields（22）、New.Derivatives.Divisibility（9） |
+| ④ | 732 | 175 | New.Derivatives.FormalGroup（100）、New.Reduction.Data（43）、New.Foundation.Fields（22）、New.Derivatives.Divisibility（9） |
 

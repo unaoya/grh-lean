@@ -31,6 +31,10 @@ complex and the infinite places carry Lebesgue measure, it is the volume of the 
 adeles for which the quotient of the adeles by E has total mass one. -/
 def volÔ : NNReal := 2 ^ InfinitePlace.nrComplexPlaces E / ‖NumberField.discr E‖₊.sqrt
 
+variable {E} in
+@[simp]
+lemma volÔ_ne_zero : volÔ E ≠ 0 := by simp [volÔ, discr_ne_zero]
+
 end New
 
 end
@@ -70,6 +74,11 @@ instance (priority := low) : PlaceEmbedding E where
   Φ := InfinitePlace.embedding
   mk_Φ := InfinitePlace.mk_embedding
 
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
 variable [NumberField E]
 
 /-- A number field is integral over `ℚ`. The instance `Star E` on a CM field needs this fact, and
@@ -77,6 +86,27 @@ instance search is too slow to find it. -/
 instance isIntegral_rat : Algebra.IsIntegral ℚ E := .of_finite ℚ E
 
 instance : DecidableEq (InfinitePlace E) := Classical.decEq _
+
+section CMConjugation
+
+open IsCMField
+
+variable {E} [IsCMField E]
+
+instance instStarRingRingOfIntegers_lib : StarRing (𝓞 E) where
+  star := ringOfIntegersComplexConj E
+  star_involutive := by aesop_cat
+  star_mul := by grind
+  star_add := by grind
+
+@[simp, norm_cast] lemma coe_star_ringOfIntegers (x : 𝓞 E) : star x = star x.val := rfl
+
+/-- A complex embedding φ of a CM field E commutes with complex conjugation: φ (x̄) is the complex
+conjugate of φ x. -/
+@[simp] lemma map_star_complex (φ : E →+* ℂ) (x : E) : φ (star x) = star (φ x) :=
+  complexEmbedding_complexConj ..
+
+end CMConjugation
 
 end New
 

@@ -127,47 +127,76 @@ lemma v_eq_one_of_map_selfDualAddChar {t : 𝔸f E}
     v_uniformizer_inv_mul_le_one_iff]
   simp
 
-/-- If `R ∩ R̄ = ∅` and `b b̄` is a unit at every finite place, then `b` is the product of an adele
-of norm one and a unit `a` of the ring `Ô` of integral finite adeles that equals 1 at the places of
-`R` (`idem R` is the idempotent adele that is 1 exactly at `R`). -/
-lemma exists_unitary_mul_unit {b : 𝔸f E} {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)
-    (hb : ∀ w : FinPlace E, Valued.v ((b * star b) w) = 1) :
-    ∃ (u : unitary (𝔸f E)) (a : (Ô E)ˣ), b = u.val * a.val ∧ idem R * a.val = idem R := by
-  -- A unit `x` of `Ô` has the norm of `b`. It is changed to a unit `a` of the same norm that is
-  -- `1` on `R`, and then `u = b / a`.
-  obtain ⟨x, hx⟩ : ∃ x : (Ô E)ˣ, star x.val.val * x.val.val = b * star b :=
-    exists_unit_star_mul_self_eq (star_mul_star b b) hb
-  -- `cut y` is `1` on `R`, `y ȳ` on `R̄` and `y` elsewhere; it is multiplicative and has
-  -- the same norm as `y`.
+/-- Set the unit to one on `R` and transfer its norm to the conjugate places.
+Rewritten from `exists_unitary_mul_unit`. -/
+noncomputable def cutUnitaryFactor (R : Set (FinPlace E)) (y : 𝔸f E) : 𝔸f E :=
+  y + idem R * (1 - y) - star (idem R * (1 - y)) * y
+
+/-- The cut of an integral adele is integral. Rewritten from `exists_unitary_mul_unit`. -/
+lemma cutUnitaryFactor_mem (R : Set (FinPlace E)) {y : 𝔸f E} (hy : y ∈ Ô E) :
+    cutUnitaryFactor R y ∈ Ô E := by
+  have h_part : idem R * (1 - y) ∈ Ô E := mul_mem (idem_mem_Ô R) (sub_mem (one_mem _) hy)
+  exact sub_mem (add_mem hy h_part) (mul_mem (star_mem_Ô h_part) hy)
+
+/-- Cutting a unit and its inverse gives inverse integral elements.
+Rewritten from `exists_unitary_mul_unit`. -/
+lemma cutUnitaryFactor_mul_inv {R : Set (FinPlace E)} (hR : R.IsConjDisjoint) (x : (Ô E)ˣ) :
+    cutUnitaryFactor R x.val * cutUnitaryFactor R x⁻¹.val = 1 := by
   let e : 𝔸f E := idem R
   have h_idem : e * e = e := idem_mul_self R
   have h_idem_star : star e * star e = star e := by rw [← star_mul', h_idem]
   have h_disj : e * star e = 0 := idem_mul_star hR
-  let cut (y : 𝔸f E) : 𝔸f E := y + e * (1 - y) - star (e * (1 - y)) * y
-  have h_mem {y : 𝔸f E} (hy : y ∈ Ô E) : cut y ∈ Ô E :=
-    have h_part : e * (1 - y) ∈ Ô E := mul_mem (idem_mem_Ô R) (sub_mem (one_mem _) hy)
-    sub_mem (add_mem hy h_part) (mul_mem (star_mem_Ô h_part) hy)
-  have h_norm (y : 𝔸f E) : cut y * star (cut y) = y * star y := by
-    simp only [cut, star_sub, star_add, star_mul', star_star, star_one]
-    grind -- uses that `e` and `star e` are orthogonal idempotents
-  have h_mul (y z : 𝔸f E) : cut y * cut z = cut (y * z) := by
-    simp only [cut, star_sub, star_mul', star_one]
+  have h_mul (y z : 𝔸f E) : cutUnitaryFactor R y * cutUnitaryFactor R z = cutUnitaryFactor R (y * z) := by
+    simp only [cutUnitaryFactor, ← show e = idem R from rfl, star_sub, star_mul', star_one]
     grind
-  have h_cut_on (y : 𝔸f E) : e * cut y = e := by
-    simp only [cut, star_mul']
+  rw [h_mul, ← Subring.coe_mul, x.mul_inv, Subring.coe_one]
+  simp [cutUnitaryFactor]
+
+/-- The integral factor obtained from a unit with the prescribed norm.
+Rewritten from `exists_unitary_mul_unit`. -/
+noncomputable def integralUnitFactor {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)
+    (x : (Ô E)ˣ) : (Ô E)ˣ :=
+  .mkOfMulEqOne ⟨cutUnitaryFactor R x.val, cutUnitaryFactor_mem R x.val.2⟩
+    ⟨cutUnitaryFactor R x⁻¹.val, cutUnitaryFactor_mem R x⁻¹.val.2⟩ (Subtype.ext (cutUnitaryFactor_mul_inv hR x))
+
+/-- The quotient by the integral factor has norm one. Rewritten from `exists_unitary_mul_unit`. -/
+lemma unitaryFactor_norm {b : 𝔸f E} {R : Set (FinPlace E)} (hR : R.IsConjDisjoint) {x : (Ô E)ˣ}
+    (hx : star x.val.val * x.val.val = b * star b) :
+    b * cutUnitaryFactor R x⁻¹.val * star (b * cutUnitaryFactor R x⁻¹.val) = 1 := by
+  let e : 𝔸f E := idem R
+  have h_idem : e * e = e := idem_mul_self R
+  have h_idem_star : star e * star e = star e := by rw [← star_mul', h_idem]
+  have h_disj : e * star e = 0 := idem_mul_star hR
+  have h_norm (y : 𝔸f E) :
+      cutUnitaryFactor R y * star (cutUnitaryFactor R y) = y * star y := by
+    simp only [cutUnitaryFactor, ← show e = idem R from rfl, star_sub, star_add, star_mul', star_star, star_one]
     grind
-  have h_inv : cut x.val * cut x⁻¹.val = 1 := by
-    simp only [h_mul, ← Subring.coe_mul, x.mul_inv, Subring.coe_one]
-    simp [cut]
-  let a : (Ô E)ˣ := .mkOfMulEqOne ⟨_, h_mem x.val.2⟩ ⟨_, h_mem x⁻¹.val.2⟩ (Subtype.ext h_inv)
-  -- `a` has the norm of `x`, which is that of `b`, so `b / a` has norm `1`.
-  have h_norm_x : cut x.val * star (cut x.val) = b * star b := by rw [h_norm, mul_comm, hx]
-  have h_unitary : b * cut x⁻¹.val * star (b * cut x⁻¹.val) = 1 := by
-    rw [star_mul', mul_mul_mul_comm, ← h_norm_x, mul_mul_mul_comm, ← star_mul', h_inv, star_one,
-      one_mul]
-  have h_eq : b = b * cut x⁻¹.val * cut x.val := by
-    rw [mul_assoc, mul_comm (cut x⁻¹.val), h_inv, mul_one]
-  exact ⟨⟨b * cut x⁻¹.val, (mul_comm _ _).trans h_unitary, h_unitary⟩, a, h_eq, h_cut_on _⟩
+  have h_norm_x : cutUnitaryFactor R x.val * star (cutUnitaryFactor R x.val) = b * star b := by
+    rw [h_norm, mul_comm, hx]
+  rw [star_mul', mul_mul_mul_comm, ← h_norm_x, mul_mul_mul_comm, ← star_mul',
+    cutUnitaryFactor_mul_inv hR x, star_one, one_mul]
+
+/-- The unitary factor obtained after dividing out the integral unit.
+Rewritten from `exists_unitary_mul_unit`. -/
+noncomputable def unitaryFactor (b : 𝔸f E) {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)
+    (x : (Ô E)ˣ) (hx : star x.val.val * x.val.val = b * star b) : unitary (𝔸f E) :=
+  ⟨b * cutUnitaryFactor R x⁻¹.val, (mul_comm _ _).trans (unitaryFactor_norm hR hx), unitaryFactor_norm hR hx⟩
+
+/-- The two factors multiply to the input, and the integral factor is one on `R`.
+Rewritten from `exists_unitary_mul_unit`. -/
+lemma unitaryFactor_spec (b : 𝔸f E) {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)
+    (x : (Ô E)ˣ) (hx : star x.val.val * x.val.val = b * star b) :
+    b = (unitaryFactor b hR x hx).val * (integralUnitFactor hR x).val ∧
+      idem R * (integralUnitFactor hR x).val = idem R := by
+  constructor
+  · change b = b * cutUnitaryFactor R x⁻¹.val * cutUnitaryFactor R x.val
+    rw [mul_assoc, mul_comm (cutUnitaryFactor R x⁻¹.val), cutUnitaryFactor_mul_inv hR x, mul_one]
+  · let e : 𝔸f E := idem R
+    have h_idem : e * e = e := idem_mul_self R
+    have h_disj : e * star e = 0 := idem_mul_star hR
+    change e * cutUnitaryFactor R x.val = e
+    simp only [cutUnitaryFactor, ← show e = idem R from rfl, star_mul']
+    grind
 
 /-! ### Maps that scale finite translations -/
 
@@ -262,10 +291,16 @@ lemma omega_inv_comp {u : unitary (𝔸f E)} {a : 𝔸f E} (hL : V.ScalesTransla
     rw [hL.map_rho hf, omega_rho, mulVec_finVec, ← h_scalar]
     rfl
 
-/-- If `L` scales finite translations by a unit of the ring `Ô` of integral finite adeles, it sends
-the vacuum vector `vacElem` to a multiple of itself. -/
-lemma exists_map_vacElem_of_unit {a : (Ô E)ˣ} (hL : V.ScalesTranslations σ a.val.val L) :
-    ∃ c : ℂ, L V.vacElem = c • V.vacElem := by
+/-- The coefficient of the vacuum in its image under `L`.
+Rewritten from `exists_map_vacElem_of_unit`. -/
+noncomputable def vacuumImageCoefficient
+    (L : 𝒮 V →ₛₗ[σ] 𝒮 V) : ℂ :=
+  V.dataInner V.vacElem (L V.vacElem)
+
+/-- A map scaling translations by an integral unit acts by its coefficient on the vacuum.
+Rewritten from `exists_map_vacElem_of_unit`. -/
+lemma vacuumImageCoefficient_spec {a : (Ô E)ˣ} (hL : V.ScalesTranslations σ a.val.val L) :
+    L V.vacElem = vacuumImageCoefficient L • V.vacElem := by
   -- The translations by the lattice fix the vacuum, hence its image.
   have h_fix (y : n → 𝔸f E) (hy : y ∈ stdLattice E n) :
       V.finHeisenbergOp y (L V.vacElem) = L V.vacElem :=
@@ -274,7 +309,8 @@ lemma exists_map_vacElem_of_unit {a : (Ô E)ˣ} (hL : V.ScalesTranslations σ a.
       _ = L (V.finHeisenbergOp (a⁻¹.val.val • y) V.vacElem) :=
         (hL.map_finHeisenbergOp vacElem_mem_finitePart _).symm
       _ = L V.vacElem := by rw [finHeisenbergOp_vacElem (smul_mem_stdLattice a⁻¹.val.2 hy)]
-  simpa [Prod.mk_one_one] using exists_eq_smul_omega_vacElem (g := 1)
+  simpa [vacuumImageCoefficient, omegaVacuumCoefficient, Prod.mk_one_one] using
+    omegaVacuumCoefficient_spec (g := 1)
     (hL.map_mem vacElem_mem_finitePart) (by simpa using h_fix)
 
 /-- If `L` scales finite translations by a unit of `Ô`, then `L ω(g) = (σ (Δ g) / Δ g) ω(g) L` on
@@ -283,7 +319,8 @@ multiplier of the Weil representation `ω`, and `multiplierRatio σ g` is this f
 lemma map_omega_of_unit {a : (Ô E)ˣ} (hL : V.ScalesTranslations σ a.val.val L) (g : Gf E n)
     (hf : f ∈ V.finitePart) :
     L (V.ω (1, g) f) = multiplierRatio σ g • V.ω (1, g) (L f) := by
-  obtain ⟨c, hc⟩ := hL.exists_map_vacElem_of_unit
+  let c := vacuumImageCoefficient L
+  have hc := hL.vacuumImageCoefficient_spec
   -- For the vacuum, expand `ω(g) vacElem` into translates over the finitely many cosets of `Λ'`;
   -- `L` multiplies their sum by `c`, as `a` permutes the cosets.
   let Λ : AddSubgroup (n → 𝔸f E) := stdLattice E n
@@ -361,8 +398,10 @@ lemma map_schrodingerOp_of_map_vacElem {a : 𝔸f E} (hL : V.ScalesTranslations 
 is `1` on `R`. -/
 lemma exists_eq_unitary_mul_unit (hL : V.ScalesTranslations σ b L) {R : Set (FinPlace E)}
     (hR : R.IsConjDisjoint) :
-    ∃ (u : unitary (𝔸f E)) (a : (Ô E)ˣ), b = u.val * a.val ∧ idem R * a.val = idem R :=
-  exists_unitary_mul_unit hR (v_eq_one_of_map_selfDualAddChar hL.map_selfDualAddChar)
+    ∃ (u : unitary (𝔸f E)) (a : (Ô E)ˣ), b = u.val * a.val ∧ idem R * a.val = idem R := by
+  obtain ⟨x, hx⟩ := exists_unit_star_mul_self_eq (star_mul_star b b)
+    (v_eq_one_of_map_selfDualAddChar hL.map_selfDualAddChar)
+  exact ⟨unitaryFactor b hR x hx, integralUnitFactor hR x, unitaryFactor_spec b hR x hx⟩
 
 /-- Suppose the `σ`-semilinear map `L` on 𝒮(V) scales finite translations by the finite adele `b`:
 it keeps the finite part spanned by the translates of the vacuum, turns the translation by `x` into
@@ -388,10 +427,33 @@ theorem map_omega (hL : V.ScalesTranslations σ b L) (g : Gf E n) (hf : f ∈ V.
   simpa [rep_apply_apply, (Seesaw.commute_scalarFin g).left_comm, Prod.mk_one_one] using
     congrArg (V.ω (1, scalarFin n u)) h_unit
 
+/-- The vacuum coefficient after undoing the unitary part of a semilinear map.
+Rewritten from `exists_map_schrodingerOp`. -/
+noncomputable def schrodingerVacuumCoeff (L : 𝒮 V →ₛₗ[σ] 𝒮 V) (u : unitary (𝔸f E)) : ℂ :=
+  vacuumImageCoefficient ((V.ω (1, (scalarFin n u)⁻¹)).toLinearMap ∘ₛₗ L)
+
+/-- After the unitary factor is supplied, the Schrödinger formula has a specified coefficient.
+Rewritten from `exists_map_schrodingerOp`. -/
+theorem map_schrodingerOp_of_factors {R : Set (FinPlace E)} (hR : R.IsConjDisjoint)
+    {u : unitary (𝔸f E)} {a : (Ô E)ˣ} (hL : V.ScalesTranslations σ (u.val * a.val.val) L)
+    (ha : idem R * a.val.val = idem R) :
+    L V.vacElem = schrodingerVacuumCoeff L u • V.ω (1, scalarFin n u) V.vacElem ∧
+      ∀ Ψ : (n → 𝔸f E) → ℂ, IsSchwartzBruhat R Ψ →
+        L (V.schrodingerOp R Ψ V.vacElem) = schrodingerVacuumCoeff L u • V.ω (1, scalarFin n u)
+          (V.schrodingerOp R (σ ∘ Ψ) V.vacElem) := by
+  let c := schrodingerVacuumCoeff L u
+  have hc := hL.omega_inv_comp.vacuumImageCoefficient_spec
+  have h_move {f f' : 𝒮 V} (h : V.ω (1, (scalarFin n u)⁻¹) (L f) = c • f') :
+      L f = c • V.ω (1, scalarFin n u) f' := by
+    simpa [rep_apply_apply, Prod.mk_one_one] using congrArg (V.ω (1, scalarFin n u)) h
+  exact ⟨h_move hc, fun Ψ hΨ ↦ h_move
+    (hL.omega_inv_comp.map_schrodingerOp_of_map_vacElem hR ha hc hΨ)⟩
+
 /-- Let `L` be `σ`-semilinear and scale finite translations, and let `R` be a set of places disjoint
 from its conjugate. There are a number `c` and a unitary adele `u`, acting as a scalar matrix, with
 `L vacElem = c ω(u) vacElem` and `L (Ψ ⊗ vacElem) = c ω(u) ((σ ∘ Ψ) ⊗ vacElem)` for all `Ψ`
-Schwartz–Bruhat above `R`, where `Ψ ⊗` is `V.schrodingerOp R Ψ`. -/
+Schwartz–Bruhat above `R`, where `Ψ ⊗` is `V.schrodingerOp R Ψ`.
+HANDOFF: use `schrodingerVacuumCoeff` and `map_schrodingerOp_of_factors` with supplied factors. -/
 theorem exists_map_schrodingerOp (hL : V.ScalesTranslations σ b L) {R : Set (FinPlace E)}
     (hR : R.IsConjDisjoint) :
     ∃ (c : ℂ) (u : unitary (𝔸f E)),
@@ -401,12 +463,7 @@ theorem exists_map_schrodingerOp (hL : V.ScalesTranslations σ b L) {R : Set (Fi
           (V.schrodingerOp R (σ ∘ Ψ) V.vacElem) := by
   -- Write `b = u a` with `a = 1` on `R`, and apply `ω(u)` to the laws for `ω(u)⁻¹ L`.
   obtain ⟨u, a, rfl, ha⟩ := hL.exists_eq_unitary_mul_unit hR
-  obtain ⟨c, hc⟩ := hL.omega_inv_comp.exists_map_vacElem_of_unit
-  have h_move {f f' : 𝒮 V} (h : V.ω (1, (scalarFin n u)⁻¹) (L f) = c • f') :
-      L f = c • V.ω (1, scalarFin n u) f' := by
-    simpa [rep_apply_apply, Prod.mk_one_one] using congrArg (V.ω (1, scalarFin n u)) h
-  exact ⟨c, u, h_move hc, fun Ψ hΨ ↦ h_move
-    (hL.omega_inv_comp.map_schrodingerOp_of_map_vacElem hR ha hc hΨ)⟩
+  exact ⟨schrodingerVacuumCoeff L u, u, hL.map_schrodingerOp_of_factors hR ha⟩
 
 end Space.ScalesTranslations
 

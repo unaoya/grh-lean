@@ -349,20 +349,51 @@ lemma Parameters.sparsePlaces_spec (P : Parameters) {s n L : ℕ} {W : ℝ} (hn 
       exact h_card
     _ = #T * W ^ 6 := by ring
 
-/-- Pigeonhole in the class group: given `h + 1` pairs `(I i, J i)` of finite places with
-`I i * J i` principal, `h` the class number, there are `i ≠ j` with `I i * J j` principal. -/
-lemma exists_ne_isPrincipal_mul {K : Type*} [Field K] [NumberField K]
+/-- The ideal class of a finite place. -/
+noncomputable def primePlaceClass {K : Type*} [Field K] [NumberField K]
+    (v : FinPlace K) : ClassGroup (𝓞 K) :=
+  mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
+
+/-- Ordered pairs of indices for a family of `h + 1` finite places. -/
+def primePlacePairs (h : ℕ) : List (Fin (h + 1) × Fin (h + 1)) :=
+  (List.finRange (h + 1)).flatMap fun i ↦ (List.finRange (h + 1)).map fun j ↦ (i, j)
+
+open scoped Classical in
+/-- The first pair of distinct indices whose prime ideals have the same ideal class.
+Rewritten from `New.exists_ne_isPrincipal_mul`. -/
+noncomputable def firstRepeatedPrimeClass {K : Type*} [Field K] [NumberField K]
+    (I : Fin (classNumber K + 1) → FinPlace K) : Fin (classNumber K + 1) × Fin (classNumber K + 1) :=
+  ((primePlacePairs (classNumber K)).find? fun ij ↦
+    decide (ij.1 ≠ ij.2 ∧ primePlaceClass (I ij.1) = primePlaceClass (I ij.2))).getD (0, 0)
+
+open scoped Classical in
+/-- Pigeonhole ensures that the first pair of repeated classes yields a principal product. -/
+lemma firstRepeatedPrimeClass_spec {K : Type*} [Field K] [NumberField K]
     {I J : Fin (classNumber K + 1) → FinPlace K}
     (h_principal : ∀ i : Fin (classNumber K + 1), ((I i).asIdeal * (J i).asIdeal).IsPrincipal) :
-    ∃ i j : Fin (classNumber K + 1), i ≠ j ∧ ((I i).asIdeal * (J j).asIdeal).IsPrincipal := by
-  -- two of the `I i` have the same class, and the class of `J j` is the inverse of that of `I j`
-  let c (v : FinPlace K) : ClassGroup (𝓞 K) :=
-    mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
-  have h_iff (v w : FinPlace K) : (v.asIdeal * w.asIdeal).IsPrincipal ↔ c v * c w = 1 := by
-    simp only [c, ← map_mul, MulMemClass.mk_mul_mk, mk0_eq_one_iff]
-  obtain ⟨i, j, hij, h_same : c (I i) = c (I j)⟩ :=
-    Fintype.exists_ne_map_eq_of_card_lt (c ∘ I) (by simp [← classNumber.eq_1])
-  exact ⟨i, j, hij, by simpa only [h_iff, h_same] using h_principal j⟩
+    let ij := firstRepeatedPrimeClass I
+    ij.1 ≠ ij.2 ∧ ((I ij.1).asIdeal * (J ij.2).asIdeal).IsPrincipal := by
+  let test (ij : Fin (classNumber K + 1) × Fin (classNumber K + 1)) :=
+    decide (ij.1 ≠ ij.2 ∧ primePlaceClass (I ij.1) = primePlaceClass (I ij.2))
+  obtain ⟨i, j, hij, h_same⟩ :=
+    Fintype.exists_ne_map_eq_of_card_lt (primePlaceClass ∘ I) (by simp [← classNumber.eq_1])
+  have h_mem : (i, j) ∈ primePlacePairs (classNumber K) :=
+    List.mem_flatMap.mpr ⟨i, List.mem_finRange i,
+      List.mem_map.mpr ⟨j, List.mem_finRange j, rfl⟩⟩
+  have h_iff (v w : FinPlace K) :
+      (v.asIdeal * w.asIdeal).IsPrincipal ↔ primePlaceClass v * primePlaceClass w = 1 := by
+    simp only [primePlaceClass, ← map_mul, MulMemClass.mk_mul_mk, mk0_eq_one_iff]
+  cases h_find : (primePlacePairs (classNumber K)).find? test with
+  | none =>
+    exact ((List.find?_eq_none.mp h_find _ h_mem) (decide_eq_true ⟨hij, h_same⟩)).elim
+  | some ij =>
+    have h_first : firstRepeatedPrimeClass I = ij := congrArg (fun o ↦ o.getD (0, 0)) h_find
+    have h_test : test ij = true := List.find?_some h_find
+    obtain ⟨hne, heq⟩ : ij.1 ≠ ij.2 ∧ primePlaceClass (I ij.1) = primePlaceClass (I ij.2) :=
+      of_decide_eq_true h_test
+    dsimp only
+    rw [h_first]
+    exact ⟨hne, by simpa only [h_iff, heq] using h_principal ij.2⟩
 
 /-- The conditions on each of the two primes `p₀`, `p₁` of admissible data, whose product
 `M = p₀ p₁` is called the principal level: `p` is a prime `≡ 1` modulo `q₂² = P.q₂ s ^ 2` in
@@ -383,6 +414,36 @@ lemma Parameters.IsPrincipalLevelPrime.mul_mem_Icc {P : Parameters} {s p₀ p₁
   ⟨by grw [Nat.cast_mul, ← hp₀.mem_Icc.1, ← hp₁.mem_Icc.1, ← pow_add],
     by grw [Nat.cast_mul, hp₀.mem_Icc.2, hp₁.mem_Icc.2, ← pow_add]⟩
 
+open scoped Classical in
+/-- The first prime in the specified logarithmic window and congruence class.
+Rewritten from `New.Parameters.exists_prime_log_mem_Icc_mul_star_eq`. -/
+noncomputable def firstPrimeInLogWindow (m : ℕ) (L U : ℝ) : ℕ :=
+  ((List.range (⌊exp U⌋₊ + 1)).find? fun n ↦
+    decide (n.Prime ∧ n ≡ 1 [MOD m] ∧ L ≤ log n ∧ log n ≤ U)).getD 0
+
+open scoped Classical in
+/-- An existing prime in the window ensures that the bounded search succeeds. -/
+lemma firstPrimeInLogWindow_spec {m : ℕ} {L U : ℝ}
+    (h_exists : ∃ n : ℕ, n.Prime ∧ n ≡ 1 [MOD m] ∧ log n ∈ Set.Icc L U) :
+    let N := firstPrimeInLogWindow m L U
+    N.Prime ∧ N ≡ 1 [MOD m] ∧ log N ∈ Set.Icc L U := by
+  obtain ⟨n, hp, hmod, hL, hU⟩ := h_exists
+  let test (j : ℕ) := decide (j.Prime ∧ j ≡ 1 [MOD m] ∧ L ≤ log j ∧ log j ≤ U)
+  let candidates := List.range (⌊exp U⌋₊ + 1)
+  have hn_pos : (0 : ℝ) < n := by exact_mod_cast hp.pos
+  have hn : n ≤ ⌊exp U⌋₊ := Nat.le_floor ((log_le_iff_le_exp hn_pos).1 hU)
+  have h_mem : n ∈ candidates := List.mem_range.2 (Nat.lt_succ_of_le hn)
+  have h_test : test n = true := decide_eq_true ⟨hp, hmod, hL, hU⟩
+  cases h_find : candidates.find? test with
+  | none => exact False.elim ((List.find?_eq_none.mp h_find _ h_mem) h_test)
+  | some N =>
+    have h_result := List.find?_some h_find
+    have h_first : firstPrimeInLogWindow m L U = N :=
+      congrArg (fun o ↦ o.getD 0) h_find
+    dsimp only
+    rw [h_first]
+    exact of_decide_eq_true h_result
+
 /-- The primes `p₀`, `p₁`. Let `0 < W` and `(2 h + 2) W ≤ L`, with `h` the class number of `K`.
 If each window `[U, U + W]` with `10 L ≤ U ≤ 11 L` holds the logarithm of a prime `≡ 1` modulo
 `q₂² = P.q₂ s ^ 2`, there are two distinct such primes `p₀`, `p₁` in `[b ^ 10, b ^ 11]`,
@@ -402,7 +463,15 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
   have h_exists (i : Fin (classNumber P.K + 1)) : ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧
       log p ∈ Set.Icc (10 * L + 2 * i * W) (10 * L + 2 * i * W + W) :=
     h_window (10 * L + 2 * i * W) ⟨by linarith [h_shift i], by linarith [h_shift i]⟩
-  choose p hp h_mod h_log using h_exists
+  let p (i : Fin (classNumber P.K + 1)) :=
+    firstPrimeInLogWindow (P.q₂ s ^ 2) (10 * L + 2 * i * W) (10 * L + 2 * i * W + W)
+  have hp (i : Fin (classNumber P.K + 1)) : (p i).Prime :=
+    (firstPrimeInLogWindow_spec (h_exists i)).1
+  have h_mod (i : Fin (classNumber P.K + 1)) : p i ≡ 1 [MOD P.q₂ s ^ 2] :=
+    (firstPrimeInLogWindow_spec (h_exists i)).2.1
+  have h_log (i : Fin (classNumber P.K + 1)) :
+      log (p i) ∈ Set.Icc (10 * L + 2 * i * W) (10 * L + 2 * i * W + W) :=
+    (firstPrimeInLogWindow_spec (h_exists i)).2.2
   have h_level (i : Fin (classNumber P.K + 1)) : P.IsPrincipalLevelPrime s L (p i) := by
     have hp_pos : (0 : ℝ) < p i := mod_cast (hp i).pos
     refine ⟨hp i, h_mod i, ?_⟩
@@ -414,22 +483,29 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
     have h_lower : 10 * L + 2 * j * W ≤ log (p i) := by simpa only [h_eq] using (h_log j).1
     nlinarith only [hW, (h_log i).2, h_lower, hij]
   -- each `p i` is `≡ 1` mod `q₁ d`, so it splits in `K` as `I i * J i`
-  have h_split (i : Fin (classNumber P.K + 1)) : ∃ I J : FinPlace P.K,
-      I.q = p i ∧ J.q = p i ∧ Ideal.span {↑(p i)} = I.asIdeal * J.asIdeal := by
-    have : Fact (p i).Prime := ⟨hp i⟩
-    obtain ⟨I, hI⟩ := FinPlace.exists_natCast_mem P.K (p i)
-    have hI_norm : I.q = p i := by
-      simp [q_eq_iff_chiK_ne_neg_one I hI,
+  have h_place (i : Fin (classNumber P.K + 1)) :
+      ∃ I : FinPlace P.K, (p i : 𝓞 P.K) ∈ I.asIdeal := by
+    letI : Fact (p i).Prime := ⟨hp i⟩
+    exact FinPlace.exists_natCast_mem P.K (p i)
+  choose I hI using h_place
+  let J (i : Fin (classNumber P.K + 1)) : FinPlace P.K :=
+    letI : Fact (p i).Prime := ⟨hp i⟩
+    cofactorPlace (I i) (hI i)
+  have h_split (i : Fin (classNumber P.K + 1)) :
+      (I i).q = p i ∧ (J i).q = p i ∧ Ideal.span {↑(p i)} = (I i).asIdeal * (J i).asIdeal := by
+    letI : Fact (p i).Prime := ⟨hp i⟩
+    have hI_norm : (I i).q = p i := by
+      simp [q_eq_iff_chiK_ne_neg_one (I i) (hI i),
         P.chiK_eq_one_of_modEq_one ((h_mod i).of_dvd (P.q₁_mul_d_dvd_q₂.pow two_ne_zero))]
-    obtain ⟨J, -, ⟨-, h_inert : I.q = p i ^ 2⟩ | h_two⟩ := prime_inert_or_eq_mul I hI
-    -- the inert case would give `p i = p i ^ 2`
-    exacts [by nlinarith only [hI_norm, h_inert, (hp i).one_lt], ⟨I, J, h_two⟩]
-  choose I J hI hJ hIJ using h_split
+    obtain ⟨-, h_inert : (I i).q = p i ^ 2⟩ | h_two := (cofactorPlace_spec (I i) (hI i)).2
+    · nlinarith only [hI_norm, h_inert, (hp i).one_lt]
+    · exact h_two
   -- pigeonhole: some `I i * J j` with `i ≠ j` is principal; a generator has norm `p i * p j`
-  obtain ⟨i, j, hij : i ≠ j, α, hα : (I i).asIdeal * (J j).asIdeal = .span {α}⟩ :=
-    exists_ne_isPrincipal_mul (I := I) (J := J) fun i ↦ ⟨p i, (hIJ i).symm⟩
-  exact ⟨p i, p j, α, h_inj.ne hij, h_level i, h_level j,
-    by simp [← absNorm_span_eq_mul_star, ← hα, hI, hJ]⟩
+  let ij := firstRepeatedPrimeClass I
+  obtain ⟨hij, α, hα : (I ij.1).asIdeal * (J ij.2).asIdeal = .span {α}⟩ :=
+    firstRepeatedPrimeClass_spec (I := I) (J := J) fun i ↦ ⟨p i, (h_split i).2.2.symm⟩
+  exact ⟨p ij.1, p ij.2, α, h_inj.ne hij, h_level ij.1, h_level ij.2,
+    by simp [← absNorm_span_eq_mul_star, ← hα, (h_split ij.1).1, (h_split ij.2).2.1]⟩
 
 /-- First coordinate of a two-square representation, in increasing order.
 Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
@@ -648,24 +724,28 @@ lemma Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W :
 `τ` of `E` lie in `[1, b]` and `M` in `[b ^ 20, b ^ 22]`, and let `q₁ d ≤ b`. Let each window
 `[U, U + W]` with `m L ≤ U ≤ 24 m L` hold the logarithm of a prime `≡ 1` modulo `q₂²`. There is such
 a prime `N` with `log N₋ ≤ log N ≤ log N₋ + √L` and `N = y ȳ` for the explicit integer `primeNormElement`.
-Rewritten from `Parameters.exists_prime_log_mem_Icc_mul_star_eq`. -/
-lemma Parameters.exists_prime_log_mem_Icc_mul_star_eq (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}
+Rewritten from `New.Parameters.exists_prime_log_mem_Icc_mul_star_eq`. -/
+lemma Parameters.levelPrimeInLogWindow_spec (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}
     {W L : ℝ} (hm_two : 2 ≤ m) (hL_seven : 7 ≤ L) (hW_sq : W ^ 2 ≤ L)
     (hκ_mem : ∀ τ : P.Φ s, (κ τ : ℝ) ∈ Set.Icc 1 (exp L))
     (hM_mem : (M : ℝ) ∈ Set.Icc (exp L ^ 20) (exp L ^ 22)) (h_cond : (P.q₁ s * P.d : ℕ) ≤ exp L)
     (h_window : ∀ U ∈ Set.Icc (m * L) (24 * m * L), ∃ p : ℕ,
       p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W)) :
-    ∃ N : ℕ, N.Prime ∧ N ≡ 1 [MOD P.q₂ s ^ 2] ∧
+    let L₀ := P.logLevelMin s m κ M L
+    let N := firstPrimeInLogWindow (P.q₂ s ^ 2) L₀ (L₀ + W)
+    N.Prime ∧ N ≡ 1 [MOD P.q₂ s ^ 2] ∧
       log N ∈ Set.Icc (P.logLevelMin s m κ M L) (P.logLevelMin s m κ M L + √L) ∧
       P.primeNormElement s N * star (P.primeNormElement s N) = N := by
-  obtain ⟨N, hN, h_mod, h_lower, h_upper⟩ :=
-    h_window _ (P.logLevelMin_mem_Icc hm_two hL_seven hκ_mem hM_mem h_cond)
+  let L₀ := P.logLevelMin s m κ M L
+  let N := firstPrimeInLogWindow (P.q₂ s ^ 2) L₀ (L₀ + W)
+  obtain ⟨hN, h_mod, h_lower, h_upper⟩ := firstPrimeInLogWindow_spec
+    (h_window L₀ (P.logLevelMin_mem_Icc hm_two hL_seven hκ_mem hM_mem h_cond))
   have h_four : 4 ∣ P.q₂ s ^ 2 :=
     calc 4 ∣ P.q₀ := .trans (by norm_num) P.dvd_q₀
       _ ∣ P.q₁ s * P.d := (dvd_mul_right P.q₀ (towerDeg s)).mul_right P.d
       _ ∣ P.q₂ s ^ 2 := P.q₁_mul_d_dvd_q₂.pow two_ne_zero
   have hy := P.primeNormElement_spec s hN (h_mod.of_dvd h_four)
-  exact ⟨N, hN, h_mod, ⟨h_lower, by grw [h_upper, le_sqrt_of_sq_le hW_sq]⟩, hy⟩
+  exact ⟨hN, h_mod, ⟨h_lower, by grw [h_upper, le_sqrt_of_sq_le hW_sq]⟩, hy⟩
 
 /-- For any proposition `p`, the value `if p then b else x * b / x₁` (natural-number division) lies
 in `[1, b]` if `1 ≤ x ≤ x₁ ≤ b`. -/
@@ -1093,7 +1173,9 @@ lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : �
   have hg : ∀ i : Fin 2, P.IsPrincipalLevelPrime s L (![p₀, p₁] i) :=
     Fin.forall_fin_two.2 ⟨hp₀, hp₁⟩
   have hm_two : 2 ≤ m := mod_cast (by linarith : (2 : ℝ) ≤ m)
-  obtain ⟨N, hN, hN_mod, hN_log, hβ⟩ := P.exists_prime_log_mem_Icc_mul_star_eq hm_two
+  let L₀ := P.logLevelMin s m κ (p₀ * p₁) L
+  let N := firstPrimeInLogWindow (P.q₂ s ^ 2) L₀ (L₀ + W)
+  obtain ⟨hN, hN_mod, hN_log, hβ⟩ := P.levelPrimeInLogWindow_spec hm_two
     (by linarith) hL_sq hκ (hp₀.mul_mem_Icc hp₁) (h_scale.q₁_mul_d_le_exp hs hL.1)
     fun U hU ↦ h_window U (hm_mul.trans hU.1) hU.2
   exact ⟨m, r, s, b, T, ![p₀, p₁], α, N, P.primeNormElement s N,

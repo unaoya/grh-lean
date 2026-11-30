@@ -162,17 +162,21 @@ lemma weylOn_mem_intGL {R : Subring A} [IsStarStable R] (hT : IsUnimodular R T.s
     by simpa [Ring.inverse_star] using IsStarStable.star_mem (hx _ h_swap.1).2,
     zero_mem R, one_mem R, zero_mem R]
 
-/-- Let the form be integral over `R`, let `σ` fix the first `j` hyperbolic pairs and let `w_p`
-exchange `e_a` and `e*_a` on them up to the scalars `p a`. Let `w_p σ` be integral, and let the
-leading minor `δ_{j+1}` of `Z(w_p σ)`, the matrix of products of the frame
-`(e_0, …, e_{ϱ-1}, z)` with its image, have an inverse in `R`. Then the pivot `⟨e_j, σ e_j⟩`,
-which is the entry of `σ` at `(e*_j, e_j)`, has an inverse in `R` too. -/
-lemma exists_pivot_mul_eq_one {R : Subring A} (hT : IsIntMatrix R T.splitGram) {j : Fin 𝔰.ϱ}
+/-- Compute a pivot inverse from the inverse of the next leading minor.
+Rewritten from `New.Filling.exists_pivot_mul_eq_one`. -/
+noncomputable def bigCellPivotInverse (j : Fin 𝔰.ϱ) (p : ℕ → Aˣ) (σ : T.G) (d : A) : A :=
+  leadingMinor (T.frameGram (weylElem j p * σ).val) j.castSucc.castSucc * d
+
+/-- For integral frame data and an integral inverse of the next minor, the resulting inverse of the
+pivot is integral.
+Rewritten from `New.Filling.exists_pivot_mul_eq_one`. -/
+lemma bigCellPivotInverse_spec {R : Subring A} (hT : IsIntMatrix R T.splitGram) {j : Fin 𝔰.ϱ}
     (hσ : σ ∈ floorGroup j)
     (h_int : IsIntMatrix R ((weylElem j p * σ : T.G) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A))
     {d : A} (hd : d ∈ R)
     (h_minor : leadingMinor (T.frameGram (weylElem j p * σ).val) j.succ.castSucc * d = 1) :
-    ∃ y ∈ R, σ.val (eStar j) (inl j) * y = 1 := by
+    bigCellPivotInverse j p σ d ∈ R ∧
+      σ.val (eStar j) (inl j) * bigCellPivotInverse j p σ d = 1 := by
   -- The last column of the leading block `M` is zero above the pivot, so the pivot divides `det M`.
   let Z : Matrix (Fin 𝔰.n) (Fin 𝔰.n) A := T.frameGram (weylElem j p * σ).val
   let M : Matrix (Fin (j + 1)) (Fin (j + 1)) A := Z.submatrix (castLE (by lia)) (castLE (by lia))
@@ -187,22 +191,33 @@ lemma exists_pivot_mul_eq_one {R : Subring A} (hT : IsIntMatrix R T.splitGram) {
     change Z (b.castLE j.is_lt).castSucc j.castSucc = _
     simpa [Fin.ext_iff] using h_col (b.castLE j.is_lt) b.is_le
   have h_det : M.det = x * D := by simp [det_succ_column M (last j), h_entry, D, ← two_mul]
-  exact ⟨D * d, mul_mem hD hd, by rwa [← mul_assoc, ← h_det]⟩
+  change D * d ∈ R ∧ x * (D * d) = 1
+  exact ⟨mul_mem hD hd, by rwa [← mul_assoc, ← h_det]⟩
 
-/-- One step of the normal form. Let the form be unimodular over `R`, let `σ` lie in `GL(R)` and
-fix the first `j` hyperbolic pairs, and let its pivot `x`, the entry at `(e*_j, e_j)`, be a unit
-of `R`. Then `σ = a w_j(x) σ' b⁻¹`, where `w_j(x) = floorWeyl j x` exchanges `e_j` and `e*_j` up to
-the scalar `x`, `σ'` fixes one pair more, `a` and `b` are in the unipotent group `𝖴`, `a` fixes
-the first `j` pairs, and `a`, `b`, `σ'` lie in `GL(R)`. -/
-lemma exists_eq_mul_floorWeyl_mul_of_mem_intGL [IsHermitianUnit T.splitGram]
+/-- Compute the two Heisenberg corrections and the remaining factor for one big-cell step.
+Rewritten from `New.Filling.exists_eq_mul_floorWeyl_mul_of_mem_intGL`. -/
+noncomputable def integralBigCellStep [IsHermitianUnit T.splitGram] [TraceOne A]
+    (j : Fin 𝔰.ϱ) (σ : T.G) (x : Aˣ) : T.G × T.G × T.G :=
+  let a : T.G := TraceOne.heisenbergElem j (heisenbergParamsOfColumn j σ (inl j) ↑x⁻¹)
+  let g := σ⁻¹ * (a * floorWeyl j x.val)
+  let b : T.G := TraceOne.heisenbergElem j (heisenbergParamsOfColumn j g (eStar j) 1)
+  (a, b, g⁻¹ * b)
+
+/-- The big-cell step takes an integral isometry with an integral unit pivot to integral factors,
+and its remaining factor fixes one more hyperbolic pair.
+Rewritten from `New.Filling.exists_eq_mul_floorWeyl_mul_of_mem_intGL`. -/
+lemma integralBigCellStep_spec [IsHermitianUnit T.splitGram]
     [TraceOne A] {R : Subring A} [IsStarStable R]
     (hT : IsUnimodular R T.splitGram) {j : Fin 𝔰.ϱ} (hσ : σ ∈ floorGroup j)
     (σ_int : σ.val ∈ intGL 𝔰.BesselIndex R) (x : Aˣ) (hx : σ.val (eStar j) (inl j) = x.val)
     (x_int : x.val ∈ R ∧ (x⁻¹ : Aˣ).val ∈ R) :
-    ∃ a ∈ T.besselU, a ∈ T.floorGroup j ∧ ∃ b ∈ T.besselU, ∃ σ' ∈ T.floorGroup (j + 1),
+    let q := integralBigCellStep j σ x
+    let a := q.1
+    let b := q.2.1
+    let σ' := q.2.2
+    a ∈ T.besselU ∧ a ∈ T.floorGroup j ∧ b ∈ T.besselU ∧ σ' ∈ T.floorGroup (j + 1) ∧
       σ = a * floorWeyl j x.val * σ' * b⁻¹ ∧
-      a.val ∈ intGL 𝔰.BesselIndex R ∧
-      b.val ∈ intGL 𝔰.BesselIndex R ∧
+      a.val ∈ intGL 𝔰.BesselIndex R ∧ b.val ∈ intGL 𝔰.BesselIndex R ∧
       σ'.val ∈ intGL 𝔰.BesselIndex R := by
   -- Heisenberg elements `ν(v)`, `ν(v')` correct the images of `e_j` and `e*_j`.
   let ν (v : ({i : 𝔰.BesselIndex // j + 1 ≤ floorOf i} → A) × skewAdjoint A) : T.G :=
@@ -210,9 +225,10 @@ lemma exists_eq_mul_floorWeyl_mul_of_mem_intGL [IsHermitianUnit T.splitGram]
   have hν (v : ({i : 𝔰.BesselIndex // j + 1 ≤ floorOf i} → A) × skewAdjoint A) :
       ν v ∈ T.besselU :=
     unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent j v).2
-  obtain ⟨v, hv⟩ : ∃ v, (σ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) *ᵥ Pi.single (inl j) ↑x⁻¹ =
+  let v := heisenbergParamsOfColumn j σ (inl j) ↑x⁻¹
+  have hv : (σ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) *ᵥ Pi.single (inl j) ↑x⁻¹ =
       (ν v : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) *ᵥ Pi.single (eStar j) 1 :=
-    exists_col_eq_heisenbergElem (inl j) _ hσ rfl (by rw [hx]; exact x.mul_inv)
+    heisenbergParamsOfColumn_spec (inl j) _ hσ rfl (by rw [hx]; exact x.mul_inv)
   have v_int : (ν v).val ∈ intGL 𝔰.BesselIndex R :=
     heisenbergElem_mem_intGL hT <| Set.mem_of_eq_of_mem hv.symm <|
       σ_int.isIntMatrix.mulVec fun i ↦ by simp [Pi.single_apply, apply_ite (· ∈ R), x_int.2]
@@ -226,8 +242,9 @@ lemma exists_eq_mul_floorWeyl_mul_of_mem_intGL [IsHermitianUnit T.splitGram]
     simp [ν, orbitPoint, floorWeyl, weylOn, mul_apply, BesselIndex.level, funext_iff, h_cols]
   have g_int : g.val ∈ intGL 𝔰.BesselIndex R :=
     mul_mem (inv_mem σ_int) (mul_mem v_int (weylOn_mem_intGL hT (by simpa using x_int)))
-  obtain ⟨v', hv'⟩ : ∃ v', g⁻¹ * ν v' ∈ T.floorGroup (j + 1) :=
-    exists_heisenbergElem_mem_floorGroup h_fix
+  let v' := heisenbergParamsOfColumn j g (eStar j) 1
+  have hv' : g⁻¹ * ν v' ∈ T.floorGroup (j + 1) :=
+    heisenbergParamsOfColumn_floorGroup h_fix
   -- `g⁻¹ ν(v')` fixes `e*_j`, so `ν(v') e*_j = g e*_j` is integral
   have v'_int : (ν v').val ∈ intGL 𝔰.BesselIndex R := by
     refine heisenbergElem_mem_intGL hT ((mulVec_mem_intVectors_iff (inv_mem g_int)).1 fun i ↦ ?_)
@@ -235,8 +252,8 @@ lemma exists_eq_mul_floorWeyl_mul_of_mem_intGL [IsHermitianUnit T.splitGram]
     exact Set.mem_of_eq_of_mem
       (apply_eq_one_apply_of_mem_floorGroup hv' i (eStar j) (by simp [floorOf]))
       (IsIntMatrix.one i (eStar j))
-  exact ⟨ν v, hν v, (heisenbergElem_mem_floorUnipotent j v).1, ν v', hν v', g⁻¹ * ν v', hv',
-    by simp [g, mul_assoc], v_int, v'_int, mul_mem (inv_mem g_int) v'_int⟩
+  exact ⟨hν v, (heisenbergElem_mem_floorUnipotent j v).1, hν v', hv',
+    by simp [integralBigCellStep, mul_assoc], v_int, v'_int, mul_mem (inv_mem g_int) v'_int⟩
 
 /-- The normal form on the big cell, with integrality. Let the form be unimodular over `R`, let
 `γ` lie in `GL(R)`, and let the leading minors `δ_1, …, δ_{n-1}` of `Z(γ)`, the matrix of
@@ -267,13 +284,22 @@ theorem exists_integral_big_cell_decomp [IsHermitianUnit T.splitGram]
     rw [leadingMinor_frameGram_besselU_mul hu hu'] at h_one
     have w_int : (weylElem j p : T.G).val ∈ intGL 𝔰.BesselIndex R :=
       weylOn_mem_intGL hT (by simpa using p_int)
-    obtain ⟨y, hy, h_pivot⟩ : ∃ y ∈ R, σ.val (eStar j) (inl j) * y = 1 :=
-      exists_pivot_mul_eq_one hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix hd h_one
+    let y := bigCellPivotInverse j p σ d
+    obtain ⟨hy, h_pivot⟩ : y ∈ R ∧ σ.val (eStar j) (inl j) * y = 1 :=
+      bigCellPivotInverse_spec hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix hd h_one
     let x : Aˣ := Units.mkOfMulEqOne (σ.val (eStar j) (inl j)) y h_pivot
     have x_int : x.val ∈ R ∧ (x⁻¹ : Aˣ).val ∈ R := ⟨σ_int.isIntMatrix _ _, hy⟩
     -- split `σ` at floor `j` as `a w_j(x) τ b⁻¹`, where `τ` fixes the first `j + 1` pairs
-    obtain ⟨a, ha, ha_floor, b, hb, τ, hτ, h_split, a_int, b_int, τ_int⟩ :=
-      exists_eq_mul_floorWeyl_mul_of_mem_intGL hT hσ σ_int x rfl x_int
+    let q := integralBigCellStep j σ x
+    let a := q.1
+    let b := q.2.1
+    let τ := q.2.2
+    obtain ⟨ha, ha_floor, hb, hτ, h_split, a_int, b_int, τ_int⟩ :
+        a ∈ T.besselU ∧ a ∈ T.floorGroup j ∧ b ∈ T.besselU ∧ τ ∈ T.floorGroup (j + 1) ∧
+          σ = a * floorWeyl j x.val * τ * b⁻¹ ∧
+          a.val ∈ intGL 𝔰.BesselIndex R ∧ b.val ∈ intGL 𝔰.BesselIndex R ∧
+          τ.val ∈ intGL 𝔰.BesselIndex R :=
+      integralBigCellStep_spec hT hσ σ_int x rfl x_int
     refine ⟨a⁻¹ * u, mul_mem (inv_mem ha) hu, b⁻¹ * u', mul_mem (inv_mem hb) hu', update p j x, τ,
       hτ, ?_, mul_mem (inv_mem a_int) u_int, mul_mem (inv_mem b_int) u'_int, τ_int, fun c hc ↦ ?_⟩
     · -- `weylElem j p` commutes with `a` and `w_j(x)`

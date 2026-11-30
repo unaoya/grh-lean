@@ -62,7 +62,7 @@ noncomputable section
 
 Let the pair be U(signs on `n`) × U(`a`). As seen by functionals invariant under U(`a`), a mean over
 a circle in the torus removes all variables but one square block, and averaging over U(`a`)
-(`New.exists_forall_eq_mul_map_det_pow`) leaves a multiple of the product of determinants for the
+(`New.determinantAverageCoeff_spec`) leaves a multiple of the product of determinants for the
 standard frame `(1 0)`. Polarisation passes from the unitary translates of that frame to all
 matrices, since the products of determinants lie in a module that is irreducible under the unitary
 group (`New.exists_pairedDetProd_eq_sum_unitary`).
@@ -317,7 +317,8 @@ lemma exists_mul_eq_circle_mean (j : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
   -- the weight `∏ τ, det (u τ) ^ (-card (ι τ))`, it is `κ` times `∏ τ, det ^ card (ι τ)`.
   let P₀ : MvPolynomial (InfinitePlace E × a × a) ℂ :=
     P.bind₁ fun (τ, i, k) ↦ extend cols (fun k' ↦ X (τ, i, k')) 0 k
-  obtain ⟨κ, hκ⟩ := exists_forall_eq_mul_map_det_pow (fun τ ↦ card (ι τ)) P₀
+  let κ := determinantAverageCoeff (fun τ ↦ card (ι τ)) P₀
+  have hκ := determinantAverageCoeff_spec (fun τ ↦ card (ι τ)) P₀
   refine ⟨κ, funext fun ⟨ℓ, hℓ⟩ ↦ ?_⟩
   -- The torus scales the variables outside the columns `cols` by `z`; the result is polynomial in
   -- `z`, so its circle mean is the value `scaled 0`.
@@ -358,12 +359,17 @@ lemma exists_mul_eq_circle_mean (j : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
   simpa [mean_eq, η, stackedDet_standardFrame, stackedDetProd, det_apply', evalCols, cols,
     ↓variableMinor] using h_average.symm
 
-/-- The matrix and scalar for the evaluation of a stacked determinant.
+/-- The matrix obtained by eliminating the fixed rows of a stacked determinant.
 Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
-def evalStackedDetFactors (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
-    (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : (m → p → ℂ) × ℂ :=
-  let f := detFromColsFactors e.symm (fun i k ↦ x (τ, k, i)) rows cols
-  (of.symm f.1ᵀ, f.2)
+def evalStackedDetMatrix (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
+    (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : m → p → ℂ :=
+  of.symm (detFromColsFactors e.symm (fun i k ↦ x (τ, k, i)) rows cols).1ᵀ
+
+/-- The scalar obtained by eliminating the fixed rows of a stacked determinant.
+Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
+def evalStackedDetScalar (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
+    (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : ℂ :=
+  (detFromColsFactors e.symm (fun i k ↦ x (τ, k, i)) rows cols).2
 
 omit [NumberField E] in
 /-- Evaluation of a stacked determinant in terms of the computed matrix and scalar.
@@ -371,8 +377,8 @@ Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
 lemma evalStackedDetFactors_spec (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) (ξ : Matrix p m ℂ) :
-    let f := evalStackedDetFactors e rows cols τ x
-    (stackedDet τ ξ e).eval x = f.2 * (ξ * of f.1).det := by
+    (stackedDet τ ξ e).eval x =
+      evalStackedDetScalar e rows cols τ x * (ξ * of (evalStackedDetMatrix e rows cols τ x)).det := by
   let f := detFromColsFactors e.symm (fun i k ↦ x (τ, k, i)) rows cols
   have hZ (X : Matrix m p ℂ) :
       ((fromCols X (fun i k ↦ x (τ, k, i))).submatrix id e.symm).det = f.2 * (f.1 * X)ᵀ.det :=
@@ -386,18 +392,6 @@ lemma evalStackedDetFactors_spec (e : p ⊕ a ≃ m) (rows : List p) (cols : Lis
   rw [h_eval, ← transpose_transpose ξ, ← transpose_mul, ← hZ ξᵀ,
     ← det_transpose, ← det_submatrix_equiv_self e]
   simp [det_apply', fromCols]
-
-omit [NumberField E] in
-/-- At each point `x` there are an `m × p` matrix `Y` and a number `d` with
-`det (ξ; x τ) = d * det (ξ * Y)` for all `p × m` matrices `ξ`; here `ξ` is stacked over `x τ`, with
-columns ordered by `e`. -/
-lemma exists_eval_stackedDet_eq (e : p ⊕ a ≃ m) (τ : InfinitePlace E)
-    (x : InfinitePlace E × a × m → ℂ) :
-    ∃ (Y : m → p → ℂ) (d : ℂ), ∀ ξ : Matrix p m ℂ,
-      (stackedDet τ ξ e).eval x = d * (ξ * of Y).det := by
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder p
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder a
-  exact ⟨_, _, evalStackedDetFactors_spec e rows cols hr hc hn τ x⟩
 
 omit [DecidableEq n] [Fintype b] in
 /-- Let `a` be non-empty and fix `f : p ⊕ l ≃ b`, `j : m ⊕ l ≃ n`, `e : p ⊕ a ≃ m`. For `p × m`
@@ -428,8 +422,8 @@ lemma exists_stackedDetProd_eq_sum_unitary (f : p ⊕ l ≃ b) (j : m ⊕ l ≃ 
   · -- At the point `x`, `stackedDetProd e` is a fixed multiple of the product for complex `Y τ`.
     obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder p
     obtain ⟨cols, hn, hc_order⟩ := ValuationPairOps.exists_fullOrder a
-    let Y (τ : InfinitePlace E) := (evalStackedDetFactors e rows cols τ x).1
-    let d (τ : InfinitePlace E) := (evalStackedDetFactors e rows cols τ x).2
+    let Y (τ : InfinitePlace E) := evalStackedDetMatrix e rows cols τ x
+    let d (τ : InfinitePlace E) := evalStackedDetScalar e rows cols τ x
     have hY (τ : InfinitePlace E) (ζ : Matrix p m ℂ) :
         (stackedDet τ ζ e).eval x = d τ * (ζ * of (Y τ)).det :=
       evalStackedDetFactors_spec e rows cols hr hc_order hn τ x ζ

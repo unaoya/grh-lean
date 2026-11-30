@@ -171,7 +171,9 @@ private lemma exists_notMem_placesDividing_isPlaceOver (E : Type) [Field E]
     {v : FinPlace K} (hv : v ∉ placesDividing K l) :
     ∃ w : FinPlace E, w ∉ placesDividing E l ∧ IsPlaceOver (placeOver v) w := by
   have hv_over : IsPlaceOver (placeOver v) v := v.isPlaceOver_placeOver
-  obtain ⟨w, hw, -⟩ := (hv_over.isPlaceOver_below (K := ℚ)).exists_above (L := E)
+  let h_rat := hv_over.isPlaceOver_below (K := ℚ)
+  let w := h_rat.placeAbove (L := E)
+  have hw := (h_rat.placeAbove_spec (L := E)).1
   exact ⟨w, fun h_mem ↦ hv
     (hv_over.valuation_natCast_lt_one_iff.mp (hw.valuation_natCast_lt_one_iff.mpr h_mem)), hw⟩
 
@@ -384,9 +386,12 @@ private lemma apply_eq_zero_of_toAlgAut_eq_conj {E : Type} [Field E] [NumberFiel
     x w = 0 := by
   obtain ⟨v₀, hv₀, A, hA, h_ine⟩ | ⟨A, h_val, h_dec, h_one⟩ := h_local
   -- Inertia away from `l`: `x` is unramified at the place `v` of `E` under `u • A`.
-  · obtain ⟨v, hv, h_under⟩ : ∃ v : FinPlace E, IsPlaceOver (u • A) v ∧ v.below ℚ = v₀ :=
-      (hA.smul u).exists_above
-    have hv_compl : v ∈ (placesDividing E l)ᶜ := by simpa [← h_under, placesDividing] using hv₀
+  · let v := (hA.smul u).placeAbove (L := E)
+    obtain ⟨hv, h_under⟩ : IsPlaceOver (u • A) v ∧ v.below ℚ = v₀ :=
+      (hA.smul u).placeAbove_spec (L := E)
+    have hv_compl : v ∈ (placesDividing E l)ᶜ := by
+      have h_rat : v.below ℚ ∈ (placesDividing ℚ l)ᶜ := h_under.symm ▸ hv₀
+      simpa [placesDividing] using h_rat
     -- The image `conj u g` of `w` lies in the inertia group at `u • A`.
     have h_mem : MulSemiringAction.toAlgAut Gal(Ω/E) ℚ Ω w ∈ inertiaGroup Gal(Ω/ℚ) (u • A) := by
       rw [hw]

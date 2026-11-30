@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:694）。閉包：New の宣言 122（定理 67、行数の合計 1348）、Lib の宣言 152、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NormalForm`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:694）。閉包：New の宣言 127（定理 67、行数の合計 1410）、Lib の宣言 154、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NormalForm`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -10,9 +10,9 @@ flowchart TD
     d2["norm_jet_minorProd_le_of_charges"]
     d3[["norm_jet_minorProd_le_of_hasNormalForm"]]
     d4["norm_jet_minorProd_le_of_isChargeExponent"]
-    d8["dvd_subst_coupling"]
-    d9["dvd_subst_coupling_directionSubst"]
-    d10["dvd_subst_coupling_directionSubst_of_charges"]
+    d10["dvd_subst_coupling"]
+    d11["dvd_subst_coupling_directionSubst"]
+    d12["dvd_subst_coupling_directionSubst_of_charges"]
     d14["jet_columnDetProd_subst"]
     d15["mul_sum_deductionTerm_le"]
     d16["mul_tsum_deductionAt"]
@@ -24,34 +24,34 @@ flowchart TD
   subgraph s1["NormalForm：準備"]
     d0["HasNormalForm.norm_coeff_subst_le_one"]
     d1["HasNormalForm.substFactor_spec"]
-    d7["dvd_coeff_subst_couplingSum"]
+    d9["dvd_coeff_subst_couplingSum"]
   end
   subgraph s2["NullFrames：Changing the directions"]
     d6["coveringCongruenceChoice_spec"]
-    d11["exists_det_dvd_and_dvd_mulVec"]
-    d12["exists_det_dvd_prod_and_dvd_mulVec"]
-    d13["exists_newDirection_dvd"]
+    d7["directionRowOperation_spec"]
+    d8["directionRowOperations_spec"]
+    d13["exists_congruenceDirectionInputs"]
     d20["norm_rpow_sum_cost_eq_prod_congruenceModulus"]
   end
   subgraph s3["ThetaProducts：Partners of places and couplings"]
     d5["norm_pow_succ_div_mul_piPrimeInt"]
   end
   d0 --> d1
-  d0 --> d7
+  d0 --> d9
   d2 --> d4
   d2 --> d15
   d3 --> d2
   d4 --> d0
   d4 --> d5
-  d4 --> d10
+  d4 --> d12
   d4 --> d13
   d4 --> d17
   d4 --> d18
-  d9 --> d8
-  d10 --> d9
+  d8 --> d7
+  d11 --> d10
   d12 --> d11
   d13 --> d6
-  d13 --> d12
+  d13 --> d8
   d13 --> d20
   d15 --> d16
   d16 --> d21
@@ -59,7 +59,7 @@ flowchart TD
   d18 --> d19
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 100 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 105 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -79,11 +79,11 @@ flowchart TD
 | `HasNormalForm.substFactor_spec` | Derivatives.Divisibility.NormalForm:199 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `dvd_coeff_subst_couplingSum` | Derivatives.Divisibility.NormalForm:254 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
 | `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.Divisibility.NormalForm:274 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
-| `exists_det_dvd_and_dvd_mulVec` | Derivatives.Divisibility.NullFrames:42 | thm | 35 | One step of elimination over the integers `valRingCp p` of `ℂ_p`. |
-| `exists_det_dvd_prod_and_dvd_mulVec` | Derivatives.Divisibility.NullFrames:78 | thm | 21 | For finitely many linear forms with coefficient vectors `A i` and moduli `α i` over the integers `valRingCp p` of `ℂ_p`, there is a square matrix `g`, with determinant dividing the product of the moduli, such that `α i` divides the value of |
-| `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:250 | thm | 52 | Specification of the expression from `exists_congruenceChoice_cost_eq_and_covers`. |
-| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | Derivatives.Divisibility.NullFrames:315 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
-| `exists_newDirection_dvd` | Derivatives.Divisibility.NullFrames:382 | thm | 92 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
+| `directionRowOperation_spec` | Derivatives.Divisibility.NullFrames:56 | thm | 52 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
+| `directionRowOperations_spec` | Derivatives.Divisibility.NullFrames:116 | thm | 22 | The composed operations impose every congruence on the list. |
+| `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:289 | thm | 52 | Specification of the expression from `exists_congruenceChoice_cost_eq_and_covers`. |
+| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | Derivatives.Divisibility.NullFrames:354 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
+| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:442 | thm | 100 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:114 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（11）、`Lib.GLn.SchurModule`（4）、`Lib.Cohomology.Etale`（1）、`Lib.Weil.Construction`（1）
@@ -91,18 +91,18 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダ�
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
 | `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:343 | 2 |
 | `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
-| `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
-| `dvd_of_hasSum` | Lib.General.Algebra.SeriesCongruences:342 | 1 |
-| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:83 | 1 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 2 |
 | `norm_natCast_eq_inv_pow_padicValNat` | Lib.General.Algebra.IntegralPowerSeries:239 | 1 |
 | `padicValNat_factorial_mem_Icc` | Lib.General.Algebra.IntegralPowerSeries:244 | 1 |
-| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:131 | 1 |
-| `varpiValuation_of_inert` | Lib.CM.FormalGroup.PrimeNotation:126 | 1 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:446 | 1 |
-| `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:94 | 1 |
-| `piPrimeValuation_of_ne` | Lib.CM.FormalGroup.PrimeNotation:96 | 1 |
+| `jet_subst_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:149 | 1 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
+| `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:98 | 1 |
+| `continuous_subst_of_constantCoeff_eq_zero` | Lib.General.Algebra.SeriesCongruences:276 | 1 |
+| `totient_mul_totient_le_finrank` | Lib.General.NumberTheory.ImaginaryQuadraticField:84 | 1 |
+| `mem_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:191 | 1 |
+| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:188 | 1 |
+| `hasSum_div_pow_positivePartnerExponents` | Lib.CM.FormalGroup.PrimeNotation:267 | 1 |
 

@@ -131,19 +131,92 @@ structure Chart where
 
 variable (c : Chart) {Γ : Type} [Group Γ]
 
-/-- Power series over `Λ` can be evaluated at an element `z` of an ideal `I` of a `Λ`-algebra `R`
-that is `I`-adically complete: some map of `Λ`-algebras `Λ⟦X⟧ → R` sends `X` to `z`. -/
-lemma exists_algHom_X_eq (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Algebra Λ R]
-    {I : Ideal R} [h : IsAdicComplete I R] {z : R} (hz : z ∈ I) :
-    ∃ e : Λ⟦X⟧ →ₐ[Λ] R, e X = z := by
-  -- With the `I`-adic topology on `R` and the discrete one on `Λ`, the element `z` is
-  -- topologically nilpotent in a complete separated ring, so power series can be evaluated at it.
+/-- Evaluate power series at an element of an ideal defining a complete adic topology.
+Rewritten from `New.Lift.exists_algHom_X_eq`. -/
+def adicPowerSeriesEval (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Algebra Λ R]
+    {I : Ideal R} [h : IsAdicComplete I R] {z : R} (hz : z ∈ I) : Λ⟦X⟧ →ₐ[Λ] R :=
   let withIdeal_R : WithIdeal R := ⟨I⟩
   let uniformSpace_Λ : UniformSpace Λ := ⊥
-  obtain ⟨h_complete, h_t2⟩ : CompleteSpace R ∧ T2Space R :=
-    (IsAdic.isAdicComplete_iff (by rfl)).mp h
+  have h_complete : CompleteSpace R := ((IsAdic.isAdicComplete_iff (by rfl)).mp h).1
+  have h_t2 : T2Space R := ((IsAdic.isAdicComplete_iff (by rfl)).mp h).2
   have h_smul : ContinuousSMul Λ R := DiscreteTopology.instContinuousSMul Λ R
-  exact ⟨aeval (isTopologicallyNilpotent_of_mem hz), by simp [coe_aeval]⟩
+  aeval (isTopologicallyNilpotent_of_mem hz)
+
+/-- The coordinate maps to the evaluation point.
+Rewritten from `New.Lift.exists_algHom_X_eq`. -/
+lemma adicPowerSeriesEval_X (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Algebra Λ R]
+    {I : Ideal R} [IsAdicComplete I R] {z : R} (hz : z ∈ I) :
+    adicPowerSeriesEval Λ hz X = z := by
+  simp [adicPowerSeriesEval, coe_aeval]
+
+/-- A root of `-p` up to a unit gives a nonunit Teichmüller evaluation point.
+Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+lemma teichmuller_not_isUnit_of_untilt_pow {u : OFlat} {e : ℕ} {v : OCˣ}
+    (h : u.untilt ^ e * v = -p) : ¬ IsUnit (teichmuller p u : Ainf) := by
+  intro h_unit
+  have hu : IsUnit u.untilt := by simpa using h_unit.map theta
+  have hp_unit : IsUnit (p : OC) := by simpa [h] using (hu.pow e).mul v.isUnit
+  exact (out : ¬ IsUnit (p : OC)) hp_unit
+
+/-- Evaluate at the Teichmüller lift of the supplied tilt element.
+Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+def tiltPowerSeriesEval (f : ℕ+) (u : OFlat) (h : ¬ IsUnit (teichmuller p u : Ainf)) :
+    (WittFq f)⟦X⟧ →ₐ[WittFq f] Ainf :=
+  letI : IsAdicComplete (span {teichmuller p u}) Ainf := isAdicComplete_span_singleton h
+  adicPowerSeriesEval (WittFq f) (Ideal.mem_span_singleton_self (teichmuller p u : Ainf))
+
+/-- The coordinate of the evaluation at a tilt element is its Teichmüller lift.
+Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+lemma tiltPowerSeriesEval_X (f : ℕ+) (u : OFlat) (h : ¬ IsUnit (teichmuller p u : Ainf)) :
+    tiltPowerSeriesEval f u h X = teichmuller p u := by
+  let _ : IsAdicComplete (span {teichmuller p u}) Ainf := isAdicComplete_span_singleton h
+  exact adicPowerSeriesEval_X (WittFq f) (Ideal.mem_span_singleton_self (teichmuller p u : Ainf))
+
+/-- The evaluated unit series gives an associate of the generator of the kernel of theta.
+Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+lemma tiltPowerSeriesEval_associated_xi (f : ℕ+) (u : OFlat) {e : ℕ} (v : OCˣ)
+    (h : u.untilt ^ e * v = -p) (A : (WittFq f)⟦X⟧ˣ)
+    (hA : theta (tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h) A.val) = v) :
+    Associated (tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h)
+      (X ^ e * A.val + p.cast)) xi := by
+  let ev := tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h)
+  have hev : ev X = teichmuller p u := tiltPowerSeriesEval_X _ _ _
+  change theta (ev A.val) = v at hA
+  let E₀ : (WittFq f)⟦X⟧ := X ^ e * A.val + p.cast
+  have h_ker : theta (ev E₀) = 0 := by simp [E₀, hev, hA, h]
+  -- Modulo `p` the element `ev E₀` is `u ^ e` times a unit, and `x ^ e` divides `p`.
+  have h_dvd : (WittVector.constantCoeff (ev E₀)).untilt ∣ p := by
+    have h_u : WittVector.constantCoeff (teichmuller p u) = u := by simp
+    -- Without `-constantCoeff_apply`, simp turns `constantCoeff` into `coeff 0` and stops there.
+    have h_coeff : (WittVector.constantCoeff (ev E₀)).untilt =
+        u.untilt ^ e * (WittVector.constantCoeff (ev A.val)).untilt := by
+      simp [E₀, hev, h_u, -constantCoeff_apply, p_dvd_iff.mp]
+    -- `IsUnit.map` through `untilt`, `constantCoeff` and `ev` needs a discharger depth of 4.
+    have hA_unit : IsUnit (WittVector.constantCoeff (ev A.val)).untilt := by
+      simp (maxDischargeDepth := 4) [-constantCoeff_apply, IsUnit.map]
+    rw [h_coeff]
+    exact hA_unit.mul_right_dvd.mpr ⟨-(v : OC), by simp [h]⟩
+  -- An element of `ker θ` whose reduction modulo `p` has an untilt dividing `p` generates `ker θ`.
+  have h_assoc : Associated (ev E₀) xi :=
+    associated_of_dvd_dvd ((theta_eq_zero_iff_dvd_of_untilt_dvd h_ker h_dvd).mp (by simp))
+      (theta_eq_zero_iff_xi_dvd.mp h_ker)
+  exact h_assoc
+
+/-- The chart assembled from a tilt element and a unit power series.
+Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+def chartOfTilt (f : ℕ+) (u : OFlat) {e : ℕ} (v : OCˣ) (h : u.untilt ^ e * v = -p)
+    (A : (WittFq f)⟦X⟧ˣ)
+    (hA : theta (tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h) A.val) = v) :
+    Chart :=
+  have h_nonunit := teichmuller_not_isUnit_of_untilt_pow h
+  { f := f
+    seriesMap := tiltPowerSeriesEval f u h_nonunit
+    unitSeries := A
+    not_isUnit_z := by rw [tiltPowerSeriesEval_X]; exact h_nonunit
+    varpiFlat := u
+    e := e
+    associated_xi := tiltPowerSeriesEval_associated_xi f u v h A hA
+    seriesMap_X := tiltPowerSeriesEval_X f u h_nonunit }
 
 /-- Existence of charts. A chart consists of `f`, a `Λ`-algebra map `ev : Λ⟦X⟧ → Ainf` with
 `Λ = WittFq f`, an exponent `e`, a unit series `A` and `ϖ^♭ ∈ O^♭` (the field `varpiFlat`), such
@@ -163,43 +236,11 @@ lemma exists_chart_of_pow_mul_eq_neg (f : ℕ+) {x : OC} {e : ℕ} (v : OCˣ) (h
         c.varpiFlat.untilt = x ∧
         c.e = e ∧
         c.unitSeries ≍ A := by
-  -- Write `x = u^♯` and evaluate power series at `z = [u]`; the generator of `ker θ` is the
-  -- value of `E₀ = X ^ e * A + p`.
   obtain ⟨u, hu⟩ : ∃ u : OFlat, u.untilt = x := Variety.untilt_surjective_of_isAbsIntegrallyClosed x
-  -- `[u]` is not a unit, or else `x ^ e * v = -p` would be one.
-  have h_nonunit : ¬IsUnit (teichmuller p u : Ainf) := by
-    intro h_unit
-    have hx_unit : IsUnit x := by simpa [hu] using h_unit.map theta
-    have hp_unit : IsUnit (p : OC) := by simpa [h] using (hx_unit.pow e).mul v.isUnit
-    have hp_nonunit : ¬IsUnit (p : OC) := out
-    exact hp_nonunit hp_unit
-  have h_complete : IsAdicComplete (span {teichmuller p u}) Ainf :=
-    isAdicComplete_span_singleton h_nonunit
-  obtain ⟨ev, hev⟩ : ∃ ev : (WittFq f)⟦X⟧ →ₐ[WittFq f] Ainf, ev X = teichmuller p u :=
-    exists_algHom_X_eq (WittFq f) (Ideal.mem_span_singleton_self (teichmuller p u))
-  refine ⟨ev, by simp [hev, hu], fun A hA ↦ ?_⟩
-  let E₀ : (WittFq f)⟦X⟧ := X ^ e * A.val + p.cast
-  have h_ker : theta (ev E₀) = 0 := by simp [E₀, hev, hu, hA, h]
-  -- Modulo `p` the element `ev E₀` is `u ^ e` times a unit, and `x ^ e` divides `p`.
-  have h_dvd : (WittVector.constantCoeff (ev E₀)).untilt ∣ p := by
-    have h_u : WittVector.constantCoeff (teichmuller p u) = u := by simp
-    -- Without `-constantCoeff_apply`, simp turns `constantCoeff` into `coeff 0` and stops there.
-    have h_coeff : (WittVector.constantCoeff (ev E₀)).untilt =
-        x ^ e * (WittVector.constantCoeff (ev A.val)).untilt := by
-      simp [E₀, hev, h_u, hu, -constantCoeff_apply, p_dvd_iff.mp]
-    -- `IsUnit.map` through `untilt`, `constantCoeff` and `ev` needs a discharger depth of 4.
-    have hA_unit : IsUnit (WittVector.constantCoeff (ev A.val)).untilt := by
-      simp (maxDischargeDepth := 4) [-constantCoeff_apply, IsUnit.map]
-    rw [h_coeff]
-    exact hA_unit.mul_right_dvd.mpr ⟨-(v : OC), by simp [h]⟩
-  -- An element of `ker θ` whose reduction modulo `p` has an untilt dividing `p` generates `ker θ`.
-  have h_assoc : Associated (ev E₀) xi :=
-    associated_of_dvd_dvd ((theta_eq_zero_iff_dvd_of_untilt_dvd h_ker h_dvd).mp (by simp))
-      (theta_eq_zero_iff_xi_dvd.mp h_ker)
-  let chart : Chart :=
-    { f := f, seriesMap := ev, unitSeries := A, not_isUnit_z := by rwa [hev]
-      varpiFlat := u, e := e, associated_xi := h_assoc, seriesMap_X := hev }
-  exact ⟨chart, rfl, .rfl, hu, rfl, .rfl⟩
+  have h_u : u.untilt ^ e * v = -p := by simpa [hu] using h
+  let ev := tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h_u)
+  refine ⟨ev, by simp [ev, tiltPowerSeriesEval_X, hu], fun A hA ↦ ?_⟩
+  exact ⟨chartOfTilt f u v h_u A hA, rfl, .rfl, hu, rfl, .rfl⟩
 
 /-- The ring `WittFq f` of Witt vectors of the field with `p ^ f` elements is a finite
 `ℤ_p`-module. -/
@@ -262,10 +303,6 @@ lemma FixesThetaZ.fixesLambda {c : Chart} {g : Gp p} (h : c.FixesThetaZ g) : Fix
 lemma FixesThetaZ.smul_theta_z {c : Chart} {g : Gp p} (h : c.FixesThetaZ g) :
     g • theta c.z = theta c.z :=
   h.right
-
-lemma fixesThetaZ_iff {g : Gp p} :
-    c.FixesThetaZ g ↔ FixesLambda c.f g ∧ g • theta c.z = theta c.z :=
-  Iff.rfl
 
 /-- The chart `c` is a chart of a group homomorphism `j : Γ →* G_p`: every g in G_p that fixes Λ
 pointwise and fixes θ(z) lies in the image of j. So the field fixed by all g that fix Λ pointwise

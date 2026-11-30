@@ -232,8 +232,26 @@ abbrev StdClasses : Type := DoubleCosets (stdSpace E n).Γf K
 
 variable {K}
 
+/-- Translate a supplied system of representatives by rational elements on the left.
+Rewritten from `New.exists_reps_integralAbove`. -/
+noncomputable def translateStdClasses (r : StdClasses K → Gf E n)
+    (γ : StdClasses K → U (stdSpace E n).J) (c : StdClasses K) : Gf E n :=
+  (stdSpace E n).embFin (γ c) * r c
+
+/-- The translated representative has the same double coset. -/
+lemma translateStdClasses_spec (r : StdClasses K → Gf E n)
+    (γ : StdClasses K → U (stdSpace E n).J) (c : StdClasses K)
+    (hr : DoubleCoset.mk (stdSpace E n).Γf K (r c) = c) :
+    DoubleCoset.mk (stdSpace E n).Γf K (translateStdClasses r γ c) = c := by
+  refine Eq.trans ?_ hr
+  symm
+  refine DoubleCoset.eq.2 ⟨(stdSpace E n).embFin (γ c), ?_, 1, K.one_mem, ?_⟩
+  · exact ⟨γ c, rfl⟩
+  · simp [translateStdClasses]
+
 /-- The classes at level `K` have a system of representatives `r` whose members are all integral
-at the primes above `p`. -/
+at the primes above `p`.
+HANDOFF: use `translateStdClasses` with supplied representatives and rational translations. -/
 lemma exists_reps_integralAbove (p : ℕ) [Fact p.Prime] :
     ∃ r : StdClasses K → Gf E n,
       (∀ c : StdClasses K, DoubleCoset.mk (stdSpace E n).Γf K (r c) = c) ∧
@@ -243,9 +261,8 @@ lemma exists_reps_integralAbove (p : ℕ) [Fact p.Prime] :
       ∃ γ : U (stdSpace E n).J, (stdSpace E n).embFin γ * c.out ∈ integralAbove n p :=
     (exists_mul_mem_integralAbove p c.out 1).imp fun _ ↦ And.left
   choose γ hγ using h_exists
-  refine ⟨fun c ↦ (stdSpace E n).embFin (γ c) * c.out, fun c ↦ ?_, hγ⟩
-  -- `γ c * c.out` lies in the double coset of `c.out`.
-  exact (c.eq_mk_iff_out.2 (rel_iff.2 ⟨_, ⟨γ c, rfl⟩, 1, K.one_mem, by simp⟩)).symm
+  exact ⟨translateStdClasses (fun c ↦ c.out) γ,
+    fun c ↦ translateStdClasses_spec (fun c ↦ c.out) γ c c.out_eq, hγ⟩
 
 variable [HasFiniteType stdRatPoints K] [Fact (χ =ᶠ[nhds 1] 1)]
 

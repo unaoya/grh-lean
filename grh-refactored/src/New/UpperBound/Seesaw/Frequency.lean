@@ -164,33 +164,32 @@ variable [WeilData E]
 omit [Fintype X] in
 /-- Let `D` be a Witt decomposition of `Hom (V, V')` with isotropic basis `D.k` indexed by the
 entries of positive degree and with complement `V₀`. The zero term
-`D.zeroTerm : 𝒮 (Hom (V, V')) → 𝒮 V₀` averages theta functions along `D.k`, and `zeroTermFin D F` is
+`D.zeroTerm : 𝒮 (Hom (V, V')) → 𝒮 V₀` averages theta functions along `D.k`, and `zeroTermFinAt D gₐ F` is
 the zero term of `v ⊗ F` for a fixed translate `v` of the Fock vacuum. Assume that the constant term
 is the theta value on `V₀` of the zero term. Let `t` be a vector of the real Fock space of
 `Hom (V, V')`, `f` a vector of the Weil representation `𝒮 (V.hom V')` and
 `t ⊗ f = (V.hom V').integrated t f`. Translate `t ⊗ f` by adelic points `(x, x')` of `U(V) × U(V')`
 in the Weil representation twisted by the characters `μ ι`, `μ ι'` of `[U(1)]`. If the constant term
 of this translate at `sh`, `Y.constTermAtStringMap Y' μ (t ⊗ f) x x'`, is nonzero, then
-`zeroTermFin D` does not kill the translate of `f` by the finite part of `(x, x')` and then by the
-finite Heisenberg operator of `sh`. -/
-lemma zeroTermFin_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fintype n] → AutChar E}
+`zeroTermFinAt D gₐ` does not kill the translate of `f` by the finite part of `(x, x')` and then by the
+finite Heisenberg operator of `sh`.
+Rewritten from `New.Grading.zeroTermFin_finHeisenbergOp_stringMap_ne_zero`. -/
+lemma zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fintype n] → AutChar E}
     {t : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns ε ε')))}
     {f : 𝒮 (V.hom V')} {x : G E ε} {x' : G E ε'}
     {m : ℕ} {s₀ : Fin m → ℤˣ} {V₀ : Space E (Fin m) s₀}
     {D : (V.hom V').Splitting V₀ {r : ι' × ι // 0 < Y.mapDegree Y'.gradeOf r}}
+    (gₐ : G E (homSigns ε ε')) (hgₐ : D.IsAdapted gₐ 1)
     (h_theta : ∀ (F : 𝒮 (V.hom V')) (w : Matrix ι' ι (𝔸 E)),
       Y.constTerm Y'.gradeOf F w = V₀.θ (D.zeroTerm (homHeisenbergOp w F)))
     (h_ne : Y.constTermAtStringMap Y' μ ((V.hom V').integrated t f) x x' ≠ 0) :
-    zeroTermFin D ((V.hom V').finHeisenbergOp (finCoord (V.homAtPoint V' (Y.stringMap Y')))
+    zeroTermFinAt D gₐ ((V.hom V').finHeisenbergOp (finCoord (V.homAtPoint V' (Y.stringMap Y')))
       ((V.hom V').ω (1, (G.onHom (x, x')).2) f)) ≠ 0 := by
   let v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns ε ε'))) :=
     Fock.realWeil (Fock.blockU (G.onHom (x, x')).1) t
   let y : ι' × ι → 𝔸 E := V.homAtPoint V' (Y.stringMap Y')
   -- Each operation acts separately on the real and on the finite factor of a pure tensor.
-  obtain ⟨t₀, ht₀⟩ : ∃ t₀ : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E s₀)),
-      ∀ F : 𝒮 (V.hom V'), D.zeroTerm ((V.hom V').ϱ y ((V.hom V').integrated v F)) =
-        V₀.integrated t₀ (zeroTermFin D ((V.hom V').finHeisenbergOp (finCoord y) F)) :=
-    exists_zeroTerm_rho_integrated_eq D y v
+  have ht₀ := zeroTermAt_rho_integrated_eq D gₐ hgₐ y v
   have h_omega : (V.hom V').ω (G.onHom (x, x')) ((V.hom V').integrated t f) =
       (V.hom V').integrated v ((V.hom V').ω (1, (G.onHom (x, x')).2) f) := by
     simp [omega_integrated, v]
@@ -261,15 +260,18 @@ lemma exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap [Fintype X']
   -- The finite coordinates `z` of `sh` are, up to the orthogonal of `D.k`, a vector `b̄⁻¹ g l` of
   -- the dual lattice. In rational coordinates `l` becomes the matrix `W`.
   let z : ι' × ι → 𝔸f E := finCoord (V.homAtPoint V' (Y.stringMap Y'))
-  have h_zeroTerm : zeroTermFin D ((V.hom V').finHeisenbergOp z ((V.hom V').ω (1, g) f)) ≠ 0 :=
-    zeroTermFin_finHeisenbergOp_stringMap_ne_zero h_theta h_ne
+  obtain ⟨e, he⟩ := D.exists_adaptedIndexEquiv
+  let gₐ := D.adaptedPoint 1 e he
+  have hgₐ : D.IsAdapted gₐ 1 := (D.adaptedPoint_spec 1 e he).1
+  have h_zeroTerm : zeroTermFinAt D gₐ ((V.hom V').finHeisenbergOp z ((V.hom V').ω (1, g) f)) ≠ 0 :=
+    zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero gₐ hgₐ h_theta h_ne
   obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder (ι' × ι)
   obtain ⟨cols, hn, hc⟩ :=
     ValuationPairOps.exists_fullOrder {r : ι' × ι // 0 < Y.mapDegree Y'.gradeOf r}
   let l := zeroTermFinLatticeComponent D rows cols hr hc hn (b.val • g.val.val)
     (star b⁻¹.val • g.val.val) h_unitary z
   obtain ⟨hl, h_supp⟩ :=
-    zeroTermFinLatticeComponent_spec D rows cols hr hc hn _ _ h_zeroTerm h_unitary h_period
+    zeroTermFinAtLatticeComponent_spec D gₐ rows cols hr hc hn _ _ h_zeroTerm h_unitary h_period
   change D.isotropicBasisFinᴴ *ᵥ (z - (star b⁻¹.val • g.val.val) *ᵥ l) = 0 at h_supp
   set sh : Matrix ι' ι (𝔸f E) := (Y.stringMap Y').map Prod.snd
   let W : Matrix ι' ι (𝔸f E) := (V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val

@@ -176,11 +176,6 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
-/-- PAR-COMPAT. HANDOFF: use `rankPowerIndex 3 D.r` and `D.ternaryPowerIndex_spec`.
-Rewritten from `exists_r_eq_three_pow`. -/
-lemma exists_r_eq_three_pow : ∃ e : ℕ, D.r = 3 ^ (e + 1) :=
-  ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
-
 /-- The length `x` of the prime sum, as a real number. -/
 abbrev x : ℝ := exp D.logX
 

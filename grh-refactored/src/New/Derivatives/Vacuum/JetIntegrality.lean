@@ -224,6 +224,26 @@ namespace New.Parameters
 
 open Finset Complex Matrix Space Submodule NumberField
 
+open Valued in
+/-- Let `E` be a CM field with Weil data, of which only the splitting character `υ` (a Hecke
+character of `E`) is used. For `g` in the finite adelic unitary group `New.Gf E n` of matrices
+indexed by `n`, the multiplier `New.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
+chosen invertible finite adelic matrix with `u Ôⁿ = Ôⁿ ∩ g⁻¹ Ôⁿ`. If `g` and `g⁻¹` are integral at
+the places above the prime `l`, its image under every ring homomorphism `ι : ℂ → ℂ_l` has norm
+`1`. -/
+lemma norm_finMultiplier_eq_one {E : Type} [Field E] [CMType E] {l : ℕ} [Fact l.Prime]
+    {n : Type} [Fintype n] [DecidableEq n] {ι : ℂ →+* ℂ_[l]} {g : Gf E n} [WeilData E]
+    (hg : g ∈ integralAbove n l) : ‖ι (finMultiplier g)‖ = 1 := by
+  -- The factor is the value of the algebraic character `υ |·|^(-1/2)` at `det u`, with `u` the
+  -- saturating matrix chosen by `saturatingElem`, so it is enough that `det u` is a unit above `l`.
+  -- At such a place `g` is integral, so `1` is saturating as well, and `det u` has the valuation
+  -- of `det 1` (`IsSaturating.v_det_saturatingElem`).
+  rw [finMultiplier, glMultiplier, ← WeilData.chiFinAlgebraic_apply]
+  refine WeilData.chiFinAlgebraic.norm_padic_eq_one _ ι fun w hw ↦ ?_
+  have h_one : IsSaturating (LocInt w).matrix (g.atPlace w) 1 :=
+    .of_mem (mem_subring_matrix_iff.2 (mem_intGL.1 (hg w hw)).1)
+  simpa using IsSaturating.v_det_saturatingElem (b := g.val) h_one
+
 variable {P : Parameters} {s : ℕ} {n : Type} {δ : 𝓞 P.K}
 
 /-- The standard lattice `Ôⁿ` is contained in `integralAfter δ S`: its vectors stay integral at the

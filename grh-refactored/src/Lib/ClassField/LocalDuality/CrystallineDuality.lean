@@ -732,7 +732,8 @@ lemma Period.IsPotentiallyCrystalline.card_pairingAnnihilator_mul_card_dvd
   have h_card : Nat.card V = (ℓ ^ m) ^ finrank ℤ_[ℓ] L := by
     simpa [hq_ker] using (index_comap_of_surjective (f := q.toAddMonoidHom) ⊥ hq_surj).symm
   -- An open normal `Q` fixes `V`; over `U` every element acts on `V` with `ℓ`-power order.
-  obtain ⟨Q, hQ⟩ := exists_openNormalSubgroup_apply_eq V.continuous
+  let Q := openNormalTranslationStabilizer V.continuous
+  have hQ := openNormalTranslationStabilizer_spec V.continuous
   obtain ⟨U, -, hU_index, hU_pow⟩ := DiscreteModule.exists_open_sylow ℓ Q
   have hU : IsOpenEmbedding (𝒥.toGp.comp U.subtype) := hj.comp U.isOpen.isOpenEmbedding_subtypeVal
   let J : OverGp U.toSubgroup ℓ := ⟨𝒥.toGp.comp U.subtype, ⟨hU.isOpen_range⟩⟩

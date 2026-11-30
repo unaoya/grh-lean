@@ -127,12 +127,18 @@ theorem isMulRightInvariant_haar_besselReal_besselFin [Fintype X] :
     exact IsMulRightInvariant.comap ν (f := Y.besselProdEquiv.toMulEquiv.toMonoidHom) h_emb
   exact isMulRightInvariant_of_prod h_prod
 
-/-- Let `K` be a level and `J = R(𝔸_fin) ∩ K`. There is a constant `c ≠ 0`, the volume of `J`
-for compatible Haar measures, with this property. Let `t₀` be a point of `R(𝔸_fin)`, and let `f`
-be integrable on `R(𝔸)`, vanish off `R(F_∞) × t₀ J` and equal `a s` at the points `(s, t)` of this
-set. Then `a` is integrable on `R(F_∞)` and `∫_{R(𝔸)} f = c ∫_{R(F_∞)} a`. -/
-lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel K] :
-    ∃ c : ℝ, c ≠ 0 ∧ ∀ (t₀ : Y.besselFin) {f : Y.besselGroup → ℂ} {a : Y.besselReal → ℂ},
+/-- The Bessel integration factor for separating the real and finite parts.
+Rewritten from `exists_integral_eq_mul_integral_besselReal`. -/
+noncomputable def besselRealIntegralFactor (K : Subgroup (Gf E ι)) (C : Set Y.besselGroup) : ℝ :=
+  (((haar : Measure Y.besselGroup) C) / ((haar.prod haar).map Y.besselProdEquiv) C).toReal *
+    (haar : Measure Y.besselFin).real (Subtype.val ⁻¹' (K : Set (Gf E ι)))
+
+/-- Integrating a translated product over the Bessel group gives the explicit Haar factor times
+the real integral. Rewritten from `exists_integral_eq_mul_integral_besselReal`. -/
+lemma integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel K]
+    {C : Set Y.besselGroup} (hC : IsCompact C) (hC_nhds : C ∈ nhds 1) :
+    let c := Y.besselRealIntegralFactor K C;
+    c ≠ 0 ∧ ∀ (t₀ : Y.besselFin) {f : Y.besselGroup → ℂ} {a : Y.besselReal → ℂ},
       (∀ (s : Y.besselReal) (t : Y.besselFin), f (Y.besselProdEquiv (s, t₀ * t)) =
         a s * (K : Set (Gf E ι)).indicator 1 (t : Gf E ι)) →
       Integrable f haar →
@@ -141,8 +147,9 @@ lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : 
   -- The image `ν` of the product Haar measure is a Haar measure on `R(𝔸)`, so a multiple of `haar`.
   let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
   have : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
-  obtain ⟨c, hc_pos, h_haar⟩ : ∃ c : NNReal, 0 < c ∧ haar = c • ν := ⟨haarScalarFactor haar ν,
-    haarScalarFactor_pos_of_isHaarMeasure haar ν, isMulLeftInvariant_eq_smul haar ν⟩
+  obtain ⟨c, hc_pos, h_haar⟩ : ∃ c : NNReal, 0 < c ∧ haar = c • ν :=
+    ⟨haarScalarFactor haar ν, haarScalarFactor_pos_of_isHaarMeasure haar ν,
+      isMulLeftInvariant_eq_smul haar ν⟩
   have h_emb : MeasurableEmbedding Y.besselProdEquiv :=
     Y.besselProdEquiv.toHomeomorph.measurableEmbedding
   let J : Set Y.besselFin := Subtype.val ⁻¹' K
@@ -150,7 +157,17 @@ lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : 
   have hJ_compact : IsCompact J :=
     (IsClosed.isClosedEmbedding_subtypeVal inferInstance).isCompact_preimage hK.isCompact
   have hJ_pos : haar J ≠ 0 := hJ_open.measure_ne_zero haar ⟨1, one_mem K⟩
-  refine ⟨c * haar.real J, ?_, fun t₀ f a h_eq hf ↦ ?_⟩
+  have h_ratio : ((haar : Measure Y.besselGroup) C) / ν C = (c : ENNReal) := by
+    have h_eq : (haar : Measure Y.besselGroup) C = (c : ENNReal) * ν C := by
+      simpa only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using
+        congrArg (fun μ : Measure Y.besselGroup ↦ μ C) h_haar
+    rw [h_eq, ENNReal.mul_div_cancel_right (ν.measure_pos_of_mem_nhds hC_nhds).ne'
+      hC.measure_ne_top]
+  have h_factor : Y.besselRealIntegralFactor K C = (c : ℝ) * haar.real J := by
+    change (((haar : Measure Y.besselGroup) C) / ν C).toReal * haar.real J = _
+    rw [h_ratio, ENNReal.coe_toReal]
+  rw [h_factor]
+  refine ⟨?_, fun t₀ f a h_eq hf ↦ ?_⟩
   · simp [hc_pos.ne', Measure.real, ENNReal.toReal_eq_zero_iff, hJ_pos, hJ_compact.measure_ne_top]
   -- Translate by `t₀`; in the coordinates `(s, t)` the function is a product.
   let τ : Y.besselGroup := Y.besselProdEquiv (1, t₀)
@@ -174,7 +191,25 @@ lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : 
         simp only [integral_smul_nnreal_measure, ν, h_emb.integral_map, h_prod, NNReal.smul_def,
           Complex.real_smul]
     _ = (c * haar.real J : ℝ) * ∫ s : Y.besselReal, a s ∂haar := by
-        simp [integral_prod_mul, integral_indicator hJ_open.measurableSet, mul_assoc, mul_comm]
+        rw [integral_prod_mul, integral_indicator hJ_open.measurableSet]
+        simp only [Pi.one_apply, setIntegral_const, Complex.real_smul, mul_one]
+        push_cast
+        ring
+
+/-- Let `K` be a level and `J = R(𝔸_fin) ∩ K`. There is a constant `c ≠ 0`, the volume of `J`
+for compatible Haar measures, with this property. Let `t₀` be a point of `R(𝔸_fin)`, and let `f`
+be integrable on `R(𝔸)`, vanish off `R(F_∞) × t₀ J` and equal `a s` at the points `(s, t)` of this
+set. Then `a` is integrable on `R(F_∞)` and `∫_{R(𝔸)} f = c ∫_{R(F_∞)} a`.
+HANDOFF: use `besselRealIntegralFactor` and `integral_eq_mul_integral_besselReal`. -/
+lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel K] :
+    ∃ c : ℝ, c ≠ 0 ∧ ∀ (t₀ : Y.besselFin) {f : Y.besselGroup → ℂ} {a : Y.besselReal → ℂ},
+      (∀ (s : Y.besselReal) (t : Y.besselFin), f (Y.besselProdEquiv (s, t₀ * t)) =
+        a s * (K : Set (Gf E ι)).indicator 1 (t : Gf E ι)) →
+      Integrable f haar →
+        Integrable a haar ∧
+        ∫ r : Y.besselGroup, f r ∂haar = c * ∫ s : Y.besselReal, a s ∂haar := by
+  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : Y.besselGroup)
+  exact ⟨Y.besselRealIntegralFactor K C, Y.integral_eq_mul_integral_besselReal K hC hC_nhds⟩
 
 end New.Grading
 

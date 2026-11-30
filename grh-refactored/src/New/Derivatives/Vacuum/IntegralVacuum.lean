@@ -61,21 +61,23 @@ open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Nota
 the translate of its sigma function by a point of order two, normalised to `θ 0 = 1`. The twisted
 translate `twistedTranslate 1 u θ`, of degree one, is `z ↦ exp (-π (z ū + |u|² / 2) / A) θ (z + u)`,
 with `A` the area of the lattice. For the torsion points `u = x Ω₀`, `x ∈ K`, the conjugates over
-`K` of its values at `z = 0` are bounded. -/
-lemma exists_norm_gal_torsion_value_le (P : Parameters) : ∃ M : ℝ, ∀ (σ : Gal(ℂ/K P)) (x : K P),
-    ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖ ≤ M := by
-  -- By complex multiplication they are torsion values for the conjugate lattices.
-  obtain ⟨M, hM⟩ := exists_norm_twistedTranslate_theta_le P.d
-  refine ⟨M, fun σ x ↦ ?_⟩
-  obtain ⟨Ω, -, β, -, -, -, -, hβ⟩ := complex_multiplication_theta P.cmCurve σ latticeModule_cmCurve
+`K` of its values at `z = 0` are bounded.
+Rewritten from `New.Parameters.exists_norm_gal_torsion_value_le`. -/
+lemma norm_gal_torsion_value_le (P : Parameters) (σ : Gal(ℂ/K P)) (x : K P) :
+    ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖ ≤
+      normTwistedThetaBound P.d := by
+  -- By complex multiplication these are torsion values for the conjugate lattices.
+  obtain ⟨𝔠, γ, β, h_data⟩ := P.cmCurve.exists_complexMultiplicationData σ latticeModule_cmCurve
+  let Ω := (P.cmCurve.galConjugate σ).squareIdealPeriod 𝔠 γ
   -- For `x'` near `β x`, `σ` maps the Taylor series of the translate by `x cmPeriod` to that of the
   -- translate by `x' Ω`; compare the constant terms.
-  obtain ⟨U, hU, h_translate⟩ := hβ x
+  obtain ⟨U, hU, h_translate⟩ := h_data.taylorVia_twistedTranslate_theta x
   obtain ⟨x', hx'⟩ := denseRange_algebraMap_finAdele.mem_nhds hU
   have h_value : σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0) =
       (P.cmCurve.galConjugate σ).twistedTranslate 1 (x' * Ω) (P.cmCurve.galConjugate σ).θ 0 := by
     simpa using congrArg PowerSeries.constantCoeff (h_translate x' hx')
-  grw [h_value, hM]
+  rw [h_value]
+  exact normTwistedThetaBound_spec _ _
 
 /-- Let `E` be a CM field with Weil data (the element `ȷ`, the idele `α` and the splitting character
 that define the Weil representation), let `V` be standard and let `δ` be integral (in the finite
@@ -93,14 +95,18 @@ lemma exists_smul_vac_eq_sum {E n : Type} [Field E] [CMType E] [WeilData E] [Fin
     ∃ c ≠ (0 : ℂ), ∃ (Γ : Type) (_ : Fintype Γ) (a : Γ → n → 𝔸f E) (b : n → 𝔸f E),
       card Γ = N ^ card (NumberField.InfinitePlace E × n) ∧
       c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := by
-  obtain ⟨Y, Γ, _, _, y, γ, c, -, -, h_card, h_average, h_inversion⟩ :=
-    V.exists_fourier_coefficients hδ hN_ne hN hF
+  obtain ⟨Y, _, y, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
+  obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
+  let c (i : Y) := V.weilFourierCoefficient γ F (y i)
+  have h_card := (card_representatives_idealLattice hy hγ hδ hN_ne hN).2
+  obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hF
   -- `h_average`: each `c i • vacElem` is a sum of translates of `F`; `h_inversion`: `F` times a
   -- power of `N` is the combination of translates of the vacuum with the coefficients `c i`.
   -- As `θ F = 1`, some Fourier coefficient is nonzero.
   obtain ⟨i, hi⟩ : ∃ i : Y, c i ≠ 0 := by
     by_contra! h_zero
-    simpa [h_zero, hθ, hN_ne] using (congrArg V.θ h_inversion).symm
+    have h_zero' (i : Y) : V.weilFourierCoefficient γ F (y i) = 0 := h_zero i
+    simpa [h_zero', hθ, hN_ne] using (congrArg V.θ h_inversion).symm
   exact ⟨c i, hi, Γ, inferInstance, _, _, h_card, h_average i⟩
 
 /-- The coordinate `-u† y ∈ K` of `y ∈ E` along the vector `u = ζᵏ / q₁` of the frame of powers of
@@ -246,7 +252,8 @@ lemma vacuumBoundConst_spec (P : Parameters) (s : ℕ) : ∃ c ≠ (0 : ℂ),
   let M := P.torsionValueBound
   have hM (σ : Gal(ℂ/K P)) (x : K P) :
       ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖ ≤ M := by
-    obtain ⟨b, hb⟩ := exists_norm_gal_torsion_value_le P
+    let b := normTwistedThetaBound P.d
+    have hb := norm_gal_torsion_value_le P
     exact (le_ciSup (⟨b, Set.forall_mem_range.mpr (hb σ)⟩) x).trans
       (le_ciSup (⟨b, Set.forall_mem_range.mpr (fun τ ↦ ciSup_le (hb τ))⟩) σ)
   set N : ℕ := P.q₁ s
@@ -469,11 +476,6 @@ section ConjugateTranslates
 
 open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Notation Pointwise
 
-/-- The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is
-positive. Here `chowlaSelbergConst d` is `γ - Re L'/L(1, χ_K)`, with `γ` Euler's constant. -/
-lemma bigOmega_pos {P : Parameters} {s : ℕ} : 0 < bigOmega P s := by
-  simp [bigOmega, rootDiscr_pos, pi_pos, exp_pos]
-
 /-- The scale `jetScale = periodFactor * areaScale / cmPeriod`, at which the Taylor series of theta
 functions are taken, is nonzero. -/
 @[simp] lemma jetScale_ne_zero {P : Parameters} {s : ℕ} : jetScale P s ≠ 0 := by
@@ -628,15 +630,14 @@ lemma exists_isJetConjugate_translates (P : Parameters) (s : ℕ) :
   -- maps the Taylor series of `θ` translated by `x cmPeriod` to that of its conjugate translated by
   -- `x' * Ω σ`. The vectors `F`, `F'` are the theta products for the two lattices.
   let C (σ : Gal(ℂ/K P)) : CMLattice P.d := P.cmCurve.galConjugate σ
-  have h_cm (σ : Gal(ℂ/K P)) : ∃ (Ω : ℂˣ) (β : 𝔸f P.K),
-      (C σ).area = ‖Ω.val‖ ^ 2 * √P.d / 2 ∧ (∃ e : ℕ+, Ω.val * e ∈ (C σ).latticeModule) ∧
-      ∀ x : P.K, ∃ U ∈ nhds (β * x), ∀ x' : P.K, ↑x' ∈ U →
-        taylorVia σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ) =
-          taylorAtZero ((C σ).twistedTranslate 1 (x' * Ω) (C σ).θ) := by
-    obtain ⟨Ω, -, β, -, -, h_area, h_multiple, h_translate⟩ :=
-      complex_multiplication_theta P.cmCurve σ latticeModule_cmCurve
-    exact ⟨Ω, β, h_area, h_multiple, h_translate⟩
-  choose Ω β h_area h_multiple U hU h_translate using h_cm
+  choose 𝔠 γ β h_data using fun σ : Gal(ℂ/K P) ↦
+    P.cmCurve.exists_complexMultiplicationData σ latticeModule_cmCurve
+  let Ω (σ : Gal(ℂ/K P)) : ℂˣ := (C σ).squareIdealPeriod (𝔠 σ) (γ σ)
+  have h_area (σ : Gal(ℂ/K P)) : (C σ).area = ‖(Ω σ).val‖ ^ 2 * √P.d / 2 :=
+    (h_data σ).area_eq
+  have h_multiple (σ : Gal(ℂ/K P)) : ∃ e : ℕ+, (Ω σ).val * e ∈ (C σ).latticeModule :=
+    (h_data σ).exists_mul_mem_latticeModule
+  choose U hU h_translate using fun σ ↦ (h_data σ).taylorVia_twistedTranslate_theta
   refine ⟨fun σ ↦ finAdeleIncl P.K (P.E s) (β σ), fun {n _ _ ε} V _ ↦ ?_⟩
   obtain ⟨F, hF⟩ : ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F :=
     exists_isThetaProduct_cmCurve V

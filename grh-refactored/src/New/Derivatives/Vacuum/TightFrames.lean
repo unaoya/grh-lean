@@ -4,7 +4,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.Construction.FourierInversion
-public import New.Derivatives.Field.WeilData
+public import New.Foundation.Fields.WeilData
 
 /-!
 # Scale of theta Taylor series, tight frames, jet series along lines
@@ -567,14 +567,6 @@ lemma _root_.New.mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T 
 lemma entireTheta_zero {ε : n → ℤˣ} {V : Space E n ε} (f : 𝒮 V) : entireTheta f 0 = V.θ f := by
   simp [entireTheta, realVac]
 
-/-- If `entireTheta f (c • z) = ∏ i, G i (μ i ⬝ᵥ z)` for all `z`, then the theta functional of `f`
-is `∏ i, G i 0`. -/
-lemma theta_eq_prod_of_entireTheta_smul {ε : n → ℤˣ} {V : Space E n ε} {f : 𝒮 V} {I : Type*}
-    [Fintype I] {G : I → ℂ → ℂ} {c : ℂ} {μ : I → InfinitePlace E × n → ℂ}
-    (h_prod : ∀ z : InfinitePlace E × n → ℂ, entireTheta f (c • z) = ∏ i : I, G i (μ i ⬝ᵥ z)) :
-    V.θ f = ∏ i : I, G i 0 := by
-  simpa only [smul_zero, entireTheta_zero, dotProduct_zero] using h_prod 0
-
 /-- Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. Let `f` lie
 in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators.
 Suppose that `entireTheta f (c • z) = ∏ i, G i (μ i ⬝ᵥ z)` for all `z`, with every `G i` entire.
@@ -909,8 +901,13 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
     exact normalizedShift_prod_comp_of_mem_lattice h_shift A (h_period γ hγ)
   have hN_E : algebraMap P.K (P.E s) δ * star (algebraMap P.K (P.E s) δ) = N :=
     (Φ 1).injective (by simpa using hN)
-  obtain ⟨F, hF, hΘ⟩ : ∃ F ∈ V.finitePart, entireTheta F = S :=
-    V.exists_entireTheta_eq_of_isThetaFunction (coe_mem_Ô (algebraMap _ _ δ)) hN_ne hN_E hS_theta
+  have hδ_int := coe_mem_Ô (algebraMap (NumberField.RingOfIntegers P.K)
+    (NumberField.RingOfIntegers (P.E s)) δ)
+  obtain ⟨Y, _, reps, h_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ_int hN_ne hN_E
+  obtain ⟨Γ, _, periods, h_periods⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ_int hN_ne hN_E
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  let F := V.thetaFourierReconstruction reps periods N S q
+  obtain ⟨hF, hΘ⟩ := V.thetaFourierReconstruction_spec h_reps h_periods hδ_int hN_ne hN_E hS_theta hq
   -- Translation by the finite image of `γ` shifts the factor `i` of `entireTheta F` by
   -- `-A i (realImage γ)`.
   have h_prod : IsResolutionProduct V C b w m (fun i ↦ C.monomialSection (x i)) F := by

@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:865）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 3009。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 3044。そのうち**橋**（根から目標への道の上）4（行数 185）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -31,16 +31,17 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2865 | span_short_integralRamified_eq_top |
-| `Spanning.Unfolding` | 1 | 1990 | span_short_integralRamified_eq_top |
+| `Reduction.ShortAndEnough` | 8 | 2900 | span_short_integralRamified_eq_top |
+| `Spanning.Unfolding` | 1 | 2005 | span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 16 | 750 | span_short_integralRamified_eq_top |
-| `UpperBound.Objects` | 46 | 619 | span_short_integralRamified_eq_top |
+| `UpperBound.Objects` | 27 | 610 | span_short_integralRamified_eq_top |
 | `UpperBound.Divisibility` | 4 | 584 | span_short_integralRamified_eq_top |
 | `Determinant.Chain` | 1 | 547 | span_short_integralRamified_eq_top |
 | `Reduction.Data` | 79 | 309 | span_short_integralRamified_eq_top |
+| `Foundation.Objects` | 19 | 184 | span_short_integralRamified_eq_top |
 | `UpperBound.Kernels` | 3 | 156 | span_short_integralRamified_eq_top |
 | `Derivatives.Vacuum` | 2 | 155 | span_short_integralRamified_eq_top |
-| `Derivatives.Field` | 1 | 85 | span_short_integralRamified_eq_top |
+| `Foundation.Fields` | 1 | 85 | span_short_integralRamified_eq_top |
 | `Reduction.PrimeSums` | 2 | 71 | span_short_integralRamified_eq_top |
 | `Reduction.Lattices` | 3 | 4 | span_short_integralRamified_eq_top |
 | `UpperBound.Seesaw` | 1 | 3 | span_short_integralRamified_eq_top |

@@ -112,8 +112,8 @@ theorem New.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [Decidable
       ∀ c : {c : r // s c = η}, f c = o c := by
   have h_inj : Injective fun c : {c : r // s c = η} ↦ η * l c :=
     (mul_right_injective₀ η.ne_zero).comp (hl.comp Subtype.val_injective)
-  refine (exists_equiv_decreasingPosition h_inj).imp fun f hf c ↦ ?_
-  rw [← (hf c).left, ho, decreasingPosition, ← card_map (.subtype _)]
+  refine ⟨decreasingPositionEquiv h_inj, fun c ↦ ?_⟩
+  rw [← (decreasingPositionEquiv_spec h_inj c).1, ho, decreasingPosition, ← card_map (.subtype _)]
   exact congrArg Finset.card (Finset.ext fun d ↦ by simp [c.prop, and_comm])
 
 /-- For injective `l` and a sign `η`, the position of a row in the decreasing order of `η • l` is a
@@ -123,7 +123,8 @@ theorem New.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] [Decidab
     ∃ u : n ≃ Fin (Fintype.card n), ∀ a : n,
       decreasingPosition (η.val • l) a = u a ∧ decreasingPosition ((-η).val • l) a = (u a).rev := by
   rw [Units.val_neg, neg_smul]
-  exact exists_equiv_decreasingPosition fun a b h ↦ hl (mul_left_cancel₀ η.ne_zero h)
+  have h_inj : Injective (η.val • l) := fun a b h ↦ hl (mul_left_cancel₀ η.ne_zero h)
+  exact ⟨decreasingPositionEquiv h_inj, decreasingPositionEquiv_spec h_inj⟩
 
 /-- Layers of opposite signs share no row. Let `x η` be the place of a row among `N` places in the
 order of sign `η`, the order for `-η` being the reverse. Assume that `k 1 i = 0` or `k (-1) j = 0`
@@ -807,8 +808,10 @@ lemma IsEdge.isArrow [WeilData E] {γ γ' : NumberField.InfinitePlace E → ℤ}
       IsArrow (pairThetaKer S T a b).swap (star e') (star e) (integrated (S.hom T) Φ f) := by
   -- `f`, hence the datum, is fixed by a level `U × U'`, and real points act on the real vector
   -- only. Under these two conditions `IsHalfEdge.isForm_lift` says that the lift is a form.
-  obtain ⟨U, U', h_fix⟩ : ∃ (U : OpenSubgroup (Gf E n)) (U' : OpenSubgroup (Gf E n')),
-      ∀ k ∈ U, ∀ k' ∈ U', pairWeil S T a b ((1, k), 1, k') f = f := exists_level_pairWeil a b hf
+  let U := pairWeilSourceLevel a b f hf
+  let U' := pairWeilTargetLevel a b f hf
+  have h_fix (k : Gf E n) (hk : k ∈ U) (k' : Gf E n') (hk' : k' ∈ U') :=
+    pairWeilLevels_spec a b f hf hk hk'
   let Θ : ThetaKernel (𝒮 (S.hom T)) S T := pairThetaKer S T a b
   have h_real : Θ.HasRealPart (realPairWeil γ γ') := pairWeil_integrated S T a b
   have h_real_swap : Θ.swap.HasRealPart (realPairWeil γ γ' ·.swap) := by

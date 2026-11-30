@@ -83,34 +83,46 @@ noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 
        lia
      mem_unitary := ⟨hp_unitary rfl, Units.inv_mul _⟩ }⟩
 
-/-- The Schur matrices of weight `w`, written in an orthonormal basis for their Gram form, give a
-continuous unitary representation of U(n), with n = `𝔰.κ`, which is conjugate to the transposed
-Schur matrices of transposes and is irreducible: only scalars commute with it. If `u` is the
-Harish-Chandra parameter of the weight `w`, then `dsCoeff`, the coefficient attached to `u`, is a
-diagonal matrix coefficient of it, seen as operators by `besselValueRep`. -/
-lemma exists_unitary_schur_rep {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit → HCParam (n := 𝔰.κ) 1}
-    (hu : IsHCParam w 0 u) :
-    ∃ rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup (WeylIndex 𝔰.κ w) ℂ,
-      -- (a) `rep` is conjugate to the transposed Schur matrices of the transposes
-      (∃ C : (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)ˣ, ∀ h : U 1,
-        C.val * (rep h).val = (schur w fun _ : Unit ↦ h.val.valᵀ)ᵀ * C.val) ∧
-      -- (b) only scalars commute with `rep`
-      (∀ M : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ,
-        (∀ h : U 1, Commute M (rep h).val) → M ∈ Set.range (scalar (WeylIndex 𝔰.κ w))) ∧
-      -- (c) continuity
-      Continuous rep ∧
-      -- (d) `dsCoeff` is a diagonal matrix coefficient
-      ∃ v : EuclideanSpace ℂ (WeylIndex 𝔰.κ w), ∀ k : U 1,
-        inner ℂ v ((besselValueRep rep k).val v) = (u ()).dsCoeff k := by
-  -- Write the positive definite Gram matrix as `star B * B` and conjugate the Schur matrices by
-  -- `B`: adjointness for the Gram form becomes adjointness for the standard form.
-  obtain ⟨_, ⟨B, rfl⟩, h_gram⟩ : ∃ b : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ,
-      IsUnit b ∧ weylGramOver = star b * b :=
-    CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.mp weylGramOver_posDef.isStrictlyPositive
-  let φ :=
-    MulSemiringAction.toAlgEquiv ℂ (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ) (toConjAct B)
+open scoped ComplexOrder in
+/-- The positive square root of the Weyl Gram matrix as a unit.
+Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+noncomputable def schurGramSqrt {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
+    (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)ˣ :=
+  let G : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ := weylGramOver
+  let B := CFC.sqrt G
+  let Ginv := G.det⁻¹ • G.adjugate
+  (Units.mkOfMulEqOne (Ginv * B) B (by
+    have hG : G.PosDef := weylGramOver_posDef
+    have h_det : G.det ≠ 0 := ((isUnit_iff_isUnit_det G).1 hG.isUnit).ne_zero
+    rw [Matrix.mul_assoc, CFC.sqrt_mul_sqrt_self G hG.isStrictlyPositive.nonneg]
+    change (G.det⁻¹ • G.adjugate) * G = 1
+    rw [smul_mul_assoc, Matrix.adjugate_mul, ← mul_smul, inv_mul_cancel₀ h_det, one_smul]))⁻¹
+
+open scoped ComplexOrder in
+/-- The square root gives the Gram factorization used to make the Schur representation unitary. -/
+lemma schurGramSqrt_spec {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
+    weylGramOver = star (schurGramSqrt (𝔰 := 𝔰) w).val * (schurGramSqrt (𝔰 := 𝔰) w).val := by
+  let G : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ := weylGramOver
+  have hG : G.PosDef := weylGramOver_posDef
+  change G = star (CFC.sqrt G) * CFC.sqrt G
+  rw [(CFC.sqrt_nonneg G).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self G hG.isStrictlyPositive.nonneg]
+
+/-- Conjugation by the positive square root of the Weyl Gram matrix. -/
+noncomputable def schurGramConj {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
+    Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ ≃ₐ[ℂ]
+      Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ :=
+  MulSemiringAction.toAlgEquiv ℂ (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)
+    (toConjAct (schurGramSqrt (𝔰 := 𝔰) w))
+
+/-- The Schur representation in coordinates orthonormal for the Weyl Gram form.
+Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+noncomputable def unitarySchurRep {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
+    U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup (WeylIndex 𝔰.κ w) ℂ :=
+  let B := schurGramSqrt (𝔰 := 𝔰) w
+  let φ := schurGramConj (𝔰 := 𝔰) w
+  have h_gram : weylGramOver = star B.val * B.val := schurGramSqrt_spec (𝔰 := 𝔰) w
   have hφ (A : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ) : φ A = B.val * A * B.val⁻¹ := by
-    simp [φ, units_smul_def]
+    simp [φ, schurGramConj, units_smul_def, B]
   have h_unitary (g : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
       φ (schur w fun _ : Unit ↦ g.val.val) ∈ unitaryGroup (WeylIndex 𝔰.κ w) ℂ := by
     -- The Schur matrix of a unitary `g` keeps the Gram form.
@@ -121,32 +133,62 @@ lemma exists_unitary_schur_rep {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Un
     rw [mem_unitaryGroup_iff', hφ]
     simpa [h_gram, star_eq_conjTranspose, conjTranspose_nonsing_inv, mul_assoc] using
       congrArg (fun A ↦ B.valᴴ⁻¹ * A * B.val⁻¹) h_form
-  let rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup (WeylIndex 𝔰.κ w) ℂ :=
-    .mk' (fun g ↦ ⟨φ (schur w fun _ : Unit ↦ g.val.val), h_unitary g⟩) (by simp [schur_mul_left])
-  refine ⟨rep, ⟨star B, fun g ↦ ?_⟩, fun M hM ↦ ?_, ?_,
-    .toLp 2 (B.val *ᵥ highestVector w u), fun k ↦ ?_⟩
+  .mk' (fun g ↦ ⟨φ (schur w fun _ : Unit ↦ g.val.val), h_unitary g⟩) (by simp [schur_mul_left])
+
+/-- The highest vector expressed in coordinates orthonormal for the Weyl Gram form.
+Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+noncomputable def unitarySchurVector {𝔰 : Shape} (w : Unit → ℕ → ℕ)
+    (u : Unit → HCParam (n := 𝔰.κ) 1) : EuclideanSpace ℂ (WeylIndex 𝔰.κ w) :=
+  .toLp 2 ((schurGramSqrt (𝔰 := 𝔰) w).val *ᵥ highestVector w u)
+
+/-- The unitary Schur representation is continuous and irreducible. Its highest vector has
+diagonal coefficient `dsCoeff`.
+Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+lemma unitarySchurRep_spec {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit → HCParam (n := 𝔰.κ) 1}
+    (hu : IsHCParam w 0 u) :
+    let rep := unitarySchurRep (𝔰 := 𝔰) w
+    let C := star (schurGramSqrt (𝔰 := 𝔰) w)
+    let v := unitarySchurVector (𝔰 := 𝔰) w u
+    (∀ h : U 1, C.val * (rep h).val = (schur w fun _ : Unit ↦ h.val.valᵀ)ᵀ * C.val) ∧
+      (∀ M : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ,
+        (∀ h : U 1, Commute M (rep h).val) → M ∈ Set.range (scalar (WeylIndex 𝔰.κ w))) ∧
+      Continuous rep ∧
+      ∀ k : U 1, inner ℂ v ((besselValueRep rep k).val v) = (u ()).dsCoeff k := by
+  let B := schurGramSqrt (𝔰 := 𝔰) w
+  let φ := schurGramConj (𝔰 := 𝔰) w
+  let rep := unitarySchurRep (𝔰 := 𝔰) w
+  have h_gram : weylGramOver = star B.val * B.val := schurGramSqrt_spec (𝔰 := 𝔰) w
+  have hφ (A : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ) :
+      schurGramConj (𝔰 := 𝔰) w A = B.val * A * B.val⁻¹ := by
+    simp [schurGramConj, units_smul_def, B]
+  refine ⟨fun g ↦ ?_, fun M hM ↦ ?_, ?_, fun k ↦ ?_⟩
   · -- `star B = weylGramOver * B⁻¹`, so this is adjointness for the Gram form.
     have h_adjoint : (weylGramOver * schur w fun _ : Unit ↦ g.val.val) =
         (schur w fun _ : Unit ↦ g.val.valᵀ)ᵀ * weylGramOver := weylGramOver_mul_schur (R := ℂ) _
     rw [h_gram] at h_adjoint
-    simp [rep, hφ, ← mul_assoc, h_adjoint]
+    change star B.val * schurGramConj (𝔰 := 𝔰) w (schur w fun _ : Unit ↦ g.val.val) =
+      (schur w fun _ : Unit ↦ g.val.valᵀ)ᵀ * star B.val
+    simp [hφ, ← mul_assoc, h_adjoint]
   · -- Schur's lemma for `φ.symm M`.
     obtain ⟨c, hc⟩ : φ.symm M ∈ Set.range (scalar (WeylIndex 𝔰.κ w)) :=
       mem_range_scalar_of_commute_schur fun g hg ↦ by
-        simpa [rep] using! (hM (U.of isUnit_one (g ()) (by simp [hg]))).map φ.symm
+        simpa [rep, unitarySchurRep, φ] using! (hM (U.of isUnit_one (g ()) (by simp [hg]))).map φ.symm
     exact ⟨c, (φ.commutes c).symm.trans (φ.eq_symm_apply.mp hc)⟩
-  · refine Continuous.subtype_mk ?_ h_unitary
-    simp only [hφ]
-    fun_prop
+  · have h_cont : Continuous fun g : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) ↦
+        schurGramConj (𝔰 := 𝔰) w (schur w fun _ : Unit ↦ g.val.val) := by
+      simp only [hφ]
+      fun_prop
+    exact h_cont.subtype_mk (fun g ↦ (rep g).property)
   · -- The coefficient at `B x`, with `x` the highest vector, is that of `x` for the Gram form: a
     -- product of principal minors of `k` in the decreasing order `p` of `u ()`, as is `dsCoeff` on
     -- this group.
-    obtain ⟨p, hp⟩ := exists_equiv_decreasingPosition (hu ()).1
+    let p := decreasingPositionEquiv (hu ()).1
+    have hp (a : 𝔰.κ) : decreasingPosition (u ()) a = p a := (decreasingPositionEquiv_spec (hu ()).1 a).1
     set x : WeylIndex 𝔰.κ w → ℂ := highestVector w u with hx
     calc _ = star (B.val *ᵥ x) ⬝ᵥ φ (schur w fun _ : Unit ↦ k.val.val) *ᵥ B.val *ᵥ x :=
           dotProduct_comm _ _
       _ = x ⬝ᵥ weylGramOver *ᵥ (schur w fun _ : Unit ↦ k.val.val) *ᵥ x := by
-          simp [hx, hφ, h_gram, star_mulVec, star_highestVector, dotProduct_mulVec, mul_assoc,
+          simp [hx, φ, hφ, h_gram, star_mulVec, star_highestVector, dotProduct_mulVec, mul_assoc,
             star_eq_conjTranspose]
       _ = (u ()).dsCoeff k := by
           simpa [hx, weylRep, hp, highestVector, funext (hu.lowestKType_eq _),
@@ -226,32 +268,40 @@ series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size par
 lemma abs_paramW_le (v : D.Φ) (i : D.RowIndex) : |D.paramW v i| ≤ ↑(3 * D.a) :=
   (D.abs_gridParam_le (z := false) v bot_le bot_le i).trans (mod_cast D.nat_le_of_hasLogBound)
 
+/-- The index of the largest entry of the Harish-Chandra parameter.
+Rewritten from `New.Data.exists_lowestKType_eq_ite`. -/
+def lowestKTypeIndex {u : D.shape.κ → ℤ} (hu : u.Injective) : D.shape.κ :=
+  (decreasingPositionEquiv hu).symm ⟨0, card_pos⟩
+
 /-- Let `u ()`, indexed by the basis `D.shape.κ` of X₀, list twice the Harish-Chandra parameter of
 the weight on the compact group U(X₀) that has `D.columnCount v h` columns of height `h` for each
 `h` below the rank. Then the highest weight `lowestKType` attached to `u ()` is `D.columnCount v 1`
 at one index `i` and `0` at the others, and the entries of `u ()` have absolute value at most
 `3 * D.a`. Here the natural number `D.a` is a size parameter of the data D, the product
-`D.natX * D.natB`. -/
-lemma exists_lowestKType_eq_ite (v : D.Φ) {u : Unit → D.shape.κ → ℤ}
+`D.natX * D.natB`.
+Rewritten from `New.Data.exists_lowestKType_eq_ite`. -/
+lemma lowestKTypeIndex_spec (v : D.Φ) {u : Unit → D.shape.κ → ℤ}
     (hu : IsHCParam (fun _ : Unit ↦ D.columnCount v) 0 u) :
-    ∃ i : D.shape.κ,
-      (∀ j : D.shape.κ, (toHCParam 1 (u ())).lowestKType j =
-        ↑(if j = i then D.columnCount v 1 else 0 : ℕ)) ∧
-      ∀ j : D.shape.κ, |u () j| ≤ ↑(3 * D.a) := by
+    (∀ j : D.shape.κ, (toHCParam 1 (u ())).lowestKType j =
+      ↑(if j = D.lowestKTypeIndex (hu.injective ()) then D.columnCount v 1 else 0 : ℕ)) ∧
+    ∀ j : D.shape.κ, |u () j| ≤ ↑(3 * D.a) := by
   have h_card : card D.shape.κ = D.k := D.card_X₀
-  -- The index `i` is the one at which `u` is largest.
-  obtain ⟨i, hi⟩ := hu.exists_decreasingPosition_eq () card_pos
+  let i := D.lowestKTypeIndex (hu.injective ())
+  have hi : decreasingPosition (u ()) i = 0 := by
+    rw [(decreasingPositionEquiv_spec (hu.injective ()) i).1]
+    simp [i, lowestKTypeIndex]
   have hk : D.k ≤ D.a := D.nat_le_of_hasLogBound
   -- Of the heights above `p` and below `k`, only height 1 has columns; so the sum vanishes
   -- unless `p = 0`.
   have h_column (p : ℕ) :
       ∑ q ∈ Ioo p (card D.shape.κ), D.columnCount v q = if p = 0 then D.columnCount v 1 else 0 := by
     rw [sum_eq_ite 1] <;> grind [columnCount]
-  refine ⟨i, fun j ↦ ?_, fun j ↦ ?_⟩
+  refine ⟨fun j ↦ ?_, fun j ↦ ?_⟩
   · have h_position : decreasingPosition (u ()) j = 0 ↔ j = i := by
-      grind [(hu ()).1, hu.eq_hcParameter () j]
+      refine ⟨fun hj ↦ hu.injective () ?_, fun h ↦ by simpa only [h] using hi⟩
+      rw [hu.eq_hcParameter () j, hu.eq_hcParameter () i, hj, hi]
     rw [hu.lowestKType_eq, diagramWeight_apply, rankAt, h_column]
-    simp [h_position]
+    simp [h_position, i]
   · -- The entry at `j` is the Harish-Chandra value at the position of `j`.
     rw [hu.eq_hcParameter () j, hcParameter, diagramWeight_apply, h_column, Pi.zero_apply]
     grind [columnCount, decreasingPosition]
@@ -360,7 +410,11 @@ lemma exists_besselSystem (v : D.Φ) :
   -- The representation on the values, with a unit vector `e` at which its coefficient is `dsCoeff`.
   obtain ⟨u, hu⟩ : ∃ u : Unit → D.shape.κ → ℤ, IsHCParam (fun _ : Unit ↦ D.columnCount v) 0 u :=
     ⟨_, isHCParam_hcParameter D.shape.κ _ 0⟩
-  obtain ⟨rep, ⟨C, hC⟩, h_irred, h_cont, e, h_coef⟩ := exists_unitary_schur_rep hu
+  let weight (_ : Unit) := D.columnCount v
+  let rep := unitarySchurRep (𝔰 := D.shape) weight
+  let C := star (schurGramSqrt (𝔰 := D.shape) weight)
+  let e := unitarySchurVector (𝔰 := D.shape) weight u
+  obtain ⟨hC, h_irred, h_cont, h_coef⟩ := unitarySchurRep_spec (𝔰 := D.shape) hu
   have he : ‖e‖ = 1 := by
     have h_sq : ‖e‖ ^ 2 = 1 := by simpa using congrArg norm (h_coef 1)
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg e) two_ne_zero).1 h_sq
@@ -370,7 +424,8 @@ lemma exists_besselSystem (v : D.Φ) :
       besselBallVolume (ε := ε) x ≤
         .ofReal (D.b ^ (3 * (20 * (D.shape.r + D.shape.k) ^ 2))) * (.ofReal l.formalDegree *
           ∫⁻ y : D.shape.G₁, ‖besselAverage l rep x e y‖ₑ ^ 2 ∂besselQuotMeasure) := by
-    obtain ⟨i, h_weight, h_abs_u⟩ := D.exists_lowestKType_eq_ite v hu
+    let i := D.lowestKTypeIndex (hu.injective ())
+    obtain ⟨h_weight, h_abs_u⟩ := D.lowestKTypeIndex_spec v hu
     let numbering := D.steepNumbering false
     have h_steep := D.steepNumbering_spec false
     have hu_gap : (toHCParam 1 (u ())).HasLargeGap (D.r ^ 7) := hu.hasGap () _

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.PairSplit
+public import Lib.General.LinearAlgebra.IntegralLattices
 public import Lib.Adelic.Adeles.Basic
 
 /-! # Explicit pair splitting over valued fields and finite adeles -/
@@ -10,36 +10,6 @@ public import Lib.Adelic.Adeles.Basic
 namespace New.ValuationPairOps
 
 open Valued NumberField RestrictedProduct
-
-/-- The quotient of inputs in valuation order lies in the valuation subring. -/
-lemma quotient_mem {F : Type*} [Field F] (O : ValuationSubring F) {a b : F}
-    (h : O.valuation a ≤ O.valuation b) : a / b ∈ O := by
-  by_cases hb : b = 0
-  · simp [hb]
-  · obtain ⟨q, hq⟩ := (O.valuation_le_iff a b).1 h
-    rw [← hq, mul_div_cancel_right₀ _ hb]
-    exact q.property
-
-/-- Multiplying the quotient recovers the smaller input, including a zero denominator. -/
-lemma mul_quotient {F : Type*} [Field F] (O : ValuationSubring F) {a b : F}
-    (h : O.valuation a ≤ O.valuation b) : b * (a / b) = a := by
-  by_cases hb : b = 0
-  · obtain ⟨q, hq⟩ := (O.valuation_le_iff a b).1 h
-    simpa [hb, eq_comm] using hq
-  · rw [mul_comm, div_mul_cancel₀ _ hb]
-
-open scoped Classical in
-/-- Split over a valuation subring of a field by comparing valuations and dividing by the input
-of larger multiplicative valuation.
-Rewritten from `New.isValuationPair_valuationSubring`. -/
-noncomputable def ofValuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
-    ValuationPairOps O.toSubring :=
-  fun a b ↦ if h : O.valuation b ≤ O.valuation a then
-    ⟨0, 1, ⟨b / a, quotient_mem O h⟩, by simp, by simp,
-      by simpa using (mul_quotient O h).symm⟩
-  else
-    ⟨1, ⟨a / b, quotient_mem O (le_of_not_ge h)⟩, 1, by simp,
-      by simpa using (mul_quotient O (le_of_not_ge h)).symm, by simp⟩
 
 variable {E : Type*} [Field E] [NumberField E]
 

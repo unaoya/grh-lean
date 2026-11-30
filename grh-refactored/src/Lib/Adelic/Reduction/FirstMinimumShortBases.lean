@@ -400,8 +400,9 @@ lemma norm_archCoords_move_ratEmbed_mul_mulVec (γ : U V.J) (g : G E s) (y : n �
 /-- Every rational vector has a nonzero integer multiple in the lattice `V.baseLattice` of the
 vectors whose adelic coordinates are integral at the finite places. -/
 lemma exists_smul_mem_baseLattice (ξ : n → E) : ∃ N : ℕ, N ≠ 0 ∧ N • ξ ∈ V.baseLattice := by
-  simpa [← nsmul_eq_mul, baseLattice] using
-    exists_forall_mul_mem_Ô fun i : n ↦ (V.vecAtPoint ξ i).2
+  let x (i : n) := (V.vecAtPoint ξ i).2
+  refine ⟨minimumCommonDenominator x, ?_⟩
+  simpa [← nsmul_eq_mul, baseLattice, x] using minimumCommonDenominator_spec x
 
 /-! ### The first minimum and comparison of lengths -/
 
@@ -493,9 +494,11 @@ lemma exists_smul_mulVec_mem_latticeBall {Ω : Set (Gf E n)} (hΩ : IsCompact Ω
       ∀ y : n → E, y ∈ (V.move g').baseLattice →
         (c : E) • γ *ᵥ y ∈ (V.move g).latticeBall (c * R * ‖(V.move g').archCoords y‖) := by
   -- One integer `c` clears the denominators of all matrices in `Ω`.
-  obtain ⟨c, hc, h_integral⟩ := exists_natCast_smul_mem_of_isCompact E
-    (hΩ.image_of_continuous fun k : Gf E n ↦ (k.val.val : Matrix n n (𝔸f E)))
-    (isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem)
+  have h_compact := hΩ.image_of_continuous fun k : Gf E n ↦ (k.val.val : Matrix n n (𝔸f E))
+  have h_nhds : (Ô E : Set (𝔸f E)).matrix ∈ nhds (0 : Matrix n n (𝔸f E)) :=
+    isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem
+  let c := minimumCompactMultiplier E h_compact h_nhds
+  obtain ⟨hc, h_integral⟩ := minimumCompactMultiplier_spec E h_compact h_nhds
   refine ⟨c, hc, fun {γ g g' R} h_mem h_norm y hy ↦ ?_⟩
   -- The matrix of `g⁻¹ γ g'` takes the coordinates of `y` at `g'` to those of `γ y` at `g`.
   have h_crd : (V.move g).vecAtPoint ((c : E) • γ *ᵥ y) =

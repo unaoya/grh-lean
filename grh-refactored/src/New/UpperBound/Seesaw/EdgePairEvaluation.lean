@@ -11,7 +11,7 @@ public import New.UpperBound.Objects.Rows
 # Finite zero terms and the evaluation of pairs of edges in the tower of spaces `Y_k`
 
 For a splitting `D` of a hermitian space `V`, the zero term `D.zeroTerm` along its isotropic frame
-is split into a real and a finite part, `New.Seesaw.zeroTermFin D`. For spaces presented by
+is split into a real and a finite part, `New.Seesaw.zeroTermFinAt D g`. For spaces presented by
 `New.Grading` as a definite part plus a string of basis vectors, the part of grade zero gives
 splittings. On `V⁻ ⊕ V''` this leads to a splitting down to `Hom (X', X⁻ ⊕ X'')` and an evaluation
 of finite data, and both are equivariant for `New.Seesaw.tripleWeil`. This evaluation is then
@@ -24,9 +24,8 @@ Throughout, a *string* of a grading is the block of basis vectors outside the de
 `DoubleLiftData` records two successive steps `Y → Y' → Y''` where the first step makes the string
 one shorter and the second, unless the string is already empty, makes it shorter by one.
 
-* `New.Seesaw.zeroTermFin`: the finite part of the zero term. It obeys the law of the zero term for
-  finite points of the parabolic subgroup (`New.Seesaw.zeroTermFin_omega`) and is not zero at the
-  vacuum (`New.Seesaw.zeroTermFin_vacElem_ne_zero`).
+* `New.Seesaw.zeroTermFinAt`: the finite part of the zero term. At an adapted point it is nonzero
+  on the vacuum (`New.Seesaw.zeroTermFin_vacElem_ne_zero`).
 * `New.Seesaw.GradeZeroPart`, `New.Seesaw.GradeZeroPart.splitting`: the part of grade zero, and the
   splitting it gives.
 * `New.Seesaw.DoubleLiftData`: the part of grade zero of `V⁻ ⊕ V''` is `X⁻ ⊕ X''` plus hyperbolic
@@ -69,12 +68,12 @@ namespace New.Seesaw
 /-!
 ## The finite part of the zero term and the support of its translates
 
-* `New.Seesaw.zeroTermFin_mem_finitePart`, `New.Seesaw.exists_zeroTerm_rho_integrated_eq`:
-  `zeroTermFin D` preserves the finite parts and computes `D.zeroTerm` on pure tensors.
+* `New.Seesaw.zeroTermFinAt_mem_finitePart`, `New.Seesaw.zeroTermAt_rho_integrated_eq`:
+  `zeroTermFinAt D g` preserves the finite parts and computes `D.zeroTerm` on pure tensors.
 * `New.Seesaw.zeroTermFin_finHeisenbergOp_add_spec`: its values on the finite translates of the
   vacuum.
 * `New.Seesaw.mem_zeroTermLattice_iff_selfDualAddChar`,
-  `New.Seesaw.exists_zeroTermFin_vacElem_eq_sum`: the lattice `New.Seesaw.zeroTermLattice D` is
+  `New.Seesaw.zeroTermVacuumScale_spec`: the lattice `New.Seesaw.zeroTermLattice D` is
   unimodular, and the value at the vacuum is a multiple of a sum of translates of the vacuum by
   vectors of this lattice.
 
@@ -91,64 +90,84 @@ variable {E n n₀ p : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [F
   [DecidableEq n₀] [Fintype p] [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : Space E n s}
   {V₀ : Space E n₀ s₀} [WeilData E]
 
-/-- The finite part of the zero term along the splitting `D` of `V` over `V₀`. It is the map
-`f ↦ D.zeroTerm (v ⊗ f)`, where `⊗` is `V.integrated` and `v` is the Fock vacuum moved by the real
-part of a chosen point `g` of the unitary group with `D.IsAdapted g 1` (the frame of `D` moved by
-`g⁻¹` is orthonormal at the infinite places and integral at the finite places). -/
+/-- Number pairs by applying the natural-number pairing to the two supplied index numbers. -/
+def productIndexNumber {a b : Type*} (u : a ↪ ℕ) (v : b ↪ ℕ) : (a × b) ↪ ℕ :=
+  (u.prodMap v).trans Nat.pairEquiv.toEmbedding
+
+/-- Number the two summands by even and odd numbers, respectively. -/
+def sumIndexNumber {a b : Type*} (u : a ↪ ℕ) (v : b ↪ ℕ) : (a ⊕ b) ↪ ℕ :=
+  (u.sumMap v).trans ⟨Sum.elim (2 * ·) (fun n ↦ 2 * n + 1), by
+    intro x y h
+    rcases x with x | x <;> rcases y with y | y <;> simp at h ⊢ <;> omega⟩
+
+/-- The two sign vectors of an adapted frame have equal negative counts. -/
+lemma adaptedFrame_negCount_eq (D : V.Splitting V₀ p) :
+    Exchange.negCount (hyperbolicSigns p ⊕ᵥ s₀) = Exchange.negCount s := by
+  obtain ⟨e, he⟩ := D.exists_adaptedIndexEquiv
+  exact Fintype.card_congr (e.subtypeEquiv fun i ↦ by
+    rw [← congrFun he i]
+    rfl)
+
+lemma adaptedFrame_card_eq (D : V.Splitting V₀ p) :
+    Fintype.card ((p ⊕ p) ⊕ n₀) = Fintype.card n := by
+  obtain ⟨e, -⟩ := D.exists_adaptedIndexEquiv
+  exact Fintype.card_congr e
+
+/-- Form the adapted point by matching the signs in the supplied coordinate orders.
+Rewritten from `New.Space.Splitting.exists_isAdapted_and_frame_eq`. -/
+noncomputable def orderedZeroTermPoint (D : V.Splitting V₀ p) (ambient : n ↪ ℕ)
+    (isotropic : p ↪ ℕ) (remainder : n₀ ↪ ℕ) : G E s :=
+  let source := sumIndexNumber (sumIndexNumber isotropic isotropic) remainder
+  letI := LinearOrder.lift' source source.injective
+  letI := LinearOrder.lift' ambient ambient.injective
+  let e := equivOfNegCountEq (adaptedFrame_card_eq D) (adaptedFrame_negCount_eq D)
+  D.adaptedPoint 1 e
+    (equivOfNegCountEq_spec (adaptedFrame_card_eq D) (adaptedFrame_negCount_eq D))
+
+/-- The adapted point formed using the coordinate orders has the desired splitting at `1`. -/
+lemma orderedZeroTermPoint_isAdapted (D : V.Splitting V₀ p) (ambient : n ↪ ℕ)
+    (isotropic : p ↪ ℕ) (remainder : n₀ ↪ ℕ) :
+    D.IsAdapted (orderedZeroTermPoint D ambient isotropic remainder) 1 := by
+  unfold orderedZeroTermPoint
+  exact (D.adaptedPoint_spec 1 _ _).1
+
+/-- The finite part of the zero term evaluated at the Fock vacuum transported by `g`.
+Rewritten from `New.Seesaw.zeroTermFin`. -/
 @[local simp]
-noncomputable def zeroTermFin (D : V.Splitting V₀ p) : 𝒮 V →L[ℂ] 𝒮 V₀ :=
-  D.zeroTerm ∘L
-    V.integrated (realWeil (blockU (D.exists_isAdapted_and_frame_eq 1).choose.1) Fock.vacVector)
+noncomputable def zeroTermFinAt (D : V.Splitting V₀ p) (g : G E s) : 𝒮 V →L[ℂ] 𝒮 V₀ :=
+  D.zeroTerm ∘L V.integrated (realWeil (blockU g.1) Fock.vacVector)
 
-/-- With `g` the adapted point chosen in the definition, `zeroTermFin D` undoes the finite part
-`g.2` of `g`, projects on the real vacuum (`V.projReal`), applies the Weil operator `V.ω g` and
-takes the zero term. -/
-lemma zeroTermFin_eq (D : V.Splitting V₀ p) {g : G E s}
-    (hg : g = (D.exists_isAdapted_and_frame_eq 1).choose) (f : 𝒮 V) :
-    zeroTermFin D f = D.zeroTerm (V.ω g (V.projReal (V.ω (1, g⁻¹.2) f))) := by
-  simp [zeroTermFin, hg, omega_integrated, rep_apply_apply, mk_one_one]
+/-- The finite evaluation undoes the finite part of `g`, projects on the real vacuum, applies
+the Weil operator and takes the zero term. Rewritten from `New.Seesaw.zeroTermFin_eq`. -/
+lemma zeroTermFinAt_eq (D : V.Splitting V₀ p) (g : G E s) (f : 𝒮 V) :
+    zeroTermFinAt D g f = D.zeroTerm (V.ω g (V.projReal (V.ω (1, g⁻¹.2) f))) := by
+  simp [zeroTermFinAt, omega_integrated, rep_apply_apply, mk_one_one]
 
-/-- Let `D` be a splitting of `V` over `V₀`: dual isotropic frames `k`, `l` with columns indexed by
-`p` and an isometry of `V₀` onto their orthogonal complement. The finite part
-`zeroTermFin D : 𝒮 V → 𝒮 V₀` of the zero term along `k` does not vanish on `V.finitePart`, the span
-of the finite Heisenberg translates of the vacuum. -/
-lemma exists_zeroTermFin_ne_zero (D : V.Splitting V₀ p) :
-    ∃ f ∈ V.finitePart, zeroTermFin D f ≠ 0 := by
+/-- At an adapted point the finite zero term is nonzero on the Weil translate of the vacuum.
+Rewritten from `New.Seesaw.exists_zeroTermFin_ne_zero`. -/
+lemma zeroTermFinAt_omega_vacElem_ne_zero (D : V.Splitting V₀ p) (g : G E s)
+    (hg : D.IsAdapted g 1) : zeroTermFinAt D g (V.ω (1, g.2) V.vacElem) ≠ 0 := by
   -- At `ω (1, g_f) vacElem` it is the zero term of `ω g vacElem`, a nonzero multiple of the vacuum.
-  set g : G E s := (D.exists_isAdapted_and_frame_eq 1).choose with hg_def
-  have hg : D.IsAdapted g 1 := (D.exists_isAdapted_and_frame_eq 1).choose_spec.1
-  obtain ⟨c, hc_ne, hc⟩ : ∃ c ≠ (0 : ℂ), ∀ x : p → 𝔸 E,
-      D.slice x (V.ω g V.vacElem) = (c * ‖vacuumFn x‖ ^ 2) • V₀.vacElem := by
-    simpa using hg.slice_omega_vacElem
-  refine ⟨V.ω (1, g.2) V.vacElem, omega_mem_finitePart _ vacElem_mem_finitePart, fun h_zero ↦ ?_⟩
-  have h_value : zeroTermFin D (V.ω (1, g.2) V.vacElem) = c • V₀.vacElem := by
-    rw [zeroTermFin_eq D hg_def, rep_apply_apply, ← slice_zero]
-    simp [mk_one_one, hc, vacuumFn]
+  let c := D.sliceVacuumCoefficient g
+  have hc_ne := hg.sliceVacuumCoefficient_ne_zero
+  have hc := hg.sliceVacuumCoefficient_spec 0
+  intro h_zero
+  have h_value : zeroTermFinAt D g (V.ω (1, g.2) V.vacElem) = c • V₀.vacElem := by
+    rw [zeroTermFinAt_eq D g, rep_apply_apply, ← slice_zero]
+    simp [mk_one_one, hc, c, vacuumFn]
   have h_vac : V₀.vacElem = 0 := (smul_eq_zero.1 (h_value.symm.trans h_zero)).resolve_left hc_ne
   simpa [h_vac] using V₀.dataInner_vacElem_vacElem
 
-/-- The law of the zero term on the parabolic subgroup holds for its finite part and finite points:
-if `g k = k a` for the isotropic frame `k` of `D`, with `det a = d`, and `g` acts on `V₀` as `g₀`,
-then `zeroTermFin D` carries `ω g` to `(chiAdelic d)⁻¹ • ω g₀`. Here
-`chiAdelic d = υ(d) |d| ^ (-1 / 2)`, with `υ` the splitting character of `New.WeilData` and `|d|`
-the idele norm. This is a corollary of `New.Space.Splitting.zeroTerm_omega`. -/
-lemma zeroTermFin_omega (D : V.Splitting V₀ p) {g : Gf E n} {g₀ : G E s₀} {a : Matrix p p (𝔸 E)}
-    (hi : D.iCoord * (G.adeleMatrix (s := s) (1, g) * D.iAdelic) = g₀.adeleMatrix)
-    (hk : D.ActsOnFrame (1, g) a) {d : (𝔸 E)ˣ} (hd : a.det = d.val) (f : 𝒮 V) :
-    zeroTermFin D (V.ω (1, g) f) = (chiAdelic d)⁻¹ • V₀.ω g₀ (zeroTermFin D f) := by
-  simp [zeroTermFin, ← D.zeroTerm_omega g₀ hi hk d hd, omega_integrated]
-
 unseal finitePart in
 /-- Let `D` be a splitting of `V` over `V₀`, with isotropic frame `k` indexed by `p`. The finite
-part `zeroTermFin D : 𝒮 V → 𝒮 V₀` of the zero term along `k` sends `V.finitePart`, the span of the
-finite Heisenberg translates of the vacuum, into `V₀.finitePart`. -/
-lemma zeroTermFin_mem_finitePart (D : V.Splitting V₀ p) {f : 𝒮 V} (hf : f ∈ V.finitePart) :
-    zeroTermFin D f ∈ V₀.finitePart := by
+part `zeroTermFinAt D g : 𝒮 V → 𝒮 V₀` of the zero term along `k` sends `V.finitePart`, the span of the
+finite Heisenberg translates of the vacuum, into `V₀.finitePart`.
+Rewritten from `New.Seesaw.zeroTermFinAt_mem_finitePart`. -/
+lemma zeroTermFinAt_mem_finitePart (D : V.Splitting V₀ p) (g : G E s) (hg : D.IsAdapted g 1) {f : 𝒮 V} (hf : f ∈ V.finitePart) :
+    zeroTermFinAt D g f ∈ V₀.finitePart := by
   -- For the adapted point `g`, the mixed model of `ω g vacElem` is a multiple of `vacElem`. So the
   -- zero term of `ω g` of a finite translate of `vacElem` is a multiple of such a translate.
-  set g : G E s := (D.exists_isAdapted_and_frame_eq 1).choose with hg_def
-  have hg : D.IsAdapted g 1 := (D.exists_isAdapted_and_frame_eq 1).choose_spec.1
-  obtain ⟨c, -, hc⟩ := hg.slice_omega_vacElem
+  have hc := hg.sliceVacuumCoefficient_spec
   have h_translate (x : n → 𝔸f E) :
       D.zeroTerm (V.ω g (V.finHeisenbergOp x V.vacElem)) ∈ V₀.finitePart := by
     simp only [finHeisenbergOp, _root_.smul_apply, map_smul, omega_rho, mulVec_finVec, ← slice_zero,
@@ -157,41 +176,42 @@ lemma zeroTermFin_mem_finitePart (D : V.Splitting V₀ p) {f : 𝒮 V} (hf : f �
       rho_finVec_mem_finitePart _ vacElem_mem_finitePart
   have h_le : V.finitePart ≤ V₀.finitePart.comap (D.zeroTerm ∘L V.ω g).toLinearMap := by
     simpa [finitePart, Submodule.span_le, Set.range_subset_iff] using h_translate
-  rw [zeroTermFin_eq D hg_def, projReal_eq_self_of_mem_finitePart (omega_mem_finitePart _ hf)]
+  rw [zeroTermFinAt_eq D g, projReal_eq_self_of_mem_finitePart (omega_mem_finitePart _ hf)]
   exact h_le (omega_mem_finitePart _ hf)
 
-/-- Let `D` be a splitting of `V` over `V₀`. The zero term along the isotropic frame of `D` carries
-a translated pure tensor to a pure tensor: for an adelic vector `y` and a real Fock vector `v` of
-`V` there is a real Fock vector `v₀` of `V₀`, independent of `f`, such that the zero term of
-`ϱ(y) (v ⊗ f)` is `v₀ ⊗ zeroTermFin D (ϱ_f(α⁻¹ y_f) f)`, where `ϱ_f` is `V.finHeisenbergOp`, `⊗` is
-`integrated` and `α⁻¹ y_f` is `finCoord y`. -/
-lemma exists_zeroTerm_rho_integrated_eq (D : V.Splitting V₀ p) (y : n → 𝔸 E)
-    (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s))) :
-    ∃ v₀ : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s₀)), ∀ f : 𝒮 V,
-      D.zeroTerm (V.ϱ y (V.integrated v f)) =
-        V₀.integrated v₀ (zeroTermFin D (V.finHeisenbergOp (finCoord y) f)) := by
-  -- Move `ϱ y` into the real datum `w` and the finite datum, and write `integrated w f` as `ω g`
-  -- of another pure tensor. As `g` is adapted, there is a bounded map `L` of Fock spaces
-  -- such that the zero term of `ω g (integrated v f)` is `integrated (L v)` of the zero term of
-  -- `ω g (projReal f)`.
-  set g : G E s := (D.exists_isAdapted_and_frame_eq 1).choose with hg_def
-  have hg : D.IsAdapted g 1 := (D.exists_isAdapted_and_frame_eq 1).choose_spec.1
-  obtain ⟨w, hw⟩ := V.exists_rho_integrated_eq y v
-  obtain ⟨L, -, hL⟩ := hg.exists_map_vacVector_apply_zero_omega_eq D.isMixedLaw_slice
-  refine ⟨L (realWeil (blockU g⁻¹.1) w), fun f ↦ ?_⟩
-  have h_integrated_eq_omega (f : 𝒮 V) :
-      V.integrated w f = V.ω g (V.integrated (realWeil (blockU g⁻¹.1) w) (V.ω (1, g⁻¹.2) f)) := by
+/-- The real Fock factor is obtained by translating, transporting by the inverse
+archimedean point, and applying the bounded map of the splitting.
+Rewritten from `New.Seesaw.exists_zeroTerm_rho_integrated_eq`. -/
+noncomputable def zeroTermRealFactor (D : V.Splitting V₀ p) (g : G E s)
+    (y : n → 𝔸 E) (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s))) :
+    Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s₀)) :=
+  D.vacuumPreservingFockSlice g 1 (realWeil (blockU g⁻¹.1) (rhoIntegratedVector y v))
+
+/-- The real factor and the finite evaluation at the same point give the zero term
+of a translated pure tensor.
+Rewritten from `New.Seesaw.exists_zeroTerm_rho_integrated_eq`. -/
+lemma zeroTermAt_rho_integrated_eq (D : V.Splitting V₀ p) (g : G E s) (hg : D.IsAdapted g 1)
+    (y : n → 𝔸 E) (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s))) (f : 𝒮 V) :
+    D.zeroTerm (V.ϱ y (V.integrated v f)) =
+      V₀.integrated (zeroTermRealFactor D g y v)
+        (zeroTermFinAt D g (V.finHeisenbergOp (finCoord y) f)) := by
+  let w := rhoIntegratedVector y v
+  have h_integrated_eq_omega (F : 𝒮 V) :
+      V.integrated w F = V.ω g (V.integrated (realWeil (blockU g⁻¹.1) w) (V.ω (1, g⁻¹.2) F)) := by
     rw [← V.omega_integrated]
     simp [rep_apply_apply]
-  rw [hw, h_integrated_eq_omega, zeroTermFin_eq D hg_def, ← slice_zero, hL]
+  rw [V.rhoIntegratedVector_spec, h_integrated_eq_omega, zeroTermFinAt_eq D g, ← slice_zero,
+    hg.vacuumPreservingFockSlice_spec D.isMixedLaw_slice]
+  rfl
 
 /-- Let `D` be a splitting of `V` over `V₀`, with isotropic frame `k`, dual frame `l` and embedding
 `i` of `V₀`. In `D.finFrameVector g t a w b` the frame is moved by `g` and `t`; with both equal to
-`1` and `a = 0` it is the vector `z = i w + k b`. Then `zeroTermFin D`, the finite part of the zero
-term along `k`, carries translation of `V` by `z` to translation of `V₀` by `w`. -/
-lemma zeroTermFin_finHeisenbergOp_finFrameVector (D : V.Splitting V₀ p) (b : p → 𝔸f E)
+`1` and `a = 0` it is the vector `z = i w + k b`. Then `zeroTermFinAt D g`, the finite part of the zero
+term along `k`, carries translation of `V` by `z` to translation of `V₀` by `w`.
+Rewritten from `New.Seesaw.zeroTermFin_finHeisenbergOp_finFrameVector`. -/
+lemma zeroTermFinAt_finHeisenbergOp_finFrameVector (D : V.Splitting V₀ p) (g : G E s) (b : p → 𝔸f E)
     {z : n → 𝔸f E} {w : n₀ → 𝔸f E} (hz : z = D.finFrameVector 1 1 0 w b) (f : 𝒮 V) :
-    zeroTermFin D (V.finHeisenbergOp z f) = V₀.finHeisenbergOp w (zeroTermFin D f) := by
+    zeroTermFinAt D g (V.finHeisenbergOp z f) = V₀.finHeisenbergOp w (zeroTermFinAt D g f) := by
   have h_char : semichar z = semichar w := by simp [semichar, hz, star_dot_finFrameVector]
   have h_real (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E s))) :
       V.integrated v (V.ϱ (finVec z) f) = V.ϱ (finVec z) (V.integrated v f) :=
@@ -200,7 +220,7 @@ lemma zeroTermFin_finHeisenbergOp_finFrameVector (D : V.Splitting V₀ p) (b : p
   have h_law (f' : 𝒮 V) : D.zeroTerm (V.ϱ (finVec z) f') = V₀.ϱ (finVec w) (D.zeroTerm f') := by
     simp [hz, ← slice_zero, frameAt, finFrameVector, ← RingHom.coe_snd, fromCols_map,
       mulVec_finVec, mulVec_add, ← Matrix.map_mul]
-  simp [finHeisenbergOp, zeroTermFin, h_char, h_real, h_law]
+  simp [finHeisenbergOp, zeroTermFinAt, h_char, h_real, h_law]
 
 /-- The integral-lattice component of the translate. Rewritten from
 `New.Seesaw.exists_sub_orthogonal_of_zeroTermFin_ne_zero`. -/
@@ -220,14 +240,16 @@ noncomputable def zeroTermFinLatticeComponent (D : V.Splitting V₀ p)
 
 /-- Let `D` be a splitting of `V`, `k = D.kAdelic.map snd` the finite part of its isotropic frame
 and `k^⊥` the kernel of `kᴴ`. Let `M * M'ᴴ = 1` and let `f` be fixed by the finite Heisenberg
-operators of all `M x` with `x` in the standard lattice `Ô ^ n`. If `zeroTermFin D`, the finite part
+operators of all `M x` with `x` in the standard lattice `Ô ^ n`. If `zeroTermFinAt D g`, the finite part
 of the zero term along `k`, does not vanish at the translate of `f` by `y`, then
 the computed component lies in the lattice and subtracting it gives an orthogonal vector.
-Rewritten from `New.Seesaw.exists_sub_orthogonal_of_zeroTermFin_ne_zero`. -/
-lemma zeroTermFinLatticeComponent_spec (D : V.Splitting V₀ p)
+Rewritten from `New.Seesaw.exists_sub_orthogonal_of_zeroTermFin_ne_zero`.
+Rewritten from `New.Seesaw.zeroTermFinLatticeComponent_spec`. -/
+lemma zeroTermFinAtLatticeComponent_spec (D : V.Splitting V₀ p) (g : G E s)
     (rows : List n) (cols : List p) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (M M' : Matrix n n (𝔸f E))
-    {f : 𝒮 V} {y : n → 𝔸f E} (h_ne : zeroTermFin D (V.finHeisenbergOp y f) ≠ 0) (hM : M * M'ᴴ = 1)
+    {f : 𝒮 V} {y : n → 𝔸f E} (h_ne : zeroTermFinAt D g (V.finHeisenbergOp y f) ≠ 0)
+    (hM : M * M'ᴴ = 1)
     (hf : ∀ x ∈ stdLattice E n, V.finHeisenbergOp (M *ᵥ x) f = f) :
     let l := zeroTermFinLatticeComponent D rows cols hr hc hn M M' hM y
     l ∈ stdLattice E n ∧ (D.kAdelic.map snd)ᴴ *ᵥ (y - M' *ᵥ l) = 0 := by
@@ -247,24 +269,24 @@ lemma zeroTermFinLatticeComponent_spec (D : V.Splitting V₀ p)
     -- The lattice is its own dual: it suffices that `selfDualAddChar E (star x ⬝ᵥ v) = 1` for
     -- integral `x`.
     refine mem_stdLattice_iff_selfDualAddChar.2 fun x hx ↦ ?_
-    -- The isotropic vector `z` is a period of `f` and of `zeroTermFin D`, so its commutator with
-    -- `y` fixes the nonzero vector `zeroTermFin D (V.finHeisenbergOp y f)`.
+    -- The isotropic vector `z` is a period of `f` and of `zeroTermFinAt D g`, so its commutator with
+    -- `y` fixes the nonzero vector `zeroTermFinAt D g (V.finHeisenbergOp y f)`.
     set z : n → 𝔸f E := k *ᵥ t.val *ᵥ x with hz
     have h_period : V.finHeisenbergOp z f = f := by
       simpa [hz, ← M.mul_assoc, hM] using hf _ (h_int.mulVec hx)
     have hz_frame : z = D.finFrameVector 1 1 0 0 (t.val *ᵥ x) := by
       simp [hz, hk, frameAt, finFrameVector, fromCols_map]
     have h_zeroTermFin_invariant (f' : 𝒮 V) :
-        zeroTermFin D (V.finHeisenbergOp z f') = zeroTermFin D f' := by
-      rw [zeroTermFin_finHeisenbergOp_finFrameVector D _ hz_frame]
+        zeroTermFinAt D g (V.finHeisenbergOp z f') = zeroTermFinAt D g f' := by
+      rw [zeroTermFinAt_finHeisenbergOp_finFrameVector D g _ hz_frame]
       simp [finHeisenbergOp, semichar]
     have h_comm : V.finHeisenbergOp y f = selfDualAddChar E (star z ⬝ᵥ y) • V.finHeisenbergOp z
       (V.finHeisenbergOp y f) := by
       rw [← V.finHeisenbergOp_comm, h_period]
     have h_dot : star x ⬝ᵥ v = star z ⬝ᵥ y := by
       simp [hv, hz, star_mulVec, ← dotProduct_mulVec, star_eq_conjTranspose]
-    have h_fixed : selfDualAddChar E (star x ⬝ᵥ v) • zeroTermFin D (V.finHeisenbergOp y f) =
-        (1 : ℂ) • zeroTermFin D (V.finHeisenbergOp y f) := by
+    have h_fixed : selfDualAddChar E (star x ⬝ᵥ v) • zeroTermFinAt D g (V.finHeisenbergOp y f) =
+        (1 : ℂ) • zeroTermFinAt D g (V.finHeisenbergOp y f) := by
       rw [h_dot, one_smul]
       conv_rhs => rw [h_comm, map_smul, h_zeroTermFin_invariant]
     exact smul_left_injective ℂ h_ne h_fixed
@@ -275,19 +297,6 @@ lemma zeroTermFinLatticeComponent_spec (D : V.Splitting V₀ p)
   refine ⟨hL.conjTranspose.mulVec hv_mem,
     mulVec_injective_of_isUnit t.isUnit.star ?_⟩
   simp only [mulVec_sub, ← hv, h_solve, sub_self, mulVec_zero]
-
-/-- Let `D` be a splitting of `V`, `k = D.kAdelic.map snd` the finite part of its isotropic frame
-and `k^⊥` the kernel of `kᴴ`. Let `M * M'ᴴ = 1` and let `f` be fixed by the finite Heisenberg
-operators of all `M x` with `x` in the standard lattice `Ô ^ n`. If `zeroTermFin D`, the finite part
-of the zero term along `k`, does not vanish at the translate of `f` by `y`, then
-`y ∈ M' Ô ^ n + k^⊥`. -/
-lemma exists_sub_orthogonal_of_zeroTermFin_ne_zero (D : V.Splitting V₀ p) (M M' : Matrix n n (𝔸f E))
-    {f : 𝒮 V} {y : n → 𝔸f E} (h_ne : zeroTermFin D (V.finHeisenbergOp y f) ≠ 0) (hM : M * M'ᴴ = 1)
-    (hf : ∀ x ∈ stdLattice E n, V.finHeisenbergOp (M *ᵥ x) f = f) :
-    ∃ l ∈ stdLattice E n, (D.kAdelic.map snd)ᴴ *ᵥ (y - M' *ᵥ l) = 0 := by
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder n
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder p
-  exact ⟨_, zeroTermFinLatticeComponent_spec D rows cols hr hc hn M M' h_ne hM hf⟩
 
 /-- The finite part of the embedding of `V₀` in `V`, in the coordinates of the lattices. -/
 noncomputable abbrev _root_.New.Space.Splitting.iFin (D : V.Splitting V₀ p) :
@@ -337,17 +346,18 @@ lemma conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector (D : V.Splittin
       Sum.elim_eq_iff] using h_coord
   exact ⟨h_dual, h_class⟩
 
-/-- A finite adelic vector orthogonal to the columns of the isotropic frame
-`k = D.isotropicBasisFin` has the form `i w + k b`, where `i = D.iFin` is the embedding of `V₀`. -/
-lemma exists_eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero (D : V.Splitting V₀ p)
+/-- A vector orthogonal to the isotropic frame is recovered from its residual and isotropic
+coordinates. Rewritten from `New.Seesaw.exists_eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero`. -/
+lemma eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero (D : V.Splitting V₀ p)
     {z : n → 𝔸f E} (hz : D.isotropicBasisFinᴴ *ᵥ z = 0) :
-    ∃ (w : n₀ → 𝔸f E) (b : p → 𝔸f E), z = D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b := by
-  obtain ⟨a, w, b, rfl⟩ := D.exists_eq_finFrameVector 1 1 z
-  obtain ⟨h_dual, -⟩ : D.isotropicBasisFinᴴ *ᵥ D.finFrameVector 1 1 a w b = a ∧
-      D.iFinᴴ *ᵥ D.finFrameVector 1 1 a w b = w :=
-        conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector D a b w
-  obtain rfl : a = 0 := h_dual.symm.trans hz
-  exact ⟨w, b, finFrameVector_zero D w b⟩
+    z = D.iFin *ᵥ D.finFrameResidualCoord 1 1 z +
+      D.isotropicBasisFin *ᵥ D.finFrameIsotropicCoord 1 1 z := by
+  have h_frame := D.eq_finFrameVector 1 1 z
+  have h_dual : D.finFrameDualCoord 1 1 z = 0 := by
+    rw [h_frame] at hz
+    exact ((conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector D _ _ _).1).symm.trans hz
+  rw [h_dual, finFrameVector_zero] at h_frame
+  exact h_frame
 
 end
 
@@ -357,54 +367,29 @@ noncomputable def zeroTermFinVacuumComponents (D : V.Splitting V₀ p)
     (rows : List n) (cols : List p) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (y : n → 𝔸f E) : (n → 𝔸f E) × (n₀ → 𝔸f E) × (p → 𝔸f E) :=
   let l := zeroTermFinLatticeComponent D rows cols hr hc hn 1 1 (by simp) y
-  let coords := ((D.frameAt 1 1).map snd)ᴴ *ᵥ (y - l)
-  (l, coords ∘ Sum.inr, coords ∘ Sum.inl ∘ Sum.inl)
+  (l, D.finFrameResidualCoord 1 1 (y - l), D.finFrameIsotropicCoord 1 1 (y - l))
 
 /-- The components of a translate with nonzero vacuum zero term recover that translate.
 Rewritten from `New.Seesaw.exists_eq_add_of_zeroTermFin_ne_zero`. -/
-lemma zeroTermFinVacuumComponents_spec (D : V.Splitting V₀ p)
+lemma zeroTermFinVacuumComponents_spec (D : V.Splitting V₀ p) (gₐ : G E s)
     (rows : List n) (cols : List p) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) {y : n → 𝔸f E}
-    (h_ne : zeroTermFin D (V.finHeisenbergOp y V.vacElem) ≠ 0) :
+    (h_ne : zeroTermFinAt D gₐ (V.finHeisenbergOp y V.vacElem) ≠ 0) :
     let f := zeroTermFinVacuumComponents D rows cols hr hc hn y
     f.1 ∈ stdLattice E n ∧ y = D.iFin *ᵥ f.2.1 + D.isotropicBasisFin *ᵥ f.2.2 + f.1 := by
   let l := zeroTermFinLatticeComponent D rows cols hr hc hn 1 1 (by simp) y
   have h_period (x : n → 𝔸f E) (hx : x ∈ stdLattice E n) :
       V.finHeisenbergOp ((1 : Matrix n n (𝔸f E)) *ᵥ x) V.vacElem = V.vacElem := by
     rw [one_mulVec, finHeisenbergOp_vacElem hx]
-  obtain ⟨hl, h_perp⟩ := zeroTermFinLatticeComponent_spec
-    D rows cols hr hc hn 1 1 h_ne (by simp) h_period
+  obtain ⟨hl, h_perp⟩ := zeroTermFinAtLatticeComponent_spec
+    D gₐ rows cols hr hc hn 1 1 h_ne (by simp) h_period
   change l ∈ stdLattice E n at hl
   have h_zero : D.isotropicBasisFinᴴ *ᵥ (y - l) = 0 := by simpa [isotropicBasisFin] using h_perp
-  let z := y - l
-  obtain ⟨a, w, b, hz⟩ := D.exists_eq_finFrameVector 1 1 z
-  have h_coords := D.adjoint_mulVec_finFrameVector 1 1 a w b
-  have h_a : a = 0 := by
-    rw [show y - l = D.finFrameVector 1 1 a w b from hz] at h_zero
-    exact (conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector D a b w).1.symm.trans h_zero
-  have h_z : z = D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b := by
-    rw [hz, h_a, finFrameVector_zero]
-  change l ∈ stdLattice E n ∧ _
+  have h_z := eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero D h_zero
   refine ⟨hl, ?_⟩
-  dsimp only [zeroTermFinVacuumComponents]
-  change y = D.iFin *ᵥ ((((D.frameAt 1 1).map snd)ᴴ *ᵥ z) ∘ Sum.inr) +
-    D.isotropicBasisFin *ᵥ ((((D.frameAt 1 1).map snd)ᴴ *ᵥ z) ∘ Sum.inl ∘ Sum.inl) + l
-  rw [hz, h_coords]
-  change y = D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l
-  rw [← h_z]
-  exact (sub_add_cancel y l).symm
-
-/-- The finite zero term of the vacuum translated by `y` is `0` unless `y = i w + k b + l` with `l`
-in the standard lattice, where `i = D.iFin` embeds `V₀` and `k = D.isotropicBasisFin` is the
-isotropic frame. -/
-lemma exists_eq_add_of_zeroTermFin_ne_zero (D : V.Splitting V₀ p) {y : n → 𝔸f E}
-    (h_ne : zeroTermFin D (V.finHeisenbergOp y V.vacElem) ≠ 0) :
-    ∃ l ∈ stdLattice E n, ∃ (w : n₀ → 𝔸f E) (b : p → 𝔸f E),
-      y = D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l := by
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder n
-  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder p
-  obtain ⟨hl, h_eq⟩ := zeroTermFinVacuumComponents_spec D rows cols hr hc hn h_ne
-  exact ⟨_, hl, _, _, h_eq⟩
+  change y = D.iFin *ᵥ D.finFrameResidualCoord 1 1 (y - l) +
+    D.isotropicBasisFin *ᵥ D.finFrameIsotropicCoord 1 1 (y - l) + l
+  rw [← h_z, sub_add_cancel]
 
 /-- The central character factor of a lattice shift of the finite vacuum.
 Extracted from the Heisenberg multiplication law. -/
@@ -427,42 +412,46 @@ lemma finHeisenbergOp_add_vacElem_spec (W : Space E n s) (x : n → 𝔸f E) {l 
 `k = D.isotropicBasisFin`, the finite zero term of the vacuum translated by `y` is a root of unity
 times the translate by `w` of the finite zero term of the vacuum.
 Rewritten using the explicit lattice-shift phase. -/
-lemma zeroTermFin_finHeisenbergOp_add_spec (D : V.Splitting V₀ p) (w : n₀ → 𝔸f E)
+lemma zeroTermFin_finHeisenbergOp_add_spec (D : V.Splitting V₀ p) (gₐ : G E s) (w : n₀ → 𝔸f E)
     (b : p → 𝔸f E) {l : n → 𝔸f E} (hl : l ∈ stdLattice E n) :
     let ζ := vacuumShiftPhase (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) (-l)
     IsOfFinOrder ζ ∧
-      zeroTermFin D (V.finHeisenbergOp (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) V.vacElem) =
-        ζ • V₀.finHeisenbergOp w (zeroTermFin D V.vacElem) := by
+      zeroTermFinAt D gₐ (V.finHeisenbergOp (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) V.vacElem) =
+        ζ • V₀.finHeisenbergOp w (zeroTermFinAt D gₐ V.vacElem) := by
   dsimp only
   obtain ⟨hζ, h_shift⟩ := finHeisenbergOp_add_vacElem_spec V
     (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) (neg_mem hl)
   refine ⟨hζ, ?_⟩
   rw [h_shift, add_neg_cancel_right, map_smul,
-    zeroTermFin_finHeisenbergOp_finFrameVector D b (finFrameVector_zero D w b).symm]
+    zeroTermFinAt_finHeisenbergOp_finFrameVector D gₐ b (finFrameVector_zero D w b).symm]
 
-/-- The finite part `zeroTermFin D` of the zero term along a splitting `D` does not vanish at the
+/-- The finite part `zeroTermFinAt D g` of the zero term along a splitting `D` does not vanish at the
 vacuum `V.vacElem`.
 Rewritten using the explicit lattice-shift phase. -/
-lemma zeroTermFin_vacElem_ne_zero (D : V.Splitting V₀ p) : zeroTermFin D V.vacElem ≠ 0 := by
+lemma zeroTermFin_vacElem_ne_zero (D : V.Splitting V₀ p) (gₐ : G E s) (hgₐ : D.IsAdapted gₐ 1) : zeroTermFinAt D gₐ V.vacElem ≠ 0 := by
   -- Otherwise it would vanish on all finite translates of the vacuum, which span the finite part.
   intro h_zero
-  have h_translate (y : n → 𝔸f E) : zeroTermFin D (V.finHeisenbergOp y V.vacElem) = 0 := by
+  have h_translate (y : n → 𝔸f E) : zeroTermFinAt D gₐ (V.finHeisenbergOp y V.vacElem) = 0 := by
     by_contra h_ne
-    obtain ⟨l, hl, w, b, rfl⟩ := exists_eq_add_of_zeroTermFin_ne_zero D h_ne
-    obtain ⟨-, hζ⟩ := zeroTermFin_finHeisenbergOp_add_spec D w b hl
-    simp [-zeroTermFin, hζ, h_zero] at h_ne
-  have h_le : V.finitePart ≤ LinearMap.ker (zeroTermFin D).toLinearMap := by
+    obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder n
+    obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder p
+    let f := zeroTermFinVacuumComponents D rows cols hr hc hn y
+    obtain ⟨hl, heq⟩ := zeroTermFinVacuumComponents_spec D gₐ rows cols hr hc hn h_ne
+    obtain ⟨-, hζ⟩ := zeroTermFin_finHeisenbergOp_add_spec D gₐ f.2.1 f.2.2 hl
+    rw [← heq] at hζ
+    simp [-zeroTermFinAt, hζ, h_zero] at h_ne
+  have h_le : V.finitePart ≤ LinearMap.ker (zeroTermFinAt D gₐ).toLinearMap := by
     simpa [finitePart, Submodule.span_le, Set.range_subset_iff] using h_translate
-  obtain ⟨f, hf, hf_ne⟩ := exists_zeroTermFin_ne_zero D
-  exact hf_ne (h_le hf)
+  exact zeroTermFinAt_omega_vacElem_ne_zero D gₐ hgₐ
+    (h_le (omega_mem_finitePart _ vacElem_mem_finitePart))
 
 /-- For a splitting `D` of `V` over `V₀`, the translations by vectors of the lattice
-`zeroTermLattice D` of `V₀` fix the value of the finite zero term `zeroTermFin D` at the vacuum. -/
-lemma finHeisenbergOp_zeroTermFin_vacElem (D : V.Splitting V₀ p) {x : n₀ → 𝔸f E}
+`zeroTermLattice D` of `V₀` fix the value of the finite zero term `zeroTermFinAt D g` at the vacuum. -/
+lemma finHeisenbergOp_zeroTermFin_vacElem (D : V.Splitting V₀ p) (gₐ : G E s) {x : n₀ → 𝔸f E}
     (hx : x ∈ zeroTermLattice D) :
-    V₀.finHeisenbergOp x (zeroTermFin D V.vacElem) = zeroTermFin D V.vacElem := by
+    V₀.finHeisenbergOp x (zeroTermFinAt D gₐ V.vacElem) = zeroTermFinAt D gₐ V.vacElem := by
   obtain ⟨b, hb⟩ := hx
-  rw [← zeroTermFin_finHeisenbergOp_finFrameVector D b (finFrameVector_zero D x b).symm,
+  rw [← zeroTermFinAt_finHeisenbergOp_finFrameVector D gₐ b (finFrameVector_zero D x b).symm,
     finHeisenbergOp_vacElem hb]
 
 /-- Scalar of the finite Weil operator on the vacuum in the lattice translate basis.
@@ -636,56 +625,80 @@ lemma relIndex_map_stdLattice_ne_zero (g : Gf E n) :
     rfl
   simp [h_zero, finMultiplier_ne_zero] at h_norm
 
+/-- The finite zero-term coefficient in the lattice translates of the vacuum.
+Rewritten from `New.Seesaw.exists_zeroTermFin_vacElem_eq_sum`. -/
+noncomputable def zeroTermVacuumScale (D : V.Splitting V₀ p) (gₐ : G E s) (g : Gf E n₀) : ℂ :=
+  omegaVacuumCoefficient g (zeroTermFinAt D gₐ V.vacElem) * omegaVacuumScale g
+
 /-- Let `D` be a splitting of `V` over `V₀`, with embedding `i = D.iFin` and isotropic frame
 `k = D.isotropicBasisFin`. Let `L' = zeroTermLattice D` be the lattice of the `w` with
 `i w + k b ∈ Ô ^ n` for some `b`, and let the `r a` be representatives of `L'` modulo `L' ∩ Ô ^ n₀`.
-Then `zeroTermFin D` sends the vacuum of `V` to a nonzero multiple of the sum of the finite
-Heisenberg translates of the vacuum of `V₀` by the `r a`. -/
-lemma exists_zeroTermFin_vacElem_eq_sum (D : V.Splitting V₀ p) {R : Type*} [Fintype R]
-    {r : R → n₀ → 𝔸f E} (hr_mem : ∀ a : R, r a ∈ zeroTermLattice D)
+Then `zeroTermFinAt D g` sends the vacuum of `V` to a nonzero multiple of the sum of the finite
+Heisenberg translates of the vacuum of `V₀` by the `r a`.
+Rewritten from `New.Seesaw.exists_zeroTermFin_vacElem_eq_sum`. -/
+lemma zeroTermVacuumScale_spec (D : V.Splitting V₀ p) (gₐ : G E s)
+    (hgₐ : D.IsAdapted gₐ 1) (g : Gf E n₀)
+    (hg : zeroTermLattice D = (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g))
+    {R : Type*} [Fintype R] {r : R → n₀ → 𝔸f E} (hr_mem : ∀ a : R, r a ∈ zeroTermLattice D)
     (hr_rep : ∀ z ∈ zeroTermLattice D, ∃! a : R, z - r a ∈ stdLattice E n₀) :
-    ∃ c ≠ (0 : ℂ), zeroTermFin D V.vacElem = c • ∑ a : R, V₀.finHeisenbergOp (r a) V₀.vacElem := by
-  obtain ⟨g, hg⟩ := exists_zeroTermLattice_eq_map D
+    zeroTermVacuumScale D gₐ g ≠ 0 ∧ zeroTermFinAt D gₐ V.vacElem =
+      zeroTermVacuumScale D gₐ g • ∑ a : R, V₀.finHeisenbergOp (r a) V₀.vacElem := by
   -- A vector fixed by the translations by `L' = g L°` is a multiple of `ω g` of the vacuum.
-  obtain ⟨C, hC⟩ : ∃ C : ℂ, zeroTermFin D V.vacElem = C • V₀.ω (1, g) V₀.vacElem :=
-    exists_eq_smul_omega_vacElem (zeroTermFin_mem_finitePart D vacElem_mem_finitePart) fun x hx ↦
-      finHeisenbergOp_zeroTermFin_vacElem D (hg.ge ⟨x, hx, rfl⟩)
-  have hC_ne : C ≠ 0 := fun hC_zero ↦ zeroTermFin_vacElem_ne_zero D (by rw [hC, hC_zero, zero_smul])
+  let C := omegaVacuumCoefficient g (zeroTermFinAt D gₐ V.vacElem)
+  have hC : zeroTermFinAt D gₐ V.vacElem = C • V₀.ω (1, g) V₀.vacElem :=
+    omegaVacuumCoefficient_spec (zeroTermFinAt_mem_finitePart D gₐ hgₐ vacElem_mem_finitePart) fun x hx ↦
+      finHeisenbergOp_zeroTermFin_vacElem D gₐ (hg.ge ⟨x, hx, rfl⟩)
+  have hC_ne : C ≠ 0 := fun hC_zero ↦ zeroTermFin_vacElem_ne_zero D gₐ hgₐ (by rw [hC, hC_zero, zero_smul])
   rw [hg] at hr_mem hr_rep
-  let c := omegaVacuumScale g
   obtain ⟨hc_ne, hc⟩ := omegaVacuumScale_spec V₀ hr_mem hr_rep
-  exact ⟨C * c, mul_ne_zero hC_ne hc_ne, by rw [hC, hc, mul_smul]⟩
+  refine ⟨mul_ne_zero hC_ne hc_ne, ?_⟩
+  change _ = (C * omegaVacuumScale g) • _
+  rw [hC, hc, mul_smul]
 
-/-- Let `D : V.Splitting V₀ p` be a splitting: `i = D.iFin` embeds `V₀` in `V` and the columns of
-`k = D.isotropicBasisFin`, indexed by `p`, are an isotropic frame orthogonal to it. Let
-`B = i g + k c` be integral with `g` unitary. Then `zeroTermFin D` sends the vacuum translated by
-`y` to `0` or to a root of unity times the translate by `y₀ = g Bᴴ y` of its value at the vacuum.
-Rewritten using the explicit lattice-shift phase. -/
-lemma exists_zeroTermFin_finHeisenbergOp_eq_smul {D : V.Splitting V₀ p} {g : Gf E n₀}
+open scoped Classical in
+/-- The phase for a finite vacuum translate under the zero term. The two character factors
+come from shifting the input and output by their respective lattice vectors.
+Rewritten from `New.Seesaw.exists_zeroTermFin_finHeisenbergOp_eq_smul`. -/
+noncomputable def zeroTermFinVacuumPhase (D : V.Splitting V₀ p) (gₐ : G E s) (g : Gf E n₀)
+    (B : Matrix n n₀ (𝔸f E)) (rows : List n) (cols : List p)
+    (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) (y : n → 𝔸f E) : ℂ :=
+  if zeroTermFinAt D gₐ (V.finHeisenbergOp y V.vacElem) = 0 then 0 else
+    let f := zeroTermFinVacuumComponents D rows cols hr hc hn y
+    let x := g.val.val *ᵥ Bᴴ *ᵥ f.1
+    vacuumShiftPhase y (-f.1) * selfDualAddChar E (star traceOneAdele * star x ⬝ᵥ f.2.1)
+
+/-- An integral lifting matrix gives the zero term by the lattice-shift phase and a translate of
+the zero term of the vacuum. -/
+lemma zeroTermFinVacuumPhase_spec {D : V.Splitting V₀ p} (gₐ : G E s) {g : Gf E n₀}
     {c : Matrix p n₀ (𝔸f E)} {B : Matrix n n₀ (𝔸f E)}
     (hB_def : B = D.iFin * (g : Matrix n₀ n₀ (𝔸f E)) + D.isotropicBasisFin * c)
-    (hB : IsIntMatrix (Ô E) B) (y : n → 𝔸f E) :
-    ∃ ζ : ℂ, (ζ = 0 ∨ IsOfFinOrder ζ) ∧
-      zeroTermFin D (V.finHeisenbergOp y V.vacElem) =
-        ζ • V₀.finHeisenbergOp ((g : Matrix n₀ n₀ (𝔸f E)) *ᵥ Bᴴ *ᵥ y)
-          (zeroTermFin D V.vacElem) := by
-  by_cases h_zero : zeroTermFin D (V.finHeisenbergOp y V.vacElem) = 0
-  · exact ⟨0, Or.inl rfl, by rw [h_zero, zero_smul]⟩
-  obtain ⟨l, hl, w, b, rfl⟩ := exists_eq_add_of_zeroTermFin_ne_zero D h_zero
-  let ζ := vacuumShiftPhase (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) (-l)
-  obtain ⟨hζ, h_class⟩ := zeroTermFin_finHeisenbergOp_add_spec D w b hl
-  -- The class `w` differs from `g Bᴴ y` by `x = g Bᴴ l`, an element of `zeroTermLattice D`.
-  let x : n₀ → 𝔸f E := g.val.val *ᵥ Bᴴ *ᵥ l
+    (hB : IsIntMatrix (Ô E) B) (rows : List n) (cols : List p)
+    (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) (y : n → 𝔸f E) :
+    let ζ := zeroTermFinVacuumPhase D gₐ g B rows cols hr hc hn y
+    (ζ = 0 ∨ IsOfFinOrder ζ) ∧ zeroTermFinAt D gₐ (V.finHeisenbergOp y V.vacElem) =
+      ζ • V₀.finHeisenbergOp (g.val.val *ᵥ Bᴴ *ᵥ y) (zeroTermFinAt D gₐ V.vacElem) := by
+  dsimp only
+  by_cases h_zero : zeroTermFinAt D gₐ (V.finHeisenbergOp y V.vacElem) = 0
+  · rw [zeroTermFinVacuumPhase, ite_eq_left h_zero, h_zero]
+    exact ⟨Or.inl rfl, (zero_smul ℂ _).symm⟩
+  rw [zeroTermFinVacuumPhase, ite_eq_right h_zero]
+  let f := zeroTermFinVacuumComponents D rows cols hr hc hn y
+  let x := g.val.val *ᵥ Bᴴ *ᵥ f.1
+  obtain ⟨hl, h_eq⟩ := zeroTermFinVacuumComponents_spec D gₐ rows cols hr hc hn h_zero
+  obtain ⟨hζ, h_class⟩ := zeroTermFin_finHeisenbergOp_add_spec D gₐ f.2.1 f.2.2 hl
+  change y = D.iFin *ᵥ f.2.1 + D.isotropicBasisFin *ᵥ f.2.2 + f.1 at h_eq
+  rw [← h_eq] at h_class hζ
+  -- The projected vectors differ by the image of the lattice component of the input.
   have hx : x ∈ zeroTermLattice D := by
-    have h_int : Bᴴ *ᵥ l ∈ stdLattice E n₀ := hB.conjTranspose.mulVec hl
+    have h_int : Bᴴ *ᵥ f.1 ∈ stdLattice E n₀ := hB.conjTranspose.mulVec hl
     simpa [x, mem_zeroTermLattice_iff hB_def hB] using h_int
-  have h_sum : g.val.val *ᵥ Bᴴ *ᵥ (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) = w + x := by
+  have h_sum : g.val.val *ᵥ Bᴴ *ᵥ y = f.2.1 + x := by
+    conv_lhs => rw [h_eq]
     rw [mulVec_add, conjTranspose_mulVec_iFin_add_isotropicBasisFin hB_def, mulVec_add]
     simp [x]
-  refine ⟨ζ * selfDualAddChar E (star traceOneAdele * star x ⬝ᵥ w),
-    Or.inr (hζ.mul (isOfFinOrder_ψf _)), ?_⟩
+  refine ⟨Or.inr (hζ.mul (isOfFinOrder_ψf _)), ?_⟩
   rw [h_class, h_sum, mul_smul, ← V₀.finHeisenbergOp_finHeisenbergOp,
-    finHeisenbergOp_zeroTermFin_vacElem D hx]
+    finHeisenbergOp_zeroTermFin_vacElem D gₐ hx]
 
 end FiniteZeroTerm
 
@@ -696,7 +709,7 @@ Three hermitian spaces `V, V', V''` are each presented (`New.Grading`) as a defi
 `X₀` plus a string of basis vectors. They are graded by `New.Grading.gradeOf`, which is zero on the
 definite part. The three unitary groups act on data on `Hom (V', V⁻ ⊕ V'')` by
 `New.Seesaw.tripleWeil`. For a splitting `D` of a space (`New.Space.Splitting`), `D.zeroTerm` is the
-constant term along its isotropic frame, and `New.Seesaw.zeroTermFin D` is its finite part.
+constant term along its isotropic frame, and `New.Seesaw.zeroTermFinAt D g` is its finite part.
 -/
 
 section EdgePair
@@ -936,28 +949,45 @@ def splitting (D : DoubleLiftData X'' q Y Y' Y'') : (V'.hom (flipSum V V'')).Spl
     ({i : (ι ⊕ ι'') × ι' // 0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) i.1 - Y'.gradeOf i.2} ⊕ q × X') :=
   D.homZeroPart.splitting.comp ((removePlanes q _).homTarget (stdSpace E X'))
 
+/-- The adapted point for a pair of consecutive lifts in the supplied orders. -/
+def evaluationPoint (D : DoubleLiftData X'' q Y Y' Y'')
+    (ambient : ((ι ⊕ ι'') × ι') ↪ ℕ) (x : X ↪ ℕ) (x' : X' ↪ ℕ) (x'' : X'' ↪ ℕ)
+    (plane : q ↪ ℕ) : G E (homSigns ε' (-ε ⊕ᵥ ε'')) :=
+  orderedZeroTermPoint D.splitting ambient
+    (sumIndexNumber ((Function.Embedding.subtype _).trans ambient) (productIndexNumber plane x'))
+    (productIndexNumber (sumIndexNumber x x'') x')
+
+lemma evaluationPoint_isAdapted (D : DoubleLiftData X'' q Y Y' Y'')
+    (ambient : ((ι ⊕ ι'') × ι') ↪ ℕ) (x : X ↪ ℕ) (x' : X' ↪ ℕ) (x'' : X'' ↪ ℕ)
+    (plane : q ↪ ℕ) : D.splitting.IsAdapted (D.evaluationPoint ambient x x' x'' plane) 1 :=
+  orderedZeroTermPoint_isAdapted D.splitting _ _ _
+
 open scoped TensorProduct in
 /-- The linear map on joined finite data for `Hom(V, V')` and `Hom(V', V'')`. It translates by (T*,
-T'), takes the finite constant term along `New.Seesaw.DoubleLiftData.splitting`, and splits the
-result by a left inverse of `arrowTensor` into data for `Hom(X, X')` and `Hom(X', X'')`. -/
-def finEval (D : DoubleLiftData X'' q Y Y' Y'') : 𝒮 (V'.hom (flipSum V V'')) →ₗ[ℂ]
+T'), takes the finite constant term at the adapted point `gₐ` along
+`New.Seesaw.DoubleLiftData.splitting`, and splits the result by a left inverse of `arrowTensor`
+into data for `Hom(X, X')` and `Hom(X', X'')`. -/
+def finEval (D : DoubleLiftData X'' q Y Y' Y'')
+    (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε''))) : 𝒮 (V'.hom (flipSum V V'')) →ₗ[ℂ]
     ((stdSpace E X).hom (stdSpace E X')).finitePart ⊗[ℂ]
       ((stdSpace E X').hom (stdSpace E X'')).finitePart :=
   arrowTensor.leftInverse ∘ₗ
-    (zeroTermFin D.splitting ∘L finHeisenbergOp _ (stackedStringMapFin Y Y' Y'')).toLinearMap
+    (zeroTermFinAt D.splitting gₐ ∘L finHeisenbergOp _ (stackedStringMapFin Y Y' Y'')).toLinearMap
 
-/-- `arrowTensor` applied to `D.finEval (arrowProduct Φ.val Ψ.val)` equals `zeroTermFin D.splitting`
+/-- `arrowTensor` applied to `D.finEval gₐ (arrowProduct Φ.val Ψ.val)` equals `zeroTermFinAt D.splitting gₐ`
 of `arrowProduct Φ.val Ψ.val` after the finite Heisenberg operator of `stackedStringMapFin Y Y' Y''`
 on `Hom(V', V⁻ ⊕ V'')` is applied to it. -/
-lemma arrowTensor_finEval (D : DoubleLiftData X'' q Y Y' Y'') (Φ : (V.hom V').finitePart)
+lemma arrowTensor_finEval (D : DoubleLiftData X'' q Y Y' Y'')
+    (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε''))) (hgₐ : D.splitting.IsAdapted gₐ 1)
+    (Φ : (V.hom V').finitePart)
     (Ψ : (V'.hom V'').finitePart) :
-    arrowTensor (D.finEval (arrowProduct Φ.val Ψ.val)) = zeroTermFin D.splitting
+    arrowTensor (D.finEval gₐ (arrowProduct Φ.val Ψ.val)) = zeroTermFinAt D.splitting gₐ
       ((V'.hom (flipSum V V'')).finHeisenbergOp (stackedStringMapFin Y Y' Y'')
         (arrowProduct Φ.val Ψ.val)) :=
   -- `arrowTensor.leftInverse` inverts `arrowTensor` on its range, the finite part `finitePart`,
-  -- which `finHeisenbergOp` and `zeroTermFin` preserve.
+  -- which `finHeisenbergOp` and `zeroTermFinAt` preserve.
   LeftInverse.rightInvOn_range leftInverse_arrowTensor <| range_arrowTensor.ge <|
-    zeroTermFin_mem_finitePart D.splitting <|
+    zeroTermFinAt_mem_finitePart D.splitting gₐ hgₐ <|
       finHeisenbergOp_mem_finitePart _ (range_arrowTensor.le ⟨Φ ⊗ₜ Ψ, rfl⟩)
 
 open Finset in
@@ -1069,19 +1099,20 @@ lemma zeroTerm_splitting_tripleWeil (D : DoubleLiftData X'' q Y Y' Y'') (a b : A
 of lengths `s` (odd), `s - 1` and `s - 1 - 1`, and let the data `D` identify the part of weight zero
 of `V⁻ ⊕ V''` with `X⁻ ⊕ X''` plus hyperbolic planes indexed by `q`; `D.embX` maps `U(X₀)` to
 `U(X'')`. Finite data are elements of `finitePart`, the span of the finite translates of the vacuum.
-`arrowProduct` joins such data `Φ` on `Hom (V, V')` and `Φ'` on `Hom (V', V'')`, and `D.finEval`
+`arrowProduct` joins such data `Φ` on `Hom (V, V')` and `Φ'` on `Hom (V', V'')`, and `D.finEval gₐ`
 sends the result to a tensor of finite data on `Hom (X, X')` and `Hom (X', X'')`.
 
 This evaluation is equivariant: if `Φ`, `Φ'` are moved by finite points `g, g', k` of the unitary
 groups of `X, X', X₀`, embedded by `inclXFin`, then the tensor moves by `(g, g')` and `(g', k')`,
 where `D.embX (1, k) = (1, k')`. -/
-lemma finEval_arrowProduct_equivariant (D : DoubleLiftData X'' q Y Y' Y'') (a b : AutChar E)
+lemma finEval_arrowProduct_equivariant (D : DoubleLiftData X'' q Y Y' Y'')
+    (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε''))) (hgₐ : D.splitting.IsAdapted gₐ 1) (a b : AutChar E)
     {g : Gf E X} {g' : Gf E X'} {k : Gf E X₀} {k' : Gf E X''} (hk' : D.embX (1, k) = (1, k'))
     (Φ : (V.hom V').finitePart) (Φ' : (V'.hom V'').finitePart) :
-    D.finEval (arrowProduct (liftWeilFin a (Y.inclXFin g, Y'.inclXFin g') Φ).val
+    D.finEval gₐ (arrowProduct (liftWeilFin a (Y.inclXFin g, Y'.inclXFin g') Φ).val
         (liftWeilFin b (Y'.inclXFin g', Y''.inclXFin k) Φ').val) =
       TensorProduct.map (liftWeilFin a (g, g')) (liftWeilFin b (g', k'))
-        (D.finEval (arrowProduct Φ.val Φ'.val)) := by
+        (D.finEval gₐ (arrowProduct Φ.val Φ'.val)) := by
   -- Apply `arrowTensor` to the right side and move `tripleWeil` inside the constant term
   -- (`zeroTerm_splitting_tripleWeil`). There it passes `integrated` and the translation by
   -- `stackedStringMapFin`, because the elements `inclX` fix `Y.stringMap Y'` and `Y'.stringMap Y''`
@@ -1095,9 +1126,9 @@ lemma finEval_arrowProduct_equivariant (D : DoubleLiftData X'' q Y Y' Y'') (a b 
       MulEquiv.prodCongr, Prod.mk_one_one]
   -- Hence the finite constant term, too, carries `W` to the operator of the definite spaces.
   have h_equivariant (f : 𝒮 (V'.hom (flipSum V V''))) :
-      tripleWeil a b ((1, g), (1, g'), 1, k') (zeroTermFin D.splitting f) =
-        zeroTermFin D.splitting (W f) := by
-    simp [zeroTermFin, ← h_comm, W, D.zeroTerm_splitting_tripleWeil, hk']
+      tripleWeil a b ((1, g), (1, g'), 1, k') (zeroTermFinAt D.splitting gₐ f) =
+        zeroTermFinAt D.splitting gₐ (W f) := by
+    simp [zeroTermFinAt, ← h_comm, W, D.zeroTerm_splitting_tripleWeil, hk']
   -- The adelic point of `stackedStringMapFin` is the pair of the finite parts of `Y.stringMap Y'`
   -- and `Y'.stringMap Y''`.
   have h_point : finVec (stackedStringMapFin Y Y' Y'') = V'.homAtPoint (flipSum V V'')
@@ -1106,7 +1137,7 @@ lemma finEval_arrowProduct_equivariant (D : DoubleLiftData X'' q Y Y' Y'') (a b 
     ext <;> simp [finVec, stackedStringMapFin, homAtPoint, matrixToVec, stackedStringMap,
       formAdjoint, Prod.fst_sum, Prod.snd_sum, Matrix.mul_apply]
   rw [← leftInverse_arrowTensor (TensorProduct.map _ _ _), arrowTensor_map_liftWeilFin,
-    arrowTensor_finEval, h_equivariant]
+    arrowTensor_finEval _ gₐ hgₐ, h_equivariant]
   -- Split the translation over the two factors (`homHeisenbergOp_arrowProduct`,
   -- `arrowProduct_twistedPairWeil`) and commute on each (`pairWeil_homHeisenbergOp`).
   simp [W, finEval, finHeisenbergOp, h_point, homHeisenbergOp_arrowProduct, ← inclX_inr,
@@ -1251,24 +1282,55 @@ def lastGrading {M : ℕ} (e : D.m = M) : Grading (D.spaceY M) D.N (D.InitIndex 
         N_ne_zero_and_star_eq := by simp [ne]
         genericConst := ⟨1, by simp⟩ }
 
-/-- The finite evaluation `New.Seesaw.DoubleLiftData.finEval` of the double lift
-Y_{2i} → Y_{2i+1} → Y_{2i+2}: for the middle double lift if i < ϱ, the last double lift if i = ϱ,
-and 0 beyond. -/
+/-- Number the basis indices of `Y_j` by its initial rows and the sizes of its blocks. -/
+def yCoordinateNumber (j : ℕ) : D.Y j ↪ ℕ :=
+  (BlockIndex.equivSum D.basisNumber j).toEmbedding.trans
+    (sumIndexNumber ⟨Fin.val, Fin.val_injective⟩
+      (productIndexNumber ⟨Fin.val, Fin.val_injective⟩ ⟨Fin.val, Fin.val_injective⟩))
+
+/-- Number the basis indices of `X_j` by its initial indices and its last index. -/
+def xCoordinateNumber (j : ℕ) : D.X j ↪ ℕ :=
+  sumIndexNumber ⟨Fin.val, Fin.val_injective⟩ ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
+
+/-- Fix the grading and the hyperbolic plane for the middle double lift. -/
+def middlePairData (i : ℕ) (hi : i < D.ϱ) :=
+  middleDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY (2 * i + 2))
+    (by constructor <;> (try simp [gradingY]) <;> grind) (by simp; grind) (by grind)
+
+/-- Fix the grading and scaling for the last double lift. -/
+def lastPairData (i : ℕ) (hi : D.ϱ = i) :=
+  lastDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1))
+    (D.lastGrading (M := 2 * i + 2) (by rw [D.m_eq_two_mul_varrho_add_two, hi]))
+    (by constructor <;> (try simp [gradingY]) <;> grind) (by simp; grind) congr($D.piN_mul_star)
+    (by grind)
+
+/-- The middle and last double lift use the same prescribed orders on the ambient basis. -/
+def pairAmbientNumber (i : ℕ) : ((D.Y (2 * i) ⊕ D.Y (2 * i + 2)) × D.Y (2 * i + 1)) ↪ ℕ :=
+  productIndexNumber (sumIndexNumber (D.yCoordinateNumber (2 * i)) (D.yCoordinateNumber (2 * i + 2)))
+    (D.yCoordinateNumber (2 * i + 1))
+
+/-- The adapted point for the middle double lift. -/
+def middlePairPoint (i : ℕ) (hi : i < D.ϱ) :=
+  (D.middlePairData i hi).evaluationPoint (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
+    (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
+    ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
+
+/-- The adapted point for the last double lift. -/
+def lastPairPoint (i : ℕ) (hi : D.ϱ = i) :=
+  (D.lastPairData i hi).evaluationPoint (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
+    (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
+    ⟨Empty.elim, fun x ↦ x.elim⟩
+
+/-- The finite evaluation of the double lift from `Y_{2i}` through `Y_{2i+1}` to `Y_{2i+2}`.
+Rewritten to use the adapted point given by the coordinate orders. -/
 def doubleLiftEvalY (i : ℕ) :
     𝒮 ((D.spaceY (2 * i + 1)).hom (flipSum (D.spaceY (2 * i)) (D.spaceY (2 * i + 2)))) →ₗ[ℂ]
-      TensorProduct ℂ (D.homX (2 * i)).finitePart (D.homX (2 * i + 1)).finitePart := by
-  refine if _ : i < D.ϱ then
-    (middleDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY (2 * i + 2))
-      ⟨?_, ?_, ?_, ?_⟩ ?_ ?_).finEval
-  else if _ : D.ϱ = i then
-    -- the last pair, which ends in the space with the trivial grading
-    (lastDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.lastGrading ?_)
-      ⟨?_, ?_, ?_, ?_⟩ ?_ congr($D.piN_mul_star) ?_).finEval
+      TensorProduct ℂ (D.homX (2 * i)).finitePart (D.homX (2 * i + 1)).finitePart :=
+  if hi : i < D.ϱ then
+    (D.middlePairData i hi).finEval (D.middlePairPoint i hi)
+  else if hi : D.ϱ = i then
+    (D.lastPairData i hi).finEval (D.lastPairPoint i hi)
   else 0
-  -- what is left: lengths of the strings, parity of the ranks, that the constants `genericConst`
-  -- agree, and that the last double lift ends at `D.m`
-  all_goals try simp [gradingY]
-  all_goals grind
 
 /-- The natural number `M ^ (f n²)`, with `M = p₀ p₁`, `f` the number of infinite places of `E` and
 `n = n_m` the rank `D.n D.m`. -/

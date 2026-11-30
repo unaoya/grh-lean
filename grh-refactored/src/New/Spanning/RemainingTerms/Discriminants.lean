@@ -1,5 +1,7 @@
 module
 
+public import Lib.General.LinearAlgebra.AdelicPairSplitCore
+public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.SiegelWeil.Mass
 public import New.Spanning.RemainingTerms.SiegelLemma
 
@@ -266,19 +268,25 @@ lemma columnLatticeMap_spec (B : Matrix m n A) :
   change LinearMap.range (B.mulVecLin.restrictScalars R ∘ₗ coeVec) = _
   rw [LinearMap.range_comp, h_range, colLattice]
 
-/-- Let `R` be a subring of a commutative ring `A` and suppose that any `a`, `b` in `A` are
-`R`-multiples of `(1 - e) a + e b` for some idempotent `e` of `R` (`IsValuationPair R`). Then the
-`R`-span `colLattice R Y` of the columns of an `m × n` matrix `Y` over `A` is the span of the
-columns of a square `m × m` matrix `D`. -/
-lemma _root_.New.IsValuationPair.exists_square_colLattice_eq (hR : IsValuationPair R)
-    (Y : Matrix m n A) : ∃ D : Matrix m m A, colLattice R D = colLattice R Y := by
-  classical
-  -- Column operations over `R` on `(0 | Y)` clear the columns of the second block.
+/-- Take a square set of columns after clearing the right block of `(0 | Y)`.
+Rewritten from `New.IsValuationPair.exists_square_colLattice_eq`. -/
+noncomputable def squareColLatticeMatrix [DecidableEq m] [DecidableEq n]
+    (split : ValuationPairOps R) (rows : List (m ⊕ n)) (cols : List m) (Y : Matrix m n A) :
+    Matrix m m A :=
   let X : Matrix m (m ⊕ n) A := fromCols 0 Y
-  obtain ⟨V, hV, h_clear⟩ : ∃ V ∈ intGL (m ⊕ n) R,
-      ∀ᵉ (a : m) (j ∉ Set.range (Function.Embedding.inl : m ↪ m ⊕ n)), (X * V.val) a j = 0 :=
-    hR.exists_mul_clear_cols X .inl
-  let D : Matrix m m A := (X * V.1).toCols₁
+  (X * (split.clearColsOfOrder rows cols X .inl).val).toCols₁
+
+/-- With exhaustive orders, the square matrix spans the same column lattice as `Y`.
+Rewritten from `New.IsValuationPair.exists_square_colLattice_eq`. -/
+lemma squareColLatticeMatrix_spec [DecidableEq m] [DecidableEq n]
+    (split : ValuationPairOps R) (rows : List (m ⊕ n)) (cols : List m)
+    (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) (Y : Matrix m n A) :
+    colLattice R (squareColLatticeMatrix split rows cols Y) = colLattice R Y := by
+  let X : Matrix m (m ⊕ n) A := fromCols 0 Y
+  let V := split.clearColsOfOrder rows cols X .inl
+  obtain ⟨hV, h_clear⟩ := split.clearColsOfOrder_spec rows cols hr hc hn X .inl
+  let D : Matrix m m A := (X * V.val).toCols₁
+  change colLattice R D = colLattice R Y
   have hD : Y * V.1.toBlocks₂₁ = D := by
     ext i j
     simp [D, X, toCols₁, toBlocks₂₁, mul_apply]
@@ -289,7 +297,7 @@ lemma _root_.New.IsValuationPair.exists_square_colLattice_eq (hR : IsValuationPa
     rw [← h_cancel, mul_apply, mul_apply, Fintype.sum_sum_type]
     simp [h_zero, D, toCols₁, toBlocks₁₂]
   obtain ⟨hV_int, hV_inv_int⟩ := mem_intGL.1 hV
-  refine ⟨D, le_antisymm ?_ ?_⟩
+  refine le_antisymm ?_ ?_
   · rw [← hD]
     exact colLattice_mul_le Y fun i j ↦ hV_int (.inr i) (.inl j)
   · rw [← hY]
@@ -495,11 +503,16 @@ lemma exists_colLattice_eq_of_submoduleIndex_ne_zero {n : Type} [Fintype n] [Dec
   let reps := extraColumns M C.val
   have h_reps : colLattice (Ô E) (fromCols C.val reps) = M :=
     colLattice_fromCols_extraColumns C.val hC_le h_index'
-  obtain ⟨D, hD⟩ : ∃ D : Matrix n n (𝔸f E), colLattice (Ô E) D = M := by
-    simpa [h_reps] using IsAdelic.isValuationPair.exists_square_colLattice_eq (fromCols C.val reps)
+  classical
+  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder (n ⊕ (n ⊕ ExtraColumnIndex M C.val))
+  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder n
+  let split := ValuationPairOps.finAdele (E := E)
+  let D := squareColLatticeMatrix split rows cols (fromCols C.val reps)
+  have hD : colLattice (Ô E) D = M :=
+    (squareColLatticeMatrix_spec split rows cols hr hc hn (fromCols C.val reps)).trans h_reps
   obtain ⟨U, -, hU : D * U = C.val⟩ := exists_isIntMatrix_mul_eq (hC_le.trans hD.ge)
-  obtain ⟨A, rfl⟩ : IsUnit D := isUnit_of_mul_isUnit_left (y := U) (by simp [hU])
-  exact ⟨A, hD⟩
+  obtain ⟨A, hA⟩ : IsUnit D := isUnit_of_mul_isUnit_left (y := U) (by simp [hU])
+  exact ⟨A, hA ▸ hD⟩
 
 /-- For an adelic matrix `B` and an invertible adelic matrix `A`, passing from `B` to `B * A`
 multiplies the square root of the generalised index `genIndex` of the Gram determinant by the
@@ -716,10 +729,13 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul {L : Submodule (�
   obtain ⟨W, hW⟩ : ∃ W : Submodule E (κ → E), colSpan x = W := ⟨colSpan x, rfl⟩
   obtain rfl : finrank E W = r := by
     rw [← hW, LinearMap.finrank_range_of_inj hx.injective_mulVec, Module.finrank_fin_fun]
-  obtain ⟨y, b, -, hy_span, h_basis⟩ := exists_sublatticeBasis_eq_finAdeleMatrix_mul h_left_inv W
+  obtain ⟨y, b, ⟨l, hl⟩, hy_span, h_basis⟩ :=
+    exists_sublatticeBasis_eq_finAdeleMatrix_mul h_left_inv W
   set S : Matrix κ (Fin (finrank E W)) (𝔸f E) := (sublatticeBasis h_left_inv W).val with hS
-  obtain ⟨T, hT : y * T = x⟩ := exists_mul_eq_of_col_mem_range fun i ↦
-    hy_span.ge (hW.le ⟨Pi.single i 1, x.mulVec_single_one i⟩)
+  let T := columnPreimages l.mulVecLin x
+  have hT : y * T = x :=
+    columnPreimages_spec l.mulVecLin (by simp [mulVec_mulVec, hl]) fun i ↦
+      hy_span.ge (hW.le ⟨Pi.single i 1, x.mulVec_single_one i⟩)
   have ⟨xInv, hxInv⟩ := hx
   have hT_unit : IsUnit T := .of_mul_eq_one_right (xInv * y) (by rw [Matrix.mul_assoc, hT, hxInv])
   let A : GL (Fin (finrank E W)) (𝔸f E) :=

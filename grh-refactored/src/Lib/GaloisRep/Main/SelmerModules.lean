@@ -165,11 +165,6 @@ def cyclotomicInv : Gal(Ω/E) →* Λ :=
 def tateTwist : Gal(Ω/E) →* Matrix Unit Unit Λ :=
   (Matrix.scalar Unit).toMonoidHom.comp (cyclotomicInv ℓ E Λ ^ e)
 
-/-- The single entry of the matrix `tateTwist ℓ E Λ e g` is `cyclotomicInv ℓ E Λ g ^ e`. -/
-lemma tateTwist_apply (ℓ : ℕ) [Fact ℓ.Prime] (E : Type) [Field E] [EmbeddedNumberField E]
-    (Λ : Type) [CommRing Λ] [Algebra ℤ_[ℓ] Λ] (e : ℕ) (g : Gal(Ω/E)) :
-    tateTwist ℓ E Λ e g () () = cyclotomicInv ℓ E Λ g ^ e := by
-  simp [tateTwist]
 /-- The elements of `Gal(Ω/E)` on which the local condition above `ℓ` is imposed. For `e = 0` they
 form the union of the inertia groups at the places `A` of `Ω` above `ℓ`. For `e ≠ 0` they are the
 elements of the decomposition groups at these places with trivial cyclotomic character. -/
@@ -284,7 +279,11 @@ lemma exists_isPlaceOver_prime {q : ℕ} {B : ClosurePlace} [Fact q.Prime]
     (hq_nonunit : B.valuation (q : Ω) < 1) :
     ∃ v : FinPlace ℚ,
       IsPlaceOver B v ∧ v.q = q ∧ ordRat ℚ B (DiscreteUnits.ofNeZero q NeZero.out) = 1 := by
-  obtain ⟨v, ⟨hv_norm, -⟩, hv_unif, hv_over⟩ := exists_rat_place_of_prime (Fact.out : q.Prime)
+  let v := ratPlace (Fact.out : q.Prime)
+  have hv_norm : v.q = q := q_ratPlace (Fact.out : q.Prime)
+  have hv_unif : v.valuation ℚ q = WithZero.exp (-1) := valuation_ratPlace (Fact.out : q.Prime)
+  have hv_over (B : ClosurePlace) : B.valuation (q : Ω) < 1 → IsPlaceOver B v :=
+    isPlaceOver_ratPlace_of_valuation_lt_one (Fact.out : q.Prime)
   refine ⟨v, hv_over B hq_nonunit, hv_norm, ?_⟩
   -- On `ℚ` the order is minus the logarithm of the `v`-adic valuation, which is `exp (-1)` at `q`.
   have h_ofBase : DiscreteUnits.ofNeZero (q : Ω) NeZero.out =

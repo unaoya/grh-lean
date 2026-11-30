@@ -243,14 +243,17 @@ lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} 
   -- Any other term is `z_τ₁ ^ p ^ a` with `a ≤ e τ` and the same partner, so `τ₁ ∉ Φ₀`.
   rw [coeff_monomial_ne hd_eq]
   by_contra h_ne
-  obtain ⟨a, ha_odd, ⟨τ₁, ⟨⟩⟩, h_pair, rfl⟩ : ∃ a : ℕ, Odd a ∧ ∃ x : Φ × Unit,
-      (pr a x.1, x.2) = (pr (e τ) τ, ()) ∧ d = .single x (p ^ a) :=
-    exists_eq_single_of_residue_coeff_pderiv_ne_zero h_zero (right_ne_zero_of_mul h_ne)
+  let a := Nat.log p d.degree
+  obtain ⟨ha_odd, ⟨⟨τ₁, ⟨⟩⟩, hx⟩, h_support⟩ :=
+    support_of_residue_coeff_pderiv_ne_zero h_zero (right_ne_zero_of_mul h_ne)
+  obtain ⟨h_pair, hd_monomial⟩ := h_support (τ₁, ()) hx
+  change d = .single (τ₁, ()) (p ^ a) at hd_monomial
+  rw [hd_monomial] at hd h_ne
   have h_le : a ≤ e τ := by simpa [Finsupp.weight_single, pow_le_pow_iff_right₀ hp] using hd
   have hτ₁ : τ₁ ∈ Φ₀ := by_contra fun h ↦ by simp [h, (one_pos.trans hp).ne'] at h_ne
-  obtain ⟨rfl, rfl⟩ : τ₁ = τ ∧ a = e τ :=
-    he.eq_of_partner_eq τ hτ τ₁ hτ₁ a h_le ha_odd (congrArg Prod.fst h_pair)
-  exact hd_eq rfl
+  obtain ⟨hτ_eq, ha_eq⟩ := he.eq_of_partner_eq τ hτ τ₁ hτ₁ a h_le ha_odd (congrArg Prod.fst h_pair)
+  apply hd_eq
+  rw [hd_monomial, hτ_eq, ha_eq]
 
 /-- A series with constant term `1` has lowest term `1 = 1 z ^ 0` for the total degree:
 `IsLowestTerm w f m c` says that, in `w`-weight at most that of `m`, the coefficients of `f` are

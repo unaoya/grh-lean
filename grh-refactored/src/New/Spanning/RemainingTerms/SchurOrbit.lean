@@ -439,8 +439,17 @@ lemma tsum_orbit_le_of_isLatticeTranslate (h_over : γ ∈ S.termsOver c s c')
   -- times the larger lattice in the definition of `isotropicRowsIndex`; colour them modulo `M`
   -- times the smaller one. `a` is a basis of `Λ ∩ X₀`, and `Q` is an integral left inverse of its
   -- coordinates.
-  obtain ⟨a, -, ha, Q, hQ, hQa⟩ :=
-    exists_preimageLattice_eq_colLattice (R := Ô E) ⟨_, gram_classCoordX₀ c⟩
+  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder 𝔰.MiddleIndex
+  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder 𝔰.κ
+  let split := ValuationPairOps.finAdele (E := E)
+  let X := S.classCoordX₀ c
+  let J : Matrix 𝔰.κ 𝔰.MiddleIndex (𝔸f E) := Xᴴ * S.latticeMiddle (𝔸f E)
+  have hJ : J * X = 1 := gram_classCoordX₀ c
+  let a := split.primitiveMultiplier rows cols hr hc hn X J hJ
+  let Q := split.primitiveLeftInverse rows cols X
+  obtain ⟨-, ha : IsIntMatrix (Ô E) (X * a.val), hQ : IsIntMatrix (Ô E) Q,
+    hQa : Q * (S.classCoordX₀ c * a.val) = 1⟩ :=
+    split.primitiveMultiplier_leftInverse_spec rows cols hr hc hn X J hJ
   -- `D p` is the change of the middle part of the frame from `γ` to `p`, and `Z` is the matrix of
   -- products of `γ` in the basis of the lattice.
   let D (p : S.G E) : Matrix 𝔰.MiddleIndex (Fin (𝔰.ϱ + 1)) (𝔸f E) :=

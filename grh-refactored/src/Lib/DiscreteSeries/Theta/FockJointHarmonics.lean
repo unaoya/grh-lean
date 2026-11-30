@@ -613,22 +613,38 @@ theorem IsMatch.eval_matchingPoint_ne_zero (hm : IsMatch T l l') {F : MvPolynomi
         h_lt
     exact not_eigen (hm.isEigenDirection_of_polarisation hac kill)
 
-/-- Uniqueness of the joint harmonic up to a scalar. If the parameters `l` of the rows and `l'` of
-the columns match, then any two pre-joint harmonics of `T` (nonzero polynomials killed by the
-Laplacians and the compact raising operators of both sides, of weight `l.lowestKType` for the rows)
-are proportional.
+/-- Evaluate two polynomials at the matching point and take the ratio of the evaluations.
+Rewritten from `New.IsMatch.unique`. -/
+noncomputable def matchingScalar (T : FockDualPair ε ε' ι) (l : HCParam ε) (l' : HCParam ε')
+    (P Q : MvPolynomial ι ℂ) : ℂ :=
+  eval (T.matchingPoint l l') P / eval (T.matchingPoint l l') Q
 
-This proves the case of the multiplicity one part of Howe's (GL, GL)-duality that is used. -/
-theorem IsMatch.unique (hm : IsMatch T l l') {P Q : MvPolynomial ι ℂ}
+/-- Two pre-joint harmonics are proportional by their value ratio at the matching point.
+Rewritten from `New.IsMatch.unique`. -/
+theorem IsMatch.eq_smul_matchingScalar (hm : IsMatch T l l') {P Q : MvPolynomial ι ℂ}
     (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
-    ∃ c : ℂ, P = c • Q := by
+    P = matchingScalar T l l' P Q • Q := by
   -- Let `x` be the 0-1 matrix of the matching. The polynomial `P - (P x / Q x) • Q` vanishes at
   -- `x`. If it were not zero, it would be a pre-joint harmonic, and these do not vanish at `x`.
   let x : ι → ℂ := T.matchingPoint l l'
   let c : ℂ := eval x P / eval x Q
   have value_zero : eval x (P - c • Q) = 0 := by
     rw [map_sub, smul_eval, div_mul_cancel₀ _ (hm.eval_matchingPoint_ne_zero hQ), sub_self]
-  exact ⟨c, by_contra fun h_ne ↦ hm.eval_matchingPoint_ne_zero (hP.sub_smul hQ h_ne) value_zero⟩
+  change P = c • Q
+  exact by_contra fun h_ne ↦ hm.eval_matchingPoint_ne_zero (hP.sub_smul hQ h_ne) value_zero
+
+/-- Uniqueness of the joint harmonic up to a scalar. If the parameters `l` of the rows and `l'` of
+the columns match, then any two pre-joint harmonics of `T` (nonzero polynomials killed by the
+Laplacians and the compact raising operators of both sides, of weight `l.lowestKType` for the rows)
+are proportional.
+
+This proves the case of the multiplicity one part of Howe's (GL, GL)-duality that is used.
+
+HANDOFF: use `matchingScalar` and `IsMatch.eq_smul_matchingScalar`. -/
+theorem IsMatch.unique (hm : IsMatch T l l') {P Q : MvPolynomial ι ℂ}
+    (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
+    ∃ c : ℂ, P = c • Q :=
+  ⟨matchingScalar T l l' P Q, hm.eq_smul_matchingScalar hP hQ⟩
 
 /-- Let `Φ` be a joint harmonic for `T`, `l`, `l'`: a nonzero polynomial, with `l` and `l'`
 matching, that is `K`-highest for the row and column actions with the weights of the two lowest
@@ -647,7 +663,7 @@ theorem IsJointHarmonic.exists_eq_smul_of_row_weight {Φ P : MvPolynomial ι ℂ
   · exact ⟨0, (zero_smul ℂ Φ).symm⟩
   · have hP : T.IsPreJointHarmonic l l' P := ⟨h_ne, h_cols, h_harmonic.isLaplaceHarmonic, h_rows,
       h_harmonic_swap.isLaplaceHarmonic⟩
-    exact hΦ.unique hP hΦ.isJointHighest.isPreJointHarmonic
+    exact ⟨matchingScalar T l l' P Φ, hΦ.toIsMatch.eq_smul_matchingScalar hP hΦ.isJointHighest.isPreJointHarmonic⟩
 
 /-- Let `T` be a dual pair in Fock space, whose variables in `ι` are indexed by rows `R` and columns
 `C`, and let `Φ` be a joint harmonic for matching `l`, `l'`. That is, `Φ ≠ 0` is `K`-highest, of the

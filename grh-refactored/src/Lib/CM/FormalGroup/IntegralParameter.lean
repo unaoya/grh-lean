@@ -28,7 +28,7 @@ class mod `m`, and the integrality of the solutions of a functional equation `Y(
 * `New.congruencePart_eq_sum`: for `m ≠ 0`, the part of a series in the degrees of one class mod `m`
   is a mean over the `m`-th roots of unity; `New.congruencePart_subst`: taking it commutes with the
   substitution of a series `T` with `T(0) = 0` that has only degrees `≡ 1` mod `m`.
-* `New.exists_seriesToCp_eq_of_rescale_eq`: for `0 < |π| < 1`, `q > 1` and `E` integral of order at
+* `New.C_dvd_integralCoefficients_sub_pow_sub_X`: for `0 < |π| < 1`, `q > 1` and `E` integral of order at
   least two, a solution `Y = z + ⋯` of `Y(π z) / π = Y - Y ^ q + π E(Y)` is integral, by induction
   on the degree (`New.mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow`), and `Y - Y ^ q ≡ z` modulo
   `π` (`New.C_dvd_sub_pow_sub_X_of_rescale_eq`).
@@ -510,28 +510,38 @@ lemma mem_range_seriesToCp_of_rescale_eq {π : ℂ_[p]} (hπ₀ : π ≠ 0) (hπ
     rw [mem_integralBelow, Nat.forall_lt_succ_right, h_norm]
     exact ⟨mem_integralBelow.1 ih, mem_integralBelow.1 h_rest (n + 2) (by omega)⟩
 
+-- Define the remainder coefficient by coefficient.
+/-- Integral remainder of the rescaled series beyond degree `1 + m`.
+Rewritten from `New.exists_rescale_eq_smul_X_sub_X_pow`. -/
+noncomputable def rescaleRemainder (m : ℕ) (π : valRingCp p) (g : (valRingCp p)⟦X⟧)
+    (b₁ : (valRingCp p)ˣ) : (valRingCp p)⟦X⟧ :=
+  mk fun n : ℕ ↦ if 1 + m < n then
+    coeff n g * (-b₁⁻¹) ^ ((n - 1) / m) * π ^ ((n - 1) / m - 2) else 0
+
 /-- Let `m ≠ 0` and let `π ≠ 0` lie in the valuation ring `𝔬` of `ℂ_[p]`. Let
 `g = π z + b₁ z ^ (1 + m) + ∑_{i ≥ 2} bᵢ z ^ (1 + i m)` have coefficients in `𝔬`, with `b₁` a unit,
 and let `ϖ ^ m = -π / b₁`. Then `g(ϖ z) = ϖ π (z - z ^ (1 + m) + π E)` for an integral series `E`
-of order at least two. -/
-lemma exists_rescale_eq_smul_X_sub_X_pow {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ : π ≠ 0)
+of order at least two.
+Rewritten from `New.exists_rescale_eq_smul_X_sub_X_pow`. -/
+lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ : π ≠ 0)
     {g : (valRingCp p)⟦X⟧} (h_degree : ∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * m)
     (hg₁ : coeff 1 g = π) {b₁ : (valRingCp p)ˣ} (hb₁ : coeff (1 + m) g = b₁) {ϖ : ℂ_[p]}
     (hϖ : ϖ ^ m = (π * -b₁⁻¹ : valRingCp p)) :
-    ∃ E : (valRingCp p)⟦X⟧,
-      X ^ 2 ∣ E ∧
-      rescale ϖ (seriesToCp g) = (ϖ * π) • seriesToCp (X - X ^ (1 + m) + C π * E) := by
-  -- The coefficient of `E` in degree `1 + i m`, `i ≥ 2`, is `bᵢ (-b₁) ^ (-i) π ^ (i - 2)`.
-  let E : (valRingCp p)⟦X⟧ := mk fun n : ℕ ↦ if 1 + m < n then
-    coeff n g * (-b₁⁻¹) ^ ((n - 1) / m) * π ^ ((n - 1) / m - 2) else 0
-  refine ⟨E, X_pow_dvd_iff.2 fun n hn ↦ by rw [coeff_mk, ite_eq_right (by omega)], ext fun n ↦ ?_⟩
+    X ^ 2 ∣ rescaleRemainder m π g b₁ ∧
+      rescale ϖ (seriesToCp g) = (ϖ * π) •
+        seriesToCp (X - X ^ (1 + m) + C π * rescaleRemainder m π g b₁) := by
+  let E := rescaleRemainder m π g b₁
+  change X ^ 2 ∣ E ∧ rescale ϖ (seriesToCp g) =
+    (ϖ * π) • seriesToCp (X - X ^ (1 + m) + C π * E)
+  refine ⟨X_pow_dvd_iff.2 fun n hn ↦ by simp [E, rescaleRemainder, show ¬1 + m < n by omega],
+    ext fun n ↦ ?_⟩
   -- In degree `n` the identity is an equation in `ℂ_[p]` between elements of `𝔬`.
   suffices h_coeff : ϖ ^ n * coeff n g = ϖ * π * ((if n = 1 then 1 else 0) -
       (if n = 1 + m then 1 else 0) + (π * coeff n E : valRingCp p)) by
     simp only [coeff_rescale, coeff_smul, coeff_seriesToCp, map_add, map_sub, coeff_X, coeff_X_pow,
       coeff_C_mul, smul_eq_mul]
     simpa [apply_ite (Subtype.val : valRingCp p → ℂ_[p])] using h_coeff
-  rw [coeff_mk]
+  simp only [E, rescaleRemainder, coeff_mk]
   by_cases hn : coeff n g = 0
   · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by rw [← hg₁, ← h, hn])
     have hn₂ : n ≠ 1 + m := fun h ↦ b₁.ne_zero (by rw [← hb₁, ← h, hn])
@@ -584,22 +594,39 @@ lemma mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow {π : valRingCp p} (hπ₀ 
     exact (hE.mul_left _).sub (pow_dvd_pow X hq)
   exact mem_range_seriesToCp_of_rescale_eq (mod_cast hπ₀) hπ hY₀ hY₁ h_order h_rescale
 
+/-- Read a series known to have integral coefficients over the valuation ring.
+Rewritten from `New.exists_seriesToCp_eq_of_rescale_eq` and `New.CMLattice.exists_rescale_theta_eq_mul_expSubst`. -/
+noncomputable def integralCoefficients {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧)
+    (hf : f ∈ seriesToCp.range) : (valRingCp p)⟦X⟧ :=
+  PowerSeries.mk fun n ↦ ⟨coeff n f, mem_range_seriesToCp.1 hf n⟩
+
+lemma integralCoefficients_spec {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) (hf : f ∈ seriesToCp.range) :
+    seriesToCp (integralCoefficients f hf) = f := by
+  ext n
+  simp [integralCoefficients, coeff_seriesToCp]
+
 /-- Let `0 < |π| < 1`, `q > 1` and let `E` be integral of order at least two. A series `Y = z + ⋯`
 with `Y(π z) / π = Y - Y ^ q + π E(Y)` comes from an integral series `S`, and `S - S ^ q ≡ z`
-modulo `π`. -/
-lemma exists_seriesToCp_eq_of_rescale_eq {π : valRingCp p} (hπ₀ : π ≠ 0) (hπ : ‖(π : ℂ_[p])‖ < 1)
+modulo `π`.
+Rewritten from `New.exists_seriesToCp_eq_of_rescale_eq`. -/
+lemma C_dvd_integralCoefficients_sub_pow_sub_X {π : valRingCp p} (hπ₀ : π ≠ 0) (hπ : ‖(π : ℂ_[p])‖ < 1)
     {q : ℕ} (hq : 1 < q) {E : (valRingCp p)⟦X⟧} (hE : X ^ 2 ∣ E) {Y : ℂ_[p]⟦X⟧}
     (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1)
     (h_rescale : rescale (π : ℂ_[p]) Y = (π : ℂ_[p]) • subst Y (seriesToCp (X - X ^ q + C π * E))) :
-    ∃ S : (valRingCp p)⟦X⟧, seriesToCp S = Y ∧ C π ∣ S - S ^ q - X := by
-  obtain ⟨S, rfl⟩ : Y ∈ seriesToCp.range :=
-    mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow hπ₀ hπ hq hE hY₀ hY₁ h_rescale
+    let S := integralCoefficients Y
+      (mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow hπ₀ hπ hq hE hY₀ hY₁ h_rescale)
+    C π ∣ S - S ^ q - X := by
+  let S := integralCoefficients Y
+    (mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow hπ₀ hπ hq hE hY₀ hY₁ h_rescale)
+  change C π ∣ S - S ^ q - X
+  have hS : seriesToCp S = Y := integralCoefficients_spec _ _
+  rw [← hS] at hY₀ hY₁ h_rescale
   have hS₀ : constantCoeff S = 0 := by simpa [constantCoeff_seriesToCp] using hY₀
   have hS₁ : coeff 1 S = 1 := by simpa [coeff_seriesToCp] using hY₁
   -- The functional equation descends to `𝔬[[X]]`.
   have h_int : rescale π S = π • subst S (X - X ^ q + C π * E) := seriesToCp_injective <| by
     rwa [seriesToCp_smul, map_subst (.of_constantCoeff_zero' hS₀), seriesToCp_eq_map, ← rescale_map]
-  exact ⟨S, rfl, C_dvd_sub_pow_sub_X_of_rescale_eq hπ₀ hS₀ hS₁ h_int⟩
+  exact C_dvd_sub_pow_sub_X_of_rescale_eq hπ₀ hS₀ hS₁ h_int
 
 /-- In characteristic `p`, if `s - s ^ q = x` with `q = p ^ e`, then
 `s = ∑_{l < B} x ^ q ^ l + s ^ q ^ B` for every `B`. -/

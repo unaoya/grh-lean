@@ -308,14 +308,18 @@ lemma artin_reciprocity_of_mem_component {a : ℕ} (ha : l.Coprime a) (ha_one : 
   let G : Subgroup Gal(Ω/ℚ) := cycloGalGroup (N * m)
   let F : IntermediateField ℚ Ω := fixedFieldOf G
   -- `v` is the place of `ℚ` at `q`; from here on `q` is `v.q`.
-  obtain ⟨v, ⟨rfl, -⟩, -, over_v⟩ := exists_rat_place_of_prime (p := q) (Fact.out : q.Prime)
+  have hq_place := q_ratPlace (Fact.out : q.Prime)
+  have over_v (A : ClosurePlace) := isPlaceOver_ratPlace_of_valuation_lt_one (Fact.out : q.Prime) (A := A)
+  generalize h_place : ratPlace (Fact.out : q.Prime) = v at hq_place over_v
+  obtain rfl := hq_place
   -- `y` is fixed by `G`, so it comes from `Fˣ`; from here on `y` is that element of `Fˣ`.
   obtain ⟨y, rfl⟩ : ∃ y₀ : Fˣ, (ofBase G Ω (Additive.ofMul y₀) : DiscreteUnits Ω) = y :=
     ((ofBase_bijective G).surjective ⟨y, hy⟩).imp fun _ ↦ congrArg Subtype.val
   -- `q` splits completely in `F`; let `w u` be the place of `F` below `(s u)⁻¹ • B`.
   have dec_B : decompGroup Gal(Ω/ℚ) B ≤ G := decompGroup_le_cycloGalGroup hB hq_one
   have conj_over (u : (ZMod (N * m))ˣ) : IsPlaceOver ((s u)⁻¹ • B) v := (over_v B hB).smul (s u)⁻¹
-  choose w hw _ using fun u ↦ (conj_over u).exists_above (L := F)
+  let w u := (conj_over u).placeAbove (L := F)
+  have hw u := ((conj_over u).placeAbove_spec (L := F)).1
   have split (u : (ZMod (N * m))ˣ) :
       FinPlace.q (w u) = v.q ∧ ordRat F ((s u)⁻¹ • B) = ordRat ℚ ((s u)⁻¹ • B) :=
     ((conj_over u).ramification_in_tower G (hw u)).1
@@ -812,9 +816,10 @@ lemma exists_isFrob_forall_isTrivialAbove {r : Primes} {A : ClosurePlace} (hr : 
     (hA : A.valuation (r : Ω) < 1) :
     ∃ σ : Gal(Ω/ℚ), IsFrob A r σ ∧
       ∀ x ∈ component l e ψ ν, l • x = 0 → x σ = 0 → IsTrivialAbove x r := by
-  obtain ⟨v, ⟨hv : v.q = r, -⟩, -,
-      h_over : ∀ A : ClosurePlace, A.valuation (r : Ω) < 1 → IsPlaceOver A v⟩ :=
-    exists_rat_place_of_prime r.prop
+  let v := ratPlace r.prop
+  have hv : v.q = r := q_ratPlace r.prop
+  have h_over (A : ClosurePlace) : A.valuation (r : Ω) < 1 → IsPlaceOver A v :=
+    isPlaceOver_ratPlace_of_valuation_lt_one r.prop
   obtain ⟨σ, hσ⟩ : ∃ σ : Gal(Ω/ℚ), IsFrob A v.q σ := (h_over A hA).exists_isFrob Gal(Ω/ℚ)
   refine ⟨σ, by rwa [← hv], fun x hx h_tors hxσ B hB ↦ ?_⟩
   -- `B` is a conjugate `ρ • A`. The zeros of `x` form an open subgroup that contains inertia at

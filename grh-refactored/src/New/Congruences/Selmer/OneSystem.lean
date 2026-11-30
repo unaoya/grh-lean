@@ -242,20 +242,77 @@ lemma eq_zero_of_forall_hom_zmod_eq_zero {B : Type} [AddCommGroup B] {m : ℕ} [
   obtain ⟨χ, rfl⟩ := (QZ.bijective_ofZMod_comp hm).surjective u
   simp [hb]
 
-/-- Finitely many locally constant functions on an open subgroup `G'` of `Gal(Ω/E)` are all constant
-on some open normal subgroup `G''` of `Gal(Ω/E)` that is contained in `G'`. -/
-lemma exists_openNormalSubgroup_forall_apply_eq_apply_one (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+open scoped Classical in
+/-- The joint values of the family, with `none` marking points outside its domain.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+noncomputable def jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+    (Y : Set (G'.toSubgroup → V)) (g : Gal(Ω/E)) : Option (Y → V) :=
+  if hg : g ∈ G'.toSubgroup then some (fun y : Y ↦ y.val ⟨g, hg⟩) else none
+
+/-- A finite family of locally constant functions has locally constant joint values.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+lemma isLocallyConstant_jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
-    ∃ G'' : OpenNormalSubgroup Gal(Ω/E),
-      ∀ g ∈ G'', ∃ hg : g ∈ G'.toSubgroup, ∀ y ∈ Y, y ⟨g, hg⟩ = y 1 := by
-  have h_nhds : {u : G'.toSubgroup | ∀ y ∈ Y, y u = y 1} ∈ nhds 1 :=
-    hY.eventually_all.2 fun y hy ↦ (hY_const y hy).eventually_eq 1
-  obtain ⟨W, hW_sub, hW_open, hW_one⟩ :=
-    mem_nhds_iff.1 (G'.isOpen.isOpenMap_subtype_val.image_mem_nhds h_nhds)
-  obtain ⟨G'', hG''⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hW_open hW_one
-  refine ⟨G'', fun g hg ↦ ?_⟩
-  obtain ⟨u, hu, rfl⟩ := hW_sub (hG'' hg)
-  exact ⟨u.property, hu⟩
+    IsLocallyConstant (jointValuesOnOpenSubgroup G' Y) := by
+  apply IsLocallyConstant.iff_isOpen_fiber.mpr
+  intro value
+  cases value with
+  | none =>
+    have h_fiber : (jointValuesOnOpenSubgroup G' Y) ⁻¹' {none} = (G' : Set Gal(Ω/E))ᶜ := by
+      ext g
+      by_cases hg : g ∈ G'
+      · have hg' : g ∈ G'.toSubgroup := hg
+        simp [jointValuesOnOpenSubgroup, hg, hg']
+      · have hg' : g ∉ G'.toSubgroup := hg
+        simp [jointValuesOnOpenSubgroup, hg, hg']
+    rw [h_fiber]
+    exact G'.isClosed.isOpen_compl
+  | some v =>
+    have h_fiber : (jointValuesOnOpenSubgroup G' Y) ⁻¹' {some v} =
+        Subtype.val '' ⋂ y : Y, {g : G'.toSubgroup | y.val g = v y} := by
+      ext g
+      constructor
+      · intro hg
+        by_cases hg' : g ∈ G'.toSubgroup
+        · have heq : (fun y : Y ↦ y.val ⟨g, hg'⟩) = v := by
+            simpa [jointValuesOnOpenSubgroup, hg'] using hg
+          exact ⟨⟨g, hg'⟩, Set.mem_iInter.2 fun y ↦ congrFun heq y, rfl⟩
+        · simp [jointValuesOnOpenSubgroup, hg'] at hg
+      · rintro ⟨u, hu, rfl⟩
+        have heq : (fun y : Y ↦ y.val u) = v := funext (Set.mem_iInter.1 hu)
+        simpa [jointValuesOnOpenSubgroup, u.property] using heq
+    rw [h_fiber]
+    have : Finite Y := Set.finite_coe_iff.mpr hY
+    exact G'.isOpen.isOpenMap_subtype_val _ (isOpen_iInter_of_finite fun y ↦
+      (hY_const y y.property).isOpen_fiber (v y))
+
+/-- The open normal stabilizer of the joint values of a finite family.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+noncomputable def openNormalJointStabilizer (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+    {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
+    OpenNormalSubgroup Gal(Ω/E) :=
+  letI : TopologicalSpace (Option (Y → V)) := ⊥
+  letI : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
+  openNormalTranslationStabilizer (Y := Unit)
+    ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst)
+
+/-- The subgroup lies in the domain of the functions and all their values there are constant.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+lemma openNormalJointStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
+    {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y)
+    (g : Gal(Ω/E)) (hg : g ∈ openNormalJointStabilizer G' hY hY_const) :
+    ∃ hg' : g ∈ G'.toSubgroup, ∀ y ∈ Y, y ⟨g, hg'⟩ = y 1 := by
+  let optTopology : TopologicalSpace (Option (Y → V)) := ⊥
+  have optDiscrete : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
+  have heq : jointValuesOnOpenSubgroup G' Y g = jointValuesOnOpenSubgroup G' Y 1 :=
+    openNormalTranslationStabilizer_spec (Y := Unit)
+      ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst) g hg ()
+  have h_one : (1 : Gal(Ω/E)) ∈ G'.toSubgroup := G'.one_mem
+  by_cases hg' : g ∈ G'.toSubgroup
+  · have hval : (fun y : Y ↦ y.val ⟨g, hg'⟩) = fun y : Y ↦ y.val ⟨1, h_one⟩ := by
+      simpa [jointValuesOnOpenSubgroup, hg', h_one] using heq
+    exact ⟨hg', fun y hy ↦ congrFun hval ⟨y, hy⟩⟩
+  · simp [jointValuesOnOpenSubgroup, hg', h_one] at heq
 
 /-- Locally constant cocycles with the indicated ramification and exponent vanish on `H`.
 Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
@@ -267,43 +324,53 @@ def CocyclesVanishOn (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (S : Set (FinPlace 
     (∀ g ∈ inertiaAbove Sᶜ, z g = 0) →
     ∀ g ∈ H, z g = 0
 
-/-- Let `G'` be an open subgroup of `Gal(Ω/E)`, let `m ≠ 0` and let `S` be a finite set of primes of
-the number field `E`. There is one open normal subgroup `G''` such that, for every abelian group `B`
-killed by `m`, each locally constant `z : Gal(Ω/E) → B` that is additive on `G'` and vanishes on
-`inertiaAbove Sᶜ`, the union of the inertia groups above the primes outside `S`, vanishes on
-`G''`. -/
-lemma exists_openNormalSubgroup_forall_eq_zero (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
-    (hS : S.Finite) :
-    ∃ G'' : OpenNormalSubgroup Gal(Ω/E), CocyclesVanishOn G' m S G'' := by
-  -- The continuous homomorphisms `G' → ℤ / m` that are unramified outside the primes above `S`
-  -- form a finite set `Y`.
+/-- The locally constant additive maps to `ℤ / m` that are unramified outside `S`.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+def unramifiedCocycleTests (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (S : Set (FinPlace E)) :
+    Set (G'.toSubgroup → ZMod m) :=
+  {y | IsLocallyConstant y ∧ (∀ u v : G'.toSubgroup, y (u * v) = y u + y v) ∧
+    ∀ (w : FinPlace (fixedFieldOf G'.toSubgroup)), w.below E ∉ S →
+      ∀ A : ClosurePlace, IsPlaceOver A w → ∀ g ∈ inertiaGroup G'.toSubgroup A, y g = 0}
+
+/-- The finite discrete-module finiteness theorem applies to the unramified tests.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+lemma unramifiedCocycleTests_finite (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
+    (hS : S.Finite) : (unramifiedCocycleTests G' m S).Finite := by
   let : TopologicalSpace (ZMod m) := ⊥
   have : DiscreteTopology (ZMod m) := ⟨rfl⟩
-  let H : Subgroup Gal(Ω/E) := G'.toSubgroup
+  let H := G'.toSubgroup
   let V : DiscreteModule ℤ H := .of (.trivial ℤ H (ZMod m))
   let S' : Set (FinPlace (fixedFieldOf H)) := FinPlace.below E ⁻¹' S
   have hS' : S'.Finite := by
     simpa [S'] using
       tendsto_place_comap_cofinite (algebraMap E (fixedFieldOf H)) hS.compl_mem_cofinite
-  let Y : Set (H → V) := {y ∈ Z1 V.ρ | ∀ w ∉ S', ∀ A : ClosurePlace, IsPlaceOver A w →
-    ∀ g ∈ inertiaGroup H A, y g = 0}
-  -- So they are all constant on an open normal subgroup `G''` of `Gal(Ω/E)`.
-  obtain ⟨G'', hG''⟩ := exists_openNormalSubgroup_forall_apply_eq_apply_one G'
-    (finite_cocycles_unramified_outside V hS' : Y.Finite)
-    fun y ⟨⟨hy_cont, _⟩, _⟩ ↦ (IsLocallyConstant.iff_continuous y).2 hy_cont
-  refine ⟨G'', fun B _ hm z hz_const hz_add hz_unr g hg ↦ ?_⟩
+  refine (finite_cocycles_unramified_outside V hS').subset fun y ⟨hy_const, hy_add, hy_unr⟩ ↦ ?_
+  refine ⟨⟨hy_const.continuous, fun u v ↦ ?_⟩, hy_unr⟩
+  simpa [V] using hy_add u v
+
+/-- The open normal subgroup on which all the unramified cocycle tests are constant.
+Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+noncomputable def openNormalCocycleStabilizer (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
+    (hS : S.Finite) : OpenNormalSubgroup Gal(Ω/E) :=
+  openNormalJointStabilizer G' (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1)
+
+/-- Every locally constant cocycle killed by `m` with the prescribed ramification vanishes on the
+stabilizer of the tests. Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+lemma openNormalCocycleStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
+    (hS : S.Finite) : CocyclesVanishOn G' m S (openNormalCocycleStabilizer G' m hS) := by
+  intro B _ hm z hz_const hz_add hz_unr g hg
   have hz_one : z 1 = 0 := by simpa using hz_add 1 (one_mem G') 1 (one_mem G')
-  -- The homomorphisms `χ : B → ℤ / m` separate the points of `B`, and `χ ∘ z` lies in `Y`.
+  -- The homomorphisms to `ℤ / m` separate points and each composite with `z` is a test.
   refine eq_zero_of_forall_hom_zmod_eq_zero hm fun χ ↦ ?_
-  have h_cocycle : (fun u : H ↦ χ (z u)) ∈ Z1 V.ρ := by
-    refine ⟨(hz_const.comp χ).continuous.comp continuous_subtype_val, fun u u' ↦ ?_⟩
-    simp [V, hz_add u u.property u' u'.property]
-  have h_mem : (fun u : H ↦ χ (z u)) ∈ Y := by
-    refine ⟨h_cocycle, fun w hw A hA u hu ↦ ?_⟩
-    have hz_zero : z u = 0 := hz_unr u ⟨w.below E, hw, A, hA.isPlaceOver_below, hu⟩
-    simp [hz_zero]
-  obtain ⟨hg_mem, h_const⟩ : ∃ hg : g ∈ H, ∀ y ∈ Y, y ⟨g, hg⟩ = y 1 := hG'' g hg
-  have h_value : χ (z g) = χ (z 1) := h_const _ h_mem
+  have h_test : (fun u : G'.toSubgroup ↦ χ (z u)) ∈ unramifiedCocycleTests G' m S := by
+    refine ⟨(hz_const.comp χ).comp_continuous continuous_subtype_val, fun u v ↦ ?_,
+      fun w hw A hA u hu ↦ ?_⟩
+    · simp [hz_add u u.property v v.property]
+    · have hz_zero : z u = 0 := hz_unr u ⟨w.below E, hw, A, hA.isPlaceOver_below, hu⟩
+      simp [hz_zero]
+  obtain ⟨hg_mem, h_const⟩ := openNormalJointStabilizer_spec G'
+    (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1) g hg
+  have h_value : χ (z g) = χ (z 1) := h_const _ h_test
   rw [h_value, hz_one, map_zero]
 
 /-- The cocycle, inertia, and extra relations defining the Selmer module.
@@ -521,8 +588,9 @@ theorem exists_sharp_polynomial (h_char_const : ∀ j : σ, IsLocallyConstant (h
       addVal O₀ (eval₂ e₀ x₀ P) = length O₀ (selmerAtPoint ℓ M h ρ S L e₀ x₀) ∧
       ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
         length O' (selmerAtPoint ℓ M h ρ S L e x) ≤ addVal O' (eval₂ e x P) := by
-  obtain ⟨H, h_zero⟩ := exists_openNormalSubgroup_forall_eq_zero
-    (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) hS
+  let H := openNormalCocycleStabilizer (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) hS
+  have h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) S H :=
+    openNormalCocycleStabilizer_spec _ _ hS
   have h_least := selmerAtPointMinors_spec h_char_const hρ L H h_zero
   obtain ⟨P, hP, h_sharp⟩ := (h_least O₀ e₀ x₀).1
   exact ⟨P, h_sharp, fun O' _ _ _ e x ↦ (h_least O' e x).2 (Set.mem_image_of_mem _ hP)⟩

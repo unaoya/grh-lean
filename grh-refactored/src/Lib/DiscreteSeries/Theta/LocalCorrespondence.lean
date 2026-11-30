@@ -592,9 +592,11 @@ theorem New.IsJointHarmonic.howe_argument [DecidableEq C] [DecidableEq R] {Φ : 
     · -- Off the cone `h_off_cone` lets Fischer's decomposition apply again.
       exact fockLaplacian_eq_zero ih hQ hab rfl fun _ ↦ h_off_cone _ _ h_highest' h_cone _
   -- By uniqueness `Q = c • Φ`, so `Q ∈ G`.
-  obtain ⟨c, rfl⟩ : ∃ c : ℂ, Q = c • Φ := hΦ.unique
+  let c := matchingScalar T l l' Q Φ
+  have h_scalar : Q = c • Φ := hΦ.toIsMatch.eq_smul_matchingScalar
     ⟨hQ_ne, h_col, h_harm_row, h_highest, h_harm_col⟩ hΦ.isJointHighest.isPreJointHarmonic
-  exact hQ_ne (eq_zero_of_mem_perpInDegree hQ (G.smul_mem c hΦ_mem))
+  have h_mem : Q ∈ G := h_scalar ▸ G.smul_mem c hΦ_mem
+  exact hQ_ne (eq_zero_of_mem_perpInDegree hQ h_mem)
 
 end HoweArgument
 

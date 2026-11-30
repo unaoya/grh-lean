@@ -73,21 +73,25 @@ open MeasureTheory Matrix Matrix.Norms.Operator
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
 
-/-- For matrix representations S, R of a compact group with a Haar measure ν and a matrix M such
-that g ↦ S(g)MR(g⁻¹) is continuous, there is B with BR(y) = S(y)B for all y and ∫ L(S(g) M R(g⁻¹))
-dν = L(B) for every linear L. -/
-lemma exists_intertwining_mean {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+/-- Average the translates of a matrix over a group.
+Rewritten from `New.exists_intertwining_mean`. -/
+noncomputable def intertwiningMean {G : Type*} [Group G] [MeasurableSpace G] (ν : Measure G)
+    (S : G →* Matrix Φ Φ ℂ) (R : G →* Matrix n n ℂ) (M : Matrix Φ n ℂ) : Matrix Φ n ℂ :=
+  ∫ g, S g * M * R g⁻¹ ∂ν
+
+/-- The average intertwines the representations, and linear functionals commute with the average. -/
+lemma intertwiningMean_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] (ν : Measure G) [Measure.IsHaarMeasure ν]
     (S : G →* Matrix Φ Φ ℂ) (R : G →* Matrix n n ℂ) (M : Matrix Φ n ℂ)
     (h_cont : Continuous fun g : G ↦ S g * M * R g⁻¹) :
-    ∃ B : Matrix Φ n ℂ,
-      (∀ y : G, B * R y = S y * B) ∧
+    let B := intertwiningMean ν S R M
+    (∀ y : G, B * R y = S y * B) ∧
       ∀ L : Matrix Φ n ℂ →ₗ[ℂ] ℂ, ∫ g : G, L (S g * M * R g⁻¹) ∂ν = L B := by
-  let B : Matrix Φ n ℂ := ∫ g, S g * M * R g⁻¹ ∂ν
+  let B := intertwiningMean ν S R M
   -- Linear maps commute with the integral of a continuous function on a compact group.
   have h_lin (L : Matrix Φ n ℂ →ₗ[ℂ] Matrix Φ n ℂ) : ∫ g, L (S g * M * R g⁻¹) ∂ν = L B :=
     L.toContinuousLinearMap.integral_comp_comm DiscreteSeries.integrable_of_compactSpace
-  refine ⟨B, fun y ↦ ?_,
+  refine ⟨fun y ↦ ?_,
     fun L ↦ L.toContinuousLinearMap.integral_comp_comm DiscreteSeries.integrable_of_compactSpace⟩
   -- Substitute `y * g` for `g`: then `S y` comes out on the left and `R y⁻¹ * R y` cancels.
   calc
@@ -95,6 +99,19 @@ lemma exists_intertwining_mean {G : Type*} [Group G] [TopologicalSpace G] [IsTop
     _ = ∫ g, S (y * g) * M * R (y * g)⁻¹ * R y ∂ν := (integral_mul_left_eq_self _ y).symm
     _ = ∫ g, S y * (S g * M * R g⁻¹) ∂ν := by simp [Matrix.mul_assoc, ← R.map_mul y⁻¹]
     _ = S y * B := h_lin (mulLinearMap ℂ (S y))
+
+/-- For matrix representations S, R of a compact group with a Haar measure ν and a matrix M such
+that g ↦ S(g)MR(g⁻¹) is continuous, there is B with BR(y) = S(y)B for all y and ∫ L(S(g) M R(g⁻¹))
+dν = L(B) for every linear L.
+HANDOFF: use `intertwiningMean` and `intertwiningMean_spec`. -/
+lemma exists_intertwining_mean {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] (ν : Measure G) [Measure.IsHaarMeasure ν]
+    (S : G →* Matrix Φ Φ ℂ) (R : G →* Matrix n n ℂ) (M : Matrix Φ n ℂ)
+    (h_cont : Continuous fun g : G ↦ S g * M * R g⁻¹) :
+    ∃ B : Matrix Φ n ℂ,
+      (∀ y : G, B * R y = S y * B) ∧
+      ∀ L : Matrix Φ n ℂ →ₗ[ℂ] ℂ, ∫ g : G, L (S g * M * R g⁻¹) ∂ν = L B := by
+  exact ⟨_, intertwiningMean_spec ν S R M h_cont⟩
 
 end New
 
@@ -660,18 +677,18 @@ lemma isFiniteMeasure_quotMeasure_of_cocompact :
     _ ≤ μ C := measurePreserving_orbitMeasure.measure_preimage_le C
     _ < ⊤ := hC.measure_lt_top
 
+/-- The common scaling factor of a right invariant measure relative to a Haar measure.
+Rewritten from `New.exists_eq_smul_haar`. -/
+noncomputable def rightHaarScale (μ ν : Measure G) : ENNReal :=
+  ⨆ V : {V : Set G // MeasurableSet V ∧ 0 < μ V ∧ μ V < ⊤}, ν.inv V.val * (μ V.val)⁻¹
+
 omit [T2Space G] in
-/-- If the left Haar measure `μ` is also right invariant, every s-finite right invariant measure
-is `d • μ` for some `d` in `[0, ∞]`. -/
-lemma exists_eq_smul_haar [μ.IsMulRightInvariant] {ν : Measure G} [SFinite ν]
-    (_hν : ν.IsMulRightInvariant) :
-    ∃ d : ENNReal, ν = d • μ := by
-  -- Compare the left invariant measures `ν.inv` and `(μ V)⁻¹ • μ`, for a set `V` of finite positive
-  -- measure, by `measure_mul_lintegral_eq`.
-  obtain ⟨V, hV_meas, -, hV_pos, hV_fin⟩ :
-      ∃ V : Set G, MeasurableSet V ∧ V ⊆ univ ∧ 0 < μ V ∧ μ V < ⊤ :=
-    μ.exists_subset_measure_lt_top .univ (NeZero.pos _)
-  refine ⟨ν.inv V * (μ V)⁻¹, Eq.symm ?_⟩
+/-- A measurable set of finite positive Haar measure computes the proportionality factor. -/
+lemma eq_smul_haar_on (μ : Measure G) [IsHaarMeasure μ] [μ.IsMulRightInvariant]
+    {ν : Measure G} [SFinite ν] (_hν : ν.IsMulRightInvariant) {V : Set G}
+    (hV_meas : MeasurableSet V) (hV_pos : 0 < μ V) (hV_fin : μ V < ⊤) :
+    ν = (ν.inv V * (μ V)⁻¹) • μ := by
+  symm
   refine ext_of_lintegral _ fun f hf ↦ ?_
   have h_compare : ν.inv V * ∫⁻ y : G, f y ∂(μ V)⁻¹ • μ =
       ∫⁻ x : G, ((μ V)⁻¹ • μ) ((· * x) ⁻¹' V) * f x⁻¹ ∂ν.inv :=
@@ -681,6 +698,34 @@ lemma exists_eq_smul_haar [μ.IsMulRightInvariant] {ν : Measure G} [SFinite ν]
     simp [ENNReal.inv_mul_cancel hV_pos.ne' hV_fin.ne]
   -- The two inversions cancel.
   simpa [h_weight, mul_assoc, measurableEmbedding_inv.lintegral_map, inv_def] using h_compare
+
+omit [T2Space G] in
+/-- An s-finite right invariant measure is the explicit multiple of the two-sided Haar measure. -/
+lemma rightHaarScale_spec (μ : Measure G) [IsHaarMeasure μ] [μ.IsMulRightInvariant]
+    {ν : Measure G} [SFinite ν] (hν : ν.IsMulRightInvariant) : ν = rightHaarScale μ ν • μ := by
+  obtain ⟨V, hV_meas, -, hV_pos, hV_fin⟩ : ∃ V : Set G, MeasurableSet V ∧ V ⊆ univ ∧
+      0 < μ V ∧ μ V < ⊤ := μ.exists_subset_measure_lt_top .univ (NeZero.pos _)
+  have hV := eq_smul_haar_on μ hν hV_meas hV_pos hV_fin
+  have h_ratio (W : {W : Set G // MeasurableSet W ∧ 0 < μ W ∧ μ W < ⊤}) :
+      ν.inv W.val * (μ W.val)⁻¹ = ν.inv V * (μ V)⁻¹ :=
+    (ENNReal.mul_left_inj hV_pos.ne' hV_fin.ne).1 <| by
+      have hW := eq_smul_haar_on μ hν W.prop.1 W.prop.2.1 W.prop.2.2
+      simpa only [Measure.smul_apply, smul_eq_mul] using
+        congrArg (fun ρ : Measure G ↦ ρ V) (hW.symm.trans hV)
+  have h_scale : rightHaarScale μ ν = ν.inv V * (μ V)⁻¹ := by
+    unfold rightHaarScale
+    exact le_antisymm (iSup_le fun W ↦ (h_ratio W).le)
+      (le_iSup_of_le ⟨V, hV_meas, hV_pos, hV_fin⟩ le_rfl)
+  rwa [h_scale]
+
+omit [T2Space G] in
+/-- If the left Haar measure `μ` is also right invariant, every s-finite right invariant measure
+is `d • μ` for some `d` in `[0, ∞]`.
+HANDOFF: use `rightHaarScale` and `rightHaarScale_spec`. -/
+lemma exists_eq_smul_haar [μ.IsMulRightInvariant] {ν : Measure G} [SFinite ν]
+    (_hν : ν.IsMulRightInvariant) :
+    ∃ d : ENNReal, ν = d • μ :=
+  ⟨rightHaarScale μ ν, rightHaarScale_spec μ _hν⟩
 
 end New
 

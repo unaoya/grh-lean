@@ -30,7 +30,7 @@ NODES = [
     ("③ 真空の展開", "③", "Parameters.exists_isVacuumExpansion"),
     ("① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）", "①", "Parameters.exists_isThetaProduct"),
     ("θ° の尺度（choose）", "共通", SCALE),
-    ("CM の主定理（Lib）", "共通", "CMLattice.complex_multiplication_theta"),
+    ("CM の主定理（Lib）", "共通", "CMLattice.exists_complexMultiplicationData"),
     ("フレームから積の分解", "共通", "Parameters.exists_isResolutionProduct_of_isTightFrame"),
     ("テータ関数が積なら jet の級数も積", "共通", "Space.jetSeries_eq_prod_of_entireTheta_smul"),
 ]

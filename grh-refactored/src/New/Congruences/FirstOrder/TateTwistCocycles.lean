@@ -131,7 +131,9 @@ lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
   -- Conjugate `g` by some `s` into the decomposition group of the chosen place `placeOver v`.
   -- Crystalline cocycles vanish at `s * g * s⁻¹`, so this element alone is a local relation.
   obtain ⟨A, hA, hg⟩ := hg
-  obtain ⟨v, hv⟩ := exists_isPlaceOver_of_val_ne_one E NeZero.out hA.ne
+  have h_centre := centrePrime_ne_bot_of_val_ne_one E NeZero.out hA.ne
+  let v := placeAtCentre E A h_centre
+  have hv := isPlaceOver_placeAtCentre E A h_centre
   obtain ⟨s, hs⟩ := hv.exists_smul Gal(Ω/E) v.isPlaceOver_placeOver
   obtain ⟨h_dec, h_one, h_ine⟩ : g ∈ decompGroup Gal(Ω/E) A ∧ tateTwist ℓ E O e g = 1 ∧
       (e = 0 → g ∈ inertiaGroup Gal(Ω/E) A) := by

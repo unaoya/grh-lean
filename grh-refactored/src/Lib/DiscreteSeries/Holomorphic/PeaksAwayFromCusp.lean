@@ -408,8 +408,7 @@ lemma New.Rows.exists_isPeak_of_mem_rapidOfLevel {E n : Type} [Field E] [CMType 
     [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {a : 𝓞 E} {F : G E s → ℂ}
     (hF : F ∈ rapidOfLevel V a) (hF₀ : F ≠ 0) : ∃ g : G E s, IsPeak F g := by
   obtain ⟨h_rapid, _⟩ := Submodule.mem_inf.1 hF
-  obtain ⟨C, hC⟩ := h_rapid.2.bounded
-  exact exists_isPeak hC hF₀
+  exact exists_isPeak h_rapid.2.norm_le_formSupNorm hF₀
 
 /-- For positive `η i`, the product of `c i / √(1 + im z * η i)` over a nonempty finite type tends
 to `0` as `im z → ∞`. -/

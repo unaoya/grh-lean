@@ -173,11 +173,20 @@ lemma New.norm_det_sq_le_of_posSemidef {A B : Matrix ι ι ℂ} (h : (fromBlocks
   have h_left : ‖(A * Q⁻¹ * Aᴴ).det‖ = ‖A.det‖ ^ 2 / ‖Q.det‖ := by simp [field]
   rwa [h_left, div_le_iff₀ (norm_pos_iff.2 hQ)] at h_det
 
-/-- Gram–Schmidt for a positive definite matrix `G`: there is a lower triangular matrix `Γ` whose
-columns are orthonormal for `G`. -/
-lemma New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one {m : ℕ}
+/-- Normalize the reversed LDL factors to orthogonalize the basis in descending order.
+Rewritten from `New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one`. -/
+noncomputable def New.lowerTriangularOrthonormalizer {m : ℕ}
+    {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) : Matrix (Fin m) (Fin m) ℂ :=
+  let hH := hG.submatrix Fin.revPerm.injective
+  let L := LDL.lowerInv hH
+  let r (a : Fin m) : ℂ := (√((LDL.diagEntries hH a).re) : ℝ)⁻¹
+  (Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm
+
+/-- The reversed LDL change of basis is lower triangular and normalizes the positive form. -/
+lemma New.lowerTriangularOrthonormalizer_spec {m : ℕ}
     {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) :
-    ∃ Γ : Matrix (Fin m) (Fin m) ℂ, (∀ a b : Fin m, a < b → Γ a b = 0) ∧ Γᴴ * G * Γ = 1 := by
+    (∀ a b : Fin m, a < b → lowerTriangularOrthonormalizer hG a b = 0) ∧
+      (lowerTriangularOrthonormalizer hG)ᴴ * G * lowerTriangularOrthonormalizer hG = 1 := by
   -- Orthogonalise the standard basis from the last vector to the first, then normalise.
   let H : Matrix (Fin m) (Fin m) ℂ := G.submatrix Fin.revPerm Fin.revPerm
   have hH : H.PosDef := hG.submatrix Fin.revPerm.injective
@@ -193,7 +202,10 @@ lemma New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one {m : ℕ}
   have h_scale (a : Fin m) : star (r a) * d a * r a = 1 := by
     obtain ⟨h_re, h_im⟩ := Complex.pos_iff.1 (hd_pos a)
     simp [r, Complex.ext_iff, ← h_im, field, Real.sq_sqrt h_re.le]
-  refine ⟨(Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm, fun a b hab ↦ ?_, ?_⟩
+  change (∀ a b : Fin m, a < b → ((Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm) a b = 0) ∧
+    ((Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm)ᴴ * G *
+      (Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm = 1
+  refine ⟨fun a b hab ↦ ?_, ?_⟩
   · have hL_lower : L b.rev a.rev = 0 := LDL.isLowerTriangular_lowerInv hH (Fin.rev_lt_rev.2 hab)
     simp [mul_diagonal, hL_lower]
   · have h_rev : (Lᴴ * diagonal r)ᴴ * H * (Lᴴ * diagonal r) = 1 :=
@@ -202,6 +214,14 @@ lemma New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one {m : ℕ}
         _ = 1 := by simpa [← h_diag, funext_iff] using h_scale
     have hG_eq : G = H.submatrix Fin.revPerm Fin.revPerm := by simp [H, ← Matrix.ext_iff]
     simp only [hG_eq, conjTranspose_submatrix, submatrix_mul_equiv, h_rev, submatrix_one_equiv]
+
+/-- Gram–Schmidt for a positive definite matrix `G`: there is a lower triangular matrix `Γ` whose
+columns are orthonormal for `G`.
+HANDOFF: use `New.lowerTriangularOrthonormalizer` and its `_spec`. -/
+lemma New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one {m : ℕ}
+    {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) :
+    ∃ Γ : Matrix (Fin m) (Fin m) ℂ, (∀ a b : Fin m, a < b → Γ a b = 0) ∧ Γᴴ * G * Γ = 1 := by
+  exact ⟨_, lowerTriangularOrthonormalizer_spec hG⟩
 
 end PosSemidefDet
 

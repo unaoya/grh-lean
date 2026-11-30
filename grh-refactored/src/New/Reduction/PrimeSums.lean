@@ -8,7 +8,7 @@ public import New.Reduction.Data.Sizes
 For admissible data `D` this file defines the main amount (`D.mainAmount`), the expected value
 `s_main` (`D.mainPrimeSum`) and the total remainder `rem` (`D.totalRemainder`). It expresses the
 total remainder through the remainders `R_q` of prime sums (`totalRemainder_eq`) and bounds `s_fin`,
-`s_∞`, the direction amount and the main amount (`primeSum_le`, `jetSize_mem_Icc`,
+the direction amount and the main amount (`primeSum_le`,
 `directionAmount_mem_Icc`, `le_mainAmount`). The modulus `q₀` is `P.q₀`.
 
 Notions from other files:
@@ -231,26 +231,6 @@ lemma primeSum_mem_Icc {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (τ : D.Φ) :
     ?_⟩
   grw [D.primeSum_le hy hya, ← h_scale]
   linarith
-
-/-- For an integer `y ≤ a` the quantity `s_∞(y) = D.jetSize y = log y! + y log (M / Ω)` satisfies
-`20 y log b ≤ s_∞(y) ≤ 25 y log b`. Here `M = D.M = p₀ p₁` is the principal level, a product of two
-primes in `[b¹⁰, b¹¹]`, `Ω = P.bigOmega D.towerExp = exp (γ - Re L'/L(1, χ_K)) 2π / rd_E` with `γ`
-Euler's constant and `rd_E` the root discriminant of `E`, and `log b = D.logB`. -/
-lemma jetSize_mem_Icc {y : ℕ} (hya : y ≤ D.a) :
-    D.jetSize y ∈ Set.Icc (20 * y * D.logB) (25 * y * D.logB) := by
-  have h_fact : log y.factorial ≤ y * (2 * D.logB) := by
-    have ha : (D.a : ℝ) ≤ D.b ^ 2 := D.le_of_hasLogBound
-    calc log y.factorial ≤ log ((D.b ^ 2) ^ y) := by
-          gcongr
-          grw [Nat.factorial_le_pow, Nat.cast_pow, hya, ha]
-      _ = y * (2 * D.logB) := by simp
-  obtain ⟨h_log_lower, h_log_upper⟩ :
-      log (D.M / P.bigOmega D.towerExp) ∈ Set.Icc (20 * D.logB) (23 * D.logB) :=
-    D.log_M_div_bigOmega_mem_Icc
-  have h_lower : y * (20 * D.logB) ≤ y * log (D.M / P.bigOmega D.towerExp) := by gcongr
-  have h_upper : y * log (D.M / P.bigOmega D.towerExp) ≤ y * (23 * D.logB) := by gcongr
-  rw [jetSize]
-  constructor <;> linarith [log_natCast_nonneg y.factorial]
 
 /-- For a place `τ` of weight `y = D.weight τ`, the difference `s_∞(y) - s_fin(y, τ)` lies between
 `y log b` and `25 y log b`. -/

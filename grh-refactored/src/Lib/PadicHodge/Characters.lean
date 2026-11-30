@@ -70,7 +70,7 @@ Let `K` be a totally complex number field with absolute Galois group `Γ`, and f
 algebraic Hecke character (`New.AlgHeckeChar`) is a pair `(θ, n)`: a character of the finite ideles
 with open kernel (`θ.character` in the code) and integers `n σ` (`θ.infinityType σ`), with
 `θ x = ∏ σ, σ x ^ (-n σ)` on `Kˣ`. Correcting `ι ∘ θ` at the places above `p` gives a character that
-is trivial on `Kˣ`, so it comes from `Γ` by `New.exists_comp_artinMap`.
+is trivial on `Kˣ`, so it comes from `Γ` by `New.artinMapLiftOfPrincipal`.
 -/
 
 @[expose] public section
@@ -100,7 +100,7 @@ lemma exists_avatar :
         (av θ g).val = ιℓ (θ.character x) *
           ∏ σ : K →+* ℂ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.infinityType σ := by
   -- The right-hand side `ψ θ` is a continuous character of the ideles, trivial on `Kˣ`, so it
-  -- factors through the Artin map by `exists_comp_artinMap`.
+  -- factors through the Artin map by `artinMapLiftOfPrincipal`.
   let ψ (θ : AlgHeckeChar K) : (𝔸f K)ˣ →* (PadicAlgCl p)ˣ :=
     (Units.map ιℓ).comp θ.character * ∏ σ : K →+* ℂ,
       Units.map (adeleExtension (ιℓ.toRingHom.comp σ)).toMonoidHom ^ θ.infinityType σ
@@ -115,10 +115,12 @@ lemma exists_avatar :
     have h_rat : (θ.character (principalIdele x)).val = ∏ σ : K →+* ℂ, σ x ^ (-θ.infinityType σ) :=
       θ.property.2 x
     simp [ψ, Units.ext_iff, h_rat, prod_eq_zero_iff, zpow_ne_zero]
-  have h_factor (θ : AlgHeckeChar K) : ∃ μ : Gal(Ω/K) →* (PadicAlgCl p)ˣ, Continuous μ ∧
-      ∀ (x : (𝔸f K)ˣ) (g : Gal(Ω/K)), artinMap Gal(Ω/K) x = ⟦g⟧ → μ g = ψ θ x :=
-    exists_comp_artinMap Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)
-  choose μ hμ_cont hμ using h_factor
+  let μ (θ : AlgHeckeChar K) := artinMapLiftOfPrincipal Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)
+  have hμ_cont (θ : AlgHeckeChar K) :=
+    (artinMapLiftOfPrincipal_spec Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)).1
+  have hμ (θ : AlgHeckeChar K) (x : (𝔸f K)ˣ) (g : Gal(Ω/K))
+      (hg : artinMap Gal(Ω/K) x = g) : μ θ g = ψ θ x :=
+    (artinMapLiftOfPrincipal_spec Gal(Ω/K) (ψ θ) (hψ_cont θ) (hψ_rat θ)).2 x g hg
   -- The Artin map is onto, so `μ θ` is determined by `ψ θ`, which is multiplicative in `θ`.
   have hμ_mul (θ θ' : AlgHeckeChar K) : μ (θ * θ') = μ θ * μ θ' := by
     ext g : 1

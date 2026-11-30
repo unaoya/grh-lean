@@ -155,9 +155,11 @@ theorem IntegralPlace.exists_kernel_isDisintegration_le {μ r : ℕ}
   obtain ⟨B, hB⟩ : ∃ B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A, Bᴴ * B = planeSumGram 1 :=
     P.exists_hyperbolic_basis h_two
   -- The kernel is the image of the measure of the parameters under the flat chart, followed by B.
-  obtain ⟨l, h_sfinite, hl⟩ := exists_kernel_eq_map (volume.prod P.skewMeasure)
-    (K := fun q : skewAdjoint A × (A × (Fin (card κ - 2) → A)) × skewAdjoint A ↦
-      B *ᵥ flatChart 1 q.1 q.2) (by fun_prop)
+  let K (q : skewAdjoint A × (A × (Fin (card κ - 2) → A)) × skewAdjoint A) :=
+    B *ᵥ flatChart 1 q.1 q.2
+  let l := familyMapKernel (volume.prod P.skewMeasure) K
+  have h_sfinite := familyMapKernel_isSFinite (volume.prod P.skewMeasure) K
+  have hl := familyMapKernel_apply (volume.prod P.skewMeasure) (K := K) (by fun_prop)
   have h_dis : P.IsDisintegration volume (1 : Matrix κ κ A) l := by
     have h_eq : (l : skewAdjoint A → Measure (κ → A)) =
         fun b : skewAdjoint A ↦ (P.quadricMeasure 1 b).map (B *ᵥ ·) := by

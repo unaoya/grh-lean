@@ -1,0 +1,25 @@
+module
+
+public import Lib.Adelic.Adeles.StrongApproximation
+
+/-! # Gram matrix of the finite part of an adelic frame -/
+
+@[expose] public section
+
+namespace New.Space
+
+open Matrix RingHom
+
+variable {E ι : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι]
+  {ε : ι → ℤˣ} {V : Space E ι ε}
+
+/-- The finite part x_f of the point of a space (J, x) satisfies x_fᴴ J x_f = 1 over the finite
+adeles, to which J is mapped entrywise. This is the finite part of `V.gram_point`. -/
+lemma gram_xFin : V.xFin.valᴴ * V.J.map ((↑) : E → 𝔸f E) * V.xFin.val = 1 := by
+  -- `using!` identifies the map E → 𝔸_f with the finite component of `toAdele`.
+  simpa [stdForm, -coe_snd] using!
+    congr_arg (Matrix.map · (snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))) V.gram_point
+
+end New.Space
+
+end

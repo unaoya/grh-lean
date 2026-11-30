@@ -169,22 +169,32 @@ lemma definiteColumnBlock_spec (s : 𝔰.besselGraph) :
   simp [← Matrix.ext_iff, mul_apply, apply_inr_of_mem_besselU hu, inclMatrix,
     val_toBesselH_apply_coe, Matrix.one_apply]
 
-/-- Let `g` in `G₁` lower the flag of the frame `e₁, …, e_ϱ, z`. That is, `g - 1` maps the frame
-into the span of `e₁, …, e_ϱ` by a strictly triangular matrix `N`. Then `g` is the first component
-`s.val.fst` of some `s` in `besselGraph` (the group `R`). -/
-lemma exists_besselGraph_fst_eq {g : 𝔰.G₁} {N : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) ℂ}
+/-- Lowering the frame by a strictly triangular matrix gives membership in the Bessel subgroup. -/
+private lemma mem_besselS_of_frameLowering {g : 𝔰.G₁}
+    {N : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) ℂ}
     (hN_tri : ∀ (a : Fin 𝔰.ϱ) (b : Fin (𝔰.ϱ + 1)), b.val ≤ a.val → N a b = 0)
     (hN : ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) * 𝔰.frameCols = 𝔰.isotropicCols * N) :
-    ∃ s : 𝔰.besselGraph, s.val.fst = g := by
-  have h_mem : g ∈ besselS := by
-    refine mem_besselS_iff_frameImage.2 fun i b hb ↦ sub_eq_zero.1 ?_
-    have h_entry : (𝔰.isotropicCols * N) i b = 0 := by
-      rcases i with a | i
-      · simpa [inclMatrix, mul_apply, Matrix.one_apply] using hN_tri a b hb
-      · simp [inclMatrix, mul_apply]
-    rwa [← hN, mul_inclMatrix] at h_entry
-  obtain ⟨u, hu, h, rfl⟩ := exists_besselU_mul_toBesselH h_mem isUnit_one
-  exact ⟨⟨(u * embedH h, h), by simpa [Shape.mem_besselGraph_iff_mul_inv_mem] using hu⟩, rfl⟩
+    g ∈ besselS := by
+  refine mem_besselS_iff_frameImage.2 fun i b hb ↦ sub_eq_zero.1 ?_
+  have h_entry : (𝔰.isotropicCols * N) i b = 0 := by
+    rcases i with a | i
+    · simpa [inclMatrix, mul_apply, Matrix.one_apply] using hN_tri a b hb
+    · simp [inclMatrix, mul_apply]
+  rwa [← hN, mul_inclMatrix] at h_entry
+
+/-- Pair a Bessel element with its unitary factor.
+Rewritten from `New.DiscreteSeries.exists_besselGraph_fst_eq`. -/
+def besselGraphPair {g : 𝔰.G₁} (hg : g ∈ besselS) :
+    𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) :=
+  (g, besselSUnitaryFactor hg isUnit_one)
+
+/-- The unitary factor makes the pair belong to the Bessel graph. -/
+lemma besselGraphPair_mem {g : 𝔰.G₁} (hg : g ∈ besselS) : besselGraphPair hg ∈ 𝔰.besselGraph := by
+  obtain ⟨hu, h_split⟩ := besselSUnitaryFactor_spec hg isUnit_one
+  rw [Shape.mem_besselGraph_iff_mul_inv_mem]
+  change g * (embedH (besselSUnitaryFactor hg isUnit_one))⁻¹ ∈ besselU
+  rw [(mul_inv_eq_iff_eq_mul).2 h_split]
+  exact hu
 
 variable [p : UnitarySignFrame 𝔰 ε]
 
@@ -346,18 +356,12 @@ lemma inducesOn_besselPairHom (s : 𝔰.besselGraph)
     Matrix.mul_assoc, hC, initCols_eq_of_frame h_frame, Matrix.mul_add, ← Matrix.mul_assoc, h_inv,
     Matrix.mul_assoc]
 
-/-- Let `x` be in `G₁` and `p.matrix` the unitary matrix of `UnitarySignFrame`, with
-`p.matrixᴴ J₁ p.matrix = diag(ε)`. Suppose `x * p.matrix` takes the columns of `v` to `frameCols`,
-the frame `e₁, …, e_ϱ, z`. Let `g` be in `positionGroup ε v`: the `g` in `USign ε` such that `g - 1`
-maps the span of the first `j` columns of `v` into the span of the first `j - 1`, for the `j` up to
-a fixed bound. Then `g` is the first component `x⁻¹ s x` of `besselPairHom x s` for some `s` in
-`besselGraph` (the group `R`). -/
-lemma exists_besselPairHom_fst_eq (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols)
+/-- Conjugating a position-group element back to the given frame makes it a Bessel element. -/
+lemma positionGroup_conj_mem_besselS (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols)
     {g : USign ε} (hg : g ∈ positionGroup ε v) :
-    ∃ s : 𝔰.besselGraph, (besselPairHom x s).fst = g := by
-  -- Write `g` as `x⁻¹ g₁ x` in the frame of signs; then `g₁` lowers the flag of the frame.
-  obtain ⟨g₁, hg₁⟩ : ∃ g₁ : 𝔰.G₁, frameEquiv (x⁻¹ * g₁ * x) = g :=
-    ⟨x * frameEquiv.symm g * x⁻¹, by simp [mul_assoc]⟩
+    x * frameEquiv.symm g * x⁻¹ ∈ besselS := by
+  let g₁ := x * frameEquiv.symm g * x⁻¹
+  have hg₁ : frameEquiv (x⁻¹ * g₁ * x) = g := by simp [g₁, mul_assoc]
   have h_conj : (g₁ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1 =
       (x.val * p.matrix).val * ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) *
         (x.val * p.matrix)⁻¹.val := by
@@ -368,8 +372,24 @@ lemma exists_besselPairHom_fst_eq (h_frame : (x.val * p.matrix).val * v = 𝔰.f
     rw [h_conj, ← h_frame, ← Matrix.mul_assoc, Units.inv_mul_cancel_right, Matrix.mul_assoc, hN,
       initCols_eq_of_frame h_frame, Matrix.mul_assoc, ← Matrix.mul_assoc, Units.mul_inv,
       Matrix.one_mul]
-  obtain ⟨s, hs⟩ : ∃ s : 𝔰.besselGraph, s.val.fst = g₁ := exists_besselGraph_fst_eq hN_tri h_lowers
-  exact ⟨s, by simp [besselPairHom, hs, ← hg₁]⟩
+  exact mem_besselS_of_frameLowering hN_tri h_lowers
+
+/-- The position-group element in frame coordinates and the unitary factor of its conjugate.
+Rewritten from `New.DiscreteSeries.exists_besselPairHom_fst_eq`. -/
+def positionBesselGraphPair (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols)
+    {g : USign ε} (hg : g ∈ positionGroup ε v) : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) :=
+  besselGraphPair (positionGroup_conj_mem_besselS h_frame hg)
+
+lemma positionBesselGraphPair_mem (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols)
+    {g : USign ε} (hg : g ∈ positionGroup ε v) : positionBesselGraphPair h_frame hg ∈ 𝔰.besselGraph :=
+  besselGraphPair_mem (positionGroup_conj_mem_besselS h_frame hg)
+
+/-- In the sign frame the first component of the constructed pair is the original element. -/
+lemma besselPairHom_positionBesselGraphPair_fst
+    (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols) {g : USign ε} (hg : g ∈ positionGroup ε v) :
+    (besselPairHom x ⟨positionBesselGraphPair h_frame hg, positionBesselGraphPair_mem h_frame hg⟩).fst =
+      g := by
+  simp [besselPairHom, positionBesselGraphPair, besselGraphPair, mul_assoc]
 
 end Point
 
@@ -454,7 +474,9 @@ theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
         ∂𝔰.besselGraphMeasure‖) :=
     hP.period_lower_bound_of_surjective h_steep hB hX_sign hX_zero (by simp [ha, ite_nonneg])
       (by simp) hl hu hL hK hβ h_rank h_excess 𝔰.besselGraphMeasure
-      (isProperMap_besselPairHom_fst x) (fun _ ↦ exists_besselPairHom_fst_eq h_frame)
+      (isProperMap_besselPairHom_fst x)
+      (fun _ hg ↦ ⟨⟨positionBesselGraphPair h_frame hg, positionBesselGraphPair_mem h_frame hg⟩,
+        besselPairHom_positionBesselGraphPair_fst h_frame hg⟩)
       (lowersFlag_besselPairHom · h_frame) (inducesOn_besselPairHom · h_isometry h_frame)
   -- This set contains the unit ball, as `H` is compact.
   have h_ball : {s : 𝔰.besselGraph | ‖(subOnePair (besselPairHom (ε := ε) x) s).fst‖ ≤ 1} ⊆

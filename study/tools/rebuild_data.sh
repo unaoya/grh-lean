@@ -1,24 +1,34 @@
 #!/bin/sh
 # 一つの版について、HTML の材料（study/data/<版>/ の集計）を全部作り直す。読むだけ（study/data と study/report にだけ書く）。
 #
-# 使い方（リポジトリの直下で）：sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]
+# 使い方（リポジトリの直下で）：sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean | --tables <フォルダ>] [--html]
 # 例：sh study/tools/rebuild_data.sh grh-snapshot grh-snapshot --lean --html
 #   <版>          study/data/<版>/ の名前（grh、grh-snapshot など）
 #   <版のフォルダ>  Lake のプロジェクトのフォルダ（ビルド済みであること）
 #   --lean        Lean から取り出す所（宣言の表、choose の表）もやり直す。数分かかる
+#   --tables <フォルダ>  Lean から取り出す表を、よそで作ったもの（lean_tables.sh の出力）から取り込む（--lean の代わり。
+#                 版のフォルダにビルドの成果物が無いときに使う）
 #   --html        最後に study/report/index.html と ref.html を作る
 # 失敗した道具は止めずに先へ進み、最後に一覧を出す（記録は study/data/<版>/rebuild.log）。
 ED="$1"; DIR="$2"; shift 2
-LEAN=0; HTML=0
-for a in "$@"; do [ "$a" = "--lean" ] && LEAN=1; [ "$a" = "--html" ] && HTML=1; done
+LEAN=0; HTML=0; TABLES=""; prev=""
+for a in "$@"; do [ "$a" = "--lean" ] && LEAN=1; [ "$a" = "--html" ] && HTML=1; [ "$prev" = "--tables" ] && TABLES="$a"; prev="$a"; done
 T=study/tools; D=study/data/$ED; PRE=$D/decls
 mkdir -p "$D"
 LOG=$D/rebuild.log; : > "$LOG"; FAIL=""
 run() { name="$1"; shift; echo "== $name" >> "$LOG"; if "$@" >> "$LOG" 2>&1; then :; else FAIL="$FAIL $name"; echo "FAILED: $name"; fi; }
 PY="python3 -I"
 
+if [ -n "$TABLES" ]; then
+  # Lean の表を、よそで作ったもの（lean_tables.sh の出力）から取り込む。版のフォルダにビルドの成果物は要らない
+  C=study/data/choose
+  cp "$TABLES"/decls.*.tsv "$D/" && cp "$TABLES/module-list.txt" "$D/module-list.txt" \
+    && cp "$TABLES/choose-theorems.txt" $C/theorems-$ED.txt && cp "$TABLES/choose-defs.txt" $C/defs-$ED.txt \
+    && cp "$TABLES/choose-witness.tsv" $C/witness-$ED.tsv || FAIL="$FAIL tables"
+fi
 if [ "$LEAN" = 1 ]; then
-  [ -f "$D/module-list.txt" ] || cp study/data/grh/module-list.txt "$D/module-list.txt"
+  # モジュールの一覧は、版の src/ から作り直す（ファイルが足されたり移ったりするので）
+  ( cd "$DIR/src" && find Lib New -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort; echo Main; echo Statements ) > "$D/module-list.txt"
   ( cd "$DIR" && lake env lean --run ../$T/dump_decls.lean ../$D/module-list.txt ../$PRE ) >> "$LOG" 2>&1 || FAIL="$FAIL dump_decls"
   ( cd "$DIR" && lake env lean --run ../$T/choose_uses.lean ../$D/module-list.txt ../$PRE.choose.tsv ) >> "$LOG" 2>&1 || FAIL="$FAIL choose_uses"
   # choose される存在定理の証明が構成的か（定理と定義の名前の一覧は、choose の表から作る）

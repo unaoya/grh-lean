@@ -24,7 +24,7 @@ twisted and untwisted `L`-values, which is nonzero, is a ratio of values of `alg
 * `New.Data.CriticalPair.integralAlgPartMultiplier_spec`,
   `New.Data.CriticalPair.ratio_eq_integralAlgebraicPart_div`: the same value and ratio for the
   multiple `New.Data.CriticalPair.integralAlgebraicPart`, with the `L`-value of `(ν ϑ)⁻¹`.
-* `New.Data.CriticalPair.formAction_trivialLift`: the finite group of rank one at the chosen
+* `New.LValueData.formAction_trivialLift`: the finite group of rank one at the chosen
   places fixes the lift.
 * `New.Data.CriticalPair.lValueProd_eq_mul_prod_ratio_sq`: the product `New.Exchange.lValueProd` of
   squared L-values for the twist is the untwisted one times a power of the norm of `Q` and the
@@ -347,15 +347,6 @@ end
 namespace Data.CriticalPair
 
 variable {P : Parameters} {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
-
-/-- Let `p = (ν, z)` be a critical pair, with `H` saying that `n` has `2 z` elements and `z ≥ 2`,
-and let `ϑ` be a tame character. The product of the groups `GL₁` over the residue fields at the
-chosen places of `lValueData H ϑ` acts by `formAction`, and it fixes the lift `trivialLift H ϑ` of
-`ν ϑ`. -/
-theorem formAction_trivialLift (H : p.HasLiftRank n) (ϑ : D.TameChar)
-    (s : (lValueData H ϑ).descentPair.ChosenGL Unit) :
-    (lValueData H ϑ).descentPair.formAction s (trivialLift H ϑ) = trivialLift H ϑ := by
-  rw [trivialLift, map_smul, LValueData.formAction_trivialLift]
 
 end Data.CriticalPair
 

@@ -152,7 +152,7 @@ lemma exists_mul_prod_X_mem_fittingIdeal [DecidableEq G] [Finite J] {z : G → n
       F * ∏ j ∈ I, X j ∈ fittingIdeal N := by
   -- Enlarge `N` in three stages and follow the Fitting ideal back. The first, to `K`, costs a
   -- length (`fittingIdeal.exists_addVal_le_relLength`). The second, to `T`, is a triangle
-  -- (`fittingIdeal.exists_ge_mul_prod_mem`). In the third, what remains is read at `X j = 0`
+  -- (`fittingIdeal.adjoinSpan_spec`). In the third, what remains is read at `X j = 0`
   -- (`exists_mem_fittingIdeal_addVal_constantCoeff_le`).
   obtain ⟨A, h_tri, h_len⟩ := h_cost
   -- First stage: `K` adds the relations that make the forms vanish on `A`, at the cost `e`.
@@ -182,9 +182,9 @@ lemma exists_mul_prod_X_mem_fittingIdeal [DecidableEq G] [Finite J] {z : G → n
       h_lt fun Ψ hΨ hΨ_τ ↦ ?_
     exact h_tri j hj (Ψ ∘ z) (sol_le hKT (mem_formsMod.2 ⟨Ψ, hΨ, rfl⟩)) fun i hij ↦
       ⟨hΨ_τ i hij, fun hi ↦ Ψ.sub_mem_ker_iff.1 (hΨ (hvT ⟨hi, hij⟩))⟩
-  obtain ⟨T, hKT, hvT, hFittT⟩ :
-      ∃ T ≥ K, ↑I ⊆ v ⁻¹' T ∧ ∀ d ∈ fittingIdeal T, d * ∏ j ∈ I, C • X j ∈ fittingIdeal K :=
-    fittingIdeal.exists_ge_mul_prod_mem (fun j ↦ C • X j) h_step
+  let T := fittingIdeal.adjoinSpan K I v
+  obtain ⟨hKT, hvT, hFittT⟩ :=
+    fittingIdeal.adjoinSpan_spec (N := K) (fun j ↦ C • X j) h_step
   -- Third stage: `T₀` adds the vectors of polynomials without constant term.
   let T₀ : Submodule (MvPolynomial J O) (s → MvPolynomial J O) :=
     T ⊔ RingHom.ker (constantCoeff : MvPolynomial J O →+* O) • ⊤
@@ -323,6 +323,33 @@ variable {O L Y G J σ W : Type} [CommRing O] [CommRing L] [Algebra O L] [Fintyp
   [Group G] (u : Y → G →* Matrix σ σ O) {S : Subalgebra O (Y → MvPolynomial J L)}
   (𝒥 : Submodule S (Y → MvPolynomial J L))
 
+/-- Correct the row one character at a time using the supplied order and unit rows.
+Rewritten from `New.Selmer.exists_common_unit_row`. -/
+def commonUnitRow {A E ι κ : Type} [Ring A] [Fintype κ] [DecidableEq κ]
+    (c : κ → ι) (l : List E) (m : E → κ → ι → A) (i : κ) : ι → A :=
+  l.foldr (fun e w ↦ w + ∑ j : κ, ((if j = i then 1 else 0) - w (c j)) • m e j) 0
+
+/-- The corrections preserve module membership and give the unit row for each listed character.
+Rewritten from `New.Selmer.exists_common_unit_row`. -/
+lemma commonUnitRow_spec {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
+    [Fintype κ] [DecidableEq κ] (η : E → A →ₐ[Λ] Λ) (N : Submodule A (ι → A)) (c : κ → ι)
+    (l : List E) (m : E → κ → ι → A) (hm : ∀ e j, m e j ∈ N)
+    (hm_eq : ∀ e i j, η e (m e i (c j)) = if j = i then 1 else 0) (i : κ) :
+    commonUnitRow c l m i ∈ N ∧
+      ∀ e ∈ l, ∀ j : κ, η e (commonUnitRow c l m i (c j)) = if j = i then 1 else 0 := by
+  induction l with
+  | nil => simp [commonUnitRow]
+  | cons e l ih =>
+    obtain ⟨hw, hw_eq⟩ := ih
+    let w := commonUnitRow c l m i
+    let w' : ι → A := w + ∑ j : κ, ((if j = i then 1 else 0) - w (c j)) • m e j
+    change w' ∈ N ∧ ∀ e' ∈ e :: l, ∀ j : κ, η e' (w' (c j)) = if j = i then 1 else 0
+    refine ⟨add_mem hw (sum_mem fun j _ ↦ N.smul_mem _ (hm e j)), ?_⟩
+    intro e' he' j
+    rcases List.mem_cons.mp he' with rfl | he'
+    · simp [w', hm_eq]
+    · simp [w', w, hw_eq e' he']
+
 /-- Let `N` be a module of vectors over `A`, let `η e` be finitely many characters of `A`, and let
 `c j` be finitely many coordinates. If for each `e` and each `i` some `w ∈ N` has coordinates
 `w (c j)` that `η e` sends to the unit vector `i`, then for each `i` one `w ∈ N` does so for all `e`
@@ -333,18 +360,11 @@ lemma exists_common_unit_row {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algeb
     ∃ w ∈ N, ∀ (e : E) (j : κ), η e (w (c j)) = if j = i then 1 else 0 := by
   classical
   choose m hm hm_eq using h_unit
-  suffices ∃ w ∈ N, ∀ e ∈ univ, ∀ j : κ, η e (w (c j)) = if j = i then 1 else 0 by simpa
-  -- Correct `w` on one more character `e` without changing it on the earlier ones.
-  induction (univ : Finset E) using Finset.induction_on with
-  | empty => exact ⟨0, by simp⟩
-  | insert e s _ ih =>
-    obtain ⟨w, hw, hw_eq⟩ := ih
-    let w' : ι → A := w + ∑ j : κ, ((if j = i then 1 else 0) - w (c j)) • m e j
-    have hw' : w' ∈ N := add_mem hw (sum_mem fun j _ ↦ N.smul_mem _ (hm e j))
-    have h_new (j : κ) : η e (w' (c j)) = if j = i then 1 else 0 := by simp [w', hm_eq]
-    have h_old (e' : E) (he' : e' ∈ s) (j : κ) : η e' (w' (c j)) = if j = i then 1 else 0 := by
-      simp [w', hw_eq e' he']
-    exact ⟨w', hw', (forall_mem_insert ..).2 ⟨h_new, h_old⟩⟩
+  refine (Fintype.truncEquivFin E).recOnSubsingleton fun e ↦ ?_
+  let l := List.ofFn e.symm
+  obtain ⟨hw, hw_eq⟩ := commonUnitRow_spec η N c l m hm hm_eq i
+  exact ⟨commonUnitRow c l m i, hw, fun x ↦ hw_eq x
+    ((List.mem_ofFn' e.symm x).2 ⟨e x, e.symm_apply_apply x⟩)⟩
 
 /-- Let `R` be a `Λ`-algebra with characters `χ e : R →ₐ[Λ] Λ`, and let `π e` have `χ e (π e) = μ e`
 and `χ e' (π e) = 0` for `e' ≠ e`. Let `N` be a module of relations among generators indexed by
@@ -449,21 +469,29 @@ lemma exists_relations_det_eq_pow_mul_det {Λ R C E ι₀ ι : Type} [CommRing �
     · simp [hκ]
     · simp [hκ]
 
-/-- If each of finitely many `ψ x` kills an element on which all characters `η e` are `1`, then one
-such element is killed by all `ψ x`. -/
-lemma exists_forall_eq_one_and_forall_eq_zero {Λ A B E I : Type} [CommRing Λ] [Ring A] [Ring B]
-    [Algebra Λ A] [Algebra Λ B] [Fintype I] (η : E → A →ₐ[Λ] Λ) (ψ : I → A →ₐ[Λ] B)
-    (h_each : ∀ x : I, ∃ k : A, (∀ e : E, η e k = 1) ∧ ψ x k = 0) :
-    ∃ k : A, (∀ e : E, η e k = 1) ∧ ∀ x : I, ψ x k = 0 := by
-  classical
-  suffices ∃ k : A, (∀ e : E, η e k = 1) ∧ ∀ x ∈ univ, ψ x k = 0 by simpa
-  -- Multiply the given elements.
-  induction (univ : Finset I) using Finset.induction_on with
-  | empty => exact ⟨1, by simp⟩
-  | insert x s _ ih =>
-    obtain ⟨k, hkη, hkψ⟩ : ∃ k : A, (∀ e : E, η e k = 1) ∧ ∀ x' ∈ s, ψ x' k = 0 := ih
-    obtain ⟨k', hk'η, hk'ψ⟩ : ∃ k' : A, (∀ e : E, η e k' = 1) ∧ ψ x k' = 0 := h_each x
-    exact ⟨k * k', by simp [hkη, hk'η], by simp +contextual [hkψ, hk'ψ]⟩
+/-- Multiply a family of factors in the supplied list order.
+Rewritten from `New.Selmer.exists_forall_eq_one_and_forall_eq_zero`. -/
+def orderedFactorProduct {A I : Type} [Monoid A] (l : List I) (k : I → A) : A :=
+  (l.map k).prod
+
+/-- The product is one on each `η e` and zero on the block of each index occurring in `l`.
+Rewritten from `New.Selmer.exists_forall_eq_one_and_forall_eq_zero`. -/
+lemma orderedFactorProduct_spec {Λ A B E I : Type} [CommRing Λ] [Ring A] [Ring B]
+    [Algebra Λ A] [Algebra Λ B] (η : E → A →ₐ[Λ] Λ) (ψ : I → A →ₐ[Λ] B)
+    (l : List I) (k : I → A) (hη : ∀ x e, η e (k x) = 1) (hψ : ∀ x, ψ x (k x) = 0) :
+    (∀ e, η e (orderedFactorProduct l k) = 1) ∧
+      ∀ x ∈ l, ψ x (orderedFactorProduct l k) = 0 := by
+  constructor
+  · intro e
+    induction l with
+    | nil => simp [orderedFactorProduct]
+    | cons x l ih =>
+      simpa [orderedFactorProduct, hη] using ih
+  · intro x hx
+    rw [orderedFactorProduct, map_list_prod]
+    apply List.prod_eq_zero
+    rw [List.map_map]
+    exact List.mem_map.mpr ⟨x, hx, hψ x⟩
 
 /-- Evaluate the product that vanishes on all characters except `η e`, then scale by `w`.
 Rewritten from `New.Selmer.exists_apply_eq_ite_of_prod_dvd`. -/

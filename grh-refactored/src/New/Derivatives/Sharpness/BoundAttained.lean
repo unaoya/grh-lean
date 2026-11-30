@@ -241,8 +241,15 @@ lemma exists_norm_le_norm_indicatorDatum {P : Parameters} {p : ℕ} [Fact p.Prim
     coe_mem_Ô (algebraMap (NumberField.RingOfIntegers P.K) _ D.piMBar)
   have h_norm : algebraMap P.K D.E D.piMBar * star (algebraMap P.K D.E D.piMBar) = D.M :=
     (New.Φ 1).injective (by simpa using D.piMBar_mul_conj)
-  obtain ⟨Y, Γ, _, _, u, γ, c, hu, -, -, h_average, h_inversion⟩ :=
-    D.twelveSpace.exists_fourier_coefficients h_integral (NeZero.ne D.M) h_norm h_periods
+  obtain ⟨Y, _, u, hu_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := Fin 12 × Unit)
+    h_integral (NeZero.ne D.M) h_norm
+  obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := Fin 12 × Unit)
+    h_integral (NeZero.ne D.M) h_norm
+  let c (i : Y) := D.twelveSpace.weilFourierCoefficient γ F (u i)
+  have hu (i : Y) := (mem_inv_smul_idealLattice (ne_zero_of_mul_star_eq (NeZero.ne D.M) h_norm)).1
+    (hu_reps.mem i)
+  obtain ⟨h_average, h_inversion⟩ :=
+    D.twelveSpace.weilFourierCoefficient_spec hu_reps hγ h_integral (NeZero.ne D.M) h_norm h_periods
   -- The values of `c i • vac`, among them `c i * v`, are integral with those of `F`.
   have hc (i : Y) : ‖(ιₚ (c i * v) : ℂ_[p])‖ ≤ 1 :=
     D.twelveSpace.norm_mul_vacElem_le_one_of_eq_sum hF_int (h_average i) y
@@ -261,7 +268,7 @@ lemma exists_norm_le_norm_indicatorDatum {P : Parameters} {p : ℕ} [Fact p.Prim
         = L ((D.M : ℂ) ^ card (D.Φ × Fin 12 × Unit) • F) * v := by simp
       _ = ∑ i : Y, c i * (∑ y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing,
             stdLattice.selfDualAddChar D.E (z i y₀) * L (D.indicatorDatum 𝔪 y₀)) * v := by
-        simp only [← h_inversion, hz, map_sum, map_smul, smul_eq_mul, Finset.sum_mul]
+        simp only [← h_inversion, hz, c, map_sum, map_smul, smul_eq_mul, Finset.sum_mul]
       _ = _ := by
         simp only [Finset.mul_sum, Finset.sum_mul, sum_prod_type]
         exact sum_congr rfl fun i _ ↦ sum_congr rfl fun y₀ _ ↦ by ring

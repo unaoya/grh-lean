@@ -53,9 +53,9 @@ def main():
     Nd = g.closure([dic], ban={n for n in cd if not g.is_new(n)})
     checks = [("多変数の正規形 `exists_hasNormalForm`（定理 5）", "Parameters.exists_hasNormalForm"),
               ("一変数の正規形 `CMLattice.exists_exponent_tsum`（命題 6）", "CMLattice.exists_exponent_tsum"),
-              ("フロベニウス合同 `exists_rescale_theta_eq_pow_mul_one_add_smul`", "CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul"),
+              ("フロベニウス合同 `thetaFrobeniusRemainder_spec`", "CMLattice.thetaFrobeniusRemainder_spec"),
               ("正規形の定義 `HasNormalForm`", "HasNormalForm"),
-              ("一つの曲線の整数性 `exists_prod_twistedTranslate_eq_thetaProd_mul`", "CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul"),
+              ("一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec`", "CMLattice.twistedTranslateThetaProdQuotient_spec"),
               ("タイトなフレームから恒等の分解 `IsTightFrame.isResolution`", "IsTightFrame.isResolution"),
               ("真空の展開 `exists_isVacuumExpansion`", "Parameters.exists_isVacuumExpansion")]
     js = parts[1][1]

@@ -211,23 +211,27 @@ lemma volÔ_eq : (volÔ E : ℝ) = ((rootDiscr E / 2) ^ Core.numInfPlaces E)⁻�
   simp [volÔ, Int.norm_eq_abs, h_places, h_sqrt, div_pow]
 
 open scoped Classical in
-/-- Let `E` be a CM field with a chosen complex embedding `Φ v` at each infinite place `v`. There is
-a measure-preserving real-linear isomorphism from the Minkowski space of the maximal real subfield
-E⁺ to the real functions on the infinite places of `E` that sends the image of `a ∈ E⁺` to
-`v ↦ Re (Φ v a)`. -/
-lemma exists_mixedEquiv_maximalRealSubfield {E : Type*} [Field E] [CMType E] :
-    ∃ e : mixedEmbedding.mixedSpace (maximalRealSubfield E) ≃ₗ[ℝ] InfinitePlace E → ℝ,
-      MeasurePreserving e ∧
-      ∀ a : maximalRealSubfield E,
-        e (mixedEmbedding (maximalRealSubfield E) a) =
-          fun v : InfinitePlace E ↦ (Φ v (a : E)).re := by
-  -- The real subfield has no complex place, so its Minkowski space is the space of real functions
-  -- on its real places, and these correspond to the infinite places of `E` by restriction.
-  have h_complex : IsEmpty {w : InfinitePlace (maximalRealSubfield E) // w.IsComplex} :=
+/-- Reindex the real Minkowski factor along a supplied equivalence of places.
+Rewritten from `New.exists_mixedEquiv_maximalRealSubfield`. -/
+noncomputable def mixedEquivMaximalRealSubfield {E : Type*} [Field E] [CMType E]
+    (σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal}) :
+    mixedEmbedding.mixedSpace (maximalRealSubfield E) ≃ₗ[ℝ] InfinitePlace E → ℝ :=
+  let _h_complex : IsEmpty {w : InfinitePlace (maximalRealSubfield E) // w.IsComplex} :=
     Fintype.card_eq_zero_iff.1 (nrComplexPlaces_eq_zero _)
-  let σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal} :=
-    (equivInfinitePlace E).trans (Equiv.subtypeUnivEquiv isReal).symm
-  refine ⟨.prodUnique ≪≫ₗ .funCongrLeft ℝ ℝ σ, ?_, fun a ↦ funext fun v ↦ ?_⟩
+  .prodUnique ≪≫ₗ .funCongrLeft ℝ ℝ σ
+
+open scoped Classical in
+/-- A reindexing that restricts the CM embeddings gives the expected points and preserves volume. -/
+lemma mixedEquivMaximalRealSubfield_spec {E : Type*} [Field E] [CMType E]
+    (σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal})
+    (h_below : ∀ v, (σ v : InfinitePlace (maximalRealSubfield E)) =
+      .mk ((Φ v).comp (algebraMap (maximalRealSubfield E) E))) :
+    MeasurePreserving (mixedEquivMaximalRealSubfield σ) ∧
+      ∀ a : maximalRealSubfield E, mixedEquivMaximalRealSubfield σ
+        (mixedEmbedding (maximalRealSubfield E) a) = fun v ↦ (Φ v (a : E)).re := by
+  let _h_complex : IsEmpty {w : InfinitePlace (maximalRealSubfield E) // w.IsComplex} :=
+    Fintype.card_eq_zero_iff.1 (nrComplexPlaces_eq_zero _)
+  refine ⟨?_, fun a ↦ funext fun v ↦ ?_⟩
   · -- dropping the trivial factor and reindexing both preserve the volume
     have h_fst : MeasurePreserving
         (Prod.fst : mixedEmbedding.mixedSpace (maximalRealSubfield E) →
@@ -236,12 +240,26 @@ lemma exists_mixedEquiv_maximalRealSubfield {E : Type*} [Field E] [CMType E] :
     exact ((volume_measurePreserving_piCongrLeft _ σ).symm _).comp h_fst
   · -- the restriction `φ` of `Φ v` is real, so it is the embedding of the place `σ v` below `v`
     let φ : maximalRealSubfield E →+* ℂ := (Φ v).comp (algebraMap (maximalRealSubfield E) E)
-    have h_below : (σ v : InfinitePlace (maximalRealSubfield E)) = .mk φ := by
-      simp [φ, σ, ← comap_mk, mk_Φ]
     have h_emb : (σ v : InfinitePlace (maximalRealSubfield E)).embedding = φ := by
-      rw [h_below, embedding_mk_eq_of_isReal (complexEmbedding_isReal φ)]
+      rw [h_below v, embedding_mk_eq_of_isReal (complexEmbedding_isReal φ)]
     change embedding_of_isReal (σ v).prop a = (φ a).re
     rw [← h_emb, ← embedding_of_isReal_apply (σ v).prop, Complex.ofReal_re]
+
+open scoped Classical in
+/-- Let `E` be a CM field with a chosen complex embedding `Φ v` at each infinite place `v`. There is
+a measure-preserving real-linear isomorphism from the Minkowski space of the maximal real subfield
+E⁺ to the real functions on the infinite places of `E` that sends the image of `a ∈ E⁺` to
+`v ↦ Re (Φ v a)`.
+HANDOFF: use `mixedEquivMaximalRealSubfield` with a specified equivalence of places. -/
+lemma exists_mixedEquiv_maximalRealSubfield {E : Type*} [Field E] [CMType E] :
+    ∃ e : mixedEmbedding.mixedSpace (maximalRealSubfield E) ≃ₗ[ℝ] InfinitePlace E → ℝ,
+      MeasurePreserving e ∧
+      ∀ a : maximalRealSubfield E,
+        e (mixedEmbedding (maximalRealSubfield E) a) =
+          fun v : InfinitePlace E ↦ (Φ v (a : E)).re := by
+  let σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal} :=
+    (equivInfinitePlace E).trans (Equiv.subtypeUnivEquiv isReal).symm
+  exact ⟨_, mixedEquivMaximalRealSubfield_spec σ (by simp [σ, ← comap_mk, mk_Φ])⟩
 
 end New
 

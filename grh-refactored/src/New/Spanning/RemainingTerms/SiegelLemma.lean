@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.General.LinearAlgebra.AdelicPairSplitCore
 public import Lib.General.NumberTheory.LatticeCovolumes
 public import New.Spanning.Unfolding.Setup
 
@@ -152,8 +153,14 @@ lemma exists_isPrimitiveMatrix_mul_finAdeleMatrix (hLH : L * H = 1) (V : Submodu
   obtain ⟨y, ⟨l, hl⟩, hy⟩ := exists_hasLeftInv_colSpan_eq V
   have h_left : finAdeleMatrix l * L * (H * finAdeleMatrix y) = 1 := by
     simp [← L.mul_assoc, hLH, hl, ← Matrix.map_mul, Matrix.mul_assoc]
-  obtain ⟨a, -, ha⟩ := exists_preimageLattice_eq_colLattice ⟨finAdeleMatrix l * L, h_left⟩
-  exact ⟨y, a, ⟨l, hl⟩, hy, by rwa [← H.mul_assoc]⟩
+  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder P
+  obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder (Fin (finrank E V))
+  let split := ValuationPairOps.finAdele (E := E)
+  let Y := H * finAdeleMatrix y
+  let a := split.primitiveMultiplier rows cols hr hc hn Y (finAdeleMatrix l * L) h_left
+  have ha : IsPrimitiveMatrix (Ô E) (Y * a.val) :=
+    (primitivePreimageLattice_spec split rows cols hr hc hn (finAdeleMatrix l * L) h_left).2
+  exact ⟨y, a, ⟨l, hl⟩, hy, by simpa only [Y, Matrix.mul_assoc] using ha⟩
 
 open scoped Classical in
 /-- Let `H` have a left inverse `L`. This is a chosen matrix `m = y a`, with the columns of `y` a
@@ -205,18 +212,21 @@ lemma exists_finAdeleMatrix_mul_eq_sublatticeBasis_mul (hLH : L * H = 1) {V : Su
     ∃ A : GL (Fin (finrank E V)) (𝔸f E),
       finAdeleMatrix x * w.val = (sublatticeBasis hLH V).val * A.val := by
   classical
-  obtain ⟨y, a, -, hy, hm⟩ : ∃ᵉ (y : Matrix σ (Fin (finrank E V)) E)
+  obtain ⟨y, a, hy_inv, hy, hm⟩ : ∃ᵉ (y : Matrix σ (Fin (finrank E V)) E)
       (a : GL (Fin (finrank E V)) (𝔸f E)),
       HasLeftInv y ∧ colSpan y = V ∧ (sublatticeBasis hLH V).val = finAdeleMatrix y * a.val :=
     exists_sublatticeBasis_eq_finAdeleMatrix_mul hLH V
   -- The columns of `x` lie in `V`, the span of those of `y`.
-  obtain ⟨B, rfl⟩ : ∃ B : Matrix (Fin (finrank E V)) (Fin (finrank E V)) E, y * B = x :=
-    exists_mul_eq_of_col_mem_range fun i ↦ hy.ge (hx ⟨Pi.single i 1, x.mulVec_single_one i⟩)
-  have h_gram : (y * B)ᴴ * (y * B) = Bᴴ * (yᴴ * y) * B := by simp [Matrix.mul_assoc]
+  obtain ⟨l, hl⟩ := hy_inv
+  let B := columnPreimages l.mulVecLin x
+  have hB : y * B = x :=
+    columnPreimages_spec l.mulVecLin (by simp [mulVec_mulVec, hl]) fun i ↦
+      hy.ge (hx ⟨Pi.single i 1, x.mulVec_single_one i⟩)
+  have h_gram : xᴴ * x = Bᴴ * (yᴴ * y) * B := by rw [← hB]; simp [Matrix.mul_assoc]
   have hB_det : B.det ≠ 0 := fun h_zero ↦ hx_det (by rw [h_gram, det_mul, h_zero, mul_zero])
   obtain ⟨b, hb⟩ : IsUnit (finAdeleMatrix B) :=
     ((isUnit_iff_isUnit_det B).2 hB_det.isUnit).map (algebraMap E (𝔸f E)).mapMatrix
-  exact ⟨a⁻¹ * b * w, by simp [hm, hb, Matrix.mul_assoc]⟩
+  exact ⟨a⁻¹ * b * w, by rw [← hB]; simp [hm, hb, Matrix.mul_assoc]⟩
 
 /-- Let `E` be a CM field containing a primitive `5040`-th root of unity, and let the finite adelic
 matrix `H` have a left inverse `L`. Let `m = sublatticeBasis hLH V` be the chosen `Ô`-basis of the
@@ -552,11 +562,14 @@ lemma siegel_lemma (u : Gf E κ) {T : Submodule E (κ → E)} {s : ℕ}
     rw [hm] at hm_prim ⊢
     exact genIndex_sq_mul_abs_norm_eq u hs (mul_eq_zero_of_colSpan_le_ker hy.le) hm_prim hy_prim
   -- At each infinite place make the columns of `y` orthonormal by `r v`.
-  have h_orth (v : InfinitePlace E) :
-      ∃ r : GL (Fin s) ℂ, (y.map (Φ v) * r.val)ᴴ * (y.map (Φ v) * r.val) = 1 :=
+  have h_inj (v : InfinitePlace E) : Function.Injective (y.map (Φ v)).toEuclideanLin := by
     have h_inv : l.map (Φ v) * y.map (Φ v) = 1 := by simp [← Matrix.map_mul, hl]
-    (exists_orthonormal_mul id ⟨l.map (Φ v), h_inv⟩).imp fun _ ↦ And.right
-  choose r hr using h_orth
+    exact Function.LeftInverse.injective
+      (g := fun w : EuclideanSpace ℂ κ ↦ WithLp.toLp 2 (l.map (Φ v) *ᵥ w.ofLp))
+      fun w ↦ by simp [h_inv]
+  let r (v : InfinitePlace E) := orderedOrthonormalMultiplier (h_inj v)
+  have hr (v : InfinitePlace E) : (y.map (Φ v) * (r v).val)ᴴ * (y.map (Φ v) * (r v).val) = 1 :=
+    (orderedOrthonormalMultiplier_spec monotone_id (h_inj v)).2
   have h_vol : 1 ≤ ideleAbs (mkAdelicGL (r, a)).det * √(genIndex (mᴴ * m).det) := by
     rw [← h_jacobi]
     exact one_le_ideleAbs_det_mul_sqrt hr a

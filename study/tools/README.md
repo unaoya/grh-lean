@@ -58,12 +58,13 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `sync_edition_contents.py` | （文書を書き換える） | 版の CONTENTS.md（ファイルの一覧）を、ソースに合わせる：行数、題、無くなったファイル、足されたファイル。最後に大きさのまとめを出す。使い方：`<版のフォルダ> <データの版> [--apply]` |
 | `dup_fingerprints.lean` | `study/data/<版>/dup-fingerprints.tsv` | 重複を探すための、宣言の型と値の指紋（定理は型、定義は型と値、値の大きさ、値の先頭の定数）。使い方：対象のフォルダで `lake env lean --run ../study/tools/dup_fingerprints.lean <モジュールの一覧> <モジュール名の先頭> <出力.tsv>`。数分かかる |
 | `dup_decls.py` | `study/data/<版>/dup-decls.md` | 上の指紋から、主張の式が同じ定理の組、型も値も同じ定義の組、薄い包み（値の小さい定義）を出す。使い方：`<版>` |
-| `fill_leanhead.py` | （文書を書き換える） | 文書（TeX）の `\leanhead{宣言}{場所}` のうち場所が空のものを、版の宣言の表から「ファイル:行」で埋める。使い方：`<版> <文書.tex>…` |
+| `fill_leanhead.py` | （文書を書き換える） | 文書（TeX）の `\leanhead{宣言}{場所}` のうち場所が空のものを、版の宣言の表から「ファイル:行」で埋める。使い方：`<版> <文書.tex>…`。`--refresh` を付けると、場所が版と合わないもの（ファイルが無い、その行の近くに宣言の名前が無い）を、名前から作り直す |
 | `cited_decls.py` | `study/data/cited-decls.txt`（ほかに `.missing.txt`、`.ambiguous.txt`） | 文書（TeX）と道具の設定（JSON）が名前で引いている宣言を、完全な名前の一覧にする（一行に一つ）。監視が、印ごとの差分メモで、この一覧の宣言の変化を別に出すのに使う。`rebuild_data.sh` が作り直す。使い方：`<版> <出力.txt> <文書や設定のファイル>…` |
-| `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…` |
+| `relocate_refs.py` | 文書（TeX）を書き換える | 文書の「ファイル:行」を、ある版から別の版の行に付け直す。使い方：`<元の版> <新しい版> <文書.tex>…`。宣言が別のファイルへ移ったとき（同じ名前の宣言が新しい版にちょうど一つ）は、パスごと付け替える |
 | `rename_refs.py` | （標準出力。`--apply` で文書を書き換える） | 文書の `\lean{…}` の名前を、監視の差分の表（`renamed.tsv`）に沿って付け替える。決まらないものは候補を並べる。使い方：`<renamed.tsv> <文書.tex>… [--apply]` |
 | `names.json` | — | 呼び名の表：呼び名（`star`、`Aa`、`e1` など）→ 日本語の名前、宣言の名前、版ごとの違い。`depgraph.Graph.resolve` と `dg.py` が読む。宣言の名前が変わったら、ここだけ直す |
-| `rebuild_data.sh` | `data/<版>/` の集計の全部、`--html` で `report/index.html`・`ref.html` | 一つの版について、HTML の材料を全部作り直す。使い方：`sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]`。失敗した道具は最後に一覧で出る（記録は `data/<版>/rebuild.log`） |
+| `rebuild_data.sh` | `data/<版>/` の集計の全部、`--html` で `report/index.html`・`ref.html` | 一つの版について、HTML の材料を全部作り直す。使い方：`sh study/tools/rebuild_data.sh <版> <版のフォルダ> [--lean] [--html]`。失敗した道具は最後に一覧で出る（記録は `data/<版>/rebuild.log`）。`--tables <フォルダ>` で、Lean の表を `lean_tables.sh` の出力から取り込む（`--lean` の代わり。版のフォルダにビルドの成果物が要らない） |
+| `lean_tables.sh` | 引数のフォルダ（`module-list.txt`、`decls.*.tsv`、`choose-*.txt`、`choose-witness.tsv`） | Lean から取り出す表（宣言の表、choose の表、choose される存在定理の証明が構成的か）を、一つのフォルダに作る。ビルド済みのプロジェクトのフォルダの中で呼ぶ（手元でも、`par_remote.sh exec` で借りた機械でも）。使い方：`sh ../study/tools/lean_tables.sh <出力のフォルダ>` |
 | `folder_backrefs.py` | `data/<版>/backrefs-<接頭辞>.tsv`・`.md` | フォルダの輪を解くための材料：逆向きに使われている宣言と、動かすときに一緒に動く宣言の数。使い方：`<版> [--prefix Lib] [--level 2]` |
 | `young_diagram.py` | `data/<版>/young-diagram.md` | ヤング図形（grh `columnCount`、compact `κ`）を使う宣言の分布（主張か中身か、フォルダ）、依存する宣言、主な部品が図形と一般論 `Lib.GLn.SchurModule` に依存するか |
 | `theta_lift.py` | `data/<版>/theta-lift.md` | テータ持ち上げ（Lib `Kernel`・`Kernel.lift`・`thetaKernel`）を使う宣言の分布、New の中の具体的な持ち上げ、主な部品の依存、核が本物のテータ持ち上げであること（`isThetaLift_thetaKernel`）を使う所 |

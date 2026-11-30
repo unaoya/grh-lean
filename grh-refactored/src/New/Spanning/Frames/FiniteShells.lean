@@ -94,11 +94,11 @@ theorem exists_denominator_ideal (x : T.G) :
         ∀ ε : A, (∀ i, ε * D i ∈ integers) ↔ t * ε ∈ integers :=
     exists_content (i := none) isUnit_one
   have hc : t⁻¹.val ∈ integers := by simpa [D] using (ht t⁻¹.val).2 (by simp) none
-  obtain ⟨J, hJ_ne, hJ, hJ_card⟩ :
-      ∃ J : Ideal P.integers, J.cardQuot ≠ 0 ∧
-        integers.subtype '' J = {ε : A | t⁻¹⁻¹.val * ε ∈ integers} ∧
-        J.cardQuot = (P.modulus t⁻¹.val)⁻¹ :=
-    exists_ideal_cardQuot_eq t⁻¹ hc
+  let J := principalIntegralIdeal t⁻¹ hc
+  have hJ_spec : J.cardQuot ≠ 0 ∧
+      integers.subtype '' J = {ε : A | t⁻¹⁻¹.val * ε ∈ integers} ∧
+      J.cardQuot = (P.modulus t⁻¹.val)⁻¹ := principalIntegralIdeal_spec t⁻¹ hc
+  obtain ⟨hJ_ne, hJ, hJ_card⟩ := hJ_spec
   -- A common denominator of `1` and the entries is an `ε` with `t ε` integral.
   have h_den (ε : A) :
       (ε ∈ integers ∧
@@ -559,13 +559,16 @@ theorem modulus_le_inv_of_le_cardQuot {A : Type} [SemilocalField A] [StarRing A]
     [P : IntegralPlace A]
     {Q : ℕ} (hQ_le : ∀ I : Ideal P.integers, I ≠ ⊤ → I.cardQuot ≠ 0 → Q ≤ I.cardQuot) (c : Aˣ)
     (hc : c.val ∈ P.integers) (hc_inv : c⁻¹.val ∉ P.integers) : P.modulus c ≤ (Q : ℝ≥0∞)⁻¹ := by
-  obtain ⟨I, hI_ne, hI_eq, hI_card⟩ : ∃ I : Ideal P.integers, I.cardQuot ≠ 0 ∧
-      integers.subtype '' I = {x : A | c⁻¹.val * x ∈ integers} ∧ I.cardQuot = (P.modulus c)⁻¹ :=
-    exists_ideal_cardQuot_eq c hc
+  let I := principalIntegralIdeal c hc
+  have hI_spec : I.cardQuot ≠ 0 ∧
+      integers.subtype '' I = {x : A | c⁻¹.val * x ∈ integers} ∧
+      I.cardQuot = (P.modulus c)⁻¹ := principalIntegralIdeal_spec c hc
+  obtain ⟨hI_ne, hI_eq, hI_card⟩ := hI_spec
   have h_proper : I ≠ ⊤ := by
-    rintro rfl
+    intro h_top
     -- `1` lies in the image of the whole ring, which is the set of `x` with `c⁻¹ * x` integral.
-    have h_one : (1 : A) ∈ {x : A | c⁻¹.val * x ∈ integers} := hI_eq.le ⟨1, Submodule.mem_top, rfl⟩
+    have h_one : (1 : A) ∈ {x : A | c⁻¹.val * x ∈ integers} :=
+      hI_eq.le ⟨1, h_top.symm ▸ Submodule.mem_top, rfl⟩
     exact hc_inv (by simpa using h_one)
   rw [ENNReal.le_inv_iff_le_inv, ← hI_card]
   exact_mod_cast hQ_le I h_proper hI_ne

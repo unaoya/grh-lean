@@ -19,13 +19,13 @@ differences under short Heisenberg translations is then bounded by moments.
   `New.Fock.fockMoment_integral_le`: bounds under the Heisenberg translations
   `New.Fock.realHeisenbergOp`, the Weil representation `New.Fock.realWeil`, and integrals of
   vectors.
-* `New.Fock.fockMoment_polyVector_ne_top`, `New.Fock.exists_tendsto_fockMoment`: the vectors
+* `New.Fock.fockMoment_polyVector_ne_top`, `New.Fock.tendsto_fockMomentPolynomial`: the vectors
   polynomial times Gaussian (`New.Fock.polyVector`) have finite norms, and approximate in all norms
   at once every vector whose norms are finite.
-* `New.Fock.exists_norm_realHeisenbergOp_polyVector_le`: for a functional ℓ controlled by its
+* `New.Fock.heisenbergPolynomialBound_spec`: for a functional ℓ controlled by its
   differences under translations of size at most t ≤ 1, the value at the translate by z of a
   polynomial vector is at most C ‖ℓ‖ tᴺ (1 + ‖z‖)ᴺ.
-* `New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le`: the bound ‖ℓ v‖ ≤ C ‖ℓ‖ tᴺ times the
+* `New.Fock.heisenbergMomentBound_spec`: the bound ‖ℓ v‖ ≤ C ‖ℓ‖ tᴺ times the
   N-th moment of v, for every vector v.
 
 Notions from other files:
@@ -261,7 +261,7 @@ lemma pow_mul_realVac_mul_realVac_mul_exp_le (y w : ι → ℂ) :
   grw [h_sq, pow_mul_realVac_le N h_tri (by positivity) (by positivity)]
 
 /-- The monomial `∏ j, X (p j)` of a word `p : Fin k → ι`. -/
-private noncomputable def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, .X (p j)
+noncomputable def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, .X (p j)
 
 /-- The `n`-th partial sum of the exponential series of the reproducing kernel, as an operator:
 `∑_{k < n} (1 / k!) ∑_{p : Fin k → ι} ⟨w_p, ·⟩ w_p`, where `w_p` is the polynomial vector of
@@ -337,25 +337,26 @@ private lemma norm_smul_mul_sum_le (N m n : ℕ) (v : fockSpace ε) (y w : ι �
       grw [hs_def, pow_mul_realVac_mul_realVac_mul_exp_le]
       simp [ENNReal.toReal_add, div_eq_mul_inv, ← mul_assoc]
 
-/-- For a Fock vector `v` all of whose moments are finite, there is a single sequence of polynomials
-`P n` such that `fockMoment N (v - polyVector ε (P n))` tends to 0 for every `N`. Here
-`fockMoment N c` = ∫ (1 + ‖y‖)^N |c(y)| dy in [0, ∞], with ‖y‖ the sup norm on ℂ^ι and dy Lebesgue
-measure divided by π^|ι|. `polyVector ε P` is the Fock vector x ↦ P(ζ(x)) exp(−|x|²/2), where ζ(x)ᵢ
-is x̄ᵢ if `ε i = 1` and xᵢ if `ε i = -1`. -/
-lemma exists_tendsto_fockMoment (hv : Exchange.IsSchwartzVector v) :
-    ∃ P : ℕ → MvPolynomial ι ℂ, ∀ N : ℕ,
-      Tendsto (fun n : ℕ ↦ fockMoment N (v - polyVector ε (P n))) atTop (nhds 0) := by
+/-- The polynomial given by the terms below degree `n` in the reproducing kernel.
+Rewritten from `exists_tendsto_fockMoment`. -/
+noncomputable def fockMomentPolynomial (v : fockSpace ε) (n : ℕ) : MvPolynomial ι ℂ :=
+  ∑ k ∈ range n, ∑ p : Fin k → ι,
+    ((k.factorial⁻¹ : ℂ) * fockInner (polyVector ε (prodX p)) v) • prodX p
+
+/-- The reproducing kernel polynomials approximate a Schwartz vector in every moment.
+Rewritten from `exists_tendsto_fockMoment`. -/
+lemma tendsto_fockMomentPolynomial (hv : Exchange.IsSchwartzVector v) (N : ℕ) :
+    Tendsto (fun n : ℕ ↦ fockMoment N (v - polyVector ε (fockMomentPolynomial v n)))
+      atTop (nhds 0) := by
   -- The operator `partialKernelOp ε n` is the sum, over `k < n` and `p : Fin k → ι`, of `1 / k!`
   -- times the rank-one operator of the monomial `prodX p`. Its value at `v` is a polynomial
   -- vector, and `1 - partialKernelOp ε n` has as kernel two Gaussians times the tail of the
   -- exponential series, which tends to `0` dominatedly.
   -- `fun_prop` uses `h_cont` for the measurability of the integrands below.
   have h_cont : Continuous (realVac : (ι → ℂ) → ℂ) := (isVacuum_realVac (ε := ε)).cont
-  let P (n : ℕ) : MvPolynomial ι ℂ := ∑ k ∈ range n, ∑ p : Fin k → ι,
-    ((k.factorial⁻¹ : ℂ) * fockInner (polyVector ε (prodX p)) v) • prodX p
+  let P := fockMomentPolynomial v
   have hP_eq (n : ℕ) : polyVector ε (P n) = partialKernelOp ε n v := by
-    simp [P, partialKernelOp, smul_smul]
-  refine ⟨P, fun N ↦ ?_⟩
+    simp [P, fockMomentPolynomial, partialKernelOp, smul_smul]
   -- `G n` is the weighted integrand for the `n`-th partial sum of the series, `g` its limit.
   let s (p : (ι → ℂ) × (ι → ℂ)) : ℂ := Star.star (holomorphicCoord ε p.1) ⬝ᵥ holomorphicCoord ε p.2
   let G (n : ℕ) (p : (ι → ℂ) × (ι → ℂ)) : ℂ :=
@@ -505,30 +506,53 @@ lemma New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintyp
   rw [funext fun r : ℝ ↦ h_line r (realHeisenbergOp z (polyVector ε P))]
   exact (HasDerivAt.comp_sub_const s s (by rwa [sub_self])).map_clm (realHeisenbergOp (s • y))
 
-/-- Each derivative gains a factor `t` and costs a factor `1 + ‖z‖`. For each `N` and polynomial `P`
-there is `C` as follows. Let `0 ≤ t ≤ 1`, and let `ℓ` be a bounded functional on the Fock space such
-that, for every `f`, a bound for all `‖ℓ f - ℓ (ρ(y) f)‖` with `‖y‖ ≤ t` bounds `‖ℓ f‖`; here `ρ` is
-the Heisenberg translation `realHeisenbergOp`. Then `‖ℓ (ρ(z) v_P)‖ ≤ C ‖ℓ‖ t ^ N (1 + ‖z‖) ^ N` for
-all `z`, where `v_P = polyVector ε P` is the product of `P` and the Gaussian. -/
-lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+/-- The bound for the derivatives of a translated polynomial vector, defined recursively by
+the norms of the vector and of the polynomials obtained by raising and lowering each coordinate.
+Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+noncomputable def New.Fock.heisenbergPolynomialBound {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ε : ι → ℤˣ) : ℕ → MvPolynomial ι ℂ → ℝ
+  | 0, P => ‖polyVector ε P‖
+  | N + 1, P => (∑ i : ι, (2 * heisenbergPolynomialBound ε N P +
+      heisenbergPolynomialBound ε N (raiseOp ε i P) +
+      heisenbergPolynomialBound ε N (lowerOp ε i P))) * 2 ^ N
+
+/-- The recursive bound for a polynomial vector is nonnegative.
+Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+lemma New.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ε : ι → ℤˣ) (N : ℕ) (P : MvPolynomial ι ℂ) :
+    0 ≤ heisenbergPolynomialBound ε N P := by
+  induction N generalizing P with
+  | zero => exact norm_nonneg _
+  | succ N ih =>
+    rw [heisenbergPolynomialBound]
+    exact mul_nonneg (Finset.sum_nonneg fun i _ ↦ by
+      linarith [ih P, ih (raiseOp ε i P), ih (lowerOp ε i P)]) (by positivity)
+
+/-- Each derivative gains a factor `t` and costs a factor `1 + ‖z‖`.
+Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+lemma New.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (N : ℕ) (P : MvPolynomial ι ℂ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ), 0 ≤ t → t ≤ 1 →
+    ∀ (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ), 0 ≤ t → t ≤ 1 →
       (∀ (f : fockSpace ε) (B : ℝ),
         (∀ y : ι → ℂ, ‖y‖ ≤ t → ‖ℓ f - ℓ (realHeisenbergOp y f)‖ ≤ B) → ‖ℓ f‖ ≤ B) →
-      ∀ z : ι → ℂ, ‖ℓ (realHeisenbergOp z (polyVector ε P))‖ ≤ C * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
+      ∀ z : ι → ℂ, ‖ℓ (realHeisenbergOp z (polyVector ε P))‖ ≤
+        heisenbergPolynomialBound ε N P * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
   -- A difference is at most the supremum of the derivative along the segment from `0` to `y`. The
   -- derivative is `ℓ` at translates of polynomial vectors, with coefficients `O(t (1 + ‖z‖))`.
   induction N generalizing P with
   | zero =>
-    refine ⟨‖polyVector ε P‖, norm_nonneg _, fun t ℓ _ _ _ z ↦ ?_⟩
-    simpa [mul_comm, Heisenberg.Rep.norm_map] using
+    intro t ℓ _ _ _ z
+    simpa [heisenbergPolynomialBound, mul_comm, Heisenberg.Rep.norm_map] using
       ℓ.le_opNorm (realHeisenbergOp z (polyVector ε P))
   | succ N ih =>
-    choose C hC h_bound using ih
+    let C := heisenbergPolynomialBound ε N
+    have hC := heisenbergPolynomialBound_nonneg ε N
+    have h_bound := ih
     let D : ℝ := ∑ i : ι, (2 * C P + C (raiseOp ε i P) + C (lowerOp ε i P))
-    have hD : 0 ≤ D := Finset.sum_nonneg fun i _ ↦ by
-      linarith [hC P, hC (raiseOp ε i P), hC (lowerOp ε i P)]
-    refine ⟨D * 2 ^ N, by positivity, fun t ℓ ht ht_le hℓ z ↦ hℓ _ _ fun y hy ↦ ?_⟩
+    intro t ℓ ht ht_le hℓ z
+    change ‖ℓ (realHeisenbergOp z (polyVector ε P))‖ ≤
+      D * 2 ^ N * ‖ℓ‖ * t ^ (N + 1) * (1 + ‖z‖) ^ (N + 1)
+    refine hℓ _ _ fun y hy ↦ ?_
     -- On the segment, `ρ(s y) ρ(z)` is a phase times a translation of size at most `1 + ‖z‖`.
     let m : ℝ := ‖ℓ‖ * t ^ N * (2 * (1 + ‖z‖)) ^ N
     have h_shift (s : ℝ) (hs : s ∈ Set.Ico (0 : ℝ) 1) (Q : MvPolynomial ι ℂ) :
@@ -578,21 +602,26 @@ lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype 
         simp only [m, mul_pow]
         ring
 
-/-- For each `N` there is a constant `C ≥ 0` as follows. Let `t ≥ 0` and let `ℓ` be a bounded
-functional on the Fock space. Suppose that, if `t < 1`, every real `B` that bounds
-`‖ℓ f - ℓ (realHeisenbergOp y f)‖` for all `y` with `‖y‖ ≤ t` also bounds `‖ℓ f‖`, for every vector
-`f`. Then `‖ℓ v‖` is at most `C ‖ℓ‖ tᴺ` times the `N`-th moment of `v`, for every vector `v`. -/
-lemma New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {ε : ι → ℤˣ} (N : ℕ) :
-    ∃ C : NNReal, ∀ (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ) {v : fockSpace ε}, 0 ≤ t →
-      (t < 1 → ∀ (f : fockSpace ε) (B : ℝ),
-        (∀ y : ι → ℂ, ‖y‖ ≤ t → ‖ℓ f - ℓ (realHeisenbergOp y f)‖ ≤ B) → ‖ℓ f‖ ≤ B) →
-      ‖ℓ v‖ₑ ≤ ENNReal.ofReal (C * ‖ℓ‖ * t ^ N) * fockMoment N v := by
-  -- By superposition (`enorm_le_mul_fockMoment`) it is enough to bound `ℓ` on the translates of the
-  -- vacuum. For `t ≥ 1` the norm of `ℓ` suffices.
-  obtain ⟨C, hC, h_bound⟩ := exists_norm_realHeisenbergOp_polyVector_le (ε := ε) N 1
-  refine ⟨⟨C, hC⟩ + ‖(vacVector : fockSpace ε)‖₊, fun t ℓ v ht h_diff ↦
-    enorm_le_mul_fockMoment N fun z ↦ (div_le_iff₀ (by positivity)).2 ?_⟩
+/-- The bound for moments uses the recursive bound on the vacuum polynomial and the vacuum norm.
+Rewritten from `exists_enorm_le_mul_fockMoment_of_norm_sub_le`. -/
+noncomputable def New.Fock.heisenbergMomentBound {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ε : ι → ℤˣ) (N : ℕ) : NNReal :=
+  ⟨heisenbergPolynomialBound ε N 1, heisenbergPolynomialBound_nonneg ε N 1⟩ +
+    ‖(vacVector : fockSpace ε)‖₊
+
+/-- A functional bounded by its translation differences is controlled by the moment of its input.
+Rewritten from `exists_enorm_le_mul_fockMoment_of_norm_sub_le`. -/
+lemma New.Fock.heisenbergMomentBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {ε : ι → ℤˣ} (N : ℕ) (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ) {v : fockSpace ε} (ht : 0 ≤ t)
+    (h_diff : t < 1 → ∀ (f : fockSpace ε) (B : ℝ),
+        (∀ y : ι → ℂ, ‖y‖ ≤ t → ‖ℓ f - ℓ (realHeisenbergOp y f)‖ ≤ B) → ‖ℓ f‖ ≤ B) :
+    ‖ℓ v‖ₑ ≤ ENNReal.ofReal (heisenbergMomentBound ε N * ‖ℓ‖ * t ^ N) * fockMoment N v := by
+  let C := heisenbergPolynomialBound ε N 1
+  have hC := heisenbergPolynomialBound_nonneg ε N 1
+  have h_bound := heisenbergPolynomialBound_spec (ε := ε) N 1
+  refine enorm_le_mul_fockMoment N fun z ↦ (div_le_iff₀ (by positivity)).2 ?_
+  change ‖ℓ (realHeisenbergOp z vacVector)‖ ≤
+    (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N
   rcases lt_or_ge t 1 with ht_lt | ht_ge
   · calc ‖ℓ (realHeisenbergOp z vacVector)‖
       _ ≤ C * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by

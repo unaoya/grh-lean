@@ -3,7 +3,7 @@ module
 public import New.Congruences.FitTwistsExist
 public import New.Determinant.AuxiliaryForms.SpanningForms
 public import New.OneLift.LiftVolumeHeight
-public import New.Reduction.IntegralTargetForms
+public import New.Determinant.Twist.TargetLattice
 public import New.UpperBound.Size.ArchimedeanSize
 
 /-!

@@ -398,7 +398,7 @@ end SquareLaw
 over a finite ring `R` deduced from the square law `New.Exchange.SquareLaw`. It is the first,
 `New.Exchange.SquareLaw.sum_eq_nextDatum`, applied to a Fourier transform
 (`New.Exchange.matrixFourier`); the Gauss sum of `χ ∘ det`
-(`New.Exchange.exists_matrixFourier_eq_mul_inv_det`) gives the constant, through
+(`New.Exchange.matrixGaussConstant_spec`) gives the constant, through
 `New.Exchange.nextDatumFourierFactor_spec`.
 -/
 
@@ -464,13 +464,9 @@ lemma nextDatumFourierFactor_spec {R : Type} [CommRing R] [Fintype R] [Decidable
             nextDatum (matrixFourier ψ (star p)) x * L (fromCols (inclMatrix R Sum.inl) x) := by
   -- The first weight spreads over all corner blocks `d` with the factor `ψ (tr d)`, the second
   -- lives on `d = 1`. So `γ` is the Gauss sum `G` of `χ ∘ det` times the number of blocks `s`.
-  obtain ⟨G, h_norm, h_fourier⟩ : ∃ G : ℂ, ‖G‖ ^ 2 = (card R : ℝ) ^ card T ^ 2 ∧
-      ∀ S : Matrix T T R → ℂ,
-        (∀ (g : GL T R) (d : Matrix T T R), S (g.val * d) = χ g.val.det * S d) →
-        ∀ y : Matrix T T R, matrixFourier ψ S y = G * χ⁻¹ y.det * S 1 :=
-    exists_matrixFourier_eq_mul_inv_det hψ hχ
-  have hG : matrixFourier ψ (fun d : Matrix T T R ↦ χ d.det) 1 = G := by
-    simpa using h_fourier (fun d ↦ χ d.det) (by simp) 1
+  let G := matrixGaussConstant (a := T) ψ χ
+  obtain ⟨h_norm, h_fourier⟩ := matrixGaussConstant_spec (a := T) hψ hχ
+  have hG : matrixFourier ψ (fun d : Matrix T T R ↦ χ d.det) 1 = G := rfl
   dsimp only [nextDatumFourierFactor]
   rw [hG]
   refine ⟨?_, fun {L} p h_left ↦ ?_⟩

@@ -22,7 +22,7 @@ sums of slices over rational points and writes θ_V as the sum of θ_{V₀} over
   `b ∈ 𝔸^p / E^p`; `New.Space.Splitting.slice x` is `D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)`.
 * `New.Space.Splitting.tsum_enorm_slice_le`, `New.Space.Splitting.hasSum_theta_slice`:
   over the rational points `ξ`, `∑_ξ ‖f[ξ]‖ ≤ M ‖f‖` and `θ_V f = ∑_ξ θ_{V₀} (f[ξ])`.
-* `New.Space.Splitting.IsAdapted.slice_omega_vacElem`: for `g` adapted to `t`, the slices of
+* `New.Space.Splitting.IsAdapted.sliceVacuumCoefficient_spec`: for `g` adapted to `t`, the slices of
   ω(g) vac are a nonzero constant times `‖vacuumFn (tᴴ x)‖ ^ 2` times the vacuum of `V₀`. The case
   of any `g` when `V₀` is zero needs the Iwasawa decomposition and is
   `New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty`, in
@@ -133,9 +133,10 @@ lemma exists_zeroTerm :
       V₀.rawTheta (V₀.ϱ y (K z)) = ℓ (V.ϱ ((0 ⊕ᵥ y) ∘ e.symm) (V.ϱ z V.vacElem)) := by
     rw [← boxProd_vacElem hs (V₁ := hyperbolicSpace E p) (V₂ := V₀), rho_boxProd hs z, ← h_prod, hc,
       map_smul, map_smul, smul_eq_mul]
-  -- `exists_lift` gives a bounded `T` that acts as if it sent ϱ(z) vac to `K z`: an identity
+  -- `liftIntegral_spec` gives a bounded `T` that acts as if it sent ϱ(z) vac to `K z`: an identity
   -- M (K z) = N (ϱ(z) vac) for all z implies M ∘ T = N.
-  obtain ⟨T, hT⟩ := exists_lift (H := adelicHeisenberg E s) (Y := ℂ) (K := K) (by fun_prop) hK_bdd
+  let T := liftIntegral (H := adelicHeisenberg E s) K
+  have hT := liftIntegral_spec (H := adelicHeisenberg E s) (Y := ℂ) (K := K) (by fun_prop) hK_bdd
   refine ⟨T ∘L V.ω g⁻¹, fun f y ↦ ?_⟩
   calc T (V.ω g⁻¹ f) y = ℓ (V.ϱ ((0 ⊕ᵥ y) ∘ e.symm) (V.ω g⁻¹ f)) :=
       hT (V₀.rawTheta ∘L V₀.ϱ y) (ℓ ∘L V.ϱ _) (h_vac y) _
@@ -303,7 +304,7 @@ splitting `V = l Eᵖ ⊕ V₀ ⊕ k Eᵖ` (`New.Space.Splitting.IsMixedLaw`), a
 
 * `New.Space.Splitting.IsAdapted.omega_projOn_adelic_of_isMixedLaw`: the values of `T` on a
   vector that is a vacuum above a set `S` of finite places and its conjugate.
-* `New.Space.Splitting.IsAdapted.exists_omega_vacElem_of_isMixedLaw`: the law determines the values
+* `New.Space.Splitting.IsAdapted.mixedVacuumCoefficient_spec`: the law determines the values
   of `T` on ω(g) vac up to a constant.
 * `New.Space.Splitting.IsAdapted.omega_schrodingerOp_of_isMixedLaw`: the datum named by `Ψ` becomes
   the datum named by the partial Fourier transform `New.Space.Splitting.sliceDatum` of `Ψ`.
@@ -357,9 +358,29 @@ lemma adjoint_mulVec_finFrameVector :
   simp [stdForm, fromBlocks_map, fromBlocks_mulVec]
 
 omit [WeilData E] in
-/-- Every finite adelic vector is given by its three parts in the frame. -/
-lemma exists_eq_finFrameVector (y : n → 𝔸f E) :
-    ∃ (a : p → 𝔸f E) (w : n₀ → 𝔸f E) (b : p → 𝔸f E), y = D.finFrameVector g t a w b := by
+/-- The adjoint frame gives the dual isotropic coordinate of a finite adelic vector.
+Rewritten from `exists_eq_finFrameVector`. -/
+def finFrameDualCoord (y : n → 𝔸f E) : p → 𝔸f E :=
+  (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inl ∘ Sum.inr
+
+omit [WeilData E] in
+/-- The adjoint frame gives the residual coordinate of a finite adelic vector.
+Rewritten from `exists_eq_finFrameVector`. -/
+def finFrameResidualCoord (y : n → 𝔸f E) : n₀ → 𝔸f E :=
+  (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inr
+
+omit [WeilData E] in
+/-- The adjoint frame gives the isotropic coordinate of a finite adelic vector.
+Rewritten from `exists_eq_finFrameVector`. -/
+def finFrameIsotropicCoord (y : n → 𝔸f E) : p → 𝔸f E :=
+  (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inl ∘ Sum.inl
+
+omit [WeilData E] in
+/-- The three coordinates from the adjoint frame reconstruct the vector.
+Rewritten from `exists_eq_finFrameVector`. -/
+lemma eq_finFrameVector (y : n → 𝔸f E) :
+    y = D.finFrameVector g t (D.finFrameDualCoord g t y) (D.finFrameResidualCoord g t y)
+      (D.finFrameIsotropicCoord g t y) := by
   -- By `adjoint_mulVec_finFrameVector` the adjoint `A` of the frame is onto; the ranks agree, so it
   -- is also injective.
   let A : (n → 𝔸f E) →ₗ[𝔸f E] ((p ⊕ p) ⊕ n₀ → 𝔸f E) := mulVecLin ((D.frameAt g t).map snd)ᴴ
@@ -371,7 +392,7 @@ lemma exists_eq_finFrameVector (y : n → 𝔸f E) :
     OrzechProperty.bijective_of_surjective_of_finrank_le A (fun v ↦ ⟨_, h_section v⟩)
       (by simp +arith [D.card_eq])
   -- The vector built from the three blocks of `A y` has the same image as `y`.
-  exact ⟨_, _, _, h_bij.injective (h_section (A y)).symm⟩
+  exact h_bij.injective (h_section (A y)).symm
 
 omit [WeilData E] in
 /-- The hermitian product in the frame: the parts along `l` and `k` pair with each other. -/
@@ -536,26 +557,27 @@ lemma IsAdapted.omega_projOn_adelic_of_isMixedLaw {E : Type u_1} {n : Type u_2} 
       h_adapted.omega_projOn_of_isMixedLaw hT z _
     _ = _ := by rw [h_rest, h_shift]
 
-/-- Let `D` split `V` as `V₀ ⊥ (l E^p ⊕ k E^p)` via `ι`, let `g` be adapted to `t`
-(`g⁻¹ (l (t⁻¹)ᴴ, k t, ι)` has orthonormal columns at every infinite place and integral finite
-entries), and let `T` obey the mixed-model law `T x (ϱ y f) = β (2 x + a) b • ϱ w (T (x + a) f)` for
-`y = l a + ι w + k b`. Then there is a constant `c` (possibly zero) such that for every adelic `x`,
-`T x (ω(g) vacElem)` is `c * ‖vacuumFn (tᴴ x)‖ ^ 2` times the vacuum `vacElem` of `V₀`. Here
-`vacElem` is the vacuum of `V` (Gaussian times twisted lattice indicator), and `vacuumFn y` is
-`exp(−π ∑ Im(τȷ)|y_{i,τ}|²)` times `ψ_f(½c₀ȷ y_f*y_f)` when the finite part `y_f` lies in `αÔ^p`,
-and `0` otherwise. -/
-lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw {E : Type u_1} {n : Type u_3} {n₀ : Type u_2}
+/-- The vacuum coefficient of a mixed model at the origin after the action of `g`.
+Rewritten from `exists_omega_vacElem_of_isMixedLaw`. -/
+def mixedVacuumCoefficient {q : Type*}
+    (T : q → 𝒮 V →L[ℂ] 𝒮 V₀) (x : q) (g : G E s) : ℂ :=
+  V₀.dataInner V₀.vacElem (T x (V.ω g V.vacElem))
+
+/-- At an adapted point the mixed model of the vacuum is a Gaussian times the residual vacuum.
+Rewritten from `exists_omega_vacElem_of_isMixedLaw`. -/
+lemma IsAdapted.mixedVacuumCoefficient_spec {E : Type u_1} {n : Type u_3} {n₀ : Type u_2}
     {p : Type u_4} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p] {s₀ : n₀ → ℤˣ} {V : Space E n s}
     {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {g : G E s} {t : GL p (𝔸 E)}
-    {T : (p → 𝔸 E) → 𝒮 V →L[ℂ] 𝒮 V₀} (h_adapted : D.IsAdapted g t) (hT : D.IsMixedLaw T) :
-    ∃ c : ℂ, ∀ x : p → 𝔸 E,
-      T x (V.ω g V.vacElem) = (c * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
+    {T : (p → 𝔸 E) → 𝒮 V →L[ℂ] 𝒮 V₀} (h_adapted : D.IsAdapted g t) (hT : D.IsMixedLaw T)
+    (x : p → 𝔸 E) :
+    T x (V.ω g V.vacElem) =
+      (mixedVacuumCoefficient T 0 g * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
   -- Split `t.1ᴴ *ᵥ x` into a real part `a` and a finite part `z`. The real part contributes the
   -- Gaussian `exp (-|a|²)`, the finite part the indicator of the lattice, and the two vacuum
   -- projections together project onto the line of the vacuum.
   let u : 𝒮 V := V.ω g V.vacElem
-  refine ⟨V₀.dataInner V₀.vacElem (T 0 u), fun x ↦ ?_⟩
+  unfold mixedVacuumCoefficient
   obtain ⟨⟨a, z⟩, haz⟩ := (adelicSum E 1).equiv.surjective (t.1ᴴ *ᵥ x)
   have h_sum : realVec a + finVec z = t.1ᴴ *ᵥ x := by simpa [realVec, finVec, funext_iff] using! haz
   have h_split : t.1⁻¹ᴴ *ᵥ realVec a + t.1⁻¹ᴴ *ᵥ finVec z = x := by
@@ -586,8 +608,7 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw {E : Type u_1} {n : Type u_3}
   rw [h_real, h_fin, ← haz, (adelicSum E 1).vac_equiv]
   by_cases hz : z ∈ stdLattice E p
   · simp [hz, stdLattice.finVac, sq, star_dotProduct_self_eq_sum, realVac, mul_comm (exp _),
-    mul_assoc,
-      integralBox, h_line, smul_smul, norm_exp, ← exp_add]
+      mul_assoc, integralBox, h_line, u, smul_smul, norm_exp, ← exp_add]
   · simp [hz, stdLattice.finVac, integralBox]
 
 /-- Let `S` be disjoint from its conjugate `S̄`, `Ψ` Schwartz–Bruhat above `S` and `g` adapted to
@@ -659,7 +680,11 @@ lemma IsAdapted.omega_schrodingerOp_of_isMixedLaw
   simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply,
     schrodingerOp_schrodingerAct_boxIndicator hS]
   congr! with y
-  obtain ⟨a, w, b, rfl⟩ := D.exists_eq_finFrameVector g t y
+  let a := D.finFrameDualCoord g t y
+  let w := D.finFrameResidualCoord g t y
+  let b := D.finFrameIsotropicCoord g t y
+  have hy : y = D.finFrameVector g t a w b := D.eq_finFrameVector g t y
+  rw [hy]
   -- For one translate use `apply_omega_rho_finFrameVector` on the left, then
   -- `omega_projOn_of_isMixedLaw` at `x + idem S.conjClosure • a`.
   rw [h_translate, smul_finFrameVector, hT.apply_omega_rho_finFrameVector,
@@ -699,7 +724,8 @@ lemma exists_tsum_slice_le :
   obtain ⟨frameEquiv, h_signs⟩ := D.exists_adaptedIndexEquiv
   let g := D.adaptedPoint 1 frameEquiv h_signs
   have hg : D.IsAdapted g 1 := (D.adaptedPoint_spec 1 frameEquiv h_signs).1
-  obtain ⟨c, hc⟩ := hg.exists_omega_vacElem_of_isMixedLaw D.isMixedLaw_slice
+  let c := mixedVacuumCoefficient D.slice 0 g
+  have hc := hg.mixedVacuumCoefficient_spec D.isMixedLaw_slice
   have h_int : MeasureTheory.Integrable
       (fun x : p → 𝔸 E ↦ (c * (‖vacuumFn x‖ ^ 2 : ℝ)) • V₀.vacElem) vacuumMeasure :=
     ((integrable_norm_sq (stdSpace E p).vacElem).ofReal.const_mul c).smul_const V₀.vacElem
@@ -708,7 +734,7 @@ lemma exists_tsum_slice_le :
       ‖D.zeroTerm (V.ϱ (z + D.lAdelic *ᵥ x) (V.ω g V.vacElem))‖ₑ =
         ‖(c * (‖vacuumFn (D.lCoord *ᵥ z + x)‖ ^ 2 : ℝ)) • V₀.vacElem‖ₑ := by
     rw [← slice_zero, isMixedLaw_slice, hc]
-    simp [← ofReal_norm, norm_smul, mulVec_add, Heisenberg.norm_eq_one, Heisenberg.Rep.norm_map]
+    simp [c, ← ofReal_norm, norm_smul, mulVec_add, Heisenberg.norm_eq_one, Heisenberg.Rep.norm_map]
   -- `( :)`: `V.ϱ` is by definition the Heisenberg operator of the model.
   exact (wiener_bound D.zeroTerm (right_ne_zero_of_mul_eq_one (conj_delta_mul_weilRep_vacElem _ g))
     κ h_int D.lCoord.mulVec (by simpa [κ, vacElem] using! h_norm) :)
@@ -768,22 +794,26 @@ lemma zeroTerm_ne_zero : D.zeroTerm ≠ 0 := by
     simpa [theta_rho] using h_theta (V.ϱ y V.vacElem)
   simpa [h_vac] using V.dataInner_vacElem_vacElem
 
-/-- Let `D` be a Witt decomposition `V = (l E^p ⊕ k E^p) ⊥ ι V₀` over a CM field `E` with Weil data.
-Suppose `g` is adapted to `t` (`New.Space.Splitting.IsAdapted`): the columns of
-`g⁻¹ (l (t⁻¹)ᴴ, k t, ι)` are orthonormal at every infinite place and have integral finite entries.
-Then for `f = ω(g) vacElem` there is `c ≠ 0` such that, for every `x` in 𝔸^p, the slice (mixed
-model) of `f` at `x` is `c * ‖vacuumFn (tᴴ x)‖ ^ 2` times the vacuum of `V₀`, where `vacuumFn` is
-the standard adelic vacuum (Gaussian at the infinite places, twisted lattice indicator at the finite
-places). -/
-lemma IsAdapted.slice_omega_vacElem {g : G E s} {t : GL p (𝔸 E)} (h_adapted : D.IsAdapted g t) :
-    ∃ c ≠ (0 : ℂ), ∀ x : p → 𝔸 E,
-      D.slice x (V.ω g V.vacElem) = (c * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
-  obtain ⟨c, hc⟩ := h_adapted.exists_omega_vacElem_of_isMixedLaw D.isMixedLaw_slice
-  refine ⟨c, fun hc₀ ↦ ?_, hc⟩
-  -- If c = 0, the law of the mixed model makes the zero term vanish on all translates of ω(g) vac,
-  -- and so everywhere.
+/-- The vacuum coefficient of the slice at the origin after the action of `g`.
+Rewritten from `slice_omega_vacElem`. -/
+def sliceVacuumCoefficient (D : V.Splitting V₀ p) (g : G E s) : ℂ :=
+  mixedVacuumCoefficient D.slice 0 g
+
+/-- An adapted slice of the vacuum is the squared standard vacuum times its residual coefficient.
+Rewritten from `slice_omega_vacElem`. -/
+lemma IsAdapted.sliceVacuumCoefficient_spec {g : G E s} {t : GL p (𝔸 E)}
+    (h_adapted : D.IsAdapted g t) (x : p → 𝔸 E) :
+    D.slice x (V.ω g V.vacElem) =
+      (D.sliceVacuumCoefficient g * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem :=
+  h_adapted.mixedVacuumCoefficient_spec D.isMixedLaw_slice x
+
+/-- The coefficient of the adapted vacuum is nonzero by the spanning property of its translates.
+Rewritten from `slice_omega_vacElem`. -/
+lemma IsAdapted.sliceVacuumCoefficient_ne_zero {g : G E s} {t : GL p (𝔸 E)}
+    (h_adapted : D.IsAdapted g t) : D.sliceVacuumCoefficient g ≠ 0 := by
+  intro hc₀
   refine D.zeroTerm_ne_zero (V.ext_of_vacElem g fun y ↦ ?_)
-  rw [← slice_zero, omega_rho, isMixedLaw_slice, hc, hc₀]
+  rw [← slice_zero, omega_rho, isMixedLaw_slice, h_adapted.sliceVacuumCoefficient_spec, hc₀]
   simp
 
 /-- The mixed model as an integral. Let `g` be adapted to `t`, and for an adelic vector `y` write
@@ -803,7 +833,9 @@ lemma IsAdapted.slice_omega_eq_integral {g : G E s} {t : GL p (𝔸 E)}
           V₀.ϱ (D.iCoord *ᵥ g.adeleMatrix *ᵥ y) V₀.vacElem ∂vacuumMeasure := by
   -- By superposition it suffices to know the mixed model of the translates `ω(g) ϱ(y) vac`; it
   -- comes from the law of the mixed model and the values at `ω(g) vac`.
-  obtain ⟨c, hc_ne, hc⟩ := h_adapted.slice_omega_vacElem
+  let c := D.sliceVacuumCoefficient g
+  have hc_ne := h_adapted.sliceVacuumCoefficient_ne_zero
+  have hc := h_adapted.sliceVacuumCoefficient_spec
   refine ⟨c, hc_ne, fun f x ↦ ?_⟩
   have h_translate (y : n → 𝔸 E) : D.slice x (V.ω g (V.ϱ y V.vacElem)) =
       (c * ((adelicHeisenberg E 1).β (x + (x + D.lCoord *ᵥ g.adeleMatrix *ᵥ y))

@@ -299,32 +299,45 @@ lemma OddPart.length_le_of_detecting_points {n : m → ℕ} {q : m → Γ} {Z : 
     _ ≤ addVal O D.det := length_ker_le_addVal_det D p
     _ = addVal O (∏ i, n i : ℕ) := by simp [D]
 
-/-- Let O be a discrete valuation ring and aO^n ⊆ L ⊆ O^n, a ≠ 0. There are a square matrix M with
-rows in L and a submodule S of (O/a)^n whose annihilator in O^n is exactly L, with the valuation of
-det M at most the length of S.
+/-- The matrix whose rows are the supplied lattice basis coordinates.
+Rewritten from `New.exists_matrix_addVal_det_le_length`. -/
+noncomputable def fittingRows (L : Submodule O (n → O)) (b : (n → O) ≃ₗ[O] L) :
+    Matrix n n O :=
+  (L.subtype ∘ₗ b.toLinearMap).toMatrix'ᵀ
 
-It is a consequence of the theorem on elementary divisors. -/
-lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠ 0)
-    (h_smul : ∀ v : n → O, a • v ∈ L) :
-    ∃ M : Matrix n n O, ∃ S : Submodule O (n → QuotSpan a),
-      -- (a) the rows of `M` lie in `L`
-      (∀ i : n, M i ∈ L) ∧
-      -- (b) `L` is the orthogonal of `S`
-      (∀ v : n → O, v ∈ L ↔ ∀ w ∈ S, ∑ j : n, v j • w j = 0) ∧
-      -- (c) the determinant bound
-      addVal O (det M) ≤ length O S := by
-  -- `L` is free of full rank, so it is the column span of a matrix `M`, and `N * M = a • 1` for
-  -- some `N`. Take the matrix `Mᵀ`, and for `S` the image of `Nᵀ` on `n → O ⧸ a`.
+/-- The dual submodule obtained from the coordinates of multiplication by `a`.
+Rewritten from `New.exists_matrix_addVal_det_le_length`. -/
+noncomputable def fittingDual (L : Submodule O (n → O)) (a : O)
+    (h_smul : ∀ v : n → O, a • v ∈ L) (b : (n → O) ≃ₗ[O] L) :
+    Submodule O (n → QuotSpan a) :=
+  let g : (n → O) →ₗ[O] L := (lsmul O _ a).codRestrict L h_smul
+  let N := (b.symm.toLinearMap ∘ₗ g).toMatrix'
+  Submodule.map (Nᵀ • (1 : End O (n → QuotSpan a))) ⊤
+
+omit [DecidableEq n] in
+/-- A full-rank lattice contains a coordinate basis, using the nonzero scalar it contains. -/
+lemma nonempty_fittingCoordinates (L : Submodule O (n → O)) (ha : a ≠ 0)
+    (h_smul : ∀ v : n → O, a • v ∈ L) : Nonempty ((n → O) ≃ₗ[O] L) := by
   let g : (n → O) →ₗ[O] L := (lsmul O _ a).codRestrict L h_smul
   have hg : Function.Injective g := (lsmul_injective ha).codRestrict h_smul
-  have b : (n → O) ≃ₗ[O] L :=
-    ofFinrankEq _ _ (L.finrank_le.antisymm' (g.finrank_le_finrank_of_injective hg))
-  obtain ⟨M, N, rfl, hNM⟩ : ∃ M N : Matrix n n O, L = M.toLin'.range ∧ N * M = a • 1 := by
-    refine ⟨(L.subtype ∘ₗ b).toMatrix', (b.symm ∘ₗ g).toMatrix', by simp [LinearMap.range_comp],
-      ext_iff_mulVec.2 fun v ↦ ?_⟩
-    -- `g` is multiplication by `a`, with values in `L`.
+  exact ⟨ofFinrankEq _ _ (L.finrank_le.antisymm' (g.finrank_le_finrank_of_injective hg))⟩
+
+/-- The basis rows and the dual submodule satisfy orthogonality and the determinant bound. -/
+lemma fittingRows_spec (L : Submodule O (n → O)) (ha : a ≠ 0)
+    (h_smul : ∀ v : n → O, a • v ∈ L) (b : (n → O) ≃ₗ[O] L) :
+    let M := fittingRows L b
+    let S := fittingDual L a h_smul b
+    (∀ i : n, M i ∈ L) ∧
+      (∀ v : n → O, v ∈ L ↔ ∀ w ∈ S, ∑ j : n, v j • w j = 0) ∧
+      addVal O M.det ≤ length O S := by
+  let g : (n → O) →ₗ[O] L := (lsmul O _ a).codRestrict L h_smul
+  let M := (L.subtype ∘ₗ b.toLinearMap).toMatrix'
+  let N := (b.symm.toLinearMap ∘ₗ g).toMatrix'
+  have hML : L = M.toLin'.range := by simp [M, LinearMap.range_comp]
+  have hNM : N * M = a • 1 := by
+    refine ext_iff_mulVec.2 fun v ↦ ?_
     have hgb : g (b v : n → O) = a • b v := rfl
-    simpa [← toLin'_apply, symm_apply_eq] using hgb
+    simpa [M, N, ← toLin'_apply, symm_apply_eq] using hgb
   have hN : N.det ≠ 0 := fun h_zero ↦ by simpa [h_zero, ha, eq_comm] using congrArg det hNM
   let Nt : End O (n → QuotSpan a) := Nᵀ • 1
   have h_pair (v : n → O) (x : n → QuotSpan a) :
@@ -357,7 +370,31 @@ lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠
         grw [relLength_ker, length_mono inf_le_right, length_ker_le_addVal_det, det_transpose]
   have h_rows (i : n) : Mᵀ i ∈ M.toLin'.range := ⟨Pi.single i 1, M.mulVec_single_one i⟩
   have h_val : addVal O N.det ≠ ⊤ := mt addVal_eq_top_iff.1 hN
-  exact ⟨Mᵀ, Submodule.map Nt ⊤, h_rows, h_orth, (ENat.add_le_add_iff_right h_val).1 h_add⟩
+  change (∀ i : n, Mᵀ i ∈ L) ∧
+    (∀ v : n → O, v ∈ L ↔ ∀ w ∈ Submodule.map Nt ⊤, ∑ j : n, v j • w j = 0) ∧
+    addVal O Mᵀ.det ≤ length O (Submodule.map Nt ⊤)
+  refine ⟨fun i ↦ ?_, fun v ↦ ?_, (ENat.add_le_add_iff_right h_val).1 h_add⟩
+  · rw [hML]
+    exact h_rows i
+  · rw [hML]
+    exact h_orth v
+
+/-- Let O be a discrete valuation ring and aO^n ⊆ L ⊆ O^n, a ≠ 0. There are a square matrix M with
+rows in L and a submodule S of (O/a)^n whose annihilator in O^n is exactly L, with the valuation of
+det M at most the length of S.
+
+It is a consequence of the theorem on elementary divisors. -/
+lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠ 0)
+    (h_smul : ∀ v : n → O, a • v ∈ L) :
+    ∃ M : Matrix n n O, ∃ S : Submodule O (n → QuotSpan a),
+      -- (a) the rows of `M` lie in `L`
+      (∀ i : n, M i ∈ L) ∧
+      -- (b) `L` is the orthogonal of `S`
+      (∀ v : n → O, v ∈ L ↔ ∀ w ∈ S, ∑ j : n, v j • w j = 0) ∧
+      -- (c) the determinant bound
+      addVal O (det M) ≤ length O S := by
+  obtain ⟨b⟩ := nonempty_fittingCoordinates L ha h_smul
+  exact ⟨fittingRows L b, fittingDual L a h_smul b, fittingRows_spec L ha h_smul b⟩
 
 end New
 
@@ -540,6 +577,40 @@ lemma fittingIdeal.mul_mem_of_smul_mem {r : R} {v : ι → R} (h_smul : r • v 
   exact Ideal.mul_mem_left _ _
     (mul_det_mem_fittingIdeal h_smul fun i ↦ hc i (Fintype.mem_piFinset.1 hs i))
 
+/-- Adjoin to `N` the span of the vectors indexed by `I`.
+Rewritten from `New.Selmer.fittingIdeal.exists_ge_mul_prod_mem`. -/
+def fittingIdeal.adjoinSpan {J : Type*} (N : Submodule R (ι → R)) (I : Finset J) (v : J → ι → R) :
+    Submodule R (ι → R) :=
+  N ⊔ Submodule.span R (v '' (I : Set J))
+
+/-- The factors that kill the successive generators multiply the Fitting ideal into that of `N`. -/
+lemma fittingIdeal.adjoinSpan_spec {J : Type*} [LinearOrder J] {I : Finset J} {v : J → ι → R}
+    (r : J → R)
+    (h_step : ∀ j ∈ I, ∀ K : Submodule R (ι → R), N ≤ K → ↑I ∩ Set.Iio j ⊆ v ⁻¹' K →
+      r j • v j ∈ K) :
+    N ≤ fittingIdeal.adjoinSpan N I v ∧ ↑I ⊆ v ⁻¹' (fittingIdeal.adjoinSpan N I v) ∧
+      ∀ d ∈ fittingIdeal (fittingIdeal.adjoinSpan N I v), d * ∏ j ∈ I, r j ∈ fittingIdeal N := by
+  -- Induct by adding a largest index, which adjoins one cyclic subquotient.
+  induction I using Finset.induction_on_max with
+  | empty => simp [adjoinSpan]
+  | insert e s h_max ih =>
+    let K := fittingIdeal.adjoinSpan N s v
+    obtain ⟨hNK, hsK, hK⟩ := ih fun j hj L hNL h_below ↦ by
+      refine h_step j (Finset.mem_insert_of_mem hj) L hNL fun i hi ↦ h_below ?_
+      have hje : j < e := h_max j hj
+      grind
+    have he : r e • v e ∈ K := h_step e (Finset.mem_insert_self e s) K hNK fun i ⟨hi, hie⟩ ↦
+      hsK ((Finset.mem_insert.1 hi).resolve_left (ne_of_lt hie))
+    have h_insert : fittingIdeal.adjoinSpan N (insert e s) v = K ⊔ R ∙ v e := by
+      simp only [K, adjoinSpan, Finset.coe_insert, Set.image_insert_eq, Submodule.span_insert]
+      ac_rfl
+    rw [h_insert]
+    refine ⟨le_sup_of_le_left hNK, ?_, fun d hd ↦ ?_⟩
+    · rw [Finset.coe_insert, Set.insert_subset_iff]
+      exact ⟨mem_sup_right (mem_span_singleton_self (v e)), fun i hi ↦ mem_sup_left (hsK hi)⟩
+    · rw [Finset.prod_insert fun he_mem ↦ (h_max e he_mem).false, ← mul_assoc, mul_comm d]
+      exact hK (r e * d) (mul_mem_of_smul_mem he d hd)
+
 /-- Let `I` be a finite ordered set of indices. Suppose that for each `j ∈ I`, every submodule
 `K ≥ N` that contains the `v i` with `i ∈ I`, `i < j` also contains `r j • v j`. Then there is
 `K ≥ N` containing all `v j`, `j ∈ I`, such that `∏ j ∈ I, r j` multiplies `fittingIdeal K` into
@@ -547,30 +618,15 @@ lemma fittingIdeal.mul_mem_of_smul_mem {r : R} {v : ι → R} (h_smul : r • v 
 
 This is the submultiplicativity of Fitting ideals along exact sequences, in the form
 `fittingIdeal.mul_mem_of_smul_mem`, iterated along the filtration by the `v j`, whose steps are
-cyclic modules killed by the `r j`. -/
+cyclic modules killed by the `r j`.
+HANDOFF: use `fittingIdeal.adjoinSpan` and `fittingIdeal.adjoinSpan_spec`. -/
 lemma fittingIdeal.exists_ge_mul_prod_mem {J : Type*} [LinearOrder J] {I : Finset J} {v : J → ι → R}
     (r : J → R)
     (h_step : ∀ j ∈ I, ∀ K : Submodule R (ι → R), N ≤ K → ↑I ∩ Set.Iio j ⊆ v ⁻¹' K →
       r j • v j ∈ K) :
     ∃ K : Submodule R (ι → R), N ≤ K ∧ ↑I ⊆ v ⁻¹' K ∧
       ∀ d ∈ fittingIdeal K, d * ∏ j ∈ I, r j ∈ fittingIdeal N := by
-  -- Induction on `I`, adding a largest index `e`: pass from `K` to `K ⊔ R ∙ v e` by
-  -- `fittingIdeal.mul_mem_of_smul_mem`.
-  induction I using Finset.induction_on_max with
-  | empty => exact ⟨N, le_rfl, by simp, by simp⟩
-  | insert e s h_max ih =>
-    obtain ⟨K, hNK, hsK, hK⟩ := ih fun j hj K hNK h_below ↦ by
-      refine h_step j (Finset.mem_insert_of_mem hj) K hNK fun i hi ↦ h_below ?_
-      -- The new index `e` is larger than `j`, so `i ≠ e`.
-      have hje : j < e := h_max j hj
-      grind
-    have he : r e • v e ∈ K := h_step e (Finset.mem_insert_self e s) K hNK fun i ⟨hi, hie⟩ ↦
-      hsK ((Finset.mem_insert.1 hi).resolve_left (ne_of_lt hie))
-    refine ⟨K ⊔ R ∙ v e, le_sup_of_le_left hNK, ?_, fun d hd ↦ ?_⟩
-    · rw [Finset.coe_insert, Set.insert_subset_iff]
-      exact ⟨mem_sup_right (mem_span_singleton_self (v e)), fun i hi ↦ mem_sup_left (hsK hi)⟩
-    · rw [Finset.prod_insert fun he_mem ↦ (h_max e he_mem).false, ← mul_assoc, mul_comm d]
-      exact hK (r e * d) (mul_mem_of_smul_mem he d hd)
+  exact ⟨_, fittingIdeal.adjoinSpan_spec (N := N) r h_step⟩
 
 end FittingIdeal
 
@@ -625,13 +681,47 @@ lemma mem_of_forall_form_eq_zero [Fintype n] (hp : p ≠ 0) (hN : ∀ v : n → 
   classical
   -- `Φ⁻¹ N` is the annihilator of a module `S` of vectors modulo `p`, and each `w ∈ S` gives a
   -- linear form that vanishes on `Φ⁻¹ N`.
-  obtain ⟨-, S, -, (hS : ∀ u : n → O, Φ u ∈ N ↔ ∀ w ∈ S, ∑ j : n, u j • w j = 0), -⟩ :=
-    exists_matrix_addVal_det_le_length ((N.restrictScalars O).comap Φ) hp hN
+  let L := (N.restrictScalars O).comap Φ
+  obtain ⟨b⟩ := nonempty_fittingCoordinates L hp hN
+  let S := fittingDual L p hN b
+  have hS : ∀ u : n → O, Φ u ∈ N ↔ ∀ w ∈ S, ∑ j : n, u j • w j = 0 :=
+    (fittingRows_spec L hp hN b).2.1
   refine (hS v).2 fun w hw ↦ ?_
   let Ψ : (n → O) →ₗ[O] Unit → QuotSpan p := .pi fun _ ↦ Fintype.linearCombination O w
   have hΨ : ∀ ⦃u : n → O⦄, Φ u ∈ N → Ψ u = 0 := fun u hu ↦ by
     simpa [Ψ, funext_iff, Fintype.linearCombination_apply] using (hS u).1 hu w hw
   exact congrFun (h_kill Ψ hΨ) ()
+
+open scoped Classical in
+/-- The exponent before the first power whose image lies in the submodule.
+Rewritten from `New.Selmer.exists_pow_smul_notMem_and_succ_mem`. -/
+noncomputable def beforeFirstPowerIn (Φ : (n → O) →ₗ[O] ι → R)
+    (N : Submodule R (ι → R)) (ϖ : O) (v : n → O) {m : ℕ} (hm : Φ (ϖ ^ m • v) ∈ N) : ℕ :=
+  Nat.find (show ∃ k, Φ (ϖ ^ k • v) ∈ N from ⟨m, hm⟩) - 1
+
+open scoped Classical in
+omit [DVR O] in
+/-- The preceding exponent is outside the submodule and its successor lies inside. -/
+lemma beforeFirstPowerIn_spec {ϖ : O} {m : ℕ} {v : n → O}
+    (hm : Φ (ϖ ^ m • v) ∈ N) (hvN : Φ v ∉ N) :
+    let k := beforeFirstPowerIn Φ N ϖ v hm
+    Φ (ϖ ^ k • v) ∉ N ∧ Φ (ϖ ^ (k + 1) • v) ∈ N := by
+  have h_exists : ∃ k, Φ (ϖ ^ k • v) ∈ N := ⟨m, hm⟩
+  have h_first : Φ (ϖ ^ Nat.find h_exists • v) ∈ N := Nat.find_spec h_exists
+  have h_pos : 0 < Nat.find h_exists := Nat.pos_of_ne_zero fun h ↦ hvN (by
+    rw [h, pow_zero, one_smul] at h_first
+    exact h_first)
+  change (Φ (ϖ ^ (Nat.find h_exists - 1) • v) ∉ N) ∧
+    (Φ (ϖ ^ (Nat.find h_exists - 1 + 1) • v) ∈ N)
+  exact ⟨Nat.find_min h_exists (by omega), by simpa only [Nat.sub_add_cancel h_pos] using h_first⟩
+
+omit [DVR O] in
+/-- An associated power of the uniformizer gives a power that lies in the submodule. -/
+lemma power_mem_of_associated {ϖ : O} {m : ℕ} {v : n → O}
+    (hp_pow : Associated p (ϖ ^ m)) (hN : ∀ v : n → O, Φ (p • v) ∈ N) :
+    Φ (ϖ ^ m • v) ∈ N := by
+  obtain ⟨u, hu⟩ := hp_pow
+  simpa [← hu, mul_smul] using hN ((u : O) • v)
 
 omit [DVR O] in
 /-- If `Φ (p • O^n) ⊆ N`, `p` is associated to `ϖ ^ m` and `Φ v ∉ N`, then for some `k` the vector
@@ -639,9 +729,8 @@ omit [DVR O] in
 lemma exists_pow_smul_notMem_and_succ_mem {ϖ : O} {m : ℕ} {v : n → O}
     (hp_pow : Associated p (ϖ ^ m)) (hN : ∀ v : n → O, Φ (p • v) ∈ N) (hvN : Φ v ∉ N) :
     ∃ k : ℕ, Φ (ϖ ^ k • v) ∉ N ∧ Φ (ϖ ^ (k + 1) • v) ∈ N := by
-  obtain ⟨u, hu⟩ := hp_pow
-  have h_pow : Φ (ϖ ^ m • v) ∈ N := by simpa [← hu, mul_smul] using hN ((u : O) • v)
-  exact Nat.exists_not_and_succ_of_not_zero_of_exists (by simpa using hvN) ⟨m, h_pow⟩
+  have h_pow := power_mem_of_associated (v := v) hp_pow hN
+  exact ⟨beforeFirstPowerIn Φ N ϖ v h_pow, beforeFirstPowerIn_spec h_pow hvN⟩
 
 /-- Let `O` be a discrete valuation ring, `R` an `O`-algebra, `Φ : O^n → R^ι` an `O`-linear map
 with `n` finite, and `z` a family of vectors of `O^n` indexed by `G`. For `p : O` and a submodule
@@ -703,7 +792,10 @@ lemma fittingIdeal.exists_addVal_le_relLength [Fintype n] (hp : p ≠ 0)
   -- `p` is a power of `ϖ` up to a unit and `Φ (p • O^n) ⊆ N`, so some `Φ (ϖ ^ k • v)` is outside
   -- `N` with `Φ (ϖ ^ (k + 1) • v)` in `N`.
   obtain ⟨m, hm⟩ := associated_pow_irreducible hp hϖ
-  obtain ⟨k, hk, hk_succ⟩ := exists_pow_smul_notMem_and_succ_mem hm hN hvN
+  have h_pow := power_mem_of_associated (v := v) hm hN
+  let k := beforeFirstPowerIn Φ N ϖ v h_pow
+  have hk : Φ (ϖ ^ k • v) ∉ N := (beforeFirstPowerIn_spec h_pow hvN).1
+  have hk_succ : Φ (ϖ ^ (k + 1) • v) ∈ N := (beforeFirstPowerIn_spec h_pow hvN).2
   let N' : Submodule R (ι → R) := N ⊔ R ∙ Φ (ϖ ^ k • v)
   obtain ⟨c, K, hK, h_len, h_mem, h_fitting⟩ :=
     ih N' (lt_sup_iff_notMem.2 hk) fun w ↦ mem_sup_left (hN w)

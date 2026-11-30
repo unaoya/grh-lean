@@ -156,15 +156,31 @@ lemma Lagrangian.exists_completeSplitting (L : Lagrangian S) :
     exact L.property y
   have isotropic : kᴴ * S.J * k = 0 :=
     ext_col fun j ↦ mem_iff.1 ⟨Pi.single j 1, k.mulVec_single_one j⟩
-  obtain ⟨d, ε, V, D, rfl⟩ := S.exists_splitting k_linv isotropic
+  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
+  classical
+  have h_count (ε : ℤˣ) : card (Fin (Module.finrank E L.val)) ≤ card {i : n // s i = ε} :=
+    (S.card_le_card_preimage_of_isotropic k_linv isotropic ε).trans_eq
+      (card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
+  obtain ⟨d, ε, V, D, rfl⟩ : ∃ (d : ℕ) (ε : Fin d → ℤˣ) (V : Space E (Fin d) ε)
+      (D : S.Splitting V (Fin (Module.finrank E L.val))), D.k = k :=
+    ⟨_, _, _, S.exists_splitting_of_orders order.symm (finCongr (by simp))
+      h_count k_linv isotropic⟩
   cases d with
   | zero =>
     let P : CompleteSplitting S (Fin (Module.finrank E L.val)) := by
       use D.k, D.l, 0 <;> simp [D.card_eq, ← ext_iff]
     exact ⟨Module.finrank E L.val, P, Subtype.ext k_range⟩
   | succ d =>
-    obtain ⟨c, hc⟩ : ∃ c, D.k * c = D.i :=
-      exists_mul_eq_of_col_mem_range fun j ↦ mem_iff.2 (congrArg (col · j) D.gram_ki)
+    let solve := (D.lᴴ * S.J).mulVecLin
+    let c := Filling.columnPreimages solve D.i
+    have hc : D.k * c = D.i :=
+      Filling.columnPreimages_spec solve
+        (fun v ↦ by
+          have h_left : solve (D.k *ᵥ v) = v := by
+            change (D.lᴴ * S.J) *ᵥ (D.k *ᵥ v) = v
+            rw [mulVec_mulVec, D.gram_lk, one_mulVec]
+          rw [h_left])
+        (fun j ↦ mem_iff.2 (congrArg (col · j) D.gram_ki))
     have h_zero : V.J = 0 :=
       calc V.J = D.iᴴ * S.J * (D.k * c) := by rw [hc, D.gram_ii]
         _ = 0 := by rw [← Matrix.mul_assoc, D.gram_ik, Matrix.zero_mul]
@@ -205,8 +221,16 @@ lemma zeroTerm_lagrangian_eq_theta (f : 𝒮 (S.hom T)) :
   -- The frame `P.k` lies in the span of the chosen frame `Q.k`, so is orthogonal to it.
   let Q : CompleteSplitting S (Fin P.lagrangian.numPlanes) := P.lagrangian.chosenSplitting
   have hQ : Q.lagrangian = P.lagrangian := P.lagrangian.lagrangian_chosenSplitting
-  obtain ⟨c, hc⟩ : ∃ c, Q.k * c = P.k := exists_mul_eq_of_col_mem_range fun j ↦
-    (congrArg Subtype.val hQ).ge ⟨Pi.single j 1, mulVec_single_one P.k j⟩
+  let solve := (Q.lᴴ * S.J).mulVecLin
+  let c := Filling.columnPreimages solve P.k
+  have hc : Q.k * c = P.k :=
+    Filling.columnPreimages_spec solve
+      (fun v ↦ by
+        have h_left : solve (Q.k *ᵥ v) = v := by
+          change (Q.lᴴ * S.J) *ᵥ (Q.k *ᵥ v) = v
+          rw [mulVec_mulVec, Q.gram_lk, one_mulVec]
+        rw [h_left])
+      (fun j ↦ (congrArg Subtype.val hQ).ge ⟨Pi.single j 1, mulVec_single_one P.k j⟩)
   have h_orth : Q.kᴴ * S.J * P.k = 0 := by simp [← hc, ← Matrix.mul_assoc]
   have h_congr : (Q.homSource T).zeroTerm = (P.homSource T).zeroTerm :=
     P.zeroTerm_homSource_congr T h_orth (Subsingleton.elim Q.i P.i)
@@ -240,15 +264,25 @@ lemma zeroTerm_lagrangian_isometrySplitting_comp (f : 𝒮 (S.hom T)) :
   rw [zeroTerm_lagrangian_eq_theta, zeroTerm_homSource_comp, zeroTerm_lagrangian_eq_theta,
     ← zeroTerm_isometrySplitting]
 
+omit [WeilData E] in
 /-- For a complete splitting `P` of `S` and an isotropic frame `A` with a left inverse, some
 rational isometry `γ` makes the columns of `γ P.k` orthogonal to those of `A`. -/
 lemma exists_isometry_orthogonal (hA : HasLeftInv A) (h_isotropic : Aᴴ * S.J * A = 0) :
     ∃ γ : U S.J, Aᴴ * S.J * (γ.val.val * P.k) = 0 := by
   -- `A` extends to a splitting of `S`, which has rank `2 * card p`.
   have card_le : card r ≤ card p := by
-    obtain ⟨d, ε, V, D, -⟩ := S.exists_splitting hA h_isotropic
+    classical
+    have hneg := S.card_le_card_preimage_of_isotropic hA h_isotropic (-1)
+    have hpos := S.card_le_card_preimage_of_isotropic hA h_isotropic 1
+    have hsum := Fintype.card_subtype_compl (fun i : n ↦ s i = -1)
+    have hpos' : card r ≤ card {i : n // ¬ s i = -1} := by
+      refine hpos.trans_eq (card_congr (Equiv.subtypeEquivRight fun i ↦ ?_))
+      rcases Int.units_eq_one_or (s i) with hi | hi <;>
+        simp [Set.mem_preimage, hi]
+    have hneg' : card r ≤ card {i : n // s i = -1} :=
+      hneg.trans_eq (card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
     have hP : card n = 2 * card p := by simpa using P.card_eq
-    linarith [D.card_eq]
+    omega
   obtain ⟨ι⟩ : Nonempty (r ↪ p) := Function.Embedding.nonempty_of_card_le card_le
   -- By Witt's theorem some `γ` takes the columns `ι` of the isotropic frame `P.k` to `A`.
   let k' : Matrix n r E := P.k.submatrix id ι
@@ -488,9 +522,11 @@ lemma _root_.New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : T
   obtain ⟨c₀, b, γ, g₀, h, h_adapted : D.IsAdapted h 1,
       hg : g = D.radicalElement c₀ b * D.levi (γ, g₀) * h⟩ :=
     D.exists_eq_radicalElement_mul_levi_mul_isAdapted g
-  obtain ⟨c, hc_ne, hc⟩ : ∃ c ≠ (0 : ℂ), ∀ x : p → 𝔸 E,
+  let c := D.sliceVacuumCoefficient h
+  have hc_ne := h_adapted.sliceVacuumCoefficient_ne_zero
+  have hc (x : p → 𝔸 E) :
       D.slice x (V.ω h V.vacElem) = (c * ‖vacuumFn x‖ ^ 2) • V₀.vacElem := by
-    simpa using h_adapted.slice_omega_vacElem
+    simpa [c] using h_adapted.sliceVacuumCoefficient_spec x
   let z : Matrix p p (𝔸 E) := toAdele (2⁻¹ : E) • (b + bᴴ)
   have hz : zᴴ = z := by simp [z, add_comm]
   have h_sum : z + zᴴ = b + bᴴ := by

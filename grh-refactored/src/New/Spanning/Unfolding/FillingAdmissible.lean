@@ -155,10 +155,7 @@ lemma card_besselSystem_le_add_pow (v : D.Φ) :
       D.columnCount v i = if i = 1 then D.columnCount v 1 else 0 := by
     rw [D.card_X₀] at hi_lt
     by_cases hi_one : i = 1 <;> simp [columnCount, hi_one, hi_lt.ne, hi_lt.not_gt]
-  obtain ⟨(e : WeylIndexFamily (fun _ ↦ D.X 0) (fun _ ↦ D.columnCount v) ≃ Monomials (D.X 0)
-    (D.columnCount v 1)), -⟩ :=
-    exists_equiv_schur_one_row_eq_symPowMatrix (.refl (D.X 0)) (one_lt_k.trans_eq D.card_X₀.symm)
-      h_row
+  let e := oneRowMonomialEquiv (.refl (D.X 0)) (one_lt_k.trans_eq D.card_X₀.symm) h_row
   -- There are `choose (k + a' - 1) a'` monomials of degree `a' ≤ a` in `k` variables.
   calc Fintype.card (D.filling.besselSystem v).Index
     _ = #((univ : Finset (D.X 0)).finsuppAntidiag (D.columnCount v 1)) := by

@@ -175,16 +175,22 @@ lemma fockPairing_toPoly_toPoly :
   simp [← nablaCombination_weylGramOver_mulVec η, mul_rotate', linearCombination_apply, dotProduct,
     mul_sum]
 
-/-- The orthogonal projection of an integral tensor `v` to the Weyl module becomes integral after
-multiplication by the hook number: some integral vector has the same pairings with the Weyl module
-as that multiple of `v`. -/
-lemma exists_weylGram_mulVec_eq_hookNumber_smul (v : ColumnFilling n κ → ℤ) :
-    ∃ η : WeylIndexFamily n κ → ℤ,
-      weylGram n κ *ᵥ η = hookNumber κ (rankAt n) • ((fillingMatrix n κ)ᵀ *ᵥ v) := by
-  -- The matrix of Fock pairings is the hook number times the inverse of the Gram matrix.
-  refine ⟨(of fun i j ↦ fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j)) *ᵥ
-    (fillingMatrix n κ)ᵀ *ᵥ v, ?_⟩
-  rw [mulVec_mulVec, weylGram_mul_fockPairing, smul_mulVec, one_mulVec]
+/-- The integer matrix of Fock pairings of the basis products of minors. -/
+noncomputable def nablaFockPairingMatrix : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) ℤ :=
+  of fun i j ↦ fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j)
+
+/-- The Weyl coordinates of the orthogonal projection of a tensor, scaled by the hook number.
+Rewritten from `New.exists_weylGram_mulVec_eq_hookNumber_smul`. -/
+noncomputable def hookScaledTensorCoords (v : ColumnFilling n κ → ℤ) : WeylIndexFamily n κ → ℤ :=
+  nablaFockPairingMatrix *ᵥ ((fillingMatrix n κ)ᵀ *ᵥ v)
+
+/-- The scaled projection has the required pairings with every Weyl vector.
+Rewritten from `New.exists_weylGram_mulVec_eq_hookNumber_smul`. -/
+lemma hookScaledTensorCoords_spec (v : ColumnFilling n κ → ℤ) :
+    weylGram n κ *ᵥ hookScaledTensorCoords v =
+      hookNumber κ (rankAt n) • ((fillingMatrix n κ)ᵀ *ᵥ v) := by
+  rw [hookScaledTensorCoords, mulVec_mulVec, nablaFockPairingMatrix, weylGram_mul_fockPairing,
+    smul_mulVec, one_mulVec]
 
 end New
 
@@ -433,26 +439,31 @@ lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)
   show re (star (weylEval n κ y) ⬝ᵥ weylGramOver *ᵥ weylEval n κ y) = 1
   rw [h_form, one_re]
 
-/-- A tight frame of integral vectors. Let `hk` be the hook number and `⟨ξ, ξ'⟩ = ξ* G ξ'` the form
-of the Gram matrix. There are integral vectors `η T`, one for each basis tensor `T`
-(`New.ColumnFilling`), with `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ` and of norm at most `hk`. -/
-lemma exists_tightFrame : ∃ η : ColumnFilling n κ → WeylIndexFamily n κ → ℤ,
+/-- The hook-scaled projection of a basis tensor, computed from its filling-matrix row.
+Rewritten from `New.GL.exists_tightFrame`. -/
+noncomputable def tightFrameVector (T : ColumnFilling n κ) : WeylIndexFamily n κ → ℤ :=
+  nablaFockPairingMatrix *ᵥ fillingMatrix n κ T
+
+/-- The scaled projected basis tensors form a tight frame and satisfy the hook-number norm bound.
+Rewritten from `New.GL.exists_tightFrame`. -/
+lemma tightFrameVector_spec :
+    let η := tightFrameVector (n := n) (κ := κ)
     (∀ ξ : WeylIndexFamily n κ → ℂ,
       ∑ T : ColumnFilling n κ, (star (Int.cast ∘ η T) ⬝ᵥ weylGramOver *ᵥ ξ) • (Int.cast ∘ η T) =
         (hookNumber κ (rankAt n) : ℂ) ^ 2 • ξ) ∧
     ∀ T : ColumnFilling n κ,
       weylNormSq (Int.cast ∘ η T) ≤ (hookNumber κ (rankAt n) : ℝ) ^ 2 := by
+  intro η
   -- Take for `η T` the hook number times the orthogonal projection of `T` to the Weyl module.
   -- With `F` the embedding into tensors and `G = Fᵀ F`, this means `G (η T) = hk Fᵀ T`, so
   -- `⟨η T, ξ⟩` is `hk` times the coordinate `T` of the tensor `F ξ`.
   classical
   set hk : ℤ := hookNumber κ (rankAt n)
   let F : Matrix (ColumnFilling n κ) (WeylIndexFamily n κ) ℂ := fillingMatrixOver ℂ n κ
-  have h_exists (T : ColumnFilling n κ) :
-      ∃ η : WeylIndexFamily n κ → ℤ, weylGram n κ *ᵥ η = hk • fillingMatrix n κ T := by
-    simpa [hk, row] using exists_weylGram_mulVec_eq_hookNumber_smul (Pi.single T 1)
-  choose η hη using h_exists
-  refine ⟨η, fun ξ ↦ ?_, fun T ↦ ?_⟩
+  have hη (T : ColumnFilling n κ) : weylGram n κ *ᵥ η T = hk • fillingMatrix n κ T := by
+    simpa [η, tightFrameVector, hookScaledTensorCoords, hk, row] using
+      hookScaledTensorCoords_spec (Pi.single T 1)
+  refine ⟨fun ξ ↦ ?_, fun T ↦ ?_⟩
   · have h_gram (T : ColumnFilling n κ) : weylGramOver *ᵥ (Int.cast ∘ η T) = (hk : ℂ) • F T := by
       funext i
       simpa [F, mulVec, dotProduct] using congrArg (Int.cast : ℤ → ℂ) (congrFun (hη T) i)
@@ -484,6 +495,19 @@ lemma exists_tightFrame : ∃ η : ColumnFilling n κ → WeylIndexFamily n κ �
     have h_le : η T ⬝ᵥ weylGram n κ *ᵥ η T ≤ hk ^ 2 := by nlinarith [sq_nonneg (hk - w T)]
     simpa [weylNormSq, dotProduct, mulVec] using (Int.cast_le (R := ℝ)).2 h_le
 
+/-- A tight frame of integral vectors. Let `hk` be the hook number and `⟨ξ, ξ'⟩ = ξ* G ξ'` the form
+of the Gram matrix. There are integral vectors `η T`, one for each basis tensor `T`
+(`New.ColumnFilling`), with `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ` and of norm at most `hk`.
+
+HANDOFF: use `tightFrameVector` and `tightFrameVector_spec`. -/
+lemma exists_tightFrame : ∃ η : ColumnFilling n κ → WeylIndexFamily n κ → ℤ,
+    (∀ ξ : WeylIndexFamily n κ → ℂ,
+      ∑ T : ColumnFilling n κ, (star (Int.cast ∘ η T) ⬝ᵥ weylGramOver *ᵥ ξ) • (Int.cast ∘ η T) =
+        (hookNumber κ (rankAt n) : ℂ) ^ 2 • ξ) ∧
+    ∀ T : ColumnFilling n κ,
+      weylNormSq (Int.cast ∘ η T) ≤ (hookNumber κ (rankAt n) : ℝ) ^ 2 :=
+  ⟨tightFrameVector, tightFrameVector_spec⟩
+
 omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- If all ranks are at most `t ≥ 1` and the diagrams have at most `L` boxes in total, there are at
 most `t ^ L` basis tensors (`New.ColumnFilling`). -/
@@ -500,21 +524,28 @@ lemma card_columnFilling_le {t L : ℕ} (ht : 1 ≤ t) (h_rank : ∀ τ : Φ, ra
       simp only [← pow_mul, Finset.prod_pow_eq_pow_sum, Finset.sum_range, le_refl]
     _ ≤ t ^ L := Nat.pow_le_pow_right ht h_degree
 
-/-- Over any commutative ring, let f be a Borel semi-invariant of the weight given by κ
-(`New.nablaFamily`). Then the hook number times f is `toPoly n κ ζ` for some coordinate vector ζ,
-where `New.toPoly` sends ζ to `∑ i, (G ζ) i • b i` (G the Gram matrix, b the basis minor
-products). -/
-lemma exists_toPoly_eq_hookNumber_smul {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFamily R n κ) :
-    ∃ ζ : WeylIndexFamily n κ → R, toPoly n κ ζ = hookNumber κ (rankAt n) • f := by
-  -- With `c` the coordinates of `f` in `nablaBasis` and `F` the matrix of Fock pairings of
-  -- `nablaBasis`, take `ζ = F *ᵥ c`: the Gram matrix times `F` is the hook number times the
-  -- identity.
+/-- Pair a polynomial with each basis product of minors to obtain hook-scaled coordinates.
+Rewritten from `New.GL.exists_toPoly_eq_hookNumber_smul`. -/
+noncomputable def hookScaledPolyCoords (f : MatrixPoly (Sigma n) R) : WeylIndexFamily n κ → R :=
+  fun i ↦ fockPairing R (nablaBasis R n κ i) f
+
+/-- For a Borel semi-invariant the polynomial of the hook-scaled coordinates is the hook number
+times the original polynomial.
+Rewritten from `New.GL.exists_toPoly_eq_hookNumber_smul`. -/
+lemma hookScaledPolyCoords_spec {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFamily R n κ) :
+    toPoly n κ (hookScaledPolyCoords f) = hookNumber κ (rankAt n) • f := by
   obtain ⟨c, rfl⟩ : f ∈ (nablaCombination κ).range := range_nablaCombination.ge hf
-  let F : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) ℤ :=
-    of fun i j ↦ fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j)
-  refine ⟨F.map (↑) *ᵥ c, ?_⟩
-  rw [← nablaCombination_weylGramOver_mulVec, mulVec_mulVec, ← map_mul_intCast,
-    weylGram_mul_fockPairing]
+  have h_entry (i j : WeylIndexFamily n κ) :
+      (fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j) : R) =
+        fockPairing R (nablaBasis R n κ i) (nablaBasis R n κ j) := by
+    simpa using map_fockPairing (Int.castRingHom R) (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j)
+  have h_coords : hookScaledPolyCoords (nablaCombination κ c) =
+      (nablaFockPairingMatrix (n := n) (κ := κ)).map (↑) *ᵥ c := by
+    funext i
+    simp [hookScaledPolyCoords, Fintype.linearCombination_apply, mulVec, dotProduct,
+      nablaFockPairingMatrix, h_entry, mul_comm]
+  rw [h_coords, ← nablaCombination_weylGramOver_mulVec, mulVec_mulVec, ← map_mul_intCast,
+    nablaFockPairingMatrix, weylGram_mul_fockPairing]
   simp [Matrix.map_intCast, ← Int.cast_smul_eq_zsmul R]
 
 end «GL»

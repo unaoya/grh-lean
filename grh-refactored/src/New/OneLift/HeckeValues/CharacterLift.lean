@@ -772,7 +772,16 @@ lemma LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype 
     refine Set.disjoint_left.2 ?_
     rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
     exact S.apart.star_ne i j hj.symm
-  obtain ⟨l, hl : l ≠ 0, z, -, hL_schrodinger⟩ := hL.exists_map_schrodingerOp hS_disjoint
+  obtain ⟨z, a, rfl, ha⟩ := hL.scalesTranslations.exists_eq_unitary_mul_unit hS_disjoint
+  let l := Space.ScalesTranslations.schrodingerVacuumCoeff L z
+  obtain ⟨h_vac, hL_schrodinger⟩ := hL.scalesTranslations.map_schrodingerOp_of_factors hS_disjoint ha
+  have hl : l ≠ 0 := by
+    intro hl_zero
+    change L (stdLineHom (P.E s) n).vacElem =
+      l • (stdLineHom (P.E s) n).ω (1, scalarFin _ z) (stdLineHom (P.E s) n).vacElem at h_vac
+    have h_zero : (stdLineHom (P.E s) n).vacElem = 0 :=
+      hL.eq_zero_of_map_eq_zero vacElem_mem_finitePart (by rw [h_vac, hl_zero, zero_smul])
+    simpa [h_zero] using (stdLineHom (P.E s) n).dataInner_vacElem_vacElem
   obtain ⟨ht_sq : ‖t‖ ^ 2 = (P.bigOmega s)⁻¹, hL_scale, hL_jet⟩ := hL
   refine ⟨t, l, detFin 1 (scalarFin Unit z⁻¹), ?_, hl, ?_⟩
   · rw [← Real.sqrt_sq (norm_nonneg t), ht_sq, Real.sqrt_inv]

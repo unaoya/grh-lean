@@ -267,21 +267,29 @@ lemma gridSpace_diag (hj : j ≤ D.m) :
     refine signedSpace_eq_reindex _ (Units.ext ((fromBlocks_diagonal ..).trans ?_))
     exact congrArg diagonal (funext fun x ↦ by rcases x with _ | _ <;> rfl)
 
-/-- Explicit subdiagonal sign matching. Rewritten to pair basis indices of each sign
-in the order of their grid numbers. -/
+lemma subdiagonalCardEq (j : ℕ) :
+    card (D.GridIndex true j (j + 1)) = card (D.GridIndex false (j + 1) j) := by
+  obtain ⟨k, hk⟩ := D.t_odd
+  simp only [card_gridIndex, hk, Bool.toNat_true, Bool.toNat_false]
+  lia
+
+lemma subdiagonalNegCountEq (j : ℕ) :
+    negCount (D.gridSigns true 0 j (j + 1)) = negCount (D.gridSigns false 0 (j + 1) j) := by
+  grind [negCount_gridSigns]
+
+/-- Match equal signs by grid number. Rewritten from `orderedSubdiagonalMatching`. -/
 def orderedSubdiagonalMatching (j : ℕ) :
-    {e : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j //
-      D.gridSigns false 0 (j + 1) j ∘ e = D.gridSigns true 0 j (j + 1)} := by
-  -- equal ranks and equal numbers of signs `-1` give a bijection that keeps signs
-  have h_card : card (D.GridIndex true j (j + 1)) = card (D.GridIndex false (j + 1) j) := by
-    obtain ⟨k, hk⟩ := D.t_odd
-    simp only [card_gridIndex, hk, Bool.toNat_true, Bool.toNat_false]
-    lia
-  have h_neg :
-      negCount (D.gridSigns true 0 j (j + 1)) = negCount (D.gridSigns false 0 (j + 1) j) := by
-    grind [negCount_gridSigns]
-  exact orderedSignMatching (D.gridIndexNumber true j (j + 1))
-    (D.gridIndexNumber false (j + 1) j) _ _ (exists_equiv_comp_eq_of_negCount_eq h_card h_neg)
+    D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j :=
+  letI := LinearOrder.lift' (D.gridIndexNumber true j (j + 1)) (D.gridIndexNumber true j (j + 1)).injective
+  letI := LinearOrder.lift' (D.gridIndexNumber false (j + 1) j) (D.gridIndexNumber false (j + 1) j).injective
+  equivOfNegCountEq (subdiagonalCardEq (D := D) j) (subdiagonalNegCountEq (D := D) j)
+
+/-- The matching preserves the signs. Rewritten from `orderedSubdiagonalMatching`. -/
+lemma orderedSubdiagonalMatching_spec (j : ℕ) :
+    D.gridSigns false 0 (j + 1) j ∘ orderedSubdiagonalMatching (D := D) j = D.gridSigns true 0 j (j + 1) :=
+  letI := LinearOrder.lift' (D.gridIndexNumber true j (j + 1)) (D.gridIndexNumber true j (j + 1)).injective
+  letI := LinearOrder.lift' (D.gridIndexNumber false (j + 1) j) (D.gridIndexNumber false (j + 1) j).injective
+  equivOfNegCountEq_spec (subdiagonalCardEq (D := D) j) (subdiagonalNegCountEq (D := D) j)
 
 /-! ### Transposed lifts and lifts -/
 

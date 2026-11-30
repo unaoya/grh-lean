@@ -20,7 +20,7 @@ invariantly by an integer matrix.
 
 ## Main definitions and results
 
-* `New.GL.exists_star_matrix`: the product of the Hodge stars of the columns, a signed bijection
+* `New.GL.hodgeStarMatrix`: the product of the Hodge stars of the columns, a signed bijection
   between basis tensors that replaces each column by its complement.
 * `New.GL.exists_int_duality_matrix`: the integer matrix by which the star maps one Weyl module to
   the other.
@@ -108,16 +108,21 @@ lemma GL.sign_mul_det_complementary_minor {R m a b : Type*} [CommRing R] [Fintyp
   rw [h_det, hB, hM, ← mul_assoc, ← mul_assoc, ← Int.cast_mul, Int.units_coe_mul_self, Int.cast_one,
     one_mul]
 
+/-- Put a family of square matrices in the enumerated columns of an array.
+Rewritten from `New.GL.exists_squarePart_eq`. -/
+noncomputable def GL.arrayOfSquarePart {R : Type} [CommRing R]
+    (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+    (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) : (Σ τ : Φ, n τ) × ℕ → R :=
+  fun ⟨⟨τ, b⟩, t⟩ ↦ ∑ a with e τ a = t, A τ b a
+
 omit [Fintype Φ] in
-/-- For an enumeration `e` of the rows, every family `A` of square matrices is the square part
-`New.GL.squarePart e y` of some array `y`, the family whose matrix at `τ` has the entry
-`y ((τ, a), e_τ b)` at `(a, b)`. -/
-lemma GL.exists_squarePart_eq {R : Type} [CommRing R] (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
-    (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
-    ∃ y : (Σ τ : Φ, n τ) × ℕ → R, squarePart e y = A := by
-  refine ⟨fun ⟨⟨τ, b⟩, t⟩ ↦ ∑ a with e τ a = t, A τ b a, ?_⟩
+/-- The square part of the array constructed from a family of matrices is that family.
+Rewritten from `New.GL.exists_squarePart_eq`. -/
+lemma GL.squarePart_arrayOfSquarePart {R : Type} [CommRing R]
+    (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
+    squarePart e (arrayOfSquarePart e A) = A := by
   ext τ b a
-  simp [squarePart, Fin.val_inj, filter_eq']
+  simp [arrayOfSquarePart, squarePart, Fin.val_inj, filter_eq']
 
 /-- The value at `(τ, 0)` of the weight of the diagram `κ` counts the columns of height `h` with
 `0 < h < N τ`; the factor `min 1 h` drops the term `h = 0`. -/
@@ -179,38 +184,51 @@ lemma columnComplement_injective {N a b : ℕ} (hab : a + b = N) :
   refine Subtype.ext ((I.property.range_inj_of_wellFoundedLT I'.property).1 (compl_injective ?_))
   rw [← range_columnComplement hab, ← range_columnComplement hab, h_eq]
 
-/-- The rule of the Hodge star on one column. Number the columns by `e` and the rows by `pos`, and
-let `I` be an increasing sequence of `a` row numbers. There is a sign `u` such that for every
-invertible `A`, `u` times the minor of `A` on the rows outside `I` and the first `b` columns is
-`det A` times the minor of `A⁻¹ᵀ` on the rows `I` and the last `a` columns in reverse order.
-
-This is Jacobi's identity for complementary minors of a matrix and its inverse, for an arbitrary set
-of rows and an initial segment of columns, with a sign that is independent of `A` but not
-computed. -/
-lemma GL.exists_sign_minor_columnComplement {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
-    (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a) :
-    ∃ u : ℤˣ, ∀ {R : Type} [CommRing R] {A : Matrix m m R}, IsUnit A.det →
-      (u : ℤ) * (A.submatrix (pos.symm ∘ (columnComplement hab I).val)
-          (e.symm ∘ Fin.castLE (Nat.le_of_add_left_le hab.le))).det =
-        A.det * (A⁻¹ᵀ.submatrix (pos.symm ∘ I.val)
-          (e.symm ∘ Fin.rev ∘ Fin.castLE (Nat.le_of_add_right_le hab.le))).det := by
-  -- `ρ` splits the columns into the last `a` and the first `b`, and `σ` splits the rows into `I`
-  -- and its complement; `u` is the sign of the permutation between them in Jacobi's formula.
-  let ρ : Fin a ⊕ Fin b ≃ m := ((Equiv.refl (Fin a)).sumCongr Fin.revPerm).trans
+/-- Split the column numbering into the last `a` columns in reverse order and the first `b`. -/
+def complementaryMinorColumnEquiv {m : Type*} {N a b : ℕ}
+    (hab : a + b = N) (e : m ≃ Fin N) : Fin a ⊕ Fin b ≃ m :=
+  ((Equiv.refl (Fin a)).sumCongr Fin.revPerm).trans
     (((finSumFinEquiv.trans (finCongr hab)).trans Fin.revPerm).trans e.symm)
+
+/-- Join a row sequence and its increasing complement. The inverse looks up the row in the two
+sequences. -/
+noncomputable def complementaryMinorRowEquiv {N a b : ℕ} (hab : a + b = N)
+    (I : IncreasingMap N a) : Fin a ⊕ Fin b ≃ Fin N :=
+  let f := Sum.elim I.val (columnComplement hab I).val
+  have h_bij : f.Bijective := by
+    refine (Fintype.bijective_iff_surjective_and_card _).2 ⟨?_, by simp [hab]⟩
+    change (Sum.elim I.val (columnComplement hab I).val).Surjective
+    rw [← Set.range_eq_univ, Set.Sum.elim_range, range_columnComplement, Set.union_compl_self]
+  ⟨f, Fintype.bijInv h_bij, Fintype.leftInverse_bijInv h_bij, Fintype.rightInverse_bijInv h_bij⟩
+
+/-- The sign of the permutation between the split column and row orders in Jacobi's formula.
+Rewritten from `New.GL.exists_sign_minor_columnComplement`. -/
+noncomputable def GL.columnComplementSign {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
+    (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a) : ℤˣ :=
+  Equiv.Perm.sign ((complementaryMinorColumnEquiv hab e).symm.trans
+    ((complementaryMinorRowEquiv hab I).trans pos.symm))
+
+/-- Jacobi's identity with the sign of the two numberings and the given row sequence.
+Rewritten from `New.GL.exists_sign_minor_columnComplement`. -/
+lemma GL.columnComplementSign_spec {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
+    (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a)
+    {R : Type} [CommRing R] {A : Matrix m m R} (hA : IsUnit A.det) :
+    (columnComplementSign hab e pos I : ℤ) * (A.submatrix (pos.symm ∘ (columnComplement hab I).val)
+        (e.symm ∘ Fin.castLE (Nat.le_of_add_left_le hab.le))).det =
+      A.det * (A⁻¹ᵀ.submatrix (pos.symm ∘ I.val)
+        (e.symm ∘ Fin.rev ∘ Fin.castLE (Nat.le_of_add_right_le hab.le))).det := by
+  let ρ := complementaryMinorColumnEquiv hab e
   have h_inl (t : Fin a) : ρ (.inl t) = e.symm (Fin.castLE (by omega) t).rev := by
-    simp [ρ, Fin.ext_iff]
+    simp [ρ, complementaryMinorColumnEquiv, Fin.ext_iff]
   have h_inr (t : Fin b) : ρ (.inr t) = e.symm (Fin.castLE (by omega) t) := by
     have h_index : N - (a + (b - (t + 1)) + 1) = t := by omega
-    simp [ρ, Fin.ext_iff, h_index]
-  let I' : IncreasingMap N b := columnComplement hab I
-  have h_bij : (Sum.elim I.val I'.val).Bijective := by
-    refine (Fintype.bijective_iff_surjective_and_card _).2 ⟨?_, by simp [hab]⟩
-    rw [← Set.range_eq_univ, Set.Sum.elim_range, range_columnComplement, Set.union_compl_self]
-  let σ : Fin a ⊕ Fin b ≃ m := (Equiv.ofBijective _ h_bij).trans pos.symm
+    simp [ρ, complementaryMinorColumnEquiv, Fin.ext_iff, h_index]
+  let I' := columnComplement hab I
+  let σ := (complementaryMinorRowEquiv hab I).trans pos.symm
   let π : Equiv.Perm m := ρ.symm.trans σ
-  have h_rows (s : Fin a ⊕ Fin b) : π (ρ s) = pos.symm (Sum.elim I.val I'.val s) := by simp [π, σ]
-  refine ⟨π.sign, fun {R} _ {A} hA ↦ ?_⟩
+  have h_rows (s : Fin a ⊕ Fin b) : π (ρ s) = pos.symm (Sum.elim I.val I'.val s) := by
+    simp [π, σ, complementaryMinorRowEquiv, I']
+  change ((π.sign : ℤ) : R) * _ = _
   have h_jacobi : π.sign * (A.submatrix (pos.symm ∘ I'.val) (ρ ∘ Sum.inr)).det =
       A.det * (A⁻¹ᵀ.submatrix (pos.symm ∘ I.val) (ρ ∘ Sum.inl)).det := by
     simpa [Function.comp_def, h_rows] using sign_mul_det_complementary_minor hA ρ π
@@ -266,37 +284,41 @@ lemma fillingComplement_bijective
   · exact Fintype.card_le_of_injective _ (h_injective hκ)
   · exact Fintype.card_le_of_injective _ (h_injective fun τ ↦ complementary_columns_symm (hκ τ))
 
-/-- The product of the Hodge stars of all columns. Let `κ`, `κ'` be complementary diagrams and `e'`
-the enumeration `e` of the rows reversed. There is an integer matrix `P` from the basis tensors of
-`κ'` to those of `κ`, with `Pᵀ P = 1`, such that the following holds over every commutative ring.
-If the square part `g` of the array `y` for `e` is invertible and the square part of `z` for `e'`
-is `g⁻¹ᵀ`, then `P` sends the tensor of `y` to `∏_τ det (g_τ)^(λ_τ)` times the tensor of `z`, where
-`λ_τ` is the value at `(τ, 0)` of the weight of `κ`. -/
-lemma GL.exists_star_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+/-- The integer Hodge star on column fillings, given by the column complements and their signs.
+Rewritten from `New.GL.exists_star_matrix`. -/
+noncomputable def GL.hodgeStarMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
+    (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
+    Matrix (ColumnFilling n κ) (ColumnFilling n κ') ℤ :=
+  of fun T T' ↦ if fillingComplement hκ T = T' then
+    ((∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
+      columnComplementSign (Nat.add_sub_of_le h.is_le') (e τ) (rowEquivFin n τ) (T τ h j) ^
+        min 1 (h : ℕ) : ℤˣ) : ℤ) else 0
+
+/-- The Hodge star is an isometry and transforms the tensors of the inverse transpose by the
+determinant factor.
+Rewritten from `New.GL.exists_star_matrix`. -/
+lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : ∀ (τ : Φ) (a : n τ), e' τ a = (e τ a).rev)
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
-    ∃ P : Matrix (ColumnFilling n κ) (ColumnFilling n κ') ℤ,
-      Pᵀ * P = 1 ∧
-      ∀ (R : Type) [CommRing R] (y z : (Σ τ : Φ, n τ) × ℕ → R),
-        (∀ τ : Φ, IsUnit (squarePart e y τ).det) →
-        (∀ τ : Φ, squarePart e' z τ = (squarePart e y τ)⁻¹ᵀ) →
-        P.map (Int.cast : ℤ → R) *ᵥ fillingMatrixOver R n κ' *ᵥ weylEval n κ' y =
-          (∏ τ : Φ, (squarePart e y τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
-            fillingMatrixOver R n κ *ᵥ weylEval n κ z := by
-  -- `P` is the signed bijection that takes the complement of each column, with the product of the
-  -- signs `u` in Jacobi's formula. The exponent `min 1 h` drops the empty columns (`h = 0`), which
-  -- go to empty columns and not to columns of full height.
-  choose u hu using fun (τ : Φ) (h : Fin (rankAt n τ)) (I : IncreasingMap (rankAt n τ) h) ↦
-    exists_sign_minor_columnComplement (Nat.add_sub_of_le h.is_le') (e τ) (rowEquivFin n τ) I
+    let P := hodgeStarMatrix e hκ
+    Pᵀ * P = 1 ∧
+    ∀ (R : Type) [CommRing R] (y z : (Σ τ : Φ, n τ) × ℕ → R),
+      (∀ τ : Φ, IsUnit (squarePart e y τ).det) →
+      (∀ τ : Φ, squarePart e' z τ = (squarePart e y τ)⁻¹ᵀ) →
+      P.map (Int.cast : ℤ → R) *ᵥ fillingMatrixOver R n κ' *ᵥ weylEval n κ' y =
+        (∏ τ : Φ, (squarePart e y τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
+          fillingMatrixOver R n κ *ᵥ weylEval n κ z := by
+  intro P
+  let u (τ : Φ) (h : Fin (rankAt n τ)) (I : IncreasingMap (rankAt n τ) h) :=
+    columnComplementSign (Nat.add_sub_of_le h.is_le') (e τ) (rowEquivFin n τ) I
   let sign (T : ColumnFilling n κ) : ℤˣ :=
     ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h), u τ h (T τ h j) ^ min 1 (h : ℕ)
-  let P : Matrix (ColumnFilling n κ) (ColumnFilling n κ') ℤ :=
-    of fun T T' ↦ if fillingComplement hκ T = T' then (sign T : ℤ) else 0
-  refine ⟨P, ?_, fun R _ y z hy hz ↦ ?_⟩
+  have hP : P = of fun T T' ↦ if fillingComplement hκ T = T' then (sign T : ℤ) else 0 := rfl
+  refine ⟨?_, fun R _ y z hy hz ↦ ?_⟩
   · ext T T'
     obtain ⟨S, rfl⟩ := (fillingComplement_bijective hκ).surjective T
     obtain ⟨S', rfl⟩ := (fillingComplement_bijective hκ).surjective T'
-    simp [P, mul_apply, one_apply, (fillingComplement_bijective hκ).injective.eq_iff, eq_comm]
+    simp [hP, mul_apply, one_apply, (fillingComplement_bijective hκ).injective.eq_iff, eq_comm]
   ext T
   -- The minor of an array `x` on the rows listed by a column `I` at `τ`.
   let col (x : (Σ τ : Φ, n τ) × ℕ → R) (τ : Φ) {k : ℕ} (I : IncreasingMap (rankAt n τ) k) : R :=
@@ -305,7 +327,9 @@ lemma GL.exists_star_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
   have h_column (τ : Φ) (h : Fin (rankAt n τ)) (I : IncreasingMap (rankAt n τ) h) :
       (u τ h I : R) * col y τ (columnComplement (Nat.add_sub_of_le h.is_le') I) =
         (squarePart e y τ).det * col z τ I := by
-    have h_jacobi := hu τ h I (hy τ)
+    have h_jacobi := columnComplementSign_spec (Nat.add_sub_of_le h.is_le')
+      (e τ) (rowEquivFin n τ) I (hy τ)
+    change ((u τ h I : ℤ) : R) * _ = _ at h_jacobi
     rw [← hz τ] at h_jacobi
     simpa [col, RingHom.map_det, submatrix, Matrix.map, minor, squarePart, h_rev, -Fin.val_rev]
       using h_jacobi
@@ -332,7 +356,7 @@ lemma GL.exists_star_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     rfl
   calc (P.map (Int.cast : ℤ → R) *ᵥ fillingMatrixOver R n κ' *ᵥ weylEval n κ' y) T
     _ = (sign T : R) * eval y (fillingPoly R (fillingComplement hκ T)) := by
-      simp [P, mulVec, dotProduct, ← fillingMatrixOver_mulVec_weylEval, apply_ite]
+      simp [hP, mulVec, dotProduct, ← fillingMatrixOver_mulVec_weylEval, apply_ite]
     _ = ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
         ((squarePart e y τ).det * col z τ (T τ h j)) ^ min 1 (h : ℕ) := by
       simp only [sign, Units.coe_prod, Units.val_pow_eq_pow_val, Int.cast_prod, Int.cast_pow,
@@ -361,9 +385,10 @@ lemma GL.exists_int_duality_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n �
           (∏ τ : Φ, (g τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
             schur κ (fun τ : Φ ↦ (g τ)⁻¹ᵀ) *ᵥ weylEval n κ (permArray e') := by
   -- `J` is the star `P` on tensors, followed by an integral left inverse `Q` of the embedding.
-  obtain ⟨P, hP, hP_rule⟩ := exists_star_matrix e e' h_rev hκ
-  obtain ⟨Q, hQ⟩ : ∃ Q : Matrix (WeylIndexFamily n κ) (ColumnFilling n κ) ℤ,
-      Q * fillingMatrix n κ = 1 := exists_fillingMatrix_leftInverse
+  let P := hodgeStarMatrix e hκ
+  obtain ⟨hP, hP_rule⟩ := hodgeStarMatrix_spec e e' h_rev hκ
+  let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
+  have hQ : Q * fillingMatrix n κ = 1 := fillingMatrixLeftInverse_spec
   have h_left (R : Type) [CommRing R] (v : WeylIndexFamily n κ → R) :
       Q.map (Int.cast : ℤ → R) *ᵥ fillingMatrixOver R n κ *ᵥ v = v := by
     simp [← map_intCast_mul, hQ]
@@ -374,10 +399,14 @@ lemma GL.exists_int_duality_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n �
         (∏ τ : Φ, (g τ).det ^ diagramWeight (rankAt n) κ (τ, 0)) •
           fillingMatrixOver R n κ *ᵥ schur κ (fun τ : Φ ↦ (g τ)⁻¹ᵀ) *ᵥ
             weylEval n κ (permArray e') := by
-    obtain ⟨z, hz⟩ := exists_squarePart_eq e' fun τ : Φ ↦ (g τ)⁻¹ᵀ
-    obtain ⟨y, rfl⟩ := exists_squarePart_eq e g
-    rw [← hz, schur_squarePart_mulVec, schur_squarePart_mulVec]
-    exact hP_rule R y z hg (congrFun hz)
+    let y := arrayOfSquarePart e g
+    let z := arrayOfSquarePart e' fun τ : Φ ↦ (g τ)⁻¹ᵀ
+    have hy : squarePart e y = g := squarePart_arrayOfSquarePart e g
+    have hz : squarePart e' z = fun τ : Φ ↦ (squarePart e y τ)⁻¹ᵀ := by
+      rw [hy]
+      exact squarePart_arrayOfSquarePart e' _
+    rw [← hy, ← hz, schur_squarePart_mulVec, schur_squarePart_mulVec]
+    exact hP_rule R y z (by simpa only [hy] using hg) (congrFun hz)
   refine ⟨P, Q * (P * fillingMatrix n κ'), hP, map_injective (Int.cast_injective (α := ℂ)) ?_,
     fun R _ g hg ↦ ?_⟩
   · -- Compare both sides over `ℂ` on the vectors `S(g) ev_e`, which span the Weyl module.
@@ -991,12 +1020,12 @@ lemma IsHCParam.hcParameter_rev (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' 
   classical
   -- Entry `q` of the parameter of `(κ, e)` sits at the index `i` of position `q` for `l`; for
   -- `-l` that index has the reversed position `p`.
-  obtain ⟨f, hf⟩ : ∃ f : n ≃ Fin (card n), ∀ a : n,
-      decreasingPosition (l w) a = f a ∧ decreasingPosition (-l w) a = (f a).rev :=
-    exists_equiv_decreasingPosition (hl w).left
-  obtain ⟨i, hi_pos, hi_val, -⟩ : ∃ i : n, decreasingPosition (l w) i = q ∧
-      l w i = hcParameter κ e (card n) w q ∧ ∀ x < l w i, q < #{k : n | x < l w k} :=
-    hl.exists_decreasingPosition_eq w (by omega)
+  have hf := decreasingPositionEquiv_spec (hl w).left
+  obtain ⟨indices⟩ := Fintype.truncEquivFin n
+  let position : Fin (card n) := ⟨q, by omega⟩
+  let i := decreasingPositionIndex (hl.injective w) indices.symm position
+  obtain ⟨hi_pos : decreasingPosition (l w) i = q, hi_val, -⟩ :=
+    hl.decreasingPositionIndex_spec w indices.symm position
   obtain ⟨hf_pos, hf_rev⟩ := hf i
   have hi_rev : decreasingPosition (-l w) i = p := by
     rw [hf_rev, Fin.val_rev, ← hf_pos, hi_pos]
@@ -1078,10 +1107,10 @@ lemma exists_isDualPairing_of_isHCParam [Nonempty n] (hl : IsHCParam κ e l)
     ∃ A : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ, IsDualPairing κ κ' e e' l A := by
   -- Numbering the indices by decreasing `l` numbers them backwards for `-l`, so `κ'` is dual to
   -- `κ`. The pairing is `A = G * J`, with `G` the Gram matrix and `J` the duality of frames.
-  have h_enum (w : InfinitePlace E) : ∃ f : n ≃ Fin (card n), ∀ a : n,
-      decreasingPosition (l w) a = f a ∧ decreasingPosition (-l w) a = (f a).rev :=
-    exists_equiv_decreasingPosition (hl w).left
-  choose p hp using h_enum
+  let p (w : InfinitePlace E) := decreasingPositionEquiv (hl w).left
+  have hp (w : InfinitePlace E) (a : n) :
+      decreasingPosition (l w) a = p w a ∧ decreasingPosition (-l w) a = (p w a).rev :=
+    decreasingPositionEquiv_spec (hl w).left a
   -- `J` is a unimodular isometry, and over a field it matches the evaluation vectors at the two
   -- numberings and intertwines `g` with its inverse transpose.
   obtain ⟨J, hJ⟩ : ∃ J : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ, GL.IsDualIsometry p J :=

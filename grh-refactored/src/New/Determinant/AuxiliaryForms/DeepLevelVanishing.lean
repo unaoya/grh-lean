@@ -627,9 +627,8 @@ theorem New.Exchange.eq_zero_of_petersson_translate_eq_zero
         (level D.gridLevelGen D.piM_dvd_gridLevelGen) h_orth hS h_large
     · exact norm_le_half_of_firstMinimum_lt h_size h_gap hl hy
         (level D.M (Dvd.intro _ D.piM_mul_star)) hS h_small
-  obtain ⟨C, hC⟩ := hy.bounded
   exact funext fun x ↦
-    norm_le_zero_iff.1 (le_of_halving hC le_rfl (fun S _ hS x ↦ .inl (half S hS x)) x)
+    norm_le_zero_iff.1 (le_of_halving hy.norm_le_formSupNorm le_rfl (fun S _ hS x ↦ .inl (half S hS x)) x)
 
 /-- Regard the supplied local points as a single archimedean point, using the target signs.
 Rewritten from `New.Exchange.exists_forall_eq_zero_of_petersson_restrict_eq_zero`. -/

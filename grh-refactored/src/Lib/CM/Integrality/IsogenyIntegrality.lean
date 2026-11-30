@@ -19,7 +19,7 @@ coefficients.
 * `New.CMLattice.rescale_translatedY_mem_integralSeriesRing`: an isogeny pulls `y` back to an
   integral series in `y`.
 * `New.CMLattice.norm_le_one_of_mapsTo_lattice`: the multiplier of an isogeny is integral at `p`.
-* `New.CMLattice.exists_rescale_twistedTranslate_eq_theta_pow_mul`: the pull-back of a torsion
+* `New.CMLattice.rescale_twistedTranslate_thetaTaylorQuotient_spec`: the pull-back of a torsion
   translate of `θ`.
 
 The pull-back statements rest on the integrality principle for sections with integral torsion
@@ -54,8 +54,9 @@ lemma exists_rescale_eq_theta_pow_mul {C' : CMLattice d} {a : ℂ} {N n : ℕ} {
   -- The pull-back `G(a z)` is a section of degree `n N` with integral torsion values.
   have h_int : C.HasIntegralValues (p := p) (n * N) fun z : ℂ ↦ G (a * z) :=
     hG_int.comp_isogeny h_isog
+  refine ⟨C.thetaTaylorQuotient (n * N) (fun z ↦ G (a * z)), ?_⟩
   simpa only [taylorVia, taylorAtZero_comp_mul, rescale_map, pow_mul'] using
-    C.exists_taylorVia_eq_theta_pow_mul (C.comp_mul_mem_sections h_isog hG_mem) h_int
+    C.thetaTaylorQuotient_spec (C.comp_mul_mem_sections h_isog hG_mem) h_int
 
 /-- Let multiplication by `a` be an isogeny of degree `N` from the lattice `Λ` of `C` to the lattice
 `Λ'` of `C'`, and let `θ` be the normalised theta function of degree one. Then the series of
@@ -143,11 +144,14 @@ lattice `Λ` to itself, and let `δ v ∈ Λ`. Let `T_v θ = C.twistedTranslate 
 `z ↦ exp(-π (z v̄ + |v|²/2) / A) θ(z + v)` with `A` the area of `Λ`. Then the series of
 `(T_v θ)(δ̄ z)` (Taylor series at `0`, mapped to `ℂ_[p]` by `ιₚ`) is the `N`-th power of that of
 `θ` times an element of `C.integralSeriesRing`, the ring of integral power series in the series of
-`y_Λ = C.translatedY`. -/
-lemma exists_rescale_twistedTranslate_eq_theta_pow_mul {δ v : ℂ} {N : ℕ}
+`y_Λ = C.translatedY`.
+Rewritten from `New.CMLattice.exists_rescale_twistedTranslate_eq_theta_pow_mul`. -/
+lemma rescale_twistedTranslate_thetaTaylorQuotient_spec {δ v : ℂ} {N : ℕ}
     (h_isog : C.IsIsogeny C.periodPair (conj δ) N) (hδ₀ : δ ≠ 0) (hv : δ * v ∈ C.Λ) :
-    ∃ R ∈ C.integralSeriesRing, (taylorVia ιₚ (C.twistedTranslate 1 v C.θ)).rescale (ιₚ (conj δ)) =
-      taylorVia ιₚ C.θ ^ N * R := by
+    let R : ℂ_[p]⟦X⟧ := C.thetaTaylorQuotient N (fun z ↦ C.twistedTranslate 1 v C.θ (conj δ * z))
+    R ∈ C.integralSeriesRing ∧
+      (taylorVia ιₚ (C.twistedTranslate 1 v C.θ)).rescale (ιₚ (conj δ)) =
+        taylorVia ιₚ C.θ ^ N * R := by
   -- The function is a section of degree `N = δ δ̄`. It is a pull-back of a translate of `θ` by a
   -- torsion point, so its torsion values are integral.
   have ⟨h_maps, h_degree⟩ : (∀ x ∈ C.periodPair.lattice, conj δ * x ∈ C.periodPair.lattice) ∧
@@ -165,6 +169,6 @@ lemma exists_rescale_twistedTranslate_eq_theta_pow_mul {δ v : ℂ} {N : ℕ}
     simpa only [one_mul] using (C.hasIntegralValues_theta.translate h_torsion).comp_isogeny h_isog
   -- The Taylor series of `z ↦ f (c z)` is that of `f` rescaled by `c`.
   simpa only [taylorVia, taylorAtZero_comp_mul, rescale_map] using
-    C.exists_taylorVia_eq_theta_pow_mul (C.twistedTranslate_comp_mem h_isog hv) h_int
+    C.thetaTaylorQuotient_spec (C.twistedTranslate_comp_mem h_isog hv) h_int
 
 end New.CMLattice

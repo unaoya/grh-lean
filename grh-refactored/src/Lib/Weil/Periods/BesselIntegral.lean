@@ -399,21 +399,19 @@ private lemma integral_add_sub_quotMean_eq_zero {q : Type*} [Fintype q] {F : (q 
   rw [← quotMean_translate hF, ← average_quotMeasure_eq_quotMean _ volume periodic,
     integral_sub_average]
 
-/-- Integration over `B = Y.besselGroup` modulo its rational points reduces to `U(X)`. Let `v`
-embed `q` into the basis indices of grade `1` (there is at most one, so `q` has at most one
-element), and let `row n` be the adelic vector with entry `Y.genericConst` times `(n - 1) (v j, x)`
-at `(j, x)`, for `n` in rational coordinates and `x` a basis vector of `X`. There is one constant
-`κ` such that `∫ φ = κ * ∫ M` for all `φ`, `f`, `M` with
-(a) `φ : B → ℂ` continuous and left invariant under the rational points `Y.ratBessel` of `B`;
-(b) `φ (n * a) = f a (row n)` for `n` unipotent and `a` in `U(X)`;
-(c) each `f a` continuous and periodic under the rational vectors, with mean `M a` over the
-adelic vectors modulo the rational ones;
-(d) `M` continuous and left invariant under the rational points of `U(X)`. -/
-lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
+/-- The factor for descending a Bessel integral, evaluated on the constant function one.
+Rewritten from `integral_besselMeasure_eq_of_mean`. -/
+noncomputable def besselMeasureMeanFactor : ℝ :=
+  Y.besselMeasure.real Set.univ / (stdSpace E X).quotMeasure.real Set.univ
+
+/-- The Bessel mean integrates with the quotient-measure ratio.
+Rewritten from `integral_besselMeasure_eq_of_mean`. -/
+lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     let row (n : G E ε) (p : q × X) : 𝔸 E :=
       ↑Y.genericConst * (V.ratCoordMatrix n - 1) (v p.fst) (Y.indexEquiv (.inl p.snd))
-    ∃ κ : ℂ, ∀ {φ : Y.besselGroup → ℂ} {f : G E (1 : X → ℤˣ) → (q × X → 𝔸 E) → ℂ}
+    let c := Y.besselMeasureMeanFactor
+    ∀ {φ : Y.besselGroup → ℂ} {f : G E (1 : X → ℤˣ) → (q × X → 𝔸 E) → ℂ}
       {M : G E (1 : X → ℤˣ) → ℂ},
       (φ_inv : (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft φ) → (φ_cont : Continuous φ) →
       (φ_eq : ∀ (n : G E ε) (hn : n ∈ Y.unipotent) (a : G E (1 : X → ℤˣ)),
@@ -423,11 +421,11 @@ lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
         quotMean (ratVectors E (q × X)) (f a) = M a) →
       (M_cont : Continuous M) → (M_inv : (stdSpace E X).Γ.FixesLeft M) →
       ∫ r : Y.besselGroup, φ r ∂Y.besselMeasure =
-        κ * ∫ a : G E (1 : X → ℤˣ), M a ∂(stdSpace E X).quotMeasure := by
+        (c : ℂ) * ∫ a : G E (1 : X → ℤˣ), M a ∂(stdSpace E X).quotMeasure := by
   -- Let `pr : Y.besselGroup → U(X)` be the projection. Averaging `φ - M ∘ pr` over the Eichler maps
   -- `u b` gives 0, so its integral for `Y.besselMeasure` vanishes; and `M ∘ pr` integrates to a
   -- multiple of `∫ M`.
-  intro row
+  intro row c
   let pr := Y.besselProj
   have unip_part := Y.mul_inv_inclX_besselProj_mem_unipotent
   have mem_unip := Y.mem_unipotent_iff_besselProj_eq_one
@@ -442,15 +440,25 @@ lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
   have unimodular : (haar : Measure S).IsMulRightInvariant :=
     Y.isMulRightInvariant_haar_comap_Gamma pr_rat
   -- `∫ M ∘ pr = κ • ∫ M`, so it remains to see `∫ φ = ∫ M ∘ pr`.
-  obtain ⟨κ, push⟩ : ∃ κ : ℝ, ∀ F : G E (1 : X → ℤˣ) → ℂ, Measurable F →
-      (stdSpace E X).Γ.FixesLeft F →
-      ∫ r : Y.besselGroup, F (pr r) ∂Y.besselMeasure = κ • ∫ a, F a ∂(stdSpace E X).quotMeasure :=
-    exists_integral_comp_quotMeasure_eq_smul (V := ℂ) (Γ := (stdSpace E X).Γ)
-      (Y.ratBessel.subgroupOf Y.besselGroup) volume haar
-      Y.continuous_besselProj
-      (fun a ↦ ⟨⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩, Y.besselProj_inclX a⟩) pr_rat
-  refine ⟨κ, fun {φ f M} φ_inv φ_cont φ_eq f_mean M_cont M_inv ↦
-    .trans ?_ (push M M_cont.measurable M_inv)⟩
+  let κ := quotientPullbackScale (Γ := (stdSpace E X).Γ)
+    (Y.ratBessel.subgroupOf Y.besselGroup) volume haar pr
+  have push := integral_comp_quotMeasure_eq_smul (V := ℂ) (Γ := (stdSpace E X).Γ)
+    (Y.ratBessel.subgroupOf Y.besselGroup) volume haar
+    Y.continuous_besselProj
+    (fun a ↦ ⟨⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩, Y.besselProj_inclX a⟩) pr_rat
+  change (∀ F : G E (1 : X → ℤˣ) → ℂ, Measurable F → (stdSpace E X).Γ.FixesLeft F →
+    ∫ r : Y.besselGroup, F (pr r) ∂Y.besselMeasure =
+      κ • ∫ a, F a ∂(stdSpace E X).quotMeasure) at push
+  have h_one := push (fun _ ↦ (1 : ℂ)) measurable_const (fun _ _ _ ↦ rfl)
+  have h_real : Y.besselMeasure.real Set.univ = κ * (stdSpace E X).quotMeasure.real Set.univ := by
+    simpa [integral_const, Complex.real_smul, ← Complex.ofReal_mul] using congrArg Complex.re h_one
+  have h_measure : (stdSpace E X).quotMeasure Set.univ ≠ 0 :=
+    fun h ↦ NeZero.ne (stdSpace E X).quotMeasure (measure_univ_eq_zero.1 h)
+  have h_divisor : (stdSpace E X).quotMeasure.real Set.univ ≠ 0 := by
+    exact ENNReal.toReal_ne_zero.2 ⟨h_measure, measure_ne_top _ _⟩
+  have h_coeff : κ = c := (eq_div_iff h_divisor).2 h_real.symm
+  intro φ f M φ_inv φ_cont φ_eq f_mean M_cont M_inv
+  refine .trans ?_ (by simpa [h_coeff, Complex.real_smul] using push M M_cont.measurable M_inv)
   have M_comp_pr_inv : (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft (fun r ↦ M (pr r)) := by
     intro γ hγ r
     show M (pr (γ * r)) = M (pr r)
@@ -504,6 +512,34 @@ lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
   obtain ⟨f_periodic, f_quotMean⟩ := f_mean (pr r)
   rw [← f_quotMean]
   exact integral_add_sub_quotMean_eq_zero f_periodic (row n)
+
+/-- Integration over `B = Y.besselGroup` modulo its rational points reduces to `U(X)`. Let `v`
+embed `q` into the basis indices of grade `1` (there is at most one, so `q` has at most one
+element), and let `row n` be the adelic vector with entry `Y.genericConst` times `(n - 1) (v j, x)`
+at `(j, x)`, for `n` in rational coordinates and `x` a basis vector of `X`. There is one constant
+`κ` such that `∫ φ = κ * ∫ M` for all `φ`, `f`, `M` with
+(a) `φ : B → ℂ` continuous and left invariant under the rational points `Y.ratBessel` of `B`;
+(b) `φ (n * a) = f a (row n)` for `n` unipotent and `a` in `U(X)`;
+(c) each `f a` continuous and periodic under the rational vectors, with mean `M a` over the
+adelic vectors modulo the rational ones;
+(d) `M` continuous and left invariant under the rational points of `U(X)`.
+HANDOFF: use `besselMeasureMeanFactor` and `integral_besselMeasure_eq_of_mean_spec`. -/
+lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
+    (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
+    let row (n : G E ε) (p : q × X) : 𝔸 E :=
+      ↑Y.genericConst * (V.ratCoordMatrix n - 1) (v p.fst) (Y.indexEquiv (.inl p.snd))
+    ∃ κ : ℂ, ∀ {φ : Y.besselGroup → ℂ} {f : G E (1 : X → ℤˣ) → (q × X → 𝔸 E) → ℂ}
+      {M : G E (1 : X → ℤˣ) → ℂ},
+      (φ_inv : (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft φ) → (φ_cont : Continuous φ) →
+      (φ_eq : ∀ (n : G E ε) (hn : n ∈ Y.unipotent) (a : G E (1 : X → ℤˣ)),
+        φ (⟨n, Y.unipotent_le_besselGroup hn⟩ * ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩) =
+          f a (row n)) →
+      (f_mean : ∀ a : G E (1 : X → ℤˣ), IsContPeriodic (ratVectors E (q × X)) (f a) ∧
+        quotMean (ratVectors E (q × X)) (f a) = M a) →
+      (M_cont : Continuous M) → (M_inv : (stdSpace E X).Γ.FixesLeft M) →
+      ∫ r : Y.besselGroup, φ r ∂Y.besselMeasure =
+        κ * ∫ a : G E (1 : X → ℤˣ), M a ∂(stdSpace E X).quotMeasure :=
+  ⟨Y.besselMeasureMeanFactor, Y.integral_besselMeasure_eq_of_mean_spec v⟩
 
 end New.Grading
 

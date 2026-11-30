@@ -148,10 +148,10 @@ variable {E : Type*} [Field E] [NumberField E]
 /-- The values of the character `ψf E` of the finite adeles are roots of unity. -/
 lemma isOfFinOrder_ψf (x : 𝔸f E) : IsOfFinOrder (ψf E x : ℂ) := by
   -- some positive multiple `N * x` is integral, so the `N`-th power of `ψf E x` is one
-  obtain ⟨N, hN, h_mem⟩ : ∃ N : ℕ, N ≠ 0 ∧ (N : 𝔸f E) * x ∈ Ô E := by
-    simpa using exists_forall_mul_mem_Ô ![x]
+  let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+  obtain ⟨hN, h_mem⟩ := minimumCommonDenominator_spec (fun _ : Unit ↦ x)
   refine isOfFinOrder_iff_pow_eq_one.2 ⟨N, hN.bot_lt, ?_⟩
-  rw [← Circle.coe_pow, ← map_nsmul_eq_pow, nsmul_eq_mul, ψf_eq_one_of_mem h_mem, Circle.coe_one]
+  rw [← Circle.coe_pow, ← map_nsmul_eq_pow, nsmul_eq_mul, ψf_eq_one_of_mem (h_mem ()), Circle.coe_one]
 
 @[fun_prop]
 lemma continuous_ψf : Continuous (ψf E) := by
@@ -291,9 +291,9 @@ lemma exists_eq_Φ_of_forall_sum_re_rat {z : InfinitePlace E → ℂ}
   let ι : Type _ := Module.Free.ChooseBasisIndex ℤ (𝓞 E)
   let v : Module.Basis ι ℚ E := integralBasis E
   obtain ⟨c, hz⟩ : ∃ c : ι → ℝ, ∀ w : InfinitePlace E, z w = ∑ i : ι, c i * Φ w (v i) := by
-    obtain ⟨e, he⟩ : ∃ e : mixedEmbedding.mixedSpace E ≃ₗ[ℝ] (InfinitePlace E → ℂ),
-        ∀ x : E, e (mixedEmbedding E x) = fun w : InfinitePlace E ↦ Φ w x :=
-      exists_mixedEquiv.imp fun _ ↦ And.right
+    let e := mixedEquiv (E := E)
+    have he (x : E) : e (mixedEmbedding E x) = fun w ↦ Φ w x :=
+      (mixedEquiv_spec (E := E)).2 x
     let β : Module.Basis ι ℝ (InfinitePlace E → ℂ) := (mixedEmbedding.latticeBasis E).map e
     have hβ (i : ι) (w : InfinitePlace E) : β i w = Φ w (v i) := by simp [β, v, ι, he]
     exact ⟨β.repr z, fun w ↦ by simpa [hβ] using (congrFun (β.sum_repr z) w).symm⟩

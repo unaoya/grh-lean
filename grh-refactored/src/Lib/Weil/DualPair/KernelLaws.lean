@@ -21,9 +21,7 @@ translations, seesaw identities, negation, passing to a smaller ideal and relabe
   a scalar; `New.modDatum_factor`, `New.modKernel_factor`: passing to a smaller ideal.
 * `New.modKernel_block_right`, `New.modKernel_sum_right`, `New.modKernel_sum_left`,
   `New.Rows.modKernelStdSpace_block`: seesaw identities, the kernel of a direct sum at block
-  diagonal elements is a product; `New.stdKernel_sum_right`, `New.stdKernel_sum_left`: the same with
-  standard characters; `New.stdKernel` S T 𝔪 is `New.modKernel` S T (stdChar s) (stdChar s') 𝔪, with
-  s, s′ the signs of S, T.
+  diagonal elements is a product. `New.stdKernel` S T 𝔪 uses the standard characters of S and T.
 
 Notions from other files:
 * `New.pairWeil`: The representation ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(`onHom` (g, h)); the
@@ -310,28 +308,6 @@ lemma modKernel_sum_left (a' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing →
   -- `θ` and `pairWeil` are multiplicative for `boxProd`.
   simp only [modKernel, pairTheta]
   rw [← h_datum, pairWeil_boxProd_source, theta_boxProd_source]
-
-/-- Sums in the second space, with standard characters (`New.stdKernel`): the kernel of (S, T ⊕ V)
-for the product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is
-θ^{S,T}[Ψ,P](g,h) · θ^{S,V}[Ψ′,P′](g,h′). This is a special case of `New.modKernel_sum_right`. -/
-lemma stdKernel_sum_right (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (Ψ' : Matrix n₁ n 𝔪.ResidueRing → ℂ)
-    (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (P' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ)
-    (g : G E s) (h : G E s') (h' : G E s₁) :
-    stdKernel S (T.sum V) 𝔪 (fun x : Matrix (n' ⊕ n₁) n 𝔪.ResidueRing ↦ Ψ x.toRows₁ * Ψ' x.toRows₂)
-        (renameRowsCols Sum.inl id P * renameRowsCols Sum.inr id P') g (G.sum (h, h')) =
-      stdKernel S T 𝔪 Ψ P g h * stdKernel S V 𝔪 Ψ' P' g h' := by
-  rw [stdKernel, stdChar_sum, modKernel_sum_right]
-
-/-- Sums in the first space, with standard characters (`New.stdKernel`): the kernel of (S ⊕ V, T)
-for the product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is
-θ^{S,T}[Ψ,P](g,h) · θ^{V,T}[Ψ′,P′](g′,h). This is a special case of `New.modKernel_sum_left`. -/
-lemma stdKernel_sum_left (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (Ψ' : Matrix n' n₁ 𝔪.ResidueRing → ℂ)
-    (P : MvPolynomial (InfinitePlace E × n' × n) ℂ)
-    (P' : MvPolynomial (InfinitePlace E × n' × n₁) ℂ) (g : G E s) (g' : G E s₁) (h : G E s') :
-    stdKernel (S.sum V) T 𝔪 (fun x : Matrix n' (n ⊕ n₁) 𝔪.ResidueRing ↦ Ψ x.toCols₁ * Ψ' x.toCols₂)
-        (renameRowsCols id Sum.inl P * renameRowsCols id Sum.inr P') (G.sum (g, g')) h =
-      stdKernel S T 𝔪 Ψ P g h * stdKernel V T 𝔪 Ψ' P' g' h := by
-  rw [stdKernel, stdChar_sum, modKernel_sum_left]
 
 /-! ### Negation -/
 

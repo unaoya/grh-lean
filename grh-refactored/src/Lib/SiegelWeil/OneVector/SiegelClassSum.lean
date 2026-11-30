@@ -254,7 +254,10 @@ lemma New.exists_fundamentalDomain_real {E : Type} [Field E] [CMType E] [WeilDat
     simpa [← add_mul, ← map_add, sub_add_sub_comm, ← trace_maximalRealSubfield_eq_add_star, ι_snd,
       R,
       z.2.star_eq] using add_mem ha (star_mem_Ô ha)
-  obtain ⟨e, he, h_re⟩ := exists_mixedEquiv_maximalRealSubfield (E := E)
+  let σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal} :=
+    (IsCMField.equivInfinitePlace E).trans (Equiv.subtypeUnivEquiv IsTotallyReal.isReal).symm
+  let e := mixedEquivMaximalRealSubfield σ
+  obtain ⟨he, h_re⟩ := mixedEquivMaximalRealSubfield_spec σ (by simp [σ, ← InfinitePlace.comap_mk, mk_Φ])
   obtain ⟨Ω, hΩ, h_bdd, h_vol, h_unique⟩ :=
     exists_fundDomain_prod ι (selfAdjointCodifferent E 1) J h_meet
     h_span e he fun a ↦ (h_re a).trans (funext fun v ↦ (ι_fst a v).symm)
@@ -525,11 +528,13 @@ lemma New.SiegelWeil.exists_mixedValue_eq_gaussian_mul {E κ : Type} [Field E] [
   let g := D.adaptedPoint (star t • 1) frameEquiv h_signs
   have hg : D.IsAdapted g (star t • 1) := (D.adaptedPoint_spec (star t • 1) frameEquiv h_signs).1
   let V := (hyperbolicSpace E Unit).hom (stdSpace E κ)
-  obtain ⟨c, hc, h_vac⟩ : ∃ c : ℂ, c ≠ 0 ∧ ∀ x : κ × Unit → 𝔸 E,
-    Splitting.slice x (V.ω g V.vacElem) =
-      (c * (‖vacuumFn ((star t • 1)ᴴ *ᵥ x)‖ : ℂ) ^ 2) •
-        ((stdSpace E Empty).hom (stdSpace E κ)).vacElem :=
-    hg.slice_omega_vacElem
+  let c := D.sliceVacuumCoefficient g
+  have hc : c ≠ 0 := hg.sliceVacuumCoefficient_ne_zero
+  have h_vac (x : κ × Unit → 𝔸 E) :
+      D.slice x (V.ω g V.vacElem) =
+        (c * (‖vacuumFn ((star t • 1)ᴴ *ᵥ x)‖ : ℂ) ^ 2) •
+          ((stdSpace E Empty).hom (stdSpace E κ)).vacElem :=
+    hg.sliceVacuumCoefficient_spec x
   refine ⟨c⁻¹ • ϱ _ (D.lAdelic *ᵥ fun i ↦ (0, -z i.1)) (ω _ g (vacElem _)), funext fun x ↦ ?_⟩
   -- The source term is the mixed term at `x` read as a vector, which `h_vac` evaluates.
   have h_source : (hyperbolicSplitting E Unit).homSlice (stdSpace E κ) x =

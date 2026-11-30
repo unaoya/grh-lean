@@ -27,7 +27,7 @@ of x and y at 0.
 * `New.CMLattice.comp_mul_mem_sections`, `New.CMLattice.twistedTranslate_comp_mem`: for d a
   prime ≡ 7 mod 8, sections pull back along isogenies z ↦ az, and z ↦ (T_uθ)(δ̄z) is a section of
   degree N when z ↦ δ̄z is a degree-N isogeny of C to itself and δu lies in Λ.
-* `New.CMLattice.exists_mul_eq_of_mem_sections`: division by a section z ↦ (T_uθ)(az) with a ≠ 0,
+* `New.CMLattice.sectionQuotient_spec`: division by a section z ↦ (T_uθ)(az) with a ≠ 0,
   where T_u = `D.twistedTranslate 1 u` and θ belong to a CM datum D. The zeros of such a section are
   simple (`New.CMLattice.deriv_twistedTranslate_theta_comp_mul_ne_zero`).
 * `New.CMLattice.monomialDeg`, `New.CMLattice.monomialSection`: the degree a + 2b + 3c of a triple
@@ -714,25 +714,33 @@ lemma differentiable_ite_deriv_div_deriv {f g : ℂ → ℂ} (hf : Differentiabl
   · refine ((hf z).div (hg z) hz).congr_of_eventuallyEq ?_
     filter_upwards [(hg z).continuousAt.eventually_ne hz] with w hw using ite_eq_right hw
 
+open scoped Classical in
+/-- The quotient of two sections, with the derivative ratio at a simple zero of the denominator.
+Rewritten from `New.CMLattice.exists_mul_eq_of_mem_sections`. -/
+noncomputable def sectionQuotient (f g : ℂ → ℂ) (z : ℂ) : ℂ :=
+  if g z = 0 then deriv f z / deriv g z else f z / g z
+
 /-- Let g be a section of degree m of C of the form g(z) = (T_uθ)(az), where a ≠ 0, T_u =
 `D.twistedTranslate 1 u`, and θ belongs to an arbitrary CM datum D, not necessarily C. A section f
 of degree m + k that vanishes at every zero of g is c·g for a section c of degree k. This is stated
 with c in any subspace S that contains the sections of degree k, so that a known bound on these
 (`New.CMLattice.sections_zero_le_const`, or `New.CMLattice.sections_le_span_monomialSection` in its
-induction) can be passed directly. -/
-lemma exists_mul_eq_of_mem_sections {e : ℕ} (D : CMLattice e) (u : ℂ) {m k : ℕ}
+induction) can be passed directly.
+Rewritten from `New.CMLattice.exists_mul_eq_of_mem_sections`. -/
+lemma sectionQuotient_spec {e : ℕ} (D : CMLattice e) (u : ℂ) {m k : ℕ}
     {S : Submodule ℂ (ℂ → ℂ)} {f g : ℂ → ℂ} {a : ℂ} (hS : C.sections k ≤ S) (hg : g ∈ C.sections m)
     (hf : f ∈ C.sections (m + k)) (ha : a ≠ 0)
     (hg_eq : g = fun z : ℂ ↦ D.twistedTranslate 1 u D.θ (a * z))
-    (h_zero : ∀ z : ℂ, g z = 0 → f z = 0) : ∃ c ∈ S, c * g = f := by
+    (h_zero : ∀ z : ℂ, g z = 0 → f z = 0) :
+    sectionQuotient f g ∈ S ∧ sectionQuotient f g * g = f := by
   have h_simple (z : ℂ) (hz : g z = 0) : deriv g z ≠ 0 := by
     simpa only [hg_eq] using D.deriv_twistedTranslate_theta_comp_mul_ne_zero u ha
       (by rwa [hg_eq] at hz)
   obtain ⟨f_diff, f_add⟩ := C.mem_sections_iff.1 hf
   obtain ⟨g_diff, g_add⟩ := C.mem_sections_iff.1 hg
-  let c : ℂ → ℂ := fun z : ℂ ↦ if g z = 0 then deriv f z / deriv g z else f z / g z
-  have hc : Differentiable ℂ c := differentiable_ite_deriv_div_deriv f_diff g_diff h_simple h_zero
-  refine ⟨c, hS (C.mem_sections_iff.2 ⟨hc, fun l hl z ↦ ?_⟩), funext fun z ↦ ?_⟩
+  have hc : Differentiable ℂ (sectionQuotient f g) :=
+    differentiable_ite_deriv_div_deriv f_diff g_diff h_simple h_zero
+  refine ⟨hS (C.mem_sections_iff.2 ⟨hc, fun l hl z ↦ ?_⟩), funext fun z ↦ ?_⟩
   · -- The factors `j ^ (m + k)` and `j ^ m` divide, for the values and for the derivatives.
     set j : ℂ := C.multiplier l * cexp (C.hermitianForm l z + C.hermitianForm l l / 2) with hj
     have hj_ne : j ^ m ≠ 0 :=
@@ -741,13 +749,13 @@ lemma exists_mul_eq_of_mem_sections {e : ℕ} (D : CMLattice e) (u : ℂ) {m k :
       rw [pow_add, mul_assoc, mul_div_mul_left _ _ hj_ne, mul_div_assoc]
     have h_iff : g (z + l) = 0 ↔ g z = 0 := by rw [g_add l hl, ← hj, mul_eq_zero_iff_left hj_ne]
     by_cases hz : g z = 0
-    · simp only [c, ite_eq_left hz, ite_eq_left (h_iff.2 hz),
+    · simp only [sectionQuotient, ite_eq_left hz, ite_eq_left (h_iff.2 hz),
         C.deriv_add_of_mem_sections hf hl (h_zero z hz), C.deriv_add_of_mem_sections hg hl hz,
           ← hj, h_div]
-    · simp only [c, ite_eq_right hz, ite_eq_right (mt h_iff.1 hz), f_add l hl, g_add l hl,
-        ← hj, h_div]
+    · simp only [sectionQuotient, ite_eq_right hz, ite_eq_right (mt h_iff.1 hz)]
+      rw [f_add l hl, g_add l hl, ← hj, h_div]
   · -- At a zero of `g` both sides vanish by `h_zero`; elsewhere the quotient is `f z / g z`.
-    grind [Pi.mul_apply]
+    grind [sectionQuotient, Pi.mul_apply]
 
 /-- The monomial σ^{2b}·G^c, with G = `New.CMLattice.translatedYThetaCube`, has no factor θ and does
 not vanish at the zero −t of θ. -/
@@ -815,9 +823,9 @@ lemma sections_le_span_monomialSection (m : ℕ) :
     have g_neg_t : g (-C.t) = 0 := by simp [g, c, e₀_ne, -monomialSection]
     have g_zero (z : ℂ) (hz : C.θ z = 0) : g z = 0 := by
       simpa [g_neg_t] using (C.mem_sections_iff.1 hg).2 (z + C.t) (C.theta_eq_zero_iff.1 hz) (-C.t)
-    obtain ⟨q, hq_span, hq⟩ :
-        ∃ q ∈ span ℂ (C.monomialSection '' spanningExponents (m + 1)), q * C.θ = g :=
-      C.exists_mul_eq_of_mem_sections C 0 ih C.theta_mem hg one_ne_zero (by simp) g_zero
+    let q := sectionQuotient g C.θ
+    obtain ⟨hq_span, hq⟩ := C.sectionQuotient_spec C 0 ih C.theta_mem hg one_ne_zero (by simp) g_zero
+    change q * C.θ = g at hq
     rw [show f = q * C.θ + c • C.monomialSection e₀ by rw [hq, sub_add_cancel]]
     exact add_mem (C.mul_theta_mem_span_monomialSection hq_span)
       (smul_mem _ c (subset_span ⟨e₀, ⟨by lia, e₀_deg⟩, rfl⟩))

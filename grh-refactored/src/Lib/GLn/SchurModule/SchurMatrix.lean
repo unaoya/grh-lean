@@ -2,6 +2,7 @@ module
 
 public import Lib.GLn.SchurModule.MinorBasis
 public import Lib.General.Groups.CongruenceSubgroups
+public import Mathlib.Data.Fintype.Inv
 
 /-!
 # Schur matrices, the standard basis of ∇, its weights and the highest vector
@@ -902,50 +903,51 @@ lemma map_nablaBasis_eq_map_weylKernel_mul_weylEval [DecidableEq Φ]
   have h_mem : (i τ).val k j s ∈ A := (sum_tableauWeight_le i τ A).2 h_ge k j s (by simp [A])
   exact h_le.not_gt (by simpa [A] using h_mem)
 
-/-- One place (Φ = Unit) with a row type m of size |m| > 1, and column multiplicities k with
-k(1) = a and k(h) = 0 for 1 < h < |m|: the shape is one row of length a. `New.WeylIndexFamily`
-indexes the basis `nablaBasis` b, and S_k(z) (`New.schur`) is the matrix whose row i holds chosen
-coordinates of b_i(z y) in the family b_j(y)·det(y)^d. Let q : σ ≃ m be a bijection. Then there is a
-bijection φ from these basis indices to the exponents of degree a in σ (`New.Monomials`) such that,
-for all complex c and square z, c^a·S_k(z)_{ij} is the (φ j, φ i) entry of the a-th symmetric power
-`New.symPowMatrix` of c·zᵀ reindexed along q. -/
-lemma exists_equiv_schur_one_row_eq_symPowMatrix {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+/-- The number of boxes in a one-row diagram is its width. -/
+lemma oneRowBoxCount {a : ℕ} {m : Type} [Fintype m] {k : ℕ → ℕ}
+    (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
+    ∑ h ∈ range (card m), h * k h = a := by
+  grind [sum_eq_ite 1]
+
+/-- Count how often each letter occurs in the row.
+Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+noncomputable def oneRowMonomial {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)
+    (i : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k)) : Monomials σ a :=
+  ⟨∑ h, ∑ j, ∑ s, Finsupp.single (q.symm ((i ()).val h j s)) 1,
+    by simp [sum_comm (γ := σ), ← oneRowBoxCount h_card h_k_eq, sum_range, mul_comm]⟩
+
+/-- Each one-row basis polynomial is the monomial of its counts in the first column.
+Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+lemma oneRowMonomial_nablaBasis {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)
+    (i : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k)) :
+    nablaBasis ℂ (fun _ ↦ m) (fun () ↦ k) i =
+      bind₁ (fun b ↦ X (⟨(), q b⟩, 0)) (monomial (oneRowMonomial q h_card h_k_eq i) 1) := by
+  simp [oneRowMonomial, nablaBasis, monomial_sum_one, ← X.eq_1, tableauPoly, minor]
+  congr! with ⟨_ | _ | _⟩
+  · simp [univ_eq_empty]
+  · simp
+  · grind [cases Fin]
+
+/-- The standard one-row basis visits every monomial of the given degree exactly once. -/
+lemma oneRowMonomial_bijective {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
     [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
     (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
-    ∃ φ : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k) ≃ Monomials σ a,
-      ∀ (c : ℂ) (z : Matrix m m ℂ) (i j : WeylIndexFamily (fun _ : Unit ↦ m) fun _ : Unit ↦ k),
-        c ^ a * schur (fun () ↦ k) (fun _ ↦ z) i j =
-          symPowMatrix a (c • zᵀ.submatrix q q) (φ j) (φ i) := by
-  -- Only columns of height `1` count, so each basis vector is a monomial of degree `a` in the
-  -- first column of variables, and all such monomials occur. In this basis `schur` is the matrix
-  -- of a linear substitution on forms of degree `a`.
-  have h_size : ∑ h ∈ range (card m), h * k h = a := by grind [sum_eq_ite 1]
-  have h_monomial (i : WeylIndexFamily (fun _ : Unit ↦ m) fun () ↦ k) :
-      ∃ d : Monomials σ a,
-        nablaBasis ℂ (fun _ ↦ m) (fun () ↦ k) i =
-          bind₁ (fun b ↦ X (⟨(), q b⟩, 0)) (monomial d 1) := by
-    -- The exponent of `b` is the number of entries of the filling equal to `q b`.
-    refine ⟨⟨∑ h, ∑ j, ∑ s, Finsupp.single (q.symm ((i ()).val h j s)) 1, ?_⟩, ?_⟩
-    · -- its degree is the number of boxes, `a`
-      simp [sum_comm (γ := σ), ← h_size, sum_range, mul_comm]
-    -- Unfolded, the left side is the product of the minors of the columns, the right side the
-    -- product of the variables `X (entry, 0)` over all entries.
-    simp [nablaBasis, monomial_sum_one, ← X.eq_1, tableauPoly, minor]
-    -- Compare column by column, by the height of the column: minors of size `0` and `1` are the
-    -- products of their variables, and there are no columns of height at least `2`.
-    congr! with ⟨_ | _ | _⟩
-    · -- height `0`: the empty determinant and the empty product
-      simp [univ_eq_empty]
-    · -- height `1`: a `1 × 1` determinant
-      simp
-    · -- height at least `2`: `k h = 0` by `h_k_eq`
-      grind [cases Fin]
-  choose φ hφ using h_monomial
+    Function.Bijective (oneRowMonomial q h_card h_k_eq) := by
+  let φ := oneRowMonomial q h_card h_k_eq
+  have hφ (i : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k)) :
+      nablaBasis ℂ (fun _ ↦ m) (fun () ↦ k) i =
+        bind₁ (fun b ↦ X (⟨(), q b⟩, 0)) (monomial (φ i) 1) :=
+    oneRowMonomial_nablaBasis q h_card h_k_eq i
   -- Distinct basis vectors are distinct monomials.
   have h_inj : Function.Injective φ := fun i j h_eq ↦
     (linearIndependent_nablaBasis (R := ℂ)).injective (by rw [hφ, hφ, h_eq])
-  have h_surj : Function.Surjective φ := by
-    rintro ⟨d, hd⟩
+  refine ⟨h_inj, ?_⟩
+  · rintro ⟨d, hd⟩
     -- A monomial of degree `a` in the first column is semi-invariant of the right weight.
     have h_mem : bind₁ (fun b ↦ X (⟨(), q b⟩, 0)) (monomial d 1) ∈
         nablaFamily ℂ (fun _ ↦ m) fun () ↦ k := by
@@ -975,9 +977,36 @@ lemma exists_equiv_schur_one_row_eq_symPowMatrix {a : ℕ} {m σ : Type} [Fintyp
     have h_ne : ∀ i, (φ i : σ →₀ ℕ) ≠ d := fun i h_eq ↦ h_miss ⟨i, Subtype.ext h_eq⟩
     -- With the coefficients computed, `h_coeff` reads `0 = 1`.
     simp [hφ, rename_bind₁, h_ne] at h_coeff
-  have h_bij : Function.Bijective φ := ⟨h_inj, h_surj⟩
-  refine ⟨.ofBijective φ h_bij, ?_⟩
-  intro c z i j
+
+/-- Identify the one-row Weyl basis with monomials. The inverse uses finite search for the unique
+basis index with the given counts.
+Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+noncomputable def oneRowMonomialEquiv {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
+    WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k) ≃ Monomials σ a where
+  toFun := oneRowMonomial q h_card h_k_eq
+  invFun := Fintype.bijInv (oneRowMonomial_bijective q h_card h_k_eq)
+  left_inv := Fintype.leftInverse_bijInv (oneRowMonomial_bijective q h_card h_k_eq)
+  right_inv := Fintype.rightInverse_bijInv (oneRowMonomial_bijective q h_card h_k_eq)
+
+/-- In the monomial numbering, the one-row Schur matrix is the transposed symmetric power.
+Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+lemma oneRowMonomialEquiv_spec {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)
+    (c : ℂ) (z : Matrix m m ℂ) (i j : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k)) :
+    c ^ a * schur (fun () ↦ k) (fun _ ↦ z) i j =
+      symPowMatrix a (c • zᵀ.submatrix q q)
+        (oneRowMonomialEquiv q h_card h_k_eq j) (oneRowMonomialEquiv q h_card h_k_eq i) := by
+  let φ := oneRowMonomial q h_card h_k_eq
+  have h_size := oneRowBoxCount h_card h_k_eq
+  have h_bij : Function.Bijective φ := oneRowMonomial_bijective q h_card h_k_eq
+  have hφ (i : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k)) :
+      nablaBasis ℂ (fun _ ↦ m) (fun () ↦ k) i =
+        bind₁ (fun b ↦ X (⟨(), q b⟩, 0)) (monomial (φ i) 1) :=
+    oneRowMonomial_nablaBasis q h_card h_k_eq i
+  change _ = symPowMatrix a (c • zᵀ.submatrix q q) (φ j) (φ i)
   -- The scalar `c` comes out of the Schur matrix as `c ^ a` (`schur_smul`).
   have h_scalar : c ^ a * schur (fun () ↦ k) (fun _ ↦ z) i j =
       schur (fun () ↦ k) (fun () ↦ c • z) i j := by simp [schur_smul, h_size]
@@ -994,6 +1023,24 @@ lemma exists_equiv_schur_one_row_eq_symPowMatrix {a : ℕ} {m σ : Type} [Fintyp
   -- Reindex the sum over monomials by the bijection `φ`.
   rw [← h_bij.sum_comp (fun β : Monomials σ a ↦ f.coeff β • monomial (β : σ →₀ ℕ) 1)] at h_subst
   simpa [f, hφ, monomial_eq, reindex_equiv q, symPowMatrix, linSubst, rowSubst] using h_subst
+
+/-- One place (Φ = Unit) with a row type m of size |m| > 1, and column multiplicities k with
+k(1) = a and k(h) = 0 for 1 < h < |m|: the shape is one row of length a. `New.WeylIndexFamily`
+indexes the basis `nablaBasis` b, and S_k(z) (`New.schur`) is the matrix whose row i holds chosen
+coordinates of b_i(z y) in the family b_j(y)·det(y)^d. Let q : σ ≃ m be a bijection. Then there is a
+bijection φ from these basis indices to the exponents of degree a in σ (`New.Monomials`) such that,
+for all complex c and square z, c^a·S_k(z)_{ij} is the (φ j, φ i) entry of the a-th symmetric power
+`New.symPowMatrix` of c·zᵀ reindexed along q.
+
+HANDOFF: use `oneRowMonomialEquiv` and `oneRowMonomialEquiv_spec`. -/
+lemma exists_equiv_schur_one_row_eq_symPowMatrix {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
+    [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
+    (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
+    ∃ φ : WeylIndexFamily (fun _ : Unit ↦ m) (fun () ↦ k) ≃ Monomials σ a,
+      ∀ (c : ℂ) (z : Matrix m m ℂ) (i j : WeylIndexFamily (fun _ : Unit ↦ m) fun _ : Unit ↦ k),
+        c ^ a * schur (fun () ↦ k) (fun _ ↦ z) i j =
+          symPowMatrix a (c • zᵀ.submatrix q q) (φ j) (φ i) :=
+  ⟨oneRowMonomialEquiv q h_card h_k_eq, oneRowMonomialEquiv_spec q h_card h_k_eq⟩
 
 end New
 

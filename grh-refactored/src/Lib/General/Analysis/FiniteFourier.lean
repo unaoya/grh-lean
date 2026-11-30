@@ -43,6 +43,56 @@ namespace New
 
 variable {R F a N : Type*} [CommRing R]
 
+/-- A residue character is constant on each fibre of the reduction map. -/
+private lemma residueAddChar_factorsThrough [CommRing F] {O : Subring F} {π : O →+* R}
+    {g : F} {ψ : AddChar F ℂ} (hπ_ker : ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
+    (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) :
+    Function.FactorsThrough (fun x : O ↦ ψ (g * x)) π := by
+  -- `x ↦ ψ (g * x)` is constant on the fibres of `π`, since `π x = π y` puts `g * (x - y)` in `O`.
+  intro x y hxy
+  have h_mem : g * (x - y : O).val ∈ O := (hπ_ker (x - y)).mp (by simp [hxy])
+  exact eq_of_div_eq_one <| by
+    simpa [mul_sub, map_sub_eq_div] using (hψ _).mpr h_mem 1 O.one_mem
+
+/-- Evaluate the residue character with a specified lift of each residue class.
+Rewritten from `New.exists_isPrimitive_apply_eq_of_surjective`. -/
+def residueAddCharOfSection [CommRing F] {O : Subring F} {π : O →+* R} {g : F}
+    {ψ : AddChar F ℂ} (lift : R → O) (h_lift : RightInverse lift π)
+    (hπ_ker : ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
+    (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) : AddChar R ℂ where
+  toFun r := ψ (g * (lift r).val)
+  map_zero_eq_one' := by
+    calc
+      ψ (g * (lift 0).val) = ψ (g * (0 : O).val) :=
+        residueAddChar_factorsThrough hπ_ker hψ (by simp [h_lift 0])
+      _ = 1 := by simp
+  map_add_eq_mul' r s := by
+    calc
+      ψ (g * (lift (r + s)).val) = ψ (g * (lift r + lift s).val) :=
+        residueAddChar_factorsThrough hπ_ker hψ (by
+          rw [map_add, h_lift (r + s), h_lift r, h_lift s])
+      _ = ψ (g * (lift r).val) * ψ (g * (lift s).val) := by simp [mul_add, map_add_eq_mul]
+
+/-- The character obtained from a section has the prescribed values and is primitive. -/
+lemma residueAddCharOfSection_spec [CommRing F] {O : Subring F} {π : O →+* R} {g : F}
+    {ψ : AddChar F ℂ} (lift : R → O) (h_lift : RightInverse lift π)
+    (hπ_ker : ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
+    (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) :
+    (residueAddCharOfSection lift h_lift hπ_ker hψ).IsPrimitive ∧
+      ∀ x : O, residueAddCharOfSection lift h_lift hπ_ker hψ (π x) = ψ (g * x) := by
+  let φ := residueAddCharOfSection lift h_lift hπ_ker hψ
+  have hφ (x : O) : φ (π x) = ψ (g * x) := by
+    change ψ (g * (lift (π x)).val) = ψ (g * x)
+    exact residueAddChar_factorsThrough hπ_ker hψ (h_lift (π x))
+  refine ⟨fun r hr_ne h_triv ↦ ?_, hφ⟩
+  obtain ⟨x, rfl⟩ := h_lift.surjective r
+  have h_triv_O : ∀ s ∈ O, ψ (g * x * s) = 1 := fun s hs ↦ by
+    let y : O := ⟨s, hs⟩
+    have hy : φ (π x * π y) = 1 := DFunLike.congr_fun h_triv (π y)
+    rw [← map_mul, hφ] at hy
+    simpa [y, mul_assoc] using hy
+  exact hr_ne ((hπ_ker x).mpr ((hψ _).mp h_triv_O))
+
 /-- Let `O` be a subring of `F`, `π : O → R` a surjective ring homomorphism (`hπ_surj`) with kernel
 `{x | g * x ∈ O}` (`hπ_ker`), and `ψ` an additive character of `F` such that `ψ (t * ·)` is
 trivial on `O` exactly when `t ∈ O` (`hψ`). Then `π x ↦ ψ (g * x)` is a well-defined primitive
@@ -51,30 +101,13 @@ lemma exists_isPrimitive_apply_eq_of_surjective [CommRing F] {O : Subring F} {π
     {g : F} {ψ : AddChar F ℂ} (hπ_surj : Surjective π) (hπ_ker : ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
     (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) :
     ∃ φ : AddChar R ℂ, φ.IsPrimitive ∧ ∀ x : O, φ (π x) = ψ (g * x) := by
-  -- `x ↦ ψ (g * x)` is constant on the fibres of `π`, since `π x = π y` puts `g * (x - y)` in `O`.
-  have h_factors : Function.FactorsThrough (fun x : O ↦ ψ (g * x)) π := by
-    intro x y hxy
-    have h_mem : g * (x - y : O).val ∈ O := (hπ_ker (x - y)).mp (by simp [hxy])
-    exact eq_of_div_eq_one <| by
-      simpa [mul_sub, map_sub_eq_div] using (hψ _).mpr h_mem 1 O.one_mem
-  let φ : R → ℂ := Function.extend π (fun x : O ↦ ψ (g * x)) 1
-  have hφ (x : O) : φ (π x) = ψ (g * x) := h_factors.extend_apply 1 x
-  have h_add (r s : R) : φ (r + s) = φ r * φ s := by
-    obtain ⟨x, rfl⟩ := hπ_surj r
-    obtain ⟨y, rfl⟩ := hπ_surj s
-    simp [← map_add, hφ, mul_add, map_add_eq_mul]
-  let φ' : AddChar R ℂ :=
-    { toFun := φ, map_zero_eq_one' := by simpa using hφ 0, map_add_eq_mul' := h_add }
-  -- Primitivity: if `φ (π x * ·)` is trivial then `ψ (g * x * ·)` is trivial on `O`, so `π x = 0`.
-  refine ⟨φ', fun r hr_ne h_triv ↦ ?_, hφ⟩
-  obtain ⟨x, rfl⟩ := hπ_surj r
-  have h_triv_O : ∀ s ∈ O, ψ (g * x * s) = 1 := fun s hs ↦ by
-    simpa [← map_mul, hφ, φ', mul_assoc] using DFunLike.congr_fun h_triv (π ⟨s, hs⟩)
-  exact hr_ne ((hπ_ker x).mpr ((hψ _).mp h_triv_O))
+  obtain ⟨lift, h_lift⟩ := hπ_surj.hasRightInverse
+  exact ⟨_, residueAddCharOfSection_spec lift h_lift hπ_ker hψ⟩
 
 /-- `New.exists_isPrimitive_apply_eq_of_surjective` with its two conditions on `π` joined in
 one hypothesis `hπ`: `π` is surjective, and its kernel is `{x | g * x ∈ O}`. Then `π x ↦ ψ (g * x)`
-is a well-defined primitive character of `R`. -/
+is a well-defined primitive character of `R`.
+HANDOFF: use `residueAddCharOfSection` and `residueAddCharOfSection_spec` when a section is available. -/
 lemma exists_primitive_residue_addChar [CommRing F] {O : Subring F} {π : O →+* R} {g : F}
     {ψ : AddChar F ℂ} (hπ : Surjective π ∧ ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
     (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) :
@@ -145,16 +178,28 @@ lemma Exchange.matrixFourier_matrixFourier (hψ : ψ.IsPrimitive) (f : Matrix N 
         simp [h_inner, add_eq_zero_iff_eq_neg]
     _ = f (-y) * Fintype.card (Matrix a N R) := by simp
 
+/-- Coefficients of the character expansion on matrices, given by normalized Fourier inversion.
+Rewritten from `New.exists_sum_smul_addChar_trace_eq`. -/
+noncomputable def matrixFourierCoefficients (ψ : AddChar R ℂ) (f : Matrix N a R → ℂ) :
+    Matrix a N R → ℂ :=
+  Exchange.matrixFourier ψ fun t ↦ f (-t) / card (Matrix a N R)
+
+/-- Fourier inversion expresses a function on matrices by its character coefficients. -/
+lemma sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ) :
+    ∑ u : Matrix a N R, matrixFourierCoefficients ψ f u • (fun y : Matrix N a R ↦ ψ (y * u).trace) =
+      f := by
+  funext y
+  simpa [matrixFourierCoefficients, Exchange.matrixFourier, card_ne_zero] using
+    Exchange.matrixFourier_matrixFourier hψ (fun t ↦ f (-t) / card (Matrix a N R)) y
+
 /-- For a primitive additive character ψ of a finite commutative ring R, every complex function
 f on N × a matrices over R is a linear combination of the characters y ↦ ψ(tr(yu)), for u
-ranging over the a × N matrices. -/
+ranging over the a × N matrices.
+HANDOFF: use `matrixFourierCoefficients` and `sum_smul_addChar_trace_eq`. -/
 lemma exists_sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ) :
     ∃ c : Matrix a N R → ℂ,
       ∑ u : Matrix a N R, c u • (fun y : Matrix N a R ↦ ψ (y * u).trace) = f := by
-  -- Fourier inversion: the coefficients are the transform of `t ↦ f (-t)`, normalised.
-  refine ⟨Exchange.matrixFourier ψ fun t ↦ f (-t) / card (Matrix a N R), funext fun y ↦ ?_⟩
-  simpa [Exchange.matrixFourier, card_ne_zero] using
-    Exchange.matrixFourier_matrixFourier hψ (fun t ↦ f (-t) / card (Matrix a N R)) y
+  exact ⟨_, sum_smul_addChar_trace_eq hψ f⟩
 
 /-- The first step towards the matrix Gauss sums. Let `R` be a finite commutative ring and `χ` a
 primitive multiplicative character of `R` (`IsPrimitiveMulChar`: for no nonzero `a` is `χ` trivial
@@ -229,30 +274,28 @@ lemma Exchange.matrixFourier_eq_and_star_mul_eq (hψ : ψ.IsPrimitive) (hχ : Is
       S 1 * Fintype.card (Matrix a a R) :=
   ⟨matrixFourier_eq_inv_det_mul hχ S hS, star_matrixFourier_det_mul hψ hχ S hS⟩
 
-/-- Gauss sums of square matrices over a finite ring `R`. Let `ψ` be primitive and `χ` primitive in
-the sense of `New.Exchange.IsPrimitiveMulChar`, and let `n` be the cardinality of `a`. There is a
-number `γ` with `|γ|² = #R ^ (n²)` such that every function `S` on `n × n` matrices with
-`S (g u) = χ (det g) S u` for all invertible `g` has the Fourier transform `y ↦ γ χ⁻¹(det y) S 1`,
-which is zero where `y` is not invertible.
+/-- The matrix Gauss constant is the Fourier transform of `χ ∘ det` at the identity.
+Rewritten from `New.Exchange.exists_matrixFourier_eq_mul_inv_det`. -/
+noncomputable def Exchange.matrixGaussConstant (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
+  matrixFourier ψ (fun u : Matrix a a R ↦ χ u.det) 1
 
-The value of `|γ|²` comes from Fourier inversion
-(`New.Exchange.star_matrixFourier_det_mul`), applied to `χ ∘ det`. -/
-lemma Exchange.exists_matrixFourier_eq_mul_inv_det (hψ : ψ.IsPrimitive)
+/-- The Gauss constant gives the norm and the Fourier formula of determinant-equivariant functions. -/
+lemma Exchange.matrixGaussConstant_spec (hψ : ψ.IsPrimitive)
     (hχ : IsPrimitiveMulChar χ) :
-    ∃ γ : ℂ,
-      ‖γ‖ ^ 2 = (Fintype.card R : ℝ) ^ Fintype.card a ^ 2 ∧
+    ‖matrixGaussConstant (a := a) ψ χ‖ ^ 2 = (Fintype.card R : ℝ) ^ Fintype.card a ^ 2 ∧
       ∀ S : Matrix a a R → ℂ,
         (∀ (g : GL a R) (u : Matrix a a R), S (g.val * u) = χ g.val.det * S u) →
-        ∀ y : Matrix a a R, matrixFourier ψ S y = γ * χ⁻¹ y.det * S 1 := by
+        ∀ y : Matrix a a R, matrixFourier ψ S y = matrixGaussConstant (a := a) ψ χ * χ⁻¹ y.det * S 1 := by
   -- `γ` is the transform of `χ ∘ det` at `1`; Fourier inversion gives `γ̄ Ŝ(1) = S(1) #Mₙ(R)`.
-  let γ : ℂ := matrixFourier ψ (fun u : Matrix a a R ↦ χ u.det) 1
+  let γ : ℂ := matrixGaussConstant (a := a) ψ χ
   have h_conj_mul : star γ * γ = Fintype.card (Matrix a a R) := by
-    simpa using star_matrixFourier_det_mul hψ hχ (fun u : Matrix a a R ↦ χ u.det) (by simp)
+    simpa [γ, matrixGaussConstant] using
+      star_matrixFourier_det_mul hψ hχ (fun u : Matrix a a R ↦ χ u.det) (by simp)
   have h_card : Fintype.card (Matrix a a R) = Fintype.card R ^ Fintype.card a ^ 2 := by
     rw [Fintype.card_congr Matrix.of.symm, Fintype.card_fun, Fintype.card_fun, ← pow_mul, sq]
   have h_norm : ‖γ‖ ^ 2 = card (Matrix a a R) := by simpa [sq] using congrArg norm h_conj_mul
   have h_ne : star γ ≠ 0 := left_ne_zero_of_mul (h_conj_mul.trans_ne (by simp))
-  refine ⟨γ, by rw [h_norm, h_card, Nat.cast_pow], fun S hS y ↦ ?_⟩
+  refine ⟨by rw [h_norm, h_card, Nat.cast_pow], fun S hS y ↦ ?_⟩
   obtain ⟨h_formula, h_inversion⟩ :
       (∀ y : Matrix a a R, matrixFourier ψ S y = χ⁻¹ y.det * matrixFourier ψ S 1) ∧
         star γ * matrixFourier ψ S 1 = S 1 * Fintype.card (Matrix a a R) :=
@@ -260,5 +303,23 @@ lemma Exchange.exists_matrixFourier_eq_mul_inv_det (hψ : ψ.IsPrimitive)
   have h_one : matrixFourier ψ S 1 = γ * S 1 :=
     mul_left_cancel₀ h_ne (by rw [h_inversion, ← mul_assoc, h_conj_mul, mul_comm])
   rw [h_formula y, h_one, mul_left_comm, mul_assoc]
+
+/-- Gauss sums of square matrices over a finite ring `R`. Let `ψ` be primitive and `χ` primitive in
+the sense of `New.Exchange.IsPrimitiveMulChar`, and let `n` be the cardinality of `a`. There is a
+number `γ` with `|γ|² = #R ^ (n²)` such that every function `S` on `n × n` matrices with
+`S (g u) = χ (det g) S u` for all invertible `g` has the Fourier transform `y ↦ γ χ⁻¹(det y) S 1`,
+which is zero where `y` is not invertible.
+
+The value of `|γ|²` comes from Fourier inversion
+(`New.Exchange.star_matrixFourier_det_mul`), applied to `χ ∘ det`.
+HANDOFF: use `Exchange.matrixGaussConstant` and `Exchange.matrixGaussConstant_spec`. -/
+lemma Exchange.exists_matrixFourier_eq_mul_inv_det (hψ : ψ.IsPrimitive)
+    (hχ : IsPrimitiveMulChar χ) :
+    ∃ γ : ℂ,
+      ‖γ‖ ^ 2 = (Fintype.card R : ℝ) ^ Fintype.card a ^ 2 ∧
+      ∀ S : Matrix a a R → ℂ,
+        (∀ (g : GL a R) (u : Matrix a a R), S (g.val * u) = χ g.val.det * S u) →
+        ∀ y : Matrix a a R, matrixFourier ψ S y = γ * χ⁻¹ y.det * S 1 := by
+  exact ⟨_, Exchange.matrixGaussConstant_spec hψ hχ⟩
 
 end New

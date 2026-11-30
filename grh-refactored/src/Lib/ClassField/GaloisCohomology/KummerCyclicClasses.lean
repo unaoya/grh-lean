@@ -390,7 +390,8 @@ lemma hilbert90_unitsRep : ∃ m : DiscreteUnits Ω, ∀ g : Γ, f.val g = units
       ∀ g h : Γ, f.val (g * h) = f.val g + unitsRep g (f.val h) := f.property
   -- The continuous map `f` to a discrete space is constant on an open normal subgroup `U`. (The
   -- lemma is stated for maps on `Γ × Y`; here the second factor `Y = Γ` is not used.)
-  obtain ⟨U, hU_const⟩ := exists_openNormalSubgroup_apply_eq (Y := Γ) hf_cont.fst'
+  let U := openNormalTranslationStabilizer (Y := Γ) hf_cont.fst'
+  have hU_const := openNormalTranslationStabilizer_spec (Y := Γ) hf_cont.fst'
   have hU (u : Γ) (hu : u ∈ U) : f.val u = 0 :=
     (hU_const u hu 1).trans (by simpa using hf_cocycle 1 1)
   -- The action `x ↦ f g * g • x` on `Ω` is semilinear, and `U` fixes `1`.

@@ -104,6 +104,28 @@ lemma isAutomorphic_algFormCoeff_blockEmb {σ : ι ⊕ Unit ≃ X}
       _ = algFormCoeff 1 t ψ (j (g, 1, u) * (1, jf k)) := by simp [← j_fin, ← map_mul]
       _ = algFormCoeff 1 t ψ (j (g, 1, u)) := h_level (jf k) hk _
 
+/-- The scalar of a matrix multiple, obtained by pairing the two matrices entrywise.
+Rewritten from `New.Seesaw.exists_eq_smul_of_intertwines`. -/
+noncomputable def matrixMultipleScalar {m n : Type*} [Fintype m] [Fintype n]
+    (A B : Matrix m n ℂ) : ℂ :=
+  let a : EuclideanSpace ℂ (m × n) := WithLp.toLp 2 fun p ↦ A p.1 p.2
+  let b : EuclideanSpace ℂ (m × n) := WithLp.toLp 2 fun p ↦ B p.1 p.2
+  inner ℂ a b / inner ℂ a a
+
+/-- When `B` is a multiple of `A`, the scalar recovers `B`, also when `A` is zero. -/
+lemma matrixMultipleScalar_spec {m n : Type*} [Fintype m] [Fintype n]
+    {A B : Matrix m n ℂ} (h : ∃ c : ℂ, B = c • A) :
+    B = matrixMultipleScalar A B • A := by
+  obtain ⟨c, rfl⟩ := h
+  by_cases hA : A = 0
+  · simp [hA]
+  let a : EuclideanSpace ℂ (m × n) := WithLp.toLp 2 fun p ↦ A p.1 p.2
+  have ha : a ≠ 0 := fun h_zero ↦ hA (Matrix.ext fun i j ↦ by
+    exact congrFun (congrArg WithLp.ofLp h_zero) (i, j))
+  have h_inner : inner ℂ a a ≠ 0 := fun h_zero ↦ ha (inner_self_eq_zero.1 h_zero)
+  change c • A = (inner ℂ a (c • a) / inner ℂ a a) • A
+  rw [inner_smul_right, mul_div_cancel_right₀ _ h_inner]
+
 /-- Suppose every intertwiner from weight `(κ, e)` to weight `(κ₀, e₀)` is a multiple of `A`
 (`SpansBranchingMaps`). Then so is a matrix `B` with `B ρ(diag(y, 1)) = ρ₀(y) B` for all `y` in the
 archimedean group of the block. Here `ρ` and `ρ₀` are the representations `conjWeylMatrix` of
@@ -136,35 +158,38 @@ lemma exists_eq_smul_of_intertwines {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → �
     _ = conjWeylMatrix κ₀ e₀ y * B := hB y
     _ = weylRep κ₀ e₀ g * B := by rw [conjWeylMatrix_eq_weylRep_map_conj, hy]
 
--- Keeps definitional checks from unfolding the finite sums.
+/-- The branching period coefficient for a standard space, obtained from the averaged rank-one map.
+Rewritten from `New.Seesaw.integral_algFormCoeff_blockEmb`. -/
+noncomputable def blockPeriodCoefficient {σ : ι ⊕ Unit ≃ X}
+    (e₀ e : InfinitePlace E → ℤ)
+    (hσ : (1 : X → ℤˣ) ∘ σ = (1 : ι → ℤˣ) ⊕ᵥ 1)
+    (A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ)
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (c : WeylIndex ι κ₀ → ℂ) : ℂ :=
+  let j : G E (1 : ι → ℤˣ) × G E (1 : Unit → ℤˣ) →* G E (1 : X → ℤˣ) := G.blockEmb hσ
+  let R : GInf E (1 : ι → ℤˣ) →* Matrix (WeylIndex X κ) (WeylIndex X κ) ℂ :=
+    (conjWeylMatrix κ e).comp
+      ((MonoidHom.fst _ _).comp (j.comp ((MonoidHom.inl _ _).prod 1)))
+  matrixMultipleScalar A (intertwiningMean volume (conjWeylMatrix κ₀ e₀) R (t.smulRight c).toMatrix')
+
 seal Finset.sum Finset.prod Finset.univ in
-/-- Let `V` be standard, `diag = G.blockEmb hσ` the embedding of the product of the block and the
-rank-one group, and `A` a matrix of which every intertwiner from weight `(κ, e)` to weight
-`(κ₀, e₀)` is a multiple (`SpansBranchingMaps`). For a linear form `t` and a vector `c` there is
-`C` such that, for algebraic forms `ψ`, finite points `u` of rank one, every level `K` (an open
-subgroup of `stdLevel`) and automorphic `Φ(x, g) = L_g(ρ₀(x) c)`, the integral of
-`Φ(h) ψ_t(diag(h, u))` over `Γ \ G` is `C / [stdLevel : K]` times the class integral at level `K` of
-`g ↦ L_g(A ψ(diag(g, u)))`. Here `ρ₀ = conjWeylRep κ₀ e₀`, `ψ_t = algFormCoeff 1 t ψ` and
-`[stdLevel : K] = stdLevelIndex K`. -/
-lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
-    (V : Space E ι s) [hV : V.IsStd] {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → ℤˣ) ∘ σ = s ⊕ᵥ 1)
+/-- The explicitly given coefficient unfolds a branching period over the standard space. -/
+lemma integral_algFormCoeff_blockEmb_std {σ : ι ⊕ Unit ≃ X}
+    (hσ : (1 : X → ℤˣ) ∘ σ = (1 : ι → ℤˣ) ⊕ᵥ 1)
     {A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ}
     (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A)
     (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (c : WeylIndex ι κ₀ → ℂ) :
-    ∃ C : ℂ,
-      ∀ (ψ : AlgForm X κ e) (Φ : G E s → ℂ) (u : Gf E Unit)
-        (L : Gf E ι → (WeylIndex ι κ₀ → ℂ) →ₗ[ℂ] ℂ) (K : Subgroup (Gf E ι)) [IsLevel K],
-      V.IsAutomorphic Φ →
-      (∀ (x : GInf E s) (g : Gf E ι), Φ (x, g) = L g (conjWeylRep κ₀ e₀ x c)) →
-      ∫ h : G E s, Φ h * algFormCoeff 1 t ψ (G.blockEmb hσ (h, 1, u)) ∂V.quotMeasure =
-        C / stdLevelIndex K *
-          classIntegral stdRatPoints K fun g : Gf E ι ↦
-            L g (A *ᵥ ψ.val (G.blockEmb hσ ((1, g), 1, u)).2) := by
+    ∀ (ψ : AlgForm X κ e) (Φ : G E (1 : ι → ℤˣ) → ℂ) (u : Gf E Unit)
+      (L : Gf E ι → (WeylIndex ι κ₀ → ℂ) →ₗ[ℂ] ℂ) (K : Subgroup (Gf E ι)) [IsLevel K],
+    (stdSpace E ι).IsAutomorphic Φ →
+    (∀ (x : GInf E (1 : ι → ℤˣ)) (g : Gf E ι), Φ (x, g) = L g (conjWeylRep κ₀ e₀ x c)) →
+    ∫ h : G E (1 : ι → ℤˣ), Φ h * algFormCoeff 1 t ψ (G.blockEmb hσ (h, 1, u))
+        ∂(stdSpace E ι).quotMeasure =
+      blockPeriodCoefficient e₀ e hσ A t c / stdLevelIndex K *
+        classIntegral stdRatPoints K fun g : Gf E ι ↦
+          L g (A *ᵥ ψ.val (G.blockEmb hσ ((1, g), 1, u)).2) := by
   -- Averaging the rank-one map `t.smulRight c` over the archimedean group gives an intertwiner `B`,
   -- and `B = C • A` by `hA`. The integral over `Γ \ G` is an archimedean integral, which
   -- produces `B`, inside a class sum over the finite part.
-  -- A standard space has all signs `1` and the identity as its point.
-  induction hV
   let j : G E (1 : ι → ℤˣ) × G E (1 : Unit → ℤˣ) →* G E (1 : X → ℤˣ) := G.blockEmb hσ
   -- The archimedean group of the block acts on weight `(κ, e)` through `x ↦ diag(x, 1)`.
   let R : GInf E (1 : ι → ℤˣ) →* Matrix (WeylIndex X κ) (WeylIndex X κ) ℂ :=
@@ -176,10 +201,12 @@ lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
   have hρ₀ : Continuous fun x : GInf E (1 : ι → ℤˣ) ↦ conjWeylMatrix κ₀ e₀ x :=
     continuous_conjWeylMatrix κ₀ e₀ 1
   -- The average `B` of `ρ₀(x) M R(x⁻¹)` intertwines `R` with `ρ₀`.
-  obtain ⟨B, hB_comm, hB_int⟩ :=
-    exists_intertwining_mean volume (conjWeylMatrix κ₀ e₀) R M (by fun_prop)
-  obtain ⟨C, hC⟩ : ∃ C : ℂ, B = C • A := exists_eq_smul_of_intertwines hσ hA hB_comm
-  refine ⟨C, fun ψ Φ u L K hK hΦ hΦ_eq ↦ ?_⟩
+  let B := intertwiningMean volume (conjWeylMatrix κ₀ e₀) R M
+  obtain ⟨hB_comm, hB_int⟩ :=
+    intertwiningMean_spec volume (conjWeylMatrix κ₀ e₀) R M (by fun_prop)
+  let C := blockPeriodCoefficient e₀ e hσ A t c
+  have hC : B = C • A := matrixMultipleScalar_spec (exists_eq_smul_of_intertwines hσ hA hB_comm)
+  intro ψ Φ u L K hK hΦ hΦ_eq
   -- The restriction `h ↦ ψ_t(diag(h, u))` is automorphic, so the integral over `Γ \ G` is the class
   -- integral of the archimedean integrals, divided by the index `stdLevelIndex K`.
   have h_prod : (stdSpace E ι).IsAutomorphic fun h ↦ Φ h * algFormCoeff 1 t ψ (j (h, 1, u)) :=
@@ -204,6 +231,34 @@ lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
       (hB_int (L g ∘ₗ toLin'.toLinearMap.flip v)).symm
     _ = ∫ x, Φ (x, g) * algFormCoeff 1 t ψ (j ((x, g), 1, u)) :=
       integral_congr_ae (.of_forall h_integrand)
+
+-- Keeps definitional checks from unfolding the finite sums.
+seal Finset.sum Finset.prod Finset.univ in
+/-- Let `V` be standard, `diag = G.blockEmb hσ` the embedding of the product of the block and the
+rank-one group, and `A` a matrix of which every intertwiner from weight `(κ, e)` to weight
+`(κ₀, e₀)` is a multiple (`SpansBranchingMaps`). For a linear form `t` and a vector `c` there is
+`C` such that, for algebraic forms `ψ`, finite points `u` of rank one, every level `K` (an open
+subgroup of `stdLevel`) and automorphic `Φ(x, g) = L_g(ρ₀(x) c)`, the integral of
+`Φ(h) ψ_t(diag(h, u))` over `Γ \ G` is `C / [stdLevel : K]` times the class integral at level `K` of
+`g ↦ L_g(A ψ(diag(g, u)))`. Here `ρ₀ = conjWeylRep κ₀ e₀`, `ψ_t = algFormCoeff 1 t ψ` and
+`[stdLevel : K] = stdLevelIndex K`.
+HANDOFF: for the standard space use `blockPeriodCoefficient` and `integral_algFormCoeff_blockEmb_std`. -/
+lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
+    (V : Space E ι s) [hV : V.IsStd] {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → ℤˣ) ∘ σ = s ⊕ᵥ 1)
+    {A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ}
+    (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A)
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (c : WeylIndex ι κ₀ → ℂ) :
+    ∃ C : ℂ,
+      ∀ (ψ : AlgForm X κ e) (Φ : G E s → ℂ) (u : Gf E Unit)
+        (L : Gf E ι → (WeylIndex ι κ₀ → ℂ) →ₗ[ℂ] ℂ) (K : Subgroup (Gf E ι)) [IsLevel K],
+      V.IsAutomorphic Φ →
+      (∀ (x : GInf E s) (g : Gf E ι), Φ (x, g) = L g (conjWeylRep κ₀ e₀ x c)) →
+      ∫ h : G E s, Φ h * algFormCoeff 1 t ψ (G.blockEmb hσ (h, 1, u)) ∂V.quotMeasure =
+        C / stdLevelIndex K *
+          classIntegral stdRatPoints K fun g : Gf E ι ↦
+            L g (A *ᵥ ψ.val (G.blockEmb hσ ((1, g), 1, u)).2) := by
+  induction hV
+  exact ⟨_, integral_algFormCoeff_blockEmb_std hσ hA t c⟩
 
 end New.Seesaw
 

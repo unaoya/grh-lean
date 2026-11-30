@@ -412,7 +412,8 @@ lemma IsLiftSetting.commonRootExponent_primitive_spec (hc : IsLiftSetting O c ϑ
   -- A primitive polynomial stays primitive after normalisation; `y` is the product of its roots.
   have h_chosen : D.IsChosen (O.chosenPlace i) := hc.isChosen_chosenPlace i
   obtain ⟨l, hl⟩ : O.chosenPlace i ∈ placesAboveM D := h_chosen.mem_placesAboveM
-  obtain ⟨r_exp, hr_exp⟩ := D.exists_r_eq_three_pow
+  let r_exp := rankPowerIndex 3 D.r
+  have hr_exp : D.r = 3 ^ (r_exp + 1) := D.ternaryPowerIndex_spec
   -- `q = D.levelPrime l`, so `q₂ ^ 2` divides `q - 1`; and so does `9`, as `3 ∣ 18480 ∣ q₀ ∣ q₂`
   have h_Mω_sq : P.q₂ D.towerExp ^ 2 ∣ Nat.card (ResField (O.chosenPlace i)) - 1 := by
     simpa only [card_ResField, D.q_eq_levelPrime hl] using D.dvd_levelPrime_sub_one l

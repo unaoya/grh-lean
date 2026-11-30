@@ -5,6 +5,7 @@ public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Shimura.AbelianScheme.TangentCoordinates
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.General.Geometry.HolomorphicJets
 
 /-!
 # Holomorphic families of complex points, jets, uniformisations and theta coordinates
@@ -161,15 +162,6 @@ def HasGermAt [TopologicalSpace T] (Q : (T → ℂ) → Prop) (φ : T → (Spec 
 /-- The family φ : P → X(ℂ) of complex points of the scheme X, P a finite-dimensional complex
 space, is holomorphic at w₀: functions regular near φ(w₀) pull back to functions analytic at w₀. -/
 abbrev HolomorphicAt : Prop := HasGermAt (fun g : P → ℂ ↦ AnalyticAt ℂ g w₀) φ w₀
-
-/-- τ is a jet of the family φ at w₀ for ℓ. Here τ : Spec(ℂ ⊕ M) → X is a point of X over the
-trivial square-zero extension ℂ ⊕ M of ℂ by the ℂ-module M, and ℓ sends differentials on P to M. The
-condition: τ lands in every open U that contains φ(w₀), and s(τ) = s(φ w₀) + ℓ(d(s ∘ φ) at w₀) for
-every section s of the structure sheaf over U. -/
-def IsJet (ℓ : (P →ₗ[ℂ] ℂ) →ₗ[ℂ] M) (τ : Spec ⟨TrivSqZeroExt ℂ M⟩ ⟶ X) : Prop :=
-  ∀ (U : X.Opens) (s : Γ(X, U)), LandsIn (φ w₀) U → LandsIn τ U ∧
-    PointFn.ofSection s ⟨TrivSqZeroExt ℂ M⟩ τ = .inl (PointFn.ofSection s ⟨ℂ⟩ (φ w₀)) +
-      .inr (ℓ (fderiv ℂ (fun w : P ↦ PointFn.ofSection s ⟨ℂ⟩ (φ w)) w₀))
 
 /-- φ is constant to first order at w₀ in the direction v: the constant point φ(w₀), seen over the
 dual numbers, is the jet of φ for evaluation of differentials at v. Equivalently

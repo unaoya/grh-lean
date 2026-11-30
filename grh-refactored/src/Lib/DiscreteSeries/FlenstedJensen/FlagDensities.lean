@@ -437,7 +437,19 @@ lemma lintegral_openOrbit_le (ho : o.Injective) (ε ε' : n → ℤˣ) (x : GL n
 
 /-- By Gram-Schmidt every invertible matrix is a unitary times a triangular matrix. -/
 lemma mem_openOrbit_one (o : n → ℤ) (y : GL n ℂ) : (y : Matrix n n ℂ) ∈ openOrbit 1 o := by
-  obtain ⟨b, b_tri, b_unit⟩ := exists_orthonormal_mul o ⟨y.inv, y.inv_val⟩
+  obtain ⟨indices⟩ := Fintype.truncEquivFin n
+  let order : LinearOrder n :=
+    .lift' (fun i : n ↦ toLex (o i, indices i)) (fun _ _ _ ↦ by simp_all)
+  let finiteOrder : LocallyFiniteOrderBot n := (monoEquivOfFin n rfl).symm.locallyFiniteOrderBot
+  have h_order : Monotone o := by
+    intro i j hij
+    exact le_of_not_gt fun h ↦ (not_lt_of_ge hij) (Prod.Lex.toLex_lt_toLex.2 (Or.inl h))
+  have h_inj : Function.Injective (y : Matrix n n ℂ).toEuclideanLin :=
+    Function.LeftInverse.injective
+      (g := fun v : EuclideanSpace ℂ n ↦ WithLp.toLp 2 (y.inv *ᵥ v.ofLp))
+      fun v ↦ by simp
+  let b := orderedOrthonormalMultiplier h_inj
+  obtain ⟨b_tri, b_unit⟩ := orderedOrthonormalMultiplier_spec h_order h_inj
   exact ⟨⟨y * b, by simpa [mem_U] using b_unit⟩, (b : Matrix n n ℂ)⁻¹,
     IsBorelMatrix.inv ⟨b_tri, GeneralLinearGroup.det_ne_zero b⟩, by simp⟩
 end OpenFlagOrbit

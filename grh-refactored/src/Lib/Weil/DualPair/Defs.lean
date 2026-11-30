@@ -4,6 +4,7 @@ public import Lib.Weil.MixedModel.NamedData
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Weil.DualPair.Kronecker
 public import Lib.ClassField.Local.AdelesAtPlaces
+public import Lib.ClassField.Local.AdelicDeterminantComponents
 
 /-!
 # Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal
@@ -101,11 +102,6 @@ def G.onHom : G E s × G E s' →* G E (homSigns s s') :=
     ((U.kroneckerHom stdForm_mul_self stdForm_homSigns).comp
       (toUnitary.toMonoidHom.prodMap toUnitary.toMonoidHom))
 
-/-- For g in the finite adelic unitary group, the determinant of the element (1, g) of G, as an
-adele of norm one. -/
-@[simp]
-abbrev detFin (s : n → ℤˣ) (g : Gf E n) : unitary (𝔸 E) := G.det (s := s) (1, g)
-
 end
 
 /-- The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column): its Gram matrix is
@@ -153,11 +149,6 @@ restricted to the norm-one ideles (`upsilonU1`) and n₋ is the number of signs 
 character `spaceChar` at the rank n₊ + n₋ of the space is υ^{−(n₊ − n₋)}, the power of υ by minus
 the signature (`New.AutChar.spaceChar_stdChar`). -/
 def stdChar {n : Type*} [Fintype n] (s : n → ℤˣ) : AutChar E := upsilonU1 ^ Exchange.negCount s
-
-/-- The standard character of a sum of spaces is the product of their standard characters. -/
-lemma stdChar_sum {n₁ n₂ : Type*} [Fintype n₁] [Fintype n₂] (s₁ : n₁ → ℤˣ) (s₂ : n₂ → ℤˣ) :
-    (stdChar (s₁ ⊕ᵥ s₂) : AutChar E) = stdChar s₁ * stdChar s₂ := by
-  simp [stdChar, Exchange.negCount_sumElim, pow_add]
 
 /-- The standard character of the negated space is the inverse of the standard character times
 υⁿ, where υ is restricted to the norm-one ideles (`upsilonU1`) and n is the rank: negation

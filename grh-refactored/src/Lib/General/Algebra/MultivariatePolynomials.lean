@@ -110,6 +110,42 @@ lemma New.bind₁_monomial_mem_vanishingIdeal_pow {K ι : Type} [Field K] [Finty
   have h_mem : monomial γ 1 ∈ idealOfVars ι K ^ d := (mem_pow_idealOfVars_iff d _).2 (by simpa)
   exact le_comap_pow _ d (pow_right_mono h_vars d h_mem)
 
+/-- The polynomial of the prescribed jet at one point, in the original coordinates. -/
+noncomputable def New.localJetPolynomial {K ι : Type} [Field K] [Fintype ι]
+    (z : ι → K) {Γ : Finset (ι →₀ ℕ)} (y : Γ → K) : MvPolynomial ι K :=
+  bind₁ (X + C ∘ (-z)) (∑ γ : Γ, monomial γ (y γ))
+
+private lemma New.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Field K] [Fintype ι]
+    {z : ι → K} {d : ℕ} {Γ : Finset (ι →₀ ℕ)} {y : Γ → K} {p : MvPolynomial ι K}
+    (hp : p - localJetPolynomial z y ∈ vanishingIdeal K {z} ^ d)
+    (γ : Γ) (hγ : γ.val.degree < d) : (bind₁ (X + C ∘ z) p).coeff γ = y γ := by
+  classical
+  have h_jet := New.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow hp hγ
+  simpa [localJetPolynomial, bind₁_bind₁, coeff_sum, sub_eq_zero] using h_jet
+
+/-- Assemble the prescribed jets using supplied polynomial representatives of the CRT idempotents.
+Rewritten from `New.exists_forall_coeff_translate_eq`. -/
+noncomputable def New.assembleJets {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
+    (z : S → ι → K) {Γ : Finset (ι →₀ ℕ)} (y : S × Γ → K)
+    (e : S → MvPolynomial ι K) : MvPolynomial ι K :=
+  ∑ t, e t * localJetPolynomial (z t) (fun γ ↦ y (t, γ))
+
+/-- At each point the polynomial has the requested jet. -/
+lemma New.assembleJets_spec {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
+    (z : S → ι → K) {d : ℕ} {Γ : Finset (ι →₀ ℕ)}
+    (hΓ : ∀ γ ∈ Γ, γ.degree < d) (y : S × Γ → K)
+    (e : S → MvPolynomial ι K) [DecidableEq S]
+    (he : ∀ u t, e u - (if u = t then 1 else 0) ∈ vanishingIdeal K {z t} ^ d)
+    (t : S) (γ : Γ) :
+    (bind₁ (X + C ∘ z t) (assembleJets z y e)).coeff γ = y (t, γ) := by
+  let q (u : S) := localJetPolynomial (z u) (fun α ↦ y (u, α))
+  have h_sum : (∑ u, (e u - (if u = t then 1 else 0)) * q u) ∈
+      vanishingIdeal K {z t} ^ d :=
+    Submodule.sum_mem _ fun u _ ↦ Ideal.mul_mem_right _ _ (he u t)
+  have hp : assembleJets z y e - q t ∈ vanishingIdeal K {z t} ^ d := by
+    simpa [assembleJets, q, sub_mul, Finset.sum_sub_distrib, ite_mul] using h_sum
+  exact coeff_translate_eq_of_sub_mem_jet hp γ (hΓ γ γ.property)
+
 /-- Chinese remainder theorem for jets: at finitely many distinct points `z t`, the coefficients
 of degree below `d` after translation to the origin can be prescribed arbitrarily. -/
 lemma New.exists_forall_coeff_translate_eq {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
@@ -122,13 +158,9 @@ lemma New.exists_forall_coeff_translate_eq {K ι S : Type} [Field K] [Fintype ι
     simpa [sub_eq_zero] using h_eq.ge (show X u - C (w' u) ∈ vanishingIdeal K {w'} by simp)
   have h_coprime : Pairwise (Function.onFun IsCoprime fun t : S ↦ vanishingIdeal K {z t} ^ d) :=
     fun t t' h_ne ↦ .pow (isCoprime_of_isMaximal ((h_ideal_inj.comp hz_inj).ne h_ne))
-  -- The polynomial `q t` has the prescribed jet at `z t`.
-  let q (t : S) : MvPolynomial ι K := bind₁ (X + C ∘ (-z t)) (∑ γ : Γ, monomial γ (y (t, γ)))
+  let q (t : S) := localJetPolynomial (z t) (fun γ ↦ y (t, γ))
   obtain ⟨p, hp⟩ := exists_forall_sub_mem_ideal h_coprime q
-  refine ⟨p, fun t γ ↦ ?_⟩
-  have h_jet : (bind₁ (X + C ∘ z t) (p - q t)).coeff γ = 0 :=
-    New.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow (hp t) (hΓ γ γ.property)
-  simpa [q, bind₁_bind₁, coeff_sum, sub_eq_zero] using h_jet
+  exact ⟨p, fun t γ ↦ coeff_translate_eq_of_sub_mem_jet (hp t) γ (hΓ γ γ.property)⟩
 
 /-- A submodule that contains the monomials occurring in `p` contains `p`. -/
 lemma New.mem_of_forall_monomial_mem {K ι : Type} [Field K] {N : Submodule K (MvPolynomial ι K)}
@@ -184,17 +216,30 @@ lemma New.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype
   have h_lt : cost (δ + β) < 1 + cost β := by simpa using hg u δ hδ
   simpa [b, ← mul_assoc] using ih (δ + β) h_lt γ (by linarith)
 
+/-- The largest weight of the monomials in the support of a nonzero polynomial.
+Rewritten from `New.exists_le_weight_of_mem_vanishingIdeal_pow`. -/
+noncomputable def New.maximumMonomialWeight {K ι : Type} [Field K] [Fintype ι]
+    (κ : ι → ℕ) (f : MvPolynomial ι K) (hf : f ≠ 0) : ℝ :=
+  f.support.sup' (support_nonempty.2 hf) (weight (fun u : ι ↦ (κ u : ℝ))⁻¹)
+
+/-- A bound on the heaviest monomial is equivalent to a bound attained in the support. -/
+lemma New.le_maximumMonomialWeight {K ι : Type} [Field K] [Fintype ι]
+    {κ : ι → ℕ} {f : MvPolynomial ι K} (hf : f ≠ 0) {d : ℝ} :
+    d ≤ maximumMonomialWeight κ f hf ↔ ∃ α ∈ f.support, d ≤ weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α :=
+  Finset.le_sup'_iff (support_nonempty.2 hf)
+
 /-- Combinatorial Nullstellensatz with multiplicity. Give the variable `u` the cost `1 / κ u`; the
 cost of a monomial is its `weight`. Take at least `∏ κ u` distinct points `z t` at which each
 `X u ^ κ u` agrees with a polynomial `g u` whose monomials cost less than `1`. Then every `f ≠ 0`
 that vanishes to order `d` at these points has a monomial of cost at least `d`. -/
-theorem New.exists_le_weight_of_mem_vanishingIdeal_pow {K ι S : Type} [Field K] [Fintype ι]
+theorem New.le_maximumMonomialWeight_of_mem_vanishingIdeal_pow {K ι S : Type} [Field K] [Fintype ι]
     [Fintype S] (κ : ι → ℕ) (hκ : ∀ u : ι, 0 < κ u) (z : S → ι → K) (hz_inj : z.Injective)
     (h_card : ∏ u : ι, κ u ≤ Fintype.card S) (g : ι → MvPolynomial ι K)
     (hg_cost : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
     (hg_eval : ∀ (u : ι) (t : S), eval (z t) (g u) = z t u ^ κ u)
     (d : ℕ) (f : MvPolynomial ι K) (hf_ne : f ≠ 0) (hf : ∀ t : S, f ∈ vanishingIdeal K {z t} ^ d) :
-    ∃ α ∈ f.support, (d : ℝ) ≤ weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α := by
+    (d : ℝ) ≤ maximumMonomialWeight κ f hf_ne := by
+  apply (le_maximumMonomialWeight hf_ne).2
   classical
   -- Put `ψ u = X u ^ κ u - g u`, which vanishes at the points. The products `X ^ α * ψ ^ γ` with
   -- `α < κ`, `|γ| < d` span modulo the kernel of the jet map `J` and are at most as many as the
@@ -248,6 +293,21 @@ theorem New.exists_le_weight_of_mem_vanishingIdeal_pow {K ι S : Type} [Field K]
     have h_degree : (γ.degree : ℝ) < d := by linarith [h_low α hα]
     exact b_span β γ hβ (Nat.cast_lt.1 h_degree)
   exact hf_ne ((range_ker_disjoint h_indep).le_bot ⟨hf_span, mem_ker hf⟩)
+
+/-- Combinatorial Nullstellensatz with multiplicity. Give the variable `u` the cost `1 / κ u`; the
+cost of a monomial is its `weight`. Take at least `∏ κ u` distinct points `z t` at which each
+`X u ^ κ u` agrees with a polynomial `g u` whose monomials cost less than `1`. Then every `f ≠ 0`
+that vanishes to order `d` at these points has a monomial of cost at least `d`.
+HANDOFF: use `New.le_maximumMonomialWeight_of_mem_vanishingIdeal_pow` for the weight bound. -/
+theorem New.exists_le_weight_of_mem_vanishingIdeal_pow {K ι S : Type} [Field K] [Fintype ι]
+    [Fintype S] (κ : ι → ℕ) (hκ : ∀ u : ι, 0 < κ u) (z : S → ι → K) (hz_inj : z.Injective)
+    (h_card : ∏ u : ι, κ u ≤ Fintype.card S) (g : ι → MvPolynomial ι K)
+    (hg_cost : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
+    (hg_eval : ∀ (u : ι) (t : S), eval (z t) (g u) = z t u ^ κ u)
+    (d : ℕ) (f : MvPolynomial ι K) (hf_ne : f ≠ 0) (hf : ∀ t : S, f ∈ vanishingIdeal K {z t} ^ d) :
+    ∃ α ∈ f.support, (d : ℝ) ≤ weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α := by
+  exact (le_maximumMonomialWeight hf_ne).1
+    (le_maximumMonomialWeight_of_mem_vanishingIdeal_pow κ hκ z hz_inj h_card g hg_cost hg_eval d f hf_ne hf)
 
 end ZerosCostDegree
 

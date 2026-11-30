@@ -532,7 +532,9 @@ lemma leastValLE_of_unit_coefficients (C : CMLattice d) {μ : J → X → ℂ_[p
     C.LeastValLE μ m 6 ν
       (gammaPrime d p * ν.degree - ∑ x : X, (padicValNat p (ν x)! : ℝ)) := by
   have hp : (0 : ℝ) < p := mod_cast (Fact.out : p.Prime).pos
-  obtain ⟨g, hg, hg_deriv⟩ := C.katz_divisibility_limit (p := p) ν.degree
+  let g : PowerSeries ℂ_[p] := taylorVia ιₚ C.translatedY ^ C.maxDerivPower (p := p) ν.degree
+  have hg : g ∈ C.integralSeriesRing := pow_mem C.isSeriesGenerator_translatedY.generator_mem _
+  have hg_deriv := C.katz_divisibility_bound (p := p) ν.degree
   -- `δ 0 = 1`, and `V` is an inverse of `∏ Θ(δ_c z)` in `C.multiSeriesRing μ`
   obtain ⟨δ, hδ₀, -, hV, -⟩ := C.exists_scaledThetaProd_mem_mul_eq_one μ m
   let V := C.scaledThetaProdInverse μ m δ

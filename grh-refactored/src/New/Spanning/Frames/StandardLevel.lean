@@ -1045,16 +1045,16 @@ instance isHaarMeasure_groupMeasure : F.groupMeasure.IsHaarMeasure := by
   let ν := F.unimodularMeasure
   letI : ν.IsHaarMeasure := h.unimodular_spec.1
   letI : ν.IsMulRightInvariant := h.unimodular_spec.2
-  obtain ⟨d, hd⟩ : ∃ d : ℝ≥0∞, F.groupMeasure = d • ν :=
-    exists_eq_smul_haar ν F.isMulRightInvariant_groupMeasure
+  let d := rightHaarScale ν F.groupMeasure
+  have hd : F.groupMeasure = d • ν := rightHaarScale_spec ν F.isMulRightInvariant_groupMeasure
   have hd_zero : d ≠ 0 := fun h_zero ↦ by simp [h_zero, partialGroupMeasure_ne_zero] at hd
   -- `d` is finite because the box has finite mass for `F.groupMeasure` and non-zero mass for `ν`
   have hd_top : d ≠ ∞ := by
-    rintro rfl
+    intro h_top
     have h_box : ν F.boxSet ≠ 0 := by
       rw [boxSet_eq]
       exact unitaryLevel_open_compact.1.measure_ne_zero ν ⟨1, one_mem _⟩
-    simpa [hd, h_box] using h.groupMeasure_boxSet_le
+    simpa [hd, h_top, h_box] using h.groupMeasure_boxSet_le
   rw [hd]
   exact .smul _ hd_zero hd_top
 

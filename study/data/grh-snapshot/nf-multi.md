@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 985）、Lib の宣言 763、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.Field.PrimeDecomposition`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_hasNormalForm`（New.Derivatives.FormalGroup.ThetaProducts:439）。閉包：New の宣言 106（定理 73、行数の合計 986）、Lib の宣言 786、New のモジュール：`Derivatives.Divisibility.NormalForm`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.PrimeDecomposition`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exists_exponent_tsum`。）
 
@@ -12,26 +12,13 @@ flowchart TD
     d47["coupling"]
     d48["couplingSum"]
   end
-  subgraph s1["PrimeDecomposition：The different of E and an imaginary generator"]
-    d14["betaKInE"]
-    d18["differentIdeal_eq_span_and_adjoin_eq_top"]
-    d30["map_differentIdeal_adjoin_eq_span"]
-    d40["span_derivative_cyclotomic_dvd_differentIdeal"]
-    d41["sqrtNegDInE"]
-    d43["zetaInt"]
-  end
-  subgraph s2["PrimeDecomposition：Decomposition of rational primes in E"]
-    d12["IsIdOrConjWithSign"]
-    d22["forall_map_galOfPlaceInt_eq_pow_iff"]
-    d24["galOfPlaceInt"]
-  end
-  subgraph s3["Exponent：Step 3: solving the functional equation"]
+  subgraph s1["Exponent：Step 3: solving the functional equation"]
     d52["reducePiPrime"]
   end
-  subgraph s4["Exponent：Step 4: the unit"]
+  subgraph s2["Exponent：Step 4: the unit"]
     d0(["箱：exists_exponent_tsum"])
   end
-  subgraph s5["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
+  subgraph s3["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
     d3["thetaProd"]
     d6["IsIntegralAbove"]
     d7["IsIntegralAbove.exists_mul_eq"]
@@ -40,10 +27,10 @@ flowchart TD
     d49["dagger"]
     d50["daggerForms"]
   end
-  subgraph s6["ThetaProducts：Substitution of a linear form"]
+  subgraph s4["ThetaProducts：Substitution of a linear form"]
     d46["coeff_subst_linearSeries"]
   end
-  subgraph s7["ThetaProducts：Partners of places and couplings"]
+  subgraph s5["ThetaProducts：Partners of places and couplings"]
     d20["dvd_pow_sub_sum_partner"]
     d31["norm_conj_pow_sub_partner_le"]
     d32["norm_pow_sub_conj_partner_le"]
@@ -51,14 +38,27 @@ flowchart TD
     d34["partner"]
     d35["piPrimeInt_dvd_sum_linearSeries_sub_coupling"]
   end
-  subgraph s8["ThetaProducts：The normal form of products of theta functions"]
+  subgraph s6["ThetaProducts：The normal form of products of theta functions"]
     d1["rescale_mem_range_of_mem_multiSeriesRing"]
     d2["rescale_thetaProd_eq_mul_expSubst"]
     d21[["exists_hasNormalForm"]]
     d51["dvd_sum_subst_sub_couplingSum"]
   end
-  subgraph s9["TightFrames：The CM curve and the constants fixing the scale"]
+  subgraph s7["TightFrames：The CM curve and the constants fixing the scale"]
     d16["cmCurve"]
+  end
+  subgraph s8["PrimeDecomposition：The different of E and an imaginary generator"]
+    d14["betaKInE"]
+    d18["differentIdeal_eq_span_and_adjoin_eq_top"]
+    d30["map_differentIdeal_adjoin_eq_span"]
+    d40["span_derivative_cyclotomic_dvd_differentIdeal"]
+    d41["sqrtNegDInE"]
+    d43["zetaInt"]
+  end
+  subgraph s9["PrimeDecomposition：Decomposition of rational primes in E"]
+    d12["IsIdOrConjWithSign"]
+    d22["forall_map_galOfPlaceInt_eq_pow_iff"]
+    d24["galOfPlaceInt"]
   end
   subgraph s10["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
     d10["Parameters"]
@@ -169,17 +169,8 @@ flowchart TD
 | `couplingSum` | Derivatives.Divisibility.NormalForm:44 | def | 5 | The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the coupling for the partner rule `pr`. |
 | `HasNormalForm` | Derivatives.Divisibility.NormalForm:50 | def | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
 | `HasNormalForm.of_dvd_sub` | Derivatives.Divisibility.NormalForm:143 | thm | 25 | To prove that `F` has the normal form `F(ϖ z) = W exp (c_ϖ Ξ₀)`, where `W` is integral, `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ₀ = couplingSum S pr l`, it is enough to know the exponent modulo a `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`: it suffices t |
-| `zetaInt` | Derivatives.Field.PrimeDecomposition:86 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
-| `betaKInE` | Derivatives.Field.PrimeDecomposition:96 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
-| `sqrtNegDInE` | Derivatives.Field.PrimeDecomposition:99 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
-| `map_differentIdeal_adjoin_eq_span` | Derivatives.Field.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `span_derivative_cyclotomic_dvd_differentIdeal` | Derivatives.Field.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
-| `differentIdeal_eq_span_and_adjoin_eq_top` | Derivatives.Field.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `galOfPlaceInt` | Derivatives.Field.PrimeDecomposition:452 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
-| `IsIdOrConjWithSign` | Derivatives.Field.PrimeDecomposition:479 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | Derivatives.Field.PrimeDecomposition:515 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
-| `reducePiPrime` | Derivatives.FormalGroup.Exponent:567 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
-| `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:766 | thm | 54 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
+| `reducePiPrime` | Derivatives.FormalGroup.Exponent:580 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `exists_exponent_tsum` | Derivatives.FormalGroup.Exponent:779 | thm | 55 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice with complex multiplication by the ring of integers of `ℚ(√-d)`, and `p` a prime that does not split there. |
 | `dagger` | Derivatives.FormalGroup.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
@@ -199,44 +190,53 @@ flowchart TD
 | `rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:404 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
 | `exists_hasNormalForm` | Derivatives.FormalGroup.ThetaProducts:439 | thm | 39 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `cmCurve` | Derivatives.Vacuum.TightFrames:85 | def | 4 | The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`. |
-| `Parameters` | Reduction.Data.FieldsAndPlaces:62 | inductive | 17 | The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
-| `q₀` | Reduction.Data.FieldsAndPlaces:70 | def | 1 |  |
-| `d` | Reduction.Data.FieldsAndPlaces:72 | def | 1 |  |
-| `towerDeg` | Reduction.Data.FieldsAndPlaces:106 | def | 3 | The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. |
-| `q₁` | Reduction.Data.FieldsAndPlaces:113 | def | 2 | The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. |
-| `dvd_d_add_one_div_four_of_dvd_q₁` | Reduction.Data.FieldsAndPlaces:120 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `chiK_eq_one_of_dvd` | Reduction.Data.FieldsAndPlaces:145 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `K` | Reduction.Data.FieldsAndPlaces:174 | def | 2 | The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. |
-| `E` | Reduction.Data.FieldsAndPlaces:197 | def | 4 | The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c 2^s q₀. |
-| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Reduction.Data.FieldsAndPlaces:200 | def | 1 |  |
-| `instFieldE` | Reduction.Data.FieldsAndPlaces:200 | def | 1 |  |
-| `Φ` | Reduction.Data.FieldsAndPlaces:202 | def | 3 | The infinite places of the field E = K(ζ) at level s; they carry the group structure of Gal(E/K) (`New.Parameters.galOfPlace`). |
-| `irreducible_cyclotomic` | Reduction.Data.FieldsAndPlaces:212 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
-| `toCycloField` | Reduction.Data.FieldsAndPlaces:238 | def | 9 | A chosen ℚ-algebra embedding of E = K(ζ), ζ of order q₁, into the cyclotomic field ℚ(ζ_{q₁d}). |
-| `instCommGroupΦ` | Reduction.Data.FieldsAndPlaces:266 | def | 13 | The infinite places of E form a commutative group. |
-| `galOfPlace` | Reduction.Data.FieldsAndPlaces:280 | def | 3 | The isomorphism v ↦ σ_v from the group of infinite places of E to Gal(E/K). |
-| `placeMulEquiv` | Reduction.Data.FieldsAndPlaces:284 | def | 4 | The group isomorphism from the group of infinite places of E to (ℤ/q₁)^×. |
-| `placeOfInt` | Reduction.Data.FieldsAndPlaces:289 | def | 4 | The infinite place of E named by the class of the integer ν modulo q₁ if ν is prime to q₁, and the identity place otherwise. |
-| `ζ` | Reduction.Data.FieldsAndPlaces:299 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
-| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:302 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
+| `zetaInt` | Foundation.Fields.PrimeDecomposition:86 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
+| `betaKInE` | Foundation.Fields.PrimeDecomposition:96 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
+| `sqrtNegDInE` | Foundation.Fields.PrimeDecomposition:99 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
+| `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `span_derivative_cyclotomic_dvd_differentIdeal` | Foundation.Fields.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
+| `differentIdeal_eq_span_and_adjoin_eq_top` | Foundation.Fields.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `galOfPlaceInt` | Foundation.Fields.PrimeDecomposition:452 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
+| `IsIdOrConjWithSign` | Foundation.Fields.PrimeDecomposition:479 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:515 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `Parameters` | Reduction.Data.FieldsAndPlaces:61 | inductive | 17 | The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
+| `q₀` | Reduction.Data.FieldsAndPlaces:69 | def | 1 |  |
+| `d` | Reduction.Data.FieldsAndPlaces:71 | def | 1 |  |
+| `towerDeg` | Reduction.Data.FieldsAndPlaces:105 | def | 3 | The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. |
+| `q₁` | Reduction.Data.FieldsAndPlaces:112 | def | 2 | The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. |
+| `dvd_d_add_one_div_four_of_dvd_q₁` | Reduction.Data.FieldsAndPlaces:119 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `chiK_eq_one_of_dvd` | Reduction.Data.FieldsAndPlaces:144 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `K` | Reduction.Data.FieldsAndPlaces:173 | def | 2 | The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. |
+| `E` | Reduction.Data.FieldsAndPlaces:196 | def | 4 | The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c 2^s q₀. |
+| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Reduction.Data.FieldsAndPlaces:199 | def | 1 |  |
+| `instFieldE` | Reduction.Data.FieldsAndPlaces:199 | def | 1 |  |
+| `Φ` | Reduction.Data.FieldsAndPlaces:201 | def | 3 | The infinite places of the field E = K(ζ) at level s; they carry the group structure of Gal(E/K) (`New.Parameters.galOfPlace`). |
+| `irreducible_cyclotomic` | Reduction.Data.FieldsAndPlaces:211 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
+| `toCycloField` | Reduction.Data.FieldsAndPlaces:237 | def | 9 | A chosen ℚ-algebra embedding of E = K(ζ), ζ of order q₁, into the cyclotomic field ℚ(ζ_{q₁d}). |
+| `instCommGroupΦ` | Reduction.Data.FieldsAndPlaces:270 | def | 13 | The infinite places of E form a commutative group. |
+| `galOfPlace` | Reduction.Data.FieldsAndPlaces:284 | def | 3 | The isomorphism v ↦ σ_v from the group of infinite places of E to Gal(E/K). |
+| `placeMulEquiv` | Reduction.Data.FieldsAndPlaces:288 | def | 4 | The group isomorphism from the group of infinite places of E to (ℤ/q₁)^×. |
+| `placeOfInt` | Reduction.Data.FieldsAndPlaces:293 | def | 4 | The infinite place of E named by the class of the integer ν modulo q₁ if ν is prime to q₁, and the identity place otherwise. |
+| `ζ` | Reduction.Data.FieldsAndPlaces:303 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
+| `instCMTypeE` | Reduction.Data.FieldsAndPlaces:306 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 115。フォルダごと：`Lib.General.NumberTheory`（29）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Adeles`（9）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.GLn.SchurModule`（1）、`Lib.Cohomology.Etale`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 118。フォルダごと：`Lib.General.NumberTheory`（36）、`Lib.General.Algebra`（26）、`Lib.CM.FormalGroup`（25）、`Lib.ClassField.Places`（16）、`Lib.CM.Sigma`（6）、`Lib.CM.GoodReduction`（3）、`Lib.CM.Integrality`（2）、`Lib.Adelic.Adeles`（2）、`Lib.GLn.SchurModule`（1）、`Lib.Cohomology.Etale`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
+| `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 3 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 3 |
-| `map_star_complex` | Lib.Adelic.Adeles.Basic:358 | 3 |
-| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 2 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
-| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
-| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:243 | 2 |
+| `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 2 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
-| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:99 | 2 |
-| `constantCoeff_rescale` | Lib.General.Algebra.IntegralPowerSeries:309 | 1 |
-| `constantCoeff_taylorVia` | Lib.CM.Sigma.ThetaSections:881 | 1 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:275 | 1 |
-| `isSeriesGenerator_translatedY` | Lib.CM.FormalGroup.IntegralParameter:256 | 1 |
+| `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 2 |
+| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
+| `QuadField.different_eq_span_and_adjoin_betaK` | Lib.General.NumberTheory.ImaginaryQuadraticField:244 | 2 |
+| `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 2 |
+| `norm_coeff_expSubst_le_one` | Lib.General.Algebra.SeriesBounds:345 | 1 |
+| `chiK_ne_one_of_mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:201 | 1 |
+| `mem_partnerExponents` | Lib.CM.FormalGroup.PrimeNotation:188 | 1 |
+| `norm_ringOfIntegers_le` | Lib.ClassField.Places.ValuationSubrings:415 | 1 |
 

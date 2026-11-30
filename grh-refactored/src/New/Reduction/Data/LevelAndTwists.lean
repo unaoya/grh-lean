@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import New.Derivatives.Field.ChosenPlaces
+public import New.Foundation.Fields.ChosenPlaces
 
 /-!
 # Weight bounds, the level N, and twists and m-fold twists for chains of lifts

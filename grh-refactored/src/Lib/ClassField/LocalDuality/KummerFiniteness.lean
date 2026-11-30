@@ -356,7 +356,10 @@ lemma finite_Z1 [IsLocalGalois Γ k A] ⦃R : Type⦄ [CommRing R] (M : Discrete
   -- its values on representatives of `Γ / U` and by the cocycles `f ∘ z` of `U` in `Ωˣ`, for `f`
   -- in `Hom(M, Ωˣ)`. These are killed by `#M`, so Kummer theory over the fixed field of `U`
   -- leaves finitely many of them.
-  obtain ⟨⟨U, hU_normal⟩, hU⟩ := exists_openNormalSubgroup_apply_eq M.cartierDual.continuous
+  let N := openNormalTranslationStabilizer M.cartierDual.continuous
+  let U := N.toOpenSubgroup
+  have hU_normal := N.isNormal'
+  have hU := openNormalTranslationStabilizer_spec M.cartierDual.continuous
   -- On `U` every `f : M →+ DiscreteUnits Ω` is equivariant (`using!`: the action on
   -- `M.cartierDual` in `hU` gives this equation only after unfolding).
   have h_equiv (f : M →+ DiscreteUnits Ω) (u : U.1) (x : M) :

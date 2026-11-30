@@ -1,5 +1,6 @@
 module
 
+public import New.Derivatives.Vacuum.JetIntegrality
 public import New.UpperBound.Seesaw.AdmissibleEvaluation
 public import New.UpperBound.Seesaw.LevelIdeles
 public import New.UpperBound.Size.ShortColumns
@@ -158,14 +159,11 @@ lemma latticeScale_two_mul {i : ℕ} (hi : i ≤ D.ϱ) :
 Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
 noncomputable def evaluatedDatumScale (i : ℕ) : ℂ :=
   if hi : i < D.ϱ then
-    (middleDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY (2 * i + 2))
-      (by constructor <;> (try simp [gradingY]) <;> grind) (by simp <;> grind) (by grind)).evaluationScale
+    (D.middlePairData i hi).evaluationScale (D.middlePairPoint i hi)
       D.isSplitSquarefree_piNIdele D.isScalingAtM_one
   else if hl : D.ϱ = i then
-    (lastDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1))
-      (D.lastGrading (M := 2 * i + 2) (by rw [D.m_eq_two_mul_varrho_add_two, hl]))
-      (by constructor <;> (try simp [gradingY]) <;> grind) (by simp <;> grind) congr($D.piN_mul_star)
-      (by grind)).evaluationScale D.isSplitSquarefree_piNIdele D.isScalingAtM_lastScaling
+    (D.lastPairData i hl).evaluationScale (D.lastPairPoint i hl)
+      D.isSplitSquarefree_piNIdele D.isScalingAtM_lastScaling
   else 0
 
 /-- The chain of hermitian spaces `Y j = D.spaceY j` ends at `j = D.m = 2 ϱ + 2`, where `ϱ = D.ϱ`.
@@ -193,6 +191,7 @@ lemma isAdmissibleEval_doubleLiftEvalY (i : ℕ) (hi : i ≤ D.ϱ) :
   split_ifs with h_middle h_last
   · apply isAdmissibleEval_finEval (hP := D.isSplitLevel_piNPlaces) (hκ := D.isScalingAtM_one)
       (hπ := D.isSplitSquarefree_piNIdele) (hL := D.spansLattice_gradingY (2 * i + 1) _)
+    · exact DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _
     · apply liftsNeighbours_middleDoubleLift (h_scale := h_scale) <;> apply D.spansLattice_gradingY
     · apply matchesDenominators_middleDoubleLift
   · -- The last space is standard (an instance argument of `liftsNeighbours_lastDoubleLift`), and
@@ -207,6 +206,7 @@ lemma isAdmissibleEval_doubleLiftEvalY (i : ℕ) (hi : i ≤ D.ϱ) :
     apply isAdmissibleEval_finEval (hP := D.isSplitLevel_piNPlaces)
       (hκ := D.isScalingAtM_lastScaling) (hπ := D.isSplitSquarefree_piNIdele)
       (hL := D.spansLattice_gradingY (2 * D.ϱ + 1) _)
+    · exact DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _
     · -- `D.piNIdele` is by definition the principal idele of `π`.
       apply liftsNeighbours_lastDoubleLift (hπ := rfl) (h_scale := h_scale)
       exact D.spansLattice_gradingY (2 * D.ϱ) _

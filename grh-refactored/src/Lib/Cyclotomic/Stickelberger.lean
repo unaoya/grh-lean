@@ -215,7 +215,7 @@ lemma isOfFinAddOrder_distribution (hB : B.valuation p < 1) {c M : ℕ} [NeZero 
     IsOfFinAddOrder (∑ b : ZMod r, J (x + ofZMod r b) - J (r • x)) := by
   obtain ⟨M', rfl⟩ : ∃ M' : ℕ, M = r * M' := hr
   -- `over_p`: all places of `Ω` above `p` lie over one place `v` of `ℚ`.
-  obtain ⟨v, -, -, over_p⟩ := exists_rat_place_of_prime hp.out
+  have over_p (A : ClosurePlace) := isPlaceOver_ratPlace_of_valuation_lt_one hp.out (A := A)
   set Q : DiscreteUnits Ω := ∑ b : ZMod r, J (x + ofZMod r b) - J (r • x) with hQ
   -- By Kronecker's theorem it suffices to see integrality everywhere and absolute value one.
   refine Units.isOfFinOrder_val.mp (isOfFinOrder_of_norm_eq_one (fun A ↦ ?_) fun τ ↦ ?_)
@@ -384,8 +384,10 @@ lemma exists_isJacobiFamily (hB : B.valuation p < 1) (c : ℕ) :
   have h_abs (x : QZ) (hx : M • x = 0) (τ : Ω →+* ℂ) : ‖τ (J x).toMul.val‖ = 1 := by
     obtain ⟨t, rfl, -⟩ := S_surj hx
     -- A complex conjugation `σ` for `τ` sends `j t` to `j (-t)`, so `τ (J x)` is `z / conj z`.
-    obtain ⟨σ, hσ⟩ : ∃ σ : Gal(Ω/ℚ), ∀ z : Ω, τ (σ • z) = star τ z :=
-      exists_apply_smul_eq_of_comp_algebraMap_eq Gal(Ω/ℚ) τ (star τ) (RingHom.ext_rat _ _)
+    have h_agree : τ.comp (algebraMap ℚ Ω) = (star τ).comp (algebraMap ℚ Ω) := RingHom.ext_rat _ _
+    let σ := galoisOfEmbeddings Gal(Ω/ℚ) τ (star τ) h_agree
+    have hσ (z : Ω) : τ (σ • z) = star τ z :=
+      galoisOfEmbeddings_spec Gal(Ω/ℚ) τ (star τ) h_agree z
     have j_neg : j (-t) = galUnitsRep σ (j t) := by
       simp [j, hK, IsComplexConj.cyclotomicCharMod_eq_neg_one ⟨τ, hσ⟩, ← map_nsmul]
     -- `AlgEquiv.smul_def` would hide the action `σ • z` that `hσ` rewrites.

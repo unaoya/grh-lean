@@ -20,8 +20,6 @@ New.Exchange.ReadsAt.lift
 New.Filling.Fits.weylBesselEquiv
 New.Filling.classFixerCutoff
 New.Floors.Place.normFiberMeasure
-New.HeckeChar.IsSplitting.autChar
-New.IsLargeLevel.SplitPlaces.liftToSubgroup
 New.IsPlaceOver.tameGenerator
 New.Lift.Chart.adicBasis
 New.Lift.Chart.extendToBPlus
@@ -47,9 +45,7 @@ New.Rows.liftMod
 New.Rows.mixedCartanLeftInv
 New.Rows.pointLift
 New.Rows.twistFactor
-New.Seesaw.zeroTermFin
 New.Selmer.localChart
-New.Space.Splitting.IsAdapted.mixedModel
 New.Space.Splitting.zeroTerm
 New.Space.invariantForm
 New.Space.rawTheta
@@ -82,6 +78,7 @@ New.commonCosetSum
 New.diagonalWeight
 New.faithfulChar
 New.fillingCharge
+New.fillingMatrixLeftInverse
 New.instDecidableEqBasisTableau._aux_1
 New.instFintypeBasisTableau._aux_1
 New.jointHarmonicAt
@@ -91,15 +88,11 @@ New.lineTheta
 New.localArtin
 New.minorProd
 New.nablaBasis
+New.oneRowMonomial
 New.ordRat
-New.padicComponents
-New.placeOfEmbExtension
 New.placeOver
 New.rootPowHom
 New.tableauWeight
 New.transporter
 New.uniformizer
 PeriodPair.σ
-_private.Lib.ClassField.Places.ValuationSubrings.0.New.placeOfEmbExtension_algebraMap.match_1_1
-_private.Lib.ClassField.Places.ValuationSubrings.0.New.placeOfEmbExtension_mem_adjoin.match_1_1
-_private.Lib.ClassField.Places.ValuationSubrings.0.New.valuation_comap_placeOfEmbExtension_isEquiv.match_1_1

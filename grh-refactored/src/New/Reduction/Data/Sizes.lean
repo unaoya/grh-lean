@@ -170,6 +170,26 @@ lemma log_M_div_bigOmega_mem_Icc :
   · simpa using log_le_log (by positivity) h_lower
   · simpa using log_le_log (HasLogBound.pos D) h_upper
 
+/-- For an integer `y ≤ a` the quantity `s_∞(y) = D.jetSize y = log y! + y log (M / Ω)` satisfies
+`20 y log b ≤ s_∞(y) ≤ 25 y log b`. Here `M = D.M = p₀ p₁` is the principal level, a product of two
+primes in `[b¹⁰, b¹¹]`, `Ω = P.bigOmega D.towerExp = exp (γ - Re L'/L(1, χ_K)) 2π / rd_E` with `γ`
+Euler's constant and `rd_E` the root discriminant of `E`, and `log b = D.logB`. -/
+lemma jetSize_mem_Icc {y : ℕ} (hya : y ≤ D.a) :
+    D.jetSize y ∈ Set.Icc (20 * y * D.logB) (25 * y * D.logB) := by
+  have h_fact : log y.factorial ≤ y * (2 * D.logB) := by
+    have ha : (D.a : ℝ) ≤ D.b ^ 2 := D.le_of_hasLogBound
+    calc log y.factorial ≤ log ((D.b ^ 2) ^ y) := by
+          gcongr
+          grw [Nat.factorial_le_pow, Nat.cast_pow, hya, ha]
+      _ = y * (2 * D.logB) := by simp
+  obtain ⟨h_log_lower, h_log_upper⟩ :
+      log (D.M / P.bigOmega D.towerExp) ∈ Set.Icc (20 * D.logB) (23 * D.logB) :=
+    D.log_M_div_bigOmega_mem_Icc
+  have h_lower : y * (20 * D.logB) ≤ y * log (D.M / P.bigOmega D.towerExp) := by gcongr
+  have h_upper : y * log (D.M / P.bigOmega D.towerExp) ≤ y * (23 * D.logB) := by gcongr
+  rw [jetSize]
+  constructor <;> linarith [log_natCast_nonneg y.factorial]
+
 /-- For admissible data `D`, `|log (M rd_E / 2π)| ≤ 23 log b`. Here `b = exp D.logB` is the largest
 scale, `M = p₀ p₁` is the product of the two distinct primes `pᵢ = D.levelPrime i`, which lie in
 `[b¹⁰, b¹¹]`, and `rd_E = D.rootDisc` is the root discriminant of the CM field `E` of the data. -/

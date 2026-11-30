@@ -742,9 +742,9 @@ lemma IsFillingData.exists_massIntegral_pi_eq (h : S.IsFillingData T F)
       measurePreserving_mul_right _ x
     exact ((h_emb.measurable.measurePreserving _).of_semiconj h_right
       (fun y ↦ map_mul (S.toFibers T blk) y x) (by fun_prop)).map_eq
-  obtain ⟨t, ht⟩ : ∃ t : ℝ≥0∞,
-      F.groupMeasure.map (S.toFibers T blk) = t • .pi fun i : ι ↦ (F' i).groupMeasure :=
-    exists_eq_smul_haar _ h_inv
+  let μ := Measure.pi fun i : ι ↦ (F' i).groupMeasure
+  let t := rightHaarScale μ (F.groupMeasure.map (S.toFibers T blk))
+  have ht : F.groupMeasure.map (S.toFibers T blk) = t • μ := rightHaarScale_spec μ h_inv
   refine ⟨t, fun Y ↦ ⟨?_, ?_⟩⟩
   · -- The inner integral gives the factor `t`: transport along `S.toFibers T blk`, then Fubini.
     have h_phase (y : (S.latticeMiddle (LocProd T)).G) :

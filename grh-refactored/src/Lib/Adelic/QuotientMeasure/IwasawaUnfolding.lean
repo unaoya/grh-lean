@@ -352,6 +352,30 @@ section IwasawaIntegration
 
 open MeasureTheory Measure ENNReal NeZero ProbabilityTheory Function
 
+/-- Absorb the scale measured by a test function `f₀` into the weight `β`.
+Rewritten from `New.exists_measurable_mul_eq_of_scale`. -/
+noncomputable def New.measurableScaleWeight {X : Type*}
+    (J : (X → ℝ≥0∞) → X → ℝ≥0∞) (x₀ : X) (β f₀ : X → ℝ≥0∞) : X → ℝ≥0∞ :=
+  fun x ↦ β x * (J f₀ x₀ / J f₀ x)
+
+/-- A measurable test function of finite nonzero integral determines the scale for every test. -/
+lemma New.measurableScaleWeight_spec {X : Type*} [MeasurableSpace X]
+    {J : (X → ℝ≥0∞) → X → ℝ≥0∞} {x₀ : X} {β f₀ : X → ℝ≥0∞}
+    (hβ : Measurable β) (hf₀ : Measurable f₀) (hJ₀ : Measurable (J f₀))
+    (h_zero : J f₀ x₀ ≠ 0) (h_top : J f₀ x₀ ≠ ∞)
+    (h_scale : ∀ y : X, ∃ r : ℝ≥0∞, r ≠ 0 ∧ r ≠ ∞ ∧
+      ∀ f : X → ℝ≥0∞, Measurable f → r * J f y = J f x₀) :
+    Measurable (measurableScaleWeight J x₀ β f₀) ∧
+      ∀ (y : X) (f : X → ℝ≥0∞), Measurable f →
+        measurableScaleWeight J x₀ β f₀ y * J f y = β y * J f x₀ := by
+  refine ⟨hβ.mul (measurable_const.div hJ₀), fun y f hf ↦ ?_⟩
+  obtain ⟨r, hr_zero, -, hr⟩ := h_scale y
+  have hy_zero : J f₀ y ≠ 0 := fun h ↦ h_zero (by rw [← hr f₀ hf₀, h, mul_zero])
+  have hy_top : J f₀ y ≠ ∞ := fun h ↦ h_top (by rw [← hr f₀ hf₀, h, mul_top hr_zero])
+  have h_div : J f₀ x₀ / J f₀ y = r := by
+    rw [← hr f₀ hf₀, ENNReal.mul_div_cancel_right hy_zero hy_top]
+  simp only [measurableScaleWeight, h_div, mul_assoc, hr f hf]
+
 /-- Let `J f x` be measurable in `x`, and let `J f x₀` be obtained from `J f y` by a finite nonzero
 factor that depends on `y` only. Then this factor can be absorbed into a measurable weight: for
 measurable `β` there is a measurable `g` with `g y * J f y = β y * J f x₀`. -/
@@ -370,14 +394,7 @@ lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
   have h_zero : J f x₀ ≠ 0 := fun h ↦ h_ne (by simpa [h, hr_zero] using hr f hf)
   have h_top : J f x₀ ≠ ∞ := fun h ↦
     h_ne (by simpa [h, hr_zero, hr_top, mul_eq_top] using hr f hf)
-  refine ⟨fun x ↦ β x * (J f x₀ / J f x), hβ.mul (measurable_const.div (hJ f hf)),
-    fun x φ hφ ↦ ?_⟩
-  obtain ⟨s, hs_zero, -, hs⟩ := h_scale x
-  have hx_zero : J f x ≠ 0 := fun h ↦ h_zero (by rw [← hs f hf, h, mul_zero])
-  have hx_top : J f x ≠ ∞ := fun h ↦ h_top (by rw [← hs f hf, h, mul_top hs_zero])
-  have h_div : J f x₀ / J f x = s := by
-    rw [← hs f hf, ENNReal.mul_div_cancel_right hx_zero hx_top]
-  simp only [h_div, mul_assoc, hs φ hφ]
+  exact ⟨_, measurableScaleWeight_spec hβ hf (hJ f hf) h_zero h_top h_scale⟩
 
 /-- A function that is integrable for `∞ • q` vanishes `q`-almost everywhere. -/
 lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q : Measure X}
@@ -389,22 +406,29 @@ lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q :
   have h_norm : ∫⁻ x, ‖F x‖ₑ ∂q = 0 := by simpa [mul_lt_top_iff] using h_lt
   filter_upwards [(lintegral_eq_zero_iff' hF.enorm).1 h_norm] with x hx using by simpa using hx
 
-/-- Division of an integral formula by a factor `c ∈ (0, ∞]` of the measure. For finite nonzero `V`
-there is `a ≠ 0` such that, if `F` is measurable and integrable for `c • q` with integral `V * I`,
-then `F` is integrable for `q` with integral `a * I`. -/
-lemma New.exists_integral_eq_mul_of_smul_measure {X : Type*} [MeasurableSpace X] (q : Measure X)
+/-- The integral coefficient after removing a measure scale `c`.
+For `c = ∞`, integrability forces the integral to vanish, and we use the coefficient `1`.
+Rewritten from `New.exists_integral_eq_mul_of_smul_measure`. -/
+noncomputable def New.integralMeasureScaleFactor (c V : ℝ≥0∞) : ℝ :=
+  if c = ∞ then 1 else V.toReal / c.toReal
+
+/-- The coefficient for dividing the integral formula by the measure scale. -/
+lemma New.integralMeasureScaleFactor_spec {X : Type*} [MeasurableSpace X] (q : Measure X)
     {c V : ℝ≥0∞} (hc : c ≠ 0) (hV_zero : V ≠ 0) (hV_top : V ≠ ∞) :
-    ∃ a ≠ (0 : ℝ), ∀ (F : X → ℂ) (I : ℂ), Measurable F → Integrable F (c • q) →
-      ∫ x : X, F x ∂(c • q) = V.toReal * I → Integrable F q ∧ ∫ x : X, F x ∂q = a * I := by
+    integralMeasureScaleFactor c V ≠ 0 ∧
+      ∀ (F : X → ℂ) (I : ℂ), Measurable F → Integrable F (c • q) →
+        ∫ x : X, F x ∂(c • q) = V.toReal * I →
+          Integrable F q ∧ ∫ x : X, F x ∂q = integralMeasureScaleFactor c V * I := by
   have hV : V.toReal ≠ 0 := toReal_ne_zero.2 ⟨hV_zero, hV_top⟩
   rcases eq_or_ne c ∞ with rfl | hc_top
-  · -- For `c = ∞`, integrability forces `F = 0` almost everywhere, and both sides vanish.
-    refine ⟨1, one_ne_zero, fun F I _ h_int h_eq ↦ ?_⟩
+  · simp only [integralMeasureScaleFactor]
+    refine ⟨one_ne_zero, fun F I _ h_int h_eq ↦ ?_⟩
     have hF_zero : F =ᵐ[q] 0 := ae_eq_zero_of_integrable_top_smul h_int
     obtain rfl : I = 0 := by simpa [hV] using h_eq
     exact ⟨(integrable_zero X ℂ q).congr hF_zero.symm, by simp [integral_eq_zero_of_ae hF_zero]⟩
-  · have hc_real : c.toReal ≠ 0 := toReal_ne_zero.2 ⟨hc, hc_top⟩
-    refine ⟨V.toReal / c.toReal, div_ne_zero hV hc_real,
+  · simp only [integralMeasureScaleFactor, ite_eq_right hc_top]
+    have hc_real : c.toReal ≠ 0 := toReal_ne_zero.2 ⟨hc, hc_top⟩
+    refine ⟨div_ne_zero hV hc_real,
       fun F I _ h_int h_eq ↦ ⟨(integrable_smul_measure hc hc_top).1 h_int, ?_⟩⟩
     rw [integral_smul_measure, Complex.real_smul] at h_eq
     simp [div_mul_eq_mul_div, ← h_eq, hc_real]
@@ -559,6 +583,29 @@ lemma New.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
     _ = ∫⁻ x, d x * f x ∂μ := lintegral_congr fun x ↦ lintegral_mul_const _ (by fun_prop)
     _ = d 1 * ∫⁻ x, f x ∂μ := by simp_rw [hd, lintegral_const_mul _ hf]
 
+/-- The Iwasawa measure scale evaluated on a test function with finite nonzero Haar integral.
+Rewritten from `New.lintegral_iwasawa`. -/
+noncomputable def New.iwasawaMeasureScale (μ : Measure G) (ν : Measure M)
+    (κ : Measure K) (lam : Measure N) (i : M →* G) (f₀ : G → ℝ≥0∞) : ℝ≥0∞ :=
+  (∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f₀ (i m * n * k) ∂lam ∂ν ∂κ) /
+    (∫⁻ g : G, f₀ g ∂μ)
+
+/-- The Iwasawa scale from any measurable calibration function works for every measurable test. -/
+lemma New.iwasawaMeasureScale_spec [PolishSpace M] [LocallyCompactSpace M]
+    (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
+    (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
+    (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
+      ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
+    [IsMulRightInvariant lam] {f₀ : G → ℝ≥0∞} (hf₀ : Measurable f₀)
+    (h_zero : (∫⁻ g, f₀ g ∂μ) ≠ 0) (h_top : (∫⁻ g, f₀ g ∂μ) ≠ ∞)
+    (f : G → ℝ≥0∞) (hf : Measurable f) :
+    ∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f (i m * n * k) ∂lam ∂ν ∂κ =
+      iwasawaMeasureScale μ ν κ lam i f₀ * ∫⁻ g : G, f g ∂μ := by
+  obtain ⟨d, hd⟩ := lintegral_iwasawa w μ ν κ i hN hw hw_pos hi h_dec h_conj
+  have h_scale : iwasawaMeasureScale μ ν κ lam i f₀ = d := by
+    rw [iwasawaMeasureScale, hd f₀ hf₀, ENNReal.mul_div_cancel_right h_zero h_top]
+  rw [h_scale, hd f hf]
+
 omit [TopologicalSpace M] [IsTopologicalGroup M] [MeasurableSpace M] [BorelSpace M] in
 /-- Let `i a` lie in the closed unimodular subgroup `N` only for `a = 1`, let `δ` be injective, and
 let the discrete group `Γ` contain every `i (δ d)` and lie in the union of the `N · i (δ d)⁻¹`.
@@ -591,38 +638,29 @@ lemma New.ofReal_mul_lintegral_quotMeasure_tsum [IsMulRightInvariant lam]
       (h_conj m (fun y ↦ f (i (δ d) * y * i m * k)) (by fun_prop)).symm
     _ = ∫⁻ n : N, f (i (δ d * m) * n * k) ∂lam := by simp [mul_assoc]
 
-/-- Unfolding in Iwasawa coordinates. Let `μ`, `ν`, `κ`, `lam` be Haar measures on the unimodular
-group `G`, the unimodular group `M`, the compact subgroup `K` and the closed subgroup `N`, and let
-`i` and `w` be continuous. Suppose that `G = N · i(M) · K`, that conjugation by `i m` multiplies
-integrals over `N` by `w m > 0`, and that `i a` lies in `N` only for `a = 1`. Let `δ` be injective,
-and let `Γ` be discrete, contain every `i (δ d)` and lie in the union of the `N · i (δ d)⁻¹`, with
-`Γ ∩ N` cocompact in `N` (`IsCocompact`: every element of `N` has a left translate by `Γ ∩ N` in a
-fixed compact set). Let `α` be a measure on `M` that unfolds to `ν` along `δ`. There is `c ≠ 0` such
-that for measurable `F`, left invariant under `N` and `Γ` (`FixesLeft`): if
-`(m, k) ↦ w m * F (i m * k)` is integrable for `α × κ`, then `F` is integrable over `Γ \ G` (against
-`Γ.quotMeasure μ`), and its integral is `c` times the integral of `w m * F (i m * k)`. -/
-lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
+omit [IsTopologicalGroup M] [IsHaarMeasure μ] [IsMulRightInvariant μ] [IsMulRightInvariant ν] in
+/-- Unfold the quotient integral using a supplied Iwasawa measure scale.
+Rewritten from `New.integral_quotMeasure_iwasawa`. -/
+lemma New.integral_quotMeasure_iwasawa_of_scale [PolishSpace M] [LocallyCompactSpace M]
     (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
-    (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
       ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
+    {r : ℝ≥0∞} (h_iwa : ∀ f : G → ℝ≥0∞, Measurable f →
+      ∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f (i m * n * k) ∂lam ∂ν ∂κ = r * ∫⁻ g : G, f g ∂μ)
     (h_triv : ∀ a : M, i a ∈ N → a = 1) {D : Type*}
     [Countable D] {δ : D → M} (hδ : δ.Injective) (α : Measure M) [SFinite α]
     (hα : ∀ f : M → ℝ≥0∞, Measurable f → ∫⁻ m : M, f m ∂ν = ∫⁻ m : M, ∑' d : D, f (δ d * m) ∂α)
     (hδ_mem : ∀ d : D, i (δ d) ∈ Γ) (hΓ : ∀ g ∈ Γ, ∃ d : D, g * i (δ d) ∈ N) [DiscreteTopology Γ]
     (h_cocpt : (Γ.subgroupOf N).IsCocompact) :
-    ∃ c ≠ (0 : ℝ), ∀ F : G → ℂ, Measurable F → N.FixesLeft F → Γ.FixesLeft F →
+    integralMeasureScaleFactor r ((Γ.subgroupOf N).quotMeasure lam .univ) ≠ 0 ∧ ∀ F : G → ℂ, Measurable F → N.FixesLeft F → Γ.FixesLeft F →
       Integrable (fun p : M × K ↦ (w p.1 : ℂ) * F (i p.1 * p.2)) (α.prod κ) →
       Integrable F (Γ.quotMeasure μ) ∧
       ∫ g : G, F g ∂Γ.quotMeasure μ =
-        c * ∫ p : M × K, (w p.1 : ℂ) * F (i p.1 * p.2) ∂α.prod κ := by
-  -- The Iwasawa formula with factor `r`, unfolded along `Γ = {i (δ d) * γ}`, says that the measure
-  -- `w · (α × κ) × (Γ ∩ N)\N` in the coordinates `n * i m * k` is the quotient of `r • μ` by `Γ`.
-  -- The cocompact subgroup `Γ ∩ N` is a lattice in `N`, so `N` is unimodular.
+        integralMeasureScaleFactor r ((Γ.subgroupOf N).quotMeasure lam .univ) *
+          ∫ p : M × K, (w p.1 : ℂ) * F (i p.1 * p.2) ∂α.prod κ := by
   let lam' : Measure N := (Γ.subgroupOf N).quotMeasure lam
   have h_finite : IsFiniteMeasure lam' := isFiniteMeasure_quotMeasure_of_cocompact lam h_cocpt
   have : lam.IsMulRightInvariant := isMulRightInvariant_of_finite_covolume h_finite
-  obtain ⟨r, h_iwa⟩ := lintegral_iwasawa (lam := lam) w μ ν κ i hN hw hw_pos hi h_dec h_conj
   -- For `f = 1` the left side of `h_iwa` is a product of nonzero total masses.
   have hr : r ≠ 0 := fun h ↦ by simpa [h, NeZero.ne] using h_iwa 1 measurable_one
   have hw_meas : Measurable fun p : M × K ↦ ENNReal.ofReal (w p.1) := by fun_prop
@@ -644,9 +682,9 @@ lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
       _ = ∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f (i m * n * k) ∂lam ∂ν ∂κ :=
         lintegral_congr fun k ↦ (hα (fun m ↦ ∫⁻ n : N, f (i m * n * k) ∂lam) (by fun_prop)).symm
       _ = ∫⁻ g, f g ∂(r • μ) := by rw [h_iwa f hf, lintegral_smul_measure, smul_eq_mul]
-  obtain ⟨c, hc, h_div⟩ := exists_integral_eq_mul_of_smul_measure (Γ.quotMeasure μ) hr
+  obtain ⟨hc, h_div⟩ := integralMeasureScaleFactor_spec (Γ.quotMeasure μ) hr
     (NeZero.ne (lam' .univ)) (measure_ne_top lam' .univ)
-  refine ⟨c, hc, fun F hF hFN hFΓ h_weighted ↦ ?_⟩
+  refine ⟨hc, fun F hF hFN hFΓ h_weighted ↦ ?_⟩
   -- By `h_unfold`, `F` on `Γ \ G` has the law of `F ∘ τ`, and `F ∘ τ` does not depend on `n`.
   have hFτ (p : (M × K) × N) : F (τ p) = F (σ p.1) := hFN p.2 p.2.property (σ p.1)
   have h_law : IdentDistrib F (fun p : M × K ↦ F (σ p)) (r • Γ.quotMeasure μ)
@@ -662,4 +700,37 @@ lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
   rw [h_law.integral_eq, integral_smul_measure,
     integral_withDensity_eq_integral_toReal_smul hw_meas (by simp)]
   simp [σ, hw_pos, le_of_lt]
+/-- Unfolding in Iwasawa coordinates. Let `μ`, `ν`, `κ`, `lam` be Haar measures on the unimodular
+group `G`, the unimodular group `M`, the compact subgroup `K` and the closed subgroup `N`, and let
+`i` and `w` be continuous. Suppose that `G = N · i(M) · K`, that conjugation by `i m` multiplies
+integrals over `N` by `w m > 0`, and that `i a` lies in `N` only for `a = 1`. Let `δ` be injective,
+and let `Γ` be discrete, contain every `i (δ d)` and lie in the union of the `N · i (δ d)⁻¹`, with
+`Γ ∩ N` cocompact in `N` (`IsCocompact`: every element of `N` has a left translate by `Γ ∩ N` in a
+fixed compact set). Let `α` be a measure on `M` that unfolds to `ν` along `δ`. There is `c ≠ 0` such
+that for measurable `F`, left invariant under `N` and `Γ` (`FixesLeft`): if
+`(m, k) ↦ w m * F (i m * k)` is integrable for `α × κ`, then `F` is integrable over `Γ \ G` (against
+`Γ.quotMeasure μ`), and its integral is `c` times the integral of `w m * F (i m * k)`.
+HANDOFF: use `integral_quotMeasure_iwasawa_of_scale` with a supplied Iwasawa measure scale. -/
+lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
+    (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
+    (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
+    (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
+      ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
+    (h_triv : ∀ a : M, i a ∈ N → a = 1) {D : Type*}
+    [Countable D] {δ : D → M} (hδ : δ.Injective) (α : Measure M) [SFinite α]
+    (hα : ∀ f : M → ℝ≥0∞, Measurable f → ∫⁻ m : M, f m ∂ν = ∫⁻ m : M, ∑' d : D, f (δ d * m) ∂α)
+    (hδ_mem : ∀ d : D, i (δ d) ∈ Γ) (hΓ : ∀ g ∈ Γ, ∃ d : D, g * i (δ d) ∈ N) [DiscreteTopology Γ]
+    (h_cocpt : (Γ.subgroupOf N).IsCocompact) :
+    ∃ c ≠ (0 : ℝ), ∀ F : G → ℂ, Measurable F → N.FixesLeft F → Γ.FixesLeft F →
+      Integrable (fun p : M × K ↦ (w p.1 : ℂ) * F (i p.1 * p.2)) (α.prod κ) →
+      Integrable F (Γ.quotMeasure μ) ∧
+      ∫ g : G, F g ∂Γ.quotMeasure μ =
+        c * ∫ p : M × K, (w p.1 : ℂ) * F (i p.1 * p.2) ∂α.prod κ := by
+  let lam' : Measure N := (Γ.subgroupOf N).quotMeasure lam
+  have h_finite : IsFiniteMeasure lam' := isFiniteMeasure_quotMeasure_of_cocompact lam h_cocpt
+  have : lam.IsMulRightInvariant := isMulRightInvariant_of_finite_covolume h_finite
+  obtain ⟨r, h_iwa⟩ := lintegral_iwasawa (lam := lam) w μ ν κ i hN hw hw_pos hi h_dec h_conj
+  exact ⟨_, integral_quotMeasure_iwasawa_of_scale w μ ν κ i hN hw hw_pos hi h_conj h_iwa
+    h_triv hδ α hα hδ_mem hΓ h_cocpt⟩
+
 end IwasawaIntegration

@@ -259,7 +259,8 @@ lemma exists_fix_roots_of_units {m : ℕ} [NeZero m] (U : OpenNormalSubgroup Gal
   -- An open normal subgroup `O` fixes the finitely many generators.
   have h_cont : Continuous fun p : Gal(Ω/K) × t ↦ (unitsModule Gal(Ω/K)).ρ p.1 p.2.1 :=
     (unitsModule Gal(Ω/K)).continuous.comp (continuous_id.prodMap continuous_subtype_val)
-  obtain ⟨O, hO⟩ := exists_openNormalSubgroup_apply_eq h_cont
+  let O := openNormalTranslationStabilizer h_cont
+  have hO := openNormalTranslationStabilizer_spec h_cont
   refine ⟨O, fun g h hgh y hy ↦ LinearMap.eqOn_span (fun x hx ↦ ?_) (ht.ge hy)⟩
   have h_fix : unitsRep (g⁻¹ * h) x = x := by
     simpa using hO (g⁻¹ * h) (QuotientGroup.eq.mp hgh : g⁻¹ * h ∈ O) ⟨x, hx⟩

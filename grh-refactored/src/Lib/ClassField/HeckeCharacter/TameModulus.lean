@@ -171,18 +171,32 @@ lemma localChar_det (ξ : HeckeChar E) (k : ℤ) (g : Gf E n) :
       simp [t, h_coe, Real.sqrt_prod, ideleAbs_locFullIdele, prod_zpow, prod_mul_distrib]
     _ = _ := by rw [detOn_eq_prod, ← P.prod_coe_sort]
 
-/-- Every invertible matrix over the product of the completions at the ramified places
-`𝔠.ramifiedPlaces` is the family of components at `𝔠.ramifiedPlaces` of an element of the finite
-adelic unitary group supported on `𝔠.ramifiedPlaces` and its conjugate
-(`supportedOn n 𝔠.ramifiedPlaces`). -/
+/-- The finite adelic unitary element obtained by extending the specified local components.
+Rewritten from `New.Exchange.SplitTameChar.exists_atPlaces_eq`. -/
+def SplitTameChar.ofRamifiedPlaces (g : GL n (LocProd 𝔠.ramifiedPlaces)) : Gf E n :=
+  ofSplitPlaces 𝔠.star_notMem (fun w ↦ g.map (Pi.evalRingHom _ w))
+
+/-- The extension is supported at the ramified places and their conjugates and has the given
+components. Rewritten from `New.Exchange.SplitTameChar.exists_atPlaces_eq`. -/
+lemma SplitTameChar.ofRamifiedPlaces_spec (g : GL n (LocProd 𝔠.ramifiedPlaces)) :
+    𝔠.ofRamifiedPlaces g ∈ supportedOn n 𝔠.ramifiedPlaces ∧
+      atPlaces 𝔠.ramifiedPlaces (𝔠.ofRamifiedPlaces g) = g := by
+  have h_eq (k : Gf E n)
+      (hk : ∀ w : 𝔠.ramifiedPlaces, k.atPlace w = g.map (Pi.evalRingHom _ w)) :
+      atPlaces 𝔠.ramifiedPlaces k = g := by
+    ext i j w : 3
+    exact congrArg (fun A : GL n (LocField w.val) ↦ A i j) (hk w)
+  refine ⟨?_, h_eq _ ?_⟩
+  · unfold ofRamifiedPlaces
+    exact ofSplitPlaces_mem_supportedOn 𝔠.star_notMem _
+  · intro w
+    simp only [ofRamifiedPlaces, atPlace_ofSplitPlaces]
+
+/-- The local components at the ramified places are attained by an element supported there and
+at their conjugates. HANDOFF: use `New.Exchange.SplitTameChar.ofRamifiedPlaces` and its specification. -/
 lemma SplitTameChar.exists_atPlaces_eq (g : GL n (LocProd 𝔠.ramifiedPlaces)) :
-    ∃ k ∈ supportedOn n 𝔠.ramifiedPlaces, atPlaces 𝔠.ramifiedPlaces k = g := by
-  -- Place the component `c w` of `g` at each `w ∈ 𝔠.ramifiedPlaces` by `ofSplitPlaces`.
-  let c (w : 𝔠.ramifiedPlaces) : GL n (LocField w.val) := g.map (Pi.evalRingHom _ w)
-  refine ⟨ofSplitPlaces 𝔠.star_notMem c, ofSplitPlaces_mem_supportedOn 𝔠.star_notMem c, ?_⟩
-  ext i j w : 3
-  -- At `w` the element `ofSplitPlaces c` has the component `c w`.
-  exact congrArg (fun A : GL n (LocField w.val) ↦ A i j) (atPlace_ofSplitPlaces 𝔠.star_notMem c w)
+    ∃ k ∈ supportedOn n 𝔠.ramifiedPlaces, atPlaces 𝔠.ramifiedPlaces k = g :=
+  ⟨𝔠.ofRamifiedPlaces g, (𝔠.ofRamifiedPlaces_spec g).1, (𝔠.ofRamifiedPlaces_spec g).2⟩
 
 /-- On the determinant of an integral finite point `k`, the character `𝔠.character` of the tame
 character `𝔠` of weight `μ`, ramified at the finite set `𝔠.ramifiedPlaces` of split places, is the
@@ -413,17 +427,20 @@ lemma SplitTameChar.invOnUnits_mul_finPart_div_star_eq_one {u : (𝔸f E)ˣ}
   -- `star u⁻¹ * star u = 1`, and `χ (u_S) ≠ 0` since `u_S` is a unit.
   simp [mul_assoc, ← map_mul, ← star_mul, MulChar.apply_eq_zero_iff, IsUnit.map]
 
-/-- There is a finite idele `c` with component `1` outside `S̄` (the conjugates of
-`S = 𝔠.ramifiedPlaces`), whose conjugate has at `S` the chosen uniformisers `ϖ` (the uniformiser
-`SemilocalField.ϖ` of the product `LocProd S` of the completions at `S`), and whose inverse has
-absolute value `finIdeleAbs c⁻¹ = ∏_{w∈S} q_w`, with `q_w` the order of the residue field at `w`. -/
-lemma exists_idele_star_eq_uniformizer :
-    ∃ c : (𝔸f E)ˣ, (∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → c.val v = 1) ∧
+/-- The conjugated idele of the chosen uniformisers at the ramified places.
+Rewritten from `New.Exchange.exists_idele_star_eq_uniformizer`. -/
+def ramifiedUniformizerIdele : (𝔸f E)ˣ :=
+  star (∏ i : 𝔠.ramifiedPlaces, locIdele _ (uniformizer i))
+
+/-- The support, local components, and norm of the conjugated uniformiser idele.
+Rewritten from `New.Exchange.exists_idele_star_eq_uniformizer`. -/
+lemma ramifiedUniformizerIdele_spec :
+    let c := ramifiedUniformizerIdele 𝔠
+    (∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → c.val v = 1) ∧
       evalPlaces 𝔠.ramifiedPlaces (star c.val) = (ϖ : (LocProd 𝔠.ramifiedPlaces)ˣ).val ∧
       finIdeleAbs c⁻¹ = ∏ i : 𝔠.ramifiedPlaces, ↑i.val.q := by
-  -- Take the conjugate of the idele with the uniformisers at the places of `𝔠.ramifiedPlaces`.
-  refine ⟨star (∏ i : 𝔠.ramifiedPlaces, locIdele _ (uniformizer i)), fun v hv ↦ ?_, funext fun i ↦
-    ?_, ?_⟩
+  dsimp only [ramifiedUniformizerIdele]
+  refine ⟨fun v hv ↦ ?_, funext fun i ↦ ?_, ?_⟩
   · -- Each factor is `locIdele (star x) _` with `x ∈ 𝔠.ramifiedPlaces`; its component at
     -- `v ≠ star x` is `1`.
     have h_ne (x : 𝔠.ramifiedPlaces) : v ≠ star x.val := fun h_eq ↦ hv (by simp [h_eq])
@@ -433,6 +450,14 @@ lemma exists_idele_star_eq_uniformizer :
     -- uniformiser at `i`, which is the component of `ϖ` at `i`.
     simp_all [evalPlaces, prod_eq_single i, eq_comm, ϖ]
   · simp [star_locIdele, norm_locField_eq_q_zpow]
+
+/-- There is an idele having the prescribed conjugated uniformisers and norm.
+HANDOFF: use `New.Exchange.ramifiedUniformizerIdele` and its specification. -/
+lemma exists_idele_star_eq_uniformizer :
+    ∃ c : (𝔸f E)ˣ, (∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → c.val v = 1) ∧
+      evalPlaces 𝔠.ramifiedPlaces (star c.val) = (ϖ : (LocProd 𝔠.ramifiedPlaces)ˣ).val ∧
+      finIdeleAbs c⁻¹ = ∏ i : 𝔠.ramifiedPlaces, ↑i.val.q :=
+  ⟨ramifiedUniformizerIdele 𝔠, ramifiedUniformizerIdele_spec 𝔠⟩
 
 end New.Exchange
 

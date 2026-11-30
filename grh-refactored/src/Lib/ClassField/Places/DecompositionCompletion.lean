@@ -218,8 +218,11 @@ lemma exists_inducesPlace [NumberField K] {ι : Ω →+* PadicAlgCl p} {A : Valu
   have hU_fixes (g : (U : Subgroup (Gp p))) (x : K) :
       g • ι (algebraMap K Ω x) = ι (algebraMap K Ω x) :=
     (mem_fixingSubgroup_iff (Gp p)).mp g.prop _ (subset_adjoin _ _ ⟨x, rfl⟩)
-  obtain ⟨⟨f, hf_cont⟩, hf : ∀ (g : (U : Subgroup (Gp p))) (x : Ω), ι (f g • x) = g • ι x⟩ :=
-    exists_galois_restrict Γ (U : Subgroup (Gp p)) ι hU_fixes
+  let res := galoisRestrict Γ (U : Subgroup (Gp p)) ι hU_fixes
+  let f := res.toMonoidHom
+  have hf_cont : Continuous f := res.continuous_toFun
+  have hf (g : (U : Subgroup (Gp p))) (x : Ω) : ι (f g • x) = g • ι x :=
+    galoisRestrict_spec Γ (U : Subgroup (Gp p)) ι hU_fixes g x
   have h_dec (g : (U : Subgroup (Gp p))) : f g ∈ decompGroup Γ ((intQpBar p).comap ι) :=
     decompGroup.map hf (isLocalGalois_padic.mem_decompGroup (g : Gp p))
   -- Injective: two continuous automorphisms that agree on the dense image of `ι` agree.
@@ -344,8 +347,7 @@ lemma exists_comap_intQpBar_eq (h_val_lt_one : A p < 1) :
     ∃ e : Ω →+* PadicAlgCl p, (intQpBar p).comap e = A := by
   -- `A` and the place induced by any embedding `ι` both lie over the prime of `ℚ` above `p`, so
   -- they are conjugate under `Gal(Ω/ℚ)`, and a twist of `ι` induces `A`.
-  obtain ⟨v, -, -, h_over : ∀ B : ClosurePlace, B.valuation p < 1 → IsPlaceOver B v⟩ :=
-    exists_rat_place_of_prime (out : p.Prime)
+  have h_over (B : ClosurePlace) := isPlaceOver_ratPlace_of_valuation_lt_one (out : p.Prime) (A := B)
   let ι : Ω →+* PadicAlgCl p := Classical.ofNonempty
   obtain ⟨g, hg⟩ : ∃ g : Gal(Ω/ℚ), g • (intQpBar p).comap ι = A :=
     (h_over _ (valuation_comap_intQpBar_lt_one ι)).exists_smul Gal(Ω/ℚ) (h_over A h_val_lt_one)
@@ -441,11 +443,14 @@ lemma IsPlaceOver.exists_isCompletionEmb (h_over : IsPlaceOver A v) :
     exists_comap_intQpBar_eq (h_over.valuation_natCast_lt_one_iff.mpr hp_mem)
   obtain rfl : placeOfEmb (j.comp (algebraMap K Ω)) = v := (isPlaceOver_placeOfEmb j).unique h_over
   -- That restriction extends to a continuous `φ` on the completion inducing its valuation.
-  obtain ⟨φ, hφ_cont,
-      hφ_ext : ∀ x : K,
-        φ (algebraMap K (LocField (placeOfEmb (j.comp (algebraMap K Ω)))) x) = j (algebraMap K Ω x),
-      -, hφ_val⟩ := exists_placeOfEmb_extension (j.comp (algebraMap K Ω))
-  algebraize [φ]
+  let φ : LocField (placeOfEmb (j.comp (algebraMap K Ω))) →+* PadicAlgCl p :=
+    placeOfEmbExtension (j.comp (algebraMap K Ω))
+  have hφ_cont : Continuous φ := continuous_placeOfEmbExtension _
+  have hφ_ext : ∀ x : K,
+      φ (algebraMap K (LocField (placeOfEmb (j.comp (algebraMap K Ω)))) x) = j (algebraMap K Ω x) :=
+    placeOfEmbExtension_algebraMap _
+  have hφ_val := valuation_comap_placeOfEmbExtension_isEquiv (j.comp (algebraMap K Ω))
+  let _ : Algebra (LocField (placeOfEmb (j.comp (algebraMap K Ω)))) (PadicAlgCl p) := φ.toAlgebra
   -- Both rings consist of the elements of valuation at most `1`, for equivalent valuations.
   have h_ring : valRingBelow (LocField (placeOfEmb (j.comp (algebraMap K Ω)))) (intQpBar p) =
       LocInt (placeOfEmb (j.comp (algebraMap K Ω))) := by
@@ -798,15 +803,6 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
   -- If `decompGroup Γ A ≤ U`, the index `e * f` is `1`, so `e = f = 1`.
   obtain ⟨h_e, h_f⟩ := mul_eq_one.mp (h_ef.trans (U.relIndex_eq_one.mpr hU))
   simp [h_q, h_ord_L, h_e, h_f]
-
-/-- Let `A` lie over `v` in `K` and over `w` in `L`, where `U`, open in `Γ`, is the Galois group of
-`Ω / L`. If `U` contains the inertia group of `A`, then `w` is unramified over `K`. -/
-lemma ramificationIdx_eq_one_of_inertiaGroup_le (h : IsPlaceOver A v) (U : Subgroup Γ)
-    [Fact U.IsOpen] {L : Type*} [Field L] [EmbeddedNumberField L] [IsProGalois U L Ω] [Algebra K L]
-    [IsScalarTower K L Ω] {w : FinPlace L} (hw : IsPlaceOver A w) (hI : inertiaGroup Γ A ≤ U) :
-    w.asIdeal.ramificationIdx (𝓞 K) = 1 := by
-  obtain ⟨-, h_unram, -⟩ := h.ramification_in_tower U hw
-  exact h_unram hI
 
 /-- Let `A` lie over `v` in `K` and over `w` in `L`, where `U`, open in `Γ`, is the Galois group of
 `Ω / L`. The index of `U ⊓ decompGroup Γ A` in `decompGroup Γ A` is the ramification index times

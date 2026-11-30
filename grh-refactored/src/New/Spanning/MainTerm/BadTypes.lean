@@ -2,7 +2,7 @@ module
 
 public import Lib.Analytic.Primes
 public import New.Spanning.RemainingTerms.Size
-public import New.UpperBound.Objects.LabelsAndIndexTypes
+public import New.Foundation.Objects.LabelsAndIndexTypes
 
 /-!
 # The share of non-allowed polynomials and the bad share

@@ -122,12 +122,24 @@ lemma isAutomorphic_const (c : ℂ) : V.IsAutomorphic fun _ : G E s ↦ c where
 `New.Space.quotMeasure`. -/
 def petersson : ℂ := ∫ g : G E s, starRingEnd ℂ (F g) * F' g ∂V.quotMeasure
 
+/-- The supremum of the pointwise norms.
+Rewritten from `New.Space.IsForm.bounded`. -/
+noncomputable def formSupNorm {G : Type*} (f : G → ℂ) : ℝ :=
+  sSup (Set.range fun g ↦ ‖f g‖)
+
+/-- Any bounded function is bounded by the supremum of its norms. -/
+lemma norm_le_formSupNorm_of_bounded {G : Type*} {f : G → ℂ}
+    (h : ∃ C : ℝ, ∀ g, ‖f g‖ ≤ C) (g : G) : ‖f g‖ ≤ formSupNorm f := by
+  obtain ⟨C, hC⟩ := h
+  exact le_csSup ⟨C, Set.forall_mem_range.2 hC⟩ ⟨g, rfl⟩
+
 /-- F is a form of type e, for a function e on G_∞: F is automorphic, bounded, and fixed by right
 convolution with e if e is integrable. For e not integrable the last condition is empty, so that
 every bounded automorphic function is then a form of type e. The forms of parameter λ are those of
 type e_λ = `New.typeKernel l s`, with l = 2λ. -/
 structure IsForm extends V.IsAutomorphic F where
-  /-- `F` is bounded. -/
+  /-- `F` is bounded.
+  HANDOFF: use `IsForm.norm_le_formSupNorm` for the explicit bound. -/
   bounded : ∃ C : ℝ, ∀ g : G E s, ‖F g‖ ≤ C
   /-- If `e` is integrable, right convolution with `e` over the real points fixes `F`. -/
   realConv_eq : Integrable e → realConv e F = F
@@ -180,8 +192,12 @@ lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F)
     dense_of_ae_orbitMeasure (fun (γ : V.Γ) g hg ↦ (h.rat_mul γ γ.2 g).trans hg) h_ae
   exact h.continuous.ext_on h_dense continuous_zero fun _ hg ↦ hg
 
+/-- A bounded automorphic form has the explicit supremum bound. -/
+lemma IsForm.norm_le_formSupNorm (hF : V.IsForm e F) (g : G E s) : ‖F g‖ ≤ formSupNorm F :=
+  norm_le_formSupNorm_of_bounded hF.bounded g
+
 lemma IsForm.isBoundedMeasurable (hF : V.IsForm e F) : IsBoundedMeasurable F :=
-  .of_continuous hF.bounded hF.continuous
+  .of_continuous ⟨_, hF.norm_le_formSupNorm⟩ hF.continuous
 
 lemma IsForm.memLp (hF : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
   hF.isBoundedMeasurable.memLp_top.mono_exponent le_top
@@ -207,8 +223,10 @@ lemma isForm_zero : V.IsForm e 0 where
 fixed by convolution with e if e is integrable) is a form of type e. -/
 lemma IsForm.smul_add_smul (hF : V.IsForm e F) (hF' : V.IsForm e F') (a b : ℂ) :
     V.IsForm e (a • F + b • F') := by
-  obtain ⟨C, hC⟩ := hF.bounded
-  obtain ⟨C', hC'⟩ := hF'.bounded
+  let C := formSupNorm F
+  let C' := formSupNorm F'
+  have hC := hF.norm_le_formSupNorm
+  have hC' := hF'.norm_le_formSupNorm
   refine ⟨hF.toIsAutomorphic.map₂ hF'.toIsAutomorphic fun z w ↦ a * z + b * w,
     ⟨‖a‖ * C + ‖b‖ * C', fun g ↦ ?_⟩, fun he ↦ funext fun g ↦ ?_⟩
   · exact norm_add_le_of_le (norm_mul_le_of_le le_rfl (hC g)) (norm_mul_le_of_le le_rfl (hC' g))
@@ -357,8 +375,15 @@ theorem exists_mul_height_pow_le (hK : IsCompact K) (C : ℝ) :
 
 /-! ### Rapidly decaying functions -/
 
-theorem IsRapid.bounded (hF : V.IsRapid F) : ∃ C : ℝ, ∀ g : G E s, ‖F g‖ ≤ C := by
-  simpa using hF 0
+/-- A rapidly decreasing function is bounded by the supremum of its pointwise norms.
+Rewritten from `New.Space.IsRapid.bounded`. -/
+lemma IsRapid.norm_le_formSupNorm (hF : V.IsRapid F) (g : G E s) : ‖F g‖ ≤ formSupNorm F :=
+  norm_le_formSupNorm_of_bounded (by simpa using hF 0) g
+
+/-- A rapidly decreasing function is bounded.
+HANDOFF: use `IsRapid.norm_le_formSupNorm` for the explicit bound. -/
+theorem IsRapid.bounded (hF : V.IsRapid F) : ∃ C : ℝ, ∀ g : G E s, ‖F g‖ ≤ C :=
+  ⟨_, hF.norm_le_formSupNorm⟩
 
 /-- The product of a function M of moderate growth (|M| ≤ C·ht^b for some C and b) and a function F
 of rapid decay (|F|·ht^B bounded for every B) has rapid decay. Here ht is the height of V. -/

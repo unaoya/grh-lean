@@ -5,8 +5,8 @@ public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Adelic.Landherr
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.LinearAlgebra.PolarDecomposition
+public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.Weil.MixedModel.IsotropicSplitting
-public import Mathlib.Data.Finset.Sort
 
 /-!
 # Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition
@@ -134,15 +134,6 @@ namespace New
 section OrderedHyperbolicSigns
 
 variable {n p : Type*} [Fintype n] [Fintype p]
-
-/-- List the coordinates of one sign in the supplied order.
-Rewritten from `New.exists_equiv_hyperbolicSigns`. -/
-def signCoordinateOrder (order : Fin (card n) ≃ n) (s : n → ℤˣ) (ε : ℤˣ) :
-    Fin (card {i // s i = ε}) ≃ {i // s i = ε} :=
-  let indices := Finset.univ.filter fun i : Fin (card n) ↦ s (order i) = ε
-  let e : indices ≃ {i // s i = ε} := order.subtypeEquiv (fun i ↦ by simp [indices])
-  let h : indices.card = card {i // s i = ε} := (Fintype.card_coe indices).symm.trans (card_congr e)
-  (indices.orderIsoOfFin h).toEquiv.trans e
 
 /-- The number of coordinates left after taking one positive and one negative coordinate for each plane.
 Rewritten from `New.exists_equiv_hyperbolicSigns`. -/
@@ -282,49 +273,6 @@ lemma New.Space.exists_splitting {E : Type} [Field E] [CMType E] [WeilData E] {n
     (V.card_le_card_preimage_of_isotropic hk h_iso ε).trans_eq
       (card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
   exact ⟨_, _, _, V.exists_splitting_of_orders order.symm planeOrder.symm h_count hk h_iso⟩
-
-variable {E : Type*} [Field E] [CMType E] {n n₀ p : Type*} [Fintype n] [DecidableEq n]
-  [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ}
-
-/-- Let `k`, `l` be dual isotropic frames of `V`, whose Gram matrix is `J`, and let `i` be an
-isometric embedding of a space `V₀` into `V` that is orthogonal to both. If every vector orthogonal
-to the columns of `k` has the form `k a + i b`, then the rank of `V` is the rank of `V₀` plus twice
-the number of columns of `k`. -/
-lemma New.Space.card_eq_of_perp_subset (V : Space E n s) (V₀ : Space E n₀ s₀)
-    {k l : Matrix n p E} {i : Matrix n n₀ E} (h_kk : kᴴ * V.J * k = 0) (h_ll : lᴴ * V.J * l = 0)
-    (h_lk : lᴴ * V.J * k = 1) (h_ii : iᴴ * V.J * i = V₀.J) (h_ik : iᴴ * V.J * k = 0)
-    (h_il : iᴴ * V.J * l = 0)
-    (h_perp : ∀ y : n → E,
-      (kᴴ * V.J) *ᵥ y = 0 → ∃ (a : p → E) (b : n₀ → E), y = k *ᵥ a + i *ᵥ b) :
-    card n = card n₀ + 2 * card p := by
-  -- Every vector is `k a + i b + l c`, so the projections to the three summands add up to the
-  -- identity. Their traces count the dimensions.
-  have h_kl : kᴴ * V.J * l = 1 := by rw [V.conjTranspose_mul_J_mul_swap, h_lk, conjTranspose_one]
-  have h_ki : kᴴ * V.J * i = 0 := by rw [V.conjTranspose_mul_J_mul_swap, h_ik, conjTranspose_zero]
-  have h_li : lᴴ * V.J * i = 0 := by rw [V.conjTranspose_mul_J_mul_swap, h_il, conjTranspose_zero]
-  have h_J₀ : V₀.J⁻¹ * V₀.J = 1 := nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 V₀.isUnit_J)
-  let P : Matrix n n E := k * (lᴴ * V.J) + i * (V₀.J⁻¹ * (iᴴ * V.J)) + l * (kᴴ * V.J)
-  -- By the Gram relations, `P` fixes the columns of `k`, `i` and `l`.
-  obtain ⟨h_Pk, h_Pi, h_Pl⟩ : P * k = k ∧ P * i = i ∧ P * l = l := by
-    simp [P, Matrix.add_mul, Matrix.mul_assoc k, Matrix.mul_assoc i, Matrix.mul_assoc l,
-      Matrix.mul_assoc V₀.J⁻¹, h_kk, h_ik, h_lk, h_ki, h_ii, h_li, h_J₀, h_kl, h_il, h_ll]
-  have h_one : P = 1 := by
-    refine ext_iff_mulVec.mpr fun y : n → E ↦ ?_
-    have h_perp_part : (kᴴ * V.J) *ᵥ (y - l *ᵥ ((kᴴ * V.J) *ᵥ y)) = 0 := by
-      rw [mulVec_sub, mulVec_mulVec, h_kl, one_mulVec, sub_self]
-    obtain ⟨a, b, h_ab⟩ := h_perp _ h_perp_part
-    generalize (kᴴ * V.J) *ᵥ y = c at h_ab
-    have hy : y = k *ᵥ a + i *ᵥ b + l *ᵥ c := eq_add_of_sub_eq h_ab
-    simp [hy, mulVec_add, h_Pk, h_Pi, h_Pl]
-  have h_trace : (card p : E) + card n₀ + card p = card n :=
-    calc (card p : E) + card n₀ + card p
-        = trace (lᴴ * V.J * k) + trace (V₀.J⁻¹ * (iᴴ * V.J * i)) + trace (kᴴ * V.J * l) := by
-          simp [h_lk, h_ii, h_J₀, h_kl]
-      _ = trace P := by simp [P, trace_mul_comm k, trace_mul_comm i, trace_mul_comm l,
-          Matrix.mul_assoc]
-      _ = card n := by rw [h_one, trace_one]
-  norm_cast at h_trace
-  omega
 
 end SplittingExists
 
@@ -470,6 +418,63 @@ lemma iwasawa_of_witt {wt : p → ℕ} {S : Type*} [CommRing S] [StarRing S] {A 
     H.iwasawa_of_witt_of_normalizers f u b₁ bᵤ h₁' hᵤ h_witt h_form
   exact ⟨κ, hκ, _, mul_mem hbᵤ (inv_mem hb₁), h_eq⟩
 
+/-- The block diagonal matrix of the supplied isometries on the sign fibres. -/
+noncomputable def isotropicBlockMatrix {s : n → ℤˣ}
+    (g : ∀ ε : ℤˣ, U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ)) : Matrix n n ℂ :=
+  let σ : n ≃ Σ ε : ℤˣ, {i : n // s i = ε} := (Equiv.sigmaFiberEquiv s).symm
+  (blockDiagonal' fun ε ↦ (g ε).val.val).submatrix σ σ
+
+/-- The sign-block matrix preserves both the identity and the sign form. -/
+lemma isotropicBlockMatrix_spec {s : n → ℤˣ}
+    (g : ∀ ε : ℤˣ, U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ)) :
+    let K := isotropicBlockMatrix g
+    Kᴴ * K = 1 ∧ Kᴴ * signMatrix s * K = signMatrix s := by
+  let K := isotropicBlockMatrix g
+  have h_unitary : Kᴴ * K = 1 := by
+    have h_block (ε : ℤˣ) : (g ε).val.valᴴ * (g ε).val.val = 1 := by simpa using mem_U.1 (g ε).prop
+    simp [K, isotropicBlockMatrix, ← blockDiagonal'_mul, h_block, ← Pi.one_def]
+  have h_comm : signMatrix s * K = K * signMatrix s := by
+    ext i j
+    by_cases h : s i = s j
+    · simp [signMatrix, h, mul_comm]
+    · simp [signMatrix, K, isotropicBlockMatrix, blockDiagonal'_apply, h]
+  have h_form : Kᴴ * signMatrix s * K = signMatrix s := by
+    rw [Matrix.mul_assoc, h_comm, ← Matrix.mul_assoc, h_unitary, Matrix.one_mul]
+  exact ⟨h_unitary, h_form⟩
+
+/-- Assemble the two sign blocks of a compact isometry.
+Rewritten from `New.Space.Splitting.exists_unitary_mul_eq_of_isotropic`. -/
+noncomputable def isotropicCompactOfBlocks {s : n → ℤˣ}
+    (g : ∀ ε : ℤˣ, U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ)) : USign s :=
+  U.of IsHermitianInvolution.isUnit (isotropicBlockMatrix g) (isotropicBlockMatrix_spec g).2
+
+omit [Fintype p] [DecidableEq p] in
+/-- The compact isometry carries the full frame if its sign blocks carry the corresponding rows. -/
+lemma isotropicCompactOfBlocks_spec {s : n → ℤˣ} {A B : Matrix n p ℂ}
+    (g : ∀ ε : ℤˣ, U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ))
+    (hg : ∀ ε : ℤˣ, (g ε).val.val * A.submatrix (↑) id = B.submatrix (↑) id) :
+    isotropicCompactOfBlocks g ∈ (maxCompactU s : Set (USign s)) ∧
+      (isotropicCompactOfBlocks g : Matrix n n ℂ) * A = B := by
+  let rows (ε : ℤˣ) (X : Matrix n p ℂ) : Matrix {i : n // s i = ε} p ℂ := X.submatrix (↑) id
+  let σ : n ≃ Σ ε : ℤˣ, {i : n // s i = ε} := (Equiv.sigmaFiberEquiv s).symm
+  let K := isotropicBlockMatrix g
+  refine ⟨?_, ?_⟩
+  · simpa [isotropicCompactOfBlocks, maxCompactU, Subgroup.mem_subgroupOf, mem_U]
+      using (isotropicBlockMatrix_spec g).1
+  change K * A = B
+  ext i j
+  -- Row i of κ A is the row i of the block of sign s i.
+  calc (K * A) i j
+      = ∑ k : Σ ε : ℤˣ, {i : n // s i = ε},
+          (blockDiagonal' fun ε ↦ (g ε).val.val) ⟨s i, i, rfl⟩ k * A k.2 j :=
+        Fintype.sum_equiv σ _ _ fun _ ↦ rfl
+    _ = ((g (s i)).val.val * rows (s i) A) ⟨i, rfl⟩ j := by
+        rw [Fintype.sum_sigma, Finset.sum_eq_single (s i)]
+        · simp [Matrix.mul_apply, rows]
+        · exact fun ε _ hε ↦ by simp [blockDiagonal'_apply_ne _ _ _ hε.symm]
+        · exact fun h ↦ absurd (Finset.mem_univ _) h
+    _ = B i j := congrFun (congrFun (hg (s i)) ⟨i, rfl⟩) j
+
 /-- Witt's theorem in K = U(diag s) ∩ U(n): two frames that are orthonormal and isotropic for
 diag s differ by an element of K. -/
 lemma exists_unitary_mul_eq_of_isotropic {s : n → ℤˣ} {A B : Matrix n p ℂ} (hA : Aᴴ * A = 1)
@@ -495,40 +500,54 @@ lemma exists_unitary_mul_eq_of_isotropic {s : n → ℤˣ} {A B : Matrix n p ℂ
         rcases Int.units_eq_one_or (s i) with h | h <;> simp [h, two_mul, add_mul]
     rw [h_sum, hX, hX₀, smul_zero, add_zero]
   -- So for each sign a unitary matrix carries the rows of A to the rows of B.
-  have h_witt (ε : ℤˣ) : ∃ g : U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ),
-      g.val.val * rows ε A = rows ε B := by
-    refine witt ⟨.I, by simp⟩ (by simp) isUnit_one ⟨_, h_half ε hA hA₀⟩ ⟨_, h_half ε hB hB₀⟩ ?_
+  obtain ⟨orderEquiv⟩ := Fintype.truncEquivFin p
+  let order := List.ofFn orderEquiv.symm
+  have h_order : order.Nodup := List.nodup_ofFn.2 orderEquiv.symm.injective
+  have h_all (i : p) : i ∈ order :=
+    List.mem_ofFn.2 ⟨orderEquiv i, orderEquiv.symm_apply_apply i⟩
+  have h_gram (ε : ℤˣ) :
+      (rows ε A)ᴴ * (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ) * rows ε A =
+        (rows ε B)ᴴ * (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ) * rows ε B := by
     have h_two := (h_half ε hA hA₀).trans (h_half ε hB hB₀).symm
     simpa [Matrix.smul_mul, smul_right_inj (two_ne_zero' ℂ)] using h_two
-  choose g hg using h_witt
-  -- The two matrices are the diagonal blocks of κ.
-  let σ : n ≃ Σ ε : ℤˣ, {i : n // s i = ε} := (Equiv.sigmaFiberEquiv s).symm
-  let K : Matrix n n ℂ := (blockDiagonal' fun ε ↦ (g ε).val.val).submatrix σ σ
-  have h_unitary : Kᴴ * K = 1 := by
-    have h_block (ε : ℤˣ) : (g ε).val.valᴴ * (g ε).val.val = 1 := by simpa using mem_U.1 (g ε).prop
-    simp [K, ← blockDiagonal'_mul, h_block, ← Pi.one_def]
-  have h_comm : signMatrix s * K = K * signMatrix s := by
-    ext i j
-    by_cases h : s i = s j
-    · simp [signMatrix, h, mul_comm]
-    · simp [signMatrix, K, σ, blockDiagonal'_apply, h]
-  have h_form : Kᴴ * signMatrix s * K = signMatrix s := by
-    rw [Matrix.mul_assoc, h_comm, ← Matrix.mul_assoc, h_unitary, Matrix.one_mul]
-  have h_mem : U.of IsHermitianInvolution.isUnit K h_form ∈ maxCompactU s := by
-    simpa [maxCompactU, Subgroup.mem_subgroupOf, mem_U] using h_unitary
-  refine ⟨_, h_mem, ?_⟩
-  ext i j
-  -- Row i of κ A is the row i of the block of sign s i.
-  calc (K * A) i j
-      = ∑ k : Σ ε : ℤˣ, {i : n // s i = ε},
-          (blockDiagonal' fun ε ↦ (g ε).val.val) ⟨s i, i, rfl⟩ k * A k.2 j :=
-        Fintype.sum_equiv σ _ _ fun _ ↦ rfl
-    _ = ((g (s i)).val.val * rows (s i) A) ⟨i, rfl⟩ j := by
-        rw [Fintype.sum_sigma, Finset.sum_eq_single (s i)]
-        · simp [Matrix.mul_apply, rows]
-        · exact fun ε _ hε ↦ by simp [blockDiagonal'_apply_ne _ _ _ hε.symm]
-        · exact fun h ↦ absurd (Finset.mem_univ _) h
-    _ = B i j := congrFun (congrFun (hg (s i)) ⟨i, rfl⟩) j
+  let g (ε : ℤˣ) : U (1 : Matrix {i : n // s i = ε} {i : n // s i = ε} ℂ) :=
+    wittTransportOrdered (by simp) isUnit_one Complex.I (by simp)
+      ((2 : ℂ) • (rows ε A)ᴴ) ((2 : ℂ) • (rows ε B)ᴴ) order (h_gram ε)
+  have hg (ε : ℤˣ) : (g ε).val.val * rows ε A = rows ε B :=
+    wittTransportOrdered_mul (by simp) isUnit_one Complex.I (by simp)
+      (h_half ε hA hA₀) (h_half ε hB hB₀) order h_order h_all (h_gram ε)
+  exact ⟨isotropicCompactOfBlocks g, isotropicCompactOfBlocks_spec g hg⟩
+
+/-- Assemble the compact factor and frame matrix from their infinite and finite components.
+Rewritten from `New.Space.Splitting.exists_mem_maxCompact_actsOnFrame`. -/
+noncomputable def compactFrameFactors
+    (κ : NumberField.InfinitePlace E → USign s) (κ' : Gf E n)
+    (b : NumberField.InfinitePlace E → GL p ℂ) (b' : GL p (𝔸f E)) :
+    G E s × GL p (𝔸 E) :=
+  ((κ, κ'), mkAdelicGL (b, b'))
+
+omit [WeilData E] in
+/-- The frame equation and compactness follow component by component. -/
+lemma compactFrameFactors_spec (g : G E s) (wt : p → ℕ)
+    (κ : NumberField.InfinitePlace E → USign s) (κ' : Gf E n)
+    (b : NumberField.InfinitePlace E → GL p ℂ) (b' : GL p (𝔸f E))
+    (hκ : ∀ w, κ w ∈ maxCompactU s) (hκ' : κ' ∈ stdLevel E n)
+    (hb : ∀ w, (b w).val.BlockTriangular wt) (hb' : b'.val.BlockTriangular wt)
+    (h_inf : ∀ w, (g.fst w * κ w).val.val * H.kAdelic.map (evalInf w) =
+      H.kAdelic.map (evalInf w) * (b w).val)
+    (h_fin : (g.snd * κ').val.val * H.kAdelic.map (RingHom.snd _ _) =
+      H.kAdelic.map (RingHom.snd _ _) * b'.val) :
+    let f := compactFrameFactors κ κ' b b'
+    f.1 ∈ maxCompact E s ∧ f.2.val.BlockTriangular wt ∧ H.ActsOnFrame (g * f.1) f.2.val := by
+  have h_frame : H.ActsOnFrame (g * (κ, κ')) (mkAdelicGL (b, b')).val := by
+    refine matrix_ext_𝔸 (fun w ↦ ?_) ?_
+    · rw [Matrix.map_mul, Matrix.map_mul]
+      exact h_inf w
+    · rw [Matrix.map_mul, Matrix.map_mul]
+      exact h_fin
+  have h_triangular : (mkAdelicGL (b, b')).val.BlockTriangular wt := fun i j hij ↦
+    Prod.ext (funext fun w ↦ hb w hij) (hb' hij)
+  exact ⟨⟨fun w _ ↦ hκ w, hκ'⟩, h_triangular, h_frame⟩
 
 /-- For a Witt decomposition `H` of `W` with isotropic frame `k`, every `g` in the adelic unitary
 group `G E s` of `W` has a right translate `g * κ`. Here `κ` lies in the maximal compact subgroup
@@ -575,15 +594,11 @@ lemma exists_mem_maxCompact_actsOnFrame (g : G E s) (wt : p → ℕ) :
     obtain ⟨κ', hκ', h_eq⟩ :=
       H.iwasawa_of_witt_of_normalizers fin u (b 1) (b u) hb₁ (hb u).2 h_witt h_form
     exact ⟨κ', hκ', _, (parabolic wt).mul_mem (hb u).1 ((parabolic wt).inv_mem (hb 1).1), h_eq⟩
-  have h_frame : H.ActsOnFrame (g * (κ, κ')) (mkAdelicGL (b, b')).val := by
-    refine matrix_ext_𝔸 (fun w ↦ ?_) ?_
-    · rw [Matrix.map_mul, Matrix.map_mul]
-      exact h_inf w
-    · rw [Matrix.map_mul, Matrix.map_mul]
-      exact h_fin
-  have h_triangular : (mkAdelicGL (b, b')).val.BlockTriangular wt := fun i j hij ↦
-    Prod.ext (funext fun w ↦ hb w hij) (hb' hij)
-  exact ⟨(κ, κ'), ⟨fun w _ ↦ hκ w, hκ'⟩, mkAdelicGL (b, b'), h_triangular, h_frame⟩
+  let f := compactFrameFactors κ κ' b b'
+  obtain ⟨h_compact, h_triangular, h_frame⟩ : f.1 ∈ maxCompact E s ∧
+      f.2.val.BlockTriangular wt ∧ H.ActsOnFrame (g * f.1) f.2.val :=
+    H.compactFrameFactors_spec g wt κ κ' b b' hκ hκ' hb hb' h_inf h_fin
+  exact ⟨f.1, h_compact, f.2, h_triangular, h_frame⟩
 
 /-- The Iwasawa decomposition place by place. Every `g` has a right translate `g * κ`, with `κ` in
 the maximal compact subgroup, that acts on the isotropic frame k by a matrix `b` (`H.ActsOnFrame`:
@@ -651,7 +666,8 @@ lemma iwasawa (g : G E s) (wt : p → ℕ) :
   exact ⟨κ, hκ, t, h_triangular, h_frame, c, z, u, h_eq⟩
 
 /-- The Iwasawa decomposition with an adapted factor: every `g` is an element of the radical times a
-Levi element times an element `h` adapted to the splitting `H` and the basis `1`. -/
+Levi element times an element `h` adapted to the splitting `H` and the basis `1`.
+Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi_mul_isAdapted`. -/
 lemma exists_eq_radicalElement_mul_levi_mul_isAdapted {E n n₀ p : Type} [Field E] [CMType E]
     [WeilData E] [Fintype n] [DecidableEq n] [Fintype n₀] [DecidableEq n₀] [Fintype p]
     [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ}
@@ -660,7 +676,9 @@ lemma exists_eq_radicalElement_mul_levi_mul_isAdapted {E n n₀ p : Type} [Field
       H.IsAdapted h 1 ∧
       g = H.radicalElement c b * H.levi (a, g₀) * h := by
   -- Write `g = q κ⁻¹` and an adapted `h₁ = q₁ κ₁⁻¹` with `q`, `q₁` parabolic and `κ`, `κ₁` compact.
-  obtain ⟨h₁, h_adapted : H.IsAdapted h₁ 1, -⟩ := H.exists_isAdapted_and_frame_eq 1
+  obtain ⟨e, he⟩ := H.exists_adaptedIndexEquiv
+  let h₁ := H.adaptedPoint 1 e he
+  have h_adapted : H.IsAdapted h₁ 1 := (H.adaptedPoint_spec 1 e he).1
   obtain ⟨κ, hκ, a, -, ha⟩ := H.exists_mem_maxCompact_actsOnFrame g (wt := 0)
   obtain ⟨κ₁, hκ₁, a₁, -, ha₁⟩ := H.exists_mem_maxCompact_actsOnFrame h₁ (wt := 0)
   have h_inv : H.ActsOnFrame (h₁ * κ₁)⁻¹ a₁⁻¹.val :=

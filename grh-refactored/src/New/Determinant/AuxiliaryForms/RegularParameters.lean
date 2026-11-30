@@ -42,7 +42,11 @@ lemma abs_hcParameter_le_of_isHCParam {κ : Φ → ℕ → ℕ} {e : Φ → ℤ}
     (hl : IsHCParam κ e l) {β : ℕ} {w : Φ} (hβ : ∀ i : n, |l w i| ≤ β) {p : ℕ}
     (hp : p < Fintype.card n) : |hcParameter κ e (Fintype.card n) w p| ≤ β := by
   classical
-  obtain ⟨i, -, hi, -⟩ := hl.exists_decreasingPosition_eq w hp
+  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
+  let q : Fin (Fintype.card n) := ⟨p, hp⟩
+  let i := decreasingPositionIndex (hl.injective w) order.symm q
+  have hi : l w i = hcParameter κ e (Fintype.card n) w p :=
+    (hl.decreasingPositionIndex_spec w order.symm q).2.1
   simpa [← hi] using hβ i
 
 /-- Let `hcParameter κ e N w p` be the entry at the position `p`, counted from `0`, of twice the

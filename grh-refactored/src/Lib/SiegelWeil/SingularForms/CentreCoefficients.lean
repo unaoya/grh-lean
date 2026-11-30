@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.DualPair.AutomorphicFunctions
 public import Lib.Adelic.Witt.IwasawaDecomposition
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.MixedModel.ZeroTerm
@@ -64,11 +65,6 @@ open Matrix Exchange MeasureTheory QuotientAddGroup IsDualFamily
 variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {n p n₀ : Type*} [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p] [Fintype n₀]
   [DecidableEq n₀] {s : n → ℤˣ}
-
-/-- D is a continuous function on the adelic unitary group of W that is left invariant under the
-rational points. -/
-def _root_.New.Exchange.IsAutFunction (W : Space E n s) (D : G E s → ℂ) : Prop :=
-  Continuous D ∧ W.Γ.FixesLeft D
 
 variable {W : Space E n s} {D : G E s → ℂ} {s₀ : n₀ → ℤˣ} {W₀ : Space E n₀ s₀}
   (H : W.Splitting W₀ p)

@@ -1,6 +1,6 @@
 module
 
-public import New.Derivatives.Field.ChosenPlaces
+public import New.Foundation.Fields.ChosenPlaces
 
 /-!
 # Tight frames in `𝔞₀`

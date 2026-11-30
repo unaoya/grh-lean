@@ -229,10 +229,35 @@ omit [IsTopologicalGroup G] in
 /-- The kernel of a character `χ : G → ℚ/ℤ` is open. -/
 lemma isOpen_ker (χ : QZChar G) : (ker χ).IsOpen := out
 
+private lemma continuous_quotientPullback (f : G →* C) (V : OpenSubgroup G)
+    (u : Additive (C ⧸ V.map f) →+ QZ) :
+    Continuous ((u.toMultiplicativeRight.comp (mk' (V.map f))).comp f) := by
+  let π : C →* C ⧸ V.map f := mk' (V.map f)
+  let ψ : G →* Multiplicative QZ := (u.toMultiplicativeRight.comp π).comp f
+  have h_le : V.toSubgroup ≤ ψ.ker := by
+    intro g hg
+    have h_one : π (f g) = 1 := (QuotientGroup.eq_one_iff (f g)).2 (mem_map_of_mem f hg)
+    simp [ψ, h_one]
+  exact .of_isOpen_ker ψ (isOpen_mono h_le V.isOpen)
+
+/-- Pull a character of the supplied open quotient back to the original group.
+Rewritten from `New.QZChar.exists_apply_ne_zero_of_notMem_ker`. -/
+def ofOpenQuotient (f : G →* C) (V : OpenSubgroup G)
+    (u : Additive (C ⧸ V.map f) →+ QZ) : QZChar G :=
+  ⟨fun g ↦ u (.ofMul (mk' (V.map f) (f g))),
+    by exact continuous_toAdd.comp (continuous_quotientPullback f V u), by simp⟩
+
+/-- Evaluation of the pulled-back character reduces to evaluation in the quotient. -/
+@[simp] lemma ofOpenQuotient_apply (f : G →* C) (V : OpenSubgroup G)
+    (u : Additive (C ⧸ V.map f) →+ QZ) (g : G) :
+    (ofOpenQuotient f V u).val g = u (.ofMul (mk' (V.map f) (f g))) :=
+  rfl
+
 omit [IsTopologicalGroup G] in
 /-- Let `G` be a nonarchimedean group and `f : G →* C` a homomorphism to a commutative group
 with closed kernel. If `σ` is not in the kernel, some continuous character of `G` vanishes on
-the kernel but not at `σ`. -/
+the kernel but not at `σ`.
+HANDOFF: use `QZChar.ofOpenQuotient` when the open subgroup and quotient character are supplied. -/
 lemma exists_apply_ne_zero_of_notMem_ker [NonarchimedeanGroup G] (f : G →* C) (σ : G)
     (hf : IsClosed (f.ker : Set G)) (hσ : σ ∉ f.ker) :
     ∃ χ : QZChar G, (∀ g ∈ f.ker, χ.val g = 0) ∧ χ.val σ ≠ 0 := by
@@ -247,16 +272,10 @@ lemma exists_apply_ne_zero_of_notMem_ker [NonarchimedeanGroup G] (f : G →* C) 
     exact hV (V.inv_mem hg) (by simp [hfg] : σ * g⁻¹ ∈ f.ker)
   obtain ⟨u, hu⟩ : ∃ u : Additive (C ⧸ V.map f) →+ QZ, u (.ofMul (π (f σ))) ≠ 0 :=
     not_forall.1 (mt eq_zero_of_forall_hom_eq_zero h_ne)
-  -- Pulled back to `G`, the map `u` kills `V`, hence is continuous.
-  let ψ : G →* Multiplicative QZ := (u.toMultiplicativeRight.comp π).comp f
-  have h_le : V.toSubgroup ≤ ψ.ker := by
-    intro g hg
-    have h_one : π (f g) = 1 := (QuotientGroup.eq_one_iff (f g)).2 (mem_map_of_mem f hg)
-    simp [ψ, h_one]
-  have h_cont : Continuous ψ := .of_isOpen_ker ψ (isOpen_mono h_le V.isOpen)
-  let χ : QZChar G := ⟨fun g ↦ (ψ g).toAdd, continuous_toAdd.comp h_cont, by simp⟩
-  have χ_apply (g : G) : χ.val g = u (.ofMul (π (f g))) := rfl
-  exact ⟨χ, fun g hg ↦ by simp [χ_apply, mem_ker.1 hg], by rwa [χ_apply]⟩
+  refine ⟨ofOpenQuotient f V u, fun g hg ↦ ?_, ?_⟩
+  · rw [ofOpenQuotient_apply]
+    simp [mem_ker.1 hg]
+  · rwa [ofOpenQuotient_apply]
 
 variable [CompactSpace G]
 
@@ -396,9 +415,26 @@ section ExtendCharacter
 
 open QuotientGroup
 
+/-- Pull a supplied extension on the quotient back to the whole group.
+Rewritten from `New.exists_monoidHom_extend`. -/
+def New.quotientCharacterPullback {G C : Type*} [CommGroup G] [Monoid C]
+    (H : Subgroup G) (v : G ⧸ H →* C) : G →* C :=
+  v.comp (mk' H)
+
+/-- The pullback kills the subgroup and agrees with the original character on its domain. -/
+lemma New.quotientCharacterPullback_spec {A G C : Type*} [CommGroup A] [CommGroup G]
+    [Monoid C] (f : A →* G) (θ : A →* C) (H : Subgroup G) (v : G ⧸ H →* C)
+    (hv : ∀ a : A, v (mk' H (f a)) = θ a) :
+    H ≤ (quotientCharacterPullback H v).ker ∧ ∀ a : A, quotientCharacterPullback H v (f a) = θ a :=
+  ⟨fun g hg ↦ by
+    change v (mk' H g) = 1
+    have h_one : mk' H g = 1 := (eq_one_iff g).2 hg
+    rw [h_one, map_one], hv⟩
+
 /-- Let `A` and `G` be commutative groups, `C` a divisible commutative group, `f : A → G` a
 homomorphism and `H` a subgroup of `G`. A homomorphism `θ : A → C` that is trivial at every `a` with
-`f a ∈ H` factors as `χ ∘ f` for some homomorphism `χ : G → C` trivial on `H`. -/
+`f a ∈ H` factors as `χ ∘ f` for some homomorphism `χ : G → C` trivial on `H`.
+HANDOFF: use `quotientCharacterPullback` with a supplied extension on the quotient. -/
 lemma New.exists_monoidHom_extend {A G C : Type*} [CommGroup A] [CommGroup G] [CommGroup C]
     [d : DivisibleBy (Additive C) ℤ] (f : A →* G) (θ : A →* C) (H : Subgroup G)
     (h_triv : ∀ a : A, f a ∈ H → θ a = 1) :
@@ -408,9 +444,8 @@ lemma New.exists_monoidHom_extend {A G C : Type*} [CommGroup A] [CommGroup G] [C
   obtain ⟨v, hv⟩ : ∃ v : Additive (G ⧸ H) →+ Additive C,
       ∀ a : A, v (.ofMul (f a : G ⧸ H)) = .ofMul (θ a) :=
     QZ.exists_extend ((mk' H).comp f).toAdditive θ.toAdditive h_ker
-  refine ⟨v.toMultiplicative.comp (mk' H), fun g hg ↦ ?_, hv⟩
-  change v (.ofMul (g : G ⧸ H)) = 0
-  rw [(eq_one_iff g).2 hg, ofMul_one, map_zero]
+  exact ⟨quotientCharacterPullback H v.toMultiplicative,
+    quotientCharacterPullback_spec f θ H v.toMultiplicative hv⟩
 
 end ExtendCharacter
 

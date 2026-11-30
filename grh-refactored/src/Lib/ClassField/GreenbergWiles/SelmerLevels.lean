@@ -162,8 +162,8 @@ theorem finite_cocycles_unramified_outside (V : DiscreteModule R G) [Finite V]
   -- a homomorphism; if unramified outside `S`, it is determined by its restrictions to the
   -- decomposition groups at a finite set `T` of primes. So a cocycle is determined by these and
   -- its values at representatives modulo `U`.
-  obtain ⟨N, hN⟩ : ∃ N : OpenNormalSubgroup G, ∀ u ∈ N, ∀ y : V, V.ρ u y = V.ρ 1 y :=
-    exists_openNormalSubgroup_apply_eq V.continuous
+  let N := openNormalTranslationStabilizer V.continuous
+  have hN := openNormalTranslationStabilizer_spec V.continuous
   -- `U`: the elements of `N` that fix the cube roots of unity.
   let U : Subgroup G :=
     (N.toOpenSubgroup ⊓ ⟨(cyclotomicCharMod Ω 3).ker, isOpen_ker_cyclotomicCharMod.out⟩).toSubgroup
@@ -314,7 +314,9 @@ lemma ofBase_mem_sUnits {N : ℕ} {x : Kˣ} :
   refine ⟨fun h (w : FinPlace K) ↦ (h_same w.isPlaceOver_placeOver).1 (h _),
     fun h B hN ↦ by_contra fun hx ↦ ?_⟩
   -- If `x` is not a unit at `B`, then `B` is not trivial on `K`, so it lies over some prime `w`.
-  obtain ⟨w, hB⟩ := exists_isPlaceOver_of_val_ne_one K (A := B) (by simp) hx
+  have h_centre := centrePrime_ne_bot_of_val_ne_one K (A := B) (by simp) hx
+  let w := placeAtCentre K B h_centre
+  have hB := isPlaceOver_placeAtCentre K B h_centre
   exact hx ((h_same hB).2 (h w) hN)
 
 /-- The property that the Frobenius elements `s.φ i` detect `m`-th roots: every `y` in `Ωˣ` whose
@@ -356,14 +358,22 @@ def SplitPlaces.liftToSubgroup (B : OpenSubgroup G) (Q : OpenNormalSubgroup B.1)
   have h_over (θ : ι × G ⧸ B.1) : IsPlaceOver ((σ θ.2)⁻¹ • s.valuationSubring θ.1) (s.v θ.1) :=
     (s.isPlaceOver θ.1).smul (σ θ.2)⁻¹
   -- `w (i, x)`: the prime of the field of `B` below the translate, and its prime in `K`.
-  choose w hw h_below using fun θ ↦ (h_over θ).exists_above (L := fixedFieldOf B.1)
+  let w θ := (h_over θ).placeAbove (L := fixedFieldOf B.1)
+  have hw (θ : ι × G ⧸ B.1) : IsPlaceOver ((σ θ.2)⁻¹ • s.valuationSubring θ.1) (w θ) :=
+    ((h_over θ).placeAbove_spec (L := fixedFieldOf B.1)).1
+  have h_below (θ : ι × G ⧸ B.1) : (w θ).below K = s.v θ.1 :=
+    ((h_over θ).placeAbove_spec (L := fixedFieldOf B.1)).2
   have h_conj (θ : ι × G ⧸ B.1) : (σ θ.2)⁻¹ * s.φ θ.1 * (σ θ.2)⁻¹⁻¹ ∈ U := U.2.1 _ (s.isFrob _).2 _
   refine
     { cyclotomicCharMod_eq_one := h_fix
       dvd_level := s.dvd_level
       v := w
       v_injective := fun ⟨i, x⟩ ⟨j, y⟩ h_eq ↦ ?_
-      level_notMem θ := s.level_notMem θ.1 ∘ by simp [← h_below]
+      level_notMem θ := by
+        intro hN
+        apply s.level_notMem θ.1
+        rw [← h_below θ]
+        simpa using hN
       valuationSubring θ := (σ θ.2)⁻¹ • s.valuationSubring θ.1
       isPlaceOver := hw
       φ θ := ⟨_, hUB (h_conj θ)⟩
@@ -389,13 +399,17 @@ def SplitPlaces.liftToSubgroup (B : OpenSubgroup G) (Q : OpenNormalSubgroup B.1)
     exact h_card ▸ (s.isFrob _).1.conj _
   · -- A prime above an unchosen prime is unchosen.
     rintro ⟨v, hN, hv, C, hC, hg⟩
-    obtain ⟨v', hC', rfl⟩ := hC.exists_above (L := fixedFieldOf B.1)
+    let v' := hC.placeAbove (L := fixedFieldOf B.1)
+    obtain ⟨hC', hCv⟩ : IsPlaceOver C v' ∧ v'.below K = v :=
+      hC.placeAbove_spec (L := fixedFieldOf B.1)
+    rw [← hCv] at hN hv
     exact ⟨v', hN ∘ by simp, fun ⟨θ, hθ⟩ ↦ hv (by simp [← hθ, h_below]), C, hC', hg⟩
   · -- Every prime above `s.v i` is chosen: if `a` carries `C` to `s.valuationSubring i`, it is
     -- `w (i, a)`.
     rintro ⟨v, hN, hv, C, hC, hg⟩
-    refine ⟨_, by simpa, fun ⟨i, hi⟩ ↦ ?_, C, hC.isPlaceOver_below, hg⟩
-    obtain ⟨a, ha⟩ := hC.isPlaceOver_below.exists_smul G (hi ▸ s.isPlaceOver i)
+    have h_under : IsPlaceOver C (v.below K) := hC.isPlaceOver_below
+    refine ⟨v.below K, by simpa, fun ⟨i, hi⟩ ↦ ?_, C, h_under, hg⟩
+    obtain ⟨a, ha⟩ := h_under.exists_smul G (hi ▸ s.isPlaceOver i)
     -- The place of index `(i, a)` is the translate of `C` by `(σ a)⁻¹ * a ∈ B`.
     exact hv ⟨(i, a), (hw _).unique
       (by simpa [smul_smul, ← ha] using! hC.smul (⟨_, QuotientGroup.eq.1 (hσ a)⟩ : B.1))⟩
@@ -542,8 +556,9 @@ lemma PlaceAboveLevel.bijective_orbits (G : Type) {K : Type} [Group G] [Topologi
       rw [h_under]
   · -- Surjectivity: `G` is transitive on the places of `Ω` over a given place of `K`.
     rintro ⟨⟨B, hB⟩ | u⟩
-    · obtain ⟨v, hv⟩ : ∃ v : FinPlace K, IsPlaceOver B v :=
-        exists_isPlaceOver_of_val_ne_one K out hB.ne
+    · have h_centre := centrePrime_ne_bot_of_val_ne_one K out hB.ne
+      let v := placeAtCentre K B h_centre
+      have hv := isPlaceOver_placeAtCentre K B h_centre
       obtain ⟨g, hg⟩ : ∃ g : G, g • B = A v := hv.exists_smul G (hA v)
       exact ⟨.inl ⟨v, hv.valuation_natCast_lt_one_iff.1 hB⟩,
         sound ⟨g, congrArg Sum.inl (Subtype.ext hg)⟩⟩
@@ -578,7 +593,8 @@ include K
 `g • B`. -/
 lemma ordRat_inv_smul {B : ValuationSubring Ω} (hB : B.valuation N < 1) (g : G)
     (y : DiscreteUnits Ω) : ordRat K B (unitsRep g⁻¹ y) = ordRat K (g • B) y := by
-  obtain ⟨v, hv⟩ := exists_isPlaceOver_of_val_ne_one K out hB.ne
+  have h_centre := centrePrime_ne_bot_of_val_ne_one K out hB.ne
+  have hv := isPlaceOver_placeAtCentre K B h_centre
   simp [← hv.ordRat_smul g]
 
 /-- Dirichlet's theorem for the group `E = fixedSUnits N Q` of `N`-units of the fixed field of `Q`,

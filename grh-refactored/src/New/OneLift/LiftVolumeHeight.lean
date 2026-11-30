@@ -288,6 +288,16 @@ abbrev TightFrameIndex (j : D.LiftIndex) : Type :=
   (ChoiceIndex j × D.SecondFactorClasses) ×
     ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus
 
+open scoped Classical in
+/-- The integer frame moved by the conjugate action of the inverse rational unitary point.
+Rewritten from `New.Data.exists_frame_weightRep_eq_intCast`. -/
+noncomputable def movedTightFrameVector (j : D.LiftIndex)
+    (γ : U (stdSpace D.E D.SecondFactorIndex).J)
+    (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
+    WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ :=
+  star ((stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 γ⁻¹
+    (star (Int.cast ∘ GL.tightFrameVector T)))
+
 /-- Let `V° = stdSpace D.E D.SecondFactorIndex` be the standard definite hermitian space over the CM
 field `D.E` of the data `D`, with basis `D.SecondFactorIndex`. Let `γ` be an element of its rational
 unitary group `U (stdSpace D.E D.SecondFactorIndex).J`. Let
@@ -298,31 +308,30 @@ one for each filling `T` of `μ⁻` with increasing columns (`ColumnFilling`): (
 `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ`, where `hk = hookNumberMinus j` is the hook number of `μ⁻`
 and `⟨·, ·⟩ = gramForm` is the Hermitian form of the integer Gram matrix; (b) `γ` takes the complex
 conjugate of each `η T` to an integer vector; (c) each has squared norm (`weylNormSq`, for that
-form) at most `hk²` after every automorphism of `ℂ`. -/
-lemma exists_frame_weightRep_eq_intCast (j : D.LiftIndex)
+form) at most `hk²` after every automorphism of `ℂ`.
+Rewritten from `New.Data.exists_frame_weightRep_eq_intCast`. -/
+lemma movedTightFrameVector_spec (j : D.LiftIndex)
     (γ : U (stdSpace D.E D.SecondFactorIndex).J) :
-    ∃ η : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus →
-        WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ,
+    let η := movedTightFrameVector j γ;
       (∀ ξ : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ,
         ∑ T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus,
           gramForm (η T) ξ • η T = (hookNumberMinus j : ℂ) ^ 2 • ξ) ∧
       (∀ T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus,
-        ∃ z : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ,
-          (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 γ
-            (star (η T)) = Int.cast ∘ z) ∧
+        (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 γ
+          (star (η T)) = Int.cast ∘ GL.tightFrameVector T) ∧
       ∀ (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus)
         (σ : ℂ ≃+* ℂ),
         weylNormSq (σ ∘ η T) ≤ (hookNumberMinus j : ℝ) ^ 2 := by
   -- Move the integral frame of `exists_tightFrame` by the unitary map `ξ ↦ star (γ⁻¹ (star ξ))`.
   classical
   let W : Type := WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ
-  obtain ⟨η, h_frame, h_norm⟩ :
-      ∃ η : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus →
-          WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ,
-        (∀ ξ : W, ∑ T, gramForm (Int.cast ∘ η T) ξ • (Int.cast ∘ η T : W) =
-          (hookNumberMinus j : ℂ) ^ 2 • ξ) ∧
-        ∀ T, weylNormSq (Int.cast ∘ η T) ≤ (hookNumberMinus j : ℝ) ^ 2 :=
-    exists_tightFrame
+  let η := GL.tightFrameVector (n := fun _ ↦ D.SecondFactorIndex)
+    (κ := (untwistedDescentPair j).colsMinus)
+  obtain ⟨h_sum, h_norm⟩ := GL.tightFrameVector_spec (n := fun _ ↦ D.SecondFactorIndex)
+    (κ := (untwistedDescentPair j).colsMinus)
+  have h_frame (ξ : W) :
+      ∑ T, gramForm (Int.cast ∘ η T) ξ • (Int.cast ∘ η T : W) =
+        (hookNumberMinus j : ℂ) ^ 2 • ξ := h_sum ξ
   let ρ : Representation ℂ (U (stdSpace D.E D.SecondFactorIndex).J) W :=
     (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0
   let u (δ : U (stdSpace D.E D.SecondFactorIndex).J) : W →ₗ[ℂ] W :=
@@ -330,7 +339,7 @@ lemma exists_frame_weightRep_eq_intCast (j : D.LiftIndex)
       map_add' ξ ξ' := by rw [star_add, map_add, star_add]
       map_smul' := by simp }
   have h_inv (δ : U (stdSpace D.E D.SecondFactorIndex).J) (ξ : W) : u δ⁻¹ (u δ ξ) = ξ := by simp [u]
-  refine ⟨fun T ↦ u γ⁻¹ (Int.cast ∘ η T), fun ξ ↦ ?_, fun T ↦ ⟨η T, ?_⟩, fun T σ ↦ ?_⟩
+  refine ⟨fun ξ ↦ ?_, fun T ↦ ?_, fun T σ ↦ ?_⟩
   · have h_unitary (ξ' : W) : gramForm (u γ⁻¹ ξ') ξ = gramForm ξ' (u γ ξ) := by
       have h_conj : gramForm (u γ⁻¹ ξ') (u γ⁻¹ (u γ ξ)) =
           gramForm (star (star ξ')) (star (star (u γ ξ))) :=
@@ -340,6 +349,7 @@ lemma exists_frame_weightRep_eq_intCast (j : D.LiftIndex)
       _ = u γ⁻¹ (∑ T, gramForm (Int.cast ∘ η T) (u γ ξ) • Int.cast ∘ η T) := by simp [h_unitary]
       _ = (hookNumberMinus j : ℂ) ^ 2 • ξ := by rw [h_frame, map_smul, h_inv]
   · have h_real : star (Int.cast ∘ η T : W) = Int.cast ∘ η T := funext fun _ ↦ by simp
+    change ρ γ (star (u γ⁻¹ (Int.cast ∘ η T))) = Int.cast ∘ η T
     simp [u, ρ, h_real]
   · -- After `σ` the map `u` is still unitary, and `σ` fixes the integer vector `ξ`.
     let ξ : W := Int.cast ∘ η T
@@ -347,8 +357,25 @@ lemma exists_frame_weightRep_eq_intCast (j : D.LiftIndex)
     have h_value : (weylNormSq (σ ∘ u γ⁻¹ ξ) : ℂ) = weylNormSq (σ ∘ star (star ξ)) := by
       rw [coe_weylNormSq, coe_weylNormSq]
       exact gramForm_map_weightRep (e := 0) (σ.toRingHom.comp conj) γ⁻¹ (star ξ) (star ξ)
+    change weylNormSq (σ ∘ u γ⁻¹ ξ) ≤ _
     rw [star_star, h_fix] at h_value
     exact (Complex.ofReal_injective h_value).le.trans (h_norm T)
+
+open scoped Classical in
+/-- The moved frame vector at the designated component of a form tuple, and zero elsewhere.
+Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+noncomputable def tightFrameFormTuple (j : D.LiftIndex)
+    (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J)
+    (a : TightFrameIndex j) : FormTuples j :=
+  .toLp 2 (Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2))
+
+open scoped Classical in
+/-- The integral coordinates of the transported tuple are supported at its designated component.
+Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+noncomputable def tightFrameIntegralCoords (j : D.LiftIndex) (a : TightFrameIndex j)
+    (b : ChoiceIndex j × D.SecondFactorClasses) :
+    WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ :=
+  if b = a.1 then GL.tightFrameVector a.2 else 0
 
 /-- A tuple (`FormTuples j`) has one form for each `i` in the finite set `ChoiceIndex j`, given by
 its values at the classes `c` in `D.SecondFactorClasses`, the double cosets of `U(V°)(𝔸_f)` by the
@@ -358,42 +385,45 @@ Young diagrams `μ⁻ = (untwistedDescentPair j).colsMinus`. Let `δ c` be an el
 unitary group of `V°` for each class `c`. There are tuples `f a`, for `a` in `TightFrameIndex j`,
 with (a) `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all `ζ`, where `hk` is the hook number of `μ⁻`; (b) `δ c`
 takes the complex conjugate of the value of `f a` at `(i, c)` to an integer vector; (c) squared norm
-(`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`. -/
-lemma exists_tight_frame_formTuples (j : D.LiftIndex)
+(`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`.
+Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+lemma tightFrameFormTuple_spec (j : D.LiftIndex)
     (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J) :
-    ∃ f : TightFrameIndex j → FormTuples j,
+    let f := tightFrameFormTuple j δ;
       (∀ ζ : FormTuples j,
         ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ) ∧
       (∀ (a : TightFrameIndex j) (i : ChoiceIndex j) (c : D.SecondFactorClasses),
-        ∃ z : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ,
-          (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ c)
-            (star (f a (i, c))) = Int.cast ∘ z) ∧
+        (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ c)
+          (star (f a (i, c))) = Int.cast ∘ tightFrameIntegralCoords j a (i, c)) ∧
       ∀ (a : TightFrameIndex j) (σ : ℂ ≃+* ℂ),
         formTupleNormSq σ (f a) ≤ (hookNumberMinus j : ℝ) ^ 2 := by
   -- The tuple `f (b, T)` is the vector `η b T` of the moved frame at `b`, and `0` elsewhere.
   classical
-  choose η h_frame h_coord h_norm using
-    fun b : ChoiceIndex j × D.SecondFactorClasses ↦ exists_frame_weightRep_eq_intCast j (δ b.2)
-  let f (a : TightFrameIndex j) : FormTuples j := .toLp 2 (Pi.single a.1 (η a.1 a.2))
+  intro f
+  let η (b : ChoiceIndex j × D.SecondFactorClasses) := movedTightFrameVector j (δ b.2)
+  have h_frame (b : ChoiceIndex j × D.SecondFactorClasses) := (movedTightFrameVector_spec j (δ b.2)).1
+  have h_coord (b : ChoiceIndex j × D.SecondFactorClasses) :=
+    (movedTightFrameVector_spec j (δ b.2)).2.1
+  have h_norm (b : ChoiceIndex j × D.SecondFactorClasses) := (movedTightFrameVector_spec j (δ b.2)).2.2
   -- The metric of `SecondFactorFormValues` is the form of the Gram matrix.
   have h_inner (ξ ξ' : SecondFactorFormValues j) : inner ℂ ξ ξ' = gramForm ξ ξ' :=
     dotProduct_comm ..
-  refine ⟨f, fun ζ ↦ ?_, fun a i c ↦ ?_, fun a σ ↦ ?_⟩
+  refine ⟨fun ζ ↦ ?_, fun a i c ↦ ?_, fun a σ ↦ ?_⟩
   · have h_coeff (a : TightFrameIndex j) : inner ℂ (f a) ζ = gramForm (η a.1 a.2) (ζ a.1) := by
-      rw [← h_inner, PiLp.inner_apply, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, hb]]
-      simp [f]
+      rw [← h_inner, PiLp.inner_apply, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, tightFrameFormTuple, hb]]
+      simp [f, tightFrameFormTuple, η]
     ext1 b
     calc (∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a) b
       _ = ∑ T, gramForm (η b T) (ζ b) • η b T := by
         simp only [h_coeff]
         simp [Fintype.sum_prod_type (α₁ := ChoiceIndex j × D.SecondFactorClasses), f,
-          Pi.single_apply]
+          tightFrameFormTuple, η, Pi.single_apply]
       _ = ((hookNumberMinus j : ℂ) ^ 2 • ζ) b := h_frame b (ζ b)
   · rcases eq_or_ne (i, c) a.1 with hb | hb
-    · simpa [f, ← hb] using h_coord (i, c) a.2
-    · exact ⟨0, by simp [f, hb]⟩
-  · rw [formTupleNormSq, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, hb, weylNormSq]]
-    simpa [f] using h_norm a.1 a.2 σ
+    · simpa [f, tightFrameFormTuple, tightFrameIntegralCoords, ← hb] using h_coord (i, c) a.2
+    · simp [f, tightFrameFormTuple, tightFrameIntegralCoords, hb]
+  · rw [formTupleNormSq, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, tightFrameFormTuple, hb, weylNormSq]]
+    simpa [f, tightFrameFormTuple, η] using h_norm a.1 a.2 σ
 
 /-- The operator `U_ϑ = comparisonOp j ϑ` is a sum of operators of rank one: if the tuples `f a`
 satisfy `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all tuples `ζ` of forms on `V°`, with the hook number
@@ -426,13 +456,12 @@ lemma comparisonOp_mem_integralForms {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} 
       (stdSpace D.E D.SecondFactorIndex).embFin γ * c.out ∈ integralAbove D.SecondFactorIndex l :=
     (exists_mul_mem_integralAbove l c.out 1).imp fun _ ↦ And.left
   choose δ hδ using h_exists
-  obtain ⟨f, h_frame, h_coord, -⟩ := exists_tight_frame_formTuples j δ
+  let f := tightFrameFormTuple j δ
+  obtain ⟨h_frame, h_coord, -⟩ := tightFrameFormTuple_spec j δ
   have h_int (ι' : PadicPlace l) (a : TightFrameIndex j) :
       glue j ϑ (f a) ∈ integralForms ι' := by
     refine glue_mem_integralForms j ϑ ι' hl fun b ↦ ?_
-    obtain ⟨z, hz⟩ : ∃ z : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ,
-        (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ b.2)
-          (star (f a b)) = Int.cast ∘ z := h_coord a b.1 b.2
+    have hz := h_coord a b.1 b.2
     -- The gauge at a rational translate is the gauge of the translated vector.
     rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b.2), hz]
     simp [IsUltrametricDist.norm_intCast_le_one]
@@ -501,12 +530,8 @@ lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twi
   -- `U_1 φ` is glued from the tuple `∑ c a • f a` with `c a = n_Aut ⟨glue (f a), φ⟩`.
   -- Cauchy–Schwarz bounds `σ (c a)`, and there are few terms.
   set A : ℝ := D.f * D.m * D.b * D.logB ^ 2
-  obtain ⟨f, h_frame, h_norm⟩ : ∃ f : TightFrameIndex j → FormTuples j,
-      (∀ ζ : FormTuples j,
-        ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ) ∧
-      ∀ (a : TightFrameIndex j) (τ : ℂ ≃+* ℂ),
-        formTupleNormSq τ (f a) ≤ (hookNumberMinus j : ℝ) ^ 2 :=
-    (exists_tight_frame_formTuples j 1).imp fun _ h ↦ h.imp_right And.right
+  let f := tightFrameFormTuple j 1
+  obtain ⟨h_frame, -, h_norm⟩ := tightFrameFormTuple_spec j 1
   -- `formTupleNormSq` is the sum of the Gram norms `weylNormSq` of the values of a tuple.
   let hk : ℝ := hookNumberMinus j
   let c (a : TightFrameIndex j) : ℂ := D.chosenGroupOrder • inner ℂ (glue j 1 (f a)) φ
@@ -546,7 +571,7 @@ lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twi
     grw [(sqrt_le_left (by positivity)).1 (h_value b), mul_pow, sq_sqrt (by positivity)]
   calc
     _ = (glue j 1 (∑ a : TightFrameIndex j, c a • f a)).normSqAt σ := by
-      simp only [comparisonOp_eq_sum h_frame, map_sum, map_smul, c]
+      simp only [comparisonOp_eq_sum h_frame, map_sum, map_smul, c, f]
     _ ≤ exp (2 * A) * (exp (2 * A) * S) := by
       grw [normSqAt_glue_le, h_tupleNormSq, card_prod_mul_card_tightFrameIndex_mul_sq_le]
     _ = _ := by

@@ -803,7 +803,15 @@ theorem New.SiegelWeil.siegel_weil (P : SiegelWeil.CompleteSplitting S p)
       simpa [funext_iff.mp h_zero] using exists_mul_k_apply_ne_zero P 1 ι
     have hk_isotropic : kᴴ * S.J * k = 0 :=
       congrArg (fun M : Matrix p p E ↦ M.submatrix (fun _ : Unit ↦ ι) fun _ : Unit ↦ ι) P.gram_kk
-    obtain ⟨n₁, s₁, S₁, D₁, hk⟩ := S.exists_splitting (HasLeftInv.of_ne_zero hk_ne) hk_isotropic
+    refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
+    classical
+    have counts := S.card_le_card_preimage_of_isotropic (HasLeftInv.of_ne_zero hk_ne) hk_isotropic
+    let planeOrder : Fin (Fintype.card Unit) ≃ Unit := (finCongr (by simp)).trans finOneEquiv
+    have hcount (ε : ℤˣ) : Fintype.card Unit ≤ Fintype.card {i : n // s i = ε} :=
+      (counts ε).trans_eq (Fintype.card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
+    let S₁ := signedSpace E (hyperbolicRemainderSigns order.symm planeOrder s hcount)
+    obtain ⟨D₁, hk⟩ : ∃ X : S.Splitting S₁ Unit, X.k = k :=
+      S.exists_splitting_of_orders order.symm planeOrder hcount (HasLeftInv.of_ne_zero hk_ne) hk_isotropic
     obtain ⟨σ, -⟩ := exists_lagrangian_equiv_col_mem T P D₁ hk
     let L₁ := σ.symm ⟨P.lagrangian, Pi.single ι 1, mulVec_single_one P.k ι⟩
     have P₁ : CompleteSplitting S₁ (Fin L₁.numPlanes) := L₁.chosenSplitting

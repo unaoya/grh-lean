@@ -333,7 +333,16 @@ lemma exists_splitting_k_eq_inclMatrix (hd : ∀ b : ι', d (Y'.stringReversal b
     have h_pair : (V.hom V').J a.1 b.1 = 0 :=
       Y.hom_J_eq_zero_of_mapDegree_ne_neg hd a.1 b.1 (a.2.trans' (neg_lt_zero.2 b.2)).ne'
     simp [pos, Matrix.mul_apply, inclMatrix, Matrix.one_apply, h_pair]
-  exact (V.hom V').exists_splitting ⟨_, inclMatrix_transpose_mul_self pos⟩ h_isotropic
+  have hk : HasLeftInv (inclMatrix E pos) := ⟨_, inclMatrix_transpose_mul_self pos⟩
+  refine (Fintype.truncEquivFin (ι' × ι)).induction_on fun order ↦ ?_
+  refine (Fintype.truncEquivFin {r // 0 < Y.mapDegree d r}).induction_on fun planeOrder ↦ ?_
+  classical
+  have h_count (sign : ℤˣ) : Fintype.card {r // 0 < Y.mapDegree d r} ≤
+      Fintype.card {i : ι' × ι // homSigns ε ε' i = sign} :=
+    ((V.hom V').card_le_card_preimage_of_isotropic hk h_isotropic sign).trans_eq
+      (Fintype.card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
+  exact ⟨_, _, _, (V.hom V').exists_splitting_of_orders order.symm planeOrder.symm
+    h_count hk h_isotropic⟩
 
 section Splitting
 

@@ -511,9 +511,9 @@ lemma RealPlace.exists_triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatrix} (h
       (inclMatrix ℂ (subframeIndex hi_le))ᴴ * (𝔰.frameColsᴴ * 𝔰.J₁ * y.val.val) * W = 1 := by
     simp [← inclMatrix_mul_dualProducts hi_le hδ, ← h_products, W, Matrix.mul_assoc]
   have h_inj : Function.Injective W.mulVec := HasLeftInv.injective_mulVec ⟨_, h_left⟩
-  obtain ⟨L, h_triangular, hL⟩ : ∃ L : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ,
-      (∀ a b : Fin (i + 1), a < b → L a b = 0) ∧ Lᴴ * (Wᴴ * W) * L = 1 :=
-    exists_lowerTriangular_conjTranspose_mul_mul_eq_one (PosDef.conjTranspose_mul_self W h_inj)
+  have h_pos : (Wᴴ * W).PosDef := PosDef.conjTranspose_mul_self W h_inj
+  let L := lowerTriangularOrthonormalizer h_pos
+  obtain ⟨h_triangular, hL : Lᴴ * (Wᴴ * W) * L = 1⟩ := lowerTriangularOrthonormalizer_spec h_pos
   refine ⟨L, ?_⟩
   change IsTriangularBasis hi_le y Z (ω₀ * L) L
   refine

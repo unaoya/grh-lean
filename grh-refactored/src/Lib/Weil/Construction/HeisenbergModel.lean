@@ -695,21 +695,24 @@ lemma eq_smul_one_of_commute (T : Model H →L[ℂ] Model H)
       Rep.map_integrated _ T v vacElem fun y f ↦ DFunLike.congr_fun (hT y).eq f
     _ = T vacElem 0 • v := integrated_eq_smul v (T vacElem)
 
-/-- A bounded continuous K from W to a Banach space X yields a bounded linear map L from the model
-to X (in the proof, L v = ∫ v y • K y) that behaves as if it sent the translate
-`heisenbergOp y vacElem` of the vacuum to K y: if bounded maps M, N into the Banach space Y satisfy
-M (K y) = N (heisenbergOp y vacElem) for all y, then M ∘ L = N. -/
-lemma exists_lift {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y : W, ‖K y‖ ≤ C) :
-    ∃ L : Model H →L[ℂ] X, ∀ (M : X →L[ℂ] Y) (N : Model H →L[ℂ] Y),
-      (∀ y : W, M (K y) = N (heisenbergOp y vacElem)) → ∀ v : Model H, M (L v) = N v := by
-  -- `L v = ∫ v y • K y`; the integrand is integrable because `v` is and `K` is bounded.
+/-- Integrate the rank-one operators given by model evaluation and the kernel `K`.
+Rewritten from `exists_lift`. -/
+def liftIntegral (K : W → X) : Model H →L[ℂ] X :=
+  strongIntegral μ fun y ↦ (valueAt y).smulRight (K y)
+
+/-- A bounded continuous kernel gives the same result after `M` as `N` on the
+model when the maps agree on the vacuum translates.
+Rewritten from `exists_lift`. -/
+lemma liftIntegral_spec {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y : W, ‖K y‖ ≤ C)
+    (M : X →L[ℂ] Y) (N : Model H →L[ℂ] Y)
+    (hMN : ∀ y : W, M (K y) = N (heisenbergOp y vacElem)) (v : Model H) :
+    M (liftIntegral K v) = N v := by
   have h_int (v : Model H) : Integrable (fun y ↦ (valueAt y).smulRight (K y) v) μ :=
     v.integrable.smul_bdd C (by fun_prop) (.of_forall hC)
-  refine ⟨strongIntegral μ fun y ↦ (valueAt y).smulRight (K y), fun M N hMN v ↦ ?_⟩
   -- `M` passes under the integral, and `N v = ∫ v y • N (heisenbergOp y vacElem)`.
   have h_point (y : W) : M ((valueAt y).smulRight (K y) v) = v y • N (heisenbergOp y vacElem) := by
     rw [ContinuousLinearMap.smulRight_apply, valueAt_apply, map_smul, hMN y]
-  rw [strongIntegral_apply _ _ h_int, ← M.integral_comp_comm (h_int v), map_eq_integral]
+  rw [liftIntegral, strongIntegral_apply _ _ h_int, ← M.integral_comp_comm (h_int v), map_eq_integral]
   exact integral_congr_ae (.of_forall h_point)
 
 /-- Uniqueness of the invariant form, a form of Schur's lemma for the Heisenberg representation. Let

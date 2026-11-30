@@ -84,15 +84,31 @@ end
 
 open Matrix MulAction
 
+/-- Insert a vector in the pivot column of the identity and swap it into column `i`.
+Rewritten from `New.exists_GL_smul_single`. -/
+def New.pivotColumnGL (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) : GL n R :=
+  let B := updateCol 1 j v
+  have h_det : B.det = ↑u := by simpa [B, ← cramer_apply] using hu
+  let B_inv := (↑u⁻¹ : R) • B.adjugate
+  let g : GL n R :=
+    Units.mkOfMulEqOne B B_inv (by
+      rw [Matrix.mul_smul, mul_adjugate, h_det, smul_smul]
+      simp)
+  g * .swap R j i
+
+/-- The specified column of the pivot matrix is the given vector. -/
+lemma New.pivotColumnGL_smul_single (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) :
+    pivotColumnGL v i j u hu • Pi.single i 1 = v := by
+  funext k
+  simp [pivotColumnGL, Units.smul_def]
+
 /-- Over a commutative ring, a vector with a unit entry is, for any `i`, the `i`-th column
-`g • Pi.single i 1` of an invertible matrix `g`. -/
+`g • Pi.single i 1` of an invertible matrix `g`.
+HANDOFF: use `New.pivotColumnGL` with a specified pivot and unit. -/
 lemma New.exists_GL_smul_single {v : n → R} (hv : ∃ j : n, IsUnit (v j)) (i : n) :
     ∃ g : GL n R, g • Pi.single i 1 = v := by
-  -- Put `v` in the `j`-th column of the identity (determinant `v j`), then swap columns `i` and
-  -- `j`.
-  obtain ⟨j, hj⟩ := hv
-  have h_det : IsUnit (updateCol 1 j v).det := by simpa [← cramer_apply] using hj
-  exact ⟨.mk'' _ h_det * .swap R j i, funext fun _ ↦ by simp [Units.smul_def]⟩
+  obtain ⟨j, u, hu⟩ := hv
+  exact ⟨pivotColumnGL v i j u hu.symm, pivotColumnGL_smul_single v i j u hu.symm⟩
 
 /-- Over a finite field `F`, the stabiliser in `GL n F` of a nonzero vector has index
 `|F| ^ |n| - 1`, the number of nonzero vectors. -/
@@ -101,8 +117,9 @@ lemma New.index_stabilizer_GL_vector {F : Type*} [Field F] [Finite F] {u : n →
   -- By orbit-stabiliser the index is the size of the orbit, which is the set of nonzero vectors.
   -- Any index `j` will do (one exists as `u ≠ 0`): compute the orbit of the basis vector `e_j`.
   obtain ⟨j, -⟩ := Function.ne_iff.1 hu
-  have h_mem_orbit (v : n → F) (hv : v ≠ 0) : v ∈ orbit (GL n F) (Pi.single j 1 : n → F) :=
-    exists_GL_smul_single (by simpa [Function.ne_iff] using hv) j
+  have h_mem_orbit (v : n → F) (hv : v ≠ 0) : v ∈ orbit (GL n F) (Pi.single j 1 : n → F) := by
+    obtain ⟨k, hk⟩ := Function.ne_iff.1 hv
+    exact ⟨pivotColumnGL v j k (.mk0 (v k) hk) rfl, pivotColumnGL_smul_single v j k _ rfl⟩
   have h_orbit : orbit (GL n F) u = {0}ᶜ := by
     rw [orbit_eq_iff.2 (h_mem_orbit u hu)]
     -- An invertible matrix does not send `e_j` to `0`.

@@ -2,12 +2,13 @@ module
 
 public import Lib.Weil.Construction.VacuumProjections
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.BlockEmbeddings
 
 /-!
 # Products of data along a splitting of coordinates, and changes of coordinates
 
 This file forms the product f₁ ⊠ f₂ = `New.Space.boxProd` of data along a splitting of the
-coordinates that is compatible with the signs. It also defines the block diagonal embedding
+coordinates that is compatible with the signs. It uses the block diagonal embedding
 `New.G.blockEmb` of the two unitary groups. It shows that the product is compatible with the
 Heisenberg operators, the vacua, the inner products, the insertion of real Fock vectors and the
 Weil representation of block diagonal elements. It defines the changes of coordinates
@@ -17,9 +18,9 @@ the insertion of a real vector, and the Weil representation up to a scalar.
 
 ## Main definitions and results
 
-* `New.Space.rho_boxProd`, `New.Space.boxProd_vacElem`, `New.Space.dataInner_boxProd`,
+* `New.Space.rho_boxProd`, `New.Space.boxProd_vacElem`,
   `New.Space.omega_boxProd`, `New.Space.boxProd_integrated`: the product respects the Heisenberg
-  operators, the vacua, the inner products, the Weil representation of block diagonal elements and
+  operators, the vacua, the Weil representation of block diagonal elements and
   the insertion of real Fock vectors.
 * `New.CoordChange.map_rho`, `New.CoordChange.map_vacElem`, `New.CoordChange.map_omega`,
   `New.CoordChange.map_integrated`: transport respects the Heisenberg operators, the vacuum, the
@@ -75,31 +76,6 @@ variable {E : Type*} [Field E] [CMType E]
   {V₂ : Space E n₂ s₂}
 
 /-! ### Block diagonal elements -/
-
-/-- For the definite spaces `stdSpace` (all signs `1`; `hs` records that `e` keeps these signs), the
-block diagonal element `blockEmb hs g` of a pair `g` lies in the rational points `Γ` of
-`stdSpace E n` exactly when `g.fst` and `g.snd` lie in those of `stdSpace E n₁` and
-`stdSpace E n₂`. -/
-@[simp]
-lemma SiegelWeil.blockEmb_mem_Gamma_iff (hs : (1 : n → ℤˣ) ∘ e = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ))
-    {g : G E 1 × G E 1} :
-    blockEmb (e := e) hs g ∈ (stdSpace E n).Γ ↔
-      g.fst ∈ (stdSpace E n₁).Γ ∧ g.snd ∈ (stdSpace E n₂).Γ := by
-  simp [Space.mem_Gamma_iff_range, blockEmb, reindex_equiv e]
-
-/-- The block diagonal embedding `blockEmb hs` of `G E s₁ × G E s₂` into `G E s` is a closed
-embedding. -/
-@[fun_prop]
-lemma G.isClosedEmbedding_blockEmb : Topology.IsClosedEmbedding (blockEmb (E := E) hs) := by
-  -- Reindexing along `e` has the continuous left inverse `reindex e.symm hs`, so it is a closed
-  -- embedding; so is the block sum.
-  have h_signs : (s₁ ⊕ᵥ s₂) ∘ e.symm = s := by simp [← hs, comp_assoc]
-  have h_reindex : Topology.IsClosedEmbedding (reindex (E := E) e.symm hs).symm :=
-    (reindex e.symm hs).toEquiv.right_inv.isClosedEmbedding (continuous_reindex e.symm hs)
-      (continuous_reindex e h_signs)
-  have h_sum : Topology.IsClosedEmbedding (sum : G E s₁ × G E s₂ →* G E (s₁ ⊕ᵥ s₂)) := by
-    fun_prop
-  exact h_reindex.comp h_sum
 
 variable [WeilData E]
 
@@ -172,14 +148,6 @@ functions. It sends the pair of vacua of `V₁` and `V₂` (each a Gaussian time
 indicator) to the vacuum `V.vacElem` of `V`. -/
 @[simp]
 lemma boxProd_vacElem : boxProd hs V₁.vacElem V₂.vacElem = V.vacElem := tmul_vacElem _
-
-/-- For a splitting of the coordinates of V into those of V₁ and V₂ compatible with the signs,
-the product of data is multiplicative for the inner products:
-⟨f₁ ⊠ f₂, f₁′ ⊠ f₂′⟩ = ⟨f₁, f₁′⟩ ⟨f₂, f₂′⟩. -/
-lemma dataInner_boxProd (f₁ f₁' : 𝒮 V₁) (f₂ f₂' : 𝒮 V₂) :
-    V.dataInner (boxProd hs f₁ f₂) (boxProd hs f₁' f₂') =
-      V₁.dataInner f₁ f₁' * V₂.dataInner f₂ f₂' :=
-  modelInner_tmul _ f₁ f₁' f₂ f₂'
 
 /-- The product respects the insertion of real vectors:
 (v₁ ⊗ f₁) ⊠ (v₂ ⊗ f₂) = (v₁ ⊠ v₂) ⊗ (f₁ ⊠ f₂). Here v ⊗ f = `New.Space.integrated` v f inserts a

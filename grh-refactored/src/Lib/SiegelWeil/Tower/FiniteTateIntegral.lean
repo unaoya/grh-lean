@@ -143,18 +143,21 @@ def lineFinFactor (p : LocProd 𝔠.ramifiedPlaces) (a : 𝔸f E) : ℂ :=
 lemma lineFinFactor_zero (p : LocProd 𝔠.ramifiedPlaces) : lineFinFactor 𝔠 p 0 = 0 := by
   simp [lineFinFactor, invOnUnits, IsIntegralUnit]
 
-/-- There is a finite idele `c` of module `∏_{w ∈ S} q_w⁻¹`, `S = 𝔠.ramifiedPlaces`, such that the
-finite factor shifted by the uniformisers `ϖ` at `S` is the translate by `c` of the unshifted
-one. -/
-lemma exists_lineFinFactor_uniformizer_eq : ∃ c : (𝔸f E)ˣ,
+/-- The finite factor shifted by the uniformizers at the ramified places is the translate by
+`ramifiedUniformizerIdele`. The inverse idele has module `∏_{w ∈ S} q_w`. Rewritten from `exists_lineFinFactor_uniformizer_eq`. -/
+lemma lineFinFactor_uniformizer_eq :
+    let c := ramifiedUniformizerIdele 𝔠
     finIdeleAbs c⁻¹ = ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ∧
     ∀ a : 𝔸f E, lineFinFactor 𝔠 ϖ.val a = lineFinFactor 𝔠 1 (a * c) := by
   classical
+  intro c
   -- `c` is `1` at the places outside `S̄`, and `c̄` is the uniformiser at `S`.
-  obtain ⟨c, hc_one, hc_star, hc_abs⟩ := exists_idele_star_eq_uniformizer 𝔠
+  obtain ⟨hc_one, hc_star, hc_abs⟩ := ramifiedUniformizerIdele_spec 𝔠
+  change ∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → (c : 𝔸f E) v = 1 at hc_one
+  change evalPlaces 𝔠.ramifiedPlaces (star (c : 𝔸f E)) = ϖ.val at hc_star
   have hc_eval : evalPlaces 𝔠.ramifiedPlaces c = 1 := funext fun w ↦
     hc_one w (𝔠.star_notMem w w.prop)
-  refine ⟨c, hc_abs, fun a ↦ ?_⟩
+  refine ⟨hc_abs, fun a ↦ ?_⟩
   -- Off `S̄` the components of `c` are `1`, so `c` does not change the integrality condition.
   have h_int : idem (conjClosure (𝔠.ramifiedPlaces : Set (FinPlace E)))ᶜ * (a * c) ∈ Ô E ↔
       idem (conjClosure (𝔠.ramifiedPlaces : Set (FinPlace E)))ᶜ * a ∈ Ô E := by

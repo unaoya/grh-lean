@@ -115,8 +115,22 @@ lemma map_mem_levelSpace_of_commute {χ : K →* A} {v : W} {a : W →ₗ[A] W}
 @[simp]
 lemma mem_classAut {g γ : G} : γ ∈ classAut Γ K g ↔ γ ∈ Γ ∧ g⁻¹ * γ * g ∈ K := by simp [classAut]
 
+/-- Recover the right factor from the supplied left factor and the representative of the
+double coset. Rewritten from `New.exists_eq_map_mul_rep_mul`. -/
+def doubleCosetRightFactor (e : Δ →* G) (K : Subgroup G)
+    (r : DoubleCoset.Quotient (e.range : Set G) K → G) (g : G) (γ : Δ) : G :=
+  (e γ * r (DoubleCoset.mk e.range K g))⁻¹ * g
+
+/-- The right factor reconstructs the element, and agrees with any given right factor. -/
+lemma doubleCosetRightFactor_spec (e : Δ →* G) (K : Subgroup G)
+    (r : DoubleCoset.Quotient (e.range : Set G) K → G) (g : G) (γ : Δ) (k : G) :
+    doubleCosetRightFactor e K r g γ = k ↔
+      g = e γ * r (DoubleCoset.mk e.range K g) * k := by
+  exact inv_mul_eq_iff_eq_mul
+
 /-- If `r` is a system of representatives of the double cosets `e(Δ) \ G / K`, every `g` is
-`e γ * r c * k` with `γ ∈ Δ`, `c` a double coset and `k ∈ K`. -/
+`e γ * r c * k` with `γ ∈ Δ`, `c` a double coset and `k ∈ K`.
+HANDOFF: use `doubleCosetRightFactor` and `doubleCosetRightFactor_spec` once the left factor is supplied. -/
 lemma exists_eq_map_mul_rep_mul (e : Δ →* G) (K : Subgroup G)
     {r : DoubleCoset.Quotient (e.range : Set G) K → G}
     (hr : ∀ c : DoubleCoset.Quotient (e.range : Set G) (K : Set G),
@@ -125,7 +139,9 @@ lemma exists_eq_map_mul_rep_mul (e : Δ →* G) (K : Subgroup G)
       g = e γ * r c * k := by
   -- `g` and the representative of its class lie in the same double coset
   obtain ⟨_, ⟨γ, rfl⟩, k, hk, hg⟩ := DoubleCoset.eq.1 (hr ⟦g⟧)
-  exact ⟨⟦g⟧, γ, ⟨k, hk⟩, hg⟩
+  let k' := doubleCosetRightFactor e K r g γ
+  have h_eq : k' = k := (doubleCosetRightFactor_spec e K r g γ k).2 hg
+  exact ⟨⟦g⟧, γ, ⟨k', h_eq.symm ▸ hk⟩, (doubleCosetRightFactor_spec e K r g γ k').1 rfl⟩
 
 /-- Let e : Δ → G be a homomorphism and r a system of representatives of e(Δ)\G/K, and let Δ act
 freely at the point r(d)K of G/K. Then e(γ) r(d)K = r(c)K only for c = d and γ = 1. -/
@@ -148,18 +164,6 @@ representatives does not matter. -/
 def classSum [Module ℚ W] (Γ K : Subgroup G) (f : G → W) : W :=
   ∑ᶠ c : DoubleCoset.Quotient (Γ : Set G) K, (Nat.card (classAut Γ K c.out) : ℚ)⁻¹ • f c.out
 
-/-- The order of the stabiliser Γ ∩ gKg⁻¹ depends only on the double coset ΓgK. -/
-lemma card_classAut_mul_mul {γ k : G} (hγ : γ ∈ Γ) (hk : k ∈ K) (g : G) :
-    Nat.card (classAut Γ K (γ * g * k)) = Nat.card (classAut Γ K g) := by
-  -- Conjugation `δ ↦ γ⁻¹ * δ * γ` carries the first stabiliser onto the second.
-  refine Nat.card_congr ((MulAut.conj γ⁻¹).toEquiv.subtypeEquiv fun δ ↦ ?_)
-  change δ ∈ classAut Γ K (γ * g * k) ↔ γ⁻¹ * δ * γ⁻¹⁻¹ ∈ classAut Γ K g
-  have h_left : γ⁻¹ * δ * γ ∈ Γ ↔ δ ∈ Γ := by
-    rw [mul_mem_cancel_right hγ, mul_mem_cancel_left (inv_mem hγ)]
-  have h_conj : (γ * g * k)⁻¹ * δ * (γ * g * k) = k⁻¹ * (g⁻¹ * (γ⁻¹ * δ * γ) * g) * k := by group
-  rw [inv_inv, mem_classAut, mem_classAut, h_left, h_conj, mul_mem_cancel_right hk,
-    mul_mem_cancel_left (inv_mem hk)]
-
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-! ### Open and compact subgroups of a topological group -/
@@ -181,25 +185,6 @@ lemma finite_quotient_image_of_isCompact (hH : IsOpen (H : Set G)) {C : Set G} (
     ((↑) '' C : Set (G ⧸ H)).Finite := by
   have : DiscreteTopology (G ⧸ H) := QuotientGroup.discreteTopology hH
   exact (hC.image continuous_quotient_mk').finite_of_discrete
-
-/-- For `K` compact, `H` open and `μ` left invariant, `[K : H ∩ K] · μ (H ∩ K) = μ K`. -/
-@[to_additive]
-lemma relIndex_mul_measure_inf (hK : IsCompact (K : Set G)) (hH : IsOpen (H : Set G))
-    [MeasurableSpace G] [BorelSpace G] [T2Space G] (μ : Measure G) [μ.IsMulLeftInvariant] :
-    H.relIndex K * μ ↑(H ⊓ K) = μ K := by
-  -- Pull `μ` back to the group `K`; there `H ⊓ K` is a measurable subgroup of finite index,
-  -- and its cosets, all of the same measure, partition `K`.
-  have h_emb : MeasurableEmbedding K.subtype := .subtype_coe hK.measurableSet
-  have : (H.subgroupOf K).FiniteIndex := ⟨hK.relIndex_ne_zero hH⟩
-  have : (μ.comap K.subtype).IsMulLeftInvariant := .comap _ h_emb
-  have h_index :
-      (H.subgroupOf K).index * μ.comap K.subtype (H.subgroupOf K) = μ.comap K.subtype Set.univ :=
-    index_mul_measure _ (h_emb.measurable hH.measurableSet) _
-  -- Push the identity forward: `μ.comap` of a subset of `K` is `μ` of its image in `G`.
-  have h_image : K.subtype '' (H.subgroupOf K) = ↑(H ⊓ K) := by
-    rw [← coe_map, subgroupOf_map_subtype]
-  rwa [h_emb.comap_apply, h_emb.comap_apply, h_image, Set.image_univ, coe_subtype,
-    Subtype.range_coe] at h_index
 
 /-- For `K` compact of mass one, `H` open and `μ` left invariant, `H ∩ K` has mass
 `1 / [K : H ∩ K]`. -/

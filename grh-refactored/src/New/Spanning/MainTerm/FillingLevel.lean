@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.LinearAlgebra.AdelicPairSplit
 public import New.Spanning.Frames.StandardLevel
 public import New.Spanning.MainTerm.GlobalSieve
 
@@ -453,8 +454,8 @@ theorem exists_integralPlace : ∃ P : IntegralPlace (LocProd T), P.ψ = S.charO
       (hM : IsUnit M.det) :
       volume.map (M *ᵥ ·) = (modulus M.det)⁻¹ • volume := by
     refine (map_smul_eq_inv_distribHaarChar_smul (GeneralLinearGroup.mk'' M hM)).trans ?_
-    simp [modulus, inv_distribHaarChar_GL_eq_genIndex_det isOpen_O isCompact_O
-      SemilocalField.isValuationPair]
+    simp [modulus, inv_distribHaarChar_GL_eq_genIndex_det_of_ops isOpen_O isCompact_O
+      (ValuationPairOps.locProd T)]
   -- A locally integrable majorant of `modulus⁻¹ᐟ²`, as a product over the places.
   have h_le (u : (LocProd T)ˣ) : (modulus u)⁻¹ ≤ ‖∏ w : T, (1 + √(‖u.val w‖⁻¹ - 1))‖ₑ ^ 2 :=
     (inv_inv _).trans_le (ofReal_genIndex_le_enorm_prod_sq u.val)

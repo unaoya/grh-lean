@@ -206,7 +206,9 @@ lemma New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040 {ℓ : ℕ} [ThePrime
   let j : Gal(Ω/L) →* Gal(Ω/E) := restrictScalarsHom E
   have h_fix : decompGroup Gal(Ω/E) A ≤ QZChar.ker (QZChar.symmetrise χ) :=
     (h_dec hA w.1.absNorm_mem).1
-  obtain ⟨u, hu, rfl⟩ : ∃ u : FinPlace L, IsPlaceOver A u ∧ u.below E = w := hA.exists_above
+  have h_u := hA.placeAbove_spec (L := L)
+  generalize h_eq : hA.placeAbove (L := L) = u at h_u
+  obtain ⟨hu, rfl⟩ := h_u
   have hq : u.q = (u.below E).q := (hA.q_eq_and_comap_ne_self_of_decompGroup_le h_fix u rfl).1
   have hu_split : u.IsSplit := (h_spl u (by simpa [← hq] using u.1.absNorm_mem)).isSplit_of_below
   obtain ⟨h_fin, h_jump, h_poly⟩ := avatarCompatAt_of_isSplit hu_split θ.baseChange hu

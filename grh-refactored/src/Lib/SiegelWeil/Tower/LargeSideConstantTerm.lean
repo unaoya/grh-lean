@@ -456,7 +456,7 @@ def LineValueFactors (σ : b ⊕ r ≃ n) (v : PairFock E s' t')
 
 /-- The idele `c⁻¹ α₀`, `α₀ = scaleIdele E`, by which Tate's integral is translated; in use `c` is a
 finite idele with `lineFinFactor 𝔠 ϖ a = lineFinFactor 𝔠 1 (a * c)`
-(`exists_lineFinFactor_uniformizer_eq`). -/
+(`lineFinFactor_uniformizer_eq`). -/
 abbrev shiftIdele (c : (𝔸f E)ˣ) : (𝔸 E)ˣ := finIdeleIncl c⁻¹ * scaleIdele E
 
 /-! ### The cone kernel and the unfolded integral -/
@@ -776,9 +776,8 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
         G E s,
         LineValueFactors 𝔠 A X σ v y g (planeDatum 𝔠 A σ' v y) fun β ↦ lineConst β * γ :=
     lineValue_eq_spec A X σ' σ 𝔠
-  obtain ⟨c, hc_abs, hc⟩ : ∃ c : (𝔸f E)ˣ, finIdeleAbs c⁻¹ = ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ∧
-      ∀ a : 𝔸f E, lineFinFactor 𝔠 ϖ.val a = lineFinFactor 𝔠 1 (a * c) :=
-    exists_lineFinFactor_uniformizer_eq 𝔠
+  let c := ramifiedUniformizerIdele 𝔠
+  obtain ⟨hc_abs, hc⟩ := lineFinFactor_uniformizer_eq 𝔠
   let K : (𝔸 E)ˣ := shiftIdele c
   let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ)
   have hQ : 0 < Q := Finset.prod_pos fun w _ ↦ by simp [FinPlace.q_bounds]

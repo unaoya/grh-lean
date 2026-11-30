@@ -3,6 +3,7 @@ module
 public import Lib.General.Geometry.LineBundles
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Geometry.SchemesOver
+public import Lib.General.Geometry.AdditiveSchemes
 
 /-!
 # Abelian schemes: base change, finite kernels and constant functions
@@ -61,12 +62,6 @@ class ModuleObj [AddObj A] where
 
 attribute [reducible, instance] ModuleObj.homModule
 
-/-- The commutative group scheme A over S is an abelian scheme: it is smooth and proper over S,
-and multiplication by every m ≠ 0 is surjective. -/
-class IsAbelianScheme extends AddObj A, Smooth A.hom, IsProper A.hom where
-  /-- Multiplication by every natural number `m ≠ 0` is surjective. -/
-  nsmul_surjective : ∀ m ≠ (0 : ℕ), Surjective (m • 𝟙 A).left
-
 variable {A B T X Y : Over S} [AddObj A] [AddObj B]
   {R : outParam Type} [CommRing R] [ModuleObj R A] [ModuleObj R B] (c : R) (f : A ⟶ B)
 
@@ -81,10 +76,6 @@ structure IsGroupBaseChange {B : Over S'} [AddObj B] [ModuleObj R B]
   linear {U : Over S'} : IsLinearMap R (@(Over.map b).map U B · ≫ p)
 
 /-! ### Homomorphisms -/
-
-/-- The morphism f : A → B of commutative group objects is a homomorphism: composing with f is
-additive on U-points for every U. -/
-abbrev IsAdditive : Prop := IsAddMonHom f
 
 /-- An isogeny is a homomorphism f : A → B that is finite, flat and surjective as a morphism of
 schemes. -/
@@ -133,12 +124,6 @@ instance [IsAdditive f] : IsAdditive (c • f) := by
 
 /-! ### Structures on the pullback, and properties of morphisms over the base -/
 
-/-- The pull-back of a commutative group object A along b is a commutative group object. -/
-@[irreducible]
-instance pullbackAddObj : AddObj ((pullback b).obj A) where
-  -- `↓` rewrites with `map_comp` backwards before `simp` visits the subterms
-  add_comm := by simp [← LaxBraided.braided_assoc, ↓← map_comp, IsCommAddMonObj.add_comm]
-
 /-- The pull-back along `b` of an `R`-module object `A` is an `R`-module object. -/
 instance : ModuleObj R ((pullback b).obj A) where
   -- Transport the module structure on the points of `A` along the adjunction bijection.
@@ -152,14 +137,6 @@ instance : ModuleObj R ((pullback b).obj A) where
 variable (c : Pic A.left) (x y : T ⟶ A) (f : X ⟶ Y) (z : 𝟙_ (Over S) ⟶ A)
 
 /-! ### Translations -/
-
-/-- Translation by a section z of A over S: the S-morphism x ↦ x + z from A to itself. -/
-@[simp]
-abbrev translation : A ⟶ A := 𝟙 A + toUnit A ≫ z
-
-/-- Translation by `z` is an isomorphism, with inverse the translation by `-z`. -/
-instance : IsIso (translation z) where
-  out := ⟨translation (-z), by simp [comp_neg, comp_add]⟩
 
 namespace Pic
 

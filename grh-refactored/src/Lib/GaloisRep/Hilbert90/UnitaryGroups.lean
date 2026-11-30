@@ -53,14 +53,20 @@ namespace New
 variable {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n] [StarRing O] {τ : O →+* O} {p : ℕ}
 
 omit [StarRing O] in
-/-- Let `g` be a ring endomorphism of `O` and `s` a polynomial such that `Q` divides
-`(Q.map g).comp s`. Then `q ↦ (q.map g).comp s` passes to a ring endomorphism `θ` of `O[X]/Q`. -/
-lemma exists_adjoinRoot_map_comp {Q : O[X]} (g : O →+* O) (s : O[X]) (hs : Q ∣ (Q.map g).comp s) :
-    ∃ θ : AdjoinRoot Q →+* AdjoinRoot Q, ∀ q : O[X],
-      θ (AdjoinRoot.mk Q q) = AdjoinRoot.mk Q ((q.map g).comp s) := by
-  have h_le : span {Q} ≤ (span {Q}).comap (s.compRingHom.comp (mapRingHom g)) := by
-    simpa [mem_span_singleton] using hs
-  exact ⟨quotientMap _ _ h_le, fun q ↦ quotientMap_mk⟩
+/-- The endomorphism of `O[X]/Q` induced by `q ↦ (q.map g).comp s`.
+Rewritten from `New.exists_adjoinRoot_map_comp`. -/
+noncomputable def adjoinRootMapComp {Q : O[X]} (g : O →+* O) (s : O[X])
+    (hs : Q ∣ (Q.map g).comp s) : AdjoinRoot Q →+* AdjoinRoot Q :=
+  quotientMap _ (s.compRingHom.comp (mapRingHom g))
+    (by simpa [mem_span_singleton] using hs)
+
+omit [StarRing O] in
+/-- The action of `adjoinRootMapComp` on polynomial classes.
+Rewritten from `New.exists_adjoinRoot_map_comp`. -/
+lemma adjoinRootMapComp_mk {Q : O[X]} (g : O →+* O) (s : O[X])
+    (hs : Q ∣ (Q.map g).comp s) (q : O[X]) :
+    adjoinRootMapComp g s hs (AdjoinRoot.mk Q q) = AdjoinRoot.mk Q ((q.map g).comp s) :=
+  quotientMap_mk
 
 omit [StarRing O] in
 /-- If `w` inverts `1 + m X` modulo `Q`, that is `a * Q + w * (1 + m X) = 1`, and `k ≤ 1`, then at
@@ -288,12 +294,14 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
     simpa using hY_unit
   obtain ⟨a, w, hw₀⟩ : ∃ a w : O[X], a * Q + w * (1 + m • X) = 1 := h_coprime
   have hQ_monic : Q.Monic := hQ ▸ Y.charpoly_monic
-  obtain ⟨θ, hθ⟩ :
-      ∃ θ : AdjoinRoot Q →+* AdjoinRoot Q, ∀ q : O[X], θ (mk Q q) = mk Q (q.map τ) := by
-    simpa using exists_adjoinRoot_map_comp (Q := Q) τ X (by rw [comp_X, hQτ])
+  have hQ_dvd_map : Q ∣ (Q.map τ).comp X := by rw [comp_X, hQτ]
+  let θ := adjoinRootMapComp τ X hQ_dvd_map
+  have hθ (q : O[X]) : θ (mk Q q) = mk Q (q.map τ) := by
+    simpa only [comp_X] using adjoinRootMapComp_mk τ X hQ_dvd_map q
   have hQ_dvd : Q ∣ (Q.map (starRingEnd O)).comp (X * (-w) ^ k) :=
     dvd_map_comp_X_mul_neg_pow_of_charpoly_eq hQ hw₀ hk hY_rel
-  obtain ⟨ρ, hρ⟩ := exists_adjoinRoot_map_comp (starRingEnd O) (X * (-w) ^ k) hQ_dvd
+  let ρ := adjoinRootMapComp (starRingEnd O) (X * (-w) ^ k) hQ_dvd
+  have hρ := adjoinRootMapComp_mk (starRingEnd O) (X * (-w) ^ k) hQ_dvd
   have hw : mk Q w * (1 + mk Q (C m) * mk Q X) = 1 := by
     simpa [smul_eq_C_mul] using congrArg (mk Q) hw₀
   have h_comm : Commute θ ρ := commute_of_forall_mk_eq hm hτ hθ hρ hw
@@ -427,21 +435,26 @@ namespace New
 
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L] {σ : Gal(L/K)} {u : 𝔸f L}
 
-/-- Let `a` and `b` be finite adeles of `L` that solve `u * σ x = x`, where `σ` acts through
-`New.adeleMap`. Then some solution `c` divides both: at each place take whichever of `a`, `b` has
-the larger valuation. -/
-lemma exists_dvd_dvd_mul_adeleMap_eq {a b : 𝔸f L} (ha : u * adeleMap (σ : L →+* L) a = a)
+/-- At each finite place take the component of larger valuation, taking `a` in a tie.
+Rewritten from `New.exists_dvd_dvd_mul_adeleMap_eq`. -/
+noncomputable def commonAdeleDivisor (a b : 𝔸f L) : 𝔸f L :=
+  b + idem {w | v (b w) ≤ v (a w)} * (a - b)
+
+/-- The common divisor of two fixed finite adeles is itself fixed.
+Rewritten from `New.exists_dvd_dvd_mul_adeleMap_eq`. -/
+lemma commonAdeleDivisor_spec {a b : 𝔸f L} (ha : u * adeleMap (σ : L →+* L) a = a)
     (hb : u * adeleMap (σ : L →+* L) b = b) :
-    ∃ c : 𝔸f L, c ∣ a ∧ c ∣ b ∧ u * adeleMap (σ : L →+* L) c = c := by
-  let c : 𝔸f L := b + idem {w | v (b w) ≤ v (a w)} * (a - b)
+    let c := commonAdeleDivisor a b
+    c ∣ a ∧ c ∣ b ∧ u * adeleMap (σ : L →+* L) c = c := by
+  let c := commonAdeleDivisor a b
   have c_apply (w : FinPlace L) : c w = if v (b w) ≤ v (a w) then a w else b w := by
-    by_cases h : v (b w) ≤ v (a w) <;> simp [c, h]
+    by_cases h : v (b w) ≤ v (a w) <;> simp [c, commonAdeleDivisor, h]
   have dvd_of_le {x : 𝔸f L} (hx : ∀ w : FinPlace L, v (x w) ≤ v (c w)) : c ∣ x := by
     obtain ⟨y, -, hy⟩ := exists_eq_mul_iff_v_le.mpr hx
     exact ⟨y, hy⟩
   have ha_le (w : FinPlace L) : v (a w) ≤ v (c w) := by grind
   have hb_le (w : FinPlace L) : v (b w) ≤ v (c w) := by simp [c_apply, apply_ite]
-  refine ⟨c, dvd_of_le ha_le, dvd_of_le hb_le, DFunLike.ext _ _ fun w ↦ ?_⟩
+  refine ⟨dvd_of_le ha_le, dvd_of_le hb_le, DFunLike.ext _ _ fun w ↦ ?_⟩
   have haw : u w * adeleMap (σ : L →+* L) a w = a w := by rw [← finAdele_mul_apply, ha]
   have hbw : u w * adeleMap (σ : L →+* L) b w = b w := by rw [← finAdele_mul_apply, hb]
   change u w * adeleMap (σ : L →+* L) c w = c w
@@ -486,8 +499,8 @@ lemma hilbert90_finite_idele [NumberField K]
     | add x y _ _ hx hy =>
       obtain ⟨a, ha_dvd, ha⟩ := hx
       obtain ⟨b, hb_dvd, hb⟩ := hy
-      obtain ⟨c, hca, hcb, hc⟩ := exists_dvd_dvd_mul_adeleMap_eq ha hb
-      exact ⟨c, dvd_add (hca.trans ha_dvd) (hcb.trans hb_dvd), hc⟩
+      obtain ⟨hca, hcb, hc⟩ := commonAdeleDivisor_spec ha hb
+      exact ⟨commonAdeleDivisor a b, dvd_add (hca.trans ha_dvd) (hcb.trans hb_dvd), hc⟩
     | smul r x _ hx =>
       obtain ⟨c, hc_dvd, hc⟩ := hx
       exact ⟨c, dvd_smul_of_dvd r hc_dvd, hc⟩

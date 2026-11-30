@@ -28,9 +28,9 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`: at a non-split prime `p` the
+* `New.CMLattice.thetaFrobeniusRemainder_spec`: at a non-split prime `p` the
   quotient `θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`.
-* `New.CMLattice.exists_negLogTheta_frobenius_congruence`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
+* `New.CMLattice.negLogThetaFrobeniusQuotient_spec`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
   `g = -log θ`.
 * `New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`: at an inert prime `p` the coefficient
   of `z ^ (p - 1)` in the series `x` is a unit.
@@ -143,14 +143,19 @@ lemma norm_piPrime_le_norm_mul_succ {k : ℕ} (hk : k + 2 < primeNorm d p) :
 namespace CMLattice
 variable (C : CMLattice d)
 
-/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
-`θ(π_p z) = θ(z) ^ q_p * R(x(z))` as power series over `ℂ_[p]`, for a polynomial `R` of degree less
-than `q_p / 2`. -/
-lemma exists_rescale_theta_eq_pow_mul_aeval (hp : chiK d p ≠ 1) :
-    ∃ R : Polynomial ℂ_[p],
-      2 * R.natDegree < primeNorm d p ∧
+/-- The polynomial in the translated Weierstrass coordinate obtained by expanding the
+theta section rescaled by the prime element.
+Rewritten from `New.CMLattice.exists_rescale_theta_eq_pow_mul_aeval`. -/
+noncomputable def rescaledThetaPolynomial : Polynomial ℂ_[p] :=
+  ((C.sectionPolynomials (primeNorm d p) (fun z ↦ C.θ (piPrime d p * z))).1).map ιₚ
+
+/-- At a non-split prime, the polynomial has degree less than half the prime norm and
+gives the rescaled theta series after multiplication by the original series to that power. -/
+lemma rescaledThetaPolynomial_spec (hp : chiK d p ≠ 1) :
+    2 * C.rescaledThetaPolynomial.natDegree < primeNorm d p ∧
       rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
-        taylorVia ιₚ C.θ ^ primeNorm d p * R.aeval (taylorVia ιₚ C.translatedX) := by
+        taylorVia ιₚ C.θ ^ primeNorm d p *
+          C.rescaledThetaPolynomial.aeval (taylorVia ιₚ C.translatedX) := by
   -- `θ(π z)` is an even section of degree `q` with integral torsion values.
   have h_isog : C.IsIsogeny C.periodPair (piPrime d p) (primeNorm d p) :=
     ⟨C.mul_mem_of_quadInt (piPrime_mem_quadInt d), by rw [piPrime_mul_conj d hp]⟩
@@ -163,7 +168,8 @@ lemma exists_rescale_theta_eq_pow_mul_aeval (hp : chiK d p ≠ 1) :
   let R := (C.sectionPolynomials (primeNorm d p) f).1
   have hR : C.IsIntegralEvenExpansion (primeNorm d p) f R :=
     C.sectionPolynomials_integralEvenExpansion h_mem h_int h_even
-  refine ⟨R.map ιₚ, ?_, ?_⟩
+  change 2 * (R.map ιₚ).natDegree < _ ∧ _ = _ * (R.map ιₚ).aeval _
+  refine ⟨?_, ?_⟩
   · obtain ⟨k, hk⟩ : Odd (primeNorm d p) := odd_primeNorm hp
     have h_deg : 2 * R.natDegree ≤ primeNorm d p := hR.two_mul_natDegree_le
     grind [Polynomial.natDegree_map]
@@ -222,18 +228,22 @@ lemma norm_coeff_smul_negLogTheta_sub_rescale_le (hp : chiK d p ≠ 1) {n : ℕ}
       _ = ‖π‖ * (‖π‖ * ‖coeff (k + 2) C.negLogTheta‖) := by ring
       _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) h_bound
 
-/-- The Frobenius congruence. Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split
-in `ℚ(√-d)`. The Taylor series of `θ` at `0`, mapped by the chosen `ιₚ : ℂ →+* ℂ_[p]`, satisfies
-`θ(π_p z) = θ(z) ^ q_p * (1 + π_p H)` for some `H ∈ 𝒪[[y]]`. -/
-lemma exists_rescale_theta_eq_pow_mul_one_add_smul (hp : chiK d p ≠ 1) :
-    ∃ H : ℂ_[p]⟦X⟧, H ∈ C.integralSeriesRing ∧
+/-- The correction term in the theta Frobenius congruence, obtained by subtracting one
+from the polynomial evaluation and dividing by the prime element.
+Rewritten from `New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`. -/
+noncomputable def thetaFrobeniusRemainder : ℂ_[p]⟦X⟧ :=
+  (ιₚ (piPrime d p))⁻¹ • (C.rescaledThetaPolynomial - 1).aeval (taylorVia ιₚ C.translatedX)
+
+/-- At a non-split prime the correction term is integral and gives the Frobenius congruence. -/
+lemma thetaFrobeniusRemainder_spec (hp : chiK d p ≠ 1) :
+    C.thetaFrobeniusRemainder ∈ C.integralSeriesRing ∧
       rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
-        taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H) := by
+        taylorVia ιₚ C.θ ^ primeNorm d p *
+          (1 + ιₚ (piPrime d p) • C.thetaFrobeniusRemainder) := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
   set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX
-  obtain ⟨R, h_deg, hR⟩ : ∃ R : Polynomial ℂ_[p], 2 * R.natDegree < primeNorm d p ∧
-      rescale π (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * R.aeval x :=
-    C.exists_rescale_theta_eq_pow_mul_aeval hp
+  let R := C.rescaledThetaPolynomial
+  obtain ⟨h_deg, hR⟩ := C.rescaledThetaPolynomial_spec hp
   have hx : x ∈ C.integralSeriesRing := C.taylorVia_translatedX_mem_integralSeriesRing
   -- `R(x) = exp (q g(z) - g(π z))` is `1` modulo `π` below the degree `q`.
   have h_low (n : ℕ) (hn : n < primeNorm d p) : ‖coeff n ((R - 1).aeval x)‖ ≤ ‖π‖ := by
@@ -246,7 +256,8 @@ lemma exists_rescale_theta_eq_pow_mul_one_add_smul (hp : chiK d p ≠ 1) :
     norm_coeff_le_of_aeval C.X_sq_dvd_taylorVia_translatedX C.coeff_two_taylorVia_translatedX
       (fun k hk ↦ C.norm_coeff_le_one_of_lt hx hk) h_low hi
   have h_deg_le : (R - 1).natDegree ≤ R.natDegree := by simpa using R.natDegree_sub_le 1
-  refine ⟨π⁻¹ • (R - 1).aeval x, ?_, ?_⟩
+  change π⁻¹ • (R - 1).aeval x ∈ _ ∧ _ = _ * (1 + π • (π⁻¹ • (R - 1).aeval x))
+  refine ⟨?_, ?_⟩
   · rw [Polynomial.aeval_eq_sum_range, Finset.smul_sum]
     refine sum_mem fun i hi ↦ ?_
     rw [smul_smul]
@@ -256,25 +267,31 @@ lemma exists_rescale_theta_eq_pow_mul_one_add_smul (hp : chiK d p ≠ 1) :
   · rw [smul_inv_smul₀ ((map_ne_zero ιₚ).2 (piPrime_ne_zero d)), map_sub, map_one, add_sub_cancel,
       hR]
 
-/-- The logarithm of the Frobenius congruence. Let `d ≡ 7` modulo `8` be a prime and `p` a prime
-that does not split in `ℚ(√-d)`. Then `q_p g(z) - g(π_p z) = π_p H` for some `H ∈ 𝒪[[y]]`. -/
-lemma exists_negLogTheta_frobenius_congruence (hp : chiK d p ≠ 1) :
-    ∃ H : ℂ_[p]⟦X⟧, H ∈ C.integralSeriesRing ∧
+/-- The difference of the negative logarithm and its rescaling, divided by the prime element.
+Rewritten from `New.CMLattice.exists_negLogTheta_frobenius_congruence`. -/
+noncomputable def negLogThetaFrobeniusQuotient : ℂ_[p]⟦X⟧ :=
+  (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+    rescale (ιₚ (piPrime d p)) C.negLogTheta)
+
+/-- The logarithmic Frobenius quotient at a non-split prime is integral and recovers the
+difference by multiplication by the prime element. -/
+lemma negLogThetaFrobeniusQuotient_spec (hp : chiK d p ≠ 1) :
+    C.negLogThetaFrobeniusQuotient ∈ C.integralSeriesRing ∧
       (primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta =
-        ιₚ (piPrime d p) • H := by
+        ιₚ (piPrime d p) • C.negLogThetaFrobeniusQuotient := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
-  obtain ⟨H, hH, h_eq⟩ : ∃ H : ℂ_[p]⟦X⟧, H ∈ C.integralSeriesRing ∧
-      rescale π (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * (1 + π • H) :=
-    C.exists_rescale_theta_eq_pow_mul_one_add_smul hp
+  let H := C.thetaFrobeniusRemainder
+  obtain ⟨hH, h_eq⟩ := C.thetaFrobeniusRemainder_spec hp
   have hπ : π ≠ 0 := (map_ne_zero ιₚ).2 (piPrime_ne_zero d)
-  let G : ℂ_[p]⟦X⟧ := π⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale π C.negLogTheta)
+  let G := C.negLogThetaFrobeniusQuotient
   have hG : π • G = (primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale π C.negLogTheta :=
     smul_inv_smul₀ hπ _
   have hG_zero : constantCoeff G = 0 := by
+    change constantCoeff (π⁻¹ • _) = _
     rw [constantCoeff_smul, constantCoeff_smul_sub_rescale C.constantCoeff_negLogTheta, smul_zero]
   have h_exp : expSubst (π • G) = 1 + π • H := by
     rw [hG, C.expSubst_smul_negLogTheta_sub_rescale_eq h_eq]
-  exact ⟨G, C.isSeriesGenerator_translatedY.mem_of_expSubst_smul_eq hπ (norm_piPrime_le_rpow hp)
+  exact ⟨C.isSeriesGenerator_translatedY.mem_of_expSubst_smul_eq hπ (norm_piPrime_le_rpow hp)
     hG_zero hH h_exp, hG.symm⟩
 
 end CMLattice

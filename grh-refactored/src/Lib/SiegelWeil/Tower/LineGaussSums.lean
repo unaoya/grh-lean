@@ -663,7 +663,9 @@ lemma comp_mul_mem_ker (h𝒟 : IsEquivariantLift 𝔠 X M 𝒟) (g : GL m (LocP
   -- g is the component at S of some k supported on S ∪ S̄; by `map_translate` the image of the
   -- translate of Ψ, translated by k, is a multiple of `𝒟 Ψ = 0`.
   obtain ⟨h_mem, h_zero : 𝒟 Ψ = 0⟩ := hΨ
-  obtain ⟨k, hk, rfl⟩ := 𝔠.exists_atPlaces_eq g
+  let k := 𝔠.ofRamifiedPlaces g
+  obtain ⟨hk, h_g⟩ := 𝔠.ofRamifiedPlaces_spec g
+  rw [← (show atPlaces 𝔠.ramifiedPlaces k = g from h_g)]
   obtain ⟨h_mem', h_law⟩ := h𝒟.map_translate h_mem k hk
   refine ⟨h_mem', funext fun z : G E r ↦ ?_⟩
   obtain ⟨x, rfl⟩ := mul_right_surjective (1, k) z

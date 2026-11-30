@@ -17,11 +17,11 @@ of minors of this filling is the polynomial of an integral vector of the Weyl mo
   filling at the Schur complement of `y`.
 * `New.leadingWedgeMatrix_mulVec_weylEval`: the induced map on tensors sends the tensor of the
   evaluation vector at an integer array `y` to that at `diag(1, y)`.
-* `New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec`: hence it maps the smaller Weyl
+* `New.leadingWedgeCoords_spec`: hence it maps the smaller Weyl
   module into the larger one.
-* `New.exists_toPoly_eq_hookNumber_smul_leadingWedge`: the integrality statement.
+* `New.hookScaledLeadingWedgeCoords_spec`: the integrality statement.
 
-The integrality statement follows from `New.GL.exists_toPoly_eq_hookNumber_smul` for the smaller
+The integrality statement follows from `New.GL.hookScaledPolyCoords_spec` for the smaller
 diagram, carried over by the map of tensors above, and the formula for the determinant of a block
 matrix by the Schur complement (`Matrix.det_fromBlocks₁₁`).
 
@@ -448,19 +448,28 @@ lemma leadingWedgeMatrix_mulVec_weylEval (h_rank : ∀ τ : Φ, q τ + rankAt m 
       by_contra fun h_ne ↦ hU (mem_range_leadingWedge_of_aeval_blockArray_ne_zero h_rank h_ne)]
     exact Finset.sum_eq_zero fun T _ ↦ ite_eq_right fun h_eq ↦ hU ⟨T, h_eq⟩
 
-/-- Let `fillingMatrix` be the embedding of the integral Weyl module into tensors. The map
-`leadingWedgeMatrix`, which puts the first `q τ` rows on top of the fillings of the later rows
-`m τ`, maps the Weyl module for the column counts `flatColumns q κ` (the diagram without its first
-`q τ` rows) into that for `κ`: the image of the tensor of every `ζ` is the tensor of some `η`. -/
-lemma exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec
+/-- Lift Weyl coordinates by adding the leading rows to the tensor and restricting back to
+the Weyl module.
+Rewritten from `New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec`. -/
+noncomputable def leadingWedgeCoords
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ)
-      (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) :
-    ∃ η : WeylIndexFamily n κ → ℤ, fillingMatrix n κ *ᵥ η =
+    (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) : WeylIndexFamily n κ → ℤ :=
+  (fillingMatrixLeftInverse (n := n) (κ := κ) *
+    (leadingWedgeMatrix κ h_rank * fillingMatrix m (flatColumns q κ))) *ᵥ ζ
+
+/-- Adding the leading rows in Weyl coordinates gives the same tensor as adding them to the
+column fillings.
+Rewritten from `New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec`. -/
+lemma leadingWedgeCoords_spec
+    (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ)
+    (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) :
+    fillingMatrix n κ *ᵥ leadingWedgeCoords h_rank ζ =
       leadingWedgeMatrix κ h_rank *ᵥ fillingMatrix m (flatColumns q κ) *ᵥ ζ := by
   -- With `Q` a left inverse of `F = fillingMatrix n κ`, the map `F Q` fixes the range of `F`. The
   -- images of the evaluation vectors lie in this range, and linear maps that agree on evaluation
   -- vectors are equal.
-  obtain ⟨Q, hQ⟩ := exists_fillingMatrix_leftInverse (n := n) (κ := κ)
+  let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
+  have hQ : Q * fillingMatrix n κ = 1 := fillingMatrixLeftInverse_spec
   let W : Matrix (ColumnFilling n κ) (WeylIndexFamily m (flatColumns q κ)) ℤ :=
     leadingWedgeMatrix κ h_rank * fillingMatrix m (flatColumns q κ)
   have h_agree (y : (Σ τ : Φ, m τ) × ℕ → ℤ) :
@@ -469,28 +478,35 @@ lemma exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec
     simp [W, ← mulVec_mulVec, leadingWedgeMatrix_mulVec_weylEval, mulVec_mulVec _ Q, hQ]
   have h_fix : fillingMatrix n κ * (Q * W) = W := toLin'.injective
     (ext_weylEval (d := 0) (s := Set.univ) (fun y _ _ ↦ h_agree y) Set.infinite_univ)
-  exact ⟨(Q * W) *ᵥ ζ, by rw [mulVec_mulVec, h_fix, mulVec_mulVec]⟩
+  change fillingMatrix n κ *ᵥ ((Q * W) *ᵥ ζ) = _
+  rw [mulVec_mulVec, h_fix]
+  exact (mulVec_mulVec ..).symm
 
-/-- Let `T₀` be a filling of the later rows `m τ` for the column counts `flatColumns q κ`, that is,
-for the diagram without its first `q τ` rows, and let `leadingWedge h_rank T₀` be the filling of all
-rows `n τ` that begins each column of height `h` with the first `min h (q τ)` rows and goes on as
-`T₀`. Then the product of minors `fillingPoly` of this filling, times the hook number of the smaller
-diagram (`hookNumber`, the Fock pairing of its product of leading minors with itself), is the
-polynomial `toPoly` of an integral coordinate vector of the Weyl module for `κ`. -/
-theorem exists_toPoly_eq_hookNumber_smul_leadingWedge
+/-- Lift the hook-scaled Weyl coordinates of the smaller filling to the full diagram.
+Rewritten from `New.exists_toPoly_eq_hookNumber_smul_leadingWedge`. -/
+noncomputable def hookScaledLeadingWedgeCoords
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ) (T₀ : ColumnFilling m (flatColumns q κ)) :
-    ∃ η : WeylIndexFamily n κ → ℤ, toPoly n κ η =
+    WeylIndexFamily n κ → ℤ :=
+  leadingWedgeCoords h_rank (hookScaledPolyCoords (κ := flatColumns q κ) (fillingPoly ℤ T₀))
+
+/-- The lifted coordinates represent the larger product of minors scaled by the smaller hook number.
+Rewritten from `New.exists_toPoly_eq_hookNumber_smul_leadingWedge`. -/
+theorem hookScaledLeadingWedgeCoords_spec
+    (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ) (T₀ : ColumnFilling m (flatColumns q κ)) :
+    toPoly n κ (hookScaledLeadingWedgeCoords h_rank T₀) =
       hookNumber (flatColumns q κ) (rankAt m) • fillingPoly ℤ (leadingWedge h_rank T₀) := by
   -- Take such a vector `ζ` for the smaller diagram, and let `η` be its image. At an array with
   -- invertible top blocks the claim is the identity for `ζ` at the Schur complement, times
   -- `leadingFactor`.
-  obtain ⟨ζ, hζ⟩ : ∃ ζ : WeylIndexFamily m (flatColumns q κ) → ℤ, toPoly m (flatColumns q κ) ζ =
+  let ζ := hookScaledPolyCoords (κ := flatColumns q κ) (fillingPoly ℤ T₀)
+  have hζ : toPoly m (flatColumns q κ) ζ =
       hookNumber (flatColumns q κ) (rankAt m) • fillingPoly ℤ T₀ :=
-    exists_toPoly_eq_hookNumber_smul (prod_tableauPoly_mem_nabla (T := fillingRows T₀))
-  obtain ⟨η, hη⟩ := exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec h_rank ζ
+    hookScaledPolyCoords_spec (prod_tableauPoly_mem_nabla (T := fillingRows T₀))
+  have hη : fillingMatrix n κ *ᵥ hookScaledLeadingWedgeCoords h_rank T₀ =
+      leadingWedgeMatrix κ h_rank *ᵥ fillingMatrix m (flatColumns q κ) *ᵥ ζ :=
+    leadingWedgeCoords_spec h_rank ζ
   let x : ColumnFilling m (flatColumns q κ) → ℤ := fillingMatrix m (flatColumns q κ) *ᵥ ζ
   rw [toPoly_eq_sum_fillingPoly, fillingMatrixOver_int] at hζ
-  refine ⟨η, ?_⟩
   rw [toPoly_eq_sum_fillingPoly, fillingMatrixOver_int, hη, sum_leadingWedgeMatrix_mulVec_smul]
   refine eq_of_aeval_eq_of_isUnit_topBlock h_rank fun (S : Type) _ y hy ↦ ?_
   let y' : (Σ τ : Φ, m τ) × ℕ → S := schurComplementArray h_rank y

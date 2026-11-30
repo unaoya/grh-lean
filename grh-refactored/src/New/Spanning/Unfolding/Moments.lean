@@ -215,8 +215,14 @@ lemma besselTranslate_mul [HasPrimitiveRoot5040 E] {s t : S.ResidueGL}
   ext φ ⟨c, i⟩
   obtain ⟨c', γ, hγ, hγ_over⟩ := exists_besselS_mem_termsOver c hs
   obtain ⟨c'', δ, hδ, hδ_over⟩ := exists_besselS_mem_termsOver c' ht
-  obtain ⟨M, -, hM⟩ := exists_unitary_besselFn_mul (side := .full) hγ
-  obtain ⟨N, -, hN⟩ := exists_unitary_besselFn_mul (side := .full) hδ
+  let M := besselFnActionMatrix hγ
+  have hM (y : NumberField.InfinitePlace E → 𝔰.G₁) :
+      S.besselFn .full (S.ratToInf γ * y) = M *ᵥ S.besselFn .full y :=
+    (besselFnActionMatrix_spec hγ).2 y
+  let N := besselFnActionMatrix hδ
+  have hN (y : NumberField.InfinitePlace E → 𝔰.G₁) :
+      S.besselFn .full (S.ratToInf δ * y) = N *ᵥ S.besselFn .full y :=
+    (besselFnActionMatrix_spec hδ).2 y
   have hMN (y : NumberField.InfinitePlace E → 𝔰.G₁) :
       S.besselFn .full (S.ratToInf (γ * δ) * y) = (M * N) *ᵥ S.besselFn .full y := by
     rw [map_mul, mul_assoc, hM, hN, mulVec_mulVec]
@@ -308,7 +314,10 @@ lemma HasAmplitudeBlocks.adjoint_comp_rep_mul_right [HasPrimitiveRoot5040 E]
   rintro ⟨c, i⟩
   -- A term `δ` of the Bessel subgroup over `(d, t⁻¹, d')` gives column `(d, j)` of `r_ψ(t)`.
   obtain ⟨d', δ, hδ, hδ_over⟩ := exists_besselS_mem_termsOver d (inv_mem ht)
-  obtain ⟨N, -, hN⟩ := exists_unitary_besselFn_mul (side := .full) hδ
+  let N := besselFnActionMatrix hδ
+  have hN (y : NumberField.InfinitePlace E → 𝔰.G₁) :
+      S.besselFn .full (S.ratToInf δ * y) = N *ᵥ S.besselFn .full y :=
+    (besselFnActionMatrix_spec hδ).2 y
   have h_col : S.besselTranslate t (.single (d, j) 1) =
       ∑ k : S.BesselCoord, N j k • EuclideanSpace.single (d', k) 1 := by
     ext ⟨e, k⟩

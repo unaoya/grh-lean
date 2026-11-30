@@ -368,7 +368,9 @@ lemma selmerModule_inf_ker_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : 
   have h_zero (b : Bool) : c (idOrConjInv b (x w).1.tameGenerator) = 0 :=
     funext fun k ↦ congrFun₂ hc_zero ⟨w, hw⟩ (b, k)
   -- A cocycle that vanishes at the tame generator on the side of `v` is unramified at `v`.
-  obtain ⟨b, _, -, h_side⟩ := exists_conj_side_detects (nsmul_quot_eq_zero ha)
+  classical
+  let b := conjDetectionSide w v
+  obtain ⟨-, h_side⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
     h_anti.isPlaceOver h_anti.notMem h_unr hvw
   rw [hγ] at h_side
   obtain ⟨h_inertia, -⟩ := h_side c hc (h_zero b)

@@ -515,14 +515,20 @@ lemma isCocompact_lineStabilizer_subgroupOf :
     (mem_lineStabilizer_iff X _).2 ⟨hγ, 1, by simp [actsOnFrame_radicalElement, ActsOnFrame]⟩
   exact ⟨⟨_, radicalElement_mem_radicalSubgroup X y z⟩, h_stab, hγK⟩
 
-/-- Iwasawa coordinates modulo the rational stabiliser `P` of the isotropic line of `X`. Let `F` be
-measurable and left invariant under the radical (the `X.radicalElement x y`) and under `P`. Put
-`Θ ((u, h), κ) = |u| ^ (rk V + 1) F (lineLevi X (u, h) κ)`, and let `ν` be the product of the
-quotient measures for ideles `u` modulo `Eˣ` and for `h` modulo the rational points, and of the
-Haar measure for `κ` in the maximal compact subgroup. If `Θ` is integrable, then `F` is integrable
-modulo `P`, and its integral is `c` times that of `Θ`, where `c ≠ 0` does not depend on `F`. -/
-lemma exists_integral_lineStabilizer :
-    ∃ c ≠ (0 : ℝ), ∀ F : G E t' → ℂ, Measurable F →
+/-- The line-stabilizer measure factor read from a Haar test function.
+Rewritten from `exists_integral_lineStabilizer`. -/
+noncomputable def lineStabilizerMeasureFactor (f₀ : G E t' → ENNReal) : ℝ :=
+  integralMeasureScaleFactor
+    (iwasawaMeasureScale volume (haar.prod volume) (haar : Measure (maxCompact E t'))
+      (radicalHaar X) (lineLevi X) f₀)
+    (((lineStabilizer X).subgroupOf (radicalSubgroup X)).quotMeasure (radicalHaar X) .univ)
+
+/-- Iwasawa unfolding with the measure factor evaluated on a supplied Haar test function.
+Rewritten from `exists_integral_lineStabilizer`. -/
+lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measurable f₀)
+    (h₀ : (∫⁻ g, f₀ g ∂volume) ≠ 0) (h_top : (∫⁻ g, f₀ g ∂volume) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor X f₀;
+    c ≠ 0 ∧ ∀ F : G E t' → ℂ, Measurable F →
       (∀ (x : Matrix r Unit (𝔸 E)) (y : Matrix Unit Unit (𝔸 E)) (h : G E t'),
         F (X.radicalElement x y * h) = F h) →
       (lineStabilizer X).FixesLeft F →
@@ -533,6 +539,7 @@ lemma exists_integral_lineStabilizer :
       Integrable Θ ν →
         Integrable F ((lineStabilizer X).quotMeasure volume) ∧
         ∫ h : G E t', F h ∂(lineStabilizer X).quotMeasure volume = c * integral ν Θ := by
+  intro c
   -- Check the hypotheses of `integral_quotMeasure_iwasawa` for the radical, the Levi factor and
   -- its rational points `δ d`.
   let δ : principalAdeleUnits E × V.Γ → (𝔸 E)ˣ × G E t :=
@@ -546,18 +553,57 @@ lemma exists_integral_lineStabilizer :
       ∃ d : principalAdeleUnits E × V.Γ, g * lineLevi X (δ d) ∈ radicalSubgroup X := by
     obtain ⟨u, hu, g₀, hg₀, h_rad⟩ := exists_radicalElement_eq_mul_lineLevi X hg
     exact ⟨(⟨u, hu⟩, ⟨g₀, hg₀⟩), (mem_radicalSubgroup_iff X _).2 h_rad⟩
-  obtain ⟨c, hc, h_unfold⟩ := integral_quotMeasure_iwasawa
+  have : LocallyCompactSpace (radicalSubgroup X) := (isClosed_radicalSubgroup X).locallyCompactSpace
+  have h_finite : IsFiniteMeasure
+      (((lineStabilizer X).subgroupOf (radicalSubgroup X)).quotMeasure (radicalHaar X)) :=
+    isFiniteMeasure_quotMeasure_of_cocompact (radicalHaar X)
+      (isCocompact_lineStabilizer_subgroupOf X)
+  have : (radicalHaar X).IsMulRightInvariant := isMulRightInvariant_of_finite_covolume h_finite
+  have h_scale := iwasawaMeasureScale_spec
     (fun m : (𝔸 E)ˣ × G E t ↦ ideleAbs m.1 ^ (Fintype.card r + 1)) (μ := volume)
-    (ν := haar.prod volume) (κ := haar) (i := lineLevi X) (α := _) (hi := continuous_lineLevi X)
-    (hN := isClosed_radicalSubgroup X) (hw := by fun_prop) (hw_pos := by simp [ideleAbs_pos])
-    (h_dec := h_iwasawa) (h_conj := lintegral_radicalHaar_conj_lineLevi X)
+    (ν := haar.prod volume) (κ := (haar : Measure (maxCompact E t'))) (i := lineLevi X)
+    (hi := continuous_lineLevi X) (hN := isClosed_radicalSubgroup X) (hw := by fun_prop) (hw_pos := by simp [ideleAbs_pos])
+    h_iwasawa (lintegral_radicalHaar_conj_lineLevi X) hf₀ h₀ h_top
+  obtain ⟨hc, h_unfold⟩ := integral_quotMeasure_iwasawa_of_scale
+    (fun m : (𝔸 E)ˣ × G E t ↦ ideleAbs m.1 ^ (Fintype.card r + 1)) (μ := volume)
+    (ν := haar.prod volume) (κ := (haar : Measure (maxCompact E t'))) (i := lineLevi X) (α := _)
+    (hi := continuous_lineLevi X) (hN := isClosed_radicalSubgroup X) (hw := by fun_prop) (hw_pos := by simp [ideleAbs_pos])
+    (h_conj := lintegral_radicalHaar_conj_lineLevi X) h_scale
     (h_triv := fun _ ↦ eq_one_of_levi_mem_radical X)
     (hδ := .prodMap Subtype.val_injective Subtype.val_injective) (hα := lintegral_levi_unfold)
     (hδ_mem := fun d ↦ lineLevi_mem_lineStabilizer X d.1.prop d.2.prop) (hΓ := h_decomp)
     (h_cocpt := isCocompact_lineStabilizer_subgroupOf X)
-  refine ⟨c, hc, fun F hF h_rad h_stab ↦ h_unfold F hF (fun n hn h ↦ ?_) h_stab⟩
+  refine ⟨hc, fun F hF h_rad h_stab ↦ h_unfold F hF (fun n hn h ↦ ?_) h_stab⟩
   obtain ⟨x, y, rfl⟩ := (mem_radicalSubgroup_iff X n).1 hn
   exact h_rad x y h
+
+/-- Iwasawa coordinates modulo the rational stabiliser `P` of the isotropic line of `X`. Let `F` be
+measurable and left invariant under the radical (the `X.radicalElement x y`) and under `P`. Put
+`Θ ((u, h), κ) = |u| ^ (rk V + 1) F (lineLevi X (u, h) κ)`, and let `ν` be the product of the
+quotient measures for ideles `u` modulo `Eˣ` and for `h` modulo the rational points, and of the
+Haar measure for `κ` in the maximal compact subgroup. If `Θ` is integrable, then `F` is integrable
+modulo `P`, and its integral is `c` times that of `Θ`, where `c ≠ 0` does not depend on `F`.
+Rewritten using `lineStabilizerMeasureFactor`. -/
+lemma exists_integral_lineStabilizer :
+    ∃ c ≠ (0 : ℝ), ∀ F : G E t' → ℂ, Measurable F →
+      (∀ (x : Matrix r Unit (𝔸 E)) (y : Matrix Unit Unit (𝔸 E)) (h : G E t'),
+        F (X.radicalElement x y * h) = F h) →
+      (lineStabilizer X).FixesLeft F →
+      let Θ : ((𝔸 E)ˣ × G E t) × maxCompact E t' → ℂ := fun ((u, h), κ) ↦
+        (ideleAbs u ^ (Fintype.card r + 1) : ℝ) * F (lineLevi X (u, h) * κ)
+      let ν : Measure (((𝔸 E)ˣ × G E t) × maxCompact E t') :=
+        (((principalAdeleUnits E).quotMeasure haar).prod V.quotMeasure).prod haar
+      Integrable Θ ν →
+        Integrable F ((lineStabilizer X).quotMeasure volume) ∧
+        ∫ h : G E t', F h ∂(lineStabilizer X).quotMeasure volume = c * integral ν Θ := by
+  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : G E t')
+  let f₀ : G E t' → ENNReal := C.indicator 1
+  have hC_meas := hC.measurableSet
+  have h_int : (∫⁻ g, f₀ g) = volume C := by simp [f₀, lintegral_indicator hC_meas]
+  have h₀ : (∫⁻ g, f₀ g) ≠ 0 := h_int.trans_ne (volume.measure_pos_of_mem_nhds hC_nhds).ne'
+  have h_top : (∫⁻ g, f₀ g) ≠ ⊤ := h_int.trans_ne hC.measure_ne_top
+  exact ⟨lineStabilizerMeasureFactor X f₀,
+    integral_lineStabilizer_of_test X (measurable_one.indicator hC_meas) h₀ h_top⟩
 
 section Lines
 

@@ -12,7 +12,7 @@ Infinite Galois theory for an abstract group. `New.IsProGalois Γ K Ω` says tha
 
 * `New.continuous_of_equivariant_emb`: a map between such groups that is compatible with a ring
   homomorphism of the top fields is continuous.
-* `New.exists_galois_restrict`, `New.isClosedEmbedding_galois_restrict`,
+* `New.galoisRestrict`, `New.isClosedEmbedding_galois_restrict`,
   `New.isOpenEmbedding_galois_restrict`: restriction maps between Galois groups, along a map of the
   top fields or to a smaller base field. The parts of the second one are
   `New.isClosedEmbedding_of_smul_eq_smul`, `New.range_eq_fixingSubgroup_of_smul_eq_smul` and
@@ -133,35 +133,57 @@ lemma DiscreteUnits.ofBase_bijective : Bijective (ofBase Γ Ω (K := K)) := by
     G.isInvariant.isInvariant _ h_fixed
   exact ⟨mk0 y (by grind [ne_zero]), val_injective (ext hy)⟩
 
-/-- Two ring homomorphisms `j, j' : Ω → Ω'` that agree on `K` differ by an element of `Γ`:
-`j (g • x) = j' x` for some `g` and all `x`. -/
-lemma exists_apply_smul_eq_of_comp_algebraMap_eq (j' : Ω →+* Ω')
-    (h_agree : j.comp (algebraMap K Ω) = j'.comp (algebraMap K Ω)) :
-    ∃ g : Γ, ∀ x : Ω, j (g • x) = j' x := by
-  -- Through `j`, the field `Ω'` is an `Ω`-algebra and `j'` is a `K`-algebra map. As `Ω / K` is
-  -- normal, every such map is `j` composed with a `K`-automorphism of `Ω`.
-  algebraize [j, j.comp (algebraMap K Ω)]
-  obtain ⟨σ, hσ⟩ := (Normal.algHomEquivAut K Ω' Ω).symm.surjective ⟨j', ext_iff.mp h_agree.symm⟩
-  obtain ⟨g, rfl⟩ := toAlgAut_surjective Γ σ
-  exact ⟨g, fun x ↦ DFunLike.congr_fun hσ x⟩
+/-- A profinite Galois action identifies its group with the algebra automorphisms.
+Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+noncomputable def galoisActionEquiv : Γ ≃* Gal(Ω/K) :=
+  MulEquiv.ofBijective (toAlgAut Γ K Ω)
+    ⟨fun _ _ h ↦ G.faithful.eq_of_smul_eq_smul (DFunLike.congr_fun h), toAlgAut_surjective Γ⟩
+
+/-- Compare two embeddings of a normal extension that agree on its base.
+Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+noncomputable def galoisOfEmbeddings (j' : Ω →+* Ω')
+    (h_agree : j.comp (algebraMap K Ω) = j'.comp (algebraMap K Ω)) : Γ :=
+  letI : Algebra Ω Ω' := j.toAlgebra
+  letI : Algebra K Ω' := (j.comp (algebraMap K Ω)).toAlgebra
+  letI : IsScalarTower K Ω Ω' := IsScalarTower.of_algebraMap_eq' rfl
+  (galoisActionEquiv Γ (K := K) (Ω := Ω)).symm
+    (Normal.algHomEquivAut K Ω' Ω ⟨j', ext_iff.mp h_agree.symm⟩)
+
+/-- The comparison element transports the first embedding to the second.
+Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+lemma galoisOfEmbeddings_spec (j' : Ω →+* Ω')
+    (h_agree : j.comp (algebraMap K Ω) = j'.comp (algebraMap K Ω)) (x : Ω) :
+    j (galoisOfEmbeddings Γ j j' h_agree • x) = j' x := by
+  let : Algebra Ω Ω' := j.toAlgebra
+  let : Algebra K Ω' := (j.comp (algebraMap K Ω)).toAlgebra
+  let : IsScalarTower K Ω Ω' := IsScalarTower.of_algebraMap_eq' rfl
+  let e : Γ ≃* Gal(Ω/K) := galoisActionEquiv Γ
+  let a : Ω →ₐ[K] Ω' := ⟨j', ext_iff.mp h_agree.symm⟩
+  let σ : Gal(Ω/K) := Normal.algHomEquivAut K Ω' Ω a
+  change j (e (e.symm σ) x) = a x
+  rw [e.apply_symm_apply]
+  exact a.restrictNormal_commutes Ω x
 
 /-! ### Restriction maps -/
 
-/-- Let `Γ` act as the Galois group of `Ω / K`, `Γ'` as that of `Ω' / L`, and let `j : Ω → Ω'` be a
-ring homomorphism such that every element of `Γ'` fixes the image under `j` of each element of `K`.
-Then there is a continuous homomorphism `φ : Γ' → Γ` with `j (φ g • x) = g • j x` for all `g` and
-`x`. -/
-lemma exists_galois_restrict [IsProGalois Γ' L Ω']
+/-- Restrict a group action along an embedding whose image of the base is fixed.
+Rewritten from `New.exists_galois_restrict`. -/
+noncomputable def galoisRestrict [IsProGalois Γ' L Ω']
     (h_fix : ∀ (g : Γ') (x : K), g • j (algebraMap K Ω x) = j (algebraMap K Ω x)) :
-    ∃ φ : Γ' →ₜ* Γ, ∀ (g : Γ') (x : Ω), j (φ g • x) = g • j x := by
-  -- The embeddings `j` and `g • j` agree on `K`, so they differ by an element of `Γ`.
-  have h_exists (g : Γ') : ∃ σ : Γ, ∀ x : Ω, j (σ • x) = g • j x :=
-    exists_apply_smul_eq_of_comp_algebraMap_eq Γ j ((toRingHom Γ' Ω' g).comp j)
-      (RingHom.ext (h_fix g)).symm
-  choose f hf using h_exists
-  have h_mul (g g' : Γ') : f (g * g') = f g * f g' :=
-    G.faithful.eq_of_smul_eq_smul fun x ↦ j.injective (by simp [hf, mul_smul])
-  exact ⟨⟨.mk' f h_mul, continuous_of_equivariant_emb j hf⟩, hf⟩
+    Γ' →ₜ* Γ :=
+  let f (g : Γ') := galoisOfEmbeddings Γ j ((toRingHom Γ' Ω' g).comp j)
+    (RingHom.ext (h_fix g)).symm
+  have hf (g : Γ') (x : Ω) : j (f g • x) = g • j x :=
+    galoisOfEmbeddings_spec Γ j _ _ x
+  ⟨.mk' f (fun g g' ↦ G.faithful.eq_of_smul_eq_smul fun x ↦
+    j.injective (by simp only [hf, mul_smul])), continuous_of_equivariant_emb j hf⟩
+
+/-- The restricted action commutes with the embedding.
+Rewritten from `New.exists_galois_restrict`. -/
+lemma galoisRestrict_spec [IsProGalois Γ' L Ω']
+    (h_fix : ∀ (g : Γ') (x : K), g • j (algebraMap K Ω x) = j (algebraMap K Ω x))
+    (g : Γ') (x : Ω) : j (galoisRestrict Γ Γ' j h_fix g • x) = g • j x :=
+  galoisOfEmbeddings_spec Γ j ((toRingHom Γ' Ω' g).comp j) (RingHom.ext (h_fix g)).symm x
 
 variable {Γ Γ'} [Algebra K L] [Algebra L Ω] [MulSemiringAction Γ' Ω] [IsScalarTower K L Ω]
   [J : IsProGalois Γ' L Ω] (φ : Γ' →* Γ)
@@ -191,9 +213,9 @@ lemma range_eq_fixingSubgroup_of_smul_eq_smul (hφ : ∀ (g : Γ') (x : Ω), φ 
   -- An element `g` fixing `L` acts on `Ω` as some `g' : Γ'`.
   have h_agree_L (y : L) : algebraMap L Ω y = g • algebraMap L Ω y :=
     ((mem_fixingSubgroup_iff Γ).mp hg _ ⟨y, rfl⟩).symm
-  obtain ⟨g', hg'⟩ : ∃ g' : Γ', ∀ x : Ω, g' • x = g • x :=
-    exists_apply_smul_eq_of_comp_algebraMap_eq Γ' (RingHom.id Ω) (toRingHom Γ Ω g)
-      (RingHom.ext h_agree_L)
+  let g' := galoisOfEmbeddings Γ' (RingHom.id Ω) (toRingHom Γ Ω g)
+    (RingHom.ext h_agree_L)
+  have hg' (x : Ω) : g' • x = g • x := galoisOfEmbeddings_spec Γ' (RingHom.id Ω) _ _ x
   exact ⟨g', G.faithful.eq_of_smul_eq_smul fun x ↦ (hφ g' x).trans (hg' x)⟩
 
 /-- For `K ⊆ L ⊆ Ω` with Galois groups `Γ` of `Ω / K` and `Γ'` of `Ω / L`, the range of a

@@ -33,10 +33,7 @@ above S. The finite part `New.Space.finitePart` is the span of the ϱ_f-translat
 * The finite part is stable under ϱ_f, under the projections `New.Space.projOn` and under the finite
   unitary group (`New.Space.omega_mem_finitePart`). The real vacuum projection `New.Space.projReal`
   fixes it.
-* `New.Space.dataInner_finHeisenbergOp_rep_vacElem`, `New.Space.span_finHeisenbergOp_rep_vacElem`:
-  the translates of vac by representatives of the classes modulo Ô^n are orthonormal and span the
-  finite part.
-* `New.Space.exists_eq_smul_omega_vacElem`: a vector of the finite part fixed by the lattice `g Ô^n`
+* `New.Space.omegaVacuumCoefficient_spec`: a vector of the finite part fixed by the lattice `g Ô^n`
   is a multiple of `ω(g) vacElem`.
 
 Notions from other files:
@@ -180,13 +177,19 @@ lemma rho_integrated_realCoord (y : n → 𝔸 E) (v : Model (realHeisenberg (re
       realVec]
   · exact fun i ↦ rfl
 
-/-- A Heisenberg operator ϱ(y) acts on v ⊗ f through another real datum w and the finite operator
-ϱ_f(α⁻¹y_f); the datum w does not depend on f. -/
-lemma exists_rho_integrated_eq (y : n → 𝔸 E) (v : Model (realHeisenberg (realSigns E s))) :
-    ∃ w : Model (realHeisenberg (realSigns E s)), ∀ f : 𝒮 V,
-      V.ϱ y (V.integrated v f) = V.integrated w (V.finHeisenbergOp (finCoord y) f) := by
-  refine ⟨(semichar (finCoord y))⁻¹ • realHeisenbergOp (realCoord y) v, fun f ↦ ?_⟩
-  simp [rho_integrated_realCoord, finVec.eq_unfold, finHeisenbergOp]
+/-- The real component of a Heisenberg translate, including the inverse finite semicharacter.
+Rewritten from `exists_rho_integrated_eq`. -/
+def rhoIntegratedVector (y : n → 𝔸 E) (v : Model (realHeisenberg (realSigns E s))) :
+    Model (realHeisenberg (realSigns E s)) :=
+  (semichar (finCoord y))⁻¹ • realHeisenbergOp (realCoord y) v
+
+/-- The action on an integrated vector separates into its real and finite translates.
+Rewritten from `exists_rho_integrated_eq`. -/
+lemma rhoIntegratedVector_spec (y : n → 𝔸 E) (v : Model (realHeisenberg (realSigns E s)))
+    (f : 𝒮 V) :
+    V.ϱ y (V.integrated v f) =
+      V.integrated (rhoIntegratedVector y v) (V.finHeisenbergOp (finCoord y) f) := by
+  simp [rhoIntegratedVector, rho_integrated_realCoord, finVec.eq_unfold, finHeisenbergOp]
 
 omit [Fintype n] [DecidableEq n] in
 /-- A matrix over `𝔸 E` acts on the vector `finVec y` of finite adeles through its finite
@@ -504,14 +507,12 @@ lemma projOn_finHeisenbergOp {f : 𝒮 V} (hf_fix : V.projOn S f = f) (y : n →
   refine V.map_projOn 1 fun x hx ↦ ?_
   simp [finHeisenbergOp_comm, V.finHeisenbergOp_projOn hx]
 
-/-- The translate ϱ(y) vac of the vacuum by an adelic vector y is w ⊗ ϱ_f(y') vac for a vector w of
-the real Fock space, where y' = `finCoord y` is the finite coordinate of y. -/
-lemma exists_rho_vacElem_eq_integrated (y : n → 𝔸 E) :
-    ∃ w : Model (realHeisenberg (realSigns E s)),
-      V.ϱ y V.vacElem = V.integrated w (V.finHeisenbergOp (finCoord y) V.vacElem) := by
-  refine (V.exists_rho_integrated_eq y Fock.vacVector).imp fun w hw ↦ ?_
-  -- The vector `integrated vacVector vacElem` is the vacuum.
-  simpa using hw V.vacElem
+/-- The real and finite Heisenberg translates of the vacuum give the adelic translate.
+Rewritten from `exists_rho_vacElem_eq_integrated`. -/
+lemma rho_vacElem_eq_integrated (y : n → 𝔸 E) :
+    V.ϱ y V.vacElem =
+      V.integrated (rhoIntegratedVector y Fock.vacVector) (V.finHeisenbergOp (finCoord y) V.vacElem) := by
+  simpa using V.rhoIntegratedVector_spec y Fock.vacVector V.vacElem
 
 open scoped Classical in
 /-- P^S is the operator on 𝒮(V) given by the mean over y in Ô^n of the finite Heisenberg operators
@@ -523,44 +524,14 @@ lemma projOn_finHeisenbergOp_vacElem (y : n → 𝔸f E) :
       if y ∈ integralBox n S.conjClosure then V.finHeisenbergOp y V.vacElem else 0 := by
   rw [V.projOn_finHeisenbergOp V.projOn_vacElem, boxIndicator, ite_smul, one_smul, zero_smul]
 
-/-- The translates ϱ_f(y) vac and ϱ_f(y') vac of the vacuum are orthogonal when y − y' is not in
-the standard lattice Ô^n. -/
-lemma dataInner_finHeisenbergOp_vacElem_eq_zero_of_sub_notMem {y y' : n → 𝔸f E}
-    (h_sub : y - y' ∉ stdLattice E n) :
-    V.dataInner (V.finHeisenbergOp y V.vacElem) (V.finHeisenbergOp y' V.vacElem) = 0 := by
-  -- Apply the unitary `ϱ_f(-y')` to both vectors: up to scalars they become `ϱ_f(y - y') vac`
-  -- and `vac`, whose inner product is `0`.
-  have h_shift (z : n → 𝔸f E) : V.finHeisenbergOp (-y') (V.finHeisenbergOp z V.vacElem) =
-      selfDualAddChar E (star traceOneAdele * star z ⬝ᵥ -y') •
-        V.finHeisenbergOp (z - y') V.vacElem := by
-    rw [V.finHeisenbergOp_finHeisenbergOp, neg_add_eq_sub]
-  have h_zero : V.dataInner (V.finHeisenbergOp (y - y') V.vacElem) V.vacElem = 0 := by
-    rw [V.dataInner_finHeisenbergOp_vacElem_vacElem, ite_eq_right h_sub]
-  rw [← V.dataInner_finHeisenbergOp (-y'), h_shift, h_shift, sub_self,
-    finHeisenbergOp_vacElem (zero_mem _)]
-  simp [h_zero]
-
-open scoped Classical in
-/-- Let r choose a representative of each class of finite adelic vectors modulo the standard
-lattice Ô^n. Then the translates ϱ_f(r q) vac of the vacuum are orthonormal. -/
-lemma dataInner_finHeisenbergOp_rep_vacElem {r : (n → 𝔸f E) ⧸ stdLattice E n → n → 𝔸f E}
-    (hr : ∀ q : (n → 𝔸f E) ⧸ stdLattice E n, (r q : (n → 𝔸f E) ⧸ stdLattice E n) = q)
-    (q q' : (n → 𝔸f E) ⧸ stdLattice E n) :
-    V.dataInner (V.finHeisenbergOp (r q) V.vacElem) (V.finHeisenbergOp (r q') V.vacElem) =
-      if q = q' then 1 else 0 := by
-  split_ifs with h_eq
-  · rw [h_eq, V.dataInner_finHeisenbergOp, dataInner_vacElem_vacElem]
-  · refine V.dataInner_finHeisenbergOp_vacElem_eq_zero_of_sub_notMem fun h_mem ↦ h_eq ?_
-    rw [← hr q, ← hr q']
-    exact QuotientAddGroup.eq_iff_sub_mem.mpr h_mem
-
 /-- P^S = `projOn S` multiplies the value of f at an adelic vector y by the indicator of the
 condition that the finite coordinate `finCoord y` of y is integral above S ∪ S̄. -/
 lemma projOn_val (f : 𝒮 V) (y : n → 𝔸 E) :
     (V.projOn S f).val y = boxIndicator n S.conjClosure (finCoord y) * f.val y := by
   -- Write `f y` as the inner product of `ϱ y vacElem` with `f` and move `projOn S` to that vector,
   -- where `projOn_finHeisenbergOp` gives the indicator at the finite coordinate `finCoord y`.
-  obtain ⟨w, hw⟩ := V.exists_rho_vacElem_eq_integrated y
+  let w := rhoIntegratedVector y (Fock.vacVector : Model (realHeisenberg (realSigns E s)))
+  have hw := V.rho_vacElem_eq_integrated y
   rw [val_eq_dataInner_rho_vacElem, V.val_eq_dataInner_rho_vacElem f, ← dataInner_projOn, hw]
   by_cases h_int : finCoord y ∈ integralBox n S.conjClosure <;>
     simp [projOn_finHeisenbergOp, h_int]
@@ -636,7 +607,8 @@ lemma map_eq_zero_of_map_integrated_eq_zero {f : 𝒮 V} (hf_fix : V.projOn S f 
   -- It suffices that `L ∘ projOn S` kills the translates `ϱ y vacElem` of the vacuum.
   suffices h_zero : L ∘L V.projOn S = 0 by simpa [hf_fix] using DFunLike.congr_fun h_zero f
   refine V.ext_of_vacElem 1 fun (y : n → 𝔸 E) ↦ ?_
-  obtain ⟨w, hw⟩ := V.exists_rho_vacElem_eq_integrated y
+  let w := rhoIntegratedVector y (Fock.vacVector : Model (realHeisenberg (realSigns E s)))
+  have hw := V.rho_vacElem_eq_integrated y
   -- The Fock vectors `w` for which `L` vanishes form a closed set that contains the dense
   -- polynomial vectors.
   have h_dense (x : n → 𝔸f E) (hx : ∀ i : n, ∀ u ∈ S.conjClosure, x i u = 0) :
@@ -825,29 +797,6 @@ lemma finHeisenbergOp_mem_finitePart (hf : f ∈ V.finitePart) :
   | add f₁ f₂ _ _ h₁ h₂ => simpa using add_mem h₁ h₂
   | smul c f₁ _ h₁ => simpa using smul_mem _ c h₁
 
-variable (V) in
-/-- Let r choose a representative of each class of finite adelic vectors modulo the standard
-lattice Ô^n. Then the translates ϱ_f(r q) vac of the vacuum span the finite part 𝒮_f. They are
-orthonormal by `New.Space.dataInner_finHeisenbergOp_rep_vacElem`. -/
-lemma span_finHeisenbergOp_rep_vacElem {r : (n → 𝔸f E) ⧸ stdLattice E n → n → 𝔸f E}
-    (hr : ∀ q : (n → 𝔸f E) ⧸ stdLattice E n, (r q : (n → 𝔸f E) ⧸ stdLattice E n) = q) :
-    span ℂ (range fun q : (n → 𝔸f E) ⧸ stdLattice E n ↦ V.finHeisenbergOp (r q) V.vacElem) =
-      V.finitePart := by
-  refine le_antisymm (span_le.mpr ?_) (span_le.mpr ?_)
-  · rintro _ ⟨q, rfl⟩
-    exact finHeisenbergOp_mem_finitePart (r q) vacElem_mem_finitePart
-  · -- A translate `ϱ_f(z) vac` is a multiple of the translate by the representative of `z`, as
-    -- the two vectors differ by a lattice vector, which fixes the vacuum.
-    rintro _ ⟨z, rfl⟩
-    have h_mem : r z - z ∈ stdLattice E n := QuotientAddGroup.eq_iff_sub_mem.mp (hr z)
-    have h_rep : V.finHeisenbergOp z V.vacElem =
-        selfDualAddChar E (star traceOneAdele * star (r z - z) ⬝ᵥ z) •
-          V.finHeisenbergOp (r z) V.vacElem := by
-      nth_rw 1 [← finHeisenbergOp_vacElem h_mem]
-      rw [finHeisenbergOp_finHeisenbergOp, add_sub_cancel]
-    simpa only [SetLike.mem_coe, h_rep] using
-      smul_mem _ _ (subset_span (mem_range_self (z : (n → 𝔸f E) ⧸ stdLattice E n)))
-
 /-- The finite part is stable under the Heisenberg operators ϱ(x) of finite adelic vectors x. -/
 lemma rho_finVec_mem_finitePart (hf : f ∈ V.finitePart) : V.ϱ (finVec x) f ∈ V.finitePart :=
   (smul_mem_iff _ (semichar_ne_zero _)).mp (finHeisenbergOp_mem_finitePart x hf)
@@ -928,11 +877,16 @@ lemma omega_mem_finitePart (g : Gf E n) (hf : f ∈ V.finitePart) : V.ω (1, g) 
   | add f₁ f₂ _ _ h₁ h₂ => simpa using add_mem h₁ h₂
   | smul c f₁ _ h₁ => simpa using smul_mem _ c h₁
 
-/-- Let g be in G_f and f in the finite part 𝒮_f. If all operators `New.Space.finHeisenbergOp` at
-gy, y in Ô^n, fix f, then f is a complex multiple of ω(g)vac. -/
-lemma exists_eq_smul_omega_vacElem {g : Gf E n} (hf : f ∈ V.finitePart)
+/-- The vacuum coefficient after transporting by the inverse finite point.
+Rewritten from `exists_eq_smul_omega_vacElem`. -/
+def omegaVacuumCoefficient (g : Gf E n) (f : 𝒮 V) : ℂ :=
+  V.dataInner V.vacElem (V.ω (1, g⁻¹) f)
+
+/-- In the fixed line of the transported lattice, the finite vector equals its vacuum component.
+Rewritten from `exists_eq_smul_omega_vacElem`. -/
+lemma omegaVacuumCoefficient_spec {g : Gf E n} (hf : f ∈ V.finitePart)
     (h_fix : ∀ y ∈ stdLattice E n, V.finHeisenbergOp ((g : Matrix n n (𝔸f E)) *ᵥ y) f = f) :
-    ∃ c : ℂ, f = c • V.ω (1, g) V.vacElem := by
+    f = omegaVacuumCoefficient g f • V.ω (1, g) V.vacElem := by
   -- `f' = ω(g⁻¹) f` is fixed by the lattice and by `V.projReal`, so it is a multiple of the vacuum:
   -- `⟨vacElem, f'⟩ vacElem = projReal (projOn univ f')` by `dataInner_vacElem_smul_vacElem`.
   let f' : 𝒮 V := V.ω (1, g⁻¹) f
@@ -942,7 +896,6 @@ lemma exists_eq_smul_omega_vacElem {g : Gf E n} (hf : f ∈ V.finitePart)
   have h_real : V.projReal f' = f' := projReal_eq_self_of_mem_finitePart (omega_mem_finitePart _ hf)
   have h_vac : V.dataInner V.vacElem f' • V.vacElem = f' := by
     rw [dataInner_vacElem_smul_vacElem, h_fin, h_real]
-  refine ⟨V.dataInner V.vacElem f', ?_⟩
   calc f = V.ω (1, g) f' := by simp [f', rep_apply_apply, Prod.mk_one_one]
     _ = V.ω (1, g) (V.dataInner V.vacElem f' • V.vacElem) := by rw [h_vac]
     _ = V.dataInner V.vacElem f' • V.ω (1, g) V.vacElem := by rw [map_smul]

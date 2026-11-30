@@ -7,7 +7,7 @@ public import Lib.CM.FormalGroup.IntegralParameter
 
 * `New.CMLattice.mem_span_monomialSection`: a section with integral torsion values is an integral
   combination of monomials; `New.CMLattice.sectionPolynomials_integralEvenExpansion` treats even sections.
-* `New.CMLattice.exists_taylorVia_eq_theta_pow_mul`: its Taylor series lies in `θ ^ m 𝒪[[y]]`.
+* `New.CMLattice.thetaTaylorQuotient_spec`: its Taylor series lies in `θ ^ m 𝒪[[y]]`.
 
 Write the section as `θ ^ m (P₀(x) + y P₁(x))`, where `P₁ = 0` if the section is even, and
 interpolate at the nodes `x(tᵢ)`, where `tᵢ = t / 2 ^ i` and `i ≥ 1`. The numbers `θ[tᵢ]`, `x'(tᵢ)`
@@ -659,18 +659,32 @@ lemma exists_taylorVia_eq_theta_pow_mul_of_mem_span {s : Set (ℕ × ℕ × ℕ)
     rw [show a • g = fun z : ℂ ↦ (a : ℂ) * g z from rfl, mul_smul_comm, ← h_eq, taylorVia,
       taylorAtZero_mul analyticAt_const hg, taylorAtZero_const, map_mul, map_C, smul_eq_C_mul]
 
+/-- Divide the Taylor series of a section by the corresponding power of theta, whose constant
+coefficient is one.
+Rewritten from `New.CMLattice.exists_taylorVia_eq_theta_pow_mul`. -/
+noncomputable def thetaTaylorQuotient (m : ℕ) (f : ℂ → ℂ) : ℂ_[p]⟦X⟧ :=
+  taylorVia ιₚ f * (taylorVia ιₚ C.θ ^ m).invOfUnit 1
+
 /-- Let `d` be a prime congruent to 7 mod 8. Let `f` be a section of degree `m` (a theta function
 for `Λ` with hermitian form `m H` and multiplier `χ ^ m`) whose torsion values `f[u]` at all torsion
 points `u` satisfy `‖ιₚ f[u]‖ ≤ 1`. Then the Taylor series of `f` at `0`, with `ιₚ` applied to its
 coefficients, is the `m`-th power of that of the degree-one theta function `θ` times an element of
 `integralSeriesRing`, the ring `𝒪[[y]]` of integral power series in the series of
 `y(z) = ½(℘′(z + t) − a₁ x(z))` (`translatedY`), where `x(z) = ℘(z + t) − ℘(t)` and `t` is the
-chosen point of order two. -/
-lemma exists_taylorVia_eq_theta_pow_mul (hf : f ∈ C.sections m) (h_int : C.HasIntegralValues m f) :
-    ∃ u ∈ C.integralSeriesRing, taylorVia ιₚ f = taylorVia ιₚ C.θ ^ m * u :=
-  (C.exists_taylorVia_eq_theta_pow_mul_of_mem_span
+chosen point of order two.
+Rewritten from `New.CMLattice.exists_taylorVia_eq_theta_pow_mul`. -/
+lemma thetaTaylorQuotient_spec (hf : f ∈ C.sections m) (h_int : C.HasIntegralValues m f) :
+    C.thetaTaylorQuotient m f ∈ C.integralSeriesRing ∧
+      taylorVia ιₚ f = taylorVia ιₚ C.θ ^ m * C.thetaTaylorQuotient m f := by
+  obtain ⟨u, hu, h_eq⟩ := (C.exists_taylorVia_eq_theta_pow_mul_of_mem_span
     (fun ⟨_, _, _⟩ hx ↦ (mk_mem_spanningExponents.1 hx).right)
     (C.mem_span_monomialSection hf h_int)).right
+  have h_const : constantCoeff (taylorVia ιₚ C.θ ^ m : ℂ_[p]⟦X⟧) = (1 : ℂ_[p]ˣ) := by
+    simp [constantCoeff_taylorVia, theta_zero]
+  have h_quotient : C.thetaTaylorQuotient m f = u := by
+    rw [thetaTaylorQuotient, h_eq, mul_comm _ u, mul_assoc, mul_invOfUnit _ _ h_const, mul_one]
+  rw [h_quotient]
+  exact ⟨hu, h_eq⟩
 
 end CMLattice
 

@@ -636,7 +636,9 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {𝔰 : Shape} {B M : �
   have hM₀ : M ≤ M₀ := le_self_pow₀ hM_one (by lia)
   have h_le_pow : M₀ ≤ M₀ ^ 5 := le_self_pow₀ (hM_one.trans hM₀) (by norm_num)
   have h_pow_le : M₀ ^ 5 ≤ P := le_self_pow₀ (by linarith) (by lia)
-  obtain ⟨A, Ω, h_tube⟩ := exists_tube (𝔰 := 𝔰) (T := M₀ ^ 5) (by linarith)
+  let A := tubeSet (𝔰 := 𝔰) (M₀ ^ 5)
+  let Ω := tubeBall (𝔰 := 𝔰) (M₀ ^ 5)
+  have h_tube : IsTube (M₀ ^ 5) A Ω := tubeSet_spec (by linarith)
   have hA_norm : ∀ y ∈ A, ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ P ^ 20 := fun y hy ↦ by
     grw [h_tube.norm_le y hy, h_pow_le]
     exact pow_le_pow_right₀ (by linarith) (by norm_num)

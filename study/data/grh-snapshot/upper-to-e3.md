@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`enough_forms`。目標（箱）：`norm_jet_minorProd_jetSeries_le`（Derivatives.Vacuum.Divisibility:202）、`norm_schurJet_jetSeries_le_of_charges`（Derivatives.Vacuum.Divisibility:232）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6069。そのうち**橋**（根から目標への道の上）13（行数 560）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6122。そのうち**橋**（根から目標への道の上）13（行数 560）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -51,15 +51,16 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2972 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 62 | 1715 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Reduction.IntegralTargetForms` | 1 | 585 | indexLe_normalizedPoincare |
-| `UpperBound.Objects` | 34 | 536 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.ShortAndEnough` | 8 | 3007 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 62 | 1729 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Determinant.Twist` | 1 | 585 | indexLe_normalizedPoincare |
+| `UpperBound.Objects` | 19 | 536 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Reduction.Data` | 58 | 293 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 13 | 221 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `UpperBound.Kernels` | 6 | 175 | indexLe_normalizedPoincare |
 | `Derivatives.Vacuum` | 2 | 157 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Derivatives.Field` | 1 | 85 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Foundation.Objects` | 15 | 143 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Foundation.Fields` | 1 | 85 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.FormalGroup` | 1 | 33 | indexLe_normalizedPoincare |
 | `Reduction.Lattices` | 14 | 31 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.Divisibility` | 4 | 7 | indexLe_normalizedPoincare |
@@ -77,8 +78,8 @@ flowchart TD
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | UpperBound.Divisibility.LocalDivisibility:373 | thm | 25 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Let `Ψ` be a chain datum for the twist `ϑ`, with `p` prime to the norm of the level of `ϑ`. |
 | `localSourceModule_spec` | UpperBound.Divisibility.LocalDivisibility:425 | thm | 80 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | The divisibility at one prime. |
 | `mem_raises_neg_divisibilityBound` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:66 | thm | 13 | norm_jet_minorProd_jetSeries_le | At a non-split prime `p` (`χ_K(p) ≠ 1`), a standard datum `φ` of level one for the kernel `D.liftKernel ϑ j` of the lift from `X_j` to `X_{j+1}` multiplies `p`-adic gauges by at most `p ^ (-D.divisibilityBound p j ∅)`. |
-| `IsMarked.ω_ofSplitPlaces_mem_raises` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:296 | thm | 68 | norm_schurJet_jetSeries_le_of_charges | **One lift, evaluated at a neighbor.** Let `Λ` be a marked set of primes of the CM field `E = D.E` above `p`, and let `ϑ` be a twist. |
-| `IsWeakChainDatum.datumTransfer_spec` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:960 | thm | 117 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
-| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:1078 | thm | 56 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
+| `IsMarked.ω_ofSplitPlaces_mem_raises` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:297 | thm | 68 | norm_schurJet_jetSeries_le_of_charges | **One lift, evaluated at a neighbor.** Let `Λ` be a marked set of primes of the CM field `E = D.E` above `p`, and let `ϑ` be a twist. |
+| `IsWeakChainDatum.datumTransfer_spec` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:961 | thm | 117 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
+| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:1079 | thm | 56 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
 | `mem_raises_predictedDivisibility` | UpperBound.Kernels.ThetaLiftGauge:331 | thm | 28 | norm_jet_minorProd_jetSeries_le | One lift at a prime `p` that is not split in `P.K = ℚ(√(-P.d))`. |
 

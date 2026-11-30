@@ -492,6 +492,23 @@ open NumberField Matrix Set ENNReal
 
 namespace New.Filling
 
+/-- Lift a single entry in the lattice to its elementary unitriangular matrix.
+Rewritten from `New.Filling.existsUnique_mul_unitriangular_mem`. -/
+def unitriangularEntryLift {R : Type*} [CommRing R] {n : ℕ}
+    (Γ : Subgroup (unitriangular (id : Fin n → Fin n) R)) (L : AddSubmonoid R)
+    (h_onto : ∀ a b : Fin n, a < b → ∀ l ∈ L, ∃ γ : Γ,
+      ((γ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R) = 1 + single a b l)
+    (p : {p : Fin n × Fin n // p.1 < p.2}) (l : L) : Γ :=
+  let m := transvectionGL p.property.ne (l : R)
+  let g : unitriangular (id : Fin n → Fin n) R := ⟨m, by
+    obtain ⟨γ, hγ⟩ := h_onto p.val.1 p.val.2 p.property l.val l.property
+    have h_eq : (γ.val : GL (Fin n) R) = m := Units.ext hγ
+    exact h_eq ▸ γ.val.property⟩
+  ⟨g, by
+    obtain ⟨γ, hγ⟩ := h_onto p.val.1 p.val.2 p.property l.val l.property
+    have h_eq : γ.val = g := Subtype.ext (Units.ext hγ)
+    exact h_eq ▸ γ.property⟩
+
 /-- Reduction of unitriangular matrices. Let `L` be an additive submonoid of the ring `R`, and let
 `shift` give the unique translation by `L` into `D` for each element of `R`. Let `Γ` be a group of upper
 unitriangular matrices whose entries above the diagonal lie in `L` and which contains the elementary
@@ -516,17 +533,17 @@ lemma existsUnique_mul_unitriangular_mem {R : Type*} [CommRing R] {n : ℕ}
     obtain hba | hab : b ≤ a ∨ a < b := le_or_gt b a
     · exact (g.property a b hba).trans (g'.property a b hba).symm
     · exact congrFun h ⟨(a, b), hab⟩
-  have h_elementary : ∀ p : {p : Fin n × Fin n // p.1 < p.2}, ∀ l ∈ L,
-      ∃ γ : Γ, entry γ p = l ∧ ∀ q ≠ p, deg q ≤ deg p → entry γ q = entry 1 q := by
-    rintro ⟨⟨a, b⟩, hab⟩ l hl
-    obtain ⟨γ, hγ⟩ : ∃ γ : Γ,
-        ((γ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R) = 1 + single a b l := h_onto a b hab l hl
-    refine ⟨γ, by simp [entry, hγ, one_apply_ne hab.ne], ?_⟩
+  let lift := unitriangularEntryLift Γ L h_onto
+  have h_lift (p : {p : Fin n × Fin n // p.1 < p.2}) (l : L) :
+      entry (lift p l) p = l.val ∧
+        ∀ q ≠ p, deg q ≤ deg p → entry (lift p l) q = entry 1 q := by
+    rcases p with ⟨⟨a, b⟩, hab⟩
+    refine ⟨by simp [entry, lift, unitriangularEntryLift, transvection, one_apply_ne hab.ne], ?_⟩
     rintro ⟨⟨a', b'⟩, hab'⟩ h_ne -
     have h_position : ¬(a = a' ∧ b = b') := by
       rintro ⟨rfl, rfl⟩
       exact h_ne rfl
-    simp [entry, hγ, h_position]
+    simp [entry, lift, unitriangularEntryLift, transvection, h_position]
   have h_transl : ∀ (γ : Γ) (p : {p : Fin n × Fin n // p.1 < p.2}),
       (∀ q : {p : Fin n × Fin n // p.1 < p.2}, deg q < deg p → entry γ q = entry 1 q) →
         ∀ g : unitriangular (id : Fin n → Fin n) R, entry (g * γ) p = entry γ p + entry g p := by
@@ -551,10 +568,32 @@ lemma existsUnique_mul_unitriangular_mem {R : Type*} [CommRing R] {n : ℕ}
     ⟨fun h a b hab ↦ h ⟨(a, b), hab⟩ trivial, fun h p _ ↦ h p.val.1 p.val.2 p.property⟩
   have h_translate (w : R) : ∃! l : L, (l : R) + w ∈ D :=
     ⟨shift w, (hD w _).2 rfl, fun l hl ↦ (hD w l).1 hl⟩
-  have h_unique : ∃! γ : Γ, entry (x * γ) ∈ univ.pi fun _ ↦ D :=
-    existsUnique_mul_mem_box deg entry entry_injective Γ (fun _ ↦ L) _ (fun _ ↦ h_translate) h_elementary
-      (fun γ p _ ↦ h_mem γ p.val.1 p.val.2 p.property) h_transl x
-  exact (existsUnique_congr h_box).1 h_unique
+  obtain ⟨entries, h_entries, entries_cover⟩ :=
+    ValuationPairOps.exists_fullOrder {p : Fin n × Fin n // p.1 < p.2}
+  let order := entries.mergeSort (fun p q ↦ decide (deg p ≤ deg q))
+  have h_perm : order.Perm entries := List.mergeSort_perm _ _
+  have h_order : order.Pairwise (fun p q ↦ deg p ≤ deg q) := by
+    simpa [order] using
+      List.pairwise_mergeSort (le := fun p q ↦ decide (deg p ≤ deg q))
+        (by
+          intro a b c hab hbc
+          simp only [decide_eq_true_eq] at hab hbc ⊢
+          exact hab.trans hbc)
+        (by
+          intro a b
+          simpa only [Bool.or_eq_true, decide_eq_true_eq] using Nat.le_total (deg a) (deg b))
+        entries
+  let γ := boxTranslation entry order (fun _ ↦ shift) lift x
+  have hγ : entry (x * γ) ∈ univ.pi fun _ ↦ D := by
+    intro p _
+    exact boxTranslation_mem deg entry (fun _ ↦ D) order (h_perm.nodup_iff.2 h_entries) h_order
+      (fun _ ↦ shift) (fun _ w ↦ (hD w _).2 rfl) lift h_lift h_transl x p
+      (h_perm.mem_iff.2 (entries_cover p))
+  obtain ⟨_, -, h_unique⟩ := existsUnique_mul_mem_box deg entry entry_injective Γ
+    (fun _ ↦ L) _ (fun _ ↦ h_translate) (fun p l hl ↦ ⟨lift p ⟨l, hl⟩, h_lift p ⟨l, hl⟩⟩)
+    (fun δ p _ ↦ h_mem δ p.val.1 p.val.2 p.property) h_transl x
+  exact (existsUnique_congr h_box).1
+    ⟨γ, hγ, fun δ hδ ↦ (h_unique δ hδ).trans (h_unique γ hγ).symm⟩
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
   {D : Set (InfinitePlace E → ℂ)}

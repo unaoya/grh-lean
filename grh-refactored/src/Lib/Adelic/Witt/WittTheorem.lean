@@ -140,29 +140,59 @@ lemma HasLeftInv.of_ne_zero {x : n → R} (h_ne : x ≠ 0) : HasLeftInv (replica
   obtain ⟨i, hi⟩ : ∃ i : n, x i ≠ 0 := Function.ne_iff.1 h_ne
   exact ⟨single () i (x i)⁻¹, by aesop⟩
 
+omit [Fintype k] [DecidableEq k] in
+/-- Pull the row of a supplied left inverse back through an invertible matrix.
+Rewritten from `New.HasLeftInv.exists_dotProduct_mulVec_col_eq_ite`. -/
+noncomputable def dualColumnRow (L : Matrix k n R) (A : Matrix n n R) (j : k) : n → R :=
+  L j ᵥ* A⁻¹
+
 omit [Fintype k] in
-/-- If `A` is invertible and `X` has a left inverse, then for each column index `j` some linear form
-`x ↦ a ⬝ᵥ A *ᵥ x` is `1` on column `j` of `X` and `0` on the other columns. -/
-lemma HasLeftInv.exists_dotProduct_mulVec_col_eq_ite (hX : HasLeftInv X) {A : Matrix n n R}
-    (hA : IsUnit A) (j : k) :
-    ∃ a : n → R, ∀ i : k, a ⬝ᵥ A *ᵥ X.col i = if j = i then 1 else 0 := by
-  obtain ⟨L, hL : L * X = 1⟩ := hX
-  obtain ⟨a, ha : a ᵥ* A = L j⟩ := vecMul_surjective_iff_isUnit.2 hA (L j)
-  refine ⟨a, fun i ↦ ?_⟩
-  calc a ⬝ᵥ A *ᵥ X.col i = L j ⬝ᵥ X.col i := by rw [dotProduct_mulVec, ha]
-    _ = (L * X) j i := rfl
-    _ = if j = i then 1 else 0 := by rw [hL, one_apply]
+/-- The pulled-back row evaluates to the Kronecker delta on the columns. -/
+lemma dualColumnRow_spec {L : Matrix k n R} (hL : L * X = 1) {A : Matrix n n R}
+    (hA : IsUnit A) (j i : k) :
+    dualColumnRow L A j ⬝ᵥ A *ᵥ X.col i = if j = i then 1 else 0 := by
+  rw [dotProduct_mulVec, dualColumnRow, vecMul_vecMul,
+    nonsing_inv_mul A ((isUnit_iff_isUnit_det A).1 hA), vecMul_one]
+  change (L * X) j i = _
+  rw [hL, one_apply]
+
+/-- Write a supplied coordinate basis of a subspace as the columns of a matrix.
+Rewritten from `New.Filling.exists_hasLeftInv_colSpan_eq`. -/
+noncomputable def Filling.columnBasisMatrix (L : Submodule R (n → R)) {d : ℕ}
+    (e : (Fin d → R) ≃ₗ[R] L) : Matrix n (Fin d) R :=
+  (L.subtype ∘ₗ e.toLinearMap).toMatrix'
+
+/-- The matrix has a left inverse and its column space is the original subspace. -/
+lemma Filling.columnBasisMatrix_spec (L : Submodule R (n → R)) {d : ℕ}
+    (e : (Fin d → R) ≃ₗ[R] L) :
+    HasLeftInv (columnBasisMatrix L e) ∧ colSpan (columnBasisMatrix L e) = L := by
+  let f : (Fin d → R) →ₗ[R] n → R := L.subtype ∘ₗ e.toLinearMap
+  have h_lin : (columnBasisMatrix L e).mulVecLin = f := by
+    rw [columnBasisMatrix, ← toLin'_apply', toLin'_toMatrix']
+  have h_ker : f.ker = ⊥ := by simp [f, LinearMap.ker_comp]
+  have h_range : f.range = L := by simp [f]
+  exact ⟨.of_ker_le_bot (by rw [h_lin, h_ker]), by rw [colSpan, h_lin, h_range]⟩
+
+/-- Express a supplied projection onto the subspace in the coordinates of its column basis. -/
+noncomputable def Filling.columnBasisLeftInverse (L : Submodule R (n → R)) {d : ℕ}
+    (e : (Fin d → R) ≃ₗ[R] L) (P : (n → R) →ₗ[R] L) : Matrix (Fin d) n R :=
+  (e.symm.toLinearMap ∘ₗ P).toMatrix'
+
+/-- A projection fixing the subspace gives the left inverse in the chosen basis. -/
+lemma Filling.columnBasisLeftInverse_spec (L : Submodule R (n → R)) {d : ℕ}
+    (e : (Fin d → R) ≃ₗ[R] L) (P : (n → R) →ₗ[R] L) (hP : P.comp L.subtype = LinearMap.id) :
+    columnBasisLeftInverse L e P * columnBasisMatrix L e = 1 := by
+  rw [columnBasisLeftInverse, columnBasisMatrix, ← LinearMap.toMatrix'_comp,
+    ← LinearMap.comp_assoc, LinearMap.comp_assoc L.subtype P e.symm.toLinearMap, hP]
+  simp
 
 /-- A subspace `L` of `n → R` has a basis written as the columns of an `n × d` matrix `x`, where `d`
-is the dimension of `L`: `x` has a left inverse and its column space is `L`. -/
+is the dimension of `L`: `x` has a left inverse and its column space is `L`.
+HANDOFF: use `Filling.columnBasisMatrix` and `Filling.columnBasisMatrix_spec` with a supplied basis. -/
 lemma Filling.exists_hasLeftInv_colSpan_eq (L : Submodule R (n → R)) :
     ∃ x : Matrix n (Fin (Module.finrank R L)) R, HasLeftInv x ∧ colSpan x = L := by
   let e : (Fin (Module.finrank R L) → R) ≃ₗ[R] L := .ofFinrankEq _ _ (by simp)
-  let f : (Fin (Module.finrank R L) → R) →ₗ[R] n → R := L.subtype ∘ₗ e.toLinearMap
-  have h_lin : f.toMatrix'.mulVecLin = f := by rw [← toLin'_apply', toLin'_toMatrix']
-  have h_ker : f.ker = ⊥ := by simp [f, LinearMap.ker_comp]
-  have h_range : f.range = L := by simp [f]
-  exact ⟨f.toMatrix', .of_ker_le_bot (by rw [h_lin, h_ker]), by rw [colSpan, h_lin, h_range]⟩
+  exact ⟨_, columnBasisMatrix_spec L e⟩
 
 variable [StarRing R] {J : Matrix n n R}
 
@@ -170,19 +200,26 @@ omit [DecidableEq n] in
 lemma HasLeftInv.of_isUnit_gram (h_gram : IsUnit (Xᴴ * J * X)) : HasLeftInv X :=
   ⟨h_gram.unit⁻¹.val * (Xᴴ * J), by rw [Matrix.mul_assoc, h_gram.val_inv_mul]⟩
 
-/-- In a field with an involution that is not the identity, every `c` fixed by the involution is
-the trace `σ + star σ` of a unit `σ`. -/
-lemma exists_units_add_star_eq (hz : ∃ z : R, IsUnit (z - star z)) {c : R} (hc : star c = c) :
-    ∃ σ : Rˣ, (σ : R) + star (σ : R) = c := by
-  -- Take `σ = z (c - star z) / (z - star z)`. Both factors of the numerator are nonzero because
-  -- `z ≠ star z`, while `0` and `c` are fixed by the involution.
-  obtain ⟨z, hz⟩ := hz
+/-- A trace lift using an element moved by the involution.
+Rewritten from `New.exists_units_add_star_eq`. -/
+def traceLift (z c : R) : R :=
+  z * (c - star z) / (z - star z)
+
+/-- The trace lift of an invariant scalar is nonzero. -/
+lemma traceLift_ne_zero {z c : R} (hz : IsUnit (z - star z)) (hc : star c = c) :
+    traceLift z c ≠ 0 := by
   have h_skew : z - star z ≠ 0 := hz.ne_zero
   have hz_ne : z ≠ 0 := by grind [star_eq_zero]
   have hc_ne : c - star z ≠ 0 := by grind [star_star]
-  refine ⟨.mk0 (z * (c - star z) / (z - star z)) (div_ne_zero (mul_ne_zero hz_ne hc_ne) h_skew), ?_⟩
-  have h_trace : z * (c - star z) / (z - star z) + star z * (c - z) / (star z - z) = c := by grind
-  simpa [hc] using h_trace
+  exact div_ne_zero (mul_ne_zero hz_ne hc_ne) h_skew
+
+/-- The lift has the prescribed trace. -/
+lemma traceLift_spec {z c : R} (hz : IsUnit (z - star z)) (hc : star c = c) :
+    traceLift z c + star (traceLift z c) = c := by
+  have h_trace : z * (c - star z) / (z - star z) + star z * (c - z) / (star z - z) = c := by
+    have h_skew : z - star z ≠ 0 := hz.ne_zero
+    grind
+  simpa [traceLift, hc] using h_trace
 
 /-- The parameter h(y, y − x) of the quasi-reflection taking x to y.
 Rewritten from `exists_quasiReflection_mulVec_eq`. -/
@@ -228,83 +265,213 @@ lemma matchingReflection_spec (hJ : Jᴴ = J) (hJ' : IsUnit J) {x y : n → R}
   exact (quasiReflection_mulVec hJ hJ' (x - y) (Units.mk0 _ hne) _ z).trans (by
     rw [hz, mul_zero, zero_smul, sub_zero])
 
-/-- Witt's theorem by quasi-reflections: over a field with involution having some z ≠ z̄, for
-invertible hermitian J and a subgroup H of the unitary group U(J) containing all quasi-reflections
-x ↦ x − v σ⁻¹ vᴴJx, left invertible X, Y with XᴴJX = YᴴJY satisfy gX = Y for some g in H.
+open scoped Classical in
+/-- Select a dual row pairing nontrivially with both vectors, using the sum if needed. -/
+noncomputable def wittRepairRow (J : Matrix n n R) (x y a b : n → R) : n → R :=
+  if a ⬝ᵥ J *ᵥ y ≠ 0 then a
+  else if b ⬝ᵥ J *ᵥ x ≠ 0 then b
+  else a + b
 
-A variant of Witt's extension theorem for nondegenerate hermitian forms. -/
-lemma witt_of_quasiReflection_mem (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R}
-    (hJ : Jᴴ = J) (hJ' : IsUnit J) (hX : HasLeftInv X) (hY : HasLeftInv Y)
+/-- The preliminary reflection that gives a nonzero parameter for column matching. -/
+noncomputable def wittRepair (hJ : Jᴴ = J) (hJ' : IsUnit J)
+    (z : R) (hz : IsUnit (z - star z)) (u : n → R) : U J :=
+  let c := star (star u) ⬝ᵥ J *ᵥ star u
+  have hc : star c = c := star_dotProduct_mulVec_comm hJ (star u) (star u)
+  quasiReflection hJ hJ' (star u) (Units.mk0 (traceLift z c) (traceLift_ne_zero hz hc))
+    (traceLift_spec hz hc)
+
+open scoped Classical in
+/-- Apply the reflection that matches the specified column when its parameter is nonzero. -/
+noncomputable def wittMatchColumn (hJ : Jᴴ = J) (hJ' : IsUnit J)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (g : U J) (j : k) : U J :=
+  let x : n → R := (g : Matrix n n R) *ᵥ X.col j
+  let y : n → R := Y.col j
+  have hxy : star x ⬝ᵥ J *ᵥ x = star y ⬝ᵥ J *ᵥ y := by
+    change star (g *ᵥ X.col j) ⬝ᵥ J *ᵥ (g *ᵥ X.col j) = star (Y.col j) ⬝ᵥ J *ᵥ Y.col j
+    rw [U.form_mulVec_mulVec, dotProduct_mulVec, dotProduct_mulVec]
+    exact congrFun₂ h_gram j j
+  if h : reflectionParameter J x y ≠ 0 then
+    let σ : Rˣ := Units.mk0 (reflectionParameter J x y) h
+    let r : U J := quasiReflection hJ hJ' (x - y) σ (reflectionParameter_trace hJ hxy)
+    r * g
+  else g
+
+open scoped Classical in
+/-- Match one column, applying a preliminary reflection if its matching parameter vanishes. -/
+noncomputable def wittColumnStep (hJ : Jᴴ = J) (hJ' : IsUnit J)
+    (z : R) (hz : IsUnit (z - star z)) (L_X L_Y : Matrix k n R)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (g : U J) (j : k) : U J :=
+  let g' := if star (Y.col j) ⬝ᵥ J *ᵥ (Y.col j - g *ᵥ X.col j) ≠ 0 then g else
+    let a := dualColumnRow L_X (J * (g : Matrix n n R)) j
+    let b := dualColumnRow L_Y J j
+    let u := wittRepairRow J (g *ᵥ X.col j) (Y.col j) a b
+    wittRepair hJ hJ' z hz u * g
+  wittMatchColumn (X := X) (Y := Y) hJ hJ' h_gram g' j
+
+omit [Fintype k] in
+private lemma wittColumnStep_spec (hJ : Jᴴ = J) (hJ' : IsUnit J)
+    (z : R) (hz : IsUnit (z - star z)) {L_X L_Y : Matrix k n R}
+    (hL_X : L_X * X = 1) (hL_Y : L_Y * Y = 1)
     (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (H : Subgroup (U J))
     (hH : ∀ (v : n → R) (σ : Rˣ) (hσ : (σ : R) + star (σ : R) = star v ⬝ᵥ J *ᵥ v),
-      quasiReflection hJ hJ' v σ hσ ∈ H) :
-    ∃ g ∈ H, (g : Matrix n n R) * X = Y := by
-  -- Match the columns one at a time. Write `h(u, v) = star u ⬝ᵥ J *ᵥ v`; the columns in `s` are
-  -- matched by `g`, and `g *ᵥ X.col j` is to be sent to `Y.col j` by quasi-reflections fixing them.
+      quasiReflection hJ hJ' v σ hσ ∈ H)
+    {s : List k} {g : U J} (hg : g ∈ H) (hs : ∀ i ∈ s, g *ᵥ X.col i = Y.col i)
+    {j : k} (hj : j ∉ s) :
+    let g' := wittColumnStep (X := X) (Y := Y) hJ hJ' z hz L_X L_Y h_gram g j
+    g' ∈ H ∧ ∀ i ∈ s ++ [j], g' *ᵥ X.col i = Y.col i := by
   have h_col (i j : k) : star (X.col i) ⬝ᵥ J *ᵥ X.col j = star (Y.col i) ⬝ᵥ J *ᵥ Y.col j := by
     rw [dotProduct_mulVec, dotProduct_mulVec]
     exact congrFun₂ h_gram i j
   have mul_act (g₁ g₂ : U J) (x : n → R) :
       (g₁ * g₂ : U J) *ᵥ x = (g₁ : Matrix n n R) *ᵥ (g₂ : Matrix n n R) *ᵥ x := by simp
-  suffices h_cols : ∀ s : Finset k, ∃ g ∈ H, ∀ i ∈ s, g *ᵥ X.col i = Y.col i by
-    obtain ⟨g, hg, h_all⟩ := h_cols univ
-    exact ⟨g, hg, ext_col fun i ↦ h_all i (mem_univ i)⟩
-  intro s
-  induction s using Finset.induction with
-  | empty => exact ⟨1, by simp⟩
-  | insert j s hj ih => ?_
-  -- If `h(Y j, Y j - g X j) ≠ 0`, a quasi-reflection along `g X j - Y j` does it.
   have reflect (g : U J) (hg : g ∈ H) (hs : ∀ i ∈ s, g *ᵥ X.col i = Y.col i)
       (h_ne : star (Y.col j) ⬝ᵥ J *ᵥ (Y.col j - g *ᵥ X.col j) ≠ 0) :
-      ∃ g' ∈ H, ∀ i ∈ insert j s, g' *ᵥ X.col i = Y.col i := by
-    have hxy : star (g *ᵥ X.col j) ⬝ᵥ J *ᵥ (g *ᵥ X.col j) = star (Y.col j) ⬝ᵥ J *ᵥ Y.col j := by
-      rw [U.form_mulVec_mulVec, h_col]
-    let r := matchingReflection hJ hJ' hxy h_ne
-    have hr : r ∈ H := hH _ _ _
-    obtain ⟨h_map, h_fix⟩ := matchingReflection_spec hJ hJ' hxy h_ne
-    refine ⟨r * g, mul_mem hr hg,
-      (forall_mem_insert ..).2 ⟨by rw [mul_act]; exact h_map, fun i hi ↦ ?_⟩⟩
-    have h_orth : star (g *ᵥ X.col j - Y.col j) ⬝ᵥ J *ᵥ g *ᵥ X.col i = 0 := by
-      rw [star_sub, sub_dotProduct, U.form_mulVec_mulVec, h_col, hs i hi, sub_self]
-    rw [mul_act]
-    exact (h_fix _ h_orth).trans (hs i hi)
-  obtain ⟨g, hg, hs⟩ := ih
+      let g' := wittMatchColumn (X := X) (Y := Y) hJ hJ' h_gram g j
+      g' ∈ H ∧ ∀ i ∈ s ++ [j], g' *ᵥ X.col i = Y.col i := by
+    have h_param : reflectionParameter J ((g : Matrix n n R) *ᵥ X.col j) (Y.col j) ≠ 0 := h_ne
+    simp only [wittMatchColumn, dite_eq_left h_param]
+    have hxy : star (g *ᵥ X.col j) ⬝ᵥ J *ᵥ (g *ᵥ X.col j) =
+        star (Y.col j) ⬝ᵥ J *ᵥ Y.col j := by rw [U.form_mulVec_mulVec, h_col]
+    let r : U J := matchingReflection hJ hJ' (x := (g : Matrix n n R) *ᵥ X.col j)
+      (y := Y.col j) hxy h_ne
+    have hr : r ∈ H := hH ((g : Matrix n n R) *ᵥ X.col j - Y.col j)
+      (Units.mk0 _ h_ne) (reflectionParameter_trace hJ hxy)
+    change r * g ∈ H ∧ ∀ i ∈ s ++ [j], (r * g : U J) *ᵥ X.col i = Y.col i
+    obtain ⟨h_map, h_fix⟩ := matchingReflection_spec hJ hJ' (x := (g : Matrix n n R) *ᵥ X.col j)
+      (y := Y.col j) hxy h_ne
+    refine ⟨mul_mem hr hg, fun i hi ↦ ?_⟩
+    rcases List.mem_append.1 hi with hi | hi
+    · have h_orth : star (g *ᵥ X.col j - Y.col j) ⬝ᵥ J *ᵥ g *ᵥ X.col i = 0 := by
+        rw [star_sub, sub_dotProduct, U.form_mulVec_mulVec, h_col, hs i hi, sub_self]
+      rw [mul_act]
+      exact (h_fix _ h_orth).trans (hs i hi)
+    · obtain rfl := List.mem_singleton.1 hi
+      rw [mul_act]
+      exact h_map
   by_cases! h_zero : star (Y.col j) ⬝ᵥ J *ᵥ (Y.col j - g *ᵥ X.col j) ≠ 0
-  · exact reflect g hg hs h_zero
-  -- Otherwise first apply a quasi-reflection along `star u`, where `h(star u, x) = u ⬝ᵥ J *ᵥ x`
-  -- kills the matched columns but neither `Y j` nor `g X j`. Left inverses give `a`, `b` with forms
-  -- dual to column `j` of `g X` and of `Y`, and one of `a`, `b`, `a + b` serves as `u`.
-  obtain ⟨a, ha⟩ : ∃ a : n → R, ∀ i : k, a ⬝ᵥ J *ᵥ g *ᵥ X.col i = if j = i then 1 else 0 := by
-    simpa using hX.exists_dotProduct_mulVec_col_eq_ite (hJ'.mul (g : GL n R).isUnit) j
-  obtain ⟨b, hb⟩ := hY.exists_dotProduct_mulVec_col_eq_ite hJ' j
-  obtain ⟨u, hu_s, hu_Y, hu_X⟩ : ∃ u : n → R, (∀ i ∈ s, u ⬝ᵥ J *ᵥ Y.col i = 0) ∧
+  · simpa only [wittColumnStep, ite_eq_left h_zero] using reflect g hg hs h_zero
+  let a := dualColumnRow L_X (J * (g : Matrix n n R)) j
+  let b := dualColumnRow L_Y J j
+  have ha (i : k) : a ⬝ᵥ J *ᵥ g *ᵥ X.col i = if j = i then 1 else 0 := by
+    simpa using dualColumnRow_spec hL_X (hJ'.mul (g : GL n R).isUnit) j i
+  have hb (i : k) : b ⬝ᵥ J *ᵥ Y.col i = if j = i then 1 else 0 :=
+    dualColumnRow_spec hL_Y hJ' j i
+  let u := wittRepairRow J (g *ᵥ X.col j) (Y.col j) a b
+  have ⟨hu_s, hu_Y, hu_X⟩ : (∀ i ∈ s, u ⬝ᵥ J *ᵥ Y.col i = 0) ∧
       u ⬝ᵥ J *ᵥ Y.col j ≠ 0 ∧ u ⬝ᵥ J *ᵥ g *ᵥ X.col j ≠ 0 := by
-    have ⟨ha_s, hb_s⟩ : (∀ i ∈ s, a ⬝ᵥ J *ᵥ Y.col i = 0) ∧ ∀ i ∈ s, b ⬝ᵥ J *ᵥ Y.col i = 0 := by
-      grind
-    by_cases! ha_j : a ⬝ᵥ J *ᵥ Y.col j ≠ 0
-    · exact ⟨a, ha_s, ha_j, by grind⟩
-    by_cases! hb_j : b ⬝ᵥ J *ᵥ g *ᵥ X.col j ≠ 0
-    · exact ⟨b, hb_s, by simp [hb], hb_j⟩
-    exact ⟨a + b, by grind [add_dotProduct]⟩
-  obtain ⟨σ, hσ⟩ := exists_units_add_star_eq hz (star_dotProduct_mulVec_comm hJ (star u) (star u))
-  have hρ (x : n → R) : quasiReflection hJ hJ' (star u) σ hσ *ᵥ x =
-      x - ((↑σ⁻¹ : R) * u ⬝ᵥ J *ᵥ x) • star u := by rw [quasiReflection_mulVec, star_star]
-  set ρ : U J := quasiReflection hJ hJ' (star u) σ hσ
-  refine reflect (ρ * g) (mul_mem (hH (star u) σ hσ) hg) (fun i hi ↦ ?_) ?_
-  · rw [mul_act, hs i hi, hρ, hu_s i hi, mul_zero, zero_smul, sub_zero]
-  · -- by `h_zero` only the term along `star u` is left
+    have ha_s (i : k) (hi : i ∈ s) : a ⬝ᵥ J *ᵥ Y.col i = 0 := by
+      have hji : j ≠ i := fun e ↦ hj (e ▸ hi)
+      rw [← hs i hi, ha, ite_eq_right hji]
+    have hb_s (i : k) (hi : i ∈ s) : b ⬝ᵥ J *ᵥ Y.col i = 0 := by
+      have hji : j ≠ i := fun e ↦ hj (e ▸ hi)
+      rw [hb, ite_eq_right hji]
+    have ha_x : a ⬝ᵥ J *ᵥ g *ᵥ X.col j = 1 := (ha j).trans (ite_eq_left (c := j = j) rfl)
+    have hb_y : b ⬝ᵥ J *ᵥ Y.col j = 1 := (hb j).trans (ite_eq_left (c := j = j) rfl)
+    by_cases ha_j : a ⬝ᵥ J *ᵥ Y.col j ≠ 0
+    · have hu : u = a := by simp only [u, wittRepairRow, ite_eq_left ha_j]
+      rw [hu]
+      exact ⟨ha_s, ha_j, ha_x.trans_ne one_ne_zero⟩
+    by_cases hb_j : b ⬝ᵥ J *ᵥ g *ᵥ X.col j ≠ 0
+    · have hu : u = b := by simp only [u, wittRepairRow, ite_eq_right ha_j, ite_eq_left hb_j]
+      rw [hu]
+      exact ⟨hb_s, hb_y.trans_ne one_ne_zero, hb_j⟩
+    have hu : u = a + b := by simp only [u, wittRepairRow, ite_eq_right ha_j, ite_eq_right hb_j]
+    rw [hu]
+    refine ⟨fun i hi ↦ ?_, ?_, ?_⟩
+    · rw [add_dotProduct, ha_s i hi, hb_s i hi, zero_add]
+    · rw [add_dotProduct, not_not.mp ha_j, hb_y, zero_add]
+      exact one_ne_zero
+    · rw [add_dotProduct, not_not.mp hb_j, ha_x, add_zero]
+      exact one_ne_zero
+  let c := star (star u) ⬝ᵥ J *ᵥ star u
+  have hc : star c = c := star_dotProduct_mulVec_comm hJ (star u) (star u)
+  let σ := Units.mk0 (traceLift z c) (traceLift_ne_zero hz hc)
+  have hσ : (σ : R) + star (σ : R) = c := traceLift_spec hz hc
+  let ρ := wittRepair hJ hJ' z hz u
+  have hρ (x : n → R) : ρ *ᵥ x = x - ((↑σ⁻¹ : R) * u ⬝ᵥ J *ᵥ x) • star u := by
+    change (quasiReflection hJ hJ' (star u) σ hσ : Matrix n n R) *ᵥ x = _
+    rw [quasiReflection_mulVec, star_star]
+  have hr : ρ ∈ H := hH (star u) σ hσ
+  have hs' (i : k) (hi : i ∈ s) : (ρ * g : U J) *ᵥ X.col i = Y.col i := by
+    rw [mul_act, hs i hi, hρ, hu_s i hi, mul_zero, zero_smul, sub_zero]
+  have h_ne : star (Y.col j) ⬝ᵥ J *ᵥ (Y.col j - (ρ * g : U J) *ᵥ X.col j) ≠ 0 := by
     have h_value : star (Y.col j) ⬝ᵥ J *ᵥ (Y.col j - (ρ * g : U J) *ᵥ X.col j) =
         ↑σ⁻¹ * u ⬝ᵥ J *ᵥ g *ᵥ X.col j * star (u ⬝ᵥ J *ᵥ Y.col j) := by
       rw [mul_act, hρ, ← sub_add, mulVec_add, dotProduct_add, h_zero, zero_add, mulVec_smul,
         dotProduct_smul, ← star_dotProduct_mulVec_comm hJ (star u), star_star, smul_eq_mul]
     rw [h_value]
     exact mul_ne_zero (mul_ne_zero σ⁻¹.ne_zero hu_X) (star_ne_zero.2 hu_Y)
+  have hstep : wittColumnStep (X := X) (Y := Y) hJ hJ' z hz L_X L_Y h_gram g j =
+      wittMatchColumn (X := X) (Y := Y) hJ hJ' h_gram (ρ * g) j := by
+    simp only [wittColumnStep, h_zero, ne_eq, not_true_eq_false, ite_false, ρ, u, a, b]
+  rw [hstep]
+  exact reflect (ρ * g) (mul_mem hr hg) hs' h_ne
+
+/-- Compose the quasi-reflections matching the columns in a supplied order.
+Rewritten from `New.witt_of_quasiReflection_mem`. -/
+noncomputable def wittTransportOrdered (hJ : Jᴴ = J) (hJ' : IsUnit J) (z : R)
+    (hz : IsUnit (z - star z)) (L_X L_Y : Matrix k n R) (order : List k)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) : U J :=
+  order.foldl (wittColumnStep (X := X) (Y := Y) hJ hJ' z hz L_X L_Y h_gram) 1
+
+omit [Fintype k] in
+/-- The ordered transport matches every listed column and lies in a subgroup containing
+the quasi-reflections, provided the column list has no duplicates. -/
+lemma wittTransportOrdered_spec (hJ : Jᴴ = J) (hJ' : IsUnit J) (z : R)
+    (hz : IsUnit (z - star z)) {L_X L_Y : Matrix k n R} (hL_X : L_X * X = 1)
+    (hL_Y : L_Y * Y = 1) (order : List k) (h_order : order.Nodup)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (H : Subgroup (U J))
+    (hH : ∀ (v : n → R) (σ : Rˣ) (hσ : (σ : R) + star (σ : R) = star v ⬝ᵥ J *ᵥ v),
+      quasiReflection hJ hJ' v σ hσ ∈ H) :
+    let g := wittTransportOrdered hJ hJ' z hz L_X L_Y order h_gram
+    g ∈ H ∧ ∀ i ∈ order, g *ᵥ X.col i = Y.col i := by
+  induction order using List.reverseRecOn with
+  | nil => simp [wittTransportOrdered]
+  | append_singleton s j ih =>
+    have h_split := List.nodup_append.mp h_order
+    have hj' : j ∉ s := fun h ↦ h_split.2.2 j h j (by simp) rfl
+    have hs := h_split.1
+    obtain ⟨hg, hgs⟩ := ih hs
+    simpa only [wittTransportOrdered, List.foldl_append, List.foldl_cons, List.foldl_nil] using
+      wittColumnStep_spec hJ hJ' z hz hL_X hL_Y h_gram H hH hg hgs hj'
+
+/-- Witt's theorem by quasi-reflections: over a field with involution having some z ≠ z̄, for
+invertible hermitian J and a subgroup H of the unitary group U(J) containing all quasi-reflections
+x ↦ x − v σ⁻¹ vᴴJx, left invertible X, Y with XᴴJX = YᴴJY satisfy gX = Y for some g in H.
+
+A variant of Witt's extension theorem for nondegenerate hermitian forms.
+HANDOFF: use `wittTransportOrdered` with a column order, two left inverses and a skew element. -/
+lemma witt_of_quasiReflection_mem (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R}
+    (hJ : Jᴴ = J) (hJ' : IsUnit J) (hX : HasLeftInv X) (hY : HasLeftInv Y)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (H : Subgroup (U J))
+    (hH : ∀ (v : n → R) (σ : Rˣ) (hσ : (σ : R) + star (σ : R) = star v ⬝ᵥ J *ᵥ v),
+      quasiReflection hJ hJ' v σ hσ ∈ H) :
+    ∃ g ∈ H, (g : Matrix n n R) * X = Y := by
+  obtain ⟨L_X, hL_X⟩ := hX
+  obtain ⟨L_Y, hL_Y⟩ := hY
+  obtain ⟨z, hz⟩ := hz
+  obtain ⟨e⟩ := Fintype.truncEquivFin k
+  let order := List.ofFn e.symm
+  have h_order : order.Nodup := List.nodup_ofFn.2 e.symm.injective
+  obtain ⟨hg, hcols⟩ := wittTransportOrdered_spec hJ hJ' z hz hL_X hL_Y order h_order h_gram H hH
+  exact ⟨_, hg, ext_col fun i ↦ hcols i (List.mem_ofFn.2 ⟨e i, e.symm_apply_apply i⟩)⟩
+
+/-- An order listing every column yields the full frame transport.
+Rewritten from `New.witt`. -/
+lemma wittTransportOrdered_mul (hJ : Jᴴ = J) (hJ' : IsUnit J) (z : R)
+    (hz : IsUnit (z - star z)) {L_X L_Y : Matrix k n R} (hL_X : L_X * X = 1)
+    (hL_Y : L_Y * Y = 1) (order : List k) (h_order : order.Nodup) (h_all : ∀ i, i ∈ order)
+    (h_gram : Xᴴ * J * X = Yᴴ * J * Y) :
+    (wittTransportOrdered hJ hJ' z hz L_X L_Y order h_gram : Matrix n n R) * X = Y := by
+  have h := (wittTransportOrdered_spec hJ hJ' z hz hL_X hL_Y order h_order h_gram ⊤ (by simp)).2
+  exact ext_col fun i ↦ h i (h_all i)
 
 /-- **Witt's theorem.** Let `R` be a field with an involution that is not the identity and let `J`
 be an invertible hermitian matrix. Left invertible `X`, `Y` with `Xᴴ * J * X = Yᴴ * J * Y` satisfy
 `g * X = Y` for some `g` in the unitary group `U J` of the `g` with `gᴴ * J * g = J`.
 
-Known result: Witt's extension theorem for hermitian forms. -/
+Known result: Witt's extension theorem for hermitian forms.
+HANDOFF: use `wittTransportOrdered` and `wittTransportOrdered_mul` with supplied data. -/
 lemma witt (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R} (hJ : Jᴴ = J) (hJ' : IsUnit J)
     (hX : HasLeftInv X) (hY : HasLeftInv Y) (h_gram : Xᴴ * J * X = Yᴴ * J * Y) :
     ∃ g : U J, (g : Matrix n n R) * X = Y :=
@@ -354,6 +521,11 @@ lemma skewUnitAdele_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
   rw [h_star, ← map_sub]
   exact (HasPrimitiveRoot5040.skewUnitGenerator_spec hζ).map _
 
+/-- Reconstruct an orthonormal frame from the correction supplied by the lifting theorem.
+Rewritten from `New.exists_orthonormal_frame_Ô`. -/
+noncomputable def orthonormalFrameOfCorrection (b W : Matrix n n (Ô E)) : Matrix n n (Ô E) :=
+  1 + W * (b - 1)
+
 /-- Let the CM field `E` contain a primitive root of unity of order 5040. An invertible hermitian
 matrix `b` over the ring `Ô E` of integral finite adeles has an orthonormal frame `g` that is
 congruent to `1` modulo the left ideal generated by `b - 1`. -/
@@ -365,7 +537,8 @@ lemma exists_orthonormal_frame_Ô [HasPrimitiveRoot5040 E] {b : Matrix n n (Ô E
   have hz := skewUnitAdele_spec hζ.toInteger_isPrimitiveRoot
   obtain ⟨g, W, hg, -, h_frame⟩ := exists_fixed_orthonormal_frame isProfiniteRing_intAdeles
     isTameAtLevel_one rfl hz (by simp) hb_unit hb_herm rfl
-  exact ⟨g, W, hg, h_frame⟩
+  exact ⟨orthonormalFrameOfCorrection b W, W, rfl, by
+    simpa only [orthonormalFrameOfCorrection, ← hg] using h_frame⟩
 
 end New
 
@@ -378,12 +551,30 @@ open Matrix NumberField New
 variable {E : Type _} {n : Type _} [Field E] [NumberField E] [Fintype n]
 variable [IsCMField E] [HasPrimitiveRoot5040 E]
 
+/-- Package the supplied orthonormal frame as an integral linear automorphism.
+Rewritten from `New.exists_orthonormal_Ô`. -/
+def New.orthonormalFrameGL {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
+    (B : GL n A) (g : Matrix n n A) (hg : gᴴ * B.val * g = 1) : GL n A :=
+  ⟨g, gᴴ * B.val, mul_eq_one_symm hg, hg⟩
+
+/-- The supplied orthonormal frame remains orthonormal over the finite adeles. -/
+lemma New.orthonormalFrameGL_spec {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
+    (O : Subring A) [StarRing O] (h_star : ∀ x : O, O.subtype (star x) = star (O.subtype x))
+    (B : GL n O) (g : Matrix n n O) (hg : gᴴ * B.val * g = 1) :
+    let G := GeneralLinearGroup.map O.subtype (orthonormalFrameGL B g hg)
+    G ∈ intGL n O ∧ G.valᴴ * B.val.map O.subtype * G.val = 1 := by
+  refine ⟨⟨orthonormalFrameGL B g hg, rfl⟩, ?_⟩
+  change (g.map O.subtype)ᴴ * B.val.map O.subtype * g.map O.subtype = 1
+  rw [← map_conjTranspose_mul_mul O.subtype h_star, hg]
+  simp
+
 /-- Let the CM field `E` contain a primitive root of unity of order 5040, and let `Ô E` be its ring
 of integral finite adeles. A hermitian matrix `b` with entries in the finite adeles `𝔸f E`, lying in
 `GL_n(Ô E)` (`IsUnimodular (Ô E) b`) satisfies `kᴴ b k = 1` for some `k` in `GL_n(Ô E)`.
 
 An adelic variant, over all finite places at once, of the local fact that unimodular hermitian
-lattices in the unramified case have orthonormal bases (Kirschmer). -/
+lattices in the unramified case have orthonormal bases (Kirschmer).
+HANDOFF: use `orthonormalFrameGL` with a supplied frame. -/
 lemma New.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
     (hb : IsUnimodular (Ô E) b) : ∃ k ∈ intGL n (Ô E), k.valᴴ * b * k.val = 1 := by
   -- `b` comes from an invertible hermitian matrix `B` over the ring `Ô E`, where
@@ -392,19 +583,29 @@ lemma New.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
   obtain ⟨B, rfl⟩ : ∃ B : GL n (Ô E), GeneralLinearGroup.map (Ô E).subtype B = u := hu
   have hB_herm : B.valᴴ = B := by simpa [← ext_iff, Subtype.ext_iff] using hb_herm
   obtain ⟨g, -, -, hg : gᴴ * B * g = 1⟩ := exists_orthonormal_frame_Ô B.isUnit hB_herm
-  -- `g` is invertible over `Ô E`, with inverse `gᴴ * B`; map everything to the adeles
-  let G : GL n (Ô E) := ⟨g, gᴴ * B, mul_eq_one_symm hg, hg⟩
-  refine ⟨GeneralLinearGroup.map (Ô E).subtype G, ⟨G, rfl⟩, ?_⟩
-  change (g.map (Ô E).subtype)ᴴ * B.val.map (Ô E).subtype * g.map (Ô E).subtype = 1
-  rw [← map_conjTranspose_mul_mul (Ô E).subtype (by simp), hg]
-  simp
+  exact ⟨_, orthonormalFrameGL_spec (Ô E) (by simp) B g hg⟩
+
+/-- Recover the norm unit by inverting the supplied normalizing scalar.
+Rewritten from `New.exists_unit_star_mul_self_eq`. -/
+def New.normUnitOfNormalizer {A : Type*} [CommRing A] [StarRing A]
+    (u c : A) (hc : star c * u * c = 1) : Aˣ :=
+  .mkOfMulEqOne (star c * u) c hc
+
+/-- The recovered unit has the prescribed norm. -/
+lemma New.normUnitOfNormalizer_spec {A : Type*} [CommRing A] [StarRing A]
+    (u c : A) (hc : star c * u * c = 1) (hu : star u = u) :
+    star (↑(normUnitOfNormalizer u c hc) : A) * ↑(normUnitOfNormalizer u c hc) = u := by
+  change star (star c * u) * (star c * u) = u
+  rw [star_mul', star_star, hu]
+  linear_combination u * hc
 
 /-- Let the CM field `E` contain a primitive root of unity of order 5040. Every
 conjugation-invariant finite adele `u` of `E` that is a local unit at every finite place is the norm
 `star x * x` of a unit `x` of the ring `Ô E` of integral finite adeles.
 
 Units are norms in unramified extensions of local fields (cf. Jacobowitz, Kirschmer). This is the
-quadratic case of conjugation on `E`, at all finite places at once, split places included. -/
+quadratic case of conjugation on `E`, at all finite places at once, split places included.
+HANDOFF: use `normUnitOfNormalizer` if a normalizing scalar is supplied. -/
 lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
     (hu_val : ∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 E), Valued.v (u w) = 1) :
     ∃ x : (Ô E)ˣ, star (x : 𝔸f E) * x = u := by
@@ -416,10 +617,8 @@ lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
     ((isUnit_Ô.2 hu_val : IsUnit u').map (scalar Unit)) (by simp [hu'_star])
   let c : Ô E := g () ()
   have hc : star c * u' * c = 1 := by simpa [Matrix.mul_apply] using congrFun₂ hg () ()
-  have h_norm : star (star c * u') * (star c * u') = u' := by
-    rw [star_mul', star_star, hu'_star]
-    linear_combination u' * hc
-  exact ⟨.mkOfMulEqOne (star c * u') c hc, by simpa using congrArg Subtype.val h_norm⟩
+  exact ⟨normUnitOfNormalizer u' c hc,
+    by simpa using congrArg Subtype.val (normUnitOfNormalizer_spec u' c hc hu'_star)⟩
 
 end OrthonormalAdelic
 
@@ -445,31 +644,31 @@ variable {E n k : Type*} [Field E] [NumberField E] [IsCMField E]
 variable [Fintype n] [DecidableEq n]
 variable [Fintype k] [DecidableEq k]
 
+/-- Read a matrix with integral entries as a matrix over the subring.
+Rewritten from `New.IsPrimitiveMatrix.exists_map_subtype_eq`. -/
+def integralMatrixOf {R : Type*} [CommRing R] {O : Subring R}
+    (X : Matrix n k R) (hX : IsIntMatrix O X) : Matrix n k O :=
+  fun i j ↦ ⟨X i j, hX i j⟩
+
+omit [DecidableEq n] [Fintype k] in
+/-- If a supplied left inverse is integral as well, it remains a left inverse over the subring. -/
+lemma integralMatrixOf_leftInverse {R : Type*} [CommRing R] {O : Subring R}
+    {X : Matrix n k R} {L : Matrix k n R} (hX : IsIntMatrix O X) (hL : IsIntMatrix O L)
+    (hLX : L * X = 1) : integralMatrixOf L hL * integralMatrixOf X hX = 1 := by
+  apply map_injective O.subtype_injective
+  change (integralMatrixOf L hL * integralMatrixOf X hX).map O.subtype =
+    (1 : Matrix k k O).map O.subtype
+  rw [Matrix.map_mul, Matrix.map_one _ (map_zero _) (map_one _)]
+  exact hLX
+
 omit [DecidableEq n] [Fintype k] in
 /-- A matrix that is primitive over the subring `O` (it and some left inverse have entries in `O`)
 comes from a left invertible matrix over the ring `O`. -/
 lemma IsPrimitiveMatrix.exists_map_subtype_eq {R : Type*} [CommRing R] {O : Subring R}
     {X : Matrix n k R} (h : IsPrimitiveMatrix O X) :
     ∃ Y : Matrix n k O, HasLeftInv Y ∧ Y.map O.subtype = X := by
-  -- Read `X` and its left inverse `L` as matrices over `O`.
   obtain ⟨hX, L, hL, hLX⟩ := h
-  obtain ⟨X', rfl⟩ : ∃ X' : Matrix n k O, X'.map O.subtype = X := ⟨fun i j ↦ ⟨X i j, hX i j⟩, rfl⟩
-  obtain ⟨L', rfl⟩ : ∃ L' : Matrix k n O, L'.map O.subtype = L := ⟨fun i j ↦ ⟨L i j, hL i j⟩, rfl⟩
-  have h_map : (L' * X').map O.subtype = (1 : Matrix k k O).map O.subtype := by
-    rw [Matrix.map_mul, hLX, Matrix.map_one _ (map_zero _) (map_one _)]
-  exact ⟨X', ⟨L', map_injective O.subtype_injective h_map⟩, rfl⟩
-
-/-- A square matrix is primitive over the subring `O` (it and some left inverse have entries in `O`)
-iff it is invertible and both it and its inverse have entries in `O`. -/
-lemma isPrimitiveMatrix_iff {R : Type*} [CommRing R] {O : Subring R} {g : Matrix n n R} :
-    IsPrimitiveMatrix O g ↔ ∃ x ∈ intGL n O, x.val = g := by
-  constructor
-  · -- a left inverse `L` of a square matrix is its inverse: `g` is the inverse of the unit `L`
-    rintro ⟨hg, L, hL, hLg⟩
-    exact ⟨(Units.mkOfMulEqOne L g hLg)⁻¹, mem_intGL.2 ⟨hg, hL⟩, rfl⟩
-  · rintro ⟨x, hx, rfl⟩
-    obtain ⟨hx_int, hx_inv_int⟩ := mem_intGL.1 hx
-    exact ⟨hx_int, ↑x⁻¹, hx_inv_int, x.inv_mul⟩
+  exact ⟨integralMatrixOf X hX, ⟨integralMatrixOf L hL, integralMatrixOf_leftInverse hX hL hLX⟩, rfl⟩
 
 omit [IsCMField E] in
 /-- A square matrix over the ring `Ô E` of integral finite adeles is invertible if its reduction
@@ -583,13 +782,38 @@ lemma exists_isUnit_mul_eq_and_conjTranspose_mul_eq {X Y : Matrix n k (Ô E)} (h
   refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
   exact ⟨_, wittCorrectedMatrix_spec order.symm hL hM h_gram⟩
 
+/-- Transport by a corrected matrix followed by an orthonormal frame.
+Rewritten from `New.witt_Ô` and `New.witt_Ô_of_orthonormal`. -/
+noncomputable def adelicWittTransport (a T : Matrix n n (Ô E))
+    (hT_frame : Tᴴ * (aᴴ * a) * T = 1) : Gf E n :=
+  U.map (Ô E).subtype (by simp) (by simp)
+    (U.of isUnit_one (a * T) (by simpa [mul_assoc] using hT_frame))
+
+omit [Fintype k] [DecidableEq k] in
+/-- The transport is integral and sends the first frame to the second. -/
+lemma adelicWittTransport_spec {a T : Matrix n n (Ô E)} {X Y : Matrix n k (Ô E)}
+    (ha_X : a * X = Y) (ha_Y : aᴴ * Y = X) {W : Matrix n n (Ô E)}
+    (hT : T = orthonormalFrameOfCorrection (aᴴ * a) W)
+    (hT_frame : Tᴴ * (aᴴ * a) * T = 1) :
+    let g := adelicWittTransport a T hT_frame
+    g ∈ stdLevel E n ∧
+      (g : Matrix n n (𝔸f E)) * X.map (Ô E).subtype = Y.map (Ô E).subtype := by
+  let u : U (1 : Matrix n n (Ô E)) :=
+    U.of isUnit_one (a * T) (by simpa [mul_assoc] using hT_frame)
+  refine ⟨⟨u.val, rfl⟩, ?_⟩
+  have hT_X : T * X = X := by
+    simp [hT, orthonormalFrameOfCorrection, ha_X, ha_Y, Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul]
+  change (a * T).map (Ô E).subtype * X.map (Ô E).subtype = Y.map (Ô E).subtype
+  rw [← Matrix.map_mul, Matrix.mul_assoc, hT_X, ha_X]
+
 /-- Witt's theorem over the ring `Ô E` of integral finite adeles of a CM field `E` that contains a
 primitive root of unity of order 5040: two `n × k` matrices `X`, `Y` with entries in `Ô E`, left
 inverses over `Ô E` and `Xᴴ X = Yᴴ Y` satisfy `g X = Y` for some `g` in `stdLevel E n`, the group of
 `g` in `GL_n(Ô E)` with `gᴴ g = 1`.
 
 An integral variant of Witt's extension theorem for hermitian forms. It treats only the standard
-form, not a general invertible hermitian matrix. -/
+form, not a general invertible hermitian matrix.
+HANDOFF: use `adelicWittTransport` with the corrected matrix and a supplied orthonormal frame. -/
 lemma witt_Ô [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E)}
     (hX : IsPrimitiveMatrix (Ô E) X) (hY : IsPrimitiveMatrix (Ô E) Y) (h_gram : Xᴴ * X = Yᴴ * Y) :
     ∃ g ∈ stdLevel E n, (g : Matrix n n (𝔸f E)) * X = Y := by
@@ -598,24 +822,23 @@ lemma witt_Ô [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E)}
   obtain ⟨X, hX_inv : HasLeftInv X, rfl⟩ := hX.exists_map_subtype_eq
   obtain ⟨Y, hY_inv : HasLeftInv Y, rfl⟩ := hY.exists_map_subtype_eq
   have h_gram' : Xᴴ * X = Yᴴ * Y := by simpa [← ext_iff, mul_apply, Subtype.ext_iff] using h_gram
-  obtain ⟨a, ha_unit, ha_X, ha_Y⟩ :=
-    exists_isUnit_mul_eq_and_conjTranspose_mul_eq hX_inv hY_inv h_gram'
-  -- the frame `T` of the hermitian unit `aᴴ * a` is `1` modulo `aᴴ * a - 1`, which kills `X`
-  obtain ⟨T, W, hT : T = 1 + W * (aᴴ * a - 1), hT_frame : Tᴴ * (aᴴ * a) * T = 1⟩ :=
+  obtain ⟨L, hL⟩ := hX_inv
+  obtain ⟨M, hM⟩ := hY_inv
+  obtain ⟨order⟩ := Fintype.truncEquivFin n
+  let a := wittCorrectedMatrix order.symm X Y L M
+  have h_a : IsUnit a ∧ a * X = Y ∧ aᴴ * Y = X :=
+    wittCorrectedMatrix_spec order.symm hL hM h_gram'
+  obtain ⟨ha_unit, ha_X, ha_Y⟩ := h_a
+  obtain ⟨T, W, hT, hT_frame⟩ :=
     exists_orthonormal_frame_Ô (b := aᴴ * a) (by simp [isUnit_conjTranspose, ha_unit]) (by simp)
-  have hT_X : T * X = X := by
-    simp [hT, ha_X, ha_Y, Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul]
-  let g : U (1 : Matrix n n (Ô E)) :=
-    U.of isUnit_one (a * T) (by simpa [mul_assoc] using hT_frame)
-  refine ⟨U.map (Ô E).subtype (by simp) (by simp) g, ⟨g.val, rfl⟩, ?_⟩
-  change (a * T).map (Ô E).subtype * X.map (Ô E).subtype = Y.map (Ô E).subtype
-  rw [← Matrix.map_mul, Matrix.mul_assoc, hT_X, ha_X]
+  exact ⟨adelicWittTransport a T hT_frame, adelicWittTransport_spec ha_X ha_Y hT hT_frame⟩
 
 /-- Witt's theorem for orthonormal frames over the ring `Ô E` of integral finite adeles of a CM
 field `E` that contains a primitive root of unity of order 5040: if the matrices `X` and `Y` over
 the finite adeles `𝔸f E` have entries in `Ô E` and Gram matrix `1` for the hermitian form with
 matrix `1`, then `g * X = Y` for some `g` in `stdLevel E n`, the group of `g` in `GL_n(Ô E)` with
-`gᴴ g = 1`. -/
+`gᴴ g = 1`.
+HANDOFF: use `adelicWittTransport` with the corrected matrix and a supplied orthonormal frame. -/
 lemma witt_Ô_of_orthonormal [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E)}
     (hX_gram : Xᴴ * (1 : Matrix n n (𝔸f E)) * X = 1)
     (hY_gram : Yᴴ * (1 : Matrix n n (𝔸f E)) * Y = 1)

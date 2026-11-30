@@ -5,6 +5,7 @@
 
 行のすぐ上（その行を含む）で始まる宣言を元の版で探し、同じ名前の宣言の、新しい版での行に直す。
 パスが `New/` `Lib/` で始まらない書き方（`Count.lean:541` など）は、ファイル名の末尾が一つに決まるときだけ直す。
+宣言が同じファイルに無く、同じ名前の宣言が新しい版の別のファイルにちょうど一つあれば、パスごと付け替える（ファイルの移動）。
 直せなかったもの（宣言が無くなった、ファイルが決まらない）は、一覧にして出す。
 """
 import re,sys,os
@@ -37,19 +38,39 @@ def remap(rel,line):
         if len(cand)==len(ia) and cand: return cand[ia.index(l0)]+(line-l0),name
         return None,'gone:'+name
     return cand[0]+(line-l0),name
+NEWFILES=None
+def moved(name):
+    """同じ名前の宣言が、新しい版の別のファイルにちょうど一つあれば、(ファイル, 行)。"""
+    global NEWFILES
+    if NEWFILES is None:
+        NEWFILES={}
+        for d,_,fs in os.walk(os.path.join(NEW,'src')):
+            for f in fs:
+                if f.endswith('.lean'):
+                    rel=os.path.relpath(os.path.join(d,f),os.path.join(NEW,'src'))
+                    for l,n in decls(NEW,rel): NEWFILES.setdefault(n,[]).append((rel,l))
+    c=NEWFILES.get(name,[])
+    return c[0] if len(c)==1 else None
 stats={'ok':0,'same':0,'fail':[]}
 for doc in docs:
     s=open(doc,encoding='utf-8').read()
     def fix(m):
         rel=m.group(1); nums=m.group(2)
-        out=[]
+        out=[]; rels=set(); fails=[]
         for part in re.split(r'(,\s*)',nums):
             if not part.strip().isdigit(): out.append(part); continue
             new,info=remap(rel,int(part))
-            if new is None: stats['fail'].append((doc.split('/')[-1],rel,part,info)); out.append(part)
+            if new is None and info.startswith('gone:') and (mv:=moved(info[5:])):
+                # 宣言が別のファイルへ移った：パスも付け替える
+                rels.add(mv[0]); stats['ok']+=1; stats['moved']=stats.get('moved',0)+1; out.append(str(mv[1])); continue
+            if new is None: fails.append((doc.split('/')[-1],rel,part,info)); out.append(part)
             else:
-                stats['ok']+=1; stats['same']+= (new==int(part)); out.append(str(new))
-        return rel+':'+''.join(out)
+                rels.add(rel); stats['ok']+=1; stats['same']+= (new==int(part)); out.append(str(new))
+        if len(rels|({rel} if fails else set()))>1:
+            # 一つの参照の中の行が、別々のファイルに分かれた：機械では直さない
+            stats['fail'].append((doc.split('/')[-1],rel,nums,'split:'+','.join(sorted(rels)))); return m.group(0)
+        stats['fail']+=fails
+        return (rels.pop() if rels else rel)+':'+''.join(out)
     s2=re.sub(r'((?:New|Lib)/[A-Za-z0-9_/]+\.lean):(\d+(?:,\s*\d+)*)',fix,s)
     def fix_short(m):
         suf=m.group(1)
@@ -57,8 +78,8 @@ for doc in docs:
         if len(cand)!=1:
             stats['fail'].append((doc.split('/')[-1],suf,m.group(2),'file?%d'%len(cand))); return m.group(0)
         full=fix(re.match(r'(.*):(.*)',cand[0]+':'+m.group(2)))
-        return suf+':'+full.split(':',1)[1]
+        return (suf if full.startswith(cand[0]+':') else full.split(':',1)[0])+':'+full.split(':',1)[1]
     s2=re.sub(r'(?<![A-Za-z0-9_/])((?!New/|Lib/)[A-Za-z0-9_/]+\.lean):(\d+(?:,\s*\d+)*)',fix_short,s2)
     open(doc,'w',encoding='utf-8').write(s2)
-print('relocated',stats['ok'],'unchanged',stats['same'],'failed',len(stats['fail']))
+print('relocated',stats['ok'],'unchanged',stats['same'],'moved to another file',stats.get('moved',0),'failed',len(stats['fail']))
 for f in stats['fail']: print('  ',f)

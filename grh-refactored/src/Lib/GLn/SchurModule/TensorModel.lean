@@ -16,7 +16,7 @@ a function on the column fillings `New.ColumnFilling`, which index the basis ten
   place `τ`, is the restriction of their action `New.minorsMatrix` on tensors.
 * `New.span_fillingPoly`: the products of minors span the module of Borel semi-invariants, whose
   dual is the Weyl module.
-* `New.exists_fillingMatrix_leftInverse`: the Weyl module is a direct summand of the integral
+* `New.fillingMatrixLeftInverse`: the Weyl module is a direct summand of the integral
   tensors.
 * `New.exists_fillingMatrix_mulVec_eq_iff_mem_span`: the Weyl module over `ℤ` consists of the
   integral tensors in the span over `ℚ` of the tensors of rational matrices.
@@ -268,24 +268,26 @@ lemma span_fillingPoly :
     rw [h_expand]
     exact Submodule.sum_mem _ fun T _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨T, rfl⟩)
 
-/-- The integral matrix `fillingMatrix`, which embeds the Weyl module of the diagram `κ` (with basis
-indexed by `WeylIndexFamily n κ`) into tensors (with basis indexed by column fillings), has an
-integral left inverse. So the Weyl module is a direct summand of the integral tensors. -/
-lemma exists_fillingMatrix_leftInverse :
-    ∃ Q : Matrix (WeylIndexFamily n κ) (ColumnFilling n κ) ℤ, Q * fillingMatrix n κ = 1 := by
-  -- The map from tensors onto the span of the products of minors splits, as its target is free:
-  -- choose a tensor `v i` over each basis element.
-  have h_onto (i : WeylIndexFamily n κ) : ∃ v : ColumnFilling n κ → ℤ,
-      ∑ T : ColumnFilling n κ, v T • fillingPoly ℤ T = nablaBasis ℤ n κ i := by
-    rw [← Submodule.mem_span_range_iff_exists_fun, span_fillingPoly, nablaBasis]
-    exact prod_tableauPoly_mem_nabla
-  choose v hv using h_onto
-  refine ⟨of v, funext fun i : WeylIndexFamily n κ ↦ ?_⟩
+/-- Express each basis tableau using the minors on increasing row sequences.
+Rewritten from `New.exists_fillingMatrix_leftInverse`. -/
+noncomputable def fillingMatrixLeftInverse : Matrix (WeylIndexFamily n κ) (ColumnFilling n κ) ℤ :=
+  of fun i T ↦ ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
+    ((1 : Matrix (n τ) (n τ) ℤ).submatrix ((i τ).val h j) (fillingRows T τ h j)).det
+
+/-- The row expansions split the embedding of the integral Weyl module into tensors.
+Rewritten from `New.exists_fillingMatrix_leftInverse`. -/
+lemma fillingMatrixLeftInverse_spec :
+    fillingMatrixLeftInverse (n := n) (κ := κ) * fillingMatrix n κ = 1 := by
+  let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
+  change Q * fillingMatrix n κ = 1
+  funext i
   apply nablaCombination_injective
-  have h_row : (of v * fillingMatrix n κ) i = (fillingMatrixOver ℤ n κ)ᵀ *ᵥ v i := by
+  have h_row : (Q * fillingMatrix n κ) i = (fillingMatrixOver ℤ n κ)ᵀ *ᵥ Q i := by
     rw [fillingMatrixOver_int, mulVec_transpose, mul_apply_eq_vecMul]
-    rfl
-  rw [h_row, nablaCombination_transpose_mulVec, hv]
+  have h_expand : ∑ T : ColumnFilling n κ, Q i T • fillingPoly ℤ T =
+      nablaBasis ℤ n κ i :=
+    ((rowSubst_one _).symm.trans (rowSubst_prod_tableauPoly (fun _ ↦ 1) fun τ : Φ ↦ (i τ).val)).symm
+  rw [h_row, nablaCombination_transpose_mulVec, h_expand]
   simp [one_apply, Fintype.linearCombination_apply]
 
 variable (n κ) in
@@ -327,12 +329,13 @@ lemma exists_fillingMatrix_mulVec_eq_iff_mem_span (v : ColumnFilling n κ → �
     exact ⟨fun i ↦ ξ i, funext fun T ↦ by simp [mulVec, dotProduct]⟩
   · -- A rational preimage `η` is `Q v` for an integral left inverse `Q`, hence integral.
     rintro ⟨η, hη : fillingMatrixOver ℚ n κ *ᵥ η = _⟩
-    obtain ⟨Q, hQ⟩ := exists_fillingMatrix_leftInverse (n := n) (κ := κ)
+    let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
+    have hQ : Q * fillingMatrix n κ = 1 := fillingMatrixLeftInverse_spec
     have hQ_rat : Q.map (Int.cast : ℤ → ℚ) * fillingMatrixOver ℚ n κ = 1 :=
       (Matrix.map_mul (f := Int.castRingHom ℚ)).symm.trans (by simp [hQ])
     have h_integral : η = fun i : WeylIndexFamily n κ ↦ ((Q *ᵥ v) i : ℚ) := by
       rw [← one_mulVec η, ← hQ_rat, ← mulVec_mulVec, hη]
-      simp [funext_iff, mulVec, dotProduct]
+      simp [_root_.funext_iff, mulVec, dotProduct]
     exact ⟨Q *ᵥ v, funext fun T ↦ Int.cast_injective (α := ℚ) <|
       by simp [← congrFun hη T, h_integral, mulVec, dotProduct]⟩
 

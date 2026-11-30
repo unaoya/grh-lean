@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:865）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8364。そのうち**橋**（根から目標への道の上）14（行数 784）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8418。そのうち**橋**（根から目標への道の上）14（行数 784）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -56,24 +56,23 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.LiftVolumeHeight` | 10 | 4937 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3279 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 59 | 2180 | integral_forms_long |
-| `Determinant.Twist` | 28 | 1401 | integral_forms_long |
-| `OneLift.HeckeValues` | 55 | 1288 | integral_forms_long |
-| `Reduction.IntegralTargetForms` | 3 | 1100 | integral_forms_long |
-| `Derivatives.Sharpness` | 4 | 728 | integral_forms_long |
+| `OneLift.LiftVolumeHeight` | 10 | 4964 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3298 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 59 | 2193 | integral_forms_long |
+| `Determinant.Twist` | 31 | 1433 | integral_forms_long |
+| `OneLift.HeckeValues` | 55 | 1286 | integral_forms_long |
+| `Derivatives.Sharpness` | 4 | 732 | integral_forms_long |
 | `Determinant.Chain` | 8 | 659 | integral_forms_long |
 | `UpperBound.Size` | 5 | 638 | integral_forms_long |
-| `UpperBound.Objects` | 59 | 601 | integral_forms_long |
+| `UpperBound.Objects` | 18 | 548 | integral_forms_long |
 | `Spanning.Multiplicities` | 1 | 399 | integral_forms_long |
 | `OneLift.ComparisonOperator` | 4 | 309 | integral_forms_long |
 | `Spanning.Unfolding` | 1 | 298 | integral_forms_long |
+| `Foundation.Objects` | 42 | 292 | integral_forms_long |
 | `Reduction.Data` | 96 | 219 | integral_forms_long |
+| `Foundation.Fields` | 14 | 187 | integral_forms_long |
 | `UpperBound.Kernels` | 6 | 187 | integral_forms_long |
-| `Derivatives.Field` | 14 | 187 | integral_forms_long |
 | `Derivatives.Vacuum` | 2 | 154 | integral_forms_long |
-| `Congruences.GaloisRepresentations` | 1 | 130 | integral_forms_long |
 | `Reduction.PrimeSums` | 1 | 66 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
 | `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
@@ -95,5 +94,5 @@ flowchart TD
 | `exists_isTestForm_le_norm_inner_trivialLift` | OneLift.HeckeValues.TwistedValueHeights:738 | thm | 161 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | A form with small pairing. |
 | `heightLe_inv_ratio` | OneLift.HeckeValues.TwistedValueHeights:900 | thm | 116 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 37 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:746 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:771 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 

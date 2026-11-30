@@ -231,7 +231,8 @@ lemma IsMarked.map_ofSplitPlaces_neighborDiagonal (hΛ : D.IsMarked Λ) {ι : Ty
           atPlace_ofSplitPlaces _ _ ⟨star w, hw'⟩]
       · simp [hw, hw', mem_supportedOn.1 (ofSplitPlaces_mem_supportedOn _ _)]
   -- The map read at `τ` factors through the completion at the place of `weightEmbedding ιₚ τ`.
-  refine (h_place (placeOfEmb (weightEmbedding ιₚ τ)) _).trans ?_
+  refine (h_place (placeOfEmb (weightEmbedding ιₚ τ))
+    (placeOfEmbExtension (weightEmbedding ιₚ τ))).trans ?_
   rw [show placeOfEmb (weightEmbedding ιₚ τ) = star (inducedPlace τ) from placeOfEmb_comp_star _,
     star_star]
   congr! 2 with b

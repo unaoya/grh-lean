@@ -683,6 +683,24 @@ lemma linkPairOfSource_spec (γ : S.G E) (a : 𝔰.MiddleIndex → E) :
     (linkSourceEquiv_apply γ ((linkSourceEquiv γ).symm a)).symm.trans
       ((linkSourceEquiv γ).apply_symm_apply a)⟩
 
+/-- The columns of the link with the standard coordinate vectors as sources.
+Rewritten from `New.Filling.exists_hasLeftInv_colSpan_eq`. -/
+def linkBasisMatrix (γ : S.G E) : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) 𝔰.MiddleIndex E :=
+  ((link γ).subtype ∘ₗ (linkSourceEquiv γ).symm.toLinearMap).toMatrix'
+
+/-- The link basis spans the link, and the source projection is its left inverse. -/
+lemma linkBasisMatrix_spec (γ : S.G E) :
+    (linkSource E 𝔰).toMatrix' * linkBasisMatrix γ = 1 ∧ colSpan (linkBasisMatrix γ) = link γ := by
+  let f := (link γ).subtype ∘ₗ (linkSourceEquiv γ).symm.toLinearMap
+  have hf : (linkBasisMatrix γ).mulVecLin = f := by
+    rw [linkBasisMatrix, ← toLin'_apply', toLin'_toMatrix']
+  have h_source : linkSource E 𝔰 ∘ₗ f = LinearMap.id :=
+    LinearMap.ext fun a ↦ (linkPairOfSource_spec γ a).2
+  have h_range : f.range = link γ := by simp [f]
+  refine ⟨?_, by rw [colSpan, hf, h_range]⟩
+  change (linkSource E 𝔰).toMatrix' * f.toMatrix' = 1
+  rw [← LinearMap.toMatrix'_comp, h_source, LinearMap.toMatrix'_id]
+
 /-- The map `Υ_γ = linkIsometry γ` preserves the form of the positive space `X₀ ⊥ E z⁺`, whose Gram
 matrix is `S.positiveGram`. -/
 theorem dotProduct_positiveGram_mulVec_linkIsometry (γ : S.G E) (a b : 𝔰.MiddleIndex → E) :

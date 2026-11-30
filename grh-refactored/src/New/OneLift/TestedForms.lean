@@ -1,7 +1,7 @@
 module
 
 public import Lib.LocalGL.Green.LabelCharacters
-public import New.UpperBound.Objects.AuxiliaryPair
+public import New.Foundation.Objects.AuxiliaryPair
 
 /-!
 # Point forms, Hecke adjoints and false lifts on the definite space of a descent pair

@@ -51,13 +51,13 @@ variable {P : Parameters} (D : Data P) (j : ℕ)
 
 /-- The renumbering of the bases that identifies `Ỹ^(j+1)_j` with `Y^(j+1)_j`. Rewritten using ordered sign fibers. -/
 def subdiagEquiv : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j :=
-  (orderedSubdiagonalMatching (D := D) j).val
+  orderedSubdiagonalMatching (D := D) j
 
 /-- The renumbering `subdiagEquiv` carries the signs of `Ỹ^(j+1)_j` to those of `Y^(j+1)_j`.
 Rewritten using the sign-preservation proof of the ordered matching. -/
 lemma gridSigns_subdiagEquiv :
     D.gridSigns false 0 (j + 1) j ∘ (D.subdiagEquiv j).symm.symm = D.gridSigns true 0 j (j + 1) :=
-  (orderedSubdiagonalMatching (D := D) j).property
+  orderedSubdiagonalMatching_spec (D := D) j
 
 /-- The space `Ỹ^(j+1)_j` is the space `Y^(j+1)_j` with its basis renumbered by `subdiagEquiv`.
 Rewritten by comparing the two diagonal forms in the specified bases. -/

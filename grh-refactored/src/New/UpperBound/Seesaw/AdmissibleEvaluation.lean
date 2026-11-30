@@ -504,82 +504,51 @@ lemma conjTranspose_iFin_mulVec_mem (hP : IsSplitLevel P N) (hπ : IsSplitSquare
   rw [h_scaled, ← mul_assoc]
   exact D.conjTranspose_latticeLift_mulVec_mem hP hκ h_match h_int hy j w hw
 
-/-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄`
-with `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling
-factors with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele
-`β` and its conjugate (`hκ`).
-Let `D` be the data of two consecutive lifts between the graded hermitian spaces `V`, `V'`,
-`V''`, and let `V⁻` be `V` with the form negated.
-Suppose that, for a unitary adele `u`, the matrix `latticeLift` built from the lifted columns of
-`neighbourMatrix` is integral, and that `y` vanishes above `N`. Let `φ = vacElem` be the vacuum
-(Gaussian times twisted lattice indicator) of `V'.hom (flipSum V V'') = Hom (V', V⁻ ⊕ V'')`. The
-map `D.finEval` translates by `stackedStringMapFin`, takes the finite constant term `zeroTermFin`
-along the splitting of `D`, and applies a left inverse of `arrowTensor`, the map that joins data on
-`Hom (X ⊕ Unit, X' ⊕ Unit)` and on `Hom (X' ⊕ Unit, X'' ⊕ Unit)`. Its value on the Heisenberg
-translate of `φ` by `y` is `0` or a root of unity times that left inverse applied to the constant
-term of `φ` translated by the orthogonal projection `iFinᴴ y`. -/
-lemma exists_finEval_finHeisenbergOp_vacElem (hP : IsSplitLevel P N)
+/-- The phase for evaluating a finite vacuum translate on the two edges. The first factor
+is from composing the input translations and the second from the zero term along the splitting.
+Rewritten from `New.Seesaw.DoubleLiftData.exists_finEval_finHeisenbergOp_vacElem`. -/
+noncomputable def finEvalVacuumPhase (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (u : unitary (𝔸f E))
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
-    (h_int : IsIntMatrix (Ô E) (D.latticeLift P π u κ)) {y : (ι ⊕ ι'') × ι' → 𝔸f E}
+    (rows : List ((ι ⊕ ι'') × ι')) (cols : List ({i : (ι ⊕ ι'') × ι' //
+      0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) i.1 - Y'.gradeOf i.2} ⊕ q × (X' ⊕ Unit)))
+    (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) (y : (ι ⊕ ι'') × ι' → 𝔸f E) : ℂ :=
+  let τ := stackedStringMapFin Y Y' Y''
+  selfDualAddChar E (star traceOneAdele * star y ⬝ᵥ τ) *
+    zeroTermFinVacuumPhase D.splitting gₐ (latticeUnitary (X' ⊕ Unit) hπ hκ)
+      (D.latticeLift P π u κ) rows cols hr hc hn (τ + y)
+
+/-- The phase and the projected translate give the finite evaluation of the vacuum. -/
+lemma finEvalVacuumPhase_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (hP : IsSplitLevel P N)
+    (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
+    (h_int : IsIntMatrix (Ô E) (D.latticeLift P π u κ))
+    (rows : List ((ι ⊕ ι'') × ι')) (cols : List ({i : (ι ⊕ ι'') × ι' //
+      0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) i.1 - Y'.gradeOf i.2} ⊕ q × (X' ⊕ Unit)))
+    (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) {y : (ι ⊕ ι'') × ι' → 𝔸f E}
     (hy : y ∈ vanishingAbove ((ι ⊕ ι'') × ι') P) :
-    ∃ ζ : ℂ, (ζ = 0 ∨ IsOfFinOrder ζ) ∧
-      D.finEval (finHeisenbergOp (V'.hom (flipSum V V'')) y (vacElem (V'.hom (flipSum V V'')))) =
+    let ζ := D.finEvalVacuumPhase gₐ u hπ hκ rows cols hr hc hn y
+    (ζ = 0 ∨ IsOfFinOrder ζ) ∧
+      D.finEval gₐ (finHeisenbergOp (V'.hom (flipSum V V'')) y (vacElem (V'.hom (flipSum V V'')))) =
         ζ • arrowTensor.leftInverse
           ((stdPairSpace E X (X' ⊕ Unit) X'').finHeisenbergOp (D.splitting.iFinᴴ *ᵥ y)
-            (zeroTermFin D.splitting (vacElem (V'.hom (flipSum V V''))))) := by
-  -- The evaluation first translates by the shift `τ`, which `Bᴴ` kills. The two translations
-  -- compose to the translation by `τ + y` up to the root of unity `ξ`.
+            (zeroTermFinAt D.splitting gₐ (vacElem (V'.hom (flipSum V V''))))) := by
   let W := V'.hom (flipSum V V'')
   let τ : (ι ⊕ ι'') × ι' → 𝔸f E := stackedStringMapFin Y Y' Y''
-  let ξ : ℂ := selfDualAddChar E (star traceOneAdele * star y ⬝ᵥ τ)
   have h_shift :
       (latticeUnitary (X' ⊕ Unit) hπ hκ).val.val *ᵥ (D.latticeLift P π u κ)ᴴ *ᵥ (τ + y) =
         D.splitting.iFinᴴ *ᵥ y := by
     simp [τ, mulVec_add, conjTranspose_latticeLift_mulVec_stackedStringMapFin,
       D.latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec hP hπ hκ hy]
-  obtain ⟨ζ, hζ, h_zeroTerm⟩ : ∃ ζ : ℂ, (ζ = 0 ∨ IsOfFinOrder ζ) ∧
-      zeroTermFin D.splitting (W.finHeisenbergOp (τ + y) W.vacElem) =
-        ζ • (stdPairSpace E X (X' ⊕ Unit) X'').finHeisenbergOp (D.splitting.iFinᴴ *ᵥ y)
-          (zeroTermFin D.splitting W.vacElem) := by
-    rw [← h_shift]
-    exact exists_zeroTermFin_finHeisenbergOp_eq_smul
-      (D.latticeLift_eq_latticeUnitary_add_isotropic hP hπ hκ) h_int (τ + y)
-  refine ⟨ξ * ζ, hζ.imp (fun h ↦ by simp [h]) (isOfFinOrder_ψf _).mul, ?_⟩
-  -- By definition `finEval` translates by `τ` and then reads the zero term on the two edges.
+  obtain ⟨hζ, h_zeroTerm⟩ := zeroTermFinVacuumPhase_spec gₐ
+    (D.latticeLift_eq_latticeUnitary_add_isotropic hP hπ hκ) h_int rows cols hr hc hn (τ + y)
+  rw [h_shift] at h_zeroTerm
+  refine ⟨hζ.imp (fun h ↦ by simp [finEvalVacuumPhase, τ, h])
+    (isOfFinOrder_ψf _).mul, ?_⟩
   change arrowTensor.leftInverse
-    (zeroTermFin D.splitting (W.finHeisenbergOp τ (W.finHeisenbergOp y W.vacElem))) = _
-  rw [finHeisenbergOp_finHeisenbergOp, map_smul, h_zeroTerm, map_smul, map_smul, mul_smul]
-
-open scoped Classical in
-/-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄` with
-`π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling factors
-with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele `β` and
-its conjugate (`hκ`). Let `D` be the data of two consecutive lifts between the graded hermitian
-spaces `V`, `V'`, `V''`, and let `V⁻` be `V` with the form negated. Suppose that the point of `V'`
-spans the lattice of `gradedLatticeBasis` for `a`, `π`, `u'` (`hL`) and that every solution of the
-congruences `IsNeighbourVector` lifts, with `u` and `κ`, to the lattice of `V⁻ ⊕ V''` (`h_lift`).
-Then the finite constant term `zeroTermFin`, along the splitting of `D`, of the vacuum of
-`Hom (V', V⁻ ⊕ V'')` is a nonzero multiple of the sum of the translates of the vacuum of
-`Hom (X' ⊕ Unit, (X ⊕ Unit)⁻ ⊕ (X'' ⊕ Unit))` by the vectors `neighbourCosetRep r`. These represent
-`neighbourLattice`, the image of the standard lattice under `latticeUnitary`, modulo its integral
-points. Here `r` consists of residues at `P`, which give the vector `neighbourTranslation` (rows
-`η ȳ / N` and `-ȳ / N` at the two last indices for residues `y`, `η = normNegOne`), and a class
-modulo integral points of vectors of `neighbourLattice` that vanish above `N`
-(`AwayLatticeQuotient`); the representative is the sum of that vector and a member of the class. -/
-lemma exists_zeroTermFin_splitting_vacElem_eq_sum (hP : IsSplitLevel P N)
-    (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ) {u' : unitary (𝔸f E)}
-    (hL : Y'.SpansLattice a π u') (h_lift : D.LiftsNeighbours π u κ δ) :
-    ∃ c ≠ (0 : ℂ), zeroTermFin D.splitting (vacElem (V'.hom (flipSum V V''))) =
-      c • ∑ r : (X' ⊕ Unit → P → ZMod N) × AwayLatticeQuotient (X' ⊕ Unit) hπ hκ,
-        (stdPairSpace E X (X' ⊕ Unit) X'').finHeisenbergOp (neighbourCosetRep r)
-          (stdPairSpace E X (X' ⊕ Unit) X'').vacElem := by
-  have h_lattice : zeroTermLattice D.splitting = neighbourLattice (X' ⊕ Unit) hπ hκ :=
-    D.zeroTermLattice_splitting_eq hP hπ hκ hL h_lift
-  exact exists_zeroTermFin_vacElem_eq_sum D.splitting
-    (fun r ↦ h_lattice.ge (neighbourCosetRep_mem_neighbourLattice hP hπ hκ r))
-    fun z hz ↦
-      let spec := neighbourCosetRep_spec hP hπ hκ (h_lattice.le hz)
-      ⟨_, (spec _).2 rfl, fun r hr ↦ (spec r).1 hr⟩
+    (zeroTermFinAt D.splitting gₐ (W.finHeisenbergOp τ (W.finHeisenbergOp y W.vacElem))) = _
+  rw [finHeisenbergOp_finHeisenbergOp, map_smul, h_zeroTerm, map_smul, map_smul, ← mul_smul]
+  all_goals rfl
 
 open scoped Classical in
 /-- Sum of the vacuum translates over the split residue and away coordinates.
@@ -592,17 +561,65 @@ noncomputable def neighbourVacuumSum (hπ : IsSplitSquarefree P (N : E) π)
 
 /-- Coefficient of the zero term along the sum of vacuum translates, determined by pairing.
 Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
-noncomputable def vacuumProjectionScale (hπ : IsSplitSquarefree P (N : E) π)
+noncomputable def vacuumProjectionScale (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) : ℂ :=
   let Z := stdPairSpace E X (X' ⊕ Unit) X''
   let v := neighbourVacuumSum (X' := X') hπ hκ
-  Z.dataInner v (zeroTermFin D.splitting (vacElem (V'.hom (flipSum V V'')))) / Z.dataInner v v
+  Z.dataInner v (zeroTermFinAt D.splitting gₐ (vacElem (V'.hom (flipSum V V'')))) / Z.dataInner v v
+
+open scoped Classical in
+/-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄` with
+`π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling factors
+with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele `β` and
+its conjugate (`hκ`). Let `D` be the data of two consecutive lifts between the graded hermitian
+spaces `V`, `V'`, `V''`, and let `V⁻` be `V` with the form negated. Suppose that the point of `V'`
+spans the lattice of `gradedLatticeBasis` for `a`, `π`, `u'` (`hL`) and that every solution of the
+congruences `IsNeighbourVector` lifts, with `u` and `κ`, to the lattice of `V⁻ ⊕ V''` (`h_lift`).
+Then the finite constant term `zeroTermFinAt`, along the splitting of `D`, of the vacuum of
+`Hom (V', V⁻ ⊕ V'')` is a nonzero multiple of the sum of the translates of the vacuum of
+`Hom (X' ⊕ Unit, (X ⊕ Unit)⁻ ⊕ (X'' ⊕ Unit))` by the vectors `neighbourCosetRep r`. These represent
+`neighbourLattice`, the image of the standard lattice under `latticeUnitary`, modulo its integral
+points. Here `r` consists of residues at `P`, which give the vector `neighbourTranslation` (rows
+`η ȳ / N` and `-ȳ / N` at the two last indices for residues `y`, `η = normNegOne`), and a class
+modulo integral points of vectors of `neighbourLattice` that vanish above `N`
+(`AwayLatticeQuotient`); the representative is the sum of that vector and a member of the class.
+Rewritten from `New.Seesaw.DoubleLiftData.exists_zeroTermFin_splitting_vacElem_eq_sum`. -/
+lemma vacuumProjectionScale_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (hgₐ : D.splitting.IsAdapted gₐ 1) (hP : IsSplitLevel P N)
+    (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ) {u' : unitary (𝔸f E)}
+    (hL : Y'.SpansLattice a π u') (h_lift : D.LiftsNeighbours π u κ δ) :
+    D.vacuumProjectionScale gₐ hπ hκ ≠ 0 ∧
+      zeroTermFinAt D.splitting gₐ (vacElem (V'.hom (flipSum V V''))) =
+        D.vacuumProjectionScale gₐ hπ hκ • neighbourVacuumSum (X' := X') hπ hκ := by
+  let W := V'.hom (flipSum V V'')
+  let Z := stdPairSpace E X (X' ⊕ Unit) X''
+  let v := neighbourVacuumSum (X' := X') hπ hκ
+  have h_lattice : zeroTermLattice D.splitting = neighbourLattice (X' ⊕ Unit) hπ hκ :=
+    D.zeroTermLattice_splitting_eq hP hπ hκ hL h_lift
+  let g := latticeUnitary (X' ⊕ Unit) hπ hκ
+  let c := zeroTermVacuumScale D.splitting gₐ g
+  obtain ⟨hc_ne, hc⟩ : c ≠ 0 ∧ zeroTermFinAt D.splitting gₐ W.vacElem = c • v :=
+    zeroTermVacuumScale_spec D.splitting gₐ hgₐ g h_lattice
+      (fun r ↦ h_lattice.ge (neighbourCosetRep_mem_neighbourLattice hP hπ hκ r))
+      fun z hz ↦
+        let spec := neighbourCosetRep_spec hP hπ hκ (h_lattice.le hz)
+        ⟨_, (spec _).2 rfl, fun r hr ↦ (spec r).1 hr⟩
+  have hv : v ≠ 0 := fun h ↦ zeroTermFin_vacElem_ne_zero D.splitting gₐ hgₐ
+    (hc.trans (show c • v = 0 by rw [h, smul_zero]))
+  have h_scale : D.vacuumProjectionScale gₐ hπ hκ = c := by
+    change Z.dataInner v (zeroTermFinAt D.splitting gₐ W.vacElem) / Z.dataInner v v = c
+    rw [hc, map_smul]
+    exact mul_div_cancel_right₀ c (fun h ↦ hv (Z.eq_zero_of_dataInner_self h))
+  rw [h_scale]
+  exact ⟨hc_ne, hc⟩
 
 /-- The evaluation coefficient includes the size of the quotient away from the level.
 Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
-noncomputable def evaluationScale (hπ : IsSplitSquarefree P (N : E) π)
+noncomputable def evaluationScale (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) : ℂ :=
-  D.vacuumProjectionScale hπ hκ * Nat.card (AwayLatticeQuotient (X' ⊕ Unit) hπ hκ)
+  D.vacuumProjectionScale gₐ hπ hκ * Nat.card (AwayLatticeQuotient (X' ⊕ Unit) hπ hκ)
 
 end DoubleLiftData
 
@@ -614,7 +631,7 @@ Let `D` be the data of two consecutive lifts between the graded hermitian spaces
 with hyperbolic planes indexed by `q`, and let `V⁻` be `V` with the form negated. Suppose that the
 point of `V'` spans the lattice of `gradedLatticeBasis` for `a`, `π`, `u'`, that the solutions of
 the congruences `IsNeighbourVector` lift to the lattice of `V⁻ ⊕ V''`, and that the denominators
-match through `κ`. The map `D.finEval` translates by `stackedStringMapFin`, takes the finite
+match through `κ`. The map `D.finEval gₐ` translates by `stackedStringMapFin`, takes the finite
 constant term along the splitting of `D` and splits the result into a tensor. There is then a
 constant `C` such that, for `n` prime to `N` and `y` with denominators `β` on `V⁻` and `β̄` on
 `V''` away from `n`, it sends the vacuum translated by `y` to a finite combination of vectors
@@ -625,11 +642,12 @@ of `ℂ` (`IsAdmissibleEval`). -/
 theorem isAdmissibleEval_finEval {Y'' : Grading V'' N μ m''} [Fact N.Prime]
     {P : Finset (FinPlace E)} {a π : (𝔸f E)ˣ} {u u' : unitary (𝔸f E)} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E}
-    (D : DoubleLiftData (X'' ⊕ Unit) q Y Y' Y'') (hP : IsSplitLevel P N)
+    (D : DoubleLiftData (X'' ⊕ Unit) q Y Y' Y'') (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
+    (hgₐ : D.splitting.IsAdapted gₐ 1) (hP : IsSplitLevel P N)
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
     (hL : Y'.SpansLattice a π u') (h_lift : D.LiftsNeighbours π u κ δ)
     (h_match : D.MatchesDenominators κ β) :
-    IsAdmissibleEval N P β D.finEval (selfOrConj β) (D.evaluationScale hπ hκ) := by
+    IsAdmissibleEval N P β (D.finEval gₐ) (selfOrConj β) (D.evaluationScale gₐ hπ hκ) := by
   -- Replace `y` by its part `y'` away from `N`. The evaluation is `0` or a root of unity times the
   -- translate by the projection of `y'` of the zero term of the vacuum, which is `c` times the sum
   -- over the representatives `neighbourCosetRep r` of `neighbourLattice` modulo integral points.
@@ -638,27 +656,22 @@ theorem isAdmissibleEval_finEval {Y'' : Grading V'' N μ m''} [Fact N.Prime]
   classical
   let W := V'.hom (flipSum V V'')
   let Z := stdPairSpace E X (X' ⊕ Unit) X''
-  obtain ⟨c, -, hc⟩ : ∃ c ≠ (0 : ℂ), zeroTermFin D.splitting W.vacElem =
+  let c := D.vacuumProjectionScale gₐ hπ hκ
+  have hc : zeroTermFinAt D.splitting gₐ W.vacElem =
       c • ∑ r : (X' ⊕ Unit → P → ZMod N) × AwayLatticeQuotient (X' ⊕ Unit) hπ hκ,
         Z.finHeisenbergOp (neighbourCosetRep r) Z.vacElem :=
-    D.exists_zeroTermFin_splitting_vacElem_eq_sum hP hπ hκ hL h_lift
-  let v := DoubleLiftData.neighbourVacuumSum (X' := X') hπ hκ
-  have hv : v ≠ 0 := fun h ↦ zeroTermFin_vacElem_ne_zero D.splitting
-    (hc.trans (show c • v = 0 by rw [h, smul_zero]))
-  have h_scale : D.vacuumProjectionScale hπ hκ = c := by
-    change Z.dataInner v (zeroTermFin D.splitting W.vacElem) / Z.dataInner v v = c
-    rw [show zeroTermFin D.splitting W.vacElem = c • v from hc, map_smul]
-    exact mul_div_cancel_right₀ c (fun h ↦ hv (Z.eq_zero_of_dataInner_self h))
+    (D.vacuumProjectionScale_spec gₐ hgₐ hP hπ hκ hL h_lift).2
   unfold DoubleLiftData.evaluationScale
-  rw [h_scale, Nat.card_eq_fintype_card]
+  rw [Nat.card_eq_fintype_card]
   intro n p hn y hy
   let ξ := translationAwayPhase P y
   let y' := translationAway P y
   obtain ⟨hξ, hy', hy'_vanish, h_away⟩ := translationAway_spec hP hκ W hn hy
-  obtain ⟨ζ, hζ, h_value⟩ : ∃ ζ : ℂ, (ζ = 0 ∨ IsOfFinOrder ζ) ∧
-      D.finEval (W.finHeisenbergOp y' W.vacElem) = ζ • arrowTensor.leftInverse
-        (Z.finHeisenbergOp (D.splitting.iFinᴴ *ᵥ y') (zeroTermFin D.splitting W.vacElem)) :=
-    D.exists_finEval_finHeisenbergOp_vacElem hP hπ hκ h_int hy'_vanish
+  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder ((ι ⊕ ι'') × ι')
+  obtain ⟨cols, h_nodup, h_cols⟩ := ValuationPairOps.exists_fullOrder
+    ({i : (ι ⊕ ι'') × ι' // 0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) i.1 - Y'.gradeOf i.2} ⊕ q × (X' ⊕ Unit))
+  obtain ⟨hζ, h_value⟩ :=
+    D.finEvalVacuumPhase_spec gₐ hP hπ hκ h_int rows cols hr h_cols h_nodup hy'_vanish
   -- The projection of `y'` has the same denominators as `y'`.
   have h_den : D.splitting.iFinᴴ *ᵥ y' ∈ weightedTranslations n
       fun j : PairIndex X X'' × (X' ⊕ Unit) ↦ selfOrConj β j.1 :=

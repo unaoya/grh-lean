@@ -255,7 +255,9 @@ lemma exists_linear_thetaLarge (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n) {v : Pai
       (hΦ : Φ ∈ schwartzBruhat fun x ↦ HasLeftInv xᵀ) :
       localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n) g.val.det • Λ
         (D fun x ↦ Φ (g.val * x)) = Λ (D Φ) := by
-    obtain ⟨k, hk, rfl⟩ := 𝔠.exists_atPlaces_eq g
+    let k := 𝔠.ofRamifiedPlaces g
+    obtain ⟨hk, h_g⟩ := 𝔠.ofRamifiedPlaces_spec g
+    rw [← (show atPlaces 𝔠.ramifiedPlaces k = g from h_g)]
     have h_bdd : IsTargetBounded W V (D Φ) := 𝔠.readsAt.isTargetBounded hv hΦ
     have h_move : pairWeil W V ρ ρ ((1, 1), 1, k⁻¹) (D Φ) =
         localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)

@@ -416,7 +416,10 @@ def thetaKernel (hκ : IsLiftWeight n n' κ eb e) (c : ℂ) {a b : AutChar E} {e
     rw [← h_eq, Representation.self_inv_apply]
   isOpen_stabilizer f := by
     -- The stabiliser of `f` contains an open subgroup `L × L'`.
-    obtain ⟨L, L', h_fix⟩ := exists_level_pairWeil a b f.2
+    let L := pairWeilSourceLevel a b f.val f.property
+    let L' := pairWeilTargetLevel a b f.val f.property
+    have h_fix (g : Gf E n) (hg : g ∈ L) (g' : Gf E n') (hg' : g' ∈ L') :=
+      pairWeilLevels_spec a b f.val f.property hg hg'
     refine isOpen_mono ?_ (L.prod L').2
     simp_all [LE.le, mem_prod, Subtype.ext_iff]
 

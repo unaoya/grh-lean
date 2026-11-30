@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import New.UpperBound.Kernels.Substitutions
 public import New.OneLift.ComparisonOperator.ExchangeData
 
 /-!
@@ -105,13 +106,6 @@ lemma New.exists_det_fromCols_eq_mul_det (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ
   exact ⟨_, _, detFromColsFactors_spec e Z rows cols hr hc hn⟩
 
 namespace New.Rows
-
-/-- The substitution `x_τ ↦ c_τᵀ x_τ g_τᵀ` on complex polynomials in the entries of `N × L`
-matrices `x_τ`. -/
-abbrev twoSidedSubst (c : Φ → Matrix N N ℂ) (g : Φ → Matrix L L ℂ) :
-    MvPolynomial (Φ × N × L) ℂ →ₐ[ℂ] MvPolynomial (Φ × N × L) ℂ :=
-  aeval (R := ℂ) fun ((τ, a, b) : Φ × N × L) ↦
-    ∑ i : N, ∑ j : L, (c τ i a * g τ b j) • X (R := ℂ) (τ, i, j)
 
 /-- Rewrites a polynomial in matrix entries `x_{τ,i,j}` as a polynomial in the first `p` columns,
 with coefficients polynomials in the entries of the columns indexed by `L`. -/

@@ -267,8 +267,9 @@ lemma exists_norm_schrodingerOp_le_of_isShortPair {S : Space E n s} {T : Space E
   classical
   -- The maps `dᵢ ⟨cⱼ, ·⟩` are short vectors of Hom(S, T) with isotropic span `Z`, and the mean over
   -- `Z` vanishes at `ω (g, h) (v ⊗ Ψ ⊗ f₀)`, by the support condition or by assumption.
-  obtain ⟨C, hC, h_short⟩ :=
-    exists_norm_sub_subspaceMean_le (schrodingerOp_mem_finitePart P Ψ hf₀) l (p × q)
+  have h_fin := schrodingerOp_mem_finitePart P Ψ hf₀
+  let C := (S.hom T).heisenbergSubspaceMeanBound h_fin l (p × q)
+  obtain ⟨hC, h_short⟩ := (S.hom T).heisenbergSubspaceMeanBound_spec h_fin l (p × q)
   refine ⟨C, hC, fun g h ℓ d c x y t h_pair v hv ↦ ?_⟩
   let k : G E (homSigns s s') := onHom (g, h)
   let Z : Submodule E (n' × n → E) := Submodule.span E (Set.range (S.rankOneMaps d c).col)

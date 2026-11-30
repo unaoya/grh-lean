@@ -26,6 +26,7 @@ core_notes	twist-position.json
 eventually_primeError_le_rpow	endgame-grh.tex
 exists_coprime_isTightFrame_sq	names.json
 exists_finHeisenbergOp_rho_eq_smul	names.json
+exists_prod_twistedTranslate_eq_thetaProd_mul	names.json
 gain_p	quantities.json
 left_ne_zero_of_mul	endgame-grh.tex
 propext	endgame-grh.tex

@@ -53,19 +53,26 @@ variable {G H V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (μ : Measure G) [IsHaarMeasure μ]
   (ν : Measure H) [IsHaarMeasure ν]
 
-/-- Let `π : H → G` be a continuous surjective homomorphism with `π Λ ≤ Γ` (both discrete), and let
-`μ` and `ν` be Haar measures on `G` and `H` that are also right invariant. There is a real `c` such
-that, for all measurable left `Γ`-invariant `F`, the integral of `F ∘ π` over `Λ \ H` is `c` times
-the integral of `F` over `Γ \ G`. -/
-lemma New.exists_integral_comp_quotMeasure_eq_smul [T2Space H]
+/-- Unfold the source quotient measure along the homomorphism and the target lattice. -/
+noncomputable def New.unfoldingPushforward [T2Space H] (π : H →* G) : Measure G :=
+  ((Λ.quotMeasure ν).prod count).map fun p : H × Γ ↦ (p.2 : G) * π p.1
+
+/-- The scaling factor for integrals pulled back between the two quotients.
+Rewritten from `New.exists_integral_comp_quotMeasure_eq_smul`. -/
+noncomputable def New.quotientPullbackScale [T2Space H] (π : H →* G) : ℝ :=
+  (rightHaarScale μ (unfoldingPushforward (Γ := Γ) Λ ν π)).toReal
+
+/-- The explicit scale relates the integrals of every measurable invariant function. -/
+lemma New.integral_comp_quotMeasure_eq_smul [T2Space H]
     [μ.IsMulRightInvariant] [ν.IsMulRightInvariant]
     {π : H →* G} (hπ : Continuous π) (hπ_surj : Surjective π) (hΛ : Λ ≤ Γ.comap π) :
-    ∃ c : ℝ, ∀ F : G → V, Measurable F → Γ.FixesLeft F →
-      ∫ r : H, F (π r) ∂Λ.quotMeasure ν = c • ∫ g : G, F g ∂Γ.quotMeasure μ := by
+    ∀ F : G → V, Measurable F → Γ.FixesLeft F →
+      ∫ r : H, F (π r) ∂Λ.quotMeasure ν =
+        quotientPullbackScale (Γ := Γ) Λ μ ν π • ∫ g : G, F g ∂Γ.quotMeasure μ := by
   -- The image `κ` of `Λ.quotMeasure ν ⊗ count` under `(r, γ) ↦ γ * π r` is right invariant,
   -- hence equals `d • μ`. So for invariant `F`, `F ∘ π` on `Λ \ H` is distributed as `F` for `d`
   -- times the measure of `Γ \ G`, and `c = d.toReal`.
-  let κ : Measure G := ((Λ.quotMeasure ν).prod count).map fun p : H × Γ ↦ (p.2 : G) * π p.1
+  let κ := unfoldingPushforward (Γ := Γ) Λ ν π
   have hκ : κ.IsMulRightInvariant := by
     refine ⟨hπ_surj.forall.2 fun a ↦ ext_of_lintegral _ fun f hf ↦ ?_⟩
     -- The sum of `f` over the orbit `Γ * π r` is a `Λ`-invariant function of `r`, as `π Λ ≤ Γ`.
@@ -76,14 +83,30 @@ lemma New.exists_integral_comp_quotMeasure_eq_smul [T2Space H]
     -- So its integral over `Λ \ H` is unchanged by the right translation `r ↦ r * a`.
     have h_transl : ∫⁻ r, S (r * a) ∂Λ.quotMeasure ν = ∫⁻ r, S r ∂Λ.quotMeasure ν :=
       (identDistrib_orbitMeasure_mul_right a hS).lintegral_eq
-    simpa (disch := fun_prop) [κ, lintegral_map, lintegral_prod, S, mul_assoc] using h_transl
-  obtain ⟨d, hd⟩ : ∃ d : ENNReal, κ = d • μ := exists_eq_smul_haar μ hκ
-  refine ⟨d.toReal, fun F hF hF_inv ↦ ?_⟩
+    simpa (disch := fun_prop) [κ, unfoldingPushforward, lintegral_map, lintegral_prod, S, mul_assoc] using h_transl
+  have : SFinite κ := by
+    dsimp [κ, unfoldingPushforward]
+    infer_instance
+  let d := rightHaarScale μ κ
+  have hd : κ = d • μ := rightHaarScale_spec μ hκ
+  intro F hF hF_inv
   -- `κ = d • μ` says that the measure of `Λ \ H` unfolds to `d • μ` along `π`.
   have h_dist : IdentDistrib F (F ∘ π) (Γ.quotMeasure (d • μ)) (Λ.quotMeasure ν) :=
     identDistrib_orbitMeasure_of_unfold (.id _) ⟨by fun_prop, hd⟩ hF (by fun_prop)
       fun γ ↦ hF_inv γ γ.2
-  simpa [withDensity_smul_measure] using h_dist.integral_eq.symm
+  simpa [quotientPullbackScale, d, κ, withDensity_smul_measure] using h_dist.integral_eq.symm
+
+/-- Let `π : H → G` be a continuous surjective homomorphism with `π Λ ≤ Γ` (both discrete), and let
+`μ` and `ν` be Haar measures on `G` and `H` that are also right invariant. There is a real `c` such
+that, for all measurable left `Γ`-invariant `F`, the integral of `F ∘ π` over `Λ \ H` is `c` times
+the integral of `F` over `Γ \ G`.
+HANDOFF: use `quotientPullbackScale` and `integral_comp_quotMeasure_eq_smul`. -/
+lemma New.exists_integral_comp_quotMeasure_eq_smul [T2Space H]
+    [μ.IsMulRightInvariant] [ν.IsMulRightInvariant]
+    {π : H →* G} (hπ : Continuous π) (hπ_surj : Surjective π) (hΛ : Λ ≤ Γ.comap π) :
+    ∃ c : ℝ, ∀ F : G → V, Measurable F → Γ.FixesLeft F →
+      ∫ r : H, F (π r) ∂Λ.quotMeasure ν = c • ∫ g : G, F g ∂Γ.quotMeasure μ :=
+  ⟨_, integral_comp_quotMeasure_eq_smul (Γ := Γ) Λ μ ν hπ hπ_surj hΛ⟩
 
 /-- Unfolding in stages. Let `i : H → G` be an injective homomorphism with `i Λ = Γ` (both
 discrete), `ν` a Haar measure on `H`, and let `(z, h) ↦ i h * T z` carry `m ⊗ ν` to `μ`. Let `F`
@@ -246,31 +269,34 @@ lemma New.integral_quotMeasure_eq_integral_cosetMeasure_prod {L : Type*} [Group 
   · simpa [← mul_assoc, ← map_mul] using h_int.integral_prod_left
   · simp [m, ← mul_assoc, ← map_mul]
 
-/-- Let `i` embed `L × H` as a closed subgroup of `G`, with `L` and `H` unimodular, let `Λ ≤ H` be
-discrete, and write `Γ` for the image of `Λ` under `a ↦ i (1, a)`. Let `ρ : G → ℂ` have real part
-that is nonnegative, and nonzero near some point `g₀`. There is `R ≠ 0`, independent of `F` and
-`c`, with the following property. Suppose (a) `F` is continuous, left `Γ`-invariant and integrable
-on `Γ \ G`. Suppose (b) each `g` has a `k` in `L × H` for which the integral of
-`F (i (l, a) * (i k * g))` over `a` in `Λ \ H` and then over `l` in `L` is `ρ g * c`. Then the
-integral of `F` over `Γ \ G` is `R * c`. -/
-lemma New.Exchange.exists_integral_stages_eq_mul {L : Type*} [Group L] [TopologicalSpace L]
+/-- The integral of the multiplier over the left coset measure, with the value `1` when this
+integral vanishes.
+Rewritten from `New.Exchange.exists_integral_stages_eq_mul`. -/
+noncomputable def New.Exchange.unfoldingInStagesFactor {L : Type*} [Group L] [MeasurableSpace L]
+    (κ : Measure L) (i : L × H →* G) (ρ : G → ℂ) : ℂ :=
+  let r : ℂ := ∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i
+  if r = 0 then 1 else r
+
+/-- Unfolding gives the specified integral factor, which is independent of the test function. -/
+lemma New.Exchange.integral_stages_eq_mul {L : Type*} [Group L] [TopologicalSpace L]
     [IsTopologicalGroup L] [PolishSpace L] [LocallyCompactSpace L] [MeasurableSpace L]
     [BorelSpace L] (κ : Measure L) [IsHaarMeasure κ] [κ.IsMulRightInvariant] [ν.IsMulRightInvariant]
     (i : L × H →* G) (hi : IsClosedEmbedding i) {g₀ : G} (ρ : G → ℂ)
     (hρ_nonneg : ∀ g : G, 0 ≤ (ρ g).re) (hρ_ne : ∀ᶠ g : G in 𝓝 g₀, (ρ g).re ≠ 0) :
-    ∃ R : ℂ, R ≠ 0 ∧ ∀ F : G → ℂ, Continuous F →
+    unfoldingInStagesFactor μ ν κ i ρ ≠ 0 ∧ ∀ F : G → ℂ, Continuous F →
       (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F →
       Integrable F ((Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ) →
       ∀ c : ℂ,
         (∀ g : G, ∃ k : L × H,
           ∫ l : L, ∫ a : H, F (i (l, a) * (i k * g)) ∂Λ.quotMeasure ν ∂κ = ρ g * c) →
-        ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ = R * c := by
+        ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ = unfoldingInStagesFactor μ ν κ i ρ * c := by
   -- By unfolding in stages the integral of `F` is `ρ_integral * c`. If `c ≠ 0`, then `ρ_integral`
   -- is nonzero, as `ρ` is then invariant and integrable on the quotient.
   let ρ_integral : ℂ := ∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i
-  obtain ⟨R, hR_ne, hR_eq⟩ : ∃ R : ℂ, R ≠ 0 ∧ (ρ_integral ≠ 0 → R = ρ_integral) :=
-    ⟨if ρ_integral = 0 then 1 else ρ_integral, by grind⟩
-  refine ⟨R, hR_ne, fun F hF hF_inv hF_int c h_inner ↦ ?_⟩
+  have hR_ne : unfoldingInStagesFactor μ ν κ i ρ ≠ 0 := by
+    simp only [unfoldingInStagesFactor]
+    split <;> simp_all
+  refine ⟨hR_ne, fun F hF hF_inv hF_int c h_inner ↦ ?_⟩
   -- The inner integral is unchanged by translation in `L × H`; this removes the element `k`.
   let innerIntegral (g : G) : ℂ := ∫ l : L, ∫ a : H, F (i (l, a) * g) ∂Λ.quotMeasure ν ∂κ
   have h_translate (k : L × H) (g : G) : innerIntegral (i k * g) = innerIntegral g :=
@@ -283,7 +309,9 @@ lemma New.Exchange.exists_integral_stages_eq_mul {L : Type*} [Group L] [Topologi
   rw [h_inner_eq, integral_mul_const] at h_stages
   obtain rfl | hc := eq_or_ne c 0
   · simpa using h_stages
-  suffices h_ne : ρ_integral ≠ 0 by rwa [hR_eq h_ne]
+  suffices h_ne : ρ_integral ≠ 0 by
+    simpa only [unfoldingInStagesFactor, ← show ρ_integral =
+      (∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i) from rfl, ite_eq_right h_ne] using h_stages
   intro h_zero
   have hρ_int : Integrable ρ (cosetMeasure μ (κ.prod ν) i) := by
     simpa [h_inner_eq, hc] using h_int.div_const c
@@ -291,6 +319,28 @@ lemma New.Exchange.exists_integral_stages_eq_mul {L : Type*} [Group L] [Topologi
     mul_right_cancel₀ hc (by simpa only [h_inner_eq] using h_translate k g)
   exact mem_closure_iff_frequently.1 (dense_re_eq_zero_of_integral_cosetMeasure_eq_zero μ
     (κ.prod ν) hi hρ_nonneg hρ_inv hρ_int h_zero g₀) hρ_ne
+
+/-- Let `i` embed `L × H` as a closed subgroup of `G`, with `L` and `H` unimodular, let `Λ ≤ H` be
+discrete, and write `Γ` for the image of `Λ` under `a ↦ i (1, a)`. Let `ρ : G → ℂ` have real part
+that is nonnegative, and nonzero near some point `g₀`. There is `R ≠ 0`, independent of `F` and
+`c`, with the following property. Suppose (a) `F` is continuous, left `Γ`-invariant and integrable
+on `Γ \ G`. Suppose (b) each `g` has a `k` in `L × H` for which the integral of
+`F (i (l, a) * (i k * g))` over `a` in `Λ \ H` and then over `l` in `L` is `ρ g * c`. Then the
+integral of `F` over `Γ \ G` is `R * c`.
+HANDOFF: use `unfoldingInStagesFactor` and `integral_stages_eq_mul`. -/
+lemma New.Exchange.exists_integral_stages_eq_mul {L : Type*} [Group L] [TopologicalSpace L]
+    [IsTopologicalGroup L] [PolishSpace L] [LocallyCompactSpace L] [MeasurableSpace L]
+    [BorelSpace L] (κ : Measure L) [IsHaarMeasure κ] [κ.IsMulRightInvariant] [ν.IsMulRightInvariant]
+    (i : L × H →* G) (hi : IsClosedEmbedding i) {g₀ : G} (ρ : G → ℂ)
+    (hρ_nonneg : ∀ g : G, 0 ≤ (ρ g).re) (hρ_ne : ∀ᶠ g : G in 𝓝 g₀, (ρ g).re ≠ 0) :
+    ∃ R : ℂ, R ≠ 0 ∧ ∀ F : G → ℂ, Continuous F →
+      (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F →
+      Integrable F ((Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ) →
+      ∀ c : ℂ,
+        (∀ g : G, ∃ k : L × H,
+          ∫ l : L, ∫ a : H, F (i (l, a) * (i k * g)) ∂Λ.quotMeasure ν ∂κ = ρ g * c) →
+        ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ = R * c := by
+  exact ⟨_, integral_stages_eq_mul Λ μ ν κ i hi ρ hρ_nonneg hρ_ne⟩
 
 end UnfoldingInStages
 

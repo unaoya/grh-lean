@@ -223,25 +223,46 @@ private lemma detPowToPoly_smul_schur_mulVec {S : Type} [CommRing S] [IsDomain S
   -- `∏ τ, det (g τ) ^ κ' τ (rankAt n τ)`.
   simp [detPowToPoly, toPoly_schur, rowSubst_detPow, det_transpose]
 
+/-- The Weyl vector after the generic array has zeros beyond the first entry of its added row. -/
+private def clearedBranchKernelVector (γ κ' : Φ → ℕ → ℕ) (η : WeylIndexFamily n κ₀ → ℤ)
+    (y : Sigma N × ℕ → MatrixPoly (Sigma N) ℤ) :
+    WeylIndexFamily n κ₀ → MatrixPoly (Sigma N) ℤ :=
+  let g (τ : Φ) : Matrix (n τ) (n τ) (MatrixPoly (Sigma N) ℤ) :=
+    of fun a b ↦ y (⟨τ, ι τ (.inl a)⟩, rowEquivFin n τ b)
+  (∏ τ, ∏ h ∈ range (rankAt n τ), y (⟨τ, ι τ (.inr ())⟩, 0) ^ γ τ (h + 1)) •
+    (∏ τ, (g τ).det ^ κ' τ (rankAt n τ)) • schur κ₀ g *ᵥ C ∘ η
+
+/-- The upper triangular column operations clearing the added row of the generic array. -/
+private def branchColumnClearer : Φ × ℕ × ℕ → MatrixPoly (Sigma N) ℤ :=
+  fun (τ, i, j) ↦ (if i = j then 1 else if i = 0 then -1 else 0) * X (⟨τ, ι τ (.inr ())⟩, j - i)
+
+/-- The monomial exponent introduced by the column operations. -/
+private def branchClearExponent (γ κ' : Φ → ℕ → ℕ) : Sigma N × ℕ →₀ ℕ :=
+  (diagramWeight (rankAt N) γ + diagramWeight (rankAt N) κ').sum fun p k ↦
+    Finsupp.single (⟨p.1, ι p.1 (.inr ())⟩, 0) k
+
 omit [∀ τ : Φ, DecidableEq (N τ)] in
 /-- Let `c` times the product of the two kernels in `hη` be `toPoly n κ₀ η`, and let `y` have new
 row `(t, 0, 0, …)` and block `g` on the rows `n τ`. Expanding the minors along the new row,
 `branchKernel ι γ κ' x y` is a power of `t` times the product of those two kernels and of
 `det ^ d`, with `d τ = κ' τ (rankAt n τ)`, all at `gᵀ x`. So `c` times it is `detPowToPoly` of
 a coordinate vector: `η` moved by `g` and scaled. -/
-private lemma exists_eval_detPowToPoly_eq_mul_branchKernel {c : ℤ} {η : WeylIndexFamily n κ₀ → ℤ}
+private lemma eval_detPowToPoly_eq_mul_branchKernel {c : ℤ} {η : WeylIndexFamily n κ₀ → ℤ}
     (hη : c • (weylKernel n (fun (τ : Φ) (h : ℕ) ↦ γ τ (h + 1)) (permArray fun (τ : Φ) (a : n τ) ↦
           ((finRotate (Fintype.card (n τ))).symm (rowEquivFin n τ a) : ℕ)) *
         weylKernel n κ' (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) =
       toPoly n κ₀ η)
     (y : Sigma N × ℕ → MatrixPoly (Sigma N) ℤ)
     (hy : ∀ (τ : Φ) (j : ℕ), y (⟨τ, ι τ (.inr ())⟩, j + 1) = 0) :
-    ∃ θ : WeylIndexFamily n κ₀ → MatrixPoly (Sigma N) ℤ, ∀ x : Sigma n × ℕ → MatrixPoly (Sigma N) ℤ,
-      eval x (detPowToPoly n κ₀ κ' (MatrixPoly (Sigma N) ℤ) θ) = c * branchKernel ι γ κ' x y := by
+    ∀ x : Sigma n × ℕ → MatrixPoly (Sigma N) ℤ,
+      eval x (detPowToPoly n κ₀ κ' (MatrixPoly (Sigma N) ℤ) (clearedBranchKernelVector ι γ κ' η y)) =
+        c * branchKernel ι γ κ' x y := by
+  intro x
   let g (τ : Φ) : Matrix (n τ) (n τ) (MatrixPoly (Sigma N) ℤ) :=
     of fun a b ↦ y (⟨τ, ι τ (.inl a)⟩, rowEquivFin n τ b)
-  refine ⟨(∏ τ, ∏ h ∈ range (rankAt n τ), y (⟨τ, ι τ (.inr ())⟩, 0) ^ γ τ (h + 1)) •
-    (∏ τ, (g τ).det ^ κ' τ (rankAt n τ)) • schur κ₀ g *ᵥ C ∘ η, fun x ↦ ?_⟩
+  change eval x (detPowToPoly n κ₀ κ' (MatrixPoly (Sigma N) ℤ)
+    ((∏ τ, ∏ h ∈ range (rankAt n τ), y (⟨τ, ι τ (.inr ())⟩, 0) ^ γ τ (h + 1)) •
+      (∏ τ, (g τ).det ^ κ' τ (rankAt n τ)) • schur κ₀ g *ᵥ C ∘ η)) = _
   rw [map_smul, detPowToPoly_smul_schur_mulVec, detPowToPoly, LinearMap.comp_apply]
   -- Expand both sides into minors. The flags `↓←` and `-finRotate_symm_apply` keep `toPoly` and
   -- `finRotate.symm` in the form that `hη` has, for `← hη`.
@@ -296,19 +317,18 @@ lemma exists_int_branching_of_weylKernel {c : ℤ} {η : WeylIndexFamily n κ₀
   -- and columns `0` and `j`: column `0` is multiplied by `X₀ τ`, and column `j > 0` becomes
   -- `X₀ τ * column j - X_j τ * column 0`. They clear the new row beyond its first entry and
   -- multiply the kernel by a monomial `y ^ μ`.
-  let β : Φ × ℕ × ℕ → MatrixPoly (Sigma N) ℤ := fun (τ, i, j) ↦
-    (if i = j then 1 else if i = 0 then -1 else 0) * X (⟨τ, ι τ (.inr ())⟩, j - i)
-  have h_new_row (τ : Φ) (j : ℕ) : borelMul Sigma.fst β X (⟨τ, ι τ (.inr ())⟩, j + 1) = 0 := by
-    simp [β, borelMul, sum_range_succ', mul_comm]
-  obtain ⟨θ, μ, hθ⟩ : ∃ (θ : WeylIndexFamily n κ₀ → MatrixPoly (Sigma N) ℤ) (μ : Sigma N × ℕ →₀ ℕ),
-      ∀ x : Sigma n × ℕ → MatrixPoly (Sigma N) ℤ,
-        eval x (detPowToPoly n κ₀ κ' (MatrixPoly (Sigma N) ℤ) θ) =
-          monomial μ 1 * (branchKernel ι γ κ' x X * (c : MatrixPoly (Sigma N) ℤ)) := by
-    obtain ⟨θ, hθ⟩ := exists_eval_detPowToPoly_eq_mul_branchKernel ι hη _ h_new_row
-    -- `μ` is the exponent of the monomial that `branchKernel_borelMul` gives for `β`; it is found
-    -- by unification in the `simpa`, so it is left as a hole.
-    exact ⟨θ, _, by simpa [β, branchKernel_borelMul, Int.cast_comm, X_pow_eq_monomial,
-      Finsupp.prod, ← monomial_sum_one, sum_add_distrib, mul_assoc] using hθ⟩
+  let β := branchColumnClearer ι
+  let y := borelMul Sigma.fst β X
+  let θ := clearedBranchKernelVector ι γ κ' η y
+  let μ := branchClearExponent ι γ κ'
+  have h_new_row (τ : Φ) (j : ℕ) : y (⟨τ, ι τ (.inr ())⟩, j + 1) = 0 := by
+    simp [y, β, branchColumnClearer, borelMul, sum_range_succ', mul_comm]
+  have hθ (x : Sigma n × ℕ → MatrixPoly (Sigma N) ℤ) :
+      eval x (detPowToPoly n κ₀ κ' (MatrixPoly (Sigma N) ℤ) θ) =
+        monomial μ 1 * (branchKernel ι γ κ' x X * (c : MatrixPoly (Sigma N) ℤ)) := by
+    simpa [θ, y, β, branchColumnClearer, μ, branchClearExponent, branchKernel_borelMul,
+      Int.cast_comm, X_pow_eq_monomial, Finsupp.prod, Finsupp.sum, ← monomial_sum_one,
+      sum_add_distrib, mul_assoc] using eval_detPowToPoly_eq_mul_branchKernel ι hη y h_new_row x
   -- `c` times the kernel at generic `x` and `y` is a polynomial in `y` over `ℤ[x]`. As a
   -- semi-invariant it is a combination of the basis `nablaBasis`, with coordinates `f`. The weight
   -- is written with the zero sum that `nabla_le_span_nablaBasis_mul_detPow 0` expects.
@@ -490,11 +510,12 @@ lemma _root_.New.exists_branching_matrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ) 
           weylNormSq (br.map (Int.cast : ℤ → ℂ) *ᵥ ξ) ≤ ((L ^ L) ^ 3) ^ 2 * weylNormSq ξ) ∧
       -- (c)
       SpansBranchingMaps ι e₀ e (br.map (Int.cast : ℤ → ℂ)) := by
-  -- The matrix is the `B` of `exists_int_branching_of_weylKernel`, for the vector `η` and the
-  -- denominator `0 < c ≤ L ^ (3 L)` of `exists_smul_weylKernel_mul_eq_toPoly`.
+  -- Use the hook-scaled branching kernel vector to read off the integral matrix.
   subst hκ
-  obtain ⟨c, c_pos, c_le, η, hη⟩ :=
-    exists_smul_weylKernel_mul_eq_toPoly (n := n) (γ := fun (τ : Φ) (h : ℕ) ↦ γ τ (h + 1)) hq hκ₀
+  let c := branchingKernelScale n κ₀ q
+  let η := branchingKernelVector n κ₀ κ' q
+  obtain ⟨c_pos : 0 < c, c_le, hη⟩ :=
+    branchingKernelVector_spec (n := n) (γ := fun (τ : Φ) (h : ℕ) ↦ γ τ (h + 1)) hq hκ₀
   obtain ⟨B, B_top, B_equiv⟩ := exists_int_branching_of_weylKernel ι hη
   -- Equivariance over `ℂ` for `diag(g, 1)`.
   have B_block (g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ) :

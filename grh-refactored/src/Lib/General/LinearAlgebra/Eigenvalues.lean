@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.Groups.CongruenceSubgroups
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Eigenvalues: traces of powers, common eigenvectors, Amitsur's theorem, Sylvester's law
@@ -623,12 +624,35 @@ variable {B A n Λ : Type*} [CommRing B] [CommRing A] [Fintype n] [DecidableEq n
 
 open Polynomial Submodule AdjoinRoot Matrix Finset Fintype Algebra Function
 
+/-- Evaluate the divided characteristic polynomial lift at the negative input.
+Rewritten from `New.exists_adjugate_of_charpoly_mem`. -/
+noncomputable def adjugateOfCharpolyLift (Q : B[X]) (w : Λ) : Λ :=
+  Q.divX.aeval (-w)
+
+/-- A characteristic polynomial lift supplies the determinant and the two adjugate identities. -/
+lemma adjugateOfCharpolyLift_spec (w : Λ) {Q : B[X]}
+    (hQ : Q.map (algebraMap B A) = (ρ (-w)).charpoly) :
+    let v := adjugateOfCharpolyLift Q w
+    (ρ w).det = algebraMap B A (Q.coeff 0) ∧
+      ρ v * ρ w = Q.coeff 0 • 1 ∧ ρ w * ρ v = Q.coeff 0 • 1 := by
+  let v := adjugateOfCharpolyLift Q w
+  have det_eq : (ρ w).det = algebraMap B A (Q.coeff 0) := by
+    simpa [eval_charpoly, eval_map] using congrArg (Polynomial.eval 0) hQ.symm
+  have cayley_hamilton : ρ v * ρ w = Q.coeff 0 • 1 := by
+    have vanish : aeval (ρ (-w)) ((Q.divX * X + C (Q.coeff 0)).map (algebraMap B A)) = 0 := by
+      rw [Q.divX_mul_X_add, hQ, aeval_self_charpoly]
+    simpa [v, adjugateOfCharpolyLift, ← aeval_algHom_apply, neg_add_eq_zero, algebraMap_eq_smul_one] using vanish
+  have comm : ρ w * ρ v = ρ v * ρ w := by
+    simpa [v, adjugateOfCharpolyLift, ← aeval_algHom_apply] using congrArg (aeval (-ρ w)) (X_mul (p := Q.divX))
+  exact ⟨det_eq, cayley_hamilton, comm.trans cayley_hamilton⟩
+
 /-- Let ρ be a B-algebra map from Λ to square matrices over a commutative B-algebra A. If all
 characteristic polynomials of the ρ(w) have coefficients in the image of B, then for each w there
 are F in B with det ρ(w) = F and v in Λ with ρ(v) ρ(w) = ρ(w) ρ(v) = F • 1.
 
 This is a consequence of the Cayley–Hamilton theorem for ρ(w): when the characteristic polynomial
-has coefficients from B, the determinant of ρ(w) is ρ(v) ρ(w) with v in Λ. -/
+has coefficients from B, the determinant of ρ(w) is ρ(v) ρ(w) with v in Λ.
+HANDOFF: use `adjugateOfCharpolyLift` with a supplied characteristic polynomial lift. -/
 lemma exists_adjugate_of_charpoly_mem
     (h_coeff : ∀ (w : Λ) (k : ℕ), (ρ w).charpoly.coeff k ∈ (algebraMap B A).range) (w : Λ) :
     ∃ (v : Λ) (F : B), (ρ w).det = algebraMap B A F ∧ ρ v * ρ w = F • 1 ∧ ρ w * ρ v = F • 1 := by
@@ -637,16 +661,7 @@ lemma exists_adjugate_of_charpoly_mem
   -- `divX Q` at `-w` is the required adjugate.
   obtain ⟨Q, hQ⟩ : ∃ Q : B[X], Q.map (algebraMap B A) = (ρ (-w)).charpoly :=
     (lifts_iff_coeff_lifts _).2 (h_coeff (-w))
-  let v : Λ := Q.divX.aeval (-w)
-  have det_eq : (ρ w).det = algebraMap B A (Q.coeff 0) := by
-    simpa [eval_charpoly, eval_map] using congrArg (Polynomial.eval 0) hQ.symm
-  have cayley_hamilton : ρ v * ρ w = Q.coeff 0 • 1 := by
-    have vanish : aeval (ρ (-w)) ((Q.divX * X + C (Q.coeff 0)).map (algebraMap B A)) = 0 := by
-      rw [Q.divX_mul_X_add, hQ, aeval_self_charpoly]
-    simpa [v, ← aeval_algHom_apply, neg_add_eq_zero, algebraMap_eq_smul_one] using vanish
-  have comm : ρ w * ρ v = ρ v * ρ w := by
-    simpa [v, ← aeval_algHom_apply] using congrArg (aeval (-ρ w)) (X_mul (p := Q.divX))
-  exact ⟨v, Q.coeff 0, det_eq, cayley_hamilton, comm.trans cayley_hamilton⟩
+  exact ⟨_, _, adjugateOfCharpolyLift_spec ρ w hQ⟩
 
 /-- Amitsur's theorem. Let ρ be a B-algebra map from Λ to square matrices over a commutative
 B-algebra A. If Λ is spanned over B by the elements s for which the characteristic polynomial of
@@ -762,9 +777,39 @@ lemma isConj_diagonal_of_isRoot_charpoly {x : n ↪ ℂ} (hg : ∀ i : n, g.char
     simpa [Matrix.mul_apply, mulVec, dotProduct, mul_comm, diagonal_apply] using h_col.symm
   exact ⟨h_unit.unit, by rwa [SemiconjBy, h_unit.unit_spec]⟩
 
+omit [DecidableEq n] in
+/-- List the coordinates of one sign in the supplied order.
+Rewritten from `New.exists_equiv_hyperbolicSigns`. -/
+def signCoordinateOrder (order : Fin (Fintype.card n) ≃ n) (s : n → ℤˣ) (ε : ℤˣ) :
+    Fin (Fintype.card {i // s i = ε}) ≃ {i // s i = ε} :=
+  let indices := Finset.univ.filter fun i : Fin (Fintype.card n) ↦ s (order i) = ε
+  let e : indices ≃ {i // s i = ε} := order.subtypeEquiv (fun i ↦ by simp [indices])
+  let h : indices.card = Fintype.card {i // s i = ε} :=
+    (Fintype.card_coe indices).symm.trans (Fintype.card_congr e)
+  (indices.orderIsoOfFin h).toEquiv.trans e
+
+omit [DecidableEq n] in
+/-- Match the coordinates one sign at a time, in the supplied order.
+Rewritten from `New.sylvester_law_of_inertia`. -/
+def signMatchingPerm (order : Fin (Fintype.card n) ≃ n) (s t : n → ℤˣ)
+    (h_card : ∀ ε : ℤˣ, Fintype.card {i // t i = ε} = Fintype.card {i // s i = ε}) :
+    Perm n :=
+  ofFiberEquiv fun ε ↦
+    (signCoordinateOrder order t ε).symm.trans
+      ((finCongr (h_card ε)).trans (signCoordinateOrder order s ε))
+
+omit [DecidableEq n] in
+/-- The order-matching permutation preserves signs. -/
+lemma signMatchingPerm_spec (order : Fin (Fintype.card n) ≃ n) (s t : n → ℤˣ)
+    (h_card : ∀ ε : ℤˣ, Fintype.card {i // t i = ε} = Fintype.card {i // s i = ε}) (j : n) :
+    s (signMatchingPerm order s t h_card j) = t j :=
+  ofFiberEquiv_map _ j
+
 /-- Sylvester's law of inertia: if hᴴ diag(s) h = diag(t) for families of signs s, t and a complex
 square matrix h, then some permutation τ has s_{τ(j)} = t_j for all j. Here `signMatrix s` is the
-diagonal matrix diag(s). -/
+diagonal matrix diag(s).
+HANDOFF: use `signMatchingPerm` with an order and the fibre cardinalities from
+`card_sign_fibres_eq_of_conjTranspose_mul`. -/
 lemma sylvester_law_of_inertia {s t : n → ℤˣ} (h_form : hᴴ * signMatrix s * h = signMatrix t) :
     ∃ τ : Perm n, ∀ j : n, s (τ j) = t j := by
   -- With `S`, `T` the sign matrices, `hᴴ h + 1 = hᴴ (h + S h T)` is positive definite. The entry
@@ -783,6 +828,13 @@ lemma sylvester_law_of_inertia {s t : n → ℤˣ} (h_form : hᴴ * signMatrix s
     exact mul_eq_zero_of_right _ (prod_eq_zero (mem_univ j) (h_entry hj))
   apply (PosDef.one.posSemidef_add h.posSemidef_conjTranspose_mul_self).det_pos.ne'
   rw [h_factor, det_mul, h_det, mul_zero]
+
+/-- Congruence of sign forms equates their sign multiplicities. -/
+lemma card_sign_fibres_eq_of_conjTranspose_mul {s t : n → ℤˣ}
+    (h_form : hᴴ * signMatrix s * h = signMatrix t) (ε : ℤˣ) :
+    Fintype.card {i // t i = ε} = Fintype.card {i // s i = ε} := by
+  obtain ⟨τ, hτ⟩ := sylvester_law_of_inertia h_form
+  exact Fintype.card_congr (τ.subtypeEquiv fun i ↦ by rw [hτ])
 
 end New
 

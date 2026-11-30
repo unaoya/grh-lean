@@ -594,13 +594,17 @@ lemma kTypeChar_diagTorusK_eq_trace_schur {κ : ℤˣ → ℕ → ℕ} {e : ℤ�
     fun_prop (disch := try exact fun k ↦ .inl (blocks k _).det_ne_zero)
   -- The mean `A` of `R g (v wᵀ) R g⁻¹` over `K` commutes with `R`, hence is a scalar `z`;
   -- `h_mean L` says that `L A` is the mean of `L (R g (v wᵀ) R g⁻¹)` for a linear map `L`.
-  obtain ⟨A, hA, h_mean⟩ :=
-    exists_intertwining_mean (haarK ε) R R (vecMulVec v w) (by fun_prop)
-  obtain ⟨z, rfl⟩ : A ∈ Set.range (scalar (WeylIndexFamily m κ)) :=
+  let A := intertwiningMean (haarK ε) R R (vecMulVec v w)
+  obtain ⟨hA : ∀ y : maxCompactU ε, A * R y = R y * A, h_mean⟩ :=
+    intertwiningMean_spec (haarK ε) R R (vecMulVec v w) (by fun_prop)
+  obtain ⟨z, h_scalar⟩ : A ∈ Set.range (scalar (WeylIndexFamily m κ)) :=
     mem_range_scalar_of_commute_schur fun g hg ↦ by
       obtain ⟨y, -, rfl⟩ := exists_maxCompactU_of_blocks g hg
       -- the two sides differ from those of `A * R y = R y * A` by a nonzero scalar
       simpa [R, weylRep, Units.smul_def, GeneralLinearGroup.det_ne_zero, zpow_ne_zero] using! hA y
+  change ∀ L : Matrix (WeylIndexFamily m κ) (WeylIndexFamily m κ) ℂ →ₗ[ℂ] ℂ,
+    (∫ g : maxCompactU ε, L (R g * vecMulVec v w * R g⁻¹) ∂haarK ε) = L A at h_mean
+  rw [← h_scalar] at h_mean
   have h_one : w ⬝ᵥ v = 1 := by simpa using h_coeff 1
   -- Apply the functionals `X ↦ tr (X R k)` and `X ↦ wᵀ X v` to the mean; the second takes the
   -- value `z` on the scalar, because `wᵀ v = weightMinors ν 1 = 1`.
@@ -686,10 +690,10 @@ lemma exists_kTypeChar_diagTorusK_eq_trace_schur (hl : l.Injective) (hν : IsKDo
         (∏ τ : ℤˣ, ∏ a : {i : n // ε i = τ}, (x a : ℂ) ^ e τ) *
           (schur κ fun τ : ℤˣ ↦ diagonal fun a : {i : n // ε i = τ} ↦ (x a : ℂ)).trace := by
   let m (τ : ℤˣ) : Type := {i // ε i = τ}
-  have h_enum (τ : ℤˣ) : ∃ q : Fin (Fintype.card (m τ)) ≃ m τ,
-      ∀ a b : Fin (Fintype.card (m τ)), l (q a).1 < l (q b).1 ↔ a < b :=
-    exists_equiv_fin_lt_iff (n := m τ) hl.injOn.injective
-  choose q hq using h_enum
+  let q (τ : ℤˣ) : Fin (Fintype.card (m τ)) ≃ m τ :=
+    increasingIndexEquiv (n := m τ) hl.injOn.injective
+  have hq (τ : ℤˣ) (a b : Fin (Fintype.card (m τ))) : l (q τ a).1 < l (q τ b).1 ↔ a < b :=
+    increasingIndexEquiv_lt_iff (n := m τ) hl.injOn.injective a b
   obtain ⟨κ, e, h_partition⟩ := exists_eq_const_add_partition hν q hq
   have hν_q (τ : ℤˣ) (j : Fin (Fintype.card (m τ))) :
       ν (q τ j).1 = e τ + diagramWeight (rankAt m) κ (τ, j.rev) := by
@@ -846,7 +850,9 @@ lemma New.HCParam.prod_prod_lowerCount_sub {n : Type} [Fintype n] [DecidableEq n
     {l : HCParam (1 : n → ℤˣ)} (hl : l.Injective) :
     ∏ i : n, ∏ j : n with l j < l i, ((l.lowerCount Eq i : ℂ) - l.lowerCount Eq j) =
       ∏ i ∈ range (Fintype.card n), (i ! : ℂ) := by
-  obtain ⟨e, he⟩ := exists_equiv_fin_lt_iff hl
+  let e := increasingIndexEquiv hl
+  have he (a b : Fin (Fintype.card n)) : l (e a) < l (e b) ↔ a < b :=
+    increasingIndexEquiv_lt_iff hl a b
   have h_map (a : Fin (Fintype.card n)) :
       ({b | l b < l (e a)} : Finset n) = (Iio a).map e.toEmbedding := by
     ext b

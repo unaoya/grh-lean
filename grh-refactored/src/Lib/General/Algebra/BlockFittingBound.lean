@@ -32,6 +32,25 @@ General linear algebra over a discrete valuation ring (elementary divisors).
 
 open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap
 
+/-- Assemble the block rows from lifts of matrix units and the supplied relations.
+Rewritten from `New.Selmer.exists_rows_addVal_det_le`. -/
+def New.Selmer.blockRowsOfLifts {O ι A d : Type} [CommRing O] [Ring A]
+    [Fintype d] [DecidableEq d] (E : Matrix d d O → A) (t : ι → d → ι → A) :
+    Matrix ι ι A :=
+  of fun k : ι ↦ ∑ c : d, E (updateRow 0 c 1) • t k c
+
+/-- The assembled matrix has rows in the relations module and the required block entries. -/
+lemma New.Selmer.blockRowsOfLifts_spec {O ι A d : Type} [CommRing O] [Ring A] [Algebra O A]
+    [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O) (E : Matrix d d O → A)
+    (hE : Function.RightInverse E ψ) (N : Submodule A (ι → A)) (t : ι → d → ι → A)
+    (h_t : ∀ k c, t k c ∈ N) :
+    let B := blockRowsOfLifts E t
+    (∀ k, B k ∈ N) ∧ ∀ k j c l, (Matrix.comp ι ι d d O (B.map ψ)) (k, c) (j, l) =
+      ∑ i : d, ψ (t k c j) i l := by
+  refine ⟨fun k ↦ N.sum_mem fun c _ ↦ N.smul_mem _ (h_t k c), fun k j c l ↦ ?_⟩
+  have h_lift (x : Matrix d d O) : ψ (E x) = x := hE x
+  simp [blockRowsOfLifts, h_lift, mul_apply, Matrix.sum_apply, updateRow_apply]
+
 /-- Let O be a discrete valuation ring (`DVR O`) with normalized valuation v = `addVal O`, let
 ψ : A → M_d(O) be onto, N an A-submodule of A^ι, p ≠ 0 and b < v(p). Write `QuotSpan p` for O/p,
 on whose vectors indexed by d the matrices act by multiplication. If all w in ((O/p)^d)^ι with
@@ -55,8 +74,11 @@ lemma New.Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O
   have σ_apply (s : ι → A) (j : ι) (l : d) : σ s (j, l) = ∑ c : d, ψ (s j) c l := by simp [σ]
   let L : Submodule O (ι × d → O) := range (p • .id) ⊔ (N.restrictScalars O).map σ
   -- The rows of M lie in L, and L is the annihilator of S in O^(ι × d).
-  obtain ⟨M, S, M_mem, mem_L, det_le⟩ :=
-    exists_matrix_addVal_det_le_length L hp fun v ↦ mem_sup_left ⟨v, rfl⟩
+  have h_smul (v : ι × d → O) : p • v ∈ L := mem_sup_left ⟨v, rfl⟩
+  obtain ⟨basis⟩ := nonempty_fittingCoordinates L hp h_smul
+  let M := fittingRows L basis
+  let S := fittingDual L p h_smul basis
+  obtain ⟨M_mem, mem_L, det_le⟩ := fittingRows_spec L hp h_smul basis
   have S_le : S ≤ Z.map (LinearEquiv.curry O (QuotSpan p) ι d).symm.toLinearMap := by
     refine fun w hw ↦ ⟨fun j l ↦ w (j, l), hZ_mem _ fun s hs ↦ funext fun i ↦ ?_, rfl⟩
     -- Row i of ψ(s) is σ(e • s), with e a preimage of the matrix unit at (i, i).
@@ -71,11 +93,12 @@ lemma New.Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O
     simpa [L, mem_sup] using M_mem (k, c)
   choose u t t_mem M_eq using M_row
   -- The matrix with ones in row c puts σ(t k c) into row c, so row (k, c) of ψ(B) is σ(t k c).
-  let B : Matrix ι ι A := of fun k : ι ↦ ∑ c : d, E (updateRow 0 c 1) • t k c
-  refine ⟨B, fun k ↦ N.sum_mem fun c _ ↦ N.smul_mem _ (t_mem k c), ?_⟩
+  let B := blockRowsOfLifts E t
+  obtain ⟨h_B, h_entry⟩ := blockRowsOfLifts_spec ψ E hE N t t_mem
+  refine ⟨B, h_B, ?_⟩
   set ψB : Matrix (ι × d) (ι × d) O := comp ι ι d d O (B.map ψ)
   have B_apply (k j : ι) (c l : d) : ψB (k, c) (j, l) = σ (t k c) (j, l) := by
-    simp [ψB, B, σ_apply, hE, mul_apply, Matrix.sum_apply, updateRow_apply]
+    simpa only [ψB, B, σ_apply] using h_entry k j c l
   have congr_p : p ∣ ψB.det - M.det := by
     rw [← Quotient.eq_zero_iff_dvd, map_sub, sub_eq_zero, RingHom.map_det, RingHom.map_det]
     congr 1
@@ -122,10 +145,20 @@ lemma exists_divQuot_eq {a : O} (ha : a ≠ 0) {y : DivisibleQuot O} (hy : a •
   obtain ⟨s, hs⟩ := hy
   exact ⟨Ideal.Quotient.mk _ s, by simp [divQuot_mk, Algebra.smul_def, hs, ha, mul_comm _ r]⟩
 
+omit [DVR O] in
+/-- The supplied denominator of a fraction annihilates its class modulo the integral ring.
+Rewritten from `New.Selmer.exists_smul_eq_zero_divisibleQuot`. -/
+lemma denominator_smul_fractionQuotient (s : O) (d : nonZeroDivisors O) :
+    (d : O) • (Submodule.Quotient.mk (IsLocalization.mk' (FractionRing O) s d) : DivisibleQuot O) = 0 := by
+  rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, mem_one]
+  exact ⟨s, by simpa only [Algebra.smul_def] using (IsLocalization.mk'_spec' (FractionRing O) s d).symm⟩
+
 lemma exists_smul_eq_zero_divisibleQuot (y : DivisibleQuot O) : ∃ d : O, d ≠ 0 ∧ d • y = 0 := by
   induction y using Submodule.Quotient.induction_on with | _ r =>
-  obtain ⟨d, s, hs⟩ := IsLocalization.exists_integer_multiple (nonZeroDivisors O) r
-  exact ⟨d, nonZeroDivisors.coe_ne_zero d, (Submodule.Quotient.mk_eq_zero _).2 (mem_one.2 ⟨s, hs⟩)⟩
+  obtain ⟨⟨s, d⟩, rfl⟩ :=
+    (IsLocalization.mk'_surjective (S := FractionRing O) (nonZeroDivisors O)) r
+  exact ⟨d, nonZeroDivisors.coe_ne_zero d, denominator_smul_fractionQuotient s d⟩
+
 
 /-- Let `X` be a torsion module over a discrete valuation ring `O` with additive valuation `v`. If
 the `a`-torsion of `X` is not all of `X`, then it contains a copy of `O / a`, so its length is at

@@ -22,7 +22,7 @@ ramified, for `B` killed by `ℓ ^ M` with `ℓ ^ M` prime to the place.
   generator vanishes on inertia.
 * `New.Selmer.length_localCocycles_le`: a bound for the length of the local cocycles
   `New.Selmer.localCocycles`.
-* `New.Selmer.exists_conj_side_detects`: at a place prime to `ℓ` or at its complex conjugate, where
+* `New.Selmer.conjSideDetects_spec`: at a place prime to `ℓ` or at its complex conjugate, where
   `ρ` is unramified, vanishing at two elements detects vanishing on the decomposition group.
 
 Notions from other files:
@@ -258,19 +258,33 @@ lemma eq_zero_on_inertiaGroup_of_tameGenerator (hB : ∀ b : B, ℓ ^ M • b = 
   cocycle_eq_zero_on_inertia_of_tameGenerator hB hA (ρ := ρ.comp θ) hc (m := 1) (by simpa)
     (.of_forall hθ) ⟨g, hg⟩ (by simp [hA.valuation_natCast_eq_one_iff.2 hP]) hc_lc h_zero
 
+/-- Use the original side when the requested place is the original place.
+Rewritten from `New.Selmer.exists_conj_side_detects`. -/
+def conjDetectionSide [DecidableEq (FinPlace E)] (P v : FinPlace E) : Bool :=
+  decide (v = P)
+
+/-- At the opposite side use the conjugate place in the algebraic closure.
+Rewritten from `New.Selmer.exists_conj_side_detects`. -/
+noncomputable def conjDetectionPlace [DecidableEq (FinPlace E)]
+    (A : ClosurePlace) (P v : FinPlace E) : ClosurePlace :=
+  if v = P then A else conjPlace A
+
 /-- Let `P` be a place of the CM field `E` prime to `ℓ`, let `A` be a place of `Ω` over `P` and let
 `ℓ ^ M` kill `B`. Let `v` be `P` or its complex conjugate, and let `ρ` be unramified at `v`. For a
 side `b`, write `idOrConjInv b g` for `g` or `(conjGal g)⁻¹` according to `b`, where `conjGal g` is
 the conjugate of `g` by complex conjugation. Then vanishing at two elements detects vanishing at
-`v`. Precisely, there are a side `b` and a place `A'` over `v` such that every cocycle `c` in
+`v`. With `b = conjDetectionSide P v` and `A' = conjDetectionPlace A P v`, every cocycle `c` in
 `selmerModule ρ S L B` that is zero at `idOrConjInv b` of the tame generator at `A` is unramified at
 `v`. If it is also zero at `idOrConjInv b φ` for a Frobenius element `φ` at `A`, it is zero on the
 decomposition group at `A'`. Here `selmerModule ρ S L B` consists of the locally constant cocycles
-for `ρ` in `B ^ n` that are zero on inertia above places outside `S` and obey the relations `L`. -/
-lemma exists_conj_side_detects [NumberField.IsCMField E] (hB : ∀ b : B, ℓ ^ M • b = 0)
-    (hA : IsPlaceOver A P) (hP : P ∉ placesDividing E ℓ) {v : FinPlace E}
+for `ρ` in `B ^ n` that are zero on inertia above places outside `S` and obey the relations `L`.
+Rewritten from `New.Selmer.exists_conj_side_detects`. -/
+lemma conjSideDetects_spec [NumberField.IsCMField E] [DecidableEq (FinPlace E)]
+    (hB : ∀ b : B, ℓ ^ M • b = 0) (hA : IsPlaceOver A P) (hP : P ∉ placesDividing E ℓ) {v : FinPlace E}
     (hρ : ∀ g : Gal(Ω/E), g ∈ inertiaAbove {v} → ρ g = 1) (hv : v = P ∨ v = star P) :
-    ∃ (b : Bool) (A' : ClosurePlace), IsPlaceOver A' v ∧
+    let b := conjDetectionSide P v
+    let A' := conjDetectionPlace A P v
+    IsPlaceOver A' v ∧
       ∀ {S : Set (FinPlace E)} {L : Set (Gal(Ω/E) →₀ Matrix n n O)},
       ∀ c : Gal(Ω/E) → n → B, c ∈ selmerModule ρ S L B →
         c (idOrConjInv b hA.tameGenerator) = 0 →
@@ -278,16 +292,24 @@ lemma exists_conj_side_detects [NumberField.IsCMField E] (hB : ∀ b : B, ℓ ^ 
         ∀ φ : Gal(Ω/E), IsFrob A P.q φ → c (idOrConjInv b φ) = 0 →
           ∀ g : decompGroup Gal(Ω/E) A', c g = 0 := by
   -- The side `v = P` uses `A`, and the side `v = star P` the conjugate place.
-  obtain rfl | rfl := hv
-  · refine ⟨true, A, hA, fun {S L} c hc h_gen ↦ ?_⟩
+  dsimp only
+  by_cases h : v = P
+  · subst v
+    rw [show conjDetectionPlace A P P = A from ite_eq_left rfl]
+    simp only [conjDetectionSide, decide_true]
+    refine ⟨hA, fun {S L} c hc h_gen ↦ ?_⟩
     obtain ⟨h_cocycle, -, -, h_locConst⟩ := mem_selmerModule_iff.1 hc
     have h_unram : ∀ g ∈ inertiaGroup Gal(Ω/E) A, c g = 0 :=
       eq_zero_on_inertiaGroup_of_tameGenerator hB hA hP (MonoidHom.id Gal(Ω/E)) h_cocycle
-        (fun g hg ↦ hρ g ⟨v, rfl, A, hA, hg⟩) h_locConst h_gen
+        (fun g hg ↦ hρ g ⟨P, rfl, A, hA, hg⟩) h_locConst h_gen
     exact ⟨eq_zero_on_inertiaAbove hA hρ h_cocycle h_unram,
       fun φ hφ hφ_zero ↦ eq_zero_on_decompGroup hA h_cocycle h_locConst h_unram hφ hφ_zero⟩
-  · -- Argue as in the first case with `c ∘ conjGal`, a cocycle for `ρ ∘ conjGal`.
-    refine ⟨false, conjPlace A, hA.conjPlace_star, fun {S L} c hc h_gen ↦ ?_⟩
+  · -- Argue with `c ∘ conjGal`, a cocycle for `ρ ∘ conjGal`.
+    have hv' : v = star P := hv.resolve_left h
+    rw [show conjDetectionPlace A P v = conjPlace A from ite_eq_right h]
+    simp only [conjDetectionSide, h, decide_false]
+    subst v
+    refine ⟨hA.conjPlace_star, fun {S L} c hc h_gen ↦ ?_⟩
     obtain ⟨h_cocycle, -, -, h_locConst⟩ := mem_selmerModule_iff.1 hc
     have h_of_inv (g : Gal(Ω/E)) (hg : c (conjGal g)⁻¹ = 0) : c (conjGal g) = 0 := by
       simpa [hg] using cocycle_apply_inv h_cocycle (conjGal g)⁻¹

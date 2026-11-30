@@ -98,7 +98,8 @@ lemma exists_isComplexConj [NumberField K] {w : InfinitePlace K} (hw : w.IsReal)
   -- by an element `c` of `Γ`.
   let j : Ω →+* ℂ := lift Ω w.embedding
   have h_agree : j.comp (algebraMap K Ω) = (star j).comp (algebraMap K Ω) := by aesop
-  obtain ⟨c, hc⟩ := exists_apply_smul_eq_of_comp_algebraMap_eq Γ (K := K) j (star j) h_agree
+  let c := galoisOfEmbeddings Γ j (star j) h_agree
+  have hc := galoisOfEmbeddings_spec Γ j (star j) h_agree
   exact ⟨c, j, hc⟩
 
 include G in
@@ -522,8 +523,9 @@ lemma isUnramifiedAtInfinitePlaces_of_mem_ker (hc : ∀ c : Γ, IsComplexConj c 
   -- If `j` is real on `K`, it differs from its conjugate by a complex conjugation `g` fixing `L`.
   replace h_real : (InfinitePlace.mk (j.comp (algebraMap K Ω))).IsReal := by
     rwa [IsScalarTower.algebraMap_eq K L Ω]
-  obtain ⟨g, hg⟩ : ∃ g : Γ, ∀ x : Ω, j (g • x) = star j x :=
-    exists_apply_smul_eq_of_comp_algebraMap_eq Γ j (star j) (isReal_mk_iff.mp h_real).symm
+  have h_agree := (isReal_mk_iff.mp h_real).symm
+  let g := galoisOfEmbeddings Γ j (star j) h_agree
+  have hg := galoisOfEmbeddings_spec Γ j (star j) h_agree
   exact ⟨_, isReal_comp_algebraMap (c := (⟨g, hc g ⟨j, hg⟩⟩ : ker χ)) hg, rfl⟩
 
 /-- Let `L / K` be Galois of prime degree `l`, cut out by `χ`. A finite place `v` of `K` either
@@ -600,8 +602,8 @@ lemma exists_map_norm_eq_of_abelianLift_artinAt_eq_one [IsGalois K L]
   -- lie in the kernel of `τ`, and a count shows that the two groups have the same index.
   -- `S` holds the ramified places, the divisor of `x`, the divisors of the norms of ideles `rep c`
   -- that represent the ideal classes of `L`, and generators of the class group of `K`.
-  obtain ⟨cl, h_cl : cl.ker = principalIdele.range ⊔ idelesUnitOff ∅⟩ :=
-    exists_idele_classGroup_hom (K := L)
+  let cl := ideleClassGroup (K := L)
+  have h_cl : cl.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
   let rep : ClassGroup (𝓞 L) → (𝔸f L)ˣ := invFun cl
   have h_rep : (⋃ c : ClassGroup (𝓞 L), {v | Valued.v (adeleNorm K L (rep c).val v) ≠ 1}).Finite :=
     Set.finite_iUnion fun c ↦ finite_setOf_valued_val_ne_one (.map (adeleNorm K L) (rep c))

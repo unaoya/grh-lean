@@ -68,11 +68,6 @@ namespace New
 
 variable (E : Type*) [Field E]
 
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
-
 variable [NumberField E]
 
 /-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
@@ -350,15 +345,6 @@ lemma adeleMap_apply {u : FinPlace K} {w : FinPlace L} (hw : w.comap f = u) (x :
 /-! ### CM fields: complex conjugation and roots of unity -/
 
 variable [IsCMField E]
-
-instance : StarRing (𝓞 E) := starRingOfInvolution (ringOfIntegersComplexConj E) (by aesop_cat)
-
-@[simp, norm_cast] lemma coe_star_ringOfIntegers (x : 𝓞 E) : star x = star x.val := rfl
-
-/-- A complex embedding φ of a CM field E commutes with complex conjugation: φ (x̄) is the complex
-conjugate of φ x. -/
-@[simp] lemma map_star_complex (φ : E →+* ℂ) (x : E) : φ (star x) = star (φ x) :=
-  complexEmbedding_complexConj ..
 
 /-- An embedding f : K → L of CM fields commutes with complex conjugation. -/
 lemma map_star_CM [IsCMField K] [IsCMField L] (x : K) : f (star x) = star (f x) := by
@@ -690,7 +676,8 @@ lemma isUnit_natCast_finAdele {d : ℕ} (hd : d ≠ 0) : IsUnit (d : 𝔸f E) :=
 variable (E) in
 /-- Let M be a module over the finite adeles of E with a topology making scalar multiplication
 continuous. For K compact and U a neighbourhood of 0 in M, some nonzero natural number N has
-Nx in U for all x in K. -/
+Nx in U for all x in K.
+HANDOFF: use `minimumCompactMultiplier` and its specification. -/
 lemma exists_natCast_smul_mem_of_isCompact {M : Type*} [AddCommMonoid M] [Module (𝔸f E) M]
     [TopologicalSpace M] [ContinuousSMul (𝔸f E) M] {K U : Set M} (hK : IsCompact K)
     (hU : U ∈ nhds 0) : ∃ N : ℕ, N ≠ 0 ∧ ∀ x ∈ K, (N : 𝔸f E) • x ∈ U := by
@@ -705,6 +692,23 @@ lemma exists_natCast_smul_mem_of_isCompact {M : Type*} [AddCommMonoid M] [Module
   obtain ⟨N, hN, hN_mem⟩ := h_freq.forall_exists_of_atTop 1
   exact ⟨N, one_le_iff_ne_zero.1 hN, fun x hx ↦ by simpa using hN_mem x hx⟩
 
+open scoped Classical in
+/-- The least positive natural multiplier sending the compact set into the neighborhood.
+Rewritten from `New.exists_natCast_smul_mem_of_isCompact`. -/
+def minimumCompactMultiplier (E : Type*) [Field E] [NumberField E]
+    {M : Type*} [AddCommMonoid M] [Module (𝔸f E) M] [TopologicalSpace M] [ContinuousSMul (𝔸f E) M]
+    {K U : Set M} (hK : IsCompact K) (hU : U ∈ nhds 0) : ℕ :=
+  Nat.find (exists_natCast_smul_mem_of_isCompact E hK hU)
+
+open scoped Classical in
+/-- The least positive multiplier sends every element of the compact set into the neighborhood. -/
+lemma minimumCompactMultiplier_spec (E : Type*) [Field E] [NumberField E]
+    {M : Type*} [AddCommMonoid M] [Module (𝔸f E) M] [TopologicalSpace M] [ContinuousSMul (𝔸f E) M]
+    {K U : Set M} (hK : IsCompact K) (hU : U ∈ nhds 0) :
+    let N := minimumCompactMultiplier E hK hU
+    N ≠ 0 ∧ ∀ x ∈ K, (N : 𝔸f E) • x ∈ U :=
+  Nat.find_spec (exists_natCast_smul_mem_of_isCompact E hK hU)
+
 /-- A set `U` is a neighbourhood of `0` in the finite adeles `𝔸f E` exactly when it contains
 `N * Ô E` for some nonzero natural number `N`, where `Ô E` is the ring of integral finite adeles. -/
 lemma mem_nhds_zero_finAdele_iff {U : Set (𝔸f E)} :
@@ -715,30 +719,58 @@ lemma mem_nhds_zero_finAdele_iff {U : Set (𝔸f E)} :
     ((isUnit_natCast_finAdele hN).isOpenMap_smul _ isOpen_Ô).mem_nhds ⟨0, zero_mem _, smul_zero _⟩
   exact Filter.mem_of_superset h_nhds (forall_mem_image.2 hU)
 
-/-- Finitely many finite adeles are carried into Ô E by one nonzero natural number. -/
+/-- Finitely many finite adeles are carried into Ô E by one nonzero natural number.
+HANDOFF: use `minimumCommonDenominator` and its specification. -/
 lemma exists_forall_mul_mem_Ô {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ i : ι, (N : 𝔸f E) * x i ∈ Ô E := by
   simpa using exists_natCast_smul_mem_of_isCompact E (finite_range x).isCompact
     (isOpen_Ô.mem_nhds (zero_mem _))
 
-/-- Let `c ≠ 0` be a natural number. Every finite adele `y₀` of a number field `E` has a
-neighbourhood `U` such that `(x - x') / c` is integral for any two elements `x`, `x'` of `E` whose
-images lie in `U`. -/
-lemma exists_mem_nhds_isIntegral_sub_div {E : Type*} [Field E] [NumberField E] (y₀ : 𝔸f E) {c : ℕ}
-    (hc : c ≠ 0) :
-    ∃ U ∈ nhds y₀, ∀ x x' : E, algebraMap E (𝔸f E) x ∈ U → algebraMap E (𝔸f E) x' ∈ U →
-      IsIntegral ℤ ((x - x') / c) := by
-  -- Take for `U` the adeles `y₀ + c z` with `z` integral.
-  let U : Set (𝔸f E) := {y | ∃ z ∈ Ô E, y - y₀ = c * z}
+open scoped Classical in
+/-- The least positive common denominator of a finite family of finite adeles.
+Rewritten from `New.exists_forall_mul_mem_Ô`. -/
+def minimumCommonDenominator {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) : ℕ :=
+  Nat.find (exists_forall_mul_mem_Ô x)
+
+open scoped Classical in
+/-- The common denominator makes the whole family integral. -/
+lemma minimumCommonDenominator_spec {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) :
+    let N := minimumCommonDenominator x
+    N ≠ 0 ∧ ∀ i : ι, (N : 𝔸f E) * x i ∈ Ô E :=
+  Nat.find_spec (exists_forall_mul_mem_Ô x)
+
+/-- Translate the integral multiples of `c` by the finite adele `y₀`.
+Rewritten from `New.exists_mem_nhds_isIntegral_sub_div`. -/
+def integralMultipleNeighborhood {E : Type*} [Field E] [NumberField E]
+    (y₀ : 𝔸f E) (c : ℕ) : Set (𝔸f E) :=
+  {y | ∃ z ∈ Ô E, y - y₀ = c * z}
+
+/-- In this neighborhood, differences of rational points are integral after division by `c`. -/
+lemma integralMultipleNeighborhood_spec {E : Type*} [Field E] [NumberField E]
+    (y₀ : 𝔸f E) {c : ℕ} (hc : c ≠ 0) :
+    integralMultipleNeighborhood y₀ c ∈ nhds y₀ ∧
+      ∀ x x' : E, algebraMap E (𝔸f E) x ∈ integralMultipleNeighborhood y₀ c →
+        algebraMap E (𝔸f E) x' ∈ integralMultipleNeighborhood y₀ c →
+        IsIntegral ℤ ((x - x') / c) := by
   have h_zero : {y : 𝔸f E | ∃ z ∈ Ô E, y = c * z} ∈ nhds 0 :=
     mem_nhds_zero_finAdele_iff.mpr ⟨c, hc, fun z hz ↦ ⟨z, hz, rfl⟩⟩
-  have hU : U ∈ nhds y₀ := (continuous_sub_right y₀).tendsto' y₀ 0 (sub_self y₀) h_zero
-  refine ⟨U, hU, fun x x' ⟨z, hz, hx⟩ ⟨z', hz', hx'⟩ ↦ algebraMap_mem_Ô.mp ?_⟩
+  have hU : integralMultipleNeighborhood y₀ c ∈ nhds y₀ := (continuous_sub_right y₀).tendsto' y₀ 0 (sub_self y₀) h_zero
+  refine ⟨hU, fun x x' ⟨z, hz, hx⟩ ⟨z', hz', hx'⟩ ↦ algebraMap_mem_Ô.mp ?_⟩
   have h_diff : algebraMap E (𝔸f E) (x - x') = c * (z - z') := by simp [mul_sub, ← hx, ← hx']
   have h_mul : (c : 𝔸f E) * algebraMap E (𝔸f E) ((x - x') / c) = c * (z - z') := by
     rw [← h_diff, ← map_natCast (algebraMap E (𝔸f E)), ← map_mul, mul_div_cancel₀ _ (mod_cast hc)]
   rw [(isUnit_natCast_finAdele hc).mul_left_cancel h_mul]
   exact sub_mem hz hz'
+
+/-- Let `c ≠ 0` be a natural number. Every finite adele `y₀` of a number field `E` has a
+neighbourhood `U` such that `(x - x') / c` is integral for any two elements `x`, `x'` of `E` whose
+images lie in `U`.
+HANDOFF: use `integralMultipleNeighborhood` and `integralMultipleNeighborhood_spec`. -/
+lemma exists_mem_nhds_isIntegral_sub_div {E : Type*} [Field E] [NumberField E] (y₀ : 𝔸f E) {c : ℕ}
+    (hc : c ≠ 0) :
+    ∃ U ∈ nhds y₀, ∀ x x' : E, algebraMap E (𝔸f E) x ∈ U → algebraMap E (𝔸f E) x' ∈ U →
+      IsIntegral ℤ ((x - x') / c) := by
+  exact ⟨_, integralMultipleNeighborhood_spec y₀ hc⟩
 
 @[simp]
 lemma finAdele_mul_apply (x y : 𝔸f E) (w : HeightOneSpectrum (𝓞 E)) : (x * y) w = x w * y w := rfl
@@ -822,7 +854,8 @@ lemma denseRange_algebraMap_finAdele : DenseRange ((↑) : E → 𝔸f E) := by
     refine (Subtype.dense_iff.1 denseRange_algebraMap_Ô).trans (closure_mono ?_)
     rintro _ ⟨_, ⟨b, rfl⟩, rfl⟩
     exact ⟨b, rfl⟩
-  obtain ⟨N, hN, hx⟩ := exists_forall_mul_mem_Ô fun _ : Unit ↦ x
+  let N := minimumCommonDenominator (fun _ : Unit ↦ x)
+  obtain ⟨hN, hx⟩ := minimumCommonDenominator_spec (fun _ : Unit ↦ x)
   exact (C.smul_mem_iff (cast_ne_zero.2 hN : (N : E) ≠ 0)).1
     (by simpa [cast_smul_eq_nsmul] using h_int (hx ()))
 

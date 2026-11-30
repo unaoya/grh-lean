@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.Construction.WeilMatrixCoefficients
 public import Lib.SiegelWeil.Formula.WeilRange
 public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
 
@@ -108,12 +109,6 @@ translation. -/
 def cosetTerm (M : ℕ) (b : AutChar E) (A : Set (FinPlace E)) {e : GInf E s → ℂ} (y' y : S.Form e)
     (γ : Gf E n ⧸ localLevel n A) : ℂ :=
   vacuumCoeff M b (cosetRep γ : Gf E n) * inner ℂ y' (S.formRep e (cosetRep γ) y)
-
-/-- The matrix coefficient `g ↦ ⟨f', ω(g, 1) f⟩` of the twisted Weil representation
-`ω = pairWeil S T 1 b`. The argument `f'` defaults to `f`: `weilMatrixCoeff b f` is the function
-`g ↦ weilMatrixCoeff b f f g`. -/
-abbrev weilMatrixCoeff (b : AutChar E) (f : 𝒮 (S.hom T)) (f' : 𝒮 (S.hom T) := f) (g : G E s) : ℂ :=
-  dataInner (S.hom T) f' (pairWeil S T 1 b (g, 1) f)
 
 /-- The datum `F` is clean: (a) all signs of `S` agree, or (b) `F` is a datum
 `Ψ ⊗ f = (S.hom T).schrodingerOp A Ψ f`, where `A` is a set of places disjoint from its conjugate,
@@ -351,10 +346,21 @@ lemma graphSplitting_lagrangian_injective :
     Function.Injective fun δ : U S.J ↦ (graphSplitting S δ⁻¹).lagrangian := by
   -- Equal graphs have frames `(δ'⁻¹, -1) = (δ⁻¹, -1) * c`; the lower block forces `c = 1`.
   intro δ δ' h_eq
-  have h_frames : ∃ c : Matrix n n E, (graphSplitting S δ⁻¹).k * c = (graphSplitting S δ'⁻¹).k :=
-    Filling.exists_mul_eq_of_col_mem_range fun i ↦ h_eq.ge ⟨_, mulVec_single_one _ i⟩
+  let P := graphSplitting S δ⁻¹
+  let Q := graphSplitting S δ'⁻¹
+  let solve := (P.lᴴ * (S.sum S.neg).J).mulVecLin
+  let c := Filling.columnPreimages solve Q.k
+  have hc : P.k * c = Q.k :=
+    Filling.columnPreimages_spec solve
+      (fun v ↦ by
+        have h_left : solve (P.k *ᵥ v) = v := by
+          change (P.lᴴ * (S.sum S.neg).J) *ᵥ (P.k *ᵥ v) = v
+          rw [mulVec_mulVec, P.gram_lk, one_mulVec]
+        rw [h_left])
+      (fun i ↦ h_eq.ge ⟨_, mulVec_single_one _ i⟩)
+  have h_frames : ∃ c : Matrix n n E, P.k * c = Q.k := ⟨c, hc⟩
   -- `-coe_units_inv` keeps the inverse of a unit from turning into a matrix inverse.
-  simpa [fromRows_ext_iff, ← Units.ext_iff, -coe_units_inv] using h_frames
+  simpa [P, Q, fromRows_ext_iff, ← Units.ext_iff, -coe_units_inv] using h_frames
 
 /-- For spaces `S`, `T` with data `f`, `f'`, the conjugate theta kernel of `f'` at
 `(g', x)` times the theta kernel of `f` at `(g, x)` is the theta kernel of the pair `S ⊕ S⁻, T` at

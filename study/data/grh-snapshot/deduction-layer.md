@@ -14,8 +14,8 @@
 
 | 定理 | モジュール | 役割 |
 |---|---:|---:|
-| `New.CMType.toIsCMField` | Lib.Adelic.Adeles.Basic | 共有（上界・下界） |
-| `New.CMType.toNumberField` | Lib.Adelic.Adeles.Basic | 共有（上界・下界） |
+| `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 共有（上界・下界） |
+| `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 共有（上界・下界） |
 | `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.enough_forms` | New.Reduction.ShortAndEnough | 上界の根 |
 | `New.Data.hasGap_signsY_paramW` | New.UpperBound.Objects.Rows | 共有（上界・下界） |
@@ -27,7 +27,7 @@
 | `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.mainAmount_nonneg` | New.Reduction.PrimeSums | 推論の段だけ |
-| `New.Data.normSqAt_targetLattice` | New.Reduction.IntegralTargetForms | 共有（下界） |
+| `New.Data.normSqAt_targetLattice` | New.Determinant.Twist.TargetLattice | 共有（下界） |
 | `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough | 上界の根 |
 | `New.TwistedLattice.IndexLe.mono` | New.Reduction.Lattices.TwistedLattice | 推論の段だけ |

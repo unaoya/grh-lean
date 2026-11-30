@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.LinearAlgebra.AdelicPairSplitCore
 public import New.Spanning.RemainingTerms.FramesOverLattice
 public import New.Spanning.Unfolding.Climbing
 
@@ -333,7 +334,7 @@ lemma encard_le_of_vecMul_mem_smul {α π : Type} [Fintype π] {r l : ℕ} {B : 
   -- other `l` basis vectors have `[d] ^ l` classes modulo `d`.
   let e : Fin r ⊕ Fin l ≃ π := equivOfCardEq (by simpa using h_rank)
   obtain ⟨U, hU, rfl⟩ : ∃ U ∈ intGL π (Ô E), m = firstCols e U :=
-    (isValuationPair_Ô.exists_firstCols_iff e).2 hm
+    ((ValuationPairOps.finAdele (E := E)).exists_firstCols_iff e).2 hm
   let W (a : α) : Fin r → 𝔸f E := d⁻¹ • Y a ᵥ* (firstCols e U * A.val)
   let rest (a : α) (i : Fin l) : 𝔸f E := (Y a ᵥ* U.val) (e (.inr i))
   have h_rest_int (a : α) (ha : a ∈ B) : rest a ∈ intVectors (Ô E) (Fin l) := fun i ↦ by

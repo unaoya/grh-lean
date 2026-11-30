@@ -5,7 +5,8 @@ public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.Congruences.LocalLoss.Basic
 public import New.OneLift.TestedForms
 public import New.UpperBound.Divisibility.MarkedPrimes
-public import New.UpperBound.Objects.Rows
+public import New.UpperBound.Objects.ChosenLevelPlaces
+public import New.Foundation.Objects.DescentPairSplitPlaces
 
 /-!
 # Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations
@@ -242,22 +243,6 @@ end New.Selmer
 For the level places L = `D.levelPlaces ϑ`, the chosen places of L are chosen in the sense of
 `New.Data.IsChosen`, lie above p₀ or p₁ and are outside the modulus of ϑ.
 -/
-
-/-- The tame part of a tame character `ϑ` is trivial at every chosen place
-(`New.Data.IsChosen`). -/
-lemma New.Data.TameChar.tamePart_eq_one_of_isChosen {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-    {v : FinPlace D.E} (hv : D.IsChosen v) : ϑ.tamePart v = 1 := by
-  refine ϑ.tamePart_eq_one v fun hQ ↦ ?_
-  -- The places of the modulus `ϑ.Q` are not chosen.
-  obtain ⟨-, h_not_chosen, -⟩ := D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl hQ)
-  exact h_not_chosen hv
-
-/-- Each chosen place of the level places `D.levelPlaces ϑ` is chosen in the sense of
-`New.Data.IsChosen`. -/
-lemma New.Data.isChosen_levelPlaces_chosenPlace {P : Parameters} (D : Data P) (ϑ : D.TameChar)
-    (i : (D.levelPlaces ϑ).ChosenIndex) : D.IsChosen ((D.levelPlaces ϑ).chosenPlace i) := by
-  obtain ⟨k, w, hw, -⟩ := i
-  exact hw
 
 /-- Each chosen place of the level places `D.levelPlaces ϑ` is chosen in the sense of
 `New.Data.IsChosen`, the tame part of `ϑ` is trivial there, and it lies above `p₀` or `p₁`. -/
@@ -725,7 +710,7 @@ structure IsRepOfType extends IsConjSelfDualOfLevel (n := m) D k J S R where
 end AptTupleDefs
 
 /-!
-## Lift settings, label idempotents, and split places off the level
+## Lift settings and label idempotents
 
 Small facts used with a descent pair `O` (`New.DescentPair`) and a tuple `c` of polynomials over the
 residue fields at the places `O.chosenPlace i`. Only `New.Selmer.IsLiftSetting.card_le` and
@@ -806,16 +791,6 @@ lemma IsLiftSetting.range_typeProjection_mem_invtSubmodule {O : DescentPair D.E 
   -- The action of `g` is a scalar multiple of this translation, so both pass through the operator.
   refine (map_smul ..).trans (congrArg _ (map_heckePolyOp (algFormRep _ _ _) x fun u hu ↦ ?_).symm)
   rw [← mul_apply, ← (h_comm u hu).map, mul_apply]
-
-/-- Infinitely many places of `E` are split and are, with their conjugates, outside the places of
-the descent pair `O`. -/
-lemma frequently_isSplit_notMem_places (O : DescentPair D.E r n) :
-    ∃ᶠ w : FinPlace D.E in Filter.cofinite, w.IsSplit ∧ w ∉ O.places.conjClosure := by
-  classical
-  -- Places of prime norm are split and infinite in number; finitely many lie in
-  -- `O.places.conjClosure`.
-  exact frequently_prime_q.mp ((eventually_notMem_star_notMem 1 O.places.toFinset).mono
-    fun w h_off h_prime ↦ ⟨isSplit_of_q_prime h_prime, by grind⟩)
 
 end AptTuples
 

@@ -484,9 +484,10 @@ unitary group `G E s` that is a form of type `e`, where `e` is a function on the
 convolution with `e` when `e` is integrable. Then the complex conjugate `star F` is a form of type
 `star e`. -/
 theorem IsForm.conj (h : V.IsForm e F) : V.IsForm (star e) (star F) := by
-  refine ⟨h.toIsAutomorphic.conj, h.bounded.imp (by simp), fun h_int ↦ funext fun g ↦ ?_⟩
-  have h_fix : realConv e F = F := h.realConv_eq ((starL' ℝ).integrable_comp_iff.1 h_int)
-  simpa [realConv, ← integral_conj] using congrArg (starRingEnd ℂ) (congrFun h_fix g)
+  refine ⟨h.toIsAutomorphic.conj, ⟨formSupNorm F, fun g ↦ ?_⟩, fun h_int ↦ funext fun g ↦ ?_⟩
+  · simpa using h.norm_le_formSupNorm g
+  · have h_fix : realConv e F = F := h.realConv_eq ((starL' ℝ).integrable_comp_iff.1 h_int)
+    simpa [realConv, ← integral_conj] using congrArg (starRingEnd ℂ) (congrFun h_fix g)
 
 /-- Rank one formula. Let `e` be a cusp kernel (a minimal idempotent on G_∞ with the decay
 conditions of `IsCuspKernel`), `F` a form of type `e` (bounded automorphic on G, fixed by right

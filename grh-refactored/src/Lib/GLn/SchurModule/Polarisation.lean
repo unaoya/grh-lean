@@ -15,7 +15,7 @@ module `New.nablaFamily` of semi-invariant polynomials.
 * `New.exists_pairedDetProd_eq_sum_unitary`: for `card p < card n`, a product of determinants
   `det (η τ k * Y τ)` is a combination of unitary translates of one product of powers of minors,
   with coefficients independent of `Y`.
-* `New.exists_forall_eq_mul_map_det_pow`: a linear form `M` that takes the unitary translates of a
+* `New.determinantAverageCoeff_spec`: a linear form `M` that takes the unitary translates of a
   polynomial `q` in square matrices to `t * ∏ τ, det (u τ) ^ c τ` has
   `t = a * M (∏ τ, det (z τ) ^ c τ)`, with `a` depending only on `q` and `c`.
 
@@ -226,17 +226,23 @@ namespace New
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n] [DecidableEq n]
 
-/-- The mean over U(n)^Φ (here `Φ → USign 1`), with a continuous weight `w`, of the translates
-`q (uᵀ z)` of a polynomial `q` in square matrices `z τ` is a polynomial: there is one whose value
-under each linear form `M` is the integral of `w u * M (q (uᵀ z))` for the Haar probability measure
-`volume`. -/
-lemma exists_forall_map_eq_integral_translate (q : MvPolynomial (Φ × n × n) ℂ)
-    {w : (Φ → USign (1 : n → ℤˣ)) → ℂ} (hw : Continuous w) :
-    ∃ mean : MvPolynomial (Φ × n × n) ℂ, ∀ M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ,
-      M mean = ∫ u : Φ → USign (1 : n → ℤˣ), w u *
-        M (aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, (u τ).val.val i j • X (τ, i, k)) q) := by
-  -- The coefficients of `q (uᵀ z)` are the values at `u` of the finitely many coefficients of the
-  -- generic translate `Q`; integrate each of them.
+/-- Integrate the coefficients of the generic translate `q (uᵀ z)` with weight `w`.
+Rewritten from `New.exists_forall_map_eq_integral_translate`. -/
+noncomputable def integralTranslateMean (q : MvPolynomial (Φ × n × n) ℂ)
+    (w : (Φ → USign (1 : n → ℤˣ)) → ℂ) : MvPolynomial (Φ × n × n) ℂ :=
+  let Q : MvPolynomial (Φ × n × n) (MvPolynomial (Φ × n × n) ℂ) :=
+    aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, X (R := ℂ) (τ, i, j) • X (τ, i, k)) q
+  let φ (u : Φ → USign (1 : n → ℤˣ)) : MvPolynomial (Φ × n × n) ℂ →ₐ[ℂ] ℂ :=
+    aeval fun ((τ, i, j) : Φ × n × n) ↦ (u τ).val.val i j
+  ∑ d ∈ Q.support, (∫ u, w u * φ u (Q.coeff d)) • monomial d 1
+
+/-- Evaluating the weighted mean by a linear form gives the integral of its values.
+Rewritten from `New.exists_forall_map_eq_integral_translate`. -/
+lemma integralTranslateMean_spec (q : MvPolynomial (Φ × n × n) ℂ)
+    {w : (Φ → USign (1 : n → ℤˣ)) → ℂ} (hw : Continuous w)
+    (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) :
+    M (integralTranslateMean q w) = ∫ u : Φ → USign (1 : n → ℤˣ), w u *
+      M (aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, (u τ).val.val i j • X (τ, i, k)) q) := by
   let Q : MvPolynomial (Φ × n × n) (MvPolynomial (Φ × n × n) ℂ) :=
     aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, X (R := ℂ) (τ, i, j) • X (τ, i, k)) q
   let φ (u : Φ → USign (1 : n → ℤˣ)) : MvPolynomial (Φ × n × n) ℂ →ₐ[ℂ] ℂ :=
@@ -248,7 +254,7 @@ lemma exists_forall_map_eq_integral_translate (q : MvPolynomial (Φ × n × n) �
       _ = ∑ d ∈ Q.support, φ u (Q.coeff d) • monomial d 1 := by
         conv_lhs => rw [Q.as_sum, map_sum]
         simp [smul_monomial]
-  refine ⟨∑ d ∈ Q.support, (∫ u, w u * φ u (Q.coeff d)) • monomial d 1, fun M ↦ ?_⟩
+  change M (∑ d ∈ Q.support, (∫ u, w u * φ u (Q.coeff d)) • monomial d 1) = _
   have h_cont (d : Φ × n × n →₀ ℕ) :
       Continuous fun u ↦ w u * φ u (Q.coeff d) * M (monomial d 1) := by
     simp only [φ, aeval_def, eval₂_eq']
@@ -283,16 +289,21 @@ lemma eq_smul_det_pow_of_unitary (c : Φ → ℕ) {f : MvPolynomial (Φ × n × 
   simpa [P, eval_rename, Function.comp_def] using
     zariski_dense_unitary (fun τ : Φ ↦ of fun i j : n ↦ z (τ, j, i)) P h_unitary
 
-/-- Averaging over U(n)^Φ = `Φ → USign 1`. Let `q` be a polynomial in square matrices `z τ`. There
-is a number `a` such that every linear form `M` with `M (q (uᵀ z)) = t * ∏ τ, det (u τ) ^ c τ` for
-all unitary `u` has `t = a * M (∏ τ, det (z τ) ^ c τ)`. Here `t = M q`, by `u = 1`, and `det (z τ)`
-is `variableMinor τ id id`. -/
-lemma exists_forall_eq_mul_map_det_pow (c : Φ → ℕ) (q : MvPolynomial (Φ × n × n) ℂ) :
-    ∃ a : ℂ, ∀ (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) (t : ℂ),
-      (∀ u : Φ → USign (1 : n → ℤˣ),
-        M (aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, (u τ).val.val i j • X (τ, i, k)) q) =
-          t * ∏ τ : Φ, (u τ).val.val.det ^ c τ) →
-      t = a * M (∏ τ : Φ, variableMinor τ id id ^ c τ) := by
+/-- The average of `q` on transposed unitary matrices with the inverse determinant weight.
+Rewritten from `New.exists_forall_eq_mul_map_det_pow`. -/
+noncomputable def determinantAverageCoeff (c : Φ → ℕ) (q : MvPolynomial (Φ × n × n) ℂ) : ℂ :=
+  ∫ u : Φ → USign (1 : n → ℤˣ), (∏ τ : Φ, (u⁻¹ τ).val.val.det ^ c τ) *
+    aeval (fun ((τ, i, j) : Φ × n × n) ↦ (u τ).val.val j i) q
+
+/-- A linear form with determinant character on the translates of `q` factors through the
+determinant polynomial with coefficient `determinantAverageCoeff c q`.
+Rewritten from `New.exists_forall_eq_mul_map_det_pow`. -/
+lemma determinantAverageCoeff_spec (c : Φ → ℕ) (q : MvPolynomial (Φ × n × n) ℂ)
+    (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) (t : ℂ)
+    (hM : ∀ u : Φ → USign (1 : n → ℤˣ),
+      M (aeval (fun ((τ, j, k) : Φ × n × n) ↦ ∑ i : n, (u τ).val.val i j • X (τ, i, k)) q) =
+        t * ∏ τ : Φ, (u τ).val.val.det ^ c τ) :
+    t = determinantAverageCoeff c q * M (∏ τ : Φ, variableMinor τ id id ^ c τ) := by
   -- The mean of `χ u⁻¹ • q (uᵀ z)` over the group, with `χ u = ∏ τ, det (u τ) ^ c τ`, has value `t`
   -- under `M`. Its value at a unitary `xᵀ` is `a * χ x`, so it is `a` times the product of
   -- determinants.
@@ -301,8 +312,8 @@ lemma exists_forall_eq_mul_map_det_pow (c : Φ → ℕ) (q : MvPolynomial (Φ ×
     simp [χ, mul_pow, Finset.prod_mul_distrib]
   have hχ_inv (u : Φ → USign (1 : n → ℤˣ)) : χ u⁻¹ * χ u = 1 := by
     simpa [χ] using (hχ_mul u⁻¹ u).symm
-  obtain ⟨mean, h_mean⟩ :=
-    exists_forall_map_eq_integral_translate q (w := fun u ↦ χ u⁻¹) (by fun_prop)
+  let mean := integralTranslateMean q (fun u ↦ χ u⁻¹)
+  have h_mean := integralTranslateMean_spec q (w := fun u ↦ χ u⁻¹) (by fun_prop)
   let value (x : Φ → USign (1 : n → ℤˣ)) : MvPolynomial (Φ × n × n) ℂ →ₐ[ℂ] ℂ :=
     aeval fun ((τ, i, j) : Φ × n × n) ↦ (x τ).val.val j i
   let a : ℂ := ∫ u, χ u⁻¹ * value u q
@@ -320,9 +331,9 @@ lemma exists_forall_eq_mul_map_det_pow (c : Φ → ℕ) (q : MvPolynomial (Φ ×
         linear_combination -(χ u⁻¹ * value (x * u) q) * hχ_inv x
       _ = a * χ x := by
         rw [integral_mul_const, integral_mul_left_eq_self fun u ↦ χ u⁻¹ * value u q]
-  refine ⟨a, fun M t hM ↦ ?_⟩
+  change t = a * M (∏ τ : Φ, variableMinor τ id id ^ c τ)
   calc t = ∫ u, χ u⁻¹ * (t * χ u) := by simp [mul_left_comm _ t, hχ_inv]
-    _ = M mean := by simp only [h_mean, hM, χ]
+    _ = M mean := by simpa only [hM] using (h_mean M).symm
     _ = a * M (∏ τ : Φ, variableMinor τ id id ^ c τ) := by
       simp [eq_smul_det_pow_of_unitary c h_value]
 

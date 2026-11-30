@@ -31,9 +31,9 @@ jet の評価の頂点：⓪ `exists_hasNormalForm`（準備：正規形（フ�
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:184 | thm | 34 | ⓪③③′ | 9 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:245 | thm | 40 | ⓪ | 12 | indexLe_normalizedPoincare |
 | `localSourceModule_spec` | New.UpperBound.Divisibility.LocalDivisibility:425 | thm | 80 | ⓪③③′ | 31 | indexLe_normalizedPoincare |
-| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:296 | thm | 68 | ⓪ | 14 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:960 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1078 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
+| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:297 | thm | 68 | ⓪ | 14 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:961 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1079 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
 | `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:66 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
 | `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ArchimedeanSize:221 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
 | `weylNormSq_compositeLift_le` | New.UpperBound.Size.ArchimedeanSize:430 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
@@ -116,7 +116,7 @@ flowchart TD
 | `exists_isTestForm_le_norm_inner_trivialLift` | New.OneLift.HeckeValues.TwistedValueHeights:738 | thm | 161 | ⓪①④ | 30 |
 | `heightLe_inv_heckeValueProd_div` | New.OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 37 | ⓪①②④ | 8 |
 | `heightLe_inv_ratio` | New.OneLift.HeckeValues.TwistedValueHeights:900 | thm | 116 | ⓪①②④ | 45 |
-| `heightLe_liftDeterminant_ratio` | New.OneLift.LiftVolumeHeight:746 | thm | 56 | ⓪①②④ | 34 |
+| `heightLe_liftDeterminant_ratio` | New.OneLift.LiftVolumeHeight:771 | thm | 56 | ⓪①②④ | 34 |
 
 ```mermaid
 flowchart TD

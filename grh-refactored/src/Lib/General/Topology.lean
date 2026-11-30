@@ -90,20 +90,27 @@ lemma ZMod.index_zpowers_unitOfCoprime_five (k : ℕ) (h_coprime : Nat.Coprime 5
     rw [Nat.card_zpowers, ← orderOf_units, coe_unitOfCoprime, Nat.cast_ofNat, orderOf_five]
   exact Nat.mul_right_cancel card_pos <| by rw [index_mul_card, card_units, card_powers]
 
-/-- A continuous character κ of Γ with values in 1 + 4ℤ_ℓ admits a continuous character μ with
-ker μ ≤ ker κ whose image modulo every ℓ^(k+2) is cyclic: κ itself for odd ℓ, κ² for ℓ = 2. -/
-lemma New.Selmer.exists_isCyclic_range_toZModPow {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+/-- Square the p-adic character in the exceptional prime `2`, and keep it otherwise.
+Rewritten from `New.Selmer.exists_isCyclic_range_toZModPow`. -/
+noncomputable def New.Selmer.cyclicReductionChar {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+    (κ : Γ →* ℤ_[ℓ]ˣ) : Γ →* ℤ_[ℓ]ˣ :=
+  if ℓ = 2 then κ ^ 2 else κ
+
+/-- The normalized character has cyclic reductions and its kernel is contained in the original one. -/
+lemma New.Selmer.cyclicReductionChar_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
-    ∃ μ : Γ →* ℤ_[ℓ]ˣ,
-      (∀ k : ℕ, IsCyclic ((Units.map
-        (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom).comp μ).range) ∧
-      Continuous μ ∧ μ.ker ≤ κ.ker := by
+    (∀ k : ℕ, IsCyclic ((Units.map
+        (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom).comp (cyclicReductionChar κ)).range) ∧
+    Continuous (cyclicReductionChar κ) ∧ (cyclicReductionChar κ).ker ≤ κ.ker := by
   obtain hℓ | rfl := em' (ℓ = 2)
   · -- A subgroup of the cyclic group (ℤ/ℓ^(k+2))ˣ is cyclic.
     have (n : ℕ) : IsCyclic (ZMod (ℓ ^ n))ˣ := isCyclic_units_of_prime_pow ℓ Fact.out hℓ n
-    exact ⟨κ, fun k ↦ inferInstance, hκ, le_rfl⟩
-  refine ⟨κ ^ 2, fun k ↦ ?_, by fun_prop, fun g hg ↦ ?_⟩
+    have h_char : cyclicReductionChar κ = κ := by simp [cyclicReductionChar, hℓ]
+    rw [h_char]
+    exact ⟨fun k ↦ inferInstance, hκ, le_rfl⟩
+  rw [show cyclicReductionChar κ = κ ^ 2 from rfl]
+  refine ⟨fun k ↦ ?_, by fun_prop, fun g hg ↦ ?_⟩
   · -- The powers of 5 have index 2 in (ℤ/2^(k+2))ˣ, so they contain all squares.
     have h_five : Nat.Coprime 5 (2 ^ (k + 2)) := by bound
     refine isCyclic_of_le (H' := zpowers (unitOfCoprime 5 h_five)) ?_
@@ -129,7 +136,8 @@ lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.P
   -- and an open S ≥ ker κ holds the kernel of μ modulo ℓ^(k+2) for large k.
   let red (k : ℕ) : ℤ_[ℓ]ˣ →* (ZMod (ℓ ^ (k + 2)))ˣ :=
     Units.map (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom
-  obtain ⟨μ, μ_cyclic, μ_cont, μ_ker⟩ := exists_isCyclic_range_toZModPow κ hκ hκ_four
+  let μ := cyclicReductionChar κ
+  obtain ⟨μ_cyclic, μ_cont, μ_ker⟩ := cyclicReductionChar_spec κ hκ hκ_four
   have exists_gen (k : ℕ) : ∃ γ : Γ, ∀ g : Γ,
       ∃ n : ℤ, (red k).comp μ γ ^ n = (red k).comp μ g := by
     obtain ⟨⟨_, γ, rfl⟩, hγ⟩ := (μ_cyclic k).exists_generator

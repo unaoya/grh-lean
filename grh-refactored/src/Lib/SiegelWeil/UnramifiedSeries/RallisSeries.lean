@@ -339,9 +339,7 @@ lemma isForm_rallisSeries {S : Space E n s} (h_rank : 2 * card n < card m)
     (h_level : HasLevel y (stdLevel E n ⊓ supportedOn n A)) :
     S.IsForm e (rallisSeries (card m) b A y) where
   toIsAutomorphic := isAutomorphic_rallisSeries h_rank hb hy.toIsAutomorphic hy.bounded h_level
-  bounded := by
-    obtain ⟨C, hC⟩ := hy.bounded
-    exact ⟨_, norm_rallisSeries_le h_rank b A hC⟩
+  bounded := ⟨_, norm_rallisSeries_le h_rank b A hy.norm_le_formSupNorm⟩
   realConv_eq he := by
     rw [realConv_rallisSeries h_rank b A hy.isBoundedMeasurable he, hy.realConv_eq he]
 

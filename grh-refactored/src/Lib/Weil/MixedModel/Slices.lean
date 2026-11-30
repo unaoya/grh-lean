@@ -87,13 +87,10 @@ Rewritten from `vacuumFactor`. -/
 lemma vacuumSliceScalar_spec (h : D.IsAdapted 1 t) :
     vacuumSliceScalar D ≠ 0 ∧ ∀ x : p → 𝔸 E, D.slice x V.vacElem =
       (vacuumSliceScalar D * (‖vacuumFn (t.valᴴ *ᵥ x)‖ : ℂ) ^ 2) • V₀.vacElem := by
-  obtain ⟨c, hc, hslice⟩ := h.slice_omega_vacElem
-  have hzero : D.slice 0 V.vacElem = c • V₀.vacElem := by
-    simpa [vacuumFn] using hslice 0
-  have heq : vacuumSliceScalar D = c := by
-    simp [vacuumSliceScalar, hzero, map_smul, dataInner_vacElem_vacElem]
-  rw [heq]
-  exact ⟨hc, fun x ↦ by simpa using hslice x⟩
+  have hc : vacuumSliceScalar D = D.sliceVacuumCoefficient 1 := by
+    simp [vacuumSliceScalar, sliceVacuumCoefficient, mixedVacuumCoefficient]
+  rw [hc]
+  exact ⟨h.sliceVacuumCoefficient_ne_zero, fun x ↦ by simpa using h.sliceVacuumCoefficient_spec x⟩
 
 /-- The vacuum coefficient as a unit for a splitting adapted at `1`.
 Rewritten from `vacuumFactor`. -/
@@ -129,14 +126,15 @@ lemma eq_of_integrated_zeroTerm_eq (hD : D.IsAdapted 1 t) {v u : fockSpace (real
 /-- The mixed Schrödinger–Fock model at the infinite places of a splitting `D` adapted at `1` in
 the basis `t`. Its three blocks of directions are the real parts of `l tᴴ⁻¹`, `ι` and `k t`. The
 slice at `a` is the translation by `l tᴴ⁻¹ a` followed by the map of Fock spaces that the zero term
-induces (`New.Space.Splitting.IsAdapted.exists_apply_zero_omega_integrated_eq`). -/
+induces (`New.Space.Splitting.fockSlice`). -/
 @[local simp]
 noncomputable def _root_.New.Space.Splitting.IsAdapted.mixedModel (h : D.IsAdapted 1 t) :
     MixedModel (realSigns E s) (realSigns E s₀) (InfinitePlace E × p) := by
   -- `T` is the map of Fock spaces with `D.zeroTerm (V.integrated v f) = V₀.integrated (T v)
   -- (D.zeroTerm (V.projReal f))` (`hT`). The two laws of `slice` are tested against such vectors by
   -- `eq_of_integrated_zeroTerm_eq`.
-  choose T hT_raw using h.exists_apply_zero_omega_integrated_eq D.isMixedLaw_slice
+  let T := D.fockSlice 1 t
+  have hT_raw := h.fockSlice_spec D.isMixedLaw_slice
   have hT (v : fockSpace (realSigns E s)) (f : 𝒮 V) :
       D.zeroTerm (V.integrated v f) = V₀.integrated (T v) (D.zeroTerm (V.projReal f)) := by
     simpa [↓ Splitting.slice] using hT_raw v f
@@ -180,8 +178,8 @@ of the projection of `f` on the real vacuum. -/
 lemma zeroTerm_integrated (hD : D.IsAdapted 1 t) (v : fockSpace (realSigns E s)) (f : 𝒮 V) :
     D.zeroTerm (V.integrated v f) =
       V₀.integrated (hD.mixedModel.slice 0 v) (D.zeroTerm (V.projReal f)) := by
-  -- at the point `0` the slice is the map chosen in `mixedModel`
-  simpa [↓ slice] using (hD.exists_apply_zero_omega_integrated_eq isMixedLaw_slice).choose_spec v f
+  -- At the point `0` the slice is the integral used in `mixedModel`.
+  simpa [↓ slice] using hD.fockSlice_spec isMixedLaw_slice v f
 
 /-- If `D` is adapted at `1` in the basis `t`, the mixed term at `(t⁻¹)ᴴ x` of `v ⊗ f` (written
 `V.integrated v f`) is `v' ⊗ f'`, where `v'` is the slice of `v` in the real mixed model at the

@@ -23,7 +23,7 @@ and the formula of Chowla and Selberg for the areas of the conjugate lattices.
   number is odd.
 * `New.QuadField.eulerProd_one_eq_zeta_mul`: `ζ_K(s) = ζ(s) L(s, χ)` for real `s > 1`, with `χ` the
   Legendre symbol modulo `d`.
-* `New.CMLattice.IsComplexMultiplicationData`, `New.CMLattice.complex_multiplication_theta`: the
+* `New.CMLattice.IsComplexMultiplicationData`, `New.CMLattice.exists_complexMultiplicationData`: the
   action of `σ` on the translates of `θ` by torsion points is given by one finite adele of `K`, if
   the lattice is `Ω₀ 𝓞_K`.
 * `New.CMLattice.sum_kronecker_terms`: Kronecker's limit formula summed over the class group.
@@ -256,20 +256,37 @@ open Complex NumberField Real FractionalIdeal Finset Prod QuadField ClassGroup I
 
 variable {d : ℕ} [PrimeSevenModEight d]
 
-/-- The lattice of a CM lattice `D` is `w 𝔠²` for a nonzero number `w` and a nonzero integral ideal
-`𝔠` of `K = ℚ(√-d)`, because every ideal class of `K` is a square. -/
-lemma CMLattice.exists_latticeModule_eq_scaledIdeal_sq (D : CMLattice d) :
-    ∃ (w : ℂˣ) (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))),
-      D.latticeModule = scaledIdeal d (w, FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2) := by
-  -- The lattice is `v 𝔞`; take `𝔠` with `𝔠²` in the class of `𝔞`, so that `u 𝔠² / 𝔞` fixes `v 𝔞`.
-  obtain ⟨⟨v, 𝔞⟩, hD⟩ := D.exists_latticeModule_eq_scaledIdeal
+/-- An integral ideal representing a square root of the class of the CM lattice, together with
+a principal generator for the resulting ideal ratio.
+Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+lemma CMLattice.exists_squareIdealGenerator (D : CMLattice d) :
+    ∃ (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ),
+      toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ =
+        FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2 / D.latticeScaleAndIdeal.2 := by
+  let 𝔞 := D.latticeScaleAndIdeal.2
   obtain ⟨𝔠, h𝔠 : ClassGroup.mk0 𝔠 ^ 2 = .mk _ 𝔞⟩ :=
     classGroup_sq_bijective.surjective.comp mk0_surjective (.mk _ 𝔞)
   have h_class : ClassGroup.mk (QuadField d) (FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2 / 𝔞) = 1 := by
     rw [map_div, map_pow, ClassGroup.mk_mk0, h𝔠, div_self']
-  obtain ⟨u, hu⟩ := exists_eq_scaledIdeal_mul_of_mk_eq_one h_class (scaledIdeal d (v, 𝔞))
-  refine ⟨u * v, 𝔠, ?_⟩
-  rw [hD, hu, ← map_mul, Prod.mk_mul_mk, div_mul_cancel]
+  exact ⟨𝔠, exists_principalGenerator_of_mk_eq_one h_class⟩
+
+/-- The scale of the square of the supplied integral ideal.
+Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+noncomputable def CMLattice.squareIdealScale (D : CMLattice d) (γ : (QuadField d)ˣ) : ℂˣ :=
+  principalInverseScale γ * D.latticeScaleAndIdeal.1
+
+/-- Scaling the square ideal recovers the lattice of the CM curve.
+Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+lemma CMLattice.squareIdealScale_spec (D : CMLattice d)
+    {𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))} {γ : (QuadField d)ˣ}
+    (hγ : toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ =
+      FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2 / D.latticeScaleAndIdeal.2) :
+    D.latticeModule = scaledIdeal d (D.squareIdealScale γ, FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2) := by
+  let v := D.latticeScaleAndIdeal.1
+  let 𝔞 := D.latticeScaleAndIdeal.2
+  have hD : D.latticeModule = scaledIdeal d (v, 𝔞) := D.latticeScaleAndIdeal_spec
+  have hu := principalInverseScale_spec hγ (scaledIdeal d (v, 𝔞))
+  rw [hD, hu, ← map_mul, Prod.mk_mul_mk, div_mul_cancel, CMLattice.squareIdealScale]
 
 /-- Let `d` be a prime congruent to 7 mod 8 and `K = ℚ(√-d)`. Let the lattice of the CM lattice `C`
 be `Ω₀ 𝓞_K`, let `σ` be an automorphism of `ℂ` over `K`, and let the lattice of the conjugate curve
@@ -299,9 +316,10 @@ lemma CMLattice.exists_finAdele_taylorVia_twistedTranslate_theta (C : CMLattice 
       ∃ b : QuadField d, ι b ∈ (fun z ↦ (e : QuadField d)⁻¹ • z) '' Ô (QuadField d) ∧
         Ω * b ∈ D.Λ ∧ ∀ x ∈ S, taylorVia σ (C.twistedTranslate 1 (x * Ω₀) C.θ) =
           taylorAtZero (D.twistedTranslate 1 (x * (Ω * b)) D.θ) := by
-    obtain ⟨v, hv, h_translate⟩ := C.exists_taylorVia_twistedTranslate_theta D σ
+    obtain ⟨n, w, hv, h_translate⟩ := C.exists_transportedThetaPeriod D σ
       (C.galConjugate_a₁ σ) Ω₀ (by simp [h₀, mem_scaledIdeal, quadInt]) S
-    obtain ⟨a, rfl⟩ := h_le v hv
+    obtain ⟨a, ha⟩ := h_le (2 * (n : ℂ) ^ 2 * w) hv
+    rw [← ha] at hv h_translate
     exact ⟨a / e, ⟨ι a, coe_mem_Ô a, by simp [ι, Algebra.smul_def, div_eq_inv_mul]⟩, hv,
       h_translate⟩
   choose b hb_compact hb_period hb using h_period
@@ -313,7 +331,8 @@ lemma CMLattice.exists_finAdele_taylorVia_twistedTranslate_theta (C : CMLattice 
   -- modulo `2 m e`.
   obtain ⟨m, hm_ne, hm⟩ : ∃ m : ℕ, m ≠ 0 ∧ IsIntegral ℤ ((m : QuadField d) * x) := by
     simpa [← algebraMap_mem_Ô] using exists_forall_mul_mem_Ô ![ι x]
-  obtain ⟨U, hU, hU_int⟩ := exists_mem_nhds_isIntegral_sub_div (β * ι x)
+  let U := integralMultipleNeighborhood (β * ι x) (2 * m * e)
+  obtain ⟨hU, hU_int⟩ := integralMultipleNeighborhood_spec (β * ι x)
     (show 2 * m * e ≠ 0 by positivity)
   refine ⟨U, hU, fun x' hx' ↦ ?_⟩
   have h_freq : ∃ᶠ S in .atTop, ι (b S) * ι x ∈ U :=
@@ -355,6 +374,13 @@ structure CMLattice.IsComplexMultiplicationData (C : CMLattice d) (σ : Gal(ℂ/
         taylorVia σ (C.twistedTranslate 1 (x * Ω₀) C.θ) =
           taylorAtZero ((C.galConjugate σ).twistedTranslate 1 (x' * Ω) (C.galConjugate σ).θ)
 
+/-- The period of the conjugate lattice, computed from a square ideal and its ratio generator.
+Rewritten from `New.CMLattice.complex_multiplication_theta`. -/
+noncomputable def CMLattice.squareIdealPeriod (D : CMLattice d)
+    (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ) : ℂˣ :=
+  D.squareIdealScale γ * Units.mk0 ((𝔠.val.absNorm : ℕ) : ℂ)
+    (Nat.cast_ne_zero.mpr (Ideal.absNorm_ne_zero_of_nonZeroDivisors 𝔠))
+
 /-- Complex multiplication for theta functions, for `d` a prime `≡ 7 (mod 8)` and `K = ℚ(√-d)`. Let
 the lattice of `C` be `Ω₀ 𝓞_K` and let `σ` be an automorphism of `ℂ` over `K`. There are a number
 `Ω`, a nonzero integral ideal `𝔠` and a finite adele `β` of `K` such that
@@ -364,24 +390,26 @@ that for each `x ∈ K` and each `x' ∈ K` close enough to `β x` in the finite
 Taylor series of the translate of `θ` by `x Ω₀` to that of the translate by `x' Ω` of the theta
 function of the conjugate curve. A case of the main theorem of complex multiplication (Shimura,
 Introduction to the arithmetic theory of automorphic functions, 1971, Theorem 5.4), without the
-reciprocity law. -/
-lemma CMLattice.complex_multiplication_theta (C : CMLattice d) (σ : Gal(ℂ/QuadField d)) {Ω₀ : ℂˣ}
+reciprocity law.
+Rewritten from `New.CMLattice.complex_multiplication_theta`. -/
+lemma CMLattice.exists_complexMultiplicationData (C : CMLattice d) (σ : Gal(ℂ/QuadField d)) {Ω₀ : ℂˣ}
     (h₀ : C.latticeModule = scaledIdeal d (Ω₀, 1)) :
-    ∃ (Ω : ℂˣ) (𝔠 : Ideal (𝓞 (QuadField d))) (β : 𝔸f (QuadField d)),
-      C.IsComplexMultiplicationData σ Ω₀ Ω 𝔠 β := by
+    ∃ (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ) (β : 𝔸f (QuadField d)),
+      C.IsComplexMultiplicationData σ Ω₀ ((C.galConjugate σ).squareIdealPeriod 𝔠 γ) 𝔠.val β := by
   -- The lattice of the conjugate curve `D` is `w 𝔠²`; with `n = N(𝔠)` take `Ω = w n` and `e = n`.
   let D : CMLattice d := C.galConjugate σ
-  obtain ⟨w, ⟨𝔠, h𝔠⟩, hw : D.latticeModule =
-      scaledIdeal d (w, FractionalIdeal.mk0 (QuadField d) ⟨𝔠, h𝔠⟩ ^ 2)⟩ :=
-    D.exists_latticeModule_eq_scaledIdeal_sq
+  obtain ⟨⟨𝔠, h𝔠⟩, γ, hγ⟩ := D.exists_squareIdealGenerator
+  let w := D.squareIdealScale γ
+  have hw : D.latticeModule = scaledIdeal d (w, FractionalIdeal.mk0 (QuadField d) ⟨𝔠, h𝔠⟩ ^ 2) :=
+    D.squareIdealScale_spec hγ
   have hn : 𝔠.absNorm ≠ 0 := Ideal.absNorm_ne_zero_of_nonZeroDivisors ⟨𝔠, h𝔠⟩
-  let Ω : ℂˣ := w * Units.mk0 (𝔠.absNorm : ℂ) (mod_cast hn)
+  let Ω := D.squareIdealPeriod ⟨𝔠, h𝔠⟩ γ
   have h_lattice (z : ℂ) :
       z ∈ D.Λ ↔ ∃ a ∈ 𝔠 ^ 2, Ω.val * ((a : QuadField d) / 𝔠.absNorm : QuadField d) = z := by
     have h_mem : z ∈ D.Λ ↔ ∃ a ∈ 𝔠 ^ 2, (w : ℂ) * (a : QuadField d) = z := by
       change z ∈ D.latticeModule ↔ _
       simp [hw, mem_scaledIdeal, ← coeIdeal_pow]
-    simpa [Ω, mul_assoc, mul_div_cancel₀, hn] using h_mem
+    simpa [Ω, CMLattice.squareIdealPeriod, w, mul_assoc, mul_div_cancel₀, hn] using h_mem
   have h_multiple : Ω.val * 𝔠.absNorm ∈ D.Λ :=
     (h_lattice _).2 ⟨_, Ideal.pow_mem_pow 𝔠.absNorm_mem 2, by simp [sq, hn]⟩
   have h_le (v : ℂ) (hv : v ∈ D.Λ) :
@@ -390,8 +418,8 @@ lemma CMLattice.complex_multiplication_theta (C : CMLattice d) (σ : Gal(ℂ/Qua
   obtain ⟨β, hβ⟩ := C.exists_finAdele_taylorVia_twistedTranslate_theta σ h₀ hn h_multiple h_le
   -- The area of `w 𝔠²` is `|w|² N(𝔠)² √d / 2`.
   have h_area : D.area = ‖Ω.val‖ ^ 2 * √d / 2 := by
-    simp [area_eq_of_eq_scaledIdeal hw, Ω, field, coeIdeal_absNorm]
-  exact ⟨Ω, 𝔠, β,
+    simp [area_eq_of_eq_scaledIdeal hw, Ω, CMLattice.squareIdealPeriod, w, field, coeIdeal_absNorm]
+  exact ⟨⟨𝔠, h𝔠⟩, γ, β,
     { ideal_ne_bot := nonZeroDivisors.ne_zero h𝔠
       mem_lattice_iff := h_lattice
       area_eq := h_area
@@ -664,7 +692,9 @@ lemma CMLattice.prod_area_mul_norm_disc_galConjugate (σ : Gal(ℂ/QuadField d))
       ((C.galConjugate σ).area * ‖σ u‖ ^ 2) ^ classNumber (QuadField d) := by
   -- The conjugate of `D 𝒞` has the lattice `σ(μ 𝒞) • 𝔠 𝒞 • Λ^σ`, hence the area
   -- `|σ(μ 𝒞)|² N(𝔠 𝒞) area (Λ^σ)`, and the norms have product `1`. Compare sixth powers.
-  obtain ⟨x, hx⟩ := (C.galConjugate σ).exists_latticeModule_eq_scaledIdeal
+  let x := (C.galConjugate σ).latticeScaleAndIdeal
+  have hx : (C.galConjugate σ).latticeModule = scaledIdeal d x :=
+    (C.galConjugate σ).latticeScaleAndIdeal_spec
   set A : ℝ := (C.galConjugate σ).area with hA
   have hA_pos : 0 < A := area_pos _
   have h_area (𝒞 : ClassGroup (𝓞 (QuadField d))) :
@@ -719,7 +749,9 @@ lemma CMLattice.chowla_selberg (C : CMLattice d) :
       prod_norm_eq_one (A := fun _ ↦ C) hD h_prod]
   -- the conjugates `E 𝒞` of the `D 𝒞` lie one in each class
   let E (𝒞 : ClassGroup (𝓞 (QuadField d))) : CMLattice d := (D 𝒞).galConjugate σ
-  obtain ⟨x, hx⟩ := (C.galConjugate σ).exists_latticeModule_eq_scaledIdeal
+  let x := (C.galConjugate σ).latticeScaleAndIdeal
+  have hx : (C.galConjugate σ).latticeModule = scaledIdeal d x :=
+    (C.galConjugate σ).latticeScaleAndIdeal_spec
   have hE (𝒞 : ClassGroup (𝓞 (QuadField d))) :
       (E 𝒞).latticeModule = scaledIdeal d (((μ 𝒞).map σ, 𝔠 𝒞) * x) := by
     rw [latticeModule_galConjugate_eq_mul σ (hD 𝒞), hx, map_mul]

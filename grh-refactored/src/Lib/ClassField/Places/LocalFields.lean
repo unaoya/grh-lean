@@ -624,28 +624,73 @@ end LocalExtension
 /-!
 ## Unramified characters with a given value at Frobenius
 
-* `New.exists_openNormalSubgroup_apply_eq`: a continuous map from `Γ × Y` (`Γ` a Galois group as in
-  `New.IsProGalois`, `Y` compact) to a discrete space satisfies `f (u, y) = f (1, y)` on an open
-  normal subgroup.
+* `New.openNormalTranslationStabilizer`: the open normal core of the right-translation stabilizer
+  of a continuous map from `Γ × Y` (both factors compact) to a discrete space.
 -/
+
+section TranslationStabilizers
+
+variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
+
+/-- The right translations of the first coordinate that preserve every value of `f`.
+Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+def rightTranslationStabilizer {Y X : Type*} (f : Γ × Y → X) : Subgroup Γ where
+  carrier := {u | ∀ g y, f (g * u, y) = f (g, y)}
+  one_mem' := by simp
+  mul_mem' {u v} hu hv := fun g y ↦ by
+    rw [← mul_assoc, hv (g * u) y, hu g y]
+  inv_mem' {u} hu := fun g y ↦ by
+    simpa [mul_assoc] using (hu (g * u⁻¹) y).symm
+
+/-- The normal core of the translation stabilizer is open by compactness of the directions
+in which translation invariance must hold.
+Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+lemma isOpen_normalCore_rightTranslationStabilizer {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
+    [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
+    {f : Γ × Y → X} (hf : Continuous f) :
+    IsOpen (↑(rightTranslationStabilizer f).normalCore : Set Γ) := by
+  let lhs : Γ × (Γ × Γ × Y) → X := fun p ↦
+    f (p.2.2.1 * (p.2.1 * p.1 * p.2.1⁻¹), p.2.2.2)
+  let rhs : Γ × (Γ × Γ × Y) → X := fun p ↦ f (p.2.2.1, p.2.2.2)
+  have hlhs : Continuous lhs := by dsimp [lhs]; fun_prop
+  have hrhs : Continuous rhs := by dsimp [rhs]; fun_prop
+  have hclosed : IsClosed {p | lhs p ≠ rhs p} :=
+    (isClosed_discrete {p : X × X | p.1 ≠ p.2}).preimage (hlhs.prodMk hrhs)
+  convert (isClosedMap_fst_of_compactSpace _ hclosed).isOpen_compl using 1
+  ext u
+  change (∀ b g y, f (g * (b * u * b⁻¹), y) = f (g, y)) ↔
+    ¬∃ p : Γ × (Γ × Γ × Y), lhs p ≠ rhs p ∧ p.1 = u
+  constructor
+  · rintro h ⟨⟨_, b, g, y⟩, he, rfl⟩
+    exact he (h b g y)
+  · intro h b g y
+    by_contra he
+    exact h ⟨(u, b, g, y), he, rfl⟩
+
+/-- The largest normal subgroup acting by translations preserving every value of `f`.
+Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+def openNormalTranslationStabilizer {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
+    [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
+    {f : Γ × Y → X} (hf : Continuous f) : OpenNormalSubgroup Γ where
+  toSubgroup := (rightTranslationStabilizer f).normalCore
+  isOpen' := isOpen_normalCore_rightTranslationStabilizer hf
+
+/-- In particular a translation in the normal core preserves the slice through the identity.
+Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+lemma openNormalTranslationStabilizer_spec {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
+    [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
+    {f : Γ × Y → X} (hf : Continuous f) :
+    ∀ u ∈ openNormalTranslationStabilizer hf, ∀ y, f (u, y) = f (1, y) := by
+  intro u hu y
+  have h := (rightTranslationStabilizer f).normalCore_le hu
+  simpa only [one_mul] using h 1 y
+
+end TranslationStabilizers
 
 section UnramifiedCharacters
 
 variable {Γ Ω k : Type*} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A]
-
-/-- For the Galois group `Γ` of `Ω` over `k` (`New.IsProGalois`), a compact space `Y`, a discrete
-space `X` and a continuous `f : Γ × Y → X`, there is an open normal subgroup `U` of `Γ` with
-`f (u, y) = f (1, y)` for all `u ∈ U` and all `y`. -/
-lemma exists_openNormalSubgroup_apply_eq {Y X : Type*} [IsProGalois Γ k Ω] [TopologicalSpace Y]
-    [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X] {f : Γ × Y → X} (hf : Continuous f) :
-    ∃ U : OpenNormalSubgroup Γ, ∀ u ∈ U, ∀ y : Y, f (u, y) = f (1, y) := by
-  -- The set of `(u, y)` with `f (u, y) ≠ f (1, y)` is closed, and so is its projection to `Γ`, as
-  -- `Y` is compact. The complement is an open neighbourhood of `1`.
-  have h_closed : IsClosed {p : Γ × Y | f p ≠ f (1, p.snd)} :=
-    (isClosed_discrete {x : X × X | x.fst ≠ x.snd}).preimage (hf.prodMk (by fun_prop))
-  simpa [Set.subset_def] using ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
-    (isClosedMap_fst_of_compactSpace _ h_closed).isOpen_compl
 
 /-- Let `Γ` be the absolute Galois group of a local field `k` and `φ` an arithmetic Frobenius
 (`New.IsFrob` for `q = residueCard k A`). For every `r` in `QZ = ℚ/ℤ` there is exactly one

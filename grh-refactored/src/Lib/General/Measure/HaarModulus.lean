@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.LinearAlgebra.SmithAlgorithm
 
 /-!
 # Pushforward of Haar measures, the modulus of GL_n and the generalised index
@@ -356,16 +357,12 @@ lemma distribHaarChar_diagGL (d : n → Rˣ) :
     simp [μ, ← distribHaarChar_mul, addHaarMeasure_self]
   rw [← coe_inj, ← h_left, h_box, h_right]
 
-/-- Let `R` be a locally compact Polish commutative ring with a compact open subring `O` satisfying
-`New.IsValuationPair` (any `a b : R` are `O`-multiples of `(1 - e) a + e b` for an idempotent `e`
-of `O`). Then `g : GL n R` scales Haar measure on `n → R` by the same factor as
-`det g` scales Haar measure on `R`; the inverse of the latter factor is `genIndex (det g)`. -/
-lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
-    (hO_compact : IsCompact (O : Set R)) (hO_val : IsValuationPair O) (g : GL n R) :
+private lemma inv_distribHaarChar_GL_eq_genIndex_det_of_smith (hO_open : IsOpen (O : Set R))
+    (hO_compact : IsCompact (O : Set R)) (g : GL n R)
+    (h_smith : ∃ᵉ (k ∈ intGL n O) (k' ∈ intGL n O) (d : n → R),
+      g.val = k.val * Matrix.diagonal d * k'.val) :
     (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det := by
-  -- By Smith normal form `g = k * diagonal d * k'` with `k`, `k'` in `intGL n O`; both sides
-  -- are multiplicative, trivial on `intGL n O`, and equal on diagonal matrices.
-  obtain ⟨k, hk, k', hk', d, hg⟩ := hO_val.smith_normal_form g.val
+  obtain ⟨k, hk, k', hk', d, hg⟩ := h_smith
   lift d to n → Rˣ using by simpa [hg] using g.det.isUnit
   obtain rfl : g = k * diagGL d * k' := Units.ext hg
   have h_left : distribHaarChar (n → R) (k * diagGL d * k') = ∏ i : n, distribHaarChar R (d i) := by
@@ -374,6 +371,24 @@ lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
     simp [hg, genIndex_det_eq_one hO_open hO_compact, hk, hk']
   rw [h_left, h_right]
   simp [genIndex_eq_inv_distribHaarChar]
+
+/-- Let `R` be a locally compact Polish commutative ring with a compact open subring `O` satisfying
+`New.IsValuationPair` (any `a b : R` are `O`-multiples of `(1 - e) a + e b` for an idempotent `e`
+of `O`). Then `g : GL n R` scales Haar measure on `n → R` by the same factor as
+`det g` scales Haar measure on `R`; the inverse of the latter factor is `genIndex (det g)`.
+HANDOFF: use `inv_distribHaarChar_GL_eq_genIndex_det_of_ops` with supplied valuation pair operations. -/
+lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
+    (hO_compact : IsCompact (O : Set R)) (hO_val : IsValuationPair O) (g : GL n R) :
+    (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det :=
+  inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g
+    (hO_val.smith_normal_form g.val)
+
+/-- Compute the modulus via the Smith factors for the supplied valuation pair operations.
+Rewritten from `New.inv_distribHaarChar_GL_eq_genIndex_det`. -/
+lemma inv_distribHaarChar_GL_eq_genIndex_det_of_ops (hO_open : IsOpen (O : Set R))
+    (hO_compact : IsCompact (O : Set R)) (split : ValuationPairOps O) (g : GL n R) :
+    (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det :=
+  inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g (split.exists_smith g.val)
 
 end New
 

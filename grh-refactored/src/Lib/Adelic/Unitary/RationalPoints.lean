@@ -171,9 +171,25 @@ lemma mem_Gamma_iff_range {g : G E s} :
     U.mem_range_map (by simp) (toAdele (E := E)).injective V.isUnit_J rfl hM_map
   exact ⟨γ, V.toRatCoords.symm_apply_eq.2 hγ⟩
 
+/-- Use the form of the space in the ordered Witt transport.
+Rewritten from `New.Space.witt`. -/
+protected noncomputable def wittTransport {X Y : Matrix n m E} (z : E)
+    (hz : IsUnit (z - star z)) (L M : Matrix m n E) (order : List m)
+    (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) : U V.J :=
+  wittTransportOrdered V.conjTranspose_J (by simp) z hz L M order h_gram
+
+/-- The supplied order and left inverses give transport of the whole frame. -/
+lemma wittTransport_spec {X Y : Matrix n m E} (z : E) (hz : IsUnit (z - star z))
+    {L M : Matrix m n E} (hL : L * X = 1) (hM : M * Y = 1) (order : List m)
+    (h_order : order.Nodup) (h_all : ∀ i, i ∈ order)
+    (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) :
+    (V.wittTransport z hz L M order h_gram : Matrix n n E) * X = Y :=
+  wittTransportOrdered_mul V.conjTranspose_J (by simp) z hz hL hM order h_order h_all h_gram
+
 /-- Witt's theorem. Let `J` be the matrix of `V`, and let `X` and `Y` be left invertible `n × m`
 matrices over `E` with `Xᴴ J X = Yᴴ J Y`. Then `g X = Y` for some `g` in the unitary group of `J`
-over `E`. -/
+over `E`.
+HANDOFF: use `Space.wittTransport` with supplied left inverses, column order and skew element. -/
 protected lemma witt {X Y : Matrix n m E} (hX : HasLeftInv X) (hY : HasLeftInv Y)
     (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) :
     ∃ g : U V.J, (g : Matrix n n E) * X = Y :=

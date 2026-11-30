@@ -657,25 +657,6 @@ lemma SiegelWeil.isSharp_vacuumDatum_of_mul_eq_one {S : Space E n s} (T : Space 
   simpa [stdLevelIndex_levelOfSubgroup] using
     (isSharpFn_of_mul_eq_one S T b hψ (fun h ↦ h_norm (by simp [h])) A hA).isSharp hn
 
-/-! ### The value of the vacuum coefficient -/
-
-omit [WeilData E] in
-/-- Let the character `b` have weight `l` and tame part `ψ` (`New.AutChar.HasWeight`). Then `b` is
-trivial at an adelic point `u` of `U(1)` that is `1` at infinity, integral at the finite places,
-and `1` at every finite place where `ψ` is not trivial. -/
-lemma AutChar.HasWeight.apply_eq_one {b : AutChar E} {l : InfinitePlace E → ℤ}
-    {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} (hb : b.HasWeight l ψ) {u : unitary (𝔸 E)}
-    (h_inf : u.val.1 = 1) (h_int : u.val.2 ∈ Ô E)
-    (h_fin : ∀ w : FinPlace E, ψ w = 1 ∨ u.val.2 w = 1) : b.val u = 1 := by
-  have h_tame (w : FinPlace E) : ψ w (reduceAt w ⟨u.val.2, h_int⟩) = 1 := by
-    obtain hψ | hu := h_fin w
-    · simp [hψ, MulChar.one_apply]
-    · have h_red : reduceAt w ⟨u.val.2, h_int⟩ = 1 :=
-        (congrArg (IsLocalRing.residue (LocInt w)) (Subtype.ext hu)).trans (map_one _)
-      rw [h_red, map_one]
-  ext
-  simp [hb.apply_eq u h_int, h_tame, h_inf]
-
 /-! ### The vacuum sum in rank one -/
 
 open scoped Classical in

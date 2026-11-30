@@ -205,7 +205,8 @@ lemma inertiaGroup_le_range_toGalPlus (A : ClosurePlace) {v : FinPlace (maximalR
   by_contra h_notMem
   -- Otherwise `g` acts on `E` as complex conjugation. There is an integer `y` of `E` such that
   -- `y - star y` is a unit, and this unit would lie in the prime below `A`.
-  obtain ⟨w, hw, -⟩ := hA.exists_above (L := E)
+  let w := hA.placeAbove (L := E)
+  have hw := (hA.placeAbove_spec (L := E)).1
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
   let y := HasPrimitiveRoot5040.skewUnitGenerator hζ.toInteger
   have hy : IsUnit (y - star y) := HasPrimitiveRoot5040.skewUnitGenerator_spec hζ.toInteger_isPrimitiveRoot
@@ -228,7 +229,9 @@ lemma ofGalPlus_mem_inertiaAbove {W : Set (FinPlace (maximalRealSubfield E))}
     ofGalPlus g ∈ inertiaAbove (primeBelowPlus ⁻¹' W) := by
   obtain ⟨v, hv, A, hA, hgA⟩ := hg
   obtain ⟨s, rfl⟩ : ∃ s : Gal(Ω/E), toGalPlus E s = g := inertiaGroup_le_range_toGalPlus A hA hgA
-  obtain ⟨w, hw, rfl⟩ : ∃ w : FinPlace E, IsPlaceOver A w ∧ primeBelowPlus w = v := hA.exists_above
+  let w := hA.placeAbove (L := E)
+  obtain ⟨hw, h_below⟩ : IsPlaceOver A w ∧ primeBelowPlus w = v := hA.placeAbove_spec (L := E)
+  rw [← h_below] at hv
   exact ⟨w, hv, A, hw, by simpa using toGalPlus_mem_inertiaGroup_iff.1 hgA⟩
 
 variable (ℓ E) in

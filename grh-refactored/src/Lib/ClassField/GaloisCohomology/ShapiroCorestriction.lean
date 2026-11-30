@@ -64,28 +64,34 @@ variable {R Γ : Type} {H : Type*} [CommRing R] [Group Γ] [TopologicalSpace Γ]
 characters of Γ to those of H, χ ↦ χ∘φ. -/
 def New.QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ LinearMap.id
 
-omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
-/-- The character `χ ∘ φ`, as a homomorphism to `ℚ/ℤ`, takes the value `χ (φ h)` at `h`. -/
-lemma New.QZChar.comap_apply [IsTopologicalGroup H] (χ : ↥(QZChar Γ)) (h : H) :
-    QZChar.toHom (QZChar.comap φ χ) h = QZChar.toHom χ (φ h) := rfl
+/-- The character obtained by composing the quotient map with a cyclic numbering and the
+standard character of `ZMod`. Rewritten from `New.QZChar.exists_ker_eq_of_isCyclic`. -/
+noncomputable def New.QZChar.ofCyclicQuotient [U.Normal]
+    (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
+    ↥(QZChar Γ) :=
+  let f : Γ → ZMod (Nat.card (Γ ⧸ U.toSubgroup)) :=
+    fun g ↦ (e (g : Γ ⧸ U.toSubgroup)).toAdd
+  ofZModCocycle _ ⟨f, by fun_prop, fun g k ↦ by simp [f]⟩
 
-/-- An open normal subgroup `U` of the compact group `Γ` with cyclic quotient is the kernel of a
-continuous character `Γ → ℚ/ℤ`. -/
+/-- The kernel is exactly the open normal subgroup defining the quotient.
+Rewritten from `New.QZChar.exists_ker_eq_of_isCyclic`. -/
+lemma New.QZChar.ofCyclicQuotient_ker [U.Normal]
+    (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
+    ker (QZChar.ofCyclicQuotient U e) = U.toSubgroup := by
+  refine Subgroup.ext fun g ↦ ?_
+  show QZ.ofZMod (Nat.card (Γ ⧸ U.toSubgroup)) (e (g : Γ ⧸ U.toSubgroup)).toAdd = 0 ↔
+    g ∈ U.toSubgroup
+  rw [map_eq_zero_iff _ QZ.ofZMod_injective]
+  change e (g : Γ ⧸ U.toSubgroup) = 1 ↔ g ∈ U.toSubgroup
+  rw [← e.map_one, e.injective.eq_iff, QuotientGroup.eq_one_iff]
+
+/-- An open normal subgroup with cyclic quotient is the kernel of a continuous character.
+The generator of the quotient supplies the cyclic numbering. -/
 lemma New.QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h_cyclic : IsCyclic (Γ ⧸ U.toSubgroup)) :
     ∃ χ : ↥(QZChar Γ), ker χ = U.toSubgroup := by
-  -- Compose `Γ → Γ ⧸ U`, an isomorphism with `ZMod n` for `n = [Γ : U]`, and the embedding of
-  -- `ZMod n` in `ℚ/ℤ`.
-  let f : Γ → ZMod (Nat.card (Γ ⧸ U.toSubgroup)) := fun g ↦
-    ((zmodCyclicMulEquiv h_cyclic).symm (g : Γ ⧸ U.toSubgroup)).toAdd
-  have hf_cont : Continuous f := by fun_prop
-  have hf_cocycle : ∀ g k : Γ, f (g * k) =
-      f g + Representation.trivial ℤ Γ (ZMod (Nat.card (Γ ⧸ U.toSubgroup))) g (f k) := by
-    simp [f]
-  refine ⟨ofZModCocycle _ ⟨f, hf_cont, hf_cocycle⟩, Subgroup.ext fun g ↦ ?_⟩
-  have hf_eq_zero : f g = 0 ↔ g ∈ U.toSubgroup := by simp [f, MulEquiv.symm_apply_eq]
-  -- The character sends `g` to the image of `f g` in `ℚ/ℤ`, which vanishes exactly when `f g` does.
-  show QZ.ofZMod (Nat.card (Γ ⧸ U.toSubgroup)) (f g) = 0 ↔ g ∈ U.toSubgroup
-  exact (map_eq_zero_iff _ QZ.ofZMod_injective).trans hf_eq_zero
+  obtain ⟨g, hg⟩ := h_cyclic.exists_generator
+  let e := (zmodMulEquivOfGenerator hg rfl).symm
+  exact ⟨QZChar.ofCyclicQuotient U e, QZChar.ofCyclicQuotient_ker U e⟩
 
 namespace New.DiscreteModule
 

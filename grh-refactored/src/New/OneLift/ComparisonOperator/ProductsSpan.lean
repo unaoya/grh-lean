@@ -487,9 +487,10 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
       h_card e minor_ne minor_hol (fun p rows ↦ Q (p, rows))
       (fun p ↦ realPairWeil_mem_span_pairedDetProd _ (h_unit (p, 0)) _ _) g₁
   -- The product of `Ψ` with the datum `δ` is a combination of additive characters.
-  obtain ⟨f, h_fourier⟩ : ∃ f : Matrix D.CarrierIndex (FirstFactorIndex j) 𝔪.ResidueRing → ℂ,
-      ∑ Λ, f Λ • traceChar Λ = fun z ↦ Ψ z.toRows₁ * δ z.toRows₂ :=
-    exists_sum_smul_addChar_trace_eq 𝔪.isPrimitive_primAddChar _
+  let f : Matrix D.CarrierIndex (FirstFactorIndex j) 𝔪.ResidueRing → ℂ :=
+    matrixFourierCoefficients 𝔪.primAddChar (fun z ↦ Ψ z.toRows₁ * δ z.toRows₂)
+  have h_fourier : ∑ Λ, f Λ • traceChar Λ = fun z ↦ Ψ z.toRows₁ * δ z.toRows₂ :=
+    sum_smul_addChar_trace_eq 𝔪.isPrimitive_primAddChar _
   -- The two kernels multiply to the kernel of the sum of the spaces, which is linear in its datum.
   have h_seesaw (r : D.RowChoice) (g : New.G D.E (D.signsW j))
       (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) :

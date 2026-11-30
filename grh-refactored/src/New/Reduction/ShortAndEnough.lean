@@ -1,6 +1,6 @@
 module
 
-public import New.Reduction.IntegralTargetForms
+public import New.Determinant.Twist.TargetLattice
 public import New.Spanning.SecondMoment.SpanningTheorem
 public import New.UpperBound.Divisibility.LocalDivisibility
 public import New.UpperBound.Seesaw.SeesawIdentity

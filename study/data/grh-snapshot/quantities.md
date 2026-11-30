@@ -6,10 +6,10 @@
 |---|---:|---:|---:|---:|---:|---:|
 | main | 主項 | `mainAmount` | Reduction.PrimeSums:63 | main = m·k·dir = m·k·Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 9 | 1 |
 | rem | 誤差項 | `totalRemainder` | Reduction.PrimeSums:75 | rem = Σ_{τ∈Φ_a} ( s_fin(a, τ) − s_main ) | 7 | 1 |
-| s_∞ | jet の大きさ | `jetSize` | Reduction.Data.AdmissibleData:270 | s_∞(j) = log j! + j·log(M/Ω) | 11 | 8 |
-| s_fin | 素数の和 | `primeSum` | Reduction.Data.AdmissibleData:261 | s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν)) | 7 | 6 |
+| s_∞ | jet の大きさ | `jetSize` | Reduction.Data.AdmissibleData:265 | s_∞(j) = log j! + j·log(M/Ω) | 11 | 8 |
+| s_fin | 素数の和 | `primeSum` | Reduction.Data.AdmissibleData:256 | s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν)) | 7 | 6 |
 | s_main | 素数の和の期待値 | `mainPrimeSum` | Reduction.PrimeSums:68 | s_main = a·( log a − (1/f)·Σ_{τ∈Φ} log w(τ) + c₁ ) | 5 | 3 |
-| dir | 一方向分（main = m·k·dir） | `directionAmount` | Reduction.Data.AdmissibleData:274 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 6 | 4 |
+| dir | 一方向分（main = m·k·dir） | `directionAmount` | Reduction.Data.AdmissibleData:269 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 6 | 4 |
 
 関係する量（定義の値に、上の量や同じ材料を使うもの）：
 
@@ -118,8 +118,8 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `le_mainAmount` | Reduction.PrimeSums:289 | thm | 式についての初等的な評価 | x⁴·f·a ≤ main | main は誤差の単位 f·a·(log b)^5 よりずっと大きい（x ≥ (log b)^100）。符号の評価へ | `mainAmount_nonneg` | 主不等式 |
-| `mainAmount_nonneg` | Reduction.PrimeSums:298 | thm | 式についての初等的な評価 | 0 ≤ main | 主不等式の最後の初等計算が直接使う：族の本数 n ≤ d から n·(main + loss) ≤ d·(main + loss) を出す所 | `star_inequality` | 主不等式 |
+| `le_mainAmount` | Reduction.PrimeSums:269 | thm | 式についての初等的な評価 | x⁴·f·a ≤ main | main は誤差の単位 f·a·(log b)^5 よりずっと大きい（x ≥ (log b)^100）。符号の評価へ | `mainAmount_nonneg` | 主不等式 |
+| `mainAmount_nonneg` | Reduction.PrimeSums:278 | thm | 式についての初等的な評価 | 0 ≤ main | 主不等式の最後の初等計算が直接使う：族の本数 n ≤ d から n·(main + loss) ≤ d·(main + loss) を出す所 | `star_inequality` | 主不等式 |
 | `span_short_integralRamified_eq_top` | Reduction.ShortAndEnough:246 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
 | `mainAmount_sub_add_two_mul_sum_gain` | UpperBound.Size.ArchimedeanSize:173 | thm | 上界の側（A(a) へ） | main − m·rem + 2·Σ_p gain_p·log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(w(τ))（等式） | 五つの量が全部現れる、ただ一つの等式。左辺の素数の和 s_fin は、main・rem・gain の中で打ち消し、右辺には s_∞ と s_main だけが残る。main と rem が「この形」で定義されている理由にあたる | `chainSize_sub_le` | 主不等式、A(a) |
 | `chainSize_sub_le` | UpperBound.Size.ArchimedeanSize:335 | thm | 上界の側（A(a) へ） | chainSize − #Φ_a·a·log N ≤ main − m·rem + 2·Σ_p gain_p·log p + 32·f·a·log b | 大きさの主要部 chainSize（s_∞ だけの式）を、main と rem の形に書き直す。レベル N による節約を引いておく。次の等式と、長い行の超過の評価を合わせる | `weylNormSq_restrictedChain_le` | 主不等式、A(a) |
@@ -150,14 +150,14 @@ flowchart TD
 
 ### s_∞（jet の大きさ）：`jetSize`
 
-定義（Reduction.Data.AdmissibleData:270）：s_∞(j) = log j! + j·log(M/Ω)
+定義（Reduction.Data.AdmissibleData:265）：s_∞(j) = log j! + j·log(M/Ω)
 
 **主張に s_∞ が現れる宣言（11）**
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `jetSize_mem_Icc` | Reduction.PrimeSums:235 | thm | 式についての初等的な評価 | 自然数 y ≤ a について 20·y·log b ≤ s_∞(y) ≤ 25·y·log b | s_∞ の大きさの目安。M = p₀p₁ が b¹⁰〜b¹¹ の大きさであることから。main の下からの評価と、行の余りの費用の見積もりに使う | `jetSize_sub_primeSum_mem_Icc`、`sum_rowSizeSum_le` | 主不等式、A(a) |
-| `jetSize_sub_primeSum_mem_Icc` | Reduction.PrimeSums:255 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
+| `jetSize_mem_Icc` | Reduction.Data.Sizes:173 | thm | 式についての初等的な評価 | 自然数 y ≤ a について 20·y·log b ≤ s_∞(y) ≤ 25·y·log b | s_∞ の大きさの目安。M = p₀p₁ が b¹⁰〜b¹¹ の大きさであることから。main の下からの評価と、行の余りの費用の見積もりに使う | `jetSize_sub_primeSum_mem_Icc`、`sum_rowSizeSum_le` | 主不等式、A(a) |
+| `jetSize_sub_primeSum_mem_Icc` | Reduction.PrimeSums:235 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
 | `jetSize_zero` | UpperBound.Size.ArchimedeanSize:266 | thm | 式についての初等的な評価 | s_∞(0) = 0 | 行の長さ 0 の行は大きさに寄与しない。行ごとの和の計算で使う | `sum_range_jetSize_add_eq`、`sum_rowSizeSum_le` | 主不等式、A(a) |
 | `jetSize_le_add` | UpperBound.Size.Estimates:224 | thm | 式についての初等的な評価 | l ≤ r + e なら s_∞(l) ≤ s_∞(r) + e·( log(r+e+1) + log(M/Ω) ) | 行の長さが少しずれたときの s_∞ の変化。上界では行の余り（slack）の費用、下界では主な組の行の長さ ℓ_τ ≥ w(τ) を w(τ) に直す所（② を高さにする定理）で使う。上界と下界の両方が使う数少ない補題 | `heightLe_norm_trivialLift_sq`、`sum_rowSizeSum_le` | 主不等式、A(a)、下界 |
 | `mul_jetSize_sub_mainPrimeSum_sub_le` | UpperBound.Size.ArchimedeanSize:101 | thm | 上界の側（A(a) へ） | m·( s_∞(a) − s_main ) − a·log N ≤ 32·a·log b | 長い行の超過 m 本分を、レベル N が打ち消す。N の大きさはこのために選んである | `card_aPlaces_mul_excess_le` | 主不等式、A(a) |
@@ -172,7 +172,7 @@ flowchart TD
 
 ### s_fin（素数の和）：`primeSum`
 
-定義（Reduction.Data.AdmissibleData:261）：s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν))
+定義（Reduction.Data.AdmissibleData:256）：s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν))
 
 **主張に s_fin が現れる宣言（7）**
 
@@ -180,7 +180,7 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `primeSum_le` | Reduction.PrimeSums:208 | thm | 式についての初等的な評価 | 0 ≤ y ≤ a なら s_fin(y, τ) ≤ 4·y·log x₁ | 和に効くのは ν ≤ x₁ だけ、ということから。次の評価へ | `primeSum_mem_Icc` | 主不等式 |
 | `primeSum_mem_Icc` | Reduction.PrimeSums:225 | thm | 式についての初等的な評価 | 0 ≤ y ≤ a なら 0 ≤ s_fin(y, τ) ≤ y·log b | s_fin は s_∞ よりずっと小さい（log b の係数が 1 対 20）。次の評価へ | `jetSize_sub_primeSum_mem_Icc` | 主不等式 |
-| `jetSize_sub_primeSum_mem_Icc` | Reduction.PrimeSums:255 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
+| `jetSize_sub_primeSum_mem_Icc` | Reduction.PrimeSums:235 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
 | `primeSum_eq_sum_localPrimeSum` | UpperBound.Size.Estimates:104 | thm | 式についての初等的な評価 | y ≤ a、U ≥ x₁ なら s_fin(y, τ) = Σ_{p<U、素数} 2·s_p(y, τ)·log p | s_fin を素数ごとの和 s_p に分ける。上界（gain の和）と下界（S_p の和）の両方が使う | `sum_localPrimeSumTotal_mul_log_le`、`two_mul_sum_gain_mul_log` | 主不等式、A(a)、下界 |
 | `two_mul_sum_gain_mul_log` | UpperBound.Size.ArchimedeanSize:143 | thm | 上界の側（A(a) へ） | 2·Σ_p gain_p·log p = m·Σ_{τ∈Φ_a} s_fin(a, τ) + m·k·Σ_τ s_fin(w(τ), τ)（p は x₁ 未満で K で分解しない素数） | 求める整除性 gain を素数について足すと、長い行と短い行の素数の和になる。③ の側（素数ごと）と s_fin（素数について足したもの）をつなぐ | `mainAmount_sub_add_two_mul_sum_gain` | 主不等式、A(a) |
 | `sum_localPrimeSumTotal_mul_log_le` | UpperBound.Size.Estimates:151 | thm | 下界の側（C へ） | 素数の有限集合 T について Σ_{p∈T} 2·F(p)·log p ≤ Σ_τ s_fin(w(τ), τ) | ④ が素数ごとに与える S_p = F(p) を足すと、短い行の素数の和で抑えられる。main の整除性の部分がここで出る | `heightLe_inv_ratio` | 主不等式、下界 |
@@ -206,18 +206,18 @@ flowchart TD
 
 ### dir（一方向分（main = m·k·dir））：`directionAmount`
 
-定義（Reduction.Data.AdmissibleData:274）：dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) )
+定義（Reduction.Data.AdmissibleData:269）：dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) )
 
 **主張に dir が現れる宣言（6）**
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `directionAmount_mem_Icc` | Reduction.PrimeSums:269 | thm | 式についての初等的な評価 | b·#Φ_a ≤ dir ≤ 25·f·b·log b | dir の大きさ。main の下からの評価へ | `le_mainAmount` | 主不等式 |
+| `directionAmount_mem_Icc` | Reduction.PrimeSums:249 | thm | 式についての初等的な評価 | b·#Φ_a ≤ dir ≤ 25·f·b·log b | dir の大きさ。main の下からの評価へ | `le_mainAmount` | 主不等式 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | Determinant.Twist.LongForms:139 | thm | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long` | 主不等式、下界 |
 | `heightLe_chainDeterminant_one_div` | Determinant.Twist.LongForms:177 | thm | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long` | 主不等式、下界 |
 | `heightLe_inv_heckeValueProd_div` | OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
 | `heightLe_inv_ratio` | OneLift.HeckeValues.TwistedValueHeights:900 | thm | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `heightLe_inv_heckeValueProd_div` | 主不等式、下界 |
-| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:746 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
+| `heightLe_liftDeterminant_ratio` | OneLift.LiftVolumeHeight:771 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
 
 **証明や定義の値の中だけで dir を使う宣言（4）**：`integral_forms_long`（thm）、`le_mainAmount`（thm）、`mainAmount`（def）、`mainAmount_sub_add_two_mul_sum_gain`（thm）
 
