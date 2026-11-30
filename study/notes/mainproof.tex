@@ -848,12 +848,53 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 \end{itemize}
 有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さは $4b$ 以下）は、使う側で、そのつど確かめる。
 
-\begin{definition}[組から決まるもの]\label{def:pairdata}
-\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.rowLengthSum}、\lean{CriticalPair.lValueData}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:75、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
+\begin{definition}[分岐した組]\label{def:pairramified}
+\leanhead{\lean{CriticalPair.IsRamified}}{New/Determinant/Twist/FitTwists.lean:117}
+組 $p = (\nu, z)$ が\textbf{分岐している}とは、$\nu$ の穏やかな部分が、選んだ素点でちょうど自明でないこと：すべての有限素点 $w$ について、$\psi_w \ne 1 \iff w \in S_0$。
+\end{definition}
+組の定義は「$S_0$ の外で $\psi_w = 1$」だけを求める。分岐した組は、さらに、$S_0$ の素点のすべてで $\psi_w \ne 1$ であるものである。
+
+\begin{definition}[組の行の長さ、空の行を持つ組]\label{def:pairrow}
+\leanhead{\lean{CriticalPair.rowLengthSum}、\lean{CriticalPair.HasEmptyRow}、\lean{CriticalPair.lValueData}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:75、New/OneLift/HeckeValues/CharacterLiftNorm.lean:71、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87}
+$p = (\nu, z)$ を組、$-c$ を $\nu$ の重さとする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 組 $p$ の、素点 $\tau \in \Phi$ での\textbf{行の長さ}を
+\[
+  \ell_\tau \;=\; c(\tau) - z \;\in\; \mathbb{Z}_{\ge 0}
+\]
+と定義する。その和を $|\ell| = \sum_{\tau \in \Phi}\ell_\tau$ と書く。
+\item 組 $p$ が\textbf{空の行を持つ}とは、すべての $\tau \in \Phi$ で $\ell_\tau = 0$、つまり $c(\tau) = z$ であること。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{行の長さは、組の持ち上げの重さを定義するのに使う数である。}下の定義~\ref{def:pairdata} の持ち上げの重さ（ヤング図形）は、「素点 $\tau$ ごとに、行が一本で、その長さが $\ell_\tau$」と、$\ell_\tau$ を使って定義してある（Lean の \lean{lValueData} の欄 \texttt{rowLength} に $c(\tau) - z$ を入れ、高さ $1$ の列を $\ell_\tau$ 本持つ図形を作る）。
+\item \textbf{「持ち上げの値に現れる jet の微分の階数が $\ell_\tau$ に等しい」は、その後の定理である。}重さがヤング図形 $\kappa$ の持ち上げの核は、$\kappa$ のシューア jet で、微分の階数は行の長さに等しい（定理~\ref{thm:rowjet}。組の持ち上げについては、定理~\ref{thm:pairkernel}）。だから、$\ell_\tau$ は、まず重さを決める数として定義され、微分の階数に等しいことは、そこから出る。Lean の持ち上げの尺度も、微分一回につき一つの因子を、$|\ell|$ 個掛ける形になっている（\lean{trivialLift}）。
+\item \textbf{なぜ、長さが $c(\tau) - z$ か。}持ち上げの行き先の階数は $2z$ で、$U(1)$ の指標の重さと、持ち上げの重さの間には、「指標の重さ $= -(\text{行の長さ} + \lfloor 2z/2\rfloor)$」という関係が要る（Lean の \lean{LValueData} の条件。持ち上げの重さの条件、定義~\ref{def:liftweight} の場合）。$\nu$ の重さは $-c(\tau)$ なので、行の長さは $c(\tau) - z$ に決まる。
+\item 空の行を持つ組は、持ち上げの値に微分が現れない場合である。Lean の \lean{HasEmptyRow} は、$z \ge 2$（と、行き先の添字の集合の元の数が $2z$ であること）も込みにしてある。
+\end{itemize}
+
+\begin{definition}[$j$ 本目の持ち上げの主な組]\label{def:pairmain}
+\leanhead{\lean{CriticalPair.IsMainPair}、\lean{IsMainPair.isRamified}、\lean{IsMainPair.negWeight_sub_z_mem_Icc}}{New/Determinant/Twist/FitTwists.lean:123、New/Determinant/Twist/FitTwists.lean:143、New/OneLift/HeckeValues/AlgebraicPartSize.lean:478}
+$1 \le j \le m$ とする。組 $p = (\nu, z)$ が\textbf{$j$ 本目の持ち上げの主な組}であるとは、次を満たすことである。
+\begin{itemize}[nosep]
+\item $m < z \le r$。
+\item $\nu$ の穏やかな部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
+\item すべての $\tau \in \Phi$ で $w_j(\tau) + r - 5r \le c(\tau) \le w_j(\tau)$（$w_j$ は、$j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
+\end{itemize}
+\end{definition}
+主な組は、分岐した組である（\lean{IsMainPair.isRamified}）。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}）。
+
+\begin{definition}[指標の商の組]\label{def:pairquot}
+\leanhead{\lean{quotientPair}}{New/Determinant/Chain/Moduli.lean:302}
+自然数 $n$ について、指標が $(\upsilon^{-\Delta}\chi)^n$、点が $z = 5r$ の組を、\textbf{指標の商の組}という。$j$ 本目の持ち上げの指標を $\mu_j$ と書くと、どの $i$ についても、この指標は $\mu_{i+n}/\mu_i$ に等しい。
+\end{definition}
+下の鎖の四角形の定数（$L$ 値の比 $\rho_{ij}$）を番号付ける（\ref{ch:relations} 章、\ref{sec:ex-usage}）。
+
+\begin{definition}[組の持ち上げ、$L$ 値の代数的な部分、分母の上界]\label{def:pairdata}
+\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{CriticalPair.trivialLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:87、New/OneLift/HeckeValues/CharacterLiftNorm.lean:99、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/OneLift/HeckeValues/CharacterLiftNorm.lean:79}
 $p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標、$Q$ をその法、$N(Q)$ を法のノルムとする（定義~\ref{def:twist}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{行の長さ}：$\ell_\tau = c(\tau) - z$（$\tau \in \Phi$）。その和を $|\ell| = \sum_{\tau}\ell_\tau$ と書く。
-\item \textbf{組の持ち上げ}：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ $\varphi_\vartheta$（尺度を付けたもの。\lean{trivialLift}）。$U(2z)$ の上の代数的保型形式で、重さは「行一本、長さ $\ell_\tau$」である（定義~\ref{def:onerow}）。$\ell_\tau$ は、持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。
+\item \textbf{組の持ち上げ}：指標 $\nu\vartheta$ の、$U(1)$ から、階数 $2z$ の標準の定値空間のユニタリ群 $U(2z)$ への持ち上げ $\varphi_\vartheta$（尺度を付けたもの。\lean{trivialLift}）。$U(2z)$ の上の代数的保型形式で、重さは「行一本、長さ $\ell_\tau$」である（定義~\ref{def:pairrow}、\ref{def:onerow}）。
 \item \textbf{$L$ 値の代数的な部分}：
 \[
   L^{\mathrm{alg}}(z, \nu\vartheta) \;=\; \frac{\|\varphi_\vartheta\|^2}{N(Q)^{2z - 1}} \;\in\; \mathbb{R}_{\ge 0} .
@@ -862,27 +903,10 @@ $p = (\nu, z)$ を組、$z \ge 2$ とする。$\vartheta$ を穏やかな指標�
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Lean では、「$L$ 値の代数的な部分」は、持ち上げのノルムとして定義してある。}(3) は定義で、本物の $L$ 値との関係（$L^{\mathrm{alg}}(z, \nu\vartheta) = A\cdot L^S(z, \nu\vartheta)$、$A$ は $\vartheta$ によらない定数）は、別の定理である（定理~\ref{thm:normL}。Rallis の内積公式から出る）。
-\item \textbf{$z$ の二つの役割。}$z$ は、$L$ 値の点であると同時に、持ち上げの行き先の階数 $2z$ を決める。行の長さが $c(\tau) - z$ になるのは、このためである（定義~\ref{def:onerow}）。
+\item \textbf{Lean では、「$L$ 値の代数的な部分」は、持ち上げのノルムとして定義してある。}(2) は定義で、本物の $L$ 値との関係（$L^{\mathrm{alg}}(z, \nu\vartheta) = A\cdot L^S(z, \nu\vartheta)$、$A$ は $\vartheta$ によらない定数）は、別の定理である（定理~\ref{thm:normL}。Rallis の内積公式から出る）。
+\item \textbf{$z$ の二つの役割。}$z$ は、$L$ 値の点であると同時に、持ち上げの行き先の階数 $2z$ を決める。
 \item 持ち上げの行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合で与える（\lean{HasLiftRank}）。
 \end{itemize}
-
-\begin{definition}[組の種類]\label{def:pairkinds}
-\leanhead{\lean{CriticalPair.HasEmptyRow}、\lean{CriticalPair.IsRamified}、\lean{CriticalPair.IsMainPair}、\lean{IsMainPair.isRamified}、\lean{IsMainPair.negWeight_sub_z_mem_Icc}、\lean{quotientPair}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:71、New/Determinant/Twist/FitTwists.lean:117、New/Determinant/Twist/FitTwists.lean:123、New/Determinant/Twist/FitTwists.lean:143、New/OneLift/HeckeValues/AlgebraicPartSize.lean:478、New/Determinant/Chain/Moduli.lean:302}
-$p = (\nu, z)$ を組とする。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{空の行を持つ組}：$z \ge 2$ で、すべての $\tau$ で $c(\tau) = z$（行の長さがすべて $0$）。持ち上げの値に、微分が現れない場合である。
-\item \textbf{分岐した組}：穏やかな部分が、選んだ素点でちょうど自明でない組。$\psi_w \ne 1 \iff w$ は選んだ素点。
-\item \textbf{$j$ 本目の持ち上げの主な組}（$1 \le j \le m$）：次を満たす組。
-  \begin{itemize}[nosep]
-  \item $m < z \le r$。
-  \item 穏やかな部分が $\chi_M^{\,j}$（$\chi_M$ は、選んだ素点の外で自明な、決まった剰余体の指標の族。\lean{chiMLocal}）。
-  \item すべての $\tau$ で $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（$w_j$ は、$j$ 本目の持ち上げの指標の重さ。\ref{sec:younggap}）。
-  \end{itemize}
-  主な組は、分岐した組である。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす。
-\item \textbf{指標の商の組}（自然数 $n$ ごとに一つ）：指標が $(\upsilon^{-\Delta}\chi)^n$、点が $z = t$ の組（\lean{quotientPair}）。$j$ 本目の持ち上げの指標を $\mu_j$ と書くと、どの $i$ についても、この指標は $\mu_{i+n}/\mu_i$ に等しい。下の鎖の四角形の定数（$L$ 値の比 $\rho_{ij}$）を番号付ける。
-\end{enumerate}
-\end{definition}
 
 \begin{definition}[$L$ 値、$L$ 値の比]\label{def:Lvalue}
 \leanhead{\lean{AutChar.L}、\lean{CriticalPair.ratio}}{Lib/ClassField/Avatar/HeckeBaseChange.lean:74、New/Determinant/Twist/FitTwists.lean:79}
