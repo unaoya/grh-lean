@@ -1,5 +1,6 @@
 # study/ の HTML と PDF を GitHub Pages に公開する。
-# サイトの中身：入口のページ（study/site/index.html）、report/（コードの分析の HTML）、notes/（PDF）。
+# サイトの中身：入口のページ（study/site/index.html）、mainproof/ と endgame-grh/（数学の解説の HTML。study/site/ の下。
+# study/tools/build_site.sh が TeX から作る）、report/（コードの分析の HTML）、notes/（PDF）。
 name: Deploy study site to GitHub Pages
 
 on:

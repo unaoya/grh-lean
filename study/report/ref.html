@@ -393,7 +393,7 @@ table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 <div class="partbanner" id="part-2"><span>2</span><div><b>大きな集計と、古い切り方の集計</b><small>主定理の枝ごとのグラフ、古い文書の部への振り分け、古い文書の付録</small></div></div>
 <section id="star"><details class="sec">
 <summary><h2><code>star_inequality</code> から Lib まで </h2></summary>
-<p class="pdfref">数学の説明：<a href="../notes/mainproof.pdf">文書「主不等式の証明：テータ持ち上げを中心に」</a>の主不等式の章の「組み立て」</p><div class="ed" id="grh--star">
+<p class="pdfref">数学の説明：<a href="../mainproof/">文書「主不等式の証明：テータ持ち上げを中心に」</a>（<a href="../notes/mainproof.pdf">PDF</a>）の主不等式の章の「組み立て」</p><div class="ed" id="grh--star">
 <p class="lead">主不等式 <code>star_inequality</code> から、New の宣言だけを New の辺でたどり、Lib に入った所で止める <span class="tag der" title="生データから機械で計算した値">集計</span>。Lib は New を使わないので、New の宣言は全部 New の道で届く。枝は支配木で <code>star_inequality</code> の直下にあるもの。太線は <code>star_inequality</code> が直接使う枝、細い実線は枝から枝へ（推移的に簡約した到達関係）、点線は枝から共有の部分へ（その共有の宣言に届く枝）。枝の役割の名前は GUIDE と <code>New/Main.lean</code> の冒頭による。</p>
 <details open><summary>枝の中と外、支配木の読み方</summary>
 <ol class="how">
@@ -4248,7 +4248,7 @@ table.heat td.extra { outline: 2px solid var(--ai); outline-offset: -2px; }
 </details></section>
 <section id="parts"><details class="sec">
 <summary><h2>部とステップ：主不等式の宣言の振り分け </h2></summary>
-<p class="pdfref">数学の説明：<a href="../notes/mainproof.pdf">文書「主不等式の証明：テータ持ち上げを中心に」</a>の主不等式の章</p><div class="ed" id="grh--parts">
+<p class="pdfref">数学の説明：<a href="../mainproof/">文書「主不等式の証明：テータ持ち上げを中心に」</a>（<a href="../notes/mainproof.pdf">PDF</a>）の主不等式の章</p><div class="ed" id="grh--parts">
 <p class="lead">古い大枠の文書（<code>study/notes/archive/outline-jet.pdf</code>：jet の評価を軸にした証明の整理。いまの文書 <code>mainproof.pdf</code> の前のもの）の部に、主不等式 <code>star_inequality</code> の閉包の New の宣言を振り分けた。振り分け表と頂点の表は <span class="tag ai" title="エージェントが読んで判断したもの">AI</span>、数は <span class="tag der" title="生データから機械で計算した値">集計</span>。作業記録は <code>study/notes/parts-and-steps.md</code>。</p>
 <details open><summary>やり方</summary>
 <ol class="how">

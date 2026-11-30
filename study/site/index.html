@@ -1,13 +1,60 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>grh-lean を読む</title><link rel="stylesheet" href="mainproof/style.css"></head>
-<body><div class="wrap"><main>
-<h1>grh-lean を読む</h1>
-<p class="note">ここにある文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。grh-lean の証明は、機械の検査を通っただけで、数学者が通して読んだものではない。ここにある文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。</p>
-<div class="toc"><ol>
-<li><a href="mainproof/index.html">主不等式の証明：テータ持ち上げを中心に</a>（<a href="../notes/mainproof.pdf">PDF</a>）</li>
-<li><a href="endgame-grh/index.html">主不等式からリーマン予想まで</a>（<a href="../notes/endgame-grh.pdf">PDF</a>）</li>
-<li><a href="../report/index.html">コードの分析：依存の図と数</a></li>
-</ol></div>
-<p class="crumb">HTML と PDF は、同じ TeX のソース（study/notes）から作っている。定理の番号は、両方で同じである。</p>
-</main></div></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grh-lean の読解ノート</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1f2328; --muted:#5b6370; --line:#d9d6cf; --link:#0b57a4; --note:#f3efe4; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#e6e3dc; --muted:#a0a6b0; --line:#343840; --link:#8ab8f0; --note:#22252b; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; line-height:1.8; }
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+h1 { font-size:1.6rem; line-height:1.4; margin:0 0 .5rem; }
+h2 { font-size:1.1rem; margin:2.2rem 0 .6rem; padding-bottom:.3rem; border-bottom:1px solid var(--line); }
+p { margin:.6rem 0; }
+a { color:var(--link); }
+.lead { color:var(--muted); }
+.note { background:var(--note); border:1px solid var(--line); border-radius:6px; padding:.8rem 1rem; margin:1.2rem 0; }
+ul { padding-left:1.2rem; margin:.4rem 0; }
+li { margin:.5rem 0; }
+.sub { display:block; color:var(--muted); font-size:.92rem; }
+footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.92em; }
+</style>
+</head>
+<body>
+<main>
+<h1>grh-lean の読解ノート</h1>
+<p class="lead">Lean 4 で書かれた、ディリクレ L 関数の一般リーマン予想の形式化 <code>grh-lean</code>（上流コミット <code>72fead1</code> の二つの版）の構造を調べた読解資料。Naoya Umezaki と Claude（AI）による。</p>
+
+<div class="note">
+<p><strong>注意。</strong>grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない。ここにある資料は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。</p>
+<p>文章はすべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。</p>
+</div>
+
+<h2>数学の解説（HTML と PDF）</h2>
+<p class="lead">HTML と PDF は、同じ TeX のソースから作っている。定理の番号は、両方で同じである。HTML は、セクションごとに 1 ページで、参照と Lean の宣言がリンクになっている。</p>
+<ul>
+<li>主不等式の証明：<a href="mainproof/">HTML</a>　／　<a href="notes/mainproof.pdf">PDF</a><span class="sub">テータ持ち上げを中心に。目標と全体の形、ヤング図形、長い行と短い行、テータ持ち上げたちの関係、交換の恒等式、テータ持ち上げ、jet の評価、定理 B、良いひねりの存在、上界、下界、付録。Lean の宣言の名前と場所は、リファクタリング中の版（<code>grh-refactored/</code>）のもの。HTML は、数式の表示に jsDelivr（MathJax）を読み込む</span></li>
+<li>主不等式からリーマン予想まで：<a href="endgame-grh/">HTML</a>　／　<a href="notes/endgame-grh.pdf">PDF</a><span class="sub">誤差項、片側の評価、Landau の補題</span></li>
+<li><a href="notes/understanding.pdf">現時点の理解の記録</a>（PDF）<span class="sub">人間の著者が口頭で述べた理解を、文体と記号だけ整えて書き起こしたもの（日付ごとに足す）</span></li>
+</ul>
+
+<h2>コードの分析（HTML）</h2>
+<ul>
+<li><a href="report/">依存の地図と集計</a><span class="sub">grh 版の、宣言の依存の図と数。鍵となる主張とその依存（主不等式 ← 上界・下界 ← jet の評価）、jet の評価の証明の構造、概念ごとの分布（テータ持ち上げ、ヤング図形、ガロア表現）、コードの構造。約 1 MB。Google Fonts と cdnjs（mermaid）を読み込む</span></li>
+<li><a href="report/ref.html">参照用の表</a><span class="sub">宣言の表、主定理から下る木、引用数、枝ごとのグラフ。約 13 MB あり、開くのに少し時間がかかる</span></li>
+</ul>
+
+<h2>元になるもの</h2>
+<ul>
+<li><a href="https://github.com/unaoya/grh-lean/tree/main/study">リポジトリの <code>study/</code></a><span class="sub">TeX、Markdown の要約、分析の道具、集計</span></li>
+</ul>
+
+<footer>
+<p>Copyright (c) 2026 Naoya Umezaki。Apache License 2.0。grh-lean のコード・文書から引いた部分（宣言の名前、主張、docstring など）は、元の表示に従う（Apache License 2.0、Copyright 2026 Anthropic, PBC）。このサイトは、上流の作者とは関係がない。</p>
+</footer>
+</main>
+</body>
+</html>

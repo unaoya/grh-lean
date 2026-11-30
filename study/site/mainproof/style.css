@@ -7,6 +7,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Mincho 
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{display:flex;max-width:1180px;margin:0 auto}
 nav.side{width:290px;flex:none;padding:18px 14px;background:var(--side);border-right:1px solid var(--line);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;font-size:13.5px;line-height:1.55;position:sticky;top:0;height:100vh;overflow:auto}
+nav.side .home{display:block;color:var(--mut);font-size:12.5px;margin-bottom:8px}
 nav.side .doc{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
 nav.side ol{list-style:none;margin:0;padding:0}nav.side li{margin:3px 0}
 nav.side ol ol{margin:2px 0 6px 12px;padding-left:8px;border-left:1px solid var(--line)}

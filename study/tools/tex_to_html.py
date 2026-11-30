@@ -1,6 +1,6 @@
 """TeX の文書（study/notes の様式）から、セクションごとに分けた HTML のページを作る。PDF と同じソースから作るための道具。
 
-使い方：python3 -P -s study/tools/tex_to_html.py <文書.tex> <出力のフォルダ> [--edition 版] [--source-url URL] [--pdf 相対パス]
+使い方：python3 -P -s study/tools/tex_to_html.py <文書.tex> <出力のフォルダ> [--edition 版] [--source-url URL] [--pdf 相対パス] [--home 相対パス]
 例：python3 -P -s study/tools/tex_to_html.py study/notes/mainproof.tex study/site/mainproof --edition grh-snapshot \\
       --source-url https://github.com/<利用者>/<リポジトリ>/blob/main/grh-refactored/src/ --pdf ../../notes/mainproof.pdf
 
@@ -290,6 +290,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Mincho 
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{display:flex;max-width:1180px;margin:0 auto}
 nav.side{width:290px;flex:none;padding:18px 14px;background:var(--side);border-right:1px solid var(--line);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;font-size:13.5px;line-height:1.55;position:sticky;top:0;height:100vh;overflow:auto}
+nav.side .home{display:block;color:var(--mut);font-size:12.5px;margin-bottom:8px}
 nav.side .doc{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
 nav.side ol{list-style:none;margin:0;padding:0}nav.side li{margin:3px 0}
 nav.side ol ol{margin:2px 0 6px 12px;padding-left:8px;border-left:1px solid var(--line)}
@@ -336,7 +337,7 @@ PAGE = """<!doctype html>
 <title>{title}</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']],tags:'none',macros:{macros}}},options:{{skipHtmlTags:['script','noscript','style','textarea','pre','code']}}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="doc" href="index.html">{doc}</a>{side}</nav>
+</head><body><div class="wrap"><nav class="side">{home}<a class="doc" href="index.html">{doc}</a>{side}</nav>
 <main><div class="crumb">{crumb}</div>
 {body}
 <div class="pager"><span>{prev}</span><span>{next}</span></div></main></div></body></html>
@@ -350,6 +351,7 @@ def main():
     ap.add_argument("--edition")
     ap.add_argument("--source-url")
     ap.add_argument("--pdf")
+    ap.add_argument("--home", help="サイトの入口のページへの相対パス（目次の上にリンクを出す）")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     src = open(a.tex, encoding="utf-8").read()
@@ -467,7 +469,8 @@ def main():
         nxt = allp[k + 1] if k + 1 < len(allp) else None
         lnk = lambda x, arrow_l, arrow_r: f'<a href="{x["file"]}">{arrow_l}{x["num"]} {plain(x["title"])}{arrow_r}</a>' if x else ""  # noqa: E731
         t = f'{pg["num"]} {plain(pg["title"])} — {title}' if pg["lv"] else title
-        out = PAGE.format(title=html.escape(t), macros=mj, doc=html.escape(title), side=side(pg), crumb=crumb,
+        home = f'<a class="home" href="{a.home}">← 読解ノートの入口</a>' if a.home else ""
+        out = PAGE.format(title=html.escape(t), macros=mj, doc=html.escape(title), side=side(pg), crumb=crumb, home=home,
                           body=fix_refs(body_h, pg["file"]), prev=lnk(prv, "← ", ""), next=lnk(nxt, "", " →"))
         open(os.path.join(a.out, pg["file"]), "w", encoding="utf-8").write(out)
     open(os.path.join(a.out, "style.css"), "w", encoding="utf-8").write(CSS)
