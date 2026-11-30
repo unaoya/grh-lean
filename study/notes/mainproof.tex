@@ -2982,7 +2982,7 @@ $L$ 値 $\to$ 行一本の持ち上げのノルム & 出番なし（Rallis の�
 
 読んだのは、主張、定義、証明の中の注釈と、補題をつなぐ行である。ブロックの行列式の組が対応することの証明、$\mathrm{nextDatum}$ の式が出てくる計算、$\beta$ の大きさが $\rho$ になる所は、読んでいない。
 
-\textbf{フォルダの外との関係}（印 \texttt{snap-20261201-1} の依存のデータ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、この印で Lib へ移った（\src{Lib/Adelic/Unitary/RationalPoints.lean}、\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のデータには、このフォルダの定義 \lean{realCoord} から自動で作られた補題が一つ、外から使われるものとして出る。
+\textbf{フォルダの外との関係}（印 \texttt{snap-20261201-1} の依存のデータ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、この印で Lib へ移った（\src{Lib/Adelic/Unitary/RationalPoints.lean}、\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のデータには、Lib の定義 \lean{realCoord} の、自動で作られる展開の補題が一つ、このフォルダの宣言として出る（Lean が、その補題を、最初に要ったファイルで作るため。定義そのものは Lib にあり、置き場所の問題ではない。監視に確かめた）。
 
 \subsection{証明の段：段ごとの定理}\label{sec:ex-proof}
 
