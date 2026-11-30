@@ -119,6 +119,38 @@
 \end{itemize}
 この節は、この文書の 1 章（とくに \ref{sec:whycancel}）に書いた理解をまとめたもので、新しい主張は無い。二段目の「釣り合い」の説明は、Lean の補題の主張（無限素点の側の定数と、素数の和の主要部の差が有界であること）と注釈からの読みである。長い行だけが残る理由（下界の側には、長い行が無い）は、\ref{sec:nolongrow} に書いた。
 
+\subsection{階乗はどこに出るか}\label{sec:factorial}
+
+証明の主な量 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、階乗 $j!$ が入っている。階乗は、一つの源から出て、四つの評価のそれぞれに、別の顔で現れる。この小節は、その地図である（Lean の定義と主張を読んで書いた。証明の中の計算は追っていない所が多い）。
+
+\textbf{源：微分の対。}多項式 $P$ と、冪級数（または多項式）$F$ について、$\langle P, F\rangle = (P(\partial)F)(0)$ と置く（Lib の \lean{fockPairing}、冪級数に対しては \lean{jet}）。単項式では
+\[
+  \langle X^\alpha, F\rangle \;=\; \alpha!\cdot(\text{$F$ の $X^\alpha$ の係数})
+\]
+である（\lean{fockPairing_monomial}）。階乗は、$j$ 回微分すると $x^j$ が $j!$ になる、という所から出る。これが、次の三つの言葉を結ぶ。
+\begin{itemize}[leftmargin=*]
+\item \textbf{微分（jet）。}jet は、テイラー係数に階乗を掛けたもの、つまり、上の対である。
+\item \textbf{ヤング図形（重さ）。}重さ $\kappa$ のフック数は、最高ウェイトの多項式 $f$（主小行列式の冪の積）の、自分自身との対 $\langle f, f\rangle$ と定義されている（\lean{hookNumber}）。行が一本で長さ $\ell_\tau$ なら、$f = \prod_\tau x_\tau^{\ell_\tau}$ で、フック数は $\prod_\tau\ell_\tau!$（\lean{hookNumber_one_row}）。行の長さ $\ell_\tau$ が、微分の階数である。
+\item \textbf{テータ持ち上げ。}持ち上げの核の、無限素点の成分は、フォック模型の多項式で、形式の値は、テータ関数の jet の有限和である。重さ（ヤング図形）は、どの多項式で微分するかを決める。
+\end{itemize}
+
+\textbf{四つの評価での現れ方。}
+\begin{center}\small
+\begin{tabular}{@{}llp{0.56\linewidth}@{}}
+\toprule
+評価 & 階乗の顔 & 出どころ \\
+\midrule
+① 大きさ $\le$ & $\log j!$ の上界 & 指数関数の級数：$x^j/j! \le e^{x}$。jet（係数 $\times\ j!$）の大きさを、関数の大きさで抑えると、$j!$ が残る（\src{New/UpperBound/Kernels/JetConjugatesAndBounds.lean} の主張に $\log(l!)$ がある） \\
+② 大きさ $=$ & $\log j!$ の等式 & Rallis の内積公式のフック数 $\mathrm{hook}(\ell) = \prod_\tau\ell_\tau!$（定理~\ref{thm:pairrallis}） \\
+③ 付値 $\ge$ & $v_p(j!)$ の下界 & ルジャンドルの公式：整な級数の $j$ 階の jet は、$j!$ の分だけ $p$ で割り切れる。付値は $j/(p-1)$ ほど（\lean{norm_jet_le_of_isHomogeneous}） \\
+④ 付値 $\le$ & $v_p(j!)$ の上界 & ③ が鋭いこと（それ以上は割り切れない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり、無限素点の側（①②）は、階乗の\textbf{大きさ} $\log j!$ を、有限素点の側（③④）は、階乗の\textbf{素因数分解} $v_p(j!)$ を見ている。
+
+\interp 一つの整数 $j!$ について、大きさと素因数分解は、$\log j! = \sum_p v_p(j!)\log p = \sum_{\nu}\Lambda(\nu)\lfloor j/\nu\rfloor$ で結ばれている（チェビシェフの恒等式）。主な量 $\mathrm{main}$ が $s_\infty - s_{\mathrm{fin}}$ の形で、素数の和 $s_{\mathrm{fin}}(y, \sigma) = \sum_\nu\Lambda_K(\nu)(y/\nu - \kappa)_+$ が $\sum_\nu\Lambda(\nu)\,y/\nu$ の形をしているのは、この恒等式の両辺を、別々の道（無限素点での大きさ、有限素点での整除性）で測って、比べているからである。違いは二つ：$\Lambda$ が $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ に変わること（$K$ で分解する素数は数えない）と、切り捨て $\lfloor\cdot\rfloor$ が、行の長さによる打ち切り $(\cdot - \kappa)_+$ に変わること。素数の分布についての情報は、この差から出る（\ref{sec:sfinjet}、\ref{sec:rem}）。
+
 \subsection{設定：パラメータと、許容されるデータ}\label{sec:setting}
 
 主不等式は「パラメータ $P$ の、任意の許容されるデータ $D$ について」の主張である。先に、$P$ と $D$ が何かを書く。$P$ は初めに一度決める二つの数で、$D$ は、素数の和の長さ $x$ とともに大きくなる数と対象の組である。$D$ の成分には、\textbf{選ぶもの}と、選んだものから\textbf{決まるもの}がある。後で選ぶものが、先に決まったものに依存するので、段階に分けて書く。
@@ -4289,7 +4321,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。実数 $c_\sigma$ があっ�
 \item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（系~\ref{thm:e2part3}。式で定義してある）。
 \item $a_\sigma = |l_\sigma|\cdot|l_{\sigma'}|$ は、部品 2 の定数（系~\ref{thm:e2part2}）。$l_\sigma$ は、組の持ち上げの値のガロア共役の定理（定理~\ref{thm:e2conj}）の定数で、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$。
 \item $r_p$ は、組 $p$ のひねらないデータ $X_{p,1}$ の、共役なデータ $X_{p,1}^\sigma$（定義~\ref{def:conjdata}。指標 $\mu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{trivialLiftLogError}。式で定義してある）。
-\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{p,1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。その形にする書き換えを、依頼に出した。
+\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{p,1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。ただし、底で選んでいるものは、式にならない（同じ注）ので、$a_\sigma$ と $c_\sigma$ を定義にするのは、今後の課題として保留した。依頼に出したのは、データ（$X^\sigma$）と $r_p$ を名指しする所までである。
 \item \interp $a_\sigma$ の値は、下で選ぶもの（CM のデータなど）によらない。系~\ref{thm:e2part2} の等式の、ほかの三つ（$|\sigma\|A_1\|^2|$、$\Omega^{-J}$、$\|\varphi_{X^\sigma}\|^2 \neq 0$）が、選び方によらないからである。$l_\sigma$ と $l_{\sigma'}$ のそれぞれは、選び方による。
 \end{itemize}
 
