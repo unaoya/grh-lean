@@ -13,7 +13,7 @@
 <li><p><strong>(B) CM 楕円曲線の側</strong>：一変数の、CM 楕円曲線のテータ関数 <span class="math inline">\(\theta_C\)</span> と、それを一次形式に沿って並べた積。一変数なので、ガロア共役（CM の主定理）と <span class="math inline">\(p\)</span> 進の展開（フロベニウス合同）が分かる。</p></li>
 </ul>
 <p><strong>評価したいのは、いつも (A) の jet である。</strong>(B) は、(A) について何かを計算するための道具として現れる。</p>
-<h3 id="zztok1809zz-a-ヴェイユ表現の側のテータ関数"><span class="secno" data-lv="2">8.2.1</span> (A) ヴェイユ表現の側のテータ関数</h3>
+<h3 id="zztok1814zz-a-ヴェイユ表現の側のテータ関数"><span class="secno" data-lv="2">8.2.1</span> (A) ヴェイユ表現の側のテータ関数</h3>
 <p><span class="math inline">\(V\)</span> を標準の定値空間（この章では、ほとんど <span class="math inline">\(V = \mathrm{Hom}(X, X&#39;)\)</span>、つまり <span class="math inline">\(n&#39; \times n\)</span> 行列の空間）とする。<span class="math inline">\(f \in \mathcal{S}(V)\)</span> について、</p>
 <ul>
 <li><p>テータ関数：アデールのベクトル <span class="math inline">\(x\)</span> の関数 <span class="math inline">\(x \mapsto \theta_V(\varrho(x)f)\)</span>。</p></li>
@@ -79,14 +79,14 @@
 </table></div>
 </div>
 <p>上界の鎖の核に入るデータ（整な真空を有限アデールの行列で平行移動したもの。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.11</a>）は、(A1) でも (A2) でもある。同じデータのテータ関数の jet を、① は無限素点で、③ は有限素点で測る。</p>
-<h3 id="zztok1821zz-b-cm-楕円曲線の側のテータ関数"><span class="secno" data-lv="2">8.2.2</span> (B) CM 楕円曲線の側のテータ関数</h3>
+<h3 id="zztok1826zz-b-cm-楕円曲線の側のテータ関数"><span class="secno" data-lv="2">8.2.2</span> (B) CM 楕円曲線の側のテータ関数</h3>
 <ul>
 <li><p><strong>曲線</strong>：<span class="math inline">\(\mathcal{E} = \mathbb{C}/\Omega_0\mathcal{O}_K\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/CMCurve.lean#L21"><code>cmCurve</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/CMCurve.lean#L23"><span class="src">New/Derivatives/FormalGroup/CMCurve.lean:23</span></a>）。<span class="math inline">\(K\)</span> の整数環 <span class="math inline">\(\mathcal{O}_K\)</span> の複素数倍を周期の格子とする、CM を持つ楕円曲線。<span class="math inline">\(\Omega_0\)</span> はその周期。</p></li>
 <li><p><strong>一変数のテータ関数</strong> <span class="math inline">\(\theta_C\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/Sigma/Basic.lean#L727"><code>CMLattice.θ</code></a>、Lib <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/Sigma/Basic.lean#L729"><span class="src">Lib/CM/Sigma/Basic.lean:729</span></a>）：格子 <span class="math inline">\(\Lambda\)</span> のワイエルシュトラスのシグマ関数 <span class="math inline">\(\sigma_\Lambda\)</span> を、2 等分点 <span class="math inline">\(t\)</span> でひねって平行移動し、<span class="math inline">\(0\)</span> での値が <span class="math inline">\(1\)</span> になるように割ったもの <span class="math display">\[\theta_C(z) = \frac{(T_t\sigma_\Lambda)(z)}{(T_t\sigma_\Lambda)(0)}\qquad(z \in \mathbb{C}).\]</span> 楕円曲線の上の直線束の切断である。</p></li>
 <li><p><strong>恒等の分解</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L59"><code>IsResolution</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L64"><span class="src">New/Derivatives/FormalGroup/Resolution.lean:64</span></a>）：<span class="math inline">\(E^n\)</span> のベクトル <span class="math inline">\(u_j\)</span> と重複度 <span class="math inline">\(m_j \in \mathbb{N}\)</span> の組で、すべての <span class="math inline">\(z \in \mathbb{C}^{\Phi \times n}\)</span> について <span class="math inline">\(z = \sum_j m_j\,(u_j^\dagger z)\,u_j\)</span> となるもの。<span class="math inline">\(u^\dagger z = \sum_{(\tau, c)}\overline{\tau(u_c)}\,z_{(\tau, c)}\)</span> は <span class="math inline">\(z\)</span> の一次形式。</p></li>
 <li><p><strong>テータ積</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L162"><code>CMLattice.thetaProd</code></a>）：恒等の分解 <span class="math inline">\((u_j, m_j)\)</span> について <span class="math display">\[\Theta(z) = \prod_j \theta_C\bigl(u_j^\dagger z\bigr)^{m_j}\qquad(z \in \mathbb{C}^{\Phi \times n}).\]</span> 一変数の <span class="math inline">\(\theta_C\)</span> を、一次形式 <span class="math inline">\(u_j^\dagger z\)</span> に合成して掛けた、多変数の関数。</p></li>
 </ul>
-<h3 id="zztok1829zz-二つの側の関係"><span class="secno" data-lv="2">8.2.3</span> 二つの側の関係</h3>
+<h3 id="zztok1834zz-二つの側の関係"><span class="secno" data-lv="2">8.2.3</span> 二つの側の関係</h3>
 <dl>
 <dt>関係 1：テータ積のベクトル（(A) の一つが、ちょうど (B) になる）</dt>
 <dd>
@@ -123,12 +123,12 @@
 <li><p>タイトなフレームから、恒等の分解を作ること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/TightFrames.lean#L923"><code>exists_isResolutionProduct_of_isTightFrame</code></a>）。</p></li>
 <li><p>「テータ関数が積なら、jet の級数も積」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/TightFrames.lean#L576"><code>Space.jetSeries_eq_prod_of_entireTheta_smul</code></a>）。</p></li>
 </ul>
-<h3 id="zztok1844zz-まとめの図"><span class="secno" data-lv="2">8.2.4</span> まとめの図</h3>
+<h3 id="zztok1849zz-まとめの図"><span class="secno" data-lv="2">8.2.4</span> まとめの図</h3>
 <div class="center">
 <p><div class="figure"><img src="fig-2568c98e69b5.svg" alt="図"></div></p>
 </div>
 <p>関係 1 はテータ積のベクトル（共役の計算）、関係 2 は辞書、関係 3 は曲線への帰着、関係 4 は正規形。実線は「評価そのものを (B) の側で行う」、破線は「共役の計算にだけ (B) を使い、評価は (A) の側で行う」を表す。</p>
-<h3 id="zztok1846zz-四つの評価"><span class="secno" data-lv="2">8.2.5</span> 四つの評価</h3>
+<h3 id="zztok1851zz-四つの評価"><span class="secno" data-lv="2">8.2.5</span> 四つの評価</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:78%;">
 <colgroup>

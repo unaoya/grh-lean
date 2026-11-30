@@ -2682,7 +2682,11 @@ Rallis の内積公式（一般の階数） & 倍にした空間 $V \oplus V^-$�
 \[
   \int\bigl(1 + \|y\|\bigr)^N\,|v(y)|\,dy \;<\; \infty
 \]
-となることである。
+となることである。シュワルツのベクトルの全体を
+\[
+  \mathcal{F}_{\mathrm{Sch}}(W, V) \;\subset\; \mathcal{F}(W, V)
+\]
+と書く（部分ベクトル空間である。Lean は、集合に名前を付けず、条件 \lean{IsSchwartzVector} として書く）。以下、「$x$ はシュワルツのベクトルである」を、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ と書く。
 \end{definition}
 多項式にガウス関数を掛けたもの（保型形式の重さを決める、ふつうのデータ）は、どれもシュワルツである。シュワルツのベクトルという言葉が要るのは、この章の証明が、多項式でないデータ（隆起関数を掛けたもの、錐の上で積分したもの）を作るからである。Lean でこの言葉が出るのは、このフォルダと、それが使う Lib のファイル（定数項、テイトの積分、混合模型）、出口 2 を使う所だけで、上界、定理 B、良いひねり、jet の評価には出てこない。
 
@@ -2769,7 +2773,7 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 
 \begin{theorem}[交換の恒等式]\label{thm:exchange}
 \leanhead{\lean{Exchange.exchange_identity}、\lean{Exchange.exchange_theorem}}{New/Determinant/Exchange/TheoremForPartners.lean:1157、New/Determinant/Exchange/TheoremForPartners.lean:1072}
-設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}(V', W)$ を、シュワルツのベクトルとする。このとき、正の実数 $K$ と、シュワルツのベクトル $x \in \mathcal{F}(W, V)$ があって（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）、設定 (E) のすべての指標 $\nu$ について、次が成り立つ。
+設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}_{\mathrm{Sch}}(V', W)$ とする。このとき、正の実数 $K$ と、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ があって（$K$ と $x$ は、$\mathfrak{m}$ と $\nu$ より前に決まる）、設定 (E) のすべての指標 $\nu$ について、次が成り立つ。
 
 $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、小さい側の持ち上げの定数倍で、その比の絶対値の二乗は、$K$ と $L$ 値の積である：$0$ でない複素数 $c$ があって、設定 (E) のすべての $\alpha$、$\alpha'$ と、対応するすべての $\Phi$、$\Psi$ について
 \begin{align*}
@@ -2782,7 +2786,7 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 \item \textbf{読み方。}大きい側の群 $U(V)$ の指標を $U(W)$ へ持ち上げたものと、小さい側の群 $U(V')$ の指標を $U(W)$ へ持ち上げたものは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。次元の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。$e = 0$ なら $L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
 \item \textbf{結論の定数の大きさに出る数は、$e$ だけである。}次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。
 \item \textbf{指標。}相手の群に掛かる $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。持ち上げられているのは、大きい側では $U(V)$ の指標 $\beta\circ\det$、小さい側では $U(V')$ の指標 $(\beta\circ\det)^{-1}$ である。$U(W)$ の元に掛かる $\alpha$、$\alpha'$ は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
-\item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x$ がシュワルツであることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
+\item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ であることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
 \item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $b$ 列、最後の $a$ 行」に使う）。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
 \end{itemize}
@@ -2814,7 +2818,7 @@ $c$ は、三つの式で同じ $c$（大きさは $K\,L_*(e)$）である。$\k
   \Theta'(y_0) &= \bigl(V' \to W_2 \text{ の持ち上げ}\bigr)\circ\bigl(W_1 \to V' \text{ の持ち上げ}\bigr).
 \end{align*}
 $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\delta_{x_0}$ の二つの列の塊である。$\Theta'(y_0)$ のデータは、$P'_1$、$P'_2$ と、$\delta_{y_0}$ の二つの行の塊である。
-このとき、正の実数 $K$、組 $(W, V)$ のシュワルツのベクトル $x$、複素数 $\kappa$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
+このとき、正の実数 $K$、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、複素数 $\kappa$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{$\kappa$ は、$x$ と多項式のベクトルの比である}：$W_1$、$W_2$ の上の形式 $f_1$、$f_2$ について、$x$ をデータに入れた積分は、$\int f_2\cdot\Theta(x_0)f_1$ の $\kappa$ 倍である。
 \item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、対応するすべての $\Phi$、$\Psi$ について
@@ -2833,7 +2837,7 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 \leanhead{\lean{Exchange.exists_twistedClassSum_comparison}、\lean{Exchange.exists_classSum_eq_thetaIntegral_up_to_scale}}{New/OneLift/ComparisonOperator/ExplicitMatching.lean:771、New/OneLift/ComparisonOperator/ExplicitMatching.lean:882}
 設定 (E) で、$V$ を標準の定値空間とし、$W$ と $V'$ が、どちらも負の符号を $l$ 個持つとする（$q = l$）。$\dim W = 2l + 2s_0$、$s_0 \ge 1$ とし、重さは $\mu_\tau = m_\tau + s_0$（$m_\tau$ は、下の多項式の、素点 $\tau$ での行列式の個数）とする。枠 $\eta$ ごとに、多項式 $P_\eta$（組 $(W, V)$ の。行列式の積。\lean{stackedDetProd}）と、$P'_\eta$（組 $(V', W)$ の。\lean{signedBlockDeterminantPoly}）を取る。
 
-このとき、正の実数 $K$、組 $(W, V)$ のシュワルツのベクトル $x$、複素数 $\kappa'$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
+このとき、正の実数 $K$、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、複素数 $\kappa'$（$0$ でもよい）があって（三つとも、$\mathfrak{m}$ と $\nu$ より前に決まる）、
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{$\kappa'$ は、$x$ と多項式のベクトルの比である}：$\kappa'$ は、$x$ の（重さをつけた）円周の上の平均と、標準の枠の多項式のベクトルを比べる数である（主張の中に、その式がある）。
 \item 設定 (E) のすべての指標 $\nu$ について、複素数 $c$ があって、$c \ne 0$、$|c|^2 = K\cdot L_*(\mathfrak{m} \text{ の素点}, \nu, e)$、かつ、すべての枠 $\eta$ と、対応するすべての $\Phi$、$\Psi$ について
@@ -2868,7 +2872,7 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 指標 & 核に入る $\beta$、$\alpha$、$\alpha'$ & 一つの指標 $\nu$ と次元から決まる。$\nu$ は重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やか \\
 有限素点の関数（$\mathfrak{m}$ を割る素点） & $\Phi$、$\Psi$ & 対応する組であること（定義~\ref{def:ex-matched}） \\
 有限素点のベクトル（ほかの素点） & 真空のベクトル & 両側とも真空に固定。選ぶ余地は無い \\
-無限素点のベクトル & $x \in \mathcal{F}(W, V)$、$v \in \mathcal{F}(V', W)$ & 小さい側の $v$ は、任意のシュワルツのベクトル。大きい側の $x$ は、任意ではなく、「$v$ に対して、ある $x$ があって」の形 \\
+無限素点のベクトル & $x \in \mathcal{F}(W, V)$、$v \in \mathcal{F}(V', W)$ & 小さい側の $v$ は、$\mathcal{F}_{\mathrm{Sch}}(V', W)$ の任意の元。大きい側の $x$ は、任意ではなく、「$v$ に対して、ある $x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ があって」の形 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2886,8 +2890,8 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 \begin{itemize}[leftmargin=*]
 \item $x$ は、$y$ と、空間（の符号）と、重さ $\mu$ から決まり、$\nu$ と $\mathfrak{m}$ にはよらない（錐の積分は、$\mu$ と指数 $e$ を使う）。主張で「$x$ は $\mathfrak{m}$ と $\nu$ より前に決まる」と言えるのは、このためである。
 \item 隆起関数や錐の積分を通るので、$x$ は、多項式 $\times$ ガウス関数の形ではない。シュワルツのベクトルという言葉（定義~\ref{def:ex-schwartz}）が要るのは、このためである。
-\item 逆向きの事実がある：下の段のどのシュワルツのベクトルにも、上の段のベクトルで、錐の積分が同じテータ積分を与えるものがある（\lean{exists_cone_preserving_ramifiedThetaIntegral}）。段 4 と段 2$'$ で使う。
-\item 二つの出口は、$x$ を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（$y$ は任意のシュワルツでよいので）。大きい側は、「$x$ を入れた積分は、多項式のベクトルを入れた持ち上げの $\kappa$ 倍」という補題（\lean{exists_integral_upIntegrand_eq_mul_integral_lift}）で取り替える。
+\item 逆向きの事実がある：下の段のどの $v \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ にも、上の段の $v^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ で、錐の積分が同じテータ積分を与えるものがある（\lean{exists_cone_preserving_ramifiedThetaIntegral}）。段 4 と段 2$'$ で使う。
+\item 二つの出口は、$x$ を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（$y$ は $\mathcal{F}_{\mathrm{Sch}}$ の任意の元でよいので）。大きい側は、「$x$ を入れた積分は、多項式のベクトルを入れた持ち上げの $\kappa$ 倍」という補題（\lean{exists_integral_upIntegrand_eq_mul_integral_lift}）で取り替える。
 \item 読んだのは、定義、主張、証明の骨組み（どの補題をどの順に使うか）と、ファイルの冒頭の注釈である。錐の積分の被積分関数の式、頂上のベクトルの切り口の式、$\kappa$ が一つの数にまとまる理由、重さ $\mu$ が無限素点でどの型を選んでいるかは、読んでいない。
 \end{itemize}
 
@@ -2946,7 +2950,7 @@ $W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$
 \item \textbf{指数。}$e = \dim V - \lfloor\dim W/2\rfloor$（Lean の \lean{exchangeIndex}。$\dim W$ が偶数なら、$(\dim V - \dim V')/2$）。$e$ が負のときは $L_*(-e) = L_*(e)^{-1}$ と置く。
 \end{itemize}
 \end{definition}
-Lean は、段の主張を、二つの述語で書く。\lean{StandardExchangeAt}（係数 $c$ について「すべての整な $z$ で $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$」）と、\lean{RowColExchangeIdentity}（分母 $D$ と指標の関数 $\ell$ について「$x$、$y$ はシュワルツで、すべての $\nu$ に、$D\,|c|^2 = L_*(e)\,\ell(\nu)$ となる $c$ があって、前の述語が成り立つ」）である。$\ell$ には、周期を $L_*$ で割ったもの（\lean{normalizedEqualRankPeriod}。$|I_0^X(\nu; v)|^2/L_*(\dim X/2)$）が入る。下の定理は、これらをほどいて書いたものである。
+Lean は、段の主張を、二つの述語で書く。\lean{StandardExchangeAt}（係数 $c$ について「すべての整な $z$ で $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$」）と、\lean{RowColExchangeIdentity}（分母 $D$ と指標の関数 $\ell$ について「$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(W, V')$ で、すべての $\nu$ に、$D\,|c|^2 = L_*(e)\,\ell(\nu)$ となる $c$ があって、前の述語が成り立つ」）である。$\ell$ には、周期を $L_*$ で割ったもの（\lean{normalizedEqualRankPeriod}。$|I_0^X(\nu; v)|^2/L_*(\dim X/2)$）が入る。下の定理は、これらをほどいて書いたものである。
 
 \begin{theorem}[段 1：塔の頂上]\label{thm:ex-s1}
 \leanhead{\lean{Exchange.exists_rowColExchangeIdentity_sum}、\lean{Exchange.rowColExchangeIdentity_of_periods}}{New/Determinant/Exchange/RealVectors.lean:966、New/Determinant/Exchange/LargeTriple.lean:1163}
@@ -2956,7 +2960,7 @@ $W_1$ を次元が偶数の空間、$V'$ を空間とし、
   V = V' \oplus W_1\quad\text{（大きい側）},\qquad
   V'\quad\text{（小さい側）}
 \]
-とする（$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}(W_1, V')$、$v_1 \in \mathcal{F}(W_1, W_1)$ を、シュワルツのベクトルとする。このとき、正の実数 $K_0$ と、シュワルツのベクトル $x \in \mathcal{F}(X, V)$、$y \in \mathcal{F}(X, V')$（$y$ の $0$ での切り口が $v$）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
+とする（$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}_{\mathrm{Sch}}(W_1, V')$、$v_1 \in \mathcal{F}_{\mathrm{Sch}}(W_1, W_1)$ とする。このとき、正の実数 $K_0$ と、$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$（$y$ の $0$ での切り口が $v$）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
 \begin{align*}
   \mathcal{L}^\circ_x(\Phi_z) &= c\cdot\mathcal{S}^\circ_y(\Psi_z), \\
   |c|^2 &= K_0^2\cdot\bigl|I_0^{W_1}(\nu; v_1)\bigr|^2 .
@@ -2971,7 +2975,7 @@ $W_1$ を次元が偶数の空間、$V'$ を空間とし、
 交換の係数 $c$ は、次の定理で、初めて現れる。
 \begin{theorem}[段 1 の中：係数 $c$ が生まれる所。フーリエ係数の比較]\label{thm:ex-s1c}
 \leanhead{\lean{Exchange.exists_centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{Exchange.IsPeriodIdentity}、\lean{Exchange.exists_standardExchangeAt_of_periodIdentity}}{New/Determinant/Exchange/LargeTriple.lean:1009、New/Determinant/Exchange/LargeTriple.lean:772、New/Determinant/Exchange/LargeTriple.lean:1104}
-$X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}(X, V)$、$y \in \mathcal{F}(X, V')$ をシュワルツのベクトル、$\rho : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
+$X = W_1 \oplus (\text{双曲平面 } \dim V' \text{ 枚})$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}_{\mathrm{Sch}}(X, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(X, V')$ とし、$\rho : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
 
 このとき、正の実数 $K_0$ があって、すべての指標 $\nu$ と複素数 $I_0$ について、次が成り立つ。$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\rho$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）なら、複素数 $c$ があって
 \begin{enumerate}[label=(\alph*)]
@@ -3011,7 +3015,7 @@ $K_0 = |R\,\kappa_0|$ である。$\nu$ によるのは、位相 $\varepsilon\,\
 
 \begin{theorem}[段 2：平面を一枚除く]\label{thm:ex-s2}
 \leanhead{\lean{Exchange.exists_planeExchange_size}、\lean{Exchange.StandardExchangeAt.of_planeConstantTerm_eq}、\lean{Exchange.removePlaneVector_spec}}{New/Determinant/Exchange/RemovingPlanes.lean:545、New/Determinant/Exchange/RemovingPlanes.lean:594、New/Determinant/Exchange/RemovingPlanes.lean:625}
-$H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の空間）、$V^+ = V \oplus H$（大きい側）、下の段の空間を $W$、$V$ とする（$\dim W$ は偶数）。小さい側 $V'$ は、上でも下でも同じである。$e$ を、下の段の指数とする（上の段の指数は $e + 1$）。$x^+ \in \mathcal{F}(W^+, V^+)$、$y^+ \in \mathcal{F}(W^+, V')$ をシュワルツのベクトルとし、$x \in \mathcal{F}(W, V)$ を $x^+$ から平面を除いて作ったベクトル（\lean{removePlaneVector}）、$y \in \mathcal{F}(W, V')$ を $y^+$ の $0$ での切り口とする。
+$H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の空間）、$V^+ = V \oplus H$（大きい側）、下の段の空間を $W$、$V$ とする（$\dim W$ は偶数）。小さい側 $V'$ は、上でも下でも同じである。$e$ を、下の段の指数とする（上の段の指数は $e + 1$）。$x^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$、$y^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V')$ とし、$x \in \mathcal{F}(W, V)$ を $x^+$ から平面を除いて作ったベクトル（\lean{removePlaneVector}）、$y \in \mathcal{F}(W, V')$ を $y^+$ の $0$ での切り口とする。
 
 このとき、指標によらない正の実数 $P_H$（Lean の $\mathrm{planeSize}$）と、$0$ でない数 $\kappa_0$（小さい側の真空の因子。指標によらない）があって、すべての指標 $\nu$ について、$0$ でない複素数 $\gamma$ があって、
 \begin{enumerate}[label=(\roman*)]
@@ -3034,13 +3038,13 @@ $H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の
 
 \begin{theorem}[段 2$'$：消滅を下ろす]\label{thm:ex-s2v}
 \leanhead{\lean{Exchange.RamifiedThetaVanishes.of_add_plane}}{New/Determinant/Exchange/VanishingDescends.lean:75}
-段 2 と同じ空間で、整数 $k$ が $-k \le \dim V - \dim W/2$、$k \le \mu_\tau$ を満たすとする。上の段で、すべてのシュワルツのベクトル $x^+$ と、すべての標準の関数 $\Phi_z$ について、$\mathcal{L}^\circ_{x^+}(\Phi_z) = 0$（関数として）なら、下の段でも、すべてのシュワルツのベクトル $x$ と、すべての標準の関数について、$\mathcal{L}^\circ_{x}(\Phi_z) = 0$。
+段 2 と同じ空間で、整数 $k$ が $-k \le \dim V - \dim W/2$、$k \le \mu_\tau$ を満たすとする。上の段で、すべての $x^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ と、すべての標準の関数 $\Phi_z$ について、$\mathcal{L}^\circ_{x^+}(\Phi_z) = 0$（関数として）なら、下の段でも、すべての $x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ と、すべての標準の関数について、$\mathcal{L}^\circ_{x}(\Phi_z) = 0$。
 \end{theorem}
 段 2 とは別の枝である。小さい側も、係数 $c$ も出てこない。定数項がテイトの積分の値であることと、$L$ の解析接続が問題の点で $0$ にならないことを使う（\ref{sec:ex-plane}）。段 4 で使う。
 
 \begin{theorem}[段 3：標準の組から、対応する組の全部へ]\label{thm:ex-s3}
 \leanhead{\lean{Exchange.ramifiedThetaIntegral_eq_smul_of_areMatched}、\lean{Exchange.exchange_of_matches}}{New/Determinant/Exchange/TheoremForPartners.lean:260、New/Determinant/Exchange/TheoremForPartners.lean:370}
-$x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ をシュワルツのベクトル、$c$ を複素数とする。すべての整な $z$ について $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ なら、対応するすべての組 $\Phi : M_{a \times n}(F) \to \mathbb{C}$、$\Psi : M_{n \times b}(F) \to \mathbb{C}$（$\Psi$ は局所定数）について、同じ $c$ で
+$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$、$y \in \mathcal{F}_{\mathrm{Sch}}(W, V')$ とし、$c$ を複素数とする。すべての整な $z$ について $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ なら、対応するすべての組 $\Phi : M_{a \times n}(F) \to \mathbb{C}$、$\Psi : M_{n \times b}(F) \to \mathbb{C}$（$\Psi$ は局所定数）について、同じ $c$ で
 \[
   \mathcal{L}^\circ_x(\Phi) \;=\; c\cdot\mathcal{S}^\circ_y(\Psi) .
 \]
@@ -3049,7 +3053,7 @@ $x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ をシュワルツのベ�
 
 \begin{theorem}[段 4：頂上の周期の大きさは、正の定数 $\times$ $L$ 値の積]\label{thm:ex-s4}
 \leanhead{\lean{Exchange.exists_normalizedEqualRankPeriod_eq_const}}{New/Determinant/Exchange/TheoremForPartners.lean:883}
-$W$ の次元を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ とし、$X = H \oplus W$ とする。このとき、シュワルツのベクトル $v \in \mathcal{F}(X, X)$ と、正の実数 $C_0$ があって、すべての指標 $\nu$ について
+$W$ の次元を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ とし、$X = H \oplus W$ とする。このとき、$v \in \mathcal{F}_{\mathrm{Sch}}(X, X)$ と、正の実数 $C_0$ があって、すべての指標 $\nu$ について
 \[
   \bigl|I_0^{X}(\nu; v)\bigr|^2 \;=\; C_0\cdot L_*\bigl(\dim X/2\bigr) .
 \]
@@ -3058,12 +3062,12 @@ $W$ の次元を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ と
 
 \begin{theorem}[段 5：まとめ]\label{thm:ex-s5}
 \leanhead{\lean{Exchange.exchange_theorem}、\lean{Exchange.exchange_identity}}{New/Determinant/Exchange/TheoremForPartners.lean:1072、New/Determinant/Exchange/TheoremForPartners.lean:1157}
-設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}(V', W)$ をシュワルツのベクトルとする。このとき、正の実数 $D$、$P$ と、シュワルツのベクトル $x \in \mathcal{F}(W, V)$ があって、すべての指標 $\nu$ について、$0$ でない複素数 $c$ があって、対応するすべての $\Phi$、$\Psi$ について（核の指標は $\alpha = 1$、$\alpha' = \beta$）
+設定 (E) の空間と重さの範囲を取り、$v \in \mathcal{F}_{\mathrm{Sch}}(V', W)$ とする。このとき、正の実数 $D$、$P$ と、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ があって、すべての指標 $\nu$ について、$0$ でない複素数 $c$ があって、対応するすべての $\Phi$、$\Psi$ について（核の指標は $\alpha = 1$、$\alpha' = \beta$）
 \begin{align*}
   \mathcal{L}_x(\Phi) &= c\cdot\mathcal{S}_v(\Psi), \\
   |c|^2 &= \frac{P}{D}\cdot L_*(e) .
 \end{align*}
-$P$ は、段 4 の定数である：あるシュワルツのベクトル $z$ について、すべての $\nu$ で $|I_0^{H \oplus W}(\nu; z)|^2 = P\cdot L_*$。
+$P$ は、段 4 の定数である：ある $z \in \mathcal{F}_{\mathrm{Sch}}(H \oplus W, H \oplus W)$ について、すべての $\nu$ で $|I_0^{H \oplus W}(\nu; z)|^2 = P\cdot L_*$。
 \end{theorem}
 主定理（定理~\ref{thm:exchange}）は、$K = P/D$ と置き、核の指標を、一般の $\alpha$、$\alpha'$ に移したものである。主定理の定数は
 \[
@@ -3080,20 +3084,21 @@ $P$ は、段 4 の定数である：あるシュワルツのベクトル $z$ �
 
 交換の恒等式の定数に $L$ 値が現れる仕組みは、段 2 にある。その中心の定理は、Lib のフォルダ \src{Lib/SiegelWeil/Tower}（$9$ ファイル）にある。主張と、ファイルの冒頭の注釈を読んだ。証明は読んでいない。
 
-\textbf{設定。}$H$ を双曲平面とし、$W' = W \oplus H$、$V' = V \oplus H$ とする（$W$ の階数は偶数）。$W'$ の中の新しい等方的な直線（$H$ の中の直線）を固定する。その直線を保つ $U(W')$ の部分群は放物型で、レヴィ部分は $GL_1(E) \times U(W)$ である。$U(W')$ の上の関数の、この放物型の冪単根基に沿った\textbf{定数項}は、レヴィ部分 $GL_1 \times U(W)$ の上の関数になる。
+\textbf{設定}（定理~\ref{thm:ex-s2} と同じ文字）。$H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$、$V^+ = V \oplus H$ とする（$\dim W$ は偶数）。$W^+$ の中の新しい等方的な直線（$H$ の中の直線）を固定する。その直線を保つ $U(W^+)$ の部分群は放物型で、レヴィ部分は $GL_1(E) \times U(W)$ である。$U(W^+)$ の上の関数の、この放物型の冪単根基に沿った\textbf{定数項}は、レヴィ部分 $GL_1 \times U(W)$ の上の関数になる。
 
-\begin{theorem}[平面を一枚除く：定数項は、小さい組のテータ積分の、$L$ 値倍]\label{thm:ex-plane}
+\begin{theorem}[平面を一枚除く：定数項は、下の段の持ち上げの、$L$ 値倍]\label{thm:ex-plane}
 \leanhead{\lean{planeConstantTerm_eq_thetaLarge_cone_of_test}、\lean{planeConstantTerm_eq_thetaLarge_dualCone_of_test}、\lean{Exchange.lSharp}}{Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:916、Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:941、Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:64}
-$e = \mathrm{rk}\,V - \mathrm{rk}\,W/2$ とする。指標によらない正の定数 $C$ があって、穏やかな指標 $\mathfrak{c}$（指標 $\nu$、分岐する素点の集合 $S$）のそれぞれに、複素数 $\gamma$ があって、
+$e = \dim V - \dim W/2$（下の段の指数）とする。指標によらない正の実数 $C$ があって、穏やかな指標 $\nu$（分岐する素点の集合 $S$）のそれぞれに、複素数 $\gamma$ があって、
 \[
   |\gamma| \;=\; C\cdot L^\sharp(|e| \text{ から決まる点}),\qquad
   L^\sharp(z) = \bigl|L^S(z, \nu)\bigr|\prod_{w \in S} q_w^{\,z - 1/2},
 \]
-かつ、すべてのシュワルツのベクトル $v'$ と、整な行列 $y$ について
+かつ、すべての $x^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ と、整な行列 $z$ について
 \[
-  \bigl(\text{組 } (W', V') \text{ のテータ積分の、直線に沿った定数項}\bigr)
-  \;=\; \gamma\cdot\bigl(\text{組 } (W, V) \text{ のテータ積分}\bigr)\bigl(\mathrm{cone}(v') \otimes \text{標準のデータ}\bigr) .
+  \bigl(\mathcal{L}^\circ_{x^+}(\Phi_z) \text{ の、直線に沿った定数項}\bigr)
+  \;=\; \gamma\cdot\mathcal{L}^\circ_{\mathrm{cone}(x^+)}(\Phi_z) .
 \]
+左辺の $\mathcal{L}^\circ$ は組 $(W^+, V^+)$ の、右辺は組 $(W, V)$ の持ち上げ（定義~\ref{def:ex-stagelifts}）で、$\Phi_z$ は標準の関数（定義~\ref{def:ex-standard}）、$\mathrm{cone}(x^+) \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ は錐の積分である。
 点は、$e = z \ge 0$ なら $z + 1$（\lean{cone}）、$e = -z - 1 < 0$ でも $z + 1$（\lean{dualCone}）である。どちらの場合も、$L$ の値は $1$ 以上の点でしか現れない。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
@@ -3103,23 +3108,23 @@ $e = \mathrm{rk}\,V - \mathrm{rk}\,W/2$ とする。指標によらない正の�
 
 \textbf{証明の筋（ファイルの注釈による）。}
 \begin{enumerate}[leftmargin=*]
-\item \textbf{テータ核の定数項を、有理ベクトルの和に書く}（\textsf{ConstantTerm}）。直線に沿った定数項は、$V'$ の有理ベクトル $x$ で番号の付いた項の和になる。項は、$x$ が等方的でなければ $0$ である。
-\item \textbf{$x = 0$ の項は無い。}標準のデータは分岐していて、ポアソンの和公式のどちらの側にも、$0$ での項が無い。（保型形式の持ち上げの塔の性質では、ここに「一つ小さい空間からの持ち上げ」が出る。ここでは出ない。）
-\item \textbf{等方的なベクトルは一つの軌道をなす}（ウィットの定理）。だから、$[U(V')]$ の上の積分は、等方的な直線の安定化群による商の上の積分に展開できる。岩澤分解の座標で書くと、安定化群のレヴィ部分 $GL_1 \times U(V)$ の、$GL_1$ の部分の積分と、$[U(V)]$ の上の積分に分かれる。
+\item \textbf{テータ核の定数項を、有理ベクトルの和に書く}（\textsf{ConstantTerm}）。直線に沿った定数項は、$V^+$ の有理ベクトル $x$ で番号の付いた項の和になる。項は、$x$ が等方的でなければ $0$ である。
+\item \textbf{$x = 0$ の項は無い。}標準の関数は分岐していて、ポアソンの和公式のどちらの側にも、$0$ での項が無い。（保型形式の持ち上げの塔の性質では、ここに「一つ小さい空間からの持ち上げ」が出る。ここでは出ない。）
+\item \textbf{等方的なベクトルは一つの軌道をなす}（ウィットの定理）。だから、$[U(V^+)]$ の上の積分は、等方的な直線の安定化群による商の上の積分に展開できる。岩澤分解の座標で書くと、安定化群のレヴィ部分 $GL_1 \times U(V)$ の、$GL_1$ の部分の積分と、$[U(V)]$ の上の積分に分かれる。
 \item \textbf{$GL_1$ の部分は、テイトの積分である。}イデール $a$ についての積分で、被積分関数は、直線に沿ったデータ、$\nu$ の底変換、$|a|$ のべきの積である。指数は $e + 1$ になる。
   \begin{itemize}[nosep]
-  \item 有限素点の部分：$x > 1$ で、部分 $L$ 値 $L^S(x, \nu)$ と、単数のイデールの体積の積（\lean{integral_finTateIntegrand}）。分岐する素点では、標準のデータのガウス和から $q_w$ のべきが出る（\textsf{LineGaussSums}）。
-  \item 無限素点の部分：フォックのベクトル $v'$ を、$V'$ の実の等方的なベクトルの錐の上で積分する（\textbf{錐の積分}。\textsf{RealConeIntegral}）。結果は、小さい組 $(W, V)$ のフォックのベクトル $\mathrm{cone}(v')$ である。
+  \item 有限素点の部分：$x > 1$ で、部分 $L$ 値 $L^S(x, \nu)$ と、単数のイデールの体積の積（\lean{integral_finTateIntegrand}）。分岐する素点では、標準の関数のガウス和から $q_w$ のべきが出る（\textsf{LineGaussSums}）。
+  \item 無限素点の部分：フォックのベクトル $x^+$ を、$V^+$ の実の等方的なベクトルの錐の上で積分する（\textbf{錐の積分}。\textsf{RealConeIntegral}）。結果は、下の段の組 $(W, V)$ のフォックのベクトル $\mathrm{cone}(x^+)$ である。
   \end{itemize}
-\item \textbf{$[U(V)]$ の上の積分は、小さい組のテータ積分である。}
+\item \textbf{$[U(V)]$ の上の積分は、下の段の組 $(W, V)$ の持ち上げ $\mathcal{L}^\circ$ である。}
 \item \textbf{$e < 0$ のとき}は、直線の上のポアソンの和公式の、反対の側を使う（双曲平面一つの、二つの混合模型。\textsf{LineTerms} の \lean{tsum_lineTerm}）。積分を計算する前に和公式を当てるので、$L$ の値は $1$ 以上の点にしか現れず、$L$ の関数等式は要らない。
 \end{enumerate}
 
-\textbf{文献}（注釈による）。既知の結果で、等方的な直線に沿ったテータ持ち上げの定数項についての\textbf{塔の性質}である（Rallis, On the Howe duality conjecture, 1984, Thm I.1.1。ユニタリ群では Wu, 2013, Prop.~3.1）。文献では、持ち上げる形式は尖点形式である。ここでは指標で、データは分岐していて、等方的な軌道がテイトの積分として残る。それで、定数項が「一つ小さい持ち上げ $\times$ ヘッケ $L$ 値の大きさの因子」になる。
+\textbf{文献}（注釈による）。既知の結果で、等方的な直線に沿ったテータ持ち上げの定数項についての\textbf{塔の性質}である（Rallis, On the Howe duality conjecture, 1984, Thm I.1.1。ユニタリ群では Wu, 2013, Prop.~3.1）。文献では、持ち上げる形式は尖点形式である。ここでは指標で、データは分岐していて、等方的な軌道がテイトの積分として残る。それで、定数項が「一つ下の段の持ち上げ $\times$ ヘッケ $L$ 値の大きさの因子」になる。
 
-\textbf{交換の恒等式の下ろし方との関係}（担当の案と、上の定理から。メインの読み）。大きい組 $(W', V', V_{\mathrm{small}})$ での恒等式の両辺の、同じ直線に沿った定数項を取る。大きい側（$V'$）は、定理~\ref{thm:ex-plane} で $\gamma$ 倍の、$(W, V)$ のテータ積分になる。小さい側（$V_{\mathrm{small}}$ は、そのまま）は、データの $0$ での切り口を取るだけで、真空の因子 $\kappa$ が掛かる。だから、係数は $c_\downarrow = c_\uparrow\cdot\kappa/\gamma$ になる。
+\textbf{交換の恒等式の下ろし方との関係}（担当の案と、上の定理から。メインの読み）。上の段（共通の空間 $W^+$、大きい側 $V^+$、小さい側 $V'$）での恒等式の両辺の、同じ直線に沿った定数項を取る。大きい側は、定理~\ref{thm:ex-plane} で、$\gamma$ 倍の、組 $(W, V)$ の持ち上げになる。小さい側（$V'$ は、そのまま）は、ベクトルの $0$ での切り口を取るだけで、真空の因子 $\kappa_0$ が掛かる。だから、係数は $c\,\kappa_0/\gamma$ になる（定理~\ref{thm:ex-s2} の (ii)）。
 
-\textbf{関数等式は、どこで使うか。}$L$ の解析接続と関数等式（テイトの議論。\textsf{FunctionalEquation}）は、定数の大きさには使わない。使うのは、消滅を下ろす枝（\textsf{VanishingDescends}）である：定数項がテイトの積分の値であり、解析接続で、それが「$(W, V)$ のテータ積分 $\times$（問題の点で $0$ にならない因子）」になることから、上の段で消えれば下の段でも消える、と示す。$L$ の延長が、整数の点 $j > -\min\mu$ で $0$ にならないこと（\lean{exists_analytic_extension_ne_zero}）を使う。
+\textbf{関数等式は、どこで使うか。}$L$ の解析接続と関数等式（テイトの議論。\textsf{FunctionalEquation}）は、定数の大きさには使わない。使うのは、消滅を下ろす枝（\textsf{VanishingDescends}）である：定数項がテイトの積分の値であり、解析接続で、それが「組 $(W, V)$ の持ち上げ $\times$（問題の点で $0$ にならない因子）」になることから、上の段で消えれば下の段でも消える、と示す。$L$ の延長が、整数の点 $j > -\min\mu$ で $0$ にならないこと（\lean{exists_analytic_extension_ne_zero}）を使う。
 
 \subsection{定数がどう運ばれるか}\label{sec:ex-const}
 

@@ -46,7 +46,7 @@
 <tr class="odd">
 <td style="text-align: left;">無限素点のベクトル</td>
 <td style="text-align: left;"><span class="math inline">\(x \in \mathcal{F}(W, V)\)</span>、<span class="math inline">\(v \in \mathcal{F}(V&#39;, W)\)</span></td>
-<td style="text-align: left;">小さい側の <span class="math inline">\(v\)</span> は、任意のシュワルツのベクトル。大きい側の <span class="math inline">\(x\)</span> は、任意ではなく、「<span class="math inline">\(v\)</span> に対して、ある <span class="math inline">\(x\)</span> があって」の形</td>
+<td style="text-align: left;">小さい側の <span class="math inline">\(v\)</span> は、<span class="math inline">\(\mathcal{F}_{\mathrm{Sch}}(V&#39;, W)\)</span> の任意の元。大きい側の <span class="math inline">\(x\)</span> は、任意ではなく、「<span class="math inline">\(v\)</span> に対して、ある <span class="math inline">\(x \in \mathcal{F}_{\mathrm{Sch}}(W, V)\)</span> があって」の形</td>
 </tr>
 </tbody>
 </table></div>
@@ -63,8 +63,8 @@
 <ul>
 <li><p><span class="math inline">\(x\)</span> は、<span class="math inline">\(y\)</span> と、空間（の符号）と、重さ <span class="math inline">\(\mu\)</span> から決まり、<span class="math inline">\(\nu\)</span> と <span class="math inline">\(\mathfrak{m}\)</span> にはよらない（錐の積分は、<span class="math inline">\(\mu\)</span> と指数 <span class="math inline">\(e\)</span> を使う）。主張で「<span class="math inline">\(x\)</span> は <span class="math inline">\(\mathfrak{m}\)</span> と <span class="math inline">\(\nu\)</span> より前に決まる」と言えるのは、このためである。</p></li>
 <li><p>隆起関数や錐の積分を通るので、<span class="math inline">\(x\)</span> は、多項式 <span class="math inline">\(\times\)</span> ガウス関数の形ではない。シュワルツのベクトルという言葉（定義 <a class="ref" href="sec-ex-lifts.html#def:ex-schwartz">5.2</a>）が要るのは、このためである。</p></li>
-<li><p>逆向きの事実がある：下の段のどのシュワルツのベクトルにも、上の段のベクトルで、錐の積分が同じテータ積分を与えるものがある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/ConeImage.lean#L483"><code>exists_cone_preserving_ramifiedThetaIntegral</code></a>）。段 4 と段 2<span class="math inline">\(&#39;\)</span> で使う。</p></li>
-<li><p>二つの出口は、<span class="math inline">\(x\)</span> を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（<span class="math inline">\(y\)</span> は任意のシュワルツでよいので）。大きい側は、「<span class="math inline">\(x\)</span> を入れた積分は、多項式のベクトルを入れた持ち上げの <span class="math inline">\(\kappa\)</span> 倍」という補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/OneSquare.lean#L550"><code>exists_integral_upIntegrand_eq_mul_integral_lift</code></a>）で取り替える。</p></li>
+<li><p>逆向きの事実がある：下の段のどの <span class="math inline">\(v \in \mathcal{F}_{\mathrm{Sch}}(W, V)\)</span> にも、上の段の <span class="math inline">\(v^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)\)</span> で、錐の積分が同じテータ積分を与えるものがある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/ConeImage.lean#L483"><code>exists_cone_preserving_ramifiedThetaIntegral</code></a>）。段 4 と段 2<span class="math inline">\(&#39;\)</span> で使う。</p></li>
+<li><p>二つの出口は、<span class="math inline">\(x\)</span> を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（<span class="math inline">\(y\)</span> は <span class="math inline">\(\mathcal{F}_{\mathrm{Sch}}\)</span> の任意の元でよいので）。大きい側は、「<span class="math inline">\(x\)</span> を入れた積分は、多項式のベクトルを入れた持ち上げの <span class="math inline">\(\kappa\)</span> 倍」という補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/OneSquare.lean#L550"><code>exists_integral_upIntegrand_eq_mul_integral_lift</code></a>）で取り替える。</p></li>
 <li><p>読んだのは、定義、主張、証明の骨組み（どの補題をどの順に使うか）と、ファイルの冒頭の注釈である。錐の積分の被積分関数の式、頂上のベクトルの切り口の式、<span class="math inline">\(\kappa\)</span> が一つの数にまとまる理由、重さ <span class="math inline">\(\mu\)</span> が無限素点でどの型を選んでいるかは、読んでいない。</p></li>
 </ul>
 
