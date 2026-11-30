@@ -356,16 +356,16 @@ $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ�
   |c_0|^2 = \frac{M}{\Omega}
 \]
 を満たす（印 \texttt{snap-20261129-8} までは、補題 \texttt{norm\_conj\_piMBar\_mul\_jetScale\_sq} としてあった。今の版では、主定理の証明に使われないので消されていて、Lean の宣言は無い。$\Omega$ は \lean{bigOmega}、尺度は \lean{jetScale}）。$M = |\pi_M|^2$ はレベル、$1/\Omega = |\mathrm{jetScale}|^2$ である。
-\item \textbf{$j$ 階の jet の大きさ。}jet の評価 ①（定理~\ref{e1:thm:goal}）を、式で書く。$\kappa$ をヤング図形、$l_{\tau, i}$ をその行の長さ（素点 $\tau$ の第 $i$ 行）、$F$ をデータ $\phi$ のテータ関数のテイラー級数（変数を $c\cdot\mathrm{jetScale}$ 倍して取る）、$\xi$ を値の空間のベクトル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。核の値 $\mathrm{schurJet}_\kappa(F)\,\xi$（定理~\ref{thm:rowjet} の (a)。成分は jet）の共役のノルムの二乗は
+\item \textbf{$j$ 階の jet の大きさ。}jet の評価 ①（定理~\ref{e1:thm:goal}）を、式で書く。$\kappa$ をヤング図形、$\ell_{\tau, i}$ をその行の長さ（素点 $\tau$ の第 $i$ 行）、$F$ をデータ $\phi$ のテータ関数のテイラー級数（変数を $c\cdot\mathrm{jetScale}$ 倍して取る）、$\xi$ を値の空間のベクトル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。核の値 $\mathrm{schurJet}_\kappa(F)\,\xi$（定理~\ref{thm:rowjet} の (a)。成分は jet）の共役のノルムの二乗は
 \[
   \bigl\|\sigma\bigl(\mathrm{schurJet}_\kappa(F)\,\xi\bigr)\bigr\|^2
-  \;\le\; C^2\cdot\prod_{\tau, i}\Bigl(e^{\,l_{\tau, i}/L}\cdot l_{\tau, i}!\cdot\Bigl(\frac{|\sigma c|^2}{\Omega}\Bigr)^{l_{\tau, i}}\Bigr)\cdot\|\sigma\xi\|^2
+  \;\le\; C^2\cdot\prod_{\tau, i}\Bigl(e^{\,\ell_{\tau, i}/L}\cdot \ell_{\tau, i}!\cdot\Bigl(\frac{|\sigma c|^2}{\Omega}\Bigr)^{\ell_{\tau, i}}\Bigr)\cdot\|\sigma\xi\|^2
 \]
 を満たす。ここで $\|\cdot\|^2$ は値の空間（ワイル加群）のノルムの二乗（\lean{weylNormSq}）、$L$ は好きに選べる正の整数、$C$ は行の長さによらない因子（データの大きさ $B$、階数、$L$ で決まる。\lean{jetSizeBound}）である。$c = \bar\pi_M$ と取ると $|\sigma c|^2 = M$ なので、右辺の主な部分は
 \[
-  \prod_{\tau, i}l_{\tau, i}!\,\Bigl(\frac{M}{\Omega}\Bigr)^{l_{\tau, i}} = \exp\Bigl(\sum_{\tau, i}s_\infty(l_{\tau, i})\Bigr)
+  \prod_{\tau, i}\ell_{\tau, i}!\,\Bigl(\frac{M}{\Omega}\Bigr)^{\ell_{\tau, i}} = \exp\Bigl(\sum_{\tau, i}s_\infty(\ell_{\tau, i})\Bigr)
 \]
-である。つまり、\textbf{長さ $l$ の行一本ごとに、ノルムの二乗に高々 $\exp(s_\infty(l))$ の因子が掛かる。}$l!$ は $l$ 回微分することから（テイラー係数そのものは $1$ 程度の大きさ）、$(M/\Omega)^l$ は変数の尺度を $l$ 回掛けることから出る。これが、$s_\infty(l)$ を「階数 $l$ の jet の大きさ」と呼ぶ理由である。
+である。つまり、\textbf{長さ $\ell$ の行一本ごとに、ノルムの二乗に高々 $\exp(s_\infty(\ell))$ の因子が掛かる。}$\ell!$ は $\ell$ 回微分することから（テイラー係数そのものは $1$ 程度の大きさ）、$(M/\Omega)^\ell$ は変数の尺度を $\ell$ 回掛けることから出る。これが、$s_\infty(\ell)$ を「階数 $\ell$ の jet の大きさ」と呼ぶ理由である。
 
 この式で動くもの：テータ関数はデータ $\phi$ と群の点によって変わり、ヤング図形 $\kappa$、ベクトル $\xi$、共役 $\sigma$ も動く。動かないもの：$M$ と $\Omega$（したがって $s_\infty$）は、データ $D$ だけで決まる。jet の評価 ②（定理~\ref{thm:e2}）は、持ち上げのノルムについては、$\exp(\sum_\tau s_\infty(\ell_\tau))$ が（誤差を除いて）等式で成り立つことを言う。上界の章で、持ち上げ一本の核の大きさの指数が、行の長さについての $s_\infty$ の和になる（\lean{rowSizeSum}）のは、上の式による。
 \item \textbf{$\Omega$ の出どころ：CM 楕円曲線の周期。}$\mathrm{jetScale}$ は一つの複素数で、パラメータ $P$ と体 $E$ だけで決まる（テータ関数やヤング図形にはよらない。\lean{jetScale}）。$\mathrm{jetScale} = (\text{周期の因子})\cdot\sqrt{2\pi/\sqrt d}\,/\,\Omega_0$ で、$\Omega_0$ は、$K$ に虚数乗法を持つ楕円曲線の周期（格子が $\Omega_0\mathcal{O}_K$ になる数。\lean{cmPeriod}）である。テータ関数の微分が代数的な数になるように、変数を周期で割っている。$|\mathrm{jetScale}|^2 = 1/\Omega$ は、\textbf{どの共役についても}成り立つ（\lean{norm_gal_periodFactor_div_mul_areaScale_sq}。恒等の共役の場合だけを述べた補題は、今の版では消されている）。その値を与えるのが、Chowla--Selberg の公式である（\lean{CMLattice.chowla_selberg}）：共役した CM 格子の面積は、$p$ 進の単数倍を除いて、どれも
@@ -400,8 +400,8 @@ $V$ を $E$ の上のエルミート空間（基底の添字の集合、無限�
 \begin{definition}[増え方の指数と大きさの因子]\label{e1:def:bounds}
 \leanhead{\lean{schurGrowthExponent}、\lean{jetSizeBound}}{New/UpperBound/Kernels/JetConjugatesAndBounds.lean:846、New/UpperBound/Kernels/JetConjugatesAndBounds.lean:729}
 自然数 $n$、$n'$、ヤング図形 $\kappa$（$\kappa(\tau, h)$ は素点 $\tau$ での高さ $h$ の列の本数）、正の整数 $L$、実数 $u$ について
-\[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < n} \Bigl( \frac{l_{\tau,i}}{L} + \log (l_{\tau,i})! + l_{\tau,i}\, u \Bigr), \]
-\[ l_{\tau,i} = \mathrm{diagramWeight}(n', \kappa)(\tau, i) = \sum_{i < h < n'}\kappa(\tau, h) \]
+\[ w(\kappa, L, u) = \mathrm{schurGrowthExponent} = \frac12 \sum_{\tau \in \Phi} \sum_{i < n} \Bigl( \frac{\ell_{\tau,i}}{L} + \log (\ell_{\tau,i})! + \ell_{\tau,i}\, u \Bigr), \]
+\[ \ell_{\tau,i} = \mathrm{diagramWeight}(n', \kappa)(\tau, i) = \sum_{i < h < n'}\kappa(\tau, h) \]
 （高さ $n'$ 未満の列でできた図形の、素点 $\tau$ の第 $i$ 行の長さ）。
 \[ \mathrm{jetSizeBound}(B, L, w) = B \exp\Bigl( c_P\,(q_1 n n' + 1)^2 + f n n' \log(2L+2) + w \Bigr). \]
 Lean では、$n$、$n'$ は添字の有限集合で、上の式の $n$、$n'$ はその元の数、$f n n'$ は $\#(\Phi \times n' \times n)$ と書いてある。
@@ -424,7 +424,7 @@ $F = \mathrm{jetSeries}_V(c \cdot \mathrm{jetScale})\bigl(\mathrm{pairWeil}(a,b)
 \end{theorem}
 
 \begin{remark}
-$\log(l!) + l \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(l) = \log l! + l \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、ヤング図形の各行についての和が、すべての無限素点での大きさの和になっている。
+$\log(\ell!) + \ell \log t$（$t = \|\sigma c\|^2/\Omega$）は、使う所で $s_\infty(\ell) = \log \ell! + \ell \log(M/\Omega)$（\lean{jetSize}）になる（$c$ の共役の絶対値の二乗が $M$）。$\Phi$ 全体と、ヤング図形の各行についての和が、すべての無限素点での大きさの和になっている。
 \end{remark}
 
 右辺の記号と、左辺との関係を説明する。
@@ -651,30 +651,30 @@ $D$ を許容されるデータとする。設定は次のとおり。
 \begin{itemize}[nosep]
 \item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
 \item \textbf{微分のしかた}：指数 $\gamma = (\gamma_{\tau, b})$（$\tau \in \Phi$、$1 \le b \le 12$。自然数）を取り、$F_{y_0}$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数 $\mathrm{coeff}_\gamma(F_{y_0})$ を見る。これは、$F_{y_0}$ を変数 $z_{\tau, b}$ について $\gamma_{\tau, b}$ 回ずつ微分して $0$ での値を取り、$\gamma!$ で割ったものである。
-\item \textbf{次数} $l = (l_\tau)_{\tau \in \Phi}$：無限素点ごとの自然数。指数 $\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となること、つまり、素点 $\tau$ の $12$ 個の変数について、合わせて $l_\tau$ 回微分することである。$l_\tau$ は、素点 $\tau$ での微分の階数で、ヤング図形の言葉では、行が一本の図形の、行の長さにあたる。
+\item \textbf{次数} $\ell = (\ell_\tau)_{\tau \in \Phi}$：無限素点ごとの自然数。指数 $\gamma$ が\textbf{次数 $\ell$} であるとは、すべての $\tau$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = \ell_\tau$ となること、つまり、素点 $\tau$ の $12$ 個の変数について、合わせて $\ell_\tau$ 回微分することである。$\ell_\tau$ は、素点 $\tau$ での微分の階数で、ヤング図形の言葉では、行が一本の図形の、行の長さにあたる。
 \end{itemize}
-次数 $l$ が、すべての $\tau \in \Phi$ で
+次数 $\ell$ が、すべての $\tau \in \Phi$ で
 \[
-  w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
+  w(\tau) \;\le\; \ell_\tau \;\le\; w(\tau) + x^{42}
 \]
 を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。このとき、複素数 $t \ne 0$ で
 \[
   |\sigma(t)| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
 \]
-を満たすものがあって、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
+を満たすものがあって、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $\ell$ の指数 $\gamma$ と、類 $y_0$ があって
 \[
-  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
+  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}\ell_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
 \]
 （$c_P$ は真空を整にする定数。\lean{vacuumScale}。）
 \end{theorem}
 読み方：
 \begin{itemize}[leftmargin=*]
-\item \textbf{何について「ある」と言っているか。}jet は、微分する関数と、微分のしかたの二つで決まる。この定理では、\textbf{両方}を、素数ごとに選ぶ：関数は類 $y_0$ で（データ $\phi_{y_0}$ のテータ関数）、微分のしかたは指数 $\gamma$ で決まり、主張は「次数 $l$ の指数 $\gamma$ と類 $y_0$ の組で、付値が小さいものが、少なくとも一つある」である。量化子の順は
+\item \textbf{何について「ある」と言っているか。}jet は、微分する関数と、微分のしかたの二つで決まる。この定理では、\textbf{両方}を、素数ごとに選ぶ：関数は類 $y_0$ で（データ $\phi_{y_0}$ のテータ関数）、微分のしかたは指数 $\gamma$ で決まり、主張は「次数 $\ell$ の指数 $\gamma$ と類 $y_0$ の組で、付値が小さいものが、少なくとも一つある」である。量化子の順は
 \[
-  \forall l\quad \exists t\quad \forall p\ \forall\iota_p\quad \exists\gamma\ \exists y_0 .
+  \forall \ell\quad \exists t\quad \forall p\ \forall\iota_p\quad \exists\gamma\ \exists y_0 .
 \]
-$t$ は、素数によらない一つの数である（次数 $l$ にはよる）。$\gamma$ と $y_0$ は、素数 $p$ と埋め込み $\iota_p$ ごとに選ぶ。微分の\textbf{階数} $l$ は固定で、選べるのは、$l_\tau$ 回の微分を $12$ 個の変数にどう配るか（$\gamma$）と、どの類の関数か（$y_0$）である。
-\item \textbf{$\prod l_\tau!\cdot\mathrm{coeff}_\gamma$ は jet。}テイラー係数に階乗を掛けたものは微分（jet）である（$\gamma!$ ではなく $\prod_\tau l_\tau!$ を掛けているので、jet の自然数倍）。左辺は、「整な真空から作ったデータのテータ関数を、各素点で $l_\tau$ 階微分したもの」の $p$ 進の付値である。
+$t$ は、素数によらない一つの数である（次数 $\ell$ にはよる）。$\gamma$ と $y_0$ は、素数 $p$ と埋め込み $\iota_p$ ごとに選ぶ。微分の\textbf{階数} $\ell$ は固定で、選べるのは、$\ell_\tau$ 回の微分を $12$ 個の変数にどう配るか（$\gamma$）と、どの類の関数か（$y_0$）である。
+\item \textbf{$\prod \ell_\tau!\cdot\mathrm{coeff}_\gamma$ は jet。}テイラー係数に階乗を掛けたものは微分（jet）である（$\gamma!$ ではなく $\prod_\tau \ell_\tau!$ を掛けているので、jet の自然数倍）。左辺は、「整な真空から作ったデータのテータ関数を、各素点で $\ell_\tau$ 階微分したもの」の $p$ 進の付値である。
 \item \textbf{$x^{42}$ について。}$x$ は、データ $D$ の一番小さい尺度（素数の和の長さ）である。Alpöge の証明では、小さな余りや誤差の大きさを、どれも $x$ の冪で測る（$x^{34}$、$x^{42}$、$x^{60}$ など）。ここの $x^{42}$ は「行の長さが、重さ $w(\tau)$ からずれてよい幅」で、$w(\tau) \ge a/x_1$ に比べてずっと小さい。この幅が要るのは、下界で使う主な組の行の長さが、ちょうど $w(\tau)$ ではなく、$w(\tau)$ と $w(\tau) + x^{42}$ の間にあるからである（定義~\ref{def:pair}）。つまり、「次数が短い行の長さの範囲にある」という条件である。
 \item \textbf{共役の条件。}$t$ の条件は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ についてのものである。$t$ は一つの数なので、すべての共役が小さければ、積公式から、$t$ の付値をすべての素数について合わせた損は、対数で $fmb/k$ 程度に収まる。
 \item \textbf{埋め込みの記号。}この定理と主張 2 では、Lean に合わせて、素数を $p$、埋め込みを $\iota_p : \mathbb{C} \to \mathbb{C}_p$ と書いた（\lean{PadicPlace}）。下界の章では、素数 $l$ と同型 $\mathbb{C} \cong \bar{\mathbb{Q}}_l$ の組を $\iota$ と書く（\lean{PrimePadicIso}）。どちらも「複素数を $p$ 進の世界で見る見方を一つ決める」もので、付値 $v_{\iota_p}$ は、その見方での $p$ 進の付値である。
@@ -1542,9 +1542,9 @@ $E$ を CM 体、$\Phi$ をその無限素点の集合とする。
 \item \textbf{重さ}とは、ヤング図形 $\kappa$ と、無限素点ごとの整数 $e_\tau$（\textbf{行列式のべき}）の組 $(\kappa, e)$ である。
 \item 階数 $N$ で読んだときの、第 $p$ 行（$p = 0, 1, \dots, N-1$）の長さは、高さが $p$ より大きく $N$ より小さい列の本数
 \[
-  \lambda(\tau, p) = \sum_{p < h < N}\kappa_\tau(h)
+  \ell_{\tau, p} = \sum_{p < h < N}\kappa_\tau(h)
 \]
-で、\textbf{最高ウェイト}の第 $p$ 成分は $\mu_p(\tau) = e_\tau + \lambda(\tau, p)$ である。
+で、\textbf{最高ウェイト}の第 $p$ 成分は $\mu_p(\tau) = e_\tau + \ell_{\tau, p}$ である。
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
@@ -1636,16 +1636,16 @@ $\kappa$ を、階数 $n < n'$ の持ち上げの重さの条件を満たすヤ�
   \mathrm{jetMap}(\Phi)_{i'i} = P_{i'i}(\partial)F\,\big|_{z = 0} .
 \]
 多項式 $P_{i'i}$ を、変数 $z_{\tau, b, a}$ についての微分作用素として $F$ に当て、$0$ での値を取ったものである。
-\item \textbf{微分の階数の合計は、箱の数}：$P_{i'i}$ は斉次で、次数はヤング図形の箱の総数 $B = \sum_\tau\sum_i\lambda(\tau, i)$ である。すなわち $P_{i'i}(cz) = c^{B}P_{i'i}(z)$。
+\item \textbf{微分の階数の合計は、箱の数}：$P_{i'i}$ は斉次で、次数はヤング図形の箱の総数 $B = \sum_\tau\sum_i\ell_{\tau, i}$ である。すなわち $P_{i'i}(cz) = c^{B}P_{i'i}(z)$。
 \item \textbf{行ごとの階数は、行の長さ}：複素行列の族 $z$ について、数 $\rho_{\tau, i} \ge 0$（$z_\tau$ の特異値の二乗を大きい順に並べたもの）があって、$\sum_i\rho_{\tau, i} \le \sum_{a, b}|z_{\tau, b, a}|^2$ で、すべてのベクトル $\xi$ について
 \[
-  \bigl\|S_\kappa(z)\,\xi\bigr\|^2 \;\le\; \prod_{\tau \in \Phi}\prod_{i}\rho_{\tau, i}^{\;\lambda(\tau, i)}\cdot\|\xi\|^2 .
+  \bigl\|S_\kappa(z)\,\xi\bigr\|^2 \;\le\; \prod_{\tau \in \Phi}\prod_{i}\rho_{\tau, i}^{\;\ell_{\tau, i}}\cdot\|\xi\|^2 .
 \]
 \end{enumerate}
 \end{theorem}
 読み方：
 \begin{itemize}[leftmargin=*]
-\item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向（$i$ 番目の特異値の方向）について、次数 $\lambda(\tau, i)$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\lambda(\tau, i)$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
+\item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向（$i$ 番目の特異値の方向）について、次数 $\ell_{\tau, i}$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\ell_{\tau, i}$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
 \item 一番分かりやすいのは、行が一本の場合である。素点 $\tau$ のヤング図形が長さ $\ell$ の行一本なら、ワイル加群は対称冪 $\mathrm{Sym}^\ell$ で、$S_\kappa(z)$ の成分は $z_\tau$ の成分の $\ell$ 次の単項式の一次結合になる。核の成分は、テータ関数を $z_\tau$ について合わせて $\ell$ 階微分したものである。下界の組の持ち上げがこの場合で、Lean の \lean{rowLength} の注釈は「素点 $\tau$ での重さの一本の行の長さ。取る微分の階数」と書いている。
 \item 上の鎖のヤング図形 $c$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる。
 \item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容である。\interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。Kashiwara--Vergne、Howe の理論にあたる。
@@ -1977,9 +1977,9 @@ $s_\infty(l)$ は、長さ $l$ の行一本についての量である。鎖の�
 
 \begin{definition}[持ち上げ一本の行の大きさの和、行の主な長さ、行の余り]\label{def:rowsizesum}
 \leanhead{\lean{rowSizeSum}、\lean{rowMainLength}、\lean{rowSlack}、\lean{chainSize}}{New/UpperBound/Size/ArchimedeanSize.lean:194, 201、New/UpperBound/Size/Estimates.lean:180, 186}
-$j < m$、$\tau$ を無限素点、$i \ge 0$ を行の番号とする。$\lambda_j(\tau, i)$ を、ヤング図形 $c_\tau$ を高さ $n_{j+1}$ 未満の列で読んだときの、第 $i$ 行の長さとする（\lean{diagramWeight}）。
+$j < m$、$\tau$ を無限素点、$i \ge 0$ を行の番号とする。$\ell^{(j)}_{\tau, i}$ を、ヤング図形 $c_\tau$ を高さ $n_{j+1}$ 未満の列で読んだときの、第 $i$ 行の長さとする（\lean{diagramWeight}）。
 \begin{align*}
-  \mathrm{rowSizeSum}(j) &= \sum_{\tau \in \Phi}\ \sum_{i < n_j} s_\infty\bigl(\lambda_j(\tau, i)\bigr), \\
+  \mathrm{rowSizeSum}(j) &= \sum_{\tau \in \Phi}\ \sum_{i < n_j} s_\infty\bigl(\ell^{(j)}_{\tau, i}\bigr), \\
   \mathrm{rowMainLength}(\tau, i) &= \begin{cases} c_\tau(1) & (i = 0) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k), \end{cases} \\
   \mathrm{rowSlack}(i) &= \begin{cases} b + \lfloor a/\lfloor x_1\rfloor\rfloor + r^{16} & (i = 0) \\ r^{16} & (i > 0), \end{cases} \\
   \mathrm{chainSize} &= m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi} s_\infty\bigl(w(\tau)\bigr)\Bigr) .
@@ -1994,14 +1994,14 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Trans
   \sqrt{\mathrm{weylNormSq}(\sigma\circ\mathrm{jetMap}(\cdots)\,\xi)} \le \exp\bigl(x^{50} + \mathrm{rowSizeSum}(j)/2\bigr)\sqrt{\mathrm{weylNormSq}(\sigma\circ\xi)} .
 \]
 \end{theorem}
-これは、jet の評価 ①（定理~\ref{e1:thm:goal}）を、この核に当てたものである。① の指数は、行ごとに $\log l! + l\log(M/\Omega) = s_\infty(l)$ を足したものなので、$\mathrm{rowSizeSum}(j)$ になる。
+これは、jet の評価 ①（定理~\ref{e1:thm:goal}）を、この核に当てたものである。① の指数は、行ごとに $\log \ell! + \ell\log(M/\Omega) = s_\infty(\ell)$ を足したものなので、$\mathrm{rowSizeSum}(j)$ になる。
 
 定理~\ref{e1:thm:goal}（① の主張）を次のように使う。
 \begin{itemize}[leftmargin=*]
 \item ベクトル $f$：真空の平行移動一つ（\lean{isVacuumCombination_finHeisenbergOp}。係数は 1 つだけで $B = 1$）。
 \item ヤング図形 $\kappa$：Alpöge の証明の特定のヤング図形 \lean{columnCount}（\lean{isLiftWeight_columnCount}）。
-\item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log l! + l\,u$ は $s_\infty(l)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
-\item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$l/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
+\item 尺度 $c$：$\bar\pi_M$（$K$ の整数で、ノルムが $M$。共役の絶対値の二乗が $M$、\lean{norm_map_star_piMBar_sq}）。だから $u = \log(\|\sigma c\|^2/\Omega) = \log(M/\Omega)$ で、① の指数の $\log \ell! + \ell\,u$ は $s_\infty(\ell)$ そのもの。行の長さごとの $s_\infty$ の和が $\mathrm{rowSizeSum}$ になる。
+\item 増え方 $L = a + 1$：行の長さは $2a$ 以下（\lean{rowMainLength_add_rowSlack_le}）なので、$\ell/L$ の和や、jetSizeBound の定数 $c_P(\cdots)^2$、$\#(\Phi\times n'\times n)\log(2L+2)$ は、合わせて $x^{50}$ 以下。
 \end{itemize}
 ① の $\sigma$ に依らない定数が、ここで $\sigma$ に依らない上界 $\exp(x^{50} + \mathrm{rowSizeSum}/2)$ になる。
 
@@ -2009,7 +2009,7 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、平行移動 $t$（\lean{Trans
 \leanhead{\lean{diagramWeight_le_rowMainLength_add_rowSlack}}{New/UpperBound/Size/Estimates.lean:196}
 $j < m$、無限素点 $\tau$、行の番号 $i$ について
 \[
-  \lambda_j(\tau, i) \;\le\; \mathrm{rowMainLength}(\tau, i) + \mathrm{rowSlack}(i) .
+  \ell^{(j)}_{\tau, i} \;\le\; \mathrm{rowMainLength}(\tau, i) + \mathrm{rowSlack}(i) .
 \]
 \end{theorem}
 
@@ -2058,11 +2058,11 @@ $p$ を $K$ で分解しない素数（$\chi_K(p) \ne 1$）、$\psi$ をひね�
 
 \begin{theorem}[低い列の本数と箱の数は、重さで決まる]\label{thm:lowbounds}
 \leanhead{\lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le}}{New/UpperBound/Divisibility/JetExponent.lean:197, 225, 211}
-$j < m$、無限素点 $\sigma$ について、$w = w(\sigma)$ として
+$j < m$、無限素点 $\tau$ について、$w = w(\tau)$ として
 \[
-  k\,w \;\le\; l_\sigma \;\le\; k\,w + x^{60},\qquad a'_\sigma \;\le\; w + x^{60} .
+  k\,w \;\le\; l_\tau \;\le\; k\,w + x^{60},\qquad a'_\tau \;\le\; w + x^{60} .
 \]
-ここで $a'_\sigma = \mathrm{lowColumns}(j, \sigma)$、$l_\sigma = \mathrm{lowBoxes}(j, \sigma)$ は、$c_\sigma$ の、高さが $n_{j+1}$ 未満で $1$ でない列の本数と、その箱の数である。
+ここで $a'_\tau = \mathrm{lowColumns}(j, \tau)$、$l_\tau = \mathrm{lowBoxes}(j, \tau)$ は、$c_\tau$ の、高さが $n_{j+1}$ 未満で $1$ でない列の本数と、その箱の数である。
 \end{theorem}
 
 この定理で、予測の式の $(l_\tau/p^e - l_{\tau'})_+$ が $k\,(w(\tau)/p^e - w(\tau'))_+$ に、$(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が長い行の項になる。その結果が定理~\ref{thm:claim3}（\lean{le_divisibilityBound}）で、持ち上げ一本について
@@ -2070,7 +2070,7 @@ $j < m$、無限素点 $\sigma$ について、$w = w(\sigma)$ として
   \mathrm{divisibilityBound}(p, j, S) \;\ge\; \frac{\mathrm{gain}_p}{m} - \mathrm{collisionSum}_p(S) + v(\pi_p)\,\#(\Phi_a \cap S)\,\frac{a}{x_1} - \frac{f\,a\,(\log b)^2}{m\,p},
 \]
 \[
-  \frac{\mathrm{gain}_p}{m} = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\sigma \in \Phi}s_p\bigl(w(\sigma), \sigma\bigr)
+  \frac{\mathrm{gain}_p}{m} = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr)
 \]
 である。一本あたりが $\mathrm{gain}_p/m$ である。
 
@@ -2095,16 +2095,16 @@ $\Psi$ をひねり $\psi$ の弱い鎖のデータ（\lean{IsWeakChainDatum}）
 \begin{remark}[証明の道具（\textsf{JetExponent.lean} の補題の主張から）]
 中身はヤング図形の列の数と重さの比べだけの初等的な不等式で、jet も素数の分布も使わない。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{低い列は重さを写す}（\lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le}）：$j < m$ のとき、各素点 $\sigma$ で、低い列の箱の数 $l_\sigma$ は $k\,w(\sigma)$ 以上 $k\,w(\sigma) + x^{60}$ 以下、低い列の数 $a'_\sigma$ は $w(\sigma) + x^{60}$ 以下。つまりヤング図形は、ほかの行の長さが重さ $w$ になるように作ってある。
+\item \textbf{低い列は重さを写す}（\lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le}）：$j < m$ のとき、各素点 $\tau$ で、低い列の箱の数 $l_\tau$ は $k\,w(\tau)$ 以上 $k\,w(\tau) + x^{60}$ 以下、低い列の数 $a'_\tau$ は $w(\tau) + x^{60}$ 以下。つまりヤング図形は、ほかの行の長さが重さ $w$ になるように作ってある。
 \item \textbf{長い行の項}（\lean{posPart_sub_weight_le_posPart_longRow}）：a-place $\tau$ と $e \in I_p$ について
 \[
   \bigl(a/p^e - w(\tau')\bigr)_+ \le \bigl(L_\tau/p^e - L_{\tau'} - a'_{\tau'}\bigr)_+ + x^{60} + \bigl[\tau\in S\ \text{または}\ (\tau, e)\ \text{が衝突}\bigr]\,\frac{a}{p^e}.
 \]
 $L_\tau$ は $S$ の外の a-place で $a$、ほかで $0$（\lean{longRow}）。相手が a-place でなければ $L_{\tau'} = 0$、$a'_{\tau'} \approx w(\tau')$ で、左右がほぼ一致する。相手も a-place なら $L_{\tau'} = a$ で右の第 1 項は $0$ になり、その分 $a/p^e$ を失う（衝突）。
-\item \textbf{低い列の項}：$k\,s_p(w(\sigma), \sigma) \approx v(\pi_p)\sum_e(l_\sigma/p^e - l_{\sigma'})_+$（$l \approx kw$ から）。$-a'_\sigma/p^e$ の項は、除いた箱の $\gamma_p$ と合わせて小さい（\lean{gammaPrime_mul_lowColumns_le}：$\gamma_p\,a'_\sigma \le a/(pm)$）。
+\item \textbf{低い列の項}：$k\,s_p(w(\tau), \tau) \approx v(\pi_p)\sum_e(l_\tau/p^e - l_{\tau'})_+$（$l \approx kw$ から）。$-a'_\tau/p^e$ の項は、除いた箱の $\gamma_p$ と合わせて小さい（\lean{gammaPrime_mul_lowColumns_le}：$\gamma_p\,a'_\tau \le a/(pm)$）。
 \item \textbf{素点ごとにまとめる}（\lean{localPrimeSum_add_le_mul_tsum_partnerTerm_add}）：素点 $\tau$ の $\mathrm{gain}_p/m$ への寄与 $s_p(a, \tau) + k\,s_p(w(\tau), \tau)$ を、$D_p$ の $\tau$ の項（\lean{partnerTerm}）と衝突の和と小さな項で上から抑える。$p = d$ の補正は \lean{sub_le_predictedDivisibility}。誤差 $x^{60}$ などは $\mathrm{loss}$ の単位 $fa(\log b)^2/(mp)$ に収める。
 \end{enumerate}
-\interp この定理は確認であって、数学の中身は\textbf{ヤング図形の作り方}（a-place に長さ $a$ の長い行、ほかの行の長さを重さ $w$ にする）にある。素数の和 $s_p$ の $(y/p^e - w(-p^e\sigma))_+$ と、予測される整除性の $(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が同じ形になるのは、低い列の数が重さ $w$ を写すからである。
+\interp この定理は確認であって、数学の中身は\textbf{ヤング図形の作り方}（a-place に長さ $a$ の長い行、ほかの行の長さを重さ $w$ にする）にある。素数の和 $s_p$ の $(y/p^e - w(-p^e\tau))_+$ と、予測される整除性の $(a_\tau/p^e - a_{\tau'} - a'_{\tau'})_+$ が同じ形になるのは、低い列の数が重さ $w$ を写すからである。
 \end{remark}
 
 \begin{remark}[素数はどこから入るか：三段]
@@ -2117,7 +2117,7 @@ $L_\tau$ は $S$ の外の a-place で $a$、ほかで $0$（\lean{longRow}）�
   2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a, \tau) + mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)
 \]
 （$s_{\mathrm{fin}}$ の定義は \ref{sec:rem}）。
-$\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数なら $1 - \chi_K(p^e) = 2$（偶数なら $0$）、$p = d$ なら $1 - \chi_K = 1$ と $v(\pi_d) = 1/2$。どちらも $2\log p\cdot v(\pi_p)(y/p^e - w(-p^e\sigma))_+$ と一致する。フォン・マンゴルト関数 $\Lambda$ と $\chi_K$ の重みは、$p$ ごとの量を足し合わせたものとして現れる。
+$\nu = p^e$ の項は $\Lambda(p^e) = \log p$ で、惰性で $e$ が奇数なら $1 - \chi_K(p^e) = 2$（偶数なら $0$）、$p = d$ なら $1 - \chi_K = 1$ と $v(\pi_d) = 1/2$。どちらも $2\log p\cdot v(\pi_p)(y/p^e - w(-p^e\tau))_+$ と一致する。フォン・マンゴルト関数 $\Lambda$ と $\chi_K$ の重みは、$p$ ごとの量を足し合わせたものとして現れる。
 \end{enumerate}
 \end{remark}
 
@@ -4923,9 +4923,9 @@ $R_{\mathfrak{m}} = \mathcal{O}_E/\mathfrak{m}$ を剰余環とする。$y_0 \in
 真空の、$\mathfrak{m}$ を割る素点の部分を、指示関数に取り替えたものである。
 
 \begin{definition}[指数と、その次数]\label{e4:def:degree}
-（Lean に、この名前の宣言は無い。定理の主張の中に、条件として書いてある。）指数とは、写像 $\gamma : \Phi \times \{1, \dots, 12\} \to \mathbb{N}$ のこと。$l : \Phi \to \mathbb{N}$ について、$\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau \in \Phi$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となることである。級数 $G \in \mathbb{C}[[z_{\tau, b}]]$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数を $\mathrm{coeff}_\gamma(G)$ と書く。
+（Lean に、この名前の宣言は無い。定理の主張の中に、条件として書いてある。）指数とは、写像 $\gamma : \Phi \times \{1, \dots, 12\} \to \mathbb{N}$ のこと。$\ell : \Phi \to \mathbb{N}$ について、$\gamma$ が\textbf{次数 $\ell$} であるとは、すべての $\tau \in \Phi$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = \ell_\tau$ となることである。級数 $G \in \mathbb{C}[[z_{\tau, b}]]$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数を $\mathrm{coeff}_\gamma(G)$ と書く。
 \end{definition}
-$l_\tau$ は、素点 $\tau$ の $12$ 個の変数について、合わせて何回微分するか、である。ヤング図形の言葉では、行が一本の図形の、行の長さにあたる（\ref{sec:factorial}）。
+$\ell_\tau$ は、素点 $\tau$ の $12$ 個の変数について、合わせて何回微分するか、である。ヤング図形の言葉では、行が一本の図形の、行の長さにあたる（\ref{sec:factorial}）。
 
 \begin{definition}[失う因子]\label{e4:def:loss}
 \leanhead{\lean{Data.lossFactorCount}、\lean{Data.lossProduct}}{New/Derivatives/Sharpness/NearPairs.lean:232、New/Derivatives/Sharpness/NearPairs.lean:236}
@@ -4933,9 +4933,9 @@ $n_\sharp = \lceil 6b/k\rceil$ とし、自然数 $j$ について、$j^- = \max
 \[
   B(j) \;=\; (j^- + 1)(j^- + 2)\cdots(j^- + n_\sharp)
 \]
-と置く。$l : \Phi \to \mathbb{N}$ について $B_\tau = B(l_\tau)$ と書く。
+と置く。$\ell : \Phi \to \mathbb{N}$ について $B_\tau = B(\ell_\tau)$ と書く。
 \end{definition}
-$l_\tau$ のすぐ下の、$n_\sharp$ 個の続いた整数の積で、$0$ でない自然数である。
+$\ell_\tau$ のすぐ下の、$n_\sharp$ 個の続いた整数の積で、$0$ でない自然数である。
 
 予測される整除性は、定義~\ref{def:localsum} の $S_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$ である（\lean{localPrimeSumTotal}）。各素点 $\tau$ の、長さ $w(\tau)$ の行（短い行）一本の整除性を、素点について足したもので、$p$ が $K$ で分解すれば $S_p = 0$。
 
@@ -4943,9 +4943,9 @@ $l_\tau$ のすぐ下の、$n_\sharp$ 個の続いた整数の積で、$0$ で�
 
 \begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理~\ref{thm:claim4} の再掲）]\label{e4:thm:goalagain}
 \leanhead{\lean{Data.sharpnessVacuumScale_spec}、\lean{Data.sharpnessVacuumScale}、\lean{Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}}{New/Derivatives/Sharpness/BoundAttained.lean:445、New/Derivatives/Sharpness/BoundAttained.lean:438、New/Derivatives/Sharpness/BoundAttained.lean:526}
-$l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
+$\ell : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \[
-  w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
+  w(\tau) \;\le\; \ell_\tau \;\le\; w(\tau) + x^{42}
 \]
 を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度）。$y$ を、$V_{12}$ の有限アデールの点で、整な真空の値 $c_0 = c_P^{\,12}\cdot\mathrm{vac}(y)$ が $0$ でないものとし
 \[
@@ -4955,9 +4955,9 @@ $l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \begin{enumerate}[label=(\alph*),nosep]
 \item $t \ne 0$。
 \item すべての $\sigma \in \mathrm{Aut}(\mathbb{C})$ について、$|\sigma(t)| \le \exp(fmb/k)$。
-\item すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
+\item すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $\ell$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
 \[
-  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(T_{12}(\phi_{y_0})\bigr)\Bigr) \;\le\; S_p .
+  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}\ell_\tau!\cdot\mathrm{coeff}_\gamma\bigl(T_{12}(\phi_{y_0})\bigr)\Bigr) \;\le\; S_p .
 \]
 \end{enumerate}
 \end{theorem}
@@ -4965,8 +4965,8 @@ $l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \item \textbf{$t$ は式で与えられている}（\lean{sharpnessVacuumScale}）。$c_P$ は、真空を整にする定数（\lean{vacuumScale}）。$c_0 \ne 0$ となる点 $y$ はある（\lean{exists_intVacuum_ne_zero}）。
 \item \textbf{Lean には、同じ内容の定理が二つある。}$t$ を上の式で置いた形（\lean{sharpnessVacuumScale_spec}。点 $y$ を引数に取る）と、「$t$ があって」の形（\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}。前者に、点 $y$ を一つ入れただけ）。使う側は、前者を直接使う。後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。
 \item \textbf{「あって」で残るのは、三つ。}点 $y$（$c_0 \ne 0$ となる点。どれでもよい）、指数 $\gamma$、類 $y_0$。$\gamma$ と $y_0$ は、$p$ と $\iota_p$ ごとに変わる。「付値の最小は、どれかの項で達成される」という形の主張なので、どの項かは、式では与えられない。証明の中では、$y_0$ は、有限個の類の中で付値が最小のもの（\lean{indicatorDatumMaximizer}）、$\gamma$ は、定理~\ref{e4:thm:curve} が渡す $12$ 個の指数を並べたもの（\lean{copyExponent}）である。
-\item \textbf{階乗。}$\prod_\tau l_\tau!\cdot\mathrm{coeff}_\gamma$ は、テイラー係数に階乗を掛けたもので、jet の自然数倍である（$\gamma!$ ではなく $\prod_\tau l_\tau!$ を掛けているので）。③ が「jet は、階乗の分だけ割り切れる」と言うのに対し、この定理は「それ以上は割り切れない」と言う。
-\item \textbf{使う所。}下界の中で、主な組のひねった持ち上げと、試験形式の対の付値を、上から抑えるのに使う（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}。$l_\tau = c(\tau) - z$ として使う。\ref{sec:mainpair}）。
+\item \textbf{階乗。}$\prod_\tau \ell_\tau!\cdot\mathrm{coeff}_\gamma$ は、テイラー係数に階乗を掛けたもので、jet の自然数倍である（$\gamma!$ ではなく $\prod_\tau \ell_\tau!$ を掛けているので）。③ が「jet は、階乗の分だけ割り切れる」と言うのに対し、この定理は「それ以上は割り切れない」と言う。
+\item \textbf{使う所。}下界の中で、主な組のひねった持ち上げと、試験形式の対の付値を、上から抑えるのに使う（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}。$\ell_\tau = c(\tau) - z$ として使う。\ref{sec:mainpair}）。
 \end{itemize}
 
 \subsubsection{証明の方針}
@@ -4977,7 +4977,7 @@ $l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \item \textbf{曲線への帰着}（定理~\ref{e4:thm:reduce}）：その級数を、あるベクトルのテイラー級数として実現し、そのベクトルを指示関数のベクトルで展開して、指示関数のベクトルの係数に移す。
 \item \textbf{$t$ の共役の大きさ}（補題~\ref{e4:lem:tsize}）。
 \end{enumerate}
-ゴールの定理の (c) は、1 を 2 に入れ、両辺に $\prod_\tau l_\tau!$ を掛けて $t$ で割ったものである（合わせ方は、この節の最後）。
+ゴールの定理の (c) は、1 を 2 に入れ、両辺に $\prod_\tau \ell_\tau!$ を掛けて $t$ で割ったものである（合わせ方は、この節の最後）。
 
 \subsubsection{部品 1：一つの曲線での鋭さ}
 
@@ -4985,7 +4985,7 @@ $l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \leanhead{\lean{IsTightFrame}、\lean{Parameters.resolutionForms}、\lean{CMLattice.thetaProd}}{Lib/Weil/Construction/TightFrames.lean:30、New/Derivatives/Sharpness/Cases.lean:80、New/Derivatives/FormalGroup/Resolution.lean:162}
 $J$ を有限集合とする。
 \begin{itemize}[nosep]
-\item 族 $w : J \to E$ と重複度 $c : J \to \mathbb{N}$ が、\textbf{長さ $M$ のタイトなフレーム}であるとは、各 $w_i$ が標準の格子に入り、すべての $\sigma, \tau \in \Phi$ で $\sum_{i \in J}c_i\,\sigma(w_i)\,\overline{\tau(w_i)} = M\,\delta_{\sigma\tau}$ となること（Lib）。
+\item 族 $w : J \to E$ と重複度 $c : J \to \mathbb{N}$ が、\textbf{長さ $M$ のタイトなフレーム}であるとは、各 $w_i$ が標準の格子に入り、すべての $\tau, \tau' \in \Phi$ で $\sum_{i \in J}c_i\,\tau(w_i)\,\overline{\tau'(w_i)} = M\,\delta_{\tau\tau'}$ となること（Lib）。
 \item $w$ の一次形式 $\mu_i : \mathbb{C}^\Phi \to \mathbb{C}$（$i \in J$）を $\mu_i(z) = \mathrm{periodFactor}\cdot\sum_{\tau \in \Phi}\overline{\tau(w_i)}\,z_\tau$ とする。
 \item テータ積を $\Theta_{w,c}(z) = \prod_{i \in J}\theta(\mu_i(z))^{c_i}$ とする。$\theta$ は、CM 楕円曲線のテータ関数（位数 $2$ の点でずらした、正規化したシグマ関数）。
 \end{itemize}
@@ -4993,31 +4993,31 @@ $J$ を有限集合とする。
 
 \begin{definition}[$n$ 個の積の、付値の最小についての関係]\label{e4:def:leastval}
 \leanhead{\lean{CMLattice.LeastValLE}}{New/Derivatives/Sharpness/LeastValuation.lean:337}
-$n \ge 1$、$\nu : \Phi \to \mathbb{N}$、$r \in \mathbb{R}$ とする。$\mathrm{val}_n(\nu) \le r$ とは、次のものがあること：
+$n \ge 1$、$\ell : \Phi \to \mathbb{N}$、$r \in \mathbb{R}$ とする。$\mathrm{val}_n(\ell) \le r$ とは、次のものがあること：
 \begin{itemize}[nosep]
 \item 級数 $H_1, \dots, H_n$。それぞれ、曲線の関数 $y(\mu_i(z))$（$i \in J$）の、$\iota_p$ で整な係数の級数（\lean{multiSeriesRing} の元）。
-\item 指数 $\alpha_1, \dots, \alpha_n : \Phi \to \mathbb{N}$ で、$\alpha_1 + \dots + \alpha_n = \nu$ となるもの。
+\item 指数 $\alpha_1, \dots, \alpha_n : \Phi \to \mathbb{N}$ で、$\alpha_1 + \dots + \alpha_n = \ell$ となるもの。
 \end{itemize}
 で、$\sum_{b=1}^{n}v_{\iota_p}\bigl(\mathrm{coeff}_{\alpha_b}(H_b\cdot\Theta_{w,c})\bigr) \le r$ となるもの。
 \end{definition}
-「$\mathrm{val}_n(\nu)$」という数が定義されているのではなく、「$\le r$」という関係が定義されている。意味は、「$n$ 個の変数の組のそれぞれに $H_b\cdot\Theta_{w,c}$ を置いて掛けた積の、次数 $\nu$ の係数の中に、付値が $r$ 以下のものがある」である。
+「$\mathrm{val}_n(\ell)$」という数が定義されているのではなく、「$\le r$」という関係が定義されている。意味は、「$n$ 個の変数の組のそれぞれに $H_b\cdot\Theta_{w,c}$ を置いて掛けた積の、次数 $\ell$ の係数の中に、付値が $r$ 以下のものがある」である。
 
 \begin{theorem}[一つの曲線での鋭さ]\label{e4:thm:curve}
 \leanhead{\lean{Data.leastValLE_twelve}}{New/Derivatives/Sharpness/Cases.lean:673}
-$(w, c)$ を長さ $M$ のタイトなフレームとし、ある $i_0 \in J$ について、一次形式 $\mu_{i_0}$ の係数が、すべて $\iota_p$ で単数であるとする。$l : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすなら
+$(w, c)$ を長さ $M$ のタイトなフレームとし、ある $i_0 \in J$ について、一次形式 $\mu_{i_0}$ の係数が、すべて $\iota_p$ で単数であるとする。$\ell : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たすなら
 \[
-  \mathrm{val}_{12}(l) \;\le\; S_p + 2\sum_{\tau \in \Phi}v_p(B_\tau) - \sum_{\tau \in \Phi}v_p(l_\tau!) .
+  \mathrm{val}_{12}(\ell) \;\le\; S_p + 2\sum_{\tau \in \Phi}v_p(B_\tau) - \sum_{\tau \in \Phi}v_p(\ell_\tau!) .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{読み方。}右辺の $-\sum_\tau v_p(l_\tau!)$ を移項すると、$v_p(l!) + \mathrm{val}_{12}(l) \le S_p + 2\sum_\tau v_p(B_\tau)$。「階乗を掛けた係数（jet）の付値は、予測 $S_p$ を、$B_\tau$ の分しか超えない」。
+\item \textbf{読み方。}右辺の $-\sum_\tau v_p(\ell_\tau!)$ を移項すると、$v_p(\ell!) + \mathrm{val}_{12}(\ell) \le S_p + 2\sum_\tau v_p(B_\tau)$。「階乗を掛けた係数（jet）の付値は、予測 $S_p$ を、$B_\tau$ の分しか超えない」。
 \item \textbf{証明の骨組み}（場合分けだけ読んだ）：素数で三つに分ける。
   \begin{itemize}[nosep]
   \item $p$ が $K$ で分解する（$S_p = 0$）：\lean{leastValLE_twelve_of_split}。
   \item $p$ が分解せず、$p > k$（このとき $p$ は惰性）：\lean{leastValLE_twelve_of_lt}。単数を主係数とする正規形を使う（注釈による）。
   \item $p$ が分解せず、$p \le k$：\lean{leastValLE_twelve_localPrimeSumTotal_of_le}。
   \end{itemize}
-\item \textbf{$12$ 個に分ける理由}（最後の場合の証明の中の注釈による。中身は確かめていない）：次数 $l$ を三つ（$\nu'$、$\nu''$、$\eta$）に分け、前の $6$ 個で一部を、後の $6$ 個で残りの次数 $\eta$ を受け持つ。階乗は、ルジャンドルの公式で $l!$ を $\nu'!\,\nu''!\,\eta!$ に取り替える（\lean{sum_padicValNat_factorial_le_add}）。
+\item \textbf{$12$ 個に分ける理由}（最後の場合の証明の中の注釈による。中身は確かめていない）：次数 $\ell$ を三つ（$\nu'$、$\nu''$、$\eta$）に分け、前の $6$ 個で一部を、後の $6$ 個で残りの次数 $\eta$ を受け持つ。階乗は、ルジャンドルの公式で $\ell!$ を $\nu'!\,\nu''!\,\eta!$ に取り替える（\lean{sum_padicValNat_factorial_le_add}）。
 \item \textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：一つの曲線での鋭さ（傾き $p/(p^2 - 1)$ が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai--Kobayashi（2006、2016）、Bannai--Kobayashi--Yasuda（2017）、Schneider--Teitelbaum（2001）が挙げられている。Lean での場所は New（\src{New/Derivatives/Sharpness/Cases.lean}）。
 \end{itemize}
 
@@ -5025,7 +5025,7 @@ $(w, c)$ を長さ $M$ のタイトなフレームとし、ある $i_0 \in J$ �
 
 \begin{theorem}[曲線への帰着]\label{e4:thm:reduce}
 \leanhead{\lean{Data.exists_le_norm_coeff_indicatorDatum}}{New/Derivatives/Sharpness/BoundAttained.lean:332}
-$(w, c)$ を長さ $M$ のタイトなフレーム、$l : \Phi \to \mathbb{N}$ とし、すべての $i \in J$ で $3\sum_\tau l_\tau \le c_i$ とする。$\mathrm{val}_{12}(l) \le r$ なら、すべての有限アデールの点 $y$ について、次数 $l$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
+$(w, c)$ を長さ $M$ のタイトなフレーム、$\ell : \Phi \to \mathbb{N}$ とし、すべての $i \in J$ で $3\sum_\tau \ell_\tau \le c_i$ とする。$\mathrm{val}_{12}(\ell) \le r$ なら、すべての有限アデールの点 $y$ について、次数 $\ell$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
 \[
   v_{\iota_p}\Bigl(c_P^{\,12}\cdot\mathrm{coeff}_\gamma\bigl(T_{12}(\phi_{y_0})\bigr)\Bigr) \;\le\; r + v_{\iota_p}\bigl(M^{12f}\cdot c_0\bigr),\qquad c_0 = c_P^{\,12}\cdot\mathrm{vac}(y) .
 \]
@@ -5054,13 +5054,13 @@ $F \in \mathcal{S}(V_{12})$ が、補題~\ref{e4:lem:realize} の (ii)、(iii) �
 \item \textbf{証明の形}（証明の冒頭の注釈による）：フーリエ反転で、$M^{12f}F$ を、真空の有限個の平行移動の一次結合に書く。平行移動のそれぞれは、指示関数のベクトルに $1$ のべき根を掛けたものの和である。$p$ 進では、和の付値は、項の付値の最小以上なので、$L(F)$ の付値が小さければ、どれかの $L(\phi_{y_0})$ の付値も小さい。
 \item \textbf{左辺は、最小として定義されている}（\lean{indicatorDatumNormMax}。ノルムの最大）。最小を取る類 $y_0$ は、類を並べた列の中の最初のもの、と式で与えられる（\lean{indicatorDatumMaximizer}）。
 \end{itemize}
-定理~\ref{e4:thm:reduce} は、$\mathrm{val}_{12}(l) \le r$ が渡す級数（単項式の形に取れる。\lean{LeastValLE.exists_monomial}）を補題~\ref{e4:lem:realize} で $F$ にし、$L = c_P^{\,12}\cdot\mathrm{coeff}_\gamma\circ T_{12}$ に補題~\ref{e4:lem:fourier} を当てたものである。
+定理~\ref{e4:thm:reduce} は、$\mathrm{val}_{12}(\ell) \le r$ が渡す級数（単項式の形に取れる。\lean{LeastValLE.exists_monomial}）を補題~\ref{e4:lem:realize} で $F$ にし、$L = c_P^{\,12}\cdot\mathrm{coeff}_\gamma\circ T_{12}$ に補題~\ref{e4:lem:fourier} を当てたものである。
 
 \subsubsection{部品 3：$t$ の共役の大きさ}
 
 \begin{lemma}[$t$ の共役の大きさ]\label{e4:lem:tsize}
 \leanhead{\lean{Data.norm_map_mul_intVacuum_le}}{New/Derivatives/Sharpness/BoundAttained.lean:390}
-$l : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $l_\tau \le w(\tau) + x^{42}$ を満たすなら、すべての有限アデールの点 $y$ と、すべての $\sigma \in \mathrm{Aut}(\mathbb{C})$ について
+$\ell : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $\ell_\tau \le w(\tau) + x^{42}$ を満たすなら、すべての有限アデールの点 $y$ と、すべての $\sigma \in \mathrm{Aut}(\mathbb{C})$ について
 \[
   \Bigl|\sigma\Bigl(M^{12f}\cdot\prod_{\tau \in \Phi}B_\tau^{\,2}\cdot c_P^{\,12}\cdot\mathrm{vac}(y)\Bigr)\Bigr| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr) .
 \]
@@ -5072,12 +5072,12 @@ $M^{12f}$ と $B_\tau$ は自然数で、$\sigma$ で動かない。整な真空
 ゴールの定理の証明は、次のとおり（証明の本文を読んだ）。
 \begin{enumerate}[leftmargin=*]
 \item タイトなフレームを、決まったもの一つに取る（\lean{levelFrameVector}、\lean{levelFrameCopies}。式で定義してある）。性質は三つ（\lean{levelFrame_spec}）：長さ $M$ のタイトなフレームであること、重複度が $c_i \ge 6fb$ であること、すべての $p$ と $\iota_p$ について、係数が単数である一次形式 $\mu_{i_0}$ があること（$i_0$ も式で与えられる。\lean{levelUnitIndex}）。
-\item $l_\tau \le w(\tau) + x^{42} \le 2b$ なので、$3\sum_\tau l_\tau \le 6fb \le c_i$。これが、定理~\ref{e4:thm:reduce} の条件である。
-\item 定理~\ref{e4:thm:curve} で $\mathrm{val}_{12}(l) \le r$、$r = S_p + 2\sum_\tau v_p(B_\tau) - \sum_\tau v_p(l_\tau!)$。定理~\ref{e4:thm:reduce} で、$\gamma$ と $y_0$ を取り
+\item $\ell_\tau \le w(\tau) + x^{42} \le 2b$ なので、$3\sum_\tau \ell_\tau \le 6fb \le c_i$。これが、定理~\ref{e4:thm:reduce} の条件である。
+\item 定理~\ref{e4:thm:curve} で $\mathrm{val}_{12}(\ell) \le r$、$r = S_p + 2\sum_\tau v_p(B_\tau) - \sum_\tau v_p(\ell_\tau!)$。定理~\ref{e4:thm:reduce} で、$\gamma$ と $y_0$ を取り
 \[
   v_{\iota_p}\bigl(c_P^{\,12}\cdot\mathrm{coeff}_\gamma(T_{12}(\phi_{y_0}))\bigr) \;\le\; r + v_{\iota_p}(M^{12f}c_0) .
 \]
-\item 両辺に $\sum_\tau v_p(l_\tau!)$ を足し、$v_{\iota_p}(t) = v_{\iota_p}(M^{12f}c_0) + 2\sum_\tau v_p(B_\tau)$ を引くと、(c) になる。(a) は $c_0 \ne 0$ と $B_\tau \ne 0$ から、(b) は補題~\ref{e4:lem:tsize}。
+\item 両辺に $\sum_\tau v_p(\ell_\tau!)$ を足し、$v_{\iota_p}(t) = v_{\iota_p}(M^{12f}c_0) + 2\sum_\tau v_p(B_\tau)$ を引くと、(c) になる。(a) は $c_0 \ne 0$ と $B_\tau \ne 0$ から、(b) は補題~\ref{e4:lem:tsize}。
 \end{enumerate}
 $t$ の三つの因子の出どころは、$M^{12f}$ がフーリエ反転（補題~\ref{e4:lem:fourier}）、$c_0$ が真空の値（同じ補題）、$B_\tau^2$ が一つの曲線での鋭さの誤差（定理~\ref{e4:thm:curve}）である。
 
