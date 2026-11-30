@@ -868,9 +868,26 @@ $p = (\nu, z)$ を組、$-c$ を $\nu$ の重さとする。
 \end{definition}
 \begin{itemize}[leftmargin=*]
 \item \textbf{行の長さは、組の持ち上げの重さを定義するのに使う数である。}下の定義~\ref{def:pairdata} の持ち上げの重さ（ヤング図形）は、「素点 $\tau$ ごとに、行が一本で、その長さが $\ell_\tau$」と、$\ell_\tau$ を使って定義してある（Lean の \lean{lValueData} の欄 \texttt{rowLength} に $c(\tau) - z$ を入れ、高さ $1$ の列を $\ell_\tau$ 本持つ図形を作る）。
-\item \textbf{「持ち上げの値に現れる jet の微分の階数が $\ell_\tau$ に等しい」は、その後の定理である。}重さがヤング図形 $\kappa$ の持ち上げの核は、$\kappa$ のシューア jet で、微分の階数は行の長さに等しい（定理~\ref{thm:rowjet}。組の持ち上げについては、定理~\ref{thm:pairkernel}）。だから、$\ell_\tau$ は、まず重さを決める数として定義され、微分の階数に等しいことは、そこから出る。Lean の持ち上げの尺度も、微分一回につき一つの因子を、$|\ell|$ 個掛ける形になっている（\lean{trivialLift}）。
+\item \textbf{「持ち上げの値に現れる jet の微分の階数が $\ell_\tau$ に等しい」は、その後の定理である}（下の定理~\ref{thm:pairrowjet}）。重さがヤング図形 $\kappa$ の持ち上げの核は、$\kappa$ のシューア jet で、微分の階数は行の長さに等しい。だから、$\ell_\tau$ は、まず重さを決める数として定義され、微分の階数に等しいことは、そこから出る。Lean の持ち上げの尺度も、微分一回につき一つの因子を、$|\ell|$ 個掛ける形になっている（\lean{trivialLift}）。
 \item \textbf{なぜ、長さが $c(\tau) - z$ か。}持ち上げの行き先の階数は $2z$ で、$U(1)$ の指標の重さと、持ち上げの重さの間には、「指標の重さ $= -(\text{行の長さ} + \lfloor 2z/2\rfloor)$」という関係が要る（Lean の \lean{LValueData} の条件。持ち上げの重さの条件、定義~\ref{def:liftweight} の場合）。$\nu$ の重さは $-c(\tau)$ なので、行の長さは $c(\tau) - z$ に決まる。
 \item 空の行を持つ組は、持ち上げの値に微分が現れない場合である。Lean の \lean{HasEmptyRow} は、$z \ge 2$（と、行き先の添字の集合の元の数が $2z$ であること）も込みにしてある。
+\end{itemize}
+
+\begin{theorem}[組の持ち上げの値は、行の長さを階数とする jet（後の章の定理の引用）]\label{thm:pairrowjet}
+\leanhead{\lean{LValueData.isLiftWeight}、\lean{LValueData.liftKernel}、\lean{LValueData.kernelValue}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}}{New/OneLift/HeckeValues/CharacterLift.lean:145、New/OneLift/HeckeValues/CharacterLift.lean:168、New/OneLift/HeckeValues/CharacterLift.lean:137、Lib/Weil/CompactLift/ThetaKernelDefs.lean:291、Lib/GLn/SchurModule/SchurNorm.lean:205}
+$p = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = c(\tau) - z$ をその行の長さとする。$\kappa_p$ を、各素点 $\tau \in \Phi$ で、高さ $1$ の列が $\ell_\tau$ 本のヤング図形（長さ $\ell_\tau$ の行一本）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\kappa_p$ は、階数 $1$ から階数 $2z$ への、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たす。
+\item 組の持ち上げの核は、階数 $1$ と $2z$ の標準の定値空間と、ヤング図形 $\kappa_p$ から作ったテータ核である。その値は、テータ関数のテイラー級数 $F$ を、$\kappa_p$ のシューア行列の成分の多項式 $P_{i'i}$ で微分したものである：
+\[
+  P_{i'i}(\partial)\,F\,\big|_{z = 0} .
+\]
+\item 多項式 $P_{i'i}$ は斉次で、次数は、行の長さの和 $|\ell| = \sum_{\tau \in \Phi}\ell_\tau$ である。
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item これは、後の章の二つの定理を、組の場合に合わせて引いたものである。(a) と (b) は、定理~\ref{thm:pairkernel}（組の持ち上げの核は、上界と同じテータ核）、(b) の式と (c) は、定理~\ref{thm:rowjet}（テータ核の成分は jet で、微分の階数は行の長さ）の (a)、(b) である。証明は、そこでも述べていない（主張を読んだ）。
+\item \textbf{素点ごとの階数。}(c) は、微分の階数の合計が $|\ell|$ であることを言う。素点 $\tau$ の変数についての階数が $\ell_\tau$ であることは、定理~\ref{thm:rowjet} の (c)（シューア行列の大きさの評価）の読みである：行が一本、長さ $\ell_\tau$ のとき、ワイル加群は対称冪 $\mathrm{Sym}^{\ell_\tau}$ で、シューア行列の成分は、素点 $\tau$ の変数の $\ell_\tau$ 次の単項式の一次結合になる（定理~\ref{thm:rowjet} の後の「読み方」）。
 \end{itemize}
 
 \begin{definition}[$j$ 本目の持ち上げの主な組]\label{def:pairmain}
