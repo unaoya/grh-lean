@@ -4868,67 +4868,190 @@ $p$ を分解しない素数、$|\varpi| = p^{-\rho_p}$ とし、冪級数 $F$�
 
 \subsection{有限素点：④ 鋭さ}\label{sec:e4}
 
-③ は「jet の付値は、予測される整除性\textbf{以上}」と言う。④ はその逆向きで、\textbf{短い行}の長さの次数について、「ある jet の付値は、予測される整除性\textbf{以下}」、つまり予測が達成されることを言う。下界で、ひねった持ち上げのノルムの付値を上から抑えるのに使う。
+③ は「jet の付値は、予測される整除性\textbf{以上}」と言う。④ はその逆向きで、\textbf{短い行}の長さの次数について、「ある jet の付値は、予測される整除性\textbf{以下}」、つまり予測が達成されることを言う。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の証明は読んでいない。}主張は Lean の定理から、証明の形は Lean の注釈から書いた（\src{New/Derivatives/Sharpness}）。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ。ゴールの定理（定理~\ref{e4:thm:goalagain}）と、曲線への帰着（定理~\ref{e4:thm:reduce}）は、証明の本文も読んだ。一つの曲線での鋭さ（定理~\ref{e4:thm:curve}）は、場合分けの骨組みだけを読み、中身は読んでいない。ファイルは \src{New/Derivatives/Sharpness}（すべて New）。}}
 
+\subsubsection{記号と定義}
 
-この節のゴールは、次の定理である（\ref{sec:sfinjet} に述べた主張 4 の再掲）。
+$D$ を許容されるデータ（定義~\ref{def:data}）、$E$ をその CM 体、$\Phi$ を $E$ の無限素点の集合（$f$ 個）、$M$ を主レベル、$\pi_M$ をノルムが $M$ の $K$ の整数、$\mathfrak{m} = (\pi_M)$ とする。素数 $p$ と埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、$v_{\iota_p} : \mathbb{C} \to \mathbb{R}\cup\{\infty\}$ を、$\iota_p$ で読んだ $p$ 進の付値とする。
+
+\begin{definition}[$12 \times 1$ 行列の空間と、そのテイラー級数]\label{e4:def:twelve}
+\leanhead{\lean{Data.twelveSpace}、\lean{Data.twelveTaylor}}{New/Derivatives/Sharpness/BoundAttained.lean:130、New/Derivatives/Sharpness/BoundAttained.lean:139}
+\begin{itemize}[nosep]
+\item $V_{12} = \mathrm{Hom}(E, E^{12})$：階数 $1$ の標準の空間から、階数 $12$ の標準の空間への $\mathrm{Hom}$。$12 \times 1$ 行列の空間で、符号はすべて $+1$。$\mathcal{S}(V_{12})$ を、そのシュワルツのベクトルの空間（アデールの $12 \times 1$ 行列の上の関数の空間。\ref{sec:weil}）とする。
+\item 変数の集合を $\Phi \times \{1, \dots, 12\}$ とし、変数を $z_{\tau, b}$ と書く。テイラー級数を取る線形写像を
+\[
+  T_{12} : \mathcal{S}(V_{12}) \to \mathbb{C}[[z_{\tau, b}]],\qquad T_{12}(F) = \mathrm{jetSeries}_{V_{12}}(\pi_M\cdot\mathrm{jetScale})\,(F)
+\]
+とする。$F$ が有限部分に入るとき、$T_{12}(F)$ は、$F$ のテータ関数 $\Theta_F$ について、$z \mapsto \Theta_F(\pi_M\cdot\mathrm{jetScale}\cdot z)$ の、$0$ でのテイラー級数である。尺度 $\pi_M\cdot\mathrm{jetScale}$ は、上界の鎖の核、② の持ち上げと同じ（\ref{sec:intdata}）。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[指示関数のベクトル]\label{e4:def:indicator}
+\leanhead{\lean{Data.indicatorDatum}}{New/Derivatives/Sharpness/BoundAttained.lean:150}
+$R_{\mathfrak{m}} = \mathcal{O}_E/\mathfrak{m}$ を剰余環とする。$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ について、$\phi_{y_0} \in \mathcal{S}(V_{12})$ を、無限素点ではガウス関数 $\exp(-|x|^2/2)$、$\mathfrak{m}$ を割る素点では類 $y_0$ の指示関数、ほかの有限素点では真空、であるベクトルとする（\ref{sec:thetas} の (A4)）。
+\end{definition}
+真空の、$\mathfrak{m}$ を割る素点の部分を、指示関数に取り替えたものである。
+
+\begin{definition}[指数と、その次数]\label{e4:def:degree}
+（Lean に、この名前の宣言は無い。定理の主張の中に、条件として書いてある。）指数とは、写像 $\gamma : \Phi \times \{1, \dots, 12\} \to \mathbb{N}$ のこと。$l : \Phi \to \mathbb{N}$ について、$\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau \in \Phi$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となることである。級数 $G \in \mathbb{C}[[z_{\tau, b}]]$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数を $\mathrm{coeff}_\gamma(G)$ と書く。
+\end{definition}
+$l_\tau$ は、素点 $\tau$ の $12$ 個の変数について、合わせて何回微分するか、である。ヤング図形の言葉では、行が一本の図形の、行の長さにあたる（\ref{sec:factorial}）。
+
+\begin{definition}[失う因子]\label{e4:def:loss}
+\leanhead{\lean{Data.lossFactorCount}、\lean{Data.lossProduct}}{New/Derivatives/Sharpness/NearPairs.lean:232、New/Derivatives/Sharpness/NearPairs.lean:236}
+$n_\sharp = \lceil 6b/k\rceil$ とし、自然数 $j$ について、$j^- = \max(j - n_\sharp, 0)$、
+\[
+  B(j) \;=\; (j^- + 1)(j^- + 2)\cdots(j^- + n_\sharp)
+\]
+と置く。$l : \Phi \to \mathbb{N}$ について $B_\tau = B(l_\tau)$ と書く。
+\end{definition}
+$l_\tau$ のすぐ下の、$n_\sharp$ 個の続いた整数の積で、$0$ でない自然数である。
+
+予測される整除性は、定義~\ref{def:localsum} の $S_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$ である（\lean{localPrimeSumTotal}）。各素点 $\tau$ の、長さ $w(\tau)$ の行（短い行）一本の整除性を、素点について足したもので、$p$ が $K$ で分解すれば $S_p = 0$。
+
+\subsubsection{ゴールの定理}
+
 \begin{theorem}[主張 4：短い行では、予測は鋭い（jet の評価 ④）（定理~\ref{thm:claim4} の再掲）]\label{e4:thm:goalagain}
 \leanhead{\lean{Data.sharpnessVacuumScale_spec}、\lean{Data.sharpnessVacuumScale}、\lean{Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}}{New/Derivatives/Sharpness/BoundAttained.lean:445、New/Derivatives/Sharpness/BoundAttained.lean:438、New/Derivatives/Sharpness/BoundAttained.lean:526}
-$D$ を許容されるデータとする。設定は次のとおり。
-\begin{itemize}[nosep]
-\item \textbf{微分する関数}：階数 $1$ の空間から階数 $12$ の空間への持ち上げの行列の空間 $\mathrm{Hom}(E, E^{12})$（$12 \times 1$ 行列）を考える。変数は、無限素点 $\tau$ ごとに $12$ 個：$z_{\tau, 1}, \dots, z_{\tau, 12}$。$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の類 $y_0$ ごとに、データ $\phi_{y_0}$（無限素点でガウス関数、$\mathfrak{m}$ を割る素点で類 $y_0$ の指示関数、ほかの有限素点で真空。\lean{indicatorDatum}）を取り、そのテータ関数のテイラー級数を $F_{y_0}$ とする（尺度は $\pi_M\cdot\mathrm{jetScale}$。\lean{twelveTaylor}）。関数は、類 $y_0$ で決まる。
-\item \textbf{微分のしかた}：指数 $\gamma = (\gamma_{\tau, b})$（$\tau \in \Phi$、$1 \le b \le 12$。自然数）を取り、$F_{y_0}$ の、単項式 $z^\gamma = \prod_{\tau, b}z_{\tau, b}^{\gamma_{\tau, b}}$ の係数 $\mathrm{coeff}_\gamma(F_{y_0})$ を見る。これは、$F_{y_0}$ を変数 $z_{\tau, b}$ について $\gamma_{\tau, b}$ 回ずつ微分して $0$ での値を取り、$\gamma!$ で割ったものである。
-\item \textbf{次数} $l = (l_\tau)_{\tau \in \Phi}$：無限素点ごとの自然数。指数 $\gamma$ が\textbf{次数 $l$} であるとは、すべての $\tau$ で $\sum_{b=1}^{12}\gamma_{\tau, b} = l_\tau$ となること、つまり、素点 $\tau$ の $12$ 個の変数について、合わせて $l_\tau$ 回微分することである。$l_\tau$ は、素点 $\tau$ での微分の階数で、ヤング図形の言葉では、行が一本の図形の、行の長さにあたる。
-\end{itemize}
-次数 $l$ が、すべての $\tau \in \Phi$ で
+$l : \Phi \to \mathbb{N}$ が、すべての $\tau \in \Phi$ で
 \[
   w(\tau) \;\le\; l_\tau \;\le\; w(\tau) + x^{42}
 \]
-を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度。定義~\ref{def:data}）。$y$ を、整な真空の値 $c_0 = \mathrm{intVacuum}(y)$ が $0$ でない、有限の点とし（そういう点はある。\lean{exists_intVacuum_ne_zero}）
+を満たすとする（$w$ は重さ、$x$ はデータ $D$ の尺度）。$y$ を、$V_{12}$ の有限アデールの点で、整な真空の値 $c_0 = c_P^{\,12}\cdot\mathrm{vac}(y)$ が $0$ でないものとし
 \[
   t \;=\; M^{12f}\cdot\prod_{\tau \in \Phi}B_\tau^{\,2}\cdot c_0
 \]
-と置く（\lean{sharpnessVacuumScale}。$B_\tau$ は、$l_\tau$ の近くの決まった個数の整数の積。\lean{lossProduct}）。このとき、$t \ne 0$ で
+と置く。このとき、次の三つが成り立つ。
+\begin{enumerate}[label=(\alph*),nosep]
+\item $t \ne 0$。
+\item すべての $\sigma \in \mathrm{Aut}(\mathbb{C})$ について、$|\sigma(t)| \le \exp(fmb/k)$。
+\item すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
 \[
-  |\sigma(t)| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr)\qquad(\text{すべての } \sigma \in \mathrm{Aut}\,\mathbb{C})
+  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(T_{12}(\phi_{y_0})\bigr)\Bigr) \;\le\; S_p .
 \]
-であり、次が成り立つ：すべての素数 $p$ と、すべての埋め込み $\iota_p : \mathbb{C} \to \mathbb{C}_p$ について、次数 $l$ の指数 $\gamma$ と、類 $y_0$ があって
-\[
-  v_{\iota_p}\Bigl(\frac{c_P^{\,12}}{t}\cdot\prod_{\tau \in \Phi}l_\tau!\cdot\mathrm{coeff}_\gamma\bigl(F_{y_0}\bigr)\Bigr) \;\le\; S_p,\qquad S_p = \sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr).
-\]
-（$c_P$ は真空を整にする定数。\lean{vacuumScale}。）
+\end{enumerate}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{$t$ は式で与えられている。}Lean には、同じ内容の定理が二つある：$t$ を上の式で置いた形（\lean{sharpnessVacuumScale_spec}。点 $y$ を引数に取る）と、「$t$ があって」の形（\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}。前者に、$c_0 \ne 0$ となる点 $y$ を一つ入れただけ）。使う側（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}）は、前者を直接使っている。後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。
-\item \textbf{「あって」で残るのは、三つ。}点 $y$（$c_0 \ne 0$ となる点。どれでもよい）、指数 $\gamma$、類 $y_0$。$\gamma$ と $y_0$ は、素数 $p$ と埋め込み $\iota_p$ ごとに変わる：「付値の最小は、どれかの項で達成される」という形の主張なので、どの項かは、式では与えられない。
+\item \textbf{$t$ は式で与えられている}（\lean{sharpnessVacuumScale}）。$c_P$ は、真空を整にする定数（\lean{vacuumScale}）。$c_0 \ne 0$ となる点 $y$ はある（\lean{exists_intVacuum_ne_zero}）。
+\item \textbf{Lean には、同じ内容の定理が二つある。}$t$ を上の式で置いた形（\lean{sharpnessVacuumScale_spec}。点 $y$ を引数に取る）と、「$t$ があって」の形（\lean{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}。前者に、点 $y$ を一つ入れただけ）。使う側は、前者を直接使う。後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。
+\item \textbf{「あって」で残るのは、三つ。}点 $y$（$c_0 \ne 0$ となる点。どれでもよい）、指数 $\gamma$、類 $y_0$。$\gamma$ と $y_0$ は、$p$ と $\iota_p$ ごとに変わる。「付値の最小は、どれかの項で達成される」という形の主張なので、どの項かは、式では与えられない。証明の中では、$y_0$ は、有限個の類の中で付値が最小のもの（\lean{indicatorDatumMaximizer}）、$\gamma$ は、定理~\ref{e4:thm:curve} が渡す $12$ 個の指数を並べたもの（\lean{copyExponent}）である。
+\item \textbf{階乗。}$\prod_\tau l_\tau!\cdot\mathrm{coeff}_\gamma$ は、テイラー係数に階乗を掛けたもので、jet の自然数倍である（$\gamma!$ ではなく $\prod_\tau l_\tau!$ を掛けているので）。③ が「jet は、階乗の分だけ割り切れる」と言うのに対し、この定理は「それ以上は割り切れない」と言う。
+\item \textbf{使う所。}下界の中で、主な組のひねった持ち上げと、試験形式の対の付値を、上から抑えるのに使う（\src{New/OneLift/HeckeValues/TwistedValueHeights.lean}。$l_\tau = c(\tau) - z$ として使う。\ref{sec:mainpair}）。
 \end{itemize}
 
-\subsubsection{対象}
+\subsubsection{証明の方針}
 
-\begin{itemize}[leftmargin=*]
-\item \textbf{空間}：$\mathrm{Hom}(E, E^{12})$、つまり $12 \times 1$ 行列の空間（\lean{twelveSpace}）。階数 $1$ の標準の空間から、階数 $12$ の標準の空間への $\mathrm{Hom}$。変数は、無限素点 $\tau$ と $b \in \{1, \dots, 12\}$ の組ごとに一つ。
-\item \textbf{テイラー級数}（\lean{twelveTaylor}、\src{BoundAttained.lean:146}）：この空間の上のベクトル $F$ のテータ関数の、尺度 $\pi_M\cdot\mathrm{jetScale}$ でのテイラー級数 $\mathrm{jetSeries}(\pi_M\cdot\mathrm{jetScale})\,F$。上界の鎖の核、② の持ち上げと同じ尺度。
-\item \textbf{指示関数のデータ}（\lean{indicatorDatum}、150 行。\ref{sec:thetas} の (A4)）：$\mathfrak{m} = (\pi_M)$ を法とする $12 \times 1$ 行列の剰余類 $y_0$ ごとに、無限素点ではガウス関数、$\mathfrak{m}$ を割る素点では $y_0$ の指示関数、ほかの有限素点では真空であるベクトル。真空の、$\mathfrak{m}$ を割る素点の部分を指示関数に取り替えたもの。
-\item \textbf{予測される整除性}：$S_p = \sum_\tau s_p\bigl(w(\tau), \tau\bigr)$（\lean{localPrimeSumTotal}。\ref{sec:rem} の $s_p$）。各素点 $\tau$ の、長さ $w(\tau)$ の行（短い行）一本の整除性を、素点について足したもの。上界の $\mathrm{gain}_p = m\bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\,S_p\bigr)$ の、短い行の部分にあたる。$p$ が分解すれば $S_p = 0$。
-\end{itemize}
-
-\subsubsection{証明の三つの部品}
-
+テータ関数のテイラー係数の付値を、直接は調べない。調べやすいのは、CM 楕円曲線の関数（テータ関数 $\theta$ と、ヴァイエルシュトラスの関数から作る $y$）の級数である。証明は、三つを合わせる。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{一つの曲線での鋭さ}（\lean{leastValLE_twelve}、\src{Cases.lean:676}）：テータ積の側（\ref{sec:thetas} の (B)）だけの主張。$\mathrm{val}_{12}(l)$ を、「$12$ 個の変数の組のそれぞれに (整な級数) $\times$ テータ積 $\Theta$ を置いて掛けた積」の、次数 $l$ の係数の付値の最小とする（\lean{LeastValLE}）。このとき、$w(\tau) \le l_\tau \le w(\tau) + x^{42}$ の次数 $l$ と、すべての素数 $p$ について
-\[
-  v_p(l!) + \mathrm{val}_{12}(l) \;\le\; S_p + 2\sum_\tau v_p(B_\tau)
-\]
-（$B_\tau$ は $l_\tau$ の近くの決まった個数の整数の積。\lean{lossProduct}）。証明は素数で場合を分ける：分解する場合（$S_p = 0$）、惰性で $p > k$ の場合（単元を主係数とする正規形を使う。\lean{hasNormalForm_resolutionForms_atRoot}）、$p \le k$ の場合。閉包の大部分はここにある（New の宣言 570）。
-\item \textbf{曲線への帰着}（\lean{exists_le_norm_coeff_indicatorDatum}、\src{BoundAttained.lean:349}。\ref{sec:thetas} の関係 3）：テータ積の側の係数の付値を、指示関数のデータのテイラー係数の付値に直す。二段。
-\begin{itemize}[nosep]
-\item タイトなフレームに沿って、「(曲線の座標 $y$ の単項式) $\times$ テータ積」を $12$ 個の変数の組について掛けたものは、ある\textbf{値が整なベクトル} $F$ のテイラー級数になる（\lean{exists_integral_isThetaFunction_twelveTaylor_eq}）。
-\item フーリエ反転で、$F$ を真空の平行移動に展開する。平行移動のそれぞれは、指示関数のデータに 1 のべき根を掛けたものの和。$p$ 進では和の付値は項の付値の最小以上なので、$F$ の係数の付値が小さければ、どれかの指示関数のデータの係数の付値も小さい（\lean{norm_le_norm_indicatorDatumMax}）。このとき $M^{12f}$ と、整な真空の値 $c_0$ の分だけ失う。
-\end{itemize}
-\item \textbf{$t$ の共役の大きさ}（\lean{norm_map_mul_intVacuum_le}）：$t = M^{12f}\cdot c_0\cdot\prod_\tau B_\tau^2$。整な真空の値の共役の大きさ（\ref{sec:intdata} の $c_P$ の性質）から、$|\sigma t| \le \exp(fmb/k)$。
+\item \textbf{一つの曲線での鋭さ}（定理~\ref{e4:thm:curve}）：曲線の関数の級数「(整な級数) $\times$ テータ積」を $12$ 個掛けたものに、付値の小さい係数がある。素数の分布に関わる中身は、ここにある。
+\item \textbf{曲線への帰着}（定理~\ref{e4:thm:reduce}）：その級数を、あるベクトルのテイラー級数として実現し、そのベクトルを指示関数のベクトルで展開して、指示関数のベクトルの係数に移す。
+\item \textbf{$t$ の共役の大きさ}（補題~\ref{e4:lem:tsize}）。
 \end{enumerate}
+ゴールの定理の (c) は、1 を 2 に入れ、両辺に $\prod_\tau l_\tau!$ を掛けて $t$ で割ったものである（合わせ方は、この節の最後）。
+
+\subsubsection{部品 1：一つの曲線での鋭さ}
+
+\begin{definition}[タイトなフレームと、その一次形式、テータ積]\label{e4:def:frame}
+\leanhead{\lean{IsTightFrame}、\lean{Parameters.resolutionForms}、\lean{CMLattice.thetaProd}}{Lib/Weil/Construction/TightFrames.lean:30、New/Derivatives/Sharpness/Cases.lean:80、New/Derivatives/FormalGroup/Resolution.lean:162}
+$J$ を有限集合とする。
+\begin{itemize}[nosep]
+\item 族 $w : J \to E$ と重複度 $c : J \to \mathbb{N}$ が、\textbf{長さ $M$ のタイトなフレーム}であるとは、各 $w_i$ が標準の格子に入り、すべての $\sigma, \tau \in \Phi$ で $\sum_{i \in J}c_i\,\sigma(w_i)\,\overline{\tau(w_i)} = M\,\delta_{\sigma\tau}$ となること（Lib）。
+\item $w$ の一次形式 $\mu_i : \mathbb{C}^\Phi \to \mathbb{C}$（$i \in J$）を $\mu_i(z) = \mathrm{periodFactor}\cdot\sum_{\tau \in \Phi}\overline{\tau(w_i)}\,z_\tau$ とする。
+\item テータ積を $\Theta_{w,c}(z) = \prod_{i \in J}\theta(\mu_i(z))^{c_i}$ とする。$\theta$ は、CM 楕円曲線のテータ関数（位数 $2$ の点でずらした、正規化したシグマ関数）。
+\end{itemize}
+\end{definition}
+
+\begin{definition}[$n$ 個の積の、付値の最小についての関係]\label{e4:def:leastval}
+\leanhead{\lean{CMLattice.LeastValLE}}{New/Derivatives/Sharpness/LeastValuation.lean:337}
+$n \ge 1$、$\nu : \Phi \to \mathbb{N}$、$r \in \mathbb{R}$ とする。$\mathrm{val}_n(\nu) \le r$ とは、次のものがあること：
+\begin{itemize}[nosep]
+\item 級数 $H_1, \dots, H_n$。それぞれ、曲線の関数 $y(\mu_i(z))$（$i \in J$）の、$\iota_p$ で整な係数の級数（\lean{multiSeriesRing} の元）。
+\item 指数 $\alpha_1, \dots, \alpha_n : \Phi \to \mathbb{N}$ で、$\alpha_1 + \dots + \alpha_n = \nu$ となるもの。
+\end{itemize}
+で、$\sum_{b=1}^{n}v_{\iota_p}\bigl(\mathrm{coeff}_{\alpha_b}(H_b\cdot\Theta_{w,c})\bigr) \le r$ となるもの。
+\end{definition}
+「$\mathrm{val}_n(\nu)$」という数が定義されているのではなく、「$\le r$」という関係が定義されている。意味は、「$n$ 個の変数の組のそれぞれに $H_b\cdot\Theta_{w,c}$ を置いて掛けた積の、次数 $\nu$ の係数の中に、付値が $r$ 以下のものがある」である。
+
+\begin{theorem}[一つの曲線での鋭さ]\label{e4:thm:curve}
+\leanhead{\lean{Data.leastValLE_twelve}}{New/Derivatives/Sharpness/Cases.lean:673}
+$(w, c)$ を長さ $M$ のタイトなフレームとし、ある $i_0 \in J$ について、一次形式 $\mu_{i_0}$ の係数が、すべて $\iota_p$ で単数であるとする。$l : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $w(\tau) \le l_\tau \le w(\tau) + x^{42}$ を満たすなら
+\[
+  \mathrm{val}_{12}(l) \;\le\; S_p + 2\sum_{\tau \in \Phi}v_p(B_\tau) - \sum_{\tau \in \Phi}v_p(l_\tau!) .
+\]
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{読み方。}右辺の $-\sum_\tau v_p(l_\tau!)$ を移項すると、$v_p(l!) + \mathrm{val}_{12}(l) \le S_p + 2\sum_\tau v_p(B_\tau)$。「階乗を掛けた係数（jet）の付値は、予測 $S_p$ を、$B_\tau$ の分しか超えない」。
+\item \textbf{証明の骨組み}（場合分けだけ読んだ）：素数で三つに分ける。
+  \begin{itemize}[nosep]
+  \item $p$ が $K$ で分解する（$S_p = 0$）：\lean{leastValLE_twelve_of_split}。
+  \item $p$ が分解せず、$p > k$（このとき $p$ は惰性）：\lean{leastValLE_twelve_of_lt}。単数を主係数とする正規形を使う（注釈による）。
+  \item $p$ が分解せず、$p \le k$：\lean{leastValLE_twelve_localPrimeSumTotal_of_le}。
+  \end{itemize}
+\item \textbf{$12$ 個に分ける理由}（最後の場合の証明の中の注釈による。中身は確かめていない）：次数 $l$ を三つ（$\nu'$、$\nu''$、$\eta$）に分け、前の $6$ 個で一部を、後の $6$ 個で残りの次数 $\eta$ を受け持つ。階乗は、ルジャンドルの公式で $l!$ を $\nu'!\,\nu''!\,\eta!$ に取り替える（\lean{sum_padicValNat_factorial_le_add}）。
+\item \textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：一つの曲線での鋭さ（傾き $p/(p^2 - 1)$ が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai--Kobayashi（2006、2016）、Bannai--Kobayashi--Yasuda（2017）、Schneider--Teitelbaum（2001）が挙げられている。Lean での場所は New（\src{New/Derivatives/Sharpness/Cases.lean}）。
+\end{itemize}
+
+\subsubsection{部品 2：曲線への帰着}
+
+\begin{theorem}[曲線への帰着]\label{e4:thm:reduce}
+\leanhead{\lean{Data.exists_le_norm_coeff_indicatorDatum}}{New/Derivatives/Sharpness/BoundAttained.lean:332}
+$(w, c)$ を長さ $M$ のタイトなフレーム、$l : \Phi \to \mathbb{N}$ とし、すべての $i \in J$ で $3\sum_\tau l_\tau \le c_i$ とする。$\mathrm{val}_{12}(l) \le r$ なら、すべての有限アデールの点 $y$ について、次数 $l$ の指数 $\gamma$ と、$y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})$ があって
+\[
+  v_{\iota_p}\Bigl(c_P^{\,12}\cdot\mathrm{coeff}_\gamma\bigl(T_{12}(\phi_{y_0})\bigr)\Bigr) \;\le\; r + v_{\iota_p}\bigl(M^{12f}\cdot c_0\bigr),\qquad c_0 = c_P^{\,12}\cdot\mathrm{vac}(y) .
+\]
+\end{theorem}
+証明は二段である（証明の本文を読んだ）。それぞれが、補題になっている。
+
+\begin{lemma}[テータ積の級数を、整なベクトルのテイラー級数として実現する]\label{e4:lem:realize}
+\leanhead{\lean{Data.exists_integral_isThetaFunction_twelveTaylor_eq}}{New/Derivatives/Sharpness/BoundAttained.lean:209}
+$(w, c)$ を長さ $M$ のタイトなフレーム、$e : \{1, \dots, 12\} \times J \to \mathbb{N}$ を、$3e_{b,i} \le c_i$ となるものとする。このとき、$F \in \mathcal{S}(V_{12})$ で、次の三つを満たすものがある。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\iota_p\bigl(T_{12}(F)\bigr) = \prod_{b=1}^{12}\Bigl(\prod_{i \in J}y(\mu_i(z_b))^{e_{b,i}}\cdot\Theta_{w,c}(z_b)\Bigr)$。$z_b = (z_{\tau, b})_{\tau \in \Phi}$ は、$b$ 番目の変数の組。
+\item すべての有限アデールの点 $x$ で、$v_{\iota_p}(F(x)) \ge 0$。
+\item $F$ のテータ関数は、格子 $\pi_M\cdot\mathfrak{a}_0^{12}$ に沿った、符号つきの平行移動で不変。
+\end{enumerate}
+\end{lemma}
+$F$ は「あって」である。元は、タイトなフレームからテータ積のベクトルを作る補題（\lean{exists_isResolutionProduct_of_isTightFrame}。\ref{sec:thetas} の関係 1）で、これは ①・② と共有する。条件 $3e \le c$ は、$y^e\theta^c = (y\theta^3)^e\,\theta^{c - 3e}$ と書いて、次数 $c$ の単項式にするためである（証明の中の注釈）。
+
+\begin{lemma}[整なベクトルを、指示関数のベクトルで測る]\label{e4:lem:fourier}
+\leanhead{\lean{Data.norm_le_norm_indicatorDatumMax}、\lean{Data.indicatorDatumNormMax}}{New/Derivatives/Sharpness/BoundAttained.lean:269、New/Derivatives/Sharpness/BoundAttained.lean:158}
+$F \in \mathcal{S}(V_{12})$ が、補題~\ref{e4:lem:realize} の (ii)、(iii) を満たすとする。すべての線形写像 $L : \mathcal{S}(V_{12}) \to \mathbb{C}$ と、すべての有限アデールの点 $y$ について
+\[
+  \min_{y_0 \in M_{12 \times 1}(R_{\mathfrak{m}})}v_{\iota_p}\bigl(L(\phi_{y_0})\bigr) \;\le\; v_{\iota_p}\bigl(M^{12f}\cdot L(F)\cdot\mathrm{vac}(y)\bigr) .
+\]
+\end{lemma}
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明の形}（証明の冒頭の注釈による）：フーリエ反転で、$M^{12f}F$ を、真空の有限個の平行移動の一次結合に書く。平行移動のそれぞれは、指示関数のベクトルに $1$ のべき根を掛けたものの和である。$p$ 進では、和の付値は、項の付値の最小以上なので、$L(F)$ の付値が小さければ、どれかの $L(\phi_{y_0})$ の付値も小さい。
+\item \textbf{左辺は、最小として定義されている}（\lean{indicatorDatumNormMax}。ノルムの最大）。最小を取る類 $y_0$ は、類を並べた列の中の最初のもの、と式で与えられる（\lean{indicatorDatumMaximizer}）。
+\end{itemize}
+定理~\ref{e4:thm:reduce} は、$\mathrm{val}_{12}(l) \le r$ が渡す級数（単項式の形に取れる。\lean{LeastValLE.exists_monomial}）を補題~\ref{e4:lem:realize} で $F$ にし、$L = c_P^{\,12}\cdot\mathrm{coeff}_\gamma\circ T_{12}$ に補題~\ref{e4:lem:fourier} を当てたものである。
+
+\subsubsection{部品 3：$t$ の共役の大きさ}
+
+\begin{lemma}[$t$ の共役の大きさ]\label{e4:lem:tsize}
+\leanhead{\lean{Data.norm_map_mul_intVacuum_le}}{New/Derivatives/Sharpness/BoundAttained.lean:390}
+$l : \Phi \to \mathbb{N}$ が、すべての $\tau$ で $l_\tau \le w(\tau) + x^{42}$ を満たすなら、すべての有限アデールの点 $y$ と、すべての $\sigma \in \mathrm{Aut}(\mathbb{C})$ について
+\[
+  \Bigl|\sigma\Bigl(M^{12f}\cdot\prod_{\tau \in \Phi}B_\tau^{\,2}\cdot c_P^{\,12}\cdot\mathrm{vac}(y)\Bigr)\Bigr| \;\le\; \exp\Bigl(\frac{fmb}{k}\Bigr) .
+\]
+\end{lemma}
+$M^{12f}$ と $B_\tau$ は自然数で、$\sigma$ で動かない。整な真空の値の共役の大きさは、指数関数で抑えられる（\lean{norm_ringEquiv_intVacuum_le}。\ref{sec:intdata} の $c_P$ の性質）。指数を足して、データの大きさの条件（\lean{le_of_hasLogBound}）で $fmb/k$ 以下にする（証明の骨組みを読んだ）。
+
+\subsubsection{三つの合わせ方}
+
+ゴールの定理の証明は、次のとおり（証明の本文を読んだ）。
+\begin{enumerate}[leftmargin=*]
+\item タイトなフレームを、決まったもの一つに取る（\lean{levelFrameVector}、\lean{levelFrameCopies}。式で定義してある）。性質は三つ（\lean{levelFrame_spec}）：長さ $M$ のタイトなフレームであること、重複度が $c_i \ge 6fb$ であること、すべての $p$ と $\iota_p$ について、係数が単数である一次形式 $\mu_{i_0}$ があること（$i_0$ も式で与えられる。\lean{levelUnitIndex}）。
+\item $l_\tau \le w(\tau) + x^{42} \le 2b$ なので、$3\sum_\tau l_\tau \le 6fb \le c_i$。これが、定理~\ref{e4:thm:reduce} の条件である。
+\item 定理~\ref{e4:thm:curve} で $\mathrm{val}_{12}(l) \le r$、$r = S_p + 2\sum_\tau v_p(B_\tau) - \sum_\tau v_p(l_\tau!)$。定理~\ref{e4:thm:reduce} で、$\gamma$ と $y_0$ を取り
+\[
+  v_{\iota_p}\bigl(c_P^{\,12}\cdot\mathrm{coeff}_\gamma(T_{12}(\phi_{y_0}))\bigr) \;\le\; r + v_{\iota_p}(M^{12f}c_0) .
+\]
+\item 両辺に $\sum_\tau v_p(l_\tau!)$ を足し、$v_{\iota_p}(t) = v_{\iota_p}(M^{12f}c_0) + 2\sum_\tau v_p(B_\tau)$ を引くと、(c) になる。(a) は $c_0 \ne 0$ と $B_\tau \ne 0$ から、(b) は補題~\ref{e4:lem:tsize}。
+\end{enumerate}
+$t$ の三つの因子の出どころは、$M^{12f}$ がフーリエ反転（補題~\ref{e4:lem:fourier}）、$c_0$ が真空の値（同じ補題）、$B_\tau^2$ が一つの曲線での鋭さの誤差（定理~\ref{e4:thm:curve}）である。
 
 \begin{remark}[ほかの評価との関係]\leavevmode
 \begin{itemize}[leftmargin=*,nosep]
@@ -4938,17 +5061,12 @@ $D$ を許容されるデータとする。設定は次のとおり。
 \end{itemize}
 \end{remark}
 
-\begin{remark}[文献との関係（注釈による）]
-一つの曲線での鋭さ（傾き $p/(p^2 - 1)$ が、無限個の次数で達成されること）は既知とされ、関連する文献に Bannai--Kobayashi（2006、2016）、Bannai--Kobayashi--Yasuda（2017）、Schneider--Teitelbaum（2001）が挙げられている。
-\end{remark}
-
-④ は、下界の中で、試験形式と主な組の持ち上げの対の付値を上から抑えるのに使う。\ref{sec:mainpair} で述べる。
-
 \begin{remark}[確かめていない所]\leavevmode
 \begin{itemize}[leftmargin=*,nosep]
-\item 三つの部品の証明の中身。
-\item 試験形式と持ち上げの対が、なぜ最初のブロックの微分の和になるか（Lean の証明の中の注釈を読んだだけ）。ブロックの大きさがなぜ $12$ か。
-\item 指示関数のデータが有限部分（真空の有限の平行移動が張る部分空間）に入るかどうか。定義は、無限素点のベクトルと有限素点の関数から直接作る形（\lean{modDatum}）で、有限部分の元としては与えられていない。
+\item 一つの曲線での鋭さ（定理~\ref{e4:thm:curve}）の、三つの場合の証明の中身。閉包の大部分は、ここにある。
+\item 補題~\ref{e4:lem:realize}、\ref{e4:lem:fourier} の証明の中身（主張と、冒頭の注釈だけ読んだ）。
+\item 試験形式と持ち上げの対が、なぜ最初のブロックの微分の和になるか（使う側の証明の中の注釈を読んだだけ）。ブロックの大きさがなぜ $12$ か（$6 + 6$ に分けて使うことは、注釈から分かるが、なぜ $6$ かは読んでいない）。
+\item 指示関数のベクトルが有限部分（真空の有限の平行移動が張る部分空間）に入るかどうか。定義は、無限素点のベクトルと有限素点の関数から直接作る形（\lean{modDatum}）で、有限部分の元としては与えられていない。
 \end{itemize}
 \end{remark}
 
