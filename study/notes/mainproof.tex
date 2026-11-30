@@ -2695,7 +2695,7 @@ Rallis の内積公式（一般の階数） & 倍にした空間 $V \oplus V^-$�
 主定理（定理~\ref{thm:exchange}）と、それを使う形に直した二つの定理（出口 1、出口 2）を、同じ記号で述べる。三つは、同じ一つの等式である。
 
 $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂指標とする（\ref{sec:weil}）。
-\begin{definition}[$L$ 値の積、穏やかな指標、元 $x \otimes \Phi$、階数から決まるヘッケ指標]\label{def:ex-terms}
+\begin{definition}[$L$ 値の積、穏やかな指標、階数から決まるヘッケ指標]\label{def:ex-terms}
 \leanhead{\lean{Exchange.lValueProd}、\lean{Exchange.IsTameFor}、\lean{modDatum}、\lean{rankTwist}、\lean{AutChar.spaceChar}、\lean{Exchange.ExchangeRange}}{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean:53、Lib/ClassField/HeckeCharacter/TameModulus.lean:335、Lib/Weil/DualPair/Defs.lean:246、Lib/Weil/DualPair/Defs.lean:142、Lib/Weil/DualPair/Defs.lean:137、New/Determinant/Exchange/Setup.lean:47}
 \begin{itemize}[leftmargin=*]
 \item \textbf{$L$ 値の積}：$[U(1)]$ の指標 $\nu$、素点の有限集合 $S$、自然数 $e$ について
@@ -2704,7 +2704,6 @@ $E$ を CM 体、$\upsilon$ をヴェイユ表現のデータが決める分裂�
 \]
 （$q_w$ は剰余体の元の数。$L^S(z, \nu)$ は、$\nu$ の底変換の、$S$ とその共役の外でのオイラー積）。定義~\ref{def:Lvalue} の $L$ 値を、$z = 1, \dots, e$ について掛けたものである。$L_*(0) = 1$。
 \item \textbf{穏やかな指標}：法 $\mathfrak{m}$、整数の組 $\mu = (\mu_\tau)$、剰余環 $O_E/\mathfrak{m}$ の乗法の指標 $\chi$ について、$\nu$ が $(\mathfrak{m}, \chi)$ で穏やかとは、無限素点での重さが $\mu$ で、穏やかな部分が、$\mathfrak{m}$ を割る素点でだけ非自明で、$\chi$ を定めること。
-\item \textbf{元 $x \otimes \Phi \in \mathcal{S}(\mathrm{Hom}(W, V))$}：フォックのベクトル $x \in \mathcal{F}(W, V)$ と、関数 $\Phi : M_{\dim V \times \dim W}(O_E/\mathfrak{m}) \to \mathbb{C}$ から決まる元で、無限素点の成分が $x$、$\mathfrak{m}$ を割る素点の成分が $\Phi$ から決まる関数、ほかの有限素点の成分が真空のベクトルであるもの（\ref{sec:ex-lifts}。\lean{modDatum}）。
 \item \textbf{階数 $k$ の空間の指標から決まるヘッケ指標}：$[U(1)]$ の指標 $\eta$ と自然数 $k$ について、$E$ のヘッケ指標 $\eta_{[k]}(x) = \eta(x/\bar x)\,\upsilon(x)^{-k}$（$\eta$ の底変換を、$\upsilon^k$ で割ったもの。\lean{spaceChar}）。
 \end{itemize}
 \end{definition}
@@ -2731,15 +2730,26 @@ $\Phi$ と $\Psi$ が、$\chi$ について\textbf{対応する}とは、次の�
 \begin{itemize}[leftmargin=*]
 \item \textbf{定理での使い方。}$R = O_E/\mathfrak{m}$（$E$ の整数環を、法 $\mathfrak{m}$ で割った有限環）、$\chi$ は $\nu$ の穏やかな部分が定める指標、$a = \dim V$、$b = \dim V'$、$n = \dim W$ である。$\Phi$ は $\mathrm{Hom}(W, V)$ の側のデータ、$\Psi$ は $\mathrm{Hom}(V', W)$ の側のデータに入る。$R$ は有限環なので、$\Phi$、$\Psi$ は有限集合の上の関数である。
 \item \textbf{二つの行列の関係。}$k^{\mathrm{row}}\cdot k_{\mathrm{col}} = 0$ である（$k^{-1}k = 1$ のブロックの一つ）。
-\item \textbf{例：標準の組。}$b \times n$ 行列 $z$ を一つ決めて、
-\[
-  \Phi_z(x) = \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr),\qquad
-  \Psi_z(y) = \chi^{-1}\bigl(\det(z\,y)\bigr)
-\]
-とする（それぞれ、行列が可逆でない所では $0$）。これは対応する（\lean{areMatched_stdRowDatum_stdColDatum}）。行列式に指標を当てたものを、行の側と列の側で作った組である。定義~\ref{def:ex-standard} の「標準のデータ」は、これである。
 \item Lean の定義は、$R$ の部分環 $O$ を取り、$k$ を「成分も、逆の成分も $O$ に入る行列」に限った形である。定理では $O = R$。証明の途中では、$R$ が局所体の積、$O$ がその整数環になる。
 \end{itemize}
 
+
+\begin{definition}[標準の組]\label{def:ex-standard}
+\leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136}
+対応する組の、一番簡単な例を定義する。証明の出発点（段 1、段 2）は、この組について示す。$a$、$b$ を自然数、$n = a + b$ とする。$F$ を、非アルキメデス的な局所体の有限個の積、$O \subset F$ をその整数環、$\chi : O^\times \to \mathbb{C}^\times$ を指標とする。行列 $z \in M_{b \times n}(F)$ について、二つの関数
+\begin{align*}
+  \Phi_z &: M_{a \times n}(F) \to \mathbb{C}, &
+  \Phi_z(x) &= \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr), \\
+  \Psi_z &: M_{n \times b}(F) \to \mathbb{C}, &
+  \Psi_z(y) &= \chi^{-1}\bigl(\det(z\,y)\bigr)
+\end{align*}
+を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $n \times n$ 行列が $GL_n(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{標準の組は、対応する組の、具体的な作り方の一つである。}$z$ が整なら、$(\Phi_z, \Psi_z)$ は、$\chi$ について対応する組である（定義~\ref{def:ex-matched}。\lean{areMatched_stdRowDatum_stdColDatum}）。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$ である。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。
+\item \textbf{Lean でも、式で定義した関数である}（「…があって」で取ったものではない）。\lean{stdColDatum} は「$y$ が整なら $\chi^{-1}(\det(z\,y))$（行列式が単数のとき。ほかでは $0$）、整でなければ $0$」という \texttt{def} で、\lean{stdRowDatum} は、$z$ と $x$ を並べた正方行列に、$z = 1$ の \lean{stdColDatum} を当てたものとして定義してある。Lean は、これを「標準のデータ」「標準の関数」と呼ぶ。
+\item \textbf{Lean の書き方との違い。}Lean では、$a$、$b$、$n$ は、自然数ではなく、有限の添字の集合で、$n = a + b$ は、全単射 $b \sqcup a \simeq n$ として与える（行を並べる順を決める）。$F$ は「局所体の有限個の積が満たす条件」を仮定した環（\lean{SemilocalField}）である。空間 $W$、$V$、$V'$ は、定義には出てこない。
+\end{itemize}
 
 \textbf{三つの定理に共通の設定。}次を、\textbf{設定 (E)} と呼ぶ。
 \begin{itemize}[leftmargin=*]
@@ -2786,10 +2796,28 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 \item \textbf{読み方。}大きい側の群 $U(V)$ の指標を $U(W)$ へ持ち上げたものと、小さい側の群 $U(V')$ の指標を $U(W)$ へ持ち上げたものは、$U(W)$ の上の同じ関数を、定数倍を除いて与える。次元の差 $2e$ が、定数の大きさに、$L$ 値 $e$ 個として現れる。$e = 0$ なら $L_*(0) = 1$ で、定数の大きさは $\nu$ によらない。
 \item \textbf{結論の定数の大きさに出る数は、$e$ だけである。}次元は、指標（$\upsilon$ のべき $\lfloor\dim W/2\rfloor$、$-\dim V$、$-\dim V'$）と、$\Phi$、$\Psi$ の行列の大きさを通して入る。負の符号の数 $q$ と重さ $\mu$ は、仮定にだけ出る。
 \item \textbf{指標。}相手の群に掛かる $\beta$ は、$\nu$ と $\dim W$ から決まり、両辺で同じである。持ち上げられているのは、大きい側では $U(V)$ の指標 $\beta\circ\det$、小さい側では $U(V')$ の指標 $(\beta\circ\det)^{-1}$ である。$U(W)$ の元に掛かる $\alpha$、$\alpha'$ は、設定 (E) の式を満たす任意のものである。一つ手前の定理（\lean{exchange_theorem}）は、$\alpha = 1$、$\alpha' = \beta$ の場合で、ほかの組は、両辺に同じ因子を掛けて得る。
-\item \textbf{$x$ は、正体の分からないベクトルである。}定理は、$x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ であることしか言わない。使う側のデータは多項式のベクトルなので、使うには、$x$ を多項式のベクトルに取り替える必要がある。二つの出口は、それを行う。
 \item Lean では、次元は、基底の添字の集合の元の数として書いてあり、$\dim W = \dim V + \dim V'$ は、$W$ の添字を「$V'$ の分」と「$V$ の分」に分ける対応として与えてある（定義~\ref{def:ex-matched} の「最初の $b$ 列、最後の $a$ 行」に使う）。
 \item \textbf{文献}（ファイルの注釈による）：指標が自明な場合は、ジーゲル--ヴェイユの公式から出る。自明でない指標については、Snitz（2007）、Erez（2024）、Gan--Qiu--Takeda（2014。正則化したジーゲル--ヴェイユと、Rallis の内積公式）が関連する仕事として挙げてある。注釈は「与えられるのは $|c|^2$ だけで、計算していない因子を除いてである」と書く。
 \end{itemize}
+
+\textbf{持ち上げの入力と、等式のための条件。}交換の恒等式は「二つの持ち上げの入力が、適切な条件を満たすとき、等式が成り立つ」という形の主張である。入力は、行列の上の関数だけではない。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
+\toprule
+入力 & 中身 & 等式のための条件 \\
+\midrule
+空間 & $W$、$V$、$V'$ & 次元の関係、負の符号の数の関係、重さの範囲（設定 (E)） \\
+指標 & 核に入る $\beta$、$\alpha$、$\alpha'$ & 一つの指標 $\nu$ と次元から決まる。$\nu$ は重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やか \\
+有限素点の関数（$\mathfrak{m}$ を割る素点） & $\Phi$、$\Psi$ & 対応する組であること（定義~\ref{def:ex-matched}） \\
+有限素点のベクトル（ほかの素点） & 真空のベクトル & 両側とも真空に固定。選ぶ余地は無い \\
+無限素点のベクトル & $x \in \mathcal{F}(W, V)$、$v \in \mathcal{F}(V', W)$ & 小さい側の $v$ は、$\mathcal{F}_{\mathrm{Sch}}(V', W)$ の任意の元。大きい側の $x$ は、任意ではなく、「$v$ に対して、ある $x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ があって」の形 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ほかに、全体で固定してあるものがある：CM 体 $E$、ヴェイユ表現のデータ（分裂指標 $\upsilon$ など）、法 $\mathfrak{m}$。$\mathfrak{m}$ には「どの素点も、その共役と一緒には $\mathfrak{m}$ を割らない」という条件が付く（\lean{Modulus}）。小さい側は、関数を共役の素点に置くからである。
+
+\textbf{有限素点と無限素点で、条件の出方が違う。}有限素点では、$\Phi$ と $\Psi$ の関係が、条件（対応する組）として書いてある。無限素点では、$x$ と $v$ の関係を述べる条件は、主張のどこにも無い。$x$ は、次の作り方の結果としてあるだけである。
 
 \textbf{証明の方針}（定理~\ref{thm:exchange} について。段ごとの主張は \ref{sec:ex-proof}）。証明は、空間を分解していくのではない。逆に、いったん大きい空間に移って、等式を一回計算し、そこから、元の大きさまで戻ってくる。
 \begin{enumerate}[leftmargin=*]
@@ -2809,10 +2837,27 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 平面を除く（段 2） & \textbf{平面を一枚ずつ減らす}（小さい側 $V'$ は固定） & 標準の組のまま & 関数（定数項を取る） & \textbf{一枚ごとに $\kappa_0/\gamma$ 倍} \\
 対応する組の全部へ（段 3） & 同じ & \textbf{標準の組から、対応するすべての組へ} & 関数 & 同じ \\
 まとめ（段 5） & 同じ & 同じ & 関数 & 大きさを $K\,L_*(e)$ と確定。\textbf{核の指標を、一般の $\alpha$、$\alpha'$ へ} \\
+\midrule
+頂上の周期の大きさ（段 4。別の枝） & 等しい階数の組 $(X, X)$ & 関数 $\chi^{-1}\circ\det$ & 数 $I_0$ の大きさ & $|I_0|^2 = C_0\,L_*$ を、出発点の $c$ に入れる \\
 \bottomrule
 \end{tabular}
 \end{center}
-無限素点のベクトルは、空間と一緒に動く：頂上で作り、平面を除くたびに、大きい側は錐の積分、小さい側は $0$ での切り口に取り替える（\ref{sec:ex-inputs}）。段 4（頂上の周期の大きさ）は、この流れとは別の枝で、出発点の $c$ に入っている数 $I_0$ の大きさを調べる。等式そのものは動かさない。「頂上で、大きい側が直和だから計算できる」という説明は、$c$ を置く補題の証明の中の注釈と、周期の恒等式の定義の注釈による。内側の積分の計算は読んでいない。
+無限素点のベクトルは、空間と一緒に動く：頂上で作り、平面を除くたびに、大きい側は錐の積分、小さい側は $0$ での切り口に取り替える（下の「$x$ の作り方」）。段 4（頂上の周期の大きさ）は、この流れとは別の枝で、出発点の $c$ に入っている数 $I_0$ の大きさを調べる。等式そのものは動かさない。$L$ 値は、二か所から入る：平面を除くたびに出る $\gamma$（テイトの積分）と、頂上の周期 $I_0$ である。「頂上で、大きい側が直和だから計算できる」という説明は、$c$ を置く補題の証明の中の注釈と、周期の恒等式の定義の注釈による。内側の積分の計算は読んでいない。
+
+\textbf{$x$ の作り方}（\lean{exists_rowColExchangeIdentity_of_even_rank} の証明の骨組みによる）。フォック空間 $\mathcal{F}(W, V)$ は、$W$ と $V$ の符号だけで決まる（Lean の \lean{PairFock}）。$W^+ = W \oplus (\text{双曲平面})$ のとき、$\mathcal{F}(W^+, V')$ のベクトルは、等方的な方向の変数 $\xi$ について、$\mathcal{F}(W, V')$ に値を取る関数として読める（混合模型）。その $\xi$ での値を\textbf{切り口}という（\lean{realSlice}）。小さい側のベクトル $y \in \mathcal{F}(W, V')$ から、塔 $W \subset W_0 = H \oplus W \subset X = W_0 \oplus H^{\dim V'}$ を使って、次の順に作る。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{上げる。}$y$ を、$W_0$ の上のベクトル $w$ に上げる。切り口が「隆起関数 $\times$ $y$」で、$0$ での切り口が $y$ になるもの（\lean{realZeroSection}。式で定義してある）。
+\item \textbf{頂上。}頂上 $X$ で、大きい側のベクトルと、小さい側のベクトル（$0$ での切り口が $w$）を作る（段 1）。切り口は隆起関数で、大きい側は、枠を滑らかに動かすユニタリ行列の族でひねる（滑らかな、局所のヴィットの定理。\lean{exists_contDiff_witt}）。隆起関数と行列の族は「あって」で取る。
+\item \textbf{下ろす。}平面を $\dim V' + 1$ 枚、一枚ずつ除く（段 2）。大きい側は、錐の上の積分（\lean{removePlaneVector}。式で定義してある）、小さい側は、$0$ での切り口。
+\end{enumerate}
+下ろし終わると、小さい側は $y$ に戻り、大きい側に残ったものが $x$ である。つまり、$x$ は、頂上のベクトルに、錐の積分を $\dim V' + 1$ 回当てたものである。
+\begin{itemize}[leftmargin=*]
+\item $x$ は、$y$ と、空間（の符号）と、重さ $\mu$ から決まり、$\nu$ と $\mathfrak{m}$ にはよらない（錐の積分は、$\mu$ と指数 $e$ を使う）。主張で「$x$ は $\mathfrak{m}$ と $\nu$ より前に決まる」と言えるのは、このためである。
+\item 隆起関数や錐の積分を通るので、$x$ は、多項式 $\times$ ガウス関数の形ではない。シュワルツのベクトルという言葉（定義~\ref{def:ex-schwartz}）が要るのは、このためである。
+\item 逆向きの事実がある：下の段のどの $v \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ にも、上の段の $v^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ で、錐の積分が同じテータ積分を与えるものがある（\lean{exists_cone_preserving_ramifiedThetaIntegral}）。段 4 と段 2$'$ で使う。
+\item 二つの出口は、$x$ を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（$y$ は $\mathcal{F}_{\mathrm{Sch}}$ の任意の元でよいので）。大きい側は、「$x$ を入れた積分は、多項式のベクトルを入れた持ち上げの $\kappa$ 倍」という補題（\lean{exists_integral_upIntegrand_eq_mul_integral_lift}）で取り替える。
+\item 読んだのは、定義、主張、証明の骨組み（どの補題をどの順に使うか）と、ファイルの冒頭の注釈である。錐の積分の被積分関数の式、頂上のベクトルの切り口の式、$\kappa$ が一つの数にまとまる理由、重さ $\mu$ が無限素点でどの型を選んでいるかは、読んでいない。
+\end{itemize}
 
 \textbf{二つの出口の形。}どちらも、主定理に、次の二つの操作をしたものである。
 \begin{enumerate}[leftmargin=*,nosep]
@@ -2831,7 +2876,7 @@ $U(W)(\mathbb{A})$ の上の関数として、大きい側の持ち上げは、�
 \bottomrule
 \end{tabular}
 \end{center}
-$c$ は、三つの式で同じ $c$（大きさは $K\,L_*(e)$）である。$\kappa$、$\kappa'$ は、出口でだけ現れる。
+$c$ は、三つの式で同じ $c$（大きさは $K\,L_*(e)$）である。$\kappa$、$\kappa'$ は、出口でだけ現れる。$\kappa$、$\kappa'$ は、$0$ でもよい。$x$ を入れた積分は、多項式のベクトルを入れた積分の定数倍になり（重さが同じなので、一次元の空間に入る）、その比が $\kappa$、$\kappa'$ である。$c \ne 0$ なので、$\kappa \ne 0$ は「小さい側を通る道が $0$ でない」ことと同じで、このフォルダの中では決まらない。使う側が、持ち上げの単射性から示す（ひねりの因子 $c'_\vartheta$ について、\src{New/OneLift/ComparisonOperator/GluingMaps.lean} の \lean{twistFactor_ne_zero}）。
 
 \begin{theorem}[出口 1：四角形。大きい側を通る道 $=$ 小さい側を通る道]\label{thm:ex-square}
 \leanhead{\lean{Exchange.equivariant_and_exists_sum_eq_of_areMatched}、\lean{Exchange.one_square_identity_of_isEdgeFamily}、\lean{Exchange.IsSquare}、\lean{Exchange.SquareLaw}}{New/Determinant/Exchange/OneSquare.lean:934、New/Determinant/Exchange/OneSquare.lean:1038、New/Determinant/Exchange/OneSquare.lean:758、New/Determinant/Exchange/SquareLaw.lean:57}
@@ -2878,85 +2923,63 @@ $\Theta(x_0)$ の二つの持ち上げのデータは、$P_1$、$P_2$ と、$\de
 \item \textbf{使う所}：比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
 \end{itemize}
 
-\textbf{対応する関数は、どこで使うか。}交換の恒等式は、「対応する関数の組を入れると、二つの持ち上げが等しい」という形の主張である。使う側は、対応する組を具体的に一つ選んで、欲しい等式を取り出す。この章の段 1・2 は、標準の組（行列式に指標を当てたもの）についての主張で、段 3 が、対応する組の全部に広げる（定理~\ref{thm:ex-s3}）。二つの出口を使う側は、行列式から作った対応する組を入れる。Lean で \lean{AreMatched} が出るファイルは、このフォルダの $8$ 個、出口を使う側の $6$ 個、Lib の $3$ 個である。上界、定理 B、良いひねりには出てこない。
+\subsection{出口を使う側：対応する組は、どう使われるか}\label{sec:ex-usage}
+
+交換の恒等式は、「対応する組を入れると、二つの持ち上げが等しい」という形の主張である。使う側は、与えられた関数が対応するかどうかを確かめるのではない。対応する組を、自分で作って入れる。Lean で \lean{AreMatched} が出るファイルは、交換のフォルダの $8$ 個、出口を使う側の $6$ 個、Lib の $3$ 個で、上界、定理 B、良いひねりには出てこない。証明の中で使う標準の組（定義~\ref{def:ex-standard}）は、使う側には出てこない。
+
+\begin{definition}[ブロックの行列式の組]\label{def:ex-blockdet}
+\leanhead{\lean{Exchange.blockDeterminantRowFn}、\lean{Exchange.blockDeterminantColFn}、\lean{Exchange.areMatched_blockDeterminantFns}}{New/Determinant/Exchange/MatchingPartners.lean:59、New/Determinant/Exchange/MatchingPartners.lean:66、New/Determinant/Exchange/MatchingPartners.lean:73}
+$a$、$b$ を自然数、$n = a + b$、$R$ を可換環、$\chi$ を $R$ の乗法の指標とする。$a \times b$ 行列の上の関数 $f : M_{a \times b}(R) \to \mathbb{C}$ から、二つの関数
+\begin{align*}
+  \Phi_f &: M_{a \times n}(R) \to \mathbb{C}, & \Phi_f(x_1\ x_2) &= \chi^{-1}(\det x_2)\cdot f\bigl(x_2^{-1}x_1\bigr), \\
+  \Psi_f &: M_{n \times b}(R) \to \mathbb{C}, & \Psi_f\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} &= \chi^{-1}(\det y_1)\cdot f\bigl(-y_2\,y_1^{-1}\bigr)
+\end{align*}
+を作る（$x$ を列で $b$ 列と $a$ 列に切り、$x_2$ が $a \times a$。$y$ を行で $b$ 行と $a$ 行に切り、$y_1$ が $b \times b$。$x_2$、$y_1$ が可逆でない所では $0$）。
+\end{definition}
+どの $f$ についても、$(\Phi_f, \Psi_f)$ は、$\chi$ について対応する組である（\lean{areMatched_blockDeterminantFns}。証明は、補小行列式についてのヤコビの恒等式を使う、と注釈にある）。つまり、対応する組は、自由に選べる関数 $f$ で番号が付いていて、使う側は、$f$ を選ぶだけである。二つの出口を使う側は、どちらも、この組を入れる。
+
+\textbf{出口 1 を使う側（鎖の四角形）。}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{出口 1 が渡すもの。}ひねり $\vartheta$ ごとに、数 $c$（$|c|^2 = C\cdot L_*(t)$。$t$ は塊の長さ）と、共通の数 $\kappa$。四角形の二つの道（持ち上げてから降下、降下してから持ち上げ）の値を、行列の点 $\xi$、$\eta$ ごとに並べた関数 $A(\xi)$、$B(\eta)$ について、対応するすべての組 $(f', g')$ で $\sum g'\,B = (\kappa/c)\sum f'\,A$（\lean{SquareLaw}。\lean{exists_squareLaw_triangleTransposedLift}）。
+\item \textbf{使う側が入れるもの。}$f$ として、一点 $w$ だけで $1$ になる関数 $\delta_w$ を取り、ブロックの行列式の組を入れる。和が一点に潰れて、$A$ と $B$ の値の間の、点ごとの等式になる（\lean{SquareLaw.card_mul_apply_fromRows_eq}）。
+\item \textbf{足し合わせる。}点ごとの等式を、任意の関数 $\Psi$ を重みにして足すと、
+\begin{align*}
+  &(\text{データ } \Psi \text{ での降下})\ \text{の後に、持ち上げ} \\
+  &\qquad=\; \beta(\vartheta)^{-1}\cdot\bigl(\text{持ち上げの後に、データ } \mathrm{nextDatum}\,\Psi \text{ での降下}\bigr)
+\end{align*}
+となる（群の位数の因子を除いて。\lean{SquareLaw.sum_eq_nextDatum}、\lean{exists_triangleLift_triangleTransposedLift_comm}）。$\mathrm{nextDatum}\,\Psi$ は、$\Psi$ から式で決まる、次の段のデータである（\lean{nextDatum}）。
+\end{enumerate}
+結果は、\textbf{任意のデータ $\Psi$ についての、四角形の可換性}である。対応する組という条件は、ここで消える。残るのは定数 $\beta(\vartheta)$ で、$|\beta|^2$ は、（定数）$\times$（ひねりの法のノルムのべき）$\times$（$L$ 値の比 $\rho$ の二乗）である（\lean{HasAbsUpToNormPower}）。$c$ の大きさが $L_*(t)$ なので、ひねった場合とひねらない場合を比べると、$L$ 値の比が出る。これが、鎖のノルムの定数の $\rho_{ij}$ である（定理~\ref{thm:chainnorm}、\ref{thm:triangle}）。
+
+\textbf{出口 2 を使う側（比較の作用素）。}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{使う側が入れるもの。}$W = E^b \oplus W'$ と分け、$f$ として、右からの $GL_b$ の作用で不変な関数 $\Psi'$ を取って、ブロックの行列式の組を入れる（\src{New/OneLift/ComparisonOperator/OneExchange.lean}）。
+\item \textbf{出てくるもの。}$c\cdot(\text{核の類の和})$ が、「組 $(V', E^b)$ の核で、関数が $\chi\circ\det$ のもの」と「組 $(V', W')$ の核で、関数が $\Psi'$ のもの」の積の、$[U(V')]$ の上の積分に等しい。指標 $\chi$（ひねり）が、階数の等しい組 $(V', E^b)$ の核に閉じ込められ、$\Psi'$ の側には、指標が残らない。
+\item \textbf{三回繰り返す。}ひねりが一つの数 $c'_\vartheta$ にまとまり、その大きさが、$L$ 値の積 $\Gamma_j$ になる（\ref{sec:steptoL} の (3)）。
+\end{enumerate}
+
+\textbf{下界の流れの中での位置。}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+段 & 対応する組の出番 & 何が出るか \\
+\midrule
+鎖の体積 $Z$ $\to$ 段ごとの Rallis の級数の積 & 出口 1。$f = \delta_w$ & 四角形の可換性と、定数 $\beta$（$L$ 値の比 $\rho_{ij}$） \\
+補助の持ち上げの体積 $Z_j$ $\to$ $\Gamma_j$ & 出口 2。$f = $ 不変な $\Psi'$ を、三回 & ひねりの因子 $c'_\vartheta$（$L$ 値の積） \\
+$L$ 値 $\to$ 行一本の持ち上げのノルム & 出番なし（Rallis の内積公式） & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+「対応する関数について等式が成り立つ」という主張は、使う側では、「どの関数 $f$ を入れるか」という選択に変わる。$f$ の選び方で、点ごとの等式（出口 1）にも、指標を閉じ込める等式（出口 2）にもなる。
+
+読んだのは、主張、定義、証明の中の注釈と、補題をつなぐ行である。ブロックの行列式の組が対応することの証明、$\mathrm{nextDatum}$ の式が出てくる計算、$\beta$ の大きさが $\rho$ になる所は、読んでいない。
 
 \textbf{フォルダの外との関係}（印 \texttt{snap-20261130-3} の依存のデータ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $31$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（$3$ 個）、たまたまここにある一般の事実（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個。Lib へ移す依頼を出した）、範囲の条件（$1$ 個）である。
 
-\subsection{持ち上げの入力と、等式のための条件。無限素点のベクトル}\label{sec:ex-inputs}
-
-交換の恒等式は「二つの持ち上げの入力が、適切な条件を満たすとき、等式が成り立つ」という形の主張である。入力は、行列の上の関数だけではない。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}}
-\toprule
-入力 & 中身 & 等式のための条件 \\
-\midrule
-空間 & $W$、$V$、$V'$ & 次元の関係、負の符号の数の関係、重さの範囲（設定 (E)） \\
-指標 & 核に入る $\beta$、$\alpha$、$\alpha'$ & 一つの指標 $\nu$ と次元から決まる。$\nu$ は重さ $\mu$ で、$(\mathfrak{m}, \chi)$ で穏やか \\
-有限素点の関数（$\mathfrak{m}$ を割る素点） & $\Phi$、$\Psi$ & 対応する組であること（定義~\ref{def:ex-matched}） \\
-有限素点のベクトル（ほかの素点） & 真空のベクトル & 両側とも真空に固定。選ぶ余地は無い \\
-無限素点のベクトル & $x \in \mathcal{F}(W, V)$、$v \in \mathcal{F}(V', W)$ & 小さい側の $v$ は、$\mathcal{F}_{\mathrm{Sch}}(V', W)$ の任意の元。大きい側の $x$ は、任意ではなく、「$v$ に対して、ある $x \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ があって」の形 \\
-\bottomrule
-\end{tabular}
-\end{center}
-ほかに、全体で固定してあるものがある：CM 体 $E$、ヴェイユ表現のデータ（分裂指標 $\upsilon$ など）、法 $\mathfrak{m}$。$\mathfrak{m}$ には「どの素点も、その共役と一緒には $\mathfrak{m}$ を割らない」という条件が付く（\lean{Modulus}）。小さい側は、関数を共役の素点に置くからである。
-
-\textbf{有限素点と無限素点で、条件の出方が違う。}有限素点では、$\Phi$ と $\Psi$ の関係が、条件（対応する組）として書いてある。無限素点では、$x$ と $v$ の関係を述べる条件は、主張のどこにも無い。$x$ は、次の作り方の結果としてあるだけである。
-
-\textbf{$x$ の作り方}（\lean{exists_rowColExchangeIdentity_of_even_rank} の証明の骨組みによる）。フォック空間 $\mathcal{F}(W, V)$ は、$W$ と $V$ の符号だけで決まる（Lean の \lean{PairFock}）。$W^+ = W \oplus (\text{双曲平面})$ のとき、$\mathcal{F}(W^+, V')$ のベクトルは、等方的な方向の変数 $\xi$ について、$\mathcal{F}(W, V')$ に値を取る関数として読める（混合模型）。その $\xi$ での値を\textbf{切り口}という（\lean{realSlice}）。小さい側のベクトル $y \in \mathcal{F}(W, V')$ から、塔 $W \subset W_0 = H \oplus W \subset X = W_0 \oplus H^{\dim V'}$ を使って、次の順に作る。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{上げる。}$y$ を、$W_0$ の上のベクトル $w$ に上げる。切り口が「隆起関数 $\times$ $y$」で、$0$ での切り口が $y$ になるもの（\lean{realZeroSection}。式で定義してある）。
-\item \textbf{頂上。}頂上 $X$ で、大きい側のベクトルと、小さい側のベクトル（$0$ での切り口が $w$）を作る（段 1）。切り口は隆起関数で、大きい側は、枠を滑らかに動かすユニタリ行列の族でひねる（滑らかな、局所のヴィットの定理。\lean{exists_contDiff_witt}）。隆起関数と行列の族は「あって」で取る。
-\item \textbf{下ろす。}平面を $\dim V' + 1$ 枚、一枚ずつ除く（段 2）。大きい側は、錐の上の積分（\lean{removePlaneVector}。式で定義してある）、小さい側は、$0$ での切り口。
-\end{enumerate}
-下ろし終わると、小さい側は $y$ に戻り、大きい側に残ったものが $x$ である。つまり、$x$ は、頂上のベクトルに、錐の積分を $\dim V' + 1$ 回当てたものである。
-\begin{itemize}[leftmargin=*]
-\item $x$ は、$y$ と、空間（の符号）と、重さ $\mu$ から決まり、$\nu$ と $\mathfrak{m}$ にはよらない（錐の積分は、$\mu$ と指数 $e$ を使う）。主張で「$x$ は $\mathfrak{m}$ と $\nu$ より前に決まる」と言えるのは、このためである。
-\item 隆起関数や錐の積分を通るので、$x$ は、多項式 $\times$ ガウス関数の形ではない。シュワルツのベクトルという言葉（定義~\ref{def:ex-schwartz}）が要るのは、このためである。
-\item 逆向きの事実がある：下の段のどの $v \in \mathcal{F}_{\mathrm{Sch}}(W, V)$ にも、上の段の $v^+ \in \mathcal{F}_{\mathrm{Sch}}(W^+, V^+)$ で、錐の積分が同じテータ積分を与えるものがある（\lean{exists_cone_preserving_ramifiedThetaIntegral}）。段 4 と段 2$'$ で使う。
-\item 二つの出口は、$x$ を、使う側の多項式のベクトルに取り替える。小さい側には、初めから多項式のベクトルを入れる（$y$ は $\mathcal{F}_{\mathrm{Sch}}$ の任意の元でよいので）。大きい側は、「$x$ を入れた積分は、多項式のベクトルを入れた持ち上げの $\kappa$ 倍」という補題（\lean{exists_integral_upIntegrand_eq_mul_integral_lift}）で取り替える。
-\item 読んだのは、定義、主張、証明の骨組み（どの補題をどの順に使うか）と、ファイルの冒頭の注釈である。錐の積分の被積分関数の式、頂上のベクトルの切り口の式、$\kappa$ が一つの数にまとまる理由、重さ $\mu$ が無限素点でどの型を選んでいるかは、読んでいない。
-\end{itemize}
-
 \subsection{証明の段：段ごとの定理}\label{sec:ex-proof}
 
-\textbf{証明の方針。}主定理は「$U(W)(\mathbb{A})$ の上の関数として、$\mathcal{L}_x(\Phi) = c\cdot\mathcal{S}_v(\Psi)$。すべての対応する組 $(\Phi, \Psi)$ について、同じ $c$ で」という主張である。証明は、これを、一番狭い所で示してから、少しずつ広げる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
-\toprule
-何を広げるか & 中身 & 係数 $c$ \\
-\midrule
-出発点（定理~\ref{thm:ex-s1c}） & 塔の頂上（次元の大きい空間）で、標準の組の\textbf{一つの枠} $z_0$ について、両辺の\textbf{フーリエ係数}が $c$ 倍で一致する。両辺の係数を、テータ核の一つの項の積分として計算して比べる & ここで生まれる。$c = R\,\kappa_0\,\varepsilon\,\nu^{E}(d_0)\,I_0$ \\
-フーリエ係数 $\to$ 関数、一つの枠 $\to$ 標準の組の全部（定理~\ref{thm:ex-s1}） & 両辺の差は、小さい側の関数についての同変な線形写像である。それが、一つの標準の関数の所で（フーリエ係数を見て）消えるなら、標準の関数の全部で、関数として消える & 同じ $c$ \\
-次元を下げる（定理~\ref{thm:ex-s2}） & 両辺の、等方的な直線に沿った定数項を取る。定数項は、平面を一枚除いた空間の、同じ種類の関数の定数倍になる。これを繰り返して、頂上から、欲しい次元まで下りる & 一枚ごとに $c \mapsto c\,\kappa_0/\gamma$。$|\gamma|^2$ が $L$ 値一個 \\
-標準の組 $\to$ 対応する組の全部（定理~\ref{thm:ex-s3}） & 標準の組についての等式から、対応するすべての $(\Phi, \Psi)$ についての等式を出す & 同じ $c$（絶対値 $1$ の位相が掛かることがある） \\
-頂上の周期の大きさ（定理~\ref{thm:ex-s4}） & 出発点の $c$ に入っている周期 $I_0$（等しい階数の、指標の持ち上げの値）の大きさが、指標によらない正の数 $\times$ $L$ 値の積であることを示す。消滅を下ろす定理（定理~\ref{thm:ex-s2v}）を使う & $|I_0|^2 = C_0\,L_*$ \\
-まとめ（定理~\ref{thm:ex-s5}、\ref{thm:exchange}） & 上を合わせて、$c \ne 0$ と $|c|^2 = K\,L_*(e)$ を得る。核の指標を、一般の $\alpha$、$\alpha'$ に広げる & $|c|^2 = K\,L_*(e)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-つまり、等式そのものは、頂上での一回のフーリエ係数の計算から来て、あとは、それを広げる（係数から関数へ、一つの枠から全部の関数へ、大きい次元から小さい次元へ）議論である。$L$ 値は、二か所から入る：次元を下げるたびに出る $\gamma$（テイトの積分）と、頂上の周期 $I_0$ である。表の「中身」の列は、主張と、証明の冒頭の注釈から書いた。証明の本文を読んだのは、$c$ を置く所だけである。
-
-以下、段ごとのゴールを、一つずつの定理として、主定理（定理~\ref{thm:exchange}）と同じ形「大きい側 $= c\cdot$ 小さい側、$|c|^2 = \cdots$」で述べる。先に、段の途中で使う関数と記号を定める。
-
-\begin{definition}[標準の組]\label{def:ex-standard}
-\leanhead{\lean{stdRowDatum}、\lean{stdColDatum}、\lean{areMatched_stdRowDatum_stdColDatum}}{Lib/SiegelWeil/Tower/LineGaussSums.lean:77、Lib/Weil/MixedModel/SchwartzBruhat.lean:51、Lib/SiegelWeil/Tower/LineGaussSums.lean:136}
-$a$、$b$ を自然数、$n = a + b$ とする。$F$ を、非アルキメデス的な局所体の有限個の積、$O \subset F$ をその整数環、$\chi : O^\times \to \mathbb{C}^\times$ を指標とする。行列 $z \in M_{b \times n}(F)$ について、二つの関数
-\begin{align*}
-  \Phi_z &: M_{a \times n}(F) \to \mathbb{C}, &
-  \Phi_z(x) &= \chi^{-1}\Bigl(\det\begin{pmatrix} z \\ x \end{pmatrix}\Bigr), \\
-  \Psi_z &: M_{n \times b}(F) \to \mathbb{C}, &
-  \Psi_z(y) &= \chi^{-1}\bigl(\det(z\,y)\bigr)
-\end{align*}
-を、$z$ の\textbf{標準の組}という（$\Phi_z$ が行の側、$\Psi_z$ が列の側）。ただし、$\Phi_z(x)$ は、$z$ の下に $x$ を並べた $n \times n$ 行列が $GL_n(O)$ に入らない所では $0$ とし、$\Psi_z(y)$ は、$y$ が整でないか、$\det(z\,y)$ が $O^\times$ に入らない所では $0$ とする。
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item \textbf{標準の組は、対応する組の、具体的な作り方の一つである。}$z$ が整なら、$(\Phi_z, \Psi_z)$ は、$\chi$ について対応する組である（定義~\ref{def:ex-matched}。\lean{areMatched_stdRowDatum_stdColDatum}）。可逆な $k$ の逆行列を $\begin{pmatrix} z \\ x \end{pmatrix}$ と置くと、$\Phi_z(k^{\mathrm{row}}) = \chi(\det k)$、$\Psi_z(k_{\mathrm{col}}) = 1$ である。$\Phi_z$ は、$z$ の下に変数 $x$ を並べた正方行列の行列式に、$\Psi_z$ は、$z$ に変数 $y$ を掛けた正方行列の行列式に、指標を当てたものである。
-\item \textbf{Lean でも、式で定義した関数である}（「…があって」で取ったものではない）。\lean{stdColDatum} は「$y$ が整なら $\chi^{-1}(\det(z\,y))$（行列式が単数のとき。ほかでは $0$）、整でなければ $0$」という \texttt{def} で、\lean{stdRowDatum} は、$z$ と $x$ を並べた正方行列に、$z = 1$ の \lean{stdColDatum} を当てたものとして定義してある。Lean は、これを「標準のデータ」「標準の関数」と呼ぶ。
-\item \textbf{Lean の書き方との違い。}Lean では、$a$、$b$、$n$ は、自然数ではなく、有限の添字の集合で、$n = a + b$ は、全単射 $b \sqcup a \simeq n$ として与える（行を並べる順を決める）。$F$ は「局所体の有限個の積が満たす条件」を仮定した環（\lean{SemilocalField}）である。空間 $W$、$V$、$V'$ は、定義には出てこない。
-\item \textbf{使われる所}：この章の証明（段 1、段 2）と、それが使う Lib のファイル（定数項、テイトの積分、混合模型）だけである。主定理と二つの出口の主張、それを使う側には、出てこない。段 3 が、標準の組についての等式を、対応する組の全部に広げるからである。
-\end{itemize}
+証明の方針（段ごとに、何を固定して、何を変えるか）は、主定理の後に書いた（\ref{sec:ex-use}）。ここでは、段ごとのゴールを、一つずつの定理として、主定理（定理~\ref{thm:exchange}）と同じ形「大きい側 $= c\cdot$ 小さい側、$|c|^2 = \cdots$」で述べる。先に、段の途中で使う記号を定める。標準の組は、定義~\ref{def:ex-standard} にある。
 
 \begin{definition}[段の途中での持ち上げの記号]\label{def:ex-stagelifts}
 \leanhead{\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/Setup.lean:66、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
@@ -3099,6 +3122,10 @@ $P$ は、段 4 の定数である：ある $z \in \mathcal{F}_{\mathrm{Sch}}(H 
 \]
 である（$D$ の式は、段 1 と段 2 (iii) を合わせたもの。メインの読み）。
 
+\textbf{$c \ne 0$ の理由}は二つである：平面の因子 $\gamma \ne 0$（$L^S(z, \nu)$ は $z \ge 1$ で $0$ にならない）と、頂上の周期が $0$ でないこと（段 4）。使う側が要るのは、定数の値ではなく、$c \ne 0$ と、$|c|^2$ が（ひねりによらない正の数）$\times$（$L$ 値の積）であること、の二つである。
+
+\textbf{書き直す前は、どうなっていたか}（印 \texttt{snap-20261130-1} まで）。定数は、段ごとに「実数 $C$ があって、$C\cdot|c|^2 = L_*\cdot\ell$」の形で述べ直されていた。$C$ の符号も、$0$ でないことも言わず、段の間での変わり方は証明の中にしかなかった。主定理の証明は、「$C \le 0$ なら、$1$ に取り替える」と場合分けしていた。いまの形は、これを、係数を述語の引数に出し、変わり方を等式で書くことで直したものである。新しい数学は入っていない。
+
 段 6 は、二つの出口である（定理~\ref{thm:ex-square}、\ref{thm:ex-explicit}）。
 
 \textbf{依存の形。}段 1 $\to$ 段 2 $\to$ 段 3 $\to$（まとめ）が一本の線。段 2$'$ は別の枝で、段 4 に入る。段 4 は、段 1〜3 のまとめも使う。段 5 が、まとめと段 4 を合わせる。
@@ -3145,42 +3172,14 @@ $e = \dim V - \dim W/2$（下の段の指数）とする。指標によらない
 
 \textbf{文献}（注釈による）。既知の結果で、等方的な直線に沿ったテータ持ち上げの定数項についての\textbf{塔の性質}である（Rallis, On the Howe duality conjecture, 1984, Thm I.1.1。ユニタリ群では Wu, 2013, Prop.~3.1）。文献では、持ち上げる形式は尖点形式である。ここでは指標で、データは分岐していて、等方的な軌道がテイトの積分として残る。それで、定数項が「一つ下の段の持ち上げ $\times$ ヘッケ $L$ 値の大きさの因子」になる。
 
-\textbf{交換の恒等式の下ろし方との関係}（担当の案と、上の定理から。メインの読み）。上の段（共通の空間 $W^+$、大きい側 $V^+$、小さい側 $V'$）での恒等式の両辺の、同じ直線に沿った定数項を取る。大きい側は、定理~\ref{thm:ex-plane} で、$\gamma$ 倍の、組 $(W, V)$ の持ち上げになる。小さい側（$V'$ は、そのまま）は、ベクトルの $0$ での切り口を取るだけで、真空の因子 $\kappa_0$ が掛かる。だから、係数は $c\,\kappa_0/\gamma$ になる（定理~\ref{thm:ex-s2} の (ii)）。
-
 \textbf{関数等式は、どこで使うか。}$L$ の解析接続と関数等式（テイトの議論。\textsf{FunctionalEquation}）は、定数の大きさには使わない。使うのは、消滅を下ろす枝（\textsf{VanishingDescends}）である：定数項がテイトの積分の値であり、解析接続で、それが「組 $(W, V)$ の持ち上げ $\times$（問題の点で $0$ にならない因子）」になることから、上の段で消えれば下の段でも消える、と示す。$L$ の延長が、整数の点 $j > -\min\mu$ で $0$ にならないこと（\lean{exists_analytic_extension_ne_zero}）を使う。
-
-\subsection{定数がどう運ばれるか}\label{sec:ex-const}
-
-交換の係数 $c$ と、その大きさの定数は、段から段へ、主張の中で運ばれる。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}}
-\toprule
-段 & 係数 $c$ & 大きさの定数 \\
-\midrule
-1 頂上 & $c = R\,\kappa_0\,\varepsilon\,\nu^{E}(d_0)\,I_0$（定理~\ref{thm:ex-s1c}）。$|c| = K_0\,|I_0|$ & 分母 $K_0^{-2}$。比は、等しい階数の周期 $\ell$ \\
-2 平面を一枚除く & $c \mapsto c\,\kappa_0/\gamma$ & 分母に $\mathrm{planeSize}/|\kappa_0|^2$ が掛かる。$|\gamma|^2$ が $L_*$ を一段進める \\
-3 全部の関数へ & 同じ $c$（向きを戻すとき、絶対値 $1$ の位相が掛かる） & 変わらない \\
-4 等しい階数 & — & $\ell = C_0 > 0$（指標によらない） \\
-5 まとめ & $c \ne 0$ & $|c|^2 = (P/D)\,L_*(\mathrm{gap})$ \\
-6 出口 & $\kappa/c$、$c'$ と $c$ & $K = P/D$。$\kappa$、$c'$ は $0$ でもよい \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*]
-\item \textbf{$c \ne 0$ の理由}は二つである：平面の因子 $\gamma \ne 0$（$L^S(z, \nu)$ は $z \ge 1$ で $0$ にならない）と、等しい階数の周期が正であること（段 4）。
-\item \textbf{使う側が要るのは、定数の値ではない。}要るのは、$c \ne 0$ と、$|c|^2$ が（ひねりによらない正の数）$\times$（$L$ 値の積）であること、の二つである。
-\item \textbf{出口の定数 $\kappa$、$c'$ が $0$ でもよい理由。}主定理は、大きい側の無限素点のベクトル $x$ を「…があって」で与える。出口では、それを具体的な多項式のベクトルに取り替える。$x$ についての積分は、多項式のベクトルについての積分の定数倍になり（重さが同じなので、一次元の空間に入る）、その比が $\kappa$（四角形の側）、$c'$（定値の側）である。$c \ne 0$ なので、$\kappa \ne 0$ は「小さい側を通る道 $\Theta'$ が $0$ でない」ことと同じで、このフォルダの中では決まらない。使う側が、持ち上げの単射性から示す（ひねりの因子 $c'_\vartheta$ について、\src{New/OneLift/ComparisonOperator/GluingMaps.lean} の \lean{twistFactor_ne_zero}）。
-\end{itemize}
-
-\textbf{書き直す前は、どうなっていたか}（印 \texttt{snap-20261130-1} まで）。定数は、段ごとに「実数 $C$ があって、$C\cdot|c|^2 = L_*\cdot\ell$」の形で述べ直されていた。$C$ の符号も、$0$ でないことも言わず、段の間での変わり方は証明の中にしかなかった。同じ定数が $10$ か所以上で別々に取られ、大きさの書き方が $8$ 通りあった。主定理の証明は、「$C \le 0$ なら、$1$ に取り替える」と場合分けしていた。主定理の結論には、$c \ne 0$ の代わりに「$C\,L_* \ne 0$」という節があった。いまの形は、これを、係数を述語の引数に出し、変わり方を等式で書くことで直したものである。新しい数学は入っていない（正であることは、段 4 と、平面の因子の正値から出る）。
 
 \subsection{まだ書いていない所}
 
 \begin{itemize}[leftmargin=*]
 \item 段 1、3、4 の証明の中身。とくに段 1（塔の頂上で、なぜ交換が成り立つか。周期の恒等式とは何か）。段 2 は、筋を \ref{sec:ex-plane} に書いた（注釈による。テイトの積分の指数が $e + 1$ になる計算、錐の積分の中身は読んでいない）。
 \item 条件 $2q + 2 \le \dim W \le 2\mu_\tau + 2q$（\lean{ExchangeRange}）の意味（収束の範囲か、重さの範囲か）。
-\item 無限素点のベクトル $x$ が、$v$ からどう決まるか。出口 2 で、それを具体的な多項式に取り替える所（円周の上の平均の式）。
+\item 無限素点のベクトル $x$ の作り方の中身（\ref{sec:ex-use} に骨組みだけ書いた。錐の積分の被積分関数、頂上のベクトルの切り口の式）。出口 2 で、$x$ を具体的な多項式に取り替える所（円周の上の平均の式）。
 \item 出口 1 の定数 $\kappa$ が、鎖の側でどう扱われるか（述語 \lean{HasAbsUpToNormPower} と、対数で指数を取り出す \lean{normDivExponent}。別の主題として扱う予定）。
 \item 担当が、証明を読んでも決められなかった、と記録した問い：(a) 剰余類の和 \lean{commonCosetSum} は、有限の台の上の和を、全部の関数に延ばしている。台が有限と限らない入力にも、自然に選べる値があるか。(b) 反対の符号の空間の二つの定義（\lean{Space.neg} と \lean{flipSpace}）は、反転の後に指定する有限アデールの点が違う。点を移す位相を明示すれば、同じ形で述べられるか。
 \item 述語 \lean{IsSquare}（欄 $13$、引数 $21$）、\lean{IsPeriodIdentity}、\lean{IsWittBump} の作りは、書き直していない。
