@@ -228,7 +228,7 @@ variable {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i n : ℕ
 triangle. Their type at infinity is `typeKernel`, the product over the infinite places of the
 discrete series kernels, for `D.gridParam z i 0 n`, which is twice the discrete series parameter. -/
 abbrev TriangleForm : Type :=
-  (D.gridSpace i z 0 n).Form (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
+  (D.gridSpace i z 0 n).Form (FormKernel.ofHC (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
 
 /-- The action of the finite adelic unitary group by right translation on the forms at position
 `(i, n)` of the triangle. -/

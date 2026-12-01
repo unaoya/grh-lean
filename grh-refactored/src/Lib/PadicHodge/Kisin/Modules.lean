@@ -649,8 +649,7 @@ lemma sum_letterProj (x : L.Ambient) : ∑ i : Letter, L.letterProj i x = x := b
 
 /-! ### Functionals of given type and Hodge–Tate jumps -/
 
-/-- Divide by the specified power of the filtration parameter and read the integral coefficient.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`. -/
+/-- Divide by the specified power of the filtration parameter and read the integral coefficient. -/
 noncomputable def hodgeFilCoefficient {j : ℤ} {y : BdR} (hy : y ∈ hodgeFil j) : BdRPlus :=
   (Equiv.ofInjective
     (fun a : BdRPlus ↦ a • (tUnit ^ j).val)
@@ -658,8 +657,7 @@ noncomputable def hodgeFilCoefficient {j : ℤ} {y : BdR} (hy : y ∈ hodgeFil j
     ⟨y, mem_span_singleton.1 hy⟩
 
 omit Γ in
-/-- The integral coefficient reconstructs the original value.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`. -/
+/-- The integral coefficient reconstructs the original value. -/
 lemma hodgeFilCoefficient_smul {j : ℤ} {y : BdR} (hy : y ∈ hodgeFil j) :
     hodgeFilCoefficient hy • (tUnit ^ j).val = y :=
   Equiv.apply_ofInjective_symm (f := fun a : BdRPlus ↦ a • (tUnit ^ j).val)

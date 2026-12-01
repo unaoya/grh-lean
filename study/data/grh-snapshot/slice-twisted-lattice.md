@@ -41,15 +41,15 @@
 | 宣言 | 種類 | モジュール | 主張に現れる定義 | ★ |
 |---|---|---|---|---|
 | `Data.integral_forms_long` | thm | New.Determinant.Twist.LongForms | `·CovolumeLe`、`·IndexLe` | ★ |
-| `Data.volume_targetLattice` | thm | New.Determinant.Twist.TargetLattice | `·volume` |  |
-| `Data.indexLe_normalizedPoincare` | thm | New.Reduction.ShortAndEnough | `·IndexLe` | ★ |
-| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.Reduction.ShortAndEnough | `·IndexLe` | ★ |
+| `Data.volume_targetLattice` | thm | New.Determinant.Twist.TargetLatticeVolume | `·volume` |  |
+| `Data.indexLe_normalizedPoincare` | thm | New.Reduction.TheoremA | `·IndexLe` | ★ |
+| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.Reduction.TheoremA | `·IndexLe` | ★ |
 
 ## 4. 入口の宣言ごとの閉包
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27501 | 11005 |
-| `Data.integral_forms_long` | 24969 | 8791 |
-| `Data.span_short_integralRamified_eq_top` | 9711 | 2839 |
+| `star_inequality` | 27510 | 11011 |
+| `Data.integral_forms_long` | 24969 | 8790 |
+| `Data.span_short_integralRamified_eq_top` | 9723 | 2846 |
 

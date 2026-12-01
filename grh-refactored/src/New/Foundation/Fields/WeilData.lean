@@ -371,19 +371,16 @@ lemma norm_zeta_sub_one_eq_one : Algebra.norm P.K (P.ζ s - 1) = 1 := by
   rw [isPrimitiveRoot_zeta.sub_one_norm_eq_eval_cyclotomic h_two_lt (P.irreducible_cyclotomic s),
     eval_one_cyclotomic_not_prime_pow h_not_prime_pow, Int.cast_one]
 
-/-- Integral base for the correction by a root of unity.
-Rewritten from `exists_unit_prod_phi_eq_one_and_mul_star_eq`. -/
+/-- Integral base for the correction by a root of unity. -/
 noncomputable def zetaCorrectionBase (P : Parameters) (s : ℕ) : 𝓞 (P.E s) :=
   P.zetaInt s ^ (P.q₁ s / 4) * (P.zetaInt s - 1)
 
-/-- Relative norm of the correction base.
-Rewritten from `exists_unit_prod_phi_eq_one_and_mul_star_eq`. -/
+/-- Relative norm of the correction base. -/
 lemma zetaCorrectionBase_norm : Algebra.norm P.K (P.zetaCorrectionBase s).val = 1 := by
   change Algebra.norm P.K (P.ζ s ^ (P.q₁ s / 4) * (P.ζ s - 1)) = 1
   rw [map_mul, norm_zeta_pow_eq_one, norm_zeta_sub_one_eq_one, one_mul]
 
-/-- Unit correcting the specified root of unity.
-Rewritten from `exists_unit_prod_phi_eq_one_and_mul_star_eq`. -/
+/-- Unit correcting the specified root of unity. -/
 noncomputable def zetaCorrectionUnit (P : Parameters) (s : ℕ) (y : P.E s) : (𝓞 (P.E s))ˣ :=
   let η := P.zetaCorrectionBase s
   have hn : RingOfIntegers.norm P.K η = 1 := ext zetaCorrectionBase_norm
@@ -393,7 +390,7 @@ noncomputable def zetaCorrectionUnit (P : Parameters) (s : ℕ) (y : P.E s) : (�
 /-- For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`,
 with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. Here `star` is complex
 conjugation, and the norm is written as the product, over the infinite places `w` of `E`, of the
-images of `δ` under the embeddings `Φ w : E → ℂ` over `K` chosen at these places. Rewritten from `exists_unit_prod_phi_eq_one_and_mul_star_eq`. -/
+images of `δ` under the embeddings `Φ w : E → ℂ` over `K` chosen at these places. -/
 lemma zetaCorrectionUnit_spec (y : P.E s) (hy : IsOfFinOrder y) :
     let δ := P.zetaCorrectionUnit s y
     ∏ w : InfinitePlace (P.E s), Φ w (δ : P.E s) = 1 ∧ y * star (δ : P.E s) = δ := by
@@ -526,9 +523,7 @@ lemma ideleAbs_alpha_eq_prod (P : Parameters) (s : ℕ) :
 `α = P.α s` be the finite idele of `E` with component `1 / P'(ζ)` at the places dividing
 `(1 + √-d) / 2` and `1` elsewhere. The number `s₀ = vacuumRoot P s` is the principal `f`-th root of
 `υ(α)⁻¹ |α|^(1/2)`, with `|α|` the idele norm. For every automorphism `σ` of `ℂ` over `K`, the
-square `‖σ s₀‖ ^ 2` is the root discriminant of `E` divided by `√d`.
-Rewritten from `New.Parameters.exists_chiFin_alpha_pow_mem` and
-`New.Parameters.exists_vacuumRoot_pow_mem`. -/
+square `‖σ s₀‖ ^ 2` is the root discriminant of `E` divided by `√d`. -/
 lemma norm_gal_vacuumRoot (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) :
     ‖σ (vacuumRoot P s)‖ ^ 2 = rootDiscr (P.E s) / √P.d := by
   have h_sum (τ : P.E s →+* ℂ) : (WeilData.chiFinAlgebraic (E := P.E s)).val.snd.toAdd τ +

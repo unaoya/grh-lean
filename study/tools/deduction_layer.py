@@ -19,7 +19,7 @@ from depgraph import base, Graph, md_table  # noqa: E402
 STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
     "grh": ["New.Data.span_short_integralRamified_eq_top", "New.Data.indexLe_normalizedPoincare",
-            "New.Data.enough_forms"],
+            "New.Data.exists_le_finrank_iSup_map_goodPoincare"],
     "grh-compact": ["Data.exists_family_covolumeSq_le"],
 }
 LOWER = {"grh": ["New.Data.integral_forms_long"], "grh-compact": ["Data.integral_forms_long"]}

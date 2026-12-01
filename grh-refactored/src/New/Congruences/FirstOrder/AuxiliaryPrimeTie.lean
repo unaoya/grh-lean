@@ -250,8 +250,7 @@ coefficients of `𝒩 = ∑ 𝒩 S α_S` with `α_S = ∏_{j ∈ S} α j`, that 
 `Y ∅ = δ ^ #J`: one factor `δ` for each place. The first congruence is stated for the coefficient of
 `∏ α j`. As `𝔞` is an ideal, this covers all square-free monomials (multiply by `α_{Sᶜ}`), which are
 all that count where `α j ^ 2 = 0`.
-The full residue group uses the supplied Higman operator.
-Rewritten from `New.Patching.BaseLevel.exists_deformed_norm_family`. -/
+The full residue group uses the supplied Higman operator. -/
 theorem exists_deformed_norm_family_of_higman (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
@@ -314,8 +313,7 @@ section
 
 omit [Nonempty n] [V.IsStd] [WeilData E]
 
-/-- The full residue group's Higman operator sends base-level forms to preimages under the norm.
-Rewritten from `New.Patching.BaseLevel.exists_norm_apply_eq_smul`. -/
+/-- The full residue group's Higman operator sends base-level forms to preimages under the norm. -/
 lemma norm_apply_eq_smul_spec {Ψ : D.integralEnd Q.place}
     (hΨ : ∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c)
     (y : D.FormOfLevel Q.place) (hy : y.val ∈ D.FormOfLevel ![]) :
@@ -452,8 +450,7 @@ divisor of `H j` (`HasRootChain`). Let `l` be a form of base level with `d l` in
 satisfy `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and `𝒟_S y = 0` for `S ≠ J`. If `2 n! (n₀ c²) ^ i₀`
 divides `ℓ ^ ν`, where `i₀ = #J + 1`, then `d c A ^ i₀ 𝒟_J y` is integral. In the application `𝒟`
 is Ribet's element, `A` is the indicator function of the congruent systems (so `A ^ i₀ = A`), and
-`y` is the projection of `l` to the lifts.
-Rewritten using `scalarReductionIdeal`, `scalarReduction_spec`. -/
+`y` is the projection of `l` to the lifts. -/
 theorem smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (A δ₀ : D.heckeAlgebra Q.place)

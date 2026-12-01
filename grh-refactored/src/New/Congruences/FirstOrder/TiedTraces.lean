@@ -96,8 +96,7 @@ structure LocalChoice (Q : TaylorWilesPlaces E J m) (j : J) where
 equal or conjugate, with `m ∣ q - 1` for the order `q` of each residue field. Each place
 `Q.place j` admits a local choice: a uniformiser and a unit whose Artin symbols are the classes of
 the Frobenius element and of the tame generator, and a logarithm modulo `m` on the units of the
-residue field, to the base the residue of that unit.
-Rewritten using `residueLogarithm`. -/
+residue field, to the base the residue of that unit. -/
 lemma nonempty_localChoice (Q : TaylorWilesPlaces E J m) (j : J) : Nonempty (Q.LocalChoice j) := by
   obtain ⟨z, z_tame⟩ : ∃ z : (LocField (Q.place j))ˣ, (Q.frobData j).isPlaceOver.IsTameUnit z :=
     (Q.frobData j).isPlaceOver.exists_isTameUnit
@@ -339,15 +338,13 @@ def IsCongruent (x x' : Isotypic V κ) : Prop :=
   ∀ (g : Gal(Ω/E)) (i : ℕ), ‖(N x g).1.charpoly.coeff i - (N x' g).1.charpoly.coeff i‖ < 1
 
 open scoped Classical in
-/-- The function taking value one exactly on the systems congruent to the reference system.
-Rewritten from `New.Patching.BaseLevel.exists_indicator_isCongruent`. -/
+/-- The function taking value one exactly on the systems congruent to the reference system. -/
 noncomputable def congruenceIndicator (π : Isotypic V κ) (x : D.Eigensystem L) : PadicAlgCl ℓ :=
   if IsCongruent N x π then 1 else 0
 
 open Finset in
 omit [DecidableEq J] in
-/-- The indicator of a congruence class belongs to the integral Hecke algebra.
-Rewritten from `New.Patching.BaseLevel.exists_indicator_isCongruent`. -/
+/-- The indicator of a congruence class belongs to the integral Hecke algebra. -/
 lemma congruenceIndicator_spec (hN : IsGalRepTwist N a)
     (h_int : ∀ (x : D.Eigensystem L) (g : Gal(Ω/E)) (i : ℕ), ‖(N x g).val.charpoly.coeff i‖ ≤ 1)
     (π : Isotypic V κ) :
@@ -655,8 +652,7 @@ lemma weightedSum_indLine_mem_levelSpace (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
     rw [mul_weightedSum]
     simp [hk]
 
-/-- The polynomial action after the weighted norm is additive in the weight.
-Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+/-- The polynomial action after the weighted norm is additive in the weight. -/
 lemma aevalHecke_weightedSum_add (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
     let B (f : ZMod (ℓ ^ ν) → ℤ) :=
@@ -669,8 +665,7 @@ lemma aevalHecke_weightedSum_add (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   simp [B, localAevalHecke_apply]
 
 /-- From a weight, first form the weighted norm over the line stabilizer and then
-apply the indicated polynomial in the twisted Hecke operator.
-Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+apply the indicated polynomial in the twisted Hecke operator. -/
 noncomputable def aevalHeckeWeightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
     (ZMod (ℓ ^ ν) → ℤ) →+ D.integralEnd Q.place :=
@@ -678,8 +673,7 @@ noncomputable def aevalHeckeWeightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pla
     (diagGL (mulSingle 0 P.ϖ)) (p.comp (C (a (Q.frobData j).frob) * X))
     (weightedSum_indLine_mem_levelSpace hQ P f)) (aevalHecke_weightedSum_add (a := a) hQ P p)
 
-/-- The weighted operator is local and evaluates by the twisted Hecke polynomial.
-Rewritten from `New.Patching.BaseLevel.exists_aevalHecke_weightedSum`. -/
+/-- The weighted operator is local and evaluates by the twisted Hecke polynomial. -/
 lemma aevalHeckeWeightedSum_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
     (∀ f, aevalHeckeWeightedSum (a := a) hQ P p f ∈ D.localOperators Q j) ∧

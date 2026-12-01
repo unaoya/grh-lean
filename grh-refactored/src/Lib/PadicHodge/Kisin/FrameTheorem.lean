@@ -100,8 +100,7 @@ variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
   {k : KummerChart Γ} {O : Coeffs} {L : JumpLattice O}
 
 omit Γ in
-/-- There is a scalar-valued retraction sending the unit of the base change to 1.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_functional_extend`. -/
+/-- There is a scalar-valued retraction sending the unit of the base change to 1. -/
 lemma exists_functionalRetraction :
     ∃ r : BdR ⊗[Ainf] WittCFlat →ₗ[BdR] BdR, r 1 = 1 := by
   have h_nontrivial : Nontrivial (BdR ⊗[Ainf] WittCFlat) :=
@@ -111,29 +110,19 @@ lemma exists_functionalRetraction :
     (K := BdR) (p := ⊥) (v := (1 : BdR ⊗[Ainf] WittCFlat)) 0 one_ne_zero (1 : BdR)
   exact ⟨r, hr⟩
 
-/-- Extend a functional on the lattice using a supplied scalar-valued linear retraction.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_functional_extend`. -/
+/-- Extend a functional on the lattice using a supplied scalar-valued linear retraction. -/
 noncomputable def functionalFromRetraction
     (r : BdR ⊗[Ainf] WittCFlat →ₗ[BdR] BdR)
     (f : Rep.of (overZp L.ρ) →ₗ[ℤ_[p]] BdR) : L.Functional :=
   AlgebraTensorModule.lift ((liftBaseChangeEquiv BdR).symm (r.smulRight f))
 
-/-- A retraction sending 1 to 1 preserves the supplied functional on `1 ⊗ t`.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_functional_extend`. -/
+/-- A retraction sending 1 to 1 preserves the supplied functional on `1 ⊗ t`. -/
 lemma functionalFromRetraction_apply_one
     (r : BdR ⊗[Ainf] WittCFlat →ₗ[BdR] BdR) (hr : r 1 = 1)
     (f : Rep.of (overZp L.ρ) →ₗ[ℤ_[p]] BdR) (t : Rep.of (overZp L.ρ)) :
     functionalFromRetraction r f (DiagTensor.mk 1 t) = f t := by
   change (r 1 • f) t = f t
   rw [hr, one_smul]
-
-/-- Every `ℤ_[p]`-linear map from `L` to `BdR` extends to a form on the tensor product.
-
-HANDOFF: use `exists_functionalRetraction` and `functionalFromRetraction` for families of forms. -/
-lemma exists_functional_extend (f : Rep.of (overZp L.ρ) →ₗ[ℤ_[p]] BdR) :
-    ∃ μ : L.Functional, ∀ t : Rep.of (overZp L.ρ), μ (DiagTensor.mk 1 t) = f t := by
-  obtain ⟨r, hr⟩ := exists_functionalRetraction (p := p)
-  exact ⟨functionalFromRetraction r f, functionalFromRetraction_apply_one r hr f⟩
 
 /-- Let `μ` and `μ'` be forms, `g ∈ Γ`, and let `A` be an invertible matrix over `BdR` with
 `ρ(g) * g(A) = A`, where `ρ(g)` is the matrix of `g` in the basis `finBasis ℤ_[p] L.Carrier`. Then

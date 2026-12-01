@@ -1,5 +1,6 @@
 module
 
+public import New.Derivatives.Vacuum.TightFrames
 public import New.Foundation.Fields.ChosenPlaces
 
 /-!

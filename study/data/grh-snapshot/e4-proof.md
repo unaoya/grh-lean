@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.sharpnessVacuumScale_spec`（New.Derivatives.Sharpness.BoundAttained:439）。閉包：New の宣言 766（定理 561、行数の合計 8100）、Lib の宣言 3234、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.ChosenPlaces`、`Foundation.Fields.LevelAndTwists`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.Sizes`、`Foundation.Fields.WeilData`、`Reduction.Data.AdmissibleData`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.Magnitudes`、`UpperBound.Size.ShortColumns`。
+根 `New.Data.sharpnessVacuumScale_spec`（New.Derivatives.Sharpness.BoundAttained:440）。閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Sharpness.BoundAttained`、`Derivatives.Sharpness.Cases`、`Derivatives.Sharpness.Couplings`、`Derivatives.Sharpness.LeastValuation`、`Derivatives.Sharpness.NearPairs`、`Derivatives.Sharpness.OneCurve`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.CMConstants`、`Derivatives.Vacuum.IntegralVacuumCore`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.ChosenPlaces`、`Foundation.Fields.LevelAndTwists`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.SizesCore`、`Foundation.Fields.WeilData`、`Reduction.Data.AdmissibleDataCore`、`Reduction.Data.FieldsAndPlaces`、`Reduction.Data.Magnitudes`、`UpperBound.Size.PrimeSumData`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -70,7 +70,7 @@ flowchart TD
     d12["norm_factorial_coeff_subst_add_le"]
     d56["pow_le_of_submultiplicative"]
   end
-  subgraph s13["IntegralVacuum：The integral vacuum in rank one"]
+  subgraph s13["IntegralVacuumCore：The integral vacuum in rank one"]
     d36["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d48["vacuumBounds_of_fourierExpansion"]
   end
@@ -191,11 +191,11 @@ flowchart TD
 | `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:302 | thm | 53 | Let `π ∣ p`, let `Ξ` be a series in one variable congruent to `∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j` modulo `π`, the sum over `e ∈ S` and `j` with `λ_{e j} = l e j`, and let `partner e` be a self-map of the set `Φ` of places, with `Γ_e = coupl |
 | `rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:408 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
 | `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `Data.exists_integral_isThetaFunction_twelveTaylor_eq` | Derivatives.Sharpness.BoundAttained:205 | thm | 59 | Let `D` be admissible data for the parameters `P`, with `K = P.K = ℚ(√-d)` and `E = D.E` the cyclotomic extension `P.E D.towerExp` of `K`; `D.Φ` is the set of its infinite places `τ`. |
-| `Data.norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:265 | thm | 62 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
-| `Data.exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:328 | thm | 56 | Reduction to the curve. |
-| `Data.norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:385 | thm | 45 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, whose `f = D.f` infinite places form `D.Φ`. |
-| `Data.sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:439 | thm | 80 | Sharpness. |
+| `Data.exists_integral_isThetaFunction_twelveTaylor_eq` | Derivatives.Sharpness.BoundAttained:206 | thm | 59 | Let `D` be admissible data for the parameters `P`, with `K = P.K = ℚ(√-d)` and `E = D.E` the cyclotomic extension `P.E D.towerExp` of `K`; `D.Φ` is the set of its infinite places `τ`. |
+| `Data.norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:266 | thm | 62 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
+| `Data.exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:329 | thm | 56 | Reduction to the curve. |
+| `Data.norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:386 | thm | 45 | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, whose `f = D.f` infinite places form `D.Φ`. |
+| `Data.sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:440 | thm | 80 | Sharpness. |
 | `Data.hasNormalForm_resolutionForms_atRoot` | Derivatives.Sharpness.Cases:229 | thm | 33 | Let `D` be admissible data for the parameters `P` and `p` a prime that is inert in `K = ℚ(√-d)`. |
 | `Data.padicValNat_factorial_sub_min_le` | Derivatives.Sharpness.Cases:337 | thm | 30 | Let `p > D.k` be a prime that is inert in `ℚ(√-d)` and let the degrees `l_τ` lie between the weights `κ(τ) = D.weight τ` and `κ(τ) + D.x ^ 42`. |
 | `Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | Derivatives.Sharpness.Cases:387 | thm | 45 | Comparison with the predicted valuation `S_p = D.localPrimeSumTotal p`, the sum over the places `τ` of `v(π_p) ∑ (κ(τ) / p ^ e - κ(-p ^ e τ))₊` over `e ∈ I_p`, where `κ = D.weight` and `v(π_p)` is `1/2` for `p = d` and `1` otherwise. |
@@ -215,12 +215,12 @@ flowchart TD
 | `pow_le_of_submultiplicative` | Derivatives.Sharpness.OneCurve:147 | thm | 33 | Let `0 < b ≤ 1`, and let `c` be a submultiplicative sequence in `[0, 1]` with `c 0 = 1`. |
 | `maxDerivPower_spec` | Derivatives.Sharpness.OneCurve:236 | thm | 34 | This power of the translated coordinate attains the greatest derivative norm. |
 | `norm_factorial_coeff_subst_add_le` | Derivatives.Sharpness.OneCurve:323 | thm | 31 | The derivative obtained by substituting `z₀ + z₁` is bounded by the product of the one-variable derivative maxima. |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:85 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuum:314 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
-| `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:95 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
-| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:527 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `unitLinearVector_spec` | Derivatives.Vacuum.ShortVectors:621 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |
-| `frameCopies_spec` | Derivatives.Vacuum.ShortVectors:667 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
+| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:528 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `unitLinearVector_spec` | Derivatives.Vacuum.ShortVectors:622 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |
+| `frameCopies_spec` | Derivatives.Vacuum.ShortVectors:668 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
 | `vacuumRootRepresentative_spec` | Derivatives.Vacuum.TightFrames:151 | thm | 41 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
 | `norm_iota_vacuumRoot` | Derivatives.Vacuum.TightFrames:273 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
 | `span_vacuumRoot_eq` | Derivatives.Vacuum.TightFrames:304 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
@@ -231,9 +231,9 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:738 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:841 | thm | 79 | Reconstruct the product using the two representative systems at the same period. |
 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:921 | thm | 33 | Let `V` be a standard space (signs `1`, point the identity). |
-| `differentCyclotomicFactor_spec` | Foundation.Fields.ChosenPlaces:383 | thm | 36 | At every infinite place `v` of `E = P.E s`, the generator `δ = P.deltaE s` of the different has `｜δ｜_v = A * towerDeg s * √d` for some `A > 0` with `｜log A｜ ≤ P.constantBound`. |
-| `zetaFactorPhase_spec` | Foundation.Fields.PrimeDecomposition:315 | thm | 38 | Each explicitly phased factor is real and its phase has norm one. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:516 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `differentCyclotomicFactor_spec` | Foundation.Fields.ChosenPlaces:381 | thm | 35 | At every infinite place `v` of `E = P.E s`, the generator `δ = P.deltaE s` of the different has `｜δ｜_v = A * towerDeg s * √d` for some `A > 0` with `｜log A｜ ≤ P.constantBound`. |
+| `zetaFactorPhase_spec` | Foundation.Fields.PrimeDecomposition:314 | thm | 37 | Each explicitly phased factor is real and its phase has norm one. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:514 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダごと：`Lib.General.NumberTheory`（61）、`Lib.CM.FormalGroup`（56）、`Lib.General.Algebra`（54）、`Lib.CM.Integrality`（52）、`Lib.Weil.Construction`（42）、`Lib.Adelic.FiniteAdeles`（38）、`Lib.CM.Sigma`（37）、`Lib.Weil.ThetaExpansions`（32）、`Lib.ClassField.Places`（18）、`Lib.Weil.DualPair`（12）
 

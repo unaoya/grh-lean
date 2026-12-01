@@ -265,6 +265,53 @@ def algFormEquiv [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n
     simp [-toAlgForm_formRep, ← toAlgForm_formRep]
 
 variable (V) in
+/-- On a standard space `V`, the linear equivalence `φ ↦ ofAlgForm l s φ` identifies
+algebraic forms of weight `(κ, e)` with analytic forms of kernel `typeKernel l s` at the same
+level `(K, χ)`, provided `IsHCParam κ e l`. Its inverse is the restriction of `V.toAlgForm h`
+to that level and character. -/
+def algFormEquivOfChar [V.IsStd] (h : IsHCParam (n := n) κ e l)
+    (K : Subgroup (Gf E n)) (χ : K →* ℂ) :
+    levelSpace (algFormRep κ e) K χ ≃ₗ[ℂ] V.LevelForm (typeKernel l s) K χ :=
+  (V.toAlgForm h).symm.ofSubmodules (levelSpace (algFormRep κ e) K χ)
+    (V.levelFormSubmodule (typeKernel l s) K χ) <| by
+    ext y
+    simp only [Submodule.mem_map_equiv, LinearEquiv.symm_symm, mem_levelSpace]
+    constructor
+    · intro hy k
+      apply (V.toAlgForm h).injective
+      rw [toAlgForm_formRep, map_smul, hy k]
+    · intro hy k
+      rw [← toAlgForm_formRep, hy k, map_smul]
+
+/-- Forgetting the level after the equivalence gives the unrestricted algebraic-to-analytic map. -/
+@[simp]
+lemma subtype_comp_algFormEquivOfChar [V.IsStd] (h : IsHCParam (n := n) κ e l)
+    (K : Subgroup (Gf E n)) (χ : K →* ℂ) :
+    (V.levelFormSubmodule (typeKernel l s) K χ).subtype ∘ₗ
+      (V.algFormEquivOfChar h K χ).toLinearMap =
+    (V.toAlgForm h).symm.toLinearMap ∘ₗ (levelSpace (algFormRep κ e) K χ).subtype := rfl
+
+/-- Restricting the level and its character commutes with passing from algebraic to analytic
+forms. -/
+lemma algFormEquivOfChar_comp_levelSpaceInclusion [V.IsStd] (h : IsHCParam (n := n) κ e l)
+    {J K : Subgroup (Gf E n)} (χ : K →* ℂ) (hJK : J ≤ K) :
+    (V.algFormEquivOfChar h J (χ.comp (Subgroup.inclusion hJK))).toLinearMap ∘ₗ
+      levelSpaceInclusion (π := algFormRep κ e) hJK =
+    levelSpaceInclusion (π := V.formRep (typeKernel l s)) hJK ∘ₗ
+      (V.algFormEquivOfChar h K χ).toLinearMap := rfl
+
+example [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) :
+    V.algFormEquivOfChar h K 1 = V.algFormEquiv h K := by
+  ext φ
+  rfl
+
+-- Both directions use the same character, even when it is nontrivial.
+example [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) (χ : K →* ℂ)
+    (_hχ : χ ≠ 1) (y : V.LevelForm (typeKernel l s) K χ) :
+    V.algFormEquivOfChar h K χ ((V.algFormEquivOfChar h K χ).symm y) = y :=
+  (V.algFormEquivOfChar h K χ).apply_symm_apply y
+
+variable (V) in
 /-- For V standard and l twice the Harish-Chandra parameter of (κ, e), a form y of type
 `typeKernel l s` has Hecke polynomial p at the place w (with `star w ≠ w`) if and only if its
 algebraic form, as a function on G_f, does. (`HasHeckePolynomial`: fixed by the standard group at w

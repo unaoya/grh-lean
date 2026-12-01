@@ -269,7 +269,7 @@ abbrev levelChar : levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl
 /-- Analytic forms on the source space `W` of a descent pair, of doubled Harish–Chandra
 parameter `l`. -/
 abbrev FormW (l : InfinitePlace E → r → ℤ) : Type :=
-  O.W.Form (typeKernel l O.signs)
+  O.W.Form (FormKernel.ofHC l O.signs)
 
 /-- Algebraic forms on V = I_n of weight (`O.columnCount`, `O.detExp`) whose level fixes the basis
 vectors indexed by `incl` modulo the places of M and the span of the other basis vectors modulo the
@@ -701,6 +701,14 @@ omit [DecidableEq n] in
 forms on `V`, in the sense of `New.IsHCParam`. -/
 lemma isHCParam_paramV (O : DescentPair E r n) : IsHCParam O.columnCount O.detExp O.paramV :=
   isHCParam_hcParameter n O.columnCount O.detExp
+
+/-- The class-sum pairing `⟪x, y⟫_ℂ` on `O.FormV` equals the Petersson pairing of the
+forms `ofAlgForm O.paramV 1 x.val` and `ofAlgForm O.paramV 1 y.val` on `stdSpace E n`, multiplied
+by `[stdLevel E n : O.levelGroup] · card (WeylIndex n O.columnCount)`. -/
+lemma inner_formV_eq_mul_petersson (O : DescentPair E r n) (x y : O.FormV) :
+    inner ℂ x y = stdLevelIndex O.levelGroup * Fintype.card (WeylIndex n O.columnCount) *
+      (stdSpace E n).petersson (ofAlgForm O.paramV 1 x.val) (ofAlgForm O.paramV 1 y.val) :=
+  LevelPlaces.LevelForm.inner_eq_petersson (stdSpace E n) O.isHCParam_paramV x y
 
 /-- The doubled parameter l on W fits the descent pair O: it corresponds to l' = `O.paramV` on V
 (`New.ParamsCorrespond`: at each infinite place the two satisfy the block rule `New.IsBlockRule` for

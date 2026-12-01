@@ -611,15 +611,13 @@ lemma galMonoid_smul_eq_toGp_smul {g : k.galMonoid} {γ : k.subgroup} (hγ : inr
   rw [show g = ⟨inr γ.val, γ, rfl⟩ from Subtype.ext hγ.symm]
   rfl
 
-/-- Divide the displacement of `x` by `zτ` in the ambient module.
-Rewritten from `exists_zTau_smul_eq_smul_sub`. -/
+/-- Divide the displacement of `x` by `zτ` in the ambient module. -/
 def zTauDisplacementQuotient (g : k.galMonoid) (x : L.Ambient) : L.Ambient :=
   k.zTauUnit⁻¹ • (g • x - x)
 
 /-- Let `x` in `L.Ambient = W(C^♭) ⊗ L` lie in the Kisin module `L.kisinModule` of the Galois
 lattice `L`, and let `g` be an element of the Galois group `Γ'` of the Kummer chart `k`. Then
-`g x - x` is `δ = k.zTau` times a vector of `L.kisinAinf`, the `A_inf`-span of the Kisin module.
-Rewritten from `exists_zTau_smul_eq_smul_sub`. -/
+`g x - x` is `δ = k.zTau` times a vector of `L.kisinAinf`, the `A_inf`-span of the Kisin module. -/
 lemma zTauDisplacementQuotient_spec {x : L.Ambient} (g : k.galMonoid) (hx : x ∈ L.kisinModule) :
     zTauDisplacementQuotient g x ∈ L.kisinAinf ∧
       k.zTau • zTauDisplacementQuotient g x = g • x - x := by
@@ -785,8 +783,7 @@ lemma valueAt_mem_valueField {a : ℕ} {μ : L.Functional} {x : L.Ambient} (hμ 
   exact mul_mem (inv_mem (phiInvToBdR_mem_valueField _))
     (sum_mem fun l _ ↦ mul_mem (phiInvToBdR_mem_valueField _) (h_field l))
 
-/-- The coordinate map together with its value on generators. Rewritten to retain the
-quotient factorization constructed in the proof as data. -/
+/-- The coordinate map together with its value on generators. -/
 def coordRetractWithSpec :
     {r : L.kisinLocAinf →ₗ[k.S] L.kisinLoc // ∀ a : Ainf, ∀ x ∈ L.kisinLoc,
       ∀ hax : a • x ∈ L.kisinLocAinf, (r ⟨a • x, hax⟩).val = k.coord₀ a • x} := by
@@ -809,12 +806,10 @@ def coordRetractWithSpec :
   have h_tmul : π (a ⊗ₜ ⟨x, hx⟩) = ⟨a • x, hax⟩ := by simp [π, Subtype.ext_iff]
   simp [← h_tmul, ℓ]
 
-/-- The coordinate retraction from the A_inf-span to the Kisin module. Rewritten to use the
-linear map induced by the tensor-product quotient. -/
+/-- The coordinate retraction from the A_inf-span to the Kisin module. -/
 def coordRetract : L.kisinLocAinf →ₗ[k.S] L.kisinLoc := L.coordRetractWithSpec.val
 
-/-- The coordinate retraction sends a·x to λ₀(a)·x. Rewritten using the generator formula
-proved for the quotient factorization. -/
+/-- The coordinate retraction sends a·x to λ₀(a)·x. -/
 lemma coordRetract_smul (a : Ainf) {x : L.Ambient} (hx : x ∈ L.kisinLoc)
     (hax : a • x ∈ L.kisinLocAinf) : (coordRetract ⟨a • x, hax⟩).val = k.coord₀ a • x :=
   L.coordRetractWithSpec.property a x hx hax
@@ -1096,8 +1091,7 @@ ramification index `e_k` of the chart is `1` or not. Let `x` lie in the Kisin mo
 with all `φ^b E` inverted, and let `μ` in `L.forms` be an `A_inf`-linear map from `W(C^♭) ⊗ L` to
 `B_dR` that is `Γ'`-equivariant on `1 ⊗ L`. If its value `valueAt a μ x = μ (φ^{-a} x)` is congruent
 modulo `hodgeFil n = Filⁿ B_dR` to a constant `c` in the fixed field `localFieldOf k.subgroup`,
-then its value on the image of `x` is congruent to `p ^ e • c` modulo `hodgeFil (n + 1)`.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_valueAt_depthStepOperator_sub_smul_mem`. -/
+then its value on the image of `x` is congruent to `p ^ e • c` modulo `hodgeFil (n + 1)`. -/
 lemma valueAt_depthStepOperator_sub_smul_mem_spec {n : ℤ} {a : ℕ}
     {t : k.galMonoid} {ω : Ainfˣ} {υ X : Ainf} (step : IsDepthStep a n t ω υ X)
     {x : L.Ambient} (hx : x ∈ L.kisinLoc) {μ : L.Functional} (hμ : μ ∈ L.forms)

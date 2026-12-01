@@ -320,14 +320,12 @@ variable {O L Y G J σ W : Type} [CommRing O] [CommRing L] [Algebra O L] [Fintyp
   [Group G] (u : Y → G →* Matrix σ σ O) {S : Subalgebra O (Y → MvPolynomial J L)}
   (𝒥 : Submodule S (Y → MvPolynomial J L))
 
-/-- Correct the row one character at a time using the supplied order and unit rows.
-Rewritten from `New.Selmer.exists_common_unit_row`. -/
+/-- Correct the row one character at a time using the supplied order and unit rows. -/
 def commonUnitRow {A E ι κ : Type} [Ring A] [Fintype κ] [DecidableEq κ]
     (c : κ → ι) (l : List E) (m : E → κ → ι → A) (i : κ) : ι → A :=
   l.foldr (fun e w ↦ w + ∑ j : κ, ((if j = i then 1 else 0) - w (c j)) • m e j) 0
 
-/-- The corrections preserve module membership and give the unit row for each listed character.
-Rewritten from `New.Selmer.exists_common_unit_row`. -/
+/-- The corrections preserve module membership and give the unit row for each listed character. -/
 lemma commonUnitRow_spec {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype κ] [DecidableEq κ] (η : E → A →ₐ[Λ] Λ) (N : Submodule A (ι → A)) (c : κ → ι)
     (l : List E) (m : E → κ → ι → A) (hm : ∀ e j, m e j ∈ N)
@@ -466,13 +464,11 @@ lemma exists_relations_det_eq_pow_mul_det {Λ R C E ι₀ ι : Type} [CommRing �
     · simp [hκ]
     · simp [hκ]
 
-/-- Multiply a family of factors in the supplied list order.
-Rewritten from `New.Selmer.exists_forall_eq_one_and_forall_eq_zero`. -/
+/-- Multiply a family of factors in the supplied list order. -/
 def orderedFactorProduct {A I : Type} [Monoid A] (l : List I) (k : I → A) : A :=
   (l.map k).prod
 
-/-- The product is one on each `η e` and zero on the block of each index occurring in `l`.
-Rewritten from `New.Selmer.exists_forall_eq_one_and_forall_eq_zero`. -/
+/-- The product is one on each `η e` and zero on the block of each index occurring in `l`. -/
 lemma orderedFactorProduct_spec {Λ A B E I : Type} [CommRing Λ] [Ring A] [Ring B]
     [Algebra Λ A] [Algebra Λ B] (η : E → A →ₐ[Λ] Λ) (ψ : I → A →ₐ[Λ] B)
     (l : List I) (k : I → A) (hη : ∀ x e, η e (k x) = 1) (hψ : ∀ x, ψ x (k x) = 0) :
@@ -490,14 +486,12 @@ lemma orderedFactorProduct_spec {Λ A B E I : Type} [CommRing Λ] [Ring A] [Ring
     rw [List.map_map]
     exact List.mem_map.mpr ⟨x, hx, hψ x⟩
 
-/-- Evaluate the product that vanishes on all characters except `η e`, then scale by `w`.
-Rewritten from `New.Selmer.exists_apply_eq_ite_of_prod_dvd`. -/
+/-- Evaluate the product that vanishes on all characters except `η e`, then scale by `w`. -/
 noncomputable def characterIsolator {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype E] [DecidableEq E] (η : E → A →ₐ[Λ] Λ) (a : A) (e : E) (w : Λ) : A :=
   w • aeval a (∏ k ∈ ({e}ᶜ : Finset E), (X - Polynomial.C (η k a)))
 
-/-- The isolator has the prescribed value if `w` is the given quotient.
-Rewritten from `New.Selmer.exists_apply_eq_ite_of_prod_dvd`. -/
+/-- The isolator has the prescribed value if `w` is the given quotient. -/
 lemma characterIsolator_spec {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype E] [DecidableEq E] (η : E → A →ₐ[Λ] Λ) (a : A) {e : E} {c w : Λ}
     (hw : c = (∏ k ∈ ({e}ᶜ : Finset E), (η e a - η k a)) * w) (e' : E) :
@@ -594,14 +588,12 @@ lemma coeff_mul_prod_of_mem_colon [Fintype J] [LinearOrder J] {t : ℕ} (ty : J 
   rw [h_prod, mul_sub, MvPolynomial.coeff_sub, h_zero, sub_zero, h_main, coeff_mul_monomial']
   simp +contextual [hi.ge_iff_eq', ← constantCoeff_eq]
 
-/-- Extend the supplied group-ring coordinates by their finite coefficient sum.
-Rewritten from `New.Selmer.exists_mem_span_add_mul_eq_add_mul`. -/
+/-- Extend the supplied group-ring coordinates by their finite coefficient sum. -/
 noncomputable def spanCoordinateCombination {Λ : Type} [CommRing Λ]
     (f : G → Λ[G]) : Λ[G] →ₗ[Λ] Λ[G] :=
   (Finsupp.linearCombination Λ f).comp (MonoidAlgebra.coeffLinearEquiv Λ).toLinearMap
 
-/-- The supplied coordinates split the augmented term and leave its trace contribution unchanged.
-Rewritten from `New.Selmer.exists_mem_span_add_mul_eq_add_mul`. -/
+/-- The supplied coordinates split the augmented term and leave its trace contribution unchanged. -/
 lemma spanCoordinateCombination_spec {S : Subalgebra O (Y → MvPolynomial J L)}
     (𝒥 : Submodule S (Y → MvPolynomial J L)) {Λ ι : Type} [CommRing Λ]
     [Algebra Λ (MvPolynomial J L)] (χ : Y → Λ[G] →ₐ[Λ] Matrix σ σ Λ) (η₀ : Λ[G] →ₐ[Λ] Λ)
@@ -773,8 +765,7 @@ lemma exists_unit_row {O G : Type} [CommRing O] [DVR O] {Λ A W S₀ : Type} [Co
   exact ⟨w, hw, fun j ↦ by simpa [hE, Pi.single_apply] using congrFun hw_eq j⟩
 
 /-- Clear the middle block of a row by subtracting its coordinates times the pivot rows.
-Extracted from the row-elimination proof.
-Rewritten to give the construction explicitly. -/
+Extracted from the row-elimination proof. -/
 def clearPivotRow {A W S₀ S : Type} [Ring A] [Fintype S₀]
     (ν : S₀ → W ⊕ S₀ ⊕ S → A) (w : W ⊕ S₀ ⊕ S → A) : W ⊕ S₀ ⊕ S → A :=
   w - ∑ i : S₀, w (inr (inl i)) • ν i
@@ -782,8 +773,7 @@ def clearPivotRow {A W S₀ S : Type} [Ring A] [Fintype S₀]
 /-- Clearing the `S₀`-coordinates. Let the rows `ν i ∈ N` be, under the character `η`, the unit
 vectors on the `S₀`-coordinates. Subtracting multiples of them turns a row `w ∈ N` into a row of `N`
 that is zero under `η` on the `S₀`-coordinates; on the `S`-coordinates it is the result of
-eliminating the `S₀`-coordinates of `w` by the `ν i`.
-Rewritten using the explicit construction. -/
+eliminating the `S₀`-coordinates of `w` by the `ν i`. -/
 lemma clearPivotRow_spec {Λ A W S₀ S : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype S₀] [DecidableEq S₀] [Fintype S] [DecidableEq S] (η : A →ₐ[Λ] Λ)
     {N : Submodule A (W ⊕ S₀ ⊕ S → A)} {ν : S₀ → W ⊕ S₀ ⊕ S → A} (hν : ∀ i : S₀, ν i ∈ N)

@@ -657,8 +657,7 @@ lemma padicRelationPivot_exists {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) :
   simpa [addVal_le_iff_dvd] using Finite.exists_min (addVal ℤ_[p] ∘ a)
 
 open scoped Classical in
-/-- The first coefficient of least valuation in the supplied finite relation.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+/-- The first coefficient of least valuation in the supplied finite relation. -/
 noncomputable def padicRelationPivot {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) : Fin (m + 1) :=
   Fin.find _ (padicRelationPivot_exists a)
 
@@ -669,8 +668,7 @@ lemma padicRelationPivot_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) (j : Fin (
     a (padicRelationPivot a) ∣ a j :=
   Fin.find_spec (padicRelationPivot_exists a) j
 
-/-- Divide a coefficient of a relation by its pivot in the p-adic field.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+/-- Divide a coefficient of a relation by its pivot in the p-adic field. -/
 noncomputable def normalizedPadicRelationCoefficient {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
     (j : Fin (m + 1)) : ℤ_[p] :=
   ⟨(a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]), by
@@ -692,8 +690,7 @@ lemma normalizedPadicRelationCoefficient_spec {m : ℕ} (a : Fin (m + 1) → ℤ
     ((a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]))
   rw [mul_div_cancel₀ _ (PadicInt.coe_ne_zero.2 ha)]
 
-/-- Too many vectors of Witt coordinates admit a nonzero p-adic relation.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+/-- Too many vectors of Witt coordinates admit a nonzero p-adic relation. -/
 lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
     (w : Fin (k.f * n + 1) → Fin d → WittFq k.f) :
     ∃ a : Fin (k.f * n + 1) → ℤ_[p], (∑ j, a j • w j) = 0 ∧ ∃ j, a j ≠ 0 := by
@@ -703,8 +700,7 @@ lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
     nlinarith
   exact Fintype.not_linearIndependent_iff.1 h_dep
 
-/-- Normalizing a nonzero relation makes its pivot coefficient one and preserves the relation.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_eq_one_and_sum_smul_eq_zero`. -/
+/-- Normalizing a nonzero relation makes its pivot coefficient one and preserves the relation. -/
 lemma normalizedPadicRelation_spec {m d : ℕ} (w : Fin (m + 1) → Fin d → WittFq k.f)
     (a : Fin (m + 1) → ℤ_[p]) (h_rel : (∑ j, a j • w j) = 0) (ha : ∃ j, a j ≠ 0) :
     let j₀ := padicRelationPivot a
@@ -723,8 +719,7 @@ lemma normalizedPadicRelation_spec {m d : ℕ} (w : Fin (m + 1) → Fin d → Wi
     simpa [smul_sum, ← mul_smul, ← hc] using congrFun h_rel i
   simpa [ha₀] using h_smul
 
-/-- Division by `k.E` in an unramified chart has constant remainder.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_sub_smul_one_eq_E_mul`. -/
+/-- Division by `k.E` in an unramified chart has constant remainder. -/
 lemma sub_constWeierstrassRemainder_eq_E_mul (h_unram : k.IsUnramified) (r : k.S) :
     r - (k.weierstrassRemainder 0 r).coeff 0 • 1 = k.E * k.weierstrassQuotient 0 r := by
   obtain ⟨-, h_e, -⟩ := h_unram

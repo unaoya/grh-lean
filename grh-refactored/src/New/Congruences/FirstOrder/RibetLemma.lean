@@ -148,8 +148,7 @@ lemma exists_mulVec_eq_add_mul_of_mem_tiedRows {ι : Type} [Fintype ι] {gen : �
   exact ⟨b', hb', m', hm', h_eq⟩
 
 /-- If `S` holds the variables `X j`, the map from `O[X j]` to the constant families factors through
-`S`.
-Rewritten from `exists_ringHom_comp_eq_algebraMap` by evaluating at the constant variables. -/
+`S`. -/
 noncomputable def polynomialCoefficientHom (hS_X : ∀ j : J, (fun _ : Y ↦ MvPolynomial.X j) ∈ S) :
     MvPolynomial J O →+* S :=
   (MvPolynomial.aeval (fun j ↦ (⟨fun _ : Y ↦ MvPolynomial.X j, hS_X j⟩ : S))).toRingHom
@@ -181,8 +180,7 @@ lemma coeff_charpoly_map_polyAction_single (ρ : G →* Matrix σ σ O) (g : G) 
 /-- The determinants of all combinations `∑ ω g (u x g - 1)`, as families of constant polynomials,
 lie in `S` when `S` holds the variables and the coefficients of the characteristic polynomials of
 the `u x g`. Here `z g` are coordinates of `u · g - 1` in the `u · (gen i) - 1`
-(`AreCoordinates`).
-Rewritten using `polynomialCoefficientHom`. -/
+(`AreCoordinates`). -/
 lemma C_det_linearCombination_mem [Fintype J]
     (hS_X : ∀ j : J, (fun _ : Y ↦ MvPolynomial.X j) ∈ S)
     (hS_charpoly : ∀ (g : G) (k : ℕ),
@@ -228,8 +226,7 @@ combinations `∑ ω g (u x g - 1)` into `𝒥`, and its value at `x ∈ 𝓧` i
 (`tiedRows`) if `∑ r i (gen i - 1)` lies in `tieIdeal`, the left ideal of `O[X j][G]` spanned by the
 elements that every `u x` kills, by `p I`, by the ties `τ l - 1 - X j * (ε j)(φ l) * (φ l - 1)` for
 `l = (j, b)`, and by `I ρ₀`; here `p : O`, the `τ l` and `φ l` are elements of `G`, the `ε j` are
-polynomials over `O`, and `I` is the augmentation ideal.
-Rewritten using `polynomialCoefficientHom`. -/
+polynomials over `O`, and `I` is the augmentation ideal. -/
 lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r] [DecidableEq r]
     {t : ℕ} [NeZero t] (blockEquiv : r ⊕ Fin t ≃ σ) {𝓧 : Set Y} (ρ : 𝓧 → G →* Matrix r r O)
     {ξ : Fin t → G →* O} (hξ₀ : ξ 0 = 1)
@@ -305,20 +302,17 @@ lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r]
     simp [hf_eq, hκS_apply, h_block, h_chars, map_sum, ψ, η, Λ]
 
 /-- The factor for one block of the character projector is a scalar multiple of
-`y - γ` with scalar the inverse of `y - 1`.
-Rewritten from `New.Selmer.exists_character_projector`. -/
+`y - γ` with scalar the inverse of `y - 1`. -/
 noncomputable def characterProjectorFactor (γ : G) (y : O) : (MvPolynomial J O)[G] :=
   (MvPolynomial.C (Ring.inverse (y - 1)) : MvPolynomial J O) •
     ((MvPolynomial.C y : MvPolynomial J O) • 1 - MonoidAlgebra.single γ 1)
 
-/-- Multiply the projector factors in the given block order.
-Rewritten from `New.Selmer.exists_character_projector`. -/
+/-- Multiply the projector factors in the given block order. -/
 noncomputable def characterProjector {𝓧 : Type} (l : List 𝓧) (γ : 𝓧 → G) (y : 𝓧 → O) :
     (MvPolynomial J O)[G] :=
   orderedFactorProduct l (fun x ↦ characterProjectorFactor (γ x) (y x))
 
-/-- The ordered product is one on every character and zero on each listed block.
-Rewritten from `New.Selmer.exists_character_projector`. -/
+/-- The ordered product is one on every character and zero on each listed block. -/
 lemma characterProjector_spec [Fintype J] {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
     {𝓧 : Type} (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} {γ : 𝓧 → G} {y : 𝓧 → O}
     (hργ : ∀ x : 𝓧, ρ x (γ x) = y x • 1) (hy_unit : ∀ x : 𝓧, IsUnit (y x - 1))

@@ -262,25 +262,21 @@ def quotientNatMap (σ : R →+* R) (N : ℕ) : R ⧸ span {(N : R)} →+* R ⧸
 private lemma quotientNatMap_mk (σ : R →+* R) (N : ℕ) (x : R) :
     quotientNatMap σ N (mk (span {(N : R)}) x) = mk (span {(N : R)}) (σ x) := rfl
 
-/-- Families of residues modulo the factorials.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- Families of residues modulo the factorials. -/
 abbrev FactorialResidues (R : Type*) [CommRing R] :=
   ∀ N : ℕ, R ⧸ span {((N ! : ℕ) : R)}
 
-/-- The residue family tends to `a` along the hyperfilter, modulo every nonzero natural number.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- The residue family tends to `a` along the hyperfilter, modulo every nonzero natural number. -/
 def IsFactorialResidueLimit (x : FactorialResidues R) (a : R) : Prop :=
   ∀ M : ℕ, M ≠ 0 → ∀ᶠ N : ℕ in hyperfilter ℕ,
     mk (span {(M : R)}) (x N).out = mk (span {(M : R)}) a
 
-/-- A profinite ring supplies existence and uniqueness of the limit of a residue family.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- A profinite ring supplies existence and uniqueness of the limit of a residue family. -/
 lemma IsProfiniteRing.factorialResidueLimit_existsUnique (hR : IsProfiniteRing R)
     (x : FactorialResidues R) : ∃! a : R, IsFactorialResidueLimit x a := by
   simpa [IsFactorialResidueLimit, ← eq_zero_iff_dvd, sub_eq_zero] using hR (fun N ↦ (x N).out)
 
-/-- An operation compatible with reduction modulo each natural number commutes with the limit.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- An operation compatible with reduction modulo each natural number commutes with the limit. -/
 lemma factorialResidueLimit_op (hR : IsProfiniteRing R)
     (Λ : FactorialResidues R → R) (hΛ : ∀ x, IsFactorialResidueLimit x (Λ x))
     {F : R → R → R} (G : ∀ M : ℕ, R ⧸ span {(M : R)} → R ⧸ span {(M : R)} → R ⧸ span {(M : R)})
@@ -301,8 +297,7 @@ lemma factorialResidueLimit_op (hR : IsProfiniteRing R)
       mk_span_eq_iff_dvd_sub.mpr (h_dvd.trans (mk_span_eq_iff_dvd_sub.mp h_fact))
     _ = mk (I M) (F (Λ x) (Λ y)) := by rw [hG.eq, hx, hy, ← hG.eq]
 
-/-- The supplied limit function on residue families is an algebra homomorphism.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- The supplied limit function on residue families is an algebra homomorphism. -/
 def IsProfiniteRing.factorialResidueLimitAlgHom (hR : IsProfiniteRing R)
     (Λ : FactorialResidues R → R) (hΛ : ∀ x, IsFactorialResidueLimit x (Λ x)) :
     FactorialResidues R →ₐ[R] R :=
@@ -316,8 +311,7 @@ def IsProfiniteRing.factorialResidueLimitAlgHom (hR : IsProfiniteRing R)
     map_add' := fun x y ↦ factorialResidueLimit_op hR Λ hΛ _ (map_add _) x y
     commutes' := h_const }
 
-/-- The limit algebra map commutes with endomorphisms on the residue families.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+/-- The limit algebra map commutes with endomorphisms on the residue families. -/
 lemma IsProfiniteRing.factorialResidueLimitAlgHom_semiconj (hR : IsProfiniteRing R)
     (Λ : FactorialResidues R → R) (hΛ : ∀ x, IsFactorialResidueLimit x (Λ x)) (σ : R →+* R) :
     Semiconj (hR.factorialResidueLimitAlgHom Λ hΛ) (Pi.map fun N : ℕ ↦ quotientNatMap σ N !) σ :=
@@ -325,8 +319,7 @@ lemma IsProfiniteRing.factorialResidueLimitAlgHom_semiconj (hR : IsProfiniteRing
     (fun M _ b ↦ quotientNatMap σ M b) (fun _ _ ↦ rfl) (x := 0) (y := x)
 
 /-- A profinite ring admits a limit algebra homomorphism for its factorial residues.
-The choice of a limit function is localized here.
-Rewritten from `New.IsProfiniteRing.exists_algHom_semiconj`. -/
+The choice of a limit function is localized here. -/
 lemma IsProfiniteRing.exists_algHom_semiconj (hR : IsProfiniteRing R) (σ : R →+* R) :
     ∃ Λ : (∀ N : ℕ, R ⧸ span {((N ! : ℕ) : R)}) →ₐ[R] R,
       Semiconj Λ (Pi.map fun N : ℕ ↦ quotientNatMap σ N !) σ := by
@@ -359,21 +352,18 @@ lemma isTameAtLevel_quotientNatMap (h_tame : IsTameAtLevel σ p m) (N : ℕ) :
     ringHom_ext (RingHom.ext fun y ↦ (h_per y).map hq)
   exact h_tame.of_semiconj _ hq hq_pow
 
-/-- The factorial quotients are finite and their induced endomorphisms remain tame.
-Rewritten from `New.IsTameAtLevel.exists_algHom_semiconj_quotientNatMap`. -/
+/-- The factorial quotients are finite and their induced endomorphisms remain tame. -/
 lemma IsTameAtLevel.factorialQuotients_spec (h_tame : IsTameAtLevel σ p m)
     (hR : IsProfiniteRing R) (N : ℕ) :
     Finite (R ⧸ span {((N ! : ℕ) : R)}) ∧
       IsTameAtLevel (quotientNatMap σ N !) p (mk (span {((N ! : ℕ) : R)}) m) :=
   ⟨hR.finite_quotient_natCast (factorial_ne_zero N), isTameAtLevel_quotientNatMap h_tame _⟩
 
-/-- The orbit product that vanishes at the nonzero iterates in the given interval.
-Rewritten from `New.IsTameAtLevel.exists_smul_mem_span_fixedPoints`. -/
+/-- The orbit product that vanishes at the nonzero iterates in the given interval. -/
 def tameOrbitProduct (σ : R →+* R) (p : ℕ) (u : ℕ → R) : ℕ → R :=
   ∏ i ∈ Ioo 0 p, ((σ ^ i) (u i) • 1 - (fun z ↦ (σ ^ z) (u i)))
 
-/-- The zeroth value of the orbit product clears denominators in the span of fixed points.
-Rewritten from `New.IsTameAtLevel.exists_smul_mem_span_fixedPoints`. -/
+/-- The zeroth value of the orbit product clears denominators in the span of fixed points. -/
 lemma IsTameAtLevel.tameOrbitProduct_spec (h_tame : IsTameAtLevel σ p m)
     (τ : V →ₛₗ[σ] V) (hτ : ∀ v : V, τ^[p] v = v) (P : Ideal R) [hP : IsPrime P]
     (u : ℕ → R) (hu : ∀ i : ℕ, 0 < i → i < p → (σ ^ i) (u i) - u i ∉ P) :
@@ -436,13 +426,12 @@ lemma IsTameAtLevel.exists_smul_mem_span_fixedPoints (h_tame : IsTameAtLevel σ 
 
 /-! ### Hilbert 90 and norms at level `m` -/
 
-/-- The norm of the element that separates the specified prime conditions.
-Rewritten from `New.IsTameAtLevel.exists_fixed_separating`. -/
+/-- The norm of the element that separates the specified prime conditions. -/
 def tameNormSeparator (σ : R →+* R) (p : ℕ) (d y : R) : R :=
   ∏ i ∈ range p, (σ ^ i) ((1 - d) * (1 - d * y))
 
-/-- The separating norm is fixed, vanishes modulo the level, and is one modulo the selected ideal.
-Rewritten from `New.IsTameAtLevel.exists_fixed_separating`. -/
+/-- The separating norm is fixed, vanishes modulo the level, and is one modulo the selected
+ideal. -/
 lemma IsTameAtLevel.tameNormSeparator_spec (h_tame : IsTameAtLevel σ p m)
     {d : R} (hd : m ∣ 1 - d) {M : Ideal R} (hM : ∀ i : ℕ, (σ ^ i) d ∈ M)
     (l : ℕ) (y : R) (hy_mul : d ^ (l + 1) * y = d ^ l) :
@@ -482,15 +471,13 @@ lemma IsTameAtLevel.exists_fixed_separating (h_tame : IsTameAtLevel σ p m)
   have hy_mul : d ^ (l + 1) * y = d ^ l := by simpa [smul_eq_mul] using hy
   exact ⟨tameNormSeparator σ p d y, h_tame.tameNormSeparator_spec hd hM l y hy_mul⟩
 
-/-- Assemble a matrix by taking column `j` from the fixed matrix indexed by `f j`.
-Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+/-- Assemble a matrix by taking column `j` from the fixed matrix indexed by `f j`. -/
 def fixedMatrixByColumns {k : ℕ} (G : Fin k → Matrix n n R) (f : n → Fin k) :
     Matrix n n R :=
   of fun i j ↦ G (f j) i j
 
 omit [DecidableEq n] in
-/-- The new matrix is fixed because the semilinear action operates column by column.
-Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+/-- The new matrix is fixed because the semilinear action operates column by column. -/
 lemma fixedMatrixByColumns_fixed {k : ℕ} {c : Matrix n n R}
     {τ : Matrix n n R →ₛₗ[σ] Matrix n n R}
     (hτ : ∀ v : Matrix n n R, τ v = c * v.map σ)
@@ -499,7 +486,7 @@ lemma fixedMatrixByColumns_fixed {k : ℕ} {c : Matrix n n R}
   (hτ _).trans <| ext fun i j ↦ congrFun₂ ((hτ _).symm.trans (hG (f j))) i j
 
 /-- A fixed spanning combination of the identity ensures that at least one column choice has
-determinant outside the prime. Rewritten from `New.IsTameAtLevel.exists_fixed_det_notMem`. -/
+determinant outside the prime. -/
 lemma exists_fixedMatrixByColumns_det_notMem {k : ℕ}
     (P : Ideal R) [P.IsPrime] {r : R} (hr : r ∉ P) (s : Fin k → R) (G : Fin k → Matrix n n R)
     (hG : ∑ i : Fin k, s i • G i = r • 1) :
@@ -539,19 +526,16 @@ lemma IsTameAtLevel.exists_fixed_det_notMem (h_tame : IsTameAtLevel σ p m) {c :
   obtain ⟨f, hf⟩ := exists_fixedMatrixByColumns_det_notMem P hr s H hG
   exact ⟨fixedMatrixByColumns H f, fixedMatrixByColumns_fixed hτ H (fun i ↦ (G i).prop) f, hf⟩
 
-/-- Average the trace-one matrix along the semilinear orbit.
-Rewritten from `New.IsTameAtLevel.exists_fixed_eq_one_add_smul`. -/
+/-- Average the trace-one matrix along the semilinear orbit. -/
 def tameAverage (τ : Matrix n n R →ₛₗ[σ] Matrix n n R) (p : ℕ) (e : R) : Matrix n n R :=
   ∑ i ∈ range p, τ^[i] (e • 1)
 
-/-- The term multiplied by the level in the congruence for the orbit average.
-Rewritten from `New.IsTameAtLevel.exists_fixed_eq_one_add_smul`. -/
+/-- The term multiplied by the level in the congruence for the orbit average. -/
 def tameAverageCorrection (τ : Matrix n n R →ₛₗ[σ] Matrix n n R) (p : ℕ)
     (e w : R) (Y : Matrix n n R) : Matrix n n R :=
   w • 1 + ∑ i ∈ range p, (σ ^ i) e • (fun v : Matrix n n R ↦ Y + τ v)^[i] 0
 
-/-- The average is fixed and congruent to the identity by the stated correction.
-Rewritten from `New.IsTameAtLevel.exists_fixed_eq_one_add_smul`. -/
+/-- The average is fixed and congruent to the identity by the stated correction. -/
 lemma IsTameAtLevel.tameAverage_spec (h_tame : IsTameAtLevel σ p m)
     {c Y : Matrix n n R} (hY : c = 1 + m • Y) {τ : Matrix n n R →ₛₗ[σ] Matrix n n R}
     (hτ : ∀ v : Matrix n n R, τ v = c * v.map σ) (hτ_period : ∀ v : Matrix n n R, τ^[p] v = v)
@@ -648,20 +632,17 @@ lemma IsTameAtLevel.hilbert90_gl_of_isArtinianRing (h_tame : IsTameAtLevel σ p 
     simpa [← eq_zero_iff_mem, RingHom.map_det, g.map_sub, hN_one, map_smul'] using hvM
   exact hmax ⟨h_fixed, _, h_cong⟩ h_le h_mem hgM
 
-/-- Apply the supplied algebra map entrywise to a family of residue matrices.
-Rewritten from `New.IsTameAtLevel.hilbert90_gl`. -/
+/-- Apply the supplied algebra map entrywise to a family of residue matrices. -/
 def factorialMatrixLimit (Λ : FactorialResidues R →ₐ[R] R) :
     (∀ N : ℕ, Matrix n n (R ⧸ span {(N ! : R)})) →ₐ[R] Matrix n n R :=
   Λ.mapMatrix.comp (piAlgEquiv (n := n) R).symm.toAlgHom
 
-/-- Assemble invertible residue matrices into an invertible matrix over the ring.
-Rewritten from `New.IsTameAtLevel.hilbert90_gl`. -/
+/-- Assemble invertible residue matrices into an invertible matrix over the ring. -/
 def factorialGLLimit (Λ : FactorialResidues R →ₐ[R] R)
     (k : ∀ N : ℕ, GL n (R ⧸ span {(N ! : R)})) : GL n R :=
   (piUnits.symm k).map (factorialMatrixLimit Λ (n := n)).toRingHom.toMonoidHom
 
-/-- The lift of the residue solutions satisfies the Hilbert 90 equality and the level congruence.
-Rewritten from `New.IsTameAtLevel.hilbert90_gl`. -/
+/-- The lift of the residue solutions satisfies the Hilbert 90 equality and the level congruence. -/
 lemma factorialGLLimit_spec (Λ : FactorialResidues R →ₐ[R] R)
     (hΛ : Semiconj Λ (Pi.map fun N : ℕ ↦ quotientNatMap σ N !) σ)
     (c : GL n R)
@@ -723,8 +704,7 @@ lemma IsTameAtLevel.hilbert90_gl (h_tame : IsTameAtLevel σ p m)
   obtain ⟨h_cob, h_level⟩ := factorialGLLimit_spec Λ hΛ c k W hk hW
   exact ⟨factorialGLLimit Λ k, factorialMatrixLimit Λ W, h_cob, h_level⟩
 
-/-- The determinant of a one-dimensional matrix solution is a unit solution.
-Rewritten from `New.IsTameAtLevel.hilbert90_unit`. -/
+/-- The determinant of a one-dimensional matrix solution is a unit solution. -/
 lemma hilbert90Det_spec (a : Rˣ) (k : GL Unit R) (W : Matrix Unit Unit R)
     (hk : (diagGL fun _ : Unit ↦ a).val * k.val.map σ = k.val)
     (hW : k.val = 1 + m • W) : m ∣ (k.det : R) - 1 ∧ (a : R) * σ k.det = k.det := by
@@ -814,15 +794,13 @@ lemma IsTameAtLevel.exists_norm_of_finite (h_tame : IsTameAtLevel σ p m) [Finit
   rw [← h_norm_coe, hz]
   exact hx.unit_spec
 
-/-- Search an ordered list of units for a norm witness satisfying the two congruences.
-Rewritten from `New.IsTameAtLevel.exists_norm_of_finite`. -/
+/-- Search an ordered list of units for a norm witness satisfying the two congruences. -/
 def normWitnessOfList [DecidableEq R] [DecidableRel (fun a b : R ↦ a ∣ b)]
     (σ : R →+* R) (p : ℕ) (m x : R) (units : List Rˣ) : Option Rˣ :=
   units.find? fun z ↦ decide
     (m ∣ (z : R) - 1 ∧ m ∣ (↑z⁻¹ : R) - 1 ∧ ∏ i ∈ range p, (σ ^ i) z = x)
 
-/-- The result of the finite search is a norm witness with the required congruences.
-Rewritten from `New.IsTameAtLevel.exists_norm_of_finite`. -/
+/-- The result of the finite search is a norm witness with the required congruences. -/
 lemma normWitnessOfList_spec [DecidableEq R] [DecidableRel (fun a b : R ↦ a ∣ b)]
     {units : List Rˣ} {z : Rˣ} (hz : normWitnessOfList σ p m x units = some z) :
     m ∣ (z : R) - 1 ∧ m ∣ (↑z⁻¹ : R) - 1 ∧ ∏ i ∈ range p, (σ ^ i) z = x := by
@@ -831,8 +809,7 @@ lemma normWitnessOfList_spec [DecidableEq R] [DecidableRel (fun a b : R ↦ a �
   have h_found : units.find? test = some z := hz
   exact of_decide_eq_true (List.find?_some (p := test) h_found)
 
-/-- An exhaustive list always contains a witness when the finite norm theorem applies.
-Rewritten from `New.IsTameAtLevel.exists_norm_of_finite`. -/
+/-- An exhaustive list always contains a witness when the finite norm theorem applies. -/
 lemma IsTameAtLevel.exists_normWitnessOfList [Finite R] [DecidableEq R]
     [DecidableRel (fun a b : R ↦ a ∣ b)]
     (h_tame : IsTameAtLevel σ p m) (hx : IsUnit x) (hσx : σ x = x) (hx_one : m ∣ x - 1)
@@ -844,14 +821,12 @@ lemma IsTameAtLevel.exists_normWitnessOfList [Finite R] [DecidableEq R]
     exact ((List.find?_eq_none.mp h) z (h_units z) (decide_eq_true hz)).elim
   | some z => rfl
 
-/-- Lift the supplied family of unit norm solutions along the algebra map.
-Rewritten from `New.IsTameAtLevel.exists_prod_range_pow_apply_eq`. -/
+/-- Lift the supplied family of unit norm solutions along the algebra map. -/
 def factorialUnitLimit (Λ : FactorialResidues R →ₐ[R] R)
     (z : ∀ N : ℕ, (R ⧸ span {(N ! : R)})ˣ) : Rˣ :=
   (piUnits.symm z).map Λ
 
-/-- The lift retains the two congruences and the norm equation.
-Rewritten from `New.IsTameAtLevel.exists_prod_range_pow_apply_eq`. -/
+/-- The lift retains the two congruences and the norm equation. -/
 lemma factorialUnitLimit_norm_spec (Λ : FactorialResidues R →ₐ[R] R)
     (hΛ : Semiconj Λ (Pi.map fun N : ℕ ↦ quotientNatMap σ N !) σ)
     (z : ∀ N : ℕ, (R ⧸ span {(N ! : R)})ˣ)

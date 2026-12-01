@@ -219,8 +219,8 @@ abbrev levelIndex (z : Bool) (a b : ℕ) : ℂ := ((nodeLevel ϑ (z, a, b)).inde
 /-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
 `(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
 abbrev GridLevelForm (i : ℕ) :
-    Submodule ℂ (Form (E := D.E) (gridSpace 0 true 0 i) (gridKernel true 0 i true)) :=
-  levelSpace ((D.gridSpace 0 true 0 i).formRep (D.gridKernel true 0 i true))
+    Submodule ℂ ((D.gridSpace 0 true 0 i).Form (D.gridKernel true 0 i true)) :=
+  (D.gridSpace 0 true 0 i).levelFormSubmodule (D.gridKernel true 0 i true)
     (principalLevel (D.GridIndex true 0 i) D.gridLevelGen)
 
 /-! ### Edges and identifications of spaces -/

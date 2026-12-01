@@ -1060,13 +1060,11 @@ lemma p_pow_mul_z_pow_div_mem_liftIdeal {S : PairingSide O} {r c n ω : ℕ} {j 
     (by simpa using h_traded)
     (by rw [padicValNat_mul_div_factorial])
 
-/-- A starting exponent from the ramification index and the two available powers in the ideals.
-Rewritten from `exists_forall_z_pow_mem_liftIdeal`. -/
+/-- A starting exponent from the ramification index and the two available powers in the ideals. -/
 def initialLiftIdealExponent (S : PairingSide O) (κ : ℕ) : ℕ :=
   k.e * (S.extensionLattice.jumpBound + κ)
 
-/-- The power of `z` with the starting exponent belongs to every lift ideal.
-Rewritten from `exists_forall_z_pow_mem_liftIdeal`. -/
+/-- The power of `z` with the starting exponent belongs to every lift ideal. -/
 lemma initialLiftIdealExponent_spec (S : PairingSide O) (κ : ℕ) (i : Letter) :
     k.z.val ^ S.initialLiftIdealExponent κ ∈ S.liftIdeal (p ^ κ) 0 i := by
   -- By `frame_theorem`, `τ ^ jumpBound` multiplies `ainfLattice` into `kisinAinf`; the lift of
@@ -1105,15 +1103,13 @@ lemma initialLiftIdealExponent_spec (S : PairingSide O) (κ : ℕ) (i : Letter) 
   · omega
 
 open scoped Classical in
-/-- The least power of the chart coordinate which belongs to every lift ideal at this modulus.
-Rewritten from `New.Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal`. -/
+/-- The least power of the chart coordinate which belongs to every lift ideal at this modulus. -/
 noncomputable def liftIdealExponent (S : PairingSide O) (κ : ℕ) : ℕ :=
   Nat.find (show ∃ a : ℕ, ∀ i : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 i from
     ⟨S.initialLiftIdealExponent (κ + 1), S.initialLiftIdealExponent_spec (κ + 1)⟩)
 
 open scoped Classical in
-/-- The least power belongs to every lift ideal and satisfies the jump bound.
-Rewritten from `New.Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal`. -/
+/-- The least power belongs to every lift ideal and satisfies the jump bound. -/
 lemma liftIdealExponent_spec {S : PairingSide O} {ω : ℕ}
     (h_jumps : ∀ i : Letter, ∀ u ∈ S.jumpSet i, u ≤ ω) (κ : ℕ) :
     let a := S.liftIdealExponent κ
@@ -1210,20 +1206,18 @@ lemma killsCokernel_of_isUnramified {S : PairingSide O} {i : Letter} (s t : ℕ)
   grw [add_tsub_le_assoc]
   exact ⟨t.choose m, by ring⟩
 
-/-- The accumulated cost of stepping back through `J` letters.
-Rewritten from `exists_p_pow_mul_z_pow_mem_liftIdeal_and_le`. -/
+/-- The accumulated cost of stepping back through `J` letters. -/
 def stepBackPrimeExponent (k : KummerChart Γ) (ω J : ℕ) : ℕ :=
   J * (k.differentBound * ω + padicValNat p ω.factorial)
 
-/-- The exponent left after removing a Frobenius factor at each step.
-Rewritten from `exists_p_pow_mul_z_pow_mem_liftIdeal_and_le`. -/
+/-- The exponent left after removing a Frobenius factor at each step. -/
 def stepBackRootExponent (p ω : ℕ) : ℕ → ℕ → ℕ
   | 0, a => a
   | J + 1, a => (stepBackRootExponent p ω J a + ω) / p
 
 /-- If `z ^ a` lies in the lift ideals at all letters and the next `J` letters have jumps at
 most `ω`, the exponents obtained by stepping back lie in the lift ideal at `i` and satisfy the
-geometric bound. Rewritten from `exists_p_pow_mul_z_pow_mem_liftIdeal_and_le`. -/
+geometric bound. -/
 lemma stepBackExponents_spec {S : PairingSide O} {r a ω J : ℕ}
     (ha_mem : ∀ j : Letter, k.z.val ^ a ∈ S.liftIdeal r 0 j) {i : Letter}
     (h_next : ∀ t ∈ Finset.Icc 1 J, ∀ u ∈ S.jumpSet ((k.letterFrob ^ t) i), u ≤ ω) :

@@ -23,39 +23,41 @@
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
-| `lastPathKernel` | Determinant.AuxiliaryForms.LastPath:704 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
-| `IsJointlyInvariant` | Foundation.Objects.LiftChains:175 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
-| `chain` | Foundation.Objects.LiftChains:67 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
-| `doubleLiftChain` | Foundation.Objects.LiftChains:148 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
-| `kernelProduct` | Foundation.Objects.LiftChains:194 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
-| `tensorChainEvaluation` | Foundation.Objects.LiftChains:161 | Fix `φ` and `g`. |
-| `twoKernelAction` | Foundation.Objects.LiftChains:154 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
-| `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:231 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
+| `lastPathKernel` | Determinant.AuxiliaryForms.LastPath:705 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
+| `IsJointlyInvariant` | Foundation.Objects.LiftChainsCore:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
+| `chain` | Foundation.Objects.LiftChainsCore:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
+| `doubleLiftChain` | Foundation.Objects.LiftChainsCore:136 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
+| `kernelProduct` | Foundation.Objects.LiftChainsCore:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
+| `tensorChainEvaluation` | Foundation.Objects.LiftChainsCore:149 | Fix `φ` and `g`. |
+| `twoKernelAction` | Foundation.Objects.LiftChainsCore:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
+| `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLiftCore:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
 | `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `Kernel.raises` | UpperBound.Kernels.ThetaLiftGauge:73 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
-| `chainOfTensor` | UpperBound.Objects.Columns:1019 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
-| `liftKernel` | UpperBound.Objects.Columns:877 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `chainOfTensor` | UpperBound.Objects.ColumnLiftData:768 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
+| `liftKernel` | UpperBound.Objects.ColumnLiftData:640 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 
-### 2. 中心に依存する New の宣言（推移的）：240（New 全体 11419 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：238（New 全体 11427 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
 | `OneLift.HeckeValues` | 57 | 177 | 32% |
 | `UpperBound.Divisibility` | 50 | 327 | 15% |
 | `Determinant.AuxiliaryForms` | 23 | 371 | 6% |
-| `Reduction.ShortAndEnough` | 14 | 32 | 44% |
 | `UpperBound.Objects` | 14 | 258 | 5% |
-| `Foundation.Objects` | 14 | 441 | 3% |
+| `Foundation.Objects` | 14 | 443 | 3% |
 | `UpperBound.Seesaw` | 13 | 487 | 3% |
 | `Determinant.Twist` | 12 | 42 | 29% |
 | `OneLift.TwistRatios` | 11 | 27 | 41% |
 | `UpperBound.Kernels` | 8 | 80 | 10% |
 | `Congruences.Selmer` | 7 | 539 | 1% |
+| `Reduction.NormalizedPoincare` | 7 | 7 | 100% |
 | `Main` | 5 | 5 | 100% |
+| `Reduction.TheoremA` | 4 | 4 | 100% |
 | `Congruences.FitTwistsExist` | 4 | 20 | 20% |
 | `Reduction.OneSidedBound` | 4 | 9 | 44% |
 | `Reduction.MainInequality` | 1 | 1 | 100% |
-| `UpperBound.Size` | 1 | 127 | 1% |
+| `Reduction.RamifiedSources` | 1 | 15 | 7% |
+| `UpperBound.Size` | 1 | 134 | 1% |
 | `OneLift.ComparisonHeights` | 1 | 39 | 3% |
 | `Congruences.GaloisRepresentations` | 1 | 199 | 1% |
 
@@ -63,13 +65,13 @@
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:877 | 55 | 101 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
-| 鎖 | `chain` | Foundation.Objects.LiftChains:67 | 16 | 59 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | Foundation.Objects.LiftChains:194 | 7 | 39 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1024 | 13 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
-| 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:179 | 21 | 61 | A(a)、A(b)、B、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:231 | 2 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.pairLift` | OneLift.HeckeValues.CharacterLift:287 | 31 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.ColumnLiftData:640 | 55 | 99 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 鎖 | `chain` | Foundation.Objects.LiftChainsCore:55 | 16 | 59 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | Foundation.Objects.LiftChainsCore:181 | 7 | 39 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 合成持ち上げ | `compositeLift` | UpperBound.Objects.ColumnLiftData:773 | 13 | 29 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:180 | 21 | 59 | A(a)、A(b)、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLiftCore:181 | 2 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.pairLift` | OneLift.HeckeValues.CharacterLiftCore:237 | 31 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
 | 行列式の側の持ち上げ | `DescentPair.thetaLift` | Determinant.Norms.AdjointThetaLift:159 | 20 | 130 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
@@ -88,7 +90,7 @@
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 21 |
 | A(a) | `span_short_integralRamified_eq_top` | ○ | 30 |
 | A(b) | `indexLe_normalizedPoincare` | ○ | 34 |
-| B | `enough_forms` | ○ | 30 |
+| B | `exists_le_finrank_iSup_map_goodPoincare` | — | 1 |
 | 下界 C | `integral_forms_long` | ○ | 30 |
 | 主不等式 | `star_inequality` | ○ | 34 |
 
@@ -96,9 +98,9 @@
 
 Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`, `ψ' o` at the finite places), let `c ≠ 0` and 
 
-これに依存する New の宣言：33。フォルダ：`Reduction.ShortAndEnough`（13）、`UpperBound.Seesaw`（10）、`Main`（5）、`Reduction.OneSidedBound`（4）、`Reduction.MainInequality`（1）
+これに依存する New の宣言：31。フォルダ：`UpperBound.Seesaw`（10）、`Reduction.NormalizedPoincare`（7）、`Main`（5）、`Reduction.TheoremA`（4）、`Reduction.OneSidedBound`（4）、`Reduction.MainInequality`（1）
 
 直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:921）、`_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_zero_of_liftInPairs_eq_zero`（UpperBound.Seesaw.UnfoldingStages:971）
 
-主な部品のうち依存するもの：A(a)、A(b)、B、主不等式
+主な部品のうち依存するもの：A(a)、A(b)、主不等式
 

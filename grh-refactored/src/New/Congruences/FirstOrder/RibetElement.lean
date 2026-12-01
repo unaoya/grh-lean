@@ -202,8 +202,7 @@ lemma IsLatticeIn.det_one_sub {O : CoeffRing ℓ} {R : GalRep ℓ D.E n}
   rw [Finsupp.linearCombination_single, neg_one_smul, neg_sub, ← hF, ← map_one F, ← map_sub]
   exact (hF_det _).1
 
-/-- Sum the defects of the local lattices of `T` above `ℓ`.
-Rewritten from `New.Selmer.exists_length_le_loss_add_crystallineSelmerLength`. -/
+/-- Sum the defects of the local lattices of `T` above `ℓ`. -/
 noncomputable def mainLatticeDefect {O : CoeffRing ℓ} (T : AbsGal D →* Matrix r r O)
     (F : ∀ v : placesDividing D.E ℓ, Filter (decompGroup (AbsGal D) (placeOver v.val)))
     (C : ∀ v : placesDividing D.E ℓ, decompGroup (AbsGal D) (placeOver v.val) → O[X] → Prop)
@@ -211,8 +210,7 @@ noncomputable def mainLatticeDefect {O : CoeffRing ℓ} (T : AbsGal D →* Matri
   ∑ v : placesDividing D.E ℓ,
     Lift.dualDefect (InClass (F v) (C v) (U v)) (localLattice T v).tateDual
 
-/-- The natural length bound is the defect plus the crystalline Selmer length.
-Rewritten from `New.Selmer.exists_length_le_loss_add_crystallineSelmerLength`. -/
+/-- The natural length bound is the defect plus the crystalline Selmer length. -/
 noncomputable def mainLatticeSelmerBound {O : CoeffRing ℓ}
     (T : AbsGal D →* Matrix r r O) (Q : Finset (FinPlace D.E)) (γ : AbsGal D) (loss : ℕ∞) : ℕ :=
   (loss + crystallineSelmerLength T Q γ).toNat
@@ -231,8 +229,7 @@ most `sel < ∞`. Then the cocycles of `T` in `Frac(O) / O` that obey the relati
 `u x g - 1` and vanish at the `τ j`, the inverses of their conjugates and `γ` have length at most a
 number `b₀ = lossT + selT`, where the loss `lossT` (in the proof, the sum of the defects of `T`
 above `ℓ`) and the colengths modulo `ℓ ^ ν` (`crystallineColength`) of the characters `O(-e)`,
-`e < t`, have normalised sum at most `card r * localDefectBound D ℓ`.
-Rewritten from `New.Selmer.exists_length_le_loss_add_crystallineSelmerLength`. -/
+`e < t`, have normalised sum at most `card r * localDefectBound D ℓ`. -/
 lemma mainLatticeSelmerBound_spec {ν : ℕ} {w : K → FinPlace D.E}
     {τ φ : K → AbsGal D} {O : CoeffRing ℓ} (hw : IsTameGeneratorFamily ν w τ φ)
     {t : ℕ} {Q : Finset (FinPlace D.E)} {T : AbsGal D →* Matrix r r O}
@@ -307,8 +304,7 @@ divisible coefficients have length at most `sel < ∞`. Then the determinants `d
 `S` and vanish on `𝓧`, and there is one `f ∈ S`, the Ribet element, that multiplies each of them
 into `𝒥`, has on `𝓧` no monomial properly dividing `∏ X j`, and whose coefficient `d` of `∏ X j` at
 `π` satisfies `v(d) + 2 v(N) ≤ sel + 2 t' ram + r' loc + e_ℓ`, with the explicit bounds
-`loc = localDefectBound D ℓ` and `e_ℓ = denominatorError D ℓ`.
-Rewritten by projecting the two properties of each lattice model. -/
+`loc = localDefectBound D ℓ` and `e_ℓ = denominatorError D ℓ`. -/
 lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
     [PadicIso ℓ] {V : DescentPair D.E r n}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}

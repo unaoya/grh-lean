@@ -652,13 +652,12 @@ lemma notMem_inertia_of_comap_ne {u : FinPlace E'} (h_moved : u.comap σ ≠ u) 
   have h_diff : RingOfIntegers.mapRingHom (σ : E' →+* E') x - x ∈ u.asIdeal := h_inertia x
   simpa using u.asIdeal.add_mem_iff_right (b := x) h_diff
 
-/-- Base change of the skew-unit generator. Rewritten from `exists_intAdeleMap_eq_isUnit_sub_star`. -/
+/-- Base change of the skew-unit generator. -/
 noncomputable def baseChangeSkewUnit (E' : Type) [Field E'] [CMType E'] [Algebra E E']
     (ζ : 𝓞 E) : Ô E' := intAdeleMap (algebraMap E E') (skewUnitAdele ζ)
 
 variable (σ) in
-/-- The adelic generator is fixed by Galois and has unit skew difference.
-Rewritten from `exists_intAdeleMap_eq_isUnit_sub_star`. -/
+/-- The adelic generator is fixed by Galois and has unit skew difference. -/
 lemma baseChangeSkewUnit_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
     intAdeleMap σ (baseChangeSkewUnit E' ζ) = baseChangeSkewUnit E' ζ ∧
       IsUnit (baseChangeSkewUnit E' ζ - star (baseChangeSkewUnit E' ζ)) := by

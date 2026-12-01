@@ -16,8 +16,12 @@
  },
  "B": {
   "label": "B 十分な数",
-  "name": "New.Data.enough_forms",
-  "group": "上界"
+  "name": "New.Data.exists_le_finrank_iSup_map_goodPoincare",
+  "group": "上界",
+  "editions": {
+   "grh": "New.Data.enough_forms"
+  },
+  "note": "印 snap-20261201-4 で、enough_forms（dim T > 0 と個数の評価の組）が消え、定理 B は正規化しない写像 goodPoincare の像の次元の評価になった。dim T > 0 は targetDim_pos"
  },
  "seesaw": {
   "label": "シーソー恒等式",

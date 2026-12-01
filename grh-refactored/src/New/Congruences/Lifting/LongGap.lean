@@ -207,13 +207,11 @@ lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) (i : k.Letter)
     simp [shiftedStdOrders, stdOrders, hl]
   rwa [valueAt_smul_sub h_value hμ_form, h_exponent, valueAt_zero]
 
-/-- The coefficient of `E ^ n` is the constant remainder after taking `n` successive quotients.
-Rewritten from `New.Lift.KummerChart.exists_expansion_pow_E`. -/
+/-- The coefficient of `E ^ n` is the constant remainder after taking `n` successive quotients. -/
 noncomputable def expansionPowECoeff (s : k.S) (n : ℕ) : WittFq k.f :=
   (k.weierstrassRemainder 0 ((k.weierstrassQuotient 0)^[n] s)).coeff 0
 
-/-- The finite expansion of an element of an unramified chart with its iterated quotient.
-Rewritten from `New.Lift.KummerChart.exists_expansion_pow_E`. -/
+/-- The finite expansion of an element of an unramified chart with its iterated quotient. -/
 lemma expansionPowECoeff_spec (hk : k.IsUnramified) (s : k.S) (N : ℕ) :
     s = ∑ n ∈ range N, k.E ^ n * (expansionPowECoeff s n : k.S) +
       k.E ^ N * (k.weierstrassQuotient 0)^[N] s := by
@@ -287,8 +285,7 @@ lemma JumpLattice.frobEUnit_zpow_natCast_smul (a n : ℕ) :
   rw [zpow_natCast, frobEUnit_pow_smul]
   rfl
 
-/-- The successive products of monic polynomials implementing the depth shift.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_isMonicOfDegree_aeval_smul_mem`. -/
+/-- The successive products of monic polynomials implementing the depth shift. -/
 noncomputable def JumpLattice.monicDepthPolynomial (p s g : ℕ) : ℕ → ℤ[X]
   | 0 => X ^ s
   | l + 1 =>
@@ -300,8 +297,7 @@ noncomputable def JumpLattice.monicDepthPolynomial (p s g : ℕ) : ℕ → ℤ[X
 by `t` to the power `-u - s` for `a = 0` and `-u` for the other `a`. The polynomial `f
 = monicDepthPolynomial p s g l` is monic of degree `s + g * ∑ j < l, p ^ j`.
 The vector `f(E) • y` has orders `g - u` at `φ^a E` for
-`a < l` and `-u` for `a ≥ l`.
-Rewritten from `New.Lift.KummerChart.JumpLattice.exists_isMonicOfDegree_aeval_smul_mem`. -/
+`a < l` and `-u` for `a ≥ l`. -/
 lemma JumpLattice.monicDepthPolynomial_spec (hk : k.IsUnramified) {s : ℕ} (g l : ℕ)
     {y : L.Ambient} (hy : y ∈ L.withOrders i (raisedOrdersAtZero (-s))) :
     (monicDepthPolynomial p s g l).IsMonicOfDegree (s + g * ∑ t ∈ range l, p ^ t) ∧

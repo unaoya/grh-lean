@@ -16,6 +16,8 @@ this condition, the value at `v` does not depend on the choice of representative
 ## Main definitions and results
 
 * `New.levelSpace`: the vectors on which `K` acts through a character `χ`.
+* `New.projectedLevelSpace`: the image of an idempotent acting on the vectors of level `K`
+  and character `χ`.
 * `New.heckeFun`, `New.heckeCoset`: the operator `∑ f(g) π(g)` over chosen representatives of
   `G / K`, and its value on the indicator function of a double coset `K g K`.
 * `New.classAut`, `New.classSum`: the stabiliser `Γ ∩ g K g⁻¹`, and the sum over `Γ \ G / K`
@@ -82,6 +84,24 @@ def levelSpace (χ : K →* A := 1) : Submodule A W where
   zero_mem' k := by rw [map_zero, smul_zero]
   smul_mem' a v hv k := by rw [map_smul, hv k, smul_comm]
 
+/-- The image of an idempotent endomorphism of the submodule of vectors of level `K` and
+character `χ`. The abbreviation retains the submodule operations of `P.range`. -/
+abbrev projectedLevelSpace (χ : K →* A) (P : Module.End A (levelSpace π K χ))
+    (_hP : IsIdempotentElem P) : Submodule A (levelSpace π K χ) :=
+  P.range
+
+/-- The type of vectors of level `K` and character `χ` fixed by `P`.
+The abbreviation inherits the instances of the carrier of `projectedLevelSpace`. -/
+abbrev ProjectedLevelForm (χ : K →* A) (P : Module.End A (levelSpace π K χ))
+    (hP : IsIdempotentElem P) : Type _ :=
+  ↥(projectedLevelSpace π K χ P hP)
+
+/-- A level vector `y` belongs to the image of the idempotent `P` exactly when `P y = y`. -/
+lemma mem_projectedLevelSpace_iff {χ : K →* A} {P : Module.End A (levelSpace π K χ)}
+    (hP : IsIdempotentElem P) {y : ↥(levelSpace π K χ)} :
+    y ∈ projectedLevelSpace π K χ P hP ↔ P y = y :=
+  LinearMap.IsIdempotentElem.mem_range_iff hP
+
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
 (zero if infinitely many terms are nonzero). Let f be right K-invariant and supported on finitely
 many cosets gK. On a vector fixed by K the value does not depend on the representatives
@@ -111,6 +131,26 @@ lemma map_mem_levelSpace_of_commute {χ : K →* A} {v : W} {a : W →ₗ[A] W}
     a v ∈ levelSpace π K χ := by
   intro k
   rw [show π k (a v) = a (π k v) from LinearMap.congr_fun (h_comm k).eq v, hv k, map_smul]
+
+/-- If `J ≤ K`, the linear inclusion `levelSpace π K χ →ₗ[A] levelSpace π J (χ|_J)`
+sends a vector to itself with the restricted level. The character `χ|_J` is the pullback of
+`χ` along `J ↪ K`. -/
+def levelSpaceInclusion {J : Subgroup G} {χ : K →* A} (hJK : J ≤ K) :
+    levelSpace π K χ →ₗ[A] levelSpace π J (χ.comp (Subgroup.inclusion hJK)) :=
+  Submodule.inclusion fun _ hv j ↦ hv (Subgroup.inclusion hJK j)
+
+/-- Forgetting the level after restriction gives the original vector in the ambient module. -/
+@[simp]
+lemma subtype_comp_levelSpaceInclusion {J : Subgroup G} {χ : K →* A} (hJK : J ≤ K) :
+    (levelSpace π J (χ.comp (Subgroup.inclusion hJK))).subtype ∘ₗ
+      levelSpaceInclusion (π := π) hJK = (levelSpace π K χ).subtype := rfl
+
+/-- Two successive restrictions of level and character agree with restriction to the smallest
+level in one step. -/
+lemma levelSpaceInclusion_comp {I J : Subgroup G} {χ : K →* A} (hIJ : I ≤ J) (hJK : J ≤ K) :
+    levelSpaceInclusion (π := π) (χ := χ.comp (Subgroup.inclusion hJK)) hIJ ∘ₗ
+      levelSpaceInclusion (π := π) hJK =
+    levelSpaceInclusion (π := π) (χ := χ) (hIJ.trans hJK) := rfl
 
 @[simp]
 lemma mem_classAut {g γ : G} : γ ∈ classAut Γ K g ↔ γ ∈ Γ ∧ g⁻¹ * γ * g ∈ K := by simp [classAut]

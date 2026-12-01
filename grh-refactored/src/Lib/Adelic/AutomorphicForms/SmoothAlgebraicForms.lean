@@ -82,6 +82,25 @@ def smoothFormRep : Representation ℂ G (SmoothForm e ρ) :=
 
 end SmoothForms
 
+section AlgebraicForms
+
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+  (V : Space E n 1) (κ : Weight E)
+
+/-- Algebraic modular forms of weight κ on a definite space V: functions f on G_f with open
+right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`. -/
+def Space.AlgebraicForm : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
+  SmoothForm V.embFin (V.weightRep κ.1 κ.2)
+
+/-- The representation of the finite adelic unitary group on forms of weight κ on V by right
+translation. -/
+@[simps! -fullyApplied apply_apply_coe]
+def Space.formTranslation : Representation ℂ (Gf E n) (V.AlgebraicForm κ) :=
+  (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)).subrepresentation (V.AlgebraicForm κ) fun a φ hφ ↦
+    (smoothFormRep V.embFin (weightRep κ.1 κ.2 V) a ⟨φ, hφ⟩).property
+
+end AlgebraicForms
+
 /-!
 ## Algebraic forms and a p-adic gauge of their values
 
@@ -108,13 +127,13 @@ variable (n) in
 the finite adelic unitary group with φ(γg) = ρ(γ)φ(g) for rational γ whose stabiliser under right
 translation is open. -/
 abbrev AlgForm : Submodule ℂ (Gf E n → WeylIndex n κ → ℂ) :=
-  SmoothForm (stdSpace E n).embFin (weightRep κ e (stdSpace E n))
+  (stdSpace E n).AlgebraicForm (κ, e)
 
 /-- The representation of the finite adelic unitary group on the space of algebraic forms of
 weight (κ,e), by right translation. -/
 abbrev algFormRep :
-    Representation ℂ (Gf E n) (SmoothForm (stdSpace E n).embFin (weightRep κ e (stdSpace E n))) :=
-  smoothFormRep (stdSpace E n).embFin (weightRep κ e (stdSpace E n))
+    Representation ℂ (Gf E n) (AlgForm n κ e) :=
+  (stdSpace E n).formTranslation (κ, e)
 
 /-- The gauge of ξ at g: the largest p-adic absolute value of a coordinate of g⁻¹·ι(ξ), where
 ι = `ιₚ` maps ℂ to the p-adic field and g⁻¹ acts in weight (κ, e), at τ through the p-adic
@@ -194,23 +213,6 @@ section SmoothFormPairing
 
 variable {E : Type} {n : Type} [Field E] [CMType E] [Fintype n]
   [DecidableEq n] (V : Space E n 1) (κ : Weight E)
-
-/-- Algebraic modular forms of weight κ on a definite space V: functions f on G_f with open
-right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`. -/
-def Space.AlgebraicForm : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
-  SmoothForm V.embFin (V.weightRep κ.1 κ.2)
-
-/-- On the standard definite space, the two presentations of the same algebraic weight
-give the same submodule of functions on the finite adelic group. -/
-lemma algForm_eq_algebraicForm :
-    AlgForm n κ.1 κ.2 = (stdSpace E n).AlgebraicForm κ := rfl
-
-/-- The representation of the finite adelic unitary group on forms of weight κ on V by right
-translation. -/
-@[simps! -fullyApplied apply_apply_coe]
-def Space.formTranslation : Representation ℂ (Gf E n) (V.AlgebraicForm κ) :=
-  (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)).subrepresentation (V.AlgebraicForm κ) fun a φ hφ ↦
-    (smoothFormRep V.embFin (weightRep κ.1 κ.2 V) a ⟨φ, hφ⟩).property
 
 variable {V κ} {σ : ℂ →+* ℂ} {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ}
 

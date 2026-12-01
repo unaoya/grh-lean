@@ -1,6 +1,7 @@
 module
 
 public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.Objects.ColumnLiftData
 
 /-!
 # The places `Σ_N` above N and the set-up at p = N
@@ -92,7 +93,7 @@ def conjEmbedGL (j : ℕ) : GL (D.X j) (LocProd D.nonInducedPlaces) →* Gf D.E 
 
 /-- Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. -/
 abbrev formRepAtN (j : ℕ) : Rep ℂ (GL (D.X j) (LocProd D.nonInducedPlaces)) :=
-  Rep.of (X := D.FormX j) ((smoothFormRep (stdSpace D.E (D.X j)).embFin _).comp (D.conjEmbedGL j))
+  Rep.of (X := D.FormX j) ((algFormRep D.columnCount (D.lastEntry j)).comp (D.conjEmbedGL j))
 
 open scoped Classical in
 /-- The point `D.diagPoint j S` is supported above `N`, and is `diag (1, …, 1, N)` at the places of
@@ -277,7 +278,7 @@ lemma mem_ramified_of_mem_ramifiedSourceForm {φ : D.SourceForm} (hφ : φ ∈ D
   let ψ := D.scalingPrimitive u φ
   have hψ : φ.val = ψ.val -
       algFormRep D.columnCount (D.lastEntry 0) (scalarFin (D.X 0) (D.scalingGenerator u)) ψ := D.scalingPrimitive_spec u hφ
-  exact ⟨x, hx_one, ψ, by simp [h_conj, hψ]⟩
+  exact ⟨x, hx_one, ψ, by simp [formRepAtN, h_conj, hψ]⟩
 
 /-- For a matrix `a` over the completions at `Σ_N = D.nonInducedPlaces`, the adelic point
 `D.conjEmbedGL j a` (`a` read in a basis of the lattice `L_j`) lies in
@@ -311,7 +312,8 @@ lemma upOperator_mem_sourceForm {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
   have hb_away : b ∈ trivialOn (D.X 0) D.nonInducedPlaces := by
     have h_one : atPlaces D.nonInducedPlaces b = 1 := by simp [a, b, conjEmbedGL, mul_assoc]
     refine mem_trivialOn.2 fun w hw ↦ Units.ext (Matrix.ext fun i j ↦ ?_)
-    rw [show b.atPlace w i j = atPlaces D.nonInducedPlaces b i j ⟨w, hw⟩ from rfl, h_one]
+    have h_at : b.atPlace w i j = atPlaces D.nonInducedPlaces b i j ⟨w, hw⟩ := rfl
+    rw [h_at, h_one]
     by_cases hij : i = j <;> simp [hij]
   have h_fix {g : Gf D.E (D.X 0)} (hg : g ∈ D.levelX 0) :
       algFormRep D.columnCount (D.lastEntry 0) g φ = φ := by simpa using hφ ⟨g, hg⟩
@@ -321,11 +323,12 @@ lemma upOperator_mem_sourceForm {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
       (commute_supportedOn_trivialOn (D.conjEmbedGL_mem_supportedOn 0 g) hb_away).symm.map _
   have hb_fix : algFormRep D.columnCount (D.lastEntry 0) b (upOperator (D.formRepAtN 0) φ) =
       upOperator (D.formRepAtN 0) φ := by
-    rw [← Module.End.mul_apply, h_commute.eq, Module.End.mul_apply,
-      h_fix (mul_mem (inv_mem (D.conjEmbedGL_mem_levelX ha)) k.prop)]
+    exact (LinearMap.congr_fun h_commute.eq φ).trans
+      (congrArg (upOperator (D.formRepAtN 0))
+        (h_fix (mul_mem (inv_mem (D.conjEmbedGL_mem_levelX ha)) k.prop)))
   -- The character of the level in the definition of `D.SourceForm` is trivial.
-  rw [show k.val = D.conjEmbedGL 0 a * b from (mul_inv_cancel_left _ _).symm, map_mul,
-    Module.End.mul_apply, hb_fix, MonoidHom.one_apply, one_smul]
+  have hk : k.val = D.conjEmbedGL 0 a * b := (mul_inv_cancel_left _ _).symm
+  rw [hk, map_mul, Module.End.mul_apply, hb_fix, MonoidHom.one_apply, one_smul]
   exact mirabolic_fix_upOperator (π := D.formRepAtN 0)
     (fun _ hg ↦ h_fix (D.conjEmbedGL_mem_levelX hg)) ha
 
@@ -334,8 +337,9 @@ values integral for `L_0`, over the ring `embValRing` of complex numbers that `�
 integers. Here `Up` is the operator `upOperator` at `Σ_N` (see `upOperator_mem_sourceForm`), and
 `ϱ = D.ϱ` with `ϱ + 1 = m / 2`. The module does not depend on the twist. -/
 abbrev UpIntegralForm : Submodule embValRing (D.FormX 0) :=
+  let U : Module.End ℂ (D.FormX 0) := upOperator (D.formRepAtN 0)
   (IntegralFormAt D.SourceForm (D.diagPointN 0)).comap
-    ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)).restrictScalars embValRing)
+    ((U ^ (D.ϱ + 1)).restrictScalars embValRing)
 
 end New.Data
 

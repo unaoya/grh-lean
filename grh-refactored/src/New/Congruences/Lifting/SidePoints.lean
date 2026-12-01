@@ -437,9 +437,13 @@ lemma exists_extend_form (W : Submodule BdRPlus BdR) {μ : S.Functional} (hμ : 
         μ := by
   -- Take `μ` on the first factor, and on the second a map `f` whose coboundary cancels the cocycle.
   obtain ⟨f, f_mem, f_cob⟩ := exists_linearMap_form_cocycle_eq_coboundary W hμ hW
-  obtain ⟨μ', hμ'⟩ : ∃ μ' : S.trivialLattice.Functional, ∀ c : S.paramLattice,
-    μ' (DiagTensor.mk 1 c) = f c :=
-    S.trivialLattice.exists_functional_extend f
+  obtain ⟨r, hr⟩ := exists_functionalRetraction (p := p)
+  let μ' : S.trivialLattice.Functional :=
+    functionalFromRetraction (L := S.trivialLattice) r f
+  have hμ' (c : S.paramLattice) : μ' (DiagTensor.mk 1 c) = f c :=
+    functionalFromRetraction_apply_one (L := S.trivialLattice) r hr f c
+  clear_value μ'
+  clear r hr
   let ν : S.extensionLattice.Functional := μ ∘ₗ ↑S.wittFst + μ' ∘ₗ S.projTrivial.wittMap
   have ν_apply (t : S.Carrier) (c : S.paramLattice) :
       ν (DiagTensor.mk 1 (t, c)) = μ (DiagTensor.mk 1 t) + f c := by simp [ν, hμ']
@@ -557,8 +561,7 @@ lemma mem_kisinLoc_of_inclKer {y : S.Ambient}
   exact SetLike.coe_mem _
 
 /-- Strictness: the first component of a vector over zero has the same orders as the vector,
-and lies in the localized Kisin module if the original vector does.
-Rewritten from `exists_inclKer_eq_of_kerWithOrders`. -/
+and lies in the localized Kisin module if the original vector does. -/
 lemma wittFst_kerWithOrders_spec (hw : w ∈ S.kerWithOrders i o) :
     S.wittFst w ∈ S.withOrders i o ∧
       S.inclKer.wittMap (S.wittFst w) = w ∧

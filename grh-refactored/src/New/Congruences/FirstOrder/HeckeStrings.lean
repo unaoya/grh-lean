@@ -156,14 +156,12 @@ lemma norm_eval_one_lt_one {Q : (PadicAlgCl ℓ)[X]} (h_lt : ∀ i : ℕ, ‖Q.c
   obtain ⟨j, -, hj⟩ := exists_norm_finsetSum_le (Finset.range (Q.natDegree + 1)) Q.coeff
   simpa [eval_eq_sum_range] using hj.trans_lt (h_lt j)
 
-/-- The coefficients of `A / A(1)` as a polynomial over the integers of ℚ̄_ℓ.
-Rewritten from `New.Selmer.exists_integral_multiple_eval_one`. -/
+/-- The coefficients of `A / A(1)` as a polynomial over the integers of ℚ̄_ℓ. -/
 noncomputable def normalizedIntegralMultiple (A : (PadicAlgCl ℓ)[X])
     (h_int : ∀ i : ℕ, ‖A.coeff i * (A.eval 1)⁻¹‖ ≤ 1) : (intQpBar ℓ)[X] :=
   ∑ i ∈ A.support, monomial i ⟨A.coeff i * (A.eval 1)⁻¹, h_int i⟩
 
-/-- Extending scalars recovers `A / A(1)`, with value one at `1`.
-Rewritten from `New.Selmer.exists_integral_multiple_eval_one`. -/
+/-- Extending scalars recovers `A / A(1)`, with value one at `1`. -/
 lemma normalizedIntegralMultiple_spec (A : (PadicAlgCl ℓ)[X])
     (h_int : ∀ i : ℕ, ‖A.coeff i * (A.eval 1)⁻¹‖ ≤ 1) (h_ne : A.eval 1 ≠ 0) :
     (normalizedIntegralMultiple A h_int).map (intQpBar ℓ).subtype = A * C (A.eval 1)⁻¹ ∧
@@ -181,8 +179,7 @@ lemma normalizedIntegralMultiple_spec (A : (PadicAlgCl ℓ)[X])
 
 /-- Let B be monic, C integral, AB ≡ C ≡ A'B coefficientwise modulo the maximal ideal of the
 integers `intQpBar ℓ` of ℚ̄_ℓ, and ‖A'(1)‖ ≥ 1. The coefficients of `A / A(1)` are integral and
-`A(1) ≠ 0`.
-Rewritten from `New.Selmer.exists_integral_multiple_eval_one`. -/
+`A(1) ≠ 0`. -/
 lemma normalizedIntegralMultiple_coeffs {A A' B C : (PadicAlgCl ℓ)[X]} (hB : B.Monic)
     (hC : ∀ i : ℕ, ‖C.coeff i‖ ≤ 1) (hAB : ∀ i : ℕ, ‖(A * B - C).coeff i‖ < 1)
     (hA'B : ∀ i : ℕ, ‖C.coeff i - (A' * B).coeff i‖ < 1) (hA'_one : 1 ≤ ‖eval 1 A'‖) :
@@ -211,18 +208,15 @@ lemma normalizedIntegralMultiple_coeffs {A A' B C : (PadicAlgCl ℓ)[X]} (hB : B
   simpa [mul_inv_le_iff₀ (norm_pos_iff.2 hA_ne)] using (hA_int i).trans hA_one
 
 open Classical in
-/-- The exponents up to the degree for which the eigenvalues avoid `1`.
-Rewritten from `New.Selmer.exists_one_le_nnnorm_one_sub_pow_mul_root`. -/
+/-- The exponents up to the degree for which the eigenvalues avoid `1`. -/
 noncomputable def rootAvoidingIndices (p : (PadicAlgCl ℓ)[X]) (y : PadicAlgCl ℓ) : Finset ℕ :=
   (Finset.range (p.natDegree + 1)).filter fun i ↦ ∀ μ ∈ p.roots, 1 ≤ ‖1 - y ^ i * μ‖₊
 
-/-- The least exponent in the finite search, defaulting to zero if the set is empty.
-Rewritten from `New.Selmer.exists_one_le_nnnorm_one_sub_pow_mul_root`. -/
+/-- The least exponent in the finite search, defaulting to zero if the set is empty. -/
 noncomputable def rootAvoidingIndex (p : (PadicAlgCl ℓ)[X]) (y : PadicAlgCl ℓ) : ℕ :=
   (rootAvoidingIndices p y).min.untopD 0
 
-/-- The finite search finds an exponent for which the eigenvalues avoid `1`.
-Rewritten from `New.Selmer.exists_one_le_nnnorm_one_sub_pow_mul_root`. -/
+/-- The finite search finds an exponent for which the eigenvalues avoid `1`. -/
 lemma rootAvoidingIndex_spec {p : (PadicAlgCl ℓ)[X]} (hp : p ≠ 0)
     {y : PadicAlgCl ℓ} (hy : ∀ j ∈ Set.Icc 1 p.natDegree, ‖y ^ j - 1‖ = 1) :
     ∀ μ ∈ p.roots, 1 ≤ ‖1 - y ^ (rootAvoidingIndex p y) * μ‖₊ := by
@@ -261,8 +255,7 @@ lemma rootAvoidingIndex_spec {p : (PadicAlgCl ℓ)[X]} (hp : p ≠ 0)
 `AbsGal D` = Gal(Ω/E) be its absolute Galois group, with Ω an algebraic closure of E. Let T be a
 continuous function from this group to n × n matrices over ℚ̄_ℓ. Let δ_i be a sequence of elements
 of the group with T(δ_i) = y^i A, and let y^j − 1 have norm one for 1 ≤ j ≤ 4n + 2. Then for some i,
-‖det(1 − T(φ))‖ ≥ 1 for all φ near δ_i.
-Rewritten from `New.Selmer.exists_eventually_one_le_norm_eval_charpoly`. -/
+‖det(1 − T(φ))‖ ≥ 1 for all φ near δ_i. -/
 lemma eventually_rootAvoidingIndex_spec {P : Parameters} {D : Data P} {n : Type*}
     [Fintype n] [DecidableEq n] {T : AbsGal D → Matrix n n (PadicAlgCl ℓ)} (hT : Continuous T)
     (δ : ℕ → AbsGal D) {y : PadicAlgCl ℓ} {A : Matrix n n (PadicAlgCl ℓ)}

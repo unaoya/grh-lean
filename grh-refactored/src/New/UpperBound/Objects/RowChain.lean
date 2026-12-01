@@ -64,7 +64,8 @@ instance (j : ℕ) : Nonempty (D.Y j) := .map (BlockIndex.firstBlock j) inferIns
 
 /-- The forms on U(Y_j) of the type given by the parameter `New.Data.paramY` and the signs of Y_j,
 with the Petersson product. -/
-abbrev FormY (j : ℕ) : Type := (D.spaceY j).Form (typeKernel (D.paramY j) (D.signsY j))
+abbrev FormY (j : ℕ) : Type :=
+  (D.spaceY j).Form (FormKernel.ofHC (D.paramY j) (D.signsY j))
 
 variable (D) in
 /-- The joint harmonic of lift j + 1: the product over the infinite places of the chosen joint
@@ -267,7 +268,9 @@ lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} 
       subst hk
       exact funext fun x ↦ Units.ext (h_first x)
     rw [Finset.prod_eq_one fun x _ ↦ prod_univ_zero _, one_smul]
-    exact (apply_liftResidue_eq (W := D.FormY 0) y k h_red).symm
+    exact (apply_liftResidue_eq
+      (π := (D.spaceY 0).formRep (typeKernel D.paramW (D.signsY 0)))
+      (χ := (1 : (⊥ : Subgroup D.chosenGL) →* ℂ)) y k h_red).symm
   | succ j ih =>
     -- The upper left block `A x` of `g x` has the same diagonal blocks as `g x`, except the last.
     let ι : Type := (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex

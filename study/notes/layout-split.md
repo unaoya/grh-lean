@@ -4,6 +4,26 @@
 
 版：grh-snapshot（印 snap-20261201-3。データ `study/data/grh-snapshot/`）。案の規則は `layout-plan.json`、宣言の単位の表は `layout-split.tsv`（5,663 行、今のファイル 164）。この文書はその説明。Lean のファイルは書き換えていない。決定の記録は `refactor-ideas.md` の末尾（「2026-12-01 の追記：New の組み替え（第一段）」から最後まで）。前の版の表（1,758 行）の説明は、この文書の前の版（git の履歴）にある。
 
+## 印 snap-20261201-4 への当て直し（2026-12-01）
+
+段 0（主張の書き換え二つ）と段 S（ファイルを行き先ごとに分ける）が済んだ印 `snap-20261201-4` に、表を当て直した。**これより下の節は、印 snap-20261201-3 のときの説明で、宣言の単位の表 `layout-split.tsv` は役目を終えたので消した**（段 S の後は、どのファイルも行き先が一つなので、モジュールの単位で足りる。前の表は git の履歴にある）。
+
+| ファイル | 中身 |
+|---|---|
+| `layout-modules.tsv` | 読み込み口でない全モジュール（403）：いまの名前、新しい名前、まとまり、決め方、宣言の数 |
+| `layout-moves.tsv` | そのうち名前が変わる 365 を、道具 `move_modules.py` の対応表の形（二列）にしたもの |
+| `layout-hubs.tsv`、`layout-hubs.txt` | 読み込み口 57（段 S の 42 と、前からある 15）と、開いた先。`.txt` は `--drop-hubs` に渡す一覧 |
+| `layout-imports.tsv` | 読み込み口を import している 121 か所ごとに、実際に使う分けた先と、使わない分けた先 |
+| `layout-plan.json` | まとまりの順と独立の組。規則は、モジュール名とまとまりの一対一（403 行）に置き換えた。`assume_removed` は空 |
+
+- **検査**：`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py grh-snapshot study/notes/layout-plan.json [--drop-shared-proofs]`。順の違反 0、独立の違反 0（`--drop-shared-proofs` の有無によらない。書き換えの仮定も要らなくなった）。ファイルを合わせないので、ファイルの間の輪は起きない。
+- **まとまりの決め方**：段 S の記録（`SPLIT_{A,B,D,E}_DONE.tsv`、117）、前の表の宣言の多数（122）、前の規則（164）。レーンが表と違う所に置いた宣言は 4 つ（`residueOverN_apply` は NumberTheory、`Floors.vectorOfLastEntry` と補題二つは PoincareMap）。どれも、検査は通る。
+- **名前の決め方**：前の表の案が一つのモジュールだけの行き先なら、そのまま（139）。前の表で一つのファイルにまとめる案だった仲間（58。24 組）は、その名前のフォルダに並べる（まとめるかどうかは、後で決めてよい）。残り（202）は、今の下位フォルダのまま、まとまりの下へ（`Objects`、`Data`、`Lattices` という中間のフォルダは落とす）。Main の 4 つは直下。
+- **同じファイル名**は、表の中に残っていない。`Count`、`Cut`、`Depth`、`Setup`、`SteepParameters`、`LevelAndTwists`、`RowChain`、`PrimeSums`、`TwistedValueHeights` は、片方か両方の名前を変えた（表の「名前の決め方」の列に書いてある）。
+- **import**（`layout-imports.tsv`）：読み込み口を開くと入る余分な import のうち、残すと順か独立に反するものは 58 か所（185 個）。そのどれも、宣言の依存では使われていない（消せるはず）。読み込み口を通さない import の違反は一つ：`OneLift.HeckeValues.CentralAction`（ThetaLift）が `OneLift.ComparisonOperator.GluedLattices`（LowerBound）を import しているが、宣言は使っていない。「使う」は宣言の依存から数えたもので、記法や属性だけを使う import は見えない。
+- **新しい名前が、今ある読み込み口の名前と同じ**ものが 11 ある（`Spanning.MainTerm.GlobalSieve`、`UpperBound.Size.ShortColumns` など。元の名前に戻る形）。道具の試し（`--dry --drop-hubs`）は通る：移すモジュール 365、消す読み込み口 57。
+- 直下の `OneSidedBound` と `Criterion` を一つのファイルにまとめる所は、ファイルの移動ではないので、表では別々のまま。
+
 ## 0. 要点
 
 - **形**：New の直下は 3 ファイル（`MainInequality`、`OneSidedBound`、`Main`）。その下に、互いに独立な三つの定理のまとまり UpperBound（定理 A）、Spanning（定理 B の「t がある」の部分）、GoodTwists + LowerBound（定理 C）。その下に基礎のまとまり（下から）Setting、NumberTheory、Lattice、YoungDiagram、AutomorphicForm、ThetaFunction、ThetaLift、JetEstimates、Exchange、**PoincareMap（新設。仮の名）**。

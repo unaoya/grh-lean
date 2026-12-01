@@ -177,8 +177,7 @@ private lemma exists_notMem_placesDividing_isPlaceOver (E : Type) [Field E]
   exact ⟨w, fun h_mem ↦ hv
     (hv_over.valuation_natCast_lt_one_iff.mp (hw.valuation_natCast_lt_one_iff.mpr h_mem)), hw⟩
 
-/-- Collect the supplied coset representatives and the test points of the subgroup.
-Rewritten from `New.OddPart.exists_detecting_points_cocycles`. -/
+/-- Collect the supplied coset representatives and the test points of the subgroup. -/
 def New.OddPart.cocycleTestSet {G A I : Type*} [DecidableEq G] [Fintype A] [Fintype I]
     (representatives : A → G) (points : I → G) : Finset G :=
   Finset.univ.image (Sum.elim representatives points)
@@ -267,8 +266,7 @@ lemma New.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZero 
       _ = z (r x) + z c := h_add x c
       _ = 0 := by rw [hz_x, hz_c, add_zero]
 
-/-- Remove the supplied power-component of each test point.
-Rewritten from `New.OddPart.exists_detecting_points_mem_ker`. -/
+/-- Remove the supplied power-component of each test point. -/
 def New.OddPart.kernelCocycleTestSet {G : Type*} [Group G] [DecidableEq G]
     (s : Finset G) (q : G → G) : Finset G :=
   s.image fun p ↦ p / q p

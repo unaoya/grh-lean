@@ -497,8 +497,7 @@ lemma smul_tUnit_zpow (g : Gp p) (k : ℤ) :
   cases k <;>
     simp [smul_tPeriod, mul_pow, mul_comm, ← IsScalarTower.algebraMap_apply, tUnit, smul_def']
 
-/-- A difference outside the submodule is a unit of `BdRPlus` with residue in the fixed field.
-Rewritten from `New.Period.BdR.exists_sub_mem_of_smul_sub_mem`. -/
+/-- A difference outside the submodule is a unit of `BdRPlus` with residue in the fixed field. -/
 lemma BdR.exists_isUnit_sub_and_fixed_residue (S : Submodule BdRPlus BdR) {x : BdR}
     (hx : ∀ g : Γ, toGp g • x - x ∈ S) (a : localFieldOf Γ) (ha_notMem : x - a.val ∉ S) :
     ∃ u : BdRPlusˣ, x - a.val = u.val ∧ ∃ b ∈ localFieldOf Γ, thetaBdR u = .coe' b := by
@@ -538,14 +537,13 @@ lemma BdR.exists_isUnit_sub_and_fixed_residue (S : Submodule BdRPlus BdR) {x : B
   refine ⟨u, ?_, (forall_smul_eq_iff_mem_localFieldOf Γ).mp h_res_fixed⟩
   simpa [Units.smul_def, smul_def'] using hu
 
-/-- Use zero if the element already lies in the submodule, and otherwise the supplied residue lift.
-Rewritten from `New.Period.BdR.exists_sub_mem_of_smul_sub_mem`. -/
+/-- Use zero if the element already lies in the submodule, and otherwise the supplied residue
+lift. -/
 noncomputable def BdR.residueCorrection (S : Submodule BdRPlus BdR) (x : BdR) [Decidable (x ∈ S)]
     (a : localFieldOf Γ) : localFieldOf Γ :=
   if x ∈ S then 0 else a
 
-/-- The residue of a unit lift gives the required correction.
-Rewritten from `New.Period.BdR.exists_sub_mem_of_smul_sub_mem`. -/
+/-- The residue of a unit lift gives the required correction. -/
 lemma BdR.residueCorrection_spec (S : Submodule BdRPlus BdR) {x : BdR} [Decidable (x ∈ S)]
     (hx : ∀ g : Γ, toGp g • x - x ∈ S) {u : BdRPlusˣ} (hu : x = u.val)
     (a : localFieldOf Γ) (h_res : thetaBdR u = .coe' a.val) :

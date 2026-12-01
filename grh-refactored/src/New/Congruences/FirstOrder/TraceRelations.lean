@@ -78,8 +78,7 @@ lemma oddClassBound_ne_zero : oddClassBound D ≠ 0 :=
 
 open scoped Classical in
 /-- The least bound for the odd classes is at most `2 ^ (4 (N + t + 3) ^ 27)` times the class
-number of `E`, where `N` is the conductor of the cyclotomic field that contains `E`.
-Rewritten using the specification of the minimum. -/
+number of `E`, where `N` is the conductor of the cyclotomic field that contains `E`. -/
 lemma oddClassBound_le : oddClassBound D ≤
     2 ^ (4 * (D.cyclotomicConductor + D.t + 3) ^ 27) * NumberField.classNumber D.E := by
   obtain ⟨-, h_size, -⟩ :=
@@ -88,8 +87,7 @@ lemma oddClassBound_le : oddClassBound D ≤
 
 open scoped Classical in
 /-- For every sufficiently large coefficient ring `O`, the valuation of `oddClassBound D` bounds
-the length of the odd classes `shaOdd` in `(O/ℓ^ν)(-e)`, for all `e < t` and all `ν`.
-Rewritten using the valuation property of the minimum. -/
+the length of the odd classes `shaOdd` in `(O/ℓ^ν)(-e)`, for all `e < t` and all `ν`. -/
 lemma eventually_length_shaOdd_le [ThePrime ℓ] : ∀ᶠ O : CoeffRing ℓ in atTop, ∀ e < D.t, ∀ ν : ℕ,
     length O (shaOdd ℓ D.E O e ν) ≤ addVal O (oddClassBound D) := by
   obtain ⟨-, -, h_odd⟩ :=
@@ -375,15 +373,13 @@ lemma blockDiagonal'_summandRep (T : AbsGal D →* Matrix r r O) (g : AbsGal D) 
   · simp [blockDiagonal', summandCoordIndexEquiv, summandRep_some_apply, diagonal]
     rfl
 
-/-- Assemble the twisted lattice and the cyclotomic characters into diagonal blocks.
-Rewritten from `New.Selmer.exists_blockDiagonal_lattice`. -/
+/-- Assemble the twisted lattice and the cyclotomic characters into diagonal blocks. -/
 noncomputable def blockDiagonalLattice (R₀ : AbsGal D →* Matrix r r O) (ψ' : AbsGal D →* O)
     (ϵ : Sigma (SummandCoordIndex r (t := t)) ≃ n) : AbsGal D →* Matrix n n O :=
   ((reindexAlgEquiv O O ϵ).toAlgHom.comp blockDiagonalAlgHom).toMonoidHom.comp
     (.pi (summandRep (twistRep (.id O) ψ' R₀)))
 
-/-- The entries of the assembled lattice are given by the reindexed diagonal blocks.
-Rewritten from `New.Selmer.exists_blockDiagonal_lattice`. -/
+/-- The entries of the assembled lattice are given by the reindexed diagonal blocks. -/
 lemma blockDiagonalLattice_apply (R₀ : AbsGal D →* Matrix r r O) (ψ' : AbsGal D →* O)
     (ϵ : Sigma (SummandCoordIndex r (t := t)) ≃ n) (g : AbsGal D) :
     blockDiagonalLattice R₀ ψ' ϵ g = reindex ϵ ϵ
@@ -393,8 +389,7 @@ lemma blockDiagonalLattice_apply (R₀ : AbsGal D →* Matrix r r O) (ψ' : AbsG
 `R'` have the trace of the twisted main summand `ψ R` plus the characters `O(-e)`, `e < t`, and let
 the twisted lattice `ψ' R₀` span all matrices over `O`. Then `R'` has a lattice that is block
 diagonal with summands `ψ' R₀` and the characters (`summandRep`), the summands being placed by
-`ϵ`.
-Rewritten from `New.Selmer.exists_blockDiagonal_lattice`. -/
+`ϵ`. -/
 lemma blockDiagonalLattice_spec {ψ : AbsGal D →* PadicAlgCl ℓ} {R : GalRep ℓ D.E r}
     {R' : GalRep ℓ D.E n} (hR' : IsTraceNondeg R')
     (h_trace : ∀ g : AbsGal D, (R' g).val.trace =
@@ -451,8 +446,7 @@ lemma blockDiagonalLattice_spec {ψ : AbsGal D →* PadicAlgCl ℓ} {R : GalRep 
   simp [hZ, mul_assoc]
 
 open Classical in
-/-- Use the assembled block lattice on `𝓧` and the given fallback lattice elsewhere.
-Rewritten from `New.Selmer.exists_blockDiagonal_lattices`. -/
+/-- Use the assembled block lattice on `𝓧` and the given fallback lattice elsewhere. -/
 noncomputable def blockDiagonalLatticeFamily {𝓧 : Set Y}
     (R₀ : 𝓧 → AbsGal D →* Matrix r r O) (ψ' : 𝓧 → AbsGal D →* O)
     (ϵ : Sigma (SummandCoordIndex r (t := t)) ≃ n) (fallback : Y → AbsGal D →* Matrix n n O)
@@ -463,8 +457,7 @@ noncomputable def blockDiagonalLatticeFamily {𝓧 : Set Y}
 (`IsTraceNondeg`) and have lattices over `O`, and for `x ∈ 𝓧` let the trace of `u x` be that of the
 twisted main summand `ψ (R x)` plus the characters `O(-e)`, `e < t`, where the twisted lattice
 `ψ' x R₀ x` spans all matrices. Then there are lattices in all these representations that, for
-`x ∈ 𝓧`, are block diagonal with the twisted lattice of the main summand and the characters.
-Rewritten from `New.Selmer.exists_blockDiagonal_lattices`. -/
+`x ∈ 𝓧`, are block diagonal with the twisted lattice of the main summand and the characters. -/
 lemma blockDiagonalLatticeFamily_spec {u : Y → GalRep ℓ D.E n}
     (hu : ∀ x : Y, IsTraceNondeg (u x))
     (fallback : Y → AbsGal D →* Matrix n n O)
@@ -631,8 +624,7 @@ lemma hasTriangleCost_of_isCharacterCocycle [Fintype Y] [Fintype K] [LinearOrder
 
 variable [PadicIso ℓ]
 
-/-- The index of `ℓ` when it is one of the two level primes.
-Rewritten from `New.Selmer.isTameType_of_mem_placesAboveM`. -/
+/-- The index of `ℓ` when it is one of the two level primes. -/
 def levelPrimeIndex (D : Data P) (ℓ : ℕ) : Fin 2 :=
   if D.levelPrime 0 = ℓ then 0 else 1
 
@@ -647,8 +639,7 @@ these jumps and level on which inertia at the chosen places acts through the roo
 character of `V`. Let `O ⊆ ℚ̄_ℓ` be a coefficient ring (`CoeffRing ℓ`). The polynomials over `O`
 whose images over `ℚ̄_ℓ` kill `s` on all these representations (`IsKilledBy`) satisfy `IsTameType`:
 they include `X ^ e - 1`, with `e` the least common multiple of the `ℓ ^ i - 1` for `1 ≤ i ≤ D.r`,
-and a monic polynomial over `ℤ_[ℓ]` of degree at most `(D.r + D.t) * D.r`.
-Rewritten from `New.Selmer.isTameType_of_mem_placesAboveM`. -/
+and a monic polynomial over `ℤ_[ℓ]` of degree at most `(D.r + D.t) * D.r`. -/
 lemma isTameType_atLevelPrime {V : DescentPair D.E r n}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}
     (hc : IsLiftSetting V c ϑ) (ht : t ≤ D.t)

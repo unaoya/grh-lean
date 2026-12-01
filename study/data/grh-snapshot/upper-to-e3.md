@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式から標準データの jet の評価へ
 
-根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`enough_forms`。目標（箱）：`norm_jet_minorProd_jetSeries_le`（Derivatives.Vacuum.Divisibility:211）、`norm_schurJet_jetSeries_le_of_charges`（Derivatives.Vacuum.Divisibility:242）。
+根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_jet_minorProd_jetSeries_le`（Derivatives.Vacuum.Divisibility:211）、`norm_schurJet_jetSeries_le_of_charges`（Derivatives.Vacuum.Divisibility:242）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6362。そのうち**橋**（根から目標への道の上）13（行数 559）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6367。そのうち**橋**（根から目標への道の上）13（行数 559）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -51,16 +51,18 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `Reduction.ShortAndEnough` | 8 | 2659 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 62 | 1788 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Determinant.Twist` | 1 | 603 | indexLe_normalizedPoincare |
-| `UpperBound.Objects` | 19 | 554 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Foundation.Fields` | 11 | 292 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 13 | 223 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.TheoremA` | 1 | 2580 | indexLe_normalizedPoincare |
+| `Reduction.NormalizedPoincare` | 1 | 2518 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 62 | 1796 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Determinant.Twist` | 1 | 604 | indexLe_normalizedPoincare |
+| `UpperBound.Objects` | 19 | 555 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.RamifiedSources` | 6 | 466 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Size` | 13 | 301 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Foundation.Fields` | 11 | 292 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `UpperBound.Kernels` | 6 | 176 | indexLe_normalizedPoincare |
-| `Derivatives.Vacuum` | 2 | 158 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Foundation.Objects` | 15 | 144 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Reduction.Data` | 48 | 125 | enough_forms、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Derivatives.Vacuum` | 2 | 158 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Foundation.Objects` | 15 | 144 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Reduction.Data` | 48 | 125 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.FormalGroup` | 1 | 33 | indexLe_normalizedPoincare |
 | `Reduction.Lattices` | 14 | 31 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Derivatives.Divisibility` | 4 | 7 | indexLe_normalizedPoincare |
@@ -69,9 +71,9 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `localRamifiedSourceModule_spec` | Reduction.ShortAndEnough:74 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. |
-| `indexLe_of_mem_image_normalizedPoincare` | Reduction.ShortAndEnough:342 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix `s` in the finite group `D.chosenGL`. |
-| `indexLe_normalizedPoincare` | Reduction.ShortAndEnough:375 | thm | 10 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · |
+| `localRamifiedSourceModule_spec` | Reduction.RamifiedSources:56 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. |
+| `indexLe_of_mem_image_normalizedPoincare` | Reduction.TheoremA:111 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix `s` in the finite group `D.chosenGL`. |
+| `indexLe_normalizedPoincare` | Reduction.TheoremA:144 | thm | 10 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | UpperBound.Divisibility.LocalDivisibility:184 | thm | 34 | norm_jet_minorProd_jetSeries_le | Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime (`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. |
 | `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | UpperBound.Divisibility.LocalDivisibility:219 | thm | 25 | norm_jet_minorProd_jetSeries_le | The crude bound. |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | UpperBound.Divisibility.LocalDivisibility:245 | thm | 40 | norm_schurJet_jetSeries_le_of_charges | **Valuation.** Let `Ψ` be a weak chain datum for the twist `ϑ` (`New.Data.IsWeakChainDatum`) and let `p` be prime to the norm of the level of `ϑ`. |

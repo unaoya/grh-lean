@@ -34,7 +34,7 @@ flowchart TD
     end
     subgraph f2["Derivatives.Vacuum"]
       o7[/"Divisibility（2、109）"/]
-      o8[/"IntegralVacuum（2、154）"/]
+      o8[/"IntegralVacuumCore（2、154）"/]
       o9[/"StandardDataProducts（1、257）"/]
       o10[/"TightFrames（3、92）"/]
     end
@@ -142,13 +142,13 @@ flowchart TD
 | `partner` | Derivatives.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `isIntegralAbove_of_finiteImage_mem` | Derivatives.Vacuum.Divisibility:139 | thm | 89 | hasNormalForm_jetSeries_atRoot |
 | `jetCouplingScale` | Derivatives.Vacuum.Divisibility:160 | def | 106 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
-| `integralAfter` | Derivatives.Vacuum.IntegralVacuum:427 | def | 11 | hasNormalForm_jetSeries_atRoot |
-| `standardData` | Derivatives.Vacuum.IntegralVacuum:437 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
+| `integralAfter` | Derivatives.Vacuum.IntegralVacuumCore:420 | def | 11 | hasNormalForm_jetSeries_atRoot |
+| `standardData` | Derivatives.Vacuum.IntegralVacuumCore:430 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:548 | thm | 257 | hasNormalForm_jetSeries_atRoot |
 | `areaScale` | Derivatives.Vacuum.TightFrames:104 | def | 7 | hasNormalForm_jetSeries_atRoot |
 | `jetScale` | Derivatives.Vacuum.TightFrames:114 | def | 92 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `periodFactor` | Derivatives.Vacuum.TightFrames:107 | def | 89 | hasNormalForm_jetSeries_atRoot |
-| `instWeilDataE` | Foundation.Fields.WeilData:446 | def | 85 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
+| `instWeilDataE` | Foundation.Fields.WeilData:443 | def | 85 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `Parameters` | Reduction.Data.FieldsAndPlaces:61 | inductive | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `E` | Reduction.Data.FieldsAndPlaces:196 | def | 7 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `K` | Reduction.Data.FieldsAndPlaces:173 | def | 3 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |

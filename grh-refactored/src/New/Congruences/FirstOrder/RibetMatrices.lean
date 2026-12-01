@@ -506,8 +506,7 @@ variable {p : O} {τ φ : J × Bool → G} {ε : J → O[X]}
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`). Let `γ` act through
 `ρ` as the scalar `y`, with `c₁ (y - 1) = 1`, and put `ρ₀ = n + (1 - n) (a - 1)` with
 `n = c₁ (γ - 1)` (`tiedNormaliser`). Through `ρ` at `X j = 0` (`polyActionAtZero`), the row of `z γ`
-has the same image as a tied row.
-Rewritten using the explicit construction. -/
+has the same image as a tied row. -/
 lemma normaliserRow_polyActionAtZero {r ι : Type} [Fintype r] [DecidableEq r]
     [Fintype ι] (ρ : G →* Matrix r r O) {γ : G} {y : O} (hργ : ρ γ = y • 1) {c₁ : O}
     (hc₁ : c₁ * (y - 1) = 1) (a : G) {gen : ι → G} {z : G → ι → O}
@@ -527,8 +526,7 @@ lemma normaliserRow_polyActionAtZero {r ι : Type} [Fintype r] [DecidableEq r]
 length of the module of cocycles of `ρ` with values in `K/O` (`K` the fraction field) that obey the
 linear relations among the families `(u x g - 1)_x` and vanish at the `τ k` and at `γ`. Then some
 square matrix of tied rows, for `ρ₀ = n + (1 - n) (a - 1)` with `n = c₁ (γ - 1)` (`tiedNormaliser`),
-has through `ρ` at `X j = 0` a determinant of valuation at most `b₀`.
-Rewritten using `normaliserRow_polyActionAtZero`. -/
+has through `ρ` at `X j = 0` a determinant of valuation at most `b₀`. -/
 lemma exists_tiedRows_addVal_det_le [DVR O] [Fintype J] {r ι : Type} [Fintype r] [DecidableEq r]
     [Fintype ι] [DecidableEq ι] (ρ : G →* Matrix r r O) (hρ_span : span O (Set.range ρ) = ⊤)
     {γ : G} {y : O}
@@ -819,8 +817,7 @@ lemma exists_unit_rows_mem_tiedRows [DVR O] [DecidableEq G] {t : ℕ} {ξ : Fin 
 (`polyChar`). Read `N` on `χ` (`evalRowAtChar`) and eliminate the `S₀`-coordinates by the `ν i`. An
 element `d` of the Fitting ideal of the image is a combination of determinants of matrices `B i`
 whose rows lift to rows `B' i j ∈ N`: on `χ`, `B' i j` is zero on the `S₀`-coordinates and is row
-`j` of `B i` on the `S'`-coordinates.
-Rewritten using `clearPivotRow`, `clearPivotRow_spec`. -/
+`j` of `B i` on the `S'`-coordinates. -/
 lemma exists_sum_mul_det_of_mem_fittingIdeal_evalRowAtChar {S₀ S' : Type} [Fintype S₀]
     [DecidableEq S₀] [Fintype S'] [DecidableEq S'] (χ : G →* O)
     {N : Submodule (MvPolynomial J O)[G] (W ⊕ S₀ ⊕ S' → (MvPolynomial J O)[G])}

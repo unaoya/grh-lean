@@ -15,17 +15,17 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | ③′ | ⓪、③ |
 | ④ | ⓪ |
 
-### 上界（根：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`enough_forms`）
+### 上界（根：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`）
 
 使う評価：⓪、①、③、③′（橋の段が直接使うのは ①、③′。⓪、③ は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 17（定理 17）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges` | New.Derivatives.Vacuum.Divisibility:242 | thm | 45 | ⓪ | 4 | indexLe_normalizedPoincare |
-| `indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough:375 | thm | 10 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
-| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.ShortAndEnough:342 | thm | 32 | ⓪③③′ | 15 | indexLe_normalizedPoincare |
-| `localRamifiedSourceModule_spec` | New.Reduction.ShortAndEnough:74 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
-| `span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough:246 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
+| `localRamifiedSourceModule_spec` | New.Reduction.RamifiedSources:56 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
+| `indexLe_normalizedPoincare` | New.Reduction.TheoremA:144 | thm | 10 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
+| `indexLe_of_mem_image_normalizedPoincare` | New.Reduction.TheoremA:111 | thm | 32 | ⓪③③′ | 15 | indexLe_normalizedPoincare |
+| `span_short_integralRamified_eq_top` | New.Reduction.TheoremA:25 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
 | `weylNormSq_compositeLift_le` | New.UpperBound.Divisibility.CompositeLiftSize:104 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
 | `weylNormSq_restrictedChain_le` | New.UpperBound.Divisibility.CompositeLiftSize:25 | thm | 78 | ① | 32 | span_short_integralRamified_eq_top |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:373 | thm | 25 | ⓪③③′ | 8 | indexLe_normalizedPoincare |
@@ -37,20 +37,22 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:972 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1090 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
 | `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:66 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
-| `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ArchimedeanSize:203 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
+| `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ArchimedeanBounds:171 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
 
 ```mermaid
 flowchart TD
   subgraph g0["Derivatives.Vacuum"]
     n19["norm_schurJet_jetSeries_le_of_charges"]
   end
-  subgraph g1["Reduction.ShortAndEnough"]
+  subgraph g1["Reduction.RamifiedSources"]
+    n9["localRamifiedSourceModule_spec"]
+  end
+  subgraph g2["Reduction.TheoremA"]
     n7[["indexLe_normalizedPoincare"]]
     n8["indexLe_of_mem_image_normalizedPoincare"]
-    n9["localRamifiedSourceModule_spec"]
     n12[["span_short_integralRamified_eq_top"]]
   end
-  subgraph g2["UpperBound.Divisibility"]
+  subgraph g3["UpperBound.Divisibility"]
     n0["IsChainDatum.gaugeLe_compositeLift_of_isFullMark"]
     n1["IsMarked.ω_ofSplitPlaces_mem_raises"]
     n2["IsWeakChainDatum.datumTransfer_spec"]
@@ -63,7 +65,7 @@ flowchart TD
     n14["weylNormSq_compositeLift_le"]
     n15["weylNormSq_restrictedChain_le"]
   end
-  subgraph g3["UpperBound.Size"]
+  subgraph g4["UpperBound.Size"]
     n13["sqrt_weylNormSq_jetMap_le"]
   end
   subgraph gj["jet の評価"]
@@ -102,17 +104,17 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
-| `lowerChain_integral_and_weylNormSq_le` | New.Determinant.AuxiliaryForms.SpanningForms:697 | thm | 88 | ① | 11 |
+| `lowerChain_integral_and_weylNormSq_le` | New.Determinant.AuxiliaryForms.SpanningForms:710 | thm | 88 | ① | 11 |
 | `norm_lastPathPeriod_le` | New.Determinant.AuxiliaryForms.SpanningForms:347 | thm | 68 | ① | 32 |
-| `span_short_lifts_eq_top` | New.Determinant.AuxiliaryForms.SpanningForms:813 | thm | 21 | ① | 12 |
+| `span_short_lifts_eq_top` | New.Determinant.AuxiliaryForms.SpanningForms:826 | thm | 21 | ① | 12 |
 | `sqrt_weylNormSq_lastPathKernel_le` | New.Determinant.AuxiliaryForms.SpanningForms:313 | thm | 33 | ① | 36 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.Determinant.Twist.LongForms:140 | thm | 16 | ⓪①②④ | 5 |
 | `exists_span_isAuxiliaryForm_eq_top` | New.Determinant.Twist.LongForms:57 | thm | 49 | ① | 17 |
-| `integral_forms_long` | New.Determinant.Twist.LongForms:212 | thm | 41 | ⓪①②④ | 25 |
-| `heightLe_liftDeterminant_ratio` | New.OneLift.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | ⓪①②④ | 34 |
-| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.OneLift.HeckeValues.AlgebraicPartSize:136 | thm | 28 | ① | 23 |
-| `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.OneLift.HeckeValues.AlgebraicPartSize:50 | thm | 32 | ① | 14 |
-| `heightLe_norm_normalizedPairLift_sq` | New.OneLift.HeckeValues.AlgebraicPartSize:565 | thm | 65 | ② | 32 |
+| `integral_forms_long` | New.Determinant.Twist.LongForms:212 | thm | 41 | ⓪①②④ | 26 |
+| `heightLe_liftDeterminant_ratio` | New.OneLift.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | ⓪①②④ | 35 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.OneLift.HeckeValues.AlgebraicPartSizeCore:107 | thm | 28 | ① | 23 |
+| `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.OneLift.HeckeValues.AlgebraicPartSizeCore:21 | thm | 32 | ① | 14 |
+| `heightLe_norm_normalizedPairLift_sq` | New.OneLift.HeckeValues.LiftHeights:91 | thm | 65 | ② | 32 |
 | `algebraicPartMean_spec` | New.OneLift.HeckeValues.TwistedValueHeights:702 | thm | 32 | ① | 4 |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.OneLift.HeckeValues.TwistedValueHeights:735 | thm | 164 | ⓪①④ | 32 |
 | `heightLe_inv_heckeValueProd_div` | New.OneLift.HeckeValues.TwistedValueHeights:1136 | thm | 37 | ⓪①②④ | 8 |

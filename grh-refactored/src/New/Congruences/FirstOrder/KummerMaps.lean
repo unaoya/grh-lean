@@ -114,15 +114,13 @@ lemma notMem_range_toGalPlus {c : Gal(Ω/maximalRealSubfield E)} (hc : IsComplex
   exact hc.false_of_isTotallyComplex (c := s)
 
 open Classical in
-/-- Choose the representative of the coset of the complex conjugation that fixes `E`.
-Rewritten from `New.Selmer.exists_toGalPlus_eq_ite`. -/
+/-- Choose the representative of the coset of the complex conjugation that fixes `E`. -/
 noncomputable def galPlusRepresentative (σ : Gal(Ω/maximalRealSubfield E)) :
     Gal(Ω/maximalRealSubfield E) :=
   if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E
 
 open Classical in
-/-- The adjusted automorphism fixes each element of `E`.
-Rewritten from `New.Selmer.exists_toGalPlus_eq_ite`. -/
+/-- The adjusted automorphism fixes each element of `E`. -/
 lemma galPlusRepresentative_fixes (σ : Gal(Ω/maximalRealSubfield E)) (x : E) :
     (galPlusRepresentative σ) (algebraMap E Ω x) = algebraMap E Ω x := by
   have h_mem : galPlusRepresentative σ ∈ (toGalPlus E).range := by
@@ -135,14 +133,12 @@ lemma galPlusRepresentative_fixes (σ : Gal(Ω/maximalRealSubfield E)) (x : E) :
   rw [← hg]
   exact g.commutes x
 
-/-- Remove the complex conjugation coset and view the result as an automorphism fixing `E`.
-Rewritten from `New.Selmer.exists_toGalPlus_eq_ite`. -/
+/-- Remove the complex conjugation coset and view the result as an automorphism fixing `E`. -/
 noncomputable def ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) : Gal(Ω/E) :=
   AlgEquiv.ofRingEquiv (f := (galPlusRepresentative σ).toRingEquiv) (galPlusRepresentative_fixes σ)
 
 open Classical in
-/-- Restricting scalars recovers the adjusted automorphism.
-Rewritten from `New.Selmer.exists_toGalPlus_eq_ite`. -/
+/-- Restricting scalars recovers the adjusted automorphism. -/
 lemma toGalPlus_ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) :
     toGalPlus E (ofGalPlus σ) = if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E :=
   by ext x; rfl
@@ -320,8 +316,7 @@ section Kummer
 
 variable {ν : ℕ} (e : ℕ) {I : Type}
 
-/-- The index used by `familyPlace` when the prime lies below the family.
-Rewritten from `exists_familyPlace_eq`. -/
+/-- The index used by `familyPlace` when the prime lies below the family. -/
 noncomputable def familyPlaceIndex {x : I → FrobeniusDatum E} {u : FinPlace (maximalRealSubfield E)}
     (hu : ∃ i : I, primeBelowPlus (x i).place = u) : I :=
   hu.choose
@@ -333,7 +328,7 @@ def familyPlace (x : I → FrobeniusDatum E) (u : FinPlace (maximalRealSubfield 
   if h : ∃ i : I, primeBelowPlus (x i).place = u then (x (familyPlaceIndex h)).valuationSubring else placeOver u
 
 /-- If the prime `u` of `F` lies below a member of the family `x`, then `familyPlace x u` is the
-place of such a member. Rewritten from `exists_familyPlace_eq`. -/
+place of such a member. -/
 lemma familyPlaceIndex_spec {x : I → FrobeniusDatum E} {u : FinPlace (maximalRealSubfield E)}
     (hu : ∃ i : I, primeBelowPlus (x i).place = u) :
     primeBelowPlus (x (familyPlaceIndex hu)).place = u ∧
@@ -352,8 +347,7 @@ lemma isPlaceOver_familyPlace {x : I → FrobeniusDatum E} (u : FinPlace (maxima
 
 /-- If the prime `u` of `F` lies below a member of the family `x`, then for some `i` the inverse of
 the geometric Frobenius element of `x i` is an arithmetic Frobenius element of `G_F` (for the norm
-`u.q` of `u`) at `familyPlace x u`, the chosen place of `Ω` above `u`.
-Rewritten from `exists_isFrob_familyPlace`. -/
+`u.q` of `u`) at `familyPlace x u`, the chosen place of `Ω` above `u`. -/
 lemma isFrob_familyPlaceIndex {x : I → FrobeniusDatum E} {u : FinPlace (maximalRealSubfield E)}
     (hu : ∃ i : I, primeBelowPlus (x i).place = u) :
     IsFrob (familyPlace x u) u.q (toGalPlus E (x (familyPlaceIndex hu)).frob⁻¹) := by
@@ -675,8 +669,7 @@ theorem IsKummerMap.sum_eq_zero {ν e : ℕ} {I : Type} [Finite I] {x : I → Fr
     simpa only [map_sum, map_nsmul] using h_image
   simpa [h_inv, mul_comm] using h_sum
 
-/-- An inertia generator over the maximal real subfield lifts by `ofGalPlus`.
-Rewritten from `New.Selmer.exists_isTameGeneratorFor_toGalPlus`. -/
+/-- An inertia generator over the maximal real subfield lifts by `ofGalPlus`. -/
 lemma isTameGeneratorFor_ofGalPlus (m : ℕ) [NeZero m] (w : FrobeniusDatum E)
     {δ : Gal(Ω/maximalRealSubfield E)}
     (hδ : IsTameGeneratorFor (K := maximalRealSubfield E) m w.valuationSubring δ) :
@@ -776,8 +769,8 @@ lemma natCast_dvd_sub_of_cast_eq {ν : ℕ} {a b : ZMod (ℓ ^ ν)}
   rw [← ZMod.natCast_val, ← ZMod.natCast_val, ZMod.natCast_eq_natCast_iff] at h
   simpa using map_dvd (Int.castRingHom (ZMod (ℓ ^ ν))) h.symm.dvd
 
-/-- The Kummer coefficient of a relation. Rewritten by summing the residues mapping to the
-value at one. The embedding into ℚ/ℤ has exactly one such preimage. -/
+/-- The Kummer coefficient of a relation is the residue with the prescribed value at `1` in
+`ℚ / ℤ`. It is expressed as the sum of all residues with that value. -/
 noncomputable def relationKummerMap {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) (y : (kummerSetting e hx).relations T)
@@ -808,7 +801,7 @@ places and `T` a finite set of primes of the maximal real subfield `F`. The Kumm
 `ψ : Gal(Ω/E) → ℤ/ℓ^ν` of exponent `e` off `T` come from the equivariant homomorphisms from `G_ν` to
 the Cartier dual of a twist of `ℤ/ℓ^ν` over `F` that are unramified outside `T` and satisfy a
 reciprocity law. Then `kummerReductions e hx T`, the span over `𝔽_ℓ` of the functions
-`ψ mod ℓ : G_ν → 𝔽_ℓ`, is finite. Rewritten using the explicit relation map. -/
+`ψ mod ℓ : G_ν → 𝔽_ℓ`, is finite. -/
 lemma finite_kummerReductions {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) : Finite (kummerReductions e hx T) := by
@@ -830,8 +823,7 @@ Let `M*` be the group of characters `ℤ/ℓ^ν → ℚ/ℤ`. A relation off `T`
 `y : G_ν → M*`, extended by zero to `Gal(Ω/F)`, unramified outside `T` and subject to a reciprocity
 law; its Kummer map `ψ : G → ℤ/ℓ^ν` is given by `y g a = a ψ(g) / ℓ ^ ν`. There are no more
 reductions `Gal(Ω/F) → M* / ℓ M*` of relations than elements in the `𝔽_ℓ`-span of the reductions
-`G_ν → 𝔽_ℓ` of Kummer maps, because the reduction of `y` is determined by that of `ψ`.
-Rewritten using the explicit relation map. -/
+`G_ν → 𝔽_ℓ` of Kummer maps, because the reduction of `y` is determined by that of `ψ`. -/
 lemma card_reductions_le {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) :

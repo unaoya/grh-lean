@@ -588,7 +588,7 @@ lemma fixedByOuterLevels_lastPathConjDelta (φ : D.GridLevelForm D.m) :
     rw [← h_symm]
     exact levelSpace_anti (lastPathLevel_le_principalLevel ϑ true 0) (e.symm φ).2
 
--- Without the seal, the `erw` steps unfold the kernel and time out.
+-- Keep the analytic type kernel sealed while comparing the two form models.
 seal HCParam.dsKernel in
 /-- Pairing with a delta form reads a value. Let `ϑ` be an `m`-fold twist, `x` a finite point of
 `Y_m`, `v` a vector of the dual weight and `y` a form on `Y₀`. The index of the level times the
@@ -617,18 +617,34 @@ lemma integral_lastPathConjDelta_mul (y : D.PrincipalForm (D.spaceY 0)) :
       lastPathConjDelta ϑ x v g * D.lowerChainUpTo ϑ D.m y g ∂(D.spaceY D.m).quotMeasure =
         (card (WeylIndex (D.Y D.m) D.columnsY) * stdLevelIndex (D.levelY ϑ D.m) : ℂ)⁻¹ *
           classIntegral stdRatPoints (D.levelY ϑ D.m) f := by
-    erw [← ofAlgForm_toAlgForm D.isHCParam_paramY (lowerChainUpTo ϑ D.m y),
-      integral_mul_eq_classIntegral D.isHCParam_paramY (D.levelY ϑ D.m)
-        (isAutomorphic_algFormCoeff _) _
-        (D.isDualPairing_dualPairing.ofAlgForm_eq_bilin _ _)]
-    rfl
+    let δ := (lastPathDelta ϑ x v).1
+    let B (g : Gf D.E (D.Y D.m)) :=
+      (dotProductBilin ℂ ℂ).compl₂ (D.dualPairing.map (↑)).mulVecLin (δ.val g)
+    have h_delta : ofAlgForm (-(D.paramY D.m)) (D.signsY D.m) δ = (lastPathConjDelta ϑ x v).val :=
+      (congrArg (ofAlgForm (-(D.paramY D.m)) (D.signsY D.m))
+        (lastPathToAlgForm_lastPathConjDelta (ϑ := ϑ) (x := x) (v := v))).symm.trans
+        (ofAlgForm_toAlgForm (D.isHCParam_lastPathColumns false zero_le) (lastPathConjDelta ϑ x v))
+    have h_chain : ofAlgForm (D.paramY D.m) (D.signsY D.m) (D.lowerChain ϑ y) =
+        (D.lowerChainUpTo ϑ D.m y).val :=
+      ofAlgForm_toAlgForm D.isHCParam_paramY (D.lowerChainUpTo ϑ D.m y)
+    have h_auto : (D.spaceY D.m).IsAutomorphic (ofAlgForm (-(D.paramY D.m)) (D.signsY D.m) δ) :=
+      isAutomorphic_algFormCoeff (L := gramForm (highestVector (D.lastPathColumns false)
+        (-(D.paramY D.m)))) δ
+    have h_pair := integral_mul_eq_classIntegral (V := D.spaceY D.m)
+      (φ := D.lowerChain ϑ y) D.isHCParam_paramY (D.levelY ϑ D.m) h_auto B
+      (D.isDualPairing_dualPairing.ofAlgForm_eq_bilin (D.signsY D.m) δ)
+    have h_product := congrArg₂ (fun a b : New.G D.E (D.signsY D.m) → ℂ ↦
+      ∫ g, a g * b g ∂(D.spaceY D.m).quotMeasure) h_delta h_chain
+    exact h_product.symm.trans h_pair
   have h_sum : classSum stdRatPoints (D.levelY ϑ D.m) f = L x v := by
     refine classSum_deltaForm L fun γ k ↦ ?_
     have h_value : (D.lowerChain ϑ y).1 ((stdSpace D.E (D.Y D.m)).embFin γ * x * k.1) =
         (stdSpace D.E (D.Y D.m)).weightRep D.columnsY (D.lastEntry D.m) γ
           ((D.lowerChain ϑ y).1 x) := by
-      erw [levelSpace_smoothFormRep_apply (χ := 1) (by simpa using! h_fix)]
-      exact one_smul ℂ _
+      have h_right : (D.lowerChain ϑ y).1 ((stdSpace D.E (D.Y D.m)).embFin γ * x * k.1) =
+          (D.lowerChain ϑ y).1 ((stdSpace D.E (D.Y D.m)).embFin γ * x) :=
+        congrFun (congrArg Subtype.val (h_fix k.1 k.2)) _
+      exact h_right.trans ((D.lowerChain ϑ y).property.2 γ x)
     simpa [L, h_value] using! D.isDualPairing_dualPairing.invariant ..
   rw [h_integral, classIntegral_eq_classSum, h_sum]
   · simp [L, field, -Fintype.card_pi]
@@ -637,10 +653,7 @@ lemma integral_lastPathConjDelta_mul (y : D.PrincipalForm (D.spaceY 0)) :
       simpa using! congrFun (congrArg Subtype.val ((lastPathDelta ϑ x v).2 ⟨k, hk⟩)) g
     have h_right : (D.lowerChain ϑ y).1 (g * k) = (D.lowerChain ϑ y).1 g :=
       congrFun (congrArg Subtype.val (h_fix k hk)) g
-    change (lastPathDelta ϑ x v).1.1 (g * k) ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ y).1
-      (g * k) =
-      (lastPathDelta ϑ x v).1.1 g ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ y).1 g
-    rw [h_left, h_right]
+    simp only [f, L, AddMonoidHom.mk'_apply, h_left, h_right]
 
 /-- If `x` is integral above `p` and `w` is an integer vector, then the delta form `δ_x(w)` has
 `p`-adic gauge at most `1` at every point. -/

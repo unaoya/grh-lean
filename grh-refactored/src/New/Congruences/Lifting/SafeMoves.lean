@@ -410,8 +410,7 @@ lemma ruleBound_zero_le_inf_add_standardDepth {l : ℕ} (hl : 0 < l) (t η a : �
   simp only [Pi.inf_apply, ruleBound, stopOrders, stdOrders, raisedOrdersAtZero, standardDepth]
   split_ifs <;> omega
 
-/-- Use the first side's stop and the second side's endpoint as the intermediate points.
-Rewritten from `New.Lift.KummerChart.PairingSide.SidePairing.exists_isSafePath_of_stop`. -/
+/-- Use the first side's stop and the second side's endpoint as the intermediate points. -/
 lemma SidePairing.isSafePath_of_fstStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
@@ -438,8 +437,7 @@ lemma SidePairing.isSafePath_of_fstStop_spec {c' : S'.paramLattice} {P : S.SideP
   exact ⟨liesOver_of_mem_pointsOver hq, liesOver_of_mem_pointsOver hx',
     h_first, h_rest, h_third, fun g ↦ by simp [IsSafe]⟩
 
-/-- Use the first side's starting point and the second side's stop as the intermediate points.
-Rewritten from `New.Lift.KummerChart.PairingSide.SidePairing.exists_isSafePath_of_stop`. -/
+/-- Use the first side's starting point and the second side's stop as the intermediate points. -/
 lemma SidePairing.isSafePath_of_sndStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
@@ -775,8 +773,7 @@ down) and those of the second at least `-η` (it is up). Let `p ^ κ * E ^ t` ki
 Tate dual side at `i` (`E` the Eisenstein polynomial), let `x₀'`, `x'` have poles of order at most
 `η₀`, `η` at `E`, and let `x` have a pole of order at most `η` and be fixed by `Γ'` modulo orders
 `plainDepth t η l η₀`. Then some stop `q` of the first side can rest while the move by
-`φ ^ l x₀' - x'` is safe, `φ` being the Frobenius; `x` is one.
-Rewritten using the explicit construction. -/
+`φ ^ l x₀' - x'` is safe, `φ` being the Frobenius; `x` is one. -/
 lemma SidePairing.mem_stopPoints_and_isSafeMoveSnd {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d' d₀' : ℕ → ℤ → ℤ} {x : S.extensionLattice.Ambient}
     {x₀' x' : S'.extensionLattice.Ambient} (hl : 0 < l)
@@ -795,8 +792,7 @@ down) and those of the first at least `-η` (it is up). Let `p ^ κ * E ^ t` kil
 Tate dual side at `i` (`E` the Eisenstein polynomial), let `x₀`, `x` have poles of order at most
 `η₀`, `η` at `E`, and let `x'` have a pole of order at most `η` and be fixed by `Γ'` modulo orders
 `plainDepth t η l η₀`. Then some stop `q'` of the second side can rest while the move by
-`φ ^ l x₀ - x` is safe, `φ` being the Frobenius; `x'` is one.
-Rewritten using the explicit construction. -/
+`φ ^ l x₀ - x` is safe, `φ` being the Frobenius; `x'` is one. -/
 lemma SidePairing.mem_stopPoints_and_isSafeMoveFst {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d d₀ : ℕ → ℤ → ℤ} {x₀ x : S.extensionLattice.Ambient}
     {x' : S'.extensionLattice.Ambient} (hl : 0 < l) (h_kill : P.tateDualSide.KillsCokernel i κ t)

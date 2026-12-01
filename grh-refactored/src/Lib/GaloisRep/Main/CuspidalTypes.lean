@@ -108,15 +108,14 @@ lemma exists_ne_zero_of_irreducible_charpoly {F : Type*} [Field F] {A : Matrix n
     simp_all [← charmatrix_toSquareBlock, ← charpoly.eq_1, card_subtype, isUnit_iff_degree_eq_zero]
 
 open scoped Classical in
-/-- The first pair of indices crossing the zero and nonzero Smith blocks with unit entry.
-Rewritten from `New.Variety.exists_eq_one_add_mul_mul_and_map_trace_ne_zero`. -/
+/-- The first pair of indices crossing the zero and nonzero Smith blocks with unit entry. -/
 noncomputable def cuspidalCrossEntry {N : ℕ} (d : Fin N → LocField w)
     (B : Matrix (Fin N) (Fin N) (LocInt w)) : Option (Fin N × Fin N) :=
   ((List.finRange N).flatMap fun j ↦ (List.finRange N).map fun i ↦ (j, i)).find?
     (fun (j, i) ↦ decide (d j = 0 ∧ d i ≠ 0 ∧ residue (LocInt w) (B j i) ≠ 0))
 
 /-- The selected indices cross the two Smith blocks and the corresponding entry survives
-reduction. Rewritten from `New.Variety.exists_eq_one_add_mul_mul_and_map_trace_ne_zero`. -/
+reduction. -/
 lemma cuspidalCrossEntry_spec {N : ℕ} (d : Fin N → LocField w)
     (B : Matrix (Fin N) (Fin N) (LocInt w)) (h : (cuspidalCrossEntry w d B).isSome) :
     let ji := (cuspidalCrossEntry w d B).get h
@@ -125,8 +124,7 @@ lemma cuspidalCrossEntry_spec {N : ℕ} (d : Fin N → LocField w)
   have h_found := List.find?_some (Option.eq_some_of_isSome h)
   simpa [cuspidalCrossEntry] using h_found
 
-/-- The test matrix and its off-diagonal parameter at a crossing entry.
-Rewritten from `New.Variety.exists_eq_one_add_mul_mul_and_map_trace_ne_zero`. -/
+/-- The test matrix and its off-diagonal parameter at a crossing entry. -/
 noncomputable def cuspidalTestMatrices {N : ℕ} (d : Fin N → LocField w)
     (K q : GL (Fin N) (LocField w)) (i j : Fin N) (h_ne : i ≠ j) (t : LocField w) :
     GL (Fin N) (LocField w) × Matrix (Fin N) (Fin N) (LocField w) :=

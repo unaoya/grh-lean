@@ -277,8 +277,7 @@ depth `c`. Let `c l v ≥ -v` for the jumps `v` at `i.stepBack l`, let `c a u < 
 `v < u` at `i.stepBack a`, and let no multiple of `p` lie strictly between `c 0 v` and
 `c 0 v + p ^ a`. Raising `c a u` by `1` shrinks these constants by a module whose length
 (`relLength`) is at most the cost `k.cost a (c a u) = v_p(c a u) + 3 a` of the step times the
-residue degree `k.f` times the multiplicity of the jump `u` at `i.stepBack a`.
-Rewritten by projecting both conditions at each index. -/
+residue degree `k.f` times the multiplicity of the jump `u` at `i.stepBack a`. -/
 lemma relLength_deepConstants_raiseOrder_le (hk : k.IsUnramified) {a : ℕ} {u : ℤ}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (hc_ge : ∀ l : ℕ, ∀ v ∈ S.jumpSet (i.stepBack l), -v ≤ c l v)
@@ -949,8 +948,7 @@ side with each `T.jumpSet i` in the union of `[-η, η]` and the opposite far wi
 `T.paramLattice` and `d` in `V`, the cup product under `P` of the cocycles `T.cocycleMap c` and
 `S.cocycleMap d` is the coboundary of a continuous cochain, for every topology on `Γ` that makes
 the map to `G_p` an open embedding: this is `P.IsScaledCupCoboundary 0 c d`, the exponent `0`
-saying that `S.cocycleMap d` need not be multiplied by a power of `p`.
-Rewritten from `exists_relLength_le_and_isScaledCupCoboundary` to give the value explicitly. -/
+saying that `S.cocycleMap d` need not be multiplied by a power of `p`. -/
 noncomputable def scaledCupLattice {k : KummerChart Γ} {O : k.Coeffs} (S : k.PairingSide O)
     (a η W : ℕ) (b : k.Letter → ℕ) (ε : k.Letter → ℤˣ) : Submodule ℤ_[p] S.paramLattice :=
   ⨅ i : k.Letter, (S.deepConstants i 0 (fewLowJumpsDepth a η W (b i) (ε i))).comap (S.constantAt i)

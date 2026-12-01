@@ -40,7 +40,7 @@ KEYS = {
             ("合成持ち上げの大きさ", "Data.weylNormSq_compositeLift_le"),
             ("A(a)", "New.Data.span_short_integralRamified_eq_top"),
             ("A(b)", "New.Data.indexLe_normalizedPoincare"),
-            ("B", "New.Data.enough_forms"),
+            ("B", "New.Data.exists_le_finrank_iSup_map_goodPoincare"),
             ("下界 C", "New.Data.integral_forms_long"),
             ("主不等式", "New.star_inequality")],
     "grh-compact": [("⓪ 正規形", "Parameters.thetaProducts_normal_form"),

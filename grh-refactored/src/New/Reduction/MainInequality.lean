@@ -32,7 +32,8 @@ Notions from other files:
 
 * Theorem A: (a) `span_short_integralRamified_eq_top` (size) and (b) `indexLe_normalizedPoincare`
   (index).
-* Theorem B: `enough_forms`.
+* Target dimension: `targetDim_pos`.
+* Theorem B: `exists_le_finrank_iSup_map_goodPoincare`.
 * Theorem C: `integral_forms_long`, from a twist for each prime
   (`TwistedLattice.covolume_add_index_nonneg`) and the height of `Z(1) / Z(ξ_ι)`
   (`heightLe_chainDeterminant_one_div`).
@@ -92,10 +93,12 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
   -- Choose many independent images of short integral forms, bound their covolume and index from
   -- above, and compare with the lower bound `integral_forms_long`.
-  obtain ⟨h_dim_pos, t, ht_card, h_fill⟩ : 0 < D.targetDim ∧ ∃ t : Finset D.chosenGL,
-      #t * finrank ℂ D.RamifiedSourceForm ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
-      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ g ∈ t, (D.normalizedPoincare g).range) :=
-    D.enough_forms
+  have h_dim_pos := D.targetDim_pos
+  obtain ⟨t, ht_card, h_fill_raw⟩ := D.exists_le_finrank_iSup_map_goodPoincare
+  have h_fill : (1 - 4 / D.b ^ 2) * D.targetDim ≤
+      finrank ℂ ↥(⨆ g ∈ t, (D.normalizedPoincare g).range) := by
+    rw [iSup_congr fun g ↦ iSup_congr fun _ ↦ D.range_normalizedPoincare g]
+    exact h_fill_raw
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   let logNormSq : ℝ := D.mainAmount - D.m * D.totalRemainder + loss
   let indexPerDim : ℝ := 10 * log (1 + 2 * D.b ^ 2) * D.errorUnit

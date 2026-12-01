@@ -276,7 +276,7 @@ vector of the finite part of the Weil representation of `Hom (X_j, X_{j+1})`. Fo
 matrices over `LocProd Σ_N`, the product of the completions at `Σ_N = D.nonInducedPlaces`, write
 `θ Ψ` for the theta lift (`D.liftKernel ϑ j`) from `X_j` to `X_{j+1}` by `schrodingerOpAt Ψ v`. Let
 `Ψ = liftFn f` be a function `f` of matrices modulo `N`, read on integral matrices and extended by
-zero. Let `g`, `k` act on forms by right translation (`smoothFormRep`) through `embedGL`. Then `θ
+zero. Let `g`, `k` act on forms by right translation (`algFormRep`) through `embedGL`. Then `θ
 (T ↦ Ψ (k⁻¹ T g)) φ = (χ_{n_{j+1}} g / χ_{n_j} k) • k (θ Ψ (g⁻¹ φ))`, where
 `χ_r = D.liftCharAtN ϑ (j + 1) r` is `χ (det ·) |det ·| ^ (-r / 2)` for the base change `χ` of the
 character of this lift. -/
@@ -288,9 +288,9 @@ lemma lift_schrodingerOpAt_comp (j : ℕ) (v : (D.homX j).finitePart)
         (fun T : Matrix (D.X (j + 1)) (D.X j) (LocProd D.nonInducedPlaces) ↦
           liftFn f (k⁻¹.val * T * g.val)) v) φ =
       (D.liftCharAtN ϑ (j + 1) (D.n (j + 1)) g / D.liftCharAtN ϑ (j + 1) (D.n j) k) •
-        smoothFormRep (stdSpace D.E (D.X (j + 1))).embFin _ (embedGL k)
+        algFormRep D.columnCount (D.lastEntry (j + 1)) (embedGL k)
           ((D.liftKernel ϑ j).lift (schrodingerOpAt (liftFn f) v)
-            (smoothFormRep (stdSpace D.E (D.X j)).embFin _ (embedGL g)⁻¹ φ)) := by
+            (algFormRep D.columnCount (D.lastEntry j) (embedGL g)⁻¹ φ)) := by
   have h_datum : schrodingerOpAt (P := D.nonInducedPlaces)
       (fun T ↦ liftFn f (k⁻¹.val * T * g.val)) v =
       (D.liftCharAtN ϑ (j + 1) (D.n (j + 1)) g / D.liftCharAtN ϑ (j + 1) (D.n j) k) •
@@ -320,13 +320,14 @@ noncomputable def liftAtN (j : ℕ) (v : (D.homX j).finitePart) :
     LinearMap.applyₗ v ∘ₗ schrodingerOpAt
 
 /-- `D.liftAtN ϑ j v Ψ φ` is computed in three steps. First translate `φ` on the right
-(`smoothFormRep`) by `δ_j⁻¹`. Then apply the lift of the kernel `D.liftKernel ϑ j` by
+(`algFormRep`) by `δ_j⁻¹`. Then apply the lift of the kernel `D.liftKernel ϑ j` by
 `schrodingerOpAt Ψ v`. Finally translate on the right by `δ_{j+1} = D.diagPointN (j + 1)`. -/
 lemma liftAtN_apply (j : ℕ) (v : (D.homX j).finitePart)
     (Ψ : Matrix (D.X (j + 1)) (D.X j) (LocProd D.nonInducedPlaces) → ℂ) (φ : D.FormX j) :
-    D.liftAtN ϑ j v Ψ φ = smoothFormRep (stdSpace D.E (D.X (j + 1))).embFin _ (D.diagPointN (j + 1))
+    D.liftAtN ϑ j v Ψ φ =
+      algFormRep D.columnCount (D.lastEntry (j + 1)) (D.diagPointN (j + 1))
       ((D.liftKernel ϑ j).lift (schrodingerOpAt Ψ v)
-        (smoothFormRep (stdSpace D.E (D.X j)).embFin _ (D.diagPointN j)⁻¹ φ)) := by
+        (algFormRep D.columnCount (D.lastEntry j) (D.diagPointN j)⁻¹ φ)) := by
   simp [← (D.liftKernel ϑ j).lift_equivariant (D.diagPointN j), liftAtN]
 
 /-- The factor by which `Up` moves through the direct lift from `X_j` to `X_{j+1}`: the ratio of the
@@ -411,7 +412,7 @@ lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) 
   -- Move the two matrices `diagN` out of the data, at the cost of one character value each. The
   -- points `δ_{2i+1}` then cancel between the two lifts.
   let ρ : Representation ℂ (Gf D.E (D.X (2 * i + 1))) (D.FormX (2 * i + 1)) :=
-    smoothFormRep (stdSpace D.E (D.X (2 * i + 1))).embFin _
+    algFormRep D.columnCount (D.lastEntry (2 * i + 1))
   have h_first (f : Matrix (D.X (2 * i + 1)) (D.X (2 * i)) (D.nonInducedPlaces → ZMod D.N) → ℂ)
       (φ : D.FormX (2 * i)) :
       (D.liftKernel ϑ (2 * i)).lift (schrodingerOpAt (P := D.nonInducedPlaces) (fun T ↦ liftFn f

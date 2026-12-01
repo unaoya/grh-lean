@@ -164,8 +164,7 @@ cokernels of `S`, `S'` and `P.tateDualSide`. Let the jumps of `S` lie in `[-η, 
 `ε i = ±1`, none of them in `[-a, 0)`. Let `steps i` contain `[-u - a, a + η - u)` for every jump
 `u` at `i`, with sum of the costs `k.cost 0 y = v_p(y) + k.differentBound` at most `stepCost`. Then
 for `H ≥ 3 κ + 2 stepCost` the cup product of the cocycles that `S` and `S'` attach to `c` and
-`p ^ H • c'` is a continuous coboundary.
-Rewritten using `mem_stopPoints_and_isSafeMoveSnd`, `mem_stopPoints_and_isSafeMoveFst`. -/
+`p ^ H • c'` is a continuous coboundary. -/
 lemma SidePairing.isScaledCupCoboundary_of_gap (P : S.SidePairing S') {a κ η H W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} {stepCost : ℕ}
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)
@@ -321,8 +320,7 @@ the cokernels of `S` and of `P.tateDualSide`, and let `p` divide no nonzero inte
 `6 (a + η + W)` of `0` or `± b i`. Let the jumps of `S` lie in `[-η, η]` or in
 `-ε i • [b i, b i + W]` for a sign `ε i = ±1`, and let the jumps of `S'` lie in `[-η, 0]`. Then for
 `H ≥ 2 κ` the cup product of the cocycles that `S` and `S'` attach to `c` and `p ^ H • c'` is a
-continuous coboundary.
-Rewritten using `mem_stopPoints_and_isSafeMoveSnd`. -/
+continuous coboundary. -/
 lemma SidePairing.isScaledCupCoboundary_of_jumps_nonpos (P : S.SidePairing S') {a κ η H W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hk : k.IsUnramified)
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)

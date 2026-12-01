@@ -1,5 +1,7 @@
 module
 
+public import Lib.ClassField.HeckeCharacter.Basic
+public import New.Foundation.Fields.WeilData
 public import New.Reduction.Data.Magnitudes
 
 /-!
@@ -91,8 +93,7 @@ lemma piM_ne_zero : D.piM ≠ 0 := by simp
 
 /-- The data `D` carry two distinct primes p₀, p₁ and an integer `D.piMBar` of K of norm p₀p₁;
 `D.piM` is the complex conjugate (`star`) of its image in 𝓞_E. For i = 0 and i = 1, the product of
-`D.piM` and its conjugate is p_i = `D.levelPrime i` times a natural number prime to p_i.
-Rewritten using the complementary level prime. -/
+`D.piM` and its conjugate is p_i = `D.levelPrime i` times a natural number prime to p_i. -/
 lemma piM_mul_star_eq_levelPrime_mul_coprime (i : Fin 2) :
     let c := D.levelPrime i.rev
     D.piM * star D.piM = D.levelPrime i * c ∧ (D.levelPrime i).Coprime c := by
@@ -105,14 +106,13 @@ lemma piM_mul_star_eq_levelPrime_mul_coprime (i : Fin 2) :
   exact ⟨by rw [piM_mul_star, h_prod, Nat.cast_mul], h_coprime⟩
 
 open scoped Classical in
-/-- Index of the first level prime contained in the place, defaulting to the second.
-Rewritten from `exists_levelPrime_mem_of_isChosen`. -/
+/-- Index of the first level prime contained in the place, defaulting to the second. -/
 def chosenLevelPrimeIndex (w : FinPlace D.E) : Fin 2 :=
   if (D.levelPrime 0 : 𝓞 D.E) ∈ w.asIdeal then 0 else 1
 
 /-- If a finite place w of E is chosen, that is, its prime ideal contains `D.piM` (an integer of E
 whose product with its complex conjugate is p₀p₁), then w lies above one of the two primes
-p₀ = `D.levelPrime 0`, p₁ = `D.levelPrime 1` of the data `D`. Rewritten from `exists_levelPrime_mem_of_isChosen`. -/
+p₀ = `D.levelPrime 0`, p₁ = `D.levelPrime 1` of the data `D`. -/
 lemma chosenLevelPrimeIndex_spec (hw : D.IsChosen w) :
     ↑(D.levelPrime (D.chosenLevelPrimeIndex w)) ∈ w.asIdeal := by
   -- The prime `w` contains `D.piM * star D.piM = p₀ p₁`, hence one of the two factors.
@@ -162,8 +162,7 @@ lemma exists_chosenResidueNaturalGenerator (hw : D.IsChosen w) :
   simpa only [h_eq] using hg
 
 open scoped Classical in
-/-- The unit represented by the first nonzero natural residue generating the unit group.
-Rewritten from `New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen`. -/
+/-- The unit represented by the first nonzero natural residue generating the unit group. -/
 noncomputable def chosenResidueGenerator (hw : D.IsChosen w) : (ResField w)ˣ :=
   let h := D.exists_chosenResidueNaturalGenerator hw
   Units.mk0 (Nat.find h : ResField w) ((Nat.find_spec h).2.elim fun hn _ ↦ hn)
@@ -227,8 +226,7 @@ lemma chosenResidueUnitChar_apply_generator (hw : D.IsChosen w) :
       exact D.chosenResidueDiscreteLog_spec hw _
     _ = _ := pow_one _
 
-/-- The multiplicative character sending the first residue generator to the specified root.
-Rewritten from `New.Data.exists_mulChar_orderOf_eq_sq_of_isChosen`. -/
+/-- The multiplicative character sending the first residue generator to the specified root. -/
 def chiMLocalRoot (hw : D.IsChosen w) : MulChar (ResField w) ℂ :=
   MulChar.ofUnitHom (D.chosenResidueUnitChar hw)
 
@@ -297,7 +295,7 @@ lemma chiMLocal_zpow_mul_pow_eq_one {ψ : (w : FinPlace D.E) → MulChar (ResFie
 /-! ### The characters `chiZero` and `chiM`, and pairs -/
 
 /-- Let γ be an element of `unitary D.E`, that is, γγ̄ = 1 in E, and suppose γ is integral over ℤ.
-Then γ is a power of ζ = `P.ζ D.towerExp`, the primitive root of unity of order q₁. Rewritten from `exists_zeta_pow_eq_of_isIntegral`. -/
+Then γ is a power of ζ = `P.ζ D.towerExp`, the primitive root of unity of order q₁. -/
 lemma zetaExponent_integral_spec {γ : unitary D.E} (hγ : IsIntegral ℤ (γ : D.E)) :
     P.ζ D.towerExp ^ P.zetaExponent D.towerExp γ = γ := by
   have h_order : IsOfFinOrder (γ : D.E) :=
@@ -384,8 +382,7 @@ noncomputable def differentCyclotomicFactor (v : P.Φ s) : ℝ :=
 `|δ|_v = A * towerDeg s * √d` for some `A > 0` with `|log A| ≤ P.constantBound`. Here `d = P.d` is
 the prime with `K = ℚ(√-d)`, `towerDeg s = q₁ / q₀` is the quotient of the orders of the roots of
 unity `ζ` and `ζ ^ towerDeg s`, `q₀ = P.q₀` the fixed modulus, and `P.constantBound` is a sum of
-constants that depend only on `q₀` and `d`.
-Rewritten using the explicit cyclotomic factor. -/
+constants that depend only on `q₀` and `d`. -/
 lemma differentCyclotomicFactor_spec (v : P.Φ s) :
     let A := differentCyclotomicFactor v
     0 < A ∧ |log A| ≤ P.constantBound ∧ v (P.deltaE s).val = A * towerDeg s * √P.d := by
@@ -428,8 +425,7 @@ variable {P : Parameters} (D : Data P)
 /-- At every infinite place `v : D.Φ` of the field `E` of exponent `s = D.towerExp`, the generator
 `δ = P.deltaE s` of the different has `|δ|_v` in `[x ^ 10, x ^ 12]`, where `x = exp D.logX` is the
 smallest of the three scales `x`, `x₁`, `b` of the data: the upper bound for `u = true`, the lower
-bound for `u = false`.
-Rewritten using the explicit cyclotomic factor. -/
+bound for `u = false`. -/
 instance hasLogBound_deltaE (v : D.Φ) (u : Bool) :
     D.HasLogBound u (v (P.deltaE D.towerExp)) ((if u then 12 else 10) * D.logX) := by
   -- The term `log A`, bounded by `P.constantBound`, is negligible against `log x`, while

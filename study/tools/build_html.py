@@ -715,7 +715,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="upper2e3"><h2>上界の不等式と ③（標準データの jet の評価）の間</h2>
-<p class="lead">上界の不等式（A(a) <code>span_short_integralRamified_eq_top</code>・A(b) <code>indexLe_normalizedPoincare</code>・B <code>enough_forms</code>）から、標準データの jet の評価（③ <code>norm_jet_minorProd_jetSeries_le</code> と目印・電荷付きの版 <code>norm_schurJet_jetSeries_le_of_charges</code>）までの道の上の宣言（橋）と、橋が使うそれ以外の入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。目標は箱。</p>
+<p class="lead">上界の不等式（A(a) <code>span_short_integralRamified_eq_top</code>・A(b) <code>indexLe_normalizedPoincare</code>・B <code>exists_le_finrank_iSup_map_goodPoincare</code>）から、標準データの jet の評価（③ <code>norm_jet_minorProd_jetSeries_le</code> と目印・電荷付きの版 <code>norm_schurJet_jetSeries_le_of_charges</code>）までの道の上の宣言（橋）と、橋が使うそれ以外の入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。目標は箱。</p>
 <ul class="how">
 <li><b>grh の橋は 30 宣言で、一点を通る</b>：三つの根から目標への道は、すべて <code>exists_err_gaugeLe_compositeLift</code>（合成持ち上げの各素数での整除性と、失う分 err_p）を通る（これを除くと目標に届かない）。根の側では、それを choose した <code>divisibilityError</code> から c_B（<code>invGainFactor</code>）と <code>normalizedPoincare</code> を作り、A(a)（大きさ、<code>log_invGainFactor_le</code>）・A(b)（整数性と指数）・B（定義の中の c_B を経由）がそれを使う。</li>
 <li><b>その下で二本に分かれる</b>：普通の素数は衝突の勘定（<code>gaugeLe_restrictedChain_collisionSum</code>）から持ち上げ一本 ③′ を経て ③ へ。例外的な素数は印を付けた素点のヘッケ作用素（<code>ValuationAtNonSplitPrimes</code>）を経て、目印・電荷付きの版へ。</li>

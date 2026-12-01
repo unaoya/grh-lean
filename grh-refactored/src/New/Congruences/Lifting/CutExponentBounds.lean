@@ -117,8 +117,7 @@ structure Letter.IsLongGap (i : k.Letter) (ε : k.Letter → ℤˣ) (s β : k.Le
 def Letter.HasThinSuccessors (i : k.Letter) (T : k.Letter → Prop) (J : ℕ) : Prop :=
   ∀ t ≥ 1, t ≤ J → ¬T ((k.letterFrob ^ t) i)
 
-/-- The least cut at most `2 * J + 1` steps back, or zero if there is no such cut.
-Rewritten from `exists_hasThinSuccessors_stepBack`. -/
+/-- The least cut at most `2 * J + 1` steps back, or zero if there is no such cut. -/
 noncomputable def Letter.firstThinCut {T : k.Letter → Prop} [DecidablePred T] {J : ℕ} (i : k.Letter) : ℕ :=
   ((Ioc 0 (2 * J + 1)).filter fun l ↦ ∀ t ∈ Icc 1 J,
     ¬T ((k.letterFrob ^ t) (i.stepBack l))).min.untopD 0
@@ -468,8 +467,7 @@ or of the sign opposite to that at the pivot. Then `R` has a point `q` over `p ^
 orders `stopOrders η l` and depth `longGapDepth l t (2 b)` that has this property: `R'` moves from
 `φ ^ l` of its standard point at that cut, whose own cut before is any `l₀` letters back, to its
 standard point at `i`, so the move has the minimum of the two systems `cutOrders`; at each jump `u`
-of `R'` this order and the depth at any `v` add up to at least `ruleBound l 0`.
-Rewritten from `exists_mem_pointsOver_ruleBound_le_of_isLongGap`. -/
+of `R'` this order and the depth at any `v` add up to at least `ruleBound l 0`. -/
 lemma pointsOver_nonempty_and_ruleBound_le_of_isLongGap {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ}
     {η V W X δ κ b n J s₀ G ω : ℕ} {R R' : PairingSide O} {σ : k.Letter → ℤˣ} (hη : 1 ≤ η)
     (hW : V + 4 * η ≤ W) (hR : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (R.jumpSet i))
@@ -551,8 +549,7 @@ have the depth `plainDepth s η l η`: `-u`, raised by `s` at the level `0` and 
 up to `l`. Let `p ^ κ * E ^ s` kill the cokernel at `i` of the Tate dual side, with lattice
 `Hom(Y ⊗ Y', O(1))`. Then one side has a stop, at which it rests while the other side moves from
 `φ ^ l` of its point at `i.stepBack l` to its point at `i`, safely: `p ^ κ` times the pairing of
-this move with all `g • q - q` (`q` the stop) lies in the image of `W(𝔪^♭)`.
-Rewritten using `mem_stopPoints_and_isSafeMoveSnd`, `mem_stopPoints_and_isSafeMoveFst`. -/
+this move with all `g • q - q` (`q` the stop) lies in the image of `W(𝔪^♭)`. -/
 lemma SidePairing.exists_stop_of_hasSignBefore {ε : k.Letter → ℤˣ} {β : k.Letter → ℕ}
     {η V κ e : ℕ} (h : S.SidePairing S')
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (β i) V (S.jumpSet i))
@@ -611,8 +608,7 @@ the next `J` letters, or the chart is unramified, `p ≥ 5` and `s₀ - κ ≤ s
 have a cut at most `2 J + 1` steps back. Suppose also that the letters after the nearest cut share
 the sign of some `i.stepBack t`, up to small far windows, or have a long gap with pivot
 `i.stepBack t`. Then, for every `e ≥ 51 κ` and `c`, `c'` in the lattices `paramLattice` of the
-sides, the cup product of the cocycles of `c` and `p ^ e c'` is a coboundary.
-Rewritten using the first cut directly at each letter. -/
+sides, the cup product of the cocycles of `c` and `p ^ e c'` is a coboundary. -/
 lemma SidePairing.isScaledCupCoboundary_of_cut_windows {cut : k.Letter → Prop} {ε : k.Letter → ℤˣ}
     {s β : k.Letter → ℕ} {η V W X δ κ b n J s₀ G ω e : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η)
     (hW : V + 4 * η ≤ W) (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (β i) V (S.jumpSet i))
@@ -714,7 +710,7 @@ some pivot `i.stepBack t` these `l` letters have the sign of the pivot or a far 
 or below `η` (`HasSignBefore`), or there is a long gap among them: the pivot is `J + 1` steps after
 `i.stepBack l`, its window starts beyond `s₀ + ω (1 + ⋯ + p ^ J)` and the others have the opposite
 sign or small windows (`IsLongGap` with all shifts `0`, `s₀ = ⌊(b + 10 η) / (p - 3)⌋ + 1` and
-`ω = η`). Rewritten from `hasSignBefore_or_isLongGap`. -/
+`ω = η`). -/
 lemma _root_.New.Lift.KummerChart.Letter.signBefore_zero_or_longGap_sub {T : k.Letter → Prop}
     {ε : k.Letter → ℤˣ} {β : k.Letter → ℕ} {η V b J G : ℕ} {i : k.Letter} {l : ℕ} (hη : 1 ≤ η)
     (hβ_thick : ∀ i : k.Letter, T i → β i = b) (hβ_thin : ∀ i : k.Letter, ¬T i → β i = G)
@@ -765,8 +761,7 @@ lemma _root_.New.Lift.KummerChart.Letter.signBefore_zero_or_longGap_sub {T : k.L
   · exact .inr (h_small a ha ha_ne ha_pos)
 
 /-- Suppose that no three letters with `T` follow one another with both gaps between `1` and `J`.
-Then the first cut is in range and is followed by `J` letters without `T`.
-Rewritten from `exists_hasThinSuccessors_stepBack`. -/
+Then the first cut is in range and is followed by `J` letters without `T`. -/
 lemma _root_.New.Lift.KummerChart.Letter.firstThinCut_spec {T : k.Letter → Prop}
     [DecidablePred T] {J : ℕ}
     (h_sparse : ∀ i : k.Letter, ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J,

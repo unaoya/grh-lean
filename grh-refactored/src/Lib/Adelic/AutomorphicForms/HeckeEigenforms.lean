@@ -339,6 +339,25 @@ lemma exists_isUnitary_formTranslation :
   change 0 < classIntegral V.Γf (stdLevel E n) f
   exact smul_pos (by positivity [isCompact_stdLevel.relIndex_ne_zero hf_open]) h_sum
 
+/-- Standard algebraic forms of level `(K, χ)` form a finite-dimensional complex vector space,
+`Module.Finite ℂ (levelSpace (algFormRep κ e) K χ)`, when `(stdRatPoints, K)` has finite type.
+Evaluation at representatives of the finitely many double cosets `Γ ∖ G_f / K` is injective
+and takes values in a finite product of the weight space `WeylIndex n κ → ℂ`. -/
+instance _root_.New.finite_levelSpace_algFormRep {K : Subgroup (Gf E n)}
+    [HasFiniteType (stdRatPoints (E := E) (n := n)) K]
+    (κ : NumberField.InfinitePlace E → ℕ → ℕ) (e : NumberField.InfinitePlace E → ℤ) (χ : K →* ℂ) :
+    Module.Finite ℂ (levelSpace (algFormRep κ e) K χ) :=
+  finite_levelSpace_smoothFormRep (e := stdEmbFin) (ρ := (stdSpace E n).weightRep κ e) (χ := χ)
+
+/-- The dimension of algebraic forms on `V` of weight `κ` and level `(K, χ)` is
+`#(V.Γf ∖ G_f / K) · dimℂ (WeylIndex n κ.1 → ℂ)` when `(V.Γf, K)` has finite type, `χ` is
+trivial near `1`, and every double-coset stabiliser `V.Γf ∩ gKg⁻¹` is trivial. -/
+lemma finrank_levelSpace_formTranslation {K : Subgroup (Gf E n)} [HasFiniteType V.Γf K]
+    (χ : K →* ℂ) [Fact (χ =ᶠ[nhds 1] 1)] (h_free : ∀ g : Gf E n, classAut V.Γf K g = ⊥) :
+    Module.finrank ℂ (levelSpace (V.formTranslation κ) K χ) =
+      Nat.card (DoubleCosets V.Γf K) * Module.finrank ℂ (WeylIndex n κ.1 → ℂ) :=
+  finrank_levelSpace_smoothFormRep (e := V.embFin) (ρ := V.weightRep κ.1 κ.2) (χ := χ) h_free
+
 /-- For an open subgroup K of the finite adelic points and a character χ of K, the forms of
 weight κ on a positive definite V on which K acts through χ form a finite-dimensional
 complex vector space. -/

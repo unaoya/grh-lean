@@ -97,7 +97,7 @@
 
 ## 今の状態
 
-- メインが最後に取り込んだ印：`snap-20261201-3`（コミット `ec63341`。2026-12-01 に取り込んだ。起点は `snap-20261201-2`）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261201-4`（コミット `ef7f0c9`。2026-12-01 に取り込んだ。起点は `snap-20261201-3`）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの（ビルドの成果物は無い。Lean の表は `grh-export/snapshots/<印>/tables/` を `rebuild_data.sh --tables` で取り込む）。
 - PDF（`mainproof`、`endgame-grh`）：宣言の名前と場所は、この印に合わせた。名前の付け替えは 111（道具で 68、手で 43：形式の空間の名前、組の持ち上げの名前、交換の係数の補題など）。文書が名前で引く宣言のうち、主張が変わったもの 133 個と、無くなった `RowColExchangeIdentity` について、**文書の記述を新しい主張に合わせる作業は、これから**（レーン D の書き換え——積分、出口と段、組、定理 ②——が、主張を弱くしていないか・名前が中身に合っているかも、そのとき見る）。
 - `grh-refactored/`：この印で取り出し直した（951 ファイル）。`CONTENTS.md` は、行数・題を合わせ、無くなったファイルの行を消し、新しいファイルの行を足し、Lib の新しい二段めのフォルダ 19 個（37 ファイル）の見出しと一行の説明を書いた。`INDEX.md` は、動いたファイルのパス 36 か所を付け替えた。
@@ -500,7 +500,7 @@
 
 ### 依頼：New のフォルダを組み替える（第一段。New の中だけ）（2026-12-01、人が決めた）
 
-**材料**（どれも study/notes/）：宣言の単位の表 `layout-split.tsv`（5,663 宣言。列：今のファイル、宣言名、種類、行き先のまとまり、行き先のファイル名の案、理由）、説明 `layout-split.md`、まとまりの順と規則 `layout-plan.json`、決定の経緯 `refactor-ideas.md` の末尾、Spanning の中身の調査 `spanning-survey.md`。検査の道具：`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py <版> study/notes/layout-plan.json --split study/notes/layout-split.tsv --drop-shared-proofs [--decls]`（順の違反、独立の違反、ファイルの間の輪を出す）。表は印 snap-20261201-3 で作ってある。**次の印が付いたら、メインが表をその印に当て直して知らせる。**ファイル名はすべて仮で、レーンが直してよい。
+**材料**（どれも study/notes/）：宣言の単位の表 `layout-split.tsv`（5,663 宣言。列：今のファイル、宣言名、種類、行き先のまとまり、行き先のファイル名の案、理由）、説明 `layout-split.md`、まとまりの順と規則 `layout-plan.json`、決定の経緯 `refactor-ideas.md` の末尾、Spanning の中身の調査 `spanning-survey.md`。検査の道具：`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py <版> study/notes/layout-plan.json --split study/notes/layout-split.tsv --drop-shared-proofs [--decls]`（順の違反、独立の違反、ファイルの間の輪を出す）。表は印 snap-20261201-3 で作ってある。**印 snap-20261201-4 に当て直した（2026-12-01）：段 M の材料は、モジュールの単位の表 `layout-modules.tsv`、道具に渡す形の `layout-moves.tsv`、読み込み口の一覧 `layout-hubs.txt`、import の表 `layout-imports.tsv`。説明は `layout-split.md` の先頭。宣言の単位の表は消した。**ファイル名はすべて仮で、レーンが直してよい。
 
 **できあがりの形**
 

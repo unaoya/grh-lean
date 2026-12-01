@@ -22,19 +22,19 @@
 <td style="text-align: left;"><span class="math inline">\(b\)</span></td>
 <td style="text-align: left;">一番大きいスケール（整数）</td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleData.lean#L90"><code>natB</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L90"><code>natB</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(a\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(a = xb\)</span>（<span class="math inline">\(x\)</span> は小さい方のスケール）</td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleData.lean#L221"><code>a</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L221"><code>a</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span></td>
 <td style="text-align: left;">持ち上げの数。<span class="math inline">\(2\)</span> のべきで <span class="math inline">\(\sqrt x \le m \le 2\sqrt x\)</span></td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 2</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleData.lean#L115"><code>m</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L115"><code>m</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(f\)</span></td>
@@ -54,7 +54,7 @@
 <p>スケールの大きさの順は <span class="math inline">\(x \ll x_1 \ll b\)</span> で、<span class="math inline">\(x \ge (\log b)^{100}\)</span> である。</p>
 <div class="env thm" data-num="2.6"><p class="env-head"><span class="env-name">定理 2.6</span><span class="env-title">（主不等式）</span></p>
 <p><span class="anchor" id="thm:star"></span></p>
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/MainInequality.lean#L86"><code>star_inequality</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/MainInequality.lean#L91"><span class="src">New/Reduction/MainInequality.lean:91</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/MainInequality.lean#L87"><code>star_inequality</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/MainInequality.lean#L92"><span class="src">New/Reduction/MainInequality.lean:92</span></a></p>
 <p>パラメータ <span class="math inline">\(P\)</span> の任意の許容データ <span class="math inline">\(D\)</span> について <span class="math display">\[m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .\]</span></p>
 </div>
 <p>主不等式の証明は、別の文書「主不等式の証明——テータ持ち上げを中心に」で解説する。この文書では証明に立ち入らず、以下、定理 <a class="ref" href="#thm:star">2.6</a> からリーマン予想までの流れを解説する。</p>

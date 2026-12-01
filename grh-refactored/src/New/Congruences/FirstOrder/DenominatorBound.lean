@@ -60,8 +60,7 @@ namespace New.Selmer
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
-/-- At large primes the cyclotomic power-difference ideal contains one.
-Rewritten from `New.Selmer.exists_isUnit_cyclotomicChar_pow_sub_one`. -/
+/-- At large primes the cyclotomic power-difference ideal contains one. -/
 lemma one_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : Data P) {ℓ : ℕ} [ThePrime ℓ]
     (hℓ : D.halfGap ^ 2 < ℓ) (a : ℕ) (ha : a ∈ Set.Ioo 0 D.t) :
     1 ∈ cyclotomicPowerDifferenceIdeal (cyclotomicChar Ω ℓ : AbsGal D →* _) a := by
@@ -94,8 +93,7 @@ lemma one_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : Data P) {ℓ 
   have h_ne : (b : ZMod ℓ) ^ a ≠ 1 := pow_ne_one_of_lt_orderOf ha_pos.ne' (by lia)
   simpa [hσb, sub_eq_zero] using h_ne
 
-/-- The cyclotomic power-difference ideal contains the ℓ-part of the chosen group order.
-Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat`. -/
+/-- The cyclotomic power-difference ideal contains the ℓ-part of the chosen group order. -/
 lemma pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : Data P) (ℓ : ℕ)
     [ThePrime ℓ] (a : ℕ) (ha : a ∈ Set.Ioo 0 D.t) :
     (ℓ : ℤ_[ℓ]) ^ padicValNat ℓ D.chosenGroupOrder ∈
@@ -121,19 +119,18 @@ lemma pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal {P : Parameters} (D : D
       simpa [PadicInt.valuation] using (unitCoeff_spec h_ne).dvd
 
 /-- The loss exponent is the valuation of the chosen group order at small primes and zero
-above the size threshold. Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+above the size threshold. -/
 noncomputable def cyclotomicLossExponent {P : Parameters} (D : Data P) (ℓ : ℕ) : ℕ :=
   if ℓ ≤ D.halfGap ^ 2 then padicValNat ℓ D.chosenGroupOrder else 0
 
-/-- The loss exponent is bounded by the valuation of the group order and vanishes at large primes.
-Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+/-- The loss exponent is bounded by the valuation of the group order and vanishes at large
+primes. -/
 lemma cyclotomicLossExponent_spec {P : Parameters} (D : Data P) (ℓ : ℕ) :
     cyclotomicLossExponent D ℓ ≤ padicValNat ℓ D.chosenGroupOrder ∧
       (ℓ ≤ D.halfGap ^ 2 ∨ cyclotomicLossExponent D ℓ = 0) := by
   by_cases h : ℓ ≤ D.halfGap ^ 2 <;> simp [cyclotomicLossExponent, h]
 
-/-- Every supplied cyclotomic generator satisfies the divisibility at the explicit loss exponent.
-Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+/-- Every supplied cyclotomic generator satisfies the divisibility at the explicit loss exponent. -/
 lemma cyclotomicChar_generator_pow_sub_one_dvd {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
     {γ : AbsGal D} (hγ : (cyclotomicChar Ω ℓ).IsGeneratorModKer γ) :
     ∀ a ∈ Set.Ioo 0 D.t,
@@ -147,8 +144,7 @@ lemma cyclotomicChar_generator_pow_sub_one_dvd {P : Parameters} (D : Data P) (�
   · simpa only [cyclotomicLossExponent, ite_eq_right hℓ, pow_zero] using
       one_mem_cyclotomicPowerDifferenceIdeal D (lt_of_not_ge hℓ) a ha
 
-/-- A generator of the cyclotomic image exists and satisfies the explicit loss bound.
-Rewritten from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd`. -/
+/-- A generator of the cyclotomic image exists and satisfies the explicit loss bound. -/
 lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} (D : Data P) (ℓ : ℕ)
     [ThePrime ℓ] :
     ∃ γ : AbsGal D, (cyclotomicChar Ω ℓ).IsGeneratorModKer γ ∧
@@ -416,8 +412,7 @@ lemma norm_charpoly_coeff_le_one_of_continuous {ℓ : ℕ} [ThePrime ℓ] {G n :
     (eventually_exists_isLatticeIn hρ).exists
   simp [hu.charpoly_eq_map]
 
-/-- If the characteristic polynomial has integral coefficients, `det (1 - M)` is integral.
-Rewritten from `New.Selmer.exists_det_one_sub_ne_zero`. -/
+/-- If the characteristic polynomial has integral coefficients, `det (1 - M)` is integral. -/
 lemma detOneSub_mem_intQpBar {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [DecidableEq n]
     (M : Matrix n n (PadicAlgCl ℓ)) (h_int : ∀ i : ℕ, ‖M.charpoly.coeff i‖ ≤ 1) :
     (1 - M).det ∈ intQpBar ℓ := by
@@ -425,15 +420,13 @@ lemma detOneSub_mem_intQpBar {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [
   rw [h_eval, Polynomial.eval_eq_sum_range]
   exact sum_mem fun i _ ↦ mul_mem (h_int i) (pow_mem (one_mem _) i)
 
-/-- The integral value of `det (1 - M)`.
-Rewritten from `New.Selmer.exists_det_one_sub_ne_zero`. -/
+/-- The integral value of `det (1 - M)`. -/
 noncomputable def integralDetOneSub {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [DecidableEq n]
     (M : Matrix n n (PadicAlgCl ℓ)) (h_int : ∀ i : ℕ, ‖M.charpoly.coeff i‖ ≤ 1) :
     EllAdicIntegers :=
   ⟨(1 - M).det, detOneSub_mem_intQpBar M h_int⟩
 
-/-- The integral determinant is nonzero when `1` is outside the spectrum.
-Rewritten from `New.Selmer.exists_det_one_sub_ne_zero`. -/
+/-- The integral determinant is nonzero when `1` is outside the spectrum. -/
 lemma integralDetOneSub_spec {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [DecidableEq n]
     (M : Matrix n n (PadicAlgCl ℓ)) (h_int : ∀ i : ℕ, ‖M.charpoly.coeff i‖ ≤ 1)
     (h_reg : ¬M.charpoly.IsRoot 1) :
@@ -444,8 +437,7 @@ lemma integralDetOneSub_spec {ℓ : ℕ} [ThePrime ℓ] {n : Type} [Fintype n] [
   refine ⟨h_value, fun h_zero ↦ h_reg ?_⟩
   rw [Polynomial.IsRoot.def, Matrix.eval_charpoly, map_one, ← h_value, h_zero, map_zero]
 
-/-- The constant in the factor for a supplied group element is its integral determinant.
-Rewritten from `New.Selmer.exists_prod_sub_det_one_sub_eq_zero`. -/
+/-- The constant in the factor for a supplied group element is its integral determinant. -/
 lemma integralDetOneSub_product_spec {ℓ : ℕ} [ThePrime ℓ] {K Y G n : Type} [Fintype K]
     [Fintype n] [DecidableEq n] (u : Y → G → Matrix n n (PadicAlgCl ℓ))
     (h_int : ∀ (x : Y) (g : G) (i : ℕ), ‖(u x g).charpoly.coeff i‖ ≤ 1)
@@ -479,8 +471,7 @@ lemma exists_prod_sub_det_one_sub_eq_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Ty
   have h_spec := integralDetOneSub_product_spec u h_int (fun x : Reg ↦ x.val) elt h_elt
   exact ⟨Reg, inferInstance, elt, value, h_spec.1, fun x hx ↦ h_spec.2 x ⟨⟨x, hx⟩, rfl⟩⟩
 
-/-- A nonzero `ℓ`-adic integer divides the indicated positive power of `ℓ`.
-Rewritten from `New.Selmer.exists_dvd_prime_pow_succ`. -/
+/-- A nonzero `ℓ`-adic integer divides the indicated positive power of `ℓ`. -/
 lemma primePowDivisibilityBound_spec {ℓ : ℕ} [ThePrime ℓ] {b : EllAdicIntegers} (hb : b.val ≠ 0) :
     b ∣ (ℓ : EllAdicIntegers) ^ (primePowDivisibilityBound b.val + 1) := by
   have coe_eq (a : EllAdicIntegers) : a.val = algebraMap EllAdicIntegers (PadicAlgCl ℓ) a := rfl
@@ -563,7 +554,7 @@ integral, `y` is supported on `𝓧` and `l`, `y` have the same components outsi
 that are not weak lifts (weak lift: all characteristic polynomials have the root `1`), then
 `D.chosenGroupOrder • D.chosenGroupOrder • B.diagOp s y` is integral. Here `B.diagOp s` scales each
 system `x` by `s x`, and `D.chosenGroupOrder` is the product of the orders of general linear groups
-over the chosen residue fields. Rewritten to unpack the local existential witnesses directly. -/
+over the chosen residue fields. -/
 lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data P} {ℓ : ℕ}
     [ThePrime ℓ]
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -773,9 +764,7 @@ lemma typeProjection_sub_starProjection_mem {P : Parameters} {D : Data P} {r n :
   have hu_false : u ∈ O.falseLiftsAt hw hS E Zᗮ := ⟨⟨h_le hu_range, hu_ker⟩, hu_orth⟩
   rw [← isSymmetric_typeProjection, typeProjection_eq_self_of_mem_range hu_range, h_test u hu_false]
 
-/-- The labels, eigensystem and twisted lattice data supplied for a lift generator.
-Rewritten from `New.Selmer.IsLiftGenerator.exists_type`.
-Rewritten from `New.Selmer.IsLiftGenerator.exists_hasLiftHeckePolynomial`. -/
+/-- The labels, eigensystem and twisted lattice data supplied for a lift generator. -/
 structure LiftGeneratorData {P : Parameters} {D : Data P} (ℓ : ℕ) [ThePrime ℓ]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair D.E r n) where
@@ -796,12 +785,10 @@ structure IsLiftGenerator {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime �
     (sel : ENNReal) (y : O.FormV) (d : LiftGeneratorData ℓ O) : Prop where
   /-- The form lies in `Z`. -/
   mem : y ∈ Z
-  /-- The form belongs to the specified lift-setting type.
-  Rewritten from `New.Selmer.IsLiftGenerator.exists_type`. -/
+  /-- The form belongs to the specified lift-setting type. -/
   type_spec : y ∈ (typeProjection O d.labels).range ∧ IsLiftSetting O d.labels ϑ ∧
     (typeProjection O d.labels).range ≤ (O.groupAlgAction E).range
-  /-- The specified eigensystem and main summand give the Hecke and Selmer data.
-  Rewritten from `New.Selmer.IsLiftGenerator.exists_hasLiftHeckePolynomial`. -/
+  /-- The specified eigensystem and main summand give the Hecke and Selmer data. -/
   hecke_spec : O.HasLiftHeckePolynomial y d.eigenvalues ∧
     IsMainSummand d.pair d.eigenvalues d.rep ∧ O.u1Char = d.pair.u1Char * ϑ.toAutChar ∧
     HasDivisibleSelmerLengthLe ϑ.invAvatar d.rep ϑ.Q d.inertiaElement d.scalar sel
@@ -881,8 +868,7 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {P : Parameters} {D : 
 
 /-- A nonzero form in the system `x` gives main-summand weights for `d.rep`.
 The normalised representation of `x` has the required lift trace, and the twisted main summand
-has the stated Selmer bound with the supplied inertia element and scalar.
-Rewritten from `New.Selmer.IsLiftGenerator.exists_isMainSummandLike`. -/
+has the stated Selmer bound with the supplied inertia element and scalar. -/
 lemma IsLiftGenerator.exists_mainSummandWeights {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Nonempty n] {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
@@ -957,8 +943,7 @@ places with ramification at most `ram`. Let `Z` be stable under the Hecke polyno
 `typeProjection O c`, whose range lies in the image of `E`, and let `y` be orthogonal to the false
 lifts: the forms in `Zᗮ` and the image of `E` that a Hecke polynomial at its lift Hecke root kills.
 If every nonzero isotypic form in the range of `typeProjection O c` outside `M` belongs to a weak
-lift, then `typeProjection O c (y - Z.starProjection y)` lies in `M`.
-Rewritten using `baseLevelOfLabels`. -/
+lift, then `typeProjection O c (y - Z.starProjection y)` lies in `M`. -/
 lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts {P : Parameters}
     {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] (ϑ : D.Twist) {ram : ENNReal}
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
@@ -1005,8 +990,7 @@ lemma mem_integralForm_ofIso_iff {P : Parameters} {D : Data P} {ℓ : ℕ} [TheP
 
 /-- Use the distinguished lift generator's data at `x₀` and the current generator's data at the
 other systems. The chosen data give main-summand weights, the lift trace and a twisted lattice,
-with the Selmer bound at `x₀`.
-Rewritten from `New.Selmer.IsLiftGenerator.exists_isMainSummandLike_hasTwistedLattice`. -/
+with the Selmer bound at `x₀`. -/
 lemma IsLiftGenerator.exists_weights_hasTwistedLattice {P : Parameters} {D : Data P}
     {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] [Nonempty n] {O : DescentPair D.E r n}
@@ -1083,8 +1067,7 @@ an eigenvector, with an eigenvalue at `v₀` of `ℓ`-adic valuation at most
 ℓ + denominatorError D ℓ`. Let `y` be integral at `ιℓ` and orthogonal to the false lifts: the forms
 in `Zᗮ` and the image of `E` that, at some split place, the Hecke polynomial at `O.liftHeckeRoot`
 kills. Then every form whose algebraic form is `G` of the projection of `y` to `Z` is integral at
-`ιℓ`. Rewritten to unpack the local existential witnesses directly.
-Rewritten using `baseLevelOfLabels`. -/
+`ιℓ`. -/
 lemma exists_linearMap_eq_smul_mem_integralForm {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] (ϑ : D.Twist) {ram sel : ENNReal}
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)

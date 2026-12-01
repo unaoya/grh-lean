@@ -72,7 +72,8 @@ lemma mul_sumDegreeOf_le (u : D.X 0) :
     D.k * D.sumDegreeOf u ≤ Module.finrank ℂ D.SourceForm * (D.f * D.a) := by
   let J : Type := StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount
   have h_rank : Module.finrank ℂ D.SourceForm = Fintype.card J := by
-    simp [J, finrank_levelSpace_smoothFormRep, classAut_levelX_zero_eq_bot, -Fintype.card_pi,
+    simp [J, Space.finrank_levelSpace_formTranslation (stdSpace D.E (D.X 0))
+      (D.columnCount, D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot, -Fintype.card_pi,
       -MonoidHom.coe_range]
   calc D.k * D.sumDegreeOf u
       = ∑ c : D.X 0, D.sumDegreeOf c := by simp [D.sumDegreeOf_eq _ u, D.card_X]

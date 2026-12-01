@@ -211,8 +211,7 @@ lemma IsParam.neg_signs (hl : X.IsParam B σ l) : X.IsParam B (-σ) (toHCParam (
   image_eq := hl.image_eq
   sign_eq x := by rw [Pi.neg_apply, hl.sign_eq, neg_mul]
 
-/-- Coordinates counted by the same centres outside B have the same sign.
-Rewritten from `IsParam.exists_not_countsFor_iff_of_sign_ne`. -/
+/-- Coordinates counted by the same centres outside B have the same sign. -/
 lemma IsParam.sign_eq_of_countsFor_iff (hl : X.IsParam B σ l) {x x' : n}
     (h_same : ∀ c ∈ X.centres \ B,
       X.CountsFor c (l x + X.lowering B) ↔ X.CountsFor c (l x' + X.lowering B)) :

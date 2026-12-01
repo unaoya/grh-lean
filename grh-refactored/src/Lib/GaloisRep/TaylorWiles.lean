@@ -652,8 +652,7 @@ private lemma reindexGL_atPlace_mem_proIwahori_of_mem_levelOf {k : Gf E n}
   grind
 
 omit [Fintype J] in
-/-- A Hecke polynomial is supported at the indicated place and preserves the Iwahori invariants.
-Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+/-- A Hecke polynomial is supported at the indicated place and preserves the Iwahori invariants. -/
 lemma heckeAeval_mem_local_and_preserving
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X]) :
     let ρ := localFormRep V κ (Q.apart.star_ne j j)
@@ -666,8 +665,8 @@ lemma heckeAeval_mem_local_and_preserving
     (isHeckeFunction_doubleCoset isOpen_proIwahori g).heckeFun_mem⟩
 
 omit [Fintype J] in
-/-- Composing two operators with the given local support and invariance preserves the level space.
-Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+/-- Composing two operators with the given local support and invariance preserves the level
+space. -/
 lemma localOperatorComp_mem_formOfLevel
     (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) (a : D.integralEnd Q.place)
     (T : Module.End ℂ (V.AlgebraicForm κ)) (T_local : T ∈ localGroupAlgebra (Q.place j)) :
@@ -707,8 +706,7 @@ lemma localOperatorComp_mem_formOfLevel
   exact fun y ↦ ⟨mem_type y, mem_level y⟩
 
 /-- The polynomial in the Hecke double-coset operator, composed with an endomorphism whose values
-are fixed by the pro-p Iwahori. The composition preserves the level and its integral forms.
-Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+are fixed by the pro-p Iwahori. The composition preserves the level and its integral forms. -/
 noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
@@ -723,8 +721,7 @@ noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     fun y hy ↦ localGroupAlgebra_le_endPreserving (hQ j).2.2.1 hT.1 _ (a.prop y hy)⟩
 
 omit [Fintype J] in
-/-- The composition acts by polynomial evaluation on the value of the original operator.
-Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+/-- The composition acts by polynomial evaluation on the value of the original operator. -/
 lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
@@ -736,8 +733,7 @@ lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   rfl
 
 omit [Fintype J] in
-/-- If the original endomorphism is local at the indicated place, the composition is also local.
-Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
+/-- If the original endomorphism is local at the indicated place, the composition is also local. -/
 lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     {a : D.integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
@@ -752,16 +748,14 @@ lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   exact congrArg T (ha' y)
 
 open scoped Classical in
-/-- The weight from a supplied transport to an orbit representative.
-Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+/-- The weight from a supplied transport to an orbit representative. -/
 noncomputable def orbitWeightOfTransport {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
     {Γ K : Subgroup G} (π : K →* H) (ψ : Δ →* H) (c : ℕ)
     (x : G ⧸ Γ → comap π ψ.range) (q : G ⧸ Γ) (d : Δ) : ℕ :=
   let A := (stabilizer K ((x q).val • q)).map π
   if π (x q) / ψ d ∈ A then c / card (A.comap ψ) else 0
 
-/-- Weights from transport to a common orbit representative satisfy the shift and sum identities.
-Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+/-- Weights from transport to a common orbit representative satisfy the shift and sum identities. -/
 lemma orbitWeightOfTransport_spec {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
     {Γ K : Subgroup G} (π : K →* H) {ψ : Δ →* H}
     (hψ : Function.Injective ψ) {c : ℕ}
@@ -809,8 +803,7 @@ lemma orbitWeightOfTransport_spec {G H Δ : Type*} [Group G] [Group H] [Group Δ
     -- the weight `c / #(ψ⁻¹ (A q))` is summed over `ψ⁻¹ (A q)`, which has order dividing `c`
     simpa [Finset.sum_ite, Fintype.card_subtype] using Nat.mul_div_cancel' h_dvd
 
-/-- Choose the transport to each orbit's representative supplied by the orbit quotient.
-Rewritten from `New.Patching.BaseLevel.exists_orbit_weight`. -/
+/-- Choose the transport to each orbit's representative supplied by the orbit quotient. -/
 private lemma exists_orbitTransport {G H Δ : Type*} [Group G] [Group H] [Group Δ]
     (Γ : Subgroup G) {K : Subgroup G} (π : K →* H) (ψ : Δ →* H) :
     ∃ x : G ⧸ Γ → comap π ψ.range,

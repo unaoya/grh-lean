@@ -205,14 +205,13 @@ attribute [local instance low] Fintype.ofFinite
 variable {p : outParam ℕ} [ThePrime p] (Γ : outParam (GroupOverGp p))
 
 /-- Read the algebraic value of a component of the untilt tower using the inverse of
-the embedding on its range. Rewritten from `New.Lift.exists_smul_teichmuller_eq`. -/
+the embedding on its range. -/
 noncomputable def algebraicUntiltRoot (y : OFlat) (n : ℕ)
     (h : (untiltRoot n y).val ∈ Set.range (algebraMap (PadicAlgCl p) ℂ_[p])) : PadicAlgCl p :=
   (Equiv.ofInjective (algebraMap (PadicAlgCl p) ℂ_[p])
     (algebraMap (PadicAlgCl p) ℂ_[p]).injective).symm ⟨(untiltRoot n y).val, h⟩
 
-/-- The algebraic component maps back to the original component of the tower.
-Rewritten from `New.Lift.exists_smul_teichmuller_eq`. -/
+/-- The algebraic component maps back to the original component of the tower. -/
 lemma algebraicUntiltRoot_coe (y : OFlat) (n : ℕ)
     (h : (untiltRoot n y).val ∈ Set.range (algebraMap (PadicAlgCl p) ℂ_[p])) :
     (algebraicUntiltRoot y n h : ℂ_[p]) = (untiltRoot n y).val := by

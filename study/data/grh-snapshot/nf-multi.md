@@ -336,12 +336,12 @@ flowchart TD
 | `zetaInt` | Foundation.Fields.PrimeDecomposition:87 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
 | `betaKInE` | Foundation.Fields.PrimeDecomposition:97 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
 | `sqrtNegDInE` | Foundation.Fields.PrimeDecomposition:100 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
-| `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `span_derivative_cyclotomic_dvd_differentIdeal` | Foundation.Fields.PrimeDecomposition:198 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
-| `differentIdeal_eq_span_and_adjoin_eq_top` | Foundation.Fields.PrimeDecomposition:216 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `galOfPlaceInt` | Foundation.Fields.PrimeDecomposition:453 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
-| `IsIdOrConjWithSign` | Foundation.Fields.PrimeDecomposition:480 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:516 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `span_derivative_cyclotomic_dvd_differentIdeal` | Foundation.Fields.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
+| `differentIdeal_eq_span_and_adjoin_eq_top` | Foundation.Fields.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `galOfPlaceInt` | Foundation.Fields.PrimeDecomposition:451 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
+| `IsIdOrConjWithSign` | Foundation.Fields.PrimeDecomposition:478 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | Foundation.Fields.PrimeDecomposition:514 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
 | `Parameters` | Reduction.Data.FieldsAndPlaces:61 | inductive | 17 | The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
 | `q₀` | Reduction.Data.FieldsAndPlaces:69 | def | 1 |  |
 | `d` | Reduction.Data.FieldsAndPlaces:71 | def | 1 |  |

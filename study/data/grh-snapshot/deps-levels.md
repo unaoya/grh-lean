@@ -4,27 +4,27 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：17505。import の推移閉包の組：132035（宣言で実際に使われる組の割合 13.3%）
-- 閉包の外の組：0（0 でなければ材料の誤り）
+- 宣言の辺から作ったモジュールの組：18650。import の推移閉包の組：172767（宣言で実際に使われる組の割合 10.8%）
+- 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：2355
+直接の import（本体どうし）：2814
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 2106 | 89.4% |
-| 経由で要る | 65 | 2.8% |
-| 要らない候補 | 184 | 7.8% |
+| 直接使う | 2182 | 77.5% |
+| 経由で要る | 168 | 6.0% |
+| 要らない候補 | 464 | 16.5% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`Lib.General` 37、`Lib.Adelic` 20、`Lib.Weil` 20、`New.Spanning` 15、`Lib.ClassField` 11、`New.UpperBound` 11、`Lib.GaloisRep` 9、`Lib.DiscreteSeries` 9、`Lib.Shimura` 8、`Lib.Cohomology` 6
+要らない候補の多いフォルダ（import する側）：`New.UpperBound` 106、`New.Spanning` 67、`New.OneLift` 53、`Lib.General` 37、`New.Determinant` 33、`New.Foundation` 24、`New.Reduction` 21、`Lib.Adelic` 20、`Lib.Weil` 20、`New.Derivatives` 14
 
 ## 3. ディレクトリの水準
 
-- フォルダ（2 段目）：30。import から作ったフォルダの辺：195。宣言から作った辺：215
-- import にだけある辺（その import を通って宣言を直接は使わない）：23。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：43
+- フォルダ（2 段目）：30。import から作ったフォルダの辺：199。宣言から作った辺：215
+- import にだけある辺（その import を通って宣言を直接は使わない）：23。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：39
 - 輪（2 つ以上のフォルダの強連結成分）：import の水準 2、宣言の水準 2
     - import：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
     - import：9 フォルダ：`New.Appendix`、`New.Congruences`、`New.Derivatives`、`New.Determinant`、`New.Foundation`、`New.OneLift`、`New.Reduction`、`New.Spanning`、`New.UpperBound`
@@ -50,25 +50,21 @@ import にだけある辺（上位 20。数は import の本数）：
 - `Lib.Cyclotomic` → `Lib.PadicComparison`：1
 - `New.Appendix` → `Lib.Shimura`：1
 - `New.Derivatives` → `Lib.Cohomology`：1
+- `New.OneLift` → `Lib.Speed`：1
 - `New.Spanning` → `Lib.CM`：1
 - `New.Spanning` → `Lib.Cohomology`：1
-- `New.UpperBound` → `New.Spanning`：1
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
-- `New.OneLift` → `New.Reduction`：15248
 - `New.Spanning` → `New.Reduction`：5292
-- `New.Determinant` → `Lib.ClassField`：2470
 - `New.OneLift` → `Lib.ClassField`：1644
-- `New.Determinant` → `Lib.GLn`：574
-- `New.Reduction` → `New.Foundation`：562
+- `New.Determinant` → `Lib.GLn`：534
 - `New.Congruences` → `Lib.Cohomology`：501
-- `New.Determinant` → `Lib.DiscreteSeries`：400
 - `Lib.Cohomology` → `Lib.PadicHodge`：380
-- `New.Reduction` → `Lib.Adelic`：341
-- `New.Congruences` → `Lib.GLn`：197
+- `New.Reduction` → `Lib.Adelic`：321
+- `New.Congruences` → `Lib.GLn`：182
 - `Lib.PadicComparison` → `Lib.ClassField`：150
-- `New.Reduction` → `Lib.GLn`：76
+- `New.Reduction` → `Lib.GLn`：69
 - `Lib.PadicHodge` → `Lib.Adelic`：52
 - `New.Derivatives` → `Lib.ClassField`：50
 - `Lib.Cohomology` → `Lib.ClassField`：48
@@ -76,4 +72,8 @@ import にだけある辺（上位 20。数は import の本数）：
 - `Lib.CM` → `Lib.Adelic`：45
 - `Lib.Shimura` → `Lib.GaloisRep`：37
 - `Lib.Cyclotomic` → `Lib.Adelic`：22
+- `Lib.SiegelWeil` → `Lib.GLn`：19
+- `Lib.CM` → `Lib.Weil`：13
+- `Lib.GaloisRep` → `Lib.Cohomology`：13
+- `New.Determinant` → `New.Derivatives`：13
 

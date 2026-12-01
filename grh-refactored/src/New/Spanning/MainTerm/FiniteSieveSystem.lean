@@ -1,6 +1,7 @@
 module
 
 public import New.Spanning.MainTerm.FixedLines
+public import New.Spanning.MainTerm.GlobalSieveEstimates
 public import New.Spanning.MainTerm.SiegelTopBound
 
 /-!

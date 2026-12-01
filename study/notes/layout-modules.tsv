@@ -1,0 +1,404 @@
+いまのモジュール名	新しいモジュール名	行き先のまとまり	まとまりの決め方	名前の決め方	宣言の数
+New.Reduction.Data.AdmissibleDataCore	New.Setting.AdmissibleDataCore	Setting	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	109
+New.Derivatives.FormalGroup.CMCurve	New.Setting.CMConstants.CMCurve	Setting	前の表（宣言の多数）	表では一つのファイルの案だった仲間（Setting/CMConstants.lean）。一つのフォルダに並べる	5
+New.Derivatives.Vacuum.CMConstants	New.Setting.CMConstants.VacuumCMConstants	Setting	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（Setting/CMConstants.lean）。一つのフォルダに並べる	3
+New.UpperBound.Divisibility.AdmissibleData	New.Setting.Divisibility.AdmissibleData	Setting	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	2
+New.Foundation.Fields.SizesCore	New.Setting.Fields.SizesCore	Setting	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	22
+New.Reduction.Data.FieldsAndPlaces	New.Setting.FieldsAndPlaces	Setting	規則	今の下位フォルダのまま、まとまりの下へ	208
+New.Foundation.Objects.LiftChainSizes	New.Setting.LiftChainSizes	Setting	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	9
+New.Reduction.Data.Magnitudes	New.Setting.Magnitudes	Setting	規則	今の下位フォルダのまま、まとまりの下へ	176
+New.UpperBound.Objects.ChosenIdeles	New.NumberTheory.Fields.ChosenIdeles	NumberTheory	段 S の記録（レーン E）	表の案のまま	15
+New.UpperBound.Objects.LiftChainIdeals	New.NumberTheory.Fields.ChosenPlaceFacts	NumberTheory	前の表（宣言の多数）	表の案のまま	2
+New.Foundation.Fields.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	78
+New.UpperBound.Divisibility.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.DivisibilityChosenPlaces	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	1
+New.Foundation.Objects.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	3
+New.Foundation.Objects.LiftChainChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	43
+New.UpperBound.Size.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	1
+New.Determinant.Twist.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.TwistChosenPlaces	NumberTheory	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	4
+New.UpperBound.Objects.ChosenPlaces	New.NumberTheory.Fields.ChosenPlaces.UpperBoundChosenPlaces	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/ChosenPlaces.lean）。一つのフォルダに並べる	5
+New.Foundation.Fields.CriticalPairs	New.NumberTheory.Fields.CriticalPairs	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	71
+New.Reduction.Data.Existence	New.NumberTheory.Fields.DataExistence.Existence	NumberTheory	前の表（宣言の多数）	表では一つのファイルの案だった仲間（NumberTheory/Fields/DataExistence.lean）。一つのフォルダに並べる	230
+New.Reduction.Data.DataExistence	New.NumberTheory.Fields.DataExistence.ReductionDataExistence	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/DataExistence.lean）。一つのフォルダに並べる	1
+New.Foundation.Fields.FieldSizes	New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/FieldSizes.lean）。一つのフォルダに並べる	53
+New.UpperBound.Size.FieldSizes	New.NumberTheory.Fields.FieldSizes.SizeFieldSizes	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/FieldSizes.lean）。一つのフォルダに並べる	7
+New.Foundation.Fields.LevelAndTwists	New.NumberTheory.Fields.LevelAndTwists	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	158
+New.Foundation.Fields.IntegralVectorCounts	New.NumberTheory.Fields.IntegralVectorCounts	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	1
+New.OneLift.PadicPlaces	New.NumberTheory.Fields.PadicPlaces	NumberTheory	段 S の記録（レーン D）	表の案のまま	4
+New.Foundation.Fields.PrimeDecomposition	New.NumberTheory.Fields.PrimeDecomposition	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	123
+New.Foundation.Objects.SplitLevel	New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/SplitLevel.lean）。一つのフォルダに並べる	48
+New.Foundation.Objects.LiftChainSplitLevel	New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel	NumberTheory	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（NumberTheory/Fields/SplitLevel.lean）。一つのフォルダに並べる	4
+New.UpperBound.Objects.SplitLevelFacts	New.NumberTheory.Fields.SplitLevel.SplitLevelFacts	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/SplitLevel.lean）。一つのフォルダに並べる	45
+New.UpperBound.Objects.SplitLevel	New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel	NumberTheory	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（NumberTheory/Fields/SplitLevel.lean）。一つのフォルダに並べる	9
+New.Foundation.Fields.WeilData	New.NumberTheory.Fields.WeilData	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	81
+New.OneLift.TwistRatios.TwistRatio	New.NumberTheory.LValues.TwistRatio.TwistRatiosTwistRatio	NumberTheory	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（NumberTheory/LValues/TwistRatio.lean）。一つのフォルダに並べる	14
+New.Determinant.Twist.TwistRatio	New.NumberTheory.LValues.TwistRatio.TwistTwistRatio	NumberTheory	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（NumberTheory/LValues/TwistRatio.lean）。一つのフォルダに並べる	6
+New.Reduction.Data.PrimeSums	New.NumberTheory.PrimeSums	NumberTheory	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	3
+New.UpperBound.Size.PrimeSumBounds	New.NumberTheory.Size.PrimeSumBounds	NumberTheory	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	20
+New.UpperBound.Size.PrimeSumData	New.NumberTheory.Size.PrimeSumData	NumberTheory	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	3
+New.UpperBound.Size.PrimeSums	New.NumberTheory.Size.SizePrimeSums	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	75
+New.Determinant.Twist.LevelAndTwists	New.NumberTheory.Twist.LevelAndTwistFacts	NumberTheory	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	4
+New.Reduction.Zeros.PrimeError	New.NumberTheory.Zeros.PrimeError	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	92
+New.Reduction.Zeros.PrimeNumberTheorem	New.NumberTheory.Zeros.PrimeNumberTheorem	NumberTheory	規則	今の下位フォルダのまま、まとまりの下へ	38
+New.Reduction.Lattices.Colength	New.Lattice.Colength	Lattice	規則	今の下位フォルダのまま、まとまりの下へ	29
+New.UpperBound.Objects.GradedLattices	New.Lattice.GradedLattices	Lattice	段 S の記録（レーン E）	表の案のまま	171
+New.Reduction.Lattices.Heights	New.Lattice.Heights	Lattice	規則	今の下位フォルダのまま、まとまりの下へ	37
+New.UpperBound.Seesaw.IntegralMatrixScaling	New.Lattice.IntegralMatrixScaling	Lattice	前の表（宣言の多数）	表の案のまま	5
+New.Reduction.Lattices.TwistedLattice	New.Lattice.TwistedLattice	Lattice	規則	今の下位フォルダのまま、まとまりの下へ	96
+New.Foundation.Objects.InsertBlock	New.YoungDiagram.InsertBlock	YoungDiagram	規則	今の下位フォルダのまま、まとまりの下へ	80
+New.OneLift.LabelsAndIndexTypes	New.YoungDiagram.LabelsAndIndexTypes	YoungDiagram	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	3
+New.Foundation.Objects.LabelsAndIndexTypesCore	New.YoungDiagram.LabelsAndIndexTypesCore	YoungDiagram	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	69
+New.UpperBound.Objects.LiftRankIndices	New.YoungDiagram.LiftRankIndices	YoungDiagram	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	4
+New.Foundation.Objects.Parameters	New.YoungDiagram.Parameters	YoungDiagram	規則	今の下位フォルダのまま、まとまりの下へ	295
+New.Determinant.AuxiliaryForms.RegularParameters	New.YoungDiagram.RegularParameters.AuxiliaryFormsRegularParameters	YoungDiagram	前の表（宣言の多数）	表では一つのファイルの案だった仲間（YoungDiagram/RegularParameters.lean）。一つのフォルダに並べる	38
+New.UpperBound.Kernels.RegularParameters	New.YoungDiagram.RegularParameters.KernelsRegularParameters	YoungDiagram	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（YoungDiagram/RegularParameters.lean）。一つのフォルダに並べる	3
+New.Determinant.AuxiliaryForms.SteepNumbering	New.YoungDiagram.SteepNumbering	YoungDiagram	段 S の記録（レーン D）	表の案のまま	36
+New.Foundation.Objects.SteepParameters	New.YoungDiagram.SteepParameters	YoungDiagram	規則	今の下位フォルダのまま、まとまりの下へ	11
+New.UpperBound.Objects.TargetParameter	New.YoungDiagram.TargetParameter	YoungDiagram	段 S の記録（レーン E）	表の案のまま	18
+New.Foundation.Objects.Weights	New.YoungDiagram.Weights	YoungDiagram	規則	今の下位フォルダのまま、まとまりの下へ	121
+New.UpperBound.Objects.ChosenLevelPlaces	New.AutomorphicForm.ChosenLevelPlaces	AutomorphicForm	規則	今の下位フォルダのまま、まとまりの下へ	2
+New.UpperBound.Size.ClassCount	New.AutomorphicForm.ClassCounts.ClassCount	AutomorphicForm	前の表（宣言の多数）	表では一つのファイルの案だった仲間（AutomorphicForm/ClassCounts.lean）。一つのフォルダに並べる	10
+New.UpperBound.Size.ClassCounts	New.AutomorphicForm.ClassCounts.SizeClassCounts	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/ClassCounts.lean）。一つのフォルダに並べる	33
+New.UpperBound.Objects.Forms	New.AutomorphicForm.Forms	AutomorphicForm	段 S の記録（レーン E）	表の案のまま	28
+New.Determinant.Multiplicities.GoodFormMultiplicities	New.AutomorphicForm.GoodFormMultiplicities	AutomorphicForm	段 S の記録（レーン D）	表の案のまま	22
+New.UpperBound.Objects.GoodProjection	New.AutomorphicForm.GoodProjection	AutomorphicForm	規則	今の下位フォルダのまま、まとまりの下へ	8
+New.Determinant.Multiplicities.HeckeEigensystems	New.AutomorphicForm.HeckeEigensystems	AutomorphicForm	前の表（宣言の多数）	表の案のまま	103
+New.UpperBound.Objects.PoincareMap	New.AutomorphicForm.LevelTrace	AutomorphicForm	前の表（宣言の多数）	表の案のまま	15
+New.OneLift.ComparisonOperator.Levels	New.AutomorphicForm.Levels.ComparisonOperatorLevels	AutomorphicForm	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	1
+New.Foundation.Objects.Levels	New.AutomorphicForm.Levels.FoundationLevels	AutomorphicForm	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	27
+New.OneLift.Levels	New.AutomorphicForm.Levels.OneLiftLevels	AutomorphicForm	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	17
+New.UpperBound.Seesaw.Levels	New.AutomorphicForm.Levels.SeesawLevels	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	1
+New.UpperBound.Size.Levels	New.AutomorphicForm.Levels.SizeLevels	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	2
+New.UpperBound.Objects.TwistLevels	New.AutomorphicForm.Levels.TwistLevels	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	12
+New.UpperBound.Objects.Levels	New.AutomorphicForm.Levels.UpperBoundLevels	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Levels.lean）。一つのフォルダに並べる	8
+New.UpperBound.Objects.ScalarFinAtPlace	New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/RamifiedSourceForms.lean）。一つのフォルダに並べる	1
+New.UpperBound.Size.RamifiedSourceForms	New.AutomorphicForm.RamifiedSourceForms.SizeRamifiedSourceForms	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/RamifiedSourceForms.lean）。一つのフォルダに並べる	95
+New.UpperBound.Size.ShortForms	New.AutomorphicForm.ShortForms	AutomorphicForm	段 S の記録（レーン E）	表の案のまま	12
+New.UpperBound.Objects.SourceForms	New.AutomorphicForm.SourceForms	AutomorphicForm	段 S の記録（レーン E）	表の案のまま	7
+New.UpperBound.Seesaw.Spaces	New.AutomorphicForm.Spaces.SeesawSpaces	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Spaces.lean）。一つのフォルダに並べる	13
+New.UpperBound.Objects.Spaces	New.AutomorphicForm.Spaces.UpperBoundSpaces	AutomorphicForm	段 S の記録（レーン E）	表では一つのファイルの案だった仲間（AutomorphicForm/Spaces.lean）。一つのフォルダに並べる	44
+New.Derivatives.FormalGroup.Exponent	New.ThetaFunction.FormalGroup.Exponent	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	132
+New.Derivatives.FormalGroup.FrobeniusCongruence	New.ThetaFunction.FormalGroup.FrobeniusCongruence	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	49
+New.Derivatives.FormalGroup.NormalForm	New.ThetaFunction.FormalGroup.NormalForm	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	46
+New.Derivatives.FormalGroup.Resolution	New.ThetaFunction.FormalGroup.Resolution	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	31
+New.Derivatives.FormalGroup.ThetaProducts	New.ThetaFunction.FormalGroup.ThetaProducts	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	31
+New.Derivatives.Vacuum.AdelicRepresentatives	New.ThetaFunction.Vacuum.AdelicRepresentatives	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	10
+New.Derivatives.Vacuum.IntegralVacuumCore	New.ThetaFunction.Vacuum.IntegralVacuumCore	ThetaFunction	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	133
+New.Derivatives.Vacuum.IntegralVacuumLattice	New.ThetaFunction.Vacuum.IntegralVacuumLattice	ThetaFunction	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	1
+New.Derivatives.Vacuum.Scale	New.ThetaFunction.Vacuum.Scale	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	5
+New.Derivatives.Vacuum.ShortVectors	New.ThetaFunction.Vacuum.ShortVectors	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	156
+New.Derivatives.Vacuum.StandardDataProducts	New.ThetaFunction.Vacuum.StandardDataProducts	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	99
+New.Derivatives.Vacuum.TightFrames	New.ThetaFunction.Vacuum.TightFrames	ThetaFunction	規則	今の下位フォルダのまま、まとまりの下へ	108
+New.UpperBound.Objects.AdmissibleTranslateCombinations	New.ThetaLift.AdmissibleTranslateCombinations	ThetaLift	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	71
+New.Foundation.Objects.AuxiliaryPair	New.ThetaLift.AuxiliaryPair	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	215
+New.Determinant.Chain.RowChain	New.ThetaLift.Chain.IteratedLift	ThetaLift	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	2
+New.UpperBound.Objects.ColumnLiftData	New.ThetaLift.ColumnLiftData	ThetaLift	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	204
+New.OneLift.FalseLifts.ChosenGLRep	New.ThetaLift.Descent.ChosenGLRep	ThetaLift	段 S の記録（レーン D）	表の案のまま	6
+New.OneLift.FalseLifts	New.ThetaLift.Descent.FalseLifts	ThetaLift	段 S の記録（レーン D）	表の案のまま	42
+New.OneLift.PointForms	New.ThetaLift.Descent.PointForms	ThetaLift	段 S の記録（レーン D）	表の案のまま	37
+New.Foundation.Objects.DescentPairSplitPlaces	New.ThetaLift.DescentPairSplitPlaces	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	7
+New.Determinant.Chain.GoodLifts	New.ThetaLift.GoodLifts.ChainGoodLifts	ThetaLift	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（ThetaLift/GoodLifts.lean）。一つのフォルダに並べる	3
+New.Determinant.Multiplicities.LiftHeckePolynomials	New.ThetaLift.GoodLifts.LiftHeckePolynomials	ThetaLift	前の表（宣言の多数）	表では一つのファイルの案だった仲間（ThetaLift/GoodLifts.lean）。一つのフォルダに並べる	2
+New.Determinant.Twist.GoodLifts	New.ThetaLift.GoodLifts.TwistGoodLifts	ThetaLift	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（ThetaLift/GoodLifts.lean）。一つのフォルダに並べる	5
+New.UpperBound.Size.GoodProjectionLifts	New.ThetaLift.GoodProjectionLifts	ThetaLift	段 S の記録（レーン E）	表の案のまま	20
+New.OneLift.HeckeValues.CentralAction	New.ThetaLift.HeckeValues.CentralAction	ThetaLift	前の表（宣言の多数）	今の下位フォルダのまま、まとまりの下へ	41
+New.OneLift.HeckeValues.CharacterLiftCore	New.ThetaLift.HeckeValues.CharacterLiftCore	ThetaLift	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	96
+New.OneLift.HeckeValues.CharacterLiftNorm	New.ThetaLift.HeckeValues.CharacterLiftNorm	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	89
+New.OneLift.HeckeValues.MonomialWeylCoefficients	New.ThetaLift.HeckeValues.MonomialWeylCoefficients	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	18
+New.Foundation.Objects.LiftChainsCore	New.ThetaLift.LiftChainsCore	ThetaLift	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	36
+New.Foundation.Objects.LiftLawsModuloNCore	New.ThetaLift.LiftLawsModuloNCore	ThetaLift	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	139
+New.Determinant.Norms.AdjointThetaLift	New.ThetaLift.Norms.AdjointThetaLift	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	120
+New.Determinant.Norms.LiftPairings	New.ThetaLift.Norms.LiftPairings	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	9
+New.Determinant.Norms.VectorKernel	New.ThetaLift.Norms.VectorKernel	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	17
+New.OneLift.TwistRatios.AlgebraicPart	New.ThetaLift.PairLifts.AlgebraicPart	ThetaLift	段 S の記録（レーン D）	表の案のまま	36
+New.UpperBound.Objects.RowChain	New.ThetaLift.RowChain	ThetaLift	規則	今の下位フォルダのまま、まとまりの下へ	72
+New.UpperBound.Objects.RowLiftData	New.ThetaLift.RowLiftData	ThetaLift	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	115
+New.Spanning.SecondMoment.ParamWOrdering	New.ThetaLift.SecondMoment.ParamWOrdering	ThetaLift	段 S の記録（レーン B）	今の下位フォルダのまま、まとまりの下へ	2
+New.Determinant.Twist.TargetLatticeCore	New.ThetaLift.TargetLattice	ThetaLift	段 S の記録（レーン D）	表の案のまま	15
+New.OneLift.HeckeValues.AlgebraicPartIntegrality	New.JetEstimates.AlgebraicPartIntegrality	JetEstimates	前の表（宣言の多数）	表の案のまま	81
+New.Derivatives.Divisibility.Count	New.JetEstimates.Divisibility.DivisibilityCount	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	74
+New.Derivatives.Divisibility.NullFrames	New.JetEstimates.Divisibility.NullFrames	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	118
+New.OneLift.HeckeValues.AlgebraicPartSizeCore	New.JetEstimates.HeckeValues.AlgebraicPartSizeCore	JetEstimates	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	97
+New.OneLift.HeckeValues.CharacterLiftConjugation	New.JetEstimates.HeckeValues.CharacterLiftConjugation	JetEstimates	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	1
+New.UpperBound.Kernels.DefiniteKernelSize	New.JetEstimates.Kernels.DefiniteKernelSize	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	56
+New.UpperBound.Kernels.JetConjugateBounds	New.JetEstimates.Kernels.JetConjugateBounds	JetEstimates	段 S の記録（レーン E）	今の下位フォルダのまま、まとまりの下へ	91
+New.UpperBound.Kernels.Substitutions	New.JetEstimates.Kernels.Substitutions	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	2
+New.UpperBound.Kernels.ThetaLiftGauge	New.JetEstimates.Kernels.ThetaLiftGauge	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	44
+New.Derivatives.Sharpness.BoundAttained	New.JetEstimates.Sharpness.BoundAttained	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	58
+New.Derivatives.Sharpness.Cases	New.JetEstimates.Sharpness.Cases	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	87
+New.Derivatives.Sharpness.Couplings	New.JetEstimates.Sharpness.Couplings	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	95
+New.Derivatives.Sharpness.LeastValuation	New.JetEstimates.Sharpness.LeastValuation	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	83
+New.Derivatives.Sharpness.NearPairs	New.JetEstimates.Sharpness.NearPairs	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	105
+New.Derivatives.Sharpness.OneCurve	New.JetEstimates.Sharpness.OneCurve	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	46
+New.Derivatives.Vacuum.Divisibility	New.JetEstimates.Vacuum.Divisibility	JetEstimates	規則	今の下位フォルダのまま、まとまりの下へ	13
+New.Derivatives.Vacuum.JetIntegralityCore	New.JetEstimates.Vacuum.JetIntegralityCore	JetEstimates	段 S の記録（レーン A）	今の下位フォルダのまま、まとまりの下へ	26
+New.Determinant.Exchange.ConeImage	New.Exchange.ConeImage	Exchange	前の表（宣言の多数）	表の案のまま	57
+New.OneLift.ComparisonOperator.DeterminantProducts	New.Exchange.DeterminantProducts.ComparisonOperatorDeterminantProducts	Exchange	前の表（宣言の多数）	表では一つのファイルの案だった仲間（Exchange/DeterminantProducts.lean）。一つのフォルダに並べる	24
+New.OneLift.DeterminantProducts	New.Exchange.DeterminantProducts.OneLiftDeterminantProducts	Exchange	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（Exchange/DeterminantProducts.lean）。一つのフォルダに並べる	1
+New.Determinant.Exchange.EquivariantDifference	New.Exchange.EquivariantDifference	Exchange	前の表（宣言の多数）	表の案のまま	62
+New.OneLift.ComparisonOperator.ExplicitMatching	New.Exchange.ExplicitMatching.ComparisonOperatorExplicitMatching	Exchange	前の表（宣言の多数）	表では一つのファイルの案だった仲間（Exchange/ExplicitMatching.lean）。一つのフォルダに並べる	132
+New.OneLift.ComparisonOperator.RapidModKernel	New.Exchange.ExplicitMatching.RapidModKernel	Exchange	段 S の記録（レーン D）	表では一つのファイルの案だった仲間（Exchange/ExplicitMatching.lean）。一つのフォルダに並べる	1
+New.OneLift.ComparisonOperator.FirstExchange	New.Exchange.FirstExchange	Exchange	段 S の記録（レーン D）	表の案のまま	3
+New.Determinant.Exchange.LargeTriple	New.Exchange.LargeTriple	Exchange	前の表（宣言の多数）	表の案のまま	134
+New.Determinant.Exchange.MatchingPartners	New.Exchange.MatchingPartners	Exchange	前の表（宣言の多数）	表の案のまま	72
+New.Determinant.Exchange.NegativeIndices	New.Exchange.NegativeIndices	Exchange	前の表（宣言の多数）	表の案のまま	37
+New.OneLift.HeckeValues.PeriodAtOne	New.Exchange.PeriodAtOne	Exchange	前の表（宣言の多数）	表の案のまま	47
+New.Determinant.Exchange.RealVectors	New.Exchange.RealVectors	Exchange	前の表（宣言の多数）	表の案のまま	141
+New.Determinant.Exchange.RemovingPlanes	New.Exchange.RemovingPlanes	Exchange	前の表（宣言の多数）	表の案のまま	64
+New.Determinant.Exchange.Setup	New.Exchange.Setup	Exchange	前の表（宣言の多数）	表の案のまま	13
+New.Determinant.Exchange.StableSpacesStandardData	New.Exchange.StableSpacesStandardData	Exchange	前の表（宣言の多数）	表の案のまま	72
+New.Determinant.Exchange.TheoremForPartners	New.Exchange.TheoremForPartners	Exchange	前の表（宣言の多数）	表の案のまま	129
+New.Determinant.Exchange.VanishingDescends	New.Exchange.VanishingDescends	Exchange	前の表（宣言の多数）	表の案のまま	20
+New.Spanning.SecondMoment.HilbertSchmidt	New.PoincareMap.Abstract.HilbertSchmidt	PoincareMap	段 S の記録（レーン B）	表の案のまま	37
+New.Spanning.MainTerm.SieveSystem	New.PoincareMap.Abstract.SieveSystem	PoincareMap	前の表（宣言の多数）	表の案のまま	35
+New.Spanning.Bessel.Average	New.PoincareMap.BesselFunctions.Average	PoincareMap	前の表（宣言の多数）	表の案のまま	35
+New.Spanning.Bessel.Basic	New.PoincareMap.BesselFunctions.Basic.BesselBasic	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/BesselFunctions/Basic.lean）。一つのフォルダに並べる	203
+New.Spanning.Bessel.FrameDiscriminant	New.PoincareMap.BesselFunctions.Basic.FrameDiscriminant	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/BesselFunctions/Basic.lean）。一つのフォルダに並べる	1
+New.Spanning.Bessel.CutTailBound	New.PoincareMap.BesselFunctions.CutTailBound	PoincareMap	前の表（宣言の多数）	表の案のまま	57
+New.Spanning.Bessel.LargeFunction	New.PoincareMap.BesselFunctions.LargeFunction	PoincareMap	前の表（宣言の多数）	表の案のまま	126
+New.Spanning.Bessel.Orthonormality	New.PoincareMap.BesselFunctions.Orthonormality	PoincareMap	前の表（宣言の多数）	表の案のまま	10
+New.Appendix.DiscreteSeries.GaussianShape	New.PoincareMap.BesselFunctions.Periods.GaussianShape	PoincareMap	前の表（宣言の多数）	表の案のまま	37
+New.Appendix.DiscreteSeries.Localization	New.PoincareMap.BesselFunctions.Periods.Localization	PoincareMap	前の表（宣言の多数）	表の案のまま	72
+New.Appendix.DiscreteSeries.MinorSecondOrder	New.PoincareMap.BesselFunctions.Periods.MinorSecondOrder	PoincareMap	前の表（宣言の多数）	表の案のまま	104
+New.Appendix.DiscreteSeries.OneMinor	New.PoincareMap.BesselFunctions.Periods.OneMinor	PoincareMap	前の表（宣言の多数）	表の案のまま	56
+New.Appendix.DiscreteSeries.Periods	New.PoincareMap.BesselFunctions.Periods.Periods	PoincareMap	前の表（宣言の多数）	表の案のまま	39
+New.Appendix.DiscreteSeries.SteepParameters	New.PoincareMap.BesselFunctions.Periods.PeriodsSteepParameters	PoincareMap	前の表（宣言の多数）	表の案のまま。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	19
+New.Appendix.DiscreteSeries.PositionGroup	New.PoincareMap.BesselFunctions.Periods.PositionGroup	PoincareMap	前の表（宣言の多数）	表の案のまま	80
+New.Appendix.DiscreteSeries.Positions	New.PoincareMap.BesselFunctions.Periods.Positions	PoincareMap	前の表（宣言の多数）	表の案のまま	78
+New.Appendix.DiscreteSeries.StationaryPosition	New.PoincareMap.BesselFunctions.Periods.StationaryPosition	PoincareMap	前の表（宣言の多数）	表の案のまま	104
+New.Spanning.Bessel.SchurBound	New.PoincareMap.BesselFunctions.SchurBound	PoincareMap	前の表（宣言の多数）	表の案のまま	29
+New.Spanning.Frames.BesselVector	New.PoincareMap.LocalDensities.FinitePlaces.BesselVector	PoincareMap	前の表（宣言の多数）	表の案のまま	63
+New.Spanning.Unfolding.BesselFiniteDepth	New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/LocalDensities/FinitePlaces/FiniteDepth.lean）。一つのフォルダに並べる	1
+New.Spanning.Frames.FiniteDepth	New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/LocalDensities/FinitePlaces/FiniteDepth.lean）。一つのフォルダに並べる	64
+New.Spanning.Frames.FiniteShells	New.PoincareMap.LocalDensities.FinitePlaces.FiniteShells	PoincareMap	前の表（宣言の多数）	表の案のまま	77
+New.Spanning.Unfolding.BesselStandardLevel	New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean）。一つのフォルダに並べる	1
+New.Spanning.Frames.StandardLevel	New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean）。一つのフォルダに並べる	198
+New.Spanning.Frames.Correlations	New.PoincareMap.LocalDensities.Places.Correlations	PoincareMap	前の表（宣言の多数）	表の案のまま	110
+New.Spanning.Frames.Densities	New.PoincareMap.LocalDensities.Places.Densities	PoincareMap	前の表（宣言の多数）	表の案のまま	83
+New.Spanning.Frames.Gains	New.PoincareMap.LocalDensities.Places.Gains	PoincareMap	前の表（宣言の多数）	表の案のまま	55
+New.Spanning.Frames.Lengths	New.PoincareMap.LocalDensities.Places.Lengths	PoincareMap	前の表（宣言の多数）	表の案のまま	123
+New.Spanning.Frames.OneFrame	New.PoincareMap.LocalDensities.Places.OneFrame	PoincareMap	前の表（宣言の多数）	表の案のまま	83
+New.Spanning.Frames.Levels	New.PoincareMap.LocalDensities.Places.PlaceData	PoincareMap	前の表（宣言の多数）	表の案のまま	127
+New.Spanning.Frames.Depth	New.PoincareMap.LocalDensities.Places.PlaceDepth	PoincareMap	前の表（宣言の多数）	表の案のまま。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	92
+New.Spanning.Frames.QuadricPlancherel	New.PoincareMap.LocalDensities.Places.QuadricPlancherel	PoincareMap	前の表（宣言の多数）	表の案のまま	25
+New.Spanning.Frames.QuadricVolumes	New.PoincareMap.LocalDensities.Places.QuadricVolumes	PoincareMap	前の表（宣言の多数）	表の案のまま	77
+New.Spanning.Frames.Shells	New.PoincareMap.LocalDensities.Places.Shells	PoincareMap	前の表（宣言の多数）	表の案のまま	25
+New.Spanning.Frames.TwoGauges	New.PoincareMap.LocalDensities.Places.TwoGauges	PoincareMap	前の表（宣言の多数）	表の案のまま	30
+New.Spanning.Archimedean.RealBandLimits	New.PoincareMap.LocalDensities.RealPlace.RealBandLimits	PoincareMap	前の表（宣言の多数）	表の案のまま	83
+New.Spanning.Archimedean.RealPlaceGauge	New.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge	PoincareMap	前の表（宣言の多数）	表の案のまま	199
+New.Spanning.Archimedean.RealShells	New.PoincareMap.LocalDensities.RealPlace.RealShells	PoincareMap	前の表（宣言の多数）	表の案のまま	127
+New.Reduction.NearIsometry	New.PoincareMap.NearIsometry.ReductionNearIsometry	PoincareMap	段 S の記録（レーン A）	表では一つのファイルの案だった仲間（PoincareMap/NearIsometry.lean）。一つのフォルダに並べる	1
+New.Spanning.SecondMoment.NearIsometry	New.PoincareMap.NearIsometry.SecondMomentNearIsometry	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/NearIsometry.lean）。一つのフォルダに並べる	49
+New.Spanning.Unfolding.BesselFormula	New.PoincareMap.PoincareSeries.BesselFormula	PoincareMap	前の表（宣言の多数）	表の案のまま	86
+New.UpperBound.Seesaw.PoincareMap	New.PoincareMap.PoincareSeries.BesselPeriod	PoincareMap	前の表（宣言の多数）	表の案のまま	19
+New.Spanning.Unfolding.FillingAdmissible	New.PoincareMap.PoincareSeries.FillingAdmissible	PoincareMap	前の表（宣言の多数）	表の案のまま	159
+New.Spanning.Unfolding.FillingData	New.PoincareMap.PoincareSeries.FillingData	PoincareMap	前の表（宣言の多数）	表の案のまま	344
+New.Spanning.Unfolding.FrameMass	New.PoincareMap.PoincareSeries.FrameMass	PoincareMap	前の表（宣言の多数）	表の案のまま	70
+New.Spanning.Unfolding.PoincareSeries	New.PoincareMap.PoincareSeries.PoincareSeries	PoincareMap	前の表（宣言の多数）	表の案のまま	162
+New.Spanning.Unfolding.SeriesPeriod	New.PoincareMap.PoincareSeries.SeriesPeriod	PoincareMap	前の表（宣言の多数）	表の案のまま	126
+New.Spanning.RemainingTerms.ColumnLattice	New.PoincareMap.RemainingTerms.Count.ColumnLattice	PoincareMap	前の表（宣言の多数）	表の案のまま	44
+New.Spanning.RemainingTerms.Count	New.PoincareMap.RemainingTerms.Count.Count	PoincareMap	前の表（宣言の多数）	表の案のまま	29
+New.Spanning.RemainingTerms.FrameCount	New.PoincareMap.RemainingTerms.Count.FrameCount	PoincareMap	前の表（宣言の多数）	表の案のまま	67
+New.Spanning.RemainingTerms.FrameParts	New.PoincareMap.RemainingTerms.Count.FrameParts	PoincareMap	前の表（宣言の多数）	表の案のまま	58
+New.Spanning.RemainingTerms.FramesOverLattice	New.PoincareMap.RemainingTerms.Count.FramesOverLattice	PoincareMap	前の表（宣言の多数）	表の案のまま	57
+New.Spanning.RemainingTerms.LatticesOfCorank	New.PoincareMap.RemainingTerms.Count.LatticesOfCorank	PoincareMap	前の表（宣言の多数）	表の案のまま	51
+New.Spanning.RemainingTerms.Data	New.PoincareMap.RemainingTerms.Data.Data	PoincareMap	前の表（宣言の多数）	表の案のまま	26
+New.Spanning.RemainingTerms.OrbitSize	New.PoincareMap.RemainingTerms.Data.OrbitSize	PoincareMap	前の表（宣言の多数）	表の案のまま	59
+New.Spanning.RemainingTerms.Discriminants	New.PoincareMap.RemainingTerms.Lattices.Discriminants	PoincareMap	前の表（宣言の多数）	表の案のまま	87
+New.Spanning.RemainingTerms.SiegelLemma	New.PoincareMap.RemainingTerms.Lattices.SiegelLemma	PoincareMap	前の表（宣言の多数）	表の案のまま	95
+New.Spanning.RemainingTerms.Gain	New.PoincareMap.RemainingTerms.Links.Gain	PoincareMap	前の表（宣言の多数）	表の案のまま	51
+New.Spanning.RemainingTerms.LinkLattice	New.PoincareMap.RemainingTerms.Links.LinkLattice	PoincareMap	前の表（宣言の多数）	表の案のまま	55
+New.Spanning.RemainingTerms.LinkVectors	New.PoincareMap.RemainingTerms.Links.LinkVectors	PoincareMap	前の表（宣言の多数）	表の案のまま	32
+New.Spanning.RemainingTerms.Cut	New.PoincareMap.RemainingTerms.Links.LinkCut	PoincareMap	前の表（宣言の多数）	表の案のまま。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	85
+New.Spanning.RemainingTerms.OrthogonalLifts	New.PoincareMap.RemainingTerms.Links.OrthogonalLifts	PoincareMap	前の表（宣言の多数）	表の案のまま	41
+New.Spanning.Bessel.GramSection	New.PoincareMap.RemainingTerms.OpenCell.GramSection	PoincareMap	前の表（宣言の多数）	表の案のまま	129
+New.Spanning.Bessel.MeanValue	New.PoincareMap.RemainingTerms.OpenCell.MeanValue	PoincareMap	前の表（宣言の多数）	表の案のまま	64
+New.Spanning.Bessel.OpenCellBound	New.PoincareMap.RemainingTerms.OpenCell.OpenCellBound	PoincareMap	前の表（宣言の多数）	表の案のまま	99
+New.Spanning.Bessel.OpenCellPairing	New.PoincareMap.RemainingTerms.OpenCell.OpenCellPairing	PoincareMap	前の表（宣言の多数）	表の案のまま	23
+New.Spanning.Bessel.SobolevBound	New.PoincareMap.RemainingTerms.OpenCell.SobolevBound	PoincareMap	前の表（宣言の多数）	表の案のまま	76
+New.Spanning.RemainingTerms.OneRealPlace	New.PoincareMap.RemainingTerms.Schur.OneRealPlace	PoincareMap	前の表（宣言の多数）	表の案のまま	150
+New.Spanning.RemainingTerms.SchurOrbit	New.PoincareMap.RemainingTerms.Schur.SchurOrbit	PoincareMap	前の表（宣言の多数）	表の案のまま	125
+New.Spanning.RemainingTerms.SchurTest	New.PoincareMap.RemainingTerms.Schur.SchurTest	PoincareMap	前の表（宣言の多数）	表の案のまま	28
+New.Spanning.RemainingTerms.Size	New.PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/RemainingTerms/Schur/Size.lean）。一つのフォルダに並べる	75
+New.Spanning.SecondMoment.SecondMomentSize	New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/RemainingTerms/Schur/Size.lean）。一つのフォルダに並べる	2
+New.Spanning.RemainingTerms.SquareExpansion	New.PoincareMap.RemainingTerms.SquareExpansion	PoincareMap	前の表（宣言の多数）	表の案のまま	78
+New.Spanning.RemainingTerms.Sum	New.PoincareMap.RemainingTerms.Sum	PoincareMap	前の表（宣言の多数）	表の案のまま	88
+New.Spanning.MainTerm.BadTypes	New.PoincareMap.SecondMoment.BadTypes	PoincareMap	前の表（宣言の多数）	表の案のまま	45
+New.Spanning.SecondMoment.AmplitudeMoments	New.PoincareMap.SecondMoment.Moments	PoincareMap	段 S の記録（レーン B）	表の案のまま	76
+New.Spanning.Unfolding.BorderedDeterminant	New.PoincareMap.Terms.Cells.BorderedDeterminant	PoincareMap	前の表（宣言の多数）	表の案のまま	97
+New.Spanning.Unfolding.Link	New.PoincareMap.Terms.Cells.Link	PoincareMap	前の表（宣言の多数）	表の案のまま	126
+New.Spanning.Unfolding.Terms	New.PoincareMap.Terms.Cells.Terms	PoincareMap	前の表（宣言の多数）	表の案のまま	123
+New.Spanning.Unfolding.Climbing	New.PoincareMap.Terms.Contributing.Climbing	PoincareMap	前の表（宣言の多数）	表の案のまま	129
+New.Spanning.Unfolding.ReducedGroups	New.PoincareMap.Terms.Contributing.ReducedGroups	PoincareMap	前の表（宣言の多数）	表の案のまま	59
+New.Spanning.Unfolding.TermStructure	New.PoincareMap.Terms.Contributing.TermStructure	PoincareMap	前の表（宣言の多数）	表の案のまま	112
+New.Spanning.Unfolding.AmplitudeSums	New.PoincareMap.Terms.Cutoffs.AmplitudeSums	PoincareMap	前の表（宣言の多数）	表の案のまま	65
+New.Spanning.Unfolding.CutoffIntegral	New.PoincareMap.Terms.Cutoffs.CutoffIntegral	PoincareMap	前の表（宣言の多数）	表の案のまま	190
+New.Spanning.Unfolding.Packing	New.PoincareMap.Terms.Cutoffs.Packing	PoincareMap	前の表（宣言の多数）	表の案のまま	24
+New.Spanning.Unfolding.ReducedPoints	New.PoincareMap.Terms.Cutoffs.ReducedPoints	PoincareMap	前の表（宣言の多数）	表の案のまま	75
+New.Spanning.Unfolding.AdelicMatrices	New.PoincareMap.Terms.Setting.AdelicMatrices	PoincareMap	前の表（宣言の多数）	表の案のまま	4
+New.Spanning.Unfolding.BesselSubgroups	New.PoincareMap.Terms.Setting.BesselLevelStructure	PoincareMap	段 S の記録（レーン B）	表の案のまま	196
+New.Spanning.RemainingTerms.Box	New.PoincareMap.Terms.Setting.Box.RemainingTermsBox	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/Box.lean）。一つのフォルダに並べる	1
+New.Spanning.Unfolding.Box	New.PoincareMap.Terms.Setting.Box.UnfoldingBox	PoincareMap	前の表（宣言の多数）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/Box.lean）。一つのフォルダに並べる	22
+New.Spanning.MainTerm.FillingChosenPlaces	New.PoincareMap.Terms.Setting.FillingLevel.FillingChosenPlaces	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/FillingLevel.lean）。一つのフォルダに並べる	6
+New.Spanning.MainTerm.FillingLevelComparison	New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelComparison	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/FillingLevel.lean）。一つのフォルダに並べる	5
+New.Spanning.MainTerm.FillingLevelData	New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelData	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/FillingLevel.lean）。一つのフォルダに並べる	107
+New.Spanning.MainTerm.FillingLocalCharacter	New.PoincareMap.Terms.Setting.FillingLevel.FillingLocalCharacter	PoincareMap	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（PoincareMap/Terms/Setting/FillingLevel.lean）。一つのフォルダに並べる	6
+New.Spanning.Unfolding.Setup	New.PoincareMap.Terms.Setting.TermSetup	PoincareMap	前の表（宣言の多数）	表の案のまま。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	263
+New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	76
+New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	UpperBound	段 S の記録（レーン E）	表の案のまま	39
+New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	14
+New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	27
+New.UpperBound.Divisibility.CompositeLiftSize	New.UpperBound.Divisibility.CompositeLiftSize	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	24
+New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	130
+New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	177
+New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	53
+New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	71
+New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	UpperBound	段 S の記録（レーン E）	表の案のまま	155
+New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	UpperBound	段 S の記録（レーン A）	表の案のまま	52
+New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	44
+New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	62
+New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	136
+New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	61
+New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	103
+New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	110
+New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	164
+New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	132
+New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	93
+New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	127
+New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	69
+New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	187
+New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	99
+New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	UpperBound	段 S の記録（レーン A）	表の案のまま	21
+New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	89
+New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	UpperBound	段 S の記録（レーン E）	表の案のまま	341
+New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	46
+New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	13
+New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	69
+New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	45
+New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	UpperBound	段 S の記録（レーン E）	表の案のまま	7
+New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	178
+New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	33
+New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	22
+New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	74
+New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	104
+New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	87
+New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	UpperBound	規則	今の下位フォルダのまま、まとまりの下へ	170
+New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	UpperBound	段 S の記録（レーン E）	表の案のまま	76
+New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	UpperBound	段 S の記録（レーン E）	表の案のまま	70
+New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	UpperBound	段 S の記録（レーン E）	表の案のまま	49
+New.Reduction.TheoremA	New.UpperBound.TheoremA	UpperBound	段 S の記録（レーン A）	表の案のまま	16
+New.Spanning.SecondMoment.FewTranslatesSpanning	New.Spanning.Abstract.FewTranslates	Spanning	段 S の記録（レーン B）	表の案のまま	28
+New.Spanning.SecondMoment.PositiveType	New.Spanning.Abstract.PositiveType	Spanning	前の表（宣言の多数）	表の案のまま	30
+New.Reduction.EnoughForms	New.Spanning.EnoughForms	Spanning	段 S の記録（レーン A）	表の案のまま	21
+New.Spanning.Frames.FiberMeasures	New.Spanning.LocalDensities.FinitePlaces.FiberMeasures	Spanning	前の表（宣言の多数）	表の案のまま	32
+New.Spanning.Frames.TopCorrelation	New.Spanning.LocalDensities.FinitePlaces.TopCorrelation	Spanning	前の表（宣言の多数）	表の案のまま	83
+New.Spanning.Frames.TopFloor	New.Spanning.LocalDensities.FinitePlaces.TopFloor	Spanning	前の表（宣言の多数）	表の案のまま	54
+New.Spanning.MainTerm.CosetAmplitude	New.Spanning.MainTerm.CosetAmplitude	Spanning	段 S の記録（レーン B）	表の案のまま	28
+New.Spanning.MainTerm.EnergyEstimate	New.Spanning.MainTerm.EnergyEstimate	Spanning	前の表（宣言の多数）	表の案のまま	76
+New.Spanning.MainTerm.FiniteSieveSystem	New.Spanning.MainTerm.FiniteSieveSystem	Spanning	前の表（宣言の多数）	表の案のまま	31
+New.Spanning.MainTerm.SieveFixedLines	New.Spanning.MainTerm.FixedLines	Spanning	段 S の記録（レーン B）	表の案のまま	68
+New.Spanning.MainTerm.Frequencies	New.Spanning.MainTerm.Frequencies	Spanning	前の表（宣言の多数）	表の案のまま	47
+New.Spanning.MainTerm.GlobalSieveEstimates	New.Spanning.MainTerm.GlobalSieve	Spanning	段 S の記録（レーン B）	表の案のまま	154
+New.Spanning.MainTerm.LocalizedAmplitude	New.Spanning.MainTerm.GlobalToLocal	Spanning	段 S の記録（レーン B）	表の案のまま	103
+New.Spanning.MainTerm.KloostermanSum	New.Spanning.MainTerm.KloostermanSum	Spanning	前の表（宣言の多数）	表の案のまま	17
+New.Spanning.MainTerm.SiegelTopBound	New.Spanning.MainTerm.SiegelTopBound	Spanning	前の表（宣言の多数）	表の案のまま	109
+New.Spanning.SecondMoment.MomentBoundsSpanning	New.Spanning.SecondMoment.MomentBounds.MomentBoundsSpanning	Spanning	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（Spanning/SecondMoment/MomentBounds.lean）。一つのフォルダに並べる	45
+New.Spanning.SecondMoment.SpanningMomentEstimates	New.Spanning.SecondMoment.MomentBounds.SpanningMomentEstimates	Spanning	段 S の記録（レーン B）	表では一つのファイルの案だった仲間（Spanning/SecondMoment/MomentBounds.lean）。一つのフォルダに並べる	3
+New.Spanning.SecondMoment.PoincareSpanning	New.Spanning.SecondMoment.SpanningTheorem	Spanning	段 S の記録（レーン B）	表の案のまま	40
+New.Congruences.Auxiliary.PrimeSets	New.GoodTwists.Auxiliary.PrimeSets	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	4
+New.Congruences.FirstOrder.AuxiliaryPrimeTie	New.GoodTwists.FirstOrder.AuxiliaryPrimeTie	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	24
+New.Congruences.FirstOrder.ClearingBound	New.GoodTwists.FirstOrder.ClearingBound	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	10
+New.Congruences.FirstOrder.DenominatorBound	New.GoodTwists.FirstOrder.DenominatorBound	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	137
+New.Congruences.FirstOrder.EvenClasses	New.GoodTwists.FirstOrder.EvenClasses	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	28
+New.Congruences.FirstOrder.FittingBlock	New.GoodTwists.FirstOrder.FittingBlock	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	67
+New.Congruences.FirstOrder.HeckeStrings	New.GoodTwists.FirstOrder.HeckeStrings	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	37
+New.Congruences.FirstOrder.KummerMaps	New.GoodTwists.FirstOrder.KummerMaps	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	122
+New.Congruences.FirstOrder.OnePrime	New.GoodTwists.FirstOrder.OnePrime	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	111
+New.Congruences.FirstOrder.RibetElement	New.GoodTwists.FirstOrder.RibetElement	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	25
+New.Congruences.FirstOrder.RibetLemma	New.GoodTwists.FirstOrder.RibetLemma	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	25
+New.Congruences.FirstOrder.RibetMatrices	New.GoodTwists.FirstOrder.RibetMatrices	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	106
+New.Congruences.FirstOrder.RibetMethod	New.GoodTwists.FirstOrder.RibetMethod	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	35
+New.Congruences.FirstOrder.TateTwistCocycles	New.GoodTwists.FirstOrder.TateTwistCocycles	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	17
+New.Congruences.FirstOrder.TiedTraces	New.GoodTwists.FirstOrder.TiedTraces	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	103
+New.Congruences.FirstOrder.TraceRelations	New.GoodTwists.FirstOrder.TraceRelations	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	80
+New.Congruences.FirstOrder.TrianglePrimes	New.GoodTwists.FirstOrder.TrianglePrimes	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	92
+New.Congruences.FitTwistsExist	New.GoodTwists.FitTwistsExist	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	134
+New.Congruences.GaloisRepresentations.AttachedRepresentations	New.GoodTwists.GaloisRepresentations.AttachedRepresentations	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	73
+New.Congruences.GaloisRepresentations.BaseLevelOfLabel	New.GoodTwists.GaloisRepresentations.BaseLevelOfLabel	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	86
+New.Congruences.GaloisRepresentations.LocalLattices	New.GoodTwists.GaloisRepresentations.LocalLattices	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	35
+New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels	New.GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	118
+New.Congruences.GaloisRepresentations.RowsFromEigensystems	New.GoodTwists.GaloisRepresentations.RowsFromEigensystems	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	98
+New.Congruences.GaloisRepresentations.SelmerHypotheses	New.GoodTwists.GaloisRepresentations.SelmerHypotheses	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	185
+New.Congruences.Lifting.CupOrthogonalityBounds	New.GoodTwists.Lifting.CupOrthogonalityBounds	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	140
+New.Congruences.Lifting.CupProductBound	New.GoodTwists.Lifting.CupProductBound	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	232
+New.Congruences.Lifting.CutExponentBounds	New.GoodTwists.Lifting.CutExponentBounds	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	217
+New.Congruences.Lifting.DeepPoints	New.GoodTwists.Lifting.DeepPoints	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	72
+New.Congruences.Lifting.ExponentLattices	New.GoodTwists.Lifting.ExponentLattices	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	178
+New.Congruences.Lifting.FewLowJumps	New.GoodTwists.Lifting.FewLowJumps	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	243
+New.Congruences.Lifting.HodgeExpansion	New.GoodTwists.Lifting.HodgeExpansion	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	96
+New.Congruences.Lifting.LongGap	New.GoodTwists.Lifting.LongGap	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	69
+New.Congruences.Lifting.SafeMoves	New.GoodTwists.Lifting.SafeMoves	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	114
+New.Congruences.Lifting.SidePoints	New.GoodTwists.Lifting.SidePoints	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	160
+New.Congruences.Lifting.TameCharts	New.GoodTwists.Lifting.TameCharts	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	93
+New.Congruences.LocalLoss.Basic	New.GoodTwists.LocalLoss.Basic	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	110
+New.Congruences.LocalLoss.CrystallineCocycles	New.GoodTwists.LocalLoss.CrystallineCocycles	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	119
+New.Congruences.LocalLoss.CrystallineDefect	New.GoodTwists.LocalLoss.CrystallineDefect	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	211
+New.Congruences.LocalLoss.TateDualBound	New.GoodTwists.LocalLoss.TateDualBound	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	25
+New.Congruences.Selmer.AuxiliaryPrimes	New.GoodTwists.Selmer.AuxiliaryPrimes	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	104
+New.Congruences.Selmer.AuxiliaryTwists	New.GoodTwists.Selmer.AuxiliaryTwists	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	6
+New.Congruences.Selmer.ClassSums	New.GoodTwists.Selmer.ClassSums	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	98
+New.Congruences.Selmer.Descent	New.GoodTwists.Selmer.Descent	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	66
+New.Congruences.Selmer.GeneralTheorem	New.GoodTwists.Selmer.GeneralTheorem	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	44
+New.Congruences.Selmer.LValueSystems	New.GoodTwists.Selmer.LValueSystems	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	59
+New.Congruences.Selmer.Line	New.GoodTwists.Selmer.Line	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	89
+New.Congruences.Selmer.MainSummands	New.GoodTwists.Selmer.MainSummands	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	39
+New.Congruences.Selmer.Mirror	New.GoodTwists.Selmer.Mirror	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	65
+New.Congruences.Selmer.OneSystem	New.GoodTwists.Selmer.OneSystem	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	75
+New.Congruences.Selmer.RootsOfUnity	New.GoodTwists.Selmer.RootsOfUnity	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	77
+New.Congruences.Selmer.Count	New.GoodTwists.Selmer.SelmerCount	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	67
+New.Congruences.Selmer.SelmerData	New.GoodTwists.Selmer.SelmerData	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	133
+New.Congruences.Selmer.StickelbergerLine	New.GoodTwists.Selmer.StickelbergerLine	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	62
+New.Congruences.Selmer.StickelbergerSystems	New.GoodTwists.Selmer.StickelbergerSystems	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	63
+New.Congruences.Selmer.TwistingTheorem	New.GoodTwists.Selmer.TwistingTheorem	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	30
+New.Congruences.Selmer.Untied	New.GoodTwists.Selmer.Untied	GoodTwists	規則	今の下位フォルダのまま、まとまりの下へ	37
+New.Determinant.Twist.Statement	New.GoodTwists.Statement	GoodTwists	段 S の記録（レーン D）	表の案のまま	50
+New.Determinant.AuxiliaryForms.DeepLevelPeriods	New.LowerBound.AuxiliaryForms.DeepLevelPeriods	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	52
+New.Determinant.AuxiliaryForms.DeepLevelVanishing	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	131
+New.Determinant.AuxiliaryForms.DiagonalTurns	New.LowerBound.AuxiliaryForms.DiagonalTurns	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	108
+New.Determinant.AuxiliaryForms.FirstPath	New.LowerBound.AuxiliaryForms.FirstPath	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	26
+New.Determinant.AuxiliaryForms.GridFirstColumns	New.LowerBound.AuxiliaryForms.GridFirstColumns	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	130
+New.Determinant.AuxiliaryForms.LastPath	New.LowerBound.AuxiliaryForms.LastPath	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	195
+New.Determinant.AuxiliaryForms.SpanningForms	New.LowerBound.AuxiliaryForms.SpanningForms	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	205
+New.Determinant.AuxiliaryForms.Turns	New.LowerBound.AuxiliaryForms.Turns	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	218
+New.Determinant.Chain.ChainNorms	New.LowerBound.Chain.ChainNorms	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	153
+New.Determinant.Chain.GridPaths	New.LowerBound.Chain.GridPaths	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	175
+New.Determinant.Chain.Moduli	New.LowerBound.Chain.Moduli	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	60
+New.Determinant.Chain.NormOfChainCore	New.LowerBound.Chain.NormOfChainCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	60
+New.Determinant.Chain.PathData	New.LowerBound.Chain.PathData	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	197
+New.Determinant.Chain.TriangleLifts	New.LowerBound.Chain.TriangleLifts	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	102
+New.Determinant.Chain.TriangleNorms	New.LowerBound.Chain.TriangleNorms	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	102
+New.OneLift.ComparisonHeights.LiftVolumeHeight	New.LowerBound.ComparisonHeights.LiftVolumeHeight	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	116
+New.OneLift.ComparisonOperator.FirstFactorsCore	New.LowerBound.ComparisonOperator.FirstFactorsCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	128
+New.OneLift.ComparisonOperator.GluedForms	New.LowerBound.ComparisonOperator.GluedForms	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	48
+New.OneLift.ComparisonOperator.GluedLattices	New.LowerBound.ComparisonOperator.GluedLattices	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	191
+New.OneLift.ComparisonOperator.GluingMaps	New.LowerBound.ComparisonOperator.GluingMaps	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	208
+New.OneLift.ComparisonOperator.LineCoordinates	New.LowerBound.ComparisonOperator.LineCoordinates	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	148
+New.OneLift.ComparisonOperator.OneExchangeCore	New.LowerBound.ComparisonOperator.OneExchangeCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	37
+New.OneLift.ComparisonOperator.PeriodsOfFalseLifts	New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	46
+New.OneLift.ComparisonOperator.ProductsSpan	New.LowerBound.ComparisonOperator.ProductsSpan	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	164
+New.OneLift.ComparisonOperator.ThetaKernelEstimates	New.LowerBound.ComparisonOperator.ThetaKernelEstimates	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	107
+New.OneLift.ComparisonOperator.ThreeExchangesCore	New.LowerBound.ComparisonOperator.ThreeExchangesCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	188
+New.Determinant.Exchange.OneSquare	New.LowerBound.Exchange.OneSquare	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	94
+New.Determinant.Exchange.SquareLaw	New.LowerBound.Exchange.SquareLaw	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	93
+New.OneLift.ExchangeDataCore	New.LowerBound.ExchangeDataCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	173
+New.OneLift.FalseLifts.BottomOfTowerCore	New.LowerBound.FalseLifts.BottomOfTowerCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	195
+New.OneLift.FalseLifts.HyperbolicPlaneStep	New.LowerBound.FalseLifts.HyperbolicPlaneStep	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	51
+New.OneLift.HeckeValues.TwistedValueHeights	New.LowerBound.HeckeValues.TwistedValueHeights	LowerBound	前の表（宣言の多数）	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	171
+New.OneLift.HeckeValues.LiftHeights	New.LowerBound.HeckeValues.LiftHeights	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	46
+New.Determinant.Multiplicities.EqualMultiplicitiesCore	New.LowerBound.Multiplicities.EqualMultiplicitiesCore	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	36
+New.Determinant.Twist.LongForms	New.LowerBound.Twist.LongForms	LowerBound	規則	今の下位フォルダのまま、まとまりの下へ	73
+New.Determinant.Twist.TargetLatticeVolume	New.LowerBound.Twist.TargetLatticeVolume	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ	2
+New.OneLift.TwistRatios.TwistedValueHeights	New.LowerBound.TwistRatios.TwistRatioHeights	LowerBound	段 S の記録（レーン D）	今の下位フォルダのまま、まとまりの下へ。同じファイル名がほかにあるので、親フォルダの名前を前に付けた	1
+New.Reduction.Zeros.Criterion	New.Criterion	Main	前の表（宣言の多数）	直下の 3 ファイル	2
+New.Main	New.Main	Main	前の表（宣言の多数）	直下の 3 ファイル	7
+New.Reduction.MainInequality	New.MainInequality	Main	前の表（宣言の多数）	直下の 3 ファイル	15
+New.Reduction.OneSidedBound	New.OneSidedBound	Main	前の表（宣言の多数）	直下の 3 ファイル	29

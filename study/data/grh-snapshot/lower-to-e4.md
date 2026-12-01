@@ -1,6 +1,6 @@
 ## grh-snapshot：下界 C から ④（鋭さ）へ
 
-根（上界の不等式）：`integral_forms_long`。目標（箱）：`sharpnessVacuumScale_spec`（Derivatives.Sharpness.BoundAttained:439）。
+根（上界の不等式）：`integral_forms_long`。目標（箱）：`sharpnessVacuumScale_spec`（Derivatives.Sharpness.BoundAttained:440）。
 
 根の閉包（New の中の辺、目標は箱）：New の宣言 8408。そのうち**橋**（根から目標への道の上）6（行数 431）。目標に届く根：`integral_forms_long`。
 
@@ -41,21 +41,21 @@ flowchart TD
 | `Congruences.FitTwistsExist` | 1 | 3432 | integral_forms_long |
 | `Determinant.Twist` | 27 | 2730 | integral_forms_long |
 | `OneLift.HeckeValues` | 35 | 1215 | integral_forms_long |
-| `OneLift.TwistRatios` | 7 | 744 | integral_forms_long |
-| `Determinant.Chain` | 2 | 642 | integral_forms_long |
-| `UpperBound.Objects` | 15 | 432 | integral_forms_long |
+| `OneLift.TwistRatios` | 7 | 745 | integral_forms_long |
+| `Determinant.Chain` | 2 | 644 | integral_forms_long |
+| `UpperBound.Objects` | 16 | 434 | integral_forms_long |
 | `Determinant.Multiplicities` | 1 | 405 | integral_forms_long |
-| `Foundation.Objects` | 25 | 291 | integral_forms_long |
+| `Foundation.Objects` | 27 | 297 | integral_forms_long |
 | `OneLift.ComparisonOperator` | 1 | 290 | integral_forms_long |
 | `Foundation.Fields` | 36 | 226 | integral_forms_long |
 | `Determinant.AuxiliaryForms` | 1 | 207 | integral_forms_long |
 | `Derivatives.Sharpness` | 4 | 185 | integral_forms_long |
 | `Derivatives.Vacuum` | 4 | 162 | integral_forms_long |
-| `OneLift.ExchangeData` | 2 | 146 | integral_forms_long |
+| `OneLift.Levels` | 2 | 146 | integral_forms_long |
 | `Reduction.Data` | 59 | 141 | integral_forms_long |
 | `UpperBound.Size` | 3 | 127 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
-| `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
+| `OneLift.FalseLifts` | 1 | 42 | integral_forms_long |
 
 ### 橋の宣言
 

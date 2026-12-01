@@ -131,8 +131,7 @@ structure Chart where
 
 variable (c : Chart) {Γ : Type} [Group Γ]
 
-/-- Evaluate power series at an element of an ideal defining a complete adic topology.
-Rewritten from `New.Lift.exists_algHom_X_eq`. -/
+/-- Evaluate power series at an element of an ideal defining a complete adic topology. -/
 def adicPowerSeriesEval (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Algebra Λ R]
     {I : Ideal R} [h : IsAdicComplete I R] {z : R} (hz : z ∈ I) : Λ⟦X⟧ →ₐ[Λ] R :=
   let withIdeal_R : WithIdeal R := ⟨I⟩
@@ -142,15 +141,13 @@ def adicPowerSeriesEval (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Alg
   have h_smul : ContinuousSMul Λ R := DiscreteTopology.instContinuousSMul Λ R
   aeval (isTopologicallyNilpotent_of_mem hz)
 
-/-- The coordinate maps to the evaluation point.
-Rewritten from `New.Lift.exists_algHom_X_eq`. -/
+/-- The coordinate maps to the evaluation point. -/
 lemma adicPowerSeriesEval_X (Λ : Type*) {R : Type*} [CommRing Λ] [CommRing R] [Algebra Λ R]
     {I : Ideal R} [IsAdicComplete I R] {z : R} (hz : z ∈ I) :
     adicPowerSeriesEval Λ hz X = z := by
   simp [adicPowerSeriesEval, coe_aeval]
 
-/-- A root of `-p` up to a unit gives a nonunit Teichmüller evaluation point.
-Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+/-- A root of `-p` up to a unit gives a nonunit Teichmüller evaluation point. -/
 lemma teichmuller_not_isUnit_of_untilt_pow {u : OFlat} {e : ℕ} {v : OCˣ}
     (h : u.untilt ^ e * v = -p) : ¬ IsUnit (teichmuller p u : Ainf) := by
   intro h_unit
@@ -158,22 +155,19 @@ lemma teichmuller_not_isUnit_of_untilt_pow {u : OFlat} {e : ℕ} {v : OCˣ}
   have hp_unit : IsUnit (p : OC) := by simpa [h] using (hu.pow e).mul v.isUnit
   exact (out : ¬ IsUnit (p : OC)) hp_unit
 
-/-- Evaluate at the Teichmüller lift of the supplied tilt element.
-Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+/-- Evaluate at the Teichmüller lift of the supplied tilt element. -/
 def tiltPowerSeriesEval (f : ℕ+) (u : OFlat) (h : ¬ IsUnit (teichmuller p u : Ainf)) :
     (WittFq f)⟦X⟧ →ₐ[WittFq f] Ainf :=
   letI : IsAdicComplete (span {teichmuller p u}) Ainf := isAdicComplete_span_singleton h
   adicPowerSeriesEval (WittFq f) (Ideal.mem_span_singleton_self (teichmuller p u : Ainf))
 
-/-- The coordinate of the evaluation at a tilt element is its Teichmüller lift.
-Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+/-- The coordinate of the evaluation at a tilt element is its Teichmüller lift. -/
 lemma tiltPowerSeriesEval_X (f : ℕ+) (u : OFlat) (h : ¬ IsUnit (teichmuller p u : Ainf)) :
     tiltPowerSeriesEval f u h X = teichmuller p u := by
   let _ : IsAdicComplete (span {teichmuller p u}) Ainf := isAdicComplete_span_singleton h
   exact adicPowerSeriesEval_X (WittFq f) (Ideal.mem_span_singleton_self (teichmuller p u : Ainf))
 
-/-- The evaluated unit series gives an associate of the generator of the kernel of theta.
-Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+/-- The evaluated unit series gives an associate of the generator of the kernel of theta. -/
 lemma tiltPowerSeriesEval_associated_xi (f : ℕ+) (u : OFlat) {e : ℕ} (v : OCˣ)
     (h : u.untilt ^ e * v = -p) (A : (WittFq f)⟦X⟧ˣ)
     (hA : theta (tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h) A.val) = v) :
@@ -202,8 +196,7 @@ lemma tiltPowerSeriesEval_associated_xi (f : ℕ+) (u : OFlat) {e : ℕ} (v : OC
       (theta_eq_zero_iff_xi_dvd.mp h_ker)
   exact h_assoc
 
-/-- The chart assembled from a tilt element and a unit power series.
-Rewritten from `New.Lift.exists_chart_of_pow_mul_eq_neg`. -/
+/-- The chart assembled from a tilt element and a unit power series. -/
 def chartOfTilt (f : ℕ+) (u : OFlat) {e : ℕ} (v : OCˣ) (h : u.untilt ^ e * v = -p)
     (A : (WittFq f)⟦X⟧ˣ)
     (hA : theta (tiltPowerSeriesEval f u (teichmuller_not_isUnit_of_untilt_pow h) A.val) = v) :
@@ -603,14 +596,12 @@ lemma smul_theta_of_fixesThetaZ {g : Gp p} (h : c.FixesThetaZ g) (s : c.S) :
 
 open Polynomial hiding C X
 
-/-- The coefficient Witt ring is complete for its maximal ideal.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- The coefficient Witt ring is complete for its maximal ideal. -/
 lemma weierstrassCoeffComplete : IsAdicComplete (maximalIdeal (WittFq c.f)) (WittFq c.f) := by
   rw [(irreducible p).maximalIdeal_eq]
   infer_instance
 
-/-- The power series corresponding to the divisor has nonzero reduction of the indicated order.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- The power series corresponding to the divisor has nonzero reduction of the indicated order. -/
 lemma weierstrassDivisor_spec (n : ℕ) :
     let G := c.seriesEquiv.symm (c.frobE n)
     G.map (residue _) ≠ 0 ∧ (G.map (residue _)).order.toNat = p ^ n * c.e := by
@@ -622,20 +613,17 @@ lemma weierstrassDivisor_spec (n : ℕ) :
     simp [frobE, phi_pow_z, ← pow_mul, -RingHom.coe_pow]
   simp [G, h_frobE, order_mul, hp, order_zero_of_isUnit, IsUnit.ne_zero, IsUnit.map, -RingHom.coe_pow]
 
-/-- The quotient of the Weierstrass division by `c.frobE n`, read back in the chart.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- The quotient of the Weierstrass division by `c.frobE n`, read back in the chart. -/
 noncomputable def weierstrassQuotient (n : ℕ) (s : c.S) : c.S :=
   letI := c.weierstrassCoeffComplete
   c.seriesEquiv ((c.seriesEquiv.symm s) /ʷ (c.seriesEquiv.symm (c.frobE n)))
 
-/-- The remainder of the Weierstrass division by `c.frobE n`.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- The remainder of the Weierstrass division by `c.frobE n`. -/
 noncomputable def weierstrassRemainder (n : ℕ) (s : c.S) : (WittFq c.f)[X] :=
   letI := c.weierstrassCoeffComplete
   (c.seriesEquiv.symm s) %ʷ (c.seriesEquiv.symm (c.frobE n))
 
-/-- The remainder has degree below `p ^ n * c.e` and the quotient and remainder reconstruct `s`.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- The remainder has degree below `p ^ n * c.e` and the quotient and remainder reconstruct `s`. -/
 lemma weierstrass_spec (n : ℕ) (s : c.S) :
     (c.weierstrassRemainder n s).degree < (p ^ n * c.e : ℕ) ∧
       s = c.frobE n * c.weierstrassQuotient n s + (c.weierstrassRemainder n s).aeval c.z := by
@@ -652,8 +640,7 @@ lemma weierstrass_spec (n : ℕ) (s : c.S) :
   simpa [weierstrassQuotient, weierstrassRemainder, ← aeval_algHom_apply, aeval_def X,
     eval₂_C_X_eq_coe] using H.eq_mul_add
 
-/-- A polynomial of the required degree congruent to `s` is its Weierstrass remainder.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- A polynomial of the required degree congruent to `s` is its Weierstrass remainder. -/
 lemma eq_weierstrassRemainder_of_dvd (n : ℕ) (s : c.S) {r : (WittFq c.f)[X]}
     (h_degree : r.degree < (p ^ n * c.e : ℕ)) (h_dvd : c.frobE n ∣ s - r.aeval c.z) :
     r = c.weierstrassRemainder n s := by
@@ -669,15 +656,13 @@ lemma eq_weierstrassRemainder_of_dvd (n : ℕ) (s : c.S) {r : (WittFq c.f)[X]}
       ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add, aeval_def X, eval₂_C_X_eq_coe] using h_dvd
   exact (IsWeierstrassDivision.unique hG ⟨h_degree', hq⟩).2
 
-/-- Multiplication by a coefficient commutes with taking the remainder.
-Rewritten from `New.Lift.Chart.weierstrass_division`. -/
+/-- Multiplication by a coefficient commutes with taking the remainder. -/
 lemma weierstrassRemainder_smul (n : ℕ) (a : WittFq c.f) (s : c.S) :
     c.weierstrassRemainder n (a • s) = a • c.weierstrassRemainder n s := by
   let h_complete := c.weierstrassCoeffComplete
   simp [weierstrassRemainder]
 
-/-- The remainder evaluated in the chart is the sum of its coefficients times powers of `c.z`.
-Rewritten from `New.Lift.Chart.exists_dvd_sub_sum_z_pow`. -/
+/-- The remainder evaluated in the chart is the sum of its coefficients times powers of `c.z`. -/
 lemma aeval_weierstrassRemainder (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
     (c.weierstrassRemainder n s).aeval c.z =
       ∑ i : Fin N, (c.weierstrassRemainder n s).coeff i • c.z ^ i.val := by
@@ -687,8 +672,7 @@ lemma aeval_weierstrassRemainder (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s :
   simpa [R] using
     (congrArg (fun P : (WittFq c.f)[X]_N ↦ (P : (WittFq c.f)[X]).aeval c.z) h_expand).symm
 
-/-- Reducing modulo `c.frobE n` leaves the finite sum of coefficients of the remainder.
-Rewritten from `New.Lift.Chart.exists_dvd_sub_sum_z_pow`. -/
+/-- Reducing modulo `c.frobE n` leaves the finite sum of coefficients of the remainder. -/
 lemma sub_sum_weierstrassRemainder (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) :
     s - ∑ i : Fin N, (c.weierstrassRemainder n s).coeff i • c.z ^ i.val =
       c.frobE n * c.weierstrassQuotient n s := by

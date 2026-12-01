@@ -287,8 +287,7 @@ crystalline with jumps in `U'`, and at each letter let the jump sets of `U` and 
 `[-η, η]` and in far windows `[b i, b i + W]` of opposite signs. If `L` has at most `m` jumps in
 `[-η, η]` at each embedding, then the defect `dualDefect`, the length of the crystalline cocycles of
 `L` modulo those orthogonal to the crystalline lattices with jumps in `U`, is at most
-`11 f (m (a + 1) + rank L · (W + 1))` times the length of `O / p`, where `f = k.f`.
-Rewritten using `scaledCupLattice`. -/
+`11 f (m (a + 1) + rank L · (W + 1))` times the length of `O / p`, where `f = k.f`. -/
 lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 5 ≤ p)
     {a η W m : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}

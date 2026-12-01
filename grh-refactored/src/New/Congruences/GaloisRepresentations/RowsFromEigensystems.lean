@@ -539,7 +539,10 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
     refine ⟨by simp, fun k x hk hx ↦ ?_⟩
     obtain rfl : reduceGL k = x := Units.ext hx
     -- on `z`, the lift of the reduction of `k` that defines `π` acts as `k` itself
-    have h_lift := apply_liftResidue_eq z _ (reduceFamily_ofSplitPlace (w := D.chosenPlace) i k)
+    have h_lift := apply_liftResidue_eq
+      (π := W.formRep (typeKernel D.paramW (D.signsW D.m)))
+      (χ := (1 : (⊥ : Subgroup D.chosenGL) →* ℂ)) z _
+      (reduceFamily_ofSplitPlace (w := D.chosenPlace) i k)
     simpa [-GeneralLinearGroup.val_det_apply] using!
       ((congrArg L h_lift).trans (L_equiv _ z.val)).symm
   refine ⟨mainSummandRep ι O R,

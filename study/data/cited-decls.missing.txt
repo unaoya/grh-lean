@@ -5,9 +5,6 @@ Chebyshev.psi	endgame-grh.tex
 Classical.choice	endgame-grh.tex
 D.N	mainproof.tex
 D.piN	mainproof.tex
-Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff	mainproof.tex
-Exchange.exists_rowColExchangeIdentity_sum	mainproof.tex
-Exchange.rowColExchangeIdentity_of_periods	mainproof.tex
 Finset.exists_list_nodup_eq	mainproof.tex
 Gammaℝ	endgame-grh.tex
 IsChainDatum.exists_isWeakChainDatum_compositeLift_eq	mainproof.tex
@@ -18,6 +15,7 @@ LinearIndependent.fintype_card_le_finrank	mainproof.tex
 Matrix.gram	mainproof.tex
 New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize	names.json
 New.Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul	names.json
+New.Data.enough_forms	names.json
 New.Data.exists_err_gaugeLe_compositeLift	names.json
 New.Data.exists_log_norm_inner_trivialLift_eq	names.json
 New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff	names.json
@@ -34,10 +32,12 @@ Real.le_exp_log	mainproof.tex
 RiemannHypothesis	endgame-grh.tex
 RiemannZetaZerosOnLine	endgame-grh.tex
 _spec	mainproof.tex
+algForm_eq_algebraicForm	mainproof.tex
 c_P	data-roles.json
 completedRiemannZeta	endgame-grh.tex
 completedRiemannZeta_one_sub	endgame-grh.tex
 core_notes	twist-position.json
+enough_forms	mainproof.tex
 eventually_primeError_le_rpow	endgame-grh.tex
 exists_colengthDvd_gaugeLe_compositeLift	mainproof.tex
 exists_coprime_isTightFrame_sq	names.json
@@ -46,12 +46,8 @@ exists_fun_fin_finrank_span_eq	mainproof.tex
 exists_hasNormalForm	mainproof.tex
 exists_hasNormalForm_jetSeries	mainproof.tex
 exists_isThetaProduct_cmCurve_and_vacuumExpansion	mainproof.tex
+exists_le_finrank_iSup_range_normalizedPoincare	mainproof.tex
 exists_prod_twistedTranslate_eq_thetaProd_mul	names.json
-exists_rowColExchangeIdentity_of_even_rank	mainproof.tex
-exists_rowColExchangeIdentity_removing_plane	mainproof.tex
-exists_rowColExchangeIdentity_removing_planes	mainproof.tex
-exists_rowColExchangeIdentity_sum	mainproof.tex
-exists_rpow_neg_localPrimeSumTotal_le_norm_coeff	mainproof.tex
 gain_p	quantities.json
 le_exp_log	mainproof.tex
 leftInverse	mainproof.tex
@@ -62,7 +58,6 @@ rename	mainproof.tex
 riemannHypothesis	endgame-grh.tex
 riemannZeta	endgame-grh.tex
 riemannZeta_def_of_ne_zero	endgame-grh.tex
-rowColExchangeIdentity_of_periods	mainproof.tex
 rowSizeSum_j	quantities.json
 s_fin	quantities.json
 s_main	quantities.json

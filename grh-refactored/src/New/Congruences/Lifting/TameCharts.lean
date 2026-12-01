@@ -177,15 +177,14 @@ lemma sum_coeff_smul_conjForm_apply_eq_zero {p : ℕ} [ThePrime p] [Γ : GroupOv
   simpa using apply_eq_of_mem_fracSpan _ 0 h_values (kisinAinf_le_fracSpan hx_mem)
 
 /-- The chart coordinate as a unit of the ambient Witt ring, built from its nonzero first
-coefficient. Rewritten from `exists_z_smul_eq_sum_tameGen`. -/
+coefficient. -/
 noncomputable def tameCoordinateUnit {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
     (d : TameChart Γ) : WittCFlatˣ :=
   WittVector.mkUnit (A := algebraMap Ainf WittCFlat d.z.val)
     (a := Units.mk0 _ (((isUnit_algebraMap_wittCFlat_of_not_p_dvd d.not_p_dvd_z).map
       (WittVector.constantCoeff : WittCFlat →+* CFlat)).ne_zero)) rfl
 
-/-- Divide the tame polynomial action by `z` in the ambient module.
-Rewritten from `exists_z_smul_eq_sum_tameGen`. -/
+/-- Divide the tame polynomial action by `z` in the ambient module. -/
 noncomputable def tamePolynomialQuotient {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {d : TameChart Γ}
     {O : d.Coeffs} {L : d.JumpLattice O} (q : ℤ_[p][X]) (x : L.Ambient) : L.Ambient :=
   (tameCoordinateUnit d)⁻¹ •
@@ -203,8 +202,7 @@ that every `Γ'`-equivariant form sends `φ ^ n y` into `B_dR⁺` for all `n ≥
 Frobenius. Such a `y` is in `L.kisinModule` if, moreover, these forms take at `y` values in the
 subfield `valueField 0` of `B_dR`, which the chart generates over the field fixed by `Γ'`.
 
-Then, for `x` in `L.kisinModule`, `∑ q_k • s ^ k • x` is `z` times an element of `L.kisinAinf`.
-Rewritten from `exists_z_smul_eq_sum_tameGen`. -/
+Then, for `x` in `L.kisinModule`, `∑ q_k • s ^ k • x` is `z` times an element of `L.kisinAinf`. -/
 lemma tamePolynomialQuotient_spec {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {d : TameChart Γ}
     {O : d.Coeffs} {L : d.JumpLattice O}
     {q : ℤ_[p][X]} (hq_kills : aeval (linearFrob L.ρ d.tameGen 0) q = 0)
@@ -480,8 +478,7 @@ section TameChartExists
 
 open Period WittVector Selmer NeZero Function PadicComplex QuotientGroup
 
-/-- The common fixer of the unramified constants and the chosen ramification root.
-Rewritten from `New.Lift.exists_normal_fixer_index_coprime`. -/
+/-- The common fixer of the unramified constants and the chosen ramification root. -/
 noncomputable def ramificationRootFixer {p : ℕ} [ThePrime p] (f : ℕ+) (ϖ : PadicAlgCl p) :
     OpenSubgroup (Gp p) :=
   ⟨(cyclotomicCharMod (Γ := Gp p) (PadicAlgCl p) (p ^ f.val - 1)).ker,
@@ -490,8 +487,7 @@ noncomputable def ramificationRootFixer {p : ℕ} [ThePrime p] (f : ℕ+) (ϖ : 
 
 /-- Let `f` be a positive integer prime to `p`, let `e` divide `p ^ f - 1`, and let `ϖ ^ e = p` in
 `ℚ̄_p`. The elements of `Gp p = Gal(ℚ̄_p/ℚ_p)` that fix `ϖ` and the image of the Witt vectors
-`W(𝔽_{p^f})` in `A_inf` (`FixesLambda f`) form an open normal subgroup of index prime to `p`.
-Rewritten from `New.Lift.exists_normal_fixer_index_coprime`. -/
+`W(𝔽_{p^f})` in `A_inf` (`FixesLambda f`) form an open normal subgroup of index prime to `p`. -/
 lemma ramificationRootFixer_spec {p e : ℕ} [hp : ThePrime p] {f : ℕ+} (hf : ¬p ∣ f)
     (he : e ∣ p ^ f.val - 1) {ϖ : PadicAlgCl p} (hϖ : ϖ ^ e = p) :
     (∀ g : Gp p, g ∈ ramificationRootFixer f ϖ ↔ FixesLambda f g ∧ g ϖ = ϖ) ∧
@@ -602,8 +598,7 @@ lemma pow_smul_z_eq_pow_mul {p : ℕ} [ThePrime p] {c : Chart} {g : Gp p} {ξ : 
   | zero => simp
   | succ n ih => rw [pow_succ', mul_smul, ih, smul_mul', hg, hz, pow_succ, map_mul, mul_assoc]
 
-/-- An `e`-th root `ϖ` of `p` in `ℚ̄_p`, `e ≠ 0`, is an element of the ring of integers of `ℂ_p`.
-Rewritten from `exists_coe_eq_of_pow_eq_p` by regarding the specified root as an integer. -/
+/-- An `e`-th root `ϖ` of `p` in `ℚ̄_p`, `e ≠ 0`, is an element of the ring of integers of `ℂ_p`. -/
 lemma ramificationRoot_integral {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : PadicAlgCl p}
     (hϖ : ϖ ^ e = p) : ‖ϖ‖ ≤ 1 := by
   simpa [← pow_le_one_iff_of_nonneg (norm_nonneg ϖ) he, ← norm_pow, hϖ] using norm_p_lt_one.le
@@ -620,8 +615,7 @@ lemma integralRamificationRoot_spec {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ 
 
 /-- Let the structure map `Γ → G_p = Gal(ℚ̄_p/ℚ_p)` be surjective and `f` a positive integer prime
 to `p`. Let `e` divide `p ^ f - 1`, so that `𝔽_{p^f}` contains a primitive `e`-th root of unity.
-Then there is a tame chart for `Γ` of exponent (ramification index) `e`.
-Rewritten using `integralRamificationRoot`. -/
+Then there is a tame chart for `Γ` of exponent (ramification index) `e`. -/
 lemma exists_tameChart {p e : ℕ} [hp : ThePrime p] [Γ : GroupOverGp p]
     (hsurj : Surjective Γ.overGp.toGp) (f : ℕ+) (hf : ¬p ∣ f) (he : e ∣ p ^ f.val - 1) :
     ∃ d : TameChart Γ, d.e = e := by

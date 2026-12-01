@@ -22,7 +22,7 @@ flowchart TD
   n1["③<br/>norm_jet_minorProd_jetSeries_le"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
-  n4["B<br/>enough_forms"]
+  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
   n5["下界 C<br/>integral_forms_long"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n3 --> n1
@@ -42,7 +42,7 @@ flowchart TD
   n1["③<br/>norm_jet_minorProd_jetSeries_le"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
-  n4["B<br/>enough_forms"]
+  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
   n5["下界 C<br/>integral_forms_long"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n3 --> n1
@@ -62,7 +62,7 @@ flowchart TD
   n1["③<br/>norm_jet_minorProd_jetSeries_le"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
-  n4["B<br/>enough_forms"]
+  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
   n5["下界 C<br/>integral_forms_long"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n3 --> n1

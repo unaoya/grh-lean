@@ -262,6 +262,8 @@ class Conv:
     # ---- 後処理
     def post(self, h):
         h = re.sub(r"<p>ZZOL(\w*?)ZZ</p>\s*<ol[^>]*>", lambda m: f'<ol class="ol-{m.group(1) or "plain"}">', h)
+        # 段落の途中（証明の見出しのすぐ後など）で始まる番号付きの箇条書き
+        h = re.sub(r"\s*ZZOL(\w*?)ZZ</p>\s*<ol[^>]*>", lambda m: f'</p>\n<ol class="ol-{m.group(1) or "plain"}">', h)
         def envb(m):
             e, num, title = m.group(2), m.group(3), m.group(4).strip()
             name = THM[e] + (" " + num if num else "")

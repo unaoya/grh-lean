@@ -288,8 +288,7 @@ lemma Selmer.charpoly_coeffs_subset_subalgebra (ρ : S[G] →ₐ[S] Matrix σ σ
   rw [← hz]
   exact z.property
 
-/-- Lift the characteristic polynomial of the negative of the specified group-ring element.
-Rewritten from `New.Selmer.exists_mul_eq_algebraMap_det`. -/
+/-- Lift the characteristic polynomial of the negative of the specified group-ring element. -/
 noncomputable def Selmer.familyDeterminantPolynomial
     (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
     (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
@@ -301,8 +300,7 @@ characteristic polynomials of the group elements, as functions `Y → L` of `x`,
 `S`, and let `κ : O → S` send an element of `O` to the constant function. Then the family lifts to
 an `S`-algebra map `ρ` from `S[G]` to matrices over `Y → L` which (a) is `u x` at the point `x` on
 elements coming from `O[G]`, and (b) has all its characteristic polynomials with coefficients in
-`S` (Amitsur's formula passes from the group elements to their span).
-Rewritten from `exists_family_algHom_charpoly_mem` to give the value explicitly. -/
+`S` (Amitsur's formula passes from the group elements to their span). -/
 noncomputable def polynomialActionFamily (u : Y → O[G] →ₐ[O] Matrix σ σ O) : S[G] →ₐ[S] Matrix σ σ (Y → L) :=
   let uL (x : Y) : G →* Matrix σ σ L :=
     (lift O (Matrix σ σ L) G).symm ((ofId O L).mapMatrix.comp (u x))
@@ -373,8 +371,7 @@ lemma Selmer.det_comp_map_eq_mul_prod {R A ι r : Type*} [CommRing R] [Fintype �
 /-- Let `u x` (`x : Y`) be representations of `O[G]`, and let `κ : O → S` send an element of `O` to
 the constant function. If the coefficients of the characteristic polynomials of the group elements,
 as functions `Y → L` of `x`, lie in the subalgebra `S`, then so does the determinant of every
-`w : O[G]`.
-Rewritten using `polynomialActionFamily`. -/
+`w : O[G]`. -/
 lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
     (hκ : (algebraMap S (Y → L)).comp κ = algebraMap O (Y → L))
     (h_coeff : ∀ (g : G) (k : ℕ),
@@ -462,8 +459,7 @@ lemma Selmer.trace_mul_aeval_apply (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L)) 
   rw [h_split, map_add, map_mul ρ (ρ₁ * ρ₀), map_smul, trace_add, trace_smul, Pi.add_apply,
     h_vanish, zero_add, S.smul_def, smul_eq_mul, Pi.mul_apply]
 
-/-- The constant coefficient and adjugate expression give the determinant and a left multiple.
-Rewritten from `New.Selmer.exists_mul_eq_algebraMap_det`. -/
+/-- The constant coefficient and adjugate expression give the determinant and a left multiple. -/
 lemma Selmer.familyDeterminantMultiple_spec (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
     (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
     (hρ : ∀ (x : Y) (r : O[G]) (i j : σ), ρ (mapRingHom G κ r) i j x = algebraMap O L (u x r i j))
@@ -529,8 +525,7 @@ indexed like `y` by the finite type `N`, of tied rows: the entries of `B y` lie 
 Suppose that for `x ∈ 𝓧`, `u x` is, after reindexing along `blockEquiv`, the block `ψ x` plus the
 characters `η e`, that `ρ₁` is `μ₀` on `η 0` and zero on the other summands, and that `ρ₀` is zero
 on `η 0`. Then one `f : S` multiplies `det (u x w)` into `𝒥` for every `w ∈ I`, and its value at
-`x ∈ 𝓧` is `μ₀ det (ψ x B) ∏ det (η e B)`.
-Rewritten using `polynomialActionFamily`. -/
+`x ∈ 𝓧` is `μ₀ det (ψ x B) ∏ det (η e B)`. -/
 lemma Selmer.exists_ribet_element_of_tied_rows {r : Type*} [Fintype r] [DecidableEq r] {t : ℕ}
     [NeZero t] (blockEquiv : r ⊕ Fin t ≃ σ) (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
     (hκ : (algebraMap S (Y → L)).comp κ = algebraMap O (Y → L))

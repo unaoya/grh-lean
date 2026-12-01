@@ -1,7 +1,9 @@
 module
 
 public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Unitary.StandardSpaces
 public import Lib.DiscreteSeries.HarishChandra.Parameters
+public import Lib.GLn.SchurModule.SchurOrthogonality
 
 /-!
 # Automorphic forms on adelic unitary groups, the Petersson product and rapid decay
@@ -23,6 +25,7 @@ automorphic function has rapid decay.
   (`IsBoundedMeasurable`, which follows from bounded and continuous), hence lies in L²(Γ\G).
 * `New.Space.Form`: the space of these forms, an inner product space under the Petersson product
   `New.Space.petersson`, with the action `New.Space.formRep` of G_f.
+* `New.Space.LevelForm`: the vectors of `Space.formRep` of level `K` and character `χ`.
 * `New.Space.RapidAutomorphicForm`: the automorphic functions of rapid decay form a subrepresentation.
 * `New.Space.isRapid_of_isCocompact`: continuous Γ-invariant functions are rapid when Γ is
   cocompact.
@@ -72,6 +75,29 @@ is the product over the infinite places of the functions `dsKernel` on U(diag s)
 degree times the conjugate of the discrete series coefficient. -/
 abbrev typeKernel (l : NumberField.InfinitePlace E → n → ℤ) (s : n → ℤˣ) (x : GInf E s) : ℂ :=
   ∏ w : NumberField.InfinitePlace E, dsKernel (l w) (x w)
+
+namespace FormKernel
+
+open NumberField
+
+/-- The product kernel `typeKernel l s` for the doubled Harish–Chandra parameter `l` and signs `s`. -/
+abbrev ofHC (l : InfinitePlace E → n → ℤ) (s : n → ℤˣ) : GInf E s → ℂ :=
+  typeKernel l s
+
+/-- The kernel `typeKernel l s` for the weight `(κ, e)` on a standard space, using the given
+matching parameter `l` in its specified order. -/
+abbrev ofWeight (V : Space E n s) [V.IsStd] (κ : InfinitePlace E → ℕ → ℕ)
+    (e : InfinitePlace E → ℤ) {l : InfinitePlace E → n → ℤ} (_h : IsHCParam κ e l) :
+    GInf E s → ℂ :=
+  ofHC l s
+
+example (l : InfinitePlace E → n → ℤ) : ofHC l s = typeKernel l s := rfl
+
+example (V : Space E n s) [V.IsStd] (κ : InfinitePlace E → ℕ → ℕ)
+    (e : InfinitePlace E → ℤ) {l : InfinitePlace E → n → ℤ} (h : IsHCParam κ e l) :
+    ofWeight V κ e h = typeKernel l s := rfl
+
+end FormKernel
 
 /-- Right convolution over the real points: R(k)F(g) = ∫_{G_∞} k(x) F(gx) dx, for k on G_∞ and F
 on G. -/
@@ -297,6 +323,17 @@ instance : InnerProductSpace ℂ (V.Form e) := .ofCore (peterssonCore V e).toCor
 def formRep : Representation ℂ (Gf E n) (V.Form e) :=
   (finRightRep E s).subrepresentation (V.formSubmodule e)
     fun a _ hF ↦ IsForm.comp_mul_right hF a
+
+/-- The submodule of analytic forms on `V` of kernel `e` that transform under `K` by `χ`.
+The abbreviation keeps membership and the submodule operations of `levelSpace`. -/
+abbrev levelFormSubmodule (K : Subgroup (Gf E n)) (χ : K →* ℂ := 1) :
+    Submodule ℂ (V.Form e) :=
+  levelSpace (V.formRep e) K χ
+
+/-- Analytic forms on `V` of kernel `e` that transform under `K` by `χ`.
+The abbreviation inherits the Petersson inner product of the level submodule. -/
+abbrev LevelForm (K : Subgroup (Gf E n)) (χ : K →* ℂ := 1) : Type :=
+  ↥(V.levelFormSubmodule e K χ)
 
 end Space
 

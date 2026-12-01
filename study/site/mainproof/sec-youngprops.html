@@ -28,7 +28,7 @@
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">列の高さは <span class="math inline">\(1\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(n_1\)</span>、<span class="math inline">\(n_2\)</span>、… だけ（<span class="math inline">\(n_j &lt; h &lt; n_{j+1}\)</span> の高さの列が無い）</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L266"><code>columnCount_eq_zero_of_mem_Ioo</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Columns.lean#L859"><code>isLiftWeight_columnCount</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L266"><code>columnCount_eq_zero_of_mem_Ioo</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/ColumnLiftData.lean#L622"><code>isLiftWeight_columnCount</code></a></td>
 <td style="text-align: left;"><strong>核が作れること。</strong>テータ核を作る条件（定義 <a class="ref" href="sec-youngtheta.html#def:liftweight">2.9</a>）そのもの。上の列の <span class="math inline">\(m\)</span> 本の持ち上げすべてで、同じヤング図形が使える</td>
 </tr>
 <tr class="even">
@@ -52,7 +52,7 @@
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">行の長さを、主な長さと余りに分けられる：<span class="math inline">\(\ell_{\tau,i} \le \ell^{\mathrm{main}}_{\tau,i} + \ell^{\mathrm{slack}}_i\)</span></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/Estimates.lean#L189"><code>diagramWeight_le_rowMainLength_add_rowSlack</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L250"><code>sum_range_jetSize_add_eq</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/SizeEstimatesBounds.lean#L62"><code>diagramWeight_le_rowMainLength_add_rowSlack</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanBounds.lean#L216"><code>sum_range_jetSize_add_eq</code></a></td>
 <td style="text-align: left;">大きさの勘定。行ごとの <span class="math inline">\(s_\infty\)</span> の和が、主要部と余りに分かれる</td>
 </tr>
 <tr class="even">
@@ -64,8 +64,8 @@
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">源の空間 <span class="math inline">\(X_0\)</span> で見える箱（高さ <span class="math inline">\(k\)</span> 未満の列の箱）は、各素点で <span class="math inline">\(a\)</span> 個以下：<span class="math inline">\(\sum_{h &lt; k}h\,\kappa_{X,\tau}(h) \le a\)</span></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L844"><code>sum_height_mul_columnCount_le</code></a></td>
-<td style="text-align: left;">源の保型形式の空間が、短い形式で張られること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L366"><code>span_isShort_eq_top</code></a>）と、源の形式の基底の次数の平均の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L67"><code>mul_sumDegreeOf_le</code></a>）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumnBounds.lean#L210"><code>sum_height_mul_columnCount_le</code></a></td>
+<td style="text-align: left;">源の保型形式の空間が、短い形式で張られること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortForms.lean#L205"><code>span_isShort_eq_top</code></a>）と、源の形式の基底の次数の平均の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L67"><code>mul_sumDegreeOf_le</code></a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -78,7 +78,7 @@
 </div>
 <ul>
 <li><p>4 の <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L50"><code>lowBoxes</code></a>、<span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>（記号は定義 <a class="ref" href="sec-perliftdiv.html#rows:def:lowcols">3.10</a>。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean"><span class="src">New/UpperBound/Divisibility/JetExponent.lean</span></a>）。</p></li>
-<li><p>8 の <span class="math inline">\(\kappa_Y\)</span> は、<span class="math inline">\(\kappa_{Y,\tau}(h) = \kappa^{\mathrm{kept}}(h) + \bigl(\kappa_{X,\tau}(h+1) - \kappa^{\mathrm{kept}}(h+1)\bigr)\)</span> で、<span class="math inline">\(\kappa^{\mathrm{kept}}(h)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L77"><code>keptColumns</code></a>。素点 <span class="math inline">\(\tau\)</span> によらない）は、<span class="math inline">\(h \ge k\)</span>、<span class="math inline">\(h \equiv k \bmod t+1\)</span> のとき <span class="math inline">\(\lfloor\Delta/2\rfloor - \lfloor(t+1)/2\rfloor\)</span> に当たる数（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleData.lean#L218"><code>reducedHalfGap</code></a>。注釈による）、それ以外で <span class="math inline">\(0\)</span> である。</p></li>
+<li><p>8 の <span class="math inline">\(\kappa_Y\)</span> は、<span class="math inline">\(\kappa_{Y,\tau}(h) = \kappa^{\mathrm{kept}}(h) + \bigl(\kappa_{X,\tau}(h+1) - \kappa^{\mathrm{kept}}(h+1)\bigr)\)</span> で、<span class="math inline">\(\kappa^{\mathrm{kept}}(h)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L77"><code>keptColumns</code></a>。素点 <span class="math inline">\(\tau\)</span> によらない）は、<span class="math inline">\(h \ge k\)</span>、<span class="math inline">\(h \equiv k \bmod t+1\)</span> のとき <span class="math inline">\(\lfloor\Delta/2\rfloor - \lfloor(t+1)/2\rfloor\)</span> に当たる数（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L218"><code>reducedHalfGap</code></a>。注釈による）、それ以外で <span class="math inline">\(0\)</span> である。</p></li>
 </ul>
 <p>性質は、二種類に分かれる。</p>
 <ul>

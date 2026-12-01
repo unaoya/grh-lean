@@ -9,12 +9,12 @@ public import Lib.Adelic.FiniteAdeles.Basic
 This file proves Hilbert 90 for the unitary group over a profinite ring, with a congruence modulo
 `m`. On the way it constructs fixed units in `O[X]/Q`
 (`New.exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow`) and orthonormal frames fixed by `τ` for
-invertible hermitian matrices (`New.exists_fixed_orthonormal_frame`). It also proves Hilbert 90 for
+invertible hermitian matrices (`New.exists_fixed_frame_correction`). It also proves Hilbert 90 for
 the finite ideles of `L`, for an automorphism `σ` of `L/K` acting through `New.adeleMap`. This
 follows from Galois descent for the semilinear map `x ↦ u * σ x`, together with the fact that two of
 its fixed points have a common divisor that is again fixed.
 
-The main results `New.exists_fixed_orthonormal_frame` and `New.unitary_hilbert90_at_level` share
+The main results `New.exists_fixed_frame_correction` and `New.unitary_hilbert90_at_level` share
 these hypotheses: `New.IsProfiniteRing O` (`O` is profinite); `New.IsTameAtLevel τ p 0`, which says
 that `τ ^ p = 1`, `0 < p` and some element has trace `1`; `τ` commutes with `star` and fixes `c`,
 and `c - star c` is a unit.
@@ -53,16 +53,14 @@ namespace New
 variable {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n] [StarRing O] {τ : O →+* O} {p : ℕ}
 
 omit [StarRing O] in
-/-- The endomorphism of `O[X]/Q` induced by `q ↦ (q.map g).comp s`.
-Rewritten from `New.exists_adjoinRoot_map_comp`. -/
+/-- The endomorphism of `O[X]/Q` induced by `q ↦ (q.map g).comp s`. -/
 noncomputable def adjoinRootMapComp {Q : O[X]} (g : O →+* O) (s : O[X])
     (hs : Q ∣ (Q.map g).comp s) : AdjoinRoot Q →+* AdjoinRoot Q :=
   quotientMap _ (s.compRingHom.comp (mapRingHom g))
     (by simpa [mem_span_singleton] using hs)
 
 omit [StarRing O] in
-/-- The action of `adjoinRootMapComp` on polynomial classes.
-Rewritten from `New.exists_adjoinRoot_map_comp`. -/
+/-- The action of `adjoinRootMapComp` on polynomial classes. -/
 lemma adjoinRootMapComp_mk {Q : O[X]} (g : O →+* O) (s : O[X])
     (hs : Q ∣ (Q.map g).comp s) (q : O[X]) :
     adjoinRootMapComp g s hs (AdjoinRoot.mk Q q) = AdjoinRoot.mk Q ((q.map g).comp s) :=
@@ -358,13 +356,11 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
     have hf_root : f (root Q) = B := by rw [← mk_X, hf, aeval_X]
     simpa [hf_g, hf_ρ_g, hf_of, hf_root, ← Algebra.smul_def] using h_rel_f
 
-/-- The frame determined by a Hermitian matrix and its supplied correction.
-Rewritten from `New.exists_fixed_orthonormal_frame`. -/
+/-- The frame determined by a Hermitian matrix and its supplied correction. -/
 def fixedFrameOfCorrection (h W : Matrix n n O) : Matrix n n O :=
   1 + W * (h - 1)
 
-/-- A twisted root supplies the correction of a fixed orthonormal frame.
-Rewritten from `New.exists_fixed_orthonormal_frame`. -/
+/-- A twisted root supplies the correction of a fixed orthonormal frame. -/
 lemma exists_fixed_frame_correction (hO : IsProfiniteRing O) {c : O}
     (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
     (hτ : ∀ x : O, τ (star x) = star (τ x))
@@ -387,21 +383,6 @@ lemma exists_fixed_frame_correction (hO : IsProfiniteRing O) {c : O}
       Matrix.map_add, Matrix.map_sub]
   · -- The frame is the conjugate transpose of the twisted root.
     simpa [fixedFrameOfCorrection, h_herm, star] using h_polar
-
-/-- Orthonormal frame. Let `O` be profinite, let `τ` be tame at level `0` (`τ ^ p = 1`, `0 < p`,
-and some element has trace `1`), commute with `star` and fix `c`, with `c - star c` a unit. Then an
-invertible hermitian matrix `h` fixed by `τ` has an orthonormal frame fixed by `τ`: a matrix `g`
-with `gᴴ h g = 1` and `g.map τ = g`, of the form `g = 1 + W (h - 1)`.
-
-HANDOFF: use `exists_fixed_frame_correction` and `fixedFrameOfCorrection`. -/
-lemma exists_fixed_orthonormal_frame (hO : IsProfiniteRing O) {c : O}
-    (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
-    (hτ : ∀ x : O, τ (star x) = star (τ x))
-    {h : Matrix n n O} (hh_unit : IsUnit h) (h_herm : hᴴ = h) (h_fixed : h.map τ = h) :
-    ∃ g W : Matrix n n O, g = 1 + W * (h - 1) ∧ g.map τ = g ∧ gᴴ * h * g = 1 := by
-  obtain ⟨W, h_frame_fixed, h_frame⟩ :=
-    exists_fixed_frame_correction hO h_tame_zero hc hc_unit hτ hh_unit h_herm h_fixed
-  exact ⟨fixedFrameOfCorrection h W, W, rfl, h_frame_fixed, h_frame⟩
 
 /-- Hilbert 90 for the unitary group `U 1` (matrices with `gᴴ g = 1`) at level `m`. Let `O` be
 profinite, let `τ` be tame at level `0` and at level `m`, commute with `star` and fix `c`, with
@@ -465,13 +446,11 @@ namespace New
 
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L] {σ : Gal(L/K)} {u : 𝔸f L}
 
-/-- At each finite place take the component of larger valuation, taking `a` in a tie.
-Rewritten from `New.exists_dvd_dvd_mul_adeleMap_eq`. -/
+/-- At each finite place take the component of larger valuation, taking `a` in a tie. -/
 noncomputable def commonAdeleDivisor (a b : 𝔸f L) : 𝔸f L :=
   b + idem {w | v (b w) ≤ v (a w)} * (a - b)
 
-/-- The common divisor of two fixed finite adeles is itself fixed.
-Rewritten from `New.exists_dvd_dvd_mul_adeleMap_eq`. -/
+/-- The common divisor of two fixed finite adeles is itself fixed. -/
 lemma commonAdeleDivisor_spec {a b : 𝔸f L} (ha : u * adeleMap (σ : L →+* L) a = a)
     (hb : u * adeleMap (σ : L →+* L) b = b) :
     let c := commonAdeleDivisor a b

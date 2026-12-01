@@ -17,7 +17,7 @@ open scoped Classical in
 /-- A positive integer, at most `2 ^ (4 (N + t + 3) ^ 27) h_E` for the conductor `N` and the class
 number `h_E`, whose valuation in large coefficient rings bounds, for each `0 < e < t`, the length of
 the odd classes (`shaOdd`) in `(O/ℓ^ν)(-e)`, and for `e = 0` the length of the unramified
-homomorphisms. Rewritten as the least natural number satisfying all these conditions. -/
+homomorphisms. -/
 noncomputable def oddClassBound : ℕ :=
   Nat.find (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField)
 

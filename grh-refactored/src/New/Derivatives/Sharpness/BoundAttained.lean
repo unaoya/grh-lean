@@ -1,6 +1,7 @@
 module
 
 public import New.Derivatives.Sharpness.Cases
+public import New.Derivatives.Vacuum.ShortVectors
 
 /-!
 # Sharpness of the valuation bound

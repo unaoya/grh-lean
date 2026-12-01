@@ -1,6 +1,6 @@
 ## grh-snapshot：標準データのテータ級数は正規形を持つ
 
-根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.Derivatives.Vacuum.Divisibility:168）。閉包：New の宣言 321（定理 212、行数の合計 3311）、Lib の宣言 3054、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.Divisibility`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.WeilData`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.Derivatives.Vacuum.Divisibility:168）。閉包：New の宣言 321（定理 212、行数の合計 3307）、Lib の宣言 3053、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.CMConstants`、`Derivatives.Vacuum.Divisibility`、`Derivatives.Vacuum.IntegralVacuumCore`、`Derivatives.Vacuum.IntegralVacuumLattice`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.WeilData`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.Parameters.hasNormalForm_atRoot`。）
 
@@ -23,7 +23,7 @@ flowchart TD
   subgraph s4["Divisibility：The normal form and the divisibility of standard data"]
     d17[["hasNormalForm_jetSeries_atRoot"]]
   end
-  subgraph s5["IntegralVacuum：The integral vacuum in rank one"]
+  subgraph s5["IntegralVacuumCore：The integral vacuum in rank one"]
     d10["exists_isThetaProduct_of_fourierRepresentatives"]
     d14["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d31["vacuumBounds_of_fourierExpansion"]
@@ -137,17 +137,17 @@ flowchart TD
 | `finiteAdeleCoprimeDenominator_spec` | Derivatives.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
 | `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `hasNormalForm_jetSeries_atRoot` | Derivatives.Vacuum.Divisibility:168 | thm | 39 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:85 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:201 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuum:314 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
-| `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:95 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
-| `isTightFrame_orbit` | Derivatives.Vacuum.ShortVectors:257 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
-| `trace_coeff_cyclotomicQuotient_div_mul_pow` | Derivatives.Vacuum.ShortVectors:314 | thm | 27 | Euler's formula. |
-| `sum_dualVector_mul_conj` | Derivatives.Vacuum.ShortVectors:342 | thm | 28 | The vectors `e i = dualVector i` are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. |
-| `finiteImage_dualVector_mem` | Derivatives.Vacuum.ShortVectors:393 | thm | 29 | Let `β = betaKInE = (1 + √-d) / 2`, let `P'(ζ) = relDifferentGen` be the value at `ζ` of the derivative of the cyclotomic polynomial of order `q₁`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `isCoprime_of_pow_add_conj_pow_eq` | Derivatives.Vacuum.ShortVectors:423 | thm | 29 | Let `P` be the parameters, with prime `d = P.d`, and `s` a natural number. |
-| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:527 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `pairedOrbitLength_spec` | Derivatives.Vacuum.ShortVectors:564 | thm | 27 | Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuumCore:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
+| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
+| `isTightFrame_orbit` | Derivatives.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
+| `trace_coeff_cyclotomicQuotient_div_mul_pow` | Derivatives.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |
+| `sum_dualVector_mul_conj` | Derivatives.Vacuum.ShortVectors:343 | thm | 28 | The vectors `e i = dualVector i` are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. |
+| `finiteImage_dualVector_mem` | Derivatives.Vacuum.ShortVectors:394 | thm | 29 | Let `β = betaKInE = (1 + √-d) / 2`, let `P'(ζ) = relDifferentGen` be the value at `ζ` of the derivative of the cyclotomic polynomial of order `q₁`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `isCoprime_of_pow_add_conj_pow_eq` | Derivatives.Vacuum.ShortVectors:424 | thm | 29 | Let `P` be the parameters, with prime `d = P.d`, and `s` a natural number. |
+| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:528 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `pairedOrbitLength_spec` | Derivatives.Vacuum.ShortVectors:565 | thm | 27 | Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. |
 | `twistedTranslateThetaProdQuotient_spec` | Derivatives.Vacuum.StandardDataProducts:114 | thm | 29 | Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. |
 | `exists_rho_finiteImage_eq_and_mem_integralAfter` | Derivatives.Vacuum.StandardDataProducts:193 | thm | 26 | Rational approximation preserves the translate of `F` and integrality after multiplication by `δ` above `p`. |
 | `exists_intVacuum_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.StandardDataProducts:369 | thm | 51 | The vacuum expansion uses the same representative systems as the theta product. |
@@ -166,8 +166,8 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:738 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:784 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:841 | thm | 79 | Reconstruct the product using the two representative systems at the same period. |
-| `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:393 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
+| `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:390 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダごと：`Lib.General.NumberTheory`（55）、`Lib.Weil.Construction`（48）、`Lib.Adelic.FiniteAdeles`（41）、`Lib.CM.Integrality`（34）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（28）、`Lib.General.Algebra`（27）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Shimura.ComplexTheta`（11）
 

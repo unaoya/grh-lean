@@ -5,14 +5,14 @@
 |  | 宣言の数 |
 |---|---:|
 | 大きさの側 | 352 |
-| 整除性の側 | 1338 |
+| 整除性の側 | 1346 |
 | 共有する道具 | 280 |
 | 大きさの側だけ | 72 |
-| 整除性の側だけ | 1058 |
+| 整除性の側だけ | 1066 |
 
 ### 共有する道具
 
-モジュール：`UpperBound.Objects.Columns`（56）、`Foundation.Objects.Weights`（49）、`Foundation.Fields.ChosenPlaces`（33）、`Foundation.Fields.LevelAndTwists`（32）、`Foundation.Fields.PrimeDecomposition`（24）、`Foundation.Objects.LiftChains`（22）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`Foundation.Objects.LabelsAndIndexTypes`（15）、`UpperBound.Objects.AdmissibleCombinations`（11）、`Foundation.Fields.WeilData`（5）、`UpperBound.Size.ShortColumns`（4）、`UpperBound.Size.Estimates`（4）
+モジュール：`Foundation.Objects.Weights`（49）、`UpperBound.Objects.ColumnLiftData`（41）、`Foundation.Fields.ChosenPlaces`（33）、`Foundation.Fields.LevelAndTwists`（32）、`Foundation.Fields.PrimeDecomposition`（24）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`Foundation.Objects.LabelsAndIndexTypesCore`（13）、`Foundation.Objects.LiftChainsCore`（13）、`UpperBound.Objects.AdmissibleTranslateCombinations`（11）、`UpperBound.Objects.SplitLevelFacts`（7）、`Foundation.Fields.WeilData`（5）、`Foundation.Objects.Levels`（4）
 
 定義：`BlockIndex`、`BlockIndex.equivSum`、`ChainTensor`、`ChainTensor.IsInvariant`、`ChosenPlace`、`FormX`、`GluingClasses`、`InitIndex`、`IsBranchingMap`、`IsChainDatum`、`IsChosen`、`IsJointlyInvariant`、`IsSplitLevel`、`IsWeakChainDatum`、`LevelFormX`、`RowIndex`、`Seesaw.IsAdmissibleCoeffs`、`Seesaw.IsAdmissibleCombination.bindCoeffs`、`Seesaw.doubleLiftGluing`、`Seesaw.integralAway`、`Seesaw.poleColumn`、`Seesaw.poleRow`、`Seesaw.translations`、`Seesaw.weightedTranslations`、`SourceForm`、`TameChar`、`TameChar.Q`、`TameChar.normQ`、`TameChar.pow`、`TameChar.tamePart`、`TameChar.toAutChar`、`Translations`、`Twist`、`Twist.toTameChar`、`X`、`Y`、`admissibleTranslations`、`borderU`、`branchExponent`、`branching`、`chain`、`chainChar`、`chainCombination`、`chainOfTensor`、`chiM`、`chiMLocal`、`chiMLocalRoot`、`chiZero`、`chosenEquiv`、`chosenLevel`、`chosenLevelPrimeIndex`、`chosenPlace`、`chosenResidueComplexRoot`、`chosenResidueDiscreteLog`、`chosenResidueGenerator`、`chosenResidueUnitChar`、`classPoints`、`columnCount`、`columnsY`、`compositeLift`、`expandedChainDatum`、`firstRowExcess`、`frobElem`、`gain`、`gluedDoubleLiftDatum`、`gluedTensor`、`gluedVacuum`、`gluingClassCoeffs`、`gluingTuple`、`homX`、`keptColumns`、`kernelProduct`、`lastEntry`、`lastIndexEquiv`、`levelX`、`liftChar`、`liftDiagram`、`liftKernel`、`liftTamePart`、`localPrimeSum`、`localPrimeSumTotal`、`logLevelTarget`、`paramX`、`piM`、`piNPlaces`、`plainTensor`、`primeOrbitGalois`、`primeOrbitPlace`、`residueFrobeniusExponent`、`residueOverN`、`restrictToY`、`restrictToYOfEq`、`restrictedChain`、`shape`、`smallNonsplitPrimes`、`sortedParamY`、`supportedTranslations`、`tallColumnBoxBound`、`targetParameter`、`tensorChainEvaluation`、`translateDatum`、`twiceBlockEntry`、`twoKernelAction`、`ungluedVacuum`、`untwistedLiftChar`、`weightX`、`weightY`、`ϱ`
 
@@ -20,19 +20,19 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（13）、`Foundation.Fields.PrimeDecomposition`（10）、`Foundation.Objects.Weights`（9）、`UpperBound.Size.Estimates`（9）、`Foundation.Fields.ChosenPlaces`（5）、`UpperBound.Size.ClassCount`（5）、`Reduction.Zeros.PrimeError`（4）、`Foundation.Fields.Sizes`（4）
+大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanBounds`（13）、`Foundation.Fields.PrimeDecomposition`（10）、`Foundation.Objects.Weights`（9）、`Foundation.Fields.ChosenPlaces`（5）、`UpperBound.Size.ClassCount`（5）、`Reduction.Zeros.PrimeError`（4）、`Foundation.Fields.FieldSizes`（4）、`UpperBound.Size.PrimeSums`（3）
 
-整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`Foundation.Objects.LiftLawsModuloN`（83）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（77）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`UpperBound.Divisibility.HeckeEdges`（57）、`UpperBound.Divisibility.MarkedPrimes`（57）、`UpperBound.ElementaryDivisors.TwistingData`（53）、`UpperBound.ElementaryDivisors.Depth`（49）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（47）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（46）、`UpperBound.ElementaryDivisors.DefectCount`（45）、`UpperBound.ElementaryDivisors.Edges`（43）
+整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（77）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`Foundation.Objects.LiftLawsModuloNCore`（66）、`UpperBound.Divisibility.HeckeEdges`（57）、`UpperBound.Divisibility.MarkedPrimeBounds`（56）、`UpperBound.ElementaryDivisors.TwistingData`（53）、`UpperBound.ElementaryDivisors.Depth`（49）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（47）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（46）、`UpperBound.ElementaryDivisors.DefectCount`（45）、`UpperBound.ElementaryDivisors.Edges`（43）
 
 ### 合流点と、根がどちらの側を使うか
 
-合流点（両方の側に依存する New の宣言のうち極小のもの）：`star_inequality`（Reduction.MainInequality:86）
+合流点（両方の側に依存する New の宣言のうち極小のもの）：`star_inequality`（Reduction.MainInequality:87）
 
 | 根 | 宣言 | 大きさの側を使う | 整除性の側を使う |
 |---|---:|---:|---:|
 | A(a) | `span_short_integralRamified_eq_top` | ○ | — |
 | A(b) | `indexLe_normalizedPoincare` | — | ○ |
-| B | `enough_forms` | — | — |
+| B | `exists_le_finrank_iSup_map_goodPoincare` | — | — |
 
 ```mermaid
 flowchart TD

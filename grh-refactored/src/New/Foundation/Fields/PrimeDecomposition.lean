@@ -139,18 +139,17 @@ lemma star_betaKInE (P : Parameters) (s : ℕ) : star (betaKInE P s) = 1 - P.bet
     simpa [sqrtNegDInE, map_ofNat] using star_sqrtNegDInE (P := P) (s := s)
   exact mul_left_cancel₀ two_ne_zero (by linear_combination h_star)
 
-/-- The 5040-th root obtained from the tower's cyclotomic generator.
-Rewritten from `HasPrimitiveRoot5040.exists_primitive_root`. -/
+/-- The 5040-th root obtained from the tower's cyclotomic generator. -/
 noncomputable def towerRoot5040 (P : Parameters) (s : ℕ) : P.E s :=
   P.ζ s ^ (P.q₁ s / 5040)
 
-/-- Exact order of the tower root. Rewritten from `HasPrimitiveRoot5040.exists_primitive_root`. -/
+/-- Exact order of the tower root. -/
 lemma towerRoot5040_spec (P : Parameters) (s : ℕ) : IsPrimitiveRoot (P.towerRoot5040 s) 5040 := by
   have h_three : 3 ∣ towerDeg s := (dvd_pow_self 3 (Nat.succ_ne_zero _)).mul_right _
   have h_dvd : 5040 ∣ P.q₁ s := .trans (by norm_num) (mul_dvd_mul P.dvd_q₀ h_three)
   exact isPrimitiveRoot_zeta.pow one_le (Nat.div_mul_cancel h_dvd).symm
 
-/-- The field contains its explicit tower root. Rewritten from `HasPrimitiveRoot5040.exists_primitive_root`. -/
+/-- The field contains its explicit tower root. -/
 instance : HasPrimitiveRoot5040 (P.E s) where
   exists_primitive_root := ⟨P.towerRoot5040 s, P.towerRoot5040_spec s⟩
 
@@ -304,16 +303,15 @@ lemma relDifferentGen_eq_prod_sub [DecidableEq (𝓞 (P.E s))] :
     ← mul_prod_erase _ _ ((mem_primitiveRoots (pos _)).2 isPrimitiveRoot_zetaInt)]
   simp [eval_prod]
 
-/-- The phase of the factor ζ − a. Rewritten using the fourth root ζ^(q₁/4) and the
-least exponent e below q₁ with ζ^(2e+1) = a. The exponent defaults to zero off this range. -/
+/-- The phase `ζ ^ (q₁ / 4) * conj ζ ^ (e + 1)` for the factor `ζ - a`, where `e < q₁` is the
+least exponent with `ζ ^ (2 * e + 1) = a`, or zero if there is no such exponent. -/
 def zetaFactorPhase (P : Parameters) (s : ℕ) (a : 𝓞 (P.E s)) : 𝓞 (P.E s) := by
   classical
   let exponents := (Finset.range (P.q₁ s)).filter fun e ↦ P.zetaInt s ^ (2 * e + 1) = a
   let e := if h : exponents.Nonempty then exponents.min' h else 0
   exact P.zetaInt s ^ (P.q₁ s / 4) * star (P.zetaInt s) ^ (e + 1)
 
-/-- Each explicitly phased factor is real and its phase has norm one. Rewritten using
-the least odd-power presentation and the specified fourth root. -/
+/-- Each explicitly phased factor is real and its phase has norm one. -/
 lemma zetaFactorPhase_spec {a : 𝓞 (P.E s)} (ha : IsPrimitiveRoot a (P.q₁ s)) :
     star (P.zetaFactorPhase s a) * P.zetaFactorPhase s a = 1 ∧
       star (P.zetaFactorPhase s a * (P.zetaInt s - a)) = P.zetaFactorPhase s a * (P.zetaInt s - a) := by
@@ -351,8 +349,8 @@ lemma zetaFactorPhase_spec {a : 𝓞 (P.E s)} (ha : IsPrimitiveRoot a (P.q₁ s)
   · rw [mul_assoc, h_factor, star_mul', hi_star, star_sub, star_pow, star_pow, star_star]
     ring
 
-/-- The phase making the relative different generator real. Rewritten as the product of
-the explicit phases of its cyclotomic factors. -/
+/-- The phase making the relative different generator real, obtained by multiplying the phases
+`zetaFactorPhase` of its cyclotomic factors. -/
 def differentGenPhase (P : Parameters) (s : ℕ) : 𝓞 (P.E s) := by
   classical
   exact ∏ a ∈ (primitiveRoots (P.q₁ s) (𝓞 (P.E s))).erase (P.zetaInt s), P.zetaFactorPhase s a
@@ -616,8 +614,7 @@ lemma map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow [IsDomain R] (φ : 𝓞 (P.E 
 /-! ### Decomposition groups, norms and ramification -/
 
 open scoped Classical in
-/-- Frobenius exponent of the two residue actions. Search the exponents below the residue degree.
-Rewritten from `exists_mk_galOfPlaceInt_eq_pow_of_smul_eq`. -/
+/-- Frobenius exponent of the two residue actions. Search the exponents below the residue degree. -/
 noncomputable def residueFrobeniusExponent (v : P.Φ s) (w : FinPlace (P.E s))
     (c : 𝓞 (P.E s) ≃+* 𝓞 (P.E s)) (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal) : ℕ :=
   letI := w.charP_quotient hp_mem
@@ -628,7 +625,7 @@ noncomputable def residueFrobeniusExponent (v : P.Φ s) (w : FinPlace (P.E s))
 /-- Let `v : P.Φ s` be an infinite place of `E`, and write `σ v = galOfPlaceInt v` for its Galois
 element of `E/K`, a ring endomorphism of `𝓞 E`. Let `w` be a place above the prime `p`, and let `c`
 be any ring automorphism of `𝓞 E`. If `v • w` is also the pullback of `w` along `c`, then for some
-`n : ℕ`, `σ v x ≡ (c x) ^ (p ^ n)` modulo `w` for all `x ∈ 𝓞 E`. Rewritten from `exists_mk_galOfPlaceInt_eq_pow_of_smul_eq`. -/
+`n : ℕ`, `σ v x ≡ (c x) ^ (p ^ n)` modulo `w` for all `x ∈ 𝓞 E`. -/
 lemma residueFrobeniusExponent_spec (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal)
     (h_smul : v • w = HeightOneSpectrum.comap c c.surjective w) :
     ∀ x : 𝓞 (P.E s), Ideal.Quotient.mk w.asIdeal (galOfPlaceInt v x) =
@@ -730,7 +727,7 @@ lemma intValuation_natCast_eq_exp_neg_one (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asI
 open scoped Pointwise in
 open scoped Classical in
 /-- In the supplied order of Galois elements, take the first one that carries the source
-ideal to the target ideal. Rewritten from `New.Parameters.exists_gal_smul_mem_iff`. -/
+ideal to the target ideal. -/
 noncomputable def primeOrbitGalois (order : List Gal(P.E s/ℚ))
     (w w' : FinPlace (P.E s)) : Gal(P.E s/ℚ) :=
   (order.find? fun σ ↦ decide (w.asIdeal = σ • w'.asIdeal)).getD 1
@@ -756,8 +753,7 @@ lemma primeOrbitGalois_spec (order : List Gal(P.E s/ℚ)) (h_order : ∀ σ, σ 
     have hg : w.asIdeal = g • w'.asIdeal := of_decide_eq_true h_hit
     exact fun x ↦ by rw [h_selected, hg]; simp
 
-/-- The infinite place of the conjugating Galois element read through the fixed embedding.
-Rewritten from `New.Parameters.exists_smul_eq_or_star`. -/
+/-- The infinite place of the conjugating Galois element read through the fixed embedding. -/
 noncomputable def primeOrbitPlace (order : List Gal(P.E s/ℚ)) (w w' : FinPlace (P.E s)) :
     P.Φ s :=
   .mk ((Φ 1).comp (primeOrbitGalois order w w').toRingHom)

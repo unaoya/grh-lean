@@ -833,7 +833,11 @@ def sourceFormOfValues {ρ : StdClasses (D.levelX 0) → Gf D.E (D.X 0)}
       DoubleCoset.mk stdRatPoints (D.levelX 0) (ρ x) = x) :
     (StdClasses (D.levelX 0) → WeylIndex (D.X 0) D.columnCount → embValRing) →ₗ[embValRing]
       D.SourceForm :=
-  (freeLevelEquiv _ _ 1 D.classAut_levelX_zero_eq_bot hρ).symm.toLinearMap.restrictScalars _ ∘ₗ
+  let coordinates : D.SourceForm ≃ₗ[ℂ]
+      (StdClasses (D.levelX 0) → WeylIndex (D.X 0) D.columnCount → ℂ) :=
+    freeLevelEquiv stdEmbFin ((stdSpace D.E (D.X 0)).weightRep D.columnCount (D.lastEntry 0)) 1
+      D.classAut_levelX_zero_eq_bot hρ
+  coordinates.symm.toLinearMap.restrictScalars _ ∘ₗ
     ((Algebra.linearMap embValRing ℂ).compLeft _).compLeft _
 
 /-- The source form with values `F` takes the value `F x` at the representative of the class `x`. -/
@@ -844,7 +848,9 @@ lemma sourceFormOfValues_apply_rep {ρ : StdClasses (D.levelX 0) → Gf D.E (D.X
     (x : StdClasses (D.levelX 0)) :
     (sourceFormOfValues hρ F).val.val (ρ x) = fun i : WeylIndex (D.X 0) D.columnCount ↦
       (F x i : ℂ) :=
-  congrFun ((freeLevelEquiv _ _ 1 D.classAut_levelX_zero_eq_bot hρ).apply_symm_apply _) x
+  congrFun ((freeLevelEquiv stdEmbFin
+    ((stdSpace D.E (D.X 0)).weightRep D.columnCount (D.lastEntry 0)) 1
+    D.classAut_levelX_zero_eq_bot hρ).apply_symm_apply (fun c i ↦ (F c i : ℂ))) x
 
 /-- Let `ρ` pick a matrix `ρ x` in each class `x`, a double coset for the rational points and the
 level. The map `sourceFormOfValues hρ` sends a family of vectors over `embValRing` to the source
@@ -975,7 +981,8 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
       Finset.sum_apply, mulVec, dotProduct, mul_sum, ← mul_assoc, h_edge, h_origin]
   have h_dim : (Module.finrank ℂ D.SourceForm : ℝ) =
       Nat.card (StdClasses (D.levelX 0)) * Nat.card (WeylIndex (D.X 0) D.columnCount) := by
-    simp [finrank_levelSpace_smoothFormRep D.classAut_levelX_zero_eq_bot]
+    simp [Space.finrank_levelSpace_formTranslation (stdSpace D.E (D.X 0))
+      (D.columnCount, D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot]
   rw [h_dim, ← range_sourceFormOfValues C.mk_rep C.rep_mem_integralAbove]
   exact T.elementary_divisors hp_nonunit h_size J 𝓔 f h_lift j₀
     (some (EdgeFactorizationOps.ofValuationSubring embValRing))

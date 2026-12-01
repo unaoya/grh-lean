@@ -112,7 +112,7 @@ lemma New.Selmer.linearIndependent_of_notMem_span_Iio {F V J : Type} [Field F] [
 
 /-- Let `ν > 0`, and let the maps `ψ i` from a group to `ℤ/ℓ^ν` send products to sums. If their
 reductions modulo `ℓ` are linearly independent, then together they take every family of values (by
-Nakayama's lemma). Rewritten to divide the difference of integer representatives explicitly. -/
+Nakayama's lemma). -/
 lemma New.Selmer.surjective_of_linearIndependent_cast {ℓ ν : ℕ} [Fact ℓ.Prime] (hν : 0 < ν)
     {A ι : Type} [Group A] [Fintype ι] {ψ : ι → A → ZMod (ℓ ^ ν)}
     (h_mul : ∀ (i : ι) (a b : A), ψ i (a * b) = ψ i a + ψ i b)
@@ -176,15 +176,13 @@ lemma New.Selmer.exists_isKummerMap_notMem_span {ℓ : ℕ} {E : Type} [ThePrime
     .span_of_finite _ (Set.finite_range v)
   exact h_dim.not_ge ((Submodule.finrank_mono h_le).trans (finrank_range_le_card v))
 
-/-- One conjugation step subtracts the contribution at exponent `a`.
-Rewritten from `New.Selmer.exists_apply_eq_prod_mul`. -/
+/-- One conjugation step subtracts the contribution at exponent `a`. -/
 noncomputable def New.Selmer.separatingConjugationStep {E : Type} [Field E] [Algebra E Ω]
     (m : ℕ) [NeZero m] (γ : Gal(Ω/E)) (a : ℕ) (b : Gal(Ω/E)) : Gal(Ω/E) :=
   let c := cyclotomicCharMod Ω m γ
   (γ * b * γ⁻¹) ^ (c⁻¹).val.val * b ^ (-c.val ^ a).val
 
-/-- Apply the conjugation steps in the order given by the sorted list of exponents.
-Rewritten from `New.Selmer.exists_apply_eq_prod_mul`. -/
+/-- Apply the conjugation steps in the order given by the sorted list of exponents. -/
 noncomputable def New.Selmer.separatingConjugation {E : Type} [Field E] [Algebra E Ω]
     (m : ℕ) [NeZero m] {t : ℕ} (γ g : Gal(Ω/E)) (s : Finset (Fin t)) : Gal(Ω/E) :=
   (s.sort (· ≤ ·)).foldr (fun a ↦ separatingConjugationStep (E := E) m γ a.val) g
@@ -192,8 +190,7 @@ noncomputable def New.Selmer.separatingConjugation {E : Type} [Field E] [Algebra
 /-- Conjugation separates the exponents. Let `cyc` be `cyclotomicCharMod Ω (ℓ ^ ν)`, with `Ω` the
 algebraic closure of `ℚ`, and let `G_ν` be its kernel. For a finite set `s` of exponents below `t`
 and `g ∈ G_ν` there is `g' ∈ G_ν` at which every map `ψ` of exponent `d` takes the value
-`∏_{a ∈ s} (cyc γ ^ d - cyc γ ^ a) · ψ g`.
-Rewritten from `New.Selmer.exists_apply_eq_prod_mul`. -/
+`∏_{a ∈ s} (cyc γ ^ d - cyc γ ^ a) · ψ g`. -/
 lemma New.Selmer.separatingConjugation_spec {ℓ : ℕ} {E : Type} [ThePrime ℓ] [Field E]
     [CMFieldWithRoot5040 E] {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
     (hg : cyclotomicCharMod Ω (ℓ ^ ν) g = 1) (s : Finset (Fin t)) :

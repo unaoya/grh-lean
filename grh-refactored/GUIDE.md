@@ -12,7 +12,7 @@ To trust the result, read `Statements.lean`, the five statements of `Main.lean` 
 
 The spaces and maps, with ranks (words and letters: sections 2 and 3): source forms on X₀ (k) go by the Poincaré series to forms of principal level on Y₀ (r), which `D.e₀` projects to the target forms, and from Y₀ by m lifts to Y_m (r + mt). Source forms also go by m lifts to X_m (r + mt + 1) and by restriction to Y_m. The single lifts are W_j (r) → V_j (r + t).
 
-The three main theorems are A, short forms (`D.span_short_integralRamified_eq_top`, `D.indexLe_normalizedPoincare`), B, enough forms (`D.enough_forms`), and C, integral forms are long (`D.integral_forms_long`). The main inequality `star_inequality` combines them. The first table of `INDEX.md` says each in a line.
+The three main theorems are A, short forms (`D.span_short_integralRamified_eq_top`, `D.indexLe_normalizedPoincare`), B, enough forms (`D.exists_le_finrank_iSup_map_goodPoincare`), and C, integral forms are long (`D.integral_forms_long`). The main inequality `star_inequality` combines them. The first table of `INDEX.md` says each in a line.
 
 `New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects. Ramified source forms, local prime sums, gains and exceptional primes are in `New/UpperBound/Size/ShortColumns`. `New/Determinant/Chain/NormOfChain` defines the two determinants. `New/Determinant/Twist/FitTwists` defines regular families of twists.
 

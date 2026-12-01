@@ -791,6 +791,37 @@ def conjForm {e' : GInf E s → ℂ} (h : e' = star e) : S.Form e →ₗ⋆[ℂ]
 lemma coe_conjForm {e' : GInf E s → ℂ} (he' : e' = star e) (y : S.Form e) :
     (conjForm he' y : S.Form e') = fun g : G E s ↦ conj (y g) := rfl
 
+/-- Pointwise conjugation `F ↦ conj ∘ F` is a conjugate-linear map from forms of kernel
+`typeKernel l s` and level `(J, χ)` to forms of kernel `typeKernel (-l) s` and level
+`(J, conj ∘ χ)`. The hypothesis `(toHCParam s (l w)).HasGap 0` at every infinite place
+gives `star (typeKernel l s) = typeKernel (-l) s`. -/
+def conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
+    (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
+    (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
+    S.LevelForm (typeKernel l s) J χ →ₗ⋆[ℂ]
+      S.LevelForm (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ) :=
+  have h_kernel : typeKernel (-l) s = star (typeKernel l s) :=
+    (funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)]).symm
+  ((conjForm (S := S) h_kernel).comp (S.levelFormSubmodule (typeKernel l s) J χ).subtype).codRestrict
+    (S.levelFormSubmodule (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)) fun y k ↦ by
+      apply Subtype.ext
+      funext g
+      have h_value := congrArg (fun F : S.Form (typeKernel l s) ↦ conj (F g)) (y.prop k)
+      have h_smul {α : GInf E s → ℂ} (c : ℂ) (F : S.Form α) :
+          (c • F) g = c * F g := rfl
+      simpa [h_smul] using h_value
+
+/-- Forgetting the level after conjugation gives pointwise conjugation on the ambient forms.
+The gap assumption gives `star (typeKernel l s) = typeKernel (-l) s`. -/
+lemma subtype_comp_conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
+    (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
+    (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
+    (S.levelFormSubmodule (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)).subtype ∘ₛₗ
+      conjLevelForm (S := S) h_gap J χ =
+    (conjForm (S := S) (e := typeKernel l s) (e' := typeKernel (-l) s)
+      (funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)])).comp
+      (S.levelFormSubmodule (typeKernel l s) J χ).subtype := rfl
+
 /-- Let Φ be an edge e → e' for the real Weil representation `realPairWeil γ γ'`. This means Φ is a
 half edge from e to e', and also, with the two groups exchanged, from ē' to ē. A half edge requires
 that e is a cusp kernel of order 0, that ∫⟨Φ, Ω(x,1)Φ⟩·conj e(x)/e(1) dx ≠ 0, and that lifts with Φ

@@ -26,7 +26,7 @@ CFG = {
         t1=["New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"],
         t3=["Parameters.norm_jet_minorProd_jetSeries_le", "Parameters.mem_raises_predictedDivisibility"],
         roots=[("A(a)", "New.Data.span_short_integralRamified_eq_top"), ("A(b)", "New.Data.indexLe_normalizedPoincare"),
-               ("B", "New.Data.enough_forms")],
+               ("B", "New.Data.exists_le_finrank_iSup_map_goodPoincare")],
         data=("New.Reduction.Data", "New.Derivatives.Field"),
         nodes=[("A(a) 短い形式が張る", "New.Data.span_short_integralRamified_eq_top"),
                ("A(b) 整数性と指数", "New.Data.indexLe_normalizedPoincare"),

@@ -247,8 +247,7 @@ def orderedSignMatching {α β : Type} [Fintype α] [Fintype β] {m n : ℕ}
       (Fintype.orderIsoFinOfCardEq _ rfl).toEquiv
   exact ⟨Equiv.ofFiberEquiv matchFiber, funext (Equiv.ofFiberEquiv_map matchFiber)⟩
 
-/-- Match diagonal indices in order within each sign.
-Rewritten from `New.Data.exists_equiv_diagonal_signs`. -/
+/-- Match diagonal indices in order within each sign. -/
 def orderedDiagonalMatching (j : ℕ) :
     {e : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit //
       Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ min j D.m) ∘ e =
@@ -267,8 +266,7 @@ def gridDiagEquiv : ∀ j : ℕ, D.GridIndex false j j ⊕ Unit ≃ D.GridIndex 
   | j + 1 => (D.orderedDiagonalMatching (j + 1)).val.symm
 
 /-- For `j ≤ m` and offset `0`, the signs of `Ỹ` at `(j, j)` are, through `D.gridDiagEquiv j`,
-those of `Y` together with the sign `(-1)^j` at the extra point. Rewritten using the
-sign-preservation proof of the ordered matching. -/
+those of `Y` together with the sign `(-1)^j` at the extra point. -/
 lemma sumElim_gridSigns_comp_gridDiagEquiv_symm (hj : j ≤ D.m) :
     Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ j) ∘ (D.gridDiagEquiv j).symm =
       D.gridSigns true 0 j j := by

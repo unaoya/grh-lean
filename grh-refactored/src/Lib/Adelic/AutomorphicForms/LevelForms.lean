@@ -221,6 +221,19 @@ lemma LevelForm.apply_mul_eq_smul {k : Gf E n} (hk : k ∈ levelOf S.placeAt H) 
     φ (g * k) = χ (levelOf.reduction S.placeAt H ⟨k, hk⟩) • φ g :=
   congrFun (congrArg Subtype.val (φ.2 ⟨k, hk⟩)) g
 
+/-- For two forms of level `K = levelOf S.placeAt H` with the same character, the pairing
+`innerAt σ φ φ'` equals `[K₀ : K]` times the class integral of
+`g ↦ σ⁻¹ (gramForm (σ ∘ φ g) (σ ∘ φ' g))` over `stdRatPoints ∖ G_f`.
+The integral is normalised by `vol K₀ = 1` for the standard level `K₀ = stdLevel E n`. -/
+lemma LevelForm.innerAt_eq_mul_classIntegral :
+    innerAt σ φ φ' =
+      stdLevelIndex (levelOf S.placeAt H) *
+        classIntegral stdRatPoints (stdLevel E n) (fun g : Gf E n ↦
+          σ⁻¹ (gramForm (σ ∘ φ g) (σ ∘ φ' g))) := by
+  have h_values (ψ : S.LevelForm H χ κ e) : (toSmoothForm ψ).val = ψ := rfl
+  simp [innerAt, smoothPairing, h_values, toLinearMapₛₗ₂'_apply, gramForm_apply, dotProduct,
+    mulVec, mul_sum, mul_comm, mul_left_comm]
+
 /-- For a CM field `E`, level places `S`, a subgroup `H` of the product of the groups `GL n` over
 the residue fields at the places of `S`, a character `χ` and weight `(κ, e)`, let `φ φ'` be level
 forms and `σ` an automorphism of `ℂ`. The pairing `innerAt σ φ φ'` equals `σ⁻¹` of the class sum at
@@ -233,11 +246,6 @@ lemma LevelForm.innerAt_eq_stdClassSum :
   -- The pairing is the index of the level times the integral of `f`; as `f` is invariant under the
   -- level, the integral is the class sum at the level divided by this index.
   let f (g : Gf E n) : ℂ := σ⁻¹ (gramForm (σ ∘ φ g) (σ ∘ φ' g))
-  have h_integral : innerAt σ φ φ' =
-      stdLevelIndex (levelOf S.placeAt H) * classIntegral stdRatPoints (stdLevel E n) f := by
-    have h_values (ψ : S.LevelForm H χ κ e) : (toSmoothForm ψ).val = ψ := rfl
-    simp [innerAt, f, smoothPairing, h_values, toLinearMapₛₗ₂'_apply, gramForm_apply, dotProduct,
-      mulVec, mul_sum, mul_comm, mul_left_comm]
   have h_left : stdRatPoints.FixesLeft f := by
     rintro _ ⟨γ, rfl⟩ g
     have h_equivariant (ψ : S.LevelForm H χ κ e) :
@@ -252,7 +260,8 @@ lemma LevelForm.innerAt_eq_stdClassSum :
     have h_smul (c : ℂ) (v : WeylIndex n κ → ℂ) : σ ∘ (c • v) = σ c • (σ ∘ v) :=
       funext fun i ↦ map_mul σ c (v i)
     simp [f, apply_mul_eq_smul _ hk, h_smul, ← mul_assoc, RCLike.mul_conj, h_norm]
-  rw [h_integral, classIntegral_eq_inv_smul_classSum h_left h_right levelOf_le_stdLevel]
+  rw [innerAt_eq_mul_classIntegral,
+    classIntegral_eq_inv_smul_classSum h_left h_right levelOf_le_stdLevel]
   simp [f, Rat.smul_def, map_classSum]
 
 /-- The pairing `innerAt σ` is Hermitian for the conjugation `σ⁻¹ ∘ conj ∘ σ`. -/
@@ -371,6 +380,27 @@ lemma LevelForm.inner_eq_petersson {s : n → ℤˣ} (V : Space E n s)
   rw [LevelForm.inner_eq_stdClassSum]
   exact V.classSum_gramForm_eq_mul_petersson h_param _ (χ.comp (levelOf.reduction S.placeAt H))
     isOfFinOrder_level_char φ.prop φ'.prop
+
+/-- If `gramForm (σ ∘ φ g) (σ ∘ φ' g) = gramForm (ψ g) (ψ' g)` at every finite point `g`,
+then `innerAt σ φ φ'` equals `[K₀ : K] · card (WeylIndex n κ')` times `σ⁻¹` applied to the
+Petersson pairing of the analytic forms attached to `ψ, ψ'`. Both pairs have level
+`K = levelOf S.placeAt H`, with characters `χ` and `χ'` respectively, and `K₀ = stdLevel E n`.
+The analytic forms are obtained by `ofAlgForm l s` on a standard space `V`, with
+`IsHCParam κ' e' l` for the weight of `ψ, ψ'`. -/
+lemma LevelForm.innerAt_eq_mul_map_petersson {s : n → ℤˣ} (V : Space E n s)
+    {κ κ' : InfinitePlace E → ℕ → ℕ} {e e' : InfinitePlace E → ℤ}
+    {l : InfinitePlace E → n → ℤ} [V.IsStd] (h_param : IsHCParam κ' e' l)
+    {S : LevelPlaces E}
+    {H : Subgroup ((i : S.ChosenIndex ⊕ S.TwistIndex) → GL n (ResField (S.placeAt i)))}
+    {χ χ' : H →* ℂ} (σ : ℂ ≃+* ℂ) (φ φ' : S.LevelForm H χ κ e)
+    (ψ ψ' : S.LevelForm H χ' κ' e')
+    (h_gram : ∀ g : Gf E n, gramForm (σ ∘ φ g) (σ ∘ φ' g) = gramForm (ψ g) (ψ' g)) :
+    φ.innerAt σ φ' =
+      (levelOf S.placeAt H).relIndex (stdLevel E n) * Fintype.card (WeylIndex n κ') *
+        σ⁻¹ (V.petersson (ofAlgForm l s ψ.val) (ofAlgForm l s ψ'.val)) := by
+  rw [LevelForm.innerAt_eq_stdClassSum, funext h_gram, ← LevelForm.inner_eq_stdClassSum,
+    LevelForm.inner_eq_petersson V h_param ψ ψ']
+  simp
 
 end LevelPlaces
 

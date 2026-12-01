@@ -15,19 +15,21 @@
 | 定理 | モジュール | 役割 |
 |---|---:|---:|
 | `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.enough_forms` | New.Reduction.ShortAndEnough | 上界の根 |
-| `New.Data.hasGap_signsY_paramW` | New.UpperBound.Objects.Rows | 共有（上界・下界） |
+| `New.Data.exists_le_finrank_iSup_map_goodPoincare` | New.Reduction.EnoughForms | 上界の根 |
+| `New.Data.hasGap_signsY_paramW` | New.UpperBound.Objects.TargetParameter | 共有（上界・下界） |
 | `New.Data.hasLogBound_add` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.hasLogBound_f` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.hasLogBound_mul` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.indexLe_normalizedPoincare` | New.Reduction.ShortAndEnough | 上界の根 |
+| `New.Data.indexLe_normalizedPoincare` | New.Reduction.TheoremA | 上界の根 |
 | `New.Data.integral_forms_long` | New.Determinant.Twist.LongForms | 下界の根 |
 | `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
 | `New.Data.mainAmount_nonneg` | New.UpperBound.Size.PrimeSums | 推論の段だけ |
-| `New.Data.normSqAt_targetLattice` | New.Determinant.Twist.TargetLattice | 共有（下界） |
+| `New.Data.normSqAt_targetLattice` | New.Determinant.Twist.TargetLatticeCore | 共有（下界） |
+| `New.Data.range_normalizedPoincare` | New.Reduction.NormalizedPoincare | 推論の段だけ |
 | `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.span_short_integralRamified_eq_top` | New.Reduction.ShortAndEnough | 上界の根 |
+| `New.Data.span_short_integralRamified_eq_top` | New.Reduction.TheoremA | 上界の根 |
+| `New.Data.targetDim_pos` | New.Reduction.NearIsometry | 共有（上界） |
 | `New.TwistedLattice.IndexLe.mono` | New.Reduction.Lattices.TwistedLattice | 推論の段だけ |
 | `New.TwistedLattice.covolumeLe_of_normSqAt_le` | New.Reduction.Lattices.TwistedLattice | 共有（下界） |
 
@@ -43,13 +45,14 @@
 | `New.Data.mainAmount_nonneg` | New.UpperBound.Size.PrimeSums | thm | `le_mainAmount` |
 | `New.Data.primeSum_le` | New.UpperBound.Size.PrimeSums | thm | `lambdaKResidueClass_mul_posPart_le_ite`、`sum_vonMangoldt_div_le` |
 | `New.Data.primeSum_mem_Icc` | New.UpperBound.Size.PrimeSums | thm | `primeSum_le`、`lambdaKResidueClass_nonneg` |
-| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Reduction.Data.AdmissibleData | thm | — |
+| `New.Data.range_normalizedPoincare` | New.Reduction.NormalizedPoincare | thm | — |
+| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Reduction.Data.AdmissibleDataCore | thm | — |
 | `New.Parameters.card_placeClass_eq_one_eq_towerDeg` | New.Reduction.Data.FieldsAndPlaces | thm | — |
 | `New.TwistedLattice.IndexLe.mono` | New.Reduction.Lattices.TwistedLattice | thm | — |
 | `New.lambdaKResidueClass_le_two_mul_vonMangoldt` | New.Reduction.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
 | `New.lambdaKResidueClass_nonneg` | New.Reduction.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
 | `New.one_sub_chiK_mem_Icc` | New.Reduction.Zeros.PrimeError | thm | — |
-| `New.star_inequality` | New.Reduction.MainInequality | thm | `mainAmount_nonneg`、`TwistedLattice.IndexLe.mono` |
+| `New.star_inequality` | New.Reduction.MainInequality | thm | `mainAmount_nonneg`、`range_normalizedPoincare`、`TwistedLattice.IndexLe.mono` |
 | `New.sum_vonMangoldt_div_le` | New.Reduction.Zeros.PrimeError | thm | — |
 
 ### 図
@@ -60,63 +63,69 @@
 flowchart TD
   n0["card_aPlaces"]
   n1["directionAmount_mem_Icc"]
-  n2[/"enough_forms"/]
+  n2[/"exists_le_finrank_iSup_map_goodPoincare"/]
   n3["exp_logB"]
   n4["hasGap_signsY_paramW"]
   n5[/"indexLe_normalizedPoincare"/]
   n6[\"integral_forms_long"\]
-  n7["jetSize_mem_Icc"]
-  n8["jetSize_sub_primeSum_mem_Icc"]
-  n9["lambdaKResidueClass_mul_posPart_le_ite"]
-  n10["le_mainAmount"]
-  n11["mainAmount_nonneg"]
-  n12["normSqAt_targetLattice"]
-  n13["primeSum_le"]
-  n14["primeSum_mem_Icc"]
-  n15[/"span_short_integralRamified_eq_top"/]
-  n16["towerDeg_le_card_bPlaces_mul"]
-  n17["weight_eq"]
-  n18["weight_le_b"]
-  n19["weight_mem_Icc"]
-  n20["Parameters.card_placeClass_eq_one_eq_towerDeg"]
-  n21["Parameters.numInfPlaces_E"]
-  n22["TwistedLattice.IndexLe.mono"]
-  n23["TwistedLattice.covolumeLe_of_normSqAt_le"]
-  n24["lambdaKResidueClass_le_two_mul_vonMangoldt"]
-  n25["lambdaKResidueClass_nonneg"]
-  n26["one_sub_chiK_mem_Icc"]
-  n27[["star_inequality"]]
-  n28["sum_vonMangoldt_div_le"]
-  n0 --> n20
+  n7["invGainFactor_pos"]
+  n8["jetSize_mem_Icc"]
+  n9["jetSize_sub_primeSum_mem_Icc"]
+  n10["lambdaKResidueClass_mul_posPart_le_ite"]
+  n11["le_mainAmount"]
+  n12["mainAmount_nonneg"]
+  n13["normSqAt_targetLattice"]
+  n14["primeSum_le"]
+  n15["primeSum_mem_Icc"]
+  n16["range_normalizedPoincare"]
+  n17[/"span_short_integralRamified_eq_top"/]
+  n18["targetDim_pos"]
+  n19["towerDeg_le_card_bPlaces_mul"]
+  n20["weight_eq"]
+  n21["weight_le_b"]
+  n22["weight_mem_Icc"]
+  n23["Parameters.card_placeClass_eq_one_eq_towerDeg"]
+  n24["Parameters.numInfPlaces_E"]
+  n25["TwistedLattice.IndexLe.mono"]
+  n26["TwistedLattice.covolumeLe_of_normSqAt_le"]
+  n27["lambdaKResidueClass_le_two_mul_vonMangoldt"]
+  n28["lambdaKResidueClass_nonneg"]
+  n29["one_sub_chiK_mem_Icc"]
+  n30[["star_inequality"]]
+  n31["sum_vonMangoldt_div_le"]
+  n0 --> n23
   n1 --> n0
   n1 --> n3
-  n1 --> n8
-  n1 --> n16
-  n1 --> n17
-  n1 --> n18
-  n8 --> n7
-  n8 --> n14
-  n9 --> n19
-  n9 --> n24
-  n10 --> n0
-  n10 --> n1
-  n11 --> n10
-  n13 --> n9
-  n13 --> n28
-  n14 --> n13
-  n14 --> n25
-  n20 --> n21
-  n24 --> n26
-  n25 --> n26
-  n27 --> n2
-  n27 --> n4
-  n27 --> n5
-  n27 --> n6
-  n27 --> n11
-  n27 --> n12
-  n27 --> n15
-  n27 --> n22
-  n27 --> n23
+  n1 --> n9
+  n1 --> n19
+  n1 --> n20
+  n1 --> n21
+  n9 --> n8
+  n9 --> n15
+  n10 --> n22
+  n10 --> n27
+  n11 --> n0
+  n11 --> n1
+  n12 --> n11
+  n14 --> n10
+  n14 --> n31
+  n15 --> n14
+  n15 --> n28
+  n16 --> n7
+  n23 --> n24
+  n27 --> n29
+  n28 --> n29
+  n30 --> n2
+  n30 --> n4
+  n30 --> n5
+  n30 --> n6
+  n30 --> n12
+  n30 --> n13
+  n30 --> n16
+  n30 --> n17
+  n30 --> n18
+  n30 --> n25
+  n30 --> n26
   class n0 ded
   class n1 ded
   class n2 up
@@ -125,27 +134,30 @@ flowchart TD
   class n5 up
   class n6 lo
   class n7 shared
-  class n8 ded
+  class n8 shared
   class n9 ded
   class n10 ded
   class n11 ded
-  class n12 shared
-  class n13 ded
+  class n12 ded
+  class n13 shared
   class n14 ded
-  class n15 up
+  class n15 ded
   class n16 ded
-  class n17 shared
+  class n17 up
   class n18 shared
-  class n19 shared
-  class n20 ded
+  class n19 ded
+  class n20 shared
   class n21 shared
-  class n22 ded
-  class n23 shared
-  class n24 ded
+  class n22 shared
+  class n23 ded
+  class n24 shared
   class n25 ded
-  class n26 ded
-  class n27 star
+  class n26 shared
+  class n27 ded
   class n28 ded
+  class n29 ded
+  class n30 star
+  class n31 ded
   classDef star stroke-width:3px
   classDef up stroke-dasharray:4 2
   classDef lo stroke-dasharray:1 2
