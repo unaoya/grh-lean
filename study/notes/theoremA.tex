@@ -670,9 +670,9 @@ $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varph
 糊付けを展開すると、$\Psi' \in \mathrm{Ch}^{\mathrm{w}}$ があって $\mathrm{L}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}\big|_{\mathcal{A}_X}$（\lean{expandedChainDatum_spec}。主張を読んだ）。定理~\ref{sub:thm:goal2} を当てる。
 \end{proof}
 
-\subsection{部品 7：$e_0\,s$ と、定数 $c_B$}\label{sec:step-cB}
+\subsection{部品 7：$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}\label{sec:step-cB}
 
-\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/GoodProjectionLifts.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/GoodProjectionLifts.lean}。
 
 \begin{lemma}[$\#\bar{\mathsf G}\,e_0\,s$ を掛けても、大きさはあまり増えない]\label{lem:goodproj}
 \leanhead{\lean{normSqAt_goodProjTranslate_le}}{New/ThetaLift/GoodProjectionLifts.lean:66}
@@ -681,39 +681,34 @@ $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \
   \bigl\|\sigma\bigl(\Theta_1(z)(h)\bigr)\bigr\|^2 \le e^B\ \ (\forall\,h \in G(Y_m))\quad\Longrightarrow\quad \bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)\bigr\|_\sigma^2 \le \exp\bigl(x^{99} + B\bigr) .
 \]
 \end{lemma}
-
-\begin{lemma}[$c_B$ の大きさ]\label{lem:cB}
-\leanhead{\lean{log_invGainFactor_le}、\lean{normSqAt_normalizedPoincare}}{New/NumberTheory/Size/PrimeLossBounds.lean:336、New/UpperBound/NormalizedPoincare.lean:61}
+\begin{proof}[証明の概略（Lean の本文を読んだ。段 1 は、主張だけ）]
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$\bar{\mathsf G}$ の作用は、持ち上げの向こう側では、点のずらしになる}（\lean{lowerChain_goodProjTranslate_apply}）。$e_0 = \sum_{t \in \bar{\mathsf G}}e_0(t)\,t$（$e_0(t) \in \mathbb{C}$）と展開すると、$h \in G(Y_m)$ について
 \[
-  \log c_B \;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + b .
+  \Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)(h) \;=\; \sum_{t \in \bar{\mathsf G}}\#\bar{\mathsf G}\cdot e_0(t)\cdot\Theta_1(z)\bigl(h\,\lambda(ts)\bigr) .
 \]
-また、$s \in \bar{\mathsf G}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+$\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ の群の元に持ち上げる写像（式は、ここでは書いていない）。$\Theta_1$ が $\bar{\mathsf G}$ の作用と可換であることによる。
+\item \textbf{冪等元の係数は、すべての共役で絶対値 $1$ 以下}：$|\sigma(e_0(t))| \le 1$（$\forall\,t \in \bar{\mathsf G}$）。$e_0$ は中心の冪等元なので、$\#\bar{\mathsf G}\cdot e_0$ は、次元が $\#\bar{\mathsf G}$ 以下の表現の指標で、その値は、共役を取っても、絶対値が次元以下である。
+\item \textbf{各点での値。}1 の和（$\#\bar{\mathsf G}$ 項）に三角不等式を当て、2 と仮定を使う。仮定は、すべての点で成り立つので、ずらした点 $h\,\lambda(ts)$ でも使える：
 \[
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_\sigma^2 \;=\; c_B^2\cdot\bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_\sigma^2 .
+  \bigl\|\sigma\bigl(\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)(h)\bigr)\bigr\| \;\le\; (\#\bar{\mathsf G})^2\,e^{B/2}\quad(\forall\,h \in G(Y_m)) .
 \]
-\end{lemma}
-\begin{proof}[証明（Lean の本文を読んだ）]
-\textbf{一つ目。}$c_B$ の定義の対数を取る。$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor > \mathrm{gain}_p - \mathrm{err}_p - 1$ なので
+\item \textbf{点ごとの評価から、全体の評価へ。}$\|\cdot\|_\sigma^2$ は類についての和で、$\#\mathrm{Cl}(Y_m) \le \exp(x^{30})$（\lean{card_stdClasses_le_exp}）：
 \[
-  \log c_B = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \;\le\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\bigl(-\mathrm{gain}_p + \mathrm{err}_p + 1\bigr)\log p .
+  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_\sigma^2 \;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot e^B \;\le\; \exp\bigl(x^{99} + B\bigr) .
 \]
-右辺の三つの和を、別々に見る。
-\begin{itemize}[leftmargin=*,nosep]
-\item $\mathrm{gain}_N = 0$（$N \ge x_1$ なので。補題 \lean{gain_eq_zero}）。だから、gain の和は $\mathcal{P}_{\mathrm{ns}}$ の上の和 $-\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$。
-\item $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$（\lean{sum_allowedLoss_mul_log_le}。$\mathrm{err}_p$ は $1/p$ に比例するので、$\sum_p(\log p)/p$ の形の和になる。主張を読んだ）。
-\item $\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le x_1\cdot\lceil x_1\rceil + \log N \le b$（切り捨てで失う分。素数は $x_1$ 個以下で、どれも $\log p \le x_1$）。
-\end{itemize}
-\textbf{二つ目。}$s\mathfrak{p}\,\varphi = c_B\cdot y$、$y = \#\bar{\mathsf G}\,e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。$\Theta_1$ は線形なので $\Theta_1(s\mathfrak{p}\,\varphi) = c_B\,\Theta_1(y)$。$c_B \in \mathbb{Q}$ なので $\sigma(c_B) = c_B$ で、各点で $\|\sigma(c_B\,\eta(h))\|^2 = c_B^2\,\|\sigma(\eta(h))\|^2$。類について足す。
+最後は、$x^{30} + 4\log\#\bar{\mathsf G} \le x^{99}$（$\bar{\mathsf G}$ の位数の評価）。\qedhere
+\end{enumerate}
 \end{proof}
 \begin{itemize}[leftmargin=*]
-\item どちらも、数の計算である。一つ目は、$c_B$ の定義と、床関数と、$\mathrm{err}_p$ の和の評価だけ。二つ目は、有理数を掛けると、ノルムの二乗がその二乗倍になる、というだけ。
-\item $c_B$ の因子のうち、$p = N$ の分は $N^{-g_N} = N^{2mfb}$ で、$1$ より大きい（$\mathrm{gain}_N = 0$、$\mathrm{err}_N = 2mfb$）。レベル $N$ では、割り切れるのではなく、$N$ のべきを失う。その分は、$\mathrm{err}$ の和に入っている。
+\item \textbf{仮定が「すべての点で」でないと、この証明は通らない}（段 1 で、点がずれる）。サブゴールと、合成持ち上げの大きさを、$\|\cdot\|_\sigma$ でなく、すべての点での評価として述べてあるのは、ここで要るからである。
+\item 保型形式の話は、段 1 だけ。段 2 は有限群の表現論、段 3、4 は数え上げ。点ごとの大きさから、保型形式全体の大きさ $\|\cdot\|_\sigma$ への切り替えは、段 4 で起きる。
 \end{itemize}
 
 
 \subsection{組み立て：定理 A(a) の証明}\label{sec:assemble}
 
-\noindent\textbf{Lean のファイル}（この定理だけのファイル）：\src{New/UpperBound/TheoremASpanning.lean}。
+\noindent\textbf{Lean のファイル}（定理 A(a) だけのファイルと、$c_B$）：\src{New/UpperBound/TheoremASpanning.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
 
 \begin{proof}[定理~\ref{thm:Aa} の証明（Lean の本文を読んだ）]
 定理~\ref{thm:span} により、$\mathcal{A}_X^{\le B_0} \subset \mathcal{A}_X^{\mathrm{short}}$ を言えばよい。$\varphi \in \mathcal{A}_X^{\le B_0}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ を取る。$E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。
@@ -725,7 +720,15 @@ $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \
   \bigl\|\sigma\bigl(\Theta_1(z)(h)\bigr)\bigr\|^2 \le \exp(E_0 + \beta)\quad(\forall\,h \in G(Y_m)) .
 \]
 \item \textbf{$e_0\,s$。}補題~\ref{lem:goodproj}：$\bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_\sigma^2 \le \exp(x^{99} + E_0 + \beta)$。
-\item \textbf{$c_B$。}補題~\ref{lem:cB}：
+\item \textbf{$c_B$ を掛ける。}$s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\#\bar{\mathsf G}\,e_0\,s\,z\bigr)$ で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。$\Theta_1$ は線形だから
+\[
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_\sigma^2 \;=\; c_B^2\cdot\bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_\sigma^2 .
+\]
+$c_B$ の大きさは、定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le E_0$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
+\[
+  \log c_B \;=\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 + b
+\]
+（\lean{log_invGainFactor_le}。数の計算で、保型形式は出てこない）。合わせて
 \[
   \log\bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_\sigma^2 \;\le\; 2\log c_B + x^{99} + E_0 + \beta \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + x^{99} + 4E_0 + 2b .
 \]
