@@ -659,3 +659,35 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 34. **`weylNormSq_schur_le` の ∃ρ は、z^*z の固有値を並べたものとして式で与えられる**（証明はそれを選んでいる）。定義にすれば「あって」を消せる。
 35. **`SphericalCompat` は、定理の主張を Prop として定義し、`sphericalCompat_std` で示している。**主張を直接、定理として書く形にもできる。
+
+### 2026-12-01 の追記：全章を書き直して出た候補（各章の担当のエージェントの報告による。Lean の本文を読んだ範囲は、文書の各章の冒頭の枠にある）
+
+**存在を式に（数学の中身に踏み込むもの）**
+
+36. `exists_isJetConjugation`：Λ は `jetConjugationToFinitePart`、t は `conjugateJetScale` で式。存在が残るのは CM のデータだけ（候補 16・18 と同じ根。保留中）。
+37. `vacuumScale`（c_P）は `vacuumBoundConst_spec` から選んでいる。元は真空のフーリエ展開の存在（`exists_isThetaProduct_cmCurve_and_vacuumExpansion`）。展開を定義にできれば式になる。`rawTheta`（θ_V）も選んでいる。
+38. `seesawConst` と、シーソーの係数：(seesawDatumNormalization c_0)^{-1} の形。選んでいるのは c_0 だけ。定義にできる。定理 B(b) を good_s で述べれば、シーソー恒等式への依存が消える（前からの候補）。
+39. 交換の定数 K（= period/denominator）と den に、名前の付いた定義が無い。`one_square_identity_of_isEdgeFamily` は、もとの定理の C > 0 を落としている（主張が証明より弱い）。
+40. `exists_isTestForm_le_norm_inner_trivialLift` の ∃c_0 は、証明では式（④ の数 × 二つの L 値の代数的部分）。選んでいるのは、真空が 0 でない点だけ。定義にできる。
+41. `exists_span_isAuxiliaryForm_eq_top` の ∃e ∃γ：`span_short_lifts_eq_top` と同じく、写し替えの定数を仮定に取る形にすれば、式になる。`lowerChainIntegralScale` の β = 0 の場合分けは、β ≠ 0 を示せれば消せる。
+42. `isThetaLift` の t′ は存在のまま。`harmonicThetaLiftCoeff` が式になったので、式にできる可能性。
+43. `spaceY`（j < m）は存在定理から選んでいるが、頼っているのは有限素点の正規直交基底だけ。`chiM`、`twistFactor`（比 |c′_1/c′_ψ|² しか使わない）も同じ種類。
+44. 反復持ち上げのノルムの定数 c(ψ) = β^△(ψ)·g(ψ)（g は `chainGramIndexFactor` で式）。存在で閉じていて、中身が見えない。積の形の定数 C′（`chainDeterminantFactor`）も、主張に式で出せる。
+
+**定義・主張の形（数学の中身に踏み込むもの）**
+
+45. `Data.weight` と `towerExp` は、構造体の成分だが、条件で一つに決まる。構造体の外の定義にすれば、「選ぶもの」と「決まるもの」が分かれる。
+46. `liftDeterminant(ψ, j)` は、べき ψ^j を中で取る。指標そのものを引数に取る形にすれば、文書の Z_j(χ) と対応する。
+47. `rowMainLength` は、第 0 行の重さの分を `rowSlack` に入れている。第 0 行の主な長さを a_τ + w(τ) とすれば、「k − 1 本を k 本に数え直す」一手が要らない。`predictedDivisibility` を「γ_p·B − 控除」の形で定義すれば、何から何を引いたかが定義から読める。
+48. `HasNormalForm` の ∃W は、`normalPrefactor` で一通りに決まる。定義を「`normalPrefactor` が整」にできる。惰性の場合の `exponentCouplingCoefficient` は ϖ によらない。
+49. ② の定数 c は、階数の型 n を先に取ってから ∃c。依存が n にあることが、主張から読みにくい。E/F が有限素点で不分岐かを確かめれば、`eulerProd placeSign` を ζ_F(2k) として述べられる。
+50. `ClearsProjection` と `DenominatorLe` は、ほぼ同じ定義。`IsDenominatorBound` の引数 γ は、いつも `regularDenominatorBound`。`IndexLe` と `HeightLe` は、「素数ごとの量で、有限集合での和が上界以下」という同じ形。`IsShort` と、定理 A(a) の「短い」は、同じ言葉で別の物（後者は名前の無い述語が二か所に書いてある）。
+51. 例外的な素数で、e^loc_p = ⌊loss_p·D_X⌋ に対し err_p = 2 loss_p。A(b) の定数の 2 は D_X ≤ 2 dim から来る。締められるかもしれない。
+
+**機械的なもの**
+
+52. 薄い包み・重複：`divisibilityError` は `allowedLoss` の別名。`exists_isResolutionProduct_of_isTightFrame`（使う所は一か所）。`exists_mFoldTwist_selmerLengthLe_inv_ratio_le`。`bestGoodTranslateSubset`。`exists_div_chainDeterminant_one_eq` と `…_one_div_eq`（互いの逆数）。低い列の数え方が二組（`lowColumnCount`/`lowBoxCount` と `lowColumns`/`lowBoxes`）。
+53. 同じ式が何か所にも：尺度 `star ↑D.piMBar * P.jetScale D.towerExp`（8 か所ほど。定義にする）。定数 vol·vol/eulerProd（三か所。`trivialLiftVolumeFactor` を使う）。`pointKernel` の上界の式（二か所）。`exists_formalParamScale` で根を取って渡す二行（二か所）。
+54. 変数名・記号の重なり：IsSpread の添字の型 `Θ`、`IsMainSummandLike` の `t`（Data.t = 5r と同じ名前）、`JetConjugatesAndBounds` の `L`（写像と自然数）、TriangleNorms の `κ`（二つの定数）、TwistedLattice のひねり `ξ`（ほかは ϑ）、素数の `l`、注釈の重さ `κ(τ)`（文書は w）、注釈の Ξ（周期と試験形式）、`PrimePadicIso` を `κ` と書く docstring。短い名前が同じで中身が違う宣言（`exists_inner_weightedChain_eq` が二つ）。
+55. 古い docstring：`lift_ofAlgForm_eq_smul`（「There is a number β」のまま。主張は式）、DefiniteThetaLift の冒頭、`algebraicPartMean_spec`（「Some geometric mean」）、定数を κ と呼ぶが変数は c。「flat pair」と `HasEmptyRow`。Kernel などが核の入力を data／datum と呼ぶ。
+56. `IsSchwartzVector` は、`IsRapidDecay` のような名前にすると、シュワルツ関数（datum）と紛れない（文書は「急減少のベクトル」にした）。
