@@ -2041,23 +2041,55 @@ $d!$ が掛かるので、係数 $g_d$ ではなく、微分 $G^{(d)}(0) = d!\,g
   \mathrm{jet}(z_1^2, G) = 1,\qquad \mathrm{jet}(z_1z_2, G) = 2,\qquad \mathrm{jet}(z_2^2, G) = 4 .
 \]
 一般に、$G = e^{\lambda\cdot z}$（$\lambda\cdot z = \sum_i\lambda_iz_i$）なら $\mathrm{jet}(Q, G) = Q(\lambda)$ である：指数関数に $Q(\partial)$ を当てると、$Q$ の $\lambda$ での値が出る。
-\item \textbf{テイラー級数。}テータ関数の代わりに、指数関数の有限和 $\Theta(z) = \sum_{\lambda \in \Lambda}a_\lambda e^{\lambda\cdot z}$（$\Lambda$ は有限集合、$a_\lambda$ は数）を考える。尺度 $c$ のテイラー級数 $F$ は、$z \mapsto \Theta(cz)$ の展開で、$z^d$ の係数は $\dfrac{c^{|d|}}{d!}\sum_\lambda a_\lambda\lambda^d$。上の項目から
+\item \textbf{テイラー級数。}テータ関数の代わりに、指数関数の有限和 $\Theta(z) = \sum_{\lambda \in \Lambda}a_\lambda e^{\lambda\cdot z}$（$\Lambda$ は有限集合、$a_\lambda$ は数）を考える。尺度 $c$ のテイラー級数を $F$ と書く。$F$ は、関数 $z \mapsto \Theta(cz)$ を $0$ のまわりで展開したべき級数で（定義の (2) の $\mathrm{jetSeries}(c)$ にあたる）、$z^d$ の係数は $\dfrac{c^{|d|}}{d!}\sum_\lambda a_\lambda\lambda^d$。上の項目から
 \[
   \mathrm{jet}(Q, F) = \sum_{\lambda \in \Lambda}a_\lambda\,Q(c\lambda) .
 \]
 つまり、この模型では、jet は「多項式 $Q$ を、点 $c\lambda$ で値を取って、重み $a_\lambda$ で足したもの」である。尺度 $c$ は、点を $c$ 倍する。
-\item \textbf{シューア jet。}同じ模型で、変数を $n' \times n$ 行列 $z$ に取ると（$\lambda$ も $n' \times n$ 行列）
+\item \textbf{シューア jet。}同じ模型と、同じ $F$ で、変数を $n' \times n$ 行列 $z$ に取る。このとき、和の点 $\lambda$ も $n' \times n$ 行列（数を成分とする）で、$\lambda\cdot z = \sum_{a,c}\lambda_{ac}z_{ac}$。$S_\kappa(c\lambda)$ は、シューア行列 $S_\kappa(z)$ の成分の多項式に、$z = c\lambda$ を代入して得られる、数の行列である。すると
 \[
   \mathrm{schurJet}_\kappa(F) = \sum_{\lambda \in \Lambda}a_\lambda\,S_\kappa(c\lambda) .
 \]
-シューア jet は、\textbf{シューア行列を、点 $c\lambda$ で値を取って、重み付きで足した行列}になる。次の節の例 1（$\kappa(1) = 2$、$n = 1$、$n' = 2$）なら、$\lambda = \binom{\lambda_1}{\lambda_2}$ として
-\[
-  \mathrm{schurJet}_\kappa(F) = c^2\sum_\lambda a_\lambda\begin{pmatrix}\lambda_1^2 \\ \lambda_1\lambda_2 \\ \lambda_2^2\end{pmatrix}
-  = \begin{pmatrix}\partial_1^2F \\ \partial_1\partial_2F \\ \partial_2^2F\end{pmatrix}\Bigg|_{z = 0} .
-\]
-$c$ のべきは、箱の数（ここでは $2$）である（定理~\ref{thm:rowjet} (b)）。
+シューア jet は、\textbf{シューア行列を、点 $c\lambda$ で値を取って、重み付きで足した行列}になる。次の節（\ref{young:sec:examples}）の三つのヤング図形で書くと、次のようになる（$m_{ab}(\lambda) = \lambda_{a1}\lambda_{b2} - \lambda_{a2}\lambda_{b1}$）。
+  \begin{itemize}[nosep]
+  \item 例 1（行が一本、長さ $2$。$n = 1$、$n' = 2$、$\lambda = \binom{\lambda_1}{\lambda_2}$）：
+  \[
+    \mathrm{schurJet}_\kappa(F) = c^2\sum_\lambda a_\lambda\begin{pmatrix}\lambda_1^2 \\ \lambda_1\lambda_2 \\ \lambda_2^2\end{pmatrix}
+    = \begin{pmatrix}\partial_1^2F \\ \partial_1\partial_2F \\ \partial_2^2F\end{pmatrix}\Bigg|_{z = 0} .
+  \]
+  \item 例 2（列が一本、高さ $2$。$n = 2$、$n' = 3$、$\lambda$ は $3 \times 2$ 行列）：
+  \[
+    \mathrm{schurJet}_\kappa(F) = c^2\sum_\lambda a_\lambda\begin{pmatrix}m_{12}(\lambda) \\ m_{13}(\lambda) \\ m_{23}(\lambda)\end{pmatrix},
+    \qquad\text{成分は}\quad\bigl(\partial_{a1}\partial_{b2} - \partial_{a2}\partial_{b1}\bigr)F\,\big|_{z=0} .
+  \]
+  重み $a_\lambda$ で足されるのは、点 $\lambda$ の二つの列ベクトルが張る「面積」（$2 \times 2$ 小行列式）である。
+  \item 例 3（鉤。$n = 2$、$n' = 3$）：$8 \times 2$ 行列で、詰め方 $(a, b; c)$ の行は
+  \[
+    c^3\sum_\lambda a_\lambda\bigl(m_{ab}(\lambda)\,\lambda_{c1},\quad m_{ab}(\lambda)\,\lambda_{c2}\bigr) .
+  \]
+  \end{itemize}
+$c$ のべきは、どれも箱の数である（定理~\ref{thm:rowjet} (b)）。
 \end{itemize}
-\interp 本物のテータ関数は、指数関数の有限和ではなく、格子の点についての、ガウス関数を伴う無限和である。上の模型は、定義の働き方を見るためのもので、テータ関数についての主張ではない。ただ、形は同じである：テータ核の成分は、「格子の点での、シューア行列の成分の値」を、テータ関数の重みで足し合わせたものにあたる。
+
+\textbf{本物のテータ関数では。}上の模型は、指数関数の有限和だった。本物のテータ関数は、有限和の代わりに、積分で書ける。$V$ の符号がすべて $+1$ で、$\phi$ が有限部分に入るとき（より正確には、$\phi$ が、ガウス関数を無限素点の成分に入れる操作で動かないとき）
+\[
+  \Theta_\phi(z) = \int \exp\Bigl(\sum_p z_p\,\overline{w_p}\Bigr)\,e^{-|w|^2/2}\,\phi(w)\,dw
+\]
+である（\lean{entireTheta_eq_integral}。主張を読んだ）。$w$ は、無限素点の成分の複素ベクトルを動き、$dw$ はルベーグ測度を $\pi$ のべきで割ったもの、$\phi(w)$ は $\phi$ の、有限部分を $0$ にした点 $w$ での値である。模型と比べると
+\[
+  \lambda \leftrightarrow \overline{w},\qquad a_\lambda \leftrightarrow e^{-|w|^2/2}\,\phi(w)\,dw
+\]
+で、和が積分に変わっただけである。だから、模型の式は、そのまま
+\[
+  \mathrm{jet}\bigl(Q,\ \mathrm{jetSeries}(c)\,\phi\bigr) = \int Q(c\,\overline{w})\,e^{-|w|^2/2}\,\phi(w)\,dw,\qquad
+  \mathrm{schurJet}_\kappa\bigl(\mathrm{jetSeries}(c)\,\phi\bigr) = \int S_\kappa(c\,\overline{w})\,e^{-|w|^2/2}\,\phi(w)\,dw
+\]
+になる（この二つの式は、上の積分の式を積分記号の下で微分した、書き手の計算である。Lean は、同じことを、原点を通る直線の上で示している：\lean{Space.taylor_line_eq_subst_jetSeries} の証明の冒頭の注釈「微分は $\int L(w)^k g(w)\,dw$」）。
+\begin{itemize}[leftmargin=*]
+\item つまり、テータ核の成分は、\textbf{シューア行列の成分の多項式を、ガウス関数と $\phi$ の重みで積分したもの}である。格子は、$\phi$ の側に入っている（$\phi(w)$ は、$w$ だけ平行移動した $\phi$ のテータ汎関数の値で、格子の点についての和である）。
+\item \interp 古典で言えば、多項式（調和多項式など）を係数に付けたテータ級数 $\sum_\lambda Q(\lambda)\,e^{-\pi|\lambda|^2}$ にあたる。$Q$ の次数が、行の長さである。
+\item ここまでは、微分の計算が、ヤング図形の組合せでどう整理されるか、という話で、保型形式も持ち上げも出てこない。次の定理から、テータ持ち上げの話になる：この行列が、持ち上げの核であること（定理~\ref{thm:rowjet} (a)）と、その大きさが行の長さで抑えられること（同 (c)）。
+\end{itemize}
 
 \textbf{行の長さは、微分の階数である。}
 \begin{theorem}[テータ核の成分は jet で、微分の階数は行の長さ]\label{thm:rowjet}
