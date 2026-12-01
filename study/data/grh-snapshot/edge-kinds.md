@@ -19,58 +19,58 @@
 
 | 定義 | モジュール | 選ばれる定理 | 定理のモジュール | 主張で使う宣言 | 定理は枝の頂点か |
 |---|---|---|---|---:|---|
-| `New.Data.spaceY` | New.UpperBound.Objects.Spaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.UpperBound.Objects.Spaces | 164 |  |
-| `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 24 |  |
-| `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction | 24 |  |
-| `New.Parameters.vacuumScale` | New.Derivatives.Vacuum.IntegralVacuumCore | `New.Parameters.vacuumBoundConst_spec` | New.Derivatives.Vacuum.IntegralVacuumCore | 16 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.IsPlaceOver.valuation_natCast_lt_one_iff` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.ThePrime.toFact` | Lib.General.Algebra.AdicCompletion | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.exists_comap_intQpBar_eq` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.exists_inducesPlace` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
-| `New.Selmer.localChart` | New.Congruences.LocalLoss.Basic | `New.instIsProGaloisAlgEquivOfIsGalois` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.cmCurve` | New.Derivatives.FormalGroup.CMCurve | 11 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 11 |  |
-| `New.Parameters.cmPeriod` | New.Derivatives.FormalGroup.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction | 11 |  |
-| `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleDataCore | 8 |  |
-| `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 8 |  |
-| `New.Rows.twistFactor` | New.OneLift.ComparisonOperator.GluingMaps | `New.Rows.exists_mul_firstFactorPairing_eq` | New.OneLift.ComparisonOperator.GluingMaps | 8 |  |
-| `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.exists_isStageCut` | New.UpperBound.Seesaw.Cut | 7 |  |
-| `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleDataCore | 7 |  |
-| `New.Data.cutPoints` | New.UpperBound.Seesaw.Cut | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.Parameters.conductor_mem_differentIdeal` | New.Foundation.Fields.PrimeDecomposition | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.Parameters.instNeZeroNatQ₀` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.Parameters.instNeZeroNatTowerDeg` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.QuadField.instFactEqNatHModOfNatOfPrimeSevenModEight` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.QuadField.instNeZeroNat` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
-| `New.Data.shortRows` | New.OneLift.ExchangeDataCore | `New.Space.exists_short_basis_stdSpace` | Lib.Adelic.Reduction.FirstMinimumShortBases | 7 |  |
-| `New.Exchange.commonCosetRep` | New.Determinant.Exchange.MatchingPartners | `New.Exchange.exists_isCommonCosetRep` | New.Determinant.Exchange.MatchingPartners | 7 |  |
-| `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleDataCore | 6 |  |
-| `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 6 |  |
-| `New.Rows.glueLattice` | New.OneLift.ComparisonOperator.GluingMaps | `New.Rows.DividedSplitting.exists_isGlued` | New.OneLift.ComparisonOperator.GluedLattices | 6 |  |
-| `New.fillingCharge` | New.Derivatives.Divisibility.Count | `New.minorProd` | New.Derivatives.Divisibility.Count | 6 |  |
-| `New.Filling.Fits.weylBesselEquiv` | New.Spanning.Unfolding.PoincareSeries | `New.Filling.Fits.exists_weylBesselEquiv` | New.Spanning.Unfolding.PoincareSeries | 5 |  |
-| `New.columnDetProd` | New.Derivatives.Divisibility.Count | `New.minorProd` | New.Derivatives.Divisibility.Count | 4 |  |
-| `New.Data.chiM` | New.Foundation.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.Foundation.Fields.ChosenPlaces | 3 |  |
-| `New.Data.chiM` | New.Foundation.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 3 |  |
-| `New.Rows.pointLift` | New.OneLift.PointForms | `New.Rows.exists_isPointLift` | New.OneLift.PointForms | 3 |  |
-| `New.Parameters.chowlaSelbergUnit` | New.Derivatives.Vacuum.TightFrames | `New.CMLattice.chowla_selberg` | Lib.CM.ChowlaSelberg | 2 |  |
-| `New.Parameters.chowlaSelbergUnit` | New.Derivatives.Vacuum.TightFrames | `New.Parameters.instPrimeSevenModEight` | New.Reduction.Data.FieldsAndPlaces | 2 |  |
-| `New.Data.chiZero` | New.Foundation.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.Foundation.Fields.ChosenPlaces | 1 |  |
-| `New.Data.chiZero` | New.Foundation.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 1 |  |
-| `New.Exchange.commonCosetSum` | New.Determinant.Exchange.MatchingPartners | `New.Exchange.exists_linearMap_eq_sum` | New.Determinant.Exchange.MatchingPartners | 1 |  |
-| `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
-| `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
-| `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.Filling.exists_cutoff_classUnipotent` | New.Spanning.Unfolding.Setup | 1 |  |
-| `New.Filling.classFixerCutoff` | New.Spanning.Unfolding.Setup | `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
-| `New.Data.seesawConst` | New.Reduction.NormalizedPoincare | `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleDataCore | 0 |  |
-| `New.Data.seesawConst` | New.Reduction.NormalizedPoincare | `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 0 |  |
-| `New.Data.seesawConst` | New.Reduction.NormalizedPoincare | `New.Data.seesaw_identity` | New.UpperBound.Seesaw.SeesawIdentity | 0 | シーソー恒等式 |
+| `New.Data.spaceY` | New.AutomorphicForm.Spaces.UpperBoundSpaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.AutomorphicForm.Spaces.UpperBoundSpaces | 164 |  |
+| `New.Parameters.cmCurve` | New.Setting.CMConstants.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Setting.FieldsAndPlaces | 24 |  |
+| `New.Parameters.cmCurve` | New.Setting.CMConstants.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction | 24 |  |
+| `New.Parameters.vacuumScale` | New.ThetaFunction.Vacuum.IntegralVacuumCore | `New.Parameters.vacuumBoundConst_spec` | New.ThetaFunction.Vacuum.IntegralVacuumCore | 16 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.IsPlaceOver.valuation_natCast_lt_one_iff` | Lib.ClassField.Places.ValuationSubrings | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.ThePrime.toFact` | Lib.General.Algebra.AdicCompletion | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.exists_comap_intQpBar_eq` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.exists_inducesPlace` | Lib.ClassField.Places.DecompositionCompletion | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
+| `New.Selmer.localChart` | New.GoodTwists.LocalLoss.Basic | `New.instIsProGaloisAlgEquivOfIsGalois` | Lib.ClassField.Places.ProfiniteGalois | 13 |  |
+| `New.Parameters.cmPeriod` | New.Setting.CMConstants.CMCurve | `New.Parameters.cmCurve` | New.Setting.CMConstants.CMCurve | 11 |  |
+| `New.Parameters.cmPeriod` | New.Setting.CMConstants.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Setting.FieldsAndPlaces | 11 |  |
+| `New.Parameters.cmPeriod` | New.Setting.CMConstants.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction | 11 |  |
+| `New.Rows.twistFactor` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Setting.AdmissibleDataCore | 8 |  |
+| `New.Rows.twistFactor` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 8 |  |
+| `New.Rows.twistFactor` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Rows.exists_mul_firstFactorPairing_eq` | New.LowerBound.ComparisonOperator.GluingMaps | 8 |  |
+| `New.Data.cutPoints` | New.UpperBound.Seesaw.SeesawCut | `New.Data.exists_isStageCut` | New.UpperBound.Seesaw.SeesawCut | 7 |  |
+| `New.Data.cutPoints` | New.UpperBound.Seesaw.SeesawCut | `New.Data.instIsCMFieldE` | New.Setting.AdmissibleDataCore | 7 |  |
+| `New.Data.cutPoints` | New.UpperBound.Seesaw.SeesawCut | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.Parameters.conductor_mem_differentIdeal` | New.NumberTheory.Fields.PrimeDecomposition | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.Parameters.instNeZeroNatQ₀` | New.Setting.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.Parameters.instNeZeroNatTowerDeg` | New.Setting.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.Parameters.instPrimeSevenModEight` | New.Setting.FieldsAndPlaces | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.QuadField.instFactEqNatHModOfNatOfPrimeSevenModEight` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.QuadField.instNeZeroNat` | Lib.General.NumberTheory.ImaginaryQuadraticField | 7 |  |
+| `New.Data.shortRows` | New.LowerBound.ExchangeDataCore | `New.Space.exists_short_basis_stdSpace` | Lib.Adelic.Reduction.FirstMinimumShortBases | 7 |  |
+| `New.Exchange.commonCosetRep` | New.Exchange.MatchingPartners | `New.Exchange.exists_isCommonCosetRep` | New.Exchange.MatchingPartners | 7 |  |
+| `New.Rows.glueLattice` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Data.instIsCMFieldE` | New.Setting.AdmissibleDataCore | 6 |  |
+| `New.Rows.glueLattice` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 6 |  |
+| `New.Rows.glueLattice` | New.LowerBound.ComparisonOperator.GluingMaps | `New.Rows.DividedSplitting.exists_isGlued` | New.LowerBound.ComparisonOperator.GluedLattices | 6 |  |
+| `New.fillingCharge` | New.JetEstimates.Divisibility.DivisibilityCount | `New.minorProd` | New.JetEstimates.Divisibility.DivisibilityCount | 6 |  |
+| `New.Filling.Fits.weylBesselEquiv` | New.PoincareMap.PoincareSeries.PoincareSeries | `New.Filling.Fits.exists_weylBesselEquiv` | New.PoincareMap.PoincareSeries.PoincareSeries | 5 |  |
+| `New.columnDetProd` | New.JetEstimates.Divisibility.DivisibilityCount | `New.minorProd` | New.JetEstimates.Divisibility.DivisibilityCount | 4 |  |
+| `New.Data.chiM` | New.NumberTheory.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.NumberTheory.Fields.ChosenPlaces | 3 |  |
+| `New.Data.chiM` | New.NumberTheory.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 3 |  |
+| `New.Rows.pointLift` | New.ThetaLift.Descent.PointForms | `New.Rows.exists_isPointLift` | New.ThetaLift.Descent.PointForms | 3 |  |
+| `New.Parameters.chowlaSelbergUnit` | New.ThetaFunction.Vacuum.TightFrames | `New.CMLattice.chowla_selberg` | Lib.CM.ChowlaSelberg | 2 |  |
+| `New.Parameters.chowlaSelbergUnit` | New.ThetaFunction.Vacuum.TightFrames | `New.Parameters.instPrimeSevenModEight` | New.Setting.FieldsAndPlaces | 2 |  |
+| `New.Data.chiZero` | New.NumberTheory.Fields.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.NumberTheory.Fields.ChosenPlaces | 1 |  |
+| `New.Data.chiZero` | New.NumberTheory.Fields.ChosenPlaces | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 1 |  |
+| `New.Exchange.commonCosetSum` | New.Exchange.MatchingPartners | `New.Exchange.exists_linearMap_eq_sum` | New.Exchange.MatchingPartners | 1 |  |
+| `New.Filling.classFixerCutoff` | New.PoincareMap.Terms.Setting.TermSetup | `New.CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
+| `New.Filling.classFixerCutoff` | New.PoincareMap.Terms.Setting.TermSetup | `New.CMType.toNumberField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
+| `New.Filling.classFixerCutoff` | New.PoincareMap.Terms.Setting.TermSetup | `New.Filling.exists_cutoff_classUnipotent` | New.PoincareMap.Terms.Setting.TermSetup | 1 |  |
+| `New.Filling.classFixerCutoff` | New.PoincareMap.Terms.Setting.TermSetup | `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1 |  |
+| `New.Data.seesawConst` | New.UpperBound.NormalizedPoincare | `New.Data.instIsCMFieldE` | New.Setting.AdmissibleDataCore | 0 |  |
+| `New.Data.seesawConst` | New.UpperBound.NormalizedPoincare | `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 0 |  |
+| `New.Data.seesawConst` | New.UpperBound.NormalizedPoincare | `New.Data.seesaw_identity` | New.UpperBound.Seesaw.SeesawIdentity | 0 | シーソー恒等式 |
 
 Lib の定義の分：95 件（表は `edge-kinds.json`）。
 
@@ -116,29 +116,29 @@ New の宣言だけの部分グラフで、`star_inequality` を根に支配木�
 
 | 使う定理 | モジュール | 使う枝の頂点 | 主張に現れる本体の宣言 |
 |---|---|---|---:|
-| `New.DiscreteSeries.IsSteep.stationaryMatrices_even` | New.Appendix.DiscreteSeries.PositionGroup | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 7 |
-| `New.DiscreteSeries.IsSteep.stationaryPeriodPoint_spec` | New.Appendix.DiscreteSeries.PositionGroup | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 11 |
-| `New.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 15 |
-| `New.Data.finrank_targetForm_ne_zero` | New.Spanning.SecondMoment.NearIsometry | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 18 |
-| `New.Data.hasAmplitudeBlocks_scaledPoincare` | New.Spanning.SecondMoment.NearIsometry | New.Data.instIsAdmissibleEFilling | 24 |
-| `New.Filling.linkSecondMoment_le_of_le_meetNorm` | New.Spanning.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 24 |
-| `New.Filling.sum_termSize_mul_not_inSameLinkClass_le` | New.Spanning.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 24 |
-| `New.DiscreteSeries.IsSteep.stationaryBesselPoint_spec` | New.Spanning.Bessel.LargeFunction | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 27 |
-| `New.Filling.sum_termSize_mul_inSameLinkClass_le` | New.Spanning.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 27 |
-| `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` | New.Spanning.RemainingTerms.Gain | New.Filling.nonempty_linkSplitting | 28 |
-| `New.Floors.IsCutBessel.formConst_mul_lintegral_le` | New.Spanning.Archimedean.RealShells | New.Floors.Gauge.lintegral_le_of_shells | 29 |
-| `New.Filling.torsionIndex_mul_discriminant_commonPart_le` | New.Spanning.RemainingTerms.Gain | New.Filling.nonempty_linkSplitting | 30 |
-| `New.Data.isSpread_goodPoincare` | New.Spanning.SecondMoment.PoincareSpanning | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 33 |
-| `New.Data.hasNormalForm_resolutionForms_atRoot` | New.Derivatives.Sharpness.Cases | New.Parameters.hasNormalForm_atRoot | 35 |
-| `New.Filling.enorm_amplitudeSum_sq_le` | New.Spanning.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 35 |
-| `New.Filling.secondMoment_fixer_isOpenElement_le` | New.Spanning.SecondMoment.MomentBoundsSpanning | New.Filling.sqrt_secondMoment_compl_besselS_le | 35 |
-| `New.Filling.secondMoment_fixer_univ_le` | New.Spanning.SecondMoment.MomentBoundsSpanning | New.Filling.sqrt_secondMoment_compl_besselS_le | 36 |
-| `_private.New.Spanning.Unfolding.FillingAdmissible.0.New.Data.gradedLatticeBasis_filling_eq` | New.Spanning.Unfolding.FillingAdmissible | New.Data.besselSystem | 37 |
-| `New.Parameters.hasNormalForm_jetSeries_atRoot` | New.Derivatives.Vacuum.Divisibility | New.Parameters.hasNormalForm_atRoot | 38 |
-| `New.Filling.secondMoment_compl_besselS_le` | New.Spanning.RemainingTerms.SquareExpansion | New.Filling.sqrt_secondMoment_compl_besselS_le | 39 |
-| `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` | New.Spanning.Frames.FiniteShells | New.Floors.Gauge.lintegral_le_of_shells | 42 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.Spanning.SecondMoment.NearIsometry | New.Data.hasAmplitudeBlocks_scaledPoincare | 45 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.Spanning.SecondMoment.NearIsometry | New.Data.instIsAdmissibleEFilling | 45 |
-| `New.Data.exists_lowerChain_poincare_eq` | New.Reduction.NormalizedPoincare | シーソー恒等式 | 47 |
-| `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` | New.Spanning.SecondMoment.PoincareSpanning | New.Data.hasAmplitudeBlocks_scaledPoincare | 47 |
+| `New.DiscreteSeries.IsSteep.stationaryMatrices_even` | New.PoincareMap.BesselFunctions.Periods.PositionGroup | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 7 |
+| `New.DiscreteSeries.IsSteep.stationaryPeriodPoint_spec` | New.PoincareMap.BesselFunctions.Periods.PositionGroup | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 11 |
+| `New.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec` | New.PoincareMap.BesselFunctions.LargeFunction | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 15 |
+| `New.Data.finrank_targetForm_ne_zero` | New.PoincareMap.NearIsometry.SecondMomentNearIsometry | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 18 |
+| `New.Data.hasAmplitudeBlocks_scaledPoincare` | New.PoincareMap.NearIsometry.SecondMomentNearIsometry | New.Data.instIsAdmissibleEFilling | 24 |
+| `New.Filling.linkSecondMoment_le_of_le_meetNorm` | New.PoincareMap.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 24 |
+| `New.Filling.sum_termSize_mul_not_inSameLinkClass_le` | New.PoincareMap.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 24 |
+| `New.DiscreteSeries.IsSteep.stationaryBesselPoint_spec` | New.PoincareMap.BesselFunctions.LargeFunction | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | 27 |
+| `New.Filling.sum_termSize_mul_inSameLinkClass_le` | New.PoincareMap.RemainingTerms.Sum | New.Filling.sum_termSize_mul_le | 27 |
+| `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` | New.PoincareMap.RemainingTerms.Links.Gain | New.Filling.nonempty_linkSplitting | 28 |
+| `New.Floors.IsCutBessel.formConst_mul_lintegral_le` | New.PoincareMap.LocalDensities.RealPlace.RealShells | New.Floors.Gauge.lintegral_le_of_shells | 29 |
+| `New.Filling.torsionIndex_mul_discriminant_commonPart_le` | New.PoincareMap.RemainingTerms.Links.Gain | New.Filling.nonempty_linkSplitting | 30 |
+| `New.Data.isSpread_goodPoincare` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 33 |
+| `New.Data.hasNormalForm_resolutionForms_atRoot` | New.JetEstimates.Sharpness.Cases | New.Parameters.hasNormalForm_atRoot | 35 |
+| `New.Filling.enorm_amplitudeSum_sq_le` | New.PoincareMap.RemainingTerms.Sum | New.Filling.enorm_amplitudeSum_mul_le | 35 |
+| `New.Filling.secondMoment_fixer_isOpenElement_le` | New.Spanning.SecondMoment.MomentBounds.MomentBoundsSpanning | New.Filling.sqrt_secondMoment_compl_besselS_le | 35 |
+| `New.Filling.secondMoment_fixer_univ_le` | New.Spanning.SecondMoment.MomentBounds.MomentBoundsSpanning | New.Filling.sqrt_secondMoment_compl_besselS_le | 36 |
+| `_private.New.PoincareMap.PoincareSeries.FillingAdmissible.0.New.Data.gradedLatticeBasis_filling_eq` | New.PoincareMap.PoincareSeries.FillingAdmissible | New.Data.besselSystem | 37 |
+| `New.Parameters.hasNormalForm_jetSeries_atRoot` | New.JetEstimates.Vacuum.Divisibility | New.Parameters.hasNormalForm_atRoot | 38 |
+| `New.Filling.secondMoment_compl_besselS_le` | New.PoincareMap.RemainingTerms.SquareExpansion | New.Filling.sqrt_secondMoment_compl_besselS_le | 39 |
+| `New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` | New.PoincareMap.LocalDensities.FinitePlaces.FiniteShells | New.Floors.Gauge.lintegral_le_of_shells | 42 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.PoincareMap.NearIsometry.SecondMomentNearIsometry | New.Data.hasAmplitudeBlocks_scaledPoincare | 45 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.PoincareMap.NearIsometry.SecondMomentNearIsometry | New.Data.instIsAdmissibleEFilling | 45 |
+| `New.Data.exists_lowerChain_poincare_eq` | New.UpperBound.NormalizedPoincare | シーソー恒等式 | 47 |
+| `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` | New.Spanning.SecondMoment.SpanningTheorem | New.Data.hasAmplitudeBlocks_scaledPoincare | 47 |
 

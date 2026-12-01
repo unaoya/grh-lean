@@ -35,15 +35,20 @@
 | Lib.SiegelWeil | 0 | 0 | 180 | 710 | 4 | 534 | 176 |
 | Lib.Speed | 2 | 2 | 2 | 2 | 0 | 0 | 2 |
 | Lib.Weil | 1601 | 1610 | 945 | 1922 | 239 | 472 | 1450 |
-| New.Appendix | 305 | 305 | 305 | 317 | 0 | 12 | 305 |
-| New.Congruences | 0 | 0 | 0 | 1839 | 0 | 1839 | 0 |
-| New.Derivatives | 98 | 415 | 10 | 596 | 86 | 250 | 346 |
-| New.Determinant | 5 | 9 | 37 | 1242 | 1 | 1200 | 42 |
-| New.Foundation | 446 | 500 | 237 | 573 | 113 | 157 | 416 |
-| New.OneLift | 0 | 0 | 0 | 869 | 0 | 869 | 0 |
-| New.Reduction | 251 | 284 | 217 | 293 | 54 | 39 | 254 |
-| New.Spanning | 843 | 843 | 3220 | 2779 | 442 | 1 | 2778 |
-| New.UpperBound | 898 | 1650 | 123 | 282 | 1508 | 50 | 232 |
+| New.AutomorphicForm | 93 | 88 | 104 | 127 | 43 | 41 | 86 |
+| New.Exchange | 0 | 0 | 0 | 349 | 0 | 349 | 0 |
+| New.GoodTwists | 0 | 0 | 0 | 1856 | 0 | 1856 | 0 |
+| New.JetEstimates | 37 | 117 | 0 | 337 | 88 | 272 | 65 |
+| New.Lattice | 28 | 64 | 22 | 79 | 22 | 37 | 42 |
+| New.LowerBound | 1 | 1 | 0 | 1391 | 0 | 1390 | 1 |
+| New.NumberTheory | 282 | 267 | 173 | 308 | 43 | 54 | 254 |
+| New.PoincareMap | 1154 | 1154 | 3159 | 3100 | 72 | 12 | 3088 |
+| New.Setting | 228 | 232 | 219 | 244 | 2 | 3 | 241 |
+| New.Spanning | 0 | 0 | 376 | 0 | 376 | 0 | 0 |
+| New.ThetaFunction | 92 | 305 | 6 | 361 | 3 | 42 | 319 |
+| New.ThetaLift | 146 | 230 | 1 | 417 | 140 | 322 | 95 |
+| New.UpperBound | 603 | 1372 | 0 | 0 | 1401 | 0 | 0 |
+| New.YoungDiagram | 182 | 176 | 89 | 221 | 14 | 39 | 182 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 
@@ -52,7 +57,7 @@
 | フォルダ | 宣言 | 主なモジュール | 入口の数 | 主な入口（モジュール） |
 |---|---:|---|---:|---|
 | Lib.GaloisRep | 71 | Lib.GaloisRep.Hilbert90.TameActions 54、Lib.GaloisRep.Hilbert90.UnitaryGroups 16、Lib.GaloisRep.BaseChange.Defs 1 | 3 | `exists_orthonormal_frame_Ô`（Lib.Adelic.HermitianIsometries.WittTheorem）、`exists_isRootChoice`（Lib.LocalGL.Shintani.CosetRootChoice）、`exists_snd_div_divStar_finIdeleIncl_eq_one`（Lib.ClassField.HeckeCharacter.Basic） |
-| Lib.Shimura | 116 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28、Lib.Shimura.Uniformisation.AdelicFrames 21、Lib.Shimura.HeckeTower.HeckeData 9 | 142 | `instIsFullRankLatticeForallProdInfinitePlaceComplexRealLattice`（Lib.Weil.ThetaExpansions.ThetaDictionary）、`CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`Filling.rowCoords_fst_mem_freeLattice`（New.Spanning.Unfolding.CutoffIntegral）、`existsUnique_mul_toRealVectors_add_mem`（Lib.Adelic.Reduction.LatticeCovolumes）、`classLatticeDomain_spec`（Lib.Adelic.Reduction.LatticeCovolumes）、`Filling.exists_rowCoords_fst_eq`（New.Spanning.Unfolding.CutoffIntegral） |
-| Lib.ClassField | 764 | Lib.ClassField.GaloisCohomology.ContinuousCocycles 67、Lib.ClassField.Places.ValuationSubrings 55、Lib.ClassField.HeckeCharacter.Basic 52、Lib.ClassField.Places.LocalFields 52 | 347 | `Data.norm_detCharAt_diagN_le`（New.UpperBound.Divisibility.ValuationAtLevel）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.UpperBound.Objects.AdmissibleTranslateCombinations）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.UpperBound.Divisibility.ValuationAtNonSplitPrimes）、`Parameters.irreducible_cyclotomic`（New.Reduction.Data.FieldsAndPlaces）、`SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum`（Lib.SiegelWeil.Formula.LagrangianZeroTerms）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer） |
-| Lib.CM | 622 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.Integrality.GoodReduction 53、Lib.CM.Integrality.IntegralParameter 52 | 174 | `CMLattice.rescaledThetaPolynomial_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.thetaFrobeniusRemainder_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.Derivatives.Vacuum.StandardDataProducts）、`Parameters.exists_isJetConjugate_translates`（New.Derivatives.Vacuum.IntegralVacuumCore）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.Derivatives.Vacuum.JetIntegralityCore）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.Derivatives.FormalGroup.ThetaProducts） |
+| Lib.Shimura | 116 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28、Lib.Shimura.Uniformisation.AdelicFrames 21、Lib.Shimura.HeckeTower.HeckeData 9 | 142 | `instIsFullRankLatticeForallProdInfinitePlaceComplexRealLattice`（Lib.Weil.ThetaExpansions.ThetaDictionary）、`CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`Filling.rowCoords_fst_mem_freeLattice`（New.PoincareMap.Terms.Cutoffs.CutoffIntegral）、`existsUnique_mul_toRealVectors_add_mem`（Lib.Adelic.Reduction.LatticeCovolumes）、`classLatticeDomain_spec`（Lib.Adelic.Reduction.LatticeCovolumes）、`Filling.exists_rowCoords_fst_eq`（New.PoincareMap.Terms.Cutoffs.CutoffIntegral） |
+| Lib.ClassField | 764 | Lib.ClassField.GaloisCohomology.ContinuousCocycles 67、Lib.ClassField.Places.ValuationSubrings 55、Lib.ClassField.HeckeCharacter.Basic 52、Lib.ClassField.Places.LocalFields 52 | 347 | `Data.norm_detCharAt_diagN_le`（New.UpperBound.Divisibility.ValuationAtLevel）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.ThetaLift.AdmissibleTranslateCombinations）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.UpperBound.Divisibility.ValuationAtNonSplitPrimes）、`Parameters.irreducible_cyclotomic`（New.Setting.FieldsAndPlaces）、`SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum`（Lib.SiegelWeil.Formula.LagrangianZeroTerms）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer） |
+| Lib.CM | 622 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.Integrality.GoodReduction 53、Lib.CM.Integrality.IntegralParameter 52 | 174 | `CMLattice.rescaledThetaPolynomial_spec`（New.ThetaFunction.FormalGroup.FrobeniusCongruence）、`CMLattice.thetaFrobeniusRemainder_spec`（New.ThetaFunction.FormalGroup.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.ThetaFunction.Vacuum.StandardDataProducts）、`Parameters.exists_isJetConjugate_translates`（New.ThetaFunction.Vacuum.IntegralVacuumCore）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.JetEstimates.Vacuum.JetIntegralityCore）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.ThetaFunction.FormalGroup.ThetaProducts） |
 

@@ -1,7 +1,15 @@
 module
 
 public import Lib.Weil.Periods.StringPowers
-public import New.UpperBound.Objects.AdmissibleCombinations
+public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.Lattice.GradedLattices
+public import New.ThetaLift.AdmissibleTranslateCombinations
+public import Lib.Weil.Periods.Grading
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Unitary.NegativeSignCounts
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.General.LinearAlgebra.TensorChains
+public import Lib.Weil.DualPair.WeilAction
 
 /-!
 # The standard lattice of a graded space, line by line

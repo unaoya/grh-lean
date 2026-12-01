@@ -1,90 +1,101 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:695）。閉包：New の宣言 127（定理 67、行数の合計 1402）、Lib の宣言 156、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.JetEstimates.Divisibility.DivisibilityCount:695）。閉包：New の宣言 127（定理 67、行数の合計 1402）、Lib の宣言 156、New のモジュール：`JetEstimates.Divisibility.DivisibilityCount`、`JetEstimates.Divisibility.NullFrames`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.ThetaProducts`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
-  subgraph s0["Count：準備"]
-    d2["norm_jet_minorProd_le_of_charges"]
-    d3[["norm_jet_minorProd_le_of_hasNormalForm"]]
-    d4["norm_jet_minorProd_le_of_isChargeExponent"]
-    d10["dvd_subst_coupling"]
-    d11["dvd_subst_coupling_directionSubst"]
-    d12["dvd_subst_coupling_directionSubst_of_charges"]
-    d14["jet_columnDetProd_subst"]
-    d15["mul_sum_deductionTerm_le"]
-    d16["mul_tsum_deductionAt"]
-    d17["norm_jet_columnDetProd_subst"]
-    d18["norm_jet_le_of_isHomogeneous"]
-    d19["norm_prod_factorial_le"]
-    d21["summable_deductionAt"]
+  subgraph s0["DivisibilityCount：準備"]
+    d5["norm_jet_minorProd_le_of_charges"]
+    d6[["norm_jet_minorProd_le_of_hasNormalForm"]]
+    d7["norm_jet_minorProd_le_of_isChargeExponent"]
+    d13["dvd_subst_coupling"]
+    d14["dvd_subst_coupling_directionSubst"]
+    d15["dvd_subst_coupling_directionSubst_of_charges"]
+    d17["jet_columnDetProd_subst"]
+    d18["mul_sum_deductionTerm_le"]
+    d19["mul_tsum_deductionAt"]
+    d20["norm_jet_columnDetProd_subst"]
+    d21["norm_jet_le_of_isHomogeneous"]
+    d22["norm_prod_factorial_le"]
+    d24["summable_deductionAt"]
   end
   subgraph s1["NullFrames：Changing the directions"]
-    d6["coveringCongruenceChoice_spec"]
-    d7["directionRowOperation_spec"]
-    d8["directionRowOperations_spec"]
-    d13["exists_congruenceDirectionInputs"]
-    d20["norm_rpow_sum_cost_eq_prod_congruenceModulus"]
+    d9["coveringCongruenceChoice_spec"]
+    d10["directionRowOperation_spec"]
+    d11["directionRowOperations_spec"]
+    d16["exists_congruenceDirectionInputs"]
+    d23["norm_rpow_sum_cost_eq_prod_congruenceModulus"]
   end
-  subgraph s2["NormalForm：準備"]
+  subgraph s2["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
+    d2["chiK_eq_one_of_dvd"]
+    d3["dvd_d_add_one_div_four_of_dvd_q₁"]
+    d4["irreducible_cyclotomic"]
+  end
+  subgraph s3["NormalForm：準備"]
     d0["HasNormalForm.norm_coeff_subst_le_one"]
     d1["HasNormalForm.substFactor_spec"]
-    d9["dvd_coeff_subst_couplingSum"]
+    d12["dvd_coeff_subst_couplingSum"]
   end
-  subgraph s3["ThetaProducts：Partners of places and couplings"]
-    d5["norm_pow_succ_div_mul_piPrimeInt"]
+  subgraph s4["ThetaProducts：Partners of places and couplings"]
+    d8["norm_pow_succ_div_mul_piPrimeInt"]
   end
   d0 --> d1
-  d0 --> d9
-  d2 --> d4
-  d2 --> d15
-  d3 --> d2
-  d4 --> d0
-  d4 --> d5
-  d4 --> d12
-  d4 --> d13
-  d4 --> d17
-  d4 --> d18
-  d8 --> d7
+  d0 --> d12
+  d2 --> d3
+  d4 --> d2
+  d5 --> d7
+  d5 --> d18
+  d6 --> d5
+  d7 --> d0
+  d7 --> d4
+  d7 --> d8
+  d7 --> d15
+  d7 --> d16
+  d7 --> d20
+  d7 --> d21
   d11 --> d10
-  d12 --> d11
-  d13 --> d6
-  d13 --> d8
-  d13 --> d20
-  d15 --> d16
-  d16 --> d21
-  d17 --> d14
+  d14 --> d13
+  d15 --> d14
+  d16 --> d9
+  d16 --> d11
+  d16 --> d23
   d18 --> d19
+  d19 --> d24
+  d20 --> d17
+  d21 --> d22
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 105 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 102 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `norm_prod_factorial_le` | Derivatives.Divisibility.Count:71 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
-| `norm_jet_le_of_isHomogeneous` | Derivatives.Divisibility.Count:96 | thm | 17 | If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
-| `jet_columnDetProd_subst` | Derivatives.Divisibility.Count:205 | thm | 40 | The chain rule for the substitution `z(s)` along the polynomial `P_* = columnDetProd R i'`. |
-| `dvd_subst_coupling` | Derivatives.Divisibility.Count:253 | thm | 29 | Let `π` divide `p`, let `α` be the index type of the entries at one place, and substitute linear forms `∑_o z x o * s_o` for the variables `X_x`, `x = (τ, a) ∈ Φ × α`, of the coupling `Γ_e = ∑ X_(τ, a) ^ p ^ e * X_(pr e τ, a)`. |
-| `dvd_subst_coupling_directionSubst` | Derivatives.Divisibility.Count:283 | thm | 28 | Let `π` divide `p`. |
-| `dvd_subst_coupling_directionSubst_of_charges` | Derivatives.Divisibility.Count:339 | thm | 25 | Let `π` divide `p` and let `marked` be a set of places. |
-| `norm_jet_columnDetProd_subst` | Derivatives.Divisibility.Count:365 | thm | 31 | The chain rule in norms for `F(ϖ z)`. |
-| `summable_deductionAt` | Derivatives.Divisibility.Count:487 | thm | 18 | The sums of deduction terms are summable over `e`: they are bounded by a constant times `p⁻ᵉ`. |
-| `mul_tsum_deductionAt` | Derivatives.Divisibility.Count:506 | thm | 39 | The deduction is `γ_p B` less the predicted divisibility. |
-| `mul_sum_deductionTerm_le` | Derivatives.Divisibility.Count:546 | thm | 18 | Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of columns of height `h` at `τ`; only heights below `N` count. |
-| `norm_jet_minorProd_le_of_isChargeExponent` | Derivatives.Divisibility.Count:572 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
-| `norm_jet_minorProd_le_of_charges` | Derivatives.Divisibility.Count:650 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
-| `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:695 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
-| `directionRowOperation_spec` | Derivatives.Divisibility.NullFrames:55 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
-| `directionRowOperations_spec` | Derivatives.Divisibility.NullFrames:113 | thm | 21 | The composed operations impose every congruence on the list. |
-| `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:284 | thm | 53 | The cost of `coveringCongruenceChoice` equals `deductionTerm`, and the chosen congruences cover every pair of heights that is not exempt. |
-| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | Derivatives.Divisibility.NullFrames:350 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
-| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:437 | thm | 99 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
-| `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `dvd_coeff_subst_couplingSum` | Derivatives.FormalGroup.NormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
-| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
-| `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
+| `norm_prod_factorial_le` | JetEstimates.Divisibility.DivisibilityCount:71 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
+| `norm_jet_le_of_isHomogeneous` | JetEstimates.Divisibility.DivisibilityCount:96 | thm | 17 | If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
+| `jet_columnDetProd_subst` | JetEstimates.Divisibility.DivisibilityCount:205 | thm | 40 | The chain rule for the substitution `z(s)` along the polynomial `P_* = columnDetProd R i'`. |
+| `dvd_subst_coupling` | JetEstimates.Divisibility.DivisibilityCount:253 | thm | 29 | Let `π` divide `p`, let `α` be the index type of the entries at one place, and substitute linear forms `∑_o z x o * s_o` for the variables `X_x`, `x = (τ, a) ∈ Φ × α`, of the coupling `Γ_e = ∑ X_(τ, a) ^ p ^ e * X_(pr e τ, a)`. |
+| `dvd_subst_coupling_directionSubst` | JetEstimates.Divisibility.DivisibilityCount:283 | thm | 28 | Let `π` divide `p`. |
+| `dvd_subst_coupling_directionSubst_of_charges` | JetEstimates.Divisibility.DivisibilityCount:339 | thm | 25 | Let `π` divide `p` and let `marked` be a set of places. |
+| `norm_jet_columnDetProd_subst` | JetEstimates.Divisibility.DivisibilityCount:365 | thm | 31 | The chain rule in norms for `F(ϖ z)`. |
+| `summable_deductionAt` | JetEstimates.Divisibility.DivisibilityCount:487 | thm | 18 | The sums of deduction terms are summable over `e`: they are bounded by a constant times `p⁻ᵉ`. |
+| `mul_tsum_deductionAt` | JetEstimates.Divisibility.DivisibilityCount:506 | thm | 39 | The deduction is `γ_p B` less the predicted divisibility. |
+| `mul_sum_deductionTerm_le` | JetEstimates.Divisibility.DivisibilityCount:546 | thm | 18 | Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of columns of height `h` at `τ`; only heights below `N` count. |
+| `norm_jet_minorProd_le_of_isChargeExponent` | JetEstimates.Divisibility.DivisibilityCount:572 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
+| `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.DivisibilityCount:650 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
+| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.DivisibilityCount:695 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
+| `directionRowOperation_spec` | JetEstimates.Divisibility.NullFrames:55 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
+| `directionRowOperations_spec` | JetEstimates.Divisibility.NullFrames:113 | thm | 21 | The composed operations impose every congruence on the list. |
+| `coveringCongruenceChoice_spec` | JetEstimates.Divisibility.NullFrames:284 | thm | 53 | The cost of `coveringCongruenceChoice` equals `deductionTerm`, and the chosen congruences cover every pair of heights that is not exempt. |
+| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | JetEstimates.Divisibility.NullFrames:350 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
+| `exists_congruenceDirectionInputs` | JetEstimates.Divisibility.NullFrames:437 | thm | 99 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
+| `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.FieldsAndPlaces:119 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `chiK_eq_one_of_dvd` | Setting.FieldsAndPlaces:144 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `irreducible_cyclotomic` | Setting.FieldsAndPlaces:211 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
+| `HasNormalForm.substFactor_spec` | ThetaFunction.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `dvd_coeff_subst_couplingSum` | ThetaFunction.FormalGroup.NormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
+| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.FormalGroup.NormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（28）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.ThetaExpansions`（1）
 

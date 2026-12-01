@@ -45,42 +45,20 @@
 
 ## New
 
-- フォルダ 10、ファイル 403
-- 並び（土台 → 上）：`Reduction` < `Foundation` < `UpperBound` < `Determinant` < `OneLift` < `Appendix` < `Derivatives` < `Spanning` < `Congruences` < `Main`
-- フォルダの間の宣言の辺の重み 133968、うち逆向き 1412（1.1%）
-- 逆向きの辺を持つファイル：45 / 403
+- フォルダ 18、ファイル 403
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `GoodTwists` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 142699、うち逆向き 20（0.0%）
+- 逆向きの辺を持つファイル：1 / 403
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
-| `New.Reduction` | `New.Foundation` | 550 |
-| `New.Reduction` | `New.UpperBound` | 392 |
-| `New.UpperBound` | `New.Derivatives` | 268 |
-| `New.Determinant` | `New.OneLift` | 65 |
-| `New.OneLift` | `New.Derivatives` | 64 |
-| `New.Reduction` | `New.Spanning` | 34 |
-| `New.Reduction` | `New.Determinant` | 16 |
-| `New.Determinant` | `New.Derivatives` | 13 |
-| `New.Reduction` | `New.Derivatives` | 3 |
-| `New.Determinant` | `New.Congruences` | 2 |
-| `New.Foundation` | `New.Derivatives` | 2 |
-| `New.Determinant` | `New.Appendix` | 2 |
+| `New.AutomorphicForm` | `New.Lattice` | 20 |
 
 逆向きの辺の多いファイル（上位 12）：
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
-| `New.Reduction.NormalizedPoincare` | 394 |
-| `New.Reduction.TheoremA` | 238 |
-| `New.Reduction.RamifiedSources` | 175 |
-| `New.Reduction.EnoughForms` | 114 |
-| `New.UpperBound.Kernels.ThetaLiftGauge` | 69 |
-| `New.UpperBound.Kernels.JetConjugateBounds` | 54 |
-| `New.UpperBound.Divisibility.JetExponent` | 53 |
-| `New.Reduction.MainInequality` | 49 |
-| `New.Determinant.Twist.Statement` | 34 |
-| `New.UpperBound.Divisibility.ChainValuationBounds` | 26 |
-| `New.OneLift.HeckeValues.TwistedValueHeights` | 22 |
-| `New.UpperBound.Divisibility.ValuationAtNonSplitPrimes` | 20 |
+| `New.AutomorphicForm.Spaces.UpperBoundSpaces` | 20 |
 

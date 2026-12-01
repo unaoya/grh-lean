@@ -1,6 +1,6 @@
 module
 
-public import New.Spanning.Frames.BesselVector
+public import New.PoincareMap.LocalDensities.FinitePlaces.BesselVector
 
 /-!
 # The orbital integral at the finite places is a Kloosterman sum

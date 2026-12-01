@@ -1,8 +1,11 @@
 module
 
 public import New.Spanning.MainTerm.FiniteSieveSystem
-public import New.Spanning.RemainingTerms.Size
-public import New.Foundation.Objects.LabelsAndIndexTypes
+public import New.PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize
+public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import Lib.LocalGL.Shintani.LabelCharacters
+public import New.NumberTheory.Fields.LevelAndTwists
 
 /-!
 # Main-term bound for the second moment over open reductions fixing given vectors

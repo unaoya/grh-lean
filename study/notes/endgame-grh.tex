@@ -78,7 +78,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261201-4}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261201-5}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
 
 各命題は、普通の数学の言葉で定理環境に書き、見出しに、対応する Lean の宣言の名前を添えた。その下に、場所（\src{grh/src} からの相対パス）を書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
@@ -181,7 +181,7 @@ Alpöge の証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の�
 $d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。Alpöge の証明の $d$ はそうなっている）。
 
 \begin{definition}[重みと数え上げ]\label{def:lambda}
-\leanhead{\lean{lambdaKResidueClass}}{New/Reduction/Zeros/PrimeError.lean:49}
+\leanhead{\lean{lambdaKResidueClass}}{New/NumberTheory/Zeros/PrimeError.lean:49}
 正の整数 $q$ と $n$ に対し
 \[
   \lambda_{d,q}(n) = \begin{cases} \Lambda(n)\bigl(1-\chi_K(n)\bigr) & n \equiv 1 \pmod q,\\ 0 & \text{それ以外}\end{cases}
@@ -232,7 +232,7 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 係数 $1/n - 1/x$ の付いた和は、$A_{d,q}$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_{d,q}(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_{d,q}(x)$ と名付ける。つまり、評価したいのは $A_{d,q}$ の誤差だが、Alpöge の証明が実際に評価するのは $R_{d,q}$ である。
 
 \begin{definition}[誤差項]\label{def:R}\label{def:G}
-\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{New/Reduction/Zeros/PrimeError.lean:60, 69}
+\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:60, 69}
 実数 $x \ge 1$ に対し、\textbf{誤差項}を
 \[
   R_{d,q}(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_{d,q}
@@ -304,13 +304,13 @@ $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定
 ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容データ $D$ について述べられる。
 
 \begin{definition}[パラメータ]\label{def:param}
-\leanhead{\lean{Parameters}}{New/Reduction/Data/FieldsAndPlaces.lean:61}
+\leanhead{\lean{Parameters}}{New/Setting/FieldsAndPlaces.lean:61}
 $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$をパラメータという。前の節の $d$ をこの素数に取り、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$ とする。誤差項は、主に法 $q = q_0$ と $q = 1$ で使う。
 \end{definition}
 構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
 
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{q₁}、\lean{E}、\lean{f}、ほか}{New/Reduction/Data/FieldsAndPlaces.lean:113, 198; New/Reduction/Data/AdmissibleDataCore.lean:198, 252}
+\leanhead{\lean{q₁}、\lean{E}、\lean{f}、ほか}{New/Setting/FieldsAndPlaces.lean:113, 198; New/Setting/AdmissibleDataCore.lean:198, 252}
 $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき、$\mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s$、$q_1 = q_0\cdot\mathrm{towerDeg}(s)$ とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ は CM 体で、無限素点の集合 $\Phi$ は（$K$ 上のガロア群を通して）$(\mathbb{Z}/q_1)^\times$ と同一視され、群になる。\textbf{$f = \#\Phi$}（$E$ の無限素点の数）、
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
@@ -319,7 +319,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \end{definition}
 
 \begin{definition}[許容データ]\label{def:data}
-\leanhead{\lean{Data}}{New/Reduction/Data/AdmissibleDataCore.lean:76}
+\leanhead{\lean{Data}}{New/Setting/AdmissibleDataCore.lean:76}
 パラメータ $P$ の\textbf{許容データ} $D$ とは、次の組である。
 \begin{enumerate}[nosep]
   \item 整数のスケール $x, x_1$、\textbf{$b$} で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}\,c_P$（$c_P$ は $P$ だけで決まる定数）。$q_1 x_1 \mid b$。\textbf{$a = xb$} とおく。
@@ -333,7 +333,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 構造体 \lean{New.Data P}（フィールド \lean{natX}、\lean{natX₁}、\lean{natB}、\lean{m}、\lean{r}、\lean{towerExp}、\lean{bPlaces}、\lean{weight}、\lean{levelPrime}、\lean{piMBar}、\lean{N}、\lean{piN} と、その条件）。
 
 \begin{definition}[素数の和と総誤差]\label{def:rem}
-\leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/Reduction/Data/PrimeSums.lean:24; New/UpperBound/Size/PrimeSums.lean:72, 77}
+\leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/NumberTheory/PrimeSums.lean:24; New/NumberTheory/Size/SizePrimeSums.lean:76, 81}
 許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- \kappa(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
@@ -369,7 +369,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 スケールの大きさの順は $x \ll x_1 \ll b$ で、$x \ge (\log b)^{100}$ である。
 
 \begin{theorem}[主不等式]\label{thm:star}
-\leanhead{\lean{star_inequality}}{New/Reduction/MainInequality.lean:92}
+\leanhead{\lean{star_inequality}}{New/MainInequality.lean:138}
 パラメータ $P$ の任意の許容データ $D$ について
 \[
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
@@ -528,14 +528,14 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 \section{前半：主不等式から片側の評価へ}
 
-前半の構造で述べた三つの段階を、順に述べる。段階 1・2 と段階 3 は \src{New/Reduction/OneSidedBound.lean} に在る（素数定理と、その補題を除く）。
+前半の構造で述べた三つの段階を、順に述べる。段階 1・2 と段階 3 は \src{New/OneSidedBound.lean} に在る（素数定理と、その補題を除く）。
 
 \subsection{段階 1：主不等式から、一つのデータについての評価へ}
 
 主不等式の $\mathrm{rem}$ を誤差項で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。
 
 \begin{lemma}[]\label{lem:rem}
-\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:181}
+\leanhead{\lean{totalRemainder_eq}}{New/NumberTheory/Size/SizePrimeSums.lean:185}
 許容データ $D$ について
 \[
   \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
@@ -553,7 +553,7 @@ $\tau \equiv 1$、$\Phi_b$ の元は $\equiv -1 \pmod{q_0}$ だから、$-n\tau 
 \[
   \sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a,\tau) = a\Bigl( \#\Phi_b\bigl(S_{q_0}(x) - S_{q_0}(x_1)\bigr) + \#\Phi_a\,S_1(x_1) \Bigr).
 \]
-一方 \lean{card_aPlaces_mul_mainPrimeSum}（\src{New/Reduction/PrimeSums.lean}）によれば
+一方 \lean{card_aPlaces_mul_mainPrimeSum}（\src{New/NumberTheory/Size/SizePrimeSums.lean}）によれば
 $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\log x - \log x_1)/\varphi(q_0)\bigr)$。引き算して $R_{d,q} = S_{d,q} - \log X/\varphi(q) - c_{d,q}$ を使うと主張が出る。
 \end{proof}
 
@@ -562,7 +562,7 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 \end{remark}
 
 \begin{corollary}[]\label{cor:Rx}
-\leanhead{\lean{Data.primeRemainder_le}}{New/Reduction/OneSidedBound.lean:37}
+\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:37}
 許容データ $D$ について
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .
@@ -579,7 +579,7 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 \subsubsection{許容データの存在}
 
 \begin{proposition}[許容データの存在]\label{prop:exists}
-\leanhead{\lean{eventually_exists_data}}{New/Reduction/Data/Existence.lean:1278}
+\leanhead{\lean{eventually_exists_data}}{New/NumberTheory/Fields/DataExistence/Existence.lean:1284}
 $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、パラメータ $P$ の許容データ $D$ で、$D$ のスケール $x$ が与えられた $x$ に等しく、
 \begin{itemize}[nosep]
   \item $x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$、
@@ -594,16 +594,16 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 \end{remark}
 
 \begin{corollary}[]\label{cor:scales}
-\leanhead{\lean{eventually_exists_data_scales}}{New/Reduction/OneSidedBound.lean:78}
+\leanhead{\lean{eventually_exists_data_scales}}{New/OneSidedBound.lean:78}
 $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、スケール $x$ の許容データで $\log b \le 2x^\varepsilon$、$\sqrt x \le m$、$x^{\varepsilon/12} \le \log x_1$ のものが在る。
 \end{corollary}
 
 \subsubsection{素数定理}
 
-素数定理の証明は、誤差項 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
+素数定理の証明は、誤差項 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{New/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
 
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
-\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{New/Reduction/Zeros/PrimeError.lean:261}
+\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:261}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
 \[
   \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
@@ -622,7 +622,7 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 \end{proof}
 
 \begin{lemma}[誤差項のラプラス変換]\label{lem:laplace}
-\leanhead{\lean{integral_primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:291}
+\leanhead{\lean{integral_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:291}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 \[
   \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
@@ -631,7 +631,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_{d,q} = \operatorname{Re}G_{d,q}(1)$ は $s=1$ の極を打ち消す。右辺は $G_{d,q}$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
 
 \begin{theorem}[素数定理]\label{thm:pnt}
-\leanhead{\lean{eventually_abs_primeRemainder_le}}{New/Reduction/Zeros/PrimeNumberTheorem.lean:221}
+\leanhead{\lean{eventually_abs_primeRemainder_le}}{New/NumberTheory/Zeros/PrimeNumberTheorem.lean:221}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然数 $B$ についても、十分大きい実数 $y$ で
 \[
   |R_{d,q}(y)| \le (\log y)^{-B}.
@@ -640,7 +640,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然�
 docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
 
 \begin{lemma}[]\label{lem:x1}
-\leanhead{\lean{eventually_abs_primeRemainder_exp_le}}{New/Reduction/OneSidedBound.lean:99}
+\leanhead{\lean{eventually_abs_primeRemainder_exp_le}}{New/OneSidedBound.lean:99}
 $\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
 $|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
 \end{lemma}
@@ -651,7 +651,7 @@ $|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
 \subsubsection{合わせる：整数 $x$ での評価}
 
 \begin{proposition}[]\label{prop:int}
-\leanhead{\lean{eventually_primeRemainder_natCast_le}}{New/Reduction/OneSidedBound.lean:129}
+\leanhead{\lean{eventually_primeRemainder_natCast_le}}{New/OneSidedBound.lean:129}
 $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 \[
   R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.
@@ -674,7 +674,7 @@ $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 命題~\ref{prop:int} を、実数についての評価に直す。新しい材料は入らない。
 
 \begin{theorem}[片側の評価]\label{thm:onesided}
-\leanhead{\lean{eventually_primeRemainder_le_rpow}}{New/Reduction/OneSidedBound.lean:204}
+\leanhead{\lean{eventually_primeRemainder_le_rpow}}{New/OneSidedBound.lean:204}
 $q_0$ を $18480$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
 \[
   R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
@@ -690,7 +690,7 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 \subsection{段階 1：片側の判定法}
 
-\src{New/Reduction/Zeros/Criterion.lean} に在る。
+\src{New/Criterion.lean} に在る。
 
 \begin{definition}[極の型]\label{def:polar}
 \leanhead{\lean{IsPolar}}{Lib/Analytic/EntireLFunction.lean:80}
@@ -705,10 +705,10 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 \subsubsection{誤差項のラプラス変換と $L$ 関数の零点}
 
-定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{New/Reduction/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{New/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
 \begin{lemma}[$G_{d,q}$ の留数]\label{lem:Gres}
-\leanhead{\lean{tendsto_sub_mul_logDerivMean}}{New/Reduction/Zeros/PrimeError.lean:361}
+\leanhead{\lean{tendsto_sub_mul_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:361}
 どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
 \end{lemma}
 対数微分 $E'/E$ の $\rho$ での留数は零点の位数 $\ord_\rho E$ だから。
@@ -720,7 +720,7 @@ $\beta > 1/2$、$H \in \Rp$、$a \in (\mathbb{Z}/N)^\times$ とし、類 $a$ の
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 
 \begin{lemma}[留数]\label{lem:polar}
-\leanhead{\lean{isPolar_primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:412}
+\leanhead{\lean{isPolar_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:412}
 $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q}(e^v)$ は留数
 \[
   r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr)
@@ -742,7 +742,7 @@ $E$ が留数 $r$ の極の型で、$\beta > 0$、実数 $x > \beta$ で $\opera
 証明の注釈によれば：$K/(s-\beta) - \Phi(s)$ が測度のラプラス変換 $F$ を延ばす。$a$ を $\beta$ と $F$ の収束座標の大きい方とすると、$\operatorname{Re}s>a$ に極は無い。$\beta < a$ なら、$a$ での留数の符号のために $F$ が $a$ の左でも収束し、矛盾。
 
 \begin{theorem}[片側の判定法]\label{thm:criterion}
-\leanhead{\lean{LFunction_ne_zero_of_primeRemainder_le}}{New/Reduction/Zeros/Criterion.lean:35}
+\leanhead{\lean{LFunction_ne_zero_of_primeRemainder_le}}{New/Criterion.lean:35}
 $q_0$ を $8$ の正の倍数、$d_0 \equiv 7 \pmod 8$ を $q_0$ と素な整数、$\beta > 1/2$ とする。$d \equiv d_0 \pmod{q_0}$ の\textbf{どの}素数 $d$ についても、十分大きい $x$ で $R_{d,q_0}(x) \le x^{\beta-1}$と仮定する。このとき、法 $q_0$ のどの指標 $\psi$ と、$\rho \ne 1$、$\operatorname{Re}\rho > \beta$ のどの $\rho$ についても $L(\rho,\psi) \ne 0$。
 \end{theorem}
 \begin{proof}
@@ -799,10 +799,10 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 
 \subsection{段階 2：$\operatorname{Re}s>1/2$ での非消滅}
 
-一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/Reduction/OneSidedBound.lean:243}、29 行）。
+一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/OneSidedBound.lean:243}、29 行）。
 
 \begin{theorem}[]\label{thm:grh}
-\leanhead{\lean{grh}}{New/Reduction/OneSidedBound.lean:243}
+\leanhead{\lean{grh}}{New/OneSidedBound.lean:243}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
 \begin{proof}

@@ -1,9 +1,28 @@
 module
 
 public import Lib.SiegelWeil.OneVector.SiegelClassSum
-public import New.Spanning.Frames.TopFloor
+public import New.Spanning.LocalDensities.FinitePlaces.TopFloor
+public import New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelComparison
 public import New.Spanning.MainTerm.GlobalToLocal
-public import New.Spanning.Unfolding.ReducedGroups
+public import New.Spanning.LocalDensities.FinitePlaces.TopCorrelation
+public import New.Spanning.MainTerm.CosetAmplitude
+public import New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelData
+public import Lib.Adelic.Adeles.AdelicPairSplit
+public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
+public import New.PoincareMap.Terms.Setting.FillingLevel.FillingLocalCharacter
+public import New.Spanning.MainTerm.GlobalSieve
+public import New.Spanning.MainTerm.Frequencies
+public import New.PoincareMap.Terms.Setting.Box.RemainingTermsBox
+public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
+public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel
+public import New.PoincareMap.Terms.Setting.BesselLevelStructure
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+public import Lib.Shimura.HeckeTower.HeckeData
+public import New.PoincareMap.Terms.Setting.TermSetup
+public import New.ThetaFunction.Vacuum.AdelicRepresentatives
+public import New.Spanning.MainTerm.KloostermanSum
+public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
+public import New.PoincareMap.Terms.Contributing.ReducedGroups
 
 /-!
 # Siegel's formula as an upper bound, and domination of class sums by the density at the last entry

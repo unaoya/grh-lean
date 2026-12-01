@@ -47,7 +47,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Lib.Adelic.Adeles.Basic` and `New.Spanning.RemainingTerms.SiegelLemma` for sources.
+Known; see `Lib.Adelic.Adeles.Basic` and `New.PoincareMap.RemainingTerms.Lattices.SiegelLemma` for sources.
 -/
 
 @[expose] public section

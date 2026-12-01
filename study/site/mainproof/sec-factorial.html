@@ -33,7 +33,7 @@
 <tr class="odd">
 <td style="text-align: left;">① 大きさ <span class="math inline">\(\le\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\log j!\)</span> の上界</td>
-<td style="text-align: left;">指数関数の級数：<span class="math inline">\(x^j/j! \le e^{x}\)</span>。jet（係数 <span class="math inline">\(\times\ j!\)</span>）の大きさを、関数の大きさで抑えると、<span class="math inline">\(j!\)</span> が残る（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean"><span class="src">New/UpperBound/Kernels/JetConjugatesAndBounds.lean</span></a> の主張に <span class="math inline">\(\log(\ell!)\)</span> がある）</td>
+<td style="text-align: left;">指数関数の級数：<span class="math inline">\(x^j/j! \le e^{x}\)</span>。jet（係数 <span class="math inline">\(\times\ j!\)</span>）の大きさを、関数の大きさで抑えると、<span class="math inline">\(j!\)</span> が残る（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/RegularParameters/KernelsRegularParameters.lean"><span class="src">New/YoungDiagram/RegularParameters/KernelsRegularParameters.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Kernels/JetConjugateBounds.lean"><span class="src">New/JetEstimates/Kernels/JetConjugateBounds.lean</span></a> の主張に <span class="math inline">\(\log(\ell!)\)</span> がある）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">② 大きさ <span class="math inline">\(=\)</span></td>
@@ -43,7 +43,7 @@
 <tr class="odd">
 <td style="text-align: left;">③ 付値 <span class="math inline">\(\ge\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(v_p(j!)\)</span> の下界</td>
-<td style="text-align: left;">ルジャンドルの公式：整な級数の <span class="math inline">\(j\)</span> 階の jet は、<span class="math inline">\(j!\)</span> の分だけ <span class="math inline">\(p\)</span> で割り切れる。付値は <span class="math inline">\(j/(p-1)\)</span> ほど（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L96"><code>norm_jet_le_of_isHomogeneous</code></a>）</td>
+<td style="text-align: left;">ルジャンドルの公式：整な級数の <span class="math inline">\(j\)</span> 階の jet は、<span class="math inline">\(j!\)</span> の分だけ <span class="math inline">\(p\)</span> で割り切れる。付値は <span class="math inline">\(j/(p-1)\)</span> ほど（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Divisibility/DivisibilityCount.lean#L96"><code>norm_jet_le_of_isHomogeneous</code></a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">④ 付値 <span class="math inline">\(\le\)</span></td>

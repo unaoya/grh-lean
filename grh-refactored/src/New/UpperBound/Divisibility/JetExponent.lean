@@ -1,7 +1,8 @@
 module
 
-public import New.Derivatives.Divisibility.Count
-public import New.Derivatives.Sharpness.NearPairs
+public import New.JetEstimates.Divisibility.DivisibilityCount
+public import New.JetEstimates.Sharpness.NearPairs
+public import New.UpperBound.Size.ShortColumns
 
 /-!
 # A lower bound for the divisibility bound by the gain

@@ -1,7 +1,9 @@
 module
 
+public import New.Setting.Divisibility.AdmissibleData
 public import New.UpperBound.Divisibility.MarkedPrimes
-public import New.UpperBound.Objects.ColumnLiftData
+public import New.UpperBound.Divisibility.JetExponent
+public import New.ThetaLift.ColumnLiftData
 
 /-!
 # The places `Σ_N` above N and the set-up at p = N

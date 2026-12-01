@@ -32,7 +32,7 @@ Every file in `src` compiles with the pinned Lean and Mathlib, without errors or
 ## Layout
 About 317,000 lines of code; 452,000 non-blank lines with comments; 501,000 lines in all.
 - `src/Lib` (574 files): background results, classed as known in the literature, that Mathlib lacks, with the steps of their proofs. It imports nothing from `src/New`.
-- `src/New` (342 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/Reduction/MainInequality.lean`, the theorem in half-plane form in `src/New/Reduction/OneSidedBound.lean`.
+- `src/New` (342 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/MainInequality.lean`, the theorem in half-plane form in `src/New/OneSidedBound.lean`.
 - `src/Lib/Speed.lean` holds the main settings that apply to the whole development (instance priorities, `simp` lemmas taken out of the default set, one added `simp` lemma). With the file emptied, everything still compiled on Lean 4.33.1. `GUIDE.md` explains them.
 - `GUIDE.md`: start here. It gives the reading order, a glossary, sizes and conventions. `CONTENTS.md`: every file with its title. `INDEX.md`: the results, with sources or related work and files.
 - `REFERENCES.md` lists the citations and says which were compared with their sources.

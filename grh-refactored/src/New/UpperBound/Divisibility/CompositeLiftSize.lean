@@ -1,7 +1,17 @@
 module
 
 public import New.UpperBound.Divisibility.ChainDatumExpansion
+public import New.ThetaLift.GoodProjectionLifts
 public import New.UpperBound.Size.ArchimedeanSize
+public import New.AutomorphicForm.GoodProjection
+public import New.ThetaLift.RowChain
+public import New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.SizeFieldSizes
+public import New.NumberTheory.Size.PrimeSumBounds
+public import New.AutomorphicForm.ClassCounts.SizeClassCounts
+public import New.UpperBound.Size.Estimates
+public import New.AutomorphicForm.ClassCounts.ClassCount
+public import New.NumberTheory.Size.SizePrimeSums
 
 /-!
 # Archimedean bounds for restricted chains and composite lifts

@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-exchange.html">5 交換の恒等式</a></div>
 <h2 id="sec:ex-words"><span class="secno" data-lv="1">5.1</span> 言葉と文字</h2>
 <p><span class="anchor"></span></p>
-<p>フォルダの最初のファイル（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/Setup.lean"><span class="src">New/Determinant/Exchange/Setup.lean</span></a>）の冒頭に、言葉と文字の表がある。この章も、それに合わせる。</p>
+<p>フォルダの最初のファイル（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Exchange/Setup.lean"><span class="src">New/Exchange/Setup.lean</span></a>）の冒頭に、言葉と文字の表がある。この章も、それに合わせる。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -63,11 +63,11 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">分岐したテータ積分</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/Setup.lean#L71"><code>ramifiedThetaIntegral</code></a>（大きい側）と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/EquivariantDifference.lean#L47"><code>conjugateRamifiedThetaIntegral</code></a>（小さい側）。前は <code>thetaLarge</code>、<code>thetaSmall</code> と呼んでいた。「大小」は階数の大小ではなく、有限の関数を読む場所（分岐する素点か、その共役か）と指標の約束の違いである</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Exchange/Setup.lean#L71"><code>ramifiedThetaIntegral</code></a>（大きい側）と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Exchange/EquivariantDifference.lean#L47"><code>conjugateRamifiedThetaIntegral</code></a>（小さい側）。前は <code>thetaLarge</code>、<code>thetaSmall</code> と呼んでいた。「大小」は階数の大小ではなく、有限の関数を読む場所（分岐する素点か、その共役か）と指標の約束の違いである</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">正規化した等しい階数の周期</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/LargeTriple.lean#L432"><code>normalizedEqualRankPeriod</code></a>。等しい階数のテータ積分の絶対値の二乗を、<span class="math inline">\(L\)</span> 値の積で割ったもの。前は <code>equalRankThetaRatio</code></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Exchange/LargeTriple.lean#L432"><code>normalizedEqualRankPeriod</code></a>。等しい階数のテータ積分の絶対値の二乗を、<span class="math inline">\(L\)</span> 値の積で割ったもの。前は <code>equalRankThetaRatio</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -76,7 +76,7 @@
 <ul>
 <li><p><strong>大きい側、小さい側</strong>：共通の空間 <span class="math inline">\(W\)</span> の相手になる二つの空間 <span class="math inline">\(V\)</span>、<span class="math inline">\(V&#39;\)</span> の、次元の大小（<span class="math inline">\(\dim V \ge \dim V&#39;\)</span>）。どちらの側も、相手の群の上で積分して、<span class="math inline">\(U(W)\)</span> の上の関数を作る。持ち上げの向きは、両方とも「相手から <span class="math inline">\(W\)</span> へ」である。</p></li>
 <li><p><strong>塔を上がる、下りる</strong>：空間に双曲平面を足す、除く、という操作（段 1、段 2 と、無限素点のベクトルの作り方）。これは、テータ持ち上げではない。上の段と下の段のテータ積分は、定数項を取る操作で結ばれる。</p></li>
-<li><p><strong>出口 1 の「上げて、下ろす」</strong>：<span class="math inline">\(W_1\)</span> から <span class="math inline">\(V\)</span> へ、<span class="math inline">\(V\)</span> から <span class="math inline">\(W_2\)</span> へ、という二つのテータ持ち上げの合成。二つとも、テータ持ち上げである（Lean では、片方が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLiftCore.lean#L237"><code>pairLift</code></a>、もう片方が、同じ核を逆向きに積分する <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Seesaw.lean#L199"><code>pairTransposedLift</code></a>）。Lean の注釈は、次元の大きい <span class="math inline">\(V\)</span> を通る道を up、小さい <span class="math inline">\(V&#39;\)</span> を通る道を down と呼ぶ。</p></li>
+<li><p><strong>出口 1 の「上げて、下ろす」</strong>：<span class="math inline">\(W_1\)</span> から <span class="math inline">\(V\)</span> へ、<span class="math inline">\(V\)</span> から <span class="math inline">\(W_2\)</span> へ、という二つのテータ持ち上げの合成。二つとも、テータ持ち上げである（Lean では、片方が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/HeckeValues/CharacterLiftCore.lean#L237"><code>pairLift</code></a>、もう片方が、同じ核を逆向きに積分する <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Seesaw.lean#L199"><code>pairTransposedLift</code></a>）。Lean の注釈は、次元の大きい <span class="math inline">\(V\)</span> を通る道を up、小さい <span class="math inline">\(V&#39;\)</span> を通る道を down と呼ぶ。</p></li>
 </ul>
 
 <div class="pager"><span><a href="ch-exchange.html">← 5 交換の恒等式</a></span><span><a href="sec-ex-lifts.html">5.2 テータ核、保型形式の持ち上げ、指標の持ち上げ →</a></span></div></main></div></body></html>

@@ -1,6 +1,6 @@
 module
 
-public import New.Reduction.OneSidedBound
+public import New.OneSidedBound
 
 /-!
 # From non-vanishing in Re s > 1/2 to zeros on the critical line

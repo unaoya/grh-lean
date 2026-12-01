@@ -1,0 +1,32 @@
+module
+
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import New.PoincareMap.BesselFunctions.Basic.BesselBasic
+
+/-!
+# Invariance of the frame discriminant
+
+The frame discriminant is unchanged under left and right multiplication by the unipotent group
+`besselU`.
+-/
+
+@[expose] public section
+
+namespace New
+
+open Matrix
+
+variable {𝔰 : Shape}
+
+/-- For `u` and `u'` in the unipotent group `besselU`, the quantity `New.frameDisc N`, that is
+`|D_{ϱ+1}|² - N² |D_ϱ|²` in the leading minors `D_l`, of the frame Gram matrix is the same for
+`u⁻¹ γ u'` as for `γ`. -/
+lemma Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU {F : Type} [CommRing F] [StarRing F]
+    {T : 𝔰.Form F} {γ u u' : T.G} (hu : u ∈ besselU) (hu' : u' ∈ besselU) (N : F) :
+    frameDisc N (T.frameGram (u⁻¹ * γ * u').val) = frameDisc N (T.frameGram γ) := by
+  -- The determinant is the last of the leading minors.
+  have h_det : det (T.frameGram (u⁻¹ * γ * u').val) = det (T.frameGram γ) :=
+    leadingMinor_frameGram_besselU_mul hu hu' ⊤
+  simp only [frameDisc, h_det, leadingMinor_frameGram_besselU_mul hu hu']
+
+end New

@@ -1,6 +1,8 @@
 module
 
+public import New.Setting.Divisibility.AdmissibleData
 public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.Divisibility.JetExponent
 public import New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem
 
 /-!

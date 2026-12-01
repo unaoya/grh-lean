@@ -49,27 +49,27 @@ A と B を両方外すと：New 10、Lib 313 減る（主な Lib：Lib.Weil.Mix
 
 ## 辞書を使う宣言
 
-直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.Derivatives.Vacuum.Divisibility）、`New.Parameters.norm_jet_jetSeries_le_one`（New.Derivatives.Vacuum.Divisibility）
+直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.JetEstimates.Vacuum.Divisibility）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Vacuum.Divisibility）
 
 辞書に依存する宣言の数（逆向きの閉包）：86（New 86）。
 
 | モジュール | 依存する宣言 |
 |---|---:|
-| New.OneLift.ComparisonOperator.GluingMaps | 11 |
-| New.OneLift.ComparisonHeights.LiftVolumeHeight | 8 |
-| New.OneLift.HeckeValues.AlgebraicPartIntegrality | 6 |
-| New.OneLift.HeckeValues.TwistedValueHeights | 6 |
+| New.LowerBound.ComparisonOperator.GluingMaps | 11 |
+| New.LowerBound.ComparisonHeights.LiftVolumeHeight | 8 |
+| New.JetEstimates.AlgebraicPartIntegrality | 6 |
+| New.LowerBound.HeckeValues.TwistedValueHeights | 6 |
 | New.UpperBound.Divisibility.LocalDivisibility | 6 |
-| New.Derivatives.Vacuum.Divisibility | 5 |
+| New.JetEstimates.Vacuum.Divisibility | 5 |
 | Main | 5 |
 | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
-| New.Determinant.AuxiliaryForms.SpanningForms | 4 |
-| New.Congruences.Selmer.ClassSums | 4 |
-| New.Reduction.OneSidedBound | 4 |
-| New.Congruences.FitTwistsExist | 3 |
-| New.Determinant.Twist.LongForms | 3 |
+| New.LowerBound.AuxiliaryForms.SpanningForms | 4 |
+| New.GoodTwists.Selmer.ClassSums | 4 |
+| New.OneSidedBound | 4 |
+| New.GoodTwists.FitTwistsExist | 3 |
+| New.LowerBound.Twist.LongForms | 3 |
 | New.UpperBound.Divisibility.ValuationAtLevel | 3 |
-| New.UpperBound.Kernels.ThetaLiftGauge | 3 |
+| New.JetEstimates.Kernels.ThetaLiftGauge | 3 |
 
 直接の利用者を使う宣言：
 

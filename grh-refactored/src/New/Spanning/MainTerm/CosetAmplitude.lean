@@ -1,6 +1,6 @@
 module
 
-public import New.Spanning.MainTerm.FillingLevelData
+public import New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelData
 public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 
 /-!

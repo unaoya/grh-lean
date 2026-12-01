@@ -48,7 +48,7 @@
 </div>
 <p><strong>依存の形。</strong>数学としては一直線である：段 1 の出口が段 2 の入力になり、段 1 と段 2 の出口が段 3 の入力になる。しかし、Lean の宣言の依存は一直線ではない。三つの段は、<strong>互いを使わない、並んだ三本の枝</strong>で、最後に定理 <a class="ref" href="sec-gt-shape.html#thm:oneprime">11.7</a> の証明の中で、初めてつながる。各段の定理が、前の段の出口を「仮定」として受け取る形で述べられているからである。</p>
 <ul>
-<li><p>段 2 の定理は、「条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean#L436"><code>IsMainSummandLike</code></a> を満たす、任意の有限個のガロア表現」について述べてある。それらが保型形式から来ることは使わない。</p></li>
+<li><p>段 2 の定理は、「条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean#L440"><code>IsMainSummandLike</code></a> を満たす、任意の有限個のガロア表現」について述べてある。それらが保型形式から来ることは使わない。</p></li>
 <li><p>段 3 の定理は、「分岐が小さい、任意のひねり」と「主成分があって、そのひねりのセルマー群が短い」ことを仮定に取る。ひねりがどう作られたかは使わない。</p></li>
 </ul>
 <p>宣言の依存を数えた（印 <code>snap-20261201-2</code>。各段の出口の定理が使う、<span class="sans-serif">New</span> の中の宣言の数。段 3 は、二つの場合の定理を合わせたもの）。</p>

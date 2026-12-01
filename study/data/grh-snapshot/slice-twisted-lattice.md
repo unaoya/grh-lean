@@ -5,7 +5,7 @@
 ## 1. 名前空間の宣言
 
 - 宣言 38（定義 19、定理 19）
-- ファイル：`New.Reduction.Lattices.TwistedLattice` 38
+- ファイル：`New.Lattice.TwistedLattice` 38
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IndexLe`、`·IsAllowed`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·eliminationMatrix`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·integralVectors`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -40,10 +40,10 @@
 
 | 宣言 | 種類 | モジュール | 主張に現れる定義 | ★ |
 |---|---|---|---|---|
-| `Data.integral_forms_long` | thm | New.Determinant.Twist.LongForms | `·CovolumeLe`、`·IndexLe` | ★ |
-| `Data.volume_targetLattice` | thm | New.Determinant.Twist.TargetLatticeVolume | `·volume` |  |
-| `Data.indexLe_normalizedPoincare` | thm | New.Reduction.TheoremA | `·IndexLe` | ★ |
-| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.Reduction.TheoremA | `·IndexLe` | ★ |
+| `Data.integral_forms_long` | thm | New.LowerBound.Twist.LongForms | `·CovolumeLe`、`·IndexLe` | ★ |
+| `Data.volume_targetLattice` | thm | New.LowerBound.Twist.TargetLatticeVolume | `·volume` |  |
+| `Data.indexLe_normalizedPoincare` | thm | New.UpperBound.TheoremA | `·IndexLe` | ★ |
+| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.UpperBound.TheoremA | `·IndexLe` | ★ |
 
 ## 4. 入口の宣言ごとの閉包
 

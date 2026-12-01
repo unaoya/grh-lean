@@ -14,46 +14,46 @@
 
 | 定理 | モジュール | 役割 |
 |---|---:|---:|
-| `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.exists_le_finrank_iSup_map_goodPoincare` | New.Reduction.EnoughForms | 上界の根 |
-| `New.Data.hasGap_signsY_paramW` | New.UpperBound.Objects.TargetParameter | 共有（上界・下界） |
-| `New.Data.hasLogBound_add` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.hasLogBound_f` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.hasLogBound_mul` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.indexLe_normalizedPoincare` | New.Reduction.TheoremA | 上界の根 |
-| `New.Data.integral_forms_long` | New.Determinant.Twist.LongForms | 下界の根 |
-| `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.mainAmount_nonneg` | New.UpperBound.Size.PrimeSums | 推論の段だけ |
-| `New.Data.normSqAt_targetLattice` | New.Determinant.Twist.TargetLatticeCore | 共有（下界） |
-| `New.Data.range_normalizedPoincare` | New.Reduction.NormalizedPoincare | 推論の段だけ |
-| `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 共有（上界・下界） |
-| `New.Data.span_short_integralRamified_eq_top` | New.Reduction.TheoremA | 上界の根 |
-| `New.Data.targetDim_pos` | New.Reduction.NearIsometry | 共有（上界） |
-| `New.TwistedLattice.IndexLe.mono` | New.Reduction.Lattices.TwistedLattice | 推論の段だけ |
-| `New.TwistedLattice.covolumeLe_of_normSqAt_le` | New.Reduction.Lattices.TwistedLattice | 共有（下界） |
+| `New.Data.HasLogBound.pos` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.exists_le_finrank_iSup_map_goodPoincare` | New.Spanning.EnoughForms | 上界の根 |
+| `New.Data.hasGap_signsY_paramW` | New.YoungDiagram.TargetParameter | 共有（上界・下界） |
+| `New.Data.hasLogBound_add` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.hasLogBound_f` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.hasLogBound_mul` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.indexLe_normalizedPoincare` | New.UpperBound.TheoremA | 上界の根 |
+| `New.Data.integral_forms_long` | New.LowerBound.Twist.LongForms | 下界の根 |
+| `New.Data.le_constantBound` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.SizePrimeSums | 推論の段だけ |
+| `New.Data.normSqAt_targetLattice` | New.ThetaLift.TargetLattice | 共有（下界） |
+| `New.Data.range_normalizedPoincare` | New.UpperBound.NormalizedPoincare | 推論の段だけ |
+| `New.Data.scale_inequalities` | New.Setting.Magnitudes | 共有（上界・下界） |
+| `New.Data.span_short_integralRamified_eq_top` | New.UpperBound.TheoremA | 上界の根 |
+| `New.Data.targetDim_pos` | New.PoincareMap.NearIsometry.ReductionNearIsometry | 共有（上界） |
+| `New.TwistedLattice.IndexLe.mono` | New.Lattice.TwistedLattice | 推論の段だけ |
+| `New.TwistedLattice.covolumeLe_of_normSqAt_le` | New.Lattice.TwistedLattice | 共有（下界） |
 
 ### 推論の段だけが使う宣言（上界・下界の閉包の外）
 
 | 宣言 | モジュール | 種類 | 使う（この中の） |
 |---|---:|---:|---:|
-| `New.Data.card_aPlaces` | New.UpperBound.Size.PrimeSums | thm | `Parameters.card_placeClass_eq_one_eq_towerDeg` |
-| `New.Data.directionAmount_mem_Icc` | New.UpperBound.Size.PrimeSums | thm | `card_aPlaces`、`jetSize_sub_primeSum_mem_Icc`、`towerDeg_le_card_bPlaces_mul` |
-| `New.Data.jetSize_sub_primeSum_mem_Icc` | New.UpperBound.Size.PrimeSums | thm | `primeSum_mem_Icc` |
-| `New.Data.lambdaKResidueClass_mul_posPart_le_ite` | New.UpperBound.Size.PrimeSums | thm | `lambdaKResidueClass_le_two_mul_vonMangoldt` |
-| `New.Data.le_mainAmount` | New.UpperBound.Size.PrimeSums | thm | `card_aPlaces`、`directionAmount_mem_Icc` |
-| `New.Data.mainAmount_nonneg` | New.UpperBound.Size.PrimeSums | thm | `le_mainAmount` |
-| `New.Data.primeSum_le` | New.UpperBound.Size.PrimeSums | thm | `lambdaKResidueClass_mul_posPart_le_ite`、`sum_vonMangoldt_div_le` |
-| `New.Data.primeSum_mem_Icc` | New.UpperBound.Size.PrimeSums | thm | `primeSum_le`、`lambdaKResidueClass_nonneg` |
-| `New.Data.range_normalizedPoincare` | New.Reduction.NormalizedPoincare | thm | — |
-| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Reduction.Data.AdmissibleDataCore | thm | — |
-| `New.Parameters.card_placeClass_eq_one_eq_towerDeg` | New.Reduction.Data.FieldsAndPlaces | thm | — |
-| `New.TwistedLattice.IndexLe.mono` | New.Reduction.Lattices.TwistedLattice | thm | — |
-| `New.lambdaKResidueClass_le_two_mul_vonMangoldt` | New.Reduction.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
-| `New.lambdaKResidueClass_nonneg` | New.Reduction.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
-| `New.one_sub_chiK_mem_Icc` | New.Reduction.Zeros.PrimeError | thm | — |
-| `New.star_inequality` | New.Reduction.MainInequality | thm | `mainAmount_nonneg`、`range_normalizedPoincare`、`TwistedLattice.IndexLe.mono` |
-| `New.sum_vonMangoldt_div_le` | New.Reduction.Zeros.PrimeError | thm | — |
+| `New.Data.card_aPlaces` | New.NumberTheory.Size.SizePrimeSums | thm | `Parameters.card_placeClass_eq_one_eq_towerDeg` |
+| `New.Data.directionAmount_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `card_aPlaces`、`jetSize_sub_primeSum_mem_Icc`、`towerDeg_le_card_bPlaces_mul` |
+| `New.Data.jetSize_sub_primeSum_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `primeSum_mem_Icc` |
+| `New.Data.lambdaKResidueClass_mul_posPart_le_ite` | New.NumberTheory.Size.SizePrimeSums | thm | `lambdaKResidueClass_le_two_mul_vonMangoldt` |
+| `New.Data.le_mainAmount` | New.NumberTheory.Size.SizePrimeSums | thm | `card_aPlaces`、`directionAmount_mem_Icc` |
+| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.SizePrimeSums | thm | `le_mainAmount` |
+| `New.Data.primeSum_le` | New.NumberTheory.Size.SizePrimeSums | thm | `lambdaKResidueClass_mul_posPart_le_ite`、`sum_vonMangoldt_div_le` |
+| `New.Data.primeSum_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `primeSum_le`、`lambdaKResidueClass_nonneg` |
+| `New.Data.range_normalizedPoincare` | New.UpperBound.NormalizedPoincare | thm | — |
+| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Setting.AdmissibleDataCore | thm | — |
+| `New.Parameters.card_placeClass_eq_one_eq_towerDeg` | New.Setting.FieldsAndPlaces | thm | — |
+| `New.TwistedLattice.IndexLe.mono` | New.Lattice.TwistedLattice | thm | — |
+| `New.lambdaKResidueClass_le_two_mul_vonMangoldt` | New.NumberTheory.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
+| `New.lambdaKResidueClass_nonneg` | New.NumberTheory.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |
+| `New.one_sub_chiK_mem_Icc` | New.NumberTheory.Zeros.PrimeError | thm | — |
+| `New.star_inequality` | New.MainInequality | thm | `mainAmount_nonneg`、`range_normalizedPoincare`、`TwistedLattice.IndexLe.mono` |
+| `New.sum_vonMangoldt_div_le` | New.NumberTheory.Zeros.PrimeError | thm | — |
 
 ### 図
 

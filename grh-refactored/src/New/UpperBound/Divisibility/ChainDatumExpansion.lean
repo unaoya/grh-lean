@@ -1,6 +1,11 @@
 module
 
+public import New.NumberTheory.Fields.ChosenPlaces.DivisibilityChosenPlaces
 public import New.UpperBound.Divisibility.ChainValuation
+public import New.Setting.Divisibility.AdmissibleData
+public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.Divisibility.JetExponent
+public import New.JetEstimates.Kernels.ThetaLiftGauge
 
 /-!
 # Two invariant sums of translates attached to a chain datum

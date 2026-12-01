@@ -32,12 +32,10 @@ Real.le_exp_log	mainproof.tex
 RiemannHypothesis	endgame-grh.tex
 RiemannZetaZerosOnLine	endgame-grh.tex
 _spec	mainproof.tex
-algForm_eq_algebraicForm	mainproof.tex
 c_P	data-roles.json
 completedRiemannZeta	endgame-grh.tex
 completedRiemannZeta_one_sub	endgame-grh.tex
 core_notes	twist-position.json
-enough_forms	mainproof.tex
 eventually_primeError_le_rpow	endgame-grh.tex
 exists_colengthDvd_gaugeLe_compositeLift	mainproof.tex
 exists_coprime_isTightFrame_sq	names.json
@@ -46,7 +44,6 @@ exists_fun_fin_finrank_span_eq	mainproof.tex
 exists_hasNormalForm	mainproof.tex
 exists_hasNormalForm_jetSeries	mainproof.tex
 exists_isThetaProduct_cmCurve_and_vacuumExpansion	mainproof.tex
-exists_le_finrank_iSup_range_normalizedPoincare	mainproof.tex
 exists_prod_twistedTranslate_eq_thetaProd_mul	names.json
 gain_p	quantities.json
 le_exp_log	mainproof.tex

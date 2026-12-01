@@ -28,57 +28,57 @@
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">列の高さは <span class="math inline">\(1\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(n_1\)</span>、<span class="math inline">\(n_2\)</span>、… だけ（<span class="math inline">\(n_j &lt; h &lt; n_{j+1}\)</span> の高さの列が無い）</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L266"><code>columnCount_eq_zero_of_mem_Ioo</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/ColumnLiftData.lean#L622"><code>isLiftWeight_columnCount</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L266"><code>columnCount_eq_zero_of_mem_Ioo</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/ColumnLiftData.lean#L648"><code>isLiftWeight_columnCount</code></a></td>
 <td style="text-align: left;"><strong>核が作れること。</strong>テータ核を作る条件（定義 <a class="ref" href="sec-youngtheta.html#def:liftweight">2.9</a>）そのもの。上の列の <span class="math inline">\(m\)</span> 本の持ち上げすべてで、同じヤング図形が使える</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">高さ <span class="math inline">\(n_j\)</span> の列の本数が、行列式のべきと指標の重さの差に合っている</td>
-<td style="text-align: left;">同じ補題の等式の部分、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L344"><code>weightX_eq</code></a></td>
+<td style="text-align: left;">同じ補題の等式の部分、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L344"><code>weightX_eq</code></a></td>
 <td style="text-align: left;">持ち上げた先の重さが、また同じヤング図形 <span class="math inline">\(\kappa_X\)</span> で書けること</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">高さ <span class="math inline">\(1\)</span> の列は a-place にだけ、ちょうど <span class="math inline">\(a\)</span> 本</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L233"><code>columnCount_one</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L233"><code>columnCount_one</code></a></td>
 <td style="text-align: left;">長い行。大きさでは <span class="math inline">\(\#\Phi_a\cdot s_\infty(a)\)</span>、整除性では <span class="math inline">\(s_p(a, \tau)\)</span> と衝突、そして rem。源の保型形式の重さが <span class="math inline">\(a\)</span> 次の対称冪になる</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">高さ <span class="math inline">\(k\)</span> の列が約 <span class="math inline">\(w(\tau)\)</span> 本：高さ <span class="math inline">\(n_{j+1}\)</span> 未満で <span class="math inline">\(1\)</span> 以外の高さの列について、箱の数 <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> は <span class="math inline">\(k\,w(\tau) \le \mathrm{box}^{(j)}_\tau \le k\,w(\tau) + x^{60}\)</span>、列の数 <span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> は <span class="math inline">\(w(\tau) + x^{60}\)</span> 以下</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L194"><code>mul_weight_le_lowBoxes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L223"><code>lowBoxes_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L207"><code>lowColumns_le</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L195"><code>mul_weight_le_lowBoxes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L224"><code>lowBoxes_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L208"><code>lowColumns_le</code></a></td>
 <td style="text-align: left;">短い行。「衝突だけが失う」（定理 <a class="ref" href="sec-sfinjet.html#thm:claim3">1.43</a>）の証明の中心。列と箱の数を、重さ <span class="math inline">\(w(\tau)\)</span> に直せる。main が出る</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">行の長さを、主な長さと余りに分けられる：<span class="math inline">\(\ell_{\tau,i} \le \ell^{\mathrm{main}}_{\tau,i} + \ell^{\mathrm{slack}}_i\)</span></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/SizeEstimatesBounds.lean#L62"><code>diagramWeight_le_rowMainLength_add_rowSlack</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanBounds.lean#L216"><code>sum_range_jetSize_add_eq</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/Estimates.lean#L62"><code>diagramWeight_le_rowMainLength_add_rowSlack</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L216"><code>sum_range_jetSize_add_eq</code></a></td>
 <td style="text-align: left;">大きさの勘定。行ごとの <span class="math inline">\(s_\infty\)</span> の和が、主要部と余りに分かれる</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">高い列は、各高さに <span class="math inline">\(\Delta - (t+1)\)</span> 本で、少ない</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L64"><code>columnCount_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L245"><code>cast_columnCount_n_succ</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L64"><code>columnCount_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L245"><code>cast_columnCount_n_succ</code></a></td>
 <td style="text-align: left;">余りが小さいこと。大きさでは余りの費用、整除性では誤差に収まる</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">源の空間 <span class="math inline">\(X_0\)</span> で見える箱（高さ <span class="math inline">\(k\)</span> 未満の列の箱）は、各素点で <span class="math inline">\(a\)</span> 個以下：<span class="math inline">\(\sum_{h &lt; k}h\,\kappa_{X,\tau}(h) \le a\)</span></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumnBounds.lean#L210"><code>sum_height_mul_columnCount_le</code></a></td>
-<td style="text-align: left;">源の保型形式の空間が、短い形式で張られること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortForms.lean#L205"><code>span_isShort_eq_top</code></a>）と、源の形式の基底の次数の平均の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L67"><code>mul_sumDegreeOf_le</code></a>）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L210"><code>sum_height_mul_columnCount_le</code></a></td>
+<td style="text-align: left;">源の保型形式の空間が、短い形式で張られること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/ShortForms.lean#L205"><code>span_isShort_eq_top</code></a>）と、源の形式の基底の次数の平均の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L114"><code>mul_sumDegreeOf_le</code></a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> への制限で、高さを保つ列と、一つ下がる列に分かれる</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L497"><code>keptColumns_le_columnCount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L83"><code>columnsY</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L497"><code>keptColumns_le_columnCount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L83"><code>columnsY</code></a></td>
 <td style="text-align: left;">上の反復持ち上げの値を <span class="math inline">\(Y_m\)</span> に制限した先の重さ <span class="math inline">\(\kappa_Y\)</span> が決まる。シーソー恒等式の両側が同じ重さになる</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <ul>
-<li><p>4 の <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L50"><code>lowBoxes</code></a>、<span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>（記号は定義 <a class="ref" href="sec-perliftdiv.html#rows:def:lowcols">3.10</a>。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean"><span class="src">New/UpperBound/Divisibility/JetExponent.lean</span></a>）。</p></li>
-<li><p>8 の <span class="math inline">\(\kappa_Y\)</span> は、<span class="math inline">\(\kappa_{Y,\tau}(h) = \kappa^{\mathrm{kept}}(h) + \bigl(\kappa_{X,\tau}(h+1) - \kappa^{\mathrm{kept}}(h+1)\bigr)\)</span> で、<span class="math inline">\(\kappa^{\mathrm{kept}}(h)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L77"><code>keptColumns</code></a>。素点 <span class="math inline">\(\tau\)</span> によらない）は、<span class="math inline">\(h \ge k\)</span>、<span class="math inline">\(h \equiv k \bmod t+1\)</span> のとき <span class="math inline">\(\lfloor\Delta/2\rfloor - \lfloor(t+1)/2\rfloor\)</span> に当たる数（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L218"><code>reducedHalfGap</code></a>。注釈による）、それ以外で <span class="math inline">\(0\)</span> である。</p></li>
+<li><p>4 の <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L51"><code>lowBoxes</code></a>、<span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L46"><code>lowColumns</code></a>（記号は定義 <a class="ref" href="sec-perliftdiv.html#rows:def:lowcols">3.10</a>。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean"><span class="src">New/UpperBound/Divisibility/JetExponent.lean</span></a>）。</p></li>
+<li><p>8 の <span class="math inline">\(\kappa_Y\)</span> は、<span class="math inline">\(\kappa_{Y,\tau}(h) = \kappa^{\mathrm{kept}}(h) + \bigl(\kappa_{X,\tau}(h+1) - \kappa^{\mathrm{kept}}(h+1)\bigr)\)</span> で、<span class="math inline">\(\kappa^{\mathrm{kept}}(h)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights.lean#L77"><code>keptColumns</code></a>。素点 <span class="math inline">\(\tau\)</span> によらない）は、<span class="math inline">\(h \ge k\)</span>、<span class="math inline">\(h \equiv k \bmod t+1\)</span> のとき <span class="math inline">\(\lfloor\Delta/2\rfloor - \lfloor(t+1)/2\rfloor\)</span> に当たる数（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/AdmissibleDataCore.lean#L218"><code>reducedHalfGap</code></a>。注釈による）、それ以外で <span class="math inline">\(0\)</span> である。</p></li>
 </ul>
 <p>性質は、二種類に分かれる。</p>
 <ul>
@@ -120,6 +120,6 @@
 </table></div>
 </div>
 <p>同じ性質が、一方では<strong>行</strong>の長さについての和（<span class="math inline">\(s_\infty\)</span>）として、もう一方では<strong>ヤング図形の列</strong>と箱の数についての式（予測 <span class="math inline">\(D_p\)</span>）として読まれる。① が行の言葉、③ が列の言葉で書かれている、という違いに対応する。</p>
-<p>ポアンカレ写像の定義（<a class="ref" href="ch-poincare.html#ch:poincare">9</a> 章）と定理 B の側にも、入口が一つある。ヤング図形 <span class="math inline">\(\kappa_X\)</span> から決まるデータが、空間 <span class="math inline">\(Y_0\)</span> に「合う」ことを述べる定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Unfolding/FillingAdmissible.lean#L90"><code>filling_fits</code></a>）で、これを使う宣言は、すべて、ポアンカレ写像と定理 B のフォルダ（<span class="src">New/Spanning</span>）にある。中身は読んでいない。</p>
+<p>ポアンカレ写像の定義（<a class="ref" href="ch-poincare.html#ch:poincare">9</a> 章）と定理 B の側にも、入口が一つある。ヤング図形 <span class="math inline">\(\kappa_X\)</span> から決まるデータが、空間 <span class="math inline">\(Y_0\)</span> に「合う」ことを述べる定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/PoincareSeries/FillingAdmissible.lean#L152"><code>filling_fits</code></a>）で、これを使う宣言は、すべて、ポアンカレ写像と定理 B のフォルダ（<span class="src">New/Spanning</span>）にある。中身は読んでいない。</p>
 
 <div class="pager"><span><a href="sec-youngc.html">← 2.2 Alpöge の証明のヤング図形</a></span><span><a href="young-sec-formweight.html">2.4 保型形式の重さ：定値の場合と、定値でない場合 →</a></span></div></main></div></body></html>

@@ -1,7 +1,0 @@
-module
-
-public import New.Determinant.Multiplicities.GoodFormMultiplicities
-public import New.Determinant.Multiplicities.EqualMultiplicitiesCore
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.Determinant.Multiplicities.LiftHeckePolynomials

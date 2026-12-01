@@ -8,31 +8,31 @@
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Data.le_constantBound` | New.Reduction.Data.Magnitudes | 227 | 0 | 227 | 214 | 1495 | 1495 |
-| `New.Data.scale_inequalities` | New.Reduction.Data.Magnitudes | 226 | 0 | 226 | 213 | 1494 | 1494 |
-| `New.Data.le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 138 | 0 | 138 | 137 | 1401 | 1401 |
-| `New.Data.m_eq_two_mul_varrho_add_two` | New.UpperBound.Objects.LiftRankIndices | 99 | 2 | 97 | 99 | 902 | 902 |
-| `New.Data.nat_le_of_hasLogBound` | New.Reduction.Data.Magnitudes | 97 | 3 | 94 | 92 | 1416 | 1416 |
-| `New.Data.r_add_one` | New.Reduction.Data.Magnitudes | 88 | 0 | 88 | 85 | 1292 | 1292 |
-| `New.Filling.N_prime` | New.Spanning.Unfolding.Setup | 73 | 0 | 73 | 68 | 781 | 781 |
-| `New.Data.k_pos` | New.Reduction.Data.Magnitudes | 73 | 0 | 73 | 73 | 1170 | 1170 |
-| `New.Filling.one_le_b` | New.Spanning.Unfolding.Setup | 66 | 0 | 66 | 66 | 237 | 237 |
-| `New.Data.k_even` | New.Reduction.Data.Magnitudes | 64 | 0 | 64 | 64 | 994 | 994 |
-| `New.Data.hundred_mul_m_le_k` | New.Reduction.Data.Magnitudes | 55 | 0 | 55 | 55 | 977 | 977 |
-| `New.Data.k_add_t_add_one_le_halfGap` | New.Reduction.Data.Magnitudes | 46 | 0 | 46 | 46 | 641 | 641 |
-| `New.Data.card_rowIndex` | New.Foundation.Objects.LabelsAndIndexTypesCore | 45 | 0 | 45 | 43 | 959 | 959 |
-| `New.Data.r_odd` | New.Reduction.Data.Magnitudes | 44 | 0 | 44 | 41 | 1292 | 1292 |
-| `New.Data.liftWeight_eq` | New.Reduction.Data.Magnitudes | 40 | 0 | 40 | 40 | 903 | 903 |
-| `New.Floors.IsCutBessel.toRealPlaceSizes` | New.Spanning.Archimedean.RealShells | 38 | 25 | 13 | 18 | 136 | 136 |
-| `New.Data.n_apply_zero` | New.Reduction.Data.AdmissibleDataCore | 37 | 0 | 37 | 37 | 1068 | 1068 |
-| `New.Data.k_le_r` | New.Reduction.Data.Magnitudes | 36 | 0 | 36 | 36 | 1145 | 1145 |
-| `New.Data.HasLogBound.pos` | New.Reduction.Data.Magnitudes | 34 | 0 | 34 | 31 | 1385 | 1385 |
-| `New.Filling.thousand_le_b` | New.Spanning.Unfolding.Setup | 32 | 0 | 32 | 32 | 229 | 229 |
-| `New.Filling.levelPrime_prime_and_ne` | New.Spanning.Unfolding.Setup | 29 | 0 | 29 | 26 | 727 | 727 |
-| `New.Data.t_odd` | New.Reduction.Data.Magnitudes | 28 | 0 | 28 | 28 | 810 | 810 |
-| `New.Parameters.isPrimitiveRoot_zeta` | New.Reduction.Data.FieldsAndPlaces | 28 | 0 | 28 | 24 | 2018 | 2018 |
-| `New.Data.card_X` | New.UpperBound.Objects.LiftRankIndices | 27 | 0 | 27 | 27 | 242 | 242 |
-| `New.Data.m_even` | New.Reduction.Data.Magnitudes | 25 | 0 | 25 | 23 | 1301 | 1301 |
+| `New.Data.le_constantBound` | New.Setting.Magnitudes | 227 | 0 | 227 | 214 | 1495 | 1495 |
+| `New.Data.scale_inequalities` | New.Setting.Magnitudes | 226 | 0 | 226 | 213 | 1494 | 1494 |
+| `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 138 | 0 | 138 | 137 | 1401 | 1401 |
+| `New.Data.m_eq_two_mul_varrho_add_two` | New.YoungDiagram.LiftRankIndices | 99 | 2 | 97 | 99 | 902 | 902 |
+| `New.Data.nat_le_of_hasLogBound` | New.Setting.Magnitudes | 97 | 3 | 94 | 92 | 1416 | 1416 |
+| `New.Data.r_add_one` | New.Setting.Magnitudes | 88 | 0 | 88 | 85 | 1292 | 1292 |
+| `New.Filling.N_prime` | New.PoincareMap.Terms.Setting.TermSetup | 73 | 0 | 73 | 68 | 781 | 781 |
+| `New.Data.k_pos` | New.Setting.Magnitudes | 73 | 0 | 73 | 73 | 1170 | 1170 |
+| `New.Filling.one_le_b` | New.PoincareMap.Terms.Setting.TermSetup | 66 | 0 | 66 | 66 | 237 | 237 |
+| `New.Data.k_even` | New.Setting.Magnitudes | 64 | 0 | 64 | 64 | 994 | 994 |
+| `New.Data.hundred_mul_m_le_k` | New.Setting.Magnitudes | 55 | 0 | 55 | 55 | 977 | 977 |
+| `New.Data.k_add_t_add_one_le_halfGap` | New.Setting.Magnitudes | 46 | 0 | 46 | 46 | 641 | 641 |
+| `New.Data.card_rowIndex` | New.YoungDiagram.LabelsAndIndexTypesCore | 45 | 0 | 45 | 43 | 959 | 959 |
+| `New.Data.r_odd` | New.Setting.Magnitudes | 44 | 0 | 44 | 41 | 1292 | 1292 |
+| `New.Data.liftWeight_eq` | New.Setting.Magnitudes | 40 | 0 | 40 | 40 | 903 | 903 |
+| `New.Floors.IsCutBessel.toRealPlaceSizes` | New.PoincareMap.LocalDensities.RealPlace.RealShells | 38 | 25 | 13 | 18 | 136 | 136 |
+| `New.Data.n_apply_zero` | New.Setting.AdmissibleDataCore | 37 | 0 | 37 | 37 | 1068 | 1068 |
+| `New.Data.k_le_r` | New.Setting.Magnitudes | 36 | 0 | 36 | 36 | 1145 | 1145 |
+| `New.Data.HasLogBound.pos` | New.Setting.Magnitudes | 34 | 0 | 34 | 31 | 1385 | 1385 |
+| `New.Filling.thousand_le_b` | New.PoincareMap.Terms.Setting.TermSetup | 32 | 0 | 32 | 32 | 229 | 229 |
+| `New.Filling.levelPrime_prime_and_ne` | New.PoincareMap.Terms.Setting.TermSetup | 29 | 0 | 29 | 26 | 727 | 727 |
+| `New.Data.t_odd` | New.Setting.Magnitudes | 28 | 0 | 28 | 28 | 810 | 810 |
+| `New.Parameters.isPrimitiveRoot_zeta` | New.Setting.FieldsAndPlaces | 28 | 0 | 28 | 24 | 2018 | 2018 |
+| `New.Data.card_X` | New.YoungDiagram.LiftRankIndices | 27 | 0 | 27 | 27 | 242 | 242 |
+| `New.Data.m_even` | New.Setting.Magnitudes | 25 | 0 | 25 | 23 | 1301 | 1301 |
 
 ### Lib の定理（instance を除く）：直接使う宣言の数の上位 25
 
@@ -75,11 +75,11 @@
 | `New.Shape.fintypeIndex` | Lib.General.Groups.BesselGroups | 2652 | 2493 | 159 | 2644 | 3664 | 3286 |
 | `New.instStarRing𝔸f` | Lib.Adelic.FiniteAdeles.Basic | 2605 | 1283 | 1322 | 2593 | 9122 | 4853 |
 | `New.Shape.decEqIndex` | Lib.General.Groups.BesselGroups | 2599 | 2423 | 176 | 2593 | 3071 | 2690 |
-| `New.Parameters.instFieldE` | New.Reduction.Data.FieldsAndPlaces | 2446 | 2068 | 378 | 2418 | 3283 | 3283 |
+| `New.Parameters.instFieldE` | New.Setting.FieldsAndPlaces | 2446 | 2068 | 378 | 2418 | 3283 | 3283 |
 | `New.isIntegral_rat` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1637 | 1159 | 478 | 1634 | 11185 | 6473 |
 | `New.instFieldΩ` | Lib.ClassField.GaloisActions.GaloisDefs | 1546 | 1481 | 65 | 1541 | 4957 | 3899 |
-| `New.Data.instNumberFieldE` | New.Reduction.Data.AdmissibleDataCore | 1543 | 1077 | 466 | 1539 | 2250 | 2250 |
-| `New.Parameters.instCMTypeE` | New.Reduction.Data.FieldsAndPlaces | 1529 | 1213 | 316 | 1525 | 3168 | 3168 |
+| `New.Data.instNumberFieldE` | New.Setting.AdmissibleDataCore | 1543 | 1077 | 466 | 1539 | 2250 | 2250 |
+| `New.Parameters.instCMTypeE` | New.Setting.FieldsAndPlaces | 1529 | 1213 | 316 | 1525 | 3168 | 3168 |
 | `New.instFieldResField` | Lib.Adelic.FiniteAdeles.Basic | 1457 | 917 | 540 | 1449 | 10076 | 5094 |
 | `New.CMType.toPlaceEmbedding` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1310 | 573 | 737 | 1310 | 8422 | 4763 |
 | `New.instDecidableEqInfinitePlace_lib` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1194 | 604 | 590 | 1194 | 6535 | 4286 |
@@ -89,7 +89,7 @@
 | `New.instMeasurableSpaceMatrix_lib` | Lib.General.Groups.CongruenceSubgroups | 1125 | 728 | 397 | 1123 | 5121 | 3630 |
 | `New.instNormedAddCommGroup𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1119 | 834 | 285 | 1079 | 2041 | 1225 |
 | `New.instNormedSpaceComplex𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1109 | 824 | 285 | 1071 | 2039 | 1225 |
-| `New.Data.instIsCMFieldE` | New.Reduction.Data.AdmissibleDataCore | 1082 | 774 | 308 | 1082 | 1959 | 1959 |
+| `New.Data.instIsCMFieldE` | New.Setting.AdmissibleDataCore | 1082 | 774 | 308 | 1082 | 1959 | 1959 |
 | `New.instInvolutiveStarFinPlace` | Lib.General.NumberTheory.FinitePlaces | 864 | 346 | 518 | 862 | 7764 | 4854 |
 | `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 805 | 635 | 170 | 770 | 2768 | 2066 |
 | `New.SemilocalField.toCommRing` | Lib.Adelic.SemilocalAnalysis.LocalFactors | 712 | 597 | 115 | 688 | 1020 | 739 |
@@ -98,31 +98,31 @@
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Parameters` | New.Reduction.Data.FieldsAndPlaces | 3366 | 3365 | 1 | 3306 | 3386 | 3386 |
-| `New.Data` | New.Reduction.Data.AdmissibleDataCore | 2850 | 2849 | 1 | 2775 | 2871 | 2871 |
-| `New.Data.towerExp` | New.Reduction.Data.AdmissibleDataCore | 2154 | 1783 | 371 | 2129 | 2649 | 2649 |
-| `New.Data.E` | New.Reduction.Data.AdmissibleDataCore | 2040 | 1707 | 333 | 2033 | 2470 | 2470 |
-| `New.Filling` | New.Spanning.Unfolding.Setup | 1406 | 1403 | 3 | 1256 | 1523 | 1523 |
-| `New.Data.Φ` | New.Reduction.Data.AdmissibleDataCore | 867 | 673 | 194 | 863 | 1787 | 1787 |
-| `New.Data.m` | New.Reduction.Data.AdmissibleDataCore | 834 | 550 | 284 | 829 | 2037 | 2037 |
-| `New.Data.t` | New.Reduction.Data.AdmissibleDataCore | 787 | 475 | 312 | 783 | 1891 | 1891 |
-| `New.Filling.G` | New.Spanning.Unfolding.Setup | 715 | 672 | 43 | 683 | 1064 | 1064 |
-| `New.Data.RowIndex` | New.Foundation.Objects.LabelsAndIndexTypesCore | 701 | 582 | 119 | 687 | 1203 | 1203 |
-| `New.Parameters.E` | New.Reduction.Data.FieldsAndPlaces | 653 | 427 | 226 | 624 | 3284 | 3284 |
-| `New.Parameters.d` | New.Reduction.Data.FieldsAndPlaces | 550 | 185 | 365 | 524 | 3368 | 3368 |
-| `New.Data.n` | New.Reduction.Data.AdmissibleDataCore | 540 | 342 | 198 | 538 | 1493 | 1493 |
-| `New.DescentPair.toLevelPlaces` | New.Foundation.Objects.AuxiliaryPair | 510 | 434 | 76 | 485 | 693 | 693 |
-| `New.Floors.PlaceData` | New.Spanning.Frames.Levels | 498 | 494 | 4 | 434 | 678 | 678 |
-| `New.Filling.Classes` | New.Spanning.Unfolding.Setup | 489 | 466 | 23 | 465 | 682 | 682 |
-| `New.DescentPair` | New.Foundation.Objects.AuxiliaryPair | 460 | 432 | 28 | 392 | 980 | 980 |
-| `New.Filling.ratMiddle` | New.Spanning.Unfolding.Setup | 456 | 250 | 206 | 442 | 1101 | 1101 |
-| `New.Data.InitIndex` | New.Foundation.Objects.LabelsAndIndexTypesCore | 408 | 295 | 113 | 401 | 1369 | 1369 |
-| `New.Parameters.q₀` | New.Reduction.Data.FieldsAndPlaces | 382 | 42 | 340 | 352 | 3381 | 3381 |
-| `New.Data.MFoldTwist` | New.Foundation.Fields.LevelAndTwists | 382 | 353 | 29 | 376 | 450 | 450 |
-| `New.Data.Twist.toTameChar` | New.Foundation.Fields.LevelAndTwists | 375 | 229 | 146 | 368 | 834 | 834 |
-| `New.Filling.GFin` | New.Spanning.Unfolding.Setup | 372 | 225 | 147 | 343 | 1009 | 1009 |
-| `New.Data.TameChar` | New.Foundation.Fields.LevelAndTwists | 368 | 325 | 43 | 347 | 1183 | 1183 |
-| `New.Filling.N` | New.Spanning.Unfolding.Setup | 365 | 193 | 172 | 340 | 1360 | 1360 |
+| `New.Parameters` | New.Setting.FieldsAndPlaces | 3366 | 3365 | 1 | 3306 | 3386 | 3386 |
+| `New.Data` | New.Setting.AdmissibleDataCore | 2850 | 2849 | 1 | 2775 | 2871 | 2871 |
+| `New.Data.towerExp` | New.Setting.AdmissibleDataCore | 2154 | 1783 | 371 | 2129 | 2649 | 2649 |
+| `New.Data.E` | New.Setting.AdmissibleDataCore | 2040 | 1707 | 333 | 2033 | 2470 | 2470 |
+| `New.Filling` | New.PoincareMap.Terms.Setting.TermSetup | 1406 | 1403 | 3 | 1256 | 1523 | 1523 |
+| `New.Data.Φ` | New.Setting.AdmissibleDataCore | 867 | 673 | 194 | 863 | 1787 | 1787 |
+| `New.Data.m` | New.Setting.AdmissibleDataCore | 834 | 550 | 284 | 829 | 2037 | 2037 |
+| `New.Data.t` | New.Setting.AdmissibleDataCore | 787 | 475 | 312 | 783 | 1891 | 1891 |
+| `New.Filling.G` | New.PoincareMap.Terms.Setting.TermSetup | 715 | 672 | 43 | 683 | 1064 | 1064 |
+| `New.Data.RowIndex` | New.YoungDiagram.LabelsAndIndexTypesCore | 701 | 582 | 119 | 687 | 1203 | 1203 |
+| `New.Parameters.E` | New.Setting.FieldsAndPlaces | 653 | 427 | 226 | 624 | 3284 | 3284 |
+| `New.Parameters.d` | New.Setting.FieldsAndPlaces | 550 | 185 | 365 | 524 | 3368 | 3368 |
+| `New.Data.n` | New.Setting.AdmissibleDataCore | 540 | 342 | 198 | 538 | 1493 | 1493 |
+| `New.DescentPair.toLevelPlaces` | New.ThetaLift.AuxiliaryPair | 510 | 434 | 76 | 485 | 693 | 693 |
+| `New.Floors.PlaceData` | New.PoincareMap.LocalDensities.Places.PlaceData | 498 | 494 | 4 | 434 | 678 | 678 |
+| `New.Filling.Classes` | New.PoincareMap.Terms.Setting.TermSetup | 489 | 466 | 23 | 465 | 682 | 682 |
+| `New.DescentPair` | New.ThetaLift.AuxiliaryPair | 460 | 432 | 28 | 392 | 980 | 980 |
+| `New.Filling.ratMiddle` | New.PoincareMap.Terms.Setting.TermSetup | 456 | 250 | 206 | 442 | 1101 | 1101 |
+| `New.Data.InitIndex` | New.YoungDiagram.LabelsAndIndexTypesCore | 408 | 295 | 113 | 401 | 1369 | 1369 |
+| `New.Parameters.q₀` | New.Setting.FieldsAndPlaces | 382 | 42 | 340 | 352 | 3381 | 3381 |
+| `New.Data.MFoldTwist` | New.NumberTheory.Fields.LevelAndTwists | 382 | 353 | 29 | 376 | 450 | 450 |
+| `New.Data.Twist.toTameChar` | New.NumberTheory.Fields.LevelAndTwists | 375 | 229 | 146 | 368 | 834 | 834 |
+| `New.Filling.GFin` | New.PoincareMap.Terms.Setting.TermSetup | 372 | 225 | 147 | 343 | 1009 | 1009 |
+| `New.Data.TameChar` | New.NumberTheory.Fields.LevelAndTwists | 368 | 325 | 43 | 347 | 1183 | 1183 |
+| `New.Filling.N` | New.PoincareMap.Terms.Setting.TermSetup | 365 | 193 | 172 | 340 | 1360 | 1360 |
 
 ### Lib の定義（instance を除く）：直接使う宣言の数の上位 25
 
@@ -172,12 +172,12 @@
 宣言の辺をまとめた辺で、ファイルの根 `Main`（`src/Main.lean`。どこからも import されない唯一のファイル）から何段で届くか。
 
 - ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：52、距離 4：136、距離 5：248、距離 6：244、距離 7：129、距離 8：59、距離 9：21、距離 10：36、距離 11：41、距離 12：9、距離 13：1
-- ディレクトリ：距離 0：1、距離 1：3、距離 2：10、距離 3：12、距離 4：4
+- ディレクトリ：距離 0：1、距離 1：3、距離 2：6、距離 3：15、距離 4：9、距離 5：4
 
 ディレクトリ（距離 1 と 2）：
 
-- 距離 1：`New.Reduction`、`Statements`、`New.Main`
-- 距離 2：`New.Spanning`、`Lib.Adelic`、`Lib.General`、`New.UpperBound`、`Lib.ClassField`、`New.Determinant`、`New.Foundation`、`New.Derivatives`、`Lib.GLn`、`Lib.Analytic`
+- 距離 1：`New.OneSidedBound`、`Statements`、`New.Main`
+- 距離 2：`Lib.General`、`New.NumberTheory`、`New.Setting`、`Lib.Analytic`、`New.Criterion`、`New.MainInequality`
 
 ## 4. 背骨：根から、閉包の一番大きい子をたどる
 
@@ -187,25 +187,25 @@
 |---:|---|---:|---|---:|---|
 | 0 | `riemannHypothesis` | 27827 | `New.grh` | 1 | New.Main 1 |
 | 1 | `New.grh` | 27825 | `New.eventually_primeRemainder_le_rpow` | 97 | Lib.Analytic.QuadraticTwist 35、Lib.Analytic.DirichletTheta 34、Lib.Analytic.PolyaVinogradov 9、Lib.Analytic.Landau 7 ほか |
-| 2 | `New.eventually_primeRemainder_le_rpow` | 27727 | `New.eventually_primeRemainder_natCast_le` | 3 | New.Reduction.OneSidedBound 3 |
-| 3 | `New.eventually_primeRemainder_natCast_le` | 27723 | `New.Data.primeRemainder_le` | 196 | New.Reduction.Data.Existence 123、Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth 18、Lib.Analytic.PrimeNumberTheorem.Primes 12、Lib.Analytic.PrimeNumberTheorem.Tauberian 12 ほか |
-| 4 | `New.Data.primeRemainder_le` | 27526 | `New.star_inequality` | 15 | New.UpperBound.Size.PrimeSums 10、New.Reduction.Zeros.PrimeError 4、New.Reduction.Data.FieldsAndPlaces 1 |
-| 5 | `New.star_inequality` | 27510 | `New.Data.integral_forms_long` | 2540 | New.UpperBound.Seesaw.EdgePairBounds 100、New.UpperBound.ElementaryDivisors.RootLemma 98、New.UpperBound.Seesaw.NeighbourLattice 94、New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem 77 ほか |
-| 6 | `New.Data.integral_forms_long` | 24969 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 1293 | New.Determinant.Chain.PathData 89、New.Determinant.AuxiliaryForms.Turns 82、New.Determinant.AuxiliaryForms.LastPath 70、New.Determinant.Chain.TriangleLifts 55 ほか |
-| 7 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 23675 | `New.exists_isRegularFamily` | 5892 | New.Spanning.Unfolding.Setup 146、New.OneLift.FalseLifts.BottomOfTowerCore 114、New.Spanning.Bessel.Basic 107、Lib.DiscreteSeries.Bruhat.FloorGroups 93 ほか |
-| 8 | `New.exists_isRegularFamily` | 17782 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 62 | New.Congruences.FitTwistsExist 10、New.Determinant.Twist.Statement 7、New.Foundation.Fields.LevelAndTwists 7、New.Reduction.Data.AdmissibleDataCore 6 ほか |
-| 9 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 17719 | `New.Selmer.denominatorLe_range_goodLift` | 3291 | New.Congruences.Selmer.SelmerData 76、Lib.CM.Sigma.ThetaSections 66、Lib.General.NumberTheory.GaussValuation 57、Lib.Weil.ThetaExpansions.ThetaDictionary 57 ほか |
+| 2 | `New.eventually_primeRemainder_le_rpow` | 27727 | `New.eventually_primeRemainder_natCast_le` | 3 | New.OneSidedBound 3 |
+| 3 | `New.eventually_primeRemainder_natCast_le` | 27723 | `New.Data.primeRemainder_le` | 196 | New.NumberTheory.Fields.DataExistence.Existence 123、Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth 18、Lib.Analytic.PrimeNumberTheorem.Primes 12、Lib.Analytic.PrimeNumberTheorem.Tauberian 12 ほか |
+| 4 | `New.Data.primeRemainder_le` | 27526 | `New.star_inequality` | 15 | New.NumberTheory.Size.SizePrimeSums 10、New.NumberTheory.Zeros.PrimeError 4、New.Setting.FieldsAndPlaces 1 |
+| 5 | `New.star_inequality` | 27510 | `New.Data.integral_forms_long` | 2540 | New.UpperBound.Seesaw.EdgePairEvaluation 100、New.UpperBound.ElementaryDivisors.RootLemma 98、New.UpperBound.Seesaw.NeighbourLattice 94、New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem 77 ほか |
+| 6 | `New.Data.integral_forms_long` | 24969 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 1293 | New.LowerBound.Chain.PathData 89、New.LowerBound.AuxiliaryForms.Turns 82、New.LowerBound.AuxiliaryForms.LastPath 70、New.LowerBound.Chain.TriangleLifts 55 ほか |
+| 7 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 23675 | `New.exists_isRegularFamily` | 5892 | New.PoincareMap.Terms.Setting.TermSetup 146、New.LowerBound.FalseLifts.BottomOfTowerCore 114、New.PoincareMap.BesselFunctions.Basic.BesselBasic 107、Lib.DiscreteSeries.Bruhat.FloorGroups 93 ほか |
+| 8 | `New.exists_isRegularFamily` | 17782 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 62 | New.GoodTwists.FitTwistsExist 10、New.GoodTwists.Statement 7、New.NumberTheory.Fields.LevelAndTwists 7、New.Setting.AdmissibleDataCore 6 ほか |
+| 9 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 17719 | `New.Selmer.denominatorLe_range_goodLift` | 3291 | New.GoodTwists.Selmer.SelmerData 76、Lib.CM.Sigma.ThetaSections 66、Lib.General.NumberTheory.GaussValuation 57、Lib.Weil.ThetaExpansions.ThetaDictionary 57 ほか |
 | 10 | `New.Selmer.denominatorLe_range_goodLift` | 14427 | `New.Selmer.denominatorLe_clearingBound` | 1035 | Lib.Adelic.TraceFormula.LineStabiliser 82、Lib.Adelic.TraceFormula.CoprimeFactors 57、Lib.DiscreteSeries.Character.WeylCharacterFormula 46、Lib.Adelic.TraceFormula.FibreIntegral 46 ほか |
-| 11 | `New.Selmer.denominatorLe_clearingBound` | 13391 | `New.Selmer.exists_operator_det_clearingBound` | 72 | Lib.GLn.Dual 32、New.Foundation.Objects.AuxiliaryPair 9、Lib.Weil.DualPair.Defs 7、Lib.GLn.SchurModule.GramMatrix 6 ほか |
-| 12 | `New.Selmer.exists_operator_det_clearingBound` | 13318 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 20 | Lib.GLn.SchurModule.TensorModel 4、Lib.Adelic.AutomorphicForms.PAdicGauge 4、New.Congruences.FirstOrder.TraceRelations 3、New.Congruences.FirstOrder.DenominatorBound 1 ほか |
-| 13 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 13297 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm` | 11 | Lib.General.Algebra.SeriesBounds 7、New.Congruences.FirstOrder.HeckeStrings 2、New.Congruences.FirstOrder.DenominatorBound 2 |
+| 11 | `New.Selmer.denominatorLe_clearingBound` | 13391 | `New.Selmer.exists_operator_det_clearingBound` | 72 | Lib.GLn.Dual 32、New.ThetaLift.AuxiliaryPair 9、Lib.Weil.DualPair.Defs 7、Lib.GLn.SchurModule.GramMatrix 6 ほか |
+| 12 | `New.Selmer.exists_operator_det_clearingBound` | 13318 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 20 | Lib.GLn.SchurModule.TensorModel 4、Lib.Adelic.AutomorphicForms.PAdicGauge 4、New.GoodTwists.FirstOrder.TraceRelations 3、New.GoodTwists.FirstOrder.DenominatorBound 1 ほか |
+| 13 | `New.Selmer.exists_operator_ellVal_le_liftValuationBound` | 13297 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm` | 11 | Lib.General.Algebra.SeriesBounds 7、New.GoodTwists.FirstOrder.HeckeStrings 2、New.GoodTwists.FirstOrder.DenominatorBound 2 |
 | 14 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm` | 13285 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 547 | Lib.LocalGL.Green.HallAlgebra 74、Lib.General.Groups.CharacterTheory 66、Lib.LocalGL.Shintani.CosetDescent 37、Lib.LocalGL.Green.TauFunctions 31 ほか |
-| 15 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 12737 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 1929 | Lib.PadicHodge.Kisin.Modules 93、New.Congruences.Lifting.ExponentLattices 83、Lib.PadicHodge.Kisin.FrameTheorem 81、New.Congruences.FirstOrder.RibetMatrices 69 ほか |
-| 16 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 10807 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 575 | New.Congruences.FirstOrder.KummerMaps 74、Lib.ClassField.GreenbergWiles.Relations 50、Lib.ClassField.GreenbergWiles.SelmerLevels 41、New.Congruences.FirstOrder.TrianglePrimes 38 ほか |
-| 17 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 10231 | `New.Selmer.eventually_exists_hasRootChain` | 79 | New.Reduction.Data.AdmissibleDataCore 15、New.Congruences.GaloisRepresentations.SelmerHypotheses 13、Lib.GaloisRep.TaylorWiles 12、Lib.ClassField.Local.ArtinMap 5 ほか |
-| 18 | `New.Selmer.eventually_exists_hasRootChain` | 10151 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 11 | New.Congruences.FirstOrder.HeckeStrings 6、Lib.GaloisRep.Main.AllRanks 3、Lib.GaloisRep.Main.SelmerModules 1、New.Congruences.GaloisRepresentations.SelmerHypotheses 1 |
+| 15 | `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 12737 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 1929 | Lib.PadicHodge.Kisin.Modules 93、New.GoodTwists.Lifting.ExponentLattices 83、Lib.PadicHodge.Kisin.FrameTheorem 81、New.GoodTwists.FirstOrder.RibetMatrices 69 ほか |
+| 16 | `New.Selmer.exists_taylorWilesPlaces_hasRootChain` | 10807 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 575 | New.GoodTwists.FirstOrder.KummerMaps 74、Lib.ClassField.GreenbergWiles.Relations 50、Lib.ClassField.GreenbergWiles.SelmerLevels 41、New.GoodTwists.FirstOrder.TrianglePrimes 38 ほか |
+| 17 | `New.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 10231 | `New.Selmer.eventually_exists_hasRootChain` | 79 | New.Setting.AdmissibleDataCore 15、New.GoodTwists.GaloisRepresentations.SelmerHypotheses 13、Lib.GaloisRep.TaylorWiles 12、Lib.ClassField.Local.ArtinMap 5 ほか |
+| 18 | `New.Selmer.eventually_exists_hasRootChain` | 10151 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 11 | New.GoodTwists.FirstOrder.HeckeStrings 6、Lib.GaloisRep.Main.AllRanks 3、Lib.GaloisRep.Main.SelmerModules 1、New.GoodTwists.GaloisRepresentations.SelmerHypotheses 1 |
 | 19 | `New.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 10139 | `New.Selmer.isRoot_hecke_chain` | 0 |  |
-| 20 | `New.Selmer.isRoot_hecke_chain` | 10138 | `New.Patching.Isotypic.attached_galRep` | 307 | Lib.CM.Sigma.Basic 64、New.Reduction.Data.FieldsAndPlaces 46、Lib.LocalGL.Iwahori.HeckeDegrees 26、New.Foundation.Fields.PrimeDecomposition 24 ほか |
+| 20 | `New.Selmer.isRoot_hecke_chain` | 10138 | `New.Patching.Isotypic.attached_galRep` | 307 | Lib.CM.Sigma.Basic 64、New.Setting.FieldsAndPlaces 46、Lib.LocalGL.Iwahori.HeckeDegrees 26、New.NumberTheory.Fields.PrimeDecomposition 24 ほか |
 | 21 | `New.Patching.Isotypic.attached_galRep` | 9830 | `New.Patching.Isotypic.exists_attached` | 2 | Lib.GaloisRep.Main.AllRanks 2 |
 | 22 | `New.Patching.Isotypic.exists_attached` | 9827 | `New.GaloisRep.sphericalCompat_std` | 9 | Lib.GaloisRep.Main.AllRanks 9 |
 | 23 | `New.GaloisRep.sphericalCompat_std` | 9817 | `_private.Lib.GaloisRep.Main.AllRanks.0.New.GaloisRep.exists_attached_mul_prod_X_sub_C` | 38 | Lib.ClassField.HeckeCharacter.Basic 28、Lib.GaloisRep.Main.AllRanks 8、Lib.GaloisRep.Main.AttachedRepresentations 1、Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations 1 |
@@ -269,29 +269,29 @@
 
 <details><summary>段 2 `New.eventually_primeRemainder_le_rpow` で新しく加わる 3 宣言</summary>
 
-- thm `New.dvd_two_mul_succ_and_not_dvd_succ`（New.Reduction.OneSidedBound）
-- thm `New.natFloor_rpow_le_two_mul_rpow`（New.Reduction.OneSidedBound）
-- thm `New.primeRemainder_sub_primeRemainder_floor_le`（New.Reduction.OneSidedBound）
+- thm `New.dvd_two_mul_succ_and_not_dvd_succ`（New.OneSidedBound）
+- thm `New.natFloor_rpow_le_two_mul_rpow`（New.OneSidedBound）
+- thm `New.primeRemainder_sub_primeRemainder_floor_le`（New.OneSidedBound）
 
 </details>
 
 <details><summary>段 4 `New.Data.primeRemainder_le` で新しく加わる 15 宣言</summary>
 
-- thm `New.Parameters.placeClass_placeOfInt_eq_neg_one_iff`（New.Reduction.Data.FieldsAndPlaces）
-- def `New.lambdaKSum`（New.Reduction.Zeros.PrimeError）
-- def `New.primeRemainder`（New.Reduction.Zeros.PrimeError）
-- thm `New.primeRemainder_eq_sum`（New.Reduction.Zeros.PrimeError）
-- thm `New.primeRemainder_eq_sum_posPart`（New.Reduction.Zeros.PrimeError）
-- thm `New.Data.card_aPlaces_mul_mainPrimeSum`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.card_filter_mem_bPlaces`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.f_eq_card_aPlaces_mul`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.sum_aPlaces_primeSum`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.sum_log_weight`（New.UpperBound.Size.PrimeSums）
-- thm `New.Data.totalRemainder_eq`（New.UpperBound.Size.PrimeSums）
-- thm `New.lambdaKResidueClass_eq_ite`（New.UpperBound.Size.PrimeSums）
-- thm `New.sum_lambdaKResidueClass_mul_posPart`（New.UpperBound.Size.PrimeSums）
+- thm `New.Data.card_aPlaces_mul_mainPrimeSum`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.card_filter_mem_bPlaces`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.f_eq_card_aPlaces_mul`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.sum_aPlaces_primeSum`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.sum_log_weight`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.Data.totalRemainder_eq`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.lambdaKResidueClass_eq_ite`（New.NumberTheory.Size.SizePrimeSums）
+- thm `New.sum_lambdaKResidueClass_mul_posPart`（New.NumberTheory.Size.SizePrimeSums）
+- def `New.lambdaKSum`（New.NumberTheory.Zeros.PrimeError）
+- def `New.primeRemainder`（New.NumberTheory.Zeros.PrimeError）
+- thm `New.primeRemainder_eq_sum`（New.NumberTheory.Zeros.PrimeError）
+- thm `New.primeRemainder_eq_sum_posPart`（New.NumberTheory.Zeros.PrimeError）
+- thm `New.Parameters.placeClass_placeOfInt_eq_neg_one_iff`（New.Setting.FieldsAndPlaces）
 
 </details>
 
@@ -304,61 +304,61 @@
 - thm `New.principalLevel_le_of_dvd`（Lib.Adelic.UnitaryArithmetic.CongruenceLevels）
 - thm `New.principalLevel_subgroupOf_stdLevel_eq_ker`（Lib.Adelic.UnitaryArithmetic.CongruenceLevels）
 - thm `New.relIndex_principalLevel_le`（Lib.Adelic.UnitaryArithmetic.CongruenceLevels）
-- thm `New.Selmer.oddClassBound_le`（New.Congruences.FirstOrder.TraceRelations）
-- thm `New.Selmer.isNegligible_denominatorError`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.isNegligible_padicValNat_card_stdClasses`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.isNegligible_padicValNat_oddClassBound`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.isNegligible_twistError`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.prod_Ioc_natB_le_pow`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.sum_clearingBound_add_padicValNat_le`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.sum_defectBound_mul_log_le`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.sum_half_pow_mul_log_le`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.sum_localDefectBound_mul_log_le`（New.Congruences.FitTwistsExist）
-- thm `New.Selmer.sum_padicValNat_mul_log_le`（New.Congruences.FitTwistsExist）
-- inductive `New.Data.HasSmallRatios`（New.Determinant.Twist.Statement）
-- inductive `New.Data.IsDenominatorBound`（New.Determinant.Twist.Statement）
-- inductive `New.Data.IsNegligible`（New.Determinant.Twist.Statement）
-- thm `New.Data.IsNegligible.sum_mul_log_le`（New.Determinant.Twist.Statement）
-- inductive `New.Data.IsRegularFamily`（New.Determinant.Twist.Statement）
-- def `New.Data.denominatorBudget`（New.Determinant.Twist.Statement）
-- def `New.Data.regularDenominatorBound`（New.Determinant.Twist.Statement）
-- thm `New.Data.log_classNumber_le`（New.Foundation.Fields.FieldSizes）
-- thm `New.Filling.encard_le_of_isIntegral_norm_le`（New.Foundation.Fields.IntegralVectorCounts）
-- thm `New.Data.instHasLogBoundLogCastRealNHAddHDivLogXOfNatLogBIteEqBoolTrue`（New.Foundation.Fields.LevelAndTwists）
-- def `New.Data.logLevelTarget`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.logLevelTarget_eq_logLevelMin`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.logLevelTarget_mem_Icc`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.log_N_mem_Icc`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.log_N_mem_Icc_logLevelTarget`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.weight_le_b`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.principalLevel_le_chosenLevel`（New.Foundation.Objects.Levels）
-- thm `New.Data.card_GL_resField_eq_card_GL_zmod`（New.Foundation.Objects.LiftChainChosenPlaces）
-- thm `New.Data.card_pi_GL_chosenPlace`（New.Foundation.Objects.LiftChainChosenPlaces）
-- thm `New.Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX`（New.Foundation.Objects.LiftChainChosenPlaces）
-- thm `New.Data.log_chosenGroupOrder_le`（New.Foundation.Objects.LiftChainChosenPlaces）
-- def `New.Data.errorUnit`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.Data.log_N_mem`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.log_mul_div_two_pi_mem_Icc`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.one_le_rootDiscr`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.rootDiscr_mem_Icc`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.sum_log_div_card_mem_Icc`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.Parameters.logLevelMin_mem_Icc`（New.Reduction.Data.DataExistence）
-- thm `New.Data.M_mem_Icc`（New.Reduction.Data.Magnitudes）
-- thm `New.Data.instHasLogUpperLogCastRealFactorialOfHMul`（New.Reduction.Data.Magnitudes）
-- thm `New.Data.instHasLogUpperLogHPowRealNatOfHMulCast`（New.Reduction.Data.Magnitudes）
-- def `New.HeightLe`（New.Reduction.Lattices.Heights）
-- thm `New.HeightLe.of_le`（New.Reduction.Lattices.Heights）
-- thm `New.HeightLe.of_mul_le`（New.Reduction.Lattices.Heights）
-- inductive `New.PrimePadicIso`（New.Reduction.Lattices.Heights）
-- def `New.PrimePadicIso.iso`（New.Reduction.Lattices.Heights）
-- def `New.PrimePadicIso.prime`（New.Reduction.Lattices.Heights）
-- thm `New.Space.card_stdClasses_le`（New.UpperBound.Size.ClassCount）
-- thm `New.Space.isIntegral_conjTranspose_mul_apply`（New.UpperBound.Size.ClassCount）
-- thm `New.Space.norm_gram_apply_le_cube`（New.UpperBound.Size.ClassCount）
-- thm `New.Space.norm_map_mul_apply_le`（New.UpperBound.Size.ClassCount）
-- thm `New.Space.stdClasses_eq_of_gram_eq`（New.UpperBound.Size.ClassCount）
-- thm `New.Data.card_stdClasses_le_exp`（New.UpperBound.Size.ClassCounts）
-- thm `New.Data.card_stdClasses_le_exp_mul_log`（New.UpperBound.Size.ClassCounts）
+- thm `New.Space.card_stdClasses_le`（New.AutomorphicForm.ClassCounts.ClassCount）
+- thm `New.Space.isIntegral_conjTranspose_mul_apply`（New.AutomorphicForm.ClassCounts.ClassCount）
+- thm `New.Space.norm_gram_apply_le_cube`（New.AutomorphicForm.ClassCounts.ClassCount）
+- thm `New.Space.norm_map_mul_apply_le`（New.AutomorphicForm.ClassCounts.ClassCount）
+- thm `New.Space.stdClasses_eq_of_gram_eq`（New.AutomorphicForm.ClassCounts.ClassCount）
+- thm `New.Data.card_stdClasses_le_exp`（New.AutomorphicForm.ClassCounts.SizeClassCounts）
+- thm `New.Data.card_stdClasses_le_exp_mul_log`（New.AutomorphicForm.ClassCounts.SizeClassCounts）
+- thm `New.Data.principalLevel_le_chosenLevel`（New.AutomorphicForm.Levels.FoundationLevels）
+- thm `New.Selmer.oddClassBound_le`（New.GoodTwists.FirstOrder.TraceRelations）
+- thm `New.Selmer.isNegligible_denominatorError`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.isNegligible_padicValNat_card_stdClasses`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.isNegligible_padicValNat_oddClassBound`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.isNegligible_twistError`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.prod_Ioc_natB_le_pow`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.sum_clearingBound_add_padicValNat_le`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.sum_defectBound_mul_log_le`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.sum_half_pow_mul_log_le`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.sum_localDefectBound_mul_log_le`（New.GoodTwists.FitTwistsExist）
+- thm `New.Selmer.sum_padicValNat_mul_log_le`（New.GoodTwists.FitTwistsExist）
+- inductive `New.Data.HasSmallRatios`（New.GoodTwists.Statement）
+- inductive `New.Data.IsDenominatorBound`（New.GoodTwists.Statement）
+- inductive `New.Data.IsNegligible`（New.GoodTwists.Statement）
+- thm `New.Data.IsNegligible.sum_mul_log_le`（New.GoodTwists.Statement）
+- inductive `New.Data.IsRegularFamily`（New.GoodTwists.Statement）
+- def `New.Data.denominatorBudget`（New.GoodTwists.Statement）
+- def `New.Data.regularDenominatorBound`（New.GoodTwists.Statement）
+- def `New.HeightLe`（New.Lattice.Heights）
+- thm `New.HeightLe.of_le`（New.Lattice.Heights）
+- thm `New.HeightLe.of_mul_le`（New.Lattice.Heights）
+- inductive `New.PrimePadicIso`（New.Lattice.Heights）
+- def `New.PrimePadicIso.iso`（New.Lattice.Heights）
+- def `New.PrimePadicIso.prime`（New.Lattice.Heights）
+- thm `New.Data.card_GL_resField_eq_card_GL_zmod`（New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces）
+- thm `New.Data.card_pi_GL_chosenPlace`（New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces）
+- thm `New.Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX`（New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces）
+- thm `New.Data.log_chosenGroupOrder_le`（New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces）
+- thm `New.Parameters.logLevelMin_mem_Icc`（New.NumberTheory.Fields.DataExistence.ReductionDataExistence）
+- thm `New.Data.log_classNumber_le`（New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes）
+- thm `New.Filling.encard_le_of_isIntegral_norm_le`（New.NumberTheory.Fields.IntegralVectorCounts）
+- thm `New.Data.instHasLogBoundLogCastRealNHAddHDivLogXOfNatLogBIteEqBoolTrue`（New.NumberTheory.Fields.LevelAndTwists）
+- def `New.Data.logLevelTarget`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.logLevelTarget_eq_logLevelMin`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.logLevelTarget_mem_Icc`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.log_N_mem_Icc`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.log_N_mem_Icc_logLevelTarget`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.weight_le_b`（New.NumberTheory.Fields.LevelAndTwists）
+- def `New.Data.errorUnit`（New.Setting.AdmissibleDataCore）
+- thm `New.Data.log_N_mem`（New.Setting.AdmissibleDataCore）
+- thm `New.log_mul_div_two_pi_mem_Icc`（New.Setting.AdmissibleDataCore）
+- thm `New.one_le_rootDiscr`（New.Setting.AdmissibleDataCore）
+- thm `New.rootDiscr_mem_Icc`（New.Setting.AdmissibleDataCore）
+- thm `New.sum_log_div_card_mem_Icc`（New.Setting.AdmissibleDataCore）
+- thm `New.Data.M_mem_Icc`（New.Setting.Magnitudes）
+- thm `New.Data.instHasLogUpperLogCastRealFactorialOfHMul`（New.Setting.Magnitudes）
+- thm `New.Data.instHasLogUpperLogHPowRealNatOfHMulCast`（New.Setting.Magnitudes）
 
 </details>
 
@@ -425,17 +425,17 @@
 - thm `New.Rows.prod_places_le_iff`（Lib.Weil.DualPair.LevelModulus）
 - thm `New.Space.schrodingerOp_mem_finitePart`（Lib.Weil.MixedModel.NamedData）
 - thm `New.Space.schrodingerOp_mem_finitePart_of_mem`（Lib.Weil.MixedModel.NamedData）
-- def `New.DescentPair.W`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.blockDatum`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.conjKernel`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.fockDatum`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.fockPoly`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.normalizedDescent`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.numbering`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.residueBlockDatum`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.tensorPoly`（New.Foundation.Objects.AuxiliaryPair）
-- def `New.DescentPair.IsTestForm`（New.OneLift.FalseLifts）
-- def `New.Selmer.DenominatorLe`（New.OneLift.FalseLifts）
+- def `New.DescentPair.W`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.blockDatum`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.conjKernel`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.fockDatum`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.fockPoly`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.normalizedDescent`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.numbering`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.residueBlockDatum`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.tensorPoly`（New.ThetaLift.AuxiliaryPair）
+- def `New.DescentPair.IsTestForm`（New.ThetaLift.Descent.FalseLifts）
+- def `New.Selmer.DenominatorLe`（New.ThetaLift.Descent.FalseLifts）
 
 </details>
 
@@ -454,13 +454,13 @@
 - thm `New.rowSubst_fillingPoly`（Lib.GLn.SchurModule.TensorModel）
 - thm `New.weylGramOver_mul_schur`（Lib.GLn.SchurModule.WeylKernel）
 - thm `New.ellVal_le_iff`（Lib.General.NumberTheory.PadicLimitsValuation）
-- def `New.Selmer.clearingBound`（New.Congruences.FirstOrder.ClearingBound）
-- thm `New.Selmer.exp_le_norm_det_smul_of_ellVal_le`（New.Congruences.FirstOrder.DenominatorBound）
-- thm `New.Selmer.pow_finrank_le_nnnorm_det`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.add_denominatorError_le_mul_clearingBound`（New.Congruences.FirstOrder.TraceRelations）
-- thm `New.Selmer.denominatorError_eq_natCast`（New.Congruences.FirstOrder.TraceRelations）
-- thm `New.Selmer.denominatorError_ne_top`（New.Congruences.FirstOrder.TraceRelations）
-- def `New.Selmer.twistError`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.clearingBound`（New.GoodTwists.FirstOrder.ClearingBound）
+- thm `New.Selmer.exp_le_norm_det_smul_of_ellVal_le`（New.GoodTwists.FirstOrder.DenominatorBound）
+- thm `New.Selmer.pow_finrank_le_nnnorm_det`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.add_denominatorError_le_mul_clearingBound`（New.GoodTwists.FirstOrder.TraceRelations）
+- thm `New.Selmer.denominatorError_eq_natCast`（New.GoodTwists.FirstOrder.TraceRelations）
+- thm `New.Selmer.denominatorError_ne_top`（New.GoodTwists.FirstOrder.TraceRelations）
+- def `New.Selmer.twistError`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
 
 </details>
 
@@ -473,10 +473,10 @@
 - def `New.valuationNormalizedPolynomial`（Lib.General.Algebra.SeriesBounds）
 - thm `New.valuationNormalizedPolynomial_spec`（Lib.General.Algebra.SeriesBounds）
 - thm `_private.Lib.General.Algebra.SeriesBounds.0.val_coeff_le_val_eval_of_isUnit`（Lib.General.Algebra.SeriesBounds）
-- def `New.Selmer.PreservesHeckeEigenspaces`（New.Congruences.FirstOrder.DenominatorBound）
-- thm `New.Selmer.preservesHeckeEigenspaces_toLin_diagonal`（New.Congruences.FirstOrder.DenominatorBound）
-- thm `New.Selmer.exists_diagonal_mem_norm_ge`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.exists_integral_combination_norm_ge`（New.Congruences.FirstOrder.HeckeStrings）
+- def `New.Selmer.PreservesHeckeEigenspaces`（New.GoodTwists.FirstOrder.DenominatorBound）
+- thm `New.Selmer.preservesHeckeEigenspaces_toLin_diagonal`（New.GoodTwists.FirstOrder.DenominatorBound）
+- thm `New.Selmer.exists_diagonal_mem_norm_ge`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.exists_integral_combination_norm_ge`（New.GoodTwists.FirstOrder.HeckeStrings）
 
 </details>
 
@@ -511,56 +511,56 @@
 - def `New.Patching.BaseLevel.repOff`（Lib.GaloisRep.TaylorWiles）
 - thm `New.Patching.Isotypic.eventually_le_eigenformAt_of_fg`（Lib.GaloisRep.TaylorWiles）
 - def `New.ellVal`（Lib.General.NumberTheory.PadicAlgebraicClosure）
-- def `New.IsAuxiliary`（New.Congruences.Auxiliary.PrimeSets）
-- def `New.Selmer.IsWeakLift`（New.Congruences.FirstOrder.DenominatorBound）
-- thm `New.Selmer.invAvatar_eq_one_of_mem_inertiaAbove`（New.Congruences.FirstOrder.DenominatorBound）
-- thm `New.Selmer.eventually_rootAvoidingIndex_spec`（New.Congruences.FirstOrder.HeckeStrings）
-- def `New.Selmer.rootAvoidingIndex`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.rootAvoidingIndex_spec`（New.Congruences.FirstOrder.HeckeStrings）
-- def `New.Selmer.rootAvoidingIndices`（New.Congruences.FirstOrder.HeckeStrings）
-- inductive `New.Selmer.IsConjSelfDual`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.IsConjSelfDual.continuous`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- inductive `New.Selmer.IsConjSelfDualOfLevel`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.IsConjSelfDualOfLevel.toIsConjSelfDual`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- inductive `New.Selmer.IsMainSummandLike`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.IsMainSummandLike.exists_scalar_inertia`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.IsMainSummandLike.toIsConjSelfDualOfLevel`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- def `New.Selmer.badPlaces`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.conjGal_inv_mem_inertia`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- def `New.Selmer.levelInertiaExponent`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- def `New.Selmer.levelInertiaGenerator`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- def `New.Selmer.placesAboveM`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- thm `New.Selmer.placesDividing_union_subset_badPlaces`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
-- inductive `New.Selmer.IsMainSummandWeights`（New.Congruences.LocalLoss.Basic）
-- def `New.Selmer.cmSign`（New.Congruences.LocalLoss.Basic）
-- def `New.Selmer.mainSummandFitsWeight`（New.Congruences.LocalLoss.Basic）
-- def `New.Selmer.mainSummandWeightIndex`（New.Congruences.LocalLoss.Basic）
-- def `New.Selmer.IsAuxTwist`（New.Congruences.Selmer.AuxiliaryTwists）
-- def `New.Selmer.IsTameGeneratorFamily`（New.Congruences.Selmer.AuxiliaryTwists）
-- def `New.Data.ChosenPlace`（New.Foundation.Fields.ChosenPlaces）
-- def `New.Data.IsChosen`（New.Foundation.Fields.ChosenPlaces）
-- def `New.Data.piM`（New.Foundation.Fields.ChosenPlaces）
-- def `New.Data.TameChar.Q`（New.Foundation.Fields.LevelAndTwists）
-- inductive `New.Data.Twist`（New.Foundation.Fields.LevelAndTwists）
-- def `New.Data.Twist.toTameChar`（New.Foundation.Fields.LevelAndTwists）
-- thm `New.Data.instFactPrimeN`（New.Foundation.Fields.LevelAndTwists）
-- def `New.Data.chosenPlace`（New.Foundation.Objects.ChosenPlaces）
-- def `New.Data.chosenGroupOrder`（New.Foundation.Objects.LiftChainChosenPlaces）
-- thm `New.Data.N_prime`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.gap`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.halfGap`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.Data.instFactPrimeLevelPrime`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.Data.instNeZeroNatM`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.k`（New.Reduction.Data.AdmissibleDataCore）
-- thm `New.Data.levelPrime_prime`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.liftWeight`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.m`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.piMBar`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.r`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.shiftedWeight`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.t`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.weight`（New.Reduction.Data.AdmissibleDataCore）
-- def `New.Data.Φ`（New.Reduction.Data.AdmissibleDataCore）
+- def `New.IsAuxiliary`（New.GoodTwists.Auxiliary.PrimeSets）
+- def `New.Selmer.IsWeakLift`（New.GoodTwists.FirstOrder.DenominatorBound）
+- thm `New.Selmer.invAvatar_eq_one_of_mem_inertiaAbove`（New.GoodTwists.FirstOrder.DenominatorBound）
+- thm `New.Selmer.eventually_rootAvoidingIndex_spec`（New.GoodTwists.FirstOrder.HeckeStrings）
+- def `New.Selmer.rootAvoidingIndex`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.rootAvoidingIndex_spec`（New.GoodTwists.FirstOrder.HeckeStrings）
+- def `New.Selmer.rootAvoidingIndices`（New.GoodTwists.FirstOrder.HeckeStrings）
+- inductive `New.Selmer.IsConjSelfDual`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsConjSelfDual.continuous`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsConjSelfDualOfLevel`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsConjSelfDualOfLevel.toIsConjSelfDual`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsMainSummandLike`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsMainSummandLike.exists_scalar_inertia`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.IsMainSummandLike.toIsConjSelfDualOfLevel`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.badPlaces`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.conjGal_inv_mem_inertia`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.levelInertiaExponent`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.levelInertiaGenerator`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- def `New.Selmer.placesAboveM`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.placesDividing_union_subset_badPlaces`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
+- inductive `New.Selmer.IsMainSummandWeights`（New.GoodTwists.LocalLoss.Basic）
+- def `New.Selmer.cmSign`（New.GoodTwists.LocalLoss.Basic）
+- def `New.Selmer.mainSummandFitsWeight`（New.GoodTwists.LocalLoss.Basic）
+- def `New.Selmer.mainSummandWeightIndex`（New.GoodTwists.LocalLoss.Basic）
+- def `New.Selmer.IsAuxTwist`（New.GoodTwists.Selmer.AuxiliaryTwists）
+- def `New.Selmer.IsTameGeneratorFamily`（New.GoodTwists.Selmer.AuxiliaryTwists）
+- def `New.Data.ChosenPlace`（New.NumberTheory.Fields.ChosenPlaces）
+- def `New.Data.IsChosen`（New.NumberTheory.Fields.ChosenPlaces）
+- def `New.Data.piM`（New.NumberTheory.Fields.ChosenPlaces）
+- def `New.Data.chosenPlace`（New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces）
+- def `New.Data.chosenGroupOrder`（New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces）
+- def `New.Data.TameChar.Q`（New.NumberTheory.Fields.LevelAndTwists）
+- inductive `New.Data.Twist`（New.NumberTheory.Fields.LevelAndTwists）
+- def `New.Data.Twist.toTameChar`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.instFactPrimeN`（New.NumberTheory.Fields.LevelAndTwists）
+- thm `New.Data.N_prime`（New.Setting.AdmissibleDataCore）
+- def `New.Data.gap`（New.Setting.AdmissibleDataCore）
+- def `New.Data.halfGap`（New.Setting.AdmissibleDataCore）
+- thm `New.Data.instFactPrimeLevelPrime`（New.Setting.AdmissibleDataCore）
+- thm `New.Data.instNeZeroNatM`（New.Setting.AdmissibleDataCore）
+- def `New.Data.k`（New.Setting.AdmissibleDataCore）
+- thm `New.Data.levelPrime_prime`（New.Setting.AdmissibleDataCore）
+- def `New.Data.liftWeight`（New.Setting.AdmissibleDataCore）
+- def `New.Data.m`（New.Setting.AdmissibleDataCore）
+- def `New.Data.piMBar`（New.Setting.AdmissibleDataCore）
+- def `New.Data.r`（New.Setting.AdmissibleDataCore）
+- def `New.Data.shiftedWeight`（New.Setting.AdmissibleDataCore）
+- def `New.Data.t`（New.Setting.AdmissibleDataCore）
+- def `New.Data.weight`（New.Setting.AdmissibleDataCore）
+- def `New.Data.Φ`（New.Setting.AdmissibleDataCore）
 
 </details>
 
@@ -570,13 +570,13 @@
 - def `New.Patching.instAlgebraEllAdicIntegersComplex`（Lib.GaloisRep.Main.AllRanks）
 - def `New.Patching.instCommRingEllAdicIntegers`（Lib.GaloisRep.Main.AllRanks）
 - def `New.Selmer.cyclotomicInv`（Lib.GaloisRep.Main.SelmerModules）
-- thm `New.Selmer.norm_coeff_comp_sub_charpoly_smul_lt_one`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.norm_coeff_lt_one_of_mul_monic`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.norm_eval_one_lt_one`（New.Congruences.FirstOrder.HeckeStrings）
-- def `New.Selmer.normalizedIntegralMultiple`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.normalizedIntegralMultiple_coeffs`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.normalizedIntegralMultiple_spec`（New.Congruences.FirstOrder.HeckeStrings）
-- thm `New.Selmer.cyclotomicInv_frob`（New.Congruences.GaloisRepresentations.SelmerHypotheses）
+- thm `New.Selmer.norm_coeff_comp_sub_charpoly_smul_lt_one`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.norm_coeff_lt_one_of_mul_monic`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.norm_eval_one_lt_one`（New.GoodTwists.FirstOrder.HeckeStrings）
+- def `New.Selmer.normalizedIntegralMultiple`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.normalizedIntegralMultiple_coeffs`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.normalizedIntegralMultiple_spec`（New.GoodTwists.FirstOrder.HeckeStrings）
+- thm `New.Selmer.cyclotomicInv_frob`（New.GoodTwists.GaloisRepresentations.SelmerHypotheses）
 
 </details>
 

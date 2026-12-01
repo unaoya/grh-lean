@@ -8,7 +8,7 @@
 <h2 id="sec:Cinputs"><span class="secno" data-lv="1">13.8</span> 三つの道のまとめと、入力</h2>
 <p><span class="anchor"></span></p>
 <p>「New の宣言」は、New の中の依存だけでたどったものである。五つの入力の表と、(II) の下の図の数は、写しの印 <code>snap-20261201-2</code> で数え直した（道具 <code>direct_inputs.py</code>。共有の補助の証明だけを通る辺は除く）。橋の表と、「橋から見た、ほかの入力」の表の数は、写しの印 <code>snap-20261129-5</code> のもので、数え直していない（その後、右の道の存在の定理のいくつかは、定義と、仮定を取る定理に分けられた。定理 <a class="ref" href="sec-CtoE1.html#br:thm:shortspan">13.23</a> の注）。</p>
-<h3 id="zztok5976zz-三つの道を合わせると"><span class="secno" data-lv="2">13.8.1</span> 三つの道を合わせると</h3>
+<h3 id="zztok6059zz-三つの道を合わせると"><span class="secno" data-lv="2">13.8.1</span> 三つの道を合わせると</h3>
 <p>定理 C から jet の評価への道は、主な組の比（補題 <a class="ref" href="sec-common.html#lem:mainpair">13.12</a>）までは一本で、そこで ②（因子 (1)）と ④（因子 (4)）に分かれる。① へは、因子 (4) の先と、補助の保型形式の側の二つから届く。③ へは届かない（下界は ③ を使わない）。</p>
 <div class="center">
 <div class="tablewrap"><table>
@@ -49,7 +49,7 @@
 </table></div>
 </div>
 <p>三つを合わせた橋の定理は <span class="math inline">\(16\)</span> 個（印 <code>snap-20261129-5</code>）で、定理 C の閉包（New の宣言 <span class="math inline">\(8782\)</span> 個。印 <code>snap-20261201-2</code>）のごく一部である。</p>
-<h3 id="zztok5978zz-定理-c-の五つの入力下にあるものの大きさ"><span class="secno" data-lv="2">13.8.2</span> 定理 C の五つの入力：下にあるものの大きさ</h3>
+<h3 id="zztok6061zz-定理-c-の五つの入力下にあるものの大きさ"><span class="secno" data-lv="2">13.8.2</span> 定理 C の五つの入力：下にあるものの大きさ</h3>
 <p>定理 C の証明が直接使う五つの定理（<a class="ref" href="sec-lbframe.html#sec:lbframe">13.2</a> の (I)〜(V)）について、その下にある New の宣言を数える（道具 <code>direct_inputs.py</code>）。「閉包」は、その定理から届く New の宣言の数。「この入力だけ」は、そのうち、ほかの直接の入力からは届かないものの数である。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:33%;">
@@ -139,11 +139,11 @@
 </tbody>
 </table></div>
 </div>
-<p>定理 C はほかに、定義（目標の格子、反復持ち上げ <span class="math inline">\(\Theta\)</span>、体積 <span class="math inline">\(Z_j\)</span> など）と小さな補題を直接使う。どの入力の閉包にも、データの定義と尺度の不等式が共通に入っている（データの構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleDataCore.lean#L78"><code>Data</code></a> そのものの閉包は <span class="math inline">\(45\)</span> 個）。</p>
+<p>定理 C はほかに、定義（目標の格子、反復持ち上げ <span class="math inline">\(\Theta\)</span>、体積 <span class="math inline">\(Z_j\)</span> など）と小さな補題を直接使う。どの入力の閉包にも、データの定義と尺度の不等式が共通に入っている（データの構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/AdmissibleDataCore.lean#L78"><code>Data</code></a> そのものの閉包は <span class="math inline">\(45\)</span> 個）。</p>
 <p>分かること：</p>
 <ul>
 <li><p><strong>定理 C の中身の九割近くは、(II) の下にある</strong>（<span class="math inline">\(8782\)</span> のうち <span class="math inline">\(7747\)</span>）。(II) だけが運ぶ部分が <span class="math inline">\(6082\)</span> ある。</p></li>
-<li><p><strong>体積の比の補題 (III) の下は小さい</strong>（<span class="math inline">\(1384\)</span>。この補題だけが運ぶのは <span class="math inline">\(99\)</span>）。(III) は、反復持ち上げを一本ずつに分ける等式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/LongForms.lean#L158"><code>exists_chainDeterminant_one_div_eq</code></a>。閉包 <span class="math inline">\(1359\)</span>。式 <a class="ref" href="sec-common.html#br:eq:chainratio">(6)</a>）と、スカラーの高さだけからなる。一本ずつの体積の比の評価は仮定なので、(III) の下には jet の評価も、数論の理論も無い。「体積の比を調べる」仕事の大部分は、(III) ではなく、仮定を満たす側の (II) にある。</p></li>
+<li><p><strong>体積の比の補題 (III) の下は小さい</strong>（<span class="math inline">\(1384\)</span>。この補題だけが運ぶのは <span class="math inline">\(99\)</span>）。(III) は、反復持ち上げを一本ずつに分ける等式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/Twist/LongForms.lean#L177"><code>exists_chainDeterminant_one_div_eq</code></a>。閉包 <span class="math inline">\(1359\)</span>。式 <a class="ref" href="sec-common.html#br:eq:chainratio">(6)</a>）と、スカラーの高さだけからなる。一本ずつの体積の比の評価は仮定なので、(III) の下には jet の評価も、数論の理論も無い。「体積の比を調べる」仕事の大部分は、(III) ではなく、仮定を満たす側の (II) にある。</p></li>
 <li><p>(IV) の閉包は (II) と大きく重なる（共通部分 <span class="math inline">\(1535\)</span>）。(IV) だけが運ぶ <span class="math inline">\(550\)</span> が、補助の保型形式に固有の部分（格子の経路、最後の経路の周期）である。</p></li>
 </ul>
 <p>(II) の下を、もう二段たどる。</p>
@@ -153,11 +153,11 @@
 <p>（「これだけ」は、同じ親の直接の入力の中で数えた。）</p>
 <ul>
 <li><p><strong>一番大きい塊は、比較作用素である</strong>（閉包 <span class="math inline">\(5114\)</span>）。一本の持ち上げの体積の比を <span class="math inline">\(L\)</span> 値の積の比に直すのに使う作用素 <span class="math inline">\(U_\psi\)</span>（定義 <a class="ref" href="sec-steptoL.html#def:comparison">3.30</a>）が、求める性質（<span class="math inline">\(Q\)</span> の外で整、ひねらないとき短い、偽の持ち上げに直交、<span class="math inline">\(L\)</span> 値との関係）を持つことの証明で、中身の半分以上はフォルダ <span class="src">New/Spanning</span>（<span class="math inline">\(2777\)</span> 個）にある。この <span class="math inline">\(2777\)</span> 個は、すべて、上界の定理 B（十分な保型形式。定理 <a class="ref" href="sec-fourtostar.html#ub:thm:B">1.18</a>）の閉包にも入っている（定理 B の側の <span class="src">New/Spanning</span> は <span class="math inline">\(3220\)</span> 個）。つまり、<strong>下界の一番大きい塊は、上界の定理 B と土台を共有している。</strong>jet の評価 ①②④ には届かない。</p></li>
-<li><p><strong>次が、良いひねりの族の存在</strong>（閉包 <span class="math inline">\(3430\)</span>。うち <span class="src">New/Congruences</span> が <span class="math inline">\(1839\)</span> 個）。数論の理論の出口で、これも ①②④ には届かない。</p></li>
-<li><p><strong>jet の評価に届くのは、<span class="math inline">\(L\)</span> 値の積の比（定理 <a class="ref" href="sec-common.html#br:thm:lambda">13.11</a>）の下だけ</strong>（閉包 <span class="math inline">\(1785\)</span>。うち <span class="src">New/Derivatives</span> が <span class="math inline">\(595\)</span> 個）。② と ④、① への左の道は、すべてこの下にある。</p></li>
+<li><p><strong>次が、良いひねりの族の存在</strong>（閉包 <span class="math inline">\(3430\)</span>。うち <span class="src">New/GoodTwists</span> が <span class="math inline">\(1839\)</span> 個）。数論の理論の出口で、これも ①②④ には届かない。</p></li>
+<li><p><strong>jet の評価に届くのは、<span class="math inline">\(L\)</span> 値の積の比（定理 <a class="ref" href="sec-common.html#br:thm:lambda">13.11</a>）の下だけ</strong>（閉包 <span class="math inline">\(1785\)</span>。うち <span class="src">New/ThetaFunction</span>、<span class="src">New/JetEstimates</span> が <span class="math inline">\(595\)</span> 個）。② と ④、① への左の道は、すべてこの下にある。</p></li>
 <li><p>つまり、定理 C の証明は、依存の大きさで見ると、<strong>比較作用素</strong>、<strong>良いひねりの存在</strong>、<strong>jet の評価に届く部分</strong>、<strong>補助の保型形式</strong>の四つの塊に分かれ、それらを、小さな補題（体積の比、積公式）がつないでいる。主項 main を出すのは三つ目の塊で、大きさでは一番小さい方である。</p></li>
 </ul>
-<h3 id="zztok5996zz-橋から見たほかの入力"><span class="secno" data-lv="2">13.8.3</span> 橋から見た、ほかの入力</h3>
+<h3 id="zztok6080zz-橋から見たほかの入力"><span class="secno" data-lv="2">13.8.3</span> 橋から見た、ほかの入力</h3>
 <p>橋の定理が直接使う、橋の外の宣言を、フォルダごとに数える（<a class="ref" href="sec-bridgehow.html#sec:bridgehow">13.3</a>）。三つの道で、ほとんど同じである。各欄は「入口の数／入口から届く New の宣言の数」。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:30%;">

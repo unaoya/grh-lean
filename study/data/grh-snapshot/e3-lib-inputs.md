@@ -2,8 +2,8 @@
 
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
-| 勘定 | 156 | 99 | `Lib.General.Algebra`（49）、`Lib.CM.FormalGroup`（29）、`Lib.General.NumberTheory`（11）、`Lib.GLn.SchurModule`（7）、`Lib.Adelic.Hecke`（2）、`Lib.Weil.ThetaExpansions`（1） |
-| 正規形を持つこと | 3053 | 3050 | `Lib.CM.Integrality`（258）、`Lib.Weil.Construction`（258）、`Lib.ClassField.Places`（257）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.Weil.MixedModel`（171）、`Lib.CM.Sigma`（152）、`Lib.General.NumberTheory`（127）、`Lib.Weil.HeisenbergRepresentation`（123）、`Lib.ClassField.GaloisCohomology`（120）、`Lib.Weil.ThetaExpansions`（107） |
+| 勘定 | 156 | 156 | `Lib.General.Algebra`（49）、`Lib.CM.FormalGroup`（29）、`Lib.ClassField.Places`（27）、`Lib.General.NumberTheory`（26）、`Lib.ClassField.GaloisActions`（12）、`Lib.GLn.SchurModule`（7）、`Lib.Adelic.Hecke`（2）、`Lib.ClassField.GaloisCohomology`（2）、`Lib.Weil.ThetaExpansions`（1）、`Lib.General.Topology`（1） |
+| 正規形を持つこと | 3053 | 3053 | `Lib.CM.Integrality`（258）、`Lib.Weil.Construction`（258）、`Lib.ClassField.Places`（257）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.Weil.MixedModel`（171）、`Lib.CM.Sigma`（152）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（123）、`Lib.ClassField.GaloisCohomology`（120）、`Lib.Weil.ThetaExpansions`（107） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
 
@@ -25,7 +25,7 @@
 | `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.ThetaExpansions.FourierInversion | 935 | `vacuumBounds_of_fourierExpansion` |
 | `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.ThetaExpansions.FourierInversion | 930 | `vacuumBounds_of_fourierExpansion` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:548）の閉包：New の宣言 257、Lib の宣言 2759。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:555）の閉包：New の宣言 257、Lib の宣言 2759。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|
