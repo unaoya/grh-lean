@@ -488,6 +488,8 @@
 - 三つは、どれも「共役な型（パラメータ −l）の形式の空間」。`GridForm z a b` は核の true の側＝ −gridParam。`GridLevelForm` はそのレベルつき。`ConjFormY j` は `star (typeKernel (paramY j) (signsY j))` の形式。
 - グリッド Y の第一列は Y_j（`gridFormRep_false_zero`）なので、**`ConjFormY j` と `GridForm false 0 j` は、同じ概念を二通りに（star と −l で）書いたもの**。
 
+**2026-12-01 夕方の追記：この依頼は、いったん取り下げる（人が決めた）。**定義の上ではまとまった（rfl）が、下流の証明が、型の照合のたびにグリッドの場合分けの定義を開くことになって、時間切れで落ち続けた。試しは別の枝に残し、定義は元（不透明な `gridKernel`、`star` で書いた `ConjFormY`）に戻す。グリッドの定義そのもの（何のためのもので、Lean の形が適切か）を、メインで調査してから決め直す。`FormKernel.ofKernel` で包むだけの置き換えをやめること（下の 1）だけは、そのまま。
+
 **頼むこと**
 
 1. `FormKernel.ofKernel` で包むだけの置き換えは、やめる。
@@ -495,6 +497,31 @@
 3. `ConjFormY j` も、パラメータ −paramY j の形式として書き、`GridForm false 0 j` と**同じ一つの定義**にする（どちらかを他方の略記にするか、共通の「共役な型の形式」の定義を置いて両方をその略記にする。置き場所は、上界と下界の両方から見える所）。`transposedLiftY` の核の引数を合わせ、star で述べてある補題（辺の入れ替え）には、ギャップの下での書き換えを挟む。
 4. 3 は証明の手直しが要る（`ConjFormY` は 1 ファイル 12 行）。**先に量を見積もり、単純な手直しで済まない所があれば、そこで止まって知らせる。**主張の中身（ギャップの仮定の範囲、j の範囲）が変わる所も、知らせる。
 5. これが決まったので、核の入口の第 3 段（残り 83 件）は、進めてよい。そこでも、恒等の略記で包むだけになる所は、包まずに残す。
+
+### 依頼：New のフォルダを組み替える（第一段。New の中だけ）（2026-12-01、人が決めた）
+
+**材料**（どれも study/notes/）：宣言の単位の表 `layout-split.tsv`（5,663 宣言。列：今のファイル、宣言名、種類、行き先のまとまり、行き先のファイル名の案、理由）、説明 `layout-split.md`、まとまりの順と規則 `layout-plan.json`、決定の経緯 `refactor-ideas.md` の末尾、Spanning の中身の調査 `spanning-survey.md`。検査の道具：`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py <版> study/notes/layout-plan.json --split study/notes/layout-split.tsv --drop-shared-proofs [--decls]`（順の違反、独立の違反、ファイルの間の輪を出す）。表は印 snap-20261201-3 で作ってある。**次の印が付いたら、メインが表をその印に当て直して知らせる。**ファイル名はすべて仮で、レーンが直してよい。
+
+**できあがりの形**
+
+- New の直下に 3 ファイル：`MainInequality.lean`（下の三つの定理のまとまりを import して `star_inequality`）、主不等式から `grh` までの 1 ファイル（今の `Reduction/OneSidedBound.lean` と `Reduction/Zeros/Criterion.lean`）、`Main.lean`（今のまま）。
+- 定理のまとまり三つ。**互いに依存しない。**UpperBound（ゴール：定理 A(a) `span_short_integralRamified_eq_top`、A(b) `indexLe_normalizedPoincare`）／Spanning（ゴール：定理 B＝少ない平行移動で張ること）／GoodTwists → LowerBound（ゴール：`exists_isRegularFamily`、定理 C `integral_forms_long`）。
+- 基礎のまとまり（下から）：Setting、NumberTheory、Lattice、YoungDiagram、AutomorphicForm、ThetaFunction、ThetaLift、JetEstimates、Exchange、PoincareMap（仮の名）。PoincareMap は、ポアンカレ写像の構成（ベッセル関数、充填のデータ）、ほぼ等長であること、dim 𝒯 > 0。約 3,200 宣言で、今の Spanning と Appendix の大部分。
+- Lib には触らない（第二段）。
+
+**先にやる、主張の書き換え二つ**（配置だけでは解けない。数学の中身は同じ）
+
+1. `enough_forms`（dim 𝒯 > 0 と、t の存在を並べた定理）を二つに分ける。dim 𝒯 > 0（`finrank_targetForm_ne_zero`、`targetDim_pos`）は PoincareMap の出口、t の存在（`exists_le_finrank_iSup_range_normalizedPoincare`）は Spanning の出口。`star_inequality` は、二つを別々に引く。
+2. 定理 B の主張から、正規化の定数を外す：t の存在を、`normalizedPoincare`（シーソーの定数 `seesawConst` と整除性の定数 `invGainFactor` を含む）でなく、定数を掛ける前の写像（`goodPoincare` を `RamifiedSourceForm` に制限したもの）の像で述べる。定数倍で像が変わらないこと（`range_normalizedPoincare`）は、`star_inequality` の側で使う。これで、Spanning が UpperBound のシーソー恒等式に依存しなくなる。
+
+**進め方**
+
+- 段に分け、段ごとに全体をビルドして検査する。順の案：(0) 上の書き換え二つ。(1) 基礎のまとまりを下から（Setting … Exchange）。(2) PoincareMap と Spanning。(3) UpperBound、GoodTwists、LowerBound と、直下の 3 ファイル。分け方と、どのレーンが何をするかは、監視が決める。ファイルの移動は衝突しやすいので、同時に動かす範囲が重ならないようにする。
+- 各段の後に、道具で、順の違反・独立の違反・輪を数える。最後に、三つとも 0（書き換え 1・2 が入っていれば、`assume_removed` の 2 本も実際に消えているはず）。
+- 宣言の名前、主張、証明は変えない（書き換え 1・2 と、移動のために要る `open`・`variable`・`private` の調整を除く）。名前空間は、いまのまま（まとまりに合わせるのは、後の候補）。
+- 表の行き先が、中身に合わない、または Lean の都合で置けない所は、レーンの判断で直してよい。直した所は、理由を付けて知らせる（メインが表に反映する）。
+- **止まる所**：主張を変えないと置けない所が、上の二つのほかに出たら、止まって知らせる。ファイルを割ると証明が大きく壊れる所（時間切れなど）は、割らずに残して知らせる。
+- グリッド（`gridSpace`、`GridForm` など）の定義は、今の形のまま移す。定義の見直しは、別に検討している（メインで調査中）。
 
 ### そのほか
 
