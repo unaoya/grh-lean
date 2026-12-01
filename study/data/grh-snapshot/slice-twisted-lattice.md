@@ -49,7 +49,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27510 | 11011 |
-| `Data.integral_forms_long` | 24969 | 8790 |
-| `Data.span_short_integralRamified_eq_top` | 9723 | 2846 |
+| `star_inequality` | 27512 | 11012 |
+| `Data.integral_forms_long` | 24970 | 8790 |
+| `Data.span_short_integralRamified_eq_top` | 9725 | 2847 |
 

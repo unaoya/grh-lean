@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.BlockPeriods
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
-public import New.YoungDiagram.RegularParameters.AuxiliaryFormsRegularParameters
+public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
 
 /-!
 # The branching pairing and the periods on the last path

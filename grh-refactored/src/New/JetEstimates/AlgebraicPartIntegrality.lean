@@ -1,10 +1,10 @@
 module
 
-public import New.AutomorphicForm.Levels.ComparisonOperatorLevels
-public import New.NumberTheory.Twist.LevelAndTwistFacts
-public import New.NumberTheory.LValues.TwistRatio.TwistTwistRatio
+public import New.AutomorphicForm.Levels.FirstFactorModulus
+public import New.NumberTheory.Twist.TrivialTwist
+public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.ThetaLift.GoodLifts.TwistGoodLifts
-public import New.NumberTheory.Fields.ChosenPlaces.TwistChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.ThetaLift.Descent.PointForms
 public import New.ThetaLift.Descent.FalseLifts
@@ -13,13 +13,13 @@ public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
 public import New.Lattice.Heights
 public import New.JetEstimates.Kernels.DefiniteKernelSize
-public import New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces
-public import New.NumberTheory.Fields.FieldSizes.SizeFieldSizes
+public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.SizeClassCounts
+public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
-public import New.NumberTheory.Fields.ChosenPlaces.DivisibilityChosenPlaces
-public import New.Setting.Divisibility.AdmissibleData
+public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
+public import New.Setting.CyclotomicPlaceOrder
 public import New.JetEstimates.Kernels.ThetaLiftGauge
 
 /-!

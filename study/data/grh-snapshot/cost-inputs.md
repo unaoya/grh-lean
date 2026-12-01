@@ -1,11 +1,11 @@
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:766）。根の閉包（New の中の辺）：New の宣言 5850。直接使う New の宣言 108、Lib・Mathlib の宣言 20。
+根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:766）。根の閉包（New の中の辺）：New の宣言 5850。直接使う New の宣言 108、Lib・Mathlib の宣言 19。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `isComparisonOperator_comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:576 | thm | 5116 | 3799 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.TwistedValueHeights:1167 | thm | 1788 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 1788 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `IsComparisonOperator.norm_map_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:733 | thm | 624 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
 | `IsComparisonOperator.norm_padic_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:688 | thm | 566 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_l` for a prime `l` that does not divide `ϑ.normQ`. |
 | `IsComparisonOperator.comparisonDet_spec` | LowerBound.ComparisonHeights.LiftVolumeHeight:658 | thm | 560 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |

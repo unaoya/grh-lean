@@ -1,8 +1,8 @@
 module
 
-public import New.Exchange.DeterminantProducts.ComparisonOperatorDeterminantProducts
+public import New.Exchange.DeterminantProducts.TwoSidedSubstitution
 public import New.LowerBound.ComparisonOperator.GluedLattices
-public import New.LowerBound.ExchangeDataCore
+public import New.LowerBound.ComparisonData
 
 /-!
 # The polynomial map ζ, the datum Ψ^add and the series Υ; norm, degree and denominator of ζ
@@ -43,7 +43,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.LowerBound.ComparisonOperator.FirstFactorsCore` for related work.
+See `New.LowerBound.ComparisonOperator.FirstFactorBounds` for related work.
 -/
 
 @[expose] public section

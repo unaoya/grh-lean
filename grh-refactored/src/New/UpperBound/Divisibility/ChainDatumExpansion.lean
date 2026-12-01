@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.DivisibilityChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 public import New.UpperBound.Divisibility.ChainValuation
-public import New.Setting.Divisibility.AdmissibleData
+public import New.Setting.CyclotomicPlaceOrder
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Divisibility.JetExponent
 public import New.JetEstimates.Kernels.ThetaLiftGauge

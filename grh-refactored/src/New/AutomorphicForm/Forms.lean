@@ -1,21 +1,21 @@
 module
 
-public import New.AutomorphicForm.Spaces.UpperBoundSpaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.YoungDiagram.TargetParameter
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
-public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.LiftIndicesAndLabels
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
@@ -44,7 +44,7 @@ abbrev PrincipalForm : Submodule ℂ (V.Form (FormKernel.ofHC D.paramW s)) :=
 
 /-- The principal form space uses the chosen level and the trivial character. -/
 lemma principalForm_eq_levelSpace :
-    D.PrincipalForm V = levelSpace (V.formRep (typeKernel D.paramW s)) D.chosenLevel :=
+    D.PrincipalForm V = levelSpace (V.formRep (FormKernel.ofHC D.paramW s)) D.chosenLevel :=
   rfl
 
 /-- The complex representation of 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w, on the forms on V of
@@ -55,7 +55,7 @@ def principalRep : Representation ℂ D.chosenGL (D.PrincipalForm V) :=
 /-- The good forms on `V` are the image of the idempotent `e₀` acting on `D.PrincipalForm V`.
 The abbreviation retains the submodule operations of the image. -/
 abbrev GoodForm : Submodule ℂ (D.PrincipalForm V) :=
-  projectedLevelSpace (V.formRep (typeKernel D.paramW s)) D.chosenLevel 1
+  projectedLevelSpace (V.formRep (FormKernel.ofHC D.paramW s)) D.chosenLevel 1
     ((D.principalRep V).asAlgebraHom D.e₀)
     (D.isCentralProj_e₀.isIdempotentElem.map (D.principalRep V).asAlgebraHom)
 
@@ -80,7 +80,7 @@ variable {s : D.RowIndex → ℤˣ}
 has gap `D.gap` for the signs `s`, then the product kernel `typeKernel D.paramW s` is a cusp kernel
 of order `D.halfGap`, half the gap. -/
 theorem isCuspKernel_typeKernel_paramW [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap] :
-    IsCuspKernel D.halfGap (typeKernel D.paramW s) := by
+    IsCuspKernel D.halfGap (FormKernel.ofHC D.paramW s) := by
   -- `isCuspKernel_typeKernel` asks for the gap `500 r³ + halfGap`, and `500 r³ ≤ halfGap`.
   have h_size : 500 * D.r ^ 3 ≤ D.halfGap := D.nat_le_of_hasLogBound
   refine isCuspKernel_typeKernel fun v ↦ (hs v).mono ?_

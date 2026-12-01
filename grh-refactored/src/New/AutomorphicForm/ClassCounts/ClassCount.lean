@@ -29,7 +29,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Size.Estimates` for related work.
+See `New.UpperBound.Size.PrimeLossBounds` for related work.
 -/
 
 @[expose] public section

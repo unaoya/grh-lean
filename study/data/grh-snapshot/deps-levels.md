@@ -4,22 +4,22 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：18651。import の推移閉包の組：146508（宣言で実際に使われる組の割合 12.7%）
+- 宣言の辺から作ったモジュールの組：18648。import の推移閉包の組：146857（宣言で実際に使われる組の割合 12.7%）
 - 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：4958
+直接の import（本体どうし）：4966
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 2801 | 56.5% |
+| 直接使う | 2807 | 56.5% |
 | 経由で要る | 58 | 1.2% |
-| 要らない候補 | 2099 | 42.3% |
+| 要らない候補 | 2101 | 42.3% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`New.UpperBound` 401、`New.LowerBound` 352、`New.ThetaLift` 266、`New.AutomorphicForm` 220、`New.PoincareMap` 199、`New.Spanning` 106、`New.GoodTwists` 93、`New.NumberTheory` 88、`New.JetEstimates` 88、`New.Exchange` 55
+要らない候補の多いフォルダ（import する側）：`New.UpperBound` 404、`New.LowerBound` 352、`New.ThetaLift` 265、`New.AutomorphicForm` 220、`New.PoincareMap` 199、`New.Spanning` 106、`New.GoodTwists` 93、`New.NumberTheory` 88、`New.JetEstimates` 88、`New.Exchange` 55
 
 ## 3. ディレクトリの水準
 

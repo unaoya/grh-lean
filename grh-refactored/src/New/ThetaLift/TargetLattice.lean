@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Chain.IteratedLift
+public import New.ThetaLift.Chain.RowChainLift
 public import New.Lattice.TwistedLattice
 
 /-!

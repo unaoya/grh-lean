@@ -2,15 +2,15 @@ module
 
 public import New.ThetaLift.Norms.AdjointThetaLift
 public import New.NumberTheory.Fields.CriticalPairs
-public import New.ThetaLift.HeckeValues.CharacterLiftCore
+public import New.ThetaLift.HeckeValues.CriticalCharacterPairLift
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import New.ThetaLift.Norms.VectorKernel
-public import New.YoungDiagram.RegularParameters.KernelsRegularParameters
+public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.ThetaFunction.Vacuum.ShortVectors
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -156,7 +156,7 @@ positive definite hermitian space of rank one over the CM field `E`, with adelic
 `0`: it is automorphic, bounded, and fixed by right convolution over the real points with
 `typeKernel 0 X.descentPair.signs` if this kernel is integrable (`New.Space.IsForm`). -/
 lemma LValueData.isForm_const_one :
-    X.descentPair.W.IsForm (typeKernel 0 X.descentPair.signs) fun _ : G E X.descentPair.signs ↦
+    X.descentPair.W.IsForm (FormKernel.ofHC 0 X.descentPair.signs) fun _ : G E X.descentPair.signs ↦
       1 := by
   -- It is the function attached to the constant algebraic form whose value is a unit vector.
   let ψ : AlgForm Unit X.descentPair.columnCount (0 : NumberField.InfinitePlace E → ℤ) :=

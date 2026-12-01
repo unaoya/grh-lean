@@ -8,12 +8,12 @@ public import New.UpperBound.Divisibility.RamifiedSources
 public import New.UpperBound.TheoremA
 public import New.ThetaLift.TargetLattice
 public import New.LowerBound.Twist.TargetLatticeVolume
-public import New.LowerBound.Chain.NormOfChainCore
-public import New.ThetaLift.Chain.IteratedLift
+public import New.LowerBound.Chain.ChainDeterminant
+public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.LowerBound.Chain.ChainNorms
 public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.LowerBound.Multiplicities.EqualMultiplicitiesCore
+public import New.LowerBound.Multiplicities.RallisHeckeOperator
 public import Lib.Adelic.TraceFormula.CuspidalComparison
 public import Lib.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
@@ -21,16 +21,16 @@ public import New.Lattice.TwistedLattice
 public import New.ThetaLift.SecondMoment.ParamWOrdering
 public import New.Spanning.SecondMoment.SpanningTheorem
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.YoungDiagram.RegularParameters.AuxiliaryFormsRegularParameters
+public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
 public import New.PoincareMap.SecondMoment.BadTypes
-public import New.Spanning.SecondMoment.MomentBounds.SpanningMomentEstimates
+public import New.Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds
 public import New.PoincareMap.SecondMoment.Moments
 public import New.PoincareMap.Abstract.HilbertSchmidt
 public import New.Spanning.Abstract.FewTranslates
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import New.Spanning.Abstract.PositiveType
 public import New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize
-public import New.Spanning.SecondMoment.MomentBounds.MomentBoundsSpanning
+public import New.Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds
 public import New.Spanning.MainTerm.EnergyEstimate
 public import New.PoincareMap.RemainingTerms.SquareExpansion
 public import New.PoincareMap.PoincareSeries.SeriesPeriod
@@ -38,16 +38,16 @@ public import New.UpperBound.Divisibility.CompositeLiftSize
 public import New.UpperBound.Divisibility.LocalDivisibility
 public import New.UpperBound.Seesaw.SeesawIdentity
 public import New.ThetaLift.GoodProjectionLifts
-public import New.UpperBound.Size.ArchimedeanSize
+public import New.UpperBound.Size.PrimeSumChainBounds
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces
-public import New.NumberTheory.Fields.FieldSizes.SizeFieldSizes
+public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.SizeClassCounts
-public import New.UpperBound.Size.Estimates
+public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
+public import New.UpperBound.Size.PrimeLossBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
-public import New.NumberTheory.Size.SizePrimeSums
+public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
 # The main inequality
@@ -113,7 +113,7 @@ Notions from other files:
 
 The index enters twice, and the table shows the doubled amount. The family has `n ≥ dim / 2`
 members, so `m rem` is at most twice the sum, and twice the sum is at most `f a log⁵ b`. The scales
-are listed in `New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes`.
+are listed in `New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds`.
 
 ## Relation to the literature
 

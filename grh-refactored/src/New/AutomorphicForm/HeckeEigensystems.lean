@@ -1,40 +1,40 @@
 module
 
 public import Lib.Adelic.TraceFormula.LevelAlgebra
-public import New.NumberTheory.Fields.ChosenPlaces.UpperBoundChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.AutomorphicForm.Spaces.UpperBoundSpaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import Lib.Weil.Seesaw
-public import New.YoungDiagram.LabelsAndIndexTypesCore
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
-public import New.YoungDiagram.LiftRankIndices
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.YoungDiagram.LiftRanks
+public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -180,14 +180,14 @@ lemma IsSplitOffLevel.ofSplitPlace_mem {D : Data P} {w : FinPlace D.E} (hw : D.I
 /-- If `w` is split and not above `M`, the forms of principal level are spherical at `w`, that is,
 fixed by the part of `K₀` supported at `w` and its conjugate. -/
 lemma principalForm_le_sphericalAt {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) :
-    D.PrincipalForm V ≤ sphericalAt (V.formRep (typeKernel D.paramW s)) w :=
+    D.PrincipalForm V ≤ sphericalAt (V.formRep (FormKernel.ofHC D.paramW s)) w :=
   levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure)
 
 /-- Let `w` be a split place such that neither it nor its conjugate is a chosen place above the
 level `M`. The Hecke operator `T_{w,i}` keeps the forms of principal level on `V`. -/
 lemma heckeSplit_mem_principalForm {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
-    {y : V.Form (typeKernel D.paramW s)} (hy : y ∈ D.PrincipalForm V) :
-    heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y ∈ D.PrincipalForm V :=
+    {y : V.Form (FormKernel.ofHC D.paramW s)} (hy : y ∈ D.PrincipalForm V) :
+    heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y ∈ D.PrincipalForm V :=
   heckeSplit_mem_levelSpace hw.isSplit i (D.principalForm_le_sphericalAt V hw hy)
     levelOf_le_stdLevel hy
 
@@ -201,7 +201,7 @@ def principalHeckeSplit {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) 
 lemma coe_principalHeckeSplit_apply {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
     (y : D.PrincipalForm V) :
     (D.principalHeckeSplit V hw i y).val =
-      heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y := rfl
+      heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y := rfl
 
 /-- The spherical elements away from `M`: the elements of the group algebra of
 `G^M = D.offLevelGroup` that keep the vectors fixed by the principal level `J_M = D.chosenLevel` in
@@ -250,7 +250,7 @@ lemma mem_heckeAlgebra
     (fun {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) ↦ T V) ∈ D.heckeAlgebra ↔
       ∃ a ∈ D.sphericalAlgebra,
         ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V),
-          (T V y).val = (V.formRep (typeKernel D.paramW s)).asAlgebraHom
+          (T V y).val = (V.formRep (FormKernel.ofHC D.paramW s)).asAlgebraHom
             (mapDomain D.offLevelGroup.subtype a) y := Iff.rfl
 
 /-- Let `G^M = D.offLevelGroup` be the group of the elements of `G_f` that are `1` at the chosen
@@ -271,7 +271,7 @@ noncomputable def sphericalHeckeOperator {a : ℂ[D.offLevelGroup]} (ha : a ∈ 
 lemma sphericalHeckeOperator_spec {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.sphericalAlgebra) :
     let T := D.sphericalHeckeOperator ha
     ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V),
-        (T.val V y).val = (V.formRep (typeKernel D.paramW s)).asAlgebraHom
+        (T.val V y).val = (V.formRep (FormKernel.ofHC D.paramW s)).asAlgebraHom
           (mapDomain D.offLevelGroup.subtype a) y := by
   exact fun _ _ ↦ rfl
 
@@ -332,7 +332,7 @@ def heckeOperator (x : FinPlace D.E × ℕ) : D.heckeAlgebra :=
 lemma coe_heckeOperator_apply {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
     (y : D.PrincipalForm V) :
     ((D.heckeOperator (w, i)).val V y).val =
-      heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y := by
+      heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y := by
   rw [heckeOperator, dite_eq_left hw, coe_principalHeckeSplit_apply]
 
 /-- The part of the forms of principal level on `V` for the eigensystem `p`: the forms on which
@@ -351,7 +351,7 @@ complex `X` the operator `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} T_{w,i}`, the Hecke 
 multiplies it by `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} p (w, i)`. -/
 lemma hasHeckePolynomial_of_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     {w : FinPlace D.E} (hy : y ∈ D.eigenPart V p) (hw : D.IsSplitOffLevel w) :
-    HasHeckePolynomial (V.formRep (typeKernel D.paramW s)) hw.isSplit
+    HasHeckePolynomial (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit
       (heckePolyEval D.RowIndex w fun i : ℕ ↦ p (w, i)) y.val :=
   hasHeckePolynomial_of_heckeSplit (D.principalForm_le_sphericalAt V hw y.prop) fun i ↦ by
     rw [← D.coe_heckeOperator_apply V hw, (D.mem_eigenPart V).1 hy, coe_smul]
@@ -399,7 +399,7 @@ lemma exists_heckeProjection_coordinates (q : FinPlace D.E × ℕ → ℂ) (F : 
 /-- An element `g` of `D.chosenGL` acts on forms of principal level through its integral lift
 `liftResidue g` to `G_f`. -/
 lemma coe_principalRep_apply (g : D.chosenGL) (y : D.PrincipalForm V) :
-    (D.principalRep V g y).val = V.formRep (typeKernel D.paramW s) (liftResidue g).val y := rfl
+    (D.principalRep V g y).val = V.formRep (FormKernel.ofHC D.paramW s) (liftResidue g).val y := rfl
 
 /-- The lift to the group algebra of `G_f` of an element of the group algebra of the finite group
 `D.chosenGL`: each group element is replaced by an integral lift that is `1` off `M`. -/
@@ -413,7 +413,7 @@ lemma liftGroupAlgebra_add (x x' : ℂ[D.chosenGL]) :
 lift to the group algebra of `G_f`. -/
 lemma coe_principalRep_asAlgebraHom_apply (x : ℂ[D.chosenGL]) (y : D.PrincipalForm V) :
     ((D.principalRep V).asAlgebraHom x y).val =
-      (V.formRep (typeKernel D.paramW s)).asAlgebraHom (D.liftGroupAlgebra x) y := by
+      (V.formRep (FormKernel.ofHC D.paramW s)).asAlgebraHom (D.liftGroupAlgebra x) y := by
   induction x using induction_linear with
   | zero => simp [liftGroupAlgebra]
   | add x x' hx hx' => simp [liftGroupAlgebra_add, hx, hx']
@@ -510,7 +510,7 @@ noncomputable def heckeEigenvalue (y : D.PrincipalForm V) (x : FinPlace D.E × �
 `D.eigenPart V p` for the eigensystem given by the Hecke pairings. -/
 lemma heckeEigenvalue_spec {y : D.PrincipalForm V}
     (hy : ∀ (w : FinPlace D.E) (hw : D.IsSplitOffLevel w) (i : ℕ), ∃ c : ℂ,
-      heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y = c • y.val) :
+      heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y = c • y.val) :
     y ∈ D.eigenPart V (D.heckeEigenvalue V y) := by
   have h_eigen (x : FinPlace D.E × ℕ) : ∃ c : ℂ, (D.heckeOperator x).val V y = c • y := by
     obtain ⟨w, i⟩ := x

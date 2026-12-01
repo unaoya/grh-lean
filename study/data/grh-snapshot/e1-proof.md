@@ -1,12 +1,12 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.JetConjugateBounds:882）。閉包：New の宣言 245（定理 174、行数の合計 2727）、Lib の宣言 3221、New のモジュール：`JetEstimates.Kernels.JetConjugateBounds`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleDataCore`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuumCore`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds:882）。閉包：New の宣言 245（定理 174、行数の合計 2727）、Lib の宣言 3221、New のモジュール：`JetEstimates.Kernels.GaloisJetBounds`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
-  subgraph s0["JetConjugateBounds：Galois conjugation of jets as a semilinear map"]
+  subgraph s0["GaloisJetBounds：Galois conjugation of jets as a semilinear map"]
     d0["IsJetConjugation.map_apply_finVec"]
     d1["IsJetConjugation.norm_map_intVacuum_le"]
     d5["archSquaredLength_spec"]
@@ -15,7 +15,7 @@ flowchart TD
     d33["one_le_norm_archCoords_sub"]
     d49["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
-  subgraph s1["JetConjugateBounds：Archimedean bounds for jets"]
+  subgraph s1["GaloisJetBounds：Archimedean bounds for jets"]
     d16["hasConjugateGrowth_schurCoeffPoly"]
     d22["map_jet_eq_integral"]
     d28["norm_jet_le_of_isVacuumCombination"]
@@ -52,17 +52,17 @@ flowchart TD
     d51["finAdeleRepresentativeModulo_spec"]
     d52["finAdeleVectorRepresentative_spec"]
   end
-  subgraph s8["IntegralVacuumCore：The integral vacuum in rank one"]
+  subgraph s8["IntegralVacuum：The integral vacuum in rank one"]
     d12["exists_isThetaProduct_of_fourierRepresentatives"]
     d14["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d26["norm_gal_torsion_value_le"]
     d40["vacuumBounds_of_fourierExpansion"]
-    d56["_private.New.ThetaFunction.Vacuum.IntegralVacuumCore.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion"]
+    d56["_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion"]
   end
-  subgraph s9["IntegralVacuumCore：Integrality, bounds and nonvanishing of the values of θ°"]
+  subgraph s9["IntegralVacuum：Integrality, bounds and nonvanishing of the values of θ°"]
     d24["norm_dataInner_self_le"]
   end
-  subgraph s10["IntegralVacuumCore：Conjugates of the jets of the translates of one vector"]
+  subgraph s10["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
     d4["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
     d9["exists_isJetConjugate_translates"]
     d13["exists_rational_translate_eq"]
@@ -186,19 +186,19 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `Space.map_selfDualAddChar_of_isJetConjugate` | JetEstimates.Kernels.JetConjugateBounds:103 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
-| `exists_isJetConjugation` | JetEstimates.Kernels.JetConjugateBounds:176 | thm | 65 | Galois conjugates of jets. |
-| `IsJetConjugation.map_apply_finVec` | JetEstimates.Kernels.JetConjugateBounds:265 | thm | 19 | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
-| `archSquaredLength_spec` | JetEstimates.Kernels.JetConjugateBounds:340 | thm | 40 | Let `W` be a definite hermitian space over `E` (all signs `+1`), given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
-| `one_le_norm_archCoords_sub` | JetEstimates.Kernels.JetConjugateBounds:381 | thm | 20 | Let `W` be a definite hermitian space (all signs `+1`) over `E = P.E s`, a cyclotomic extension of `ℚ(√-d)`, given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
-| `norm_omega_vac_le` | JetEstimates.Kernels.JetConjugateBounds:422 | thm | 54 | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
-| `IsJetConjugation.norm_map_intVacuum_le` | JetEstimates.Kernels.JetConjugateBounds:479 | thm | 56 | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
-| `map_jet_eq_integral` | JetEstimates.Kernels.JetConjugateBounds:604 | thm | 29 | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
-| `norm_jet_translate_le` | JetEstimates.Kernels.JetConjugateBounds:634 | thm | 53 | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.JetConjugateBounds:747 | thm | 57 | Size of jets. |
-| `sqrt_prod_pow_le_exp` | JetEstimates.Kernels.JetConjugateBounds:805 | thm | 28 | Let `L > 0`, `u` and `R` be real numbers, and let `(τ, i)` run over `Φ × I` for a finite type `Φ` and a finite set `I` of natural numbers. |
-| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.JetConjugateBounds:846 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
-| `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | JetEstimates.Kernels.JetConjugateBounds:882 | thm | 39 | Size of Schur jets. |
+| `Space.map_selfDualAddChar_of_isJetConjugate` | JetEstimates.Kernels.GaloisJetBounds:103 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
+| `exists_isJetConjugation` | JetEstimates.Kernels.GaloisJetBounds:176 | thm | 65 | Galois conjugates of jets. |
+| `IsJetConjugation.map_apply_finVec` | JetEstimates.Kernels.GaloisJetBounds:265 | thm | 19 | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
+| `archSquaredLength_spec` | JetEstimates.Kernels.GaloisJetBounds:340 | thm | 40 | Let `W` be a definite hermitian space over `E` (all signs `+1`), given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
+| `one_le_norm_archCoords_sub` | JetEstimates.Kernels.GaloisJetBounds:381 | thm | 20 | Let `W` be a definite hermitian space (all signs `+1`) over `E = P.E s`, a cyclotomic extension of `ℚ(√-d)`, given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
+| `norm_omega_vac_le` | JetEstimates.Kernels.GaloisJetBounds:422 | thm | 54 | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
+| `IsJetConjugation.norm_map_intVacuum_le` | JetEstimates.Kernels.GaloisJetBounds:479 | thm | 56 | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
+| `map_jet_eq_integral` | JetEstimates.Kernels.GaloisJetBounds:604 | thm | 29 | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
+| `norm_jet_translate_le` | JetEstimates.Kernels.GaloisJetBounds:634 | thm | 53 | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:747 | thm | 57 | Size of jets. |
+| `sqrt_prod_pow_le_exp` | JetEstimates.Kernels.GaloisJetBounds:805 | thm | 28 | Let `L > 0`, `u` and `R` be real numbers, and let `(τ, i)` run over `Φ × I` for a finite type `Φ` and a finite set `I` of natural numbers. |
+| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.GaloisJetBounds:846 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:882 | thm | 39 | Size of Schur jets. |
 | `map_differentIdeal_adjoin_eq_span` | NumberTheory.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `span_derivative_cyclotomic_dvd_differentIdeal` | NumberTheory.Fields.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
 | `differentIdeal_eq_span_and_adjoin_eq_top` | NumberTheory.Fields.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
@@ -216,18 +216,18 @@ flowchart TD
 | `zetaExponent_spec` | Setting.FieldsAndPlaces:493 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
 | `finAdeleRepresentativeModulo_spec` | ThetaFunction.Vacuum.AdelicRepresentatives:36 | thm | 18 | The error is integral and multiplying by the modulus recovers the difference. |
 | `finAdeleVectorRepresentative_spec` | ThetaFunction.Vacuum.AdelicRepresentatives:63 | thm | 17 | The coordinatewise congruence representative lies in the given neighborhood. |
-| `norm_gal_torsion_value_le` | ThetaFunction.Vacuum.IntegralVacuumCore:61 | thm | 18 | The theta function `θ` of the CM lattice `cmCurve` (the lattice `Ω₀ 𝓞_K`, `Ω₀ = cmPeriod`) is the translate of its sigma function by a point of order two, normalised to `θ 0 = 1`. |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `_private.New.ThetaFunction.Vacuum.IntegralVacuumCore.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion` | ThetaFunction.Vacuum.IntegralVacuumCore:268 | thm | 23 | The rank-one normalization and the conjugation argument can use the same period representatives for the CM theta product and its vacuum expansion. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
-| `norm_dataInner_self_le` | ThetaFunction.Vacuum.IntegralVacuumCore:511 | thm | 20 | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
-| `norm_gal_periodFactor_div_mul_areaScale_sq` | ThetaFunction.Vacuum.IntegralVacuumCore:566 | thm | 21 | Let `cmCurve` be the CM lattice `cmPeriod 𝓞_K` and `galConjugate σ` its conjugate by `σ`, with `E = P.E s`, `K = K P` and `d = P.d`. |
-| `finitePart_le_span_translates` | ThetaFunction.Vacuum.IntegralVacuumCore:592 | thm | 15 | Let `V` be a space and `F` a vector of `𝒮 V`. |
-| `map_zetaLinearSeries` | ThetaFunction.Vacuum.IntegralVacuumCore:608 | thm | 24 | The series `zetaLinearSeries Ω c k j` is the linear form `Ω / q₁ / areaScale * c * ∑ w, conj (Φ w ζᵏ) * z (w, j)` in the variables `z`, the sum being over the infinite places `w` of `E = P.E s`. |
-| `exists_rational_translate_eq` | ThetaFunction.Vacuum.IntegralVacuumCore:633 | thm | 27 | Let `F` be a vector of the finite part, `β` a finite adele of `K` and, for each `x ∈ K`, `U x` a neighbourhood of `β x`. |
-| `IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` | ThetaFunction.Vacuum.IntegralVacuumCore:661 | thm | 28 | Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for the conjugate curve by `σ` with period `Ω` and level `e'`. |
-| `exists_isJetConjugate_translates` | ThetaFunction.Vacuum.IntegralVacuumCore:696 | thm | 60 | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
+| `norm_gal_torsion_value_le` | ThetaFunction.Vacuum.IntegralVacuum:61 | thm | 18 | The theta function `θ` of the CM lattice `cmCurve` (the lattice `Ω₀ 𝓞_K`, `Ω₀ = cmPeriod`) is the translate of its sigma function by a point of order two, normalised to `θ 0 = 1`. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
+| `_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion` | ThetaFunction.Vacuum.IntegralVacuum:268 | thm | 23 | The rank-one normalization and the conjugation argument can use the same period representatives for the CM theta product and its vacuum expansion. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `norm_dataInner_self_le` | ThetaFunction.Vacuum.IntegralVacuum:511 | thm | 20 | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
+| `norm_gal_periodFactor_div_mul_areaScale_sq` | ThetaFunction.Vacuum.IntegralVacuum:566 | thm | 21 | Let `cmCurve` be the CM lattice `cmPeriod 𝓞_K` and `galConjugate σ` its conjugate by `σ`, with `E = P.E s`, `K = K P` and `d = P.d`. |
+| `finitePart_le_span_translates` | ThetaFunction.Vacuum.IntegralVacuum:592 | thm | 15 | Let `V` be a space and `F` a vector of `𝒮 V`. |
+| `map_zetaLinearSeries` | ThetaFunction.Vacuum.IntegralVacuum:608 | thm | 24 | The series `zetaLinearSeries Ω c k j` is the linear form `Ω / q₁ / areaScale * c * ∑ w, conj (Φ w ζᵏ) * z (w, j)` in the variables `z`, the sum being over the infinite places `w` of `E = P.E s`. |
+| `exists_rational_translate_eq` | ThetaFunction.Vacuum.IntegralVacuum:633 | thm | 27 | Let `F` be a vector of the finite part, `β` a finite adele of `K` and, for each `x ∈ K`, `U x` a neighbourhood of `β x`. |
+| `IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` | ThetaFunction.Vacuum.IntegralVacuum:661 | thm | 28 | Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for the conjugate curve by `σ` with period `Ω` and level `e'`. |
+| `exists_isJetConjugate_translates` | ThetaFunction.Vacuum.IntegralVacuum:696 | thm | 60 | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
 | `QuadField.rationalPart_spec` | ThetaFunction.Vacuum.ShortVectors:143 | thm | 18 | Let `d` be a prime with `d ≡ 7 mod 8`. |
 | `realIntegerCoord_spec` | ThetaFunction.Vacuum.ShortVectors:165 | thm | 16 | Let `d` be a prime with `d ≡ 7 mod 8`. |
 | `isIntegral_relativeTrace` | ThetaFunction.Vacuum.TightFrames:208 | thm | 18 | If `z P'(ζ)` is integral, where `P'(ζ) = relDifferentGen` generates the different of `E / K`, then the trace of `z` from `E` to `K` is an integer of `K`. |

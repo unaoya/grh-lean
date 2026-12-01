@@ -2,13 +2,13 @@
 
 | 宣言 | 名前 | 場所 | ① の閉包 | ③ の閉包 |
 |---|---:|---:|---:|---:|
-| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | ThetaFunction.Vacuum.IntegralVacuumCore:696 | ○ | — |
+| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | ThetaFunction.Vacuum.IntegralVacuum:696 | ○ | — |
 | ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | JetEstimates.Vacuum.Divisibility:169 | — | ○ |
 | ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.Vacuum.StandardDataProducts:555 | — | ○ |
 | ③ 多変数の正規形 | `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | — | ○ |
 | ③ 真空の展開 | `exists_isVacuumExpansion` | ThetaFunction.Vacuum.StandardDataProducts:431 | — | ○ |
-| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.Vacuum.IntegralVacuumCore:232 | ○ | — |
-| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.Vacuum.IntegralVacuumCore:364 | 定義を通る道だけ | 定義を通る道だけ |
+| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.Vacuum.IntegralVacuum:232 | ○ | — |
+| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.Vacuum.IntegralVacuum:364 | 定義を通る道だけ | 定義を通る道だけ |
 | CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:385 | ○ | — |
 | フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | ThetaFunction.Vacuum.TightFrames:921 | — | — |
 | テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.Vacuum.TightFrames:575 | ○ | ○ |

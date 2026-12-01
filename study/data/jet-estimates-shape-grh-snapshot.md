@@ -1,20 +1,20 @@
 ## grh-snapshot（見方：全部）
 
-### `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.JetConjugateBounds）
+### `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds）
 
 - 閉包 3467：New 245、Lib 3222、その他 0
 - New の部分：辺 2076、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 11 段
 - 段ごとの幅（New）：0:1 1:14 2:31 3:39 4:34 5:37 6:30 7:22 8:23 9:8 10:5 11:1
 - New から Lib へ出る辺 1870（Lib の宣言 409、出口の New の宣言 181）
-- New のフォルダ：New.ThetaFunction.Vacuum 89、New.NumberTheory.Fields 67、New.Setting.FieldsAndPlaces 48、New.JetEstimates.Kernels 35、New.Setting.CMConstants 5、New.Setting.AdmissibleDataCore 1
+- New のフォルダ：New.ThetaFunction.Vacuum 89、New.NumberTheory.Fields 67、New.Setting.FieldsAndPlaces 48、New.JetEstimates.Kernels 35、New.Setting.CMConstants 5、New.Setting.AdmissibleData 1
 
-### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.JetEstimates.HeckeValues.AlgebraicPartSizeCore）
+### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.JetEstimates.HeckeValues.AlgebraicPartJetBounds）
 
-- 閉包 5959：New 476、Lib 5483、その他 0
-- New の部分：辺 4263、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 11 段
+- 閉包 5960：New 476、Lib 5484、その他 0
+- New の部分：辺 4267、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 11 段
 - 段ごとの幅（New）：0:1 1:58 2:80 3:71 4:82 5:59 6:52 7:39 8:19 9:11 10:3 11:1
-- New から Lib へ出る辺 4718（Lib の宣言 718、出口の New の宣言 368）
-- New のフォルダ：New.NumberTheory.Fields 130、New.ThetaFunction.Vacuum 79、New.ThetaLift.AuxiliaryPair 67、New.ThetaLift.HeckeValues 62、New.Setting.FieldsAndPlaces 57、New.Setting.AdmissibleDataCore 27、New.ThetaLift.Norms 26、New.JetEstimates.HeckeValues 12
+- New から Lib へ出る辺 4725（Lib の宣言 719、出口の New の宣言 368）
+- New のフォルダ：New.NumberTheory.Fields 130、New.ThetaFunction.Vacuum 79、New.ThetaLift.AuxiliaryPair 67、New.ThetaLift.HeckeValues 62、New.Setting.FieldsAndPlaces 57、New.Setting.AdmissibleData 27、New.ThetaLift.Norms 26、New.JetEstimates.HeckeValues 12
 
 ### `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.FormalGroup.ThetaProducts）
 
@@ -46,7 +46,7 @@
 - New の部分：辺 5684、高さ 41（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 12 段
 - 段ごとの幅（New）：0:1 1:52 2:98 3:138 4:154 5:129 6:80 7:47 8:32 9:17 10:11 11:7 12:2
 - New から Lib へ出る辺 3415（Lib の宣言 478、出口の New の宣言 470）
-- New のフォルダ：New.JetEstimates.Sharpness 210、New.ThetaFunction.Vacuum 150、New.ThetaFunction.FormalGroup 143、New.NumberTheory.Fields 79、New.Setting.FieldsAndPlaces 61、New.Setting.Magnitudes 60、New.Setting.AdmissibleDataCore 57、New.Setting.CMConstants 5
+- New のフォルダ：New.JetEstimates.Sharpness 210、New.ThetaFunction.Vacuum 150、New.ThetaFunction.FormalGroup 143、New.NumberTheory.Fields 79、New.Setting.FieldsAndPlaces 61、New.Setting.Magnitudes 60、New.Setting.AdmissibleData 57、New.Setting.CMConstants 5
 
 ### 閉包（New）の重なり：行の閉包のうち列の閉包にも入る数
 

@@ -78,14 +78,14 @@ theorem trace_eq_of_isCuspidalAt (hE : Even (Core.numInfPlaces E)) (hn : 2 ≤ c
     {K : Subgroup (Gf E n)} [hK : IsLevel K] {a : ℂ[Gf E n]} (ha : a ∈ universalLevelAlgebra K)
     {w : FinPlace E} (hw : w.IsSplit)
     (h_cusp : IsCuspidalAt hw (convIndicator hK.isOpen hK.isCompact a))
-    {T : End ℂ (levelSpace (V.formRep (typeKernel l s)) K)}
-    (hT : ∀ y : levelSpace (V.formRep (typeKernel l s)) K,
-      (T y).1 = (V.formRep (typeKernel l s)).asAlgebraHom a y.1)
-    {T' : End ℂ (levelSpace (V'.formRep (typeKernel l s')) K)}
-    (hT' : ∀ y : levelSpace (V'.formRep (typeKernel l s')) K,
-      (T' y).1 = (V'.formRep (typeKernel l s')).asAlgebraHom a y.1) :
-    trace ℂ (levelSpace (V.formRep (typeKernel l s)) K) T =
-      trace ℂ (levelSpace (V'.formRep (typeKernel l s')) K) T' := by
+    {T : End ℂ (levelSpace (V.formRep (FormKernel.ofHC l s)) K)}
+    (hT : ∀ y : levelSpace (V.formRep (FormKernel.ofHC l s)) K,
+      (T y).1 = (V.formRep (FormKernel.ofHC l s)).asAlgebraHom a y.1)
+    {T' : End ℂ (levelSpace (V'.formRep (FormKernel.ofHC l s')) K)}
+    (hT' : ∀ y : levelSpace (V'.formRep (FormKernel.ofHC l s')) K,
+      (T' y).1 = (V'.formRep (FormKernel.ofHC l s')).asAlgebraHom a y.1) :
+    trace ℂ (levelSpace (V.formRep (FormKernel.ofHC l s)) K) T =
+      trace ℂ (levelSpace (V'.formRep (FormKernel.ofHC l s')) K) T' := by
   -- Cut the level at an auxiliary split place `v` down to the stabiliser of a line. There the
   -- positive powers of `T⁺ = lineHecke v i` make `0` a simple root modulo `v` of the
   -- characteristic polynomial on the support, so `trace_comparison` applies.

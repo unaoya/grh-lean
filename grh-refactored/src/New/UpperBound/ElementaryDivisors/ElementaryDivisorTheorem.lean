@@ -3,7 +3,7 @@ module
 public import New.Lattice.Colength
 public import New.UpperBound.ElementaryDivisors.AveragingMap
 public import New.UpperBound.ElementaryDivisors.DefectCount
-public import New.UpperBound.ElementaryDivisors.DivisorDepth
+public import New.UpperBound.ElementaryDivisors.DeepForms
 
 /-!
 # Elementary divisors of the edge Hecke operator

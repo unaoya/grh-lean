@@ -1,6 +1,6 @@
 module
 
-public import New.Exchange.DeterminantProducts.ComparisonOperatorDeterminantProducts
+public import New.Exchange.DeterminantProducts.TwoSidedSubstitution
 public import New.JetEstimates.Kernels.DefiniteKernelSize
 
 /-!

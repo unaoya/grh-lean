@@ -2,12 +2,12 @@ module
 
 public import New.GoodTwists.GaloisRepresentations.SelmerHypotheses
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.LValues.TwistRatio.TwistRatiosTwistRatio
+public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
-public import New.NumberTheory.Twist.LevelAndTwistFacts
-public import New.NumberTheory.LValues.TwistRatio.TwistTwistRatio
+public import New.NumberTheory.Twist.TrivialTwist
+public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.ThetaLift.GoodLifts.TwistGoodLifts
-public import New.NumberTheory.Fields.ChosenPlaces.TwistChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.GoodTwists.Statement
 public import New.GoodTwists.FirstOrder.ClearingBound
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm

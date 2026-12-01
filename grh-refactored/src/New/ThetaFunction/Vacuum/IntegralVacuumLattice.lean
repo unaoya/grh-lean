@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
+public import New.ThetaFunction.Vacuum.IntegralVacuum
 
 /-!
 # The standard lattice in the integrality subgroup

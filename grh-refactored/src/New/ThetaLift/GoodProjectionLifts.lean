@@ -2,7 +2,7 @@ module
 
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.AutomorphicForm.ClassCounts.SizeClassCounts
+public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 
 /-!
 # Translated projections and the good lift

@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Harish-Chandra parameters, weights and lift diagrams of the definite spaces

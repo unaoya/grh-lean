@@ -8,7 +8,7 @@ public import New.ThetaLift.Descent.FalseLifts
 public import New.NumberTheory.Fields.PadicPlaces
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
-public import New.Setting.Divisibility.AdmissibleData
+public import New.Setting.CyclotomicPlaceOrder
 public import New.AutomorphicForm.ChosenLevelPlaces
 public import New.ThetaLift.DescentPairSplitPlaces
 

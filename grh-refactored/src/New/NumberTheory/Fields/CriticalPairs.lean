@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Critical pairs and their lift ranks
@@ -19,7 +19,7 @@ A pair `(ν, z)` indexes a Hecke L-value at `z`. Its character has weight `-c` w
 
 ## Relation to the literature
 
-See `New.ThetaLift.HeckeValues.CharacterLiftCore` for the theta lifts of the characters of pairs.
+See `New.ThetaLift.HeckeValues.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
 -/
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import New.JetEstimates.Divisibility.DivisibilityCount
+public import New.JetEstimates.Divisibility.MinorJetDivisibility
 public import New.JetEstimates.Sharpness.NearPairs
 public import New.UpperBound.Size.ShortColumns
 

@@ -3,10 +3,10 @@ module
 public import Lib.Weil.Lift
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import New.YoungDiagram.InsertBlock
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
-public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.LiftIndicesAndLabels
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Index sets, signs and parameters of the grids; the parameters of every step correspond

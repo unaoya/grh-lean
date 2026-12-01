@@ -58,7 +58,7 @@ A と B を両方外すと：New 10、Lib 313 減る（主な Lib：Lib.Weil.Mix
 | New.LowerBound.ComparisonOperator.GluingMaps | 11 |
 | New.LowerBound.ComparisonHeights.LiftVolumeHeight | 8 |
 | New.JetEstimates.AlgebraicPartIntegrality | 6 |
-| New.LowerBound.HeckeValues.TwistedValueHeights | 6 |
+| New.LowerBound.HeckeValues.HeckeRatioHeightBounds | 6 |
 | New.UpperBound.Divisibility.LocalDivisibility | 6 |
 | New.JetEstimates.Vacuum.Divisibility | 5 |
 | Main | 5 |

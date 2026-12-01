@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.AdmissibleDataCore
+public import New.Setting.AdmissibleData
 public import New.Setting.CMConstants.VacuumCMConstants
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
@@ -12,7 +12,7 @@ The class `New.Data.HasLogBound D u F l` says `|F| ≤ exp l` for `u = true` (`N
 and `exp l ≤ F` for `u = false` (`New.Data.HasLogLower`). Instance search computes the exponent `l`
 from the shape of `F`, and comparing exponents then proves inequalities between the numbers attached
 to the data `D`. A table of the sizes is in
-`New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes`.
+`New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds`.
 
 ## Main definitions and results
 

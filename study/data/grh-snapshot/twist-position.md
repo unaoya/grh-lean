@@ -4,13 +4,13 @@
 
 | 宣言 | 場所 | 種類 | 注記 | docstring の最初の文 | 直接使う宣言 |
 |---|---:|---:|---:|---:|---:|
-| `TameChar` | NumberTheory.Fields.LevelAndTwists:262 | inductive | U(1) のアデールの、重さ 0 の保型指標で、有限個の素点の集合 Q の外で分岐の部分が自明なもの。自明な指標を含む | A character of U(1)(𝔸) of weight 0 whose tame part is supported on a finite set Q of places. | 368 |
-| `Twist` | NumberTheory.Fields.LevelAndTwists:284 | inductive | そのうち、Q のどの素点でも実際に分岐しているもの（ひねり） | A twist: a tame character (`New.Data.TameChar`) whose tame part is non-trivial at every place of its set Q. | 310 |
-| `MFoldTwist` | NumberTheory.Fields.LevelAndTwists:375 | inductive | そのうち、1 ≤ n ≤ m の冪がどれも Q で分岐しているもの（m 重のひねり）。鎖の j 本目に ϑ^j を使うため | An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and 1 ≤ n ≤ m. | 382 |
+| `TameChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:262 | inductive | U(1) のアデールの、重さ 0 の保型指標で、有限個の素点の集合 Q の外で分岐の部分が自明なもの。自明な指標を含む | A character of U(1)(𝔸) of weight 0 whose tame part is supported on a finite set Q of places. | 368 |
+| `Twist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:284 | inductive | そのうち、Q のどの素点でも実際に分岐しているもの（ひねり） | A twist: a tame character (`New.Data.TameChar`) whose tame part is non-trivial at every place of its set Q. | 312 |
+| `MFoldTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:375 | inductive | そのうち、1 ≤ n ≤ m の冪がどれも Q で分岐しているもの（m 重のひねり）。鎖の j 本目に ϑ^j を使うため | An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and 1 ≤ n ≤ m. | 382 |
 
-### 2. ひねりを直接使う宣言：969（主張・型に出る 912、中身だけ 57）
+### 2. ひねりを直接使う宣言：971（主張・型に出る 914、中身だけ 57）
 
-種類ごと：thm 705、def 249、inductive 15
+種類ごと：thm 707、def 249、inductive 15
 
 | フォルダ | 使う宣言 | うち主張に出る |
 |---|---:|---:|
@@ -18,7 +18,7 @@
 | `LowerBound.Chain` | 159 | 152 |
 | `LowerBound.ComparisonOperator` | 96 | 75 |
 | `UpperBound.Seesaw` | 83 | 83 |
-| `UpperBound.Divisibility` | 71 | 71 |
+| `UpperBound.Divisibility` | 70 | 70 |
 | `GoodTwists.GaloisRepresentations` | 46 | 44 |
 | `GoodTwists.Selmer` | 32 | 29 |
 | `GoodTwists.FirstOrder` | 29 | 29 |
@@ -28,12 +28,12 @@
 | `ThetaLift.Norms` | 20 | 20 |
 | `LowerBound.HeckeValues` | 17 | 16 |
 | `JetEstimates.AlgebraicPartIntegrality` | 17 | 16 |
-| `ThetaLift.ColumnLiftData` | 14 | 14 |
+| `ThetaLift.ColumnLiftData` | 15 | 15 |
 | `ThetaLift.RowLiftData` | 13 | 13 |
 | `GoodTwists.Statement` | 13 | 13 |
 | `LowerBound.Multiplicities` | 11 | 11 |
 | `LowerBound.Twist` | 11 | 11 |
-| `LowerBound.ExchangeDataCore` | 10 | 4 |
+| `LowerBound.ComparisonData` | 10 | 4 |
 | `GoodTwists.FitTwistsExist` | 9 | 8 |
 | `AutomorphicForm.Levels` | 9 | 9 |
 | `ThetaLift.PairLifts` | 9 | 9 |
@@ -45,6 +45,7 @@
 | `UpperBound.TheoremA` | 4 | 4 |
 | `UpperBound.NormalizedPoincare` | 3 | 2 |
 | `JetEstimates.HeckeValues` | 3 | 1 |
+| `UpperBound.Size` | 2 | 2 |
 | `AutomorphicForm.ChosenLevelPlaces` | 2 | 2 |
 | `ThetaLift.GoodProjectionLifts` | 2 | 2 |
 | `MainInequality` | 1 | 0 |
@@ -55,30 +56,30 @@
 
 | 定義 | 場所 | 種類 | 使う宣言 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `Twist.toTameChar` | NumberTheory.Fields.LevelAndTwists:286 | def | 375 |  |
-| `TameChar.Q` | NumberTheory.Fields.LevelAndTwists:269 | def | 187 |  |
-| `TameChar.normQ` | NumberTheory.Fields.LevelAndTwists:281 | def | 159 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
+| `Twist.toTameChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:286 | def | 377 |  |
+| `TameChar.Q` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:269 | def | 187 |  |
+| `TameChar.normQ` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:281 | def | 159 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
 | `gridModulus` | LowerBound.Chain.PathData:121 | def | 153 | The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power `D.natB`, times the product of the places of `ϑ`. |
 | `descentPair` | ThetaLift.RowLiftData:64 | def | 149 | The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. |
 | `levelPlaces` | AutomorphicForm.Levels.TwistLevels:39 | def | 147 | The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places of the modulus Q of ϑ. |
-| `MFoldTwist.toTwist` | NumberTheory.Fields.LevelAndTwists:377 | def | 140 |  |
-| `TameChar.toAutChar` | NumberTheory.Fields.LevelAndTwists:267 | def | 108 |  |
+| `MFoldTwist.toTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:377 | def | 140 |  |
+| `TameChar.toAutChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:267 | def | 108 |  |
 | `EdgeTuple` | LowerBound.Chain.PathData:530 | def | 97 | A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist `ϑ`. |
-| `instOneTwist` | NumberTheory.Fields.LevelAndTwists:290 | def | 93 | The trivial twist, with empty set Q and trivial tame part. |
+| `instOneTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:290 | def | 95 | The trivial twist, with empty set Q and trivial tame part. |
 | `twistModulus` | AutomorphicForm.Levels.TwistLevels:57 | def | 87 | The modulus `ϖ^c Q` if `b` is `true` (the default) and `ϖ^c` if `b` is `false`. |
-| `TameChar.tamePart` | NumberTheory.Fields.LevelAndTwists:271 | def | 85 |  |
-| `instOneMFoldTwist` | NumberTheory.Fields.LevelAndTwists:385 | def | 81 | The trivial twist is an m-fold twist, since its set Q is empty. |
-| `TameChar.one` | NumberTheory.Fields.LevelAndTwists:305 | def | 76 | The trivial character, as a tame character with empty set Q and trivial tame part. |
+| `TameChar.tamePart` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:271 | def | 85 |  |
+| `instOneMFoldTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:385 | def | 81 | The trivial twist is an m-fold twist, since its set Q is empty. |
+| `TameChar.one` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:305 | def | 77 | The trivial character, as a tame character with empty set Q and trivial tame part. |
 | `triangleModulus` | LowerBound.Chain.PathData:147 | def | 61 | The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.nat |
 | `levelY` | AutomorphicForm.Levels.TwistLevels:84 | def | 58 | The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level place: the chosen places and the places of the modulus Q of ϑ. |
-| `TameChar.pow` | NumberTheory.Fields.LevelAndTwists:364 | def | 57 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
+| `TameChar.pow` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:364 | def | 57 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `gridChar` | LowerBound.Chain.PathData:233 | def | 55 | The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. |
 | `liftKernel` | ThetaLift.ColumnLiftData:666 | def | 55 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
-| `liftTamePart` | NumberTheory.Fields.LevelAndTwists:339 | def | 54 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
-| `chainChar` | NumberTheory.Fields.LevelAndTwists:381 | def | 54 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ^j of U(1)(𝔸), used for lift j of a chain. |
+| `liftTamePart` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:339 | def | 54 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
+| `chainChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:381 | def | 54 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ^j of U(1)(𝔸), used for lift j of a chain. |
 | `Selmer.IsLiftSetting` | GoodTwists.GaloisRepresentations.SelmerHypotheses:642 | inductive | 51 | The descent pair `O` with the labels `c` is a lift setting for the twist `ϑ`. |
 | `CriticalPair.lValueData` | ThetaLift.HeckeValues.CharacterLiftNorm:93 | def | 49 | The lift data `New.LValueData` for the pair `p = (ν, z)` twisted by the tame character `ϑ`, when `n` has `2 z ≥ 4` elements: the chosen places together with the set `Q` of `ϑ`, the row lengths `c τ - z` and the character `ν ϑ`. |
-| `liftChar` | NumberTheory.Fields.LevelAndTwists:336 | def | 41 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ of U(1)(𝔸). |
+| `liftChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:336 | def | 41 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ of U(1)(𝔸). |
 | `lastResidueLevel` | ThetaLift.RowChain:177 | def | 40 | The group of reductions that cuts out the level on Y_m: the families in ∏_w GL(Y_m mod w), w over the level places, that are 1 at the chosen places above p₀, p₁ (the left summand) and block upper triangular at the places of Q (the right sum |
 | `TameChar.invAvatar` | GoodTwists.GaloisRepresentations.SelmerHypotheses:143 | def | 39 | The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute Galois group of E with values in ℚ̄_ℓ. |
 | `goodLift` | ThetaLift.GoodLifts.TwistGoodLifts:28 | def | 39 | The theta lift `New.Data.singleLift` for the tame character `ϑ` and index `j`, restricted to the good forms. |
@@ -86,7 +87,7 @@
 | `Corner.IsTurn` | LowerBound.AuxiliaryForms.Turns:122 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
 | `triangleGLCard` | LowerBound.Chain.PathData:247 | def | 31 | The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. |
 
-### 4. ひねりに依存する宣言（推移的）：1096（New 1096、New 全体 11427 の 10%）
+### 4. ひねりに依存する宣言（推移的）：1098（New 1098、New 全体 11429 の 10%）
 
 | フォルダ | フォルダの宣言 | うち依存する | 割合（%） |
 |---|---:|---:|---:|
@@ -94,22 +95,22 @@
 | `LowerBound.Chain` | 336 | 164 | 49 |
 | `LowerBound.ComparisonOperator` | 351 | 142 | 40 |
 | `UpperBound.Seesaw` | 477 | 87 | 18 |
-| `UpperBound.Divisibility` | 340 | 72 | 21 |
+| `UpperBound.Divisibility` | 339 | 71 | 21 |
 | `GoodTwists.GaloisRepresentations` | 199 | 46 | 23 |
 | `LowerBound.ComparisonHeights` | 39 | 33 | 85 |
 | `GoodTwists.Selmer` | 539 | 32 | 6 |
 | `NumberTheory.Fields` | 459 | 29 | 6 |
 | `GoodTwists.FirstOrder` | 534 | 29 | 5 |
-| `LowerBound.ExchangeDataCore` | 55 | 25 | 45 |
+| `LowerBound.ComparisonData` | 55 | 25 | 45 |
 | `ThetaLift.Norms` | 69 | 24 | 35 |
 | `ThetaLift.RowChain` | 31 | 23 | 74 |
 | `LowerBound.HeckeValues` | 40 | 19 | 48 |
-| `ThetaLift.ColumnLiftData` | 66 | 14 | 21 |
+| `ThetaLift.ColumnLiftData` | 67 | 15 | 22 |
 | `ThetaLift.RowLiftData` | 24 | 13 | 54 |
 | `AutomorphicForm.Levels` | 22 | 11 | 50 |
 | `GoodTwists.FitTwistsExist` | 20 | 9 | 45 |
 | `ThetaLift.HeckeValues` | 93 | 5 | 5 |
-| `UpperBound.Size` | 47 | 1 | 2 |
+| `UpperBound.Size` | 49 | 3 | 6 |
 | `PoincareMap.LocalDensities` | 696 | 0 | 0 |
 | `JetEstimates.Divisibility` | 86 | 0 | 0 |
 | `ThetaFunction.Vacuum` | 216 | 0 | 0 |
@@ -139,7 +140,7 @@
 | `Spanning.SecondMoment` | 23 | 0 | 0 |
 | `Setting.Magnitudes` | 86 | 0 | 0 |
 | `NumberTheory.Size` | 28 | 0 | 0 |
-| `YoungDiagram.LabelsAndIndexTypesCore` | 37 | 0 | 0 |
+| `YoungDiagram.LiftIndicesAndLabels` | 37 | 0 | 0 |
 | `Exchange.StableSpacesStandardData` | 24 | 0 | 0 |
 | `LowerBound.Exchange` | 87 | 0 | 0 |
 | `YoungDiagram.Parameters` | 70 | 0 | 0 |
@@ -149,9 +150,9 @@
 | `AutomorphicForm.RamifiedSourceForms` | 40 | 0 | 0 |
 | `PoincareMap.SecondMoment` | 45 | 0 | 0 |
 | `Exchange.TheoremForPartners` | 33 | 0 | 0 |
-| `Setting.AdmissibleDataCore` | 84 | 0 | 0 |
+| `Setting.AdmissibleData` | 84 | 0 | 0 |
 | `Exchange.ConeImage` | 25 | 0 | 0 |
-| `ThetaLift.LiftLawsModuloNCore` | 67 | 0 | 0 |
+| `ThetaLift.LiftLawsModuloN` | 67 | 0 | 0 |
 | `YoungDiagram.InsertBlock` | 41 | 0 | 0 |
 | `LowerBound.FalseLifts` | 134 | 0 | 0 |
 | `AutomorphicForm.HeckeEigensystems` | 46 | 0 | 0 |
@@ -161,12 +162,12 @@
 
 | 部品 | 宣言 | 主張に現れる | 直接使う | 閉包に入る | 閉包の中で直接使う宣言 |
 |---|---:|---:|---:|---:|---:|
-| 主不等式 | `star_inequality` |  | ○ | ○ | 958 |
-| A(a) 短い保型形式 | `span_short_integralRamified_eq_top` | ○ | ○ | ○ | 166 |
+| 主不等式 | `star_inequality` |  | ○ | ○ | 959 |
+| A(a) 短い保型形式 | `span_short_integralRamified_eq_top` | ○ | ○ | ○ | 167 |
 | A(b) 指数 | `indexLe_normalizedPoincare` | ○ | ○ | ○ | 228 |
 | B 十分な数 | `exists_le_finrank_iSup_map_goodPoincare` |  |  |  | 0 |
 | シーソー恒等式 | `seesaw_identity` | ○ | ○ | ○ | 128 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | ○ | 36 |
+| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | ○ | 37 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | ○ | 93 |
 | 下界 C | `integral_forms_long` | ○ | ○ | ○ | 780 |
 | 素数ごとのひねり（積公式） | `covolume_add_index_nonneg` |  |  |  | 0 |

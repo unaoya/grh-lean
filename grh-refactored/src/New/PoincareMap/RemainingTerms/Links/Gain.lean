@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.RemainingTerms.Links.LinkCut
+public import New.PoincareMap.RemainingTerms.Links.CommonLinkLattice
 
 /-!
 # The gain: a discriminant bound for the common lattice of two terms over one block

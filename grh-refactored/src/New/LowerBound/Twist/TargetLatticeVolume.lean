@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.Chain.NormOfChainCore
+public import New.LowerBound.Chain.ChainDeterminant
 public import New.ThetaLift.TargetLattice
 public import New.Lattice.TwistedLattice
 

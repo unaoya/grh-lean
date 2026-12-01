@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:440）。閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール：`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.Cases`、`JetEstimates.Sharpness.Couplings`、`JetEstimates.Sharpness.LeastValuation`、`JetEstimates.Sharpness.NearPairs`、`JetEstimates.Sharpness.OneCurve`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.LevelAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`NumberTheory.Size.PrimeSumData`、`Setting.AdmissibleDataCore`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.Fields.SizesCore`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuumCore`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:440）。閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール：`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.Cases`、`JetEstimates.Sharpness.Couplings`、`JetEstimates.Sharpness.LeastValuation`、`JetEstimates.Sharpness.NearPairs`、`JetEstimates.Sharpness.OneCurve`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`NumberTheory.Size.LocalPrimeSums`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`Setting.ScaleAndTowerBounds`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -82,7 +82,7 @@ flowchart TD
     d39["hasNormalForm_atRoot"]
     d55["dvd_sum_subst_sub_couplingSum"]
   end
-  subgraph s17["IntegralVacuumCore：The integral vacuum in rank one"]
+  subgraph s17["IntegralVacuum：The integral vacuum in rank one"]
     d36["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d48["vacuumBounds_of_fourierExpansion"]
   end
@@ -228,8 +228,8 @@ flowchart TD
 | `dvd_sum_subst_sub_couplingSum` | ThetaFunction.FormalGroup.ThetaProducts:302 | thm | 53 | Let `π ∣ p`, let `Ξ` be a series in one variable congruent to `∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j` modulo `π`, the sum over `e ∈ S` and `j` with `λ_{e j} = l e j`, and let `partner e` be a self-map of the set `Φ` of places, with `Γ_e = coupl |
 | `rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.FormalGroup.ThetaProducts:408 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
 | `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | ThetaFunction.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
 | `pairedOrbitVector_spec` | ThetaFunction.Vacuum.ShortVectors:528 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
 | `unitLinearVector_spec` | ThetaFunction.Vacuum.ShortVectors:622 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |

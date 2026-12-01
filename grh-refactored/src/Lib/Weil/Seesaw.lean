@@ -227,7 +227,7 @@ lemma isPairEdge_of_isJointHarmonic [Nonempty n] [Nonempty n'] {γ γ' : Infinit
     (hb : ∀ i : I, ∃ ψ : (w : FinPlace E) → MulChar (ResField w) ℂ, (b i).HasWeight γ' ψ)
     {Φ : InfinitePlace E → MvPolynomial (n' × n) ℂ}
     (hΦ : ∀ w : InfinitePlace E, IsJointHarmonic (.std s' s (γ w) (-γ' w)) (l' w) (-l w) (Φ w)) :
-    IsPairEdge a b (typeKernel l s) (typeKernel l' s')
+    IsPairEdge a b (FormKernel.ofHC l s) (FormKernel.ofHC l' s')
       (∏ w : InfinitePlace E, MvPolynomial.rename (fun p : n' × n ↦ (w, p)) (Φ w)) :=
   ⟨γ, γ', ha, hb, isEdge_of_isJointHarmonic hΦ⟩
 

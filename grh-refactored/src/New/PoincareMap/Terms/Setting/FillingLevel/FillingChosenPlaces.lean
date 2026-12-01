@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
 public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
-public import New.PoincareMap.Terms.Setting.TermSetup
+public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
 
 /-!
 # Chosen places and their conjugates

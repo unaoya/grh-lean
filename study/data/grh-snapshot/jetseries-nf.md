@@ -1,6 +1,6 @@
 ## grh-snapshot：標準データのテータ級数は正規形を持つ
 
-根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.JetEstimates.Vacuum.Divisibility:169）。閉包：New の宣言 321（定理 212、行数の合計 3307）、Lib の宣言 3053、New のモジュール：`JetEstimates.Vacuum.Divisibility`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuumCore`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.JetEstimates.Vacuum.Divisibility:169）。閉包：New の宣言 321（定理 212、行数の合計 3307）、Lib の宣言 3053、New のモジュール：`JetEstimates.Vacuum.Divisibility`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.Parameters.hasNormalForm_atRoot`。）
 
@@ -35,7 +35,7 @@ flowchart TD
   subgraph s8["ThetaProducts：The normal form of products of theta functions"]
     d16(["箱：hasNormalForm_atRoot"])
   end
-  subgraph s9["IntegralVacuumCore：The integral vacuum in rank one"]
+  subgraph s9["IntegralVacuum：The integral vacuum in rank one"]
     d10["exists_isThetaProduct_of_fourierRepresentatives"]
     d14["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d32["vacuumBounds_of_fourierExpansion"]
@@ -151,9 +151,9 @@ flowchart TD
 | `HasNormalForm.substFactor_spec` | ThetaFunction.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `finiteAdeleCoprimeDenominator_spec` | ThetaFunction.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
 | `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | ThetaFunction.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
 | `isTightFrame_orbit` | ThetaFunction.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
 | `trace_coeff_cyclotomicQuotient_div_mul_pow` | ThetaFunction.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |

@@ -1,7 +1,7 @@
 module
 
 public import New.YoungDiagram.Parameters
-public import New.YoungDiagram.LiftRankIndices
+public import New.YoungDiagram.LiftRanks
 
 /-!
 # Gap bounds for the target parameter

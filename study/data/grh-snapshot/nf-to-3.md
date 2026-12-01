@@ -22,7 +22,7 @@ flowchart TD
   end
   subgraph OT["ほかの入力（入口のモジュール）"]
     subgraph f0["JetEstimates.Divisibility"]
-      o0[/"DivisibilityCount（18、39）"/]
+      o0[/"MinorJetDivisibility（18、39）"/]
       o1[/"NullFrames（6、38）"/]
     end
     subgraph f1["JetEstimates.Vacuum"]
@@ -44,7 +44,7 @@ flowchart TD
       o9[/"ThetaProducts（2、34）"/]
     end
     subgraph f6["ThetaFunction.Vacuum"]
-      o10[/"IntegralVacuumCore（2、154）"/]
+      o10[/"IntegralVacuum（2、154）"/]
       o11[/"StandardDataProducts（1、257）"/]
       o12[/"TightFrames（3、92）"/]
     end
@@ -83,9 +83,9 @@ flowchart TD
 
 | 宣言 | 場所 | 役割 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `norm_jet_minorProd_le_of_isChargeExponent` | JetEstimates.Divisibility.DivisibilityCount:572 | 性質（定義だけ） | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
-| `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.DivisibilityCount:650 | 性質（定義だけ） | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
-| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.DivisibilityCount:695 | 性質（定義だけ） | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
+| `norm_jet_minorProd_le_of_isChargeExponent` | JetEstimates.Divisibility.MinorJetDivisibility:572 | 性質（定義だけ） | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
+| `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:650 | 性質（定義だけ） | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
+| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.MinorJetDivisibility:695 | 性質（定義だけ） | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
 | `hasNormalForm_jetSeries_atRoot` | JetEstimates.Vacuum.Divisibility:169 | 存在定理を使う | 39 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
 | `norm_jet_minorProd_jetSeries_le` | JetEstimates.Vacuum.Divisibility:212 | 評価の頂点 | 30 | **Divisibility at non-split primes.** Let `f` be standard data of level one on the space of `n' × n` matrices (`hom` of the spaces `stdSpace`, whose forms are sums of norms of coordinates). |
 | `HasNormalForm` | ThetaFunction.FormalGroup.NormalForm:50 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
@@ -100,24 +100,24 @@ flowchart TD
 
 | 入口の宣言 | 場所 | 種類 | 届く New の宣言 | 使う正規形の側の宣言 |
 |---|---:|---:|---:|---:|
-| `DirectionVar` | JetEstimates.Divisibility.DivisibilityCount:135 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
-| `IsChargeExponent` | JetEstimates.Divisibility.DivisibilityCount:312 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
-| `card_directionVar_le` | JetEstimates.Divisibility.DivisibilityCount:140 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
-| `columnDetProd` | JetEstimates.Divisibility.DivisibilityCount:167 | def | 2 | norm_jet_minorProd_le_of_isChargeExponent |
-| `directionSubst` | JetEstimates.Divisibility.DivisibilityCount:146 | def | 2 | norm_jet_minorProd_le_of_isChargeExponent |
-| `dvd_subst_coupling_directionSubst_of_charges` | JetEstimates.Divisibility.DivisibilityCount:339 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
-| `eraseHeightOne` | JetEstimates.Divisibility.DivisibilityCount:415 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
-| `eraseHeightOne_empty` | JetEstimates.Divisibility.DivisibilityCount:445 | thm | 2 | norm_jet_minorProd_le_of_hasNormalForm |
-| `fillingCharge` | JetEstimates.Divisibility.DivisibilityCount:321 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `fillingCharge_congr` | JetEstimates.Divisibility.DivisibilityCount:331 | thm | 2 | norm_jet_minorProd_le_of_charges |
-| `fillingCharge_zero` | JetEstimates.Divisibility.DivisibilityCount:327 | thm | 2 | norm_jet_minorProd_le_of_hasNormalForm |
-| `isHomogeneous_columnDetProd` | JetEstimates.Divisibility.DivisibilityCount:195 | thm | 4 | norm_jet_minorProd_le_of_isChargeExponent |
-| `map_columnDetProd` | JetEstimates.Divisibility.DivisibilityCount:175 | thm | 3 | norm_jet_minorProd_le_of_isChargeExponent |
-| `minorProd` | JetEstimates.Divisibility.DivisibilityCount:120 | def | 1 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `mul_sum_deductionTerm_le` | JetEstimates.Divisibility.DivisibilityCount:546 | thm | 14 | norm_jet_minorProd_le_of_charges |
-| `norm_jet_columnDetProd_subst` | JetEstimates.Divisibility.DivisibilityCount:365 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
-| `norm_jet_le_of_isHomogeneous` | JetEstimates.Divisibility.DivisibilityCount:96 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
-| `predictedDivisibility` | JetEstimates.Divisibility.DivisibilityCount:420 | def | 4 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
+| `DirectionVar` | JetEstimates.Divisibility.MinorJetDivisibility:135 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
+| `IsChargeExponent` | JetEstimates.Divisibility.MinorJetDivisibility:312 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
+| `card_directionVar_le` | JetEstimates.Divisibility.MinorJetDivisibility:140 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `columnDetProd` | JetEstimates.Divisibility.MinorJetDivisibility:167 | def | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `directionSubst` | JetEstimates.Divisibility.MinorJetDivisibility:146 | def | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `dvd_subst_coupling_directionSubst_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:339 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
+| `eraseHeightOne` | JetEstimates.Divisibility.MinorJetDivisibility:415 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
+| `eraseHeightOne_empty` | JetEstimates.Divisibility.MinorJetDivisibility:445 | thm | 2 | norm_jet_minorProd_le_of_hasNormalForm |
+| `fillingCharge` | JetEstimates.Divisibility.MinorJetDivisibility:321 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `fillingCharge_congr` | JetEstimates.Divisibility.MinorJetDivisibility:331 | thm | 2 | norm_jet_minorProd_le_of_charges |
+| `fillingCharge_zero` | JetEstimates.Divisibility.MinorJetDivisibility:327 | thm | 2 | norm_jet_minorProd_le_of_hasNormalForm |
+| `isHomogeneous_columnDetProd` | JetEstimates.Divisibility.MinorJetDivisibility:195 | thm | 4 | norm_jet_minorProd_le_of_isChargeExponent |
+| `map_columnDetProd` | JetEstimates.Divisibility.MinorJetDivisibility:175 | thm | 3 | norm_jet_minorProd_le_of_isChargeExponent |
+| `minorProd` | JetEstimates.Divisibility.MinorJetDivisibility:120 | def | 1 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
+| `mul_sum_deductionTerm_le` | JetEstimates.Divisibility.MinorJetDivisibility:546 | thm | 14 | norm_jet_minorProd_le_of_charges |
+| `norm_jet_columnDetProd_subst` | JetEstimates.Divisibility.MinorJetDivisibility:365 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
+| `norm_jet_le_of_isHomogeneous` | JetEstimates.Divisibility.MinorJetDivisibility:96 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `predictedDivisibility` | JetEstimates.Divisibility.MinorJetDivisibility:420 | def | 4 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
 | `IsExemptPair` | JetEstimates.Divisibility.NullFrames:171 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
 | `PairingSide` | JetEstimates.Divisibility.NullFrames:188 | inductive | 2 | norm_jet_minorProd_le_of_isChargeExponent |
 | `congruenceDirectionMatrices` | JetEstimates.Divisibility.NullFrames:426 | def | 17 | norm_jet_minorProd_le_of_isChargeExponent |
@@ -158,8 +158,8 @@ flowchart TD
 | `map_rescale` | ThetaFunction.FormalGroup.Resolution:190 | thm | 1 | hasNormalForm_jetSeries_atRoot |
 | `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:115 | thm | 7 | hasNormalForm_atRoot、norm_jet_minorProd_le_of_isChargeExponent |
 | `partner` | ThetaFunction.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
-| `integralAfter` | ThetaFunction.Vacuum.IntegralVacuumCore:420 | def | 11 | hasNormalForm_jetSeries_atRoot |
-| `standardData` | ThetaFunction.Vacuum.IntegralVacuumCore:430 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
+| `integralAfter` | ThetaFunction.Vacuum.IntegralVacuum:420 | def | 11 | hasNormalForm_jetSeries_atRoot |
+| `standardData` | ThetaFunction.Vacuum.IntegralVacuum:430 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.Vacuum.StandardDataProducts:555 | thm | 257 | hasNormalForm_jetSeries_atRoot |
 | `areaScale` | ThetaFunction.Vacuum.TightFrames:104 | def | 7 | hasNormalForm_jetSeries_atRoot |
 | `jetScale` | ThetaFunction.Vacuum.TightFrames:114 | def | 92 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |

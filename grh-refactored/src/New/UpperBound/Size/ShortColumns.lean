@@ -1,9 +1,9 @@
 module
 
 public import Lib.CM.FormalGroup.PrimeNotation
-public import New.NumberTheory.Size.PrimeSumData
+public import New.NumberTheory.Size.LocalPrimeSums
 public import New.AutomorphicForm.ShortForms
-public import New.AutomorphicForm.RamifiedSourceForms.SizeRamifiedSourceForms
+public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 
 /-!
 # Short spanning forms and upper-bound exponents

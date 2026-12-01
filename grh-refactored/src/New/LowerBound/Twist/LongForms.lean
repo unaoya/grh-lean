@@ -5,12 +5,12 @@ public import New.LowerBound.AuxiliaryForms.SpanningForms
 public import New.LowerBound.ComparisonHeights.LiftVolumeHeight
 public import New.ThetaLift.TargetLattice
 public import New.LowerBound.Twist.TargetLatticeVolume
-public import New.LowerBound.Chain.NormOfChainCore
-public import New.ThetaLift.Chain.IteratedLift
+public import New.LowerBound.Chain.ChainDeterminant
+public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.LowerBound.Chain.ChainNorms
 public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.LowerBound.Multiplicities.EqualMultiplicitiesCore
+public import New.LowerBound.Multiplicities.RallisHeckeOperator
 public import Lib.Adelic.TraceFormula.CuspidalComparison
 public import Lib.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
@@ -18,12 +18,12 @@ public import New.Lattice.TwistedLattice
 public import New.ThetaLift.GoodProjectionLifts
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces
-public import New.NumberTheory.Fields.FieldSizes.SizeFieldSizes
+public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.SizeClassCounts
+public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
-public import New.NumberTheory.Size.SizePrimeSums
+public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
 # Theorem C: integral forms are long

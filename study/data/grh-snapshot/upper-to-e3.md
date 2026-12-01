@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_jet_minorProd_jetSeries_le`（JetEstimates.Vacuum.Divisibility:212）、`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Vacuum.Divisibility:243）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6367。そのうち**橋**（根から目標への道の上）13（行数 559）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6368。そのうち**橋**（根から目標への道の上）13（行数 559）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -63,12 +63,12 @@ flowchart TD
 | `JetEstimates.Kernels` | 6 | 176 | indexLe_normalizedPoincare |
 | `ThetaFunction.Vacuum` | 2 | 158 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 12 | 130 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.LabelsAndIndexTypesCore` | 10 | 125 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `YoungDiagram.LiftIndicesAndLabels` | 10 | 125 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `YoungDiagram.Parameters` | 1 | 113 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Setting.Magnitudes` | 13 | 105 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.LiftRankIndices` | 1 | 97 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `YoungDiagram.LiftRanks` | 1 | 97 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.SourceForms` | 2 | 80 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Setting.AdmissibleDataCore` | 24 | 77 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `Setting.AdmissibleData` | 24 | 77 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.Levels` | 2 | 77 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `YoungDiagram.Weights` | 3 | 68 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `ThetaFunction.FormalGroup` | 1 | 33 | indexLe_normalizedPoincare |
@@ -77,7 +77,7 @@ flowchart TD
 | `JetEstimates.Divisibility` | 4 | 7 | indexLe_normalizedPoincare |
 | `Lattice.Colength` | 6 | 6 | indexLe_normalizedPoincare |
 | `Lattice.Heights` | 2 | 2 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `ThetaLift.LiftChainsCore` | 1 | 1 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `ThetaLift.LiftChains` | 1 | 1 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 
 ### 橋の宣言
 

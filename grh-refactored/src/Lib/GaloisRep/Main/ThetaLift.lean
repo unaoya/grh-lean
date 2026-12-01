@@ -360,16 +360,20 @@ private lemma toAlgForm_formLift_ne_zero {κ κ' : InfinitePlace E → ℕ → �
     {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → Fin (card n + s) → ℤ}
     (hl : IsHCParam (n := n) κ e l) (hl' : IsHCParam (n := Fin (card n + s)) κ' 0 l')
     {v : Fock.fockSpace (realSigns E (homSigns 1 1))}
-    (h_edge : IsEdge (realPairWeil 0 c) (typeKernel l 1) (typeKernel l' 1) v)
+    (h_edge : IsEdge (realPairWeil 0 c)
+      (FormKernel.ofWeight (stdSpace E n) κ e hl)
+      (FormKernel.ofWeight (stdSpace E (Fin (card n + s))) κ' 0 hl') v)
     (h_rank : 2 * card n < card (Fin (card n + s)))
     {S : Set (FinPlace E)} {Ψ : 𝒮 ((stdSpace E n).hom (stdSpace E (Fin (card n + s))))}
     {J : Subgroup (Gf E n)} {mass : ℂ} (h_sharp : IsSharp b S Ψ J mass)
-    {y : (stdSpace E n).Form (typeKernel l 1)}
+    {y : (stdSpace E n).Form (FormKernel.ofWeight (stdSpace E n) κ e hl)}
     (hJ : J ≤ rightStabilizer (toAlgForm (stdSpace E n) hl y).val)
     (hy_ne : (toAlgForm (stdSpace E n) hl y).val ≠ 0) :
     (toAlgForm (stdSpace E (Fin (card n + s))) hl'
       (formLift (pairThetaKer (stdSpace E n) (stdSpace E (Fin (card n + s))) 1 b)
-        (typeKernel l 1) (typeKernel l' 1) (integrated _ v Ψ) y)).val ≠ 0 := by
+        (FormKernel.ofWeight (stdSpace E n) κ e hl)
+        (FormKernel.ofWeight (stdSpace E (Fin (card n + s))) κ' 0 hl')
+        (integrated _ v Ψ) y)).val ≠ 0 := by
   intro h_zero
   have hy_level : HasLevel y J := fun k hk ↦ by
     simp [← ofAlgForm_toAlgForm hl, algFormCoeff, hJ hk _]

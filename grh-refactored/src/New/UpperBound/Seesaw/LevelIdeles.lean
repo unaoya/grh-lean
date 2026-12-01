@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaceFacts
-public import New.AutomorphicForm.Spaces.SeesawSpaces
-public import New.AutomorphicForm.Levels.SeesawLevels
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
+public import New.AutomorphicForm.Spaces.LiftTowerGrading
+public import New.AutomorphicForm.Levels.TwistLevelContainment
 
 /-!
 # Valuations of the chosen ideles, and lattices and levels at the chosen places

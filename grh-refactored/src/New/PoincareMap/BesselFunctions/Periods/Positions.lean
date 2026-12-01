@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.HermitianIsometries.WittTheorem
-public import New.PoincareMap.BesselFunctions.Periods.PeriodsSteepParameters
+public import New.PoincareMap.BesselFunctions.Periods.LaplacePhase
 
 /-!
 # Positions of a smaller unitary group, and the two traces

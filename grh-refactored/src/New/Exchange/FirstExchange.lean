@@ -1,6 +1,6 @@
 module
 
-public import New.Exchange.ExplicitMatching.ComparisonOperatorExplicitMatching
+public import New.Exchange.ExplicitMatching.DefiniteExchange
 
 /-!
 # First exchange for the standard space

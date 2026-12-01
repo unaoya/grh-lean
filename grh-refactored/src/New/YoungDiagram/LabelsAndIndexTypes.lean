@@ -1,9 +1,9 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
-public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.LiftIndicesAndLabels
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Row indices from numbers

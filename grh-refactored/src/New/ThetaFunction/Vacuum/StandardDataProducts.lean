@@ -4,7 +4,7 @@ public import New.ThetaFunction.Vacuum.IntegralVacuumLattice
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import New.ThetaFunction.FormalGroup.Resolution
 public import New.Setting.CMConstants.VacuumCMConstants
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
+public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.ThetaFunction.Vacuum.TightFrames

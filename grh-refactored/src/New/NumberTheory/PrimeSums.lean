@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.AdmissibleDataCore
+public import New.Setting.AdmissibleData
 public import New.NumberTheory.Zeros.PrimeError
 
 /-!

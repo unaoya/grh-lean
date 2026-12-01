@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import New.YoungDiagram.Weights
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.AutomorphicForm.Levels.SourceLevel
 
 /-!
 # Algebraic source forms

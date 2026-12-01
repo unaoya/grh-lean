@@ -2,9 +2,9 @@ module
 
 public import New.GoodTwists.Statement
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.LowerBound.TwistRatios.TwistRatioHeights
+public import New.LowerBound.TwistRatios.TwistedValueHeightBound
 public import New.JetEstimates.AlgebraicPartIntegrality
-public import New.JetEstimates.HeckeValues.AlgebraicPartSizeCore
+public import New.JetEstimates.HeckeValues.AlgebraicPartJetBounds
 public import New.Lattice.Heights
 
 /-!

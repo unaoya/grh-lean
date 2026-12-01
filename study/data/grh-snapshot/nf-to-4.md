@@ -32,14 +32,14 @@ flowchart TD
     end
     subgraph f1["NumberTheory.Fields"]
       o5[/"ChosenPlaces（1、52）"/]
-      o6[/"LevelAndTwists（1、102）"/]
+      o6[/"LiftWeightsLevelsAndTwists（1、102）"/]
       o7[/"WeilData（1、85）"/]
     end
     subgraph f2["NumberTheory.Size"]
-      o8[/"PrimeSumData（2、54）"/]
+      o8[/"LocalPrimeSums（2、54）"/]
     end
     subgraph f3["Setting"]
-      o9[/"AdmissibleDataCore（19、67）"/]
+      o9[/"AdmissibleData（19、67）"/]
       o11[/"FieldsAndPlaces（12、31）"/]
       o12[/"Magnitudes（5、91）"/]
     end
@@ -53,7 +53,7 @@ flowchart TD
       o16[/"ThetaProducts（1、33）"/]
     end
     subgraph f6["ThetaFunction.Vacuum"]
-      o17[/"IntegralVacuumCore（2、152）"/]
+      o17[/"IntegralVacuum（2、152）"/]
       o18[/"ShortVectors（9、270）"/]
     end
   end
@@ -185,29 +185,29 @@ flowchart TD
 | `lossProduct` | JetEstimates.Sharpness.NearPairs:283 | def | 52 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `lossProduct_ne_zero` | JetEstimates.Sharpness.NearPairs:288 | thm | 53 | sharpnessVacuumScale_spec |
 | `piM` | NumberTheory.Fields.ChosenPlaces:65 | def | 52 | sharpnessVacuumScale_spec |
-| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LevelAndTwists:77 | thm | 102 | sharpnessVacuumScale_spec |
+| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | thm | 102 | sharpnessVacuumScale_spec |
 | `instWeilDataE` | NumberTheory.Fields.WeilData:443 | def | 85 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `localPrimeSum` | NumberTheory.Size.PrimeSumData:26 | def | 52 | leastValLE_twelve_of_lt |
-| `localPrimeSumTotal` | NumberTheory.Size.PrimeSumData:36 | def | 54 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `Data` | Setting.AdmissibleDataCore:78 | inductive | 45 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `E` | Setting.AdmissibleDataCore:187 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `M` | Setting.AdmissibleDataCore:248 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `b` | Setting.AdmissibleDataCore:184 | def | 47 | sharpnessVacuumScale_spec |
-| `f` | Setting.AdmissibleDataCore:197 | def | 49 | leastValLE_twelve_localPrimeSumTotal_of_le、sharpnessVacuumScale_spec |
-| `instIsCMFieldE` | Setting.AdmissibleDataCore:188 | thm | 50 | sharpnessVacuumScale_spec |
-| `instNeZeroNatM` | Setting.AdmissibleDataCore:249 | thm | 50 | sharpnessVacuumScale_spec |
-| `instNumberFieldE` | Setting.AdmissibleDataCore:188 | thm | 48 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `k` | Setting.AdmissibleDataCore:206 | def | 48 | leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `logB` | Setting.AdmissibleDataCore:96 | def | 46 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le |
-| `logX` | Setting.AdmissibleDataCore:92 | def | 46 | leastValLE_twelve |
-| `logX₁` | Setting.AdmissibleDataCore:94 | def | 46 | leastValLE_twelve |
-| `m` | Setting.AdmissibleDataCore:115 | def | 46 | sharpnessVacuumScale_spec |
-| `q₁` | Setting.AdmissibleDataCore:193 | def | 47 | sharpnessVacuumScale_spec |
-| `towerExp` | Setting.AdmissibleDataCore:119 | def | 46 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `weight` | Setting.AdmissibleDataCore:143 | def | 47 | leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `x` | Setting.AdmissibleDataCore:178 | def | 47 | sharpnessVacuumScale_spec |
-| `Φ` | Setting.AdmissibleDataCore:190 | def | 48 | leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `constantBound` | Setting.AdmissibleDataCore:50 | def | 12 | leastValLE_twelve |
+| `localPrimeSum` | NumberTheory.Size.LocalPrimeSums:26 | def | 52 | leastValLE_twelve_of_lt |
+| `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:36 | def | 54 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `Data` | Setting.AdmissibleData:78 | inductive | 45 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `E` | Setting.AdmissibleData:187 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `M` | Setting.AdmissibleData:248 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `b` | Setting.AdmissibleData:184 | def | 47 | sharpnessVacuumScale_spec |
+| `f` | Setting.AdmissibleData:197 | def | 49 | leastValLE_twelve_localPrimeSumTotal_of_le、sharpnessVacuumScale_spec |
+| `instIsCMFieldE` | Setting.AdmissibleData:188 | thm | 50 | sharpnessVacuumScale_spec |
+| `instNeZeroNatM` | Setting.AdmissibleData:249 | thm | 50 | sharpnessVacuumScale_spec |
+| `instNumberFieldE` | Setting.AdmissibleData:188 | thm | 48 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `k` | Setting.AdmissibleData:206 | def | 48 | leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `logB` | Setting.AdmissibleData:96 | def | 46 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le |
+| `logX` | Setting.AdmissibleData:92 | def | 46 | leastValLE_twelve |
+| `logX₁` | Setting.AdmissibleData:94 | def | 46 | leastValLE_twelve |
+| `m` | Setting.AdmissibleData:115 | def | 46 | sharpnessVacuumScale_spec |
+| `q₁` | Setting.AdmissibleData:193 | def | 47 | sharpnessVacuumScale_spec |
+| `towerExp` | Setting.AdmissibleData:119 | def | 46 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `weight` | Setting.AdmissibleData:143 | def | 47 | leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `x` | Setting.AdmissibleData:178 | def | 47 | sharpnessVacuumScale_spec |
+| `Φ` | Setting.AdmissibleData:190 | def | 48 | leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `constantBound` | Setting.AdmissibleData:50 | def | 12 | leastValLE_twelve |
 | `cmCurve` | Setting.CMConstants.CMCurve:21 | def | 7 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `Parameters` | Setting.FieldsAndPlaces:61 | inductive | 1 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `E` | Setting.FieldsAndPlaces:196 | def | 7 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
@@ -238,8 +238,8 @@ flowchart TD
 | `IsResolution` | ThetaFunction.FormalGroup.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `daggerForms` | ThetaFunction.FormalGroup.Resolution:136 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `partner` | ThetaFunction.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuumCore:417 | def | 152 | sharpnessVacuumScale_spec |
-| `vacuumScale` | ThetaFunction.Vacuum.IntegralVacuumCore:403 | def | 151 | sharpnessVacuumScale_spec |
+| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum:417 | def | 152 | sharpnessVacuumScale_spec |
+| `vacuumScale` | ThetaFunction.Vacuum.IntegralVacuum:403 | def | 151 | sharpnessVacuumScale_spec |
 | `levelFrameCopies` | ThetaFunction.Vacuum.ShortVectors:886 | def | 76 | sharpnessVacuumScale_spec |
 | `levelFrameIndex` | ThetaFunction.Vacuum.ShortVectors:879 | def | 51 | sharpnessVacuumScale_spec |
 | `levelFrameVector` | ThetaFunction.Vacuum.ShortVectors:882 | def | 64 | sharpnessVacuumScale_spec |

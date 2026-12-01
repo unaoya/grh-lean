@@ -1,9 +1,9 @@
 module
 
-public import New.JetEstimates.Divisibility.DivisibilityCount
+public import New.JetEstimates.Divisibility.MinorJetDivisibility
 public import New.ThetaFunction.Vacuum.Scale
 public import New.ThetaFunction.Vacuum.StandardDataProducts
-public import New.JetEstimates.Vacuum.JetIntegralityCore
+public import New.JetEstimates.Vacuum.IntegralJetsAndStandardData
 
 /-!
 # Integrality and divisibility of the derivatives of standard data

@@ -3,7 +3,7 @@ module
 public import New.GoodTwists.FirstOrder.DenominatorBound
 public import New.GoodTwists.GaloisRepresentations.RowsFromEigensystems
 public import New.GoodTwists.Selmer.TwistingTheorem
-public import New.ThetaLift.Chain.IteratedLift
+public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import Lib.Adelic.TraceFormula.CuspidalComparison

@@ -2,21 +2,21 @@ module
 
 public import New.PoincareMap.BesselFunctions.LargeFunction
 public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
-public import New.NumberTheory.Fields.ChosenPlaces.UpperBoundChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.AutomorphicForm.Spaces.UpperBoundSpaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
-public import New.YoungDiagram.LabelsAndIndexTypesCore
-public import New.ThetaLift.LiftLawsModuloNCore
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
-public import New.YoungDiagram.LiftRankIndices
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.ThetaLift.LiftLawsModuloN
+public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.YoungDiagram.LiftRanks
+public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
@@ -24,24 +24,24 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
-public import New.ThetaLift.LiftChainsCore
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -127,7 +127,7 @@ structure Fits (S : Filling E 𝔰) (V : Space E 𝔰.BesselIndex ε)
   /-- The grading `Y` labels the basis of `V` in the standard way, by `besselIndexEquiv`. -/
   index_eq : Y.indexEquiv = 𝔰.besselIndexEquiv
   /-- The kernel `typeKernel l ε` is idempotent. -/
-  isIdempotentKernel : IsIdempotentKernel (typeKernel l ε)
+  isIdempotentKernel : IsIdempotentKernel (FormKernel.ofHC l ε)
   /-- The change of basis relative to the supplied scalar is integral and invertible. -/
   point_mem : fitChange ∈ intGL 𝔰.BesselIndex (Ô E)
   /-- The change of basis reduces to one at the chosen places. -/
@@ -523,7 +523,7 @@ theorem integral_typeKernel_mul_besselFn (x : GInf E ε) (i : S.BesselCoord) :
 x ↦ sum over u in `S.classUnipotent c` of `X.cutBessel a` (u δ x). This function is fixed by right
 convolution with `typeKernel l ε`: its convolution at each g equals its value at g. -/
 theorem realConv_tsum_cutBessel_classUnipotent (δ : New.G E ε) :
-    realConv (typeKernel l ε)
+    realConv (FormKernel.ofHC l ε)
         (fun x : New.G E ε ↦ ∑' u : S.classUnipotent a.1, X.cutBessel a (X.ratEquiv u * (δ * x))) g
           =
       ∑' u : S.classUnipotent a.1, X.cutBessel a (X.ratEquiv u * (δ * g)) := by
@@ -545,7 +545,7 @@ series g ↦ ∑_γ `X.cutBessel a` (γg) over the rational points γ ∈ `V.Γ`
 `typeKernel l ε` (the discrete series kernel of parameter l) and level `S.stdPrincipalLevel`. -/
 theorem poincareBasisSeries_spec :
     let series : New.G E ε → ℂ := fun g ↦ ∑' γ : V.Γ, X.cutBessel a (γ * g)
-    V.IsForm (typeKernel l ε) series ∧ HasLevel series S.stdPrincipalLevel := by
+    V.IsForm (FormKernel.ofHC l ε) series ∧ HasLevel series S.stdPrincipalLevel := by
   let M := classCutoffSumBound S .full
   have hM := X.tsum_enorm_cutBessel_le a
   -- Group the series by cosets of `S.classUnipotent a.1`; `F q` is the part of the coset `q`.
@@ -583,7 +583,7 @@ theorem poincareBasisSeries_spec :
 
 /-- The basis form at `a`, with the sum of translates as its underlying function. -/
 def poincareBasisForm (X : S.Fits V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord) :
-    levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
+    levelSpace (V.formRep (FormKernel.ofHC l ε)) S.stdPrincipalLevel :=
   ⟨⟨fun g ↦ ∑' γ : V.Γ, X.cutBessel a (γ * g), (X.poincareBasisSeries_spec a).1⟩,
     V.mem_levelSpace_formRep_iff.2 (X.poincareBasisSeries_spec a).2⟩
 
@@ -596,7 +596,7 @@ g ↦ ∑_{γ∈Γ} `X.cutBessel a` (γg). It sends φ to the Poincaré series o
 forms selected from the existence theorem. -/
 def poincareMap :
     EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ]
-      levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
+      levelSpace (V.formRep (FormKernel.ofHC l ε)) S.stdPrincipalLevel :=
   (basisFun 2 ℂ (S.Classes × S.BesselCoord)).constr ℂ fun a : S.Classes × S.BesselCoord ↦
     X.poincareBasisForm a
 
@@ -608,7 +608,7 @@ on the adelic group the Poincaré series `X.poincareSeries φ`. Evaluation of ea
 now gives its defining series directly. -/
 theorem coe_poincareMap (X : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
     (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) :
-    ⇑(X.poincareMap φ : V.Form (typeKernel l ε)) = X.poincareSeries φ := by
+    ⇑(X.poincareMap φ : V.Form (FormKernel.ofHC l ε)) = X.poincareSeries φ := by
   -- The series of each `X.cutBessel a` is a form `y a`, and `X.poincareMap φ = ∑_a φ_a y a`.
   let y (a : S.Classes × S.BesselCoord) :
       levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
@@ -786,8 +786,8 @@ theorem petersson_poincare {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε
     (hs : stdLevel.reduceFamily (fun w : Σ j : Fin 2, S.chosenPlaces j ↦ (w.snd : FinPlace E)) k =
       Sigma.uncurry s) :
     inner ℂ
-        (V.formRep (typeKernel l ε) (k : Gf E 𝔰.BesselIndex)
-          (X.poincareMap (EuclideanSpace.single (c', i') 1) : V.Form (typeKernel l ε)))
+        (V.formRep (FormKernel.ofHC l ε) (k : Gf E 𝔰.BesselIndex)
+          (X.poincareMap (EuclideanSpace.single (c', i') 1) : V.Form (FormKernel.ofHC l ε)))
         (X.poincareMap (EuclideanSpace.single (c, i) 1)) =
       volume.real S.stdPrincipalLevel.carrier *
         S.amplitudeSum .full Set.univ c s c' (i, i') := by

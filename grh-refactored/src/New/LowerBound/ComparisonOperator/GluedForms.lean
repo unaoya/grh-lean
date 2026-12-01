@@ -57,7 +57,7 @@ Notions from other files:
 ## Relation to the literature
 
 See `New.LowerBound.ComparisonOperator.GluingMaps` and
-`New.LowerBound.ComparisonOperator.FirstFactorsCore` for related work.
+`New.LowerBound.ComparisonOperator.FirstFactorBounds` for related work.
 -/
 
 @[expose] public section

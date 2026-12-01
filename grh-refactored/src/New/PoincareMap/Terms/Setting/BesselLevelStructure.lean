@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.HeckeTower.HeckeData
-public import New.PoincareMap.Terms.Setting.TermSetup
+public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
 public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel
 public import New.ThetaFunction.Vacuum.AdelicRepresentatives
 

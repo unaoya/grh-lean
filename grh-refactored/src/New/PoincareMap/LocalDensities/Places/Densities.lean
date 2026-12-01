@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.BesselFunctions.Basic.BesselBasic
-public import New.PoincareMap.LocalDensities.Places.PlaceDepth
+public import New.PoincareMap.LocalDensities.Places.FrameDepth
 
 /-!
 # The densities as integrals over pairs of frames

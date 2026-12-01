@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.GLn.Dual
-public import New.YoungDiagram.RegularParameters.KernelsRegularParameters
+public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
 
 /-!
 # Short algebraic automorphic forms

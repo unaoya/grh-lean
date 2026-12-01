@@ -362,10 +362,10 @@ theorem exists_classIntegral_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
     (hu : HasSignType 1 1 y {1} u) {z : InfinitePlace E → n ↪ Circle}
     (hz : ∀ (w : InfinitePlace E) (i : n), (z w i : ℂ) = numberedRoots (Φ w) y.val.charpoly i) :
     ∃ c : ℂ, ∀ {s : n → ℤˣ} (V : Space E n s) {l : InfinitePlace E → n → ℤ}
-      {σ : InfinitePlace E → Perm n} {x : GL n (𝔸f E)}, IsCuspKernel B (typeKernel l s) →
+      {σ : InfinitePlace E → Perm n} {x : GL n (𝔸f E)}, IsCuspKernel B (FormKernel.ofHC l s) →
       HasSignType (fun w : InfinitePlace E ↦ s ∘ (σ w).symm) 1 y {1} x →
       (∀ a : GL n E, Commute y a → u⁻¹ * toFinGL a * u = x⁻¹ * toFinGL a * x) →
-      V.classIntegral (typeKernel l s) φ y.val.charpoly (frameClass (x, y)) =
+      V.classIntegral (FormKernel.ofHC l s) φ y.val.charpoly (frameClass (x, y)) =
         (∏ w : InfinitePlace E, ∫ h : USign s,
           (toHCParam s (l w)).dsKernel (h⁻¹ * diagTorus s (z w ∘ σ w) * h)) * c := by
   -- The constant is the finite orbital integral in the definite space `W₀` with frame `u`.
@@ -481,9 +481,9 @@ theorem exists_tsum_signedClasses_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
     {R : E[X]} {z : InfinitePlace E → n ↪ Circle}
     (hz : ∀ (w : InfinitePlace E) (i : n), (z w i : ℂ) = numberedRoots (Φ w) R i) :
     ∃ c : ℂ, ∀ {s : n → ℤˣ} (V : Space E n s) {l : InfinitePlace E → n → ℤ},
-      IsCuspKernel B (typeKernel l s) → ∀ σ : InfinitePlace E → Perm n,
+      IsCuspKernel B (FormKernel.ofHC l s) → ∀ σ : InfinitePlace E → Perm n,
       ∑' a : signedClasses R fun w : InfinitePlace E ↦ s ∘ (σ w).symm,
-          V.classIntegral (typeKernel l s) φ R a =
+          V.classIntegral (FormKernel.ofHC l s) φ R a =
         (∏ w : InfinitePlace E, ∫ h : USign s,
           (toHCParam s (l w)).dsKernel (h⁻¹ * diagTorus s (z w ∘ σ w) * h)) * c := by
   -- Match the classes with those of signs `1`, and add up their finite orbital integrals `C a`.
@@ -621,7 +621,7 @@ theorem exists_geometricSide_singleton_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤
     {R : E[X]} (hR : Irreducible R) {z : InfinitePlace E → n ↪ Circle}
     (hz : ∀ (w : InfinitePlace E) (i : n), (z w i : ℂ) = numberedRoots (Φ w) R i) :
     ∃ c : ℂ, ∀ {s : n → ℤˣ} (V : Space E n s) {l : InfinitePlace E → n → ℤ}
-      (he : IsCuspKernel B (typeKernel l s)),
+      (he : IsCuspKernel B (FormKernel.ofHC l s)),
       ∀ (_h_gap : ∀ w : InfinitePlace E, (toHCParam s (l w)).HasLargeGap (10 * card n ^ 5)),
       V.geometricSide hB he {R} φ =
         c * ∏ w : InfinitePlace E,
@@ -680,14 +680,14 @@ theorem trace_comparison [Nonempty n] [HasPrimitiveRoot5040 E] (hE : Even (Core.
     (hw : w.IsSplit) (h_cusp : IsCuspidalAt hw (convIndicator hK.isOpen hK.isCompact a))
     (h_simple : ∀ g : Gf E n, (convIndicator hK.isOpen hK.isCompact a : Gf E n → ℂ) g ≠ 0 →
       HasSimpleZero (g.atPlace w'))
-    {T : End ℂ (levelSpace (V.formRep (typeKernel l s)) K)}
-    (hT : ∀ y : levelSpace (V.formRep (typeKernel l s)) K,
-      (T y).val = (V.formRep (typeKernel l s)).asAlgebraHom a y.val)
-    {T' : End ℂ (levelSpace (V'.formRep (typeKernel l s')) K)}
-    (hT' : ∀ y : levelSpace (V'.formRep (typeKernel l s')) K,
-      (T' y).val = (V'.formRep (typeKernel l s')).asAlgebraHom a y.val) :
-    LinearMap.trace ℂ (levelSpace (V.formRep (typeKernel l s)) K) T =
-      LinearMap.trace ℂ (levelSpace (V'.formRep (typeKernel l s')) K) T' := by
+    {T : End ℂ (levelSpace (V.formRep (FormKernel.ofHC l s)) K)}
+    (hT : ∀ y : levelSpace (V.formRep (FormKernel.ofHC l s)) K,
+      (T y).val = (V.formRep (FormKernel.ofHC l s)).asAlgebraHom a y.val)
+    {T' : End ℂ (levelSpace (V'.formRep (FormKernel.ofHC l s')) K)}
+    (hT' : ∀ y : levelSpace (V'.formRep (FormKernel.ofHC l s')) K,
+      (T' y).val = (V'.formRep (FormKernel.ofHC l s')).asAlgebraHom a y.val) :
+    LinearMap.trace ℂ (levelSpace (V.formRep (FormKernel.ofHC l s)) K) T =
+      LinearMap.trace ℂ (levelSpace (V'.formRep (FormKernel.ofHC l s')) K) T' := by
   -- Up to `vol K` each trace is the geometric side, a sum over characteristic polynomials `R`.
   let φ : TestFunction (Gf E n) := convIndicator hK.isOpen hK.isCompact a
   have hB : 13 * card n ^ 3 ≤ 10 * card n ^ 5 := by

@@ -24,7 +24,7 @@
 | `New.Data.integral_forms_long` | New.LowerBound.Twist.LongForms | 下界の根 |
 | `New.Data.le_constantBound` | New.Setting.Magnitudes | 共有（上界・下界） |
 | `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 共有（上界・下界） |
-| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.SizePrimeSums | 推論の段だけ |
+| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.PrimeSumRemainder | 推論の段だけ |
 | `New.Data.normSqAt_targetLattice` | New.ThetaLift.TargetLattice | 共有（下界） |
 | `New.Data.range_normalizedPoincare` | New.UpperBound.NormalizedPoincare | 推論の段だけ |
 | `New.Data.scale_inequalities` | New.Setting.Magnitudes | 共有（上界・下界） |
@@ -37,16 +37,16 @@
 
 | 宣言 | モジュール | 種類 | 使う（この中の） |
 |---|---:|---:|---:|
-| `New.Data.card_aPlaces` | New.NumberTheory.Size.SizePrimeSums | thm | `Parameters.card_placeClass_eq_one_eq_towerDeg` |
-| `New.Data.directionAmount_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `card_aPlaces`、`jetSize_sub_primeSum_mem_Icc`、`towerDeg_le_card_bPlaces_mul` |
-| `New.Data.jetSize_sub_primeSum_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `primeSum_mem_Icc` |
-| `New.Data.lambdaKResidueClass_mul_posPart_le_ite` | New.NumberTheory.Size.SizePrimeSums | thm | `lambdaKResidueClass_le_two_mul_vonMangoldt` |
-| `New.Data.le_mainAmount` | New.NumberTheory.Size.SizePrimeSums | thm | `card_aPlaces`、`directionAmount_mem_Icc` |
-| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.SizePrimeSums | thm | `le_mainAmount` |
-| `New.Data.primeSum_le` | New.NumberTheory.Size.SizePrimeSums | thm | `lambdaKResidueClass_mul_posPart_le_ite`、`sum_vonMangoldt_div_le` |
-| `New.Data.primeSum_mem_Icc` | New.NumberTheory.Size.SizePrimeSums | thm | `primeSum_le`、`lambdaKResidueClass_nonneg` |
+| `New.Data.card_aPlaces` | New.NumberTheory.Size.PrimeSumRemainder | thm | `Parameters.card_placeClass_eq_one_eq_towerDeg` |
+| `New.Data.directionAmount_mem_Icc` | New.NumberTheory.Size.PrimeSumRemainder | thm | `card_aPlaces`、`jetSize_sub_primeSum_mem_Icc`、`towerDeg_le_card_bPlaces_mul` |
+| `New.Data.jetSize_sub_primeSum_mem_Icc` | New.NumberTheory.Size.PrimeSumRemainder | thm | `primeSum_mem_Icc` |
+| `New.Data.lambdaKResidueClass_mul_posPart_le_ite` | New.NumberTheory.Size.PrimeSumRemainder | thm | `lambdaKResidueClass_le_two_mul_vonMangoldt` |
+| `New.Data.le_mainAmount` | New.NumberTheory.Size.PrimeSumRemainder | thm | `card_aPlaces`、`directionAmount_mem_Icc` |
+| `New.Data.mainAmount_nonneg` | New.NumberTheory.Size.PrimeSumRemainder | thm | `le_mainAmount` |
+| `New.Data.primeSum_le` | New.NumberTheory.Size.PrimeSumRemainder | thm | `lambdaKResidueClass_mul_posPart_le_ite`、`sum_vonMangoldt_div_le` |
+| `New.Data.primeSum_mem_Icc` | New.NumberTheory.Size.PrimeSumRemainder | thm | `primeSum_le`、`lambdaKResidueClass_nonneg` |
 | `New.Data.range_normalizedPoincare` | New.UpperBound.NormalizedPoincare | thm | — |
-| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Setting.AdmissibleDataCore | thm | — |
+| `New.Data.towerDeg_le_card_bPlaces_mul` | New.Setting.AdmissibleData | thm | — |
 | `New.Parameters.card_placeClass_eq_one_eq_towerDeg` | New.Setting.FieldsAndPlaces | thm | — |
 | `New.TwistedLattice.IndexLe.mono` | New.Lattice.TwistedLattice | thm | — |
 | `New.lambdaKResidueClass_le_two_mul_vonMangoldt` | New.NumberTheory.Zeros.PrimeError | thm | `one_sub_chiK_mem_Icc` |

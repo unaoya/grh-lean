@@ -1,7 +1,7 @@
 module
 
-public import New.NumberTheory.Size.PrimeSumData
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Size.LocalPrimeSums
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Bounds for the size of the prime sums

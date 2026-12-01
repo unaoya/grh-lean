@@ -12,7 +12,7 @@
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
 | `UpperBound.Divisibility` | 10 | 10 |
-| `ThetaLift.LiftChainsCore` | 14 | 0 |
+| `ThetaLift.LiftChains` | 14 | 0 |
 | `JetEstimates.Kernels` | 8 | 0 |
 | `UpperBound.Seesaw` | 2 | 3 |
 | `ThetaLift.ColumnLiftData` | 1 | 1 |
@@ -26,27 +26,27 @@
 |---|---:|---:|
 | `Kernel.raises` | JetEstimates.Kernels.ThetaLiftGauge:87 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `lastPathKernel` | LowerBound.AuxiliaryForms.LastPath:705 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
-| `chainOfTensor` | ThetaLift.ColumnLiftData:794 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
+| `chainOfTensor` | ThetaLift.ColumnLiftData:815 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
 | `liftKernel` | ThetaLift.ColumnLiftData:666 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
-| `LValueData.liftKernel` | ThetaLift.HeckeValues.CharacterLiftCore:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
-| `IsJointlyInvariant` | ThetaLift.LiftChainsCore:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
-| `chain` | ThetaLift.LiftChainsCore:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
-| `doubleLiftChain` | ThetaLift.LiftChainsCore:136 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
-| `kernelProduct` | ThetaLift.LiftChainsCore:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
-| `tensorChainEvaluation` | ThetaLift.LiftChainsCore:149 | Fix `φ` and `g`. |
-| `twoKernelAction` | ThetaLift.LiftChainsCore:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
+| `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
+| `IsJointlyInvariant` | ThetaLift.LiftChains:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
+| `chain` | ThetaLift.LiftChains:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
+| `doubleLiftChain` | ThetaLift.LiftChains:136 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
+| `kernelProduct` | ThetaLift.LiftChains:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
+| `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
+| `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 | `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：238（New 全体 11427 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：240（New 全体 11429 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 51 | 340 | 15% |
+| `UpperBound.Divisibility` | 50 | 339 | 15% |
 | `ThetaLift.HeckeValues` | 25 | 93 | 27% |
 | `LowerBound.AuxiliaryForms` | 23 | 354 | 6% |
-| `ThetaLift.ColumnLiftData` | 14 | 66 | 21% |
+| `ThetaLift.ColumnLiftData` | 15 | 67 | 22% |
 | `LowerBound.HeckeValues` | 14 | 40 | 35% |
-| `ThetaLift.LiftChainsCore` | 14 | 18 | 78% |
+| `ThetaLift.LiftChains` | 14 | 18 | 78% |
 | `UpperBound.Seesaw` | 13 | 477 | 3% |
 | `JetEstimates.AlgebraicPartIntegrality` | 10 | 18 | 56% |
 | `ThetaLift.PairLifts` | 10 | 16 | 62% |
@@ -60,8 +60,8 @@
 | `GoodTwists.FitTwistsExist` | 4 | 20 | 20% |
 | `OneSidedBound` | 4 | 9 | 44% |
 | `LowerBound.Twist` | 3 | 12 | 25% |
+| `UpperBound.Size` | 3 | 49 | 6% |
 | `MainInequality` | 1 | 1 | 100% |
-| `UpperBound.Size` | 1 | 47 | 2% |
 | `LowerBound.ComparisonHeights` | 1 | 39 | 3% |
 | `LowerBound.TwistRatios` | 1 | 1 | 100% |
 | `GoodTwists.GaloisRepresentations` | 1 | 199 | 1% |
@@ -70,14 +70,14 @@
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | ThetaLift.ColumnLiftData:666 | 55 | 99 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 鎖 | `chain` | ThetaLift.LiftChainsCore:55 | 16 | 59 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | ThetaLift.LiftChainsCore:181 | 7 | 39 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | ThetaLift.ColumnLiftData:799 | 13 | 29 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 上界の鎖の核 | `liftKernel` | ThetaLift.ColumnLiftData:666 | 55 | 101 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 鎖 | `chain` | ThetaLift.LiftChains:55 | 16 | 61 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | ThetaLift.LiftChains:181 | 7 | 41 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 合成持ち上げ | `compositeLift` | ThetaLift.ColumnLiftData:820 | 13 | 29 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
 | 下の鎖 | `lowerChain` | ThetaLift.RowChain:227 | 21 | 59 | A(a)、A(b)、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CharacterLiftCore:181 | 2 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.HeckeValues.CharacterLiftCore:237 | 31 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.Norms.AdjointThetaLift:206 | 20 | 130 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | 2 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.HeckeValues.CriticalCharacterPairLift:237 | 31 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.Norms.AdjointThetaLift:207 | 20 | 130 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 

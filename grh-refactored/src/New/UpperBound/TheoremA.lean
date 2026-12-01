@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.TargetLattice
-public import New.ThetaLift.Chain.IteratedLift
+public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import Lib.Adelic.TraceFormula.CuspidalComparison
@@ -11,16 +11,16 @@ public import New.Lattice.TwistedLattice
 public import New.UpperBound.NormalizedPoincare
 public import New.UpperBound.Divisibility.CompositeLiftSize
 public import New.ThetaLift.GoodProjectionLifts
-public import New.UpperBound.Size.ArchimedeanSize
+public import New.UpperBound.Size.PrimeSumChainBounds
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.NumberTheory.Fields.ChosenPlaces.SizeChosenPlaces
-public import New.NumberTheory.Fields.FieldSizes.SizeFieldSizes
+public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.SizeClassCounts
-public import New.UpperBound.Size.Estimates
+public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
+public import New.UpperBound.Size.PrimeLossBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
-public import New.NumberTheory.Size.SizePrimeSums
+public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
 # Theorem A for the normalized Poincaré map

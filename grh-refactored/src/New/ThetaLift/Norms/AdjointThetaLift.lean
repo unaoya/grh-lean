@@ -2,21 +2,21 @@ module
 
 public import Lib.General.Groups.IndexOfProduct
 public import Lib.SiegelWeil.RallisInner.SharpData
-public import New.NumberTheory.Fields.ChosenPlaces.UpperBoundChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.AutomorphicForm.Spaces.UpperBoundSpaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
-public import New.YoungDiagram.LabelsAndIndexTypesCore
-public import New.ThetaLift.LiftLawsModuloNCore
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
-public import New.YoungDiagram.LiftRankIndices
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.ThetaLift.LiftLawsModuloN
+public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.YoungDiagram.LiftRanks
+public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
@@ -24,24 +24,24 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
-public import New.ThetaLift.LiftChainsCore
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -191,7 +191,8 @@ lemma DescentPair.normalizedDescent_mul_eq_normalizedDescent_formAction (k : std
 to `V`: the theta lift by it takes forms of parameter `l` to forms of parameter `O.paramV`. -/
 lemma DescentPair.FitsParams.isArrow_fockDatum [Nonempty r] {O : DescentPair E r n}
     {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l) :
-    IsArrow O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
+    IsArrow O.pairThetaKernel (FormKernel.ofHC l O.signs)
+        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
       (O.fockDatum (highestVector O.columnCount O.paramV)) :=
   (hfit.isEdge.isArrow O.charW O.charV O.blockDatum.property).left
 
@@ -226,7 +227,8 @@ of `y` by the datum of the highest vector. -/
 lemma DescentPair.ofAlgForm_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) (y : O.FormW l) :
     ofAlgForm O.paramV 1 (O.thetaLift hfit y).val =
-      formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
+      formLift O.pairThetaKernel (FormKernel.ofHC l O.signs)
+        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y :=
   ofAlgForm_toAlgForm O.isHCParam_paramV _
 
@@ -235,7 +237,8 @@ lift of `y` by the datum of the highest vector. -/
 lemma DescentPair.coe_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) (y : O.FormW l) :
     (O.thetaLift hfit y).val = (stdSpace E n).toAlgForm O.isHCParam_paramV
-      (formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
+      (formLift O.pairThetaKernel (FormKernel.ofHC l O.signs)
+        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y) :=
   rfl
 
@@ -246,7 +249,7 @@ the chosen places. Then the lift `Θ_W` of the translate of `y` by `k` is `O.for
 lemma DescentPair.thetaLift_formRep [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) (k : stdLevel E r) {s : O.ChosenGL r}
     (hk : reduceFamily O.chosenPlace k = s) (y : O.FormW l) :
-    O.thetaLift hfit (O.W.formRep (typeKernel l O.signs) k y) =
+    O.thetaLift hfit (O.W.formRep (FormKernel.ofHC l O.signs) k y) =
       O.formAction s (O.thetaLift hfit y) := by
   -- With `k'` a lift of `diag(s, 1)` and `c = ∏ ψ_w(det s_w)`, the pair `(k, k')` scales the datum
   -- by `c⁻¹`, and `O.formAction s` is `c` times translation by `k'`.
@@ -273,7 +276,7 @@ lemma DescentPair.hasHeckePolynomial_thetaLift [Nonempty r]
     {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) {p : ℂ → ℂ} {y : O.FormW l}
-    (hy : HasHeckePolynomial (O.W.formRep (typeKernel l O.signs)) hw p y) :
+    (hy : HasHeckePolynomial (O.W.formRep (FormKernel.ofHC l O.signs)) hw p y) :
     HasHeckePolynomial (rightRegular ℂ (Gf E n) (WeylIndex n O.columnCount → ℂ)) hw
       (fun X : ℂ ↦
         SiegelWeil.qPochhammer w.q O.rankDiff (O.charW.frobValue r w * X) *
@@ -379,7 +382,7 @@ lemma DescentPair.inner_thetaLift [WeilData E]
 `O.normalizedDescent Ξ` of a form `Ξ` on `V` is a form of parameter `l` on `W`. -/
 lemma DescentPair.isForm_normalizedDescent [WeilData E]
     [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l) (Ξ : O.FormV) :
-      O.W.IsForm (typeKernel l O.signs) (O.normalizedDescent Ξ) := by
+      O.W.IsForm (FormKernel.ofHC l O.signs) (O.normalizedDescent Ξ) := by
   -- `O.normalizedDescent Ξ` is a multiple of the descent from `V` to `W` of the form of `Ξ`.
   let x : (stdSpace E n).Form (typeKernel O.paramV 1) :=
     ⟨ofAlgForm O.paramV 1 Ξ.val, isForm_ofAlgForm O.isHCParam_paramV Ξ.val⟩
@@ -797,7 +800,7 @@ lemma two_mul_card_rowIndex_lt : 2 * card D.RowIndex < card (D.RowIndex ⊕ Fin 
 level `J_M` on `V`. -/
 lemma liftSeries_spec {s : D.RowIndex → ℤˣ} (j : ℕ)
     {V : Space D.E D.RowIndex s} (y : D.PrincipalForm V) :
-    V.IsForm (typeKernel D.paramW s) (D.liftSeries ϑ j ⇑y.val) ∧
+    V.IsForm (FormKernel.ofHC D.paramW s) (D.liftSeries ϑ j ⇑y.val) ∧
       HasLevel (D.liftSeries ϑ j ⇑y.val) (levelOf D.chosenPlace ⊥) := by
   -- The block datum is sharp for `J_M`. So off `π_M Q` the character is unramified, and `J_M`
   -- contains the integral points.
@@ -926,8 +929,10 @@ theorem normalizedDescent_eq_zero_iff {j : D.LiftIndex} (Ξ : (D.descentPair ϑ 
 `D.singleLift ϑ j y`, is the theta lift `formLift` of `y`. -/
 lemma ofAlgForm_singleLift {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW j)) :
     ofAlgForm (D.descentPair ϑ j).paramV 1 (D.singleLift ϑ j y).val =
-      formLift (D.descentPair ϑ j).pairThetaKernel (typeKernel D.paramW (D.signsW j))
-        (typeKernel (D.descentPair ϑ j).paramV 1)
+      formLift (D.descentPair ϑ j).pairThetaKernel (FormKernel.ofHC D.paramW (D.signsW j))
+        (FormKernel.ofWeight (stdSpace D.E (D.RowIndex ⊕ Fin D.t))
+          (D.descentPair ϑ j).columnCount (D.descentPair ϑ j).detExp
+          (D.descentPair ϑ j).isHCParam_paramV)
         ((D.descentPair ϑ j).fockDatum (highestVector (D.descentPair ϑ j).columnCount
           (D.descentPair ϑ j).paramV))
         y.val := by

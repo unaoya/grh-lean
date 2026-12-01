@@ -2,7 +2,7 @@ module
 
 public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-public import New.LowerBound.FalseLifts.BottomOfTowerCore
+public import New.LowerBound.FalseLifts.InitialDescentVanishing
 public import New.ThetaLift.Descent.ChosenGLRep
 public import Lib.Weil.Periods.DescentVanishing
 public import New.ThetaLift.AuxiliaryPair

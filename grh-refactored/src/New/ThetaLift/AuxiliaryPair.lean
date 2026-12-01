@@ -996,7 +996,8 @@ lemma FitsParams.isEdge [Nonempty r] {l : InfinitePlace E → r → ℤ} (h_fits
     IsEdge
       (realPairWeil (fun _ ↦ negCount O.signs)
         fun w : InfinitePlace E ↦ (Fintype.card n / 2 : ℕ) + O.weight w)
-      (typeKernel l O.signs) (typeKernel O.paramV 1)
+      (FormKernel.ofHC l O.signs)
+      (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
       (O.fockPoly (highestVector O.columnCount O.paramV)) := by
   obtain ⟨⟨Φ, h_joint, h_prod⟩, -⟩ := h_fits.exists_isJointHarmonic
   have : Nonempty n := .map O.incl inferInstance

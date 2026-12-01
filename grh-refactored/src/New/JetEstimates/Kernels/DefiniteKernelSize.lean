@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.JetEstimates.Kernels.Substitutions
 public import New.JetEstimates.Kernels.ThetaLiftGauge
 

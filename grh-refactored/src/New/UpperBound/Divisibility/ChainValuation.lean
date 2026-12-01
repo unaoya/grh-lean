@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.Divisibility.AdmissibleData
+public import New.Setting.CyclotomicPlaceOrder
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Divisibility.JetExponent
 public import New.JetEstimates.Kernels.ThetaLiftGauge
@@ -9,8 +9,8 @@ public import New.ThetaLift.ColumnLiftData
 /-!
 # p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
 
-This file proves that the value of a chain of theta lifts is a sum over classes. It deduces a
-general p-adic gauge bound for the chain. It then gives gauge and norm bounds for the restriction
+This file bounds the p-adic gauge of a chain of theta lifts using its expansion over classes.
+It also gives gauge and norm bounds for the restriction
 `New.Data.restrictToY` to `Y_m`, and describes the values of source forms. `New.weylGauge` is the
 gauge of a vector at a finite point `g`: a maximum of p-adic absolute values read through the
 embedding ι of `[PadicPlace p]`. `New.GaugeLe d c φ` says that `φ g` has gauge at most `c` at
@@ -18,10 +18,6 @@ embedding ι of `[PadicPlace p]`. `New.GaugeLe d c φ` says that `φ g` has gaug
 
 ## Main definitions and results
 
-* `New.Data.chainCombination_eq_sum`: take a chain that is jointly invariant for the kernels
-  `D.liftKernel ϑ`. Its value at `g D.m` is a sum over tuples of classes for the levels
-  `D.levelX j`, `j < D.m`, and over the tuples x in the support of Ψ. The terms are the kernel
-  products times Ψ x.
 * `New.Data.IsWeakChainDatum.gaugeLe_chain`: let `Ψ` be a weak chain datum for the twist `ϑ`, and
   let the places of `ϑ` have norm prime to `p`. Suppose every datum of the chain, changed by an
   operator `t j` that commutes with the levels, multiplies gauges by at most `p ^ r j` from the base
@@ -54,7 +50,7 @@ noncomputable section
 namespace New.Data
 
 /-!
-## Standard data at p and the chain value as a sum over classes
+## Standard data at p
 
 Ψ is a finitely supported function on tuples x of translations, and `New.Data.IsWeakChainDatum`
 records where these are integral, that the coefficients Ψ x are integral away from the twist, and
@@ -157,26 +153,6 @@ lemma restrictTranslation_spec {q : ℕ} {x : D.Translations}
   simp [translateDatum, Parameters.intVacuum, h_datum]
 
 variable {D} {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
-
-/-- **A chain of lifts is a plain sum.** Let `D.liftKernel ϑ j` be the theta kernel from forms on
-`X_j` to forms on `X_{j+1}` for the twist `ϑ`, and let the tensor `∑ x, Ψ x • ⊗ⱼ Φ x j` of data be
-jointly invariant under the levels `D.levelX j`, `j < D.m`. Let `φ` be a source form, a form on
-`X_0` fixed by its level. The form `chainCombination ϑ Ψ Φ D.m φ` is the sum over `x` of `Ψ x` times
-the result of `D.m` successive lifts of `φ` with data `Φ x`. Its value at `g D.m` is the sum, over
-tuples `c` of classes for these levels and over `x` in the support of `Ψ`, of `Ψ x` times
-`kernelProduct`: the kernels at the points `classPoints c g`, applied in turn to the value of `φ` at
-the first point. -/
-theorem chainCombination_eq_sum {Φ : D.Translations → ∀ j : ℕ, (D.homX j).finitePart}
-    (h_inv : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
-      (fun x : D.Translations ↦ Ψ x • LinearMap.id) Φ)
-    (φ : D.SourceForm) (g : ∀ j : ℕ, Gf D.E (D.X j)) :
-    (chainCombination ϑ Ψ Φ D.m φ).val (g D.m) =
-      ∑ c : ∀ j : Fin D.m, StdClasses (D.levelX j), ∑ x ∈ Ψ.support,
-        Ψ x • kernelProduct (D.liftKernel ϑ) (Φ x) φ (classPoints c g) D.m := by
-  -- The classes for the levels below `D.m` have trivial automorphism groups.
-  have free (j : ℕ) (hj : j < D.m) : ∀ g, classAut stdRatPoints (D.levelX j) g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, D.n_mono hj.le])
-  simpa [Finsupp.sum] using h_inv.sum_chain_eq_sum_kernelProduct _ free φ.prop g
 
 /-- Let `Ψ` be a weak chain datum for the twist `ϑ`; only the support condition is used: each tuple
 `x` in the support of `Ψ` is integral, up to the factor `star D.piM`, at the places prime to

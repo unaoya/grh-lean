@@ -471,7 +471,7 @@ omit [DecidableEq ι] in
 kernel. -/
 theorem isCuspKernel_typeKernel_neg_of_isJointHarmonic {T : InfinitePlace E → FockDualPair s t ι}
     (hΦ : ∀ w : InfinitePlace E, IsJointHarmonic (T w) (l w) (l' w) (Φ w)) :
-    IsCuspKernel 0 (typeKernel (-l) s) :=
+    IsCuspKernel 0 (FormKernel.ofHC (-l) s) :=
   isCuspKernel_typeKernel (l := -l) fun w ↦ ((hΦ w).hasLargeGap (Nat.zero_le _)).neg
 
 end
@@ -486,7 +486,7 @@ theorem lift_piTensor_integratedRep {T : InfinitePlace E → FockDualPair s t ι
     (hΩ_left : ∀ (v : InfinitePlace E → fockSpace η) (x : GInf E s),
       Ω (x, 1) (piTensor v) = piTensor fun w : InfinitePlace E ↦ π w (x w) (v w))
     {V : Space E ι η} {S : Space E n s} {S' : Space E n' t} {y : G E s → ℂ}
-    (Θ : ThetaKernel (𝒮 V) S S') (hΘ : Θ.HasRealPart Ω) (hy : S.IsForm (typeKernel (-l) s) y)
+    (Θ : ThetaKernel (𝒮 V) S S') (hΘ : Θ.HasRealPart Ω) (hy : S.IsForm (FormKernel.ofHC (-l) s) y)
     (v : InfinitePlace E → fockSpace η) (f : 𝒮 V) (g : G E t) :
     S.lift Θ (V.integrated (piTensor
       fun w : InfinitePlace E ↦ integratedRep (π w) (dsKernel (l w)) (v w)) f) y g =
@@ -553,7 +553,7 @@ theorem integral_mul_lift_eq_lift_piTensor {T : InfinitePlace E → FockDualPair
     (hΩ_right : ∀ (v : InfinitePlace E → fockSpace η) (y : GInf E t),
       Ω (1, y) (piTensor v) = piTensor fun w : InfinitePlace E ↦ π' w (y w) (v w))
     {V : Space E ι η} {S : Space E n s} {S' : Space E n' t} {y : G E s → ℂ} {f : 𝒮 V}
-    (Θ : ThetaKernel (𝒮 V) S S') (hΘ : Θ.HasRealPart Ω) (hy : S.IsForm (typeKernel (-l) s) y)
+    (Θ : ThetaKernel (𝒮 V) S S') (hΘ : Θ.HasRealPart Ω) (hy : S.IsForm (FormKernel.ofHC (-l) s) y)
     {k : InfinitePlace E → USign t → ℂ} {v : InfinitePlace E → fockSpace η}
     (k_cont : ∀ w : InfinitePlace E, Continuous (k w))
     (k_int : ∀ w : InfinitePlace E,
@@ -631,7 +631,7 @@ theorem isHalfEdge_of_oscillatorPair {T : InfinitePlace E → FockDualPair s t �
       Ω (x, 1) (piTensor v) = piTensor fun w : InfinitePlace E ↦ π w (x w) (v w))
     (hΩ_right : ∀ (v : InfinitePlace E → fockSpace η) (y : GInf E t),
       Ω (1, y) (piTensor v) = piTensor fun w : InfinitePlace E ↦ π' w (y w) (v w)) :
-    IsHalfEdge Ω (typeKernel (-l) s) (typeKernel l' t)
+    IsHalfEdge Ω (FormKernel.ofHC (-l) s) (FormKernel.ofHC l' t)
       (piTensor fun w : InfinitePlace E ↦ polyVector η (Φ w)) := by
   -- Let `p w` be the projection by the kernel of `l w`, which is `conj` of the kernel of `-l w`.
   -- Local identities `π' (k) p Φ = p v` make the lift with `v` the mean against `k` of the lift
@@ -702,7 +702,7 @@ the two groups exchanged, for their conjugates. -/
 theorem isEdge_of_isJointHarmonic {Φ : InfinitePlace E → MvPolynomial (n' × n) ℂ}
     [Nonempty n] [Nonempty n']
     (hΦ : ∀ w : InfinitePlace E, IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w) (Φ w)) :
-    IsEdge (realPairWeil γ γ') (typeKernel l s) (typeKernel l' t)
+    IsEdge (realPairWeil γ γ') (FormKernel.ofHC l s) (FormKernel.ofHC l' t)
       ↑(∏ w : InfinitePlace E, rename (w, ·) (Φ w)) := by
   -- On pure tensors the two groups act place by place, through the oscillator pairs `π' w`, `π w`.
   let π (w : InfinitePlace E) :
@@ -740,7 +740,8 @@ for the representation with its groups exchanged and the conjugate kernels in re
 `typeKernel l s` is ∏_w (formal degree)·conj(discrete series coefficient) on U(diag s). -/
 theorem ParamsCorrespond.isEdge_jointHarmonic [Nonempty n] [Nonempty n']
     (h_corr : ParamsCorrespond γ γ' l l' s t) :
-    IsEdge (realPairWeil γ γ') (typeKernel l s) (typeKernel l' t) (jointHarmonic γ γ' l l' s t) :=
+    IsEdge (realPairWeil γ γ') (FormKernel.ofHC l s) (FormKernel.ofHC l' t)
+      (jointHarmonic γ γ' l l' s t) :=
   isEdge_of_isJointHarmonic fun w ↦ isJointHarmonic_jointHarmonicAt (h_corr.isMatch w)
 
 end Edge
@@ -798,8 +799,8 @@ gives `star (typeKernel l s) = typeKernel (-l) s`. -/
 def conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
     (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
     (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
-    S.LevelForm (typeKernel l s) J χ →ₗ⋆[ℂ]
-      S.LevelForm (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ) :=
+    S.LevelForm (FormKernel.ofHC l s) J χ →ₗ⋆[ℂ]
+      S.LevelForm (FormKernel.ofHC (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ) :=
   have h_kernel : typeKernel (-l) s = star (typeKernel l s) :=
     (funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)]).symm
   ((conjForm (S := S) h_kernel).comp (S.levelFormSubmodule (typeKernel l s) J χ).subtype).codRestrict
@@ -816,11 +817,12 @@ The gap assumption gives `star (typeKernel l s) = typeKernel (-l) s`. -/
 lemma subtype_comp_conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
     (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
     (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
-    (S.levelFormSubmodule (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)).subtype ∘ₛₗ
+    (S.levelFormSubmodule (FormKernel.ofHC (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)).subtype
+      ∘ₛₗ
       conjLevelForm (S := S) h_gap J χ =
-    (conjForm (S := S) (e := typeKernel l s) (e' := typeKernel (-l) s)
-      (funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)])).comp
-      (S.levelFormSubmodule (typeKernel l s) J χ).subtype := rfl
+    (conjForm (S := S) (e := FormKernel.ofHC l s) (e' := FormKernel.ofHC (-l) s)
+      (funext fun x ↦ by simp [FormKernel.ofHC, typeKernel, ← conj_dsKernel_neg (h_gap _)])).comp
+      (S.levelFormSubmodule (FormKernel.ofHC l s) J χ).subtype := rfl
 
 /-- Let Φ be an edge e → e' for the real Weil representation `realPairWeil γ γ'`. This means Φ is a
 half edge from e to e', and also, with the two groups exchanged, from ē' to ē. A half edge requires

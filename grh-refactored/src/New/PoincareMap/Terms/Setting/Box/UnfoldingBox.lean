@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import New.NumberTheory.Fields.IntegralVectorCounts
 public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
-public import New.PoincareMap.Terms.Setting.TermSetup
+public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
 
 /-!
 # The box

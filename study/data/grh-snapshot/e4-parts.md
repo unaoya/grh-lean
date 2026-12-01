@@ -12,7 +12,7 @@
 | `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:329 | 56 | 210 | 2050 | 2627 | 24 | 100 | `Lib.Weil.DualPair`（42）、`Lib.Weil.Construction`（40）、`Lib.Weil.MixedModel`（8）、`Lib.General.Analysis`（5） | Reduction to the curve. |
 | `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 | 5694 | 2018 | 356 | 276 | `Lib.CM.FormalGroup`（107）、`Lib.CM.Integrality`（97）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（10） | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
 | `levelFrame_spec` | ThetaFunction.Vacuum.ShortVectors:894 | 29 | 270 | 2148 | 1723 | 84 | 1 | `Lib.General.LinearAlgebra`（1） | Let `D` be data for the parameters `P` (a `Data P`), with field `E = D.E = P.E s` for the exponent `s = D.towerExp`, weight `b = D.b`, and `f = D.f` the number of infinite places of `E`. |
-| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LevelAndTwists:77 | 4 | 102 | 519 | 297 | 0 | 0 |  | The weight `κ = D.weight σ` satisfies `κ + x⁴² ≤ 2 b`, for the scales `x ≤ b`. |
+| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | 4 | 102 | 519 | 297 | 0 | 0 |  | The weight `κ = D.weight σ` satisfies `κ + x⁴² ≤ 2 b`, for the scales `x ≤ b`. |
 | `lossProduct_ne_zero` | JetEstimates.Sharpness.NearPairs:288 | 1 | 53 | 320 | 292 | 0 | 0 |  |  |
 | `norm_natCast_prod_eq_rpow_neg_sum` | JetEstimates.Sharpness.BoundAttained:123 | 7 | 1 | 7 | 3 | 1 | 0 |  | The `p`-adic norm of a product of nonzero natural numbers is `p` to minus the sum of their valuations. |
 

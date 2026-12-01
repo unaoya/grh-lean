@@ -1,7 +1,7 @@
 module
 
 public import New.UpperBound.Divisibility.JetExponent
-public import New.Setting.Divisibility.AdmissibleData
+public import New.Setting.CyclotomicPlaceOrder
 
 /-!
 # Marked primes above `p`, full marks and the scaled Hecke operator

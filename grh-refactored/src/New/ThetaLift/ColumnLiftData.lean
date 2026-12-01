@@ -4,26 +4,26 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
-public import New.ThetaLift.LiftChainsCore
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
-public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.LiftIndicesAndLabels
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
-public import New.ThetaLift.LiftLawsModuloNCore
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
+public import New.ThetaLift.LiftLawsModuloN
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -31,11 +31,11 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
+public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaFunction.Vacuum.TightFrames
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
+public import New.ThetaFunction.Vacuum.IntegralVacuum
 
 /-!
 # Column data and restrictions for chains of theta lifts
@@ -699,6 +699,27 @@ def translateDatum (x : D.Translations) (j : ℕ) : (D.homX j).finitePart :=
 abbrev chainCombination (Ψ : D.Translations →₀ ℂ)
     (Φ : D.Translations → ∀ i : ℕ, (D.homX i).finitePart) (j : ℕ) : D.FormX 0 →ₗ[ℂ] D.FormX j :=
   Ψ.sum fun x c ↦ c • chain (D.liftKernel ϑ) (Φ x) j
+
+/-- **A chain of lifts is a plain sum.** Let `D.liftKernel ϑ j` be the theta kernel from forms on
+`X_j` to forms on `X_{j+1}` for the twist `ϑ`, and let the tensor `∑ x, Ψ x • ⊗ⱼ Φ x j` of data be
+jointly invariant under the levels `D.levelX j`, `j < D.m`. Let `φ` be a source form, a form on
+`X_0` fixed by its level. The form `chainCombination ϑ Ψ Φ D.m φ` is the sum over `x` of `Ψ x` times
+the result of `D.m` successive lifts of `φ` with data `Φ x`. Its value at `g D.m` is the sum, over
+tuples `c` of classes for these levels and over `x` in the support of `Ψ`, of `Ψ x` times
+`kernelProduct`: the kernels at the points `classPoints c g`, applied in turn to the value of `φ` at
+the first point. -/
+theorem chainCombination_eq_sum {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+    {Φ : D.Translations → ∀ j : ℕ, (D.homX j).finitePart}
+    (h_inv : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
+      (fun x : D.Translations ↦ Ψ x • LinearMap.id) Φ)
+    (φ : D.SourceForm) (g : ∀ j : ℕ, Gf D.E (D.X j)) :
+    (chainCombination ϑ Ψ Φ D.m φ).val (g D.m) =
+      ∑ c : ∀ j : Fin D.m, StdClasses (D.levelX j), ∑ x ∈ Ψ.support,
+        Ψ x • kernelProduct (D.liftKernel ϑ) (Φ x) φ (classPoints c g) D.m := by
+  -- The classes for the levels below `D.m` have trivial automorphism groups.
+  have free (j : ℕ) (hj : j < D.m) : ∀ g, classAut stdRatPoints (D.levelX j) g = ⊥ :=
+    D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, D.n_mono hj.le])
+  simpa [Finsupp.sum] using h_inv.sum_chain_eq_sum_kernelProduct _ free φ.prop g
 
 /-- The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum,
 followed by the restriction to `Y_m`. The composite lift of a chain datum has this form, with `Ψ`

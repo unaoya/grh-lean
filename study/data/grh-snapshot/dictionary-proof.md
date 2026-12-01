@@ -1,6 +1,6 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:555）。閉包：New の宣言 257（定理 172、行数の合計 2550）、Lib の宣言 2759、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuumCore`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:555）。閉包：New の宣言 257（定理 172、行数の合計 2550）、Lib の宣言 2759、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -21,7 +21,7 @@ flowchart TD
   subgraph s4["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
     d29["finiteAdeleCoprimeDenominator_spec"]
   end
-  subgraph s5["IntegralVacuumCore：The integral vacuum in rank one"]
+  subgraph s5["IntegralVacuum：The integral vacuum in rank one"]
     d6["exists_isThetaProduct_of_fourierRepresentatives"]
     d10["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d23["vacuumBounds_of_fourierExpansion"]
@@ -114,9 +114,9 @@ flowchart TD
 | `irreducible_cyclotomic` | Setting.FieldsAndPlaces:211 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
 | `zetaExponent_spec` | Setting.FieldsAndPlaces:493 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
 | `finiteAdeleCoprimeDenominator_spec` | ThetaFunction.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuumCore:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuumCore:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | ThetaFunction.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
 | `isTightFrame_orbit` | ThetaFunction.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
 | `trace_coeff_cyclotomicQuotient_div_mul_pow` | ThetaFunction.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |
@@ -156,7 +156,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダ
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction:165 | 3 |
 | `QuadField.mem_scaledIdeal` | Lib.CM.Integrality.GoodReduction:93 | 2 |
-| `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.ThetaExpansions.ThetaDictionary:391 | 2 |
-| `exists_isRepresentativeSystem_star_smul` | Lib.Weil.ThetaExpansions.FourierInversion:246 | 2 |
-| `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.ThetaExpansions.FourierInversion:237 | 2 |
+| `IsTightFrame.repeat_vectors` | Lib.Weil.Construction.TightFrames:40 | 2 |
+| `isCompact_Ô` | Lib.Adelic.FiniteAdeles.Basic:519 | 2 |
+| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:619 | 2 |
 

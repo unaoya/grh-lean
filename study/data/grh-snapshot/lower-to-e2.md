@@ -1,6 +1,6 @@
 ## grh-snapshot：下界 C から ②（大きさ＝L 値）へ
 
-根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（JetEstimates.HeckeValues.AlgebraicPartSizeCore:403）。
+根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（JetEstimates.HeckeValues.AlgebraicPartJetBounds:403）。
 
 根の閉包（New の中の辺、目標は箱）：New の宣言 8766。そのうち**橋**（根から目標への道の上）6（行数 332）。目標に届く根：`integral_forms_long`。
 
@@ -61,13 +61,13 @@ flowchart TD
 | `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
 | `ThetaLift.RowChain` | 2 | 175 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 4 | 158 | integral_forms_long |
-| `YoungDiagram.LabelsAndIndexTypesCore` | 10 | 139 | integral_forms_long |
+| `YoungDiagram.LiftIndicesAndLabels` | 10 | 139 | integral_forms_long |
 | `AutomorphicForm.Levels` | 2 | 130 | integral_forms_long |
 | `NumberTheory.Size` | 3 | 127 | integral_forms_long |
 | `Setting.Magnitudes` | 22 | 122 | integral_forms_long |
 | `YoungDiagram.Parameters` | 1 | 113 | integral_forms_long |
 | `NumberTheory.LValues` | 3 | 84 | integral_forms_long |
-| `Setting.AdmissibleDataCore` | 24 | 73 | integral_forms_long |
+| `Setting.AdmissibleData` | 24 | 73 | integral_forms_long |
 | `NumberTheory.Twist` | 1 | 69 | integral_forms_long |
 | `YoungDiagram.Weights` | 2 | 68 | integral_forms_long |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long |
@@ -82,9 +82,9 @@ flowchart TD
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
 | `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `heightLe_norm_normalizedPairLift_sq` | LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank of the target and `t = 5 r`. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.TwistedValueHeights:931 | thm | 117 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.TwistedValueHeights:1167 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:159 | thm | 16 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
 | `integral_forms_long` | LowerBound.Twist.LongForms:231 | thm | 41 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
 

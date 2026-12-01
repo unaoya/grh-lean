@@ -5,12 +5,12 @@ public import New.PoincareMap.BesselFunctions.Periods.PositionGroup
 public import New.YoungDiagram.SteepNumbering
 public import New.LowerBound.AuxiliaryForms.DeepLevelPeriods
 public import New.YoungDiagram.SteepParameters
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
-public import New.YoungDiagram.LabelsAndIndexTypesCore
-public import New.ThetaLift.LiftLawsModuloNCore
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
-public import New.YoungDiagram.LiftRankIndices
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.ThetaLift.LiftLawsModuloN
+public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.YoungDiagram.LiftRanks
+public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
@@ -18,24 +18,24 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
-public import New.ThetaLift.LiftChainsCore
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -350,7 +350,7 @@ lemma New.Exchange.norm_le_half_of_firstMinimum_lt {l : NumberField.InfinitePlac
     (h_size : HasDeepLevelSizes D n A L N β m)
     (h_gap : ∀ w : NumberField.InfinitePlace D.E, (l w).HasLargeGap (4 * A))
     (hl : ∀ (w : NumberField.InfinitePlace D.E) (i : n), |l w i| ≤ L)
-    {y : G D.E s → ℂ} (hy : V.IsForm (typeKernel l s) y)
+    {y : G D.E s → ℂ} (hy : V.IsForm (FormKernel.ofHC l s) y)
     (hy_level : HasLevel y (principalLevel n D.M))
     {S : ℝ} (hS : ∀ g : G D.E s, ‖y g‖ ≤ S) {x : G D.E s}
     (h_small : (V.move x).firstMinimum <
@@ -408,7 +408,7 @@ lemma New.Exchange.poincare_period_translatedCoeff_eq_zero
     {ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : G D.E s → ℂ}
     {K : Subgroup (Gf D.E (n ⊕ Unit))} [IsLevel K]
     (h_orth : ∀ φ ∈ levelSpace
-        ((V.sum (signedSpace D.E (1 : Unit → ℤˣ))).formRep (typeKernel l' (s ⊕ᵥ 1))) K,
+        ((V.sum (signedSpace D.E (1 : Unit → ℤˣ))).formRep (FormKernel.ofHC l' (s ⊕ᵥ 1))) K,
       V.petersson y (fun x : G D.E s ↦ φ (G.sum (x, 1) * (ω, 1))) = 0)
     (x : G D.E s) (α : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))) :
     ∫ h : G D.E s, ∑' γ : (V.sum (signedSpace D.E (1 : Unit → ℤˣ))).Γ,

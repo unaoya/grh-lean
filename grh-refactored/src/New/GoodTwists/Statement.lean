@@ -2,7 +2,7 @@ module
 
 public import New.GoodTwists.FirstOrder.ClearingBound
 public import New.ThetaLift.GoodLifts.TwistGoodLifts
-public import New.NumberTheory.LValues.TwistRatio.TwistTwistRatio
+public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.Lattice.Heights
 

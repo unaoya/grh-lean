@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.RegularParameters.AuxiliaryFormsRegularParameters
+public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import Lib.Adelic.TraceFormula.CuspidalComparison
 public import Lib.Adelic.TraceFormula.CuspidalType
@@ -8,7 +8,7 @@ public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 public import New.Spanning.Abstract.FewTranslates
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
 public import New.ThetaLift.SecondMoment.ParamWOrdering
-public import New.Spanning.SecondMoment.MomentBounds.SpanningMomentEstimates
+public import New.Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds
 
 /-!
 # Target dimension and the spread of good translates

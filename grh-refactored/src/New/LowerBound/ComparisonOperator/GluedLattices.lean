@@ -2,8 +2,8 @@ module
 
 public import Lib.Adelic.Adeles.AdelicPairSplit
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
-public import New.LowerBound.ComparisonOperator.OneExchangeCore
-public import New.Exchange.ExplicitMatching.RapidModKernel
+public import New.LowerBound.ComparisonOperator.CarrierClassSumIntegral
+public import New.Exchange.ExplicitMatching.ModifiedKernelDecay
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import New.Exchange.MatchingPartners

@@ -1,9 +1,9 @@
 module
 
-public import New.NumberTheory.Twist.LevelAndTwistFacts
-public import New.NumberTheory.LValues.TwistRatio.TwistTwistRatio
+public import New.NumberTheory.Twist.TrivialTwist
+public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.NumberTheory.LValues.TwistRatio.TwistRatiosTwistRatio
+public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 
 /-!
 # Algebraic part of the pair lift

@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.Selmer.SelmerCount
+public import New.GoodTwists.Selmer.TiedSelmerLengths
 
 /-!
 # Reciprocity at conjugate primes

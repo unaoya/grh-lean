@@ -1,7 +1,7 @@
 module
 
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Fields.SplitLevel.Residues
 
 /-!
 # Ideles for the chosen places

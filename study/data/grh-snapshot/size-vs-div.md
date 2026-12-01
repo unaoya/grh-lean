@@ -1,18 +1,18 @@
 ## grh-snapshot：上界での大きさの側（①）と整除性の側（③）
 
-大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Divisibility.CompositeLiftSize:114）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:430）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
+大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Divisibility.CompositeLiftSize:81）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:430）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
 
 |  | 宣言の数 |
 |---|---:|
-| 大きさの側 | 524 |
+| 大きさの側 | 525 |
 | 整除性の側 | 1512 |
 | 共有する道具 | 437 |
-| 大きさの側だけ | 87 |
+| 大きさの側だけ | 88 |
 | 整除性の側だけ | 1075 |
 
 ### 共有する道具
 
-モジュール：`Setting.AdmissibleDataCore`（75）、`Setting.Magnitudes`（74）、`YoungDiagram.Weights`（49）、`ThetaLift.ColumnLiftData`（41）、`NumberTheory.Fields.ChosenPlaces`（33）、`NumberTheory.Fields.LevelAndTwists`（32）、`NumberTheory.Fields.PrimeDecomposition`（24）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`YoungDiagram.LabelsAndIndexTypesCore`（13）、`ThetaLift.LiftChainsCore`（13）、`ThetaLift.AdmissibleTranslateCombinations`（11）、`Setting.FieldsAndPlaces`（7）
+モジュール：`Setting.AdmissibleData`（75）、`Setting.Magnitudes`（74）、`YoungDiagram.Weights`（49）、`ThetaLift.ColumnLiftData`（42）、`NumberTheory.Fields.ChosenPlaces`（33）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（32）、`NumberTheory.Fields.PrimeDecomposition`（24）、`UpperBound.Divisibility.ChainDatumExpansion`（20）、`YoungDiagram.LiftIndicesAndLabels`（13）、`ThetaLift.LiftChains`（13）、`ThetaLift.AdmissibleTranslateCombinations`（11）、`Setting.FieldsAndPlaces`（7）
 
 定義：`BlockIndex`、`BlockIndex.equivSum`、`ChainTensor`、`ChainTensor.IsInvariant`、`ChosenPlace`、`Data`、`E`、`FormX`、`GluingClasses`、`HasLogBound`、`HasLogLower`、`HasLogUpper`、`InitIndex`、`IsBranchingMap`、`IsChainDatum`、`IsChosen`、`IsJointlyInvariant`、`IsSparse`、`IsSplitLevel`、`IsWeakChainDatum`、`LevelFormX`、`M`、`N`、`RowIndex`、`Seesaw.IsAdmissibleCoeffs`、`Seesaw.IsAdmissibleCombination.bindCoeffs`、`Seesaw.doubleLiftGluing`、`Seesaw.integralAway`、`Seesaw.poleColumn`、`Seesaw.poleRow`、`Seesaw.translations`、`Seesaw.weightedTranslations`、`SourceForm`、`TameChar`、`TameChar.Q`、`TameChar.normQ`、`TameChar.pow`、`TameChar.tamePart`、`TameChar.toAutChar`、`Translations`、`Twist`、`Twist.toTameChar`、`X`、`Y`、`a`、`aPlaces`、`admissibleTranslations`、`b`、`bPlaces`、`borderU`、`branchExponent`、`branching`、`chain`、`chainChar`、`chainCombination`、`chainOfTensor`、`chiM`、`chiMLocal`、`chiMLocalRoot`、`chiZero`、`chosenEquiv`、`chosenLevel`、`chosenLevelPrimeIndex`、`chosenPlace`、`chosenResidueComplexRoot`、`chosenResidueDiscreteLog`、`chosenResidueGenerator`、`chosenResidueUnitChar`、`classPoints`、`columnCount`、`columnsY`、`compositeLift`、`cyclotomicConductor`、`expandedChainDatum`、`f`、`firstRowExcess`、`frobElem`、`gain`、`gap`、`gluedDoubleLiftDatum`、`gluedTensor`、`gluedVacuum`、`gluingClassCoeffs`、`gluingTuple`、`halfGap`、`homX`、`k`、`keptColumns`、`kernelProduct`、`lastEntry`、`lastIndexEquiv`、`levelPrime`、`levelX`、`liftChar`、`liftDiagram`、`liftKernel`、`liftTamePart`、`liftWeight`、`localPrimeSum`、`localPrimeSumTotal`、`logB`、`logLevelMin`、`logLevelTarget`、`logX`、`logX₁`、`l₀`、`m`、`n`、`natB`、`natX`、`natX₁`、`offWeight`、`paramX`、`piM`、`piMBar`、`piN`、`piNPlaces`、`placeClass`、`placeOfInt`、`plainTensor`、`primeOrbitGalois`、`primeOrbitPlace`、`q₁`、`q₂`、`r`、`rankPowerIndex`、`reducedHalfGap`、`residueFrobeniusExponent`、`residueOverN`、`restrictToY`、`restrictToYOfEq`、`restrictedChain`、`rootDisc`、`shape`、`shiftedWeight`、`smallNonsplitPrimes`、`sortedParamY`、`supportedTranslations`、`t`、`tallColumnBoxBound`、`targetParameter`、`tensorChainEvaluation`、`towerExp`、`translateDatum`、`twiceBlockEntry`、`twoKernelAction`、`ungluedVacuum`、`untwistedLiftChar`、`weight`、`weightX`、`weightY`、`x`、`x₁`、`Φ`、`ϱ`
 
@@ -20,9 +20,9 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`UpperBound.Size.ArchimedeanSize`（13）、`NumberTheory.Fields.PrimeDecomposition`（10）、`YoungDiagram.Weights`（9）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）、`Setting.FieldsAndPlaces`（4）、`NumberTheory.Fields.FieldSizes.FoundationFieldSizes`（4）
+大きさの側だけのモジュール：`UpperBound.Size.ChainSize`（11）、`NumberTheory.Fields.PrimeDecomposition`（10）、`YoungDiagram.Weights`（9）、`UpperBound.Size.PrimeSumChainBounds`（6）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）、`Setting.FieldsAndPlaces`（4）
 
-整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（77）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`ThetaLift.LiftLawsModuloNCore`（66）、`UpperBound.Divisibility.HeckeEdges`（57）、`UpperBound.Divisibility.MarkedPrimes`（56）、`UpperBound.ElementaryDivisors.TwistingData`（53）、`UpperBound.ElementaryDivisors.DivisorDepth`（49）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（47）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（46）、`UpperBound.ElementaryDivisors.DefectCount`（45）、`UpperBound.ElementaryDivisors.Edges`（43）
+整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（77）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`ThetaLift.LiftLawsModuloN`（66）、`UpperBound.Divisibility.HeckeEdges`（57）、`UpperBound.Divisibility.MarkedPrimes`（56）、`UpperBound.ElementaryDivisors.TwistingData`（53）、`UpperBound.ElementaryDivisors.DeepForms`（49）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（47）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（46）、`UpperBound.ElementaryDivisors.DefectCount`（45）、`UpperBound.ElementaryDivisors.Edges`（43）
 
 ### 合流点と、根がどちらの側を使うか
 

@@ -1,6 +1,6 @@
 ## grh-snapshot：integral_forms_long の直接の入力
 
-根 `integral_forms_long`（LowerBound.Twist.LongForms:231）。根の閉包（New の中の辺）：New の宣言 8784。直接使う New の宣言 92、Lib・Mathlib の宣言 21。
+根 `integral_forms_long`（LowerBound.Twist.LongForms:231）。根の閉包（New の中の辺）：New の宣言 8784。直接使う New の宣言 92、Lib・Mathlib の宣言 20。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -13,7 +13,7 @@
 | `IsAuxiliaryForm.normSqAt_lift_le` | LowerBound.Twist.LongForms:73 | thm | 573 | 1 |  |  |  |  |  |
 | `IsAuxiliaryForm.smul_lift_mem_integralForm` | LowerBound.Twist.LongForms:69 | thm | 573 | 1 |  |  |  |  |  |
 | `IsAuxiliaryForm` | LowerBound.Twist.LongForms:63 | inductive | 572 | 1 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
-| `Θ` | ThetaLift.Chain.IteratedLift:28 | def | 565 | 87 |  |  |  |  | The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good forms on Y₀. |
+| `Θ` | ThetaLift.Chain.RowChainLift:28 | def | 565 | 87 |  |  |  |  | The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good forms on Y₀. |
 
 閉包が 500 未満の入力（82）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`HasSmallRatios`（92）、`HasSmallRatios.coprime`（93）、`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`（332）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（122）、`RowIndex`（55）、`TameChar.normQ`（56）、`TargetForm`（306）、`Twist.toTameChar`（58）、`Y`（57）、`a`（48）、`b`（47）、`chosenGL`（68）、`chosenLevel`（56）、`chosenPlace`（55）、`columnsY`（66）、`directionAmount`（62）、`e₀`（79）、`f`（49）、`hasGap_signsY_paramW`（193）、`hasLogBound_f`（92）、`hasLogBound_mul`（52）、`instDecidableEqRowIndex`（56）、`instFiniteComplexSubtypeFormERowIndexOfHCParamWMemSubmodulePrincipalForm`（137）、`instFintypeRowIndex`（56）、`instHasLogBoundCastRealAHAddLogBLogX`（66）、`instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue`（60）、`instHasLogBoundCastRealTHAddHMulOfNatLogXIteEqBoolTrue`（64）、`instHasLogBoundExp`（47）、`instHasLogBoundHPowRealNatHMulCast`（52）、`instHasLogBoundLogBLog`（58）、`instHasLogBoundOfNatRealIteEqBoolTrue`（53）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`k`（48）、`lastEntry`（58）、`lastLevelChar`（175）、`lastResidueLevel`（148）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`levelPlaces`（129）、`liftDeterminant`（483）、`logB`（46）、`logX`（46）、`logX₁`（46）、`m`（46）、`mainAmount`（66）、`mul_completion_cost_le`（312）、`paramW`（111）、`principalRep`（190）、`scale_inequalities`（54）、`signsY`（113）、`spaceY`（289）、`t`（47）、`targetDim`（307）、`towerExp`（46）、`turnRatio`（207）、`x₁`（47）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.pow`（9）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.place`（4）、`PrimePadicIso.prime`（2）、`TwistedLattice.CovolumeLe`（17）、`TwistedLattice.IndexLe`（16）、`TwistedLattice.covolume_add_index_nonneg`（54）、`TwistedLattice.normSqAt`（17）、`TwistedLattice.volume`（12）、`decEqBlockIndex`（2）、`instFintypeBlockIndex`（2）
 

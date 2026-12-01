@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.SecondMoment.ParamWOrdering
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.YoungDiagram.RegularParameters.AuxiliaryFormsRegularParameters
+public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
 public import New.PoincareMap.SecondMoment.BadTypes
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import Lib.Adelic.TraceFormula.CuspidalComparison

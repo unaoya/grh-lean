@@ -2,10 +2,10 @@ module
 
 public import Lib.Analytic.PrimeNumberTheorem.Primes
 public import New.PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
-public import New.YoungDiagram.LabelsAndIndexTypesCore
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.LiftIndicesAndLabels
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.LevelAndTwists
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # The share of non-allowed polynomials and the bad share

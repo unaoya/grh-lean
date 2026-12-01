@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
-public import New.PoincareMap.BesselFunctions.Periods.PeriodsSteepParameters
+public import New.PoincareMap.BesselFunctions.Periods.LaplacePhase
 
 /-!
 # Localizing products of discrete series coefficients near the compact subgroups

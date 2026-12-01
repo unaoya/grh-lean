@@ -51,21 +51,21 @@ flowchart TD
 | `dvd_sum_subst_sub_couplingSum` | ThetaFunction.FormalGroup.ThetaProducts:302 | 53 | 6 |  |
 | `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.FormalGroup.ThetaProducts:381 | 26 | 5 |  |
 
-### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.JetConjugateBounds:882）
+### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds:882）
 
 閉包：New の宣言 245（定理 174、行数の合計 2727）、Lib の宣言 3221、New のモジュール 11。別の評価は使わない。
 
 ```mermaid
 flowchart TD
   subgraph f0["JetEstimates.Kernels"]
-    m0[["① JetConjugateBounds（35）"]]
+    m0[["① GaloisJetBounds（35）"]]
   end
   subgraph f1["NumberTheory.Fields"]
     m1["PrimeDecomposition（41）"]
     m2["WeilData（26）"]
   end
   subgraph f2["Setting"]
-    m3["AdmissibleDataCore（1）"]
+    m3["AdmissibleData（1）"]
     m6["FieldsAndPlaces（48）"]
   end
   subgraph f3["Setting.CMConstants"]
@@ -74,7 +74,7 @@ flowchart TD
   end
   subgraph f4["ThetaFunction.Vacuum"]
     m7["AdelicRepresentatives（6）"]
-    m8["IntegralVacuumCore（39）"]
+    m8["IntegralVacuum（39）"]
     m9["ShortVectors（4）"]
     m10["TightFrames（40）"]
   end
@@ -99,13 +99,13 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.JetConjugateBounds:747 | 57 | 241 |  |
-| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.JetConjugateBounds:846 | 35 | 27 |  |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:747 | 57 | 241 |  |
+| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.GaloisJetBounds:846 | 35 | 27 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 |  |
 
-### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.JetEstimates.HeckeValues.AlgebraicPartSizeCore:403）
+### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:403）
 
-閉包：New の宣言 476（定理 299、行数の合計 5138）、Lib の宣言 5476、New のモジュール 26。別の評価は使わない。
+閉包：New の宣言 476（定理 299、行数の合計 5141）、Lib の宣言 5477、New のモジュール 26。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -113,27 +113,27 @@ flowchart TD
     m0["TwistLevels（1）"]
   end
   subgraph f1["JetEstimates.HeckeValues"]
-    m1[["② AlgebraicPartSizeCore（11）"]]
-    m2["CharacterLiftConjugation（1）"]
+    m1[["② AlgebraicPartJetBounds（11）"]]
+    m2["PairLiftGaloisEquivariance（1）"]
   end
   subgraph f2["JetEstimates.Kernels"]
-    m3["JetConjugateBounds（9）"]
+    m3["GaloisJetBounds（9）"]
   end
   subgraph f3["NumberTheory.Fields"]
     m4["ChosenPlaces（11）"]
     m9["CriticalPairs（11）"]
-    m10["LevelAndTwists（13）"]
+    m10["LiftWeightsLevelsAndTwists（13）"]
     m11["PrimeDecomposition（60）"]
     m12["WeilData（28）"]
   end
   subgraph f4["NumberTheory.Fields.ChosenPlaces"]
-    m5["FoundationChosenPlaces（2）"]
-    m6["LiftChainChosenPlaces（3）"]
-    m7["SizeChosenPlaces（1）"]
-    m8["UpperBoundChosenPlaces（1）"]
+    m5["ArchimedeanGeneratorNorm（1）"]
+    m6["ChosenPlaceFamily（2）"]
+    m7["ChosenResidueGroupOrders（3）"]
+    m8["TwistConductorPlaces（1）"]
   end
   subgraph f5["Setting"]
-    m13["AdmissibleDataCore（27）"]
+    m13["AdmissibleData（27）"]
     m16["FieldsAndPlaces（57）"]
     m17["Magnitudes（1）"]
   end
@@ -143,33 +143,33 @@ flowchart TD
   end
   subgraph f7["ThetaFunction.Vacuum"]
     m18["AdelicRepresentatives（6）"]
-    m19["IntegralVacuumCore（33）"]
+    m19["IntegralVacuum（33）"]
     m20["TightFrames（40）"]
   end
   subgraph f8["ThetaLift"]
     m21["AuxiliaryPair（67）"]
   end
   subgraph f9["ThetaLift.HeckeValues"]
-    m22["CharacterLiftCore（39）"]
-    m23["CharacterLiftNorm（23）"]
+    m22["CharacterLiftNorm（23）"]
+    m23["CriticalCharacterPairLift（39）"]
   end
   subgraph f10["ThetaLift.Norms"]
     m24["AdjointThetaLift（17）"]
     m25["VectorKernel（9）"]
   end
-  m0 --> m6
+  m0 --> m7
   m0 --> m8
   m1 --> m2
-  m1 --> m7
-  m1 --> m23
+  m1 --> m5
+  m1 --> m22
   m2 --> m3
-  m2 --> m22
+  m2 --> m23
   m3 --> m19
   m4 --> m12
   m4 --> m17
-  m5 --> m4
-  m6 --> m5
-  m7 --> m13
+  m5 --> m13
+  m6 --> m4
+  m7 --> m6
   m8 --> m4
   m8 --> m10
   m9 --> m4
@@ -185,13 +185,13 @@ flowchart TD
   m19 --> m20
   m20 --> m12
   m20 --> m14
-  m22 --> m20
-  m22 --> m25
-  m23 --> m0
-  m23 --> m9
-  m23 --> m19
-  m23 --> m22
-  m23 --> m24
+  m22 --> m0
+  m22 --> m9
+  m22 --> m19
+  m22 --> m23
+  m22 --> m24
+  m23 --> m20
+  m23 --> m25
   m24 --> m25
   m25 --> m21
 ```
@@ -202,13 +202,13 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | JetEstimates.HeckeValues.AlgebraicPartSizeCore:311 | 21 | 355 |  |
-| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | JetEstimates.HeckeValues.AlgebraicPartSizeCore:221 | 24 | 301 |  |
-| `pairLiftLogConstant_spec` | JetEstimates.HeckeValues.AlgebraicPartSizeCore:352 | 50 | 254 |  |
-| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuumCore:450 | 2 | 155 |  |
-| `instIsCMFieldE` | Setting.AdmissibleDataCore:188 | 1 | 50 |  |
-| `instNeZeroNatM` | Setting.AdmissibleDataCore:249 | 1 | 50 |  |
-| `instNumberFieldE` | Setting.AdmissibleDataCore:188 | 1 | 48 |  |
+| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:311 | 21 | 355 |  |
+| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:221 | 24 | 301 |  |
+| `pairLiftLogConstant_spec` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:352 | 50 | 254 |  |
+| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuum:450 | 2 | 155 |  |
+| `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
+| `instNeZeroNatM` | Setting.AdmissibleData:249 | 1 | 50 |  |
+| `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
 | `apply_Phi_eq_Phi_placePerm` | NumberTheory.Fields.PrimeDecomposition:59 | 11 | 28 |  |
 | `bigOmega_pos` | Setting.FieldsAndPlaces:253 | 4 | 16 |  |
 
@@ -219,7 +219,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   subgraph f0["JetEstimates.Divisibility"]
-    m0["DivisibilityCount（37）"]
+    m0["MinorJetDivisibility（37）"]
     m1["NullFrames（38）"]
   end
   subgraph f1["JetEstimates.Vacuum"]
@@ -245,7 +245,7 @@ flowchart TD
   end
   subgraph f6["ThetaFunction.Vacuum"]
     m13["AdelicRepresentatives（6）"]
-    m14["IntegralVacuumCore（28）"]
+    m14["IntegralVacuum（28）"]
     m15["IntegralVacuumLattice（1）"]
     m16["ShortVectors（44）"]
     m17["StandardDataProducts（34）"]
@@ -284,7 +284,7 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 | `hasNormalForm_jetSeries_atRoot` | JetEstimates.Vacuum.Divisibility:169 | 39 | 411 |  |
-| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.DivisibilityCount:695 | 28 | 127 |  |
+| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.MinorJetDivisibility:695 | 28 | 127 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Setting.FieldsAndPlaces:85 | 6 | 6 | ⓪ |
 
@@ -295,7 +295,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   subgraph f0["JetEstimates.Divisibility"]
-    m0["DivisibilityCount（40）"]
+    m0["MinorJetDivisibility（40）"]
     m1["NullFrames（38）"]
   end
   subgraph f1["JetEstimates.Kernels"]
@@ -303,7 +303,7 @@ flowchart TD
   end
   subgraph f2["JetEstimates.Vacuum"]
     m3(["③ Divisibility（4）"])
-    m4["JetIntegralityCore（7）"]
+    m4["IntegralJetsAndStandardData（7）"]
   end
   subgraph f3["NumberTheory.Fields"]
     m5["PrimeDecomposition（36）"]
@@ -325,7 +325,7 @@ flowchart TD
   end
   subgraph f7["ThetaFunction.Vacuum"]
     m15["AdelicRepresentatives（6）"]
-    m16["IntegralVacuumCore（28）"]
+    m16["IntegralVacuum（28）"]
     m17["IntegralVacuumLattice（1）"]
     m18["ShortVectors（44）"]
     m19["StandardDataProducts（34）"]
@@ -392,35 +392,33 @@ flowchart TD
   end
   subgraph f1["NumberTheory.Fields"]
     m6["ChosenPlaces（5）"]
-    m7["LevelAndTwists（3）"]
+    m7["LiftWeightsLevelsAndTwists（3）"]
     m8["PrimeDecomposition（45）"]
     m9["WeilData（25）"]
   end
   subgraph f2["NumberTheory.Size"]
-    m10["PrimeSumData（2）"]
+    m10["LocalPrimeSums（2）"]
   end
   subgraph f3["Setting"]
-    m11["AdmissibleDataCore（57）"]
-    m15["FieldsAndPlaces（60）"]
-    m16["Magnitudes（60）"]
+    m11["AdmissibleData（57）"]
+    m14["FieldsAndPlaces（60）"]
+    m15["Magnitudes（60）"]
+    m16["ScaleAndTowerBounds（1）"]
   end
   subgraph f4["Setting.CMConstants"]
     m12["CMCurve（3）"]
     m13["VacuumCMConstants（2）"]
   end
-  subgraph f5["Setting.Fields"]
-    m14["SizesCore（1）"]
-  end
-  subgraph f6["ThetaFunction.FormalGroup"]
+  subgraph f5["ThetaFunction.FormalGroup"]
     m17["Exponent（61）"]
     m18["FrobeniusCongruence（23）"]
     m19["NormalForm（30）"]
     m20["Resolution（12）"]
     m21(["⓪ ThetaProducts（17）"])
   end
-  subgraph f7["ThetaFunction.Vacuum"]
+  subgraph f6["ThetaFunction.Vacuum"]
     m22["AdelicRepresentatives（4）"]
-    m23["IntegralVacuumCore（28）"]
+    m23["IntegralVacuum（28）"]
     m24["ShortVectors（70）"]
     m25["TightFrames（48）"]
   end
@@ -434,19 +432,19 @@ flowchart TD
   m3 --> m5
   m4 --> m7
   m4 --> m10
-  m4 --> m14
+  m4 --> m16
   m4 --> m21
   m5 --> m21
   m6 --> m8
-  m6 --> m16
-  m7 --> m16
-  m8 --> m15
+  m6 --> m15
+  m7 --> m15
+  m8 --> m14
   m9 --> m8
   m10 --> m11
   m11 --> m13
-  m12 --> m15
+  m12 --> m14
   m13 --> m12
-  m14 --> m11
+  m15 --> m11
   m16 --> m11
   m17 --> m18
   m21 --> m8
@@ -473,11 +471,11 @@ flowchart TD
 | `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:386 | 45 | 275 |  |
 | `levelFrame_spec` | ThetaFunction.Vacuum.ShortVectors:894 | 29 | 270 |  |
 | `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:329 | 56 | 210 |  |
-| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LevelAndTwists:77 | 4 | 102 |  |
+| `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | 4 | 102 |  |
 | `lossProduct_ne_zero` | JetEstimates.Sharpness.NearPairs:288 | 1 | 53 |  |
-| `instIsCMFieldE` | Setting.AdmissibleDataCore:188 | 1 | 50 |  |
-| `instNeZeroNatM` | Setting.AdmissibleDataCore:249 | 1 | 50 |  |
-| `instNumberFieldE` | Setting.AdmissibleDataCore:188 | 1 | 48 |  |
+| `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
+| `instNeZeroNatM` | Setting.AdmissibleData:249 | 1 | 50 |  |
+| `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 | ⓪ |
 | `norm_natCast_prod_eq_rpow_neg_sum` | JetEstimates.Sharpness.BoundAttained:123 | 7 | 1 |  |
 

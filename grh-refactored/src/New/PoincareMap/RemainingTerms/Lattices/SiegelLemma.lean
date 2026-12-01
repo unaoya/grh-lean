@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.Adelic.Reduction.LatticeCovolumes
-public import New.PoincareMap.Terms.Setting.TermSetup
+public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
 public import New.PoincareMap.Terms.Setting.AdelicMatrices
 
 /-!

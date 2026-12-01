@@ -69,7 +69,7 @@ lemma integral_neg_quotMeasure (F : G E (-s) → ℂ) :
 /-- The linear isometry from forms of parameter `l` on `S` to forms of parameter `l` on the opposite
 space `S.neg`, by the identification `G.neg` of the two unitary groups. -/
 def formNegEquiv (l : NumberField.InfinitePlace E → N → ℤ) :
-    S.Form (typeKernel l s) ≃ₗᵢ[ℂ] S.neg.Form (typeKernel l (-s)) :=
+    S.Form (FormKernel.ofHC l s) ≃ₗᵢ[ℂ] S.neg.Form (FormKernel.ofHC l (-s)) :=
   -- the inverse map is the pull-back of functions along `G.neg`
   LinearIsometryEquiv.symm <| LinearEquiv.isometryOfInner
     -- a function is a form on `S.neg` if and only if its pull-back is a form on `S`
@@ -82,7 +82,7 @@ def formNegEquiv (l : NumberField.InfinitePlace E → N → ℤ) :
       (integral_neg_quotMeasure S fun g : G E (-s) ↦ conj (F.val g) * F'.val g).symm
 
 lemma formNegEquiv_apply_neg (l : NumberField.InfinitePlace E → N → ℤ)
-    (y : S.Form (typeKernel l s)) (g : G E s) :
+    (y : S.Form (FormKernel.ofHC l s)) (g : G E s) :
     (formNegEquiv S l y).val (G.neg g) = y.val g := by
   have h_symm (F : S.neg.Form (typeKernel l (-s))) :
       ((formNegEquiv S l).symm F).val g = F.val (G.neg g) := rfl
@@ -90,9 +90,9 @@ lemma formNegEquiv_apply_neg (l : NumberField.InfinitePlace E → N → ℤ)
 
 /-- The isometry `formNegEquiv` commutes with right translation by the finite adelic group. -/
 lemma formNegEquiv_formRep (l : NumberField.InfinitePlace E → N → ℤ) (k : Gf E N)
-    (y : S.Form (typeKernel l s)) :
-    formNegEquiv S l (S.formRep (typeKernel l s) k y) =
-      S.neg.formRep (typeKernel l (-s)) k (formNegEquiv S l y) :=
+    (y : S.Form (FormKernel.ofHC l s)) :
+    formNegEquiv S l (S.formRep (FormKernel.ofHC l s) k y) =
+      S.neg.formRep (FormKernel.ofHC l (-s)) k (formNegEquiv S l y) :=
   rfl
 
 /-- The transposed lift `modTransposedLift S T α Φ Ψ e' e y` is linear in `Ψ`: it is the sum over

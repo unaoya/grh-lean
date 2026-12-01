@@ -1,20 +1,20 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.UpperBoundChosenPlaces
+public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.AutomorphicForm.Spaces.UpperBoundSpaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuumCore
-public import New.YoungDiagram.LabelsAndIndexTypesCore
-public import New.ThetaLift.LiftLawsModuloNCore
-public import New.NumberTheory.Fields.SplitLevel.SplitLevelFacts
-public import New.YoungDiagram.LiftRankIndices
-public import New.AutomorphicForm.Levels.UpperBoundLevels
+public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.ThetaLift.LiftLawsModuloN
+public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.YoungDiagram.LiftRanks
+public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
@@ -22,24 +22,24 @@ public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.FoundationLevels
-public import New.NumberTheory.Fields.ChosenPlaces.LiftChainChosenPlaces
-public import New.Setting.LiftChainSizes
-public import New.NumberTheory.Fields.SplitLevel.LiftChainSplitLevel
-public import New.ThetaLift.LiftChainsCore
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.Setting.ResidueCharacterOrder
+public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.FoundationFieldSizes
-public import New.Setting.Fields.SizesCore
-public import New.NumberTheory.Fields.LevelAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.FoundationChosenPlaces
+public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
+public import New.Setting.ScaleAndTowerBounds
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.FoundationSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.UpperBoundSplitLevel
+public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -155,8 +155,8 @@ lemma isArrow_datumY (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) :
 /-- For j < m the datum `New.Data.datumY` ϑ j of lift j + 1 is an arrow from forms on Y_j to forms
 on Y_(j+1). -/
 lemma isArrow_thetaKernelY_datumY (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) :
-    IsArrow (thetaKernelY ϑ j) (typeKernel (D.paramY j) (D.signsY j))
-      (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j) :=
+    IsArrow (thetaKernelY ϑ j) (FormKernel.ofHC (D.paramY j) (D.signsY j))
+      (FormKernel.ofHC (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j) :=
   (isArrow_datumY ϑ hj).left
 
 /-- For j < m the datum `New.Data.datumY` ϑ j of lift j + 1 is an arrow for the swapped Weil
@@ -258,8 +258,8 @@ Then the translate by `k` of the lift `liftY ϑ j z` of a form `z` is the lift o
 `z` by `k'`, times the product over the level places of `ψ (det g) / ψ (det g')`, where
 `ψ = chainTamePart ϑ j` is the tame part of the character of the lift. -/
 lemma formRep_liftY (ϑ : D.TameChar) (j : ℕ)
-    (h_arr : IsArrow (thetaKernelY ϑ j) (typeKernel (D.paramY j) (D.signsY j))
-      (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j))
+    (h_arr : IsArrow (thetaKernelY ϑ j) (FormKernel.ofHC (D.paramY j) (D.signsY j))
+      (FormKernel.ofHC (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j))
     {k : stdLevel D.E (D.Y (j + 1))} {k' : stdLevel D.E (D.Y j)}
     {g : LevelReductionsY ϑ (j + 1)} {g' : LevelReductionsY ϑ j}
     (hk : stdLevel.reduceFamily (D.levelPlaces ϑ).placeAt k = g)
@@ -268,12 +268,12 @@ lemma formRep_liftY (ϑ : D.TameChar) (j : ℕ)
       (g x).val.submatrix id (D.inclY j) =
         inclMatrix (ResField ((D.levelPlaces ϑ).placeAt x)) (D.inclY j) * (g' x).val)
     (z : D.FormY j) :
-    (D.spaceY (j + 1)).formRep (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))) k.val
+    (D.spaceY (j + 1)).formRep (FormKernel.ofHC (D.paramY (j + 1)) (D.signsY (j + 1))) k.val
         (liftY ϑ j z) =
       (∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
           chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det /
             chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det) •
-        liftY ϑ j ((D.spaceY j).formRep (typeKernel (D.paramY j) (D.signsY j)) k'.val z) := by
+        liftY ϑ j ((D.spaceY j).formRep (FormKernel.ofHC (D.paramY j) (D.signsY j)) k'.val z) := by
   set c : ℂ := ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
     chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det /
       chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det
@@ -300,7 +300,7 @@ lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} 
     (h_first : ∀ x : (D.levelPlaces ϑ).ChosenIndex,
       (g (Sum.inl x)).val.submatrix (BlockIndex.firstBlock j) (BlockIndex.firstBlock j) =
         (s x).val) :
-    (D.spaceY j).formRep (typeKernel (D.paramY j) (D.signsY j)) k.val (lowerChainUpTo ϑ j y) =
+    (D.spaceY j).formRep (FormKernel.ofHC (D.paramY j) (D.signsY j)) k.val (lowerChainUpTo ϑ j y) =
       lowerChainUpTo ϑ j
         ((∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex, ∏ l : Fin j,
             chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)

@@ -6,7 +6,7 @@
 
 - フォルダ 18、ファイル 587
 - 並び（土台 → 上）：`General` < `Adelic` < `ClassField` < `Weil` < `Cohomology` < `PadicHodge` < `GLn` < `LocalGL` < `Shimura` < `GaloisRep` < `DiscreteSeries` < `Analytic` < `Base` < `CM` < `Cyclotomic` < `PadicComparison` < `SiegelWeil` < `Speed`
-- フォルダの間の宣言の辺の重み 246029、うち逆向き 5326（2.2%）
+- フォルダの間の宣言の辺の重み 246025、うち逆向き 5322（2.2%）
 - 逆向きの辺を持つファイル：97 / 587
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
@@ -14,7 +14,7 @@
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
 | `Lib.Cohomology` | `Lib.PadicComparison` | 1194 |
-| `Lib.Adelic` | `Lib.GLn` | 878 |
+| `Lib.Adelic` | `Lib.GLn` | 874 |
 | `Lib.ClassField` | `Lib.Weil` | 496 |
 | `Lib.Cohomology` | `Lib.PadicHodge` | 380 |
 | `Lib.Adelic` | `Lib.DiscreteSeries` | 370 |
@@ -36,8 +36,8 @@
 | `Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms` | 237 |
 | `Lib.ClassField.LocalDuality.CrystallineDuality` | 233 |
 | `Lib.ClassField.HeckeCharacter.TameModulus` | 231 |
-| `Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic` | 228 |
 | `Lib.Adelic.HermitianIsometries.IwasawaDecomposition` | 227 |
+| `Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic` | 224 |
 | `Lib.Weil.CompactLift.ThetaKernelDefs` | 215 |
 | `Lib.Adelic.AutomorphicForms.LevelForms` | 190 |
 | `Lib.PadicHodge.Characters` | 184 |
@@ -45,10 +45,10 @@
 
 ## New
 
-- フォルダ 18、ファイル 403
+- フォルダ 18、ファイル 404
 - 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `GoodTwists` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 142699、うち逆向き 20（0.0%）
-- 逆向きの辺を持つファイル：1 / 403
+- フォルダの間の宣言の辺の重み 142790、うち逆向き 20（0.0%）
+- 逆向きの辺を持つファイル：1 / 404
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
@@ -60,5 +60,5 @@
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
-| `New.AutomorphicForm.Spaces.UpperBoundSpaces` | 20 |
+| `New.AutomorphicForm.Spaces.GradedLiftSpaces` | 20 |
 

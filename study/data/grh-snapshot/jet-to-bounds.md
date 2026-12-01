@@ -17,13 +17,13 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 
 ### 上界（根：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`）
 
-使う評価：⓪、①、③、③′（橋の段が直接使うのは ①、③′。⓪、③ は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 17（定理 17）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、③、③′（橋の段が直接使うのは ①、③′。⓪、③ は別の評価の証明の中でだけ使う）。使わない評価：②、④。橋の段の宣言 18（定理 18）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges` | New.JetEstimates.Vacuum.Divisibility:243 | thm | 45 | ⓪ | 4 | indexLe_normalizedPoincare |
-| `weylNormSq_compositeLift_le` | New.UpperBound.Divisibility.CompositeLiftSize:114 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
-| `weylNormSq_restrictedChain_le` | New.UpperBound.Divisibility.CompositeLiftSize:35 | thm | 78 | ① | 32 | span_short_integralRamified_eq_top |
+| `weylNormSq_compositeLift_le` | New.UpperBound.Divisibility.CompositeLiftSize:81 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
+| `weylNormSq_restrictedChain_le` | New.UpperBound.Divisibility.CompositeLiftSize:36 | thm | 44 | ① | 22 | span_short_integralRamified_eq_top |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:378 | thm | 25 | ⓪③③′ | 8 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:224 | thm | 25 | ⓪③③′ | 5 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:189 | thm | 34 | ⓪③③′ | 11 | indexLe_normalizedPoincare |
@@ -34,7 +34,8 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:977 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1095 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
 | `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:71 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
-| `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ArchimedeanSize:171 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
+| `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ChainSize:99 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
+| `weylNormSq_chainCombination_le` | New.UpperBound.Size.ChainSize:211 | thm | 56 | ① | 12 | span_short_integralRamified_eq_top |
 | `indexLe_normalizedPoincare` | New.UpperBound.TheoremA:161 | thm | 10 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
 | `indexLe_of_mem_image_normalizedPoincare` | New.UpperBound.TheoremA:128 | thm | 32 | ⓪③③′ | 15 | indexLe_normalizedPoincare |
 | `span_short_integralRamified_eq_top` | New.UpperBound.TheoremA:42 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
@@ -42,7 +43,7 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 ```mermaid
 flowchart TD
   subgraph g0["JetEstimates.Vacuum"]
-    n19["norm_schurJet_jetSeries_le_of_charges"]
+    n20["norm_schurJet_jetSeries_le_of_charges"]
   end
   subgraph g1["UpperBound.Divisibility"]
     n0["IsChainDatum.gaugeLe_compositeLift_of_isFullMark"]
@@ -55,11 +56,12 @@ flowchart TD
     n9["localRamifiedSourceModule_spec"]
     n10["localSourceModule_spec"]
     n11["mem_raises_neg_divisibilityBound"]
-    n14["weylNormSq_compositeLift_le"]
-    n15["weylNormSq_restrictedChain_le"]
+    n15["weylNormSq_compositeLift_le"]
+    n16["weylNormSq_restrictedChain_le"]
   end
   subgraph g2["UpperBound.Size"]
     n13["sqrt_weylNormSq_jetMap_le"]
+    n14["weylNormSq_chainCombination_le"]
   end
   subgraph g3["UpperBound.TheoremA"]
     n7[["indexLe_normalizedPoincare"]]
@@ -67,14 +69,14 @@ flowchart TD
     n12[["span_short_integralRamified_eq_top"]]
   end
   subgraph gj["jet の評価"]
-    n16(["⓪ hasNormalForm_atRoot"])
-    n20(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
-    n18(["③ norm_jet_minorProd_jetSeries_le"])
-    n17(["③′ mem_raises_predictedDivisibility"])
+    n17(["⓪ hasNormalForm_atRoot"])
+    n21(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+    n19(["③ norm_jet_minorProd_jetSeries_le"])
+    n18(["③′ mem_raises_predictedDivisibility"])
   end
   n0 --> n3
   n0 --> n5
-  n1 --> n19
+  n1 --> n20
   n2 --> n1
   n3 --> n4
   n4 --> n11
@@ -84,14 +86,15 @@ flowchart TD
   n8 --> n9
   n9 --> n10
   n10 --> n0
-  n11 --> n17
-  n12 --> n14
-  n13 --> n20
-  n14 --> n15
-  n15 --> n13
-  n17 --> n18
-  n18 --> n16
-  n19 -.->|"中の hasNormalForm_jetSeries_atRoot"| n18
+  n11 --> n18
+  n12 --> n15
+  n13 --> n21
+  n14 --> n13
+  n15 --> n16
+  n16 --> n14
+  n18 --> n19
+  n19 --> n17
+  n20 -.->|"中の hasNormalForm_jetSeries_atRoot"| n19
 ```
 
 図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。
@@ -102,18 +105,18 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
-| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.JetEstimates.HeckeValues.AlgebraicPartSizeCore:108 | thm | 28 | ① | 23 |
-| `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.JetEstimates.HeckeValues.AlgebraicPartSizeCore:22 | thm | 32 | ① | 14 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:108 | thm | 28 | ① | 23 |
+| `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:22 | thm | 32 | ① | 14 |
 | `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:732 | thm | 88 | ① | 11 |
 | `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:369 | thm | 68 | ① | 32 |
 | `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:848 | thm | 21 | ① | 12 |
 | `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:335 | thm | 33 | ① | 36 |
 | `heightLe_liftDeterminant_ratio` | New.LowerBound.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | ⓪①②④ | 35 |
+| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:733 | thm | 32 | ① | 4 |
+| `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | ⓪①④ | 32 |
+| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | ⓪①②④ | 8 |
+| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | ⓪①②④ | 46 |
 | `heightLe_norm_normalizedPairLift_sq` | New.LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | ② | 32 |
-| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TwistedValueHeights:733 | thm | 32 | ① | 4 |
-| `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.TwistedValueHeights:766 | thm | 164 | ⓪①④ | 32 |
-| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.TwistedValueHeights:1167 | thm | 37 | ⓪①②④ | 8 |
-| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.TwistedValueHeights:931 | thm | 117 | ⓪①②④ | 46 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.LowerBound.Twist.LongForms:159 | thm | 16 | ⓪①②④ | 5 |
 | `exists_span_isAuxiliaryForm_eq_top` | New.LowerBound.Twist.LongForms:76 | thm | 49 | ① | 17 |
 | `integral_forms_long` | New.LowerBound.Twist.LongForms:231 | thm | 41 | ⓪①②④ | 26 |

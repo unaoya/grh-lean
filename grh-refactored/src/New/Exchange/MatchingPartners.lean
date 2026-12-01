@@ -37,7 +37,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Exchange.ExplicitMatching.ComparisonOperatorExplicitMatching` and
+See `New.Exchange.ExplicitMatching.DefiniteExchange` and
 `New.Exchange.TheoremForPartners` for related work. See `Lib.Adelic.Hecke.ClassSums` for sources.
 -/
 

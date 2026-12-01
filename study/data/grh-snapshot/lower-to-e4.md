@@ -62,13 +62,13 @@ flowchart TD
 | `JetEstimates.Sharpness` | 4 | 185 | integral_forms_long |
 | `ThetaLift.RowChain` | 2 | 175 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 4 | 162 | integral_forms_long |
-| `YoungDiagram.LabelsAndIndexTypesCore` | 10 | 139 | integral_forms_long |
+| `YoungDiagram.LiftIndicesAndLabels` | 10 | 139 | integral_forms_long |
 | `AutomorphicForm.ChosenLevelPlaces` | 1 | 130 | integral_forms_long |
 | `NumberTheory.Size` | 3 | 127 | integral_forms_long |
 | `Setting.Magnitudes` | 24 | 125 | integral_forms_long |
 | `YoungDiagram.Parameters` | 1 | 113 | integral_forms_long |
 | `NumberTheory.LValues` | 3 | 84 | integral_forms_long |
-| `Setting.AdmissibleDataCore` | 24 | 73 | integral_forms_long |
+| `Setting.AdmissibleData` | 24 | 73 | integral_forms_long |
 | `NumberTheory.Twist` | 1 | 69 | integral_forms_long |
 | `YoungDiagram.Weights` | 2 | 68 | integral_forms_long |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long |
@@ -83,9 +83,9 @@ flowchart TD
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
 | `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | sharpnessVacuumScale_spec | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
-| `exists_isTestForm_le_norm_inner_normalizedPairLift` | LowerBound.HeckeValues.TwistedValueHeights:766 | thm | 164 | sharpnessVacuumScale_spec | A form with small pairing. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.TwistedValueHeights:931 | thm | 117 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.TwistedValueHeights:1167 | thm | 37 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
+| `exists_isTestForm_le_norm_inner_normalizedPairLift` | LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | sharpnessVacuumScale_spec | A form with small pairing. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:159 | thm | 16 | sharpnessVacuumScale_spec | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
 | `integral_forms_long` | LowerBound.Twist.LongForms:231 | thm | 41 | sharpnessVacuumScale_spec | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
 

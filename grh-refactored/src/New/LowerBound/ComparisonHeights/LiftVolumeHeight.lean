@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.DescentPairSplitPlaces
 public import New.LowerBound.ComparisonOperator.GluingMaps
-public import New.LowerBound.HeckeValues.TwistedValueHeights
+public import New.LowerBound.HeckeValues.HeckeRatioHeightBounds
 
 /-!
 # The cost of one lift: a height bound for Z_j(1)/Z_j(ξ^j)

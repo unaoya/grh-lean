@@ -25,7 +25,8 @@ on `W` exactly when `F` is a form of type `typeKernel l (-s)` on `S`. The quotie
 lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
     (hΓ : ∀ g : G E s, G.neg g ∈ S.Γ ↔ g ∈ W.Γ) :
     (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ),
-      W.IsForm (typeKernel l s) (fun g : G E s ↦ F (G.neg g)) ↔ S.IsForm (typeKernel l (-s)) F) ∧
+      W.IsForm (FormKernel.ofHC l s) (fun g : G E s ↦ F (G.neg g)) ↔
+        S.IsForm (FormKernel.ofHC l (-s)) F) ∧
     ∀ F : G E (-s) → ℂ,
       ∫ g : G E (-s), F g ∂S.quotMeasure = ∫ g : G E s, F (G.neg g) ∂W.quotMeasure := by
   -- `U (signMatrix (-s))` is the same subgroup as `U (signMatrix s)`, with the same Haar measure.
@@ -39,8 +40,9 @@ lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
   -- `s i = s j`, which is the same for `-s`. Some occurrences are in types, so `delta` is used.
   simp_rw [isForm_iff, isAutomorphic_iff, quotMeasure]
   generalize W.Γ = Γ' at *
-  delta HasLevel realConv typeKernel dsKernel formalDegree dsCoeff blockDiagPart flenstedJensen
-    kTypeNormSq lowestKType haarK maxCompactU G.neg USign G GInf measureSpaceU at *
+  delta HasLevel realConv FormKernel.ofHC typeKernel dsKernel formalDegree dsCoeff
+    blockDiagPart flenstedJensen kTypeNormSq lowestKType haarK maxCompactU G.neg USign G GInf
+    measureSpaceU at *
   simp_rw [Pi.neg_apply, neg_inj]
   -- The group occurs in types, so it is made a variable `H` (with the instance proofs about it)
   -- before it is replaced by the group for `-s`; then `G.neg` is the identity.
