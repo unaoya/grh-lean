@@ -808,3 +808,9 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **案**：基礎の並びに、新しいまとまり **PoincareMap**（仮の名。ベッセル関数の構成、充填のデータ、ポアンカレ写像 `D.poincare`。約 1,130 個＋ `poincareAt` など）を足す。場所は UpperBound のすぐ下。Spanning には、第二モーメントの理論（展開、項、主項、残りの項、線形代数）約 2,450 個が残る。宣言の単位の表は、まだ作っていない（Bessel、Frames、Unfolding の中のファイルを分ける必要がある）。
 
+**2026-12-01 の修正（人が決めた）：New の直下は 3 ファイル。**
+- `MainInequality.lean`：UpperBound（ゴール A(a)・A(b)）、Spanning（ゴール B）、LowerBound（ゴール C）の三つを import して、主不等式 `star_inequality` を出す。
+- 主不等式から GRH の半平面の形（`grh`）までの 1 ファイル：`Reduction/OneSidedBound.lean`（273 行）と `Reduction/Zeros/Criterion.lean`（95 行）をまとめる。名前は仮（`OneSidedBound.lean` のままでもよい）。
+- `Main.lean`：今の `New/Main.lean`（69 行。臨界線、リーマンのゼータ）を、**そのまま**残す。リーマン予想の所だけが見えるファイル。
+（`src/` 直下の `Main.lean`、`Statements.lean` もそのまま。）
+
