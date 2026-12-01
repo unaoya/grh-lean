@@ -1,0 +1,390 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
+% 定理環境の先頭に置く：見出しの次の行から、小さい字で Lean の宣言と場所
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
+\newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は「節.番号」の通し
+\usepackage{sgkthm}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\theoremstyle{colthm}
+\newtheorem*{proposition*}{命題}
+\tcolorboxenvironment{proposition*}{sgkbar={1.6pt}{thmcol}}
+\theoremstyle{plain}
+% 行番号（定理環境の中には付けない）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
+\makeatother
+
+\title{定理 A(a)：短い保型形式\\[2pt]\large 上界の証明の骨組み（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年12月1日から}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{定理 A(a) 一つ}に絞って、主張と、証明の骨組みを書く。証明の全体（主不等式、四つの定理 A(a)・A(b)・B・C）は、別の文書「主不等式の証明」にある。そちらは長くなったので、議論の雰囲気をつかむために、この文書では、一つの定理を、必要な定義だけを置いて、最初から書き直す。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261201-3}）のもの。
+\item \textbf{確かさ。}定理と定義は、Lean の主張と照らしてある（別の文書「主不等式の証明」で確かめたものを、ここに写した）。証明の説明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
+\item \textbf{いまの範囲。}この版は、定義、定理の主張、証明の方針までである。方針の各段の中身は、これから書き足す。
+\end{itemize}
+
+\tableofcontents
+
+\section{目標の定理}\label{sec:goal}
+
+\subsection{登場するもの}
+
+細かい定義は後に回し、まず、定理に出てくるものを並べる。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.72\linewidth}@{}}
+\toprule
+記号 & 何か \\
+\midrule
+$D$ & 許容されるデータ。下の数と体を、まとめて決めるもの \\
+$E$、$\Phi$、$f$ & CM 体、その無限素点の集合、無限素点の数 \\
+$m$、$k$、$t$ & 持ち上げの本数、源の階数 $k = r + 1 - m$（$r$ は目標の階数）、$t = 5r$（階数は、一回の持ち上げで $t + 1$ 増える） \\
+$a$、$b$、$N$ & 長い行の長さ $a = xb$、尺度 $b$、レベルの素数 $N$ \\
+$\Phi_a \subset \Phi$、$w(\tau)$ & a-place の集合、素点 $\tau$ の重さ \\
+$X_0, \dots, X_m$ & \textbf{上の列}。定値のエルミート空間。$X_j = E^{n_j}$、$n_j = k + j(t + 1)$ \\
+$Y_0, \dots, Y_m$ & \textbf{下の列}。$Y_0$ は定値でない。$Y_m$ は定値で、$X_m$ より階数が一つ小さい \\
+$\mathcal{A}_X^{\mathrm{ram}}$ & 分岐した\textbf{源の保型形式}の空間（$X_0$ の上） \\
+$\mathcal{T}$ & \textbf{目標の保型形式}の空間（$Y_0$ の上） \\
+$s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$ & 正規化したポアンカレ写像（$s$ は有限群 $\bar{\mathsf G}$ の元） \\
+$\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ & ひねらない、下の反復持ち上げ \\
+$\|\cdot\|_\sigma^2$ & 共役のノルム（$\sigma \in \mathrm{Aut}\,\mathbb{C}$） \\
+$\mathrm{main}$、$\mathrm{rem}$、$\mathrm{loss}$ & 主項、誤差項、誤差の大きさ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\node (x0) at (0,0) {$X_0$};
+\node (xm) at (74,0) {$X_m$};
+\node (y0) at (0,-26) {$Y_0$};
+\node (ym) at (74,-26) {$Y_m$};
+\draw[->] (x0) -- node[above] {上の反復持ち上げ（定値の群だけ）} (xm);
+\draw[->] (y0) -- node[below] {下の反復持ち上げ $\Theta_1$（定値でない群を通る）} (ym);
+\draw[->] (x0) -- node[left] {$s\mathfrak{p}$} (y0);
+\draw[->] (xm) -- node[right] {制限} (ym);
+\node[anchor=east] at (-4,0) {源 $\mathcal{A}_X^{\mathrm{ram}} \ni \varphi$};
+\node[anchor=east] at (-4,-26) {目標 $\mathcal{T}$};
+\node[anchor=west] at (78,-26) {ノルムは、ここで測る};
+\end{tikzpicture}
+\caption{定理 A(a) に出てくる空間と写像。定理が測るのは、$\varphi$ を、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムである。}\label{fig:square}
+\end{figure}
+
+\subsection{最小限の定義}
+
+\begin{definition}[主な量]\label{def:quantities}
+\leanhead{\lean{jetSize}、\lean{primeSum}、\lean{mainAmount}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/Reduction/Data/AdmissibleData.lean:271、New/Reduction/Data/AdmissibleData.lean:262、New/UpperBound/Size/PrimeSums.lean:63、New/UpperBound/Size/PrimeSums.lean:68、New/UpperBound/Size/PrimeSums.lean:75}
+$K$ を虚二次体、$\chi_K$ をその二次指標、$\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$ とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{jet の大きさ}：自然数 $j$ について $s_\infty(j) = \log j! + j\log(M/\Omega)$。$M$、$\Omega$ は、データで決まる正の数（$M = p_0p_1$ は二つの素数の積、$\Omega = e^{\gamma - \mathrm{Re}\,L'/L(1,\chi_K)}\cdot 2\pi/\mathrm{rd}_E$ は、$K$ と $E$ で決まる数）。
+\item \textbf{素数の和}：実数 $y$ と $\tau \in \Phi$ について $s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$。$(u)_+ = \max(u, 0)$。$-\nu\tau$ は、$\tau$ の「相手の素点」。
+\item \textbf{主項}：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。
+\item \textbf{期待値}：$s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)$。$c_1$ は、虚二次体だけで決まる定数。
+\item \textbf{誤差項}：$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。
+\item \textbf{誤差の大きさ}：$\mathrm{loss} = fa(\log b)^4$。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item $s_\infty(\ell)$ は、$\ell$ 階の微分（jet）の大きさの対数の目安、$s_{\mathrm{fin}}(\ell, \tau)$ は、同じ微分が素数でどれだけ割り切れるかを、素数について足したものの目安である。
+\item main は、長さ $w(\tau)$ の「短い行」（各素点に $k$ 本、持ち上げ $m$ 本ぶん）についての「大きさ $-$ 割り切れ方」。rem は、a-place の長さ $a$ の「長い行」についての、素数の和と期待値の差。
+\end{itemize}
+
+\begin{definition}[保型形式の空間]\label{def:forms}
+\leanhead{\lean{RamifiedSourceForm}、\lean{integralRamified}、\lean{TargetForm}}{New/UpperBound/Size/ShortColumns.lean:775、New/Reduction/ShortAndEnough.lean:210、New/UpperBound/Objects/Rows.lean:362}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{源の保型形式}は、定値の空間 $X_0 = E^k$ の上の代数的保型形式で、重さが $\kappa_X$、レベルが $K_X$ のもの。定値の群の上なので、有限個の点での、有限次元の空間（ワイル加群）に値を取る関数である。そのうち、$N$ の上の素点で決まった条件を満たすもの（\textbf{分岐した}もの）の空間を $\mathcal{A}_X^{\mathrm{ram}}$ と書く。
+\item $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{整}とは、すべての素数 $p$ と、すべての同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\varphi$ の値が、$\iota$ で読んで整であること。整なものの集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ と書く。
+\item \textbf{目標の保型形式}の空間 $\mathcal{T}$ は、定値でない空間 $Y_0$ の上の、決まった重さとレベルの保型形式のうち、有限群 $\bar{\mathsf G}$ の群環の冪等元 $e_0$ の像に入るもの。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[正規化したポアンカレ写像、下の反復持ち上げ、共役のノルム]\label{def:maps}
+\leanhead{\lean{normalizedPoincare}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{New/Reduction/ShortAndEnough.lean:205、New/Determinant/Chain/NormOfChain.lean:94、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:400}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\mathcal{P}$ を、源の保型形式を、$Y_0$ の上の保型形式に移す線形写像（\textbf{ポアンカレ写像}）とする。$s \in \bar{\mathsf G}$ について
+\[
+  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = c_B\cdot c_{\mathrm{ss}}^{-1}\cdot\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}\varphi .
+\]
+$c_{\mathrm{ss}} \in \mathbb{C}^\times$ はシーソー恒等式の定数（\ref{sec:step-seesaw}）、$c_B \in \mathbb{Q}_{>0}$ は割り切れ方の分だけ割る定数（\ref{sec:step-cB}）。
+\item $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ を、下の列 $Y_0 \to Y_1 \to \cdots \to Y_m$ に沿って、テータ持ち上げを $m$ 回合成した線形写像（ひねり無し）とする。行き先は、定値の空間 $Y_m$ の上の代数的保型形式の空間。
+\item $Y_m$ の上の代数的保型形式 $\eta$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\|\eta\|_\sigma^2$ を、$\eta$ の値（有限個の点での、ワイル加群のベクトル）に $\sigma$ を当ててから取ったノルムの二乗の和とする。
+\end{enumerate}
+\end{definition}
+
+\subsection{定理}
+
+\begin{theorem}[A(a)：短い保型形式]\label{thm:Aa}
+\leanhead{\lean{span_short_integralRamified_eq_top}}{New/Reduction/ShortAndEnough.lean:246}
+$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が\textbf{短い}とは、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_\sigma^2 \;\le\; \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr)
+\]
+が成り立つこととする。このとき、短い源の保型形式は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る：
+\[
+  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \varphi \text{ は短い}\bigr\} = \mathcal{A}_X^{\mathrm{ram}} .
+\]
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{言っていること}：整で、しかも、目標の側へ送って持ち上げたものが小さい、という源の保型形式が、空間を張るだけある。
+\item \textbf{上界の中身は、右辺の指数}である。$\mathrm{main}$ は、下界（定理 C）にも同じ形で現れて、最後に打ち消す。残る $-m\cdot\mathrm{rem}$ が、主不等式の左辺になる。
+\item \textbf{測るのは、$\varphi$ そのものではない。}$\varphi$ を $s\mathfrak{p}$ で目標の側へ送り、下の列で $Y_m$ まで持ち上げたものの、すべての共役のノルムである（図~\ref{fig:square} の、下へ行ってから右へ行く道）。
+\end{itemize}
+
+\section{証明の方針}\label{sec:plan}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\lean{span_short_integralRamified_eq_top}、\src{New/Reduction/ShortAndEnough.lean}）は、Lean の証明の本文を読んだ。下の段 1〜7 は、その証明が引く定理を、順に並べたものである。それぞれの定理の主張は Lean と照らしてあるが、証明の中身は、読んだ所と読んでいない所がある（各段に書く）。}}
+
+\subsection{一言で}
+
+\begin{enumerate}[leftmargin=*]
+\item 測りたいのは、図~\ref{fig:square} の「下へ行ってから右へ行ったもの」のノルムである。下の列は、定値でない群を通るので、持ち上げは積分で、直接は計算できない。
+\item \textbf{シーソー恒等式}：それは、「右へ行ってから下へ行ったもの」（$\varphi$ を上の列で $X_m$ まで持ち上げ、$Y_m$ に制限したもの）に等しい。
+\item 上の列は、全部定値である。持ち上げは、\textbf{テータ関数の jet（微分）を成分とする行列}を、ベクトルに掛けて足したものになる。
+\item 行列一つの大きさは、jet の大きさの評価 ① で抑えられる。抑える量は、\textbf{ヤング図形 $\kappa_X$ の行についての和} $\sum s_\infty(\text{行の長さ})$ である。
+\item $X_m$ から $Y_m$ へは、テータ持ち上げではなく、\textbf{制限}である。ここで、長い行の分だけ、レベル $N$ のべきで割る。
+\item 以上を掛け合わせると、ノルムの二乗の対数は、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + (\text{誤差})$ 以下になる。
+\item 最後の $2\sum_p\mathrm{gain}_p\log p$ は、$s\mathfrak{p}$ の定義に入れてある定数 $c_B$ が、ちょうど打ち消す。
+\end{enumerate}
+
+\subsection{段 1：値が小さい形式で張る}\label{sec:step-span}
+
+\begin{theorem}[値が短い形式が張る]\label{thm:span}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/UpperBound/Size/ShortColumns.lean:1037}
+$\mathcal{A}_X^{\mathrm{ram}}$ は、\textbf{値が $\exp\bigl(fa(\log b)^3\bigr)$-短い}形式で張られる。ここで、$\varphi$ の値が $B$-短いとは、$\varphi$ が整で、すべての点 $g$ とすべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\varphi(g)$ に $\sigma$ を当てたベクトルのノルムの二乗が $B$ 以下であること。
+\end{theorem}
+これは、源の側だけの話で、持ち上げは出てこない。定値の群の上の保型形式の空間が、整で、すべての共役が小さい基底を持つ、という主張である（主張を読んだ。証明は読んでいない）。以下は、こういう $\varphi$ を一つ取って、それが定理の意味で短いことを示す。
+
+\subsection{段 2：シーソー恒等式で、上の列に置き換える}\label{sec:step-seesaw}
+
+\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
+\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:739、New/Reduction/ShortAndEnough.lean:216}
+定数 $c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、次が成り立つ。ひねり $\psi$ ごとに、有限個の「平行移動の組」$\mathbf{x}$ についての係数 $\mathbf{c}(\mathbf{x}) \in \mathbb{C}$ があり、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
+\[
+  \Theta_\psi\bigl(\mathcal{P}\varphi\bigr) \;=\; c_{\mathrm{ss}}\cdot\mathrm{compositeLift}_{\psi,\mathbf{c}}(\varphi) .
+\]
+右辺の $\mathrm{compositeLift}_{\psi,\mathbf{c}}(\varphi)$ は、$\varphi$ を上の列 $X_0 \to \cdots \to X_m$ で持ち上げ（各段のシュワルツ関数は、$\mathbf{x}$ で決まる真空の平行移動。それを係数 $\mathbf{c}(\mathbf{x})$ で足す）、$Y_m$ に制限したものである。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 定理 A(a) で使うのは、$\psi = 1$ の場合だけである。
+\item $s\mathfrak{p}$ の定義の $c_{\mathrm{ss}}^{-1}$ は、この定数を消すためのものである：$\Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi) = \mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)$。
+\item $c_{\mathrm{ss}}$ と $\mathbf{c}$ は、存在の主張から取り出したもので、式では与えられていない。
+\item 証明は、$Y_j = X_j \oplus$（反対角の部分）という分解と、ベッセル周期を、下の列に沿って一段ずつ運ぶ議論による（注釈による。本文は読んでいない）。
+\end{itemize}
+
+\subsection{段 3：上の列の持ち上げは、jet の行列の積の有限和}\label{sec:step-expand}
+
+上の列は、どの空間も定値である。定値の群の上では、テータ持ち上げは、有限個の点についての和で書ける。
+\begin{itemize}[leftmargin=*]
+\item \textbf{一本の持ち上げ} $X_j \to X_{j+1}$：$\varphi$ の値（ワイル加群 $V_j$ のベクトル）に、行列 $\mathrm{jetMap}_j(\phi) : V_j \to V_{j+1}$ を掛けて、有限個の点について足したもの。$\phi$ はシュワルツ関数。
+\item \textbf{行列の成分は jet}：$\mathrm{jetMap}_j(\phi)$ の成分は、$\phi$ のテータ関数のテイラー級数を、ヤング図形 $\kappa_X$ で決まる多項式（シューア行列の成分）で微分して、$0$ での値を取ったものである。
+\item \textbf{$m$ 本の合成}：値は、$m$ 個の行列の積を $\varphi$ の値に掛けたものの、有限和になる（\lean{chainCombination_eq_sum}、\lean{IsChainDatum.expandedChainDatum_spec}。主張を読んだ）。
+\end{itemize}
+ここまでは等式である。評価したい値は、「$\varphi$ の値を係数とする、jet の $m$ 個の積の、有限和」になった。
+
+\textbf{ヤング図形 $\kappa_X$。}上の列の $m$ 本の持ち上げは、どれも同じヤング図形 $\kappa_X$ を使う。素点 $\tau$ ごとに、列の本数で決まっている：
+\begin{itemize}[leftmargin=*,nosep]
+\item 高さ $1$ の列が、a-place では $a$ 本、ほかでは $0$ 本。
+\item 高さ $k$ の列が、約 $w(\tau)$ 本。
+\item 高さ $n_1, n_2, \dots$ の列が、それぞれ少数（$\Delta - (t + 1)$ 本。$\Delta = 2r^8$）。
+\end{itemize}
+空間 $X_j$（階数 $n_j$）の上では、このうち、高さが $n_j$ 未満の列だけが見える。
+\begin{itemize}[leftmargin=*]
+\item \textbf{源 $X_0$（階数 $k$）では}、見えるのは高さ $1$ の列だけである。a-place で、長さ $a$ の行が一本（\textbf{長い行}）。ほかの素点では、何も無い。
+\item \textbf{一本持ち上げて $X_1$ では}、高さ $k$ の列が見えるようになる。上から $k$ 本の行が、約 $w(\tau)$ だけ長くなる（\textbf{短い行}。各素点に $k$ 本）。a-place の第 $0$ 行は、長さ $a +$ 約 $w(\tau)$ になる。
+\item \textbf{その先の持ち上げでは}、高さ $n_j$ の列が見えるようになり、どの行も、少しずつ（$\Delta - (t + 1)$ ずつ）長くなる。
+\end{itemize}
+つまり、ヤング図形が持ち上げのたびに取り替わるのではなく、同じ図形の、より高い列までが、順に見えてくる。主な行は、最初の持ち上げで出そろう：a-place の長い行一本と、各素点の短い行 $k$ 本である。
+
+\subsection{段 4：行列一つの大きさ（jet の評価 ①）}\label{sec:step-size}
+
+\begin{theorem}[持ち上げ一本の大きさ]\label{thm:onekernel}
+\leanhead{\lean{sqrt_weylNormSq_jetMap_le}}{New/UpperBound/Size/ArchimedeanSize.lean:203}
+$j < m$ とする。持ち上げ $X_j \to X_{j+1}$ の行列 $\mathrm{jetMap}_j(\phi)$（$\phi$ は、真空を平行移動したシュワルツ関数）は、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、ベクトルの（$\sigma$ を当てた）ノルムを、高々
+\[
+  \exp\Bigl(x^{50} + \tfrac12\sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr)\Bigr)
+\]
+倍にする。$\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの、素点 $\tau$ の第 $i$ 行の長さ。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item これは、jet の大きさの評価 ①（テータ関数の、シューア行列の成分による微分の、すべての共役の大きさの上界）を、この行列に当てたものである。
+\item \textbf{行についての和になる理由}：行列の成分の多項式は、行ごとに決まった次数（行の長さ）を持つ。$\ell$ 階の微分の大きさが $s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ で、行ごとに足される。
+\item $m$ 本について足すと、長い行と短い行の分が残る：
+\[
+  \sum_{j < m}\sum_{\tau}\sum_{i}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + (\text{誤差})
+\]
+（\lean{sum_rowSizeSum_le}。証明の本文を読んだ）。
+\end{itemize}
+
+\subsection{段 5：$X_m$ から $Y_m$ へは、制限}\label{sec:step-restrict}
+
+$Y_m$ は、$X_m$ より階数が一つ小さい定値の空間で、$X_m$ の最後の基底を除いた部分と同一視する。$X_m$ の上の保型形式を、$Y_m$ の上の保型形式に移す写像は、テータ持ち上げではなく、次の三つを続けたものである（\lean{restrictToY}）。
+\begin{enumerate}[nosep]
+\item 小さい群の点での値を取る（$h \mapsto \varphi(\mathrm{diag}(h, 1))$）。
+\item 値を、$Y_m$ の重さ $\kappa_Y$ の表現へ移す（整数成分の行列を掛ける。大きい群の表現を、小さい群に制限したときの成分を取り出す）。
+\item 数 $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ を掛ける。$\pi_N$ は $\pi_N\bar\pi_N = N$ となる整数、$n_\tau$ は、a-place で約 $a$、ほかで小さい数。
+\end{enumerate}
+\begin{theorem}[制限で、長い行の分だけ得をする]\label{thm:restrict}
+\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Divisibility/ChainValuation.lean:365、New/Foundation/Objects/Weights.lean:651}
+制限は、すべての共役のノルムの二乗を、高々
+\[
+  \exp\bigl(x^{70}\bigr)\cdot N^{-(\#\Phi_a\cdot a\, -\, fm\Delta/2)}
+\]
+倍にする。
+\end{theorem}
+$Y_m$ の重さには、高さ $1$ の列が無い。つまり、\textbf{長い行は、$Y_m$ に制限すると消える}。消えた箱一つにつき、$\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $N^{-a}$ 倍になる。
+
+\subsection{段 6：掛け合わせる}\label{sec:step-combine}
+
+段 3〜5 を合わせると、$\mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)$ のノルムの二乗の対数は
+\[
+  (\varphi \text{ の値の大きさ}) \;+\; m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty\bigl(w(\tau)\bigr)\Bigr) \;-\; \#\Phi_a\,a\log N \;+\; (\text{誤差})
+\]
+以下になる。誤差は、各段の点の数、係数 $\mathbf{c}$ の大きさ、行の余りの分で、どれも $fa(\log b)^3$ 程度に収まる。
+
+これを、主な量で書き直す。使うのは、次の不等式である。
+\begin{theorem}[レベル $N$ が、長い行の大きさを、期待値にそろえる]\label{thm:level}
+\leanhead{\lean{chainSize_sub_le}}{New/UpperBound/Size/ArchimedeanSize.lean:317}
+\[
+  m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N
+  \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + 32fa\log b .
+\]
+$p$ は、$K$ で分解しない小さい素数を動く。$\mathrm{gain}_p$ は、素数 $p$ での割り切れ方の目安で、$2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau}s_{\mathrm{fin}}(w(\tau), \tau)$。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{短い行}の分：$m\,k\sum_\tau s_\infty(w(\tau))$ は、$\mathrm{main} + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ に等しい（main の定義）。
+\item \textbf{長い行}の分：$m\,s_\infty(a) - a\log N$ は、素数の和の期待値 $m\,s_{\mathrm{main}}$ とほぼ等しい。そうなるように、レベル $N$ が選んである。$m\,s_{\mathrm{main}} = m\,s_{\mathrm{fin}}(a, \tau) - m\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ で、後ろの項を a-place について足したものが $m\cdot\mathrm{rem}$ である。
+\end{itemize}
+結果が、次の定理である。
+\begin{theorem}[合成持ち上げの大きさ]\label{thm:compsize}
+\leanhead{\lean{weylNormSq_compositeLift_le}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:104}
+$\varphi$ の値が $e^B$-短いなら、すべての $\sigma$ と、すべての点で
+\[
+  \bigl\|\sigma\bigl(\mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + fa(\log b)^3\Bigr) .
+\]
+\end{theorem}
+（証明の本文を読んだ。段 3〜5 の因子を掛け、上の不等式を入れ、誤差をまとめる。）
+
+\subsection{段 7：定数 $c_B$ が、割り切れ方の分を消す}\label{sec:step-cB}
+
+段 6 の右辺には、$\mathrm{main} - m\cdot\mathrm{rem}$ のほかに、$2\sum_p\mathrm{gain}_p\log p$ が残っている。これは、大きさの評価だけでは消えない。ここで、$s\mathfrak{p}$ の定義に入れてある定数
+\[
+  c_B = \prod_p p^{-g_p},\qquad g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor
+\]
+が効く（$\mathrm{err}_p \ge 0$ は、素数ごとの小さい損）。
+\begin{itemize}[leftmargin=*]
+\item $s\mathfrak{p}\,\varphi$ は、$c_B$ 倍してあるので、ノルムの二乗は $c_B^2$ 倍になる。$\log c_B \le -\sum_p\mathrm{gain}_p\log p + (\text{誤差})$ なので（\lean{log_invGainFactor_le}）、$2\sum_p\mathrm{gain}_p\log p$ が、ちょうど打ち消される。
+\item 有限群の元 $s$ と冪等元 $e_0$ を掛ける分（$\#\bar{\mathsf G}\,e_0\,s$）は、誤差 $x^{99}$ で済む（\lean{normSqAt_goodProjTranslate_le}）。
+\item 残った誤差は、合わせて $\mathrm{loss} = fa(\log b)^4$ 以下である。
+\end{itemize}
+これで、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ が出る。
+
+\textbf{$c_B$ で割ってよい理由は、定理 A(a) の中には無い。}定理 A(a) は、大きさだけの主張なので、勝手な小さい数を掛ければ、いくらでも小さくできる。意味があるのは、$c_B$ で割っても、$s\mathfrak{p}\,\varphi$ が\textbf{整のまま}だからである。それが、もう一つの定理 A(b) で、持ち上げた形式が、素数 $p$ ごとに $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れること（jet の割り切れ方の評価 ③）を使う。
+\begin{itemize}[leftmargin=*]
+\item 定理 A(a)：$c_B$ を掛けたので、小さい。使うのは、大きさの評価 ① と、$c_B$ の大きさだけ。
+\item 定理 A(b)：$c_B$ を掛けても、整。使うのは、割り切れ方の評価 ③。
+\end{itemize}
+\interp 同じ形式を、無限素点（大きさ）と有限素点（割り切れ方）の両方で測り、有限素点で余っている分 $c_B$ を、大きさの側に回している。
+
+\subsection{方針のまとめと、確かめたこと}
+
+\begin{center}\small
+\begin{tabular}{@{}llp{0.42\linewidth}@{}}
+\toprule
+段 & 使う定理（Lean） & 指数に入る量 \\
+\midrule
+1 & \lean{span_isShort_ramifiedSourceForm_eq_top} & $\varphi$ の値の大きさ $fa(\log b)^3$ \\
+2 & \lean{exists_lowerChain_poincare_eq} & （等式。下の列を、上の列に置き換える） \\
+3 & \lean{chainCombination_eq_sum} & （等式。jet の行列の積の有限和） \\
+4 & \lean{sqrt_weylNormSq_jetMap_le} & $\sum s_\infty(\text{行の長さ})$：長い行 $m\,\#\Phi_a\,s_\infty(a)$、短い行 $m\,k\sum_\tau s_\infty(w(\tau))$ \\
+5 & \lean{weylNormSq_restrictToY_le} & $-\#\Phi_a\,a\log N$ \\
+6 & \lean{chainSize_sub_le}、\lean{weylNormSq_compositeLift_le} & $\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ に書き直す \\
+7 & \lean{log_invGainFactor_le} & $-2\sum_p\mathrm{gain}_p\log p$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{最初の見取り図との違い。}この文書を書く前の見取り図は、「下へ行ってから右へ行ったものを、右へ行ってから下へ行くことで計算する。上の列では、一歩ごとに jet の話が出る。最後に $X_m$ から $Y_m$ へ行って、ノルムを計算すると、右辺で抑えられる」というものだった。Lean と照らすと、骨組みはそのとおりで、次の三点が補いである。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$X_m$ から $Y_m$ へは、テータ持ち上げではなく、制限}である（段 5）。そこで、長い行の分だけ、$N$ のべきで割る。右辺に rem が出るのは、この割り算と、長い行の大きさ $s_\infty(a)$ の釣り合いからである。
+\item \textbf{ヤング図形は、一歩ごとに行が一本ずつ増えるのではない。}源では長い行一本だけが見え、最初の持ち上げで、短い行 $k$ 本が出そろい、その後は、どの行も少しずつ長くなる（段 3）。
+\item \textbf{ノルムの計算だけでは、右辺にならない。}大きさの評価から出るのは、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ で、余分な項がある。それを消すのは、$s\mathfrak{p}$ の定義の中の定数 $c_B$ で、$c_B$ で割ってよいことは、別の定理 A(b)（割り切れ方）が保証する（段 7）。main の中の $-s_{\mathrm{fin}}$ は、この $c_B$ から来る。
+\end{enumerate}
+
+\textbf{確かめていない所。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 段 1（値が短い形式が張る）と、段 2（シーソー恒等式）の、証明の中身。
+\item 段 4 の、jet の評価 ① そのものの証明。
+\item 係数 $\mathbf{c}$ の大きさの条件と、点の数の評価の、正確な値。
+\end{itemize}
+
+\section{これから書くこと}
+
+方針の各段を、定義から書く。順は、まだ決めていない。候補：
+\begin{itemize}[leftmargin=*,nosep]
+\item データ $D$ と、主な量（重さ $w$、a-place、レベル $N$ の選び方）。
+\item 定値の群の上の代数的保型形式、ヤング図形とワイル加群、テータ持ち上げが jet の行列になること。
+\item シーソー恒等式（ポアンカレ写像、ベッセル周期）。
+\item jet の大きさの評価 ①。
+\item 制限と、レベル $N$。
+\item 定数 $c_B$ と、定理 A(b)。
+\end{itemize}
+
+\end{document}

@@ -12,7 +12,7 @@
 ED="${1:-grh-snapshot}"; URL="$2"
 T=study/tools; OUT=study/site
 mkdir -p "$OUT"
-for d in mainproof endgame-grh; do
+for d in mainproof endgame-grh theoremA; do
   PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ || exit 1
 done
-echo "作った：$OUT/mainproof、$OUT/endgame-grh（入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"
+echo "作った：$OUT/mainproof、$OUT/endgame-grh、$OUT/theoremA（入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"

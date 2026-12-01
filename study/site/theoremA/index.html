@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</a><ol><li><a href="sec-goal.html" class=""><span class="no">1</span>目標の定理</a></li><li><a href="sec-plan.html" class=""><span class="no">2</span>証明の方針</a></li><li><a href="s-3.html" class=""><span class="no">3</span>これから書くこと</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1>定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</h1><p class="crumb">Naoya Umezaki 、 Claude　2026年12月1日から　<a href="../notes/theoremA.pdf">PDF 版</a></p><div class="center">
+<p class="note">この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。</p>
+</div>
+<h2 id=""><span class="secno" data-lv="0"></span> この文書について</h2>
+<p>Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、<strong>定理 A(a) 一つ</strong>に絞って、主張と、証明の骨組みを書く。証明の全体（主不等式、四つの定理 A(a)・A(b)・B・C）は、別の文書「主不等式の証明」にある。そちらは長くなったので、議論の雰囲気をつかむために、この文書では、一つの定理を、必要な定義だけを置いて、最初から書き直す。</p>
+<ul>
+<li><p><strong>注意。</strong>grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。</p></li>
+<li><p><strong>版。</strong>Lean の宣言の名前と場所は、リファクタリング中の版（印 <code>snap-20261201-3</code>）のもの。</p></li>
+<li><p><strong>確かさ。</strong>定理と定義は、Lean の主張と照らしてある（別の文書「主不等式の証明」で確かめたものを、ここに写した）。証明の説明は、どこまで Lean の本文を読んだかを、その場に書く。「<strong>解釈</strong>（推測を含む）：」の所は、書き手の理解で、Lean で確かめたものではない。</p></li>
+<li><p><strong>いまの範囲。</strong>この版は、定義、定理の主張、証明の方針までである。方針の各段の中身は、これから書き足す。</p></li>
+</ul>
+<div class="toc"><h3>目次</h3><ol><li><a href="sec-goal.html">1　目標の定理</a><ol><li><a href="s-1-1.html">1.1　登場するもの</a></li><li><a href="s-1-2.html">1.2　最小限の定義</a></li><li><a href="s-1-3.html">1.3　定理</a></li></ol></li><li><a href="sec-plan.html">2　証明の方針</a><ol><li><a href="s-2-1.html">2.1　一言で</a></li><li><a href="sec-step-span.html">2.2　段 1：値が小さい形式で張る</a></li><li><a href="sec-step-seesaw.html">2.3　段 2：シーソー恒等式で、上の列に置き換える</a></li><li><a href="sec-step-expand.html">2.4　段 3：上の列の持ち上げは、jet の行列の積の有限和</a></li><li><a href="sec-step-size.html">2.5　段 4：行列一つの大きさ（jet の評価 ①）</a></li><li><a href="sec-step-restrict.html">2.6　段 5：<span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> へは、制限</a></li><li><a href="sec-step-combine.html">2.7　段 6：掛け合わせる</a></li><li><a href="sec-step-cB.html">2.8　段 7：定数 <span class="math inline">\(c_B\)</span> が、割り切れ方の分を消す</a></li><li><a href="s-2-9.html">2.9　方針のまとめと、確かめたこと</a></li></ol></li><li><a href="s-3.html">3　これから書くこと</a><ol></ol></li></ol></div>
+<div class="pager"><span></span><span><a href="sec-goal.html">1 目標の定理 →</a></span></div></main></div></body></html>
