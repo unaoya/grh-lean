@@ -4769,6 +4769,83 @@ $I$ を有限集合とし、$i \in I$ ごとに、核の入力の列 $\phi_i = (
 \item 文献（Lean の注釈による）：既知の結果。Gross（Algebraic modular forms、Israel J.\ Math.\ 113、1999）、Kashiwara--Vergne（1978）、Howe（Transcending classical invariant theory、JAMS 2、1989）。Lean での置き場所は Lib。
 \end{itemize}
 
+\subsubsection{証明の骨組み：なぜ、核の成分が jet なのか}\label{sec:whyjet}
+
+定理~\ref{thm:rowjet} (a) と定理~\ref{thm:istheta} の証明を読んで、段に分ける。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この小節で読んだ範囲。}証明の本文を読んだ：\src{Lib/Weil/CompactLift/DefiniteThetaLift.lean} の全部、\src{Lib/Weil/CompactLift/ThetaKernelDefs.lean} の後半（\lean{dotProduct_schurJet_mulVec} から \lean{thetaKernel} まで）、\src{Lib/Weil/ThetaExpansions/ThetaJets.lean} の \lean{Space.jetSeries} と \lean{Space.jet_jetSeries_eq_theta}。主張だけ読んだ：\lean{Space.taylor_line_eq_subst_jetSeries}（証明は冒頭の注釈まで）、\lean{IsHalfEdge}、\lean{IsEdge}、\lean{ParamsCorrespond.isEdge_jointHarmonic}、\lean{integral_mul_eq_classIntegral_toAlgFormFun}。読んでいない：結合調和多項式が辺になることの証明（\src{Lib/DiscreteSeries/Theta/} の一連のファイル。ハウの双対性にあたる部分）、無限素点と有限素点の作用を分ける補題 \lean{pairWeil_integrated_all} の証明。}}
+
+記号。$V = \mathrm{Hom}(E^n, E^{n'})$、$z = (z_\tau)$ は無限素点ごとの $n' \times n$ 行列、$S_\kappa(z)$ はシューア行列、$B = $ \lean{boxes}~$\kappa$~$n'$。フォック模型のベクトルは $z$ の多項式で、$Q \otimes \phi$ は、無限素点の成分が $Q$、有限の成分が $\phi$ のシュワルツ関数（\lean{integrated}）。余ベクトル $A$ とベクトル $\xi$ について
+\[
+  P_{A,\xi}(z) \;=\; A^{\mathsf T}S_\kappa(z)\,\xi
+\]
+と書く（\lean{schurCoeffPoly}）。$P_{i'i}$ は、$A$、$\xi$ が座標ベクトルの場合である。
+
+\textbf{段 0：jet は、テータ汎関数の値である（定義）。}
+\begin{lemma}[jet は、多項式を付けたテータ汎関数]\label{th:lem:jettheta}
+\leanhead{\lean{Space.jetSeries}、\lean{Space.jet_jetSeries_eq_theta}、\lean{dotProduct_schurJet_mulVec}}{Lib/Weil/ThetaExpansions/ThetaJets.lean:81、Lib/Weil/ThetaExpansions/ThetaJets.lean:91、Lib/Weil/CompactLift/ThetaKernelDefs.lean:220}
+$\mathrm{jetSeries}(a)\,\phi$ は、定義により、単項式 $z^\alpha$ の係数が
+\[
+  \frac{a^{|\alpha|}}{\alpha!}\cdot\theta\bigl(z^\alpha \otimes \phi\bigr)
+\]
+のべき級数である。だから、どんな多項式 $Q$ についても
+\[
+  \mathrm{jet}\bigl(Q,\ \mathrm{jetSeries}(a)\,\phi\bigr) \;=\; \theta\bigl(Q(a\,\cdot) \otimes \phi\bigr),
+  \qquad
+  A^{\mathsf T}\,\mathrm{schurJet}_\kappa\bigl(\mathrm{jetSeries}(a)\,\phi\bigr)\,\xi \;=\; \theta\bigl(P_{A,\xi}(a\,\cdot)\otimes\phi\bigr) .
+\]
+\end{lemma}
+\begin{itemize}[leftmargin=*]
+\item 証明は、定義を開くだけである（$\mathrm{jet}$ の側の $\alpha!$ と、係数の $1/\alpha!$ が消える。証明の本文を読んだ）。
+\item つまり、Lean の「jet」は、最初から「無限素点の成分を多項式に取り替えたテータ汎関数の値」として\textbf{定義}してある。微分は、定義には出てこない。
+\item これが本当に微分であること——$\mathrm{jetSeries}(a)\,\phi$ が、テータ関数 $y \mapsto \theta(\varrho(y)\phi)\,e^{|y|^2/2}$（\lean{entireTheta}）を $a$ 倍の変数で見たものの、$0$ でのテイラー級数であること——は、別の補題 \lean{Space.taylor_line_eq_subst_jetSeries} である（主張を読んだ。符号がすべて $+1$ で、$\phi$ が有限部分に入るとき。原点を通る直線ごとの主張）。証明の冒頭の注釈によれば、直線の上でテータ関数を $t \mapsto \int e^{tL(w)}g(w)\,dw$（$L$ は共役線形な形式）と書き、$k$ 階の微分 $\int L(w)^k g(w)\,dw$ を jet と比べる。
+\item \interp フォック模型では、多項式 $Q$ を掛けることと、テータ関数を $Q(\partial)$ で微分することが、同じものになる。段 0 の二つの補題は、その二つの面である。
+\end{itemize}
+
+\textbf{段 1：無限素点の群は、$P_{A,\xi}$ に、ワイル加群の表現で働く。}
+\begin{lemma}[シューア行列の成分への、無限素点の作用]\label{th:lem:realschur}
+\leanhead{\lean{realPairWeil_schurCoeffPoly}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:245}
+\lean{IsLiftWeight} の下で、$x \in G_\infty(E^n)$、$y \in G_\infty(E^{n'})$ について
+\[
+  \omega_\infty(x, y)\,P_{A,\xi} \;=\; P_{A',\xi'},\qquad
+  A' = A\cdot\mathrm{rep}_{\kappa, e_a}(y^{-1}),\quad \xi' = \mathrm{rep}_{\kappa, e}(x)\,\xi .
+\]
+$\mathrm{rep}$ は、共役を付けたワイル加群の表現（\lean{conjWeylRep}）。
+\end{lemma}
+証明（本文を読んだ）：無限素点の作用は、フォック模型では、変数の取り替え $z \mapsto y^{\mathsf T}z\,x^{\mathsf T}$ と、$\det x$、$\det y$ のべきである（\lean{realPairWeil_polyVector}）。シューア行列は積を積に移す：$S_\kappa(zg) = \prod_\tau(\det g_\tau)^{\kappa_\tau(n)}\cdot S_\kappa(z)S_\kappa(g)$（\lean{schur_mul_right}）。この $\det$ のべき $\kappa_\tau(n)$ が、重さの条件 $e_\tau = e_{b,\tau} + \kappa_\tau(n)$（定義~\ref{def:liftweight}）の出どころである。
+
+\textbf{段 2：テータ関数は、jet の行列の行列係数。}段 0 と段 1 を合わせ、無限素点と有限素点の作用を分けると（\lean{theta_pairWeil_schurCoeffPoly}。証明の本文を読んだ）、
+\[
+  c^{B}\cdot\theta\Bigl(\omega\bigl((x, g), (y, h)\bigr)(P_{A,\xi}\otimes\phi)\Bigr)
+  \;=\; A\cdot\mathrm{rep}_{\kappa,e_a}(y^{-1})\;\mathrm{jetMap}\bigl(\omega_f(g, h)\phi\bigr)\;\mathrm{rep}_{\kappa,e}(x)\,\xi .
+\]
+$c^B$ は、$P_{A,\xi}$ が $B$ 次の斉次式であること（定理~\ref{thm:rowjet} (b)）から出る。
+
+\textbf{段 3：核の同変性。}段 2 の式で、$(x,g)$、$(y,h)$ を有理点 $\gamma$、$\gamma'$ にする。左辺は、テータ汎関数が有理点で不変なので、$(1,1)$ での値と同じである。すべての $A$ について成り立つので、$\mathrm{jetMap}$ の同変性が出る（例~\ref{ex:thetakernel} の後の説明と同じ）。
+
+\textbf{段 4：調和多項式での解析的な持ち上げは、代数的な持ち上げの定数倍}（\lean{lift_ofAlgForm_eq_smul}。証明の本文を読んだ）。
+\begin{enumerate}[label=(\roman*)]
+\item 結合調和多項式（\lean{jointHarmonic}）は、最高ウェイトのベクトル $v^+$、$v'^+$ についての $P_{A,\xi}$ の定数倍である：$\beta\cdot P_{v'^+G,\,v^+} = \mathrm{jointHarmonic}$（\lean{jointHarmonicSchurCoeff_spec}。$G$ はワイル加群のグラム行列）。理由：$P_{v'^+G,\,v^+}$ は、行と列を大きい順に並べた、左上の小行列式のべきの積 $\prod_p\det(M_p)^{\kappa(p)}$ で、これも結合最高ウェイトのベクトルである。そういうベクトルは定数倍を除いて一つ（\lean{IsMatch.eq_smul_matchingScalar}）。定数 $\beta$ は、一点での値を比べて決める。
+\item だから、$\Theta(x, g) = \theta(\omega((x,g),(y,z))(\mathrm{jointHarmonic}\otimes\phi))$ は、段 2 により、$x$ については $\mathrm{rep}_{\kappa,e}(x)v^+$ の行列係数である。
+\item $G_\infty(E^n)$ はコンパクトなので、$x$ についての積分は、$\varphi$ の値のベクトルを取り出す（シューアの直交関係。因子 $1/\dim V_{\kappa,e}$）。有限の部分の積分は、類の上の和になる（因子 $1/[K_0 : K\cap K_0]$）。これが \lean{integral_mul_eq_classIntegral_toAlgFormFun}（主張を読んだ）。
+\item 残った類の上の和が、代数的な持ち上げ $\mathrm{lift}_k(\phi)\varphi$ の値である。
+\end{enumerate}
+Lean の注釈は、定数 $\beta$ を「$0$ かもしれない」と書いている。この定理は、定数が $0$ でないことは主張していない。
+
+\textbf{段 5：一般の多項式 $Q$ と一次形式 $t$}（\lean{isThetaLift_thetaKernel}。証明の本文を読んだ）。
+\begin{enumerate}[label=(\roman*)]
+\item 主張は $t$ について線形である。一次形式の全体は、最高ウェイトの係数 $\langle v^+, \mathrm{rep}(x)\,\cdot\,\rangle$ の平行移動で張られる（ワイル加群が既約であること。\lean{span_gramForm_highestVector_comp_eq_top}）。だから、$t$ がその形の場合に示せばよい。$x$ は、$Q$ の側に移せる。
+\item どんなフォックの多項式 $v$ についても、台がコンパクトな連続関数 $\alpha$ が $G_\infty(E^{n'})$ の上にあって、「$v$ での持ち上げ $=$ 調和多項式での持ち上げの、$\alpha$ での畳み込み」となる（\lean{IsEdge} の条件 \lean{exists_lift_eq_realConv}。結合調和多項式が \lean{IsEdge} を満たすことは \lean{ParamsCorrespond.isEdge_jointHarmonic}）。
+\item 段 4 で、調和多項式での持ち上げを代数的な持ち上げに取り替える。$t'$ は、$\alpha$ と段 4 の定数を掛けた最高ウェイトの係数を、$G_\infty(E^{n'})$ の上で積分したものである。
+\end{enumerate}
+(ii) が、Lean の注釈の言う「ハウの $(GL_{n'}, GL_n)$ 双対性の帰結」にあたる所で、証明は \src{Lib/DiscreteSeries/Theta/} にある（読んでいない）。$\alpha$ は存在の形で、$t'$ が式で与えられないのは、このためである。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{まとめ}（\interp）：「核の成分が jet」には、三つの層がある。(1) 定義：jet は、多項式を付けたテータ汎関数の値（段 0）。(2) それが、テータ関数の微分であること（テイラー級数の補題）。(3) それで作った類の上の和が、テータ積分であること（段 1〜5）。証明の評価 ①〜④ が使うのは (1) と (2) で、(3) は、上界でシーソー恒等式を使うため、下界で内積の公式を使うために要る。
+\item \textbf{階乗との関係}：$\mathrm{jetSeries}$ の係数の $1/\alpha!$ と、$\mathrm{jet}$ の $\alpha!$ が、段 0 で消える。\ref{sec:factorial} の「階乗の出どころは、微分の対」は、この二つの正規化の話である。
+\item \textbf{置き場所}：段 0 の定義と、段 1〜5 は Lib。テイラー級数の補題 \lean{Space.taylor_line_eq_subst_jetSeries} は New（\src{New/Derivatives/Vacuum/TightFrames.lean}）にあり、Lib の \lean{Space.jetSeries} の注釈が、それを引いている。
+\end{itemize}
+
 \subsubsection{次数付きの空間、ベッセル群、周期の移り方}\label{sec:bessel}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義（\lean{Grading}、\lean{Grading.besselGroup}、\lean{Grading.sourceFn}）は本文を読んだ。定理は主張と注釈を読んだだけで、証明の中身は読んでいない。}}
@@ -7932,8 +8009,7 @@ $\gamma_{\mathrm{tr}}$、$\beta_0$ を、定理~\ref{br:thm:shortspan} の写し
 この文書は、宣言の主張と注釈を読んで整理したもので、証明の中身は読んでいない所が多い。本文で「読んでいない」「確かめていない」とした所を、章ごとに並べる。「\interp」とした所は、どれも確かめていない。
 \subsection{テータ持ち上げ（\ref{ch:theta} 章）}
 \begin{itemize}[leftmargin=*,nosep]
-\item 核の成分が jet になることの証明（フォック模型の計算）。
-\item 代数的な持ち上げが解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の証明。
+\item 核の成分が jet になること、代数的な持ち上げがテータ持ち上げを計算していること（定理~\ref{thm:istheta}）は、\ref{sec:whyjet} で証明の骨組みを読んだ。残り：結合調和多項式が辺（\lean{IsEdge}）になることの証明（ハウの双対性にあたる部分）、テイラー級数の補題の証明の中身、段 4 の定数 $\beta$ が $0$ でないかどうか。
 \item 次数付きの空間、ベッセル周期、周期の移り方（\ref{sec:bessel}）。ファイルの注釈と宣言の名前だけを読んだ。
 \item 下の列の空間 $Y_j$ の符号の正確な値。$Y_{m-1}$ のグラム行列が単位行列になる、という勘定。
 \item ヤング図形 $\kappa_X$ の列の本数（高さ $k$ の列、間隔 $\Delta$ の列）が、なぜその値なのか。

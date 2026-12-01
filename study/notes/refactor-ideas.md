@@ -724,3 +724,10 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 人が決めた：内積はペーターソン、切り出す作用素は冪等元、略記 `Space.LevelForm` は置く。いまやる分は、refactor-handoff.md の依頼にある。
 
 **67　将来に残したもの。**(a) 重さの型の正規化（(κ, e) ↦ l が単射になるようにする。`IsLiftWeight` での κ の共有と絡む）。(b) 混合符号の離散系列のパラメータ（各場所で binom(p+q, p) 通りの符号の並び）を一つの型に。個数は文献からで、Lean では確かめていない。(c) 類の上の和の内積を持つ型（`LevelPlaces.LevelForm` 23 ファイル 78 回、`DescentPair.FormV` 25 ファイル 241 回）を、共通の型に移す。関係は B_K = [K₀:K]·dim(W)·ペーターソン（調査の報告による）。p 進的に効く定数なので、高さの主張がすべて変わる。(d) K の一般の型の等型成分：やらない（得るものが少ない）。
+
+### 2026-12-01 の追記：「核の成分が jet」の証明を読んで出た候補（文書の `sec:whyjet`）
+
+**68　テイラー級数の補題の置き場所。**`Space.taylor_line_eq_subst_jetSeries`（`jetSeries` が、テータ関数のテイラー級数であること）は、一般の事実だが New（`New/Derivatives/Vacuum/TightFrames.lean`）にあり、Lib の `Space.jetSeries` の注釈が、上にある New の補題を引いている。Lib の `ThetaExpansions/ThetaJets.lean` の隣（組み替えの案では ThetaFunction）へ移す候補。使っている補題（`entireTheta_eq_integral`、`projReal_eq_self_of_mem_finitePart`）の置き場所は、確かめていない。機械的。
+
+**69　`lift_ofAlgForm_eq_smul` の定数が 0 でないこと。**注釈は「possibly zero」。`jointHarmonicSchurCoeff` は式で定義してあるが、0 でないことの主張は、このファイルには無い（`IsMatch.eval_matchingPoint_ne_zero` が近い。使えるかは確かめていない）。0 でないと言えれば、「代数的な持ち上げ＝テータ持ち上げ」が、存在の `t'` を通さずに、定数倍の等式として述べられる。数学の中身に踏み込む。
+
