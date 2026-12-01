@@ -459,6 +459,25 @@
 - 代数の模型を使う 128 件（`formTranslation`、`algFormRep` など）は、対象外のまま。
 - ほかの分（入口と略記、分岐するソースの形式、比較の補題）と同じファイルを触るので、順番と分け方は監視が決める。
 
+### 依頼：代数的保型形式の二つの模型を一つにする（空間も、作用も）（2026-12-01、人が決めた）
+
+**いまの形**（`Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean`）
+
+- 一般：`Space.AlgebraicForm V κ`（定値の空間 V、重さ κ : `Weight` は列の本数と det のべきの組）と、作用 `Space.formTranslation V κ`（定義。`simps` 付き）。
+- 標準空間：`AlgForm n κ e` と、作用 `algFormRep κ e`（どちらも略記。`SmoothForm`、`smoothFormRep` を直接引く）。
+- 二つを結ぶのは `algForm_eq_algebraicForm : AlgForm n κ.1 κ.2 = (stdSpace E n).AlgebraicForm κ := rfl` だけ。作用のほうは、結ぶ主張が無い。片方がもう片方の特別な場合であることが、コードから見えない。
+
+**頼むこと**（人の言葉：「やりましょう。作用の方もちゃんとやりましょう」）
+
+1. 一般の `V.AlgebraicForm κ` と `V.formTranslation κ` を本体にする。
+2. `AlgForm n κ e` は、V に標準空間、重さに (κ, e) を渡した略記にする。
+3. **作用も同じにする。**`algFormRep κ e` を、`(stdSpace E n).formTranslation (κ, e)` の略記にする（または、二つの作用が同じ一つの定義を引く形にする）。自動で付く補題（`simps`）の違いで通らなくなる証明は、直す。
+4. 短い名前 `AlgForm`、`algFormRep` は残してよい（New の証明は標準空間の上で進む）。利用側の署名は、通るかぎり変えない。
+
+**範囲**：定義は Lib にあるので、Lib も New も対象。使われている回数（文字列で数えた目安）：`AlgForm` Lib 116・New 167、`algFormRep` Lib 26・New 179、`AlgebraicForm` Lib 138・New 53、`formTranslation` Lib 145・New 29。
+
+**止まる所**：主張の数学的な中身が変わる所（係数、内積、レベル）があれば、直さずに知らせる。量が見込みより大きく膨らむ場合も、途中で知らせる。核の入口の分（解析の模型）とは別の話で、解析の模型と代数の模型を一つにすることは、頼んでいない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
