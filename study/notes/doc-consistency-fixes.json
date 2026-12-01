@@ -1,0 +1,2730 @@
+[
+ {
+  "id": "A-L167-phi",
+  "kind": "記号",
+  "old": "$\\theta(f) = \\sum_{x \\in V(F)} f(x)$",
+  "new": "$\\theta(\\phi) = \\sum_{x \\in V(F)} \\phi(x)$",
+  "why": "シュワルツ関数は小文字 ϕ（writing-style 4 節 6a、4a 節）。f は無限素点の個数とぶつかる（付録 A [1] L167）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L169-data",
+  "kind": "用語",
+  "old": "テータ持ち上げは、局所のデータの積を、大域の一つの保型形式にする装置である。",
+  "new": "テータ持ち上げは、局所のシュワルツ関数の積を、大域の一つの保型形式にする装置である。",
+  "why": "「データ」は構造体だけに使う（4a 節）。テータ核に入れるのはシュワルツ関数（付録 A [2] L169）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L202-CP",
+  "kind": "体裁",
+  "old": "\\[\n  C_P = C_{\\mathrm{vac}} + (2d + 6) + q_0 + \\bigl|\\gamma - \\mathrm{Re}\\,\\tfrac{L'}{L}(1, \\chi_K)\\bigr| + \\sum_{\\zeta}\\bigl|\\log|\\Phi_{q_0}'(\\zeta)|\\bigr| .\n\\]",
+  "new": "\\begin{align*}\n  C_P &= C_{\\mathrm{vac}} + (2d + 6) + q_0\\\\\n  &\\quad + \\bigl|\\gamma - \\mathrm{Re}\\,\\tfrac{L'}{L}(1, \\chi_K)\\bigr| + \\sum_{\\zeta}\\bigl|\\log|\\Phi_{q_0}'(\\zeta)|\\bigr| .\n\\end{align*}",
+  "why": "長い別行立てを二行に分ける（writing-style 8.1、付録 A [6] L202）。式は変えていない。",
+  "checked": ""
+ },
+ {
+  "id": "A-L251-Nminus",
+  "kind": "体裁",
+  "old": "\\[\n  \\log N_- \\le \\log N \\le \\log N_- + \\sqrt{\\log b},\\qquad N_- = \\bar w^{\\,m}\\Bigl(\\frac{M\\cdot\\mathrm{rd}_E}{2\\pi}\\Bigr)^{m-1}b^{-15/2}\n\\]\n",
+  "new": "\\[\n  \\log N_- \\le \\log N \\le \\log N_- + \\sqrt{\\log b} .\n\\]\nここで\n\\[\n  N_- = \\bar w^{\\,m}\\Bigl(\\frac{M\\cdot\\mathrm{rd}_E}{2\\pi}\\Bigr)^{m-1}b^{-15/2}\n\\]\n",
+  "why": "式の中で N_- を定義していたので、定義を別の式に出す（writing-style 8.1、付録 A [6] L251）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L276-k",
+  "kind": "記号",
+  "old": "証明の中の誤差は $f\\,a\\,(\\log b)^k$ の形で",
+  "new": "証明の中の誤差は $f\\,a\\,(\\log b)^{O(1)}$ の形で",
+  "why": "k は源の階数（同じ定義の中で k = r + 1 − m）。一般のべきに k を使わない（付録 A [1] L276）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L315-sinf",
+  "kind": "体裁",
+  "old": "\\[\n  s_\\infty(j) = \\log j! + j\\log\\frac{M}{\\Omega},\\qquad M = p_0p_1,\\quad \\Omega = \\exp\\Bigl(\\gamma - \\mathrm{Re}\\,\\frac{L'}{L}(1, \\chi_K)\\Bigr)\\cdot\\frac{2\\pi}{\\mathrm{rd}_E}\n\\]\n",
+  "new": "\\[\n  s_\\infty(j) = \\log j! + j\\log\\frac{M}{\\Omega} .\n\\]\nここで $M = p_0p_1$ は主レベル、\n\\[\n  \\Omega = \\exp\\Bigl(\\gamma - \\mathrm{Re}\\,\\frac{L'}{L}(1, \\chi_K)\\Bigr)\\cdot\\frac{2\\pi}{\\mathrm{rd}_E}\n\\]\n",
+  "why": "別行立ての式の中に定義の条件（M、Ω）を並べていたので、式の外に出す（writing-style 8.1、付録 A [6] L313）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L388-e1display",
+  "kind": "体裁",
+  "old": "\\[\n  \\bigl\\|\\sigma\\bigl(\\mathrm{schurJet}_\\kappa(F)\\,\\xi\\bigr)\\bigr\\|^2\n  \\;\\le\\; C^2\\cdot\\prod_{\\tau, i}",
+  "new": "\\begin{align*}\n  &\\bigl\\|\\sigma\\bigl(\\mathrm{schurJet}_\\kappa(F)\\,\\xi\\bigr)\\bigr\\|^2\\\\\n  &\\qquad\\le\\; C^2\\cdot\\prod_{\\tau, i}",
+  "why": "長い別行立てを二行に分ける（付録 A [6] L396）。対になる閉じの直しは A-L388-e1display-end。",
+  "checked": ""
+ },
+ {
+  "id": "A-L388-e1display-end",
+  "kind": "体裁",
+  "old": "\\Bigr)^{\\ell_{\\tau, i}}\\Bigr)\\cdot\\|\\sigma\\xi\\|^2\n\\]",
+  "new": "\\Bigr)^{\\ell_{\\tau, i}}\\Bigr)\\cdot\\|\\sigma\\xi\\|^2\n\\end{align*}",
+  "why": "A-L388-e1display の閉じ（\\] を \\end{align*} に）。二つは必ず一緒に当てる。",
+  "checked": ""
+ },
+ {
+  "id": "A-L398-gal",
+  "kind": "内容",
+  "old": "$|\\mathrm{jetScale}|^2 = 1/\\Omega$ は、\\textbf{どの共役についても}成り立つ",
+  "new": "$|\\mathrm{jetScale}|^2 = 1/\\Omega$ は、\\textbf{$K$ を固定するどの共役 $\\sigma \\in \\mathrm{Gal}(\\mathbb{C}/K)$ についても}成り立つ",
+  "why": "「どの共役」は Aut ℂ 全体と読めるが、引いている補題は Gal(ℂ/K) の元についての主張（付録 A [5] L405）。",
+  "checked": "grh-snapshot/src/New/Derivatives/Vacuum/IntegralVacuum.lean:590 norm_gal_periodFactor_div_mul_areaScale_sq の引数は {σ : Gal(ℂ/K P)}。結論は ‖σ (P.periodFactor s) / Ω * P.areaScale‖ ^ 2 = (P.bigOmega s)⁻¹。"
+ },
+ {
+  "id": "A-L404-jetScale",
+  "kind": "数",
+  "old": "Lean で $\\mathrm{jetScale}$ を直接使う宣言（$55$ 個）を見ると",
+  "new": "Lean で $\\mathrm{jetScale}$ を直接使う宣言（$54$ 個。印 \\texttt{snap-20261201-2}。すべて New）を見ると",
+  "why": "報告 2.1 節：今の数は 54（印なしだった）。",
+  "checked": "depgraph（Graph('grh-snapshot')）で New.Parameters.jetScale の直接の利用者を数え直した：54（UpperBound 22、OneLift 17、Derivatives 11、Determinant 4。すべて New）。"
+ },
+ {
+  "id": "A-L431-kappa",
+  "kind": "記号",
+  "old": "ヤング図形 $\\kappa$（$\\kappa(\\tau, h)$ は素点 $\\tau$ での高さ $h$ の列の本数）",
+  "new": "ヤング図形 $\\kappa$（$\\kappa_\\tau(h)$ は素点 $\\tau$ での高さ $h$ の列の本数）",
+  "why": "同じもの（素点 τ の高さ h の列の本数）を κ(τ, h) と κ_τ(h) の二通りに書いていた。主張 2（定理 thm:claim2）の κ_τ(h) に揃える（報告 1.3 節、付録 A [1] L438）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L432-kappa",
+  "kind": "記号",
+  "old": "\\[ \\ell_{\\tau,i} = \\sum_{i < h < n'}\\kappa(\\tau, h) \\]",
+  "new": "\\[ \\ell_{\\tau,i} = \\sum_{i < h < n'}\\kappa_\\tau(h) \\]",
+  "why": "A-L431-kappa と同じ（κ_τ(h) に揃える）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L448-kappa",
+  "kind": "記号",
+  "old": "（両端を除く）の列は無く、$e(\\tau) = e_2(\\tau) + \\kappa(\\tau, n)$。\n\\item $\\xi$ は",
+  "new": "（両端を除く）の列は無く、$e(\\tau) = e_2(\\tau) + \\kappa_\\tau(n)$。\n\\item $\\xi$ は",
+  "why": "A-L431-kappa と同じ（κ_τ(h) に揃える。報告 1.3 節の 455）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L474-k",
+  "kind": "記号",
+  "old": "$\\times$ 平行移動 $\\times$ 有限の点 $k$ でのヴェイユ作用素」で、スカラーの共役は絶対値 $1$（\\lean{norm_map_pairChar}）、上界は平行移動の点と $k$ によらない",
+  "new": "$\\times$ 平行移動 $\\times$ 有限の点での群の元によるヴェイユ作用素」で、スカラーの共役は絶対値 $1$（\\lean{norm_map_pairChar}）、上界は平行移動の点にも、その群の元にもよらない",
+  "why": "k は源の階数（k = r + 1 − m）とぶつかる（付録 A [1] L481）。一度しか使わないので、文字を置かずに言葉で書く。",
+  "checked": ""
+ },
+ {
+  "id": "A-L500-r",
+  "kind": "記号",
+  "old": "一般の組については、$r$ の上からの評価は無い（下からだけ）。",
+  "new": "一般の組については、$r_{\\mathsf{p}}$ の上からの評価は無い（下からだけ）。",
+  "why": "直前の定理 thm:e2 の量は r_𝗉。r だけでは目標の階数 r とぶつかる（付録 A [1] L507）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L571-Delta",
+  "kind": "記号",
+  "old": "素点 $\\tau$ の、高さ $h_j < n'$ の列 $j$ について、$\\Delta_{\\tau, j}(z)$ を、行列 $z_\\tau y_\\tau$ の、詰め方 $i'$ が列 $j$ に入れた $h_j$ 個の行と、最初の $h_j$ 個の列からなる小行列式とする。多項式\n\\[\n  P_y(z) = \\prod_{\\tau \\in \\Phi}\\ \\prod_{j}\\Delta_{\\tau, j}(z)\n\\]\n（$j$ は素点 $\\tau$ の、高さ $n'$ 未満の列を動く）を、変数 $z_{\\tau, b, a}$ についての微分作用素と見る",
+  "new": "素点 $\\tau$ の、高さ $h_c < n'$ の列 $c$ について、$\\Delta_{\\tau, c}(z)$ を、行列 $z_\\tau y_\\tau$ の、詰め方 $i'$ が列 $c$ に入れた $h_c$ 個の行と、最初の $h_c$ 個の列からなる小行列式とする。多項式\n\\[\n  P_y(z) = \\prod_{\\tau \\in \\Phi}\\ \\prod_{c}\\Delta_{\\tau, c}(z)\n\\]\n（$c$ は素点 $\\tau$ の、高さ $n'$ 未満の列を動く）を、変数 $z_{\\tau, \\beta, \\alpha}$ についての微分作用素と見る",
+  "why": "同じ定理の周りで j が、ヤング図形の列の番号と、持ち上げの番号（すぐ後の「j+1 本目の持ち上げ」）の両方だった。列の添字を c に（付録 A [1] L578）。変数の添字 a、b は尺度 a = xb、b とぶつかるので、ch:young の schurJet の変数 z_{τ,β,α} に揃える（L582）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L598-jth",
+  "kind": "用語",
+  "old": "上界では、この定理を、列の $j$ 本目の持ち上げ（$n = n_j$、$n' = n_{j+1}$、$\\kappa = $ ヤング図形 $\\kappa_X$）に当てはめる。",
+  "new": "上界では、この定理を、持ち上げの列の $j+1$ 本目の持ち上げ $X_j \\to X_{j+1}$（$n = n_j$、$n' = n_{j+1}$、$\\kappa = $ ヤング図形 $\\kappa_X$）に当てはめる。",
+  "why": "同じ持ち上げ X_j → X_{j+1} を、ここでは j 本目、定義 def:collision の (3) と主張 3 では j+1 本目と呼んでいた。「列」もヤング図形の列と紛れる（付録 A [4] L605、報告 6.1 節）。",
+  "checked": "Lean の chainChar の注釈は「lift j of a chain」で、ひねり ϑ^j を掛け、j は LiftIndex（1 ≤ j ≤ m）を動く（New/Foundation/Fields/LevelAndTwists.lean:382、MFoldTwist の注釈）。文書の thm:mainpairrow も「j 本目（1 ≤ j ≤ m）」。したがって X_j → X_{j+1} は j+1 本目。"
+ },
+ {
+  "id": "A-L617-divb",
+  "kind": "体裁",
+  "old": "\\[\n  \\mathrm{divisibilityBound}(p, j, S) = D_p\\bigl(\\kappa_X^{S}, n'\\bigr) + \\gamma_p\\cdot\\bigl(\\mathrm{box}_{n'}(\\kappa_X) - \\mathrm{box}_{n'}(\\kappa_X^{S})\\bigr) - \\epsilon_{p,n'}\n\\]",
+  "new": "\\begin{align*}\n  \\mathrm{divisibilityBound}(p, j, S) &= D_p\\bigl(\\kappa_X^{S}, n'\\bigr)\\\\\n  &\\quad + \\gamma_p\\cdot\\bigl(\\mathrm{box}_{n'}(\\kappa_X) - \\mathrm{box}_{n'}(\\kappa_X^{S})\\bigr) - \\epsilon_{p,n'}\n\\end{align*}",
+  "why": "長い別行立てを二行に分ける（付録 A [6] L624）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L627-claim3",
+  "kind": "体裁",
+  "old": "\\[\n  \\mathrm{divisibilityBound}(p, j, S) \\;\\ge\\; \\frac{\\mathrm{gain}_p}{m} - \\mathrm{collisionSum}_p(S) + v(\\pi_p)\\,\\#(\\Phi_a \\cap S)\\,\\frac{a}{x_1} - \\frac{fa(\\log b)^2}{mp}\n\\]",
+  "new": "\\begin{align*}\n  &\\mathrm{divisibilityBound}(p, j, S)\\\\\n  &\\qquad\\ge\\; \\frac{\\mathrm{gain}_p}{m} - \\mathrm{collisionSum}_p(S) + v(\\pi_p)\\,\\#(\\Phi_a \\cap S)\\,\\frac{a}{x_1} - \\frac{fa(\\log b)^2}{mp}\n\\end{align*}",
+  "why": "長い別行立てを二行に分ける（付録 A [6] L634）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L656-o",
+  "kind": "記号",
+  "old": "\\item 衝突がすべて $e \\ge o$ で起きるなら、",
+  "new": "\\item 自然数 $o$ について、衝突がすべて $e \\ge o$ で起きるなら、",
+  "why": "o が説明なしに出ていた（付録 A [1] L660）。",
+  "checked": "grh-snapshot/src/New/UpperBound/Divisibility/JetExponent.lean:145 lemma collisionSum_le {S : Finset D.Φ} {o : ℕ}。o は任意の自然数の引数。"
+ },
+ {
+  "id": "A-L665-stamp",
+  "kind": "数",
+  "old": "衝突に関わる定義を直接使う宣言は、次のとおりである（印 \\texttt{snap-20261129-6}）。",
+  "new": "衝突に関わる定義を直接使う宣言は、次のとおりである（印 \\texttt{snap-20261201-2}）。",
+  "why": "報告 2.1 節：今の印で数え直した。変わったのは divisibilityBound だけ（A-L674-divb）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L674-divb",
+  "kind": "数",
+  "old": "整除性の下界 & \\lean{divisibilityBound} & $6$ &",
+  "new": "整除性の下界 & \\lean{divisibilityBound} & $10$ &",
+  "why": "報告 2.1 節：6 → 10。",
+  "checked": "depgraph の直接の利用者：IsCollision 9（Divisibility 8、Size 1）、collisionSum 8、divisibilityBound 10、IsExceptional 16、collisionExponent 6、o₀ 22（Divisibility 21、Size 1）。すべて New/UpperBound/Divisibility と Size にあり、表の後の文は今も正しい。"
+ },
+ {
+  "id": "A-L718-ref",
+  "kind": "参照",
+  "old": "$w(\\tau)$ と $w(\\tau) + x^{42}$ の間にあるからである（定義~\\ref{def:pair}）。",
+  "new": "$w(\\tau)$ と $w(\\tau) + x^{42}$ の間にあるからである（定理~\\ref{thm:mainpairrow}）。",
+  "why": "def:pair にこの条件は無い。主な組の行の長さが w(τ) と w(τ) + x^{42} の間にあることは thm:mainpairrow（付録 A [4] L725、報告 4.5 節）。",
+  "checked": "文書の thm:mainpairrow（主な組の行は、短い）の主張が w(τ) ≤ ℓ_τ ≤ w(τ) + x^{42}。Lean は CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc。"
+ },
+ {
+  "id": "A-L784-identity",
+  "kind": "体裁",
+  "old": "\\[\n  \\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p \\;=\\; m\\,\\#\\Phi_a\\,s_{\\mathrm{main}} + mk\\sum_\\tau s_\\infty(w(\\tau))\n\\]",
+  "new": "\\begin{align*}\n  &\\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p\\\\\n  &\\qquad=\\; m\\,\\#\\Phi_a\\,s_{\\mathrm{main}} + mk\\sum_\\tau s_\\infty(w(\\tau))\n\\end{align*}",
+  "why": "長い別行立てを二行に分ける（付録 A [6] L791）。",
+  "checked": ""
+ },
+ {
+  "id": "A-L790-hshort",
+  "kind": "参照",
+  "old": "これが定理 A(a) の指数 $\\mathrm{main} - m\\cdot\\mathrm{rem} + fa(\\log b)^4$ である。",
+  "new": "これが、短い源の保型形式の上界 $h_{\\mathrm{short}} = \\mathrm{main} - m\\cdot\\mathrm{rem} + fa(\\log b)^4$（定義~\\ref{goal:def:short}。定理 A(a) はこの上界で述べてある）である。",
+  "why": "今の定理 A(a)（ub:thm:Aa）は張ることの主張で、指数は goal:def:short の h_short に置いてある（付録 A [4] L797、報告 4.5 節）。",
+  "checked": "文書の goal:def:short（h_short = main − m·rem + fa(log b)^4）。Lean に名前の付いた宣言は無く、定理 A(a) の主張と star_inequality の証明の局所定義 short に同じ式がある（同じ所の断り書き）。"
+ },
+ {
+  "id": "A-L820-stamp",
+  "kind": "断り",
+  "old": "a-place も rem も一度も出てこない（検索で確かめた）。",
+  "new": "a-place も rem も一度も出てこない（印 \\texttt{snap-20261201-2} で、検索で確かめた）。",
+  "why": "印が書いてなかった（付録 A [3] L827）。今の印で確かめ直した。",
+  "checked": "grh-snapshot/src/New/Determinant、New/OneLift、New/Congruences に aPlaces、totalRemainder を含むファイルは無い（grep）。"
+ },
+ {
+  "id": "A-L850-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{Data.X}、\\lean{stdSpace}}{",
+  "new": "\\leanhead{\\lean{Data.X}、\\lean{stdSpace}、\\lean{card_X}}{",
+  "why": "宣言が 2 つで場所が 3 つ（3 つ目の New/UpperBound/Objects/Columns.lean:689 は本文が引く card_X の場所）。宣言を足して数を合わせる（報告に無い。範囲 A の点検で見つけた）。",
+  "checked": "depgraph：New.Data.card_X は New/UpperBound/Objects/Columns.lean:689。Data.X は LabelsAndIndexTypes（注釈の始まり 229）、stdSpace は Lib/Adelic/Unitary/Defs（注釈の始まり 560）。行番号は fill_leanhead.py で直す種類。"
+ },
+ {
+  "id": "A-L967-twist",
+  "kind": "数",
+  "old": "ひねりの型を直接使う宣言は約 $960$ 個で、下界の反復持ち上げと補助の保型形式（\\src{New/Determinant}）に約 $380$、一本の持ち上げと $L$ 値（\\src{New/OneLift}）に約 $200$、上界（\\src{New/UpperBound}）に約 $210$、良いひねりの存在（\\src{New/Congruences}）に約 $110$ である（HTML の節「ひねりの位置」）。",
+  "new": "ひねりの型（\\lean{TameChar}、\\lean{Twist}、\\lean{MFoldTwist}）のどれかを直接使う宣言は、型そのものを除いて $969$ 個で（印 \\texttt{snap-20261201-2}）、下界の反復持ち上げと補助の保型形式（\\src{New/Determinant}）に $408$、一本の持ち上げと $L$ 値（\\src{New/OneLift}）に $196$、上界（\\src{New/UpperBound}）に $214$、良いひねりの存在（\\src{New/Congruences}）に $116$、定義（\\src{New/Foundation}）に $26$、\\src{New/Reduction} に $9$ である（HTML の節「ひねりの位置」と同じ数え方）。",
+  "why": "報告 2.1 節：印なしの概数で、四つの和 900 と 960 の差（Foundation と Reduction）が書いてなかった。",
+  "checked": "depgraph で、study/tools/twist-position.json の芯（New.Data.TameChar、Twist、MFoldTwist）の直接の利用者の和集合から芯を除いて数えた：969（Determinant 408、UpperBound 214、OneLift 196、Congruences 116、Foundation 26、Reduction 9）。"
+ },
+ {
+  "id": "A-L976-pair",
+  "kind": "数",
+  "old": "\\textbf{使われる範囲}（印 \\texttt{snap-20261201-1} の依存のデータ）。組を使うのは、下界（定理 C）の側だけである。上界（定理 A(a)、A(b)）と定理 B は、組に依存しない。Lean の \\lean{CriticalPair} を直接使う宣言は $172$ 個（全体は約 $28{,}600$ 個）で、置き場所は、組の持ち上げと $L$ 値（\\textsf{New/OneLift/HeckeValues}、\\textsf{TwistRatios}。$79$ 個）、下の反復持ち上げと補助の形式の四角形（\\textsf{New/Determinant}。$40$ 個）、良いひねりの存在（\\textsf{New/Congruences}。$40$ 個）、定義（\\textsf{New/Foundation}。$11$ 個）、比較の作用素（$2$ 個）である。",
+  "new": "\\textbf{使われる範囲}（印 \\texttt{snap-20261201-2} の依存のグラフ）。組を使うのは、下界（定理 C）の側だけである。上界（定理 A(a)、A(b)）と定理 B は、組に依存しない。Lean の \\lean{CriticalPair} を直接使う宣言は $174$ 個（全体は $28{,}650$ 個）で、置き場所は、組の持ち上げと $L$ 値（\\textsf{New/OneLift/HeckeValues} に $53$ 個、\\textsf{TwistRatios} に $24$ 個）、下の反復持ち上げと補助の形式の四角形（\\textsf{New/Determinant}。$31$ 個）、良いひねりの存在（\\textsf{New/Congruences}。$40$ 個）、定義（\\textsf{New/Foundation}。$24$ 個）、比較の作用素（$2$ 個）である。",
+  "why": "報告 2.1 節：古い印の数を今の印で数え直した。「依存のデータ」は構造体ではないので「依存のグラフ」に（報告 6.1 節）。",
+  "checked": "depgraph：New.Data.CriticalPair の直接の利用者 174（HeckeValues 53、Selmer 30、TwistRatios 24、Foundation.Fields 24、Determinant.Chain 20、Determinant.Twist 7、FitTwistsExist 6、AuxiliaryForms 4、GaloisRepresentations 4、ComparisonOperator 2）。節点の総数 28,650。span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms の閉包に CriticalPair は入らず、integral_forms_long の閉包には入る（「下界の側だけ」は今も正しい）。"
+ },
+ {
+  "id": "B-1029-weight",
+  "kind": "体裁",
+  "old": "「指標の重さ $= -(\\text{行の長さ} + \\lfloor 2z/2\\rfloor)$」という関係が要る（Lean の \\lean{LValueData} の条件。持ち上げの重さの条件、定義~\\ref{def:liftweight} の場合）。",
+  "new": "「指標の重さ $= -(\\ell_\\tau + \\lfloor n/2\\rfloor)$」（$n$ は行き先の階数）という関係が要る（Lean の \\lean{LValueData} の条件。持ち上げの重さの条件、定義~\\ref{def:liftweight} の場合）。組では $n = 2z$ なので、$\\lfloor n/2\\rfloor = z$ である。",
+  "why": "式の中の日本語（\\text{行の長さ}）を ℓ_τ に。⌊2z/2⌋ は一般の n の式を組に読み替え損ねた形なので、一般の式と組の場合を分けて書く（付録 B [1][6] L1036）。",
+  "checked": "LValueData.hasWeight（CharacterLift.lean:110）：u1Char の重さは -(rowLength τ + ⌊card n / 2⌋)。"
+ },
+ {
+  "id": "B-1052-ismainpair-line",
+  "kind": "leanhead",
+  "old": "New/Foundation/Fields/CriticalPairs.lean:146、New/Determinant/Twist/FitTwists.lean:112",
+  "new": "New/Foundation/Fields/CriticalPairs.lean:149、New/Determinant/Twist/FitTwists.lean:112",
+  "why": ":146 は IsRamified の注釈の中の行で、IsMainPair を指していない（7.1 節 1、4.3 節）。--refresh は前後 15 行に名前があれば触らないので、道具では直らない。隣の IsRamified :143 と同じく注釈の始まり（depgraph の line）に合わせた。宣言の行（155）にするかは行番号の方針による。",
+  "checked": "grh-snapshot：IsMainPair の注釈の始まりは 149（depgraph）、structure の行は 155。146 は IsRamified の注釈。"
+ },
+ {
+  "id": "B-1064-t",
+  "kind": "記号",
+  "old": "重さが $-n\\Delta$、点が $z = t = 5r$ の組を",
+  "new": "重さが $-n\\Delta$、点が $z = 5r$（Lean では \\texttt{D.t}）の組を",
+  "why": "t は 1 章で Ḡ の有限部分集合にも使う。5r の別名 t を外せば、1 章の中の t は部分集合だけになる（1.3 節、付録 B [1] L1071）。",
+  "checked": "quotientPair（CriticalPairs.lean:186）の z := D.t、AdmissibleData.lean:211 で t := 5 * D.r。"
+ },
+ {
+  "id": "B-1089-Ap",
+  "kind": "記号",
+  "old": "本物の $L$ 値との関係（$L^{\\mathrm{alg}}(z, \\nu\\psi) = A\\cdot L^S(z, \\nu\\psi)$、$A$ は $\\psi$ によらない定数）",
+  "new": "本物の $L$ 値との関係（$L^{\\mathrm{alg}}(z, \\nu\\psi) = A_{\\mathsf{p}}\\cdot L^{S_0 \\cup Q}(z, \\nu\\psi)$、$A_{\\mathsf{p}}$ は $\\psi$ によらない定数）",
+  "why": "同じ定義の後ろの表で A を「尺度を掛けた組の持ち上げ」にも使う。引く先の定理 thm:normL (a) の書き方 A_𝗉·L^{S_0∪Q}(z, νψ) に揃える（付録 B [1] L1096）。def:Lvalue の比が (νψ)^{-1} で書いてあることとの関係（3.3 節）は触らない。",
+  "checked": "thm:normL (a) は ‖φ̂_ψ‖²/N(Q)^{2z−1} = A_𝗉·L^{S_0∪Q}(z, νψ)。L^alg の定義（algPart、CharacterLiftNorm.lean:103）は ‖normalizedPairLift‖²/normQ^(card n − 1) で、左辺と同じ。"
+ },
+ {
+  "id": "B-1119-exchange-table",
+  "kind": "内容",
+  "old": "$L$ 値の比を抑える所 & \\ref{ch:goodtwists} 章 \\\\",
+  "new": "$L$ 値の比を抑える所 & \\ref{ch:goodtwists} 章（$z = 1$ の組の比の補間に、交換の恒等式を使う。\\ref{gt:sec:measure}） \\\\",
+  "why": "表は ch:exchange を「反復持ち上げと、補助の持ち上げ」の行にだけ置く。交換の恒等式は良いひねりでも使う（4.1 節 1126）。gt:sec:measure の位置づけに合わせて一言足す。",
+  "checked": "gt:sec:measure（文書）：z = 1 の測度は detPeriod から作り、その補題 detPeriodComparisonConstant_spec の証明が最初の交換 Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one を使う（報告 2.7 節：detPeriodComparisonConstant_spec の閉包に Determinant/Exchange の宣言 287）。"
+ },
+ {
+  "id": "B-1143-H",
+  "kind": "記号",
+  "old": "組からは \\lean{CriticalPair.lValueData}（$H$、$\\psi$ を取る）",
+  "new": "組からは \\lean{CriticalPair.lValueData}（階数の条件 \\lean{HasLiftRank} と $\\psi$ を取る）",
+  "why": "H は文書で定義していない Lean の引数名（付録 B [1] L1150）。",
+  "checked": "CharacterLiftNorm.lean:74：variable (H : p.HasLiftRank n) (ϑ : D.TameChar)。lValueData と normalizedPairLift はこの H、ϑ を取る。"
+ },
+ {
+  "id": "B-1145-H",
+  "kind": "記号",
+  "old": "\\lean{CriticalPair.normalizedPairLift}（$H$、$\\psi$ を取る）",
+  "new": "\\lean{CriticalPair.normalizedPairLift}（階数の条件 \\lean{HasLiftRank} と $\\psi$ を取る）",
+  "why": "同上（付録 B [1] L1152）。",
+  "checked": "同上。"
+ },
+ {
+  "id": "B-1169-data",
+  "kind": "用語",
+  "old": "同じ宣言 \\lean{CriticalPair.normalizedPairLift}（データが違う）",
+  "new": "同じ宣言 \\lean{CriticalPair.normalizedPairLift}（持ち上げのデータが違う）",
+  "why": "何のデータかを書く（writing-style 4a、付録 B [2] L1176）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1170-detperiod",
+  "kind": "内容",
+  "old": "別の物。$z = 1$ では組の持ち上げが定義されない（$z \\ge 2$）ので、同じ役目をする \\\\",
+  "new": "別の物。$z = 1$ では組の持ち上げが定義されない（$z \\ge 2$）ので、同じ役目をする。良いひねりの証明では、交換の恒等式（最初の交換）を通して $L$ 値に結ばれる（\\ref{gt:sec:measure}） \\\\",
+  "why": "detPeriod を「別の物」とだけ書き、交換の恒等式を通して良いひねりで使うことが無い（4.1 節 1177）。",
+  "checked": "gt:lem:detperiod（detPeriodComparisonConstant_spec、ClassSums.lean:171）の証明が最初の交換を階数 2 で使う（文書 gt:sec:measure。報告 2.7 節の依存の数え直しとも合う）。"
+ },
+ {
+  "id": "B-1172-data",
+  "kind": "用語",
+  "old": "同じ種類のデータについての定理。",
+  "new": "同じ種類の降下のデータについての定理。",
+  "why": "何のデータかを書く（付録 B [2] L1179）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1218-stage2",
+  "kind": "内容",
+  "old": "良いひねり：$L$ 値の比を、持ち上げのノルムとして扱う（段 2）。",
+  "new": "良いひねり：$L$ 値の比を、持ち上げのノルムとして扱う（段 2。$z \\ge 2$ の組。$z = 1$ では、行列式の核の周期と交換の恒等式で扱う。\\ref{gt:sec:measure}）。",
+  "why": "段 2 が L 値の比を扱うのは、z ≥ 2 で組の持ち上げのノルム、z = 1 で行列式の核の周期（4.1 節 6574 と同じ種類の古い位置づけ）。",
+  "checked": "gt:sec:measure（文書の段 2 の中の小節）：F_𝗉 は z ≥ 2 で integralAlgebraicPart、z = 1 で detPeriod から作る。"
+ },
+ {
+  "id": "B-1238-cP",
+  "kind": "体裁",
+  "old": "$c_P^{\\,n}$ は真空を整にする定数（\\ref{sec:intdata}）",
+  "new": "$c_P$ は真空を整にする定数（\\ref{sec:intdata}。$c_P^{\\,n}$ はその $n$ 乗）",
+  "why": "定数は c_P で、c_P^n はそのべき（付録 B [6] L1245）。",
+  "checked": "normalizedPairLift（CharacterLiftNorm.lean:95）は vacuumScale ^ card n を掛ける。"
+ },
+ {
+  "id": "B-1248-D",
+  "kind": "用語",
+  "old": "記号を並べる。$D$ はデータ、",
+  "new": "記号を並べる。$D$ は許容されるデータ、",
+  "why": "writing-style 4a：許容されるデータ D（付録 B [2] L1255）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1280-allowed",
+  "kind": "体裁",
+  "old": "  V_\\iota^{\\mathrm{int}} = \\{y \\in V : \\Theta_\\psi y \\in \\Lambda_{\\psi,\\iota}\\ \\ (\\psi \\in T,\\ \\psi \\text{ は } p \\text{ で許される})\\}.\n\\]\nこれは $V$ の $\\mathcal{O}_\\iota$ 部分加群である。",
+  "new": "  V_\\iota^{\\mathrm{int}} = \\{y \\in V : \\Theta_\\psi y \\in \\Lambda_{\\psi,\\iota}\\ \\ (\\psi \\in T_p)\\}.\n\\]\nここで $T_p \\subset T$ は、$p$ で許されるひねりの集合である。これは $V$ の $\\mathcal{O}_\\iota$ 部分加群である。",
+  "why": "式の中の日本語（付録 B [6] L1287）。許されるひねりの集合に記号 T_p を置いて、条件を式の外に出す（T_p は文書のほかの所で使っていない）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1292-order",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{CovolumeLe}、\\lean{IndexLe}}{New/Reduction/Lattices/TwistedLattice.lean:163, 271}",
+  "new": "\\leanhead{\\lean{CovolumeLe}、\\lean{IndexLe}}{New/Reduction/Lattices/TwistedLattice.lean:271, 163}",
+  "why": "宣言と場所の順が逆（5 節）。--refresh は前後 15 行にどれかの名前があれば触らないので、道具では直らない。",
+  "checked": "grh-snapshot：TwistedLattice.lean の def IndexLe は 163 行、def CovolumeLe は 271 行。"
+ },
+ {
+  "id": "B-1373-P",
+  "kind": "記号",
+  "old": "$\\mathcal{P} : \\mathcal{A}(X_0, \\kappa_X)^{K_X} \\to \\mathcal{A}(Y_0, \\varsigma)^{J_M}$ をポアンカレ写像",
+  "new": "$\\mathcal{P} : \\mathcal{A}_X \\to \\mathcal{A}(Y_0, \\varsigma)^{J_M}$ をポアンカレ写像",
+  "why": "同じ定義の中で源の空間を二通りに書いている。定義~def:targetforms で 𝒜_X = 𝒜(X_0, κ_X)^{K_X} と置いてある（付録 B [1] L1380）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1388-t",
+  "kind": "体裁",
+  "old": "$\\bar{\\mathsf G}$ の少数の元 $s \\in t$ による平行移動",
+  "new": "$\\bar{\\mathsf G}$ の少数の元からなる有限集合 $t$ の元 $s$ による平行移動",
+  "why": "t がここで初めて出るが未定義（付録 B [6] L1395）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1505-order",
+  "kind": "内容",
+  "old": "ただし、この条件を満たす候補があることそのものは、存在定理から取っている。",
+  "new": "ただし、部分集合を並べる列は、存在（\\lean{Finset.exists_list_nodup_eq}）から取っているので、$t$ は一通りには決まらない（\\ref{ch:thmB} 章の注意と同じ）。この条件を満たす候補があることそのものも、存在定理から取っている。",
+  "why": "1 章は並べ方を存在から取ることを書いていない。ch:thmB（「t は存在から取る」）の言い方が正確（3.1 節 5、付録 B [4] L1461）。",
+  "checked": "ShortAndEnough.lean:414 bestGoodTranslateSubset は与えられた列 order の中の argmax（式）。exists_le_finrank_iSup_range_normalizedPoincare の証明（467 行）で order を Finset.exists_list_nodup_eq（存在）から取る。候補 candidate は isSpread_goodPoincare.exists_few_le_finrank_iSup_range（存在定理）から。"
+ },
+ {
+  "id": "B-1553-display",
+  "kind": "体裁",
+  "old": "  \\#t\\cdot\\dim\\mathcal{A}_X^{\\mathrm{ram}}\\cdot 2fa(\\log b)^3 \\;\\le\\; 5\\,d_T\\log(1 + 2b^2)\\cdot 2fa(\\log b)^3 = d_T\\cdot\\mathrm{ipd} = \\delta\n\\]",
+  "new": "  \\begin{aligned}\n  \\#t\\cdot\\dim\\mathcal{A}_X^{\\mathrm{ram}}\\cdot 2fa(\\log b)^3 &\\le 5\\,d_T\\log(1 + 2b^2)\\cdot 2fa(\\log b)^3\\\\\n  &= d_T\\cdot\\mathrm{ipd} = \\delta\n  \\end{aligned}\n\\]",
+  "why": "長い別行立てを二行に分ける（付録 B [6] L1531。writing-style 8.1）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1571-input",
+  "kind": "参照",
+  "old": "（\\ref{sec:lbframe} の材料 2、定理~\\ref{br:thm:aux}。",
+  "new": "（\\ref{sec:lbframe} の入力 (IV)、定理~\\ref{br:thm:aux}。",
+  "why": "sec:lbframe に「材料 2」は無い。補助の保型形式は表の入力 (IV)（4.5 節、付録 B [4][5] L1540）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1571-cost",
+  "kind": "内容",
+  "old": "\\interp 補った分の費用（$n'\\cdot 2x_1^2b^2 \\le 8x_1^2d_T$）が、誤差 $d_T\\cdot\\mathrm{loss}$ に収まる、という勘定である（この勘定は筆者のもので、Lean の証明の中の数の扱いは確かめていない）。",
+  "new": "補った分の費用は $n'(2x_1^2b^2 + b) \\le d_T\\,b$（\\lean{mul_completion_cost_le}）で、$d_T\\,b \\le d_T\\cdot\\mathrm{loss}$ により、誤差に収まる（\\ref{sec:lbframe} の組み立て）。",
+  "why": "1 章は筆者の勘定「n'·2x_1²b² ≤ 8x_1²d_T」で「確かめていない」、下界の章は Lean を読んで n'(2x_1²b² + b) ≤ d_T b（3.1 節 6、4.2 節 1540）。下界の章に合わせ、断りを外す。",
+  "checked": "LongForms.lean:124 mul_completion_cost_le：(1 − 4/b²)d_T ≤ n、d_T = n + n' なら n'(2x₁²b² + b) ≤ d_T·b。248–252 行で d_T·b ≤ d_T·(f a (log b)^4)（le_of_hasLogBound）を使って誤差に吸収。loss = fa(log b)^4。"
+ },
+ {
+  "id": "B-1585-graph",
+  "kind": "数",
+  "old": "依存のデータで数えた（印 \\texttt{snap-20261201-1}。",
+  "new": "依存のグラフで数えた（印 \\texttt{snap-20261201-2}。",
+  "why": "「データ」を構造体以外に使わない（6.1 節）。印を今の印に（2.1 節：直接の依存は変わらない）。",
+  "checked": "depgraph（grh-snapshot）で star_inequality が直接使う宣言 97 個を見た：定理は span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms、integral_forms_long の四つ。scale_inequalities、le_constantBound、le_of_hasLogBound、HasLogBound.pos、mainAmount_nonneg、normSqAt_targetLattice、IndexLe.mono、covolumeLe_of_normSqAt_le も入る。"
+ },
+ {
+  "id": "B-1706-result",
+  "kind": "体裁",
+  "old": "結果 & 長さ $\\le \\mathrm{main} - m\\cdot\\mathrm{rem} + $ 誤差 & 余体積 $\\ge d\\cdot\\mathrm{main} - $ 誤差 \\\\",
+  "new": "結果 & 長さ：$\\log\\|\\Theta_1 y\\|_\\sigma^2 \\le h_{\\mathrm{short}} = \\mathrm{main} - m\\cdot\\mathrm{rem} + \\mathrm{loss}$（定義~\\ref{goal:def:short}） & 余体積と指数：$c + 2\\delta \\ge d_T(\\mathrm{main} - 3\\,\\mathrm{loss})$（定理~\\ref{thm:C}） \\\\",
+  "why": "式と日本語の混在。d は d_T の誤り（d は D のパラメータ）。h_short と定理 C の式で書く（付録 B [1][6] L1691、1.2 節）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1707-hecke",
+  "kind": "用語",
+  "old": "衝突の処理、例外的な素数での単因子 & 良いひねり（合同、ガロア表現、セルマー群） \\\\",
+  "new": "衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同、ガロア表現、セルマー群） \\\\",
+  "why": "同じ節の二つの表で言い方が違う（1738 は「例外的な素数のヘッケ作用素」）。上界の章の言い方に揃える（4.5 節、付録 B [4] L1692）。",
+  "checked": ""
+ },
+ {
+  "id": "B-1753-exchange",
+  "kind": "内容",
+  "old": "主張、二つの出口（四角形、定値の空間）、証明の流れ、定数の流れ。",
+  "new": "主張、二つの出口（四角形、定値の空間）、証明の流れ、定数の流れ。下界と、良いひねりの存在（$z = 1$ の組の $L$ 値の比を補間する所。\\ref{gt:sec:measure}）の両方が使う、共通の道具である。",
+  "why": "章の案内が交換の恒等式を下界の道具としてだけ紹介している（4.1 節 1738、1743）。",
+  "checked": "gt:sec:measure（文書）と、報告 2.7 節の依存（detPeriodComparisonConstant_spec → ThreeExchanges の最初の交換 → Determinant/Exchange）。"
+ },
+ {
+  "id": "C-kernel-e1",
+  "kind": "記号",
+  "old": "二つの行列式のべき $e$、$e'$、レベル $K$、核の空間 $S$ を引数に持ち、持ち上げは、重さ $(\\kappa, e)$ の代数的保型形式を、重さ $(\\kappa, e')$ の代数的保型形式に送る",
+  "new": "二つの行列式のべき $e$、$e_1$、レベル $K$、核の空間 $S$ を引数に持ち、持ち上げは、重さ $(\\kappa, e)$ の代数的保型形式を、重さ $(\\kappa, e_1)$ の代数的保型形式に送る",
+  "why": "行き先の行列式のべきは、同じ章（定義 def:liftweight の後、thm:samekappa）で e_1 と書いている（付録 C [1] L1833）。",
+  "checked": "Lib/Weil/CompactLift/ThetaKernelDefs.lean:119 の Kernel n n' κ e ea、Kernel.lift : AlgForm n κ e → AlgForm n' κ ea。行き先のべきは Lean の ea で、文書の e_1。"
+ },
+ {
+  "id": "C-eb-e2",
+  "kind": "記号",
+  "old": "行列式のべきと指標の重さの差 $e_\\tau - e_b(\\tau)$ が",
+  "new": "行列式のべきと指標の重さの差 $e_\\tau - e_2(\\tau)$ が",
+  "why": "e_b は Lean の変数名の名残。直前の定義 def:liftweight (iii) は e_2（付録 C [1] L1850、7.1 の 2）。",
+  "checked": "IsLiftWeight n n' κ eb e（ThetaKernelDefs.lean:360 の thetaKernel の仮定）。文書の e_2 が Lean の eb。"
+ },
+ {
+  "id": "C-box-rowjet",
+  "kind": "記号",
+  "old": "すべての $t \\in \\mathbb{C}$ で $P_{i'i}(tz) = t^{B}P_{i'i}(z)$。ここで $B = \\sum_{\\tau}\\sum_{h < n'}h\\,\\kappa_\\tau(h)",
+  "new": "すべての $t \\in \\mathbb{C}$ で $P_{i'i}(tz) = t^{\\mathrm{box}_{n'}(\\kappa)}P_{i'i}(z)$。ここで $\\mathrm{box}_{n'}(\\kappa) = \\sum_{\\tau}\\sum_{h < n'}h\\,\\kappa_\\tau(h)",
+  "why": "箱の総数（boxes）は 1 章の主張 2 と def:collision で box_{n'}(κ)（付録 C [1] L1902、7.1 の 1）。ここの B は箱の総数だけを指す。",
+  "checked": "定義は 1 章（576 行）と同じ式 Σ_τ Σ_{h<n'} h κ_τ(h)（Lean の boxes）。"
+ },
+ {
+  "id": "C-box-oneliftdiv",
+  "kind": "記号",
+  "old": "f\\,n_{j+1}^3\\bigl(1 + \\log_p\\max(B, 1)\\bigr)\n\\]\nで、$D_p$ は予測される整除性（定義~\\ref{ub:def:D}）、$B$ は、$\\kappa_X$ の高さ $n_{j+1}$ 未満の列の箱の総数（\\lean{boxes}）である。",
+  "new": "f\\,n_{j+1}^3\\bigl(1 + \\log_p\\max(\\mathrm{box}_{n_{j+1}}(\\kappa_X), 1)\\bigr)\n\\]\nで、$D_p$ は予測される整除性（定義~\\ref{ub:def:D}）、$\\mathrm{box}_{n_{j+1}}(\\kappa_X)$ は、$\\kappa_X$ の高さ $n_{j+1}$ 未満の列の箱の総数（\\lean{boxes}。定理~\\ref{thm:claim2} の記号）である。",
+  "why": "箱の総数の記号を 1 章（box_{n'}(κ)）に揃える（付録 C [1] L2393/2395）。この式の中の B は箱の総数だけ。",
+  "checked": ""
+ },
+ {
+  "id": "C-box-jetwhere",
+  "kind": "記号",
+  "old": "誤差 $f\\,n^3(1 + \\log_p\\max(B,1))$ を引いたもの以上だと言い",
+  "new": "誤差 $f\\,n^3(1 + \\log_p\\max(\\mathrm{box}_n(\\kappa_X),1))$ を引いたもの以上だと言い",
+  "why": "箱の総数を box に揃える（付録 C [1] L2447）。",
+  "checked": ""
+ },
+ {
+  "id": "C-box-deduction",
+  "kind": "記号",
+  "old": "素数 $p$、ヤング図形 $\\kappa$、階数 $n'$ について、$B$ を $\\kappa$ の高さ $n'$ 未満の列の箱の総数とすると\n\\[\n  D_p(\\kappa, n') \\;=\\; \\gamma_p\\cdot B \\;-\\;",
+  "new": "素数 $p$、ヤング図形 $\\kappa$、階数 $n'$ について、$\\mathrm{box}_{n'}(\\kappa)$ を $\\kappa$ の高さ $n'$ 未満の列の箱の総数とすると\n\\[\n  D_p(\\kappa, n') \\;=\\; \\gamma_p\\cdot\\mathrm{box}_{n'}(\\kappa) \\;-\\;",
+  "why": "箱の総数を box に揃える（付録 C [1] L2490–2492）。",
+  "checked": ""
+ },
+ {
+  "id": "C-box-deduction2",
+  "kind": "記号",
+  "old": "\\item 第一項 $\\gamma_p\\cdot B$ は、箱一つにつき",
+  "new": "\\item 第一項 $\\gamma_p\\cdot\\mathrm{box}_{n'}(\\kappa)$ は、箱一つにつき",
+  "why": "箱の総数を box に揃える（付録 C [1] L2497）。",
+  "checked": ""
+ },
+ {
+  "id": "C-rowlen-figure",
+  "kind": "記号",
+  "old": "第 $i$ 行の長さ $\\ell_{\\tau, i}$ は、高さが $i$ より大きい列の本数である（定義~\\ref{def:weight}）。",
+  "new": "第 $i$ 行の長さ $\\ell_{\\tau, i}$ は、高さが $i$ より大きい列（階数 $n$ で読むときは、高さが $n$ 未満のもの）の本数である（定義~\\ref{def:weight}）。",
+  "why": "定義 def:weight (3) は「高さが i より大きく n より小さい列」。階数の断りを補う（付録 C [1] L2017）。",
+  "checked": ""
+ },
+ {
+  "id": "C-rowslack-tau",
+  "kind": "記号",
+  "old": "\\textbf{余り} $\\ell^{\\mathrm{slack}}_i$（\\lean{rowSlack}）を、",
+  "new": "\\textbf{余り} $\\ell^{\\mathrm{slack}}_i$（\\lean{rowSlack}。素点 $\\tau$ によらないので、添字 $\\tau$ を付けない）を、",
+  "why": "ℓ^{main}_{τ,i} には τ があり ℓ^{slack}_i には無い理由を一言（付録 C [1] L2022、L2081）。",
+  "checked": "New/UpperBound/Size/Estimates.lean:186 の rowSlack (i : ℕ) は τ を引数に取らない（(if i = 0 then natB + offWeight else 0) + halfGap^2）。"
+ },
+ {
+  "id": "C-kept-tau",
+  "kind": "記号",
+  "old": "で、$\\kappa^{\\mathrm{kept}}(h)$（\\lean{keptColumns}）は、",
+  "new": "で、$\\kappa^{\\mathrm{kept}}(h)$（\\lean{keptColumns}。素点 $\\tau$ によらない）は、",
+  "why": "κ^{kept} に τ の添字が無い理由（付録 C [1] L2090）。",
+  "checked": "New/Foundation/Objects/Weights.lean:81 の keptColumns (h : ℕ) は τ を引数に取らない（k ≤ h かつ t+1 ∣ h−k なら reducedHalfGap、ほかで 0）。"
+ },
+ {
+  "id": "C-wj-sign-def",
+  "kind": "内容",
+  "old": "$j$ 本目の持ち上げ $X_{j-1} \\to X_j$ に使う指標の重さを\n\\[\n  w_j(\\tau) = w(\\tau) + \\bigl(j + \\tfrac12\\bigr)\\Delta\\qquad(\\text{\\lean{liftWeight}})\n\\]\nとする。",
+  "new": "$j$ 本目の持ち上げ $X_{j-1} \\to X_j$ に使う指標の重さの符号を変えたものを\n\\[\n  w_j(\\tau) = w(\\tau) + \\bigl(j + \\tfrac12\\bigr)\\Delta\\qquad(\\text{\\lean{liftWeight}})\n\\]\nとする（ひねらない持ち上げの指標 \\lean{untwistedLiftChar} の重さが $-w_j$ である。\\lean{untwistedLiftChar_hasWeight}）。",
+  "why": "w_j は指標の重さの符号を変えたもの（3.4 節、付録 C [1] L1948）。同じ章の def:onerow の後・rows:def:stepdescent（重さ −w_j）、def:pairmain と合わせる。",
+  "checked": "New/Foundation/Fields/LevelAndTwists.lean:322 untwistedLiftChar_hasWeight：(untwistedLiftChar j).HasWeight (fun v ↦ -liftWeight j v) (chiMLocal^j)。hasWeight_liftChar（346）も −liftWeight。CriticalPairs.lean の IsMainPair の注釈も「w_j is minus the weight」。liftWeight の注釈（AdmissibleData.lean:253）だけが「the weight … of the character」。"
+ },
+ {
+  "id": "C-wj-sign-k",
+  "kind": "内容",
+  "old": "高さ $k$ の列の本数は、\\textbf{最初の持ち上げの指標の重さ} $w_1(\\tau)$ から、階数の半分を引いたものである。",
+  "new": "高さ $k$ の列の本数は、\\textbf{最初の持ち上げの指標の重さの符号を変えたもの} $w_1(\\tau)$ から、階数の半分を引いたものである。",
+  "why": "w_1 は指標の重さの符号を変えたもの（3.4 節、付録 C [1] L2045）。",
+  "checked": "C-wj-sign-def と同じ（untwistedLiftChar_hasWeight）。"
+ },
+ {
+  "id": "C-wj-sign-delta",
+  "kind": "内容",
+  "old": "指標の重さが一つの持ち上げごとに $\\Delta$ 増え、階数が一つごとに $t + 1$ 増えるので",
+  "new": "指標の重さ（の符号を変えたもの $w_j$）が一つの持ち上げごとに $\\Delta$ 増え、階数が一つごとに $t + 1$ 増えるので",
+  "why": "3.4 節、付録 C [1] L2050。",
+  "checked": "C-wj-sign-def と同じ。"
+ },
+ {
+  "id": "C-wj-sign-table",
+  "kind": "内容",
+  "old": "& 最初の持ち上げの指標の重さ \\\\\n高さ $n_1, n_2, \\dots$ の列 & 各 $\\Delta - (t+1)$ & 指標の重さが持ち上げごとに $\\Delta$ 増えること \\\\",
+  "new": "& 最初の持ち上げの指標の重さ（の符号を変えたもの $w_1$） \\\\\n高さ $n_1, n_2, \\dots$ の列 & 各 $\\Delta - (t+1)$ & $w_j$（指標の重さの符号を変えたもの）が持ち上げごとに $\\Delta$ 増えること \\\\",
+  "why": "3.4 節、付録 C [1] L2061–2062。",
+  "checked": "C-wj-sign-def と同じ。"
+ },
+ {
+  "id": "C-wj-sign-w",
+  "kind": "内容",
+  "old": "つまり、\\textbf{素点の重さ $w(\\tau)$ は、持ち上げに使う指標の重さ}であり、",
+  "new": "つまり、\\textbf{素点の重さ $w(\\tau)$ は、持ち上げに使う指標の重さ（の符号を変えたもの）}であり、",
+  "why": "3.4 節、付録 C [1] L2066。",
+  "checked": "C-wj-sign-def と同じ。"
+ },
+ {
+  "id": "C-wj-sign-gap",
+  "kind": "内容",
+  "old": "持ち上げの指標の重さ $w_j = w + (j + \\tfrac12)\\Delta$ を、",
+  "new": "持ち上げの指標の重さ（の符号を変えたもの）$w_j = w + (j + \\tfrac12)\\Delta$ を、",
+  "why": "3.4 節、付録 C [1] L2116。",
+  "checked": "C-wj-sign-def と同じ。"
+ },
+ {
+  "id": "C-num-younglean-box",
+  "kind": "数",
+  "old": "\\noindent\\fbox{\\parbox{0.96\\linewidth}{\\small この節の数は、以前の計測（印 \\texttt{snap-20261129-6}）のもので、今回の書き直しでは数え直していない。}}",
+  "new": "\\noindent\\fbox{\\parbox{0.96\\linewidth}{\\small 表の数と、$\\kappa_X$ を使う宣言の数は、印 \\texttt{snap-20261201-2} で数え直した（依存のグラフの道具で数え、自動生成の補題は親に寄せた）。表の後の段落の「主張に直接現れるもの」の数は、以前の計測（印 \\texttt{snap-20261129-6}）のもので、数え直していない。}}",
+  "why": "2.2 節の数え直し（印 snap-20261201-2）に合わせて枠を直す。主張に直接現れるものの数（2200）は報告でも数え直していない。",
+  "checked": "depgraph（Graph('grh-snapshot')）で、star_inequality の閉包の中の直接の利用者を数え直し、報告 2.2 節の値と一致した。"
+ },
+ {
+  "id": "C-num-younglean-table",
+  "kind": "数",
+  "old": "値の空間 & \\lean{WeylIndex} & $905$ & 上界、下界、ガロア表現、保型形式の一般論 \\\\\n定値の保型形式 & \\lean{AlgForm} & $203$ & 上界、下界の反復持ち上げ \\\\\n定値でない空間の保型形式 & \\lean{Space.Form}、\\lean{typeKernel} & $373$、$350$ & 下界、定理 B \\\\\n核と持ち上げ & \\lean{Kernel}、\\lean{Kernel.lift}、\\lean{IsLiftWeight} & $36$、$34$、$25$ & 上界 \\\\\njet & \\lean{schurJet}、\\lean{schur}、\\lean{minorProd} & $26$、$138$、$11$ & ①③、核を当てる所 \\\\\n数の勘定 & \\lean{diagramWeight}、\\lean{boxes}、\\lean{predictedDivisibility} & $90$、$49$、$12$ & ①の指数、③の予測、上界 \\\\\nパラメータ & \\lean{IsHCParam}、\\lean{hcParameter} & $56$、$42$ & 保型形式の一般論、下界、定理 B \\\\\nヤング図形 $\\kappa_X$ & \\lean{columnCount} & $234$ & 上界 \\\\\n一本の持ち上げのヤング図形 & \\lean{DescentPair.columnCount} & $338$ & 下界、良いひねりの存在 \\\\",
+  "new": "値の空間 & \\lean{WeylIndex} & $945$ & 上界、下界、ガロア表現、保型形式の一般論 \\\\\n定値の保型形式 & \\lean{AlgForm} & $239$ & 上界、下界の反復持ち上げ \\\\\n定値でない空間の保型形式 & \\lean{Space.Form}、\\lean{typeKernel} & $375$、$360$ & 下界、定理 B \\\\\n核と持ち上げ & \\lean{Kernel}、\\lean{Kernel.lift}、\\lean{IsLiftWeight} & $36$、$37$、$25$ & 上界 \\\\\njet & \\lean{schurJet}、\\lean{schur}、\\lean{minorProd} & $26$、$146$、$17$ & ①③、核を当てる所 \\\\\n数の勘定 & \\lean{diagramWeight}、\\lean{boxes}、\\lean{predictedDivisibility} & $91$、$50$、$12$ & ①の指数、③の予測、上界 \\\\\nパラメータ & \\lean{IsHCParam}、\\lean{hcParameter} & $64$、$44$ & 保型形式の一般論、下界、定理 B \\\\\nヤング図形 $\\kappa_X$ & \\lean{columnCount} & $252$ & 上界 \\\\\n一本の持ち上げのヤング図形 & \\lean{DescentPair.columnCount} & $344$ & 下界、良いひねりの存在 \\\\",
+  "why": "2.2 節の数え直した値（主不等式の閉包の中で、その定義を直接使う宣言）。",
+  "checked": "自分でも depgraph で数え直した：WeylIndex 945、AlgForm 239、Space.Form 375、typeKernel 360、Kernel 36、Kernel.lift 37、IsLiftWeight 25、schurJet 26、schur 146、minorProd 17、diagramWeight 91、boxes 50、predictedDivisibility 12、IsHCParam 64、hcParameter 44、Data.columnCount 252、DescentPair.columnCount 344（star_inequality の閉包の中）。"
+ },
+ {
+  "id": "C-num-kappaX",
+  "kind": "数",
+  "old": "\\item ヤング図形 $\\kappa_X$ を直接使う New の宣言は 243 で、上界のフォルダ（整除性、対象の定義、大きさ、シーソー）と、定理 B のフォルダに集まっている。推移的に依存する宣言は 365 で、New 全体の $4\\%$ ほど。",
+  "new": "\\item ヤング図形 $\\kappa_X$ を直接使う New の宣言は 252（印 \\texttt{snap-20261201-2}。全部が主不等式の閉包に入るので、表の数と同じ）で、上界のフォルダ（\\textsf{UpperBound} に 184）と、定理 B のフォルダ（\\textsf{Spanning} に 30）に多く、ほかに \\textsf{Reduction} に 20、\\textsf{Foundation} に 18 ある。推移的に依存する New の宣言は 383（共有の補助の証明だけを通る辺を除くと 380）で、New 全体（11,419）の $3.3\\%$ ほど。",
+  "why": "2.2 節：243→252、365→380（除かない見方で 383）、4%→3.3%。表の 234 と本文の 243 の食い違いも、両方 252 で解消する。フォルダの内訳も今の数に。",
+  "checked": "depgraph：Data.columnCount の直接の利用者 252（UpperBound 184、Spanning 30、Reduction 20、Foundation 18）、全部 star_inequality の閉包の中。利用者を逆にたどった New の宣言は 383。"
+ },
+ {
+  "id": "C-num-younglean-remark",
+  "kind": "断り",
+  "old": "\\item \\ref{sec:younglean} の数（以前の計測で、数え直していない）。",
+  "new": "\\item \\ref{sec:younglean} の、主張に直接現れるものの数（以前の計測で、数え直していない）。",
+  "why": "表と κ_X の数は数え直したので、断りを残りに絞る。",
+  "checked": ""
+ },
+ {
+  "id": "C-num-rows-firstRowExcess",
+  "kind": "数",
+  "old": "& $15$（上界の対象の定義と大きさ） \\\\",
+  "new": "& $16$（対象の定義（\\textsf{Foundation}）と、上界の大きさ） \\\\",
+  "why": "2.3 節：firstRowExcess 15→16、内訳は Foundation 13・UpperBound 3。",
+  "checked": "depgraph：New.Data.firstRowExcess の直接の利用者 16（Foundation 13、UpperBound 3）。"
+ },
+ {
+  "id": "C-num-rows-low",
+  "kind": "数",
+  "old": "& $17$、$13$（上界の整除性） \\\\",
+  "new": "& $16$、$12$（上界の整除性） \\\\",
+  "why": "2.3 節：lowColumns 17→16、lowBoxes 13→12。",
+  "checked": "depgraph：lowColumns 16、lowBoxes 12（どちらも UpperBound だけ）。"
+ },
+ {
+  "id": "C-num-rows-rowLength",
+  "kind": "数",
+  "old": "& $34$（下界の $L$ 値） \\\\",
+  "new": "& $39$（下界の $L$ 値） \\\\",
+  "why": "2.3 節：LValueData.rowLength 34→39（OneLift 37、Congruences 2）。",
+  "checked": "depgraph：New.LValueData.rowLength の直接の利用者 39（OneLift 37、Congruences 2）。"
+ },
+ {
+  "id": "C-num-rows-stamp",
+  "kind": "数",
+  "old": "「使う宣言」の数は、前の版で数えたもので、この版では数え直していない。",
+  "new": "「使う宣言」は、その宣言を直接使う宣言の数である（印 \\texttt{snap-20261201-2} で数え直した。依存のグラフの道具で数え、自動生成の補題は親に寄せた）。",
+  "why": "2.3 節の数え直しに合わせる。longRow 7、heightOneColumns 9、eraseHeightOne 15、rowMainLength 5、rowSlack 5 は変わらない。",
+  "checked": "depgraph：longRow 7、heightOneColumns 9（Derivatives 6、UpperBound 3）、eraseHeightOne 15（UpperBound 9、Derivatives 6）、rowMainLength 5、rowSlack 5。"
+ },
+ {
+  "id": "C-num-lowerdiagrams",
+  "kind": "数",
+  "old": "\\textbf{数えた結果}（印 \\texttt{snap-20261129-8}）：上の列のヤング図形 $\\kappa_X$（\\lean{Data.columnCount}）を使うのは、フォルダ \\textsf{UpperBound} と \\textsf{Spanning} だけで、下界のフォルダ（\\textsf{Determinant}、\\textsf{OneLift}、\\textsf{Congruences}）では一か所も使われない。長い行の宣言（\\lean{longRow}、\\lean{firstRowExcess}、\\lean{heightOneColumns}）を使うファイルは、\\textsf{UpperBound} と \\textsf{Derivatives}（③ の予測の式）だけである。この版では数え直していない。",
+  "new": "\\textbf{数えた結果}（印 \\texttt{snap-20261201-2}。直接使う宣言で数えた）：上の列のヤング図形 $\\kappa_X$（\\lean{Data.columnCount}）を使う宣言は、フォルダ \\textsf{UpperBound} に 184、\\textsf{Spanning} に 30、\\textsf{Reduction} に 20、\\textsf{Foundation} に 18 あり、下界のフォルダ（\\textsf{Determinant}、\\textsf{OneLift}、\\textsf{Congruences}）では一か所も使われない。長い行の宣言（\\lean{longRow}、\\lean{firstRowExcess}、\\lean{heightOneColumns}）を使うファイルは、\\textsf{UpperBound} の四つと、\\textsf{Derivatives} の一つ（③ の予測の式。\\src{New/Derivatives/Divisibility/Count.lean}）と、\\textsf{Foundation} の一つ（ヤング図形の定義の所。\\src{New/Foundation/Objects/Weights.lean}）である。",
+  "why": "2.3 節・3.2 節：「UpperBound と Spanning だけ」は Reduction・Foundation が加わって事実と変わったので文も直す。「下界のフォルダでは使われない」は今も正しい。",
+  "checked": "depgraph：Data.columnCount の利用者 UpperBound 184、Spanning 30、Reduction 20、Foundation 18、Determinant・OneLift・Congruences は 0。longRow・firstRowExcess・heightOneColumns の利用者のモジュール：Foundation.Objects.Weights 13、UpperBound.Divisibility.JetExponent 8、Derivatives.Divisibility.Count 6、UpperBound.Size.Estimates 1、UpperBound.Size.ArchimedeanSize 1、UpperBound.Divisibility.HeckeEdges 1。"
+ },
+ {
+  "id": "C-num-productformula",
+  "kind": "数",
+  "old": "補題~\\ref{lem:covol}（\\lean{covolume_add_index_nonneg}）の最後だけである（前の版で調べたもの）。",
+  "new": "補題~\\ref{lem:covol}（\\lean{covolume_add_index_nonneg}）の最後だけである（印 \\texttt{snap-20261201-2} で数え直した：直接使う宣言は、この一つ）。",
+  "why": "2.3 節：今も 1（同じ宣言）。印を今のものに。",
+  "checked": "depgraph：New.HeightLe.neg_le_of_norm_map_le の直接の利用者は 1（New.Reduction の covolume_add_index_nonneg）。"
+ },
+ {
+  "id": "C-num-valuationlevel",
+  "kind": "断り",
+  "old": "（\\textsf{ValuationAtLevel.lean:252}。前の版で読んだ）",
+  "new": "（\\src{New/UpperBound/Divisibility/ValuationAtLevel.lean:252}。印 \\texttt{snap-20261201-2} で確かめた）",
+  "why": "付録 C [3] L2918：行番号の印が古い。今の版でも 252 行。",
+  "checked": "grh-snapshot の ValuationAtLevel.lean:248 の注釈「The exponent 2 f n_{j+1} n_j is at most 2 f n_m² ≤ f b」、252 行が suffices 2 * f * (n (j+1) * n j) ≤ f * b。"
+ },
+ {
+  "id": "C-num-remark-counts",
+  "kind": "断り",
+  "old": "\\item 「使う宣言」の数と、下界のフォルダでの \\texttt{O.columnCount} の数（前の版で数えたもの。この版では数え直していない）。",
+  "new": "\\item 下界のフォルダでの \\texttt{O.columnCount} の数（前の版で数えたもの。この版では数え直していない）。",
+  "why": "「使う宣言」の数は数え直したので、断りを O.columnCount だけに絞る。",
+  "checked": ""
+ },
+ {
+  "id": "C-unread-steptoL",
+  "kind": "断り",
+  "old": "証明は、(2) の行列式の式を除いて、読んでいない。",
+  "new": "証明は、(2) の行列式の式と、(4) の定理~\\ref{thm:normL} を除いて、読んでいない。",
+  "why": "同じ小節の thm:normL の後で「証明の本文を読んだ」と書いている（4.2 節、付録 C [4] L2705）。",
+  "checked": ""
+ },
+ {
+  "id": "C-unread-fmDelta",
+  "kind": "断り",
+  "old": "残りの $fm\\,(\\Delta/2)\\log N$ がどこで払われるかは、確かめていない。",
+  "new": "残りの $fm\\,(\\Delta/2)\\log N$ は、上界の章で、ほかの誤差と合わせて $\\mathrm{errorUnit}/2$ 以下に抑えられる（定理~\\ref{ub:thm:chainsize} の証明。\\lean{le_of_hasLogBound}）。",
+  "why": "上界の章 ub:thm:chainsize の後（本文を読んだ所）が払われ方を書いている（4.2 節、付録 C [4] L2916）。",
+  "checked": ""
+ },
+ {
+  "id": "C-unread-fmDelta-remark",
+  "kind": "断り",
+  "old": "\\item 定理~\\ref{thm:branchexp} の指数の $fm(\\Delta/2)\\log N$ の部分が、どこで払われるか。\n",
+  "new": "",
+  "why": "同上（付録 C [4] L2962）。項目を消す。",
+  "checked": ""
+ },
+ {
+  "id": "C-ref-goodtwists",
+  "kind": "参照",
+  "old": "使うのは、良いひねりの族の存在（\\ref{sec:goodtwists}）の側である。",
+  "new": "使うのは、良いひねりの族の存在（\\ref{ch:goodtwists} 章）の側である。",
+  "why": "sec:goodtwists は下界の章の小節（ほかの入力の節）。章は ch:goodtwists（4.5 節、付録 C [4] L2174）。",
+  "checked": ""
+ },
+ {
+  "id": "C-ref-only1",
+  "kind": "参照",
+  "old": "素数が入る所を三段に分ける。定理~\\ref{ub:thm:only} は、その二段目である。",
+  "new": "素数が入る所を三段に分ける。定理~\\ref{thm:claim3} は、その二段目である。",
+  "why": "ub:thm:only は thm:claim3 と同じ定理の二つ目の label。同じ章は thm:claim3 で引いている（付録 C [5] L2466）。",
+  "checked": ""
+ },
+ {
+  "id": "C-ref-only2",
+  "kind": "参照",
+  "old": "\\item \\textbf{定理~\\ref{ub:thm:only} で、ヤング図形の言葉から重さの言葉へ（組み合わせ）}",
+  "new": "\\item \\textbf{定理~\\ref{thm:claim3} で、ヤング図形の言葉から重さの言葉へ（組み合わせ）}",
+  "why": "同上（付録 C [5] L2469）。",
+  "checked": ""
+ },
+ {
+  "id": "C-leanhead-rowsizesum",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{rowSizeSum}、\\lean{chainSize}、\\lean{diagramWeight}}{New/UpperBound/Size/ArchimedeanSize.lean:193, 200}",
+  "new": "\\leanhead{\\lean{rowSizeSum}、\\lean{chainSize}、\\lean{diagramWeight}}{New/UpperBound/Size/ArchimedeanSize.lean:193, 200、Lib/Adelic/Hecke/WeightsAndPolynomials.lean:78}",
+  "why": "宣言が三つで場所が二つ。diagramWeight の場所が抜けている（5 節、付録 C [5] L2313）。",
+  "checked": "Lib/Adelic/Hecke/WeightsAndPolynomials.lean:78 が def diagramWeight（def:weight の \\leanhead と同じ）。"
+ },
+ {
+  "id": "C-leanhead-glue",
+  "kind": "leanhead",
+  "old": "{New/OneLift/ComparisonHeights/LiftVolumeHeight.lean:227、New/OneLift/ComparisonOperator/GluingMaps.lean:1024、",
+  "new": "{New/OneLift/ComparisonHeights/LiftVolumeHeight.lean:227、New/OneLift/ComparisonOperator/GluingMaps.lean:306、New/OneLift/ComparisonOperator/GluingMaps.lean:1024、",
+  "why": "thm:glue：宣言が五つで場所が四つ。二番目の twistFactor の場所が抜けている（5 節、付録 C [5] L2709）。行番号は同じ \\leanhead の他と同じく注釈の始まり。",
+  "checked": "GluingMaps.lean:306 が twistFactor の注釈、307 が def twistFactor。"
+ },
+ {
+  "id": "C-translation-x",
+  "kind": "記号",
+  "old": "平行移動 $t$（\\lean{Translations}）、有限アデールの点",
+  "new": "平行移動 $\\mathbf{x}$（\\lean{Translations}。\\ref{sec:seesaw} の記号）、有限アデールの点",
+  "why": "t はデータの数 t = 5r とぶつかる。平行移動の組は 3 章・上界の章で 𝐱 ∈ 𝒳（付録 C [1] L2334）。",
+  "checked": ""
+ },
+ {
+  "id": "C-translation-x2",
+  "kind": "記号",
+  "old": "$\\phi_{t,j}$ を、真空を $t$ で平行移動したシュワルツ関数（\\lean{translateDatum}）とする。",
+  "new": "$\\phi_{\\mathbf{x},j}$ を、真空を $\\mathbf{x}$ で平行移動したシュワルツ関数（\\lean{translateDatum}）とする。",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "C-translation-x3",
+  "kind": "記号",
+  "old": "\\mathrm{jetMap}_j(\\omega(g, g')\\phi_{t,j})",
+  "new": "\\mathrm{jetMap}_j(\\omega(g, g')\\phi_{\\mathbf{x},j})",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "C-schwartz-phi",
+  "kind": "記号",
+  "old": "\\item ベクトル $f$：真空の平行移動一つ",
+  "new": "\\item シュワルツ関数 $\\phi$：真空の平行移動一つ",
+  "why": "① の入力はシュワルツ関数 ϕ（e1:thm:goal (ii)）。f は無限素点の個数（1.2 節、付録 C [1] L2343、4a 節）。",
+  "checked": ""
+ },
+ {
+  "id": "C-piM",
+  "kind": "記号",
+  "old": "\\item 尺度の因子 $\\mathsf{c}$：$\\pi_M$（$K$ の整数 $\\bar\\pi_M$ の共役で、ノルムが $M$。",
+  "new": "\\item 尺度の因子 $\\mathsf{c}$：$\\pi_M$（$K$ の整数で、ノルムが $M$。",
+  "why": "π̄_M は使わない決まり（1.1・1.2 節、付録 C [1] L2345）。π_M の定義は 1 章（π_M は Lean の piMBar の共役）。",
+  "checked": ""
+ },
+ {
+  "id": "C-col-p",
+  "kind": "記号",
+  "old": "  \\Bigl(\\frac{a}{p^e} - w(\\tau')\\Bigr)_+ \\le \\Bigl(\\frac{\\mathrm{long}^S_\\tau}{p^e} - \\mathrm{long}^S_{\\tau'} - \\mathrm{col}_{\\tau'}\\Bigr)_+ + \\bigl([\\tau \\in S] + [(\\tau, e) \\in \\mathcal{C}_p(S)]\\bigr)\\frac{a}{p^e} + x^{60} .\n\\]\n$[\\cdot]$ は、条件が成り立つとき $1$、ほかで $0$。$\\mathcal{C}_p(S)$ は、",
+  "new": "  \\Bigl(\\frac{a}{p^e} - w(\\tau')\\Bigr)_+ \\le \\Bigl(\\frac{\\mathrm{long}^S_\\tau}{p^e} - \\mathrm{long}^S_{\\tau'} - \\mathrm{col}_{\\tau'}\\Bigr)_+ + \\bigl([\\tau \\in S] + [(\\tau, e) \\in \\mathrm{Col}_p(S)]\\bigr)\\frac{a}{p^e} + x^{60} .\n\\]\n$[\\cdot]$ は、条件が成り立つとき $1$、ほかで $0$。$\\mathrm{Col}_p(S)$ は、",
+  "why": "衝突の集合は 1 章（def:collision）で Col_p(S)（1.1 節 𝒞、7.1 の 2）。",
+  "checked": ""
+ },
+ {
+  "id": "C-restrictedChain1",
+  "kind": "記号",
+  "old": "$\\mathrm{restrictedChain}(\\psi, \\mathbf{c})$ を、係数 $\\mathbf{c}$ で組み合わせて",
+  "new": "$\\mathrm{restrictedChain}_{\\psi, \\mathbf{c}}$ を、係数 $\\mathbf{c}$ で組み合わせて",
+  "why": "restrictedChain の書き方を上界の章の _{ψ,𝐜} に揃える（1.3 節、7.1 の 2）。",
+  "checked": ""
+ },
+ {
+  "id": "C-restrictedChain2",
+  "kind": "記号",
+  "old": "ゲージを高々 $p^{r_j}$ 倍にするなら、$\\mathrm{restrictedChain}(\\psi, \\mathbf{c})\\,v$ のゲージは",
+  "new": "ゲージを高々 $p^{r_j}$ 倍にするなら、$\\mathrm{restrictedChain}_{\\psi, \\mathbf{c}}\\,v$ のゲージは",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "C-restrictedChain3",
+  "kind": "記号",
+  "old": "とする。このとき $\\mathrm{restrictedChain}(\\psi, \\mathbf{c})\\,v$ のゲージは、高々",
+  "new": "とする。このとき $\\mathrm{restrictedChain}_{\\psi, \\mathbf{c}}\\,v$ のゲージは、高々",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "C-rank-N",
+  "kind": "記号",
+  "old": "素数 $p$、ヤング図形 $\\kappa$、階数 $N$、相手の規則",
+  "new": "素数 $p$、ヤング図形 $\\kappa$、階数 $n'$、相手の規則",
+  "why": "N はレベルの素数。直後の定理 thm:deduction は階数を n' と書く（付録 C [1] L2484）。",
+  "checked": ""
+ },
+ {
+  "id": "C-muj0-1",
+  "kind": "記号",
+  "old": "指標 $\\mu_j^0\\psi$（重さ $-w_j$。$\\mu_j^0$ は $j$ 本目の持ち上げのひねらない指標 \\lean{untwistedLiftChar}）で",
+  "new": "指標 $\\mu_j\\psi$（重さ $-w_j$。$\\mu_j$ は $j$ 本目の持ち上げのひねらない指標 \\lean{untwistedLiftChar}。定義~\\ref{def:pairquot} の記号）で",
+  "why": "untwistedLiftChar は def:pairquot と 3 章で μ_j。μ_j^0 を μ_j に揃える（1.1 節、付録 C [1] L2609、L2636）。",
+  "checked": "untwistedLiftChar（LevelAndTwists.lean:312）は一つの宣言。"
+ },
+ {
+  "id": "C-hc-name",
+  "kind": "用語",
+  "old": "列の各段のユニタリ群のハリッシュ＝チャンドラ・パラメータを、$\\varsigma_\\tau$ から読み取る（Lean の注釈による）。ひねりは指標 $\\mu_j^0\\psi$ に入っている。",
+  "new": "列の各段のユニタリ群のハリシュ=チャンドラのパラメータを、$\\varsigma_\\tau$ から読み取る（Lean の注釈による）。ひねりは指標 $\\mu_j\\psi$ に入っている。",
+  "why": "呼び名をほかの所（ハリシュ=チャンドラのパラメータ）に揃える（6.1 節、付録 C [1] L2620）。μ_j^0 → μ_j も同じ行。",
+  "checked": ""
+ },
+ {
+  "id": "C-muj0-3",
+  "kind": "記号",
+  "old": "ひねらない指標の商 $\\mu_j^0/\\mu_i^0$ の、",
+  "new": "ひねらない指標の商 $\\mu_j/\\mu_i$ の、",
+  "why": "μ_j^0 を μ_j に（def:pairquot の μ_{i+n}/μ_i と同じ書き方）。",
+  "checked": ""
+ },
+ {
+  "id": "C-varsigma",
+  "kind": "記号",
+  "old": "\\varsigma_\\tau = \\bigl(\\tfrac k2 - 1,\\ \\tfrac k2 - 2,\\ \\dots,\\ 1 - \\tfrac k2\\ ;\\ -\\kappa_{1/2},\\ -\\kappa_{3/2},\\ \\dots\\bigr),\\qquad \\kappa_s = w(\\tau) + (s + \\tfrac12)\\Delta",
+  "new": "\\varsigma_\\tau = \\bigl(\\tfrac k2 - 1,\\ \\tfrac k2 - 2,\\ \\dots,\\ 1 - \\tfrac k2\\ ;\\ \\tfrac\\Delta2 - w_1(\\tau),\\ \\tfrac\\Delta2 - w_2(\\tau),\\ \\dots\\bigr)",
+  "why": "κ はヤング図形の文字。同じ数列を sec:younggap は Δ/2 − w_j(τ) と書いている。−κ_{j−1/2} = Δ/2 − w_j で値は同じ（付録 C [1] L2616、[4] L2120）。",
+  "checked": "LevelAndTwists.lean の targetParameter_eq：成分 i ≥ k−1 は Δ/2 − κ_j（j = i+2−k、κ_j = liftWeight j）。shiftedWeight i = w + (i+1)Δ/2 なので −shiftedWeight(2j−1) = Δ/2 − liftWeight j。"
+ },
+ {
+  "id": "C-varsigma-nolong",
+  "kind": "記号",
+  "old": "$\\varsigma_\\tau$（定義~\\ref{rows:def:stepdescent}）は、$k$ と、ずらした重さ $\\kappa_s = w(\\tau) + (s + \\frac12)\\Delta$ だけでできている。",
+  "new": "$\\varsigma_\\tau$（定義~\\ref{rows:def:stepdescent}）は、$k$ と、ずらした重さ $w_j(\\tau) = w(\\tau) + (j + \\frac12)\\Delta$ だけでできている。",
+  "why": "同上（付録 C [1] L2827）。",
+  "checked": ""
+ },
+ {
+  "id": "C-varsigma-hcY",
+  "kind": "記号",
+  "old": "\\tfrac12\\mathrm{hc}^Y_\\tau &= \\bigl([k-1]\\ ;\\ -\\kappa_{1/2},\\ -\\kappa_{3/2},\\ \\dots\\bigr) = \\Bigl(\\tfrac{k}{2} - 1,\\ \\tfrac k2 - 2,\\ \\dots,\\ 1 - \\tfrac k2\\ ;\\ -\\kappa_{1/2},\\ \\dots\\Bigr) .",
+  "new": "\\tfrac12\\mathrm{hc}^Y_\\tau &= \\bigl([k-1]\\ ;\\ \\tfrac\\Delta2 - w_1(\\tau),\\ \\tfrac\\Delta2 - w_2(\\tau),\\ \\dots\\bigr) = \\Bigl(\\tfrac{k}{2} - 1,\\ \\tfrac k2 - 2,\\ \\dots,\\ 1 - \\tfrac k2\\ ;\\ \\tfrac\\Delta2 - w_1(\\tau),\\ \\dots\\Bigr) .",
+  "why": "同上（付録 C [1] L2834）。",
+  "checked": ""
+ },
+ {
+  "id": "C-besselsystem-tau-a",
+  "kind": "記号",
+  "old": "\\item データ $D$ の各無限素点 $v$ について、$Y_0$ の形の群 $G_1$ の上のベッセル系（ベッセル関数と、それを切ったものの組。\\lean{BesselSystem}）\\lean{besselSystem}$(v)$ は、型 $(\\texttt{paramW}\\ v,\\ \\kappa_{X,v})$ のもの（\\lean{IsDiscreteSeriesBessel}）である。すなわち、パラメータ $2\\varsigma_v$ の離散系列のベッセル関数で、値が、$U(X_0)$ の、ヤング図形 $\\kappa_{X,v}$ の表現に入るものである。",
+  "new": "\\item データ $D$ の各無限素点 $\\tau$ について、$Y_0$ の形の群 $G_1$ の上のベッセル系（ベッセル関数と、それを切ったものの組。\\lean{BesselSystem}）\\lean{besselSystem}$(\\tau)$ は、型 $(\\texttt{paramW}\\ \\tau,\\ \\kappa_{X,\\tau})$ のもの（\\lean{IsDiscreteSeriesBessel}）である。すなわち、パラメータ $2\\varsigma_\\tau$ の離散系列のベッセル関数で、値が、$U(X_0)$ の、ヤング図形 $\\kappa_{X,\\tau}$ の表現に入るものである。",
+  "why": "無限素点は τ（writing-style 4 節 6a。1.2 節、付録 C [1] L2848）。",
+  "checked": ""
+ },
+ {
+  "id": "C-besselsystem-tau-b",
+  "kind": "記号",
+  "old": "ほかの添字で $0$ である。すなわち、$k$ 次元の空間の $a_v$ 次の対称冪である",
+  "new": "ほかの添字で $0$ である。すなわち、$k$ 次元の空間の $a_\\tau$ 次の対称冪である",
+  "why": "同上（L2849）。",
+  "checked": ""
+ },
+ {
+  "id": "C-besselsystem-tau-b0",
+  "kind": "記号",
+  "old": "パラメータの最大の成分の添字）で $\\kappa_{X,v}(1) = a_v$、",
+  "new": "パラメータの最大の成分の添字）で $\\kappa_{X,\\tau}(1) = a_\\tau$、",
+  "why": "同上（L2849）。",
+  "checked": ""
+ },
+ {
+  "id": "C-steep-hc",
+  "kind": "記号",
+  "old": "\\item (a) の元になる一般の主張：離散系列のパラメータ $l$ が「急」",
+  "new": "\\item (a) の元になる一般の主張：離散系列のパラメータ $\\mathrm{hc}$（Lean の変数名 \\texttt{l}）が「急」",
+  "why": "Lean の変数名 l が式に出ている。パラメータの二倍の整数は、この章の記号で hc（定義 def:hcparam の後の記号の注意。付録 C [1] L2850）。",
+  "checked": "New/Foundation/Objects/SteepParameters.lean：IsSteep は l : HCParam ε についての構造体。HCParam は文書の hc（二倍した整数のパラメータ）。"
+ },
+ {
+  "id": "C-steep-hc2",
+  "kind": "記号",
+  "old": "成分の大きさ $|l_i|, |u_i| \\le L$",
+  "new": "成分の大きさ $|\\mathrm{hc}_i|, |u_i| \\le L$",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "C-tau-w0",
+  "kind": "記号",
+  "old": "$3B + a \\le b^2$ は $3\\,w_0(v) + a_v \\le b^2$ として満たされる",
+  "new": "$3B + a \\le b^2$ は $3\\,w_0(\\tau) + a_\\tau \\le b^2$ として満たされる",
+  "why": "無限素点は τ（1.2 節、付録 C [1] L2853）。",
+  "checked": ""
+ },
+ {
+  "id": "C-map-jetMap",
+  "kind": "体裁",
+  "old": "ひねりの無い持ち上げ $X_j \\to X_{j+1}$ の核の成分の写像を $\\mathrm{jetMap}_j$ とし",
+  "new": "ひねりの無い持ち上げ $X_j \\to X_{j+1}$ の核の成分の写像を $\\mathrm{jetMap}_j : \\mathcal{S}_f(\\mathrm{Hom}(X_j, X_{j+1})) \\to \\mathrm{Hom}_{\\mathbb{C}}\\bigl(\\mathbb{C}^{\\mathrm{WeylIndex}(n_j, \\kappa_X)}, \\mathbb{C}^{\\mathrm{WeylIndex}(n_{j+1}, \\kappa_X)}\\bigr)$ とし",
+  "why": "写像の定義域と行き先を書く（writing-style 4.2、付録 C [6] L2334）。",
+  "checked": "Lib/Weil/CompactLift/ThetaKernelDefs.lean:119 の Kernel.jetMap : S →ₗ (WeylIndex n κ → ℂ) →ₗ (WeylIndex n' κ → ℂ)。テータ核の S は 𝒮(Hom) の有限部分（finitePart）。"
+ },
+ {
+  "id": "C-map-mixed",
+  "kind": "体裁",
+  "old": "$O$ の\\textbf{混ざった重さ}を、ヤング図形\n\\[\n  \\lambda_{O,\\tau}(i)",
+  "new": "$O$ の\\textbf{混ざった重さ}を、ヤング図形 $\\lambda_O : \\Phi \\times \\mathbb{N} \\to \\mathbb{N}$、\n\\[\n  \\lambda_{O,\\tau}(i)",
+  "why": "写像の定義域と行き先（付録 C [6] L2600）。",
+  "checked": "Lib/GLn/Dual.lean:593 mixedWeight (τ : Φ) (i : ℕ) : ℕ。"
+ },
+ {
+  "id": "C-map-goodlift",
+  "kind": "体裁",
+  "old": "ひねり $\\psi'$ の $j$ 本目の補助の持ち上げを、良い形式に制限したもの $\\Theta_{j,\\psi'}$（\\lean{goodLift}）の体積",
+  "new": "ひねり $\\psi'$ の $j$ 本目の補助の持ち上げを、良い形式に制限したもの $\\Theta_{j,\\psi'} : e_0\\,\\mathcal{A}(W_j, \\varsigma)^{J_M} \\to \\mathcal{A}(V_j, \\lambda_O)^{K_O, \\chi_O}$（$O = O_{j,\\psi'}$。\\lean{goodLift}）の体積",
+  "why": "定義域が後（sec:steptoL）で初めて出る。そこの式を前に写す（付録 C [6] L2635）。",
+  "checked": ""
+ },
+ {
+  "id": "C-text-otherwise",
+  "kind": "体裁",
+  "old": "    0 & (\\text{それ以外})\n  \\end{cases}\n\\]\nと定める（引き算は自然数の引き算）。",
+  "new": "    0 &\n  \\end{cases}\n\\]\nと定める（最後の行は、上の四つのどれにも当たらない $h$。引き算は自然数の引き算）。",
+  "why": "式の中の日本語を式の外に出す（writing-style 4.1、付録 C [6] L1964）。",
+  "checked": ""
+ },
+ {
+  "id": "C-GL",
+  "kind": "体裁",
+  "old": "は、選んだ素点（$p_0p_1$ の上）での $GL_{rt}$ の、",
+  "new": "は、選んだ素点（$p_0p_1$ の上）での $\\mathrm{GL}_{rt}$ の、",
+  "why": "ほかは \\mathrm{GL}（付録 C [6] L2734）。",
+  "checked": ""
+ },
+ {
+  "id": "C-split-columncount",
+  "kind": "体裁",
+  "old": "\\[\n  \\kappa_{X,\\tau}(n_j) = e_j(\\tau) - \\Bigl(\\Bigl\\lfloor\\frac{n_{j+1}}{2}\\Bigr\\rfloor - w_{j+1}(\\tau)\\Bigr) = \\bigl(w_{j+1}(\\tau) - w_j(\\tau)\\bigr) - \\Bigl(\\Bigl\\lfloor\\frac{n_{j+1}}{2}\\Bigr\\rfloor - \\Bigl\\lfloor\\frac{n_{j-1}}{2}\\Bigr\\rfloor\\Bigr) = \\Delta - (t + 1).\n\\]",
+  "new": "\\begin{align*}\n  \\kappa_{X,\\tau}(n_j) &= e_j(\\tau) - \\Bigl(\\Bigl\\lfloor\\frac{n_{j+1}}{2}\\Bigr\\rfloor - w_{j+1}(\\tau)\\Bigr) \\\\\n  &= \\bigl(w_{j+1}(\\tau) - w_j(\\tau)\\bigr) - \\Bigl(\\Bigl\\lfloor\\frac{n_{j+1}}{2}\\Bigr\\rfloor - \\Bigl\\lfloor\\frac{n_{j-1}}{2}\\Bigr\\rfloor\\Bigr) \\\\\n  &= \\Delta - (t + 1).\n\\end{align*}",
+  "why": "一行に三つの等号の長い別行立て。行を分ける（writing-style 8.1、付録 C [6] L2048）。",
+  "checked": ""
+ },
+ {
+  "id": "C-split-rowsgoal",
+  "kind": "体裁",
+  "old": "\\item（整除性の側）$\\displaystyle 2\\sum_p\\mathrm{gain}_p\\log p = m\\sum_{\\tau \\in \\Phi_a}s_{\\mathrm{fin}}(a, \\tau) + m\\,k\\sum_{\\tau \\in \\Phi}s_{\\mathrm{fin}}\\bigl(w(\\tau), \\tau\\bigr)$。\n\\item（二つを合わせる等式）$\\displaystyle \\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p = m\\,\\#\\Phi_a\\,s_{\\mathrm{main}} + m\\,k\\sum_{\\tau \\in \\Phi}s_\\infty\\bigl(w(\\tau)\\bigr)$。\n\\item（大きさの側）$\\displaystyle \\mathrm{chainSize} - \\#\\Phi_a\\,a\\log N \\le \\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p + 32\\,f\\,a\\log b$。",
+  "new": "\\item（整除性の側）\n\\[\n  2\\sum_p\\mathrm{gain}_p\\log p = m\\sum_{\\tau \\in \\Phi_a}s_{\\mathrm{fin}}(a, \\tau) + m\\,k\\sum_{\\tau \\in \\Phi}s_{\\mathrm{fin}}\\bigl(w(\\tau), \\tau\\bigr) .\n\\]\n\\item（二つを合わせる等式）\n\\[\n  \\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p = m\\,\\#\\Phi_a\\,s_{\\mathrm{main}} + m\\,k\\sum_{\\tau \\in \\Phi}s_\\infty\\bigl(w(\\tau)\\bigr) .\n\\]\n\\item（大きさの側）\n\\[\n  \\mathrm{chainSize} - \\#\\Phi_a\\,a\\log N \\le \\mathrm{main} - m\\cdot\\mathrm{rem} + 2\\sum_p\\mathrm{gain}_p\\log p + 32\\,f\\,a\\log b .\n\\]",
+  "why": "文中の \\displaystyle の長い式を別行立てに（付録 C [6] L2232）。",
+  "checked": ""
+ },
+ {
+  "id": "C-rallis-L",
+  "kind": "内容",
+  "old": "\\item Rallis の内積公式（(4)）：$|L(z, \\nu\\psi)|$ は、正規化された組の持ち上げのノルムの二乗 $\\|\\widehat\\varphi_{\\mathsf{p}_z,\\psi}\\|^2$ の定数倍。",
+  "new": "\\item Rallis の内積公式（(4)）：$L^{S_0 \\cup Q}(z, \\nu\\psi)$ は、正規化された組の持ち上げのノルムの二乗を $N(Q)^{2z-1}$ で割ったもの $\\|\\widehat\\varphi_{\\mathsf{p}_z,\\psi}\\|^2/N(Q)^{2z-1}$ の $A_{\\mathsf{p}_z}^{-1}$ 倍（定理~\\ref{thm:normL} の (a)）。",
+  "why": "thm:normL (a) は ‖φ̂_ψ‖²/N(Q)^{2z−1} = A_𝗉·L^{S_0∪Q}(z, νψ)。絶対値ではなく L 値そのもので、N(Q) のべきがある（3.1 節の 7、付録 C [4] L2781）。",
+  "checked": "New/OneLift/TwistRatios/TwistedRatio.lean:202 algPartMultiplier_spec：A ≠ 0 かつ ∀ϑ, algPart H ϑ = A * (ν ϑ).L(選んだ素点 ∪ Q) z。algPart は ‖normalizedPairLift‖² / N(Q)^(card n − 1)、card n = 2z。"
+ },
+ {
+  "id": "D-01",
+  "kind": "参照",
+  "old": "& 定理~\\ref{thm:triangle} の (i) \\\\",
+  "new": "& 定義~\\ref{rel:def:istriangle} の (T1)（定理~\\ref{thm:triangle} (a)） \\\\",
+  "why": "報告 5 節：thm:triangle の項目は (a)、(b) で (i) は無い。四角形の可換性は rel:def:istriangle の (T1)。",
+  "checked": "文書の thm:triangle は (a)(b) の enumerate、(T1) は rel:def:istriangle にある（文面で確かめた）"
+ },
+ {
+  "id": "D-02",
+  "kind": "内容",
+  "old": "\\item \\textbf{交換の恒等式（\\ref{ch:exchange} 章）は、小さい四角形一ますの可換性を証明する道具}である。出口 1 が「四角形の法則」を渡し、三角形の定理が、それを使う（\\ref{sec:ex-usage}）。",
+  "new": "\\item \\textbf{交換の恒等式（\\ref{ch:exchange} 章）の出口 1 は、小さい四角形一ますの可換性を証明する道具}である。出口 1 が「四角形の法則」を渡し、三角形の定理が、それを使う（\\ref{sec:ex-usage}）。出口 2 は、比較の作用素と、良いひねりの存在（$z = 1$ の組の $L$ 値の比を補間する所。\\ref{gt:sec:measure}）で使う。",
+  "why": "報告 4.1（3000）：交換の恒等式を四角形の道具とだけ言う古い位置づけ。出口 2 の使い道（比較の作用素、良いひねり）を足す。",
+  "checked": "Lean の依存（depgraph, snap-20261201-2）：CriticalPair.detPeriodComparisonConstant_spec（New/Congruences/Selmer/ClassSums）→ Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one（New/OneLift/ComparisonOperator/ThreeExchanges）→ Exchange.exists_classSum_eq_thetaIntegral_up_to_scale → exists_twistedClassSum_comparison → Exchange.exchange_identity。detPeriodComparisonConstant_spec の閉包の New 569 のうち Exchange のフォルダ 287。"
+ },
+ {
+  "id": "D-03",
+  "kind": "内容",
+  "old": "：$\\mathcal{P} = \\mathcal{P}_{\\mathrm{sc}}\\circ\\mathrm{coord}$（\\ref{ch:thmB} 章の記号）。",
+  "new": "：$\\mathcal{P} = \\mathrm{poincareMap}\\circ\\mathrm{coord}$（\\lean{Filling.Fits.poincareMap} は、ポアンカレ級数を取る写像で、尺度は付けない。$\\mathrm{coord}$ は \\ref{ch:thmB} 章の記号で、同じ章の $\\mathcal{P}_{\\mathrm{sc}}$ は、$\\mathcal{P}\\circ\\mathrm{coord}^{-1}$ の $c_{\\mathcal{P}}$ 倍）。",
+  "why": "報告 3.1 の 2：def:scaledpoincare では P_sc = c_P·P∘coord^{-1} なので、P = P_sc∘coord は定数 c_P がずれる。",
+  "checked": "New/Spanning/Unfolding/SeriesPeriod.lean:839 poincare_eq_poincareMap_comp : D.poincare = D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap（尺度なし）。scaledPoincare（SpanningTheorem.lean:161）は別の定義で、その証明が poincare ∘ coords.symm = poincareMap を使う。"
+ },
+ {
+  "id": "D-04",
+  "kind": "内容",
+  "old": "ひもが無くなった所が、定値の空間 $Y_m$ である。",
+  "new": "ひもは $Y_{m-1}$ で無くなり（$2\\varrho + 1 = m - 1$）、最後の持ち上げで、$X_m$ から直線を一本除いた標準の定値空間 $Y_m$ に行く（\\ref{sec:spaces}）。",
+  "why": "報告 3.1 の 3：sec:spaces では Y_j = X_j ⊕ J_{2ϱ+1−j} は j < m だけで、ひもが 0 本になるのは Y_{m−1}。Y_m は X_m から直線を一本除いた標準の定値空間（同じ章の注意 rem:seesawsteps もそう書く）。",
+  "checked": "文書 sec:spaces（Y_j の式は 0 ≤ j < m、j = m は isStd_spaceY_last、card_Y_m で階数 n_m − 1）と照らした。"
+ },
+ {
+  "id": "D-05",
+  "kind": "断り",
+  "old": "最後の段（ひもが無くなる所）で何が起きるかは、読んでいない。",
+  "new": "最後の段（$Y_{m-1}$ から $Y_m$ へ行く所）の様子は、注釈による記述だけで（注意~\\ref{rem:seesawsteps}）、証明は読んでいない。",
+  "why": "報告 4.2（3082 と 3288）：同じ節の注意 rem:seesawsteps が最後の段を注釈から書いているのに「何が起きるかは読んでいない」。D-04 の直しにも合わせる。",
+  "checked": ""
+ },
+ {
+  "id": "D-06",
+  "kind": "用語",
+  "old": "最後の段（定数の取り方。\\lean{seesaw_identity_atCutScale}）だけ読んだ。",
+  "new": "最後の一手（定数の取り方。\\lean{seesaw_identity_atCutScale}）だけ読んだ。",
+  "why": "報告 4.2（3270）：ここの「最後の段」は証明の最後の一手で、下の列の最後の段とは別の意味。言葉を分ける。",
+  "checked": ""
+ },
+ {
+  "id": "D-07",
+  "kind": "内容",
+  "old": "指標 $\\mu_j$ の重さ $w_j$ に合わせて",
+  "new": "指標 $\\mu_j$ の重さ $-w_j$ に合わせて",
+  "why": "報告 3.4（3112 と 3509）：同じ章の四つの系列の節は「指標 μ_j（重さ −w_j）」。Lean も μ_j の重さは −w_j。",
+  "checked": "New/Foundation/Fields/LevelAndTwists.lean:314 の注釈：untwistedLiftChar j は weight −κ_j、κ_j = liftWeight j = κ₀ + jΔ（文書の w_j = liftWeight、ch:young の定義）。文書全体の w_j の符号の言い方（ch:young の「指標の重さを w_j」）は報告 3.4 の判断のまま残る。"
+ },
+ {
+  "id": "D-08",
+  "kind": "記号",
+  "old": "\\mathrm{restrictedChain}_{\\mathbf{c}}(\\varphi)",
+  "new": "\\mathrm{restrictedChain}_{\\psi,\\mathbf{c}}(\\varphi)",
+  "why": "報告 1.3：restrictedChain の書き方を _{ψ,𝐜} に揃える（ub:def:chains と同じ）。",
+  "checked": ""
+ },
+ {
+  "id": "D-09",
+  "kind": "内容",
+  "old": "一段ぶんの道具は、Lib の一般の補題 \\lean{Exchange.seesaw_periods}（\\src{Lib/Weil/Seesaw.lean:697}）で、二組の持ち上げ（$S \\to T$ と $T' \\to S'$）について、周期を一方の持ち上げから他方の持ち上げに移す。これを、下の列に沿って $m$ 回使う。",
+  "new": "一段ぶんの道具は、Lib の補題 \\lean{Grading.integral_besselGroup_unfold}（補題~\\ref{rel:lem:unfold}）で、\\textsf{UnfoldingStages.lean} の \\lean{integral_unfoldStageOn} がそれを使う。これを、下の列に沿って $m$ 回使う。名前の似た Lib の補題 \\lean{Exchange.seesaw_periods}（\\src{Lib/Weil/Seesaw.lean:697}。二組の持ち上げ $S \\to T$ と $T' \\to S'$ について、周期を一方の持ち上げから他方の持ち上げに移す）は、シーソー恒等式の証明では使わない。New で使うのは、下界の補助の形式の曲がり（\\src{New/Determinant/AuxiliaryForms/DiagonalTurns.lean}）だけである。",
+  "why": "報告 3.1 の 1：seesaw_periods はシーソー恒等式の一段の道具ではない。一段の道具は integral_besselGroup_unfold（rel:lem:unfold）。",
+  "checked": "grep：seesaw_periods を使うのは New/Determinant/AuxiliaryForms/DiagonalTurns.lean（364、387 行。isProportional_of_columnPeriod ほか）だけ。integral_besselGroup_unfold を使うのは New/UpperBound/Seesaw/UnfoldingStages.lean の integral_unfoldStageOn（816 行）。"
+ },
+ {
+  "id": "D-10",
+  "kind": "数",
+  "old": "依存を調べると、定理~\\ref{thm:istheta} を直接使う New の宣言は一つだけで、シーソー恒等式の展開の一段（\\lean{exists_unfoldStage_eq_algFormCoeff_of_sourceFn}、\\src{New/UpperBound/Seesaw/UnfoldingStages.lean:928}）である（HTML の節「テータ持ち上げの位置」）。",
+  "new": "依存を調べると（印 \\texttt{snap-20261201-2} の依存のグラフ）、定理~\\ref{thm:istheta} を直接使う New の宣言は二つで、どちらもシーソー恒等式の展開の一段のファイルにある：\\lean{exists_unfoldStage_eq_algFormCoeff_of_sourceFn}（\\src{New/UpperBound/Seesaw/UnfoldingStages.lean:928}）と、同じファイルの private の補題 \\lean{unfoldStage_eq_zero_of_liftInPairs_eq_zero}（private を数えなければ一つ）。",
+  "why": "報告 2.4（3294）：今の数は 2（うち 1 は private）。",
+  "checked": "depgraph users[isThetaLift_thetaKernel] の New：exists_unfoldStage_eq_algFormCoeff_of_sourceFn と _private…UnfoldingStages…unfoldStage_eq_zero_of_liftInPairs_eq_zero。続く文「依存するのは A(a)・A(b)・B と、その上だけ。定理 C は使わない」も確かめた（closure：span_short_integralRamified_eq_top、indexLe_normalizedPoincare、enough_forms は含む、integral_forms_long は含まない）。"
+ },
+ {
+  "id": "D-11",
+  "kind": "参照",
+  "old": "$T$ を $m$ 重のひねりの集合（定義~\\ref{def:target}）とし",
+  "new": "$T$ を $m$ 重のひねりの集合（定義~\\ref{def:twist} の (4)）とし",
+  "why": "報告 5 節（3306）：def:target は目標の格子。m 重のひねりは def:twist の (4)（def:target 自身もそう引く）。",
+  "checked": ""
+ },
+ {
+  "id": "D-12",
+  "kind": "記号",
+  "old": "$\\beta^{\\triangle}_i = \\varepsilon^{\\mathrm{ch}}_{i,l}\\,\\beta^{\\mathrm{ch}}_{i,l}\\,\\beta^{\\triangle}_{i+1}\\,C_i$（$l = m - i - 1$）",
+  "new": "$\\beta^{\\triangle}_i = \\varepsilon^{\\mathrm{ch}}_{i,n-1}\\,\\beta^{\\mathrm{ch}}_{i,n-1}\\,\\beta^{\\triangle}_{i+1}\\,C_i$（$n - 1 = m - i - 1$）",
+  "why": "付録 D [1]（3468）：決まりで使わない l が添字に残る。(B) は i + n = m なので l = n − 1。新しい文字を入れずに n − 1 と書く。",
+  "checked": "TriangleNorms.lean:467 weightedChainStepFactor adjoint commutation tail row = adjoint * commutation * tail * row（文書の積の順と同じ）。"
+ },
+ {
+  "id": "D-13",
+  "kind": "記号",
+  "old": "そのときに出る定数の大きさが、$L$ 値の比 $\\rho_{ij}$ である（ノルムのべきを除いて）。",
+  "new": "そのときに出る定数の大きさが、$L$ 値の比 $\\rho_{ij}$ である（定数倍とノルムのべきを除いて。定義~\\ref{rel:def:absupto} の $\\simeq$）。",
+  "why": "付録 D [4]（3481）：≃ には定数倍も入る。ほかの所の言い方に揃える。",
+  "checked": ""
+ },
+ {
+  "id": "D-14",
+  "kind": "断り",
+  "old": "という形である（調査の報告による）。",
+  "new": "という形である（Lean の主張は、定理~\\ref{thm:ex-square} の後の注と \\ref{sec:ex-usage} に書いた）。",
+  "why": "報告 4.2（3537）：SquareLaw は交換の章が snap-20261201-2 の Lean から書いている。",
+  "checked": ""
+ },
+ {
+  "id": "D-15",
+  "kind": "断り",
+  "old": "\\item $W_j$ の符号の選び方の理由。四つの系列の表の階数の欄（この版では確かめていない）。",
+  "new": "\\item $W_j$ の符号の選び方の理由。四つの系列の表の階数の欄のうち、組の持ち上げの行（$1 \\to 2z$）。上の反復持ち上げと下の反復持ち上げの行は \\ref{sec:spaces}、補助の持ち上げの行は定義~\\ref{def:WV} で、Lean と照らしてある。",
+  "why": "報告 4.2（3540）：X_j、Y_j の階数は sec:spaces（冒頭の枠：定義と主張を Lean で照らした）、W_j、V_j は def:WV（この章の枠：定義は Lean を読んだ）が確かめている。組の持ち上げの行は根拠の枠が無いので残す。",
+  "checked": ""
+ },
+ {
+  "id": "D-16",
+  "kind": "断り",
+  "old": "\\item もう一本の持ち上げの列の先（補助の形式がどう作られるか。道と曲がり角）。役割は分かった（下の「調査で埋まった所」）。",
+  "new": "\\item もう一本の持ち上げの列の先（補助の形式がどう作られるか。道と曲がり角）。役割は分かった（下の「調査で埋まった所」）。作り方は、\\ref{ch:lower} 章の右の道（定義~\\ref{br:def:aux}、定理~\\ref{br:thm:aux}、\\ref{br:thm:shortspan}）に書いた。",
+  "why": "報告 4.2（3541）：ch:lower の右の道が補助の形式の作り方を書いている。項目は消さず、引く先を足す。",
+  "checked": ""
+ },
+ {
+  "id": "D-17",
+  "kind": "体裁",
+  "old": "$\\tilde Y^0_0 = Y_0 \\oplus (\\text{直線})$ から始まり",
+  "new": "$Y_0$ に直線を一本足した空間 $\\tilde Y^0_0$ から始まり",
+  "why": "報告 6.2 / 付録 D [6]（3549）：式の中の日本語を外に出す。",
+  "checked": ""
+ },
+ {
+  "id": "D-18",
+  "kind": "数",
+  "old": "（$13$ ファイル、宣言 $349$ 個）",
+  "new": "（$13$ ファイル、宣言 $380$ 個。自動で作られる補題は親に数えた。印 \\texttt{snap-20261201-2}）",
+  "why": "報告 2.4（3553）：数え直すと 380。",
+  "checked": "depgraph（grh-snapshot）：module が New.Determinant.Exchange で始まる節点 380、モジュール 13。"
+ },
+ {
+  "id": "D-19",
+  "kind": "記号",
+  "old": "出口 1・出口 2 を「$\\kappa\\cdot$ 大きい側 $= c\\cdot$ 小さい側」の形にしたことである。",
+  "new": "出口 1・出口 2 を「$\\mathrm{cmp}\\cdot$ 大きい側 $= c\\cdot$ 小さい側」の形にしたことである（Lean の文字は $\\kappa$）。",
+  "why": "報告 7.1（3555）：この章は Lean の κ を cmp と言い換えると決めている（言葉と文字の表）。",
+  "checked": ""
+ },
+ {
+  "id": "D-20",
+  "kind": "記号",
+  "old": "$\\alpha$、$\\beta$ を $[U(1)]$ の指標、$f \\in \\mathcal{S}(\\mathrm{Hom}(W, V))$ とする。関数\n\\begin{align*}\n  \\theta^{W,V}_{\\beta,\\alpha}(f) &: U(W)(\\mathbb{A}) \\times U(V)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\theta^{W,V}_{\\beta,\\alpha}(f)(g, h) &= \\beta(\\det h)\\,\\alpha(\\det g)^{-1}\\cdot\\theta\\bigl(\\omega(g, h)\\,f\\bigr)\n\\end{align*}\nを\\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y : U(V)(\\mathbb{A}) \\to \\mathbb{C}$ について、関数\n\\begin{align*}\n  \\Theta^{V \\to W}_{\\beta,\\alpha}(f;\\, y) &: U(W)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\Theta^{V \\to W}_{\\beta,\\alpha}(f;\\, y)(g) &= \\int_{[U(V)]}\\theta^{W,V}_{\\beta,\\alpha}(f)(g, h)\\,y(h)\\,dh\n\\end{align*}\nを、$y$ の、$V$ から $W$ への\\textbf{持ち上げ}という。逆向きも、同じ核で定める：$[U(W)]$ の上の関数 $y' : U(W)(\\mathbb{A}) \\to \\mathbb{C}$ について\n\\begin{align*}\n  \\Theta^{W \\to V}_{\\beta,\\alpha}(f;\\, y') &: U(V)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\Theta^{W \\to V}_{\\beta,\\alpha}(f;\\, y')(h) &= \\int_{[U(W)]}\\theta^{W,V}_{\\beta,\\alpha}(f)(g, h)\\,y'(g)\\,dg\n\\end{align*}\nを、$y'$ の、$W$ から $V$ への持ち上げという。矢印の元の側の群で積分する。核の上つきの順（$W, V$）は、$\\mathrm{Hom}(W, V)$ の向きで、持ち上げの向きとは関係ない。\n\\begin{itemize}[leftmargin=*]\n\\item $y$ が保型形式のとき、\\textbf{保型形式の持ち上げ}という。\n\\item $y = 1$（定数関数）のとき、\\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\\beta,\\alpha}(f) = \\Theta^{V \\to W}_{\\beta,\\alpha}(f;\\, 1) : U(W)(\\mathbb{A}) \\to \\mathbb{C}$ と書く。\n\\end{itemize}\n\\end{definition}\n\n\\textbf{「指標の持ち上げ」の指標は、どこにあるか。}$y = 1$ とした式には、持ち上げる相手が見えない。相手は、核の中の $\\beta$ である。指標を核の外に出すと\n\\begin{align*}\n  I^{W,V}_{\\beta,\\alpha}(f)(g) &= \\alpha(\\det g)^{-1}\\int_{[U(V)]}\\theta\\bigl(\\omega(g, h)\\,f\\bigr)\\,\\beta(\\det h)\\,dh \\\\\n  &= \\alpha(\\det g)^{-1}\\cdot\\Theta^{V \\to W}_{1,1}\\bigl(f;\\ \\beta\\circ\\det\\bigr)(g)\n\\end{align*}\nである。つまり、\n\\begin{itemize}[leftmargin=*]\n\\item 持ち上げられているのは、$[U(V)]$ の上の関数 $\\beta\\circ\\det$（$U(V)(\\mathbb{A})$ の指標）である。指標を付けない核 $\\theta^{W,V}_{1,1}$ で、$U(W)$ へ持ち上げる。\n\\item もう一つの指標 $\\alpha$ は、持ち上げた後の関数に、$U(W)(\\mathbb{A})$ の指標 $\\alpha(\\det g)^{-1}$ を掛けるだけである。\n\\item $\\beta\\circ\\det$ は、$[U(V)]$ の上の保型形式である（一次元の表現を張る。尖点形式ではない）。だから、指標の持ち上げは、保型形式の持ち上げの特別な場合で、「核に指標を入れて $1$ を持ち上げる」と書いても、「指標を付けない核で $\\beta\\circ\\det$ を持ち上げる」と書いても、同じ関数である。Lean は、前の書き方をする。\n\\item 持ち上げた結果 $I^{W,V}_{\\beta,\\alpha}(f)$ は、$U(W)(\\mathbb{A})$ の上の関数で、一般には指標ではない。",
+  "new": "$\\alpha$、$\\beta$ を $[U(1)]$ の指標、$\\phi \\in \\mathcal{S}(\\mathrm{Hom}(W, V))$ とする。関数\n\\begin{align*}\n  \\theta^{W,V}_{\\beta,\\alpha}(\\phi) &: U(W)(\\mathbb{A}) \\times U(V)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\theta^{W,V}_{\\beta,\\alpha}(\\phi)(g, h) &= \\beta(\\det h)\\,\\alpha(\\det g)^{-1}\\cdot\\theta\\bigl(\\omega(g, h)\\,\\phi\\bigr)\n\\end{align*}\nを\\textbf{指標つきのテータ核}という。$[U(V)]$ の上の関数 $y : U(V)(\\mathbb{A}) \\to \\mathbb{C}$ について、関数\n\\begin{align*}\n  \\Theta^{V \\to W}_{\\beta,\\alpha}(\\phi;\\, y) &: U(W)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\Theta^{V \\to W}_{\\beta,\\alpha}(\\phi;\\, y)(g) &= \\int_{[U(V)]}\\theta^{W,V}_{\\beta,\\alpha}(\\phi)(g, h)\\,y(h)\\,dh\n\\end{align*}\nを、$y$ の、$V$ から $W$ への\\textbf{持ち上げ}という。逆向きも、同じ核で定める：$[U(W)]$ の上の関数 $y' : U(W)(\\mathbb{A}) \\to \\mathbb{C}$ について\n\\begin{align*}\n  \\Theta^{W \\to V}_{\\beta,\\alpha}(\\phi;\\, y') &: U(V)(\\mathbb{A}) \\to \\mathbb{C}, \\\\\n  \\Theta^{W \\to V}_{\\beta,\\alpha}(\\phi;\\, y')(h) &= \\int_{[U(W)]}\\theta^{W,V}_{\\beta,\\alpha}(\\phi)(g, h)\\,y'(g)\\,dg\n\\end{align*}\nを、$y'$ の、$W$ から $V$ への持ち上げという。矢印の元の側の群で積分する。核の上つきの順（$W, V$）は、$\\mathrm{Hom}(W, V)$ の向きで、持ち上げの向きとは関係ない。\n\\begin{itemize}[leftmargin=*]\n\\item $y$ が保型形式のとき、\\textbf{保型形式の持ち上げ}という。\n\\item $y = 1$（定数関数）のとき、\\textbf{指標の持ち上げ}（テータ積分）といい、$I^{W,V}_{\\beta,\\alpha}(\\phi) = \\Theta^{V \\to W}_{\\beta,\\alpha}(\\phi;\\, 1) : U(W)(\\mathbb{A}) \\to \\mathbb{C}$ と書く。\n\\end{itemize}\n\\end{definition}\n\n\\textbf{「指標の持ち上げ」の指標は、どこにあるか。}$y = 1$ とした式には、持ち上げる相手が見えない。相手は、核の中の $\\beta$ である。指標を核の外に出すと\n\\begin{align*}\n  I^{W,V}_{\\beta,\\alpha}(\\phi)(g) &= \\alpha(\\det g)^{-1}\\int_{[U(V)]}\\theta\\bigl(\\omega(g, h)\\,\\phi\\bigr)\\,\\beta(\\det h)\\,dh \\\\\n  &= \\alpha(\\det g)^{-1}\\cdot\\Theta^{V \\to W}_{1,1}\\bigl(\\phi;\\ \\beta\\circ\\det\\bigr)(g)\n\\end{align*}\nである。つまり、\n\\begin{itemize}[leftmargin=*]\n\\item 持ち上げられているのは、$[U(V)]$ の上の関数 $\\beta\\circ\\det$（$U(V)(\\mathbb{A})$ の指標）である。指標を付けない核 $\\theta^{W,V}_{1,1}$ で、$U(W)$ へ持ち上げる。\n\\item もう一つの指標 $\\alpha$ は、持ち上げた後の関数に、$U(W)(\\mathbb{A})$ の指標 $\\alpha(\\det g)^{-1}$ を掛けるだけである。\n\\item $\\beta\\circ\\det$ は、$[U(V)]$ の上の保型形式である（一次元の表現を張る。尖点形式ではない）。だから、指標の持ち上げは、保型形式の持ち上げの特別な場合で、「核に指標を入れて $1$ を持ち上げる」と書いても、「指標を付けない核で $\\beta\\circ\\det$ を持ち上げる」と書いても、同じ関数である。Lean は、前の書き方をする。\n\\item 持ち上げた結果 $I^{W,V}_{\\beta,\\alpha}(\\phi)$ は、$U(W)(\\mathbb{A})$ の上の関数で、一般には指標ではない。",
+  "why": "付録 D [1]（3606）：核に入れるシュワルツ関数は小文字 ϕ（writing-style 4.6a）。定義 def:ex-kernel と、その後の「指標の持ち上げの指標」の段落の f を ϕ に。",
+  "checked": ""
+ },
+ {
+  "id": "D-21",
+  "kind": "記号",
+  "old": "シュワルツ関数 $f \\in \\mathcal{S}(\\mathrm{Hom}(W, V))$ の、無限素点の成分を",
+  "new": "シュワルツ関数 $\\phi \\in \\mathcal{S}(\\mathrm{Hom}(W, V))$ の、無限素点の成分を",
+  "why": "付録 D [1]（3668）：シュワルツ関数は ϕ。",
+  "checked": ""
+ },
+ {
+  "id": "D-22",
+  "kind": "体裁",
+  "old": "保型形式の持ち上げ（上の反復持ち上げ、下の反復持ち上げ、補助の持ち上げ）の大きさを、指標の持ち上げを通して $L$ 値に結びつける、というのが下界の議論の形である（メインの読み。内積公式の行は、ファイルの冒頭の注釈による）。",
+  "new": "\\interp 保型形式の持ち上げ（上の反復持ち上げ、下の反復持ち上げ、補助の持ち上げ）の大きさを、指標の持ち上げを通して $L$ 値に結びつける、というのが下界の議論の形である（内積公式の行は、ファイルの冒頭の注釈による）。",
+  "why": "報告 6.2 / 付録 D [6]（3658）：解釈に \\interp が無い。役割名「メインの読み」を \\interp に置き換える。",
+  "checked": ""
+ },
+ {
+  "id": "D-23",
+  "kind": "内容",
+  "old": "出口 2 を使う所だけで、上界、定理 B、良いひねり、jet の評価には出てこない。",
+  "new": "出口 2 を使う所（\\src{New/OneLift/ComparisonOperator}）だけで、上界、定理 B、良いひねり、jet の評価のフォルダには出てこない（良いひねりの存在は、出口 2 を、最初の交換を通して使う。\\ref{gt:sec:measure}）。",
+  "why": "報告 4.1（3678）：「良いひねりには出てこない」はファイルの単位では正しいが、良いひねりは出口 2 を通して交換の恒等式を使う。",
+  "checked": "grep IsSchwartzVector：New/Determinant/Exchange の 8 ファイルと New/OneLift/ComparisonOperator の 1 ファイルだけ。Lean の依存（depgraph, snap-20261201-2）：CriticalPair.detPeriodComparisonConstant_spec（New/Congruences/Selmer/ClassSums）→ Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one（New/OneLift/ComparisonOperator/ThreeExchanges）→ Exchange.exists_classSum_eq_thetaIntegral_up_to_scale → exists_twistedClassSum_comparison → Exchange.exchange_identity。detPeriodComparisonConstant_spec の閉包の New 569 のうち Exchange のフォルダ 287。"
+ },
+ {
+  "id": "D-24",
+  "kind": "記号",
+  "old": "全単射 $b \\sqcup a \\simeq n$ として与える",
+  "new": "全単射 $b \\sqcup a \\to n$ として与える",
+  "why": "報告 1.1 / 付録 D [1]（3740）：≃ は rel:def:absupto の関係だけに使う。",
+  "checked": ""
+ },
+ {
+  "id": "D-25",
+  "kind": "内容",
+  "old": "下界の議論で最後に使うのは、大きさ $|c|^2$ だけである。",
+  "new": "使う側（下界と、良いひねりの存在の最初の交換。\\ref{gt:sec:measure}）が最後に使うのは、大きさ $|c|^2$ だけである。",
+  "why": "報告 4.1（3785）：良いひねり（gt:lem:detperiod）も最初の交換の |γ|² を使う。",
+  "checked": "文書 gt:lem:detperiod の証明の注：最初の交換は γ·Λ = 1、|γ|² = C/lValueProd を与える。Lean の依存（depgraph, snap-20261201-2）：CriticalPair.detPeriodComparisonConstant_spec（New/Congruences/Selmer/ClassSums）→ Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one（New/OneLift/ComparisonOperator/ThreeExchanges）→ Exchange.exists_classSum_eq_thetaIntegral_up_to_scale → exists_twistedClassSum_comparison → Exchange.exchange_identity。detPeriodComparisonConstant_spec の閉包の New 569 のうち Exchange のフォルダ 287。"
+ },
+ {
+  "id": "D-26",
+  "kind": "体裁",
+  "old": "（つまり $x_0$ が右逆を持つ。$x_0$ が全射な。$O_E/\\mathfrak{m}$ は体とは限らない）",
+  "new": "（つまり $x_0$ が右逆を持つ。これは、$x_0$ が全射であることと同じである。$O_E/\\mathfrak{m}$ は体とは限らない）",
+  "why": "付録 D [6]（3886）：文が切れている。可換環の上で、行き先が自由加群の線形写像は、全射なら分裂するので、右逆を持つことと全射は同値。",
+  "checked": ""
+ },
+ {
+  "id": "D-27",
+  "kind": "体裁",
+  "old": "\\item \\textbf{主定理との対応}（メインの読み）。$W = W_1 \\oplus W_2$ なら",
+  "new": "\\item \\textbf{主定理との対応}。\\interp $W = W_1 \\oplus W_2$ なら",
+  "why": "報告 6.2 / 付録 D [6]（3897）：解釈に \\interp が無い（役割名「メインの読み」）。後の括弧「Lean の証明を読んだ」「証明の本文を読んだ」は確かめた所としてそのまま。",
+  "checked": ""
+ },
+ {
+  "id": "D-28",
+  "kind": "参照",
+  "old": "\\item \\textbf{使う所}：三角形の四角形の可換性（定理~\\ref{thm:triangle} の (i)。\\lean{exists_squareLaw_triangleTransposedLift}、\\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理。反復持ち上げのノルムの定数に $L$ 値の比 $\\rho_{ij}$ が出るのは、ここからである（定理~\\ref{thm:chainnorm}）。使う側は、ブロックの行列式から作った対応する組（\\lean{areMatched_blockDeterminantFns}）を入れて、列の持ち上げのデータについての等式を取り出す。",
+  "new": "\\item \\textbf{使う所}：三角形の四角形の可換性（定義~\\ref{rel:def:istriangle} の (T1)。定理~\\ref{thm:triangle} (a)。\\lean{exists_squareLaw_triangleTransposedLift}、\\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理。反復持ち上げのノルムの定数に、$L$ 値の比 $\\rho_{ij}$ が（定数倍とノルムのべきを除いて）出るのは、ここからである（定理~\\ref{thm:chainnorm}）。使う側は、ブロックの行列式から作った対応する組（\\lean{areMatched_blockDeterminantFns}）を入れて、四角形の二つの道の値についての、点ごとの等式を取り出す（\\ref{sec:ex-usage}）。",
+  "why": "報告 5 節（3899）：thm:triangle の (i) は無い（(T1) は rel:def:istriangle）。付録 D [4]：ρ_ij は定数倍とノルムのべきを除いて。付録 D [2]：「持ち上げのデータ」は LValueData の名前で、ここは使う側が取り出す等式（sec:ex-usage の 2：一点の δ_w を入れて、A と B の値の点ごとの等式）。",
+  "checked": ""
+ },
+ {
+  "id": "D-29",
+  "kind": "内容",
+  "old": "で、補助の持ち上げのグラム行列式を $L$ 値の積 $\\Gamma_j$ に直す（\\ref{sec:steptoL} の (3)、定理~\\ref{thm:comparisondet}）。",
+  "new": "で、補助の持ち上げのグラム行列式を $L$ 値の積 $\\Gamma_j$ に直す（\\ref{sec:steptoL} の (3)、定理~\\ref{thm:comparisondet}）。同じファイルの最初の交換（\\lean{Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one}）を通して、良いひねりの存在（補題~\\ref{gt:lem:detperiod}。$z = 1$ の組の行列式の核の周期。\\ref{gt:sec:measure}）でも使う。",
+  "why": "報告 4.1（3924）：出口 2 の「使う所」に良いひねりが無い。",
+  "checked": "Lean の依存（depgraph, snap-20261201-2）：CriticalPair.detPeriodComparisonConstant_spec（New/Congruences/Selmer/ClassSums）→ Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one（New/OneLift/ComparisonOperator/ThreeExchanges）→ Exchange.exists_classSum_eq_thetaIntegral_up_to_scale → exists_twistedClassSum_comparison → Exchange.exchange_identity。detPeriodComparisonConstant_spec の閉包の New 569 のうち Exchange のフォルダ 287。"
+ },
+ {
+  "id": "D-30",
+  "kind": "数",
+  "old": "Lean で \\lean{AreMatched} が出るファイルは、交換のフォルダの $8$ 個、出口を使う側の $6$ 個、Lib の $3$ 個で、上界、定理 B、良いひねりには出てこない。",
+  "new": "Lean で \\lean{AreMatched} が文字で出るファイルは、交換のフォルダの $7$ 個、ほかの New の $5$ 個（出口を使う側：比較の作用素の $2$ 個、三角形の \\textsf{ChainNorms}、補助の形式の \\textsf{Turns} と \\textsf{DiagonalTurns}）、Lib の $2$ 個で（印 \\texttt{snap-20261201-2}）、上界、定理 B、良いひねりのフォルダには出てこない（良いひねりの存在は、出口 2 を、最初の交換を通して使う。\\ref{gt:sec:measure}）。",
+  "why": "報告 2.4（3929）と 4.1：数え直し（7、5、2）と、良いひねりの古い位置づけ。",
+  "checked": "grep -l AreMatched（grh-snapshot/src）：Exchange の OneSquare、SquareLaw、Setup、TheoremForPartners、StableSpacesStandardData、EquivariantDifference、MatchingPartners の 7。New の OneExchange、ExplicitMatching、ChainNorms、Turns、DiagonalTurns の 5。Lib の PartnerAlgebra、LineGaussSums の 2（依存で数えると Lib は TameGaussSum を足して 3）。"
+ },
+ {
+  "id": "D-31",
+  "kind": "記号",
+  "old": "数 $c$（$|c|^2 = C\\cdot L_*(t)$。$t$ は塊の長さ）",
+  "new": "数 $c$（$|c|^2 = C_{\\mathrm{ex}}\\cdot L_*(t)$。$t$ は塊の長さ）",
+  "why": "報告 7.1（3944）：交換の定数は、この章では C_ex。",
+  "checked": ""
+ },
+ {
+  "id": "D-32",
+  "kind": "内容",
+  "old": "「対応する関数について等式が成り立つ」という主張は、使う側では、",
+  "new": "出口 2 は、この表の外で、良いひねりの存在でも使う（最初の交換。$z = 1$ の組の $L$ 値の比を補間する所。\\ref{gt:sec:measure}）。\n\n「対応する関数について等式が成り立つ」という主張は、使う側では、",
+  "why": "報告 4.1（3961–3973）：表「下界の流れの中での位置」に良いひねりが無い。表の後に一行足す。",
+  "checked": "Lean の依存（depgraph, snap-20261201-2）：CriticalPair.detPeriodComparisonConstant_spec（New/Congruences/Selmer/ClassSums）→ Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one（New/OneLift/ComparisonOperator/ThreeExchanges）→ Exchange.exists_classSum_eq_thetaIntegral_up_to_scale → exists_twistedClassSum_comparison → Exchange.exchange_identity。detPeriodComparisonConstant_spec の閉包の New 569 のうち Exchange のフォルダ 287。"
+ },
+ {
+  "id": "D-33",
+  "kind": "数",
+  "old": "\\textbf{フォルダの外との関係}（印 \\texttt{snap-20261201-1} の依存のデータ）。このフォルダは、\\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、この印で Lib へ移った（\\src{Lib/Adelic/Unitary/RationalPoints.lean}、\\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のデータには、Lib の定義 \\lean{realCoord} の、自動で作られる展開の補題が一つ、このフォルダの宣言として出る（Lean が、その補題を、最初に要ったファイルで作るため。定義そのものは Lib にあり、置き場所の問題ではない。監視に確かめた）。",
+  "new": "\\textbf{フォルダの外との関係}（印 \\texttt{snap-20261201-2} の依存のグラフで数え直した。数は印 \\texttt{snap-20261201-1} と同じ）。このフォルダは、\\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。依存のグラフでは、ほかに \\textsf{StableSpacesStandardData} の補題 $5$ 個が、Lib の \\textsf{TameGaussSum} から使われているように見えるが、これは Lib の構造体 \\lean{Exchange.IntegralFrame} の名前空間に付いた補題の見かけで（使うのは同じファイルの中だけ）、数に入れない。印 \\texttt{snap-20261201-1} より前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、印 \\texttt{snap-20261201-1} で Lib へ移った（\\src{Lib/Adelic/Unitary/RationalPoints.lean}、\\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のグラフには、Lib の定義 \\lean{realCoord} の、自動で作られる展開の補題が一つ、このフォルダの宣言として出る（Lean が、その補題を、最初に要ったファイルで作るため。定義そのものは Lib にあり、置き場所の問題ではない。監視に確かめた）。",
+  "why": "報告 2.4（3978）と付録 D [2][3]：印が snap-20261201-1 のまま、「依存のデータ」→「依存のグラフ」、「前の印」「この印」が曖昧。報告の 33 は見かけを含む（下の checked）。",
+  "checked": "depgraph：Exchange の外から使われる節点 33 = SquareLaw 22、StableSpacesStandardData 5、MatchingPartners 3、OneSquare 1（one_square_identity_of_isEdgeFamily）、TheoremForPartners 1（exchange_identity）、Setup 1（ExchangeRange）。StableSpacesStandardData の 5 個（stdColDatum_mul_sub_smul ほか）の「使う側」は節点 New.Exchange.IntegralFrame（module Lib.Weil.TameGaussSum。Lib の構造体）で、grep では同じファイルの中だけで使われる。だから実際は 28 で文書のとおり。Exchange は New のほかのフォルダを使わない（0 個）。"
+ },
+ {
+  "id": "D-34",
+  "kind": "記号",
+  "old": "（$X$ の分解は固定する。Lean の引数 $D$）",
+  "new": "（$X$ の分解は固定する。Lean の引数名は $D$ で、許容されるデータ $D$ とは別のもの）",
+  "why": "付録 D [1]（4006）：D は許容されるデータの決まった文字。",
+  "checked": ""
+ },
+ {
+  "id": "D-35",
+  "kind": "数",
+  "old": "\\src{Lib/SiegelWeil/Tower}（$9$ ファイル）",
+  "new": "\\src{Lib/SiegelWeil/Tower}（$8$ ファイル。印 \\texttt{snap-20261201-2}）",
+  "why": "報告 2.4（4152）：今は 8 ファイル。",
+  "checked": "ls grh-snapshot/src/Lib/SiegelWeil/Tower：ConstantTerm、FiniteTateIntegral、FunctionalEquation、LargeSideConstantTerm、LineGaussSums、PrincipalIdeles、RealConeIntegral、TestVector。"
+ },
+ {
+  "id": "D-36",
+  "kind": "記号",
+  "old": "（\\lean{planeConstantTermModulus}。試験関数 $f_0$ と空間の分解 $e$ による）",
+  "new": "（\\lean{planeConstantTermModulus}。試験関数 $f_0$ と、空間の分解（\\lean{exists_isBaseAdapted} で取るもの）による）",
+  "why": "付録 D [1]（4163）：同じ定理の中で e は下の段の指数。分解を言葉で言う（段 2 の注と同じ言い方）。",
+  "checked": ""
+ },
+ {
+  "id": "D-37",
+  "kind": "体裁",
+  "old": "$\\mathrm{CT}$ は、上の設定の、直線に沿った定数項（\\lean{planeConstantTerm}）で、",
+  "new": "$\\mathrm{CT}$ は、上の設定の、直線に沿った定数項（\\lean{planeConstantTerm}）で、$U(W^+)(\\mathbb{A})$ の上の関数を、レヴィ部分 $GL_1 \\times U(W)$ のアデールの点の上の関数に送る。",
+  "why": "報告 6.2 / 付録 D [6]（4169）：写像 CT の定義域と行き先を書く（設定の段落の言い方による）。",
+  "checked": ""
+ },
+ {
+  "id": "D-38",
+  "kind": "参照",
+  "old": "（双曲平面一つの、二つの混合模型。\\textsf{LineTerms} の \\lean{tsum_lineTerm}）",
+  "new": "（双曲平面一つの、二つの混合模型。\\textsf{LineTerms}（\\src{Lib/SiegelWeil/LineParabolics}。\\src{Lib/SiegelWeil/Tower} の外）の \\lean{tsum_lineTerm}）",
+  "why": "報告 2.4（4152 の注）：LineTerms は Tower ではなく LineParabolics にある。",
+  "checked": "Lib/SiegelWeil/LineParabolics/LineTerms.lean:266 lemma tsum_lineTerm。"
+ },
+ {
+  "id": "D-39",
+  "kind": "断り",
+  "old": "\\item 段 1、3、4 の証明の中身。とくに段 1（塔の頂上で、なぜ交換が成り立つか。周期の恒等式とは何か）。",
+  "new": "\\item 段 1 の内側の積分（\\lean{exists_integral_thetaTerm_eq_of_periods}）の中身と、段 3・段 4 の証明の中身。段 1 の、塔の頂上で交換が成り立つ理由と周期の恒等式は、定理~\\ref{thm:ex-s1c} の後の注と \\ref{sec:ex-use} に、段に分ける所まで書いた。",
+  "why": "報告 4.2（4197）：段 1 は thm:ex-s1c の後の注・sec:ex-use で大部分を書いた。章の枠（読んでいないのは内側の積分、錐の積分、段 3・4）に合わせる。",
+  "checked": ""
+ },
+ {
+  "id": "D-40",
+  "kind": "断り",
+  "old": "\\item 出口 1 の定数 $\\mathrm{cmp}$ が、反復持ち上げの側でどう扱われるか（述語 \\lean{HasAbsUpToNormPower} と、対数で指数を取り出す \\lean{normDivExponent}。別の主題として扱う予定）。",
+  "new": "\\item 出口 1 の定数 $\\mathrm{cmp}$ から作る $b_\\psi = \\overline{c/\\mathrm{cmp}}$ の大きさが $\\rho$ になる計算（\\lean{CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd}）。述語 \\lean{HasAbsUpToNormPower} と、指数を取り出す \\lean{normDivExponent} は、定義~\\ref{rel:def:absupto} に書いた。",
+  "why": "報告 4.2（4200）：HasAbsUpToNormPower と normDivExponent は rel:def:absupto と sec:ex-usage で書いた。残るのは b_ψ の大きさの計算（sec:ex-usage の末尾で読んでいないと断ってある）。",
+  "checked": ""
+ },
+ {
+  "id": "D-41",
+  "kind": "記号",
+  "old": "\\item \\textbf{すでに、誤差が引数の補題がある。}\\lean{jetSize_le_add}（主張を読んだ）は、自然数 $l$、$n$、$e$ について、$l \\le n + e$ なら\n\\[\n  s_\\infty(l) \\le s_\\infty(n) + e\\,\\bigl(\\log(n + e + 1) + \\log(M/\\Omega)\\bigr)\n\\]\nと言う（$s_\\infty(l) = \\log l! + l\\log(M/\\Omega)$。\\lean{jetSize}）。余り $e$ が引数、結論の誤差が $e$ の式である。上界と下界の両方が使っている。\\lean{sum_range_jetSize_add_eq}（定理~\\ref{thm:rowsum}）も、余りを記号のまま足した等式である。",
+  "new": "\\item \\textbf{すでに、誤差が引数の補題がある。}\\lean{jetSize_le_add}（主張を読んだ）は、自然数 $\\ell$、$n$、$e$ について、$\\ell \\le n + e$ なら\n\\[\n  s_\\infty(\\ell) \\le s_\\infty(n) + e\\,\\bigl(\\log(n + e + 1) + \\log(M/\\Omega)\\bigr)\n\\]\nと言う（$s_\\infty(\\ell) = \\log \\ell! + \\ell\\log(M/\\Omega)$。\\lean{jetSize}）。余り $e$ が引数、結論の誤差が $e$ の式である。上界と下界の両方が使っている。\\lean{sum_range_jetSize_add_eq}（定理~\\ref{thm:rowsum}）も、余りを記号のまま足した等式である。",
+  "why": "報告 1.2 / 付録 D [1]（4255）：行の長さに l を使わない。s_∞(ℓ) に揃える。",
+  "checked": ""
+ },
+ {
+  "id": "E-kappa-4402",
+  "kind": "記号",
+  "old": "高さ $h$ の列の本数 $\\kappa(\\tau, h)$ で与えたもの",
+  "new": "高さ $h$ の列の本数 $\\kappa_\\tau(h)$ で与えたもの",
+  "why": "κ(τ,h) と κ_τ(h) の二通りの書き方を、1 章（主張 2・ub:def:D）の κ_τ(h) に揃える（報告 1.3、notation-survey A9）。",
+  "checked": ""
+ },
+ {
+  "id": "E-kappa-4403",
+  "kind": "記号",
+  "old": "ヤング図形 $\\kappa(\\tau, \\cdot)$ のワイル加群",
+  "new": "ヤング図形 $\\kappa_\\tau$ のワイル加群",
+  "why": "κ(τ,·) を κ_τ に揃える（同上）。",
+  "checked": ""
+ },
+ {
+  "id": "E-vacuum-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{vacuumFn}、\\lean{adelicHeisenberg}}{Lib/Weil/Construction/WeilData.lean:129}",
+  "new": "\\leanhead{\\lean{vacuumFn}、\\lean{adelicHeisenberg}}{Lib/Weil/Construction/WeilData.lean:129、Lib/Weil/Construction/WeilData.lean:140}",
+  "why": "宣言 2 に場所 1。adelicHeisenberg の場所が抜けていた。",
+  "checked": "depgraph（grh-snapshot）：New.adelicHeisenberg は Lib.Weil.Construction.WeilData の 140 行（注釈の始まり）。"
+ },
+ {
+  "id": "E-thetafn-phi",
+  "kind": "記号",
+  "old": "\\item $f \\in \\mathcal{S}(V)$ の\\textbf{テータ関数}：アデールのベクトル $u$ の関数 $u \\mapsto \\theta_V(\\varrho(u)f)$。Lean では、$\\mathcal{S}(V)$ の元 $f$ を関数として読むと、この関数になる（$f(u) = \\theta_V(\\varrho(u)f)$。\\texttt{FunLike} の定め方）。平行移動は、テータ関数の引数をずらす操作になる：$(\\varrho(u')f)(u) = \\beta(u, u')\\,f(u + u')$（\\lean{rho_apply}）。",
+  "new": "\\item $\\phi \\in \\mathcal{S}(V)$ の\\textbf{テータ関数}：アデールのベクトル $u$ の関数 $u \\mapsto \\theta_V(\\varrho(u)\\phi)$。Lean では、$\\mathcal{S}(V)$ の元 $\\phi$ を関数として読むと、この関数になる（$\\phi(u) = \\theta_V(\\varrho(u)\\phi)$。\\texttt{FunLike} の定め方）。平行移動は、テータ関数の引数をずらす操作になる：$(\\varrho(u')\\phi)(u) = \\beta(u, u')\\,\\phi(u + u')$（\\lean{rho_apply}）。",
+  "why": "シュワルツ関数の文字は小文字 ϕ（writing-style 4 節 6a、4a 節）。𝒮(V) の定義の中の再生核の式の f（可積分な関数一般）は残す。",
+  "checked": ""
+ },
+ {
+  "id": "E-entiretheta-phi",
+  "kind": "記号",
+  "old": "ガウス因子を掛けた $\\Theta_f(y) = f(\\mathrm{realVec}\\,y)\\,e^{|y|^2/2}$。",
+  "new": "ガウス因子を掛けた $\\Theta_\\phi(y) = \\phi(\\mathrm{realVec}\\,y)\\,e^{|y|^2/2}$。",
+  "why": "同上（sec:thetas は Θ_φ と書く。添字の文字を ϕ に揃える）。",
+  "checked": ""
+ },
+ {
+  "id": "E-weilrep-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{Space.ω}、\\lean{pairWeil}、\\lean{AutChar.HasWeight}}{Lib/Weil/Construction/AdelicRepresentation.lean:256、Lib/Weil/DualPair/Defs.lean:164}",
+  "new": "\\leanhead{\\lean{Space.ω}、\\lean{pairWeil}、\\lean{AutChar.HasWeight}}{Lib/Weil/Construction/AdelicRepresentation.lean:256、Lib/Weil/DualPair/Defs.lean:164、Lib/ClassField/HeckeCharacter/Basic.lean:133}",
+  "why": "宣言 3 に場所 2。AutChar.HasWeight の場所が抜けていた。",
+  "checked": "depgraph：New.AutChar.HasWeight は Lib.ClassField.HeckeCharacter.Basic の 133 行。"
+ },
+ {
+  "id": "E-vacuum-def-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{vacElem}、\\lean{Space.ϱ}、\\lean{finHeisenbergOp}、\\lean{finitePart}}{Lib/Weil/Construction/AdelicRepresentation.lean:264、Lib/Weil/Construction/VacuumProjections.lean:776}",
+  "new": "\\leanhead{\\lean{vacElem}、\\lean{Space.ϱ}、\\lean{finHeisenbergOp}、\\lean{finitePart}}{Lib/Weil/Construction/AdelicRepresentation.lean:264、Lib/Weil/Construction/AdelicRepresentation.lean:253、Lib/Weil/Construction/AdelicRepresentation.lean:987、Lib/Weil/Construction/VacuumProjections.lean:776}",
+  "why": "宣言 4 に場所 2。Space.ϱ と finHeisenbergOp の場所が抜けていた。",
+  "checked": "depgraph：New.Space.ϱ は AdelicRepresentation の 253 行、New.Space.finHeisenbergOp は同じファイルの 987 行。"
+ },
+ {
+  "id": "E-ea-4615",
+  "kind": "記号",
+  "old": "行列を線形写像 $V_{\\kappa, e} \\to V_{\\kappa, e_a}$ と読む。",
+  "new": "行列を線形写像 $V_{\\kappa, e} \\to V_{\\kappa, e_1}$ と読む。",
+  "why": "指標の重さは同じ例の入力で e_1（階数 n' の側、μ_1）、e_2 に直してあり、e_a は名残（報告 1.1、7.1 の 2）。",
+  "checked": "thetaKernel（ThetaKernelDefs.lean）：Kernel n n' κ e ea K、a の重さが ea（行き先 n' の側）、b の重さが eb、IsLiftWeight n n' κ eb e。文書の ω_{μ1,μ2} は μ1(det g') μ2(det g)^{-1} で μ1 = a、μ2 = b なので e_a = e_1、e_b = e_2。"
+ },
+ {
+  "id": "E-kappa-4607",
+  "kind": "記号",
+  "old": "$e(\\tau) = e_2(\\tau) + \\kappa(\\tau, n)$、階数 $n'$ の側が $(\\kappa, e_1)$",
+  "new": "$e(\\tau) = e_2(\\tau) + \\kappa_\\tau(n)$、階数 $n'$ の側が $(\\kappa, e_1)$",
+  "why": "κ(τ,n) を κ_τ(n) に揃える（報告 1.3）。",
+  "checked": ""
+ },
+ {
+  "id": "E-intdata-text",
+  "kind": "体裁",
+  "old": "  \\mathcal{S}^{\\mathrm{std}}_{p, \\delta}(V) = \\mathrm{span}_{R_p}\\bigl\\{\\varrho_f(y)\\,\\theta^\\circ : y \\in \\mathbb{A}_f^n,\\ \\delta y \\text{ は } p \\text{ の上の素点で整}\\bigr\\}.\n\\]\n$R_p = ",
+  "new": "  \\mathcal{S}^{\\mathrm{std}}_{p, \\delta}(V) = \\mathrm{span}_{R_p}\\bigl\\{\\varrho_f(y)\\,\\theta^\\circ : y \\in \\mathbb{A}_f^n,\\ |\\delta y_i|_w \\le 1\\ (w \\mid p,\\ i \\le n)\\bigr\\}.\n\\]\n$w$ は $p$ の上の $E$ の有限素点、$|\\cdot|_w$ はその絶対値（$\\delta y$ の座標がすべて $p$ の上の素点で整、という条件。\\lean{integralAfter}）。$R_p = ",
+  "why": "式の中の日本語を記号にし、条件の説明を式の外に出す（writing-style 4.1、報告 6.2）。",
+  "checked": "standardData（IntegralVacuum.lean）は integralAfter δ (fun w ↦ p ∈ w.asIdeal) の点での平行移動の embValRing 上の張る加群。integralAfter は ∀ i w, S w → v(evalAt w (δ x_i)) ≤ 1。"
+ },
+ {
+  "id": "E-liftkernel-vartheta",
+  "kind": "記号",
+  "old": "の核は \\texttt{liftKernel ϑ j}（\\src{New/UpperBound/Objects/Columns.lean:886}）で",
+  "new": "の核は \\texttt{liftKernel ϑ j}（Lean の変数 ϑ は、この文書のひねり $\\psi$。\\src{New/UpperBound/Objects/Columns.lean:886}）で",
+  "why": "Lean のコードの引用の ϑ のすぐ横で本文は ψ^{j+1} を使う。決まり（writing-style 4 節 6a：ひねりは ψ、Lean の変数は ϑ）の断りを一言。",
+  "checked": ""
+ },
+ {
+  "id": "E-liftkernel-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{liftKernel}、\\lean{translateDatum}}{New/UpperBound/Objects/Columns.lean:879}",
+  "new": "\\leanhead{\\lean{liftKernel}、\\lean{translateDatum}}{New/UpperBound/Objects/Columns.lean:879、New/UpperBound/Objects/Columns.lean:905}",
+  "why": "宣言 2 に場所 1。translateDatum の場所が抜けていた。",
+  "checked": "depgraph：New.Data.translateDatum は New.UpperBound.Objects.Columns の 905 行。"
+ },
+ {
+  "id": "E-lift-leanhead",
+  "kind": "leanhead",
+  "old": "\\leanhead{\\lean{Kernel.lift}、\\lean{classIntegral}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:172}",
+  "new": "\\leanhead{\\lean{Kernel.lift}、\\lean{classIntegral}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:172、Lib/Adelic/Hecke/ClassSums.lean:74}",
+  "why": "宣言 2 に場所 1。classIntegral の場所が抜けていた（本文 sec:finitesum は ClassSums.lean:74 を引く）。",
+  "checked": "depgraph：New.classIntegral は Lib.Adelic.Hecke.ClassSums の 74 行。"
+ },
+ {
+  "id": "E-istheta-text",
+  "kind": "体裁",
+  "old": "Lean の族は一本の $a : O \\to (\\text{添字の集合}) \\to \\mathrm{AutChar}\\,E$ で",
+  "new": "Lean の族は一本の $a : O \\to \\mathrm{Type} \\to \\mathrm{AutChar}\\,E$（二つ目の引数は、有限集合で与えた階数）で",
+  "why": "式の中の日本語を記号にする（writing-style 4.1、報告 6.2）。",
+  "checked": "isThetaLift_thetaKernel（DefiniteThetaLift.lean:365）：{a : O → (n : Type) → [Fintype n] → AutChar E}。"
+ },
+ {
+  "id": "E-box-4783",
+  "kind": "記号",
+  "old": "$= \\mathrm{jointHarmonicSchurCoeff}/(c^{b}\\cdot\\dim V_{\\kappa, e})$、$b$ は、ヤング図形 $\\kappa$ の、高さが $n'$ 未満の列の箱の数 \\lean{boxes}~$\\kappa$~$n'$。",
+  "new": "$= \\mathrm{jointHarmonicSchurCoeff}/(c^{\\mathrm{box}_{n'}(\\kappa)}\\cdot\\dim V_{\\kappa, e})$、$\\mathrm{box}_{n'}(\\kappa)$ は、ヤング図形 $\\kappa$ の、高さが $n'$ 未満の列の箱の数 \\lean{boxes}~$\\kappa$~$n'$（1 章の主張 2 の記号）。",
+  "why": "同じ量に b と B を使い分け、b は 1 章のデータの尺度とも重なる。箱の総数は 1 章（thm:claim2）の box_{n'}(κ) に揃える（報告 1.1、7.1 の 1）。",
+  "checked": "1 章 576 行：box_{n'}(κ) = Σ_τ Σ_{h<n'} h·κ_τ(h)（\\lean{boxes}）。thetaKernel の式の c ^ boxes κ (card n') と同じもの。"
+ },
+ {
+  "id": "E-box-4793",
+  "kind": "記号",
+  "old": "$S_\\kappa(z)$ はシューア行列、$B = $ \\lean{boxes}~$\\kappa$~$n'$。",
+  "new": "$S_\\kappa(z)$ はシューア行列、$\\mathrm{box}_{n'}(\\kappa)$ は箱の数 \\lean{boxes}~$\\kappa$~$n'$（1 章の主張 2 の記号）。",
+  "why": "箱の数の B を box_{n'}(κ) に揃える（同上）。B は同じ章で核の積の大きさの上界（prop:kernelproduct）にも使われている。",
+  "checked": ""
+ },
+ {
+  "id": "E-jettheta-scale",
+  "kind": "記号",
+  "old": "$\\mathrm{jetSeries}(a)\\,\\phi$ は、定義により、単項式 $z^\\alpha$ の係数が\n\\[\n  \\frac{a^{|\\alpha|}}{\\alpha!}\\cdot\\theta\\bigl(z^\\alpha \\otimes \\phi\\bigr)\n\\]\nのべき級数である。だから、どんな多項式 $Q$ についても\n\\[\n  \\mathrm{jet}\\bigl(Q,\\ \\mathrm{jetSeries}(a)\\,\\phi\\bigr) \\;=\\; \\theta\\bigl(Q(a\\,\\cdot) \\otimes \\phi\\bigr),\n  \\qquad\n  A^{\\mathsf T}\\,\\mathrm{schurJet}_\\kappa\\bigl(\\mathrm{jetSeries}(a)\\,\\phi\\bigr)\\,\\xi \\;=\\; \\theta\\bigl(P_{A,\\xi}(a\\,\\cdot)\\otimes\\phi\\bigr) .",
+  "new": "$\\mathrm{jetSeries}(c)\\,\\phi$ は、定義により、単項式 $z^\\alpha$ の係数が\n\\[\n  \\frac{c^{|\\alpha|}}{\\alpha!}\\cdot\\theta\\bigl(z^\\alpha \\otimes \\phi\\bigr)\n\\]\nのべき級数である。だから、どんな多項式 $Q$ についても\n\\[\n  \\mathrm{jet}\\bigl(Q,\\ \\mathrm{jetSeries}(c)\\,\\phi\\bigr) \\;=\\; \\theta\\bigl(Q(c\\,\\cdot) \\otimes \\phi\\bigr),\n  \\qquad\n  A^{\\mathsf T}\\,\\mathrm{schurJet}_\\kappa\\bigl(\\mathrm{jetSeries}(c)\\,\\phi\\bigr)\\,\\xi \\;=\\; \\theta\\bigl(P_{A,\\xi}(c\\,\\cdot)\\otimes\\phi\\bigr) .",
+  "why": "尺度を a と書いていた。同じ章の例 ex:thetakernel と段 2 は c。a は 1 章で a = xb（報告 付録 E [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "E-jettheta-scale2",
+  "kind": "記号",
+  "old": "$\\mathrm{jetSeries}(a)\\,\\phi$ が、テータ関数 $y \\mapsto \\theta(\\varrho(y)\\phi)\\,e^{|y|^2/2}$（\\lean{entireTheta}）を $a$ 倍の変数で見たもの",
+  "new": "$\\mathrm{jetSeries}(c)\\,\\phi$ が、テータ関数 $y \\mapsto \\theta(\\varrho(y)\\phi)\\,e^{|y|^2/2}$（\\lean{entireTheta}）を $c$ 倍の変数で見たもの",
+  "why": "同上。",
+  "checked": ""
+ },
+ {
+  "id": "E-ea-4826",
+  "kind": "記号",
+  "old": "A' = A\\cdot\\mathrm{rep}_{\\kappa, e_a}(y^{-1})",
+  "new": "A' = A\\cdot\\mathrm{rep}_{\\kappa, e_1}(y^{-1})",
+  "why": "e_a は名残。行き先（階数 n'）の重さは e_1（報告 1.1、7.1 の 2）。",
+  "checked": "theta_pairWeil_schurCoeffPoly（ThetaKernelDefs.lean）：実の点 y は重さ (κ, ea) で働く（conjWeylRep κ ea y⁻¹）。ea は指標 a（= μ_1）の重さ。"
+ },
+ {
+  "id": "E-eb-4830",
+  "kind": "記号",
+  "old": "重さの条件 $e_\\tau = e_{b,\\tau} + \\kappa_\\tau(n)$（定義~\\ref{def:liftweight}）",
+  "new": "重さの条件 $e(\\tau) = e_2(\\tau) + \\kappa_\\tau(n)$（定義~\\ref{def:liftweight}）",
+  "why": "e_b は名残。μ_2 の重さは e_2（例 ex:thetakernel の e(τ) = e_2(τ) + κ_τ(n) と同じ形に）。",
+  "checked": "IsLiftWeight n n' κ eb e：eb は指標 b（= μ_2）の重さ。"
+ },
+ {
+  "id": "E-ea-box-4834",
+  "kind": "記号",
+  "old": "  c^{B}\\cdot\\theta\\Bigl(\\omega\\bigl((x, g), (y, h)\\bigr)(P_{A,\\xi}\\otimes\\phi)\\Bigr)\n  \\;=\\; A\\cdot\\mathrm{rep}_{\\kappa,e_a}(y^{-1})\\;\\mathrm{jetMap}\\bigl(\\omega_f(g, h)\\phi\\bigr)\\;\\mathrm{rep}_{\\kappa,e}(x)\\,\\xi .\n\\]\n$c^B$ は、$P_{A,\\xi}$ が $B$ 次の斉次式であること",
+  "new": "  c^{\\mathrm{box}_{n'}(\\kappa)}\\cdot\\theta\\Bigl(\\omega\\bigl((x, g), (y, h)\\bigr)(P_{A,\\xi}\\otimes\\phi)\\Bigr)\n  \\;=\\; A\\cdot\\mathrm{rep}_{\\kappa,e_1}(y^{-1})\\;\\mathrm{jetMap}\\bigl(\\omega_f(g, h)\\phi\\bigr)\\;\\mathrm{rep}_{\\kappa,e}(x)\\,\\xi .\n\\]\n$c^{\\mathrm{box}_{n'}(\\kappa)}$ は、$P_{A,\\xi}$ が $\\mathrm{box}_{n'}(\\kappa)$ 次の斉次式であること",
+  "why": "e_a → e_1（名残）と、箱の数 B → box_{n'}(κ)（上と同じ）。",
+  "checked": "theta_pairWeil_schurCoeffPoly：c ^ boxes κ (card n') * θ(…) = A ⬝ᵥ conjWeylRep κ ea y⁻¹ (schurJet … *ᵥ conjWeylRep κ e x ξ)。"
+ },
+ {
+  "id": "E-gram-4843",
+  "kind": "記号",
+  "old": "（\\lean{jointHarmonicSchurCoeff_spec}。$G$ はワイル加群のグラム行列）。理由：$P_{v'^+G,\\,v^+}$ は、行と列を大きい順に並べた、左上の小行列式のべきの積 $\\prod_p\\det(M_p)^{\\kappa(p)}$ で",
+  "new": "（\\lean{jointHarmonicSchurCoeff_spec}。$G = \\mathrm{Gram}_\\kappa$ はワイル加群のグラム行列。\\lean{weylGramOver}）。理由：$P_{v'^+G,\\,v^+}$ は、行と列を大きい順に並べた、左上の小行列式のべきの積（無限素点 $\\tau$ ごとに $\\prod_{h < n'}\\det(M_{\\tau,h})^{\\kappa_\\tau(h)}$。$M_{\\tau,h}$ は左上の $h \\times h$ の区画）で",
+  "why": "G は同じ章でアデールのユニタリ群。グラム行列は Gram_κ と書いてある（定義の 4409 行）。素数の文字 p を列の高さの添字に使っていた。高さは h、本数は κ_τ(h)（報告 付録 E [1]）。",
+  "checked": "jointHarmonicSchurCoeff_spec（DefiniteThetaLift.lean:154）は weylGramOver で組にした最高ウェイトの schurCoeffPoly。証明の中で M w p は最初の p 行・p 列の区画で、jointHarmonicAt = u w • ∏_{p < card n'} (M w p).det ^ κ w p。"
+ },
+ {
+  "id": "E-thetaxg-yh",
+  "kind": "記号",
+  "old": "$\\Theta(x, g) = \\theta(\\omega((x,g),(y,z))(\\mathrm{jointHarmonic}\\otimes\\phi))$",
+  "new": "$\\Theta(x, g) = \\theta(\\omega((x,g),(y,h))(\\mathrm{jointHarmonic}\\otimes\\phi))$",
+  "why": "有限部分の点を z と書いていた。同じ小節で z は無限素点の行列の変数、段 2 では同じ所を (y, h)。Θ の文字そのものは判断（残す）。",
+  "checked": ""
+ },
+ {
+  "id": "E-whyjet-summary",
+  "kind": "内容",
+  "old": "証明の評価 ①〜④ が使うのは (1) と (2) で、(3) は、上界でシーソー恒等式を使うため、下界で内積の公式を使うために要る。",
+  "new": "(3) は、上界でシーソー恒等式を使うため、下界で内積の公式を使うために要る。評価 ①〜④ のうち、①、③、④ の主張の閉包に入るのは (1) と (2) だけである。② は、部品 3 で組の持ち上げを定数関数 $1$ のテータ持ち上げと比べる所（\\lean{LValueData.pairLift_eq_smul_thetaLiftOfOne}）を通して、(3) のうち段 1、段 2 と段 4 (iii)（\\lean{integral_mul_eq_classIntegral_toAlgFormFun}）も使う（段 4 (i)、段 5 は使わない。依存のグラフ、印 \\texttt{snap-20261201-2}）。",
+  "why": "「①〜④ は (1)(2) だけ」は ② について誤り（報告 3.1 の 8）。Lean の依存で確かめた形に直す。",
+  "checked": "depgraph（grh-snapshot）：② exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize の閉包に pairLift_eq_smul_thetaLiftOfOne、theta_pairWeil_schurCoeffPoly、realPairWeil_schurCoeffPoly、integral_mul_eq_classIntegral_toAlgFormFun、Space.lift が入る。isThetaLift_thetaKernel、lift_ofAlgForm_eq_smul、jointHarmonicSchurCoeff_spec は入らない。①（sqrt_weylNormSq_schurJet_le_of_isVacuumCombination）、③（norm_jet_minorProd_jetSeries_le）、④（sharpnessVacuumScale_spec）の閉包には段 1〜5 の宣言は入らない（taylor_line_eq_subst_jetSeries と jet_jetSeries_eq_theta は全部に入る）。③′（mem_raises_predictedDivisibility）は thetaKernel を通して段 1・2 を使う（表の上では③′ は ③ と別）。"
+ },
+ {
+  "id": "E-seesaw-periods",
+  "kind": "内容",
+  "old": "も、同じファイルにある。下界で、反復持ち上げの体積を一本ずつの持ち上げの体積に分ける所で使う（\\ref{ch:lower} 章）。",
+  "new": "も、同じファイルにある。Lean で使うのは、下界の補助の保型形式の構成の、経路を対角の上で曲げる所（\\src{New/Determinant/AuxiliaryForms/DiagonalTurns.lean}。周期を二つの経路に共通の空間へ移す）だけである（\\ref{ch:lower} 章）。",
+  "why": "報告 3.1 の 1。反復持ち上げの体積を一本ずつに分ける所では使われていない。",
+  "checked": "grep（grh-snapshot/src）：Exchange.seesaw_periods を使うのは New/Determinant/AuxiliaryForms/DiagonalTurns.lean の isProportional_of_columnPeriod ほか（356・364・387 行）だけ。ファイルの注釈：「A seesaw moves the period to the space S = Ỹ^(j+1)_j = Y^(j+1)_j common to both paths … this transfers the periods from the first path to the last」。"
+ },
+ {
+  "id": "E-ch-theta-frame",
+  "kind": "断り",
+  "old": "証明の本文まで読んだのは、\\lean{thetaKernel} の同変性、\\lean{Kernel.lift}、\\lean{apply_kernelProduct_le_prod_mul}、\\lean{vacuumBoundConst_spec}（$c_P$ の出どころを確かめるため）だけである。",
+  "new": "証明の本文まで読んだのは、\\lean{thetaKernel} の同変性、\\lean{Kernel.lift}、\\lean{apply_kernelProduct_le_prod_mul}、\\lean{vacuumBoundConst_spec}（$c_P$ の出どころを確かめるため）と、\\ref{sec:whyjet} の枠に書いたもの（\\src{Lib/Weil/CompactLift/DefiniteThetaLift.lean} の全部ほか）である。",
+  "why": "章の枠が、同じ章の sec:whyjet の枠（DefiniteThetaLift.lean の全部の証明を読んだ）と食い違っていた（報告 4.2、付録 E [4]）。根拠は sec:whyjet の冒頭の枠だけ。",
+  "checked": ""
+ },
+ {
+  "id": "E-unchecked-istheta",
+  "kind": "断り",
+  "old": "\\item 定理~\\ref{thm:chainsum}、定理~\\ref{thm:istheta} の証明の中身（主張と注釈だけを読んだ）。とくに、$t'$ の存在が Howe の双対性からどう出るか。",
+  "new": "\\item 定理~\\ref{thm:chainsum} の証明の中身（主張と注釈だけを読んだ）。定理~\\ref{thm:istheta} の証明は \\ref{sec:whyjet} で読んだが、$t'$ の存在が Howe の双対性からどう出るか（結合調和多項式が辺になることの証明、\\src{Lib/DiscreteSeries/Theta/}）は読んでいない。",
+  "why": "注意が istheta の証明を読んでいないと言うが、sec:whyjet の枠は読んだと言う（報告 4.2）。読んでいないのは Lib/DiscreteSeries/Theta/ の部分（sec:whyjet の枠の記述）。",
+  "checked": ""
+ },
+ {
+  "id": "E-unchecked-bessel",
+  "kind": "断り",
+  "old": "\\item \\ref{sec:bessel} の定理の証明の全部。ベッセル周期の積分の正確な形（被積分関数に $\\overline{y(rg)}$ が入ること）は、Lean の宣言で確かめていない。",
+  "new": "\\item \\ref{sec:bessel} の定理の証明の全部。ベッセル周期の積分の形は、定義 \\lean{Data.besselPeriod}（\\src{New/UpperBound/Seesaw/PoincareMap.lean:52}）で確かめた：被積分関数は $\\mathcal{W}_\\varphi(r)\\cdot\\overline{y(r\\cdot(g, 1))}$ で、定義~\\ref{th:def:bessel} の形のとおり（$g$ は $Y_0$ の群の有限部分の点）。",
+  "why": "報告 3.1 の 4。Lean で確かめられるので断りを外す。",
+  "checked": "PoincareMap.lean:52 def besselPeriod：∫ r : besselGroup, sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1))) ∂besselMeasure。"
+ },
+ {
+  "id": "E-Xi-ref",
+  "kind": "参照",
+  "old": "有限素点（ひねったものと試験形式との対 $\\langle\\Xi, \\widehat\\varphi_\\psi\\rangle$ の付値）",
+  "new": "有限素点（ひねったものと試験形式 $\\Xi$（定義~\\ref{br:def:testform}）との対 $\\langle\\Xi, \\widehat\\varphi_\\psi\\rangle$ の付値）",
+  "why": "この章で初めて出る Ξ に定義を添える（報告 5 節）。",
+  "checked": ""
+ },
+ {
+  "id": "E-bridge-ref",
+  "kind": "参照",
+  "old": "& 上界の段 2（\\ref{ub:sec:bridge}） & 行ごとの $s_p(\\ell_{\\tau,i}, \\tau)$",
+  "new": "& 上界の段 2（\\ref{ub:sec:bridge1}） & 行ごとの $s_p(\\ell_{\\tau,i}, \\tau)$",
+  "why": "ub:sec:bridge1 と ub:sec:bridge は同じ小節（段 2）に付いた二つの label。表の ① と ③′ で別の小節を指すように見えるので一つに揃える（label は消さない）。",
+  "checked": ""
+ },
+ {
+  "id": "E-table-e2",
+  "kind": "内容",
+  "old": "& $\\sum_\\tau s_\\infty(w(\\tau))$。短い行だけ \\\\",
+  "new": "& $\\sum_\\tau s_\\infty(\\ell_\\tau)$（$\\ell_\\tau$ は組の行の長さ。主な組では $w(\\tau) \\le \\ell_\\tau \\le w(\\tau) + x^{42}$、定理~\\ref{thm:mainpairrow}）。短い行だけ \\\\",
+  "why": "② の定理が与えるのは Σ s_∞(ℓ_τ)（報告 3.1 の 9）。",
+  "checked": "thm:e2goal (c)（Lean：exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize）の右辺は Σ_τ s_∞(ℓ_τ)、ℓ_τ = −wt_τ(ν) − z。主な組の w ≤ ℓ ≤ w + x^{42} は thm:mainpairrow（CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc）。"
+ },
+ {
+  "id": "E-kappa-5188",
+  "kind": "記号",
+  "old": "列は無く、$e(\\tau) = e_2(\\tau) + \\kappa(\\tau, n)$。\n\\item $\\xi \\in V^{(n)}_{\\kappa, e}$。",
+  "new": "列は無く、$e(\\tau) = e_2(\\tau) + \\kappa_\\tau(n)$。\n\\item $\\xi \\in V^{(n)}_{\\kappa, e}$。",
+  "why": "κ(τ,n) を κ_τ(n) に揃える（報告 1.3）。",
+  "checked": ""
+ },
+ {
+  "id": "E-eta-5236",
+  "kind": "記号",
+  "old": "$\\sigma$ で写した行列の特異値の二乗 $\\rho_{\\tau,i}$ について $\\|S_\\kappa\\,\\xi\\|^2 \\le \\prod\\rho_{\\tau,i}^{\\ell_{\\tau,i}}\\|\\xi\\|^2$",
+  "new": "$\\sigma$ で写した行列の特異値の二乗 $\\eta_{\\tau,i}$ について $\\|S_\\kappa\\,\\xi\\|^2 \\le \\prod\\eta_{\\tau,i}^{\\ell_{\\tau,i}}\\|\\xi\\|^2$",
+  "why": "ch:young（thm:rowjet (c)）は同じ量を η_{τ,i} と書く。ρ は L 値の比 ρ_ij（報告 1.3、7.1 の 2）。初等的な不等式の ρ（実数の変数）は残す。",
+  "checked": "thm:rowjet (c) と e1:lem:schurnorm はどちらも weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）。η_{τ,i} は z_τ^*z_τ の固有値（特異値の二乗）。"
+ },
+ {
+  "id": "E-cmdata-5263",
+  "kind": "用語",
+  "old": "$\\Omega_\\sigma$ も CM の主定理から choose したデータの式である。",
+  "new": "$\\Omega_\\sigma$ も CM の主定理から choose した $(\\mathfrak{c}_\\sigma, \\gamma_\\sigma)$ の式である（\\lean{squareIdealPeriod}）。",
+  "why": "「データ」は構造体だけ（writing-style 4a）。何から作る式かは、② の節の「定数の出どころ」に書いてある。",
+  "checked": "② の節（定理 thm:e2conj の注）：Ω_σ は (𝔠_σ, γ_σ) から式で決まる（squareIdealPeriod）。"
+ },
+ {
+  "id": "E-vacsize-nn",
+  "kind": "記号",
+  "old": "\\theta^\\circ)(y)| \\le e^{\\,C_P(q_1 n + 1)^2}$。$\\Lambda$ は真空を",
+  "new": "\\theta^\\circ)(y)| \\le e^{\\,C_P(q_1 n n' + 1)^2}$。$\\Lambda$ は真空を",
+  "why": "この節の n は源の階数で、V = Hom(E^n, E^{n'}) の階数は nn'。同じ節の部品 3 と合わせ方は (q_1 n'n + 1)。付録 e1:thm:vacsize の n は V の階数なので、そちらの式は正しい（報告 付録 E [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "E-musigma-5314",
+  "kind": "記号",
+  "old": "r_{\\mathsf{p}} &= \\log\\dim(\\ell) + \\log\\bigl|L^{S_0}\\bigl(z, (\\mu^\\sigma)^{-1}\\bigr)\\bigr| .",
+  "new": "r_{\\mathsf{p}} &= \\log\\dim(\\ell) + \\log\\bigl|L^{S_0}\\bigl(z, (\\nu^\\sigma)^{-1}\\bigr)\\bigr| .",
+  "why": "定理 thm:e2goal・thm:e2 の主張と、すぐ下の説明（指標 ν^σ）は ν^σ。ここだけ μ^σ（報告 3.3、4.3）。ひねらないデータの指標は ν なので同じもの。",
+  "checked": ""
+ },
+ {
+  "id": "E-sigmaprime-5317",
+  "kind": "体裁",
+  "old": "の定数で、$\\sigma' = (\\text{複素共役})\\circ\\sigma\\circ(\\text{複素共役})$。",
+  "new": "の定数で、$\\sigma'$ は、$\\sigma$ の前と後に複素共役を合成した $\\mathrm{Aut}\\,\\mathbb{C}$ の元。",
+  "why": "式の中の日本語を外に出す（writing-style 4.1、報告 6.2）。",
+  "checked": ""
+ },
+ {
+  "id": "E-unit-5372",
+  "kind": "体裁",
+  "old": "\\item $b_\\sigma = z_\\sigma\\cdot(\\text{整な単数})$ と分ける（\\lean{exists_eq_unitary_mul_unit}。$z_\\sigma$ は、ノルム $1$ の有限アデール。",
+  "new": "\\item $b_\\sigma = z_\\sigma\\,x$（$x$ は $\\hat{\\mathcal{O}}$ の単数）と分ける（\\lean{exists_eq_unitary_mul_unit}。$z_\\sigma$ は、ノルム $1$ の有限アデール。",
+  "why": "式の中の日本語を記号にする。単数の文字は、同じ項目の続きで使っている x にする。",
+  "checked": "exists_eq_unitary_mul_unit（Lib/Weil/DualPair/GaloisLaw.lean:397）：∃ (u : unitary (𝔸f E)) (a : (Ô E)ˣ), b = u * a。証明は exists_unit_star_mul_self_eq で x̄x = b̄b となる単数 x を取り、unitaryFactor b R x と integralUnitFactor R x を作る。"
+ },
+ {
+  "id": "E-sigmaprime-5389",
+  "kind": "体裁",
+  "old": "$\\sigma \\in \\mathrm{Gal}(\\mathbb{C}/K)$ とし、$\\sigma' = (\\text{複素共役})\\circ\\sigma\\circ(\\text{複素共役})$ とする。",
+  "new": "$\\sigma \\in \\mathrm{Gal}(\\mathbb{C}/K)$ とし、$\\sigma$ の前と後に複素共役を合成したものを $\\sigma'$ とする。",
+  "why": "式の中の日本語を外に出す（同上）。",
+  "checked": ""
+ },
+ {
+  "id": "E-data-5438",
+  "kind": "用語",
+  "old": "一般の CM 体の上のデータについてのもので",
+  "new": "一般の CM 体の上の持ち上げのデータについてのもので",
+  "why": "何のデータかを書く（writing-style 4a。LValueData）。",
+  "checked": ""
+ },
+ {
+  "id": "E-sharp-5441",
+  "kind": "用語",
+  "old": "それを「あるレベルで鋭い」有限のデータについて、局所の量の和の形にしたもの",
+  "new": "それを「あるレベルで鋭い」有限の側のシュワルツ関数について、局所の量の和の形にしたもの",
+  "why": "Lean の SharpData（sharp datum）は有限の側のシュワルツ関数。「データ」とは言わない（writing-style 4a）。",
+  "checked": "Lib/SiegelWeil/RallisInner/SharpData.lean の注釈：data v ⊗ F with F sharp (New.SiegelWeil.IsSharp)、IsSharpFn.isSharp が finite datum を与える。"
+ },
+ {
+  "id": "E-eulerbound-sigma",
+  "kind": "記号",
+  "old": "実数 $s \\ge \\sigma \\ge 2$ について、オイラー積 $\\prod_v(1 - a_v\\,q_v^{-s})^{-1}$ は $0$ でなく、その絶対値の対数は\n\\[\n  \\Bigl|\\log\\Bigl|\\prod_v\\bigl(1 - a_v\\,q_v^{-s}\\bigr)^{-1}\\Bigr|\\Bigr| \\;\\le\\; 2\\,[K : \\mathbb{Q}]\\cdot 2^{\\,2 - \\sigma}\n\\]\nを満たす。\n\\end{lemma}\n$K = E$（$[E : \\mathbb{Q}] = 2f$）、$\\sigma = 2$ とすると",
+  "new": "実数 $s \\ge s_0 \\ge 2$ について、オイラー積 $\\prod_v(1 - a_v\\,q_v^{-s})^{-1}$ は $0$ でなく、その絶対値の対数は\n\\[\n  \\Bigl|\\log\\Bigl|\\prod_v\\bigl(1 - a_v\\,q_v^{-s}\\bigr)^{-1}\\Bigr|\\Bigr| \\;\\le\\; 2\\,[K : \\mathbb{Q}]\\cdot 2^{\\,2 - s_0}\n\\]\nを満たす（Lean の変数名は $\\sigma$）。\n\\end{lemma}\n$K = E$（$[E : \\mathbb{Q}] = 2f$）、$s_0 = 2$ とすると",
+  "why": "σ は Aut ℂ の元に決めた文字（writing-style 4 節 6a）。実数の σ を s_0 に（報告 1.2）。数体 K の文字は判断なので残す。",
+  "checked": "eulerProd_ne_zero_and_abs_log_norm_le（Lib/ClassField/HeckeL/EulerProduct.lean:372）：{σ : ℝ} (hσ : 2 ≤ σ) (hs : σ ≤ s)、結論 ≤ 2 * finrank ℚ K * 2 ^ (2 − σ)。"
+ },
+ {
+  "id": "E-places-5461",
+  "kind": "用語",
+  "old": "素点のデータ $S$（選んだ素点だけで、ひねりの素点は無い）と",
+  "new": "素点の集合 $S$（選んだ素点だけで、ひねりの素点は無い）と",
+  "why": "素点の集合を「データ」と呼ばない（writing-style 4a）。",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-coupling-display",
+  "kind": "体裁",
+  "old": "  \\Gamma_e(z) = \\sum_{(\\tau, b) \\in \\Phi \\times \\{1, \\dots, n\\}} z_{\\tau,b}^{\\,p^e}\\, z_{\\tau',b},\\qquad \\tau' = -p^e\\tau\n\\]\nとする（\\lean{coupling}。",
+  "new": "  \\Gamma_e(z) = \\sum_{(\\tau, b) \\in \\Phi \\times \\{1, \\dots, n\\}} z_{\\tau,b}^{\\,p^e}\\, z_{\\tau',b}\n\\]\nとする（$\\tau' = -p^e\\tau$ は $\\tau$ の相手。定義~\\ref{nf:def:partner}。\\lean{coupling}。",
+  "why": "別行立ての式の中の定義の条件を、式の外に出す（writing-style 8.1。付録 F [6] L5529）",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-lambda-text",
+  "kind": "体裁",
+  "old": "$\\lambda \\in \\cO$ を\n\\[\n  \\lambda = -\\lambda'\\quad(\\text{惰性}),\\qquad \\lambda = -\\frac{\\pi_p}{\\varpi^{p-1}}\\,\\lambda'\\quad(p = d)\n\\]\nとする（\\lean{exponentCongruenceCoeff}。",
+  "new": "$\\lambda \\in \\cO$ を、惰性なら $\\lambda = -\\lambda'$、$p = d$ なら\n\\[\n  \\lambda = -\\frac{\\pi_p}{\\varpi^{p-1}}\\,\\lambda'\n\\]\nとする（\\lean{exponentCongruenceCoeff}。",
+  "why": "式の中の日本語「惰性」を式の外に出す（writing-style 4.1。付録 F [6] L5560）",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-assemble-series",
+  "kind": "体裁",
+  "old": "  (\\Theta_{u,m}H)(\\varpi z) = (\\text{整な級数})\\cdot\\exp\\Bigl(c_\\varpi\\sum_{i \\in J}m_i\\,\\mathcal{X}(u_i^\\dagger z)\\Bigr).\n\\]\n",
+  "new": "  (\\Theta_{u,m}H)(\\varpi z) = \\prod_{i \\in J}W_1(u_i^\\dagger z)^{m_i}\\cdot H(\\varpi z)\\cdot\\exp\\Bigl(c_\\varpi\\sum_{i \\in J}m_i\\,\\mathcal{X}(u_i^\\dagger z)\\Bigr).\n\\]\n前の二つの因子の積は、整な級数である。\n",
+  "why": "式の中の日本語「整な級数」を、補題 nf:lem:subst の式で置き換え、整であることは文で言う（付録 F [6] L5659）",
+  "checked": "補題 nf:lem:subst（rescale_thetaProd_eq_mul_expSubst）の右辺の第一因子が ∏W_1(μ_i(z))^{m_i}、μ_i = u_i^†z。H(ϖz) は同じ補題の後半で整。Θ_{u,m} = ∏θ(u_i^†z)^{m_i}（定義 nf:def:resolution）なので積はこの形"
+ },
+ {
+  "id": "F-nf-unit",
+  "kind": "体裁",
+  "old": "この項は $c_\\varpi\\cdot(\\text{単元})\\cdot z^{p+1}$ になる。",
+  "new": "この項は、単元 $u \\in \\cO^\\times$ を使って $c_\\varpi\\,u\\,z^{p+1}$ になる。",
+  "why": "式の中の日本語「単元」を記号に（付録 F [6] L5726）",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-frobenius",
+  "kind": "体裁",
+  "old": "$z\\cdot z^p$、つまり $z\\cdot(\\text{$z$ のフロベニウス})$ の次数で",
+  "new": "$z\\cdot z^p$（$z^p$ は $z$ のフロベニウス）の次数で",
+  "why": "式の中の日本語を式の外に（付録 F [6] L5729）",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-legendre",
+  "kind": "体裁",
+  "old": "jet の付値は少なくとも $B/(p-1) - (\\text{誤差})$（ルジャンドルの評価",
+  "new": "jet の付値は、$B/(p-1)$ から誤差の項を引いたもの以上（ルジャンドルの評価",
+  "why": "式の中の日本語「誤差」を式の外に（付録 F [6] L5735）。ここの B は微分の次数で、③ の箱の数の記号とは別なので、そのまま",
+  "checked": ""
+ },
+ {
+  "id": "F-nf-cm-files",
+  "kind": "数",
+  "old": "\\src{Derivatives/FormalGroup}（正規形）、\\src{Derivatives/Vacuum}（7 ファイル）、\\src{Derivatives/Sharpness}（5 ファイル）。",
+  "new": "\\src{Derivatives/FormalGroup}（正規形。5 ファイル）、\\src{Derivatives/Vacuum}（5 ファイル）、\\src{Derivatives/Sharpness}（5 ファイル）（どちらかを直接使う宣言のあるファイルの数。印 \\texttt{snap-20261201-2}）。",
+  "why": "古い数（報告 2.5 節 5715）。Vacuum は 7 → 5。印を付ける",
+  "checked": "depgraph（grh-snapshot）：New.CMLattice と New.Parameters.cmCurve の直接の利用者のモジュール。FormalGroup 5（CMCurve, Exponent, FrobeniusCongruence, Resolution, ThetaProducts）、Sharpness 5、Vacuum 5（Divisibility, IntegralVacuum, JetIntegrality, StandardDataProducts, TightFrames）"
+ },
+ {
+  "id": "F-nf-prop-one-leanhead",
+  "kind": "leanhead",
+  "old": "\\lean{exponentSeries}}{New/Derivatives/FormalGroup/Exponent.lean:855}",
+  "new": "\\lean{exponentSeries}}{New/Derivatives/FormalGroup/Exponent.lean:855、New/Derivatives/FormalGroup/Exponent.lean:834、New/Derivatives/FormalGroup/Exponent.lean:257、New/Derivatives/FormalGroup/Exponent.lean:215}",
+  "why": "宣言が四つで場所が一つ（報告 5 節 5602）。残り三つの場所を補う",
+  "checked": "fill_leanhead.py grh-snapshot で四つの名前を解決した場所（docstring の先頭の行）"
+ },
+ {
+  "id": "F-e3-groupsC",
+  "kind": "参照",
+  "old": "（$n' \\times n$ 行列の空間）とする。主張は、この標準の空間についてのものである（\\ref{sec:groups} の場合 (C)）。Lean では、階数を添字の有限集合 \\texttt{n}、\\texttt{n'} で書き（$n'$ は \\texttt{n'} の元の数。Lean の局所的な名前は \\texttt{N}）",
+  "new": "（$n' \\times n$ 行列の空間）とする。主張は、この標準の空間についてのものである（注意~\\ref{th:rem:abc} の場合 (C)）。Lean では、階数を添字の有限集合 \\texttt{n}、\\texttt{n'} で書き（$n'$ は \\texttt{n'} の元の数。Lean の局所的な名前は \\texttt{N}）",
+  "why": "場合 (A)(B)(C) は注意 th:rem:abc の中にある（報告 5 節 5763）",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-def",
+  "kind": "記号",
+  "old": "\\item \\textbf{箱の数}：$B = \\sum_\\tau\\sum_{h < n'}h\\cdot\\kappa_\\tau(h)$（\\lean{boxes}）。",
+  "new": "\\item \\textbf{箱の数}：$\\mathrm{box}_{n'}(\\kappa) = \\sum_\\tau\\sum_{h < n'}h\\cdot\\kappa_\\tau(h)$（\\lean{boxes}。定理~\\ref{thm:claim2} と同じ記号）。",
+  "why": "③ の再掲の箱の数 B を、元の定理 thm:claim2 の box_{n'}(κ) に揃える（報告 7.1 の 1、付録 F [1][4]）",
+  "checked": "文書 thm:claim2（1 章）の box_{n'}(κ) = Σ_τ Σ_{h<n'} h κ_τ(h)（\\lean{boxes}）と同じ式"
+ },
+ {
+  "id": "F-e3-standard-leanhead",
+  "kind": "leanhead",
+  "old": "\\lean{Parameters.jetScale}}{New/Derivatives/Vacuum/IntegralVacuum.lean:445}",
+  "new": "\\lean{Parameters.jetScale}}{New/Derivatives/Vacuum/IntegralVacuum.lean:445、New/Derivatives/Vacuum/IntegralVacuum.lean:432、Lib/Weil/ThetaExpansions/ThetaJets.lean:81、New/Derivatives/Vacuum/TightFrames.lean:114}",
+  "why": "宣言が四つで場所が一つ（報告 5 節 5782）。残り三つの場所を補う",
+  "checked": "fill_leanhead.py grh-snapshot で解決した場所"
+ },
+ {
+  "id": "F-e3-box-degree",
+  "kind": "記号",
+  "old": "$P_y$ は $B$ 次の斉次式である。",
+  "new": "$P_y$ は $\\mathrm{box}_{n'}(\\kappa)$ 次の斉次式である。",
+  "why": "箱の数の記号を box_{n'}(κ) に揃える",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-groupsB",
+  "kind": "参照",
+  "old": "階数と符号にしかよらない（\\ref{sec:groups} の場合 (B)）。",
+  "new": "階数と符号にしかよらない（注意~\\ref{th:rem:abc} の場合 (B)）。",
+  "why": "場合 (A)(B)(C) は注意 th:rem:abc の中にある（報告 5 節 5789）",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-goal",
+  "kind": "記号",
+  "old": "  v_p\\bigl(P_y(\\partial)F\\,\\big|_{z=0}\\bigr) \\;\\ge\\; D_p(\\kappa, n') - f\\,n'^{\\,3}\\bigl(1 + \\log_p\\max(B, 1)\\bigr).",
+  "new": "  v_p\\bigl(P_y(\\partial)F\\,\\big|_{z=0}\\bigr) \\;\\ge\\; D_p(\\kappa, n') - f\\,n'^{\\,3}\\bigl(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1)\\bigr).",
+  "why": "③ の再掲の B を元の box_{n'}(κ) に（報告 4.3）",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-what",
+  "kind": "記号",
+  "old": "$B$ と $D_p(\\kappa, n')$ は $\\kappa$ と $n'$（と $p$）だけで決まる。",
+  "new": "$\\mathrm{box}_{n'}(\\kappa)$ と $D_p(\\kappa, n')$ は $\\kappa$ と $n'$（と $p$）だけで決まる。",
+  "why": "箱の数の記号を揃える",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-delete-N",
+  "kind": "断り",
+  "old": "\\item 定理~\\ref{thm:claim2} は、行き先の階数を $N$ と書いている。ここでは、レベルの素数 $N$ と紛れないよう $n'$ と書いた。数学の内容は同じである。\n",
+  "new": "",
+  "why": "古い注。今の thm:claim2 は n' と書いていて N を使っていない（報告 4.3、付録 F [4] L5808）",
+  "checked": "文書 1 章 thm:claim2 の主張（v_p ≥ D_p(κ, n') − f n'^3(…)）を読んで確かめた"
+ },
+ {
+  "id": "F-e3-err-plan",
+  "kind": "体裁",
+  "old": "小行列式の積に沿った jet の付値は $D_p(\\kappa, n') - (\\text{誤差})$ 以上。",
+  "new": "小行列式の積に沿った jet の付値は、$D_p(\\kappa, n')$ から誤差の項を引いたもの以上。",
+  "why": "式の中の日本語「誤差」を式の外に（付録 F [6] L5815）",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-err-table",
+  "kind": "体裁",
+  "old": "小行列式の積に沿った jet の付値 $\\ge D_p(\\kappa, n') - (\\text{誤差})$ \\\\",
+  "new": "小行列式の積に沿った jet の付値 $\\ge D_p(\\kappa, n') - f\\,n'^{\\,3}(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1))$ \\\\",
+  "why": "式の中の日本語「誤差」を、ゴールの定理の誤差の項の式に（付録 F [6] L5825。表の前に「誤差の項は三段で共通」とある）",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-err-table3",
+  "kind": "体裁",
+  "old": "$p$ 進のゲージを高々 $p^{-(D_p(\\kappa, n') - \\text{誤差})}$ 倍にする \\\\",
+  "new": "$p$ 進のゲージを高々 $p^{-(D_p(\\kappa, n') - f\\,n'^{\\,3}(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1)))}$ 倍にする \\\\",
+  "why": "式の中の日本語「誤差」を式に（付録 F [6] L5827）。定理 e3:thm:3p の式と同じ",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-count",
+  "kind": "記号",
+  "old": "  v_p\\bigl(P_y(\\partial)F(0)\\bigr) \\;\\ge\\; D_p(\\kappa, n') - f\\,n'^{\\,3}\\bigl(1 + \\log_p\\max(B, 1)\\bigr).",
+  "new": "  v_p\\bigl(P_y(\\partial)F(0)\\bigr) \\;\\ge\\; D_p(\\kappa, n') - f\\,n'^{\\,3}\\bigl(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1)\\bigr).",
+  "why": "箱の数の記号を揃える",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-gamma",
+  "kind": "記号",
+  "old": "これが $\\gamma_p B - D_p(\\kappa, n')$ 以下になる",
+  "new": "これが $\\gamma_p\\,\\mathrm{box}_{n'}(\\kappa) - D_p(\\kappa, n')$ 以下になる",
+  "why": "箱の数の記号を揃える",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-box-3p",
+  "kind": "記号",
+  "old": "  p^{-\\left(D_p(\\kappa, n') - f\\,n'^{\\,3}(1 + \\log_p\\max(B, 1))\\right)}",
+  "new": "  p^{-\\left(D_p(\\kappa, n') - f\\,n'^{\\,3}(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1))\\right)}",
+  "why": "箱の数の記号を揃える",
+  "checked": ""
+ },
+ {
+  "id": "F-e3-chain-text",
+  "kind": "体裁",
+  "old": "\\[\n  \\text{上界の合成持ち上げ} \\;\\leftarrow\\; \\text{反復持ち上げ} \\;\\leftarrow\\; \\text{③′} \\;\\leftarrow\\; \\text{③} \\;\\leftarrow\\; \\text{辞書} + \\text{正規形} + \\text{勘定}.\n\\]\n",
+  "new": "使われる向きに並べると、辞書・正規形・勘定 $\\to$ ③ $\\to$ ③′ $\\to$ 反復持ち上げ $\\to$ 上界の合成持ち上げ、である。\n",
+  "why": "全部が日本語の別行立ての式を、文にする（付録 F [6] L5894）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-twelve-phi",
+  "kind": "記号",
+  "old": "  T_{12} : \\mathcal{S}(V_{12}) \\to \\mathbb{C}[[z_{\\tau, b}]],\\qquad T_{12}(F) = \\mathrm{jetSeries}_{V_{12}}(c_M)\\,(F)\n\\]\nとする。$F$ が有限部分に入るとき、$T_{12}(F)$ は、$F$ のテータ関数 $\\Theta_F$ について、$z \\mapsto \\Theta_F(c_M\\cdot z)$ の",
+  "new": "  T_{12} : \\mathcal{S}(V_{12}) \\to \\mathbb{C}[[z_{\\tau, b}]],\\qquad T_{12}(\\phi) = \\mathrm{jetSeries}_{V_{12}}(c_M)\\,(\\phi)\n\\]\nとする。$\\phi$ が有限部分に入るとき、$T_{12}(\\phi)$ は、$\\phi$ のテータ関数 $\\Theta_\\phi$ について、$z \\mapsto \\Theta_\\phi(c_M\\cdot z)$ の",
+  "why": "シュワルツ関数は小文字 ϕ（writing-style 4.6a、4a。報告 1.2、付録 F [1] L5921）。③ の F（テータ級数）と紛れなくなる",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-indicator-title",
+  "kind": "用語",
+  "old": "\\begin{definition}[指示関数のベクトル]\\label{e4:def:indicator}",
+  "new": "\\begin{definition}[指示関数のシュワルツ関数]\\label{e4:def:indicator}",
+  "why": "「ベクトル」→「指示関数のシュワルツ関数」（writing-style 4a、付録 F [2]）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-indicator-body",
+  "kind": "用語",
+  "old": "ほかの有限素点では真空、であるベクトルとする（\\ref{sec:thetas} の (A4)）。",
+  "new": "ほかの有限素点では真空、であるシュワルツ関数とする（\\ref{sec:thetas} の (A4)）。",
+  "why": "「ベクトル」→「シュワルツ関数」（4a）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-plan-vectors",
+  "kind": "用語",
+  "old": "その級数を、あるベクトルのテイラー級数として実現し、そのベクトルを指示関数のベクトルで展開して、指示関数のベクトルの係数に移す。",
+  "new": "その級数を、あるシュワルツ関数のテイラー級数として実現し、そのシュワルツ関数を指示関数のシュワルツ関数で展開して、指示関数のシュワルツ関数の係数に移す。",
+  "why": "「ベクトル」→「シュワルツ関数」（4a、付録 F [2] L5985）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-ell-split",
+  "kind": "記号",
+  "old": "次数 $\\ell$ を三つ（$\\nu'$、$\\nu''$、$\\eta$）に分け、前の $6$ 個で一部を、後の $6$ 個で残りの次数 $\\eta$ を受け持つ。階乗は、ルジャンドルの公式で $\\ell!$ を $\\nu'!\\,\\nu''!\\,\\eta!$ に取り替える",
+  "new": "次数 $\\ell$ を三つ（$\\ell'$、$\\ell''$、$\\ell'''$）に分け、前の $6$ 個で一部を、後の $6$ 個で残りの次数 $\\ell'''$ を受け持つ。階乗は、ルジャンドルの公式で $\\ell!$ を $\\ell'!\\,\\ell''!\\,\\ell'''!$ に取り替える",
+  "why": "ν は組の指標、η は誤差・η_𝗉 とぶつかる。注釈を写した所なので文字を替える（付録 F [1] L6027）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-reduce-c0",
+  "kind": "体裁",
+  "old": "\\;\\le\\; r + v_{\\iota_p}\\bigl(M^{12f}\\cdot c_0\\bigr),\\qquad c_0 = c_P^{\\,12}\\cdot\\mathrm{vac}(y) .\n\\]\n\\end{theorem}",
+  "new": "\\;\\le\\; r + v_{\\iota_p}\\bigl(M^{12f}\\cdot c_0\\bigr) .\n\\]\nここで $c_0 = c_P^{\\,12}\\cdot\\mathrm{vac}(y)$（ゴールの定理と同じ式）。\n\\end{theorem}",
+  "why": "別行立ての式の中の定義を文に出す（writing-style 8.1、付録 F [6] L6038）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-realize-title",
+  "kind": "用語",
+  "old": "\\begin{lemma}[テータ積の級数を、整なベクトルのテイラー級数として実現する]",
+  "new": "\\begin{lemma}[テータ積の級数を、整な値のシュワルツ関数のテイラー級数として実現する]",
+  "why": "「ベクトル」→「シュワルツ関数」（4a、付録 F [2] L6043）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-realize-exists",
+  "kind": "記号",
+  "old": "このとき、$F \\in \\mathcal{S}(V_{12})$ で、次の三つを満たすものがある。",
+  "new": "このとき、$\\phi \\in \\mathcal{S}(V_{12})$ で、次の三つを満たすものがある。",
+  "why": "シュワルツ関数は小文字 ϕ（付録 F [1] L6045–6065）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-realize-i",
+  "kind": "記号",
+  "old": "\\item $\\iota_p\\bigl(T_{12}(F)\\bigr) = ",
+  "new": "\\item $\\iota_p\\bigl(T_{12}(\\phi)\\bigr) = ",
+  "why": "シュワルツ関数は小文字 ϕ",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-realize-ii-iii",
+  "kind": "記号",
+  "old": "\\item すべての有限アデールの点 $x$ で、$v_{\\iota_p}(F(x)) \\ge 0$。\n\\item $F$ のテータ関数は、",
+  "new": "\\item すべての有限アデールの点 $x$ で、$v_{\\iota_p}(\\phi(x)) \\ge 0$。\n\\item $\\phi$ のテータ関数は、",
+  "why": "シュワルツ関数は小文字 ϕ",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-realize-after",
+  "kind": "用語",
+  "old": "$F$ は「あって」である。元は、タイトなフレームからテータ積のベクトルを作る補題",
+  "new": "$\\phi$ は「あって」である。元は、タイトなフレームからテータ積のシュワルツ関数を作る補題",
+  "why": "シュワルツ関数は小文字 ϕ。「テータ積のベクトル」→「テータ積のシュワルツ関数」（sec:thetas の (A5)、付録 F [2] L6052）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-fourier-title",
+  "kind": "用語",
+  "old": "\\begin{lemma}[整なベクトルを、指示関数のベクトルで測る]",
+  "new": "\\begin{lemma}[整な値のシュワルツ関数を、指示関数のシュワルツ関数で測る]",
+  "why": "「ベクトル」→「シュワルツ関数」（4a、付録 F [2] L6054）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-fourier-hyp",
+  "kind": "記号",
+  "old": "$F \\in \\mathcal{S}(V_{12})$ が、補題~\\ref{e4:lem:realize} の (ii)、(iii) を満たすとする。",
+  "new": "$\\phi \\in \\mathcal{S}(V_{12})$ が、補題~\\ref{e4:lem:realize} の (ii)、(iii) を満たすとする。",
+  "why": "シュワルツ関数は小文字 ϕ",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-fourier-concl",
+  "kind": "記号",
+  "old": "v_{\\iota_p}\\bigl(M^{12f}\\cdot L(F)\\cdot\\mathrm{vac}(y)\\bigr) .",
+  "new": "v_{\\iota_p}\\bigl(M^{12f}\\cdot L(\\phi)\\cdot\\mathrm{vac}(y)\\bigr) .",
+  "why": "シュワルツ関数は小文字 ϕ",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-fourier-proof",
+  "kind": "用語",
+  "old": "フーリエ反転で、$M^{12f}F$ を、真空の有限個の平行移動の一次結合に書く。平行移動のそれぞれは、指示関数のベクトルに $1$ のべき根を掛けたものの和である。$p$ 進では、和の付値は、項の付値の最小以上なので、$L(F)$ の付値が",
+  "new": "フーリエ反転で、$M^{12f}\\phi$ を、真空の有限個の平行移動の一次結合に書く。平行移動のそれぞれは、指示関数のシュワルツ関数に $1$ のべき根を掛けたものの和である。$p$ 進では、和の付値は、項の付値の最小以上なので、$L(\\phi)$ の付値が",
+  "why": "シュワルツ関数は小文字 ϕ、「ベクトル」→「シュワルツ関数」（付録 F [2] L6062）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-reduce-proof",
+  "kind": "記号",
+  "old": "を補題~\\ref{e4:lem:realize} で $F$ にし、",
+  "new": "を補題~\\ref{e4:lem:realize} で $\\phi$ にし、",
+  "why": "シュワルツ関数は小文字 ϕ",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-remark-vectors",
+  "kind": "用語",
+  "old": "整な値のベクトルのテータ関数として実現する」。\n\\item テータ積のベクトル（関係 1）",
+  "new": "整な値のシュワルツ関数のテータ関数として実現する」。\n\\item テータ積のシュワルツ関数（関係 1）",
+  "why": "「ベクトル」→「シュワルツ関数」（付録 F [2] L6095、L6096）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-unread-vector",
+  "kind": "用語",
+  "old": "\\item 指示関数のベクトルが有限部分",
+  "new": "\\item 指示関数のシュワルツ関数が有限部分",
+  "why": "「ベクトル」→「シュワルツ関数」（付録 F [2] L6105）",
+  "checked": ""
+ },
+ {
+  "id": "F-e4-unused-snap",
+  "kind": "数",
+  "old": "後者は、snap-20261201-1 では、どこからも使われていない（名前で検索して確かめた）。",
+  "new": "後者は、印 \\texttt{snap-20261201-2} でも、どこからも使われていない（依存のグラフで確かめた）。",
+  "why": "印を今のものに（報告 2.5 節 5974）",
+  "checked": "depgraph：New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff の利用者 0"
+ },
+ {
+  "id": "F-thmB-rho-map",
+  "kind": "体裁",
+  "old": "の、$\\mathcal{A}_X$ への作用を $\\rho(z_w)$ と書く（\\lean{centralRep}）。",
+  "new": "の、$\\mathcal{A}_X$ への作用を $\\rho(z_w) : \\mathcal{A}_X \\to \\mathcal{A}_X$ と書く（\\lean{centralRep}）。",
+  "why": "写像の定義域と行き先を書く（writing-style 4.2、付録 F [6] L6129）",
+  "checked": ""
+ },
+ {
+  "id": "F-thmB-snap",
+  "kind": "数",
+  "old": "Lean の宣言の依存を調べた（印 \\texttt{snap-20261129-8}）。",
+  "new": "Lean の宣言の依存を調べた（印 \\texttt{snap-20261201-2}）。",
+  "why": "印を今のものに（報告 2.6 節 6178）",
+  "checked": "depgraph：(b) exists_le_finrank_iSup_range_normalizedPoincare の閉包に finrank_targetForm_ne_zero と targetDim_pos が入る"
+ },
+ {
+  "id": "F-thmB-count-b",
+  "kind": "数",
+  "old": "(b) は $4{,}989$ 個で",
+  "new": "(b) は $4{,}988$ 個で",
+  "why": "数え直し（報告 2.6 節 6182）",
+  "checked": "depgraph：(a) finrank_targetForm_ne_zero の New の閉包 3,617、(b) 4,988、(a) ⊂ (b)。(a) の Spanning 2,779、Appendix 305（変わらない）"
+ },
+ {
+  "id": "F-thmB-count-bonly",
+  "kind": "数",
+  "old": "\\item (b) だけが使う $1{,}301$ 個のうち、約 $870$ 個は上界のフォルダの宣言である。",
+  "new": "\\item (b) だけが使う $1{,}371$ 個のうち、$632$ 個は上界のフォルダ（\\textsf{New/UpperBound}）の宣言である（印 \\texttt{snap-20261201-2}）。",
+  "why": "古い数。1,301 は 4,989 − 3,617 とも合っていなかった（報告 2.6 節 6183、3.2 節）",
+  "checked": "depgraph：(b) の閉包 − (a) の閉包 = 1,371。内訳 UpperBound 632、Spanning 441、Foundation 176、Derivatives 66、Determinant 34、Reduction 22"
+ },
+ {
+  "id": "F-gt-phi-lean",
+  "kind": "参照",
+  "old": "の組の持ち上げを $\\varphi_{\\mathsf{p},\\psi}$ と書く（\\lean{CriticalPair.normalizedPairLift}）。",
+  "new": "の組の持ち上げを $\\varphi_{\\mathsf{p},\\psi}$ と書く（データ \\lean{CriticalPair.lValueData} の \\lean{LValueData.pairLift}。正規化された組の持ち上げ $\\widehat\\varphi_{\\mathsf{p},\\psi}$ とは定数倍の違いで、張る直線は同じ）。",
+  "why": "記号 φ（組の持ち上げ）と、引いている Lean の宣言（正規化されたほう）が合っていない。報告は記号を φ̂ にする案だが、Lean で使っているのは正規化していない pairLift なので、宣言名のほうを直す",
+  "checked": "FitTwists.lean の HasDenominatorsLe.mainPair は ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).pairLift への射影、FitTwistsExist.lean の denominatorLe_span_pairLift も ℂ ∙ (p.lValueData …).pairLift。どちらも LValueData.pairLift（文書 def:pairdata の φ_ψ）で、normalizedPairLift ではない"
+ },
+ {
+  "id": "F-gt-budget-ref",
+  "kind": "参照",
+  "old": "\\item $\\mathrm{budget} = \\mathrm{errorUnit}/(mk) = f\\,a\\,(\\log b)^3/(mk)$（\\lean{denominatorBudget}）。",
+  "new": "\\item $\\mathrm{budget} = \\mathrm{errorUnit}/(mk) = f\\,a\\,(\\log b)^3/(mk)$（定義~\\ref{br:def:budget}。\\lean{denominatorBudget}）。",
+  "why": "定義の場所を引く（writing-style 4.10、付録 F [4] L6433）",
+  "checked": ""
+ },
+ {
+  "id": "F-gt-gamma",
+  "kind": "記号",
+  "old": "Lean の \\lean{IsDenominatorBound} は実数の族 $\\gamma_p$ を引数に取る形のままで",
+  "new": "Lean の \\lean{IsDenominatorBound} は実数の族（Lean の変数名は $\\gamma$）を引数に取る形のままで",
+  "why": "γ_p は箱一つあたりの利得（gammaPrime）の記号とぶつかる（付録 F [1] L6473）",
+  "checked": "FitTwists.lean:171 structure IsDenominatorBound (θ) (j) (γ : ℕ → ℝ)"
+ },
+ {
+  "id": "F-gt-table-snap",
+  "kind": "数",
+  "old": "宣言の依存を数えた（印 \\texttt{snap-20261129-8}。",
+  "new": "宣言の依存を数えた（印 \\texttt{snap-20261201-2}。",
+  "why": "印を今のものに（報告 2.7 節）",
+  "checked": ""
+ },
+ {
+  "id": "F-gt-table",
+  "kind": "数",
+  "old": "段 1（主成分） & $608$ & \\textsf{GaloisRepresentations} $103$ \\\\\n段 2（ひねりの定理） & $1{,}717$ & \\textsf{Selmer} $472$、\\textsf{Determinant/Exchange} $289$、\\textsf{Derivatives/Vacuum} $191$、\\textsf{OneLift/HeckeValues} $107$ \\\\\n段 3（分母） & $1{,}987$ & \\textsf{FirstOrder} $508$、\\textsf{Lifting} $458$、\\textsf{LocalLoss} $113$ \\\\\n定理~\\ref{thm:oneprime} & $3{,}277$ & 三つの和集合 $3{,}248$ と、つなぎの $29$ 個 \\\\",
+  "new": "段 1（主成分） & $626$ & \\textsf{GaloisRepresentations} $103$ \\\\\n段 2（ひねりの定理） & $1{,}828$ & \\textsf{Selmer} $525$、\\textsf{Determinant/Exchange} $287$、\\textsf{Derivatives/Vacuum} $200$、\\textsf{OneLift/HeckeValues} $83$ \\\\\n段 3（分母） & $2{,}041$ & \\textsf{FirstOrder} $525$、\\textsf{Lifting} $465$、\\textsf{LocalLoss} $105$ \\\\\n定理~\\ref{thm:oneprime} & $3{,}433$ & 三つの和集合 $3{,}404$ と、つなぎの $29$ 個 \\\\",
+  "why": "数え直し（報告 2.7 節）",
+  "checked": "depgraph：段 1 Selmer.exists_isMainSummand_descentPair、段 2 Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le、段 3 denominatorLe_range_goodLift ∪ denominatorLe_span_pairLift、定理 Selmer.exists_mFoldTwist_hasDenominatorsLe の New の閉包。値は報告と一致"
+ },
+ {
+  "id": "F-gt-overlaps",
+  "kind": "数",
+  "old": "\\item 三つの枝のすべてに共通な宣言は $317$ 個で、中身は、データ、体と素点の定義である。二つずつの重なりは、段 1 と段 2 が $319$、段 2 と段 3 が $505$、段 1 と段 3 が $557$。",
+  "new": "\\item 三つの枝のすべてに共通な宣言は $319$ 個で、中身は、データ、体と素点の定義である。二つずつの重なりは、段 1 と段 2 が $321$、段 2 と段 3 が $513$、段 1 と段 3 が $576$。",
+  "why": "数え直し（報告 2.7 節）。段 1 と段 3 の重なりが最大であることは変わらない",
+  "checked": "depgraph：三つ 319、1∩2 321、2∩3 513、1∩3 576（包除で 626+1828+2041−321−513−576+319 = 3,404）"
+ },
+ {
+  "id": "F-gt-stage2-exchange",
+  "kind": "内容",
+  "old": "\\item 段 2 が、交換の恒等式（\\textsf{Determinant/Exchange}）、真空（\\textsf{Derivatives/Vacuum}）、$L$ 値（\\textsf{OneLift/HeckeValues}）を使うのは、条件 (ii) の $L$ 値の比を、組の持ち上げのノルムとして扱うためである（\\ref{sec:steptoL}）。",
+  "new": "\\item 段 2 が交換の恒等式（\\textsf{Determinant/Exchange}）を使うのは、$z = 1$ の組の $L$ 値の比を、行列式の核の周期で補間する所（補題~\\ref{gt:lem:detperiod}、\\ref{gt:sec:measure}）だけである。真空（\\textsf{Derivatives/Vacuum}）と $L$ 値（\\textsf{OneLift/HeckeValues}）は、$z \\ge 2$ の組で、条件 (ii) の $L$ 値の比を組の持ち上げのノルムとして扱うために使う（\\ref{sec:steptoL}）。",
+  "why": "古い位置づけ（報告 4.1 節 6574、判断 5）。gt:sec:measure の事実（交換の恒等式は z = 1 の補間で使う）に合わせる",
+  "checked": "depgraph：段 2 の閉包の Determinant/Exchange 287 個は、detPeriodComparisonConstant_spec を除くと 0 個（全部がこの補題を通る）。Vacuum 200・HeckeValues 83 は、この補題を除いても変わらない（補題の閉包には各 2 個だけ）"
+ },
+ {
+  "id": "F-gt-lifting",
+  "kind": "数",
+  "old": "（\\textsf{Lifting} の $458$ 個）",
+  "new": "（\\textsf{Lifting} の $465$ 個）",
+  "why": "数え直し（報告 2.7 節 6575）",
+  "checked": "depgraph：定理 oneprime の閉包の Congruences/Lifting 465、全部が段 3 の閉包、段 1・2 は 0"
+ },
+ {
+  "id": "F-gt-anticyclotomic",
+  "kind": "数",
+  "old": "使う \\textsf{New} の宣言は $400$ 個で、全部が \\textsf{Selmer} フォルダの中にある）",
+  "new": "使う \\textsf{New} の宣言は $445$ 個で、$444$ 個が \\textsf{Selmer} フォルダ、$1$ 個が \\textsf{Congruences/Auxiliary} の中にある。印 \\texttt{snap-20261201-2}）",
+  "why": "古い数と、それに伴う「全部が Selmer」（報告 2.7 節 6648、3.2 節）",
+  "checked": "depgraph：exists_anticyclotomic_twist の New の閉包 445、Congruences.Selmer 444、Congruences.Auxiliary 1"
+ },
+ {
+  "id": "F-gt-measure-intro",
+  "kind": "内容",
+  "old": "良いひねりの証明が、下界の側の道具を使うのは、ここである。",
+  "new": "良いひねりの証明が、下界と共通の道具（交換の恒等式）を使うのは、ここである。",
+  "why": "同じ小節の結論「交換の恒等式は下界と良いひねりの両方が使う共通の道具」と合わせる（報告 4.1 節 6655）",
+  "checked": ""
+ },
+ {
+  "id": "F-gt-Spsi",
+  "kind": "体裁",
+  "old": "$S_\\psi = \\{w : w \\text{ は選んだ素点}\\}\\cup Q$ とする。",
+  "new": "$S_\\psi = S_0 \\cup Q$ とする（$S_0$ は選んだ素点の集合）。",
+  "why": "式の中の日本語を消す（付録 F [1][6] L6667）。S_0 は L 値の比の定義と同じ「選んだ素点の集合」",
+  "checked": "ClassSums.lean:165 lValueProd ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)。選んだ素点の集合と Q の和"
+ },
+ {
+  "id": "F-gt-direct-use",
+  "kind": "数",
+  "old": "\\textsf{New/Congruences}（良いひねり）の宣言が、交換の恒等式と偽の持ち上げの周期のフォルダの宣言を直接使うのは、この補題の一か所だけである（依存のグラフで数えた）。しかし、最初の交換は、交換の恒等式の道具（約 $330$ 個の宣言）を引く。",
+  "new": "\\textsf{New/Congruences}（良いひねり）の宣言が、交換の恒等式と偽の持ち上げの周期のフォルダの宣言を直接使うのは、この補題が最初の交換を使う所だけである（ほかに、同じ \\src{New/OneLift/ComparisonOperator} にある、法についての小さな補題 \\lean{normQ_mul_M_pow_mem_modulus} を、\\lean{CriticalPair.detPeriodScale_spec} が使う。依存のグラフで数えた。印 \\texttt{snap-20261201-2}）。しかし、この補題の閉包には、交換の恒等式のフォルダ \\textsf{Determinant/Exchange} の宣言が $287$ 個入る（閉包の \\textsf{New} の宣言は $569$ 個）。段 2 の閉包に入る \\textsf{Determinant/Exchange} の宣言は、すべてこの補題を通る。",
+  "why": "「約 330」は何を数えたか不明（報告 2.7 節 6681）。数え直した値に。直接の辺はもう一本あった",
+  "checked": "depgraph：Congruences → OneLift/ComparisonOperator の直接の辺は 2 本（detPeriodComparisonConstant_spec → Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one、detPeriodScale_spec → normQ_mul_M_pow_mem_modulus（FirstFactors.lean））。Congruences → Determinant/Exchange の直接の辺は 0。detPeriodComparisonConstant_spec の New の閉包 569、うち Exchange 287"
+ },
+ {
+  "id": "F-gt-Delta",
+  "kind": "用語",
+  "old": "証明全体のデータの隙間 $\\Delta$ は",
+  "new": "データ $D$ の隙間 $\\Delta$ は",
+  "why": "「データ」は許容されるデータ D と分かるように（4a、付録 F [2] L6702）",
+  "checked": ""
+ },
+ {
+  "id": "F-gt-twistagain-leanhead",
+  "kind": "leanhead",
+  "old": "LevelAndTwists.lean:264、New/Foundation/Fields/LevelAndTwists.lean:281、New/Foundation/Fields/LevelAndTwists.lean:365、New/Foundation/Fields/LevelAndTwists.lean:281}",
+  "new": "LevelAndTwists.lean:264、New/Foundation/Fields/LevelAndTwists.lean:285、New/Foundation/Fields/LevelAndTwists.lean:376、New/Foundation/Fields/LevelAndTwists.lean:281}",
+  "why": "Twist と MFoldTwist の場所が誤り（281 は TameChar.normQ、365 は TameChar.pow）。報告 4.3、付録 F [5] L6384",
+  "checked": "grh-snapshot LevelAndTwists.lean：264 structure TameChar、281 abbrev TameChar.normQ、285 structure Twist、365 def TameChar.pow、376 structure MFoldTwist"
+ },
+ {
+  "id": "G-6794-ns",
+  "kind": "体裁",
+  "old": "$\\mathcal{P}_{\\mathrm{ns}} = \\{p \\text{ は素数} : p < x_1,\\ \\chi_K(p) \\ne 1\\}$ と置く。",
+  "new": "素数 $p$ で $p < x_1$、$\\chi_K(p) \\ne 1$ となるものの集合を $\\mathcal{P}_{\\mathrm{ns}}$ と置く。",
+  "why": "式の中の日本語を式の外に出す（writing-style 4.1。報告 6.2、付録 G [6] L6779）。",
+  "checked": ""
+ },
+ {
+  "id": "G-6827-loss-leanhead",
+  "kind": "leanhead",
+  "old": "\\lean{localSourceModule}}{New/UpperBound/Size/Estimates.lean:320、",
+  "new": "\\lean{localSourceModule}}{New/UpperBound/Size/ShortColumns.lean:98、New/UpperBound/Size/Estimates.lean:320、",
+  "why": "宣言 7 個に場所 6 個で、loss の場所が抜けて一つずつずれていた（報告 5 節、付録 G [5] L6812）。loss の場所を先頭に足すと、残りの六つは宣言と一致する。報告の「collisionExponent を :111 に」は grh-edit の theorem 行での照合で、文書の流儀（注釈の始まり）では :110 のままで正しい。",
+  "checked": "depgraph（grh-snapshot）の line：loss ShortColumns:98、allowedLoss Estimates:320、divisibilityError ShortAndEnough:44、collisionExponent ShortColumns:110、fullMark MarkedPrimes:251、localSourceExponent LocalDivisibility:402、localSourceModule :409。"
+ },
+ {
+  "id": "G-6833-otherwise",
+  "kind": "体裁",
+  "old": "0 & (\\text{それ以外}). \\end{cases}",
+  "new": "0 & (p \\notin \\mathcal{P}_{\\mathrm{ns}} \\cup \\{N\\}). \\end{cases}",
+  "why": "式の中の日本語を記号の条件にする（付録 G [6] L6818）。",
+  "checked": "allowedLoss（Estimates.lean:322）の場合分けは IsSmallNonsplit、p = N、それ以外の三つ。"
+ },
+ {
+  "id": "G-6984-error",
+  "kind": "体裁",
+  "old": "指数は $B + \\sum_j\\mathrm{rowSizeSum}(j) - \\#\\Phi_a\\,a\\log N + (\\text{誤差})$ になる。",
+  "new": "指数は、$B + \\sum_j\\mathrm{rowSizeSum}(j) - \\#\\Phi_a\\,a\\log N$ に誤差の項を足したものになる。",
+  "why": "式の中の日本語を式の外に出す（付録 G [6] L6969）。誤差の中身は直後の定理~\\ref{ub:thm:chainsize} の証明の注にある。",
+  "checked": ""
+ },
+ {
+  "id": "G-6988-rem-past",
+  "kind": "参照",
+  "old": "の二つで、\\ref{sec:rem} で述べる。大きさの側の証明は",
+  "new": "の二つで、\\ref{sec:rem} で述べた。大きさの側の証明は",
+  "why": "sec:rem は 1 章（748 行）で、この章より前（報告 4.5、付録 G [4] L6973）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7086-Bshort",
+  "kind": "参照",
+  "old": "すべての $p$、$\\iota_p$ で整で、すべての $\\sigma$、$g$ で $\\mathrm{weylNormSq}(\\sigma\\circ\\varphi(g)) \\le \\exp(\\mathrm{errorUnit})$ を満たす形式で張られる。",
+  "new": "値が $\\exp(\\mathrm{errorUnit})$-短い（定義~\\ref{goal:def:Bshort}）形式で張られる。",
+  "why": "1 章の定義 goal:def:Bshort（値が B-短い）をそのまま使える所（付録 G [6] L7071）。",
+  "checked": "span_isShort_ramifiedSourceForm_eq_top（ShortColumns.lean:1043）の主張は span ℂ {φ | IsShort D.errorUnit.exp φ} = ⊤。IsShort は goal:def:Bshort の宣言。"
+ },
+ {
+  "id": "G-7098-deltap",
+  "kind": "記号",
+  "old": "素数 $p$ ごとの損失 $e_p$（定義~\\ref{def:covol}）を $e_p = D_X\\cdot\\mathrm{err}_p$ と取る。\n\\begin{itemize}[leftmargin=*,nosep]\n\\item $\\sum_p e_p\\log p \\le",
+  "new": "素数 $p$ ごとの数 $\\delta_p$（定義~\\ref{def:covol}）を $\\delta_p = D_X\\cdot\\mathrm{err}_p$ と取る。\n\\begin{itemize}[leftmargin=*,nosep]\n\\item $\\sum_p \\delta_p\\log p \\le",
+  "why": "def:covol の素数ごとの数は δ_p（報告 7.1、付録 G [1] L7083）。",
+  "checked": "indexLe_of_mem_image_normalizedPoincare（ShortAndEnough.lean:347）は IndexLe の e := fun l ↦ finrank SourceForm * divisibilityError l を渡す。文書の def:covol はこの e を δ_p と書いている。"
+ },
+ {
+  "id": "G-7101-deltap",
+  "kind": "記号",
+  "old": "の余長は $p^{e^{\\mathrm{loc}}_p}$ を割り、$e^{\\mathrm{loc}}_p \\le e_p$。",
+  "new": "の余長は $p^{e^{\\mathrm{loc}}_p}$ を割り、$e^{\\mathrm{loc}}_p \\le \\delta_p$。",
+  "why": "同上（e_p → δ_p）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7121-depgraph",
+  "kind": "数",
+  "old": "依存のデータでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 \\texttt{snap-20261129-6}）。",
+  "new": "依存のグラフでも、A(a) から ③ へ届く道は無い（調べたのは、写しの印 \\texttt{snap-20261201-2}）。",
+  "why": "「依存のデータ」→「依存のグラフ」（writing-style 4a）。印を今のものに（報告 2.8）。",
+  "checked": "Graph('grh-snapshot') で、span_short_integralRamified_eq_top の閉包に norm_jet_minorProd_jetSeries_le（③）は無い。indexLe_normalizedPoincare（A(b)）の閉包には有る。"
+ },
+ {
+  "id": "G-7147-only",
+  "kind": "参照",
+  "old": "の証明は、この章の範囲ではない（\\ref{ch:rows} 章、\\ref{sec:fourclaims}）。",
+  "new": "の証明は、この章の範囲ではない（主張は 1 章の \\ref{sec:fourclaims} の主張 3、使われ方は \\ref{ch:rows} 章）。",
+  "why": "ub:thm:only（＝thm:claim3）は 1 章 sec:fourclaims にあり、ch:rows（2481〜）はその位置づけを述べる。場所の言い方を label の場所に合わせる（報告 4.2・付録 G [4] L7132）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7204-gram",
+  "kind": "leanhead",
+  "old": "{New/Reduction/Lattices/TwistedLattice.lean:347、New/Determinant/Twist/TargetLattice.lean:110}",
+  "new": "{New/Reduction/Lattices/TwistedLattice.lean:347、Mathlib/Analysis/InnerProductSpace/GramMatrix.lean:40、New/Determinant/Twist/TargetLattice.lean:110}",
+  "why": "宣言 3 個に場所 2 個で、Matrix.gram の場所が抜けていた（報告 5 節、付録 G [5] L7189）。Mathlib の宣言なので、その場所を足す。",
+  "checked": "Matrix.gram は Mathlib の Mathlib/Analysis/InnerProductSpace/GramMatrix.lean:40（def gram）。New・Lib には無い。"
+ },
+ {
+  "id": "G-7295-ecap",
+  "kind": "内容",
+  "old": "（$e'$ と $\\gamma$ は存在から取る。$\\mathrm{turn}_{ij}$ は",
+  "new": "（$e'$ と $\\gamma$ は (IV) の存在の主張から取る。(IV) の証明の中では、$\\gamma$ も $e'$ も式で決まり、選んでいるのは $\\gamma_{\\mathrm{tr}}$ と $\\beta_0$ だけである（定理~\\ref{br:thm:aux} の後の注）。$\\mathrm{turn}_{ij}$ は",
+  "why": "同じ章の br:thm:aux の注（「γ は γ_tr から式で決まり、e も式。選んでいるのは γ_tr と β_0 だけ」）と食い違っていた（報告 3.3、付録 G [4] L7280）。両方とも正しい見方なので、両方を書く。",
+  "checked": "integral_forms_long（LongForms.lean:218）は obtain ⟨e, γ, …⟩ := exists_span_isAuxiliaryForm_eq_top で取る（存在の主張から）。exists_span_isAuxiliaryForm_eq_top の証明は obtain ⟨scalar, h_modulus, β, h_transfer⟩ := exists_firstPathPeriodTransfer から始まり、γ はそこから作る。"
+ },
+ {
+  "id": "G-7626-snap",
+  "kind": "数",
+  "old": "（印 \\texttt{snap} の写し \\src{grh-snapshot}）",
+  "new": "（印 \\texttt{snap-20261201-2} の写し \\src{grh-snapshot}）",
+  "why": "印の番号が抜けていた（報告 2.10、付録 G [3] L7611）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7716-Cl",
+  "kind": "記号",
+  "old": "$[U(1)]$ の指標 $\\chi \\in \\mathcal{C}$（定理~\\ref{br:thm:mean} の記号）",
+  "new": "$[U(1)]$ の指標 $\\chi \\in \\widehat{\\mathrm{Cl}}$（定理~\\ref{br:thm:mean} の記号）",
+  "why": "定理 br:thm:mean は指標の群を \\widehat{Cl} と書く。𝒞 は名前替えの取り残しで、良いひねりの章の払う作用素 𝒞 ともぶつかる（報告 7.1、付録 G [1] L7701）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7911-gr",
+  "kind": "記号",
+  "old": "① を $L = 1$、$c = 1$、$B = 1$ として当てはめる。シュワルツ関数は、行列一つの指示関数で、大きさ $1$ の真空の組み合わせである。① の右辺の増え方の指数 $w$ は",
+  "new": "① を $L = 1$、$\\mathsf{c} = 1$、$B = 1$ として当てはめる。シュワルツ関数は、行列一つの指示関数で、大きさ $1$ の真空の組み合わせである。① の右辺の増え方の指数 $\\mathrm{gr}$ は",
+  "why": "① の記号は尺度の因子 𝖼、増え方の指数 gr（同じ章の br:thm:pointkernel の証明もそう書く）。w は重さとぶつかる（報告 7.1、付録 G [1] L7896）。",
+  "checked": ""
+ },
+ {
+  "id": "G-7947-snap",
+  "kind": "数",
+  "old": "数は、写しの印 \\texttt{snap-20261129-5} で数えた。「New の宣言」は、New の中の依存だけでたどったものである。その後、右の道の存在の定理のいくつかは、定義と、仮定を取る定理に分けられた（定理~\\ref{br:thm:shortspan} の注）。数は、数え直していない。",
+  "new": "「New の宣言」は、New の中の依存だけでたどったものである。五つの入力の表と、(II) の下の図の数は、写しの印 \\texttt{snap-20261201-2} で数え直した（道具 \\texttt{direct\\_inputs.py}。共有の補助の証明だけを通る辺は除く）。橋の表と、「橋から見た、ほかの入力」の表の数は、写しの印 \\texttt{snap-20261129-5} のもので、数え直していない（その後、右の道の存在の定理のいくつかは、定義と、仮定を取る定理に分けられた。定理~\\ref{br:thm:shortspan} の注）。",
+  "why": "数の一部を snap-20261201-2 で数え直したので、どれが新しくどれが古いかを書き分ける（報告 2.8）。橋の表は jet_to_bounds.py の定義の再現が要り、数え直していない。",
+  "checked": ""
+ },
+ {
+  "id": "G-7965-bridge",
+  "kind": "数",
+  "old": "三つを合わせた橋の定理は $16$ 個で、定理 C の閉包（New の宣言 $8338$ 個）のごく一部である。",
+  "new": "三つを合わせた橋の定理は $16$ 個（印 \\texttt{snap-20261129-5}）で、定理 C の閉包（New の宣言 $8782$ 個。印 \\texttt{snap-20261201-2}）のごく一部である。",
+  "why": "定理 C の閉包を数え直した値に（報告 2.8）。16 は数え直していない（報告は、表から足すと 15 になる疑いを挙げている）。",
+  "checked": "direct_inputs.py grh-snapshot integral_forms_long：根の閉包 New 8782。"
+ },
+ {
+  "id": "G-7976-table",
+  "kind": "数",
+  "old": "$7350$ & $5761$ & ○ & ○ & ○ & ○ \\\\\n(IV) & 補助の保型形式（定理~\\ref{br:thm:aux}） & $2289$ & $513$ & ○ & & & \\\\\n(III) & 体積の比（補題~\\ref{lem:volratio}） & $1311$ & $97$ & & & & \\\\\n(V) & 持ち上げの単射性（定理~\\ref{br:thm:inj}） & $1082$ & $1$ & & & & \\\\",
+  "new": "$7747$ & $6082$ & ○ & ○ & ○ & ○ \\\\\n(IV) & 補助の保型形式（定理~\\ref{br:thm:aux}） & $2409$ & $550$ & ○ & & & \\\\\n(III) & 体積の比（補題~\\ref{lem:volratio}） & $1384$ & $99$ & & & & \\\\\n(V) & 持ち上げの単射性（定理~\\ref{br:thm:inj}） & $1152$ & $1$ & & & & \\\\",
+  "why": "報告 2.8 の数え直した値（印 snap-20261201-2）。(I) の 54／24 は変わらない。○ の欄は数え直していない。",
+  "checked": "direct_inputs.py grh-snapshot integral_forms_long：(II) exists_hasSmallRatios_heightLe_liftDeterminant_div 7747／6082、(IV) exists_span_isAuxiliaryForm_eq_top 2409／550、(III) heightLe_chainDeterminant_one_div 1384／99、(V) injective_lift_targetLattice 1152／1、(I) covolume_add_index_nonneg 54／24。"
+ },
+ {
+  "id": "G-7982-total",
+  "kind": "数",
+  "old": " & 定理 C（全体） & $8338$ & & ○ & ○ & ○ & ○ \\\\",
+  "new": " & 定理 C（全体） & $8782$ & & ○ & ○ & ○ & ○ \\\\",
+  "why": "定理 C の閉包を数え直した値に（報告 2.8）。",
+  "checked": "direct_inputs.py：根 integral_forms_long の閉包 New 8782。"
+ },
+ {
+  "id": "G-7990-bullets",
+  "kind": "数",
+  "old": "（$8338$ のうち $7350$）。(II) だけが運ぶ部分が $5761$ ある。\n\\item \\textbf{体積の比の補題 (III) の下は小さい}（$1311$。この補題だけが運ぶのは $97$）。(III) は、反復持ち上げを一本ずつに分ける等式（\\lean{exists_chainDeterminant_one_div_eq}。閉包 $1286$。",
+  "new": "（$8782$ のうち $7747$）。(II) だけが運ぶ部分が $6082$ ある。\n\\item \\textbf{体積の比の補題 (III) の下は小さい}（$1384$。この補題だけが運ぶのは $99$）。(III) は、反復持ち上げを一本ずつに分ける等式（\\lean{exists_chainDeterminant_one_div_eq}。閉包 $1359$。",
+  "why": "報告 2.8 の値。「九割近く」は 7747/8782 = 88% で今も成り立つ。",
+  "checked": "direct_inputs.py と同じ数え方（drop_shared_proofs、New の外を禁じた閉包）で exists_chainDeterminant_one_div_eq の閉包 1359。"
+ },
+ {
+  "id": "G-7992-overlap",
+  "kind": "数",
+  "old": "(IV) の閉包は (II) と大きく重なる（共通部分 $1459$）。(IV) だけが運ぶ $513$ が",
+  "new": "(IV) の閉包は (II) と大きく重なる（共通部分 $1535$）。(IV) だけが運ぶ $550$ が",
+  "why": "報告 2.8 の値。",
+  "checked": "同じ数え方で (II)∩(IV) の閉包の共通部分 1535。"
+ },
+ {
+  "id": "G-7998-fig",
+  "kind": "数",
+  "old": "\\node[th] (ii) at (0,0) {(II) 良いひねりでの一本の持ち上げ\\\\閉包 $7350$};\n\\node[th] (cost) at (-3.4,-1.7) {一本の持ち上げの費用（定理~\\ref{br:thm:cost}）\\\\閉包 $5536$、これだけ $4033$\\\\①②④ に届く};\n\\node[th] (reg) at (3.6,-1.7) {良いひねりの族の存在（定理~\\ref{thm:regular}）\\\\閉包 $3264$、これだけ $1813$\\\\①②④ に届かない};\n\\node[th] (cmp) at (-5.2,-3.9) {比較作用素の性質\\\\\\lean{isComparisonOperator_comparisonOp}\\\\閉包 $4847$、これだけ $3506$\\\\①②④ に届かない};\n\\node[th] (lam) at (0.6,-3.9) {$L$ 値の積の比（定理~\\ref{br:thm:lambda}）\\\\閉包 $1705$、これだけ $557$\\\\①②④ に届く};",
+  "new": "\\node[th] (ii) at (0,0) {(II) 良いひねりでの一本の持ち上げ\\\\閉包 $7747$};\n\\node[th] (cost) at (-3.4,-1.7) {一本の持ち上げの費用（定理~\\ref{br:thm:cost}）\\\\閉包 $5848$、これだけ $4259$\\\\①②④ に届く};\n\\node[th] (reg) at (3.6,-1.7) {良いひねりの族の存在（定理~\\ref{thm:regular}）\\\\閉包 $3430$、これだけ $1898$\\\\①②④ に届かない};\n\\node[th] (cmp) at (-5.2,-3.9) {比較作用素の性質\\\\\\lean{isComparisonOperator_comparisonOp}\\\\閉包 $5114$、これだけ $3799$\\\\①②④ に届かない};\n\\node[th] (lam) at (0.6,-3.9) {$L$ 値の積の比（定理~\\ref{br:thm:lambda}）\\\\閉包 $1785$、これだけ $602$\\\\①②④ に届く};",
+  "why": "報告 2.8 の値（印 snap-20261201-2）。",
+  "checked": "direct_inputs.py grh-snapshot exists_hasSmallRatios_heightLe_liftDeterminant_div：heightLe_liftDeterminant_ratio 5848／4259、exists_isRegularFamily 3430／1898。direct_inputs.py grh-snapshot heightLe_liftDeterminant_ratio：isComparisonOperator_comparisonOp 5114／3799、heightLe_inv_heckeValueProd_div 1785／602。"
+ },
+ {
+  "id": "G-8008-cmp",
+  "kind": "数",
+  "old": "\\item \\textbf{一番大きい塊は、比較作用素である}（閉包 $4847$）。",
+  "new": "\\item \\textbf{一番大きい塊は、比較作用素である}（閉包 $5114$）。",
+  "why": "報告 2.8 の値。",
+  "checked": ""
+ },
+ {
+  "id": "G-8008-spanning",
+  "kind": "数",
+  "old": "フォルダ \\src{New/Spanning}（$2646$ 個）にある。この $2646$ 個は、すべて、上界の定理 B（十分な保型形式。定理~\\ref{ub:thm:B}）の閉包にも入っている（定理 B の側の \\src{New/Spanning} は $3063$ 個）。",
+  "new": "フォルダ \\src{New/Spanning}（$2777$ 個）にある。この $2777$ 個は、すべて、上界の定理 B（十分な保型形式。定理~\\ref{ub:thm:B}）の閉包にも入っている（定理 B の側の \\src{New/Spanning} は $3220$ 個）。",
+  "why": "報告 2.8 の値。「すべて定理 B の閉包に入る」は今も成り立つ。",
+  "checked": "同じ数え方で、isComparisonOperator_comparisonOp の閉包の New/Spanning は 2777、すべて enough_forms の閉包に入る。enough_forms の閉包の New/Spanning は 3220。"
+ },
+ {
+  "id": "G-8009-cong",
+  "kind": "数",
+  "old": "（閉包 $3264$。うち \\src{New/Congruences} が $1757$ 個）。",
+  "new": "（閉包 $3430$。うち \\src{New/Congruences} が $1839$ 個）。",
+  "why": "報告 2.8 の値。",
+  "checked": "exists_isRegularFamily の閉包 3430、うち New/Congruences 1839。"
+ },
+ {
+  "id": "G-8010-deriv",
+  "kind": "数",
+  "old": "（閉包 $1705$。うち \\src{New/Derivatives} が $694$ 個）。",
+  "new": "（閉包 $1785$。うち \\src{New/Derivatives} が $595$ 個）。",
+  "why": "報告 2.8 の値（Derivatives は減った。怪しかったので数え直して確かめた）。",
+  "checked": "heightLe_inv_heckeValueProd_div の閉包 1785、うち New/Derivatives 595。"
+ },
+ {
+  "id": "G-8053-exchange",
+  "kind": "内容",
+  "old": "\\item 交換の恒等式、偽の持ち上げの周期（\\ref{ch:unread} 章）。",
+  "new": "\\item 交換の恒等式の、読んでいない所（\\ref{ch:exchange} 章の冒頭の枠。交換の恒等式は、下界と良いひねりの存在（\\ref{gt:sec:measure}）が共通に使う道具である）と、偽の持ち上げの周期。",
+  "why": "交換の恒等式を下界の項目として挙げ、ch:unread（そこに交換の恒等式の項目は無い）を引いていた。交換の恒等式は今は独立の章で、下界と良いひねりの共通の道具（報告 4.1、付録 G 4b L8038）。",
+  "checked": ""
+ },
+ {
+  "id": "G-8069-e1",
+  "kind": "断り",
+  "old": "\\item ①：四つの段の、各段の中の証明。",
+  "new": "\\item ①：第 4 段の \\lean{exists_isJetConjugate_translates}、\\lean{IsJetConjugation.norm_map_intVacuum_le}、\\lean{norm_omega_vac_le} の証明の中身（骨組みだけ読んだ）と、Lib の双対性、シューア行列のノルム、CM の主定理（主張だけ）。",
+  "why": "sec:e1 の枠：第 1〜3 段の宣言と第 4 段の exists_isJetConjugation は証明の本文を読んだ（報告 4.2、付録 G 4c L8054）。読んでいない所だけを枠のとおりに書く。",
+  "checked": ""
+ },
+ {
+  "id": "G-8070-e2",
+  "kind": "断り",
+  "old": "\\item ②：三つの部品の証明。形式化が",
+  "new": "\\item ②：Lib の部分（二重化による Rallis の内積公式、局所の和の計算、オイラー積の評価、CM の主定理とチョウラ--セルバーグの公式）の証明。形式化が",
+  "why": "sec:e2 の枠：部品 1〜3 は証明の本文を読んだ。主張と注釈だけなのは Lib の部分（報告 4.2、付録 G 4c L8055）。",
+  "checked": ""
+ },
+ {
+  "id": "G-8072-e3",
+  "kind": "断り",
+  "old": "\\item ③：予測される整除性と、上界の $\\mathrm{gain}_p$ の正確な関係は、上界の章の定理「衝突だけが失う」による（その証明は読んでいない）。",
+  "new": "\\item ③：予測される整除性と、上界の $\\mathrm{gain}_p$ の正確な関係は、1 章の主張 3（定理~\\ref{thm:claim3}。「衝突だけが失う」）による（その前半 \\lean{le_divisibilityBound} の証明は読んでいない）。",
+  "why": "ub:thm:only は上界の章ではなく 1 章の主張 3（thm:claim3）（報告 4.2、付録 G 4c L8057）。1 章の枠は後半の two_mul_sum_gain_mul_log の証明を読んだと言うので、読んでいないのは前半。",
+  "checked": ""
+ },
+ {
+  "id": "G-8073-e4",
+  "kind": "断り",
+  "old": "\\item ④：三つの部品の証明。試験形式との対が",
+  "new": "\\item ④：一つの曲線での鋭さ（定理~\\ref{e4:thm:curve}）の証明の中身（骨組みだけ読んだ）。試験形式との対が",
+  "why": "sec:e4 の枠：ゴールと曲線への帰着は証明の本文を読み、一つの曲線での鋭さは骨組みだけ（報告 4.2、付録 G 4c L8058）。同じ項目の残り（12 の理由など）は、判断が要るので変えていない。",
+  "checked": ""
+ },
+ {
+  "id": "G-8077-upper",
+  "kind": "断り",
+  "old": "\\item 「衝突だけが失う」の証明。衝突の処理、例外的な素数のヘッケ作用素と単因子の議論。\n\\item 大きさの側の各段の証明（核の積の評価、類の数、$Y_m$ への制限の評価、良い部分への射影）。\n\\item 定理 B（張る理論）の証明。ファイルの注釈を要約しただけ。",
+  "new": "\\item 「衝突だけが失う」（定理~\\ref{thm:claim3}）の前半の証明。例外的な素数のヘッケ作用素の部品（\\lean{IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow}、\\lean{IsMarked.isOntoUpToColength_scaledHeckeOperator}。単因子）と、レベル $N$ での付値の証明（注意~\\ref{ub:rem:unchecked}）。\n\\item 大きさの側の部品の証明（類の数 \\lean{card_stdClasses_le_exp}、$Y_m$ への制限の評価（定理~\\ref{thm:branchexp}）、良い部分への射影 \\lean{normSqAt_goodProjTranslate_le}）。核の積の評価（命題~\\ref{prop:kernelproduct}）と、組み上げ（定理~\\ref{ub:thm:chainsize}、\\ref{ub:thm:compsize}）は、証明の本文を読んだ。\n\\item 定理 B（\\ref{ch:thmB} 章）の、材料 1・材料 2 の一般の定理（ポアンカレ級数の展開、主な項と残りの項）と、抽象的な二つの定理（定理~\\ref{thm:spreadabs}、\\ref{thm:fewspan}）の証明。",
+  "why": "上界の章の枠：衝突の処理（定理 ub:thm:err の場合分け）は証明の本文を読み、読んでいないのはヘッケ作用素の中身とレベル N の付値（付録 G 4c L8062）。核の積の評価は ch:theta の枠で、組み上げは上界の枠で本文を読んだ（L8063）。定理 B は ch:thmB の枠でゴールの定理などを本文まで読み、読んでいないのは材料の一般の定理と抽象的な二つの定理（L8064）。",
+  "checked": ""
+ },
+ {
+  "id": "G-8084-lower",
+  "kind": "断り",
+  "old": "\\item 補題「素数ごとのひねり」（積公式）の証明。\n\\item 体積の比を一本ずつに分ける所（三角形、正方形、交換の恒等式）と、一本の持ち上げの所（比較作用素）。\n\\item 補助の保型形式の構成。\n\\item 良いひねりの族が存在することの証明（ガロア表現、セルマー群、$p$ 進ホッジ理論）。「なぜガロア表現か」は、注釈とファイルの題から書いた。\n\\item 主な組が $k/2$ 個であることは、以前の調査の結果で、この文書を書くときに確かめ直していない。下界が ① に依存する道が二つであることは、依存のデータで確かめた（\\ref{sec:CtoE1}）。",
+  "new": "\\item 積公式の補題（補題~\\ref{goal:lem:productformula}）の証明（主張だけ読んだ）。\n\\item 体積の比を一本ずつに分ける所のうち、三角形の四角形の可換性（定理~\\ref{thm:triangle} の (T1)、(M1)、(M2)）の中身（交換の恒等式を使う所。\\ref{ch:relations} 章の冒頭の枠）と、一本の持ち上げの所の比較作用素の性質（定義~\\ref{def:comparison} の (i)〜(iv)）の証明。\n\\item 補助の保型形式の構成のうち、周期の写し替え、最後の経路の項の数え方、周期の分母、短い保型形式が張ること、制限が全射であることの証明（注意~\\ref{br:rem:unchecked2}）。\n\\item 良いひねりの族の存在（\\ref{ch:goodtwists} 章）の、三つの段の一般の定理の証明（ガロア表現、セルマー群、$p$ 進ホッジ理論）。測度の定理（\\ref{gt:sec:measure}）は主張だけ読んだ。「なぜガロア表現か」は、注釈とファイルの題から書いた。\n\\item 下界が ① に依存する道が二つであることは、依存のグラフで確かめた（\\ref{sec:CtoE1}）。",
+  "why": "下界の章の前半の枠：素数ごとのひねりは証明の本文を読んだ（付録 G 4c L8069）。体積の比ともとの等式は本文を読み、ch:relations の枠で読んでいないのは三角形の四角形の可換性の中身（L8070）。後半の枠と注意 br:rem:unchecked2：補助の保型形式は本文を読み、残りは周期の写し替えなど（L8071）。ch:goodtwists の枠：ゴールの定理などは本文を読み、三つの段の一般の定理は読んでいない。gt:sec:measure の枠：測度の定理は主張だけ。主な組が k/2 個（thm:mainpaircount）は直後に「証明の本文を読んだ」、ch:rows の枠も heckeValueRatioFactors_spec を本文まで読んだ（L8073）。「依存のデータ」→「依存のグラフ」。",
+  "checked": ""
+ },
+ {
+  "id": "H-e1frame",
+  "kind": "断り",
+  "old": "onjugate} の定義は注釈による。}}\n",
+  "new": "onjugate} の定義は本文を読んだ（\\src{Lib/Weil/ThetaExpansions/ThetaJets.lean}）。}}\n",
+  "why": "枠は IsJetConjugate の定義を「注釈による」とするが、同じ小節の本文（式 app:eq:jetconj の直後）と注意「確かめていない所」は定義の本文を読んだと書く（報告 付録 H [4]）。",
+  "checked": "IsJetConjugate は grh-snapshot の Lib/Weil/ThetaExpansions/ThetaJets.lean:137 の abbrev で、本体は (V.jetSeries t f).map σ = (V.jetSeries t' f').rename (Prod.map π.symm id)。式 app:eq:jetconj と一致。"
+ },
+ {
+  "id": "H-e1ref",
+  "kind": "参照",
+  "old": "\\ref{sec:e1} の定理~\\ref{e1:thm:goal}（① シューア jet の大きさ）の証明を、四つの段",
+  "new": "定理~\\ref{e1:thm:goal}（① シューア jet の大きさ。\\ref{sec:e1} の定理~\\ref{e1:thm:goalagain} に再掲）の証明を、四つの段",
+  "why": "e1:thm:goal は 1 章 sec:sinfjet にあり、sec:e1 にあるのは再掲 e1:thm:goalagain（報告 4.5、付録 H [4]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-CP",
+  "kind": "参照",
+  "old": "数、$C_P$ は定義~\\ref{e1:def:bounds} の定数、$\\mathrm{",
+  "new": "数、$C_P$ は定数の上界（\\ref{sec:setting}、\\lean{constantBound}）、$\\mathrm{",
+  "why": "C_P は e1:def:bounds では使われているだけで、定義は sec:setting（定数の上界、constantBound）。e1:def:bounds 自身も「C_P は定数の上界（\\ref{sec:setting}）」と書く（報告 4.5、付録 H [4]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-rename",
+  "kind": "体裁",
+  "old": "pi$ で付け替えること（Lean の \\lean{rename}）を $\\mathrm{rename}_\\pi$ と書く。$V$ の上のシュ",
+  "new": "pi$ で付け替える写像（Lean の \\lean{rename}）を $\\mathrm{rename}_\\pi : \\mathbb{C}[[z_{\\tau,\\cdot}]] \\to \\mathbb{C}[[z_{\\tau,\\cdot}]]$ と書く（多項式にも同じ名前で当てる）。$V$ の上のシュ",
+  "why": "写像 rename_π に定義域と行き先が無い（writing-style 4.2。報告 6.2、付録 H [6]）。",
+  "checked": "Lean の IsJetConjugate は MvPowerSeries の rename (Prod.map π.symm id) で、変数は（無限素点, 添字）の組。π は無限素点の置換（Equiv.Perm (InfinitePlace E)）。"
+ },
+ {
+  "id": "H-u2",
+  "kind": "記号",
+  "old": " の余ベクトル、$u = \\log(\\|\\sigma \\mathsf{c}\\|^2/\\Omega)$ を入れて、$Q$ の増え方 \\lean{HasConjugateGrowth}（$T = e^u$、$w = \\mathrm{gr}(\\kappa,L,u)$、$A = \\s",
+  "new": " の余ベクトル、$u$ に $u_\\sigma = \\log(|\\sigma \\mathsf{c}|^2/\\Omega)$ を入れて、$Q$ の増え方 \\lean{HasConjugateGrowth}（$T = e^{u_\\sigma}$、$w = \\mathrm{gr}(\\kappa,L,u_\\sigma)$、$A = \\s",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。u が付録の中で「log(|σc|²/Ω)」と「ノルム 1 の有限アデール ω(1,u) の u」の二つ。前者を本文 sec:e1 の u_σ に揃える（報告 1.3）。",
+  "checked": "本文 e1:thm:goalagain（sec:e1）が u_σ = log(|σc|²/Ω) と置く。命題 e1:prop:a の u は任意の実数で、目標の証明でそこに u_σ を入れる（Parameters.hasConjugateGrowth_schurCoeffPoly の u は一般の実数）。"
+ },
+ {
+  "id": "H-eta",
+  "kind": "記号",
+  "old": ")$ について、$\\rho$ と $\\mathrm{weylNormSq}(\\mathrm{schur}\\,\\kappa\\,\\xi') \\le \\prod \\rho^{\\ell} \\cdot \\mathrm{weylNormSq}(\\xi')$（$\\ell = \\ell_{\\tau,i}$ はヤング図形の行の長さ） \\\\\n{[5]} & 命題~\\ref{e1:prop:a} & 補題~\\ref{e1:lem:elem} & $\\sum\\rho \\le \\sum\\|\\sigma z\\|^2 \\le e^u(2L+2)R$ から $\\sqrt{\\prod\\rho^\\ell} \\le",
+  "new": ")$ について、$\\eta$ と $\\mathrm{weylNormSq}(\\mathrm{schur}\\,\\kappa\\,\\xi') \\le \\prod \\eta^{\\ell} \\cdot \\mathrm{weylNormSq}(\\xi')$（$\\ell = \\ell_{\\tau,i}$ はヤング図形の行の長さ） \\\\\n{[5]} & 命題~\\ref{e1:prop:a} & 補題~\\ref{e1:lem:elem} & $\\sum\\eta \\le \\sum\\|\\sigma z\\|^2 \\le e^u(2L+2)R$ から $\\sqrt{\\prod\\eta^\\ell} \\le",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-abs9",
+  "kind": "記号",
+  "old": "\\sigma z_i\\|^2 = (\\|\\sigma \\mathsf{c}\\|^2/\\Omega)\\sum|y_",
+  "new": "\\sigma z_i\\|^2 = (|\\sigma \\mathsf{c}|^2/\\Omega)\\sum|y_",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-u3",
+  "kind": "記号",
+  "old": "渡す $T$ は $\\|\\sigma \\mathsf{c}\\|^2/\\Omega$ そのもの（$u = \\log T$ として $T = e^u$。Lean では ",
+  "new": "渡す $T$ は $|\\sigma \\mathsf{c}|^2/\\Omega$ そのもの（$u_\\sigma = \\log T$ として $T = e^{u_\\sigma}$。Lean では ",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。u が付録の中で「log(|σc|²/Ω)」と「ノルム 1 の有限アデール ω(1,u) の u」の二つ。前者を本文 sec:e1 の u_σ に揃える（報告 1.3）。",
+  "checked": "本文 e1:thm:goalagain（sec:e1）が u_σ = log(|σc|²/Ω) と置く。命題 e1:prop:a の u は任意の実数で、目標の証明でそこに u_σ を入れる（Parameters.hasConjugateGrowth_schurCoeffPoly の u は一般の実数）。"
+ },
+ {
+  "id": "H-u4",
+  "kind": "記号",
+  "old": " になる（$u = \\log(\\|\\sigma\\mathsf{c}\\|^2/\\Omega)$、$T = e^u$）。$y$ の仮定",
+  "new": " になる（$u = u_\\sigma = \\log(|\\sigma\\mathsf{c}|^2/\\Omega)$、$T = e^{u_\\sigma}$）。$y$ の仮定",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。u が付録の中で「log(|σc|²/Ω)」と「ノルム 1 の有限アデール ω(1,u) の u」の二つ。前者を本文 sec:e1 の u_σ に揃える（報告 1.3）。",
+  "checked": "本文 e1:thm:goalagain（sec:e1）が u_σ = log(|σc|²/Ω) と置く。命題 e1:prop:a の u は任意の実数で、目標の証明でそこに u_σ を入れる（Parameters.hasConjugateGrowth_schurCoeffPoly の u は一般の実数）。"
+ },
+ {
+  "id": "H-eta-2",
+  "kind": "記号",
+  "old": "定する。このとき実数 $\\rho(\\tau, i) \\ge 0$ があって、",
+  "new": "定する。このとき実数 $\\eta_{\\tau,i} \\ge 0$ があって、",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-eta-3",
+  "kind": "記号",
+  "old": "\\sum_{i < n} \\rho(\\tau,i) \\le \\sum_{a,b",
+  "new": "\\sum_{i < n} \\eta_{\\tau,i} \\le \\sum_{a,b",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-eta-4",
+  "kind": "記号",
+  "old": "prod_{i < n} \\rho(\\tau,i)^{\\ell_{\\tau,i",
+  "new": "prod_{i < n} \\eta_{\\tau,i}^{\\ell_{\\tau,i",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-eta-5",
+  "kind": "記号",
+  "old": "は存在の形だが、$\\rho$ は $z_\\tau$ で決まる：$z_\\tau^* z_\\tau$ の固有値（$z_\\tau$ の特異値の二乗）を並べ替えたもの（Lean の注釈による）。\n\\rel{なし（Lib）}{命題~\\ref{e1:prop:a}。(a) の $\\sum \\rho$ の評価が補題~\\ref{e1:lem:elem} の仮定に、(b) の $\\prod \\rho^{\\ell}$ が",
+  "new": "は存在の形だが、$\\eta$ は $z_\\tau$ で決まる：$z_\\tau^* z_\\tau$ の固有値（$z_\\tau$ の特異値の二乗）を並べ替えたもの（Lean の注釈による）。\n\\rel{なし（Lib）}{命題~\\ref{e1:prop:a}。(a) の $\\sum \\eta$ の評価が補題~\\ref{e1:lem:elem} の仮定に、(b) の $\\prod \\eta^{\\ell}$ が",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-eta-6",
+  "kind": "記号",
+  "old": "{R}$ とし、$\\rho(\\tau, i) \\ge 0$（$\\tau \\in \\Phi$、$i \\in I$）は $\\sum_{\\tau, i} \\rho(\\tau,i) \\le e^u (2L+2) R$ を満たすとする。このとき、すべての指数 $\\ell_{\\tau,i} \\in \\mathbb{N}$ について\n\\[ \\sqrt{\\textstyle\\prod_{\\tau,i} \\rho(\\tau,i)^{\\ell_{\\t",
+  "new": "{R}$ とし、$\\eta_{\\tau,i} \\ge 0$（$\\tau \\in \\Phi$、$i \\in I$）は $\\sum_{\\tau, i} \\eta_{\\tau,i} \\le e^u (2L+2) R$ を満たすとする。このとき、すべての指数 $\\ell_{\\tau,i} \\in \\mathbb{N}$ について\n\\[ \\sqrt{\\textstyle\\prod_{\\tau,i} \\eta_{\\tau,i}^{\\ell_{\\t",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-eta-7",
+  "kind": "記号",
+  "old": "rel{初等的（$\\rho^\\ell \\le \\ell!\\, e^{\\ell v + \\rho e^{-v}}$、",
+  "new": "rel{初等的（$\\eta^\\ell \\le \\ell!\\, e^{\\ell v + \\eta e^{-v}}$、",
+  "why": "シューア行列のノルムの補題の実数（z_τ^*z_τ の固有値＝特異値の二乗）は、ch:young の thm:rowjet (c) で η_{τ,i} と書いている。付録だけ ρ(τ,i)、ρ で、ρ は付録の中で ϖ の付値 ρ_p ともぶつかる（報告 1.3、7.1）。",
+  "checked": "e1:lem:schurnorm と thm:rowjet (c) は同じ宣言 weylNormSq_schur_le（Lib/GLn/SchurModule/SchurNorm.lean）の主張で、ρ(τ,i) と η_{τ,i} は同じ量。"
+ },
+ {
+  "id": "H-abs-b",
+  "kind": "記号",
+  "old": "を変数とする複素係数の多項式、$L \\in \\mathbb{N}$、$w, A, T \\in \\mathbb{R}$ で、$0 \\le A$、$\\|\\sigma \\mathsf{c}\\|^2 / \\Omega \\le T$、\\texttt{HasConjugateGrowth σ Q T L w A} とする。$F$ は目標と",
+  "new": "を変数とする複素係数の多項式、$L \\in \\mathbb{N}$、$w, A, T \\in \\mathbb{R}$ で、$0 \\le A$、$|\\sigma \\mathsf{c}|^2 / \\Omega \\le T$、\\texttt{HasConjugateGrowth σ Q T L w A} とする。$F$ は目標と",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-abs-c",
+  "kind": "記号",
+  "old": "b{C}$、$Q$ は多項式、$L \\in \\mathbb{N}$、$w, A, T \\in \\mathbb{R}$ で、$0 \\le A$、$\\|\\sigma \\mathsf{c}\\|^2 / \\Omega \\le T$、\\texttt{HasConjugateGrowth σ Q T L w A} とする。$M = C_P",
+  "new": "b{C}$、$Q$ は多項式、$L \\in \\mathbb{N}$、$w, A, T \\in \\mathbb{R}$ で、$0 \\le A$、$|\\sigma \\mathsf{c}|^2 / \\Omega \\le T$、\\texttt{HasConjugateGrowth σ Q T L w A} とする。$M = C_P",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-abs-r3",
+  "kind": "記号",
+  "old": "\\[ \\sigma\\bigl(\\mathrm{jet}\\,Q\\,\\mathrm{jetSeries}(\\mathsf{c}\\cdot\\mathrm{jetScale})\\phi\\bigr) = \\mathrm{jet}\\,Q^\\sigma\\;\\mathrm{jetSeries}_V(t)\\,\\Lambda\\phi,\\qquad Q^\\sigma = \\mathrm{rename}_{\\pi_\\sigma}\\,\\sigma_* Q_{\\mathsf{c}}. \\]\n\\item 命題~\\ref{e1:prop:sigma1} を $G = \\Lambda\\phi$、$P = Q^\\sigma$ に当てる。$|G(\\mathrm{realVec}\\,y)| \\le e^M$（$M = C_P(q_1 n'n+1)^2$）は定理~\\ref{e1:thm:vacsize}。$P$ の増え方は、$Q$ の仮定 \\texttt{HasConjugateGrowth σ Q T L w A} から出る。$z = \\mathsf{c}\\,\\sigma^{-1}(t\\bar y)$（変数を $\\pi_\\sigma$ で付け替えて）とおくと、$|t|^2 = 1/\\Omega$ から $\\sum|\\sigma z_i|^2 = (\\|\\sigma \\mathsf{c}\\|^2/\\Omega",
+  "new": "$Q^\\sigma = \\mathrm{rename}_{\\pi_\\sigma}\\,\\sigma_* Q_{\\mathsf{c}}$ とおくと\n\\[ \\sigma\\bigl(\\mathrm{jet}\\,Q\\,\\mathrm{jetSeries}(\\mathsf{c}\\cdot\\mathrm{jetScale})\\phi\\bigr) = \\mathrm{jet}\\,Q^\\sigma\\;\\mathrm{jetSeries}_V(t)\\,\\Lambda\\phi. \\]\n\\item 命題~\\ref{e1:prop:sigma1} を $G = \\Lambda\\phi$、$P = Q^\\sigma$ に当てる。$|G(\\mathrm{realVec}\\,y)| \\le e^M$（$M = C_P(q_1 n'n+1)^2$）は定理~\\ref{e1:thm:vacsize}。$P$ の増え方は、$Q$ の仮定 \\texttt{HasConjugateGrowth σ Q T L w A} から出る。$z = \\mathsf{c}\\,\\sigma^{-1}(t\\bar y)$（変数を $\\pi_\\sigma$ で付け替えて）とおくと、$|t|^2 = 1/\\Omega$ から $\\sum|\\sigma z_i|^2 = (|\\sigma \\mathsf{c}|^2/\\Omega",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。 ／ 別行立ての式の中に等式と Q^σ の定義を並べている。定義を式の外の文に出す（writing-style 8.1。報告 付録 H [6]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-abs-scale",
+  "kind": "記号",
+  "old": "ma$ によらないので、$\\|\\sigma \\mathsf{c}\\|^2/\\Omega \\l",
+  "new": "ma$ によらないので、$|\\sigma \\mathsf{c}|^2/\\Omega \\l",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-u-ii",
+  "kind": "記号",
+  "old": "L w A} と $\\|\\sigma \\mathsf{c}\\|^2/\\Omega \\le T$、$|t|^2 = 1/\\Omega$（定理~\\ref{e1:thm:conj}）から出る（読み方の手順 3）。その \\lean{HasConjugateGrowth} は、命題~\\ref{e1:prop:cauchy} → 命題~\\ref{e1:prop:b} と仮定のまま上に渡され、目標（定理~\\ref{e1:thm:goal}）の証明で命題~\\ref{e1:prop:a}（シューア行列の係数の増え方）が満たす（$T = e^u$、$u = \\log(\\|\\sigma \\mathsf{c}\\|^2/\\Omega",
+  "new": "L w A} と $|\\sigma \\mathsf{c}|^2/\\Omega \\le T$、$|t|^2 = 1/\\Omega$（定理~\\ref{e1:thm:conj}）から出る（読み方の手順 3）。その \\lean{HasConjugateGrowth} は、命題~\\ref{e1:prop:cauchy} → 命題~\\ref{e1:prop:b} と仮定のまま上に渡され、目標（定理~\\ref{e1:thm:goal}）の証明で命題~\\ref{e1:prop:a}（シューア行列の係数の増え方）が満たす（$T = e^{u_\\sigma}$、$u_\\sigma = \\log(|\\sigma \\mathsf{c}|^2/\\Omega",
+  "why": "c は複素数なので絶対値 |σc|。本文（e1:thm:goal、sec:e1）は |σc|²（報告 付録 H [1]）。u が付録の中で「log(|σc|²/Ω)」と「ノルム 1 の有限アデール ω(1,u) の u」の二つ。前者を本文 sec:e1 の u_σ に揃える（報告 1.3）。",
+  "checked": "本文 e1:thm:goalagain（sec:e1）が u_σ = log(|σc|²/Ω) と置く。命題 e1:prop:a の u は任意の実数で、目標の証明でそこに u_σ を入れる（Parameters.hasConjugateGrowth_schurCoeffPoly の u は一般の実数）。"
+ },
+ {
+  "id": "H-phi",
+  "kind": "記号",
+  "old": "s}_V(a)\\,\\varphi) = \\theta_V(v_{Q(a\\,\\cdot)} \\otimes \\varphi)$（Lib \\lean{jet_jetSeries_eq_theta}）。jetSeries の係数の定義で、階乗が打ち消し合うだけ。\n\\item $\\theta_V(v \\otimes \\varphi) = \\int v(y)\\,\\varphi(\\mathrm{realVec}\\,y)\\,d\\mu(y)$（Lib \\lean{theta_integrated}）。フォック模型のベクトルは $v_P(y) = P(\\bar y)\\,e^{-|y|^2/2}$（\\lean{polyVector}）。1 と合わせると $Q(\\partial)\\Theta_\\varphi(a\\,\\cdot)|_0 = \\int Q(a\\bar y)\\,\\Theta_\\varphi(y)\\,e^",
+  "new": "s}_V(a)\\,\\phi) = \\theta_V(v_{Q(a\\,\\cdot)} \\otimes \\phi)$（Lib \\lean{jet_jetSeries_eq_theta}）。jetSeries の係数の定義で、階乗が打ち消し合うだけ。\n\\item $\\theta_V(v \\otimes \\phi) = \\int v(y)\\,\\phi(\\mathrm{realVec}\\,y)\\,d\\mu(y)$（Lib \\lean{theta_integrated}）。フォック模型のベクトルは $v_P(y) = P(\\bar y)\\,e^{-|y|^2/2}$（\\lean{polyVector}）。1 と合わせると $Q(\\partial)\\Theta_\\phi(a\\,\\cdot)|_0 = \\int Q(a\\bar y)\\,\\Theta_\\phi(y)\\,e^",
+  "why": "シュワルツ関数は小文字 ϕ（\\phi）の決まり（writing-style 4a）。同じ補題の主張は \\phi なのに、中身の三段だけ \\varphi（報告 付録 H [1]、1.2）。",
+  "checked": ""
+ },
+ {
+  "id": "H-thetajets",
+  "kind": "leanhead",
+  "old": "src{Lib/Weil/Construction/ThetaJets.le",
+  "new": "src{Lib/Weil/ThetaExpansions/ThetaJets.le",
+  "why": "Lib/Weil/Construction/ThetaJets.lean は grh-snapshot に無い。IsJetConjugate は Lib/Weil/ThetaExpansions/ThetaJets.lean にある（報告 5 節、付録 H [5]）。",
+  "checked": "grh-snapshot/src/Lib/Weil/ThetaExpansions/ThetaJets.lean:137 に abbrev IsJetConjugate。引用されている本体 (V.jetSeries t f).map σ = (V.jetSeries t' f').rename (Prod.map π.symm id) も一致。"
+ },
+ {
+  "id": "H-nf2",
+  "kind": "体裁",
+  "old": "1} R\\bigr),\\qquad R = Y^{i_0+q_p-1} H(\\varpi z).",
+  "new": "1} R\\bigr).",
+  "why": "(2) の別行立ての式で、等式と R の定義を一行に並べている。定義を式の外に出す（writing-style 8.1。報告 付録 H [6]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-nf2-2",
+  "kind": "体裁",
+  "old": "  \\tag{2}\n\\]\n$R$ は整（$Y$ が整で、$",
+  "new": "  \\tag{2}\n\\]\nここで $R = Y^{i_0+q_p-1} H(\\varpi z)$。$R$ は整（$Y$ が整で、$",
+  "why": "(2) の別行立ての式で、等式と R の定義を一行に並べている。定義を式の外に出す（writing-style 8.1。報告 付録 H [6]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-nf3",
+  "kind": "体裁",
+  "old": "^{q_p-1} R,\\qquad\n  u = -\\frac{\\pi_p\\varpi^{i_0}}{q_p c_\\varpi}.",
+  "new": "^{q_p-1} R.",
+  "why": "(3) の別行立ての式で、等式と u の定義を一行に並べている。定義を式の外に出す（writing-style 8.1。報告 付録 H [6]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-nf3-2",
+  "kind": "体裁",
+  "old": "  \\tag{3}\n\\]\n\n\\item[(d) 大きさを見",
+  "new": "  \\tag{3}\n\\]\nここで $u = -\\pi_p\\varpi^{i_0}/(q_p c_\\varpi)$。\n\n\\item[(d) 大きさを",
+  "why": "(3) の別行立ての式で、等式と u の定義を一行に並べている。定義を式の外に出す（writing-style 8.1。報告 付録 H [6]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-e3ref",
+  "kind": "参照",
+  "old": "\\ref{sec:e3} の定理~\\ref{e3:thm:3}（③）の証明の二つの部品",
+  "new": "定理~\\ref{e3:thm:3}（③。\\ref{sec:e3} の定理~\\ref{e3:thm:goalagain} に再掲）の証明の二つの部品",
+  "why": "e3:thm:3 は 1 章 sec:sfinjet の主張 2（thm:claim2 と同じ label）で、sec:e3 にあるのは再掲 e3:thm:goalagain（報告 4.5、付録 H [4]）。",
+  "checked": ""
+ },
+ {
+  "id": "H-res1",
+  "kind": "記号",
+  "old": "恒等の分解 $(u_j, m_j)$ と\\textbf{任意の}整な $H$ について、$\\prod_j\\theta(u_j^\\dagger z)^{m_j}\\cdot H$ は正規形を持つ & 辞書が、標準のシュワルツ関数 $\\phi$ ごとに\\textbf{特定の} $(u_j, m_j)$ と $H$ を",
+  "new": "恒等の分解 $(u_i, m_i)$ と\\textbf{任意の}整な $H$ について、$\\prod_i\\theta(u_i^\\dagger z)^{m_i}\\cdot H$ は正規形を持つ & 辞書が、標準のシュワルツ関数 $\\phi$ ごとに\\textbf{特定の} $(u_i, m_i)$ と $H$ を",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-res2",
+  "kind": "記号",
+  "old": "\\item 恒等の分解の $u_j$ が $p$ の上で整であるこ",
+  "new": "\\item 恒等の分解の $u_i$ が $p$ の上で整であるこ",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-res3",
+  "kind": "記号",
+  "old": "恒等の分解 $(u_j, m_j)_{j \\in J}$ と、整な級数 $H \\in \\cO[[y(u_j^\\dagger z",
+  "new": "恒等の分解 $(u_i, m_i)_{i \\in J}$ と、整な級数 $H \\in \\cO[[y(u_i^\\dagger z",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-res4",
+  "kind": "記号",
+  "old": "gl(\\prod_{j \\in J}\\theta(u_j^\\dagger z)^{m_j}\\Bigr)^{\\",
+  "new": "gl(\\prod_{i \\in J}\\theta(u_i^\\dagger z)^{m_i}\\Bigr)^{\\",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-res5",
+  "kind": "記号",
+  "old": "mapsto (u_j^\\dagger z)_j$ は $E^n$ ",
+  "new": "mapsto (u_i^\\dagger z)_i$ は $E^n$ ",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-box0",
+  "kind": "記号",
+  "old": "arge}(w, i')$ と書く。\n\\begin{enumerate}",
+  "new": "arge}(w, i')$ と書く。$\\kappa$ の高さ $n'$ 未満の列の箱の総数を、定理~\\ref{thm:claim2} と同じく $\\mathrm{box}_{n'}(\\kappa)$（\\lean{boxes}）と書く。\n\\begin{enumerate}",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box1",
+  "kind": "記号",
+  "old": "る。$e \\le \\lfloor\\log_p B\\rfloor$ の $e \\in I_p^\\",
+  "new": "る。$e \\le \\lfloor\\log_p \\mathrm{box}_{n'}(\\kappa)\\rfloor$ の $e \\in I_p^\\",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box2",
+  "kind": "記号",
+  "old": "、$G$ の次数 $B$ 以下の係数は整。\\textbf{正規形を使うのはここだけ}。\n\\item \\textbf{ルジャンドルの評価。}整な級数の、次数 $B$ の整な斉次多項式に沿った jet の付値は $\\ge B/(p-1) - \\#\\sigma\\,(\\lfloor\\log_p B\\rfloor + 1)$（$\\#\\sigma$ は変数の個数。\\lean{nor",
+  "new": "、$G$ の次数 $\\mathrm{box}_{n'}(\\kappa)$ 以下の係数は整。\\textbf{正規形を使うのはここだけ}。\n\\item \\textbf{ルジャンドルの評価。}整な級数の、次数 $l$ の整な斉次多項式に沿った jet の付値は $\\ge l/(p-1) - \\#\\Sigma\\,(\\lfloor\\log_p l\\rfloor + 1)$（$\\Sigma$ は変数の集合（Lean の型 \\texttt{σ}）、$\\#\\Sigma$ はその元の個数。ここで当てるのは $l = \\mathrm{box}_{n'}(\\kappa)$。\\lean{nor",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 ／ app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 あわせて、変数の集合の名前に σ を使っている（σ は Aut ℂ の元の決まり。writing-style 4 節 6a。報告 付録 H [1]、1.2）。変数の集合を Σ と書く。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。 ／ Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。 norm_jet_le_of_isHomogeneous（Count.lean:102）の主張は ‖jet (Q) G‖ ≤ p^(card σ·(log_p l + 1) − l/(p−1))、σ は変数の型、l は斉次の次数。"
+ },
+ {
+  "id": "H-box3",
+  "kind": "記号",
+  "old": "rpi$ の分 $\\rho_p B$、電荷、行列式の分）を引いて",
+  "new": "rpi$ の分 $\\rho_p\\,\\mathrm{box}_{n'}(\\kappa)$、電荷、行列式の分）を引いて",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box4",
+  "kind": "体裁",
+  "old": "; \\gamma_p B &- v(\\pi_p)\\sum_{e}\\sum_{\\tau} \\mathrm{deductionTerm} \\\\\n  &- f\\,n'^3\\bigl(\\lfloor\\log_p B\\rfloor + ",
+  "new": "; \\gamma_p\\,\\mathrm{box}_{n'}(\\kappa) &- v(\\pi_p)\\sum_{e}\\sum_{\\tau} \\mathrm{deductionTerm} \\\\\n  &- f\\,n'^3\\bigl(\\lfloor\\log_p \\mathrm{box}_{n'}(\\kappa)\\rfloor + ",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 式を書き直すので、行を揃えて分けた。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box4-2",
+  "kind": "体裁",
+  "old": "は $e \\le \\lfloor\\log_p B\\rfloor$ の $I_p^\\circ$ ",
+  "new": "は $e \\le \\lfloor\\log_p \\mathrm{box}_{n'}(\\kappa)\\rfloor$ の $I_p^\\circ$ ",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 式を書き直すので、行を揃えて分けた。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box5",
+  "kind": "記号",
+  "old": "ightOne}）、$B^\\circ$ をその箱の数とする。\\lean{mul",
+  "new": "ightOne}）、その箱の総数を $\\mathrm{box}_{n'}(\\kappa^\\circ)$ と書く。\\lean{mul",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box6",
+  "kind": "記号",
+  "old": "e\\; \\gamma_p B^\\circ - D_p(\\kapp",
+  "new": "e\\; \\gamma_p\\,\\mathrm{box}_{n'}(\\kappa^\\circ) - D_p(\\kapp",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-box7",
+  "kind": "体裁",
+  "old": "\\[\n  v\\bigl(P_y(\\partial)F(0)\\bigr) + \\mathrm{fillingCharge}(w, i') \\;\\ge\\; D_p(\\kappa^\\circ, n') + \\gamma_p(B - B^\\circ) - f\\,n'^3\\bigl(1 + \\log_p\\max(B, 1)\\bigr).\n\\]\n目印が無ければ $\\kappa^\\circ = \\kappa$、$B^\\circ = B$ で、定理~\\re",
+  "new": "\\begin{align*}\n  v\\bigl(P_y(\\partial)F(0)\\bigr) + \\mathrm{fillingCharge}(w, i') \\;\\ge\\;& D_p(\\kappa^\\circ, n') + \\gamma_p\\bigl(\\mathrm{box}_{n'}(\\kappa) - \\mathrm{box}_{n'}(\\kappa^\\circ)\\bigr) \\\\\n  &- f\\,n'^3\\bigl(1 + \\log_p\\max(\\mathrm{box}_{n'}(\\kappa), 1)\\bigr).\n\\end{align*}\n目印が無ければ $\\kappa^\\circ = \\kappa$ で、定理~\\re",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 一行の別行立てが長いので、align で二行に分けた（報告 付録 H [6]、6.2 の 8794）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ },
+ {
+  "id": "H-col",
+  "kind": "記号",
+  "old": " - a_{\\tau'} - a'_{\\tau'})_+$ の形",
+  "new": " - a_{\\tau'} - \\mathrm{col}_{\\tau'})_+$ の形",
+  "why": "予測される整除性の式の低い列の数は、定義 ub:def:D では col_{τ'}（\\lean{lowColumnCount}）。a'_{τ'} は古い記号（報告 1.2、付録 H [1]）。",
+  "checked": "ub:def:D の式 (a_τ/p^e − a_{τ'} − col_{τ'})_+ と一致（今の文書の定義を見た）。"
+ },
+ {
+  "id": "H-res6",
+  "kind": "記号",
+  "old": "数 $= (\\prod\\theta(u_j^\\dagger z)^{m_j})^{\\delta\\",
+  "new": "数 $= (\\prod_i\\theta(u_i^\\dagger z)^{m_i})^{\\delta\\",
+  "why": "恒等の分解の添字を、本文の定義 nf:def:resolution（$(u_i, m_i)_{i \\in J}$、$\\Theta_{u,m} = \\prod_{i}\\theta(u_i^\\dagger z)^{m_i}$）と同じ i に揃える。付録では j が λ_{ej} の j ともぶつかる（報告 付録 H [1]）。",
+  "checked": "nf:def:resolution（IsResolution、thetaProd）と辞書 exists_jetSeries_map_eq_thetaProd_pow_mul の (u, m) は同じ型の族。真空の展開の点 y_j・係数 a_j の j は別の添字なので変えない。"
+ },
+ {
+  "id": "H-box8",
+  "kind": "記号",
+  "old": "log_p\\max(B,1))$ が、ルジャンドルの評価の $\\#\\sigma(\\lfloor\\log_p B\\rfloor+1)",
+  "new": "log_p\\max(\\mathrm{box}_{n'}(\\kappa),1))$ が、ルジャンドルの評価の $\\#\\Sigma(\\lfloor\\log_p \\mathrm{box}_{n'}(\\kappa)\\rfloor+1)",
+  "why": "app:e3 の B は箱の総数（Lean の norm_jet_minorProd_le_of_charges の let B := boxes κ N）。1 章の主張 2（thm:claim2）は box_{n'}(κ) と書き、付録 app:e1 では B が真空の組み合わせの大きさ。箱の総数を box_{n'}(κ) に揃える（報告 1.1、7.1）。 あわせて、ルジャンドルの評価の変数の個数を Σ と書いたのに合わせる（σ は Aut ℂ の元の決まり）。",
+  "checked": "Count.lean の norm_jet_minorProd_le_of_charges：let N := card n'、let B := boxes κ N、右辺は fillingCharge w i' − (predictedDivisibility … (eraseHeightOne κ marked) N + gammaPrime·(B − boxes (eraseHeightOne κ marked) N) − card Φ·N³·(1 + logb p (max B 1)))。mul_sum_deductionTerm_le の右辺は gammaPrime·boxes (eraseHeightOne κ marked) N − predictedDivisibility …。"
+ }
+]
