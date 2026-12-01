@@ -1,24 +1,131 @@
 {
- "order": ["Setting", "NumberTheory", "Lattice", "YoungDiagram", "AutomorphicForm", "ThetaFunction", "ThetaLift", "JetEstimates", "UpperBound", "Spanning", "GoodTwists", "LowerBound", "Main"],
+ "order": [
+  "Setting",
+  "NumberTheory",
+  "Lattice",
+  "YoungDiagram",
+  "AutomorphicForm",
+  "ThetaFunction",
+  "ThetaLift",
+  "JetEstimates",
+  "UpperBound",
+  "Spanning",
+  "GoodTwists",
+  "LowerBound",
+  "Main"
+ ],
  "rules": [
-  ["^Reduction\\.Data\\.", "Setting"], ["^Foundation\\.Fields\\.Sizes", "Setting"],
-  ["^Reduction\\.Zeros\\.", "NumberTheory"], ["^UpperBound\\.Size\\.PrimeSums", "NumberTheory"],
-  ["^Foundation\\.Fields\\.", "NumberTheory"], ["^Derivatives\\.Field\\.", "NumberTheory"],
-  ["^Reduction\\.Lattices\\.", "Lattice"],
-  ["^Foundation\\.Objects\\.(Weights|Parameters|LabelsAndIndexTypes|SteepParameters|InsertBlock)", "YoungDiagram"],
-  ["^UpperBound\\.Objects\\.(Weights|Parameters|LabelsAndIndexTypes|InsertBlock)", "YoungDiagram"],
-  ["^UpperBound\\.Objects\\.(PoincareMap|GoodProjection|ChosenLevelPlaces)", "AutomorphicForm"],
-  ["^Derivatives\\.FormalGroup\\.", "ThetaFunction"],
-  ["^Derivatives\\.Vacuum\\.(IntegralVacuum|Scale|TightFrames|StandardDataProducts|AdelicRepresentatives|ShortVectors)", "ThetaFunction"],
-  ["^Foundation\\.Objects\\.", "ThetaLift"], ["^UpperBound\\.Objects\\.", "ThetaLift"],
-  ["^Determinant\\.Norms\\.", "ThetaLift"],
-  ["^OneLift\\.HeckeValues\\.(CharacterLift|CharacterLiftNorm|CentralAction|MonomialWeylCoefficients)$", "ThetaLift"],
-  ["^UpperBound\\.Kernels\\.", "JetEstimates"],
-  ["^OneLift\\.HeckeValues\\.AlgebraicPartSize", "JetEstimates"],
-  ["^Derivatives\\.", "JetEstimates"],
-  ["^UpperBound\\.", "UpperBound"], ["^(Spanning|Appendix)\\.", "Spanning"],
-  ["^Congruences", "GoodTwists"],
-  ["^(Determinant|OneLift)\\.", "LowerBound"],
-  ["^Reduction\\.", "Main"], ["", "Main"]
+  [
+   "^Reduction\\.Data\\.",
+   "Setting"
+  ],
+  [
+   "^Foundation\\.Fields\\.Sizes",
+   "Setting"
+  ],
+  [
+   "^Reduction\\.Zeros\\.",
+   "NumberTheory"
+  ],
+  [
+   "^UpperBound\\.Size\\.PrimeSums",
+   "NumberTheory"
+  ],
+  [
+   "^Foundation\\.Fields\\.LevelAndTwists",
+   "NumberTheory"
+  ],
+  [
+   "^Foundation\\.Fields\\.",
+   "NumberTheory"
+  ],
+  [
+   "^Derivatives\\.Field\\.",
+   "NumberTheory"
+  ],
+  [
+   "^Reduction\\.Lattices\\.",
+   "Lattice"
+  ],
+  [
+   "^Foundation\\.Objects\\.(Weights|Parameters|LabelsAndIndexTypes|SteepParameters|InsertBlock)",
+   "YoungDiagram"
+  ],
+  [
+   "^UpperBound\\.Objects\\.(Weights|Parameters|LabelsAndIndexTypes|InsertBlock)",
+   "YoungDiagram"
+  ],
+  [
+   "^UpperBound\\.Objects\\.(PoincareMap|GoodProjection|ChosenLevelPlaces)",
+   "AutomorphicForm"
+  ],
+  [
+   "^Derivatives\\.FormalGroup\\.",
+   "ThetaFunction"
+  ],
+  [
+   "^Derivatives\\.Vacuum\\.(IntegralVacuum|Scale|TightFrames|StandardDataProducts|AdelicRepresentatives|ShortVectors)",
+   "ThetaFunction"
+  ],
+  [
+   "^Foundation\\.Objects\\.",
+   "ThetaLift"
+  ],
+  [
+   "^UpperBound\\.Objects\\.",
+   "ThetaLift"
+  ],
+  [
+   "^Determinant\\.Norms\\.",
+   "ThetaLift"
+  ],
+  [
+   "^OneLift\\.HeckeValues\\.(CharacterLift|CharacterLiftNorm|CentralAction|MonomialWeylCoefficients)$",
+   "ThetaLift"
+  ],
+  [
+   "^UpperBound\\.Kernels\\.",
+   "JetEstimates"
+  ],
+  [
+   "^OneLift\\.HeckeValues\\.AlgebraicPartSize",
+   "JetEstimates"
+  ],
+  [
+   "^Derivatives\\.(Divisibility\\.|Vacuum\\.(Divisibility|JetIntegrality))",
+   "JetEstimates"
+  ],
+  [
+   "^Derivatives\\.Sharpness\\.",
+   "JetEstimates"
+  ],
+  [
+   "^Derivatives\\.",
+   "JetEstimates"
+  ],
+  [
+   "^UpperBound\\.",
+   "UpperBound"
+  ],
+  [
+   "^(Spanning|Appendix)\\.",
+   "Spanning"
+  ],
+  [
+   "^Congruences",
+   "GoodTwists"
+  ],
+  [
+   "^(Determinant|OneLift)\\.",
+   "LowerBound"
+  ],
+  [
+   "^Reduction\\.",
+   "Main"
+  ],
+  [
+   "",
+   "Main"
+  ]
  ]
 }
