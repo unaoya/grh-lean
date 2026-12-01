@@ -667,6 +667,30 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 - そのうえで、`norm_invGainFactor` を、c_B のほかの宣言と同じ所へ下ろす。証明は書き換えない。
 - 難しければ（上の二つの補題が、Divisibility のほかの宣言を使っているなど）、`norm_invGainFactor` は Divisibility に残してよい。使うのは A(b) だけなので、層の上では困らない。
 
+### 依頼：出口のファイルの、余分な import を削る（2026-12-02、人が決めた。急がない。候補 93 の後でよい）
+
+**目的**：`New/MainInequality.lean`（`star_inequality` だけのファイル）は、import が 48 行あるが、その先の宣言を直接使っているのは 12 行だけである。組み替えで読み込み口を消した時に、中身の import が全部開かれ、層に反しないものは削られずに残った。証明の出口で最初に読まれるファイルなので、import を「三つの定理と、その主張に出てくる対象」だけにして、頭を見れば構成が分かるようにする。
+
+**対象と数**（印 snap-20261202-2。`study/data/grh-snapshot/import-use-unused.tsv`。列 5 が 0 の行＝通り道としても要らない候補）
+
+| ファイル | import | 直接使っておらず、通り道でもない |
+|---|---:|---:|
+| `New/MainInequality`（主不等式） | 48 | 36 |
+| `New/Spanning/EnoughForms`（定理 B の出口） | 表を見ること | 58 |
+| `New/LowerBound/Twist/LongForms`（定理 C の出口）、`New/GoodTwists/Statement`・`FitTwistsExist`（良いひねりの出口）、`New/PoincareMap/NearIsometry/ReductionNearIsometry`（dim 𝒯 > 0 の出口） | 表を見ること | 表を見ること |
+
+`New/UpperBound` の直下の 3 ファイルと `New/OneSidedBound`・`New/Criterion` は、もう余分が無い（候補 90 で E が削った）。余分は、ほぼ全部 New にある（通り道でもないもの：New 約 1,900、Lib 約 170。まとまりごとでは UpperBound 380、LowerBound 349、ThetaLift 265、AutomorphicForm 220、PoincareMap 198、Spanning 106）。
+
+`MainInequality` が直接使うのは、次の 12 モジュールの宣言：`UpperBound/TheoremASpanning`（A(a)）、`UpperBound/TheoremAIndex`（A(b)）、`UpperBound/NormalizedPoincare`（s𝔭、像の言い換え）、`Spanning/EnoughForms`（定理 B）、`LowerBound/Twist/LongForms`（定理 C）、`PoincareMap/NearIsometry/ReductionNearIsometry`（`targetDim_pos`）、`PoincareMap/NearIsometry/SecondMomentNearIsometry`（`goodPoincare`）、`Lattice/TwistedLattice`、`ThetaLift/TargetLattice`、`ThetaLift/Chain/RowChainLift`、`ThetaLift/RowChain`、`NumberTheory/Size/PrimeSumRemainder`。
+
+**すること**
+
+- 上のファイルで、表に出た「直接使っていない」import を消し、ビルドが通るものだけを消したままにする。通らないものは戻し、なぜ要るか（記法、属性、instance、`open` する名前空間など）を記録に書く。
+- 消した結果、足りなくなった import があれば、使う宣言のあるモジュールを直接 import する（上のまとまりを読む形にしない）。
+- 宣言の名前・主張・証明は変えない。
+
+**注意**：「使っていない」は、宣言の型と値に現れる参照から数えたもの。記法・属性・simp の集合・型クラスの解決のためだけに要る import は見えないので、表は候補である。全体では 2,130 行（うち通り道でもないもの 2,071）あるが、**今回は上の出口のファイルだけ**。全体は、品質の調査（項目 7.6c）の結果と合わせて、後でまとめて扱う。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
