@@ -691,6 +691,16 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 
 **注意**：「使っていない」は、宣言の型と値に現れる参照から数えたもの。記法・属性・simp の集合・型クラスの解決のためだけに要る import は見えないので、表は候補である。全体では 2,130 行（うち通り道でもないもの 2,071）あるが、**今回は上の出口のファイルだけ**。全体は、品質の調査（項目 7.6c）の結果と合わせて、後でまとめて扱う。
 
+### 依頼：レベル N と主な量の間の計算を、NumberTheory へ（候補 95。2026-12-02、人が決めた。急がない）
+
+**目的**：`UpperBound/Size/CompositeLiftSize.lean` の前半にある 6 つの補題と、`UpperBound/Size/ChainSize.lean` の定義 `chainSize` は、数の間の関係だけの主張である（データの条件、スターリングの公式、素数の和の並べ替え）。保型形式も持ち上げも出てこない。配置の基準（主張に何が出てくるかで置き場所を決める）に合わせて、NumberTheory へ下ろす。移動と import の付け替えだけ。
+
+- 動かす宣言：`jetSize_sub_mainPrimeSum_le`、`mul_jetSize_sub_mainPrimeSum_sub_le`、`card_aPlaces_mul_excess_le`、`two_mul_sum_gain_mul_log`、`mainAmount_sub_add_two_mul_sum_gain`、`chainSize_sub_le`、定義 `chainSize`。
+- 行き先：`NumberTheory/Size`（`mainAmount`、`totalRemainder`、`gain` の隣。新しいファイルでも、`PrimeSumRemainder` の続きでもよい）。
+- できあがり：`CompositeLiftSize` は、制限の大きさ `weylNormSq_restrictToY_le`、制限した形 `weylNormSq_restrictedChain_le`、合成持ち上げ `weylNormSq_compositeLift_le` の三つになる。`ChainSize` は `chainSize` を NumberTheory から読む。
+- 確かめたこと（印 snap-20261202-3。宣言の依存の閉包）：7 つとも、New の中で使うのは Setting と NumberTheory の宣言だけ（`chainSize_sub_le`：Setting 149、NumberTheory 58、ほかは、この 7 つの中）。ビルドはしていない。
+- 候補 90 の 10 番で「`PrimeSumChainBounds` と `CompositeLiftSize` を一つのファイルに」と頼んだのを、中身を読んで改める形になる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

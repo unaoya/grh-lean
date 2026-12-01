@@ -923,3 +923,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - `def divisibilityError : ℕ → ℝ := D.allowedLoss`。補題 `divisibilityError_nonneg`、`divisibilityError_eq_zero`、`sum_divisibilityError_mul_log_le` は、`allowedLoss` の同じ補題を引くだけ。品質の約束の 7.4（同じ対象を二度定義しない）に当たる。どちらか一つにする（`gainExponent`、`invGainFactor`、定理 A(b) の側が `divisibilityError` を使う）。
 - `divisibilityError_nonneg` の docstring に、作業の経過の文（「The proof now applies …」）がある（約束の 5 節）。
 - 依頼はまだ出していない。品質の調査（レーン D が NumberTheory を読む）で拾われるはずなので、その所見と合わせて扱う。
+
+## 2026-12-02 の追記：候補 95（レベル N と主な量の間の計算を NumberTheory へ）
+
+`chainSize_sub_le` と補題 5 つ、定義 `chainSize` は、数の計算だけ（データの条件 `log_N_mem` の下の端、スターリングの公式、Λ(p^e) = log p による和の並べ替え）。依存の閉包は Setting と NumberTheory だけ。人が決めた：解説では定理にせず補題に、Lean では議論のまとまり（数の側）へ移す。依頼を出した（`refactor-handoff.md`）。文書（`theoremA.tex`）では、1 章のデータの定義に N の窓の式を足し、補題「主な量の間の関係（数の計算）」として 1 章に置いた。

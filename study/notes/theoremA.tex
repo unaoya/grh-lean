@@ -88,7 +88,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \subsection{データ}
 
 \begin{definition}[数と体]\label{def:data}
-\leanhead{\lean{New.Data}、\lean{Data.E}、\lean{Data.aPlaces}、\lean{Data.n}、\lean{Data.liftWeight}、\lean{Data.placeOfInt}}{New/Setting/AdmissibleData.lean:78、New/Setting/AdmissibleData.lean:187、New/Setting/AdmissibleData.lean:251、New/Setting/AdmissibleData.lean:231、New/Setting/AdmissibleData.lean:259、New/Setting/AdmissibleData.lean:227}
+\leanhead{\lean{New.Data}、\lean{Data.E}、\lean{Data.aPlaces}、\lean{Data.n}、\lean{Data.liftWeight}、\lean{Data.placeOfInt}、\lean{logLevelTarget}}{New/Setting/AdmissibleData.lean:78、New/Setting/AdmissibleData.lean:187、New/Setting/AdmissibleData.lean:251、New/Setting/AdmissibleData.lean:231、New/Setting/AdmissibleData.lean:259、New/Setting/AdmissibleData.lean:227}
 許容されるデータ $D$ は、次のものを決める（存在は、別の定理。ここでは、与えられたものとする）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{体。}素数 $d$、虚二次体 $K = \mathbb{Q}(\sqrt{-d})$、その二次指標 $\chi_K$。自然数 $q_0 \mid q_1$、CM 体 $E = K(\zeta_{q_1})$。
@@ -101,6 +101,11 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
   k = r + 1 - m,\quad t = 5r,\quad \Delta = 2r^8,\quad a = xb,\quad n_j = k + j(t + 1)\ (j \ge 0) .
 \]
 \item \textbf{重さ。}$w : \Phi \to \mathbb{N}$、$w(\tau) = b$（$\tau \in \Phi_b$）、$w(\tau) = \lfloor a/x_1\rfloor$（$\tau \notin \Phi_b$）。$j \ge 1$ について $w_j(\tau) = w(\tau) + (j + \tfrac12)\Delta$。
+\item \textbf{レベル $N$ の大きさ。}$\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$（重さの幾何平均）、$\mathrm{rd}_E$ を $E$ の根判別式とし、$N_- = \bar{w}^{\,m}\,(M\,\mathrm{rd}_E/2\pi)^{m-1}\,b^{-15/2}$ と置く。$N$ は
+\[
+  \log N_- \;\le\; \log N \;\le\; \log N_- + \sqrt{\log b}
+\]
+を満たす素数である（$D$ の条件の一つ）。
 \item \textbf{整数。}$\pi_N \in \mathcal{O}_E$、$\pi_N\bar\pi_N = N$。$\pi_M \in \mathcal{O}_K$、$\pi_M\bar\pi_M = M$。$P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\}$。
 \end{enumerate}
 \end{definition}
@@ -264,6 +269,24 @@ $\|\xi\|_{\iota,g}$ & ベクトルの $p$ 進の大きさ（ゲージ） & 座�
 \]
 \end{enumerate}
 \end{definition}
+
+\begin{lemma}[主な量の間の関係（数の計算）]\label{lem:numbers}
+\leanhead{\lean{two_mul_sum_gain_mul_log}、\lean{mainAmount_sub_add_two_mul_sum_gain}、\lean{mul_jetSize_sub_mainPrimeSum_sub_le}、\lean{chainSize_sub_le}}{New/UpperBound/Size/CompositeLiftSize.lean:104、New/UpperBound/Size/CompositeLiftSize.lean:134、New/UpperBound/Size/CompositeLiftSize.lean:64、New/UpperBound/Size/CompositeLiftSize.lean:150}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\displaystyle 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)$。
+\item $\displaystyle \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\Bigl(\#\Phi_a\cdot s_{\mathrm{main}} + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr)$。
+\item $\displaystyle m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N \;\le\; 32\,a\log b$。したがって
+\[
+  m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{itemize}[leftmargin=*]
+\item \textbf{保型形式も、テータ関数も、出てこない。}定義~\ref{def:data}、\ref{def:quantities}、\ref{def:maps} の数の間の関係で、使うのは、定義と、$D$ の条件と、初等的な計算だけである（Lean で、使う宣言を全部たどって確かめた：データの定義と、素数の和の定義だけ）。
+\item (1) は、素数ごとの $s_p$ を、素数について足すと $s_{\mathrm{fin}}$ になる、という和の並べ替え（$\Lambda(p^e) = \log p$）。(2) は、(1) と、main、rem の定義から。
+\item \textbf{(3) は、$N$ の大きさの条件が、何のためにあるかを示す。}スターリングの公式で $s_\infty(a) - s_{\mathrm{main}} \le a\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi) + 1 + \tfrac12\log a$（$a\log a$ と定数 $c_1$ は打ち消す）。これの $m$ 倍は、$a$ に比例する大きい量である。$\log N \ge \log N_- = m\log\bar{w} + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \tfrac{15}{2}\log b$ なので、$a\log N$ を引くと、大きい項が打ち消して、$a\log b$ の定数倍が残る。つまり、\textbf{$N$ は、長い行の大きさ $m\,s_\infty(a)$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ より余る分を、$N^{-a}$ で打ち消す大きさに選んである}。使うのは、窓の下の端だけ（証明の本文を読んだ）。
+\end{itemize}
+
 
 \begin{figure}[ht]
 \centering
@@ -600,17 +623,7 @@ $F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}
 \end{theorem}
 $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制限すると消える。消えた箱一つにつき $\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $N^{-a}$ 倍になる。
 
-\begin{theorem}[レベル $N$ が、長い行の大きさを、期待値にそろえる]\label{sub:thm:level}
-\leanhead{\lean{chainSize_sub_le}、\lean{mainAmount_sub_add_two_mul_sum_gain}}{New/UpperBound/Size/CompositeLiftSize.lean:150、New/UpperBound/Size/CompositeLiftSize.lean:134}
-\[
-  m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .
-\]
-また
-\[
-  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\Bigl(\#\Phi_a\cdot s_{\mathrm{main}} + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) .
-\]
-\end{theorem}
-長い行の大きさ $m\,s_\infty(a)$ は、とても大きい。制限で $N^a$ で割ると、$m\,s_\infty(a) - a\log N$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ とほぼ等しくなる。そうなるように、$N$ が選んである。rem が出てくるのは、ここである。
+\textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} (3) により、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差に収まる。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
 \leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:224、New/ThetaLift/ColumnLiftData.lean:724}
@@ -624,7 +637,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
-サブゴール（定理~\ref{sub:thm:goalA}。$g_m = \mathrm{diag}(h, 1)$）に、定理~\ref{sub:thm:restrict}、部品 3、定理~\ref{sub:thm:level} を合わせる。誤差は、部品 3 の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
+サブゴール（定理~\ref{sub:thm:goalA}。$g_m = \mathrm{diag}(h, 1)$）に、定理~\ref{sub:thm:restrict}、部品 3、補題~\ref{lem:numbers} (3) を合わせる。誤差は、部品 3 の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
