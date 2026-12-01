@@ -478,6 +478,24 @@
 
 **止まる所**：主張の数学的な中身が変わる所（係数、内積、レベル）があれば、直さずに知らせる。量が見込みより大きく膨らむ場合も、途中で知らせる。核の入口の分（解析の模型）とは別の話で、解析の模型と代数の模型を一つにすることは、頼んでいない。
 
+### 依頼：共役な型の形式（`GridForm`、`GridLevelForm`、`ConjFormY`）を、「パラメータ −l の形式」として一つにまとめる（2026-12-01、人が決めた）
+
+監視からの問い（核の入口の第 2 段で、三つが恒等の略記 `FormKernel.ofKernel` で包まれただけになった件）への、人の答え：「同じなんだったら、もう一つにまとめちゃってください」。
+
+**数学の中身**（定義を読んだ：`New/Determinant/Chain/PathData.lean`、`New/UpperBound/Seesaw/SeesawIdentity.lean`、`Lib/Weil/Seesaw.lean`、`Lib/Weil/Lift.lean`）
+
+- どの空間にも型が二つある：HC パラメータ l の型と、その複素共役（パラメータ −l）。`kernelPair l s d = typeKernel (negIf d l) s`、`negIf true l = −l`（`match`。rfl）。ギャップの下で `star (typeKernel l s) = typeKernel (−l) s`（`isConjKernelPair_kernelPair`、`conj_dsKernel_neg`）。
+- 三つは、どれも「共役な型（パラメータ −l）の形式の空間」。`GridForm z a b` は核の true の側＝ −gridParam。`GridLevelForm` はそのレベルつき。`ConjFormY j` は `star (typeKernel (paramY j) (signsY j))` の形式。
+- グリッド Y の第一列は Y_j（`gridFormRep_false_zero`）なので、**`ConjFormY j` と `GridForm false 0 j` は、同じ概念を二通りに（star と −l で）書いたもの**。
+
+**頼むこと**
+
+1. `FormKernel.ofKernel` で包むだけの置き換えは、やめる。
+2. `GridForm`、`GridLevelForm` は、`FormKernel.ofHC (−gridParam …) (gridSigns …)`（または `negIf true` を通した同じもの）で書く。定義を開けば同じなので、機械的のはず。
+3. `ConjFormY j` も、パラメータ −paramY j の形式として書き、`GridForm false 0 j` と**同じ一つの定義**にする（どちらかを他方の略記にするか、共通の「共役な型の形式」の定義を置いて両方をその略記にする。置き場所は、上界と下界の両方から見える所）。`transposedLiftY` の核の引数を合わせ、star で述べてある補題（辺の入れ替え）には、ギャップの下での書き換えを挟む。
+4. 3 は証明の手直しが要る（`ConjFormY` は 1 ファイル 12 行）。**先に量を見積もり、単純な手直しで済まない所があれば、そこで止まって知らせる。**主張の中身（ギャップの仮定の範囲、j の範囲）が変わる所も、知らせる。
+5. これが決まったので、核の入口の第 3 段（残り 83 件）は、進めてよい。そこでも、恒等の略記で包むだけになる所は、包まずに残す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
