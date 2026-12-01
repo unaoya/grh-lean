@@ -474,13 +474,14 @@ $\mathrm{Ch}^{\mathrm{w}} = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜
 
 \begin{theorem}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
 \leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:211、New/UpperBound/Size/ChainSize.lean:86}
-$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\varphi\|_{\infty,\sigma}^2 \le e^B$ なら
+$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について
 \[
-  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(B + \sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr) .
+  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(\sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{言っていること}：上の列の反復持ち上げ $\Theta^X_\Psi$ は、上限ノルム（の二乗の対数）を、高々、持ち上げごとの図形の大きさ $S_j$（定義~\ref{def:diagramsize}）の和と、小さい項だけしか増やさない。
+\item \textbf{言っていること}：線形写像 $\Theta^X_\Psi : \mathcal{A}_X \to \mathcal{A}(X_m)$ は、上限ノルムの二乗を、高々 $\exp\bigl(\sum_{j<m}S_j + \text{小さい項}\bigr)$ 倍にする。上限ノルムについての、作用素ノルムの上界である（すべての $\sigma$ について、同じ定数で）。
+\item \textbf{Lean の主張の形。}Lean は、実数 $B$ を取って「$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら $\|\sigma((\Theta^X_\Psi\varphi)(g_m))\|^2 \le \exp(B + \cdots)$（$\forall\,g_m \in G_m$）」と述べている。上の式は、これを、すべての $B$ について言ったものと同じである。この先の定理（定理~\ref{sub:thm:goal}、\ref{sub:thm:goal2}、\ref{sub:thm:glued}、補題~\ref{lem:goodproj}）も同じ。
 \item $S_j$ は、持ち上げ $X_j \to X_{j+1}$ の重さの図形の、すべての行の大きさを足したもの。式で書けている量だが、項が多い。それを、長い行と短い行だけの式で抑えるのが、補題~\ref{sub:thm:rows}（図形の大きさの勘定）である。
 \item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
 \item 誤差の項 $2(m\,x^{30} + x^{60} + m\,x^{50})$ は、類の数（$x^{30}$）、係数の大きさ（$x^{60}$）、行列一つごとの定数（$x^{50}$）から来る。
@@ -519,13 +520,13 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 
 \begin{proof}[定理~\ref{sub:thm:goalA}（サブゴール）の証明（Lean の証明の本文を読んだ）]
 \begin{enumerate}[leftmargin=*]
-\item \textbf{項一つ。}部品 1 の和の項に、部品 2 を $m$ 回当て、仮定 $\|\sigma(\varphi(g_{c_0}))\| \le \|\varphi\|_{\infty,\sigma} \le e^{B/2}$ を使う：
+\item \textbf{項一つ。}部品 1 の和の項に、部品 2 を $m$ 回当て、$\|\sigma(\varphi(g_{c_0}))\| \le \|\varphi\|_{\infty,\sigma}$ を使う：
 \[
-  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr) .
+  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma} .
 \]
 \item \textbf{項の数と係数。}$\prod_{j<m}\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）、$\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))| \le \exp(x^{60})$（弱い係数の条件 (c)）。三角不等式で
 \[
-  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr)\quad(\forall\,g_m \in G_m) .\qedhere
+  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma}\quad(\forall\,g_m \in G_m) .\qedhere
 \]
 \end{enumerate}
 \end{proof}
@@ -538,7 +539,7 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \leanhead{\lean{weylNormSq_chainCombination_le_chainSize}、\lean{chainSize}}{New/UpperBound/Size/ChainSize.lean:268、New/UpperBound/Size/ChainSize.lean:93}
 定理~\ref{sub:thm:goalA} と同じ仮定で
 \[
-  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\biggl(B + m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + fa(\log b)^3\biggr) .
+  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\biggl(m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + fa(\log b)^3\biggr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の証明の本文を読んだ）]
@@ -659,10 +660,11 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 
 \begin{theorem}[制限の大きさ]\label{sub:thm:restrict}
 \leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Size/CompositeLiftSize.lean:180、New/YoungDiagram/Weights.lean:651}
-$F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+$F \in \mathcal{A}(X_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
-  \bigl\|\sigma\bigl((\mathrm{res}\,F)(h)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(x^{70} - \bigl(\#\Phi_a\cdot a - fm\Delta/2\bigr)\log N\Bigr)\cdot\bigl\|\sigma\bigl(F(\mathrm{diag}(h, 1))\bigr)\bigr\|^2 .
+  \bigl\|\mathrm{res}\,F\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(x^{70} - \bigl(\#\Phi_a\cdot a - fm\Delta/2\bigr)\log N\Bigr)\cdot\|F\|_{\infty,\sigma}^2 .
 \]
+（Lean の主張は、点ごと：$\|\sigma((\mathrm{res}\,F)(h))\|^2$ を、同じ定数倍の $\|\sigma(F(\mathrm{diag}(h, 1)))\|^2$ で抑える。）
 \end{theorem}
 $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制限すると消える。消えた箱一つにつき $\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $N^{-a}$ 倍になる。
 
@@ -670,24 +672,24 @@ $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
 \leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:224、New/ThetaLift/ColumnLiftData.lean:724}
-$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とし、$\|\varphi\|_{\infty,\sigma}^2 \le e^B$ とする。
+$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ とする。
 \[
   \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3
 \]
 と置くと
 \[
-  \bigl\|\mathrm{res}\,\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp(B + \beta) .
+  \bigl\|\mathrm{res}\,\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 .
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
-サブゴール（定理~\ref{sub:thm:goalA}。$g_m = \mathrm{diag}(h, 1)$）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
+サブゴール（定理~\ref{sub:thm:goalA}）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
 \leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:269、New/ThetaLift/ChainDatumExpansion.lean:374}
-$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とし、$\|\varphi\|_{\infty,\sigma}^2 \le e^B$ とする。$\beta$ を定理~\ref{sub:thm:goal2} のとおりとすると
+$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について、$\beta$ を定理~\ref{sub:thm:goal2} のとおりとすると
 \[
-  \bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp(B + \beta) .
+  \bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 .
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
@@ -700,9 +702,9 @@ $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varph
 
 \begin{lemma}[$\#\bar{\mathsf G}\,e_0\,s$ を掛けても、大きさはあまり増えない]\label{lem:goodproj}
 \leanhead{\lean{normSqAt_goodProjTranslate_le}}{New/ThetaLift/GoodProjectionLifts.lean:66}
-$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。
+$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
-  \bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \le e^B\quad\Longrightarrow\quad \bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)\bigr\|_{2,\sigma}^2 \le \exp\bigl(x^{99} + B\bigr) .
+  \bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)\bigr\|_{2,\sigma}^2 \;\le\; \exp\bigl(x^{99}\bigr)\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \]
 \end{lemma}
 \begin{proof}[証明の概略（Lean の本文を読んだ。段 1 は、主張だけ）]
@@ -713,19 +715,19 @@ $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \
 \]
 $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ の群の元に持ち上げる写像（式は、ここでは書いていない）。$\Theta_1$ が $\bar{\mathsf G}$ の作用と可換であることによる。
 \item \textbf{冪等元の係数は、すべての共役で絶対値 $1$ 以下}：$|\sigma(e_0(t))| \le 1$（$\forall\,t \in \bar{\mathsf G}$）。$e_0$ は中心の冪等元なので、$\#\bar{\mathsf G}\cdot e_0$ は、次元が $\#\bar{\mathsf G}$ 以下の表現の指標で、その値は、共役を取っても、絶対値が次元以下である。
-\item \textbf{上限ノルム。}1 の和（$\#\bar{\mathsf G}$ 項）に三角不等式を当て、2 と仮定を使う。仮定は上限ノルムについてのものなので、ずらした点 $h\,\lambda(ts)$ でも使える：
+\item \textbf{上限ノルム。}1 の和（$\#\bar{\mathsf G}$ 項）に三角不等式を当て、2 を使う。右辺は上限ノルムなので、ずらした点 $h\,\lambda(ts)$ での値も、それで抑えられる：
 \[
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma} \;\le\; (\#\bar{\mathsf G})^2\,e^{B/2} .
+  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma} \;\le\; (\#\bar{\mathsf G})^2\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma} .
 \]
 \item \textbf{上限ノルムから、二乗和のノルムへ}（定義~\ref{def:norms} (3)）。$\#\mathrm{Cl}(Y_m) \le \exp(x^{30})$（\lean{card_stdClasses_le_exp}）：
 \[
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot e^B \;\le\; \exp\bigl(x^{99} + B\bigr) .
+  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\bigl(x^{99}\bigr)\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \]
 最後は、$x^{30} + 4\log\#\bar{\mathsf G} \le x^{99}$（$\bar{\mathsf G}$ の位数の評価）。\qedhere
 \end{enumerate}
 \end{proof}
 \begin{itemize}[leftmargin=*]
-\item \textbf{仮定が上限ノルムでないと、この証明は通らない}（段 1 で、点がずれる）。サブゴールと、合成持ち上げの大きさを、$\|\cdot\|_{2,\sigma}$ でなく、上限ノルムで述べてあるのは、ここで要るからである。
+\item \textbf{右辺が上限ノルムでないと、この証明は通らない}（段 1 で、点がずれる）。サブゴールと、合成持ち上げの大きさを、$\|\cdot\|_{2,\sigma}$ でなく、上限ノルムで述べてあるのは、ここで要るからである。
 \item 保型形式の話は、段 1 だけ。段 2 は有限群の表現論、段 3、4 は数え上げ。上限ノルムから二乗和のノルムへの切り替えは、段 4 で起きる。
 \end{itemize}
 
@@ -751,9 +753,9 @@ $E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。定理~\ref{thm:span} に�
   \bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{99})\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \]
 \item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
-\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} を $B = E_0$ で当てる（仮定 $\|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}$ を、ここで使う）：
+\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定 $\|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}$ から
 \[
-  \bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp(E_0 + \beta),\qquad \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 .
+  \bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 \;\le\; \exp(\beta + E_0),\qquad \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 .
 \]
 \item \textbf{$c_B$ の大きさ。}定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le E_0$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
 \[
