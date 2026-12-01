@@ -3474,6 +3474,370 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \end{itemize}
 \interp テータ持ち上げは、「空間を足す」操作である。足す順番を変えると、同じ所へ行く二つの道ができ、それを比べる図が、四角形である。四角形を並べたものが、三角形やグリッドである。
 
+\subsection{例：$m = 3$ で、体積の計算を図でたどる}\label{rel:sec:m3}
+
+三角形（図~\ref{fig:triangle}）の上で、下の列のグラム形式がどう書き換わるかを、$m = 3$ の場合に、一歩ずつ追う（実際のデータでは $m$ は偶数だが、図の見やすさのために $3$ とする）。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節について。}一段の漸化式（定理~\ref{thm:chainstep} (A)。\lean{IsTriangle.inner_weightedChain_succ}）は、証明の本文を読んだ：使うのは、「下りる矢印を、行の端から端まで滑らせる」法則（\lean{ChainCommutes}。四角形の可換性 (T1) を並べたもの）と、「相手の側の道を一行下に移す」法則（\lean{ChainAdjoint}。(T2) と (M2) を並べたもの）の二つである。下の図と式は、それを $m = 3$ に当てて、この文書の書き手が書き下したものである。重み $o_n$ と、大きさが $1$ の定数 $\varepsilon$ は省き、定数倍を $\propto$ と書く。}}
+
+\textbf{記号。}節点 $(i, n)$ の上の形式の空間を $\mathcal{A}_{i,n}$、右向きの矢印（塊を足す持ち上げ）を $a_{i,n} : \mathcal{A}_{i,n} \to \mathcal{A}_{i,n+1}$、左下向きの矢印（最初の塊を取り除く降下）を $d_{i,n} : \mathcal{A}_{i,n+1} \to \mathcal{A}_{i+1,n}$ と書く。下の列の持ち上げは、第 $0$ 行を右端まで進む合成 $\Theta = a_{0,2}\,a_{0,1}\,a_{0,0}$ である。$x, z$ を、幹 $Y_0$ の上の形式とする。知りたいのは、グラム形式
+\[
+  G = \bigl\langle \Theta x,\ \Theta z\bigr\rangle = \bigl\langle a_{0,2}a_{0,1}a_{0,0}\,x,\ a_{0,2}a_{0,1}a_{0,0}\,z\bigr\rangle
+\]
+である。図では、$x$ の側の道を青、$z$ の側の道を赤で描く。実線が $a$、破線が $d$。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (6,1.6) -- (21,1.6);
+\draw[->, very thick, blue!70] (34,1.6) -- (49,1.6);
+\draw[->, very thick, blue!70] (62,1.6) -- (77,1.6);
+\draw[->, very thick, red!70] (6,-1.6) -- (21,-1.6);
+\draw[->, very thick, red!70] (34,-1.6) -- (49,-1.6);
+\draw[->, very thick, red!70] (62,-1.6) -- (77,-1.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{出発点。$x$ の側（青）も $z$ の側（赤）も、第 $0$ 行（下の列）を右端まで進む。}\label{fig:m3-0}
+\end{figure}
+
+\textbf{一歩め：$z$ の側の道を、一行下に移す。}$u = \Theta x$（右上の角 $\{1,2,3\}$ の上の形式）と置く。随伴の法則は、「$z$ を第 $0$ 行で右端まで運んで $u$ と対にする」ことと、「$u$ を $d$ で一行下ろして、$z$ を第 $1$ 行で運んだものと対にする」ことが、定数倍で等しい、と言う：
+\[
+  G = \bigl\langle u,\ a_{0,2}a_{0,1}a_{0,0}\,z\bigr\rangle \;\propto\; \bigl\langle d_{0,2}\,u,\ a_{1,1}a_{1,0}\,z\bigr\rangle .
+\]
+（右辺の $z$ は、幹の写し $j_1$ で第 $1$ 行の左端に置いたもの。）持ち上げが一本減っている：$z$ の側は、三本から二本になった。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (6,1.6) -- (21,1.6);
+\draw[->, very thick, blue!70] (34,1.6) -- (49,1.6);
+\draw[->, very thick, blue!70] (62,1.6) -- (77,1.6);
+\draw[->, very thick, blue!70, dashed] (83.6,-3) -- (74.6,-13);
+\draw[->, very thick, red!70] (20,-17.6) -- (35,-17.6);
+\draw[->, very thick, red!70] (48,-17.6) -- (63,-17.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{一歩め（随伴の法則）。$z$ の側の道を、第 $1$ 行に移す。その代わり、$x$ の側の終点 $u$ を、$d$ で第 $1$ 行に下ろす。}\label{fig:m3-1}
+\end{figure}
+
+\textbf{二歩め：下りる矢印を、一ます左へ滑らせる。}$x$ の側は、$d_{0,2}\,a_{0,2}\,a_{0,1}\,a_{0,0}\,x$：第 $0$ 行を右端まで行ってから、下りる。最後の二つ「$a_{0,2}$ で右へ行って、$d_{0,2}$ で下りる」を、黄色の四角形の反対側「$d_{0,1}$ で下りて、$a_{1,1}$ で右へ行く」に替える：
+\[
+  d_{0,2}\,a_{0,2} \;=\; \beta_{0,1}'\cdot a_{1,1}\,d_{0,1},\qquad |\beta_{0,1}| \simeq \rho_{13} .
+\]
+（$\beta'$ は、$\beta$ の共役の逆数に重みを掛けたもの。）
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\fill[yellow!45] (56,0) -- (84,0) -- (70,-16) -- (42,-16) -- cycle;
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (6,1.6) -- (21,1.6);
+\draw[->, very thick, blue!70] (34,1.6) -- (49,1.6);
+\draw[->, very thick, blue!70, dashed] (55.6,-3) -- (46.6,-13);
+\draw[->, very thick, blue!70] (48,-14.4) -- (63,-14.4);
+\draw[->, very thick, red!70] (20,-17.6) -- (35,-17.6);
+\draw[->, very thick, red!70] (48,-17.6) -- (63,-17.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{二歩め（黄色の四角形）。「右へ行って下りる」を「下りて右へ行く」に替える。定数は $\beta_{0,1}$（大きさ $\rho_{13}$）。}\label{fig:m3-2}
+\end{figure}
+
+\textbf{三歩め：もう一ます左へ。}同じことを、左隣の四角形でする：
+\[
+  d_{0,1}\,a_{0,1} \;=\; \beta_{0,0}'\cdot a_{1,0}\,d_{0,0},\qquad |\beta_{0,0}| \simeq \rho_{12} .
+\]
+これで、$x$ の側は $a_{1,1}\,a_{1,0}\,\bigl(d_{0,0}\,a_{0,0}\,x\bigr)$ になった。括弧の中 $x_1 = d_{0,0}\,a_{0,0}\,x$ は、「一本目の持ち上げを施して、すぐほどいたもの」で、幹の上の形式である（(T3)）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\fill[yellow!45] (28,0) -- (56,0) -- (42,-16) -- (14,-16) -- cycle;
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (6,1.6) -- (21,1.6);
+\draw[->, very thick, blue!70, dashed] (27.6,-3) -- (18.6,-13);
+\draw[->, very thick, blue!70] (20,-14.4) -- (35,-14.4);
+\draw[->, very thick, blue!70] (48,-14.4) -- (63,-14.4);
+\draw[->, very thick, red!70] (20,-17.6) -- (35,-17.6);
+\draw[->, very thick, red!70] (48,-17.6) -- (63,-17.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{三歩め（もう一つ左の四角形）。同じ入れ替え。定数は $\beta_{0,0}$（大きさ $\rho_{12}$）。これで、$x$ の側も、第 $1$ 行を進む道になった。}\label{fig:m3-3}
+\end{figure}
+
+ここまでで
+\[
+  G \;\propto\; \beta_{0,1}'\,\beta_{0,0}'\cdot\bigl\langle a_{1,1}a_{1,0}\,x_1,\ a_{1,1}a_{1,0}\,z\bigr\rangle,\qquad x_1 = d_{0,0}\,a_{0,0}\,x .
+\]
+\textbf{形は、出発点と同じである}：第 $1$ 行を右端まで進む合成の、グラム形式。ただし、持ち上げは二本に減り、$x$ が $x_1$ に替わった。これが、一段の漸化式（定理~\ref{thm:chainstep} (A)）である。
+
+\textbf{四歩め・五歩め：第 $1$ 行で、同じことをする。}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (20,-14.4) -- (35,-14.4);
+\draw[->, very thick, blue!70] (48,-14.4) -- (63,-14.4);
+\draw[->, very thick, blue!70, dashed] (69.6,-19) -- (60.6,-29);
+\draw[->, very thick, red!70] (34,-33.6) -- (49,-33.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{四歩め（随伴の法則）。第 $1$ 行で、同じことをする。$z$ の側を第 $2$ 行に移し、$x$ の側の終点を下ろす。}\label{fig:m3-4}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\fill[yellow!45] (42,-16) -- (70,-16) -- (56,-32) -- (28,-32) -- cycle;
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (20,-14.4) -- (35,-14.4);
+\draw[->, very thick, blue!70, dashed] (41.6,-19) -- (32.6,-29);
+\draw[->, very thick, blue!70] (34,-30.4) -- (49,-30.4);
+\draw[->, very thick, red!70] (34,-33.6) -- (49,-33.6);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{五歩め（黄色の四角形）。定数は $\beta_{1,0}$（大きさ $\rho_{23}$）。$x$ の側も、第 $2$ 行を進む道になった。}\label{fig:m3-5}
+\end{figure}
+
+\[
+  \bigl\langle a_{1,1}a_{1,0}\,x_1,\ a_{1,1}a_{1,0}\,z\bigr\rangle
+  \;\propto\; \bigl\langle d_{1,1}a_{1,1}a_{1,0}\,x_1,\ a_{2,0}\,z\bigr\rangle
+  \;=\; \beta_{1,0}'\cdot\bigl\langle a_{2,0}\,x_2,\ a_{2,0}\,z\bigr\rangle,\qquad x_2 = d_{1,0}\,a_{1,0}\,x_1,\quad |\beta_{1,0}| \simeq \rho_{23} .
+\]
+
+\textbf{六歩め：最後の一本。}第 $2$ 行には、持ち上げが一本しか無い。随伴（(T2)）で、ほどくだけである：
+\[
+  \bigl\langle a_{2,0}\,x_2,\ a_{2,0}\,z\bigr\rangle = \bigl\langle d_{2,0}\,a_{2,0}\,x_2,\ z\bigr\rangle = \langle x_3,\ z\rangle,\qquad x_3 = d_{2,0}\,a_{2,0}\,x_2 .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\draw[->, very thick, blue!70] (34,-30.4) -- (49,-30.4);
+\draw[->, very thick, blue!70, dashed] (55.6,-35) -- (46.6,-45);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\end{tikzpicture}
+\caption{六歩め（随伴）。第 $2$ 行には持ち上げが一本しか残っていないので、ほどくだけである。$z$ の側は、もう動かない。}\label{fig:m3-6}
+\end{figure}
+
+\textbf{結果。}まとめると
+\[
+  \langle\Theta x,\ \Theta z\rangle \;\propto\; \beta_{0,1}'\,\beta_{0,0}'\,\beta_{1,0}'\cdot\bigl\langle R_3R_2R_1\,x,\ z\bigr\rangle,\qquad R_{i+1} = d_{i,0}\,a_{i,0} .
+\]
+\begin{itemize}[leftmargin=*]
+\item $R_{i+1} = d_{i,0}\,a_{i,0}$ は、「$i + 1$ 本目の持ち上げを、幹に直接施して、すぐほどく」作用素で、幹の上の形式に働く。持ち上げ一本についての Rallis の公式が、これを $L$ 値の級数で書く。
+\item 定数は、使った四角形三つぶんで、大きさは $\rho_{13}\,\rho_{12}\,\rho_{23} = \prod_{1 \le i < j \le 3}\rho_{ij}$ である。
+\item 一般の $m$ では、第 $i$ 行で四角形を $m - 1 - i$ 個使うので、合わせて $m(m-1)/2$ 個。組 $i < j$ の数と同じである。四角形一つが、「$i$ 本目をほどく操作が、$j$ 本目の持ち上げとすれ違う」ことにあたる。
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\fill[yellow!45] (56,0) -- (84,0) -- (70,-16) -- (42,-16) -- cycle;
+\fill[yellow!45] (28,0) -- (56,0) -- (42,-16) -- (14,-16) -- cycle;
+\fill[yellow!45] (42,-16) -- (70,-16) -- (56,-32) -- (28,-32) -- cycle;
+\draw[->, black!30] (6,0) -- (21,0);
+\draw[->, black!30] (34,0) -- (49,0);
+\draw[->, black!30, dashed] (26,-3) -- (17,-13);
+\draw[->, black!30] (62,0) -- (77,0);
+\draw[->, black!30, dashed] (54,-3) -- (45,-13);
+\draw[->, black!30, dashed] (82,-3) -- (73,-13);
+\draw[->, black!30] (20,-16) -- (35,-16);
+\draw[->, black!30] (48,-16) -- (63,-16);
+\draw[->, black!30, dashed] (40,-19) -- (31,-29);
+\draw[->, black!30, dashed] (68,-19) -- (59,-29);
+\draw[->, black!30] (34,-32) -- (49,-32);
+\draw[->, black!30, dashed] (54,-35) -- (45,-45);
+\node[fill=white, inner sep=1pt] at (0,0) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (28,0) {$\{1\}$};
+\node[fill=white, inner sep=1pt] at (56,0) {$\{1,2\}$};
+\node[fill=white, inner sep=1pt] at (84,0) {$\{1,2,3\}$};
+\node[fill=white, inner sep=1pt] at (14,-16) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (42,-16) {$\{2\}$};
+\node[fill=white, inner sep=1pt] at (70,-16) {$\{2,3\}$};
+\node[fill=white, inner sep=1pt] at (28,-32) {$\emptyset$};
+\node[fill=white, inner sep=1pt] at (56,-32) {$\{3\}$};
+\node[fill=white, inner sep=1pt] at (42,-48) {$\emptyset$};
+\node[anchor=east] at (-7,0) {第 $0$ 行};
+\node[anchor=east] at (7,-16) {第 $1$ 行};
+\node[anchor=east] at (21,-32) {第 $2$ 行};
+\node[anchor=east] at (35,-48) {第 $3$ 行};
+\node[align=left, anchor=west] at (49,-8) {$\rho_{13}$};
+\node[align=left, anchor=west] at (21,-8) {$\rho_{12}$};
+\node[align=left, anchor=west] at (35,-24) {$\rho_{23}$};
+\end{tikzpicture}
+\caption{使った四角形は三つ。それぞれの定数の大きさが、$L$ 値の比 $\rho_{13}$、$\rho_{12}$、$\rho_{23}$ である。四角形 $(i, n)$ の定数は $\rho_{i+1,\,i+n+2}$。}\label{fig:m3-7}
+\end{figure}
 \subsection{ベッセル周期：上の列と下の列を結ぶもの}\label{sec:besselrole}
 
 上の列 $X_0 \to X_1 \to \cdots$ と、下の列 $Y_0 \to Y_1 \to \cdots$ が、同じ番号 $j$ で対になっているのは、\textbf{ベッセル周期}を通してである。この小節は、その定義と、証明の中の三つの役割をまとめる。
