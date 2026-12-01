@@ -227,7 +227,7 @@ Reduction/Data/AdmissibleData.lean	log_mul_div_two_pi_mem_Icc	lemma	Setting	Redu
 Reduction/Data/AdmissibleData.lean	Parameters.logLevelMin_mem_Icc	lemma	NumberTheory	NumberTheory/Fields/DataExistence.lean	レベルの下限の範囲。差積イデアルの事実（PrimeDecomposition）を使い、使うのはデータの存在の証明だけ
 Derivatives/FormalGroup/CMCurve.lean	Parameters.cmCurve	def	Setting	Setting/CMConstants.lean	K だけで決まる、一度だけ選ぶ CM 曲線と周期、そこから作る定数。P だけに依る定数で、定数 C_P（constantBound）の材料なので Setting
 Derivatives/FormalGroup/CMCurve.lean	Parameters.cmPeriod	def	Setting	Setting/CMConstants.lean	K だけで決まる、一度だけ選ぶ CM 曲線と周期、そこから作る定数。P だけに依る定数で、定数 C_P（constantBound）の材料なので Setting
-Derivatives/FormalGroup/CMCurve.lean	Parameters.latticeModule_cmCurve	lemma	ThetaFunction	Derivatives/FormalGroup/CMCurve.lean	残る（CM 曲線の形式群とテータ関数）
+Derivatives/FormalGroup/CMCurve.lean	Parameters.latticeModule_cmCurve	lemma	Setting	Setting/CMConstants.lean	定義 cmCurve・cmPeriod の性質。定義と一緒に置く（確認で直した）
 Derivatives/Vacuum/IntegralVacuum.lean	Parameters.norm_gal_torsion_value_le	lemma	ThetaFunction	Derivatives/Vacuum/IntegralVacuum.lean	残る（整な真空）
 Derivatives/Vacuum/IntegralVacuum.lean	Parameters.firstNonzeroFourierIndex	def	ThetaFunction	Derivatives/Vacuum/IntegralVacuum.lean	残る（整な真空）
 Derivatives/Vacuum/IntegralVacuum.lean	Parameters.exists_smul_vac_eq_sum_of_fourierRepresentatives	lemma	ThetaFunction	Derivatives/Vacuum/IntegralVacuum.lean	残る（整な真空）
@@ -365,7 +365,7 @@ UpperBound/Size/ShortColumns.lean	weylNormSq_det_smul_weylRep_mulVec_weylEval_le
 UpperBound/Size/ShortColumns.lean	isShort_deltaForm	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	span_isShort_eq_top	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	algFormCentralRep	def	ThetaLift	OneLift/HeckeValues/CentralAction.lean	代数的な形式の中心表現。New の何も使わない定義で、中心の作用（CentralAction）が使う
-UpperBound/Size/ShortColumns.lean	coe_algFormCentralRep_apply	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
+UpperBound/Size/ShortColumns.lean	coe_algFormCentralRep_apply	lemma	ThetaLift	OneLift/HeckeValues/CentralAction.lean	定義 algFormCentralRep の rfl の補題。定義と一緒に置く（確認で直した）
 UpperBound/Size/ShortColumns.lean	orbitPartialSums	def	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	orbitPrimitive	def	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	orbitPrimitive_spec	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
@@ -373,7 +373,7 @@ UpperBound/Size/ShortColumns.lean	iInf_ker_sum_pow_eq_range	lemma	UpperBound	Upp
 UpperBound/Size/ShortColumns.lean	relIndex_mul_finrank_levelSpace	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	span_setOf_mem_eq_top_of_eq_range	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	Data.not_isChosen_of_N_mem	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
-UpperBound/Size/ShortColumns.lean	Data.mem_levelX	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
+UpperBound/Size/ShortColumns.lean	Data.mem_levelX	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	levelX の元の判定。定義と一緒に置く（確認で直した）
 UpperBound/Size/ShortColumns.lean	Data.inf_supportedOn_le_chosenLevel	lemma	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	Data.IsScalingAt	def	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
 UpperBound/Size/ShortColumns.lean	Data.scalingGeneratorWithSpec	def	UpperBound	UpperBound/Size/ShortColumns.lean	残る（④ の短い列）
@@ -603,7 +603,7 @@ Foundation/Objects/LiftChains.lean	Data.classAut_eq_bot_of_le_chosenLevel	lemma	
 Foundation/Objects/LiftChains.lean	Data.card_classAut_dvd_chosenGroupOrder	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
 Foundation/Objects/LiftChains.lean	Data.IsChosen.not_star	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	選んだ素点・N の素点・その剰余体の GL の位数・剰余の指標についての数論の事実。反復持ち上げとは関係がなく、空間 Y_j と形式の空間が使うので NumberTheory
 Foundation/Objects/LiftChains.lean	Data.chiMLocal_zpow_ne_one_iff_isChosen	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	選んだ素点・N の素点・その剰余体の GL の位数・剰余の指標についての数論の事実。反復持ち上げとは関係がなく、空間 Y_j と形式の空間が使うので NumberTheory
-Foundation/Objects/LiftChains.lean	Data.instHasLogUpperCastRealQ₂TowerExpHDivLogBOfNat	instance	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	選んだ素点・N の素点・その剰余体の GL の位数・剰余の指標についての数論の事実。反復持ち上げとは関係がなく、空間 Y_j と形式の空間が使うので NumberTheory
+Foundation/Objects/LiftChains.lean	Data.instHasLogUpperCastRealQ₂TowerExpHDivLogBOfNat	instance	Setting	Foundation/Fields/Sizes.lean	パラメータ q₂ の大きさの評価。素点を使わない（確認で直した）
 Foundation/Objects/LiftChains.lean	Data.log_chosenGroupOrder_le	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	選んだ素点・N の素点・その剰余体の GL の位数・剰余の指標についての数論の事実。反復持ち上げとは関係がなく、空間 Y_j と形式の空間が使うので NumberTheory
 Foundation/Objects/LiftChains.lean	Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX	instance	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	選んだ素点・N の素点・その剰余体の GL の位数・剰余の指標についての数論の事実。反復持ち上げとは関係がなく、空間 Y_j と形式の空間が使うので NumberTheory
 Foundation/Objects/LiftLawsModuloN.lean	_private.New.Foundation.Objects.LiftLawsModuloN.0.New.compUpTo.match_1.splitter	自動生成	ThetaLift	Foundation/Objects/LiftLawsModuloN.lean	残る（N を法とする持ち上げの法則。ThetaLift）
@@ -929,8 +929,8 @@ OneLift/TestedForms.lean	DescentPair.groupAlgAction	abbrev	ThetaLift	ThetaLift/D
 OneLift/TestedForms.lean	DescentPair.falseLiftsAt	abbrev	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
 OneLift/TestedForms.lean	DescentPair.IsOrthogonalToFalseLifts	def	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
 OneLift/TestedForms.lean	DescentPair.IsTestForm	def	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
-OneLift/TestedForms.lean	PadicPlace.ofIso	abbrev	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
-OneLift/TestedForms.lean	PadicPlace.ιₚ_ofIso	lemma	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
+OneLift/TestedForms.lean	PadicPlace.ofIso	abbrev	NumberTheory	NumberTheory/Fields/PadicPlaces.lean	同型 ℂ ≃ ℚ̄_p から作る p 進の素点。New の何も使わない（確認で直した）
+OneLift/TestedForms.lean	PadicPlace.ιₚ_ofIso	lemma	NumberTheory	NumberTheory/Fields/PadicPlaces.lean	同上（ofIso の直接の補題）（確認で直した）
 OneLift/TestedForms.lean	Selmer.DenominatorLe	def	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
 OneLift/TestedForms.lean	DescentPair.isOfFinOrder_prod_tamePart_det	lemma	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
 OneLift/TestedForms.lean	DescentPair.innerAt_formAction	lemma	ThetaLift	ThetaLift/Descent/FalseLifts.lean	ヘッケ多項式の随伴、偽の持ち上げ、試験形式、射影の分母 DenominatorLe。降下の組の上の形式の話で、良いひねりの主張と中心の作用（ThetaLift）が使うので ThetaLift（ファイルの後半）
@@ -1016,7 +1016,7 @@ UpperBound/Size/Estimates.lean	Data.posPart_div_sub_weight_eq_zero	lemma	UpperBo
 UpperBound/Size/Estimates.lean	Data.localPrimeSum_eq_zero	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.gain_eq_zero	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.primeSum_eq_sum_localPrimeSum	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
-UpperBound/Size/Estimates.lean	Data.localPrimeSumTotal_nonneg	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
+UpperBound/Size/Estimates.lean	Data.localPrimeSumTotal_nonneg	lemma	NumberTheory	UpperBound/Size/PrimeSums.lean	定義 localPrimeSumTotal の直接の性質。定義と一緒に置く（確認で直した）
 UpperBound/Size/Estimates.lean	Data.sum_localPrimeSumTotal_mul_log_le	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.rowMainLength	def	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.rowSlack	def	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
@@ -1477,8 +1477,8 @@ OneLift/ExchangeData.lean	Rows.stackedDet	def	Exchange	Exchange/DeterminantProdu
 OneLift/ExchangeData.lean	Rows.unitModulus	abbrev	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
 OneLift/ExchangeData.lean	Rows.carrierForm	def	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
 OneLift/ExchangeData.lean	Rows.carrierCoeff	def	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
-OneLift/ExchangeData.lean	Data.untwistedModulus	abbrev	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
-OneLift/ExchangeData.lean	Data.ideal_untwistedModulus_eq_span	lemma	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
+OneLift/ExchangeData.lean	Data.untwistedModulus	abbrev	AutomorphicForm	AutomorphicForm/Levels.lean	twistModulus の、自明なひねりの場合。定義と一緒に置く（確認で直した）
+OneLift/ExchangeData.lean	Data.ideal_untwistedModulus_eq_span	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	同上（直接の補題）（確認で直した）
 OneLift/ExchangeData.lean	Data.instNeZeroNatM_1	instance	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
 OneLift/ExchangeData.lean	Data.CarrierIndex	abbrev	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
 OneLift/ExchangeData.lean	Data.FlatIndex	abbrev	LowerBound	OneLift/ExchangeData.lean	残る（交換のデータ：添字の型、運ぶ形式、重さ。下界の側）
@@ -1606,7 +1606,7 @@ Determinant/Chain/NormOfChain.lean	Data.range_tupleIdem_le	lemma	ThetaLift	Theta
 Determinant/Chain/NormOfChain.lean	Data.singleLift_asAlgebraHom	lemma	ThetaLift	ThetaLift/GoodLifts.lean	良い形式に制限したテータリフト goodLift と、その像がヘッケの固有空間・冪等元の像に入ること、持ち上げのヘッケ多項式。良いひねりの主張と証明が使う持ち上げの性質なので ThetaLift
 Determinant/Chain/NormOfChain.lean	Data.range_goodLift_le	lemma	ThetaLift	ThetaLift/GoodLifts.lean	良い形式に制限したテータリフト goodLift と、その像がヘッケの固有空間・冪等元の像に入ること、持ち上げのヘッケ多項式。良いひねりの主張と証明が使う持ち上げの性質なので ThetaLift
 Determinant/Multiplicities/LiftHeckePolynomials.lean	Data.hasLiftHeckePolynomial_singleLift	theorem	ThetaLift	ThetaLift/GoodLifts.lean	良い形式に制限したテータリフト goodLift と、その像がヘッケの固有空間・冪等元の像に入ること、持ち上げのヘッケ多項式。良いひねりの主張と証明が使う持ち上げの性質なので ThetaLift
-Determinant/Multiplicities/LiftHeckePolynomials.lean	Data.heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero	theorem	LowerBound	Determinant/Multiplicities/LiftHeckePolynomials.lean	残る
+Determinant/Multiplicities/LiftHeckePolynomials.lean	Data.heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero	theorem	ThetaLift	ThetaLift/GoodLifts.lean	相方の hasLiftHeckePolynomial_singleLift と一緒に置く（確認で直した）
 OneLift/FalseLifts/BottomOfTower.lean	submatrix_inclMatrix	lemma	LowerBound	OneLift/FalseLifts/BottomOfTower.lean	残る（塔の底での偽の持ち上げ。下界の側）
 OneLift/FalseLifts/BottomOfTower.lean	inclMatrix_apply_of_notMem_range	lemma	ThetaLift	ThetaLift/Descent/ChosenGLRep.lean	降下の組の選んだ素点での GL の表現が、三角行列に対して値を変えないこと（と、埋め込みの行列の補題三つ）。良いひねりの証明（底のレベル）が使う
 OneLift/FalseLifts/BottomOfTower.lean	inclMatrix_mulVec_apply_embedding	lemma	LowerBound	OneLift/FalseLifts/BottomOfTower.lean	残る（塔の底での偽の持ち上げ。下界の側）
