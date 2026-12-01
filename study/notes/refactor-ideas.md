@@ -946,3 +946,8 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 `normSqAt_goodProjTranslate_le` は、仮定が点ごと、結論が二乗和のノルム。「ノルムの切り替え」と「有限群の作用の評価」が混ざっている。二乗和のノルムが `firstBlockLift` による右移動で不変（レベルを正規化するので、類の置換になる）なら、‖Θ₁(#Ḡ e₀ s z)‖_{2,σ} ≤ (#Ḡ)²‖Θ₁(z)‖_{2,σ} と直接の形にできる。人が決めた：調べて、できそうなら書き換えまで。依頼を出した。先に文書に「右辺が上限ノルムでないと証明は通らない」と書いたのは言い過ぎで、Lean の証明の書き方の都合だった（文書を直した）。不変性は、紙の上の見立てで、Lean では確かめていない。
 - 2026-12-02（さらに後）：人が決め直した。初等的な言い換えの補題は Lean に置く。文書の主張と Lean の主張が揃う形にする。候補 98 を、定義を任意にして出し直した（同値の補題と、出口の定理の系は要る）。
+
+## 2026-12-02 の追記：候補 100（定理 A(a)・A(b) を、c_B を掛ける前の写像の主張として述べる）
+
+人の指摘：c_B は、写像の定義だけなら何でもよい数で、具体的な形が要るのは、定理 A(a) の最後の計算と、ほかの話（A(b)）との結び付けだけ。Lean を見ると、その通り：`normalizedPoincare s = c_B • projectedPoincare s`。c_B について使うのは、(1) 正の有理数（`invGainFactor_pos`、`range_normalizedPoincare`、`normSqAt_normalizedPoincare`）、(2) `log_invGainFactor_le`（A(a) の最後の一行、`TheoremASpanning.lean:72`）、(3) `norm_invGainFactor`（A(b)、`TheoremAIndex.lean:48`）の三つ。A(a) の証明の途中の `h_target` が、c_B を掛ける前の上界 ‖Θ₁(projectedPoincare s φ)‖² ≤ exp(x^99 + errorUnit + main − m·rem + 2Σ gain·log l + errorUnit) で、これが中身。
+案：A(a) と A(b) を、`projectedPoincare` についての主張（大きさは exp(main − m·rem + 2Σ gain log l + …) 以下、割り切れ方は l^{g_l} で割れる）として、名前の付いた定理にする。`normalizedPoincare` と c_B は、二つを合わせる所（主不等式の手前）でだけ出す。効き目：A(a) のファイルが c_B の定義（`PrimeLossBounds` の後半）を読まなくなる。大きさと割り切れ方の「交換」が、一か所に見える。候補 97（ノルムの含意の補題）とは、97 の補題の結論を c_B の前で止める形で両立する。まだ依頼していない。
