@@ -791,3 +791,5 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **79　共役な型の形式を、「パラメータ −l」で一つに書く。**`GridForm`、`GridLevelForm` は `FormKernel.ofHC (−gridParam …) (gridSigns …)` で書く（恒等の略記 `ofKernel` で包まない）。`ConjFormY j` も `ofHC (−paramY j) (signsY j)` で定義し、`transposedLiftY` の核の引数を合わせる。star を使う補題（辺の入れ替え `IsEdge.swapped` が star で述べてある）には、ギャップの下での書き換え `star (typeKernel l s) = typeKernel (−l) s` を挟む。使われ方：`GridForm` 7 ファイル 60 行、`GridLevelForm` 5 ファイル 46 行、`ConjFormY` 1 ファイル 12 行（監視の数え）。前の二つは機械的、`ConjFormY` は証明の手直しが要る（量は見積もり）。置き場所は、組み替えでは AutomorphicForm（形式の空間）。
 
+**80　`D.targetDim` という名前（人の感想：「何でも全部 D にまとめるのはどうなのか」。2026-12-01。保留）。**`targetDim` は構造体 `Data` のフィールドではなく、`Data` の名前空間に置いた略記 `Module.finrank ℂ D.TargetForm`。同じ主不等式の証明の中で、源の側は `finrank ℂ D.RamifiedSourceForm` と直接書いてあり、目標の側だけ名前がある。略記をやめて `finrank ℂ D.TargetForm` と書く（文書は dim 𝒯 と書くことにした）か、源の側にも名前を付けて揃えるか。機械的。
+
