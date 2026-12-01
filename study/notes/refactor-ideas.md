@@ -960,3 +960,30 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 候補 102 の根拠：`tamePart_ne_one` を（推移的にも）使う宣言は `GoodTwists`・`LowerBound`・`OneSidedBound`・`MainInequality`・`Main` にしか無い。`UpperBound`・`ThetaLift`・`AutomorphicForm` には無い。
 - 後に回した候補：unfolding の反復と類の和の一般化、名前（cut／stage／…Scale、EdgePair／DoubleLift／Pair）、`hM : D.m = M` の運搬、EdgePairs の置き場所。
 
+
+## 2026-12-02 の追記：候補 103（割り切れ方のフォルダの整理。まだ依頼していない）
+
+`New/UpperBound/Divisibility`（11 ファイル＋空の 1、約 4,400 行）を、三本の調査で読んだ（基礎と束ねる所／例外の素数／p = N。snap-20261202-3）。依頼は、シーソーの整理（候補 101・102）が戻ってから出す（同じファイルに触るため）。
+
+**出口と骨組み**：出口は `localSourceModule_spec`（各素数 p で、余長の指数 j ≤ err_p·dim の加群 S があり、S∩分岐 の上で合成持ち上げが p^{gain_p − err_p} で割り切れる）。素数で四つに分かれる：(1) 小さい非分裂でも N でもない：S = 整の全体、j = 0、gain = err = 0。(2) 小さい非分裂で例外でない：S = 整の全体、j = 0、一段ごとに `divisibilityBound`、`le_divisibilityBound` で gain/m − 衝突の和 − 誤差、衝突の和 ≤ loss。(3) 例外：S = Y^m(整) + p^{j_p}(整)、Y = Π_{l∈Λ} p^{A_l}T_{l,𝔯}、余長は単因子の定理、割り切れ方はヘッケ作用素を鎖に通す等式と、隣の点での jet の評価。(4) p = N：S = (Up^{m/2})^{-1}(𝒜^L)、余長 l·(m/2+1) ≤ mfb·dim、損失 2mfb（スカラー N^{mfb} と、直接の持ち上げ m 回 × N^{fb}）。分岐の条件は (4) の鎖の等式でだけ使う。ひねりの条件 `tamePart_ne_one` は、どの枝でも使わない。
+
+**A(a) との対応**：`gaugeLe_chainCombination` ↔ `weylNormSq_chainCombination_le`（サブゴール）。`le_divisibilityBound`（ヤング図形の数え上げと素数の和だけ）↔ 図形の大きさと行の勘定。`GaugeLe.restrictToY` ↔ 制限のノルム。余長の小さい加群 ↔ 値が小さい形式が張る。
+
+**置き場所の案**（主張に出てくる対象で。Lib には移さない）
+- gauge の一般の補題 4 つ（`LocalDivisibility` 83〜126 行）→ AutomorphicForm。鎖の gauge（`ChainValuation`）→ ThetaLift（大きさ版の隣）。`finrank_sourceForm_le_two_mul` → `RamificationProjection`。
+- `JetExponent` の数え上げ（`lowColumns_le` ほか）→ YoungDiagram。衝突の補題（`mul_collisionSum_le_loss`、m·collSum ≤ j_p）→ `PrimeLossBounds`。`divisibilityBound`・`le_divisibilityBound` → JetEstimates/Divisibility か NumberTheory/Size（要判断）。
+- 例外の枝：`MarkedPrimes` の数の補題 → NumberTheory。`HeckeEdges`（Divisibility の方）の重さの座標・整性・橋渡し → AutomorphicForm。`markedFrobeniusCycle` → `MarkedPlaces`。`ValuationAtNonSplitPrimes`（1,119 行）は三つに切れる：隣の点での一つの持ち上げ（→ JetEstimates）、ヘッケ作用素を鎖に通す（→ ThetaLift）、合流（残す）。前の二つは互いに依存しない。`mem_raises_neg_divisibilityBound` は例外の枝のものではない。`ElementaryDivisors/HeckeEdges` は、中身がユニタリ群のヘッケ作用素（→ AutomorphicForm）。`LocalDivisibility` の例外の段（256〜345 行）→ ExceptionalPrimes。
+- p = N の枝：格子の取り替え・レベル・Up・整な形式の比較 → AutomorphicForm。指標の値 → NumberTheory。`liftAtN`・持ち上げの法則・鎖の等式 → ThetaLift。直接のデータの raises → JetEstimates/Kernels。重さの箱の数の平均 → YoungDiagram。`LiftLawsModuloN` を、糊付けのデータ（共通）と Up・持ち上げの法則（この枝だけ）に分ける。残すのは出口二つ。
+
+**簡略化の候補**（確度が高いと報告されたもの。ビルドでは試していない）
+- `lowColumns`・`lowBoxes` は `lowColumnCount`・`lowBoxCount` と同じ式。`longRow` も吸収できる。`divisibilityError` = `allowedLoss`（候補 94）。
+- `localRamifiedSourceModule` とその spec は、`TheoremAIndex` 側の一段の comap で消せる見込み。
+- `HasExceptionalOrbits`（`MarkedPlaces` 278〜315 行）は、使う三つの欄が `IsExceptional` から直接出る。`IsMarked.isSmallNonsplit` の第二成分は不要。`inducingAPlace` は「最小の添字、空なら 1」の細工。
+- 定義の本体を証明の中で書き直している所：`liftTransferCoeff_spec` の `let b`・`let c`、`scaledLiftTransferCoeff_spec` の `factor`・`a`、`datumTransfer_spec` の `s`、`Y = (Λ.attach.toList.map …).prod` が 9 回。
+- 引数 `hl_split` は `hΛ.isSplit hl` から出る。`heckeTransferCoeff_spec` の (a) は別の補題そのもの。`markedFrobeniusCycle_spec` は 4 欄とも rfl。
+- p = N：`CharactersAtLevel.lean` は import の中継だけの殻。`liftAtN` は `schrodingerOpAtN` から定義できる。`directDatum_ne_zero_iff` は `directDatum_apply` の言い換え。レベルと「最後の列が合同な行列の群」の対応が、三つの補題に分かれている（一つの等式にまとまる）。一度しか使われない 2〜4 行の補題。docstring の置き違い（383〜389 行）。
+- 古い説明：`ColengthAtLevel` 冒頭の「単項式の場合」（そういう宣言は無い）、`SetupAtLevel` 冒頭の「split level を示す」、`RamifiedSources` 冒頭の「the rational factor」、`ChainValuation` 256〜266 行の空の節、ファイル冒頭の古い参照先（`HeckeEdges` 47 行、`ValuationAtNonSplitPrimes` 52 行）。
+- import：`ColengthAtLevel` の 16 行のうち 11、`RamifiedSources` の 10 行のうち 7 は余分との見立て。シーソーの `GoodDatum`・`UnfoldingStages` は `LiftLawsModuloN` を import しているが、宣言は使っていない。
+- 数値の丸め（2n_m² ≤ b、(ϱ+2)a ≤ mbk）を出口まで遅らせ、核は自然な数（N^{2f n_{j+1} n_j}、l·(m/2+1)）で述べると、一般論と当てはめの境目がはっきりする。
+
+**後に回すもの**：名前（mark、edge、letter、collision、partner、transfer、…Factor、…Point、`mirabolic` は普通の意味と違う、`FrobeniusCycle`）。Λ を使わない述べ方への一般化（作用素の側は「例外の素数の上の、a-素点が誘導する素点 l」だけで述べられる見込み）。係数の四段（`liftTransferCoeff` → … → `heckeTransferCoeff`）を減らすこと。
