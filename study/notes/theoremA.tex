@@ -299,7 +299,7 @@ $\mathrm{Cl}(Y_m) = \Gamma_Y\backslash G(Y_m)/K_Y$（$\Gamma_Y = U(Y_m)(\mathbb{
 \[
   \bigl(\forall\,g:\ \|\sigma(F(g))\|^2 \le e^B\bigr)\ \Longrightarrow\ \bigl(\forall\,g':\ \|\sigma(F'(g'))\|^2 \le e^{B + C}\bigr)\qquad(\forall\,B \in \mathbb{R})
 \]
-の形で書いてある。これは $\|F'\|_{\infty,\sigma}^2 \le e^C\cdot\|F\|_{\infty,\sigma}^2$ と同値である：右から左は、上限を入れるだけ。左から右は、$\|F\|_{\infty,\sigma}$ が $\infty$ なら自明、$0$ なら $B$ をいくらでも小さく取って左辺も $0$、有限で正なら $B = \log\|F\|_{\infty,\sigma}^2$ と取る。保型形式の性質は使わない。この文書は、後ろの形で書く。この言い換えは、Lean で確かめたものではない（上限ノルムの定義と、この同値を Lean に置く依頼を出してある）。}}
+の形で書いてある。これは $\|F'\|_{\infty,\sigma}^2 \le e^C\cdot\|F\|_{\infty,\sigma}^2$ と同値である：右から左は、上限を入れるだけ。左から右は、$\|F\|_{\infty,\sigma}$ が $\infty$ なら自明、$0$ なら $B$ をいくらでも小さく取って左辺も $0$、有限で正なら $B = \log\|F\|_{\infty,\sigma}^2$ と取る。保型形式の性質は使わない。この文書は、後ろの形で書く。この言い換えは、Lean で確かめたものではない（上限ノルムを Lean に置くかは、将来の検討とした）。}}
 
 \textbf{この文書に出てくる「大きさ」の整理。}ベクトルの大きさが二つ、保型形式のノルムが二つある。
 \begin{center}\small
