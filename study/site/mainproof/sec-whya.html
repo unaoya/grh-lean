@@ -17,7 +17,7 @@
 <ul>
 <li><p>b-place の集合 <span class="math inline">\(\Phi_b\)</span> は、<span class="math inline">\(q_0\)</span> を法として類が <span class="math inline">\(-1\)</span> の素点から選んだ集合である。</p></li>
 <li><p>a-place の集合 <span class="math inline">\(\Phi_a\)</span> は、<span class="math inline">\(q_0\)</span> を法として類が <span class="math inline">\(1\)</span> の素点の全体である。</p></li>
-<li><p>重さは、<span class="math inline">\(w(\tau) = b = a/x\)</span>（<span class="math inline">\(\tau \in \Phi_b\)</span>）、<span class="math inline">\(w(\tau) = \lfloor a/x_1\rfloor\)</span>（<span class="math inline">\(\tau \notin \Phi_b\)</span>）。ここで <span class="math inline">\(a = x\,b\)</span>。</p></li>
+<li><p>重さは、<span class="math inline">\(w(\tau) = b = a/x\)</span>（<span class="math inline">\(\tau \in \Phi_b\)</span>）、<span class="math inline">\(w(\tau) = \lfloor a/x_1\rfloor\)</span>（<span class="math inline">\(\tau \notin \Phi_b\)</span>。Lean では自然数の割り算 <code>natX * natB / natX₁</code> で、<span class="math inline">\(x_1\)</span> は自然数 <code>natX₁</code>。<span class="math inline">\(b\)</span> は <span class="math inline">\(x_1\)</span> の倍数なので、割り切れる）。ここで <span class="math inline">\(a = x\,b\)</span>。</p></li>
 </ul>
 </div>
 <p>長い行の整除性は <span class="math inline">\(s_{\mathrm{fin}}(a, \tau) = \sum_{\nu \le a}\Lambda_K(\nu)\,(a/\nu - w(-\nu\tau))_+\)</span> である。項が残るのは <span class="math inline">\(a/\nu &gt; w(-\nu\tau)\)</span> のとき、すなわち、相手の素点 <span class="math inline">\(-\nu\tau\)</span> が b-place なら <span class="math inline">\(\nu &lt; x\)</span>、そうでなければ <span class="math inline">\(\nu &lt; x_1\)</span> のときである。<span class="math inline">\(a = x\,b\)</span> と置いてあるので、長い行の長さと相手の素点の重さの比が、ちょうど素数の和の長さ <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span> になる。</p>
