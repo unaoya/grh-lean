@@ -3277,15 +3277,69 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 
 この章と次の章には、「四角形」「三角形」「グリッド」という言葉が、何度も出てくる。どれも、\textbf{テータ持ち上げの矢印を並べた図式の形}の名前である。節点に、エルミート空間（その上の保型形式の空間）を置き、矢印に、テータ持ち上げ（または、その随伴にあたる降下）を置く。同じ言葉が、別のものを指すので、ここで並べておく（定義の形は、Lean の \lean{gridSpace}、\lean{SquareLaw} の定義と注釈で確かめた。役割の説明は、この章の後の節による）。
 
+\textbf{塊とは。}下の列で、$Y_{l-1}$ から $Y_l$ へ一回テータ持ち上げをすると、階数が $t$ 増える（$Y_j$ の階数は $r + jt$）。この「$l$ 本目の持ち上げで足される部分」を、\textbf{塊 $l$}（Lean の block）と呼ぶ。二つの面がある。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{空間の面}：基底の添字が $t$ 個増える（\lean{GridIndex}。階数は \lean{card_gridIndex}）。
+\item \textbf{型の面}：定値でない群の上の形式の型は、整数（の半分）の並び（ハリシュ=チャンドラのパラメータ。定義~\ref{def:hcparam}）で決まる。持ち上げると、この並びに、\textbf{連続した $t$ 個の数}が入る：中心 $c$、長さ $t$ の塊は $c + \tfrac{t-1}{2},\ c + \tfrac{t-3}{2},\ \dots,\ c - \tfrac{t-1}{2}$。中心は、その持ち上げの指標の重さ $\pm w_l$ で決まる（\lean{gridParam} と、その注釈）。
+\end{itemize}
+だから、「塊 $l$ を足す」は「$l$ 本目のテータ持ち上げを施す」ことで、「塊 $1, \dots, n$ を足した空間」は $Y_n$ である。「足す」は、添字・階数・型についての言い方である。エルミート形式の符号は、塊を足すたびに、幹の側でも変わる（$Y_j$ の負の符号は $\lfloor (m - j)/2\rfloor$ 個。\lean{negCount_gridSigns}）。空間として直和を取っているわけではない。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\node (x0) at (0,0) {$X_0$};
+\node (xm) at (70,0) {$X_m$};
+\node (y0) at (0,-26) {$Y_0$};
+\node (ym) at (70,-26) {$Y_m$};
+\draw[->] (x0) -- node[above] {上の反復持ち上げ（定値の群だけ。jet の行列の積の有限和）} (xm);
+\draw[->] (y0) -- node[below] {下の反復持ち上げ $\Theta_\psi$（定値でない群を通る。積分）} (ym);
+\draw[->] (x0) -- node[left] {ポアンカレ写像 $\mathcal{P}$} (y0);
+\draw[->] (xm) -- node[right] {制限} (ym);
+\node[anchor=east] at (-4,0) {源 $\mathcal{A}_X \ni \varphi$};
+\node[anchor=east] at (-4,-26) {目標 $\mathcal{T}$};
+\node[anchor=west] at (74,-26) {（定値。長さと整は、ここで測る）};
+\end{tikzpicture}
+\caption{シーソーの四角形（上界）。測りたいのは、下へ行ってから右へ行ったもの $\Theta_\psi(\mathcal{P}\varphi)$。シーソー恒等式（定理~\ref{thm:seesaw}）は、それが、右へ行ってから下へ行ったもの（の定数 $c_{\mathrm{ss}}$ 倍）に等しい、と言う。}\label{fig:seesawsquare}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+% shaded square (0,0): vertices (0,1),(0,2),(1,1),(1,0)
+\fill[blue!10] (30,0) -- (60,0) -- (45,-18) -- (15,-18) -- cycle;
+% nodes: (i,n) at (30n + 15 i, -18 i)
+\node (a00) at (0,0) {$\emptyset$};
+\node (a01) at (30,0) {$\{1\}$};
+\node (a02) at (60,0) {$\{1,2\}$};
+\node (a03) at (90,0) {$\{1,2,3\}$};
+\node (a10) at (15,-18) {$\emptyset$};
+\node (a11) at (45,-18) {$\{2\}$};
+\node (a12) at (75,-18) {$\{2,3\}$};
+\node (a20) at (30,-36) {$\emptyset$};
+\node (a21) at (60,-36) {$\{3\}$};
+\node (a30) at (45,-54) {$\emptyset$};
+\foreach \u/\v in {a00/a01, a01/a02, a02/a03, a10/a11, a11/a12, a20/a21} \draw[->] (\u) -- (\v);
+\foreach \u/\v in {a01/a10, a02/a11, a03/a12, a11/a20, a12/a21, a21/a30} \draw[->, dashed] (\u) -- (\v);
+\node[above] at (0,3) {$Y_0$}; \node[above] at (30,3) {$Y_1$}; \node[above] at (60,3) {$Y_2$}; \node[above] at (90,3) {$Y_3$};
+\node[anchor=east] at (-6,0) {第 $0$ 行};
+\node[anchor=east] at (9,-18) {第 $1$ 行};
+\node[anchor=east] at (24,-36) {第 $2$ 行};
+\node[anchor=east] at (39,-54) {第 $3$ 行};
+\draw[->] (100,-30) -- node[above] {$a$：次の塊を足す} (122,-30);
+\draw[->, dashed] (122,-40) -- node[below, xshift=-2mm] {$d$：最初の塊を取り除く} (107,-52);
+\end{tikzpicture}
+\caption{三角形（$m = 3$ の場合の模式図）。節点には、幹に足してある塊の番号の集合を書いた。節点 $(i, n)$ は第 $i$ 行の $n$ 番目で、塊 $i + 1, \dots, i + n$ を足した所である。第 $0$ 行が、下の列 $Y_0 \to Y_1 \to \cdots$。実線が持ち上げ $a$、破線が降下 $d$。色を付けたのが、小さい四角形 $(i, n) = (0, 0)$：頂点は $\{1\}$、$\{1, 2\}$、$\emptyset$、$\{2\}$ で、「$\{1\}$ から、取り除いてから足す（$\emptyset$ を通る）」と「足してから取り除く（$\{1, 2\}$ を通る）」を比べる。}\label{fig:triangle}
+\end{figure}
+
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}p{0.42\linewidth}p{0.3\linewidth}@{}}
 \toprule
 言葉 & 何の図式か & どこで使うか \\
 \midrule
-シーソーの四角形 & 上の反復持ち上げ $X_0 \to X_m$、下の反復持ち上げ $Y_0 \to Y_m$、ポアンカレ写像、制限の四つを辺とする、一つの四角形 & 上界。\ref{sec:seesaw}、定理~\ref{thm:seesaw} \\
-三角形 & 節点 $(i, n)$（$i + n \le m$）に「幹 $Y_0$ に、塊 $i+1, \dots, i+n$ を足した空間」を置いたもの。横の矢印は、塊を一つ足す持ち上げ $a$、斜めの矢印は、最初の塊を取り除く降下 $d$ & 下界。定理~\ref{thm:triangle} \\
+シーソーの四角形（図~\ref{fig:seesawsquare}） & 上の反復持ち上げ $X_0 \to X_m$、下の反復持ち上げ $Y_0 \to Y_m$、ポアンカレ写像、制限の四つを辺とする、一つの四角形 & 上界。\ref{sec:seesaw}、定理~\ref{thm:seesaw} \\
+三角形（図~\ref{fig:triangle}） & 節点 $(i, n)$（$i + n \le m$）に「幹に、塊 $i+1, \dots, i+n$ を足した空間」を置いたもの（Lean では、オフセット $i$ の節点）。横の矢印は、塊を一つ足す持ち上げ $a$、斜めの矢印は、最初の塊を取り除く降下 $d$ & 下界。定理~\ref{thm:triangle} \\
 三角形の中の四角形 & 三角形の一ます。$a\circ d$ と $d\circ a$ を比べる所 & 定義~\ref{rel:def:istriangle} の (T1)（定理~\ref{thm:triangle} (a)） \\
-グリッド & 三角形を含む、空間の族。節点は（旗、$i$、$j$）。旗が偽のグリッドは、第一列が $Y_j$。旗が真のグリッドは、角が「$Y_0$ に直線を一本足した空間」の、もう一本の持ち上げの列（\lean{gridSpace}、\lean{GridForm}） & 下界。補助の形式を運ぶ \\
+グリッド & 二つの空間の族 $Y^i_j$、$\tilde Y^j_i$（節点は、旗と $i$、$j$。\lean{gridSpace}、\lean{GridForm}）。$Y$ の第一列 $Y^0_j$ が、下の列 $Y_j$。もう一つの族 $\tilde Y$ は、対角で $\tilde Y^l_l = Y^l_l \oplus$（直線）。三角形とは別の切り口で、重なるのは第一列だけ & 下界。補助の保型形式を、定値でない空間から、定値の空間（行 $m$）まで運ぶ（\ref{sec:CtoE1}） \\
 四角形の法則 & 一つの四角形の可換性を、有限環の上の行列の関数の言葉で書いた述語（\lean{SquareLaw}）：「大きい側を通る道 $=$ 定数 $\times$ 小さい側を通る道」 & 交換の恒等式の出口 1。定理~\ref{thm:ex-square} \\
 \bottomrule
 \end{tabular}

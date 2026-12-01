@@ -8,6 +8,22 @@
 <h2 id="sec:shapes"><span class="secno" data-lv="1">4.1</span> 図式の言葉：四角形、三角形、グリッド</h2>
 <p><span class="anchor"></span></p>
 <p>この章と次の章には、「四角形」「三角形」「グリッド」という言葉が、何度も出てくる。どれも、<strong>テータ持ち上げの矢印を並べた図式の形</strong>の名前である。節点に、エルミート空間（その上の保型形式の空間）を置き、矢印に、テータ持ち上げ（または、その随伴にあたる降下）を置く。同じ言葉が、別のものを指すので、ここで並べておく（定義の形は、Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/PathData.lean#L147"><code>gridSpace</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Exchange/SquareLaw.lean#L57"><code>SquareLaw</code></a> の定義と注釈で確かめた。役割の説明は、この章の後の節による）。</p>
+<p><strong>塊とは。</strong>下の列で、<span class="math inline">\(Y_{l-1}\)</span> から <span class="math inline">\(Y_l\)</span> へ一回テータ持ち上げをすると、階数が <span class="math inline">\(t\)</span> 増える（<span class="math inline">\(Y_j\)</span> の階数は <span class="math inline">\(r + jt\)</span>）。この「<span class="math inline">\(l\)</span> 本目の持ち上げで足される部分」を、<strong>塊 <span class="math inline">\(l\)</span></strong>（Lean の block）と呼ぶ。二つの面がある。</p>
+<ul>
+<li><p><strong>空間の面</strong>：基底の添字が <span class="math inline">\(t\)</span> 個増える（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Parameters.lean#L54"><code>GridIndex</code></a>。階数は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Parameters.lean#L167"><code>card_gridIndex</code></a>）。</p></li>
+<li><p><strong>型の面</strong>：定値でない群の上の形式の型は、整数（の半分）の並び（ハリシュ=チャンドラのパラメータ。定義 <a class="ref" href="young-sec-formweight.html#def:hcparam">2.7</a>）で決まる。持ち上げると、この並びに、<strong>連続した <span class="math inline">\(t\)</span> 個の数</strong>が入る：中心 <span class="math inline">\(c\)</span>、長さ <span class="math inline">\(t\)</span> の塊は <span class="math inline">\(c + \tfrac{t-1}{2},\ c + \tfrac{t-3}{2},\ \dots,\ c - \tfrac{t-1}{2}\)</span>。中心は、その持ち上げの指標の重さ <span class="math inline">\(\pm w_l\)</span> で決まる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Parameters.lean#L89"><code>gridParam</code></a> と、その注釈）。</p></li>
+</ul>
+<p>だから、「塊 <span class="math inline">\(l\)</span> を足す」は「<span class="math inline">\(l\)</span> 本目のテータ持ち上げを施す」ことで、「塊 <span class="math inline">\(1, \dots, n\)</span> を足した空間」は <span class="math inline">\(Y_n\)</span> である。「足す」は、添字・階数・型についての言い方である。エルミート形式の符号は、塊を足すたびに、幹の側でも変わる（<span class="math inline">\(Y_j\)</span> の負の符号は <span class="math inline">\(\lfloor (m - j)/2\rfloor\)</span> 個。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Parameters.lean#L182"><code>negCount_gridSigns</code></a>）。空間として直和を取っているわけではない。</p>
+<div class="figure-block">
+<p><div class="figure"><img src="fig-d70e1140c9cf.svg" alt="図"></div></p>
+<p class="caption">図 4：シーソーの四角形（上界）。測りたいのは、下へ行ってから右へ行ったもの <span class="math inline">\(\Theta_\psi(\mathcal{P}\varphi)\)</span>。シーソー恒等式（定理 <a href="#thm:seesaw" data-reference-type="ref" data-reference="thm:seesaw">[thm:seesaw]</a>）は、それが、右へ行ってから下へ行ったもの（の定数 <span class="math inline">\(c_{\mathrm{ss}}\)</span> 倍）に等しい、と言う。</p>
+<p><span class="anchor" id="fig:seesawsquare"></span></p>
+</div>
+<div class="figure-block">
+<p><div class="figure"><img src="fig-8ad8dc8c9483.svg" alt="図"></div></p>
+<p class="caption">図 5：三角形（<span class="math inline">\(m = 3\)</span> の場合の模式図）。節点には、幹に足してある塊の番号の集合を書いた。節点 <span class="math inline">\((i, n)\)</span> は第 <span class="math inline">\(i\)</span> 行の <span class="math inline">\(n\)</span> 番目で、塊 <span class="math inline">\(i + 1, \dots, i + n\)</span> を足した所である。第 <span class="math inline">\(0\)</span> 行が、下の列 <span class="math inline">\(Y_0 \to Y_1 \to \cdots\)</span>。実線が持ち上げ <span class="math inline">\(a\)</span>、破線が降下 <span class="math inline">\(d\)</span>。色を付けたのが、小さい四角形 <span class="math inline">\((i, n) = (0, 0)\)</span>：頂点は <span class="math inline">\(\{1\}\)</span>、<span class="math inline">\(\{1, 2\}\)</span>、<span class="math inline">\(\emptyset\)</span>、<span class="math inline">\(\{2\}\)</span> で、「<span class="math inline">\(\{1\}\)</span> から、取り除いてから足す（<span class="math inline">\(\emptyset\)</span> を通る）」と「足してから取り除く（<span class="math inline">\(\{1, 2\}\)</span> を通る）」を比べる。</p>
+<p><span class="anchor" id="fig:triangle"></span></p>
+</div>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -24,13 +40,13 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">シーソーの四角形</td>
+<td style="text-align: left;">シーソーの四角形（図 <a class="ref" href="#fig:seesawsquare">4</a>）</td>
 <td style="text-align: left;">上の反復持ち上げ <span class="math inline">\(X_0 \to X_m\)</span>、下の反復持ち上げ <span class="math inline">\(Y_0 \to Y_m\)</span>、ポアンカレ写像、制限の四つを辺とする、一つの四角形</td>
 <td style="text-align: left;">上界。<a class="ref" href="sec-seesaw.html#sec:seesaw">4.5</a>、定理 <a class="ref" href="sec-seesaw.html#thm:seesaw">4.8</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">三角形</td>
-<td style="text-align: left;">節点 <span class="math inline">\((i, n)\)</span>（<span class="math inline">\(i + n \le m\)</span>）に「幹 <span class="math inline">\(Y_0\)</span> に、塊 <span class="math inline">\(i+1, \dots, i+n\)</span> を足した空間」を置いたもの。横の矢印は、塊を一つ足す持ち上げ <span class="math inline">\(a\)</span>、斜めの矢印は、最初の塊を取り除く降下 <span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">三角形（図 <a class="ref" href="#fig:triangle">5</a>）</td>
+<td style="text-align: left;">節点 <span class="math inline">\((i, n)\)</span>（<span class="math inline">\(i + n \le m\)</span>）に「幹に、塊 <span class="math inline">\(i+1, \dots, i+n\)</span> を足した空間」を置いたもの（Lean では、オフセット <span class="math inline">\(i\)</span> の節点）。横の矢印は、塊を一つ足す持ち上げ <span class="math inline">\(a\)</span>、斜めの矢印は、最初の塊を取り除く降下 <span class="math inline">\(d\)</span></td>
 <td style="text-align: left;">下界。定理 <a class="ref" href="s-4-7.html#thm:triangle">4.22</a></td>
 </tr>
 <tr class="odd">
@@ -40,8 +56,8 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">グリッド</td>
-<td style="text-align: left;">三角形を含む、空間の族。節点は（旗、<span class="math inline">\(i\)</span>、<span class="math inline">\(j\)</span>）。旗が偽のグリッドは、第一列が <span class="math inline">\(Y_j\)</span>。旗が真のグリッドは、角が「<span class="math inline">\(Y_0\)</span> に直線を一本足した空間」の、もう一本の持ち上げの列（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/PathData.lean#L147"><code>gridSpace</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/PathData.lean#L176"><code>GridForm</code></a>）</td>
-<td style="text-align: left;">下界。補助の形式を運ぶ</td>
+<td style="text-align: left;">二つの空間の族 <span class="math inline">\(Y^i_j\)</span>、<span class="math inline">\(\tilde Y^j_i\)</span>（節点は、旗と <span class="math inline">\(i\)</span>、<span class="math inline">\(j\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/PathData.lean#L147"><code>gridSpace</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/PathData.lean#L176"><code>GridForm</code></a>）。<span class="math inline">\(Y\)</span> の第一列 <span class="math inline">\(Y^0_j\)</span> が、下の列 <span class="math inline">\(Y_j\)</span>。もう一つの族 <span class="math inline">\(\tilde Y\)</span> は、対角で <span class="math inline">\(\tilde Y^l_l = Y^l_l \oplus\)</span>（直線）。三角形とは別の切り口で、重なるのは第一列だけ</td>
+<td style="text-align: left;">下界。補助の保型形式を、定値でない空間から、定値の空間（行 <span class="math inline">\(m\)</span>）まで運ぶ（<a class="ref" href="sec-CtoE1.html#sec:CtoE1">13.7</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">四角形の法則</td>
