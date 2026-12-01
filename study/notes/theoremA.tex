@@ -305,14 +305,14 @@ $\|\xi\|_{\iota,g}$ & ベクトルの $p$ 進の大きさ（ゲージ） & 座�
 
 定理 A(a) の前に、まず目指す定理を一つ決める。\textbf{上の列だけ}で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も、$Y_m$ への制限も出てこない。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の Lean のファイル}（\textsf{New} の下。印 \texttt{snap-20261202-3}）。
+\noindent\textbf{この章の Lean のファイル}（\textsf{New} の下。印 \texttt{snap-20261202-3}）。
 \begin{itemize}[leftmargin=*,nosep]
 \item \src{New/UpperBound/Size/ChainSize.lean}：\textbf{この章のゴールのファイル。}行の大きさの和、部品 2、サブゴール、行の主な長さと余り、部品 3、行の勘定を入れた形。
 \item \src{New/ThetaLift/ColumnLiftData.lean}：定義（一本の持ち上げの核、平行移動、反復持ち上げ、弱い係数）と、部品 1。
 \item \src{New/ThetaLift/LiftChains.lean}：持ち上げの列の一般の定義（核の行列の積、類の代表）。
 \item \src{New/AutomorphicForm/ClassCounts/ClassNumberBounds.lean}：類の数の評価。
 \item 空間、ヤング図形、保型形式（1 章の定義）：\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/YoungDiagram/Weights.lean}、\src{New/AutomorphicForm/SourceForms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}。
-\end{itemize}}}
+\end{itemize}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。部品 3（行の勘定）は、定義と、証明の注釈を読んだ。}}
 
@@ -492,14 +492,14 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 
 \section{サブゴールから定理 A(a) へ}\label{sec:connect}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の Lean のファイル}（\textsf{New} の下。印 \texttt{snap-20261202-3}）。
+\noindent\textbf{この章の Lean のファイル}（\textsf{New} の下。印 \texttt{snap-20261202-3}）。
 \begin{itemize}[leftmargin=*,nosep]
 \item 部品 4（張る）：\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。値が短いことの定義は \src{New/AutomorphicForm/ShortForms.lean}。
 \item 部品 5（シーソー恒等式）：\src{New/UpperBound/Seesaw/SeesawIdentity.lean}（フォルダ \src{New/UpperBound/Seesaw} の 6 ファイルが、この定理のためにある）。ひねりは \src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、糊付け・制限・合成持ち上げ・許される係数は \src{New/ThetaLift/ColumnLiftData.lean}、ポアンカレ写像は \src{New/PoincareMap/PoincareSeries/SeriesPeriod.lean}。定数 $c_{\mathrm{ss}}$ と $s\mathfrak{p}$ は \src{New/UpperBound/NormalizedPoincare.lean}。
 \item 部品 6（制限、レベル $N$、糊付け）：\src{New/UpperBound/Size/CompositeLiftSize.lean}（四つの定理が、全部ここ）。糊付けの展開は \src{New/ThetaLift/ChainDatumExpansion.lean}。
 \item 部品 7：$e_0\,s$ は \src{New/ThetaLift/GoodProjectionLifts.lean}、$c_B$ は \src{New/NumberTheory/Size/PrimeLossBounds.lean}。
 \item 組み立て（定理 A(a) の証明）：\src{New/UpperBound/TheoremASpanning.lean}（この定理だけのファイル）。
-\end{itemize}}}
+\end{itemize}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。値が短い形式が張ること、シーソー恒等式、$c_B$ の大きさ、$e_0\,s$ の評価の、証明の中身は読んでいない。}}
 
