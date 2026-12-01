@@ -18,3 +18,10 @@ study/data/**/*.tsv
 study/data/**/*.json
 # 例外：AI に渡した入力（作り直せない）
 !study/data/grh-compact/concept/input-new-*.tsv
+# 公開しない作業の記録（Codex への指示と経過。整理したものを後で notes/ に出す）
+study/private/
+# 書き換えの作業の写し（それぞれが別の git のリポジトリ。公開するのは grh-refactored/ に取り出したものだけ）
+grh-edit/
+grh-export/
+grh-snapshot/
+grh-par-*/
