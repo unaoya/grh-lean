@@ -624,6 +624,28 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 
 **確かめたこと**：上の層の分類（宣言の依存の閉包で）。`IntegralAsCosetSum` は、冒頭の注釈と宣言の一覧を読んだ。**確かめていないこと**：ビルド。1〜3 の行き先のファイル名。3 で、ThetaLift の中のどのファイルより後に置けるか（import の順）。Lib だけで書ける 215 宣言を Lib に入れるかは、第二段で考える（いまは New の中で動かす）。
 
+### 依頼：単因子を UpperBound から出す、Divisibility を話ごとに分ける（候補 92・93。2026-12-02、人が決めた。候補 91 の後）
+
+移動と import の付け替えだけで、宣言の名前・主張・証明は変えない。調べたのは印 snap-20261202-1（宣言の単位で、推移的に。宣言ごとの表は `study/notes/layout-ab.tsv`）。
+
+**92　ElementaryDivisors を、基礎のまとまりの一つとして独立させる**
+
+- `UpperBound/ElementaryDivisors`（10 ファイル、554 宣言）は、データ `D` に依る宣言が 0。550 宣言は Lib だけで書け、4 宣言が Lattice（colength）を使う。フォルダの外から使うのは `Divisibility/HeckeEdges` と `MarkOperator` だけ。
+- **新しいまとまり `New/ElementaryDivisors` を作り、フォルダごと移す。**層の順は、Lattice のすぐ上（`layout-plan.json` の `order` に、取り込みの時にメインが足す）。
+- **`Divisibility/HeckeEdges` の、`D` に依らない 41 宣言も一緒に移す**（名前空間 `Columns`、`Columns.HeckeEdges` のうち、表で「依る」の印が無いもの。ヘッケ作用素の剰余類を辺で番号付ける一般の部分で、うち 24 宣言が単因子の定理を使う）。新しいまとまりの中の一つのファイルにする。`D` に依る 14 宣言は Divisibility に残す。41 宣言が、新しいまとまりの層（Lattice まで）で書けるかは、表の「下ろせる一番下の層」の列で確かめること：表では Lib だけ 41 だが、YoungDiagram・AutomorphicForm の層の宣言が 14 あり、それは `D` に依る側である。
+
+**93　Divisibility の中を、話ごとの下位フォルダに分ける**（Divisibility は UpperBound に残す）
+
+- `Divisibility/`（直下）：通常の素数（`JetExponent`、`ChainValuation`、`CollisionParameters`）と、まとめ（`LocalDivisibility`、`RamifiedSources`）。
+- `Divisibility/ExceptionalPrimes/`：例外的な素数（`MarkedPrimes`、`HeckeEdges` の残り、`MarkOperator`、`ValuationAtNonSplitPrimes`）。
+- `Divisibility/LevelPrime/`：レベルの素数 N（`CharactersAtLevel` の残り、`SetupAtLevel`、`ColengthAtLevel`、`ValuationAtLevel`）。
+- **例外と N が互いに読まないように、4 宣言を移す**：`inducedPlace`、`inducedPlace_mul`、`p_mem_inducedPlace`（いま `MarkedPrimes`。埋め込みが誘導する素点の定義で、例外的な素数に固有ではない。N の側 3 ファイルと `ChainValuation` が使う）を、直下の通常の側か NumberTheory へ。`spaceChar_rankTwist`（いま `CharactersAtLevel`。`ValuationAtNonSplitPrimes` が使う）を、直下の通常の側か ThetaLift へ。行き先は、レーンが決めてよい。
+- できあがりの依存：例外 → 直下、N → 直下、まとめ → 全部。例外と N の間は 0。いま、話の間の宣言の依存は、例外 → 通常 11、N → 通常 2、N → 例外 3、通常 → 例外 2、例外 → N 1 で、後ろの三つが上の 4 宣言である。
+- `MarkedPrimes` の 61 宣言のうち 55 は Setting か NumberTheory までで書けるが、A(b) にしか使われない概念なので、下ろさずに `ExceptionalPrimes` に置く。
+- 使っていない import（`ChainValuation`・`CharactersAtLevel`・`SetupAtLevel` ← `MarkedPrimes`・`JetExponent` など。一覧は `study/data/grh-snapshot/import-use-unused.tsv`）は、この機会に消す。
+
+**確かめていないこと**：ビルド。候補 90・91 の後の姿（ファイル名は、E が付けたものに読み替える）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
