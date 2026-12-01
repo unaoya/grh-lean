@@ -6179,7 +6179,7 @@ $\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つを満たすもの
 \begin{itemize}[leftmargin=*]
 \item \textbf{(b) の証明は、(a) を使う。}(b) の最後の段（定理~\ref{thm:fewspan}）が、行き先の空間が $0$ でないことを仮定に取るからである。
 \item \textbf{(a) は、(b) の証明の前半からの副産物である。}(a) は、材料 1（ポアンカレ写像は、ほぼ等長）から、一行で出る（\ref{sec:Bnonzero}）。
-\item 数で見ると、(a) の証明が使う \textsf{New} の宣言は $3{,}441$ 個、(b) は $4{,}742$ 個で、(a) が使うものは全部 (b) も使う。(a) は軽そうに見えるが、定理 B の理論のほとんど（\textsf{Spanning} の $2{,}624$ 個、\textsf{Appendix} の $311$ 個）を使って示されている。
+\item 数で見ると、(a) の証明が使う \textsf{New} の宣言は $3{,}617$ 個、(b) は $4{,}989$ 個で（印 \texttt{snap-20261201-2} で数えた）、(a) が使うものは全部 (b) も使う。(a) は軽そうに見えるが、定理 B の理論のほとんど（\textsf{Spanning} の $2{,}779$ 個、\textsf{Appendix} の $305$ 個）を使って示されている。
 \item (b) だけが使う $1{,}301$ 個のうち、約 $870$ 個は上界のフォルダの宣言である。これは、$s\mathfrak{p}$ の定義がシーソー恒等式の定数 $c_{\mathrm{ss}}$ を含むためで、定理 B の議論そのもの（材料 1、材料 2、広がり）は、シーソー恒等式を使っていない。像は定数によらないので、$\mathrm{good}_s$ で述べれば、この依存は消える（コードの整理の候補）。
 \end{itemize}
 
@@ -6242,7 +6242,7 @@ $e_0\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \
   \|e_0\,\mathcal{P}_{\mathrm{sc}}\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - 5\,b^{-4}D_X .
 \]
 \end{theorem}
-この定理の証明が、定理 B の理論の大部分である（ベッセル関数の存在、ポアンカレ級数の内積の展開、主な項と残りの項の評価）。Lean の証明の本文は、次の二つを、一般の定理（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}。読んでいない）に入れるだけである（読んだ）。
+この定理の証明が、定理 B の理論の大部分である（ベッセル関数の存在、ポアンカレ級数の内積の展開、残りの項の評価）。主項の評価（篩、ジーゲルの公式、クルースターマン和）は、この定理には使われず、材料 2 だけが使う（依存のグラフで確かめた。\ref{sec:thmB}）。Lean の証明の本文は、次の二つを、一般の定理（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}。読んでいない）に入れるだけである（読んだ）。
 \begin{itemize}[leftmargin=*]
 \item ポアンカレ級数の内積が、振幅の和のブロックに分かれること（\lean{hasAmplitudeBlocks_scaledPoincare}）。
 \item 悪い型がまれであること（次の定理）。
@@ -6348,13 +6348,13 @@ Lean の証明（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を読
 
 \subsection{材料の証明の中身（ファイルの注釈から）}\label{sec:thmB}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small この節は、証明を読んでおらず、ファイル冒頭の注釈とファイルの題による。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small この節は、証明を読んでおらず、ファイル冒頭の注釈とファイルの題による。「どの材料が、どの部分を使うか」は、宣言の依存のグラフ（印 \texttt{snap-20261201-2}）で確かめた。振幅の定義（\lean{amplitude}）は、Lean の本文を読んだ。}}
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{抽象的な補題}（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）：線形代数（Welch の評価、貪欲法）。
-\item \textbf{第二モーメントの展開}（\src{New/Spanning/Unfolding}）：ポアンカレ級数を展開すると、第二モーメントはユニタリ群の有理点 $\gamma$（\textbf{項}）の和になる。項はブロック $(c, s, c')$（二つの類と、剰余体の上の群の元）ごとにまとまり、各項の\textbf{振幅}は局所の量の積：実素点ではベッセル関数（離散系列の係数をベッセル部分群で積分したもの）の積分、有限素点では軌道積分（クルースターマン和、\src{New/Spanning/MainTerm/KloostermanSum}）。\interp 相対跡公式（Kuznetsov 型）の幾何側。
-\item \textbf{主項}（\src{New/Spanning/MainTerm}）：開胞（big cell）の項。ジーゲルの質量公式による上界、片側のポアソン和、篩。主項の大きさは $\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$。
-\item \textbf{残りの項}（\src{New/Spanning/RemainingTerms}、\src{New/Spanning/Frames}）：近い項の数え上げ。項ごとの枠（frame）と共通の格子、その判別式、ジーゲルの補題、余階数ごとの格子の和、Schur テスト。局所の評価は、二次曲面の上のプランシュレル、ハール測度、殻ごとの積分。
+\item \textbf{第二モーメントの展開}（\src{New/Spanning/Unfolding}）：ポアンカレ級数を展開すると、第二モーメントはユニタリ群の有理点 $\gamma$（\textbf{項}）の和になる。項はブロック $(c, s, c')$（二つの類と、剰余体の上の群の元）ごとにまとまる。各項の\textbf{振幅}（\lean{amplitude}）は、無限素点の群の上の積分で、被積分関数は、類ごとの切り落としの関数と、ベッセル関数（離散系列の係数をベッセル部分群で積分したもの）のテンソルである。有限素点の条件は、振幅ではなく、「どの項がブロック $(c, s, c')$ に入るか」の側にある。クルースターマン和（\src{New/Spanning/MainTerm/KloostermanSum}）は、展開の段階では現れず、主項で、開胞の項を両側剰余類ごとにまとめたときに初めて現れる（\lean{cosetAmplitude_eq_kloostermanSum_smul}。注釈と、依存のグラフによる）。\interp 相対跡公式（Kuznetsov 型）の幾何側。
+\item \textbf{主項}（\src{New/Spanning/MainTerm}、\src{New/Spanning/Frames}）：開胞（big cell）の項。ジーゲルの質量公式による上界、片側のポアソン和、篩。局所の評価は、項ごとの枠（frame）、二次曲面の上のプランシュレル、ハール測度、殻ごとの積分。\textbf{主項の評価を使うのは、材料 2 だけ}である（材料 1 が使う宣言には、主項の評価 \lean{linkSecondMoment_isOpenElement_le} も、クルースターマン和も入らない）。主項の大きさは $\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$。
+\item \textbf{残りの項}（\src{New/Spanning/RemainingTerms}）：近い項の数え上げ。共通の格子、その判別式、ジーゲルの補題、余階数ごとの格子の和、Schur テスト。材料 1 も材料 2 も使う。このフォルダの宣言は、\src{New/Spanning/Frames} の宣言を一つも使わない（依存のグラフで確かめた）。
 \item \textbf{付録}（\src{New/Appendix/DiscreteSeries}）：離散系列の係数の周期の下界を、ラプラスの方法で。
 \end{enumerate}
 表現論（実素点の離散系列、有限素点の $\mathrm{GL}_r$ の Green の指標と良い射影 $e_0$）は対象と規格化を与える。評価の大部分は、局所の積分の評価と格子の数え上げである。
@@ -6363,8 +6363,8 @@ Lean の証明（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を読
 
 \begin{remark}[確かめていない所]\leavevmode
 \begin{itemize}[leftmargin=*,nosep]
-\item 材料 1 の証明の中身：ベッセル関数、ポアンカレ級数の内積の展開（振幅の和）、項の分類、主な項と残りの項の評価（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp} 以下）。
-\item 材料 2 の証明の中身：同じ展開の、別の評価（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} 以下）。
+\item 材料 1 の証明の中身：ベッセル関数、ポアンカレ級数の内積の展開（振幅の和）、項の分類、残りの項の評価（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp} 以下）。
+\item 材料 2 の証明の中身：同じ展開に、主項の評価を加えたもの（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} 以下）。
 \item 悪い型はまれ（定理~\ref{thm:badtypes}）の (iii) の評価の中身。
 \item 抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）の証明の細部（コーシー＝シュワルツと、貪欲な選び方。冒頭の注釈だけ読んだ）。
 \item 分岐した源の保型形式の次元の評価（\lean{le_finrank_ramifiedSourceForm}）の証明。
