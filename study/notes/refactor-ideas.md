@@ -927,3 +927,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 95（レベル N と主な量の間の計算を NumberTheory へ）
 
 `chainSize_sub_le` と補題 5 つ、定義 `chainSize` は、数の計算だけ（データの条件 `log_N_mem` の下の端、スターリングの公式、Λ(p^e) = log p による和の並べ替え）。依存の閉包は Setting と NumberTheory だけ。人が決めた：解説では定理にせず補題に、Lean では議論のまとまり（数の側）へ移す。依頼を出した（`refactor-handoff.md`）。文書（`theoremA.tex`）では、1 章のデータの定義に N の窓の式を足し、補題「主な量の間の関係（数の計算）」として 1 章に置いた。
+
+## 2026-12-02 の追記：候補 96（ヤング図形の大きさと、その勘定を YoungDiagram へ）
+
+`rowSizeSum`（行の大きさの和）と `sum_rowSizeSum_le`（行の勘定）ほか 6 宣言は、ヤング図形の列の本数と数の足し算だけ。`cast_diagramWeight_columnCount`（いま ThetaLift）を一緒に下ろせば、YoungDiagram の層で書ける。人が決めた：ヤング図形の方に置く。依頼を出した。文書では、量に名前を付けた：図形 λ の大きさ s_∞(λ) = Σ_i s_∞(ℓ_i) = log ∏ ℓ_i! + |λ| log(M/Ω)、持ち上げ j の図形の大きさ S_j = Σ_τ s_∞(λ_τ(n_{j+1}))。Lean の `rowSizeSum` は S_j にあたる。一般の図形についての定義を Lean に置くかは、名前の見直しの時に考える。

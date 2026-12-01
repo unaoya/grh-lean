@@ -167,6 +167,57 @@ $0 \le j \le m$ とする。
 \item \textbf{$\kappa_X$ は、$j$ によらない一つの図形}で、階数 $n_j$ では、高さが $n_j$ 未満の列だけが行の長さに入る。$X_0$（階数 $k$）では、見えるのは高さ $1$ の列だけ：$\ell_{\tau,0}(k) = a$（$\tau \in \Phi_a$）、ほかは $0$（\textbf{長い行}一本）。$X_1$ では、高さ $k$ の列が見えて、上から $k$ 本の行が約 $w(\tau)$ だけ長くなる（\textbf{短い行} $k$ 本）。その先は、どの行も $\Delta - (t + 1)$ ずつ長くなる。
 \end{itemize}
 
+\begin{definition}[ヤング図形の大きさ]\label{def:diagramsize}
+\leanhead{\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:86}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 行の長さが $\lambda = (\ell_0, \ell_1, \dots)$ のヤング図形について、その\textbf{大きさ}を
+\[
+  s_\infty(\lambda) \;=\; \sum_{i}s_\infty(\ell_i) \;=\; \log\Bigl(\prod_i\ell_i!\Bigr) + |\lambda|\,\log(M/\Omega)\qquad\bigl(|\lambda| = \textstyle\sum_i\ell_i \text{ は箱の数}\bigr)
+\]
+と置く（数についての $s_\infty$ を、図形に延ばしたもの）。
+\item $j < m$ について、\textbf{持ち上げ $j$ の図形の大きさ}：
+\[
+  S_j \;=\; \sum_{\tau \in \Phi}s_\infty\bigl(\lambda_\tau(n_{j+1})\bigr) \;=\; \sum_{\tau \in \Phi}\ \sum_{i < n_j}s_\infty\bigl(\ell_{\tau,i}(n_{j+1})\bigr),
+\]
+$\lambda_\tau(n) = (\ell_{\tau,i}(n))_{i}$ は、$\kappa_{X,\tau}$ を階数 $n$ で読んだ図形（階数 $n_{j+1}$ で読むと、第 $n_j$ 行より下は空）。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{意味。}$s_\infty(\ell)$ は、テータ関数の $\ell$ 階の微分（jet）の大きさの対数の目安だった。重さがヤング図形 $\lambda$ の表現では、第 $i$ 行が、$\ell_i$ 階の微分に対応する。$s_\infty(\lambda)$ は、それを行について足したもので、\textbf{重さ $\lambda$ の jet の行列の大きさ}（の二乗の対数）の目安である（部品 2）。
+\item 中身は、箱の数に比例する項 $|\lambda|\log(M/\Omega)$ と、行の長さの階乗の積 $\log\prod_i\ell_i!$。同じ箱の数なら、長い行にまとまっているほど大きい。
+\end{itemize}
+
+\begin{definition}[行の主な長さと、余り]\label{sub:def:rowmain}
+\leanhead{\lean{rowMainLength}、\lean{rowSlack}}{New/UpperBound/Size/ChainSize.lean:30、New/UpperBound/Size/ChainSize.lean:36}
+$\tau \in \Phi$、$i \ge 0$ について
+\[
+  \ell^{\mathrm{main}}_{\tau,i} = \begin{cases} a & (i = 0,\ \tau \in \Phi_a) \\ 0 & (i = 0,\ \tau \notin \Phi_a) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k) \end{cases}
+  \qquad
+  \ell^{\mathrm{slack}}_{i} = \begin{cases} b + \lfloor a/x_1\rfloor + (\Delta/2)^2 & (i = 0) \\ (\Delta/2)^2 & (i > 0) \end{cases}
+\]
+\end{definition}
+
+\begin{lemma}[行の長さは、主な長さ $+$ 余り以下]\label{sub:lem:rowmain}
+\leanhead{\lean{diagramWeight_le_rowMainLength_add_rowSlack}}{New/UpperBound/Size/ChainSize.lean:42}
+$j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + \ell^{\mathrm{slack}}_{i}$。
+\end{lemma}
+実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$ は、$w(\tau)$ より少し大きい。その差と、第 $0$ 行に乗っている $w(\tau)$ の分（$\le b + \lfloor a/x_1\rfloor$）が、余りである。
+
+\begin{lemma}[図形の大きさの勘定]\label{sub:thm:rows}
+\leanhead{\lean{sum_rowSizeSum_le}}{New/UpperBound/Size/ChainSize.lean:165}
+\[
+  \sum_{j < m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
+\]
+\end{lemma}
+\textbf{左辺と右辺の差は、三つ}（証明の本文の注釈による）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{余りの箱を、誤差に入れる。}補題~\ref{sub:lem:rowmain} で $s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + 25\log b\cdot\ell^{\mathrm{slack}}_i$（余りの箱一つにつき、大きさは高々 $25\log b$ 増える）。
+\item \textbf{第 $k$ 行より下を、誤差に入れる。}主な長さが $0$ で、余りだけである。1 と合わせて、すべての $j$、$\tau$、$i$ について足しても $\tfrac12 fa(\log b)^3$ 以下。
+\item \textbf{短い行を、$k - 1$ 本でなく $k$ 本と数える。}主な長さが $w(\tau)$ の行は、第 $1$ 行から第 $k - 1$ 行の $k - 1$ 本である。$s_\infty \ge 0$ なので、$k$ 本と数えても、上からの評価として正しい。第 $0$ 行にも、実際には長さ $w(\tau)$ 程度の分が乗っている（それは、1 で余りの側に入れた）ので、重さ $w(\tau)$ 程度の行は、実質 $k$ 本ある。
+\end{enumerate}
+
+使うのは、列の本数の式（定義~\ref{sub:def:forms} (2)）と、$s_\infty$ の定義と、データの大小関係だけである。テータ持ち上げは出てこない。
+
 \begin{definition}[レベル、源の保型形式、分岐、整]\label{def:forms}
 \leanhead{\lean{levelX}、\lean{SourceForm}、\lean{scalingGenerator}、\lean{ramifiedSourceProjection}、\lean{RamifiedSourceForm}、\lean{weylGauge}、\lean{integralRamified}}{New/AutomorphicForm/Levels/SourceLevel.lean:40、New/AutomorphicForm/SourceForms.lean:33、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:216、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:325、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:371、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138、New/AutomorphicForm/RamifiedSourceForms/Integrality.lean:32}
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -331,14 +382,14 @@ $\|\xi\|_{\iota,g}$ & ベクトルの $p$ 進の大きさ（ゲージ） & 座�
 
 \noindent\textbf{この章の Lean のファイル}（\textsf{New} の下。印 \texttt{snap-20261202-3}）。
 \begin{itemize}[leftmargin=*,nosep]
-\item \src{New/UpperBound/Size/ChainSize.lean}：\textbf{この章のゴールのファイル。}行の大きさの和、部品 2、サブゴール、行の主な長さと余り、部品 3、行の勘定を入れた形。
+\item \src{New/UpperBound/Size/ChainSize.lean}：\textbf{この章のゴールのファイル。}部品 2、サブゴール、行の勘定を入れた形。図形の大きさ $S_j$ と、その勘定（補題~\ref{sub:thm:rows}）も、いまはこのファイルにある（ヤング図形のまとまりへ移す依頼を出してある）。
 \item \src{New/ThetaLift/ColumnLiftData.lean}：定義（一本の持ち上げの核、平行移動、反復持ち上げ、弱い係数）と、部品 1。
 \item \src{New/ThetaLift/LiftChains.lean}：持ち上げの列の一般の定義（核の行列の積、類の代表）。
 \item \src{New/AutomorphicForm/ClassCounts/ClassNumberBounds.lean}：類の数の評価。
 \item 空間、ヤング図形、保型形式（1 章の定義）：\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/YoungDiagram/Weights.lean}、\src{New/AutomorphicForm/SourceForms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}。
 \end{itemize}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。部品 3（行の勘定）は、定義と、証明の注釈を読んだ。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。図形の大きさの勘定（補題~\ref{sub:thm:rows}）は、定義と、証明の本文を読んだ。}}
 
 \begin{figure}[ht]
 \centering
@@ -404,23 +455,17 @@ $\mathrm{Ch}^{\mathrm{w}} = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜
 
 \subsection{サブゴールの定理}
 
-$j < m$ について、持ち上げ $X_j \to X_{j+1}$ の\textbf{行の大きさの和}を
-\[
-  R_j \;=\; \sum_{\tau \in \Phi}\ \sum_{i < n_j}s_\infty\bigl(\ell_{\tau,i}(n_{j+1})\bigr),\qquad R = \sum_{j < m}R_j
-\]
-と置く（$\ell_{\tau,i}(n)$ は、定義~\ref{sub:def:forms} (2) の行の長さ）。
-
 \begin{theorem}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
 \leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:211、New/UpperBound/Size/ChainSize.lean:86}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
-  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + R + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\quad(\forall\,g_m \in G_m) .
+  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\quad(\forall\,g_m \in G_m) .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{言っていること}：値が小さい保型形式を、上の列で $m$ 回持ち上げると、値の大きさ（の二乗の対数）は、高々、行の大きさの和 $R$ と、小さい項だけ増える。
-\item $R$ は、$m$ 本の持ち上げの、すべての素点の、すべての行（持ち上げ $j$ では $n_j$ 本）の大きさ $s_\infty(\text{行の長さ})$ を、そのまま足したもの。式で書けている量だが、項が多く、大きさは一目では分からない。それを見やすい式で抑えるのが、\ref{sub:sec:rows} の行の勘定である。
-\item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$R$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
+\item \textbf{言っていること}：値が小さい保型形式を、上の列で $m$ 回持ち上げると、値の大きさ（の二乗の対数）は、高々、持ち上げごとの図形の大きさ $S_j$（定義~\ref{def:diagramsize}）の和と、小さい項だけ増える。
+\item $S_j$ は、持ち上げ $X_j \to X_{j+1}$ の重さの図形の、すべての行の大きさを足したもの。式で書けている量だが、項が多い。それを、長い行と短い行だけの式で抑えるのが、補題~\ref{sub:thm:rows}（図形の大きさの勘定）である。
+\item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
 \item 誤差の項 $2(m\,x^{30} + x^{60} + m\,x^{50})$ は、類の数（$x^{30}$）、係数の大きさ（$x^{60}$）、行列一つごとの定数（$x^{50}$）から来る。
 \end{itemize}
 
@@ -449,7 +494,7 @@ $\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ が定義~\ref{sub:def:weak} の (d) を�
 \leanhead{\lean{sqrt_weylNormSq_jetMap_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:99、New/UpperBound/Size/ChainSize.lean:86}
 $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$、$g \in G_j$、$g' \in G_{j+1}$、$\xi \in V_j$ について
 \[
-  \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp\Bigl(x^{50} + \tfrac12 R_j\Bigr)\cdot\|\sigma(\xi)\| .
+  \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp\bigl(x^{50} + \tfrac12 S_j\bigr)\cdot\|\sigma(\xi)\| .
 \]
 \end{theorem}
 
@@ -457,47 +502,16 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \begin{enumerate}[leftmargin=*]
 \item \textbf{項一つ。}部品 1 の和の項に、部品 2 を $m$ 回当て、仮定 $\|\sigma(\varphi(g_{c_0}))\| \le e^{B/2}$ を使う：
 \[
-  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12 R + \tfrac12 B\bigr) .
+  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr) .
 \]
 \item \textbf{項の数と係数。}$\prod_{j<m}\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）、$\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))| \le \exp(x^{60})$（弱い係数の条件 (c)）。三角不等式で
 \[
-  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12 R + \tfrac12 B\bigr) .\qedhere
+  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr) .\qedhere
 \]
 \end{enumerate}
 \end{proof}
 
-\subsection{サブゴールの後：行の勘定}\label{sub:sec:rows}
-
-サブゴールの右辺の $R$ を、見やすい式で抑える。ここで初めて、ヤング図形 $\kappa_X$ の形を使う。テータ持ち上げは出てこない。
-
-\begin{definition}[行の主な長さと、余り]\label{sub:def:rowmain}
-\leanhead{\lean{rowMainLength}、\lean{rowSlack}}{New/UpperBound/Size/ChainSize.lean:30、New/UpperBound/Size/ChainSize.lean:36}
-$\tau \in \Phi$、$i \ge 0$ について
-\[
-  \ell^{\mathrm{main}}_{\tau,i} = \begin{cases} a & (i = 0,\ \tau \in \Phi_a) \\ 0 & (i = 0,\ \tau \notin \Phi_a) \\ w(\tau) & (0 < i < k) \\ 0 & (i \ge k) \end{cases}
-  \qquad
-  \ell^{\mathrm{slack}}_{i} = \begin{cases} b + \lfloor a/x_1\rfloor + (\Delta/2)^2 & (i = 0) \\ (\Delta/2)^2 & (i > 0) \end{cases}
-\]
-\end{definition}
-
-\begin{lemma}[行の長さは、主な長さ $+$ 余り以下]\label{sub:lem:rowmain}
-\leanhead{\lean{diagramWeight_le_rowMainLength_add_rowSlack}}{New/UpperBound/Size/ChainSize.lean:42}
-$j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + \ell^{\mathrm{slack}}_{i}$。
-\end{lemma}
-実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$ は、$w(\tau)$ より少し大きい。その差と、第 $0$ 行に乗っている $w(\tau)$ の分（$\le b + \lfloor a/x_1\rfloor$）が、余りである。
-
-\begin{theorem}[部品 3：行の長さの勘定]\label{sub:thm:rows}
-\leanhead{\lean{sum_rowSizeSum_le}}{New/UpperBound/Size/ChainSize.lean:165}
-\[
-  R \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
-\]
-\end{theorem}
-\textbf{左辺と右辺の差は、三つ}（証明の本文の注釈による）。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{余りの箱を、誤差に入れる。}補題~\ref{sub:lem:rowmain} で $s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + 25\log b\cdot\ell^{\mathrm{slack}}_i$（余りの箱一つにつき、大きさは高々 $25\log b$ 増える）。
-\item \textbf{第 $k$ 行より下を、誤差に入れる。}主な長さが $0$ で、余りだけである。1 と合わせて、すべての $j$、$\tau$、$i$ について足しても $\tfrac12 fa(\log b)^3$ 以下。
-\item \textbf{短い行を、$k - 1$ 本でなく $k$ 本と数える。}主な長さが $w(\tau)$ の行は、第 $1$ 行から第 $k - 1$ 行の $k - 1$ 本である。$s_\infty \ge 0$ なので、$k$ 本と数えても、上からの評価として正しい。第 $0$ 行にも、実際には長さ $w(\tau)$ 程度の分が乗っている（それは、1 で余りの側に入れた）ので、重さ $w(\tau)$ 程度の行は、実質 $k$ 本ある。
-\end{enumerate}
+\subsection{サブゴールの後：行の勘定を入れた形}\label{sub:sec:rowsB}
 
 \begin{theorem}[行の勘定を入れた形：長い行と短い行]\label{sub:thm:goal}
 \leanhead{\lean{weylNormSq_chainCombination_le_chainSize}、\lean{chainSize}}{New/UpperBound/Size/ChainSize.lean:268、New/UpperBound/Size/ChainSize.lean:93}
@@ -507,11 +521,11 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の証明の本文を読んだ）]
-サブゴール（定理~\ref{sub:thm:goalA}）の右辺の $R$ を、部品 3 で抑える。$2(m\,x^{30} + x^{60} + m\,x^{50}) \le \tfrac12 fa(\log b)^3$（尺度の大小関係。$a = xb$）。
+サブゴール（定理~\ref{sub:thm:goalA}）の右辺の $\sum_{j<m}S_j$ を、補題~\ref{sub:thm:rows} で抑える。$2(m\,x^{30} + x^{60} + m\,x^{50}) \le \tfrac12 fa(\log b)^3$（尺度の大小関係。$a = xb$）。
 \end{proof}
 \begin{itemize}[leftmargin=*]
 \item 右辺は、主な行だけの和：持ち上げ一本につき、a-place ごとに長さ $a$ の長い行一本と、素点ごとに長さ $w(\tau)$ の短い行 $k$ 本。主不等式の主項 main の中の $k$ と $s_\infty(w(\tau))$ が、この形で現れる。
-\item \textbf{この定理は、Lean の証明の先では使われていない。}次の段（定理~\ref{sub:thm:goal2}）は、サブゴールと部品 3 を別々に引く。この定理は、誤差を先に $fa(\log b)^3$ と丸めてあるので、これを引くと、次の段の誤差が $fa(\log b)^3$ に収まらなくなる（$2fa(\log b)^3$ なら収まり、定理 A(a) は同じ主張で出る）。この定理を使う流れにするかどうかは、決めていない。
+\item \textbf{この定理は、Lean の証明の先では使われていない。}次の段（定理~\ref{sub:thm:goal2}）は、サブゴールと補題~\ref{sub:thm:rows} を別々に引く。この定理は、誤差を先に $fa(\log b)^3$ と丸めてあるので、これを引くと、次の段の誤差が $fa(\log b)^3$ に収まらなくなる（$2fa(\log b)^3$ なら収まり、定理 A(a) は同じ主張で出る）。この定理を使う流れにするかどうかは、決めていない。
 \end{itemize}
 
 \section{サブゴールから定理 A(a) へ}\label{sec:connect}
@@ -638,7 +652,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
-サブゴール（定理~\ref{sub:thm:goalA}。$g_m = \mathrm{diag}(h, 1)$）に、定理~\ref{sub:thm:restrict}、部品 3、補題~\ref{lem:numbers} (3) を合わせる。誤差は、部品 3 の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
+サブゴール（定理~\ref{sub:thm:goalA}。$g_m = \mathrm{diag}(h, 1)$）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}

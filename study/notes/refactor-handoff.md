@@ -701,6 +701,17 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 - 確かめたこと（印 snap-20261202-3。宣言の依存の閉包）：7 つとも、New の中で使うのは Setting と NumberTheory の宣言だけ（`chainSize_sub_le`：Setting 149、NumberTheory 58、ほかは、この 7 つの中）。ビルドはしていない。
 - 候補 90 の 10 番で「`PrimeSumChainBounds` と `CompositeLiftSize` を一つのファイルに」と頼んだのを、中身を読んで改める形になる。
 
+### 依頼：ヤング図形の大きさと、その勘定を、YoungDiagram へ（候補 96。2026-12-02、人が決めた。候補 95 と一緒でよい）
+
+**目的**：`UpperBound/Size/ChainSize.lean` の中の、行の大きさの和（`rowSizeSum`）と、その勘定（`sum_rowSizeSum_le`）は、ヤング図形の列の本数と、数の足し算だけで書ける。テータ持ち上げも保型形式も出てこない。利用者：「R の定義自体は、ヤング図形と数の足し算で書ける。それなら、ヤング図形の方に置く」。移動と import の付け替えだけ。
+
+- 動かす宣言（`ChainSize.lean` から）：`rowMainLength`、`rowSlack`、`diagramWeight_le_rowMainLength_add_rowSlack`、`rowMainLength_add_rowSlack_le`、`rowSizeSum`、`jetSize_zero`、`sum_range_jetSize_add_eq`、`sum_rowSizeSum_le`。
+- 一緒に動かす：`cast_diagramWeight_columnCount`（いま `ThetaLift/ColumnLiftData.lean`。「階数 n_{j+1} で読んだ図形の行の長さは `liftDiagram`」という、ヤング図形だけの補題。使うのは `ChainSize` だけで、YoungDiagram までの宣言で書ける）。これを下ろさないと、上の二つ（`diagramWeight_le_…`、`sum_rowSizeSum_le`）が ThetaLift の層に残る。
+- 行き先：`YoungDiagram`（`Weights` の隣。新しいファイル一つがよい）。`sum_rowSizeSum_le` は `chainSize` を使うので、候補 95（`chainSize` を NumberTheory へ）の後か、同時に。
+- できあがり：`ChainSize.lean` に残るのは、`sqrt_weylNormSq_jetMap_le`（行列一つの大きさ）、`weylNormSq_chainCombination_le`（サブゴール）、`weylNormSq_chainCombination_le_chainSize`（行の勘定を入れた形）の三つ。
+- 確かめたこと（印 snap-20261202-3。宣言の依存の閉包）：`cast_diagramWeight_columnCount` を一緒に下ろせば、9 つとも、YoungDiagram までの宣言（と、候補 95 で下りる `chainSize`）だけで書ける。ビルドはしていない。
+- **名前について（記録だけ。今回は付け替えない）**：`rowSizeSum j` は、「持ち上げ j の重さのヤング図形の、jet の大きさ」＝ Σ_τ Σ_行 `jetSize`(行の長さ) で、文書では「図形の大きさ S_j」と呼ぶことにした。`rowSizeSum`、`chainSize`、`rowMainLength`、`rowSlack` は、主張の数学（図形の大きさ、主な行の大きさの和、行の主な長さ、余り）と名前が合っているかを、名前の見直しの時に見てほしい。図形 λ についての一般の定義 s_∞(λ) = Σ_i s_∞(ℓ_i) を置き、`rowSizeSum` をそれで書く、という形もありうる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
