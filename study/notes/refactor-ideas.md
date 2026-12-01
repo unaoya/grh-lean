@@ -897,3 +897,13 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - できあがり：Seesaw、Size、Divisibility が互いに読まない。共通の宣言は約 25。`ShortColumns` に残るのは A(a) だけの「値が短い形式が張る」5 宣言。
 - 確かめていないこと：ビルド。import を消せるかは、宣言の依存から見ただけ（記法や属性だけを使う import は見えない）。
 - 2026-12-02：人が決めた。共通の宣言（数え直すと 26）は、UpperBound の中の共通のフォルダでなく、基礎のまとまり（NumberTheory、YoungDiagram、AutomorphicForm、ThetaLift）へ下ろす。26 宣言とも、UpperBound のほかの宣言を使わず、行き先の層で書けることを依存のデータで確かめた。依頼を出した（`refactor-handoff.md`）。
+
+## 2026-12-02 の追記：候補 91（Seesaw の一般論を、UpperBound から出す）
+
+印 snap-20261202-1 で、Seesaw の 14 ファイルの 464 宣言を、宣言の単位で、推移的に調べた（各宣言の閉包を取り、その中の New の宣言の層の最大を「下ろせる一番下の層」とした。表は `study/notes/layout-seesaw.tsv`）。依頼はまだ出していない。
+
+- 9 ファイル（StandardLines、Sandwich、Frequency、GluedLevel、IntegralAsCosetSum、EdgePairEvaluation、NeighbourLattice、NeighbourVacuum、AdmissibleEvaluation）の 330 宣言のうち、データ D に（推移的に）依るのは、EdgePairEvaluation の 12 だけ。
+- 残り 318 の、下ろせる一番下の層：Lib だけ 215、Setting 1、NumberTheory 62、Lattice 28、YoungDiagram 3、AutomorphicForm 2、ThetaLift 19。
+- ファイルごとの上限：Frequency・IntegralAsCosetSum は Lib だけ。StandardLines・Sandwich・GluedLevel は Lattice。EdgePairEvaluation（一般の部分）・NeighbourLattice・NeighbourVacuum・AdmissibleEvaluation は ThetaLift。
+- D に依る 5 ファイル（LevelIdeles、UnfoldingStages、WeightedLevelClasses、GoodDatum、SeesawIdentity）も、層としては ThetaLift まで（SeesawIdentity の 5 宣言だけ PoincareMap）。Seesaw の外の UpperBound への依存は、候補 90 で下ろす宣言だけ。
+- 案：次数付きの格子の 4 ファイルを Lattice へ（`Lattice/GradedLattices` がもうある）、IntegralAsCosetSum を AutomorphicForm へ、辺の対と隣の格子の 4 ファイル（EdgePairEvaluation は D に依らない部分）を ThetaLift へ。Seesaw に残るのは D に依る 5 ファイルと、EdgePairEvaluation の 12 宣言。第二段では、Lib だけで書ける 215 宣言を Lib に入れるかを考える。

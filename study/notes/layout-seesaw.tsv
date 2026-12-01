@@ -1,0 +1,465 @@
+宣言名	ファイル	種類	下ろせる一番下の層（推移的な依存から）	データ D に（推移的に）依るか
+New.Grading.SpansLattice.stringLineValue	StandardLines	def	Lib だけ	
+New.gradedLatticeBasis_mulVec_apply_inr	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.localPoleQuotient	StandardLines	def	Lib だけ	
+New.Grading.SpansLattice.localPoleQuotient_spec	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.map_stringMapFin_latticePlus	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.odd_of_notMem_latticeMinus	StandardLines	thm	Lattice	
+New.odd_of_eq_rev	StandardLines	thm	Lib だけ	
+New.Grading.SpansLattice.mem_lattice_iff	StandardLines	thm	Lattice	
+New.lineIdele_divStar_pow	StandardLines	thm	Lib だけ	
+New.powerIdele_eq_mul	StandardLines	thm	Lib だけ	
+New.Seesaw.IsSplitSquarefree.algebraMap_mem_Ô	StandardLines	thm	NumberTheory	
+New.gradedLatticeBasis_mulVec_apply_inl	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.mem_latticePlus_iff	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.mem_stringPoles	StandardLines	thm	Lib だけ	
+New.Seesaw.IsSplitSquarefree.v_algebraMap	StandardLines	thm	NumberTheory	
+New.Grading.SpansLattice.stringPoles	StandardLines	def	Lib だけ	
+New.Grading.SpansLattice.isGraded	StandardLines	thm	Lattice	
+New.Grading.lineIdele_inv_mul_stringSum_mem_iff	StandardLines	thm	Lib だけ	
+New.gradedBasisCoords_eq_of_mulVec	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.gradedBasisCoords_spec	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.mem_latticeMinus_iff	StandardLines	thm	Lattice	
+New.toUnits_divStar_pow	StandardLines	thm	Lib だけ	
+New.Grading.SpansLattice.stringPoles_nonempty	StandardLines	thm	Lattice	
+New.Grading.SpansLattice.odd_and_exists_place_of_notMem_latticeMinus	StandardLines	thm	Lattice	
+New.powerIdele	StandardLines	def	Lib だけ	
+New.powerIdele_mul_zpow	StandardLines	thm	Lib だけ	
+New.eq_rev_iff	StandardLines	thm	Lib だけ	
+New.lineIdele	StandardLines	def	Lib だけ	
+New.eq_of_eq_rev	StandardLines	thm	Lib だけ	
+New.Grading.SpansLattice.stringSum_mem_latticeMinus_iff	StandardLines	thm	Lattice	
+New.gradedBasisCoords	StandardLines	def	Lib だけ	
+New.Grading.SpansLattice.stringSum_mem_latticePlus_iff	StandardLines	thm	Lattice	
+New.Grading.HasBoundedOrbit.of_forall	Sandwich	thm	Lib だけ	
+New.Grading.latticeSplitsAt_of_generates	Sandwich	thm	Lib だけ	
+New.Grading.SpansLattice.hasBoundedOrbit_zero	Sandwich	thm	Lattice	
+New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt	Sandwich	thm	Lattice	
+New.Grading.LatticeSplitsAt.conj_scalarFin_mem	Sandwich	thm	Lib だけ	
+New.Grading.smul_latticeMinus_le_of_map_latticePlus	Sandwich	thm	Lib だけ	
+New.Grading.LatticeSplitsAt.conj	Sandwich	thm	Lib だけ	
+New.Grading.LatticeSplitsAt	Sandwich	def	Lib だけ	
+New.Grading.inclXFin_scalarFin_mulVec	Sandwich	thm	Lib だけ	
+New.Grading.LatticeSplitsAt.idem_smul_sub_stringProj_mem	Sandwich	thm	Lib だけ	
+New.Grading.inclXFin_scalarFin_map_evalAt	Sandwich	thm	Lib だけ	
+New.Grading.xFin_mulVec_finCoord_homAtPoint_sub	Frequency	thm	Lib だけ	
+New.Space.Splitting.conjTranspose_isotropicBasisFin	Frequency	thm	Lib だけ	
+New.Grading.stringProj_stringMapFin	Frequency	thm	Lib だけ	
+New.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap	Frequency	thm	Lib だけ	
+New.Grading.stringMapLatticeMatrix	Frequency	def	Lib だけ	
+New.Grading.stringMap_eq_zero_of_gradeOf_ne	Frequency	thm	Lib だけ	
+New.Grading.stringMapFin_stringProj	Frequency	thm	Lib だけ	
+New.Grading.IsGraded.mulVec_mem_of_homogeneous	Frequency	thm	Lib だけ	
+New.Grading.zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero	Frequency	thm	Lib だけ	
+New.Grading.hasDegreeGe_zero_ratCoordMatrixFin	Frequency	thm	Lib だけ	
+New.Grading.hasDegreeGe_zero_mul_mul_sub	Frequency	thm	Lib だけ	
+New.Grading.smul_map_stringMapFin_latticePlus_le	Frequency	thm	Lib だけ	
+New.Grading.inclXFin_mem_stdLevel	GluedLevel	thm	Lattice	
+New.Grading.inclXFin_mem_levelOf	GluedLevel	thm	Lattice	
+New.Grading.gluedFrameRows_spec	GluedLevel	thm	Lattice	
+New.Grading.gluedFrameRows	GluedLevel	def	Lattice	
+New.mem_levelOf_bot	GluedLevel	thm	Lib だけ	
+New.Seesaw.measure_union_cosets	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.integral_quotMeasure_eq_integral_withDensity	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverMultiplicity	IntegralAsCosetSum	def	Lib だけ	
+New.Seesaw.integral_indicator_smul_quotient	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverMultiplicity_eq_index_stabilizer	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverMultiplicity_smul	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.lintegral_besselGroup_cutoff_mul	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverCut	IntegralAsCosetSum	def	Lib だけ	
+New.Grading.cutIntegral_spec	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverCut_spec	IntegralAsCosetSum	thm	Lib だけ	
+New.Grading.cutIntegral	IntegralAsCosetSum	def	Lib だけ	
+New.Seesaw.divisorPowerExponent	IntegralAsCosetSum	def	Lib だけ	
+New.Seesaw.index_dvd_explicit_pow_of_pow_mem	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.stabilizerIndex_dvd_explicit_pow	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverCutSet	IntegralAsCosetSum	def	Lib だけ	
+New.Seesaw.integral_withDensity_mul_eq_mul	IntegralAsCosetSum	thm	Lib だけ	
+New.Grading.cutHaar	IntegralAsCosetSum	def	Lib だけ	
+New.Seesaw.lintegral_indicator_inv_coverMultiplicity	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.divisorPowerExponent_spec	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.coverCutSet_finite	IntegralAsCosetSum	thm	Lib だけ	
+New.Seesaw.omegaVacuumScale	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart.hom	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.zeroTerm_splitting_tripleWeil	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFinVacuumComponents_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.arrowTensor_finEval	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.zeroTerm_hom_omega	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.HasConsecutiveStrings.length_middle	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.adaptedFrame_card_eq	EdgePairEvaluation	thm	Lib だけ	
+New.Data.lastGrading	EdgePairEvaluation	def	ThetaLift	依る
+New.Seesaw.DoubleLiftData	EdgePairEvaluation	inductive	Lib だけ	
+New.Seesaw.zeroTermFinAt	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.mem_zeroTermLattice_iff	EdgePairEvaluation	thm	Lib だけ	
+New.Data.lastPairPoint	EdgePairEvaluation	def	ThetaLift	依る
+New.Seesaw.vacuumShiftPhase	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinAt_mem_finitePart	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.relIndex_map_stdLattice_ne_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFinAtLatticeComponent_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Data.pairAmbientNumber	EdgePairEvaluation	def	YoungDiagram	依る
+New.Seesaw.ratCoordMatrix_sum	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.stackedStringMap_apply	EdgePairEvaluation	thm	Lib だけ	
+New.Space.Splitting.isotropicBasisFin	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart	EdgePairEvaluation	inductive	Lib だけ	
+New.Seesaw.sumIndexNumber	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermVacuumScale_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.card_pos_eq_card_neg	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.mem_range_index	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.adaptedZeroTermCorrection	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart.index	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.inclX_mul_stringMap_mul_inclX_inv	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.lastDoubleLift	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.homZeroPart	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.finEval	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.finHeisenbergOp_zeroTermFin_vacElem	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFinAt_eq	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.even_length_middle	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermLattice_eq_map_of_intFrame	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.intertwines	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.gradeOne	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.embX	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinVacuumPhase_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFin_vacElem_ne_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Data.middlePairData	EdgePairEvaluation	def	AutomorphicForm	依る
+New.Seesaw.mem_map_stdLattice_iff_selfDualAddChar	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.evaluationPoint	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinVacuumPhase	EdgePairEvaluation	def	Lib だけ	
+New.Data.xCoordinateNumber	EdgePairEvaluation	def	YoungDiagram	依る
+New.Seesaw.HasConsecutiveStrings	EdgePairEvaluation	inductive	Lib だけ	
+New.Data.lastPairData	EdgePairEvaluation	def	ThetaLift	依る
+New.Seesaw.HasConsecutiveStrings.length_last	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.finFrameVector_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.det_embX	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.mem_zeroTermLattice_iff_selfDualAddChar	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermAt_rho_integrated_eq	EdgePairEvaluation	thm	Lib だけ	
+New.Data.residueMatrixCount	EdgePairEvaluation	def	Setting	依る
+New.Seesaw.GradeZeroPart.inv_J_apply_eq_zero_of_pos	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.map_stdLattice_le_zeroTermLattice	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.incl	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.finHeisenbergOp_add_vacElem_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.J_eq_zero_of_add_ne_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.conjTranspose_mulVec_iFin_add_isotropicBasisFin	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.orderedZeroTermPoint_isAdapted	EdgePairEvaluation	thm	Lib だけ	
+New.Data.doubleLiftEvalY	EdgePairEvaluation	def	ThetaLift	依る
+New.Seesaw.zeroTermRealFactor	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart.incl_eq_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.HasConsecutiveStrings.c_eq	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.adaptedFrame_negCount_eq	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermVacuumScale	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinAt_omega_vacElem_ne_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.zeroPart	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.stackedStringMapFin	EdgePairEvaluation	def	Lib だけ	
+New.Space.Splitting.iFin	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.splitting	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinVacuumComponents	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.productIndexNumber	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.even_card_add	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermLattice_eq_map_of_le	EdgePairEvaluation	thm	Lib だけ	
+New.Data.yCoordinateNumber	EdgePairEvaluation	def	YoungDiagram	依る
+New.Seesaw.DoubleLiftData.toHasConsecutiveStrings	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.HasConsecutiveStrings.odd_length	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermLattice	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.zeroTermFinAt_finHeisenbergOp_finFrameVector	EdgePairEvaluation	thm	Lib だけ	
+New.Data.middlePairPoint	EdgePairEvaluation	def	AutomorphicForm	依る
+New.Seesaw.GradeZeroPart.gram_incl	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFinLatticeComponent	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart.grade_add_eq_zero	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.even_gradeOf	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.omegaVacuumScale_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.orderedZeroTermPoint	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.GradeZeroPart.splitting	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.isIntMatrix_iFin_mul_add_adaptedZeroTermCorrection	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.stackedStringMap	EdgePairEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.finEval_arrowProduct_equivariant	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.zeroTermFin_finHeisenbergOp_add_spec	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.GradeZeroPart.proj_pos_mul_J	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.middleDoubleLift	EdgePairEvaluation	def	Lib だけ	
+New.Data.evaluatedDatum	EdgePairEvaluation	def	ThetaLift	依る
+New.Data.translatedPointDatumY	EdgePairEvaluation	def	ThetaLift	依る
+New.Seesaw.DoubleLiftData.evaluationPoint_isAdapted	EdgePairEvaluation	thm	Lib だけ	
+New.Seesaw.neighbourCoeff_apply_of_notMem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.instFintypeAwayLatticeQuotient	NeighbourLattice	def	NumberTheory	
+New.Seesaw.neighbourResidues	NeighbourLattice	def	NumberTheory	
+New.Seesaw.IsScalingAtM.apply_mul_star_eq_one	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM	NeighbourLattice	inductive	Lib だけ	
+New.Seesaw.neighbourCoeff	NeighbourLattice	def	Lib だけ	
+New.Seesaw.PairIndex.lastTarget	NeighbourLattice	def	Lib だけ	
+New.Seesaw.star_neighbourAxis_dotProduct_self	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.scalingUnitary	NeighbourLattice	def	Lib だけ	
+New.Seesaw.coe_neighbourUnitary	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsScalingAtM.selfOrConj_mul_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.idem_conjClosure_mul_neighbourCoeff	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.star_mul_star_inv	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.coe_kroneckerOne	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.awayLattice	NeighbourLattice	def	NumberTheory	
+New.Seesaw.commute_neighbourMatrix_diagonal	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourUnitary	NeighbourLattice	def	NumberTheory	
+New.Seesaw.neighbourAxis	NeighbourLattice	def	Lib だけ	
+New.Seesaw.IsScalingAtM.eq_one_or_eq	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.mulVec_mem_vanishingAbove	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.mem_vanishingAbove	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourMatrix	NeighbourLattice	def	Lib だけ	
+New.Seesaw.neighbourCoeff_sub_lastSource	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourLattice	NeighbourLattice	def	NumberTheory	
+New.Seesaw.star_neighbourAxis_dotProduct	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.star_idem_mul_star_residueOverN	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsNeighbourVector.mul_coeff	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourTranslationResidue	NeighbourLattice	def	NumberTheory	
+New.Seesaw.star_one_add_neighbourScale_mul	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.awayRemainderClass	NeighbourLattice	def	NumberTheory	
+New.Seesaw.awayLattice_le_weightedTranslations	NeighbourLattice	thm	ThetaLift	
+New.Seesaw.IsNeighbourVector.sub_source_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.card_awayLatticeQuotient_dvd	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourCosetRep	NeighbourLattice	def	NumberTheory	
+New.Seesaw.PairIndex.lastSource	NeighbourLattice	def	Lib だけ	
+New.Seesaw.kroneckerOne	NeighbourLattice	def	Lib だけ	
+New.Seesaw.vanishingAbove	NeighbourLattice	def	Lib だけ	
+New.Seesaw.star_mul_neighbourScale_mem	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.latticeUnitary_smul	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.idem_mul_neighbour_add_translation_mem	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.starResidueClass_spec	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.selfOrConj	NeighbourLattice	def	Lib だけ	
+New.Seesaw.IsScalingAtM.apply_eq_one	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourMatrix_apply	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.mul_star_self_eq_one	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsNeighbourVector.star_mul_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsSplitSquarefree.one_sub_idem_mul_inv_mem	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.normNegOne_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.v_eq_one	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.coe_latticeUnitary	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsNeighbourVector.sub_target_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsSplitSquarefree.natCast_eq_mul_star	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.latticeUnitary	NeighbourLattice	def	NumberTheory	
+New.Seesaw.isNeighbourVector_col_neighbourMatrix	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourScale_apply_of_notMem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsNeighbourVector	NeighbourLattice	inductive	Lib だけ	
+New.Seesaw.IsNeighbourVector.mem_of_ne	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.latticeUnitary_smul_of_mem_vanishingAbove	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsScalingAtM.idem_mul_apply	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.mem_weightedTranslations	NeighbourLattice	thm	ThetaLift	
+New.Seesaw.neighbourScale	NeighbourLattice	def	Lib だけ	
+New.Seesaw.mem_neighbourLattice_iff_of_mem_vanishingAbove	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.starResidueClass	NeighbourLattice	def	NumberTheory	
+New.Seesaw.neighbourMatrix_apply_of_notMem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.idem_mul	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.star_idem_mul_self	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.star_mul_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourCosetRep_mem_neighbourLattice	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.AwayLatticeQuotient	NeighbourLattice	def	NumberTheory	
+New.Seesaw.sub_idem_smul_mem_vanishingAbove	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourMatrix_mulVec	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.star_idem_smul_neighbourTranslation	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsSplitSquarefree.mem_integralAdeles	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourCosetRep_spec	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsSplitSquarefree.isConjDisjoint	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.conjTranspose_mulVec_mem_weightedTranslations	NeighbourLattice	thm	ThetaLift	
+New.Seesaw.awayRemainder_mem	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.kroneckerOne_scalingUnitary_smul	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.star_idem_mul	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.idem_conjClosure_smul_neighbourTranslation	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.star_mem_weightedTranslations	NeighbourLattice	thm	ThetaLift	
+New.Seesaw.PairIndex	NeighbourLattice	def	Lib だけ	
+New.Seesaw.neighbourTranslationResidue_spec	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.star_idem_mul_neighbour_add_translation	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourAxis_mem	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.neighbourResidues_spec	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.conjTranspose_mul_one_add_smul_vecMulVec	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.IsScalingAtM.star_idem_mul_apply	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.kroneckerOne_smul	NeighbourLattice	thm	Lib だけ	
+New.Seesaw.star_normNegOne_mul_neighbourCoeff_sub_lastTarget	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourTranslation	NeighbourLattice	def	NumberTheory	
+New.Seesaw.mul_neighbourCoeff	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.neighbourTranslation_mem_neighbourLattice	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.IsSplitSquarefree.star_mem_integralAdeles	NeighbourLattice	thm	NumberTheory	
+New.Seesaw.translationAwayPhase	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.neighbourFirstTranslation	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.translationAtPlaces	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.finHeisenbergOp_comm_neighbourTranslation	NeighbourVacuum	thm	NumberTheory	
+New.Seesaw.finHeisenbergOp_neighbourTranslation_add	NeighbourVacuum	thm	NumberTheory	
+New.Seesaw.translationAway	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.IsAdmissibleEval	NeighbourVacuum	def	ThetaLift	
+New.Seesaw.isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep	NeighbourVacuum	thm	ThetaLift	
+New.Seesaw.finHeisenbergOp_vacElem_eq_smul_arrowTensor	NeighbourVacuum	thm	Lib だけ	
+New.Seesaw.neighbourSecondTranslation	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.neighbourTranslationPhase_spec	NeighbourVacuum	thm	ThetaLift	
+New.Seesaw.translationAway_spec	NeighbourVacuum	thm	ThetaLift	
+New.Seesaw.v_selfOrConj_eq_one	NeighbourVacuum	thm	Lib だけ	
+New.Seesaw.stdPairSpace	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.arrowTensor_tmul	NeighbourVacuum	thm	Lib だけ	
+New.Seesaw.gluedTranslate	NeighbourVacuum	def	ThetaLift	
+New.Seesaw.star_neighbourTranslation_dotProduct_eq_zero	NeighbourVacuum	thm	NumberTheory	
+New.Seesaw.semichar_eq_one_of_smul_eq	NeighbourVacuum	thm	NumberTheory	
+New.Seesaw.neighbourTranslationPhase	NeighbourVacuum	def	Lib だけ	
+New.Seesaw.arrowTensor_doubleLiftGluing	NeighbourVacuum	thm	ThetaLift	
+New.Seesaw.DoubleLiftData.planeCoeff	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.isIntMatrix_latticeLift	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.conjTranspose_iFin_mulVec_mem	AdmissibleEvaluation	thm	ThetaLift	
+New.Grading.gradeZeroRows	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.lastScaling	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.neighbourLift	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.flipScale	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.evalAt_liftVector_eq_zero	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.liftVector	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.isotropicCoeff	AdmissibleEvaluation	def	Lib だけ	
+New.Grading.isIntMatrix_gradeZeroRows	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.LiftsNeighbours	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.coe_flipScale	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.conjTranspose_latticeLift_mulVec_mem	AdmissibleEvaluation	thm	ThetaLift	
+New.Seesaw.DoubleLiftData.latticeLift_eq_latticeUnitary_add_isotropic	AdmissibleEvaluation	thm	NumberTheory	
+New.Seesaw.matchesDenominators_middleDoubleLift	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.liftsNeighbours_middleDoubleLift	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.neighbourVacuumSum	AdmissibleEvaluation	def	NumberTheory	
+New.Seesaw.DoubleLiftData.evalAt_neighbourLift_eq_zero	AdmissibleEvaluation	thm	NumberTheory	
+New.Seesaw.inv_xFin_flipSum	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.liftsNeighbours_lastDoubleLift	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.vacuumProjectionScale_spec	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.inv_xFin_flipSum_mulVec_mem_iff	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.finEvalVacuumPhase	AdmissibleEvaluation	def	NumberTheory	
+New.Seesaw.DoubleLiftData.finEvalVacuumPhase_spec	AdmissibleEvaluation	thm	NumberTheory	
+New.Seesaw.DoubleLiftData.latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec	AdmissibleEvaluation	thm	NumberTheory	
+New.Seesaw.matchesDenominators_lastDoubleLift	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.evaluationScale	AdmissibleEvaluation	def	NumberTheory	
+New.Seesaw.DoubleLiftData.MatchesDenominators	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.DoubleLiftData.latticeLift	AdmissibleEvaluation	def	Lib だけ	
+New.Seesaw.inv_xFin_mulVec_mem_of_spansLattice	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.zeroTermLattice_splitting_eq	AdmissibleEvaluation	thm	Lattice	
+New.Seesaw.DoubleLiftData.vacuumProjectionScale	AdmissibleEvaluation	def	NumberTheory	
+New.Grading.conjTranspose_gradeZeroRows	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.conjTranspose_latticeLift_mulVec_stackedStringMapFin	AdmissibleEvaluation	thm	Lib だけ	
+New.Seesaw.isAdmissibleEval_finEval	AdmissibleEvaluation	thm	ThetaLift	
+New.Data.v_gradingY_genericConst_eq_ideleA_mul_star	LevelIdeles	thm	AutomorphicForm	依る
+New.Data.v_chosenIdele	LevelIdeles	thm	NumberTheory	依る
+New.Data.spansLattice_gradingY	LevelIdeles	thm	AutomorphicForm	依る
+New.Data.v_alpha_mul_star_eq_ideleA_norm_mul_M	LevelIdeles	thm	NumberTheory	依る
+New.Data.absNorm_piM	LevelIdeles	thm	NumberTheory	依る
+New.Data.integral_unfoldStageOn	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.integral_theta_tripleWeil_eq_lift_comp	UnfoldingStages	thm	Lib だけ	
+New.Data.notMem_Q_of_mem_piNPlaces	UnfoldingStages	thm	NumberTheory	依る
+New.Data.unfoldStage_update	UnfoldingStages	thm	ThetaLift	依る
+New.Data.map_stringMapFin_latticePlus_gradingY	UnfoldingStages	thm	AutomorphicForm	依る
+New.Data.finHeisenbergOp_generator_smul_pointDatumY	UnfoldingStages	thm	ThetaLift	依る
+New.Data.exists_unfoldStage_eq_algFormCoeff	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.DoubleLiftData.doubleBesselMeanFactor_spec	UnfoldingStages	thm	Lib だけ	
+New.Data.unfoldStageOn	UnfoldingStages	def	ThetaLift	依る
+New.Seesaw.formAdjoint_fromRows	UnfoldingStages	thm	Lib だけ	
+New.Seesaw.DoubleLiftData.stackedDifference	UnfoldingStages	def	Lib だけ	
+New.Seesaw.integrable_algFormCoeff_mul_theta_tripleWeil	UnfoldingStages	thm	Lib だけ	
+New.Data.isEquivariant_unfoldStageOn	UnfoldingStages	thm	ThetaLift	依る
+New.Data.liftWeilFin_pointDatumY	UnfoldingStages	thm	ThetaLift	依る
+New.Data.unfoldStage	UnfoldingStages	def	ThetaLift	依る
+New.Data.fixesLeft_ratBessel_unfoldStage	UnfoldingStages	thm	ThetaLift	依る
+New.Data.unfoldStage_eq_zero_of_latticeSplitsAt	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.DoubleLiftData.zeroTerm_stackedStringMap_planes	UnfoldingStages	thm	Lib だけ	
+New.Seesaw.constTermAtStringMap_unipotent_mul_left	UnfoldingStages	thm	Lib だけ	
+New.Data.exists_unfoldStageOn_even_eq_sourceFn	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.DoubleLiftData.constTerm_mul_constTerm_eq_inv_mul_zeroTerm	UnfoldingStages	thm	Lib だけ	
+New.Data.map_evaluatedDatum_of_conj_mem	UnfoldingStages	thm	ThetaLift	依る
+New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn	UnfoldingStages	thm	ThetaLift	依る
+New.Data.twistIdele	UnfoldingStages	def	AutomorphicForm	依る
+New.Seesaw.DoubleLiftData.stackedPositiveCoords_spec	UnfoldingStages	thm	Lib だけ	
+New.Data.unfoldStageOn_update	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.constTermAtStringMap_unipotent_mul_right	UnfoldingStages	thm	Lib だけ	
+New.Data.movedDatum	UnfoldingStages	def	ThetaLift	依る
+New.Data.twistedPairWeil_movedDatum	UnfoldingStages	thm	ThetaLift	依る
+New.Data.unfoldStageOn_succ	UnfoldingStages	thm	ThetaLift	依る
+New.Data.doubleLiftEvalY_inclXFin	UnfoldingStages	thm	ThetaLift	依る
+New.Data.zeroTerm_eq_integrated	UnfoldingStages	thm	ThetaLift	依る
+New.Data.evaluatedDatum_out	UnfoldingStages	thm	ThetaLift	依る
+New.Data.inclXFin_mem_chosenLevel	UnfoldingStages	thm	AutomorphicForm	依る
+New.Seesaw.mul_constTermAtStringMap_unipotent_mul	UnfoldingStages	thm	Lib だけ	
+New.Seesaw.doubleBesselMeanFactor	UnfoldingStages	def	Lib だけ	
+New.Data.continuous_unfoldStage	UnfoldingStages	thm	ThetaLift	依る
+New.Data.constTermAtStringMap_movedDatum	UnfoldingStages	thm	ThetaLift	依る
+New.Data.liftWeilFin_translatedPointDatumY	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.DoubleLiftData.stackedPositiveCoords	UnfoldingStages	def	Lib だけ	
+New.Seesaw.arrowProduct_integrated_polyVector	UnfoldingStages	thm	Lib だけ	
+New.Data.unfoldStage_eq_zero_of_scalingGenerator	UnfoldingStages	thm	ThetaLift	依る
+New.Data.doubleLiftRealFactor	UnfoldingStages	def	ThetaLift	依る
+New.Data.hasLatticeBounds_of_unfoldStage_ne_zero	UnfoldingStages	thm	ThetaLift	依る
+New.Seesaw.formAdjoint_stackedStringMap_mul_stackedStringMap	UnfoldingStages	thm	Lib だけ	
+New.Data.valued_twistIdele	UnfoldingStages	thm	AutomorphicForm	依る
+New.Data.isStageCut_cutPoints	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.cutSum	WeightedLevelClasses	def	AutomorphicForm	依る
+New.Data.conjPow_mem_stdLevel	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.map_cutSum	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.cutMultiplicity_smul	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.cutMultiplicity	WeightedLevelClasses	def	AutomorphicForm	依る
+New.Data.conjCongruenceExponent	WeightedLevelClasses	def	YoungDiagram	依る
+New.Data.inclXFin_gradingY_mem_besselFin	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.mem_localLevel_of_mem_cutPoints	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.exists_conj_localCongruence_le	WeightedLevelClasses	thm	YoungDiagram	依る
+New.Data.cutSumAt_smul	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.card_le_residueMatrixCount	WeightedLevelClasses	thm	ThetaLift	依る
+New.Data.cutSum_comp_smul	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.isAdmissibleCombination_cutSum	WeightedLevelClasses	thm	ThetaLift	依る
+New.Data.cutSumAt	WeightedLevelClasses	def	AutomorphicForm	依る
+New.Data.IsStageCut.multiplicity_dvd_explicit_pow	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.IsStageCut.integral	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.smul_mem_cutPoints_iff	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.mk_mem_cutPoints_zero	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.IsStageCut.ne_zero_of_hasBoundedOrbit	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.cutMultiplicity_dvd_explicit_pow	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.lt_m_of_le	WeightedLevelClasses	thm	YoungDiagram	依る
+New.Data.cutPoints	WeightedLevelClasses	def	AutomorphicForm	依る
+New.Data.IsStageCut.mem_iff_smul_mem	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Data.IsStageCut	WeightedLevelClasses	inductive	AutomorphicForm	依る
+New.Data.isAdmissibleCombination_cutSumAt	WeightedLevelClasses	thm	ThetaLift	依る
+New.Data.exists_isStageCut	WeightedLevelClasses	thm	AutomorphicForm	依る
+New.Seesaw.arrowTranslation_spec	GoodDatum	thm	ThetaLift	
+New.Data.isScalingAtM_lastScaling	GoodDatum	thm	AutomorphicForm	依る
+New.Data.gluedVacuumScale_spec	GoodDatum	thm	JetEstimates	依る
+New.Seesaw.mulVec_mem_translations	GoodDatum	thm	ThetaLift	
+New.Data.evaluatedDatumScale	GoodDatum	def	ThetaLift	依る
+New.Data.chosenRatio_apply_of_N_mem	GoodDatum	thm	AutomorphicForm	依る
+New.Seesaw.arrowTranslation	GoodDatum	def	Lib だけ	
+New.Data.edgeVacuumScale	GoodDatum	def	ThetaFunction	依る
+New.Data.latticeScale_two_mul	GoodDatum	thm	AutomorphicForm	依る
+New.Seesaw.mem_translations_of_mem_stdLattice	GoodDatum	thm	ThetaLift	
+New.Data.chosenRatio	GoodDatum	def	NumberTheory	依る
+New.Seesaw.isAdmissibleCombination_weil_of_mem_localLevel	GoodDatum	thm	JetEstimates	
+New.Data.isAdmissibleCombination_pointDatumY	GoodDatum	thm	ThetaLift	依る
+New.Data.v_piM_eq_one_of_N_mem	GoodDatum	thm	AutomorphicForm	依る
+New.Data.isScalingAtM_of_eq_one_or_eq	GoodDatum	thm	AutomorphicForm	依る
+New.Data.flipScale_mul_divStar_ideleA	GoodDatum	thm	NumberTheory	依る
+New.Data.gluedVacuumScale	GoodDatum	def	ThetaLift	依る
+New.Seesaw.arrowTranslationPhase	GoodDatum	def	Lib だけ	
+New.Data.piM_mul_normQ_mem_ideal	GoodDatum	thm	AutomorphicForm	依る
+New.Data.isAdmissibleEval_doubleLiftEvalY	GoodDatum	thm	ThetaLift	依る
+New.Data.evaluatedDatumScale_spec	GoodDatum	thm	JetEstimates	依る
+New.Data.absNorm_pow_mul_card_dvd_residueMatrixCount_pow	GoodDatum	thm	ThetaLift	依る
+New.Data.isAdmissibleCombination_translatedPointDatumY	GoodDatum	thm	JetEstimates	依る
+New.Data.isScalingAtM_one	GoodDatum	thm	AutomorphicForm	依る
+New.Data.isAdmissibleCombination_arrowProduct_translatedPointDatumY	GoodDatum	thm	JetEstimates	依る
+New.Data.v_star_piM_mul_chosenRatio	GoodDatum	thm	NumberTheory	依る
+New.Data.chosenRatio_mul_star	GoodDatum	thm	NumberTheory	依る
+New.Data.lowerChainPoincareScale	SeesawIdentity	def	ThetaLift	依る
+New.Data.sum_quotient_chosenLevel_eq_sum_cutPoints	SeesawIdentity	thm	AutomorphicForm	依る
+New.Data.integral_mul_liftY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.seesaw_identity_atCutScale	SeesawIdentity	thm	PoincareMap	依る
+New.Data.stageCutoffs_exist	SeesawIdentity	thm	AutomorphicForm	依る
+New.Data.transposedLiftY	SeesawIdentity	def	ThetaLift	依る
+New.Data.topRestrictionCoefficient	SeesawIdentity	def	ThetaLift	依る
+New.Data.lowerChainCutScale	SeesawIdentity	def	AutomorphicForm	依る
+New.Data.seesawDatum	SeesawIdentity	def	ThetaLift	依る
+New.Data.lowerChainCutScale_spec	SeesawIdentity	thm	PoincareMap	依る
+New.Data.seesawDatumNormalization	SeesawIdentity	def	ThetaLift	依る
+New.Data.lowerChain_eq_of_lowerChainUpTo_eq	SeesawIdentity	thm	ThetaLift	依る
+New.Data.hasLevel_transposedLiftY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.twistedPairWeil_datumY_of_mem_levelY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.exists_lowerChainUpTo_poincareAt_eq	SeesawIdentity	thm	PoincareMap	依る
+New.Data.integrable_unfoldStage_mul	SeesawIdentity	thm	ThetaLift	依る
+New.Data.evaluatedTensor_mk	SeesawIdentity	thm	ThetaLift	依る
+New.Data.ConjFormY	SeesawIdentity	def	AutomorphicForm	依る
+New.Data.integral_unfoldStageOn_mul_transposedLiftY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.restrictToFormY	SeesawIdentity	def	ThetaLift	依る
+New.Data.seesaw_identity	SeesawIdentity	thm	PoincareMap	依る
+New.Data.integral_mul_liftY_poincareAt	SeesawIdentity	thm	PoincareMap	依る
+New.Data.unfoldedPeriod	SeesawIdentity	def	ThetaLift	依る
+New.Data.integral_eq_mul_inner_restrictToFormY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.isRapid_conjFormY	SeesawIdentity	thm	ThetaLift	依る
+New.Data.evaluatedTensor	SeesawIdentity	def	ThetaLift	依る
+New.Data.transposedLiftY_apply	SeesawIdentity	thm	ThetaLift	依る
+New.Data.isInvariant_seesawDatum	SeesawIdentity	thm	ThetaLift	依る
+New.Data.gluedVacuumScale_seesawDatum_spec	SeesawIdentity	thm	JetEstimates	依る
