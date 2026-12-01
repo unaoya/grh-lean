@@ -417,7 +417,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 
 定理 A(a) の前に、まず目指す定理を一つ決める。\textbf{上の列だけ}で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も、$Y_m$ への制限も出てこない。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。図形の大きさの勘定（補題~\ref{sub:thm:rows}）は、定義と、証明の本文を読んだ。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。図形の大きさの勘定（補題~\ref{sub:thm:rows}）は、定義と、証明の本文を読んだ。}}
 
 \begin{figure}[ht]
 \centering
@@ -574,51 +574,17 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \item \textbf{この定理は、Lean の証明の先では使われていない。}次の段（定理~\ref{sub:thm:goal2}）は、サブゴールと補題~\ref{sub:thm:rows} を別々に引く。この定理は、誤差を先に $fa(\log b)^3$ と丸めてあるので、これを引くと、次の段の誤差が $fa(\log b)^3$ に収まらなくなる（$2fa(\log b)^3$ なら収まり、定理 A(a) は同じ主張で出る）。この定理を使う流れにするかどうかは、決めていない。
 \end{itemize}
 
-\section{サブゴールから定理 A(a) へ}\label{sec:connect}
+\section{シーソー恒等式}\label{sec:seesaw}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）と、$c_B$ の大きさの証明も、本文を読んだ。値が小さい形式が張ること、シーソー恒等式の、証明の中身は読んでいない。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、定理の主張は、Lean と照らした。シーソー恒等式の証明の中身は、読んでいない。}}
 
-サブゴールは、$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界だった。定理 A(a) まで、次の順に進む。ノルムは、5 までは上限ノルム、6 で二乗和のノルムに切り替わる。
-\begin{enumerate}[leftmargin=*,nosep]
-\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}$ を取る（部品 4：そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$。
-\item 上の列の反復持ち上げ（サブゴール）：$X_m$ の上で、上限ノルムの評価。
-\item $Y_m$ への制限と、レベル $N$（部品 6）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
-\item シーソー恒等式（部品 5）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
-\item $\#\bar{\mathsf G}\,e_0\,s$ を掛ける（部品 7）：上限ノルムから、二乗和のノルムへ。
-\item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$。
-\end{enumerate}
+図~\ref{fig:square} の四角形の、二つの道を比べる等式である。下へ行ってから右へ行く道（ポアンカレ写像 $\mathcal{P}$ の後に、下の列の持ち上げ $\Theta_\psi$）と、右へ行ってから下へ行く道（上の列の反復持ち上げの後に、$Y_m$ への制限）が、$0$ でない定数倍を除いて一致する。サブゴール（\ref{sec:subgoal} 章）は上の列の側の評価なので、この等式が、それを下の列の側の量 $\Theta_1(\mathcal{P}\varphi)$ の評価に移す。
 
-\subsection{部品 4：値が小さい形式が張る}\label{sec:step-span}
+Lean では、\textsf{New/UpperBound/Seesaw} の 6 ファイル（\textsf{SeesawIdentity}、\textsf{UnfoldingStages}、\textsf{EdgePairEvaluation}、\textsf{GoodDatum}、\textsf{LevelIdeles}、\textsf{WeightedLevelClasses}。合わせて約 3,500 行）が、この章の定理一つのためにある。このフォルダは、大きさ（\textsf{Size}）と割り切れ方（\textsf{Divisibility}）のフォルダを読まない。
 
-\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/ShortForms.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。
+\subsection{ひねり}
 
-\begin{definition}[値が小さい形式]\label{def:valueshort}
-\leanhead{\lean{IsShort}}{New/AutomorphicForm/ShortForms.lean:24}
-実数 $B$ について、$\varphi \in \mathcal{A}(X_0)$ が\textbf{値が $B$ 以下}とは
-\[
-  \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\quad\text{かつ}\quad \|\sigma(\varphi(g))\|^2 \le B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C},\ \forall\,g \in G_0)
-\]
-が成り立つこと。
-\end{definition}
-
-\begin{theorem}[値が小さい形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105}
-\[
-  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
-\]
-\end{theorem}
-\begin{interpretation}[値が小さい形式の集合]
-定理~\ref{thm:span} の左辺の集合を $\mathcal{A}_X^{\mathrm{small}}$ と書く：
-\[
-  \mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
-\]
-Lean の述語は、しきい値 $B$ を引数に取る。この文書で使うのは、$B = \exp(fa(\log b)^3)$ の場合だけである。
-源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。
-\end{interpretation}
-
-\subsection{部品 5：シーソー恒等式}\label{sec:step-seesaw}
-
-\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/ColumnLiftData.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}。
 
 \begin{definition}[ひねり]\label{def:twists}
 \leanhead{\lean{Data.Twist}、\lean{Data.TameChar}}{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:284、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:262}
@@ -630,6 +596,10 @@ $\mathrm{Tw} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
 \end{itemize}
 $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tw}$。$\psi \in \mathrm{Tw}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（構成は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
 \end{definition}
+
+\subsection{合成持ち上げ}\label{sec:composite}
+
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}。
 
 \begin{definition}[糊付け、制限、合成持ち上げ]\label{def:composite}
 \leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{gluedTensor}、\lean{Data.restrictToY}、\lean{compositeLift}、\lean{IsChainDatum}}{New/ThetaLift/ColumnLiftData.lean:103、New/ThetaLift/ColumnLiftData.lean:776、New/ThetaLift/ColumnLiftData.lean:610、New/ThetaLift/ColumnLiftData.lean:820、New/ThetaLift/ColumnLiftData.lean:784}
@@ -665,6 +635,10 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 \end{enumerate}
 \end{definition}
 
+\subsection{シーソー恒等式}\label{sec:step-seesaw}
+
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
+
 \begin{theorem}[シーソー恒等式]\label{thm:seesaw}
 \leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:742、New/UpperBound/NormalizedPoincare.lean:46}
 $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^\times$ があって、すべての $\psi \in \mathrm{Tw}$ について、$\mathbf{c} \in \mathrm{Ch}_\psi$ があって、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
@@ -672,6 +646,10 @@ $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}}(\varphi) .
 \]
 \end{theorem}
+\subsection{シーソーの定数と、定理 A(a) で使う形}\label{sec:css}
+
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/NormalizedPoincare.lean}。
+
 \begin{definition}[シーソーの定数]\label{def:css}
 \leanhead{\lean{seesawConst}}{New/UpperBound/NormalizedPoincare.lean:26}
 $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mathrm{B}})$ について定理~\ref{thm:seesaw} が成り立つ定数 $c$ の一つとする（存在から取り出す）。$\psi \in \mathrm{Tw}$ ごとに、$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって
@@ -680,13 +658,59 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 \]
 \end{definition}
 
+\begin{interpretation}[定理 A(a) で使う形]\label{int:seesaw}
 定数 $c$ は、$\psi$ より先に決まる：$\varphi$ にも $\psi$ にもよらない。$c_{\mathrm{ss}}$ と $\mathbf{c}_\psi$ は、存在の主張から取り出したもので、式では与えられていない。定理 A(a) で使うのは $\psi = 1$ の場合：$\mathbf{c}_1 \in \mathrm{Ch}_1$ があって
 \[
   \Theta_1\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{1,\mathbf{c}_1}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
 左辺は、図~\ref{fig:square} の「下へ行ってから右へ行ったもの」、右辺は「右へ行ってから下へ行ったもの」（上の列の反復持ち上げを、$Y_m$ に制限したもの）である。証明は、ベッセル周期を、下の列に沿って一段ずつ運ぶ議論による（注釈による。本文は読んでいない）。
+\end{interpretation}
 
-\subsection{部品 6：合成持ち上げの大きさ（制限、レベル $N$、糊付け）}\label{sec:step-restrict}
+\section{定理 A(a) の証明}\label{sec:connect}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）と、$c_B$ の大きさの証明も、本文を読んだ。値が小さい形式が張ることの、証明の中身は読んでいない。}}
+
+サブゴール（\ref{sec:subgoal} 章）は、$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界だった。これと、シーソー恒等式（\ref{sec:seesaw} 章）を合わせて、定理 A(a) を証明する。Lean の \textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、\textsf{NormalizedPoincare}、\textsf{TheoremASpanning} だけで、割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
+
+定理 A(a) まで、次の順に進む。ノルムは、5 までは上限ノルム、6 で二乗和のノルムに切り替わる。
+\begin{enumerate}[leftmargin=*,nosep]
+\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}$ を取る（部品 4：そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$。
+\item 上の列の反復持ち上げ（サブゴール）：$X_m$ の上で、上限ノルムの評価。
+\item $Y_m$ への制限と、レベル $N$（部品 5）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
+\item シーソー恒等式（\ref{sec:seesaw} 章）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
+\item $\#\bar{\mathsf G}\,e_0\,s$ を掛ける（部品 6）：上限ノルムから、二乗和のノルムへ。
+\item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$。
+\end{enumerate}
+
+\subsection{部品 4：値が小さい形式が張る}\label{sec:step-span}
+
+\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/ShortForms.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。
+
+\begin{definition}[値が小さい形式]\label{def:valueshort}
+\leanhead{\lean{IsShort}}{New/AutomorphicForm/ShortForms.lean:24}
+実数 $B$ について、$\varphi \in \mathcal{A}(X_0)$ が\textbf{値が $B$ 以下}とは
+\[
+  \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\quad\text{かつ}\quad \|\sigma(\varphi(g))\|^2 \le B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C},\ \forall\,g \in G_0)
+\]
+が成り立つこと。
+\end{definition}
+
+\begin{theorem}[値が小さい形式が張る]\label{thm:span}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105}
+\[
+  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
+\]
+\end{theorem}
+\begin{interpretation}[値が小さい形式の集合]
+定理~\ref{thm:span} の左辺の集合を $\mathcal{A}_X^{\mathrm{small}}$ と書く：
+\[
+  \mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
+\]
+Lean の述語は、しきい値 $B$ を引数に取る。この文書で使うのは、$B = \exp(fa(\log b)^3)$ の場合だけである。
+源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。
+\end{interpretation}
+
+\subsection{部品 5：合成持ち上げの大きさ（制限、レベル $N$、糊付け）}\label{sec:step-restrict}
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/CompositeLiftSize.lean}、\src{New/YoungDiagram/Weights.lean}、\src{New/ThetaLift/ColumnLiftData.lean}、\src{New/ThetaLift/ChainDatumExpansion.lean}。
 
@@ -738,7 +762,7 @@ $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varph
 定理~\ref{sub:thm:goal2} も、$\mathrm{res}\circ\Theta^X_\Psi$ についての同じ形の上界である。
 \end{interpretation}
 
-\subsection{部品 7：$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}\label{sec:step-cB}
+\subsection{部品 6：$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}\label{sec:step-cB}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/GoodProjectionLifts.lean}。
 
@@ -835,32 +859,9 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \subsection{確かめていない所}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item 部品 4（値が小さい形式が張る）、部品 5（シーソー恒等式）の、証明の中身。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
+\item 部品 4（値が小さい形式が張る）と、シーソー恒等式（\ref{sec:seesaw} 章）の、証明の中身。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
 \end{itemize}
-
-\section{Lean のファイルとの対応}\label{sec:files}
-
-印 \texttt{snap-20261202-3} での、この文書の部品と、Lean のファイル（\textsf{New} の下）の対応。
-\begin{center}\small
-\begin{tabular}{@{}p{0.34\linewidth}p{0.6\linewidth}@{}}
-\toprule
-この文書 & Lean のファイル \\
-\midrule
-定理 A(a)、組み立て（\ref{sec:assemble}） & \textsf{UpperBound/TheoremASpanning}（この定理だけのファイル） \\
-サブゴール、部品 2、3、行の勘定を入れた形（\ref{sec:subgoal} 章） & \textsf{UpperBound/Size/ChainSize} \\
-反復持ち上げ、係数、合成持ち上げ、制限の定義。部品 1 & \textsf{ThetaLift/ColumnLiftData} \\
-部品 4（張る） & \textsf{AutomorphicForm/RamifiedShortSpanning} \\
-部品 5（シーソー恒等式） & \textsf{UpperBound/Seesaw/SeesawIdentity}（と、同じフォルダの 5 ファイル） \\
-$c_{\mathrm{ss}}$、$s\mathfrak{p}$ & \textsf{UpperBound/NormalizedPoincare} \\
-部品 6（制限、レベル $N$、糊付け） & \textsf{UpperBound/Size/CompositeLiftSize}。糊付けの展開は \textsf{ThetaLift/ChainDatumExpansion} \\
-部品 7（$c_B$） & \textsf{NumberTheory/Size/PrimeLossBounds} \\
-部品 7（$e_0\,s$） & \textsf{ThetaLift/GoodProjectionLifts} \\
-主な量（main、rem） & \textsf{NumberTheory/Size/PrimeSumRemainder} \\
-\bottomrule
-\end{tabular}
-\end{center}
-\textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、\textsf{NormalizedPoincare}、\textsf{TheoremASpanning} だけである。割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
 
 \end{document}
