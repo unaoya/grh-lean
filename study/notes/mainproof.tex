@@ -489,16 +489,20 @@ $\mathrm{jetSizeBound}(B, L, \beta)$ には、このほか $\exp(C_P (q_1 n n'+1
 対象は、組 $\mathsf{p} = (\nu, z)$（定義~\ref{def:pair}）の、ひねらない、正規化された組の持ち上げ $\widehat\varphi_1$（\ref{sec:e2}）である。
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ]\label{thm:e2}
 \leanhead{\lean{exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:429}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。実数 $c_\sigma$（$n$ にもよる）があって、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。実数 $c_\sigma$（$n$ にもよる）があって、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、
+\[
+  r_{\mathsf{p}} \;=\; \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\nu^\sigma)^{-1}\bigr)\bigr|
+\]
+と置くと、次の三つが成り立つ。
 \begin{enumerate}[label=(\alph*),nosep]
-\item $-4f \le r$。
-\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
-\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
+\item $-4f \le r_{\mathsf{p}}$。
+\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r_{\mathsf{p}} \le 4f$。
+\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r_{\mathsf{p}} + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。$r_{\mathsf{p}}$ の中の $\dim(\ell)$ は、重さ $\ell$ のワイル加群の次元、$\nu^\sigma$ は、ひねらないデータ $X_{\mathsf{p},1}$ の共役なデータ $X_{\mathsf{p},1}^\sigma$（定義~\ref{def:conjdata}）の指標で、$S_0$ は選んだ素点の集合である（Lean の \lean{pairLiftLogError} を $X_{\mathsf{p},1}^\sigma$ に当てたもの）。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{定数 $c_\sigma$ は、$\sigma$ と $n = 2z$ だけで決まり、指標 $\nu$ によらない}（量化子の順番：$\forall\sigma\ \forall n\ \exists c\ \forall\nu\ \exists r$）。Lean では、階数 $2z$ の添字の集合 $n$ を先に固定し、$\#n = 2z$、$z \ge 2$ の組だけを動かす（\lean{HasLiftRank}）ので、$c$ は $n$、つまり $z$ による。証明の中の値は、$\log|\sigma(|c_P^{\,2z}|^2)| + \log a_\sigma + c_S$（\ref{sec:e2}。証明の冒頭を読んだ）で、$c_P^{\,2z}$ と $c_S$（\lean{pairLiftLogConstant}。$n$ を引数に取る）が $z$ による。$c_P$ は真空を整にする定数（\lean{vacuumScale}）。主張の値は指定されていない。
+\item \textbf{定数 $c_\sigma$ は、$\sigma$ と $n = 2z$ だけで決まり、指標 $\nu$ によらない}（量化子の順番：$\forall\sigma\ \forall n\ \exists c\ \forall\nu$。$r_{\mathsf{p}}$ は式で与えられる。印 \texttt{snap-20261201-1} までは、$\forall\nu\ \exists r$ の形だった）。Lean では、階数 $2z$ の添字の集合 $n$ を先に固定し、$\#n = 2z$、$z \ge 2$ の組だけを動かす（\lean{HasLiftRank}）ので、$c$ は $n$、つまり $z$ による。証明の中の値は、$\log|\sigma(|c_P^{\,2z}|^2)| + \log a_\sigma + c_S$（\ref{sec:e2}。証明の冒頭を読んだ）で、$c_P^{\,2z}$ と $c_S$（\lean{pairLiftLogConstant}。$n$ を引数に取る）が $z$ による。$c_P$ は真空を整にする定数（\lean{vacuumScale}）。主張の値は指定されていない。
 \item 右辺の主な項は、行の長さ $\ell_\tau$ ごとの $s_\infty(\ell_\tau)$ の和。① の上界に現れたのと同じ $s_\infty$ である。つまり、\textbf{$\ell$ 階の jet の大きさは、$s_\infty(\ell)$ を超えない（①）だけでなく、持ち上げ全体のノルムとしては、ちょうど $s_\infty(\ell)$ の大きさを持つ（②）}。
 \item 一般の組については、$r$ の上からの評価は無い（下からだけ）。上からの評価が要る所では、空の行を持つ組を使う。
 \end{itemize}
@@ -978,6 +982,8 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 
 \textbf{使われる範囲}（印 \texttt{snap-20261201-1} の依存のデータ）。組を使うのは、下界（定理 C）の側だけである。上界（定理 A(a)、A(b)）と定理 B は、組に依存しない。Lean の \lean{CriticalPair} を直接使う宣言は $172$ 個（全体は約 $28{,}600$ 個）で、置き場所は、組の持ち上げと $L$ 値（\textsf{New/OneLift/HeckeValues}、\textsf{TwistRatios}。$79$ 個）、下の反復持ち上げと補助の形式の四角形（\textsf{New/Determinant}。$40$ 個）、良いひねりの存在（\textsf{New/Congruences}。$40$ 個）、定義（\textsf{New/Foundation}。$11$ 個）、比較の作用素（$2$ 個）である。
 
+\textbf{定義の置き場所}（印 \texttt{snap-20261201-2}）。組、組の有限性、行の長さ、空の行、持ち上げの階数、分岐、主な組、指標の商の組（\lean{quotientPair}）、同じ指標で点を下げた組（\lean{CriticalPair.lowerPoint}）の定義は、一つのファイル \src{New/Foundation/Fields/CriticalPairs.lean} に集めた（前の印では五つのファイルに散っていた）。$L$ 値の比 \lean{CriticalPair.ratio} は $L$ 値の式と一緒に \src{New/Determinant/Twist/FitTwists.lean} に、主な組が分岐していること（\lean{IsMainPair.isRamified}）も、局所の指標の補題を使うので同じファイルに置いてある（担当の記録による）。
+
 \begin{definition}[組]\label{def:pair}
 \leanhead{\lean{CriticalPair}、\lean{finite_criticalPair}}{New/Foundation/Fields/CriticalPairs.lean:33、New/Foundation/Fields/CriticalPairs.lean:77}
 前提として、CM 体 $E$、その無限素点の集合 $\Phi$、$E$ の有限素点の有限集合 $S_0$（\textbf{選んだ素点}。データ $D$ では、$\pi_M$ を割る素点）が与えられているとする。
@@ -1004,10 +1010,10 @@ jet の評価 ②、④ & 主張には出ない（閉包には入る） \\
 \item \textbf{$D$ の組は、有限個しかない}（\lean{finite_criticalPair}）。$z$ の範囲と重さ $\mathrm{wt}_\tau(\nu)$ の範囲が有限で、重さと穏やかな部分を決めた指標は有限個しかないからである。$-\mathrm{wt}_\tau(\nu) \le 4b$ が使われるのは、ここだけである。$z \le 5r$ も、ここで使う。
 \item $z \le 5r$ は、ほかに、反復持ち上げの所で、$L$ 値の比を高々 $5r$ 個掛けた積の高さを抑える所と、$z$ についての対数の上界に使う。
 \end{itemize}
-有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さの符号を変えたものは $4b$ 以下）は、使う側で、そのつど確かめる。
+有限であることが要るのは、良いひねりを取るときである：「すべての組について同時に」条件を課すので、組が無限個あると、その全部について同時に成り立つひねりを取れない（\ref{ch:goodtwists} 章）。つまり、上からの抑えは、「どの範囲の $L$ 値を、同時に扱うか」を決めている。印 \texttt{snap-20261201-2} では、この区別（下からの条件が組を決め、上からの条件が $D$ についての範囲を絞ること、それぞれを使う所）が、\lean{CriticalPair} の注釈に書かれた（注釈を読んだ）。上限の無い組を別の型に分ける案は、型と射影が増えるので見送った、と担当の記録にある。下界の議論に出てくる $L$ 値が、すべてこの範囲に入ること（点は $5r$ 以下、重さの符号を変えたものは $4b$ 以下）は、使う側で、そのつど確かめる。
 
 \begin{definition}[分岐した組]\label{def:pairramified}
-\leanhead{\lean{CriticalPair.IsRamified}}{New/Determinant/Twist/FitTwists.lean:112}
+\leanhead{\lean{CriticalPair.IsRamified}}{New/Foundation/Fields/CriticalPairs.lean:143}
 組 $\mathsf{p} = (\nu, z)$ が\textbf{分岐している}とは、$\nu$ の穏やかな部分が、選んだ素点でちょうど自明でないこと：すべての有限素点 $w$ について、$\nu^{\flat}_w \ne 1 \iff w \in S_0$。
 \end{definition}
 組の定義は「$S_0$ の外で $\nu^{\flat}_w = 1$」だけを求める。分岐した組は、さらに、$S_0$ の素点のすべてで $\nu^{\flat}_w \ne 1$ であるものである。
@@ -1028,11 +1034,11 @@ $\mathsf{p} = (\nu, z)$ を組とする（$\mathrm{wt}_\tau(\nu)$ は、$\nu$ �
 \item \textbf{行の長さは、組の持ち上げの重さを定義するのに使う数である。}下の定義~\ref{def:pairdata} の持ち上げの重さ（ヤング図形）は、「素点 $\tau$ ごとに、行が一本で、その長さが $\ell_\tau$」と、$\ell_\tau$ を使って定義してある（Lean の \lean{lValueData} の欄 \texttt{rowLength} に $-\mathrm{wt}_\tau(\nu) - z$ を入れ、高さ $1$ の列を $\ell_\tau$ 本持つ図形を作る）。
 \item \textbf{「持ち上げの値に現れる jet の微分の階数が $\ell_\tau$ に等しい」は、その後の定理である}（下の定理~\ref{thm:pairrowjet}）。重さがヤング図形 $\kappa$ の持ち上げの核は、$\kappa$ のシューア jet で、微分の階数は行の長さに等しい。だから、$\ell_\tau$ は、まず重さを決める数として定義され、微分の階数に等しいことは、そこから出る。Lean の持ち上げの尺度も、微分一回につき一つの因子を、$|\ell|$ 個掛ける形になっている（\lean{CriticalPair.normalizedPairLift}）。
 \item \textbf{なぜ、長さが $-\mathrm{wt}_\tau(\nu) - z$ か。}持ち上げの行き先の階数は $2z$ で、$U(1)$ の指標の重さと、持ち上げの重さの間には、「指標の重さ $= -(\text{行の長さ} + \lfloor 2z/2\rfloor)$」という関係が要る（Lean の \lean{LValueData} の条件。持ち上げの重さの条件、定義~\ref{def:liftweight} の場合）。$\nu$ の重さは $\mathrm{wt}_\tau(\nu)$ なので、行の長さは $-\mathrm{wt}_\tau(\nu) - z$ に決まる。
-\item 空の行を持つ組は、持ち上げの値に微分が現れない場合である。Lean の \lean{HasEmptyRow} は、$z \ge 2$（と、行き先の添字の集合の元の数が $2z$ であること）も込みにしてある。
+\item 空の行を持つ組は、持ち上げの値に微分が現れない場合である。Lean の \lean{HasEmptyRow} は、$z \ge 2$（と、行き先の添字の集合の元の数が $2z$ であること。\lean{HasLiftRank}）も込みにしてある。束ねる理由は、印 \texttt{snap-20261201-2} で注釈に書かれた：これを使う類の和と点の形式は、空の行を重さに、階数を持ち上げのデータに、一緒に使う（注釈を読んだ）。
 \end{itemize}
 
 \begin{theorem}[組の持ち上げの値は、行の長さを階数とする jet（後の章の定理の引用）]\label{thm:pairrowjet}
-\leanhead{\lean{LValueData.isLiftWeight}、\lean{LValueData.liftKernel}、\lean{LValueData.kernelValue}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}}{New/OneLift/HeckeValues/CharacterLift.lean:152、New/OneLift/HeckeValues/CharacterLift.lean:231、New/OneLift/HeckeValues/CharacterLift.lean:144、Lib/Weil/CompactLift/ThetaKernelDefs.lean:291、Lib/GLn/SchurModule/SchurNorm.lean:205}
+\leanhead{\lean{LValueData.isLiftWeight}、\lean{LValueData.liftKernel}、\lean{LValueData.kernelValue}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}、\lean{LValueData.aeval_smul_at_place_schur}、\lean{LValueData.isWeightedHomogeneous_schur_at_place}}{New/OneLift/HeckeValues/CharacterLift.lean:152、New/OneLift/HeckeValues/CharacterLift.lean:231、New/OneLift/HeckeValues/CharacterLift.lean:144、Lib/Weil/CompactLift/ThetaKernelDefs.lean:291、Lib/GLn/SchurModule/SchurNorm.lean:205、New/OneLift/HeckeValues/CharacterLift.lean:162、New/OneLift/HeckeValues/CharacterLift.lean:184}
 $\mathsf{p} = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ をその行の長さとする。$\kappa_{\mathsf{p}}$ を、各素点 $\tau \in \Phi$ で、高さ $1$ の列が $\ell_\tau$ 本のヤング図形（長さ $\ell_\tau$ の行一本）とする。
 \begin{enumerate}[label=(\alph*)]
 \item $\kappa_{\mathsf{p}}$ は、階数 $1$ から階数 $2z$ への、持ち上げの重さの条件（定義~\ref{def:liftweight}）を満たす。
@@ -1041,11 +1047,12 @@ $\mathsf{p} = (\nu, z)$ を組、$z \ge 2$、$\ell_\tau = -\mathrm{wt}_\tau(\nu)
   P_{i'i}(\partial)\,F\,\big|_{z = 0} .
 \]
 \item 多項式 $P_{i'i}$ は斉次で、次数は、行の長さの和 $|\ell| = \sum_{\tau \in \Phi}\ell_\tau$ である。
+\item \textbf{素点ごとの次数。}各無限素点 $\tau \in \Phi$ について、素点 $\tau$ の変数だけを $c$ 倍すると、$P_{i'i}$ は $c^{\ell_\tau}$ 倍になる。したがって、$P_{i'i}$ の、係数が $0$ でない単項式は、どれも、素点 $\tau$ の変数について次数がちょうど $\ell_\tau$ である（ほかの素点の変数は数えない）。
 \end{enumerate}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item これは、後の章の二つの定理を、組の場合に合わせて引いたものである。(a) と (b) は、定理~\ref{thm:pairkernel}（組の持ち上げの核は、上界と同じテータ核）、(b) の式と (c) は、定理~\ref{thm:rowjet}（テータ核の成分は jet で、微分の階数は行の長さ）の (a)、(b) である。証明は、そこでも述べていない（主張を読んだ）。
-\item \textbf{素点ごとの階数。}(c) は、微分の階数の合計が $|\ell|$ であることを言う。素点 $\tau$ の変数についての階数が $\ell_\tau$ であることは、定理~\ref{thm:rowjet} の (c)（シューア行列の大きさの評価）の読みである：行が一本、長さ $\ell_\tau$ のとき、ワイル加群は対称冪 $\mathrm{Sym}^{\ell_\tau}$ で、シューア行列の成分は、素点 $\tau$ の変数の $\ell_\tau$ 次の単項式の一次結合になる（定理~\ref{thm:rowjet} の後の「読み方」）。
+\item \textbf{素点ごとの階数。}(c) は、微分の階数の合計が $|\ell|$ であることを言う。素点 $\tau$ の変数についての階数が $\ell_\tau$ であること（(d)）は、印 \texttt{snap-20261201-2} で Lean の補題になった：尺度の形が \lean{aeval_smul_at_place_schur}、単項式の形が \lean{isWeightedHomogeneous_schur_at_place}（\textsf{New}。\src{New/OneLift/HeckeValues/CharacterLift.lean}。主張と証明の本文を読んだ。素点ごとの尺度の補題 \lean{schur_smul} で、素点 $\tau$ の箱の数が $\ell_\tau$ であることを使い、単項式の形は、尺度を $2$ にして係数を比べて出す）。係数が $0$ の成分についても斉次性の主張は成り立ち、個々の jet の値が $0$ でないことは仮定していない。前の印では、これは定理~\ref{thm:rowjet} の (c)（シューア行列の大きさの評価）からの読みだった：行が一本、長さ $\ell_\tau$ のとき、ワイル加群は対称冪 $\mathrm{Sym}^{\ell_\tau}$ で、シューア行列の成分は、素点 $\tau$ の変数の $\ell_\tau$ 次の単項式の一次結合になる（定理~\ref{thm:rowjet} の後の「読み方」）。
 \end{itemize}
 
 \begin{definition}[$j$ 本目の持ち上げの主な組]\label{def:pairmain}
@@ -1060,13 +1067,13 @@ $1 \le j \le m$ とする。組 $\mathsf{p} = (\nu, z)$ が\textbf{$j$ 本目の
 $j$ は $1 \le j \le m$ を動く（Lean の構造体は、これも条件に持つ）。主な組は、分岐した組である（\lean{IsMainPair.isRamified}）。行の長さは $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ を満たす（\lean{IsMainPair.negWeight_sub_z_mem_Icc}。$w(\tau)$ は素点の重さ \lean{weight}、$x$ はデータの尺度）。
 
 \begin{definition}[指標の商の組]\label{def:pairquot}
-\leanhead{\lean{quotientPair}}{New/Determinant/Chain/Moduli.lean:299}
+\leanhead{\lean{quotientPair}}{New/Foundation/Fields/CriticalPairs.lean:181}
 $1 \le n \le m$ について、指標が $(\upsilon^{-\Delta}\chi)^n$（$\upsilon$ は分解する指標、$\Delta$ は間隔、$\chi$ は、重さ $0$ で穏やかな部分が $\chi_M$（定義~\ref{def:pairmain}）の、決まった指標 \lean{chiM}。存在定理から choose で取ったもの）、重さが $-n\Delta$、点が $z = t = 5r$ の組を、\textbf{指標の商の組}という。$j$ 本目のひねらない持ち上げの指標を $\mu_j$（\lean{untwistedLiftChar}）と書くと、どの $i$ についても、この指標は $\mu_{i+n}/\mu_i$ に等しい。
 \end{definition}
 下の反復持ち上げの四角形の定数（その絶対値は、定数倍とノルムのべきを除いて $L$ 値の比 $\rho_{ij}$。定義~\ref{rel:def:absupto} の $\simeq$）を番号付ける（\ref{ch:relations} 章、\ref{sec:ex-usage}）。
 
 \begin{definition}[組の持ち上げ、正規化された組の持ち上げ、$L$ 値の代数的な部分、分母の上界]\label{def:pairdata}
-\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.pairLift}、\lean{CriticalPair.normalizedPairLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/OneLift/HeckeValues/CharacterLiftNorm.lean:68、New/OneLift/HeckeValues/CharacterLiftNorm.lean:77、New/OneLift/HeckeValues/CharacterLift.lean:287、New/OneLift/HeckeValues/CharacterLiftNorm.lean:89、New/OneLift/HeckeValues/CharacterLiftNorm.lean:110、New/Foundation/Fields/CriticalPairs.lean:134}
+\leanhead{\lean{CriticalPair.HasLiftRank}、\lean{CriticalPair.lValueData}、\lean{LValueData.pairLift}、\lean{CriticalPair.normalizedPairLift}、\lean{CriticalPair.algPart}、\lean{CriticalPair.denomBound}}{New/Foundation/Fields/CriticalPairs.lean:123、New/OneLift/HeckeValues/CharacterLiftNorm.lean:77、New/OneLift/HeckeValues/CharacterLift.lean:287、New/OneLift/HeckeValues/CharacterLiftNorm.lean:89、New/OneLift/HeckeValues/CharacterLiftNorm.lean:100、New/OneLift/HeckeValues/CharacterLiftNorm.lean:69}
 $\mathsf{p} = (\nu, z)$ を組、$z \ge 2$ とする。$\psi$ を、分岐が有限個の素点に収まる指標（定義~\ref{def:twist} の (1)。Lean の \lean{TameChar}）、$Q$ をそのモジュラス、$N(Q)$ をモジュラスのノルムとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item[(0)] \textbf{持ち上げのデータ} $X_{\mathsf{p},\psi} = ((S_0, Q),\ \ell,\ \nu\psi)$：素点の二つの族（レベルを決める選んだ素点 $S_0$ と、ひねりの素点 $Q$）、無限素点ごとの行の長さ $\ell = (\ell_\tau)$、$[U(1)]$ の指標 $\nu\psi$ の組（\lean{CriticalPair.lValueData}。Lean の \lean{LValueData} は、二つの族の構造体 \lean{LevelPlaces} を拡張した構造体である）。一般に、自然数 $n \ge 2$ について、素点の二つの族 $S = (S_0, Q)$、行の長さ $\ell$、指標 $\mu$（重さが $-(\ell_\tau + \lfloor n/2\rfloor)$ で、穏やかな部分が $S_0 \cup Q$ の外で自明）の組 $X = (S, \ell, \mu)$ を、階数 $n$ への\textbf{持ち上げのデータ}という（組から来るものは $n = 2z$）（\lean{LValueData}。データ $D$ にも、組にもよらない、一般の層の言葉。定義~\ref{def:onerow}）。下の持ち上げは、$X$ だけから決まる。組から来ないデータ $X$ についても、その持ち上げを $\varphi_X$ と書く。
@@ -1085,7 +1092,7 @@ $\mathsf{p} = (\nu, z)$ を組、$z \ge 2$ とする。$\psi$ を、分岐が有
 組 $\mathsf{p}$ が文脈から分かるときは、$\varphi_\psi$、$\widehat\varphi_\psi$ と書く。ひねらない場合（$\psi = 1$）は、$\varphi_1$、$\widehat\varphi_1$ である。
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item \textbf{呼び名と記号は、この二つに揃える。}この文書では、$\varphi_\psi$ を「組の持ち上げ」、$\widehat\varphi_\psi$ を「正規化された組の持ち上げ」と呼ぶ。二つは定数倍の違いで、張る直線は同じである。Lean の名前は、どちらも \texttt{trivialLift}（前者が \lean{LValueData.pairLift}、後者が \lean{CriticalPair.normalizedPairLift}）。前は、「$U(1)$ からの持ち上げ」「階数 $1$ の持ち上げ」「行一本の持ち上げ」などとも呼んでいた（\ref{sec:pairliftwhere}）。
+\item \textbf{呼び名と記号は、この二つに揃える。}この文書では、$\varphi_\psi$ を「組の持ち上げ」、$\widehat\varphi_\psi$ を「正規化された組の持ち上げ」と呼ぶ。二つは定数倍の違いで、張る直線は同じである。Lean の名前も、この二つに合わせてある：前者が \lean{LValueData.pairLift}、後者が \lean{CriticalPair.normalizedPairLift}（印 \texttt{snap-20261201-2} から。前の印では、どちらも \texttt{trivialLift} だった）。宣言も違う（前者はデータ $X$ を取り、後者は組と $\psi$ を取る）。前は、「$U(1)$ からの持ち上げ」「階数 $1$ の持ち上げ」「行一本の持ち上げ」などとも呼んでいた（\ref{sec:pairliftwhere}）。
 \item \textbf{Lean では、「$L$ 値の代数的な部分」は、正規化された組の持ち上げのノルムとして定義してある。}(3) は定義で、本物の $L$ 値との関係（$L^{\mathrm{alg}}(z, \nu\psi) = A\cdot L^S(z, \nu\psi)$、$A$ は $\psi$ によらない定数）は、別の定理である（定理~\ref{thm:normL}。Rallis の内積公式から出る）。
 \item \textbf{$z$ の二つの役割。}$z$ は、$L$ 値の点であると同時に、持ち上げの行き先の階数 $2z$ を決める。
 \item 持ち上げの行き先は、標準の定値空間である（\ref{sec:groups} の場合 (C)）。Lean では、階数 $2z$ を、$2z$ 個の元を持つ添字の集合で与える（\lean{HasLiftRank}）。
@@ -1144,7 +1151,9 @@ $\nu$ を $[U(1)]$ の指標、$S$ を $E$ の有限素点の集合とする。
 組の持ち上げ $\varphi_\psi$ & \lean{LValueData.pairLift}（$X$ を取る） & 定義：$U(1)$ の類の上の、核の形式の和。\textbf{核になる宣言} \\
 正規化された組の持ち上げ $\widehat\varphi_\psi$ & \lean{CriticalPair.normalizedPairLift}（$H$、$\psi$ を取る） & 定義で、$\widehat\varphi_\psi = c_P^{\,2z}\,c_M^{\,|\ell|}\cdot\varphi_\psi$（$X$ は組と $\psi$ から作ったデータ） \\
 ひねらない場合 $\varphi_1$、$\widehat\varphi_1$ & 独立の宣言は無い & 同じ宣言の、$\psi = 1$（\lean{TameChar.one}）での値 \\
-定数関数 $1$ のテータ持ち上げ $\Theta(1)$ & 名前の付いた宣言は無い。式は、一般のテータ持ち上げ \lean{DescentPair.thetaLift} を、定数関数 \lean{LValueData.constForm} に当てたもの & 定理 \lean{LValueData.pairLift_eq_smul_thetaLiftOfOne}：$\varphi_\psi = \prod_{w \in S_0}(q_w - 1)\cdot\Theta(1)$ \\
+定数関数 $1$ のテータ持ち上げ $\Theta(1)$ & \lean{LValueData.thetaLiftOfOne}（$X$ を取る。印 \texttt{snap-20261201-2} で名前が付いた）。中身は、一般のテータ持ち上げ \lean{DescentPair.thetaLift} を、定数関数 \lean{LValueData.constForm} に当てたもの（\lean{thetaLiftOfOne_eq}） & 定理 \lean{LValueData.pairLift_eq_smul_thetaLiftOfOne}：$\varphi_\psi = \prod_{w \in S_0}(q_w - 1)\cdot\Theta(1)$ \\
+尺度を掛けた組の持ち上げ $A = \mathrm{jetScale}^{|\ell|}\cdot\varphi_X$ & \lean{LValueData.jetScaledPairLift}（$X$ を取る。印 \texttt{snap-20261201-2} で名前が付いた） & 定義。ガロア共役の定理（定理~\ref{thm:e2conj}）の左辺。$\widehat\varphi_1 = c_P^{\,2z}\,\pi_M^{\,|\ell|}\cdot A$（式~\eqref{eq:e2part1}。\lean{norm_normalizedPairLift_sq_eq_mul_inner} の証明の中） \\
+共役なデータ $X^\sigma$ & \lean{LValueData.conj}（$X$、$\sigma$ を取る。印 \texttt{snap-20261201-2} で名前が付いた） & 定義（定義~\ref{def:conjdata}）。$\varphi_X$ の値の $\sigma$ 共役は、$\varphi_{X^\sigma}$ の値の定数倍（定理~\ref{thm:e2conj}） \\
 核、核の値 & \lean{LValueData.kernelForm}、\lean{LValueData.kernelValue}、\lean{LValueData.liftKernel}、\lean{CriticalPair.pointKernel} & 定理 \lean{normalizedPairLift_apply}：$\widehat\varphi_\psi$ の値は、\lean{pointKernel} の値の有限和 \\
 ノルム、$L$ 値 & \lean{LValueData.inner_thetaLift_constForm_self}、\lean{inner_pairLift_self_eq_L}、\lean{CriticalPair.algPart}、\lean{CriticalPair.integralAlgebraicPart} & Rallis の内積公式から、$\|\varphi_\psi\|^2$ が $L$ 値。$L^{\mathrm{alg}}$ は $\|\widehat\varphi_\psi\|^2$ から定義 \\
 \bottomrule
@@ -1153,7 +1162,7 @@ $\nu$ を $[U(1)]$ の指標、$S$ を $E$ の有限素点の集合とする。
 \begin{itemize}[leftmargin=*]
 \item 前の呼び名のうち、「$U(1)$ からの持ち上げ」「階数 $1$ の持ち上げ」「行一本の持ち上げ」には、対応する独立の宣言は無かった。$\varphi_\psi$ か $\widehat\varphi_\psi$ の、言い方だった。「行一本」は、データ $X$ から作る降下のデータ（\lean{LValueData.descentPair}）の重みが、行一本の図形であることを指す。この降下のデータは、一般の降下のデータ（定義~\ref{def:descentpair}）の、源が階数 $1$ の標準の直線である場合である。
 \item \textbf{「定数関数 $1$ の持ち上げ」と「指標 $\nu$ の持ち上げ」が同じ物である理由}：指標は、ひねったヴェイユ表現の指標として、核の中に入っている（\ref{sec:ex-lifts} の「指標の持ち上げの指標は、どこにあるか」と同じ事情）。
-\item \textbf{見つからなかったもの}：核 \lean{LValueData.liftKernel} から作る一般の持ち上げ（\lean{Kernel.lift}）と、\lean{LValueData.pairLift} を結ぶ定理。\lean{liftKernel} は、同変性の法則を使うためだけに置かれている。
+\item \textbf{見つからなかったもの}：核 \lean{LValueData.liftKernel} から作る一般の持ち上げ（\lean{Kernel.lift}）と、\lean{LValueData.pairLift} を結ぶ定理。\lean{liftKernel} は、同変性の法則を使うためだけに置かれている。印 \texttt{snap-20261201-2} では、その理由が \textsf{CharacterLift.lean} の注釈に書かれた（担当の記録による：\lean{liftKernel} はレベル $\top$ での同変性を与えるだけで、\lean{Kernel.lift} のレベルの条件には標準のレベルに入る開部分群が要る。二つを直接結ぶには、選んだレベルに制限した核について、積分と類の和の正規化を比べる必要がある。実際の類の和とテータ持ち上げの比例は \lean{pairLift_eq_smul_thetaLiftOfOne} が与える）。
 \end{itemize}
 
 \textbf{(2) 同じ種類の物が、別の宣言として出てくる所。}上の宣言から作られていないが、$U(1)$（階数 $1$）からの核や持ち上げにあたるもの。
@@ -1228,8 +1237,8 @@ $L^{\mathrm{alg}}$、$n_{\mathsf{p}}$ & 上に加えて、\textsf{Congruences/Se
 \begin{itemize}[leftmargin=*]
 \item \textbf{持ち上げる先}：階数 $n = 2z$ の標準の定値空間。$z \ge 2$ を仮定する（\lean{HasLiftRank}）。
 \item \textbf{重さ}：各無限素点 $\tau$ で、長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ の行が一本だけのヤング図形（\lean{LValueData.rowLength}。注釈：``the length of the one row of the weight at $\tau$; it is the order of the derivatives taken''）。行の長さが、その素点で取る微分の階数。行の長さの和を $|\ell| = \sum_\tau \ell_\tau$ と書く（\lean{rowLengthSum}）。
-\item \textbf{組の持ち上げ} $\varphi_\psi$（\lean{LValueData.pairLift}、\src{CharacterLift.lean:224}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのシュワルツ関数（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
-\item \textbf{正規化された組の持ち上げ} $\widehat\varphi_\psi$（\lean{CriticalPair.normalizedPairLift}、\src{CharacterLiftNorm.lean:105}）：
+\item \textbf{組の持ち上げ} $\varphi_\psi$（\lean{LValueData.pairLift}、\src{CharacterLift.lean:287}）：階数 $1$ と階数 $n$ の標準の空間の間のテータ核（尺度 $1$）に、ブロックのシュワルツ関数（\ref{sec:thetas} の (A3)）を入れ、$U(1)$ の類の上で足したもの。定数関数 $1$ のテータ持ち上げの定数倍。
+\item \textbf{正規化された組の持ち上げ} $\widehat\varphi_\psi$（\lean{CriticalPair.normalizedPairLift}、\src{CharacterLiftNorm.lean:89}）：
 \[
   \widehat\varphi_\psi = c_P^{\,n}\cdot c_M^{\,|\ell|}\cdot\varphi_\psi .
 \]
@@ -3543,7 +3552,7 @@ $1 \le j \le m$ とし、$A_j \in \mathbb{C}$ を、$j$ 本目の持ち上げの
 
 一つのユニタリ群へのテータ持ち上げを、階数の違う二つの空間から行うと、定数倍を除いて同じものになる。その定数の大きさは、ヘッケ $L$ 関数の値の積である。これが\textbf{交換の恒等式}で、Alpöge の証明の中で $L$ 値が出てくる所の道具である。Lean では、フォルダ \src{New/Determinant/Exchange}（$13$ ファイル、宣言 $349$ 個）にある。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}Lean の宣言は、印 \texttt{snap-20261201-1}（手元の写し grh-snapshot）のものである。その前に、このフォルダは、リファクタリングの担当が、依頼にもとづいて書き直した（設定の書き方の統一、定数を主張の中で運ぶこと、段ごとの主張、名前と説明文）。定義と、定理・補題の主張は、Lean の本文を読んだ。証明の本文まで読んだのは、主定理と段 5（\lean{exchange_identity}、\lean{exchange_theorem}、\lean{exchange_of_matches}）、段の合成（\lean{exists_rowColExchangeIdentity_of_even_rank}）、段 2 の三つの補題、係数 $c$ を置く補題（\lean{centreCoeff_eq_mul_of_isPeriodIdentity}。$c$ の式の所まで）、出口 1 の定理の (b) の組み立て、出口 2 の定理の組み立てである。内側の積分の計算、錐の積分の中身、段 3・段 4 の証明の中身は\textbf{読んでいない}。新しいリファクタリング中の写し（grh-edit）は、この章の主題について、手元の写しより新しい（係数 $c$ を定義にした版）。この章は、手元の写しに合わせてある。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}Lean の宣言は、印 \texttt{snap-20261201-2}（手元の写し grh-snapshot）のものである。このフォルダは、リファクタリングの担当が、依頼にもとづいて二度書き直した。一度目（印 \texttt{snap-20261201-1} まで）は、設定の書き方の統一、定数を主張の中で運ぶこと、段ごとの主張、名前と説明文。二度目（印 \texttt{snap-20261201-2}）は、係数 $c$ を名前の付いた定義にしたこと（定義~\ref{def:ex-coeff}）、段 1 の「$c$ があって」を式にしたこと、「積分が $0$ なら $1$ と置く」書き方をやめて、可積分性と左不変性を仮定に取る形にしたこと、述語 \texttt{RowColExchangeIdentity} をやめて主張の中に開いて書いたこと、出口 1・出口 2 を「$\kappa\cdot$ 大きい側 $= c\cdot$ 小さい側」の形にしたことである。定義と、定理・補題の主張は、印 \texttt{snap-20261201-2} の Lean の本文を読んだ。証明の本文まで読んだのは、主定理と段 5（\lean{exchange_identity}、\lean{exchange_theorem}、\lean{exchange_of_matches}）、段の合成（\lean{exists_rowColExchangeIdentity_of_even_rank}）、段 2 の補題（\lean{exists_planeExchange_size}、\lean{StandardExchangeAt.of_planeConstantTerm_eq}、\lean{removePlaneVector_spec}、\lean{exists_rowColExchangeIdentity_removing_plane}）、段 1 の補題（\lean{centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{standardExchangeAt_of_periodIdentity}、\lean{rowColExchangeIdentity_of_periods}、\lean{exists_rowColExchangeIdentity_sum}、係数の大きさの補題 \lean{norm_periodExchangeCoefficient}、\lean{periodExchangeScale_pos}、重みの可積分性と左不変性 \lean{IsWittBump.integrable_and_invariant_periodWeight}）、出口 1 の定理の (b) の組み立て、出口 2 の定理の組み立てである。内側の積分の計算（\lean{exists_integral_thetaTerm_eq_of_periods} の中身）、錐の積分の中身、段 3・段 4 の証明の中身は\textbf{読んでいない}。}}
 
 \textbf{この章だけの文字。}対応する関数の対は、大文字の $(\Phi, \Psi)$ と書き、\textbf{行列の関数}と呼ぶ（小文字にすると $\psi$ がひねりとぶつかる。Lean の変数名も $\Phi$、$\Psi$）。核に入れる $\mathcal{S}$ の元は、ほかの章と同じく、シュワルツ関数と呼ぶ。その無限素点の成分で、減衰の条件を満たすものは、\textbf{急減少のベクトル}と呼ぶ（定義~\ref{def:ex-schwartz}。シュワルツ関数とは別の概念）。
 
@@ -3886,7 +3895,7 @@ $c$ は、三つの式で同じ $c$（大きさは $C_{\mathrm{ex}}\,L_*(e)$）�
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{主定理との対応}（メインの読み）。$W = W_1 \oplus W_2$ なら、核は積に分かれる（\ref{sec:ex-lifts}）。$U(W)$ の上の関数を $(g_1, g_2)$ に制限して、$f_1(g_1)\,f_2(g_2)$ を掛けて積分すると、$\mathcal{L}_{P}(\delta_{x_0})$ は $\langle f_2, \Theta(x_0)f_1\rangle$ に、$\mathcal{S}_{P'}(\delta_{y_0})$ は $\langle f_2, \Theta'(y_0)f_1\rangle$ になる。小さい側の $v$ は、初めから多項式のベクトル（$P'_1$ と $P'_2$ の積）を入れる（Lean の証明を読んだ）。大きい側だけ、$x$ を $P_1$、$P_2$ に取り替えるので、$\mathrm{cmp}$ が出る。$C_{\mathrm{ex}}$ と $x$ は、主定理（定理~\ref{thm:exchange}）がこの $v$ に対して渡すもので、$c$ も主定理の $c$ である（証明の本文を読んだ）。
-\item \textbf{Lean の主張の形。}等式を $c$ で割った形 $\sum\Psi(y_0)\,\Theta'(y_0) = (\mathrm{cmp}/c)\sum\Phi(x_0)\,\Theta(x_0)$ で書いてある。(a) と合わせたものが、述語 \lean{SquareLaw}（有限環の上の行列の関数についての「四角形の法則」）である。法と指標は、添字 $i \in I$ の族 $(\mathfrak{m}_i, \nu_i, \chi_i)$ として与えてあり、$C_{\mathrm{ex}}$、$x$、$\mathrm{cmp}$ は $i$ より前に決まる。Lean の文字は、定理の主張では空間が $U_1$、$U_2$、$V$、$V'$（\lean{IsSquare} の注釈では $V$、$V'$ を $A$、$A'$ と書く）、関数が $\Psi$、$\Psi'$、急減少のベクトルが $w$、比較の数が $\kappa$ で、ここでの $W_1$、$W_2$、$V$、$V'$、$\Phi$、$\Psi$、$x$、$\mathrm{cmp}$ にあたる。\lean{one_square_identity_of_isEdgeFamily} は、指標を二つの族で与えた場合に直したもので、そこでは $C_{\mathrm{ex}}$ の正値は主張に入っていない。
+\item \textbf{Lean の主張の形。}(b2) は、上の形 $\mathrm{cmp}\cdot\sum\Phi(x_0)\,\Theta(x_0) = c\cdot\sum\Psi(y_0)\,\Theta'(y_0)$（作用素の等式）のまま書いてある（印 \texttt{snap-20261201-2} から。前の印では、$c$ で割った形 $\sum\Psi(y_0)\,\Theta'(y_0) = (\mathrm{cmp}/c)\sum\Phi(x_0)\,\Theta(x_0)$ だった）。$c$ で割った形は、次の \lean{one_square_identity_of_isEdgeFamily} が作る：(a) と、$c$ で割った等式を合わせたものが、述語 \lean{SquareLaw}（有限環の上の行列の関数についての「四角形の法則」。定数は $\mathrm{cmp}/c$）である。法と指標は、添字 $i \in I$ の族 $(\mathfrak{m}_i, \nu_i, \chi_i)$ として与えてあり、$C_{\mathrm{ex}}$、$x$、$\mathrm{cmp}$ は $i$ より前に決まる。Lean の文字は、定理の主張では空間が $U_1$、$U_2$、$V$、$V'$（\lean{IsSquare} の注釈では $V$、$V'$ を $A$、$A'$ と書く）、関数が $\Psi$、$\Psi'$、急減少のベクトルが $w$、比較の数が $\kappa$ で、ここでの $W_1$、$W_2$、$V$、$V'$、$\Phi$、$\Psi$、$x$、$\mathrm{cmp}$ にあたる。\lean{one_square_identity_of_isEdgeFamily} は、指標を二つの族で与えた場合に直したもので、そこでは $C_{\mathrm{ex}}$ の正値は主張に入っていない。
 \item \textbf{使う所}：三角形の四角形の可換性（定理~\ref{thm:triangle} の (i)。\lean{exists_squareLaw_triangleTransposedLift}、\lean{exists_squareLaw_triangleReversedLift}）と、補助の保型形式の側の四角形（\lean{exists_squareLaw_grid_hasAbsUpToNormPower}）の、三つの定理。反復持ち上げのノルムの定数に $L$ 値の比 $\rho_{ij}$ が出るのは、ここからである（定理~\ref{thm:chainnorm}）。使う側は、ブロックの行列式から作った対応する組（\lean{areMatched_blockDeterminantFns}）を入れて、列の持ち上げのデータについての等式を取り出す。
 \end{itemize}
 
@@ -3910,8 +3919,8 @@ $c$ は、三つの式で同じ $c$（大きさは $C_{\mathrm{ex}}\,L_*(e)$）�
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{主定理との対応。}$V$ が定値なので、$[U(V)]$ は有限個の類からなり、大きい側 $\mathcal{L}$ は、積分ではなく、類の上の有限和 $\mathcal{L}^{\mathrm{cl}}$ になる。これが、この出口の読み替えである。指標は、$V$ に $\alpha = 1$、$V'$ に $\alpha' = \beta$ を取る。$C_{\mathrm{ex}}$ と $x$ は、主定理が、決まった一つの多項式 $Q_0$（\lean{standardFrameDeterminantPoly}）の小さい側のベクトルに対して渡すもので、$c$ も主定理の $c$ である（証明の本文を読んだ）。
-\item \textbf{Lean の主張での、指標の書き方。}Lean は、穏やかな指標 $\alpha_0$（重さ $-m_\tau$、穏やかな部分の指標 $\chi$）から出発し、$\nu = (\alpha_0/\upsilon^{s_0})^{-1}$ と置く。すると $\beta = \upsilon^{q}\alpha_0$ である。核は、標準の指標 $\upsilon^q$ のものを使い、$\alpha_0$ を核の外に出して、$\alpha_0(\det h)$、$\alpha_0(\det g)$ の因子として書いてある。指標を取り替えると核が指標の値の分だけ変わる（定義~\ref{def:ex-kernel} の式）ので、上の式と同じことである。対応する関数は、$\chi^{-1}$ についてのもの（$\nu$ の穏やかな部分の指標）である。
-\item \textbf{$\mathrm{cmp}'$ は、出口 1 の $\mathrm{cmp}$ より込み入っている。}ここでは、大きい側のベクトル $x$ を $P_\eta$ に取り替えるだけでなく、小さい側のベクトルも、一つの決まった多項式から、枠 $\eta$ ごとの $P'_\eta$ に移す。その両方が、一つの数 $\mathrm{cmp}'$ にまとまっている（主張と、証明の冒頭を読んだ範囲での理解）。Lean の文字は $c'$ である。比較の作用素の所の、ひねりの因子 $c'_\psi$（定理~\ref{thm:glue}）とは別のものなので、ここでは $\mathrm{cmp}'$ と書く。
+\item \textbf{Lean の主張での、指標の書き方。}Lean は、穏やかな指標 $\alpha_0$（重さ $-m_\tau$、穏やかな部分の指標 $\chi$）から出発し、$\nu = (\alpha_0/\upsilon^{s_0})^{-1}$ と置く。すると $\beta = \upsilon^{q}\alpha_0$ である。核は、指標 $\beta = \upsilon^{q}\alpha_0$ を中に入れたもので、大きい側は指標 $(\beta, 1)$、小さい側は $(\beta, \beta)$ の核である（印 \texttt{snap-20261201-2} から。上の式と同じ形。前の印では、核は標準の指標 $\upsilon^q$ のものを使い、$\alpha_0$ を核の外に出して $\alpha_0(\det h)$、$\alpha_0(\det g)$ の因子として書いていた。指標を取り替えると核が指標の値の分だけ変わる（定義~\ref{def:ex-kernel} の式）ので、同じことである）。対応する関数は、$\chi^{-1}$ についてのもの（$\nu$ の穏やかな部分の指標）である。
+\item \textbf{$\mathrm{cmp}'$ は、出口 1 の $\mathrm{cmp}$ より込み入っている。}ここでは、大きい側のベクトル $x$ を $P_\eta$ に取り替えるだけでなく、小さい側のベクトルも、一つの決まった多項式から、枠 $\eta$ ごとの $P'_\eta$ に移す。その両方が、一つの数 $\mathrm{cmp}'$ にまとまっている（主張と、証明の冒頭を読んだ範囲での理解）。Lean の文字は $\kappa$ である（前の印では $c'$）。比較の作用素の所の、ひねりの因子 $c'_\psi$（定理~\ref{thm:glue}）とは別のものなので、ここでは $\mathrm{cmp}'$ と書く。
 \item \textbf{使う所}：比較の作用素の所の「三回の交換」（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}。出口 2 の定理も、同じフォルダの \textsf{ExplicitMatching} にある）で、補助の持ち上げのグラム行列式を $L$ 値の積 $\Gamma_j$ に直す（\ref{sec:steptoL} の (3)、定理~\ref{thm:comparisondet}）。
 \end{itemize}
 
@@ -3973,7 +3982,7 @@ $L$ 値 $\to$ 組の持ち上げのノルム & 出番なし（Rallis の内積�
 証明の方針（段ごとに、何を固定して、何を変えるか）は、主定理の後に書いた（\ref{sec:ex-use}）。ここでは、段ごとのゴールを、一つずつの定理として、主定理（定理~\ref{thm:exchange}）と同じ形「大きい側 $= c\cdot$ 小さい側、$|c|^2 = \cdots$」で述べる。先に、段の途中で使う記号を定める。標準の組は、定義~\ref{def:ex-standard} にある。
 
 \begin{definition}[段の途中での持ち上げの記号]\label{def:ex-stagelifts}
-\leanhead{\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.RowColExchangeIdentity}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/Setup.lean:71、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:448、New/Determinant/Exchange/LargeTriple.lean:432}
+\leanhead{\lean{Exchange.ramifiedThetaIntegral}、\lean{Exchange.conjugateRamifiedThetaIntegral}、\lean{Exchange.StandardExchangeAt}、\lean{Exchange.normalizedEqualRankPeriod}}{New/Determinant/Exchange/Setup.lean:71、New/Determinant/Exchange/EquivariantDifference.lean:47、New/Determinant/Exchange/LargeTriple.lean:441、New/Determinant/Exchange/LargeTriple.lean:432}
 $W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$\dim W = \dim V + \dim V'$ のエルミート空間とし、$n = \dim W$、$a = \dim V$、$b = \dim V'$ と置く。$\nu$ を、$(\mathfrak{m}, \chi)$ で穏やかな、重さ $\mu$ の指標とする。$F = \prod_{w \mid \mathfrak{m}} E_w$（$\mathfrak{m}$ を割る素点での完備化の積）、$O = \prod_{w \mid \mathfrak{m}} O_w$ とし、$\chi$ を、$O^\times$ の指標として読む。標準の組（定義~\ref{def:ex-standard}）は、この $a$、$b$、$n$、$F$、$\chi$ についてのものを使う。
 \begin{itemize}[leftmargin=*]
 \item \textbf{段の途中での、二つの持ち上げ。}フォックのベクトル $x \in \mathcal{F}(W, V)$、$y \in \mathcal{F}(W, V')$ について、関数 $\mathcal{L}^\circ_x(\Phi),\ \mathcal{S}^\circ_y(\Psi) : U(W)(\mathbb{A}) \to \mathbb{C}$ を
@@ -3988,7 +3997,35 @@ $W$（共通の空間）、$V$（大きい側）、$V'$（小さい側）を、$
 \item \textbf{指数。}$e = \dim V - \lfloor\dim W/2\rfloor$（Lean の \lean{exchangeIndex}。$\dim W$ が偶数なら、$(\dim V - \dim V')/2$）。$e$ が負のときは $L_*(-e) = L_*(e)^{-1}$ と置く（\lean{lValueProdInt}）。
 \end{itemize}
 \end{definition}
-Lean は、段の主張を、二つの述語で書く。\lean{StandardExchangeAt}（係数 $c$ について「すべての整な $z$ で $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$」）と、\lean{RowColExchangeIdentity}（実数 $\mathrm{den}$（Lean の denominator。分母）と、指標の上の実数値関数 $\Pi$ について「$x \in \mathcal{F}_{\mathrm{rd}}(W, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(W, V')$ で、すべての $\nu$ に、$\mathrm{den}\cdot|c|^2 = L_*(e)\cdot\Pi(\nu)$ となる $c$ があって、前の述語が成り立つ」）である。$\Pi$ には、正規化した周期 $\Pi_X(\nu; v)$ が入る。述語は $\mathrm{den}$ の符号を言わないが、段の定理は、どれも $\mathrm{den} > 0$ を渡す。下の定理は、これらをほどいて書いたものである。
+Lean は、段の等式を、係数 $c$ を引数に取る述語 \lean{StandardExchangeAt}（「すべての整な $z$ で $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$」）で書く。係数の大きさは、その横に、等式「$\mathrm{den}\cdot|c|^2 = L_*(e)\cdot\Pi(\nu)$」として並べる（$\mathrm{den}$ は正の実数で、Lean の denominator（分母）、$\Pi$ は指標の上の実数値関数で、正規化した周期 $\Pi_X(\nu; v)$ が入る）。段 2・段 3 と段の合成の主張は、「$x \in \mathcal{F}_{\mathrm{rd}}(W, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(W, V')$ で、すべての $\nu$ に、$\mathrm{den}\cdot|c|^2 = L_*(e)\cdot\Pi(\nu)$ となる $c$ があって、\lean{StandardExchangeAt} が成り立つ」を開いて書いた形である。段 1 では、$c$ は「あって」ではなく、次の定義の式で与えられる。
+
+\textbf{前の印との違い。}印 \texttt{snap-20261201-1} までは、上の「$c$ があって…」の全体に、述語 \texttt{RowColExchangeIdentity} という名前が付いていた。印 \texttt{snap-20261201-2} で、この述語は消え、主張の中に開いて書かれた。段 1 の補題の名前（\lean{rowColExchangeIdentity_of_periods}、\lean{exists_rowColExchangeIdentity_sum}）と、段 2 の補題の名前（\lean{exists_rowColExchangeIdentity_removing_plane} など）には、消えた述語の名前が残っている。
+
+\begin{definition}[交換の係数と、その尺度]\label{def:ex-coeff}
+\leanhead{\lean{Exchange.periodExchangeCoefficient}、\lean{Exchange.periodExchangeScale}、\lean{Exchange.periodVacuumFactor}、\lean{Exchange.scaledPartnerDeterminant}、\lean{Exchange.finiteLevelPeriodWeight}、\lean{Exchange.IntegralFrame.rowDatumScalar}、\lean{Exchange.norm_periodExchangeCoefficient}、\lean{Exchange.periodExchangeScale_pos}}{New/Determinant/Exchange/LargeTriple.lean:1050、New/Determinant/Exchange/LargeTriple.lean:1075、New/Determinant/Exchange/LargeTriple.lean:861、New/Determinant/Exchange/LargeTriple.lean:852、New/Determinant/Exchange/LargeTriple.lean:817、New/Determinant/Exchange/StableSpacesStandardData.lean:64、New/Determinant/Exchange/LargeTriple.lean:1091、New/Determinant/Exchange/LargeTriple.lean:1101}
+$H$ を双曲平面、$W_1$ を次元が偶数の空間、$V'$ を空間とし、$X = W_1 \oplus H^{\oplus\dim V'}$、$V = V' \oplus W_1$ とする（$X$ の分解は固定する。Lean の引数 $D$）。$K_V \subset U(V)(\mathbb{A}_f)$ を標準のレベル（\lean{stdLevel}）とする。関数 $\mathfrak{w} : U(V)(\mathbb{R}) \to \mathbb{R}$（\textbf{重み}。Lean の $\rho$）、複素数 $I_0$、指標 $\nu$ について、次の量を置く。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{切った重み} $\mathfrak{w}^{\mathrm{cut}} : U(V)(\mathbb{A}) \to \mathbb{C}$（\lean{finiteLevelPeriodWeight}）：$g = (g_\infty, g_f)$ について、ある $u_0 \in U(V')(\mathbb{A}_f) \times U(W_1)(\mathbb{A}_f)$ で $u_0\,g_f \in K_V$（$u_0$ はブロック対角に埋めて掛ける）となるなら $\mathfrak{w}^{\mathrm{cut}}(g) = \mathfrak{w}(g_\infty)$、ならないなら $0$。
+\item \textbf{段に分ける積分} $R_{\mathfrak{w}} = \int \mathfrak{w}^{\mathrm{cut}}(g)\,dg \in \mathbb{C}$：部分群 $(U(V') \times U(W_1))(\mathbb{A})$ による $U(V)(\mathbb{A})$ の左の剰余類の空間の上の積分（Lean の \lean{cosetMeasure} での積分）。Lean の積分は、可積分でない関数については $0$ である。
+\item \textbf{行列式} $d_0 = \det(s_0\,x_{V'}) \in \mathbb{A}_E^\times$（\lean{scaledPartnerDeterminant}）：$V'$ の基底 $x_{V'}$ を、決まったイデール $s_0$（Lean の \lean{scaleIdele}）倍したものの行列式。
+\item \textbf{真空の因子} $\mathrm{vac}_{\mathrm{per}} = \dfrac{\mathrm{vac}(V' \oplus W_1)}{\mathrm{vac}(V')}\cdot\sqrt{|d_0|}^{\,\dim W_1} \in \mathbb{C}^\times$（\lean{periodVacuumFactor}）：大きい側と小さい側の真空の因子（\lean{vacuumFactor}）の比に、$|d_0|$ の平方根のべきを掛けたもの。
+\item \textbf{枠の定数} $\varepsilon$（\lean{IntegralFrame.rowDatumScalar}）：行の標準の関数を、局所の枠の標準の形に直すときの定数。$|\varepsilon| = 1$。$\nu$ の穏やかな部分による。
+\item \textbf{交換の係数}（\lean{periodExchangeCoefficient}）
+\[
+  c_{\mathrm{per}}(\nu; \mathfrak{w}, I_0) \;=\; R_{\mathfrak{w}}\cdot\mathrm{vac}_{\mathrm{per}}\cdot\varepsilon\cdot\nu^{E}(d_0)\cdot I_0 \;\in\; \mathbb{C}
+\]
+（$\nu^{E}$ は $\nu$ の底変換。定義~\ref{def:Lvalue}）と、その\textbf{尺度} $C_{\mathrm{per}}(\mathfrak{w}) = |R_{\mathfrak{w}}\cdot\mathrm{vac}_{\mathrm{per}}| \ge 0$（\lean{periodExchangeScale}）。
+\end{enumerate}
+このとき、
+\begin{enumerate}[label=(\alph*),nosep]
+\item $|c_{\mathrm{per}}(\nu; \mathfrak{w}, I_0)| = C_{\mathrm{per}}(\mathfrak{w})\cdot|I_0|$（\lean{norm_periodExchangeCoefficient}。$|\varepsilon| = |\nu^{E}(d_0)| = 1$ による）。
+\item $\mathfrak{w} \ge 0$、$\mathfrak{w}$ が $1$ の近くで $0$ でなく、$\mathfrak{w}^{\mathrm{cut}}$ が可積分で、$(U(V') \times U(W_1))(\mathbb{A})$ の左からの作用で不変なら、$C_{\mathrm{per}}(\mathfrak{w}) > 0$（\lean{periodExchangeScale_pos}）。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{式で与えられている。ただし、中の重み $\mathfrak{w}$ は、段 1 では選んだもの。}$c_{\mathrm{per}}$ と $C_{\mathrm{per}}$ は、$\mathfrak{w}$ と $I_0$ を決めれば式で決まる。段 1 の定理（定理~\ref{thm:ex-s1}）では、$\mathfrak{w}$ は、存在から取った隆起関数から作る（\lean{exists_contDiff_witt_and_bump}）ので、$c$ の値は、その選び方による。$\nu$ によるのは、$\varepsilon$、$\nu^{E}(d_0)$、$I_0$ である。
+\item \textbf{$R_{\mathfrak{w}} = 0$ もありうる。}前の印では、段に分ける定数を「積分が $0$ なら $1$」と置き換えたもの（\texttt{unfoldingInStagesFactor}）で書き、$0$ でないことを、$\mathfrak{w} \ge 0$ と「$1$ の近くで $0$ でない」だけから得ていた。印 \texttt{snap-20261201-2} では、生の積分 $R_{\mathfrak{w}}$ を使い、フーリエ係数の等式（定理~\ref{thm:ex-s1c}）は $\mathfrak{w}$ に何の条件も付けずに成り立つ。正であること（(b)）には、可積分性と左不変性を仮定する。段 1 は、隆起関数の重みについて、この二つを示している（\lean{IsWittBump.integrable_and_invariant_periodWeight}。証明の本文を読んだ：台がコンパクトな集合の飽和に入ることと、左からの作用で重みが変わらないこと）。
+\end{itemize}
 
 \begin{theorem}[段 1：塔の頂上]\label{thm:ex-s1}
 \leanhead{\lean{Exchange.exists_rowColExchangeIdentity_sum}、\lean{Exchange.rowColExchangeIdentity_of_periods}}{New/Determinant/Exchange/RealVectors.lean:1066、New/Determinant/Exchange/LargeTriple.lean:1241}
@@ -3997,26 +4034,31 @@ $H$ を双曲平面、$W_1$ を、次元が偶数で、双曲平面を直和因�
   X = W_1 \oplus H^{\oplus\dim V'},\qquad
   V = V' \oplus W_1
 \]
-とする（$X$ が共通の空間、$V$ が大きい側、$V'$ が小さい側。$H^{\oplus k}$ は、双曲平面 $k$ 枚の直和。$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}_{\mathrm{rd}}(W_1, V')$、$v_1 \in \mathcal{F}_{\mathrm{rd}}(W_1, W_1)$ とする。このとき、$x \in \mathcal{F}_{\mathrm{rd}}(X, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(X, V')$（$y$ の $0$ での切り口が $v$）と、正の実数 $C_{\mathrm{per}}$（Lean の periodScale）があって、すべての指標 $\nu$ について、複素数 $c$ があって、すべての整な $z$ について
+とする（$X$ が共通の空間、$V$ が大きい側、$V'$ が小さい側。$H^{\oplus k}$ は、双曲平面 $k$ 枚の直和。$\dim X = \dim V + \dim V'$、$e = \dim W_1/2$）。$v \in \mathcal{F}_{\mathrm{rd}}(W_1, V')$、$v_1 \in \mathcal{F}_{\mathrm{rd}}(W_1, W_1)$ とする。このとき、$x \in \mathcal{F}_{\mathrm{rd}}(X, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(X, V')$（$y$ の $0$ での切り口が $v$）と、重み $\mathfrak{w} : U(V)(\mathbb{R}) \to \mathbb{R}$ があって、$C_{\mathrm{per}}(\mathfrak{w}) > 0$ で、すべての指標 $\nu$ について、係数を
+\[
+  c \;=\; c_{\mathrm{per}}\bigl(\nu; \mathfrak{w}, I_0^{W_1}(\nu; v_1)\bigr)
+\]
+（定義~\ref{def:ex-coeff}）とすると、すべての整な $z$ について
 \begin{align*}
   \mathcal{L}^\circ_x(\Phi_z) &= c\cdot\mathcal{S}^\circ_y(\Psi_z), \\
-  |c|^2 &= C_{\mathrm{per}}^2\cdot\bigl|I_0^{W_1}(\nu; v_1)\bigr|^2 .
+  |c|^2 &= C_{\mathrm{per}}(\mathfrak{w})^2\cdot\bigl|I_0^{W_1}(\nu; v_1)\bigr|^2 .
 \end{align*}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item 主定理と違う所は、三つである：空間が頂上の特別な形であること、関数が標準の組だけであること、$c$ の大きさが、$L$ 値ではなく、周期 $I_0^{W_1}$ で書いてあること。
+\item \textbf{$c$ は式で与えられる}（印 \texttt{snap-20261201-2} から）。ただし、式の中の重み $\mathfrak{w}$ と、ベクトル $x$、$y$ は「あって」で取ったもので、$\mathfrak{w}$ は、存在から取った隆起関数から作る（下の「$x$ の作り方」の 2）。前の印では、$C_{\mathrm{per}}$ も $c$ も「あって」だった。
 \item 周期 $I_0^{W_1}(\nu; v_1)$ は、組 $(W_1, W_1)$ の指標の持ち上げの値である。この持ち上げは、$U(W_1)(\mathbb{A})$ の上で定数関数になる（\lean{equalRankRamifiedThetaIntegral_isConstant}）。$|I_0|^2$ が $L_*(\dim W_1/2)$ の定数倍であることは、段 4 が示す。
-\item Lean の主張は「$\mathrm{den} = C_{\mathrm{per}}^{-2}$、$\Pi = \Pi_{W_1}(\,\cdot\,; v_1)$ の \lean{RowColExchangeIdentity}」で、$e = \dim W_1/2$ なので、$L_*$ は約されて、上の式になる。
+\item Lean の主張の大きさの式は、$C_{\mathrm{per}}(\mathfrak{w})^{-2}\cdot|c|^2 = L_*(e)\cdot\Pi_{W_1}(\nu; v_1)$ の形で、$e = \dim W_1/2$ なので、$L_*$ は約されて、上の式になる。この定理は、次の定理の積み重ね（\lean{rowColExchangeIdentity_of_periods}。可積分性と左不変性を仮定に取る）に、隆起関数の重みを入れて、仮定を確かめたものである（証明の本文を読んだ）。
 \end{itemize}
 
-交換の係数 $c$ は、次の定理で、初めて現れる。
+交換の係数 $c$（定義~\ref{def:ex-coeff}）が等式を満たすことは、次の定理で示される。
 \begin{theorem}[段 1 の中：係数 $c$ が生まれる所。フーリエ係数の比較]\label{thm:ex-s1c}
 \leanhead{\lean{Exchange.centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{Exchange.IsPeriodIdentity}、\lean{standardExchangeAt_of_periodIdentity}}{New/Determinant/Exchange/LargeTriple.lean:1118、New/Determinant/Exchange/LargeTriple.lean:753、New/Determinant/Exchange/LargeTriple.lean:1189}
-$H$ を双曲平面とし、$X = W_1 \oplus H^{\oplus\dim V'}$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}_{\mathrm{rd}}(X, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(X, V')$ とし、$\mathfrak{w} : U(V)(\mathbb{R}) \to \mathbb{R}_{\ge 0}$ を、$1$ の近くで $0$ でない関数（\textbf{重み}。Lean の $\rho$）とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
+$H$ を双曲平面とし、$X = W_1 \oplus H^{\oplus\dim V'}$（$\dim W_1$ は偶数）、$V = V' \oplus W_1$ とする。$x \in \mathcal{F}_{\mathrm{rd}}(X, V)$、$y \in \mathcal{F}_{\mathrm{rd}}(X, V')$ とし、$\mathfrak{w} : U(V)(\mathbb{R}) \to \mathbb{R}$ を関数（\textbf{重み}。Lean の $\rho$。条件は付けない）とする。さらに、$x$ の切り口が、$V'$ の符号で表されないグラム行列の点で消えるとする（または、$V'$ が負定値で、$W_1$ が正の符号を持ち、負の符号が半分以下とする）。
 
-このとき、正の実数 $C_{\mathrm{per}}$ があって、すべての指標 $\nu$ と複素数 $I_0$ について、次が成り立つ。$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\mathfrak{w}$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）なら、複素数 $c$ があって
+指標 $\nu$ と複素数 $I_0$ について、$[U(W_1)]$ の上の\textbf{周期の恒等式}が、重み $\mathfrak{w}$、周期 $I_0$ で成り立つ（\lean{IsPeriodIdentity}）とする。$c = c_{\mathrm{per}}(\nu; \mathfrak{w}, I_0)$（定義~\ref{def:ex-coeff}）と置く。このとき、次が成り立つ。
 \begin{enumerate}[label=(\alph*)]
-\item $|c| = C_{\mathrm{per}}\cdot|I_0|$。
+\item $|c| = C_{\mathrm{per}}(\mathfrak{w})\cdot|I_0|$（定義~\ref{def:ex-coeff} の (a)）。
 \item 二つの関数 $F = \mathcal{L}^\circ_x(\Phi_{z_0})$、$F' = \mathcal{S}^\circ_y(\Psi_{z_0}) : U(X)(\mathbb{A}) \to \mathbb{C}$（$z_0$ は、$X$ の分解に合わせた枠。標準の組の一つ）の、フーリエ係数が、$c$ 倍で一致する：
 \[
   F_{jT}\bigl(u\cdot m(r, g)\bigr) \;=\; c\cdot F'_{jT}\bigl(u\cdot m(r, g)\bigr) .
@@ -4025,28 +4067,10 @@ $F_{jT} : U(X)(\mathbb{A}) \to \mathbb{C}$ は、$F$ の、$jT$ でのフーリ�
 \end{enumerate}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{主張は「$c$ があって」だが、証明は、$c$ を式で与える。}証明の中で、
-\[
-  c \;=\; R_{\mathfrak{w}}\cdot\mathrm{vac}_{\mathrm{per}}\cdot\varepsilon\cdot\nu^{E}(d_0)\cdot I_0
-\]
-と置かれている（証明の本文を読んだ）。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.55\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
-\toprule
-因子 & 何か & 大きさ \\
-\midrule
-$R_{\mathfrak{w}}$ & $[U(V' \oplus W_1)]$ の上の積分を、$U(V') \times U(W_1)$ を通して段に分けて解くときの定数（\lean{integral_stages_eq_cosetIntegral_mul}）。重み $\mathfrak{w}$ を有限素点で標準のレベルに切ったものから決まる & $0$ でない。$\nu$ によらない \\
-$\mathrm{vac}_{\mathrm{per}}$ & 大きい側と小さい側の、真空の因子の比 $\times$ $\sqrt{|d_0|}^{\,\dim W_1}$（\lean{vacuumFactor} の比。証明の中の局所の定義で、Lean の文字は $\kappa_0$） & $0$ でない。$\nu$ によらない \\
-$\varepsilon$ & 行の標準の関数を、局所の枠の標準の形に直すときの定数 & 絶対値 $1$ \\
-$\nu^{E}(d_0)$ & $\nu$ の底変換の、イデール $d_0$ での値。$d_0$ は、$V'$ の点から決まる行列式 & 絶対値 $1$ \\
-$I_0$ & 周期（仮定の中の数。段 1 では、等しい階数の指標の持ち上げの値 $I_0(\nu)$ を入れる） & $\nu$ による \\
-\bottomrule
-\end{tabular}
-\end{center}
-$C_{\mathrm{per}} = |R_{\mathfrak{w}}\,\mathrm{vac}_{\mathrm{per}}|$ である（$C_{\mathrm{per}}$ は $\nu$ と $I_0$ より前に、$c$ はその後に置かれる）。$\nu$ によるのは、位相 $\varepsilon\,\nu^{E}(d_0)$ と、周期 $I_0$ だけで、大きさに効くのは $I_0$ だけである。
-\item \textbf{$c$ は、選ばれるのではなく、計算で出る。}両辺のフーリエ係数を、テータ核の一つの項の積分として書く（大きい側は、固定群が $U(W_1)$ の有理点である項、小さい側は、固定群が自明な項）。大きい側の積分を段に分けて解くと、内側の $[U(W_1)]$ の上の積分が、周期の恒等式によって $I_0$ になり、外に出る（証明の中の注釈による。内側の計算 \lean{exists_integral_thetaTerm_eq_of_periods} は読んでいない）。
-\item \textbf{フーリエ係数の等式から、関数の等式へ。}この定理が言うのは、一つの枠 $z_0$ での、試験の組でのフーリエ係数の一致である。次の補題（\lean{standardExchangeAt_of_periodIdentity}）が、同じ $c$ のまま、すべての整な $z$ についての関数の等式$\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ に広げる。二つの辺の差が、小さい側の関数についての同変な線形写像で、一つの標準の関数の所で消えるなら、標準の関数の全部で消える、という議論である（証明の冒頭の注釈による）。
+\item \textbf{$c$ は、主張の中で式（定義~\ref{def:ex-coeff}）で与えられる}（印 \texttt{snap-20261201-2} から。前の印では「正の実数 $C_{\mathrm{per}}$ があって、…複素数 $c$ があって」の形で、式は証明の中にあった）。因子のうち $\nu$ によらないのは $R_{\mathfrak{w}}$ と $\mathrm{vac}_{\mathrm{per}}$、$\nu$ によるのは、絶対値 $1$ の位相 $\varepsilon\,\nu^{E}(d_0)$ と、周期 $I_0$ である。大きさに効くのは $I_0$ だけである。
+\item \textbf{重みに条件が要らなくなった。}前の印のこの定理は、$\mathfrak{w} \ge 0$ と「$1$ の近くで $0$ でない」を仮定し、$C_{\mathrm{per}} > 0$ を結論に含めていた。いまは、等式（(b)）は任意の $\mathfrak{w}$ で成り立ち（$R_{\mathfrak{w}} = 0$ なら両辺の比は $0$ 倍）、$C_{\mathrm{per}}(\mathfrak{w}) > 0$ は別の補題（定義~\ref{def:ex-coeff} の (b)）が、可積分性と左不変性を足して与える。
+\item \textbf{$c$ は、選ばれるのではなく、計算で出る。}両辺のフーリエ係数を、テータ核の一つの項の積分として書く（大きい側は、固定群が $U(W_1)$ の有理点である項、小さい側は、固定群が自明な項）。大きい側の積分を、$U(V') \times U(W_1)$ を通して段に分けて解くと（\lean{integral_stages_eq_cosetIntegral_mul}。外側の積分が $R_{\mathfrak{w}}$）、内側の $[U(W_1)]$ の上の積分が、周期の恒等式によって $I_0$ になり、外に出る（証明の本文の、段に分ける所までを読んだ。内側の計算 \lean{exists_integral_thetaTerm_eq_of_periods} の中身は読んでいない）。
+\item \textbf{フーリエ係数の等式から、関数の等式へ。}この定理が言うのは、一つの枠 $z_0$ での、試験の組でのフーリエ係数の一致である。次の補題（\lean{standardExchangeAt_of_periodIdentity}）が、同じ $c = c_{\mathrm{per}}(\nu; \mathfrak{w}, I_0)$ のまま、すべての整な $z$ についての関数の等式 $\mathcal{L}^\circ_x(\Phi_z) = c\cdot\mathcal{S}^\circ_y(\Psi_z)$ に広げる。二つの辺の差が、小さい側の関数についての同変な線形写像で、一つの標準の関数の所で消えるなら、標準の関数の全部で消える、という議論である（証明の本文を読んだ）。
 \item \textbf{周期の恒等式}（\lean{IsPeriodIdentity}）は、大きい側の核の項を $[U(W_1)]$ の上で積分すると、$\mathfrak{w}\cdot I_0$ に、指標と行列式の因子を掛けた数 $\times$ 小さい側の核の項になる、という主張である（定義の注釈による）。段 1 の定理（\lean{exists_rowColExchangeIdentity_sum}）は、隆起関数を切り口に持つベクトルを作って、これを満たす。
 \end{itemize}
 
@@ -4069,7 +4093,7 @@ $H$ を双曲平面とし、上の段の空間を $W^+ = W \oplus H$（共通の
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item (ii) は、両辺の、等方的な直線に沿った定数項を比べて出る。大きい側 $\mathcal{L}^\circ_{x^+}(\Phi_z)$ の定数項は、$\gamma\cdot\mathcal{L}^\circ_{x}(\Phi_z)$ で、小さい側の定数項は、$\mathrm{vac}_H\cdot\mathcal{S}^\circ_{y}(\Psi_z)$ である。$\gamma$ がテイトの積分で、$L$ 値が一個出る（\ref{sec:ex-plane}）。
-\item (iii) は、(i) と (ii) から出る。Lean は、分母の変わり方 $\mathrm{den} \mapsto \mathrm{den}\cdot C_H/|\mathrm{vac}_H|^2$ として述べる（\lean{removePlaneVector_spec}）。
+\item (iii) は、(i) と (ii) から出る。Lean は、指標ごとに、下の段の係数を式 $c' = c\,\mathrm{vac}_H/\gamma$ で名指しし、大きさを分母の変わり方 $\mathrm{den} \mapsto \mathrm{den}\cdot C_H/|\mathrm{vac}_H|^2$ として述べる（\lean{removePlaneVector_spec}）。平面を除く補題（\lean{exists_rowColExchangeIdentity_removing_plane}）は、上の段の $c$ を「あって」で受け取り、大きい側の空間を同じ符号の空間に取り替えるときの絶対値 $1$ の数 $a$（\lean{StandardExchangeAt.exists_of_same_signs}。「あって」）を掛けて、下の段の係数 $a\,c\,\mathrm{vac}_H/\gamma$ を渡す（証明の本文を読んだ）。主張の上では、下の段の $c$ も「あって」である。
 \item どの高さでも、係数の大きさは「（$\nu$ によらない正の数）$\times$ $L_*$（その高さの指数）」の形を保つ。
 \item $\mathrm{vac}_H$ は式で与えられている：真空の因子 \lean{vacuumFactor}（$0$ でない複素数）。$C_H$ は \ref{sec:ex-plane} の定理の定数 $C_\gamma$ の二乗で、$C_\gamma$ と $\gamma$ は名前の付いた定義（\lean{planeConstantTermModulus}、\lean{planeConstantTermFactor}）の値だが、その引数に入る試験関数 $f_0$（\lean{exists_lineStabilizerTest}）と、大きい側の空間の分解（\lean{exists_isBaseAdapted}）は「あって」で取ってある。だから「$C_H$ は式で与えられている」とは言えない（\lean{exists_planeExchange_size} の証明の本文を読んだ。$f_0$ はその中で、空間の分解は、それを呼ぶ \lean{exists_rowColExchangeIdentity_removing_plane} の中で取っている）。
 \end{itemize}
@@ -4087,7 +4111,7 @@ $\dim W$ を偶数とし、$x \in \mathcal{F}_{\mathrm{rd}}(W, V)$、$y \in \mat
   \mathcal{L}^\circ_x(\Phi) \;=\; c\cdot\mathcal{S}^\circ_y(\Psi) .
 \]
 \end{theorem}
-二つの側の差が、$\Psi$ だけの線形写像で、同変であることを使う（\textsf{EquivariantDifference}、\textsf{StableSpacesStandardData}、\textsf{MatchingPartners}）。段 1〜3 をまとめたものが \lean{exchange_of_matches} で、小さい側を主定理の形 $\mathcal{S}$（組 $(V', W)$）に直す。そのとき、絶対値 $1$ の数が係数に掛かる。
+二つの側の差が、$\Psi$ だけの線形写像で、同変であることを使う（\textsf{EquivariantDifference}、\textsf{StableSpacesStandardData}、\textsf{MatchingPartners}）。段 1〜3 をまとめたものが \lean{exchange_of_matches} で、小さい側を主定理の形 $\mathcal{S}$（組 $(V', W)$）に直す。そのとき、係数に、絶対値 $1$ の数 $d$ が掛かる：段 3 の係数を $c_{\mathrm{std}}$（「あって」）とすると、主定理の形の係数は $c = c_{\mathrm{std}}\cdot d$ で、$d$ は名前の付いた定義（\lean{adjointIntegralPhase}。有限素点の関数の随伴の位相と、空間の符号を反転する位相の積。$|d| = 1$ は \lean{adjointIntegralPhase_spec}）である。Lean の主張は「$c_{\mathrm{std}}$ があって、$c = c_{\mathrm{std}}\cdot d$ と置くと」の形である（前の印では「$c$ があって」の形で、$d$ が掛かっていることは証明の中にあった）。
 
 \begin{theorem}[段 4：頂上の周期の大きさは、正の定数 $\times$ $L$ 値の積]\label{thm:ex-s4}
 \leanhead{\lean{Exchange.exists_normalizedEqualRankPeriod_eq_const}}{New/Determinant/Exchange/TheoremForPartners.lean:871}
@@ -4097,7 +4121,7 @@ $W$ の次元を $2k + 2q$（$q$ は負の符号の数）、$k \le \mu_\tau$ と
 \]
 つまり、$|I_0^{X}(\nu; v)|^2 = C_0\cdot L_*(\dim X/2)$ である。
 \end{theorem}
-段 1 の $|c|^2 = C_{\mathrm{per}}^2\,|I_0|^2$ に入れると、頂上でも $|c|^2 = C_{\mathrm{per}}^2\,C_0\cdot L_*(e)$ となり、主定理と同じ形になる。「$0$ でない」は、段 2$'$ から出る（消えるなら、下へ下ろしていって矛盾する）。「指標によらない」は、段 1〜3 のまとめを、添字 $k$ と $-k$ の両方向に使い、絶対値の二乗を比べて示す（担当の記録による）。段 4 の結果を使うのは段 5 だけなので、循環は無い。穏やかな指標が一つも無いときは、$C_0 = 1$ と置く（場合分けは、ここだけにある）。Lean は、一つ目の形（$\Pi_X = C_0$）で述べる。
+段 1 の $|c|^2 = C_{\mathrm{per}}(\mathfrak{w})^2\,|I_0|^2$ に入れると、頂上でも $|c|^2 = C_{\mathrm{per}}(\mathfrak{w})^2\,C_0\cdot L_*(e)$ となり、主定理と同じ形になる。「$0$ でない」は、段 2$'$ から出る（消えるなら、下へ下ろしていって矛盾する）。「指標によらない」は、段 1〜3 のまとめを、添字 $k$ と $-k$ の両方向に使い、絶対値の二乗を比べて示す（担当の記録による）。段 4 の結果を使うのは段 5 だけなので、循環は無い。穏やかな指標が一つも無いときは、$C_0 = 1$ と置く（場合分けは、ここだけにある）。Lean は、一つ目の形（$\Pi_X = C_0$）で述べる。
 
 \begin{theorem}[段 5：まとめ]\label{thm:ex-s5}
 \leanhead{\lean{Exchange.exchange_theorem}、\lean{Exchange.exchange_identity}}{New/Determinant/Exchange/TheoremForPartners.lean:1057、New/Determinant/Exchange/TheoremForPartners.lean:1143}
@@ -4111,13 +4135,13 @@ $C_0$ は、段 4 の定数である：ある $z \in \mathcal{F}_{\mathrm{rd}}(H
 主定理（定理~\ref{thm:exchange}）は、$C_{\mathrm{ex}} = C_0/\mathrm{den}$ と置き、核の指標を、一般の $\alpha$、$\alpha'$ に移したものである（証明の本文を読んだ）。主定理の定数は
 \[
   C_{\mathrm{ex}} \;=\; \frac{C_0}{\mathrm{den}},\qquad
-  \mathrm{den} = C_{\mathrm{per}}^{-2}\cdot\prod_{i=1}^{\dim V' + 1}\frac{C_{H,i}}{|\mathrm{vac}_{H,i}|^2}
+  \mathrm{den} = C_{\mathrm{per}}(\mathfrak{w})^{-2}\cdot\prod_{i=1}^{\dim V' + 1}\frac{C_{H,i}}{|\mathrm{vac}_{H,i}|^2}
 \]
 である（除く平面は $\dim V' + 1$ 枚。$C_{H,i}$、$\mathrm{vac}_{H,i}$ は、$i$ 枚目を除くときの段 2 の定数。$\mathrm{den}$ の式は、段 1 と段 2 (iii) を合わせたもの。\lean{exists_rowColExchangeIdentity_of_even_rank} と \lean{exists_rowColExchangeIdentity_removing_planes} の証明の本文で、分母が段ごとに掛け合わされることを確かめた）。
 
 \textbf{$c \ne 0$ の理由}は二つである：平面の因子 $\gamma \ne 0$（$L^S(s, \nu)$ は $s \ge 1$ で $0$ にならない）と、頂上の周期が $0$ でないこと（段 4）。使う側が要るのは、定数の値ではなく、$c \ne 0$ と、$|c|^2$ が（ひねりによらない正の数）$\times$（$L$ 値の積）であること、の二つである。
 
-\textbf{書き直す前は、どうなっていたか}（印 \texttt{snap-20261130-1} まで）。定数は、段ごとに「実数 $C$ があって、$C\cdot|c|^2 = L_*\cdot\Pi$」の形で述べ直されていた。$C$ の符号も、$0$ でないことも言わず、段の間での変わり方は証明の中にしかなかった。主定理の証明は、「$C \le 0$ なら、$1$ に取り替える」と場合分けしていた。いまの形は、これを、係数を述語の引数に出し、変わり方を等式で書くことで直したものである。新しい数学は入っていない。
+\textbf{書き直す前は、どうなっていたか}（印 \texttt{snap-20261130-1} まで）。定数は、段ごとに「実数 $C$ があって、$C\cdot|c|^2 = L_*\cdot\Pi$」の形で述べ直されていた。$C$ の符号も、$0$ でないことも言わず、段の間での変わり方は証明の中にしかなかった。主定理の証明は、「$C \le 0$ なら、$1$ に取り替える」と場合分けしていた。印 \texttt{snap-20261201-1} の形は、これを、係数を述語の引数に出し、変わり方を等式で書くことで直したものである。印 \texttt{snap-20261201-2} では、さらに、述語 \texttt{RowColExchangeIdentity} を開いて書き、段 1 の係数を定義（定義~\ref{def:ex-coeff}）にし、段 3 から主定理の形に移るときの位相を \lean{adjointIntegralPhase} と名指した。段に分ける定数を「積分が $0$ なら $1$」と置き換える書き方もやめた（定義~\ref{def:ex-coeff} の後の注）。主定理（\lean{exchange_identity}、\lean{exchange_theorem}）の主張は、どの印でも変わっていない。
 
 段 6 は、二つの出口である（定理~\ref{thm:ex-square}、\ref{thm:ex-explicit}）。
 
@@ -4394,7 +4418,7 @@ $G$ は、点 $x$ を通して（$g \mapsto xgx^{-1}$、\lean{Space.toRatCoords}
 この文書に出てくる保型形式は、どれも、ある空間の元である。どの空間かを書くための記号を、ここで決める。
 
 \begin{definition}[保型形式の空間の記号]\label{def:formspace}
-\leanhead{\lean{Space.Form}、\lean{AlgForm}、\lean{levelSpace}、\lean{LevelPlaces.LevelForm}、\lean{Space.toAlgForm}}{Lib/Adelic/AutomorphicForms/Basic.lean:250、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:107、Lib/Adelic/Hecke/Basic.lean:77、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:499、Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean:214}
+\leanhead{\lean{Space.Form}、\lean{AlgForm}、\lean{levelSpace}、\lean{LevelPlaces.LevelForm}、\lean{Space.toAlgForm}}{Lib/Adelic/AutomorphicForms/Basic.lean:250、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:107、Lib/Adelic/Hecke/Basic.lean:77、Lib/Adelic/AutomorphicForms/LevelForms.lean:158、Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean:214}
 $S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、$K$ をレベル（$G_f$ の開部分群。標準のレベル $K_0$ に入るもの）、$\chi : K \to \mathbb{C}^\times$ を指標とする。
 \begin{itemize}[leftmargin=*]
 \item $\mathcal{A}(S, \lambda)$：$S$ の上の、重さ $\lambda$ の保型形式の空間。レベルは問わない（どの形式も、何かのレベルを持つ）。複素ベクトル空間で、$G_f$ が右からの平行移動で働く。
@@ -4411,7 +4435,7 @@ $S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、
   \end{itemize}
   標準の定値空間の上では、二つは同じ空間である：重さが対応する（\lean{IsHCParam}）とき、線形同型 $\mathcal{A}(E^n, \mathrm{hc}) \simeq \mathcal{A}(E^n, (\kappa, e))$ がある（\lean{Space.toAlgForm}。逆は \lean{ofAlgForm}）。この文書の記号 $\mathcal{A}$ は、二つの書き方を区別しない。
 \item \textbf{レベルと指標は、一つの作り方で付く。}Lean では、表現 $\pi$ と部分群 $K$、指標 $\chi$ から、「$\pi(k)v = \chi(k)v$ となる $v$ の部分空間」を作る \lean{levelSpace} が一つあり、レベルの条件は、すべてこれを通して書いてある。
-\item \textbf{重さ・レベル・指標を束ねた型は、一つだけある}：標準の定値空間の上の \lean{LevelPlaces.LevelForm}。有限次元で、内積（類の上の和）、整な形式の格子、共役ごとのノルムを持つ。下界で使う形式（補助の持ち上げの行き先、組の持ち上げ）は、この型の元である。
+\item \textbf{重さ・レベル・指標を束ねた型は、一つだけある}：標準の定値空間の上の \lean{LevelPlaces.LevelForm}。有限次元で、内積（類の上の和）、整な形式の格子（\lean{LevelForm.IntegralForm}）、共役ごとのノルムを持つ。下界で使う形式（補助の持ち上げの行き先、組の持ち上げ）は、この型の元である。印 \texttt{snap-20261201-2} で、定義と、類の和の内積と、それがペテルソンの内積に等しいこと（\lean{LevelForm.inner_eq_petersson}）を、一つのファイル \src{Lib/Adelic/AutomorphicForms/LevelForms.lean} に置いた。
 \end{itemize}
 
 \textbf{証明に出てくる空間。}
@@ -4421,27 +4445,27 @@ $S$ をエルミート空間、$\lambda$ を重さ（無限素点での型）、
 \toprule
 空間 & 記号 & Lean \\
 \midrule
-源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, \kappa_X)^{K_X}$ & \lean{SourceForm}。部分空間：\lean{RamifiedSourceForm}（分岐した源の形式）、\lean{IntegralSourceForm}（整な源の形式） \\
-上の列の空間 $X_j$ の上の形式 & $\mathcal{A}(X_j, \kappa_X)$（レベルを付けたものは $\mathcal{A}(X_j, \kappa_X)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間には、名前が無い \\
-$Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathcal{A}(W_j, \varsigma)^{J_M}$ & \lean{PrincipalForm}（空間を引数に取る） \\
+源の保型形式（$X_0$ の上） & $\mathcal{A}(X_0, \kappa_X)^{K_X}$ & \lean{SourceForm}（\lean{LevelFormX}~$0$ の略記）。部分空間：\lean{RamifiedSourceForm}（分岐した源の形式）、\lean{IntegralSourceForm}（整な源の形式） \\
+上の列の空間 $X_j$ の上の形式 & $\mathcal{A}(X_j, \kappa_X)$（レベルを付けたものは $\mathcal{A}(X_j, \kappa_X)^{K_{X,j}}$） & \lean{FormX}（レベル無し）。レベルを付けた空間は \lean{LevelFormX}（印 \texttt{snap-20261201-2} で名前が付いた） \\
+$Y_0$、$W_j$ の上の、主レベルの形式 & $\mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathcal{A}(W_j, \varsigma)^{J_M}$ & \lean{PrincipalForm}（空間を引数に取る）。\lean{principalForm_eq_levelSpace} が、選んだレベルと自明な指標の \lean{levelSpace} の形に結ぶ \\
 良い形式、目標の保型形式 & $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$、$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ & \lean{GoodForm}、\lean{TargetForm}（冪等元 $e_0$ の像） \\
-下の列の空間 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形 \\
-補助の持ち上げの行き先 $V_j$ の上の形式 & $\mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}$ & \lean{DescentPair.FormV}（降下のデータ $O$ から、重さ・レベル・指標を読む） \\
+下の列の空間 $Y_j$ の上の形式 & $\mathcal{A}(Y_j, \varsigma_j)$。最後は $\mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ & \lean{FormY}（レベル無し）。$Y_m$ の上は、\lean{LevelForm} の形（解析的な形には \lean{ofAlgForm_lowerChainAtLevel} で戻る） \\
+補助の持ち上げの行き先 $V_j$ の上の形式 & $\mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}$ & \lean{DescentPair.FormV}（降下のデータ $O$ から、重さ・レベル・指標を読む）。源 $W$ の側の形式は \lean{DescentPair.FormW}（印 \texttt{snap-20261201-2} で名前が付いた） \\
 組の持ち上げが住む空間 & $\mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},\psi}, \chi_{\mathsf{p},\psi}}$ & 組と $\psi$ から作った降下のデータの \lean{FormV}。元が \lean{CriticalPair.normalizedPairLift} \\
-三角形、格子の節点の上の形式 & 節点の空間 $V$ について $\mathcal{A}(V, \cdot)$ & \lean{TriangleForm}、\lean{GridForm}、\lean{GridLevelForm} \\
+三角形、格子の節点の上の形式 & 節点の空間 $V$ について $\mathcal{A}(V, \cdot)$ & \lean{TriangleForm}、\lean{GridForm}、\lean{GridLevelForm}。$Y_0$ の節点では、\lean{principalForm_spaceY_zero} が \lean{PrincipalForm} と結ぶ \\
 比較の作用素の、$V^\circ$ の側 & （形式の空間としては書かれていない） & \lean{FormTuple}：類の上の値の表。$V''$ の側は、関数として書いてある \\
 \bottomrule
 \end{tabular}
 \end{center}
 重さの記号：$\kappa_X$ は上の列のヤング図形（\ref{sec:youngc}）、$\kappa_Y$ は下の列の最後の $Y_m$ の重さ（\lean{columnsY}）、$\varsigma$ は $Y_0$・$W_j$ の重さ（Lean の \texttt{paramW}）、$\lambda_O$、$K_O$、$\chi_O$ は降下のデータ $O$ から決まる重さ、レベル、指標（定義~\ref{def:descentpair}）、$\lambda_{\mathsf{p}}$ は、組 $\mathsf{p}$ の、行一本・長さ $\ell_\tau$ の重さ（定義~\ref{def:pairrow}）、$K_{\mathsf{p},\psi}$、$\chi_{\mathsf{p},\psi}$ は、組とひねりから作った降下のデータのレベルと指標である。レベル $K_X$、$J_M$、$J_\psi$ の中身は、それぞれの節で述べる。
 
-\textbf{Lean の側の揃い方}（コードを通して調べた結果。\textsf{Lib/Adelic/AutomorphicForms} の定義は本体を読み、$D$ に付く空間は定義を読んだ）。
+\textbf{Lean の側の揃い方}（コードを通して調べた結果。\textsf{Lib/Adelic/AutomorphicForms} の定義は本体を読み、$D$ に付く空間は定義を読んだ。印 \texttt{snap-20261201-2} で、変わった所の定義と、結ぶ補題の主張を読み直した）。
 \begin{itemize}[leftmargin=*]
-\item 「空間 $S$ の上の、重さ $\lambda$、レベル $K$、指標 $\chi$ の形式の空間」を言う書き方は、一つに決まっていない。型として定義したもの（\lean{Space.Form}、\lean{LevelForm}）、関数の空間の部分加群（\lean{AlgForm}、\lean{FormX}）、\lean{levelSpace} をその場で書いたもの（\lean{SourceForm}、\lean{PrincipalForm} と、名前を付けずに書いた多くの所）、冪等元の像（\lean{GoodForm}）、束ねたデータから読む略記（\lean{FormV}、\lean{FormY}、\lean{TriangleForm}）、類の上の値の表（\lean{FormTuple}）、ただの関数、の七通りがある。
-\item 同じ空間が、二通りの式で書いてある所がある。\lean{AlgForm} と、重さを束ねた別の定義（\lean{valueAt_depthStepOperator_sub_smul_mem_spec}）は、中身が同じである。$Y_m$ の上の形式には、三通りの書き方がある（解析的、代数的、レベル付き）。$Y_0$ の上の主レベルの形式も、\lean{PrincipalForm} の形と、格子の節点の形の、二通りがある。
+\item 「空間 $S$ の上の、重さ $\lambda$、レベル $K$、指標 $\chi$ の形式の空間」を言う書き方は、一つに決まっていない。型として定義したもの（\lean{Space.Form}、\lean{LevelForm}）、関数の空間の部分加群（\lean{AlgForm}、\lean{FormX}）、\lean{levelSpace} をその場で書いたもの（\lean{SourceForm}、\lean{PrincipalForm} と、名前を付けずに書いた多くの所）、冪等元の像（\lean{GoodForm}）、束ねたデータから読む略記（\lean{FormV}、\lean{FormY}、\lean{TriangleForm}）、類の上の値の表（\lean{FormTuple}）、ただの関数、の七通りがある。印 \texttt{snap-20261201-2} で、\lean{SourceForm} は \lean{LevelFormX}~$0$ の略記になり、\lean{levelSpace} をその場で書く形の一つに名前が付いた。共通の型を作る案は、まだ Lean に入っていない（担当の記録による）。
+\item 同じ空間が、二通りの式で書いてある所がある。\lean{AlgForm} と、重さを束ねた別の定義（\lean{Space.AlgebraicForm}）は、中身が同じである（印 \texttt{snap-20261201-2} から、等式 \lean{algForm_eq_algebraicForm} で結ばれている）。$Y_m$ の上の形式には、三通りの書き方がある（解析的、代数的、レベル付き。レベル付きから解析的へは \lean{ofAlgForm_lowerChainAtLevel}）。$Y_0$ の上の主レベルの形式も、\lean{PrincipalForm} の形と、格子の節点の形の、二通りがある（\lean{principalForm_spaceY_zero} と \lean{gridFormRep_false_zero} が結ぶ）。書き方の数は変わっていないが、印 \texttt{snap-20261201-2} で、どの二つの間にも、結ぶ等式が置かれた。
 \item 重さの書き方が三つ（$(\kappa, e)$、それを束ねたもの、$l$）、右からの平行移動の定義が四つある。
-\item 名前の付け方は、\texttt{…Form}（単数）と \texttt{…Forms}（複数）が混ざっている。$W$ の側の形式の空間には、\lean{FormV} に対応する名前が無い。
-\item 置き場所は、Lib の定義は一つのフォルダにまとまっているが、$D$ に付く空間の定義は、十数個のファイルに散っている。
+\item 名前の付け方は、印 \texttt{snap-20261201-2} で、単数（元の型として読む名前。\lean{PrincipalForm}、\lean{GoodForm}、\lean{TargetForm}、\lean{GridLevelForm}、\lean{RamifiedSourceForm}、\lean{IntegralSourceForm}、\lean{FormTuple}、\lean{Space.AlgebraicForm}、\lean{Space.RapidAutomorphicForm} など）に揃った。前の印までは、\texttt{…Form}（単数）と \texttt{…Forms}（複数）が混ざっていた。$W$ の側の形式の空間にも、\lean{FormV} に対応する名前 \lean{FormW} が付いた。
+\item 置き場所は、Lib の定義は一つのフォルダにまとまっているが、$D$ に付く空間の定義は、十数個のファイルに散っている（印 \texttt{snap-20261201-2} でも同じ）。
 \end{itemize}
 
 \subsubsection{ヴェイユ表現、真空、テータ関数}\label{sec:weil}
@@ -5172,22 +5196,26 @@ CM の主定理（定理~\ref{e1:thm:cm}。Lib、Shimura 1971 の定理 5.4。�
 
 正規化された組の持ち上げ（定義~\ref{def:pairdata}。四つの系列の一つ、\ref{sec:threekinds}）のノルムの二乗の、ガロア共役の大きさを、\textbf{等式で}（有界な誤差を除いて）与える。① が大きさの上界なのに対して、② は「大きさは、小さすぎもしない」ことを言う。大きさの出どころは Rallis の内積公式で、ノルムの二乗が $L$ 値で書けることによる。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ。証明の本文まで読んだのは、次のものである：ゴールの定理（定理~\ref{thm:e2goal}。$c_\sigma$ と $r$ の式と、三つの合わせ方）、部品 1（式~\eqref{eq:e2part1}）、組の持ち上げの値のガロア共役（定理~\ref{thm:e2conj}）と、その中で使う jet の共役写像の存在（\lean{exists_isJetConjugation}）、内積のガロア共役の段（定理~\ref{thm:e2inner}）と部品 2（系~\ref{thm:e2part2}）、部品 3（系~\ref{thm:e2part3}）、Rallis の内積公式を六つの因子の形にまとめる段（定理~\ref{thm:pairrallis} の \lean{inner_pairLift_self_eq_L}）。主張と注釈だけ（一部は証明の骨組みまで）なのは、Lib の部分：二重化による Rallis の内積公式（\src{Lib/SiegelWeil/RallisInner}）、局所の和の計算（\lean{vacuumSum_eq_L_div_eulerProd}）、オイラー積の評価（補題~\ref{lem:eulerbound}）、CM の主定理とチョウラ--セルバーグの公式（\src{Lib/CM}。定理~\ref{thm:e2conj} の注「定数の出どころ」）。ファイルは主に \src{New/OneLift/HeckeValues}（New）。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ。証明の本文まで読んだのは、次のものである：ゴールの定理（定理~\ref{thm:e2goal}。$c_\sigma$ と $r$ の式と、三つの合わせ方）、部品 1（式~\eqref{eq:e2part1}）、組の持ち上げの値のガロア共役（定理~\ref{thm:e2conj}）と、その中で使う jet の共役写像の存在（\lean{exists_isJetConjugation}）、内積のガロア共役の段（定理~\ref{thm:e2inner}）と部品 2（系~\ref{thm:e2part2}）、部品 3（系~\ref{thm:e2part3}）、Rallis の内積公式を六つの因子の形にまとめる段（定理~\ref{thm:pairrallis} の \lean{inner_pairLift_self_eq_L}）。定理と定義の主張は、印 \texttt{snap-20261201-2} の Lean で照らし直した。主張と注釈だけ（一部は証明の骨組みまで）なのは、Lib の部分：二重化による Rallis の内積公式（\src{Lib/SiegelWeil/RallisInner}）、局所の和の計算（\lean{vacuumSum_eq_L_div_eulerProd}）、オイラー積の評価（補題~\ref{lem:eulerbound}）、CM の主定理とチョウラ--セルバーグの公式（\src{Lib/CM}。定理~\ref{thm:e2conj} の注「定数の出どころ」）。ファイルは主に \src{New/OneLift/HeckeValues}（New）。}}
 
 
 \begin{theorem}[②、正規化された組の持ち上げのノルムの共役の大きさ（定理~\ref{thm:e2} の再掲）]\label{thm:e2goal}
 \leanhead{\lean{exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:429}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。実数 $c_\sigma$（$n$ にもよる）があって、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、実数 $r$ があって、次の三つが成り立つ。
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。実数 $c_\sigma$（$n$ にもよる）があって、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、
+\[
+  r_{\mathsf{p}} \;=\; \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\nu^\sigma)^{-1}\bigr)\bigr|
+\]
+と置くと、次の三つが成り立つ。
 \begin{enumerate}[label=(\alph*),nosep]
-\item $-4f \le r$。
-\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r \le 4f$。
-\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
+\item $-4f \le r_{\mathsf{p}}$。
+\item $\mathsf{p}$ が空の行を持つ（定義~\ref{def:pairrow}）なら、$r_{\mathsf{p}} \le 4f$。
+\item $\displaystyle\log\bigl|\sigma\bigl(\|\widehat\varphi_1\|^2\bigr)\bigr| \;=\; c_\sigma + r_{\mathsf{p}} + \sum_{\tau \in \Phi} s_\infty(\ell_\tau)$。
 \end{enumerate}
-ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。
+ここで、$\widehat\varphi_1 \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},1}, \chi_{\mathsf{p},1}}$ は、$\mathsf{p}$ の、ひねらない、正規化された組の持ち上げ（定義~\ref{def:pairdata}。階数 $2z$ の標準の定値空間の上の、行一本の重さの保型形式。空間の記号は \ref{sec:formspaces}）、$\|\cdot\|$ は、この空間の内積（類の上の和）のノルム、$\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ は行の長さ（定義~\ref{def:pairrow}）、$s_\infty$ は jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$（定義~\ref{def:mainrem}）、$f$ は無限素点の数である。$r_{\mathsf{p}}$ は、ひねらないデータの共役なデータ $X_{\mathsf{p},1}^\sigma$（定義~\ref{def:conjdata}。指標 $\nu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{pairLiftLogError}）。
 \end{theorem}
 この節のゴールは、この定理である。対象の「組の持ち上げ」の作り方（持ち上げる先、重さ、正規化）は、組の節に移した（\ref{sec:pairlift}）。\textbf{階数 $n$ は、主張の外で決める}（Lean では、添字の有限集合 $n$ を引数に取り、組には条件 \lean{HasLiftRank}：$\#n = 2z$、$z \ge 2$ を課す）。だから $c_\sigma$ は、組によらないが、$n$（つまり $z$）にはよる。下の式でも、$c_P^{\,n}$、$c_S$、$a_\sigma$ が $n$ による。使う側（\lean{heightLe_norm_normalizedPairLift_sq}）は、主な組 $\mathsf{p}$ と、同じ階数の、空の行を持つ組の二つに当てて、差を取って $c_\sigma$ を消す。
 
-\textbf{$c_\sigma$ と $r$ は、式で書ける}（証明の本文を読んだ）。Lean の今の主張は「$c_\sigma$ があって」「$r$ があって」の形だが、証明が差し出すのは、次の二つである。
+\textbf{$c_\sigma$ と $r$ の式}（証明の本文を読んだ）。Lean の主張は、印 \texttt{snap-20261201-2} から、「$c_\sigma$ があって」と、式で与えた $r_{\mathsf{p}}$ の形である（前の印では、$r$ も「あって」だった）。証明が差し出す $c_\sigma$ と、主張の $r_{\mathsf{p}}$ は、次のとおりである。
 \begin{align*}
   c_\sigma &= \log\bigl|\sigma\bigl(|c_P^{\,n}|^2\bigr)\bigr| + \log a_\sigma + c_S, \\
   r_{\mathsf{p}} &= \log\dim(\ell) + \log\bigl|L^{S_0}\bigl(z, (\mu^\sigma)^{-1}\bigr)\bigr| .
@@ -5195,8 +5223,8 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。�
 \begin{itemize}[leftmargin=*]
 \item $c_P$ は真空を整にする定数（$n = 2z$）、$c_S$ は部品 3 の定数（系~\ref{thm:e2part3}。式で定義してある）。
 \item $a_\sigma = |l_\sigma|\cdot|l_{\sigma'}|$ は、部品 2 の定数（系~\ref{thm:e2part2}）。$l_\sigma$ は、組の持ち上げの値のガロア共役の定理（定理~\ref{thm:e2conj}）の定数で、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$。
-\item $r_{\mathsf{p}}$ は、組 $\mathsf{p}$ のひねらないデータ $X_{\mathsf{p},1}$ の、共役なデータ $X_{\mathsf{p},1}^\sigma$（定義~\ref{def:conjdata}。指標 $\mu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{pairLiftLogError}。式で定義してある）。
-\item \textbf{Lean の今の形との差。}式になっていないのは、二つだけである：部品 2 の主張が、データを「$Y$ があって」、定数を「$a$ があって」と述べていること（証明の中では、$Y = X_{\mathsf{p},1}^\sigma$ と $a = |l|\cdot|l'|$ を置いている）。そして、$l$ が、定理~\ref{thm:e2conj} の「あって」から来ること。$l_\sigma$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、この定理は、「あって」の無い形で述べられる。ただし、底で選んでいるものは、式にならない（同じ注）ので、$a_\sigma$ と $c_\sigma$ を定義にするのは、今後の課題として保留した。依頼に出したのは、データ（$X^\sigma$）と $r_{\mathsf{p}}$ を名指しする所までである。
+\item $r_{\mathsf{p}}$ は、組 $\mathsf{p}$ のひねらないデータ $X_{\mathsf{p},1}$ の、共役なデータ $X_{\mathsf{p},1}^\sigma$（定義~\ref{def:conjdata}。Lean の \lean{LValueData.conj}。指標 $\nu^\sigma$）の、ワイル加群の次元の対数と、$L$ 値の対数の和である（Lean の \lean{pairLiftLogError}。式で定義してある）。
+\item \textbf{Lean の形}（印 \texttt{snap-20261201-2}。主張と、証明の本文を読んだ）。前の印で「あって」だったもののうち、次が定義と式になった：共役なデータ $X^\sigma$（\lean{LValueData.conj}）、尺度を掛けた持ち上げ $A = \mathrm{jetScale}^{|\ell|}\cdot\varphi_X$（\lean{LValueData.jetScaledPairLift}）、誤差 $r_{\mathsf{p}}$（この定理の主張の中で、式で与える）、部品 2 の主張の中のデータ $Y$（$Y = X^\sigma$ と名指す）。\textbf{存在のまま残したもの}は、定理~\ref{thm:e2conj} の定数 $t$、$l$、$u$、部品 2 の定数 $a_\sigma$（証明の中では $a_\sigma = |l|\cdot|l'|$）、この定理の $c_\sigma$ である。$l$ を定義にする所まで下りれば（どこまで下りるかは、定理~\ref{thm:e2conj} の注「定数の出どころ」）、「あって」の無い形で述べられるが、底で選んでいるもの（CM の主定理の $\beta_\sigma$ と、単数 $x$）は式にならない（同じ注）ので、$t$、$l$、$u$、$a_\sigma$、$c_\sigma$ を定義にすることは、しないことにした。
 \item \interp $a_\sigma$ の値は、下で選ぶもの（CM のデータなど）によらない。系~\ref{thm:e2part2} の等式の、ほかの三つ（$|\sigma\|A_1\|^2|$、$\Omega^{-|\ell|}$、$\|\varphi_{X^\sigma}\|^2 \neq 0$）が、選び方によらないからである。$l_\sigma$ と $l_{\sigma'}$ のそれぞれは、選び方による。
 \end{itemize}
 
@@ -5206,28 +5234,28 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ と、偶数 $n \ge 4$ を決める。�
 \[
   A_\psi \;=\; \mathrm{jetScale}^{\,|\ell|}\cdot\varphi_\psi
 \]
-と書く。
+と書く（Lean の定義 \lean{LValueData.jetScaledPairLift}。印 \texttt{snap-20261201-2} で名前が付いた）。
 
 \textbf{部品 1：正規化を外す式。}すべての組 $\mathsf{p}$（$z \ge 2$）と、すべての分岐が有限個の素点に収まる指標 $\psi$ について
 \begin{equation}\label{eq:e2part1}
   \|\widehat\varphi_\psi\|^2 \;=\; \bigl|c_P^{\,n}\bigr|^2\cdot M^{|\ell|}\cdot\langle A_\psi, A_\psi\rangle .
 \end{equation}
-これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\psi = c_P^{\,n}\,\pi_M^{\,|\ell|}\cdot A_\psi$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{pairLiftLogConstant_spec} で、定理~\ref{thm:e2goal} の証明の一か所でだけ使う。証明は十行ほどあるが、行数は、定数の並べ替え（$A_\psi$ に名前が無いため）と、実数と複素数の行き来（主張を、後で $\sigma$ を当てるために、複素数の等式で書いてあるため）に使われていて、中身は「定数倍のノルムは、定数の絶対値倍」の一行である。
+これは、定理というほどのものではない。正規化された組の持ち上げは、定義で $\widehat\varphi_\psi = c_P^{\,n}\,\pi_M^{\,|\ell|}\cdot A_\psi$ なので（定義~\ref{def:pairdata}）、内積が、片方について線形、もう片方について共役線形であることから、定数の絶対値の二乗が外に出る。使う事実は、$\bar\pi_M$ の絶対値の二乗が $M$ であること（$\pi_M$ は、ノルムが $M$ の、$K$ の整数）だけである。Lean では、補題 \lean{norm_normalizedPairLift_sq_eq_mul_inner} で、定理~\ref{thm:e2goal} の証明の一か所でだけ使う。証明は十行ほどあるが、行数は、定数の並べ替えと、実数と複素数の行き来（主張を、後で $\sigma$ を当てるために、複素数の等式で書いてあるため）に使われていて、中身は「定数倍のノルムは、定数の絶対値倍」の一行である（主張では、$A_\psi$ を \lean{jetScaledPairLift} で名指す）。
 
 \textbf{部品 2：ガロア共役。}中身は、「組の持ち上げの値の $\sigma$ 共役は、共役なデータの持ち上げの値の、定数倍」という定理（定理~\ref{thm:e2conj}）である。そこから、内積の共役の等式（定理~\ref{thm:e2inner}。複素数の等式）が出て、その絶対値を取ったもの（系~\ref{thm:e2part2}）を、後で使う。
 
 \begin{definition}[共役なデータ]\label{def:conjdata}
-\leanhead{\lean{AutChar.HasWeight.conjChar}、\lean{AutChar.HasWeight.conjChar_spec}、\lean{placePerm}}{Lib/ClassField/HeckeCharacter/Basic.lean:945、Lib/ClassField/HeckeCharacter/Basic.lean:954、New/Foundation/Fields/PrimeDecomposition.lean:48}
+\leanhead{\lean{LValueData.conj}、\lean{AutChar.HasWeight.conjChar}、\lean{AutChar.HasWeight.conjChar_spec}、\lean{placePerm}}{New/OneLift/HeckeValues/CharacterLift.lean:732、Lib/ClassField/HeckeCharacter/Basic.lean:946、Lib/ClassField/HeckeCharacter/Basic.lean:954、New/Foundation/Fields/PrimeDecomposition.lean:48}
 $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とする。$\sigma$ は、$E$ の無限素点の置換 $e_\sigma : \Phi \to \Phi$ を引き起こす（\lean{placePerm}）。持ち上げのデータ $X = (S, \ell, \mu)$ の\textbf{共役なデータ}を
 \[
   X^\sigma \;=\; \bigl(S,\ \ell\circ e_\sigma^{-1},\ \mu^\sigma\bigr)
 \]
 と定める。$\mu^\sigma$ は、$\mu$ の共役な指標：$[U(1)]$ の指標で、有限の点 $v$（無限素点の成分が $1$ のもの）での値が $\mu^\sigma(v) = \sigma(\mu(v))$、重さが $-(\ell_{e_\sigma^{-1}\tau} + z)$ のもの（\lean{conjChar}）。
 \end{definition}
-素点の集合は変わらず、行の長さは、無限素点の置換で並べ替わり、指標は、有限の点での値を $\sigma$ で移したものになる。行の長さの和 $|\ell|$ は、変わらない。Lean の構造体 \lean{LValueData} は、指標の穏やかな部分を別の欄に持つ。$\mu$ の穏やかな部分を $\mu^\flat_w$ と書くと、共役なデータでは、それは各有限素点 $w$ で $\sigma\circ\mu^\flat_w$ である（\lean{conjChar_spec}）。
+素点の集合は変わらず、行の長さは、無限素点の置換で並べ替わり、指標は、有限の点での値を $\sigma$ で移したものになる。行の長さの和 $|\ell|$ は、変わらない。Lean の構造体 \lean{LValueData} は、指標の穏やかな部分を別の欄に持つ。$\mu$ の穏やかな部分を $\mu^\flat_w$ と書くと、共役なデータでは、それは各有限素点 $w$ で $\sigma\circ\mu^\flat_w$ である（\lean{conjChar_spec}）。Lean では、共役なデータは、印 \texttt{snap-20261201-2} から定義 \lean{LValueData.conj} である（$X$ と $\sigma$ から、上の四つの欄を式で作る。定義の本体を読んだ）。前の印では、使う側の主張が「行の長さを並べ替えたデータ $Y$ があって」の形で、定義は無かった。
 
 \begin{theorem}[組の持ち上げの値のガロア共役]\label{thm:e2conj}
-\leanhead{\lean{LValueData.map_pairLift}、\lean{Parameters.exists_isJetConjugation}}{New/OneLift/HeckeValues/CharacterLift.lean:749、New/UpperBound/Kernels/JetConjugatesAndBounds.lean:168}
+\leanhead{\lean{LValueData.map_pairLift}、\lean{LValueData.jetScaledPairLift}、\lean{Parameters.exists_isJetConjugation}}{New/OneLift/HeckeValues/CharacterLift.lean:749、New/OneLift/HeckeValues/CharacterLift.lean:744、New/UpperBound/Kernels/JetConjugatesAndBounds.lean:168}
 $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねりの素点は無い）と、$n = 2z$ を決める。このとき、複素数 $t$、$l$ と、$U(1)(\mathbb{A})$ の元 $u$ があって、
 \[
   |t|^2 = \Omega^{-1},\qquad l \ne 0
@@ -5259,37 +5287,38 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねり
   \item \emph{$\beta_\sigma$：決まっているが、式が証明されていないもの。}$\sigma$ は、曲線の等分点（$x\,\Omega_0$、$x \in K$ の平行移動）を、共役な曲線の等分点（$x'\,\Omega_\sigma$、$x'$ は $\beta_\sigma x$ に近い）に移す。$\beta_\sigma$ は、この働きを表す $K$ の有限アデールである。文献（CM の主定理。Lean の注釈は Shimura 1971, Theorem 5.4 を引く）では、$\beta_\sigma$ は、類体論の相互写像で $\sigma$ に対応するイデールから、式で与えられる。Lean は、「相互法則を除いた形」で、存在だけを証明している（注釈に「without the reciprocity law」とある）。
   \item \emph{単数 $x$：ノルムの逆像の選び方。}$b_\sigma\bar b_\sigma$ は、すべての素点で単数で、共役で不変なので、整な単数 $x$ のノルム $\bar x x$ である（不分岐な拡大では、単数はノルム。\lean{exists_unit_star_mul_self_eq}）。$x$ は、ノルム $1$ の整な単数の分だけ、一通りでない。
   \end{itemize}
-  だから、(i) と (iv) の二か所の選び方に名前を付け、途中の二つの存在定理（\lean{exists_isJetConjugate_translates}、\lean{exists_isJetConjugation}）を、その名前を使う形に述べ直せば、$t_\sigma$、$l_\sigma$、$u_\sigma$ は定義になり、この定理は「あって」の無い形で述べられる。$t_\sigma$ と $b_\sigma$ は、証明の中の値としては空間によらない（主張の上では、空間ごとの存在である）。$l_\sigma$、$u_\sigma$ は、$n$ と素点の集合 $S$ による。
-\item \textbf{Lean の主張の形。}Lean（\lean{map_pairLift}）は、右辺の指標を $\mu^\sigma$（\lean{conjChar}）と名指さず、「重さが $-(\ell_{e_\sigma^{-1}\tau} + z)$ で、穏やかな部分が $S$ の外で自明で、有限の点で $\mu'(v) = \sigma(\mu(v))$ となる、任意の指標 $\mu'$」について述べる（主張を読んだ）。使う側（系~\ref{thm:e2part2} の証明）が、$\mu' = \mu^\sigma$ を入れる。上の主張は、その場合を書いたものである。
+  だから、(i) と (iv) の二か所の選び方に名前を付け、途中の二つの存在定理（\lean{exists_isJetConjugate_translates}、\lean{exists_isJetConjugation}）を、その名前を使う形に述べ直せば、$t_\sigma$、$l_\sigma$、$u_\sigma$ は定義になり、この定理は「あって」の無い形で述べられる（ただし、選び方 (i)、(iv) は残るので、そうはしないことにした。定理~\ref{thm:e2goal} の後の注「Lean の形」）。$t_\sigma$ と $b_\sigma$ は、証明の中の値としては空間によらない（主張の上では、空間ごとの存在である）。$l_\sigma$、$u_\sigma$ は、$n$ と素点の集合 $S$ による。
+\item \textbf{Lean の主張の形。}Lean（\lean{map_pairLift}）は、右辺のデータを共役なデータ $X^\sigma$（\lean{LValueData.conj}）と名指し、左辺を \lean{jetScaledPairLift} で書く（印 \texttt{snap-20261201-2}。主張と証明の本文を読んだ）。上の主張は、その形である。前の印では、右辺の指標を名指さず、「重さが $-(\ell_{e_\sigma^{-1}\tau} + z)$ で、穏やかな部分が $S$ の外で自明で、有限の点で $\mu'(v) = \sigma(\mu(v))$ となる、任意の指標 $\mu'$」について述べ、使う側が $\mu' = \mu^\sigma$ を入れていた。いまの主張は、その一つの場合だけを述べる。\interp 前の主張の条件（重さと、有限の点での値）は $\mu'$ を一つに決めるので（$U(1)(\mathbb{A})$ は、無限素点の部分と有限の部分の積）、主張の強さは変わっていない。使う側が要るのも、この場合だけである。$t$、$l$、$u$ は、いまも「あって」である（下の「定数の出どころ」）。
 \item \textbf{文献}（Lean の注釈による）：Shimura（1975）ほか（定理~\ref{thm:pairrallis} の文献と同じ注釈が、「持ち上げのガロア共役は、共役な指標に属する」と書く）。jet のガロア共役は、付録~\ref{app:e1} の第 4 段。
 \end{itemize}
 
 \begin{theorem}[内積のガロア共役]\label{thm:e2inner}
-\leanhead{\lean{LevelPlaces.map_inner_self_eq}、\lean{Parameters.starConjugateEmbedding}}{Lib/Adelic/AutomorphicForms/LevelForms.lean:317、New/OneLift/HeckeValues/AlgebraicPartSize.lean:180}
-$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ とする。$(t, l, u)$、$(t', l', u')$ を、定理~\ref{thm:e2conj} の、$\sigma$ と $\sigma'$ についての定数とする（素点の集合は、ひねらない組のもの。偶数 $n \ge 4$ は、定理~\ref{thm:e2goal} のとおり決めておく）。$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、$X = X_{\mathsf{p},1}$、$A_1 = \mathrm{jetScale}^{|\ell|}\cdot\varphi_X$ とすると
+\leanhead{\lean{Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul}、\lean{LevelPlaces.map_inner_self_eq}、\lean{Parameters.starConjugateEmbedding}、\lean{LValueData.conj_starConjugateEmbedding}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:274、Lib/Adelic/AutomorphicForms/LevelForms.lean:317、New/OneLift/HeckeValues/AlgebraicPartSize.lean:180、New/OneLift/HeckeValues/AlgebraicPartSize.lean:199}
+$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、$\sigma' = (\text{複素共役})\circ\sigma\circ(\text{複素共役})$ とする。偶数 $n \ge 4$ を、定理~\ref{thm:e2goal} のとおり決めておく。このとき、複素数 $t$、$l$、$t'$、$l'$ と、$U(1)(\mathbb{A})$ の元 $u$、$u'$ があって、$|t|^2 = |t'|^2 = \Omega^{-1}$、$l \ne 0$、$l' \ne 0$ で（証明の中では、$(t, l, u)$、$(t', l', u')$ は、定理~\ref{thm:e2conj} を、ひねらない組の素点の集合で、$\sigma$ と $\sigma'$ に使って得た定数である）、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、$X = X_{\mathsf{p},1}$、$A_1 = \mathrm{jetScale}^{|\ell|}\cdot\varphi_X$（\lean{jetScaledPairLift}）とすると
 \[
   \sigma\langle A_1, A_1\rangle \;=\; \overline{t'^{\,|\ell|}\,l'\,\chi_{X^\sigma}(u')}\cdot t^{\,|\ell|}\,l\,\chi_{X^\sigma}(u)\cdot\langle\varphi_{X^\sigma}, \varphi_{X^\sigma}\rangle .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Lean での場所。}この等式は、いまは、独立した定理ではなく、系~\ref{thm:e2part2} の補題の証明の中の一段（\texttt{h\_inner}）である（証明の本文を読んだ）。一般の形（形式の値の共役が、別の形式の値の定数倍なら、内積の共役は、内積の定数倍）は、Lib の \lean{map_inner_self_eq}。独立した定理にする書き換えを、依頼に出した。
+\item \textbf{Lean での場所。}印 \texttt{snap-20261201-2} から、独立した定理 \lean{exists_map_inner_jetScaledPairLift_eq_mul}（\textsf{New}。\src{New/OneLift/HeckeValues/AlgebraicPartSize.lean}）である（主張と証明の本文を読んだ）。前の印では、系~\ref{thm:e2part2} の補題の証明の中の一段だった。一般の形（形式の値の共役が、別の形式の値の定数倍なら、内積の共役は、内積の定数倍）は、Lib の \lean{map_inner_self_eq} で、証明はこれを使う。
+\item \textbf{主張の上での定数の扱い。}Lean の主張は、六つの定数を「あって」で述べ、定理~\ref{thm:e2conj} の定数とは名指していない。証明の中で、\lean{map_pairLift} を $\sigma$ と $\sigma'$ に使って得たものを渡している。
 \item \textbf{$\sigma$ は、複素共役と交換しない。}$\langle A, A\rangle$ は、$A$ の値と、その複素共役の積の和なので、$\sigma\langle A, A\rangle$ を計算するには、$\sigma$ を $A$ の値に当てたものと、$\sigma$ を複素共役に当てたもの、の両方が要る。後者は、$\sigma'$ を $A$ の値に当てたものの複素共役である。だから、証明は、定理~\ref{thm:e2conj} を、$\sigma$ と $\sigma'$ の二つに使う。
-\item \textbf{$\sigma'$ についての共役なデータは、$X^\sigma$ と同じである。}無限素点の置換は $e_{\sigma'} = e_\sigma$ で、有限の点 $v$ での指標の値は、$\mu(v)$ も $\mu^\sigma(v)$ も絶対値 $1$ なので、$\sigma'(\mu(v)) = \overline{\sigma(\overline{\mu(v)})} = \overline{\sigma(\mu(v)^{-1})} = \overline{\mu^\sigma(v)^{-1}} = \mu^\sigma(v)$ となる。だから、右辺の持ち上げは、$\sigma$ についても $\sigma'$ についても、同じ $\varphi_{X^\sigma}$ である。
+\item \textbf{$\sigma'$ についての共役なデータは、$X^\sigma$ と同じである。}無限素点の置換は $e_{\sigma'} = e_\sigma$ で、有限の点 $v$ での指標の値は、$\mu(v)$ も $\mu^\sigma(v)$ も絶対値 $1$ なので、$\sigma'(\mu(v)) = \overline{\sigma(\overline{\mu(v)})} = \overline{\sigma(\mu(v)^{-1})} = \overline{\mu^\sigma(v)^{-1}} = \mu^\sigma(v)$ となる。だから、右辺の持ち上げは、$\sigma$ についても $\sigma'$ についても、同じ $\varphi_{X^\sigma}$ である（Lean の \lean{conj_starConjugateEmbedding}：$X^{\sigma'} = X^\sigma$。穏やかな部分の値は $1$ のべき根なので、同じ議論が効く）。
 \item \textbf{乗数の比は消える。}$m_\sigma(h)\cdot\overline{m_{\sigma'}(h)} = 1$（\lean{map_finMultiplier_mul_conj}）。添字の並べ替え $i \mapsto i\circ e_\sigma^{-1}$ は、和を変えない。
 \end{itemize}
 
 \begin{corollary}[部品 2：ノルムの二乗のガロア共役]\label{thm:e2part2}
-\leanhead{\lean{pairLiftLogConstant_spec}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:381}
-定理~\ref{thm:e2inner} の記号で、$a_\sigma = |l|\cdot|l'| > 0$ とおく（$n$ にもよる）。$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について
+\leanhead{\lean{Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul}}{New/OneLift/HeckeValues/AlgebraicPartSize.lean:339}
+定理~\ref{thm:e2inner} の記号で、正の実数 $a_\sigma$（$n$ にもよる）があって（証明の中では $a_\sigma = |l|\cdot|l'|$）、$2z = n$ のすべての組 $\mathsf{p} = (\nu, z)$ について、$X = X_{\mathsf{p},1}$ とすると
 \[
   \bigl|\sigma\bigl(\|A_1\|^2\bigr)\bigr| \;=\; \Omega^{-|\ell|}\cdot a_\sigma\cdot\|\varphi_{X^\sigma}\|^2 .
 \]
 \end{corollary}
 \begin{itemize}[leftmargin=*]
-\item \textbf{証明。}定理~\ref{thm:e2inner} の絶対値を取る。指標の値は絶対値 $1$、$|t| = |t'| = \Omega^{-1/2}$。Lean でも、この段は、書き直しと \texttt{ring} の二行である。
+\item \textbf{証明。}定理~\ref{thm:e2inner} の絶対値を取る。指標の値は絶対値 $1$、$|t| = |t'| = \Omega^{-1/2}$。Lean でも、この段は、\lean{exists_map_inner_jetScaledPairLift_eq_mul} を呼んで、書き直しと \texttt{ring} の数行である（証明の本文を読んだ）。
 \item \textbf{$\|A_1\|^2$ は、内積 $\langle A_1, A_1\rangle$ のことで、ノルムの二乗と同じ数である。}$\sigma$ は複素数に働くので、ノルムの二乗（実数）を、複素数 $\langle A_1, A_1\rangle$ として読んで、$\sigma$ を当てる。
 \item \textbf{後で使うのは、この系の形である。}定理~\ref{thm:e2goal} は、大きさの対数についての主張なので、絶対値の形で足りる。
-\item \textbf{Lean の今の主張との差。}Lean の主張は、「正の実数 $a$ があって、すべての組について、行の長さを並べ替えたデータ $Y$ があって」の形である。証明の中では、$Y = X^\sigma$、$a = |l|\cdot|l'|$ を置いている。上の形（$X^\sigma$ と $a_\sigma$ を名指しする）にする書き換えを、依頼に出した。
+\item \textbf{Lean の主張の形}（印 \texttt{snap-20261201-2}）。「正の実数 $a$ があって、すべての組について」の形で、データは $Y = X^\sigma$（\lean{LValueData.conj}）と名指してある。前の印では、データも「行の長さを並べ替えたデータ $Y$ があって」の形だった。$a_\sigma$ は、定理~\ref{thm:e2inner} の $l$、$l'$ が「あって」なので、「あって」のまま残した。
 \end{itemize}
 
 \textbf{部品 3：組の持ち上げのノルムの大きさ。}中身は、Rallis の内積公式（定理~\ref{thm:pairrallis}）である。対数の形（系~\ref{thm:e2part3}）は、内積公式の対数を取って、$L$ 値の対数を上下から抑えたものである。
@@ -7506,7 +7535,7 @@ $1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な
 とする（$A_{\mathsf{q}}$ は定義~\ref{br:def:intalg}）。
 \begin{itemize}[leftmargin=*,nosep]
 \item 有限素点：$H\cdot\|\widehat\varphi_1\|^2 = A_{\mathsf{q}}$ は、すべての $\iota$ で整。
-\item 無限素点：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、② を $\mathsf{p}$ と $\mathsf{q}$ に使う。同じ $c_\sigma$ と、実数 $r_{\mathsf{p}}$、$r_{\mathsf{q}}$（定理~\ref{thm:e2goal} の $r$。そこでの式の記号）について
+\item 無限素点：$\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、② を $\mathsf{p}$ と $\mathsf{q}$ に使う。同じ $c_\sigma$ と、実数 $r_{\mathsf{p}}$、$r_{\mathsf{q}}$（定理~\ref{thm:e2goal} の式で与えた誤差）について
 \[
   \log\bigl|\sigma\|\widehat\varphi_1\|^2\bigr| = c_\sigma + r_{\mathsf{p}} + \sum_\tau s_\infty(\ell_\tau),\qquad
   \log\bigl|\sigma\|\widehat\varphi_{\mathsf{q},1}\|^2\bigr| = c_\sigma + r_{\mathsf{q}} .
@@ -7522,7 +7551,7 @@ $\ell_\tau \ge w(\tau)$（主な組。\lean{IsMainPair.negWeight_sub_z_mem_Icc}�
 
 \textbf{この部分から分かること。}
 \begin{itemize}[leftmargin=*]
-\item ② が使われるのは、一か所だけである（定理~\ref{br:thm:norm} の証明の中で、$\mathsf{p}$ と $\mathsf{q}$ に一回ずつ）。② の定数 $c_\sigma$ は「あって」で与えられるが、組によらないので、引き算で消える。② が「$\forall\sigma\ \exists c_\sigma\ \forall\mathsf{p}\ \exists r$」の順で述べてあるのは、このためである。
+\item ② が使われるのは、一か所だけである（定理~\ref{br:thm:norm} の証明の中で、$\mathsf{p}$ と $\mathsf{q}$ に一回ずつ）。② の定数 $c_\sigma$ は「あって」で与えられるが、組によらないので、引き算で消える。② が「$\forall\sigma\ \exists c_\sigma\ \forall\mathsf{p}$」の順で述べてある（誤差 $r_{\mathsf{p}}$ は式で与えられる）のは、このためである。
 \item ② の誤差 $r$ は、主な組については下からだけ、空の行を持つ組については上からも抑えてある。使うのは、ちょうどその二つである。
 \item この定理の証明は、① を使わない。空の行を持つ組について使うのは、$A_{\mathsf{q}}$ が整であることと、$n_{\mathrm{GL}}n_{\mathsf{q}}^2$ の大きさだけである。
 \end{itemize}

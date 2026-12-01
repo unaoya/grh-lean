@@ -5,8 +5,10 @@
 
 - renamed.tsv は、監視の側が印ごとに作る表（列：old、new、module、evidence）。一つの元の名前に、置き換え先が複数あることがある。
 - 文書は名前の最後の成分だけを書いていることが多いので、最後の成分で照らす。
-- 付け替え先の決め方：呼び名の表（names.json）にその宣言があれば、表の今の名前。無ければ、置き換え先が一つならそれ。
-  複数あるときは、名前が `_spec` で終わるものが一つならそれ（存在定理が、値の定義と性質の補題に分かれた場合）。
+- 付け替え先の決め方：呼び名の表（names.json）にその宣言があれば、表の今の名前。無ければ、確かな行（evidence が fp か doc）の
+  置き換え先が一つならそれ。差分のまとまりからの推測（hunk）は、近くで変わった別の宣言を指すことがあるので、自動では使わない
+  （2026-12-01、三つの名前が、無関係な宣言に付け替わった）。元の名前が `exists_` で始まり、候補のうち `_spec` で終わるものが
+  一つなら、それ（存在定理が、値の定義と性質の補題に分かれた場合）。
   決まらないものは、候補を並べて出す（手で直す）。
 - --apply を付けると、決まったものだけ文書を書き換える。主張の書き方が変わる所（「…があって」など）は、機械では直さない。
   定理環境の見出しにある名前は「見出し」と印を付けて出すので、主張の文を読み直す。
@@ -42,9 +44,12 @@ for doc in docs:
             old = last(m.group(1))
             if old not in cands:
                 continue
-            new = prefer.get(old) or (cands[old][0][0] if len(cands[old]) == 1 else None)
+            # 確かな行（指紋が同じ fp、注釈に置き換え先がある doc）だけで決める。
+            # 差分のまとまりからの推測（hunk）は、近くで変わった別の宣言を指すことがあるので、候補として出すだけ。
+            sure = sorted({c for c, ev in cands[old] if ev in ("fp", "doc")})
+            new = prefer.get(old) or (sure[0] if len(sure) == 1 else None)
             mark = "見出し " if head else ""
-            if not new:
+            if not new and old.startswith("exists_"):
                 # 存在定理が「値の定義」と「性質の補題（_spec）」に分かれたとき：元の定理に当たるのは性質の補題
                 specs = [c for c, _ in cands[old] if c.endswith("_spec")]
                 if len(specs) == 1:

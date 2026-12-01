@@ -710,3 +710,11 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
     - 分ける必要があるファイル：`UpperBound/Objects/Rows.lean`（空間 Y_j・主レベルの形式・良い形式と、降下のデータが一緒）、`Determinant/Twist/FitTwists.lean`（組の定義と、持ち上げを使う比の定義が一緒。grh-edit では、組の定義はすでに別のファイルに移っている）、`OneLift/HeckeValues/AlgebraicPartSize.lean`（② と、それを使う高さの定理が一緒）。
     - まだ依頼にしていない。分け方の細部（下に書く）を利用者と決めてから。
     - **2026-12-01、利用者が決めたこと（依頼は、まだ出さない）。**(1) 境目：空間（X_j、Y_j）と形式の空間、ベッセル周期とポアンカレ写像は「保型形式」。核、持ち上げ、反復持ち上げ、降下のデータは「テータリフト」。(2) 下のフォルダ：数論は 体と素点／ひねりと組／L 値／素数の和。テータ関数は 曲線／空間。jet の評価は ①／②／③／④ の四つ。(3) フォルダの名前：Setting、NumberTheory、Lattice、YoungDiagram、AutomorphicForm、ThetaFunction、ThetaLift、JetEstimates、UpperBound、Spanning、LowerBound、GoodTwists（と、全体の組み立て）。ファイルごとの行き先の最初の表は `study/notes/layout-files.tsv`（分ける必要があるファイルに注を付けた。宣言の単位の分け方は、まだ）。
+
+### 2026-12-01 の追記：印 snap-20261201-2 を文書と照らして出た点（エージェントの報告による）
+
+62. **消えた述語の名前が、補題の名前に残っている。**`RowColExchangeIdentity` は消えて主張に開かれたが、`rowColExchangeIdentity_of_periods`、`exists_rowColExchangeIdentity_sum`、`exists_rowColExchangeIdentity_removing_plane(s)`、`exists_rowColExchangeIdentity_of_even_rank` の名前は、そのまま。名前を、いまの主張（標準の交換の等式と、係数の二乗ノルム）に合わせる。機械的。
+63. **`pairLiftVolumeFactor` の docstring が、別の補題の説明になっている**（「Size of the squared norm of a lift without twist …」）。機械的。
+64. **平面を除く補題で、下の段の係数を式にする。**`exists_of_same_signs` の絶対値 1 の位相 a が「あって」のまま。
+65. **`exists_map_inner_jetScaledPairLift_eq_mul`（内積の共役の、複素数の等式）は、主張の上では、定数が `map_pairLift` の定数と名指されていない。**ガロア共役の定数を定義にしない（保留）かぎり、仕方がない。記録だけ。
+66. **書き換えで弱くなった所は無い、というのが照らした結果**（文書が引く、主張が変わった 133 個。名前の付け替えを戻して比べ、違いが残った 27 個を読んだ）。`rowColExchangeIdentity_of_periods` は仮定（可積分性と左不変性）が増えたが、前の形が「積分が 0 なら 1」に頼っていた分で、呼ぶ側が確かめて渡している。`map_pairLift` は、「条件を満たす任意の指標」から「共役なデータ X.conj σ」の一つの場合になった（指標は条件で一つに決まるので、強さは同じ、というのはメインの側の解釈）。
