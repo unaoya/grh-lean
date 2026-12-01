@@ -604,6 +604,26 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 
 **確かめたこと**：1〜4 の 26 宣言はどれも、UpperBound のほかの宣言を使っておらず、行き先の層か、それより下の宣言だけで書ける（宣言の依存の推移的な閉包で確かめた）。**確かめていないこと**：ビルド。import を消せるかは、宣言の依存から見ただけ（記法・属性・simp の集合だけを使う import は見えない）。行き先のファイル名は決めていない（レーンが決めてよい）。A(b) の側（Divisibility と ElementaryDivisors の中）の構成は、後で考えるので、5 のほかは触らなくてよい。
 
+### 依頼：Seesaw の一般論を、UpperBound から基礎のまとまりへ（候補 91。2026-12-02、人が決めた。候補 90 の後）
+
+**目的**：`UpperBound/Seesaw` の 14 ファイルのうち 9 ファイルは、この証明のデータ `D` に依らない一般論である。これを基礎のまとまりへ下ろし、Seesaw を、シーソー恒等式に固有の部分だけにする。移動と import の付け替えだけで、宣言の名前・主張・証明は変えない。
+
+**調べたこと**（印 snap-20261202-1。宣言の単位で、推移的に：各宣言の閉包を取り、その中の New の宣言の層の最大を「下ろせる一番下の層」とした。宣言ごとの表は `study/notes/layout-seesaw.tsv`）
+
+- 9 ファイルの 330 宣言のうち、`D` に（間接にも）依るのは `EdgePairEvaluation` の 12 だけ。残り 318 の下ろせる一番下の層：Lib だけ 215、Setting 1、NumberTheory 62、Lattice 28、YoungDiagram 3、AutomorphicForm 2、ThetaLift 19。
+- 残りの 5 ファイル（`LevelIdeles`、`UnfoldingStages`、`WeightedLevelClasses`、`GoodDatum`、`SeesawIdentity`）は、134 宣言のうち 113 が `D` に依る。
+
+**すること**
+
+1. **次数付きの格子の 4 ファイルを Lattice へ**（`Lattice/GradedLattices` の隣）：`StandardLines`（32 宣言）、`Sandwich`（11）、`Frequency`（12）、`GluedLevel`（5）。どの宣言も、Lattice までの宣言だけで書ける。
+2. **`IntegralAsCosetSum`（20 宣言）を AutomorphicForm へ**。中身を読んだ：(a) 群の部分群と剰余類の有限集合についての「被覆の重複度」、(b) 有限アデールのユニタリ群のレベルについて、重複度が q のべきを割る有限集合（cut）の構成と、商の上の積分を重み付きの有限和に書くこと、(c) 次数付きの空間のベッセル部分群の有理点による商の上の積分を、cut の上の重み付きの和に書くこと（`Grading.cutIntegral_spec`）。import は `Lib.Weil.Periods.BesselIntegral` だけで、20 宣言とも Lib だけで書ける。格子の話ではなく、アデール群の商の上の積分をレベルの剰余類の和にする話なので、Lattice でなく AutomorphicForm（レベルと類の数え上げの隣）に置く。
+3. **辺の対と隣の格子の 4 ファイルを ThetaLift へ**（下位フォルダを一つ作る。名前はレーンが決めてよい）：`NeighbourLattice`（94）、`NeighbourVacuum`（20）、`AdmissibleEvaluation`（36）、`EdgePairEvaluation` のうち `D` に依らない 88 宣言。どれも ThetaLift までの宣言だけで書ける。
+4. **`EdgePairEvaluation` を分ける**。`D` に依る 12 宣言は Seesaw に残す：`lastGrading`、`lastPairPoint`、`pairAmbientNumber`、`middlePairData`、`xCoordinateNumber`、`lastPairData`、`residueMatrixCount`、`doubleLiftEvalY`、`yCoordinateNumber`、`middlePairPoint`、`evaluatedDatum`、`translatedPointDatumY`（Y の塔に当てる部分）。
+
+**できあがり**：`UpperBound/Seesaw` は、`LevelIdeles`、`UnfoldingStages`、`WeightedLevelClasses`、`GoodDatum`、`SeesawIdentity` と、`EdgePairEvaluation` の残り（12 宣言）で、約 3,500 行（いまは約 9,200 行）。外から使われる宣言は、今までどおり `seesaw_identity` だけ。
+
+**確かめたこと**：上の層の分類（宣言の依存の閉包で）。`IntegralAsCosetSum` は、冒頭の注釈と宣言の一覧を読んだ。**確かめていないこと**：ビルド。1〜3 の行き先のファイル名。3 で、ThetaLift の中のどのファイルより後に置けるか（import の順）。Lib だけで書ける 215 宣言を Lib に入れるかは、第二段で考える（いまは New の中で動かす）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
