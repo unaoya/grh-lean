@@ -805,6 +805,31 @@ lemma normSqAt_goodProjTranslate_le' (s : D.chosenGL) (σ : ℂ ≃+* ℂ) (z : 
 
 **確かめたこと**：今の補題の証明の本文と、`firstBlockLift`・`lowerChainAtLevel`・`lastResidueLevel` の定義（印 snap-20261202-3）。**確かめていないこと**：右移動での不変性そのもの（紙の上の見立て）。Lib を名前で探したが、それらしい補題は見つからなかった（探し方が足りないかもしれない）。
 
+### 依頼：定理 A(a)・A(b) の中身を、c_B を掛ける前の写像の主張として述べる（候補 100。2026-12-02、人が決めた）
+
+**分かったこと**（snap-20261202-3 で、定義する側と使う側を読んだ）
+- `normalizedPoincare s = (invGainFactor : ℂ) • projectedPoincare s`（`UpperBound/NormalizedPoincare.lean:44`）。c_B = `invGainFactor` は、写像の定義だけなら何でもよい数。
+- c_B について使われる性質は三つだけ：(1) 正の有理数（`invGainFactor_pos`。`range_normalizedPoincare`、`normSqAt_normalizedPoincare` はこれだけ）、(2) `log_invGainFactor_le`（定理 A(a) の最後の一行、`TheoremASpanning.lean:71-72`）、(3) `norm_invGainFactor`（定理 A(b) の `normalizedPoincare_mem_integralVectors` の `h_norm`、`TheoremAIndex.lean:47`）。
+- 定理 A(a) の証明は、途中の `h_target` で、掛ける前の写像の上界 `(Θ 1 (projectedPoincare s φ)).normSqAt σ ≤ exp (x^99 + (errorUnit + β))`（β = mainAmount − m·totalRemainder + 2Σ gain l·log l + errorUnit）をまず示している。これが中身。
+- 定理 A(b) の局所の補題も、中身は「l^(−gainExponent l) • (掛ける前のもの) が ι で整」。c_B は、その l 進の絶対値だけが使われる。
+- 使う側（`MainInequality.lean`）は、族 y i = s𝔭 φ について `CovolumeLe`（A(a) から）と `IndexLe`（A(b) から）を作り、定理 C `integral_forms_long` に渡す。`IndexLe` は、整な行列で整なベクトルに運ぶ形（e l ≥ 0）なので、族そのものは c_B を掛けた後でないと述べられない。**だから、c_B を主不等式の中まで遅らせることはしない**（それには `IndexLe` と定理 C を符号つきに直す必要がある。今回の範囲の外）。
+
+**目標の形**
+1. 定理 A(a) の中身を、掛ける前の写像の定理として名前を付ける（`TheoremASpanning.lean`）：
+```lean
+theorem span_setOf_normSqAt_projectedPoincare_le_eq_top :   -- 名前は主張に合わせて決めてよい
+    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
+      (D.Θ 1 (D.projectedPoincare s φ)).normSqAt σ ≤
+        exp (D.mainAmount - D.m * D.totalRemainder
+          + 2 * ∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l + (D.x ^ 99 + 2 * D.errorUnit))} = ⊤
+```
+　このファイルは `invGainFactor`・`normalizedPoincare` を読まない形にする。候補 97 の補題（ノルムの含意）は、結論をこの形（c_B の前）で止める。
+2. 定理 A(b) の局所の補題を、掛ける前の形に：同じ仮定 `hφ` の下で `((ι.1 : ℂ) ^ (-D.gainExponent ι.1)) • D.projectedPoincare s φ ∈ D.targetLattice.integralVectors ι`。c_B は出てこない。
+3. c_B と `normalizedPoincare` は一か所（`NormalizedPoincare.lean` か、その隣の新しいファイル）にまとめ、そこで今の出口の二つを系として出す：`span_short_integralRamified_eq_top`（1 と `normSqAt_normalizedPoincare`、`log_invGainFactor_le`、`le_of_hasLogBound` から）、`indexLe_normalizedPoincare`（2 と `norm_invGainFactor` から。`indexLe_of_mem_image_normalizedPoincare` の組み立てはここへ）。**主不等式から見える主張は変えない。**
+4. 注釈に、c_B の役割を書く：各素数 l で l^(g_l) で割り切れる分を、一つの正の有理数にまとめたもの（正の有理数は、すべての素数での絶対値で決まる）。掛けると、整のまま、大きさが c_B² 倍になる。
+
+**効き目**：大きさと割り切れ方の「交換」が、一つのファイルに見える。定理 A(a) のファイルが c_B の定義を読まない。**受け入れ**：`star_inequality` の主張と公理は不変。1 と 2 が名前の付いた宣言になっている。`TheoremASpanning` と局所の補題のファイルに `invGainFactor` が出てこない。できない所があれば、理由を付けて戻す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
