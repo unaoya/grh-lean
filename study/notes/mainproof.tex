@@ -556,7 +556,6 @@ $\mathcal{P} : \mathcal{A}(X_0, \kappa_X)^{K_X} \to \mathcal{A}(Y_0, \varsigma)^
 \subsubsection{短い源の保型形式}\label{sec:short}
 
 \begin{definition}[短い源の保型形式]\label{goal:def:short}
-\leanhead{}{}
 （Lean に、この集合の名前の付いた宣言は無い。定理 A(a) の主張と、主不等式の証明の中の局所的な定義 \texttt{short} に、同じ式で書いてある。）
 \[
   h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4
@@ -569,7 +568,6 @@ $\mathcal{P} : \mathcal{A}(X_0, \kappa_X)^{K_X} \to \mathcal{A}(Y_0, \varsigma)^
 \end{definition}
 \begin{itemize}[leftmargin=*]
 \item 「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）$s\mathfrak{p}\varphi$ の、ひねらない反復持ち上げである。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ。
-\item \textbf{二つの関係}（定理 A(a) の証明の本文を読んだ）：$\mathcal{A}_X^{\mathrm{ram}}$ は、値が $\exp(fa(\log b)^3)$-短い元（定義~\ref{goal:def:Bshort}）で張られ（\lean{span_isShort_ramifiedSourceForm_eq_top}）、値が $\exp(fa(\log b)^3)$-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。
 \item 長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
 \end{itemize}
 
@@ -593,18 +591,13 @@ $\mathcal{P} : \mathcal{A}(X_0, \kappa_X)^{K_X} \to \mathcal{A}(Y_0, \varsigma)^
 
 \subsubsection{四つの定理}\label{sec:ubgoal}\label{sec:lbgoal}
 
-記号。
+記号は \ref{sec:ubprep} のもの。
 \begin{itemize}[leftmargin=*,nosep]
 \item $\mathcal{T}$：目標の保型形式の空間。$d_T = \dim\mathcal{T}$（\lean{targetDim}）。$\mathsf{L}_{\mathcal{T}}$：目標の格子（定義~\ref{def:targetforms}、\ref{def:target}）。
 \item $\mathcal{A}_X^{\mathrm{ram}}$：分岐した源の保型形式の空間。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$：そのうち整なものの集合（定義~\ref{goal:def:ramified}）。$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$：そのうち短いものの集合（定義~\ref{goal:def:short}）。
 \item $s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$（$s \in \bar{\mathsf G}$）：正規化したポアンカレ写像の平行移動（定義~\ref{goal:def:normpoincare}）。
 \item $\Theta_1$：ひねらない下の反復持ち上げ。$\|\cdot\|_\sigma^2$：共役のノルム（定義~\ref{def:TL} の後）。
-\item 誤差の大きさ：
-\[
-  \mathrm{loss} = fa(\log b)^4,\qquad
-  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss} .
-\]
-$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が短いとは、すべての $s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ となること（定義~\ref{goal:def:short}）。
+\item 誤差の大きさ：$\mathrm{loss} = fa(\log b)^4$。短い源の保型形式の定義（定義~\ref{goal:def:short}）の $h_{\mathrm{short}}$ は、$h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ である。
 \end{itemize}
 
 \begin{theorem}[A(a)：短い保型形式]\label{ub:thm:Aa}
@@ -1792,7 +1785,9 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 \item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と $g \in G_f$ で、$\mathrm{weylNormSq}(\sigma\varphi(g)) \le B$。
 \end{enumerate}
 \end{definition}
-これは、$\varphi$ そのものの値についての条件である。
+これは、$\varphi$ そのものの値についての条件である。短い源の保型形式（定義~\ref{goal:def:short}）のほうは、$\varphi$ の像の、反復持ち上げのノルムについての条件だった。
+
+\textbf{二つの関係}（定理 A(a) の証明の本文を読んだ）：$\mathcal{A}_X^{\mathrm{ram}}$ は、値が $\exp(fa(\log b)^3)$-短い元で張られ（\lean{span_isShort_ramifiedSourceForm_eq_top}）、値が $\exp(fa(\log b)^3)$-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。
 
 
 % ---------------------------------------------------------------------------
