@@ -121,7 +121,6 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \item \textbf{主項}：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。
 \item \textbf{期待値}：$s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)$。$c_1$ は、虚二次体だけで決まる定数。
 \item \textbf{誤差項}：$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。
-\item \textbf{誤差の大きさ}：$\mathrm{loss} = fa(\log b)^4$。
 \end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
@@ -231,9 +230,10 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 \]
 \item \textbf{源の保型形式}の空間：$\mathcal{A}_X = \mathcal{A}(X_0)^{K_0} = \{\varphi \in \mathcal{A}(X_0) : \varphi(gk) = \varphi(g)\ (\forall\,g \in G_0,\ k \in K_0)\}$。
 \item \textbf{分岐した源の保型形式。}$w \in P_N$ ごとに、ノルム $1$ の有限イデール $z_w$ が決まっている：$z_w$ は整、$\{w, \bar{w}\}$ の外で $1$、$w$ を法として位数 $N - 1$。$(R(z_w)\varphi)(g) = \varphi(g\,z_w)$（スカラー行列 $z_w$ による右移動）と置く。
-\[
-  \mathcal{A}_X^{\mathrm{ram}} = \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \;=\; \prod_{w \in P_N}\Bigl(1 - \frac{1}{N-1}\sum_{i=0}^{N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
-\]
+\begin{align*}
+  \mathcal{A}_X^{\mathrm{ram}} &= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
+  &= \prod_{w \in P_N}\Bigl(1 - \frac{1}{N-1}\sum_{i=0}^{N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
+\end{align*}
 \item \textbf{ゲージ。}素数 $p$、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$g \in G_j$、$\xi \in V_j$ について
 \[
   \|\xi\|_{\iota,g} = \max_{I \in I_j}\bigl|\bigl(\rho_j(g_\iota^{-1})\,\iota(\xi)\bigr)_I\bigr|_p ,
@@ -382,7 +382,11 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \begin{theorem}[A(a)：持ち上げが短い保型形式が張る]\label{thm:Aa}
 \leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/TheoremASpanning.lean:28}
 \[
-  \mathcal{A}_X^{\mathrm{short}} = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr)\ \ (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\Bigr\}
+  \mathcal{A}_X^{\mathrm{short}} = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
+  \begin{array}{l}
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4\bigr) \\[2pt]
+  (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})
+  \end{array}\Bigr\}
 \]
 と置くと
 \[
@@ -394,13 +398,14 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \item \textbf{部分空間ではなく、部分集合}である（大きさの条件なので、スカラー倍で閉じていない）。定理は、それが $\mathbb{C}$ の上で $\mathcal{A}_X^{\mathrm{ram}}$ を張る、と言う。
 \item \textbf{証明の中身は、二つのノルムの比較}である。値が小さい形式の集合
 \[
-  \mathcal{A}_X^{\le B} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \|\varphi\|_{\infty,\sigma}^2 \le B\ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\}
+  \mathcal{A}_X^{\mathrm{small}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\}
 \]
-（定義~\ref{def:valueshort}。$\varphi$ そのものの上限ノルムで測る）について、$B_0 = \exp(fa(\log b)^3)$ として
-\[
-  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\le B_0} = \mathcal{A}_X^{\mathrm{ram}}\ \ (\text{定理~\ref{thm:span}}),\qquad \mathcal{A}_X^{\le B_0} \subset \mathcal{A}_X^{\mathrm{short}}\ \ (\text{\ref{sec:assemble}}) .
-\]
-後ろの包含は、「写像 $\varphi \mapsto \Theta_1(s\mathfrak{p}\,\varphi)$ は、上限ノルムの二乗が $B_0$ 以下のものを、二乗和のノルムの二乗が $\exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ 以下のものに送る」という、この写像が大きさをどれだけ増やすかの上界である。
+（定義~\ref{def:valueshort}。$\varphi$ そのものの上限ノルムで測る）について
+\begin{align*}
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}} &= \mathcal{A}_X^{\mathrm{ram}} && (\text{定理~\ref{thm:span}}), \\
+  \mathcal{A}_X^{\mathrm{small}} &\subset \mathcal{A}_X^{\mathrm{short}} && (\text{\ref{sec:assemble}}) .
+\end{align*}
+後ろの包含は、「写像 $\varphi \mapsto \Theta_1(s\mathfrak{p}\,\varphi)$ は、上限ノルムの二乗が $\exp(fa(\log b)^3)$ 以下のものを、二乗和のノルムの二乗が $\exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$ 以下のものに送る」という、この写像が大きさをどれだけ増やすかの上界である。
 \item $\mathrm{main}$ は、下界（定理 C）にも同じ形で現れて、最後に打ち消す。残る $-m\cdot\mathrm{rem}$ が、主不等式の左辺になる。
 \end{itemize}
 
@@ -481,9 +486,10 @@ $\mathrm{Ch}^{\mathrm{w}} = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜
 \begin{theorem}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
 \leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:211、New/UpperBound/Size/ChainSize.lean:86}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について
-\[
-  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(\sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
-\]
+\begin{align*}
+  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2
+  \;\le\; \exp\Bigl(&\sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
+\end{align*}
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{言っていること}：線形写像 $\Theta^X_\Psi : \mathcal{A}_X \to \mathcal{A}(X_m)$ は、上限ノルムの二乗を、高々 $\exp\bigl(\sum_{j<m}S_j + \text{小さい項}\bigr)$ 倍にする。上限ノルムについての、作用素ノルムの上界である（すべての $\sigma$ について、同じ定数で）。
@@ -531,9 +537,11 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
   \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma} .
 \]
 \item \textbf{項の数と係数。}$\prod_{j<m}\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）、$\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))| \le \exp(x^{60})$（弱い係数の条件 (c)）。三角不等式で
-\[
-  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma}\quad(\forall\,g_m \in G_m) .\qedhere
-\]
+\begin{align*}
+  \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|
+  &\;\le\; \exp\bigl(m\,x^{30}\bigr)\cdot\exp\bigl(x^{60}\bigr)\cdot\exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma} \\
+  &\;=\; \exp\bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j<m}S_j\bigr)\cdot\|\varphi\|_{\infty,\sigma}\qquad(\forall\,g_m \in G_m) .\qedhere
+\end{align*}
 \end{enumerate}
 \end{proof}
 
@@ -544,9 +552,11 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \begin{theorem}[行の勘定を入れた形：長い行と短い行]\label{sub:thm:goal}
 \leanhead{\lean{weylNormSq_chainCombination_le_chainSize}、\lean{chainSize}}{New/UpperBound/Size/ChainSize.lean:268、New/UpperBound/Size/ChainSize.lean:93}
 定理~\ref{sub:thm:goalA} と同じ仮定で
-\[
-  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\biggl(m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + fa(\log b)^3\biggr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
-\]
+\begin{align*}
+  \bigl\|\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2
+  \;\le\; \exp\biggl(& m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) \\
+  & + fa(\log b)^3\biggr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
+\end{align*}
 \end{theorem}
 \begin{proof}[証明（Lean の証明の本文を読んだ）]
 サブゴール（定理~\ref{sub:thm:goalA}）の右辺の $\sum_{j<m}S_j$ を、補題~\ref{sub:thm:rows} で抑える。$2(m\,x^{30} + x^{60} + m\,x^{50}) \le \tfrac12 fa(\log b)^3$（尺度の大小関係。$a = xb$）。
@@ -562,12 +572,12 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 
 サブゴールは、$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界だった。定理 A(a) まで、次の順に進む。ノルムは、5 までは上限ノルム、6 で二乗和のノルムに切り替わる。
 \begin{enumerate}[leftmargin=*,nosep]
-\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\le B_0}$ を取る（部品 4：そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le B_0$。
+\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}$ を取る（部品 4：そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$。
 \item 上の列の反復持ち上げ（サブゴール）：$X_m$ の上で、上限ノルムの評価。
 \item $Y_m$ への制限と、レベル $N$（部品 6）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
 \item シーソー恒等式（部品 5）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
 \item $\#\bar{\mathsf G}\,e_0\,s$ を掛ける（部品 7）：上限ノルムから、二乗和のノルムへ。
-\item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$。
+\item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$。
 \end{enumerate}
 
 \subsection{部品 4：値が小さい形式が張る}\label{sec:step-span}
@@ -575,18 +585,16 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/ShortForms.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。
 
 \begin{definition}[値が小さい形式]\label{def:valueshort}
-\leanhead{\lean{IsShort}}{New/AutomorphicForm/ShortForms.lean:24}
-実数 $B > 0$ について
+\leanhead{\lean{IsShort}}{}
 \[
-  \mathcal{A}_X^{\le B} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
+  \mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
 \]
 \end{definition}
 
 \begin{theorem}[値が小さい形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105}
-$B_0 = \exp\bigl(fa(\log b)^3\bigr)$ について
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{}
 \[
-  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\le B_0} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
 \]
 \end{theorem}
 源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。
@@ -616,9 +624,10 @@ $m = 2\varrho + 2$ と書く。$P$ を、$\pi_N$ を割る $E$ の素点の集�
 \]
 $\mathrm{col}(-y/N)$ は、最後の列が $-y/N$（$P$ の素点で）、ほかは $0$ の $n_{2i+1} \times n_{2i}$ 行列。$\mathrm{row}(-\bar{y}/N)$ は、最後の行が $-\bar{y}/N$（$\bar{P}$ の素点で）、ほかは $0$ の $n_{2i+2} \times n_{2i+1}$ 行列。
 \item \textbf{糊付けした反復持ち上げ。}$\psi \in \mathrm{Tw}$、$\mathbf{c} \in \mathbb{C}^{(\mathrm{Tr})}$ について
-\[
-  \Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}} \;=\; \sum_{\mathbf{x} \in \mathrm{Tr}}\mathbf{c}(\mathbf{x})\;\theta_\psi\Bigl(\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)\Bigr) \;:\; \mathcal{A}(X_0) \to \mathcal{A}(X_m) .
-\]
+\begin{align*}
+  \Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}} &\;=\; \sum_{\mathbf{x} \in \mathrm{Tr}}\mathbf{c}(\mathbf{x})\;\theta_\psi\Bigl(\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)\Bigr) \\
+  &\;:\; \mathcal{A}(X_0) \to \mathcal{A}(X_m) .
+\end{align*}
 $\theta_\psi(\phi_0 \otimes \cdots \otimes \phi_{m-1}) = \theta_{\psi,m-1}(\phi_{m-1})\circ\cdots\circ\theta_{\psi,0}(\phi_0)$ を、テンソルについて線形に延ばしたもの。
 \item \textbf{制限。}$\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$、
 \[
@@ -678,14 +687,12 @@ $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
 \leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:224、New/ThetaLift/ColumnLiftData.lean:724}
-$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ とする。
-\[
-  \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3
-\]
-と置くと
-\[
-  \bigl\|\mathrm{res}\,\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 .
-\]
+$\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について
+\begin{align*}
+  \bigl\|\mathrm{res}\,\Theta^X_\Psi\varphi\bigr\|_{\infty,\sigma}^2
+  \;\le\; \exp\Bigl(&\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
+  &+ fa(\log b)^3\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
+\end{align*}
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
 サブゴール（定理~\ref{sub:thm:goalA}）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
@@ -693,10 +700,12 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
 \leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:269、New/ThetaLift/ChainDatumExpansion.lean:374}
-$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について、$\beta$ を定理~\ref{sub:thm:goal2} のとおりとすると
-\[
-  \bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 .
-\]
+$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$ について
+\begin{align*}
+  \bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2
+  \;\le\; \exp\Bigl(&\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
+  &+ fa(\log b)^3\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
+\end{align*}
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
 糊付けを展開すると、$\Psi' \in \mathrm{Ch}^{\mathrm{w}}$ があって $\mathrm{L}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}\big|_{\mathcal{A}_X}$（\lean{expandedChainDatum_spec}。主張を読んだ）。定理~\ref{sub:thm:goal2} を当てる。
@@ -726,9 +735,12 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
   \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma} \;\le\; (\#\bar{\mathsf G})^2\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma} .
 \]
 \item \textbf{上限ノルムから、二乗和のノルムへ}（定義~\ref{def:norms} (3)）。$\#\mathrm{Cl}(Y_m) \le \exp(x^{30})$（\lean{card_stdClasses_le_exp}）：
-\[
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\bigl(x^{99}\bigr)\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
-\]
+\begin{align*}
+  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{2,\sigma}^2
+  &\;\le\; \#\mathrm{Cl}(Y_m)\cdot\bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma}^2 \\
+  &\;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \\
+  &\;\le\; \exp\bigl(x^{99}\bigr)\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
+\end{align*}
 最後は、$x^{30} + 4\log\#\bar{\mathsf G} \le x^{99}$（$\bar{\mathsf G}$ の位数の評価）。\qedhere
 \end{enumerate}
 \end{proof}
@@ -743,10 +755,11 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \noindent\textbf{Lean のファイル}（定理 A(a) だけのファイルと、$c_B$）：\src{New/UpperBound/TheoremASpanning.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
 
 \begin{proof}[定理~\ref{thm:Aa} の証明（Lean の本文を読んだ）]
-$E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。定理~\ref{thm:span} により、$\mathcal{A}_X^{\le B_0} \subset \mathcal{A}_X^{\mathrm{short}}$ を言えばよい。二つの集合は、どちらも $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ の部分集合で、違うのはノルムの条件だけである。だから、\textbf{示すことは、次の一つ}である：$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
-\[
-  \|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}\quad\Longrightarrow\quad \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr) .
-\]
+定理~\ref{thm:span} により、$\mathcal{A}_X^{\mathrm{small}} \subset \mathcal{A}_X^{\mathrm{short}}$ を言えばよい。二つの集合は、どちらも $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ の部分集合で、違うのはノルムの条件だけである。だから、\textbf{示すことは、次の一つ}である：$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\begin{align*}
+  & \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr) \\
+  &\quad\Longrightarrow\quad \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4\bigr) .
+\end{align*}
 以下、そういう $\varphi$、$s$、$\sigma$ を取り、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{$c_B$ を外に出す。}$s\mathfrak{p}$ の定義から $s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\#\bar{\mathsf G}\,e_0\,s\,z\bigr)$。$\Theta_1$ は線形で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。だから
@@ -759,20 +772,25 @@ $E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。定理~\ref{thm:span} に�
   \bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{99})\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \]
 \item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
-\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定 $\|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}$ から
-\[
-  \bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; e^{\beta}\cdot\|\varphi\|_{\infty,\sigma}^2 \;\le\; \exp(\beta + E_0),\qquad \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 .
-\]
-\item \textbf{$c_B$ の大きさ。}定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le E_0$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
-\[
-  \log c_B \;=\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 + b
-\]
+\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定 $\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$ から
+\begin{align*}
+  \log\bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2
+  &\;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + \log\|\varphi\|_{\infty,\sigma}^2 \\
+  &\;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 2fa(\log b)^3 .
+\end{align*}
+\item \textbf{$c_B$ の大きさ。}定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
+\begin{align*}
+  \log c_B &\;=\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \\
+  &\;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + b
+\end{align*}
 （\lean{log_invGainFactor_le}。数の計算で、保型形式は出てこない）。
 \item \textbf{合わせる。}1〜5 から
-\[
-  \log\bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;\le\; 2\log c_B + x^{99} + E_0 + \beta \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + x^{99} + 4E_0 + 2b .
-\]
-$\beta$ の中の $2\sum_p\mathrm{gain}_p\log p$ と、$2\log c_B$ の中の $-2\sum_p\mathrm{gain}_p\log p$ が、打ち消す。最後に、$x^{99} + 4E_0 + 2b \le fa(\log b)^4 = \mathrm{loss}$（尺度の大小関係）。\qedhere
+\begin{align*}
+  \log\bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2
+  &\;\le\; 2\log c_B + x^{99} + \log\bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2 \\
+  &\;\le\; \mathrm{main} - m\cdot\mathrm{rem} + x^{99} + 4fa(\log b)^3 + 2b .
+\end{align*}
+4 の右辺の $2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ と、$2\log c_B$ の中の $-2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ が、打ち消す。最後に、$x^{99} + 4fa(\log b)^3 + 2b \le fa(\log b)^4$（尺度の大小関係）。\qedhere
 \end{enumerate}
 \end{proof}
 

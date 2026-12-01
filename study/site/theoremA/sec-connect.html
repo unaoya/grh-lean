@@ -10,12 +10,12 @@
 <p class="note"><strong>この節の確かさ。</strong>定理 A(a) の証明（<a class="ref" href="sec-assemble.html#sec:assemble">3.5</a>）と、定理 <a class="ref" href="sec-step-restrict.html#sub:thm:goal2">3.8</a>、<a class="ref" href="sec-step-restrict.html#sub:thm:glued">3.9</a> の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題 <a class="ref" href="sec-step-cB.html#lem:goodproj">3.10</a>（<span class="math inline">\(e_0\,s\)</span> の評価）と、<span class="math inline">\(c_B\)</span> の大きさの証明も、本文を読んだ。値が小さい形式が張ること、シーソー恒等式の、証明の中身は読んでいない。</p>
 <p>サブゴールは、<span class="math inline">\(\Theta^X_\Psi\)</span> が上限ノルムをどれだけ増やすかの上界だった。定理 A(a) まで、次の順に進む。ノルムは、5 までは上限ノルム、6 で二乗和のノルムに切り替わる。</p>
 <ol class="ol-plain">
-<li><p>値が小さい形式 <span class="math inline">\(\varphi \in \mathcal{A}_X^{\le B_0}\)</span> を取る（部品 4：そういう形式が張る）。<span class="math inline">\(\|\varphi\|_{\infty,\sigma}^2 \le B_0\)</span>。</p></li>
+<li><p>値が小さい形式 <span class="math inline">\(\varphi \in \mathcal{A}_X^{\mathrm{small}}\)</span> を取る（部品 4：そういう形式が張る）。<span class="math inline">\(\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)\)</span>。</p></li>
 <li><p>上の列の反復持ち上げ（サブゴール）：<span class="math inline">\(X_m\)</span> の上で、上限ノルムの評価。</p></li>
 <li><p><span class="math inline">\(Y_m\)</span> への制限と、レベル <span class="math inline">\(N\)</span>（部品 6）：<span class="math inline">\(Y_m\)</span> の上で、上限ノルムの評価。合成持ち上げ <span class="math inline">\(\mathrm{L}_{1,\mathbf{c}}(\varphi)\)</span> の大きさ。</p></li>
 <li><p>シーソー恒等式（部品 5）：<span class="math inline">\(\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\)</span>。下の列の側の量の、上限ノルムの評価になる。</p></li>
 <li><p><span class="math inline">\(\#\bar{\mathsf G}\,e_0\,s\)</span> を掛ける（部品 7）：上限ノルムから、二乗和のノルムへ。</p></li>
-<li><p><span class="math inline">\(c_B\)</span> を掛ける（数の計算）：<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})\)</span>。</p></li>
+<li><p><span class="math inline">\(c_B\)</span> を掛ける（数の計算）：<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)\)</span>。</p></li>
 </ol>
 <div class="toc"><h3>この章のセクション</h3><ol><li><a href="sec-step-span.html">3.1　部品 4：値が小さい形式が張る</a></li><li><a href="sec-step-seesaw.html">3.2　部品 5：シーソー恒等式</a></li><li><a href="sec-step-restrict.html">3.3　部品 6：合成持ち上げの大きさ（制限、レベル <span class="math inline">\(N\)</span>、糊付け）</a></li><li><a href="sec-step-cB.html">3.4　部品 7：<span class="math inline">\(\#\bar{\mathsf G}\,e_0\,s\)</span> を掛ける</a></li><li><a href="sec-assemble.html">3.5　組み立て：定理 A(a) の証明</a></li><li><a href="s-3-6.html">3.6　確かめていない所</a></li></ol></div>
 <div class="pager"><span><a href="sub-sec-rowsB.html">← 2.4 サブゴールの後：行の勘定を入れた形</a></span><span><a href="sec-step-span.html">3.1 部品 4：値が小さい形式が張る →</a></span></div></main></div></body></html>
