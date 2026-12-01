@@ -7,8 +7,8 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-lower.html">12 下界</a></div>
 <h2 id="sec:CtoE2"><span class="secno" data-lv="1">12.5</span> ② に特有の部分：ひねらない、正規化された組の持ち上げのノルム</h2>
 <p><span class="anchor"></span></p>
-<p>共通の部分の先で、② への道に特有の定理は一つである：主な組の比（補題 <a class="ref" href="sec-common.html#lem:mainpair">12.8</a>）<span class="math inline">\(\to\)</span> 次の定理 <span class="math inline">\(\to\)</span> ②（定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.11</a>）。四つの因子の (1) を与える。</p>
-<div class="env thm" data-num="12.9" id="br:thm:norm"><p class="env-head"><span class="env-name">定理 12.9</span><span class="env-title">（ひねらない、正規化された組の持ち上げのノルムの高さ）</span></p>
+<p>共通の部分の先で、② への道に特有の定理は一つである：主な組の比（補題 <a class="ref" href="sec-common.html#lem:mainpair">12.12</a>）<span class="math inline">\(\to\)</span> 次の定理 <span class="math inline">\(\to\)</span> ②（定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.11</a>）。四つの因子の (1) を与える。</p>
+<div class="env thm" data-num="12.14" id="br:thm:norm"><p class="env-head"><span class="env-name">定理 12.14</span><span class="env-title">（ひねらない、正規化された組の持ち上げのノルムの高さ）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean#L496"><code>heightLe_norm_trivialLift_sq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean#L504"><span class="src">New/OneLift/HeckeValues/AlgebraicPartSize.lean:504</span></a></p>
 <p><span class="math inline">\(1 \le j \le m\)</span>、<span class="math inline">\(\mathsf{p} = (\nu, z)\)</span> を <span class="math inline">\(j\)</span> 本目の持ち上げの主な組、<span class="math inline">\(\widehat\varphi_1\)</span> を、<span class="math inline">\(\nu\)</span> の、ひねらない、正規化された組の持ち上げ（<span class="math inline">\(U(2z)\)</span> の上の保型形式）とする。<span class="math inline">\(\iota\)</span> によらない定数の族 <span class="math inline">\(\iota \mapsto \|\widehat\varphi_1\|^2\)</span> の高さは <span class="math display">\[\mathrm{budget} - \sum_{\tau \in \Phi} s_\infty\bigl(w(\tau)\bigr),\qquad s_\infty(i) = \log i! + i\log(M/\Omega)\]</span> 以下である。</p>
@@ -25,7 +25,7 @@
 <p>高さが大きく負とは、「共役がすべて小さい数 <span class="math inline">\(H\)</span> を掛けると整になる」ということで、<span class="math inline">\(\|\widehat\varphi_1\|^2\)</span> が算術的に大きいことを意味する。<span class="math inline">\(s_\infty(\ell)\)</span> は、階数 <span class="math inline">\(\ell\)</span> の jet の大きさの目安だった（<a class="ref" href="sec-e1.html#sec:e1">8.3</a>、<a class="ref" href="sec-e2.html#sec:e2">8.4</a>）。持ち上げの値が階数 <span class="math inline">\(\ell_\tau\)</span> の jet なので、行の長さがここに出てくる。</p>
 <p><strong>この部分から分かること。</strong></p>
 <ul>
-<li><p>② が使われるのは、一か所だけである（定理 <a class="ref" href="#br:thm:norm">12.9</a> の証明の中で、<span class="math inline">\(\mathsf{p}\)</span> と <span class="math inline">\(\mathsf{q}\)</span> に一回ずつ）。② の定数 <span class="math inline">\(c_\sigma\)</span> は値が分からないが、<span class="math inline">\(\mathsf{p}\)</span> によらないので、引き算で消える。② が「<span class="math inline">\(\forall\sigma\ \exists c_\sigma\ \forall\mathsf{p}\)</span>」の順で述べてあるのは、このためである。</p></li>
+<li><p>② が使われるのは、一か所だけである（定理 <a class="ref" href="#br:thm:norm">12.14</a> の証明の中で、<span class="math inline">\(\mathsf{p}\)</span> と <span class="math inline">\(\mathsf{q}\)</span> に一回ずつ）。② の定数 <span class="math inline">\(c_\sigma\)</span> は値が分からないが、<span class="math inline">\(\mathsf{p}\)</span> によらないので、引き算で消える。② が「<span class="math inline">\(\forall\sigma\ \exists c_\sigma\ \forall\mathsf{p}\)</span>」の順で述べてあるのは、このためである。</p></li>
 <li><p>② の誤差 <span class="math inline">\(r\)</span> は、主な組については下からだけ、空の行を持つ組については上からも抑えてある。使うのは、ちょうどその二つである。</p></li>
 <li><p>この定理の証明は、① を使わない。空の行を持つ組について使うのは、<span class="math inline">\(A_{\mathsf{q}}\)</span> が整であることと、<span class="math inline">\(n_{\mathsf{q}}\)</span> の大きさだけである。</p></li>
 </ul>

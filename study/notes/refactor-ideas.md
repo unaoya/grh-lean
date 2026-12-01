@@ -630,3 +630,19 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 22. **`datum` という名前が、型の違う五種類に使われている。**snap-20261201-1 で、名前に datum を含む識別子の出現は 1,500 以上。型で分けると：(1) 𝒮(Hom(S, T)) の元（`modDatum`、`datumY`、`fockDatum`、`localDatum`、`indicatorDatum`）、(2) 有限部分の元（`vacuumDatum`、`blockDatum`、`translateDatum`）、(3) 有限環の上の行列の関数（`stdColDatum`、`stdRowDatum`、`charDatum`、`directDatum`、`EdgeDatum`、`nextDatum`）、(4) 平行移動の係数についての述語（`IsChainDatum`、`IsWeakChainDatum`）、(5) 辺の行列の組の関数についての述語（`IsPathDatum`）。同じ名前 `pointDatum` が、`AlgebraicPartIntegrality.lean` では (2)、`SquareLaw.lean` では (3)。文書では、(1)(2) をシュワルツ関数、(3) を行列の関数、(4) を反復持ち上げの係数、(5) を経路の関数と呼ぶことに決めた（writing-style.md の 4a 節）。Lean も、名前を型で分ければ読みやすくなる（たとえば (1)(2) は `…Schwartz` か `…Vector`、(3) は `…Fn`、(4) は `…Coeffs`）。数が多いので、主題ごとに。まだ依頼にしていない。
 23. **`chain` は、合成した写像の名前。**文書では「反復持ち上げ」と呼ぶことに決めた（空間の列は「持ち上げの列」。Lean に、列そのものの宣言は無い）。Lean の名前は、そのままでも筋は通る（iterated lift の意味で chain）。改名の候補としては弱い。記録だけ。
 24. **`CriticalPair` の成分 `negWeight`（重さの符号を変えたもの）を、指標の重さから読む形にできるか。**文書では wt_τ(ν)（ν の、τ での重さ）と書き、negWeight(τ) = −wt_τ(ν) と対応を書いた。Lean で、成分を持たずに指標から読めるなら（`AutChar` の重さを返す関数があれば）、構造体の成分が一つ減る。組の依頼（範囲を分ける案は見送り）の続きとして検討。まだ依頼にしていない。
+
+### 2026-12-01 の追記：12 章（下界）の前半を書き直して出た候補（エージェントの報告。Lean の本文を読んだ範囲は、その報告による）
+
+機械的なもの：
+
+25. **体積の一つの等式が、四つの宣言に分かれている。**`exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant` → `exists_div_chainDeterminant_one_eq` → `exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq` → `exists_chainDeterminant_one_div_eq`。三つ目で足した正値性は、唯一の使い手が `obtain ⟨-, -, h⟩` で捨てている。まとめられる。
+26. **Θ の単射性が、名前の無い式で三か所にある。**`(D.lowerChainAtLevel_injective ϑ).comp D.targetForms.injective_subtype`（`NormOfChain.lean` の 116、344 行、`TargetLattice.lean` の 120 行あたり）。補題一つにできる。
+27. **同じ形の補題が二つ。**`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio` と `…_quotientRatio`。
+28. **存在形の包みで、主張が証明より弱い。**`exists_hasSmallRatios_heightLe_liftDeterminant_div` は、証明では「どの良い族でも成り立つ」ことを示しているが、主張には `HasSmallRatios` しか残していない。定理 C の中で `exists_isRegularFamily` と `heightLe_liftDeterminant_ratio` を直接使えば、要らない。
+
+数学の中身に踏み込むもの：
+
+29. **`covolume_add_index_nonneg` の仮定 (b) は、すべての許されるひねりについて要求しているが、使うのは ψ_ι で、ι と ῑ の場合だけ。**弱めれば、γ を ι で添字付けた族にできる。
+30. **体積の等式の C と e は、存在から取られている**（c は `exists_inner_chain_eq` の存在から）。`lastLevelIndexExponent` などから、式で与えられる可能性がある。`exists_span_isAuxiliaryForm_eq_top` の e′ と γ も存在形。
+
+文書の側で残った問題（利用者に確かめる）：一本の持ち上げの体積の記号が、4 章（`liftDeterminant(ψ, j)` を Z_j(ψ) と書く）と 12 章（Z_j(ψ^j)）でずれている。4 章の `thm:mainpaircount` で、分岐した組の比に符号が無い（Lean は ratio_{q_b}(ψ^{s_b})）。budget と Γ_j の定義が、使う所より後ろにある。12 章の後半の ρ = ratio_{𝗊_2} が ρ_ij とぶつかる。高さも「… 以下」という関係で定義されている（指数・余体積と同じ扱いにするか）。

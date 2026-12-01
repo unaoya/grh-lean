@@ -5858,91 +5858,111 @@ $m$ 本の合計 & 長い行（a-place $\tau$ ごと） & 短い行（素点 $\t
 \section{下界}\label{ch:lower}
 % 抜き出す元：archive/mainineq-grh（下界の中身、主項の出どころ、良いひねり）、archive/thetalift-jets（下界）、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」「ガロア表現はどこから入るか」
 
-ひねり付きの格子の体積の下界（定理 C）を述べる。章の並びは次のとおり：ゴール（\ref{sec:lattice}）、定理 C の証明の形（\ref{sec:lbframe}。積公式と、素数ごとのひねり。主項の出どころ）、定理 C から jet の評価 ②、④、① への道（\ref{sec:bridgehow}。Lean の宣言の依存）、三つの道に共通の部分（\ref{sec:common}）、② に特有の部分（\ref{sec:CtoE2}）、④ に特有の部分（\ref{sec:CtoE4}）、① に特有の部分（\ref{sec:CtoE1}）、まとめと入力（\ref{sec:Cinputs}）、良いひねり（\ref{sec:goodtwists}）。
+整な目標の保型形式の族の余体積の下界（定理 C）を述べる。章の並びは次のとおり：ゴール（\ref{sec:lattice}）、定理 C の証明の形（\ref{sec:lbframe}。積公式と、素数ごとのひねり）、定理 C から jet の評価 ②、④、① への道（\ref{sec:bridgehow}。Lean の宣言の依存）、三つの道に共通の部分（\ref{sec:common}。主項の出どころ）、② に特有の部分（\ref{sec:CtoE2}）、④ に特有の部分（\ref{sec:CtoE4}）、① に特有の部分（\ref{sec:CtoE1}）、まとめと入力（\ref{sec:Cinputs}）、良いひねり（\ref{sec:goodtwists}）。
 
-前の章に置いたものは、ここでは引くだけにする：下界の側のヤング図形と、「反復持ち上げ $\to$ 段 $\to$ 組」の分かれ方は \ref{ch:rows} 章（\ref{sec:lowerdiagrams}、\ref{sec:lowersteps}、\ref{sec:steptoL}）、下の反復持ち上げと補助の持ち上げの関係（三角形）は \ref{ch:relations} 章、良いひねりの存在は \ref{ch:goodtwists} 章にある。
+前の章に置いたものは、ここでは引くだけにする：下界の側のヤング図形と、「反復持ち上げ $\to$ 段 $\to$ 組」の分かれ方は \ref{ch:rows} 章（\ref{sec:lowerdiagrams}、\ref{sec:lowersteps}、\ref{sec:steptoL}）、下の反復持ち上げと補助の持ち上げの関係（三角形）は \ref{ch:relations} 章、良いひねりの族の定義と存在は \ref{ch:goodtwists} 章（定義~\ref{def:regular}、定理~\ref{thm:regular}）にある。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の前半（\ref{sec:lattice} から \ref{sec:mainpair} と、主項の数え方まで）で読んだ範囲。}定理・補題・定義の主張は、すべて Lean の本文を読んで照らした。証明の本文まで読んだのは、定理 C、素数ごとのひねり、持ち上げの単射性、体積の比と、そのもとの等式、良いひねりでの一本の持ち上げ、一本の持ち上げの費用、$L$ 値の積の比、主な組の比（最後の式変形の確かめの部分を除く）。その下の定理（反復持ち上げのノルム、比較の作用素の性質、試験形式、②、④、良いひねりの族の存在）は、主張だけを引く。データの数の間の不等式（$m^2tx_1 \le b$ など）は、Lean がデータの対数の上界の補題から取り出しているのを見ただけで、数値は確かめていない。ファイルは \src{New/Determinant}、\src{New/OneLift}、\src{New/Reduction/Lattices}（New）と、\src{Lib/General/LinearAlgebra/GramDeterminant.lean}、\src{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean}（Lib）。}}
 
 \subsection{ゴール}\label{sec:lattice}
 
-ひねり付きの格子、余体積と指数、目標の格子、高さの定義は \ref{sec:ubprep}、ひねりは定義~\ref{def:twist}、$L$ 値と組は \ref{sec:pairs} にある。この章のゴールは、次の定理である（定理~\ref{thm:C} の再掲）。
+ひねり付きの格子、余体積と指数、目標の格子、高さの定義は \ref{sec:ubprep}、ひねりは定義~\ref{def:twist}、$L$ 値と組は \ref{sec:pairs}、主項 $\mathrm{main}$ は定義~\ref{def:mainrem} にある。この章のゴールは、次の定理である（定理~\ref{thm:C} の再掲）。
 
 \begin{theorem}[C：整な保型形式の族は、短すぎない（再掲）]\label{thm:Cgoal}
 \leanhead{\lean{integral_forms_long}}{New/Determinant/Twist/LongForms.lean:212}
-$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ を目標の保型形式の空間（定義~\ref{def:targetforms}）、$d_T = \dim\mathcal{T}$ とし、$\mathsf{L}_{\mathcal{T}}$ を目標の格子（定義~\ref{def:target}）とする：空間 $\mathcal{T}$ と、$m$ 重のひねり $\psi$ ごとの持ち上げ（下の反復持ち上げ）
-\[
-  \Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}
-\]
-の族である。$y_1, \dots, y_n \in \mathcal{T}$ を一次独立とし、$n \ge (1 - 4/b^2)\,d_T$ とする。$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数が $\delta$ 以下、余体積が $c$ 以下なら
+$\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ を目標の保型形式の空間（定義~\ref{def:targetforms}）、$d_T = \dim\mathcal{T}$ とし、$\mathsf{L}_{\mathcal{T}}$ を目標の格子（定義~\ref{def:target}）とする。$n \ge (1 - 4/b^2)\,d_T$ とし、$y_1, \dots, y_n \in \mathcal{T}$ を一次独立とする。$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数が $\delta$ 以下、余体積が $c$ 以下（定義~\ref{def:covol}）なら
 \[
   c + 2\delta \;\ge\; d_T\bigl(\mathrm{main} - 3fa(\log b)^4\bigr).
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Lean との対応}（主張を読んだ）：$\mathcal{T}$ は \lean{targetForms}、$d_T$ は \lean{targetDim}、$\mathsf{L}_{\mathcal{T}}$ は \lean{targetLattice}、「指数が $\delta$ 以下」は \lean{TwistedLattice.IndexLe}、「余体積が $c$ 以下」は \lean{TwistedLattice.CovolumeLe}。持ち上げの行き先は、$Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の形式の空間（\lean{LevelForm}）。
-\item \textbf{指数と余体積は、まだ言葉で書いてある。}Lean では、どちらも「$\cdots$ 以下」という命題として定義されていて、数を返す定義は無い。記号を導入して不等式で書くかどうかは、中身を見てから決める（保留）。
+\item \textbf{目標の格子の持ち上げ。}$\mathsf{L}_{\mathcal{T}}$ は、$m$ 重のひねり $\psi$（定義~\ref{def:twist}）ごとの下の反復持ち上げ
+\[
+  \Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}
+\]
+を持ち上げとする、$\mathcal{T}$ の上のひねり付きの格子である。$\psi$ が素数 $p$ で許されるのは、$\psi$ のモジュラスのノルム $N(Q_\psi)$ が $p$ と素なときである（\lean{targetLattice}）。
+\item \textbf{Lean との対応}（主張と証明の本文を読んだ）：$\mathcal{T}$ は \lean{targetForms}、$d_T$ は \lean{targetDim}、$\mathsf{L}_{\mathcal{T}}$ は \lean{targetLattice}、$\Theta_\psi$ は \lean{Data.Θ}（\lean{lowerChainAtLevel} を $\mathcal{T}$ に制限したもの）、「指数が $\delta$ 以下」は \lean{TwistedLattice.IndexLe}、「余体積が $c$ 以下」は \lean{TwistedLattice.CovolumeLe}。
+\item \textbf{指数と余体積は、まだ言葉で書いてある。}Lean では、どちらも「$\cdots$ 以下」という関係として定義されていて、数を返す定義は無い。記号を導入して不等式で書くかどうかは、保留にしてある。族の高さ（定義~\ref{def:height}。\lean{HeightLe}）も、同じく「$\cdots$ 以下」という関係である。
 \end{itemize}
-定理 C の議論は、高さ（定義~\ref{def:height}）の言葉で進む。
+証明は、族 $y$ を基底に補い（\ref{sec:lbframe}）、素数ごとに選んだひねりで体積の比を測る。その比の高さの評価（補題~\ref{lem:volratio} と定理~\ref{br:thm:single}）が、この章の前半の中心で、主項 $\mathrm{main}$ はそこから出る（\ref{sec:common}）。
 
 \subsection{証明の形：積公式と、素数ごとのひねり}\label{sec:lbframe}
 
-\textbf{何を測るか。}登場するものを、先に並べる。$\mathcal{T}$ は目標の保型形式の空間、$\Theta_\psi : \mathcal{T} \to H_\psi$ はひねり $\psi$ の持ち上げ（下の反復持ち上げ）、$H_\psi = \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ はその行き先の内積空間である。
-\begin{itemize}[leftmargin=*]
-\item \textbf{グラム行列式 $\mathrm{Gram}(\psi)$}：$\mathcal{T}$ の基底 $v_1, \dots, v_{d_T}$ を一つ決めたとき、持ち上げた先のベクトルの内積を並べた行列の行列式
-\[
-  \mathrm{Gram}(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)_{i,k}.
-\]
-内積は、行き先 $H_\psi$ の内積（保型形式のペテルソン内積の有限版）である。基底は、族 $y_1, \dots, y_n$ に補助の保型形式 $z_1, \dots, z_{n'}$ を足したものを取る（$n + n' = d_T$）。
-\item \textbf{体積 $Z(\psi)$}：$Z(\psi) = \det(\Theta_\psi^*\Theta_\psi)$（\lean{volume}、\lean{chainDeterminant}）。$\mathcal{T}$ の正規直交基底を持ち上げたもののグラム行列式で、線形写像 $\Theta_\psi$ が体積を何倍にするか（の二乗）を表す。基底によらない、持ち上げだけで決まる数である。
-\item \textbf{二つの関係}：どの $\psi$ でも
+\subsubsection{記号と定義}
+
+$L$ を、ひねりの集合 $T$ の上の、有限次元の複素内積空間 $V$ のひねり付きの格子（定義~\ref{def:TL}）とし、その持ち上げを $\Theta_\psi : V \to H_\psi$（$\psi \in T$）、随伴を $\Theta_\psi^* : H_\psi \to V$ と書く。この章で使うのは $V = \mathcal{T}$、$L = \mathsf{L}_{\mathcal{T}}$、$T$ は $m$ 重のひねりの全体、$H_\psi = \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ の場合である。
+
+\begin{definition}[ひねり付きの格子の体積と、グラム行列式]\label{br:def:gram}
+\leanhead{\lean{TwistedLattice.volume}、\lean{Matrix.gram}、\lean{volume_targetLattice}}{}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item ひねり $\psi \in T$ での\textbf{体積}を $Z_L(\psi) = \det(\Theta_\psi^*\Theta_\psi) \in \mathbb{C}$ とする。$\Theta_\psi^*\Theta_\psi : V \to V$ の行列式で、$V$ の正規直交基底の像のグラム行列式に等しい。
+\item $V$ の元の族 $v = (v_1, \dots, v_d)$ について、そのグラム行列式を $\mathrm{Gram}_V(v) = \det\bigl(\langle v_i, v_k\rangle\bigr)_{i,k}$、ひねり $\psi$ で持ち上げたもののグラム行列式を $\mathrm{Gram}_\psi(v) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)_{i,k}$ とする。
+\end{enumerate}
+\end{definition}
+$L = \mathsf{L}_{\mathcal{T}}$ のときの体積は、定義~\ref{def:gramdets} の $Z(\psi)$（\lean{chainDeterminant}）である（\lean{volume_targetLattice}。定義から等しい）。$Z(\psi)$ は正の実数である（\lean{chainDeterminant_pos}）。
+
+$d = \dim V$ のとき、線形代数から
 \begin{equation}\label{eq:gramZ}
-  \mathrm{Gram}(\psi) = Z(\psi)\cdot G_{\mathcal{T}},
+  \mathrm{Gram}_\psi(v) = Z_L(\psi)\cdot\mathrm{Gram}_V(v)
 \end{equation}
-ここで $G_{\mathcal{T}}$ は、基底 $v_i$ の $\mathcal{T}$ の中でのグラム行列式で、$\psi$ によらない（\lean{det_gram_comp}）。
-\end{itemize}
+が成り立つ（\lean{det_gram_comp}。Lib。主張を読んだ）。定理というほどのものではない。右辺の $\mathrm{Gram}_V(v)$ は $\psi$ によらないので、ひねりを替えたときのグラム行列式の変わり方は、体積の比だけで決まる。
 
-\textbf{測りたいのは、ひねらないグラム行列式 $\mathrm{Gram}(1)$ の、無限素点での大きさである。}族 $y$ の余体積が $c$ 以下とは、$y$ の部分の $\mathrm{Gram}(1)$ の、すべての共役の絶対値が $e^c$ 以下、ということだった（定義~\ref{def:covol}）。定理 C は $c$ を下から抑える主張なので、「$\mathrm{Gram}(1)$ は、無限素点で小さくなれない」と言えばよい。
+\subsubsection{証明の方針}
 
-道具は積公式である。$0$ でない代数的な数は、すべての素点での大きさ（の対数）を足すと $0$ になる。だから、\textbf{有限素点でよく割り切れる数は、無限素点で大きい}。$\mathrm{Gram}(1)$ が各素数で整であることしか分からなければ、積公式から出るのは $c + 2\delta \ge 0$ だけである（「整数は $1$ 以上」）。main を出すには、$\mathrm{Gram}(1)$ が各素数で\textbf{大きく割り切れる}ことを言う必要がある。
-
-\textbf{素数ごとに、ひねりを一つ選ぶ。}割り切れることを言うために、各 $\iota$（素数 $p$）に、$p$ で許されるひねり $\psi_\iota$ を一つ選ぶ。関係~\eqref{eq:gramZ} を $\psi = 1$ と $\psi = \psi_\iota$ で使って割ると
+\begin{enumerate}[leftmargin=*]
+\item \textbf{測るもの。}族 $y$ の余体積が $c$ 以下とは、ひねらない持ち上げ $\Theta_1$ での $y$ のグラム行列式の、すべての共役の絶対値が $e^c$ 以下ということだった（定義~\ref{def:covol}）。定理 C は $c$ を下から抑える主張なので、「$y$ を基底に補ったもののグラム行列式 $\mathrm{Gram}_1$ は、無限素点で小さくなれない」と言えばよい。
+\item \textbf{積公式。}$0$ でない代数的な数は、すべての素点での大きさの対数を足すと $0$ になる。だから、有限素点でよく割り切れる数は、無限素点で大きい。$\mathrm{Gram}_1$ が各素数で整であることしか分からなければ、出るのは $c + 2\delta \ge 0$ だけである。$\mathrm{main}$ を出すには、$\mathrm{Gram}_1$ が各素数で大きく割り切れることを言う。
+\item \textbf{素数ごとのひねり。}各 $\iota$（素数 $p$）に、$p$ で許されるひねり $\psi_\iota$ を一つ選び、式~\eqref{eq:gramZ} を $\psi = 1$ と $\psi = \psi_\iota$ で使って割る：
 \[
-  \mathrm{Gram}(1) = \mathrm{Gram}(\psi_\iota)\cdot\frac{Z(1)}{Z(\psi_\iota)} .
+  \mathrm{Gram}_1 = \mathrm{Gram}_{\psi_\iota}\cdot\frac{Z(1)}{Z(\psi_\iota)} .
 \]
-\begin{itemize}[leftmargin=*,nosep]
-\item $\mathrm{Gram}(\psi_\iota)$ は、$\iota$ で整である（格子の定義により、整な保型形式の持ち上げは整。族 $y$ が整でない分は指数 $\delta$ で、補助の $z$ が整でない分は定数 $\gamma$ で測る）。整なので、割り切れる分を打ち消すことはない。
-\item だから、\textbf{体積の比 $Z(1)/Z(\psi_\iota)$ が $\iota$ で大きく割り切れれば}、$\mathrm{Gram}(1)$ も $\iota$ でそれだけ割り切れる。割り切れることの証明を、体積の比に押し付ける、という戦略である。
-\item $\psi_\iota = 1$ を選ぶと比は $1$ で、何も得られない。うまいひねりを選ぶことが要る。
-\item ひねり $\psi_\iota$ は、データだけから決める。族 $y$ にも、補助の $z$ にもよらない。
-\end{itemize}
-記号の注意：$\Theta_\psi$ は持ち上げ（線形写像）、$\psi_\iota$ は $\iota$ のために選んだひねりで、$\Theta_{\psi_\iota}$ がそのひねりの持ち上げである。
+$\mathrm{Gram}_{\psi_\iota}$ は $\iota$ で整である（族 $y$ が整でない分は指数 $\delta$、補った元が整でない分は定数 $\gamma$ で測る）。だから、体積の比 $Z(1)/Z(\psi_\iota)$ が $\iota$ で大きく割り切れれば、$\mathrm{Gram}_1$ も $\iota$ でそれだけ割り切れる。割り切れることの証明を、体積の比に押し付ける。$\psi_\iota = 1$ では比は $1$ で、何も得られない。
+\item \textbf{体積の比の評価。}良いひねりの族（定義~\ref{def:regular}）を取ると、比 $Z(1)/Z(\psi_\iota)$ の高さは $d_T(b + fa(\log b)^4 - \mathrm{main})$ 以下になる（補題~\ref{lem:volratio}、定理~\ref{br:thm:single}）。これを積公式に入れると、定理 C が出る。
+\end{enumerate}
+族 $(\psi_\iota)_\iota$ は、良いひねりの族の存在（定理~\ref{thm:regular}。\lean{exists_isRegularFamily}）から一つ取る。族 $y$ にも、補った元にもよらない。記号の注意：$\Theta_\psi$ は持ち上げ（線形写像）、$\psi_\iota$ は $\iota$ のために選んだひねりで、$\Theta_{\psi_\iota}$ がそのひねりの持ち上げである。
 
 \interp ひねりは、同じ保型形式を素数 $p$ で測る別の物差しである。ひねった物差しで整なら、ひねらない側の体積は、体積の比の分だけ $p$ で小さい。
 
+\subsubsection{積公式でまとめる補題}
+
 \begin{lemma}[素数ごとのひねり]\label{lem:covol}
 \leanhead{\lean{covolume_add_index_nonneg}}{New/Reduction/Lattices/TwistedLattice.lean:477}
-$L$ をひねり付きの格子とし、どの持ち上げ $\Theta_\psi$ も単射とする。$y_1, \dots, y_n, z_1, \dots, z_{n'}$ を $V$ の基底、各 $\iota$ で $\psi_\iota$ を $\iota$ の素数で許されるひねりとする。（Lean では、一般の有限次元の空間 $V$ の上のひねり付きの格子についての補題である。ここでは $V = \mathcal{T}$、$L = \mathsf{L}_{\mathcal{T}}$。）次の (a)〜(d) を仮定する。
+$L$ を、ひねりの集合 $T$ の上の、有限次元の複素内積空間 $V$ のひねり付きの格子とし、すべての $\psi \in T$ で $\Theta_\psi$ は単射とする。$y_1, \dots, y_n, z_1, \dots, z_{n'} \in V$ は一次独立で、$n + n' = \dim V$ とする。$\iota \mapsto \psi_\iota \in T$ を、各 $\iota$ で $\psi_\iota$ が $\iota$ の素数で許されるものとし、$\gamma : T \to \mathbb{C}^\times$ を写像とする。次の (a)〜(d) を仮定する。
 \begin{enumerate}[label=(\alph*),nosep]
   \item 族 $y$ の余体積が $c$ 以下、指数が $\delta$ 以下。
-  \item $0$ でない数 $\gamma(\psi)$ があって、$\gamma(\psi)\Theta_\psi z_i$ は、$\psi$ が許される素数の上のすべての $\iota$ で整。
-  \item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$。
-  \item 族 $|\gamma(\psi_\iota)|^{-2}$ の高さが $b_{\mathrm{denom}}$ 以下、族 $Z(1)/Z(\psi_\iota)$ の高さが $b_{\mathrm{volume}}$ 以下。
+  \item すべての $i$、$\iota$ と、$\iota$ の素数で許されるすべての $\psi \in T$ で、$\gamma(\psi)\,\Theta_\psi z_i$ は $\iota$ で整。
+  \item すべての $i$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1 z_i\|_\sigma^2 \le e^{b_{\mathrm{short}}}$。
+  \item 族 $\iota \mapsto |\gamma(\psi_\iota)|^{-2}$ の高さが $b_{\mathrm{denom}}$ 以下、族 $\iota \mapsto Z_L(1)/Z_L(\psi_\iota)$ の高さが $b_{\mathrm{volume}}$ 以下。
 \end{enumerate}
 このとき
 \[
   c + 2\delta + n'(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{volume}} \ge 0 .
 \]
 \end{lemma}
-\begin{proof}[証明の形]
-$\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
+\begin{itemize}[leftmargin=*]
+\item \textbf{渡すもの。}$\gamma$ と族 $(\psi_\iota)$ は、存在から取るのではなく、パラメータとして渡す。定理 C では、$\gamma$ は補助の保型形式の定理（定理~\ref{br:thm:aux}）が与える数、$(\psi_\iota)$ は良いひねりの族である。
+\item \textbf{(b) は強めに仮定してある。}証明で使うのは、$\psi = \psi_\iota$ で、$\iota$ と、その複素共役 $\bar\iota$ についてだけである。
+\item \textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：行列式の大きさと整除性を比べる評価は既知とされ、関連する文献に Bost（2001）、Laurent（1994、補間行列式）が挙げられている。Lean での場所は New。
+\end{itemize}
+\begin{proof}[証明（証明の本文を読んだ）]
+\textbf{方針}：$\mathrm{Gram}_1 = \mathrm{Gram}_1(y, z)$ を、$\iota$ ごとに三つの因子に分け、因子の高さを足して、$\mathrm{Gram}_1$ の共役の大きさと積公式で比べる。式~\eqref{eq:gramZ} から、各 $\iota$ で
 \[
-  \mathrm{Gram}(1) = \bigl(|\gamma(\psi_\iota)|^{2n'}\,\mathrm{Gram}(\psi_\iota)\bigr)\cdot|\gamma(\psi_\iota)|^{-2n'}\cdot\frac{Z(1)}{Z(\psi_\iota)} .
+  \mathrm{Gram}_1 = \Bigl(|\gamma(\psi_\iota)|^{2n'}\,\mathrm{Gram}_{\psi_\iota}\Bigr)\cdot|\gamma(\psi_\iota)|^{-2n'}\cdot\frac{Z_L(1)}{Z_L(\psi_\iota)} .
 \]
-一つ目の因子の高さは $2\delta$ 以下（(a) の指数と (b) の整数性）、二つ目は $n' b_{\mathrm{denom}}$ 以下、三つ目は $b_{\mathrm{volume}}$ 以下（(d)）。だから $\mathrm{Gram}(1)$ の高さは $2\delta + n' b_{\mathrm{denom}} + b_{\mathrm{volume}}$ 以下。一方、$\mathrm{Gram}(1)$ の共役の絶対値は $\exp(c + n' b_{\mathrm{short}})$ 以下（(a) の余体積と (c)）。持ち上げが単射なので $\mathrm{Gram}(1) \ne 0$ で、積公式から主張が出る。単射性は、$Z(\psi_\iota) \ne 0$（割り算ができる）にも使う。
+\begin{itemize}[leftmargin=*,nosep]
+\item 一つ目の因子の高さは $2\delta$ 以下（\lean{heightLe_pow_mul_det_gram}）。指数の行列 $u$（$\iota$ で整な成分）と、$z$ の側の $\gamma(\psi_\iota)$ を対角に並べた行列（\lean{eliminationMatrix}）が、$\Theta_{\psi_\iota}(y, z)$ を $\iota$ で整なベクトルに移す。$\bar\iota$ でも同じ行列を取り、整の両立（定義~\ref{def:TL} の (4)）で内積を整にする。行列はひねりによらないので、$\iota$ と $\bar\iota$ で同じひねり $\psi_\iota$ に使える。
+\item 二つ目の因子の高さは $n'b_{\mathrm{denom}}$ 以下、三つ目は $b_{\mathrm{volume}}$ 以下（(d)）。
+\item $\mathrm{Gram}_1$ の共役の絶対値は $\exp(c + n'b_{\mathrm{short}})$ 以下（(a) の余体積と (c)。フィッシャーとアダマールの不等式。\lean{CovolumeLe.sumElim}）。
+\item 持ち上げが単射で、族が一次独立なので $\mathrm{Gram}_1 \ne 0$。単射性は $Z_L(\psi_\iota) \ne 0$（割り算ができること）にも使う。
+\end{itemize}
+積公式（\lean{HeightLe.neg_le_of_norm_map_le}）から、$-(2\delta + n'b_{\mathrm{denom}} + b_{\mathrm{volume}}) \le c + n'b_{\mathrm{short}}$。これが主張である。
 \end{proof}
 
 結論の式を読む。$b_{\mathrm{volume}}$ が大きく負（体積の比がよく割り切れる）なら、$c + 2\delta$ はその分だけ大きくなければならない。これが定理 C の形である。
 
-\textbf{定理 C の証明が直接使う五つの定理。}Lean の証明（\src{New/Determinant/Twist/LongForms.lean:219}。約 $40$ 行）を読むと、定理 C は、次の五つの定理を組み合わせて出している。
+\subsubsection{定理 C の組み立て}
+
+Lean の証明（\src{New/Determinant/Twist/LongForms.lean:218}。約 $35$ 行。証明の本文を読んだ）では、定理 C は、次の五つの定理を組み合わせて出している。
 \begin{center}
 \small
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
@@ -5951,32 +5971,45 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \midrule
 (I) & 素数ごとのひねり（補題~\ref{lem:covol}） & 積公式によるまとめ & （結論を与える） \\
 (II) & 良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}） & ひねりの族 $\psi_\iota$ と、一本ずつの体積の比の高さ & $\psi_\iota$ の選び方。(III) の仮定 \\
-(III) & 体積の比（補題~\ref{lem:volratio}） & 反復持ち上げの体積の比 $Z(1)/Z(\psi_\iota)$ の高さ & (d) の後半、$b_{\mathrm{volume}}$ \\
-(IV) & 補助の保型形式（定理~\ref{br:thm:aux}） & 基底に補う $z_i$ と定数 $\gamma$ & (b)、(c)、(d) の前半 \\
+(III) & 体積の比（補題~\ref{lem:volratio}） & 体積の比 $Z(1)/Z(\psi_\iota)$ の高さ & (d) の後半、$b_{\mathrm{volume}}$ \\
+(IV) & 補助の保型形式（定理~\ref{br:thm:aux}） & 基底に補う $z_i$ と、$\gamma$ & (b)、(c)、(d) の前半 \\
 (V) & 持ち上げの単射性（定理~\ref{br:thm:inj}） & $\Theta_\psi$ は単射 & 冒頭の仮定 \\
 \bottomrule
 \end{tabular}
 \end{center}
 族 $y$ についての仮定 (a) は、定理 C の仮定そのものである。組み合わせ方は次のとおり。
 \begin{enumerate}[leftmargin=*,nosep]
-\item (II) で、小さい比を持つ族 $\psi_\iota$ と、$1 \le j \le m$ での $Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さの上界を取る。
-\item (IV) で、$V$ を張る補助的な保型形式と定数 $\gamma$ を取り、族 $y$ を基底に補う $z_1, \dots, z_{n'}$ をその中から選ぶ（線形代数。\lean{exists_extend_basis_of_span_eq_top}）。(b) と (c)（$b_{\mathrm{short}} = 2x_1^2b^2$）が成り立つ。$|\gamma(\psi_\iota)|^{-2}$ の高さは、$\gamma$ の絶対値の式と小さい比の条件から $b$ 以下（$b_{\mathrm{denom}} = b$。\lean{heightLe_inv_rpow_mul_prod_turnRatio}）。
-\item (III) に、1 の族と高さを入れて、$Z(1)/Z(\psi_\iota)$ の高さが $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下（$b_{\mathrm{volume}}$）。\textbf{主項 main は、ここから出る。}
-\item (V) と合わせて (I) に入れると、$c + 2\delta + n'(2x_1^2b^2 + b) + d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) \ge 0$。
-\item 補う本数は $n' \le 4d/b^2$ と少ないので、$n'(2x_1^2b^2 + b) \le d\cdot b$（\lean{mul_completion_cost_le}）。$2b \le 2fa(\log b)^4$ なので、$c + 2\delta \ge d\bigl(\mathrm{main} - 3fa(\log b)^4\bigr)$。これが定理 C である。
+\item (II) で、小さい比を持つ族 $(\psi_\iota)$ と、$1 \le j \le m$ での $Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さの上界を取る（記号は定義~\ref{br:def:liftvol}）。
+\item (IV) で、整数 $e'$ と、写像 $\gamma : T \to \mathbb{C}^\times$ で $\gamma(1) = 1$、
+\[
+  |\gamma(\psi)| = N(Q_\psi)^{e'/2}\prod_{0 \le i, j < m}\mathrm{turn}_{ij}(\psi)
+\]
+となるものと、$\mathcal{T}$ を張る補助の保型形式の集合を取る（$e'$ と $\gamma$ は存在から取る。$\mathrm{turn}_{ij}$ は $L$ 値の比の積 \lean{turnRatio}）。族 $y$ を基底に補う $z_1, \dots, z_{n'}$ を、その中から選ぶ（線形代数。\lean{exists_extend_basis_of_span_eq_top}）。(b) と (c)（$b_{\mathrm{short}} = 2x_1^2b^2$）が成り立つ。$|\gamma(\psi_\iota)|^{-2}$ の高さは、小さい比の条件から $2m^2tx_1$ 以下で、これは $b$ 以下（$b_{\mathrm{denom}} = b$。\lean{heightLe_inv_rpow_mul_prod_turnRatio}）。
+\item (III) に、(II) の族と高さを入れて、$Z(1)/Z(\psi_\iota)$ の高さが $d_T\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下（$b_{\mathrm{volume}}$）。\textbf{主項 $\mathrm{main}$ は、ここから出る。}
+\item (V) と合わせて (I) に入れると
+\[
+  c + 2\delta + n'(2x_1^2b^2 + b) + d_T\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) \ge 0 .
+\]
+\item 補う本数は $n' \le 4d_T/b^2$ と少ないので、$n'(2x_1^2b^2 + b) \le d_T\,b$（\lean{mul_completion_cost_le}）。$d_T\,b \le d_T\,fa(\log b)^4$ を二回使って、$c + 2\delta \ge d_T\bigl(\mathrm{main} - 3fa(\log b)^4\bigr)$。これが定理 C である。
 \end{enumerate}
+
+\subsubsection{持ち上げの単射性}
 
 \begin{theorem}[持ち上げの単射性]\label{br:thm:inj}
 \leanhead{\lean{injective_lift_targetLattice}}{New/Determinant/Twist/TargetLattice.lean:117}
-すべての $m$ 重のひねり $\psi$ について、目標の格子の持ち上げ $\Theta_\psi : V \to H_\psi$（下の反復持ち上げを、目標の保型形式に制限したもの）は単射である。
+すべての $m$ 重のひねり $\psi$ について、目標の格子の持ち上げ $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$ は単射である。
 \end{theorem}
-下の反復持ち上げそのものの単射性（\lean{lowerChainAtLevel_injective}）を、目標の保型形式に制限しただけである。補題~\ref{lem:covol} では、$\mathrm{Gram}(1) \ne 0$ と $Z(\psi_\iota) \ne 0$ に使う。
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}（証明の本文を読んだ。一行）：下の反復持ち上げそのもの（$\mathcal{A}(Y_0, \varsigma)^{J_M}$ の上。\lean{lowerChainAtLevel}）の単射性（\lean{lowerChainAtLevel_injective}）を、部分空間 $\mathcal{T}$ に制限したものである。\lean{lowerChainAtLevel_injective} は、主張と証明の骨組み（三角形の重み付きの合成が $0$ なら元が $0$）だけを読んだ。
+\item 補題~\ref{lem:covol} では、$\mathrm{Gram}_1 \ne 0$ と $Z(\psi_\iota) \ne 0$ に使う。
+\item \textbf{文献}（Lean の注釈 \src{New/Determinant/Chain/ChainNorms.lean} による。確かめていない）：一本のカスプ的なテータ持ち上げのノルムと単射性は、ヴェイユの範囲の外でも既知とされ、関連する文献に Gan--Qiu--Takeda（2014）、Bruinier--Funke（2010）、He（2005）が挙げられている。反復持ち上げの単射性の Lean での場所は New。
+\end{itemize}
 
 五つのうち、jet の評価 ②・④ と、数論の理論（良いひねりの存在）が入るのは (II) だけである。① は (II) と (IV) の二つから入る。(III) は、(II) の結果を\textbf{仮定として受け取る}形の補題で、(III) 自身の証明は jet の評価を使わない。入力ごとの依存の大きさは \ref{sec:Cinputs} にまとめる。(III) と、(II) の下の定理は \ref{sec:common} で、上から順に述べる。(IV) の下の定理は \ref{sec:CtoE1} で述べる。
 
 \subsection{依存の形：定理 C から jet の評価への道}\label{sec:bridgehow}
 
-ここからは、定理 C の証明が、jet の評価 ②、④、① を\textbf{どの定理を通って}使うかを、Lean の宣言の依存に沿って書く。もとにしたのは、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」の図である。図に出てくる宣言は、すべて定理で、ここでは一つずつ、定理の環境で主張を述べる。主張は Lean の主張と注釈から書いた。証明は、注記した所を除いて読んでいない。
+ここからは、定理 C の証明が、jet の評価 ②、④、① を\textbf{どの定理を通って}使うかを、Lean の宣言の依存に沿って書く。もとにしたのは、HTML の節「下界 C と ②・④ の間」「下界 C と ① の間」の図である。図に出てくる宣言は、すべて定理で、ここでは一つずつ、定理の環境で主張を述べる。主張は Lean の主張から書いた。証明を読んだかどうかは、定理ごとに書く（\ref{sec:common} の範囲は、章の冒頭の枠にまとめた）。
 
 \textbf{図の作り方。}根（出発点の定理。ここでは定理 C）と、目標（jet の評価の定理一つ）を決める。
 \begin{itemize}[leftmargin=*,nosep]
@@ -5990,11 +6023,15 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 
 \textbf{並べ方。}三つの図には、共通の部分がある（定理 C から主な組の比までの五つ）。先に共通の部分を述べ（\ref{sec:common}）、そのあと、②、④、① のそれぞれに特有の部分を一節ずつ述べる。最後に、入力をまとめる（\ref{sec:Cinputs}）。
 
-\textbf{記号。}$\psi_\iota$ は $\iota$ ごとに選んだ $m$ 重のひねり、$d$ は目標の保型形式の空間の次元、$Z_j$ は $j$ 本目の一本の持ち上げの体積、$\Lambda_j$ は $L$ 値の積（どれも \ref{sec:volratio} で述べる）。主項と誤差の単位は
+\textbf{記号。}$(\psi_\iota)_\iota$ は良いひねりの族（定義~\ref{def:regular}）、$d_T$ は目標の保型形式の空間 $\mathcal{T}$ の次元、$Z(\psi)$ は体積（定義~\ref{def:gramdets}）、$Z_j$ は一本の持ち上げの体積（定義~\ref{br:def:liftvol}）、$\Gamma_j$ は段 $j$ の $L$ 値の積（定義~\ref{br:def:lvalueprod}）、$\mathrm{dir}$ と $\mathrm{main} = mk\cdot\mathrm{dir}$ は定義~\ref{def:mainrem} のもの、$\sigma$ は $\mathrm{Aut}\,\mathbb{C}$ の元、$x$ は素数の和の長さ、$x_1$ はデータの二つ目の切れ目（良いひねりの定義の (ii) に出てくる）である。誤差の単位を、次のように置く。
+
+\begin{definition}[分母の予算]\label{br:def:budget}
+\leanhead{\lean{denominatorBudget}、\lean{errorUnit}}{}
 \[
-  \mathrm{budget} = \frac{fa(\log b)^3}{mk}
+  \mathrm{budget} = \frac{fa(\log b)^3}{mk} .
 \]
-（\lean{denominatorBudget}）と、定義~\ref{def:mainrem} の $\mathrm{dir}$、$\mathrm{main} = mk\cdot\mathrm{dir}$ である。$\sigma$ は $\mathrm{Aut}\,\mathbb{C}$ の元、$x$ は素数の和の長さ、$x_1$ は良いひねりの定義に出てくる尺度である。
+\end{definition}
+Lean の名前（\lean{denominatorBudget}）のとおり、もとは、良いひねりの族の、射影の分母の対数を素数について足したものの上界である（定義~\ref{def:regular} の (iii)）。この章では、主な組一つあたりの誤差の単位としても使う。分子 $fa(\log b)^3$ は \lean{errorUnit}。この定義は、\ref{ch:rows} 章（「予算」）と \ref{ch:goodtwists} 章で、先に使われている。
 
 \subsection{共通の部分：定理 C から、主な組の比まで}\label{sec:common}
 
@@ -6033,108 +6070,173 @@ $\mathrm{Gram}(1)$ を、$\iota$ ごとに三つの因子に分ける：
 \draw[->] (k) -- (g1); \draw[->] (e.east) -- ++(3mm,0) |- (g1.east);
 \end{tikzpicture}
 \end{center}
-灰色の部分は一本の鎖で、主な組の比（補題~\ref{lem:mainpair}）のところで、② への道と ④ への道に分かれる。① へは、④ の側の試験形式の定理の先と、定理 C から直接出る補助の保型形式の側の、二つの道がある。灰色の五つのうち、定理 C そのものは \ref{sec:lbframe} で述べた。この節は、残りの四つを、上から順に述べる。それぞれの道に特有の定理は、\ref{sec:CtoE2}（②）、\ref{sec:CtoE4}（④）、\ref{sec:CtoE1}（①）で述べる。
+灰色の部分は一本の道で、主な組の比（補題~\ref{lem:mainpair}）のところで、② への道と ④ への道に分かれる。① へは、④ の側の試験形式の定理の先と、定理 C から直接出る補助の保型形式の側の、二つの道がある。灰色の五つのうち、定理 C そのものは \ref{sec:lbframe} で述べた。この節は、残りの四つを、上から順に述べる。それぞれの道に特有の定理は、\ref{sec:CtoE2}（②）、\ref{sec:CtoE4}（④）、\ref{sec:CtoE1}（①）で述べる。
 
 \subsubsection{体積の比を、一本ずつに分ける}\label{sec:volratio}
 
-定理 C の証明の (III)（\ref{sec:lbframe} の表）は、次の補題に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。登場するものを先に並べる。
-\begin{itemize}[leftmargin=*]
-\item \textbf{反復持ち上げの体積 $Z(\psi)$}：反復持ち上げ $\Theta_\psi : Y_0 \to Y_1 \to \cdots \to Y_m$（$m$ 本のテータ持ち上げの合成を、目標の保型形式に制限したもの）の体積 $\det(\Theta_\psi^*\Theta_\psi)$。添字の無い $Z$ は、合成した全体の体積である。
-\item \textbf{一本の持ち上げ $u_j : W_j \to V_j$}（補助の持ち上げ。定義~\ref{def:WV}）：列の $j$ 本目に対応する、一本だけのテータ持ち上げ。$W_j$ は階数 $r$（$Y_0$ と同じ）のエルミート空間で、$V_j$ は階数 $r + t$ の標準の定値空間である。列の空間 $Y_{j-1} \to Y_j$ とは別の空間の組で、列を一本ずつ調べるために用意したものである。
-\item \textbf{一本の持ち上げの体積 $Z_j(\psi^j)$}：$u_j$ を良い保型形式に制限したものの体積 $\det(u_j^* u_j)$（\lean{liftDeterminant}）。
-\item \textbf{$L$ 値の積 $L_*$}（\lean{lValueProd}）：指標 $\nu$ と自然数 $e$ について、$L$ 値（定義~\ref{def:Lvalue}）から
+定理 C の証明の (III)（\ref{sec:lbframe} の表）は、次の補題~\ref{lem:volratio} に、良いひねりでの一本の持ち上げ（定理~\ref{br:thm:single}）を入れたものである（補題は短いので、図には出ない）。先に、一本の持ち上げの体積と、$L$ 値の積を定義する。
+
+\begin{definition}[一本の持ち上げの体積]\label{br:def:liftvol}
+\leanhead{\lean{goodLift}、\lean{liftDeterminant}}{}
+$1 \le j \le m$ とし、$W_j$、$V_j$ を補助の持ち上げの空間（定義~\ref{def:WV}）とする。穏やかな指標 $\psi$（定義~\ref{def:twist}）について、ひねり $\psi$ の補助の持ち上げを良い形式に制限したものを
 \[
-  L_*(e, \nu) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2}\prod_{1 \le z \le e}|L^S(z, \nu)|^2
+  \Theta_{j,\psi} : e_0\,\mathcal{A}(W_j, \varsigma)^{J_M} \to \mathcal{A}(V_j, \lambda_O)^{K_O, \chi_O}
 \]
-（$q_w$ は素点 $w$ の剰余体の元の数）。$z = 1, \dots, e$ での $L$ 値の絶対値の二乗を掛けたものである。定理~\ref{br:thm:lambda} に出てくるのは、三つの指標についての $L_*$ の積 $\Lambda_j(\psi)$ である（\lean{heckeValueProd}）。
+とする（\lean{goodLift}。$O$ は降下のデータ \lean{Data.descentPair}$(\psi, j)$ で、$\lambda_O$、$K_O$、$\chi_O$ はそこから決まる重さ、レベル、指標。定義~\ref{def:formspace} の後の表）。その\textbf{体積}を
+\[
+  Z_j(\psi) = \det\bigl(\Theta_{j,\psi}^*\,\Theta_{j,\psi}\bigr)
+\]
+とする。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean の \lean{liftDeterminant} は、べきを中で取る。}$m$ 重のひねり $\psi$ と $j$ での \lean{liftDeterminant} の値は、$Z_j(\psi^j)$ である。Lean の注釈も $Z_j(\xi^j)$ と書いている。$Z_j(\psi^j)$ は正の実数である（\lean{liftDeterminant_pos}）。
+\item \textbf{記号のずれ。}定義~\ref{def:gramdets} と定理~\ref{thm:chainfactor} は、同じ数 \lean{liftDeterminant}$(\psi, j)$ を $Z_j(\psi)$ と書いている。この章では、$Z_j$ の引数を、持ち上げに実際に使うひねりにする（定理~\ref{thm:comparisondet} の $Z_j(\psi)$ も、この意味である）。どちらに揃えるかは、未決。
+\item $\mathcal{T}$ と $e_0\,\mathcal{A}(W_j, \varsigma)^{J_M}$ の次元は等しい（定理~\ref{thm:rallisdet} の (b)。\lean{targetDim_eq_finrank_goodForms_spaceW}）。だから $Z_j(\psi)$ は $d_T$ 次の行列式である。
 \end{itemize}
+
+\begin{definition}[$L$ 値の積 $L_*$ と、段の $L$ 値の積 $\Gamma_j$]\label{br:def:lvalueprod}
+\leanhead{\lean{Exchange.lValueProd}、\lean{heckeValueProd}、\lean{exchangePair}}{}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $E$ の有限素点の有限集合 $S$、$[U(1)]$ の指標 $\nu$、自然数 $e$ について、$L$ 値（定義~\ref{def:Lvalue}）から
+\[
+  L_*^S(e, \nu) = \Bigl(\prod_{w \in S} q_w\Bigr)^{e^2}\prod_{1 \le z \le e}|L^S(z, \nu)|^2
+\]
+と置く（$q_w$ は素点 $w$ の剰余体の元の数。\lean{Exchange.lValueProd}。Lib）。
+\item $1 \le j \le m$ について、三つの組 $\mathsf{p}_{j,i} = (\nu_{j,i}, z_i)$（$i \in \{\ast, +, -\}$。\lean{exchangePair}）を次のように取る。$\nu_{j,\ast}$ は、$j$ 本目の持ち上げのひねらない指標（\lean{untwistedLiftChar}）に $\upsilon^{n_j}$ を掛けたもの（$n_j = j + \lfloor(t - 11m - 1)/2\rfloor$）で、穏やかな部分は $\chi_M^{\,j}$、点は $z_\ast$（\lean{mainPairPoint}）。$\nu_{j,\pm}$ は、どの無限素点でも重さが $-z_\pm$ で、穏やかな部分が $\chi_M^{\pm j}$ の指標で、点は $z_\pm$（\lean{signPoint}）。符号を $s_\ast = 1$、$s_\pm = \pm 1$ とする。
+\item モジュラス $Q$ のひねり $\psi$ について、\textbf{段 $j$ の $L$ 値の積}を
+\[
+  \Gamma_j(\psi) = \prod_{i \in \{\ast, +, -\}} L_*^{S_0 \cup Q}\bigl(z_i,\ (\nu_{j,i}\,\psi^{s_i})^{-1}\bigr)
+\]
+とする（\lean{heckeValueProd}。$S_0$ は選んだ素点の集合）。
+\end{enumerate}
+\end{definition}
+$\Gamma_j$ は \ref{ch:rows} 章（\ref{sec:steptoL}）で先に使われている記号である。組 $\mathsf{p}_{j,\ast}$ の点を $z_\ast$ より小さくした組が、$j$ 本目の持ち上げの主な組である（定理~\ref{thm:mainpaircount}）。
+
+\textbf{体積の等式。}反復持ち上げの体積は、一本の持ち上げの体積の積に、スカラーの $d_T$ 乗を掛けたものになる（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}、\src{New/Determinant/Chain/NormOfChain.lean}。証明の本文を読んだ）：すべての $m$ 重のひねり $\psi$ について
+\begin{equation}\label{eq:chainsplit}
+  Z(\psi) = \Bigl(C_Z\,N(Q_\psi)^{e/2}\prod_{1 \le i < j \le m}\rho_{ij}(\psi)\Bigr)^{d_T}\prod_{j=1}^m Z_j(\psi^j) .
+\end{equation}
+\begin{itemize}[leftmargin=*,nosep]
+\item $N(Q_\psi)$ は $\psi$ のモジュラスのノルム、$\rho_{ij}(\psi)$ は $L$ 値の比 $\rho_{ij}$（\lean{quotientRatio}：$j$ 本目と $i$ 本目の持ち上げの指標の商の、ひねり $\psi^{j-i}$ での $L$ 値の比の積）である。
+\item 整数 $e$ は、定理~\ref{thm:chainnorm} の $e$ で、$\psi$ によらない。存在から取る（\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）。
+\item 定数 $C_Z > 0$ は、定理~\ref{thm:chainnorm} の定数 $C$ を、一本の持ち上げの定数 $A_j \ne 0$（定理~\ref{thm:rallisdet} の (d)。\lean{singleLiftGramConstant}）の積の絶対値で割ったもの $C_Z = C/|A_1\cdots A_m|$ である（\lean{chainDeterminantFactor}）。$C$ が存在から取られるので、$C_Z$ も、式はあるが値は与えられていない。
+\end{itemize}
+導き方は、行列式を取るだけである。定理~\ref{thm:chainnorm} の作用素の等式と、定理~\ref{thm:rallisdet} の (d) の行列式を取ると
+\[
+  Z(\psi) = \bigl(c(\psi)\,c_Q^{\,m}\bigr)^{d_T}\prod_{j=1}^{m}\det R_j(\psi^j),
+  \qquad
+  Z_j(\psi^j) = (A_j\,c_Q)^{d_T}\det R_j(\psi^j) .
+\]
+$c_Q$ はモジュラスだけで決まるので、べき $\psi^j$ でも同じである。割ると
+\[
+  Z(\psi) = \Bigl(\frac{c(\psi)}{A_1\cdots A_m}\Bigr)^{d_T}\prod_{j=1}^{m} Z_j(\psi^j) .
+\]
+両辺は正の実数なので、絶対値を取って、$|c(\psi)|$ の式（定理~\ref{thm:chainnorm}）を入れると、式~\eqref{eq:chainsplit} になる。合成した写像の体積が、そのまま一本ずつの体積の積になるのではない：掛け算になっているのは、同じ空間 $\mathcal{T}$ の上の作用素 $R_j(\psi^j)$ の積で、そこに直すのが三角形の議論である（定理~\ref{thm:triangle}、\ref{thm:chainstep}）。
+
+$\psi = 1$ では $N(Q_1) = 1$、$\rho_{ij}(1) = 1$ なので、割ると、定数 $C_Z$ は消えて
+\begin{equation}\label{br:eq:chainratio}
+  \frac{Z(1)}{Z(\psi)} = \Bigl(N(Q_\psi)^{e/2}\prod_{1 \le i < j \le m}\rho_{ij}(\psi)\Bigr)^{-d_T}\prod_{j=1}^m\frac{Z_j(1)}{Z_j(\psi^j)}
+\end{equation}
+になる（\lean{exists_chainDeterminant_one_div_eq}。証明の本文を読んだ）。これが定理~\ref{thm:chainfactor} の式である（そこでは $Z_j(\psi^j)$ を $Z_j(\psi)$ と書いている）。
 
 \begin{lemma}[体積の比]\label{lem:volratio}
 \leanhead{\lean{heightLe_chainDeterminant_one_div}}{New/Determinant/Twist/LongForms.lean:184}
-ひねりの族 $\psi_\iota$ が小さい比を持ち（\lean{HasSmallRatios}）、$1 \le j \le m$ で、一本の持ち上げの体積の比 $Z_j(1)/Z_j(\psi_\iota^j)$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下なら、$Z(1)/Z(\psi_\iota)$ の高さは $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。
+$(\psi_\iota)_\iota$ を、小さい比を持つ $m$ 重のひねりの族（定義~\ref{def:regular} の (i)(ii)。\lean{HasSmallRatios}）とする。$1 \le j \le m$ のすべてで、族 $\iota \mapsto Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さが
+\[
+  d_T\Bigl(\frac{fa(\log b)^4}{m} - k\cdot\mathrm{dir}\Bigr)
+\]
+以下なら、族 $\iota \mapsto Z(1)/Z(\psi_\iota)$ の高さは $d_T\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下である。
 \end{lemma}
-
-補題のもとになる等式は
-\begin{equation}\label{eq:chainsplit}
-  Z(\psi) = \Bigl(C\cdot N(Q)^{e/2}\prod_{1 \le i < j \le m} \rho_{ij}(\psi)\Bigr)^{d}\cdot\prod_{j=1}^m Z_j(\psi^j)
-\end{equation}
-である（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}、\src{New/Determinant/Chain/NormOfChain.lean}）。$C > 0$ と整数 $e$ は $\psi$ によらない。$N(Q)$ は $\psi$ のモジュラスのノルム、$\rho_{ij}(\psi)$ は$L$ 値の比の積（\lean{quotientRatio}）、$d$ は目標の空間の次元である。$\psi = 1$ の場合と割り算すれば、$Z(1)/Z(\psi)$ は、スカラーの $d$ 乗と、$Z_j(1)/Z_j(\psi^j)$ の積になる。
-
-「線形写像を合成したから、体積は掛け算になる」という単純な話ではない。合成 $A \circ B$ の体積は、一般には $A$ と $B$ の体積の積にならない（$A$ を $B$ の像に制限した体積が要る）。ここでは、次の二つの事実から掛け算の形が出る。
-\begin{itemize}[leftmargin=*]
-\item \textbf{一本の持ち上げ}：$u_j^* u_j$ の行列式は、定数の $d$ 乗 $\times$ $\det R_j$ に等しい。$R_j$ は、$j$ 本目の持ち上げの Rallis の内積公式に現れる級数で、目標の保型形式の空間の上のヘッケ作用素として働く（\lean{normDet_goodLift_sq_eq}）。
-\item \textbf{反復持ち上げ}：目標の保型形式の上で、$\Theta_\psi^*\Theta_\psi = c(\psi)\cdot c_Q^{\,m}\cdot R_1 R_2\cdots R_m$。つまり、反復持ち上げの「長さの二乗」を与える作用素は、$m$ 個のヘッケ作用素の積のスカラー倍である（\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）。$|c(\psi)|$ が、式~\eqref{eq:chainsplit} のスカラーである。
+\begin{proof}[証明（証明の本文を読んだ）]
+式~\eqref{br:eq:chainratio} の因子ごとに高さを足す。
+\begin{itemize}[leftmargin=*,nosep]
+\item スカラーの逆数 $\iota \mapsto \bigl(N(Q_{\psi_\iota})^{e/2}\prod_{i<j}\rho_{ij}(\psi_\iota)\bigr)^{-1}$ の高さは $m^2tx_1$ 以下で、これは $b$ 以下（\lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio}）。各 $\rho_{ij}$ は、分岐した組一つの $L$ 値の比を、点 $1, \dots, z$（$z \le t$）で掛けたもので（\lean{isRamifiedRatio_quotientRatio}）、比一つあたり、小さい比の条件で $x_1$ かかる。$N(Q_{\psi_\iota})$ は $p$ と素なので、そのべきは $\iota$ で単数で、費用は無い。$d_T$ 乗して $d_T\,b$。
+\item 一本ずつの比の積の高さは、仮定を $m$ 個足して $d_T\bigl(fa(\log b)^4 - mk\cdot\mathrm{dir}\bigr) = d_T\bigl(fa(\log b)^4 - \mathrm{main}\bigr)$。
 \end{itemize}
-行列式を取ると、$\det(R_1\cdots R_m) = \prod_j\det R_j$ なので、式~\eqref{eq:chainsplit} が出る。掛け算になっているのは、同じ空間（目標の保型形式）の上の作用素 $R_j$ の積である。
-
-反復持ち上げの式と、その証明の道具（持ち上げと降下の三角形、四角形の可換性、一段ずつの漸化式）は、\ref{ch:relations} 章で述べた（定理~\ref{thm:chainnorm}、\ref{thm:triangle}、\ref{thm:chainstep}、\ref{thm:rallisdet}）。スカラー $c(\psi)$ の中の $L$ 値の比 $\rho_{ij}$ は、四角形の可換性の定数から来る。グラム行列式の比の形の主張は、定理~\ref{thm:chainfactor} にある。
-
-高さについては、式~\eqref{eq:chainsplit} のスカラーの部分の高さが $d\cdot b$ 以下であること（良いひねりの「小さい比」の条件 \lean{HasSmallRatios}）と、一本ずつの比の高さ（仮定）を足せば、補題~\ref{lem:volratio} になる。
+足すと主張になる。
+\end{proof}
 
 \begin{theorem}[良いひねりでの一本の持ち上げ]\label{br:thm:single}
 \leanhead{\lean{exists_hasSmallRatios_heightLe_liftDeterminant_div}}{New/Determinant/Twist/LongForms.lean:143}
 各 $\iota$ に $m$ 重のひねり $\psi_\iota$ を選んだ族で、次の二つを満たすものが存在する。
 \begin{enumerate}[label=(\alph*),nosep]
-\item 族は小さい比を持つ（\lean{HasSmallRatios}。\ref{sec:goodtwists} の定義の (i)(ii)）。
+\item 族は小さい比を持つ（\lean{HasSmallRatios}。定義~\ref{def:regular} の (i)(ii)）。
 \item すべての $1 \le j \le m$ で、族 $\iota \mapsto Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さは
 \[
-  d\Bigl(\frac{fa(\log b)^4}{m} - k\cdot\mathrm{dir}\Bigr)
+  d_T\Bigl(\frac{fa(\log b)^4}{m} - k\cdot\mathrm{dir}\Bigr)
 \]
 以下である。
 \end{enumerate}
 \end{theorem}
-定理 C は、この族を補題~\ref{lem:volratio}（体積の比）に入れて $Z(1)/Z(\psi_\iota)$ の高さを出し、補題~\ref{lem:covol}（素数ごとのひねり）に入れる。証明は短く、良いひねりの族の存在（\lean{exists_isRegularFamily}）で族を取り、次の定理を当てはめる。$k\cdot\log b\cdot\mathrm{budget} = fa(\log b)^4/m$ なので、(b) の式になる。
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}（証明の本文を読んだ）：良いひねりの族を一つ取り（定理~\ref{thm:regular}。\lean{exists_isRegularFamily}）、次の定理~\ref{br:thm:cost} を当てはめる。$k\cdot\log b\cdot\mathrm{budget} = fa(\log b)^4/m$ なので、(b) の式になる。
+\item \textbf{「存在」で選んでいるもの}：族 $(\psi_\iota)$ は、良いひねりの族の存在から取る。証明は、どの良いひねりの族でも (b) が成り立つことを示している。主張では、良いことのうち (i)(ii) だけを残している。
+\item 定理 C は、この族を補題~\ref{lem:volratio}（体積の比）に入れて $Z(1)/Z(\psi_\iota)$ の高さを出し、補題~\ref{lem:covol}（素数ごとのひねり）に入れる。
+\end{itemize}
 
-\subsubsection{一本の持ち上げ：比較作用素と、$L$ 値の積}
+\subsubsection{一本の持ち上げ：比較の作用素と、$L$ 値の積}
 
 \begin{theorem}[一本の持ち上げの費用]\label{br:thm:cost}
 \leanhead{\lean{heightLe_liftDeterminant_ratio}}{New/OneLift/ComparisonHeights/LiftVolumeHeight.lean:779}
-$\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le m$ とする。族 $\iota \mapsto Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さは
+$(\psi_\iota)_\iota$ を良いひねりの族（定義~\ref{def:regular}。\lean{IsRegularFamily}）、$1 \le j \le m$ とする。族 $\iota \mapsto Z_j(1)/Z_j(\psi_\iota^{\,j})$ の高さは
 \[
-  d\,k\,\bigl(\log b\cdot\mathrm{budget} - \mathrm{dir}\bigr)
+  d_T\,k\,\bigl(\log b\cdot\mathrm{budget} - \mathrm{dir}\bigr)
 \]
 以下である。
 \end{theorem}
-貼り合わせの写像、比較の作用素の定義と、下の等式の主張は、\ref{sec:steptoL} に置いた（定理~\ref{thm:glue}、定義~\ref{def:comparison}、定理~\ref{thm:comparisondet}）。証明の形は次のとおり（主張と注釈から）。\textbf{比較作用素} $U_\psi$ は、$V_j$ の上の保型形式の空間の上の線形作用素（自分自身への線形写像）で、貼り合わせの写像 $\mathrm{glue}_\psi$（$V^\circ$ の上の保型形式の組 $\to$ $V_j$ の上の保型形式）から $U_\psi = (\text{定数})\cdot\mathrm{glue}_\psi\,\mathrm{glue}_\psi^*$ と作る。線形代数の恒等式
-\[
-  Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = \det(u_j^*\,U_\psi\,u_j)
-\]
-（$\mathrm{pr}$ は持ち上げの像への直交射影。\lean{normDet_sq_mul_det_compression}）の右辺が、ひねり $\psi$ には$L$ 値を通してだけ依存する：
-\[
-  Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = C\cdot\Lambda_j(\psi)^d .
-\]
-だから、体積の比 $Z_j(1)/Z_j(\psi)$ は、$L$ 値の積の比 $\Lambda_j(1)/\Lambda_j(\psi)$ の $d$ 乗に、$\det(\mathrm{pr}\,U_\psi)/\det(\mathrm{pr}\,U_1)$ を掛けたものになる。この余分な因子は、次のように抑える。
-\begin{itemize}[leftmargin=*,nosep]
-\item $\det(\mathrm{pr}\,U_1)$ は、無限素点で小さい（$U_1$ は短い）。
-\item $\det(\mathrm{pr}\,U_{\psi})$ は、$\psi = \psi_\iota^j$ で、$\iota$ で大きすぎない（射影 $\mathrm{pr}$ の分母で抑える。良いひねりの条件を使う）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{文献}（Lean の注釈による。確かめていない）：持ち上げのノルムを、整な形式と合同の分母で抑えることは、固有形式一つについては既知とされ、関連する文献に Böcherer--Dummigan--Schulze-Pillot（2012）、X.~Zhang（2018）、Hida（1981）が挙げられている。Lean での場所は New。
 \end{itemize}
-$\Lambda_j$ の比には次の定理を使う。$\mathrm{budget}$ の係数が、次の定理の $6$ から $\log b$ に増えるのは、この余分な因子の分と、次の定理の $10mx_1$ の分を、ここに収めるからである。
+証明の本文を読んだ。比較の作用素 $U_\psi$ と、射影して制限した $\mathrm{pr}\,U_\psi$ は定義~\ref{def:comparison}、グラム行列式との関係は定理~\ref{thm:comparisondet} に置いた。
+
+\textbf{方針。}$\Delta_j(\psi) = \det(\mathrm{pr}\,U_\psi)$（\lean{liftCompression} の行列式）と置く。比 $Z_j(1)/Z_j(\psi_\iota^{\,j})$ を、$\Delta_j$ の比と、$\Gamma_j$ の比の $d_T$ 乗に分け、それぞれの高さを抑えて足す。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{分け方。}単射な線形写像 $u : U \to V$、$u$ の像への直交射影 $\mathrm{pr}$、$V$ の作用素 $T$ について
+\[
+  \det(u^*u)\cdot\det\bigl(\mathrm{pr}\,T|_{u(U)}\bigr) = \det(u^*\,T\,u)
+\]
+（\lean{normDet_sq_mul_det_compression}）。$u = \Theta_{j,\psi}$、$T = U_\psi$ とすると、右辺の作用素は、比較の作用素の性質（定義~\ref{def:comparison} の (i)）で、ひねりによらない作用素の $\Gamma_j(\psi)/\Gamma_j(1)$ 倍になる。だから、$\psi$ によらない定数 $C_j \ne 0$ があって（\lean{IsComparisonOperator.comparisonDet_spec}。$C_j$ は \lean{comparisonDet} として式で与えられている）
+\[
+  Z_j(\psi)\cdot\Delta_j(\psi) = C_j\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{d_T} .
+\]
+$\psi = \psi_\iota^{\,j}$ と $\psi = 1$ で割ると
+\[
+  \frac{Z_j(1)}{Z_j(\psi_\iota^{\,j})} = \frac{\Delta_j(\psi_\iota^{\,j})}{\Delta_j(1)}\cdot\Bigl(\frac{\Gamma_j(1)}{\Gamma_j(\psi_\iota^{\,j})}\Bigr)^{d_T} .
+\]
+\item \textbf{$\Delta_j$ の比。}掛ける数を $H = \Delta_j(1)$ に取る。$\Delta_j(1)$ の共役の絶対値は $\exp(3d_T fmb(\log b)^2)$ 以下（$U_1$ は短い。定義~\ref{def:comparison} の (iv)。\lean{norm_map_det_liftCompression_le}）。$\Delta_j(\psi_\iota^{\,j})$ の $\iota$ での大きさは $\exp(d_T\,r\,\mathrm{den}_p)$ 以下（$U_\psi$ は整を保ち、射影の分母は $\mathrm{den}_p$ で払える。定義~\ref{def:comparison} の (iii) と定義~\ref{def:regular} の (iii)(a)。\lean{norm_padic_det_liftCompression_le}）。$\sum_p\mathrm{den}_p \le \mathrm{budget}$ なので、$\Delta_j$ の比の高さは $d_T\bigl(3fmb(\log b)^2 + r\cdot\mathrm{budget}\bigr)$ 以下。
+\item \textbf{$\Gamma_j$ の比。}次の定理~\ref{br:thm:lambda} を $d_T$ 乗して、$d_T\bigl(10mx_1 + k(6\cdot\mathrm{budget} - \mathrm{dir})\bigr)$ 以下。
+\item \textbf{足す。}データの数の間の不等式 $3fmb(\log b)^2 + r\cdot\mathrm{budget} + 10mx_1 + 6k\cdot\mathrm{budget} \le k\log b\cdot\mathrm{budget}$（\lean{le_of_hasLogBound}）で、主張の形になる。$\mathrm{budget}$ の係数が、次の定理の $6$ から $\log b$ に増えるのは、$\Delta_j$ の比と、分岐した組の $10mx_1$ の分を、ここに収めるからである。
+\end{enumerate}
 
 \begin{theorem}[$L$ 値の積の比]\label{br:thm:lambda}
 \leanhead{\lean{heightLe_inv_heckeValueProd_div}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:1151}
-$\psi_\iota$ を良いひねりの族、$1 \le j \le m$ とする。族
-\[
-  \iota \;\longmapsto\; \Bigl(\frac{\Lambda_j(\psi_\iota^{\,j})}{\Lambda_j(1)}\Bigr)^{-1} = \frac{\Lambda_j(1)}{\Lambda_j(\psi_\iota^{\,j})}
-\]
-の高さは
+$(\psi_\iota)_\iota$ を良いひねりの族、$1 \le j \le m$ とし、$\Gamma_j$ を段 $j$ の $L$ 値の積（定義~\ref{br:def:lvalueprod}）とする。族 $\iota \mapsto \Gamma_j(1)/\Gamma_j(\psi_\iota^{\,j})$ の高さは
 \[
   10\,m\,x_1 + k\,\bigl(6\cdot\mathrm{budget} - \mathrm{dir}\bigr)
 \]
-以下である。ここで $\Lambda_j(\psi)$ は、三つの組についての $L$ 値の積 $L_*$（\ref{sec:volratio}）の積である（\lean{heckeValueProd}）。三つの組は、$j$ 本目の持ち上げの指標の組と、分岐の部分 $\chi_M^{\pm j}$ から作る二つの組である（\lean{exchangePair}）。
+以下である。
 \end{theorem}
-$\Lambda_j$ の比は、$k/2$ 個の主な組の $L$ 値の比の二乗と、分岐した組の比の積に分かれる（\lean{heckeValueRatioFactors_spec}）。主な組の比 $k$ 個分に補題~\ref{lem:mainpair} を使って $k(6\cdot\mathrm{budget} - \mathrm{dir})$、分岐した組の比は良いひねりの条件 (ii) から $10mx_1$ 以下である。
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}（証明の本文を読んだ）：$\Gamma_j$ の比を、組の $L$ 値の比の二乗の積に分ける（定理~\ref{thm:mainpaircount}。\lean{heckeValueRatioFactors_spec}）。主な組の添字の集合 $A$（$\#A = k/2$）と、分岐した組の添字の集合 $B$（$\#B = 5m$）、符号 $s_b = \pm 1$ と、式で与えられる自然数 $e_j = z_\ast^2 + z_+^2 + z_-^2$（\lean{heckeRatioExponent}）について、すべてのひねり $\psi$ で
+\[
+  \frac{\Gamma_j(\psi)}{\Gamma_j(1)} = N(Q_\psi)^{e_j}\Bigl(\prod_{a \in A}\mathrm{ratio}_{\mathsf{p}_a}(\psi)\prod_{b \in B}\mathrm{ratio}_{\mathsf{q}_b}(\psi^{s_b})\Bigr)^{2} .
+\]
+主な組の比の逆数は、一つあたり高さ $6\cdot\mathrm{budget} - \mathrm{dir}$ 以下（補題~\ref{lem:mainpair}）、分岐した組の比の逆数は、一つあたり $x_1$ 以下（定義~\ref{def:regular} の (ii)）。二乗するので、$2\cdot\tfrac{k}{2}(6\cdot\mathrm{budget} - \mathrm{dir}) + 2\cdot 5m\,x_1$。$N(Q_{\psi_\iota})$ は $p$ と素なので、そのべきには費用が無い（\lean{heightLe_of_eq_zpow_mul}）。
+\item \textbf{文献}（Lean の注釈 \src{New/OneLift/HeckeValues/TwistedValueHeights.lean} による。確かめていない）：ヘッケ指標の持ち上げのノルムが $L$ 値であること、その合同による整除性、惰性な素数での整除性は既知とされ、関連する文献に Prasanna（2006）、Coates--Liang--Sujatha（2010。Katz（1977）による）、Y.-S.~Lee（2024）が挙げられている。Lean での場所は New。
+\end{itemize}
 
 \subsubsection{主な組の $L$ 値の比：四つの因子}\label{sec:mainpair}
 
+使う定義は、前の章に置いた。
 \begin{itemize}[leftmargin=*]
-\item \textbf{組 $\mathsf{p} = (\nu, z)$} と \textbf{主な組}は、定義~\ref{def:pair} のもの。組の指標 $\nu$ は重さ $\mathrm{wt}_\tau(\nu)$ を持ち、行の長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$ が、下の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$ で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。長い行（長さ $a$）は現れない。
-\item \textbf{正規化された組の持ち上げ $\widehat\varphi_\psi$}（\lean{CriticalPair.trivialLift}、\ref{sec:rankone}）：指標 $\nu\psi$ を、$U(1)$ から階数 $n = 2z$ の定値のユニタリ群へテータ持ち上げで送ったもの。ひねり $\psi$ ごとに一つある。$\widehat\varphi_1$ はひねらないもの（$\psi = 1$）、$\widehat\varphi_\psi$ はひねったものである。両側が定値なので、$\widehat\varphi_\psi$ の値は、テータ関数の、階数 $\ell_\tau$ の jet の有限和である。
-\item \textbf{$L$ 値の比} $\mathrm{ratio}_{\mathsf{p}}(\psi) = |L(z, (\nu\psi)^{-1})|/|L(z, \nu^{-1})|$（定義~\ref{def:Lvalue}）。分母がひねらない側である。
+\item \textbf{組と主な組}：組 $\mathsf{p} = (\nu, z)$（定義~\ref{def:pair}）、$j$ 本目の持ち上げの主な組（定義~\ref{def:pairmain}）。組の行の長さ $\ell_\tau = -\mathrm{wt}_\tau(\nu) - z$（定義~\ref{def:pairrow}）は、組の持ち上げの値に現れる jet の、素点 $\tau$ での微分の階数である。主な組では $w(\tau) \le \ell_\tau \le w(\tau) + x^{42}$（\lean{IsMainPair.negWeight_sub_z_mem_Icc}。主張を読んだ）で、\textbf{短い行}（\ref{sec:youngc}）だけが現れる。
+\item \textbf{正規化された組の持ち上げ}：$\widehat\varphi_\psi = \widehat\varphi_{\mathsf{p},\psi} \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},\psi}, \chi_{\mathsf{p},\psi}}$（定義~\ref{def:pairdata} の (2)。\lean{CriticalPair.trivialLift}）。指標 $\nu\psi$ を、$U(1)$ から階数 $2z$ の標準の定値空間のユニタリ群へテータ持ち上げで送り、定数を掛けたもの。$\widehat\varphi_1$ はひねらないもの、$\widehat\varphi_\psi$ はひねったものである。
+\item \textbf{$L$ 値の比}：$\mathrm{ratio}_{\mathsf{p}}(\psi)$（定義~\ref{def:Lvalue}。\lean{CriticalPair.ratio}）。分母がひねらない側である。
 \end{itemize}
 
 \begin{lemma}[主な組の比]\label{lem:mainpair}
 \leanhead{\lean{heightLe_inv_ratio}}{New/OneLift/HeckeValues/TwistedValueHeights.lean:914}
-$\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な組とする。$\iota$ ごとに一つの数を与える族
+$(\psi_\iota)_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le m$、$\mathsf{p} = (\nu, z)$ を $j$ 本目の持ち上げの主な組とする。$\iota$ ごとに一つの数を与える族
 \[
   \iota \;\longmapsto\; \mathrm{ratio}_{\mathsf{p}}(\psi_\iota^{\,j})^{-1} = \frac{|L(z, \nu^{-1})|}{|L(z, (\nu\psi_\iota^{\,j})^{-1})|}
 \]
@@ -6142,32 +6244,37 @@ $\psi_\iota$ を良いひねりの族（\lean{IsRegularFamily}）、$1 \le j \le
 \[
   6\cdot\mathrm{budget} - \mathrm{dir}
 \]
-以下である（$\mathrm{budget}$、$\mathrm{dir}$ は \ref{sec:bridgehow}）。
+以下である（$\mathrm{budget}$ は定義~\ref{br:def:budget}、$\mathrm{dir}$ は定義~\ref{def:mainrem}）。
 \end{lemma}
+主張は、一つの族（$\iota$ を動かしたもの）についての、一つの高さの評価である。$\iota$ ごとに、ひねり $\psi_\iota^{\,j}$ が違うので、族の成分は $\iota$ によって違う数になる。文献は、定理~\ref{br:thm:lambda} と同じファイルの注釈である。
 
-主張は、一つの族（$\iota$ を動かしたもの）についての、一つの高さの評価である。$\iota$ ごとに、ひねり $\psi_\iota^{\,j}$ が違うので、族の成分は $\iota$ によって違う数になる。
-
-\textbf{分解。}証明は、比を四つの因子（と、自然数の因子一つ）の積に書き、因子ごとに高さを抑えて足す。分解は、二つの等式から出る。
+\textbf{証明の方針}（証明の本文を読んだ。最後の式変形の確かめの部分は読んでいない）。比の逆数を、四つの因子と、自然数の因子一つの積に書き、因子ごとに高さを抑えて足す。分解は、二つの等式から出る。以下 $\psi = \psi_\iota^{\,j}$ とする。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{$L$ 値は、持ち上げのノルムの二乗である}（Rallis の内積公式。\lean{ratio_eq_algPart_div}）：$n = 2z$ として
+\item \textbf{$L$ 値は、持ち上げのノルムの二乗である}（\lean{ratio_eq_algPart_div}。定理~\ref{thm:normL} の比の形）：
 \[
-  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1} = N(Q)^{\,n-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi_\psi\|^2} .
+  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1} = N(Q_\psi)^{2z-1}\cdot\frac{\|\widehat\varphi_1\|^2}{\|\widehat\varphi_\psi\|^2} .
 \]
-$N(Q)$ は、ひねり $\psi$ のモジュラスのノルム（自然数）である。
-\item \textbf{$1/\|\widehat\varphi_\psi\|^2$ を、試験形式との対で書く}（線形代数の恒等式）：どのベクトル $\Xi$、$\Xi'$ についても、$\mathrm{pr}$ を直線 $\mathbb{C}\widehat\varphi_\psi$ への直交射影として
+$N(Q_\psi)$ はひねりのモジュラスのノルム（自然数）である。
+\item \textbf{$1/\|\widehat\varphi_\psi\|^2$ を、試験形式との対で書く}（線形代数の恒等式）：$\mathrm{pr}$ を直線 $\mathbb{C}\widehat\varphi_\psi$ への直交射影とすると、$\Xi, \Xi' \in \mathcal{A}(E^{2z}, \lambda_{\mathsf{p}})^{K_{\mathsf{p},\psi}, \chi_{\mathsf{p},\psi}}$ について
 \[
-  \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \frac{\langle\Xi, \widehat\varphi_\psi\rangle\,\langle\widehat\varphi_\psi, \Xi'\rangle}{\|\widehat\varphi_\psi\|^2},
-  \qquad\text{つまり}\qquad
-  \frac{1}{\|\widehat\varphi_\psi\|^2} = \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \widehat\varphi_\psi\rangle\,\langle\widehat\varphi_\psi, \Xi'\rangle} .
+  \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \frac{\langle\Xi, \widehat\varphi_\psi\rangle\,\langle\widehat\varphi_\psi, \Xi'\rangle}{\|\widehat\varphi_\psi\|^2} .
 \]
-$\|\widehat\varphi_\psi\|^2$ そのものの $\iota$ 進の大きさは直接は分からないので、$\iota$ で整な保型形式 $\Xi$、$\Xi'$（\textbf{試験形式}。$\iota$ と、その複素共役のためのもの）との対に置き換える。
+$\|\widehat\varphi_\psi\|^2$ そのものの $\iota$ 進の大きさは直接は分からないので、$\iota$ で整な保型形式 $\Xi$、$\Xi'$（\textbf{試験形式}。$\iota$ と、その複素共役 $\bar\iota$ のためのもの）との対に置き換える。
 \end{enumerate}
-二つを合わせ、あとで使う数 $\rho$ を $\rho^{-2}\cdot\rho^2 = 1$ の形で挟むと
+二つを合わせ、あとで使う数 $\rho = \rho(\psi)$ を $\rho^{-2}\cdot\rho^2 = 1$ の形で挟むと
 \[
-  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1}
-  = N(Q)^{\,n-1}\cdot\underbrace{\|\widehat\varphi_1\|^2}_{(1)}\cdot\underbrace{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{(2)}\cdot\underbrace{\rho^{-2}}_{(3)}\cdot\underbrace{\frac{\rho^2}{\langle\Xi, \widehat\varphi_\psi\rangle\langle\widehat\varphi_\psi, \Xi'\rangle}}_{(4)} .
+  \mathrm{ratio}_{\mathsf{p}}(\psi)^{-1} = N(Q_\psi)^{2z-1}\cdot(1)\cdot(2)\cdot(3)\cdot(4)
 \]
-$\rho$ は、別の組 $\mathsf{q}_2$（空の行を持つ、分岐した組）の $L$ 値の比 $\mathrm{ratio}_{\mathsf{q}_2}(\psi)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi_\psi\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q)^{n-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
+となる。四つの因子は次のとおり。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item $\|\widehat\varphi_1\|^2$。
+\item $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$。
+\item $\rho^{-2}$。
+\item $\rho^2/\bigl(\langle\Xi, \widehat\varphi_\psi\rangle\langle\widehat\varphi_\psi, \Xi'\rangle\bigr)$。
+\end{enumerate}
+$\rho$ は、別の組 $\mathsf{q}_2$（$\chi_M$ の上の、空の行を持つ分岐した組。点は $2$。\lean{emptyRowPair}）の $L$ 値の比 $\mathrm{ratio}_{\mathsf{q}_2}(\psi)$ である。これが出てくるのは、(4) で使う ④ の主張が「対 $\langle\Xi, \widehat\varphi_\psi\rangle$ は、$\rho$ の定数倍より多くは割り切れない」という形をしているからである。$N(Q_\psi)^{2z-1}$ は自然数なので、$\iota$ 進の大きさは $1$ 以下で、高さには寄与しない。
+
+\textbf{「存在」で選んでいるもの。}試験形式 $\Xi$、$\Xi'$ と、(4) の掛ける数の因子 $c_0$ は、定理~\ref{br:thm:test} の存在から取る（\lean{exists_isTestForm_le_norm_inner_trivialLift}）。$c_0$ は $\iota$ によらない一つの数で、$\Xi$、$\Xi'$ は $\iota$ ごとに選ぶ。
 
 \begin{center}
 \small
@@ -6175,26 +6282,37 @@ $\rho$ は、別の組 $\mathsf{q}_2$（空の行を持つ、分岐した組）�
 \toprule
 因子 & 高さの上界 & 掛ける数 $H$ & 何から \\
 \midrule
-(1) $\|\widehat\varphi_1\|^2$ & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & $A_{\mathsf{q}}/\|\widehat\varphi_1\|^2$ & ひねらない、正規化された組の持ち上げは\textbf{大きい}（②）。定理~\ref{br:thm:norm} \\
-(2) $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$ & $\mathrm{budget}$ & $1$ & 射影の分母が小さい。合同が少ない（良いひねり） \\
-(3) $\rho^{-2}$ & $2x_1$ & （良いひねりの条件） & 分岐した組の比が小さい（良いひねり） \\
-(4) $\rho^2/(\langle\Xi, \widehat\varphi_\psi\rangle\langle\widehat\varphi_\psi, \Xi'\rangle)$ & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $c_0\bar c_0$ & 対は、予測\textbf{より多くは割り切れない}（④）。定理~\ref{br:thm:test} \\
+(1) & $\mathrm{budget} - \sum_\tau s_\infty(w(\tau))$ & $A_{\mathsf{q}}/\|\widehat\varphi_1\|^2$ & ひねらない、正規化された組の持ち上げは\textbf{大きい}（②）。定理~\ref{br:thm:norm} \\
+(2) & $\mathrm{budget}$ & $1$ & 射影の分母が小さい。合同が少ない（定義~\ref{def:regular} の (iii)(b)） \\
+(3) & $2x_1$ & （良いひねりの条件） & 分岐した組の比が小さい（定義~\ref{def:regular} の (ii)） \\
+(4) & $2\cdot\mathrm{budget} + \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $c_0\bar c_0$ & 対は、予測\textbf{より多くは割り切れない}（④）。定理~\ref{br:thm:test} \\
 \midrule
 和 & $6\cdot\mathrm{budget} - \mathrm{dir}$ & & \\
 \bottomrule
 \end{tabular}
 \end{center}
-（和が合うのは、$2x_1 \le 2\cdot\mathrm{budget}$ として。）
+和が合うのは、$x_1 \le \mathrm{budget}$（\lean{le_of_hasLogBound}）と、$\mathrm{dir}$ の定義（定義~\ref{def:mainrem}）による：四つの上界の和は $4\cdot\mathrm{budget} + 2x_1 - \mathrm{dir}$ である。
 
-(2) は、射影 $\mathrm{pr}$ の分母（$\widehat\varphi_\psi$ の直線と、その直交補空間の間の合同）が、すべての素数にわたって足しても $\mathrm{budget}$ 以下であること。(3) は、分岐した組の比 $\rho$ の逆数の高さが $x_1$ 以下であること。どちらも、良いひねりの族の定義に入っている条件で、そういう族が在ることが \ref{sec:goodtwists} の主張である。
+(2) は、射影 $\mathrm{pr}$ の分母（$\widehat\varphi_\psi$ の直線と、その直交補空間の間の合同）が、すべての素数にわたって足しても $\mathrm{budget}$ 以下であること。(3) は、分岐した組の比 $\rho$ の逆数の高さが $x_1$ 以下であること。どちらも、良いひねりの族の定義に入っている条件で、そういう族が在ることが定理~\ref{thm:regular} の主張である（\ref{sec:goodtwists}）。
 (1) は \ref{sec:CtoE2} の定理~\ref{br:thm:norm}、(4) は \ref{sec:CtoE4} の定理~\ref{br:thm:test} である。道は、ここで ② と ④ に分かれる。
 
 \subsubsection{数え方：主項 main になるまで}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{数え方}：主項の一方向分 $\mathrm{dir}$ は、主な組一つについて出て（補題~\ref{lem:mainpair}）、上にさかのぼるごとに掛け算される。高さは積について足し算なので、数えるのは「主な組の比が、全部で何個掛かるか」である。$\Lambda_j$ の比は $k/2$ 個の主な組の比の二乗の積なので $k$ 倍（定理~\ref{br:thm:lambda}）、一本の持ち上げの体積の比はその $d$ 乗なので $d$ 倍（定理~\ref{br:thm:cost}）、列は $m$ 本なので $m$ 倍（補題~\ref{lem:volratio}）。合わせて $d\cdot mk\cdot\mathrm{dir} = d\cdot\mathrm{main}$。
+\item \textbf{数え方}：主項の一方向分 $\mathrm{dir}$ は、主な組一つについて出て（補題~\ref{lem:mainpair}）、上にさかのぼるごとに掛け算される。高さは積について足し算なので、数えるのは「主な組の比が、全部で何個掛かるか」である。$\Gamma_j$ の比は $k/2$ 個の主な組の比の二乗の積なので $k$ 倍（定理~\ref{br:thm:lambda}）、一本の持ち上げの体積の比はその $d_T$ 乗なので $d_T$ 倍（定理~\ref{br:thm:cost}）、列は $m$ 本なので $m$ 倍（補題~\ref{lem:volratio}）。合わせて $d_T\cdot mk\cdot\mathrm{dir} = d_T\cdot\mathrm{main}$。
 \item $\mathrm{dir}$ のうち、大きさの部分 $\sum_\tau s_\infty(w(\tau))$ は ② から（因子 (1)）、整除性の部分 $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ は ④ から来る（因子 (4)。\ref{sec:CtoE4}）。
+\item \textbf{誤差の数え方}：一本の持ち上げで $d_T k\log b\cdot\mathrm{budget} = d_T\,fa(\log b)^4/m$、$m$ 本で $d_T\,fa(\log b)^4$。スカラーの分 $d_T\,b$ と、補う元の分 $d_T\,b$ を、もう一つずつの $d_T\,fa(\log b)^4$ に収めて、定理 C の誤差 $3d_T\,fa(\log b)^4$ になる（\ref{sec:lbframe} の組み立て）。
 \end{itemize}
+
+\begin{remark}[確かめていない所]\leavevmode
+\begin{itemize}[leftmargin=*,nosep]
+\item 反復持ち上げのノルム（定理~\ref{thm:chainnorm}）と、一本の持ち上げの体積（定理~\ref{thm:rallisdet} の (d)）の証明。式~\eqref{eq:chainsplit} は、この二つの主張から行列式を取る所だけを読んだ。定数 $C$、$e$ がどういう数かは、存在から取られていて、読んでいない。
+\item 比較の作用素の性質（定義~\ref{def:comparison} の (i)〜(iv)）と、$\Delta_j$ の二つの評価の証明。
+\item 試験形式の定理（定理~\ref{br:thm:test}）、②、④、良いひねりの族の存在（定理~\ref{thm:regular}）。
+\item データの数の間の不等式（$m^2tx_1 \le b$、$x_1 \le \mathrm{budget}$、定理~\ref{br:thm:cost} の最後の不等式など）の数値。Lean がデータの対数の上界（\lean{le_of_hasLogBound}）から取り出していることだけを見た。
+\item 補題~\ref{lem:mainpair} の証明の最後の、四つの因子の積が比の逆数に等しいことの式変形。
+\end{itemize}
+\end{remark}
 
 \subsection{② に特有の部分：ひねらない、正規化された組の持ち上げのノルム}\label{sec:CtoE2}
 
