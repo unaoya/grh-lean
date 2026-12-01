@@ -371,6 +371,433 @@ $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ�
 \item \textbf{この不等式が何を言っているか}（rem を、素数の和の誤差 $R_q$ で書く式。そこから一般リーマン予想へ）は、\ref{sec:afterstar} にまとめる。
 \end{itemize}
 
+\subsection{四つの定理を述べるための言葉}\label{sec:ubprep}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義（ひねり付きの格子、指数、余体積、目標の格子、高さ、$\iota$）は、Lean の本文を読んで照らした（\src{New/Reduction/Lattices/TwistedLattice.lean}、\src{New/Reduction/Lattices/Heights.lean}、\src{New/Determinant/Twist/TargetLattice.lean}。すべて New）。積公式の補題は、主張を読んだ。正規化したポアンカレ写像は、定義の本体を読んだ（\src{New/Reduction/ShortAndEnough.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}）。}}
+
+主不等式は、四つの定理（A(a)、A(b)、B、C）から出る（\ref{sec:fourtostar}）。この節は、その四つを\textbf{述べる}のに要る定義だけを、最小限で並べる。四つの定理の証明に要る概念（持ち上げの列の全体、jet、組と $L$ 値、高さ）は、後の節と章に置く。
+
+\textbf{この節で定義するもの。}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+記号 & 何か & 定義 \\
+\midrule
+$\mathcal{T}$、$d_T$ & 目標の保型形式の空間と、その次元 & 定義~\ref{def:targetforms} \\
+$\mathcal{A}_X$、$\mathcal{A}_X^{\mathrm{ram}}$、$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ & 源の保型形式、分岐したもの、整なもの & 定義~\ref{def:targetforms}、\ref{goal:def:ramified} \\
+$\iota$、$\mathcal{I}$ & 素数と $p$ 進の同型の組 & 定義~\ref{goal:def:primeiso} \\
+$\psi$ & ひねり & 定義~\ref{def:twist} \\
+ひねり付きの格子、余体積、指数 & 大きさと分母を測る言葉 & 定義~\ref{def:TL}、\ref{def:covol} \\
+$\mathsf{L}_{\mathcal{T}}$ & 目標の格子 & 定義~\ref{def:target} \\
+$\bar{\mathsf G}$、$s\mathfrak{p}$ & 有限群と、正規化したポアンカレ写像の平行移動 & 定義~\ref{goal:def:normpoincare} \\
+$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$ & 短い源の保型形式 & 定義~\ref{goal:def:short} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{ここでは中身に入らないもの}（名前と、定義域・行き先だけを使う）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{空間 $X_0$、$Y_0$、$Y_m$}：CM 体 $E$ 上のエルミート空間。$X_0 = E^k$ は階数 $k$ の標準の定値空間、$Y_0$ は階数 $r$ の定値でない空間、$Y_m$ は標準の定値空間（\ref{sec:spaces}）。
+\item \textbf{下の反復持ち上げ} $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi,\chi_\psi}$：ひねり $\psi$ ごとの線形写像。テータ持ち上げを $m$ 回合成したもの（\ref{sec:threekinds}）。
+\item \textbf{ポアンカレ写像} $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$：線形写像（\ref{sec:besselrole}、\ref{ch:thmB} 章）。
+\item 保型形式の空間の記号 $\mathcal{A}(V, \kappa)^{K,\chi}$（定義~\ref{def:formspace}）、重さ $\varsigma$、$\kappa_X$、$\kappa_Y$（\ref{ch:young} 章）。
+\end{itemize}
+記号を並べる。$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$r$ は目標の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ（\ref{sec:setting}）。$\mathrm{main}$ と $\mathrm{rem}$ は、定義~\ref{def:mainrem} のものである。大きさは、すべて対数で測る。
+
+\subsubsection{保型形式の空間：目標と源}
+
+\begin{definition}[目標の保型形式と、源の保型形式]\label{def:targetforms}
+\leanhead{\lean{TargetForm}、\lean{SourceForm}}{New/UpperBound/Objects/Rows.lean:363、New/UpperBound/Objects/Columns.lean:793}
+二本の列の出発点にある保型形式に、名前を付ける（保型形式の空間の記号は定義~\ref{def:formspace}）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{目標の保型形式の空間} $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$：定値でない列の出発点の空間 $Y_0$ の上の、重さ $\varsigma$（Lean の \texttt{paramW} の半分）の保型形式のうち、$p_0$、$p_1$ の上の選んだ素点で主合同部分群のレベル $J_M$ を持ち（\lean{PrincipalForm}）、有限群 $\bar{\mathsf G}$ の群環の冪等元 $e_0$ の像に入るもの（\lean{GoodForm}。$\bar{\mathsf G}$ と $e_0$ は \ref{sec:finitegroup}）。Lean の \lean{TargetForm} は、$Y_0$ の上の \lean{GoodForm} である（\src{New/UpperBound/Objects/Rows.lean:364}）。有限次元の複素線形空間で、その次元を $d_T = \dim_{\mathbb{C}}\mathcal{T}$ と書く（\lean{targetDim}）。その元を\textbf{目標の保型形式}という。「目標」は、証明が調べたい対象、という意味。
+\item \textbf{源の保型形式の空間} $\mathcal{A}_X = \mathcal{A}(X_0, \kappa_X)^{K_X}$（次元を $D_X = \dim_{\mathbb{C}}\mathcal{A}_X$ と書く）：定値の列の出発点の空間 $X_0$ の上の、重さ $\kappa_X$（行列式のべきは $0$。\ref{sec:youngc}）の代数的保型形式で、段 $0$ のレベル $K_X$（\lean{levelX}）で不変なもの（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:802}）。その元を\textbf{源の保型形式}という。上界で、反復持ち上げ $X_0 \to \cdots \to X_m$ に入れる入力である。一般に、$X_j$ の上の重さ $\kappa_X$（行列式のべきは \lean{lastEntry}）の保型形式の空間 $\mathcal{A}(X_j, \kappa_X)$ が、Lean の \lean{FormX} である。
+\end{itemize}
+\end{definition}
+どちらも、反復持ち上げに入れる側（入力）の保型形式である。目標の保型形式は反復持ち上げ $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は反復持ち上げ $X_0 \to \cdots \to X_m$ の入力。反復持ち上げの出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の反復持ち上げの関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、反復持ち上げで定値の群に移してから測るのは、このためである（\ref{goal:sec:proto}）。主不等式は、$\mathcal{T}$ を格子と見て、その上界と下界を比べて出る（\ref{sec:ubgoal}）。
+
+\begin{definition}[素数と $p$ 進の同型の組 $\iota$]\label{goal:def:primeiso}
+\leanhead{\lean{PrimePadicIso}}{New/Reduction/Lattices/Heights.lean:34}
+素数 $p$ と、体の同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組を、単に $\iota$ と書き、その全体を $\mathcal{I}$ と書く（\lean{PrimePadicIso}）。$p$ を $\iota$ の素数という。
+\begin{itemize}[nosep]
+\item $v_\iota : \mathbb{C} \to \mathbb{R}\cup\{\infty\}$ を、$\iota$ で移した先の $p$ 進の付値（$v_\iota(p) = 1$）とする。Lean では、付値を絶対値 $\|\iota(x)\| = p^{-v_\iota(x)}$ で書く。
+\item $\mathcal{O}_\iota = \{x \in \mathbb{C} : v_\iota(x) \ge 0\}$（\lean{PrimePadicIso.integers}）。$x \in \mathcal{O}_\iota$ のとき、$x$ は \textbf{$\iota$ で整}であるという。
+\item $\bar\iota \in \mathcal{I}$ を、$\bar\iota(x) = \iota(\bar x)$ で定める（\lean{PrimePadicIso.conj}）。
+\end{itemize}
+\end{definition}
+複素数の「$p$ で割り切れる度合い」は、$\mathbb{C}$ を $p$ 進の世界に埋め込んで初めて決まるので、埋め込みを込みで考える。一つの素数 $p$ の上に、$\iota$ はたくさんある。
+
+\begin{definition}[分岐した源の保型形式、整な源の保型形式]\label{goal:def:ramified}
+\leanhead{\lean{RamifiedSourceForm}、\lean{IntegralSourceForm}、\lean{integralRamified}}{New/UpperBound/Size/ShortColumns.lean:777、New/UpperBound/Divisibility/MarkedPrimes.lean:78、New/Reduction/ShortAndEnough.lean:211}
+$\pi_N$ を、$\pi_N\bar\pi_N = N$ となる $E$ の整数（\lean{D.piN}）とする。$\pi_N$ を割る有限素点 $w$ ごとに、決まったスカラー $z_w$（\lean{scalingGenerator}。剰余体の乗法群を生成する最小の剰余から式で作る）があり、源の保型形式に、そのスカラー行列の右からの平行移動で作用する（\lean{centralRep}）。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{分岐した源の保型形式の空間}を
+\[
+  \mathcal{A}_X^{\mathrm{ram}} = \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{N-2} z_w^{\,i}\cdot\varphi = 0\ \ (w \mid \pi_N)\Bigr\}
+\]
+とする（\lean{RamifiedSourceForm}）。これは、作用素 $\prod_{w \mid \pi_N}(1 - z_w)$ の像に等しい（\lean{ramifiedSourceForm_eq_range}）。
+\item 素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組 $\iota$（定義~\ref{goal:def:primeiso}）について、源の保型形式が \textbf{$\iota$ で整}とは、値が、$\iota$ で読んでワイル加群の格子に入ること（\lean{IntegralSourceForm}。値の $p$ 進の大きさ \lean{GaugeLe} が $1$ 以下）。すべての $\iota$ で整な、分岐した源の保型形式の集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \subset \mathcal{A}_X^{\mathrm{ram}}$ と書く（\lean{integralRamified}。部分集合で、Lean では \texttt{Set} として定義してある）。
+\end{enumerate}
+\end{definition}
+$\mathcal{A}_X^{\mathrm{ram}}$ は、源の保型形式の空間の、次元の半分以上を占める（\lean{finrank_sourceForm_le_two_mul}）。上界の定理（\ref{sec:ubgoal}）の源は、源の保型形式の全体ではなく、$\mathcal{A}_X^{\mathrm{ram}}$ である。記号 $\mathcal{A}_X^{\mathrm{ram}}$、$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ は、この版で新しく置いた。
+
+
+\subsubsection{ひねり}
+
+持ち上げの指標には、指標 $\psi$ の冪を掛ける。この $\psi$ を\textbf{ひねり}という。四つの定理の主張では、ひねりは、目標の格子の「整」の定義（すべてのひねりで持ち上げて整）にだけ現れる。ひねりが何を変えるか、証明のどこで使われるかは、\ref{sec:twists} で述べる。
+
+\begin{definition}[ひねり]\label{def:twist}
+\leanhead{\lean{TameChar}、\lean{Twist}、\lean{MFoldTwist}}{New/Foundation/Fields/LevelAndTwists.lean:264, 285, 376}
+$E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{分岐が有限個の素点に収まる指標}（\lean{TameChar}）とは、次の組 $\psi$ である。
+  \begin{itemize}[nosep]
+  \item $U(1)(\mathbb{A})$ の保型指標 $\psi$ で、重さが $0$（無限素点で自明）のもの。
+  \item $E$ の有限素点の有限集合 $Q$（\textbf{モジュラス}）。
+  \item 各有限素点 $w$ での、剰余体の指標 $\psi^{\flat}_w : \mathbb{F}_w^\times \to \mathbb{C}^\times$（\textbf{穏やかな部分}。$\psi$ の $w$ での単数への制限が、$\psi^{\flat}_w$ を通る）。
+  \end{itemize}
+  条件は三つ：$w \notin Q$ では $\psi^{\flat}_w = 1$。$Q$ は複素共役 $\bar Q$ と交わらない。$Q$ の素点のノルムは $M\cdot N$ と素（$M$ はデータの数、$N$ はレベル）。
+\item \textbf{モジュラスのノルム}は $N(Q) = \prod_{w \in Q} q_w$（$q_w$ は剰余体の元の数。\lean{TameChar.normQ}）。
+\item \textbf{ひねり}（\lean{Twist}）とは、(1) のうち、$Q$ のすべての素点で $\psi^{\flat}_w \ne 1$ のもの。つまり、$Q$ はちょうど $\psi$ が分岐する素点の集合である。
+\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）とは、ひねりのうち、$1 \le n \le m$ と $w \in Q$ のすべてで $(\psi^{\flat}_w)^{n} \ne 1$ のもの。このとき、冪 $\psi^n$（$1 \le n \le m$。モジュラスは同じ $Q$、穏やかな部分は $(\psi^{\flat}_w)^{n}$）もひねりになる（\lean{MFoldTwist.powTwist}）。
+\item \textbf{自明なひねり} $1$ は、自明な指標で、$Q = \emptyset$。
+\end{enumerate}
+\end{definition}
+\textbf{文字について。}この文書では、ひねりを、いつも $\psi$ と書く。指標 $\mu$ の、有限素点 $w$ での穏やかな部分（剰余体の指標）は、$\mu^{\flat}_w$ と書く（ひねりなら $\psi^{\flat}_w$、組の指標なら $\nu^{\flat}_w$）。Lean のコードでは、ひねりの変数は \texttt{ϑ}、穏やかな部分は \texttt{tamePart}（変数は \texttt{ψ}）である。文書で \texttt{ϑ} を使わないのは、テータ関数 $\theta$、テータ持ち上げ $\Theta$ と紛らわしいからで、ひねりは、テータ関数とは関係の無い、$U(1)$ の指標である。ひねりの逆の、$p$ 進のガロア指標は $\psi_{\mathrm{Gal}}$、加法指標は $\mathbf{e}$ と書く。
+
+
+\subsubsection{ひねり付きの格子、余体積と指数}
+
+\begin{definition}[ひねり付きの格子]\label{def:TL}
+\leanhead{\lean{TwistedLattice}}{New/Reduction/Lattices/TwistedLattice.lean:113}
+$V$ を複素線形空間、$T$ を、自明なひねり $1$ を含む集合（ひねりの集合）とする。$V$ の上の\textbf{ひねり付きの格子} $\mathsf{L}$ とは、次のものの組である。
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $\psi \in T$ ごとに、内積空間 $H_\psi$ と、線形写像 $\Theta_\psi : V \to H_\psi$（\textbf{持ち上げ}。\texttt{lift}）。
+  \item $\psi \in T$ と $\iota \in \mathcal{I}$ ごとに、$\mathcal{O}_\iota$ 部分加群 $\Lambda_{\psi,\iota} \subset H_\psi$（\textbf{$\iota$ で整なベクトル}。\texttt{lattice}）。
+  \item 素数 $p$ と $\psi \in T$ の間の関係「$\psi$ は $p$ で\textbf{許される}」（\texttt{IsAllowed}）。
+  \item 有限集合 $C$（座標の添字）、線形写像 $\mathrm{coord} : H_1 \to \mathbb{C}^C$、有理数の正定値行列 $G \in M_C(\mathbb{Q})$（\texttt{Coord}、\texttt{coord}、\texttt{gramMatrix}）。
+\end{enumerate}
+で、次の二つの条件を満たすもの。
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{整の両立}：$\psi$ が $\iota$ の素数で許されるなら、すべての $u \in \Lambda_{\psi,\bar\iota}$、$u' \in \Lambda_{\psi,\iota}$ で $\langle u, u'\rangle \in \mathcal{O}_\iota$。
+  \item \textbf{有理の座標}：すべての $u, u' \in H_1$ で $\langle u, u'\rangle = \mathrm{coord}(u)^*\,G\,\mathrm{coord}(u')$。
+\end{enumerate}
+\end{definition}
+定義から決まる量を、二つ置く。
+\begin{itemize}[leftmargin=*]
+\item \textbf{$\iota$ で整な元}（\lean{TwistedLattice.integralVectors}）：$\iota$ の素数を $p$ として
+\[
+  V_\iota^{\mathrm{int}} = \{y \in V : \Theta_\psi y \in \Lambda_{\psi,\iota}\ \ (\psi \in T,\ \psi \text{ は } p \text{ で許される})\}.
+\]
+これは $V$ の $\mathcal{O}_\iota$ 部分加群である。
+\item \textbf{共役のノルム}（\lean{TwistedLattice.normSqAt}、\lean{TwistedLattice.conjCoord}）：$y \in V$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\Theta_1 y$ の座標の各成分に $\sigma$ を当てたベクトルを $\sigma\mathrm{coord}(\Theta_1 y) \in \mathbb{C}^C$ と書き、
+\[
+  \langle y, y'\rangle_\sigma = \bigl(\sigma\mathrm{coord}(\Theta_1 y)\bigr)^*\,G\,\sigma\mathrm{coord}(\Theta_1 y'),\qquad \|\Theta_1 y\|_\sigma^2 = \mathrm{Re}\,\langle y, y\rangle_\sigma
+\]
+とする。$G$ が有理数の行列なので、共役を取っても、正定値の内積で測れる。
+\end{itemize}
+「$\psi$ は $p$ で許される」は、別々の素数ごとに、使ってよいひねりを決める（定義~\ref{def:target} では、$\psi$ のモジュラスのノルムが $p$ と素なこと）。整は、許されるすべてのひねりで測り、大きさは、ひねらない $\Theta_1$ だけで測る。
+
+\begin{definition}[余体積と指数]\label{def:covol}
+\leanhead{\lean{CovolumeLe}、\lean{IndexLe}}{New/Reduction/Lattices/TwistedLattice.lean:163, 271}
+$\mathsf{L}$ を $V$ の上のひねり付きの格子、$S$ を有限集合、$y = (y_i)_{i \in S}$ を $V$ の元の族とする。
+\begin{itemize}[nosep]
+  \item \textbf{余体積が $c$ 以下}（\lean{CovolumeLe}）とは、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+  \[
+    \bigl|\det\bigl(\langle y_i, y_k\rangle_\sigma\bigr)_{i,k \in S}\bigr| \le e^c
+  \]
+  となること。無限素点での大きさで、ひねらない $\Theta_1$ だけで測る。
+  \item \textbf{指数が $\delta$ 以下}（\lean{IndexLe}）とは、素数ごとの実数 $\delta_p \ge 0$ で、次の二つを満たすものがあること。
+  \begin{itemize}[nosep]
+    \item 素数の任意の有限集合 $U$ で $\sum_{p \in U}\delta_p\log p \le \delta$。
+    \item すべての $\iota \in \mathcal{I}$（素数 $p$）で、行列 $u \in M_S(\mathcal{O}_\iota)$ で、$\sum_{k}u_{ik}y_k \in V_\iota^{\mathrm{int}}$（$i \in S$）かつ $v_\iota(\det u) \le \delta_p$ となるものがある（\lean{PrimePadicIso.Carries}）。
+  \end{itemize}
+  有限素点での分母である。$\delta_p$ は素数 $p$ だけにより、行列 $u$ は $\iota$ ごとに選んでよい。$u$ はひねりによらない。
+\end{itemize}
+\end{definition}
+\textbf{数ではなく、関係が定義されている。}Lean では、余体積も指数も、数を返す定義は無く、「$c$ 以下」「$\delta$ 以下」という関係として定義されている（記号を導入するかは保留）。指数の定義の $\delta_p$ と行列 $u$ は、存在で述べてあり、定義の中では何も選んでいない（\lean{IndexLe} は命題である）。
+
+\begin{definition}[目標の格子]\label{def:target}
+\leanhead{\lean{targetLattice}}{New/Determinant/Twist/TargetLattice.lean:68}
+\textbf{目標の格子} $\mathsf{L}_{\mathcal{T}}$ とは、目標の保型形式の空間 $\mathcal{T}$（定義~\ref{def:targetforms}）の上の、次のひねり付きの格子である。ひねりの集合 $T$ は、$m$ 重のひねりの集合（定義~\ref{def:twist} の (4)）。
+\begin{itemize}[nosep]
+  \item 持ち上げは、下の反復持ち上げ $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$（\lean{Data.Θ}。\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の、代数的保型形式の空間（記号は定義~\ref{def:formspace}。Lean の \lean{LevelPlaces.LevelForm}）。
+  \item $\psi$ が $p$ で許される $\iff$ $\gcd(p, N(Q_\psi)) = 1$（$N(Q_\psi)$ は $\psi$ のモジュラスのノルム。定義~\ref{def:twist} の (2)）。
+  \item $\Lambda_{\psi,\iota}$：値が $\iota$ で整な保型形式（\lean{IntegralForm}）。定義の形は $\psi$ によらない。
+  \item 座標：類 $c \in \Gamma\backslash G_f/J_1$ の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。$G$ はワイル加群の内積の行列（有理数。\lean{valueMetric}）。
+\end{itemize}
+\end{definition}
+$\iota$ で整な元は、$\gcd(p, N(Q_\psi)) = 1$ となるすべての $m$ 重のひねり $\psi$ で $\Theta_\psi y$ が $\iota$ で整な $y$ である（\lean{mem_integralVectors_targetLattice}）。共役のノルムは、$\varphi = \Theta_1 y$ について $\|\Theta_1 y\|_\sigma^2 = \sum_c \mathrm{weylNormSq}(\sigma\varphi(g_c))$ で、ペテルソン内積の有限版である（\lean{normSqAt_targetLattice}。レベルが十分小さく、類の固定群が自明なので、類ごとの重みは $1$。\ref{sec:finitesum}）。
+
+\begin{remark}[余体積と指数の読み方]
+どちらも、族についての上界で、対数で測ってある。
+\begin{itemize}[leftmargin=*,nosep]
+\item 余体積が $c$ 以下：$c$ は、グラム行列式 $\det(\langle y_i, y_k\rangle_\sigma)_{i,k}$ の絶対値の対数の、$\sigma$ によらない上界である。族が短いベクトルからなれば、小さく取れる。
+\item 指数が $\delta$ 以下：$\delta$ は、族を整な元に直すのに要る分母の大きさの対数（素数 $p$ ごとの $\delta_p\log p$ の和）の上界である。族が整な元に近ければ、小さく取れる。
+\end{itemize}
+\end{remark}
+
+\textbf{文献}（Lean の注釈による）：行列式の大きさと整除性を比べる評価は既知とされ、関連する文献に Bost（2001、数体上の代数的な葉層）、Laurent（1994、補間行列式）が挙げられている。Lean での場所は New（\src{New/Reduction/Lattices/TwistedLattice.lean}）。
+
+\subsubsection{有限群 $\bar{\mathsf G}$ と、正規化したポアンカレ写像 $s\mathfrak{p}$}\label{sec:finitegroup}
+上界の三つの定理には、有限群の元 $s$ が出てくる。この有限群は
+\[
+  \bar{\mathsf G} = \prod_{w} \mathrm{GL}_r(\mathbb{F}_w)
+\]
+である（\lean{chosenGL}、\src{New/Foundation/Objects/LabelsAndIndexTypes.lean:324}）。$w$ は、データの二つのレベルの素数 $p_0$、$p_1$ の上にある $E$ の有限素点のうち、選んだもの（$\pi_M$ を割るもの。\lean{ChosenPlace}）を動く。$\mathbb{F}_w$ は $w$ の剰余体、$r$ は目標の階数である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{作用}：$\bar{\mathsf G}$ は、$\mathcal{A}(Y_0, \varsigma)^{J_M}$（$Y_0$ の上の、これらの素点で主合同部分群のレベルを持つ保型形式の空間）に作用する（\lean{principalRep}）。元 $s$ は、整な持ち上げによる右平行移動で作用する。
+\item \textbf{良い部分}：$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ は、良い型の族（\lean{goodTupleFamilies}）の冪等元（\lean{tupleIdem}）の和として、式で与えられている（\lean{e₀}）。中心的な冪等元である。$e_0$ の像を、良い保型形式という（\lean{GoodForm}）。目標の保型形式の空間は $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ である（定義~\ref{def:targetforms}）。
+\end{itemize}
+
+\begin{definition}[正規化したポアンカレ写像の平行移動]\label{goal:def:normpoincare}
+\leanhead{\lean{normalizedPoincare}、\lean{projectedPoincare}、\lean{goodPoincare}、\lean{scaledInclusion}、\lean{invGainFactor}、\lean{seesawConst}}{New/Reduction/ShortAndEnough.lean:206、New/Reduction/ShortAndEnough.lean:200、New/Spanning/SecondMoment/SpanningTheorem.lean:125、New/Reduction/ShortAndEnough.lean:195、New/Reduction/ShortAndEnough.lean:114、New/Reduction/ShortAndEnough.lean:191}
+$\mathcal{P} : \mathcal{A}(X_0, \kappa_X)^{K_X} \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアンカレ写像（\lean{poincare}）とする。$s \in \bar{\mathsf G}$ について、線形写像
+\[
+  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad
+  s\mathfrak{p}\,\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}\varphi
+\]
+を、\textbf{正規化したポアンカレ写像の平行移動}という（\lean{normalizedPoincare}）。$\mathcal{A}_X^{\mathrm{ram}}$ は分岐した源の保型形式の空間（定義~\ref{goal:def:ramified}）。
+\begin{itemize}[nosep]
+\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ は、シーソー恒等式（定理~\ref{thm:seesaw}）の定数（\lean{seesawConst}）。
+\item $c_B = \prod_p p^{-g_p} \in \mathbb{Q}_{>0}$ は、整除性の分だけ割る定数（\lean{invGainFactor}。$g_p$ の式は \ref{sec:ubshape}）。
+\end{itemize}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{式と、選ばれているもの。}$c_B$、$e_0$ は式で与えられている。$\mathcal{P}$ は、決まった点 \lean{besselPoint} と線形形式 \lean{besselForm} についてのベッセル周期を、内積で表す元として定義されている（\lean{poincareAt}。リースの表現 \lean{rieszMap}）。ポアンカレ級数の式に等しいことは、別の定理である（\lean{poincare_eq_poincareMap_comp}）。$c_{\mathrm{ss}}$ は、シーソー恒等式の存在定理（\lean{seesaw_identity}）から choose で取った定数である（「ある $c_{\mathrm{ss}} \ne 0$ で、シーソー恒等式が成り立つ」）。
+\item Lean では、三段に分けて定義してある：$\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}$（\lean{goodPoincare}。源の保型形式の全体の上）、それを $c_{\mathrm{ss}}^{-1}$ 倍して $\mathcal{A}_X^{\mathrm{ram}}$ に制限したもの（\lean{projectedPoincare} $=$ \lean{goodPoincare} $\circ$ \lean{scaledInclusion}）、さらに $c_B$ 倍したもの（\lean{normalizedPoincare}）。$e_0$ が中心的なので、$e_0\,s = s\,e_0$ である。
+\end{itemize}
+この群が要るのは、定理 B のためである。一つの写像 $\mathfrak{p}$ の像だけでは、目標の空間を張れない。$\bar{\mathsf G}$ の少数の元 $s \in t$ による平行移動 $s\mathfrak{p}$ の像を合わせて、目標の空間のほとんどを張る。
+
+\subsubsection{短い源の保型形式}\label{sec:short}
+
+\begin{definition}[短い源の保型形式]\label{goal:def:short}
+\leanhead{}{}
+（Lean に、この集合の名前の付いた宣言は無い。定理 A(a) の主張と、主不等式の証明の中の局所的な定義 \texttt{short} に、同じ式で書いてある。）
+\[
+  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4
+\]
+と置く。分岐した源の保型形式 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{短い}とは、$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（すべての $\iota$ で整。定義~\ref{goal:def:ramified}）で、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})
+\]
+が成り立つことをいう。短い源の保型形式の集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} \subset \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ と書く。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item 「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）$s\mathfrak{p}\varphi$ の、ひねらない反復持ち上げである。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ。
+\item \textbf{二つの関係}（定理 A(a) の証明の本文を読んだ）：$\mathcal{A}_X^{\mathrm{ram}}$ は、値が $\exp(fa(\log b)^3)$-短い元（定義~\ref{goal:def:Bshort}）で張られ（\lean{span_isShort_ramifiedSourceForm_eq_top}）、値が $\exp(fa(\log b)^3)$-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。
+\item 長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
+\end{itemize}
+
+
+\subsection{四つの定理から、主不等式へ}\label{sec:fourtostar}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}主不等式の証明（\lean{star_inequality}、\src{New/Reduction/MainInequality.lean}）は、証明の本文を読んだ。四つの定理の主張は、Lean の本文を読んで照らした。定理 A(a)、A(b)、B は、証明の本文も読んだ（\src{New/Reduction/ShortAndEnough.lean}。その下の定理は、主張だけ）。定理 C は、主張と、証明の冒頭（補助の保型形式で基底に延ばす所まで）を読んだ（\src{New/Determinant/Twist/LongForms.lean}）。データの数の間の不等式（$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$ など）は、Lean がデータの対数の上界の補題（\lean{le_of_hasLogBound}）から取り出しているのを見ただけで、数値は確かめていない。すべて New。}}
+
+\textbf{この節のゴール}は、主不等式（定理~\ref{thm:star1}）である：許容されるデータ $D$ について
+\[
+  m\cdot\mathrm{rem} \;\le\; fa(\log b)^5 .
+\]
+
+\textbf{証明の方針。}目標の保型形式の空間 $\mathcal{T}$ と、その中の格子 $\mathsf{L}_{\mathcal{T}}$ の上で、四つの定理を組み合わせる。
+\begin{itemize}[leftmargin=*,nosep]
+\item 上界の三つの定理（A(a)、A(b)、B）で、$\mathcal{T}$ の一次独立な族 $y_1, \dots, y_n$ を作る。この族は、本数が多く、短く、整な格子に近い。
+\item 下界の定理（C）は、そういう族は短くなりすぎない、と言う。
+\item 二つを比べると、主項 main が両辺で消えて、$m\cdot\mathrm{rem}$ の上界が残る。
+\end{itemize}
+証明は 70 行ほどで、四つの定理と、\ref{sec:glue} の道具を組み合わせるだけである。jet、$L$ 値、テータ持ち上げの中身は、四つの定理の中にあり、この節には出てこない。
+
+\subsubsection{四つの定理}\label{sec:ubgoal}\label{sec:lbgoal}
+
+記号。
+\begin{itemize}[leftmargin=*,nosep]
+\item $\mathcal{T}$：目標の保型形式の空間。$d_T = \dim\mathcal{T}$（\lean{targetDim}）。$\mathsf{L}_{\mathcal{T}}$：目標の格子（定義~\ref{def:targetforms}、\ref{def:target}）。
+\item $\mathcal{A}_X^{\mathrm{ram}}$：分岐した源の保型形式の空間。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$：そのうち整なものの集合（定義~\ref{goal:def:ramified}）。$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$：そのうち短いものの集合（定義~\ref{goal:def:short}）。
+\item $s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$（$s \in \bar{\mathsf G}$）：正規化したポアンカレ写像の平行移動（定義~\ref{goal:def:normpoincare}）。
+\item $\Theta_1$：ひねらない下の反復持ち上げ。$\|\cdot\|_\sigma^2$：共役のノルム（定義~\ref{def:TL} の後）。
+\item 誤差の大きさ：
+\[
+  \mathrm{loss} = fa(\log b)^4,\qquad
+  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss} .
+\]
+$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が短いとは、すべての $s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ となること（定義~\ref{goal:def:short}）。
+\end{itemize}
+
+\begin{theorem}[A(a)：短い保型形式]\label{ub:thm:Aa}
+\leanhead{\lean{span_short_integralRamified_eq_top}}{New/Reduction/ShortAndEnough.lean:247}
+短い源の保型形式は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る：
+\[
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}} .
+\]
+\end{theorem}
+
+\begin{theorem}[A(b)：指数]\label{ub:thm:Ab}
+\leanhead{\lean{indexLe_normalizedPoincare}}{New/Reduction/ShortAndEnough.lean:376}
+$t \subset \bar{\mathsf G}$ を有限集合、$y_1, \dots, y_n \in \mathcal{T}$ とし、各 $i$ について、ある $s \in t$ で $y_i \in s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram},\mathrm{int}})$ とする。このとき、$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数は
+\[
+  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3
+\]
+以下である。
+\end{theorem}
+
+\begin{theorem}[B：十分な保型形式]\label{ub:thm:B}
+\leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:496}
+$d_T \ge 1$ で、$\bar{\mathsf G}$ の有限部分集合 $t$ で
+\[
+  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,d_T\log(1 + 2b^2),\qquad
+  \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \ge \Bigl(1 - \frac{4}{b^2}\Bigr)d_T
+\]
+を満たすものがある。
+\end{theorem}
+
+\begin{theorem}[C：整な保型形式の族は、短すぎない]\label{thm:C}
+\leanhead{\lean{integral_forms_long}}{New/Determinant/Twist/LongForms.lean:218}
+$n \ge (1 - 4/b^2)\,d_T$ とし、$y_1, \dots, y_n \in \mathcal{T}$ を一次独立とする。$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数が $\delta$ 以下、余体積が $c$ 以下（定義~\ref{def:covol}）なら
+\[
+  c + 2\delta \;\ge\; d_T\bigl(\mathrm{main} - 3\,\mathrm{loss}\bigr).
+\]
+\end{theorem}
+
+\textbf{四つは、同じ空間 $\mathcal{T}$ の上で、かみ合う形にしてある。}
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+定理 & 何についての主張か & 測るもの & 向き \\
+\midrule
+A(a) & $s\mathfrak{p}$ の像（短い源の像） & 共役のノルム（無限素点） & 上から \\
+A(b) & $s\mathfrak{p}$ の像（整な源の像） & $\mathsf{L}_{\mathcal{T}}$ での指数（有限素点） & 上から \\
+B & $s\mathfrak{p}$ の像（有限個の $s$ の和） & 張る次元 & 下から \\
+C & $\mathcal{T}$ の一次独立な族一般 & 余体積と指数の関係 & 下から \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{A(a) と A(b)} は、同じ一つの対象（源の保型形式の、ポアンカレ写像と反復持ち上げによる像）を、無限素点と有限素点で測る。議論は \ref{sec:ubframe} で、大きさの側と整除性の側を並べて述べる。誤差項 rem が入るのは A(a) の「短い」の定義 $h_{\mathrm{short}}$ で、その出どころは \ref{sec:rem}。
+\item \textbf{B} は別の議論（ポアンカレ級数、ベッセル関数、第二モーメント）で、jet の評価は使わない（\ref{ch:thmB} 章）。Lean の \lean{enough_forms} は、$d_T \ge 1$（定理~\ref{thm:Bnonzero}）と、$t$ の存在（定理~\ref{thm:Bgoal}）を並べたものである。$t$ は、存在定理の中で、式で選ばれている（\lean{bestGoodTranslateSubset}）：$\bar{\mathsf G}$ の部分集合を並べた列の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)d_T$ を満たすもののうち、$\sum_{s \in t}\#\bar{\mathsf G}\,e_0\,s\,\mathcal{P}(\mathcal{A}_X)$ の次元が最大のもの（比べる像は源の全体 $\mathcal{A}_X$ の像で、$D_X = \dim\mathcal{A}_X$）。ただし、この条件を満たす候補があることそのものは、存在定理から取っている。
+\item \textbf{C} は、$s\mathfrak{p}$ によらない。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、C は、どの族についても成り立つ主張で、実質的に、格子 $\mathsf{L}_{\mathcal{T}}$ そのものの余体積の下界である。証明は \ref{ch:lower} 章（定理~\ref{thm:Cgoal} として再掲）。
+\item \textbf{かみ合わせ}：A(a) はノルムの上界で、C の仮定は余体積の上界である。この二つは、ハダマールの不等式（補題~\ref{lem:hadamard}）でつながる。A(b) の指数は、そのまま C の仮定の $\delta$ になる。B の次元の下界は、C の仮定 $n \ge (1 - 4/b^2)d_T$ になる。
+\end{itemize}
+
+\subsubsection{つなぐ道具}\label{sec:glue}
+
+四つの定理のほかに、主不等式の証明が使うものは、次で全部である（\ref{sec:stardirect}）。
+
+\begin{lemma}[ハダマール]\label{lem:hadamard}
+\leanhead{\lean{covolumeLe_of_normSqAt_le}}{New/Reduction/Lattices/TwistedLattice.lean:313}
+$\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ を実数、$z_1, \dots, z_n \in V$ とする。すべての $i$ と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \|\Theta_1 z_i\|_\sigma^2 \le e^{h}
+\]
+なら、族 $z_1, \dots, z_n$ の余体積は $nh$ 以下である。
+\end{lemma}
+ハダマールの不等式（グラム行列式は、対角成分の積以下）そのものである（既知）。Lean の補題は New にあり、中身は Lib の \lean{norm_det_formGram_le}（\src{Lib/General/LinearAlgebra/GramDeterminant.lean}）である。主不等式の証明では、$\mathsf{L} = \mathsf{L}_{\mathcal{T}}$ に使う。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{$\mathrm{main} \ge 0$}（\lean{mainAmount_nonneg}）。$\mathrm{main} \ge x^4fa$（\lean{le_mainAmount}）から出ていて、その元は、素点ごとの $s_\infty - s_{\mathrm{fin}}$ の評価（\lean{jetSize_sub_primeSum_mem_Icc}）である。\textbf{四つの定理の外から、jet と素数の和の評価が入ってくるのは、この経路だけである。}
+\item \textbf{格子についての補題}：格子の側のノルムと保型形式の側のノルムが同じであること（\lean{normSqAt_targetLattice}。等式）、指数の単調性（\lean{IndexLe.mono}）。
+\item \textbf{線形代数}（Mathlib）：張る空間の次元だけの一次独立な族を取る（\lean{exists_fun_fin_finrank_span_eq}）、一次独立な族の本数は次元以下（\lean{LinearIndependent.fintype_card_le_finrank}）。
+\item \textbf{データの数の間の不等式}：$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$、$\mathrm{loss} > 0$（\lean{le_of_hasLogBound}、\lean{HasLogBound.pos}）。
+\end{itemize}
+
+\subsubsection{組み立て}\label{sec:assemble}
+
+指数の、一次元あたりの上界を
+\[
+  \mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3
+\]
+と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}、$h_{\mathrm{short}}$ は \texttt{logNormSq}）。
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の、$\bar{\mathsf G}$ の有限部分集合 $t$ を取る。
+\item \textbf{族を作る}（A(a)、B）。定理~\ref{ub:thm:Aa} により $\mathrm{span}_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}}$ なので、
+\[
+  \mathrm{span}_{\mathbb{C}}\bigcup_{s \in t}s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}\bigr) = \sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}).
+\]
+左辺の集合から、右辺の基底になる一次独立な $y_1, \dots, y_n \in \mathcal{T}$ を取る。定理~\ref{ub:thm:B} により $n \ge (1 - 4/b^2)\,d_T$。一次独立なので $n \le d_T$。
+\item \textbf{余体積の上界}（A(a)、ハダマール）。どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\,\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = h_{\mathrm{short}}$ で使うと、族の余体積は
+\[
+  c = n\,h_{\mathrm{short}} = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
+\]
+以下である。
+\item \textbf{指数の上界}（A(b)、B）。定理~\ref{ub:thm:Ab} と、定理~\ref{ub:thm:B} の $\#t$ の評価により、族の指数は
+\[
+  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3 \;\le\; 5\,d_T\log(1 + 2b^2)\cdot 2fa(\log b)^3 = d_T\cdot\mathrm{ipd} = \delta
+\]
+以下である。
+\item \textbf{同じ族に、下界を当てる}（C）。定理~\ref{thm:C} を、手順 2 の族と、手順 3・4 の $c$、$\delta$ に使うと
+\[
+  d_T\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\,d_T\cdot\mathrm{ipd}.
+\]
+左辺は、データ $D$ だけで決まり（$d_T$、main、loss）、族によらない。
+\item \textbf{main を消す。}$n \le d_T$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から $n(\mathrm{main} + \mathrm{loss}) \le d_T(\mathrm{main} + \mathrm{loss})$。これを手順 5 の式に入れると、\textbf{主項 main が両辺で消え}
+\[
+  n\cdot m\cdot\mathrm{rem} \;\le\; d_T\cdot\mathrm{err},\qquad \mathrm{err} = 4\,\mathrm{loss} + 2\,\mathrm{ipd}
+\]
+が残る。$4/b^2 \le 1/2$ から $n \ge d_T/2 > 0$ なので、$n$ で割って、$m\cdot\mathrm{rem} \le 2\,|\mathrm{err}| \le fa(\log b)^5$。
+\end{enumerate}
+上の手順 1〜6 が、Lean の証明（\lean{star_inequality}）の全体である。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{要は、$c$ に $-m\cdot\mathrm{rem}$ が入っていること}である。作った保型形式は、素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど短い。短くなりすぎると、定理 C の結論に反する。
+\item \textbf{$n$ と $d_T$ の関係。}定理 C の結論の左辺が $n$ ではなく $d_T$ なのは、定理 C の証明の中で、族 $y_1, \dots, y_n$ を、\textbf{補助の保型形式} $z_1, \dots, z_{n'}$（$n' = d_T - n$）で $\mathcal{T}$ の基底に延ばすからである（\ref{sec:lbframe} の材料 2、定理~\ref{br:thm:aux}。Lean の \lean{exists_extend_basis_of_span_eq_top}）。下界は、この $d_T$ 本の基底について示す。補助の保型形式は短いとは限らないが、$\|\Theta_1 z_i\|_\sigma^2 \le \exp(2x_1^2b^2)$ に抑えられている（\lean{IsAuxiliaryForm}）。仮定 $n \ge (1 - 4/b^2)\,d_T$ から、補う本数は $n' \le 4d_T/b^2$ と少ない。仮定の $(1 - 4/b^2)$ は、このためにある：族が目標の空間のほとんどを張っていれば、足りない分は誤差で埋められる。\interp 補った分の費用（$n'\cdot 2x_1^2b^2 \le 8x_1^2d_T$）が、誤差 $d_T\cdot\mathrm{loss}$ に収まる、という勘定である（この勘定は筆者のもので、Lean の証明の中の数の扱いは確かめていない）。
+\end{itemize}
+
+\begin{remark}[打ち消しは不等式で、誤差の範囲で]
+main は等式で消えるのではなく、手順 3 の上界と手順 5 の下界という、二つの不等式の比較で消える。
+\begin{itemize}[leftmargin=*]
+\item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
+\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（loss と ipd）に入れてある。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる（\ref{sec:afterstar}）。
+\end{itemize}
+\end{remark}
+
+\subsubsection{Lean の証明が直接引いているもの}\label{sec:stardirect}
+
+\lean{star_inequality} が\textbf{直接}引いている宣言を、依存のデータで数えた（印 \texttt{snap-20261201-1}。一歩先だけ。自動生成の補題は親に寄せてある）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{定理として引いているプロジェクト（New、Lib）の宣言は、四つの定理だけ}である。ほかは、\ref{sec:glue} の道具（ハダマールの不等式、$\mathrm{main} \ge 0$、格子の補題二つ、Mathlib の線形代数二つ、データの数の間の不等式 \lean{le_of_hasLogBound}、\lean{scale_inequalities}、\lean{le_constantBound}、\lean{HasLogBound.pos}）と、主張を述べるための対象の定義である。
+\item \textbf{対象の定義}：
+  \begin{itemize}[nosep]
+  \item 目標の格子 $\mathsf{L}_{\mathcal{T}}$ と、下の反復持ち上げ $\Theta_\psi$（\lean{targetLattice}、\lean{Data.Θ}）。
+  \item 保型形式の空間：$\mathcal{T}$ と $d_T$（\lean{TargetForm}、\lean{targetDim}）、源と、分岐した源（\lean{SourceForm}、\lean{RamifiedSourceForm}、\lean{integralRamified}）。
+  \item $s\mathfrak{p}$（\lean{normalizedPoincare}）と、有限群 $\bar{\mathsf G}$（\lean{chosenGL}）。
+  \item 格子の言葉：指数、余体積、共役でのノルムの二乗（\lean{TwistedLattice.IndexLe}、\lean{TwistedLattice.CovolumeLe}、\lean{TwistedLattice.normSqAt}）。保型形式の側の共役でのノルムの二乗（\lean{LevelPlaces.LevelForm.normSqAt}）。A(a) の「短い」の条件が使うのは、こちらである。
+  \item 主要な量：$\mathrm{main}$、$\mathrm{rem}$、誤差の単位 $fa(\log b)^3$（\lean{mainAmount}、\lean{totalRemainder}、\lean{errorUnit}）。
+  \item 許容されるデータ $D$ の成分（$a$、$b$、$m$、$f$ など）と、空間・重さ・ひねりの型。
+  \end{itemize}
+\item \textbf{証明の本文に名前が出るのは}、四つの定理、ハダマールの不等式、\lean{normSqAt_targetLattice}、\lean{IndexLe.mono}、\lean{mainAmount_nonneg}、\lean{le_of_hasLogBound}、\lean{HasLogBound.pos} と、Mathlib の二つで、残りは主張と型の中に出る（証明の本文を読んだ）。
+\item \textbf{Lean での置き場所}：A(a)・A(b)・B の三つは、写像 $s\mathfrak{p}$ と「整な源」の定義とともに、一つのファイル（\src{New/Reduction/ShortAndEnough.lean}）に置いてある。このファイルにあるのは、証明の最後の段（正の有理数 $c_B$ による正規化、シーソー恒等式での置き換え、素点ごとの指数の足し合わせ、$t$ の選択）である。その下の中身は、A(a)・A(b) が \textsf{UpperBound}（\textsf{Size}、\textsf{Divisibility}、\textsf{Seesaw}）、B が \textsf{Spanning}（\textsf{SecondMoment}）にある。B は、分岐した源に制限する所で \textsf{UpperBound/Size} の次元の補題も使う。A(b) は格子の補題（\textsf{Reduction/Lattices}、\textsf{Determinant/Twist}）も使う。C は \src{New/Determinant/Twist/LongForms.lean}。
+\end{itemize}
+
+\textbf{文献}（Lean の注釈による。\src{New/Reduction/MainInequality.lean}）：素数の和を、大きさと整除性の比較で抑える先行の議論として、Pritsker（2005、ゲルフォント--シュニレルマンの方法）、Granville--Stark（2000）、Bombieri（1973、Sém.\ Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
+
+\subsection{主不等式の後：誤差項の評価と、リーマン予想へ}\label{sec:afterstar}
+
+主不等式（定理~\ref{thm:star1}）が、素数の和について何を言っているかを書く。ここから先の議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
+
+\textbf{rem は、算術級数の中の素数の和の誤差である。}$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
+\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
+\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
+許容されるデータ $D$ について
+\[
+  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
+\]
+$R_q$ は定義~\ref{def:primerem} の誤差である。
+\end{proposition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ。\ref{sec:rem} の「どの素数が数えられるか」）。
+\item \textbf{$D$ への依存。}$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数を通してだけである。
+\item \textbf{$x$ ごとの不等式になる。}主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。
+\end{itemize}
+
+\textbf{$m$ の選び方と、節約}（\interp）。主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
+\[
+  R_{q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + \varepsilon_{x_1}
+\]
+である。$\varepsilon_{x_1}$ は、遠い点 $x_1$ から来る項をまとめて書いたもので、ここでは式を与えない。
+
+\textbf{リーマン予想へ。}ここから GRH へは、データの選び方と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。別の文書「主不等式からリーマン予想まで」にまとめてある。命題~\ref{prop:remformula} は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
+
 \subsection{$s_\infty$ と jet の大きさ：名前の理由、$\Omega$、評価 ①・②}\label{sec:sinfjet}
 
 定義~\ref{def:mainrem} の $s_\infty(j) = \log j! + j\log(M/\Omega)$ は、テータ関数の $j$ 階の jet の、無限素点での大きさを表す。この節は、その中身を述べる：なぜそう呼ぶか（注意~\ref{rem:jetsize}）、大きさを上から抑える定理 ①、持ち上げのノルムについては等式であることを言う定理 ②。有限素点の側（$s_{\mathrm{fin}}$ と、整除性の評価 ③・④）は、次の \ref{sec:sfinjet} で述べる。証明の構造は、\ref{ch:jets} 章と付録にある。
@@ -893,52 +1320,13 @@ $Y_m$ は $X_m$ より階数が一つ小さい標準の定値空間で、$X_m$ �
 \interp 上の式から、下の列は「$X_j$ に、負の方向を持つ小さな部分を付けたもの」で、段が進むごとにその部分が一本ずつ減っていく、と読める。$j = m - 1$ で反対角の部分は $0$ 本になり（$2\varrho + 1 = m - 1$）、$Y_{m-1}$ のグラム行列は単位行列、符号はすべて $+1$ になる。ただし $j < m$ では格子は標準とは限らないので、$Y_{m-1}$ は定値だが標準の空間とは言えない。
 \end{remark}
 
-\begin{definition}[目標の保型形式と、源の保型形式]\label{def:targetforms}
-\leanhead{\lean{TargetForm}、\lean{SourceForm}}{New/UpperBound/Objects/Rows.lean:363、New/UpperBound/Objects/Columns.lean:793}
-二本の列の出発点にある保型形式に、名前を付ける（保型形式の空間の記号は定義~\ref{def:formspace}）。
-\begin{itemize}[leftmargin=*]
-\item \textbf{目標の保型形式の空間} $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$：定値でない列の出発点の空間 $Y_0$ の上の、重さ $\varsigma$（Lean の \texttt{paramW} の半分）の保型形式のうち、$p_0$、$p_1$ の上の選んだ素点で主合同部分群のレベル $J_M$ を持ち（\lean{PrincipalForm}）、有限群 $\bar{\mathsf G}$ の群環の冪等元 $e_0$ の像に入るもの（\lean{GoodForm}。$\bar{\mathsf G}$ と $e_0$ は \ref{sec:finitegroup}）。Lean の \lean{TargetForm} は、$Y_0$ の上の \lean{GoodForm} である（\src{New/UpperBound/Objects/Rows.lean:364}）。有限次元の複素線形空間で、その次元を $d_T = \dim_{\mathbb{C}}\mathcal{T}$ と書く（\lean{targetDim}）。その元を\textbf{目標の保型形式}という。「目標」は、証明が調べたい対象、という意味。
-\item \textbf{源の保型形式の空間} $\mathcal{A}_X = \mathcal{A}(X_0, \kappa_X)^{K_X}$（次元を $D_X = \dim_{\mathbb{C}}\mathcal{A}_X$ と書く）：定値の列の出発点の空間 $X_0$ の上の、重さ $\kappa_X$（行列式のべきは $0$。\ref{sec:youngc}）の代数的保型形式で、段 $0$ のレベル $K_X$（\lean{levelX}）で不変なもの（\lean{SourceForm}、\src{New/UpperBound/Objects/Columns.lean:802}）。その元を\textbf{源の保型形式}という。上界で、反復持ち上げ $X_0 \to \cdots \to X_m$ に入れる入力である。一般に、$X_j$ の上の重さ $\kappa_X$（行列式のべきは \lean{lastEntry}）の保型形式の空間 $\mathcal{A}(X_j, \kappa_X)$ が、Lean の \lean{FormX} である。
-\end{itemize}
-\end{definition}
-どちらも、反復持ち上げに入れる側（入力）の保型形式である。目標の保型形式は反復持ち上げ $Y_0 \to \cdots \to Y_m$ の入力で、源の保型形式は反復持ち上げ $X_0 \to \cdots \to X_m$ の入力。反復持ち上げの出力は、どちらも定値の空間（$Y_m$、$X_m$）の上の保型形式で、長さと整はそこで測る。二本の反復持ち上げの関係（シーソー恒等式）は \ref{sec:seesaw} で述べる。定値の群の上では、保型形式の値が有限個で、整の構造と内積を素朴に扱える（\ref{sec:algforms}）。目標の保型形式を、定値でない群の上で直接は測らず、反復持ち上げで定値の群に移してから測るのは、このためである（\ref{goal:sec:proto}）。主不等式は、$\mathcal{T}$ を格子と見て、その上界と下界を比べて出る（\ref{sec:ubgoal}）。
+目標の保型形式の空間 $\mathcal{T}$、源の保型形式の空間 $\mathcal{A}_X$、分岐した源 $\mathcal{A}_X^{\mathrm{ram}}$ の定義は、\ref{sec:ubprep} に置いた（定義~\ref{def:targetforms}、\ref{goal:def:ramified}）。
 
-\begin{definition}[分岐した源の保型形式、整な源の保型形式]\label{goal:def:ramified}
-\leanhead{\lean{RamifiedSourceForm}、\lean{IntegralSourceForm}、\lean{integralRamified}}{New/UpperBound/Size/ShortColumns.lean:777、New/UpperBound/Divisibility/MarkedPrimes.lean:78、New/Reduction/ShortAndEnough.lean:211}
-$\pi_N$ を、$\pi_N\bar\pi_N = N$ となる $E$ の整数（\lean{D.piN}）とする。$\pi_N$ を割る有限素点 $w$ ごとに、決まったスカラー $z_w$（\lean{scalingGenerator}。剰余体の乗法群を生成する最小の剰余から式で作る）があり、源の保型形式に、そのスカラー行列の右からの平行移動で作用する（\lean{centralRep}）。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{分岐した源の保型形式の空間}を
-\[
-  \mathcal{A}_X^{\mathrm{ram}} = \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{N-2} z_w^{\,i}\cdot\varphi = 0\ \ (w \mid \pi_N)\Bigr\}
-\]
-とする（\lean{RamifiedSourceForm}）。これは、作用素 $\prod_{w \mid \pi_N}(1 - z_w)$ の像に等しい（\lean{ramifiedSourceForm_eq_range}）。
-\item 素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組 $\iota$（定義~\ref{goal:def:primeiso}）について、源の保型形式が \textbf{$\iota$ で整}とは、値が、$\iota$ で読んでワイル加群の格子に入ること（\lean{IntegralSourceForm}。値の $p$ 進の大きさ \lean{GaugeLe} が $1$ 以下）。すべての $\iota$ で整な、分岐した源の保型形式の集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \subset \mathcal{A}_X^{\mathrm{ram}}$ と書く（\lean{integralRamified}。部分集合で、Lean では \texttt{Set} として定義してある）。
-\end{enumerate}
-\end{definition}
-$\mathcal{A}_X^{\mathrm{ram}}$ は、源の保型形式の空間の、次元の半分以上を占める（\lean{finrank_sourceForm_le_two_mul}）。上界の定理（\ref{sec:ubgoal}）の源は、源の保型形式の全体ではなく、$\mathcal{A}_X^{\mathrm{ram}}$ である。記号 $\mathcal{A}_X^{\mathrm{ram}}$、$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ は、この版で新しく置いた。
-
-\subsection{ひねり}\label{sec:twists}
+\subsection{ひねり：何を変えるか、どこで使われるか}\label{sec:twists}
 
 持ち上げの指標には、指標 $\psi$ の冪を掛ける（\ref{sec:lift} の例~\ref{ex:liftkernel}）。この $\psi$ を\textbf{ひねり}という。$\psi = 1$ が、ひねり無しの場合で、下の反復持ち上げも上の反復持ち上げも、$\psi$ ごとに一つずつある。
 
-\begin{definition}[ひねり]\label{def:twist}
-\leanhead{\lean{TameChar}、\lean{Twist}、\lean{MFoldTwist}}{New/Foundation/Fields/LevelAndTwists.lean:264, 285, 376}
-$E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{分岐が有限個の素点に収まる指標}（\lean{TameChar}）とは、次の組 $\psi$ である。
-  \begin{itemize}[nosep]
-  \item $U(1)(\mathbb{A})$ の保型指標 $\psi$ で、重さが $0$（無限素点で自明）のもの。
-  \item $E$ の有限素点の有限集合 $Q$（\textbf{モジュラス}）。
-  \item 各有限素点 $w$ での、剰余体の指標 $\psi^{\flat}_w : \mathbb{F}_w^\times \to \mathbb{C}^\times$（\textbf{穏やかな部分}。$\psi$ の $w$ での単数への制限が、$\psi^{\flat}_w$ を通る）。
-  \end{itemize}
-  条件は三つ：$w \notin Q$ では $\psi^{\flat}_w = 1$。$Q$ は複素共役 $\bar Q$ と交わらない。$Q$ の素点のノルムは $M\cdot N$ と素（$M$ はデータの数、$N$ はレベル）。
-\item \textbf{モジュラスのノルム}は $N(Q) = \prod_{w \in Q} q_w$（$q_w$ は剰余体の元の数。\lean{TameChar.normQ}）。
-\item \textbf{ひねり}（\lean{Twist}）とは、(1) のうち、$Q$ のすべての素点で $\psi^{\flat}_w \ne 1$ のもの。つまり、$Q$ はちょうど $\psi$ が分岐する素点の集合である。
-\item \textbf{$m$ 重のひねり}（\lean{MFoldTwist}）とは、ひねりのうち、$1 \le n \le m$ と $w \in Q$ のすべてで $(\psi^{\flat}_w)^{n} \ne 1$ のもの。このとき、冪 $\psi^n$（$1 \le n \le m$。モジュラスは同じ $Q$、穏やかな部分は $(\psi^{\flat}_w)^{n}$）もひねりになる（\lean{MFoldTwist.powTwist}）。
-\item \textbf{自明なひねり} $1$ は、自明な指標で、$Q = \emptyset$。
-\end{enumerate}
-\end{definition}
-\textbf{文字について。}この文書では、ひねりを、いつも $\psi$ と書く。指標 $\mu$ の、有限素点 $w$ での穏やかな部分（剰余体の指標）は、$\mu^{\flat}_w$ と書く（ひねりなら $\psi^{\flat}_w$、組の指標なら $\nu^{\flat}_w$）。Lean のコードでは、ひねりの変数は \texttt{ϑ}、穏やかな部分は \texttt{tamePart}（変数は \texttt{ψ}）である。文書で \texttt{ϑ} を使わないのは、テータ関数 $\theta$、テータ持ち上げ $\Theta$ と紛らわしいからで、ひねりは、テータ関数とは関係の無い、$U(1)$ の指標である。ひねりの逆の、$p$ 進のガロア指標は $\psi_{\mathrm{Gal}}$、加法指標は $\mathbf{e}$ と書く。
+ひねりの定義（定義~\ref{def:twist}）と、文字の決まりは、\ref{sec:ubprep} に置いた。
 
 ひねりは、保型形式そのものを変えるのではなく、\textbf{持ち上げに使う指標を変える}。列の $j$ 本目のテータ持ち上げは、指標 $\mu_j$ を使う（重さは \ref{sec:younggap}）。ひねり $\psi$ の反復持ち上げ $\Theta_\psi$ は、これを $\mu_j\psi^j$ に取り替えたものである（\lean{chainChar}）。$j$ 本目に $j$ 乗が掛かるので、$\psi, \psi^2, \dots, \psi^m$ がどれも $Q$ で分岐していること、つまり $m$ 重であることを求める。目標の格子（定義~\ref{def:target}）のひねりの集合 $T$ は、$m$ 重のひねりの全体で、$\psi$ が素数 $p$ で許されるとは、$N(Q)$ が $p$ と素なことである。以下 $\psi_\iota^{\,j}$ は、$\iota$ のために選んだ一つのひねり $\psi_\iota$ の $j$ 乗で、別々の指標を $m$ 個並べたものではない。
 
@@ -1239,95 +1627,9 @@ $c_P^{\,n}$ は真空を整にする定数（\ref{sec:intdata}）、$c_M = \pi_M
 \end{itemize}
 $\widehat\varphi_\psi$ の値は、ワイル加群（各素点で対称冪 $\mathrm{Sym}^{\ell_\tau}$）のベクトルで、成分は、ブロックのシュワルツ関数のテータ関数を、素点 $\tau$ の変数について $\ell_\tau$ 階微分した jet の、類の上の有限和である。
 
-\subsection{ひねり付きの格子、余体積と指数、高さ}\label{sec:ubprep}
+\subsection{あとの章で使う言葉：高さ、値が短い保型形式}\label{sec:laterwords}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}定義（ひねり付きの格子、指数、余体積、目標の格子、高さ、$\iota$）は、Lean の本文を読んで照らした（\src{New/Reduction/Lattices/TwistedLattice.lean}、\src{New/Reduction/Lattices/Heights.lean}、\src{New/Determinant/Twist/TargetLattice.lean}。すべて New）。積公式の補題は、主張を読んだ。正規化したポアンカレ写像は、定義の本体を読んだ（\src{New/Reduction/ShortAndEnough.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}）。}}
-
-上界の三つの定理と下界の定理（\ref{sec:ubgoal}）は、目標の保型形式の族の、大きさ（余体積）と分母（指数）についての主張である。その言葉を定義する。主不等式の組み立て（\ref{sec:assemble}）でも、同じ言葉を使う。大きさは、すべて対数で測る。
-
-記号を並べる。$D$ はデータ、$m$ は持ち上げの本数、$k$ は源の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ。$\mathrm{main}$ と $\mathrm{rem}$ は、定義~\ref{def:mainrem} のものである。
-
-\begin{definition}[素数と $p$ 進の同型の組 $\iota$]\label{goal:def:primeiso}
-\leanhead{\lean{PrimePadicIso}}{New/Reduction/Lattices/Heights.lean:34}
-素数 $p$ と、体の同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組を、単に $\iota$ と書き、その全体を $\mathcal{I}$ と書く（\lean{PrimePadicIso}）。$p$ を $\iota$ の素数という。
-\begin{itemize}[nosep]
-\item $v_\iota : \mathbb{C} \to \mathbb{R}\cup\{\infty\}$ を、$\iota$ で移した先の $p$ 進の付値（$v_\iota(p) = 1$）とする。Lean では、付値を絶対値 $\|\iota(x)\| = p^{-v_\iota(x)}$ で書く。
-\item $\mathcal{O}_\iota = \{x \in \mathbb{C} : v_\iota(x) \ge 0\}$（\lean{PrimePadicIso.integers}）。$x \in \mathcal{O}_\iota$ のとき、$x$ は \textbf{$\iota$ で整}であるという。
-\item $\bar\iota \in \mathcal{I}$ を、$\bar\iota(x) = \iota(\bar x)$ で定める（\lean{PrimePadicIso.conj}）。
-\end{itemize}
-\end{definition}
-複素数の「$p$ で割り切れる度合い」は、$\mathbb{C}$ を $p$ 進の世界に埋め込んで初めて決まるので、埋め込みを込みで考える。一つの素数 $p$ の上に、$\iota$ はたくさんある。
-
-\begin{definition}[ひねり付きの格子]\label{def:TL}
-\leanhead{\lean{TwistedLattice}}{New/Reduction/Lattices/TwistedLattice.lean:113}
-$V$ を複素線形空間、$T$ を、自明なひねり $1$ を含む集合（ひねりの集合）とする。$V$ の上の\textbf{ひねり付きの格子} $\mathsf{L}$ とは、次のものの組である。
-\begin{enumerate}[label=(\arabic*),nosep]
-  \item $\psi \in T$ ごとに、内積空間 $H_\psi$ と、線形写像 $\Theta_\psi : V \to H_\psi$（\textbf{持ち上げ}。\texttt{lift}）。
-  \item $\psi \in T$ と $\iota \in \mathcal{I}$ ごとに、$\mathcal{O}_\iota$ 部分加群 $\Lambda_{\psi,\iota} \subset H_\psi$（\textbf{$\iota$ で整なベクトル}。\texttt{lattice}）。
-  \item 素数 $p$ と $\psi \in T$ の間の関係「$\psi$ は $p$ で\textbf{許される}」（\texttt{IsAllowed}）。
-  \item 有限集合 $C$（座標の添字）、線形写像 $\mathrm{coord} : H_1 \to \mathbb{C}^C$、有理数の正定値行列 $G \in M_C(\mathbb{Q})$（\texttt{Coord}、\texttt{coord}、\texttt{gramMatrix}）。
-\end{enumerate}
-で、次の二つの条件を満たすもの。
-\begin{enumerate}[label=(\roman*),nosep]
-  \item \textbf{整の両立}：$\psi$ が $\iota$ の素数で許されるなら、すべての $u \in \Lambda_{\psi,\bar\iota}$、$u' \in \Lambda_{\psi,\iota}$ で $\langle u, u'\rangle \in \mathcal{O}_\iota$。
-  \item \textbf{有理の座標}：すべての $u, u' \in H_1$ で $\langle u, u'\rangle = \mathrm{coord}(u)^*\,G\,\mathrm{coord}(u')$。
-\end{enumerate}
-\end{definition}
-定義から決まる量を、二つ置く。
-\begin{itemize}[leftmargin=*]
-\item \textbf{$\iota$ で整な元}（\lean{TwistedLattice.integralVectors}）：$\iota$ の素数を $p$ として
-\[
-  V_\iota^{\mathrm{int}} = \{y \in V : \Theta_\psi y \in \Lambda_{\psi,\iota}\ \ (\psi \in T,\ \psi \text{ は } p \text{ で許される})\}.
-\]
-これは $V$ の $\mathcal{O}_\iota$ 部分加群である。
-\item \textbf{共役のノルム}（\lean{TwistedLattice.normSqAt}、\lean{TwistedLattice.conjCoord}）：$y \in V$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\Theta_1 y$ の座標の各成分に $\sigma$ を当てたベクトルを $\sigma\mathrm{coord}(\Theta_1 y) \in \mathbb{C}^C$ と書き、
-\[
-  \langle y, y'\rangle_\sigma = \bigl(\sigma\mathrm{coord}(\Theta_1 y)\bigr)^*\,G\,\sigma\mathrm{coord}(\Theta_1 y'),\qquad \|\Theta_1 y\|_\sigma^2 = \mathrm{Re}\,\langle y, y\rangle_\sigma
-\]
-とする。$G$ が有理数の行列なので、共役を取っても、正定値の内積で測れる。
-\end{itemize}
-「$\psi$ は $p$ で許される」は、別々の素数ごとに、使ってよいひねりを決める（定義~\ref{def:target} では、$\psi$ のモジュラスのノルムが $p$ と素なこと）。整は、許されるすべてのひねりで測り、大きさは、ひねらない $\Theta_1$ だけで測る。
-
-\begin{definition}[余体積と指数]\label{def:covol}
-\leanhead{\lean{CovolumeLe}、\lean{IndexLe}}{New/Reduction/Lattices/TwistedLattice.lean:163, 271}
-$\mathsf{L}$ を $V$ の上のひねり付きの格子、$S$ を有限集合、$y = (y_i)_{i \in S}$ を $V$ の元の族とする。
-\begin{itemize}[nosep]
-  \item \textbf{余体積が $c$ 以下}（\lean{CovolumeLe}）とは、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
-  \[
-    \bigl|\det\bigl(\langle y_i, y_k\rangle_\sigma\bigr)_{i,k \in S}\bigr| \le e^c
-  \]
-  となること。無限素点での大きさで、ひねらない $\Theta_1$ だけで測る。
-  \item \textbf{指数が $\delta$ 以下}（\lean{IndexLe}）とは、素数ごとの実数 $\delta_p \ge 0$ で、次の二つを満たすものがあること。
-  \begin{itemize}[nosep]
-    \item 素数の任意の有限集合 $U$ で $\sum_{p \in U}\delta_p\log p \le \delta$。
-    \item すべての $\iota \in \mathcal{I}$（素数 $p$）で、行列 $u \in M_S(\mathcal{O}_\iota)$ で、$\sum_{k}u_{ik}y_k \in V_\iota^{\mathrm{int}}$（$i \in S$）かつ $v_\iota(\det u) \le \delta_p$ となるものがある（\lean{PrimePadicIso.Carries}）。
-  \end{itemize}
-  有限素点での分母である。$\delta_p$ は素数 $p$ だけにより、行列 $u$ は $\iota$ ごとに選んでよい。$u$ はひねりによらない。
-\end{itemize}
-\end{definition}
-\textbf{数ではなく、関係が定義されている。}Lean では、余体積も指数も、数を返す定義は無く、「$c$ 以下」「$\delta$ 以下」という関係として定義されている（記号を導入するかは保留）。指数の定義の $\delta_p$ と行列 $u$ は、存在で述べてあり、定義の中では何も選んでいない（\lean{IndexLe} は命題である）。
-
-\begin{definition}[目標の格子]\label{def:target}
-\leanhead{\lean{targetLattice}}{New/Determinant/Twist/TargetLattice.lean:68}
-\textbf{目標の格子} $\mathsf{L}_{\mathcal{T}}$ とは、目標の保型形式の空間 $\mathcal{T}$（定義~\ref{def:targetforms}）の上の、次のひねり付きの格子である。ひねりの集合 $T$ は、$m$ 重のひねりの集合（定義~\ref{def:twist} の (4)）。
-\begin{itemize}[nosep]
-  \item 持ち上げは、下の反復持ち上げ $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$（\lean{Data.Θ}。\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の、代数的保型形式の空間（記号は定義~\ref{def:formspace}。Lean の \lean{LevelPlaces.LevelForm}）。
-  \item $\psi$ が $p$ で許される $\iff$ $\gcd(p, N(Q_\psi)) = 1$（$N(Q_\psi)$ は $\psi$ のモジュラスのノルム。定義~\ref{def:twist} の (2)）。
-  \item $\Lambda_{\psi,\iota}$：値が $\iota$ で整な保型形式（\lean{IntegralForm}）。定義の形は $\psi$ によらない。
-  \item 座標：類 $c \in \Gamma\backslash G_f/J_1$ の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。$G$ はワイル加群の内積の行列（有理数。\lean{valueMetric}）。
-\end{itemize}
-\end{definition}
-$\iota$ で整な元は、$\gcd(p, N(Q_\psi)) = 1$ となるすべての $m$ 重のひねり $\psi$ で $\Theta_\psi y$ が $\iota$ で整な $y$ である（\lean{mem_integralVectors_targetLattice}）。共役のノルムは、$\varphi = \Theta_1 y$ について $\|\Theta_1 y\|_\sigma^2 = \sum_c \mathrm{weylNormSq}(\sigma\varphi(g_c))$ で、ペテルソン内積の有限版である（\lean{normSqAt_targetLattice}。レベルが十分小さく、類の固定群が自明なので、類ごとの重みは $1$。\ref{sec:finitesum}）。
-
-\begin{remark}[余体積と指数の読み方]
-どちらも、族についての上界で、対数で測ってある。
-\begin{itemize}[leftmargin=*,nosep]
-\item 余体積が $c$ 以下：$c$ は、グラム行列式 $\det(\langle y_i, y_k\rangle_\sigma)_{i,k}$ の絶対値の対数の、$\sigma$ によらない上界である。族が短いベクトルからなれば、小さく取れる。
-\item 指数が $\delta$ 以下：$\delta$ は、族を整な元に直すのに要る分母の大きさの対数（素数 $p$ ごとの $\delta_p\log p$ の和）の上界である。族が整な元に近ければ、小さく取れる。
-\end{itemize}
-\end{remark}
-
-\textbf{文献}（Lean の注釈による）：行列式の大きさと整除性を比べる評価は既知とされ、関連する文献に Bost（2001、数体上の代数的な葉層）、Laurent（1994、補間行列式）が挙げられている。Lean での場所は New（\src{New/Reduction/Lattices/TwistedLattice.lean}）。
+四つの定理の主張には現れないが、その証明（下界の章、上界の章）で使う言葉を、二つ定義しておく。ひねり付きの格子、余体積、指数は \ref{sec:ubprep} にある。
 
 \subsubsection{高さ}\label{sec:height}
 
@@ -1357,38 +1659,9 @@ $z \in \mathbb{C}$、$z \ne 0$ とし、$\iota$ によらない族 $(z)_{\iota \
 
 \interp 素数ごとの局所的な整の構造と、各共役でのエルミート計量を並べたもので、数の整数環の上の、計量付きの格子にあたる。\textbf{文献}（Lean の注釈による）：関連する文献に Gaudron（2006、アデール的ベクトル束の傾き）、Bombieri--Gubler（2006、高さの第 1 章）が挙げられている。Lean での場所は New（\src{New/Reduction/Lattices/Heights.lean}）。
 
-\subsubsection{有限群 $\bar{\mathsf G}$ と、正規化したポアンカレ写像 $s\mathfrak{p}$}\label{sec:finitegroup}
-上界の三つの定理には、有限群の元 $s$ が出てくる。この有限群は
-\[
-  \bar{\mathsf G} = \prod_{w} \mathrm{GL}_r(\mathbb{F}_w)
-\]
-である（\lean{chosenGL}、\src{New/Foundation/Objects/LabelsAndIndexTypes.lean:324}）。$w$ は、データの二つのレベルの素数 $p_0$、$p_1$ の上にある $E$ の有限素点のうち、選んだもの（$\pi_M$ を割るもの。\lean{ChosenPlace}）を動く。$\mathbb{F}_w$ は $w$ の剰余体、$r$ は目標の階数である。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{作用}：$\bar{\mathsf G}$ は、$\mathcal{A}(Y_0, \varsigma)^{J_M}$（$Y_0$ の上の、これらの素点で主合同部分群のレベルを持つ保型形式の空間）に作用する（\lean{principalRep}）。元 $s$ は、整な持ち上げによる右平行移動で作用する。
-\item \textbf{良い部分}：$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ は、良い型の族（\lean{goodTupleFamilies}）の冪等元（\lean{tupleIdem}）の和として、式で与えられている（\lean{e₀}）。中心的な冪等元である。$e_0$ の像を、良い保型形式という（\lean{GoodForm}）。目標の保型形式の空間は $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$ である（定義~\ref{def:targetforms}）。
-\end{itemize}
+\subsubsection{値が短い保型形式}
 
-\begin{definition}[正規化したポアンカレ写像の平行移動]\label{goal:def:normpoincare}
-\leanhead{\lean{normalizedPoincare}、\lean{projectedPoincare}、\lean{goodPoincare}、\lean{scaledInclusion}、\lean{invGainFactor}、\lean{seesawConst}}{New/Reduction/ShortAndEnough.lean:206、New/Reduction/ShortAndEnough.lean:200、New/Spanning/SecondMoment/SpanningTheorem.lean:125、New/Reduction/ShortAndEnough.lean:195、New/Reduction/ShortAndEnough.lean:114、New/Reduction/ShortAndEnough.lean:191}
-$\mathcal{P} : \mathcal{A}(X_0, \kappa_X)^{K_X} \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアンカレ写像（\lean{poincare}）とする。$s \in \bar{\mathsf G}$ について、線形写像
-\[
-  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad
-  s\mathfrak{p}\,\varphi = c_B\,c_{\mathrm{ss}}^{-1}\,\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}\varphi
-\]
-を、\textbf{正規化したポアンカレ写像の平行移動}という（\lean{normalizedPoincare}）。$\mathcal{A}_X^{\mathrm{ram}}$ は分岐した源の保型形式の空間（定義~\ref{goal:def:ramified}）。
-\begin{itemize}[nosep]
-\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ は、シーソー恒等式（定理~\ref{thm:seesaw}）の定数（\lean{seesawConst}）。
-\item $c_B = \prod_p p^{-g_p} \in \mathbb{Q}_{>0}$ は、整除性の分だけ割る定数（\lean{invGainFactor}。$g_p$ の式は \ref{sec:ubshape}）。
-\end{itemize}
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item \textbf{式と、選ばれているもの。}$c_B$、$e_0$ は式で与えられている。$\mathcal{P}$ は、決まった点 \lean{besselPoint} と線形形式 \lean{besselForm} についてのベッセル周期を、内積で表す元として定義されている（\lean{poincareAt}。リースの表現 \lean{rieszMap}）。ポアンカレ級数の式に等しいことは、別の定理である（\lean{poincare_eq_poincareMap_comp}）。$c_{\mathrm{ss}}$ は、シーソー恒等式の存在定理（\lean{seesaw_identity}）から choose で取った定数である（「ある $c_{\mathrm{ss}} \ne 0$ で、シーソー恒等式が成り立つ」）。
-\item Lean では、三段に分けて定義してある：$\#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}$（\lean{goodPoincare}。源の保型形式の全体の上）、それを $c_{\mathrm{ss}}^{-1}$ 倍して $\mathcal{A}_X^{\mathrm{ram}}$ に制限したもの（\lean{projectedPoincare} $=$ \lean{goodPoincare} $\circ$ \lean{scaledInclusion}）、さらに $c_B$ 倍したもの（\lean{normalizedPoincare}）。$e_0$ が中心的なので、$e_0\,s = s\,e_0$ である。
-\end{itemize}
-この群が要るのは、定理 B のためである。一つの写像 $\mathfrak{p}$ の像だけでは、目標の空間を張れない。$\bar{\mathsf G}$ の少数の元 $s \in t$ による平行移動 $s\mathfrak{p}$ の像を合わせて、目標の空間のほとんどを張る。
-
-\subsubsection{「短い」の意味}\label{sec:short}
-上界で作るのは、短い保型形式である。Lean には「短い」にあたるものが二つあり、別の物なので、分けて定義する。
+Lean には「短い」にあたるものが二つあり、別の物である。四つの定理の主張に出るのは「短い源の保型形式」（定義~\ref{goal:def:short}）で、もう一つが次のものである。
 
 \begin{definition}[値が $B$-短い保型形式]\label{goal:def:Bshort}
 \leanhead{\lean{IsShort}}{New/UpperBound/Size/ShortColumns.lean:157}
@@ -1400,232 +1673,6 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 \end{definition}
 これは、$\varphi$ そのものの値についての条件である。
 
-\begin{definition}[短い源の保型形式]\label{goal:def:short}
-\leanhead{}{}
-（Lean に、この集合の名前の付いた宣言は無い。定理 A(a) の主張と、主不等式の証明の中の局所的な定義 \texttt{short} に、同じ式で書いてある。）
-\[
-  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4
-\]
-と置く。分岐した源の保型形式 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{短い}とは、$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（すべての $\iota$ で整。定義~\ref{goal:def:ramified}）で、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
-\[
-  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})
-\]
-が成り立つことをいう。短い源の保型形式の集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} \subset \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ と書く。
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item 「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）$s\mathfrak{p}\varphi$ の、ひねらない反復持ち上げである。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ。
-\item \textbf{二つの関係}（定理 A(a) の証明の本文を読んだ）：$\mathcal{A}_X^{\mathrm{ram}}$ は、値が $\exp(fa(\log b)^3)$-短い元で張られ（\lean{span_isShort_ramifiedSourceForm_eq_top}）、値が $\exp(fa(\log b)^3)$-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。
-\item 長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
-\end{itemize}
-記号 $h_{\mathrm{short}}$、$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$ と、名前「値が $B$-短い」は、この版で新しく置いた。
-
-\subsection{四つの定理から、主不等式へ}\label{sec:fourtostar}
-
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}主不等式の証明（\lean{star_inequality}、\src{New/Reduction/MainInequality.lean}）は、証明の本文を読んだ。四つの定理の主張は、Lean の本文を読んで照らした。定理 A(a)、A(b)、B は、証明の本文も読んだ（\src{New/Reduction/ShortAndEnough.lean}。その下の定理は、主張だけ）。定理 C は、主張と、証明の冒頭（補助の保型形式で基底に延ばす所まで）を読んだ（\src{New/Determinant/Twist/LongForms.lean}）。データの数の間の不等式（$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$ など）は、Lean がデータの対数の上界の補題（\lean{le_of_hasLogBound}）から取り出しているのを見ただけで、数値は確かめていない。すべて New。}}
-
-\textbf{この節のゴール}は、主不等式（定理~\ref{thm:star1}）である：許容されるデータ $D$ について
-\[
-  m\cdot\mathrm{rem} \;\le\; fa(\log b)^5 .
-\]
-
-\textbf{証明の方針。}目標の保型形式の空間 $\mathcal{T}$ と、その中の格子 $\mathsf{L}_{\mathcal{T}}$ の上で、四つの定理を組み合わせる。
-\begin{itemize}[leftmargin=*,nosep]
-\item 上界の三つの定理（A(a)、A(b)、B）で、$\mathcal{T}$ の一次独立な族 $y_1, \dots, y_n$ を作る。この族は、本数が多く、短く、整な格子に近い。
-\item 下界の定理（C）は、そういう族は短くなりすぎない、と言う。
-\item 二つを比べると、主項 main が両辺で消えて、$m\cdot\mathrm{rem}$ の上界が残る。
-\end{itemize}
-証明は 70 行ほどで、四つの定理と、\ref{sec:glue} の道具を組み合わせるだけである。jet、$L$ 値、テータ持ち上げの中身は、四つの定理の中にあり、この節には出てこない。
-
-\subsubsection{四つの定理}\label{sec:ubgoal}\label{sec:lbgoal}
-
-記号。
-\begin{itemize}[leftmargin=*,nosep]
-\item $\mathcal{T}$：目標の保型形式の空間。$d_T = \dim\mathcal{T}$（\lean{targetDim}）。$\mathsf{L}_{\mathcal{T}}$：目標の格子（定義~\ref{def:targetforms}、\ref{def:target}）。
-\item $\mathcal{A}_X^{\mathrm{ram}}$：分岐した源の保型形式の空間。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$：そのうち整なものの集合（定義~\ref{goal:def:ramified}）。$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$：そのうち短いものの集合（定義~\ref{goal:def:short}）。
-\item $s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$（$s \in \bar{\mathsf G}$）：正規化したポアンカレ写像の平行移動（定義~\ref{goal:def:normpoincare}）。
-\item $\Theta_1$：ひねらない下の反復持ち上げ。$\|\cdot\|_\sigma^2$：共役のノルム（定義~\ref{def:TL} の後）。
-\item 誤差の大きさ：
-\[
-  \mathrm{loss} = fa(\log b)^4,\qquad
-  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss} .
-\]
-$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が短いとは、すべての $s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ となること（定義~\ref{goal:def:short}）。
-\end{itemize}
-
-\begin{theorem}[A(a)：短い保型形式]\label{ub:thm:Aa}
-\leanhead{\lean{span_short_integralRamified_eq_top}}{New/Reduction/ShortAndEnough.lean:247}
-短い源の保型形式は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る：
-\[
-  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}} .
-\]
-\end{theorem}
-
-\begin{theorem}[A(b)：指数]\label{ub:thm:Ab}
-\leanhead{\lean{indexLe_normalizedPoincare}}{New/Reduction/ShortAndEnough.lean:376}
-$t \subset \bar{\mathsf G}$ を有限集合、$y_1, \dots, y_n \in \mathcal{T}$ とし、各 $i$ について、ある $s \in t$ で $y_i \in s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram},\mathrm{int}})$ とする。このとき、$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数は
-\[
-  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3
-\]
-以下である。
-\end{theorem}
-
-\begin{theorem}[B：十分な保型形式]\label{ub:thm:B}
-\leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:496}
-$d_T \ge 1$ で、$\bar{\mathsf G}$ の有限部分集合 $t$ で
-\[
-  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,d_T\log(1 + 2b^2),\qquad
-  \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \ge \Bigl(1 - \frac{4}{b^2}\Bigr)d_T
-\]
-を満たすものがある。
-\end{theorem}
-
-\begin{theorem}[C：整な保型形式の族は、短すぎない]\label{thm:C}
-\leanhead{\lean{integral_forms_long}}{New/Determinant/Twist/LongForms.lean:218}
-$n \ge (1 - 4/b^2)\,d_T$ とし、$y_1, \dots, y_n \in \mathcal{T}$ を一次独立とする。$\mathsf{L}_{\mathcal{T}}$ の中で、族 $(y_i)$ の指数が $\delta$ 以下、余体積が $c$ 以下（定義~\ref{def:covol}）なら
-\[
-  c + 2\delta \;\ge\; d_T\bigl(\mathrm{main} - 3\,\mathrm{loss}\bigr).
-\]
-\end{theorem}
-
-\textbf{四つは、同じ空間 $\mathcal{T}$ の上で、かみ合う形にしてある。}
-\begin{center}\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-定理 & 何についての主張か & 測るもの & 向き \\
-\midrule
-A(a) & $s\mathfrak{p}$ の像（短い源の像） & 共役のノルム（無限素点） & 上から \\
-A(b) & $s\mathfrak{p}$ の像（整な源の像） & $\mathsf{L}_{\mathcal{T}}$ での指数（有限素点） & 上から \\
-B & $s\mathfrak{p}$ の像（有限個の $s$ の和） & 張る次元 & 下から \\
-C & $\mathcal{T}$ の一次独立な族一般 & 余体積と指数の関係 & 下から \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*]
-\item \textbf{A(a) と A(b)} は、同じ一つの対象（源の保型形式の、ポアンカレ写像と反復持ち上げによる像）を、無限素点と有限素点で測る。議論は \ref{sec:ubframe} で、大きさの側と整除性の側を並べて述べる。誤差項 rem が入るのは A(a) の「短い」の定義 $h_{\mathrm{short}}$ で、その出どころは \ref{sec:rem}。
-\item \textbf{B} は別の議論（ポアンカレ級数、ベッセル関数、第二モーメント）で、jet の評価は使わない（\ref{ch:thmB} 章）。Lean の \lean{enough_forms} は、$d_T \ge 1$（定理~\ref{thm:Bnonzero}）と、$t$ の存在（定理~\ref{thm:Bgoal}）を並べたものである。$t$ は、存在定理の中で、式で選ばれている（\lean{bestGoodTranslateSubset}）：$\bar{\mathsf G}$ の部分集合を並べた列の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)d_T$ を満たすもののうち、$\sum_{s \in t}\#\bar{\mathsf G}\,e_0\,s\,\mathcal{P}(\mathcal{A}_X)$ の次元が最大のもの（比べる像は源の全体 $\mathcal{A}_X$ の像で、$D_X = \dim\mathcal{A}_X$）。ただし、この条件を満たす候補があることそのものは、存在定理から取っている。
-\item \textbf{C} は、$s\mathfrak{p}$ によらない。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、C は、どの族についても成り立つ主張で、実質的に、格子 $\mathsf{L}_{\mathcal{T}}$ そのものの余体積の下界である。証明は \ref{ch:lower} 章（定理~\ref{thm:Cgoal} として再掲）。
-\item \textbf{かみ合わせ}：A(a) はノルムの上界で、C の仮定は余体積の上界である。この二つは、ハダマールの不等式（補題~\ref{lem:hadamard}）でつながる。A(b) の指数は、そのまま C の仮定の $\delta$ になる。B の次元の下界は、C の仮定 $n \ge (1 - 4/b^2)d_T$ になる。
-\end{itemize}
-
-\subsubsection{つなぐ道具}\label{sec:glue}
-
-四つの定理のほかに、主不等式の証明が使うものは、次で全部である（\ref{sec:stardirect}）。
-
-\begin{lemma}[ハダマール]\label{lem:hadamard}
-\leanhead{\lean{covolumeLe_of_normSqAt_le}}{New/Reduction/Lattices/TwistedLattice.lean:313}
-$\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ を実数、$z_1, \dots, z_n \in V$ とする。すべての $i$ と、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
-\[
-  \|\Theta_1 z_i\|_\sigma^2 \le e^{h}
-\]
-なら、族 $z_1, \dots, z_n$ の余体積は $nh$ 以下である。
-\end{lemma}
-ハダマールの不等式（グラム行列式は、対角成分の積以下）そのものである（既知）。Lean の補題は New にあり、中身は Lib の \lean{norm_det_formGram_le}（\src{Lib/General/LinearAlgebra/GramDeterminant.lean}）である。主不等式の証明では、$\mathsf{L} = \mathsf{L}_{\mathcal{T}}$ に使う。
-
-\begin{itemize}[leftmargin=*]
-\item \textbf{$\mathrm{main} \ge 0$}（\lean{mainAmount_nonneg}）。$\mathrm{main} \ge x^4fa$（\lean{le_mainAmount}）から出ていて、その元は、素点ごとの $s_\infty - s_{\mathrm{fin}}$ の評価（\lean{jetSize_sub_primeSum_mem_Icc}）である。\textbf{四つの定理の外から、jet と素数の和の評価が入ってくるのは、この経路だけである。}
-\item \textbf{格子についての補題}：格子の側のノルムと保型形式の側のノルムが同じであること（\lean{normSqAt_targetLattice}。等式）、指数の単調性（\lean{IndexLe.mono}）。
-\item \textbf{線形代数}（Mathlib）：張る空間の次元だけの一次独立な族を取る（\lean{exists_fun_fin_finrank_span_eq}）、一次独立な族の本数は次元以下（\lean{LinearIndependent.fintype_card_le_finrank}）。
-\item \textbf{データの数の間の不等式}：$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$、$\mathrm{loss} > 0$（\lean{le_of_hasLogBound}、\lean{HasLogBound.pos}）。
-\end{itemize}
-
-\subsubsection{組み立て}\label{sec:assemble}
-
-指数の、一次元あたりの上界を
-\[
-  \mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3
-\]
-と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}、$h_{\mathrm{short}}$ は \texttt{logNormSq}）。
-
-\begin{enumerate}[leftmargin=*]
-\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の、$\bar{\mathsf G}$ の有限部分集合 $t$ を取る。
-\item \textbf{族を作る}（A(a)、B）。定理~\ref{ub:thm:Aa} により $\mathrm{span}_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}}$ なので、
-\[
-  \mathrm{span}_{\mathbb{C}}\bigcup_{s \in t}s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}\bigr) = \sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}).
-\]
-左辺の集合から、右辺の基底になる一次独立な $y_1, \dots, y_n \in \mathcal{T}$ を取る。定理~\ref{ub:thm:B} により $n \ge (1 - 4/b^2)\,d_T$。一次独立なので $n \le d_T$。
-\item \textbf{余体積の上界}（A(a)、ハダマール）。どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\,\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = h_{\mathrm{short}}$ で使うと、族の余体積は
-\[
-  c = n\,h_{\mathrm{short}} = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
-\]
-以下である。
-\item \textbf{指数の上界}（A(b)、B）。定理~\ref{ub:thm:Ab} と、定理~\ref{ub:thm:B} の $\#t$ の評価により、族の指数は
-\[
-  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3 \;\le\; 5\,d_T\log(1 + 2b^2)\cdot 2fa(\log b)^3 = d_T\cdot\mathrm{ipd} = \delta
-\]
-以下である。
-\item \textbf{同じ族に、下界を当てる}（C）。定理~\ref{thm:C} を、手順 2 の族と、手順 3・4 の $c$、$\delta$ に使うと
-\[
-  d_T\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\,d_T\cdot\mathrm{ipd}.
-\]
-左辺は、データ $D$ だけで決まり（$d_T$、main、loss）、族によらない。
-\item \textbf{main を消す。}$n \le d_T$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から $n(\mathrm{main} + \mathrm{loss}) \le d_T(\mathrm{main} + \mathrm{loss})$。これを手順 5 の式に入れると、\textbf{主項 main が両辺で消え}
-\[
-  n\cdot m\cdot\mathrm{rem} \;\le\; d_T\cdot\mathrm{err},\qquad \mathrm{err} = 4\,\mathrm{loss} + 2\,\mathrm{ipd}
-\]
-が残る。$4/b^2 \le 1/2$ から $n \ge d_T/2 > 0$ なので、$n$ で割って、$m\cdot\mathrm{rem} \le 2\,|\mathrm{err}| \le fa(\log b)^5$。
-\end{enumerate}
-上の手順 1〜6 が、Lean の証明（\lean{star_inequality}）の全体である。
-
-\begin{itemize}[leftmargin=*]
-\item \textbf{要は、$c$ に $-m\cdot\mathrm{rem}$ が入っていること}である。作った保型形式は、素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど短い。短くなりすぎると、定理 C の結論に反する。
-\item \textbf{$n$ と $d_T$ の関係。}定理 C の結論の左辺が $n$ ではなく $d_T$ なのは、定理 C の証明の中で、族 $y_1, \dots, y_n$ を、\textbf{補助の保型形式} $z_1, \dots, z_{n'}$（$n' = d_T - n$）で $\mathcal{T}$ の基底に延ばすからである（\ref{sec:lbframe} の材料 2、定理~\ref{br:thm:aux}。Lean の \lean{exists_extend_basis_of_span_eq_top}）。下界は、この $d_T$ 本の基底について示す。補助の保型形式は短いとは限らないが、$\|\Theta_1 z_i\|_\sigma^2 \le \exp(2x_1^2b^2)$ に抑えられている（\lean{IsAuxiliaryForm}）。仮定 $n \ge (1 - 4/b^2)\,d_T$ から、補う本数は $n' \le 4d_T/b^2$ と少ない。仮定の $(1 - 4/b^2)$ は、このためにある：族が目標の空間のほとんどを張っていれば、足りない分は誤差で埋められる。\interp 補った分の費用（$n'\cdot 2x_1^2b^2 \le 8x_1^2d_T$）が、誤差 $d_T\cdot\mathrm{loss}$ に収まる、という勘定である（この勘定は筆者のもので、Lean の証明の中の数の扱いは確かめていない）。
-\end{itemize}
-
-\begin{remark}[打ち消しは不等式で、誤差の範囲で]
-main は等式で消えるのではなく、手順 3 の上界と手順 5 の下界という、二つの不等式の比較で消える。
-\begin{itemize}[leftmargin=*]
-\item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
-\item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（loss と ipd）に入れてある。
-\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる（\ref{sec:afterstar}）。
-\end{itemize}
-\end{remark}
-
-\subsubsection{Lean の証明が直接引いているもの}\label{sec:stardirect}
-
-\lean{star_inequality} が\textbf{直接}引いている宣言を、依存のデータで数えた（印 \texttt{snap-20261201-1}。一歩先だけ。自動生成の補題は親に寄せてある）。
-\begin{itemize}[leftmargin=*]
-\item \textbf{定理として引いているプロジェクト（New、Lib）の宣言は、四つの定理だけ}である。ほかは、\ref{sec:glue} の道具（ハダマールの不等式、$\mathrm{main} \ge 0$、格子の補題二つ、Mathlib の線形代数二つ、データの数の間の不等式 \lean{le_of_hasLogBound}、\lean{scale_inequalities}、\lean{le_constantBound}、\lean{HasLogBound.pos}）と、主張を述べるための対象の定義である。
-\item \textbf{対象の定義}：
-  \begin{itemize}[nosep]
-  \item 目標の格子 $\mathsf{L}_{\mathcal{T}}$ と、下の反復持ち上げ $\Theta_\psi$（\lean{targetLattice}、\lean{Data.Θ}）。
-  \item 保型形式の空間：$\mathcal{T}$ と $d_T$（\lean{TargetForm}、\lean{targetDim}）、源と、分岐した源（\lean{SourceForm}、\lean{RamifiedSourceForm}、\lean{integralRamified}）。
-  \item $s\mathfrak{p}$（\lean{normalizedPoincare}）と、有限群 $\bar{\mathsf G}$（\lean{chosenGL}）。
-  \item 格子の言葉：指数、余体積、共役でのノルムの二乗（\lean{TwistedLattice.IndexLe}、\lean{TwistedLattice.CovolumeLe}、\lean{TwistedLattice.normSqAt}）。保型形式の側の共役でのノルムの二乗（\lean{LevelPlaces.LevelForm.normSqAt}）。A(a) の「短い」の条件が使うのは、こちらである。
-  \item 主要な量：$\mathrm{main}$、$\mathrm{rem}$、誤差の単位 $fa(\log b)^3$（\lean{mainAmount}、\lean{totalRemainder}、\lean{errorUnit}）。
-  \item 許容されるデータ $D$ の成分（$a$、$b$、$m$、$f$ など）と、空間・重さ・ひねりの型。
-  \end{itemize}
-\item \textbf{証明の本文に名前が出るのは}、四つの定理、ハダマールの不等式、\lean{normSqAt_targetLattice}、\lean{IndexLe.mono}、\lean{mainAmount_nonneg}、\lean{le_of_hasLogBound}、\lean{HasLogBound.pos} と、Mathlib の二つで、残りは主張と型の中に出る（証明の本文を読んだ）。
-\item \textbf{Lean での置き場所}：A(a)・A(b)・B の三つは、写像 $s\mathfrak{p}$ と「整な源」の定義とともに、一つのファイル（\src{New/Reduction/ShortAndEnough.lean}）に置いてある。このファイルにあるのは、証明の最後の段（正の有理数 $c_B$ による正規化、シーソー恒等式での置き換え、素点ごとの指数の足し合わせ、$t$ の選択）である。その下の中身は、A(a)・A(b) が \textsf{UpperBound}（\textsf{Size}、\textsf{Divisibility}、\textsf{Seesaw}）、B が \textsf{Spanning}（\textsf{SecondMoment}）にある。B は、分岐した源に制限する所で \textsf{UpperBound/Size} の次元の補題も使う。A(b) は格子の補題（\textsf{Reduction/Lattices}、\textsf{Determinant/Twist}）も使う。C は \src{New/Determinant/Twist/LongForms.lean}。
-\end{itemize}
-
-\textbf{文献}（Lean の注釈による。\src{New/Reduction/MainInequality.lean}）：素数の和を、大きさと整除性の比較で抑える先行の議論として、Pritsker（2005、ゲルフォント--シュニレルマンの方法）、Granville--Stark（2000）、Bombieri（1973、Sém.\ Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
-
-\subsection{主不等式の後：誤差項の評価と、リーマン予想へ}\label{sec:afterstar}
-
-主不等式（定理~\ref{thm:star1}）が、素数の和について何を言っているかを書く。ここから先の議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
-
-\textbf{rem は、算術級数の中の素数の和の誤差である。}$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
-\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
-\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
-許容されるデータ $D$ について
-\[
-  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
-\]
-$R_q$ は定義~\ref{def:primerem} の誤差である。
-\end{proposition}
-\begin{itemize}[leftmargin=*]
-\item \textbf{証明}は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ。\ref{sec:rem} の「どの素数が数えられるか」）。
-\item \textbf{$D$ への依存。}$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数を通してだけである。
-\item \textbf{$x$ ごとの不等式になる。}主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。
-\end{itemize}
-
-\textbf{$m$ の選び方と、節約}（\interp）。主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
-\[
-  R_{q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + \varepsilon_{x_1}
-\]
-である。$\varepsilon_{x_1}$ は、遠い点 $x_1$ から来る項をまとめて書いたもので、ここでは式を与えない。
-
-\textbf{リーマン予想へ。}ここから GRH へは、データの選び方と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。別の文書「主不等式からリーマン予想まで」にまとめてある。命題~\ref{prop:remformula} は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
 
 \subsection{原型：整数は $1$ 以上}\label{goal:sec:proto}
 
