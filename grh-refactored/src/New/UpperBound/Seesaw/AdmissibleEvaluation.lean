@@ -174,7 +174,7 @@ lemma _root_.New.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : uni
   have h_row : Y'.gradeZeroRows l j = k.val (Y'.indexEquiv (Sum.inl l)) j := by
     -- The row of the graded basis at an index of `X' ⊕ Unit` is that of the identity matrix.
     cases l <;>
-      simp [gradeZeroRows, h_point, gradedLatticeBasis, mul_apply, inclMatrix, Matrix.one_apply,
+      simp [gradeZeroRows, h_point, gradedLatticeBasis, mul_apply, Matrix.one_apply,
         reindex_equiv Y'.indexEquiv, h_even]
   rw [h_row]
   exact (mem_intGL.1 hk).1 _ j
@@ -727,7 +727,7 @@ lemma liftsNeighbours_middleDoubleLift {V : Space E ι ε} {V' : Space E ι' ε'
       (∀ i : X'' ⊕ Unit, y (Sum.inr (Y''.indexEquiv (Sum.inl i))) = x (Sum.inr i)) ∧
       ∀ b : Fin m'', y (Sum.inr (Y''.indexEquiv (Sum.inr b))) =
         if 2 * b.val + 1 = m'' then (flipScale E : 𝔸f E) * u * c else 0 := by
-    simp [hy, liftVector, middleDoubleLift, inclMatrix, Matrix.one_apply, mulVec, dotProduct,
+    simp [hy, liftVector, middleDoubleLift, Matrix.one_apply, mulVec, dotProduct,
       Fin.ext_iff, h_middle h_odd, h_middle h_odd'']
   refine (inv_xFin_flipSum_mulVec_mem_iff V V'' y).2 ⟨?_, ?_⟩
   · -- In `V`, after division by `s`, the entries are those of `x`, and `u c` at `z`.

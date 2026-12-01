@@ -161,8 +161,7 @@ lemma New.IsCutPair.integrable_cut {𝔰 : Shape} {I : Type} [Fintype I] [Decida
 /-- Let `W` be a cut pair of type `rep` with values in `ℂ^I`: a Bessel function `W .full` and its
 cut `W♭ = W .cut`, a Bessel function that vanishes outside a region of size bounded in terms of `b`.
 Suppose that `rep` is irreducible: every matrix that commutes with all `rep h` is scalar. Then the
-operator `∫ W♭ ⊗ W♭^*` over 𝖴∖G₁ is a scalar `c` between `0` and `1`.
-Rewritten from `exists_integral_cut_mul_conj_eq` by dividing the squared mass by the dimension. -/
+operator `∫ W♭ ⊗ W♭^*` over 𝖴∖G₁ is a scalar `c` between `0` and `1`. -/
 noncomputable def New.cutPairingScalar {𝔰 : Shape} {I : Type} [Fintype I]
     (W : FullOrCut → C(𝔰.G₁, EuclideanSpace ℂ I)) : ℝ :=
   (∫ y, ‖W .cut y‖ ^ 2 ∂besselQuotMeasure) / Fintype.card I
@@ -192,8 +191,7 @@ cut `W♭ = W .cut`, both transforming on the left by a character under the unip
 `rep` under `U(κ)`, with squared L² norm over 𝖴∖G₁ at most `|I|`; `b` is the parameter of the length
 at which `W` is cut, `f` the rate of decay in the length. Suppose that every matrix commuting with
 all `rep h` is scalar. Then for every vector `v` the integral of `|⟪v, W♭ y⟫| ^ 2` over 𝖴∖G₁ is at
-most `‖v‖ ^ 2`.
-Rewritten using `cutPairingScalar`. -/
+most `‖v‖ ^ 2`. -/
 theorem New.IsCutPair.lintegral_sq_inner_cut_le {𝔰 : Shape} {I : Type} [Fintype I] [DecidableEq I]
     [Nonempty I] {b : ℝ} {f : ℕ} {rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ}
     {W : FullOrCut → C(𝔰.G₁, EuclideanSpace ℂ I)} (hW : IsCutPair b f rep W)

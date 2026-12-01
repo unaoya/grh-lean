@@ -229,14 +229,12 @@ lemma leadingWedge_extremalFilling {p : Φ → ℕ}
       by_cases hj : (j : ℕ) < κ' τ (p τ + k) <;>
         simp [Fin.append_right, extremalFilling, hj, add_assoc]
 
-/-- The sign of moving the pivot row to the front of an extremal column.
-Rewritten from `New.GL.exists_minor_extremalRows_eq_smul`. -/
+/-- The sign of moving the pivot row to the front of an extremal column. -/
 noncomputable def extremalMinorSign (h p j k : ℕ) : ℤˣ :=
   if h = 0 then 1 else if j < k then Equiv.Perm.sign (frontPermutation h p).symm else 1
 
 omit [Fintype Φ] [∀ τ, DecidableEq (n τ)] in
-/-- The sign of the pivot renaming relates the two extremal minors.
-Rewritten from `New.GL.exists_minor_extremalRows_eq_smul`. -/
+/-- The sign of the pivot renaming relates the two extremal minors. -/
 lemma extremalMinorSign_spec {τ : Φ} {p : Φ → ℕ} {h : Fin (rankAt n τ)}
     (hp : p τ < rankAt n τ) {j k : ℕ} {f : Fin h → Fin (rankAt n τ)}
     (hf : ∀ s : Fin h, (f s : ℕ) = if (s : ℕ) < p τ ∨ j < k then (s : ℕ) else (s : ℕ) + 1)
@@ -270,14 +268,12 @@ lemma extremalMinorSign_spec {τ : Φ} {p : Φ → ℕ} {h : Fin (rankAt n τ)}
       simpa [extremalRows, frontRenaming, Fin.ext_iff, hj] using h_rotate.trans h_front.symm
     simp [extremalMinorSign, h_pos.ne', hj, h_rows]
 
-/-- The sign of the row renaming is the product of the signs on the individual columns.
-Rewritten from `New.GL.exists_smul_rowSubst_extremalFilling`. -/
+/-- The sign of the row renaming is the product of the signs on the individual columns. -/
 noncomputable def extremalFillingSign (p : Φ → ℕ) : ℤˣ :=
   ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ₀ τ h), extremalMinorSign h (p τ) j (κ' τ h)
 
 /-- Renaming the rows of an extremal filling gives the product of the two Weyl kernels up to
-the product of the column signs.
-Rewritten from `New.GL.exists_smul_rowSubst_extremalFilling`. -/
+the product of the column signs. -/
 lemma extremalFillingSign_spec {p : Φ → ℕ}
     (h_rank : ∀ τ : Φ, p τ + rankAt (fun σ : Φ ↦ Fin (rankAt n σ - p σ)) τ = rankAt n τ)
     (hp : ∀ τ : Φ, 0 < rankAt n τ → p τ < rankAt n τ)
@@ -315,15 +311,13 @@ lemma branchingKernelLeadingRows_rank (n : Φ → Type) [∀ τ, Fintype (n τ)]
   simp only [rankAt, branchingKernelLeadingRows, ← Nat.card_eq_fintype_card, Nat.card_fin]
   exact Nat.add_sub_of_le ((min_le_right _ _).trans (Nat.sub_le _ _))
 
-/-- The hook number of the diagram remaining after the leading rows are removed.
-Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+/-- The hook number of the diagram remaining after the leading rows are removed. -/
 def branchingKernelScale (n : Φ → Type) [∀ τ, Fintype (n τ)]
     (κ₀ : Φ → ℕ → ℕ) (q : ℕ) : ℤ :=
   let p := branchingKernelLeadingRows n q
   hookNumber (flatColumns p κ₀) (rankAt fun τ : Φ ↦ Fin (rankAt n τ - p τ))
 
-/-- The hook-scaled Weyl vector of the branching kernel, with the rows in their original order.
-Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+/-- The hook-scaled Weyl vector of the branching kernel, with the rows in their original order. -/
 noncomputable def branchingKernelVector [DecidableEq Φ] (n : Φ → Type) [∀ τ, Fintype (n τ)]
     [∀ τ, DecidableEq (n τ)] (κ₀ κ' : Φ → ℕ → ℕ) (q : ℕ) : WeylIndexFamily n κ₀ → ℤ :=
   let p := branchingKernelLeadingRows n q
@@ -338,8 +332,7 @@ product of leading minors for `κ`, and `toPoly n κ₀ η` is `Σ_i (Gη)_i b_i
 (Gram matrix `G`, basis minor products `b_i`). The hook number `branchingKernelScale` is positive and satisfies two claims. (a) `c ≤ (L ^ L) ^ 3` for every bound `L` of the number of boxes of `κ₀` in
 the columns of height `h` with `q ≤ h < rankAt n τ`. (b) `c` times `weylKernel n γ` at the
 permutation array of `rowEquivFin` shifted cyclically by one, times `weylKernel n κ'` at that of
-`rowEquivFin`, equals `toPoly n κ₀ η` for `η = branchingKernelVector n κ₀ κ' q`.
-Rewritten from `New.GL.exists_smul_weylKernel_mul_eq_toPoly`. -/
+`rowEquivFin`, equals `toPoly n κ₀ η` for `η = branchingKernelVector n κ₀ κ' q`. -/
 lemma branchingKernelVector_spec [DecidableEq Φ] {q : ℕ}
     (hq : ∀ τ : Φ, ∀ i < q, κ' τ i = 0)
     (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = (κ' + γ) τ h) :

@@ -266,6 +266,11 @@ followed by `New.DescentPair.residueLevelChar`. -/
 abbrev levelChar : levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl) →* ℂ :=
   O.residueLevelChar.comp (levelOf.reduction O.placeAt (descentResidueLevel O.toLevelPlaces O.incl))
 
+/-- Analytic forms on the source space `W` of a descent pair, of doubled Harish–Chandra
+parameter `l`. -/
+abbrev FormW (l : InfinitePlace E → r → ℤ) : Type :=
+  O.W.Form (typeKernel l O.signs)
+
 /-- Algebraic forms on V = I_n of weight (`O.columnCount`, `O.detExp`) whose level fixes the basis
 vectors indexed by `incl` modulo the places of M and the span of the other basis vectors modulo the
 places of Q, with character ∏_Q ψ_w⁻¹(det g₀₀), g₀₀ the diagonal block on `incl`. -/

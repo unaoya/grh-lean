@@ -2,8 +2,8 @@ module
 
 public import Lib.CM.Sigma.Basic
 public import Lib.DiscreteSeries.Bessel.FrameFibre
-public import Lib.DiscreteSeries.Bruhat.FloorFibre
-public import Lib.DiscreteSeries.Bruhat.SphereFibres
+public import Lib.DiscreteSeries.ArchimedeanCells.FloorFibre
+public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres
 public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 public import New.Spanning.Bessel.Basic
 public import New.Spanning.Frames.Correlations
@@ -363,9 +363,8 @@ def RealPlaceSizes.complexData : PlaceData {i // i ≠ 𝔰.k₀} (𝔰.middleGr
                                            norm_apply_le_one_of_sq_add_sq_lt_one hu
   isCompact_boxSet_and_measurableSet_positions := ⟨isCompact_U_norm_le ρ, MeasurableSet.univ⟩
 
-/-- A chosen constant c in [0, ∞] with 𝖬 = c · dy, where 𝖬 is the product `groupMeasure` of the
-measures of all floors of the place datum at ℂ and dy is the Haar measure `volume` on G₁.
-Rewritten as the ratio of the two measures on the fixed radius-two matrix ball. -/
+/-- The ratio `groupMeasure B / volume B` on the ball `B = {g | ‖g‖ ≤ 2}` gives the
+factor relating the product of the complex floor measures to Haar measure on `G₁`. -/
 def RealPlaceSizes.haarRatio : ℝ≥0∞ :=
   let B : Set 𝔰.G₁ := {g | ‖(g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ 2}
   hF.complexData.groupMeasure B / volume B
@@ -494,8 +493,7 @@ lemma RealPlaceSizes.inv_groupMeasure_le (hF : RealPlaceSizes 𝔰 ρ s b) :
           mul_div_cancel₀ _ (by positivity)]
 
 /-- The convolution `groupMeasure` of the Heisenberg and floor measures of all floors of the place
-datum at `ℂ` is `haarRatio` times the Haar measure of `G₁`. Rewritten by evaluating both
-measures on the fixed ball of finite positive volume. -/
+datum at `ℂ` is `haarRatio` times the Haar measure of `G₁`. -/
 lemma RealPlaceSizes.groupMeasure_eq_haarRatio_smul (hF : RealPlaceSizes 𝔰 ρ s b) :
     hF.complexData.groupMeasure = hF.haarRatio • volume := by
   let c := rightHaarScale volume hF.complexData.groupMeasure
@@ -619,15 +617,13 @@ lemma volume_closedBall_pi_complex {ι : Type} [Fintype ι] {r : ℝ} (hr : 0 �
   simp only [Complex.volume_closedBall, Finset.prod_const, Finset.card_univ]
 
 open scoped Classical in
-/-- The first `d` zero-eigenvalue indices of `Cᴴ * C` in the finite enumeration.
-Rewritten from `New.Floors.exists_unitary_mul_submatrix_eq_zero`. -/
+/-- The first `d` zero-eigenvalue indices of `Cᴴ * C` in the finite enumeration. -/
 noncomputable def kernelEigenIndices {m ι : Type} [Fintype m] [Fintype ι] [DecidableEq ι]
     (C : Matrix m ι ℂ) (d : ℕ) : Finset ι :=
   let H := C.isHermitian_conjTranspose_mul_self
   (((List.ofFn (Fintype.equivFin ι).symm).filter fun i ↦ H.eigenvalues i = 0).take d).toFinset
 
-/-- The indicated columns of the unitary eigenbasis of `Cᴴ * C`.
-Rewritten from `New.Floors.exists_orthonormal_ker_lintegral_le`. -/
+/-- The indicated columns of the unitary eigenbasis of `Cᴴ * C`. -/
 noncomputable def kernelEigenFrame {m ι : Type} [Fintype m] [Fintype ι] [DecidableEq ι]
     (C : Matrix m ι ℂ) (d : ℕ) : Matrix ι (kernelEigenIndices C d) ℂ :=
   C.isHermitian_conjTranspose_mul_self.eigenvectorUnitary.val.submatrix id (↑)
@@ -962,8 +958,7 @@ lemma RealPlaceSizes.card_freeIndex_complexData_le (hF : RealPlaceSizes 𝔰 ρ 
 orthonormal basis vectors (`FreeIndex`) of the place datum `complexData` at `ℂ` into the space. Let
 `x` and `y` be in `G₁`, and let `v` be a matrix whose number of rows is at most `𝔰.n`. Then there is
 a matrix `C` of rank at most `3 * 𝔰.n` such that every `w` in `X'` with `C w = 0` has `v w = 0`.
-Such a `w` also has `J₁ g e w = g e w` for `g = x⁻¹` and `g = (x y)⁻¹`.
-Rewritten from `exists_rank_le_and_fixed_of_mulVec_eq_zero` to give the value explicitly. -/
+Such a `w` also has `J₁ g e w = g e w` for `g = x⁻¹` and `g = (x y)⁻¹`. -/
 noncomputable def RealPlaceSizes.fixedFrameMatrix (hF : RealPlaceSizes 𝔰 ρ s b)
     (x y : 𝔰.G₁) {m : Type} [Fintype m] (v : Matrix m hF.complexData.FreeIndex ℂ) :
     Matrix (m ⊕ (Fin 𝔰.ϱ ⊕ Unit) ⊕ Fin 𝔰.ϱ ⊕ Unit) hF.complexData.FreeIndex ℂ :=
@@ -1007,8 +1002,7 @@ lemma RealPlaceSizes.fixedFrameMatrix_spec (hF : RealPlaceSizes 𝔰 ρ s b)
     rintro g (rfl | rfl)
     exacts [hN _ hx, hN _ hxy]
 
-/-- The first `d` unitary eigenvectors that solve the common-frame equations.
-Rewritten from `New.Floors.RealPlaceSizes.exists_orthonormal_mul_eq_zero_and_fixed`. -/
+/-- The first `d` unitary eigenvectors that solve the common-frame equations. -/
 noncomputable def RealPlaceSizes.fixedKernelFrame (hF : RealPlaceSizes 𝔰 ρ s b)
     (x y : 𝔰.G₁) {m : Type} [Fintype m] (v : Matrix m hF.complexData.FreeIndex ℂ)
     (hm : card m ≤ 𝔰.n) {d : ℕ} (hd : d + 3 * 𝔰.n ≤ card hF.complexData.FreeIndex) :
@@ -1024,8 +1018,7 @@ noncomputable def RealPlaceSizes.fixedKernelFrame (hF : RealPlaceSizes 𝔰 ρ s
 datum at `ℂ` into the space, let `x` and `y` be in `G₁`, and let `v` be a matrix with at most `n`
 rows. For every `d` up to the rank of `X'` less `3 n` there are `d` orthonormal vectors of `X'`, the
 columns of `O`, that are killed by `v` and carried by `x⁻¹ e` and by `(x y)⁻¹ e` into the space on
-which `J₁` is the identity.
-Rewritten using `fixedFrameMatrix`. -/
+which `J₁` is the identity. -/
 lemma RealPlaceSizes.fixedKernelFrame_spec (hF : RealPlaceSizes 𝔰 ρ s b)
     (x y : 𝔰.G₁) {m : Type} [Fintype m] (v : Matrix m hF.complexData.FreeIndex ℂ)
     (hm : card m ≤ 𝔰.n) {d : ℕ} (hd : d + 3 * 𝔰.n ≤ card hF.complexData.FreeIndex) :
@@ -1056,8 +1049,7 @@ lemma RealPlaceSizes.fixedKernelFrame_spec (hF : RealPlaceSizes 𝔰 ρ s b)
   · refine Matrix.ext_iff_mulVec.2 fun t ↦ ?_
     simpa only [← mulVec_mulVec] using (hC _ (h_ker t)).2 g hg
 
-/-- The common measure bound read from the orthonormal kernel frame.
-Rewritten from `New.Floors.RealPlaceSizes.exists_isCommonBound`. -/
+/-- The common measure bound read from the orthonormal kernel frame. -/
 noncomputable def RealPlaceSizes.commonVectorBound (hF : RealPlaceSizes 𝔰 ρ s b)
     (x y : 𝔰.G₁) (v : Matrix (Fin 𝔰.ϱ) hF.complexData.FreeIndex ℂ)
     (u : hF.complexData.FreeIndex → ℂ) : ℝ≥0∞ :=
@@ -1070,8 +1062,7 @@ The function `φ = commonVectorBound x y v` is a measurable common bound with co
 The value `φ u` bounds the inverse area of `⟨u, W⟩` and the area of the numbers `c` with
 `⟨c u, W⟩` inside `productDifferences`, a subset of
 the unit disc, and the integral of `φ ^ volumeExponent` over the vectors of size `j` is at most
-`(L²) ^ (99 n (j + 1))`.
-Rewritten using `fixedFrameMatrix`. -/
+`(L²) ^ (99 n (j + 1))`. -/
 lemma RealPlaceSizes.commonVectorBound_spec (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L)
     {S : Size (𝔰.middleGram (1 : ℂ))} (hS : ∀ j : ℕ, S.ofSize j = {c : ℂ | ‖c‖ ≤ L ^ j})
     (x y : 𝔰.G₁) (v : Matrix (Fin 𝔰.ϱ) hF.complexData.FreeIndex ℂ) :

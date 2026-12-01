@@ -71,8 +71,7 @@ lemma frameVector_sub_eq_sum {γ γ' : S.G E}
   simp [frameVector, mul_sub, mul_comm]
 
 /-- The indicator of the reduced points for the chosen set of representatives is a partition of
-unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`.
-Rewritten using `isResidueDomain_residueDomain`. -/
+unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`. -/
 lemma isBoxPartitionOfUnity_reducedIndicator [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     (c : S.Classes) :
     S.IsBoxPartitionOfUnity c S.reducedIndicator :=

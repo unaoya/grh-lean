@@ -310,7 +310,7 @@ lemma mul_stdClassSum_eq_integral_mul_modKernel {s : n → ℤˣ} {t : b → ℤ
   linear_combination c₀ * coef h' * (h_one h').right
 
 /-- Let `V'` and `W'` be hermitian spaces, and let `F` on the adelic unitary group of `V'` be
-automorphic, rapidly decreasing (`rapidFunctions`) and right invariant under the full level
+automorphic, rapidly decreasing (`RapidAutomorphicForm`) and right invariant under the full level
 `stdLevel`. Let `β'`, the character that twists the action of `U(V')` in the theta kernel of
 `(V', W')`, have weight `wt` and trivial tame part (`HasWeight wt 1`); `a` is the other twist. In
 the integral of `F` against the kernel over the quotient by rational points (`quotMeasure`), all
@@ -320,7 +320,7 @@ their sum, read modulo a multiple `𝔪'` of `𝔪`, gives the number of the `γ
 lemma integral_mul_modKernel_sum_translates {s : n → ℤˣ} {t : b → ℤˣ} {𝔪 : Modulus E}
     (V' : Space E b t) (W' : Space E n s)
     {a β' : AutChar E} {wt : InfinitePlace E → ℤ} (hβ' : β'.HasWeight wt 1) {F : G E t → ℂ}
-    (hF : F ∈ V'.rapidFunctions) (hF_level : HasLevel F (stdLevel E b)) {𝔪' : Modulus E}
+    (hF : F ∈ V'.RapidAutomorphicForm) (hF_level : HasLevel F (stdLevel E b)) {𝔪' : Modulus E}
     (h_le : 𝔪'.ideal ≤ 𝔪.ideal) (ψ : Matrix n b 𝔪.ResidueRing → ℂ)
     (P : MvPolynomial (InfinitePlace E × n × b) ℂ) (g : G E s) :
     ∫ x : G E t, F x * modKernel V' W' a β' 𝔪' (fun y : Matrix n b 𝔪'.ResidueRing ↦

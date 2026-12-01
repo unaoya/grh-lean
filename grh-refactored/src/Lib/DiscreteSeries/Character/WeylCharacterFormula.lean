@@ -298,13 +298,13 @@ lemma apply_comp_perm_of_conj_invariant {w : Perm n} (x : n → Circle) (hw : ε
   let g : GL n ℂ := permMatrixHom.toHomUnits w
   have hw_apply (a : n) : ε (w a) = ε a := congrFun hw a
   have h_form : (g : Matrix n n ℂ)ᴴ * signMatrix ε * g = signMatrix ε := by
-    simp [g, ← Matrix.ext_iff, signMatrix, diagonal, Matrix.mul_apply, sum_ite, hw_apply]
+    simp [g, ← Matrix.ext_iff, diagonal, Matrix.mul_apply, sum_ite, hw_apply]
   have h_unitary : (g : Matrix n n ℂ)ᴴ * 1 * g = 1 := by
     simp [g, ← Matrix.ext_iff, Matrix.mul_apply, sum_ite, Matrix.one_apply]
   let y : maxCompactU ε := ⟨⟨g, h_form⟩, h_unitary⟩
   have h_conj : y * diagTorusK (x ∘ w) * y⁻¹ = diagTorusK x := by
     ext
-    simp [y, g, diagTorus, ← map_inv, diagonal, Matrix.mul_apply, sum_ite]
+    simp [y, g, ← map_inv, diagonal, Matrix.mul_apply, sum_ite]
   rw [← h_inv y, h_conj, ← h_inv 1, one_mul, inv_one, mul_one]
 
 /-- For injective `l`, the product `l.rootProd Ne` of `x a - x b` over `ε a ≠ ε b` and `l b < l a`
@@ -633,7 +633,7 @@ lemma kTypeChar_diagTorusK_eq_trace_schur {κ : ℤˣ → ℕ → ℕ} {e : ℤ�
   have h_blocks (τ : ℤˣ) :
       (blocks (diagTorusK x) τ : Matrix (m τ) (m τ) ℂ) = diagonal fun a : m τ ↦ (x a : ℂ) := by
     ext
-    simp [m, blocks, toParabolic, blockHom, toSquareBlock_def, diagTorus, diagonal_apply,
+    simp [m, blocks, toParabolic, blockHom, toSquareBlock_def, diagonal_apply,
       Subtype.val_inj]
   rw [h_trace]
   simp [R, weylRep, Units.smul_def, GeneralLinearGroup.val_det_apply, h_blocks, m, prod_zpow]
@@ -826,7 +826,7 @@ lemma exists_conj_diagTorusK (k : maxCompactU ε) :
     simp [Pi.smul_def, mul_comm Complex.I]
   -- exponentiate: `exp` commutes with conjugation and acts entrywise on a diagonal matrix
   refine ⟨y, fun i ↦ Circle.exp (θ i), (Subtype.ext (Subtype.ext (Units.ext ?_))).symm⟩
-  simp [← hXk, h_diag, exp_eq_exp_ℂ, ← Pi.exp_def, ← exp_diagonal, ← Matrix.exp_conj, diagTorus]
+  simp [← hXk, h_diag, exp_eq_exp_ℂ, ← Pi.exp_def, ← exp_diagonal, ← Matrix.exp_conj]
 
 end WeylCharacterK
 
@@ -915,7 +915,7 @@ lemma New.weyl_dimension_formula {n : Type} [Fintype n] [DecidableEq n] {l : HCP
     (h_lim (Λ + δ)).congr fun t ↦ by rw [h_swap, mul_assoc]
   have h_limit_eq : Δ (δ ·) * (Λ.kTypeNormSq : ℂ)⁻¹ = Δ ((Λ + δ) ·) := by
     have h_id : χ Λ (x δ 0) = (Λ.kTypeNormSq : ℂ)⁻¹ := by
-      simp [χ, kTypeChar, x, diagTorusK, diagTorus]
+      simp [χ, kTypeChar, x, diagTorusK]
     -- cancel the powers of `I`
     simpa [h_id, prod_eq_zero_iff, mul_assoc] using
       tendsto_nhds_unique ((h_lim δ).mul h_cont.continuousWithinAt) h_scaled

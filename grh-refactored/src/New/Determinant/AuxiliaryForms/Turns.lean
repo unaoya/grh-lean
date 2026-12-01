@@ -114,8 +114,7 @@ the product of the characters `edgeChar` of the two old edges. It lives on the r
 def char (ϑ : D.MFoldTwist) : MulChar (gridModulus ϑ).ResidueRing ℂ :=
   (edgeChar ϑ (c.low, c.fst) * edgeChar ϑ (c.lowExt, c.snd))⁻¹
 
-/-- Replace the matrices at the removed nodes by `k` and its extension by the identity.
-Rewritten from `New.Data.Corner.IsTurn.exists_eq_low`. -/
+/-- Replace the matrices at the removed nodes by `k` and its extension by the identity. -/
 def updateLow (g : NodeFamily ϑ) (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) :
     NodeFamily ϑ :=
   update (update g c.lowExt (blockInlGL c.lowEquiv k)) c.low k
@@ -141,8 +140,7 @@ structure IsTurn (ϑ : D.MFoldTwist) (w : Finset (GridNode × GridNode)) : Prop 
   /-- Only the group of `V` acts at `Ṽ`. -/
   apply_highExt (g : NodeFamily ϑ) (hg : IsAdmissibleFamily g) :
     g c.highExt = blockInlGL c.highEquiv (g c.high)
-  /-- The node `V'` is inner: any element `k` may act there, through `k ⊕ 1` at `Ṽ'`.
-  Rewritten from `New.Data.Corner.IsTurn.exists_eq_low`. -/
+  /-- The node `V'` is inner: any element `k` may act there, through `k ⊕ 1` at `Ṽ'`. -/
   updateLow_spec (g : NodeFamily ϑ) (hg : IsAdmissibleFamily g)
       (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) :
     let g' := c.updateLow g k;
@@ -187,9 +185,11 @@ def columnFourier (ψ : AddChar (gridModulus ϑ).ResidueRing ℂ) (Ψ' : EdgeTup
     (y : Matrix (D.NodeIndex c.fst ⊕ B) (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) : ℂ :=
   ∑ v : Matrix B T (gridModulus ϑ).ResidueRing, ψ (v' * v).trace * Ψ' (c.oldTuple S y v)
 
-/-- The datum on the new path: the match for the character `c.char ϑ` of the column Fourier
-transform of `Ψ'`, taken at the row `v'` and the matrix `x` that are read on the new edges of `S`.
-The bijection `ε` identifies the indices of `V'` and `V` with those of `W₁ ⊕ W₂`. -/
+/-- The datum on the new path is the average of `χ (det γ) * H (firstCols ε γ)` over the
+invertible matrices `γ` whose inverse has last rows `x = c.newMatrix S`, ordered by `ε`.
+Here `χ = c.char ϑ` and `H = c.columnFourier ψ Ψ' S (c.newRow S)`. An empty fibre gives zero.
+Under `IsTurn` and `IsPathDatum` on the old path all terms in a nonempty fibre agree, so the average
+equals the value from any invertible completion, as in the extension along the last-row map. -/
 def turned (ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B)
     (ψ : AddChar (gridModulus ϑ).ResidueRing ℂ) (Ψ' : EdgeTuple ϑ → ℂ) (S : EdgeTuple ϑ) : ℂ :=
   matchOf (c.char ϑ) ε (c.columnFourier ψ Ψ' S (c.newRow S)) (c.newMatrix S)
@@ -464,8 +464,7 @@ lemma turned_tupleAction (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges 
 
 /-! ### The turned datum and the sum over a square -/
 
-/-- Every invertible completion of the new rows gives the same value of the turned datum.
-Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq`. -/
+/-- Every invertible completion of the new rows gives the same value of the turned datum. -/
 lemma turned_eq_of_mem_lastRowsFibre {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
     (hΨ' : IsPathDatum N (c.oldEdges w) Ψ')
     {ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B}
@@ -535,8 +534,7 @@ end Turned
 with at most `N` roots of unity in a value. Hold fixed the matrices of the preserved edges and take
 the Fourier transform of `Ψ'` in the column of the line (`columnFourier`). For each row `v'` the
 match of the transform is `Ψ(·, v')` for a path datum `Ψ` on the new path, and the bound for the
-number of roots of unity in a value is multiplied by the number of column matrices `v`.
-Rewritten using the explicit construction. -/
+number of roots of unity in a value is multiplied by the number of column matrices `v`. -/
 theorem isPathDatum_turned (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges w) Ψ')
     (ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B)
     (ψ : AddChar (gridModulus ϑ).ResidueRing ℂ) :
@@ -666,8 +664,7 @@ lemma card_gridIndex_square (z : Bool) (a b : ℕ) :
       card (D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) := by
   cases z <;> simp [card_gridIndex] <;> grind
 
-/-- Number the two pairs of opposite corners in the same order using the grid indices.
-Rewritten from `New.Data.exists_squareLaw_grid_hasAbsUpToNormPower`. -/
+/-- Number the two pairs of opposite corners in the same order using the grid indices. -/
 def gridSquareEquiv (D : Data P) (z : Bool) (a b : ℕ) :
     D.GridIndex z a b ⊕ D.GridIndex z (a + 1) (b + 1) ≃
       D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b :=
@@ -745,7 +742,7 @@ transposed lift and a lift, satisfy the square law with constant `κ / c ϑ`; th
 `0`. The character of the law is the inverse of the product of the characters `edgeChar` of the
 edges from `(a, b)` to `(a, b + 1)` (`columnEdge`) and to `(a + 1, b)` (`rowEdge`). The numbers
 `c ϑ` have absolute value `turnRatio` up to a constant and a power of the norm of the modulus of
-`ϑ`. Rewritten from `New.Data.exists_squareLaw_grid_hasAbsUpToNormPower` to fix the bijection. -/
+`ϑ`. -/
 lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : b < D.m) :
     ∃ (κ : ℂ) (c : D.MFoldTwist → ℂˣ),
       D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
@@ -829,8 +826,7 @@ abbrev GridPathDatum (D : Data P) : Type :=
 
 /-- A transfer `F` takes path data on `Γ'` to path data on `Γ`, multiplying the bound for the
 number of roots of unity by `k`. If the period of the transferred data is proportional to `Ξ`,
-then the original period is proportional to `Ξ / c`.
-Rewritten from `New.Data.TransfersPeriods` to take the transfer map explicitly. -/
+then the original period is proportional to `Ξ / c`. -/
 def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : D.MFoldTwist → ℂˣ)
     (F : D.GridPathDatum → D.GridPathDatum) : Prop :=
   ∀ (N : D.MFoldTwist → ℕ) (Ψ' : D.GridPathDatum),
@@ -839,13 +835,12 @@ def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : 
       ∀ Ξ : D.PeriodTriple → ℂ, IsProportional Γ (F Ψ') Ξ →
         IsProportional Γ' Ψ' fun x : D.PeriodTriple ↦ Ξ x / c x.1
 
-/-- The identity on path data transfers periods with bound and factor one.
-Rewritten from `New.Data.TransfersPeriods.refl`. -/
+/-- The identity on path data transfers periods with bound and factor one. -/
 lemma TransfersPeriods.refl (Γ : TwoGridPath D.m) : TransfersPeriods Γ Γ 1 1 (fun Ψ ↦ Ψ) :=
   fun N Ψ hΨ ↦ ⟨by simpa using hΨ, by simp⟩
 
 /-- A pair of paths that transfers periods with bound `k` also transfers them with every larger
-bound `k'`. Rewritten from `New.Data.TransfersPeriods.mono`. -/
+bound `k'`. -/
 lemma TransfersPeriods.mono {Γ' Γ : TwoGridPath D.m} {k k' : D.MFoldTwist → ℕ}
     {c : D.MFoldTwist → ℂˣ} {F : D.GridPathDatum → D.GridPathDatum}
     (h_transfer : TransfersPeriods Γ' Γ k c F) (hk : k ≤ k') :
@@ -854,8 +849,7 @@ lemma TransfersPeriods.mono {Γ' Γ : TwoGridPath D.m} {k k' : D.MFoldTwist → 
   obtain ⟨hΨ, h_prop⟩ := h_transfer N Ψ' hΨ'
   exact ⟨fun ϑ ↦ (hΨ ϑ).mono (Nat.mul_le_mul_right (N ϑ) (hk ϑ)), h_prop⟩
 
-/-- Period transfers compose, and the bounds and constants multiply.
-Rewritten from `New.Data.TransfersPeriods.trans`. -/
+/-- Period transfers compose, and the bounds and constants multiply. -/
 lemma TransfersPeriods.trans {Γ₁ Γ₂ Γ₃ : TwoGridPath D.m} {k k' : D.MFoldTwist → ℕ}
     {c c' : D.MFoldTwist → ℂˣ} {F F' : D.GridPathDatum → D.GridPathDatum}
     (h₁₂ : TransfersPeriods Γ₁ Γ₂ k c F) (h₂₃ : TransfersPeriods Γ₂ Γ₃ k' c' F') :
@@ -880,8 +874,7 @@ abbrev innerCorner (z : Bool) (a b : ℕ) : D.Corner (D.GridIndex z (a + 1) b) E
   lowEquiv := .sumEmpty _ Empty
   highEquiv := .sumEmpty _ Empty
 
-/-- The Fourier transform and matching of the datum at an off-diagonal corner.
-Rewritten from `New.Data.exists_transfersPeriods_off_diagonal`. -/
+/-- The Fourier transform and matching of the datum at an off-diagonal corner. -/
 def offDiagonalTurnDatum (D : Data P) (z : Bool) (a b : ℕ)
     (Ψ' : D.GridPathDatum) (ϑ : D.MFoldTwist) : EdgeTuple ϑ → ℂ :=
   (D.innerCorner z a b).turned (D.gridSquareEquiv z a b) 1 (Ψ' ϑ)
@@ -987,8 +980,7 @@ with bound `1` and nonzero numbers `c ϑ`, one for each `m`-fold twist `ϑ`, who
 up to a constant and a power of the norm of the modulus of `ϑ`, the ratio of Hecke values
 `turnRatio` of the square (at `(b, a)` if `z`): the old half is `q`, the two sides through `(a, b)`,
 then `r`, and the new half passes through `(a + 1, b + 1)` instead.
-Rewritten from `New.Data.exists_transfersPeriods_off_diagonal` using the explicit
-`offDiagonalTurnDatum`. -/
+The transfer uses the path supplied by `offDiagonalTurnDatum`. -/
 lemma exists_transfersPeriods_off_diagonal (z : Bool) (hab : a < b) (hb : b < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ,
       D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)

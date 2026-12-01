@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Reduction.MinkowskiTheorems
-public import Lib.Adelic.Unitary.WeakApproximation
+public import Lib.Adelic.UnitaryArithmetic.WeakApproximation
 public import Lib.ClassField.Places.SUnitsAndClassNumber
 public import Lib.DiscreteSeries.Haar.CayleyChart
 

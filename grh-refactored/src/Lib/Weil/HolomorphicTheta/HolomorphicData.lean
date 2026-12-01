@@ -19,10 +19,10 @@ tame part that is trivial off the places of 𝔪.
   `New.Rows.mem_holomorphicData_of_highestVector` give such vectors.
 * `New.Rows.IsAdelicHol`: adelic functions holomorphic in the archimedean variable.
   `New.Rows.isAdelicHol_pairTheta` passes from a holomorphic vector to its theta kernel.
-* `New.Rows.rapidOfLevel`: rapidly decreasing automorphic functions (members of `V.rapidFunctions`)
+* `New.Rows.rapidOfLevel`: rapidly decreasing automorphic functions (members of `V.RapidAutomorphicForm`)
   of a given level. The set is closed under conjugation, and `New.Rows.mul_sum_mem_rapidOfLevel`
   treats products with linear combinations.
-* `New.Rows.mul_modKernel_mem_rapidFunctions`, `New.Rows.mul_modKernel_mem_rapidOfLevel`:
+* `New.Rows.mul_modKernel_mem_rapidAutomorphicForm`, `New.Rows.mul_modKernel_mem_rapidOfLevel`:
   multiplying by the kernel in the first variable keeps rapid decay, and keeps the level `N` if `N`
   generates the modulus.
 
@@ -108,9 +108,9 @@ def IsAdelicHol {E : Type} [Field E] [NumberField E] [IsCMField E] (o : n → �
     IsHolOfWeight s o u fun x : InfinitePlace E → USign s ↦ F (g * (x, 1))
 
 /-- The functions F that are continuous, left invariant under the rational points of V and right
-invariant under the principal level K(a), and that decay rapidly (members of `V.rapidFunctions`). -/
+invariant under the principal level K(a), and that decay rapidly (members of `V.RapidAutomorphicForm`). -/
 def rapidOfLevel : Submodule ℂ (G E s → ℂ) :=
-  V.rapidFunctions.toSubmodule ⊓
+  V.RapidAutomorphicForm.toSubmodule ⊓
     Representation.invariants ((finRightRep E s).comp (principalLevel n a).subtype)
 
 variable {s' o u V γ e a F}
@@ -152,7 +152,7 @@ lemma prod_mem_holomorphicData (ho : IsPosFirstOrder s o)
       grind [units_eq_one_or (s a), units_eq_one_or (s b)]
     have h_second (c : n') : MvPolynomial.pderiv (c, a) (MvPolynomial.pderiv (c, b) (P w)) = 0 :=
       (hP w).isTermwiseHarmonic_swap a b c hs
-    simp [pair, swap_oscRows_E, pairSign, raiseOp, lowerOp, ne_of_apply_ne s hs, ha, hb, h_second]
+    simp [pair, swap_oscRows_E, raiseOp, lowerOp, ne_of_apply_ne s hs, ha, hb, h_second]
   -- At each place the first group acts on Fock space by a continuous representation `ρ w` whose
   -- derivative on polynomial vectors is this action of matrices.
   let ρ (w : InfinitePlace E) :
@@ -230,7 +230,7 @@ abbrev maxOpNorm {E : Type} [Field E] [NumberField E] (u : GInf E s) : ℝ :=
 /-- A function has level a exactly when it is a rapidly decreasing automorphic function of V that
 does not change under right translation by the principal level subgroup K(a). -/
 lemma mem_rapidOfLevel_iff : F ∈ rapidOfLevel V a ↔
-    F ∈ V.rapidFunctions ∧ ∀ k ∈ principalLevel n a, ∀ g : G E s, F (g * (1, k)) = F g :=
+    F ∈ V.RapidAutomorphicForm ∧ ∀ k ∈ principalLevel n a, ∀ g : G E s, F (g * (1, k)) = F g :=
   and_congr_right' ⟨fun h k hk g ↦ congrFun (h ⟨k, hk⟩) g, fun h k ↦ funext (h k k.prop)⟩
 
 /-- A function of level a (a member of `rapidOfLevel V a`) does not change under right translation
@@ -300,12 +300,12 @@ lemma modKernel_mul_of_reductionGL_eq_one {e : InfinitePlace E → ℤ}
 /-- Let the character `b` have weight `e` and tame part `ψ`, trivial at the places outside `𝔪`. If
 `F` is a rapidly decreasing automorphic function, then so is the product of `F` with the theta
 kernel `g ↦ modKernel S T a b 𝔪 Ψ Q g h`. -/
-lemma mul_modKernel_mem_rapidFunctions {F : G E s → ℂ} {e : InfinitePlace E → ℤ}
+lemma mul_modKernel_mem_rapidAutomorphicForm {F : G E s → ℂ} {e : InfinitePlace E → ℤ}
     {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} (hb : AutChar.HasWeight b e ψ)
-    (hψ : ∀ w : FinPlace E, w ∉ 𝔪.places → ψ w = 1) (hF : F ∈ S.rapidFunctions)
+    (hψ : ∀ w : FinPlace E, w ∉ 𝔪.places → ψ w = 1) (hF : F ∈ S.RapidAutomorphicForm)
     (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ)
     (h : G E s') :
-    (F * fun g : G E s ↦ modKernel S T a b 𝔪 Ψ Q g h) ∈ S.rapidFunctions := by
+    (F * fun g : G E s ↦ modKernel S T a b 𝔪 Ψ Q g h) ∈ S.RapidAutomorphicForm := by
   obtain ⟨hF_aut, hF_rapid⟩ := hF
   have h_aut : S.IsAutomorphic fun g : G E s ↦ modKernel S T a b 𝔪 Ψ Q g h := by
     -- The kernel is invariant under the open group of points that are `1` modulo `𝔪`.
@@ -329,7 +329,7 @@ lemma mul_modKernel_mem_rapidOfLevel {N : 𝓞 E} {F : G E s → ℂ} (h𝔪 : �
     (F * fun g : G E s ↦ modKernel S T a b 𝔪 Ψ Q g h) ∈ rapidOfLevel S N := by
   obtain ⟨hF_rapid, hF_level⟩ := mem_rapidOfLevel_iff.mp hF
   refine mem_rapidOfLevel_iff.mpr
-    ⟨mul_modKernel_mem_rapidFunctions hb hψ hF_rapid Ψ Q h, fun k hk g ↦ ?_⟩
+    ⟨mul_modKernel_mem_rapidAutomorphicForm hb hψ hF_rapid Ψ Q h, fun k hk g ↦ ?_⟩
   -- An element of level `N` is integral and reduces to `1` modulo `𝔪`.
   have h_red : 𝔪.reductionGL ⟨k, hk.1⟩ = 1 := (𝔪.mem_principalLevel_iff h𝔪 _).mp hk
   simp [hF_level k hk, modKernel_mul_of_reductionGL_eq_one hb hψ h_red]

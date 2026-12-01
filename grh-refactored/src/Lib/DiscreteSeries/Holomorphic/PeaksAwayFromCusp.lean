@@ -39,7 +39,7 @@ Notions from other files:
   x⁻¹y, and `V.move g` is the space (J, xg).
 * `New.Rows.rapidOfLevel`: The functions F that are continuous, left invariant under the rational
   points of V and right invariant under the principal level K(a), and that decay rapidly (members of
-  `V.rapidFunctions`).
+  `V.RapidAutomorphicForm`).
 
 ## Relation to the literature
 
@@ -135,7 +135,8 @@ lemma New.Rows.exists_unitary_mul_triangular_of_pos {n : Type} [Fintype n] [Deci
       simp [τ, ← row, mul_sub, sub_mul, mul_assoc, vecMulVec_mul]
     ext i l
     wlog! hil : o i ≤ o l generalizing i l
-    · simpa [← conjTranspose_apply, mul_assoc] using congr_arg star (this l i hil.le)
+    · simpa only [← conjTranspose_apply, conjTranspose_mul, conjTranspose_conjTranspose,
+        Fock.conjTranspose_signMatrix, mul_assoc] using congr_arg star (this l i hil.le)
     -- `cᴴ` and `c - τ v β` are lower triangular, so for `o i ≤ o l` only the term `l` of the
     -- product can survive; it is `0` for `i ≠ l` and `s l` for `i = l`
     have right_apply (j : n) : (signMatrix s * (c - (τ : ℂ) • vecMulVec v β)) j l =

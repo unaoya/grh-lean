@@ -68,8 +68,7 @@ open Matrix
 
 variable {k l m n : Type*} [Field k] [Fintype n] {x : Matrix m n k}
 
-/-- Compose a supplied section and retraction of the image of a linear map.
-Rewritten from `New.exists_generalized_inverse`. -/
+/-- Compose a supplied section and retraction of the image of a linear map. -/
 def New.generalizedInverseFromRange {M N : Type*} [AddCommGroup M] [AddCommGroup N]
     [Module k M] [Module k N] (f : M →ₗ[k] N)
     (sectionMap : f.range →ₗ[k] M) (retraction : N →ₗ[k] f.range) : N →ₗ[k] M :=
@@ -86,8 +85,7 @@ lemma New.generalizedInverseFromRange_spec {M N : Type*} [AddCommGroup M] [AddCo
   rw [h_retraction]
   exact congrArg Subtype.val (h_section (f.rangeRestrict x))
 
-/-- Reverse a supplied factorization by composing its right and left inverses.
-Rewritten from `New.exists_generalized_inverse`. -/
+/-- Reverse a supplied factorization by composing its right and left inverses. -/
 def New.generalizedInverseOfFactors {r : Type*} [Fintype r]
     (right : Matrix n r k) (left : Matrix r m k) : Matrix n m k :=
   right * left
@@ -114,8 +112,7 @@ lemma New.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGrou
     generalizedInverseFromRange_spec f g r (LinearMap.congr_fun hg) (fun y ↦ by
       simpa using (LinearMap.congr_fun hr y))⟩
 
-/-- Apply a supplied generalized inverse to each column.
-Rewritten from `New.Filling.exists_mul_eq_of_col_mem_range`. -/
+/-- Apply a supplied generalized inverse to each column. -/
 def New.Filling.columnPreimages (solve : (m → k) →ₗ[k] n → k)
     (y : Matrix m l k) : Matrix n l k :=
   Matrix.of fun i j ↦ solve (y.col j) i
@@ -140,8 +137,7 @@ lemma New.Filling.exists_mul_eq_of_col_mem_range {y : Matrix m l k}
   obtain ⟨solve, h_solve⟩ := exists_generalized_inverse x.mulVecLin
   exact ⟨columnPreimages solve y, columnPreimages_spec solve h_solve h_col⟩
 
-/-- Lift the projection onto the kernel through the column space of the other matrix.
-Rewritten from `New.exists_mul_add_mul_eq_one`. -/
+/-- Lift the projection onto the kernel through the column space of the other matrix. -/
 def New.kernelComplementFactor [Fintype m] [DecidableEq m] [DecidableEq n]
     (x : Matrix m n k) (b : (m → k) →ₗ[k] n → k) (s : (n → k) →ₗ[k] l → k) :
     Matrix l n k :=
@@ -353,8 +349,7 @@ lemma transposeGL_mem_intGL_iff (k : GL n R) : transposeGL k ∈ intGL n O ↔ k
 lemma invTransposeGL_mem_intGL (k : GL n R) : invTransposeGL k ∈ intGL n O ↔ k ∈ intGL n O := by
   rw [invTransposeGL_apply, transposeGL_mem_intGL_iff, inv_mem_iff]
 
-/-- Form the congruence matrix from the two outer factors of the Smith decomposition.
-Rewritten from `New.exists_invTransposeGL_inv_eq`. -/
+/-- Form the congruence matrix from the two outer factors of the Smith decomposition. -/
 def transposeSmithFactor (k l : GL n R) : GL n R := l⁻¹ * transposeGL k
 
 /-- When the supplied factors are integral, the transpose factor is integral as well. -/
@@ -365,8 +360,7 @@ lemma transposeSmithFactor_spec {g k l : GL n R} (hk : k ∈ intGL n O) (hl : l 
   refine ⟨mul_mem (inv_mem hl) ((transposeGL_mem_intGL_iff k).2 hk), Units.ext ?_⟩
   simp [transposeSmithFactor, invTransposeGL, transposeGL, h_smith, mul_assoc, -coe_units_inv]
 
-/-- Compute the transpose factor from the Smith reduction in the supplied order.
-Rewritten from `New.exists_invTransposeGL_inv_eq`. -/
+/-- Compute the transpose factor from the Smith reduction in the supplied order. -/
 def transposeSmithFactorOfOrder (split : ValuationPairOps O) {m : ℕ}
     (order : Fin m ≃ n) (g : GL n R) : GL n R :=
   let f := split.smithOfEquiv order g.val

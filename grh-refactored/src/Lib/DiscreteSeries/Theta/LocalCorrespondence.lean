@@ -171,13 +171,20 @@ theorem IsLayering.polarisation_prod_det (H : IsLayering T l ν ρ κ) {P : MvPo
         then (1 : MvPolynomial ι ℂ) else 0) • X (T.varEquiv (ρ t j, κ t k)) := by
     have h_col_sign : ε' (κ t k) = ε' (κ t i) := H.sign_eq t t i i k i rfl
     obtain ⟨j, rfl⟩ | ha := em (∃ j : I t, ρ t j = a)
-    · simp [D, (H.injective t).eq_iff, pairSign, h_col_sign, Pi.single_apply, ite_and]
+    · simp only [pairSign, Derivation.coe_mk', LinearMap.coe_sum, LinearMap.coe_smul,
+        Derivation.coeFn_coe, Finset.sum_apply, Pi.smul_apply, pderiv_X, Pi.single_apply,
+        EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, ite_and, _root_.smul_eq_mul, mul_ite,
+        mul_one, mul_zero, sum_ite_irrel, sum_ite_eq, mem_filter, mem_univ, h_col_sign, true_and,
+        sum_const_zero, (H.injective t).eq_iff, ite_mul, one_mul, zero_mul, sum_ite_eq', ↓reduceIte, D]
     · -- row `a` is missing, so by `H.closed` row `b` is missing too or has the wrong sign
       have h_wrong_sign : ρ t i = b → T.globalSign * ε b * ε' (κ t i) ≠ s := fun hb hs ↦ hab.elim
         (fun h_eq ↦ ha ⟨i, hb.trans h_eq.symm⟩) fun h_out ↦
           ha (H.closed t i a (by rw [hb, hε]) (by simpa [hb, hs, pairSign, mul_sub] using h_out))
-      simp +contextual [D, pairSign, Pi.single_apply, ite_and, not_exists.1 ha, h_col_sign,
-        h_wrong_sign]
+      simp +contextual only [pairSign, Derivation.coe_mk', LinearMap.coe_sum, LinearMap.coe_smul,
+        Derivation.coeFn_coe, Finset.sum_apply, Pi.smul_apply, pderiv_X, Pi.single_apply,
+        EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, ite_and, _root_.smul_eq_mul, mul_ite, mul_one,
+        mul_zero, sum_ite_irrel, sum_ite_eq, mem_filter, mem_univ, h_col_sign, h_wrong_sign,
+        and_false, ↓reduceIte, sum_const_zero, ite_self, not_exists.1 ha, false_and, zero_mul, D]
   simpa [D, hP, FockDualPair.polarisation, -sum_boole] using
     derivation_prod_det D _ (fun t : L ↦ (of fun i j : I t ↦ X (T.varEquiv (ρ t i, κ t j)))ᵀ) hD
 
@@ -210,13 +217,16 @@ theorem IsLayering.isKHighest_and_isTermwiseHarmonic (H : IsLayering T l ν ρ �
     -- so the difference of the two counts is the sum of the signs
     rw [oscRows_E_eq_polarisation_sub rfl, H.polarisation_prod_det hP a a 1 rfl (.inl rfl),
       H.polarisation_prod_det hP a a (-1) rfl (.inl rfl), ← sub_mul]
-    simp [← sum_sub_distrib, sum_filter, h_sign, ite_and, -sum_boole, H.weight_eq, ← C_mul',
-      ← add_mul, add_comm]
+    simp only [and_self_left, ite_and, ← sum_sub_distrib, h_sign, ↓reduceIte, ← C_mul', map_intCast,
+      add_comm, ← add_mul, H.weight_eq, sum_filter, Int.cast_add, Int.cast_sum, Int.cast_ite,
+      Int.cast_zero, C_add, map_sum]
   · -- raising operators: `a ≠ b`, so both counts vanish
     have hne : a ≠ b := fun h ↦ hl.ne (by rw [h])
-    simp +contextual [oscRows_E_eq_polarisation_sub hε, hne, hne.symm, ite_and,
-      H.polarisation_prod_det hP a b 1 hε (.inr (by simpa using hl)),
-      H.polarisation_prod_det hP b a (-1) hε.symm (.inr (by simpa using hl))]
+    simp +contextual only [oscRows_E_eq_polarisation_sub hε,
+      H.polarisation_prod_det hP a b 1 hε (.inr (by simpa using hl)), ite_and, hne.symm, false_and,
+      ↓reduceIte, ite_self, sum_const_zero, zero_mul,
+      H.polarisation_prod_det hP b a (-1) hε.symm (.inr (by simpa using hl)), hne, sub_self,
+      zero_smul, add_zero]
   · have h_absent (x : R × C) (hx : ∀ (t : L) (i j : I t), (ρ t i, κ t j) ≠ x) :
         pderiv (T.varEquiv x) P = 0 := by
       simp [hP, hx, derivation_prod_det _ 0]
@@ -311,7 +321,7 @@ theorem IsMatch.exists_isMatchedPair_of_outer (hm : IsMatch T l l') {r r' : R} {
     hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r') (by grind)
   have h_var : T.varSign (r', c') = T.varSign (r, c₀) :=
     Units.ext (h_sign'.trans (h_same_sign.trans h_sign.symm))
-  exact ⟨c', h_pair', by simpa [pairSign, h_row] using h_var, by grind⟩
+  exact ⟨c', h_pair', by simpa [h_row] using h_var, by grind⟩
 
 namespace FockDualPair
 
@@ -477,7 +487,7 @@ theorem New.Fischer.fockLaplacian_eq_zero_of_pderiv_eq_zero {Q : MvPolynomial ι
   have ha : T.varSign (a, c) = -1 := (Finset.mem_filter.1 hc).2
   have hb : T.varSign (b, c) = 1 := by
     rw [← neg_neg (1 : ℤˣ), ← ha]
-    simp [units_ne_iff_eq_neg.1 hab, pairSign]
+    simp [units_ne_iff_eq_neg.1 hab]
   suffices pderiv (T.varEquiv (a, c)) (pderiv (T.varEquiv (b, c)) Q) = 0 by
     simpa [glOp, ha, hb, raiseOp, lowerOp]
   rcases h_pure with h_row_b | h_row_a

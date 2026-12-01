@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.GramDeterminant
+public import Lib.General.MatrixMinors.GramDeterminant
 public import New.Reduction.Lattices.Colength
 public import New.Reduction.Lattices.Heights
 

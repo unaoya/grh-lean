@@ -34,8 +34,7 @@ namespace New.Selmer
 
 open NumberField Matrix Period Fintype IsDiscreteValuationRing LinearMap Finset DFunLike
 
-/-- A nonzero element of a coefficient ring divides the power given by its rounded-up valuation.
-Rewritten from `New.Selmer.exists_dvd_ell_pow`. -/
+/-- A nonzero element of a coefficient ring divides the power given by its rounded-up valuation. -/
 lemma coeffRing_dvd_primePowDivisibilityBound (ℓ : ℕ) [ThePrime ℓ] {O : CoeffRing ℓ} {a : ↑O}
     (ha : a ≠ 0) : a ∣ (ℓ : ↑O) ^ primePowDivisibilityBound a.val := by
   have h_ne : a.val ≠ 0 := fun h ↦ ha (Subtype.ext h)
@@ -264,13 +263,11 @@ lemma IsMainSummandLike.normLength_placeTerms_add_firstPrimeTerms_le
         grw [map_add, h_places, h_card, hrow.normLength_firstPrimeTerms_le hu hw_chosen hw]
     _ = _ := by simp [b, add_mul, mul_assoc]
 
-/-- Read a scalar action from a specified diagonal entry of the integral lattice.
-Rewritten from `New.Selmer.IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit`. -/
+/-- Read a scalar action from a specified diagonal entry of the integral lattice. -/
 def latticeScalarAt (γ : AbsGal D) (i : n) : ↑O :=
   u γ i i
 
-/-- If the ambient action is scalar, the specified entry describes the integral action as well.
-Rewritten from `New.Selmer.IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit`. -/
+/-- If the ambient action is scalar, the specified entry describes the integral action as well. -/
 lemma IsLatticeIn.latticeScalarAt_spec {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n] {R : GalRep ℓ D.E n}
     {O : CoeffRing ℓ} {u : AbsGal D →* Matrix n n O}

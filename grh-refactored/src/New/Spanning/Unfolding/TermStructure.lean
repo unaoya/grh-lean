@@ -198,8 +198,7 @@ lemma linkIsometry_comp_indexX₀ (hy : y ∈ framePerp γ) :
   rwa [linkSource_linkMatrix_mulVec, linkTarget_linkMatrix_mulVec, hy_z, hγy_z] at h_image
 
 /-- A lift of `v ⊕ᵥ 0` through `perpToPositive` has `X₀` coordinates `v` and zero `z`
-coordinate after applying `γ⁻¹`. Its `z` coordinate is determined by the link isometry.
-Rewritten from `New.Filling.exists_mem_isotropicPerp_comp_eq`. -/
+coordinate after applying `γ⁻¹`. Its `z` coordinate is determined by the link isometry. -/
 lemma perpToPositive_lift_spec {y : isotropicPerp γ} {v : 𝔰.κ → E}
     (h_source : perpToPositive γ y = v ⊕ᵥ 0) :
     y.val ∘ 𝔰.indexX₀ = v ∧ (γ⁻¹.val.val *ᵥ y.val) 𝔰.z = 0 ∧

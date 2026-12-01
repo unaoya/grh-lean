@@ -584,8 +584,7 @@ in the Lie algebra of `U(J)`, where `J = signMatrix ε` is the diagonal matrix o
 `‖Z‖ ≤ δ ≤ 1 / 20`, and let `k` be unitary and block diagonal for the signs `ε`. Then the principal
 minor on `S` of `kᴴ ĝ k`, where `ĝ = reducedExp ε o Z = exp (-u) exp Z exp (-v)` for the two
 strictly triangular parts `u`, `v` of `Z` inside the blocks of `ε`, is
-`exp (tr (P Z) + ‖[P, Z]‖² / 4 + r)` with `‖r‖ ≤ 10⁵ δ (‖[P, Z]‖² + ‖[P, k]‖²)`.
-Rewritten using the explicit trace and logarithmic remainder. -/
+`exp (tr (P Z) + ‖[P, Z]‖² / 4 + r)` with `‖r‖ ≤ 10⁵ δ (‖[P, Z]‖² + ‖[P, k]‖²)`. -/
 theorem principalMinor_conj_reducedExp_eq_cexp (ho : o.Injective)
     (ho_lt : ∀ i j : n, p i → ¬p j → o i < o j)
     (hZ : Z ∈ unitaryLie (signMatrix ε)) (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ) (hk : kᴴ * k = 1)

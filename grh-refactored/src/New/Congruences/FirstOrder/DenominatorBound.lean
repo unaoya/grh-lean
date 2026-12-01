@@ -564,7 +564,7 @@ that are not weak lifts (weak lift: all characteristic polynomials have the root
 `D.chosenGroupOrder • D.chosenGroupOrder • B.diagOp s y` is integral. Here `B.diagOp s` scales each
 system `x` by `s x`, and `D.chosenGroupOrder` is the product of the orders of general linear groups
 over the chosen residue fields. Rewritten to unpack the local existential witnesses directly. -/
-lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {P : Parameters} {D : Data P} {ℓ : ℕ}
+lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data P} {ℓ : ℕ}
     [ThePrime ℓ]
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair D.E r n} {ϑ : D.Twist}
@@ -590,15 +590,15 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {P : Parameters} {D : Dat
       (∀ x : B.Eigensystem L, x.val = x₀ →
         ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * s x) ≤ liftValuationBound ℓ O ram sel) ∧
       -- (b)
-      ∀ l ∈ B.formsOfLevel ![], D.chosenGroupOrder • l ∈ BaseLevel.ellIntegralForms →
-        ∀ y ∈ B.formsOfLevel ![],
+      ∀ l ∈ B.FormOfLevel ![], D.chosenGroupOrder • l ∈ BaseLevel.EllIntegralForm →
+        ∀ y ∈ B.FormOfLevel ![],
         (∀ s₁ : B.Eigensystem L → PadicAlgCl ℓ,
           (∀ x : B.Eigensystem L, x.val ∈ 𝓧 → s₁ x = 0) → B.diagOp s₁ y = 0) →
         (∀ s₁ : B.Eigensystem L → PadicAlgCl ℓ,
           (∀ x : B.Eigensystem L, x.val ∈ B.Eigensystem ![] → ¬IsWeakLift O x.val → s₁ x = 0) →
           B.diagOp s₁ l = B.diagOp s₁ y) →
-        D.chosenGroupOrder • D.chosenGroupOrder • B.diagOp s y ∈ BaseLevel.ellIntegralForms := by
-  -- Apply `exists_diagOp_mem_ellIntegralForms` to the functions `δ g x = det (1 - N x g)` and the
+        D.chosenGroupOrder • D.chosenGroupOrder • B.diagOp s y ∈ BaseLevel.EllIntegralForm := by
+  -- Apply `exists_diagOp_mem_ellIntegralForm` to the functions `δ g x = det (1 - N x g)` and the
   -- product `δ₀ = ∏ k, (value k - δ (elt k))`, which vanishes at the base systems that are not weak
   -- lifts.
   let N (x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) : GalRep ℓ D.E n :=
@@ -642,7 +642,7 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {P : Parameters} {D : Dat
     exact Subtype.ext (normalizingAvatar_tameGenerator O (Q.frobData j).isPlaceOver h_notMem)
   have hx₀Q : x₀ ∈ B.Eigensystem Q.place := by
     obtain ⟨f, ⟨hf_sys, hf_level⟩, hf_ne⟩ := hx₀B
-    exact ⟨f, ⟨hf_sys, B.formsOfLevel_base_le Q.place hf_level⟩, hf_ne⟩
+    exact ⟨f, ⟨hf_sys, B.formOfLevel_base_le Q.place hf_level⟩, hf_ne⟩
   let 𝓨 : Set (B.Eigensystem Q.place) := Subtype.val ⁻¹' 𝓧
   let x₁ : 𝓨 := ⟨⟨x₀, hx₀Q⟩, hx₀⟩
   -- A base system at which `δ₀` does not vanish is a weak lift.
@@ -667,7 +667,7 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {P : Parameters} {D : Dat
       (sys := fun x : B.Eigensystem Q.place ↦ x.val)
       (fun x ↦ h_isRepOfType J Q.place h_good x x.prop) (fun x ↦ h_quad J Q.place h_good x x.prop)
       x₁ h_lift h_sel_ne_top h𝒥 he
-  refine (B.exists_diagOp_mem_ellIntegralForms Q h_offLevel h_twist h_tame
+  refine (B.exists_diagOp_mem_ellIntegralForm Q h_offLevel h_twist h_tame
     (fun (g : Gal(Ω/D.E)) (x : B.Eigensystem Q.place) ↦ (1 - (N x.val g).val).det) elt value 𝓨 x₁ e
     h_rankDiff (h_int h_good) h_string' h_dvd h_ribet).elim fun s ⟨h_val, h_op⟩ ↦ ?_
   refine ⟨J, inferInstance, Q.place, s, fun x hx ↦ ?_, fun l hl hl_int y hy h_supp h_agree ↦ ?_⟩
@@ -688,7 +688,7 @@ lemma exists_heckePolyOnForms_eq_zero {P : Parameters} {D : Data P} {ℓ : ℕ} 
       D.chosenGroupOrder) :
     ∃ (w : FinPlace D.E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure),
       ∀ (x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) (v : O.FormV),
-      v.toSmoothForm ∈ x.val ⊓ B.formsOfLevel ![] →
+      v.toSmoothForm ∈ x.val ⊓ B.FormOfLevel ![] →
       v.toSmoothForm ≠ 0 →
       IsWeakLift O x →
       O.heckePolyOnForms hw hS (O.liftHeckeRoot w) v = 0 := by
@@ -700,7 +700,7 @@ lemma exists_heckePolyOnForms_eq_zero {P : Parameters} {D : Data P} {ℓ : ℕ} 
   have h_hecke : HasHeckePolyAt (toSmoothForm v :
     Gf D.E n → WeylIndex n (O.columnCount, O.detExp).1 → ℂ) w hw
       (x.heckePolyAt w) :=
-    hasHeckePolyAt_of_mem_eigenformsAt (h_eigen x ⟨v.toSmoothForm, hv, hv₀⟩ hv) hw
+    hasHeckePolyAt_of_mem_eigenformAt (h_eigen x ⟨v.toSmoothForm, hv, hv₀⟩ hv) hw
   -- The numbers `O.charW.frobValue r w * q ^ i`, `i < O.rankDiff`, are roots of the Hecke
   -- polynomial of `v` at `w`. The last of them is `(O.liftHeckeRoot w)⁻¹`, so the reversed
   -- polynomial, by which `O.heckePolyOnForms` acts, vanishes at `O.liftHeckeRoot w`.
@@ -708,7 +708,7 @@ lemma exists_heckePolyOnForms_eq_zero {P : Parameters} {D : Data P} {ℓ : ℕ} 
     isRoot_hecke_chain (mem_inf.1 hv).1 hv₀ h_weak hℓ h_hecke (by simp [O.rank_lt])
   obtain ⟨h_fix, t, h_poly, ht⟩ := h_hecke
   have h_root_ne : O.charW.frobValue r w * w.q ^ (O.rankDiff - 1) ≠ 0 := by
-    simp [AutChar.frobValue, HeckeChar.atUniformizer]
+    simp [AutChar.frobValue]
   have h_eval : heckePolyEval n w t (O.liftHeckeRoot w) = 0 := by
     rw [h_poly, IsRoot.def, eval_heckePoly w t h_root_ne] at h_root
     rw [DescentPair.liftHeckeRoot]
@@ -979,7 +979,7 @@ lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts {P : Par
   obtain ⟨h_aux, -⟩ := hϑ
   obtain ⟨B, h_base⟩ : ∃ B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp)
     D.chosenGroupOrder,
-      ∀ v ∈ (typeProjection O c).range, v.toSmoothForm ∈ B.formsOfLevel ![] := by
+      ∀ v ∈ (typeProjection O c).range, v.toSmoothForm ∈ B.FormOfLevel ![] := by
     have spec := baseLevelOfLabels_spec hc h_aux
     set B := baseLevelOfLabels hc
     obtain ⟨h_base, -⟩ := spec
@@ -990,10 +990,10 @@ lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts {P : Par
 
 /-- A form is integral at the place of `ℂ_ℓ` given by `ιℓ` (gauge at most `1` everywhere) if and
 only if its algebraic form has `ℓ`-integral coordinates at the points integral above `ℓ`. -/
-lemma mem_integralForms_ofIso_iff {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma mem_integralForm_ofIso_iff {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
     {y : O.FormV} :
-    y ∈ integralForms (PadicPlace.ofIso ιℓ) ↔ y.toSmoothForm ∈ BaseLevel.ellIntegralForms := by
+    y ∈ IntegralForm (PadicPlace.ofIso ιℓ) ↔ y.toSmoothForm ∈ BaseLevel.EllIntegralForm := by
   constructor
   · intro hy g hg
     -- `using!` reads the value `y g` as the value of the algebraic form of `y`
@@ -1058,7 +1058,7 @@ lemma diagOp_typeProjection_eq_zero_of_mem_span {P : Parameters} {D : Data P} {�
     {sel : ENNReal} {B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp) D.chosenGroupOrder}
     {J : Type} [Finite J] {L : J → FinPlace D.E}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
-    (h_base : ∀ y ∈ (typeProjection O c).range, y.toSmoothForm ∈ B.formsOfLevel ![])
+    (h_base : ∀ y ∈ (typeProjection O c).range, y.toSmoothForm ∈ B.FormOfLevel ![])
     {s : B.Eigensystem L → PadicAlgCl ℓ}
     (hs : ∀ x : B.Eigensystem L,
       (∃ v : O.FormV, v ∈ liftGenerators ϑ O E Z sel ∧ IsNonzeroIn v x.val) → s x = 0)
@@ -1071,7 +1071,7 @@ lemma diagOp_typeProjection_eq_zero_of_mem_span {P : Parameters} {D : Data P} {�
     rcases hd.typeProjection_eq_zero_or_mem_range c with h_zero | ⟨hvc, x, hvx⟩
     · simp [h_zero]
     · let x' : B.Eigensystem L :=
-        ⟨x, v.toSmoothForm, ⟨hvx.mem, B.formsOfLevel_base_le L (h_base v hvc)⟩, hvx.ne_zero⟩
+        ⟨x, v.toSmoothForm, ⟨hvx.mem, B.formOfLevel_base_le L (h_base v hvc)⟩, hvx.ne_zero⟩
       simp [diagOp_toSmoothForm_typeProjection s x' hvc hvx, hs x' ⟨v, ⟨d, hd⟩, hvx⟩]
   exact mem_ker.1 (h_ker hz)
 
@@ -1085,7 +1085,7 @@ in `Zᗮ` and the image of `E` that, at some split place, the Hecke polynomial a
 kills. Then every form whose algebraic form is `G` of the projection of `y` to `Z` is integral at
 `ιℓ`. Rewritten to unpack the local existential witnesses directly.
 Rewritten using `baseLevelOfLabels`. -/
-lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+lemma exists_linearMap_eq_smul_mem_integralForm {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] (ϑ : D.Twist) {ram sel : ENNReal}
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
@@ -1093,17 +1093,17 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
     (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z ⊤))
     {v₀ : O.FormV} {d₀ : LiftGeneratorData ℓ O}
     (hv₀ : IsLiftGenerator ϑ O E Z sel v₀ d₀) (hv₀_ne : v₀ ≠ 0) :
-    ∃ G : O.FormV →ₗ[ℂ] (stdSpace D.E n).forms (O.columnCount, O.detExp),
+    ∃ G : O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp),
       (∀ (v : O.FormV) (d : LiftGeneratorData ℓ O),
         IsLiftGenerator ϑ O E Z ⊤ v d → ∃ μ : ℂ, G v = μ • v.toSmoothForm) ∧
       (∀ μ : ℂ, G v₀ = μ • v₀.toSmoothForm →
         ellVal (ℓ := ℓ) (ιℓ μ) ≤ liftValuationBound ℓ O ram sel) ∧
-      ∀ y : O.FormV, y ∈ integralForms (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
+      ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
         ∀ w : O.FormV, w.toSmoothForm = G (Z.starProjection y) →
-          w ∈ integralForms (PadicPlace.ofIso ιℓ) := by
+          w ∈ IntegralForm (PadicPlace.ofIso ιℓ) := by
   -- For a type `c` of `v₀`, `G` is `D.chosenGroupOrder ^ 2` times
   -- `B.diagOp s ∘ toSmoothForm ∘ typeProjection O c`, with `s` from
-  -- `exists_ellVal_le_and_diagOp_mem_ellIntegralForms`.
+  -- `exists_ellVal_le_and_diagOp_mem_ellIntegralForm`.
   set A : Set O.FormV := liftGenerators ϑ O E Z ⊤ with hA
   have hZ : span ℂ A = Z := span_eq_of_le _ (fun y ⟨_, hy⟩ ↦ hy.mem) h_span
   let 𝓧 : Set (Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) :=
@@ -1125,7 +1125,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
   have hx₀_mem : x₀ ∈ 𝓧 := ⟨v₀, ⟨d₀, hv₀.mono le_top⟩, hx₀⟩
   have hx₀_base : x₀ ∈ B.Eigensystem ![] :=
     ⟨v₀.toSmoothForm, ⟨hx₀.mem, h_base v₀ hv₀c⟩, hx₀.ne_zero⟩
-  obtain ⟨J, _, L, s, h_val, h_op⟩ := exists_ellVal_le_and_diagOp_mem_ellIntegralForms hc hϑ (𝓧 := 𝓧)
+  obtain ⟨J, _, L, s, h_val, h_op⟩ := exists_ellVal_le_and_diagOp_mem_ellIntegralForm hc hϑ (𝓧 := 𝓧)
     (x₀ := x₀)
     (fun x ⟨v, ⟨d, hd⟩, hvx⟩ ↦ by
       let _ : Decidable (x = x₀) := Classical.propDecidable _
@@ -1137,9 +1137,9 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
   -- `G s'` multiplies a form of type `c` at the system `x` by `s'` at `sys x`.
   let sys {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)} {v : O.FormV}
       (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x) : B.Eigensystem L :=
-    ⟨x, v.toSmoothForm, ⟨hx.mem, B.formsOfLevel_base_le L (h_base v hv)⟩, hx.ne_zero⟩
+    ⟨x, v.toSmoothForm, ⟨hx.mem, B.formOfLevel_base_le L (h_base v hv)⟩, hx.ne_zero⟩
   let G (s' : B.Eigensystem L → PadicAlgCl ℓ) :
-      O.FormV →ₗ[ℂ] (stdSpace D.E n).forms (O.columnCount, O.detExp) :=
+      O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp) :=
     B.diagOp s' ∘ₗ toSmoothForm ∘ₗ typeProjection O c
   obtain ⟨hT, hZc⟩ :=
     span_isLiftGenerator_mem_invtSubmodule (ϑ := ϑ) (E := E) (Z := Z) (sel := ⊤) c
@@ -1172,10 +1172,10 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
       hs' (sys hv hx) ⟨v.toSmoothForm, ⟨hx.mem, h_base v hv⟩, hx.ne_zero⟩ h_notWeak
     exact h_notMem (by simp [B.diagOp_apply s' (sys hv hx) hx.mem, h_zero])
   have h_ell : D.chosenGroupOrder • D.chosenGroupOrder • G s (Z.starProjection y) ∈
-      BaseLevel.ellIntegralForms :=
-    h_op _ (h_base _ ⟨y, rfl⟩) (h_int y (mem_integralForms_ofIso_iff.1 hy_int)) _
+      BaseLevel.EllIntegralForm :=
+    h_op _ (h_base _ ⟨y, rfl⟩) (h_int y (mem_integralForm_ofIso_iff.1 hy_int)) _
       (h_base _ ⟨Z.starProjection y, rfl⟩) h_supp h_agree
-  rw [mem_integralForms_ofIso_iff, hw_eq]
+  rw [mem_integralForm_ofIso_iff, hw_eq]
   simpa [sq, mul_smul, Nat.cast_smul_eq_nsmul ℂ] using h_ell
 
 /-- The operator `Λ` on `Z` preserves every eigenspace in `Z` of every Hecke polynomial at a split
@@ -1231,10 +1231,10 @@ theorem exists_operator_ellVal_le_liftValuationBound {P : Parameters} {D : Data 
     ∃ Λ : Module.End ℂ Z,
       PreservesHeckeEigenspaces Λ ∧
       (∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal (ℓ := ℓ) (ιℓ μ) ≤ liftValuationBound ℓ O ram sel) ∧
-      ∀ y : O.FormV, y ∈ integralForms (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
-        (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ integralForms (PadicPlace.ofIso ιℓ) := by
+      ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
+        (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ιℓ) := by
   -- Choose a basis `b` of `Z` among the lift generators. The operators of
-  -- `exists_linearMap_eq_smul_mem_integralForms` for the basis vectors, moved to `Z`, are diagonal
+  -- `exists_linearMap_eq_smul_mem_integralForm` for the basis vectors, moved to `Z`, are diagonal
   -- in `b`, and one integral combination of them serves all basis vectors at once
   -- (`exists_diagonal_mem_norm_ge`).
   set A : Set O.FormV := liftGenerators ϑ O E Z sel
@@ -1250,18 +1250,18 @@ theorem exists_operator_ellVal_le_liftValuationBound {P : Parameters} {D : Data 
     h_span.trans (span_mono fun y ⟨d, hy⟩ ↦ ⟨d, hy.mono le_top⟩)
   choose G hG_eig hG_bound hG_int using fun k : ι ↦
     Exists.elim (hωA k) fun _ hd ↦
-      exists_linearMap_eq_smul_mem_integralForms ϑ hϑ h_sel_ne_top h_span_top hd (h_indep.ne_zero k)
+      exists_linearMap_eq_smul_mem_integralForm ϑ hϑ h_sel_ne_top h_span_top hd (h_indep.ne_zero k)
   have h_eigenvalue (k p : ι) : ∃ μ : ℂ, G k (ω p) = μ • (ω p).toSmoothForm := by
     obtain ⟨d, hd⟩ := hωA p
     exact hG_eig k (ω p) d (hd.mono le_top)
   choose eig h_eig using h_eigenvalue
   let Good : Set (Module.End ℂ Z) := {Λ | ∀ y : O.FormV,
-    y ∈ integralForms (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
-      (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ integralForms (PadicPlace.ofIso ιℓ)}
+    y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
+      (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ιℓ)}
   have h_good (k : ι) : Matrix.toLin b b (Matrix.diagonal (eig k)) ∈ Good := by
     intro y hy_int hy
     -- both sides are linear in the vector of `Z` and agree on the basis `b`
-    have h_lin : (toSmoothForm : O.FormV →ₗ[ℂ] (stdSpace D.E n).forms (O.columnCount, O.detExp)) ∘ₗ
+    have h_lin : (toSmoothForm : O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)) ∘ₗ
         Z.subtype ∘ₗ Matrix.toLin b b (Matrix.diagonal (eig k)) = G k ∘ₗ Z.subtype :=
       b.ext fun p ↦ by simp [Matrix.diagonal, hb, h_eig]
     exact hG_int k y hy_int hy _ (LinearMap.congr_fun h_lin (Z.orthogonalProjectionOnto y))
@@ -1271,7 +1271,7 @@ theorem exists_operator_ellVal_le_liftValuationBound {P : Parameters} {D : Data 
     simp only [LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul]
     have h_nnnorm (p : ι) : ‖d p‖₊ ≤ 1 := hd p
     exact sum_mem fun p _ ↦
-      (integralForms _).smul_mem ⟨ιℓ.symm (d p), by simpa [PadicPlace.ιₚ_ofIso] using h_nnnorm p⟩
+      (IntegralForm _).smul_mem ⟨ιℓ.symm (d p), by simpa [PadicPlace.ιₚ_ofIso] using h_nnnorm p⟩
         (hG' p y hy_int hy)
   obtain ⟨μ, hμ_good, hμ_ge⟩ : ∃ μ : ι → ℂ, Matrix.toLin b b (Matrix.diagonal μ) ∈ Good ∧
       ∀ k : ι, ‖ιℓ (eig k k)‖ ≤ ‖ιℓ (μ k)‖ :=
@@ -1320,11 +1320,11 @@ theorem exists_operator_det_clearingBound {P : Parameters} {D : Data P} {ℓ : �
     (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z (twistError ℓ D))) :
     ∃ Λ : Module.End ℂ Z,
       exp (-(finrank ℂ Z * (card r * (clearingBound D ℓ * log ℓ)))) ≤ ‖ιℓ (LinearMap.det Λ)‖ ∧
-      (∀ y' : O.FormV, y' ∈ integralForms (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y'
+      (∀ y' : O.FormV, y' ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y'
         →
-        (Λ (Z.orthogonalProjectionOnto y') : O.FormV) ∈ integralForms (PadicPlace.ofIso ιℓ)) ∧
-      ∀ y y' : O.FormV, (∀ j : PadicPlace ℓ, y ∈ integralForms j) →
-        y' ∈ integralForms (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y' →
+        (Λ (Z.orthogonalProjectionOnto y') : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ιℓ)) ∧
+      ∀ y y' : O.FormV, (∀ j : PadicPlace ℓ, y ∈ IntegralForm j) →
+        y' ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y' →
         ‖ιℓ (inner ℂ y (Λ (Z.orthogonalProjectionOnto y') : O.FormV))‖ ≤ 1 := by
   -- If no generator is nonzero, then `Z = ⊥` and the identity serves. Otherwise some generator
   -- exists; its lift-setting type bounds the rank and the automorphism groups, and

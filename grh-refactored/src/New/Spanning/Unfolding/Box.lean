@@ -1,8 +1,8 @@
 module
 
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
-public import New.UpperBound.Size.IntegralVectorCounts
-public import Lib.Adelic.Adeles.SemilocalProducts
+public import New.Foundation.Fields.IntegralVectorCounts
+public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
 public import New.Spanning.Unfolding.Setup
 
 /-!
@@ -42,8 +42,7 @@ namespace New.Filling
 
 /-- Let `V` be an abelian group and a standard Borel space with measurable translations. Let `L` be
 a countable subgroup and `B` a measurable set that meets every coset of `L` in a finite nonempty
-set. Then `B` contains a measurable set of representatives of the cosets.
-Rewritten using the explicit construction. -/
+set. Then `B` contains a measurable set of representatives of the cosets. -/
 lemma orbitMinima_spec {V : Type*} [AddCommGroup V]
     [MeasurableSpace V] [StandardBorelSpace V] [MeasurableAdd V] (L : AddSubgroup V) [Countable L]
     {B : Set V} (hB : MeasurableSet B) (h_nonempty : ∀ w : V, ∃ l : L, l.val + w ∈ B)
@@ -119,8 +118,7 @@ variable (S) in
 /-- Let `S : Filling E 𝔰`, the data of the filling theorem over `E`, satisfy the standing hypotheses
 `S.IsAdmissible`, which bound the data by powers of `b = S.b`. Then there is a set `D` with
 `S.IsResidueDomain D`: a measurable set of representatives for the tuples of complex numbers, one
-for each infinite place, modulo `M 𝓞_E`.
-Rewritten using the explicit construction. -/
+for each infinite place, modulo `M 𝓞_E`. -/
 lemma isResidueDomain_residueDomain [S.IsAdmissible] : S.IsResidueDomain S.residueDomain := by
   have hb : 1000 ≤ S.b := S.thousand_le_b
   have : Countable (𝓞 E) := RingOfIntegers.coe_injective.countable
@@ -183,8 +181,7 @@ lemma mul_mem_reducedPoints_iff {s y : InfinitePlace E → 𝔰.G₁}
 variable (S) in
 /-- The boxed points: the archimedean points `y` that are reduced for a chosen set satisfying
 `New.Filling.IsResidueDomain` (one exists for admissible data) and lie in the cut at every infinite
-place `v`, that is, `besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)`.
-Rewritten using `residueDomain`. -/
+place `v`, that is, `besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)`. -/
 def boxedPoints : Set (InfinitePlace E → 𝔰.G₁) :=
   {y ∈ S.reducedPoints S.residueDomain |
     ∀ v : InfinitePlace E, InCut (y v) S.b}
@@ -304,8 +301,7 @@ lemma IsResidueDomain.mem_frameBox [S.IsAdmissible] (hD : S.IsResidueDomain D)
 of representatives modulo `S.M 𝓞_E` chosen in `S.boxedPoints`, and
 `besselLength (y v) ≤ S.b ^ (6 n + 2)` at every infinite place `v`, where `besselLength g` is the
 infimum of `‖s * g‖ + 1` over `s` in the Bessel subgroup `besselS` of `𝔰.G₁`. Then `y v` lies in the
-`frameBox` of radius `S.frameBoxRadius = S.b ^ (37 n)`.
-Rewritten using `residueDomain`, `isResidueDomain_residueDomain`. -/
+`frameBox` of radius `S.frameBoxRadius = S.b ^ (37 n)`. -/
 lemma mem_frameBox_of_mem_boxedPoints [S.IsAdmissible] {y : InfinitePlace E → 𝔰.G₁}
     (hy : y ∈ S.boxedPoints) (v : InfinitePlace E) : y v ∈ frameBox S.frameBoxRadius := by
   have hy_reduced : y ∈ S.reducedPoints S.residueDomain := hy.left

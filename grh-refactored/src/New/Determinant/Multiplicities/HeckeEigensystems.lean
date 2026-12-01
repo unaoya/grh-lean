@@ -8,8 +8,8 @@ public import New.UpperBound.Objects.Rows
 
 The level `M` is the product of the primes `D.levelPrime 0`, `D.levelPrime 1`, and `D.chosenPlace`
 runs through the chosen places above it. The spherical Hecke operators away from `M` form an algebra
-that acts at once on the forms `D.principalForms V` of principal level for all hermitian spaces `V`.
-It commutes with the finite group `D.chosenGL`, so it acts on the good forms `D.goodForms V`, the
+that acts at once on the forms `D.PrincipalForm V` of principal level for all hermitian spaces `V`.
+It commutes with the finite group `D.chosenGL`, so it acts on the good forms `D.GoodForm V`, the
 image of the idempotent `D.e₀`.
 
 ## Main definitions and results
@@ -25,7 +25,7 @@ image of the idempotent `D.e₀`.
   finitely many others.
 
 Notions from other files:
-* `New.Data.principalForms`: the forms on `V` of archimedean type `typeKernel D.paramW s` that are
+* `New.Data.PrincipalForm`: the forms on `V` of archimedean type `typeKernel D.paramW s` that are
   fixed by the principal level `J_M = D.chosenLevel` at the chosen places; `V.formRep` is the
   action of the finite adelic unitary group `G_f = Gf E n` on forms, and `K₀ = stdLevel E n` is its
   standard maximal compact subgroup.
@@ -139,27 +139,27 @@ lemma IsSplitOffLevel.ofSplitPlace_mem {D : Data P} {w : FinPlace D.E} (hw : D.I
 
 /-- If `w` is split and not above `M`, the forms of principal level are spherical at `w`, that is,
 fixed by the part of `K₀` supported at `w` and its conjugate. -/
-lemma principalForms_le_sphericalAt {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) :
-    D.principalForms V ≤ sphericalAt (V.formRep (typeKernel D.paramW s)) w :=
+lemma principalForm_le_sphericalAt {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) :
+    D.PrincipalForm V ≤ sphericalAt (V.formRep (typeKernel D.paramW s)) w :=
   levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure)
 
 /-- Let `w` be a split place such that neither it nor its conjugate is a chosen place above the
 level `M`. The Hecke operator `T_{w,i}` keeps the forms of principal level on `V`. -/
-lemma heckeSplit_mem_principalForms {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
-    {y : V.Form (typeKernel D.paramW s)} (hy : y ∈ D.principalForms V) :
-    heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y ∈ D.principalForms V :=
-  heckeSplit_mem_levelSpace hw.isSplit i (D.principalForms_le_sphericalAt V hw hy)
+lemma heckeSplit_mem_principalForm {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
+    {y : V.Form (typeKernel D.paramW s)} (hy : y ∈ D.PrincipalForm V) :
+    heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y ∈ D.PrincipalForm V :=
+  heckeSplit_mem_levelSpace hw.isSplit i (D.principalForm_le_sphericalAt V hw hy)
     levelOf_le_stdLevel hy
 
 /-- The restriction of the Hecke operator `T_{w,i}` to the forms of principal level on `V`, at a
 split place `w` such that neither it nor its conjugate is a chosen place above the level `M`. -/
 def principalHeckeSplit {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
-    End ℂ (D.principalForms V) :=
+    End ℂ (D.PrincipalForm V) :=
   (heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i).restrict
-    fun _ hy ↦ D.heckeSplit_mem_principalForms V hw i hy
+    fun _ hy ↦ D.heckeSplit_mem_principalForm V hw i hy
 
 lemma coe_principalHeckeSplit_apply {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
-    (y : D.principalForms V) :
+    (y : D.PrincipalForm V) :
     (D.principalHeckeSplit V hw i y).val =
       heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y := rfl
 
@@ -186,9 +186,9 @@ lemma mem_sphericalAlgebra_of_mem_universalLevelAlgebra {a : ℂ[D.offLevelGroup
 principal level of all hermitian spaces `V` that are given by one spherical element `a` of the group
 algebra of `G^M = D.offLevelGroup`. -/
 def heckeAlgebra : Subalgebra ℂ
-    (∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.principalForms V)) where
+    (∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.PrincipalForm V)) where
   carrier := {T | ∃ a ∈ D.sphericalAlgebra,
-    ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.principalForms V),
+    ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V),
       (T V y).val = (V.formRep (typeKernel D.paramW s)).asAlgebraHom
         (mapDomain D.offLevelGroup.subtype a) y}
   mul_mem' := by
@@ -206,32 +206,31 @@ chosen places above the level `M`. A family `T` of operators on the forms of pri
 hermitian spaces `V` lies in the Hecke algebra if and only if one spherical element acts as `T V`
 for every `V`. -/
 lemma mem_heckeAlgebra
-    {T : ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.principalForms V)} :
+    {T : ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.PrincipalForm V)} :
     (fun {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) ↦ T V) ∈ D.heckeAlgebra ↔
       ∃ a ∈ D.sphericalAlgebra,
-        ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.principalForms V),
+        ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V),
           (T V y).val = (V.formRep (typeKernel D.paramW s)).asAlgebraHom
             (mapDomain D.offLevelGroup.subtype a) y := Iff.rfl
 
 /-- Let `G^M = D.offLevelGroup` be the group of the elements of `G_f` that are `1` at the chosen
 places, the prime divisors of `D.piM`. Let `a` be a spherical element of its group algebra. Then `a`
 gives a member `T` of the Hecke algebra `D.heckeAlgebra`. On each hermitian space `V` with signs `s`
-at the infinite places, `T` acts on `D.principalForms V` as `a` does through `V.formRep`.
-Rewritten from `exists_heckeAlgebra_eq_asAlgebraHom` to give the value explicitly. -/
+at the infinite places, `T` acts on `D.PrincipalForm V` as `a` does through `V.formRep`. -/
 noncomputable def sphericalHeckeOperator {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.sphericalAlgebra) : D.heckeAlgebra :=
   let h_level {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) :
       mapDomain D.offLevelGroup.subtype a ∈
         levelAlgebra (V.formRep (typeKernel D.paramW s)) D.chosenLevel :=
     universalLevelAlgebra_le _ _ (D.mem_sphericalAlgebra.1 ha)
-  let T {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) : End ℂ (D.principalForms V) :=
+  let T {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) : End ℂ (D.PrincipalForm V) :=
     ((V.formRep (typeKernel D.paramW s)).asAlgebraHom
       (mapDomain D.offLevelGroup.subtype a)).restrict (mem_levelAlgebra.1 (h_level V))
   ⟨T, D.mem_heckeAlgebra.2 ⟨a, ha, fun _ _ ↦ rfl⟩⟩
 
-/-- Specification of the expression from `exists_heckeAlgebra_eq_asAlgebraHom`. -/
+/-- The spherical operator acts by the representation of the indicated group-ring element. -/
 lemma sphericalHeckeOperator_spec {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.sphericalAlgebra) :
     let T := D.sphericalHeckeOperator ha
-    ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.principalForms V),
+    ∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V),
         (T.val V y).val = (V.formRep (typeKernel D.paramW s)).asAlgebraHom
           (mapDomain D.offLevelGroup.subtype a) y := by
   exact fun _ _ ↦ rfl
@@ -239,14 +238,13 @@ lemma sphericalHeckeOperator_spec {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.spher
 /-- Let `w` be a split place of `D.E` such that neither `w` nor its conjugate is a chosen place
 above the level `M`, and let `G^M = D.offLevelGroup` be the elements of the finite adelic unitary
 group `G_f` that are `1` at the chosen places. One element `a ∈ ℂ[G^M]` acts as the Hecke operator
-`T_{w,i}` in every representation `ρ` of `G_f`, on any complex vector space `W`.
-Rewritten from `exists_asAlgebraHom_eq_heckeSplit` to give the value explicitly. -/
+`T_{w,i}` in every representation `ρ` of `G_f`, on any complex vector space `W`. -/
 noncomputable def splitHeckeElement {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) : ℂ[D.offLevelGroup] :=
   let ι : GL D.RowIndex (LocField w) →* D.offLevelGroup :=
     (ofSplitPlace hw.isSplit).codRestrict D.offLevelGroup hw.ofSplitPlace_mem
   heckeGL ((leftRegular ℂ D.offLevelGroup).comp ι) i 1
 
-/-- Specification of the expression from `exists_asAlgebraHom_eq_heckeSplit`. -/
+/-- The split Hecke element acts by the split Hecke operator in every representation. -/
 lemma splitHeckeElement_spec {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
     let a := D.splitHeckeElement hw i
     ∀ (W : Type) [AddCommGroup W] [Module ℂ W]
@@ -266,7 +264,7 @@ above the level `M`, and let `T_{w,i}` be the Hecke operator of the double coset
 `diag (ϖ 1_i, 1)` at `w`. The family of its restrictions `D.principalHeckeSplit V hw i` to the forms
 of principal level, as `V` runs over the hermitian spaces, lies in `D.heckeAlgebra`: one spherical
 element of the group algebra of `D.offLevelGroup` gives all of them.
-Rewritten using `splitHeckeElement`. -/
+The proof uses `splitHeckeElement`. -/
 lemma principalHeckeSplit_mem_heckeAlgebra {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
     (fun {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) ↦ D.principalHeckeSplit V hw i) ∈
       D.heckeAlgebra := by
@@ -292,17 +290,17 @@ def heckeOperator (x : FinPlace D.E × ℕ) : D.heckeAlgebra :=
 
 /-- At a split place `w` not above `M`, `D.heckeOperator (w, i)` acts on forms as `T_{w,i}`. -/
 lemma coe_heckeOperator_apply {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ)
-    (y : D.principalForms V) :
+    (y : D.PrincipalForm V) :
     ((D.heckeOperator (w, i)).val V y).val =
       heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y := by
   rw [heckeOperator, dite_eq_left hw, coe_principalHeckeSplit_apply]
 
 /-- The part of the forms of principal level on `V` for the eigensystem `p`: the forms on which
 each `D.heckeOperator (w, i)` acts by the scalar `p (w, i)`. -/
-def eigenPart (p : FinPlace D.E × ℕ → ℂ) : Submodule ℂ (D.principalForms V) :=
+def eigenPart (p : FinPlace D.E × ℕ → ℂ) : Submodule ℂ (D.PrincipalForm V) :=
   ⨅ x : FinPlace D.E × ℕ, ((D.heckeOperator x).val V).eigenspace (p x)
 
-lemma mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.principalForms V} :
+lemma mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V} :
     y ∈ D.eigenPart V p ↔ ∀ x : FinPlace D.E × ℕ, (D.heckeOperator x).val V y = p x • y := by
   simp only [eigenPart, mem_iInf, End.mem_eigenspace_iff]
 
@@ -311,24 +309,23 @@ level `M`, let `q` be the norm of `w` and `r` the number of elements of `D.RowIn
 `V`. A form `y` of principal level with Hecke eigensystem `p` is spherical at `w`, and for each
 complex `X` the operator `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} T_{w,i}`, the Hecke polynomial at `X`,
 multiplies it by `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} p (w, i)`. -/
-lemma hasHeckePolynomial_of_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.principalForms V}
+lemma hasHeckePolynomial_of_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     {w : FinPlace D.E} (hy : y ∈ D.eigenPart V p) (hw : D.IsSplitOffLevel w) :
     HasHeckePolynomial (V.formRep (typeKernel D.paramW s)) hw.isSplit
       (heckePolyEval D.RowIndex w fun i : ℕ ↦ p (w, i)) y.val :=
-  hasHeckePolynomial_of_heckeSplit (D.principalForms_le_sphericalAt V hw y.prop) fun i ↦ by
+  hasHeckePolynomial_of_heckeSplit (D.principalForm_le_sphericalAt V hw y.prop) fun i ↦ by
     rw [← D.coe_heckeOperator_apply V hw, (D.mem_eigenPart V).1 hy, coe_smul]
 
 /-- Let `T` be in the Hecke algebra, `T_x = D.heckeOperator x` for a pair `x = (w, i)`, and `a, b`
 complex numbers. On a form `y` of principal level with eigensystem `d`, the operator
 `a (T T_x - b T)` acts as `a (d x - b) T`. -/
-lemma smul_mul_heckeOperator_sub_smul_apply {d : FinPlace D.E × ℕ → ℂ} {y : D.principalForms V}
+lemma smul_mul_heckeOperator_sub_smul_apply {d : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     (hy : y ∈ D.eigenPart V d) (T : D.heckeAlgebra) (x : FinPlace D.E × ℕ) (a b : ℂ) :
     (a • (T * D.heckeOperator x - b • T)).val V y = (a * (d x - b)) • T.val V y := by
   simp [(D.mem_eigenPart V).1 hy x, ← sub_smul, ← mul_smul]
 
 /-- Multiply the normalized separating factors of the Hecke operator for `q`. Each entry of
-`coordinates` supplies a competing eigensystem and a coordinate distinguishing it from `q`.
-Rewritten from `New.Data.exists_hecke_proj_eigenPart`. -/
+`coordinates` supplies a competing eigensystem and a coordinate distinguishing it from `q`. -/
 noncomputable def heckeProjection (q : FinPlace D.E × ℕ → ℂ)
     (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) : D.heckeAlgebra :=
   coordinates.foldr (fun (e, x) T ↦ (q x - e x)⁻¹ • (T * D.heckeOperator x - e x • T)) 1
@@ -336,8 +333,7 @@ noncomputable def heckeProjection (q : FinPlace D.E × ℕ → ℂ)
 open scoped Classical in
 /-- For an eigensystem `q` and a finite set `F` of eigensystems, a list of separating coordinates
 gives a Hecke operator that acts as the identity on the `q`-part of every `V` and as zero on the
-`d`-part for every `d ∈ F` other than `q`.
-Rewritten from `New.Data.exists_hecke_proj_eigenPart`. -/
+`d`-part for every `d ∈ F` other than `q`. -/
 lemma exists_heckeProjection_coordinates (q : FinPlace D.E × ℕ → ℂ) (F : Finset (FinPlace D.E × ℕ → ℂ)) :
     ∃ coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ)), ∀ d ∈ insert q F,
       ∀ {s : D.RowIndex → ℤˣ} {V : Space D.E D.RowIndex s}, ∀ y ∈ D.eigenPart V d,
@@ -362,7 +358,7 @@ lemma exists_heckeProjection_coordinates (q : FinPlace D.E × ℕ → ℂ) (F : 
 
 /-- An element `g` of `D.chosenGL` acts on forms of principal level through its integral lift
 `liftResidue g` to `G_f`. -/
-lemma coe_principalRep_apply (g : D.chosenGL) (y : D.principalForms V) :
+lemma coe_principalRep_apply (g : D.chosenGL) (y : D.PrincipalForm V) :
     (D.principalRep V g y).val = V.formRep (typeKernel D.paramW s) (liftResidue g).val y := rfl
 
 /-- The lift to the group algebra of `G_f` of an element of the group algebra of the finite group
@@ -375,7 +371,7 @@ lemma liftGroupAlgebra_add (x x' : ℂ[D.chosenGL]) :
 
 /-- An element `x` of the group algebra of `D.chosenGL` acts on forms of principal level through its
 lift to the group algebra of `G_f`. -/
-lemma coe_principalRep_asAlgebraHom_apply (x : ℂ[D.chosenGL]) (y : D.principalForms V) :
+lemma coe_principalRep_asAlgebraHom_apply (x : ℂ[D.chosenGL]) (y : D.PrincipalForm V) :
     ((D.principalRep V).asAlgebraHom x y).val =
       (V.formRep (typeKernel D.paramW s)).asAlgebraHom (D.liftGroupAlgebra x) y := by
   induction x using induction_linear with
@@ -432,7 +428,7 @@ lemma commute_heckeAlgebra_principalRep (T : D.heckeAlgebra) (x : ℂ[D.chosenGL
 /-- A spherical Hecke operator away from `M` preserves the good forms of `V`, the image of the
 idempotent `D.e₀` in the forms of principal level. This is the resulting action of the Hecke
 algebra on the good forms. -/
-def heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V) where
+def heckeOnGood : D.heckeAlgebra →* End ℂ (D.GoodForm V) where
   toFun T := (T.val V).restrict <| by
     -- The good forms are the range of `e₀`, which commutes with `T`.
     rintro _ ⟨y, rfl⟩
@@ -441,12 +437,12 @@ def heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V) where
   map_mul' _ _ := rfl
 
 /-- On good forms a member of the Hecke algebra acts as it does on the forms of principal level. -/
-lemma coe_heckeOnGood_apply (T : D.heckeAlgebra) (y : D.goodForms V) :
+lemma coe_heckeOnGood_apply (T : D.heckeAlgebra) (y : D.GoodForm V) :
     (D.heckeOnGood V T y).val = T.val V y := rfl
 
 /-- The forms of principal level with eigensystem `p` are stable under the group algebra of
 `D.chosenGL`. -/
-lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.principalForms V}
+lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     (hy : y ∈ D.eigenPart V p) (x : ℂ[D.chosenGL]) :
     (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p := by
   refine (D.mem_eigenPart V).2 fun z ↦ ?_
@@ -460,21 +456,19 @@ lemma iSupIndep_eigenPart : iSupIndep (D.eigenPart V) :=
 
 /-- If the forms of principal level on `V` are finite-dimensional, only finitely many Hecke
 eigensystems occur in a subspace `N`. -/
-lemma finite_setOf_inf_eigenPart_ne_bot [Module.Finite ℂ (D.principalForms V)]
-    (N : Submodule ℂ (D.principalForms V)) :
+lemma finite_setOf_inf_eigenPart_ne_bot [Module.Finite ℂ (D.PrincipalForm V)]
+    (N : Submodule ℂ (D.PrincipalForm V)) :
     {p : FinPlace D.E × ℕ → ℂ | N ⊓ D.eigenPart V p ≠ ⊥}.Finite :=
   finite_ne_bot_of_iSupIndep ((D.iSupIndep_eigenPart V).mono fun _ ↦ inf_le_right)
 
-/-- The scalar read from the Hecke operator by pairing its value with the form.
-Rewritten from `New.Data.exists_mem_eigenPart_of_heckeSplit_eq_smul`. -/
-noncomputable def heckeEigenvalue (y : D.principalForms V) (x : FinPlace D.E × ℕ) : ℂ :=
+/-- The scalar read from the Hecke operator by pairing its value with the form. -/
+noncomputable def heckeEigenvalue (y : D.PrincipalForm V) (x : FinPlace D.E × ℕ) : ℂ :=
   inner ℂ y ((D.heckeOperator x).val V y) / inner ℂ y y
 
 /-- Let `y` be a form of principal level on `V` that is an eigenvector of the Hecke operator
 `T_{w,i}` for every `i` and every split place `w` away from the level `M`. Then `y` lies in
-`D.eigenPart V p` for the eigensystem given by the Hecke pairings.
-Rewritten from `New.Data.exists_mem_eigenPart_of_heckeSplit_eq_smul`. -/
-lemma heckeEigenvalue_spec {y : D.principalForms V}
+`D.eigenPart V p` for the eigensystem given by the Hecke pairings. -/
+lemma heckeEigenvalue_spec {y : D.PrincipalForm V}
     (hy : ∀ (w : FinPlace D.E) (hw : D.IsSplitOffLevel w) (i : ℕ), ∃ c : ℂ,
       heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i y = c • y.val) :
     y ∈ D.eigenPart V (D.heckeEigenvalue V y) := by
@@ -498,19 +492,19 @@ finite place `w` of `E` and natural number `i`, and `D.eigenPart V p` consists o
 principal level on `V` on which each `D.heckeOperator (w, i)` acts by `p (w, i)`. If the forms of
 principal level on `V` are finite-dimensional, they are the sum of these parts over all `p`. -/
 lemma iSup_eigenPart_eq_top (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s)
-    [Module.Finite ℂ (D.principalForms V)] :
+    [Module.Finite ℂ (D.PrincipalForm V)] :
     ⨆ p : FinPlace D.E × ℕ → ℂ, D.eigenPart V p = ⊤ := by
   -- By the spectral theorem for the commuting normal operators `T_{w,i}`, the forms of principal
   -- level lie in the span of their joint eigenvectors.
   let ρ := V.formRep (typeKernel D.paramW s)
   let I : Type := {w : FinPlace D.E // D.IsSplitOffLevel w} × ℕ
   have h_unitary : IsUnitary ρ (innerₛₗ ℂ) := ⟨fun z hz ↦ by simp [hz], V.inner_formRep⟩
-  have h_span : D.principalForms V ≤ span ℂ {z | z ∈ D.principalForms V ∧
+  have h_span : D.PrincipalForm V ≤ span ℂ {z | z ∈ D.PrincipalForm V ∧
       ∃ c : I → ℂ, ∀ x : I, heckeSplit ρ x.1.prop.isSplit x.2 z = c x • z} :=
     h_unitary.le_span_hecke_eigenvectors (fun w hw ↦ ⟨hw.isSplit, hw.star⟩)
-      (fun w hw ↦ D.principalForms_le_sphericalAt V hw)
-      fun w hw i z hz ↦ D.heckeSplit_mem_principalForms V hw i hz
-  rw [eq_top_iff, ← map_le_map_iff_of_injective (D.principalForms V).injective_subtype,
+      (fun w hw ↦ D.principalForm_le_sphericalAt V hw)
+      fun w hw i z hz ↦ D.heckeSplit_mem_principalForm V hw i hz
+  rw [eq_top_iff, ← map_le_map_iff_of_injective (D.PrincipalForm V).injective_subtype,
     map_subtype_top]
   refine h_span.trans (span_le.2 ?_)
   -- Each joint eigenvector `z` lies in the part of some eigensystem.

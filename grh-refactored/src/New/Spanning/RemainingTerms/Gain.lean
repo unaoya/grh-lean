@@ -513,8 +513,7 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     h_decomp]
   exact Submodule.add_mem_sup h_fst (Submodule.mem_map_of_mem h_snd)
 
-/-- The two coefficients of the frame comparison from generalized inverses of its product maps.
-Rewritten from `New.Filling.exists_sub_one_mul_eq_isotropicFramePair_mul_add`. -/
+/-- The two coefficients of the frame comparison from generalized inverses of its product maps. -/
 noncomputable def framePairComparison {r : ℕ}
     (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
     (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)

@@ -6,8 +6,7 @@ public import New.Determinant.Exchange.LargeTriple
 # Change of point and sign, and descent of the exchange identity by removing hyperbolic planes
 
 This file records how forms and theta integrals behave under passage to opposite signs and under
-change of point. It also descends the exchange identity `New.Exchange.RowColExchangeIdentity`
-between theta integrals from a pair of large spaces to the pair with hyperbolic planes removed. For
+change of point. It also descends the exchange identity between theta integrals from a pair of large spaces to the pair with hyperbolic planes removed. For
 any number of planes there is a space with an adapted splitting over a given space `W`.
 
 ## Main definitions and results
@@ -24,12 +23,8 @@ any number of planes there is a space with an adapted splitting over a given spa
   `V` as planes.
 
 Notions from other files:
-* `New.Exchange.RowColExchangeIdentity W V U μ σ x y D ℓ`: the real vectors `x`, `y` are Schwartz
-  vectors (all their weighted norms are finite), and for every tame character `𝔠` of weight `μ` the
-  theta integrals `ramifiedThetaIntegral` over `[U(V)]` and `conjugateRamifiedThetaIntegral` over `[U(U)]` are proportional on
-  standard data, with a factor `c` such that `D |c| ^ 2` is
-  `lValueProdInt 𝔠 (rk V - rk W / 2) * ℓ 𝔠` for a constant `D` that does not depend on `𝔠`. The
-  bijection `σ : b ⊕ r ≃ n` of the index sets of `U`, `V`, `W` orders the rows of the standard data.
+* `New.Exchange.StandardExchangeAt`: the equality of the theta integrals on standard row and column
+  data with a specified coefficient. The bijection `σ : b ⊕ r ≃ n` orders the rows of the data.
 * `New.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with
   l*Jk = 1, an isometry i from V₀ orthogonal to both, and rk V = rk V₀ + 2p.
 * `New.Exchange.realSlice A U x`: the slice at `x` of a real vector for `(W', U)` in the mixed model
@@ -198,21 +193,18 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n' r r' p b : Type} [Fi
   [DecidableEq r'] [Fintype p] [DecidableEq p] [Fintype b] [DecidableEq b] {s : n → ℤˣ}
   {s' : n' → ℤˣ} {t : r → ℤˣ} {t' : r' → ℤˣ} {u : b → ℤˣ} {W : Space E n s} {W' : Space E n' s'}
 
-/-- The hyperbolic extension with its coordinates ordered by a sign matching.
-Rewritten from `exists_isBaseAdapted`. -/
+/-- The hyperbolic extension with its coordinates ordered by a sign matching. -/
 noncomputable def hyperbolicExtension (ε : r ≃ (p ⊕ p) ⊕ n) (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
     Space E r t :=
   (hyperbolicSum p W).reindex ε.symm hε
 
-/-- The splitting given by the permuted rational frame of the hyperbolic sum.
-Rewritten from `exists_isBaseAdapted`. -/
+/-- The splitting given by the permuted rational frame of the hyperbolic sum. -/
 noncomputable def hyperbolicExtensionSplitting (ε : r ≃ (p ⊕ p) ⊕ n) (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
     (hyperbolicExtension (W := W) ε hε).Splitting W p :=
   splittingOfGram (submatrix 1 ε id) (by simp [hyperbolicExtension])
     (by simpa +arith using card_congr ε)
 
-/-- Reordering the rational frame preserves base adaptedness.
-Rewritten from `exists_isBaseAdapted`. -/
+/-- Reordering the rational frame preserves base adaptedness. -/
 lemma hyperbolicExtensionSplitting_adapted (ε : r ≃ (p ⊕ p) ⊕ n)
     (hε : (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t) :
     IsBaseAdapted (hyperbolicExtensionSplitting (W := W) ε hε) := by
@@ -461,33 +453,24 @@ lemma conjugateRamifiedThetaIntegral_constTerm_eq_vacuum_mul_realSlice (U : Spac
   rw [replicateCol_zero, constTermAt_zero, h_levi, Matrix.mul_zero, h_zero]
   simp [α, β, pairTheta]
 
-/-- The exchange identity `RowColExchangeIdentity W V U μ σ x y D ℓ` says that `x`, `y` are Schwartz
-vectors of the Fock spaces of `(W, V)`, `(W, U)` and that there is a real `D` such that, for every
-tame character `𝔠` of `[U(1)]` of weight `μ`, the theta integral of `(W, V)` at `x` is `c` times
-that of `(W, U)` at `y` on standard data (rows ordered by the bijection `σ`), where
-`D |c| ^ 2 = L(rk V - rk W / 2) ℓ(𝔠)` and `L = lValueProdInt 𝔠` is a product of `L`-values of `𝔠`.
-It depends on `V` only through its signs: the theta integrals of two spaces `V`, `V₁` with the same
-signs differ by a factor of modulus one. -/
-lemma RowColExchangeIdentity.congr_second_space (U : Space E b u)
-    {μ : NumberField.InfinitePlace E → ℤ}
-    {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} {V : Space E r t} (V₁ : Space E r t) {σ : b ⊕ r ≃ n}
-    {x : PairFock E s t} {y : PairFock E s u} (h_rel : RowColExchangeIdentity W V U μ σ x y denominator ℓ) :
-    RowColExchangeIdentity W V₁ U μ σ x y denominator ℓ := by
-  obtain ⟨hx, hy, h_rel⟩ := h_rel
-  refine ⟨hx, hy, fun 𝔠 ↦ ?_⟩
+/-- Changing the second space from `V` to `V₁` with the same signs multiplies the coefficient of
+the standard exchange by a number of modulus one. -/
+lemma StandardExchangeAt.exists_of_same_signs (U : Space E b u)
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {V : Space E r t} (V₁ : Space E r t) {σ : b ⊕ r ≃ n}
+    {x : PairFock E s t} {y : PairFock E s u} {c : ℂ}
+    (h_eq : StandardExchangeAt W V U 𝔠 σ x y c) :
+    ∃ a : Circle, StandardExchangeAt W V₁ U 𝔠 σ x y ((a : ℂ) * c) := by
   obtain ⟨a, h_move⟩ : ∃ a : Circle, ∀ (v : PairFock E s t)
       (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ) (g : G E s),
       ramifiedThetaIntegral W V₁ 𝔠 v Φ g = a * ramifiedThetaIntegral W V 𝔠 v Φ g := by
     simpa using exists_ramifiedThetaIntegral_eq_circle_smul_of_same_signs W W V₁ V 1 1 (by simp) 𝔠
-  -- The factor `c` for `V` is replaced by `a * c`, which has the same modulus.
-  obtain ⟨c, h_norm, h_eq⟩ := h_rel 𝔠
-  refine ⟨a * c, by simpa [Circle.norm_coe] using h_norm, fun z hz ↦ funext fun g ↦ ?_⟩
+  refine ⟨a, fun z hz ↦ funext fun g ↦ ?_⟩
   simp [h_move, h_eq z hz, mul_assoc]
 
 /-- Remove one hyperbolic plane using the cone integral at the signed index `e` of the lower
 pair. The upper index is `e + 1`. If `e = z ≥ 0`, the adjacent Tate value is at `z + 1`.
-If `e = -z - 1`, the functional equation uses the dual cone with positive exponent `z + 1`.
-Rewritten from `New.Exchange.exists_rowColExchangeIdentity_removing_plane`. -/
+If `e = -z - 1`, the functional equation uses the dual cone with positive exponent `z + 1`. -/
 noncomputable def removePlaneVector {V : Space E r t} {V' : Space E r' t'}
     (A : W'.Splitting W Unit) [IsBaseAdapted A] (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
     (μ : NumberField.InfinitePlace E → ℤ) (x : PairFock E s' t') : PairFock E s t :=
@@ -575,46 +558,48 @@ lemma StandardExchangeAt.of_planeConstantTerm_eq (U : Space E b u) {V' : Space E
       rw [Pi.smul_apply, smul_eq_mul]
       field
 
-/-- The selected cone integral satisfies the exchange identity after removing a plane.
-The denominator is multiplied by the constant-term scale divided by the squared vacuum norm. -/
+/-- The cone or dual cone integral defining the vector after removing a plane is Schwartz. -/
+lemma isSchwartzVector_removePlaneVector {V : Space E r t} {V' : Space E r' t'}
+    (A : W'.Splitting W Unit) [IsBaseAdapted A]
+    (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
+    (μ : NumberField.InfinitePlace E → ℤ) {x : PairFock E s' t'} (hx : IsSchwartzVector x) :
+    IsSchwartzVector (removePlaneVector A targetSplit μ x) := by
+  unfold removePlaneVector
+  cases exchangeIndex (card n) (card r) with
+  | ofNat z => exact isSchwartzVector_integral_coneIntegrand A targetSplit μ true (by positivity) hx
+  | negSucc z => exact isSchwartzVector_integral_coneIntegrand A targetSplit μ false (by positivity) hx
+
+/-- The coefficient after removing a plane is `c * vacuum / γ`. Its denominator in the squared
+norm equation is multiplied by `planeSize / ‖vacuum‖ ^ 2`. -/
 lemma removePlaneVector_spec (U : Space E b u) {V : Space E r t} {V' : Space E r' t'}
     (A : W'.Splitting W Unit) [IsBaseAdapted A]
-    (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit] {μ : NumberField.InfinitePlace E → ℤ}
-    {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
-    {x : PairFock E s' t'} {y : PairFock E s' u}
-    (planeSize : ℝ)
-    (h_plane : ∀ 𝔠 : SplitTameChar E μ, ∃ γ ≠ (0 : ℂ),
-      ‖γ‖ ^ 2 * lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) =
-        planeSize * lValueProdInt 𝔠 (exchangeIndex (card n) (card r) + 1) ∧
-      ∀ (x : PairFock E s' t'), IsSchwartzVector x →
-        ∀ w : Matrix b n (LocProd 𝔠.ramifiedPlaces), IsIntMatrix SemilocalField.O w →
-          ∀ g : G E s, planeConstantTerm 𝔠 V' A σ' x w 1 g =
-            γ * ramifiedThetaIntegral W V 𝔠 (removePlaneVector A targetSplit μ x) (stdRowDatum σ 𝔠.semilocalChar w) g)
-    (h_rel : RowColExchangeIdentity W' V' U μ σ' x y denominator ℓ) :
-    RowColExchangeIdentity W V U μ σ
-      (removePlaneVector A targetSplit μ x) (realSlice A U 0 y)
-      (denominator * (planeSize / ‖(vacuumFactor (isAdapted_homSource A U) : ℂ)‖ ^ 2)) ℓ := by
-  obtain ⟨hx, hy, h_rel⟩ := h_rel
+    (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
+    {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
+    {denominator planeSize ℓ : ℝ} (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
+    {x : PairFock E s' t'} {y : PairFock E s' u} (hy : IsSchwartzVector y)
+    {c γ : ℂ} (hγ_ne : γ ≠ 0)
+    (hγ : ‖γ‖ ^ 2 * lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) =
+      planeSize * lValueProdInt 𝔠 (exchangeIndex (card n) (card r) + 1))
+    (h_const : ∀ w : Matrix b n (LocProd 𝔠.ramifiedPlaces), IsIntMatrix SemilocalField.O w →
+      ∀ g : G E s, planeConstantTerm 𝔠 V' A σ' x w 1 g =
+        γ * ramifiedThetaIntegral W V 𝔠 (removePlaneVector A targetSplit μ x)
+          (stdRowDatum σ 𝔠.semilocalChar w) g)
+    (hc : denominator * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card n') (card r')) * ℓ)
+    (h_eq : StandardExchangeAt W' V' U 𝔠 σ' x y c) :
+    let vacuum : ℂ := (vacuumFactor (isAdapted_homSource A U) : ℂ)
+    let cLower := c * vacuum / γ
+    (denominator * (planeSize / ‖vacuum‖ ^ 2)) * ‖cLower‖ ^ 2 =
+      lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) * ℓ ∧
+    StandardExchangeAt W V U 𝔠 σ (removePlaneVector A targetSplit μ x) (realSlice A U 0 y) cLower := by
   let vacuum : ℂˣ := vacuumFactor (isAdapted_homSource A U)
-  have h_down : IsSchwartzVector (removePlaneVector A targetSplit μ x) := by
-    unfold removePlaneVector
-    cases exchangeIndex (card n) (card r) with
-    | ofNat z =>
-      exact isSchwartzVector_integral_coneIntegrand A targetSplit μ true (by positivity) hx
-    | negSucc z =>
-      exact isSchwartzVector_integral_coneIntegrand A targetSplit μ false (by positivity) hx
-  refine ⟨h_down, isSchwartzVector_slice _ _ hy, fun 𝔠 ↦ ?_⟩
-  obtain ⟨γ, hγ_ne, hγ, h_const⟩ := h_plane 𝔠
-  obtain ⟨c, hc, h_eq⟩ := h_rel 𝔠
-  refine ⟨c * vacuum / γ, ?_, StandardExchangeAt.of_planeConstantTerm_eq U A σ 𝔠 hy hγ_ne
-    (h_const x hx) h_eq⟩
+  refine ⟨?_, StandardExchangeAt.of_planeConstantTerm_eq U A σ 𝔠 hy hγ_ne h_const h_eq⟩
   have h_rank : exchangeIndex (card n') (card r') = exchangeIndex (card n) (card r) + 1 := by
     grind [A.card_eq, targetSplit.card_eq, card_unit]
   calc denominator * (planeSize / ‖(vacuum : ℂ)‖ ^ 2) * ‖c * vacuum / γ‖ ^ 2 =
       planeSize * (denominator * ‖c‖ ^ 2) / ‖γ‖ ^ 2 := by simp [field]
-    _ = planeSize * lValueProdInt 𝔠 (exchangeIndex (card n) (card r) + 1) * ℓ 𝔠 / ‖γ‖ ^ 2 := by
+    _ = planeSize * lValueProdInt 𝔠 (exchangeIndex (card n) (card r) + 1) * ℓ / ‖γ‖ ^ 2 := by
       rw [hc, h_rank, mul_assoc]
-    _ = lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) * ℓ 𝔠 := by
+    _ = lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) * ℓ := by
       rw [← hγ]
       field
 
@@ -628,18 +613,33 @@ lemma exists_rowColExchangeIdentity_removing_plane (U : Space E b u) (V' : Space
     (A : W'.Splitting W Unit) [IsBaseAdapted A] {μ : NumberField.InfinitePlace E → ℤ}
     {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} (V : Space E r t) (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
     (h_negCount : negCount t' = 1 + negCount t) (hn_even : 2 ∣ card n) {x : PairFock E s' t'}
-    {y : PairFock E s' u} (h_rel : RowColExchangeIdentity W' V' U μ σ' x y denominator ℓ) :
+    {y : PairFock E s' u} (hx : IsSchwartzVector x) (hy : IsSchwartzVector y)
+    (h_rel : ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ,
+      denominator * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card n') (card r')) * ℓ 𝔠 ∧
+      StandardExchangeAt W' V' U 𝔠 σ' x y c) :
     ∃ x₀ : PairFock E s t, ∃ scale > (0 : ℝ),
-      RowColExchangeIdentity W V U μ σ x₀ (realSlice A U 0 y) (denominator * scale) ℓ := by
+      IsSchwartzVector x₀ ∧ IsSchwartzVector (realSlice A U 0 y) ∧
+      ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ,
+        (denominator * scale) * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) * ℓ 𝔠 ∧
+        StandardExchangeAt W V U 𝔠 σ x₀ (realSlice A U 0 y) c := by
   -- Replace `V'` by a space `V₁` with the same signs that splits over `V`.
   have h_card : card r' = card r + 2 * card Unit := by
     grind [A.card_eq, card_congr σ, card_congr σ', card_sum]
   obtain ⟨V₁, targetSplit, _⟩ := exists_isBaseAdapted Unit V t' h_card (by simp [h_negCount])
   obtain ⟨planeSize, h_size, h_plane⟩ := exists_planeExchange_size A targetSplit σ σ' hn_even μ
-  have h_lower := removePlaneVector_spec U A targetSplit σ planeSize h_plane (h_rel.congr_second_space U V₁)
   let vacuum : ℂˣ := vacuumFactor (isAdapted_homSource A U)
-  exact ⟨removePlaneVector A targetSplit μ x, planeSize / ‖(vacuum : ℂ)‖ ^ 2,
-    div_pos h_size (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (Units.ne_zero vacuum))), h_lower⟩
+  refine ⟨removePlaneVector A targetSplit μ x, planeSize / ‖(vacuum : ℂ)‖ ^ 2,
+    div_pos h_size (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (Units.ne_zero vacuum))),
+    isSchwartzVector_removePlaneVector A targetSplit μ hx, isSchwartzVector_slice _ _ hy,
+    fun 𝔠 ↦ ?_⟩
+  obtain ⟨c, hc, h_eq⟩ := h_rel 𝔠
+  obtain ⟨a, h_eq₁⟩ := h_eq.exists_of_same_signs U V₁
+  obtain ⟨γ, hγ_ne, hγ, h_const⟩ := h_plane 𝔠
+  have hc₁ : denominator * ‖(a : ℂ) * c‖ ^ 2 =
+      lValueProdInt 𝔠 (exchangeIndex (card n') (card r')) * ℓ 𝔠 := by
+    simpa [Circle.norm_coe] using hc
+  exact ⟨((a : ℂ) * c) * vacuum / γ,
+    removePlaneVector_spec U A targetSplit 𝔠 σ hy hγ_ne hγ (h_const x hx) hc₁ h_eq₁⟩
 
 end OnePlane
 
@@ -653,9 +653,15 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
     (A : W'.Splitting W p) [IsBaseAdapted A] [Nonempty p] {μ : NumberField.InfinitePlace E → ℤ}
     {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} (V : Space E r t) (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
     (h_negCount : negCount t' = card p + negCount t) (hn_even : 2 ∣ card n) {x : PairFock E s' t'}
-    {y : PairFock E s' u} (h_rel : RowColExchangeIdentity W' V' U μ σ' x y denominator ℓ) :
+    {y : PairFock E s' u} (hx : IsSchwartzVector x) (hy : IsSchwartzVector y)
+    (h_rel : ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ,
+      denominator * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card n') (card r')) * ℓ 𝔠 ∧
+      StandardExchangeAt W' V' U 𝔠 σ' x y c) :
     ∃ x₀ : PairFock E s t, ∃ scale > (0 : ℝ),
-      RowColExchangeIdentity W V U μ σ x₀ (realSlice A U 0 y) (denominator * scale) ℓ := by
+      IsSchwartzVector x₀ ∧ IsSchwartzVector (realSlice A U 0 y) ∧
+      ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ,
+        (denominator * scale) * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card n) (card r)) * ℓ 𝔠 ∧
+        StandardExchangeAt W V U 𝔠 σ x₀ (realSlice A U 0 y) c := by
   -- Strong induction on the number of planes.
   induction' hd : card p using Nat.strongRec with d ih generalizing p n n' r r' denominator
   obtain _ | _ | d := d
@@ -667,7 +673,7 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
     let _ : IsBaseAdapted B := hB
     rw [realSlice_zero_congr U A hBA]
     exact exists_rowColExchangeIdentity_removing_plane U V' B V σ (by simp [h_negCount, hd]) hn_even
-      h_rel
+      hx hy h_rel
   · -- `B` removes `d + 1` planes, down to `W` plus one plane; `removePlanes` removes the last one.
     let e : Fin (d + 1) ⊕ Fin 1 ≃ p := finSumFinEquiv.trans (equivFinOfCardEq hd).symm
     let B := outerPlaneSplitting A e
@@ -679,17 +685,14 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
       equivOfCardEq (by simp +arith [← card_congr σ])
     have h_neg : negCount (hyperbolicSigns (Fin 1) ⊕ᵥ t) = card (Fin 1) + negCount t := by
       simp [negCount_sumElim, negCount_one_and_neg_one]
-    obtain ⟨x₁, scale₁, hscale₁, h_above⟩ : ∃ x₁ : PairFock E (hyperbolicSigns (Fin 1) ⊕ᵥ s)
-      (hyperbolicSigns (Fin 1) ⊕ᵥ t), ∃ scale₁ > (0 : ℝ),
-        RowColExchangeIdentity (hyperbolicSum (Fin 1) W) Y U μ τ x₁ (realSlice B U 0 y)
-          (denominator * scale₁) ℓ :=
+    obtain ⟨x₁, scale₁, hscale₁, hx₁, hy₁, h_above⟩ :=
       ih (d + 1) (by simp) V' B Y τ (by simp +arith [h_negCount, hd, h_neg])
-        (by simpa using hn_even.add (dvd_refl 2)) h_rel
-        (card_fin _)
+        (by simpa using hn_even.add (dvd_refl 2)) hx hy h_rel (card_fin _)
     rw [realSlice_zero_congr U A hBA, realSlice_zero_comp]
-    obtain ⟨x₀, scale₂, hscale₂, h_below⟩ :=
-      ih 1 (by simp) Y (removePlanes (Fin 1) W) V σ h_neg hn_even h_above (card_fin _)
-    exact ⟨x₀, scale₁ * scale₂, mul_pos hscale₁ hscale₂, by simpa only [mul_assoc] using h_below⟩
+    obtain ⟨x₀, scale₂, hscale₂, hx₀, hy₀, h_below⟩ :=
+      ih 1 (by simp) Y (removePlanes (Fin 1) W) V σ h_neg hn_even hx₁ hy₁ h_above (card_fin _)
+    exact ⟨x₀, scale₁ * scale₂, mul_pos hscale₁ hscale₂, hx₀, hy₀,
+      by simpa only [mul_assoc] using h_below⟩
 
 end RemovingPlanes
 

@@ -1,7 +1,7 @@
 module
 
 public import Lib.PadicHodge.Crystalline.HodgeTateJumps
-public import Lib.PadicHodge.Crystalline.Regularity
+public import Lib.PadicHodge.CrystallineRegularity.Regularity
 
 /-!
 # Period matrices over a chart: lattice bases and existence for crystalline lattices

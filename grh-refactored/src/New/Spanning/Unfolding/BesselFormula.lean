@@ -237,8 +237,7 @@ so that `besselRealToPi` identifies `Y.besselReal`, the real points of the Besse
 with a product of copies of the local Bessel group `𝔰.besselGraph`. The latter has the Haar measure
 `𝔰.besselGraphMeasure`, a product of Haar measures on its unipotent and Levi factors. For a real
 constant `c`, the integral of any `F` against the product of these measures is `c` times the
-integral of `F ∘ besselRealToPi` against the Haar measure `haar` of `Y.besselReal`.
-Rewritten from `exists_integral_pi_eq` to give the value explicitly. -/
+integral of `F ∘ besselRealToPi` against the Haar measure `haar` of `Y.besselReal`. -/
 noncomputable def besselMeasureFactor (h : S.Fits V l kw Y η fitScale fitChange) : ℝ :=
   let μ : Measure (InfinitePlace E → 𝔰.besselGraph) := Measure.pi fun _ ↦ 𝔰.besselGraphMeasure
   let ν : Measure (InfinitePlace E → 𝔰.besselGraph) := haar.map h.besselRealEquiv
@@ -385,8 +384,7 @@ lemma prod_besselIntegrand (h : S.Fits V l kw Y η fitScale fitChange) (g y : GI
 
 /-- The functional of the Bessel period obtained by pairing with the tensor of the local vectors.
 The scalar is the product of the local normalizations times the Haar factor divided by the
-product of the formal degrees.
-Rewritten from `New.Filling.Fits.exists_besselFn_eq_integral`. -/
+product of the formal degrees. -/
 noncomputable def besselAverageFunctional (h : S.Fits V l kw Y η fitScale fitChange)
     (a : InfinitePlace E → ℝ)
     (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index) :

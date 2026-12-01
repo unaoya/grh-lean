@@ -285,13 +285,11 @@ abbrev dualSelmer (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
   (T.tiedSetting hp hV hN ha A).relations (R \ {P₀, star P₀})
 
 open Classical in
-/-- Use a tied place itself when present and otherwise use its conjugate.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_localCocycles_tied_le`. -/
+/-- Use a tied place itself when present and otherwise use its conjugate. -/
 noncomputable def tiedPrimeOfPlace (J : Finset (FinPlace E)) (v : FinPlace E) : FinPlace E :=
   if v ∈ J then v else star v
 
-/-- A place in the enlarged level outside the base level determines a tied prime.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_localCocycles_tied_le`. -/
+/-- A place in the enlarged level outside the base level determines a tied prime. -/
 lemma tiedPrimeOfPlace_spec {v : FinPlace E}
     (hv : v ∈ unionWithConj T.places J) (hvS : v ∉ T.places) :
     tiedPrimeOfPlace J v ∈ J ∧ (v = tiedPrimeOfPlace J v ∨ v = star (tiedPrimeOfPlace J v)) := by
@@ -304,15 +302,13 @@ lemma tiedPrimeOfPlace_spec {v : FinPlace E}
   simpa [tiedPrimeOfPlace, hvJ] using hw
 
 open Classical in
-/-- The place of the algebraic closure attached to the tied prime or its conjugate.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_localCocycles_tied_le`. -/
+/-- The place of the algebraic closure attached to the tied prime or its conjugate. -/
 noncomputable def tiedAuxiliaryPlace (J : Finset (FinPlace E))
     (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (v : FinPlace E) : ClosurePlace :=
   let w := tiedPrimeOfPlace J v
   conjDetectionPlace (x w).1.place w v
 
-/-- The selected place lies over the requested finite place.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_localCocycles_tied_le`. -/
+/-- The selected place lies over the requested finite place. -/
 lemma tiedAuxiliaryPlace_isPlaceOver (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     {v : FinPlace E} (hv : v ∈ unionWithConj T.places J) (hvS : v ∉ T.places) :
     IsPlaceOver (tiedAuxiliaryPlace J x v) v := by
@@ -331,8 +327,7 @@ lemma tiedAuxiliaryPlace_isPlaceOver (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
 /-- Let `J` be a set of tied primes, let `a ∣ ℓ ^ M`, and let `v ∉ T.places` be a prime of `J` or
 the conjugate of one. At a suitable place `B` over `v`, the module of local cocycles that obey the
 local conditions `T.localRelations` and the ties on `J` is no longer than `T / a`: such a cocycle is
-determined by its value at `φ_v` if `v ∈ J`, or at `φ_w^{-c}` if `v = w̄` with `w ∈ J`.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_localCocycles_tied_le`. -/
+determined by its value at `φ_v` if `v ∈ J`, or at `φ_w^{-c}` if `v = w̄` with `w ∈ J`. -/
 lemma length_localCocycles_tiedAuxiliaryPlace_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : a ∣ ℓ ^ M)
     {v : FinPlace E} (hv : v ∈ unionWithConj T.places J) (hvS : v ∉ T.places) :
     length O (localCocycles T.ρ (T.localRelations ∪ tieRelations J x i)
@@ -521,16 +516,14 @@ lemma sum_length_localCocycles_placeOver_le (ha : a ≠ 0) :
         abel
 
 open Classical in
-/-- Use the prescribed places at the base level and the auxiliary places on the tied part.
-Rewritten from `New.Selmer.SelmerDatum.exists_sum_length_localCocycles_tied_le`. -/
+/-- Use the prescribed places at the base level and the auxiliary places on the tied part. -/
 noncomputable def tiedComparisonPlace (J : Finset (FinPlace E)) (P₀ : FinPlace E)
     (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (v : FinPlace E) : ClosurePlace :=
   if v ∈ unionWithConj T.places (J.erase P₀) \ T.places
   then tiedAuxiliaryPlace J x v
   else placeOver v
 
-/-- Every member of the comparison family lies above its index.
-Rewritten from `New.Selmer.SelmerDatum.exists_sum_length_localCocycles_tied_le`. -/
+/-- Every member of the comparison family lies above its index. -/
 lemma tiedComparisonPlace_isPlaceOver (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (v : FinPlace E) :
     IsPlaceOver (T.tiedComparisonPlace J P₀ x v) v := by
   classical
@@ -546,8 +539,7 @@ with `S = T.places` and `I = J \ {P₀}`. For suitable places `A v` over the pri
 at `A v`, for `v ∈ S'`, of local cocycles that obey the local conditions `T.localRelations` and the
 ties on `J` have total length at most `(#S' + f) len (T / a) + lt_S(T)`. Here `f` is the number of
 infinite places of `E` and `lt_S(T) = T.placesTerm` is the sum of the local terms at the places of
-`S` prime to `ℓ`.
-Rewritten from `New.Selmer.SelmerDatum.exists_sum_length_localCocycles_tied_le`. -/
+`S` prime to `ℓ`. -/
 lemma sum_length_tiedComparisonPlace_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     (ha : a ∣ ℓ ^ M) :
       ∑ v ∈ unionWithConj T.places (J.erase P₀),
@@ -593,8 +585,7 @@ of cocycles with values in `T / a` that are unramified outside `S ∪ J ∪ J̄`
 vanish at `γ_* = T.γ` and obey the local conditions `T.localRelations` and the ties on `J` (second
 argument `J`). For suitable places `A v` of `Ω` over the primes `v` and a finite set `R` of primes,
 `Sel(J)` is no longer than its dual `T.dualSelmer`, up to the sum `T.placesTerm` of the local terms
-at the places of `S` prime to `ℓ`.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_le`. -/
+at the places of `S` prime to `ℓ`. -/
 theorem exists_length_tiedSelmer_comparison_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1) (hN : M < N) (ha : a ∣ ℓ ^ M) :
     let A (v : FinPlace E) : {A : ClosurePlace // IsPlaceOver A v} :=

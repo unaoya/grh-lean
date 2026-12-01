@@ -277,7 +277,7 @@ lemma IsLatticeTranslate.frameX₀Part_eq {p p₀ : S.G E} {q : Matrix 𝔰.κ (
   rw [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.add_apply, mul_apply]
   simp only [shiftScaling, mul_diagonal, conjTranspose_apply, of_apply, conjColumnsAtInfinity_apply,
     star_star, submatrix_apply, id_eq, ← h_term]
-  simp [frameX₀Part, inclMatrix, mul_apply, Matrix.one_apply, h_entry, add_mul, mul_sum, sum_mul,
+  simp [frameX₀Part, mul_apply, Matrix.one_apply, h_entry, add_mul, mul_sum, sum_mul,
     h_one, -Nat.cast_mul]
 
 /-- **The shifted points.** Let `p` be a lattice translate of `p₀` by `q`, both with the matrix of
@@ -301,7 +301,7 @@ lemma frameX₀Part_eichlerShift_inv_mul {p p₀ : S.G E} (hp : S.frameProducts 
       (inclMatrix ℂ (initialIsotropicIndex j))ᴴ * isotropicRows Z = (isotropicRows Z).submatrix
         (initialIsotropicIndex j) id := by
     ext l b
-    simp [inclMatrix, mul_apply, Matrix.one_apply]
+    simp [mul_apply, Matrix.one_apply]
   set Z : 𝔰.FrameMatrix := realFrameGram (S.ratToInf γ v) with hZ
   have h_moved : frameX₀Part ((unipotentOf t * S.eichlerShift j x v)⁻¹ * S.ratToInf p v) =
       frameX₀Part (S.ratToInf p v) + t.1ᴴ * isotropicRows Z +
@@ -350,8 +350,7 @@ lemma HasCellRank.det_subframeBlock_ne_zero (h_rank : S.HasCellRank j γ) (v : I
   positivity
 
 /-- The rational coefficients of the difference of two frame middle parts along the first
-`min ϱ j` isotropic rows.
-Rewritten from `New.Filling.HasCellRank.exists_isLatticeTranslate`. -/
+`min ϱ j` isotropic rows. -/
 noncomputable def latticeTranslateCoords (γ p₀ p : S.G E) (j : Fin (𝔰.ϱ + 2)) :
     Matrix 𝔰.κ (Fin (min 𝔰.ϱ j)) E :=
   let x := (frameMiddle p.1.1 - frameMiddle p₀.1.1).toRows₁
@@ -364,8 +363,7 @@ omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
 `frameProducts γ`, and let `p₀`, `p` have the same matrix of products as `γ`. Suppose the middle
 parts (`frameMiddle`) of the frames moved by `translateByClassReps c c' p` and
 `translateByClassReps c c' p₀` differ row by row by `M` times `Ô`-linear combinations of the rows of
-`ξ`, taken as finite adeles (`finAdeleMatrix`). Then `p` is a lattice translate of `p₀`.
-Rewritten from `New.Filling.HasCellRank.exists_isLatticeTranslate`. -/
+`ξ`, taken as finite adeles (`finAdeleMatrix`). Then `p` is a lattice translate of `p₀`. -/
 lemma HasCellRank.latticeTranslateCoords_spec (h_rank : S.HasCellRank j γ) {p₀ p : S.G E}
     (hZ₀ : S.frameProducts p₀ = S.frameProducts γ) (hZ : S.frameProducts p = S.frameProducts γ)
     (h_rows : ∀ r : 𝔰.MiddleIndex,
@@ -550,8 +548,7 @@ lemma tsum_schurWeight_fibre_le {B : Set (S.G E)}
     h_differ).trans ?_
   grw [one_pow, mul_one, ← pow_mul, pow_le_tailScale h_dim]
 
-/-- The local majorant after rescaling the lattice coordinate at the infinite place.
-Rewritten from `New.Filling.HasCellRank.exists_majorant_lintegral_le_kernelBound`. -/
+/-- The local majorant after rescaling the lattice coordinate at the infinite place. -/
 noncomputable def schurLocalMajorant (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) (v : InfinitePlace E)
     (g₀ : 𝔰.G₁) (ω : Matrix 𝔰.BesselIndex (Fin (min 𝔰.ϱ j + 1)) ℂ)
     (L : Matrix (Fin (min 𝔰.ϱ j + 1)) (Fin (min 𝔰.ϱ j + 1)) ℂ)
@@ -565,8 +562,7 @@ and let `Z` be the matrix of products of `γ` in the unit frame at `v`. Let `g�
 `Z`, with a norm-one pair from `j`. There is a measurable `φ` on `X₀ ^ i` with integral at most
 `kernelBound j γ v` such that `volumeRatio g (y v) ^ (-(k + i)) ≤ φ A` for every `g` with the same
 two properties whose frame differs in `X₀` from that of `g₀` by the rescaled point `A` times the
-first `i` rows of `Z`.
-Rewritten from `New.Filling.HasCellRank.exists_majorant_lintegral_le_kernelBound`. -/
+first `i` rows of `Z`. -/
 lemma HasCellRank.schurLocalMajorant_spec (h_rank : S.HasCellRank j γ)
     {y : InfinitePlace E → 𝔰.G₁} (hy : y ∈ S.boxedPoints) (v : InfinitePlace E) {g₀ : 𝔰.G₁}
     (hg₀_gram : realFrameGram g₀ = realFrameGram (S.ratToInf γ v))
@@ -612,8 +608,7 @@ lemma HasCellRank.schurLocalMajorant_spec (h_rank : S.HasCellRank j γ)
     · ext a b
       simp
 
-/-- Multiply the local majorants at the infinite places.
-Rewritten from `New.Filling.exists_tsum_schurWeight_le`. -/
+/-- Multiply the local majorants at the infinite places. -/
 noncomputable def schurProductMajorant (j : Fin (𝔰.ϱ + 2)) (γ p₀ : S.G E)
     (u : InfinitePlace E → 𝔰.G₁)
     (ω : InfinitePlace E → Matrix 𝔰.BesselIndex (Fin (min 𝔰.ϱ j + 1)) ℂ)
@@ -629,8 +624,7 @@ rows of products of `γ`. Let `u v` be unipotent and fix the frame at every plac
 boxed. There is a measurable `φ` whose integral is at most the product of the explicit numbers
 `kernelBound j γ v`, which bound the integrals of its local factors, such that for every `x` the sum
 over `B` of the weights `schurWeight` at `u * eichlerShift j x * y` is at most `S.tailScale` times
-the sum of `φ` over the translate by `x` of the lattice `(Λ ∩ X₀) ^ i` (`columnLattice`).
-Rewritten from `New.Filling.exists_tsum_schurWeight_le`. -/
+the sum of `φ` over the translate by `x` of the lattice `(Λ ∩ X₀) ^ i` (`columnLattice`). -/
 lemma schurProductMajorant_spec {B : Set (S.G E)}
     (hB : B ⊆ doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c')) {p₀ : S.G E}
     (hp₀ : p₀ ∈ B) {l : S.G E → Matrix 𝔰.κ (Fin (min 𝔰.ϱ j)) E}

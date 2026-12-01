@@ -226,10 +226,10 @@ lemma norm_onBlock_gram_sub_one_le (e : X ⊕ Fin M ≃ n) (hε : ∀ x : X, ε 
   have h_split : onBlock e (Aᴴ * signMatrix ε * A) =
       (onBlock e A)ᴴ * onBlock e A + onBlock e (Wᴴ * signMatrix ε * W) := by
     ext x y
-    simp [Matrix.mul_apply, signMatrix, diagonal_apply, ← e.sum_comp, hε, hW_on, hW_off]
+    simp [Matrix.mul_apply, diagonal_apply, ← e.sum_comp, hε, hW_on, hW_off]
   have h_one : onBlock e (signMatrix ε) = 1 := by
     ext
-    simp [signMatrix, hε, one_apply, diagonal_apply]
+    simp [hε, one_apply, diagonal_apply]
   rw [h_form, h_one] at h_split
   calc ‖(onBlock e A)ᴴ * onBlock e A - 1‖ = ‖onBlock e (Wᴴ * (signMatrix ε * W))‖ := by
         rw [h_split, sub_add_cancel_left, norm_neg, mul_assoc]
@@ -239,17 +239,16 @@ lemma norm_onBlock_gram_sub_one_le (e : X ⊕ Fin M ≃ n) (hε : ∀ x : X, ε 
 /-- If `u` is unitary (`uᴴ * u = 1`) and `f : X ⊕ Y ≃ n` sends `X` to coordinates where `ε` is `1`,
 then `u`, extended by `1` on the coordinates from `Y`, is an element `s` of `USign ε`: `s -
 1 = inclMatrix ℂ (f ∘ .inl) * (u - 1) * (inclMatrix ℂ (f ∘ .inl))ᴴ`. Here `inclMatrix ℂ (f ∘ .inl)`
-is the matrix of the inclusion of `X` in `n`.
-Rewritten from `exists_unitary_sub_one_eq_inclMatrix` to give the value explicitly. -/
+is the matrix of the inclusion of `X` in `n`. -/
 lemma positiveExtension_preserves {u : Matrix X X ℂ} {Y : Type} [Fintype Y]
     (f : X ⊕ Y ≃ n) (hε : ∀ x : X, ε (f (.inl x)) = 1) (hu : uᴴ * u = 1) :
     let Q := inclMatrix ℂ (f ∘ .inl)
     (1 + Q * (u - 1) * Qᴴ)ᴴ * signMatrix ε * (1 + Q * (u - 1) * Qᴴ) = signMatrix ε := by
   set Q : Matrix n X ℂ := inclMatrix ℂ (f ∘ .inl) with hQ
-  have hQ_iso : Qᴴ * Q = 1 := by ext; simp [hQ, inclMatrix, Matrix.mul_apply, one_apply, eq_comm]
+  have hQ_iso : Qᴴ * Q = 1 := by ext; simp [hQ, Matrix.mul_apply, one_apply, eq_comm]
   have hQ_sgn : signMatrix ε * Q = Q := by
     ext i x
-    by_cases hi : i = f (.inl x) <;> simp [hQ, inclMatrix, signMatrix, one_apply, hε, hi]
+    by_cases hi : i = f (.inl x) <;> simp [hQ, signMatrix, one_apply, hε, hi]
   have hQ_sgn' : Qᴴ * signMatrix ε = Qᴴ := by
     rw [← conjTranspose_signMatrix, ← conjTranspose_mul, hQ_sgn]
   have h_expand : (uᴴ - 1) + (u - 1) + (uᴴ - 1) * (u - 1) = uᴴ * u - 1 := by noncomm_ring
@@ -616,8 +615,7 @@ lemma IsLaplaceDatum.norm_subOnePair_mul_intDiagonal_sq_le (hj : IsLaplaceDatum 
         rw [map_inv, Prod.fst_inv, Prod.snd_inv, norm_noncompactPart_inv,
           norm_noncompactPart_inv]
 
-/-- Translate a group element by the prescribed lift of a block matrix.
-Rewritten from `IsLaplaceDatum.exists_laplaceIntegrand_eq_and_onBlock_eq`. -/
+/-- Translate a group element by the prescribed lift of a block matrix. -/
 def blockTranslate (lift : Matrix X X ℂ → S) (u : Matrix X X ℂ) (s : S) : S := lift u * s
 
 /-- Let `l`, `k` be doubled Harish-Chandra parameters for the signs `ε`, `η`, and let
@@ -626,7 +624,7 @@ def blockTranslate (lift : Matrix X X ℂ → S) (u : Matrix X X ℂ) (s : S) : 
 is `+1` and the weight of the lowest `K`-type is `0`; the bounds on the weights in terms of `B` are
 not used. Let `u ∈ U(X)`. For each `s` there is `t` such that the block `onBlock e` on `X` of the
 first component of `j t` is `u` times that of `j s`, while `laplaceIntegrand` and the norms of both
-noncompact parts agree at `s` and `t`. Rewritten from `IsLaplaceDatum.exists_laplaceIntegrand_eq_and_onBlock_eq`. -/
+noncompact parts agree at `s` and `t`. -/
 lemma IsLaplaceDatum.blockTranslate_spec (hj : IsLaplaceDatum l k j τ B e φ lift)
     {u : Matrix X X ℂ} (hu : u ∈ unitaryGroup X ℂ) (s : S) :
     let t := blockTranslate lift u s
@@ -660,7 +658,7 @@ lemma IsLaplaceDatum.blockTranslate_spec (hj : IsLaplaceDatum l k j τ B e φ li
       zero_add]
   · rw [map_mul, Prod.fst_mul, Subgroup.coe_mul, Units.val_mul, eq_add_of_sub_eq hs₀_fst]
     ext x y
-    simp [inclMatrix, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_apply, one_apply, sub_mul]
+    simp [Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_apply, one_apply, sub_mul]
   · rw [map_mul]
     exact norm_noncompactPart_mul_of_mem_blockDiagAlg
       (mem_blockDiagAlg_of_sub_one_eq_inclMatrix hj.sign_inl hs₀_fst) _
@@ -679,8 +677,7 @@ lemma IsLaplaceDatum.norm_snd_sq (hj : IsLaplaceDatum l k j τ B e φ lift) (s :
     congrArg Complex.re (hj.trace_eq s)]
 
 open MatrixOrder in
-/-- Translate by the adjoint of the unitary polar factor of the first block.
-Rewritten from `IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le`. -/
+/-- Translate by the adjoint of the unitary polar factor of the first block. -/
 noncomputable def polarTranslate (lift : Matrix X X ℂ → S) (e : X ⊕ Fin M ≃ n)
     (j : S →* USign ε × USign η) (s : S) : S :=
   let a := onBlock e (j s).1
@@ -694,8 +691,7 @@ in `s`; `μ` lies in `[-3 B, -B]` off `X` and `μ'` is nonnegative and, if `η` 
 most `3 B`. Let `1 ≤ B`, so that `μ` is negative off `X`, and `0 < r ≤ 1 / 6`. If the noncompact
 parts `y`, `y'` of the components of `j s` have `‖y‖² + ‖y'‖² ≤ r²`, then `laplaceIntegrand` has the
 same value at `s` and at some `t` such that both components of `subOnePair j t = j t - 1` have
-Frobenius norm at most `4 r`.
-Rewritten using `polarFactors_spec`. Rewritten from `IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le`. -/
+Frobenius norm at most `4 r`. -/
 lemma IsLaplaceDatum.polarTranslate_spec
     (hj : IsLaplaceDatum l k j τ B e φ lift) (r : ℝ) (hB : 1 ≤ B)
     (hr_pos : 0 < r) (hr_small : r ≤ 6⁻¹) (s : S)

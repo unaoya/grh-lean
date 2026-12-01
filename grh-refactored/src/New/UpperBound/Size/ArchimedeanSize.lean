@@ -1,6 +1,5 @@
 module
 
-public import New.Spanning.Unfolding.FillingAdmissible
 public import New.UpperBound.Objects.GoodProjection
 public import New.UpperBound.Objects.RowChain
 public import New.UpperBound.Size.Estimates
@@ -28,7 +27,7 @@ bound and enlarges the bound `exp B` on its values to `exp (x ^ 99 + B)` on the 
 Notions from other files:
 * `New.Data.jetSize`: the size `s_∞(j) = log j! + j log (M / Ω)` of a derivative of order `j`.
 * `New.Data.gain`: the divisibility at a prime `p` that is asked of the chain.
-* `New.LevelPlaces.LevelForm.integralForms`: the forms φ whose value φ(g) has gauge `New.weylGauge`
+* `New.LevelPlaces.LevelForm.IntegralForm`: the forms φ whose value φ(g) has gauge `New.weylGauge`
   at most 1 for every g.
 * `New.LevelPlaces.LevelForm.normSqAt`: the class sum of the squared Gram norms `New.weylNormSq` of
   the vectors σ(φ(g)).
@@ -350,18 +349,13 @@ open Finset Real LevelPlaces.LevelForm
 
 attribute [local instance low] Fintype.ofFinite
 
-lemma coe_lowerChainAtLevel_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-    (z : ↥(D.principalForms (D.spaceY 0))) :
-    ((lowerChainAtLevel ϑ z).val : AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m)) =
-      lowerChain ϑ z := rfl
-
 /-- Let `𝖦 = D.chosenGL` be the finite group `∏ GL_r(𝔽_w)` over the chosen places `w` above `p₀`,
 `p₁`, let `e₀ = D.e₀` be the good idempotent in `ℂ[𝖦]`, and let `ι = lowerChain ϑ` be the composite
 of the `m` lifts from `Y₀` to `Y_m` for the tame character `ϑ`. For `s ∈ 𝖦` and a form `z` of
 principal level on `Y₀`, the value at `g` of `ι (|𝖦| e₀ s z)` is the sum over `t ∈ 𝖦` of `|𝖦| e₀(t)`
 times the value of `ι z` at `g * firstBlockLift ϑ (t * s)`. -/
 lemma lowerChain_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-    (s : D.chosenGL) (z : ↥(D.principalForms (D.spaceY 0))) (g : Gf D.E (D.Y D.m)) :
+    (s : D.chosenGL) (z : ↥(D.PrincipalForm (D.spaceY 0))) (g : Gf D.E (D.Y D.m)) :
     (lowerChain ϑ (D.goodProjTranslate s z).val).val g =
       ∑ t : D.chosenGL, (Nat.card D.chosenGL * D.e₀.coeff t) • (lowerChain ϑ z).val
         (g * firstBlockLift ϑ (t * s)) := by
@@ -377,10 +371,10 @@ absolute value at most `1`. Let `ι = lowerChainAtLevel ϑ` be the composite of 
 Let `𝖦 = D.chosenGL` be a finite product of groups `GL_r` over residue fields and `e₀ = D.e₀` the
 central idempotent of `ℂ[𝖦]` that cuts out the good part. For `c ∈ ℂ`, `s ∈ 𝖦` and `z` of principal
 level on `Y₀`, if `c • ι z` is integral at `j`, so is `c • ι (|𝖦| e₀ s z)`. -/
-lemma goodProjTranslate_mem_integralForms {P : Parameters} {D : Data P} {l : ℕ} [Fact l.Prime]
-    (j : PadicPlace l) {ϑ : D.TameChar} {c : ℂ} {z : ↥(D.principalForms (D.spaceY 0))}
-    (h_integral : c • lowerChainAtLevel ϑ z ∈ integralForms j) (s : D.chosenGL) :
-    c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val ∈ integralForms j := by
+lemma goodProjTranslate_mem_integralForm {P : Parameters} {D : Data P} {l : ℕ} [Fact l.Prime]
+    (j : PadicPlace l) {ϑ : D.TameChar} {c : ℂ} {z : ↥(D.PrincipalForm (D.spaceY 0))}
+    (h_integral : c • lowerChainAtLevel ϑ z ∈ IntegralForm j) (s : D.chosenGL) :
+    c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val ∈ IntegralForm j := by
   -- The value at `g` is a sum of values of `c • lowerChainAtLevel ϑ z` at integral right translates
   -- of `g`, with algebraic integers as coefficients; the gauge is ultrametric.
   intro g
@@ -407,7 +401,7 @@ then the lift `φ` of `D.goodProjTranslate s z`, that is of `|𝖦| e₀ s z`, h
 of groups `GL_r` over residue fields and `e₀ = D.e₀` is the central idempotent of `ℂ[𝖦]` that cuts
 out the good part. -/
 lemma normSqAt_goodProjTranslate_le {P : Parameters} {D : Data P} {σ : ℂ ≃+* ℂ}
-    {z : ↥(D.principalForms (D.spaceY 0))} {s : D.chosenGL} {B : ℝ}
+    {z : ↥(D.PrincipalForm (D.spaceY 0))} {s : D.chosenGL} {B : ℝ}
     (hB : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g) ≤ exp B) :
     (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
       exp (D.x ^ 99 + B) := by

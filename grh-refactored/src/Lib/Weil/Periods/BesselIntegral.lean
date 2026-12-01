@@ -18,7 +18,7 @@ that map minus `Y.stringMap Y'` has degree `≥ 0`.
 
 * `New.Grading.isCocompact_ratBessel`: the adelic group `B` is compact modulo its rational points.
 * `New.Grading.besselMeasure`: the measure that integrates over `B` modulo its rational points.
-* `New.Grading.integral_besselMeasure_eq_of_mean`: such an integral is a fixed multiple of an
+* `New.Grading.integral_besselMeasure_eq_of_mean_spec`: such an integral is a fixed multiple of an
   integral over `U(X)` modulo its rational points, after averaging over the row of the unipotent
   part.
 * `New.Grading.Survives`: no unipotent twist kills the term at `w`.
@@ -183,7 +183,7 @@ lemma isCocompact_ratBessel : (Y.ratBessel.subgroupOf Y.besselGroup).IsCocompact
   have β_bessel : V.ratEmbed β ∈ Y.besselGroup := by
     have h_matrix :
         V.ratCoordMatrix (V.ratEmbed β) = ((β : GL ι E) : Matrix ι ι E).map toAdele := by
-      simp [ratEmbed, U.map, ratCoordMatrix]
+      simp [ratEmbed, ratCoordMatrix]
     rw [mem_besselGroup_iff]
     intro i k h_grade_le _
     have β_ik : ((β : GL ι E) : Matrix ι ι E) i k = (1 : Matrix ι ι E) i k :=
@@ -400,13 +400,11 @@ private lemma integral_add_sub_quotMean_eq_zero {q : Type*} [Fintype q] {F : (q 
   rw [← quotMean_translate hF, ← average_quotMeasure_eq_quotMean _ volume periodic,
     integral_sub_average]
 
-/-- The factor for descending a Bessel integral, evaluated on the constant function one.
-Rewritten from `integral_besselMeasure_eq_of_mean`. -/
+/-- The factor for descending a Bessel integral, evaluated on the constant function one. -/
 noncomputable def besselMeasureMeanFactor : ℝ :=
   Y.besselMeasure.real Set.univ / (stdSpace E X).quotMeasure.real Set.univ
 
-/-- The Bessel mean integrates with the quotient-measure ratio.
-Rewritten from `integral_besselMeasure_eq_of_mean`. -/
+/-- The Bessel mean integrates with the quotient-measure ratio. -/
 lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     let row (n : G E ε) (p : q × X) : 𝔸 E :=
@@ -513,34 +511,6 @@ lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
   obtain ⟨f_periodic, f_quotMean⟩ := f_mean (pr r)
   rw [← f_quotMean]
   exact integral_add_sub_quotMean_eq_zero f_periodic (row n)
-
-/-- Integration over `B = Y.besselGroup` modulo its rational points reduces to `U(X)`. Let `v`
-embed `q` into the basis indices of grade `1` (there is at most one, so `q` has at most one
-element), and let `row n` be the adelic vector with entry `Y.genericConst` times `(n - 1) (v j, x)`
-at `(j, x)`, for `n` in rational coordinates and `x` a basis vector of `X`. There is one constant
-`κ` such that `∫ φ = κ * ∫ M` for all `φ`, `f`, `M` with
-(a) `φ : B → ℂ` continuous and left invariant under the rational points `Y.ratBessel` of `B`;
-(b) `φ (n * a) = f a (row n)` for `n` unipotent and `a` in `U(X)`;
-(c) each `f a` continuous and periodic under the rational vectors, with mean `M a` over the
-adelic vectors modulo the rational ones;
-(d) `M` continuous and left invariant under the rational points of `U(X)`.
-HANDOFF: use `besselMeasureMeanFactor` and `integral_besselMeasure_eq_of_mean_spec`. -/
-lemma integral_besselMeasure_eq_of_mean {q : Type*} [Fintype q]
-    (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
-    let row (n : G E ε) (p : q × X) : 𝔸 E :=
-      ↑Y.genericConst * (V.ratCoordMatrix n - 1) (v p.fst) (Y.indexEquiv (.inl p.snd))
-    ∃ κ : ℂ, ∀ {φ : Y.besselGroup → ℂ} {f : G E (1 : X → ℤˣ) → (q × X → 𝔸 E) → ℂ}
-      {M : G E (1 : X → ℤˣ) → ℂ},
-      (φ_inv : (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft φ) → (φ_cont : Continuous φ) →
-      (φ_eq : ∀ (n : G E ε) (hn : n ∈ Y.unipotent) (a : G E (1 : X → ℤˣ)),
-        φ (⟨n, Y.unipotent_le_besselGroup hn⟩ * ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩) =
-          f a (row n)) →
-      (f_mean : ∀ a : G E (1 : X → ℤˣ), IsContPeriodic (ratVectors E (q × X)) (f a) ∧
-        quotMean (ratVectors E (q × X)) (f a) = M a) →
-      (M_cont : Continuous M) → (M_inv : (stdSpace E X).Γ.FixesLeft M) →
-      ∫ r : Y.besselGroup, φ r ∂Y.besselMeasure =
-        κ * ∫ a : G E (1 : X → ℤˣ), M a ∂(stdSpace E X).quotMeasure :=
-  ⟨Y.besselMeasureMeanFactor, Y.integral_besselMeasure_eq_of_mean_spec v⟩
 
 end New.Grading
 
@@ -858,7 +828,7 @@ lemma exists_agreesWithStringMap (w : Matrix ι' ι (𝔸 E)) (hw : w ∈ ratMat
   have ha_mem : a ∈ A := by simpa [A] using a_pos
   have h_entry : toAdele (((g : Matrix ι' ι' E) * w.submatrix id incl) b ⟨a, ha_mem⟩) =
       toAdele (T₀.submatrix id incl b ⟨a, ha_mem⟩) := by rw [hg]
-  simpa [mul_apply, ratCoordMatrix, ratEmbed, ← hT₀, incl, U.map] using h_entry
+  simpa [mul_apply, ratCoordMatrix, ratEmbed, ← hT₀, incl] using h_entry
 
 end New.Grading
 

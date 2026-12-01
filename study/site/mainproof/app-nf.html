@@ -133,7 +133,7 @@
 <li><p><strong>合同式</strong>：<span class="math inline">\(\theta(\pi_p z) = \theta(z)^{q_p}(1 + \pi_p H)\)</span>、<span class="math inline">\(H \in \mathcal{O}[[y]]\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean#L237"><code>thetaFrobeniusRemainder_spec</code></a>）。証明：</p>
 <ul>
 <li><p>1 から <span class="math inline">\(R(x) = \exp\bigl(q_p g(z) - g(\pi_p z)\bigr)\)</span>。指数の級数の係数は、次数 <span class="math inline">\(q_p\)</span> 未満では大きさ <span class="math inline">\(\le |\pi_p| \le p^{-1/(p-1)}\)</span>（2 より）なので、<span class="math inline">\(R(x) - 1\)</span> の係数も次数 <span class="math inline">\(q_p\)</span> 未満では <span class="math inline">\(\le |\pi_p|\)</span>。</p></li>
-<li><p><span class="math inline">\(x = z^2 + \cdots\)</span> なので、<span class="math inline">\(x^i\)</span> は <span class="math inline">\(z^{2i}\)</span> から始まり、<span class="math inline">\(\deg R &lt; q_p/2\)</span> の <span class="math inline">\(R\)</span> の係数は、<span class="math inline">\(R(x)\)</span> の次数 <span class="math inline">\(q_p\)</span> 未満の係数から三角に決まる。よって <span class="math inline">\(R - 1\)</span> の係数は <span class="math inline">\(\pi_p\)</span> で割り切れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Algebra/SeriesBounds.lean#L382"><code>norm_coeff_le_of_aeval</code></a>）。</p></li>
+<li><p><span class="math inline">\(x = z^2 + \cdots\)</span> なので、<span class="math inline">\(x^i\)</span> は <span class="math inline">\(z^{2i}\)</span> から始まり、<span class="math inline">\(\deg R &lt; q_p/2\)</span> の <span class="math inline">\(R\)</span> の係数は、<span class="math inline">\(R(x)\)</span> の次数 <span class="math inline">\(q_p\)</span> 未満の係数から三角に決まる。よって <span class="math inline">\(R - 1\)</span> の係数は <span class="math inline">\(\pi_p\)</span> で割り切れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Algebra/SeriesBounds.lean#L380"><code>norm_coeff_le_of_aeval</code></a>）。</p></li>
 <li><p><span class="math inline">\(H = \pi_p^{-1}(R - 1)(x)\)</span> は <span class="math inline">\(x\)</span> の整係数の多項式なので <span class="math inline">\(\mathcal{O}[[y]]\)</span> に入る。</p></li>
 </ul>
 <p>つまり、次数の低い多項式なので、<span class="math inline">\(q_p\)</span> 未満の次数で確かめれば足りる。</p></li>
@@ -270,7 +270,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(d \equiv 7 \pmod 8\)</span></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean#L401"><code>QuadField.chiK_two</code></a>（<span class="math inline">\(2\)</span> は分解する）だけ</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean#L400"><code>QuadField.chiK_two</code></a>（<span class="math inline">\(2\)</span> は分解する）だけ</td>
 <td style="text-align: left;">分解しない <span class="math inline">\(p\)</span> は奇数。形式群の高さの評価と第 1 段の平均にも同じ道で届く</td>
 </tr>
 <tr class="odd">

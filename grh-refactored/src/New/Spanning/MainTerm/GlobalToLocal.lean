@@ -500,7 +500,7 @@ lemma toPlaces_translateByClassReps_weylElem_mul {σ : (S.ratMiddle E).G} {p : �
   congr 1
   -- The name `q` keeps `simp` from unfolding the units on the right.
   ext : 3
-  simp [toPlaces, U.map, weylElem, weylOn, apply_ite (evalPlaces T), -star_algebraMap_finAdele,
+  simp [toPlaces, weylElem, weylOn, apply_ite (evalPlaces T), -star_algebraMap_finAdele,
     -Units.val_inv_eq_inv_val]
   rfl
 
@@ -562,7 +562,7 @@ theorem IsFillingData.psi_simpleRootSum_eq_unipotentChar [hF : S.IsFillingData T
     mul_mem hM_inv.out (sum_mem fun _ _ ↦ h_off.isIntMatrix _ _)
   calc
     _ = S.charOnPlaces T (evalPlaces T (S.ideleM⁻¹.val * simpleRootSum x)) := by
-      simp [hF.levelUnit_eq, hF.psi_eq, simpleRootSum, toPlaces, U.map]
+      simp [hF.levelUnit_eq, hF.psi_eq, simpleRootSum, toPlaces]
     _ = _ := S.charOnPlaces_evalPlaces T h_int
 
 /-- Let `F` be a filling datum at `T` (`hF`): a large lattice datum on the completions at `T` whose
@@ -751,8 +751,7 @@ lemma IsFillingData.mem_termsOver_iff [hF : S.IsFillingData T F]
         (inv_mem (mem_latticeStabilizer_iff.1 k.2).2)).1 (P.unitaryLevel_le_unitaryLevel_one h)⟩
     exact ⟨⟨_, h_int⟩, ((hF.reduction_eq_iff k ⟨_, h_int⟩).2 h).symm, rfl⟩
 
-/-- Lift the local coset using the finite adelic congruence approximation.
-Rewritten from `New.Filling.IsFillingData.exists_injective_mem_besselU_and_isIntegralOff`. -/
+/-- Lift the local coset using the finite adelic congruence approximation. -/
 noncomputable def IsFillingData.integralOffCosetRepresentative {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) (w : F.UnipotentCosets) : S.G E :=
   classUnipotentApprox basis c ((S.integralOffLift_spec w.out.val).2.2.1 w.out.2)
@@ -764,8 +763,7 @@ the group of block upper unitriangular isometries, and put `K(M) = F.congruenceS
 `𝖴_c(M) = S.classUnipotent c`. The translate `S.translateByClassReps c c u = h_c⁻¹ u h_c`, read at
 `T`, matches the cosets `u 𝖴_c(M)` of the points `u` of 𝖴 over `E` whose translate is integral off
 `T` with the cosets of `𝖴 ∩ K(M)` in 𝖴 at `T`. This is stated by a list `r` of rational
-representatives, one for each coset at `T`.
-Rewritten from `New.Filling.IsFillingData.exists_injective_mem_besselU_and_isIntegralOff`. -/
+representatives, one for each coset at `T`. -/
 lemma IsFillingData.integralOffCosetRepresentative_spec [hF : S.IsFillingData T F]
     [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) :

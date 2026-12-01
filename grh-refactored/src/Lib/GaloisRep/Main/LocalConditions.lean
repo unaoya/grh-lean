@@ -2,7 +2,7 @@ module
 
 public import Lib.GaloisRep.Main.Defs
 public import Lib.PadicHodge.Crystalline.HodgeTateJumps
-public import Lib.PadicHodge.Crystalline.Regularity
+public import Lib.PadicHodge.CrystallineRegularity.Regularity
 public import Lib.Shimura.HeckeTower.HeckeData
 
 /-!

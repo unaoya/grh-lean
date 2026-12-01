@@ -380,8 +380,7 @@ theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_
   gcongr with z
   exact φ_enorm_le z
 
-/-- The representative of the translated point under the two frame fixers.
-Rewritten from `New.Filling.exists_isNearRepresentative_of_besselKernel_ne_zero`. -/
+/-- The representative of the translated point under the two frame fixers. -/
 noncomputable def nearRepresentativeOfTranslate (c c' : S.Classes) (γ u : S.G E) : S.G E :=
   (DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent₀ c') (γ * u⁻¹)).out
 
@@ -761,7 +760,7 @@ Let `T ⊆ Γ*` be stable under the rational unipotent group on both sides, and 
 and a reduction `s`. The norm of the cut block is at most the covolume `unipotentCovolume` times the
 sum of the sizes of the near representatives. These are the terms of `T` over the block that are
 near, are the chosen element of their orbit `U⁰_c γ U⁰_c'` and have a cell rank `j ≤ ϱ + 1`,
-provided `s` agrees; otherwise there are none. Rewritten for the finite minimum definition of cell rank. -/
+provided `s` agrees; otherwise there are none. -/
 theorem enorm_amplitudeSum_le_tsum_termSize (hT : S.IsStable T) (h_sub : T ⊆ S.remainingTerms)
     (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ≤

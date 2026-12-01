@@ -378,7 +378,7 @@ lemma inclMatrix_mulVec_flatChart_eq_heisenbergElem_mulVec (a : Fin 𝔰.ϱ) (t 
       inclMatrix A (floorIndexEnum a) *ᵥ (![x, y] ⊕ᵥ w) =
         Pi.single (eStar a) y + inclMatrix A Subtype.val *ᵥ w + x • Pi.single (.inl a) 1 := by
     ext i
-    simp [floorIndexEnum, inclMatrix, mulVec_apply_eq_sum, Pi.single_apply, Matrix.one_apply,
+    simp [floorIndexEnum, mulVec_apply_eq_sum, Pi.single_apply, Matrix.one_apply,
       add_comm, add_assoc]
     -- the two sums differ only in their `Fintype` instances
     congr!

@@ -45,8 +45,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {τ : Type}
 
 /-! ### The discriminant of `L¹` -/
 
-/-- The remaining columns of the basis of the orthogonal complement of the first lift columns.
-Rewritten from `New.Filling.IsOrthogonalLift.exists_basis_orthogonal`. -/
+/-- The remaining columns of the basis of the orthogonal complement of the first lift columns. -/
 noncomputable def orthogonalBasisRemainder (x : Matrix 𝔰.BesselIndex (IndexNotBelow j) E) :
     Matrix 𝔰.BesselIndex
       (Fin (Module.finrank E ↥((xᴴ * S.ratGram).mulVecLin.ker ⊓
@@ -173,8 +172,7 @@ lemma classCoord_mul_listPair :
     S.classCoord c * finAdeleMatrix (listPair j γ) = listPair j (S.translateByClassReps c c' γ) :=
   Matrix.ext fun x _ ↦ congrFun₂ classCoord_mul_isotropicFramePair x _
 
-/-- Correct the lifted columns by the component along the isotropic subspace.
-Rewritten from `New.Filling.IsOrthogonalLift.exists_mul_classOf_eq_and_linkMatrix_mul_eq`. -/
+/-- Correct the lifted columns by the component along the isotropic subspace. -/
 noncomputable def orthogonalLiftCorrection [DecidableEq τ]
     (a : GL (IndexNotBelow j) (𝔸f E)) (l : Matrix (IndexNotBelow j) 𝔰.BesselIndex (𝔸f E))
     (t : Matrix 𝔰.BesselIndex τ (𝔸f E)) : Matrix (IndexNotBelow j ⊕ τ) τ (𝔸f E) :=
@@ -813,8 +811,7 @@ and let `m` have integral entries. Column `a` of `P` holds the products of `e_a`
 `k e₁, …, k e_ϱ, k z`; let `L` be the lattice spanned by the columns. Then some invertible integral
 `B` has `P m x ∈ M L` for each of its columns `x`, and `genIndex (det B)`, the index of its lattice
 in the integral vectors, is at most `M ^ (2 i f)`. Here `M = S.M` is the level, `i = min ϱ j` and
-`f` is the number of infinite places.
-Rewritten from `New.Filling.exists_basis_mulVec_mem_ideleM_smul` using `finiteIndexBasis`. -/
+`f` is the number of infinite places. -/
 lemma exists_basis_mulVec_mem_ideleM_smul {s : S.ResidueGL} (hγ : γ ∈ S.termsOver c s c')
     (hj : S.HasCellRank j γ) {m : Matrix (Fin 𝔰.ϱ) τ (𝔸f E)} (hm : IsIntMatrix (Ô E) m) :
     let P : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) (𝔸f E) :=

@@ -4,7 +4,7 @@ public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import Lib.Weil.Construction.FourierInversion
+public import Lib.Weil.ThetaExpansions.FourierInversion
 public import New.Derivatives.FormalGroup.CMCurve
 public import New.Foundation.Fields.WeilData
 public import New.Derivatives.Vacuum.AdelicRepresentatives

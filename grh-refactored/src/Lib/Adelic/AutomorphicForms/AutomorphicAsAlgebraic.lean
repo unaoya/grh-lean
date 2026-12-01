@@ -204,7 +204,7 @@ lemma isForm_ofAlgForm [hV : V.IsStd] (h : IsHCParam (n := n) κ e l) (ψ : AlgF
   induction hV
   have h_aut : (stdSpace E n).IsAutomorphic (ofAlgForm l 1 ψ) :=
     (stdSpace E n).isAutomorphic_algFormCoeff ψ
-  have h_rapid := (h_aut.mem_rapidFunctions fun _ _ ↦ rfl).2
+  have h_rapid := (h_aut.mem_rapidAutomorphicForm fun _ _ ↦ rfl).2
   refine ⟨h_aut, ⟨_, h_rapid.norm_le_formSupNorm⟩, fun _ ↦ funext fun g ↦ ?_⟩
   rw [realConv_typeKernel h h_aut.continuous, toAlgFormFun_ofAlgForm h, algFormCoeff_apply]
 

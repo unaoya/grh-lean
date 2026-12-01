@@ -1,7 +1,7 @@
 module
 
 public import New.UpperBound.Objects.LiftChains
-public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
 
 /-! # The ideal of the chosen places -/
 

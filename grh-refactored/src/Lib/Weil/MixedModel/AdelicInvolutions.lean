@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Lib.Weil.Construction.WeilData
 
 /-! # Conjugation on semilocal adelic components -/

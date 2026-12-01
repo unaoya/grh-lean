@@ -459,12 +459,11 @@ lemma continuous_lineLevi : Continuous (lineLevi X) := by
 
 end
 
-/-- The idele parameter of the line Levi factor is the inverse determinant of the frame action.
-Rewritten from `New.Exchange.exists_eq_radicalElement_mul_lineLevi_mul`. -/
+/-- The idele parameter of the line Levi factor is the inverse determinant of the frame action. -/
 def lineLeviIdele (a : GL Unit (𝔸 E)) : (𝔸 E)ˣ := a.det⁻¹
 
 /-- The line Iwasawa factors, in splitting coordinates after right translation by a supplied
-compact factor. Rewritten from `New.Exchange.exists_eq_radicalElement_mul_lineLevi_mul`. -/
+compact factor. -/
 lemma eq_radicalElement_mul_lineLevi_mul_of_frame {g : G E t'} (κ : maxCompact E t')
     {a : GL Unit (𝔸 E)} (h : X.ActsOnFrame (g * κ) a.val) :
     g = X.radicalElement (X.frameRadicalColumn (g * κ) a.val)
@@ -492,13 +491,12 @@ lemma lineLevi_mem_lineStabilizer {u : (𝔸 E)ˣ} (hu : u ∈ principalAdeleUni
     ⟨by simpa only [h_levi] using X.levi_mem_Gamma _ hg₀, ξ⁻¹, X.actsOnFrame_levi _ g₀⟩
 
 /-- The inverse of the smaller Levi block is the unitary factor that cancels the rational
-stabilizer's action. Rewritten from `New.Exchange.exists_radicalElement_eq_mul_lineLevi`. -/
+stabilizer's action. -/
 def lineLeviCorrection {g : G E t'} {ξ : Eˣ}
     (hξ : X.ActsOnFrame g (scalar Unit (toAdele ξ.val))) : G E t :=
   (X.frameLeviElement hξ)⁻¹
 
-/-- The Levi correction is rational and multiplication by it gives the computed radical element.
-Rewritten from `New.Exchange.exists_radicalElement_eq_mul_lineLevi`. -/
+/-- The Levi correction is rational and multiplication by it gives the computed radical element. -/
 lemma radicalElement_eq_mul_lineLevi_of_frame {g : G E t'} (hg : g ∈ V'.Γ) {ξ : Eˣ}
     (hξ : X.ActsOnFrame g (scalar Unit (toAdele ξ.val))) :
     let a : GL Unit (𝔸 E) := .scalar Unit (ξ.map toAdele.toMonoidHom)
@@ -537,16 +535,14 @@ lemma isCocompact_lineStabilizer_subgroupOf :
     (mem_lineStabilizer_iff X _).2 ⟨hγ, 1, by simp [actsOnFrame_radicalElement, ActsOnFrame]⟩
   exact ⟨⟨_, radicalElement_mem_radicalSubgroup X y z⟩, h_stab, hγK⟩
 
-/-- The line-stabilizer measure factor read from a Haar test function.
-Rewritten from `exists_integral_lineStabilizer`. -/
+/-- The line-stabilizer measure factor read from a Haar test function. -/
 noncomputable def lineStabilizerMeasureFactor (f₀ : G E t' → ENNReal) : ℝ :=
   integralMeasureScaleFactor
     (iwasawaMeasureScale volume (haar.prod volume) (haar : Measure (maxCompact E t'))
       (radicalHaar X) (lineLevi X) f₀)
     (((lineStabilizer X).subgroupOf (radicalSubgroup X)).quotMeasure (radicalHaar X) .univ)
 
-/-- Iwasawa unfolding with the measure factor evaluated on a supplied Haar test function.
-Rewritten from `exists_integral_lineStabilizer`. -/
+/-- Iwasawa unfolding with the measure factor evaluated on a supplied Haar test function. -/
 lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measurable f₀)
     (h₀ : (∫⁻ g, f₀ g ∂volume) ≠ 0) (h_top : (∫⁻ g, f₀ g ∂volume) ≠ ⊤) :
     let c := lineStabilizerMeasureFactor X f₀;
@@ -604,8 +600,7 @@ lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measu
   exact h_rad x y h
 
 omit [WeilData E] in
-/-- The indicator of a compact identity neighborhood has finite nonzero Haar integral.
-Rewritten from `New.Exchange.exists_integral_lineStabilizer`. -/
+/-- The indicator of a compact identity neighborhood has finite nonzero Haar integral. -/
 lemma lineStabilizerTestIndicator_spec (C : Set (G E t')) (hC : IsCompact C)
     (hC_nhds : C ∈ nhds 1) :
     let f := C.indicator (1 : G E t' → ENNReal)
@@ -619,8 +614,7 @@ lemma lineStabilizerTestIndicator_spec (C : Set (G E t')) (hC : IsCompact C)
     h_int.trans_ne hC.measure_ne_top⟩
 
 omit [WeilData E] in
-/-- A compact identity neighborhood supplies a Haar test with finite nonzero integral.
-Rewritten from `New.Exchange.exists_integral_lineStabilizer`. -/
+/-- A compact identity neighborhood supplies a Haar test with finite nonzero integral. -/
 lemma exists_lineStabilizerTest :
     ∃ f : G E t' → ENNReal, Measurable f ∧ (∫⁻ g, f g) ≠ 0 ∧ (∫⁻ g, f g) ≠ ⊤ := by
   obtain ⟨C, hC, h_nhds⟩ := exists_compact_mem_nhds (1 : G E t')
@@ -739,8 +733,7 @@ of the theta values of `lineTerm A X true ξ` at `F (lineLevi X (u, h) κ)`, whi
 vectors `ξ • X.k` that span the isotropic line of `X`. If the term `constTermAt A` of the zero
 vector vanishes and `Θ` is integrable, then the integral of the sum of the terms of all rational
 vectors, over the group of `V'` modulo its rational points, is `c` times the integral of `Θ`, where
-`c ≠ 0` depends only on the splittings `A` and `X`.
-Rewritten from `New.Exchange.exists_unfold_constant_term`. -/
+`c ≠ 0` depends only on the splittings `A` and `X`. -/
 lemma unfold_constant_term_of_test (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀)
     (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
     let c := lineStabilizerMeasureFactor X f₀

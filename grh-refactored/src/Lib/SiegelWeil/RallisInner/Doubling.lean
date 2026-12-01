@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Construction.WeilMatrixCoefficients
+public import Lib.Weil.DualPair.WeilMatrixCoefficients
 public import Lib.SiegelWeil.Formula.WeilRange
 public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
 
@@ -62,8 +62,7 @@ variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Decidable
 
 /-- The phase `c` of modulus one with `θ (c • conj f) = conj (θ f)` for all data `f` on
 `Hom(S, T)`, where `conj f = negSource.map f` is the transport of `f` to `Hom(S⁻, T)`; see
-`thetaNegSourcePhase_spec` and `theta_negSourceFactor_smul`.
-Rewritten from `negSourceFactor`. -/
+`thetaNegSourcePhase_spec` and `theta_negSourceFactor_smul`. -/
 def negSourceFactor (S : Space E n s) (T : Space E m t) : ℂ := thetaNegSourcePhase S T
 
 /-- The theta functional of `S⁻, T` at the transport of `f`, multiplied by `negSourceFactor S T`,
@@ -528,13 +527,13 @@ open ContinuousLinearMap Continuous in
 /-- The inner product formula before the choice of a sharp datum. Let `2 n < m` for the ranks of
 `S`, `T`, let `f` be clean (`IsClean`) and `f'` any datum (by default `f`); `a`, `b` are the
 characters that twist the Weil representation `ω`. For automorphic `y`, `y'` of rapid decay
-(`rapidFunctions`), the Petersson product of the theta lifts `⟨Θ_{f'} y', Θ_f y⟩` (`lift`,
+(`RapidAutomorphicForm`), the Petersson product of the theta lifts `⟨Θ_{f'} y', Θ_f y⟩` (`lift`,
 `petersson`) is the volume of `[U(T)]` times `∫ ⟨f', ω(g) f⟩ ⟨y', R(g) y⟩ dg` over the adelic
 points of `U(S)`, with `⟨f', ω(g) f⟩ = weilMatrixCoeff b f f' g` and `R` the right translation,
 and this integral converges absolutely. -/
 theorem inner_product_formula (h_rank : 2 * card n < card m) (a b : AutChar E)
-    {f : 𝒮 (S.hom T)} (hf : IsClean f) {y y' : G E s → ℂ} (hy : y ∈ S.rapidFunctions)
-    (hy' : y' ∈ S.rapidFunctions) (f' : 𝒮 (S.hom T) := f) :
+    {f : 𝒮 (S.hom T)} (hf : IsClean f) {y y' : G E s → ℂ} (hy : y ∈ S.RapidAutomorphicForm)
+    (hy' : y' ∈ S.RapidAutomorphicForm) (f' : 𝒮 (S.hom T) := f) :
     let k (g : G E s) : ℂ :=
       weilMatrixCoeff b f f' g * S.petersson y' (rightRegular ℂ (G E s) ℂ g y)
     Integrable k ∧

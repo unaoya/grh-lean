@@ -171,13 +171,12 @@ lemma localChar_det (ξ : HeckeChar E) (k : ℤ) (g : Gf E n) :
       simp [t, h_coe, Real.sqrt_prod, ideleAbs_locFullIdele, prod_zpow, prod_mul_distrib]
     _ = _ := by rw [detOn_eq_prod, ← P.prod_coe_sort]
 
-/-- The finite adelic unitary element obtained by extending the specified local components.
-Rewritten from `New.Exchange.SplitTameChar.exists_atPlaces_eq`. -/
+/-- The finite adelic unitary element obtained by extending the specified local components. -/
 def SplitTameChar.ofRamifiedPlaces (g : GL n (LocProd 𝔠.ramifiedPlaces)) : Gf E n :=
   ofSplitPlaces 𝔠.star_notMem (fun w ↦ g.map (Pi.evalRingHom _ w))
 
 /-- The extension is supported at the ramified places and their conjugates and has the given
-components. Rewritten from `New.Exchange.SplitTameChar.exists_atPlaces_eq`. -/
+components. -/
 lemma SplitTameChar.ofRamifiedPlaces_spec (g : GL n (LocProd 𝔠.ramifiedPlaces)) :
     𝔠.ofRamifiedPlaces g ∈ supportedOn n 𝔠.ramifiedPlaces ∧
       atPlaces 𝔠.ramifiedPlaces (𝔠.ofRamifiedPlaces g) = g := by
@@ -421,13 +420,11 @@ lemma SplitTameChar.invOnUnits_mul_finPart_div_star_eq_one {u : (𝔸f E)ˣ}
   -- `star u⁻¹ * star u = 1`, and `χ (u_S) ≠ 0` since `u_S` is a unit.
   simp [mul_assoc, ← map_mul, ← star_mul, MulChar.apply_eq_zero_iff, IsUnit.map]
 
-/-- The conjugated idele of the chosen uniformisers at the ramified places.
-Rewritten from `New.Exchange.exists_idele_star_eq_uniformizer`. -/
+/-- The conjugated idele of the chosen uniformisers at the ramified places. -/
 def ramifiedUniformizerIdele : (𝔸f E)ˣ :=
   star (∏ i : 𝔠.ramifiedPlaces, locIdele _ (uniformizer i))
 
-/-- The support, local components, and norm of the conjugated uniformiser idele.
-Rewritten from `New.Exchange.exists_idele_star_eq_uniformizer`. -/
+/-- The support, local components, and norm of the conjugated uniformiser idele. -/
 lemma ramifiedUniformizerIdele_spec :
     let c := ramifiedUniformizerIdele 𝔠
     (∀ v : FinPlace E, star v ∉ 𝔠.ramifiedPlaces → c.val v = 1) ∧

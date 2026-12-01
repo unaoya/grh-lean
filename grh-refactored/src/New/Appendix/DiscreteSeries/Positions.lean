@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Adelic.HermitianIsometries.WittTheorem
 public import New.Appendix.DiscreteSeries.SteepParameters
 
 /-!
@@ -141,8 +141,8 @@ lemma formAdjoint_inclMatrix [Fintype X] [DecidableEq X] {τ : X → n} (hτ : �
     formAdjoint ε 1 (inclMatrix ℂ τ) = (inclMatrix ℂ τ)ᴴ := by
   ext x i
   rcases eq_or_ne i (τ x) with rfl | hi
-  · simp [formAdjoint, signMatrix, inclMatrix, one_apply, hτ]
-  · simp [formAdjoint, signMatrix, inclMatrix, one_apply, hi, hi.symm]
+  · simp [formAdjoint, signMatrix, one_apply, hτ]
+  · simp [formAdjoint, signMatrix, one_apply, hi]
 
 end Adjoint
 
@@ -174,8 +174,8 @@ lemma orthogonal_initCols (hP : IsPosition ε η d v i₀) : vᴴ * signMatrix �
 lemma initCols_isotropic (hP : IsPosition ε η d v i₀) : (initCols v)ᴴ * signMatrix ε * v = 0 :=
   Matrix.ext fun a b ↦ hP.gram_eq_zero a.castSucc b (Or.inl a.castSucc_ne_last)
 
-/-- Coordinates along the columns of `v` after projecting away from the image of `i₀`.
-Rewritten using the ordinary positive Hermitian Gram matrix of the columns. -/
+/-- The coordinate map `(vᴴ * v)⁻¹ * vᴴ * (1 - i₀ * formAdjoint ε η i₀)` projects away from the
+image of `i₀` and reads coordinates along the columns of `v`. -/
 def flagCoordinates (ε : n → ℤˣ) (η : m → ℤˣ) (v : Matrix n (Fin (d + 1)) ℂ)
     (i₀ : Matrix n m ℂ) : Matrix (Fin (d + 1)) n ℂ :=
   ((vᴴ * v)⁻¹ * vᴴ) * (1 - i₀ * formAdjoint ε η i₀)
@@ -197,7 +197,8 @@ lemma flagCoordinates_spec (hP : IsPosition ε η d v i₀) :
 def initFlagCoordinates (ε : n → ℤˣ) (η : m → ℤˣ) (v : Matrix n (Fin (d + 1)) ℂ)
     (i₀ : Matrix n m ℂ) := (flagCoordinates ε η v i₀).submatrix Fin.castSucc id
 
-/-- Rewritten for the explicit initial rows of the coordinate map. -/
+/-- The initial coordinate rows vanish on `i₀` and satisfy
+ `initFlagCoordinates ε η v i₀ * initCols v = 1`. -/
 lemma initFlagCoordinates_spec (hP : IsPosition ε η d v i₀) :
     initFlagCoordinates ε η v i₀ * i₀ = 0 ∧ initFlagCoordinates ε η v i₀ * initCols v = 1 := by
   obtain ⟨h₀, h₁⟩ := hP.flagCoordinates_spec
@@ -209,7 +210,8 @@ lemma initFlagCoordinates_spec (hP : IsPosition ε η d v i₀) :
 def positionCoordinates (ε : n → ℤˣ) (η : m → ℤˣ) (v : Matrix n (Fin (d + 1)) ℂ)
     (i₀ : Matrix n m ℂ) := fromRows (formAdjoint ε η i₀) (flagCoordinates ε η v i₀)
 
-/-- Rewritten with the explicit left inverse of the concatenated matrix. -/
+/-- The position coordinates are a left inverse of `fromCols i₀ v`, so
+ `positionCoordinates ε η v i₀ * fromCols i₀ v = 1`. -/
 lemma positionCoordinates_mul (hP : IsPosition ε η d v i₀) :
     positionCoordinates ε η v i₀ * fromCols i₀ v = 1 := by
   simp [positionCoordinates, hP.formAdjoint_mul_self, hP.formAdjoint_mul_vec,
@@ -220,7 +222,7 @@ lemma positionCoordinates_mul (hP : IsPosition ε η d v i₀) :
 that of `v_{j₀}` with itself, which is `±1`, and `i₀` is an isometry into their orthogonal
 complement. Let `A` be the span of `v₁, …, v_{j₀ - 1}`, the columns of `initCols v`. If the columns
 of `M` are orthogonal to `A`, then they are linear combinations, with coefficient matrix `T`, of
-the columns of `i₀` and of `v`. Rewritten with their explicit coordinates. -/
+the columns of `i₀` and of `v`. -/
 lemma eq_of_orthogonal (hP : IsPosition ε η d v i₀) {p : Type} {M : Matrix n p ℂ}
     (hM : (initCols v)ᴴ * signMatrix ε * M = 0) :
     M = fromCols i₀ v * (positionCoordinates ε η v i₀ * M) := by
@@ -270,8 +272,7 @@ lemma eq_of_orthogonal (hP : IsPosition ε η d v i₀) {p : Type} {M : Matrix n
 span of the `v_j` into `A`, the span of the first `j₀ - 1` of them (the columns of `initCols v`),
 with matrix `N`, and let it act by `Y'` on the image of `i₀` modulo `A` (`InducesOn`). If `M`
 vanishes on `A` and has its image in the orthogonal complement of `A`, then
-`tr M Y = tr (i₀† M i₀) Y'`, with `i₀†` the adjoint for the two forms.
-Rewritten using the explicit position coordinates. -/
+`tr M Y = tr (i₀† M i₀) Y'`, with `i₀†` the adjoint for the two forms. -/
 lemma trace_mul_eq_of_mul_initCols_eq_zero (hP : IsPosition ε η d v i₀) {M Y : Matrix n n ℂ}
     {Y' : Matrix m m ℂ} {N : Matrix (Fin d) (Fin (d + 1)) ℂ} (hN : Y * v = initCols v * N)
     (hY' : InducesOn d v i₀ Y Y') (h_ker : M * initCols v = 0)
@@ -306,8 +307,7 @@ adjoint for the two forms, and let `μ` be self-adjoint and send each `v_j`, for
 `Y` act by `Y'` on the image of `i₀` modulo `A` (`InducesOn`). Then
 `tr μ Y = tr (i₀† μ i₀) Y' + ∑ N j (t j) + conj (∑ N' j (t j))`. The terms come from a split of
 `μ` into a self-adjoint rest that vanishes on `A`, its part `μ₁` on `A`, and the adjoint of
-`μ₁`.
-Rewritten using the explicit position coordinates. -/
+`μ₁`. -/
 lemma trace_mul_eq_trace_add_sum_of_inducesOn (hP : IsPosition ε η d v i₀) {μ Y : Matrix n n ℂ}
     {Y' : Matrix m m ℂ} {t : Fin d → Fin (d + 1)} {N N' : Matrix (Fin d) (Fin (d + 1)) ℂ}
     (hμ : formAdjoint ε ε μ = μ) (ht : μ * initCols v = v.submatrix id t)
@@ -362,8 +362,7 @@ lemma trace_mul_eq_trace_add_sum_of_inducesOn (hP : IsPosition ε η d v i₀) {
 /-- Let `(v, i₀)` be a position (`IsPosition`); only the independence of the columns
 `v₁, …, v_{j₀}` of `v`, where `j₀ = d + 1`, matters here. Let `Y` lower their flag
 (`LowersFlag`): it sends `v₁` to `0` and each `v_{j + 1}` into the span of `v₁, …, v_j`. Then the
-sum `σ` of the coefficients of `v_j` in `Y v_{j + 1}` is determined by `Y`.
-Rewritten using the explicit position coordinates. -/
+sum `σ` of the coefficients of `v_j` in `Y v_{j + 1}` is determined by `Y`. -/
 lemma lowersFlag_unique (hP : IsPosition ε η d v i₀) {Y : Matrix n n ℂ} {σ σ' : ℂ}
     (hσ : LowersFlag d v Y σ) (hσ' : LowersFlag d v Y σ') : σ = σ' := by
   obtain ⟨N, -, hN, rfl⟩ := hσ

@@ -54,8 +54,7 @@ private lemma residueAddChar_factorsThrough [CommRing F] {O : Subring F} {π : O
   exact eq_of_div_eq_one <| by
     simpa [mul_sub, map_sub_eq_div] using (hψ _).mpr h_mem 1 O.one_mem
 
-/-- Evaluate the residue character with a specified lift of each residue class.
-Rewritten from `New.exists_isPrimitive_apply_eq_of_surjective`. -/
+/-- Evaluate the residue character with a specified lift of each residue class. -/
 def residueAddCharOfSection [CommRing F] {O : Subring F} {π : O →+* R} {g : F}
     {ψ : AddChar F ℂ} (lift : R → O) (h_lift : RightInverse lift π)
     (hπ_ker : ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
@@ -178,8 +177,7 @@ lemma Exchange.matrixFourier_matrixFourier (hψ : ψ.IsPrimitive) (f : Matrix N 
         simp [h_inner, add_eq_zero_iff_eq_neg]
     _ = f (-y) * Fintype.card (Matrix a N R) := by simp
 
-/-- Coefficients of the character expansion on matrices, given by normalized Fourier inversion.
-Rewritten from `New.exists_sum_smul_addChar_trace_eq`. -/
+/-- Coefficients of the character expansion on matrices, given by normalized Fourier inversion. -/
 noncomputable def matrixFourierCoefficients (ψ : AddChar R ℂ) (f : Matrix N a R → ℂ) :
     Matrix a N R → ℂ :=
   Exchange.matrixFourier ψ fun t ↦ f (-t) / card (Matrix a N R)
@@ -265,8 +263,7 @@ lemma Exchange.matrixFourier_eq_and_star_mul_eq (hψ : ψ.IsPrimitive) (hχ : Is
       S 1 * Fintype.card (Matrix a a R) :=
   ⟨matrixFourier_eq_inv_det_mul hχ S hS, star_matrixFourier_det_mul hψ hχ S hS⟩
 
-/-- The matrix Gauss constant is the Fourier transform of `χ ∘ det` at the identity.
-Rewritten from `New.Exchange.exists_matrixFourier_eq_mul_inv_det`. -/
+/-- The matrix Gauss constant is the Fourier transform of `χ ∘ det` at the identity. -/
 noncomputable def Exchange.matrixGaussConstant (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
   matrixFourier ψ (fun u : Matrix a a R ↦ χ u.det) 1
 

@@ -90,14 +90,12 @@ def mainSummandFitsWeight (D : Data P) (J : (D.E →+* ℂ) → Multiset ℤ) (j
     |cmSign σ * u + D.liftWeight j (NumberField.InfinitePlace.mk σ)| ≤ D.t
 
 open Classical in
-/-- The least lift index in the allowed range with the required jumps.
-Rewritten from `New.Selmer.IsMainSummandWeights.low_or_high`. -/
+/-- The least lift index in the allowed range with the required jumps. -/
 noncomputable def mainSummandWeightIndex (D : Data P) (J : (D.E →+* ℂ) → Multiset ℤ) : ℕ :=
   let indices := (Finset.range (D.m + 1)).filter (mainSummandFitsWeight D J)
   if h : indices.Nonempty then indices.min' h else 0
 
-/-- A compatible lift index suffices for the least compatible index to have the required jumps.
-Rewritten from `New.Selmer.IsMainSummandWeights.low_or_high`. -/
+/-- A compatible lift index suffices for the least compatible index to have the required jumps. -/
 lemma mainSummandWeightIndex_spec {D : Data P} {J : (D.E →+* ℂ) → Multiset ℤ} {j : ℕ}
     (hj : j ≤ D.m) (hJ : mainSummandFitsWeight D J j) :
     mainSummandWeightIndex D J ≤ D.m ∧ mainSummandFitsWeight D J (mainSummandWeightIndex D J) := by
@@ -119,8 +117,7 @@ structure IsMainSummandWeights (r t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ
   t_le : t ≤ D.t
   /-- For one `j ≤ m`, each jump `u` at an embedding `σ` is low, `Δ / 4 ≤ |u| ≤ 2 m Δ` with
   `Δ = D.gap = 2 halfGap`, or high: within `D.t` of `-w_j(σ)` if `σ` is in the CM type, of `w_j(σ)`
-  otherwise.
-  Rewritten from `New.Selmer.IsMainSummandWeights.low_or_high`. -/
+  otherwise. -/
   weightIndex_spec : mainSummandWeightIndex D J ≤ D.m ∧
     mainSummandFitsWeight D J (mainSummandWeightIndex D J)
   /-- At most `r m / k` jumps `u` at `σ` are small: `|u| ≤ 2 halfGap²`. -/
@@ -412,8 +409,7 @@ lemma mem_ribetCocycles {a : O} {c : G → d → QuotSpan a} :
         linearCombination O (fun (g : G) (x : X) ↦ u x g - 1) θ = 0 → linearCombination O c θ = 0 :=
   and_congr_left' mem_obeying_cocycleRelations
 
-/-- The Artin–Rees lemma supplies a stabilization index for the matrix differences.
-Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+/-- The Artin–Rees lemma supplies a stabilization index for the matrix differences. -/
 lemma exists_graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) :
     let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
     ∃ k : ℕ, ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
@@ -424,12 +420,11 @@ lemma exists_graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) :
 
 open Classical in
 /-- The least stabilization index for the Artin–Rees intersections with the span of the
-differences `u g - 1`. Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+differences `u g - 1`. -/
 noncomputable def ribetCocycles.graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) : ℕ :=
   Nat.find (exists_graphStabilizationIndex u a)
 
-/-- Artin–Rees stabilization at the least index.
-Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+/-- Artin–Rees stabilization at the least index. -/
 lemma ribetCocycles.graphStabilizationIndex_spec [Finite X] [IsNoetherianRing O] (a : O) :
     let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
     let k := graphStabilizationIndex u a
@@ -439,15 +434,14 @@ lemma ribetCocycles.graphStabilizationIndex_spec [Finite X] [IsNoetherianRing O]
   exact Nat.find_spec (exists_graphStabilizationIndex u a)
 
 /-- The graph map takes a formal linear combination of group elements and adds the prescribed
-multiple of a matrix family. Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+multiple of a matrix family. -/
 noncomputable def ribetCocycles.graphMap (a : O) (e : ℕ) (c : G → d → QuotSpan a) :
     (G →₀ O) × (X → Matrix σ σ O) →ₗ[O] (X → Matrix σ σ O) × (d → QuotSpan a) :=
   let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
   let C : (G →₀ O) →ₗ[O] d → QuotSpan a := linearCombination O c
   (L.prod C).coprod (a ^ e • inl O (X → Matrix σ σ O) (d → QuotSpan a))
 
-/-- The image of the graph map is stable under the product representation.
-Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+/-- The image of the graph map is stable under the product representation. -/
 noncomputable def ribetCocycles.graphSubrepresentation {a : O} (e : ℕ) {c : G → d → QuotSpan a}
     (hc : c ∈ ribetCocycles u ρ a) :
     Subrepresentation ((actionRep O (X → Matrix σ σ O) (MonoidHom.pi u)).prod
@@ -465,8 +459,7 @@ noncomputable def ribetCocycles.graphSubrepresentation {a : O} (e : ℕ) {c : G 
     exact ⟨shift g z, (LinearMap.congr_fun (h_shift g) z).symm⟩⟩
 
 /-- At the stabilized exponent, the graph is determined by the matrix component and
-contains every prescribed pair.
-Rewritten from `New.Selmer.ribetCocycles.exists_graph_subrepresentation`. -/
+contains every prescribed pair. -/
 lemma ribetCocycles.graphSubrepresentation_spec [Finite X] [IsNoetherianRing O] {a : O}
     {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) :
     let k := graphStabilizationIndex u a + 1

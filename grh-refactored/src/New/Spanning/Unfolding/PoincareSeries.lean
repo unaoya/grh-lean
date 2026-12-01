@@ -81,15 +81,12 @@ structure Fits (S : Filling E 𝔰) (V : Space E 𝔰.BesselIndex ε)
   index_eq : Y.indexEquiv = 𝔰.besselIndexEquiv
   /-- The kernel `typeKernel l ε` is idempotent. -/
   isIdempotentKernel : IsIdempotentKernel (typeKernel l ε)
-  /-- The change of basis relative to the supplied scalar is integral and invertible.
-  Rewritten from `New.Filling.Fits.exists_point_eq`. -/
+  /-- The change of basis relative to the supplied scalar is integral and invertible. -/
   point_mem : fitChange ∈ intGL 𝔰.BesselIndex (Ô E)
-  /-- The change of basis reduces to one at the chosen places.
-  Rewritten from `New.Filling.Fits.exists_point_eq`. -/
+  /-- The change of basis reduces to one at the chosen places. -/
   point_spec (i : Fin 2) (w : S.chosenPlaces i) :
     intGL.map (reduceAt w) ⟨fitChange, point_mem⟩ = 1
-  /-- The finite point is recovered from the scaled basis and the supplied change.
-  Rewritten from `New.Filling.Fits.exists_point_eq`. -/
+  /-- The finite point is recovered from the scaled basis and the supplied change. -/
   point_eq : V.xFin = fitScale • (toBesselH 𝔰 ↑S.N η).1 * S.latticeBasis * fitChange
   /-- The element η commutes with every element of the finite adelic unitary group on κ. -/
   central (a : Gf E 𝔰.κ) : Commute η a
@@ -205,8 +202,7 @@ theorem finiteEquiv_eq_conj_adelicToFin :
   show V.ratCoordMatrixFin g.2 = (V.ratCoordMatrix g).map Prod.snd
   exact V.ratCoordMatrixFin_snd g
 
-/-- The given integral change of basis acts on finite points by conjugation.
-Rewritten from `New.Filling.Fits.exists_coe_finiteEquiv_eq_conj`. -/
+/-- The given integral change of basis acts on finite points by conjugation. -/
 theorem coe_finiteEquiv_eq_conj (k : Gf E 𝔰.BesselIndex) :
     (X.finiteEquiv k).val =
       fitChange * k * (fitChange)⁻¹ := by
@@ -354,9 +350,7 @@ theorem tsum_cutBessel_classUnipotent :
 
 /-- Let V fit the admissible filling data S (the hypothesis X) and let a = (class, coordinate). The
 sums over γ in the group `V.Γ` of rational points of the norms of the cut-off Bessel function
-`X.cutBessel a` at γg are bounded uniformly in the adelic point g.
-
-Rewritten from `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`. -/
+`X.cutBessel a` at γg are bounded uniformly in the adelic point g. -/
 theorem tsum_enorm_cutBessel_le :
     ∀ g : New.G E ε, ∑' γ : V.Γ, ‖X.cutBessel a (γ * g)‖ₑ ≤ classCutoffSumBound S .full := by
   let T : Set (S.G E) := Set.univ ∩ S.termsOver a.1 1 a.1
@@ -501,8 +495,7 @@ theorem realConv_tsum_cutBessel_classUnipotent (δ : New.G E ε) :
 
 /-- Let V fit the admissible filling data S (the hypothesis X) and let a = (class, coordinate). The
 series g ↦ ∑_γ `X.cutBessel a` (γg) over the rational points γ ∈ `V.Γ` is a form on V of type
-`typeKernel l ε` (the discrete series kernel of parameter l) and level `S.stdPrincipalLevel`.
-Rewritten from `New.Filling.Fits.exists_levelSpace_tsum_cutBessel_eq`. -/
+`typeKernel l ε` (the discrete series kernel of parameter l) and level `S.stdPrincipalLevel`. -/
 theorem poincareBasisSeries_spec :
     let series : New.G E ε → ℂ := fun g ↦ ∑' γ : V.Γ, X.cutBessel a (γ * g)
     V.IsForm (typeKernel l ε) series ∧ HasLevel series S.stdPrincipalLevel := by
@@ -541,8 +534,7 @@ theorem poincareBasisSeries_spec :
     V.mem_levelSpace_formRep_iff.1 y.property
   exact ⟨h_eq ▸ y.val.isForm, h_eq ▸ h_y_level⟩
 
-/-- The basis form at `a`, with the sum of translates as its underlying function.
-Rewritten from `New.Filling.Fits.exists_levelSpace_tsum_cutBessel_eq`. -/
+/-- The basis form at `a`, with the sum of translates as its underlying function. -/
 def poincareBasisForm (X : S.Fits V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord) :
     levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
   ⟨⟨fun g ↦ ∑' γ : V.Γ, X.cutBessel a (γ * g), (X.poincareBasisSeries_spec a).1⟩,
@@ -922,8 +914,7 @@ lemma adelicToInf_inclX (X : S.Fits V l kw Y η fitScale fitChange) (a : New.G E
     simp +contextual [adelicToInf_apply, coe_adelicEquiv_inclX, basisScale, toBesselH, h_fst,
       Matrix.one_apply, Nat.Prime.ne_zero, apply_ite Prod.fst, ite_apply]
 
-/-- The tensor product of the local changes of coordinates on the values of the Bessel functions.
-Rewritten from `New.Filling.Fits.exists_weylBesselEquiv`. -/
+/-- The tensor product of the local changes of coordinates on the values of the Bessel functions. -/
 noncomputable def weylBesselEquivOfLocalMatrices
     (A : (v : NumberField.InfinitePlace E) →
       Matrix (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) (S.besselSystem v).Index ℂ)

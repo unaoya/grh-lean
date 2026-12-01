@@ -229,14 +229,12 @@ lemma blockInlGL_sumEmpty (g : GL b R) : blockInlGL (sumEmpty b Empty) g = g := 
   simp [Units.ext_iff, ← ext_iff]
 
 open scoped Classical in
-/-- The invertible completions whose last inverse rows are the given matrix.
-Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq`. -/
+/-- The invertible completions whose last inverse rows are the given matrix. -/
 def lastRowsFibre (e : b ⊕ a ≃ n) (x : Matrix a n R) : Finset (GL n R) :=
   Finset.univ.filter (fun γ ↦ invLastRows e γ = x)
 
 /-- Average the weighted values of `Ψ` over the invertible completions of the given rows.
-The empty fibre gives zero. Under the matching conditions all summands agree.
-Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq` to compute the common value. -/
+The empty fibre gives zero. Under the matching conditions all summands agree. -/
 def matchOf (χ : MulChar R ℂ) (e : b ⊕ a ≃ n) (Ψ : Matrix n b R → ℂ)
     (x : Matrix a n R) : ℂ :=
   (∑ γ ∈ lastRowsFibre e x, χ γ.val.det * Ψ (firstCols e γ)) / (lastRowsFibre e x).card
@@ -244,8 +242,7 @@ def matchOf (χ : MulChar R ℂ) (e : b ⊕ a ≃ n) (Ψ : Matrix n b R → ℂ)
 variable {χ : MulChar R ℂ} {e : b ⊕ a ≃ n} {Φ Φ' : Matrix a n R → ℂ} {Ψ : Matrix n b R → ℂ}
 
 omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- Membership in the fibre is the defining equality of inverse rows.
-Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq`. -/
+/-- Membership in the fibre is the defining equality of inverse rows. -/
 @[simp]
 lemma mem_lastRowsFibre {x : Matrix a n R} {γ : GL n R} :
     γ ∈ lastRowsFibre e x ↔ invLastRows e γ = x := by
@@ -253,8 +250,7 @@ lemma mem_lastRowsFibre {x : Matrix a n R} {γ : GL n R} :
   simp [lastRowsFibre]
 
 omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- A nonzero value of the average has a nonempty fibre.
-Rewritten from `New.Data.Corner.IsTurn.exists_turned_eq`. -/
+/-- A nonzero value of the average has a nonempty fibre. -/
 lemma lastRowsFibre_nonempty_of_matchOf_ne_zero {x : Matrix a n R}
     (hx : matchOf χ e Ψ x ≠ 0) : (lastRowsFibre e x).Nonempty := by
   by_contra h_empty
@@ -262,8 +258,7 @@ lemma lastRowsFibre_nonempty_of_matchOf_ne_zero {x : Matrix a n R}
 
 omit [Fintype R] in
 /-- If the rows `a` of `γ⁻¹` and `γ'⁻¹` agree, then the columns `b` of `γ'` are those of `γ`
-multiplied on the right by an invertible `h` with `det γ' = det γ * det h`.
-Rewritten from `exists_firstCols_eq_mul_of_invLastRows_eq` to give the value explicitly. -/
+multiplied on the right by an invertible `h` with `det γ' = det γ * det h`. -/
 noncomputable def firstColumnTransition {γ γ' : GL n R}
     (h_eq : invLastRows e γ = invLastRows e γ') : GL b R :=
   have h_cols : firstCols e γ * (invFirstRows e γ * firstCols e γ') = firstCols e γ' :=
@@ -276,7 +271,8 @@ noncomputable def firstColumnTransition {γ γ' : GL n R}
     inv_val := by rw [Matrix.mul_assoc, h_cols, invFirstRows_mul_firstCols] }
 
 omit [Fintype R] in
-/-- Specification of the expression from `exists_firstCols_eq_mul_of_invLastRows_eq`. -/
+/-- The transition changes the first columns and multiplies the determinant by its own
+determinant. -/
 lemma firstColumnTransition_spec {γ γ' : GL n R}
     (h_eq : invLastRows e γ = invLastRows e γ') :
     let h := firstColumnTransition h_eq
@@ -300,7 +296,7 @@ lemma firstColumnTransition_spec {γ γ' : GL n R}
 
 /-- The finite average gives a function matched to `Ψ` when `Ψ` has the support and
 character conditions. The character condition makes the weighted terms constant on each fibre.
-Rewritten from `New.Exchange.areMatched_matchOf` using the finite average. -/
+The matching function is obtained by a finite average. -/
 lemma areMatched_matchOf
     (h_supp : ∀ y : Matrix n b R, Ψ y ≠ 0 → ∃ γ : GL n R, y = firstCols e γ)
     (h_right_mul : ∀ (y : Matrix n b R) (h : GL b R), χ h.val.det * Ψ (y * h.val) = Ψ y) :
@@ -466,8 +462,7 @@ lemma matrixFourier_nextDatum_fromBlocks {R a b n : Type} [CommRing R] [Fintype 
         exact sum_congr rfl fun s _ ↦ sum_congr rfl fun η _ ↦ by ring
     _ = _ := by simp [h_neg, sum_addChar_trace_mul hψ, ite_div]
 
-/-- The matrix Gauss sum of the corner, multiplied by the number of free rectangular blocks.
-Rewritten from `New.Exchange.exists_sum_matrixFourier_nextDatum_eq`. -/
+/-- The matrix Gauss sum of the corner, multiplied by the number of free rectangular blocks. -/
 def nextDatumFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
@@ -478,8 +473,7 @@ primitive. There is `γ`, with `‖γ‖² = #R ^ (#T (#T + 2 #N))`, such that t
 `p` and all `L` that transform by `χ ∘ det` on the left. Let `ι = inclMatrix R Sum.inl`, the
 `(N ⊕ T) × N` matrix `(1; 0)` with the identity in the rows `N`, and evaluate `L` at `(ι x)`. The
 sum weighted by the Fourier transform of the conjugate of `nextDatum p` is `γ` times the sum
-weighted by `nextDatum` of the Fourier transform of the conjugate of `p`.
-Rewritten from `New.Exchange.exists_sum_matrixFourier_nextDatum_eq`. -/
+weighted by `nextDatum` of the Fourier transform of the conjugate of `p`. -/
 lemma nextDatumFourierFactor_spec {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
     (N M T : Type) [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M] [Fintype T]
     [DecidableEq T] {χ : MulChar R ℂ} {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive)
@@ -527,8 +521,7 @@ lemma nextDatumFourierFactor_spec {R : Type} [CommRing R] [Fintype R] [Decidable
         exact sum_congr rfl fun s _ ↦ sum_congr rfl fun η _ ↦ by field [Fintype.card_ne_zero]
     _ = _ := by rw [sum_nextDatum_mul]
 
-/-- The inverse of the Fourier factor for the two sides of the square law.
-Rewritten from `New.Exchange.SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum`. -/
+/-- The inverse of the Fourier factor for the two sides of the square law. -/
 def squareLawFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
@@ -543,8 +536,7 @@ columns of `k`, for invertible `k`, and there `Φ` is `χ (det k)` times `Ψ`. E
 stacked on the matrix `(1; 0)` of the inclusion of `N ⊕ T` in `(N ⊕ T) ⊕ T`, and `L` at that of the
 inclusion of `N` in `N ⊕ T` placed left of `x`. The sum of `L'` weighted by the Fourier transform of
 the conjugate of `p` is `γ c` times the sum of `L` weighted by the transform of the conjugate of
-`nextDatum p`.
-Rewritten from `New.Exchange.SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum`. -/
+`nextDatum p`. -/
 lemma SquareLaw.squareLawFourierFactor_spec {R : Type} [CommRing R] [Fintype R]
     [DecidableEq R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T] {χ : MulChar R ℂ}

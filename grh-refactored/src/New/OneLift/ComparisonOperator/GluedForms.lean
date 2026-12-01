@@ -114,7 +114,7 @@ lemma letterPoly_schur_inclMatrix_mulVec {Φ : Type} [Fintype Φ] [DecidableEq �
     rw [toPoly_schur hκ.fitsRanks, hκ.schurDetExp_eq_zero, detPow_zero, mul_one]
   -- This substitution sends the variable in row `i` to that in row `f i`.
   rw [letterPoly, letterPoly, LinearMap.comp_apply, LinearMap.comp_apply, h_toPoly]
-  simp [rowSubst, fockLetters, inclMatrix, rename_bind₁, bind₁_bind₁, Matrix.one_apply]
+  simp [rowSubst, fockLetters, rename_bind₁, bind₁_bind₁, Matrix.one_apply]
 
 /-- Let `ε : N ⊕ m ≃ n` split the indices of `V = V″ ⊕ V°`, and let `O.colsPlus` and `O.colsMinus`
 satisfy `HasColumnsBelow`: each column of height below the rank of `V` has height below the rank of
@@ -208,7 +208,7 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
     · -- The two conditions agree, as `genIdele γ⁻¹ x = (genIdele γ⁻¹) x` entrywise.
       congr! 2
       ext
-      simp [matrixToVec, mul_apply, mul_sum, mul_left_comm, mul_assoc]
+      simp [mul_apply, mul_sum, mul_left_comm, mul_assoc]
     · -- At a place of `Q` the matrix `γ⁻¹` is `1`, so `γ⁻¹ x` and `x` have the same component.
       congr 3 with i j
       congrm ⟦⟨_ * ?_, _⟩⟧
@@ -224,7 +224,7 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
       -- as `genResidue ^ 2 = 0`, the entries of `genIdele ^ 2 γ⁻¹ x` vanish modulo `ϖ²`, so
       -- `γ⁻¹ x` is integral (`reduction_levelModulus_eq_zero_iff`), against `h_inv_mul`.
       refine (h_inv_mul fun i j ↦ ?_).elim
-      simpa [matrixToVec, mul_assoc, mul_apply, mul_sum, mul_left_comm, inclMatrix, sq,
+      simpa [mul_assoc, mul_apply, mul_sum, mul_left_comm, sq,
         reduction_levelModulus_eq_zero_iff.2, ← map_mul, reduction_levelModulus_eq_zero_iff,
         ← map_sum, Matrix.one_apply] using congrArg (V.genResidue * ·) (h_cond i j)
     all_goals rfl
@@ -596,7 +596,7 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
           #(univ.map V.dividedEmb) * (range (card N)).sum (O.colsPlus τ)) *
         weylGauge (ι := ι) O.colsPlus 0 h y :=
     V.norm_schur_inv_cols_le_weylGauge hM L V.hasColumnsBelow.1 hL.exists_cols_eq_zero
-      (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, inclMatrix, ← map_inv,
+      (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, ← map_inv,
         Matrix.one_apply])
   -- The block `m`, read through the conjugate embedding: every column may cost a power of `M`.
   have h_small : ‖schur O.colsMinus (fun τ : NumberField.InfinitePlace E ↦
@@ -606,7 +606,7 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
           card m * (range (card m)).sum (O.colsMinus τ)) *
         weylGauge (ι := ⟨ιₚ.comp conj⟩) O.colsMinus 0 h' (star η) :=
     V.norm_schur_inv_cols_le_weylGauge (ι := ⟨ιₚ.comp conj⟩) (S := univ) hM L V.hasColumnsBelow.2
-      (by simp) (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, inclMatrix, ← map_inv,
+      (by simp) (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, ← map_inv,
         Matrix.one_apply])
   -- Move the action of `g⁻¹` into `cartanProduct` (`weylRep_mulVec_cartanProduct`) and split the
   -- power of `M` by blocks.

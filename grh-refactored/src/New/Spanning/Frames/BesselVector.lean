@@ -60,14 +60,13 @@ open scoped Classical in
 unipotent group 𝖴 = `besselU`, and to 0 off 𝖴 K(g). Here ψ is the character of the place,
 σ = `simpleRootSum` is the sum of the entries at the simple roots, and K(g) is the principal
 congruence subgroup of level `g`. The value does not depend on the chosen `u`: see
-`extendedBesselChar_eq`. Rewritten as a sum over the distinct phase values. -/
+`extendedBesselChar_eq`. -/
 def IntegralPlace.extendedBesselChar (g : Aˣ) (z : T.G) : ℂ :=
   ∑ᶠ z' ∈ {t : ℂ | ∃ u ∈ T.besselU, u⁻¹ * z ∈ unitaryLevel integers g T.splitGram ∧
     P.ψ (g⁻¹.val * simpleRootSum u) = t}, z'
 
 /-- The function χ_g = `extendedBesselChar g` vanishes off 𝖴 K(g), the product of the Bessel
-unipotent group and the principal congruence subgroup of level `g`.
-Rewritten using the empty phase set. -/
+unipotent group and the principal congruence subgroup of level `g`. -/
 theorem IntegralPlace.extendedBesselChar_eq_zero {y : T.G} {g : Aˣ}
     (hy : ¬∃ u ∈ T.besselU, u⁻¹ * y ∈ unitaryLevel integers g T.splitGram) :
       extendedBesselChar g y = 0 := by
@@ -86,7 +85,7 @@ theorem IntegralPlace.exists_besselU_of_extendedBesselChar_ne_zero {y : T.G} {g 
 
 /-- If `y` lies in u K(g), with `u` in the Bessel unipotent group and K(g) the principal congruence
 subgroup, then χ_g = `extendedBesselChar g` has the value ψ(σ(u) / g) at `y`, where σ =
-`simpleRootSum`. Rewritten using equality of all phases in the fiber. -/
+`simpleRootSum`. -/
 lemma IntegralPlace.extendedBesselChar_eq {y u : T.G} {g : Aˣ} (hu : u ∈ T.besselU)
     (huy : u⁻¹ * y ∈ unitaryLevel integers g T.splitGram) :
     extendedBesselChar g y = P.ψ (g⁻¹.val * simpleRootSum u) := by
@@ -111,8 +110,7 @@ lemma IntegralPlace.extendedBesselChar_eq {y u : T.G} {g : Aˣ} (hu : u ∈ T.be
   rw [extendedBesselChar, h_single]
   simp
 
-/-- The values of χ_g = `extendedBesselChar g` have absolute value at most 1.
-Rewritten using the fiber evaluation formula. -/
+/-- The values of χ_g = `extendedBesselChar g` have absolute value at most 1. -/
 theorem IntegralPlace.norm_extendedBesselChar_le_one {y : T.G} {g : Aˣ} :
     ‖extendedBesselChar g y‖ ≤ 1 := by
   by_cases h : ∃ u ∈ T.besselU, u⁻¹ * y ∈ unitaryLevel integers g T.splitGram
@@ -277,8 +275,7 @@ theorem PlaceData.IntermediateGroup.isOpen : Z.val.IsOpen :=
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
 /-- Let K(g) ≤ Z ≤ K, with K(g) = `F.congruenceSubgroup`. For `y` in `Z` there is exactly one coset
-`c` of K(g) in `Z` whose chosen representative `c.out` satisfies `y * c.out⁻¹ ∈ K(g)`.
-Rewritten from `exists_forall_mul_inv_mem_congruenceSubgroup_iff_eq` to give the value explicitly. -/
+`c` of K(g) in `Z` whose chosen representative `c.out` satisfies `y * c.out⁻¹ ∈ K(g)`. -/
 noncomputable def PlaceData.IntermediateGroup.congruenceCoset
     (Z : F.IntermediateGroup) (hy : y ∈ Z.val) : Z.Cosets :=
   ⟦⟨y, hy⟩⟧
@@ -325,8 +322,7 @@ lemma blockTriangular_mul_entry_inv_eq_one {κ : Type} [Fintype κ] [DecidableEq
     blockTriangular_inv_mulVec_apply b wt i hb hi (v := b.val.col i) (fun l hl ↦ hb hl)
   rw [mul_comm, ← h_one, Units.inv_mul, one_apply_eq]
 
-/-- The unit at a diagonal entry whose weight occurs once in the triangular frame.
-Rewritten from `New.Floors.IntegralPlace.exists_unit_leadingCoord_iff_mem_integers`. -/
+/-- The unit at a diagonal entry whose weight occurs once in the triangular frame. -/
 noncomputable def leadingCoordinateUnit {κ : Type} [Fintype κ] [DecidableEq κ]
     (b : GL κ A) (wt : κ → ℕ) (i : κ) (hb : b.val.BlockTriangular wt)
     (hi : ∀ l : κ, wt l = wt i → l = i) : Aˣ :=
@@ -438,8 +434,7 @@ mass of 𝖴 ∩ K(g), let W_Z = `Z.besselVector`, and let χ_g = `extendedBesse
 Bessel character of 𝖴, extended to 𝖴 K(g) and by zero outside it. Then fl·⟨W_Z(y), W_Z(yx)⟩ is the
 integral of 1_Z(uy)·χ_g(uyx(uy)⁻¹) over u for `ascConv heisenbergMeasure (𝔰.ϱ + 2)`. This is the
 convolution η_0 ∗ ⋯ ∗ η_{ϱ+1} of the measures η_l = `heisenbergMeasure l`, where ϱ = `𝔰.ϱ` is the
-number of hyperbolic planes of the shape 𝔰. It is carried by 𝖴.
-Rewritten using `congruenceCoset`. -/
+number of hyperbolic planes of the shape 𝔰. It is carried by 𝖴. -/
 theorem unipotentMass_mul_inner_besselVector (y x : T.G) :
     F.unipotentMass.toReal * ⟪Z.besselVector y, Z.besselVector (y * x)⟫_ℂ =
       ∫ u : T.G, Set.indicator Z (fun z : T.G ↦ extendedBesselChar F.levelUnit (z * x * z⁻¹))

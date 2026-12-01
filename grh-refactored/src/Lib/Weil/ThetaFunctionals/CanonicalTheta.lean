@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Landherr
+public import Lib.Adelic.HermitianIsometries.Landherr
 public import Lib.Weil.MixedModel.ThetaInvariance
 
 /-!
@@ -50,8 +50,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n₁ n₂ : Type*} [Fin
   {σ : ℂ →+* ℂ} [RingHomIsometric σ] (D : CoordChange E σ s₁ s) {W V : Space E n s}
   (V₁ : Space E n₁ s₁)
 
-/-- The mixed vacuum mean for transport along a coordinate change.
-Rewritten from `exists_theta_omega_map`. -/
+/-- The mixed vacuum mean for transport along a coordinate change. -/
 noncomputable def _root_.New.CoordChange.thetaOmegaPhase (V : Space E n s) (g : G E s) : ℂ :=
   quotMean V₁.ratVectors fun x ↦
     V₁.rawTheta (V₁.ϱ x V₁.vacElem) * starRingEnd ℂ (σ (V.rawTheta (V.ω g (D.map (V₁.ϱ x V₁.vacElem)))))
@@ -60,8 +59,7 @@ noncomputable def _root_.New.CoordChange.thetaOmegaPhase (V : Space E n s) (g : 
 adelic coordinates `D.φ` from 𝔸^n to 𝔸^{n₁} that keeps the Heisenberg bicharacter up to `σ`, with
 induced map `D.map : 𝒮 V₁ → 𝒮 V`, and let `g : G E s` be such that `g • x` is a rational vector of
 `V` whenever `D.φ x` is a rational vector of `V₁`. Then there is `c : ℂ` with `‖c‖ = 1` such that
-`V₁.θ f = c * σ (V.θ (V.ω g (D.map f)))` for all `f : 𝒮 V₁`.
-Rewritten from `exists_theta_omega_map`. -/
+`V₁.θ f = c * σ (V.θ (V.ω g (D.map f)))` for all `f : 𝒮 V₁`. -/
 lemma _root_.New.CoordChange.thetaOmegaPhase_spec [RingHomInvPair σ σ] (V : Space E n s)
     (g : G E s) (hΓ : ∀ x : n → 𝔸 E, D.φ x ∈ V₁.ratVectors → g • x ∈ V.ratVectors) :
     ‖D.thetaOmegaPhase V₁ V g‖ = 1 ∧ ∀ f : 𝒮 V₁, V₁.θ f = D.thetaOmegaPhase V₁ V g * σ (V.θ (V.ω g (D.map f))) := by

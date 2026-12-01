@@ -115,14 +115,12 @@ lemma exists_lt_mul_sum_radiusExponents {ρ : ℚ≥0} {δ : ℝ≥0} (hρ : 0 <
   exact ⟨h₀, (div_lt_iff₀' hδ).1 (h_tail.trans_le (sum_le_sum_of_subset h_subset))⟩
 
 open Classical in
-/-- The least cutoff satisfying the harmonic estimate.
-Rewritten from `New.Selmer.exists_lt_mul_sum_radiusExponents`. -/
+/-- The least cutoff satisfying the harmonic estimate. -/
 noncomputable def harmonicRadiusCutoff {ρ : ℚ≥0} {δ : ℝ≥0}
     (hρ : 0 < ρ) (B : ℝ≥0) (hδ : 0 < δ) : ℕ :=
   Nat.find (exists_lt_mul_sum_radiusExponents (ℓ := ℓ) hρ B hδ)
 
-/-- The least cutoff satisfies the harmonic estimate.
-Rewritten from `New.Selmer.exists_lt_mul_sum_radiusExponents`. -/
+/-- The least cutoff satisfies the harmonic estimate. -/
 lemma harmonicRadiusCutoff_spec {ρ : ℚ≥0} {δ : ℝ≥0}
     (hρ : 0 < ρ) (B : ℝ≥0) (hδ : 0 < δ) :
     B < δ * ∑ h ∈ radiusExponents ℓ ρ (harmonicRadiusCutoff (ℓ := ℓ) hρ B hδ),
@@ -219,20 +217,17 @@ lemma sum_card_rootsOfValuation_mul_le {ρ : ℚ≥0} {h₀ : ℕ} (g : (intQpBa
     _ ≤ gaussVal ρ g := le_add_self.trans_eq (gaussVal_eq_add_sum_roots g).symm
 
 open Classical in
-/-- The admissible exponents whose weighted root count meets the bound.
-Rewritten from `New.Selmer.exists_card_rootsOfValuation_mul_le`. -/
+/-- The admissible exponents whose weighted root count meets the bound. -/
 noncomputable def sparseRadiusExponents (ρ : ℚ≥0) (h₀ : ℕ) (δ : ℝ≥0) (g : (intQpBar ℓ)[X]) :
     Finset ℕ :=
   (radiusExponents ℓ ρ h₀).filter fun h ↦
     (rootsOfValuation g (rootRadius ℓ h)).card * (rootRadius ℓ h : ℝ≥0) ≤ δ / (h + 1)
 
-/-- The least admissible exponent with the required root count, or zero if none exists.
-Rewritten from `New.Selmer.exists_card_rootsOfValuation_mul_le`. -/
+/-- The least admissible exponent with the required root count, or zero if none exists. -/
 noncomputable def sparseRadiusExponent (ρ : ℚ≥0) (h₀ : ℕ) (δ : ℝ≥0) (g : (intQpBar ℓ)[X]) : ℕ :=
   (sparseRadiusExponents ρ h₀ δ g).min.untopD 0
 
-/-- The harmonic-sum bound makes the finite search for a sparse radius succeed.
-Rewritten from `New.Selmer.exists_card_rootsOfValuation_mul_le`. -/
+/-- The harmonic-sum bound makes the finite search for a sparse radius succeed. -/
 lemma sparseRadiusExponent_spec {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0}
     (h_harmonic : B < δ * ∑ h ∈ radiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
     {g : (intQpBar ℓ)[X]} (hg : gaussVal ρ g ≤ B) :
@@ -288,20 +283,17 @@ lemma sum_min_ellVal_sub_le {α : intQpBar ℓ} (hα : IsUnit (1 + α)) (h : ℕ
     _ ≤ gaussVal 1 f := by simp [gaussVal_eq_add_sum_roots (ρ := 1)]
     _ ≤ h + 1 := by simpa [h_val] using gaussVal_le_coeff (ρ := 1) f 1
 
-/-- A primitive root in the algebraic closure is integral.
-Rewritten from `New.Selmer.exists_isPrimitiveRoot_pow`. -/
+/-- A primitive root in the algebraic closure is integral. -/
 lemma primitiveRoot_mem_intQpBar {h : ℕ} {ζ : PadicAlgCl ℓ} (hζ : IsPrimitiveRoot ζ (ℓ ^ h)) :
     ζ ∈ intQpBar ℓ :=
   (hζ.isOfFinOrder (pow_ne_zero h (Fact.out : ℓ.Prime).ne_zero)).norm_eq_one.le
 
-/-- A primitive root in the algebraic closure, read in the valuation ring.
-Rewritten from `New.Selmer.exists_isPrimitiveRoot_pow`. -/
+/-- A primitive root in the algebraic closure, read in the valuation ring. -/
 def integralPrimitiveRoot {h : ℕ} (ζ : PadicAlgCl ℓ) (hζ : IsPrimitiveRoot ζ (ℓ ^ h)) :
     intQpBar ℓ :=
   ⟨ζ, primitiveRoot_mem_intQpBar hζ⟩
 
-/-- Reading the root in the valuation ring preserves its order.
-Rewritten from `New.Selmer.exists_isPrimitiveRoot_pow`. -/
+/-- Reading the root in the valuation ring preserves its order. -/
 lemma integralPrimitiveRoot_spec {h : ℕ} {ζ : PadicAlgCl ℓ} (hζ : IsPrimitiveRoot ζ (ℓ ^ h)) :
     IsPrimitiveRoot (integralPrimitiveRoot ζ hζ) (ℓ ^ h) :=
   IsPrimitiveRoot.coe_submonoidClass_iff.1 hζ
@@ -314,22 +306,19 @@ lemma exists_isPrimitiveRoot_pow (h : ℕ) : ∃ ζ : intQpBar ℓ, IsPrimitiveR
   exact ⟨integralPrimitiveRoot ζ hζ, integralPrimitiveRoot_spec hζ⟩
 
 open Classical in
-/-- Exponents of powers of the given root satisfying the bound from the averaging argument.
-Rewritten from `New.Selmer.exists_sum_min_ellVal_sub_le`. -/
+/-- Exponents of powers of the given root satisfying the bound from the averaging argument. -/
 noncomputable def smallRootPowers (h : ℕ) (ζ₀ : intQpBar ℓ) (R : Multiset (intQpBar ℓ)) :
     Finset ℕ :=
   (range (ℓ ^ h)).filter fun i ↦ IsPrimitiveRoot (ζ₀ ^ i) (ℓ ^ h) ∧
     (R.map fun α : intQpBar ℓ ↦ min (ellVal (ζ₀ ^ i - 1 - α).val) 1).sum ≤
       R.card * ((rootRadius ℓ h : ℝ≥0) : ℝ≥0∞) * (h + 1)
 
-/-- The first power meeting the bound, or the zeroth power if the filter is empty.
-Rewritten from `New.Selmer.exists_sum_min_ellVal_sub_le`. -/
+/-- The first power meeting the bound, or the zeroth power if the filter is empty. -/
 noncomputable def smallPrimitiveRoot (h : ℕ) (ζ₀ : intQpBar ℓ) (R : Multiset (intQpBar ℓ)) :
     intQpBar ℓ :=
   ζ₀ ^ (smallRootPowers h ζ₀ R).min.untopD 0
 
-/-- Averaging guarantees that the specified primitive root has small total truncated valuation.
-Rewritten from `New.Selmer.exists_sum_min_ellVal_sub_le`. -/
+/-- Averaging guarantees that the specified primitive root has small total truncated valuation. -/
 lemma smallPrimitiveRoot_spec (h : ℕ) {ζ₀ : intQpBar ℓ} (hζ₀ : IsPrimitiveRoot ζ₀ (ℓ ^ h))
     {R : Multiset (intQpBar ℓ)} (hR : ∀ α ∈ R, IsUnit (1 + α)) :
     IsPrimitiveRoot (smallPrimitiveRoot h ζ₀ R) (ℓ ^ h) ∧
@@ -367,8 +356,7 @@ lemma isUnit_one_add_of_ellVal_pos {α : intQpBar ℓ} (hα : 0 < ellVal α.val)
   rw [← ellVal_eq_zero_iff_isUnit, ellVal_add_eq_min_of_ne (h_one.trans_ne hα.ne), h_one,
     min_eq_left hα.le]
 
-/-- A top-level primitive root generates the roots used at the selected radius.
-Rewritten from `New.Selmer.exists_rootOfUnity_atSparseRadius`. -/
+/-- A top-level primitive root generates the roots used at the selected radius. -/
 noncomputable def rootOfUnityAtSparseRadius (ρ : ℚ≥0) (h₀ : ℕ) (δ : ℝ≥0)
     (g : (intQpBar ℓ)[X]) (ζ₀ : intQpBar ℓ) : intQpBar ℓ :=
   let h := sparseRadiusExponent ρ h₀ δ g
@@ -379,8 +367,7 @@ noncomputable def rootOfUnityAtSparseRadius (ρ : ℚ≥0) (h₀ : ℕ) (δ : �
 `g = ∑ y_i Y ^ i` over the ring `ℤ̄_ℓ = intQpBar ℓ` of integral elements. Let `δ < 1`, and let `δ`
 times the sum of `1 / (h + 1)` over the exponents `1 ≤ h ≤ h₀` with `ρ_h ≤ ρ` exceed `B`, where
 `ρ_h = rootRadius ℓ h = 1 / φ(ℓ ^ h)`. If `v_ρ(g) ≤ B`, then for one of these exponents `h` and some
-`ζ` of order `ℓ ^ h` we have `v(g(ζ - 1)) ≤ v_{ρ_h}(g) + δ`.
-Rewritten from `New.Selmer.exists_rootOfUnity_atSparseRadius`. -/
+`ζ` of order `ℓ ^ h` we have `v(g(ζ - 1)) ≤ v_{ρ_h}(g) + δ`. -/
 theorem rootOfUnityAtSparseRadius_spec {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0} (hδ : δ < 1)
     (h_harmonic : B < δ * ∑ h ∈ radiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
     {g : (intQpBar ℓ)[X]} (hg : gaussVal ρ g ≤ B) {ζ₀ : intQpBar ℓ}
@@ -458,8 +445,7 @@ lemma eval_freeCoordinate [DecidableEq σ] (x : σ → intQpBar ℓ) (j : σ)
   rw [freeCoordinate, MvPolynomial.aeval_def, MvPolynomial.polynomial_eval_eval₂, h_point, h_const,
     MvPolynomial.eval₂_id]
 
-/-- Multiply the free-coordinate polynomials and choose a root for that product.
-Rewritten from `New.Selmer.exists_ellVal_eval_update_le_add`. -/
+/-- Multiply the free-coordinate polynomials and choose a root for that product. -/
 noncomputable def evaluationUpdateRoot [DecidableEq σ] [Fintype ι]
     (ρ : ℚ≥0) (h₀ : ℕ) (δ : ℝ≥0) (P : ι → MvPolynomial σ (intQpBar ℓ))
     (x : ι → σ → intQpBar ℓ) (j : σ) (ζ₀ : intQpBar ℓ) : intQpBar ℓ :=
@@ -470,7 +456,7 @@ exponents `1 ≤ h ≤ h₀` with `1 / φ(ℓ ^ h) ≤ ρ` exceed `B`. Let `P i`
 over the valuation ring `ℤ̄_ℓ = intQpBar ℓ` of `ℚ̄_ℓ` with `v(x i j) ≥ ρ` and
 `∑ i, v(P i (x i)) ≤ B`. Then all `x i j` can be replaced by one number `ζ - 1`, with
 `ζ ^ ℓ ^ h₀ = 1` and `v(ζ - 1) ≤ ρ`, so that each `v(P i (x i))`, and also their sum, grows by at
-most `δ`. Rewritten from `New.Selmer.exists_ellVal_eval_update_le_add`. -/
+most `δ`. -/
 lemma evaluationUpdateRoot_spec [DecidableEq σ] [Fintype ι] {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0}
     (hδ : δ < 1) (h_harmonic : B < δ * ∑ h ∈ radiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
     (P : ι → MvPolynomial σ (intQpBar ℓ)) {x : ι → σ → intQpBar ℓ} {j : σ}
@@ -517,8 +503,7 @@ lemma evaluationUpdateRoot_spec [DecidableEq σ] [Fintype ι] {ρ : ℚ≥0} {h�
   · exact (h_each i).trans (add_le_add_left (h_compare i) _)
   · exact h_sum.trans (add_le_add_left h_compare_sum _)
 
-/-- Given a list of distinct coordinates, move them in order from the end of the list.
-Rewritten from `New.Selmer.exists_ellVal_eval_piecewise_le_add`. -/
+/-- Given a list of distinct coordinates, move them in order from the end of the list. -/
 noncomputable def orderedEvaluationRoots [DecidableEq σ] [Fintype ι]
     (ρ : ℚ≥0) (h₀ : ℕ) (δ : ℝ≥0) (P : ι → MvPolynomial σ (intQpBar ℓ))
     (x : ι → σ → intQpBar ℓ) (ζ₀ : intQpBar ℓ) : List σ → σ → intQpBar ℓ
@@ -534,7 +519,7 @@ times the sum of `1 / (h + 1)` over the exponents `1 ≤ h ≤ h₀` with `1 / �
 `ℚ̄_ℓ` with `v(x i j) ≥ ρ` for all `j` and `∑ i, v(P i (x i)) ≤ β`. Then the coordinates `x i j`
 with `j ∈ t` can be replaced by numbers `ζ j - 1`, the same for all `i`, with `ζ j ^ ℓ ^ h₀ = 1` and
 `v(ζ j - 1) ≤ ρ`, so that each `v(P i (x i))` grows by at most `#t δ` and their sum stays at most
-`β + #t δ`. Rewritten from `New.Selmer.exists_ellVal_eval_piecewise_le_add`. -/
+`β + #t δ`. -/
 lemma orderedEvaluationRoots_spec [DecidableEq σ] [Fintype σ] [Fintype ι] {ρ : ℚ≥0} {h₀ : ℕ}
     {δ β : ℝ≥0} (hδ : δ < 1)
     (h_harmonic : β + 1 < δ * ∑ h ∈ radiusExponents ℓ ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
@@ -600,21 +585,18 @@ lemma orderedEvaluationRoots_spec [DecidableEq σ] [Fintype σ] [Fintype ι] {ρ
     · simp only [h_point, h_card_insert, ← add_assoc]
       exact h_sum_step.trans (add_le_add_left h_sum _)
 
-/-- Distribute a loss of at most `min ε 1` among at most `s₀` coordinates.
-Rewritten from `New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add`. -/
+/-- Distribute a loss of at most `min ε 1` among at most `s₀` coordinates. -/
 noncomputable def evaluationCoordinateLoss (s₀ : ℕ) (ε : ℝ≥0) : ℝ≥0 :=
   min ε 1 / (s₀ + 2)
 
-/-- The harmonic cutoff for the requested total error and number of coordinates.
-Rewritten from `New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add`. -/
+/-- The harmonic cutoff for the requested total error and number of coordinates. -/
 noncomputable def evaluationRootCutoff (s₀ : ℕ) {ρ : ℚ≥0} (hρ : 0 < ρ) (β : ℝ≥0)
     {ε : ℝ≥0} (hε : 0 < ε) : ℕ :=
   harmonicRadiusCutoff (ℓ := ℓ) hρ (β + 1) (δ := evaluationCoordinateLoss s₀ ε)
     (by unfold evaluationCoordinateLoss; positivity)
 
 /-- With a supplied primitive root at the cutoff, the evaluation points are obtained
-by the finite coordinate search.
-Rewritten from `New.Selmer.evaluationRootCutoff_spec`. -/
+by the finite coordinate search. -/
 theorem evaluationRootCutoff_spec_of_primitiveRoot (s₀ : ℕ) {ρ : ℚ≥0} (hρ : 0 < ρ) (β : ℝ≥0) {ε : ℝ≥0}
     (hε : 0 < ε) {ζ₀ : intQpBar ℓ}
     (hζ₀ : IsPrimitiveRoot ζ₀ (ℓ ^ evaluationRootCutoff (ℓ := ℓ) s₀ hρ β hε)) :
@@ -666,8 +648,7 @@ theorem evaluationRootCutoff_spec_of_primitiveRoot (s₀ : ℕ) {ρ : ℚ≥0} (
 with the following property. Let `P i` be finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` in one
 set of at most `s₀` variables, and `x i` points whose coordinates have valuation at least `ρ`, with
 `∑ i, v(P i (x i)) ≤ β`. Then there are roots of unity `ζ j` of orders dividing `ℓ ^ h₀` with
-`v(ζ j - 1) ≤ ρ` for all `j` and `v(P i ((ζ j - 1)_j)) ≤ v(P i (x i)) + ε` for all `i`.
-Rewritten from `New.Selmer.exists_rootsOfUnity_ellVal_eval_le_add`. -/
+`v(ζ j - 1) ≤ ρ` for all `j` and `v(P i ((ζ j - 1)_j)) ≤ v(P i (x i)) + ε` for all `i`. -/
 theorem evaluationRootCutoff_spec (s₀ : ℕ) {ρ : ℚ≥0} (hρ : 0 < ρ) (β : ℝ≥0) {ε : ℝ≥0}
     (hε : 0 < ε) :
     let h₀ := evaluationRootCutoff (ℓ := ℓ) s₀ hρ β hε

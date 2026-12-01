@@ -34,10 +34,10 @@ when `W₁` splits off a hyperbolic plane.
   theta kernel `New.pairTheta` of the pair (W₁, W₁).
 * `New.Exchange.equalRankRamifiedThetaIntegral_isConstant`: if `W₁` has even rank and splits off a
   hyperbolic plane, the theta integral of `(W₁, W₁)` on the datum `χ⁻¹ ∘ det` is constant.
-* `New.Exchange.RowColExchangeIdentity`: the two theta integrals are proportional on the standard
-  data `New.stdRowDatum` and `New.stdColDatum`, with a condition on the size of the factor.
+* `New.Exchange.StandardExchangeAt`: the two theta integrals on standard row and column data
+  with a specified coefficient.
 * `New.Exchange.IsPeriodIdentity`: the identity of periods over `[U W₁]` between real slices.
-* `New.Exchange.exists_standardExchangeAt_of_periodIdentity`,
+* `New.Exchange.standardExchangeAt_of_periodIdentity`,
   `New.Exchange.rowColExchangeIdentity_of_periods`: the identity for `V = V' ⊕ W₁`, where `X` is
   `W₁` plus a hyperbolic space, follows from an identity of periods over `[U W₁]`, for one character
   and for all characters, when `W₁` splits off a hyperbolic plane.
@@ -445,25 +445,6 @@ def StandardExchangeAt {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitT
     ramifiedThetaIntegral X V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar z) =
       c • conjugateRamifiedThetaIntegral X V' 𝔠 y (stdColDatum 𝔠.semilocalChar z)
 
-/-- The exchange identity for standard data. The real vectors `v` and `y` are Schwartz vectors (all
-weighted norms finite). For the supplied denominator `C` and each tame character `𝔠` of weight `μ`
-some `c : ℂ` satisfies (a) `C * ‖c‖ ^ 2 = L_*(rk V - rk X / 2) * ℓ 𝔠`, with the half rounded down,
-and (b) for all integral `z`, the theta integral of `(X, V)` on `v` and the row datum of `z` is `c`
-times the theta integral of `(X, V')` on `y` and the column datum of `z`. Here
-`L_*(e) = lValueProdInt 𝔠 e` is `∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ i ≤ e} |L^S(i, ν)| ^ 2` for `e ≥ 0`,
-`ν = 𝔠.character`, `S = 𝔠.ramifiedPlaces`, and `L_*(-e) = L_*(e)⁻¹`. The row datum sends `x` to
-`χ⁻¹ ∘ det` of the matrix with the rows of `z` and `x`, ordered by `σ`; the column datum sends `x`
-to `χ⁻¹ (det (z x))`; both vanish unless `x` is integral and the determinant is a unit. No sign is
-asked of `C`; by (a) it is positive as soon as `ℓ 𝔠 > 0` for one `𝔠`. -/
-def RowColExchangeIdentity (μ : NumberField.InfinitePlace E → ℤ) (σ : b ⊕ a ≃ m)
-    (v : PairFock E r t) (y : PairFock E r t') (denominator : ℝ)
-    (ℓ : SplitTameChar E μ → ℝ) : Prop :=
-  IsSchwartzVector v ∧ IsSchwartzVector y ∧
-  ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ,
-    -- (a) the size of the factor
-    denominator * ‖c‖ ^ 2 = lValueProdInt 𝔠 (exchangeIndex (card m) (card a)) * ℓ 𝔠 ∧
-    StandardExchangeAt X V V' 𝔠 σ v y c
-
 omit [WeilData E] in
 /-- The image in `U(V' ⊕ W₁)` of the group `W₁.Γ` of rational points of the second summand consists
 of the rational points of the sum that fix the first block of columns `(1; 0)`. -/
@@ -833,6 +814,66 @@ lemma adeleMatrix_inv_sum_mul_mul_fromRows (y : G E t') (y' : G E s) (k : G E (t
   simp [← map_inv, Matrix.mul_assoc, fromBlocks_mul_fromRows]
 
 open scoped Classical in
+/-- The real period weight on the adelic group, extended by zero off the finite block translates
+of the standard level. -/
+noncomputable def finiteLevelPeriodWeight (ρ : GInf E (t' ⊕ᵥ s) → ℝ)
+    (g : G E (t' ⊕ᵥ s)) : ℂ :=
+  if ∃ u₀ : Gf E b × Gf E n,
+      U.blockSumOne u₀ * g.2 ∈ stdLevel E (b ⊕ n) then ρ g.1 else 0
+
+omit [WeilData E] in
+open scoped Classical in
+/-- The cutoff is the finite level condition on the second component of the adelic point. -/
+lemma finiteLevelPeriodWeight_apply (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (g : G E (t' ⊕ᵥ s)) :
+    finiteLevelPeriodWeight ρ g =
+      if ∃ u₀ : Gf E b × Gf E n,
+          U.blockSumOne u₀ * g.2 ∈ stdLevel E (b ⊕ n) then (ρ g.1 : ℂ) else 0 := rfl
+
+omit [WeilData E] in
+/-- The real part of the cutoff weight inherits nonnegativity from the real weight. -/
+lemma finiteLevelPeriodWeight_re_nonneg {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ : 0 ≤ ρ)
+    (g : G E (t' ⊕ᵥ s)) : 0 ≤ (finiteLevelPeriodWeight ρ g).re := by
+  classical
+  rw [finiteLevelPeriodWeight_apply, apply_ite Complex.re]
+  simpa using ite_nonneg (hρ g.1) le_rfl
+
+omit [WeilData E] in
+/-- Near the adelic identity the finite component lies in the standard level, so nonvanishing
+of the real weight near the identity is preserved by the cutoff. -/
+lemma finiteLevelPeriodWeight_re_ne_near_one {ρ : GInf E (t' ⊕ᵥ s) → ℝ}
+    (hρ : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0) :
+    ∀ᶠ g : G E (t' ⊕ᵥ s) in nhds 1, (finiteLevelPeriodWeight ρ g).re ≠ 0 := by
+  classical
+  refine (hρ.prod_nhds (isOpen_stdLevel.mem_nhds (one_mem _))).mono
+    fun g ⟨hg_inf, hg_fin⟩ ↦ ?_
+  rw [finiteLevelPeriodWeight_apply, ite_eq_left ⟨1, by rwa [map_one, one_mul]⟩]
+  simpa using hg_inf
+
+/-- The determinant of the basis of the column-side partner rescaled by the standard idele. -/
+noncomputable def scaledPartnerDeterminant (V' : Space E b t') : (𝔸 E)ˣ :=
+  (scaleIdele E • V'.x).det
+
+/-- The scaled determinant in the chosen basis of the column-side partner. -/
+lemma scaledPartnerDeterminant_eq :
+    scaledPartnerDeterminant V' = (scaleIdele E • V'.x).det := rfl
+
+variable {X} in
+/-- The ratio of the large and small vacuum factors, multiplied by the absolute value of the scaled
+partner determinant to the half-rank of `W₁`. -/
+noncomputable def periodVacuumFactor (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (V' : Space E b t') : ℂ :=
+  (vacuumFactor (isAdapted_homSource D (V'.sum W₁)) : ℂ) /
+    (vacuumFactor (isAdapted_homSource D V') : ℂ) *
+    (√(ideleAbs (scaledPartnerDeterminant V')) : ℂ) ^ card n
+
+variable {X} in
+/-- The vacuum factor for a period comparison in the two adapted spaces. -/
+lemma periodVacuumFactor_eq :
+    periodVacuumFactor D V' = (vacuumFactor (isAdapted_homSource D (V'.sum W₁)) : ℂ) /
+      (vacuumFactor (isAdapted_homSource D V') : ℂ) *
+      (√(ideleAbs (scaledPartnerDeterminant V')) : ℂ) ^ card n := rfl
+
+open scoped Classical in
 /-- Let `D` split `X` as `W₁`, of even rank `n`, plus a hyperbolic space, let `lFrame` be the
 L-block of the dual frame at the ramified places of `𝔠`, and let
 `p = radicalElement c z * levi (q, g)` with `q = scaleIdele • V'.x * Y`, where the finite part of
@@ -859,22 +900,21 @@ lemma exists_integral_thetaTerm_eq_of_periods {σ' : b ⊕ b ⊕ n ≃ m} {v : P
     (gInf : GInf E (t' ⊕ᵥ s)) (u : Gf E (b ⊕ n)) :
     let p : G E r := D.radicalElement c z * D.levi (scaleIdele E • V'.x * Y, g)
     let lFrame : Matrix b m (LocProd 𝔠.ramifiedPlaces) := (adaptedFrame 𝔠.readsAt D).dualL
-    let d₀ : (𝔸 E)ˣ := (scaleIdele E • V'.x).det
-    let κ₀ : ℂ := vacuumFactor (isAdapted_homSource D (V'.sum W₁)) /
-      vacuumFactor (isAdapted_homSource D V') * √(ideleAbs d₀) ^ card n
     ∃ k' : G E t' × G E s,
       ∫ y : G E t', ∫ y' : G E s,
           D.thetaTerm (V'.sum W₁) (rankTwist 𝔠.character⁻¹ m) (rankTwist 𝔠.character⁻¹ m)
             (localDatum X (V'.sum W₁) v (stdRowDatum σ' 𝔠.semilocalChar lFrame) 𝔠.readsAt) p
               (fromRows 1 0)
             (G.sum (y, y') * (G.sum k' * (gInf, u))) ∂W₁.quotMeasure =
-        (if ∃ u₀ : Gf E b × Gf E n, U.blockSumOne u₀ * u ∈ stdLevel E (b ⊕ n) then (ρ gInf : ℂ)
-          else 0) * (κ₀ * ε * 𝔠.character.baseChange.val d₀ * I₀ *
+        finiteLevelPeriodWeight ρ (gInf, u) *
+          (periodVacuumFactor D V' * ε *
+            𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀ *
             ∫ y : G E t', D.thetaTerm V' (rankTwist 𝔠.character m) (upsilonU1 ^ card b)
               (localDatum X V' v' (fun w : Matrix b m (LocProd 𝔠.ramifiedPlaces) ↦
                 stdColDatum 𝔠.semilocalChar lFrame wᵀ)
                 𝔠.readsAt.star) p 1 y) := by
-  intro p lFrame d₀ κ₀
+  intro p lFrame
+  rw [finiteLevelPeriodWeight_apply]
   obtain ⟨N, hN⟩ := hn
   have h_lFrame : IsIntMatrix O lFrame :=
     (adaptedFrame 𝔠.readsAt D).blockRelations.isIntMatrix_dualL
@@ -948,8 +988,8 @@ lemma exists_integral_thetaTerm_eq_of_periods {σ' : b ⊕ b ⊕ n ≃ m} {v : P
           (g, y) φ := by
     simp [thetaOnRealData, rankTwist, pairWeil, sq, mul_assoc]
   rw [abs_inf, det_inf, ← cut_star, h_twist]
-  simp [HeckeChar.finPart, rankTwist, AutChar.spaceChar, AutChar.baseChange_toUnits, det_y, κ₀, hN,
-    B, G.adeleMatrix, Matrix.mul_assoc]
+  simp [HeckeChar.finPart, rankTwist, AutChar.spaceChar, AutChar.baseChange_toUnits, det_y,
+    periodVacuumFactor_eq, scaledPartnerDeterminant_eq, hN, B, G.adeleMatrix, Matrix.mul_assoc]
   field (disch := simp)
 
 /-- Let `D` split `X` as `W₁` plus a hyperbolic space, let `𝔠` be a tame character, let `v` be a
@@ -1006,69 +1046,109 @@ lemma conjugateRamifiedThetaIntegral_integrableTerms_and_centreCoeff_eq_zero {v'
   -- the Gram matrix of any `x` in `V'` is represented by `t'`
   exact ⟨h_int, fun T hT ↦ h_zero t' T hT fun x _ w ↦ ⟨atRealPlace x w, gram_atRealPlace x w⟩⟩
 
+variable {X} in
+/-- The complex exchange coefficient `R * (κ₀ * ε * ν^E(d₀) * I₀)` for period `I₀`.
+Here `R` is the unfolding factor of the cutoff weight, `κ₀` the vacuum factor, `ε` the frame's
+row datum scalar, and `ν^E(d₀)` the base-change character on the scaled partner determinant.
+
+The factor `R` is the integral of the cutoff weight for the left coset measure of
+`U(V') × U(W₁)`. The exchange equality also holds when this integral is zero. -/
+noncomputable def periodExchangeCoefficient (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (V' : Space E b t') (𝔠 : SplitTameChar E μ) (σ' : b ⊕ b ⊕ n ≃ m)
+    (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) : ℂ :=
+  (∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
+      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+    (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
+      𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀)
+
+variable {X} in
+/-- The factorization of the exchange coefficient into the unfolding, vacuum, frame, character
+and period factors. -/
+lemma periodExchangeCoefficient_eq (σ' : b ⊕ b ⊕ n ≃ m) (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) :
+    periodExchangeCoefficient D V' 𝔠 σ' ρ I₀ =
+      (∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
+      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+        (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
+          𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀) := rfl
+
+variable {X} in
+/-- The scale `‖R * κ₀‖` relating the norm of the exchange coefficient to the norm of the period. -/
+noncomputable def periodExchangeScale (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (V' : Space E b t') (ρ : GInf E (t' ⊕ᵥ s) → ℝ) : ℝ :=
+  ‖(∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
+      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+    periodVacuumFactor D V'‖
+
+variable {X} in
+/-- The scale is the norm of the product of the unfolding and vacuum factors. -/
+lemma periodExchangeScale_eq (ρ : GInf E (t' ⊕ᵥ s) → ℝ) :
+    periodExchangeScale D V' ρ =
+      ‖(∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
+      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+        periodVacuumFactor D V'‖ := rfl
+
+variable {X} in
+/-- The norm of the exchange coefficient is the period norm times the scale, since the row datum
+scalar and the base-change character have norm one. -/
+lemma norm_periodExchangeCoefficient (σ' : b ⊕ b ⊕ n ≃ m)
+    (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) :
+    ‖periodExchangeCoefficient D V' 𝔠 σ' ρ I₀‖ = periodExchangeScale D V' ρ * ‖I₀‖ := by
+  have hε : ‖(adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ'‖ = 1 :=
+    ((adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec (χ := 𝔠.semilocalChar) σ').1
+  simp [periodExchangeCoefficient_eq, periodExchangeScale_eq, hε, mul_assoc, Circle.norm_coe]
+
+variable {X} in
+/-- The exchange scale is positive for a nonnegative real weight nonzero near the identity
+whose finite level cutoff is integrable and left invariant on the coset space. -/
+lemma periodExchangeScale_pos {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ₀ : 0 ≤ ρ)
+    (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0)
+    (hρ_int : Integrable (finiteLevelPeriodWeight ρ)
+      (cosetMeasure volume (volume.prod volume) G.sum))
+    (hρ_inv : ∀ a : G E t' × G E s, ∀ g,
+      finiteLevelPeriodWeight ρ (G.sum a * g) = finiteLevelPeriodWeight ρ g) :
+    0 < periodExchangeScale D V' ρ := by
+  rw [periodExchangeScale_eq, norm_pos_iff]
+  refine mul_ne_zero ?_ (by simp [periodVacuumFactor_eq])
+  intro h_zero
+  exact mem_closure_iff_frequently.1 (dense_re_eq_zero_of_integral_cosetMeasure_eq_zero volume
+    (volume.prod volume) G.isClosedEmbedding_sum (finiteLevelPeriodWeight_re_nonneg hρ₀)
+    hρ_inv hρ_int h_zero (1 : G E (t' ⊕ᵥ s)))
+      (finiteLevelPeriodWeight_re_ne_near_one hρ_ne_near_one)
+
 /-- Let the adapted splitting `D` split `X` as `W₁`, of even rank, plus a hyperbolic space, and let
 `σ' : b ⊕ b ⊕ n ≃ m` order the rows of a row datum. Let `v`, `v'` be Schwartz vectors in the real
-(Fock) data `PairFock` of `(X, V' ⊕ W₁)`, `(X, V')` and let `ρ ≥ 0` be nonzero near `1`. The real
+(Fock) data `PairFock` of `(X, V' ⊕ W₁)` and `(X, V')`. The real
 class of `V'` consists of the matrices of the form `yᴴ diag(t') y` at every infinite place
 (`RepresentedBy t'`). Suppose that the real slices of `v` vanish at the points with Gram matrix
 outside this class, or that `t' = -1` and the signs `s` contain a `1` with at most half of them
-(`negCount`) equal to `-1`. Then there is `periodScale > 0` such that, for every tame character `𝔠` of weight
-`μ` (`SplitTameChar`), if `IsPeriodIdentity` holds with weight `ρ` and period `I₀`, there is a
-number `C` with `‖C‖ = periodScale * ‖I₀‖` and the following property. At the point
+(`negCount`) equal to `-1`. Let `IsPeriodIdentity` hold for the tame character `𝔠` with weight
+`ρ` and period `I₀`. At the point
 `radicalElement c z * levi (q, g)` the Fourier coefficient at `j • T` of `ramifiedThetaIntegral`, the theta
 integral of `(X, V' ⊕ W₁)` on `v` and the row datum `stdRowDatum σ'` of the frame
-`(adaptedFrame 𝔠.readsAt D).dualL`, is `C` times that of `conjugateRamifiedThetaIntegral`, the one of `(X, V')` on `v'`
+`(adaptedFrame 𝔠.readsAt D).dualL`, is `periodExchangeCoefficient D V' 𝔠 σ' ρ I₀` times that of
+`conjugateRamifiedThetaIntegral`, the one of `(X, V')` on `v'`
 and the column datum `stdColDatum` of that frame, if `(T, q)` is a test pair for `V'`: (a) `T` is
 the form of `V'` and `q` is `scaleIdele E` times a basis of a lattice that is self-dual for `T`, or
 (b) `T` is invertible and outside the real class of `V'`. -/
-lemma exists_centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
+lemma centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
     {v : PairFock E r (t' ⊕ᵥ s)}
-    {v' : PairFock E r t'} (hn : 2 ∣ card n) {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ₀ : 0 ≤ ρ)
-    (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0) (hv : IsSchwartzVector v)
+    {v' : PairFock E r t'} (hn : 2 ∣ card n) {ρ : GInf E (t' ⊕ᵥ s) → ℝ}
+    (hv : IsSchwartzVector v)
     (hv' : IsSchwartzVector v')
     (h_vanish_or_signs : SlicesVanishOutside D (V'.sum W₁) t' v ∨
-      t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n) :
-    ∃ periodScale : ℝ, 0 < periodScale ∧ ∀ (𝔠 : SplitTameChar E μ) (I₀ : ℂ), IsPeriodIdentity X D V' 𝔠 v v' ρ I₀ →
-      ∃ C : ℂ, ‖C‖ = periodScale * ‖I₀‖ ∧
-      ∀ (T : Matrix b b E) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
-          (g : G E s), IsSelfDualTestPair V' T q →
-        D.centreCoeff ((j : E) • T)
-            (ramifiedThetaIntegral X (V'.sum W₁) 𝔠 v
-              (stdRowDatum σ' 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
-            (D.radicalElement c z * D.levi (q, g)) =
-          C * D.centreCoeff ((j : E) • T)
-            (conjugateRamifiedThetaIntegral X V' 𝔠 v' (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
-            (D.radicalElement c z * D.levi (q, g)) := by
-  -- In case (a) each coefficient is the integral of one term of the theta kernel. The integral for
-  -- the large side is unfolded in stages through `U V' × U W₁`, with the weight `ρ`, and the inner
-  -- integral is computed by `exists_integral_thetaTerm_eq_of_periods`.
+      t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n)
+    {I₀ : ℂ} (h_period : IsPeriodIdentity X D V' 𝔠 v v' ρ I₀)
+    (T : Matrix b b E) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
+    (g : G E s) (hT : IsSelfDualTestPair V' T q) :
+    D.centreCoeff ((j : E) • T)
+        (ramifiedThetaIntegral X (V'.sum W₁) 𝔠 v
+          (stdRowDatum σ' 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+        (D.radicalElement c z * D.levi (q, g)) =
+      periodExchangeCoefficient D V' 𝔠 σ' ρ I₀ * D.centreCoeff ((j : E) • T)
+        (conjugateRamifiedThetaIntegral X V' 𝔠 v'
+          (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+        (D.radicalElement c z * D.levi (q, g)) := by
   classical
-  -- the weight `ρ`, cut off at the finite places
-  let ρ' : G E (t' ⊕ᵥ s) → ℂ := fun g ↦
-    if ∃ u₀ : U 1 × U 1, U.blockSumOne u₀ * g.2 ∈ stdLevel E (b ⊕ n) then ρ g.1 else 0
-  have hρ'_nonneg (g : G E (t' ⊕ᵥ s)) : 0 ≤ (ρ' g).re := by
-    simpa [ρ', apply_ite Complex.re] using ite_nonneg (hρ₀ g.1) le_rfl
-  have hρ'_ne : ∀ᶠ g : G E (t' ⊕ᵥ s) in nhds 1, (ρ' g).re ≠ 0 := by
-    refine (hρ_ne_near_one.prod_nhds (isOpen_stdLevel.mem_nhds (one_mem _))).mono
-      fun g ⟨hg_inf, hg_fin⟩ ↦ ?_
-    unfold ρ'
-    rwa [ite_eq_left ⟨1, by rwa [map_one, one_mul]⟩]
-  -- `R ≠ 0` is the constant of unfolding in stages for `ρ'`
-  let R := unfoldingInStagesFactor volume volume volume G.sum ρ'
-  obtain ⟨hR, h_stages⟩ := integral_stages_eq_mul W₁.Γ volume volume volume G.sum
-    G.isClosedEmbedding_sum ρ' hρ'_nonneg hρ'_ne
-  let d₀ : (𝔸 E)ˣ := (scaleIdele E • V'.x).det
-  let κ₀ : ℂ := vacuumFactor (isAdapted_homSource D (V'.sum W₁)) /
-    vacuumFactor (isAdapted_homSource D V') * √(ideleAbs d₀) ^ card n
-  refine ⟨‖R * κ₀‖, norm_pos_iff.2 (mul_ne_zero hR (by simp [κ₀])), fun 𝔠 I₀ h_period ↦ ?_⟩
-  -- up to a constant `ε` of norm `1`, the row datum is the standard datum of the local frame of `D`
-  let ε := (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ'
-  obtain ⟨hε, h_std⟩ := (adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec
-    (χ := 𝔠.semilocalChar) σ'
-  change ‖ε‖ = 1 at hε
-  refine ⟨R * (κ₀ * ε * 𝔠.character.baseChange.val d₀ * I₀),
-    by simp [hε, mul_assoc, Circle.norm_coe],
-    fun T c z q g hT ↦ ?_⟩
   obtain ⟨int_large, zero_large⟩ :=
     ramifiedThetaIntegral_integrableTerms_and_centreCoeff_eq_zero X D V' 𝔠 σ' hv c z q g
   obtain ⟨int_small, zero_small⟩ :=
@@ -1085,10 +1165,15 @@ lemma exists_centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
     simp only [mul_one, conjTranspose_one, one_mul, quotMeasure_bot, gram_sum_fromRows_one_zero]
       at inv_large integrable_large coeff_large coeff_small
     -- Unfold the integral over `W₁.Γ \ U (V' ⊕ W₁)` in stages through `U V' × U W₁`.
+    have h_stages := integral_stages_eq_cosetIntegral_mul W₁.Γ volume volume volume G.sum
+      G.isClosedEmbedding_sum (finiteLevelPeriodWeight ρ)
+    obtain ⟨-, h_std⟩ := (adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec (χ := 𝔠.semilocalChar) σ'
     have h_unfold := h_stages _ (by unfold Splitting.thetaTerm; fun_prop) inv_large
       integrable_large _ fun ⟨h, u⟩ ↦
         exists_integral_thetaTerm_eq_of_periods X D V' 𝔠 hn h_period h_std c z g hk hY h u
-    rw [← coeff_small, ← mul_assoc R] at h_unfold
+    rw [← coeff_small, ← mul_assoc
+      ((∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
+      ∂cosetMeasure volume (volume.prod volume) G.sum))] at h_unfold
     exact coeff_large.trans h_unfold
   · -- Outside the real class both coefficients vanish: for the large side either by the support
     -- of the slices or, when `t' = -1`, by the signs (`centreCoeff_eq_zero_of_not_representedBy`).
@@ -1103,33 +1188,25 @@ lemma exists_centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
 
 /-- Let `D` split `X` as `W₁` plus a hyperbolic space, where `W₁` has even rank, and let `D₁` split
 `W₁` as `W` plus a hyperbolic plane. Let both splittings be adapted. Let `v`, `v'` be Schwartz
-vectors in the real (Fock) data `PairFock` of `(X, V' ⊕ W₁)`, `(X, V')` and let `ρ ≥ 0` be nonzero
-near `1`. Suppose that the real slices of `v` vanish at the points whose Gram matrix is not
-represented by the signs `t'` of `V'`, or that `t' = -1` and the signs `s` of `W₁` contain a `1`
-with at most half of them equal to `-1`. Then there is `periodScale > 0` such that for every tame character
-`𝔠` of weight `μ`, if `IsPeriodIdentity` holds with weight `ρ` and period `I₀`, then there is a
-number `C` with `‖C‖ = periodScale * ‖I₀‖` such that for every integral `z` at the ramified places the theta
+vectors in the real (Fock) data `PairFock` of `(X, V' ⊕ W₁)` and `(X, V')`. Suppose that the real
+slices of `v` vanish at the points whose Gram matrix is not represented by the signs `t'` of `V'`, or that `t' = -1` and the signs `s` of `W₁` contain a `1`
+with at most half of them equal to `-1`. Let `IsPeriodIdentity` hold for the tame character `𝔠` with
+weight `ρ` and period `I₀`. Then for every integral `z` at the ramified places the theta
 integral `ramifiedThetaIntegral` of `(X, V' ⊕ W₁)` on `v` and the row datum `stdRowDatum σ' χ z` (`χ⁻¹ ∘ det`
-of the rows of `z` and the variable, ordered by `σ'`, where `χ = 𝔠.semilocalChar`) is `C` times the
-theta integral `conjugateRamifiedThetaIntegral` of `(X, V')` on `v'` and the column datum `x ↦ χ⁻¹ (det (z x))`. -/
-lemma exists_standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b ⊕ b ⊕ n ≃ m}
+of the rows of `z` and the variable, ordered by `σ'`, where `χ = 𝔠.semilocalChar`) is
+`periodExchangeCoefficient D V' 𝔠 σ' ρ I₀` times the theta integral
+`conjugateRamifiedThetaIntegral` of `(X, V')` on `v'` and the column datum `x ↦ χ⁻¹ (det (z x))`. -/
+lemma standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b ⊕ b ⊕ n ≃ m}
     {v : PairFock E r (t' ⊕ᵥ s)} {v' : PairFock E r t'} (hn : 2 ∣ card n)
-    {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ₀ : 0 ≤ ρ)
-    (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0)
-    (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v')
+    {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v')
     (h_vanish_or_signs : SlicesVanishOutside D (V'.sum W₁) t' v ∨
-      t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n) :
-    ∃ periodScale : ℝ, 0 < periodScale ∧ ∀ (𝔠 : SplitTameChar E μ) (I₀ : ℂ), IsPeriodIdentity X D V' 𝔠 v v' ρ I₀ →
-      ∃ c : ℂ, ‖c‖ = periodScale * ‖I₀‖ ∧ StandardExchangeAt X (V'.sum W₁) V' 𝔠 σ' v v' c := by
-  -- The difference `𝒟` of the two sides is a linear map on data for `V'`. At one standard datum
-  -- it vanishes at self-dual lattices (`exists_centreCoeff_eq_mul_of_isPeriodIdentity`);
-  -- `IsEquivariantLift.apply_eq_zero_of_areMatched` then gives `𝒟 = 0` on all standard data.
-  obtain ⟨periodScale, hK, h_coeff⟩ :=
-    exists_centreCoeff_eq_mul_of_isPeriodIdentity X D V' (μ := μ) (σ' := σ') hn hρ₀ hρ_ne_near_one
-      hv hv'
-      h_vanish_or_signs
-  refine ⟨periodScale, hK, fun 𝔠 I₀ h_period ↦ ?_⟩
-  obtain ⟨C, hC, coeff_eq⟩ := h_coeff 𝔠 I₀ h_period
+      t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n)
+    {I₀ : ℂ} (h_period : IsPeriodIdentity X D V' 𝔠 v v' ρ I₀) :
+    StandardExchangeAt X (V'.sum W₁) V' 𝔠 σ' v v' (periodExchangeCoefficient D V' 𝔠 σ' ρ I₀) := by
+  -- The difference of the theta integrals is a linear map on data for `V'`. Its vanishing at
+  -- self-dual lattices for the standard datum of the adapted frame implies vanishing for all
+  -- standard data by `IsEquivariantLift.apply_eq_zero_of_areMatched`.
+  let C := periodExchangeCoefficient D V' 𝔠 σ' ρ I₀
   have hm : 2 ∣ card m := (dvd_add hn (dvd_mul_right 2 _)).trans D.card_eq.symm.dvd
   obtain ⟨M, 𝒟, h_rep, h𝒟⟩ := exists_equivariantLift_for_ramifiedThetaDifference X (V'.sum W₁) V' 𝔠 σ'
     hm hv hv' C
@@ -1138,7 +1215,7 @@ lemma exists_standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b 
         ramifiedThetaIntegral X (V'.sum W₁) 𝔠 v (stdRowDatum σ' 𝔠.semilocalChar z) -
           C • conjugateRamifiedThetaIntegral X V' 𝔠 v' (stdColDatum 𝔠.semilocalChar z) :=
     h𝒟 (stdColDatum_mem_schwartzBruhat _ hz).1 (areMatched_stdRowDatum_stdColDatum σ' hz)
-  refine ⟨C, hC, fun z hz ↦ sub_eq_zero.1 ?_⟩
+  refine fun z hz ↦ sub_eq_zero.1 ?_
   set z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces) := (adaptedFrame 𝔠.readsAt D).dualL
   have hz₀ : IsIntMatrix O z₀ := (adaptedFrame 𝔠.readsAt D).blockRelations.isIntMatrix_dualL
   obtain ⟨h_mem₀, h_diff₀⟩ := 𝒟_std hz₀
@@ -1158,43 +1235,48 @@ lemma exists_standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b 
       = D.centreCoeff ((j : E) • T) F p - C * D.centreCoeff ((j : E) • T) F' p := by
         simpa only [h_diff₀, mul_one] using
           D.centreCoeff_mul_right_sub_smul hF hF' C 1 ((j : E) • T) p
-    _ = 0 := sub_eq_zero.2 (coeff_eq T c y q g hT)
+    _ = 0 := sub_eq_zero.2 (centreCoeff_eq_mul_of_isPeriodIdentity X D V' 𝔠 (σ' := σ') hn
+      hv hv' h_vanish_or_signs h_period T c y q g hT)
 
 /-- Let the adapted splittings `D` and `D₁` split `X` as `W₁` plus a hyperbolic space and `W₁`, of
 even rank, as `W` plus a hyperbolic plane. Let `V = V' ⊕ W₁`, let `v`, `v'` be Schwartz vectors in
-the real (Fock) data `PairFock` of `(X, V)`, `(X, V')`, and let `ρ ≥ 0` be nonzero near `1`. Suppose
+the real (Fock) data `PairFock` of `(X, V)`, `(X, V')`, and let `ρ ≥ 0` be nonzero near `1`.
+Assume its finite level cutoff is left invariant and integrable for the left coset measure. Suppose
 (a): for every tame character `𝔠` of weight `μ`, `IsPeriodIdentity` holds with weight `ρ` and period
 `period 𝔠`. Suppose (b): either the real slices of `v` vanish at the points whose Gram matrix is not
 represented by the signs `t'` of `V'`, or `t' = -1` and the signs `s` of `W₁` contain a `1` with at
-most half of them equal to `-1`. Then `RowColExchangeIdentity` holds with
-`ℓ 𝔠 = ‖period 𝔠‖ ^ 2 / L_*(n / 2)`: there is a real `C` such that for every `𝔠` some `c : ℂ` has
-`C * ‖c‖ ^ 2 = L_*(rk V - rk X / 2) * ℓ 𝔠` and, for all integral `z`, the theta integral
-`ramifiedThetaIntegral` of `(X, V)` on `v` and the row datum of `z` is `c` times the theta integral
-`conjugateRamifiedThetaIntegral` of `(X, V')` on `v'` and the column datum `x ↦ χ⁻¹ (det (z x))`. Here `n` is the rank
-of `W₁` and `L_*(e) = lValueProdInt 𝔠 e` is `∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ i ≤ e} |L^S(i, ν)| ^ 2`
-for `ν = 𝔠.character` and `S = 𝔠.ramifiedPlaces`. -/
+most half of them equal to `-1`. Then the positive scale is `periodExchangeScale D V' ρ`, and
+the standard exchange has coefficient `periodExchangeCoefficient D V' 𝔠 σ' ρ (period 𝔠)`.
+The squared norm divided by the square of that scale is
+`L_*(rk V - rk X / 2) * (‖period 𝔠‖ ^ 2 / L_*(rk W₁ / 2))`.
+Here `L_*(e) = lValueProdInt 𝔠 e`, the product of squared absolute L-values and residue powers. -/
 lemma rowColExchangeIdentity_of_periods [IsBaseAdapted D₁] {σ' : b ⊕ b ⊕ n ≃ m}
     {v : PairFock E r (t' ⊕ᵥ s)} {v' : PairFock E r t'} (period : SplitTameChar E μ → ℂ)
     (hn : 2 ∣ card n) {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ₀ : 0 ≤ ρ)
-    (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0) (hv : IsSchwartzVector v)
-      (hv' : IsSchwartzVector v')
+    (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0)
+    (hρ_int : Integrable (finiteLevelPeriodWeight ρ)
+      (cosetMeasure volume (volume.prod volume) G.sum))
+    (hρ_inv : ∀ a : G E t' × G E s, ∀ g,
+      finiteLevelPeriodWeight ρ (G.sum a * g) = finiteLevelPeriodWeight ρ g)
+    (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v')
     (h_period : ∀ 𝔠 : SplitTameChar E μ, IsPeriodIdentity X D V' 𝔠 v v' ρ (period 𝔠))
     (h_vanish_or_signs : SlicesVanishOutside D (V'.sum W₁) t' v ∨
       t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n) :
-    ∃ periodScale > (0 : ℝ), RowColExchangeIdentity X (V'.sum W₁) V' μ σ' v v' (periodScale⁻¹ ^ 2)
-      (fun 𝔠 : SplitTameChar E μ ↦ ‖period 𝔠‖ ^ 2 / lValueProdInt 𝔠 (card n / 2)) := by
-  obtain ⟨periodScale, hK, h_identity⟩ :=
-    exists_standardExchangeAt_of_periodIdentity X D D₁ V' (μ := μ) (σ' := σ') hn hρ₀
-      hρ_ne_near_one hv hv'
-      h_vanish_or_signs
-  refine ⟨periodScale, hK, hv, hv', fun 𝔠 ↦ ?_⟩
-  obtain ⟨c, hc, h_eq⟩ := h_identity 𝔠 (period 𝔠) (h_period 𝔠)
-  refine ⟨c, ?_, h_eq⟩
+    0 < periodExchangeScale D V' ρ ∧
+      ∀ 𝔠 : SplitTameChar E μ,
+        let c := periodExchangeCoefficient D V' 𝔠 σ' ρ (period 𝔠)
+        (periodExchangeScale D V' ρ)⁻¹ ^ 2 * ‖c‖ ^ 2 =
+          lValueProdInt 𝔠 (exchangeIndex (card m) (card (b ⊕ n))) *
+            (‖period 𝔠‖ ^ 2 / lValueProdInt 𝔠 (card n / 2)) ∧
+        StandardExchangeAt X (V'.sum W₁) V' 𝔠 σ' v v' c := by
+  have h_scale := periodExchangeScale_pos D V' hρ₀ hρ_ne_near_one hρ_int hρ_inv
+  refine ⟨h_scale, fun 𝔠 ↦ ⟨?_, standardExchangeAt_of_periodIdentity X D D₁ V' 𝔠 hn hv hv'
+    h_vanish_or_signs (h_period 𝔠)⟩⟩
   -- `periodScale` cancels, and `card (b ⊕ n) - card m / 2 = card n / 2`
   have h_rank : exchangeIndex (card m) (card (b ⊕ n)) = (card n : ℤ) / 2 := by
     unfold exchangeIndex
     grind [card_sum, D.card_eq]
-  rw [hc, h_rank]
-  field [(lValueProdInt_pos 𝔠 (card n / 2)).ne']
+  rw [norm_periodExchangeCoefficient, h_rank]
+  field [h_scale.ne', (lValueProdInt_pos 𝔠 (card n / 2)).ne']
 
 end New.Exchange

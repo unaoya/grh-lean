@@ -172,16 +172,61 @@ def specializeShallow {L : Type} [CommRing L] (r : ℕ) (x : MvPolynomial (Fin k
     if T.deepIndicator r v = 0 then C (x (X v)) else X v
 
 omit [NeZero N] in
+/-- A constant `C a` maps to the constant `C (x (C a))`. -/
+@[simp]
+lemma specializeShallow_C {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (a : K) :
+    T.specializeShallow r x (C a) = C (x (C a)) := by
+  simp [specializeShallow]
+
+omit [NeZero N] in
+/-- The specialization keeps `X v` when `v` is deep. -/
+lemma specializeShallow_X_of_deep {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) {v : Fin k × ZMod N}
+    (hv : T.deepIndicator r v ≠ 0) : T.specializeShallow r x (X v) = X v := by
+  simp [specializeShallow, hv]
+
+omit [NeZero N] in
+/-- The specialization sends a shallow variable `X v` to the constant `C (x (X v))`. -/
+lemma specializeShallow_X_of_shallow {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) {v : Fin k × ZMod N}
+    (hv : T.deepIndicator r v = 0) : T.specializeShallow r x (X v) = C (x (X v)) := by
+  simp [specializeShallow, hv]
+
+/-- The specialization of a monomial factors into the value of its shallow part and the monomial
+in its deep variables. -/
+lemma specializeShallow_monomial {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L)
+    (α : Fin k × ZMod N →₀ ℕ) (a : K) :
+    T.specializeShallow r x (monomial α a) =
+      C (x (C a) * x (∏ v with T.deepIndicator r v = 0, X v ^ α v)) *
+        ∏ v with T.deepIndicator r v ≠ 0, X v ^ α v := by
+  classical
+  simp [specializeShallow, prod_fintype, prod_ite, mul_assoc]
+
+omit [NeZero N] in
+/-- Evaluating the remaining variables at `x ∘ X` recovers the original evaluation `x`. -/
+@[simp]
+lemma eval_comp_specializeShallow {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) :
+    (eval (x ∘ X)).comp (T.specializeShallow r x) = x := by
+  ext v
+  · simp
+  · by_cases hv : T.deepIndicator r v = 0
+    · simp [T.specializeShallow_X_of_shallow r x hv]
+    · simp [T.specializeShallow_X_of_deep r x hv]
+
+omit [NeZero N] in
 /-- If `x` is injective, so is `T.specializeShallow r x`. This is the ring map that keeps the
 variables deep for `r` and reads the constants and the other variables in `L` through `x`. A
 variable `X (b, s)` is deep for `r` if `T.isEven s` and `r ≤ b`, or if `s` is odd and `b < r`. -/
 theorem specializeShallow_injective {L : Type} [CommRing L] (r : ℕ)
     {x : MvPolynomial (Fin k × ZMod N) K →+* L} (hx : Function.Injective x) :
     Function.Injective (T.specializeShallow r x) := by
-  have h_factor : x = (eval (x ∘ X)).comp (T.specializeShallow r x) := by
-    ext <;> simp [specializeShallow, apply_ite]
-  rw [h_factor, RingHom.coe_comp] at hx
-  exact hx.of_comp
+  have h_comp : Function.Injective ((⇑(eval (x ∘ X))) ∘ ⇑(T.specializeShallow r x)) := by
+    rw [← RingHom.coe_comp, T.eval_comp_specializeShallow]
+    exact hx
+  exact h_comp.of_comp
 
 /-- If `x` is injective, the ring map `T.specializeShallow r x` does not send the polynomial with
 coefficients `F ≠ 0` to zero. -/
@@ -218,7 +263,7 @@ theorem sourceMonomials_nonempty {L : Type} [CommRing L] {n r : ℕ}
     x (C (F β)) * x (∏ v with T.deepIndicator r v = 0, X v ^ exponentOf β v)
   have h_expand : T.specializeShallow r x (polyOfCoeffs F) =
       ∑ β : Exponents N k n, C (c β) * ∏ v ∈ deep, X v ^ exponentOf β v := by
-    simp [polyOfCoeffs, specializeShallow, prod_fintype, prod_ite, c, deep, mul_assoc]
+    simp [polyOfCoeffs, specializeShallow_monomial, c, deep]
   have h_coeff : ∑ β : Exponents N k n, (if α = deepPart β then c β else 0) ≠ 0 := by
     simpa [h_expand, coeff_sum, coeff_prod_X_pow] using hα
   obtain ⟨β, h_eq, hc⟩ : ∃ β : Exponents N k n, α = deepPart β ∧ c β ≠ 0 := by
@@ -273,6 +318,11 @@ non-zero entries.
 /-- For `k = 2 r + m`, the pair `t = (a, l)` with `a < r` and `l ≤ m` names a position of a `k × k`
 matrix in the row `a`. -/
 def entryRow {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) : Fin k := ⟨t.1, by lia⟩
+
+/-- The natural row index of position `t` is `t.1`. -/
+@[simp]
+lemma entryRow_val {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) :
+    (entryRow hm t : ℕ) = t.1 := rfl
 
 /-- For `k = 2 r + m`, the pair `t = (a, l)` names a position of a `k × k` matrix in the column
 `a + r` if `l = 0`, and in the column `k - l ≥ 2 r` otherwise. -/
@@ -329,7 +379,7 @@ noncomputable def shallowTranslation {r m k : ℕ} (hm : 2 * r + m = k)
   let A : Matrix (Fin k) (Fin k) W :=
     ∑ t : Fin r × Fin (m + 1), Matrix.single (entryRow hm t) (entryCol hm t) (y t).out
   -- The positions lie in rows `< r` and columns `≥ r`, so `A ^ 2 = 0` and `1 - A` inverts `1 + A`.
-  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := by simp [entryRow]
+  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := by simp
   have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by grind [entryCol]
   have h_sq : A * A = 0 := by
     simp [A, univ.sum_mul_sum, fun t t' ↦ (Fin.lt_def.2 ((h_row t').trans_le (h_col t))).ne']
@@ -356,20 +406,17 @@ lemma specializeShallow_polyAction_X_eq_sub [NeZero N]
     let g := shallowTranslation hm y
     ∀ v : Fin k × ZMod N, T.deepIndicator r v ≠ 0 →
       T.specializeShallow r x (T.polyAction g⁻¹ (X v)) = X v - C (T.entryFormValue hm x y v) := by
+  intro g v hv
   -- Take `g = 1 + A`, where `A` has the entry `(y t).out` at each position `t`.
   let A : Matrix (Fin k) (Fin k) W :=
     ∑ t : Fin r × Fin (m + 1), Matrix.single (entryRow hm t) (entryCol hm t) (y t).out
   have A_apply (a b : Fin k) : A a b = ∑ t : Fin r × Fin (m + 1),
       if entryRow hm t = a ∧ entryCol hm t = b then (y t).out else 0 := by
     simp [A, Matrix.sum_apply, Matrix.single]
-  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := by simp [entryRow]
   have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by grind [entryCol]
-  let g := shallowTranslation hm y
   have h_matrix (s : ZMod N) :
       T.letterMatrix s g⁻¹ = (if T.isEven s then 1 - A else 1 + Aᵀ).map (T.embedding s) := by
     simp [letterMatrix_apply, g, shallowTranslation, A]
-  change ∀ v, T.deepIndicator r v ≠ 0 → T.specializeShallow r x (T.polyAction g⁻¹ (X v)) = _
-  intro v hv
   have h_image : T.polyAction g⁻¹ (X v) =
       X v - ∑ t : Fin r × Fin (m + 1), C (T.embedding v.2 (y t).out) * T.entryCoeff hm v t := by
     have h_sum : ∑ t : Fin r × Fin (m + 1), C (T.embedding v.2 (y t).out) * T.entryCoeff hm v t =
@@ -386,12 +433,13 @@ lemma specializeShallow_polyAction_X_eq_sub [NeZero N]
   have h_coeff (t : Fin r × Fin (m + 1)) :
       T.specializeShallow r x (T.entryCoeff hm v t) = C (x (T.entryCoeff hm v t)) := by
     have h_zero : T.deepIndicator r (T.rootVar (entryCol hm t) (entryRow hm t) v.2) = 0 := by
-      cases h_even : T.isEven v.2 <;> simp [deepIndicator, rootVar, h_even, h_row t, h_col t]
-    rw [entryCoeff]
-    split_ifs <;> simp [specializeShallow, h_zero]
-  have h_X : T.specializeShallow r x (X v) = X v := by simp [specializeShallow, hv]
-  have h_C (a : K) : T.specializeShallow r x (C a) = C (x (C a)) := by simp [specializeShallow]
-  simp [h_image, h_coeff, h_X, h_C, entryFormValue, dotProduct]
+      cases h_even : T.isEven v.2 <;> simp [deepIndicator, rootVar, h_even, h_col t]
+    by_cases h_var : T.rootVar (entryRow hm t) (entryCol hm t) v.2 = v
+    · rw [entryCoeff, ite_eq_left h_var]
+      split_ifs <;> simp [T.specializeShallow_X_of_shallow r x h_zero]
+    · rw [entryCoeff, ite_eq_right h_var]
+      simp
+  simp [h_image, h_coeff, T.specializeShallow_X_of_deep r x hv, entryFormValue, dotProduct]
 
 end Points
 

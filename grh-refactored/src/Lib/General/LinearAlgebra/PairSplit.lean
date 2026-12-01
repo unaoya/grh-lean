@@ -12,8 +12,7 @@ open Submodule
 
 variable {A : Type*} [CommRing A] (R : Subring A)
 
-/-- An idempotent switch and the two coefficients relative to the switched generator.
-Rewritten from `New.IsValuationPair`. -/
+/-- An idempotent switch and the two coefficients relative to the switched generator. -/
 structure PairStep (a b : A) where
   /-- The idempotent that selects the second input on its component. -/
   e : R
@@ -28,16 +27,14 @@ structure PairStep (a b : A) where
   /-- The second input is the switched generator times its coefficient. -/
   right_eq : b = (a - (e : A) * (a - b)) * (z : A)
 
-/-- A reusable function giving the data for each pair of inputs.
-Rewritten from `New.IsValuationPair`. -/
+/-- A reusable function giving the data for each pair of inputs. -/
 abbrev ValuationPairOps := (a b : A) → PairStep R a b
 
 namespace ValuationPairOps
 
 variable {R}
 
-/-- Forget the coefficients and retain the existing span condition.
-Rewritten from `New.IsValuationPair`. -/
+/-- Forget the coefficients and retain the existing span condition. -/
 lemma isValuationPair (split : ValuationPairOps R) : IsValuationPair R := by
   intro a b
   let s := split a b
@@ -47,8 +44,7 @@ lemma isValuationPair (split : ValuationPairOps R) : IsValuationPair R := by
     ((span_singleton_le_iff_mem _ _).2 (mem_span_singleton.2 ⟨s.z, by
       simpa [Subring.smul_def, mul_comm] using s.right_eq.symm⟩))⟩
 
-/-- Restrict the ambient ring to the coefficient ring.
-Rewritten from `New.IsValuationPair.top`. -/
+/-- Restrict the ambient ring to the coefficient ring. -/
 def top (split : ValuationPairOps R) : ValuationPairOps (⊤ : Subring R) :=
   fun a b ↦
     let s := split a.val b.val
@@ -56,8 +52,7 @@ def top (split : ValuationPairOps R) : ValuationPairOps (⊤ : Subring R) :=
       Subtype.ext s.left_eq, Subtype.ext s.right_eq⟩
 
 open scoped Classical in
-/-- Split in a valuation domain using exact division and a divisibility comparison.
-Rewritten from `New.isValuationPair_top`. -/
+/-- Split in a valuation domain using exact division and a divisibility comparison. -/
 noncomputable def ofValuationRing [IsDomain A] [ValuationRing A] (quot : A → A → A)
     (exactQuot : ∀ a b : A, b ∣ a → b * quot a b = a) : ValuationPairOps (⊤ : Subring A) :=
   fun a b ↦
@@ -68,8 +63,7 @@ noncomputable def ofValuationRing [IsDomain A] [ValuationRing A] (quot : A → A
         by simpa using (exactQuot a b ((ValuationRing.dvd_total a b).resolve_left h)).symm, by simp⟩
 
 /-- Transport the split along a ring homomorphism with a supplied section. The section only
-supplies preimages of the two inputs, so it need not preserve ring operations.
-Rewritten from `New.Modulus.isValuationPair_residueRing`. -/
+supplies preimages of the two inputs, so it need not preserve ring operations. -/
 def mapToTop {B : Type*} [CommRing B] (split : ValuationPairOps R) (f : A →+* B) (lift : B → A)
     (hlift : Function.RightInverse lift f) : ValuationPairOps (⊤ : Subring B) :=
   fun a b ↦
@@ -134,8 +128,7 @@ lemma mul_quotient {F : Type*} [Field F] (O : ValuationSubring F) {a b : F}
 
 open scoped Classical in
 /-- Split over a valuation subring of a field by comparing valuations and dividing by the input
-of larger multiplicative valuation.
-Rewritten from `New.isValuationPair_valuationSubring`. -/
+of larger multiplicative valuation. -/
 noncomputable def ofValuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
     ValuationPairOps O.toSubring :=
   fun a b ↦ if h : O.valuation b ≤ O.valuation a then

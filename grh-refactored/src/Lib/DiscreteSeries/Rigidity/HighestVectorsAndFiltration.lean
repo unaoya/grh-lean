@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+public import Lib.DiscreteSeries.HighestWeightCoefficients.HighestVectorExtension
 public import Lib.General.LinearAlgebra.Eigenvalues
 
 /-!

@@ -171,6 +171,13 @@ Rewritten from `exists_det_permStep_eq`: the first determinant is that of the si
 noncomputable def signedStepShift (v : Fin (m + 1) → Bool) : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
   permStep v 1 1 - permStep v 0 1
 
+/-- The signed shift reads `ν (b, j + 1)` with sign determined by `v j`. -/
+@[simp]
+lemma signedStepShift_apply (v : Fin (m + 1) → Bool) (ν : Fin k × Fin (m + 1) → ℝ)
+    (b : Fin k) (j : Fin (m + 1)) :
+    signedStepShift v ν (b, j) = (if v j then 1 else -1) * ν (b, j + 1) := by
+  cases hv : v j <;> simp [signedStepShift, hv]
+
 /-- The triangular factor in `exists_det_permStep_eq`, before taking its determinant. -/
 noncomputable def triangularStep : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
   P • 1 - .pi fun x : Fin k × Fin (m + 1) ↦ Fin.cases 0 (fun j : Fin m ↦ proj (x.1, j.castSucc)) x.2
@@ -179,16 +186,22 @@ noncomputable def triangularStep : Module.End ℝ (Fin k × Fin (m + 1) → ℝ)
 noncomputable def permStepDetFactor (k : ℕ) (v : Fin (m + 1) → Bool) : ℝ :=
   (signedStepShift (k := k) v).det * (triangularStep (k := k) (m := m) P).det
 
+/-- The determinant factor is the product of the determinants of the signed shift and the
+triangular step. -/
+lemma permStepDetFactor_def (k : ℕ) (v : Fin (m + 1) → Bool) :
+    permStepDetFactor P k v = (signedStepShift (k := k) v).det *
+      (triangularStep (k := k) (m := m) P).det := rfl
+
 /-- Determinant factorisation from `exists_det_permStep_eq` for the specified constant. -/
 lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (m + 1) → Equiv.Perm (Fin k)) :
     (permStep v P σ).det = permStepDetFactor P k v * detOneSubPerm (P ^ (m + 1)) (ofFn σ).prod := by
   -- Factor the step map. `E` is the signed shift `ν_j ↦ ± ν_(j+1)` and `N` the triangular map
   -- `ν_j ↦ P ν_j - ν_(j-1)` with `ν_(-1) = 0`; neither depends on `σ`.
-  let E : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) := permStep v 1 1 - permStep v 0 1
+  let E := signedStepShift (k := k) v
   let N : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
     P • 1 - .pi fun x : Fin k × Fin (m + 1) ↦
       Fin.cases 0 (fun j : Fin m ↦ proj (x.1, j.castSucc)) x.2
-  change (permStep v P σ).det = (E.det * N.det) * _
+  rw [permStepDetFactor_def]
   -- `G` permutes block `j` by `σ_0 ⋯ σ_(j-1)`, which moves all the twist to the last step. There
   -- `A` reads the last block through `σ̄`, and `N ∘ B` places a vector in block `0`.
   let π : Perm (Fin k × Fin (m + 1)) := prodCongrLeft fun j ↦ partialProd σ j.castSucc
@@ -196,9 +209,6 @@ lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (
   let A : (Fin k × Fin (m + 1) → ℝ) →ₗ[ℝ] Fin k → ℝ :=
     funLeft ℝ ℝ fun b ↦ (partialProd σ (last (m + 1)) b, last m)
   let B : (Fin k → ℝ) →ₗ[ℝ] Fin k × Fin (m + 1) → ℝ := pi fun x ↦ P⁻¹ ^ x.2.val.succ • proj x.1
-  have h_E (ν : Fin k × Fin (m + 1) → ℝ) (b : Fin k) (j : Fin (m + 1)) :
-      E ν (b, j) = (if v j then 1 else -1) * ν (b, j + 1) := by
-    cases hv : v j <;> simp [E, hv]
   have h_G (ν : Fin k × Fin (m + 1) → ℝ) (b : Fin k) (j : Fin (m + 1)) :
       G ν (b, j) = ν (partialProd σ j.castSucc b, j) := by simp [G, π, permMatrix_mulVec]
   -- After `1 - B ∘ₗ A`, the map `N` subtracts the preceding block, read cyclically through `σ̄`.
@@ -210,7 +220,7 @@ lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (
       simp [N, A, B, mul_sub, (zero_lt_one.trans hP).ne', pow_succ, mul_assoc]
   have h_factor : permStep v P σ * G = E * G * N * (1 - B ∘ₗ A) := by
     refine LinearMap.ext fun ν ↦ funext fun ⟨b, j⟩ ↦ ?_
-    simp only [Module.End.mul_apply, permStep_apply, h_E, h_G, h_N]
+    simp only [Module.End.mul_apply, permStep_apply, E, signedStepShift_apply, h_G, h_N]
     -- Compare the entries by `partialProd σ j.succ = partialProd σ j.castSucc * σ j`.
     cases j using lastCases <;> simp [← succ_last, partialProd_succ]
   have h_AB : (P ^ (m + 1))⁻¹ • funLeft ℝ ℝ (ofFn σ).prod = A ∘ₗ B :=
@@ -219,7 +229,10 @@ lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (
   have h_det : (permStep v P σ).det * G.det = E.det * G.det * N.det * (1 - B ∘ₗ A).det := by
     simp only [← map_mul, h_factor]
   rw [detOneSubPerm, h_AB, det_one_sub_comp_comm A B]
-  exact mul_right_cancel₀ (show G.det ≠ 0 by simp [G]) (by linear_combination h_det)
+  have hG : G.det ≠ 0 := by simp [G]
+  have h_cancel : (permStep v P σ).det = E.det * N.det * (1 - B ∘ₗ A).det :=
+    mul_right_cancel₀ hG (by linear_combination h_det)
+  exact h_cancel
 
 /-- Change of variables for `P > 1`. The degree of a vector `β` at a letter `j` is `∑ b, β (b, j)`,
 and `degreeSlab k D` is the set of `β ≥ 0` whose degree at each `j` lies in `[D j - 1, D j]`. The

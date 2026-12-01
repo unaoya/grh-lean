@@ -36,7 +36,7 @@ Notions from other files:
 * `New.Selmer.IsRepOfType O k J c S R`: `R` is a conjugate self-dual representation of level `S`
   (`New.Selmer.IsConjSelfDualOfLevel`) with jumps `J`, and inertia at the chosen places acts through
   the roots of the labels `c`.
-* `New.Data.goodForms`, `New.Data.eigenPart`: the image of the idempotent e₀ on forms of principal
+* `New.Data.GoodForm`, `New.Data.eigenPart`: the image of the idempotent e₀ on forms of principal
   level at the chosen places, and the forms on which the Hecke operators act by given scalars.
 
 ## Relation to the literature
@@ -365,12 +365,12 @@ lemma eventually_trace_frob_eq_of_hasLiftHeckePolynomial (ι : PadicIso ℓ) [De
   -- `frobValue` of `V.charV`
   have char_eq : (x.place.q : ℂ) ^ V.rankDiff / V.charV.frobValue n x.place =
       heckeCoeff θ₀.val.1 ∅ x.place * heckeCoeff θ.val.1 ∅ x.place := by
-    simp [θ₀, θ, HasWeight.toAlgebraic, field, HeckeChar.atUniformizer, heckeCoeff, hμ, ← ha,
+    simp [θ₀, θ, HasWeight.toAlgebraic, field, heckeCoeff, hμ, ← ha,
       AutChar.frobValue, zpow_sub₀, Exchange.spaceChar_rankTwist n_even, FinPlace.coe_q_eq_sq_sqrt,
       pow_sub₀, O.rank_lt.le]
     ring
   have ν_ne : V.charW.frobValue r x.place ≠ 0 := by
-    simp [AutChar.frobValue, HeckeChar.atUniformizer]
+    simp [AutChar.frobValue]
   have normalised_eq : (V.charW.frobValue r x.place)⁻¹ * -(H x.place).coeff (card n - 1) =
       heckeCoeff θ₀.val.1 ∅ x.place * heckeCoeff θ.val.1 ∅ x.place * b x.place 1 +
         ∑ e ∈ .range V.rankDiff, (x.place.q : ℂ) ^ e := by
@@ -381,8 +381,7 @@ lemma eventually_trace_frob_eq_of_hasLiftHeckePolynomial (ι : PadicIso ℓ) [De
     normalizingAvatar_eq_of_isFrob_inv x.isPlaceOver hℓ 1 (by simpa using x.isFrob_inv)]
   simpa [mul_assoc] using congrArg ι.ιℓ normalised_eq
 
-/-- Twist the representation by the inverse descent character with the rank shift.
-Rewritten from `New.Selmer.exists_isMainSummand_of_isRepOfType`. -/
+/-- Twist the representation by the inverse descent character with the rank shift. -/
 noncomputable def mainSummandRep (ι : PadicIso ℓ) (O : DescentPair D.E r n)
     (R : GalRep ℓ D.E r) : GalRep ℓ D.E r :=
   twistByChar (O.hasWeight.inv.toAlgebraic 0 ((Fintype.card r - O.rankDiff : ℤ) / 2)).avatar R
@@ -395,8 +394,7 @@ places `v`, carried to `ℓ`-adic numbers by the isomorphism `ι.ιℓ : ℂ ≃
 jumps `J σ`, lowered by `(r - t) / 2 - cmSign σ * w v` with `v` the infinite place of `σ` and
 `cmSign σ` equal to `1` on the CM type and `-1` off it, obey the numerical conditions
 `IsMainSummandWeights`. Then there is a `T` with `IsMainSummand O b T`: a main summand that gives
-the traces of the representations attached to the lifts of `b` for all tame twists of `O`.
-Rewritten from `New.Selmer.exists_isMainSummand_of_isRepOfType`. -/
+the traces of the representations attached to the lifts of `b` for all tame twists of `O`. -/
 lemma mainSummandRep_spec (ι : PadicIso ℓ) [DecidableEq n]
     {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
     (hO : IsLiftSetting O c 1) (b : FinPlace D.E → ℕ → ℂ) (J : (D.E →+* ℂ) → Multiset ℤ)
@@ -489,11 +487,10 @@ seal Finset.sum in
 principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `O` be the `j`-th
 descent pair of the trivial twist, `1 ≤ j ≤ m = D.m`: its two spaces have dimensions `r = D.r` and
 `r + t`, `t = D.t`, and its character has weight `-D.liftWeight j`. Then some `r`-dimensional
-`ℓ`-adic Galois representation `T` of `D.E` has `IsMainSummand O` for `p`.
-Rewritten using `weightsOfRegularParameter`. -/
+`ℓ`-adic Galois representation `T` of `D.E` has `IsMainSummand O` for `p`. -/
 theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ)
     {p : FinPlace D.E × ℕ → ℂ}
-    (h_ne_bot : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) p ≠ ⊥) (j : D.LiftIndex) :
+    (h_ne_bot : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) p ≠ ⊥) (j : D.LiftIndex) :
     ∃ T : GalRep ℓ D.E D.RowIndex,
       IsMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ p (w, i))
         T := by
@@ -513,7 +510,7 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
       L (W.formRep _ g y) = rightRegular ℂ _ _ g (L y) :=
     congrArg Subtype.val (toAlgForm_formRep hκ g y)
   -- the action of the product of the finite groups at the chosen places
-  let π : Representation ℂ D.chosenGL (D.principalForms W) := D.principalRep W
+  let π : Representation ℂ D.chosenGL (D.PrincipalForm W) := D.principalRep W
   let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair .one j
   -- `e₀` fixes `z` and is the sum of the `tupleIdem c` over the good tuples `c`
   have h_fixed : π.asAlgebraHom D.e₀ z = z := (D.isCentralProj_e₀.1.map _).mem_range_iff.1 hz_good
@@ -523,7 +520,7 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
   have h_setting : IsLiftSetting O c 1 := isLiftSetting_descentPair D 1 j hc_good
   have h_level : L z ∈ levelSpace (rightRegular ℂ (Gf D.E D.RowIndex) _) D.chosenLevel := by
     simp [← L_equiv, mem_levelSpace.1 z.property]
-  have h_form : L z ∈ (stdSpace D.E D.RowIndex).forms (d, κ) := (toAlgForm _ hκ z.val).property
+  have h_form : L z ∈ (stdSpace D.E D.RowIndex).AlgebraicForm (d, κ) := (toAlgForm _ hκ z.val).property
   have h_eig : IsEigenform (L z) fun w : FinPlace D.E ↦
       heckePoly w.q (card D.RowIndex) fun i : ℕ ↦ p (w, i) := by
     refine D.isEigenform_of_hasHeckePolyAt (by simpa [L]) fun w hw ↦
@@ -549,7 +546,7 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
     mainSummandRep_spec ι h_setting _ (jumps (d, κ) (card D.RowIndex)) R ?_ (fun g ↦ ?_) ?_⟩
   · -- the level is maximal off the chosen places and their conjugates; at the chosen place `i`
     -- the idempotent of the label `c i` does not kill `z`, or else `tupleIdem c` would
-    have L_inj : Function.Injective (L.domRestrict (D.principalForms W)) := fun _ ↦ by simp [L]
+    have L_inj : Function.Injective (L.domRestrict (D.PrincipalForm W)) := fun _ ↦ by simp [L]
     have h_label (i : O.ChosenIndex) : HasProductLabel (L z)
         (O.isConjApart_chosenPlace.star_ne i i) (faithfulChar (ResField (O.chosenPlace i)))
         (card D.RowIndex)

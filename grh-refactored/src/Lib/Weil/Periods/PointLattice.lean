@@ -300,13 +300,12 @@ lemma stringProj_eq_of_formFin_eq {z' : ι → 𝔸f E}
   simpa [Space.formFin] using h_form
 
 /-- The order of the graded coordinates obtained by appending the string indices to an
-order of `X`. Rewritten from `New.Grading.exists_isPrimitiveMatrix_basis`. -/
+order of `X`. -/
 def matrixIndexOrder (xs : List X) : List ι :=
   (xs.map Sum.inl ++ (List.finRange s).map Sum.inr).map Y.indexEquiv
 
 omit [Fintype X] in
-/-- Every coordinate occurs in the combined order when every index of `X` occurs.
-Rewritten from `New.Grading.exists_isPrimitiveMatrix_basis`. -/
+/-- Every coordinate occurs in the combined order when every index of `X` occurs. -/
 lemma mem_matrixIndexOrder (xs : List X) (hx : ∀ x, x ∈ xs) (i : ι) :
     i ∈ Y.matrixIndexOrder xs := by
   obtain ⟨j | j, rfl⟩ := Y.indexEquiv.surjective i
@@ -314,16 +313,14 @@ lemma mem_matrixIndexOrder (xs : List X) (hx : ∀ x, x ∈ xs) (i : ι) :
   · exact List.mem_map.2 ⟨.inr j, by simp, rfl⟩
 
 omit [Fintype X] in
-/-- The combined order has distinct indices if the supplied order does.
-Rewritten from `New.Grading.exists_isPrimitiveMatrix_basis`. -/
+/-- The combined order has distinct indices if the supplied order does. -/
 lemma nodup_matrixIndexOrder (xs : List X) (hx : xs.Nodup) : (Y.matrixIndexOrder xs).Nodup := by
   apply List.Nodup.map Y.indexEquiv.injective
   rw [List.nodup_append]
   exact ⟨hx.map Sum.inl_injective, (List.nodup_finRange s).map Sum.inr_injective, by simp⟩
 
 variable (Y x) in
-/-- The primitive basis of the string part in the finite frame of the point.
-Rewritten from `New.Grading.exists_isPrimitiveMatrix_basis`. -/
+/-- The primitive basis of the string part in the finite frame of the point. -/
 noncomputable def primitiveStringBasis (rows : List ι) (hr : ∀ i, i ∈ rows) :
     Matrix ι (Fin s) (𝔸f E) :=
   let S : Matrix ι (Fin s) (𝔸f E) := inclMatrix (𝔸f E) fun b ↦ Y.indexEquiv (.inr b)
@@ -341,8 +338,7 @@ noncomputable def primitiveStringBasis (rows : List ι) (hr : ∀ i, i ∈ rows)
 variable (Y x) in
 omit [Fintype X] in
 /-- The space `X^⊥` has a basis `B` that is primitive in the lattice of `x`: read in the frame
-`V.xFin * x`, the matrix `B` is integral with an integral left inverse.
-Rewritten from `New.Grading.exists_isPrimitiveMatrix_basis`. -/
+`V.xFin * x`, the matrix `B` is integral with an integral left inverse. -/
 lemma primitiveStringBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) :
     let B := Y.primitiveStringBasis x rows hr
     IsPrimitiveMatrix (Ô E) ((V.xFin * x.val)⁻¹.val * B) ∧
@@ -352,11 +348,11 @@ lemma primitiveStringBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) :
   let S : Matrix ι (Fin s) (𝔸f E) := inclMatrix (𝔸f E) fun b ↦ Y.indexEquiv (.inr b)
   have h_left : Sᵀ * S = 1 := by
     ext1 a b
-    simp [S, inclMatrix, mul_apply, one_apply, eq_comm]
+    simp [S, mul_apply, one_apply, eq_comm]
   have h_proj (y : ι → 𝔸f E) : Y.stringProj y = S *ᵥ Sᵀ *ᵥ y := by
     ext1 i
     obtain ⟨a | a, rfl⟩ := Y.indexEquiv.surjective i <;>
-      simp [S, inclMatrix, mulVec, dotProduct, one_apply, stringProj_apply_inl,
+      simp [S, mulVec, dotProduct, one_apply, stringProj_apply_inl,
         stringProj_apply_inr]
   let g := V.xFin * x.val
   have h_inv : (Sᵀ * g.val) * (g⁻¹.val * S) = 1 := by
@@ -446,13 +442,11 @@ lemma star_smul_latticePlus_le_latticeMinus (h_le : c • Y.latticePlus x ≤ Y.
   smul_le_iff_forall.2 fun _ hz ↦ (mem_latticeMinus_iff_formFin
     (stringProj_smul_of_mem_latticePlus hz)).2 (formFin_star_smul_mem h_le hz)
 
-/-- The block on the coordinates of `X` of the matrix of a finite point.
-Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+/-- The block on the coordinates of `X` of the matrix of a finite point. -/
 def finXBlock (g : Gf E ι) : Matrix X X (𝔸f E) :=
   (V.ratCoordMatrixFin g).submatrix (Y.indexEquiv ∘ Sum.inl) (Y.indexEquiv ∘ Sum.inl)
 
-/-- Fixing the string pointwise leaves precisely the block on `X` and an identity block.
-Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+/-- Fixing the string pointwise leaves precisely the block on `X` and an identity block. -/
 lemma finXBlock_decomp {g : Gf E ι}
     (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
     V.ratCoordMatrixFin g = gradedBlocks Y.indexEquiv Y.indexEquiv (Y.finXBlock g) 1 := by
@@ -480,8 +474,7 @@ lemma finXBlock_decomp {g : Gf E ι}
     obtain ⟨j' | j', rfl⟩ := Y.indexEquiv.surjective j <;>
       simp [finXBlock, M, h_row, h_col, one_apply]
 
-/-- The block on `X` is unitary when the finite point fixes the string.
-Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+/-- The block on `X` is unitary when the finite point fixes the string. -/
 lemma finXBlock_isometry {g : Gf E ι}
     (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
     (Y.finXBlock g)ᴴ * 1 * Y.finXBlock g = 1 := by
@@ -492,15 +485,13 @@ lemma finXBlock_isometry {g : Gf E ι}
     fromBlocks_conjTranspose] using
     congrArg (fun Z ↦ (Z.submatrix Y.indexEquiv Y.indexEquiv).toBlocks₁₁) h_isom
 
-/-- The finite point of `X` obtained by restricting a point fixing the string.
-Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+/-- The finite point of `X` obtained by restricting a point fixing the string. -/
 def restrictFinToX (g : Gf E ι)
     (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) : Gf E X :=
   ⟨(Units.mkOfMulEqOne ((Y.finXBlock g)ᴴ * 1) (Y.finXBlock g) (Y.finXBlock_isometry hg))⁻¹,
     Y.finXBlock_isometry hg⟩
 
-/-- Embedding the restricted point recovers the original point.
-Rewritten from `exists_inclXFin_eq_of_mulVec_eq`. -/
+/-- Embedding the restricted point recovers the original point. -/
 lemma inclXFin_restrictFinToX {g : Gf E ι}
     (hg : ∀ y : ι → 𝔸f E, Y.stringProj y = y → V.ratCoordMatrixFin g *ᵥ y = y) :
     Y.inclXFin (Y.restrictFinToX g hg) = g :=

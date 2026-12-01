@@ -348,7 +348,7 @@ lemma exists_finMultiplier_eq_neg_pow {w : FinPlace E} (hw : star w = w) {r : �
     mem_supportedOn.1 hx u hu fun h_star ↦ hu (star_injective (h_star.trans hw.symm))
   obtain ⟨n, h_pow⟩ : ∃ n : ℕ, glMultiplier x.val = (υ.atUniformizer w * √w.q) ^ n :=
     ⟨_, glMultiplier_eq_pow_of_local h_away ((saturatingElem x.val).property.map_evalAt w)⟩
-  have h_unif : υ.atUniformizer w * √w.q = -(r : ℂ) := by simp [υ_inert, hw, ← hr]
+  have h_unif : υ.atUniformizer w * √w.q = -(r : ℂ) := by simp [↓υ_inert w hw, ← hr]
   exact ⟨n, by rw [finMultiplier, h_pow, h_unif]⟩
 
 /-- Let `w = star w` be an inert place with `w.q = r ^ 2` residue field elements, `r ≡ 3` modulo

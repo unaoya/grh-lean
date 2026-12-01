@@ -6,7 +6,7 @@ public import Lib.GaloisRep.Main.AllRanks
 /-!
 # Auxiliary places, base level, integral Hecke algebra and operators at the auxiliary places
 
-Base data `D` consist of a finite set `D.places` of places and a space `D.forms` of forms of a fixed
+Base data `D` consist of a finite set `D.places` of places and a space `D.TypedForm` of forms of a fixed
 type at `D.places`. The forms of principal level at finitely many further places make up a
 finite-dimensional space with an integral lattice. Functions on the systems of eigenvalues act on
 this space, by a scalar on the forms of each system. Those that keep integral forms make up a closed
@@ -17,8 +17,8 @@ residue fields give operators that commute with this algebra.
 
 * `New.Patching.TaylorWilesPlaces`: Frobenius data at places `w j` whose residue fields have
   order ≡ 1 mod m.
-* `New.Patching.BaseLevel.formsOfLevel`: the forms of that type and principal level at `L`, with the
-  lattice `New.Patching.BaseLevel.ellIntegralForms` of integral forms and the algebra
+* `New.Patching.BaseLevel.FormOfLevel`: the forms of that type and principal level at `L`, with the
+  lattice `New.Patching.BaseLevel.EllIntegralForm` of integral forms and the algebra
   `New.Patching.BaseLevel.integralEnd` that keeps it.
 * `New.Patching.BaseLevel.heckeAlgebra`, `New.Patching.BaseLevel.heckeAction`: the functions whose
   operator keeps integral forms, and their action; `New.Patching.BaseLevel.isClosed_heckeAlgebra`:
@@ -27,7 +27,7 @@ residue fields give operators that commute with this algebra.
   `w j`. They commute with the Hecke algebra.
 * `New.Patching.BaseLevel.residueRep`: the action of the groups `GL_N` over the residue fields,
   `N = |n|`; its fixed forms are those of base level
-  (`New.Patching.BaseLevel.mem_formsOfLevel_empty_iff_residueRep_fixed`).
+  (`New.Patching.BaseLevel.mem_formOfLevel_empty_iff_residueRep_fixed`).
 * `New.Patching.BaseLevel.exists_higman_operator`: for a finite group `Δ` embedded in the product of
   the groups `GL_N` over the residue fields at the places `w j` (all off level), an operator `Ψ`
   with `∑ g⁻¹ Ψ g = c`.
@@ -35,7 +35,7 @@ residue fields give operators that commute with this algebra.
 Notions from other files:
 * `New.levelOf`: The elements of K₀ = `stdLevel E n` whose reductions modulo the places w_i lie in a
   subgroup H of ∏_i GL_n(k_{w_i}); for H = ⊥ this is the principal level at these places.
-* `New.Space.forms`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
+* `New.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
   with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`.
 * `New.Patching.Isotypic`: An isotypic space of forms: for a system t of Hecke eigenvalues at the
   finite places, the forms that are Hecke eigenforms with eigenvalues t at almost all places.
@@ -59,7 +59,7 @@ noncomputable section
 
 * `New.Patching.TaylorWilesPlaces`, `New.Patching.BaseLevel`: the auxiliary places and the base
   data.
-* `New.Patching.BaseLevel.ellIntegralForms`, `New.Patching.BaseLevel.formsOfLevel`,
+* `New.Patching.BaseLevel.EllIntegralForm`, `New.Patching.BaseLevel.FormOfLevel`,
   `New.Patching.BaseLevel.integralEnd`: the integral forms, the forms of level `L`, and the
   endomorphisms of the latter that keep integral forms.
 * `New.Patching.BaseLevel.Eigensystem`, `New.Patching.BaseLevel.IsOffLevel`: the systems of
@@ -98,24 +98,24 @@ attribute [instance] TaylorWilesPlaces.apart
 
 /-! ### The base level and deeper levels -/
 
-/-- Base data: a finite set `places` of places; a space `forms` of forms of fixed type at `places`;
+/-- Base data: a finite set `places` of places; a space `TypedForm` of forms of fixed type at `places`;
 a common multiple m of the orders of all stabilisers Γ ∩ gK₀g⁻¹. Here Γ is the group of rational
 points and K₀ = `stdLevel E n`. -/
 structure BaseLevel where
   /-- The finite set of places of the level. -/
   places : Finset (FinPlace E)
   /-- The space of forms of weight `κ` that have the given type at `places`. -/
-  forms : Submodule ℂ (V.forms κ)
-  /-- `forms` is kept by every operator that commutes with the maximal level at the places of
+  TypedForm : Submodule ℂ (V.AlgebraicForm κ)
+  /-- `TypedForm` is kept by every operator that commutes with the maximal level at the places of
   `places` and their conjugates. -/
-  map_mem_forms (T : V.forms κ →ₗ[ℂ] V.forms κ) :
-    (∀ k : stdLevel E n, Commute (V.formTranslation κ (componentOn n places k)) T) → forms ≤
-      forms.comap T
-  /-- Some open subgroup acts on `forms` by a character, through its components at the places of
+  map_mem_typedForm (T : V.AlgebraicForm κ →ₗ[ℂ] V.AlgebraicForm κ) :
+    (∀ k : stdLevel E n, Commute (V.formTranslation κ (componentOn n places k)) T) → TypedForm ≤
+      TypedForm.comap T
+  /-- Some open subgroup acts on `TypedForm` by a character, through its components at the places of
   `places` and their conjugates. -/
   exists_level :
     ∃ (K : Subgroup (Gf E n)) (χ : K →* ℂ),
-      K.IsOpen ∧ forms ≤ levelSpace ((V.formTranslation κ).comp (componentOn n places)) K χ
+      K.IsOpen ∧ TypedForm ≤ levelSpace ((V.formTranslation κ).comp (componentOn n places)) K χ
   /-- `m` is a multiple of the order of each stabiliser `Γ ∩ g K₀ g⁻¹`, where `Γ` is the group of
   rational points and `K₀ = stdLevel E n`. -/
   card_aut_dvd (g : Gf E n) : Nat.card (classAut V.Γf (stdLevel E n) g) ∣ m
@@ -127,9 +127,9 @@ namespace BaseLevel
 /-- Integral forms: the `New.Patching.EllAdicIntegers`-module of forms whose values at all points g
 integral above ℓ (the components of g at the places above ℓ lie in the local level) have coordinates
 that ιℓ sends to ℓ-adic integers. -/
-def ellIntegralForms [ThePrime ℓ] [PadicIso ℓ] : Submodule EllAdicIntegers (V.forms κ) where
+def EllIntegralForm [ThePrime ℓ] [PadicIso ℓ] : Submodule EllAdicIntegers (V.AlgebraicForm κ) where
   carrier :=
-    {f : ↥(V.forms κ) |
+    {f : ↥(V.AlgebraicForm κ) |
       ∀ g ∈ integralAbove n ℓ, ∀ i : WeylIndex n κ.1, ιℓ (f.1 g i) ∈ valuation.integer}
   add_mem' := by simp_all [add_mem]
   zero_mem' := by simp
@@ -145,7 +145,7 @@ def ellIntegralForms [ThePrime ℓ] [PadicIso ℓ] : Submodule EllAdicIntegers (
 `w` and `w̄` keep the integral forms. -/
 lemma localGroupAlgebra_le_endPreserving [ThePrime ℓ] [PadicIso ℓ] {w : FinPlace E}
     (hw : ↑ℓ ∉ w.asIdeal) :
-    localGroupAlgebra w ≤ endPreserving (W := V.forms κ) ellIntegralForms := by
+    localGroupAlgebra w ≤ endPreserving (W := V.AlgebraicForm κ) EllIntegralForm := by
   refine adjoin_le ?_
   rintro _ ⟨a, ha, rfl⟩ f hf g hg i
   have h_ne (v : FinPlace E) (hv : ↑ℓ ∈ v.asIdeal) : v ≠ w := by
@@ -163,22 +163,22 @@ lemma localGroupAlgebra_le_endPreserving [ThePrime ℓ] [PadicIso ℓ] {w : FinP
 
 /-- The action of G_f on forms of weight κ on V by right translation through the components at the
 places outside `D.places` and its conjugates. -/
-abbrev repOff : Gf E n →* V.forms κ →ₗ[ℂ] V.forms κ :=
+abbrev repOff : Gf E n →* V.AlgebraicForm κ →ₗ[ℂ] V.AlgebraicForm κ :=
   (V.formTranslation κ).comp (componentOn n (Set.conjClosure D.places)ᶜ)
 
-/-- The forms in `D.forms` that are fixed by the components off `D.places` and its conjugates of the
+/-- The forms in `D.TypedForm` that are fixed by the components off `D.places` and its conjugates of the
 principal level subgroup of K₀ at the places L. -/
-abbrev formsOfLevel : Submodule ℂ ↥(V.forms κ) :=
-  D.forms ⊓ levelSpace D.repOff (levelOf L ⊥)
+abbrev FormOfLevel : Submodule ℂ ↥(V.AlgebraicForm κ) :=
+  D.TypedForm ⊓ levelSpace D.repOff (levelOf L ⊥)
 
 /-- Systems of eigenvalues of level L: the isotypic spaces that contain a nonzero form of
-`New.Patching.BaseLevel.formsOfLevel`. -/
+`New.Patching.BaseLevel.FormOfLevel`. -/
 def Eigensystem : Set (Isotypic V κ) :=
-  {x : Isotypic V κ | ∃ f ∈ x.val ⊓ D.formsOfLevel L, f ≠ 0}
+  {x : Isotypic V κ | ∃ f ∈ x.val ⊓ D.FormOfLevel L, f ≠ 0}
 
 /-- The places off the level `L`: (a) neither `w` nor its conjugate is in `D.places`, and `w` is not
-above `ℓ`; (b) for each system `x` of level `L`, the forms of `x` in `D.formsOfLevel L` lie in
-`eigenformsAt V κ w (t w)`, where `t = x.heckeEigenvalues` is the chosen system of eigenvalues that
+above `ℓ`; (b) for each system `x` of level `L`, the forms of `x` in `D.FormOfLevel L` lie in
+`EigenformAt V κ w (t w)`, where `t = x.heckeEigenvalues` is the chosen system of eigenvalues that
 defines `x`. If `w` splits, (b) says that these forms are spherical at `w` with Hecke eigenvalues
 `t w`; otherwise it is no condition. -/
 def IsOffLevel [ThePrime ℓ] (w : FinPlace E) : Prop :=
@@ -187,7 +187,7 @@ def IsOffLevel [ThePrime ℓ] (w : FinPlace E) : Prop :=
   star w ∉ D.places ∧
   ↑ℓ ∉ w.asIdeal ∧
   -- (b) the forms of level `L` in each system have its eigenvalues at `w`
-  ∀ x ∈ D.Eigensystem L, x.val ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
+  ∀ x ∈ D.Eigensystem L, x.val ⊓ D.FormOfLevel L ≤ EigenformAt V κ w (x.heckeEigenvalues w)
 
 /-- An element `k` with component `1` at the places of `D.places` acts through `D.repOff`, the
 action through the components off `D.places` and its conjugates, as the plain translation by `k`. -/
@@ -199,25 +199,25 @@ lemma repOff_eq_of_mem_trivialOn (k : Gf E n) (hk : k ∈ trivialOn n D.places) 
   rw [repOff, MonoidHom.comp_apply, h_cut]
 
 /-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
-`New.Patching.BaseLevel.formsOfLevel` attached to the base data D and the family of finite places
+`New.Patching.BaseLevel.FormOfLevel` attached to the base data D and the family of finite places
 L. -/
 @[reducible]
-def FormEnd [ThePrime ℓ] [PadicIso ℓ] : Type := End ℂ (D.formsOfLevel L)
+def FormEnd [ThePrime ℓ] [PadicIso ℓ] : Type := End ℂ (D.FormOfLevel L)
   deriving Semiring, Ring, Algebra EllAdicIntegers
 
 /-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
-`New.Patching.BaseLevel.formsOfLevel` that preserve its integral forms. -/
+`New.Patching.BaseLevel.FormOfLevel` that preserve its integral forms. -/
 abbrev integralEnd [ThePrime ℓ] [PadicIso ℓ] : Subalgebra EllAdicIntegers (D.FormEnd L) :=
-  endPreserving (ellIntegralForms.comap ((formsOfLevel L).subtype.restrictScalars EllAdicIntegers))
+  endPreserving (EllIntegralForm.comap ((FormOfLevel L).subtype.restrictScalars EllAdicIntegers))
 
 /-- The forms of the base level, with no auxiliary places, are forms of every level `L`. -/
-lemma formsOfLevel_base_le : D.formsOfLevel ![] ≤ D.formsOfLevel L := by
+lemma formOfLevel_base_le : D.FormOfLevel ![] ≤ D.FormOfLevel L := by
   -- The principal level at the places `L` lies in the level of the empty family of places.
   have h_le : (levelOf L ⊥ : Subgroup (Gf E n)) ≤ levelOf (![] : Fin 0 → FinPlace E) ⊥ :=
     -- The product of the groups over the empty family is trivial.
     fun g hg ↦ mem_levelOf.mpr
       ⟨levelOf_le_stdLevel hg, Subgroup.mem_bot.mpr (Subsingleton.elim _ _)⟩
-  exact inf_le_inf_left D.forms (levelSpace_anti h_le)
+  exact inf_le_inf_left D.TypedForm (levelSpace_anti h_le)
 
 end BaseLevel
 
@@ -227,12 +227,12 @@ end New.Patching
 ## Scalar action of systems and the integral Hecke algebra
 
 For base data `D` (`New.Patching.BaseLevel`) and finitely many places `L`,
-`New.Patching.BaseLevel.formsOfLevel` is the space of forms in `V.forms κ` with two properties. At
+`New.Patching.BaseLevel.FormOfLevel` is the space of forms in `V.AlgebraicForm κ` with two properties. At
 `D.places` they satisfy the level condition of `D`. Off `D.places` and its conjugates they have
 principal level at `L` and maximal level elsewhere.
 
 * The space has finite dimension and is spanned by its isotypic parts
-  (`New.Patching.BaseLevel.formsOfLevel_le_of_eigensystem`), so operators can be compared there
+  (`New.Patching.BaseLevel.formOfLevel_le_of_eigensystem`), so operators can be compared there
   (`New.Patching.BaseLevel.formEnd_ext`).
 * The space has only finitely many systems, and almost every place is off the level
   (`New.Patching.BaseLevel.eventually_isOffLevel`).
@@ -252,13 +252,13 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
 open scoped Classical in
 /-- The forms of level `L` make up a finite-dimensional space: an open subgroup acts on them by a
 character. -/
-instance : FiniteDimensional ℂ (D.formsOfLevel L) := by
-  -- The group `K ⊓ levelOf L ⊥` is open and acts on `D.formsOfLevel L` through the character `χ`.
+instance : FiniteDimensional ℂ (D.FormOfLevel L) := by
+  -- The group `K ⊓ levelOf L ⊥` is open and acts on `D.FormOfLevel L` through the character `χ`.
   obtain ⟨K, χ, hK, hY⟩ := D.exists_level
   let χ' : ↥(K ⊓ levelOf L ⊥) →* ℂ := χ.comp (Subgroup.inclusion inf_le_left)
   have h_fin : Module.Finite ℂ (levelSpace (V.formTranslation κ) (K ⊓ levelOf L ⊥) χ') :=
     V.finite_formTranslation_levelSpace κ (hK.and isOpen_levelOf) χ'
-  have h_le : D.formsOfLevel L ≤ levelSpace (V.formTranslation κ) (K ⊓ levelOf L ⊥) χ' := by
+  have h_le : D.FormOfLevel L ≤ levelSpace (V.formTranslation κ) (K ⊓ levelOf L ⊥) χ' := by
     refine fun f ⟨hf_Y, hf_lev⟩ ↦ mem_levelSpace.mpr fun ⟨k, hk_K, hk_lev⟩ ↦ ?_
     -- `k` is its part at `D.places`, which acts by `χ`, times its part off `D.places`, which fixes
     -- `f`
@@ -283,27 +283,27 @@ instance : FiniteDimensional ℂ (D.formsOfLevel L) := by
 /-- Only finitely many systems of eigenvalues have level `L`. -/
 instance : Fintype (D.Eigensystem L) := by
   -- Choose a nonzero form of level `L` in each system. These forms are linearly independent in
-  -- `D.formsOfLevel L`, which has finite dimension.
+  -- `D.FormOfLevel L`, which has finite dimension.
   refine Set.Finite.fintype ?_
   have h_exists : ∀ x : D.Eigensystem L,
-      ∃ f ∈ (x : Isotypic V κ).val ⊓ D.formsOfLevel L, f ≠ 0 :=
+      ∃ f ∈ (x : Isotypic V κ).val ⊓ D.FormOfLevel L, f ≠ 0 :=
     fun x ↦ x.prop
   choose f hf hf_ne using h_exists
-  have h_indep : LinearIndependent ℂ fun x : Eigensystem L ↦ (⟨f x, (hf x).2⟩ : D.formsOfLevel L) :=
-    .of_comp (formsOfLevel L).subtype
+  have h_indep : LinearIndependent ℂ fun x : Eigensystem L ↦ (⟨f x, (hf x).2⟩ : D.FormOfLevel L) :=
+    .of_comp (FormOfLevel L).subtype
       (Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ (hf x).1) hf_ne)
   exact h_indep.finite
 
 /-- A finitely generated space `U` of forms inside an isotypic space `x` lies in
-`eigenformsAt V κ w (x.heckeEigenvalues w)` for almost every finite place `w`: its forms are
+`EigenformAt V κ w (x.heckeEigenvalues w)` for almost every finite place `w`: its forms are
 eigenforms at `w` with the eigenvalues of `x`. -/
-lemma _root_.New.Patching.Isotypic.eventually_le_eigenformsAt_of_fg (x : Isotypic V κ)
-    (U : Submodule ℂ (V.forms κ)) (hU : U.FG) :
-    U ≤ x.val → ∀ᶠ w : FinPlace E in cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w) := by
+lemma _root_.New.Patching.Isotypic.eventually_le_eigenformAt_of_fg (x : Isotypic V κ)
+    (U : Submodule ℂ (V.AlgebraicForm κ)) (hU : U.FG) :
+    U ≤ x.val → ∀ᶠ w : FinPlace E in cofinite, U ≤ EigenformAt V κ w (x.heckeEigenvalues w) := by
   -- Each generator is such an eigenform at almost every place, and so is a finite sum.
   refine fg_induction
     (motive := fun U _ ↦
-      U ≤ x.val → ∀ᶠ w : FinPlace E in cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
+      U ≤ x.val → ∀ᶠ w : FinPlace E in cofinite, U ≤ EigenformAt V κ w (x.heckeEigenvalues w))
     ?_ ?_ U hU
   · intro f h_le
     filter_upwards [Isotypic.mem_iff_eventually.mp (h_le (mem_span_singleton_self f))] with w hw
@@ -317,11 +317,11 @@ omit [PadicIso ℓ] in
 places above `ℓ`, and each system of level `L` has its eigenvalues there. -/
 lemma eventually_isOffLevel : ∀ᶠ w : FinPlace E in cofinite, D.IsOffLevel L w := by
   -- Each of the finitely many systems `x` of level `L` has its eigenvalues at almost all places on
-  -- `x.val ⊓ D.formsOfLevel L`, a space of finite dimension.
+  -- `x.val ⊓ D.FormOfLevel L`, a space of finite dimension.
   have h_systems : ∀ᶠ w : FinPlace E in cofinite, ∀ x ∈ D.Eigensystem L,
-      x.val ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w) := by
+      x.val ⊓ D.FormOfLevel L ≤ EigenformAt V κ w (x.heckeEigenvalues w) := by
     refine (Set.toFinite (D.Eigensystem L)).eventually_all.mpr fun x _hx ↦ ?_
-    exact x.eventually_le_eigenformsAt_of_fg _ (Finite.iff_fg.mp inferInstance) inf_le_left
+    exact x.eventually_le_eigenformAt_of_fg _ (Finite.iff_fg.mp inferInstance) inf_le_left
   filter_upwards [GaloisRep.eventually_notMem_star_notMem ℓ D.places, h_systems]
     with w ⟨hw_S, hw_star, hw_ell⟩ hw_eig
   exact ⟨hw_S, hw_star, hw_ell, hw_eig⟩
@@ -329,8 +329,8 @@ lemma eventually_isOffLevel : ∀ᶠ w : FinPlace E in cofinite, D.IsOffLevel L 
 open scoped Classical in
 /-- Forms of level `L` are fixed by the elements of K₀ = `stdLevel E n` whose components at the
 places of `L` and of `D.places` are `1`. -/
-lemma formsOfLevel_le_levelSpace :
-    D.formsOfLevel L ≤
+lemma formOfLevel_le_levelSpace :
+    D.FormOfLevel L ≤
       levelSpace (V.formTranslation κ)
         (stdLevel E n ⊓ trivialOn n ↑((Set.finite_range L).toFinset ∪ D.places)) := by
   -- An integral element trivial at `L` and `D.places` lies in the level, where `D.repOff` is the
@@ -352,13 +352,13 @@ open scoped Classical in
 /-- For a function `t` from systems to `PadicAlgCl ℓ`, a chosen endomorphism of the space of forms
 acting on the isotypic space of each system `x` by the scalar `ιℓ.symm (t x)`. -/
 @[irreducible]
-def diagOp : End ℂ (V.forms κ) :=
+def diagOp : End ℂ (V.AlgebraicForm κ) :=
   DFinsupp.lsum ℕ (fun x ↦ ιℓ.symm (t x) • x.1.1.subtype) ∘ₗ
     (DFinsupp.lsum ℕ fun x : D.Eigensystem L ↦ x.1.1.subtype).leftInverse
 
 omit [Finite J] in
 /-- On the isotypic space of a system `x`, the operator `diagOp t` is the scalar `ιℓ⁻¹ (t x)`. -/
-lemma diagOp_apply (x : Eigensystem L) {f : ↥(V.forms κ)} (hf : f ∈ (x : Isotypic V κ).val) :
+lemma diagOp_apply (x : Eigensystem L) {f : ↥(V.AlgebraicForm κ)} (hf : f ∈ (x : Isotypic V κ).val) :
     diagOp t f = ιℓ.symm (t x) • f := by
   classical
   -- The isotypic spaces are independent, so the sum map is injective and its left inverse sends
@@ -373,19 +373,19 @@ lemma diagOp_apply (x : Eigensystem L) {f : ↥(V.forms κ)} (hf : f ∈ (x : Is
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- The space `New.Patching.BaseLevel.formsOfLevel` is spanned by its eigenforms: a subspace N
+/-- The space `New.Patching.BaseLevel.FormOfLevel` is spanned by its eigenforms: a subspace N
 containing its intersection with every isotypic space of level L contains all of it. -/
-lemma formsOfLevel_le_of_eigensystem {N : Submodule ℂ (V.forms κ)}
-    (hN : ∀ x : D.Eigensystem L, (x : Isotypic V κ).val ⊓ D.formsOfLevel L ≤ N) :
-    D.formsOfLevel L ≤ N := by
-  -- `D.formsOfLevel L` is stable under the Hecke operators at the split places off `L` and
+lemma formOfLevel_le_of_eigensystem {N : Submodule ℂ (V.AlgebraicForm κ)}
+    (hN : ∀ x : D.Eigensystem L, (x : Isotypic V κ).val ⊓ D.FormOfLevel L ≤ N) :
+    D.FormOfLevel L ≤ N := by
+  -- `D.FormOfLevel L` is stable under the Hecke operators at the split places off `L` and
   -- `D.places`, so it is spanned by their common eigenforms (`le_span_isSphericalOff`), each of
   -- which lies in an isotypic space.
-  refine (le_span_isSphericalOff _ formsOfLevel_le_levelSpace ?_).trans ?_
+  refine (le_span_isSphericalOff _ formOfLevel_le_levelSpace ?_).trans ?_
   · intro w hw hw_off hw_off' j f hf
     obtain ⟨hf_Y, hf_lev⟩ := Submodule.mem_inf.mp hf
     refine Submodule.mem_inf.mpr ⟨?_, ?_⟩
-    · -- The type `D.forms` is kept: the operator at `w` commutes with the components at `D.places`.
+    · -- The type `D.TypedForm` is kept: the operator at `w` commutes with the components at `D.places`.
       have h_comm (k : stdLevel E n) : Commute (V.formTranslation κ (componentOn n D.places k))
           (heckeSplit (V.formTranslation κ) hw j) := by
         -- The component of `k` at `D.places` is trivial at `w`, as `w` and `star w` are off
@@ -395,10 +395,10 @@ lemma formsOfLevel_le_of_eigensystem {N : Submodule ℂ (V.forms κ)}
         refine LinearMap.ext fun x ↦ ?_
         rw [End.mul_apply, End.mul_apply]
         exact heckeSplit_comm_of_trivialOn hw j hk_triv
-      exact D.map_mem_forms _ h_comm hf_Y
+      exact D.map_mem_typedForm _ h_comm hf_Y
     · -- The level is kept: `f` is spherical at `w`, where the level elements are integral.
       have hf_sph : f ∈ sphericalAt (V.formTranslation κ) w :=
-        levelSpace_le_sphericalAt hw_off hw_off' (formsOfLevel_le_levelSpace hf)
+        levelSpace_le_sphericalAt hw_off hw_off' (formOfLevel_le_levelSpace hf)
       refine mem_levelSpace.mpr fun k ↦ ?_
       have h_comp_int :
           (componentOn n (.conjClosure D.places)ᶜ (k : Gf E n)).atPlace w ∈ localIntGL n w := by
@@ -417,15 +417,15 @@ lemma formsOfLevel_le_of_eigensystem {N : Submodule ℂ (V.forms κ)}
     have hx : x ∈ D.Eigensystem L := ⟨f, ⟨hfx, hf⟩, hf_ne⟩
     exact hN ⟨x, hx⟩ ⟨hfx, hf⟩
 
-/-- Two endomorphisms of the space `New.Patching.BaseLevel.formsOfLevel` L are equal if they agree
+/-- Two endomorphisms of the space `New.Patching.BaseLevel.FormOfLevel` L are equal if they agree
 on every form that lies in an isotypic space of a system of level L. -/
 lemma formEnd_ext {a b : D.FormEnd L}
     (h_agree :
-      ∀ (x : D.Eigensystem L) (y : D.formsOfLevel L), ↑y ∈ (x : Isotypic V κ).val → a y = b y) :
+      ∀ (x : D.Eigensystem L) (y : D.FormOfLevel L), ↑y ∈ (x : Isotypic V κ).val → a y = b y) :
     a = b := by
   -- The forms on which `a` and `b` agree contain the isotypic parts, hence everything.
-  have h_le : D.formsOfLevel L ≤ (eqLocus a b).map (formsOfLevel L).subtype :=
-    formsOfLevel_le_of_eigensystem fun x y ⟨hy_iso, hy_lev⟩ ↦
+  have h_le : D.FormOfLevel L ≤ (eqLocus a b).map (FormOfLevel L).subtype :=
+    formOfLevel_le_of_eigensystem fun x y ⟨hy_iso, hy_lev⟩ ↦
       ⟨⟨y, hy_lev⟩, h_agree x ⟨y, hy_lev⟩ hy_iso, rfl⟩
   refine LinearMap.ext fun y ↦ ?_
   obtain ⟨z, hz, hz_y⟩ := Submodule.mem_map.mp (h_le y.prop)
@@ -435,13 +435,13 @@ lemma formEnd_ext {a b : D.FormEnd L}
 /-- The `EllAdicIntegers`-algebra map that sends a function t from the systems of eigenvalues of
 level L (`New.Patching.BaseLevel.Eigensystem`) to `PadicAlgCl ℓ` to the operator (in `D.FormEnd L`,
 the ℂ-linear endomorphisms; ιℓ : ℂ → `PadicAlgCl ℓ` is the identification fixed by `PadicIso ℓ`) on
-`New.Patching.BaseLevel.formsOfLevel` L that multiplies the forms of each system x by the scalar
+`New.Patching.BaseLevel.FormOfLevel` L that multiplies the forms of each system x by the scalar
 `ιℓ.symm (t x)`. -/
 def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd L where
   toFun t :=
     (diagOp t).restrict <|
-      formsOfLevel_le_of_eigensystem fun x _ ⟨hf_iso, hf⟩ ↦
-        Submodule.mem_comap.2 (diagOp_apply t x hf_iso ▸ smul_mem (formsOfLevel (m := c) (D := D) L)
+      formOfLevel_le_of_eigensystem fun x _ ⟨hf_iso, hf⟩ ↦
+        Submodule.mem_comap.2 (diagOp_apply t x hf_iso ▸ smul_mem (FormOfLevel (m := c) (D := D) L)
           (ιℓ.symm (t x)) hf)
   -- Each law is checked on the isotypic spaces, where `diagOp t` is the scalar `ιℓ.symm (t x)`.
   map_one' := formEnd_ext fun x f hf ↦ Subtype.ext (by simp [diagOp_apply _ x hf])
@@ -456,7 +456,7 @@ def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] 
 
 /-- The Hecke algebra: the functions t from the systems of level L to `PadicAlgCl ℓ` whose
 operator `systemAction t` (multiplication of the forms of each system x by `ιℓ.symm (t x)`) keeps
-the integral forms of `New.Patching.BaseLevel.formsOfLevel` L integral. -/
+the integral forms of `New.Patching.BaseLevel.FormOfLevel` L integral. -/
 def heckeAlgebra (L : J → FinPlace E) :
     Subalgebra EllAdicIntegers (Eigensystem (m := c) (D := D) L → PadicAlgCl ℓ) :=
   (D.integralEnd (J := J) L).comap systemAction
@@ -472,13 +472,13 @@ def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
 lemma isClosed_heckeAlgebra :
     IsClosed (D.heckeAlgebra L : Set (D.Eigensystem L → PadicAlgCl ℓ)) := by
   classical
-  -- Membership of `t` says: for every integral form `f` in `D.formsOfLevel L`, point `g` integral
+  -- Membership of `t` says: for every integral form `f` in `D.FormOfLevel L`, point `g` integral
   -- above `ℓ` and coordinate `i`, the value of `systemAction t f` at `g` and `i` is integral.
   change IsClosed {t : D.Eigensystem L → PadicAlgCl ℓ |
-    ∀ f ∈ ellIntegralForms.comap ((formsOfLevel L).subtype.restrictScalars EllAdicIntegers),
+    ∀ f ∈ EllIntegralForm.comap ((FormOfLevel L).subtype.restrictScalars EllAdicIntegers),
       ∀ g ∈ integralAbove n ℓ, ∀ i : WeylIndex n κ.fst,
         NormedField.valuation
-          (ιℓ (((systemAction t f : V.forms κ) : Gf E n → WeylIndex n κ.fst → ℂ) g i)) ≤ 1}
+          (ιℓ (((systemAction t f : V.AlgebraicForm κ) : Gf E n → WeylIndex n κ.fst → ℂ) g i)) ≤ 1}
   -- an intersection over `f`, `hf`, `g`, `hg` and `i` of sets given by one inequality each
   simp only [Set.ofPred_forall]
   iterate 5 refine isClosed_iInter fun _ ↦ ?_
@@ -526,7 +526,7 @@ G_f supported at `w j` and its conjugate. -/
 def localOperators : Subalgebra EllAdicIntegers (D.integralEnd Q.place) where
   carrier :=
     {a : integralEnd Q.place |
-      ∃ b : localGroupAlgebra (Q.place j), ∀ y : ↥(formsOfLevel Q.place), (a.1 y).1 = b.1 y}
+      ∃ b : localGroupAlgebra (Q.place j), ∀ y : ↥(FormOfLevel Q.place), (a.1 y).1 = b.1 y}
   mul_mem' := fun ⟨a, ha⟩ ⟨b, hb⟩ ↦ ⟨a * b, by simp [ha, hb]⟩
   add_mem' := fun ⟨a, ha⟩ ⟨b, hb⟩ ↦ ⟨a + b, by simp [ha, hb]⟩
   algebraMap_mem' r := ⟨r • 1, by simp⟩
@@ -541,8 +541,8 @@ def residueRep : (∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) →* D.in
   let R := levelRep (H := ⊥) D.repOff 1 (reindexResidueGL Q).toMonoidHom (by simp)
   { toFun g :=
       ⟨(D.repOff (liftResidue ((reindexResidueGL Q).toMonoidHom g))).restrict fun y hy ↦
-          -- the type `D.forms` is kept, as `D.repOff` commutes with the components at `D.places`
-          ⟨D.map_mem_forms _ (fun _ ↦ Commute.map (Gf.ext (by aesop)) (V.formTranslation κ)) hy.1,
+          -- the type `D.TypedForm` is kept, as `D.repOff` commutes with the components at `D.places`
+          ⟨D.map_mem_typedForm _ (fun _ ↦ Commute.map (Gf.ext (by aesop)) (V.formTranslation κ)) hy.1,
             (R g ⟨y, hy.2⟩).2⟩,
         -- integral forms are kept, as the lift is integral above `ℓ`
         fun y hy x hx ↦ hy _ (mul_mem hx (stdLevel_le_localLevel
@@ -557,15 +557,15 @@ def residueRep : (∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) →* D.in
 variable {D Q j}
 
 private lemma residueRep_apply_coe (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j)))
-    (y : ↥(formsOfLevel Q.place)) :
-    ((D.residueRep Q g).val y : V.forms κ) =
+    (y : ↥(FormOfLevel Q.place)) :
+    ((D.residueRep Q g).val y : V.AlgebraicForm κ) =
       D.repOff (liftResidue ((reindexResidueGL Q).toMonoidHom g)) y :=
   rfl
 
 /-- A form of principal level at the auxiliary places has the maximal level `stdLevel` off
 `D.places` and its conjugates exactly when it is fixed by the group ∏_j GL_N(k_{w_j}), N = |n|. -/
-lemma mem_formsOfLevel_empty_iff_residueRep_fixed {y : ↥(formsOfLevel Q.place)} :
-    ↑y ∈ D.formsOfLevel ![] ↔
+lemma mem_formOfLevel_empty_iff_residueRep_fixed {y : ↥(FormOfLevel Q.place)} :
+    ↑y ∈ D.FormOfLevel ![] ↔
       ∀ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val y = y := by
   obtain ⟨hy_Y, hy_level⟩ := Submodule.mem_inf.1 y.prop
   refine ⟨fun hy g ↦ Subtype.ext ?_, fun hy ↦ ⟨hy_Y, ?_⟩⟩
@@ -604,7 +604,7 @@ of base level in each system have its eigenvalues at `w j` (`New.Patching.BaseLe
 placed at the index `j` acts on a form `y` of principal level as `k` does in the representation
 `New.Patching.localFormRep` of GL_N(E_{w j}) on forms. -/
 lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
-    (k : localIntGL (Fin (card n)) (Q.place j)) (y : ↥(formsOfLevel Q.place)) :
+    (k : localIntGL (Fin (card n)) (Q.place j)) (y : ↥(FormOfLevel Q.place)) :
     ((D.residueRep Q (Pi.mulSingle j (reduceGL k))).val y).val =
       localFormRep V κ (Q.apart.star_ne j j) k y := by
   -- `k'` is `k` with indices in `n`; `x` has component `k'` at `w j` and is `1` off `w j` and
@@ -668,23 +668,23 @@ lemma heckeAeval_mem_local_and_preserving
 omit [Fintype J] in
 /-- Composing two operators with the given local support and invariance preserves the level space.
 Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
-lemma localOperatorComp_mem_formsOfLevel
+lemma localOperatorComp_mem_formOfLevel
     (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) (a : D.integralEnd Q.place)
-    (T : Module.End ℂ (V.forms κ)) (T_local : T ∈ localGroupAlgebra (Q.place j)) :
+    (T : Module.End ℂ (V.AlgebraicForm κ)) (T_local : T ∈ localGroupAlgebra (Q.place j)) :
     let ρ := localFormRep V κ (Q.apart.star_ne j j)
     (∀ z ∈ levelSpace ρ.ρ proIwahori, T z ∈ levelSpace ρ.ρ proIwahori) →
-    (∀ y : D.formsOfLevel Q.place, (a.val y).val ∈ levelSpace ρ.ρ proIwahori) →
-    ∀ y : D.formsOfLevel Q.place, T (a.val y).val ∈ D.formsOfLevel Q.place := by
+    (∀ y : D.FormOfLevel Q.place, (a.val y).val ∈ levelSpace ρ.ρ proIwahori) →
+    ∀ y : D.FormOfLevel Q.place, T (a.val y).val ∈ D.FormOfLevel Q.place := by
   intro ρ T_fix ha_fix
   obtain ⟨h_w_notMem, h_star_w_notMem, -, -⟩ := hQ j
   -- `T` commutes with the components at `D.places`, which are trivial at `w j`: it keeps the type
-  -- `D.forms`
-  have mem_type (y : D.formsOfLevel Q.place) : T (a.val y).val ∈ D.forms := by
+  -- `D.TypedForm`
+  have mem_type (y : D.FormOfLevel Q.place) : T (a.val y).val ∈ D.TypedForm := by
     obtain ⟨hy_Y, -⟩ := Submodule.mem_inf.1 (a.val y).prop
     have h_comm_S (k : stdLevel E n) : Commute (V.formTranslation κ (componentOn n D.places k)) T :=
       commute_of_mem_localGroupAlgebra T_local (by simp [h_w_notMem, h_star_w_notMem])
-    exact D.map_mem_forms T h_comm_S hy_Y
-  have mem_level (y : D.formsOfLevel Q.place) :
+    exact D.map_mem_typedForm T h_comm_S hy_Y
+  have mem_level (y : D.FormOfLevel Q.place) :
       T (a.val y).val ∈ levelSpace D.repOff (levelOf Q.place ⊥) := by
     obtain ⟨-, hy_level⟩ := Submodule.mem_inf.1 (a.val y).prop
     refine mem_levelSpace.2 fun k ↦ ?_
@@ -692,7 +692,7 @@ lemma localOperatorComp_mem_formsOfLevel
       reindexGL_atPlace_mem_proIwahori_of_mem_levelOf k.prop
     -- `x` has the component of `k⁻¹` at `w j`; it fixes `a y` and `T (a y)`
     let x : Gf E n := ofSplitPlace (Q.apart.star_ne j j) ((k : Gf E n)⁻¹.atPlace _)
-    have x_fix (z : V.forms κ) (hz : z ∈ levelSpace ρ.ρ proIwahori) :
+    have x_fix (z : V.AlgebraicForm κ) (hz : z ∈ levelSpace ρ.ρ proIwahori) :
         V.formTranslation κ x z = z := by
       simpa [ρ, x] using hz ⟨_, k_iwahori⟩⁻¹
     -- the part of `k` off `D.places`, times `x`, is trivial at `w j`, so it commutes with `T`
@@ -712,14 +712,14 @@ Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
 noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
-    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+    (ha_fix : ∀ y : D.FormOfLevel Q.place,
       (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori) :
     D.integralEnd Q.place :=
   let ρ := localFormRep V κ (Q.apart.star_ne j j)
   let T := aeval (heckeCoset ρ.ρ proIwahori g) P
   have hT := heckeAeval_mem_local_and_preserving g P
-  ⟨(T ∘ₗ (D.formsOfLevel Q.place).subtype ∘ₗ a.val).codRestrict _
-      (localOperatorComp_mem_formsOfLevel hQ a T hT.1 (fun z hz ↦ hT.2 z hz) ha_fix),
+  ⟨(T ∘ₗ (D.FormOfLevel Q.place).subtype ∘ₗ a.val).codRestrict _
+      (localOperatorComp_mem_formOfLevel hQ a T hT.1 (fun z hz ↦ hT.2 z hz) ha_fix),
     fun y hy ↦ localGroupAlgebra_le_endPreserving (hQ j).2.2.1 hT.1 _ (a.prop y hy)⟩
 
 omit [Fintype J] in
@@ -728,9 +728,9 @@ Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
 lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
-    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+    (ha_fix : ∀ y : D.FormOfLevel Q.place,
       (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori)
-    (y : D.formsOfLevel Q.place) :
+    (y : D.FormOfLevel Q.place) :
     ((localAevalHecke hQ a g P ha_fix).val y).val =
       aeval (heckeCoset (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori g) P (a.val y).val :=
   rfl
@@ -741,7 +741,7 @@ Rewritten from `New.Patching.BaseLevel.exists_localOperators_aeval_hecke`. -/
 lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     {a : D.integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
-    (ha_fix : ∀ y : D.formsOfLevel Q.place,
+    (ha_fix : ∀ y : D.FormOfLevel Q.place,
       (a.val y).val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori) :
     localAevalHecke hQ a g P ha_fix ∈ D.localOperators Q j := by
   let ρ := localFormRep V κ (Q.apart.star_ne j j)
@@ -868,7 +868,7 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     rw [h_inv ↑g⁻¹ x hx_level, hx_stab g]
   -- multiplication by the weight keeps forms: the weight ignores rational points, and the product
   -- is fixed by the stabiliser of `f` intersected with the principal level, which is open
-  let T : End ℂ (V.forms κ) :=
+  let T : End ℂ (V.AlgebraicForm κ) :=
     .restrict ((fun g : Gf E n ↦ u ↑g⁻¹ 1) • 1) fun f hf ↦
       ⟨(rightStabilizer _ ⊓ levelOf Q.place ⊥).isOpen_mono
           (fun x hx g ↦ h_weight_mul f x hx.left hx.right g) (.and hf.left isOpen_levelOf),
@@ -878,10 +878,10 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     -- at `g` the sides are the weights at `g k` and at `g` times `f (g k)`; they agree by `h_inv`
     exact congrArg (fun w : ℕ ↦ w • (f : Gf E n → WeylIndex n κ.fst → ℂ) (g * k)) (h_inv ↑g⁻¹ k hk)
   -- so `T` keeps the type at `D.places` and the principal level
-  have hT : ∀ f ∈ D.formsOfLevel Q.place, T f ∈ D.formsOfLevel Q.place := by
+  have hT : ∀ f ∈ D.FormOfLevel Q.place, T f ∈ D.FormOfLevel Q.place := by
     intro f hf
     obtain ⟨hf_Y, hf_level⟩ := Submodule.mem_inf.1 hf
-    refine ⟨D.map_mem_forms T (fun k ↦ h_comm _ ?_) hf_Y, map_mem_levelSpace_of_commute hf_level ?_⟩
+    refine ⟨D.map_mem_typedForm T (fun k ↦ h_comm _ ?_) hf_Y, map_mem_levelSpace_of_commute hf_level ?_⟩
     · -- the part of `k` at `D.places` is trivial at the places `w j`, which are off `D.places`
       exact inf_trivialOn_le_levelOf ⟨componentOn_mem_stdLevel k.prop, by simp [forall_and.1 hQ]⟩
     · rintro ⟨_, x, hx, rfl⟩
@@ -890,9 +890,9 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   use ⟨T.restrict hT, fun f hf g ↦ nsmul_mem hf (u ↑g⁻¹ 1) g⟩
   ext y g i
   -- evaluate at `y`, `g`, `i`, write `c` as `∑ d, u g⁻¹ d`, and compare term by term
-  let f : Gf E n → WeylIndex n κ.fst → ℂ := (y : V.forms κ)
+  let f : Gf E n → WeylIndex n κ.fst → ℂ := (y : V.AlgebraicForm κ)
   suffices h_terms : ∑ d : Δ,
-      (((D.residueRep Q (φ d⁻¹)).val (T.restrict hT ((D.residueRep Q (φ d)).val y)) : V.forms κ) :
+      (((D.residueRep Q (φ d⁻¹)).val (T.restrict hT ((D.residueRep Q (φ d)).val y)) : V.AlgebraicForm κ) :
         Gf E n → WeylIndex n κ.fst → ℂ) g i = ∑ d : Δ, u ↑g⁻¹ d • f g i by
     simpa [f, ← h_sum ↑g⁻¹, -CharP.cast_eq_zero] using h_terms
   refine Finset.sum_congr rfl fun d _ ↦ ?_
@@ -905,7 +905,7 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     h_shift ↑g⁻¹ k d ((h_cut _).trans (reduceFamily_liftResidue _))
   -- by definition of `T` the left side is the weight at `g k` times the value of the composite
   calc _ = u (k⁻¹ • ↑g⁻¹) 1 • ((((D.residueRep Q (φ d⁻¹) * D.residueRep Q (φ d)).val y :
-          V.forms κ) : Gf E n → WeylIndex n κ.fst → ℂ) g i) := rfl
+          V.AlgebraicForm κ) : Gf E n → WeylIndex n κ.fst → ℂ) g i) := rfl
     _ = u ↑g⁻¹ d • f g i := by
       rw [h_weight, h_cancel]
       rfl

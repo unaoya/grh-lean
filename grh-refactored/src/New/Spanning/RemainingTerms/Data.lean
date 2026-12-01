@@ -81,8 +81,8 @@ def levelGauge : ℝ := S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * S.maxGauge 
 that are counted, where `f` is the number of infinite places. -/
 def discriminantBound : ℝ := S.b ^ (𝔰.n ^ 3 * numInfPlaces E)
 
-/-- The cell rank of a rational element: the index `j` with `S.HasCellRank j γ`, or zero if there is none.
-Rewritten to take the minimum of the finite set of matching indices. For an element with a cell rank, `min ϱ (cellRank γ)` is the rank of
+/-- The cell rank of a rational element `γ` is the least index `j` with `S.HasCellRank j γ`,
+or zero if there is none. For an element with a cell rank, `min ϱ (cellRank γ)` is the rank of
 `A / (A ∩ γ A)`. -/
 def cellRank : Fin (𝔰.ϱ + 2) := by
   classical
@@ -120,7 +120,7 @@ omit [HasPrimitiveRoot5040 E] in
 /-- If the rational element `γ` lies in some cell `j` (`S.HasCellRank j γ`:
 `New.NormOnePairOccursFrom` `j` holds, the leading minor `D_j` of `S.frameProducts γ` is nonzero,
 and `S.termDisc γ ≠ 0` exactly for `j = ϱ + 1`), then it lies in the cell of the index
-`S.cellRank γ`. Rewritten using membership of the minimum in the filtered set. -/
+`S.cellRank γ`. -/
 lemma HasCellRank.hasCellRank_cellRank {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) : S.HasCellRank (S.cellRank γ) γ := by
   classical

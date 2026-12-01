@@ -216,8 +216,7 @@ adelic element whose reduction lies in `S.fixer Sg d`, that is, fixes `d w` for 
 the orbital integral `F.floorForm 0` of `Z.besselVector` (the translates of the generic character by
 the cosets of `K(g)` in `Z`), divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^ 2`, is
 a real number between `0` and `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`, where `b = S.b` is the size
-parameter and `k = 𝔰.k` the rank of the definite summand.
-Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_norm_floorForm_div_le`. -/
+parameter and `k = 𝔰.k` the rank of the definite summand. -/
 theorem IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces {E : Type} {𝔰 : Shape}
     [Field E] [CMType E]
     [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
@@ -250,8 +249,7 @@ the idele `π_N` with `π π̄ = N`, where `N = S.N` is the split rational prime
 of units `p`, `q`, the density `F.lastEntryDensity (S.piNAt T) Z p q` integrates the pairing of the
 scaled orbital integrals of `p` and `q` over the vectors of the top quadric with last entry `p ϱ`.
 On finitely many sequences `a i` with the same entry `t` at position `ϱ = 𝔰.ϱ`, the number of
-hyperbolic planes, it is a positive semidefinite matrix.
-Rewritten to use conjugate symmetry on each orbit. -/
+hyperbolic planes, it is a positive semidefinite matrix. -/
 lemma IsFillingData.posSemidef_lastEntryDensity {E : Type} {𝔰 : Shape} [Field E] [CMType E]
     [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
@@ -287,8 +285,7 @@ by `S.frequencyDecay T ξ` times the weights `finHeadWeight (n ^ 6)` of `p` and 
 continuous, and positive semidefinite on sequences with a common entry at `ϱ`; and
 `‖J 0 p q‖ ≤ (1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`. Here `ψ = S.charOnPlaces T` is the additive
 character of `S` restricted to `T`, `b = S.b` is the size parameter, `n = 𝔰.n = ϱ + 1` and `k = 𝔰.k`
-is the rank of the definite summand.
-Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_sieveSystem`. -/
+is the rank of the definite summand. -/
 lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [Field E] [CMType E]
     [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}

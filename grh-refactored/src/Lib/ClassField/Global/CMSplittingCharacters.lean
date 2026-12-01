@@ -555,6 +555,7 @@ theorem upsilon_locFullIdele_eq_neg_one_of_star_eq [SplittingChar E] (w : FinPla
     (congrArg Valued.v (ht_one u hu)).trans (map_one Valued.v)
   rw [h_ϖ]
   refine (mul_self_eq_one_iff.mp h_sq).resolve_left fun h_one ↦ ?_
+  simp only [HeckeChar.atUniformizer_apply] at h_one
   norm_num [upsilon_eq_atUniformizer_zpow w h_unit, h_one] at h_value
 
 /-- A splitting character is `-1` at the chosen uniformiser at a finite place `w = w̄`. -/
@@ -874,8 +875,7 @@ lemma IsFromU1.eq_one_of_mem_decompGroup (h : IsFromU1 S I χ) (hv : v ∈ S)
 `Gal(Ω/E)` with `IsFromU1 S I χ`. This means `χ(Art x) = η(x / x̄)` for an idele class character `η`
 of modulus `I` that is trivial on the local components at `S ∪ S̄`. Then `χ` kills inertia outside
 `I` and its conjugates: `χ g = 1` for `g` in the inertia group of a place of `Ω` above a place of
-`E` not in `I ∪ Ī`.
-Rewritten from `New.IsFromU1.eq_one_of_mem_inertiaAbove`. -/
+`E` not in `I ∪ Ī`. -/
 lemma IsFromU1.eq_one_of_mem_inertiaAbove (h : IsFromU1 S I χ) (g : Gal(Ω/E))
     (hg_inertia : g ∈ inertiaAbove I.conjClosureᶜ) : χ g = 1 := by
   obtain ⟨v, hv_not_mem, A, hA, hg⟩ := hg_inertia

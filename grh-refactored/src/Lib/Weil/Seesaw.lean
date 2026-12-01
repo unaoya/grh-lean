@@ -321,16 +321,14 @@ lemma IsPairEdge.exists_lift_eq_realConv (hP : IsPairEdge a b e e' P)
   exact hα _ (pairWeil_integrated S T (a i) (b i)) y.prop
 
 omit [WeilData E] in
-/-- The coefficient of the pairing of real averages of two forms of conjugate types.
-Rewritten from `exists_integral_realConv_mul_realConv`. -/
+/-- The coefficient of the pairing of real averages of two forms of conjugate types. -/
 noncomputable def realConvPairingCoeff (e' : GInf E s' → ℂ)
     (α β : C_c(GInf E s', ℂ)) : ℂ :=
   ∫ x, ∫ z, α x * β z * (e' (x⁻¹ * z) / star (e' 1))
 
 variable (T) in
 omit [WeilData E] in
-/-- The pairing of real averages equals the original pairing times its convolution coefficient.
-Rewritten from `exists_integral_realConv_mul_realConv`. -/
+/-- The pairing of real averages equals the original pairing times its convolution coefficient. -/
 lemma integral_realConv_mul_realConv (he' : IsCuspKernel 0 (star e'))
     (α β : C_c(GInf E s', ℂ)) (y : T.Form e') (y' : T.Form (star e')) :
     ∫ g : G E s', realConv α y g * realConv β y' g ∂T.quotMeasure =
@@ -347,9 +345,9 @@ variable {a k k'} {d : Bool}
 
 omit [WeilData E] in
 /-- A form of a type from a conjugate cuspidal pair decreases rapidly. -/
-lemma IsConjKernelPair.form_mem_rapidFunctions (hk : IsConjKernelPair k) (y : S.Form (k d)) :
-    y.val ∈ S.rapidFunctions :=
-  y.prop.mem_rapidFunctions (hk d).left
+lemma IsConjKernelPair.form_mem_rapidAutomorphicForm (hk : IsConjKernelPair k) (y : S.Form (k d)) :
+    y.val ∈ S.RapidAutomorphicForm :=
+  y.prop.mem_rapidAutomorphicForm (hk d).left
 
 /-- Along an edge, the datum with the Fock vector of `P` at infinity and any finite part `Ψ` modulo
 `𝔪` lifts forms of type `k d` on `S` to forms of type `k' d` on `T` (see `New.IsArrow`). -/
@@ -397,9 +395,7 @@ works for all `i`, spaces `S`, `T`, modulus `𝔪`, functions `x` on residue mat
 `z : T.Form (k' !d)`. Take the Petersson product on `T` of `z` with the conjugate of the theta lift
 of `star y`, whose kernel is `pairThetaKer` for `a i` and whose datum is `modDatum` of `x` and the
 Fock vector of `Q`. It equals `κ` times the inner product of `modTransposedLift` of `z` (formed with
-`P`, `x`) with `y`.
-Rewritten from `New.Exchange.IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift` using
-the supplied convolver for `Q`. -/
+`P`, `x`) with `y`. -/
 theorem IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv (h : IsEdgeFamily a k k' d P)
     (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) {α : C_c(GInf E s', ℂ)}
     (hα : ∀ (i : I) (S : Space E n s) (T : Space E n' s') (𝔪 : Modulus E)
@@ -444,15 +440,11 @@ theorem IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv (
   change T.petersson z.val (star (liftBy Q)) = _
   rw [h_adj, h_w, h_conj, h_conj, h_scale, star_mul']
 
-/-- A proportionality coefficient read at a reference index.
-Rewritten from `New.Exchange.exists_eq_mul_of_forall_polyVector` and
-`New.Exchange.seesaw_periods`. -/
+/-- A proportionality coefficient read at a reference index. -/
 noncomputable def proportionalityCoeff {J : Type*} (f ρ : J → ℂ) (j₀ : J) : ℂ :=
   f j₀ / ρ j₀
 
-/-- At a nonzero reference value the coefficient of a proportional family is its ratio there.
-Rewritten from `New.Exchange.exists_eq_mul_of_forall_polyVector` and
-`New.Exchange.seesaw_periods`. -/
+/-- At a nonzero reference value the coefficient of a proportional family is its ratio there. -/
 lemma proportionalityCoeff_spec {J : Type*} {f ρ : J → ℂ} {j₀ : J} (h₀ : ρ j₀ ≠ 0)
     (h : f ∈ Submodule.span ℂ {ρ}) (j : J) :
     f j = proportionalityCoeff f ρ j₀ * ρ j := by
@@ -500,7 +492,7 @@ lemma Space.integrable_moderate_mul_forms {k : Bool → GInf E s → ℂ} {d : B
     Integrable (fun z : G E s ↦ w.weightFn z * f z * y (w.comparisonMap z * r)) S.quotMeasure := by
   -- the rapid `f` times the moderate weight is integrable, and `y` is bounded
   have h_int : Integrable (⇑w.weightFn * f.val) S.quotMeasure :=
-    ((hk.form_mem_rapidFunctions f).right.mul w.isModerate).integrable
+    ((hk.form_mem_rapidAutomorphicForm f).right.mul w.isModerate).integrable
       (w.weightFn.continuous.mul f.prop.continuous)
   exact y.prop.isBoundedMeasurable.integrable_mul_comp h_int fun z : G E s ↦ w.comparisonMap z * r
 
@@ -554,27 +546,24 @@ lemma Exchange.integrable_kernel_mul_forms (hk : IsConjKernelPair k) (hk' : IsCo
     Integrable (fun p : G E s × G E s' ↦ N.weightFn p.1 * y p.1 *
         ((T'.hom S').θ (pairWeil T' S' a b (N.comparisonMap p.1, p.2) φ) * f p.2))
       (S.quotMeasure.prod S'.quotMeasure) :=
-  (pairThetaKer T' S' a b).swap.integrable_prod_weightFn (hk'.form_mem_rapidFunctions f) N
-    (hk.form_mem_rapidFunctions y) φ
+  (pairThetaKer T' S' a b).swap.integrable_prod_weightFn (hk'.form_mem_rapidAutomorphicForm f) N
+    (hk.form_mem_rapidAutomorphicForm y) φ
 
-/-- The pointwise operator in the seesaw integral, weighted by the two test forms.
-Rewritten from `New.Exchange.exists_continuousLinearMap_eq_integral_kernel_mul_forms`. -/
+/-- The pointwise operator in the seesaw integral, weighted by the two test forms. -/
 noncomputable def Exchange.seesawKernelFamily (a b : AutChar E) (N : S.ModerateWeight T')
     (y : S.Form (k d)) (f : S'.Form (k' d')) (p : G E s × G E s') :
     𝒮 (T'.hom S') →L[ℂ] ℂ :=
   (N.weightFn p.1 * y p.1) •
     (T'.hom S').θ.smulRight (f p.2) ∘L pairWeil T' S' a b (N.comparisonMap p.1, p.2)
 
-/-- The test-form-weighted operator has integrable evaluations.
-Rewritten from `New.Exchange.exists_continuousLinearMap_eq_integral_kernel_mul_forms`. -/
+/-- The test-form-weighted operator has integrable evaluations. -/
 lemma Exchange.seesawKernelFamily_integrable (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k')
     (a b : AutChar E) (N : S.ModerateWeight T') (y : S.Form (k d)) (f : S'.Form (k' d'))
     (φ : 𝒮 (T'.hom S')) :
     Integrable (fun p ↦ seesawKernelFamily a b N y f p φ) (S.quotMeasure.prod S'.quotMeasure) :=
   integrable_kernel_mul_forms hk hk' a b N y f φ
 
-/-- Integrate the test-form-weighted theta operator after applying the fixed finite datum.
-Rewritten from `New.Exchange.exists_continuousLinearMap_eq_integral_kernel_mul_forms`. -/
+/-- Integrate the test-form-weighted theta operator after applying the fixed finite datum. -/
 noncomputable def Exchange.seesawKernelOperator
     (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k') (a b : AutChar E) {𝔪 : Modulus E}
     (Ψ : Matrix n' m' 𝔪.ResidueRing → ℂ) (N : S.ModerateWeight T') (y : S.Form (k d))
@@ -590,8 +579,7 @@ function on the group of `S` and a map from it to the group of `T'`. For a Fock 
 be the theta kernel of the pair `T'`, `S'` for the characters `a`, `b` and the datum
 `modDatum T' S' 𝔪 Ψ v`, made of `v` at infinity and `Ψ` modulo `𝔪`. Then the integral of
 `N.weightFn g * y g * θ_v (N.comparisonMap g, x) * f x` over `x` and `g` in the quotients of the
-groups of `S'` and `S` is a continuous linear function of `v`.
-Rewritten from `New.Exchange.exists_continuousLinearMap_eq_integral_kernel_mul_forms`. -/
+groups of `S'` and `S` is a continuous linear function of `v`. -/
 lemma Exchange.seesawKernelOperator_spec
     (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k') (a b : AutChar E) {𝔪 : Modulus E}
     (Ψ : Matrix n' m' 𝔪.ResidueRing → ℂ) (N : S.ModerateWeight T') (y : S.Form (k d))
@@ -623,7 +611,7 @@ lemma Exchange.integrable_mul_weight_mul_forms (hk' : IsConjKernelPair k')
         α p.1 * (M.weightFn p.2 * f p.2 * U (M.comparisonMap p.2 * (p.1, 1))))
       (volume.prod S'.quotMeasure) := by
   have h_int : Integrable (⇑M.weightFn * f.val) S'.quotMeasure :=
-    ((hk'.form_mem_rapidFunctions f).right.mul M.isModerate).integrable
+    ((hk'.form_mem_rapidAutomorphicForm f).right.mul M.isModerate).integrable
       (M.weightFn.continuous.mul f.prop.continuous)
   simpa [mul_assoc] using U.prop.isBoundedMeasurable.integrable_mul_comp
     (α.integrable.mul_prod h_int) fun p : GInf E t × G E s' ↦ M.comparisonMap p.2 * (p.1, 1)
@@ -705,7 +693,7 @@ moderate weights, with a kernel of `S → T` for some polynomial and finite data
 by `Φ` and `Ψ` are multiples of `c`. Then there is a single `β` such that, for every `o`, the sum
 over `i ∈ W o` of `u o i` times the period (`New.Space.periodPairing`, with weight `N o i`, moved by
 `r`) of `y o i` against the transposed lift `modTransposedLift` of `f o i` equals `β * c o`.
-Rewritten from `New.Exchange.seesaw_periods` using `proportionalityCoeff` at a nonzero reference period. -/
+The proportionality factor is `proportionalityCoeff` at a nonzero reference period. -/
 lemma Exchange.seesaw_periods (J : Type*) {X : J → Type}
     {a a' : J → ∀ (n : Type) [Fintype n], AutChar E} {𝔪 : J → Modulus E} {W : ∀ o : J, Finset (X o)}
     {c : J → ℂ} {k : Bool → GInf E s → ℂ} {l : Bool → GInf E t → ℂ} {k' : Bool → GInf E s' → ℂ}

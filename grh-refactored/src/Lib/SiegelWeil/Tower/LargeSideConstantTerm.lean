@@ -396,8 +396,7 @@ lemma integral_stdKernelForm (σ : b ⊕ r ≃ n) (y : Matrix b n (LocProd 𝔠.
 /-- The datum factors. For integral `y`, the function of Tate's integral of `planeDatum 𝔠 A σ' v y`
 at `α α₀`, where `α₀ = scaleIdele E`, is `l β * γ` times the finite factor `lineFinFactor` shifted
 by the uniformiser `ϖ` times the kernel of `(W, V)` on the real line term at `α∞` of `k v`. Here `l`
-is `lineVacuumFactor A X`, and `γ` is the corrected local Gauss integral `lineGaussFactor`.
-Rewritten from `exists_lineValue_eq`. -/
+is `lineVacuumFactor A X`, and `γ` is the corrected local Gauss integral `lineGaussFactor`. -/
 theorem lineValue_eq_spec [Fintype b] [DecidableEq b]
     (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
       ‖lineGaussFactor A σ' σ X 𝔠.readsAt 𝔠.semilocalChar‖ ^ 2 = (∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ))⁻¹ ∧
@@ -694,8 +693,7 @@ the character, with the following property. Let `𝔠` be a split tame character
 with finite Fock moments, `y` a matrix at the places `𝔠.ramifiedPlaces` and `(u, g)` a Levi point
 with `u = 1` or `rk V = rk W`. If Tate's integral `𝒵(e + 1)` of `planeDatum 𝔠 A σ' v y`, the
 integral of `Θ`, converges absolutely, then the constant term along `A` at `(u, g)` of the theta
-integral of `(W', V')` on this datum is `c 𝒵(e + 1)`.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_integral`. -/
+integral of `(W', V')` on this datum is `c 𝒵(e + 1)`. -/
 theorem planeConstantTerm_eq_integral_of_test (A : W'.Splitting W Unit) (X : V'.Splitting V Unit)
     [IsBaseAdapted A] [IsBaseAdapted X] (σ' : b ⊕ r' ≃ n') (hn : 2 ∣ card n)
     (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0)
@@ -741,18 +739,15 @@ theorem planeConstantTerm_eq_integral_of_test (A : W'.Splitting W Unit) (X : V'.
 
 variable [Fintype b] [DecidableEq b]
 
-/-- The finite Haar volume in the zeta factor on a side of Poisson's formula.
-Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+/-- The finite Haar volume in the zeta factor on a side of Poisson's formula. -/
 def zetaFiniteVolume (E : Type) [Field E] [CMType E] (β : Bool) : ℝ :=
   (finiteIdelePartsHaar E β).real (idelesUnitOff (K := E) ∅)
 
-/-- The modulus of the zeta coefficient, which is independent of the tame character.
-Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+/-- The modulus of the zeta coefficient, which is independent of the tame character. -/
 def zetaCoefficientModulus (c : ℝ) (β : Bool) : ℝ :=
   |c| * ‖(lineVacuumFactor A X β).val‖ * zetaFiniteVolume E β
 
-/-- The normalized Gauss and tame-character factors times the two Haar factors.
-Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+/-- The normalized Gauss and tame-character factors times the two Haar factors. -/
 def zetaCoefficient (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
     {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (c : ℝ) (β : Bool) : ℂ :=
   c * lineVacuumFactor A X β * zetaFiniteVolume E β *
@@ -760,8 +755,7 @@ def zetaCoefficient (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
       √(∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ))) *
     𝔠.character.baseChange.val (shiftIdele (ramifiedUniformizerIdele 𝔠))
 
-/-- The real-analytic Tate integral of the plane datum with its fixed unfolding factor.
-Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+/-- The real-analytic Tate integral of the plane datum with its fixed unfolding factor. -/
 def planeZetaIntegral (σ' : b ⊕ r' ≃ n') {μ : InfinitePlace E → ℤ}
     (𝔠 : SplitTameChar E μ) (c : ℝ) (v : PairFock E s' t')
     (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (u : (𝔸 E)ˣ) (g : G E s) (x : ℝ) : ℂ :=
@@ -782,8 +776,7 @@ integral of `(W', V')` on the plane datum of `v`, `y` is `𝒵(e + 1)`. Moreover
 `𝒵(1 - x)` has the same form, with the cone integral on the other side of Poisson's formula
 (`β = false`). Here `O` is the ring of integers of the product of the completions at `S`,
 `α₀ = scaleIdele E`, and the modulus `C β` of the constant `ε β` of the side `β` does not depend on
-the character.
-Rewritten from `New.Exchange.exists_zetaIntegral`. -/
+the character. -/
 theorem zetaIntegral_spec (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ)
     (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
@@ -860,13 +853,11 @@ theorem zetaIntegral_spec (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 �
   push_cast
   ring
 
-/-- The character-independent size of the cone contribution to the plane constant term.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+/-- The character-independent size of the cone contribution to the plane constant term. -/
 def planeConstantTermModulus (c : ℝ) (β : Bool) (z : ℕ) : ℝ :=
   zetaCoefficientModulus A X c β * ideleAbs (scaleIdele E) ^ (z + 1 : ℝ)
 
-/-- The zeta coefficient times the partial L-value and its scale at exponent `z + 1`.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+/-- The zeta coefficient times the partial L-value and its scale at exponent `z + 1`. -/
 def planeConstantTermFactor (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
     {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (c : ℝ) (β : Bool) (z : ℕ) : ℂ :=
   let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ ((z : ℝ) + 1 - 1 / 2)
@@ -881,8 +872,7 @@ or `1 - (z + 1)` (for `β = false`). There are `C > 0`, independent of `𝔠`, a
 `(W', V')` on `planeDatum` is `γ` times the theta integral of `(W, V)` on the datum with
 `stdRowDatum σ 𝔠.semilocalChar y` at `S` and real part the cone integral of side `β` of `v'`, which
 integrates `coneIntegrand` with exponent `z + 1` over `k` in the maximal compact subgroup of `U(V')`
-and the archimedean ideles.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge`. -/
+and the archimedean ideles. -/
 theorem planeConstantTerm_eq_thetaLarge_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ) (β : Bool) {z : ℕ}
     (hz : ((card r - card n / 2 : ℤ) + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1)))
@@ -920,8 +910,7 @@ cone is the real Tate integral of `v'` with exponent `z + 1` over the vectors `k
 spanning the isotropic line `X.k`. Here `|γ| = C L♯(z + 1)` with
 `L♯(z) = |L^S(z, ν)| ∏_{w ∈ S} q_w ^ (z - 1/2)` (`lSharp`) for `ν = 𝔠.character` and
 `S = 𝔠.ramifiedPlaces`, and `C > 0` does not depend on the character. This holds at the points
-`(1, g)` of the Levi subgroup, and at all its points `(u, g)` if `rk V = rk W`.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_cone`. -/
+`(1, g)` of the Levi subgroup, and at all its points `(u, g)` if `rk V = rk W`. -/
 theorem planeConstantTerm_eq_thetaLarge_cone_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n) (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = z)
     (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
@@ -946,8 +935,7 @@ integral over the isotropic cone of `V'`, and `dualCone` is this integral on the
 Poisson's formula. Here `|γ| = C L♯(z + 1)` with `L♯(z) = |L^S(z, ν)| ∏_{w ∈ S} q_w ^ (z - 1/2)`
 (`lSharp`) for `ν = 𝔠.character` and `S = 𝔠.ramifiedPlaces`, and `C > 0` does not depend on `𝔠`. As
 Poisson's formula is applied before the integral is evaluated, only values of `L` at points `≥ 1`
-occur, and the functional equation of `L` is not needed.
-Rewritten from `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone`. -/
+occur, and the functional equation of `L` is not needed. -/
 theorem planeConstantTerm_eq_thetaLarge_dualCone_of_test (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ) {z : ℕ} (hz : (card r - card n / 2 : ℤ) = -(z + 1))

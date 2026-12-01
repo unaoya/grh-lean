@@ -45,8 +45,7 @@ variable {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fin
 
 /-! ### The factor in `H` of an element of `R = U ⋊ H` -/
 
-/-- The factor `h ∈ H` of an element `u h` of `R = U ⋊ H`: the X-block projection.
-Rewritten from `exists_besselGroup_proj`. Rewritten from `leviPart`. -/
+/-- The factor `h ∈ H` of an element `u h` of `R = U ⋊ H`: the X-block projection. -/
 def leviPart : Y.besselGroup →* G E (1 : X → ℤˣ) := Y.besselProj
 
 @[fun_prop]

@@ -44,8 +44,7 @@ namespace New.DiscreteSeries
 
 open MatrixOrder in
 /-- Polar decomposition: an invertible matrix is a unitary matrix times a positive semidefinite
-matrix.
-Rewritten using the explicit construction. -/
+matrix. -/
 lemma polarFactors_spec {X : Type} [Fintype X] [DecidableEq X] {a : Matrix X X ℂ}
     (ha : IsUnit a) :
     let z := CFC.abs a
@@ -107,7 +106,7 @@ structure IsLaplaceDatum (lift : Matrix X X ℂ → S) : Prop extends IsSteep l 
   weight_nonneg_and_le (i i' : m) : 0 ≤ k.lowestKType i ∧ (η i ≠ η i' → k.lowestKType i ≤ 3 * B)
   /-- The image of `j` contains a diagonal copy of `U(X)`, placed by `e` in the first factor and by
   `τ` in the second: `inclMatrix ℂ σ` is the matrix of the map `σ` of indices, whose column `x`
-  is the standard basis vector at `σ x`. Rewritten from `IsLaplaceDatum.exists_diagonal`. -/
+  is the standard basis vector at `σ x`. -/
   diagonal_spec : ∀ u ∈ unitaryGroup X ℂ,
     subOnePair j (lift u) =
       (inclMatrix ℂ (e ∘ Sum.inl) * (u - 1) * (inclMatrix ℂ (e ∘ Sum.inl))ᴴ,

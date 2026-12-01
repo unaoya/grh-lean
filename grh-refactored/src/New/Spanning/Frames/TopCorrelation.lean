@@ -122,19 +122,17 @@ lemma exists_unit_forall_apply_eq_of_inv_smul_sub_mem {A n : Type} [SemilocalFie
   rw [h_point] at h_step
   exact h_step hx
 
-/-- Extend by summing the distinct nonzero values in one translate of the scaled integral lattice.
-Rewritten from `New.Floors.exists_step_function_extension`. -/
+/-- Extend by summing the distinct nonzero values in one translate of the scaled integral lattice. -/
 noncomputable def stepFunctionExtension {A n : Type} [SemilocalField A] [StarRing A]
     [P : IntegralPlace A] (φ : (n → A) → ℂ) (u : Aˣ) (x : n → A) : ℂ :=
   ∑ᶠ z ∈ φ '' {y | φ y ≠ 0 ∧ u⁻¹ • (x - y) ∈ intVectors P.integers n}, z
 
 /-- Let `φ` be a function on vectors over a finite place `A`, supported in `C ∩ Q` with `C` compact,
 locally constant along `Q` at the points of `C`, and invariant on its support under a group `H` of
-matrices in `GL n R`, where `R = P.integers` is the ring of integers. Then `φ` agrees on `Q` with a
-compactly supported function `Φ` that is invariant under small translations and under `H`.
-Rewritten using the set of distinct nearby values, which
-is empty or a singleton on each translation class.
-Rewritten from `New.Floors.exists_step_function_extension`. -/
+matrices in `GL n R`, where `R = P.integers` is the ring of integers. Then `φ` agrees on `Q` with
+`stepFunctionExtension φ u`, which has compact support and is invariant under small translations
+and under `H`. The set of distinct nonzero values summed on each translation class is empty or a
+singleton under the local constancy hypothesis. -/
 theorem stepFunctionExtension_spec {A n : Type} [SemilocalField A] [StarRing A]
     [P : IntegralPlace A] [Fintype n] [DecidableEq n] {G : Subgroup (GL n A)} {H : Subgroup G}
     (hH : H ≤ (intGL n P.integers).subgroupOf G) {Q C : Set (n → A)} (hC : IsCompact C)
@@ -238,8 +236,7 @@ lemma besselOrbitalIntegral_congr {G I : Type*} [Group G] [MeasurableSpace G] (�
   · simp [hy]
   · simp only [h_eq y hy]
 
-/-- The orbital integral vanishes if the two translates of the support do not meet.
-Rewritten from `New.Floors.exists_ne_zero_of_besselOrbitalIntegral_ne_zero`. -/
+/-- The orbital integral vanishes if the two translates of the support do not meet. -/
 lemma besselOrbitalIntegral_eq_zero_of_disjoint_support {G I : Type*} [Group G] [MeasurableSpace G]
     {μ : Measure G} {W : G → EuclideanSpace ℂ I} {γ : G}
     (h_zero : ∀ y, W y ≠ 0 → W (γ⁻¹ * y) = 0) : besselOrbitalIntegral μ W γ = 0 := by
@@ -456,15 +453,13 @@ lemma eventually_scaledOrbitalIntegral_mul_eq_self {F : PlaceData ι T (m + 1)}
   rw [scaledOrbitalIntegral, scaledOrbitalIntegral, density_eq,
     besselOrbitalIntegral_congr F.groupMeasure W_eq]
 
-/-- The closed support of the scaled orbital integral restricted to the last floor.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_isCompact_scaledOrbitalIntegral_support`. -/
+/-- The closed support of the scaled orbital integral restricted to the last floor. -/
 def scaledOrbitalSupport {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p : ℕ → Aˣ) : Set T.G :=
   closure {l | l ∈ T.floorGroup 𝔰.ϱ ∧ scaledOrbitalIntegral Z p l ≠ 0}
 
 /-- Let `F` be a large lattice datum. The scaled orbital integral `scaledOrbitalIntegral Z p l`
-vanishes for `l` in the floor group `T.floorGroup 𝔰.ϱ` outside the compact support above.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_isCompact_scaledOrbitalIntegral_support`. -/
+vanishes for `l` in the floor group `T.floorGroup 𝔰.ϱ` outside the compact support above. -/
 lemma scaledOrbitalSupport_spec {F : PlaceData ι T (m + 1)}
     (Z : F.IntermediateGroup) (p : ℕ → Aˣ) [h : P.IsLargeLatticeData F] :
     IsCompact (scaledOrbitalSupport Z p) ∧ ∀ l ∈ T.floorGroup 𝔰.ϱ,
@@ -544,8 +539,7 @@ lemma hasMatrixSize_of_unfoldedPairing_ne_zero {F : PlaceData ι T (m + 1)} (Z :
 /-- At a large lattice datum `F` there is a finite constant `C` such that the integral over `k` of
 the norm of the integrand `unfoldedPairing Z p q (k * l) (y₁, y₂)` is at most `C` times the norm of
 `⟪W y₁, W y₂⟫`, with `W` the finite Bessel vector of `Z`. Here `k` is integrated against
-`F.quotientMeasureFrom i`, the convolution of the measures of the floors from `i` on.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_lintegral_enorm_unfoldedPairing_le`. -/
+`F.quotientMeasureFrom i`, the convolution of the measures of the floors from `i` on. -/
 lemma lintegral_enorm_unfoldedPairing_le {F : PlaceData ι T (m + 1)}
     (Z : F.IntermediateGroup) (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] (i : ℕ) :
     F.pairingIntegralBound (frameCorrelation Z.besselVector 1) i < ∞ ∧

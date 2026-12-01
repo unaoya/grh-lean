@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!
 # Tame local characters, integral frames and the local Gauss sum
@@ -147,8 +147,7 @@ lemma div_invOnUnits (χ : MulChar F ℂ) (γ : ℂ) (x : F) :
   rw [invOnUnits]
   split_ifs <;> simp
 
-/-- The local Gauss sum is the Fourier integral at the inverse uniformiser.
-Rewritten from `exists_local_gauss_sum`. -/
+/-- The local Gauss sum is the Fourier integral at the inverse uniformiser. -/
 noncomputable def localGaussSum (χ : MulChar F ℂ) (ψ : AddChar F ℂ) : ℂ :=
   ∫ x in (O : Subring F), invOnUnits χ x * ψ ((↑(ϖ⁻¹ : Fˣ) : F) * x)
 
@@ -159,8 +158,7 @@ residue ring `R = O / ϖ`, and let `ψ` be a continuous additive character of co
 `ψ` is trivial on `t O` exactly when `t ∈ O`. Put `γ = localGaussSum χ ψ`. Then (a)
 `‖γ‖ ^ 2 = (card R)⁻¹`, and (b) for every `t`, the integral over `O` of the product of
 `invOnUnits χ x` (which is `χ⁻¹` on the units and `0` elsewhere) and `ψ (t x)` equals `γ χ(ϖ t)`
-if `ϖ t` is a unit of `O`, and `0` otherwise.
-Rewritten from `exists_local_gauss_sum`. -/
+if `ϖ t` is a unit of `O`, and `0` otherwise. -/
 lemma localGaussSum_spec {χ : MulChar F ℂ} (hχ : TameLocalChar χ) {ψ : AddChar F ℂ}
     (hψ : HasIntegralConductor ψ) :
     -- (a) the size of the Gauss sum

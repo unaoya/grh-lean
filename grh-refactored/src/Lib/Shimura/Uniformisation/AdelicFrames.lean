@@ -5,7 +5,7 @@ public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Measure.HaarModulus
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Adelic frames over a CM field, torsion classes, period lattices and period maps

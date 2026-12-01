@@ -1,6 +1,6 @@
 module
 
-public import Lib.Shimura.CongruenceRelation.KernelReduction
+public import Lib.Shimura.TorsionReduction.KernelReduction
 
 /-!
 # Counting w-torsion points bounds a space of natural semilinear functions by n − 1

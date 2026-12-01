@@ -21,9 +21,9 @@ twists along a family `θ` with `New.Data.IsRegularFamily`.
 
 ## Main definitions and results
 
-* `New.Data.exists_isTestForm_le_norm_inner_trivialLift`: at every prime `l` coprime to `ϑ.normQ` of
+* `New.Data.exists_isTestForm_le_norm_inner_normalizedPairLift`: at every prime `l` coprime to `ϑ.normQ` of
   a twist `ϑ`, some test form has a pairing of small valuation with the lift
-  `New.Data.CriticalPair.trivialLift` of a main pair.
+  `New.Data.CriticalPair.normalizedPairLift` of a main pair.
 * `New.Data.heightLe_inv_ratio`: the inverse ratios of a main pair have height at most
   `6 denominatorBudget - directionAmount`.
 * `New.Data.heckeValueRatioFactors`: the quotient of the Hecke values
@@ -181,13 +181,13 @@ theorem exists_mul_eq_norm_map_le_norm_map_mul {G F : Type*} [Group G] [Fintype 
 largest `l`-adic norm of a coordinate of `h⁻¹ v`, in the representation of weight `O.columnCount`
 twisted by the determinant powers `O.detExp`, with coordinates indexed by
 `WeylIndex n O.columnCount`. -/
-theorem pointForm_mem_integralForms {l : ℕ} [Fact l.Prime] {E r n : Type} [Field E] [CMType E]
+theorem pointForm_mem_integralForm {l : ℕ} [Fact l.Prime] {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r]
     [DecidableEq r] [Fintype n] [DecidableEq n] (j : PadicPlace l) {O : DescentPair E r n}
     {h : Gf E n} {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (.inl i)))}
     {hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective} {e : r ↪ n}
     {v : WeylIndex n O.columnCount → ℂ} (hv : weylGauge (p := l) O.columnCount O.detExp h v ≤ 1) :
-    pointForm h hY e v ∈ LevelPlaces.LevelForm.integralForms j := by
+    pointForm h hY e v ∈ LevelPlaces.LevelForm.IntegralForm j := by
   -- The form is supported on the class of `h * k` with `k` integral, which keeps the gauge.
   let k : stdLevel E n := pointLift hY e
   change deltaForm stdEmbFin _ O.levelChar (h * k) v ∈ _
@@ -203,26 +203,26 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 /-- For a pair `q = (ν, z)` that is flat (`HasEmptyRow`: the character has weight `-z` at every
 infinite place, and the index type has `2 z ≥ 4` elements) on `Fin m` and a function `F` on
 `U(m)(𝔸_f)` with values in the forms for `X`, this is `D.chosenGroupOrder` times the class sum over
-`h` of `d / N(Q) ^ (m - 1) * ⟨1, d • Ξ h⟩ • F h`. Here `Ξ = trivialLift H.hasLiftRank ϑ` is the
+`h` of `d / N(Q) ^ (m - 1) * ⟨1, d • Ξ h⟩ • F h`. Here `Ξ = normalizedPairLift H.hasLiftRank ϑ` is the
 normalised lift of `ν ϑ`, `d = q.denomBound`, `N(Q) = ϑ.normQ` is the norm of the modulus of `ϑ`,
 and `⟨ , ⟩` is the pairing `gramForm`. -/
-def CriticalPair.trivialLiftClassSum (H : q.HasEmptyRow (Fin m)) (ϑ : D.TameChar)
+def CriticalPair.normalizedPairLiftClassSum (H : q.HasEmptyRow (Fin m)) (ϑ : D.TameChar)
     (F : Gf D.E (Fin m) → X.descentPair.FormV) : X.descentPair.FormV :=
   D.chosenGroupOrder •
     stdClassSum (lValueData H.hasLiftRank ϑ).descentPair.levelGroup fun h ↦
       (q.denomBound / ϑ.normQ ^ (m - 1) *
-        gramForm 1 ((q.denomBound : ℂ) • trivialLift H.hasLiftRank ϑ h)) • F h
+        gramForm 1 ((q.denomBound : ℂ) • normalizedPairLift H.hasLiftRank ϑ h)) • F h
 
 /-- Let the pair `q = (ν, z)` be flat on `Fin m`, and fix a prime `l` with an embedding `ℂ → ℂ_l`
 (`PadicPlace l`), of valuation ring `embValRing`. Let `l` be prime to the norm `ϑ.normQ` of the
 modulus of `ϑ`. If `F` takes values in an `embValRing`-module `N` of forms for the lift data `X`,
-then `N` contains `trivialLiftClassSum hq ϑ F`, the class sum of `F` over `U(m)` weighted by the
+then `N` contains `normalizedPairLiftClassSum hq ϑ F`, the class sum of `F` over `U(m)` weighted by the
 values of the lift of `ν ϑ`. -/
-theorem CriticalPair.trivialLiftClassSum_mem {l : ℕ} [Fact l.Prime] {ϑ : D.TameChar}
+theorem CriticalPair.normalizedPairLiftClassSum_mem {l : ℕ} [Fact l.Prime] {ϑ : D.TameChar}
     {F : Gf D.E (Fin m) → X.descentPair.FormV} (hq : q.HasEmptyRow (Fin m)) [PadicPlace l]
     (hl : l.Coprime ϑ.normQ) {N : Submodule embValRing X.descentPair.FormV}
     (hF : ∀ g : Gf D.E (Fin m), F g ∈ N) :
-    trivialLiftClassSum hq ϑ F ∈ N := by
+    normalizedPairLiftClassSum hq ϑ F ∈ N := by
   -- `D.chosenGroupOrder` clears the orders of the stabilisers in the class sum, so it suffices that
   -- each summand lies in `N`; its scalar is a product of two integral numbers.
   have h_rank : card (Fin m) ≤ 2 * D.n D.m := hq.2.1.trans_le D.nat_le_of_hasLogBound
@@ -232,9 +232,9 @@ theorem CriticalPair.trivialLiftClassSum_mem {l : ℕ} [Fact l.Prime] {ϑ : D.Ta
     simp [← NNReal.coe_le_coe, norm_natCast_le_one, h_unit]
   -- In jet degree zero the group acts trivially, so the vector `1` has gauge at most one.
   have h_gram (g : Gf D.E (Fin m)) :
-      gramForm 1 ((q.denomBound : ℂ) • trivialLift hq.2 ϑ g) ∈ embValRing :=
+      gramForm 1 ((q.denomBound : ℂ) • normalizedPairLift hq.2 ϑ g) ∈ embValRing :=
     gramForm_mem_embValRing _ (by simp [weylGauge, weylRep, schur_eq_one, hq])
-      (denomBound_smul_trivialLift_mem_integralForms hq.2 ϑ _ hl g)
+      (denomBound_smul_normalizedPairLift_mem_integralForm hq.2 ϑ _ hl g)
   exact smul_classSum_mem N (D.card_classAut_dvd_chosenGroupOrder h_rank levelOf_le_stdLevel)
     fun g ↦
     N.smul_mem ⟨_, mul_mem h_quot (h_gram g)⟩ (hF g)
@@ -246,34 +246,33 @@ to the forms `X.descentPair.FormV`. Let the pair `q = (ν, z)` have an empty row
 conjugate-linear form `L` take at `F h` the value `B * (A * kernelForm g h i)`, for every `h` and
 every coordinate `i` of the theta kernel at `(g, h)` of the lift data `lValueData` of `ν ϑ`. Then
 `N * P.vacuumScale D.towerExp ^ m` times the value of `L` at the class sum
-`trivialLiftClassSum hq ϑ F` is `B * integralAlgebraicPart * A`. Here
+`normalizedPairLiftClassSum hq ϑ F` is `B * integralAlgebraicPart * A`. Here
 `N = stdClassSum chosenLevel 1` is the class sum of `1` on `U(1)` at the chosen level. -/
-theorem CriticalPair.smul_apply_trivialLiftClassSum {ϑ : D.TameChar}
+theorem CriticalPair.smul_apply_normalizedPairLiftClassSum {ϑ : D.TameChar}
     {F : Gf D.E (Fin m) → X.descentPair.FormV} (hq : q.HasEmptyRow (Fin m)) (g : Gf D.E Unit)
     {A B : ℂ} {L : X.descentPair.FormV →L⋆[ℂ] ℂ}
     (h_pair : ∀ (h : Gf D.E (Fin m))
       (i : WeylIndex (Fin m) (lValueData hq.hasLiftRank ϑ).descentPair.columnCount),
       L (F h) = B * (A * (lValueData hq.hasLiftRank ϑ).kernelForm g h i)) :
     ((stdClassSum (lValueData hq.hasLiftRank ϑ).chosenLevel 1 * P.vacuumScale D.towerExp ^ m) • L)
-        (trivialLiftClassSum hq ϑ F) =
+        (normalizedPairLiftClassSum hq ϑ F) =
       B * integralAlgebraicPart hq.hasLiftRank ϑ * A := by
-  -- By adjointness `‖trivialLift‖²` is the class sum over `U(1)` of the pairing of the kernel with
-  -- `trivialLift`, which does not depend on the point of `U(1)`, since the operators
-  -- `normalizedCentralOp` fix `trivialLift`.
+  -- By adjointness `‖normalizedPairLift‖²` is the class sum over `U(1)` of the pairing of the kernel with
+  -- `normalizedPairLift`, which does not depend on the point of `U(1)`, since the operators
+  -- `normalizedCentralOp` fix `normalizedPairLift`.
   let Y : LValueData D.E (Fin m) := lValueData hq.hasLiftRank ϑ
   have h_const (k : Gf D.E Unit) :
-      inner ℂ (Y.kernelForm (k * g)) Y.trivialLift = inner ℂ (Y.kernelForm g) Y.trivialLift := by
+      inner ℂ (Y.kernelForm (k * g)) Y.pairLift = inner ℂ (Y.kernelForm g) Y.pairLift := by
     rw [mul_comm' k g, ← normalizedCentralOp_kernelForm, ← inner_normalizedCentralOp,
-      normalizedCentralOp_trivialLift]
-  have h_norm : (‖Y.trivialLift‖ : ℂ) ^ 2 = stdClassSum Y.chosenLevel fun _ ↦
-      starRingEnd ℂ (inner ℂ (Y.kernelForm g) Y.trivialLift) := by
+      normalizedCentralOp_pairLift]
+  have h_norm : (‖Y.pairLift‖ : ℂ) ^ 2 = stdClassSum Y.chosenLevel fun _ ↦
+      starRingEnd ℂ (inner ℂ (Y.kernelForm g) Y.pairLift) := by
     simpa [map_classSum, normalizedDescent_eq_inner_kernelForm, h_const] using
-      congrArg (starRingEnd ℂ) (Y.inner_trivialLift g Y.trivialLift)
+      congrArg (starRingEnd ℂ) (Y.inner_pairLift g Y.pairLift)
   -- Both sides unfold to double class sums of double sums over coordinates, and these agree term
   -- by term by `h_pair`.
-  simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum, trivialLiftClassSum,
-    integralAlgebraicPart,
-    trivialLift,
+  simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum, normalizedPairLiftClassSum,
+    integralAlgebraicPart, algPart_eq_norm_sq_div, normalizedPairLift,
     norm_smul, mul_pow, Y, h_norm, ← Complex.mul_conj', apply_eq_evalForm, map_classSum,
     ↓classSum_mul, mul_classSum, division_def, hq.1, gramForm_apply, mul_sum, sum_mul,
     dot_mulVec_eq_sum_sum, -norm_pow]
@@ -445,12 +444,12 @@ the point forms at the block diagonal points `diag (1, h₂, h₃, h₁)` of `U(
 places. Let their integer vector `c` be fixed by `weylRep`, the representation of weight
 `columnCount` twisted by the powers `detExp` of the determinant, at every family `g` over the
 infinite places `D.Φ`, over a field of characteristic zero, whose columns in the first block are
-those of the identity. Then their class sum `trivialLiftClassSum` over `h₁`, weighted by the values
+those of the identity. Then their class sum `normalizedPairLiftClassSum` over `h₁`, weighted by the values
 of the untwisted lift of `q`, is a test form (`IsTestForm`): integral above `l` and orthogonal to
 the false lifts, the forms in the kernel of the descent to `U(1)`, in the image of the mean over the
 residue units at the chosen places, that the Hecke polynomial of a split place `w` at
 `liftHeckeRoot w` kills. -/
-theorem isTestForm_trivialLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
+theorem isTestForm_normalizedPairLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
     (hq : q.HasEmptyRow (Fin (2 * p.z - 20))) {j : ℕ} (hp : p.IsMainPair j) (ϑ : D.Twist)
     (x₀ : Matrix (Fin 12) Unit ((lValueData hp.hasLiftRank ϑ).levelModulus 1 false).ResidueRing)
     {c : WeylIndex (RankOneIndex p.z) (lValueData hp.hasLiftRank ϑ).descentPair.columnCount → ℤ}
@@ -462,7 +461,7 @@ theorem isTestForm_trivialLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
         g *ᵥ ((↑) ∘ c) = (↑) ∘ c)
     (h₂ h₃ : Gf D.E (Fin 4)) :
     (lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm l
-      (trivialLiftClassSum hq .one fun h₁ : Gf D.E (Fin (2 * p.z - 20)) ↦
+      (normalizedPairLiftClassSum hq .one fun h₁ : Gf D.E (Fin (2 * p.z - 20)) ↦
         pointForm (U.blockSumOne (U.blockSumOne (1, U.blockSumOne (h₂, h₃)), h₁))
           (testColumn_injective hq hp ϑ x₀) (twistRow p.z) ((↑) ∘ c)) := by
   classical
@@ -481,21 +480,21 @@ theorem isTestForm_trivialLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
   let e : Unit ↪ RankOneIndex p.z := twistRow p.z
   let F (h₁ : Gf D.E (Fin (2 * p.z - 20))) : X.descentPair.FormV :=
     pointForm (U.blockSumOne (U.blockSumOne (1, U.blockSumOne (h₂, h₃)), h₁)) h_inj e ((↑) ∘ c)
-  change X.descentPair.IsTestForm l (trivialLiftClassSum hq u F)
+  change X.descentPair.IsTestForm l (normalizedPairLiftClassSum hq u F)
   -- `F` is integral: the point is `1` on the first block, so it fixes the integral vector `c`.
   have h_int (v : PadicPlace l) (h₁ : Gf D.E (Fin (2 * p.z - 20))) :
-      F h₁ ∈ LevelForm.integralForms v := by
-    refine pointForm_mem_integralForms v ?_
+      F h₁ ∈ LevelForm.IntegralForm v := by
+    refine pointForm_mem_integralForm v ?_
     -- the coefficients are rational integers, and the point fixes them
     have h_cast : v.ιₚ ∘ Int.cast ∘ c = Int.cast ∘ c := funext fun i ↦ map_intCast v.ιₚ (c i)
     erw [weylGauge, h_cast, h_fix]
     · simp [pi_norm_le_iff_of_nonneg, norm_intCast_le_one]
     · simp [← map_inv, U.sum, Matrix.one_apply]
-  refine ⟨fun v ↦ trivialLiftClassSum_mem hq hu (h_int v), fun w hw hS y hy ↦
+  refine ⟨fun v ↦ normalizedPairLiftClassSum_mem hq hu (h_int v), fun w hw hS y hy ↦
     inner_eq_zero_symm.1 ?_⟩
   -- Pair the sum with a `y` in the image of the idempotent that the Hecke polynomial and the
   -- descent kill.
-  -- Expanding `trivialLift` over `U(1)` gives a sum of periods, and these vanish.
+  -- Expanding `normalizedPairLift` over `U(1)` gives a sum of periods, and these vanish.
   obtain ⟨⟨⟨y₀, h_good⟩, h_hecke⟩, h_theta⟩ := hy
   let X₁ : LValueData D.E (Fin (2 * p.z - 20)) := lValueData hq.2 u
   have h_period (g : Gf D.E Unit) :
@@ -550,7 +549,7 @@ theorem isTestForm_trivialLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
         erw [map_stdLevel_block _ _ 1 k, fromBlocks_mul_fromRows]
         simpa +instances [testColumn, fromRows_ext_iff] using! h_col i
   -- Pull out the scalars and exchange the two class sums; the inner sums are the periods.
-  simp [trivialLiftClassSum, CriticalPair.trivialLift, apply_eq_evalForm, LValueData.trivialLift,
+  simp [normalizedPairLiftClassSum, CriticalPair.normalizedPairLift, apply_eq_evalForm, LValueData.pairLift,
     map_classSum, mul_assoc,
     ← mul_classSum, classSum_comm (K' := levelOf _ ⊥), ← innerSLFlip_apply_apply]
   simp only [X₁, h_period]
@@ -559,8 +558,7 @@ theorem isTestForm_trivialLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum Finset.prod Finset.univ in
 open MvPolynomial Ideal.Quotient Selmer Nat LevelPlaces in
-/-- Point form in the three variable blocks, for the given monomial.
-Rewritten from `exists_isTestForm_inner_kernelForm_eq`. -/
+/-- Point form in the three variable blocks, for the given monomial. -/
 noncomputable def monomialBlockForm (hq : q.HasEmptyRow (Fin (2 * p.z - 20))) {j : ℕ}
     (hp : p.IsMainPair j) (ϑ : D.Twist)
     (x₀ : Matrix (Fin 12) Unit ((lValueData hp.hasLiftRank ϑ).levelModulus 1 false).ResidueRing)
@@ -572,16 +570,15 @@ noncomputable def monomialBlockForm (hq : q.HasEmptyRow (Fin (2 * p.z - 20))) {j
   pointForm (U.blockSumOne (U.blockSumOne (1, U.blockSumOne (h₂, h₃)), h₁))
     (testColumn_injective hq hp ϑ x₀) (twistRow p.z) ((↑) ∘ c)
 
-/-- Sum the point form against the three auxiliary lifts.
-Rewritten from `exists_isTestForm_inner_kernelForm_eq`. -/
+/-- Sum the point form against the three auxiliary lifts. -/
 noncomputable def monomialKernelTestForm (hq : q.HasEmptyRow (Fin (2 * p.z - 20)))
     (hq₂ : q₂.HasEmptyRow (Fin 4)) (hq₃ : q₃.HasEmptyRow (Fin 4)) {j : ℕ}
     (hp : p.IsMainPair j) (ϑ : D.Twist)
     (x₀ : Matrix (Fin 12) Unit ((lValueData hp.hasLiftRank ϑ).levelModulus 1 false).ResidueRing)
     (α : NumberField.InfinitePlace D.E × Fin 12 × Unit →₀ ℕ) :
     (lValueData hp.hasLiftRank ϑ).descentPair.FormV :=
-  trivialLiftClassSum hq₂ ϑ fun h₂ ↦ trivialLiftClassSum hq₃ .one fun h₃ ↦
-    trivialLiftClassSum hq .one fun h₁ ↦ monomialBlockForm hq hp ϑ x₀ α h₁ h₂ h₃
+  normalizedPairLiftClassSum hq₂ ϑ fun h₂ ↦ normalizedPairLiftClassSum hq₃ .one fun h₃ ↦
+    normalizedPairLiftClassSum hq .one fun h₁ ↦ monomialBlockForm hq hp ϑ x₀ α h₁ h₂ h₃
 
 seal Finset.sum Finset.prod Finset.univ in
 open MvPolynomial Ideal.Quotient Selmer Nat LevelPlaces in
@@ -599,7 +596,7 @@ normalised lift `φ` of a pair with point `z'` at a twist of norm `N(Q)`, `N` is
 over `X.chosenLevel`, `vacuumScale` scales the vacuum vector of the Weil representation of rank one
 to integral values, and `x₀` is read modulo `X.levelModulus 1 false`, the product of the chosen
 places.
-Rewritten using `integralWeylCoefficients`. Rewritten from `exists_isTestForm_inner_kernelForm_eq`. -/
+The proof uses `integralWeylCoefficients`. -/
 theorem monomialKernelTestForm_spec {l : ℕ} [Fact l.Prime]
     (hq : q.HasEmptyRow (Fin (2 * p.z - 20))) (hq₂ : q₂.HasEmptyRow (Fin 4))
     (hq₃ : q₃.HasEmptyRow (Fin 4)) {j : ℕ}
@@ -654,21 +651,21 @@ theorem monomialKernelTestForm_spec {l : ℕ} [Fact l.Prime]
   -- The class sum over the last block is a test form, and the two outer class sums keep both
   -- integrality and orthogonality to the false lifts.
   have h_test (h₂ h₃ : Gf D.E (Fin 4)) :
-      X.descentPair.IsTestForm l (trivialLiftClassSum hq u fun h₁ ↦ F h₁ h₂ h₃) :=
-    isTestForm_trivialLiftClassSum_pointForm hq hp ϑ x₀ h_fix h₂ h₃
+      X.descentPair.IsTestForm l (normalizedPairLiftClassSum hq u fun h₁ ↦ F h₁ h₂ h₃) :=
+    isTestForm_normalizedPairLiftClassSum_pointForm hq hp ϑ x₀ h_fix h₂ h₃
   dsimp only [monomialKernelTestForm]
-  change (∀ g, inner ℂ (trivialLiftClassSum hq₂ ϑ fun h₂ ↦ trivialLiftClassSum hq₃ u fun h₃ ↦
-    trivialLiftClassSum hq u fun h₁ ↦ F h₁ h₂ h₃) (X.kernelForm g) * _ = _) ∧ _
+  change (∀ g, inner ℂ (normalizedPairLiftClassSum hq₂ ϑ fun h₂ ↦ normalizedPairLiftClassSum hq₃ u fun h₃ ↦
+    normalizedPairLiftClassSum hq u fun h₁ ↦ F h₁ h₂ h₃) (X.kernelForm g) * _ = _) ∧ _
   refine ⟨fun g ↦ ?_,
-    fun v ↦ trivialLiftClassSum_mem hq₂ hl fun h₂ ↦ trivialLiftClassSum_mem hq₃ hu fun h₃ ↦
+    fun v ↦ normalizedPairLiftClassSum_mem hq₂ hl fun h₂ ↦ normalizedPairLiftClassSum_mem hq₃ hu fun h₃ ↦
       (h_test h₂ h₃).1 v,
     fun w hw hS ↦ (restrictScalars_mem embValRing ..).1 <|
-      trivialLiftClassSum_mem hq₂ hl fun h₂ ↦ trivialLiftClassSum_mem hq₃ hu fun h₃ ↦
+      normalizedPairLiftClassSum_mem hq₂ hl fun h₂ ↦ normalizedPairLiftClassSum_mem hq₃ hu fun h₃ ↦
         (h_test h₂ h₃).2 w hw hS⟩
   -- Sum out the three blocks one after the other.
-  refine .trans ?_ (smul_apply_trivialLiftClassSum hq₂ g fun h₂ i₂ ↦
-    smul_apply_trivialLiftClassSum hq₃ g fun h₃ i₃ ↦
-    smul_apply_trivialLiftClassSum hq g fun h₁ i₁ ↦ h_pair g h₁ h₂ h₃ i₁ i₂ i₃)
+  refine .trans ?_ (smul_apply_normalizedPairLiftClassSum hq₂ g fun h₂ i₂ ↦
+    smul_apply_normalizedPairLiftClassSum hq₃ g fun h₃ i₃ ↦
+    smul_apply_normalizedPairLiftClassSum hq g fun h₁ i₁ ↦ h_pair g h₁ h₂ h₃ i₁ i₂ i₃)
   simp [-classSum_mul]
   ring!
 
@@ -692,8 +689,7 @@ lemma norm_map_mul_le_iff_le_div {F : Type*} [NormedField F] (ι : ℂ →+* F) 
   have h_pos : 0 < ‖ι ρ‖ := norm_pos_iff.2 ((map_ne_zero ι).2 hρ)
   rw [map_mul, map_div₀, norm_mul, norm_div, le_div_iff₀ h_pos, mul_right_comm]
 
-/-- The principal complex root of the product of untwisted critical values.
-Rewritten from `exists_root_prod_integralAlgebraicPart`. -/
+/-- The principal complex root of the product of untwisted critical values. -/
 noncomputable def algebraicPartMean {n : Type} [Fintype n] [DecidableEq n]
     [Fintype (tameChars D.finite_isChosen.toFinset)]
     {q₁ q₃ : tameChars D.finite_isChosen.toFinset → D.CriticalPair}
@@ -707,7 +703,7 @@ noncomputable def algebraicPartMean {n : Type} [Fintype n] [DecidableEq n]
 tame part is trivial off the chosen places. Let the critical pairs `q₁ χ` and `q₃ χ` have empty row
 (`HasEmptyRow`) on `n` and on `Fin 4`. Some geometric mean `L` over `χ` of the products of their
 untwisted values `integralAlgebraicPart` is not zero, and its conjugates have size at most
-`exp (x ^ 34) ^ 2`. Rewritten from `exists_root_prod_integralAlgebraicPart`. -/
+`exp (x ^ 34) ^ 2`. -/
 lemma algebraicPartMean_spec {n : Type} [Fintype n] [DecidableEq n]
     [Fintype (tameChars D.finite_isChosen.toFinset)]
     {q₁ q₃ : tameChars D.finite_isChosen.toFinset → D.CriticalPair}
@@ -745,9 +741,8 @@ lift of the character of `p` times `ϑ`, `q₂.ratio ϑ = |L(2, (ν₂ ϑ)⁻¹)
 Euler factors at the level, `localPrimeSumTotal l` is the exponent of `l` that is forced on
 derivatives of order `D.weight`, summed over the infinite places, and the valuation `v` of `ιₚ` is
 written with norms.
-Rewritten from `New.Data.exists_isTestForm_le_norm_inner_trivialLift` to use the explicit
-sharpness factor at the input vacuum point. -/
-theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : D.CriticalPair}
+The estimate uses the sharpness factor at the input vacuum point. -/
+theorem exists_isTestForm_le_norm_inner_normalizedPairLift {j : D.LiftIndex} {p q₂ : D.CriticalPair}
     (hp : p.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4)) :
     ∃ c₀ : ℂ, c₀ ≠ 0 ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ c₀‖ ≤ exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) ∧
@@ -755,10 +750,10 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
         ∃ Ξ : (lValueData hp.hasLiftRank ϑ).descentPair.FormV,
           (lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm l Ξ ∧
           ‖ιₚ (c₀ * q₂.ratio ϑ)‖ * (l : ℝ) ^ (-D.localPrimeSumTotal l) ≤
-            ‖ιₚ (inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ))‖ := by
+            ‖ιₚ (inner ℂ Ξ (CriticalPair.normalizedPairLift hp.hasLiftRank ϑ))‖ := by
   -- Split the `2 z` indices of `p` into blocks of sizes 12 (the derivative), 4 (the twist), 4 and
   -- `2 z - 20` (the two factors of a character `ψ` of the classes of `U(1)`). A test form built on
-  -- these blocks pairs with `trivialLift` to a sum of derivatives on the first block, weighted by
+  -- these blocks pairs with `normalizedPairLift` to a sum of derivatives on the first block, weighted by
   -- `ψ`, times values of pairs with empty row on the other three. `c₀` is the product of the
   -- factor `t` of `sharpnessVacuumScale`, the untwisted value `L_twist`
   -- of the second block and the geometric mean `L` of the values of the last two blocks.
@@ -844,16 +839,16 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
     stdClassSum (lValueData hp.hasLiftRank ϑ).chosenLevel
         (fun g ↦ ψ.1.1.1 (detFin 1 (g * z)) * s (g * z)) /
       stdClassSum (lValueData hp.hasLiftRank ϑ).chosenLevel 1
-  -- By adjointness the pairing with `trivialLift` is the class sum of the pairings of `h_pair`,
+  -- By adjointness the pairing with `normalizedPairLift` is the class sum of the pairings of `h_pair`,
   -- whose kernels are `ψ` times `s`. The factor `t` cancels the `/ t` of `c`, and dividing by
   -- `q₂.ratio` turns the twisted value `q₂.integralAlgebraicPart hq₂.2 ϑ` into the untwisted value
   -- `L_twist`.
   have h_inner : t * L_twist * W * (c * A) =
-      N ^ 2 * inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ) / q₂.ratio ϑ := by
+      N ^ 2 * inner ℂ Ξ (CriticalPair.normalizedPairLift hp.hasLiftRank ϑ) / q₂.ratio ϑ := by
     let V : ℂ := P.vacuumScale D.towerExp
     let J : ℂ := (starRingEnd ℂ D.piMBar.1.1 * P.jetScale D.towerExp) ^ p.rowLengthSum
     let T : ℂ := (∏ τ, (p.negWeight τ - p.z).factorial :) / α.prod fun _ k ↦ (k.factorial : ℂ)
-    let I : ℂ := inner ℂ Ξ (lValueData hp.hasLiftRank ϑ).trivialLift
+    let I : ℂ := inner ℂ Ξ (lValueData hp.hasLiftRank ϑ).pairLift
     have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
     -- Each pairing with the kernel is a constant times `ψ (det g) * s g`; sum over the classes.
     have h_term (g : Gf D.E Unit) :
@@ -867,22 +862,22 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
       have h_adjoint : I = stdClassSum (lValueData hp.hasLiftRank ϑ).chosenLevel fun g ↦
           inner ℂ Ξ ((lValueData hp.hasLiftRank ϑ).kernelForm (g * z)) := by
         unfold I
-        rw [trivialLift_eq_stdClassSum_translate _ z]
+        rw [pairLift_eq_stdClassSum_translate _ z]
         exact map_classSum (innerSL ℂ Ξ) _
       rw [← hN, div_mul_cancel₀ _ (hN.trans_ne hN_ne), hN, h_adjoint, classSum_mul, mul_classSum]
       simp only [h_term]
-    -- The scalars of `c` and of `trivialLift` agree up to `T / t` and a power of `V`.
+    -- The scalars of `c` and of `normalizedPairLift` agree up to `T / t` and a power of `V`.
     have h_c : c = V ^ 12 / t * T * J := by
       have h_degree : α.degree = p.rowLengthSum := by
         simp [α.degree_eq_sum, sum_prod_type, hα, degree]
       simp only [c, V, T, J, h_degree]
       ring
-    have h_lift : inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ) =
+    have h_lift : inner ℂ Ξ (CriticalPair.normalizedPairLift hp.hasLiftRank ϑ) =
         V ^ 12 * V ^ (2 * p.z - 20 + 8) * J * I := by
       have h_card : card (RankOneIndex p.z) = 12 + (2 * p.z - 20 + 8) := by
         simp only [card_sum, Fintype.card_fin]
         ring
-      rw [CriticalPair.trivialLift, inner_smul_right, h_card, pow_add]
+      rw [CriticalPair.normalizedPairLift, inner_smul_right, h_card, pow_add]
       rfl
     have h_twist_ne : q₂.integralAlgebraicPart hq₂.2 ϑ ≠ 0 := by simp
     rw [ratio_eq_integralAlgebraicPart_div hq₂.2, h_lift, h_c, div_div_eq_mul_div,
@@ -895,9 +890,9 @@ theorem exists_isTestForm_le_norm_inner_trivialLift {j : D.LiftIndex} {p q₂ : 
   calc ‖ιₚ (t * L_twist * L)‖ * (l : ℝ) ^ (-D.localPrimeSumTotal l)
       ≤ ‖ιₚ (t * L_twist)‖ * ‖ιₚ W‖ * (‖ιₚ c‖ * ‖ιₚ A‖) := by
         grw [map_mul, norm_mul, h_lower, hL_l, h_avg]
-    _ = ‖ιₚ (N ^ 2 * inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ) / q₂.ratio ϑ)‖ := by
+    _ = ‖ιₚ (N ^ 2 * inner ℂ Ξ (CriticalPair.normalizedPairLift hp.hasLiftRank ϑ) / q₂.ratio ϑ)‖ := by
         simp only [← h_inner, map_mul, norm_mul]
-    _ ≤ ‖ιₚ (inner ℂ Ξ (CriticalPair.trivialLift hp.hasLiftRank ϑ) / q₂.ratio ϑ)‖ := by
+    _ ≤ ‖ιₚ (inner ℂ Ξ (CriticalPair.normalizedPairLift hp.hasLiftRank ϑ) / q₂.ratio ϑ)‖ := by
         -- the class number `N` is an integer
         rw [mul_div_assoc, ← Nat.cast_pow, map_mul, norm_mul, map_natCast]
         exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one ..)
@@ -932,11 +927,11 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   have h_ram : q₂.IsRamified := by
     simpa [CriticalPair.IsRamified, hχ₂] using
       D.chiMLocal_zpow_ne_one_iff_isChosen 1 one_ne_zero (by omega)
-  obtain ⟨c₀, hc₀_ne, hc₀_small, h_test⟩ := exists_isTestForm_le_norm_inner_trivialLift hp hq₂
+  obtain ⟨c₀, hc₀_ne, hc₀_small, h_test⟩ := exists_isTestForm_le_norm_inner_normalizedPairLift hp hq₂
   have h_budget : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.denominatorBudget := D.le_of_hasLogBound
   have hc₀_le (σ : ℂ ≃+* ℂ) : ‖σ c₀‖ ≤ exp D.denominatorBudget :=
     (hc₀_small σ).trans (exp_le_exp.2 h_budget)
-  let φ (ι : PrimePadicIso) := CriticalPair.trivialLift h_rank ((θ ι).powTwist j)
+  let φ (ι : PrimePadicIso) := CriticalPair.normalizedPairLift h_rank ((θ ι).powTwist j)
   let ρ (ι : PrimePadicIso) : ℂ := q₂.ratio ((θ ι).powTwist j)
   -- Multiply the bounds at `ι` and at its conjugate; `ρ` is real.
   have exists_tests (ι : PrimePadicIso) :
@@ -965,9 +960,9 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   have h_proj : HeightLe D.denominatorBudget fun ι ↦
       inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι)) := by
     refine .of_le hγ.sum_le fun ι ↦ ?_
-    have h_line : (ℂ ∙ (lValueData h_rank ((θ ι).powTwist j)).trivialLift) = ℂ ∙ φ ι :=
+    have h_line : (ℂ ∙ (lValueData h_rank ((θ ι).powTwist j)).pairLift) = ℂ ∙ φ ι :=
       (span_singleton_smul_eq
-        (left_ne_zero_of_smul (trivialLift_ne_zero h_rank .one)).isUnit _).symm
+        (left_ne_zero_of_smul (normalizedPairLift_ne_zero h_rank .one)).isUnit _).symm
     simpa only [h_line] using (hγ.hasDenominatorsLe ι).mainPair p hp (hΞ ι) (hΞ' ι)
   -- The fourth factor: small pairings, with the multiplier `c₀ * star c₀`.
   have h_pair : HeightLe (2 * D.denominatorBudget + ∑ τ, D.primeSum (D.weight τ) τ) fun ι ↦
@@ -986,7 +981,7 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
         div_eq_mul_inv, ← h_exp]
       exact h_both ι
     · linarith [D.sum_localPrimeSumTotal_mul_log_le T hT]
-  refine ((((heightLe_norm_trivialLift_sq hp).mul h_proj).mul
+  refine ((((heightLe_norm_normalizedPairLift_sq hp).mul h_proj).mul
     ((hθ.height_le j q₂ 1 h_ram).pow 2)).mul h_pair).mono ?_ fun ι ↦ ?_
   · rw [directionAmount, sum_sub_distrib, Nat.cast_ofNat]
     linarith [(D.le_of_hasLogBound : D.x₁ ≤ D.denominatorBudget)]
@@ -1000,16 +995,17 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
     simp [field]
   have h_four : (p.ratio ((θ ι).powTwist j))⁻¹ =
       (((θ ι).powTwist j).normQ ^ (card (RankOneIndex p.z) - 1) : ℕ) *
-        ((‖CriticalPair.trivialLift h_rank .one‖ : ℂ) ^ 2 *
+        ((‖CriticalPair.normalizedPairLift h_rank .one‖ : ℂ) ^ 2 *
           inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι)) *
           (ρ ι)⁻¹ ^ 2 * (ρ ι ^ 2 / (inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι)))) := by
     have h_value : (p.ratio ((θ ι).powTwist j))⁻¹ =
         (((θ ι).powTwist j).normQ ^ (card (RankOneIndex p.z) - 1) : ℕ) *
-          ((‖CriticalPair.trivialLift h_rank .one‖ : ℂ) ^ 2 / (‖φ ι‖ : ℂ) ^ 2) := by
+          ((‖CriticalPair.normalizedPairLift h_rank .one‖ : ℂ) ^ 2 / (‖φ ι‖ : ℂ) ^ 2) := by
       have h_one : (TameChar.one : D.TameChar).normQ = 1 := by
         simp [TameChar.normQ, toAutChar_one_and_toTwist_one_and_Q_one]
-      rw [ratio_eq_algPart_div h_rank, inv_div, algPart, algPart, h_one, Nat.cast_one, one_pow,
-        div_one, div_div_eq_mul_div, Nat.cast_pow, mul_comm, mul_div_assoc]
+      rw [ratio_eq_algPart_div h_rank, inv_div, algPart_eq_norm_sq_div h_rank TameChar.one,
+        algPart_eq_norm_sq_div h_rank ((θ ι).powTwist j), h_one, Nat.cast_one, one_pow, div_one,
+        div_div_eq_mul_div, Nat.cast_pow, mul_comm, mul_div_assoc]
     have hρι : ρ ι ≠ 0 := hρ ι
     rw [h_value, h_norm]
     generalize inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι) = pairings at h_ne
@@ -1077,8 +1073,7 @@ the omitted places. It is the untwisted value times a power `e` of the norm `ϑ.
 of `ϑ` and the square of a product of ratios `(ν, z).ratio ϑ s = |L(z, (ν ϑ ^ s)⁻¹)| / |L(z, ν⁻¹)|`.
 Of these `k / 2` belong to main pairs `p a` for `j` (`IsMainPair`), with `s = 1`, and `5 m` to
 ramified pairs `q b`, with signs `s b`. Here `m = D.m` is the number of lifts and `k = D.r + 1 - m`.
-The exponent, the pairs and the signs do not depend on `ϑ`.
-Rewritten from `exists_heckeValueProd_eq_mul_prod_ratio` into separate component formulas. -/
+The exponent, the pairs and the signs do not depend on `ϑ`. -/
 noncomputable def heckeRatioExponent (j : D.LiftIndex) : ℕ :=
   ∑ i, (exchangePair j i).z ^ 2
 
@@ -1102,7 +1097,7 @@ noncomputable def heckeRamifiedPair (j : D.LiftIndex) : (Σ _ : Option ℤˣ, �
 noncomputable def heckeRatioSign : (Σ _ : Option ℤˣ, ℕ) → ℤˣ :=
   fun ⟨i, _⟩ ↦ i.getD 1
 
-/-- Component identities from `exists_heckeValueProd_eq_mul_prod_ratio`. -/
+/-- The Hecke value product factors into the untwisted value, a norm power, and squared ratios. -/
 lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
     let e := heckeRatioExponent j
     let A := heckeMainIndices D
@@ -1147,7 +1142,7 @@ three pairs `exchangePair j i`, twisted by `ϑ` or its inverse: the pair made fr
 the `j`-th lift, and two flat pairs of tame parts `D.chiMLocal ^ (± j)` at the points `m` and
 `m / 2`. Then the family over `ι` of the inverse ratios of its value at `(θ ι) ^ j` to its value at
 `1` has height (`New.HeightLe`) at most `10 m x₁ + k (6 denominatorBudget - directionAmount)`.
-Rewritten using `heckeValueRatioFactors`. -/
+The proof uses `heckeValueRatioFactors`. -/
 theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
     (hθ : D.IsRegularFamily θ) (j : D.LiftIndex) :
     HeightLe (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget - D.directionAmount))

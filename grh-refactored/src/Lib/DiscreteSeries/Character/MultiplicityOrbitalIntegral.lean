@@ -89,7 +89,7 @@ lemma integral_conj_kTypeChar :
   suffices hI : I = 0 by simp [integral_conj, I, hI]
   by_contra hI
   have h_eval (t : n → Circle) : torusEval t (.single ν I) = torusEval t (.single 0 I) := by
-    simpa [torusEval, diagTorus, I, hI, GeneralLinearGroup.det_ne_zero, integral_const_mul] using
+    simpa [torusEval, I, hI, GeneralLinearGroup.det_ne_zero, integral_const_mul] using
       integral_mul_left_eq_self (μ := haarK ε) (weightMinors ν ·) (diagTorusK t)
   exact hν (AddMonoidAlgebra.single_left_injective hI (eq_of_torusEval_eq h_eval))
 
@@ -409,6 +409,7 @@ lemma New.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (
       conjTranspose_nonsing_inv]
   have g_eq : x.val.val⁻¹ * (y.val.val.val * (diagTorus ε t).val.val * y.val.val.val⁻¹) *
       x.val.val = g.val.val := by simp [g, u, mul_assoc]
+  simp only [diagTorus_val] at g_eq
   suffices key : ‖∏ p ∈ oppositePairs ε, (t p.1 - t p.2 : ℂ)‖ ^ N * ‖l.dsCoeff g.val.val‖ ≤
       ((2 ^ #(oppositePairs ε)) ^ N) ^ 2 * ((2 / ‖x.val.val‖) ^ 2) ^ N by
     simpa [g_eq, hd, hψ, pow_mul, torusEval_rootProd_noncompact hg.neg.injective, -norm_prod,

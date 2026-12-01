@@ -274,8 +274,7 @@ lemma invAvatar_pow {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P} [Pa
 character `τ.tamePart w` of the residue field at each finite place `w`, is supported on `τ.Q`. Let
 `τ.invAvatar` be the `ℓ`-adic Galois character that class field theory and the fixed isomorphism
 `ℂ ≃ ℚ̄_ℓ` attach to the base change of `τ⁻¹` to `D.E`. If it is non-trivial at an element `g` of an
-inertia group above a place `w` of `τ.Q`, then the tame part of `τ` at `w` is non-trivial.
-Rewritten from `New.Selmer.tamePart_ne_one_of_invAvatar_ne_one`. -/
+inertia group above a place `w` of `τ.Q`, then the tame part of `τ` at `w` is non-trivial. -/
 lemma tamePart_ne_one_of_invAvatar_ne_one {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P}
     [PadicIso ℓ] (τ : D.TameChar) {w : FinPlace D.E}
     (hw : w ∈ τ.Q) {g : AbsGal D} (hg : g ∈ inertiaAbove ({w} : Set (FinPlace D.E)))

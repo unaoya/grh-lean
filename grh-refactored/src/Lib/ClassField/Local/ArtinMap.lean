@@ -162,13 +162,11 @@ section LocalArtinMap
 
 open QuotientGroup
 
-/-- Correct a Frobenius representative by the supplied inertia element.
-Rewritten from `New.IsLocalArtin.exists_frob_of_isUniformiser`. -/
+/-- Correct a Frobenius representative by the supplied inertia element. -/
 def New.frobeniusCorrectedByInertia {Γ : Type*} [Group Γ] (φ τ : Γ) : Γ :=
   φ * τ
 
-/-- The corrected Frobenius represents the prescribed abelian symbol.
-Rewritten from `New.IsLocalArtin.exists_frob_of_isUniformiser`. -/
+/-- The corrected Frobenius represents the prescribed abelian symbol. -/
 lemma New.frobeniusCorrectedByInertia_spec {Γ Ω : Type} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [Field Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} {q : ℕ} {φ τ : Γ}
     {z : TopologicalAbelianization Γ} (hφ : IsFrob A q φ) (hτ : τ ∈ inertiaGroup Γ A)
@@ -656,14 +654,12 @@ lemma exists_isFrob_localArtin_eq_inv {x : (LocField w)ˣ} (hx : v x.val = exp (
     hs.map emb.equivariant
   exact ⟨s, by rwa [emb.comap_eq, emb.residueCard_eq] at frob, s_art⟩
 
-/-- Divide the Frobenius symbols of the two uniformisers to represent the symbol of the unit.
-Rewritten from `New.IsPlaceOver.exists_mem_inertiaGroup_localArtin_eq`. -/
+/-- Divide the Frobenius symbols of the two uniformisers to represent the symbol of the unit. -/
 def unitArtinRepresentative (φ ψ : decompGroup Γ A) : decompGroup Γ A :=
   ψ⁻¹ * φ
 
 omit h in
-/-- The difference of the two Frobenii lies in inertia and represents the unit's symbol.
-Rewritten from `New.IsPlaceOver.exists_mem_inertiaGroup_localArtin_eq`. -/
+/-- The difference of the two Frobenii lies in inertia and represents the unit's symbol. -/
 lemma unitArtinRepresentative_spec {x : (LocField w)ˣ} {φ ψ : decompGroup Γ A}
     (hφ : IsFrob A w.q φ.val) (hψ : IsFrob A w.q ψ.val)
     (φ_art : localArtin Γ A w (uniformizer w) = φ⁻¹)
@@ -685,8 +681,7 @@ lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val =
     h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (x := x * uniformizer w) (by simpa)
   exact ⟨unitArtinRepresentative φ ψ, unitArtinRepresentative_spec hφ hψ φ_art ψ_art⟩
 
-/-- Restore the prescribed order of the preimage by multiplying by the power of the uniformiser.
-Rewritten from `New.IsPlaceOver.exists_localArtin_eq_of_isFrob_pow`. -/
+/-- Restore the prescribed order of the preimage by multiplying by the power of the uniformiser. -/
 noncomputable def localArtinPreimageOfUnit (w : FinPlace K) (u : (LocField w)ˣ) (n : ℕ) : (LocField w)ˣ :=
   u * uniformizer w ^ n
 
@@ -998,14 +993,12 @@ variable (h : IsPlaceOver A w) [IsGalois K Ω]
 
 include h
 
-/-- The tame-generator condition at a given exponent, tested on every root of a uniformiser.
-Rewritten from `New.IsPlaceOver.exists_tameGenerator`. -/
+/-- The tame-generator condition at a given exponent, tested on every root of a uniformiser. -/
 def tameGeneratorGoodSet (π : Kˣ) (n : ℕ) : Set Gal(Ω/K) :=
   {g | ∀ y : Ω, y ^ n = algebraMap K Ω π → IsPrimitiveRoot (g • y / y) n}
 
 omit h [NumberField K] in
-/-- The conditions on the images of the roots are closed because their point stabilisers are open.
-Rewritten from `New.IsPlaceOver.exists_tameGenerator`. -/
+/-- The conditions on the images of the roots are closed because their point stabilisers are open. -/
 lemma isClosed_tameGeneratorGoodSet (π : Kˣ) (n : ℕ) :
     IsClosed (tameGeneratorGoodSet π n) := by
   have h_set : tameGeneratorGoodSet π n =
@@ -1137,8 +1130,7 @@ structure IsTameUnit (u : (LocField w)ˣ) : Prop where
   /-- `u` has valuation `1`. -/
   valuation_eq_one : Valued.v u.val = 1
 
-/-- An input unit with the prescribed Artin symbol has a primitive residue.
-Rewritten from `New.IsPlaceOver.exists_isTameUnit`. -/
+/-- An input unit with the prescribed Artin symbol has a primitive residue. -/
 lemma isTameUnit_of_localArtin_eq {u : (LocField w)ˣ} (hu : v u.val = 1)
     (hu_art : localArtin Gal(Ω/K) A w u =
       (⟨h.tameGenerator, h.tameGenerator.property.left⟩ : decompGroup Gal(Ω/K) A))

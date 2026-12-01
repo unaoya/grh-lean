@@ -548,9 +548,9 @@ lemma IsWeakChainDatum.liftHeckePolynomial_spec (H : IsWeakChainDatum ϑ Ψ)
   -- The ranks are even, so both characters are the base change of the character of the lift.
   have h_frob (i : ℕ) : (rankTwist (D.chainChar ϑ (e + 1)) (D.X i)).frobValue (D.X i) l =
       z ^ D.n i * χ := by
-    simp [hq, AutChar.frobValue, ↓spaceChar_rankTwist, ↓card_X, χ, HeckeChar.atUniformizer,
+    simp [hq, AutChar.frobValue, ↓spaceChar_rankTwist, ↓card_X, χ,
       mul_comm]
-  have hχ : (χ : ℂ) ≠ 0 := by simp [χ, HeckeChar.atUniformizer]
+  have hχ : (χ : ℂ) ≠ 0 := by simp [χ]
   have h_scale : (l.q : ℂ) ^ (D.t + 1) * (z ^ D.n e * χ) / (z ^ D.n (e + 1) * χ) =
       z ^ (D.t + 1) := by
     simp only [hq, n_succ, Nat.cast_pow]
@@ -1104,7 +1104,7 @@ Its gauge at the base point `1` is everywhere at most `p ^ c` (`GaugeLe`), where
 theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {v : D.SourceForm}
-    (hv : v ∈ D.integralSourceForms) :
+    (hv : v ∈ D.IntegralSourceForm) :
     GaugeLe 1 (p ^ ∑ j ∈ range D.m, (#Λ * D.transferExponent p + liftLoss Λ j))
       (restrictedChain ϑ Ψ (((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) v)) := by
   classical

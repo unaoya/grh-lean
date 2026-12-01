@@ -192,13 +192,11 @@ lemma exists_gram_eq_degreeZeroPart [HasPrimitiveRoot5040 E] {w : ι → ℤ} {k
 
 namespace Grading
 
-/-- Weights in reverse grade order, with the offset computed from the enumerated grades.
-Rewritten from `New.Grading.exists_basis_hasDegreeGe`. -/
+/-- Weights in reverse grade order, with the offset computed from the enumerated grades. -/
 def hermiteGradeWeight (rows : List ι) (i : ι) : ℕ :=
   (rows.foldr (fun j b ↦ max (Y.gradeOf j) b) 0 - Y.gradeOf i).toNat
 
-/-- A basis that respects the grade flag, computed by the weighted Hermite sweep.
-Rewritten from `New.Grading.exists_basis_hasDegreeGe`. -/
+/-- A basis that respects the grade flag, computed by the weighted Hermite sweep. -/
 noncomputable def gradeFlagBasis (rows : List ι) (hr : ∀ i, i ∈ rows) (hn : rows.Nodup)
     (Z : GL ι (𝔸f E)) : GL ι (𝔸f E) :=
   ValuationPairOps.finAdele.primitiveMultiplier rows rows hr hr hn Z⁻¹.val Z.val Z.mul_inv
@@ -206,8 +204,7 @@ noncomputable def gradeFlagBasis (rows : List ι) (hr : ∀ i, i ∈ rows) (hn :
 
 /-- Hermite form for the flag of the grades: for an invertible adelic matrix `Z`, the `Ô`-lattice
 spanned by its columns has a basis `b` (so `Z⁻¹ * b ∈ GL(Ô)`) such that `b` and `b⁻¹` do not lower
-the grades of the grading `Y`.
-Rewritten from `New.Grading.exists_basis_hasDegreeGe`. -/
+the grades of the grading `Y`. -/
 lemma gradeFlagBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) (hn : rows.Nodup)
     (Z : GL ι (𝔸f E)) :
     let b := Y.gradeFlagBasis rows hr hn Z

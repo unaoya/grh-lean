@@ -107,8 +107,7 @@ lemma New.hasWeightNormSqLeIf_iff {p : Prop} {κ : Φ → ℕ → ℕ} {F : Matr
     fun ⟨_, ⟨ξ, hξ, hξ_le⟩, hc_le⟩ ↦ ⟨ξ, hξ, fun hp ↦ hξ_le.trans (hc_le hp)⟩⟩
 
 /-- If each `F i` has weight `κ i` and, under `p`, squared norm at most `b i`, then the product has
-weight `∑ κ i` and, under `p`, squared norm at most `∏ b i`. Rewritten by multiplying
-the two available bounds at each finite-product step. -/
+weight `∑ κ i` and, under `p`, squared norm at most `∏ b i`. -/
 lemma New.HasWeightNormSqLeIf.prod {p : Prop} {ι : Type*} {s : Finset ι} {κ : ι → Φ → ℕ → ℕ}
     {F : ι → MatrixPoly (Σ _ : Φ, n) ℂ} {b : ι → ℝ}
     (hF : ∀ i ∈ s, HasWeightNormSqLeIf p (κ i) (F i) (b i)) :
@@ -141,12 +140,11 @@ open Matrix in
 of height `h < card N` at the place `τ` in `Φ` and is empty at the other places; `WeylIndex` indexes
 a basis of its Weyl module. Then `F` is the polynomial `toPoly ξ` = ∑ (G ξ)ᵢ bᵢ of a vector `ξ`,
 where G is the Gram matrix and the bᵢ are the basis products of minors, and the squared norm
-`weylNormSq ξ` = ξ* G ξ is the sum of the squared moduli of these values.
-Rewritten from `exists_toPoly_single_eq` to give the value explicitly. -/
+`weylNormSq ξ` = ξ* G ξ is the sum of the squared moduli of these values. -/
 noncomputable def New.singleColumnUnit {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N] {h : ℕ} (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
     if ha : a < h then (1 : Matrix N N ℂ) u (enumSubset S ⟨a, ha⟩) else 0
 
-/-- The single-column Weyl vector from `exists_toPoly_single_eq`, as a sum of evaluations. -/
+/-- The single-column Weyl vector is a sum indexed by evaluations on standard columns. -/
 
 noncomputable def New.singleColumnCoefficients {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N]
     (τ : Φ) {h : ℕ} (F : Matrix N (Fin h) ℂ → ℂ) :
@@ -155,7 +153,8 @@ noncomputable def New.singleColumnCoefficients {N : Type} [Fintype N] [LinearOrd
     weylEval (fun _ ↦ N) (Pi.single τ (Pi.single h 1)) (New.singleColumnUnit S)
 
 open Matrix in
-/-- Specification of the expression from `exists_toPoly_single_eq`. -/
+/-- The single-column coefficients recover the minor expansion and have degree only at the given
+place. -/
 lemma New.singleColumnCoefficients_spec {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N]
     (τ : Φ) {h : ℕ} (h_lt : h < Fintype.card N) (F : Matrix N (Fin h) ℂ → ℂ)
     (h_expand : ∀ X : Matrix N (Fin h) ℂ, F X = ∑ S : Set.powersetCard N h,
@@ -203,14 +202,13 @@ lemma New.singleColumnCoefficients_spec {N : Type} [Fintype N] [LinearOrder N] [
   simp [c, Complex.conj_mul', ← Complex.ofReal_pow]
 
 open Matrix in
-/-- Determinant of the matrix completed with the columns of `Z`.
-Rewritten from `exists_toPoly_eq_det_and_weylNormSq_le`. -/
+/-- Determinant of the matrix completed with the columns of `Z`. -/
 noncomputable def New.completedColumnDet {a N c : Type} [Fintype a] [DecidableEq a]
     [Fintype N] [DecidableEq N] [Fintype c]
     {h : ℕ} (e : a ⊕ N ≃ Fin h ⊕ c) (Z : Matrix (a ⊕ N) c ℂ) (X : Matrix N (Fin h) ℂ) : ℂ :=
   ((fromCols (((1 : Matrix (a ⊕ N) (a ⊕ N) ℂ).submatrix id Sum.inr) * X) Z).submatrix id e).det
 
-/-- Weyl coordinates of the completed determinant. Rewritten from `exists_toPoly_eq_det_and_weylNormSq_le`. -/
+/-- Weyl coordinates of the completed determinant. -/
 noncomputable def New.completedColumnCoeffs {a N c : Type} [Fintype a] [DecidableEq a]
     [Fintype N] [DecidableEq N] [Fintype c] (τ : Φ)
     {h : ℕ} (e : a ⊕ N ≃ Fin h ⊕ c) (Z : Matrix (a ⊕ N) c ℂ) :=
@@ -223,8 +221,7 @@ is empty at the other places; `WeylIndex` indexes a basis of its Weyl module. Th
 matrix `((0; X) | Z)`, with variables `X` in `h` columns and with columns indexed through `e`, is
 the polynomial `toPoly ξ` = ∑ (G ξ)ᵢ bᵢ of a vector `ξ`, where G is the Gram matrix and the bᵢ are
 the basis products of minors. The squared norm `weylNormSq ξ` = ξ* G ξ is at most the product of the
-squared lengths of the columns of `Z`.
-Rewritten from `exists_toPoly_eq_det_and_weylNormSq_le`. -/
+squared lengths of the columns of `Z`. -/
 lemma New.completedColumnCoeffs_spec {a N c : Type} [Fintype a] [DecidableEq a]
     [Fintype N] [DecidableEq N] [Fintype c] (τ : Φ) {h : ℕ} (h_lt : h < Fintype.card N)
     (e : a ⊕ N ≃ Fin h ⊕ c) (Z : Matrix (a ⊕ N) c ℂ) :
@@ -720,8 +717,7 @@ structure IsHomogeneousOverEntries (j : D.LiftIndex) (Y : Matrix D.FlatIndex D.F
 /-- There are a degree `d`, at most `10 m + 1` times the number of determinants over the infinite
 places `D.Φ` of the CM field `D.E`, and an integer `0 < H ≤ (d ^ d) ^ 3`, both independent of `i`
 and `Y`, such that every `H • stackedDetProdCoords j i Y l` is homogeneous of degree `d` and has its
-coefficients in every subring of `ℂ` that contains all the conjugates `Φ τ (Y a b)`.
-Rewritten from `exists_isHomogeneousOverEntries_smul_stackedDetProdCoords` into separate component formulas. -/
+coefficients in every subring of `ℂ` that contains all the conjugates `Φ τ (Y a b)`. -/
 noncomputable def stackedMinorDegree (j : D.LiftIndex) : ℕ :=
   let N := card (FirstFactorIndex j)
   ∑ τ, ∑ h ∈ range N, (N - h) * (untwistedDescentPair j).colsPlus τ h
@@ -731,7 +727,7 @@ noncomputable def stackedMinorDenominator (j : D.LiftIndex) : ℤ :=
   let N := card (FirstFactorIndex j)
   hookNumber (fun τ h ↦ (untwistedDescentPair j).colsPlus τ (N - h)) fun _ ↦ N
 
-/-- Component identities from `exists_isHomogeneousOverEntries_smul_stackedDetProdCoords`. -/
+/-- The stacked determinant coordinates have the stated degree and denominator. -/
 lemma stackedMinorDegreeAndDenominator_spec (j : D.LiftIndex) :
     let d := stackedMinorDegree j
     let H := stackedMinorDenominator j

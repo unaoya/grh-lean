@@ -152,16 +152,14 @@ lemma stickelbergerChar_mul_invAvatar_frob (p : D.CriticalPair) (δ : ℤˣ) (τ
       (ιℓ (heckeCoeff (τ.hasWeight.inv.toAlgebraic 0 0).character ∅ v))⁻¹ := by
     simp [TameChar.invAvatar, avatar_frob _ hA hvℓ h_unr_τ hφ]
   rw [h_ν, h_τ]
-  simp [HeckeChar.atUniformizer, heckeCoeff, toAlgebraic, mul_zpow, ← _root_.zpow_mul]
+  simp [heckeCoeff, toAlgebraic, mul_zpow, ← _root_.zpow_mul]
 
-/-- Take the class of the finite part of the given norm-one adele.
-Rewritten from `New.Selmer.exists_finPart_baseChange_eq`. -/
+/-- Take the class of the finite part of the given norm-one adele. -/
 noncomputable def finiteUnitaryClass (I : Finset (FinPlace D.E)) : unitary (𝔸 D.E) →* U1ClassGroup I :=
   (QuotientGroup.mk' _).comp
     (Unitary.map ⟨MonoidHom.snd _ _, by simp⟩).toMonoidHom
 
-/-- A Hilbert–90 representative gives the same class as the finite part.
-Rewritten from `New.Selmer.exists_finPart_baseChange_eq`. -/
+/-- A Hilbert–90 representative gives the same class as the finite part. -/
 lemma finiteUnitaryClass_eq_divStarClass (I : Finset (FinPlace D.E)) {x : unitary (𝔸 D.E)}
     {y : (𝔸f D.E)ˣ}
     (hy : ((x / divStar (finIdeleIncl y) : unitary (𝔸 D.E)) : 𝔸 D.E).snd = 1) :
@@ -172,8 +170,7 @@ lemma finiteUnitaryClass_eq_divStarClass (I : Finset (FinPlace D.E)) {x : unitar
   rw [map_div, div_eq_one] at h
   exact congrArg (QuotientGroup.mk' _) h
 
-/-- Every tame character has the corresponding base-change value on a Hilbert–90 representative.
-Rewritten from `New.Selmer.exists_finPart_baseChange_eq`. -/
+/-- Every tame character has the corresponding base-change value on a Hilbert–90 representative. -/
 lemma finPart_baseChange_eq_of_snd_eq_one (x : unitary (𝔸 D.E)) {y : (𝔸f D.E)ˣ}
     (hy : ((x / divStar (finIdeleIncl y) : unitary (𝔸 D.E)) : 𝔸 D.E).snd = 1)
     (τ : D.TameChar) : τ.toAutChar.1 x = (τ.toAutChar.baseChange.finPart y).1 := by
@@ -192,8 +189,7 @@ noncomputable abbrev _root_.New.Data.TameChar.zpowOfAuxiliary (τ : D.TameChar) 
     (hτ : ∀ v : FinPlace D.E, v ∉ I → τ.tamePart v = 1) : D.TameChar :=
   tameCharOfAuxiliary I hI (⟨(τ.toAutChar, τ.tamePart), τ.hasWeight, hτ⟩ ^ δ.1)
 
-/-- Read the supplied integral measure as a sum of classes of finite norm-one ideles.
-Rewritten from `New.Selmer.exists_groupRingEval_eq_of_isIntegralMeasure`. -/
+/-- Read the supplied integral measure as a sum of classes of finite norm-one ideles. -/
 noncomputable def measureAtAuxiliaryModulus (I : Finset (FinPlace D.E)) (δ : ℤˣ)
     {J : Type} [Fintype J] (u : J → unitary (𝔸 D.E)) (α : J → intQpBar ℓ) :
     MonoidAlgebra (intQpBar ℓ) (U1ClassGroup I) :=
@@ -325,8 +321,7 @@ lemma norm_apply_twist {p : D.CriticalPair} {K : Finset ℕ} {m : ℕ} {F : D.Ta
     -map_div₀]
 
 open scoped Classical in
-/-- Assemble the system from the elements realizing the prescribed twist measure.
-Rewritten from `New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq`. -/
+/-- Assemble the system from the elements realizing the prescribed twist measure. -/
 noncomputable def stickelbergerOfTwistMeasure {w : FinPlace D.E} (hw : D.IsChosen w)
     (hℓ : w ∉ placesDividing D.E ℓ) {p : D.CriticalPair} (hp : p.IsRamified) (δ : ℤˣ)
     {F : D.TameChar → ℂ} {K : Finset ℕ} {m : ℕ} (hF : p.IsTwistMeasure K m F)
@@ -367,7 +362,7 @@ Let `ξ` be a twist (a weight `0` character of `U(1)(𝔸)` with residue charact
 at a finite set `Q`, its modulus). Suppose that `Q` is auxiliary and that `ψ`, the `ℓ`-adic Galois
 character of `ξ⁻¹`, is a character for `Q`. Let `r = p.ratio ξ δ`, the ratio
 `|L(z, (ν ξ^δ)⁻¹)| / |L(z, ν⁻¹)|` without Euler factors at chosen places and, above, at `Q`. Then
-`‖ψ(Θ_Q)‖ = ‖1(Θ_∅)‖ ‖ιℓ(r)‖ ^ i`, where `i = 2` if `z = 1` and `i = 1` otherwise. Rewritten using the explicit critical twist measure. -/
+`‖ψ(Θ_Q)‖ = ‖1(Θ_∅)‖ ‖ιℓ(r)‖ ^ i`, where `i = 2` if `z = 1` and `i = 1` otherwise. -/
 theorem exists_stickelbergerSystem_β_le_and_norm_eq {w : FinPlace D.E} (hw : D.IsChosen w)
     (hℓ : w ∉ placesDividing D.E ℓ) {p : D.CriticalPair} (hp : p.IsRamified) (δ : ℤˣ) :
     ∃ Y : StickelbergerSystem ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator,

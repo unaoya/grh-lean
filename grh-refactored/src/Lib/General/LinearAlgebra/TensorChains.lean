@@ -84,8 +84,7 @@ end
 
 open Matrix MulAction
 
-/-- Insert a vector in the pivot column of the identity and swap it into column `i`.
-Rewritten from `New.exists_GL_smul_single`. -/
+/-- Insert a vector in the pivot column of the identity and swap it into column `i`. -/
 def New.pivotColumnGL (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) : GL n R :=
   let B := updateCol 1 j v
   have h_det : B.det = ↑u := by simpa [B, ← cramer_apply] using hu

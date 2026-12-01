@@ -108,7 +108,7 @@ theorem holMinorsPi_diagTorus_mul (t : n → Circle) (h : Φ → USign ε) :
   have h_minors (w : n → ℤ) (g : USign ε) :
       weightMinors w ((diagTorus ε t * g : USign ε) : Matrix n n ℂ) =
         (∏ i : n, (t i : ℂ) ^ w i) * weightMinors w g := by
-    simp [diagTorus, Matrix.GeneralLinearGroup.det_ne_zero]
+    simp [Matrix.GeneralLinearGroup.det_ne_zero]
   simp only [holMinorsPi, ← prod_mul_distrib]
   refine prod_congr rfl fun τ _ ↦ ?_
   -- the characters of the numerator and of the denominator differ by that of weight `u τ`
@@ -216,7 +216,7 @@ theorem IsHolOfWeight.circle_mean_holMinorsPi (ho : IsPosFirstOrder ε o)
   -- Under rotation the denominator changes by its own character, which cancels.
   have h_rot (θ : UnitAddCircle) : ∏ τ : Φ, weightMinors (c τ) ((r θ * h) τ) =
       χ c θ * ∏ τ : Φ, weightMinors (c τ) (h τ) := by
-    simp [r, χ, prod_mul_distrib, diagTorus, Matrix.GeneralLinearGroup.det_ne_zero, zpow_ne_zero]
+    simp [r, χ, prod_mul_distrib, Matrix.GeneralLinearGroup.det_ne_zero, zpow_ne_zero]
   have h_cancel (θ : UnitAddCircle) : χ c θ * (χ (u + c) θ)⁻¹ = (χ u θ)⁻¹ := by
     have h_ne : χ c θ ≠ 0 := by simp [χ, prod_ne_zero_iff, zpow_ne_zero]
     rw [show χ (u + c) θ = χ u θ * χ c θ by simp [χ, prod_mul_distrib, zpow_ne_zero, zpow_add₀]]

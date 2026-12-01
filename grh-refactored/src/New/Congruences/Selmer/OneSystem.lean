@@ -243,14 +243,12 @@ lemma eq_zero_of_forall_hom_zmod_eq_zero {B : Type} [AddCommGroup B] {m : ℕ} [
   simp [hb]
 
 open scoped Classical in
-/-- The joint values of the family, with `none` marking points outside its domain.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+/-- The joint values of the family, with `none` marking points outside its domain. -/
 noncomputable def jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     (Y : Set (G'.toSubgroup → V)) (g : Gal(Ω/E)) : Option (Y → V) :=
   if hg : g ∈ G'.toSubgroup then some (fun y : Y ↦ y.val ⟨g, hg⟩) else none
 
-/-- A finite family of locally constant functions has locally constant joint values.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+/-- A finite family of locally constant functions has locally constant joint values. -/
 lemma isLocallyConstant_jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
     IsLocallyConstant (jointValuesOnOpenSubgroup G' Y) := by
@@ -286,8 +284,7 @@ lemma isLocallyConstant_jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) 
     exact G'.isOpen.isOpenMap_subtype_val _ (isOpen_iInter_of_finite fun y ↦
       (hY_const y y.property).isOpen_fiber (v y))
 
-/-- The open normal stabilizer of the joint values of a finite family.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_apply_eq_apply_one`. -/
+/-- The open normal stabilizer of the joint values of a finite family. -/
 noncomputable def openNormalJointStabilizer (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
     OpenNormalSubgroup Gal(Ω/E) :=
@@ -305,8 +302,7 @@ private lemma jointValuesOnOpenSubgroup_eq_one (G' : OpenSubgroup Gal(Ω/E)) {V 
   exact openNormalTranslationStabilizer_spec (Y := Unit)
     ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst) g hg ()
 
-/-- The joint stabilizer lies in the common domain of the functions.
-Rewritten from `New.Selmer.openNormalJointStabilizer_spec`. -/
+/-- The joint stabilizer lies in the common domain of the functions. -/
 lemma openNormalJointStabilizer_le (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
     (openNormalJointStabilizer G' hY hY_const).toSubgroup ≤ G'.toSubgroup := by
@@ -315,8 +311,7 @@ lemma openNormalJointStabilizer_le (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
   by_contra h
   simp [jointValuesOnOpenSubgroup, h, G'.one_mem] at heq
 
-/-- All the prescribed functions are constant on the joint stabilizer.
-Rewritten from `New.Selmer.openNormalJointStabilizer_spec`. -/
+/-- All the prescribed functions are constant on the joint stabilizer. -/
 lemma openNormalJointStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y)
     (g : Gal(Ω/E)) (hg : g ∈ openNormalJointStabilizer G' hY hY_const) :
@@ -327,8 +322,7 @@ lemma openNormalJointStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
       jointValuesOnOpenSubgroup_eq_one G' hY hY_const g hg
   exact fun y hy ↦ congrFun hval ⟨y, hy⟩
 
-/-- Locally constant cocycles with the indicated ramification and exponent vanish on `H`.
-Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
+/-- Locally constant cocycles with the indicated ramification and exponent vanish on `H`. -/
 def CocyclesVanishOn (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (S : Set (FinPlace E))
     (H : OpenNormalSubgroup Gal(Ω/E)) : Prop :=
   ∀ (B : Type) [AddCommGroup B], (∀ b : B, m • b = 0) → ∀ z : Gal(Ω/E) → B,
@@ -337,16 +331,14 @@ def CocyclesVanishOn (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (S : Set (FinPlace 
     (∀ g ∈ inertiaAbove Sᶜ, z g = 0) →
     ∀ g ∈ H, z g = 0
 
-/-- The locally constant additive maps to `ℤ / m` that are unramified outside `S`.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+/-- The locally constant additive maps to `ℤ / m` that are unramified outside `S`. -/
 def unramifiedCocycleTests (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (S : Set (FinPlace E)) :
     Set (G'.toSubgroup → ZMod m) :=
   {y | IsLocallyConstant y ∧ (∀ u v : G'.toSubgroup, y (u * v) = y u + y v) ∧
     ∀ (w : FinPlace (fixedFieldOf G'.toSubgroup)), w.below E ∉ S →
       ∀ A : ClosurePlace, IsPlaceOver A w → ∀ g ∈ inertiaGroup G'.toSubgroup A, y g = 0}
 
-/-- The finite discrete-module finiteness theorem applies to the unramified tests.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+/-- The finite discrete-module finiteness theorem applies to the unramified tests. -/
 lemma unramifiedCocycleTests_finite (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
     (hS : S.Finite) : (unramifiedCocycleTests G' m S).Finite := by
   let : TopologicalSpace (ZMod m) := ⊥
@@ -361,14 +353,13 @@ lemma unramifiedCocycleTests_finite (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZ
   refine ⟨⟨hy_const.continuous, fun u v ↦ ?_⟩, hy_unr⟩
   simpa [V] using hy_add u v
 
-/-- The open normal subgroup on which all the unramified cocycle tests are constant.
-Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+/-- The open normal subgroup on which all the unramified cocycle tests are constant. -/
 noncomputable def openNormalCocycleStabilizer (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
     (hS : S.Finite) : OpenNormalSubgroup Gal(Ω/E) :=
   openNormalJointStabilizer G' (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1)
 
 /-- Every locally constant cocycle killed by `m` with the prescribed ramification vanishes on the
-stabilizer of the tests. Rewritten from `New.Selmer.exists_openNormalSubgroup_forall_eq_zero`. -/
+stabilizer of the tests. -/
 lemma openNormalCocycleStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [NeZero m]
     (hS : S.Finite) : CocyclesVanishOn G' m S (openNormalCocycleStabilizer G' m hS) := by
   intro B _ hm z hz_const hz_add hz_unr g hg
@@ -385,14 +376,12 @@ lemma openNormalCocycleStabilizer_spec (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) [
     (unramifiedCocycleTests_finite G' m hS) (fun _ hy ↦ hy.1) g hg _ h_test
   rw [h_value, hz_one, map_zero]
 
-/-- The cocycle, inertia, and extra relations defining the Selmer module.
-Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
+/-- The cocycle, inertia, and extra relations defining the Selmer module. -/
 def selmerModuleRelations (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace E))
     (L : Set (Gal(Ω/E) →₀ Matrix n n Λ)) : Set (Gal(Ω/E) →₀ Matrix n n Λ) :=
   cocycleRelations ρ ∪ (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ L
 
-/-- The matrix of the Selmer relations on the quotient by an open normal subgroup.
-Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
+/-- The matrix of the Selmer relations on the quotient by an open normal subgroup. -/
 def selmerRelationMatrix (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace E))
     (L : Set (Gal(Ω/E) →₀ Matrix n n Λ)) (H : OpenNormalSubgroup Gal(Ω/E)) :
     Matrix (selmerModuleRelations ρ S L × n) ((Gal(Ω/E) ⧸ H.toSubgroup) × n) Λ :=
@@ -405,8 +394,7 @@ attribute [local instance low] Fintype.ofFinite
 and let `S` be a finite set of primes of `E`. There is one matrix `A` over `Λ`, with columns indexed
 by a finite type `k`, such that for every `ev : Λ → O'` and every `O'`-module `B` killed by `m`, if
 `G'` acts trivially on `B ^ n` through `ev ρ`, the Selmer module of `ev ρ` in `B ^ n` is isomorphic
-to the kernel of `ev A` on `B ^ k`.
-Rewritten from `New.Selmer.exists_matrix_selmerModule_equiv`. -/
+to the kernel of `ev A` on `B ^ k`. -/
 theorem selmerRelationMatrix_spec (ρ : Gal(Ω/E) → Matrix n n Λ)
     (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (L : Set (Gal(Ω/E) →₀ Matrix n n Λ))
     (G'' : OpenNormalSubgroup Gal(Ω/E)) (h_zero : CocyclesVanishOn G' m S G'') :
@@ -499,8 +487,7 @@ variable {ℓ M : ℕ} [NeZero ℓ] {h : σ → Gal(Ω/E) →* Multiplicative (Z
   {ρ : Gal(Ω/E) →* Matrix n n O}
 
 omit [NeZero ℓ] in
-/-- The common kernel of the finite characters and the reduced representation is open.
-Rewritten from `New.Selmer.exists_matrix_selmerAtPoint_equiv`. -/
+/-- The common kernel of the finite characters and the reduced representation is open. -/
 lemma isOpen_pointTwistKernel (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) :
     IsOpen (((⨅ j : σ, (h j).ker : Subgroup Gal(Ω/E)) ⊓ (reduceModPow ℓ M ρ).ker :
@@ -509,20 +496,17 @@ lemma isOpen_pointTwistKernel (h_char_const : ∀ j : σ, IsLocallyConstant (h j
   rw [Subgroup.coe_iInf]
   exact (isOpen_iInter_of_finite fun j ↦ (h_char_const j).isOpen_fiber 1).inter (hρ.isOpen_fiber 1)
 
-/-- The common open kernel of the finite characters and of the reduced representation.
-Rewritten from `New.Selmer.exists_matrix_selmerAtPoint_equiv`. -/
+/-- The common open kernel of the finite characters and of the reduced representation. -/
 def pointTwistOpenSubgroup (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) : OpenSubgroup Gal(Ω/E) :=
   ⟨(⨅ j : σ, (h j).ker) ⊓ (reduceModPow ℓ M ρ).ker, isOpen_pointTwistKernel h_char_const hρ⟩
 
-/-- The polynomial-valued matrices for the universal twist of `ρ`.
-Rewritten from `New.Selmer.exists_matrix_selmerAtPoint_equiv`. -/
+/-- The polynomial-valued matrices for the universal twist of `ρ`. -/
 def universalPointTwist (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (g : Gal(Ω/E)) : Matrix n n (MvPolynomial σ O) :=
   universalChar (R := O) h g • (ρ g).map C
 
-/-- The Selmer relation matrix for the universal twist, on the prescribed finite quotient.
-Rewritten from `New.Selmer.exists_matrix_selmerAtPoint_equiv`. -/
+/-- The Selmer relation matrix for the universal twist, on the prescribed finite quotient. -/
 def selmerAtPointMatrix (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
     (H : OpenNormalSubgroup Gal(Ω/E)) :=
@@ -534,8 +518,7 @@ constant homomorphisms, and let `ρ` be a representation of `Gal(Ω/E)` by matri
 locally constant modulo `ℓ ^ M`. Let `S` be a finite set of finite places of `E`. There is a matrix
 `A` over `MvPolynomial σ O`, with finitely many columns and possibly infinitely many rows, such that
 `Sel(x)` is isomorphic to the kernel of `A` evaluated at `x` on a power of `O' / ℓ ^ M`. This holds
-for all `e : O → O'` and all points `x : σ → O'`.
-Rewritten from `New.Selmer.exists_matrix_selmerAtPoint_equiv`. -/
+for all `e : O → O'` and all points `x : σ → O'`. -/
 theorem selmerAtPointMatrix_spec (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow ℓ M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))
@@ -559,8 +542,7 @@ theorem selmerAtPointMatrix_spec (h_char_const : ∀ j : σ, IsLocallyConstant (
   rw [h_twist, pointTwist_smul_eq_self (Subgroup.mem_iInf.1 hg_char) (MonoidHom.mem_ker.1 hg_red)]
 
 open Classical in
-/-- The maximal minors giving lengths of the Selmer modules on a fixed finite quotient.
-Rewritten from `New.Selmer.exists_isLeast_length_selmerAtPoint`. -/
+/-- The maximal minors giving lengths of the Selmer modules on a fixed finite quotient. -/
 def selmerAtPointMinors (ℓ M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
     (H : OpenNormalSubgroup Gal(Ω/E)) : Set (MvPolynomial σ O) :=
@@ -570,8 +552,7 @@ def selmerAtPointMinors (ℓ M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative 
 taken modulo `ℓ ^ M`, be locally constant, let `S` be a finite set of primes of `E` and let `L` be
 any set of relations `∑ γ, f γ • c γ = 0` on cocycles `c`. There is a set `𝓜` of polynomials over
 `O` such that, at every point `x` over a discrete valuation ring `O'` of characteristic zero, the
-length of `Sel(x)` is the least valuation of a value `P(x)`, `P ∈ 𝓜`.
-Rewritten from `New.Selmer.exists_isLeast_length_selmerAtPoint`. -/
+length of `Sel(x)` is the least valuation of a value `P(x)`, `P ∈ 𝓜`. -/
 theorem selmerAtPointMinors_spec (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow ℓ M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))

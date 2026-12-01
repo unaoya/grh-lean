@@ -154,7 +154,7 @@ lemma descentsVanish_hyperbolicSum {l₀ : NumberField.InfinitePlace E → r →
       simpa using mem_levelSpace.1 (Ξ.mem_sphericalAt hw_off) k
     simp [y, funext_iff, ← algFormCoeff_algFormRep, h_fix]
   have h_norm : ‖conj (O.liftHeckeRoot w)‖ = (√w.q ^ card r * w.q ^ (card n - card r - 1))⁻¹ := by
-    simp [liftHeckeRoot, frobValue]
+    simp [liftHeckeRoot, frobValue, -HeckeChar.atUniformizer_apply]
   have hy_hecke : heckePolyOp (finRightRep E 1) hw (conj (O.liftHeckeRoot w)) (y ζ₀) = 0 := by
     -- The conjugate coefficient is a conjugate-linear equivariant map `L` on forms.
     let L : AlgForm (E := E) n O.columnCount O.detExp →ₗ⋆[ℂ] G E 1 → ℂ :=
@@ -170,8 +170,8 @@ lemma descentsVanish_hyperbolicSum {l₀ : NumberField.InfinitePlace E → r →
   -- For real `x` the translate of `y ζ₀` by `x` is the coefficient at `x ζ₀`, and these vectors
   -- span.
   refine fun φ hφ ↦ funext fun g ↦ ?_
-  let coeff : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] (stdSpace E n).rapidFunctions.toSubmodule :=
-    { toFun ζ := ⟨y ζ, (hy ζ).mem_rapidFunctions fun _ _ ↦ rfl⟩
+  let coeff : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] (stdSpace E n).RapidAutomorphicForm.toSubmodule :=
+    { toFun ζ := ⟨y ζ, (hy ζ).mem_rapidAutomorphicForm fun _ _ ↦ rfl⟩
       map_add' := by simp [y, algFormCoeff, funext_iff]
       map_smul' := by simp [y, algFormCoeff, funext_iff] }
   let Θ : ThetaKernel (𝒮 ((hyperbolicSum N O.W).hom (stdSpace E n))) (stdSpace E n)
@@ -191,15 +191,13 @@ variable {l₀ : NumberField.InfinitePlace E → r → ℤ} [Nonempty r]
 
 open NumberField (InfinitePlace RingOfIntegers)
 
-/-- Real translation of the vacuum transported back by the adelic point.
-Rewritten from `exists_projOn_eq_pairTheta_ne_zero`. -/
+/-- Real translation of the vacuum transported back by the adelic point. -/
 noncomputable def realShiftedVacuum {s : r → ℤˣ} {t : n → ℤˣ} (W : Space E r s)
     (V : Space E n t) (p : G E s × G E t) (x : InfinitePlace E × (n × r) → ℂ) : 𝒮 (W.hom V) :=
   (W.hom V).ϱ (matrixToVec (p.2⁻¹.adeleMatrix * vecToMatrix (realVec x) * p.1.adeleMatrix)) (vacElem _)
 
 omit [Nonempty r] in
-/-- A nonzero Weil translate has a nonvanishing real evaluation.
-Rewritten from `exists_projOn_eq_pairTheta_ne_zero`. -/
+/-- A nonzero Weil translate has a nonvanishing real evaluation. -/
 lemma exists_realVec_pairWeil_vacuum_ne_zero {s : r → ℤˣ} {t : n → ℤˣ} (W : Space E r s)
     (V : Space E n t) (a b : AutChar E) (p : G E s × G E t) :
     ∃ x, pairWeil W V a b p (vacElem _) (realVec x) ≠ 0 := by
@@ -208,8 +206,7 @@ lemma exists_realVec_pairWeil_vacuum_ne_zero {s : r → ℤˣ} {t : n → ℤˣ}
   exact not_forall.1 (mt eq_zero_of_apply_realVec_eq_zero hφ)
 
 omit [Nonempty r] in
-/-- Projecting the translated vacuum fixes it, and its theta kernel reads the given nonzero value.
-Rewritten from `exists_projOn_eq_pairTheta_ne_zero`. -/
+/-- Projecting the translated vacuum fixes it, and its theta kernel reads the given nonzero value. -/
 lemma realShiftedVacuum_spec {s : r → ℤˣ} {t : n → ℤˣ} (W : Space E r s)
     (V : Space E n t) (a b : AutChar E) (T : Set (FinPlace E)) (p : G E s × G E t)
     (x : InfinitePlace E × (n × r) → ℂ) (hx : pairWeil W V a b p (vacElem _) (realVec x) ≠ 0) :
@@ -218,7 +215,7 @@ lemma realShiftedVacuum_spec {s : r → ℤˣ} {t : n → ℤˣ} (W : Space E r 
   let x' : n × r → 𝔸 E := matrixToVec (p.2⁻¹.adeleMatrix * vecToMatrix (realVec x) *
     p.1.adeleMatrix)
   have hx' (i : n × r) (v : FinPlace E) : (x' i).2 v = 0 := by
-    simp [x', matrixToVec, vecToMatrix, realVec, mul_apply, snd_sum]
+    simp [x', realVec, mul_apply, snd_sum]
   dsimp only [realShiftedVacuum]
   constructor
   · rw [projOn_rho _ fun i v _ ↦ hx' i v, projOn_vacElem]
@@ -608,7 +605,7 @@ lemma algFormRep_conj_block_apply_eq_self (Ξ : O.FormV) (ε : N ⊕ l ≃ n) {x
     have h_fix_rows : (stdLevel.reduceAt (O.twistPlace i) ⟨_, h_mem⟩).1ᵀ * inclMatrix _ e' =
         inclMatrix _ e' := by
       rw [h_eq.trans h_red, mul_inclMatrix]
-      simp [← ext_iff, reindex_equiv ε, inclMatrix, he', eq_comm (α := N), Matrix.one_apply]
+      simp [← ext_iff, reindex_equiv ε, he', eq_comm (α := N), Matrix.one_apply]
     -- Cancel `A` on both sides; `O.placeAt (inr i)` is `O.twistPlace i` by definition.
     simpa [c, ← hA_row, transpose_nonsing_inv, Matrix.mul_right_inj_of_invertible, -elim_inr,
       Matrix.mul_assoc] using! h_fix_rows

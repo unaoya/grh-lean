@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bessel.Basic
-public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+public import Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives
 
 /-!
 # Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁
@@ -377,12 +377,12 @@ lemma exists_measurePreserving_linearEquiv_freeEntries :
   let E₀ : 𝔰.UnipotentParams →ₗ[ℝ] (Subtype (IsFreeEntry₀ (𝔰 := 𝔰)) → ℂ) × (Fin 𝔰.ϱ → ℝ) :=
     (freeEntries IsFreeEntry₀).toLinearMap ∘ₗ mulLeftLinearMap _ ℝ 𝔰.isotropicCols ∘ₗ rows
   have h_definite (q : 𝔰.UnipotentParams) (a : Fin 𝔰.ϱ) (i : 𝔰.κ) :
-      rows q a (𝔰.indexX₀ i) = q.1 a i := by simp [rows, mul_apply, inclMatrix, Matrix.one_apply]
+      rows q a (𝔰.indexX₀ i) = q.1 a i := by simp [rows, mul_apply, Matrix.one_apply]
   have h_dual (q : 𝔰.UnipotentParams) (a b : Fin 𝔰.ϱ) :
       rows q a (eStar b) = skewOfReal q.2 a b := by
-    simp [rows, mul_apply, inclMatrix, Matrix.one_apply]
+    simp [rows, mul_apply, Matrix.one_apply]
   have hE₀ (q : 𝔰.UnipotentParams) : E₀ q = (fun x ↦ rows q x.1.1 x.1.2, fun a ↦ q.2 a a) := by
-    simp [E₀, mul_apply, h_dual, skewOfReal, inclMatrix, Prod.ext_iff, funext_iff, Matrix.one_apply]
+    simp [E₀, mul_apply, h_dual, skewOfReal, Prod.ext_iff, funext_iff, Matrix.one_apply]
   have h_isometry (q : 𝔰.UnipotentParams) : ∑ x, ‖(E₀ q).1 x‖ ^ 2 + ∑ a, (E₀ q).2 a ^ 2 =
       ∑ a, ∑ i, ‖q.1 a i‖ ^ 2 + ∑ a, ∑ b, q.2 a b ^ 2 := by
     -- `skewOfReal` turns the real entries `(a, b)`, `(b, a)` into one complex entry with the same
@@ -442,7 +442,7 @@ lemma exists_freeEntries_unipotentOf_eq_shear :
     have h_entry : (E (shift q.1)).1 ⟨(a, 𝔰.indexX₀ i), by simp⟩ =
         (unipotentOf (q.1, 0)).val.val (.inl a) (𝔰.indexX₀ i) :=
       congrFun (congrArg Prod.fst h_shift) _
-    simpa [hE_apply, unipotentOf, mul_apply, inclMatrix, Matrix.one_apply] using h_entry
+    simpa [hE_apply, unipotentOf, mul_apply, Matrix.one_apply] using h_entry
   -- The free entries of `unipotentOf q` are affine in `q.2`, with linear part `b ↦ E (0, b)`.
   have h_affine : freeEntries IsFreeEntry₀ (unipotentOf q).val.val =
       freeEntries IsFreeEntry₀ (unipotentOf (q.1, 0)).val.val + E (0, q.2) := by
@@ -894,21 +894,18 @@ lemma IsTube.lintegral_indicator_le {T : ℝ} {B : Set 𝔰.G₁}
       3 * 𝔰.besselHaar₀ Ω :=
   (lintegral_indicator_one_le _).trans (h_tube.measure_slice_le y)
 
-/-- The ball of frame-fixing unipotent elements used to form the tube at scale `T`.
-Rewritten from `New.RealPlace.exists_tube`. -/
+/-- The ball of frame-fixing unipotent elements used to form the tube at scale `T`. -/
 def tubeBall (T : ℝ) : Set (𝔰.middleGram (1 : ℂ)).besselU0 :=
   homogeneousBall (𝔰.r ^ 2 * T ^ 2)
 
 open scoped Pointwise in
-/-- The tube at scale `T` is the union of the translates of the norm ball by `tubeBall T`.
-Rewritten from `New.RealPlace.exists_tube`. -/
+/-- The tube at scale `T` is the union of the translates of the norm ball by `tubeBall T`. -/
 def tubeSet (T : ℝ) : Set 𝔰.G₁ :=
   tubeBall (𝔰 := 𝔰) T • {y : 𝔰.G₁ | ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ T}
 
 open scoped Pointwise in
 /-- At scale `T ≥ 8 r`, the tube is compact with norm bounded by `T ^ 10`. Each orbit meets it in
-Haar measure at most three times that of `tubeBall T`.
-Rewritten from `New.RealPlace.exists_tube`. -/
+Haar measure at most three times that of `tubeBall T`. -/
 theorem tubeSet_spec {T : ℝ} (hT : 8 * 𝔰.r ≤ T) :
     IsTube T (tubeSet (𝔰 := 𝔰) T) (tubeBall (𝔰 := 𝔰) T) := by
   have hr_one : (1 : ℝ) ≤ 𝔰.r := mod_cast card_pos

@@ -47,16 +47,14 @@ variable {E : Type} [Field E] [NumberField E] {a b n : Type} [Fintype a] [Decida
   [Fintype b] [DecidableEq b] [Fintype n] [DecidableEq n] {s : n → ℤˣ} {t : a → ℤˣ}
   {μ : NumberField.InfinitePlace E → ℤ}
 
-/-- Witt transport for a single signed column, using its Gram dual as the left inverse.
-Rewritten from `New.Exchange.exists_unitary_mulVec_eq_single`. -/
+/-- Witt transport for a single signed column, using its Gram dual as the left inverse. -/
 noncomputable def New.Exchange.signedVectorTransport (s : n → ℤˣ) (x y : n → ℂ)
     (h : (replicateCol Unit x)ᴴ * signMatrix s * replicateCol Unit x =
       (replicateCol Unit y)ᴴ * signMatrix s * replicateCol Unit y) : U (signMatrix s) :=
   wittTransportOrdered Fock.conjTranspose_signMatrix IsHermitianInvolution.isUnit Complex.I (by simp)
     ((replicateCol Unit x)ᴴ * signMatrix s) ((replicateCol Unit y)ᴴ * signMatrix s) [()] h
 
-/-- If both columns have length one, the transport maps the first column to the second.
-Rewritten from `New.Exchange.exists_unitary_mulVec_eq_single`. -/
+/-- If both columns have length one, the transport maps the first column to the second. -/
 lemma New.Exchange.signedVectorTransport_spec (s : n → ℤˣ) {x y : n → ℂ}
     (hx : (replicateCol Unit x)ᴴ * signMatrix s * replicateCol Unit x = 1)
     (hy : (replicateCol Unit y)ᴴ * signMatrix s * replicateCol Unit y = 1) :
@@ -149,8 +147,7 @@ lemma New.Exchange.exists_unit_dotProduct_col_eq_zero {a b n : Type} [Fintype a]
 
 /-- The rank-one perturbation of the identity by `(conj η - 1) (star r) rᵀ`.
 For a unit vector `r` it multiplies the line of `star r` by `conj η` and fixes its standard
-Hermitian orthogonal complement.
-Rewritten from `exists_mem_maxCompactU_eq_rotation`. -/
+Hermitian orthogonal complement. -/
 noncomputable def New.Exchange.lineRotationMatrix (r : n → ℂ) (η : ℂ) : Matrix n n ℂ :=
   1 + (conj η - 1) • vecMulVec (star r) r
 
@@ -177,13 +174,15 @@ lemma New.Exchange.lineRotationMatrix_preserves_signed_and_standard_forms {r : n
     linear_combination (norm := module) hη • ε • P
   exact ⟨h_form (-1) (by simp [sign_P]) (by simp [P_sign]), h_form 1 (by simp) (by simp)⟩
 
-/-- The rotation in the signed unitary group constructed in `exists_mem_maxCompactU_eq_rotation`. -/
+/-- The signed unitary rotation `1 + (conj η - 1) • vecMulVec (star r) r` for a unit vector `r`
+supported on the negative coordinates and a unit complex scalar `η`. It multiplies the line
+spanned by `star r` by `conj η` and fixes its standard Hermitian orthogonal complement. -/
 noncomputable def New.Exchange.lineRotation {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) : U (signMatrix s) :=
   U.of IsHermitianInvolution.isUnit (lineRotationMatrix r η) (lineRotationMatrix_preserves_signed_and_standard_forms r_supp r_unit hη).1
 
-/-- Compactness of the rotation from `exists_mem_maxCompactU_eq_rotation`. -/
+/-- The specified rotation belongs to the maximal compact group. -/
 lemma New.Exchange.lineRotation_mem {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) : lineRotation r_supp r_unit hη ∈ maxCompactU s :=

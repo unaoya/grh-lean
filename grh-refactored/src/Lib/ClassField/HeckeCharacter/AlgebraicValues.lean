@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
 public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.ClassField.Local.ArtinMap
 public import Lib.Cohomology.Etale.Basic
@@ -65,18 +65,15 @@ open NumberField Finset
 
 variable {K : Type} [Field K] [NumberField K] (θ : AlgHeckeChar K) (y : (𝔸f K)ˣ)
 
-/-- Principal ideles together with the unit ideles on which the character is trivial.
-Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+/-- Principal ideles together with the unit ideles on which the character is trivial. -/
 noncomputable def principalUnitSubgroup : Subgroup (𝔸f K)ˣ :=
   principalIdele.range ⊔ (θ.val.fst.ker ⊓ idelesUnitOff ∅)
 
-/-- An exponent which puts every finite idele in the principal-unit subgroup.
-Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+/-- An exponent which puts every finite idele in the principal-unit subgroup. -/
 noncomputable def principalUnitExponent : ℕ :=
   θ.principalUnitSubgroup.index
 
-/-- The index used as the exponent is positive.
-Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+/-- The index used as the exponent is positive. -/
 lemma principalUnitExponent_pos : 0 < θ.principalUnitExponent := by
   have h_fin : θ.principalUnitSubgroup.FiniteIndex :=
     finiteIndex_idele_subgroup_of_isOpen _
@@ -84,8 +81,7 @@ lemma principalUnitExponent_pos : 0 < θ.principalUnitExponent := by
       fun x _ ↦ Subgroup.mem_sup_left ⟨x, rfl⟩
   exact h_fin.index_ne_zero.pos
 
-/-- The specified principal factor gives the product formula for the character value.
-Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+/-- The specified principal factor gives the product formula for the character value. -/
 lemma pow_eq_prod_of_principalFactor (γ : Kˣ)
     (h_unit : y ^ θ.principalUnitExponent / principalIdele γ ∈ θ.val.fst.ker ⊓ idelesUnitOff ∅) :
     (θ.val.fst y : ℂ) ^ θ.principalUnitExponent =
@@ -95,8 +91,7 @@ lemma pow_eq_prod_of_principalFactor (γ : Kˣ)
     show θ.val.fst (y ^ θ.principalUnitExponent / principalIdele γ) = 1 from h_unit.1,
     one_mul, θ.property.2]
 
-/-- The power at the subgroup index has a principal factor modulo the kernel units.
-Rewritten from `New.AlgHeckeChar.exists_pow_eq_prod`. -/
+/-- The power at the subgroup index has a principal factor modulo the kernel units. -/
 lemma exists_principalUnitFactor :
     ∃ γ : Kˣ, y ^ θ.principalUnitExponent / principalIdele γ ∈
       θ.val.fst.ker ⊓ idelesUnitOff ∅ := by

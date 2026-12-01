@@ -1,10 +1,10 @@
 module
 
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
-public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
 public import Lib.Adelic.AutomorphicForms.UnipotentRadical
 public import Lib.Weil.Construction.AdelicRepresentation
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Cuspidality bounds, unipotent reduction, rapid decay and finite dimension of forms
@@ -29,7 +29,7 @@ of the height, and those of a fixed level span a finite-dimensional space.
 * `New.Space.IsCuspidal`, `New.Space.IsForm.isCuspidal`: cuspidal functions; forms are cuspidal.
 * `New.Space.IsCuspidal.norm_le_of_firstMinimum_lt`: at such a point `g`, a cuspidal function of
   level `M` is at most its oscillation under real right translations of size `δ`.
-* `New.Space.exists_norm_mul_height_pow_le`, `New.Space.IsForm.mem_rapidFunctions`: forms decay
+* `New.Space.exists_norm_mul_height_pow_le`, `New.Space.IsForm.mem_rapidAutomorphicForm`: forms decay
   faster than every power of the height, uniformly at a fixed level.
 * `New.Space.finite_levelSpace`: the forms of a fixed level span a finite-dimensional space.
 
@@ -442,8 +442,7 @@ lemma Space.exists_mem_Gamma_adeleMatrix_mul_eq_radicalElem (W : Space E n s)
   refine ⟨c, d, γ, ⟨W.mem_Gamma_of_adeleMatrix_eq_radicalElem _ X (by rwa [h_param]), hx_rad⟩, ?_⟩
   rwa [nsmul_eq_mul, ← mul_assoc, M.cast_comm, adeleMatrix_mul]
 
-/-- The orthogonal correction uses half the supplied generalized inverse.
-Rewritten from `New.exists_orthogonal_one_sub`. -/
+/-- The orthogonal correction uses half the supplied generalized inverse. -/
 def halfGeneralizedInverse (σ : Matrix n n E) : Matrix n n E := (2⁻¹ : E) • σ
 
 /-- The correction puts every resulting column in the orthogonal complement. -/
@@ -874,10 +873,10 @@ theorem exists_norm_mul_height_pow_le (he : IsCuspKernel B e) (K : OpenSubgroup 
 `G_∞`. Such a kernel is a minimal idempotent `e` such that (a) `‖x‖^(B+1) e(x)` is integrable, (b)
 `α ∗ e = e` for some continuous compactly supported `α`, and (c) `‖x‖^B e(x)` is bounded, where
 `‖x‖ = ∏_w ‖x_w‖`. Then every form `F` of type `e` for `V` (a bounded automorphic function on `G`
-fixed by right convolution with `e`) lies in `V.rapidFunctions`, i.e. decays rapidly: `|F|` times
+fixed by right convolution with `e`) lies in `V.RapidAutomorphicForm`, i.e. decays rapidly: `|F|` times
 any power of the height is bounded. -/
-theorem IsForm.mem_rapidFunctions (he : IsCuspKernel B e) (hF : V.IsForm e F) :
-    F ∈ V.rapidFunctions := by
+theorem IsForm.mem_rapidAutomorphicForm (he : IsCuspKernel B e) (hF : V.IsForm e F) :
+    F ∈ V.RapidAutomorphicForm := by
   obtain ⟨K, h_level⟩ := hF.exists_level
   let c := formSupNorm F
   have hc : ∀ g, ‖F g‖ ≤ c := hF.norm_le_formSupNorm

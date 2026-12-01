@@ -295,7 +295,7 @@ lemma IsBoundedInCell.norm_sectionMatrix_le_pow {Z : 𝔰.FrameMatrix} {P : ℝ}
 
 /-- Let r > 0 and P ≥ 8, and let every y within r of Z lie in Ω with ‖y⁻¹‖, ‖y‖ and 1/ν(y) at most P
 (`IsBoundedInCell`). Then the real derivative at Z of the matrix `sectionMatrix Y Yᴴ` of γ_Y has
-norm at most 2P¹²/r. Rewritten using the two pointwise estimates directly. -/
+norm at most 2P¹²/r. -/
 lemma norm_fderiv_sectionMatrix_le {Z : 𝔰.FrameMatrix} {P r : ℝ} (hr : 0 < r) (hP : 8 ≤ P)
     (hball : ∀ y ∈ ball Z r, IsBoundedInCell y P) :
     ‖fderiv ℝ (fun Y : 𝔰.FrameMatrix ↦ sectionMatrix Y Yᴴ) Z‖ ≤ 2 * P ^ 12 / r := by
@@ -478,7 +478,7 @@ open IsHermitianInvolution
 `Y = sectionCoeff Z Zᴴ` and `s = (1 - ξ(Z) ξ(Zᴴ)) ^ (1 / 2)` with `ξ = invCorner`. -/
 theorem sectionMatrix_mul_frameCols {Z : 𝔰.FrameMatrix} :
     sectionMatrix Z Zᴴ * 𝔰.frameCols = sectionFrame Z Zᴴ := by
-  simp [sectionMatrix, inclMatrix, Matrix.sub_mul, diagLast, Matrix.mul_assoc, Matrix.add_mul,
+  simp [sectionMatrix, Matrix.sub_mul, diagLast, Matrix.mul_assoc, Matrix.add_mul,
     ← ext_iff, Matrix.one_apply, Matrix.mul_apply, sum_univ_castSucc, diagonal_apply, Fin.ne_of_gt,
     forall_fin_succ']
 
@@ -488,7 +488,7 @@ lemma conjTranspose_inclMatrix_mul_mul_inclMatrix {l m n : Type*} [Fintype n] [D
     (M : Matrix n n ℂ) (u : l → n) (v : m → n) :
     (inclMatrix ℂ u)ᴴ * M * inclMatrix ℂ v = M.submatrix u v := by
   ext i j
-  simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+  simp [Matrix.mul_apply, Matrix.one_apply]
 
 /-- The Gram matrix of the frame `F = (e₁, …, e_ϱ, z)` for the form `𝔰.J₁` is
 `diagLast 0 - 1 = diag(0, …, 0, -1)`. -/
@@ -551,14 +551,14 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
   have hν_pos : 0 < oneSubNormSqInvCorner Z := oneSubNormSqInvCorner_pos hZ
   have hC : Cᴴ * C = 1 := by
     have h_symm (i j : Fin 𝔰.ϱ) : (if j = i then (1 : ℂ) else 0) = if i = j then 1 else 0 := by lia
-    simpa [ι, C, ← ext_iff, inclMatrix, Matrix.one_apply, Matrix.mul_apply, forall_fin_succ',
+    simpa [ι, C, ← ext_iff, Matrix.one_apply, Matrix.mul_apply, forall_fin_succ',
       Fin.ne_of_gt] using h_symm
   have hJ : 𝔰.J₁ = actOnCols C J := by
-    simp [ι, C, J, ← ext_iff, splitGram, middleGram, actOnCols, inclMatrix, Matrix.one_apply,
+    simp [ι, C, J, ← ext_iff, splitGram, middleGram, actOnCols, Matrix.one_apply,
       Matrix.mul_apply, sum_univ_castSucc]
   have h_sec : sectionMatrix Z Zᴴ = actOnCols C (y * x⁻¹) := by
     simp [ι, x, y, C, Δ, inv_fromBlocks_zero₂₁_of_isUnit_iff, hZ, hdet, sectionMatrix, sectionFrame,
-      conjTranspose_fromCols_eq_fromRows_conjTranspose, fromCols_mul_fromBlocks, inclMatrix,
+      conjTranspose_fromCols_eq_fromRows_conjTranspose, fromCols_mul_fromBlocks,
       diagLast, Matrix.add_mul, Matrix.mul_assoc, Matrix.sub_mul, actOnCols,
       fromCols_mul_fromRows, isUnit_iff_isUnit_det, fromBlocks_multiply, Matrix.mul_add]
     abel
@@ -569,7 +569,7 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
     -- Entry by entry these are polynomial identities in the entries of `Z⁻¹`, given `hν_sq`.
     simp [ι, x, y, J, C, Δ, ← ext_iff, sectionCoeff, map_ofNat, ← ofReal_pow, hν_pos.le,
       hν_pos.ne', ← conjTranspose_nonsing_inv, field, diagLast,
-      Matrix.mul_sub, Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose, inclMatrix,
+      Matrix.mul_sub, Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose,
       splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply, sum_univ_castSucc,
       diagonal_apply, forall_fin_succ', Fin.ne_of_gt]
     grind
@@ -674,8 +674,7 @@ lemma framePair_gram_eq_gramSection {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.open
   rw [conjTranspose_framePair_mul_mul, conjTranspose_framePair_mul_mul, hγ,
     realFrameGram_gramSection hZ]
 
-/-- The Witt transport from the frames of `γ` to the frames of the section at `Z`.
-Rewritten from `New.RealPlace.exists_eq_mul_gramSection_mul`. -/
+/-- The Witt transport from the frames of `γ` to the frames of the section at `Z`. -/
 def gramSectionTransport {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) (γ : 𝔰.G₁)
     (hγ : realFrameGram γ = Z) : 𝔰.G₁ :=
   wittTransportOrdered isHermitian isUnit I (by simp) (framePairLeftInverse γ)

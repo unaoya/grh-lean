@@ -35,8 +35,18 @@ variable {m : Type u_2} {m' : Type u_3} {R : Type u_4}
 /-- A matrix x read as the function (i, j) ↦ x_{ij} on pairs (row, column). -/
 def matrixToVec (x : Matrix m' m R) (p : m' × m) : R := x p.1 p.2
 
+/-- The vector coordinate at `p` is the matrix entry in row `p.1` and column `p.2`. -/
+@[simp]
+lemma matrixToVec_apply (x : Matrix m' m R) (p : m' × m) :
+    matrixToVec x p = x p.1 p.2 := rfl
+
 /-- A vector on pairs (row, column) as a matrix; inverse to `New.matrixToVec`. -/
 def vecToMatrix (y : m' × m → R) : Matrix m' m R := of fun i j ↦ y (i, j)
+
+/-- The matrix entry in row `i` and column `j` is the vector coordinate at `(i, j)`. -/
+@[simp]
+lemma vecToMatrix_apply (y : m' × m → R) (i : m') (j : m) :
+    vecToMatrix y i j = y (i, j) := rfl
 
 end New
 
@@ -175,8 +185,18 @@ vector e_{u(j)}. -/
 def inclMatrix (R : Type*) [Zero R] [One R] (u : m → n) : Matrix n m R :=
   submatrix (1 : Matrix n n R) id u
 
+/-- The entry of the inclusion matrix in column `j` is the unit matrix entry in column `u j`. -/
+@[simp]
+lemma inclMatrix_apply (R : Type*) [Zero R] [One R] (u : m → n) (i : n) (j : m) :
+    inclMatrix R u i j = (1 : Matrix n n R) i (u j) := rfl
+
 /-- The diagonal complex matrix whose entries are the signs s_i = ±1. -/
 def signMatrix (s : n → ℤˣ) : Matrix n n ℂ := Matrix.diagonal fun i : n ↦ (s i : ℂ)
+
+/-- The `(i, j)` entry of `signMatrix s` is the corresponding diagonal matrix entry. -/
+@[simp]
+lemma signMatrix_apply (s : n → ℤˣ) (i j : n) :
+    signMatrix s i j = Matrix.diagonal (fun a ↦ (s a : ℂ)) i j := rfl
 
 @[simp]
 lemma signMatrix_one : signMatrix (n := n) 1 = 1 := by simp [signMatrix]
@@ -413,6 +433,12 @@ def map (f : R →+* S) (hf : ∀ x : R, f (star x) = star (f x) := by simp) {J 
     -- Apply `f` to `gᴴ * J * g = J`.
     show ((g : Matrix n n R).map f)ᴴ * J' * (g : Matrix n n R).map f = J'
     rw [← h, ← map_conjTranspose_mul_mul f hf, mem_U.mp g.prop]
+
+/-- On underlying matrices, `U.map f hf h g` applies `f` entrywise to `g`. -/
+@[simp]
+lemma val_map (f : R →+* S) (hf : ∀ x : R, f (star x) = star (f x))
+    {J : Matrix n n R} {J' : Matrix n n S} (h : J.map f = J') (g : U J) :
+    (U.map f hf h g : Matrix n n S) = (g : Matrix n n R).map f := rfl
 
 /-- Let `f : R → S` be an injective ring map that commutes with the involutions and carries the
 invertible n × n matrix `J` over `R` to `J'`. An element `g` of the unitary group `U J'` whose

@@ -125,7 +125,7 @@ reads the result back as a vector on pairs. -/
 lemma flipCoords_apply (hc : star (c : 𝔸f E) * c = -1) (ht : t' = -t) (x : a × n → 𝔸 E) :
     (flipCoords (s := s) hc ht).φ x =
       matrixToVec ((flipIdele c 1).1 • (stdForm E s * (vecToMatrix x)ᴴ * stdForm E t)) := by
-  simp [flipCoords, stdForm, matrixToVec, vecToMatrix, field, starCoordEquiv, pairSign,
+  simp [flipCoords, stdForm, field, starCoordEquiv,
     val_flipIdele, _root_.funext_iff, Prod.ext_iff]
 
 /-- Let V, W be spaces of ranks |a| and |n|, let V' have the signs opposite to those of V, and let c
@@ -203,7 +203,7 @@ lemma flipCoords_map_pairWeil (hc : star (c : 𝔸f E) * c = -1) (V : Space E a 
     simp [field]
   rw [pairWeil_apply, pairWeil_apply, map_smul, flipCoords_map_omega, smul_smul, h_char]
 
-/-- Inverse transport phase for the adjoint. Rewritten from `exists_theta_flipCoords_map_eq_mul`. -/
+/-- Inverse transport phase for the adjoint. -/
 noncomputable def thetaFlipPhase : ℂ :=
   ((flipCoords hc ht).thetaOmegaPhase (V.hom W) (W.hom V') 1)⁻¹
 
@@ -213,8 +213,7 @@ opposite to those of V, and let its point be `star (flipIdele c 1) • x_V`, tha
 by 1 at the infinite places and by conj(cα/ᾱ) at the finite places.
 
 Then there is z ∈ ℂ with ‖z‖ = 1 such that θ(f^φ) = z θ(f) for all f in 𝒮(Hom(V, W)). Here f^φ on
-Hom(W, V') is the transport of f by φ = `New.flipCoords`.
-Rewritten from `exists_theta_flipCoords_map_eq_mul`. -/
+Hom(W, V') is the transport of f by φ = `New.flipCoords`. -/
 lemma thetaFlipPhase_spec
     (hV' : (V'.x : Matrix a a (𝔸 E)) = star (flipIdele c 1 : 𝔸 E) • V.x) :
     ‖thetaFlipPhase hc ht V W V'‖ = 1 ∧
@@ -255,13 +254,13 @@ lemma flipCoords_map_schrodingerOp {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   have h_idem (B : Set (FinPlace E)) (y : a × n → 𝔸f E) :
       (flipCoords (s := s) hc ht).finEquiv (idem (star ⁻¹' B) • y) =
         idem B • (flipCoords (s := s) hc ht).finEquiv y := by
-    simp [h_apply, matrixToVec, vecToMatrix, _root_.funext_iff, mul_left_comm, star_idem]
+    simp [h_apply, _root_.funext_iff, mul_left_comm, star_idem]
   have h_conjClosure : (star ⁻¹' A).conjClosure = star ⁻¹' A.conjClosure := by
     simp [Set.conjClosure]
   refine map_schrodingerOp _ (h_idem A) (fun y ↦ ?_) hA hA_star
   rw [h_conjClosure, h_idem]
 
-/-- Transport phase times the character of the change of point. Rewritten from `exists_pairTheta_flip`. -/
+/-- Transport phase times the character of the change of point. -/
 noncomputable def pairThetaFlipPhase (l : G E t') (b : AutChar E) : ℂ :=
   ((b⁻¹ * upsilonU1 ^ card n : AutChar E).val l.det : ℂ) * thetaFlipPhase hc ht V W (V'.move l)
 
@@ -270,8 +269,7 @@ space with the signs t′ = −t opposite to those of V, and let l in the group 
 x_{V'} l = (1, conj(cα/ᾱ)) x_V on the points. For each character b there is a z of modulus one such
 that θ^{W,V'}_{b⁻¹υ^|n|, a'⁻¹υ^|a|}(f^φ)(h, g') = z θ^{V,W}_{a',b}(f)(g, h)
 for all characters a', data f, and g, h, g' where g' has the matrix l g. Here θ is `New.pairTheta`,
-υ is `New.WeilData.upsilonU1` and f^φ is the transport of f by φ = `New.flipCoords`.
-Rewritten from `exists_pairTheta_flip`. -/
+υ is `New.WeilData.upsilonU1` and f^φ is the transport of f by φ = `New.flipCoords`. -/
 lemma pairThetaFlipPhase_spec (l : G E t')
     (hl : (V'.x : Matrix a a (𝔸 E)) * l.adeleMatrix = star (flipIdele c 1 : 𝔸 E) • V.x)
       (b : AutChar E) :
@@ -393,8 +391,7 @@ lemma Modulus.finIdeleAbs_generator :
       Nat.card_eq_fintype_card]
   rw [← h_index, genIndex_eq_inv_finIdeleAbs, inv_inv]
 
-/-- Character and modulus factor of the finite scalar action.
-Rewritten from `exists_pairWeil_vacTranslate`. -/
+/-- Character and modulus factor of the finite scalar action. -/
 noncomputable def Modulus.vacTranslateFactor (m n : Type) [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] (a b : AutChar E) : ℂ :=
   let u : Gf E m := scalarFin m (divStar (star 𝔪.generator))
@@ -408,8 +405,7 @@ For a space V of rank m with signs −t, a space S of rank n and characters a, b
 constant C, with |C|² = N𝔪^(mn), such that ω_{a,b}(u, 1) sends the vacuum translate
 (`New.Modulus.vacTranslate`) by every integral w to C times the operator named by the lift of the
 point mass at the class of w modulo 𝔪, applied to the vacuum. Here ω_{a,b} is `New.pairWeil` of the
-pair (V, S), and N𝔪 is the number of elements of O_E/𝔪.
-Rewritten from `exists_pairWeil_vacTranslate`. -/
+pair (V, S), and N𝔪 is the number of elements of O_E/𝔪. -/
 private lemma Modulus.vacTranslateFactor_spec (V : Space E m (-t)) (a b : AutChar E) :
     ‖𝔪.vacTranslateFactor m n a b‖ ^ 2 = card 𝔪.ResidueRing ^ (card m * card n) ∧ ∀ w : n × m → Ô E,
       pairWeil V S a b ((1, scalarFin m (divStar (star 𝔪.generator))), 1, 1)
@@ -454,8 +450,7 @@ private lemma Modulus.vacTranslateFactor_spec (V : Space E m (-t)) (a b : AutCha
   -- (x − w) / 𝔪.generator being integral above 𝔪, and `generator_spec` matches the two conditions.
   rw [𝔪.liftFn_single]
   ext
-  simp [u, boxIndicator, mem_integralBox, mem_Ô, vecToMatrix, scalarFin, idem_apply, coe_divStar,
-    matrixToVec]
+  simp [u, boxIndicator, mem_integralBox, mem_Ô, scalarFin, idem_apply, coe_divStar]
   congr! 6
   grind [generator_spec]
 
@@ -480,20 +475,19 @@ private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
   have h_vec : idem 𝔪.places • -(↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ matrixToVec v =
       (flipCoords (s := s) hc_neg (neg_neg t).symm).finEquiv
         (star (idem 𝔪.places • (↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ y)) := by
-    simp [y, flipCoords, starCoordEquiv, funext_iff, matrixToVec]
+    simp [y, flipCoords, starCoordEquiv, funext_iff]
     grind
   rw [vacTranslate, h_vec, ← apply_finVec, map_rho, map_vacElem, ← projOn_vacElem (S := 𝔪.places),
     ← 𝔪.schrodingerOp_char_eq_translate_projOn, projOn_vacElem]
   congr with x
-  simp [y, vecToMatrix, trace, mul_apply, dotProduct, sum_prod_type, mul_left_comm (x _),
-    ← Finset.mul_sum, matrixToVec]
+  simp [y, trace, mul_apply, dotProduct, sum_prod_type, mul_left_comm (x _),
+    ← Finset.mul_sum]
 
 omit [WeilData E] in
 lemma neg_flip_unit {c : (Ô E)ˣ} (hc : star (c : 𝔸f E) * c = -1) :
     star ((-c : (Ô E)ˣ) : 𝔸f E) * ((-c : (Ô E)ˣ) : 𝔸f E) = -1 := by simpa using hc
 
-/-- Inverse of the product of the adjoint phase and the finite scalar factor.
-Rewritten from `exists_modKernel_flip`. -/
+/-- Inverse of the product of the adjoint phase and the finite scalar factor. -/
 noncomputable def Modulus.kernelFlipFactor {c : (Ô E)ˣ} (hc : star (c : 𝔸f E) * c = -1)
     (V : Space E m (-t)) (a b : AutChar E) : ℂ :=
   let l : G E t := (1, scalarFin m (divStar (star α)))
@@ -510,8 +504,7 @@ polynomial P, and g⁻ = `New.G.neg` g is g in the group of V. The character υ 
 character restricted to the norm-one ideles. D̂(ρ) = ∑_v D(v)ψ(−c̄ tr ρv), where
 ψ = `New.Modulus.primAddChar` is the primitive character of O_E/𝔪. P′ = `New.flipPoly` of P sends
 X_(τ,i,j) to −s_i t_j X_(τ,j,i). u = `New.Modulus.flipScalar` of rank m is the scalar ū₀/u₀, with u₀
-equal to α times the idele generating 𝔪, placed at the finite places.
-Rewritten from `exists_modKernel_flip`. -/
+equal to α times the idele generating 𝔪, placed at the finite places. -/
 lemma Modulus.kernelFlipFactor_spec (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c = -1)
     (V : Space E m (-t)) (hV : ((1, c) : 𝔸 E) • (T.x : Matrix m m (𝔸 E)) = V.x) (a b : AutChar E) :
     ‖𝔪.kernelFlipFactor S T hc V a b‖ ^ 2 * card 𝔪.ResidueRing ^ (card m * card n) = 1 ∧
@@ -577,8 +570,7 @@ lemma Modulus.kernelFlipFactor_spec (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c 
     ← modKernelBilin_apply]
   simp [Finset.mul_sum, mul_left_comm _ (D _), h_single]
 
-/-- Phase of the conjugated kernel after exchanging the two spaces.
-Rewritten from `exists_conj_modKernel_eq_swap`. -/
+/-- Phase of the conjugated kernel after exchanging the two spaces. -/
 noncomputable def Exchange.kernelSwapFactor (a b : AutChar E) : ℂ :=
   thetaNegSourcePhase S T * 𝔪.kernelFlipFactor T S star_normNegOne_mul_self S.neg
     (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card m)
@@ -588,8 +580,7 @@ such that (a) |c|² · N𝔪^(nm) = 1, with N𝔪 the number of elements of O_E/
 D, P, g, h the complex conjugate of θ^{S,T}_{a,b}[D,P](g,h) is c θ^{T,S}_{b,a}[D′,P′](h,gu).
 Here D′ is the Fourier transform of D̄ for `New.Modulus.primAddChar`, P′ is the signed transpose
 `New.flipPoly` of P̄ (the polynomial with conjugate coefficients) and u = `New.Modulus.flipScalar`,
-placed at the finite places.
-Rewritten from `exists_conj_modKernel_eq_swap`. -/
+placed at the finite places. -/
 lemma Exchange.kernelSwapFactor_spec (a b : AutChar E) :
     ‖kernelSwapFactor 𝔪 S T a b‖ ^ 2 * card 𝔪.ResidueRing ^ (card n * card m) = 1 ∧
       ∀ (D : Matrix m n 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × m × n) ℂ)
@@ -622,7 +613,7 @@ lemma Exchange.kernelSwapFactor_spec (a b : AutChar E) :
   rw [h_neg a b 𝔪, h_flip, h_ft, mul_assoc]
   simp [inv_mul_cancel_comm]
 
-/-- Unit selecting the flip of a signed line. Rewritten from `exists_modKernel_flip_line`. -/
+/-- Unit selecting the flip of a signed line. -/
 noncomputable def lineFlipUnit (E : Type) [Field E] [CMType E] [WeilData E] (ε : ℤˣ) : (Ô E)ˣ :=
   normNegOne ^ (ε : ℤ)
 
@@ -630,11 +621,11 @@ lemma lineFlipUnit_norm (ε : ℤˣ) :
     star (lineFlipUnit E ε : 𝔸f E) * lineFlipUnit E ε = -1 := by
   fin_cases ε <;> simp [lineFlipUnit, normNegOne_inv, mul_comm ((normNegOne : (Ô E)ˣ) : 𝔸f E)]
 
-/-- Additive character for the Fourier transform of a line. Rewritten from `exists_modKernel_flip_line`. -/
+/-- Additive character for the Fourier transform of a line. -/
 noncomputable def lineFlipChar (ε : ℤˣ) (𝔪 : Modulus E) : AddChar 𝔪.ResidueRing ℂ :=
   𝔪.primAddChar.mulShift (𝔪.reduction (-star (lineFlipUnit E ε)))
 
-/-- Flip factor of a line after twisting its character. Rewritten from `exists_modKernel_flip_line`. -/
+/-- Flip factor of a line after twisting its character. -/
 noncomputable def lineFlipFactor (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar E) (k : Gf E Unit) : ℂ :=
   let μ : AutChar E := b⁻¹ * upsilonU1 ^ card n / a'
   let g : G E fun _ : Unit ↦ ε := (1, k * 𝔪.flipScalar Unit)
@@ -649,8 +640,7 @@ unitary group of rank one there are an additive character ψ of O_E/𝔪 and a n
 Here θ[D,P] is `New.modKernel`, υ is `New.WeilData.upsilonU1`, D̂ is the Fourier transform
 `New.Exchange.matrixFourier` of D for ψ, P′ is the signed transpose `New.flipPoly` of P,
 f = `New.Modulus.flipScalar`, and k, kf are placed at the finite places. Any a′ is allowed since c
-may depend on k.
-Rewritten from `exists_modKernel_flip_line`. -/
+may depend on k. -/
 lemma lineFlipFactor_spec (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar E) (k : Gf E Unit) :
     ‖lineFlipFactor S ε 𝔪 b a' k‖ ^ 2 * card (n → 𝔪.ResidueRing) = 1 ∧
       ∀ (P : MvPolynomial (InfinitePlace E × n × Unit) ℂ) (D : Matrix n Unit 𝔪.ResidueRing → ℂ)

@@ -48,14 +48,12 @@ variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E]
   {O : CoeffRing ℓ} (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.1 (n i))
   (Y : κ → StickelbergerSystem ℓ S₀ g₀)
 
-/-- The exponent of the prime in the order of a twist.
-Rewritten from `New.Selmer.IsSmallTwist.exists_pow_eq_one`. -/
+/-- The exponent of the prime in the order of a twist. -/
 noncomputable def smallTwistExponent (ψ : Gal(Ω/E) →* PadicAlgCl ℓ) : ℕ :=
   (orderOf ψ).factorization ℓ
 
 omit [NumberField.IsCMField E] in
-/-- A character killed by an `ℓ`-power is killed by the power read from its order.
-Rewritten from `New.Selmer.IsSmallTwist.exists_pow_eq_one`. -/
+/-- A character killed by an `ℓ`-power is killed by the power read from its order. -/
 lemma smallTwistExponent_spec [NumberField.IsCMField E] {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {N : ℕ}
     (hψ : ψ ^ ℓ ^ N = 1) : ψ ^ ℓ ^ smallTwistExponent ψ = 1 := by
   have hℓ : ℓ.Prime := Fact.out
@@ -78,11 +76,9 @@ structure IsSmallTwist (ε : ℝ≥0) (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) 
   so it is locally constant, anticyclotomic, unramified outside `Q ∪ Q̄` and trivial on the
   decomposition groups above `ℓ`. -/
   isFromU1 : IsFromU1 (placesDividing E ℓ) Q ψ
-  /-- The power read from the order of `ψ` kills it.
-  Rewritten from `New.Selmer.IsSmallTwist.exists_pow_eq_one`. -/
+  /-- The power read from the order of `ψ` kills it. -/
   pow_spec : ψ ^ ℓ ^ smallTwistExponent ψ = 1
-  /-- At each prime of `Q` the supplied element lies in inertia and acts nontrivially.
-  Rewritten from `New.Selmer.IsSmallTwist.ramified`. -/
+  /-- At each prime of `Q` the supplied element lies in inertia and acts nontrivially. -/
   ramification_spec (v : Q) :
     ramificationElement v ∈ inertiaAbove {(v : FinPlace E)} ∧ ψ (ramificationElement v) ≠ 1
   /-- (a) `len Sel_Q(T ψ) ≤ β_T + ε` for each datum, with lengths scaled so that
@@ -147,8 +143,7 @@ lemma exists_map_eq_map_pow_of_isTameGenerator {C : Type} [CommMonoid C] {ψ : G
 
 omit [NumberField.IsCMField E] in
 /-- The valuation of the character minus one at a tame generator is a lower bound for its
-valuation on any element of inertia above the same place.
-Rewritten from `New.Selmer.exists_map_eq_map_pow_of_isTameGenerator`. -/
+valuation on any element of inertia above the same place. -/
 lemma ellVal_map_sub_one_le_of_isTameGenerator {ψ : Gal(Ω/E) →* PadicAlgCl ℓ}
     (hψ : IsLocallyConstant ψ) {q : ℕ} (hq_pos : 0 < q) (hq : ψ ^ q = 1)
     {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hqA : A.valuation q = 1)
@@ -176,8 +171,8 @@ lemma normLength_ne_top {b : ℕ∞} (hb : b ≠ ⊤) : O.normLength b ≠ ⊤ :
   lift b to ℕ using hb
   exact ENNReal.coe_ne_top
 
-/-- A rational radius for the error budget `ε` at `s` places. Rewritten using the reciprocal
-of a positive integer greater than or equal to `s / ε`. -/
+/-- A rational radius for the error budget `ε` at `s` places.
+The radius is `1 / (⌈s / ε⌉₊ + 1)`. -/
 def rationalRadius (s : ℕ) (ε : ℝ≥0) : ℚ≥0 := 1 / (⌈(s : ℝ≥0) / ε⌉₊ + 1 : ℕ)
 
 /-- The explicit rational radius is positive and its total cost is at most `ε`. -/
@@ -240,8 +235,7 @@ lemma isFromU1_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl ℓ) ^ ℓ ^
   isFromU1_pointChar hζ fun v _ ↦ (X.isFromU1_primeChar v).mono (by simp)
 
 open scoped Classical in
-/-- The generator of the twist at `v`, or its inverse conjugate at `star v`.
-Rewritten from `exists_mem_inertiaAbove_twist_eq`. -/
+/-- The generator of the twist at `v`, or its inverse conjugate at `star v`. -/
 noncomputable def twistInertiaElement (v : X.auxPrimes) (w : FinPlace E) : Gal(Ω/E) :=
   if w = v.val then X.inertiaElement v else idOrConjInv false (X.inertiaElement v)
 
@@ -251,8 +245,7 @@ homomorphism `λ_u = X.primeChar u` from `Gal(Ω/E)` to `ℤ / ℓ ^ N` that is 
 and unramified outside `u` and its conjugate. Let `ζ u` be `ℓ ^ N`-th roots of unity in the ring
 `intQpBar ℓ` of integers of `PadicAlgCl ℓ`, and let `ψ = X.twist hζ = ∏ (ζ u) ^ λ_u`. For a prime
 `v` of `X.auxPrimes` and `w` equal to `v` or to its conjugate `star v`, the character `ψ` takes
-the value `ζ v` on some element of an inertia group above `w`.
-Rewritten from `exists_mem_inertiaAbove_twist_eq`. -/
+the value `ζ v` on some element of an inertia group above `w`. -/
 lemma twistInertiaElement_spec (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl ℓ) ^ ℓ ^ N = 1)
     (v : X.auxPrimes) {w : FinPlace E} (hw : w = v ∨ w = star (v : FinPlace E)) :
     X.twistInertiaElement v w ∈ inertiaAbove {w} ∧ X.twist hζ (X.twistInertiaElement v w) = ζ v := by
@@ -286,8 +279,7 @@ lemma twistInertiaElement_spec (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl �
 unity and `ψ = X.twist hζ = ∏ (ζ u) ^ λ_u`. Let `S₀` contain the places above `ℓ`, let `v` be an
 auxiliary prime and `w` be `v` or its conjugate. For a generator `γ` of tame inertia at a place `A`
 of `Ω` above `w`, the valuation of `ψ γ - 1` is at most that of `ζ v - 1`, since `ζ v` is a power of
-`ψ γ`.
-Rewritten from `New.Selmer.TwistPolynomials.ellVal_twist_tameGenerator_sub_one_le`. -/
+`ψ γ`. -/
 lemma ellVal_twist_tameGenerator_sub_one_le
     (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl ℓ) ^ ℓ ^ N = 1)
     (hS₀ : placesDividing E ℓ ⊆ S₀) (v : X.auxPrimes) {w : FinPlace E}
@@ -377,8 +369,7 @@ end TwistPolynomials
 in at most `s₀` variables and the coordinates of the points `x i` have valuation at least `r`, with
 `v(P i (x i)) ≤ β i`, then there are roots of unity `ζ_u` of order dividing `ℓ ^ h₀`, one for each
 variable `u`, with `v(ζ_u - 1) ≤ r / m` and `v(P i ((ζ_u ^ j - 1)_u)) ≤ v(P i (x i)) + ε` for
-`1 ≤ j ≤ m`.
-Rewritten from `New.Selmer.exists_rootsOfUnity_ellVal_eval_le`. -/
+`1 ≤ j ≤ m`. -/
 lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {r : ℚ≥0} (hr : 0 < r)
     [Finite ι] {β : ι → ℝ≥0∞} (hβ : ∀ i : ι, β i ≠ ⊤) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ h₀ : ℕ, ∀ (σ : Type) [Fintype σ] (P : ι → MvPolynomial σ (intQpBar ℓ))
@@ -448,8 +439,7 @@ every prime of `Q`, and
 * the Selmer group of each `T i` twisted by `χ` has length at most `β_T + ε`;
 * `v(χ(Θ_Q)) ≤ β + ε` for each `Y k`;
 * `∑ v(χ(γ_w) - 1) ≤ ε`, over the primes `w` of `Q` and their conjugates, for any generators `γ_w`
-  of tame inertia above `w`.
-Rewritten using the rational radius determined by the error budget. -/
+  of tame inertia above `w`. -/
 theorem exists_anticyclotomic_twist [Finite ι] [Finite κ] (hS₀ : placesDividing E ℓ ⊆ S₀)
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) {M : ℕ} (hM : IsTorsionLevel T M)
     {m : ℕ} (hm : 1 ≤ m) {ε : ℝ≥0} (hε : 0 < ε) :

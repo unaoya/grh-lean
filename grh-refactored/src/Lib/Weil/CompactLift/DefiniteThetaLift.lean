@@ -128,13 +128,11 @@ lemma New.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftW
       obtain ⟨p, hp, hc⟩ : ∃ p < card n, l w c = hcParameter κ _ (card n) w p := (hl w).2 c
       grind [shiftedEntry, h_low w p hp]
 
-/-- The matrix with a one where the row and column occupy the same decreasing position.
-Rewritten from `exists_smul_schurCoeffPoly_eq_jointHarmonic`. -/
+/-- The matrix with a one where the row and column occupy the same decreasing position. -/
 noncomputable def New.matchingPositionEntry (l : n → ℤ) (l' : n' → ℤ) (a : n' × n) : ℂ :=
   if decreasingPosition l' a.1 = decreasingPosition l a.2 then 1 else 0
 
-/-- The factor that relates the joint harmonic to the Schur polynomial.
-Rewritten from `exists_smul_schurCoeffPoly_eq_jointHarmonic`. -/
+/-- The factor that relates the joint harmonic to the Schur polynomial. -/
 noncomputable def New.jointHarmonicSchurCoeff {E : Type} [Field E] [CMType E]
     [DecidableEq n'] [DecidableEq n] [WeilData E]
     (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
@@ -152,8 +150,7 @@ Gram matrix `weylGramOver` of the weight. `jointHarmonic ea eb l l' 1 1` is the 
 infinite places `w` of the chosen polynomials `jointHarmonicAt`, each in the variables of `w` and,
 by `isJointHarmonic_jointHarmonicAt`, a joint highest vector for the match of `l' w` with `-l w`.
 Here a parameter is twice the Harish-Chandra parameter, and `schurCoeffPoly A ξ` is the polynomial
-`z ↦ Aᵀ S_κ(z) ξ` for the Schur matrix `S_κ`.
-Rewritten from `exists_smul_schurCoeffPoly_eq_jointHarmonic`. -/
+`z ↦ Aᵀ S_κ(z) ξ` for the Schur matrix `S_κ`. -/
 lemma New.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
     {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
     {ea eb ec : InfinitePlace E → ℤ} [DecidableEq n'] [DecidableEq n]
@@ -255,8 +252,7 @@ lemma New.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
   rw [smul_eval, mul_assoc, highestVector.eq_def κ l, h_schur]
   simp [jointHarmonic, hu, det_transpose, prod_mul_distrib, eval_rename, Function.comp_def]
 
-/-- The coefficient relating the harmonic theta lift to the algebraic lift with jet scale `c`.
-Rewritten from `exists_lift_ofAlgForm_eq_smul`. -/
+/-- The coefficient relating the harmonic theta lift to the algebraic lift with jet scale `c`. -/
 noncomputable def New.harmonicThetaLiftCoeff {E : Type} [Field E] [CMType E]
     [DecidableEq n'] [DecidableEq n] [WeilData E]
     (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
@@ -270,7 +266,7 @@ coefficients of theta series. There is a number `β` (possibly zero) with the fo
 all characters `a`, `b` of weights `ea`, `eb` (with characters `ψ`, `ψ'` of the residue fields at
 the finite places, as in `HasWeight`), every level `K`, every finite datum `f` and every algebraic
 form `φ`. The theta lift of the function `F_φ = ofAlgForm l 1 φ` with datum (joint harmonic) ⊗ `f`
-is `β / [K₀ : K ∩ K₀]` times `F_φ'`. Rewritten from `exists_lift_ofAlgForm_eq_smul`. Here `K₀ = stdLevel E n`, and `φ'` is the lift of `φ` at `f` by
+is `β / [K₀ : K ∩ K₀]` times `F_φ'`. Here `K₀ = stdLevel E n`, and `φ'` is the lift of `φ` at `f` by
 the kernel `New.thetaKernel hκ c ha hb K`, for the measure that gives `K` volume `1`. -/
 lemma New.lift_ofAlgForm_eq_smul {E : Type} [Field E] [CMType E]
     {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
@@ -349,8 +345,8 @@ lemma integral_theta_mul_algFormCoeff_add [DecidableEq n'] [DecidableEq n] (a b 
         (pairWeil (stdSpace E n) (stdSpace E n') a b (g, h) v) *
         algFormCoeff 1 t φ g ∂(stdSpace E n).quotMeasure := by
   have h_rapid (L : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ) :
-      algFormCoeff 1 L φ ∈ (stdSpace E n).rapidFunctions :=
-    (isAutomorphic_algFormCoeff φ).mem_rapidFunctions fun _ _ ↦ rfl
+      algFormCoeff 1 L φ ∈ (stdSpace E n).RapidAutomorphicForm :=
+    (isAutomorphic_algFormCoeff φ).mem_rapidAutomorphicForm fun _ _ ↦ rfl
   rw [← integral_add ((pairThetaKer _ _ a b).integrable_theta_mul (h_rapid s) v h)
     ((pairThetaKer _ _ a b).integrable_theta_mul (h_rapid t) v h)]
   simp [algFormCoeff, mul_add]

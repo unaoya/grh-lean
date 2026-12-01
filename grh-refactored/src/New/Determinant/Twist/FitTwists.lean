@@ -99,11 +99,6 @@ open Set Selmer
 
 variable {P : Parameters} (D : Data P)
 
-/-- An index type with `20 + (2 z - 20)` elements, so `2 z` for `z ≥ 10`: the basis of the
-definite space `E ^ (2 z)` to which the character of a main pair is lifted, split into four blocks
-of ranks `12`, `4`, `4` and `2 z - 20`. -/
-abbrev RankOneIndex (z : ℕ) : Type := (Fin 12 ⊕ Fin 4 ⊕ Fin 4) ⊕ Fin (2 * z - 20)
-
 /-- The theta lift `New.Data.singleLift` for the tame character `ϑ` and index `j`, restricted to the
 good forms. It takes forms on the hermitian space `W_j = D.spaceW j` of rank `D.r` to forms on the
 definite space `V` of rank `D.r + D.t`; `D.descentPair ϑ j` is the datum of this lift. The good
@@ -111,34 +106,8 @@ forms are the forms fixed by the principal congruence subgroup at the chosen pla
 image of `D.e₀`, an idempotent of the group algebra of the product of the groups `GL_r (k_w)` over
 the residue fields `k_w` of the chosen places. -/
 noncomputable abbrev goodLift (ϑ : D.TameChar) (j : ℕ) :
-    D.goodForms (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
-  D.singleLift ϑ j ∘ₗ (D.goodForms (D.spaceW j)).subtype
-
-/-- A pair `p = (ν, z)` is ramified if the tame part `ψ` of `ν`, a character `ψ_w` of the residue
-field at each finite place `w` of `E`, is nontrivial exactly at the chosen places, those dividing
-the integer `D.piM` of norm `p₀ p₁` of the imaginary quadratic field `K`. -/
-def CriticalPair.IsRamified {D : Data P} (p : D.CriticalPair) : Prop :=
-  ∀ w : FinPlace D.E, p.tamePart w ≠ 1 ↔ D.IsChosen w
-
-/-- The pair `p = (ν, z)`, with `ν` of weight `-c`, is a main pair for `j`: the type
-`RankOneIndex z` has `2 z` elements and `2 ≤ z` (`HasLiftRank`), `m < z ≤ r`, `1 ≤ j ≤ m`, the tame
-part of `ν` is `D.chiMLocal ^ j`, and `w_j + r - t ≤ c ≤ w_j` at every infinite place. Here
-`m = D.m` is the number of lifts, `r = D.r` the rank of the spaces `W_j` and `t = D.t = 5 r`;
-`D.chiMLocal` is the fixed family of residue characters that is trivial off the chosen places, and
-`w_j = D.liftWeight j` is minus the weight of the character of the `j`-th lift. -/
-structure CriticalPair.IsMainPair {D : Data P} (p : D.CriticalPair) (j : ℕ) : Prop where
-  /-- The type `RankOneIndex z` has `2 z` elements, and `2 ≤ z`. -/
-  hasLiftRank : p.HasLiftRank (RankOneIndex p.z)
-  /-- The point satisfies `m < z ≤ r`. -/
-  z_mem : p.z ∈ Ioc D.m D.r
-  /-- The index satisfies `1 ≤ j ≤ m`. -/
-  j_mem : j ∈ D.LiftIndex
-  /-- The tame part of `ν` is `ω ^ j`, with `ω = D.chiMLocal`. -/
-  tamePart_eq : p.tamePart = D.chiMLocal ^ (j : ℤ)
-  /-- The upper bound `c ≤ w_j` at each infinite place. -/
-  negWeight_le (v : D.Φ) : p.negWeight v ≤ D.liftWeight j v
-  /-- The lower bound `w_j + r - t ≤ c` at each infinite place, written without subtraction. -/
-  le_negWeight (v : D.Φ) : D.liftWeight j v + D.r ≤ p.negWeight v + D.t
+    D.GoodForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
+  D.singleLift ϑ j ∘ₗ (D.GoodForm (D.spaceW j)).subtype
 
 /-- Let `D` be admissible data, with CM field `E = D.E` and number of lifts `m = D.m`. If `p` is a
 main pair for `j`, so in particular `1 ≤ j ≤ m` and the tame part is `ω ^ j` for the fixed family
@@ -162,7 +131,7 @@ open scoped Classical in
 forms on the space `V` of the lift datum `D.descentPair ϑ j`, and let `pr` be the orthogonal
 projection to `Z`. Some operator `Λ` on `Z`, with `log |ι (det Λ)| ≥ -(dim Z) r β` for `r = D.r`,
 makes `Λ (pr y)` integral at `ι` for every form `y` that is integral at `ι` and orthogonal to the
-false lifts. A form is integral (`integralForms`) if all its values lie in the unit ball of the
+false lifts. A form is integral (`IntegralForm`) if all its values lie in the unit ball of the
 `ℓ`-adic gauge at `ι`. The false lifts (`IsOrthogonalToFalseLifts`) are the forms orthogonal to `Z`,
 in the image of the idempotent `D.e₀`, that are killed by the Hecke polynomial at its test value at
 some split place off the level. -/
@@ -170,10 +139,10 @@ def ClearsProjection {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℂ ≃+* PadicAlgCl ℓ
     (β : ℝ) : Prop :=
   ∃ Λ : Module.End ℂ (D.goodLift ϑ j).range,
     Real.exp (-(Module.finrank ℂ (D.goodLift ϑ j).range * (D.r * β))) ≤ ‖ι Λ.det‖ ∧
-    ∀ y ∈ LevelPlaces.LevelForm.integralForms ⟨(algebraMap (PadicAlgCl ℓ) ℂ_[ℓ]).comp ι.toRingHom⟩,
+    ∀ y ∈ LevelPlaces.LevelForm.IntegralForm ⟨(algebraMap (PadicAlgCl ℓ) ℂ_[ℓ]).comp ι.toRingHom⟩,
       (D.descentPair ϑ j).IsOrthogonalToFalseLifts D.e₀ (D.goodLift ϑ j).rangeᗮ y →
         (Λ ((D.goodLift ϑ j).range.orthogonalProjectionOnto y) : (D.descentPair ϑ j).FormV) ∈
-          LevelPlaces.LevelForm.integralForms ⟨(algebraMap (PadicAlgCl ℓ) ℂ_[ℓ]).comp ι.toRingHom⟩
+          LevelPlaces.LevelForm.IntegralForm ⟨(algebraMap (PadicAlgCl ℓ) ℂ_[ℓ]).comp ι.toRingHom⟩
 
 /-- At `ι` and for the twist `ϑ`, two bounds hold. An operator on the space `Z` of lifts from `W_j`,
 with determinant of norm at least `exp (-(dim Z) r β)` at `ι`, clears the denominators of the
@@ -181,7 +150,7 @@ projection to `Z` (`ClearsProjection`). For each main pair `p = (ν, z)` for `j`
 of the projections of two test forms (`IsTestForm`) to the line of the lift of `ν ϑ` has norm at
 most `exp β`. Here `p.lValueData _ ϑ` is the datum of the theta lift of the character `ν ϑ` from
 `U(1)` to the definite space of rank `2 z`, its `descentPair.FormV` is the space of forms on that
-space, and its `trivialLift` is the lifted form. -/
+space, and its `pairLift` is the lifted form. -/
 structure HasDenominatorsLe {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℂ ≃+* PadicAlgCl ℓ) (ϑ : D.Twist) (j : ℕ)
     (β : ℝ) : Prop where
   /-- An operator of controlled determinant clears the denominator of the projection. -/
@@ -193,8 +162,8 @@ structure HasDenominatorsLe {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℂ ≃+* PadicAl
     {Ξ Ξ' : (p.lValueData hp.hasLiftRank ϑ).descentPair.FormV}
     (hΞ : (p.lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm ℓ Ξ)
     (hΞ' : (p.lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm ℓ Ξ') :
-    ‖ι (inner ℂ ((ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).trivialLift).starProjection Ξ)
-      ((ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).trivialLift).starProjection Ξ'))‖ ≤ Real.exp β
+    ‖ι (inner ℂ ((ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).pairLift).starProjection Ξ)
+      ((ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).pairLift).starProjection Ξ'))‖ ≤ Real.exp β
 
 /-- The reals `γ ℓ`, one for each prime `ℓ`, bound the logarithms of the denominators
 (`HasDenominatorsLe`) for the `j`-th powers of the twists `θ ι`, and their sum stays within the
@@ -229,8 +198,7 @@ structure HasSmallRatios (θ : PrimePadicIso → D.MFoldTwist) : Prop where
     HeightLe (D.x₁) fun ι : PrimePadicIso ↦ (p.ratio ((θ ι).powTwist j) s)⁻¹
 
 /-- The logarithmic bound at a prime is the clearing allowance plus the valuation of the
-rank-one class number, both weighted by the logarithm of the prime.
-Rewritten from `New.Data.IsRegularFamily.exists_denominator_bound`. -/
+rank-one class number, both weighted by the logarithm of the prime. -/
 noncomputable def regularDenominatorBound (ℓ : ℕ) : ℝ :=
   Selmer.clearingBound D ℓ * Real.log ℓ +
     padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * Real.log ℓ
@@ -239,8 +207,7 @@ noncomputable def regularDenominatorBound (ℓ : ℕ) : ℝ :=
 has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j`
 have denominators within the budget `denominatorBudget` (`IsDenominatorBound`). -/
 structure IsRegularFamily (θ : PrimePadicIso → D.MFoldTwist) : Prop extends D.HasSmallRatios θ where
-  /-- The explicit local bounds control the denominators for every lift index.
-  Rewritten from `New.Data.IsRegularFamily.exists_denominator_bound`. -/
+  /-- The explicit local bounds control the denominators for every lift index. -/
   denominatorBound_spec (j : D.LiftIndex) : D.IsDenominatorBound θ j D.regularDenominatorBound
 
 end FitTwists

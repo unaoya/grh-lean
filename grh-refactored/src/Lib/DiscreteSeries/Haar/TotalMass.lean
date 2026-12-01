@@ -1,10 +1,10 @@
 module
 
 public import Lib.General.LinearAlgebra.ComplexUnitaryMetric
-public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Adelic.HermitianIsometries.WittTheorem
 public import Lib.DiscreteSeries.Haar.GramPolar
 public import Lib.General.Analysis.PackingAndSobolev
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.Adelic.QuotientMeasure.Basic
 
 /-!

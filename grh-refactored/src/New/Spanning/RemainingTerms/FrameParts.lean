@@ -58,8 +58,7 @@ lemma finAdeleMatrix_add {m n : Type} (A B : Matrix m n E) :
 def matrixOfEntries {m n R : Type} (p : m × n → R) : Matrix m n R :=
   of fun i j ↦ p (i, j)
 
-/-- Select rational coefficients in the given neighborhood of the adelic kernel coefficients.
-Rewritten from `New.Filling.exists_mul_eq_of_finAdeleMatrix_mul_eq`. -/
+/-- Select rational coefficients in the given neighborhood of the adelic kernel coefficients. -/
 noncomputable def rationalKernelCoefficients {p ι : Type} {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (z : Matrix p ι (𝔸f E))
     {V : Set (Matrix p ι (𝔸f E))}
@@ -68,8 +67,7 @@ noncomputable def rationalKernelCoefficients {p ι : Type} {k : ℕ}
 
 /-- A linear system `M w = T` over `E` that has a solution `s` over the finite adeles
 (`finAdeleMatrix` reads a rational matrix there) has rational solutions near `s`: every open set
-that contains `s` contains one.
-Rewritten from `New.Filling.exists_mul_eq_of_finAdeleMatrix_mul_eq`. -/
+that contains `s` contains one. -/
 lemma exists_rationalSolutionNear {m n ι : Type} [Fintype m] [Fintype n] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     {M : Matrix m n E}
@@ -280,8 +278,7 @@ lemma apply_inr_besselFrame_eq {γ γ' : S.G E} (hZ : S.frameProducts γ' = S.fr
   · simpa [frameProducts_top_apply, S.N_prime.ne_zero] using congrFun₂ hZ 𝔰.top a
   · simpa [frameProducts_castSucc_apply] using congrFun₂ hZ i.castSucc a
 
-/-- The Eichler move associated with columns in the definite summand.
-Rewritten from `New.Filling.exists_framePartX₀_mul_eq_sub_smul`. -/
+/-- The Eichler move associated with columns in the definite summand. -/
 noncomputable def framePartX₀Move (S : Filling E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) : S.G E :=
   let v : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := fromRows 0 ((η.fromRows 0).fromRows 0)
@@ -319,7 +316,7 @@ lemma framePartX₀Move_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) 
   change u.val.val = _ at hu_eq
   simp only [hu_eq, classEichlerCorrection, Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc,
     Matrix.one_mul, h_products]
-  simp [x, v, framePartX₀, frameMiddle, inclMatrix, mul_apply, sub_eq_add_neg]
+  simp [x, v, framePartX₀, frameMiddle, mul_apply, sub_eq_add_neg]
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The middle part of the frame of the translate by class representatives `h_c⁻¹ γ h_c'`, in the
@@ -440,8 +437,7 @@ lemma submoduleIndex_gram_eq_discriminant_sq {c : S.Classes} {r : ℕ} {y : Matr
   exact submoduleIndex_colLattice_gram_transpose hy a
     (isIntMatrix_conjTranspose_mul_of_classCoordX₀ h_int h_int)
 
-/-- The matrix of vectors in the span of the columns of `y` with prescribed products `w`.
-Rewritten from `New.Filling.exists_conjTranspose_mul_eq_of_row_mem`. -/
+/-- The matrix of vectors in the span of the columns of `y` with prescribed products `w`. -/
 noncomputable def rowProductVectors {r : ℕ} (y : Matrix 𝔰.κ (Fin r) E)
     (w : Matrix (Fin 𝔰.ϱ) (Fin r) E) : Matrix 𝔰.κ (Fin 𝔰.ϱ) E :=
   y * (yᴴ * y)⁻¹ * wᴴ
@@ -451,8 +447,7 @@ omit [HasPrimitiveRoot5040 E] in
 the columns of the rational matrix `y` are independent. Let `w` be a rational matrix such that each
 row of `w a` is an integral combination of the rows of the Gram matrix `mᴴ m`; that is, the map
 `y t ↦ w t` is given by products with vectors of `L` over the finite adeles. Then it is given by the
-products with a row `η` of rational vectors of `Λ ∩ X₀`.
-Rewritten from `New.Filling.exists_conjTranspose_mul_eq_of_row_mem`. -/
+products with a row `η` of rational vectors of `Λ ∩ X₀`. -/
 lemma rowProductVectors_spec {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
     {a : GL (Fin r) (𝔸f E)} {w : Matrix (Fin 𝔰.ϱ) (Fin r) E} (hy : HasLeftInv y)
     (h_le : colLattice (Ô E) (finAdeleMatrix y * a.val) ≤ S.classLatticeX₀ c)
@@ -602,8 +597,7 @@ number of norm one, `δ ≠ 0`, and `S.termDisc`, formed from the last two leadi
 nonzero exactly when `j = ϱ + 1`. Let the idele `d` be the number `M δ`. If the coordinates in `X₀`
 of the images of the frame under `γ'` and `γ` (`framePartX₀`) are congruent modulo `d (Λ ∩ X₀)`,
 with `Λ` the lattice of the class `c`, then they differ by `M η Ξ₀`, where the columns of `η` are
-rational vectors of `Λ ∩ X₀` and `Ξ₀` consists of the first `ϱ` rows of `Z`.
-Rewritten from `HasCellRank.exists_framePartX₀_sub_eq` by taking the adjugate of the padded leading block. -/
+rational vectors of `Λ ∩ X₀` and `Ξ₀` consists of the first `ϱ` rows of `Z`. -/
 noncomputable def frameDifferenceQuotient (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E :=
   let Y := paddedLeading j (S.frameProducts γ)

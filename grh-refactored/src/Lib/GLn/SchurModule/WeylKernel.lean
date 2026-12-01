@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.Unitary.Defs
 public import Lib.GLn.SchurModule.TensorModel
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # The Weyl kernel and its Gram matrix: the hook number bound, positivity, Schur's lemma

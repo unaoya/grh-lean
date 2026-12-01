@@ -60,8 +60,7 @@ def New.unitsMapNonUnital {K R : Type*} [Ring K] [Ring R] (f : K →ₙ+* R) : K
 
 open Matrix Module Basis Submodule
 
-/-- The matrix and its inverse are the coordinate maps of the supplied basis.
-Rewritten from `New.exists_GL_col_mem_of_span`. -/
+/-- The matrix and its inverse are the coordinate maps of the supplied basis. -/
 noncomputable def New.basisColumnGL {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (b : Basis n K (n → K)) : GL n K :=
   Units.mkOfMulEqOne b.equivFun.symm.toLinearMap.toMatrix' b.equivFun.toLinearMap.toMatrix' (by
@@ -416,8 +415,7 @@ lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
   exact inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g
     (split.exists_smith g.val)
 
-/-- Compute the modulus via the Smith factors for the supplied valuation pair operations.
-Rewritten from `New.inv_distribHaarChar_GL_eq_genIndex_det`. -/
+/-- Compute the modulus via the Smith factors for the supplied valuation pair operations. -/
 lemma inv_distribHaarChar_GL_eq_genIndex_det_of_ops (hO_open : IsOpen (O : Set R))
     (hO_compact : IsCompact (O : Set R)) (split : ValuationPairOps O) (g : GL n R) :
     (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det :=

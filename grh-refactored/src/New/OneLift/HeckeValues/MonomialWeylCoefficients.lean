@@ -66,13 +66,12 @@ partition with one row of that length. Let `α` be the exponent of a monomial in
 `n` by `e`, of degree `X.rowLength τ` at each `τ`. Then there is an integer vector `v` such that
 `fockPoly` of its complex conjugate is `∏_τ (X.rowLength τ)! / α!` times that monomial in the rows
 `e`. Over every field of characteristic zero, `weylRep` fixes `v` under every family `g` whose
-columns `e` are those of the identity.
-Rewritten from `exists_int_weylRep_invariant_fockPoly_eq_smul_monomial` to give the value explicitly. -/
+columns `e` are those of the identity. -/
 noncomputable def New.Rows.weylColumnExponent {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
     (α : Φ × Fin r × Unit →₀ ℕ) : (Σ _ : Φ, n) × ℕ →₀ ℕ :=
   (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain fun c ↦ (⟨c.1, c.2.1⟩, 0)
 
-/-- The coefficients of the column monomial in the integral Weyl basis, from `exists_int_weylRep_invariant_fockPoly_eq_smul_monomial`. -/
+/-- The coefficients of the column monomial in the integral Weyl basis. -/
 
 noncomputable def New.Rows.integralWeylCoefficients {P : Parameters}
     {D : Data P} {n : Type}
@@ -82,7 +81,7 @@ noncomputable def New.Rows.integralWeylCoefficients {P : Parameters}
   (·.coeff (New.Rows.weylColumnExponent e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
-/-- Specification of the expression from `exists_int_weylRep_invariant_fockPoly_eq_smul_monomial`. -/
+/-- The integral Weyl coefficients represent the prescribed monomial in the indicated rows. -/
 lemma New.Rows.integralWeylCoefficients_spec {P : Parameters}
     {D : Data P} {n : Type}
     [Fintype n] [DecidableEq n] (X : LValueData D.E n) {r : ℕ} (e : Fin r ↪ n)

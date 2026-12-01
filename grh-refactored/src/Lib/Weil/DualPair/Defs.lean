@@ -92,7 +92,7 @@ infinite places and the identity at the finite ones. The standard form of the pr
 n′ × n is the Kronecker product of that of s′ and the transpose of that of s. -/
 @[simp]
 lemma stdForm_homSigns : stdForm E (homSigns s s') = stdForm E s' ⊗ₖ (stdForm E s)ᵀ := by
-  simp [stdForm, pairSign, diagonal_kronecker_diagonal, Pi.mul_def]
+  simp [stdForm, diagonal_kronecker_diagonal, Pi.mul_def]
 
 /-- The homomorphism from G(s) × G(s′) to the adelic unitary group of the product signs sending
 (g, h) to x ↦ hxg⁻¹ on n′ × n matrices. -/

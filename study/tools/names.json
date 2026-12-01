@@ -90,8 +90,11 @@
  },
  "e2": {
   "label": "② 大きさ ＝ L 値",
-  "name": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize",
-  "group": "jet の評価"
+  "name": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize",
+  "group": "jet の評価",
+  "editions": {
+   "grh": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"
+  }
  },
  "e3p": {
   "label": "③′ 持ち上げ一本の付値",
@@ -273,7 +276,10 @@
  },
  "trivialLift": {
   "label": "",
-  "name": "New.LValueData.trivialLift"
+  "name": "New.LValueData.pairLift",
+  "editions": {
+   "grh": "New.LValueData.trivialLift"
+  }
  },
  "Parameters": {
   "label": "",
@@ -397,10 +403,25 @@
  },
  "trivialLiftLValue": {
   "label": "ひねらない持ち上げのノルムと L 値",
-  "name": "New.Data.trivialLiftLogConstant_spec",
+  "name": "New.Data.pairLiftLogConstant_spec",
   "editions": {
-   "grh": "New.Data.exists_log_norm_inner_trivialLift_eq"
+   "grh": "New.Data.exists_log_norm_inner_trivialLift_eq",
+   "snap-20261201-1": "New.Data.trivialLiftLogConstant_spec"
   },
-  "note": "置き換えの候補：trivialLiftLogConstant、trivialLiftLogConstant_spec、trivialLiftVolumeFactor"
+  "note": "置き換えの候補：pairLiftLogConstant、pairLiftLogConstant_spec、pairLiftVolumeFactor"
+ },
+ "e2inner": {
+  "label": "内積のガロア共役（絶対値の形）",
+  "name": "New.Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul",
+  "editions": {
+   "grh": "New.Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul"
+  }
+ },
+ "e2height": {
+  "label": "ひねらない、正規化された組の持ち上げのノルムの高さ",
+  "name": "New.Data.heightLe_norm_normalizedPairLift_sq",
+  "editions": {
+   "grh": "New.Data.heightLe_norm_trivialLift_sq"
+  }
  }
 }

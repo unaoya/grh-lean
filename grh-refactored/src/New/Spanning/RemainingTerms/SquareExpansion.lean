@@ -189,8 +189,7 @@ lemma val_reduction_of_eq_smul_one {z : S.latticeStabilizer} {ζ : Ô E}
   change New.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
   by_cases hab : a = b <;> simp [hz, hab, ← ZeroMemClass.zero_def]
 
-/-- The scalar on the first frame vector of a term with norm-one pairs from level zero.
-Rewritten from `New.Filling.exists_scalar_mul_besselS`. -/
+/-- The scalar on the first frame vector of a term with norm-one pairs from level zero. -/
 def firstFrameScalar (γ : S.G E) : E :=
   γ.val.val (𝔰.besselFrame 0) (𝔰.besselFrame 0)
 
@@ -200,8 +199,7 @@ representatives `h_c`, `h_c'`; a rational `γ` lies over the block `(c, s, c')` 
 level `0`: for one `ζ` with `ζ ζ̄ = 1`, the frame and its image under `γ` have common vectors with
 leading coefficients `ζ`, `1` at every index. Then there is an integral `ζ` with `ζ ζ̄ = 1` such
 that `γ` lies in `ζ` times the Bessel subgroup and `s` in `ζ` times the reduction of the Bessel
-subgroup (`InScalarCoset`).
-Rewritten from `New.Filling.exists_scalar_mul_besselS`. -/
+subgroup (`InScalarCoset`). -/
 lemma firstFrameScalar_spec {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL}
     (hγ : γ ∈ S.termsOver c s c') (h_pair : NormOnePairOccursFrom 0 γ) :
     let ζ := firstFrameScalar γ
@@ -410,8 +408,7 @@ lemma besselFn_mul_of_eq_embedH {side : FullOrCut} {u η : S.G E} (hu : u ∈ be
   ext
   simp [besselFn, hk, h_map, kroneckerPi, mulVec, dotProduct, Fintype.prod_sum, prod_mul_distrib]
 
-/-- The matrix of a Bessel element on the Bessel function values.
-Rewritten from `New.Filling.exists_unitary_besselFn_mul`. -/
+/-- The matrix of a Bessel element on the Bessel function values. -/
 noncomputable def besselFnActionMatrix {γ : S.G E} (hγ : γ ∈ besselS) :
     Matrix S.BesselCoord S.BesselCoord ℂ :=
   let q := Floors.FloorGroups.besselGroupFactors γ
@@ -419,8 +416,7 @@ noncomputable def besselFnActionMatrix {γ : S.G E} (hγ : γ ∈ besselS) :
   (S.unipotentChar (S.ratToFin q.1))⁻¹ • kroneckerPi fun v : NumberField.InfinitePlace E ↦
     ((S.besselSystem v).rep (besselHFactor (hη.ratToInf_mem_agreeWithOneOn v) isUnit_one)).val
 
-/-- The action matrix is unitary and acts by translation on both versions of the Bessel function.
-Rewritten from `New.Filling.exists_unitary_besselFn_mul`. -/
+/-- The action matrix is unitary and acts by translation on both versions of the Bessel function. -/
 lemma besselFnActionMatrix_spec {side : FullOrCut} {γ : S.G E} (hγ : γ ∈ besselS) :
     besselFnActionMatrix hγ ∈ unitaryGroup S.BesselCoord ℂ ∧
       ∀ y : NumberField.InfinitePlace E → 𝔰.G₁,

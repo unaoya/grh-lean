@@ -56,9 +56,9 @@ namespace New.Selmer
 
 * `New.Selmer.isLiftSetting_descentPair`: the good tuples of labels form a lift setting with the
   descent pair of index `j`.
-* `New.Selmer.isLiftSetting_mainPair`, `New.Selmer.trivialLift_mem_range_typeProjection`: for a main
+* `New.Selmer.isLiftSetting_mainPair`, `New.Selmer.pairLift_mem_range_typeProjection`: for a main
   pair, the constant label `X - 1` forms a lift setting for the lift from `U(1)`. The form
-  `trivialLift`, a multiple of the theta lift of the constant function `1`, lies in the range of the
+  `pairLift`, a multiple of the theta lift of the constant function `1`, lies in the range of the
   corresponding idempotent.
 -/
 
@@ -157,11 +157,11 @@ theorem isLiftSetting_mainPair (hp : p.IsMainPair j) :
 /-- Let `p = (ν, z)` be a main pair for `j`: `D.m < z ≤ D.r`, `1 ≤ j ≤ D.m`, the character `ν` of
 `U(1)` has tame part `D.chiMLocal ^ j`, and its weight `-c` satisfies `w_j + D.r - D.t ≤ c ≤ w_j`
 with `w_j = D.liftWeight j`. Let `ϑ` be a twist and `Y = p.lValueData hp.hasLiftRank ϑ` the data for
-the lift of `ν ϑ` from `U(1)` to `U(2 z)`. Then the form `Y.trivialLift`, a multiple of the theta
+the lift of `ν ϑ` from `U(1)` to `U(2 z)`. Then the form `Y.pairLift`, a multiple of the theta
 lift of the constant function `1`, lies in the range of the idempotent `typeProjection` of the
 descent pair of `Y` with every label equal to `X - 1`. -/
-theorem trivialLift_mem_range_typeProjection (hp : p.IsMainPair j) :
-    (p.lValueData hp.hasLiftRank ϑ).trivialLift ∈
+theorem pairLift_mem_range_typeProjection (hp : p.IsMainPair j) :
+    (p.lValueData hp.hasLiftRank ϑ).pairLift ∈
       (typeProjection (p.lValueData hp.hasLiftRank ϑ).descentPair
         fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦ X - 1).range := by
   classical
@@ -176,11 +176,11 @@ theorem trivialLift_mem_range_typeProjection (hp : p.IsMainPair j) :
   have h_isLabel (i : Y.descentPair.ChosenIndex) :
       IsLabel (card Unit) (X - 1 : (ResField (Y.descentPair.chosenPlace i))[X]) :=
     (isLiftSetting_mainPair ϑ hp).isLabel i
-  refine ⟨Y.trivialLift, ?_⟩
-  -- The idempotent is the mean over the group, which fixes `Y.trivialLift`.
-  show typeProjection Y.descentPair (fun _ ↦ X - 1) Y.trivialLift = Y.trivialLift
-  simp_all [asAlgebraHom_eq_sum, tupleIdem, labelIdem, Y.formAction_trivialLift,
-    ← Nat.cast_smul_eq_nsmul ℂ, smul_smul, prod_ne_zero_iff]
+  -- The idempotent is the mean over the group, which fixes `Y.pairLift`.
+  have h_fixed : typeProjection Y.descentPair (fun _ ↦ X - 1) Y.pairLift = Y.pairLift := by
+    simp_all [asAlgebraHom_eq_sum, tupleIdem, labelIdem, Y.formAction_pairLift,
+      ← Nat.cast_smul_eq_nsmul ℂ, smul_smul, prod_ne_zero_iff]
+  exact ⟨Y.pairLift, h_fixed⟩
 
 end AptInstances
 
@@ -206,15 +206,11 @@ variable {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
 
 /-! ### The primes `p₀`, `p₁` and the places above them -/
 
-/-- The least natural number at least as large as the finite `ℓ`-adic valuation.
-Rewritten from `New.Selmer.exists_dvd_ell_pow`.
-Rewritten from `New.Selmer.exists_dvd_prime_pow_succ`. -/
+/-- The least natural number at least as large as the finite `ℓ`-adic valuation. -/
 noncomputable def primePowDivisibilityBound {ℓ : ℕ} [ThePrime ℓ] (x : PadicAlgCl ℓ) : ℕ :=
   ⌈(ellVal x).toReal⌉₊
 
-/-- Rounding up a finite valuation gives an upper bound.
-Rewritten from `New.Selmer.exists_dvd_ell_pow`.
-Rewritten from `New.Selmer.exists_dvd_prime_pow_succ`. -/
+/-- Rounding up a finite valuation gives an upper bound. -/
 lemma ellVal_le_primePowDivisibilityBound {ℓ : ℕ} [ThePrime ℓ] {x : PadicAlgCl ℓ} (hx : x ≠ 0) :
     ellVal x ≤ (primePowDivisibilityBound x : ENNReal) := by
   have h_finite : ellVal x ≠ ⊤ := by simpa [ellVal] using hx
@@ -266,18 +262,15 @@ lemma card_le_of_subset_placesAboveM {T : Finset (FinPlace D.E)} (hT : ↑T ⊆ 
     card_le_card_of_surjOn place surj
   simpa [card_chosen, ← mul_assoc, ← two_mul] using h_le
 
-/-- The first level-prime index whose level prime differs from `ℓ`.
-Rewritten from `New.Selmer.exists_chosen_notMem_placesDividing`. -/
+/-- The first level-prime index whose level prime differs from `ℓ`. -/
 def offPrimeLevelIndex {P : Parameters} (D : Data P) (ℓ : ℕ) : Fin 2 :=
   if D.levelPrime 0 = ℓ then 1 else 0
 
-/-- The chosen place with label `1` above the other level prime.
-Rewritten from `New.Selmer.exists_chosen_notMem_placesDividing`. -/
+/-- The chosen place with label `1` above the other level prime. -/
 noncomputable def offPrimeChosenPlace {P : Parameters} (D : Data P) (ℓ : ℕ) : FinPlace D.E :=
   (D.chosenEquiv (offPrimeLevelIndex D ℓ) 1).val
 
-/-- The chosen place is away from `ℓ` and has the norm of its level prime.
-Rewritten from `New.Selmer.exists_chosen_notMem_placesDividing`. -/
+/-- The chosen place is away from `ℓ` and has the norm of its level prime. -/
 lemma offPrimeChosenPlace_spec {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ] :
     D.IsChosen (offPrimeChosenPlace D ℓ) ∧
       offPrimeChosenPlace D ℓ ∈ placesAboveM D \ placesDividing D.E ℓ ∧
@@ -299,14 +292,12 @@ variable {D ℓ} {R : AbsGal D →* GL n (PadicAlgCl ℓ)} {u : AbsGal D →* Ma
 
 /-! ### Lattices in a representation -/
 
-/-- Include the entries into the algebraic closure and conjugate by the supplied matrix.
-Rewritten from `New.Selmer.IsLatticeIn.exists_algHom`. -/
+/-- Include the entries into the algebraic closure and conjugate by the supplied matrix. -/
 noncomputable def latticeMatrixMap (Q : ConjAct (GL n (PadicAlgCl ℓ))) :
     Matrix n n O →ₐ[O] Matrix n n (PadicAlgCl ℓ) :=
   (MulSemiringAction.toAlgHom O _ Q).comp (Algebra.ofId O (PadicAlgCl ℓ)).mapMatrix
 
-/-- The entry inclusion and conjugation preserve the representation, determinant and trace.
-Rewritten from `New.Selmer.IsLatticeIn.exists_algHom`. -/
+/-- The entry inclusion and conjugation preserve the representation, determinant and trace. -/
 lemma latticeMatrixMap_spec (Q : ConjAct (GL n (PadicAlgCl ℓ)))
     (hQ : ∀ g : AbsGal D, Q⁻¹ • (R g).val = (u g).map O.val.val) :
     Function.Injective (latticeMatrixMap (O := O) Q) ∧
@@ -699,7 +690,7 @@ theorem isRepOfType_of_hasProductLabel {O : DescentPair D.E r n} {ϑ : D.Twist}
     {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
     (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}
     {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}
-    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
+    (hf : f ∈ (stdSpace D.E m).AlgebraicForm κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
     (h_spherical : ∀ v ∉ S \ (placesDividing D.E ℓ ∪ placesAboveM D),
       v ∉ (Set.range O.chosenPlace).conjClosure →
         f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)

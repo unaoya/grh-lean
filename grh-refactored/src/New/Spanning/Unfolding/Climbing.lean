@@ -631,8 +631,7 @@ other: the least index above which both vanish. -/
 def IsTopIndex (x y : Fin (n + 1) → F) (j : Fin (n + 1)) : Prop :=
   IsLeast {a : Fin (n + 1) | ∀ b > a, x b = 0 ∧ y b = 0} j
 
-/-- Every pair of coordinate vectors `x`, `y` has a top index.
-Rewritten from `exists_isTopIndex` as the infimum of the common cutoffs. -/
+/-- Every pair of coordinate vectors `x`, `y` has a top index. -/
 noncomputable def topFrameIndex (x y : Fin (n + 1) → F) : Fin (n + 1) :=
   sInf {a : Fin (n + 1) | ∀ b > a, x b = 0 ∧ y b = 0}
 
@@ -711,8 +710,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {γ
 `S.unipotentChar` takes equal values on rational `u`, `u'` in the unipotent group `besselU` with
 `u γ = γ u'`. Suppose that `f x = γ f y` for coordinates `x`, `y` that vanish above `j` and equal
 `μ`, `μ'` at `j`. Then `f x' = γ f y'` for some `x'`, `y'` that vanish above `j + 1` and equal `μ`,
-`μ'` at `j + 1`.
-Rewritten using `hermitianRowVector`, `hermitianRowVector_spec`. -/
+`μ'` at `j + 1`. -/
 lemma pairOccursAt_succ (h_agree : S.CharsAgree γ) {μ μ' : E} (j : Fin 𝔰.ϱ)
     (h_occurs : PairOccursAt γ μ μ' j.castSucc) : PairOccursAt γ μ μ' j.succ := by
   obtain ⟨x, y, hxy, rfl, rfl, h_above⟩ := h_occurs
@@ -841,7 +839,7 @@ lemma reduceAboveM_star (q : Σ i : Fin 2, S.chosenPlaces i) (b : Bool) (z : Ô 
 open scoped Classical in
 /-- Let `w` be a place above `M`, the product of the two level primes: a chosen place, or its
 conjugate if the Boolean is true. Residues at `w` lift to integral adeles, `0` to `0`, that vanish
-at all other places above `M`. Rewritten from `exists_lift_reduceAboveM_eq`. -/
+at all other places above `M`. -/
 def singleResidueLift (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool) (t : ResField w.1.2.val) : Ô E :=
   liftAboveM (Pi.single w t) - liftAboveM (S := S) 0
 
@@ -857,8 +855,7 @@ end
 
 variable {E W : Type} {𝔰 : Shape} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {S : Filling E 𝔰}
 
-/-- The finite adelic Eichler map for a given row and integral trace-one element.
-Rewritten from `New.Filling.exists_eichler_mem_latticeStabilizer`. -/
+/-- The finite adelic Eichler map for a given row and integral trace-one element. -/
 noncomputable def latticeStabilizerEichler [Floors.TraceOne (Ô E)]
     (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x : Fin (𝔰.ϱ + 1) → Ô E)
     (m : 𝔰.BesselIndex → Ô E) (hx : ∀ b ≥ a, x b = 0) (hm : ∀ b < a, m (𝔰.besselFrame b) = 0) :
@@ -902,8 +899,7 @@ frame vectors below `a`; both are integral, and so is `r`. Then some `u` in the 
 lattice, an Eichler map, lies in the Bessel unipotent group, and the sum of its superdiagonal
 entries on the frame is `r` times the value of `m` on `x` shifted up by one index. Modulo a place
 `w` above `M` that divides `star x`, it is `1 + r (f x) m`, where `f x = frameImage 1 *ᵥ x` is the
-vector with coordinates `x`.
-Rewritten using `hermitianRowVector`, `hermitianRowVector_spec`. -/
+vector with coordinates `x`. -/
 lemma exists_eichler_mem_latticeStabilizer (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x : Fin (𝔰.ϱ + 1) → Ô E)
     (m : 𝔰.BesselIndex → Ô E) (hx : ∀ b ≥ a, x b = 0) (hm : ∀ b < a, m (𝔰.besselFrame b) = 0) :
     ∃ u : S.latticeStabilizer, u.val ∈ besselU ∧
@@ -1017,8 +1013,7 @@ lemma pairOccursInColumnsAt_succ_of_agree {k : S.latticeStabilizer} (hk : S.Agre
 `u s = s u'` after reduction. Here `w` is a chosen place above `M = p₀ p₁`, the product of the two
 level primes, with a Boolean that picks this place or its conjugate. Suppose the span of the frame
 `f = (e₁,…,e_ϱ,z)` and that of `s f` share a nonzero vector modulo this place. Then `f x = s f y`
-modulo it for some `x`, `y` whose entries `μ`, `μ'` at the last index `𝔰.top` are not both `0`.
-Rewritten from `New.Filling.exists_pairOccursInColumnsAt_top_of_meetsAt`. -/
+modulo it for some `x`, `y` whose entries `μ`, `μ'` at the last index `𝔰.top` are not both `0`. -/
 lemma pairOccursInColumnsAt_top_of_shared {k : S.latticeStabilizer}
     (hk : S.Agrees (S.reduction k))
     {w : (Σ i : Fin 2, S.chosenPlaces i) × Bool}
@@ -1180,9 +1175,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {γ
 /-- Let the characters of `γ` agree, and let `j` be the least index from which on one pair `(ζ, 1)`
 with `ζ ζ̄ = 1` occurs as the coefficients of a common vector at all indices. Then a nonzero common
 vector, with coordinates `x` in the frame `f` and `y` in `γ f`, has nonzero coordinates in both
-frames at some index `l ≥ j`.
-Rewritten using `topFrameIndex`.
-Rewritten from `exists_coords_ne_zero_of_common_vector` at the explicit top frame index. -/
+frames at some index `l ≥ j`. -/
 lemma CharsAgree.topFrameIndex_common (h_agree : S.CharsAgree γ) {j : ℕ}
     (h_least : IsLeast {i : ℕ | NormOnePairOccursFrom i γ} j) {x y : Fin (𝔰.ϱ + 1) → E}
     (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y) (hx : x ≠ 0) :
@@ -1245,8 +1238,7 @@ lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰
   obtain ⟨hl, -, hyl⟩ := h_agree.topFrameIndex_common h_least hxy hx
   exact hyl (h_above l hl)
 
-/-- The least index from which the two frame flags share a norm-one pair at every level.
-Rewritten from `New.Filling.CharsAgree.exists_hasCellRank`. -/
+/-- The least index from which the two frame flags share a norm-one pair at every level. -/
 noncomputable def firstNormOnePairIndex (γ : S.G E) : Fin (𝔰.ϱ + 2) :=
   letI := Classical.propDecidable
   let h_empty : NormOnePairOccursFrom (𝔰.ϱ + 1) γ :=
@@ -1258,8 +1250,7 @@ noncomputable def firstNormOnePairIndex (γ : S.G E) : Fin (𝔰.ϱ + 2) :=
 frame `f` and of `γ f` share a nonzero vector. Then `γ` has a cell rank `j`. That is, for one `ζ`
 with `ζ ζ̄ = 1` the flags of `f` and of `γ f` share a vector with coefficients `ζ`, `1` at each
 index from `j` on; the leading minor of order `j` of the matrix `S.frameProducts γ` of hermitian
-products `h(f_a, γ f_b)` is nonzero; and `j ≤ ϱ`.
-Rewritten from `New.Filling.CharsAgree.exists_hasCellRank`. -/
+products `h(f_a, γ f_b)` is nonzero; and `j ≤ ϱ`. -/
 lemma CharsAgree.firstNormOnePairIndex_spec (h_agree : S.CharsAgree γ) (h_disc : S.termDisc γ = 0) :
     S.HasCellRank (firstNormOnePairIndex γ) γ := by
   classical

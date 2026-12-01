@@ -232,8 +232,8 @@ is `p ^ (-v)` for the least valuation `v` of these derivatives. -/
 noncomputable def maxDerivNorm (n : ℕ) : ℝ :=
   sSup ((fun g : ℂ_[p]⟦X⟧ ↦ ‖n ! * coeff n g‖) '' C.integralSeriesRing)
 
-/-- Among the powers of the translated coordinate through degree `n`, take the first one with
-largest coefficient at `n`.
+/-- The least exponent `i ∈ {0, …, n}` maximizing `‖coeff n ((taylorVia ιₚ C.translatedY) ^ i)‖`,
+the norm of the coefficient of degree `n` in the `i`th power of the translated coordinate.
 Rewritten from `New.CMLattice.exists_isGreatest_norm_deriv`. -/
 noncomputable def maxDerivPower (n : ℕ) : ℕ :=
   ((List.range (n + 1)).argmax

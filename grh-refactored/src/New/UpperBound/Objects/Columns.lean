@@ -513,7 +513,7 @@ lemma sum_translate_eq_gluedDatum [hP : IsSplitLevel P N] (hS : IsSplitLevel S N
   have hj_idem : j * j = j := idem_mul_self _
   have hp_mul : p * (N + 1 - p) = N := by grind [idem_mul_self]
   -- Each term is a character value on a set given by integrality conditions, and zero off it.
-  simp [gluedDatum, charDatum, poleColumn, poleRow, hD_S, hD_PS, h_int, ← map_mul, vecToMatrix,
+  simp [gluedDatum, charDatum, poleColumn, poleRow, hD_S, hD_PS, h_int, ← map_mul,
     schrodingerAct, ← ite_and, mem_integralBox, ← AddChar.map_add_eq_mul, liftFn_apply, ← map_sum,
     sum_prod_type, dotProduct, mul_sum]
   -- Only the class `b` contributes.
@@ -790,14 +790,16 @@ lemma classAut_levelX_zero_eq_bot :
 
 /-! ### Source forms and smooth forms -/
 
-/-- The space of source forms: algebraic forms on X_0 of weight (`D.columnCount`, `D.lastEntry 0`)
-(column numbers, determinant exponents) fixed by the level `New.Data.levelX` of stage 0. -/
-abbrev SourceForm := levelSpace (algFormRep D.columnCount (D.lastEntry 0)) (D.levelX 0)
-
-/-- The space of smooth algebraic forms on X_j of weight (`D.columnCount`, `D.lastEntry j`): column
-numbers and determinant exponents. -/
+/-- Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). -/
 abbrev FormX : Submodule ℂ (Gf D.E (D.X j) → WeylIndex (D.X j) D.columnCount → ℂ) :=
   AlgForm (D.X j) D.columnCount (D.lastEntry j)
+
+/-- Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. -/
+abbrev LevelFormX : Submodule ℂ (D.FormX j) :=
+  levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)
+
+/-- The source forms on `X₀`, fixed by the initial level `D.levelX 0`. -/
+abbrev SourceForm := D.LevelFormX 0
 
 /-! ### Restriction of forms from `X_m` to `Y_m` -/
 

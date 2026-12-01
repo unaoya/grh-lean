@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.Reduction.FiniteVolume
 public import Lib.Shimura.AbelianScheme.Basic
-public import Lib.Shimura.TraceFormula.MarkedPairs
+public import Lib.Shimura.MarkedOrbits.MarkedPairs
 
 /-!
 # Trace formula for algebraic forms, finiteness of signed frame classes, the definite side
@@ -19,12 +19,12 @@ forms supported on definite frames is written as a sum over orbits of triples.
   space of algebraic forms, from representatives `r i` with weights `w i`.
 * `New.Variety.finite_isSignedFrame_classes`: for an open subgroup V, only finitely many double
   cosets GL_n(E) x (GU ∩ V) contain a signed frame.
-* `New.Variety.definiteForms`: the forms with values in a representation `ξ` of `GL n E` that
+* `New.Variety.DefiniteForm`: the forms with values in a representation `ξ` of `GL n E` that
   are left `GL n E`-equivariant, vanish off the definite frames and are right invariant under the
   level.
-* `New.Variety.definiteForms.rep`: the action of the Hecke algebra `New.Variety.heckeAlgebra` on it.
-* `New.Variety.finite_definiteForms`, `New.Variety.finite_support_countTerm_definite`,
-  `New.Variety.trace_definiteForms_eq_finsum_countTerm`: finite dimension, finite support and the
+* `New.Variety.DefiniteForm.rep`: the action of the Hecke algebra `New.Variety.heckeAlgebra` on it.
+* `New.Variety.finite_definiteForm`, `New.Variety.finite_support_countTerm_definite`,
+  `New.Variety.trace_definiteForm_eq_finsum_countTerm`: finite dimension, finite support and the
   trace formula.
 
 Notions from other files:
@@ -344,7 +344,7 @@ such that `φ (y x) = ξ y (φ x)` for `y` in `GL n E`; `φ x = 0` unless
 `New.Variety.IsSignedFrame x 1` holds, that is, unless `x` is a frame for a totally positive
 definite rational form (the submodule `pi S ⊥` asks for vanishing on `S`); and `φ (x k) = φ x`
 for `k` in the principal level `levelGU n 𝔑`. -/
-abbrev definiteForms : Submodule ℂ (GL n (𝔸f E) → W) :=
+abbrev DefiniteForm : Submodule ℂ (GL n (𝔸f E) → W) :=
   -- left equivariance under `GL n E`
   ξ.coindV toFinGL ⊓
     -- vanishing at every `x` that is not a definite frame
@@ -355,10 +355,10 @@ abbrev definiteForms : Submodule ℂ (GL n (𝔸f E) → W) :=
 /-- The action of the Hecke algebra of level `𝔑` on definite forms by right translation. Its
 elements `a` are supported on `GUPlus E n`, and their coset function is left
 `levelGU n 𝔑`-invariant. -/
-def definiteForms.rep : Representation ℂ (heckeAlgebra n ℂ 𝔑) (definiteForms 𝔑 ξ) :=
+def DefiniteForm.rep : Representation ℂ (heckeAlgebra n ℂ 𝔑) (DefiniteForm 𝔑 ξ) :=
   Representation.subrepresentation
     ((rightRegular ℂ (GL n (𝔸f E)) W).asAlgebraHom.comp (heckeAlgebra n ℂ 𝔑).val).toMonoidHom
-    (definiteForms 𝔑 ξ) fun a φ hφ ↦ by
+    (DefiniteForm 𝔑 ξ) fun a φ hφ ↦ by
       -- `a` is supported on `GUPlus E n` (`ha_span`) and its coset function is left
       -- `K`-invariant (`ha_fixed`).
       obtain ⟨ha_span, ha_fixed⟩ := a.prop
@@ -514,10 +514,10 @@ under `K = levelGU n 𝔑`. This space is finite-dimensional, and the trace on i
 `a` acting by right translation equals `∑_j ∑_{y ∈ GL_n(E)} f_a(x_j⁻¹ y x_j) · tr ξ(y)`. In this sum
 `j` runs over the definite classes in `GL_n(E) \ GL_n(𝔸f E) / K` with chosen representatives
 `x_j = j.frame`, and `f_a = heckeCosetFn a` is the function `∑ a_g 1_{gK}` for `a = ∑ a_g [g]`. -/
-lemma finite_definiteForms_and_trace_eq_finsum_definiteClass (hN : IsNeat n 𝔑)
+lemma finite_definiteForm_and_trace_eq_finsum_definiteClass (hN : IsNeat n 𝔑)
     (a : heckeAlgebra n ℂ 𝔑) :
-    Module.Finite ℂ (definiteForms 𝔑 ξ) ∧
-    (definiteForms.rep 𝔑 ξ a).trace ℂ (definiteForms 𝔑 ξ) =
+    Module.Finite ℂ (DefiniteForm 𝔑 ξ) ∧
+    (DefiniteForm.rep 𝔑 ξ a).trace ℂ (DefiniteForm 𝔑 ξ) =
       ∑ᶠ (j : DefiniteClass n 𝔑) (y : GL n E),
         heckeCosetFn a (j.frame⁻¹ * toFinGL y * j.frame) * (ξ y).trace ℂ W := by
   classical
@@ -548,28 +548,28 @@ lemma finite_definiteForms_and_trace_eq_finsum_definiteClass (hN : IsNeat n 𝔑
     simp [h_S, apply_ite Finset.card]
   -- The representatives are the frames `x_j`; the twists `σ` and `s` are identities.
   let σ : GL n (𝔸f E) ≃* GL n (𝔸f E) := 1
-  have h_weighted : Module.Finite ℂ (definiteForms 𝔑 ξ) ∧
-      (definiteForms.rep 𝔑 ξ a).trace ℂ (definiteForms 𝔑 ξ) =
+  have h_weighted : Module.Finite ℂ (DefiniteForm 𝔑 ξ) ∧
+      (DefiniteForm.rep 𝔑 ξ a).trace ℂ (DefiniteForm 𝔑 ξ) =
         ∑ j : DefiniteClass n 𝔑, 1 * ∑ᶠ y : GL n E, cosetFn (levelGU n 𝔑) a.val
           (j.frame⁻¹ * σ (toFinGL y) * σ j.frame) * (1 * ξ y).trace ℂ W :=
-    trace_eq_weighted_sum (definiteForms 𝔑 ξ).subtype (subtype_injective _) (range_subtype _)
+    trace_eq_weighted_sum (DefiniteForm 𝔑 ξ).subtype (subtype_injective _) (range_subtype _)
       frame (fun _ ↦ 1) S h_mem_S h_S_eq_empty (fun g hg ↦ h_count g (not_not.mp hg)) σ rfl
       fun _ ↦ rfl
   rw [finsum_eq_sum_of_fintype]
   simpa [σ] using h_weighted
 
 /-- At a neat level the space of definite forms with values in `ξ` is finite-dimensional. -/
-lemma finite_definiteForms (hN : IsNeat n 𝔑) : Module.Finite ℂ (definiteForms 𝔑 ξ) :=
-  (finite_definiteForms_and_trace_eq_finsum_definiteClass ξ hN 1).left
+lemma finite_definiteForm (hN : IsNeat n 𝔑) : Module.Finite ℂ (DefiniteForm 𝔑 ξ) :=
+  (finite_definiteForm_and_trace_eq_finsum_definiteClass ξ hN 1).left
 
 /-- At a neat level the trace of a Hecke element `a` on the definite forms is the sum, over the
 definite classes `j` and the rational matrices `y`, of `heckeCosetFn a` (the function `∑ a_g [gK]`
 of `a` on cosets) at `x_j⁻¹ y x_j`, where `x_j = j.frame` is the frame of `j`, times `tr (ξ y)`. -/
-lemma trace_definiteForms_eq_finsum_definiteClass (hN : IsNeat n 𝔑) (a : heckeAlgebra n ℂ 𝔑) :
-    (definiteForms.rep 𝔑 ξ a).trace ℂ (definiteForms 𝔑 ξ) =
+lemma trace_definiteForm_eq_finsum_definiteClass (hN : IsNeat n 𝔑) (a : heckeAlgebra n ℂ 𝔑) :
+    (DefiniteForm.rep 𝔑 ξ a).trace ℂ (DefiniteForm 𝔑 ξ) =
       ∑ᶠ (j : DefiniteClass n 𝔑) (y : GL n E),
         heckeCosetFn a (j.frame⁻¹ * toFinGL y * j.frame) * (ξ y).trace ℂ W :=
-  (finite_definiteForms_and_trace_eq_finsum_definiteClass ξ hN a).right
+  (finite_definiteForm_and_trace_eq_finsum_definiteClass ξ hN a).right
 
 /-- The trace formula on the definite side. Let `W` be finite-dimensional, `𝔑` neat and `a` a
 regular Hecke element. Suppose `tr ξ(y⁻¹) = ∑ i, w P i` whenever the characteristic polynomial `P`
@@ -577,11 +577,11 @@ of `y` is separable. Then the trace of `a` on definite forms is the sum, over al
 of the definite terms `countTerm False a w` (the flag `False` selects definite frames). On the orbit
 of `(x_j K, y⁻¹, μ)` this term is `heckeCosetFn a (x_j⁻¹ y x_j) * w (y⁻¹).charpoly μ`
 (`countTerm_orbit`). -/
-lemma trace_definiteForms_eq_finsum_countTerm (hN : IsNeat n 𝔑) {a : heckeAlgebra n ℂ 𝔑}
+lemma trace_definiteForm_eq_finsum_countTerm (hN : IsNeat n 𝔑) {a : heckeAlgebra n ℂ 𝔑}
     {w : Polynomial E → n → ℂ} (ha : IsRegularHecke a)
     (hw : ∀ y : GL n E, y.val.charpoly.Separable →
       (ξ y⁻¹).trace ℂ W = ∑ i : n, w y.val.charpoly i) :
-    (definiteForms.rep 𝔑 ξ a).trace ℂ (definiteForms 𝔑 ξ) =
+    (DefiniteForm.rep 𝔑 ξ a).trace ℂ (DefiniteForm 𝔑 ξ) =
       ∑ᶠ c : MulAction.orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n),
         countTerm False a w c := by
   -- Only the orbits of the triples `(x_j K, y⁻¹, μ)` count, and these orbits are distinct.
@@ -601,7 +601,7 @@ lemma trace_definiteForms_eq_finsum_countTerm (hN : IsNeat n 𝔑) {a : heckeAlg
     · have h_separable : (y⁻¹).val.charpoly.Separable :=
         ha (x := j.frame) (by simpa only [invAutInFrame, inv_inv] using h_coeff)
       rw [← hw y⁻¹ h_separable, inv_inv]
-  rw [trace_definiteForms_eq_finsum_definiteClass ξ hN a, h_orbits]
+  rw [trace_definiteForm_eq_finsum_definiteClass ξ hN a, h_orbits]
   simp_rw [h_term]
 
 end New.Variety

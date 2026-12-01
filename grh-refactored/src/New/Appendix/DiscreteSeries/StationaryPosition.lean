@@ -584,13 +584,13 @@ lemma IsSteep.isPosition [DecidableEq X]
     obtain ⟨x | j, rfl⟩ := e'.surjective j
     · rw [hl.conjTranspose_mul_signMatrix_mul_apply]
       obtain ⟨x' | j', rfl⟩ := e'.surjective j' <;>
-        simp [positionIsometry_apply_inl, positionIsometry_apply_inl_inr, signMatrix,
+        simp [positionIsometry_apply_inl, positionIsometry_apply_inl_inr,
           diagonal_apply, h_pos, eq_comm]
     · obtain ⟨x' | j', rfl⟩ := e'.surjective j'
       · rw [hl.conjTranspose_mul_signMatrix_mul_apply]
-        simp [positionIsometry_apply_inl, positionIsometry_apply_inl_inr, signMatrix]
+        simp [positionIsometry_apply_inl, positionIsometry_apply_inl_inr]
       · rw [hl.gram_positionIsometry_inr h hL]
-        simp [signMatrix, diagonal_apply, h_alt]
+        simp [diagonal_apply, h_alt]
   orthogonal := by
     ext j a
     obtain ⟨x | j, rfl⟩ := e'.surjective j
@@ -647,8 +647,7 @@ weights of their lowest `K`-types vanish on `X` and be `μ` and `μ'` on the oth
 weights act as diagonal matrices. The columns `v₁, …, v_{d + 1}` of `positionVec` are the vectors
 `[t ^ a q]`, `a ≤ d`, extended by `0` on `X`, and `i₀ = positionIsometry e e' μ μ'` is `1` on `ℂ^X`
 and has multiples of the vectors `[q_j]` as its other columns. Then `μ i₀ = i₀ μ'` modulo the span
-of the `v_a`, as `μ [q_j] = μ' j [q_j] + v₁`.
-Rewritten from `exists_intDiagonal_mul_positionIsometry` to give the value explicitly. -/
+of the `v_a`, as `μ [q_j] = μ' j [q_j] + v₁`. -/
 noncomputable def positionWeightCorrection (e' : X ⊕ Fin L' ≃ m) (μ : Fin L → ℝ) (μ' : Fin L' → ℝ) (d : ℕ) :
     Matrix (Fin (d + 1)) m ℂ :=
   of fun a j ↦ if a = 0 then
@@ -725,8 +724,7 @@ signs are `+, -, …` and `μ` decreases strictly in `[-3 B, -B]`. Let the weigh
 the other `L'` coordinates, where the signs are `+, -, …`. Let `B' ≥ 0` and `L = L' + 2 d + 1`. Then
 there is a stationary position `(v, i₀)` with `j₀ = d + 1` vectors. Moreover `v_{j₀}` has the norm
 `(-1) ^ L'`, and the entries of the `v_j`, of `i₀` and of `μ ^ a v₁` for `a ≤ 2 d` have modulus at
-most `(3 B + B') ^ L`.
-Rewritten from `IsSteep.exists_isStationary` for the two explicit matrices. -/
+most `(3 B + B') ^ L`. -/
 theorem IsSteep.stationaryMatrices_spec {l : HCParam ε} {k : HCParam η} {L L' d : ℕ}
     {e : X ⊕ Fin L ≃ n} {e' : X ⊕ Fin L' ≃ m} {B B' : ℝ} (hl : IsSteep l B e) (hB : 1 ≤ B)
     (hL : L = L' + 2 * d + 1) (hX_sign : ∀ x : X, η (e' (Sum.inl x)) = 1)

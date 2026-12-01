@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Lib.LocalGL.Green.CuspidalFunctions
 public import Lib.LocalGL.Shintani.CosetRootChoice
 

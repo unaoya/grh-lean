@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.SelmerConditions.TameSelmerCocycles
 public import Lib.ClassField.GreenbergWiles.SelmerLevels
 public import Lib.General.NumberTheory.CoefficientRings
 public import New.Congruences.Selmer.AuxiliaryPrimes
@@ -572,8 +572,7 @@ lemma cocycle_eq_zero_of_sahGroup {z : Gal(Ω/E) → n → B}
 
 end Cocycles
 
-/-- The commutator with `γ_*` takes a unit coordinate to a unit coordinate at the same index.
-Rewritten from `exists_mem_sahGroup_isUnit_apply`. -/
+/-- The commutator with `γ_*` takes a unit coordinate to a unit coordinate at the same index. -/
 lemma commutator_γ_isUnit_apply {T : SelmerDatum ℓ S₀ g₀ O n} {a : O}
     {z : Gal(Ω/E) → n → QuotSpan a}
     (hz : ∀ g h : Gal(Ω/E), z (g * h) = z g + T.ρ g • z h) (hγ : z T.γ = 0)

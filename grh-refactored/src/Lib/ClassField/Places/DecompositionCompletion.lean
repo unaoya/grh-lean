@@ -340,15 +340,13 @@ lemma isPlaceOver_placeOfEmb :
     IsPlaceOver ((intQpBar p).comap j) (placeOfEmb (j.comp (algebraMap K Ω))) := by
   simp [IsPlaceOver, comap_apply_lt_one_iff]
 
-/-- Precompose a p-adic embedding with the inverse of the specified Galois automorphism.
-Rewritten from `New.exists_comap_intQpBar_eq`. -/
+/-- Precompose a p-adic embedding with the inverse of the specified Galois automorphism. -/
 noncomputable def padicEmbeddingTwist (ι : Ω →+* PadicAlgCl p) (g : Gal(Ω/ℚ)) :
     Ω →+* PadicAlgCl p :=
   ι.comp (toRingHom Gal(Ω/ℚ) Ω g⁻¹)
 
 open Pointwise in
-/-- The twisted embedding induces the corresponding translate of the original place.
-Rewritten from `New.exists_comap_intQpBar_eq`. -/
+/-- The twisted embedding induces the corresponding translate of the original place. -/
 lemma padicEmbeddingTwist_comap (ι : Ω →+* PadicAlgCl p) (g : Gal(Ω/ℚ)) :
     (intQpBar p).comap (padicEmbeddingTwist ι g) = g • (intQpBar p).comap ι :=
   (ValuationSubring.comap_comap _ _ _).symm.trans smul_eq_comap.symm
@@ -441,13 +439,11 @@ lemma IsPadicAt.isUniformiser_iff {π : LocField v} (h_at : IsPadicAt v p A j) :
   isUniformiser_iff_of_isEquiv ((isEquiv_iff_valuationSubring _ _).mpr h_at.valRingBelow_eq)
     ⟨(uniformizer v).val, v_uniformizer v⟩
 
-/-- The prime below a finite place is the least prime factor of its ideal norm.
-Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+/-- The prime below a finite place is the least prime factor of its ideal norm. -/
 noncomputable def residuePrimeOfPlace {K : Type*} [Field K] [NumberField K] (v : FinPlace K) : ℕ :=
   v.asIdeal.absNorm.minFac
 
-/-- The residue prime is prime and its image belongs to the ideal of the place.
-Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+/-- The residue prime is prime and its image belongs to the ideal of the place. -/
 lemma residuePrimeOfPlace_spec {F : Type*} [Field F] [NumberField F] (v : FinPlace F) :
     (residuePrimeOfPlace v).Prime ∧
       (residuePrimeOfPlace v : NumberField.RingOfIntegers F) ∈ v.asIdeal := by
@@ -456,15 +452,13 @@ lemma residuePrimeOfPlace_spec {F : Type*} [Field F] [NumberField F] (v : FinPla
     rw [residuePrimeOfPlace, h_norm, hq.pow_minFac hn.ne']
   exact h_eq.symm ▸ ⟨hq, hq_mem⟩
 
-/-- Extend the restriction of the embedding to the specified completion.
-Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+/-- Extend the restriction of the embedding to the specified completion. -/
 noncomputable def completionRingHomOfEmbedding (j : Ω →+* PadicAlgCl p)
     (h_place : placeOfEmb (j.comp (algebraMap K Ω)) = v) : LocField v →+* PadicAlgCl p :=
   h_place ▸ placeOfEmbExtension (j.comp (algebraMap K Ω))
 
 omit a in
-/-- The completed embedding satisfies the local Galois and valuation properties.
-Rewritten from `New.IsPlaceOver.exists_isCompletionEmb`. -/
+/-- The completed embedding satisfies the local Galois and valuation properties. -/
 lemma nonempty_isCompletionEmb_of_embedding (j : Ω →+* PadicAlgCl p)
     (h_place : placeOfEmb (j.comp (algebraMap K Ω)) = v) (h_induced : (intQpBar p).comap j = A) :
     Nonempty (IsCompletionEmb (a := (completionRingHomOfEmbedding j h_place).toAlgebra) v p Γ A j) := by
@@ -776,8 +770,7 @@ lemma ordRat_smul (h : IsPlaceOver A v) (g : Γ) (x : DiscreteUnits Ω) :
   simpa [pos, ← den_mul_eq_num] using h_int
 
 /-- Let A lie over v. If x in Ωˣ is fixed by every element of the inertia group of A, then the
-order of x at A, normalised on K, equals its numerator.
-Rewritten from `New.IsPlaceOver.exists_ordRat_eq_intCast`. -/
+order of x at A, normalised on K, equals its numerator. -/
 lemma ordRat_eq_num (h : IsPlaceOver A v) {x : DiscreteUnits Ω}
     (hx : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) :
     ordRat K A x = ((ordRat K A x).num : ℚ) := by

@@ -173,14 +173,14 @@ abbrev lastLevel (ϑ : D.TameChar) : Subgroup (Gf D.E (D.Y D.m)) :=
 
 /-- The composite of the first j theta lifts along Y₀, …, Y_j for the twist ϑ, from forms of
 principal level at the chosen places on Y₀ to forms on Y_j. -/
-def lowerChainUpTo (ϑ : D.TameChar) (j : ℕ) : D.principalForms (D.spaceY 0) →ₗ[ℂ] D.FormY j :=
-  compUpTo (liftY ϑ) j ∘ₗ (D.principalForms (D.spaceY 0)).subtype
+def lowerChainUpTo (ϑ : D.TameChar) (j : ℕ) : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.FormY j :=
+  compUpTo (liftY ϑ) j ∘ₗ (D.PrincipalForm (D.spaceY 0)).subtype
 
 /-- The map ι_μ for the twist ϑ: the composite of the m lifts from forms of principal level at the
 chosen places on Y₀ to forms on Y_m, read as algebraic forms of weight λ°. The subscript μ stands
 for the characters μ_j⁰ϑ^j = `D.chainChar ϑ j` (1 ≤ j ≤ m) of the lifts. -/
 def lowerChain (ϑ : D.TameChar) :
-    D.principalForms (D.spaceY 0) →ₗ[ℂ] AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
+    D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
   (toAlgForm (D.spaceY D.m) D.isHCParam_paramY).toLinearMap ∘ₗ lowerChainUpTo ϑ D.m
 
 /-- The determinants of the diagonal blocks of the upper left corner of a matrix on `j + 2` blocks
@@ -245,7 +245,7 @@ product over the level places and `l < j` of the tame character `chainTamePart �
 at the determinant of the diagonal block `l + 1` of `g`. -/
 lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} (hj : j ≤ D.m)
     (s : D.chosenGL)
-    (y : D.principalForms (D.spaceY 0)) (k : stdLevel D.E (D.Y j)) (g : LevelReductionsY ϑ j)
+    (y : D.PrincipalForm (D.spaceY 0)) (k : stdLevel D.E (D.Y j)) (g : LevelReductionsY ϑ j)
     (hk : stdLevel.reduceFamily (D.levelPlaces ϑ).placeAt k = g)
     (h_tri : ∀ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
       (g x).val.BlockTriangular (blockNumber j))
@@ -324,7 +324,7 @@ are block upper triangular at every w and have block 0 equal to s ∈ 𝖦 at th
 k·ι_μ(y) = c · ι_μ(s·y), where c is the product over all w and all l < m of the tame character
 `chainTamePart ϑ l` of lift l + 1 at w, evaluated on the determinant of the diagonal block l + 1 of
 g_w. -/
-lemma algFormRep_lowerChain (ϑ : D.TameChar) (s : D.chosenGL) (y : D.principalForms (D.spaceY 0))
+lemma algFormRep_lowerChain (ϑ : D.TameChar) (s : D.chosenGL) (y : D.PrincipalForm (D.spaceY 0))
     (k : stdLevel D.E (D.Y D.m)) (g : LevelReductionsY ϑ D.m)
     (hk : stdLevel.reduceFamily (D.levelPlaces ϑ).placeAt k = g)
     (h_tri : ∀ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
@@ -373,7 +373,7 @@ and are block upper triangular modulo the places of Q. Such a k multiplies the a
 ι_μ(y) = `lowerChain ϑ y` by the value of `lastLevelChar ϑ` at the reductions (k_w) of k: the
 product, over these places w and over l < m, of the tame character `chainTamePart ϑ l` of lift l + 1
 at w, evaluated on the determinant of the diagonal block l + 1 of k_w. -/
-lemma lowerChain_mem_levelSpace (ϑ : D.TameChar) (y : D.principalForms (D.spaceY 0)) :
+lemma lowerChain_mem_levelSpace (ϑ : D.TameChar) (y : D.PrincipalForm (D.spaceY 0)) :
     lowerChain ϑ y ∈ levelSpace (algFormRep D.columnsY (D.lastEntry D.m))
       (lastLevel ϑ)
       ((lastLevelChar ϑ).comp (levelOf.reduction (D.levelPlaces ϑ).placeAt
@@ -405,10 +405,23 @@ lemma lowerChain_mem_levelSpace (ϑ : D.TameChar) (y : D.principalForms (D.space
 /-- The map ι_μ with its target restricted to the space of algebraic forms on Y_m with level J_m
 (`New.Data.lastLevel`) and the character `New.Data.lastLevelChar`. -/
 def lowerChainAtLevel (ϑ : D.TameChar) :
-    D.principalForms (D.spaceY 0) →ₗ[ℂ]
+    D.PrincipalForm (D.spaceY 0) →ₗ[ℂ]
       LevelForm (D.levelPlaces ϑ) (lastResidueLevel ϑ) (lastLevelChar ϑ) D.columnsY
         (D.lastEntry D.m) :=
   (lowerChain ϑ).codRestrict _ (lowerChain_mem_levelSpace ϑ)
+
+/-- Forgetting the level and its character in the algebraic lift gives the unrestricted lift. -/
+lemma coe_lowerChainAtLevel_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    (z : ↥(D.PrincipalForm (D.spaceY 0))) :
+    ((lowerChainAtLevel ϑ z).val : AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m)) =
+      lowerChain ϑ z := rfl
+
+/-- Reading the level-valued algebraic lift as a function gives the analytic lift on `Y_m`. -/
+lemma ofAlgForm_lowerChainAtLevel (ϑ : D.TameChar) (y : D.PrincipalForm (D.spaceY 0)) :
+    ofAlgForm (D.paramY D.m) (D.signsY D.m) (D.lowerChainAtLevel ϑ y).val =
+      D.lowerChainUpTo ϑ D.m y := by
+  rw [coe_lowerChainAtLevel_apply]
+  exact Space.ofAlgForm_toAlgForm D.isHCParam_paramY (D.lowerChainUpTo ϑ D.m y)
 
 /-- For s in 𝖦, a chosen element of K₀ on Y_m reducing to diag(s, 1) at the chosen places above p₀,
 p₁ and to 1 at Q. -/
@@ -421,7 +434,7 @@ characters μ_j⁰ϑ^j commutes with the group 𝖦 = `D.chosenGL`: for s in �
 level on Y₀, ι_μ(s·y) is the right translate of ι_μ(y) by `firstBlockLift ϑ s`, an element of K₀ on
 Y_m that reduces to diag(s, 1) at the chosen places and to 1 at Q. -/
 lemma lowerChain_principalRep (ϑ : D.TameChar) (s : D.chosenGL)
-    (y : D.principalForms (D.spaceY 0)) :
+    (y : D.PrincipalForm (D.spaceY 0)) :
     lowerChain ϑ (D.principalRep (D.spaceY 0) s y) =
       algFormRep D.columnsY (D.lastEntry D.m) (firstBlockLift ϑ s) (lowerChain ϑ y) := by
   -- Apply `algFormRep_lowerChain` to `g = diag (s, 1)`, whose diagonal blocks after the first are

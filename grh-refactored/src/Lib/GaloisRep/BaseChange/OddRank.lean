@@ -279,13 +279,13 @@ base change of `f` with empty exceptional set (`New.IsWeakBaseChange`). -/
 lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
     [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
     {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
-    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :
-    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
+    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (hf_ne : f ≠ 0) :
+    ∃ (F : (stdSpace E' n).AlgebraicForm κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
       IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val := by
   classical
   -- This is the transfer for trivial local data, whose only operator is the identity; its trace
   -- on a space containing `f ≠ 0` is not zero.
-  let π : Representation ℂ Unit ((stdSpace E n).forms κ) :=
+  let π : Representation ℂ Unit ((stdSpace E n).AlgebraicForm κ) :=
     localFormTranslation κ (1 : Unit →* Gf E n)
   have h_id : heckeFun π ⊤ 1 = 1 := by
     have : Unique (Unit ⧸ (⊤ : Subgroup Unit)) := .mk' _
@@ -459,7 +459,7 @@ lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso 
     exists_isStep_hasQuadSubfield E (n T) NeZero.out
   choose χ D D_subfield h_step h_gen h_spl h_loc using exists_step
   -- `F T` is an eigenform over step `T`, with polynomials `P' T`: a weak base change of `f`.
-  have exists_form (T : ℕ) : ∃ (F : (stdSpace (stepField (χ T)) (Fin a)).forms κ.baseChange)
+  have exists_form (T : ℕ) : ∃ (F : (stdSpace (stepField (χ T)) (Fin a)).AlgebraicForm κ.baseChange)
       (P' : FinPlace (stepField (χ T)) → Polynomial ℂ),
       IsEigenform F.val P' ∧ IsWeakBaseChange (ideleChar (χ T)) ∅ f F.val :=
     exists_weak_baseChange (h_step T) hf he.1

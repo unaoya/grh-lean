@@ -9,7 +9,7 @@ public import New.UpperBound.Objects.Rows
 
 This file compares three modules of source forms, `𝒜_ι`, `𝒜^L` and `𝒜^∨`, with values integral
 for the standard lattice, for `L_0` and for `L_0^∨` at `Σ_N`. These are
-`integralFormsAt D.SourceForm d` for `d = 1`, `diagPointN 0` and `dualPointN 0`. The comparison
+`IntegralFormAt D.SourceForm d` for `d = 1`, `diagPointN 0` and `dualPointN 0`. The comparison
 shows that `𝒜' ∩ 𝒜_ι` has colength at most `m f b D_X` in `𝒜_ι`, where `D_X` is the dimension of
 the space of source forms. It bounds a colength by a mean degree. The case of monomials, which is
 not used later, comes first as a model.
@@ -22,7 +22,7 @@ Notions from other files:
 * `New.Data.nonInducedPlaces`: the set `Σ_N` of the conjugates of the places above `N` that `ιₚ`
   induces.
 * `New.Data.diagPointN`: the point `δ_j`, which takes the standard lattice at `Σ_N` to `L_j`.
-* `New.Data.upIntegralForms`: the module `𝒜'`, the preimage of `𝒜^L` under `Up ^ (m / 2)`.
+* `New.Data.UpIntegralForm`: the module `𝒜'`, the preimage of `𝒜^L` under `Up ^ (m / 2)`.
 -/
 
 @[expose] public section
@@ -87,8 +87,8 @@ variable [PadicPlace D.N]
 /-- `𝒜_ι ⊆ 𝒜^∨`, with `𝒜_ι` and `𝒜^∨` the source forms integral at `1` and at `D.dualPointN 0`. A
 source form `φ` is integral at `d` if the coordinates of `(g * d)⁻¹ φ g` are `N`-integral for all
 `g`. -/
-lemma integralFormsAt_one_le :
-    integralFormsAt D.SourceForm 1 ≤ integralFormsAt D.SourceForm (D.dualPointN 0) := by
+lemma integralFormAt_one_le :
+    IntegralFormAt D.SourceForm 1 ≤ IntegralFormAt D.SourceForm (D.dualPointN 0) := by
   classical
   -- The inverse of `δ_0^∨` acts at each `τ` by an integral matrix, and the weight is polynomial.
   refine fun φ ⟨h_source, (h_integral : GaugeLe 1 1 φ)⟩ ↦ ⟨h_source, fun g ↦ ?_⟩
@@ -125,9 +125,9 @@ lemma exists_mul_dualPointN_mem_integralAbove (c : Gf D.E (D.X 0)) :
 /-- Let `𝒜^L` and `𝒜^∨` be the modules of source forms `φ` integral at `δ_0 = D.diagPointN 0` and at
 `δ_0^∨ = D.dualPointN 0`. The colength (`ColengthDvd`) of `𝒜^L` in `𝒜^∨` divides `N ^ l`, with
 `l = D.sumDegreeOf (.inr ())` the sum of the degrees in the last variable. -/
-lemma colengthDvd_integralFormsAt_diagPointN :
-    ColengthDvd (integralFormsAt D.SourceForm (D.dualPointN 0))
-      (integralFormsAt D.SourceForm (D.diagPointN 0)) (D.N ^ D.sumDegreeOf (.inr ())) := by
+lemma colengthDvd_integralFormAt_diagPointN :
+    ColengthDvd (IntegralFormAt D.SourceForm (D.dualPointN 0))
+      (IntegralFormAt D.SourceForm (D.diagPointN 0)) (D.N ^ D.sumDegreeOf (.inr ())) := by
   classical
   -- Evaluate at class representatives `r c` adapted to both points. A form lies in `𝒜^L` if each
   -- coordinate is divisible by `N` to its degree in the last variable.
@@ -188,9 +188,9 @@ seal Finset.univ in
 /-- The operator `Up = upOperator (D.formRepAtN 0)`, a sum of right translates with roots of unity
 as coefficients (see `upOperator_mem_sourceForm`), maps `𝒜^L`, the source forms integral at
 `D.diagPointN 0`, to `𝒜^∨`, those integral at `D.dualPointN 0`. -/
-lemma upOperator_mem_integralFormsAt {φ : D.FormX 0}
-    (hφ : φ ∈ integralFormsAt D.SourceForm (D.diagPointN 0)) :
-    upOperator (D.formRepAtN 0) φ ∈ integralFormsAt D.SourceForm (D.dualPointN 0) := by
+lemma upOperator_mem_integralFormAt {φ : D.FormX 0}
+    (hφ : φ ∈ IntegralFormAt D.SourceForm (D.diagPointN 0)) :
+    upOperator (D.formRepAtN 0) φ ∈ IntegralFormAt D.SourceForm (D.dualPointN 0) := by
   classical
   obtain ⟨h_source, h_integral⟩ := hφ
   refine ⟨D.upOperator_mem_sourceForm h_source, fun g ↦ ?_⟩
@@ -217,8 +217,8 @@ translates described at `upOperator_mem_sourceForm`. Let `l = D.sumDegreeOf (.in
 degree in the last variable of `X_0`. Then the index (`ColengthDvd`) in `𝒜_ι` of the preimage of
 `𝒜^L` under `Up ^ i` divides `N ^ (l (i + 1))`. -/
 lemma colengthDvd_comap_upOperator_pow (i : ℕ) :
-    ColengthDvd (integralFormsAt D.SourceForm 1)
-      ((integralFormsAt D.SourceForm (D.diagPointN 0)).comap
+    ColengthDvd (IntegralFormAt D.SourceForm 1)
+      ((IntegralFormAt D.SourceForm (D.diagPointN 0)).comap
         ((upOperator (D.formRepAtN 0) ^ i).restrictScalars embValRing))
       (D.N ^ (D.sumDegreeOf (.inr ()) * (i + 1))) := by
   -- The colength `l` is paid once from `𝒜_ι ⊆ 𝒜^∨` to `𝒜^L`, and once for each factor `Up`: the
@@ -226,19 +226,19 @@ lemma colengthDvd_comap_upOperator_pow (i : ℕ) :
   induction i with
   | zero =>
     rw [zero_add, mul_one]
-    exact D.colengthDvd_integralFormsAt_diagPointN.comap .id D.integralFormsAt_one_le
+    exact D.colengthDvd_integralFormAt_diagPointN.comap .id D.integralFormAt_one_le
       fun φ _ hφ ↦ by simpa using hφ
   | succ i ih =>
     rw [mul_add_one, pow_add (D.N : embValRing)]
-    refine ih.trans (D.colengthDvd_integralFormsAt_diagPointN.comap _ (fun φ hφ ↦ ?_) fun _ _ h ↦ h)
-    simpa [pow_succ'] using D.upOperator_mem_integralFormsAt hφ
+    refine ih.trans (D.colengthDvd_integralFormAt_diagPointN.comap _ (fun φ hφ ↦ ?_) fun _ _ h ↦ h)
+    simpa [pow_succ'] using D.upOperator_mem_integralFormAt hφ
 
 /-- Exponent obtained by iterating the upward operator through the tower.
 Rewritten to give the construction explicitly. -/
 def upIntegralExponent := D.sumDegreeOf (.inr ()) * (D.ϱ + 1 + 1)
 
 /-- **The prime `N`, colength.** Let `𝒜_ι` be the module of source forms with `N`-integral values
-for the standard lattice, and `𝒜' = D.upIntegralForms` the module of forms `φ` on `X_0` such that
+for the standard lattice, and `𝒜' = D.UpIntegralForm` the module of forms `φ` on `X_0` such that
 `Up ^ (m / 2) φ` is a source form integral at `D.diagPointN 0`, with
 `Up = upOperator (D.formRepAtN 0)`. There is `e ≤ m f b D_X` such that every finite family in `𝒜_ι`
 is carried into `𝒜'` by a square matrix whose determinant divides `N ^ e`. Here `m = D.m` is the
@@ -249,7 +249,7 @@ Rewritten using the explicit construction. -/
 lemma upIntegralExponent_spec :
     let e := D.upIntegralExponent
     e ≤ D.m * D.f * D.b * Module.finrank ℂ D.SourceForm ∧
-      ColengthDvd (integralFormsAt D.SourceForm 1) D.upIntegralForms (D.N ^ e) := by
+      ColengthDvd (IntegralFormAt D.SourceForm 1) D.UpIntegralForm (D.N ^ e) := by
   let l : ℕ := D.sumDegreeOf (.inr ())
   dsimp only [upIntegralExponent]
   refine ⟨?_, D.colengthDvd_comap_upOperator_pow (D.ϱ + 1)⟩

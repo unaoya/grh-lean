@@ -110,16 +110,14 @@ lemma GL.sign_mul_det_complementary_minor {R m a b : Type*} [CommRing R] [Fintyp
   rw [h_det, hB, hM, ← mul_assoc, ← mul_assoc, ← Int.cast_mul, Int.units_coe_mul_self, Int.cast_one,
     one_mul]
 
-/-- Put a family of square matrices in the enumerated columns of an array.
-Rewritten from `New.GL.exists_squarePart_eq`. -/
+/-- Put a family of square matrices in the enumerated columns of an array. -/
 noncomputable def GL.arrayOfSquarePart {R : Type} [CommRing R]
     (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) : (Σ τ : Φ, n τ) × ℕ → R :=
   fun ⟨⟨τ, b⟩, t⟩ ↦ ∑ a with e τ a = t, A τ b a
 
 omit [Fintype Φ] in
-/-- The square part of the array constructed from a family of matrices is that family.
-Rewritten from `New.GL.exists_squarePart_eq`. -/
+/-- The square part of the array constructed from a family of matrices is that family. -/
 lemma GL.squarePart_arrayOfSquarePart {R : Type} [CommRing R]
     (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
     squarePart e (arrayOfSquarePart e A) = A := by
@@ -203,15 +201,13 @@ noncomputable def complementaryMinorRowEquiv {N a b : ℕ} (hab : a + b = N)
     rw [← Set.range_eq_univ, Set.Sum.elim_range, range_columnComplement, Set.union_compl_self]
   ⟨f, Fintype.bijInv h_bij, Fintype.leftInverse_bijInv h_bij, Fintype.rightInverse_bijInv h_bij⟩
 
-/-- The sign of the permutation between the split column and row orders in Jacobi's formula.
-Rewritten from `New.GL.exists_sign_minor_columnComplement`. -/
+/-- The sign of the permutation between the split column and row orders in Jacobi's formula. -/
 noncomputable def GL.columnComplementSign {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
     (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a) : ℤˣ :=
   Equiv.Perm.sign ((complementaryMinorColumnEquiv hab e).symm.trans
     ((complementaryMinorRowEquiv hab I).trans pos.symm))
 
-/-- Jacobi's identity with the sign of the two numberings and the given row sequence.
-Rewritten from `New.GL.exists_sign_minor_columnComplement`. -/
+/-- Jacobi's identity with the sign of the two numberings and the given row sequence. -/
 lemma GL.columnComplementSign_spec {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
     (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a)
     {R : Type} [CommRing R] {A : Matrix m m R} (hA : IsUnit A.det) :
@@ -286,8 +282,7 @@ lemma fillingComplement_bijective
   · exact Fintype.card_le_of_injective _ (h_injective hκ)
   · exact Fintype.card_le_of_injective _ (h_injective fun τ ↦ complementary_columns_symm (hκ τ))
 
-/-- The integer Hodge star on column fillings, given by the column complements and their signs.
-Rewritten from `New.GL.exists_star_matrix`. -/
+/-- The integer Hodge star on column fillings, given by the column complements and their signs. -/
 noncomputable def GL.hodgeStarMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     Matrix (ColumnFilling n κ) (ColumnFilling n κ') ℤ :=
@@ -297,8 +292,7 @@ noncomputable def GL.hodgeStarMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ
         min 1 (h : ℕ) : ℤˣ) : ℤ) else 0
 
 /-- The Hodge star is an isometry and transforms the tensors of the inverse transpose by the
-determinant factor.
-Rewritten from `New.GL.exists_star_matrix`. -/
+determinant factor. -/
 lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : ∀ (τ : Φ) (a : n τ), e' τ a = (e τ a).rev)
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
@@ -368,8 +362,7 @@ lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
       simp [fillingMatrixOver_mulVec_weylEval, _root_.mul_pow, h_empty, prod_mul_distrib, ← pow_mul,
         prod_pow_eq_pow_sum, diagramWeight_zero_eq_sum_min_mul, h_filling]
 
-/-- Apply the Hodge star on tensors, followed by the integral left inverse of the Weyl embedding.
-Rewritten from `New.GL.exists_int_duality_matrix`. -/
+/-- Apply the Hodge star on tensors, followed by the integral left inverse of the Weyl embedding. -/
 noncomputable def GL.dualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ') ℤ :=
@@ -380,8 +373,7 @@ the enumeration `e` of the rows reversed. The Hodge star matrix `P` on tensors s
 and restricts to `J = dualityMatrix e hκ` along the embeddings `New.fillingMatrix`. Over any
 commutative ring and for every invertible `g`, `J S_κ'(g) ev_e = ∏_τ det (g_τ)^(λ_τ) S_κ(g⁻¹ᵀ) ev_{e'}`. Here `S` is
 `New.schur`, `ev_e` is the evaluation vector at the frame `permArray e`, and `λ_τ` is the value at
-`(τ, 0)` of the weight of the diagram `κ`.
-Rewritten from `New.GL.exists_int_duality_matrix`. -/
+`(τ, 0)` of the weight of the diagram `κ`. -/
 lemma GL.dualityMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : ∀ (τ : Φ) (a : n τ), e' τ a = (e τ a).rev)
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
@@ -450,7 +442,7 @@ structure GL.IsDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
       J.map (Int.cast : ℤ → R) * weylRep κ' (fun τ : Φ ↦ -(∑ h ∈ Ico 1 (rankAt n τ), κ τ h : ℕ)) g
 
 /-- The inverse duality matrix is the same construction with the diagrams exchanged and the
-enumeration reversed. Rewritten from `New.GL.IsDualIsometry.exists_inv`. -/
+enumeration reversed. -/
 noncomputable def GL.inverseDualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     Matrix (WeylIndexFamily n κ') (WeylIndexFamily n κ) ℤ :=
@@ -460,8 +452,7 @@ noncomputable def GL.inverseDualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt
 enumeration `e` of the rows, `J = dualityMatrix e hκ` has the properties `New.GL.IsDualIsometry`.
 It is unimodular and isometric for the Gram matrices, sends the evaluation vector at the frame `e` to that at the reversed frame,
 and intertwines `g` with its inverse transpose up to a power of the determinant. This is the
-description of the dual of a Weyl module by the Hodge star in each column.
-Rewritten from `New.exists_isDualIsometry`. -/
+description of the dual of a Weyl module by the Hodge star in each column. -/
 lemma GL.dualityMatrix_isometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     let J := GL.dualityMatrix e hκ
@@ -996,7 +987,7 @@ lemma weylNormSq_cartanProduct (hkp : HasColumnsBelow n N kp) (hkm : HasColumnsB
       weylNormSq (schur κ (fun _ : Φ ↦ inclMatrix ℂ f) *ᵥ v) = weylNormSq v := by
     have h_incl : (inclMatrix ℂ f)ᴴ * inclMatrix ℂ f = 1 := by
       ext i j
-      simp [inclMatrix, mul_apply, Matrix.one_apply, hf.eq_iff, eq_comm]
+      simp [mul_apply, Matrix.one_apply, hf.eq_iff, eq_comm]
     simp [weylNormSq, star_mulVec_dotProduct, schur_conjTranspose_weylGram_schur hκ.fitsRanks,
       hκ.schurDetExp_eq_zero, h_incl, schur_one]
   calc weylNormSq c
@@ -1129,8 +1120,7 @@ structure IsDualPairing (A : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ) : Pr
       ∀ u : WeylIndex n κ' → ℂ, u ⬝ᵥ A.map (↑) *ᵥ v = gramForm v' u
 
 /-- The normalized pairing matrix is the Gram matrix of the dual diagram times the integral
-duality matrix at the decreasing numbering of the Harish-Chandra parameter.
-Rewritten from `New.exists_isDualPairing_of_isHCParam`. -/
+duality matrix at the decreasing numbering of the Harish-Chandra parameter. -/
 noncomputable def dualPairingMatrix [Nonempty n] (hl : IsHCParam κ e l)
     (hl_neg : IsHCParam κ' e' (-l)) : Matrix (WeylIndex n κ') (WeylIndex n κ) ℤ :=
   weylGram (fun _ ↦ n) κ' *
@@ -1142,8 +1132,7 @@ sense of `New.IsHCParam`: at each place the entries are distinct values of `hcPa
 positions `< card n`. Then `A = dualPairingMatrix hl hl_neg` makes `v' ⬝ᵥ A *ᵥ v` a duality between
 the weights `(κ', e')` and `(κ, e)`, normalised at the highest vector of `l` (`New.IsDualPairing`). It
 does so invariantly, computing `New.ofAlgForm` at `-l`, invertibly up to the hook number, and
-isometrically.
-Rewritten from `New.exists_isDualPairing_of_isHCParam`. -/
+isometrically. -/
 lemma dualPairingMatrix_spec [Nonempty n] (hl : IsHCParam κ e l)
     (hl_neg : IsHCParam κ' e' (-l)) :
     IsDualPairing κ κ' e e' l (dualPairingMatrix hl hl_neg) := by

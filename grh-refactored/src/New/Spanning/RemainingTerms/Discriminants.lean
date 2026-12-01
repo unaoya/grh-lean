@@ -205,13 +205,11 @@ lemma colLattice_mul (B : Matrix l m A) (C : Matrix m n A) :
     colLattice R (B * C) = (colLattice R C).map (B.mulVecLin.restrictScalars R) := by
   rw [colLattice, colLattice, ← Submodule.map_comp, mulVecLin_mul, LinearMap.restrictScalars_comp]
 
-/-- Coordinates in a column lattice whose generating matrix admits a left inverse.
-Rewritten from `New.Filling.exists_isIntMatrix_mul_eq`. -/
+/-- Coordinates in a column lattice whose generating matrix admits a left inverse. -/
 def columnCoordinates [Fintype l] (L : Matrix m l A) (C : Matrix l n A) : Matrix m n A :=
   L * C
 
-/-- The coordinates are integral when the target columns are in the generating column lattice.
-Rewritten from `New.Filling.exists_isIntMatrix_mul_eq`. -/
+/-- The coordinates are integral when the target columns are in the generating column lattice. -/
 lemma columnCoordinates_spec [Fintype l] {B : Matrix l m A} {C : Matrix l n A}
     {L : Matrix m l A} [DecidableEq m] (hL : L * B = 1)
     (h_le : colLattice R C ≤ colLattice R B) :
@@ -229,8 +227,7 @@ lemma columnCoordinates_spec [Fintype l] {B : Matrix l m A} {C : Matrix l n A}
     exact ⟨hv_int, hv⟩
   exact ⟨fun i j ↦ (h_coords j).1 i, ext_col fun j ↦ (h_coords j).2⟩
 
-/-- Inclusion of integral column lattices implies inclusion of the corresponding linear ranges.
-Rewritten from `New.Filling.exists_isIntMatrix_mul_eq`. -/
+/-- Inclusion of integral column lattices implies inclusion of the corresponding linear ranges. -/
 private lemma range_mulVecLin_le_of_colLattice_le {B : Matrix l m A} {C : Matrix l n A}
     (h_le : colLattice R C ≤ colLattice R B) :
     LinearMap.range C.mulVecLin ≤ LinearMap.range B.mulVecLin := by
@@ -251,8 +248,7 @@ lemma colLattice_mul_le (B : Matrix l m A) {U : Matrix m n A} (hU : IsIntMatrix 
 
 omit [Fintype m] in
 /-- Let `R` be a subring of a commutative ring `A`. The `R`-span `colLattice R B` of the columns of
-an `m × n` matrix `B` over `A` is the range of an `R`-linear map from `R ^ n` to `A ^ m`.
-Rewritten from `exists_range_eq_colLattice` to give the value explicitly. -/
+an `m × n` matrix `B` over `A` is the range of an `R`-linear map from `R ^ n` to `A ^ m`. -/
 noncomputable def columnLatticeMap (B : Matrix m n A) : (n → R) →ₗ[R] (m → A) :=
   B.mulVecLin.restrictScalars R ∘ₗ (Algebra.linearMap R A).compLeft n
 
@@ -270,16 +266,14 @@ lemma columnLatticeMap_spec (B : Matrix m n A) :
   change LinearMap.range (B.mulVecLin.restrictScalars R ∘ₗ coeVec) = _
   rw [LinearMap.range_comp, h_range, colLattice]
 
-/-- Take a square set of columns after clearing the right block of `(0 | Y)`.
-Rewritten from `New.IsValuationPair.exists_square_colLattice_eq`. -/
+/-- Take a square set of columns after clearing the right block of `(0 | Y)`. -/
 noncomputable def squareColLatticeMatrix [DecidableEq m] [DecidableEq n]
     (split : ValuationPairOps R) (rows : List (m ⊕ n)) (cols : List m) (Y : Matrix m n A) :
     Matrix m m A :=
   let X : Matrix m (m ⊕ n) A := fromCols 0 Y
   (X * (split.clearColsOfOrder rows cols X .inl).val).toCols₁
 
-/-- With exhaustive orders, the square matrix spans the same column lattice as `Y`.
-Rewritten from `New.IsValuationPair.exists_square_colLattice_eq`. -/
+/-- With exhaustive orders, the square matrix spans the same column lattice as `Y`. -/
 lemma squareColLatticeMatrix_spec [DecidableEq m] [DecidableEq n]
     (split : ValuationPairOps R) (rows : List (m ⊕ n)) (cols : List m)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup) (Y : Matrix m n A) :
@@ -339,10 +333,9 @@ def IsLatticeOfRank (r : ℕ) (L : Submodule (Ô E) (κ → 𝔸f E)) : Prop :=
   ∃ (x : Matrix κ (Fin r) E) (a : GL (Fin r) (𝔸f E)),
     HasLeftInv x ∧ colLattice (Ô E) (finAdeleMatrix x * a.1) = L
 
-/-- The discriminant of a rank-`r` lattice is the square root of the generalized index of its
-Gram determinant. Rewritten as the infimum of all presentation values. For a lattice this set
-is a singleton by invariance under integral change of basis, and for an empty set the real
-infimum is zero. -/
+/-- The discriminant is the infimum of the presentation values `√(genIndex (Bᴴ * B).det)` for
+rank-`r` presentations `B` of the lattice. The set of values is a singleton for a rank-`r` lattice
+by invariance under integral change of basis, and the infimum of the empty set is zero. -/
 def discriminant (r : ℕ) (L : Submodule (Ô E) (κ → 𝔸f E)) : ℝ :=
   sInf {d | ∃ (x : Matrix κ (Fin r) E) (a : GL (Fin r) (𝔸f E)),
     HasLeftInv x ∧ colLattice (Ô E) (finAdeleMatrix x * a.1) = L ∧
@@ -396,8 +389,7 @@ lemma genIndex_det_gram_eq_of_colLattice_eq {B C : Matrix κ (Fin r) (𝔸f E)} 
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. Let `x` be a matrix over `E` with a left inverse, `a` an invertible matrix over
 `𝔸f E`, and `B = finAdeleMatrix x * a`, with `x` read over `𝔸f E`. The discriminant of the
-`Ô E`-span of the columns of `B`, is `√(genIndex (Bᴴ * B).det)`. Rewritten by showing this
-presentation gives the least value, since all presentation values agree. -/
+`Ô E`-span of the columns of `B`, is `√(genIndex (Bᴴ * B).det)`. -/
 lemma discriminant_colLattice {x : Matrix κ (Fin r) E} (hx : HasLeftInv x) (a : GL (Fin r) (𝔸f E)) :
     discriminant r (colLattice (Ô E) (finAdeleMatrix x * a.1)) =
       √(genIndex ((finAdeleMatrix x * a.1)ᴴ * (finAdeleMatrix x * a.1)).det) := by
@@ -442,13 +434,13 @@ lemma IsLatticeOfRank.discriminant_pos {L : Submodule (Ô E) (κ → 𝔸f E)}
   exact Real.sqrt_pos.2 (mul_pos (genIndex_pos h_unit.unit) (pow_pos (genIndex_pos a.det) 2))
 
 omit [IsCMField E] [HasPrimitiveRoot5040 E] in
-/-- The quotient indexing the extra columns of a spanning matrix. Rewritten using
-the additive quotient by the original column lattice. -/
+/-- The extra columns are indexed by the additive quotient of `M` by `colLattice (Ô E) C`. -/
 abbrev ExtraColumnIndex {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
     (C : Matrix n n (𝔸f E)) :=
   M.toAddSubgroup ⧸ (colLattice (Ô E) C).toAddSubgroup.addSubgroupOf M.toAddSubgroup
 
-/-- Rewritten using the same quotient representatives as the column-lattice proof. -/
+/-- The column with index `q : ExtraColumnIndex M C` is the representative `q.out.val`
+ of the corresponding coset of `colLattice (Ô E) C` in `M`. -/
 noncomputable def extraColumns {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
     (C : Matrix n n (𝔸f E)) : Matrix n (ExtraColumnIndex M C) (𝔸f E) :=
   of fun i q ↦ q.out.val i
@@ -457,7 +449,7 @@ omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- Let `E` be a number field, `𝔸f E` its finite adeles and `Ô E` the integral ones. If an
 `Ô E`-submodule `M` of `(𝔸f E) ^ n` contains the `Ô E`-span `colLattice (Ô E) C` of the columns of
 `C` with finite index (`submoduleIndex` is not `0`), then `M` is spanned by the columns of `C` and
-the columns of `extraColumns M C`. Rewritten to specify the matrix of representatives. -/
+the columns of `extraColumns M C`. -/
 lemma colLattice_fromCols_extraColumns {n : Type} [Fintype n] {M : Submodule (Ô E) (n → 𝔸f E)}
     (C : Matrix n n (𝔸f E)) (h_le : colLattice (Ô E) C ≤ M)
     (h_index : submoduleIndex (colLattice (Ô E) C) M ≠ 0) :
@@ -518,8 +510,7 @@ lemma indexScalarMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
   exact ⟨hC_le, h_index'⟩
 
 open scoped Classical in
-/-- The Hermite basis matrix for an integral lattice of finite index.
-Rewritten from `New.Filling.exists_colLattice_eq_of_submoduleIndex_ne_zero`. -/
+/-- The Hermite basis matrix for an integral lattice of finite index. -/
 noncomputable def finiteIndexBasisMatrix {n : Type} [Fintype n] [DecidableEq n]
     {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
     (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) : Matrix n n (𝔸f E) :=
@@ -571,7 +562,7 @@ lemma colLattice_finiteIndexBasis {n : Type} [Fintype n] [DecidableEq n]
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. If an `Ô E`-submodule `M` of the module `intVectors (Ô E) n` of vectors in
 `(𝔸f E) ^ n` with entries in `Ô E` has finite index, then it has a basis: it is the `Ô E`-span
-`colLattice` of the columns of a matrix that is invertible over `𝔸f E`. Rewritten to use the explicit extra columns. -/
+`colLattice` of the columns of a matrix that is invertible over `𝔸f E`. -/
 lemma exists_colLattice_eq_of_submoduleIndex_ne_zero {n : Type} [Fintype n] [DecidableEq n]
     {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
     (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
@@ -866,8 +857,7 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul {L : Submodule (�
   refine ⟨W, A, rfl, hA_int, by rw [← hS, hA], ?_⟩
   rw [discriminant_colLattice hx, ← hA, sqrt_genIndex_det_gram_mul, sublatticeDiscriminant, ← hS]
 
-/-- The saturation is taken in the rational span of the input lattice.
-Rewritten from `New.Filling.IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul`. -/
+/-- The saturation is taken in the rational span of the input lattice. -/
 lemma IsLatticeOfRank.exists_sublatticeBasis_mul {L : Submodule (Ô E) (κ → 𝔸f E)}
     (h_left_inv : H' * H = 1) (hL : IsLatticeOfRank r L) (h_le : L ≤ preimageLattice (Ô E) H) :
     let V := rationalSpan L
@@ -898,8 +888,7 @@ lemma isPrincipal_of_cardQuot_ne_zero (I : Ideal (Ô E)) (hI : I.cardQuot ≠ 0)
 omit [Fintype κ] [DecidableEq κ] in
 /-- For an adelic matrix `B` with `r` columns, the sum of `[L : M] ^ (-(r + μ))` over the submodules
 `M` of finite index in the span `L = colLattice (Ô E) B` of its columns is at most `ζ(μ) ^ r`, where
-`ζ(μ) = idealZeta (Ô E) μ` is the sum of `[Ô : I] ^ (-μ)` over the ideals `I` of finite index.
-Rewritten using `columnLatticeMap`. -/
+`ζ(μ) = idealZeta (Ô E) μ` is the sum of `[Ô : I] ^ (-μ)` over the ideals `I` of finite index. -/
 lemma tsum_submoduleIndex_colLattice_inv_pow_le (B : Matrix κ (Fin r) (𝔸f E)) (μ : ℕ) :
     ∑' M : {M : Submodule (Ô E) (κ → 𝔸f E) // M ≤ colLattice (Ô E) B ∧
         submoduleIndex M (colLattice (Ô E) B) ≠ 0},

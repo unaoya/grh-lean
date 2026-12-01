@@ -127,8 +127,7 @@ private lemma integralOff_of_nonIntegralPlaces_subset {a : 𝔸f E} {T : Finset 
 
 open scoped Classical in
 /-- The union of the denominator places of the entries, the basis and its inverse, and the level
-and prime inverses, together with their conjugates.
-Rewritten from `New.Filling.exists_places_integralOff`. -/
+and prime inverses, together with their conjugates. -/
 noncomputable def integralOffPlaces (T₀ : Finset Eˣ) : Finset (FinPlace E) :=
   let A := T₀.biUnion fun t ↦ nonIntegralPlaces (t.val : 𝔸f E) ∪ nonIntegralPlaces (t⁻¹.val : 𝔸f E)
   let B := (Finset.univ : Finset (𝔰.BesselIndex × 𝔰.BesselIndex)).biUnion
@@ -253,8 +252,7 @@ lemma extendLocalGL_unitary (y : U (S.latticeMiddle (LocProd T)).splitGram) :
 
 /-- Every element `y` of the unitary group over the completions at `T` is the projection of a finite
 adelic element `x` that is integral off `T`. Moreover, `x` lies in the unipotent group
-`New.Shape.Form.besselU` if `y` does. It lies in `New.Shape.Form.besselH` if `y` does.
-Rewritten from `exists_isIntegralOff_toPlaces_eq` to give the value explicitly. -/
+`New.Shape.Form.besselU` if `y` does. It lies in `New.Shape.Form.besselH` if `y` does. -/
 noncomputable def integralOffLift (y : U (S.latticeMiddle (LocProd T)).splitGram) :
     U (S.latticeMiddle (𝔸f E)).splitGram :=
   ⟨extendLocalGL T 𝔰.BesselIndex y, extendLocalGL_unitary y⟩
@@ -323,8 +321,7 @@ end
 /-! ### The product of the completions at `T` as a finite place -/
 
 /-- Haar measure on the skew elements, normalized by the compact open integral lattice.
-Extracted from the splitting of the product measure.
-Rewritten to give the construction explicitly. -/
+Extracted from the splitting of the product measure. -/
 noncomputable def normalizedSkewHaarMeasure (T : Finset (FinPlace E)) [T.StarStable] :
     Measure (skewAdjoint (LocProd T)) :=
   let B : Set (skewAdjoint (LocProd T)) := {b : skewAdjoint (LocProd T) | b.val ∈ O}
@@ -333,8 +330,7 @@ noncomputable def normalizedSkewHaarMeasure (T : Finset (FinPlace E)) [T.StarSta
 
 /-- Let `i` and `τ` be integral at `T`, with `i² = -1`, `star i = -i` and `τ + star τ = 1`. There is
 a Haar measure `ν` on the skew elements, of mass one on the integral ones, such that
-`(a, b) ↦ τ i a + b` takes `ν.prod ν` to the volume.
-Rewritten using the explicit construction. -/
+`(a, b) ↦ τ i a + b` takes `ν.prod ν` to the volume. -/
 lemma normalizedSkewHaarMeasure_spec {i τ : LocProd T} (hi : i ∈ O) (hτ : τ ∈ O)
     (h_sq : -i * i = 1) (h_skew : star i = -i) (h_tr : τ + star τ = 1) :
     let ν := normalizedSkewHaarMeasure T
@@ -375,8 +371,7 @@ lemma normalizedSkewHaarMeasure_spec {i τ : LocProd T} (hi : i ∈ O) (hτ : τ
 
 /-- If the integers at `T` are self-dual for the character `ψ`, then there is a kernel `G` for
 Plancherel's inequality. It is continuous, integrable and nonnegative, with `G 0 = 1`, and its
-transform has mass at most one.
-Rewritten using the explicit construction. -/
+transform has mass at most one. -/
 lemma integralIndicator_plancherel {ψ : AddChar (LocProd T) ℂ}
     (h_dual : ∀ a : LocProd T, (∀ r ∈ O, ψ (r * a) = 1) ↔ a ∈ O) :
     let G : LocProd T → ℝ := (O : Subring (LocProd T)).carrier.indicator 1
@@ -458,8 +453,7 @@ open Valued Finset in
 /-- The product of the completions of `E` at `T` carries the structure of a finite place whose
 additive character is `S.charOnPlaces T`. This is `x ↦ ψ_f(-x / ϖ)` read at `T` through extension by
 zero, where `ψ_f = ψf E` is the standard character of the finite adeles and `ϖ = S.deltaE` is the
-generator of the different of `E` in the data `S`.
-Rewritten from `New.Filling.exists_integralPlace`. -/
+generator of the different of `E` in the data `S`. -/
 @[instance_reducible]
 noncomputable def integralPlaceOfSkewTrace {i τ : LocProd T} (hi : i ∈ O) (hτ : τ ∈ O)
     (h_sq : -i * i = 1) (h_skew : star i = -i) (h_tr : τ + star τ = 1) :
@@ -539,8 +533,7 @@ variable (S T) in
 /-- Let `(S.latticeMiddle (LocProd T)).G` be the unitary group, over the product of the completions
 at `T`, of `ϱ` hyperbolic planes plus the space `X₀ ⊕ E z` with its Gram matrix `S.latticeMiddle` in
 the lattice basis. This group is unimodular: the inverse of a left Haar measure is left invariant.
-Here `P` is any structure of a finite place on that product; its character plays no part.
-Rewritten using `integralOffLift`. -/
+Here `P` is any structure of a finite place on that product; its character plays no part. -/
 theorem isMulLeftInvariant_haar_inv [P : IntegralPlace (LocProd T)] :
     (haar (G := (S.latticeMiddle (LocProd T)).G)).inv.IsMulLeftInvariant := by
   -- An orthonormal basis `k` over `Ô E` identifies the adelic group with `Gf E _`, whose measure is
@@ -642,8 +635,7 @@ lemma fillingPlaceBasis_spec [P : IntegralPlace (LocProd T)] :
 
 variable (S T) in
 open Valued Finset in
-/-- The filling datum at a specified product place.
-Rewritten from `New.Filling.exists_isFillingData`. -/
+/-- The filling datum at a specified product place. -/
 noncomputable def fillingPlaceData [P : IntegralPlace (LocProd T)] :
     PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
       (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) :=

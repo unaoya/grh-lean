@@ -1,7 +1,7 @@
 module
 
 public import New.Determinant.Exchange.Setup
-public import Lib.Adelic.Witt.SmoothWitt
+public import Lib.Adelic.HermitianIsometries.SmoothWitt
 public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 public import Lib.Weil.LineSlices.TargetZeroTerm
 
@@ -291,8 +291,7 @@ lemma exists_hasPosMellinTransform_mulVec_eq_smul :
   have h_image : (k w y : Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = y := h_carry _ h_ne w h_iso
   rw [Subgroup.coe_mul, Units.val_mul, ← mulVec_mulVec, h_image, h_back]
 
-/-- Prescribe the real pair-Weil slices by incorporating the target determinant into the density.
-Rewritten from `exists_slice_eq_smul_realPairWeil`. -/
+/-- Prescribe the real pair-Weil slices by incorporating the target determinant into the density. -/
 noncomputable def pairWeilSliceSection [IsBaseAdapted A] (weilWeight : InfinitePlace E → ℤ)
     (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
     (k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t') (v : PairFock E s t') : PairFock E s' t' :=
@@ -300,8 +299,7 @@ noncomputable def pairWeilSliceSection [IsBaseAdapted A] (weilWeight : InfiniteP
     (fun x ↦ β x • ∏ w, (k x w : Matrix r' r' ℂ).det ^ weilWeight w)
     (fun x ↦ pairHomInf ((1 : GInf E s), k x)) v
 
-/-- Smooth data give a Schwartz vector with the prescribed pair-Weil slices.
-Rewritten from `exists_slice_eq_smul_realPairWeil`. -/
+/-- Smooth data give a Schwartz vector with the prescribed pair-Weil slices. -/
 lemma pairWeilSliceSection_spec [IsBaseAdapted A] (weilWeight : InfinitePlace E → ℤ)
     {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hβ_supp : HasCompactSupport β) {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
@@ -338,8 +336,7 @@ lemma pairWeilSliceSection_spec [IsBaseAdapted A] (weilWeight : InfinitePlace E 
       hβ_supp.smul_right h_family hv
   exact ⟨hv', fun x ↦ (h_slice x).trans (by simp [realPairWeil_apply_apply, mul_smul])⟩
 
-/-- Pull back a density to the cone and include the rank factor.
-Rewritten from `New.Exchange.exists_coneIntegrand_eq_smul`. -/
+/-- Pull back a density to the cone and include the rank factor. -/
 def coneDensity (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
     (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : ℝ :=
   β (conePoint targetSplit p) * √(ideleAbs (realIdele p.2)) ^ card n
@@ -427,8 +424,7 @@ lemma ramifiedThetaIntegral_realPairWeil (μ : InfinitePlace E → ℤ) (𝔠 : 
   simpa +unfoldPartialApp only [pairWeil_integrated_right, mul_one, ramifiedThetaIntegral, localDatum, a, f,
     exchangeWeight, Pi.neg_apply, sub_eq_add_neg] using h_move
 
-/-- The Mellin transform on the cone of a supplied density.
-Rewritten from `New.Exchange.exists_cone_scaling_ramifiedThetaIntegral`. -/
+/-- The Mellin transform on the cone of a supplied density. -/
 def coneMellin (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ) : ℝ :=
   ∫ p, ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar
 

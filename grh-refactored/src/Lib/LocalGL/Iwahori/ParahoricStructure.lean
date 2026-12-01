@@ -4,7 +4,7 @@ public import Lib.Adelic.Unitary.IntegralPermutationMatrices
 public import Lib.Adelic.Hecke.ClassSums
 public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.Adelic.Unitary.Defs
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Parahoric and pro-p Iwahori subgroups of GL_n over a local field and U_t operators

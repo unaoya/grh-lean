@@ -104,8 +104,7 @@ noncomputable def orthogonalLiftSystem (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
   (((isotropicFramePair γ)ᴴ * S.ratGram).fromRows (linkMatrix γ)).fromRows
     ((eStarCols E j)ᴴ * S.ratGram)
 
-/-- Apply a supplied solver to the prescribed link and dual coordinates.
-Rewritten from `New.Filling.exists_orthogonal_lift`. -/
+/-- Apply a supplied solver to the prescribed link and dual coordinates. -/
 def orthogonalLiftOfSolve [DecidableEq τ] (j : Fin (𝔰.ϱ + 2))
     (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
     (solve : ((((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IndexNotBelow j) → E)

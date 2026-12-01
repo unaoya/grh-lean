@@ -22,7 +22,7 @@ definite space V_j.
 * `New.DescentPair.thetaLift`: the lift Θ_W from forms on W to forms on V. It is the lift
   `New.formLift` by the datum `New.DescentPair.fockDatum` of the highest vector, read as an
   algebraic form.
-* `New.Data.singleLift`: the lift Θ_{j,ξ} on `New.Data.principalForms` on W_j. It is Θ_W for the
+* `New.Data.singleLift`: the lift Θ_{j,ξ} on `New.Data.PrincipalForm` on W_j. It is Θ_W for the
   pair `New.Data.descentPair` when 1 ≤ j ≤ m and 0 otherwise.
 * `New.DescentPair.inner_thetaLift`: `New.DescentPair.normalizedDescent` is adjoint to
   `New.DescentPair.thetaLift`, for the Petersson product on `W` and the class sum product on `V`.
@@ -38,7 +38,7 @@ Notions from other files:
 * `New.Data.descentPair`: the pair of W_j, of rank r, and the definite space V_j, of rank r + t,
   with the character χ_j ξ = `New.Data.liftChar` of weight −κ_j and the places
   `New.Data.levelPlaces`.
-* `New.Data.principalForms`: the forms of parameter λ^Y (twice it is `New.Data.paramW`) and level
+* `New.Data.PrincipalForm`: the forms of parameter λ^Y (twice it is `New.Data.paramW`) and level
   `J_M`, which is principal at the chosen places and maximal elsewhere.
 
 ## Relation to the literature
@@ -162,7 +162,7 @@ algebraic form. That `l` fits the pair (`New.DescentPair.FitsParams`) means that
 the parameter `O.paramV` on `V` and to the numbering and column multiplicities of the pair;
 `O.signs` are the signs of `W` and `typeKernel l O.signs` is the type of parameter `l` there. -/
 noncomputable def DescentPair.thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
-    (hfit : O.FitsParams l) : O.W.Form (typeKernel l O.signs) →ₗ[ℂ] O.FormV :=
+    (hfit : O.FitsParams l) : O.FormW l →ₗ[ℂ] O.FormV :=
   (((stdSpace E n).toAlgForm O.isHCParam_paramV).toLinearMap ∘ₗ formLift O.pairThetaKernel
     (typeKernel l O.signs) (typeKernel O.paramV 1)
     (O.fockDatum (highestVector O.columnCount O.paramV))).codRestrict _ fun y ↦ by
@@ -177,7 +177,7 @@ noncomputable def DescentPair.thetaLift [Nonempty r] {l : NumberField.InfinitePl
 /-- The function on the adelic group of `V` attached to the algebraic form `Θ_W y` is the theta lift
 of `y` by the datum of the highest vector. -/
 lemma DescentPair.ofAlgForm_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
-    (hfit : O.FitsParams l) (y : O.W.Form (typeKernel l O.signs)) :
+    (hfit : O.FitsParams l) (y : O.FormW l) :
     ofAlgForm O.paramV 1 (O.thetaLift hfit y).val =
       formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y :=
@@ -186,7 +186,7 @@ lemma DescentPair.ofAlgForm_thetaLift [Nonempty r] {l : NumberField.InfinitePlac
 /-- The algebraic form underlying `Θ_W y` is the image under `New.Space.toAlgForm` of the theta
 lift of `y` by the datum of the highest vector. -/
 lemma DescentPair.coe_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
-    (hfit : O.FitsParams l) (y : O.W.Form (typeKernel l O.signs)) :
+    (hfit : O.FitsParams l) (y : O.FormW l) :
     (O.thetaLift hfit y).val = (stdSpace E n).toAlgForm O.isHCParam_paramV
       (formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y) :=
@@ -198,7 +198,7 @@ the chosen places. Then the lift `Θ_W` of the translate of `y` by `k` is `O.for
 `Θ_W y`. -/
 lemma DescentPair.thetaLift_formRep [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) (k : stdLevel E r) {s : O.ChosenGL r}
-    (hk : reduceFamily O.chosenPlace k = s) (y : O.W.Form (typeKernel l O.signs)) :
+    (hk : reduceFamily O.chosenPlace k = s) (y : O.FormW l) :
     O.thetaLift hfit (O.W.formRep (typeKernel l O.signs) k y) =
       O.formAction s (O.thetaLift hfit y) := by
   -- With `k'` a lift of `diag(s, 1)` and `c = ∏ ψ_w(det s_w)`, the pair `(k, k')` scales the datum
@@ -225,7 +225,7 @@ the rank of `W`, and `α`, `β` are the values `New.AutChar.frobValue` at `w` of
 lemma DescentPair.hasHeckePolynomial_thetaLift [Nonempty r]
     {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) {w : FinPlace E} (hw : star w ≠ w)
-    (hw_off : w ∉ O.places.conjClosure) {p : ℂ → ℂ} {y : O.W.Form (typeKernel l O.signs)}
+    (hw_off : w ∉ O.places.conjClosure) {p : ℂ → ℂ} {y : O.FormW l}
     (hy : HasHeckePolynomial (O.W.formRep (typeKernel l O.signs)) hw p y) :
     HasHeckePolynomial (rightRegular ℂ (Gf E n) (WeylIndex n O.columnCount → ℂ)) hw
       (fun X : ℂ ↦
@@ -258,15 +258,15 @@ variable {P : Parameters} (D : Data P) (ϑ : D.TameChar)
 the forms on `V_j`. It is the restriction of the lift `Θ_W` of the pair `D.descentPair ϑ j`, and `0`
 for `j` outside `1, …, m`. -/
 noncomputable def Data.singleLift (j : ℕ) :
-    D.principalForms (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
+    D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
   if hj : j ∈ D.LiftIndex then
     ((D.descentPair ϑ j).thetaLift (D.fitsParams_descentPair ϑ ⟨j, hj⟩)).domRestrict
-      (D.principalForms (D.spaceW j))
+      (D.PrincipalForm (D.spaceW j))
   else 0
 
 /-- For `1 ≤ j ≤ m`, the lift `D.singleLift ϑ j` is the theta lift of the pair
 `D.descentPair ϑ j`. -/
-lemma Data.singleLift_apply (j : D.LiftIndex) (y : D.principalForms (D.spaceW j)) :
+lemma Data.singleLift_apply (j : D.LiftIndex) (y : D.PrincipalForm (D.spaceW j)) :
     D.singleLift ϑ j y = (D.descentPair ϑ j).thetaLift (D.fitsParams_descentPair ϑ j) y.val :=
   LinearMap.congr_fun (dite_eq_left j.property) y
 
@@ -300,7 +300,7 @@ variable {E r n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fintyp
 `Ξ` on `V` equals the Petersson product of `y` and `O.normalizedDescent Ξ` on `W`. -/
 lemma DescentPair.inner_thetaLift [WeilData E]
     [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
-    (hfit : O.FitsParams l) (y : O.W.Form (typeKernel l O.signs)) (Ξ : O.FormV) :
+    (hfit : O.FitsParams l) (y : O.FormW l) (Ξ : O.FormV) :
     inner ℂ (O.thetaLift hfit y) Ξ = O.W.petersson y (O.normalizedDescent Ξ) := by
   -- Pass to the Petersson product on `V` (a factor `c` = index · dimension appears), then move the
   -- lift to the other side, where it becomes the conjugate `adjointLift` of the transposed lift.
@@ -309,7 +309,7 @@ lemma DescentPair.inner_thetaLift [WeilData E]
     ⟨ofAlgForm O.paramV 1 Ξ.val, isForm_ofAlgForm O.isHCParam_paramV Ξ.val⟩
   let c : ℂ := stdLevelIndex O.levelGroup * card (WeylIndex n O.columnCount)
   have h_star : typeKernel l O.signs = star (star (typeKernel l O.signs)) := (star_star _).symm
-  let adjointLift : O.W.Form (typeKernel l O.signs) := conjForm h_star
+  let adjointLift : O.FormW l := conjForm h_star
     (formLift O.pairThetaKernel.swap (star (typeKernel O.paramV 1)) (star (typeKernel l O.signs)) Φ
       (conjForm rfl x))
   have h_adjointLift : adjointLift.val = star (lift O.pairThetaKernel.swap Φ (star x.val)) :=
@@ -347,7 +347,7 @@ lemma DescentPair.isForm_normalizedDescent [WeilData E]
 values in the forms on `V` is integrable on `[U(W)]`. Here `θ_W(g, ·) = O.vectorKernelForm g`. -/
 lemma DescentPair.integrable_smul_vectorKernelForm [WeilData E] [Nonempty r]
     {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l)
-    (y : O.W.Form (typeKernel l O.signs)) :
+    (y : O.FormW l) :
     MeasureTheory.Integrable (fun g : G E O.signs ↦ y g • O.vectorKernelForm g)
       O.W.quotMeasure := by
   -- A coordinate in an orthonormal basis is `y` times the conjugate of a form, and forms are
@@ -394,7 +394,7 @@ lemma DescentPair.ofAlgForm_vectorKernelForm [WeilData E] (g : G E O.signs) (h :
 has values in the forms on `V`. -/
 lemma DescentPair.thetaLift_eq_integral [WeilData E]
     [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
-    (hfit : O.FitsParams l) (y : O.W.Form (typeKernel l O.signs)) :
+    (hfit : O.FitsParams l) (y : O.FormW l) :
     O.thetaLift hfit y = ∫ g : G E O.signs, y g • O.vectorKernelForm g ∂O.W.quotMeasure := by
   -- Both sides have the same image under the injective map `ofAlgForm`.
   refine Subtype.ext (((stdSpace E n).toAlgForm O.isHCParam_paramV).symm.injective
@@ -704,7 +704,7 @@ end AdjointOfClassSum
 ## The lift from W_j, adjoint to the descent
 
 `Θ_{j,ξ}` with `ξ = ϑ`, or `Θ_j` for short, is the lift `D.singleLift ϑ j`, and
-`J_M = levelOf D.chosenPlace ⊥` is the level of the forms `D.principalForms`.
+`J_M = levelOf D.chosenPlace ⊥` is the level of the forms `D.PrincipalForm`.
 -/
 
 section AdjointLift
@@ -729,7 +729,7 @@ pair, divided by the number of `(r + t) × r` matrices modulo `π_M Q = D.twistM
 `γ` is a coset of finite points modulo those that are integral away from the places of `π_M Q` and
 their conjugates. -/
 abbrev rallisTerm {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
-    (y' y : D.principalForms V)
+    (y' y : D.PrincipalForm V)
     (γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ) : ℂ :=
   cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV (D.twistModulus ϑ 1).places.conjClosureᶜ y'.val
     y.val γ /
@@ -747,10 +747,9 @@ lemma two_mul_card_rowIndex_lt : 2 * card D.RowIndex < card (D.RowIndex ⊕ Fin 
   grind [card_rowIndex, card_rowIndex_sum_fin]
 
 /-- The series `D.liftSeries ϑ j` of a form of level `J_M` on a space `V` of rank `r` is a form of
-level `J_M` on `V`.
-Rewritten from `New.Data.exists_principalForms_eq_liftSeries`. -/
+level `J_M` on `V`. -/
 lemma liftSeries_spec {s : D.RowIndex → ℤˣ} (j : ℕ)
-    {V : Space D.E D.RowIndex s} (y : D.principalForms V) :
+    {V : Space D.E D.RowIndex s} (y : D.PrincipalForm V) :
     V.IsForm (typeKernel D.paramW s) (D.liftSeries ϑ j ⇑y.val) ∧
       HasLevel (D.liftSeries ϑ j ⇑y.val) (levelOf D.chosenPlace ⊥) := by
   -- The block datum is sharp for `J_M`. So off `π_M Q` the character is unramified, and `J_M`
@@ -762,7 +761,7 @@ lemma liftSeries_spec {s : D.RowIndex → ℤˣ} (j : ℕ)
     (mem_levelSpace_formRep_iff.1 y.property)
 
 /-- Fix a tame character `ϑ`, a lift index `j` and a space `V` of rank `r` with signs `s`. The forms
-`D.principalForms V` are those on `V` of the fixed parameter of `D` and of the level `J_M`,
+`D.PrincipalForm V` are those on `V` of the fixed parameter of `D` and of the level `J_M`,
 principal at the chosen places and maximal elsewhere. Let `x`, `y`, `z` be such forms, with `z` the
 series `D.liftSeries ϑ j y = ∑_γ mc(γ) γ y`. Here `γ` runs over the finite points of `U(V)` modulo
 those integral away from `D.twistModulus ϑ 1` (the product of the chosen places and the places of
@@ -771,7 +770,7 @@ those integral away from `D.twistModulus ϑ 1` (the product of the chosen places
 `r + t = card (D.Y 1)` of `V_j` and the character `charV` on that side of the `j`-th pair. Then
 `⟨x, z⟩` is the sum of the terms `mc(γ) ⟨x, γ y⟩` (`New.SiegelWeil.cosetTerm`). -/
 lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
-    {V : Space D.E D.RowIndex s} (x : D.principalForms V) {y z : D.principalForms V}
+    {V : Space D.E D.RowIndex s} (x : D.PrincipalForm V) {y z : D.PrincipalForm V}
     (hz : ⇑z.val = D.liftSeries ϑ j ⇑y.val) :
     HasSum (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV
       (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val)
@@ -786,26 +785,25 @@ lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
   simp only [mul_one] at h_series
   rwa [h_inner]
 
-/-- The rank-`r` Rallis operator at level J_M. Rewritten to put the lift series itself in
-the underlying function field and use existence only for the form and level proofs. -/
+/-- The rank-`r` Rallis operator at level J_M. The underlying function is the lift series. -/
 def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s) :
-    Module.End ℂ (D.principalForms V) := by
-  let seriesForm (y : D.principalForms V) : D.principalForms V :=
+    Module.End ℂ (D.PrincipalForm V) := by
+  let seriesForm (y : D.PrincipalForm V) : D.PrincipalForm V :=
     ⟨⟨D.liftSeries ϑ j ⇑y.val, (D.liftSeries_spec ϑ j y).1⟩,
       mem_levelSpace_formRep_iff.2 (D.liftSeries_spec ϑ j y).2⟩
   -- The form `seriesForm y` is determined by its inner products, which are sums of terms linear
   -- in `y`.
-  have h_sum (x y : D.principalForms V) : HasSum
+  have h_sum (x y : D.PrincipalForm V) : HasSum
       (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV (D.twistModulus ϑ 1).places.conjClosureᶜ
         x.val y.val)
       (inner ℂ x (seriesForm y)) :=
     D.hasSum_cosetTerm_of_eq_liftSeries ϑ x (y := y) (z := seriesForm y) rfl
-  have h_add (y y' : D.principalForms V) : seriesForm (y + y') = seriesForm y + seriesForm y' :=
+  have h_add (y y' : D.PrincipalForm V) : seriesForm (y + y') = seriesForm y + seriesForm y' :=
     ext_inner_left ℂ fun x ↦ by
       rw [inner_add_right]
       refine (h_sum x (y + y')).unique (((h_sum x y).add (h_sum x y')).congr_fun fun γ ↦ ?_)
       rw [Submodule.coe_add, cosetTerm, cosetTerm, cosetTerm, map_add, inner_add_right, mul_add]
-  have h_smul (a : ℂ) (y : D.principalForms V) : seriesForm (a • y) = a • seriesForm y :=
+  have h_smul (a : ℂ) (y : D.PrincipalForm V) : seriesForm (a • y) = a • seriesForm y :=
     ext_inner_left ℂ fun x ↦ by
       rw [inner_smul_right x (seriesForm y) a]
       refine (h_sum x (a • y)).unique (((h_sum x y).mul_left a).congr_fun fun γ ↦ ?_)
@@ -814,13 +812,13 @@ def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowInde
 
 /-- Evaluation of the rewritten series operator is its defining function. -/
 lemma coe_rallisOperator_apply {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
-    (y : D.principalForms V) :
+    (y : D.PrincipalForm V) :
     ⇑(D.rallisOperator ϑ j V y).val = D.liftSeries ϑ j ⇑y.val := rfl
 
 /-- The matrix coefficient `⟨x, R y⟩` of `R = D.rallisOperator ϑ j V` is the sum of the terms
 `mc(γ) ⟨x, γ y⟩` (`New.SiegelWeil.cosetTerm`). -/
 lemma hasSum_inner_rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
-    (x y : D.principalForms V) :
+    (x y : D.PrincipalForm V) :
     HasSum (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV
       (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val)
       (inner ℂ x (D.rallisOperator ϑ j V y)) :=
@@ -829,7 +827,7 @@ lemma hasSum_inner_rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Spac
 /-- Adjointness for 1 ≤ j ≤ m: the class sum inner product of the lift `D.singleLift ϑ j y` with a
 form Ξ on V_j equals the Petersson product on W_j of y with the descent θΞ, the class sum
 `(D.descentPair ϑ j).normalizedDescent Ξ` for the pair (W_j, V_j). -/
-theorem inner_singleLift {j : D.LiftIndex} (y : D.principalForms (D.spaceW j))
+theorem inner_singleLift {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW j))
     (Ξ : (D.descentPair ϑ j).FormV) :
     inner ℂ (D.singleLift ϑ j y) Ξ = (D.spaceW j).petersson y.val
       ((D.descentPair ϑ j).normalizedDescent Ξ) := by
@@ -849,7 +847,7 @@ theorem coe_adjoint_singleLift {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).Form
     rintro _ ⟨k, hk : stdLevel.reduceFamily O.chosenPlace k = 1, rfl⟩ g
     change O.normalizedDescent Ξ (g * (1, k.val)) = O.normalizedDescent Ξ g
     simpa using O.normalizedDescent_mul_eq_normalizedDescent_formAction k hk Ξ g
-  let descentForm : D.principalForms (D.spaceW j) :=
+  let descentForm : D.PrincipalForm (D.spaceW j) :=
     ⟨⟨O.normalizedDescent Ξ, O.isForm_normalizedDescent (D.fitsParams_descentPair ϑ j) Ξ⟩,
       mem_levelSpace_formRep_iff.2 h_level⟩
   have h_eq : (D.singleLift ϑ j).adjoint Ξ = descentForm := ext_inner_left ℂ fun y ↦ by
@@ -859,7 +857,7 @@ theorem coe_adjoint_singleLift {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).Form
 /-- The lift is integration against the kernel: the lift of a form `y` of level `J_M` on `W_j` is
 the integral over `g` in `[U(W_j)]` of `y(g)` times the form `New.DescentPair.vectorKernelForm` at
 `g`. -/
-theorem singleLift_eq_integral {j : D.LiftIndex} (y : D.principalForms (D.spaceW j)) :
+theorem singleLift_eq_integral {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW j)) :
     D.singleLift ϑ j y = ∫ g : New.G D.E (D.signsW j),
       y.val g • (D.descentPair ϑ j).vectorKernelForm g ∂(D.spaceW j).quotMeasure :=
   (D.singleLift_apply ϑ j y).trans
@@ -869,7 +867,7 @@ theorem singleLift_eq_integral {j : D.LiftIndex} (y : D.principalForms (D.spaceW
 lifts of all forms of level `J_M` on `W_j`. -/
 theorem normalizedDescent_eq_zero_iff {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).FormV) :
     (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔
-      ∀ y : D.principalForms (D.spaceW j), inner ℂ (D.singleLift ϑ j y) Ξ = 0 := by
+      ∀ y : D.PrincipalForm (D.spaceW j), inner ℂ (D.singleLift ϑ j y) Ξ = 0 := by
   have h_descent : (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔ (D.singleLift ϑ j).adjoint Ξ =
     0 := by
     rw [← D.coe_adjoint_singleLift]
@@ -879,7 +877,7 @@ theorem normalizedDescent_eq_zero_iff {j : D.LiftIndex} (Ξ : (D.descentPair ϑ 
 
 /-- The function `ofAlgForm` on the adelic group of `V_j`, applied to the algebraic form
 `D.singleLift ϑ j y`, is the theta lift `formLift` of `y`. -/
-lemma ofAlgForm_singleLift {j : D.LiftIndex} (y : D.principalForms (D.spaceW j)) :
+lemma ofAlgForm_singleLift {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW j)) :
     ofAlgForm (D.descentPair ϑ j).paramV 1 (D.singleLift ϑ j y).val =
       formLift (D.descentPair ϑ j).pairThetaKernel (typeKernel D.paramW (D.signsW j))
         (typeKernel (D.descentPair ϑ j).paramV 1)
@@ -899,7 +897,7 @@ theorem singleLift_injective (ϑ : D.TameChar) {j : D.LiftIndex} :
     Injective (D.singleLift ϑ j) := by
   -- The block datum is sharp for `J_M`, so Rallis' formula gives the injectivity of the lift `L`.
   let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair ϑ j
-  let L : O.W.Form (typeKernel D.paramW O.signs) →ₗ[ℂ]
+  let L : O.FormW D.paramW →ₗ[ℂ]
       (stdSpace D.E (D.RowIndex ⊕ Fin D.t)).Form (typeKernel O.paramV 1) :=
     formLift O.pairThetaKernel (typeKernel D.paramW O.signs) (typeKernel O.paramV 1)
       (O.fockDatum (highestVector O.columnCount O.paramV))
@@ -914,13 +912,11 @@ theorem singleLift_injective (ϑ : D.TameChar) {j : D.LiftIndex} :
   have h_zero : L y.val = 0 := Subtype.ext (by rw [← h_up, hy]; exact map_zero _)
   exact Subtype.ext (h_inj h_zero)
 
-/-- Include the Weyl module dimension in the supplied Rallis coefficient.
-Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
+/-- Include the Weyl module dimension in the supplied Rallis coefficient. -/
 def singleLiftRallisFactor (j : D.LiftIndex) (C : ℂ) : ℂ :=
   C * card (WeylIndex (D.Y 1) (D.descentPair .one j).columnCount)
 
-/-- The Petersson normalization of the real datum for a single lift.
-Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
+/-- The Petersson normalization of the real datum for a single lift. -/
 noncomputable def singleLiftPeterssonRallisFactor (j : D.LiftIndex) : ℂ :=
   let O := D.descentPair .one j
   rallisPeterssonFactor (stdSpace D.E (D.RowIndex ⊕ Fin D.t)) (fun _ ↦ Exchange.negCount O.signs)
@@ -934,11 +930,10 @@ noncomputable def singleLiftPeterssonRallisFactor (j : D.LiftIndex) : ℂ :=
 `γ` runs over the finite points (`Gf`) of `U(W_j)` modulo the subgroup `localLevel` of those that
 are integral away from the places of `π_M Q` and their conjugates. The coefficient is
 `mc(γ) = (charV(det γ) · finMultiplier(γ) ^ (r + t))⁻¹`, with `r + t` the rank of `V_j` and
-`#matrices` the number of `(r + t) × r` matrices modulo `π_M Q`.
-Rewritten from `New.Data.exists_hasSum_rallisTerm_inner_singleLift`. -/
+`#matrices` the number of `(r + t) × r` matrices modulo `π_M Q`. -/
 theorem hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
     let A := D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j)
-    A ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+    A ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.PrincipalForm (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           A * (D.descentPair ϑ j).gramFactor * D.rallisTerm ϑ j (D.spaceW j) x y γ)
@@ -955,7 +950,7 @@ theorem hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
   refine ⟨mul_ne_zero hC NeZero.out, fun ϑ x y ↦ ?_⟩
   let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair ϑ j
   let V : Space D.E (D.RowIndex ⊕ Fin D.t) 1 := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
-  let L : O.W.Form (typeKernel D.paramW O.signs) →ₗ[ℂ] V.Form (typeKernel O.paramV 1) :=
+  let L : O.FormW D.paramW →ₗ[ℂ] V.Form (typeKernel O.paramV 1) :=
     formLift O.pairThetaKernel (typeKernel D.paramW O.signs) (typeKernel O.paramV 1)
       (O.fockDatum (highestVector O.columnCount O.paramV))
   let term : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ →
@@ -981,21 +976,19 @@ theorem hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
         rw [rallisTerm]; ring
     _ = stdLevelIndex O.levelGroup * dim * (C * O.blockMass * term γ) := by rw [← h_mass]; ring
 
-/-- Multiply the supplied Rallis factor by the factor at the fixed places.
-Rewritten from `New.Data.exists_hasSum_inner_singleLift`. -/
+/-- Multiply the supplied Rallis factor by the factor at the fixed places. -/
 def singleLiftGramFactor (j : D.LiftIndex) (A : ℂ) : ℂ :=
   A * (D.descentPair .one j).chosenFactor
 
-/-- The normalized factor gives the Gram sum from the Rallis sum with a supplied coefficient.
-Rewritten from `New.Data.exists_hasSum_inner_singleLift`. -/
+/-- The normalized factor gives the Gram sum from the Rallis sum with a supplied coefficient. -/
 lemma singleLiftGramFactor_spec (j : D.LiftIndex) {A : ℂ} (hA : A ≠ 0)
-    (h_gram : ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+    (h_gram : ∀ (ϑ : D.TameChar) (x y : D.PrincipalForm (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           A * (D.descentPair ϑ j).gramFactor * D.rallisTerm ϑ j (D.spaceW j) x y γ)
         (inner ℂ (D.singleLift ϑ j x) (D.singleLift ϑ j y))) :
     let c := D.singleLiftGramFactor j A;
-    c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+    c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.PrincipalForm (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           c * (D.descentPair ϑ j).twistFactor *
@@ -1012,9 +1005,7 @@ lemma singleLiftGramFactor_spec (j : D.LiftIndex) {A : ℂ} (hA : A ≠ 0)
   rw [singleLiftGramFactor, mul_assoc A, ← h_factor, rallisTerm]
   ring
 
-/-- The Gram constant combines the Petersson, dimension, and chosen-level factors.
-Rewritten from `New.Data.exists_hasSum_inner_singleLift` and
-`New.Data.exists_adjoint_singleLift_comp_eq`. -/
+/-- The Gram constant combines the Petersson, dimension, and chosen-level factors. -/
 noncomputable def singleLiftGramConstant (j : D.LiftIndex) : ℂ :=
   D.singleLiftGramFactor j (D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j))
 
@@ -1028,11 +1019,10 @@ integral away from the places of `π_M Q = D.twistModulus ϑ 1` and their conjug
 which acts by right translation. Its coefficient `mc(γ) = (charV(det γ) · finMultiplier(γ) ^
 (r + t))⁻¹` (`New.SiegelWeil.vacuumCoeff`) is that by which `γ` changes the matrix coefficient of
 the unramified vector of the Weil representation, for the character
-`charV = (D.descentPair ϑ j).charV` on the side of `V_j`.
-Rewritten from `New.Data.exists_hasSum_inner_singleLift`. -/
+`charV = (D.descentPair ϑ j).charV` on the side of `V_j`. -/
 theorem hasSum_inner_singleLift (j : D.LiftIndex) :
     let c := D.singleLiftGramConstant j
-    c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.principalForms (D.spaceW j)),
+    c ≠ 0 ∧ ∀ (ϑ : D.TameChar) (x y : D.PrincipalForm (D.spaceW j)),
       HasSum (fun γ : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           c * (D.descentPair ϑ j).twistFactor *
@@ -1045,8 +1035,7 @@ theorem hasSum_inner_singleLift (j : D.LiftIndex) :
 /-- **Norm of one lift.** For `1 ≤ j ≤ m` there is a constant `c_j ≠ 0` such that for every tame
 character `ϑ` the lift `Θ_j = D.singleLift ϑ j` satisfies `Θ_j^* Θ_j = c_j c_Q R` on the forms of
 level `J_M` on `W_j`. Here `c_Q` is `New.DescentPair.twistFactor` and `R` is the series of Rallis'
-formula (`New.Data.rallisOperator`).
-Rewritten from `New.Data.exists_adjoint_singleLift_comp_eq`. -/
+formula (`New.Data.rallisOperator`). -/
 theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
     let c := D.singleLiftGramConstant j
     c ≠ 0 ∧ ∀ ϑ : D.TameChar,
@@ -1062,7 +1051,7 @@ theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
 chosen places, which acts on the forms on `W_j` by `New.Data.principalRep` and on the forms on `V_j`
 by `New.DescentPair.formAction`. -/
 theorem singleLift_principalRep (ϑ : D.TameChar) {j : D.LiftIndex} (s : D.chosenGL)
-    (y : D.principalForms (D.spaceW j)) :
+    (y : D.PrincipalForm (D.spaceW j)) :
     D.singleLift ϑ j (D.principalRep (D.spaceW j) s y) =
       (D.descentPair ϑ j).formAction s (D.singleLift ϑ j y) := by
   rw [D.singleLift_apply, D.singleLift_apply]

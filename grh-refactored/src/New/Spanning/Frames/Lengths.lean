@@ -209,13 +209,11 @@ lemma le_level_eStar (b : Fin 𝔰.ϱ) : 𝔰.ϱ ≤ level (eStar b : 𝔰.Besse
   change 𝔰.ϱ ≤ 2 * 𝔰.ϱ - b
   lia
 
-/-- The index in the first isotropic block of a basis index of level below `ϱ`.
-Rewritten from `New.Floors.exists_eq_inl_of_level_lt`. -/
+/-- The index in the first isotropic block of a basis index of level below `ϱ`. -/
 def indexOfLowLevel (k : 𝔰.BesselIndex) (hk : level k < 𝔰.ϱ) : Fin 𝔰.ϱ :=
   ⟨level k, hk⟩
 
-/-- A basis index of level below `l ≤ ϱ` is the corresponding index of the first isotropic block.
-Rewritten from `New.Floors.exists_eq_inl_of_level_lt`. -/
+/-- A basis index of level below `l ≤ ϱ` is the corresponding index of the first isotropic block. -/
 lemma indexOfLowLevel_spec {k : 𝔰.BesselIndex} (hk : level k < l) (hl : l ≤ 𝔰.ϱ) :
     (indexOfLowLevel k (hk.trans_le hl)).val < l ∧
       k = inl (indexOfLowLevel k (hk.trans_le hl)) := by
@@ -405,8 +403,7 @@ primitivity at the finite places. The dual vector `ζ` is an explicit argument. 
 structure IsBalanced (g : T.G) (a : Fin 𝔰.ϱ) (i : ℕ) (ζ : 𝔰.BesselIndex → A) : Prop where
   /-- The class of e_a in Y^(a) has induced length at most L^i. -/
   inducedLengthLe : S.InducedLengthLe g a i (Pi.single (inl a) 1)
-  /-- The given dual is orthogonal below a, pairs to one with e_a, and has length at most L^i.
-  Rewritten from `New.Floors.Size.IsBalanced.exists_dual`. -/
+  /-- The given dual is orthogonal below a, pairs to one with e_a, and has length at most L^i. -/
   dual_spec : IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧ S.LengthLeAt g i ζ
 
 /-- The vector ω read at g agrees modulo r with a vector ω' read at g', where ω' is congruent to ω

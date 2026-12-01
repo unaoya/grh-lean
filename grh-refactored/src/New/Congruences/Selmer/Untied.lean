@@ -260,8 +260,7 @@ coefficients, and let `ψ_x(g) = ∏ (1 + x_j) ^ (h_j g)` be the value of `unive
 point `x` with coordinates in `O'`. If the `1 + x_j` are `q`-th roots of unity modulo `ℓ ^ M`, then
 the twisted matrices `pointTwist h x e ρ g = ψ_x(g) e(ρ(g))` act on `(O' / ℓ ^ M) ^ n` through a
 representation `R` over `O' / ℓ ^ M`, and `R(g)` is the scalar `ψ_x(g)` wherever `ρ(g) ≡ 1` modulo
-`ℓ ^ M`.
-Rewritten from `exists_monoidHom_smul_eq_pointTwist_smul` to give the value explicitly. -/
+`ℓ ^ M`. -/
 noncomputable def pointTwistRepresentation {σ O' : Type} [Fintype σ] [CommRing O'] {q : ℕ}
     [NeZero q] (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (e : O →+* O') {x : σ → O'}
     (hx_pow : ∀ j : σ, algebraMap O' (QuotSpan (ℓ ^ M : O')) (1 + x j) ^ q = 1) :
@@ -340,8 +339,7 @@ twist `pointTwist`, the matrix `ψ_x(g) e(ρ(g))` with `ψ_x(g) = ∏_{u ∈ J} 
 let `z` be a locally constant cocycle in `(O' / ℓ ^ M) ^ n` for this twist, unramified outside `S`
 and obeying the linear relations `L` (`selmerAtPoint`). Then `(φ_w - 1) z(γ_w) = (γ_w - 1) z(φ_w)`
 for `w` a prime `v` of `J` (`b = true`) or its conjugate (`b = false`), where `φ_w`, `γ_w` are
-`φ_v`, `γ_v` or their conjugate inverses (`idOrConjInv`).
-Rewritten using `pointTwistRepresentation`. -/
+`φ_v`, `γ_v` or their conjugate inverses (`idOrConjInv`). -/
 lemma IsTiedPrimes.frob_sub_one_smul_eq [ThePrime ℓ] (hp : IsTiedPrimes ℓ S₀ V W N P₀ J d)
     (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow ℓ M ρ g = 1) {O' : Type} [CommRing O']
     (e : O →+* O') {y : O'}

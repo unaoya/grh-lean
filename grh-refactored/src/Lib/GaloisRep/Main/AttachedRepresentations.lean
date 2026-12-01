@@ -93,13 +93,13 @@ def IsCompatibleAt {κ : Weight E} (f : Gf E n → WeylIndex n κ.1 → ℂ) (N 
 
 variable (E n : Type) [Field E] [CMType E] [Algebra E Ω] [Fintype n] [DecidableEq n] in
 /-- Every eigenform `f` of any weight `κ` on the standard definite unitary group
-(`f ∈ (stdSpace E n).forms κ`: the right stabiliser of `f` is open, and `f (γ g)` is the weight-`κ`
+(`f ∈ (stdSpace E n).AlgebraicForm κ`: the right stabiliser of `f` is open, and `f (γ g)` is the weight-`κ`
 action of a global `γ` on `f g`), with system of Hecke polynomials `P`, has an attached Galois
 representation; and if `f` is spherical at `w`, every representation attached to `P` satisfies the
 local conditions `IsCompatibleAt` in rank `N` at every place of `Ω` over `w`. -/
 def SphericalCompat (N : ℕ) (w : FinPlace E) : Prop :=
   ∀ ⦃P : FinPlace E → Polynomial ℂ⦄ ⦃κ : Weight E⦄ ⦃f : Gf E n → WeylIndex n κ.1 → ℂ⦄,
-    f ∈ (stdSpace E n).forms κ → IsEigenform f P →
+    f ∈ (stdSpace E n).AlgebraicForm κ → IsEigenform f P →
       (∃ r : GalRep ℓ E n, Attached P r) ∧
       ∀ ⦃r : GalRep ℓ E n⦄, Attached P r →
         f ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) w →
@@ -153,7 +153,7 @@ group has an attached Galois representation, and local conditions hold in rank `
 an attached `ℓ`-adic Galois representation. -/
 lemma SphericalCompat.exists_attached {P : FinPlace E → Polynomial ℂ} {κ : Weight E}
     {f : Gf E n → WeylIndex n κ.1 → ℂ} {N : ℕ} {w : FinPlace E}
-    (h : SphericalCompat (ℓ := ℓ) E n N w) (hf : f ∈ (stdSpace E n).forms κ)
+    (h : SphericalCompat (ℓ := ℓ) E n N w) (hf : f ∈ (stdSpace E n).AlgebraicForm κ)
     (h_eig : IsEigenform f P) : ∃ r : GalRep ℓ E n, Attached P r :=
   (h hf h_eig).1
 
@@ -166,7 +166,7 @@ geometric Frobenius at `A` for the Hecke polynomial `Q` of `f` at `w`. -/
 lemma SphericalCompat.isCompatibleAt {P : FinPlace E → Polynomial ℂ} {κ : Weight E}
     {f : Gf E n → WeylIndex n κ.1 → ℂ} {N : ℕ} {w : FinPlace E} {r : GalRep ℓ E n}
     {A : ValuationSubring Ω} (h : SphericalCompat (ℓ := ℓ) E n N w)
-    (hf : f ∈ (stdSpace E n).forms κ) (h_eig : IsEigenform f P) (hr : Attached P r)
+    (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (h_eig : IsEigenform f P) (hr : Attached P r)
     (h_sph : f ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) w)
     (hA : IsPlaceOver A w) : IsCompatibleAt f N w r A :=
   (h hf h_eig).2 hr h_sph A hA
@@ -324,7 +324,7 @@ right translation by `x / star x` multiplies `f` by `∏ v, (star (Φ v x) / Φ 
 `Φ v` is the embedding of the CM type at the infinite place `v`. -/
 lemma New.apply_mul_scalarFin_divStar_principalIdele {κ : InfinitePlace E → ℤ}
     {f : Gf E (Fin 1) → WeylIndex (Fin 1) (0 : InfinitePlace E → ℕ → ℕ) → ℂ}
-    (hf : f ∈ (stdSpace E (Fin 1)).forms (0, κ)) (x : Eˣ) :
+    (hf : f ∈ (stdSpace E (Fin 1)).AlgebraicForm (0, κ)) (x : Eˣ) :
     (fun g : Gf E (Fin 1) ↦ f (g * scalarFin (Fin 1) (divStar (principalIdele x)))) =
       (∏ v : InfinitePlace E, (star (Φ v x.val) / Φ v x.val) ^ κ v) • f := by
   let γ : U (stdSpace E (Fin 1)).J :=
@@ -391,7 +391,7 @@ lemma New.GaloisRep.Attached.exists_det_eq_avatar {E : Type} [Field E] [CMType E
     {κ : InfinitePlace E → ℤ} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Algebra E Ω]
     {f : Gf E (Fin 1) → WeylIndex (Fin 1) (0 : InfinitePlace E → ℕ → ℕ) → ℂ}
     {P : FinPlace E → Polynomial ℂ} {r : GalRep ℓ E (Fin 1)} (hr : Attached P r)
-    (hf : f ∈ (stdSpace E (Fin 1)).forms (0, κ)) (hf_eig : IsEigenform f P) :
+    (hf : f ∈ (stdSpace E (Fin 1)).AlgebraicForm (0, κ)) (hf_eig : IsEigenform f P) :
     ∃ θ : AlgHeckeChar E, IsRankOneCharacter κ f θ ∧
       ∀ g : Gal(Ω/E), (r g).val.det = θ.avatar g := by
   classical

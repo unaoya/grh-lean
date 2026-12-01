@@ -704,8 +704,7 @@ radius `T ≥ 1` in G₁ has volume at most `T ^ (9 r²) b ^ (99 r²) / deg`. Th
 on pairs of lists with the local bounds `HasLocalBounds`: each form below the top is an integral of
 the next, whose `wave` transform in the entry `i` decays in the frequency; `J (i + 1) p q` decays in
 `(p i)⁻¹ - (q i)⁻¹` for `i < ϱ`; the bottom form has modulus at most `(1 + b⁻¹ ^ 10) / deg`; and the
-top form `J (ϱ + 1)` is continuous, and positive semidefinite on lists with a common last entry.
-Rewritten from `exists_hasLocalBounds_of_isCutBessel` to give the value explicitly. -/
+top form `J (ϱ + 1)` is continuous, and positive semidefinite on lists with a common last entry. -/
 noncomputable def cutBesselLocalCorrelation (hF : IsCutBessel F rep ρ s b W f) (i : ℕ) (p q : ℕ → ℂˣ) : ℂ :=
   if i ≤ 𝔰.ϱ then hF.formConst * hF.complexData.floorForm i p q F 1
     else ⟪normalizedCellIntegral F p, normalizedCellIntegral F q⟫_ℂ

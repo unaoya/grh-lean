@@ -14,6 +14,13 @@ theta lift of the constant function `1`. This file defines `φ`, computes its in
 the descent from `V` to the line, and shows that a Galois conjugate of `φ` is, up to simple factors,
 the lift of the conjugate character.
 
+`kernelForm g` uses `LValueData.kernelValue` with derivative scale `1` and
+`X.descentPair.blockDatum`. For a critical pair with twist `ϑ`, the version `pointKernel H ϑ`
+in `AlgebraicPartIntegrality` uses the same evaluation with `pointDatum H ϑ` and derivative scale
+`star (D.piMBar : ℂ) * P.jetScale D.towerExp`. The identity
+`New.Data.CriticalPair.smul_kernelForm_apply` identifies the block kernel multiplied by the
+vacuum and derivative factors with the sum of the point kernels over the twist residue classes.
+
 ## Main definitions and results
 
 * `New.LValueData`: the chosen places and the places of the twist, the row lengths `rowLength τ`
@@ -21,17 +28,17 @@ the lift of the conjugate character.
   (`New.DescentPair`) whose source `W` is the definite line and whose weight has one row of length
   `rowLength τ` at `τ`.
 * `New.LValueData.kernelForm`: the theta kernel at a finite point `g` of `U(1)`, as a form on `V`;
-  the lift `New.LValueData.trivialLift` is its class sum over `U(1)`.
+  the lift `New.LValueData.pairLift` is its class sum over `U(1)`.
 * `New.LValueData.theta_pairThetaKernel_omega_fockDatum`: the pairings of the kernel with vectors of
   the weight are theta values of Fock vectors.
-* `New.LValueData.normalizedDescent_eq_inner_kernelForm`, `New.LValueData.inner_trivialLift`: the
+* `New.LValueData.normalizedDescent_eq_inner_kernelForm`, `New.LValueData.inner_pairLift`: the
   descent `New.DescentPair.normalizedDescent` of a form is its inner product with the kernel, so the
   inner product with the lift is the class sum of the descent.
 * `New.DescentPair.heckePolyOnForms_liftHeckeRoot_eq_zero`: the Hecke polynomial
   `New.DescentPair.heckePolyOnForms`, evaluated at the number `New.DescentPair.liftHeckeRoot`,
   annihilates every form with the Hecke polynomials of a lift
   (`New.DescentPair.HasLiftHeckePolynomial`).
-* `New.LValueData.map_trivialLift`: the Galois conjugates of the lift.
+* `New.LValueData.map_pairLift`: the Galois conjugates of the lift.
 
 Notions from other files:
 
@@ -152,6 +159,62 @@ lemma isLiftWeight : IsLiftWeight Unit n X.descentPair.columnCount (-X.rowLength
   · simp_all [FitsRanks, le_of_lt, ne_of_gt]
   · simp [funext_iff, DescentPair.columnCount, mixedWeight]
 
+/-- The entries of the Schur matrix for the one-row weight of `X` are homogeneous at each
+infinite place `τ`: scaling only the variables at `τ` by `c` scales each entry by
+`c ^ X.rowLength τ`. -/
+lemma aeval_smul_at_place_schur (τ : InfinitePlace E) (c : ℂ)
+    (i' : WeylIndex n X.descentPair.columnCount) (i : WeylIndex Unit X.descentPair.columnCount) :
+    aeval (R := ℂ)
+        (fun v : InfinitePlace E × n × Unit ↦ (if v.1 = τ then c else 1) • MvPolynomial.X (R := ℂ) v)
+        (schur X.descentPair.columnCount
+          (fun σ ↦ of fun (b : n) (a : Unit) ↦ MvPolynomial.X (σ, b, a)) i' i) =
+      c ^ X.rowLength τ •
+        schur X.descentPair.columnCount
+          (fun σ ↦ of fun (b : n) (a : Unit) ↦ MvPolynomial.X (σ, b, a)) i' i := by
+  let R := MvPolynomial (InfinitePlace E × n × Unit) ℂ
+  have h_boxes (σ : InfinitePlace E) :
+      ∑ j ∈ Finset.range (card n), j * X.descentPair.columnCount σ j = X.rowLength σ := by
+    simp [DescentPair.columnCount, mixedWeight, Pi.single_apply, X.one_lt_card]
+  have h_smul := schur_smul (R := R) X.isLiftWeight.1 (fun σ ↦ if σ = τ then C c else 1)
+    (fun σ ↦ of fun (b : n) (a : Unit) ↦ (MvPolynomial.X (σ, b, a) : R))
+  simp only [rankAt, h_boxes, ite_pow, one_pow, Fintype.prod_ite_eq'] at h_smul
+  simpa [map_schur X.isLiftWeight.1, ← C_mul', smul_of, Pi.smul_def, apply_ite, ite_mul, one_mul, one_smul, -ite_smul]
+    using congrFun₂ h_smul i' i
+
+/-- Every monomial of a Schur entry for the one-row weight of `X` has degree `X.rowLength τ`
+in the variables at the infinite place `τ`, with the variables at the other places given weight
+zero. -/
+lemma isWeightedHomogeneous_schur_at_place (τ : InfinitePlace E)
+    (i' : WeylIndex n X.descentPair.columnCount) (i : WeylIndex Unit X.descentPair.columnCount) :
+    IsWeightedHomogeneous (fun v : InfinitePlace E × n × Unit ↦ if v.1 = τ then 1 else 0)
+      (schur X.descentPair.columnCount
+        (fun σ ↦ of fun (b : n) (a : Unit) ↦ MvPolynomial.X (R := ℂ) (σ, b, a)) i' i)
+      (X.rowLength τ) := by
+  intro m hm
+  let w (v : InfinitePlace E × n × Unit) : ℕ := if v.1 = τ then 1 else 0
+  have h_coeff (Q : MvPolynomial (InfinitePlace E × n × Unit) ℂ) :
+      (Q.aeval fun v ↦ (2 : ℂ) ^ w v • MvPolynomial.X v).coeff m =
+        (2 : ℂ) ^ Finsupp.weight w m * Q.coeff m := by
+    induction Q using MvPolynomial.induction_on' with
+    | monomial u r =>
+      have h_monomial : (monomial u r).aeval (fun v ↦ (2 : ℂ) ^ w v • MvPolynomial.X v) =
+          (2 : ℂ) ^ Finsupp.weight w u • monomial u r := by
+        rw [aeval_monomial, monomial_eq]
+        simp [Finsupp.prod, smul_pow, Finset.prod_smul, ← pow_mul, Finset.prod_pow_eq_pow_sum,
+          Finsupp.weight_apply, Finsupp.sum, mul_comm, -prod_X_pow_eq_monomial]
+      rw [h_monomial]
+      by_cases h : u = m <;> simp [h]
+    | add p q hp hq => simp [hp, hq, mul_add, -aeval_eq_bind₁]
+  have hw (v : InfinitePlace E × n × Unit) :
+      (2 : ℂ) ^ w v = if v.1 = τ then 2 else 1 := by simp [w]
+  simp only [hw] at h_coeff
+  have h_scale := congrArg (fun Q : MvPolynomial (InfinitePlace E × n × Unit) ℂ ↦ Q.coeff m)
+    (X.aeval_smul_at_place_schur τ 2 i' i)
+  have h_pow : (2 : ℂ) ^ Finsupp.weight w m = 2 ^ X.rowLength τ :=
+    mul_right_cancel₀ hm <| by
+      simpa only [coeff_smul, smul_eq_mul, h_coeff] using h_scale
+  exact Nat.pow_right_injective le_rfl (mod_cast h_pow)
+
 /-- The character `X.descentPair.charW`, the power of the splitting character of the Weil
 representation whose exponent is the number of negative signs of the source, has trivial tame part
 and weight `X.descentPair.detExp`, the exponent of the determinant in the weight on `V`. The source
@@ -168,8 +231,11 @@ instance charV_hasWeight : X.descentPair.charV.HasWeight (-X.rowLength ·) X.tam
 /-- The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for
 the weight and the characters of `X`, with derivatives scaled by `1`. As a `New.Kernel` it is an
 action of the finite points of both groups on Schwartz functions, with a jet map to vectors of the
-weight, of exponent `0` in rank `1` and `detExp` in rank `card n`. The subgroup `⊤` is the level
-at which its lifts would integrate. -/
+weight, of exponent `0` in rank `1` and `detExp` in rank `card n`. The construction of
+`kernelForm` uses its equivariance, which holds for all finite points. The kernel is taken with
+subgroup `⊤`, whereas `Kernel.lift` requires an open subgroup contained in `stdLevel` (`IsLevel`).
+The class sum defining `pairLift` uses `X.chosenLevel`; its relation to the theta lift is given by
+`LValueData.pairLift_eq_smul_thetaLiftOfOne` in `CharacterLiftNorm`. -/
 abbrev liftKernel :
     Kernel Unit n X.descentPair.columnCount 0 X.descentPair.detExp ⊤
       ↥((stdSpace E Unit).hom (stdSpace E n)).finitePart :=
@@ -221,7 +287,7 @@ abbrev chosenLevel : Subgroup (Gf E Unit) := levelOf (n := Unit) X.chosenPlace �
 /-- The lift of the character of `X`: the class sum of the kernel `New.LValueData.kernelForm` over
 `U(1)` at the principal level at the chosen places. It is a multiple of the theta lift of the
 constant function `1`. -/
-def trivialLift : X.descentPair.FormV := stdClassSum X.chosenLevel X.kernelForm
+def pairLift : X.descentPair.FormV := stdClassSum X.chosenLevel X.kernelForm
 
 end Definitions
 
@@ -249,12 +315,12 @@ lemma kernelForm_invariant (X : LValueData E n) :
       congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h
 
 /-- Let `X` be data for a lift from `U(1)`, and let `z` be a finite adelic point of `U(1)`. The lift
-`X.trivialLift` is the weighted sum (`stdClassSum`) of the theta kernel `g ↦ X.kernelForm g` over
+`X.pairLift` is the weighted sum (`stdClassSum`) of the theta kernel `g ↦ X.kernelForm g` over
 the double cosets of the rational points and `X.chosenLevel`, the group of integral points that
 reduce to `1` at the chosen places. It is also the weighted sum of the translated kernel
 `g ↦ X.kernelForm (g * z)` over the same double cosets. -/
-lemma trivialLift_eq_stdClassSum_translate (X : LValueData E n) (z : Gf E Unit) :
-    X.trivialLift = stdClassSum X.chosenLevel fun g : Gf E Unit ↦ X.kernelForm (g * z) := by
+lemma pairLift_eq_stdClassSum_translate (X : LValueData E n) (z : Gf E Unit) :
+    X.pairLift = stdClassSum X.chosenLevel fun g : Gf E Unit ↦ X.kernelForm (g * z) := by
   -- The group is commutative, so conjugation by `z` fixes the level, and translation by `z` only
   -- permutes the classes.
   obtain ⟨h_left : stdRatPoints.FixesLeft X.kernelForm,
@@ -412,13 +478,13 @@ lemma normalizedDescent_eq_inner_kernelForm (X : LValueData E n) (x : GInf E X.d
   rw [X.kernelForm_eq_vectorKernelForm x, normalizedDescent_eq_inner_vectorKernelForm]
 
 /-- For a form `y` on `V` and a finite point `z` of `U(1)`, the inner product of the lift
-`X.trivialLift` with `y` is the class sum over `U(1)`, at the principal level at the chosen places,
+`X.pairLift` with `y` is the class sum over `U(1)`, at the principal level at the chosen places,
 of `g ↦ θ y (g z)`, where `θ` is the descent `New.DescentPair.normalizedDescent`. -/
-lemma inner_trivialLift (X : LValueData E n) (z : Gf E Unit) (y : X.descentPair.FormV) :
-    inner ℂ X.trivialLift y =
+lemma inner_pairLift (X : LValueData E n) (z : Gf E Unit) (y : X.descentPair.FormV) :
+    inner ℂ X.pairLift y =
       stdClassSum X.chosenLevel fun g : Gf E Unit ↦
         X.descentPair.normalizedDescent y (1, g * z) := by
-  simp_rw [X.trivialLift_eq_stdClassSum_translate z, X.normalizedDescent_eq_inner_kernelForm]
+  simp_rw [X.pairLift_eq_stdClassSum_translate z, X.normalizedDescent_eq_inner_kernelForm]
   -- The inner product with `y` is additive in its first argument, so commutes with class sums.
   simpa using map_classSum (innerSLFlip ℂ y) fun g : Gf E Unit ↦ X.kernelForm (g * z)
 
@@ -663,57 +729,59 @@ lemma LValueData.map_pairWeilFinite_blockDatum {P : Parameters} {s : ℕ} {n : T
       rw [h_char, smul_smul]
       ring_nf
 
+/-- Conjugate the lift data by `σ`: keep the finite places, permute the row lengths, and
+conjugate the automorphic character and its tame part. -/
+def LValueData.conj {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+    (X : LValueData (P.E s) n) (σ : Gal(ℂ/K P)) : LValueData (P.E s) n where
+  toLevelPlaces := X.toLevelPlaces
+  rowLength τ := X.rowLength ((placePerm s σ).symm τ)
+  u1Char := X.hasWeight.conjChar (σ := σ) apply_Phi_eq_Phi_placePerm
+  tamePart w := (X.tamePart w).ringHomComp σ
+  hasWeight := (X.hasWeight.conjChar_spec (σ := σ) apply_Phi_eq_Phi_placePerm).1
+  one_lt_card := X.one_lt_card
+  unramified w hw := by simp [X.unramified w hw]
+
+/-- The pair lift multiplied by the jet scale to the total order of its derivatives. -/
+def LValueData.jetScaledPairLift {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] (X : LValueData (P.E s) n) : X.descentPair.FormV :=
+  P.jetScale s ^ (∑ τ : InfinitePlace (P.E s), X.rowLength τ) • X.pairLift
+
 /-- Conjugates of the lift. The parameters `P` and the natural number `s` give the CM field `P.E s`
 over the imaginary quadratic field `K P`, the positive number `P.bigOmega s` and the scale
 `P.jetScale s` at which Taylor series of theta functions are taken. Fix places `S` of `P.E s` with
 no places of the twist (`S.TwistIndex` is empty), and `σ ∈ Gal(ℂ/K P)`. Data `X : LValueData` on
 `S` add row lengths `X.rowLength τ` at the infinite places and a character `X.u1Char` of adelic
-`U(1)`. The lift `X.trivialLift` is the class sum over `U(1)` of the theta kernel of `X`; its value
+`U(1)`. The lift `X.pairLift` is the class sum over `U(1)` of the theta kernel of `X`; its value
 at a finite point `h` of `U(n)` is a vector of the Weyl module of the one-row weight, with
 coordinates `i` indexed by a basis tableau `i τ` at each `τ`.
 
 There are constants `t`, `l` and `u` with `‖t‖ = (√(P.bigOmega s))⁻¹` and `l ≠ 0` such that the
 following holds for all data `X` on `S` with `card n = 2 * m`. Let `e = placePerm s σ`, the
-permutation of the infinite places by `σ`. Let `μ` be a character of weight
-`-(X.rowLength (e⁻¹ τ) + card n / 2)` at each infinite place `τ`, with tame part `ψ` trivial off the
-places, and `μ v = σ (X.u1Char v)` at finite points `v`. Let `Y` be the data on `S` with character
-`μ` and row lengths `X.rowLength (e⁻¹ τ)`. Put `D = ∑ τ, X.rowLength τ`. The conjugate under `σ` of
-the `i`-th coordinate of `P.jetScale s ^ D • X.trivialLift` at `h` is the product of `t ^ D`, `l`
+permutation of the infinite places by `σ`, and let `Y = X.conj σ` with character `μ`. Put
+`D = ∑ τ, X.rowLength τ`. The conjugate under `σ` of
+the `i`-th coordinate of `X.jetScaledPairLift` at `h` is the product of `t ^ D`, `l`
 and three more factors. The first is the value at `u` of `Y.descentPair.charV`, which is `μ` times
 the `m`-th power of the character `WeilData.upsilonU1`. The second is
 `multiplierRatio σ = σ Δ / Δ`, for the multiplier `Δ` of the Weil representation, at the finite
 component of the map `x ↦ h x` on columns, the image of `(1, 1, h)` under `G.onHom`. The third is
-the coordinate of the lift of `Y` at `h` with index `τ ↦ i (e⁻¹ τ)`. -/
-lemma LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype n] [DecidableEq n]
+the coordinate of the lift of `Y` at `h` with index `τ ↦ i (e⁻¹ τ)`.
+The conjugate data are now supplied by `LValueData.conj`. -/
+lemma LValueData.map_pairLift {P : Parameters} {s : ℕ} (n : Type) [Fintype n] [DecidableEq n]
     (S : LevelPlaces (P.E s)) (h_no_twist : IsEmpty S.TwistIndex) (σ : Gal(ℂ/K P)) :
     ∃ (t l : ℂ) (u : unitary (𝔸 (P.E s))),
       ‖t‖ = (√(P.bigOmega s))⁻¹ ∧
       l ≠ 0 ∧
-      ∀ {X : LValueData (P.E s) n} {e : Equiv.Perm (NumberField.InfinitePlace (P.E s))}
-        {μ : AutChar (P.E s)} {ψ : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ} {m : ℕ}
-        (hμ_weight : μ.HasWeight
-          (fun τ : NumberField.InfinitePlace (P.E s) ↦
-            -(X.rowLength (e.symm τ) + Fintype.card n / 2 : ℕ)) ψ)
-        (hψ_unramified : ∀ w : FinPlace (P.E s), w ∉ X.places → ψ w = 1)
-        (_hX_places : X.toLevelPlaces = S),
-        let Y : LValueData (P.E s) n :=
-          { toLevelPlaces := X.toLevelPlaces
-            rowLength := fun τ : NumberField.InfinitePlace (P.E s) ↦ X.rowLength (e.symm τ)
-            u1Char := μ
-            tamePart := ψ
-            hasWeight := hμ_weight
-            one_lt_card := X.one_lt_card
-            unramified := hψ_unramified }
-        ∀ (_hm : Fintype.card n = 2 * m) (_he : placePerm s σ = e)
-          (_hμ : ∀ v : unitary (𝔸 (P.E s)), (v : 𝔸 (P.E s)).fst = 1 →
-            μ.val v = σ (X.u1Char.val v))
+      ∀ {X : LValueData (P.E s) n} {m : ℕ},
+        X.toLevelPlaces = S →
+        let e := placePerm s σ
+        let Y := X.conj σ
+        ∀ (_hm : Fintype.card n = 2 * m)
           (h : Gf (P.E s) n) (i : WeylIndex n X.descentPair.columnCount),
-          σ ((P.jetScale s ^ (∑ τ : NumberField.InfinitePlace (P.E s), X.rowLength τ) •
-              X.trivialLift) h i) =
+          σ (X.jetScaledPairLift h i) =
             (t ^ ∑ τ : NumberField.InfinitePlace (P.E s), X.rowLength τ) *
               (l * Y.descentPair.charV.val u) *
               multiplierRatio σ (G.onHom (s := X.descentPair.signs) (s' := 1) (1, 1, h)).snd *
-              Y.trivialLift h fun τ : NumberField.InfinitePlace (P.E s) ↦ i (e.symm τ) := by
+              Y.pairLift h fun τ : NumberField.InfinitePlace (P.E s) ↦ i (e.symm τ) := by
   -- Both sides are class sums over `U(1)`, the right one after translation by `z⁻¹`; compare them
   -- term by term. The kernels are jets of data, and the semilinear map `L` of
   -- `exists_isJetConjugation` carries one datum to a multiple of the other.
@@ -727,28 +795,27 @@ lemma LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype 
   obtain ⟨h_vac, hL_schrodinger⟩ := hL.scalesTranslations.map_schrodingerOp_of_factors hS_disjoint ha
   have hl : l ≠ 0 := by
     intro hl_zero
-    change L (stdLineHom (P.E s) n).vacElem =
-      l • (stdLineHom (P.E s) n).ω (1, scalarFin _ z) (stdLineHom (P.E s) n).vacElem at h_vac
+    dsimp only [l] at hl_zero
     have h_zero : (stdLineHom (P.E s) n).vacElem = 0 :=
       hL.eq_zero_of_map_eq_zero vacElem_mem_finitePart (by rw [h_vac, hl_zero, zero_smul])
     simpa [h_zero] using (stdLineHom (P.E s) n).dataInner_vacElem_vacElem
   obtain ⟨ht_sq : ‖t‖ ^ 2 = (P.bigOmega s)⁻¹, hL_scale, hL_jet⟩ := hL
   refine ⟨t, l, detFin 1 (scalarFin Unit z⁻¹), ?_, hl, ?_⟩
   · rw [← Real.sqrt_sq (norm_nonneg t), ht_sq, Real.sqrt_inv]
-  rintro X e μ ψ m hμ_weight hψ_unramified rfl Y hm he hμ h i
-  rw [he] at hL_jet
+  rintro X m rfl e Y hm h i
+  have hμ := (X.hasWeight.conjChar_spec (σ := σ) apply_Phi_eq_Phi_placePerm).2
   set D : ℕ := ∑ τ : InfinitePlace (P.E s), X.rowLength τ
   set c : ℂ := t ^ D * (l * Y.descentPair.charV.val (detFin 1 (scalarFin Unit z⁻¹))) *
     multiplierRatio σ (G.onHom (s := X.descentPair.signs) (s' := 1) (1, 1, h)).snd
   set i' : WeylIndex n Y.descentPair.columnCount := fun τ : InfinitePlace (P.E s) ↦ i (e.symm τ)
   suffices h_term : ∀ g : Gf (P.E s) Unit, σ (P.jetScale s) ^ D * σ (X.kernelForm g h i) =
       c * Y.kernelForm (g * scalarFin Unit z⁻¹) h i' by
-    have hX_sum : (P.jetScale s ^ D • X.trivialLift) h i =
+    have hX_sum : X.jetScaledPairLift h i =
         P.jetScale s ^ D * stdClassSum X.chosenLevel fun g ↦ X.kernelForm g h i :=
       congrArg (P.jetScale s ^ D * ·) (map_classSum (LinearMap.proj i ∘ₗ evalForm h) X.kernelForm)
-    have hY_sum : Y.trivialLift h i' =
+    have hY_sum : Y.pairLift h i' =
         stdClassSum X.chosenLevel fun g ↦ Y.kernelForm (g * scalarFin Unit z⁻¹) h i' := by
-      rw [Y.trivialLift_eq_stdClassSum_translate (scalarFin Unit z⁻¹)]
+      rw [Y.pairLift_eq_stdClassSum_translate (scalarFin Unit z⁻¹)]
       exact map_classSum (LinearMap.proj i' ∘ₗ evalForm h) _
     rw [hX_sum, hY_sum, map_mul, map_pow, map_classSum, mul_classSum, mul_classSum]
     exact congrArg (stdClassSum X.chosenLevel) (funext h_term)
@@ -771,7 +838,8 @@ lemma LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype 
     _ = c * Y.kernelForm (g * scalarFin Unit z⁻¹) h i' := by
       rw [X.map_pairWeilFinite_blockDatum hL_scale h_no_twist hL_schrodinger hm Y rfl hμ g h]
       simp only [map_smul, smul_mulVec, Pi.smul_apply, smul_eq_mul]
-      rw [Y.schurJet_jetSeries_eq_kernelForm, Equiv.sum_comp e.symm X.rowLength]
+      have h_degree : (∑ τ, Y.rowLength τ) = D := Equiv.sum_comp e.symm X.rowLength
+      rw [Y.schurJet_jetSeries_eq_kernelForm, h_degree]
       ring
 
 end CharacterLiftGalois

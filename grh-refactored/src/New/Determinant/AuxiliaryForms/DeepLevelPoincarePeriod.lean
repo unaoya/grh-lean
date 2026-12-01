@@ -112,13 +112,12 @@ weight of the lowest `K`-type is `0` on the block `D.InitIndex 0` of the basis i
 other than the last. On the other `2 ϱ + 2` (and for `Ỹ^0_0` one more) indices, `ϱ = D.ϱ` being the
 number of hyperbolic planes of `Y₀`, the signs alternate and the weight decreases strictly within
 `[-3 B, -B]`, where `B = D.liftWeight 0 τ` is the weight `κ + Δ / 2` for the weight `κ` and gap
-`Δ` of the data.
-Rewritten from `exists_isSteep` to give the value explicitly. -/
+`Δ` of the data. -/
 noncomputable def New.Data.steepNumbering {P : Parameters} (D : Data P) (z : Bool) :
     D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0 :=
   finSumFinEquiv.trans ((finCongr (by grind [n])).trans (D.gridNumber z).symm)
 
-/-- Specification of the expression from `exists_isSteep`. -/
+/-- The steep numbering works at every infinite place. -/
 lemma New.Data.steepNumbering_spec {P : Parameters} (D : Data P) (z : Bool) :
     let e := D.steepNumbering z
     ∀ τ : D.Φ, DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) e := by
@@ -317,22 +316,19 @@ def New.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [
     ((V.sum (signedSpace (n := Unit) E 1)).move u).vecAtPoint y =
       (u⁻¹ * γ * inlLine E s k).adeleMatrix *ᵥ Pi.single (.inr ()) 1
 
-/-- Read the last column of a supplied rational matrix on the space plus a line.
-Rewritten from `New.Space.exists_isLastColumn`. -/
+/-- Read the last column of a supplied rational matrix on the space plus a line. -/
 def New.Space.lineLastColumn {E n : Type} [Field E] [Fintype n]
     (g : Matrix (n ⊕ Unit) (n ⊕ Unit) E) : n ⊕ Unit → E :=
   g *ᵥ (0 ⊕ᵥ 1)
 
-/-- Take the last column of the inverse image under the rational point embedding.
-Rewritten from `New.Space.exists_isLastColumn`. -/
+/-- Take the last column of the inverse image under the rational point embedding. -/
 noncomputable def New.Space.rationalLineLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) : n ⊕ Unit → E :=
   let Z := V.sum (signedSpace (n := Unit) E 1)
   Space.lineLastColumn ((MonoidHom.ofInjective Z.ratEmbed_injective).symm γ).val.val
 
-/-- The computed column agrees with the adelic coordinates at every point.
-Rewritten from `New.Space.exists_isLastColumn`. -/
+/-- The computed column agrees with the adelic coordinates at every point. -/
 lemma New.Space.rationalLineLastColumn_spec {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) :

@@ -133,7 +133,7 @@ variable (V κ) in
 /-- A positive definite sesquilinear form on the forms of weight `κ` on `V` for which right
 translation by the finite adelic unitary group is unitary (`New.IsUnitary`), chosen by
 `New.Space.exists_isUnitary_formTranslation`. -/
-noncomputable def Space.invariantForm : V.forms κ →ₗ⋆[ℂ] V.forms κ →ₗ[ℂ] ℂ :=
+noncomputable def Space.invariantForm : V.AlgebraicForm κ →ₗ⋆[ℂ] V.AlgebraicForm κ →ₗ[ℂ] ℂ :=
   (V.exists_isUnitary_formTranslation κ).choose
 
 variable (V κ) in

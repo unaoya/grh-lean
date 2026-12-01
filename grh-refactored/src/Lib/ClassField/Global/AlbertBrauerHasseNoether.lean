@@ -110,13 +110,11 @@ lemma IsComplexConj.mul_self (hc : IsComplexConj c) : c * c = 1 := by
   refine G.faithful.eq_of_smul_eq_smul fun x : Ω ↦ j.injective ?_
   simp [mul_smul, hj]
 
-/-- Intersect the stabilizer of the given root with the kernel of twice the character.
-Rewritten from `New.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`. -/
+/-- Intersect the stabilizer of the given root with the kernel of twice the character. -/
 noncomputable def cyclicClassKillingSubgroup (χ : QZChar Γ) (y : DiscreteUnits Ω) : OpenSubgroup Γ :=
   ⟨_, G.isOpen_stabilizer (y.toMul : Ω)⟩ ⊓ ⟨_, isOpen_ker (χ + χ)⟩
 
-/-- The explicit subgroup contains complex conjugations and kills the class of the given square.
-Rewritten from `New.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`. -/
+/-- The explicit subgroup contains complex conjugations and kills the class of the given square. -/
 lemma IsTotallyPositive.cyclicClassKillingSubgroup_spec {χ : QZChar Γ} {x : Kˣ}
     (hx : IsTotallyPositive x.val) {y : DiscreteUnits Ω}
     (hy : 2 • y = (DiscreteUnits.ofBase Γ Ω (.ofMul x)).val) :

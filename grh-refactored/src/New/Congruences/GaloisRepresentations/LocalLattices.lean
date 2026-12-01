@@ -93,15 +93,13 @@ noncomputable abbrev localLattice {m : Type} [Fintype m] [DecidableEq m]
     Lift.GalLattice O (decompGroup (AbsGal D) (placeOver v.val)) :=
   matrixLattice (ρ.comp (decompGroup (AbsGal D) (placeOver v.val)).subtype)
 
-/-- Include an integral vector and act by the supplied lattice basis change.
-Rewritten from `New.Selmer.IsLatticeIn.exists_equivariant_embedding`. -/
+/-- Include an integral vector and act by the supplied lattice basis change. -/
 noncomputable def latticeVectorMap (B : GL n (PadicAlgCl ℓ)) :
     (n → ↑O) →ₗ[ℤ_[ℓ]] (n → PadicAlgCl ℓ) :=
   B.toLin.toLinearEquiv.toLinearMap.restrictScalars ℤ_[ℓ] ∘ₗ O.val.val.toLinearMap.compLeft n
 
 /-- The vector map is injective and semilinear, carries the standard basis to the columns
-of the basis change, and intertwines the given representations.
-Rewritten from `New.Selmer.IsLatticeIn.exists_equivariant_embedding`. -/
+of the basis change, and intertwines the given representations. -/
 lemma latticeVectorMap_spec {u : AbsGal D →* Matrix n n O} {R : GalRep ℓ D.E n}
     (B : GL n (PadicAlgCl ℓ))
     (hB : ∀ g : AbsGal D, ↑(B⁻¹ * R g * B) = (u g).map O.val.val) :

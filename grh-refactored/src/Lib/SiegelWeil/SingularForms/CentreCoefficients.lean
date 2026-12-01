@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.DualPair.AutomorphicFunctions
-public import Lib.Adelic.Witt.IwasawaDecomposition
+public import Lib.Adelic.HermitianIsometries.IwasawaDecomposition
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.MixedModel.ZeroTerm
 public import Lib.ClassField.Local.AdelesAtPlaces
@@ -230,7 +230,7 @@ form with signs s. -/
 lemma gram_atRealPlace (v : InfinitePlace E) :
     (atRealPlace x v)ᴴ * signMatrix s * atRealPlace x v = atRealPlace (xᴴ * stdForm E s * x) v := by
   ext i j
-  simp [mul_apply, stdForm, signMatrix, diagonal, Prod.fst_sum]
+  simp [mul_apply, stdForm, diagonal, Prod.fst_sum]
 
 end New.Exchange
 

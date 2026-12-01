@@ -144,7 +144,7 @@ lemma integral_beta_mul_realVac {ι : Type*} [Fintype ι] [DecidableEq ι] (x c 
       (realHeisenberg 1).β y b * (realVac c * realVac b) = realVac c * realVac y *
         exp (-(2⁻¹ * (star b ⬝ᵥ b + star y ⬝ᵥ b - (star b ⬝ᵥ y + star y ⬝ᵥ y)))) := by
     have h_β : (realHeisenberg 1).β y b = exp ((star b ⬝ᵥ y - star y ⬝ᵥ b) / 2) := by
-      simp [realHeisenberg, signMatrix]
+      simp [realHeisenberg]
     simp only [h_β, realVac, ← exp_add]
     congr 1
     ring
@@ -251,35 +251,31 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw (hT : D.IsMixedLaw T) {g : G E s}
   rw [h_zero]
   exact key a 1
 
-/-- The coordinate of the translated real vector along the dual isotropic frame.
-Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+/-- The coordinate of the translated real vector along the dual isotropic frame. -/
 noncomputable def fockSliceDualCoord (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E))
     (y : InfinitePlace E × n → ℂ) : InfinitePlace E × p → ℂ :=
   realMatrix (t.valᴴ * D.lCoord * g.adeleMatrix) *ᵥ y
 
-/-- The bicharacter of the two isotropic coordinates in the mixed model.
-Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+/-- The bicharacter of the two isotropic coordinates in the mixed model. -/
 noncomputable def fockSlicePhase (D : V.Splitting V₀ p) (g : G E s)
     (y : InfinitePlace E × n → ℂ) : ℂ :=
   (adelicHeisenberg E 1).β ((D.lCoord * g.adeleMatrix) *ᵥ realVec y)
     ((D.kCoord * g.adeleMatrix) *ᵥ realVec y)
 
 /-- The translated vacuum in the mixed model is a phase times a Gaussian times a translated
-vacuum in the residual space. Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+vacuum in the residual space. -/
 noncomputable def fockSliceKernel (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E))
     (y : InfinitePlace E × n → ℂ) : fockSpace (realSigns E s₀) :=
   let a := D.fockSliceDualCoord g t y
   (D.fockSlicePhase g y * exp (-(star a ⬝ᵥ a))) •
     realHeisenbergOp (realMatrix (D.iCoord * g.adeleMatrix) *ᵥ y) Fock.vacVector
 
-/-- Integrate the translated vacuum to obtain the real slice operator.
-Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+/-- Integrate the translated vacuum to obtain the real slice operator. -/
 noncomputable def fockSlice (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E)) :
     fockSpace (realSigns E s) →L[ℂ] fockSpace (realSigns E s₀) :=
   liftIntegral (D.fockSliceKernel g t)
 
-/-- An adapted real slice evaluates the mixed law on integrated vectors.
-Rewritten from `exists_apply_zero_omega_integrated_eq`. -/
+/-- An adapted real slice evaluates the mixed law on integrated vectors. -/
 lemma IsAdapted.fockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
     {t : GL p (𝔸 E)} (hg : D.IsAdapted g t)
     (v : fockSpace (realSigns E s)) (f : 𝒮 V) :
@@ -325,22 +321,19 @@ lemma IsAdapted.fockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
   exact (hL (V₀.integrated.flip (T 0 u)) (T 0 ∘L V.ω g ∘L V.integrated.flip f) h_translate v).symm
 
 set_option synthInstance.maxHeartbeats 150000 in
-/-- Correct the real slice on the vacuum line by a rank-one operator.
-Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+/-- Correct the real slice on the vacuum line by a rank-one operator. -/
 noncomputable def vacuumPreservingFockSlice (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E)) :
     fockSpace (realSigns E s) →L[ℂ] fockSpace (realSigns E s₀) :=
   D.fockSlice g t +
     (fockInner (Fock.vacVector : fockSpace (realSigns E s))).smulRight
       (Fock.vacVector - D.fockSlice g t Fock.vacVector)
 
-/-- The rank-one correction sends the vacuum to the vacuum.
-Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+/-- The rank-one correction sends the vacuum to the vacuum. -/
 lemma vacuumPreservingFockSlice_vac {g : G E s} {t : GL p (𝔸 E)} :
     D.vacuumPreservingFockSlice g t Fock.vacVector = Fock.vacVector := by
   simp [vacuumPreservingFockSlice, realVac]
 
-/-- The rank-one correction vanishes after integrating against the residual vector.
-Rewritten from `exists_map_vacVector_apply_zero_omega_eq`. -/
+/-- The rank-one correction vanishes after integrating against the residual vector. -/
 lemma IsAdapted.vacuumPreservingFockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
     {t : GL p (𝔸 E)} (hg : D.IsAdapted g t)
     (v : fockSpace (realSigns E s)) (f : 𝒮 V) :

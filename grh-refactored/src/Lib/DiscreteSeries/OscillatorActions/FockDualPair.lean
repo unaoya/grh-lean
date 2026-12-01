@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
+public import Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Weil.OscillatorData.DualPairOperations
@@ -345,7 +345,7 @@ theorem swap_oscRows_E (a b : C) :
   -- gives each term of the sum.
   have h_sign (r : R) : T.indexSign (T.varEquiv (r, a)) = T.indexSign (T.varEquiv (r, b)) ↔ ε' a =
     ε' b := by
-    simp [pairSign]
+    simp
   have h_sum : ∑ r : R, glOp T.swap.indexSign (T.swap.varEquiv (a, r)) (T.swap.varEquiv (b, r)) =
       (if ε' a = ε' b then -1 else 1 : ℂ) •
         ∑ r : R, lowerOp T.indexSign (T.varEquiv (r, a)) * raiseOp T.indexSign
@@ -418,7 +418,7 @@ theorem FockDualPair.IsMatchedPair.swap {l' : HCParam ε'} {l : HCParam ε} {r :
   obtain ⟨h_param, h_large⟩ := hrc
   -- Both the sign of the variable and the centred parameter change sign.
   have h_sign : (T.swap.varSign (c, r) : ℤ) = -T.varSign (r, c) := by
-    simp [pairSign, mul_right_comm]
+    simp [mul_right_comm]
   have h_neg : T.swap.centredParam l' c = -T.centredParam l r := by rw [h_param, neg_neg]
   exact ⟨by rwa [T.swap_swap], by rwa [abs_sub_comm, h_sign, h_neg, neg_mul_neg]⟩
 
@@ -468,15 +468,22 @@ theorem oscRows_E_eq_polarisation_sub {a b : R} {P : MvPolynomial ι ℂ} (hab :
         (if a = b then (T.vacuumWeight (ε a) : ℂ) else 0) • P := by
   classical
   -- A column of sign `1` gives `X_a ∂_b` and one of sign `-1` gives `-∂_a X_b = -X_b ∂_a - δ_ab`.
-  have h_sign (c : C) : T.varSign (a, c) = T.varSign (b, c) := by simp [pairSign, hab]
+  have h_sign (c : C) : T.varSign (a, c) = T.varSign (b, c) := by simp [hab]
   have h_term (c : C) : glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P =
       if T.varSign (b, c) = 1 then X (T.varEquiv (a, c)) * pderiv (T.varEquiv (b, c)) P
       else -(X (T.varEquiv (b, c)) * pderiv (T.varEquiv (a, c)) P) - if a = b then P else 0 := by
     split_ifs with h h_eq <;>
-      simp [glOp, raiseOp, lowerOp, *]; ring
-  simp [oscRows_E, oscRowsUnit, hab, h_term, h_sign, sum_ite, polarisation, vacuumWeight,
-    pairSign, units_ne_iff_eq_neg, sum_sub_distrib, DFunLike.ite_apply]
-  split_ifs <;> simp [Algebra.smul_def] <;> ring
+      simp only [glOp, raiseOp, FockDualPair.indexSign, Function.comp_apply, Equiv.symm_apply_apply,
+        ↓reduceIte, lowerOp, neg_mul, LinearMap.neg_apply, Module.End.mul_apply,
+        LinearMap.mulLeft_apply, Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul, pderiv_X,
+        single_eq_same, mul_one, neg_add_rev, ne_eq, EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq,
+        and_true, not_false_eq_true, single_eq_of_ne', mul_zero, add_zero, sub_zero, *]; ring
+  simp only [oscRows_E, oscRowsUnit, hab, ↓reduceIte, FockDualPair.indexSign, one_smul,
+    LinearMap.add_apply, LinearMap.coe_sum, Finset.sum_apply, h_term, pairSign, sum_ite,
+    units_ne_iff_eq_neg, sum_sub_distrib, sum_neg_distrib, sum_const, nsmul_eq_mul,
+    DFunLike.ite_apply, Module.End.intCast_apply, zsmul_eq_mul, LinearMap.zero_apply,
+    polarisation, h_sign, vacuumWeight, ne_eq, cast_sub, cast_natCast, ite_smul, zero_smul]
+  split_ifs <;> simp [*, Algebra.smul_def] <;> ring
 
 /-- The inner product `⟪P, Q⟫ = fockPairing (conj P) Q` on polynomials, the Fischer inner product,
 makes them a normed group. -/
@@ -571,7 +578,7 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
         glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P :=
     hQ.trans (LinearMap.sum_apply ..)
   have h_sign (c : C) : T.varSign (b, c) = -T.varSign (a, c) := by
-    simp [pairSign, (units_ne_iff_eq_neg.1 hab.symm)]
+    simp [(units_ne_iff_eq_neg.1 hab.symm)]
   have h_η (r : R) (c : C) : T.indexSign (T.varEquiv (r, c)) = T.varSign (r, c) := by simp
   have hQ_deg : Q ∈ polyDegreeLE (j - 2) := by
     rw [hQ_sum]
@@ -590,7 +597,10 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
         else 0) = -⟪A c, P⟫_ℂ := by
     split_ifs with hc
     · -- Here the two operators are `-∂ ∂` and `X * X`, and `X` is adjoint to `∂`.
-      simp [A, glOp, h_sign, hc, raiseOp, lowerOp]
+      simp only [glOp, raiseOp, FockDualPair.indexSign, Function.comp_apply, Equiv.symm_apply_apply,
+        hc, neg_units_ne_self, ↓reduceIte, lowerOp, h_sign, neg_neg, neg_mul, LinearMap.neg_apply,
+        Module.End.mul_apply, Derivation.coeFn_coe, inner_neg_right, mul_ite, ite_mul,
+        LinearMap.mulLeft_apply, inner_X_mul, A]
     · -- Here `A c` is `-∂ ∂ Q`, of degree at most `j - 4`, so it lies in `G`.
       have hA_low : A c ∈ polyDegreeLE (j - 4) := glOp_mem_polyDegreeLE hQ_deg
         (by grind [Units.val_neg, Units.val_one, units_eq_one_or (T.varSign (a, c))])
@@ -621,9 +631,14 @@ theorem isLaplaceHarmonic_of_isKHighest {ν : R → ℤ} {l : HCParam ε} {P : M
       T.oscRows.E x z (T.fockLaplacian a b P) = T.fockLaplacian a b (T.oscRows.E x z P) +
         (if z = a then T.fockLaplacian x b P else 0) -
           if b = x then T.fockLaplacian a z P else 0 := by
-    simp +contextual [oscRows_E, oscRowsUnit, fockLaplacian, pairSign, h, glOp, raiseOp_comm,
-      lowerOp_comm, lowerOp_raiseOp, -zsmul_eq_mul, apply_ite (raiseOp ..),
-      apply_ite (lowerOp ..), sum_comm (t := univ), ite_and, sum_add_distrib, DFunLike.ite_apply]
+    simp +contextual only [oscRows_E, oscRowsUnit, h, ↓reduceIte, glOp, FockDualPair.indexSign,
+      one_smul, fockLaplacian, pairSign, LinearMap.coe_sum, Finset.sum_apply, Module.End.mul_apply,
+      map_sum, LinearMap.add_apply, lowerOp_raiseOp, EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq,
+      ite_and, map_add, apply_ite (raiseOp ..), map_zero, sum_add_distrib, sum_ite_irrel, sum_ite_eq',
+      mem_univ, sum_const_zero, DFunLike.ite_apply, Module.End.intCast_apply, LinearMap.zero_apply,
+      sum_comm (t := univ), lowerOp_comm, apply_ite (lowerOp ..),
+      LinearMap.map_smul_of_tower, raiseOp_comm]
+    simp only [← sum_filter, mem_filter, mem_univ, true_and]
     abel
   -- Induction on `l b - l a`.
   suffices h_all : ∀ p : R × R, ε p.1 ≠ ε p.2 → T.fockLaplacian p.1 p.2 P = 0 from
@@ -653,13 +668,13 @@ theorem mapsTo_perpInDegree {a : R} {N G : Submodule ℂ (MvPolynomial ι ℂ)} 
   have h_deg {a b : R} {z : MvPolynomial ι ℂ} (hab : ε a = ε b) (hz : z ∈ polyDegreeLE j) :
       T.oscRows.E a b z ∈ polyDegreeLE j := by
     have h_sum : ∑ c, glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) z ∈ polyDegreeLE j :=
-      sum_mem fun c _ ↦ glOp_mem_polyDegreeLE hz (by simp [pairSign, hab])
+      sum_mem fun c _ ↦ glOp_mem_polyDegreeLE hz (by simp [hab])
     simp [oscRows_E, oscRowsUnit, hab, ← cast_smul_eq_zsmul ℂ, DFunLike.ite_apply,
       -FockDualPair.indexSign]
     grind [smul_mem, add_mem]
   have h_adj (y z : MvPolynomial ι ℂ) : ⟪z, T.oscRows.E a b y⟫_ℂ = ⟪T.oscRows.E b a z, y⟫_ℂ := by
     obtain rfl | h_ne := eq_or_ne a b <;>
-      simp [oscRows_E_eq_polarisation_sub, polarisation, *, Ne.symm, mul_comm, pairSign]
+      simp [oscRows_E_eq_polarisation_sub, polarisation, *, Ne.symm, mul_comm]
   intro y ⟨hy_perp, hy_deg⟩
   refine ⟨fun z ⟨hz_deg, hz_mem⟩ ↦ ?_, h_deg hab hy_deg⟩
   rw [h_adj, hy_perp _ ⟨h_deg hab.symm hz_deg, hN hz_mem⟩]

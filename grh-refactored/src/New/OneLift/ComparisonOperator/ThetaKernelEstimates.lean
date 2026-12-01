@@ -270,8 +270,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
   let tLift (p : n' × n) : Ô E := lift p.2 p.1
   have h_char :
       traceChar t ∘ vecToMatrix = fun x ↦ 𝔪.primAddChar (x ⬝ᵥ 𝔪.reduction ∘ tLift) := by
-    simp [funext_iff, tLift, hlift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar,
-      vecToMatrix]
+    simp [funext_iff, tLift, hlift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar]
   let y : n' × n → 𝔸 E := finVec (star (idem 𝔪.places • 𝔪.generator⁻¹.1 • Subtype.val ∘ tLift))
   let zf : n' × n → 𝔸 E := fun i ↦ (0, (z i).2)
   have h_zf : finVec (finCoord z) = zf := funext fun i ↦ by simp [finVec, finCoord, zf]
@@ -343,7 +342,7 @@ lemma le_norm_realCoord {ι : Type} [Fintype ι] [DecidableEq ι] {ε : ι → �
       calc _ = m * ‖Φ w c‖ * ‖(V.vecAtPoint y i).1 w‖ := by
             simp [abs_of_nonneg, hm_pos.le, archCoords, mul_assoc]
         _ ≤ √(2 * Real.pi * (Φ w j).im) * V.firstMinimum * ‖(V.vecAtPoint y i).1 w‖ := by grw [hm]
-        _ = _ := by simp [abs_of_nonneg, realCoord, V.firstMinimum_pos.le, val_scaleIdele_fst,
+        _ = _ := by simp [abs_of_nonneg, realCoord_apply, V.firstMinimum_pos.le, val_scaleIdele_fst,
           field]
     _ = _ := by simp [norm_smul, V.firstMinimum_pos.le, mul_comm]
 
@@ -361,7 +360,7 @@ lemma le_norm_realCoord_sub {ι : Type} [Fintype ι] [DecidableEq ι] {ε : ι �
     le_norm_realCoord V hc_ne hm_pos hm (by simpa [smul_sub] using sub_mem hy_mem hz_mem)
       (sub_ne_zero.2 hyz)
   -- The Fock coordinates of `y - z` are the differences of those of `y` and `z`.
-  simpa [← sub_div, realCoord, norm_eq] using diff_far
+  simpa [← sub_div, realCoord_apply, norm_eq] using diff_far
 
 /-- Let `V` be a hermitian space over `E` with adelic point `x` (`Space`). Its lattice
 `V.baseLattice` consists of the rational vectors `y` whose adelic vector `V.vecAtPoint y = x⁻¹ y`
@@ -441,9 +440,9 @@ lemma sum_dataInner_traceChar_div_card {𝔪 : Modulus E} (p : G E (homSigns s s
   by_cases hx : ∀ (i : n') (k : n), α⁻¹.val * (x (i, k)).2 ∈ Ô E
   · -- The sum of the characters `traceChar t` at a matrix vanishes unless the matrix is `0`.
     simp [finCoord, sum_addChar_trace_mul, isPrimitive_primAddChar, ← ext_iff, div_eq_inv_mul,
-      liftFn_apply, traceChar, vecToMatrix, vacuumFn, finVec, hx, h_red, mul_mem, idem_mem_Ô]
+      liftFn_apply, traceChar, vacuumFn, hx, h_red, mul_mem, idem_mem_Ô]
   · -- Off the integral vectors the vacuum vanishes.
-    simp [finCoord, vacuumFn, finVec, hx]
+    simp [finCoord, vacuumFn, hx]
 
 /-- Let the characters `a`, `b` of the unitary adeles of `E` (`AutChar`) have weights `γ`, `γ'` at
 the infinite places and tame parts `ψ`, `ψ'` at the finite ones, and let `Ψ` be the average of the
@@ -503,14 +502,13 @@ twisted by `a` and `b`. Then some `Ψ` has the property that, for all real point
 kernel at `(g u, h u')` is within `(100 (d + 2q) / m²) ^ q (‖u‖ ‖u'‖) ^ (3q) |⟨v, v⟩|` of
 `⟨v, Ω(u, u') v⟩`. Here `Ω` is the real Weil representation `realPairWeil γ γ'`, on the Fock space
 for the signs `(τ, (i, k)) ↦ s' i * s k`, and `‖u‖ = maxOpNorm u` is the largest operator norm of
-`u` at a place.
-Rewritten from `exists_norm_modKernel_sub_fockInner_le` to give the value explicitly. -/
+`u` at a place. -/
 noncomputable def averagedKernelDatum (a b : AutChar E) (𝔪 : Modulus E)
     (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s') :
     Matrix n' n 𝔪.ResidueRing → ℂ :=
   𝔼 t, conj (modKernel S T a b 𝔪 (traceChar t) Q g h) • traceChar t
 
-/-- Specification of the expression from `exists_norm_modKernel_sub_fockInner_le`. -/
+/-- The kernel of the averaged datum approximates a Fock matrix coefficient with the stated norm bound. -/
 lemma averagedKernelDatum_spec [Nonempty n] [Nonempty n']
     {a b : AutChar E} {γ γ' : InfinitePlace E → ℤ}
     {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ} {𝔪 : Modulus E} {g : G E s}
@@ -588,7 +586,10 @@ lemma averagedKernelDatum_spec [Nonempty n] [Nonempty n']
           split_ifs <;> simp [w, σ, χ, realPairWeil, prod_mul_distrib, norm_coe]
       _ ≤ _ := norm_fockInner_realHeisenbergOp_le σ hv hQ le_rfl (hm_pos.trans_le (h_far y))
   have h_zero : term 0 = fockInner v w := by
-    simp [term_eq, x, χ, finCoord, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]
+    have h_realCoord : realCoord (0 : n' × n → 𝔸 E) = 0 := by
+      funext p
+      simp
+    simp [term_eq, x, χ, finCoord, ← ZeroMemClass.zero_def, h_realCoord]
   rw [modKernel_expect_traceChar T ha hb g h Q hv u u', ← h_zero]
   -- Sum the bounds of the terms, use `dim ≤ q`, and collect the constants: `100 = 4 * 5 ^ 2`.
   calc ‖mean - term 0‖

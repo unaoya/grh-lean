@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.SelmerConditions.TameSelmerCocycles
 public import Lib.Cyclotomic.Kolyvagin.ReciprocityComponentBounds
 public import Lib.Cyclotomic.Voronoi
 

@@ -61,7 +61,7 @@ lemma mem_vecsOfSize_of_floorBasis_mulVec {x : Fin 2 ⊕ FloorPairs b m ⊕ ι �
       F.floorBasis b k i ∈ Γ.ofSize 1 := by
     revert k i
     -- `sum_boole_mul` evaluates the products with `inclMatrix`; `ite_mul` would hide its pattern.
-    simp [floorBasis, mul_apply, inclMatrix, Matrix.one_apply, -ite_mul, sum_boole_mul,
+    simp [floorBasis, mul_apply, Matrix.one_apply, -ite_mul, sum_boole_mul,
       Γ.hasMatrixSize_basisMatrix _, zero_one_mem_ofSize, ite_mem]
   have h_basis : Γ.HasMatrixSize 1 (F.floorBasis b)ᴴ := fun i k ↦ by
     simpa [neg_mem_iff_and_star_mem_iff] using h_entry k i
@@ -82,8 +82,7 @@ lemma mem_vecsOfSize_of_floorBasis_mulVec {x : Fin 2 ⊕ FloorPairs b m ⊕ ι �
 
 /-- The orthonormal basis vectors, indexed by ι, contain two blocks `blk₁`, `blk₂` of `F.blockRank`
 distinct vectors each, disjoint from each other and from the basis of X', which `F.freeIndex`
-indexes: the three index maps together form an injective map.
-Rewritten from `exists_blocks` to give the two blocks separately. -/
+indexes: the three index maps together form an injective map. -/
 noncomputable def firstBlockIndex (Γ : Gauge F) (i : Fin F.blockRank) : ι :=
   (Fintype.equivFin ι).symm ⟨Fintype.card ι - 2 * F.blockRank + i, by have := Γ.two_mul_blockRank_le; lia⟩
 
@@ -99,8 +98,7 @@ lemma blockIndices_spec (Γ : Gauge F) :
   -- The indices of X' come first and the two blocks fill the last `2 * F.blockRank` places.
   rintro (i | i | i) (k | k | k) h <;> simp [PlaceData.freeIndex, Fin.ext_iff] at h ⊢ <;> lia
 
-/-- The model measure in floor-basis coordinates, for volume or surface measure.
-Rewritten from `New.Floors.Gauge.exists_isSolvedIn`. -/
+/-- The model measure in floor-basis coordinates, for volume or surface measure. -/
 noncomputable def floorModelMeasure (b : Fin 𝔰.n) (_F : PlaceData ι T m)
     (ρ : Measure (𝔰.BesselIndex → A)) :
     Measure (Fin 2 ⊕ FloorPairs b m ⊕ ι ⊕ FloorPairs b m → A) :=
@@ -114,8 +112,7 @@ noncomputable def floorModelMeasure (b : Fin 𝔰.n) (_F : PlaceData ι T m)
 of a quadric in V_b. In the coordinates of the basis `F.floorBasis b`, ρ is solved in every block of
 `F.blockRank` distinct orthonormal basis vectors. That is, the other coordinates are free, and over
 each of their values the points of the block with all coordinates in `Γ.ofSize j` have mass at most
-Λ^(`F.blockRank` (j+1)), where Λ = `Γ.loss` is the constant of the gauge Γ.
-Rewritten from `New.Floors.Gauge.exists_isSolvedIn`. -/
+Λ^(`F.blockRank` (j+1)), where Λ = `Γ.loss` is the constant of the gauge Γ. -/
 lemma floorModelMeasure_spec {ρ : Measure (𝔰.BesselIndex → A)}
     (hρ : ρ = FloorGroups.floorVolume b ∨ ρ = F.floorQuadricMeasure b) :
     ρ = (floorModelMeasure b F ρ).map (F.floorBasis b *ᵥ ·) ∧
@@ -193,8 +190,7 @@ lemma setLIntegral_map_floorBasis_le
 of the columns of `F.orthonormalPart`. If φ is measurable and has integral at most B over the
 vectors of size j + 4 of X', then φ(y_X) has ρ-integral at most Λ^(99 n (j+6)) B over the vectors y
 of size j. Here y_X = `F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ y` is the vector of the products of the
-basis vectors of X' with y.
-Rewritten using `blockIndices`. -/
+basis vectors of X' with y. -/
 lemma setLIntegral_orthonormalPart_le {ρ : Measure (𝔰.BesselIndex → A)}
     {φ : (F.FreeIndex → A) → ℝ≥0∞}
     (hρ : ρ = FloorGroups.floorVolume b ∨ ρ = F.floorQuadricMeasure b)
@@ -205,7 +201,7 @@ lemma setLIntegral_orthonormalPart_le {ρ : Measure (𝔰.BesselIndex → A)}
   -- Pairing with the basis of X' reads off coordinates. Solve in a block disjoint from X'.
   have h_cols : F.orthonormalPart =
       (F.floorBasis b).submatrix id (inr ∘ inr ∘ inl ∘ F.freeIndex) := by
-    simp [← ext_iff, Matrix.mul_apply, floorBasis, inclMatrix, Matrix.one_apply]
+    simp [← ext_iff, Matrix.mul_apply, floorBasis, Matrix.one_apply]
   have h_coord (x : Fin 2 ⊕ FloorPairs b m ⊕ ι ⊕ FloorPairs b m → A) :
       F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ F.floorBasis b *ᵥ x =
         x ∘ inr ∘ inr ∘ inl ∘ F.freeIndex :=
@@ -387,8 +383,7 @@ lemma measurable_sectionPoint (c : A) : Measurable (sectionPoint (T := T) a c) :
 
 /-- The coordinates of a point of a section: for the Heisenberg element n = `heisenbergElem a t`
 with t = (ω, β), the point c n⁻¹ e*_a is c (e*_a - ω) plus a multiple of c e_a. Here ω is extended
-by zero to the floors at most a.
-Rewritten from `exists_sectionPoint_heisenbergElem_eq` to give the value explicitly. -/
+by zero to the floors at most a. -/
 noncomputable def heisenbergSectionCoefficient
     (t : ({k : 𝔰.BesselIndex // a + 1 ≤ floorOf k} → A) × skewAdjoint A) : A :=
   let ω := inclMatrix A Subtype.val *ᵥ t.1
@@ -530,8 +525,7 @@ size j + 5 of X', then φ(y_X) has integral at most |c|^(-1/2) Λ^(j+3) Λ^(99 n
 points y of size j of the section ⟨e_a, y⟩ = c, for a unit c. Here
 y_X = `F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ y` is the vector of the products of the basis vectors
 of X', which are indexed by `F.FreeIndex`, with y; the section carries `sectionMeasure T a c`;
-|c| = `modulus c`, Λ = `Γ.loss` and n = `𝔰.n`.
-Rewritten using `heisenbergSectionCoefficient`. -/
+|c| = `modulus c`, Λ = `Γ.loss` and n = `𝔰.n`. -/
 lemma Gauge.setLIntegral_sectionMeasure_le {φ : (F.FreeIndex → A) → ℝ≥0∞} (c : Aˣ)
     (hB : ∫⁻ w : F.FreeIndex → A in Γ.vecsOfSize (j + 5), φ w ≤ B)
     (hφ : Measurable φ := by fun_prop) :

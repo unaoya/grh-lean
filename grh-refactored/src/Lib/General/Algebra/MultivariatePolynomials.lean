@@ -123,8 +123,7 @@ private lemma New.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Field K] [Fin
   have h_jet := New.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow hp hγ
   simpa [localJetPolynomial, bind₁_bind₁, coeff_sum, sub_eq_zero] using h_jet
 
-/-- Assemble the prescribed jets using supplied polynomial representatives of the CRT idempotents.
-Rewritten from `New.exists_forall_coeff_translate_eq`. -/
+/-- Assemble the prescribed jets using supplied polynomial representatives of the CRT idempotents. -/
 noncomputable def New.assembleJets {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
     (z : S → ι → K) {Γ : Finset (ι →₀ ℕ)} (y : S × Γ → K)
     (e : S → MvPolynomial ι K) : MvPolynomial ι K :=
@@ -216,8 +215,7 @@ lemma New.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype
   have h_lt : cost (δ + β) < 1 + cost β := by simpa using hg u δ hδ
   simpa [b, ← mul_assoc] using ih (δ + β) h_lt γ (by linarith)
 
-/-- The largest weight of the monomials in the support of a nonzero polynomial.
-Rewritten from `New.exists_le_weight_of_mem_vanishingIdeal_pow`. -/
+/-- The largest weight of the monomials in the support of a nonzero polynomial. -/
 noncomputable def New.maximumMonomialWeight {K ι : Type} [Field K] [Fintype ι]
     (κ : ι → ℕ) (f : MvPolynomial ι K) (hf : f ≠ 0) : ℝ :=
   f.support.sup' (support_nonempty.2 hf) (weight (fun u : ι ↦ (κ u : ℝ))⁻¹)

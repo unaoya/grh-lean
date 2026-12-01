@@ -3,7 +3,7 @@ module
 public import Lib.General.Geometry.GaloisCovers
 public import Lib.Shimura.ThetaNormality.SerreSaturation
 public import Lib.Shimura.HeckeTower.Model
-public import Lib.Shimura.Uniformisation.TorusModel
+public import Lib.Shimura.ThetaFamilies.TorusModel
 
 /-!
 # The universal family: models along arcs, rigid fibres and points of linear data

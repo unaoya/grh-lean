@@ -1,6 +1,6 @@
 module
 
-public import Lib.Shimura.GoodReduction.TorsionSizes
+public import Lib.Shimura.ThetaNorms.TorsionSizes
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 
 /-!

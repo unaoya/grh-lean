@@ -133,14 +133,12 @@ lemma DiscreteUnits.ofBase_bijective : Bijective (ofBase Γ Ω (K := K)) := by
     G.isInvariant.isInvariant _ h_fixed
   exact ⟨mk0 y (by grind [ne_zero]), val_injective (ext hy)⟩
 
-/-- A profinite Galois action identifies its group with the algebra automorphisms.
-Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+/-- A profinite Galois action identifies its group with the algebra automorphisms. -/
 noncomputable def galoisActionEquiv : Γ ≃* Gal(Ω/K) :=
   MulEquiv.ofBijective (toAlgAut Γ K Ω)
     ⟨fun _ _ h ↦ G.faithful.eq_of_smul_eq_smul (DFunLike.congr_fun h), toAlgAut_surjective Γ⟩
 
-/-- Compare two embeddings of a normal extension that agree on its base.
-Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+/-- Compare two embeddings of a normal extension that agree on its base. -/
 noncomputable def galoisOfEmbeddings (j' : Ω →+* Ω')
     (h_agree : j.comp (algebraMap K Ω) = j'.comp (algebraMap K Ω)) : Γ :=
   letI : Algebra Ω Ω' := j.toAlgebra
@@ -149,8 +147,7 @@ noncomputable def galoisOfEmbeddings (j' : Ω →+* Ω')
   (galoisActionEquiv Γ (K := K) (Ω := Ω)).symm
     (Normal.algHomEquivAut K Ω' Ω ⟨j', ext_iff.mp h_agree.symm⟩)
 
-/-- The comparison element transports the first embedding to the second.
-Rewritten from `New.exists_apply_smul_eq_of_comp_algebraMap_eq`. -/
+/-- The comparison element transports the first embedding to the second. -/
 lemma galoisOfEmbeddings_spec (j' : Ω →+* Ω')
     (h_agree : j.comp (algebraMap K Ω) = j'.comp (algebraMap K Ω)) (x : Ω) :
     j (galoisOfEmbeddings Γ j j' h_agree • x) = j' x := by
@@ -166,8 +163,7 @@ lemma galoisOfEmbeddings_spec (j' : Ω →+* Ω')
 
 /-! ### Restriction maps -/
 
-/-- Restrict a group action along an embedding whose image of the base is fixed.
-Rewritten from `New.exists_galois_restrict`. -/
+/-- Restrict a group action along an embedding whose image of the base is fixed. -/
 noncomputable def galoisRestrict [IsProGalois Γ' L Ω']
     (h_fix : ∀ (g : Γ') (x : K), g • j (algebraMap K Ω x) = j (algebraMap K Ω x)) :
     Γ' →ₜ* Γ :=
@@ -178,8 +174,7 @@ noncomputable def galoisRestrict [IsProGalois Γ' L Ω']
   ⟨.mk' f (fun g g' ↦ G.faithful.eq_of_smul_eq_smul fun x ↦
     j.injective (by simp only [hf, mul_smul])), continuous_of_equivariant_emb j hf⟩
 
-/-- The restricted action commutes with the embedding.
-Rewritten from `New.exists_galois_restrict`. -/
+/-- The restricted action commutes with the embedding. -/
 lemma galoisRestrict_spec [IsProGalois Γ' L Ω']
     (h_fix : ∀ (g : Γ') (x : K), g • j (algebraMap K Ω x) = j (algebraMap K Ω x))
     (g : Γ') (x : Ω) : j (galoisRestrict Γ Γ' j h_fix g • x) = g • j x :=

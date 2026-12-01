@@ -59,7 +59,7 @@ lemma New.eval_heckePoly {E n : Type*} [Field E] [NumberField E] [Fintype n] (w 
 /-!
 ## Theta lift to a larger definite group and Hecke polynomials
 
-`New.stdSpace E n` is the sum of `n` norm forms. `New.AlgForm n κ e` and `New.Space.forms` are
+`New.stdSpace E n` is the sum of `n` norm forms. `New.AlgForm n κ e` and `New.Space.AlgebraicForm` are
 smooth algebraic forms of a given weight. `New.maxCompactAt n w` is the maximal compact subgroup at
 `w` and `w̄`. `New.HasHeckePolyAt f w hw P` says that `f` is a spherical Hecke eigenform at the
 split place `w` with Hecke polynomial `P`. For a character `b` of `U(1)`, `hb.toAlgebraic k j`
@@ -187,7 +187,7 @@ private lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [De
     ← ContinuousLinearMap.comp_apply (projOn _ ⊤),
     map_projOn_eq_const _ (projOn _ ⊤ ∘L finHeisenbergOp _ _ ∘L _) (c := 0), map_zero]
   simp [rep_apply_apply, stdLattice.mem_stdLattice, onHom_snd, Prod.mk_one_one,
-    finHeisenbergOp_finHeisenbergOp, matrixToVec, projOn_finHeisenbergOp, mem_integralBox]
+    finHeisenbergOp_finHeisenbergOp, projOn_finHeisenbergOp, mem_integralBox]
   show ∀ u : m × n → 𝔸f E, (∀ (a : m) (b : n), u (a, b) ∈ Ô E) →
     (∀ (a : m) (b : n),
       -(z * x a b) +
@@ -196,8 +196,7 @@ private lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [De
   intro u hu h_int
   -- The condition at row `ρ p`, where `x` has the unit vector at `p`.
   replace h_int (p j : n) : z * D p j + ∑ k : n, u (ρ p, k) * D k j ∈ Ô E := by
-    simpa [hρ, hD, hu, mulVec_eq_sum, sum_prod_type, mul_add, ← add_assoc, Pi.single_apply,
-      matrixToVec, Matrix.one_apply, Finset.sum_add_distrib,
+    simpa [hρ, hD, hu, mulVec_eq_sum, sum_prod_type, mul_add, ← add_assoc, Pi.single_apply, Matrix.one_apply, Finset.sum_add_distrib,
         add_mem_cancel_right] using h_int (ρ p) j
   -- `D` is integral, since `g⁻¹` is integral wherever `z` is
   have hD_int (i j : n) : D i j ∈ Ô E :=
@@ -259,7 +258,7 @@ lemma exists_isSharp_of_two_mul_card_le {m : Type} [Fintype m] [DecidableEq m]
     have hz : idem A.conjClosure * z ∈ Ô E := by
       refine idem_mul_mem_Ô.mpr ?_
       rintro _ (h | h) <;> simpa [← v_star_apply, S, z] using hA.le_compl_left h
-    simp [F, ← mul_assoc, hz, hx_int, matrixToVec, projOn_finHeisenbergOp, mem_integralBox, mul_mem]
+    simp [F, ← mul_assoc, hz, hx_int, projOn_finHeisenbergOp, mem_integralBox, mul_mem]
   -- On `J`, which fixes `F`, the coefficient is constant.
   refine .symm (ite_eq_iff'.mpr ⟨fun hg_mem ↦ ?_, fun hg_not ↦ ?_⟩)
   · obtain ⟨⟨-, hg_fix⟩, -⟩ := hg_mem
@@ -335,7 +334,7 @@ private lemma frobValue_div_mul_heckeCoeff_eq_one {b : AutChar E} {c : InfiniteP
     (hb : b.HasWeight c 1) (s : ℕ) (w : FinPlace E) :
     w.q ^ s * frobValue 1 n w / b.frobValue (Fin (card n + s)) w *
       heckeCoeff (hb.toAlgebraic s s).val.fst ∅ w = 1 := by
-  simp [HasWeight.toAlgebraic, frobValue, w.coe_q_eq_sq_sqrt, HeckeChar.atUniformizer, heckeCoeff,
+  simp [HasWeight.toAlgebraic, frobValue, w.coe_q_eq_sq_sqrt, heckeCoeff,
     AutChar.spaceChar, zpow_sub₀, zpow_mul (_ : ℂ), field]
   -- What is left is a rearrangement of powers of `√q_w` and of `υ` at a uniformiser.
   ring
@@ -348,7 +347,7 @@ private lemma heckeCoeff_toAlgebraic_eq {b : AutChar E} {c : InfinitePlace E →
     (hb : b.HasWeight c 1) {s : ℕ} (w : FinPlace E) (l : Fin s) :
     heckeCoeff (hb.toAlgebraic (card n + s) (s - l)).val.fst ∅ w =
       w.q ^ (l : ℕ) * frobValue 1 n w * heckeCoeff (hb.toAlgebraic s s).val.fst ∅ w := by
-  simp [HasWeight.toAlgebraic, frobValue, w.coe_q_eq_sq_sqrt, HeckeChar.atUniformizer, heckeCoeff,
+  simp [HasWeight.toAlgebraic, frobValue, w.coe_q_eq_sq_sqrt, heckeCoeff,
     AutChar.spaceChar, zpow_add₀, zpow_sub₀, zpow_mul (_ : ℂ), field]
 
 /-- Rallis' inner product formula makes the theta lift injective on forms of level `J`. Let `b` be
@@ -440,7 +439,7 @@ lemma exists_theta_lift_heckePoly [Nonempty n] {κ κ' : InfinitePlace E → ℕ
     (hκ : κ' = fun (v : InfinitePlace E) (h : ℕ) ↦
       if h < card n then κ v h else if h = card n then (e v - c v).toNat else 0)
     (f : AlgForm n κ e) (hf_ne : f.val ≠ 0) (hs : card n < s) :
-    ∃ F ∈ (stdSpace E (Fin (card n + s))).forms (κ', 0),
+    ∃ F ∈ (stdSpace E (Fin (card n + s))).AlgebraicForm (κ', 0),
       F ≠ 0 ∧
       ∀ {w : FinPlace E},
         f.val ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n κ → ℂ)) w →

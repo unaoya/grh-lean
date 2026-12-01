@@ -127,8 +127,7 @@ variable [TopologicalSpace Γ] [G : IsLocalGalois Γ k A]
 /-! ### Transitivity of inertia on roots of a uniformiser -/
 
 omit hπ in
-/-- The product of the inertia orbit has the valuation of the corresponding power of the input.
-Rewritten from `New.IsLocalGalois.exists_valuation_pow_inertia_index`. -/
+/-- The product of the inertia orbit has the valuation of the corresponding power of the input. -/
 lemma valuation_inertiaOrbitProduct (y : Ω) :
     A (orbitProduct (Γ := inertiaGroup Γ A) (k := fixedFieldOf (inertiaGroup Γ A)) y) =
       A y ^ (stabilizer (inertiaGroup Γ A) y).index := by
@@ -136,23 +135,20 @@ lemma valuation_inertiaOrbitProduct (y : Ω) :
   exact valuation_orbitProductInBase (fun g : inertiaGroup Γ A ↦ g.property.left) y
 
 omit hπ in
-/-- The inertia orbit product is nonzero for a nonzero input.
-Rewritten from `New.IsLocalGalois.exists_valuation_pow_inertia_index`. -/
+/-- The inertia orbit product is nonzero for a nonzero input. -/
 lemma inertiaOrbitProduct_ne_zero {y : Ω} (hy : y ≠ 0) :
     orbitProduct (Γ := inertiaGroup Γ A) (k := fixedFieldOf (inertiaGroup Γ A)) y ≠ 0 := by
   intro h
   simpa [h, hy] using (valuation_inertiaOrbitProduct (Γ := Γ) (k := k) (A := A) y).ge
 
 omit hπ in
-/-- The integer order of the product of the conjugates under inertia.
-Rewritten from `New.IsLocalGalois.exists_valuation_pow_inertia_index`. -/
+/-- The integer order of the product of the conjugates under inertia. -/
 noncomputable def inertiaOrbitOrder (y : Ω) (hy : y ≠ 0) : ℤ :=
   let c := orbitProduct (Γ := inertiaGroup Γ A) (k := fixedFieldOf (inertiaGroup Γ A)) y
   (ordRat k A (.ofMul (.mk0 c (inertiaOrbitProduct_ne_zero (Γ := Γ) (k := k) (A := A) hy)))).num
 
 /-- The valuation of `y` raised to the orbit size is the valuation of a uniformiser raised to the
-order of the orbit product.
-Rewritten from `New.IsLocalGalois.exists_valuation_pow_inertia_index`. -/
+order of the orbit product. -/
 lemma IsLocalGalois.valuation_pow_inertia_index (hy_ne : y ≠ 0) :
     A y ^ (stabilizer (inertiaGroup Γ A) y).index =
       valuationVia k A π ^ inertiaOrbitOrder (Γ := Γ) (k := k) (A := A) y hy_ne := by
@@ -325,16 +321,14 @@ lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq_one (hπ : IsUniformiser A π.va
 
 omit hπ G in
 open scoped Classical in
-/-- Read the exponent of a root of unity relative to a specified primitive root.
-Rewritten from `New.IsLocalGalois.exists_map_eq_pow_of_isPrimitiveRoot`. -/
+/-- Read the exponent of a root of unity relative to a specified primitive root. -/
 noncomputable def tameRootExponent {F : Type*} [CommRing F] [IsDomain F] {n : ℕ} [NeZero n] {ζ ξ : F}
     (hζ : IsPrimitiveRoot ζ n) (hξ : ξ ^ n = 1) : ℕ :=
   Nat.find (hζ.eq_pow_of_pow_eq_one hξ)
 
 omit hπ G in
 open scoped Classical in
-/-- The exponent recovers the given root of unity.
-Rewritten from `New.IsLocalGalois.exists_map_eq_pow_of_isPrimitiveRoot`. -/
+/-- The exponent recovers the given root of unity. -/
 lemma tameRootExponent_spec {F : Type*} [CommRing F] [IsDomain F] {n : ℕ} [NeZero n] {ζ ξ : F}
     (hζ : IsPrimitiveRoot ζ n) (hξ : ξ ^ n = 1) :
     tameRootExponent hζ hξ < n ∧ ζ ^ tameRootExponent hζ hξ = ξ := by
@@ -342,8 +336,7 @@ lemma tameRootExponent_spec {F : Type*} [CommRing F] [IsDomain F] {n : ℕ} [NeZ
   exact ⟨h_lt, h_eq⟩
 
 omit hπ in
-/-- Read the inertial exponent from the ratio by which the group element moves the root.
-Rewritten from `New.IsLocalGalois.exists_map_eq_pow_of_isPrimitiveRoot`. -/
+/-- Read the inertial exponent from the ratio by which the group element moves the root. -/
 lemma IsLocalGalois.map_eq_pow_tameRootExponent (hπ : IsUniformiser A π.val)
     (hn : A.valuation n = 1) (hy : y ^ n = algebraMap k Ω π) [NeZero n]
     {P : Type*} [Monoid P] (f : inertiaGroup Γ A →* P) (hf : f.ker.IsOpen)

@@ -4,7 +4,7 @@ public import Lib.Adelic.TraceFormula.LineCount
 public import Lib.Adelic.TraceFormula.TestFunction
 public import Lib.Adelic.Hecke.SpanProducts
 public import Lib.Adelic.Hecke.Basic
-public import Lib.Adelic.Unitary.OpenCongruenceLevels
+public import Lib.Adelic.UnitaryArithmetic.OpenCongruenceLevels
 
 /-!
 # The stabiliser of a line at a finite place

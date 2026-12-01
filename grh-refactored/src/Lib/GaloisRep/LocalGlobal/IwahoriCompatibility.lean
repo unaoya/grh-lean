@@ -72,7 +72,7 @@ open Polynomial Valued Subgroup WithZero QuotientGroup Period Patching Fintype C
 variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type} [Field E] [CMType E]
   {w : FinPlace E} [Fintype n] [DecidableEq n]
   {κ : Weight E} {P : FinPlace E → ℂ[X]} {ξ : Fin (card n) → (LocField w)ˣ →* ℂˣ}
-  {hw : Star.star w ≠ w} {f : (stdSpace E n).forms κ}
+  {hw : Star.star w ≠ w} {f : (stdSpace E n).AlgebraicForm κ}
 
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`. Then the
 absolute value and the characters `ξ i` are trivial on the `y` congruent to `1` modulo `w`. -/
@@ -156,7 +156,7 @@ lemma IsIwahoriEigen.exists_hasHeckePolyAt
     (hϖ : v ϖ.val = WithZero.exp (-1))
     (hunr : ∀ y : (LocField w)ˣ, v y.val = 1 → ∀ i : Fin (card n), (ξ i y).val = 1)
     (hξ_antitone : Antitone fun i : Fin (card n) ↦ ‖(ξ i ϖ).val‖) :
-    ∃ g : (stdSpace E n).forms κ,
+    ∃ g : (stdSpace E n).AlgebraicForm κ,
       IsEigenform g.val P ∧
       HasHeckePolyAt g.val w hw (∏ i : Fin (card n), (X - C (ξ i ϖ).val)) := by
   -- `f` gives an exponent `(torusChar ξ, B u)` with `u` in the span of the translates of `f`, for
@@ -168,7 +168,7 @@ lemma IsIwahoriEigen.exists_hasHeckePolyAt
   obtain ⟨u, hu_mem, hu_ne, hexp⟩ := hf_iwahori.exists_isExponent hB self_mem_cyclicSpan
   let K : Subgroup (GL (Fin (card n)) (LocField w)) := localIntGL (Fin (card n)) w
   let S : Submodule ℂ ρ := levelSpace ρ.ρ K
-  let g : (stdSpace E n).forms κ := compactMean ρ.ρ K u
+  let g : (stdSpace E n).AlgebraicForm κ := compactMean ρ.ρ K u
   have hg : g ∈ S := compactMean_mem_levelSpace u
   have B_g (y : ρ) (hy : y ∈ S) : B g y = B u y := by
     rw [hB.compactMean_adjoint, compactMean_eq_self y hy]
@@ -342,7 +342,7 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter_of_unramified
     PolyKillsAt r A s (∏ i : Fin (card n), (X - C (ιℓ (ξ i ϖ)))) := by
   -- By `sphericalCompat_std` at a spherical form `g` for `P`, `r` is unramified or crystalline at
   -- `A`, has the jumps of `κ`, and the Hecke polynomial kills `s`.
-  obtain ⟨g, hg, hgw⟩ : ∃ g : (stdSpace E n).forms κ, IsEigenform g.val P ∧
+  obtain ⟨g, hg, hgw⟩ : ∃ g : (stdSpace E n).AlgebraicForm κ, IsEigenform g.val P ∧
       HasHeckePolyAt g.val w hw (∏ i : Fin (card n), (X - C (ξ i ϖ).val)) :=
     hf_iwahori.exists_hasHeckePolyAt he hϖ hunr hξ_antitone
   obtain ⟨hgood, hjump, hpoly⟩ : IsCompatibleAt g.val (card n) w r A :=
@@ -509,7 +509,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
   {E n : Type} [Field E] [CMType E] [Algebra E Ω] [Fintype n] [DecidableEq n] [Nonempty n]
   {V : Space E n 1} {κ : Weight E} [V.IsStd] [WeilData E]
   {w : FinPlace E} {hw : star w ≠ w} {A : ClosurePlace}
-  {ϖ u : (LocField w)ˣ} {s τ : decompGroup Gal(Ω/E) A} {x : Isotypic V κ} {y : V.forms κ}
+  {ϖ u : (LocField w)ˣ} {s τ : decompGroup Gal(Ω/E) A} {x : Isotypic V κ} {y : V.AlgebraicForm κ}
 
 /-- `IsParahoricCompatible ρ z ϖ d F T` says that the matrices `F`, `T` behave as those of a
 geometric Frobenius that comes from `ϖ` and of an inertia element, as seen by the vector `z` of `ρ`:
@@ -683,7 +683,7 @@ lemma hecke_eq_frob_on_parahoricEigenspace (hA : IsPlaceOver A w)
       ιℓ.symm (aeval F (G.map ιℓ.toRingHom) * T * M).trace • y := by
   intro U F T
   let ρ := localFormRep V κ hw
-  let S : Submodule ℂ (V.forms κ) := x.val ⊓ parahoricEigenspace ρ (min 1) (χ ∘ fun g ↦ g 0 0)
+  let S : Submodule ℂ (V.AlgebraicForm κ) := x.val ⊓ parahoricEigenspace ρ (min 1) (χ ∘ fun g ↦ g 0 0)
   -- Degree one. If the difference `z` of the two sides is not zero, `isParahoricCompatible_galRep`
   -- gives it an exponent `l` with characters `θ` and `l z ≠ 0`. But both `U` (seen by `l`) and `F`
   -- (on the image of `T`) act by `θ 0 ϖ`, so `l z = 0`.

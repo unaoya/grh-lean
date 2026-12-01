@@ -104,8 +104,7 @@ lemma isAutomorphic_algFormCoeff_blockEmb {σ : ι ⊕ Unit ≃ X}
       _ = algFormCoeff 1 t ψ (j (g, 1, u) * (1, jf k)) := by simp [← j_fin, ← map_mul]
       _ = algFormCoeff 1 t ψ (j (g, 1, u)) := h_level (jf k) hk _
 
-/-- The scalar of a matrix multiple, obtained by pairing the two matrices entrywise.
-Rewritten from `New.Seesaw.exists_eq_smul_of_intertwines`. -/
+/-- The scalar of a matrix multiple, obtained by pairing the two matrices entrywise. -/
 noncomputable def matrixMultipleScalar {m n : Type*} [Fintype m] [Fintype n]
     (A B : Matrix m n ℂ) : ℂ :=
   let a : EuclideanSpace ℂ (m × n) := WithLp.toLp 2 fun p ↦ A p.1 p.2
@@ -158,8 +157,7 @@ lemma exists_eq_smul_of_intertwines {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → �
     _ = conjWeylMatrix κ₀ e₀ y * B := hB y
     _ = weylRep κ₀ e₀ g * B := by rw [conjWeylMatrix_eq_weylRep_map_conj, hy]
 
-/-- The branching period coefficient for a standard space, obtained from the averaged rank-one map.
-Rewritten from `New.Seesaw.integral_algFormCoeff_blockEmb`. -/
+/-- The branching period coefficient for a standard space, obtained from the averaged rank-one map. -/
 noncomputable def blockPeriodCoefficient {σ : ι ⊕ Unit ≃ X}
     (e₀ e : InfinitePlace E → ℤ)
     (hσ : (1 : X → ℤˣ) ∘ σ = (1 : ι → ℤˣ) ⊕ᵥ 1)

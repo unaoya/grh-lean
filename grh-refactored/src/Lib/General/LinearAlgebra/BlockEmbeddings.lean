@@ -51,8 +51,7 @@ lemma inclMatrix_mulVecLin_injective (k : Type*) [Field k] :
     Function.Injective (inclMatrix k ι).mulVecLin :=
   mulVec_injective_iff.2 ((linearIndependent_cols_of_isUnit isUnit_one).comp ι ι.injective)
 
-/-- Complete the prescribed columns with the indicated coordinate vectors.
-Rewritten from `New.exists_GL_mul_inclMatrix`. -/
+/-- Complete the prescribed columns with the indicated coordinate vectors. -/
 def columnCompletionCandidate {k : Type*} [Field k] {m t : ℕ}
     (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) (b : Matrix n r k)
     (digits : Fin t → Fin m) : Matrix n n k :=
@@ -116,8 +115,7 @@ lemma columnCompletionCandidate_exists {k : Type*} [Field k] {m t : ℕ}
     (h_cols ▸ h_indep.comp positions.symm positions.symm.injective)⟩
 
 open scoped Classical in
-/-- Use the first invertible completion in the supplied coordinate order.
-Rewritten from `New.exists_GL_mul_inclMatrix`. -/
+/-- Use the first invertible completion in the supplied coordinate order. -/
 noncomputable def orderedColumnCompletion {k : Type*} [Field k] {m t : ℕ}
     (order : Fin m ≃ n) (positions : r ⊕ Fin t ≃ n) {b : Matrix n r k}
     (h : Function.Injective b.mulVecLin) : GL n k :=
@@ -186,7 +184,7 @@ variable {T : Matrix n n' R} [Fintype n] [DecidableEq n]
 lemma inclMatrix_transpose_mul (u : r ↪ n) :
     (inclMatrix R u)ᵀ * T = T.submatrix u id := by
   ext i j
-  simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+  simp [Matrix.mul_apply, Matrix.one_apply]
 
 @[simp]
 lemma inclMatrix_transpose_mul_self [DecidableEq r] (u : r ↪ n) :
@@ -226,14 +224,14 @@ lemma extendGL_mul_inclMatrix [DecidableEq r] (u : r ↪ n) (g : GL r R) :
 lemma submatrix_extendGL [DecidableEq r] (u : r ↪ n) (g : GL r R) :
     (extendGL u g).val.submatrix u u = g.val := by
   ext i j
-  simp [extendGL, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+  simp [extendGL, Matrix.mul_apply, Matrix.one_apply]
 
 /-- Outside the image of u, the rows of diag(g, 1) are those of the identity matrix. -/
 lemma extendGL_apply_of_notMem_range [DecidableEq r]
     (u : r ↪ n) (g : GL r R) {i : n} (hi : i ∉ range u) (j : n) :
     extendGL u g i j = (1 : Matrix n n R) i j := by
   have h_ne (k : r) : i ≠ u k := fun h ↦ hi ⟨k, h.symm⟩
-  simp [extendGL, inclMatrix, Matrix.mul_apply, Matrix.one_apply, h_ne]
+  simp [extendGL, Matrix.mul_apply, Matrix.one_apply, h_ne]
 
 /-- The matrix `extendGL u g` has block g on the image of u and agrees with the identity matrix at
 every entry whose row index is outside that image. -/
@@ -265,9 +263,9 @@ lemma eq_inclMatrix_mul_iff [DecidableEq r] (u : r ↪ n) :
   refine forall_congr' fun i ↦ ?_
   by_cases hi : i ∈ range u
   · obtain ⟨k, rfl⟩ := hi
-    simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+    simp [Matrix.mul_apply, Matrix.one_apply]
   · have h_ne (k : r) : i ≠ u k := fun h ↦ hi ⟨k, h.symm⟩
-    simp [inclMatrix, Matrix.mul_apply, hi, h_ne]
+    simp [Matrix.mul_apply, hi, h_ne]
 
 /-- For the order `False < True` on propositions, the level `· ∉ s` of `j` is below that of `i`
 exactly when `j` is in `s` and `i` is not. -/
@@ -283,7 +281,7 @@ lemma mem_parabolic_iff_mul_inclMatrix [DecidableEq r] (u : r ↪ n) {x : GL n R
     x ∈ parabolic (· ∉ range u) ↔
       x.val * inclMatrix R u = inclMatrix R u * ((inclMatrix R u)ᵀ * (x.val * inclMatrix R u)) := by
   have h_entry (i : n) (j : r) : (x.val * inclMatrix R u) i j = x.val i (u j) := by
-    simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+    simp [Matrix.mul_apply, Matrix.one_apply]
   simp only [inclMatrix_transpose_mul, eq_inclMatrix_mul_iff, h_entry]
   refine ⟨fun hx i hi j ↦ hx (notMem_lt_notMem_iff.2 ⟨mem_range_self j, hi⟩), fun hx i j hij ↦ ?_⟩
   obtain ⟨⟨j, rfl⟩, hi⟩ := notMem_lt_notMem_iff.1 hij

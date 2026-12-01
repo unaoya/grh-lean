@@ -228,7 +228,7 @@ lemma xFin_mulVec_finCoord_homAtPoint_sub {x : G E ε} {x' : G E ε'} (M : Matri
   simp only [kronecker_mulVec_eq_matrixToVec, vecToMatrix_matrixToVec]
   funext pq
   -- `coe_units_inv` would turn the inverse units into matrix inverses and hide the cancellations.
-  simp [matrixToVec, Matrix.mul_assoc, -coe_units_inv, h_cancel]
+  simp [Matrix.mul_assoc, -coe_units_inv, h_cancel]
 
 /-- Let `t` be a vector of the real Fock space of `Hom (V, V')`, let `f ∈ 𝒮 (V.hom V')` and
 `t ⊗ f = (V.hom V').integrated t f`. Translate `t ⊗ f` by adelic points `(x, x')` of `U(V) × U(V')`
@@ -299,7 +299,7 @@ lemma exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap [Fintype X']
     exact IsIntMatrix.mulVec (fun p q ↦ hl (p, q)) hy
   · have h_entry : (α : (𝔸f E)ˣ)⁻¹.val * sh p q = star b⁻¹.val * W p q := by
       have h_lt : Y'.gradeOf p < Y.gradeOf q := by lia
-      simpa [mulVec_diagonal, mapDegree, h_lt, matrixToVec, sub_eq_zero] using congrFun h_neg (p, q)
+      simpa [mulVec_diagonal, mapDegree, h_lt, sub_eq_zero] using congrFun h_neg (p, q)
     calc (W - (star b / α).val • sh) p q
       _ = W p q - (star b).val * ((α : (𝔸f E)ˣ)⁻¹.val * sh p q) := by
         simp [div_eq_mul_inv, mul_assoc]

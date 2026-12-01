@@ -43,22 +43,19 @@ section ExtensionCharacter
 variable {K L : Type} [Field K] [EmbeddedNumberField K] [Field L] [EmbeddedNumberField L]
   [Algebra K L] [IsScalarTower K L Ω]
 
-/-- The action on the tower fixes the image of the ground field.
-Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+/-- The action on the tower fixes the image of the ground field. -/
 lemma fixes_groundField_of_tower (g : Gal(Ω/K)) (x : K) :
     g • algebraMap L Ω (algebraMap K L x) = algebraMap L Ω (algebraMap K L x) := by
   simp [← algebraMap_apply]
 
 variable [IsGalois K L]
 
-/-- Pull back the supplied character of the finite extension along Galois restriction.
-Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+/-- Pull back the supplied character of the finite extension along Galois restriction. -/
 noncomputable def pullbackExtensionChar (ψ : QZChar Gal(L/K)) : QZChar Gal(Ω/K) :=
   comap (galoisRestrict Gal(L/K) Gal(Ω/K) (algebraMap L Ω)
     (fixes_groundField_of_tower (K := K) (L := L))) ψ
 
-/-- A faithful character of the finite extension pulls back to one with the indicated fixed field.
-Rewritten from `New.exists_isProGalois_ker_of_isCyclic`. -/
+/-- A faithful character of the finite extension pulls back to one with the indicated fixed field. -/
 lemma pullbackExtensionChar_spec (ψ : QZChar Gal(L/K)) (hψ : ker ψ = ⊥) :
     IsProGalois (ker (pullbackExtensionChar ψ)) L Ω := by
   let φ := galoisRestrict Gal(L/K) Gal(Ω/K) (algebraMap L Ω)

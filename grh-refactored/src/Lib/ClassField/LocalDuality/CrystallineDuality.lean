@@ -3,7 +3,7 @@ module
 public import Lib.GaloisRep.Main.Defs
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.PadicHodge.BlochKato
-public import Lib.PadicHodge.Crystalline.Regularity
+public import Lib.PadicHodge.CrystallineRegularity.Regularity
 
 /-!
 # Classes of Galois lattices, pairings and local duality for crystalline cocycles

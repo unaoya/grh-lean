@@ -128,8 +128,7 @@ lemma lintegral_unfold_besselGraphMeasure {x : 𝔰.G₁} (f : 𝔰.G₁ → ENN
 /-- For `s` in `besselGraph` (the group `R`), its first component `s.val.fst` lowers the flag of the
 frame `e₁, …, e_ϱ, z`: `(s.val.fst - 1) * frameCols = isotropicCols * N` for some strictly
 triangular `N`. Here `frameCols` has columns `e₁, …, e_ϱ, z` and `isotropicCols` has columns
-`e₁, …, e_ϱ`. The sum of the entries `N a a.succ` is `simpleRootSum s.val.fst`.
-Rewritten from `exists_sub_one_mul_frameCols_eq` in the graph chart coordinates. -/
+`e₁, …, e_ϱ`. The sum of the entries `N a a.succ` is `simpleRootSum s.val.fst`. -/
 noncomputable def frameLoweringMatrix (s : 𝔰.besselGraph) : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) ℂ :=
   (frameMatrix (𝔰.besselGraphChart.symm s).1.val - 1).submatrix castSucc id
 
@@ -145,15 +144,14 @@ lemma frameLoweringMatrix_spec (s : 𝔰.besselGraph) :
   obtain ⟨⟨⟨u, hu⟩, h⟩, rfl⟩ := 𝔰.besselGraphChart.surjective s
   simp only [frameLoweringMatrix, Homeomorph.symm_apply_apply]
   refine ⟨fun a b hab ↦ sub_eq_zero.2 (frameMatrix_unitriangular hu _ _ hab), ?_, ?_⟩
-  · simp [← Matrix.ext_iff, mul_apply, apply_inr_of_mem_besselU hu, frameMatrix, inclMatrix,
+  · simp [← Matrix.ext_iff, mul_apply, apply_inr_of_mem_besselU hu, frameMatrix,
       val_toBesselH_apply_coe, forall_fin_succ', Matrix.one_apply]
   · simp [mul_apply, simpleRootSum, frameMatrix, val_toBesselH_apply_coe, Matrix.one_apply,
       ne_of_lt]
 
 /-- An element `s` of `besselGraph` (the group `R`) acts on `X₀`, the span of the columns of
 `definiteCols`, by its image `s.val.snd` in `H`, modulo the span of `e₁, …, e_ϱ` (the columns of
-`isotropicCols`).
-Rewritten from `exists_sub_one_mul_definiteCols_eq` using the unipotent block. -/
+`isotropicCols`). -/
 noncomputable def definiteColumnBlock (s : 𝔰.besselGraph) : Matrix (Fin 𝔰.ϱ) 𝔰.κ ℂ :=
   ((𝔰.besselGraphChart.symm s).1.val : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ).submatrix
     Sum.inl 𝔰.indexX₀
@@ -166,7 +164,7 @@ lemma definiteColumnBlock_spec (s : 𝔰.besselGraph) :
   -- Write `s = h u`; the matrix `C` is the block of `u` from `X₀` to `e₁, …, e_ϱ`.
   obtain ⟨⟨⟨u, hu⟩, h⟩, rfl⟩ := 𝔰.besselGraphChart.surjective s
   dsimp only [definiteColumnBlock, Homeomorph.symm_apply_apply]
-  simp [← Matrix.ext_iff, mul_apply, apply_inr_of_mem_besselU hu, inclMatrix,
+  simp [← Matrix.ext_iff, mul_apply, apply_inr_of_mem_besselU hu,
     val_toBesselH_apply_coe, Matrix.one_apply]
 
 /-- Lowering the frame by a strictly triangular matrix gives membership in the Bessel subgroup. -/
@@ -178,12 +176,11 @@ private lemma mem_besselS_of_frameLowering {g : 𝔰.G₁}
   refine mem_besselS_iff_frameImage.2 fun i b hb ↦ sub_eq_zero.1 ?_
   have h_entry : (𝔰.isotropicCols * N) i b = 0 := by
     rcases i with a | i
-    · simpa [inclMatrix, mul_apply, Matrix.one_apply] using hN_tri a b hb
-    · simp [inclMatrix, mul_apply]
+    · simpa [mul_apply, Matrix.one_apply] using hN_tri a b hb
+    · simp [mul_apply]
   rwa [← hN, mul_inclMatrix] at h_entry
 
-/-- Pair a Bessel element with its unitary factor.
-Rewritten from `New.DiscreteSeries.exists_besselGraph_fst_eq`. -/
+/-- Pair a Bessel element with its unitary factor. -/
 def besselGraphPair {g : 𝔰.G₁} (hg : g ∈ besselS) :
     𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) :=
   (g, besselSUnitaryFactor hg isUnit_one)
@@ -254,15 +251,14 @@ lemma IsPosition.gram_eq_frameCols (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     · exact hP.gram_eq_zero a b (not_and_or.1 hab)
   have h_frame : vᴴ * signMatrix ε * v = 𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols := by
     simp_rw [← Matrix.ext_iff, h_entry]
-    simp [mul_apply, inclMatrix, splitGram, middleGram, forall_fin_succ', Matrix.one_apply]
+    simp [mul_apply, splitGram, middleGram, forall_fin_succ', Matrix.one_apply]
   rw [gram_mul, p.gram_eq]
   simp only [conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul, mul_fromCols]
   rw [hP.isometry, hP.orthogonal, hP.vec_orthogonal, h_frame]
-  simp [← Matrix.ext_iff, mul_apply, inclMatrix, splitGram, middleGram, forall_fin_succ',
+  simp [← Matrix.ext_iff, mul_apply, splitGram, middleGram, forall_fin_succ',
     Matrix.one_apply]
 
-/-- The ordered Witt transport carrying a normalized position to the specified frame.
-Rewritten from `New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le`. -/
+/-- The ordered Witt transport carrying a normalized position to the specified frame. -/
 noncomputable def IsPosition.framePoint (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) : 𝔰.G₁ :=
   wittTransportOrdered isHermitian.eq IsHermitianInvolution.isUnit Complex.I (by simp)
@@ -278,8 +274,7 @@ and an isometry `i₀` of `X₀` into their orthogonal complement. Let `v_n` hav
 of modulus at most `M ≥ 1`, and the product of `w a` and `w b` is `0` for `a + b < 2 n - 2` and `-1`
 for `a + b = 2 n - 2`. With `x = hP.framePoint h_norm` and `p` the frame of signs `ε`,
 `x p` takes `i₀` to the inclusion of `X₀` and `v₁, …, v_n` to `e₁, …, e_ϱ, z`.
-The length `besselLength x`, the infimum of `‖s x‖ + 1` in the Bessel group, is at most `8 n √r M`.
-Rewritten using the explicit coordinate left inverse. -/
+The length `besselLength x`, the infimum of `‖s x‖ + 1` in the Bessel group, is at most `8 n √r M`. -/
 lemma IsPosition.framePoint_spec (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) {M : ℝ} (hM : 1 ≤ M)
     {w : ℕ → 𝔰.BesselIndex → ℂ} (hw : ∀ a : Fin (𝔰.ϱ + 1), w a = v.col a)
@@ -299,7 +294,7 @@ lemma IsPosition.framePoint_spec (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ p.matrix.val, Units.inv_mul, Matrix.one_mul,
       hP.positionCoordinates_mul]
   have h_indep' : Yᴴ * Y = 1 := by
-    simp [Y, ← Matrix.ext_iff, mul_apply, inclMatrix, Matrix.one_apply, forall_fin_succ', eq_comm]
+    simp [Y, ← Matrix.ext_iff, mul_apply, Matrix.one_apply, forall_fin_succ', eq_comm]
   let e := Fintype.equivFin (𝔰.κ ⊕ Fin (𝔰.ϱ + 1))
   let order := List.ofFn e.symm
   have hI : IsUnit (Complex.I - star Complex.I) := by simp
@@ -345,7 +340,7 @@ lemma initCols_eq_of_frame (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCol
     calc ((x.val * p.matrix).val * initCols v) i a
       _ = ((x.val * p.matrix).val * v) i a.castSucc := rfl
       _ = 𝔰.frameCols i a.castSucc := congrFun₂ h_frame i a.castSucc
-      _ = 𝔰.isotropicCols i a := by simp [inclMatrix, Matrix.one_apply]
+      _ = 𝔰.isotropicCols i a := by simp [Matrix.one_apply]
   rw [← h_isotropic, ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]
 
 /-- At a point `x` such that `x p` sends the columns `v₁, …, v_{ϱ+1}` of `v` to the frame
@@ -396,8 +391,7 @@ lemma positionGroup_conj_mem_besselS (h_frame : (x.val * p.matrix).val * v = �
       Matrix.one_mul]
   exact mem_besselS_of_frameLowering hN_tri h_lowers
 
-/-- The position-group element in frame coordinates and the unitary factor of its conjugate.
-Rewritten from `New.DiscreteSeries.exists_besselPairHom_fst_eq`. -/
+/-- The position-group element in frame coordinates and the unitary factor of its conjugate. -/
 def positionBesselGraphPair (h_frame : (x.val * p.matrix).val * v = 𝔰.frameCols)
     {g : USign ε} (hg : g ∈ positionGroup ε v) : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) :=
   besselGraphPair (positionGroup_conj_mem_besselS h_frame hg)
@@ -458,8 +452,7 @@ lemma IsSteep.stationaryBesselMatrices_spec {X : Type} [Fintype X] {l : HCParam 
   exact ⟨hP, by simpa using h_norm, h_pow_le⟩
 
 open scoped Classical in
-/-- The Bessel point at the stationary position determined by the two parameters.
-Rewritten from `New.DiscreteSeries.IsSteep.exists_stationary_point`. -/
+/-- The Bessel point at the stationary position determined by the two parameters. -/
 noncomputable def IsSteep.stationaryBesselPoint {X : Type} [Fintype X] {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
     {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)

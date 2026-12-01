@@ -227,8 +227,7 @@ namespace New
 variable {X l m o : Type*}
   {N : ℕ∞ω} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype l] [Fintype m]
 
-/-- Multiply the local map by a supplied bump function.
-Rewritten from `New.exists_contDiff_eventuallyEq`. -/
+/-- Multiply the local map by a supplied bump function. -/
 noncomputable def smoothCutoff {Y : Type*} [HasContDiffBump X] [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {x : X} (b : ContDiffBump x) (f : X → Y) : X → Y :=
   fun y ↦ b y • f y

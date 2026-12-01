@@ -67,21 +67,18 @@ lemma exists_equiv_comp_inr_eq {α κ : Type} [Finite κ] {j : α → κ} (hj : 
     (((Equiv.ofInjective j hj).sumCongr (.refl _)).trans (.sumCompl (· ∈ range j)))
   exact ⟨{k : κ // k ∉ range j}, .ofFinite _, e, funext fun _ ↦ rfl⟩
 
-/-- Push a fixed measure forward through a family of maps indexed by the kernel source.
-Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+/-- Push a fixed measure forward through a family of maps indexed by the kernel source. -/
 noncomputable def familyMapKernel {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableSpace Z] (ζ : Measure Z) (K : X × Z → Y) : Kernel X Y :=
   (Kernel.id ×ₖ Kernel.const X ζ).map K
 
-/-- The pushforward kernel is s-finite when the fixed measure is s-finite.
-Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+/-- The pushforward kernel is s-finite when the fixed measure is s-finite. -/
 lemma familyMapKernel_isSFinite {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] (K : X × Z → Y) :
     IsSFiniteKernel (familyMapKernel ζ K) :=
   inferInstanceAs (IsSFiniteKernel ((Kernel.id ×ₖ Kernel.const X ζ).map K))
 
-/-- The kernel at a parameter is the pushforward of the fixed measure by the section at that point.
-Rewritten from `New.Floors.exists_kernel_eq_map`. -/
+/-- The kernel at a parameter is the pushforward of the fixed measure by the section at that point. -/
 lemma familyMapKernel_apply {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableSpace Z] (ζ : Measure Z) [SFinite ζ] {K : X × Z → Y} (hK : Measurable K) (x : X) :
     familyMapKernel ζ K x = ζ.map (fun z : Z ↦ K (x, z)) := by

@@ -21,9 +21,8 @@ for the integral of a continuous left `Γ`-invariant function to vanish.
   integral is over `Λ \ H`.
 * `New.integral_quotMeasure_eq_integral_cosetMeasure`: the case of a closed subgroup, with the outer
   integral over `i(H) \ G` (`New.cosetMeasure`).
-* `New.Exchange.integral_stages_eq_mul`: for a subgroup `L × H`, if the inner integrals
-  through every `g` are `ρ g * c`, with `re ρ` nonnegative and nonzero near some point, then the
-  integral over `Γ \ G` is `R * c` for a fixed `R ≠ 0`, with `Γ` the image of `Λ ≤ H`.
+* `New.integral_stages_eq_cosetIntegral_mul`: if the inner integral through each `g` is
+  `ρ g * c`, unfolding gives the integral of `ρ` over the coset measure times `c`.
 * `New.integral_quotMeasure_eq_zero_of_mean`: the integral vanishes if an average of translates of
   `F` by elements of a closed subgroup `H ≥ Γ` is `a • F` and these elements scale the Haar measure
   of `H` by `d ≠ a`.
@@ -57,8 +56,7 @@ variable {G H V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 noncomputable def New.unfoldingPushforward [T2Space H] (π : H →* G) : Measure G :=
   ((Λ.quotMeasure ν).prod count).map fun p : H × Γ ↦ (p.2 : G) * π p.1
 
-/-- The scaling factor for integrals pulled back between the two quotients.
-Rewritten from `New.exists_integral_comp_quotMeasure_eq_smul`. -/
+/-- The scaling factor for integrals pulled back between the two quotients. -/
 noncomputable def New.quotientPullbackScale [T2Space H] (π : H →* G) : ℝ :=
   (rightHaarScale μ (unfoldingPushforward (Γ := Γ) Λ ν π)).toReal
 
@@ -131,6 +129,63 @@ lemma New.integral_quotMeasure_stages [T2Space H] {Z : Type*} [MeasurableSpace Z
 noncomputable def New.cosetMeasure (i : H →* G) : Measure G :=
   letI := compHom G i
   orbitMeasure ν μ
+
+open scoped Pointwise ENNReal in
+/-- The saturation `i(H) * C` of a compact set has finite mass for the left coset measure. -/
+lemma New.cosetMeasure_saturation_lt_top [T2Space H] [ν.IsMulRightInvariant]
+    {i : H →* G} (hi : IsClosedEmbedding i) {C : Set G} (hC : IsCompact C) :
+    cosetMeasure μ ν i ((i.range : Set G) * C) < ⊤ := by
+  classical
+  let : MulAction H G := compHom G i
+  have : SMulInvariantMeasure H G μ := ⟨by simp [compHom_smul_def]⟩
+  have : ProperSMul H G := properSMul_of_isClosedEmbedding i hi fun _ _ ↦ rfl
+  have : HasCutoff ν G := hasCutoff_of_proper
+  obtain ⟨B, hB, hB_one⟩ := exists_compact_mem_nhds (1 : H)
+  have hB_pos : 0 < ν B := measure_pos_of_mem_nhds ν hB_one
+  let D : Set G := i '' B * C
+  have hD : IsCompact D := (hB.image hi.continuous).mul hC
+  let S : Set G := (i.range : Set G) * C
+  have hS : MeasurableSet S := (hi.isClosed_range.mul_right_of_isCompact hC).measurableSet
+  let f : G → ℝ≥0∞ := D.indicator fun _ ↦ 1
+  have hf : Measurable f := measurable_one.indicator hD.measurableSet
+  have h_lower (g : G) : S.indicator (fun _ ↦ ν B) g ≤ ∫⁻ h : H, f (i h * g) ∂ν := by
+    by_cases hg : g ∈ S
+    · obtain ⟨_, ⟨a, rfl⟩, c, hc, rfl⟩ := Set.mem_mul.1 hg
+      rw [Set.indicator_of_mem hg, ← one_mul (ν B),
+        ← lintegral_indicator_const hB.measurableSet 1,
+        ← lintegral_mul_right_eq_self (B.indicator fun _ ↦ (1 : ℝ≥0∞)) a]
+      refine lintegral_mono fun h ↦ ?_
+      by_cases hh : h * a ∈ B
+      · have hmem : i h * (i a * c) ∈ D := by
+          rw [← mul_assoc, ← map_mul]
+          exact Set.mul_mem_mul ⟨h * a, hh, rfl⟩ hc
+        simp [Set.indicator_of_mem hh, f, Set.indicator_of_mem hmem]
+      · simp [Set.indicator_of_notMem hh]
+    · simp [Set.indicator_of_notMem hg]
+  have h_bound : ν B * cosetMeasure μ ν i S ≤ μ D := calc
+    _ = ∫⁻ g, S.indicator (fun _ ↦ ν B) g ∂cosetMeasure μ ν i :=
+      (lintegral_indicator_const hS _).symm
+    _ ≤ ∫⁻ g, ∫⁻ h : H, f (i h * g) ∂ν ∂cosetMeasure μ ν i := lintegral_mono h_lower
+    _ = ∫⁻ g, f g ∂μ := lintegral_orbitMeasure_lintegral (ν := ν) hf
+    _ = μ D := by
+      simpa only [one_mul] using lintegral_indicator_const (μ := μ) hD.measurableSet 1
+  by_contra! h_top
+  rw [top_unique h_top, ENNReal.mul_top hB_pos.ne'] at h_bound
+  exact hD.measure_ne_top (top_unique h_bound)
+
+omit [NormedSpace ℝ V] in
+open scoped Pointwise in
+/-- A measurable bounded function supported in `i(H) * C` is integrable for the coset measure
+when `C` is compact. -/
+lemma New.integrable_cosetMeasure_of_support_subset [T2Space H] [ν.IsMulRightInvariant]
+    [SecondCountableTopology V]
+    {i : H →* G} (hi : IsClosedEmbedding i) {C : Set G} (hC : IsCompact C) {f : G → V}
+    (hf : Measurable f) {M : ℝ} (h_bound : ∀ g, ‖f g‖ ≤ M)
+    (h_support : support f ⊆ (i.range : Set G) * C) :
+    Integrable f (cosetMeasure μ ν i) := by
+  apply (integrableOn_iff_integrable_of_support_subset h_support).1
+  exact Measure.integrableOn_of_bounded (cosetMeasure_saturation_lt_top μ ν hi hC).ne
+    hf.aestronglyMeasurable (ae_of_all _ h_bound)
 
 /-- Integration in stages. Let `i : H → G` be a closed embedding, `Λ` a discrete subgroup of the
 unimodular group `H`, and `F` measurable, left `i(Λ)`-invariant and integrable on `i(Λ) \ G`. Then
@@ -257,56 +312,29 @@ lemma New.integral_quotMeasure_eq_integral_cosetMeasure_prod {L : Type*} [Group 
   · simpa [← mul_assoc, ← map_mul] using h_int.integral_prod_left
   · simp [m, ← mul_assoc, ← map_mul]
 
-/-- The integral of the multiplier over the left coset measure, with the value `1` when this
-integral vanishes.
-Rewritten from `New.Exchange.exists_integral_stages_eq_mul`. -/
-noncomputable def New.Exchange.unfoldingInStagesFactor {L : Type*} [Group L] [MeasurableSpace L]
-    (κ : Measure L) (i : L × H →* G) (ρ : G → ℂ) : ℂ :=
-  let r : ℂ := ∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i
-  if r = 0 then 1 else r
-
-/-- Unfolding gives the specified integral factor, which is independent of the test function. -/
-lemma New.Exchange.integral_stages_eq_mul {L : Type*} [Group L] [TopologicalSpace L]
+/-- If the inner integrals equal `ρ g * c`, then unfolding gives
+`(∫ g, ρ g ∂cosetMeasure μ (κ.prod ν) i) * c`. -/
+lemma New.integral_stages_eq_cosetIntegral_mul {L : Type*} [Group L] [TopologicalSpace L]
     [IsTopologicalGroup L] [PolishSpace L] [LocallyCompactSpace L] [MeasurableSpace L]
     [BorelSpace L] (κ : Measure L) [IsHaarMeasure κ] [κ.IsMulRightInvariant] [ν.IsMulRightInvariant]
-    (i : L × H →* G) (hi : IsClosedEmbedding i) {g₀ : G} (ρ : G → ℂ)
-    (hρ_nonneg : ∀ g : G, 0 ≤ (ρ g).re) (hρ_ne : ∀ᶠ g : G in 𝓝 g₀, (ρ g).re ≠ 0) :
-    unfoldingInStagesFactor μ ν κ i ρ ≠ 0 ∧ ∀ F : G → ℂ, Continuous F →
-      (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F →
-      Integrable F ((Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ) →
-      ∀ c : ℂ,
-        (∀ g : G, ∃ k : L × H,
-          ∫ l : L, ∫ a : H, F (i (l, a) * (i k * g)) ∂Λ.quotMeasure ν ∂κ = ρ g * c) →
-        ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ = unfoldingInStagesFactor μ ν κ i ρ * c := by
-  -- By unfolding in stages the integral of `F` is `ρ_integral * c`. If `c ≠ 0`, then `ρ_integral`
-  -- is nonzero, as `ρ` is then invariant and integrable on the quotient.
-  let ρ_integral : ℂ := ∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i
-  have hR_ne : unfoldingInStagesFactor μ ν κ i ρ ≠ 0 := by
-    simp only [unfoldingInStagesFactor]
-    split <;> simp_all
-  refine ⟨hR_ne, fun F hF hF_inv hF_int c h_inner ↦ ?_⟩
-  -- The inner integral is unchanged by translation in `L × H`; this removes the element `k`.
-  let innerIntegral (g : G) : ℂ := ∫ l : L, ∫ a : H, F (i (l, a) * g) ∂Λ.quotMeasure ν ∂κ
+    (i : L × H →* G) (hi : IsClosedEmbedding i) (ρ : G → ℂ)
+    (F : G → ℂ) (hF : Continuous F)
+    (hF_inv : (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F)
+    (hF_int : Integrable F ((Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ)) (c : ℂ)
+    (h_inner : ∀ g : G, ∃ k : L × H,
+      ∫ l : L, ∫ a : H, F (i (l, a) * (i k * g)) ∂Λ.quotMeasure ν ∂κ = ρ g * c) :
+    ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ =
+      (∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i) * c := by
+  let innerIntegral (g : G) : ℂ :=
+    ∫ l : L, ∫ a : H, F (i (l, a) * g) ∂Λ.quotMeasure ν ∂κ
   have h_translate (k : L × H) (g : G) : innerIntegral (i k * g) = innerIntegral g :=
     integral_integral_quotMeasure_translate Λ ν κ hi.continuous hF hF_inv k g
   have h_inner_eq : innerIntegral = fun g : G ↦ ρ g * c :=
     funext fun g ↦ (h_inner g).elim fun k hk ↦ (h_translate k g).symm.trans hk
-  obtain ⟨h_int, h_stages⟩ : Integrable innerIntegral (cosetMeasure μ (κ.prod ν) i) ∧
-      _ = ∫ g : G, innerIntegral g ∂cosetMeasure μ (κ.prod ν) i :=
-    integral_quotMeasure_eq_integral_cosetMeasure_prod Λ μ ν κ hi hF hF_inv hF_int
+  have h_stages : _ = ∫ g : G, innerIntegral g ∂cosetMeasure μ (κ.prod ν) i :=
+    (integral_quotMeasure_eq_integral_cosetMeasure_prod Λ μ ν κ hi hF hF_inv hF_int).2
   rw [h_inner_eq, integral_mul_const] at h_stages
-  obtain rfl | hc := eq_or_ne c 0
-  · simpa using h_stages
-  suffices h_ne : ρ_integral ≠ 0 by
-    simpa only [unfoldingInStagesFactor, ← show ρ_integral =
-      (∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i) from rfl, ite_eq_right h_ne] using h_stages
-  intro h_zero
-  have hρ_int : Integrable ρ (cosetMeasure μ (κ.prod ν) i) := by
-    simpa [h_inner_eq, hc] using h_int.div_const c
-  have hρ_inv (k : L × H) (g : G) : ρ (i k * g) = ρ g :=
-    mul_right_cancel₀ hc (by simpa only [h_inner_eq] using h_translate k g)
-  exact mem_closure_iff_frequently.1 (dense_re_eq_zero_of_integral_cosetMeasure_eq_zero μ
-    (κ.prod ν) hi hρ_nonneg hρ_inv hρ_int h_zero g₀) hρ_ne
+  exact h_stages
 
 end UnfoldingInStages
 

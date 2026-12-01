@@ -189,14 +189,12 @@ lemma theta_sub_zeroTerm_rho_ratMap (D : W'.Splitting W Unit) (z : Matrix n Unit
   simp only [_root_.sub_apply, ContinuousLinearMap.comp_apply, h_theta]
   rw [h_span, zeroTerm_rho_kAdelic]
 
-/-- The conjugate row of a vector divided by its ordinary Hermitian norm squared.
-Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+/-- The conjugate row of a vector divided by its ordinary Hermitian norm squared. -/
 noncomputable def shortLatticeDualRow (v : m → E) : Matrix Unit m E :=
   Matrix.of fun _ i ↦ (star v ⬝ᵥ v)⁻¹ * star (v i)
 
 omit [WeilData E] [DecidableEq m] in
-/-- The normalized row is a left inverse of the given nonzero column.
-Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+/-- The normalized row is a left inverse of the given nonzero column. -/
 lemma shortLatticeDualRow_mul {v : m → E} (hv : v ≠ 0) :
     shortLatticeDualRow v * shortLatticeColumn v = 1 := by
   have h_norm : star v ⬝ᵥ v ≠ 0 := fun h ↦ hv (eq_zero_of_star_dotProduct_self h)
@@ -207,7 +205,7 @@ lemma shortLatticeDualRow_mul {v : m → E} (hv : v ≠ 0) :
     mul_assoc, dotProduct, Pi.star_apply, Finset.mul_sum] using inv_mul_cancel₀ h_norm
 
 /-- The rational transport of a supplied short vector to the splitting line, by ordered Witt
-transport. Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+transport. -/
 noncomputable def shortIsotropicTransport (D : W'.Splitting W Unit) (v : m → E)
     (h_iso : (shortLatticeColumn v)ᴴ * W'.J * shortLatticeColumn v = 0) : U W'.J :=
   wittTransportOrdered W'.conjTranspose_J (by simp) (j : E)
@@ -216,7 +214,7 @@ noncomputable def shortIsotropicTransport (D : W'.Splitting W Unit) (v : m → E
     (shortLatticeDualRow v) (D.lᴴ * W'.J) [()] (h_iso.trans D.gram_kk.symm)
 
 /-- After the computed transport, the splitting line has the same short column at the moved
-space. Rewritten from `New.SiegelWeil.exists_col_k_mem_latticeBall`. -/
+space. -/
 lemma col_k_mem_latticeBall_of_shortVector (D : W'.Splitting W Unit) (g : G E t)
     (h_high : 2 < W'.height g) {v : m → E} (hv : v ∈ W'.shortLatticeVectors g) :
     let γ := shortIsotropicTransport D v (W'.shortLatticeColumn_spec h_high hv).2.1
@@ -283,8 +281,7 @@ lemma subspaceMean_theta_sub_zeroTerm_eq_zero (D : W'.Splitting W Unit) {d : Mat
   rw [quotMean, integral_sub h_int (integrable_const _), zeroTerm_apply]
   simp [quotMean]
 
-/-- The absolute bound for the difference between a theta function and its zero term.
-Rewritten from `New.SiegelWeil.exists_norm_theta_sub_zeroTerm_le`. -/
+/-- The absolute bound for the difference between a theta function and its zero term. -/
 noncomputable def thetaZeroTermDifferenceBound (χ : AutChar E)
     {A : Set (FinPlace E)} (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ)
     (Ψ : (n × m → 𝔸f E) → ℂ) [IsSchwartzBruhat A Ψ] : ℝ :=
@@ -299,8 +296,7 @@ the Fock vector of a polynomial `P`, a function `Ψ` that is Schwartz–Bruhat a
 places disjoint from its conjugate, and the vacuum at the other places. Twist the theta kernel by
 `χ (det h)`, for any automorphic character `χ` of `U(1)`. After a rational translation `γ` of
 `g ∈ U(W')(𝔸)`, the kernel of `φ` minus its zero term along the isotropic frame is bounded
-uniformly in `g` and in `h ∈ U(V)(𝔸)`.
-Rewritten from `New.SiegelWeil.exists_norm_theta_sub_zeroTerm_le`. -/
+uniformly in `g` and in `h ∈ U(V)(𝔸)`. -/
 lemma norm_theta_sub_zeroTerm_le_after_translation (D : W'.Splitting W Unit) (χ : AutChar E)
     {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
     (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ) (Ψ : (n × m → 𝔸f E) → ℂ)
@@ -395,7 +391,7 @@ lemma DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   let ℓ : 𝒮 (W'.hom V) →L[ℂ] ℂ := θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm
   let K := thetaZeroTermDifferenceBound (W' := W') (V := V) (a * upsilonU1) (A := A) P Ψ
   have hK := norm_theta_sub_zeroTerm_le_after_translation (V := V) D (a * upsilonU1) hA P Ψ
-  have hY_rapid : Y ∈ V.rapidFunctions := hY.mem_rapidFunctions fun _ _ ↦ rfl
+  have hY_rapid : Y ∈ V.RapidAutomorphicForm := hY.mem_rapidAutomorphicForm fun _ _ ↦ rfl
   let B := formSupNorm Y
   have hB := hY_rapid.2.norm_le_formSupNorm
   refine ⟨K * B * V.quotMeasure.real .univ, Set.forall_mem_range.2 fun g ↦ ?_⟩
@@ -424,7 +420,9 @@ lemma DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
 `w` of the Hecke character of `χ` for rank `card m`, has modulus `√q ^ card m`. -/
 lemma norm_frobValue (χ : AutChar E) (m : Type) [Fintype m] (w : FinPlace E) :
     ‖χ.frobValue m w‖ = √w.q ^ card m := by
-  simp [AutChar.frobValue, abs_of_nonneg]
+  have h_norm : ‖(χ.spaceChar (card m)).atUniformizer w‖ = 1 := Circle.norm_coe _
+  simp only [HeckeChar.atUniformizer_apply] at h_norm
+  simp [AutChar.frobValue, abs_of_nonneg, h_norm]
 
 /-- The product `∏_{i<k} (1 - q^i X)` is not zero if `1 < q` and `q^k |X| ≤ 1`. -/
 lemma qPochhammer_ne_zero {q k : ℕ} {X : ℂ} (hq : 1 < q) (hX : q ^ k * ‖X‖ ≤ 1) :
@@ -453,7 +451,7 @@ lemma lift_eq_zero_of_heckePolyOp_eq_zero (hY : V.IsAutomorphic Y) {w : FinPlace
   -- The descent `F` is spherical at `w` and inherits a Hecke equation at `X'`, up to a product.
   obtain ⟨hF_sph, h_transfer⟩ := lift_swap_heckePolyOp hk hw hχ
     (by simp [CharUnramifiedAt] : CharUnramifiedAt (1 : AutChar E).baseChange.finPart (star w)) hφ
-    (hY.mem_rapidFunctions fun _ _ ↦ rfl) hY_sph
+    (hY.mem_rapidAutomorphicForm fun _ _ ↦ rfl) hY_sph
   set F : G E t → ℂ := lift (pairThetaKer W' V χ 1).swap φ Y
   set X₀ : ℂ := χ.frobValue m (star w) * X with hX₀
   set X' : ℂ := w.q ^ k * χ.frobValue m (star w) / AutChar.frobValue 1 n (star w) * X with hX'

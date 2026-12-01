@@ -181,8 +181,7 @@ lemma besselU_mul_apply_eq_add {𝔰 : Shape} (x u : (𝔰.middleGram (1 : ℂ))
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. The basis matrix
 `classBasis c` of the lattice of the class `c` differs from the identity only in its middle block
 `M`, and the generalised index (`genIndex`, the inverse Haar modulus) of `det M` is `N ^ (-f)`.
-Here `N = S.N` is the prime `π π̄` of `S` and `f` is the number of infinite places of `E`.
-Rewritten from `exists_classBasis_eq_fromBlocks` by projecting the central block. -/
+Here `N = S.N` is the prime `π π̄` of `S` and `f` is the number of infinite places of `E`. -/
 noncomputable def middleClassBlock {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : Filling E 𝔰} (c : S.Classes) :
     Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex (𝔸f E) := (classBasis c).val.toBlocks₂₂.toBlocks₁₁
@@ -212,8 +211,7 @@ lemma middleClassBlock_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot504
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Let `γ` lie in
 `S.classUnipotent c`, the rational unipotent elements that the representative of the class `c`
 conjugates into the principal congruence subgroup of level `S.M`. Then the row of γ − 1 at e_a,
-divided by `S.M`, has integral coordinates in the basis `classBasis c` of the lattice of `c`.
-Rewritten using `middleClassBlock`. -/
+divided by `S.M`, has integral coordinates in the basis `classBasis c` of the lattice of `c`. -/
 lemma classUnipotent_sub_one_div_M_row_integral {E : Type} [Field E] [CMType E]
     [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰} {c : S.Classes} [S.IsAdmissible]
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex) :
@@ -384,8 +382,7 @@ lemma star_inv_mul_apply_eStar_eq_neg {c : S.Classes} (γ : S.classUnipotent c) 
     self_eq_neg, ← two_mul, Nat.Prime.ne_zero, -ofReal_div] using h_inv
 
 /-- For admissible `S` and `γ ∈ S.classUnipotent c`, the (e_a, e*_a) entry of `γ` is the level
-`S.M` times an algebraic integer.
-Rewritten using `middleClassBlock`. -/
+`S.M` times an algebraic integer. -/
 lemma isIntegral_inv_mul_apply_eStar [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c : S.Classes}
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) :
     IsIntegral ℤ
@@ -491,8 +488,7 @@ open scoped Classical
 variable [HasPrimitiveRoot5040 E] [S.IsAdmissible]
 
 /-- The transpose of the square block of the lattice basis `classBasis c` on the free columns
-(`IsFreeEntry`) of the row e_a, as an invertible matrix.
-Rewritten using `middleClassBlock`. -/
+(`IsFreeEntry`) of the row e_a, as an invertible matrix. -/
 noncomputable def freeBlock (c : S.Classes) (a : Fin 𝔰.ϱ) :
     GL {j : 𝔰.BesselIndex // IsFreeEntry (a, j)} (𝔸f E) :=
   .mk'' ((classBasis c).val.toSquareBlockProp fun j ↦ IsFreeEntry (a, j))ᵀ <| by
@@ -534,16 +530,14 @@ noncomputable def freeLattice (c : S.Classes) (a : Fin 𝔰.ϱ) :
   (Variety.classLattice (freeBlock c a)⁻¹ ⊥
     (ContinuousLinearEquiv.smulLeft (isUnit_basisScale_ratio S a).unit)).toAddSubmonoid
 
-/-- The basis parallelotope of the free coordinates of row `a`.
-Rewritten from `New.Filling.exists_fundamental_domain_freeLattice`. -/
+/-- The basis parallelotope of the free coordinates of row `a`. -/
 noncomputable def freeLatticeDomain (c : S.Classes) (a : Fin 𝔰.ϱ) :
     Set ({j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ) :=
   let L := Variety.classLattice (freeBlock c a)⁻¹ ⊥
     (ContinuousLinearEquiv.smulLeft (isUnit_basisScale_ratio S a).unit)
   classLatticeDomain ((Module.finBasis ℤ L).ofZLatticeBasis ℝ)
 
-/-- The free row domain has the specified volume and has one translate per lattice class.
-Rewritten from `New.Filling.exists_fundamental_domain_freeLattice`. -/
+/-- The free row domain has the specified volume and has one translate per lattice class. -/
 lemma freeLatticeDomain_spec (c : S.Classes) (a : Fin 𝔰.ϱ) :
     let F := freeLatticeDomain c a
     MeasurableSet F ∧
@@ -582,8 +576,7 @@ a row e_a; its free columns (`IsFreeEntry`) are e_b and e*_b with b > a and the 
 `x` on the free columns with `freeBlock c a *ᵥ x` integral, `freeBlock c a` being the transposed
 block of the lattice basis of `c` on these columns. Then `l` is the vector of free entries in the
 row e_a of the real image of some `γ ∈ S.classUnipotent c`, for which all coordinates `rowCoords`
-vanish in the rows e_d with d > a.
-Rewritten using `middleClassBlock`. -/
+vanish in the rows e_d with d > a. -/
 lemma exists_rowCoords_fst_eq (c : S.Classes) (a : Fin 𝔰.ϱ)
     {l : {j : 𝔰.BesselIndex // IsFreeEntry (a, j)} → InfinitePlace E → ℂ}
     (hl : l ∈ freeLattice c a) :
@@ -689,8 +682,7 @@ basis e₁, …, e_ϱ, middle block, e*₁, …, e*_ϱ, the map `rowCoords` send
 entries of each row e_a and the imaginary parts of the entries at (e_a, e*_a), at all infinite
 places. Each coset `u Γ` meets the box over the measurable free and imaginary row domains exactly
 once. The product of their volumes is
-`S.unipotentCovolume`, which does not depend on `c`.
-Rewritten from `New.Filling.exists_box_existsUnique_rowCoords_mem`. -/
+`S.unipotentCovolume`, which does not depend on `c`. -/
 lemma rowDomains_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     (c : S.Classes) (ι : 𝓞 E) (hι_sq : ι * ι = -1) (hι_star : star ι = -ι) :
     let F := freeLatticeDomain c

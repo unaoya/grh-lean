@@ -77,13 +77,11 @@ variable {E : Type _} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Finty
 lemma scaleIdele_fst_apply_ne_zero (v : InfinitePlace E) : (scaleIdele E).val.1 v ≠ 0 :=
   Units.ne_zero _
 
-/-- The vacuum coefficient of the slice at the origin.
-Rewritten from `vacuumFactor`. -/
+/-- The vacuum coefficient of the slice at the origin. -/
 noncomputable def vacuumSliceScalar (D : V.Splitting V₀ p) : ℂ :=
   V₀.dataInner V₀.vacElem (D.slice 0 V.vacElem)
 
-/-- An adapted slice has the vacuum coefficient as its nonzero multiplier.
-Rewritten from `vacuumFactor`. -/
+/-- An adapted slice has the vacuum coefficient as its nonzero multiplier. -/
 lemma vacuumSliceScalar_spec (h : D.IsAdapted 1 t) :
     vacuumSliceScalar D ≠ 0 ∧ ∀ x : p → 𝔸 E, D.slice x V.vacElem =
       (vacuumSliceScalar D * (‖vacuumFn (t.valᴴ *ᵥ x)‖ : ℂ) ^ 2) • V₀.vacElem := by
@@ -92,8 +90,7 @@ lemma vacuumSliceScalar_spec (h : D.IsAdapted 1 t) :
   rw [hc]
   exact ⟨h.sliceVacuumCoefficient_ne_zero, fun x ↦ by simpa using h.sliceVacuumCoefficient_spec x⟩
 
-/-- The vacuum coefficient as a unit for a splitting adapted at `1`.
-Rewritten from `vacuumFactor`. -/
+/-- The vacuum coefficient as a unit for a splitting adapted at `1`. -/
 noncomputable def vacuumFactor (h : D.IsAdapted 1 t) : ℂˣ :=
   Units.mk0 (vacuumSliceScalar D) (vacuumSliceScalar_spec h).1
 
@@ -406,7 +403,7 @@ lemma ReadsAt.sliceDatum_eq_prod_setIntegral_smul (h : ReadsAt S π)
       = ∫ b : p → 𝔸f E in (integralBox p Sᶜ : Set (p → 𝔸f E)),
           g (π ∘ b) ∂latticeMeasure E p := by
         simp [g, c, sliceDatum, finFrameVector, ← h.psi_apply, ↓dotProduct_smul, vecToMatrix,
-          Matrix.map, dotProduct, mulVec, hψ_sum, matrixToVec]
+          Matrix.map, dotProduct, mulVec, hψ_sum]
     _ = ∫ z, g z := h.measurePreserving_comp.hasLaw.integral_comp hg.aestronglyMeasurable
     _ = (∏ i, ∫ t : F in V.O, h.ψ (c i * t) * f i t) * Ψ ((vecToMatrix y).map π) := by
       simp only [h_factor, integral_mul_const, integral_fintype_prod_volume_eq_prod,
@@ -441,7 +438,7 @@ lemma slice_localDatum (h : ReadsAt S π) {D : (W'.hom T').Splitting (W.hom T) p
   -- `sliceDatum` at the places of `S` (the second factor and `Ψ`).
   let xf : p → 𝔸f E := fun i ↦ (x i).2
   have h_real : realCoord (scaleIdele E • x) = fun q ↦ (x q.2).1 q.1 := by
-    simp [funext_iff, realCoord, Units.smul_def]
+    simp [funext_iff, realCoord_apply, Units.smul_def]
   have h_fin : (fun i ↦ (0, ((scaleIdele E • x) i).2)) = finVec xf := rfl
   have h_vac :
       D.slice (u.1⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • xf))
@@ -450,7 +447,7 @@ lemma slice_localDatum (h : ReadsAt S π) {D : (W'.hom T').Splitting (W.hom T) p
           (W.hom T).vacElem := by
     have h_norm : ‖vacuumFn (u.1ᴴ *ᵥ u.1⁻¹ᴴ *ᵥ finVec (idem S.conjClosureᶜ • xf))‖ =
         if ∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E then 1 else 0 := by
-      simp [vacuumFn, finVec, ← conjTranspose_mul, xf, apply_ite norm, Circle.norm_coe]
+      simp [vacuumFn, ← conjTranspose_mul, xf, apply_ite norm, Circle.norm_coe]
     rw [map_one, one_apply_eq_self, slice_vacElem_eq_vacuumFactor_smul hu, h_norm]
     split_ifs <;> simp
   have h_ev : D.sliceDatum S 1 u (fun y ↦ Φ ((vecToMatrix y).map π)) xf =
@@ -622,7 +619,7 @@ lemma ReadsAt.homSlice_localDatum [Fintype a] [DecidableEq a]
         y.map π * A.dualK + vecToMatrix z * A.dualL + w * A.dualI := by
     ext i j
     -- both sides are sums over the same blocks, up to the order of the terms
-    simp [frameAt_homSource, stdForm, dotProduct, mulVec, vecToMatrix, sum_prod_type, diagonal,
+    simp [frameAt_homSource, stdForm, dotProduct, mulVec, sum_prod_type, diagonal,
       apply_ite, Matrix.one_apply]
     ac_rfl
   -- that point has blocks `π y`, `w`, `vecToMatrix z`, so `h_std` and `stdDatum_blocks` evaluate
@@ -633,7 +630,7 @@ lemma ReadsAt.homSlice_localDatum [Fintype a] [DecidableEq a]
     have h_prod : (∏ i : a × b, if z i ∈ O then f i (z i) else 0) =
         if IsIntMatrix O (y.map π) ∧ IsIntMatrix O (vecToMatrix z) then 1 else 0 := by
       simp only [f, ← ite_and, Fintype.prod_boole]
-      simp [IsIntMatrix, forall_and, matrixToVec, vecToMatrix, and_comm]
+      simp [IsIntMatrix, forall_and, and_comm]
     rw [h_std _ (A.blocks_mul_K (y.map π) (vecToMatrix z) w), A.stdDatum_blocks, h_prod]
     simp [Ψ, ← ite_and, and_assoc, and_comm]
   -- integrality off `S` and its conjugate, on the conjugate and on `S` is integrality everywhere
@@ -646,7 +643,7 @@ lemma ReadsAt.homSlice_localDatum [Fintype a] [DecidableEq a]
     have h_int : IsIntMatrix (Ô E) y ↔
         (∀ i : a × b, idem S.conjClosureᶜ * matrixToVec y i ∈ Ô E) ∧
           ∀ i : a × b, π (Star.star (matrixToVec y i)) ∈ O ∧ π (matrixToVec y i) ∈ O := by
-      simp [IsIntMatrix, h.mem_Ô_iff (y _ _), forall_and, matrixToVec]
+      simp [IsIntMatrix, h.mem_Ô_iff (y _ _), forall_and]
     have h_integral (i : a × b) :
         ∫ t : F in (O : Subring F), h.ψ (π (Star.star (matrixToVec y i)) * t) * f i t =
           if π (Star.star (matrixToVec y i)) ∈ O ∧ π (matrixToVec y i) ∈ O then 1 else 0 := by

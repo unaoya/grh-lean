@@ -8,7 +8,7 @@ public import New.UpperBound.Divisibility.HeckeEdges
 Let `l` be a place of a marked set `Λ` above a prime `p`, and write `o₀ = D.o₀ p`. This file
 applies the theorem on elementary divisors, `New.FrobeniusCycle.elementary_divisors`, to the
 normalised Hecke operator `New.Data.IsMarked.scaledHeckeOperator` at `l`, acting on the integral
-source forms `New.Data.integralSourceForms`. The a-places that induce `l` or its conjugate form one
+source forms `New.Data.IntegralSourceForm`. The a-places that induce `l` or its conjugate form one
 orbit under the place named by `-p ^ o₀` (`New.Data.aPlaceOrbit_spec`), where the place
 named by an integer acts on infinite places by multiplication. This orbit gives a Frobenius cycle.
 
@@ -26,7 +26,7 @@ Notions from other files:
   each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
   (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
   field.
-* `New.Data.integralSourceForms`: the module of the elements of `D.SourceForm` of gauge at most `1`.
+* `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
 * `New.FrobeniusCycle`: ring maps `T.embedding i : W → R` for `i` in `ℤ/N`, alternately even and
   odd, with `T.embedding (i + 1) ≡ T.embedding i ^ P` modulo `p`, where `P = p ^ frobExp` and the
   residue field of `W` has `P ^ N` elements.
@@ -383,7 +383,7 @@ natural `i ≤ (12 A / (m p) + j₀ / (m ^ 2 f)) * dim`, the divisions being tho
 theorem IsMarked.isOntoUpToColength_scaledHeckeOperator {P : Parameters} {p : ℕ} {D : Data P}
     [Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (j₀ : ℕ)
     {l : FinPlace D.E} (hl : l ∈ Λ) :
-    IsOntoUpToColength (p : embValRing) D.integralSourceForms j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
+    IsOntoUpToColength (p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
       ((12 * D.heckeScalingExponent l / (D.m * p) + 1 / (D.m ^ 2 * D.f) * j₀) *
         finrank ℂ D.SourceForm) := by
   classical
@@ -444,7 +444,7 @@ theorem IsMarked.isOntoUpToColength_scaledHeckeOperator {P : Parameters} {p : �
       D.three_mul_divisorConstant_le T hfrobExp_pos hfrobExp_le T.card_isEven_add_self
   -- The constant of the Frobenius cycle is at most the stated one.
   obtain ⟨h_stable, i, hi, h_index⟩ :
-      IsOntoUpToColength (p : embValRing) D.integralSourceForms j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
+      IsOntoUpToColength (p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
         ((3 * T.divisorConstant D.k D.a (D.ceilLogLifts p) + 1 / (D.m ^ 2 * D.f) * j₀) *
           finrank ℂ D.SourceForm) := by
     simpa only [hT_p] using Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle hΛ hl

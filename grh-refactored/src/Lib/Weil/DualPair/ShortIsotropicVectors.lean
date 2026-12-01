@@ -106,18 +106,15 @@ lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matr
     conjTranspose_eq_zero.ne.2 (S.mul_coordMatrix_ne_zero hc X hM')
   simpa [Matrix.mul_assoc] using h_ne
 
-/-- Nonzero lattice points in the ball of radius twice the inverse height.
-Rewritten from `exists_short_isotropic`. -/
+/-- Nonzero lattice points in the ball of radius twice the inverse height. -/
 def Space.shortLatticeVectors (g : G E s) : Set (n → E) :=
   {v ∈ (S.move g).latticeBall (2 / S.height g) | v ≠ 0}
 
-/-- The candidates for a short column form a finite set.
-Rewritten from `exists_short_isotropic`. -/
+/-- The candidates for a short column form a finite set. -/
 lemma Space.shortLatticeVectors_finite : (S.shortLatticeVectors g).Finite :=
   ((S.move g).finite_latticeBall _).sep _
 
-/-- Above height two the lattice contains a nonzero vector of the specified length.
-Rewritten from `exists_short_isotropic`. -/
+/-- Above height two the lattice contains a nonzero vector of the specified length. -/
 lemma Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
     (S.shortLatticeVectors g).Nonempty := by
   have h_pos := (S.move g).firstMinimum_pos
@@ -127,12 +124,10 @@ lemma Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
     simpa [le_firstMinimum_iff, h_small.le] using (lt_two_mul_self h_pos).not_ge
   exact ⟨v, ⟨hv, hv_short.le.trans_eq (by simp [height])⟩, hv_ne⟩
 
-/-- The one-column matrix with the given lattice vector as its column.
-Rewritten from `exists_short_isotropic`. -/
+/-- The one-column matrix with the given lattice vector as its column. -/
 def shortLatticeColumn (v : n → E) : Matrix n Unit E := replicateCol Unit v
 
-/-- Every nonzero vector in this ball gives a short isotropic column above height two.
-Rewritten from `exists_short_isotropic`. -/
+/-- Every nonzero vector in this ball gives a short isotropic column above height two. -/
 lemma Space.shortLatticeColumn_spec (h_ht : 2 < S.height g) {v : n → E}
     (hv : v ∈ S.shortLatticeVectors g) :
     let x := shortLatticeColumn v
@@ -185,7 +180,7 @@ theorem Space.map_eq_zero_of_support_not_orthogonal {E n X : Type*} [Field E] [C
     let a : 𝔸 E := (0, α.val * idem P.conjClosure * star (idem P) * c)
     have h_vec : finVec (idem P.conjClosure • star (idem P) • c • u) = a • z := by
       ext1 k
-      ext1 <;> simp [a, u, finVec, mul_assoc]
+      ext1 <;> simp [a, u, mul_assoc]
     rw [h_vec, hA _ (I.smul_mem a hz)]
   -- The neighbourhood of `y` is where the locally constant multiplier keeps its value.
   refine ⟨{x : n → 𝔸f E | χ c x = χ c y},
@@ -230,7 +225,7 @@ lemma map_schrodingerOp_eq_zero_of_invariant {P : Set (FinPlace E)} (hP : Set.Is
     (Set.forall_mem_range.2 hℓ) (fun y hy ↦ ?_) f
   let K (i : p) (j : q) (x : n' × n) : 𝔸f E := (X x.1 i * star (Y x.2 j)).2
   obtain ⟨i, j, h_ne⟩ : ∃ (i : p) (j : q), star (K i j) ⬝ᵥ y ≠ 0 := by
-    simpa [← ext_iff, K, dotProduct, Fintype.sum_prod_type, mul_apply, vecToMatrix,
+    simpa [← ext_iff, K, dotProduct, Fintype.sum_prod_type, mul_apply,
       Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm] using h_supp y hy
   have h_col : (fun x : n' × n ↦ ((shiftMatrix s X Y *ᵥ Pi.single (i, j) 1) x).2) = K i j :=
     funext fun x ↦ by simp [K, shiftMatrix, stdForm]
@@ -276,8 +271,7 @@ lemma Space.mem_adelicPoints_span_range_iff {E n ι : Type} [Field E] [CMType E]
     exact Set.range_subset_iff.2 fun i ↦ ⟨z i, Submodule.subset_span ⟨i, rfl⟩, rfl⟩
   rw [h_span, Submodule.mem_span_range_iff_exists_fun]
 
-/-- The adelic remainder after a supplied rational translation of `c / M`.
-Rewritten from `exists_toAdele_add_eq_nsmul`. -/
+/-- The adelic remainder after a supplied rational translation of `c / M`. -/
 noncomputable def adelicTranslationRemainder {E : Type} [Field E] [CMType E]
     (M : ℕ) (c : 𝔸 E) (a : E) : 𝔸 E :=
   toAdele a + toAdele (M : E)⁻¹ * c
@@ -299,8 +293,7 @@ lemma exists_toAdele_add_eq_nsmul (E : Type) [Field E] [CMType E] :
   rw [nsmul_eq_mul, ← map_natCast (toAdele (E := E)), mul_add, ← mul_assoc, ← map_mul, ← map_mul,
     mul_inv_cancel₀ (Nat.cast_ne_zero.2 hM), map_one, one_mul]
 
-/-- Bounded adelic reduction also holds on some positive integral radius.
-Rewritten from `exists_toAdele_add_eq_nsmul`. -/
+/-- Bounded adelic reduction also holds on some positive integral radius. -/
 lemma exists_integral_adeleReductionRadius (E : Type) [Field E] [CMType E] :
     ∃ R : ℕ, 0 < R ∧ ∀ M : ℕ, M ≠ 0 → ∀ c : 𝔸 E,
       ∃ (a : E) (w : 𝔸 E), toAdele a + c = M • w ∧ ‖w.1‖ ≤ (R : ℝ) ∧ w.2 ∈ Ô E := by
@@ -310,14 +303,12 @@ lemma exists_integral_adeleReductionRadius (E : Type) [Field E] [CMType E] :
     (h_reduce M hM c).imp fun a ↦ Exists.imp fun w h ↦ ⟨h.1, h.2.1.trans hR.le, h.2.2⟩⟩
 
 open scoped Classical in
-/-- The least positive integral radius admitting the bounded adelic reductions.
-Rewritten from `exists_toAdele_add_eq_nsmul`. -/
+/-- The least positive integral radius admitting the bounded adelic reductions. -/
 noncomputable def adeleReductionRadius (E : Type) [Field E] [CMType E] : ℕ :=
   Nat.find (exists_integral_adeleReductionRadius E)
 
 open scoped Classical in
-/-- The integral radius is positive and every residue class has a bounded representative.
-Rewritten from `exists_toAdele_add_eq_nsmul`. -/
+/-- The integral radius is positive and every residue class has a bounded representative. -/
 lemma adeleReductionRadius_spec (E : Type) [Field E] [CMType E] :
     0 < adeleReductionRadius E ∧ ∀ M : ℕ, M ≠ 0 → ∀ c : 𝔸 E,
       ∃ (a : E) (w : 𝔸 E), toAdele a + c = M • w ∧
@@ -426,8 +417,7 @@ lemma Space.isContPeriodic_ratPoints {E n : Type} [Field E] [CMType E] [WeilData
   simp only [Submodule.coe_add, rho_add_of_mem_adelicPoints h_iso y.prop x.prop]
   rw [← hy, h_inv γ hγ]
 
-/-- Average a functional composed with the Heisenberg action over the adelic quotient of `Z`.
-Rewritten from `exists_eq_subspaceMean`. -/
+/-- Average a functional composed with the Heisenberg action over the adelic quotient of `Z`. -/
 noncomputable def Space.subspaceMeanFunctional {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) (Z : Submodule E (n → E))
     (Λ : 𝒮 V →L[ℂ] ℂ) : 𝒮 V →L[ℂ] ℂ :=
@@ -436,7 +426,7 @@ noncomputable def Space.subspaceMeanFunctional {E n : Type} [Field E] [CMType E]
     Λ ∘L V.ϱ (q.out : V.adelicPoints Z)
 
 /-- On isotropic `Z` with rationally invariant `Λ`, the averaged functional evaluates to the
-subspace mean of the Heisenberg translates. Rewritten from `exists_eq_subspaceMean`. -/
+subspace mean of the Heisenberg translates. -/
 lemma Space.subspaceMeanFunctional_apply {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {Z : Submodule E (n → E)}
     (h_iso : ∀ γ ∈ Z, ∀ η ∈ Z, star γ ⬝ᵥ V.J *ᵥ η = 0) {Λ : 𝒮 V →L[ℂ] ℂ}
@@ -461,8 +451,7 @@ lemma Space.subspaceMean_rho {E n : Type} [Field E] [CMType E] [WeilData E]
   exact quotMean_translate (isContPeriodic_ratPoints h_iso h_inv f) ⟨y, hy⟩
 
 /-- A positive integral multiplier that sends the integral lattice into the stabilizer of a
-finite Weil datum.
-Rewritten from `Space.exists_rho_nsmul_eq_self`. -/
+finite Weil datum. -/
 noncomputable def Space.rhoIntegralTranslationMultiplier {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V}
     (hf₀ : f₀ ∈ V.finitePart) : ℕ :=
@@ -472,8 +461,7 @@ noncomputable def Space.rhoIntegralTranslationMultiplier {E n : Type} [Field E] 
         ((fun x : n → 𝔸f E ↦ (α (E := E))⁻¹.val • x) '' stdLattice E n))
     ((V.isLocallyConstant_rho_finVec hf₀).eventually_eq 0)
 
-/-- Integral finite translations at the stated multiplier fix the Weil datum.
-Rewritten from `Space.exists_rho_nsmul_eq_self`. -/
+/-- Integral finite translations at the stated multiplier fix the Weil datum. -/
 lemma Space.rhoIntegralTranslationMultiplier_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V}
     (hf₀ : f₀ ∈ V.finitePart) :
@@ -495,8 +483,7 @@ lemma Space.rhoIntegralTranslationMultiplier_spec {E n : Type} [Field E] [CMType
     h_near _ ⟨fun k ↦ (u k).2, hu, rfl⟩
   rw [h_vec, h_fix, h_zero, Rep.rho_zero_apply]
 
-/-- The size coefficient for moving an adelic vector to a short real translation.
-Rewritten from `Space.exists_rho_eq_realHeisenbergOp`. -/
+/-- The size coefficient for moving an adelic vector to a short real translation. -/
 noncomputable def realHeisenbergTranslationBound (E ι : Type) [Field E] [CMType E] [WeilData E]
     [Fintype ι] (M : ℕ) (R : ℝ) : ℝ :=
   M * Fintype.card ι * R * ‖(fst (scaleIdele E).val)⁻¹‖
@@ -505,8 +492,7 @@ noncomputable def realHeisenbergTranslationBound (E ι : Type) [Field E] [CMType
 follows. Let the vectors `z i` lie in the lattice at `g` with lengths at most `δ ≥ 0`
 (`latticeBall`). Then every adelic point `x` of their span has a rational translate `γ + x` such
 that `ϱ (g⁻¹ (γ + x))` acts on the data `v ⊗ f₀` (`integrated`) as a real translation of `v`
-(`realHeisenbergOp`) by a vector whose coordinates have modulus at most `C δ`.
-Rewritten from `exists_rho_eq_realHeisenbergOp`. -/
+(`realHeisenbergOp`) by a vector whose coordinates have modulus at most `C δ`. -/
 lemma Space.realHeisenbergTranslationBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (ι : Type) [Fintype ι] :
@@ -552,7 +538,7 @@ lemma Space.realHeisenbergTranslationBound_spec {E n : Type} [Field E] [CMType E
   have h_size : ‖realCoord (M • u)‖ ≤ M * Fintype.card ι * R * ‖σ⁻¹‖ * δ := by
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun ⟨τ, k⟩ ↦ ?_
     calc ‖realCoord (M • u) (τ, k)‖
-      _ = M * ‖(u k).1 τ‖ * ‖σ⁻¹ τ‖ := by simp [σ, realCoord, div_eq_mul_inv]
+      _ = M * ‖(u k).1 τ‖ * ‖σ⁻¹ τ‖ := by simp [σ, realCoord_apply, div_eq_mul_inv]
       _ ≤ M * (Fintype.card ι * (R * δ)) * ‖σ⁻¹‖ := by grw [hu_le τ k, norm_le_pi_norm σ⁻¹ τ]
       _ = _ := by ring
   refine ⟨∑ i : ι, a i • z i, (Submodule.mem_span_range_iff_exists_fun E).2 ⟨a, rfl⟩,
@@ -565,8 +551,7 @@ lemma Space.rho_omega {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
     V.ϱ x (V.ω g f) = V.ω g (V.ϱ (g⁻¹.adeleMatrix *ᵥ x) f) := by
   rw [omega_rho, mulVec_mulVec, ← adeleMatrix_mul, mul_inv_cancel, adeleMatrix_one, one_mulVec]
 
-/-- The operator-norm bound from a real translation bound and a Fock moment.
-Rewritten from `Space.exists_norm_le_of_differences`. -/
+/-- The operator-norm bound from a real translation bound and a Fock moment. -/
 noncomputable def Space.heisenbergDifferenceBound {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
     (f₀ : 𝒮 V) (l : ℕ) (translationBound : ℝ) : ℝ :=
@@ -578,8 +563,7 @@ lattice at `g` have lengths at most `δ ≥ 0` and span an isotropic subspace `Z
 functional that is invariant under the Heisenberg operators `ϱ` of `Z`. Suppose that, for all `f`,
 a bound for the differences `‖Λ (ω g f) - Λ (ϱ x (ω g f))‖` at all adelic points `x` of `Z` bounds
 `‖Λ (ω g f)‖`. Then `‖Λ (ω g (v ⊗ f₀))‖ ≤ C ‖Λ ∘ ω g‖ δ ^ l ‖v‖_l` for all `v` whose moment `‖v‖_l`
-(`fockMoment`) is finite. Here `v ⊗ f₀` is `V.integrated v f₀`.
-Rewritten from `exists_norm_le_of_differences`. -/
+(`fockMoment`) is finite. Here `v ⊗ f₀` is `V.integrated v f₀`. -/
 lemma Space.heisenbergDifferenceBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (l : ℕ) (ι : Type) [Fintype ι] :
@@ -630,8 +614,7 @@ lemma Space.heisenbergDifferenceBound_spec {E n : Type} [Field E] [CMType E] [We
       change _ = C * ‖J‖ * C₀ ^ l * ‖L‖ * δ ^ l * (fockMoment l v).toReal
       ring
 
-/-- The bound for subtracting the mean is twice the differencing bound.
-Rewritten from `exists_norm_sub_subspaceMean_le`. -/
+/-- The bound for subtracting the mean is twice the differencing bound. -/
 noncomputable def Space.heisenbergSubspaceMeanBound {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
     {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart) (l : ℕ) (ι : Type) [Fintype ι] : ℝ :=
@@ -646,8 +629,7 @@ subspace `Z` of `V`. Let `Λ` be a bounded functional on `𝒮 V` that is invari
 operators `ϱ` of `Z`, and `Λ₀` the mean of `Λ ∘ ϱ x` over the adelic points `x` of `Z` modulo the
 rational ones (as given by `subspaceMeanFunctional_apply`). Then `‖(Λ - Λ₀) (ω g (v ⊗ f₀))‖ ≤ C ‖Λ ∘ ω g‖
 δ ^ l ‖v‖_l` for all `v` in Fock space whose moment `‖v‖_l` (`fockMoment`) is finite. Here `ω` is
-the Weil representation and `v ⊗ f₀` is `V.integrated v f₀`.
-Rewritten from `exists_norm_sub_subspaceMean_le`. -/
+the Weil representation and `v ⊗ f₀` is `V.integrated v f₀`. -/
 theorem Space.heisenbergSubspaceMeanBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (l : ℕ) (ι : Type) [Fintype ι] :

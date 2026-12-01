@@ -95,8 +95,7 @@ lemma exists_root_of_coeffs_subset_range [hA : IsAbsIntegrallyClosed A] {f : A �
   obtain ⟨x, hx⟩ := hA.exists_root Q hQ (by lia)
   exact ⟨f x, hx.map⟩
 
-/-- The monic polynomial whose roots solve the specified power equation.
-Rewritten from `New.Variety.IsAbsIntegrallyClosed.exists_pow_eq`. -/
+/-- The monic polynomial whose roots solve the specified power equation. -/
 noncomputable def powerRootPolynomial (n : ℕ) (a : A) : A[X] := X ^ n - C a
 
 /-- Roots of the power polynomial are exactly solutions of the power equation. -/
@@ -163,8 +162,7 @@ lemma exists_matchingRootIndex {d : ℕ} (roots : Fin d → A) {f : A →+* B} [
   exact ⟨i, (sub_eq_zero.1 hi).symm⟩
 
 open scoped Classical in
-/-- Take the first supplied factor whose root maps to the desired value.
-Rewritten from `New.Variety.IsAbsIntegrallyClosed.exists_root_map_eq`. -/
+/-- Take the first supplied factor whose root maps to the desired value. -/
 noncomputable def firstMatchingRoot {d : ℕ} (roots : Fin d → A) (f : A →+* B) (x : B)
     (h : ∃ i, f (roots i) = x) : A :=
   roots (Fin.find (fun i ↦ f (roots i) = x) h)

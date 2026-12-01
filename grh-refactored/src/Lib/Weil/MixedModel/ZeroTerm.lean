@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors
 public import Lib.Weil.MixedModel.NamedData
 public import Lib.Weil.MixedModel.RealTheta
 public import Lib.Cohomology.Etale.Basic
@@ -358,26 +358,22 @@ lemma adjoint_mulVec_finFrameVector :
   simp [stdForm, fromBlocks_map, fromBlocks_mulVec]
 
 omit [WeilData E] in
-/-- The adjoint frame gives the dual isotropic coordinate of a finite adelic vector.
-Rewritten from `exists_eq_finFrameVector`. -/
+/-- The adjoint frame gives the dual isotropic coordinate of a finite adelic vector. -/
 def finFrameDualCoord (y : n → 𝔸f E) : p → 𝔸f E :=
   (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inl ∘ Sum.inr
 
 omit [WeilData E] in
-/-- The adjoint frame gives the residual coordinate of a finite adelic vector.
-Rewritten from `exists_eq_finFrameVector`. -/
+/-- The adjoint frame gives the residual coordinate of a finite adelic vector. -/
 def finFrameResidualCoord (y : n → 𝔸f E) : n₀ → 𝔸f E :=
   (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inr
 
 omit [WeilData E] in
-/-- The adjoint frame gives the isotropic coordinate of a finite adelic vector.
-Rewritten from `exists_eq_finFrameVector`. -/
+/-- The adjoint frame gives the isotropic coordinate of a finite adelic vector. -/
 def finFrameIsotropicCoord (y : n → 𝔸f E) : p → 𝔸f E :=
   (((D.frameAt g t).map snd)ᴴ *ᵥ y) ∘ Sum.inl ∘ Sum.inl
 
 omit [WeilData E] in
-/-- The three coordinates from the adjoint frame reconstruct the vector.
-Rewritten from `exists_eq_finFrameVector`. -/
+/-- The three coordinates from the adjoint frame reconstruct the vector. -/
 lemma eq_finFrameVector (y : n → 𝔸f E) :
     y = D.finFrameVector g t (D.finFrameDualCoord g t y) (D.finFrameResidualCoord g t y)
       (D.finFrameIsotropicCoord g t y) := by
@@ -557,14 +553,12 @@ lemma IsAdapted.omega_projOn_adelic_of_isMixedLaw {E : Type u_1} {n : Type u_2} 
       h_adapted.omega_projOn_of_isMixedLaw hT z _
     _ = _ := by rw [h_rest, h_shift]
 
-/-- The vacuum coefficient of a mixed model at the origin after the action of `g`.
-Rewritten from `exists_omega_vacElem_of_isMixedLaw`. -/
+/-- The vacuum coefficient of a mixed model at the origin after the action of `g`. -/
 def mixedVacuumCoefficient {q : Type*}
     (T : q → 𝒮 V →L[ℂ] 𝒮 V₀) (x : q) (g : G E s) : ℂ :=
   V₀.dataInner V₀.vacElem (T x (V.ω g V.vacElem))
 
-/-- At an adapted point the mixed model of the vacuum is a Gaussian times the residual vacuum.
-Rewritten from `exists_omega_vacElem_of_isMixedLaw`. -/
+/-- At an adapted point the mixed model of the vacuum is a Gaussian times the residual vacuum. -/
 lemma IsAdapted.mixedVacuumCoefficient_spec {E : Type u_1} {n : Type u_3} {n₀ : Type u_2}
     {p : Type u_4} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p] {s₀ : n₀ → ℤˣ} {V : Space E n s}
@@ -794,21 +788,18 @@ lemma zeroTerm_ne_zero : D.zeroTerm ≠ 0 := by
     simpa [theta_rho] using h_theta (V.ϱ y V.vacElem)
   simpa [h_vac] using V.dataInner_vacElem_vacElem
 
-/-- The vacuum coefficient of the slice at the origin after the action of `g`.
-Rewritten from `slice_omega_vacElem`. -/
+/-- The vacuum coefficient of the slice at the origin after the action of `g`. -/
 def sliceVacuumCoefficient (D : V.Splitting V₀ p) (g : G E s) : ℂ :=
   mixedVacuumCoefficient D.slice 0 g
 
-/-- An adapted slice of the vacuum is the squared standard vacuum times its residual coefficient.
-Rewritten from `slice_omega_vacElem`. -/
+/-- An adapted slice of the vacuum is the squared standard vacuum times its residual coefficient. -/
 lemma IsAdapted.sliceVacuumCoefficient_spec {g : G E s} {t : GL p (𝔸 E)}
     (h_adapted : D.IsAdapted g t) (x : p → 𝔸 E) :
     D.slice x (V.ω g V.vacElem) =
       (D.sliceVacuumCoefficient g * ‖vacuumFn (t.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem :=
   h_adapted.mixedVacuumCoefficient_spec D.isMixedLaw_slice x
 
-/-- The coefficient of the adapted vacuum is nonzero by the spanning property of its translates.
-Rewritten from `slice_omega_vacElem`. -/
+/-- The coefficient of the adapted vacuum is nonzero by the spanning property of its translates. -/
 lemma IsAdapted.sliceVacuumCoefficient_ne_zero {g : G E s} {t : GL p (𝔸 E)}
     (h_adapted : D.IsAdapted g t) : D.sliceVacuumCoefficient g ≠ 0 := by
   intro hc₀

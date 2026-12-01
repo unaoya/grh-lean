@@ -168,15 +168,13 @@ lemma HasAbsUpToNormPower.prod {A : Type} {s : Finset A} {γ : A → D.MFoldTwis
     simpa only [prod_cons] using
       (h a (mem_cons_self a s)).mul (ih fun b hb ↦ h b (mem_cons_of_mem hb))
 
-/-- A twist with norm greater than one and nonzero ratio recovers the exponent by logarithms.
-Rewritten from `New.Data.HasAbsUpToNormPower.exists_norm_div_eq`. -/
+/-- A twist with norm greater than one and nonzero ratio recovers the exponent by logarithms. -/
 noncomputable def normDivLogExponent (c : D.MFoldTwist → ℂ) (f : D.MFoldTwist → ℝ)
     (ϑ : D.MFoldTwist) : ℝ :=
   2 * Real.log (‖c ϑ / c 1‖ / f ϑ) / Real.log ϑ.normQ
 
 /-- For a modulus law all informative twists recover the same integer exponent. The value of the
-formula is immaterial when there is no such twist.
-Rewritten from `New.Data.HasAbsUpToNormPower.exists_norm_div_eq`. -/
+formula is immaterial when there is no such twist. -/
 noncomputable def normDivExponent (c : D.MFoldTwist → ℂ) (f : D.MFoldTwist → ℝ) : ℤ :=
   Int.floor (sSup (normDivLogExponent c f '' {ϑ | 1 < ϑ.normQ ∧ f ϑ ≠ 0}))
 
@@ -184,8 +182,7 @@ noncomputable def normDivExponent (c : D.MFoldTwist → ℂ) (f : D.MFoldTwist �
 `N(Q) = ϑ.normQ` for the norm of the modulus `Q` of `ϑ`. Suppose `c` has absolute value `f` up to a
 norm power, that is `‖c ϑ‖² = C N(Q)ᵏ (f ϑ)²` with `C` and `k` independent of `ϑ`, and that `f ≥ 0`,
 `f 1 = 1` and `c 1 ≠ 0` at the trivial twist `1`. Then the computed exponent gives
-`‖c ϑ / c 1‖ = N(Q) ^ (e / 2) * f ϑ` for all `ϑ`.
-Rewritten from `New.Data.HasAbsUpToNormPower.exists_norm_div_eq`. -/
+`‖c ϑ / c 1‖ = N(Q) ^ (e / 2) * f ϑ` for all `ϑ`. -/
 lemma HasAbsUpToNormPower.normDivExponent_spec {c : D.MFoldTwist → ℂ} {f : D.MFoldTwist → ℝ}
     (h_abs : D.HasAbsUpToNormPower c f) (hf_one : f 1 = 1) (hf : ∀ ϑ : D.MFoldTwist, 0 ≤ f ϑ)
     (hc : c 1 ≠ 0) :
@@ -297,27 +294,6 @@ lemma IsRamifiedRatio.nonneg {G : D.MFoldTwist → ℝ} (h : D.IsRamifiedRatio G
 lemma IsRamifiedRatio.apply_one {G : D.MFoldTwist → ℝ} (h : D.IsRamifiedRatio G) : G 1 = 1 := by
   obtain ⟨p, n, -, h_eq⟩ := h
   rw [h_eq, p.lRatioProd_one_pow]
-
-variable (D) in
-/-- The pair of the character `ν = (υ ^ (-Δ) χ) ^ n` and the integer `t`. Here
-`υ = WeilData.upsilonU1` is the splitting character on the norm-one ideles, `Δ = D.gap`, and
-`χ = D.chiM` has weight `0` and tame part `D.chiMLocal`, so `ν` has weight `-n Δ` and tame part
-`D.chiMLocal ^ n`. As `D.untwistedLiftChar j = D.chiZero * (υ ^ (-Δ) χ) ^ j`, one has
-`ν = D.untwistedLiftChar (i + n) / D.untwistedLiftChar i` for every `i`. -/
-noncomputable def quotientPair (n : D.LiftIndex) : D.CriticalPair where
-  character := (WeilData.upsilonU1 ^ (-D.gap : ℤ) * D.chiM) ^ n.val
-  negWeight (_ : D.Φ) := n.val * D.gap
-  tamePart := D.chiMLocal ^ (n.val : ℤ)
-  z := D.t
-  hasWeight := by
-    convert! ((WeilData.hasWeight_upsilonU1_zpow (-D.gap : ℤ)).mul D.chiM_hasWeight).zpow n.val <;>
-      simp
-  tamePart_eq_one w hw := by simp_all
-  z_mem := ⟨D.nat_le_of_hasLogBound, le_rfl⟩
-  le_negWeight _ := (D.nat_le_of_hasLogBound : D.t ≤ D.gap).trans (Nat.le_mul_of_pos_left _ n.2.1)
-  negWeight_le _ := by
-    grw [(Set.mem_Icc.1 n.2).2]
-    exact D.le_of_hasLogBound
 
 lemma quotientPair_character (n : D.LiftIndex) (i : ℕ) :
     (D.quotientPair n).character = D.untwistedLiftChar (i + n) / D.untwistedLiftChar i := by

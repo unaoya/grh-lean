@@ -63,15 +63,13 @@ open Module Submodule Ideal IsDiscreteValuationRing
 variable {O : Type} [CommRing O] [DVR O]
   {E n : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
 
-/-- Multiply the supplied denominators of the coordinates of the finitely many values.
-Rewritten from `New.Selmer.exists_smul_eq_zero_of_mem_selmerModule`. -/
+/-- Multiply the supplied denominators of the coordinates of the finitely many values. -/
 noncomputable def commonSelmerDenominator (values : Finset (n → DivisibleQuot O))
     (d : DivisibleQuot O → O) : O :=
   ∏ v ∈ values, ∏ i : n, d (v i)
 
 omit [DecidableEq n] in
-/-- The product is nonzero and annihilates every listed value.
-Rewritten from `New.Selmer.exists_smul_eq_zero_of_mem_selmerModule`. -/
+/-- The product is nonzero and annihilates every listed value. -/
 lemma commonSelmerDenominator_spec [DecidableEq n]
     (values : Finset (n → DivisibleQuot O))
     (d : DivisibleQuot O → O) (hd_ne : ∀ y, d y ≠ 0) (hd : ∀ y, d y • y = 0) :
@@ -534,9 +532,9 @@ structure TwistPolynomials (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val (n i
   level `𝔮` that is trivial above `ℓ`. So it is anticyclotomic, unramified outside `𝔮` and `𝔮̄`, and
   zero on the decomposition groups above `ℓ`. -/
   isFromU1_primeChar (v : auxPrimes) : IsFromU1 (placesDividing E ℓ) {v.val} (primeChar v)
-  /-- The tame generator used to evaluate `λ_𝔮`. Rewritten from `exists_eq_ofAdd_one`. -/
+  /-- The tame generator used to evaluate `λ_𝔮`. -/
   inertiaElement (v : auxPrimes) : Gal(Ω/E)
-  /-- The generator is inertial and has image one. Rewritten from `exists_eq_ofAdd_one`. -/
+  /-- The generator is inertial and has image one. -/
   inertiaElement_spec (v : auxPrimes) :
     inertiaElement v ∈ inertiaAbove {v.val} ∧ primeChar v (inertiaElement v) = Multiplicative.ofAdd 1
   /-- The polynomials of the data. -/
@@ -649,19 +647,16 @@ lemma nonempty_twistPolynomials_of_isTiedPrimes (T : ∀ i : ι, SelmerDatum ℓ
     length_le ζ hζ i h_lt :=
       (T i).twistedLengthLe_pointChar (hP_bound i) ζ hζ (h_lt.trans (hM i)) }⟩
 
-/-- A common positive bound for the ranks of the data and the lengths of the exponent lists.
-Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+/-- A common positive bound for the ranks of the data and the lengths of the exponent lists. -/
 def twistPolynomialSizeBound [Fintype ι] [Fintype κ]
     (n : ι → Type) [∀ i, Fintype (n i)] (Y : κ → StickelbergerSystem ℓ S₀ g₀) : ℕ :=
   max 1 (max (univ.sup fun i ↦ Fintype.card (n i)) (univ.sup fun k ↦ (Y k).exponents.length))
 
-/-- An integral bound strictly above every number `β + 1` of the systems.
-Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+/-- An integral bound strictly above every number `β + 1` of the systems. -/
 noncomputable def stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem ℓ S₀ g₀) : ℕ :=
   univ.sup fun k ↦ ⌊((Y k).β + 1).toReal⌋₊ + 1
 
-/-- Each system has `β + 1` strictly below the common integral bound.
-Rewritten from `New.Selmer.exists_twistPolynomials`. -/
+/-- Each system has `β + 1` strictly below the common integral bound. -/
 lemma lt_stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem ℓ S₀ g₀) (k : κ) :
     (Y k).β + 1 < (stickelbergerLevelBound Y : ℝ≥0∞) := by
   let b : ℝ≥0∞ := (Y k).β + 1

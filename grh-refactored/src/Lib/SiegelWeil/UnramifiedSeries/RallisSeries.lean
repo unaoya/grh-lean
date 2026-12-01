@@ -349,8 +349,7 @@ points integral at `A`, with coefficient `vacuumCoeff (card m) b` and right tran
 `cosetRep q`. Let `2 * card n < card m`, let `b ∘ det` be unramified on `A`, and let `J` consist of
 points integral at `A` and contain the integral points supported on `A` and its conjugate; then the
 series of a form `y` of type `e` for `S` (automorphic, bounded and, if `e` is integrable, fixed by
-convolution with `e`) that is fixed by `J` is again a form of type `e` for `S` fixed by `J`.
-Rewritten from `exists_form_eq_rallisSeries`. -/
+convolution with `e`) that is fixed by `J` is again a form of type `e` for `S` fixed by `J`. -/
 theorem rallisSeries_form_level {S : Space E n s} (h_rank : 2 * card n < card m)
     (hb : IsUnramifiedOn b n A) {J : Subgroup (Gf E n)} (h_ge : stdLevel E n ⊓ supportedOn n A ≤ J)
     (h_le : J ≤ localLevel n A) {e : GInf E s → ℂ} {y : S.Form e} (hy : HasLevel y J) :

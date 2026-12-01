@@ -857,8 +857,7 @@ theorem Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section (hx : x ∈ F.pos
 `ξ = (1 / p_i - 1 / q_i) / F.levelUnit`, and let `n` lie in the Heisenberg group of floor `i`. Let
 `y'` be the point over `n` of the section `⟨e_i, y'⟩ = star p_i`. The correlation from floor `i + 1`
 on at `(n g, n g')` is the integral, over the next vector `y = σ⁻¹ e_(i+1)`, of `ψ(-ξ ⟨y', y⟩)`
-times the correlation from floor `i + 2` on at `(σ g, σ g')`, which does not depend on `y'`.
-Rewritten using `heisenbergSectionCoefficient`. -/
+times the correlation from floor `i + 2` on at `(σ g, σ g')`, which does not depend on `y'`. -/
 lemma Gauge.partialCorrelation_mul_eq_integral_sectionPoint (Γ : Gauge F) (hk : F.IsCut W)
     {i : Fin 𝔰.ϱ} (hξ : ξ.val = F.levelUnit⁻¹.val * ((p i)⁻¹.val - (q i)⁻¹.val)) {n : T.G}
     (hn : n ∈ floorUnipotent i) (g g' : T.G) :

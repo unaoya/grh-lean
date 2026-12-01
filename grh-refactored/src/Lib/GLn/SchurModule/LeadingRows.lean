@@ -449,8 +449,7 @@ lemma leadingWedgeMatrix_mulVec_weylEval (h_rank : ∀ τ : Φ, q τ + rankAt m 
     exact Finset.sum_eq_zero fun T _ ↦ ite_eq_right fun h_eq ↦ hU ⟨T, h_eq⟩
 
 /-- Lift Weyl coordinates by adding the leading rows to the tensor and restricting back to
-the Weyl module.
-Rewritten from `New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec`. -/
+the Weyl module. -/
 noncomputable def leadingWedgeCoords
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ)
     (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) : WeylIndexFamily n κ → ℤ :=
@@ -458,8 +457,7 @@ noncomputable def leadingWedgeCoords
     (leadingWedgeMatrix κ h_rank * fillingMatrix m (flatColumns q κ))) *ᵥ ζ
 
 /-- Adding the leading rows in Weyl coordinates gives the same tensor as adding them to the
-column fillings.
-Rewritten from `New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec`. -/
+column fillings. -/
 lemma leadingWedgeCoords_spec
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ)
     (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) :
@@ -482,15 +480,13 @@ lemma leadingWedgeCoords_spec
   rw [mulVec_mulVec, h_fix]
   exact (mulVec_mulVec ..).symm
 
-/-- Lift the hook-scaled Weyl coordinates of the smaller filling to the full diagram.
-Rewritten from `New.exists_toPoly_eq_hookNumber_smul_leadingWedge`. -/
+/-- Lift the hook-scaled Weyl coordinates of the smaller filling to the full diagram. -/
 noncomputable def hookScaledLeadingWedgeCoords
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ) (T₀ : ColumnFilling m (flatColumns q κ)) :
     WeylIndexFamily n κ → ℤ :=
   leadingWedgeCoords h_rank (hookScaledPolyCoords (κ := flatColumns q κ) (fillingPoly ℤ T₀))
 
-/-- The lifted coordinates represent the larger product of minors scaled by the smaller hook number.
-Rewritten from `New.exists_toPoly_eq_hookNumber_smul_leadingWedge`. -/
+/-- The lifted coordinates represent the larger product of minors scaled by the smaller hook number. -/
 theorem hookScaledLeadingWedgeCoords_spec
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ) (T₀ : ColumnFilling m (flatColumns q κ)) :
     toPoly n κ (hookScaledLeadingWedgeCoords h_rank T₀) =

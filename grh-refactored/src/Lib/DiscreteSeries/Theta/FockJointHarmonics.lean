@@ -86,7 +86,7 @@ of the row action and `η (r, c)` the sign of the variable `(r, c)`. -/
     push_cast [Fintype.card_eq_sum_ones, card_filter, ← sum_sub_distrib, mul_sum]
     refine sum_congr rfl fun c _ ↦ ?_
     obtain h_sign | h_sign := units_eq_one_or (T.globalSign * ε r * ε' c) <;>
-      simp [pairSign, h_sign]
+      simp [h_sign]
   rw [relWeight, mul_sub, two_mul_lowestKType hg, vacuumWeight, ← rows, ← cols]
   ring
 
@@ -198,7 +198,7 @@ theorem IsMatch.sign_mul_relWeight_nonneg (hm : IsMatch T l l') (r : R) (s : ℤ
   let G (c : C) : ℤ := s * T.varSign (r, c) - 1
   have matched (j : R) (c : C) (hjc : T.IsMatchedPair l l' j c) : G c ≤ F j := by
     have j_large : |(card R - card C : ℤ)| < T.globalSign * ε j * ε' c * T.centredParam l j := hjc.2
-    have sign_rc : (T.varSign (r, c) : ℤ) = T.globalSign * ε r * ε' c := by simp [pairSign]
+    have sign_rc : (T.varSign (r, c) : ℤ) = T.globalSign * ε r * ε' c := by simp
     grind
   have free_row (j : R) (hj : |T.centredParam l j| < card R - card C) : 0 ≤ F j := by
     grind [gap r j]
@@ -293,7 +293,7 @@ theorem DiscreteSeries.inner_polarisation_eq_zero [DecidableEq R] [DecidableEq C
       rw [fockLaplacian, LinearMap.sum_apply, filter_congr fun b _ ↦ block b, ← sum_neg_distrib]
       refine sum_congr rfl fun b hb ↦ ?_
       have swap_d : T.swap.varSign (d, b) = 1 := by
-        simpa [mul_right_comm T.globalSign, neg_eq_iff_eq_neg, pairSign] using sign_d
+        simpa [mul_right_comm T.globalSign, neg_eq_iff_eq_neg] using sign_d
           (mem_filter.1 hb).2
       simp [u, (block b).2 (mem_filter.1 hb).2, swap_d, glOp, raiseOp, lowerOp]
     rw [← inner_sum, neg_eq_zero.1 (laplacian.symm.trans (h_harm c d hcd)), inner_zero_right]
@@ -383,7 +383,7 @@ theorem FockDualPair.IsTermwiseHarmonic.isLaplaceHarmonic {Φ : MvPolynomial ι 
   refine sum_eq_zero fun c hc ↦ ?_
   have sign_a : T.varSign (a, c) = -1 := (mem_filter.1 hc).2
   have sign_b : T.varSign (b, c) = 1 := by
-    simpa [pairSign, units_ne_iff_eq_neg.1 hab] using sign_a
+    simpa [units_ne_iff_eq_neg.1 hab] using sign_a
   simp [glOp, raiseOp, lowerOp, sign_a, sign_b, hΦ a b c hab]
 
 /-- Let `Φ ≠ 0` be termwise harmonic along rows and columns and `K`-highest for both actions, with
@@ -600,7 +600,7 @@ theorem IsMatch.eval_matchingPoint_ne_zero (hm : IsMatch T l l') {F : MvPolynomi
   · -- The part of sign `s` of a raising operator of the columns kills `F`.
     have kill : T.swap.polarisation F d c (T.swap.varSign (c, r)) = (0 : ℂ) • F := by
       rw [zero_smul, show T.swap.varSign (c, r) = -s by
-        simp [s, mul_right_comm T.globalSign, pairSign]]
+        simp [s, mul_right_comm T.globalSign]]
       exact polarisation_eq_zero_of_isCompactPrimitive hm.hasGap_column.injective raise_col harm_row
         block_d
         (by simpa using h_lt)
@@ -613,14 +613,12 @@ theorem IsMatch.eval_matchingPoint_ne_zero (hm : IsMatch T l l') {F : MvPolynomi
         h_lt
     exact not_eigen (hm.isEigenDirection_of_polarisation hac kill)
 
-/-- Evaluate two polynomials at the matching point and take the ratio of the evaluations.
-Rewritten from `New.IsMatch.unique`. -/
+/-- Evaluate two polynomials at the matching point and take the ratio of the evaluations. -/
 noncomputable def matchingScalar (T : FockDualPair ε ε' ι) (l : HCParam ε) (l' : HCParam ε')
     (P Q : MvPolynomial ι ℂ) : ℂ :=
   eval (T.matchingPoint l l') P / eval (T.matchingPoint l l') Q
 
-/-- Two pre-joint harmonics are proportional by their value ratio at the matching point.
-Rewritten from `New.IsMatch.unique`. -/
+/-- Two pre-joint harmonics are proportional by their value ratio at the matching point. -/
 theorem IsMatch.eq_smul_matchingScalar (hm : IsMatch T l l') {P Q : MvPolynomial ι ℂ}
     (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
     P = matchingScalar T l l' P Q • Q := by

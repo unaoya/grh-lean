@@ -182,8 +182,7 @@ lemma negCount_one_and_neg_one :
     negCount (1 : α → ℤˣ) = 0 ∧ negCount (-1 : α → ℤˣ) = Fintype.card α :=
   ⟨negCount_one, negCount_neg_one⟩
 
-/-- In sign vectors of the same size, equal negative counts also give equal positive counts.
-Rewritten from `New.exists_equiv_comp_eq_of_negCount_eq`. -/
+/-- In sign vectors of the same size, equal negative counts also give equal positive counts. -/
 lemma signFiberCard_eq {a : α → ℤˣ} (h_card : Fintype.card α = Fintype.card β)
     (h_neg : negCount a = negCount b) (c : ℤˣ) :
     card {x // a x = c} = card {x // b x = c} := by
@@ -192,16 +191,14 @@ lemma signFiberCard_eq {a : α → ℤˣ} (h_card : Fintype.card α = Fintype.ca
   · simpa [negCount] using h_pos
   · simpa [negCount] using h_neg
 
-/-- Match indices of the same sign by their increasing ranks in the supplied orders.
-Rewritten from `New.exists_equiv_comp_eq_of_negCount_eq`. -/
+/-- Match indices of the same sign by their increasing ranks in the supplied orders. -/
 def _root_.New.equivOfNegCountEq [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
     (h_card : Fintype.card α = Fintype.card β) (h_neg : negCount a = negCount b) : α ≃ β :=
   ofFiberEquiv fun c ↦
     (Fintype.orderIsoFinOfCardEq {x // a x = c} rfl).toEquiv.symm.trans
       (Fintype.orderIsoFinOfCardEq {x // b x = c} (signFiberCard_eq h_card h_neg c).symm).toEquiv
 
-/-- Matching increasing ranks in each sign fibre preserves the signs.
-Rewritten from `New.exists_equiv_comp_eq_of_negCount_eq`. -/
+/-- Matching increasing ranks in each sign fibre preserves the signs. -/
 lemma _root_.New.equivOfNegCountEq_spec [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
     (h_card : Fintype.card α = Fintype.card β) (h_neg : negCount a = negCount b) :
     b ∘ equivOfNegCountEq h_card h_neg = a :=

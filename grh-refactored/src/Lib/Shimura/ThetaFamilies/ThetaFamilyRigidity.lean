@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.AbelianScheme.TangentCoordinates
-public import Lib.Shimura.ThetaGroup
+public import Lib.Shimura.AbelianScheme.ThetaGroup
 public import Lib.Shimura.ThetaModuli.PELThetaTori
 
 /-!

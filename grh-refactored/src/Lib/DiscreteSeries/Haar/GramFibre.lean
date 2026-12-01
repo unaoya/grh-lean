@@ -369,7 +369,7 @@ theorem LeGramFibre.insert {p q : ι → Prop} [DecidablePred p] [DecidablePred 
     · exact joinCol_inl ..
     · exact (joinCol_inr ..).trans (Pi.single_apply j 1 i)
   have h_products (y : ι → ℂ) : Eᴴ *ᵥ y = fun i : Subtype p ↦ y i :=
-    funext fun i ↦ by simp [E, inclMatrix, mulVec, dotProduct, one_apply]
+    funext fun i ↦ by simp [E, mulVec, dotProduct, one_apply]
   rw [← h_join]
   refine h_first.append_vector _ ?_ (h_fix.mono fun g hg ↦
     (mul_inclMatrix g.val.val _).trans (Matrix.ext fun i k ↦ hg i k k.2))

@@ -695,14 +695,12 @@ lemma eq_smul_one_of_commute (T : Model H →L[ℂ] Model H)
       Rep.map_integrated _ T v vacElem fun y f ↦ DFunLike.congr_fun (hT y).eq f
     _ = T vacElem 0 • v := integrated_eq_smul v (T vacElem)
 
-/-- Integrate the rank-one operators given by model evaluation and the kernel `K`.
-Rewritten from `exists_lift`. -/
+/-- Integrate the rank-one operators given by model evaluation and the kernel `K`. -/
 def liftIntegral (K : W → X) : Model H →L[ℂ] X :=
   strongIntegral μ fun y ↦ (valueAt y).smulRight (K y)
 
 /-- A bounded continuous kernel gives the same result after `M` as `N` on the
-model when the maps agree on the vacuum translates.
-Rewritten from `exists_lift`. -/
+model when the maps agree on the vacuum translates. -/
 lemma liftIntegral_spec {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y : W, ‖K y‖ ≤ C)
     (M : X →L[ℂ] Y) (N : Model H →L[ℂ] Y)
     (hMN : ∀ y : W, M (K y) = N (heisenbergOp y vacElem)) (v : Model H) :

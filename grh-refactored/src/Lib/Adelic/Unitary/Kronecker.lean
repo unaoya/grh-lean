@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # The action x ↦ hxg⁻¹ on matrices as a map of unitary groups

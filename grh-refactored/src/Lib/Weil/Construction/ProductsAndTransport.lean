@@ -1,8 +1,8 @@
 module
 
 public import Lib.Weil.Construction.VacuumProjections
-public import Lib.Adelic.Unitary.ComponentsAndBlockSums
-public import Lib.Adelic.Unitary.BlockEmbeddings
+public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
+public import Lib.Adelic.UnitaryArithmetic.BlockEmbeddings
 
 /-!
 # Products of data along a splitting of coordinates, and changes of coordinates

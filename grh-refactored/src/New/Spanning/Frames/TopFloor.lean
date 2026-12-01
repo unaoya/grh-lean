@@ -62,14 +62,13 @@ variable {A ι : Type} {𝔰 : Shape} [SemilocalField A] [StarRing A] {m : ℕ} 
 open scoped Classical in
 /-- The pairing of the scaled orbital integrals of `Z` with heads `p` and `q` at `k * l`, integrated
 over `k` in `besselH`, the fixer of the last frame vector `z` in the floor group G^(ϱ), as a
-function of the vector `e = l⁻¹ z` for `l` in G^(ϱ); it is zero off the orbit of `z`.
-Rewritten using the set of orbitwise integral values. -/
+function of the vector `e = l⁻¹ z` for `l` in G^(ϱ); it is zero off the orbit of `z`. -/
 def PlaceData.fiberPairing (e : 𝔰.BesselIndex → A) : ℂ :=
   let pair (l : T.G) := ∫ k : T.G, ⟪scaledOrbitalIntegral Z p (k * l),
     scaledOrbitalIntegral Z q (k * l)⟫_ℂ ∂F.measureH
   ∑ᶠ z ∈ pair '' {l ∈ T.floorGroup 𝔰.ϱ | orbitPoint 𝔰.top l = e}, z
 
-/-- The rewritten orbital pairing vanishes when the orbit fiber is empty. -/
+/-- If the floor orbit does not contain `e`, then `fiberPairing Z p q e = 0`. -/
 lemma PlaceData.fiberPairing_off_orbit {e : 𝔰.BesselIndex → A}
     (he : ¬∃ l ∈ T.floorGroup 𝔰.ϱ, orbitPoint 𝔰.top l = e) : fiberPairing Z p q e = 0 := by
   have h : {l ∈ T.floorGroup 𝔰.ϱ | orbitPoint 𝔰.top l = e} = ∅ :=
@@ -88,8 +87,7 @@ lemma mul_inv_mem_besselH_of_orbitPoint_eq {A : Type} {𝔰 : Shape} [SemilocalF
 /-- For `l` in the floor group G^(ϱ) = `T.floorGroup 𝔰.ϱ`, the fixer of the hyperbolic pairs,
 `fiberPairing Z p q` at `orbitPoint 𝔰.top l = l⁻¹ z` is the integral over `k` of the pairing of
 `scaledOrbitalIntegral Z p (k * l)` and `scaledOrbitalIntegral Z q (k * l)`. Here `k` is integrated
-against `F.measureH`, the measure of the place datum on `besselH`, the fixer of `z` in G^(ϱ).
-Rewritten by right invariance for every representative. -/
+against `F.measureH`, the measure of the place datum on `besselH`, the fixer of `z` in G^(ϱ). -/
 lemma PlaceData.fiberPairing_orbitPoint {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p q : ℕ → Aˣ) {l : T.G} (hl : l ∈ T.floorGroup 𝔰.ϱ) :
     fiberPairing Z p q (orbitPoint 𝔰.top l) =
@@ -114,7 +112,7 @@ lemma PlaceData.fiberPairing_orbitPoint {F : PlaceData ι T (m + 1)} (Z : F.Inte
   rw [h_single]
   simp
 
-/-- Conjugating the rewritten pairing interchanges its two heads. -/
+/-- The conjugate of `fiberPairing Z p q e` is `fiberPairing Z q p e`. -/
 lemma PlaceData.conj_fiberPairing (e : 𝔰.BesselIndex → A) :
     starRingEnd ℂ (fiberPairing Z p q e) = fiberPairing Z q p e := by
   by_cases he : ∃ l ∈ T.floorGroup 𝔰.ϱ, orbitPoint 𝔰.top l = e
@@ -334,16 +332,14 @@ lemma fiberPairing_mulVec {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     fiberPairing_orbitPoint Z p q (mul_mem hl (inv_mem hk'))]
   simp only [h_corr]
 
-/-- The compact support of the scaled orbital integral within the last floor group.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_isCompact_fiberPairing_support`. -/
+/-- The compact support of the scaled orbital integral within the last floor group. -/
 def fiberPairingSupport {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p : ℕ → Aˣ) : Set T.G :=
   scaledOrbitalSupport Z p ∩ T.floorGroup 𝔰.ϱ
 
 /-- At a large lattice datum `F` there is a compact subset `C` of the floor group `T.floorGroup 𝔰.ϱ`
 such that `fiberPairing Z p q e` vanishes unless `e` is in the image of `C` under
-`orbitPoint 𝔰.top`.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_isCompact_fiberPairing_support`. -/
+`orbitPoint 𝔰.top`. -/
 lemma fiberPairingSupport_spec {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p q : ℕ → Aˣ) [h : P.IsLargeLatticeData F] :
     IsCompact (fiberPairingSupport Z p) ∧
@@ -373,8 +369,7 @@ lemma fiberPairingSupport_spec {F : PlaceData ι T (m + 1)} (Z : F.IntermediateG
       rfl
     _ = orbitPoint 𝔰.top l := by rw [k_fix, orbitPoint]
 
-/-- Conjugate the top Eichler map by the given unitary element.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_section_orbitPoint`. -/
+/-- Conjugate the top Eichler map by the given unitary element. -/
 noncomputable def orbitPointSection {u : 𝔰.BesselIndex → A}
     (hu_dual : star u ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1)
     (hu_last : u (𝔰.besselFrame 𝔰.top) = 0) (l : T.G) (x : 𝔰.BesselIndex → A) : T.G :=
@@ -385,8 +380,7 @@ the last frame vector. The map `l ↦ orbitPoint 𝔰.top l = l⁻¹ z` has loca
 `lastVectorQuadric T`, the vectors without components in the hyperbolic planes that have the norm of
 `z`. For `l` in `T.floorGroup 𝔰.ϱ`, there is a map `σ` tending to `1` at `l⁻¹ z`. Every point `x` of
 the quadric near `l⁻¹ z` then has `σ x` in `T.floorGroup 𝔰.ϱ` and
-`orbitPoint 𝔰.top (l * σ x) = x`.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_section_orbitPoint`. -/
+`orbitPoint 𝔰.top (l * σ x) = x`. -/
 lemma orbitPointSection_spec [IsOpenUnits A] {l : T.G} (hl : l ∈ T.floorGroup 𝔰.ϱ)
     {u : 𝔰.BesselIndex → A}
     (hu_dual : star u ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1)
@@ -463,8 +457,7 @@ def FiberPairingStepScale {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     u⁻¹ • (x - y) ∈ intVectors P.integers 𝔰.BesselIndex →
       fiberPairing Z p q x = fiberPairing Z p q y
 
-/-- Scalar multipliers whose integral boxes preserve the fiber pairing.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_fiberPairingStepScale`. -/
+/-- Scalar multipliers whose integral boxes preserve the fiber pairing. -/
 def fiberPairingMultipliers {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p q : ℕ → Aˣ) : Set A :=
   {b | ∀ z ∈ (orbitPoint 𝔰.top '' fiberPairingSupport Z p) ×ˢ intVectors P.integers 𝔰.BesselIndex,
@@ -500,8 +493,7 @@ lemma exists_fiberPairingStepScale {F : PlaceData ι T (m + 1)} (Z : F.Intermedi
     (dense_of_ae P.ae_isUnit).inter_nhds_nonempty (fiberPairingMultipliers_mem_nhds Z p q)
   exact ⟨u, fiberPairingStepScale_of_mem Z p q hu⟩
 
-/-- Extend the fiber pairing at a supplied scale.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_step_function_eqOn_fiberPairing`. -/
+/-- Extend the fiber pairing at a supplied scale. -/
 noncomputable def fiberPairingStep {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     (p q : ℕ → Aˣ) (u : Aˣ) (x : 𝔰.BesselIndex → A) : ℂ :=
   stepFunctionExtension (fiberPairing Z p q) u x

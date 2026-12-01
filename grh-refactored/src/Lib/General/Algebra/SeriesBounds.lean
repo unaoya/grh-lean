@@ -114,8 +114,7 @@ lemma New.exists_integralGridIndex {K : Type*} [Field K] (v : Valuation K NNReal
   rwa [h_point]
 
 /-- Search the supplied grid in order for a point where every normalized polynomial evaluates to a
-unit. The degree bound ensures the search terminates with a point.
-Rewritten from `New.exists_val_coeff_le_val_eval`. -/
+unit. The degree bound ensures the search terminates with a point. -/
 noncomputable def New.integralEvalPointOfGrid {K : Type*} [Field K] (v : Valuation K NNReal)
     [DecidableEq (ResidueField v.valuationSubring)]
     {n d m M : ℕ} {g : Fin n → MvPolynomial (Fin d) v.valuationSubring}
@@ -163,8 +162,7 @@ lemma New.integralEvalPointOfGrid_spec {K : Type*} [Field K] (v : Valuation K NN
   exact val_coeff_le_val_eval_of_isUnit v (h_scale i) h_unit t
 
 /-- Divide a polynomial by a specified nonzero coefficient of greatest valuation, so the
-normalized coefficients belong to the valuation ring.
-Rewritten from `New.exists_val_coeff_le_val_eval`. -/
+normalized coefficients belong to the valuation ring. -/
 noncomputable def New.valuationNormalizedPolynomial {K σ : Type*} [Field K]
     (v : Valuation K NNReal) (f : MvPolynomial σ K) (k : σ →₀ ℕ)
     (h_max : ∀ i ∈ f.support, v.valuationSubring.valuation (f.coeff i) ≤

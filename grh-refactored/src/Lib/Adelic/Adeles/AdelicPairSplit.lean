@@ -13,8 +13,7 @@ open NumberField
 
 variable {E : Type} [Field E] [NumberField E]
 
-/-- Split each component of a finite product of completions.
-Rewritten from `New.SemilocalField.isValuationPair` on `LocProd`. -/
+/-- Split each component of a finite product of completions. -/
 noncomputable def locProd (P : Finset (FinPlace E)) :
     ValuationPairOps (SemilocalField.O : Subring (LocProd P)) :=
   fun a b ↦
@@ -26,15 +25,14 @@ noncomputable def locProd (P : Finset (FinPlace E)) :
       funext fun w ↦ (s w).left_eq,
       funext fun w ↦ (s w).right_eq⟩
 
-/-- Split in the finite residue ring using a supplied section of reduction.
-Rewritten from `New.Modulus.isValuationPair_residueRing`. -/
+/-- Split in the finite residue ring using a supplied section of reduction. -/
 noncomputable def residueRing [IsCMField E] (𝔪 : Modulus E) (lift : 𝔪.ResidueRing → Ô E)
     (hlift : Function.RightInverse lift 𝔪.reduction) :
     ValuationPairOps (⊤ : Subring 𝔪.ResidueRing) :=
   finAdele.top.mapToTop 𝔪.reduction lift hlift
 
 /-- Search the triples in an explicitly enumerated residue ring. The span property certifies
-that the search succeeds. Rewritten from `New.Modulus.isValuationPair_residueRing`. -/
+that the search succeeds. -/
 noncomputable def residueRingOfOrder [IsCMField E] (𝔪 : Modulus E)
     (entries : List 𝔪.ResidueRing) (h_entries : ∀ i, i ∈ entries) :
     ValuationPairOps (⊤ : Subring 𝔪.ResidueRing) :=

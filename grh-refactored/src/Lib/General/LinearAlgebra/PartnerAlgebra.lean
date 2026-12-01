@@ -248,8 +248,7 @@ lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
   exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)
 
-/-- Use Hermite factors from a supplied valuation pair operation to complete the first columns.
-Rewritten from `New.IsValuationPair.exists_firstCols_iff`. -/
+/-- Use Hermite factors from a supplied valuation pair operation to complete the first columns. -/
 lemma _root_.New.ValuationPairOps.exists_firstCols_iff (split : ValuationPairOps O) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
   exists_firstCols_iff_of_hermite e (split.exists_hermite (Embedding.inl.trans e.toEmbedding) y)

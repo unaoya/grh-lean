@@ -15,7 +15,7 @@ lattice, and the bound follows from `New.TwistedLattice.covolume_add_index_nonne
 auxiliary forms that complete a family to a basis, a family of twists `ξ_ι`, the injectivity of the
 lifts `Θ_ξ`, and the height of `Z(1) / Z(ξ_ι)`.
 
-In comments, `d` is the dimension `D.targetDim` of the target `D.targetForms`, the space of good
+In comments, `d` is the dimension `D.targetDim` of the target `D.TargetForm`, the space of good
 forms on `Y₀ = D.spaceY 0`. The letters `x, x₁, b, a, m, k, t, f` are the numbers `D.x`, `D.x₁`, …
 of the data `D`; inequalities between them come from `New.Data.le_of_hasLogBound`.
 
@@ -44,11 +44,11 @@ variable (D) in
 /-- A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its
 lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift
 `D.Θ 1 y` has squared norm at most `exp (2 x₁² b²)`. -/
-structure IsAuxiliaryForm (γ : D.MFoldTwist → ℂ) (y : D.targetForms) : Prop where
+structure IsAuxiliaryForm (γ : D.MFoldTwist → ℂ) (y : D.TargetForm) : Prop where
   /-- The form `γ ϑ • Θ_ϑ y` is integral at `ι : ℂ ≃ ℚ̄_l` whenever the norm `ϑ.normQ` of the
   modulus of `ϑ` is prime to `l = ι.1`. -/
-  smul_lift_mem_integralForms (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
-    (hϑ : Nat.Coprime ι.1 ϑ.normQ) : γ ϑ • D.Θ ϑ y ∈ integralForms ι.place
+  smul_lift_mem_integralForm (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
+    (hϑ : Nat.Coprime ι.1 ϑ.normQ) : γ ϑ • D.Θ ϑ y ∈ IntegralForm ι.place
   /-- The conjugate of `Θ₁ y` by each automorphism `σ` of `ℂ` has squared norm at most
   `exp (2 x₁² b²)`. -/
   normSqAt_lift_le (σ : ℂ ≃+* ℂ) : (D.Θ 1 y).normSqAt σ ≤ exp (2 * D.x₁ ^ 2 * D.b ^ 2)
@@ -57,7 +57,7 @@ variable (D) in
 /-- **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists
 `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to
 the power `e / 2` times the numbers `D.turnRatio i j ϑ` for `0 ≤ i, j < m`, and the space
-`D.targetForms` is spanned by the forms `y` that are auxiliary for `γ`: each lift `γ ϑ • D.Θ ϑ y` is
+`D.TargetForm` is spanned by the forms `y` that are auxiliary for `γ`: each lift `γ ϑ • D.Θ ϑ y` is
 integral at the primes not dividing `ϑ.normQ`, and every conjugate of `D.Θ 1 y` has squared norm at
 most `exp (2 x₁² b²)`, for the scales `x₁`, `b` of `D`. -/
 theorem exists_span_isAuxiliaryForm_eq_top :
@@ -66,7 +66,7 @@ theorem exists_span_isAuxiliaryForm_eq_top :
       γ 1 = 1 ∧
       (∀ ϑ : D.MFoldTwist, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
         ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧
-      span ℂ {y : D.targetForms | D.IsAuxiliaryForm γ y} = ⊤ := by
+      span ℂ {y : D.TargetForm | D.IsAuxiliaryForm γ y} = ⊤ := by
   -- Apply `D.goodProjTranslate 1`, a multiple of the projection to the target, to the spanning
   -- forms on `Y₀` with short lifts. The lifts stay integral, and the logarithms of their squared
   -- norms are at most `x ^ 99 + x ^ 202 b²`.
@@ -101,7 +101,7 @@ theorem exists_span_isAuxiliaryForm_eq_top :
   have h_exponent_le : D.x ^ 99 + D.x ^ 202 * D.b ^ 2 ≤ 2 * D.x₁ ^ 2 * D.b ^ 2 :=
     D.le_of_hasLogBound
   refine ⟨fun ι ϑ hϑ ↦ ?_, fun σ ↦ ?_⟩
-  · exact goodProjTranslate_mem_integralForms ι.place (h_int ϑ ι.1 ι.place hϑ) 1
+  · exact goodProjTranslate_mem_integralForm ι.place (h_int ϑ ι.1 ι.place hϑ) 1
   · exact (normSqAt_goodProjTranslate_le (h_short σ)).trans (exp_le_exp.2 h_exponent_le)
 
 /-- Let `ξ_ι = θ ι` be a family of `m`-fold twists, one for each `ι : ℂ ≃ ℚ̄_l`. Assume the family
@@ -215,7 +215,7 @@ lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (h
 most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
 determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
 Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. -/
-theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
+theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
     (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
     (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
     D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by
@@ -225,8 +225,8 @@ theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
   obtain ⟨n', z, hz, h_indep, h_card⟩ := exists_extend_basis_of_span_eq_top hy h_span
   have hz_aux (i : Fin n') : D.IsAuxiliaryForm γ (z i) := hz i
   have hz_int (i : Fin n') (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
-      (hϑ : Nat.Coprime ι.1 ϑ.normQ) : γ ϑ • D.Θ ϑ (z i) ∈ integralForms ι.place :=
-    (hz_aux i).smul_lift_mem_integralForms ι ϑ hϑ
+      (hϑ : Nat.Coprime ι.1 ϑ.normQ) : γ ϑ • D.Θ ϑ (z i) ∈ IntegralForm ι.place :=
+    (hz_aux i).smul_lift_mem_integralForm ι ϑ hϑ
   have hz_short (i : Fin n') (σ : ℂ ≃+* ℂ) :
       D.targetLattice.normSqAt (z i) σ ≤ exp (2 * D.x₁ ^ 2 * D.b ^ 2) :=
     (normSqAt_targetLattice (z i) σ).trans_le ((hz_aux i).normSqAt_lift_le σ)

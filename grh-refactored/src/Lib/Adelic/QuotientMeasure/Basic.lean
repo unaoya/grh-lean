@@ -73,8 +73,7 @@ open MeasureTheory Matrix Matrix.Norms.Operator
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
 
-/-- Average the translates of a matrix over a group.
-Rewritten from `New.exists_intertwining_mean`. -/
+/-- Average the translates of a matrix over a group. -/
 noncomputable def intertwiningMean {G : Type*} [Group G] [MeasurableSpace G] (ν : Measure G)
     (S : G →* Matrix Φ Φ ℂ) (R : G →* Matrix n n ℂ) (M : Matrix Φ n ℂ) : Matrix Φ n ℂ :=
   ∫ g, S g * M * R g⁻¹ ∂ν
@@ -664,8 +663,7 @@ lemma isFiniteMeasure_quotMeasure_of_cocompact :
     _ ≤ μ C := measurePreserving_orbitMeasure.measure_preimage_le C
     _ < ⊤ := hC.measure_lt_top
 
-/-- The common scaling factor of a right invariant measure relative to a Haar measure.
-Rewritten from `New.exists_eq_smul_haar`. -/
+/-- The common scaling factor of a right invariant measure relative to a Haar measure. -/
 noncomputable def rightHaarScale (μ ν : Measure G) : ENNReal :=
   ⨆ V : {V : Set G // MeasurableSet V ∧ 0 < μ V ∧ μ V < ⊤}, ν.inv V.val * (μ V.val)⁻¹
 

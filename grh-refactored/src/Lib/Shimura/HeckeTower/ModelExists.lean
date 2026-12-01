@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.HeckeTower.Model
-public import Lib.Shimura.Uniformisation.TorusModel
+public import Lib.Shimura.ThetaFamilies.TorusModel
 
 /-!
 # Every full complex object is modelled on a point (g, ℓ)

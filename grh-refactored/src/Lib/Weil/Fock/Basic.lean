@@ -4,7 +4,7 @@ public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Measure.HaarModulus
 public import Lib.General.Measure.IntegralOperators
 public import Lib.Weil.HeisenbergRepresentation.WeilOperators
-public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.ComplexGaussians.GaussianIntegral
 
 /-!
 # The Fock model of the Weil representation of U(ε) at a real place
@@ -72,6 +72,11 @@ variable {R C : Type}
 
 /-- The sign `σ * ε r * ε' c` of the variable in row `r` and column `c`, where `i = (r, c)`. -/
 def pairSign (σ : ℤˣ) (ε : R → ℤˣ) (ε' : C → ℤˣ) (i : R × C) : ℤˣ := σ * ε i.1 * ε' i.2
+
+/-- At a pair `(r, c)`, the sign is the product of the global, row and column signs. -/
+@[simp]
+lemma pairSign_apply (σ : ℤˣ) (ε : R → ℤˣ) (ε' : C → ℤˣ) (r : R) (c : C) :
+    pairSign σ ε ε' (r, c) = σ * ε r * ε' c := rfl
 
 /-- The data of a dual pair in Fock space for the signs `ε`, `ε'`: a sign `σ` (`globalSign`), two
 integers `γ` (`rowShift`) and `γ'` (`columnShift`), and a bijection from `R × C` to the index set
@@ -947,7 +952,7 @@ lemma realWeil_piTensor :
     integral_map_equiv]
   -- The block matrix acts on each block separately; with the curried coordinates written out,
   -- the integrands agree.
-  simp [mulVec, blockDiagonal, realHeisenberg, diagonal, signMatrix, dotProduct, sum_prod_type,
+  simp [mulVec, blockDiagonal, realHeisenberg, diagonal, dotProduct, sum_prod_type,
     ← exp_sum, ← sum_div, MeasurableEquiv.curry_apply_eq]
 
 /-- For the splitting e : ι₁ ⊕ ι₂ ≃ ι and signs ε : ι → ℤˣ, ε₁ : ι₁ → ℤˣ, ε₂ : ι₂ → ℤˣ with ε ∘

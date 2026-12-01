@@ -17,7 +17,7 @@
 </div>
 <p><strong>文献</strong>（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：射影の分母がセルマー群の元を与えること、ひねりがセルマー群の階数を下げることは既知とされ、Prasanna（2006。Ribet（1976）、Wiles にならう）、Klosin（2009）、Mazur–Rubin（2010）が挙げられている（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean"><span class="src">New/Congruences/FitTwistsExist.lean</span></a>）。Lean での場所は New である。</p>
 <div class="env ex" data-num="10.17"><p class="env-head"><span class="env-name">注意 10.17</span><span class="env-title">（ガロア表現は、ここからだけ入る）</span></p>
-<p>依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、<span class="math inline">\(p\)</span> 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean#L536"><code>exists_isRegularFamily</code></a> 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、<strong>良いひねりの族が存在することを示すためにだけ</strong>使われている。</p>
+<p>依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、<span class="math inline">\(p\)</span> 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean#L532"><code>exists_isRegularFamily</code></a> 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、<strong>良いひねりの族が存在することを示すためにだけ</strong>使われている。</p>
 </div>
 <div class="env ex" data-num="10.18"><p class="env-head"><span class="env-name">注意 10.18</span><span class="env-title">（使う既知の理論）</span></p>
 <p>ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler–Shimura）、スキームのコホモロジー（エタール、底変換）、<span class="math inline">\(p\)</span> 進比較定理、<span class="math inline">\(p\)</span> 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。<strong>解釈</strong>（推測を含む）：これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが <span class="math inline">\(p\)</span> でクリスタリンであることを示すための土台である。</p>
@@ -28,8 +28,8 @@
 <li><p>段 2 の証明：一般の定理（補助の素点、降下、多項式の付値、<span class="math inline">\(1\)</span> の冪根）と、<span class="math inline">\(L\)</span> 値の補間。</p></li>
 <li><p>段 3 の証明：Ribet の方法、払う作用素の構成（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1306"><code>exists_operator_det_clearingBound</code></a>）、局所の損失（p 進ホッジ理論）。</p></li>
 <li><p>定理 <a class="ref" href="sec-gt-shape.html#thm:sumprimes">10.8</a> の、局所の損失の和の評価の中身（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/Magnitudes.lean#L409"><code>le_of_hasLogBound</code></a> に渡す不等式）。</p></li>
-<li><p>条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean#L438"><code>IsMainSummandLike</code></a> の、各成分の数学的な意味（定義の本文は読んだが、跳びの条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/LocalLoss/Basic.lean#L111"><code>IsMainSummandWeights</code></a> の中身は読んでいない）。</p></li>
-<li><p>偽の持ち上げの「試験値」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L411"><code>liftHeckeRoot</code></a>）の中身。</p></li>
+<li><p>条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean#L436"><code>IsMainSummandLike</code></a> の、各成分の数学的な意味（定義の本文は読んだが、跳びの条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/LocalLoss/Basic.lean#L109"><code>IsMainSummandWeights</code></a> の中身は読んでいない）。</p></li>
+<li><p>偽の持ち上げの「試験値」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L416"><code>liftHeckeRoot</code></a>）の中身。</p></li>
 </ul>
 </div>
 

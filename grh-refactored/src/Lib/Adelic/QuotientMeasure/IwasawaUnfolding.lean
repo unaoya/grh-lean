@@ -352,8 +352,7 @@ section IwasawaIntegration
 
 open MeasureTheory Measure ENNReal NeZero ProbabilityTheory Function
 
-/-- Absorb the scale measured by a test function `f₀` into the weight `β`.
-Rewritten from `New.exists_measurable_mul_eq_of_scale`. -/
+/-- Absorb the scale measured by a test function `f₀` into the weight `β`. -/
 noncomputable def New.measurableScaleWeight {X : Type*}
     (J : (X → ℝ≥0∞) → X → ℝ≥0∞) (x₀ : X) (β f₀ : X → ℝ≥0∞) : X → ℝ≥0∞ :=
   fun x ↦ β x * (J f₀ x₀ / J f₀ x)
@@ -407,8 +406,7 @@ lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q :
   filter_upwards [(lintegral_eq_zero_iff' hF.enorm).1 h_norm] with x hx using by simpa using hx
 
 /-- The integral coefficient after removing a measure scale `c`.
-For `c = ∞`, integrability forces the integral to vanish, and we use the coefficient `1`.
-Rewritten from `New.exists_integral_eq_mul_of_smul_measure`. -/
+For `c = ∞`, integrability forces the integral to vanish, and we use the coefficient `1`. -/
 noncomputable def New.integralMeasureScaleFactor (c V : ℝ≥0∞) : ℝ :=
   if c = ∞ then 1 else V.toReal / c.toReal
 
@@ -583,8 +581,7 @@ lemma New.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
     _ = ∫⁻ x, d x * f x ∂μ := lintegral_congr fun x ↦ lintegral_mul_const _ (by fun_prop)
     _ = d 1 * ∫⁻ x, f x ∂μ := by simp_rw [hd, lintegral_const_mul _ hf]
 
-/-- The Iwasawa measure scale evaluated on a test function with finite nonzero Haar integral.
-Rewritten from `New.lintegral_iwasawa`. -/
+/-- The Iwasawa measure scale evaluated on a test function with finite nonzero Haar integral. -/
 noncomputable def New.iwasawaMeasureScale (μ : Measure G) (ν : Measure M)
     (κ : Measure K) (lam : Measure N) (i : M →* G) (f₀ : G → ℝ≥0∞) : ℝ≥0∞ :=
   (∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f₀ (i m * n * k) ∂lam ∂ν ∂κ) /
@@ -639,8 +636,7 @@ lemma New.ofReal_mul_lintegral_quotMeasure_tsum [IsMulRightInvariant lam]
     _ = ∫⁻ n : N, f (i (δ d * m) * n * k) ∂lam := by simp [mul_assoc]
 
 omit [IsTopologicalGroup M] [IsHaarMeasure μ] [IsMulRightInvariant μ] [IsMulRightInvariant ν] in
-/-- Unfold the quotient integral using a supplied Iwasawa measure scale.
-Rewritten from `New.integral_quotMeasure_iwasawa`. -/
+/-- Unfold the quotient integral using a supplied Iwasawa measure scale. -/
 lemma New.integral_quotMeasure_iwasawa_of_scale [PolishSpace M] [LocallyCompactSpace M]
     (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →

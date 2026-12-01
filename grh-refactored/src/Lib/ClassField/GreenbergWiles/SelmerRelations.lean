@@ -182,27 +182,23 @@ lemma _root_.New.natCast_notMem_of_coprime {F : Type} [Field F] [NumberField F] 
   refine (Ideal.ne_top_iff_one _).1 v.isPrime.ne_top ?_
   simpa [h_one] using add_mem (v.1.mul_mem_left c hq) (v.1.mul_mem_left d hp)
 
-/-- Form the level from all positive integers up to the supplied bound that are prime to `p`.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- Form the level from all positive integers up to the supplied bound that are prime to `p`. -/
 def coprimeLevelProduct (p k : ℕ) : ℕ :=
   ∏ n ∈ Finset.Icc 1 k with n.Coprime p, n
 
-/-- Every admissible positive integer up to the bound divides the level.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- Every admissible positive integer up to the bound divides the level. -/
 lemma dvd_coprimeLevelProduct {p k n : ℕ} (hn : n ≠ 0) (hnp : n.Coprime p) (hk : n ≤ k) :
     n ∣ coprimeLevelProduct p k :=
   Finset.dvd_prod_of_mem _ (Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨hn.pos, hk⟩, hnp⟩)
 
-/-- The bounded product is positive and prime to the excluded prime.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- The bounded product is positive and prime to the excluded prime. -/
 lemma coprimeLevelProduct_spec (p k : ℕ) :
     coprimeLevelProduct p k ≠ 0 ∧ (coprimeLevelProduct p k).Coprime p := by
   refine ⟨?_, Nat.Coprime.prod_left fun n hn ↦ (Finset.mem_filter.1 hn).2⟩
   grind [coprimeLevelProduct, Finset.prod_ne_zero_iff]
 
 /-- A level containing the required primes, outside which the extension is unramified and
-whose prime divisors generate the class groups of the intermediate fields.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+whose prime divisors generate the class groups of the intermediate fields. -/
 def IsCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K)) (S : Finset (FinPlace K))
     (m p q : ℕ) : Prop :=
   q ≠ 0 ∧ m ∣ q ∧ q.Coprime p ∧ (∀ v ∈ S, ↑q ∈ v.1) ∧
@@ -211,8 +207,7 @@ def IsCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K)) (S : Finset (FinPlac
     ∀ (F : IntermediateField K Ω) [NumberField F], F ≤ fixedFieldOf U.1.1 →
       (principalIdele (K := F)).range ⊔ idelesUnitOff {w : FinPlace F | ↑q ∈ w.1} = ⊤
 
-/-- A sufficiently large bounded product is an admissible level.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- A sufficiently large bounded product is an admissible level. -/
 lemma exists_isCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
     (S : Finset (FinPlace K)) (m : ℕ)
     [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
@@ -259,8 +254,7 @@ lemma exists_isCoprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
   · exact fun F hF h_le ↦ h_class F ⟨IntermediateField.restrict h_le, F.lift_restrict h_le⟩ hF
 
 open Classical in
-/-- The level given by the first bound for which the bounded product is admissible.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- The level given by the first bound for which the bounded product is admissible. -/
 noncomputable def coprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
     (S : Finset (FinPlace K)) (m : ℕ)
     [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
@@ -268,8 +262,7 @@ noncomputable def coprimeSelmerLevel (U : OpenNormalSubgroup Gal(Ω/K))
       inertiaGroup Gal(Ω/K) B ≤ U) : ℕ :=
   coprimeLevelProduct p (Nat.find (exists_isCoprimeSelmerLevel U S m hm hS hU))
 
-/-- The chosen level satisfies the ramification and class-group constraints.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+/-- The chosen level satisfies the ramification and class-group constraints. -/
 lemma coprimeSelmerLevel_spec (U : OpenNormalSubgroup Gal(Ω/K))
     (S : Finset (FinPlace K)) (m : ℕ)
     [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
@@ -282,8 +275,7 @@ lemma coprimeSelmerLevel_spec (U : OpenNormalSubgroup Gal(Ω/K))
 /-- Let `p ≠ 0` be prime to `m` and lie in no prime of `S`, and let the primes dividing `p` be
 unramified in the field of `U`. There is a multiple `q ≠ 0` of `m`, prime to `p`, that lies in all
 primes of `S` and in all primes ramified in the field of `U`, and such that the primes dividing `q`
-generate the class group of every number field between `K` and the field of `U`.
-Rewritten from `New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top`. -/
+generate the class group of every number field between `K` and the field of `U`. -/
 lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω/K))
     (S : Finset (FinPlace K)) (m : ℕ)
     [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
@@ -298,20 +290,17 @@ lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω
     coprimeSelmerLevel_spec U S m hm hS hU
   exact ⟨coprimeSelmerLevel U S m hm hS hU, ⟨hq⟩, h_dvd, h_coprime, hS', h_unr, h_class⟩
 
-/-- The module of elements whose `m`-fold multiple is a fixed `q`-unit.
-Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+/-- The module of elements whose `m`-fold multiple is a fixed `q`-unit. -/
 noncomputable def fixedUnitRoots (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ) :
     Submodule ℤ (DiscreteUnits Ω) :=
   (fixedSUnits q U).comap (m • LinearMap.id)
 
-/-- The subgroup of elements that fix every root of a fixed unit, expressed by the action map.
-Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+/-- The subgroup of elements that fix every root of a fixed unit, expressed by the action map. -/
 noncomputable def unitRootStabilizer (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ) : Subgroup Gal(Ω/K) :=
   rightTranslationStabilizer
     (fun p : Gal(Ω/K) × fixedUnitRoots U q m ↦ unitsRep p.1 p.2.val)
 
-/-- The normal core of the stabilizer is open, as the unit roots are finitely generated.
-Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+/-- The normal core of the stabilizer is open, as the unit roots are finitely generated. -/
 lemma isOpen_normalCore_unitRootStabilizer {m : ℕ} [NeZero m]
     (U : OpenNormalSubgroup Gal(Ω/K)) (q : ℕ) [NeZero q] :
     IsOpen (↑(unitRootStabilizer U q m).normalCore : Set Gal(Ω/K)) := by
@@ -339,15 +328,13 @@ lemma isOpen_normalCore_unitRootStabilizer {m : ℕ} [NeZero m]
     simpa using hO u hu ⟨x, hx⟩
   simpa using congrArg (unitsRep g) h_fix
 
-/-- The open normal subgroup fixing all roots of fixed units.
-Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+/-- The open normal subgroup fixing all roots of fixed units. -/
 noncomputable def unitRootOpenNormalSubgroup (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ)
     [NeZero q] [NeZero m] : OpenNormalSubgroup Gal(Ω/K) where
   toSubgroup := (unitRootStabilizer U q m).normalCore
   isOpen' := isOpen_normalCore_unitRootStabilizer U q
 
-/-- The action on the roots of fixed units depends only on the class in this quotient.
-Rewritten from `New.selmerZ1.exists_fix_roots_of_units`. -/
+/-- The action on the roots of fixed units depends only on the class in this quotient. -/
 lemma unitRootOpenNormalSubgroup_spec (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ)
     [NeZero q] [NeZero m] :
     ∀ g h : Gal(Ω/K), (g : Gal(Ω/K) ⧸ (unitRootOpenNormalSubgroup U q m).toSubgroup) = h →
@@ -359,8 +346,7 @@ lemma unitRootOpenNormalSubgroup_spec (U : OpenNormalSubgroup Gal(Ω/K)) (q m : 
     unitsRep (b * (g⁻¹ * h)) y.val = unitsRep b y.val at h_eq
   simpa using h_eq g ⟨y, hy⟩
 
-/-- Collect inertia outside the supplied split places and the primes dividing the level.
-Rewritten from `New.selmerZ1.exists_splitPlaces_frob_mem_coset`. -/
+/-- Collect inertia outside the supplied split places and the primes dividing the level. -/
 def splitPlaceInertiaSupport {ι : Type*} (q : ℕ) (v : ι → FinPlace K) : Set Gal(Ω/K) :=
   {g | ∃ w : FinPlace K, ↑q ∉ w.asIdeal ∧ w ∉ Set.range v ∧
     ∃ B : ClosurePlace, IsPlaceOver B w ∧ g ∈ inertiaGroup Gal(Ω/K) B}
@@ -370,8 +356,7 @@ on `U`, and let `p ≠ 0` be prime to `m`, lie in no prime of `S`, and have its 
 the field of `U`. There is a `q ≠ 0`, prime to `p` and in all primes of `S`, such that for every
 open normal subgroup `O` there is a family of split places (`SplitPlaces`: primes of `K` not
 dividing `q` with Frobenius elements `s.φ` in `U`) indexed by the cosets of `O`, none dividing
-`p`, such that the Frobenius element at the coset of `g ∈ U` lies in that coset.
-Rewritten from `New.selmerZ1.exists_splitPlaces_frob_mem_coset`. -/
+`p`, such that the Frobenius element at the coset of `g ∈ U` lies in that coset. -/
 lemma exists_splitPlaces_frob_mem_coset {m : ℕ} [NeZero m] {U : OpenNormalSubgroup Gal(Ω/K)}
     (hU : ∀ g ∈ U, cyclotomicCharMod Ω m g = 1)
     (S : Finset (FinPlace K)) {p : ℕ} [NeZero p] (hmp : m.Coprime p) (hSp : ∀ v ∈ S, ↑p ∉ v.1)

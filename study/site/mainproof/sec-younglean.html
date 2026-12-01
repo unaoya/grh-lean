@@ -28,7 +28,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">値の空間</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L194"><code>WeylIndex</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L192"><code>WeylIndex</code></a></td>
 <td style="text-align: right;"><span class="math inline">\(905\)</span></td>
 <td style="text-align: left;">上界、下界、ガロア表現、保型形式の一般論</td>
 </tr>
@@ -40,7 +40,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">定値でない空間の保型形式</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L251"><code>Space.Form</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L70"><code>typeKernel</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L250"><code>Space.Form</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/Basic.lean#L70"><code>typeKernel</code></a></td>
 <td style="text-align: right;"><span class="math inline">\(373\)</span>、<span class="math inline">\(350\)</span></td>
 <td style="text-align: left;">下界、定理 B</td>
 </tr>
@@ -52,13 +52,13 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">jet</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L115"><code>schurJet</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L277"><code>schur</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L120"><code>minorProd</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/ThetaExpansions/ThetaJets.lean#L115"><code>schurJet</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GLn/SchurModule/Basic.lean#L275"><code>schur</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L120"><code>minorProd</code></a></td>
 <td style="text-align: right;"><span class="math inline">\(26\)</span>、<span class="math inline">\(138\)</span>、<span class="math inline">\(11\)</span></td>
 <td style="text-align: left;">①③、核を当てる所</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">数の勘定</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/Hecke/WeightsAndPolynomials.lean#L75"><code>diagramWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L110"><code>boxes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L420"><code>predictedDivisibility</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/Hecke/WeightsAndPolynomials.lean#L75"><code>diagramWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/ThetaExpansions/ThetaJets.lean#L110"><code>boxes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L420"><code>predictedDivisibility</code></a></td>
 <td style="text-align: right;"><span class="math inline">\(90\)</span>、<span class="math inline">\(49\)</span>、<span class="math inline">\(12\)</span></td>
 <td style="text-align: left;">①の指数、③の予測、上界</td>
 </tr>
@@ -92,9 +92,9 @@
 </ul>
 <div class="env ex" data-num="2.12"><p class="env-head"><span class="env-name">注意 2.12</span><span class="env-title">（確かめていない所）</span></p>
 <ul>
-<li><p>定理 <a class="ref" href="sec-youngjet.html#thm:rowjet">2.6</a> (b)(c)、定理 <a class="ref" href="sec-youngfour.html#young:thm:galois">2.11</a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/ThetaLift.lean#L428"><code>exists_theta_lift_heckePoly</code></a> の証明（主張だけを読んだ）。</p></li>
+<li><p>定理 <a class="ref" href="sec-youngjet.html#thm:rowjet">2.6</a> (b)(c)、定理 <a class="ref" href="sec-youngfour.html#young:thm:galois">2.11</a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/ThetaLift.lean#L427"><code>exists_theta_lift_heckePoly</code></a> の証明（主張だけを読んだ）。</p></li>
 <li><p><a class="ref" href="sec-youngprops.html#sec:youngprops">2.6</a> の表の「何に効くか」の列（使う宣言の名前と場所から読んだ。証明の中は追っていない）。7 の行だけは、使う所（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L366"><code>span_isShort_eq_top</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L67"><code>mul_sumDegreeOf_le</code></a>）の主張を読んだ。</p></li>
-<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L158"><code>targetParameter</code></a> から <span class="math inline">\(W_j\)</span>、<span class="math inline">\(Y_0\)</span> のパラメータを読み取るやり方（注釈による）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Unfolding/FillingAdmissible.lean#L91"><code>filling_fits</code></a> の中身。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L158"><code>targetParameter</code></a> から <span class="math inline">\(W_j\)</span>、<span class="math inline">\(Y_0\)</span> のパラメータを読み取るやり方（注釈による）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Unfolding/FillingAdmissible.lean#L90"><code>filling_fits</code></a> の中身。</p></li>
 <li><p><a class="ref" href="#sec:younglean">2.9</a> の数（以前の計測で、数え直していない）。</p></li>
 </ul>
 </div>

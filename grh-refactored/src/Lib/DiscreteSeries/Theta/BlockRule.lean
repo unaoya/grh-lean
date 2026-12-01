@@ -206,7 +206,7 @@ lemma isMatchedPair_std_iff (r : n') (c : n) :
       shiftedEntry γ (card n) l' r = shiftedEntry γ' (card n') l c ∧
         |(card n' : ℤ) - card n| < (t r * s c : ℤˣ) * shiftedEntry γ (card n) l' r := by
   rw [IsMatchedPair, centredParam_swap_std, neg_neg]
-  simp [FockDualPair.centredParam, pairSign, shiftedEntry]
+  simp [FockDualPair.centredParam, shiftedEntry]
 
 /-- λ' and −λ match for the oscillator pair (`IsMatch`) if and only if both have gap 500(n+n')³,
 each doubled shifted entry of λ' is matched with one of λ or has modulus below n'−n, and each

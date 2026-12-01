@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cohomology.TorsionTheories
+public import Lib.Cohomology.TorsionCoefficients.TorsionTheories
 public import Lib.PadicComparison.Descent.AlmostDescent
 public import Lib.PadicComparison.Primitive.GenericFibre
 public import Lib.PadicHodge.Kisin.ArtinSchreierSequence

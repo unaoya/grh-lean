@@ -21,12 +21,12 @@ lifts.
   the sum over `GL_n` of the residue field of `Q.place j` and `α j` variables, kills the ideal of
   the tied relations and, up to powers of a Hecke operator `δ`, factors through the base level; both
   hold modulo `ℓ ^ ν / (2 n!)`.
-* `New.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForms`,
-  `New.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForms`: the top coefficient of Ribet's
+* `New.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm`,
+  `New.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm`: the top coefficient of Ribet's
   element clears the denominator of the projection to the lifts.
 
 Notions from other files:
-* `New.Patching.BaseLevel.formsOfLevel`, `New.Patching.BaseLevel.Eigensystem`: the forms of the type
+* `New.Patching.BaseLevel.FormOfLevel`, `New.Patching.BaseLevel.Eigensystem`: the forms of the type
   fixed by `D` that have principal level at the places `L j` and maximal level at the other places
   off `D.places` and its conjugate. The empty family `L = ![]` gives the base level. Systems of
   level `L` are the isotypic spaces (`New.Patching.Isotypic`, spaces of forms with given Hecke
@@ -83,7 +83,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType 
 set_option synthInstance.maxHeartbeats 200000
 
 omit [Nonempty n] [Fintype J] [DecidableEq J] [V.IsStd] [WeilData E] in
-lemma integralEnd_mul_apply (s s' : D.integralEnd Q.place) (y : D.formsOfLevel Q.place) :
+lemma integralEnd_mul_apply (s s' : D.integralEnd Q.place) (y : D.FormOfLevel Q.place) :
     (s * s').val y = s.val (s'.val y) := rfl
 
 omit [Nonempty n] [Fintype J] [DecidableEq J] [V.IsStd] [WeilData E] in
@@ -318,11 +318,11 @@ omit [Nonempty n] [V.IsStd] [WeilData E]
 Rewritten from `New.Patching.BaseLevel.exists_norm_apply_eq_smul`. -/
 lemma norm_apply_eq_smul_spec {Ψ : D.integralEnd Q.place}
     (hΨ : ∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c)
-    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![]) :
+    (y : D.FormOfLevel Q.place) (hy : y.val ∈ D.FormOfLevel ![]) :
     ((∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g) * Ψ).val y =
       c • y := by
   have fixed (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) : (D.residueRep Q g).1 y = y :=
-    mem_formsOfLevel_empty_iff_residueRep_fixed.1 hy g
+    mem_formOfLevel_empty_iff_residueRep_fixed.1 hy g
   rw [← Equiv.sum_comp (.inv _) (D.residueRep Q)]
   calc _ = (∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g).1 y := by simp [fixed]
     _ = c • y := by
@@ -348,7 +348,7 @@ omit [DecidableEq J] in
 let `c` be the common multiple of the stabiliser orders in the base data `D`. If `δ₀ y = n₀ y` for
 a form `y`, then `(c² A δ₀) ^ i s y = (n₀ c²) ^ i A ^ i s y`. -/
 lemma heckeAction_pow_apply {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers}
-    {y : D.formsOfLevel Q.place} (hy : (heckeAction δ₀).val y = n₀ • y) (i : ℕ)
+    {y : D.FormOfLevel Q.place} (hy : (heckeAction δ₀).val y = n₀ • y) (i : ℕ)
     (s : D.heckeAlgebra Q.place) :
     (heckeAction ((c ^ 2 • (A * δ₀)) ^ i * s)).val y =
       (n₀ * c ^ 2) ^ i • (heckeAction (A ^ i * s)).val y := by
@@ -371,7 +371,7 @@ omit [Nonempty n] in
 algebra. If the forms `u`, `l`, `y` satisfy `Nm u = d c l` and `A δ₀ l = n₀ A y`, then
 `Nm δ s u = n₀ c² d c A s y` for all `s` in the Hecke algebra. -/
 lemma norm_mul_heckeAction_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
-    {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.formsOfLevel Q.place} {d : ℕ}
+    {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place} {d : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g).val u =
       d • c • l)
     (h_proj : (heckeAction (A * δ₀)).val l = n₀ • (heckeAction A).val y)
@@ -402,7 +402,7 @@ open Finset in
 Hecke elements `coef S` kill `y` for `S ≠ J`, then `∑ S, Y Sᶜ Nm δ (coef S)` sends `u` to
 `(n₀ c²) ^ (i + 1) d c A ^ (i + 1) (coef J) y`. -/
 lemma sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel ![] (Q.place j))
-    {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.formsOfLevel Q.place}
+    {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place}
     {d i : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (Fintype.card n)) (ResField (Q.place j)),
       D.residueRep Q g).val u = d • c • l)
@@ -454,7 +454,7 @@ divides `ℓ ^ ν`, where `i₀ = #J + 1`, then `d c A ^ i₀ 𝒟_J y` is integ
 is Ribet's element, `A` is the indicator function of the congruent systems (so `A ^ i₀ = A`), and
 `y` is the projection of `l` to the lifts.
 Rewritten using `scalarReductionIdeal`, `scalarReduction_spec`. -/
-theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (A δ₀ : D.heckeAlgebra Q.place)
     (n₀ : EllAdicIntegers)
@@ -465,14 +465,14 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q
     (h_dvd : (2 * (Fintype.card n)! : ℕ) * (n₀ * c ^ 2) ^ (Fintype.card J + 1) ∣ ℓ ^ ν)
     {𝒟 : MvPolynomial J (D.heckeAlgebra Q.place)}
     (h𝒟 : .C (δ₀ - algebraMap EllAdicIntegers (D.heckeAlgebra Q.place) n₀) * 𝒟 ∈ tiedIdeal Q hN H)
-    {l y : D.formsOfLevel Q.place} (hl : l.val ∈ D.formsOfLevel ![]) {d : ℕ}
-    (hd : d • l.val ∈ ellIntegralForms)
+    {l y : D.FormOfLevel Q.place} (hl : l.val ∈ D.FormOfLevel ![]) {d : ℕ}
+    (hd : d • l.val ∈ EllIntegralForm)
     (h_proj : (heckeAction (A * δ₀)).val l = n₀ • (heckeAction A).val y)
     (h_lift : (heckeAction δ₀).val y = n₀ • y)
     (h_low : ∀ S : Finset J, S ≠ univ →
       (heckeAction (𝒟.coeff (∑ j ∈ S, .single j 1))).val y = 0) :
     d • c • ((heckeAction (A ^ (Fintype.card J + 1) * 𝒟.coeff (∑ j : J, .single j 1))).val y :
-      V.forms κ) ∈ ellIntegralForms := by
+      V.AlgebraicForm κ) ∈ EllIntegralForm := by
   -- Put `δ = c² A δ₀`, `n₁ = n₀ c²` and `i₀ = i + 1`, and let `G` be the coefficient of `∏ α j` in
   -- `𝒩 𝒟`. Modulo `ℓ ^ ν / (2 n!)`, a multiple of `n₁ ^ i₀`, we have
   -- `n₁ ^ i₀ A ^ i₀ G ≡ δ ^ i₀ G = (δ ^ i 𝒩) (δ 𝒟) ≡ ∑ Y Sᶜ Nm δ 𝒟_S`. Apply both sides to
@@ -520,7 +520,7 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q
       _ = σ (Y Sᶜ * ((∑ g, D.residueRep Q g) * heckeAction (δ * coef S))) := by
           rw [σ.map_mul, factor, ← σ.map_mul, mul_assoc]
   obtain ⟨W, hW⟩ := ker _ _ (congr_ideal.trans congr_factor)
-  let u : D.formsOfLevel Q.place := Ψ.1 (d • l)
+  let u : D.FormOfLevel Q.place := Ψ.1 (d • l)
   have norm_u : (∑ g, D.residueRep Q g).1 u = d • c • l := by
     rw [← integralEnd_mul_apply, map_nsmul, norm_apply_eq_smul_spec Q hΨ l hl]
   -- Only the term for `S = J` remains.
@@ -534,7 +534,7 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q
     simp only [algebraMap_smul]
     rw [← top, ← sub_sub_cancel (n₁ ^ (i + 1) • _) G', hW, mul_smul, ← smul_sub, SetLike.val_smul,
       LinearMap.smul_apply]
-  change (d • c • (heckeAction (A ^ (i + 1) * coef univ)).1 y).1 ∈ ellIntegralForms
+  change (d • c • (heckeAction (A ^ (i + 1) * coef univ)).1 y).1 ∈ EllIntegralForm
   rw [integral]
   exact (heckeAction (A ^ (i + 1)) * G - μ' • W).2 u (Ψ.2 (d • l) hd)
 
@@ -645,7 +645,7 @@ the `N x` has a common Ribet element for the `δ i` at `π` whose coefficient `r
 Then there is a function `s` on systems with `v (m s π) ≤ bound` such that, for every natural number
 `d`, the form `d c s y` is integral whenever `l` and `y` are forms of base level, `d l` is integral,
 `y` is supported on `𝓧` and agrees with `l` at the systems where `δ₀ ≠ 0`. -/
-lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma exists_diagOp_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl ℓ)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)
@@ -668,7 +668,7 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
         (fun (j : J) ↦ (Q.frobData j).frob) (fun (j : J) ↦ j) H →
       ∃ r : PadicAlgCl ℓ, IsCommonRibetElement 𝒥 δ π r ∧ ellVal (m * r) ≤ bound) :
     ∃ s : D.Eigensystem Q.place → PadicAlgCl ℓ, ellVal (m * s π) ≤ bound ∧
-      ∀ l ∈ D.formsOfLevel ![], ∀ d : ℕ, d • l ∈ ellIntegralForms → ∀ y ∈ D.formsOfLevel ![],
+      ∀ l ∈ D.FormOfLevel ![], ∀ d : ℕ, d • l ∈ EllIntegralForm → ∀ y ∈ D.FormOfLevel ![],
         -- `y` is supported on `𝓧`
         (∀ u : D.Eigensystem Q.place → PadicAlgCl ℓ, (∀ x ∈ 𝓧, u x = 0) → diagOp u y = 0) →
         -- `y` agrees with `l` at the systems where `δ₀` is not zero
@@ -676,8 +676,8 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
           ∏ k, (algebraMap EllAdicIntegers (PadicAlgCl ℓ) (liftValue k) - δ (sel k) x) = 0 →
           u x = 0) →
           diagOp u l = diagOp u y) →
-        d • c • diagOp s y ∈ ellIntegralForms := by
-  -- Apply `smul_top_coeff_mem_ellIntegralForms` with `δ₀ = ∏ k, (liftValue k - β (sel k))`, `n₀`,
+        d • c • diagOp s y ∈ EllIntegralForm := by
+  -- Apply `smul_top_coeff_mem_ellIntegralForm` with `δ₀ = ∏ k, (liftValue k - β (sel k))`, `n₀`,
   -- where `β i` in the Hecke algebra has the values `δ i`, and with the indicator function `A` of
   -- the systems congruent to `π`.
   let A : D.heckeAlgebra Q.place :=
@@ -701,8 +701,8 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
   refine ⟨(A ^ (Fintype.card J + 1) * f.coeff (∑ j, .single j 1) :),
     (ellVal_le_ellVal ?_).trans h_top, fun l hl d hd y hy y_supp y_eq ↦ ?_⟩
   · simp [A_one π fun g i ↦ by simp]
-  lift l to D.formsOfLevel Q.place using formsOfLevel_base_le _ hl
-  lift y to D.formsOfLevel Q.place using formsOfLevel_base_le _ hy
+  lift l to D.FormOfLevel Q.place using formOfLevel_base_le _ hl
+  lift y to D.FormOfLevel Q.place using formOfLevel_base_le _ hy
   have kill_y (s : D.heckeAlgebra Q.place) (hs : ∀ x ∈ 𝓧, s.1 x = 0) : (heckeAction s).1 y = 0 :=
     Subtype.ext (y_supp s hs)
   -- Every `δ i` vanishes on `𝓧`, so `δ₀` acts on `y` as `n₀`.
@@ -717,7 +717,7 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
       ∑ j ∈ S, Finsupp.single j 1 < ∑ j : J, Finsupp.single j 1 := by
     obtain ⟨j, hj⟩ : ∃ j, j ∉ S := by simpa [eq_univ_iff_forall] using hS
     exact sum_lt_sum_of_subset (subset_univ S) (mem_univ j) hj (by simp [pos_iff_ne_zero]) (by simp)
-  refine smul_top_coeff_mem_ellIntegralForms Q hQ hN ha ht A δ₀ n₀ (fun j x hx h_ne ↦ ?_) h_dvd
+  refine smul_top_coeff_mem_ellIntegralForm Q hQ hN ha ht A δ₀ n₀ (fun j x hx h_ne ↦ ?_) h_dvd
     h_mul_mem hl hd h_proj h_lift fun S hS ↦ kill_y _ fun x hx ↦ h_low x hx _ (h_lt_top S hS)
   obtain ⟨hA_ne, hδ₀_ne⟩ := mul_ne_zero_iff.1 h_ne
   exact h_chain j x hx (by rwa [← hδ₀_apply]) (by_contra fun h_far ↦ hA_ne (A_zero x h_far))

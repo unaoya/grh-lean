@@ -184,15 +184,13 @@ lemma headWeight_succ_of_le {R : ℝ} (K : ℕ) (h_le : ‖(∏ a ∈ range (j +
   rw [Units.coe_prod] at h_le ⊢
   rw [headWeight, prod_range_succ, ite_eq_left h_le, headWeight]
 
-/-- The radius obtained by adjoining the inverse norms of the two head products at each step.
-Rewritten from `New.Floors.IsCutBessel.exists_gauge_isHead`. -/
+/-- The radius obtained by adjoining the inverse norms of the two head products at each step. -/
 def headGaugeRadius (ρ : ℝ) (p q : ℕ → ℂˣ) : ℕ → ℝ
   | 0 => ρ
   | j + 1 => max (max (headGaugeRadius ρ p q j) ‖(∏ a ∈ range (j + 1), p a).val‖⁻¹)
       ‖(∏ a ∈ range (j + 1), q a).val‖⁻¹
 
-/-- The radius of the head gauge is at least the original radius.
-Rewritten from `New.Floors.IsCutBessel.headGaugeRadius_spec`. -/
+/-- The radius of the head gauge is at least the original radius. -/
 lemma le_headGaugeRadius (ρ : ℝ) (p q : ℕ → ℂˣ) (j : ℕ) :
     ρ ≤ headGaugeRadius ρ p q j := by
   induction j with
@@ -203,9 +201,7 @@ lemma le_headGaugeRadius (ρ : ℝ) (p q : ℕ → ℂˣ) (j : ℕ) :
 /-- For a cut Bessel function `F` of box radius ρ and lists p, q there is L ≥ ρ such that (a) p and
 q are heads of length j for the gauge of size L: the products of their first l terms, l ≤ j, have
 inverse modulus at most L; (b) L ^ K ≤ ρ ^ K times the weights `New.headWeight` R K j of p and q,
-for every R that bounds the moduli of these products.
-Rewritten from `New.Floors.IsCutBessel.exists_gauge_isHead`.
-Rewritten from `New.Floors.IsCutBessel.headGaugeRadius_spec`. -/
+for every R that bounds the moduli of these products. -/
 lemma headGaugeRadius_spec (hF : IsCutBessel F rep ρ s b F₀ f) (j : ℕ) (p q : ℕ → ℂˣ) (K : ℕ) :
     let L := headGaugeRadius ρ p q j
     (hF.gauge (le_headGaugeRadius ρ p q j)).IsHead j p ∧
@@ -323,19 +319,16 @@ lemma floorForm_eq_zero_of_lt (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤
 /-! ### Deep vectors and dyadic shells -/
 
 open scoped Classical in
-/-- The indices at or above floor `j` whose depth reaches the squared threshold.
-Rewritten from `IsCutBessel.exists_sq_le_realDepth`. -/
+/-- The indices at or above floor `j` whose depth reaches the squared threshold. -/
 noncomputable def realDepthIndices (j : ℕ) (T : ℝ) (y z : 𝔰.G₁) : Finset (Fin 𝔰.ϱ) :=
   univ.filter fun a ↦ j ≤ a.val ∧ T ^ 2 ≤ realDepth a y z
 
-/-- The least index at or above floor `j` whose depth reaches the squared threshold.
-Rewritten from `IsCutBessel.exists_sq_le_realDepth`. -/
+/-- The least index at or above floor `j` whose depth reaches the squared threshold. -/
 noncomputable def realDepthIndex {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
     (h : (realDepthIndices j T y z).Nonempty) : Fin 𝔰.ϱ :=
   (realDepthIndices j T y z).min' h
 
-/-- The index from the finite search satisfies both conditions of the search.
-Rewritten from `IsCutBessel.exists_sq_le_realDepth`. -/
+/-- The index from the finite search satisfies both conditions of the search. -/
 lemma realDepthIndex_spec {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
     (h : (realDepthIndices j T y z).Nonempty) :
     j ≤ (realDepthIndex h).val ∧ T ^ 2 ≤ realDepth (realDepthIndex h) y z := by
@@ -346,8 +339,7 @@ lemma realDepthIndex_spec {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
 and that `w_p⁻¹ y` and `w_q⁻¹ y x` are near at `j`, for the Weyl elements `weylElem j`. Then some
 e_a, `a ≥ j`, has `realDepth` at least `T ^ 2`: the infimum of the sum of the squared lengths at `y`
 and at `y x`, modulo the e_b with `b < a`, of the vectors ζ orthogonal to these e_b with h(e_a,
-ζ) = 1.
-Rewritten from `IsCutBessel.exists_sq_le_realDepth`. -/
+ζ) = 1. -/
 lemma realDepthIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
     (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) {T : ℝ}
     (hT : L ^ (11 * 𝔰.n) ≤ T) {x y : 𝔰.G₁} (hx : x ∉ positionBall 𝔰 T)

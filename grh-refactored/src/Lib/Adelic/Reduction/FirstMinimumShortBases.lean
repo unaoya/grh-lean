@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.Adelic.UnitaryArithmetic.RationalPoints
 public import Lib.ClassField.Places.SUnitsAndClassNumber
 
 /-!
@@ -157,7 +157,7 @@ lemma weak_transference (Λ : Submodule ℤ E) [Module.Finite ℝ E] {ρ : ℝ} 
   exact two_pow_le.not_gt (one_lt_pow₀ one_lt_two hm.ne')
 
 /-- Round the remaining displacement along a supplied lattice vector after approximation in
-its orthogonal complement. Rewritten from `New.weak_transference_covering_radius`. -/
+its orthogonal complement. -/
 noncomputable def coveringRadiusStep (u x b : E) : E :=
   x + round (inner ℝ b u / ‖b‖ ^ 2 - inner ℝ b x / ‖b‖ ^ 2) • b
 
@@ -806,16 +806,14 @@ lemma firstMinimum_le_norm_of_inner_int {d : 𝓞 E} (hd : d ≠ 0)
     _ = ⟪x, V.archCoords ((2 / d.val) • ξ)⟫ := by simp [h_pair, hc, dotProduct, fst_sum]
     _ = k := hk
 
-/-- The predicate tested on a rational lattice vector at the archimedean places.
-Rewritten from `New.Space.exists_norm_sub_archCoords_le`. -/
+/-- The predicate tested on a rational lattice vector at the archimedean places. -/
 def IsArchApproximation (d : 𝓞 E) (u : EuclideanSpace ℂ (InfinitePlace E × n))
     (a : n → E) : Prop :=
   a ∈ V.baseLattice ∧ ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
     (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum
 
 open scoped Classical in
-/-- Take the first adequate vector from a supplied enumeration of rational candidates.
-Rewritten from `New.Space.exists_norm_sub_archCoords_le`. -/
+/-- Take the first adequate vector from a supplied enumeration of rational candidates. -/
 noncomputable def firstArchApproximation {m : ℕ} (d : 𝓞 E)
     (u : EuclideanSpace ℂ (InfinitePlace E × n)) (candidates : Fin m → n → E)
     (h : ∃ i, V.IsArchApproximation d u (candidates i)) : n → E :=
@@ -909,8 +907,7 @@ noncomputable abbrev shortBasisConst (N : ℕ) : ℕ :=
 
 end
 
-/-- Vectors within the short basis bound span the rational space.
-Rewritten from `New.Space.exists_short_basis`. -/
+/-- Vectors within the short basis bound span the rational space. -/
 lemma span_latticeBall_shortBasis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
     span E (V.latticeBall (shortBasisConst E n N / V.firstMinimum)) = ⊤ := by
   cases isEmpty_or_nonempty n

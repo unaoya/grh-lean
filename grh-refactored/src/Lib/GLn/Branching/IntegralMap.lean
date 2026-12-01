@@ -304,8 +304,7 @@ private lemma branchingRowCoordinates_nablaCombination (κ : Φ → ℕ → ℕ)
   exact Int.mul_ediv_cancel_left _ hookNumber_ne_zero
 
 /-- The integral branching matrix obtained by clearing the added row, dividing out the resulting
-monomial and reading off the coefficients of the products of minors.
-Rewritten from `New.GL.exists_int_branching_of_weylKernel`. -/
+monomial and reading off the coefficients of the products of minors. -/
 noncomputable def integralBranchingMatrix (γ κ' : Φ → ℕ → ℕ) (η : WeylIndexFamily n κ₀ → ℤ) :
     Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℤ :=
   let y := borelMul Sigma.fst (branchColumnClearer ι) X
@@ -324,8 +323,7 @@ products) is `c • branchVector ℂ ι γ κ'`; the latter is the product of le
 powers γ τ h with the added row first and κ' τ h with it last. (b) Over every field of
 characteristic zero, `B * schur (γ + κ') (diag(g, s)) = χ • (schur κ₀ g * B)` with `χ = ∏ τ, s τ ^
 diagramWeight (rankAt N) γ (τ, 0) * det (g τ) ^ κ' τ (rankAt n τ)`. Here `schur` is the Schur matrix
-on the Weyl module and `diag(g, s)` is `blockScalar ι g s`.
-Rewritten from `New.GL.exists_int_branching_of_weylKernel`. -/
+on the Weyl module and `diag(g, s)` is `blockScalar ι g s`. -/
 lemma integralBranchingMatrix_spec {c : ℤ} {η : WeylIndexFamily n κ₀ → ℤ}
     (hη : c • (weylKernel n (fun (τ : Φ) (h : ℕ) ↦ γ τ (h + 1)) (permArray fun (τ : Φ) (a : n τ) ↦
           ((finRotate (Fintype.card (n τ))).symm (rowEquivFin n τ a) : ℕ)) *
@@ -550,8 +548,7 @@ lemma spansBranchingMaps_of_equivariant {c : ℤ} (hc : c ≠ 0) {e e₀ : Φ �
   · show x ᵥ* (T - a • B.map Int.cast) ⬝ᵥ v = 0
     simp [ha, value_ne, vecMul_sub, vecMul_smul]
 
-/-- The integral matrix for the interlacing pair. Rewritten from
-`New.exists_branching_matrix`. -/
+/-- The integral matrix for the interlacing pair. -/
 noncomputable def _root_.New.branchingMatrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ)
     (hκ : γ + κ' = κ) : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N κ) ℤ :=
   hκ ▸ integralBranchingMatrix ι γ κ' (branchingKernelVector n κ₀ κ' q)
@@ -568,8 +565,7 @@ stated for squared norms. (c) It spans the maps over `ℂ` that are equivariant 
 group.
 
 Part of the multiplicity-one branching rule from GL (n + 1) to GL n: for a given interlacing pair,
-the integral matrix is equivariant and the multiplicity is at most one.
-Rewritten from `New.exists_branching_matrix`. -/
+the integral matrix is equivariant and the multiplicity is at most one. -/
 lemma _root_.New.branchingMatrix_spec (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e e₀ : Φ → ℤ) (hκ : γ + κ' = κ)
     (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = κ' τ h + γ τ (h + 1))
     (hq : ∀ τ : Φ, ∀ i < q, κ' τ i = 0) (he₀ : ∀ τ : Φ, e₀ τ = e τ + κ' τ (rankAt n τ)) :

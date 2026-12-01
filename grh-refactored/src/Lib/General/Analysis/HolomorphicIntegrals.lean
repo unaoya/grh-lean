@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.ComplexGaussians.GaussianIntegral
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Measure.HaarNormalisation
 public import Lib.General.Topology
@@ -78,8 +78,7 @@ lemma New.strongIntegral_apply_of_exists
   exact congrFun (invFun_eq ⟨A, funext hA⟩) x
 
 /-- Integrate a family of bounded operators whose evaluations are integrable. The closed
-graph theorem supplies continuity for the map into the space of integrable functions.
-Rewritten from `New.exists_continuousLinearMap_apply_eq_integral`. -/
+graph theorem supplies continuity for the map into the space of integrable functions. -/
 noncomputable def New.integratedOperator [CompleteSpace X] [CompleteSpace Z]
     (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) : X →L[ℂ] Z := by
   -- The linear map `T : X → L¹(μ, Z)`, `x ↦ fun y ↦ F y x`, has a closed graph, so it is bounded.

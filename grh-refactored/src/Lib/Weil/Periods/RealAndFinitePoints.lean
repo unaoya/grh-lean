@@ -127,14 +127,13 @@ theorem isMulRightInvariant_haar_besselReal_besselFin [Fintype X] :
     exact IsMulRightInvariant.comap ν (f := Y.besselProdEquiv.toMulEquiv.toMonoidHom) h_emb
   exact isMulRightInvariant_of_prod h_prod
 
-/-- The Bessel integration factor for separating the real and finite parts.
-Rewritten from `exists_integral_eq_mul_integral_besselReal`. -/
+/-- The Bessel integration factor for separating the real and finite parts. -/
 noncomputable def besselRealIntegralFactor (K : Subgroup (Gf E ι)) (C : Set Y.besselGroup) : ℝ :=
   (((haar : Measure Y.besselGroup) C) / ((haar.prod haar).map Y.besselProdEquiv) C).toReal *
     (haar : Measure Y.besselFin).real (Subtype.val ⁻¹' (K : Set (Gf E ι)))
 
 /-- Integrating a translated product over the Bessel group gives the explicit Haar factor times
-the real integral. Rewritten from `exists_integral_eq_mul_integral_besselReal`. -/
+the real integral. -/
 lemma integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel K]
     {C : Set Y.besselGroup} (hC : IsCompact C) (hC_nhds : C ∈ nhds 1) :
     let c := Y.besselRealIntegralFactor K C;
@@ -195,21 +194,6 @@ lemma integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel
         simp only [Pi.one_apply, setIntegral_const, Complex.real_smul, mul_one]
         push_cast
         ring
-
-/-- Let `K` be a level and `J = R(𝔸_fin) ∩ K`. There is a constant `c ≠ 0`, the volume of `J`
-for compatible Haar measures, with this property. Let `t₀` be a point of `R(𝔸_fin)`, and let `f`
-be integrable on `R(𝔸)`, vanish off `R(F_∞) × t₀ J` and equal `a s` at the points `(s, t)` of this
-set. Then `a` is integrable on `R(F_∞)` and `∫_{R(𝔸)} f = c ∫_{R(F_∞)} a`.
-HANDOFF: use `besselRealIntegralFactor` and `integral_eq_mul_integral_besselReal`. -/
-lemma exists_integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel K] :
-    ∃ c : ℝ, c ≠ 0 ∧ ∀ (t₀ : Y.besselFin) {f : Y.besselGroup → ℂ} {a : Y.besselReal → ℂ},
-      (∀ (s : Y.besselReal) (t : Y.besselFin), f (Y.besselProdEquiv (s, t₀ * t)) =
-        a s * (K : Set (Gf E ι)).indicator 1 (t : Gf E ι)) →
-      Integrable f haar →
-        Integrable a haar ∧
-        ∫ r : Y.besselGroup, f r ∂haar = c * ∫ s : Y.besselReal, a s ∂haar := by
-  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : Y.besselGroup)
-  exact ⟨Y.besselRealIntegralFactor K C, Y.integral_eq_mul_integral_besselReal K hC hC_nhds⟩
 
 end New.Grading
 

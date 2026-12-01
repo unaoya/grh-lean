@@ -360,8 +360,7 @@ lemma mul_stdColDatum_triangularForm (ε : ℂ) (β : Bool) (c : F) (p : Matrix 
   let M : Matrix n n F := (p.fromRows y).submatrix σ.symm id
   have h_int : IsIntMatrix O (triangularForm σ β c p y z) ↔
       IsIntMatrix O M ∧ c ∈ O ∧ ∀ i, z i ∈ O := by
-    cases β <;> simp [triangularForm, M, IsIntMatrix, reindex_equiv σ, Unique.forall_iff,
-      vecToMatrix] <;> grind
+    cases β <;> simp [triangularForm, M, IsIntMatrix, reindex_equiv σ, Unique.forall_iff] <;> grind
   have h_det : (triangularForm σ β c p y z).det = c * z (.inr 0) * M.det := by
     cases β <;> simp [triangularForm, M, det_fromBlocks_zero₂₁] <;> ring
   have h_prod : (∏ i, if z i ∈ O then f i (z i) else 0) =
@@ -408,7 +407,7 @@ lemma stdRowDatum_frameAt_lineTermSplitting (X : V'.Splitting V Unit) [IsBaseAda
   -- term (`↓`: before its factors are rewritten) and multiply out the blocks.
   refine congrArg (stdColDatum χ 1) ?_
   simp +zetaDelta [↓frameAt_lineTermSplitting, frameMatrix, triangularForm, stdForm,
-    adaptedFrame, mulVec, dotProduct, iCoord, sum_prod_type, vecToMatrix, matrixToVec, mul_assoc,
+    adaptedFrame, mulVec, dotProduct, iCoord, sum_prod_type, vecToMatrix, mul_assoc,
     Matrix.mul_apply, Matrix.mul_assoc, Finset.sum_add_distrib, submatrix_id_mul,
     fromCols_mul_fromBlocks, fromBlocks_mul_fromRows, fromCols_mul_fromRows, Matrix.add_mul]
   -- It remains to rearrange the products and sums in each entry.
@@ -416,14 +415,12 @@ lemma stdRowDatum_frameAt_lineTermSplitting (X : V'.Splitting V Unit) [IsBaseAda
     simp [Finset.mul_sum, diagonal, mul_add, mul_assoc, Matrix.mul_apply, Finset.sum_add_distrib]
   all_goals grind
 
-/-- The vacuum multiplier of the splitting used on side `β`.
-Rewritten from `exists_lineTerm_localDatum`. -/
+/-- The vacuum multiplier of the splitting used on side `β`. -/
 noncomputable def lineVacuumFactor (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X]
     (β : Bool) : ℂˣ :=
   vacuumFactor (isAdapted_lineTermSplitting A X β)
 
-/-- The determinant correction from the two integral frames, times the local Gauss integral.
-Rewritten from `exists_lineTerm_localDatum`. -/
+/-- The determinant correction from the two integral frames, times the local Gauss integral. -/
 noncomputable def lineGaussFactor (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X]
     {F : Type} [SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F}
     (rd : ReadsAt S π) (χ : MulChar F ℂ) : ℂ :=
@@ -445,8 +442,7 @@ datum with real part `v` and, at `S`, `stdRowDatum σ' χ (p * I')` (`I'` reads 
 in the frame of `A`) to a scalar times the datum with real part `lineTermReal A X β a.1 v` and, at
 `S`, `stdRowDatum σ χ p`. Here `a.1` and `a.2` are the infinite and finite parts of `a`. The scalar
 is `l β * γ * χ⁻¹(a) * χ(ϖ ā)`, read at `S`, if `a.2` is integral at every finite place outside `S`
-and its conjugate and both `a` and `ϖ ā` are units of `O` at `S`; otherwise it is `0`.
-Rewritten from `exists_lineTerm_localDatum`. -/
+and its conjugate and both `a` and `ϖ ā` are units of `O` at `S`; otherwise it is `0`. -/
 lemma lineTerm_localDatum_spec (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X]
     {F : Type} [SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F}
     {χ : MulChar F ℂ} (rd : ReadsAt S π) (hχ : TameLocalChar χ) :
@@ -487,7 +483,7 @@ lemma lineTerm_localDatum_spec (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBa
   -- The point of translation is `scaleIdele E • w`, with `w` zero except in the last coordinate.
   let w (i : LineIndex n r) : 𝔸 E := a * i.isRight.toNat
   have h_point : (0 ⊕ᵥ matrixToVec (scalar Unit x) : LineIndex n r → 𝔸 E) = scaleIdele E • w := by
-    simp [funext_iff, w, a, Units.smul_def, mul_comm x, matrixToVec, mul_assoc]
+    simp [funext_iff, w, a, Units.smul_def, mul_comm x, mul_assoc]
   let πf (c : 𝔸 E) : F := π c.2
   -- The factors of the datum: `1` in all coordinates but the last.
   let f : LineIndex n r → F → ℂ :=

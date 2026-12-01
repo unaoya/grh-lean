@@ -318,7 +318,7 @@ lemma star_dotProduct_hyperboloidPoint {Γ : ℝ} {c : ℂ} (hΓ : 0 ≤ Γ + �
   suffices ((√(Γ + ‖c‖ ^ 2) ^ 2 : ℝ) : ℂ) + -(‖c‖ : ℂ) ^ 2 = Γ by
     simpa [apply_ite conj, -map_mul, ← Finset.sum_mul, ← Finset.mul_sum, h_col,
       abs_of_nonneg (sqrt_nonneg _), dotProduct, mulVec, splitGram, middleGram,
-      Matrix.one_apply, Pi.single_apply, conj_mul', mul_pow, inclMatrix] using this
+      Matrix.one_apply, Pi.single_apply, conj_mul', mul_pow] using this
   simp [sq_sqrt hΓ]
 
 /-- Polar coordinates on the slice of X₀ ⊕ ℂz with coordinate c at z, for |κ| > 1: with r the
@@ -342,7 +342,7 @@ lemma lintegral_slice_eq_hyperboloid (hk : 1 < 𝔰.k) (c : ℂ)
       inclMatrix ℂ (inr ∘ inl : 𝔰.MiddleIndex → 𝔰.BesselIndex) *ᵥ
           ((u.val.val *ᵥ √r • Pi.single 𝔰.k₀ 1) ⊕ᵥ fun _ ↦ c) =
         hyperboloidPoint (r - ‖c‖ ^ 2) (c, u) := by
-    simp [mul_comm, inclMatrix, funext_iff, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply]
+    simp [mul_comm, funext_iff, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply]
   calc _ = ∫⁻ r in Ioi 0, .ofReal (sphereDensity 𝔰.k r / 2) * F r := by
         rw [lintegral_eq_polar 𝔰.k₀ (by fun_prop)]
         refine setLIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ ?_
@@ -430,7 +430,7 @@ lemma map_orbitPoint_cellLaw_top (hk : 1 < 𝔰.k) :
     have h_point (h : U 1) : orbitPoint 𝔰.top ((cellBoost 𝔰 (-c) hc_neg)⁻¹ * embedH h⁻¹) =
         hyperboloidPoint (-1) (c, h) := by
       simp [cellBoost, hyperboloidPoint, mul_comm, orbitPoint,
-        val_toBesselH_apply_coe, inclMatrix, neg_add_eq_sub, funext_iff, mulVec, dotProduct,
+        val_toBesselH_apply_coe, neg_add_eq_sub, funext_iff, mulVec, dotProduct,
         Matrix.mul_apply, Pi.single_apply, Matrix.one_apply]
     simp only [cellChart_top_of_one_le hc_neg, h_point]
     simp [cellDensity, neg_add_eq_sub]

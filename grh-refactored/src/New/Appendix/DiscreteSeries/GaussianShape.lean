@@ -158,8 +158,7 @@ noncomputable def weightMinorRemainder (l : HCParam ε) (w : n → ℤ) (Z : Mat
 the strictly lower and the strictly upper triangular part, in the order of decreasing `l`, of the
 block diagonal part of `Z` (the entries `Z i j` with `ε i = ε j`). Then the highest weight
 coefficient `weightMinors w (kᴴ ĝ k)` is `exp (tr (diag w * Z) + Q_w (Z) / 4 + r)` with
-`|r| ≤ 10 ^ 5 δ (Q_w (Z) + Q_w (k))`.
-Rewritten using the sum of the principal-minor remainders. -/
+`|r| ≤ 10 ^ 5 δ (Q_w (Z) + Q_w (k))`. -/
 lemma weightMinors_conj_reducedExp_eq_cexp (hl : Function.Injective l)
     (hw : ∀ i j : n, w j < w i → l i < l j) (hZ : Z ∈ unitaryLie (signMatrix ε))
     (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ) (k : maxCompactU ε) :
@@ -246,8 +245,7 @@ half sums of the roots and of the compact roots that are positive for `λ`. Put 
 strictly upper triangular part, in the order of decreasing `l`, of the block diagonal part of `Z`
 (the entries `Z i j` with `ε i = ε j`). Then the denominator `weightMinors (-λ^ρ) (kᴴ ĝ k)` of
 Flensted-Jensen's integrand at `ĝ`, a product of principal minors, is `exp (q - tr μ Z - r)` with
-`|r| ≤ 5 · 10 ^ 5 δ (q + Q_μ (k) + n ^ 2)`.
-Rewritten using the corrected denominator remainder. -/
+`|r| ≤ 5 · 10 ^ 5 δ (q + Q_μ (k) + n ^ 2)`. -/
 lemma weightMinors_neg_paramAddRho_eq_cexp (hl : l.HasGap h)
     (hZ : Z ∈ unitaryLie (signMatrix ε)) (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ)
     (hq : q = gapWeightedNormSq (-paramAddRho l) Z / 4) (k : maxCompactU ε) :
@@ -349,9 +347,7 @@ lemma mul_norm_exp_sub_one_le {m Q N : ℝ} {r : ℂ} (hT : 1 ≤ T) (hδ_nonneg
 be at least `1`, `n ^ 2` and `n ^ 2 log (n + L + 1)`, and let `δ T ≤ 10 ^ (-12)`. For `g` in the
 unitary group `USign ε` of the form `diag ε` with `‖g - 1‖ ≤ δ` (Frobenius norm), the discrete
 series coefficient `l.dsCoeff g`, divided by the phase `exp (tr μ log g)`, is within
-`ϱ / 10 + exp (-100 T)` of a number `ϱ ∈ [0, 1]`; the proof takes a Gaussian in `log g` for `ϱ`.
-Rewritten using the explicit remainder at each compact group element.
-Rewritten from `exists_norm_dsCoeff_div_cexp_sub_le` using its explicit Gaussian amplitude. -/
+`ϱ / 10 + exp (-100 T)` of a number `ϱ ∈ [0, 1]`; the proof takes a Gaussian in `log g` for `ϱ`. -/
 noncomputable def gaussianAmplitude (l : HCParam ε) (g : USign ε) : ℝ :=
   Real.exp (-(gapWeightedNormSq (-paramAddRho l) (logOneAdd ((g : Matrix n n ℂ) - 1)) / 4))
 

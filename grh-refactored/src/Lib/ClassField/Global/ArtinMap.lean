@@ -135,8 +135,7 @@ lemma range_abelianLift_comp_artinAt :
       h.denseRange_localArtin.exists_mem_open fibre_open ⟨_, g_mem⟩
     exact ⟨x, (h.abelianLift_artinAt χ x).trans hx⟩
 
-/-- A property of local symbols of units holds at every element of inertia.
-Rewritten from `New.IsPlaceOver.exists_localArtin_eq_of_mem_inertiaGroup`. -/
+/-- A property of local symbols of units holds at every element of inertia. -/
 lemma of_artinAt_units {g : Γ} (hg : g ∈ inertiaGroup Γ A) {P : Γ → Prop}
     (h_unit : ∀ x : (LocField v)ˣ, Valued.v x.val = 1 → ∀ g' : Γ,
       New.artinAt Γ v x = g' → P g') : P g := by
@@ -149,8 +148,7 @@ lemma artinAt_trivial_iff_decompGroup_le :
     (∀ x : (LocField v)ˣ, abelianLift χ (New.artinAt Γ v x) = 1) ↔ decompGroup Γ A ≤ ker χ := by
   simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_comp_artinAt, Subgroup.eq_bot_iff_forall]
 
-/-- A character trivial on inertia kills the local symbol of every unit.
-Rewritten from `New.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`. -/
+/-- A character trivial on inertia kills the local symbol of every unit. -/
 lemma abelianLift_artinAt_unit_eq_one (h_ine : inertiaGroup Γ A ≤ ker χ)
     {x : (LocField v)ˣ} (hx : Valued.v x.val = 1) :
     abelianLift χ (New.artinAt Γ v x) = 1 := by
@@ -162,8 +160,7 @@ lemma abelianLift_artinAt_unit_eq_one (h_ine : inertiaGroup Γ A ≤ ker χ)
 `K_v` exactly when it is trivial on the inertia group of `A`.
 
 This is one side of the mutual annihilation of unramified classes (Milne, Arithmetic Duality
-Theorems, I.2.6), for global characters.
-Rewritten from `New.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`. -/
+Theorems, I.2.6), for global characters. -/
 lemma artinAt_units_trivial_iff_inertiaGroup_le :
     (∀ x : (LocField v)ˣ, Valued.v x.val = 1 → abelianLift χ (New.artinAt Γ v x) = 1) ↔
       inertiaGroup Γ A ≤ ker χ := by
@@ -180,8 +177,7 @@ trivial on the inertia group of `A`, and let `φ` be a Frobenius element at `A`.
 local symbol at `v` of `x ∈ Kˣ` to `(v.valuation K x).log • χ φ`, that is `-(ord_v x • χ φ)` where
 `ord_v x = -(v.valuation K x).log`.
 This is a form of the local reciprocity map in the unramified case (Serre, Local Fields).
-Uniformisers go to geometric Frobenius, hence the minus sign.
-Rewritten from `New.IsPlaceOver.abelianLift_artinAt_of_inertiaGroup_le_ker`. -/
+Uniformisers go to geometric Frobenius, hence the minus sign. -/
 lemma abelianLift_artinAt_of_inertiaGroup_le_ker (h_unr : inertiaGroup Γ A ≤ ker χ) {φ : Γ}
     (hφ : IsFrob A v.q φ) (x : Kˣ) :
     abelianLift χ (New.artinAt Γ v (ideleAt v (principalIdele x))) =

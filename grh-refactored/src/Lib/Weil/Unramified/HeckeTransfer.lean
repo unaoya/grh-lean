@@ -98,7 +98,7 @@ lemma CharUnramifiedAt.apply_locFullIdele {χ : HeckeChar E} (h : CharUnramified
     χ.val (locFullIdele w x) = χ.atUniformizer w ^ (-(v x.val).log) := by
   -- Both sides are values of the finite part of `χ` at ideles concentrated at `w`.
   have h_locIdele : unitsMapNonUnital (singleAdele w) x = locIdele w x := rfl
-  simpa [HeckeChar.atUniformizer, HeckeChar.finPart, locFullIdele, h_locIdele]
+  simpa [HeckeChar.finPart, locFullIdele, h_locIdele]
     using congrArg Units.val (h.apply_locIdele_eq_zpow x)
 
 omit [DecidableEq n] in
@@ -204,7 +204,7 @@ omit [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] in
 integral entries. -/
 lemma matrixToVec_mem_integralBox_singleton (y : Matrix m n (𝔸f E)) :
     matrixToVec y ∈ integralBox (m × n) {w} ↔ ∀ (i : m) (j : n), v (y.map (evalAt w) i j) ≤ 1 := by
-  simp [mem_integralBox, idem_mul_mem_Ô, matrixToVec, evalAt_apply]
+  simp [mem_integralBox, idem_mul_mem_Ô, evalAt_apply]
 
 variable [WeilData E]
   {s : n → ℤˣ} {t : m → ℤˣ} {S : Space E n s} {T : Space E m t} {f : 𝒮 (S.hom T)} {p : ℂ → ℂ}
@@ -219,7 +219,7 @@ lemma spaceChar_div_sqrt_ideleAbs_pow (ha : CharUnramifiedAt a.baseChange.finPar
   have h_char : (a.spaceChar (card n)).val (locFullIdele w x) =
       (a.spaceChar (card n)).atUniformizer w ^ i := by
     simp [AutChar.spaceChar, ha.apply_locFullIdele, (charUnramifiedAt_upsilon w).apply_locFullIdele,
-      hx, atUniformizer, mul_pow, pow_right_comm]
+      hx, mul_pow, pow_right_comm]
   have h_abs : √(ideleAbs (locFullIdele w x)) = (√w.q ^ i)⁻¹ := by
     simp [ideleAbs_locFullIdele, norm_locField_eq_q_zpow, hx, Real.sqrt_eq_rpow,
       ← Real.rpow_pow_comm, Real.inv_rpow]
@@ -342,7 +342,7 @@ lemma sum_heckePolyCoeff_smul_pairWeil
         fun x ↦ if ∀ (i : m) (j : n), v (loc x i j) ≤ 1 then
           qPochhammer w.q (d - ((loc x).map residueOrZero).rank) (X * c) else 0 := by
     ext x
-    simp [residueDatum, loc, vecToMatrix, ← evalAt_apply, mem_LocInt]
+    simp [residueDatum, loc, ← evalAt_apply, mem_LocInt]
   simp only [pairWeil_transposeGL_basicCosetRep ha hw hf, pairWeil_basicCosetRep_inv hb hw hf,
     h_dat, smul_schrodingerOp, ← _root_.sum_apply, ← map_sum]
   constructor
@@ -449,8 +449,8 @@ lemma heckePolyOp_pairWeilTarget (hk : card m = card n + k)
       qPochhammer w.q (card m - x.rank) X =
         qPochhammer w.q k X * qPochhammer w.q (card n - x.rank) (w.q ^ k * X) := by
     rw [hk, add_comm (card n), Nat.add_sub_assoc x.rank_le_card_width, qPochhammer_add]
-  have hα_ne : a.frobValue n w ≠ 0 := by simp [frobValue, atUniformizer]
-  have hβ_ne : b.frobValue m w ≠ 0 := by simp [frobValue, atUniformizer]
+  have hα_ne : a.frobValue n w ≠ 0 := by simp [frobValue]
+  have hβ_ne : b.frobValue m w ≠ 0 := by simp [frobValue]
   rw [hT, hS, div_mul_cancel₀ X hα_ne, div_mul_cancel₀ (w.q ^ k * X) hβ_ne, smul_schrodingerOp]
   congr! 2
   ext x
@@ -489,7 +489,7 @@ lemma hecke_transfer_of_equivariant (hk : card m = card n + k)
   have hS (Y : ℂ) :
       heckePolyOp π hw.star Y (Λ f) = Λ (heckePolyOp (pairWeilSource S T a b) hw.star Y f) := by
     simp only [heckePolyOp_eq_sum hw π_sph, heckePolyOp_eq_sum hw source_sph, hπ, map_sum, map_smul]
-  have hα_ne : a.frobValue n w ≠ 0 := by simp [frobValue, atUniformizer]
+  have hα_ne : a.frobValue n w ≠ 0 := by simp [frobValue]
   rw [hT, hS, ← map_smul, div_mul_eq_mul_div, mul_assoc, ← h_vacuum, mul_div_cancel_left₀ X hα_ne]
 
 /-- Hecke transfer through a pairing. Let w be split of norm q, S of rank n, T of rank m = n + k, a,
@@ -558,7 +558,7 @@ character χ attached to a, resp. b, in rank N = n, resp. m). -/
 lemma lift_swap_heckePolyOp (hk : card m = card n + k) (hw : w.IsSplit)
     (ha : CharUnramifiedAt a.baseChange.finPart (star w))
     (hb : CharUnramifiedAt b.baseChange.finPart (star w))
-    (hf : (S.hom T).projOn {star w} f = f) {y : G E t → ℂ} (hy_rapid : y ∈ T.rapidFunctions)
+    (hf : (S.hom T).projOn {star w} f = f) {y : G E t → ℂ} (hy_rapid : y ∈ T.RapidAutomorphicForm)
     (hy_sph : y ∈ sphericalAt (finRightRep E t) w) :
     lift (pairThetaKer S T a b).swap f y ∈ sphericalAt (finRightRep E s) w ∧
     ∀ X : ℂ,
@@ -570,9 +570,9 @@ lemma lift_swap_heckePolyOp (hk : card m = card n + k) (hw : w.IsSplit)
   -- The groups change roles. The Hecke polynomial of `T` moves from `y` to the datum `f`, from `w`
   -- to `star w`, where the identity for the vacuum turns it into the polynomial of `S` at `w`.
   set Θ : ThetaKernel (𝒮 (S.hom T)) T S := (pairThetaKer S T a b).swap
-  let ρ : Representation ℂ (Gf E m) T.rapidFunctions.toSubmodule :=
-    T.rapidFunctions.toRepresentation
-  lift y to T.rapidFunctions.toSubmodule using hy_rapid
+  let ρ : Representation ℂ (Gf E m) T.RapidAutomorphicForm.toSubmodule :=
+    T.RapidAutomorphicForm.toRepresentation
+  lift y to T.RapidAutomorphicForm.toSubmodule using hy_rapid
   -- The map `Θ.liftBilin` that sends a datum to the operator `y ↦ lift Θ f y` is equivariant.
   have h_equiv (g : Gf E n) (h : Gf E m) :
       Θ.liftBilin (pairWeil S T a b ((1, g), 1, h) f) =
@@ -709,7 +709,7 @@ spherical, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l X). -/
 lemma SiegelWeil.hasHeckePolynomial_qPochhammer (hw : w.IsSplit) {v : W}
     (hv : ∀ g : Gf E n, π g v = v) :
     HasHeckePolynomial π hw (qPochhammer w.q (card n)) v := by
-  simpa [atUniformizer] using
+  simpa using
     hasHeckePolynomial_of_apply_eq_smul_det hw (ρ := 1) (s := 1) (fun u _ ↦ by simp)
       (by simpa using hv)
 

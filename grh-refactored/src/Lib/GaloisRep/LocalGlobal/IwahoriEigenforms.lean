@@ -771,7 +771,7 @@ lemma exists_baseChange_isIwahoriEigen
     [HasPrimitiveRoot5040 E'] {κ : Weight E} {f : localFormRep (stdSpace E m) κ hw}
     {θ : Fin (Fintype.card m) → (LocField (u.below E))ˣ →* ℂˣ}
     (hf : IsIwahoriEigen (localFormRep (stdSpace E m) κ hw) (torusChar θ) f) :
-    ∃ f' : (stdSpace E' m).forms κ.baseChange, ∃ P : FinPlace E' → ℂ[X],
+    ∃ f' : (stdSpace E' m).AlgebraicForm κ.baseChange, ∃ P : FinPlace E' → ℂ[X],
       -- (a) `f'` is an eigenform
       IsEigenform f'.val P ∧
       -- (b) it is a weak base change of `f` away from the place below `u`

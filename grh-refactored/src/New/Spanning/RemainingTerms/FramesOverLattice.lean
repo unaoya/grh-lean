@@ -1,7 +1,7 @@
 module
 
 public import New.Spanning.RemainingTerms.FrameParts
-public import New.UpperBound.Size.IntegralVectorCounts
+public import New.Foundation.Fields.IntegralVectorCounts
 
 /-!
 # Counting frames over a lattice of small discriminant
@@ -107,8 +107,7 @@ private lemma HasCellRank.mul_of_mem_classUnipotent₀ {j : Fin (𝔰.ϱ + 2)}
 end Moves
 
 open scoped Classical in
-/-- Reduce the translated term if it preserves the lattice.
-Rewritten from `New.Filling.IsFrameSet.mem_termsOver`. -/
+/-- Reduce the translated term if it preserves the lattice. -/
 noncomputable def frameTermReduction (c c' : S.Classes) (γ : S.G E) : S.ResidueGL :=
   if h : S.translateByClassReps c c' γ ∈ S.latticeStabilizer then
     S.reduction ⟨S.translateByClassReps c c' γ, h⟩
@@ -127,8 +126,7 @@ that fix the standard frame. -/
 structure IsFrameSet (c : S.Classes) (B : Set (S.Classes × S.G E)) : Prop where
   /-- The terms are near. -/
   near : ∀ p ∈ B, S.IsNear p.2
-  /-- The terms lie over the blocks given by their reductions.
-  Rewritten from `New.Filling.IsFrameSet.mem_termsOver`. -/
+  /-- The terms lie over the blocks given by their reductions. -/
   termsOver_spec : ∀ p ∈ B, p.2 ∈ S.termsOver c (frameTermReduction c p.1 p.2) p.1
   /-- Terms whose frames agree after moves are equal. -/
   separated : ∀ p ∈ B, ∀ q ∈ B, ∀ u ∈ S.classUnipotent₀ c, ∀ u' ∈ S.classUnipotent₀ c,
@@ -544,7 +542,7 @@ modulo moves. Suppose that each term has a cell rank `j` and that `L ⊆ L_γ^M`
 `b ^ (2000 n⁶ (l + 1) f)` elements. Here `L_γ^M` is the lattice of the `v ∈ Λ ∩ X₀` such that some
 vector of `v + M (Λ ∩ X)` is orthogonal to the frame of `γ`, where `Λ` is the lattice of `c`, `X`
 the isotropic and `X₀` the anisotropic space; `b = S.b` is the size parameter, `n` the length of the
-frame and `f` the number of infinite places. Rewritten to use the finite minimum for the cell rank of each frame. -/
+frame and `f` the number of infinite places. -/
 theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
     (h_cellRank : ∀ p ∈ B, ∃ j : Fin (𝔰.ϱ + 2), S.HasCellRank j p.2)
     (h_rank : r + l = 𝔰.k) {L : Submodule (Ô E) (𝔰.κ → 𝔸f E)} (hL : IsLatticeOfRank r L)

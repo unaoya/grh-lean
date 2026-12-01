@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Integral permutation matrices

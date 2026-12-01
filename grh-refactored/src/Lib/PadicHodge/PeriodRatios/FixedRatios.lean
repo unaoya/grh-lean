@@ -1,7 +1,7 @@
 module
 
-public import Lib.PadicHodge.Kisin.Bicommutant
-public import Lib.PadicHodge.Kisin.KummerChartExistence
+public import Lib.PadicHodge.KummerCharts.Bicommutant
+public import Lib.PadicHodge.KummerCharts.KummerChartExistence
 
 /-!
 # Bounded poles, φ-fixed elements of B_max, and ratios of periods fixed near 1

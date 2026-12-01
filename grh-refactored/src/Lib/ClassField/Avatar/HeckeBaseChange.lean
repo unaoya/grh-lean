@@ -69,7 +69,12 @@ variable {E : Type _} [Field E] [CMType E] {e : NumberField.InfinitePlace E → 
 
 lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
     CharUnramifiedAt υ.finPart v := by
-  simp_all [CharUnramifiedAt, HeckeChar.finPart, upsilon_eq_atUniformizer_zpow v]
+  simp_all only [CharUnramifiedAt, HeckeChar.finPart, ContinuousMonoidHom.coe_toMonoidHom,
+    MonoidHom.mk'_apply, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
+    Circle.toUnits_apply, ne_eq, Units.coe_map, MonoidHom.inr_apply, not_false_eq_true,
+    locIdele_apply_of_ne, map_one, implies_true, upsilon_eq_atUniformizer_zpow v, Pi.one_apply,
+    norm_one, ofReal_one, one_ne_zero, div_self, prod_const_one, locIdele_apply_self, WithZero.log_one,
+    neg_zero, zpow_ofNat, pow_zero, mul_one, Units.mk0_one]
 
 /-- The Euler product of the character `x ↦ ν (x / x̄)` of `E`, without the factors at `S ∪ S̄`.
 It is the partial Hecke `L`-function if `S ∪ S̄` contains the ramified places. -/
@@ -142,7 +147,7 @@ lemma atUniformizer_star (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
     simp [HeckeChar.finPart, baseChange_apply_coe_toFun, h_div, Units.ext_iff]
   -- The conjugate of the uniformiser at `w` is a uniformiser at `star w`, where `ν.baseChange` is
   -- unramified.
-  simpa [star_locIdele, h_unr.apply_locIdele_eq_zpow (.map _ _), HeckeChar.atUniformizer,
+  simpa [star_locIdele, h_unr.apply_locIdele_eq_zpow (.map _ _),
     Units.ext_iff]
     using h_star (locIdele w (uniformizer w))
 
@@ -165,7 +170,7 @@ theorem L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν
     · obtain ⟨hv_out, hv_star_out⟩ : v ∉ S ∧ star v ∉ S := by
         simpa [Set.conjClosure, not_or] using hv
       rw [Set.indicator_of_mem hv, Set.indicator_of_mem (mt hv_star.mp hv)]
-      simpa [HeckeChar.atUniformizer] using
+      simpa using
         (h.atUniformizer_star (hS v hv_out) (hS (star v) hv_star_out)).symm
   -- Reindex the sum over the primes by conjugation, which preserves the norm `q`.
   have h_sum (s : ℝ) :

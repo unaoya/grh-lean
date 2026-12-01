@@ -1,6 +1,6 @@
 module
 
-public import Lib.SiegelWeil.Reproduction
+public import Lib.SiegelWeil.RallisInner.Reproduction
 public import New.OneLift.ComparisonOperator.ExplicitMatching
 public import New.OneLift.ComparisonOperator.FirstFactors
 
@@ -38,7 +38,7 @@ standard definite space of rank m.
 Notions from other files:
 * `New.Data.chiM`, `New.Data.chiMLocal`: a fixed character χ of U(1)(𝔸) of weight 0 and its tame
   part ω, which is trivial off the chosen places and has order greater than 8m at each of them.
-* `New.Data.goodForms`: The good forms on V: the image of the idempotent e₀ of ℂ[𝖦] acting on forms
+* `New.Data.GoodForm`: The good forms on V: the image of the idempotent e₀ of ℂ[𝖦] acting on forms
   of principal level at the chosen places above p₀ and p₁.
 * `New.Data.signsW`: Signs ±1 on the indices i in `New.Data.RowIndex` for W_j: −1 when
   `New.Data.basisNumber`(i) ≥ `New.Data.posRank` j, and +1 otherwise.
@@ -250,8 +250,7 @@ lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_e
     refine integral_congr_ae (.of_forall fun x ↦ ?_)
     simpa using (modKernel_twist _ _ 1 1 𝔪 1 α 1 _ x g).symm
 
-/-- Conjugation phase of the pair of standard spaces.
-Rewritten from `exists_stdClassSum_modKernelStdSpace_neg_eq_one`. -/
+/-- Conjugation phase of the pair of standard spaces. -/
 noncomputable def stdClassSumNegPhase (m : ℕ) : ℂ :=
   thetaNegSourcePhase (stdSpace E (Fin m)) (stdSpace E (Fin m))
 
@@ -263,8 +262,7 @@ level `stdLevel`, of the theta kernel of `(I_m, I_m)` with characters `c⁻¹, c
 `χ⁻¹ ∘ det` is the constant 1, then so is the conjugate of `γ` times `n / χ(η) ^ m` times the class
 sum of the kernel of `(I_m⁻, I_m)` with characters `c υ ^ m, c υ ^ m` and function `χ ∘ det`. Here
 `υ = upsilonU1` is the splitting character of `WeilData E` on the norm-one ideles, and
-`η = 𝔪.normNegOne` is the unit mod 𝔪 that is the reduction of a chosen element of norm -1.
-Rewritten from `exists_stdClassSum_modKernelStdSpace_neg_eq_one`. -/
+`η = 𝔪.normNegOne` is the unit mod 𝔪 that is the reduction of a chosen element of norm -1. -/
 lemma stdClassSumNegPhase_spec {m : ℕ} [NeZero m] :
     let n := stdClassSumNegPhase E m
     ‖n‖ = 1 ∧ ∀ (𝔪 : Modulus E) (c : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ) (γ : ℂ),
@@ -502,7 +500,7 @@ lemma carrierForm_ne_zero {m : ℕ} [NeZero m] : carrierForm E m ≠ 0 := by
     (by simp)
   have h_conv : realConv (fun u ↦ Fock.fockInner v (realPairWeil 0 0 (u, 1) v)) (fun _ ↦ 1) = 0 :=
     realConv_eq_zero_of_lift_eq_zero h_sharp v (by simp)
-      (by simp [IsAutomorphic.mem_rapidFunctions, isAutomorphic_const]) (by simp [NeZero.pos])
+      (by simp [IsAutomorphic.mem_rapidAutomorphicForm, isAutomorphic_const]) (by simp [NeZero.pos])
       h_lift_zero 0 (by simp [h_fockInner_const])
   -- The integrand is the constant `⟨v, v⟩`, which is not zero.
   simpa [realConv, h_fockInner_const, eq_zero_of_modelInner_self.mt hv_ne,
@@ -872,7 +870,7 @@ lemma stdClassSum_thirdExchangeKernel_productDatum {a : Type} [Fintype a]
     congr! 2
     simp [addedDatum, invariantTraceChar, ← ite_and, regroupEquiv]
     congr
-    simp [← ext_iff, Matrix.mul_apply, inclMatrix, forall_and, -sum_sum_type, Matrix.one_apply]
+    simp [← ext_iff, Matrix.mul_apply, forall_and, -sum_sum_type, Matrix.one_apply]
     tauto
   · -- the polynomials: the stacked determinants are the sum over the coordinates of
     -- `paddedMinorProd`
@@ -953,12 +951,12 @@ variable {P : Parameters} {D : Data P} {j : D.LiftIndex}
 
 /-- A good form `F` on `W_j`, as a function on `U(W_j)`, lies in `New.Rows.rapidOfLevel` for every
 level `a` divisible by `New.Data.piM`: it is automorphic of level `a` and rapidly decreasing. -/
-lemma goodForms_mem_rapidOfLevel (F : D.goodForms (D.spaceW j))
+lemma goodForm_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j))
     {a : NumberField.RingOfIntegers D.E} (ha : D.piM ∣ a) :
     (F : New.G D.E (D.signsW j) → ℂ) ∈ rapidOfLevel (D.spaceW j) a := by
   obtain ⟨⟨⟨f, hf_form⟩, hf_principal⟩, -⟩ := F
   have h_level : HasLevel f D.chosenLevel := Space.mem_levelSpace_formRep_iff.1 hf_principal
-  exact ⟨hf_form.mem_rapidFunctions D.isCuspKernel_typeKernel_paramW,
+  exact ⟨hf_form.mem_rapidAutomorphicForm D.isCuspKernel_typeKernel_paramW,
     fun k ↦ funext (h_level k (D.principalLevel_le_chosenLevel ha k.prop))⟩
 
 /-- Let `D` be admissible data, `j` a lift index, `W_j = D.spaceW j` with signs `D.signsW j`, and
@@ -1010,7 +1008,7 @@ lemma exists_choiceFn_eq_mul_kernelClassSum (i : ChoiceIndex j) :
 
 /-- For a good form `F` on `W_j`, the product of `F` with the function `choiceFn j i` on `U(W_j)`
 is automorphic of level `D.piM ^ 2` and rapidly decreasing. -/
-lemma mul_choiceFn_mem_rapidOfLevel (F : D.goodForms (D.spaceW j)) (i : ChoiceIndex j) :
+lemma mul_choiceFn_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
     (F : New.G D.E (D.signsW j) → ℂ) * choiceFn j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with data modulo `ϖ²`.
   obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum i
@@ -1018,7 +1016,7 @@ lemma mul_choiceFn_mem_rapidOfLevel (F : D.goodForms (D.spaceW j)) (i : ChoiceIn
     Rat.smul_def, Finset.mul_sum, ← mul_assoc]
   refine mul_sum_mem_rapidOfLevel fun _ ↦ mul_modKernel_mem_rapidOfLevel
     D.ideal_untwistedModulus_eq_span (fun v hv ↦ ?_)
-    (goodForms_mem_rapidOfLevel F (dvd_pow_self D.piM two_ne_zero)) _ _ _
+    (goodForm_mem_rapidOfLevel F (dvd_pow_self D.piM two_ne_zero)) _ _ _
   -- The tame part of the character of the kernels is trivial off the modulus.
   exact (D.descentPair (1 : D.Twist) j).tame_eq_one v (places_levelModulus.ge.mt hv)
 

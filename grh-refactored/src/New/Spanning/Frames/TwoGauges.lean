@@ -404,7 +404,7 @@ lemma hasMatrixSize_inv_of_mem_unipotentBelow {d : ℕ} (hj : j ≤ 𝔰.ϱ)
 /-- Let `K` be a set of isometries whose matrices have size 1, and let j ≤ ϱ. Let η w_p⁻¹ g ∈ K for
 some η ∈ R^(j), and let s ∈ R^(j) with s g ∈ K. Let `p` be a head: the inverses of the products p₀ ⋯
 p_(l-1), l ≤ j, have size 1. If s also lies in `unipotentBelow j`, then g has size 60 n² and w_p⁻¹ g
-has size 99 n², with n = `𝔰.n` = ϱ + 1. Rewritten using the three entry bounds at each index. -/
+has size 99 n², with n = `𝔰.n` = ϱ + 1. -/
 lemma hasMatrixSize_of_isHead {K : Set T.G}
     (hK : ∀ ⦃x : T.G⦄, x ∈ K → S.HasMatrixSize 1 (x : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A))
     (hj : j ≤ 𝔰.ϱ)

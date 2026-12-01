@@ -208,7 +208,7 @@ be the product of the values of `q σ` at the eigenvalues of `σ y` (`q` as in
 `f` is null (`New.Variety.IsNullHecke`) in the weight `l j + m (a - 1 + a (n - 1))`, `n` the number
 of infinite places of `E`, then `f` has trace zero on the definite forms with coefficients in
 `ξ`. -/
-lemma New.Variety.trace_definiteForms_rep_eq_zero_of_isNullHecke {E : Type} [Field E] [CMBase E]
+lemma New.Variety.trace_definiteForm_rep_eq_zero_of_isNullHecke {E : Type} [Field E] [CMBase E]
     {a : ℕ} [NeZero a] (ha : Odd a) {W : Type} [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
     {ξ : Representation ℂ (GL (Fin a) E) W} {q : (E →+* ℂ) → MvPolynomial (Fin a) ℤ}
     {l : Fin a → ℕ} {m : ℕ}
@@ -222,7 +222,7 @@ lemma New.Variety.trace_definiteForms_rep_eq_zero_of_isNullHecke {E : Type} [Fie
     (h_type : f.val ∈ fixedToEigen (levelGU (Fin a) 𝔑) (conjAtSplit w₀) J χ) {j : Fin a}
     (h_null : IsNullHecke (∑ σ : E →+* ℂ, (q σ).totalDegree + 1)
       (m * (a - 1 + a * (Core.numInfPlaces E - 1)) + l j) f) :
-    (definiteForms.rep 𝔑 ξ f).trace ℂ (definiteForms 𝔑 ξ) = 0 := by
+    (DefiniteForm.rep 𝔑 ξ f).trace ℂ (DefiniteForm 𝔑 ξ) = 0 := by
   classical
   -- The definite trace formula writes the trace as an orbit sum weighted by the `X ^ d`
   -- coefficients of the local terms, divided by `mult`. By `finsum_countTerm_marked_eq_definite`
@@ -249,10 +249,10 @@ lemma New.Variety.trace_definiteForms_rep_eq_zero_of_isNullHecke {E : Type} [Fie
     simp [d, mult]
   have h_both : ∀ ε : Prop, (countTerm ε f 1).support.Finite :=
     Prop.forall.mpr ⟨finite_support_countTerm_definite hN f 1, h_fin⟩
-  have h_trace : (definiteForms.rep 𝔑 ξ f).trace ℂ (definiteForms 𝔑 ξ) =
+  have h_trace : (DefiniteForm.rep 𝔑 ξ f).trace ℂ (DefiniteForm 𝔑 ξ) =
       ∑ᶠ c, countTerm True f w c := by
     calc _ = ∑ᶠ c, countTerm False f w c :=
-          trace_definiteForms_eq_finsum_countTerm ξ hN h_reg h_weight
+          trace_definiteForm_eq_finsum_countTerm ξ hN h_reg h_weight
       _ = _ :=
           (finsum_countTerm_marked_eq_definite hN (by simpa using ha) h_reg hχ h_type w h_both).symm
   rw [h_trace]
@@ -287,7 +287,7 @@ structure New.Variety.IsTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : 
     (ξ : Representation ℂ (GL (Fin a) E) W) (φ : GL (Fin a) (𝔸f E) → W)
     (θ : SafePlace 𝔑 → ℕ → ℂ) : Prop where
   /-- `φ` is a form on the definite frames. -/
-  mem_definiteForms : φ ∈ definiteForms 𝔑 ξ
+  mem_definiteForm : φ ∈ DefiniteForm 𝔑 ξ
   /-- `φ` is a test vector at some split places `w₀`, `w₁`, for some type `(J, χ)` at `w₀`. -/
   exists_isTestVector : ∃ (w₀ w₁ : SplitFinPlace E)
     (J : Subgroup (GL (Fin a) (LocField w₀.val))) (χ : J →* ℂ),
@@ -321,7 +321,7 @@ lemma New.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase
   -- Suppose all `b * p` are null in this weight, where the polynomial `p` in the Hecke operators
   -- fixes `φ`. For the test function `b` all positive powers of `b * p` then have trace zero, so
   -- `b * p` acts nilpotently on forms; but none of its powers kills `φ`.
-  have hφ : φ ∈ definiteForms 𝔑 ξ := h_form.mem_definiteForms
+  have hφ : φ ∈ DefiniteForm 𝔑 ξ := h_form.mem_definiteForm
   obtain ⟨w₀, w₁, J, χ, h_test⟩ := h_form.exists_isTestVector
   -- `p` is the combination `∑ c L • L` of words `L ∈ s` in the Hecke operators, with
   -- `∑ c L * θ(L) = 1` (`hc`); `h_null` says that every `b * p` is null in this weight
@@ -341,18 +341,18 @@ lemma New.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase
         IsRegularHecke ((b * p) ^ (m + 1)) ∧
         ((b * p) ^ (m + 1)).val ∈ fixedToEigen (levelGU (Fin a) 𝔑) (conjAtSplit w₀) J χ :=
     exists_test_function (Submodule.mem_inf.mp hφ).right h_test h_supp h_fix
-  have h_finite_forms : Module.Finite ℂ (definiteForms 𝔑 ξ) := finite_definiteForms ξ hN
-  have h_nilpotent : IsNilpotent (definiteForms.rep 𝔑 ξ (b * p)) := by
+  have h_finite_forms : Module.Finite ℂ (DefiniteForm 𝔑 ξ) := finite_definiteForm ξ hN
+  have h_nilpotent : IsNilpotent (DefiniteForm.rep 𝔑 ξ (b * p)) := by
     refine isNilpotent_of_trace_pow_succ_eq_zero fun k ↦ ?_
     obtain ⟨-, h_reg, h_type⟩ := hb k
     rw [← map_pow]
-    refine trace_definiteForms_rep_eq_zero_of_isNullHecke ha h_char hq hq_conj hq_other hN h_reg
+    refine trace_definiteForm_rep_eq_zero_of_isNullHecke ha h_char hq hq_conj hq_other hN h_reg
       h_test.isCuspidalType h_type
       (j := j) ?_
     rw [pow_succ, ← mul_assoc]
     exact h_null _
   obtain ⟨k, hk⟩ := h_nilpotent
-  have h_kill : definiteForms.rep 𝔑 ξ ((b * p) ^ k) ⟨φ, hφ⟩ = 0 := by
+  have h_kill : DefiniteForm.rep 𝔑 ξ ((b * p) ^ k) ⟨φ, hφ⟩ = 0 := by
     rw [map_pow, hk, LinearMap.zero_apply]
   exact (hb k).left (congrArg Subtype.val h_kill)
 

@@ -68,7 +68,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">下界の行</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L97"><code>LValueData.rowLength</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L104"><code>LValueData.rowLength</code></a></td>
 <td style="text-align: left;">組の持ち上げの「一本の行の長さ」<span class="math inline">\(\ell_\tau\)</span>。注釈に「取る微分の階数」とある</td>
 <td style="text-align: left;"><span class="math inline">\(34\)</span>（下界の <span class="math inline">\(L\)</span> 値）</td>
 </tr>
@@ -78,7 +78,7 @@
 <p>「使う宣言」の数は、前の版で数えたもので、この版では数え直していない。</p>
 <ul>
 <li><p><strong>長い行</strong>は、「高さ <span class="math inline">\(1\)</span> の列が <span class="math inline">\(a\)</span> 本あること」で、Lean で名前の付いた量である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L67"><code>longRow</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L144"><code>firstRowExcess</code></a>）。a-place にだけある。</p></li>
-<li><p><strong>短い行</strong>は、Lean では名前が無い。「行の主な長さが重さ <span class="math inline">\(w(\tau)\)</span> である、次の <span class="math inline">\(k-1\)</span> 行」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/Estimates.lean#L177"><code>rowMainLength</code></a>）、あるいは「高さ <span class="math inline">\(1\)</span> 以外の列」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>）として現れる。下界では「一本の行の長さ」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L97"><code>LValueData.rowLength</code></a>）である。「短い行」は、この文書が説明のために付けた呼び名で、Lean の注釈には出てこない。</p></li>
+<li><p><strong>短い行</strong>は、Lean では名前が無い。「行の主な長さが重さ <span class="math inline">\(w(\tau)\)</span> である、次の <span class="math inline">\(k-1\)</span> 行」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/Estimates.lean#L177"><code>rowMainLength</code></a>）、あるいは「高さ <span class="math inline">\(1\)</span> 以外の列」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/JetExponent.lean#L45"><code>lowColumns</code></a>）として現れる。下界では「一本の行の長さ」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/HeckeValues/CharacterLift.lean#L104"><code>LValueData.rowLength</code></a>）である。「短い行」は、この文書が説明のために付けた呼び名で、Lean の注釈には出てこない。</p></li>
 <li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneLift/ExchangeData.lean#L180"><code>shortRows</code></a> という名前の定義があるが、別のものである（格子の短い基底を並べた行列で、ヤング図形の行ではない）。</p></li>
 </ul>
 

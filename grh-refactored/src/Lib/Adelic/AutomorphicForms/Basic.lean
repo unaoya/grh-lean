@@ -23,10 +23,10 @@ automorphic function has rapid decay.
   (`IsBoundedMeasurable`, which follows from bounded and continuous), hence lies in L²(Γ\G).
 * `New.Space.Form`: the space of these forms, an inner product space under the Petersson product
   `New.Space.petersson`, with the action `New.Space.formRep` of G_f.
-* `New.Space.rapidFunctions`: the automorphic functions of rapid decay form a subrepresentation.
+* `New.Space.RapidAutomorphicForm`: the automorphic functions of rapid decay form a subrepresentation.
 * `New.Space.isRapid_of_isCocompact`: continuous Γ-invariant functions are rapid when Γ is
   cocompact.
-* `New.Space.IsAutomorphic.mem_rapidFunctions`: automorphic functions are rapid when all signs are
+* `New.Space.IsAutomorphic.mem_rapidAutomorphicForm`: automorphic functions are rapid when all signs are
   equal.
 
 Notions from other files:
@@ -123,8 +123,7 @@ lemma isAutomorphic_const (c : ℂ) : V.IsAutomorphic fun _ : G E s ↦ c where
 `New.Space.quotMeasure`. -/
 def petersson : ℂ := ∫ g : G E s, starRingEnd ℂ (F g) * F' g ∂V.quotMeasure
 
-/-- The supremum of the pointwise norms.
-Rewritten from `New.Space.IsForm.bounded`. -/
+/-- The supremum of the pointwise norms. -/
 noncomputable def formSupNorm {G : Type*} (f : G → ℂ) : ℝ :=
   sSup (Set.range fun g ↦ ‖f g‖)
 
@@ -376,8 +375,7 @@ theorem exists_mul_height_pow_le (hK : IsCompact K) (C : ℝ) :
 
 /-! ### Rapidly decaying functions -/
 
-/-- A rapidly decreasing function is bounded by the supremum of its pointwise norms.
-Rewritten from `New.Space.IsRapid.bounded`. -/
+/-- A rapidly decreasing function is bounded by the supremum of its pointwise norms. -/
 lemma IsRapid.norm_le_formSupNorm (hF : V.IsRapid F) (g : G E s) : ‖F g‖ ≤ formSupNorm F :=
   norm_le_formSupNorm_of_bounded (by simpa using hF 0) g
 
@@ -439,7 +437,7 @@ theorem IsRapid.smul_add_smul {F' : G E s → ℂ} (hF : V.IsRapid F) (hF' : V.I
 
 /-- The automorphic functions of rapid decay for `V`, as a subrepresentation of the functions on G
 under right translation by G_f. -/
-noncomputable def rapidFunctions : Subrepresentation (finRightRep E s) where
+noncomputable def RapidAutomorphicForm : Subrepresentation (finRightRep E s) where
   toSubmodule :=
     Submodule.ofLinearComb {F : G E s → ℂ | V.IsAutomorphic F ∧ V.IsRapid F}
       ⟨0, V.isAutomorphic_const 0, fun B ↦ ⟨0, by simp⟩⟩
@@ -449,7 +447,7 @@ noncomputable def rapidFunctions : Subrepresentation (finRightRep E s) where
     ⟨hF_aut.comp_mul_right (1, a), hF_rapid.comp_mul_right⟩
 
 /-- The complex conjugate of a rapidly decaying automorphic function is one as well. -/
-theorem star_mem_rapidFunctions (hF : F ∈ V.rapidFunctions) : star F ∈ V.rapidFunctions := by
+theorem star_mem_rapidAutomorphicForm (hF : F ∈ V.RapidAutomorphicForm) : star F ∈ V.RapidAutomorphicForm := by
   obtain ⟨hF_aut, hF_rapid⟩ := hF
   exact ⟨hF_aut.conj, fun B ↦ by simpa only [Pi.star_apply, norm_star] using hF_rapid B⟩
 
@@ -485,9 +483,9 @@ lemma isRapid_of_isCocompact (hF : Continuous F) (h_inv : V.Γ.FixesLeft F)
 
 /-- On a definite space (all signs `s i` are equal) every automorphic function F (continuous, left
 Γ-invariant, with a level) has rapid decay (|F|·ht^B is bounded for every B), so it lies in
-`rapidFunctions`. -/
-lemma IsAutomorphic.mem_rapidFunctions (hF : V.IsAutomorphic F)
-    (h_definite : ∀ i j : n, s i = s j) : F ∈ V.rapidFunctions :=
+`RapidAutomorphicForm`. -/
+lemma IsAutomorphic.mem_rapidAutomorphicForm (hF : V.IsAutomorphic F)
+    (h_definite : ∀ i j : n, s i = s j) : F ∈ V.RapidAutomorphicForm :=
   ⟨hF, isRapid_of_isCocompact hF.continuous hF.rat_mul (V.isCocompact_of_definite h_definite)⟩
 
 end New.Space

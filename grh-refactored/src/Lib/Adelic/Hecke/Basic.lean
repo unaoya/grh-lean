@@ -116,7 +116,7 @@ lemma map_mem_levelSpace_of_commute {χ : K →* A} {v : W} {a : W →ₗ[A] W}
 lemma mem_classAut {g γ : G} : γ ∈ classAut Γ K g ↔ γ ∈ Γ ∧ g⁻¹ * γ * g ∈ K := by simp [classAut]
 
 /-- Recover the right factor from the supplied left factor and the representative of the
-double coset. Rewritten from `New.exists_eq_map_mul_rep_mul`. -/
+double coset. -/
 def doubleCosetRightFactor (e : Δ →* G) (K : Subgroup G)
     (r : DoubleCoset.Quotient (e.range : Set G) K → G) (g : G) (γ : Δ) : G :=
   (e γ * r (DoubleCoset.mk e.range K g))⁻¹ * g

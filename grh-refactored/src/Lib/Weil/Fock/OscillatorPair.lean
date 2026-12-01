@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+public import Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives
 public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.Cohomology.Etale.Basic
 public import Lib.Adelic.Unitary.Kronecker
@@ -552,7 +552,7 @@ lemma oscillatorRep_detTwist_inr (γ γ' : ℤ) :
     · simpa [coe_pairHom] using hz_pos.kronecker (PosDef.one (n := C))
     · simp [coe_pairHom, one_apply_ne hij]
     · rintro ⟨a, c⟩ ⟨b, -⟩ rfl h_sign
-      exact hP a b c (by simpa [pairSign] using h_sign)
+      exact hP a b c (by simpa using h_sign)
 
 /-- For finite R, C with signs ε, ε′, let U(ε′) act on R × C matrices by x ↦ xg⁻¹ (`pairHom ε ε'` at
 (g, 1)). On the Fock space with sign ε_r ε′_c at the entry (r, c), the representation
@@ -585,7 +585,7 @@ lemma oscillatorRep_detTwist_inl (γ γ' : ℤ) :
     · simpa [coe_pairHom] using (PosDef.one (n := R)).kronecker hz_pos.inv.transpose
     · simp [coe_pairHom, one_apply_ne hij]
     · rintro ⟨r, a⟩ ⟨-, b⟩ rfl h_sign
-      exact hP a b r (by simpa [pairSign] using h_sign)
+      exact hP a b r (by simpa using h_sign)
 
 /-- For finite R, C with signs ε, ε′, consider the Fock space of R × C matrices, with sign ε_r ε′_c
 at the entry (r, c). The representations h ↦ (det h)^γ ω(x ↦ hx) of U(ε) and g ↦ (det g)^γ′

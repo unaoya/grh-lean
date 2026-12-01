@@ -305,7 +305,7 @@ lemma New.GaloisRep.Attached.isLabelledAt_one {ℓ : ℕ} [ThePrime ℓ] [PadicI
     {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type} [Field K]
     [Algebra (ResField w) K] {T : MulChar K ℂ} [IsFaithfulMulChar K T] {s d : ℕ}
     {c : (ResField w)[X]} {χ : Fin s → MulChar (ResField w) ℂ} {t : Fin s → ℕ} [WeilData E]
-    (hf : f ∈ (stdSpace E n).forms κ) (he : IsEigenform f P) (hr : Attached P r)
+    (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (he : IsEigenform f P) (hr : Attached P r)
     (hA : IsPlaceOver A w) (h_prod_label : HasProductLabel f hw T d c χ t)
     (h_roots : ∀ x : K, aeval x c = 0 → x ^ (w.q ^ 1 - 1) = 1) :
     IsLabelledAt A T 1
@@ -426,7 +426,7 @@ lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {ℓ : ℕ} [ThePri
     {r : GalRep ℓ E n} {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type}
     [Field K] [Algebra (ResField w) K] {T : MulChar K ℂ} [IsFaithfulMulChar K T] {s d g : ℕ}
     {c : (ResField w)[X]} {χ : Fin s → MulChar (ResField w) ℂ} {t : Fin s → ℕ} [WeilData E]
-    (hf : f ∈ (stdSpace E n).forms κ) (he : IsEigenform f P) (hr : Attached P r)
+    (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (he : IsEigenform f P) (hr : Attached P r)
     (hA : IsPlaceOver A w) (h_prod_label : HasProductLabel f hw T d c χ t)
     (h_roots : ∀ x : K, aeval x c = 0 → x ^ (w.q ^ g - 1) = 1) :
     IsLabelledAt A T g
@@ -508,7 +508,7 @@ lemma New.GaloisRep.Attached.isLabelledAt {ℓ : ℕ} [ThePrime ℓ] [PadicIso �
     {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type} [Field K]
     [Algebra (ResField w) K] {T : MulChar K ℂ} [IsFaithfulMulChar K T] {s d : ℕ}
     {c : (ResField w)[X]} {χ : Fin s → MulChar (ResField w) ℂ} {t : Fin s → ℕ} [WeilData E]
-    (hf : f ∈ (stdSpace E n).forms κ) (he : IsEigenform f P) (hr : Attached P r)
+    (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (he : IsEigenform f P) (hr : Attached P r)
     (h_prod_label : HasProductLabel f hw T d c χ t) (hA : IsPlaceOver A w) :
     IsFiniteTypeAt r A ∧
     HasJumpsAt r A (jumps κ (Fintype.card n)) ∧

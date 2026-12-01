@@ -6,7 +6,7 @@ public import New.Reduction.Lattices.TwistedLattice
 /-!
 # The target forms as a twisted lattice
 
-The target forms `D.targetForms` have no evident integral structure, so a target form is called
+The target forms `D.TargetForm` have no evident integral structure, so a target form is called
 integral if its lifts are. The maps `Θ_ϑ`, with the inner products, conjugates and integrality of
 algebraic forms, make the target a twisted lattice (`New.Data.targetLattice`). Its twists are the
 `m`-fold twists `ϑ`, and `ϑ` is allowed at `l` if the norm of its modulus is prime to `l`. The file
@@ -14,14 +14,14 @@ identifies the integral vectors, the conjugate norms and the volumes of this lat
 
 Notions from other files:
 * `New.TwistedLattice`: maps `Θ_ϑ` from a space to inner product spaces with integral structures.
-* `New.Data.targetForms`: the target forms, the good forms on the space `Y_0`.
+* `New.Data.TargetForm`: the target forms, the good forms on the space `Y_0`.
 * `New.Data.TameChar`: an automorphic character `ϑ` of `U(1)` of weight `0` whose tame part is
   supported on a finite set `Q` of places, its modulus.
 * `New.Data.MFoldTwist`: a twist `ϑ` whose tame part `ψ` has `ψ_w^n ≠ 1` for `w ∈ Q`, `1 ≤ n ≤ m`.
 * `New.Data.Θ`: the chain of `m` lifts with twist `ϑ`, from the target forms to forms on `Y_m`.
 * `New.Data.lastResidueLevel`: the group of reductions that cuts out the level of the forms on
   `Y_m`.
-* `New.LevelPlaces.LevelForm.integralForms`: the forms integral at an embedding `ℂ → ℂ_l`.
+* `New.LevelPlaces.LevelForm.IntegralForm`: the forms integral at an embedding `ℂ → ℂ_l`.
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ lemma classAut_lastResidueLevel_eq_bot (ϑ : D.TameChar) (g : Gf D.E (D.Y D.m)) 
   exact D.classAut_eq_bot_of_le_chosenLevel (levelOf_lastResidueLevel_le_chosenLevel ϑ) h_card g
 
 variable (D) in
-/-- The target forms `D.targetForms` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:
+/-- The target forms `D.TargetForm` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:
 twists whose tame part `ψ` has `ψ_w^n ≠ 1` for `1 ≤ n ≤ m` and `w` in its modulus, a finite set `Q`
 of places. The map at `ϑ` is the chain of lifts `Θ_ϑ` to the forms on `Y_m` with the level and
 character of `ϑ` and the weight given by the column counts `D.columnsY` and the last entries
@@ -65,15 +65,15 @@ character of `ϑ` and the weight given by the column counts `D.columnsY` and the
 `l` if the norm `ϑ.normQ` of its modulus is prime to `l`. The coordinates of a form for the
 trivial twist are those of its values at representatives of the classes, in the standard basis of
 the Weyl module. -/
-def targetLattice : TwistedLattice D.targetForms D.MFoldTwist where
+def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist where
   Space (ϑ : D.MFoldTwist) := (D.levelPlaces ϑ.toTameChar).LevelForm (lastResidueLevel ϑ.toTameChar)
     (lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m)
   lift := D.Θ
   IsAllowed (l : ℕ) (ϑ : D.MFoldTwist) := l.Coprime ϑ.normQ
-  lattice (_ : D.MFoldTwist) (ι : PrimePadicIso) := integralForms ι.place
+  lattice (_ : D.MFoldTwist) (ι : PrimePadicIso) := IntegralForm ι.place
   norm_inner_le_one {ϑ} ι _ φ hφ φ' hφ' := by
     -- The place of `ῑ` is that of `ι` composed with complex conjugation.
-    have hφ_conj : φ ∈ integralForms ⟨ι.place.ιₚ.comp (starRingEnd ℂ)⟩ := hφ
+    have hφ_conj : φ ∈ IntegralForm ⟨ι.place.ιₚ.comp (starRingEnd ℂ)⟩ := hφ
     have h_card (g : Gf D.E (D.Y D.m)) : Nat.card (classAut stdRatPoints
         (levelOf (D.levelPlaces ϑ.toTameChar).placeAt (lastResidueLevel ϑ.toTameChar)) g) ∣ 1 := by
       rw [classAut_lastResidueLevel_eq_bot, Subgroup.card_bot]
@@ -91,9 +91,9 @@ principal level at the chosen places, in the image of the idempotent `D.e₀`. L
 where `l = ι.prime`, and let `ι.place` be the embedding `ℂ → ℂ_l` that it gives. Then `y` is an
 integral vector of the twisted lattice at `ι` if and only if `Θ_ϑ y` is integral at `ι.place` for
 every `ϑ` with `ϑ.normQ` prime to `l`. -/
-lemma mem_integralVectors_targetLattice {ι : PrimePadicIso} {y : D.targetForms} :
+lemma mem_integralVectors_targetLattice {ι : PrimePadicIso} {y : D.TargetForm} :
     y ∈ D.targetLattice.integralVectors ι ↔
-      ∀ ϑ : D.MFoldTwist, Nat.Coprime ι.prime ϑ.normQ → D.Θ ϑ y ∈ integralForms ι.place :=
+      ∀ ϑ : D.MFoldTwist, Nat.Coprime ι.prime ϑ.normQ → D.Θ ϑ y ∈ IntegralForm ι.place :=
   TwistedLattice.mem_integralVectors
 
 /-- Let `y` be a target form, `σ ∈ Aut ℂ`, and `φ = Θ₁ y` the lift of `y` to an algebraic form on
@@ -103,7 +103,7 @@ representatives of the classes `c ∈ Γ\G_f/K`. The left side is the sum over `
 of the vectors `σ(φ(g_c))` for the Gram matrix of the Weyl module. The right side `‖φ‖²_σ` is the
 same sum with the term at `c` divided by `#(Γ ∩ g_c K g_c⁻¹)`. They agree since these stabilisers
 are trivial. -/
-lemma normSqAt_targetLattice (y : D.targetForms) (σ : ℂ ≃+* ℂ) :
+lemma normSqAt_targetLattice (y : D.TargetForm) (σ : ℂ ≃+* ℂ) :
     D.targetLattice.normSqAt y σ = (D.Θ 1 y).normSqAt σ :=
   (normSqAt_eq_re_valueCoord (classAut_lastResidueLevel_eq_bot _) σ (D.Θ 1 y)).symm
 
@@ -113,11 +113,11 @@ lemma volume_targetLattice (ϑ : D.MFoldTwist) : D.targetLattice.volume ϑ = D.c
   rfl
 
 /-- For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms
-`D.targetForms`. -/
+`D.TargetForm`. -/
 lemma injective_lift_targetLattice (ϑ : D.MFoldTwist) :
     Function.Injective (D.targetLattice.lift ϑ) := by
-  change Function.Injective (D.lowerChainAtLevel ϑ ∘ D.targetForms.subtype)
-  exact (D.lowerChainAtLevel_injective ϑ).comp D.targetForms.injective_subtype
+  change Function.Injective (D.lowerChainAtLevel ϑ ∘ D.TargetForm.subtype)
+  exact (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
 
 end New.Data
 

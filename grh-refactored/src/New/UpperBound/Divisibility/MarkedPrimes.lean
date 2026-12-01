@@ -76,8 +76,8 @@ structure IsFullMark extends D.IsMarked Λ where
   mem_or_star_mem : ∀ τ ∈ D.aPlaces, inducedPlace τ ∈ Λ ∨ star (inducedPlace τ) ∈ Λ
 
 /-- The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. -/
-abbrev integralSourceForms : Submodule embValRing D.SourceForm :=
-  (integralFormsAt D.SourceForm 1).comap (D.SourceForm.subtype.restrictScalars embValRing)
+abbrev IntegralSourceForm : Submodule embValRing D.SourceForm :=
+  (IntegralFormAt D.SourceForm 1).comap (D.SourceForm.subtype.restrictScalars embValRing)
 
 open scoped Classical in
 /-- The places inducing a prime of `Λ`: the infinite places of `E` whose induced prime above `p`

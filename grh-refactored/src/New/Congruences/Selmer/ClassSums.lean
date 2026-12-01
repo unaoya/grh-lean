@@ -159,8 +159,7 @@ lemma hasWeight_mul_upsilonU1 (p : D.CriticalPair) (ϑ : D.TameChar) :
   have h_one_le (τ : D.Φ) : 1 ≤ p.negWeight τ := p.z_mem.1.trans (p.le_negWeight τ)
   exact ((p.hasWeight.mul ϑ.hasWeight).mul_upsilonU1_pow 1).of_weight_eq (by grind [add_zero])
 
-/-- Compute the period comparison constant at the trivial twist.
-Rewritten from `New.Data.CriticalPair.exists_mul_norm_sq_detPeriod_eq`. -/
+/-- Compute the period comparison constant at the trivial twist. -/
 noncomputable def detPeriodComparisonConstant (p : D.CriticalPair) : ℝ :=
   let ϑ : D.Twist := 1
   Exchange.lValueProd ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
@@ -177,8 +176,7 @@ modulus `D.twistModulus ϑ 2` and the product of the tame parts of `ν` and `ϑ`
 is the restriction to the norm-one ideles of the fixed splitting Hecke character. With
 `C = detPeriodComparisonConstant p` computed at the trivial twist, `Λ ≠ 0`, `C ≠ 0` and `C * ‖Λ‖ ^ 2` is
 `Exchange.lValueProd`: the norms of the places in `S = {w | D.IsChosen w} ∪ Q` multiplied together,
-times `|L(1, (ν ϑ)⁻¹)| ^ 2` without the Euler factors at `S` and its conjugate.
-Rewritten from `New.Data.CriticalPair.exists_mul_norm_sq_detPeriod_eq`. -/
+times `|L(1, (ν ϑ)⁻¹)| ^ 2` without the Euler factors at `S` and its conjugate. -/
 lemma detPeriodComparisonConstant_spec {p : D.CriticalPair} (h_ram : p.IsRamified) :
     let C := detPeriodComparisonConstant p
     ∀ ϑ : D.Twist,
@@ -244,8 +242,7 @@ lemma detPeriod_mul_upsilonU1_insert {p : D.CriticalPair} {ϑ ϑ' : D.TameChar} 
   simpa [hχ, hψ] using
     detPeriod_insert (n := Fin 2) (h := hasWeight_mul_upsilonU1 p ϑ') h_off v h_notMem h_places
 
-/-- The rank-two kernel scale clearing the determinant period denominators.
-Rewritten using the degree of the product of determinant powers. -/
+/-- The rank-two kernel scale clearing the determinant period denominators. -/
 noncomputable def detPeriodScale (p : D.CriticalPair) : ℂ :=
   modKernelScale (Fin 2) (Fin 2) D ((∑ τ : D.Φ, (p.negWeight τ - 1)) * 2)
 
@@ -256,8 +253,7 @@ the modulus of every tame character `ϑ`: on the characters `ϑ'` with `ϑ'.Q = 
 prime not dividing the norm of `ϑ.Q`. Here `Λ ϑ'` is the period `detPeriod` of `ν ϑ' υ` on the
 rank-two unitary group, a sum over classes at the standard level, in weight `c - 1`, with tame part
 that of `ν ϑ'` and modulus `D.twistModulus ϑ' 2`, the chosen places to the exponent `2` times
-`ϑ'.Q`.
-Rewritten using `modKernelScale_spec`. -/
+`ϑ'.Q`. -/
 lemma detPeriodScale_spec (p : D.CriticalPair) :
     let N := detPeriodScale p
     N ≠ 0 ∧ ∀ ϑ : D.TameChar, ϑ.IsIntegralMeasure fun ϑ' : D.TameChar ↦
@@ -330,8 +326,7 @@ lemma detPeriodScale_spec (p : D.CriticalPair) :
     division_def, ↓finsum_eq_sum_of_fintype]
   ac_rfl
 
-/-- The squared norm of the scaled determinant period at a tame character.
-Rewritten to exhibit the measure used at the first critical point. -/
+/-- The squared norm of the scaled determinant period at a tame character. -/
 noncomputable def detPeriodMeasure (p : D.CriticalPair) (ϑ : D.TameChar) : ℂ :=
   ‖D.chosenGroupOrder * detPeriodScale p *
     detPeriod (Fin 2) (p.character * ϑ.toAutChar * upsilonU1 ^ 1)
@@ -345,7 +340,7 @@ at the trivial character; at each modulus it is evaluation on finitely many poin
 integral away from that modulus (an integral measure); adding a place of norm `q` multiplies it by
 the inverse Euler factors with denominators `q ^ 0` and `q ^ 1`; and at a twist `ϑ` it is
 `F 1 * normQ ϑ * r ^ 2`, where `r = p.ratio ϑ` is the ratio of the absolute values of the twisted
-and untwisted `L`-values at `1`. Rewritten for the explicit determinant period measure. -/
+and untwisted `L`-values at `1`. -/
 theorem isTwistMeasure_detPeriodMeasure {p : D.CriticalPair} (h_ram : p.IsRamified)
     (hz : p.z = 1) :
     p.IsTwistMeasure {0, 1} 1 (detPeriodMeasure p) := by
@@ -372,7 +367,7 @@ theorem isTwistMeasure_detPeriodMeasure {p : D.CriticalPair} (h_ram : p.IsRamifi
         ((p.character * ϑ.toAutChar * upsilonU1 ^ 1).frobValue (Fin 2) v)⁻¹ * Λ ϑ :=
       detPeriod_mul_upsilonU1_insert hv hQ hχ hψ
     simp [h_period, ↓← mul_conj', AutChar.frobValue, AutChar.spaceChar, ← ofReal_pow,
-      prod_range, inv_eq_conj, prod_mul_distrib]
+      prod_range, inv_eq_conj, prod_mul_distrib, -HeckeChar.atUniformizer_apply]
     ring
   · -- Compare `Λ_twist` at `ϑ` and at `1`: the two values of `lValueProd` differ by the factor
     -- in `lValueProd_eq_mul_prod_ratio_sq`, and `C ≠ 0` cancels.
@@ -394,8 +389,8 @@ theorem isTwistMeasure_detPeriodMeasure {p : D.CriticalPair} (h_ram : p.IsRamifi
     simp only [norm_mul, mul_pow, ofReal_mul, pow_one, h_sq]
     ring
 
-/-- The interpolating measure at a critical pair. Rewritten by using the
-algebraic part at higher critical points and the scaled period at the first point. -/
+/-- The interpolating measure at a critical pair.
+For `1 < p.z` it is `integralAlgebraicPart`. At `p.z = 1` it is `detPeriodMeasure p`. -/
 noncomputable def criticalTwistMeasure (p : D.CriticalPair) : D.TameChar → ℂ :=
   if h : 1 < p.z then integralAlgebraicPart (show p.HasLiftRank (Fin (2 * p.z)) from ⟨card_fin _, h⟩)
   else detPeriodMeasure p
@@ -410,7 +405,7 @@ and at a twist `ϑ` it is `F 1 * normQ ϑ ^ m * r ^ (m + 1)`, where `r = p.ratio
 twisted and untwisted `L`-values at `z` in absolute value. For `z ≥ 2`, which is what
 `HasLiftRank` asks besides `2 z` indices, `I = {z}`, `m = 0` and `F` is `integralAlgebraicPart`, an
 integral multiple of the algebraic part of the `L`-value. For `z = 1`, `I = {0, 1}` and `m = 1`, so
-that the square of the ratio occurs. Rewritten for the measure defined by cases on the critical point. -/
+that the square of the ratio occurs. -/
 theorem criticalTwistMeasure_spec {p : D.CriticalPair} (h_ram : p.IsRamified) :
     let F := criticalTwistMeasure p
     (∀ H : p.HasLiftRank (Fin (2 * p.z)), F = integralAlgebraicPart H) ∧

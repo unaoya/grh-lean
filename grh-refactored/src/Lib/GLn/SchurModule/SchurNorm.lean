@@ -86,7 +86,7 @@ lemma GL.schur_conjTranspose_weylGram_schur (hF : FitsRanks n n' κ)
     have h_det (τ : Φ) : ((z τ)ᵀ * w' τ).det = ((w' τ)ᵀ * z τ).det := by
       rw [← det_transpose, transpose_mul, transpose_transpose]
     simp [D, rowSubst_rowSubst, h_det]
-  -- Rewritten by `vecMul_schur_eq_iff` and `nablaCombination_weylGramOver_mulVec`, the two sides
+  -- Using `vecMul_schur_eq_iff` and `nablaCombination_weylGramOver_mulVec`, the two sides
   -- applied to `ξ` are the two sides of `h_sub` (with `rowSubst` of the product split).
   simpa [conjTranspose, hF, transpose_map, vecMul_schur_eq_iff,
     nablaCombination_weylGramOver_mulVec, ← mulVec_mulVec, mulVec_transpose, smul_mulVec] using
@@ -337,7 +337,7 @@ lemma gramForm_conjWeylRep {κ : T → ℕ → ℕ} {e : T → ℤ} (x : T → U
   -- `conjWeylRep` acts through the entrywise conjugates `g τ` of the `x τ`, again unitary.
   let g (τ : T) : Matrix n n ℂ := (x τ : Matrix n n ℂ).map conj
   have h_unitary (τ : T) : (g τ)ᴴ * g τ = 1 := by
-    simpa [U.map, g] using mem_U.mp (U.map conj (by simp) rfl (x τ)).prop
+    simpa [g] using mem_U.mp (U.map conj (by simp) rfl (x τ)).prop
   have h_det (τ : T) : (g τ).det * conj (g τ).det = 1 := by
     simpa [mul_comm] using congrArg det (h_unitary τ)
   have h_rep (ζ : WeylIndex n κ → ℂ) :

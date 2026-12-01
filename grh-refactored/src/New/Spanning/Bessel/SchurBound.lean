@@ -68,8 +68,7 @@ lemma norm_frame_conj_single (i j : 𝔰.BesselIndex) :
     norm_mem_unitary_mul _ (Unitary.star_mem p.mem_unitary)]
   simp [l2_opNorm_single]
 
-/-- Apply the conjugated matrix units of a word to the discrete-series generator.
-Rewritten from `New.exists_mem_filtration_smear_word`. -/
+/-- Apply the conjugated matrix units of a word to the discrete-series generator. -/
 noncomputable def smearWordVector (l : HCParam ε) : List (𝔰.BesselIndex × 𝔰.BesselIndex) → l.DsModule
   | [] => l.dsGenerator
   | q :: w => l.dsAction (p.matrix⁻¹.val * .single q.1 q.2 1 * p.matrix) (smearWordVector l w)
@@ -80,8 +79,7 @@ the generator of `U(𝔤) c_λ = l.DsModule`. Let `w` be a word of length `s` in
 acting through `adTwist p.matrix⁻¹`. The convolution of `c_λ` with the derivative of `β` along `w`
 is a vector `x` of step `s` of the filtration of `U(𝔤) c_λ`, with
 `‖x‖ ≤ ((r + 1) ^ 4 (L + r + 1 + s)) ^ s`. Here `r = 𝔰.r` is the size of the matrices, and `‖x‖` is
-the `L²` norm of `x` times the square root of the formal degree.
-Rewritten from `New.exists_mem_filtration_smear_word`. -/
+the `L²` norm of `x` times the square root of the formal degree. -/
 lemma smearWordVector_spec (h_gap : l.HasLargeGap A)
     (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) {β : Bumps ε}
     (hβ : (smear l.dsCoeffSmooth.val) β = (l.dsGenerator : USign ε → ℂ))
@@ -161,8 +159,7 @@ lemma HCParam.HasLargeGap.norm_sq_eq_formalDegree_mul_integral (h_gap : l.HasLar
   simpa [Complex.mul_conj', ← Complex.ofReal_pow, integral_complex_ofReal] using
     congrArg Complex.re h_inner
 
-/-- The kernel given by the discrete-series vector obtained from a word of matrix units.
-Rewritten from `New.exists_derivative_kernels`. -/
+/-- The kernel given by the discrete-series vector obtained from a word of matrix units. -/
 noncomputable def derivativeKernel (l : HCParam ε) (w : List (𝔰.BesselIndex × 𝔰.BesselIndex))
     (g : 𝔰.G₁) : ℂ :=
   l.formalDegree * (smearWordVector (p := p) l w : USign ε → ℂ) (frameEquiv g)
@@ -175,8 +172,7 @@ belongs an integrable kernel `X w`, with `X [] = deg · c_λ` and `X [] * X w = 
 length `s` the number `‖X w‖₂ ^ 2 / deg` is at most `((r + 1) ^ 4 (L + r + 1 + s)) ^ (2 s)`. For
 every bounded measurable `F` with `F * X [] = F` the functions `F * X w` are the right derivatives
 of `F`: along a curve `γ` with `γ' t = γ t · Z`, the derivative of `F * X w` at `t` is
-`∑ Z a b • (F * X ((a, b) :: w)) (γ t)`.
-Rewritten from `New.exists_derivative_kernels`. -/
+`∑ Z a b • (F * X ((a, b) :: w)) (γ t)`. -/
 theorem derivativeKernel_spec (h_gap : l.HasLargeGap A)
     (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) :
     let X := derivativeKernel (p := p) l

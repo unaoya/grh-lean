@@ -183,7 +183,7 @@ def eulerPairPolynomial {α c : PadicAlgCl ℓ} (hα : ‖α‖ = 1) (hc : ‖c�
 
 /-- Let `α` and `c` be `ℓ`-adic units. There is an integral polynomial `R` whose Gauss valuation of
 radius `ρ` is at most `2 ρ`, with `R(ζ - 1) = ζ (1 - α ζ c) (1 - (α ζ)⁻¹ c)` for all integral
-`ζ ≠ 0`. It is the product of `1 - α c (1 + X)` and `1 + X - α⁻¹ c`. Rewritten with the explicit polynomial. -/
+`ζ ≠ 0`. It is the product of `1 - α c (1 + X)` and `1 + X - α⁻¹ c`. -/
 lemma eulerPairPolynomial_spec (ρ : ℚ≥0) {α c : PadicAlgCl ℓ} (hα : ‖α‖ = 1)
     (hc : ‖c‖ = 1) :
     gaussVal ρ (eulerPairPolynomial hα hc) ≤ 2 * (ρ : ℝ≥0) ∧
@@ -205,7 +205,7 @@ lemma eulerPairPolynomial_spec (ρ : ℚ≥0) {α c : PadicAlgCl ℓ} (hα : ‖
       _ = ζ * ((1 - α * ζ * c) * (1 - (α * ζ)⁻¹ * c)) := by field_simp
 
 /-- The integral Euler polynomial for a list of exponents, obtained by multiplying their
-quadratic factors. Rewritten as a recursion independent of the Gauss radius. -/
+quadratic factors. -/
 def eulerPolynomial {α : PadicAlgCl ℓ} (hα : ‖α‖ = 1) {q : ℕ} (hq : ‖(q : PadicAlgCl ℓ)‖ = 1) :
     List ℤ → (intQpBar ℓ)[X]
   | [] => 1
@@ -215,7 +215,7 @@ def eulerPolynomial {α : PadicAlgCl ℓ} (hα : ‖α‖ = 1) {q : ℕ} (hq : �
 /-- Let `α` and `q` be `ℓ`-adic units and `r` the length of the list `exps`. There is an integral
 polynomial `R` whose Gauss valuation of radius `ρ` is at most `2 r ρ`, with `R(ζ - 1) = ζ ^ r ∏_e
 ∏_± (1 - (α ζ) ^ (±1) q ^ (-e))` for all integral `ζ ≠ 0`. The double product, over `e ∈ exps`, is
-`eulerFactor exps (α ζ) q`. Rewritten for the recursive polynomial. -/
+`eulerFactor exps (α ζ) q`. -/
 lemma eulerPolynomial_spec (ρ : ℚ≥0) (exps : List ℤ) {α : PadicAlgCl ℓ} (hα : ‖α‖ = 1)
     {q : ℕ} (hq : ‖(q : PadicAlgCl ℓ)‖ = 1) :
     gaussVal ρ (eulerPolynomial hα hq exps) ≤ exps.length * (2 * (ρ : ℝ≥0)) ∧
@@ -269,8 +269,7 @@ lemma le_ellVal_one_add_pow_sub_one {ρ : ℚ≥0} (hρ : ρ ≤ 1) {y : intQpBa
     _ ≤ ellVal ((1 + y) ^ ℓ ^ N - 1).val :=
       dvd_iff_ellVal_le.1 (Dvd.intro _ (geom_sum_mul (1 + y) (ℓ ^ N)))
 
-/-- A point that is generic for the comparison polynomial also gives the desired bound.
-Rewritten from `New.Selmer.exists_ellVal_eval_le_gaussVal`. -/
+/-- A point that is generic for the comparison polynomial also gives the desired bound. -/
 lemma ellVal_eval_le_gaussVal_of_generic {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : ℕ} {P R : (intQpBar ℓ)[X]}
     (h_congr : (1 + X) ^ ℓ ^ N - 1 ∣ (1 + X) ^ j * P - R) (hR : gaussVal ρ R < N * (ρ : ℝ≥0))
     {y : intQpBar ℓ} (hy : (ρ : ℝ≥0) ≤ ellVal (y : PadicAlgCl ℓ))
@@ -441,8 +440,8 @@ open scoped Classical in
 The polynomials `P(X, 0)` and `R₀(X)` are the values of `(1 + X) ^ h₀` (`lineChar`) at `Θ_J` and
 `Θ_{P₀}`, where `h₀ = (x P₀).1.character`, and `j₀ = #(J \ {P₀}) * r` with `r` the length of
 `Y.exponents`. The polynomial `R` collects the Euler factors at the primes other than `P₀`, and its
-Gauss valuation of radius `ρ` is at most `2 j₀ ρ`. Rewritten by finite induction on the
-primes for the explicit product `lineEulerPolynomial`. -/
+Gauss valuation of radius `ρ` is at most `2 j₀ ρ`.
+This product is `lineEulerPolynomial`. -/
 lemma congruence_lineChar_element (h_tied : IsTiedPrimes ℓ S₀ U W N P₀ J x) (hN : N ≠ 0)
     (ρ : ℚ≥0) :
     gaussVal ρ (Y.lineEulerPolynomial h_tied hN) ≤ #(J.erase P₀) * (Y.exponents.length * (2 * (ρ : ℝ≥0))) ∧
@@ -531,8 +530,7 @@ of the group rings of class groups `Cl_Q` with a norm relation, a character `ϑ 
 `r` integers (`Y.exponents`); `β = v(1(Θ_∅)) + 2 r v(ϑ(g₀) - 1)`, with `v = ellVal`. Suppose
 `ϑ(φ_{P₀}) ≡ ϑ(g₀)` modulo `ℓ ^ M`, `β + 1 < M ≤ N ρ`, and a natural number `s₀ ≥ 1` satisfies
 `2 r #J ≤ s₀` and `s₀ ρ < 1`. Then `v(P(y)) ≤ β + s₀ ρ` at some point `y` whose coordinates have
-valuation at least `ρ`.
-Rewritten using the product of the local Euler polynomials. -/
+valuation at least `ρ`. -/
 theorem exists_point_ellVal_universalChar_le (h_tied : IsTiedPrimes ℓ S₀ U W N P₀ J x)
     {M s₀ : ℕ} {ρ : ℚ≥0} (hM : Y.β + 1 < M)
     (h_frob : (M : ℝ≥0∞) ≤ ellVal (Y.twistChar (x P₀).1.frob - Y.twistChar g₀ : PadicAlgCl ℓ))

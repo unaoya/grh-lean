@@ -161,6 +161,18 @@ def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i
 def gridKernel (z : Bool) (i j : ℕ) : Bool → GInf D.E (D.gridSigns z 0 i j) → ℂ :=
   kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
 
+/-- The representation on the first column of grid `Y) is the representation on `Y_j`. -/
+lemma gridFormRep_false_zero (D : Data P) (j : ℕ) :
+    (D.gridSpace 0 false 0 j).formRep (D.gridKernel false 0 j false) =
+      (D.spaceY j).formRep (typeKernel (D.paramY j) (D.signsY j)) := rfl
+
+/-- At `Y₀`, the chosen level for the grid is the principal form space. -/
+lemma principalForm_spaceY_zero (D : Data P) :
+    D.PrincipalForm (D.spaceY 0) =
+      levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) D.chosenLevel :=
+  (D.principalForm_eq_levelSpace (D.spaceY 0)).trans
+    (congrArg (fun π ↦ levelSpace π D.chosenLevel) (D.gridFormRep_false_zero 0).symm)
+
 /-- The forms of the kernel `gridKernel` at `true` at a node, that is of the parameter `-gridParam`:
 conjugate forms in grid `Y`, and forms in grid `Ỹ`, whose `gridParam` carries the opposite sign. -/
 abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.gridKernel z a b true)
@@ -206,7 +218,7 @@ abbrev levelIndex (z : Bool) (a b : ℕ) : ℂ := ((nodeLevel ϑ (z, a, b)).inde
 
 /-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
 `(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
-abbrev gridLevelForms (i : ℕ) :
+abbrev GridLevelForm (i : ℕ) :
     Submodule ℂ (Form (E := D.E) (gridSpace 0 true 0 i) (gridKernel true 0 i true)) :=
   levelSpace ((D.gridSpace 0 true 0 i).formRep (D.gridKernel true 0 i true))
     (principalLevel (D.GridIndex true 0 i) D.gridLevelGen)
@@ -276,14 +288,14 @@ lemma subdiagonalNegCountEq (j : ℕ) :
     negCount (D.gridSigns true 0 j (j + 1)) = negCount (D.gridSigns false 0 (j + 1) j) := by
   grind [negCount_gridSigns]
 
-/-- Match equal signs by grid number. Rewritten from `orderedSubdiagonalMatching`. -/
+/-- Match equal signs by grid number. -/
 def orderedSubdiagonalMatching (j : ℕ) :
     D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j :=
   letI := LinearOrder.lift' (D.gridIndexNumber true j (j + 1)) (D.gridIndexNumber true j (j + 1)).injective
   letI := LinearOrder.lift' (D.gridIndexNumber false (j + 1) j) (D.gridIndexNumber false (j + 1) j).injective
   equivOfNegCountEq (subdiagonalCardEq (D := D) j) (subdiagonalNegCountEq (D := D) j)
 
-/-- The matching preserves the signs. Rewritten from `orderedSubdiagonalMatching`. -/
+/-- The matching preserves the signs. -/
 lemma orderedSubdiagonalMatching_spec (j : ℕ) :
     D.gridSigns false 0 (j + 1) j ∘ orderedSubdiagonalMatching (D := D) j = D.gridSigns true 0 j (j + 1) :=
   letI := LinearOrder.lift' (D.gridIndexNumber true j (j + 1)) (D.gridIndexNumber true j (j + 1)).injective

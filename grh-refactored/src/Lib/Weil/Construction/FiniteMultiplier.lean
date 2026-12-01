@@ -3,7 +3,7 @@ module
 public import Lib.Weil.Construction.WeilData
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Adelic.Adeles.IdeleModulus
 
 /-!
@@ -534,7 +534,7 @@ lemma IsSaturating.mul_of_mem_intGL (h : IsSaturating (Ô E).matrix b u) (hk : k
 /-! ### Elementary divisors -/
 
 /-- The integral factors and diagonal ideles in the ordered Smith reduction of a finite
-adelic invertible matrix. Rewritten from `New.exists_eq_mul_diagGL_mul`. -/
+adelic invertible matrix. -/
 def finiteElementaryDivisors {r : ℕ} (e : Fin r ≃ ι) (g : GL ι (𝔸f E)) :
     GL ι (𝔸f E) × GL ι (𝔸f E) × (ι → (𝔸f E)ˣ) :=
   let split := ValuationPairOps.finAdele (E := E)
@@ -550,8 +550,7 @@ def finiteElementaryDivisors {r : ℕ} (e : Fin r ≃ ι) (g : GL ι (𝔸f E)) 
   ⟨k, k', fun i ↦ Units.mkOfMulEqOne (f.diag i) (q⁻¹.val i i) (by
     simpa [hq, diagonal_mul] using congrFun₂ q.mul_inv i i)⟩
 
-/-- The Smith factors are integral and reconstruct the given invertible matrix.
-Rewritten from `New.exists_eq_mul_diagGL_mul`. -/
+/-- The Smith factors are integral and reconstruct the given invertible matrix. -/
 lemma finiteElementaryDivisors_spec {r : ℕ} (e : Fin r ≃ ι) :
     let f := finiteElementaryDivisors e g
     f.1 ∈ intGL ι (Ô E) ∧ f.2.1 ∈ intGL ι (Ô E) ∧ g = f.1 * diagGL f.2.2 * f.2.1 := by
@@ -614,14 +613,12 @@ lemma isSaturating_diagGL (d : ι → (𝔸f E)ˣ) :
 
 /-! ### The chosen saturating matrix -/
 
-/-- The saturating matrix from the ordered elementary divisors.
-Rewritten from `New.IsSaturating.exists_isSaturating`. -/
+/-- The saturating matrix from the ordered elementary divisors. -/
 def saturatingMatrix {r : ℕ} (e : Fin r ≃ ι) (g : GL ι (𝔸f E)) : GL ι (𝔸f E) :=
   let f := finiteElementaryDivisors e g
   f.2.1⁻¹ * diagGL (fun i ↦ denominatorIdele (f.2.2 i))
 
-/-- The matrix computed from the elementary divisors saturates the input.
-Rewritten from `New.IsSaturating.exists_isSaturating`. -/
+/-- The matrix computed from the elementary divisors saturates the input. -/
 lemma saturatingMatrix_spec {r : ℕ} (e : Fin r ≃ ι) :
     IsSaturating (Ô E).matrix g (saturatingMatrix e g) := by
   let f := finiteElementaryDivisors e g

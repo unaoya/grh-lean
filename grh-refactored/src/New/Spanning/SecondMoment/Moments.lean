@@ -736,15 +736,15 @@ lemma mem_besselU_of_reduction_eq_one {c : S.Classes} {γ : S.G E} {j : Fin 2}
   simpa [y] using hy
 
 /-- The character `ψ_U` on the image `Ū₀` of the integral unipotent elements in the finite group
-`S.ResidueGL`, extended by `0`. Its value at `s` is `S.unipotentChar k` for a unipotent `k` that
-reduces to `s`. Rewritten as the sum over the distinct character values in the fiber;
-the principal-level congruence makes that set empty or a singleton. -/
+`S.ResidueGL`, extended by `0`. At `s` it is the sum of the distinct values `S.unipotentChar k`
+for integral unipotent lifts `k` of `s`. By the principal-level congruence the set of values
+is empty or a singleton. -/
 noncomputable def reducedChar (s : S.ResidueGL) : ℂ :=
   ∑ᶠ z ∈ {z : ℂ | ∃ k : S.latticeStabilizer, k.val ∈ (S.latticeMiddle (𝔸f E)).besselU ∧
     S.reduction k = s ∧ S.unipotentChar k = z}, z
 
 omit ok [WeilData E] in
-/-- The rewritten reduced character evaluates to the character of every unipotent lift. -/
+/-- For an integral unipotent lift `k`, `S.reducedChar (S.reduction k) = S.unipotentChar k`. -/
 lemma reducedChar_of_lift (k : S.latticeStabilizer) (hk : k.val ∈ (S.latticeMiddle (𝔸f E)).besselU) :
     S.reducedChar (S.reduction k) = S.unipotentChar k := by
   unfold reducedChar
@@ -762,7 +762,7 @@ lemma reducedChar_of_lift (k : S.latticeStabilizer) (hk : k.val ∈ (S.latticeMi
   simp
 
 omit ok [WeilData E] in
-/-- The rewritten fiber sum is zero outside the reduction image. -/
+/-- If `s` has no integral unipotent lift, then `S.reducedChar s = 0`. -/
 lemma reducedChar_of_no_lift {s : S.ResidueGL} (h : ¬∃ k : S.latticeStabilizer,
     k.val ∈ (S.latticeMiddle (𝔸f E)).besselU ∧ S.reduction k = s) : S.reducedChar s = 0 := by
   unfold reducedChar
@@ -787,7 +787,7 @@ lemma reducedCharMean_conj (g s : S.ResidueGL) :
 `S.ResidueGL` be `1` above the level prime `p_j`. The trace of `r_ψ(s) = S.besselTranslate s`, the
 translation of the source by `s` twisted by the Bessel character, is `D_X ψ_U(s)`. Here
 `D_X = S.sourceDim` and `ψ_U = S.reducedChar` is the character of the integral unipotent group, read
-on reductions and extended by `0` off its image. Rewritten to use any lift in the proof. -/
+on reductions and extended by `0` off its image. -/
 lemma trace_besselTranslate_eq_mul_reducedChar {j : Fin 2} {s : S.ResidueGL} (hs : s j = 1) :
     LinearMap.trace ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (S.besselTranslate s) =
       S.sourceDim * S.reducedChar s := by
@@ -827,9 +827,7 @@ the ranks `ϱ = 𝔰.ϱ` and `k = 𝔰.k` of the shape, with modulus `F.levelUni
 unitriangular group `𝖴 = besselU`, with `σ(u)` the sum of the entries at the simple roots, and `0`
 off `𝖴 K(M)`. Then for `l` in the stabilizer of the lattice, `χ_M` at the component of `l` at `T` is
 `ψ_U` at the reduction of `l`, where `ψ_U = S.reducedChar` is the character `u ↦ ψ_f(-σ(u) / (M ϖ))`
-of the integral points of `𝖴`, read on their reductions in `Ḡ` and extended by `0`.
-Rewritten using an arbitrary lift in the proof.
-Rewritten using `integralOffLift`. -/
+of the integral points of `𝖴`, read on their reductions in `Ḡ` and extended by `0`. -/
 lemma extendedBesselChar_toPlaces_eq_reducedChar {T : Finset (FinPlace E)} [T.StarStable]
     [Fact (S.ideleM⁻¹.val ∈ integralOff T)] [hInt : IntegralPlace (LocProd T)]
     {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
@@ -881,8 +879,7 @@ off `𝖴 K(M)`. Then for `l` in the stabilizer of the lattice, `∫_K χ_M(y l 
 `dy = F.groupMeasure` is `vol(K)` times the value at the reduction of `l` of `S.reducedCharMean`,
 the mean of `ψ_U` over conjugates. Here `ψ_U = S.reducedChar` is the character
 `u ↦ ψ_f(-σ(u) / (M ϖ))` of the integral points of `𝖴`, read on their reductions in `Ḡ` and extended
-by `0`.
-Rewritten using `integralOffLift`. -/
+by `0`. -/
 lemma integral_extendedBesselChar_conj_eq {T : Finset (FinPlace E)} [T.StarStable]
     [Fact (S.ideleM⁻¹.val ∈ integralOff T)] [hInt : IntegralPlace (LocProd T)]
     {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
@@ -1126,7 +1123,7 @@ end BesselTrace
 
 /-! ## Good forms: one prime and both primes -/
 
-section GoodForms
+section GoodForm
 
 open Matrix Complex Module InnerProductSpace EuclideanSpace Finset Fintype
 
@@ -1297,6 +1294,6 @@ theorem HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp [WeilData E]
     (IsCentralProj.piTensorElem hg).isSymmetricProjection hρ
   exact (h_isom.proj_comp h_proj h_bad).mono (le_of_eq (by ring))
 
-end GoodForms
+end GoodForm
 
 end New.Filling

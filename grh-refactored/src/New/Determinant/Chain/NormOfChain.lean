@@ -7,7 +7,7 @@ public import New.Determinant.Multiplicities.EqualMultiplicities
 # The volume of ι on the target forms as a product of volumes of theta lifts
 
 The volume of a linear map `u` between finite-dimensional Hilbert spaces is
-`det (u* u) = u.normDet ^ 2`. For data `D`, the good forms (`New.Data.goodForms`) are the image of
+`det (u* u) = u.normDet ^ 2`. For data `D`, the good forms (`New.Data.GoodForm`) are the image of
 the idempotent `New.Data.e₀`, and the target forms are the good forms on `Y₀`. `D.goodLift ϑ j` is
 the restriction of the lift `D.singleLift ϑ j` to the good forms on `W_j`; its range is the space of
 lifts.
@@ -28,7 +28,7 @@ lifts.
 
 Notions from other files:
 * `New.Data.MFoldTwist`: a twist `ϑ` whose first `m` powers are twists.
-* `New.Data.principalForms`: the forms of the fixed parameter on a space that are fixed by the
+* `New.Data.PrincipalForm`: the forms of the fixed parameter on a space that are fixed by the
   principal level at the chosen places.
 * `New.Data.singleLift`: the lift from principal forms on `W_j` to algebraic forms on `V_j`.
 * `New.DescentPair.twistFactor`: the constant `c_Q` in the norm of one lift.
@@ -97,9 +97,9 @@ each height and last entry `lastEntry m`, and whose level is given by `lastResid
 the chosen places, block upper triangular at the places of the twist) with the character
 `lastLevelChar` made of the tame characters of the lifts on the diagonal blocks. -/
 abbrev Θ (ϑ : D.MFoldTwist) :
-    D.targetForms →ₗ[ℂ] (D.levelPlaces ϑ.toTameChar).LevelForm (lastResidueLevel ϑ.toTameChar)
+    D.TargetForm →ₗ[ℂ] (D.levelPlaces ϑ.toTameChar).LevelForm (lastResidueLevel ϑ.toTameChar)
       (lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m) :=
-        D.lowerChainAtLevel ϑ ∘ₗ D.targetForms.subtype
+        D.lowerChainAtLevel ϑ ∘ₗ D.TargetForm.subtype
 
 /-- The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map
 from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms
@@ -113,7 +113,7 @@ target forms. So this map is injective. -/
 theorem chainDeterminant_pos (ϑ : D.MFoldTwist) : 0 < D.chainDeterminant ϑ := by
   rw [chainDeterminant, ← Complex.ofReal_pow, Complex.zero_lt_real, sq_pos_iff, Ne,
     normDet_eq_zero_iff_ker_ne_bot, not_not, ker_eq_bot]
-  exact (D.lowerChainAtLevel_injective ϑ).comp D.targetForms.injective_subtype
+  exact (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
 
 /-- For `j : D.LiftIndex`, so `1 ≤ j ≤ m`, there is a constant `A ≠ 0` with the following property.
 For every tame character `ϑ`, let `u = D.goodLift ϑ j` be the lift `singleLift` restricted to the
@@ -122,8 +122,7 @@ times a determinant, where `targetDim` is the dimension of the target forms. Tha
 one of `rallisOnGood`, the series of Rallis' formula for the `j`-th lift for `ϑ`, acting as a
 spherical Hecke operator on the target forms, the good forms on `Y₀ = D.spaceY 0`. Here `c_Q` is the
 constant `New.DescentPair.twistFactor` of `D.descentPair ϑ j`, the pair of spaces and the data of
-that lift.
-Rewritten from `New.Data.exists_normDet_goodLift_sq_eq`. -/
+that lift. -/
 lemma normDet_goodLift_sq_eq (j : D.LiftIndex) :
     let A := D.singleLiftGramConstant j
     A ≠ 0 ∧ ∀ ϑ : D.TameChar,
@@ -134,7 +133,7 @@ lemma normDet_goodLift_sq_eq (j : D.LiftIndex) :
   obtain ⟨hA, h_norm⟩ := D.adjoint_singleLift_comp_eq j
   refine ⟨hA, fun ϑ ↦ ?_⟩
   -- The series has the same determinant on the target forms and on the good forms on `W_j`.
-  rw [D.targetDim_eq_finrank_goodForms_spaceW j, D.det_rallisOnGood_eq (D.spaceY 0) (D.spaceW j)]
+  rw [D.targetDim_eq_finrank_goodForm_spaceW j, D.det_rallisOnGood_eq (D.spaceY 0) (D.spaceW j)]
   refine normDet_sq_eq_pow_mul_det _ _ fun x y ↦ ?_
   calc inner ℂ (D.goodLift ϑ j x) (D.goodLift ϑ j y)
       = inner ℂ x.val (((D.singleLift ϑ j).adjoint ∘ₗ D.singleLift ϑ j) y.val) :=
@@ -146,7 +145,7 @@ lemma normDet_goodLift_sq_eq (j : D.LiftIndex) :
 /-- The product, in the order `j = 1, …, m`, of the operators `rallisOnGood` on the target forms for
 the twists `ϑ ^ j` and the indices `j`. The `j`-th one is the series of Rallis' formula for the
 `j`-th lift at `ϑ ^ j`, which acts as a spherical Hecke operator. -/
-def rallisProduct (ϑ : D.MFoldTwist) : End ℂ D.targetForms :=
+def rallisProduct (ϑ : D.MFoldTwist) : End ℂ D.TargetForm :=
   ((List.range D.m).map fun i : ℕ ↦ D.rallisOnGood (D.spaceY 0) (ϑ.pow (i + 1)) (i + 1)).prod
 
 /-- The squared norm of the weighted chain of lifts. The triangle of lifts is a triangular array of
@@ -165,7 +164,7 @@ places and the places of the twist. The statement `HasAbsUpToNormPower κ f` say
 lemma exists_inner_weightedChain_eq :
     ∃ κ : D.MFoldTwist → ℂ,
       D.HasAbsUpToNormPower κ (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
-      ∀ (ϑ : D.MFoldTwist) (x y : D.targetForms),
+      ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm),
         let u := Exchange.weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 D.m
         inner ℂ (u x.val.val) (u y.val.val) =
           κ ϑ * (triangleGLCard false ϑ 0 * triangleGLCard false ϑ 1 ^ D.m /
@@ -177,7 +176,7 @@ lemma exists_inner_weightedChain_eq :
   -- `rallisFactor ϑ i` divided by `matrixCard ϑ`. The triangle multiplies these Gram forms.
   let matrixCard (ϑ : D.MFoldTwist) : ℂ := Fintype.card
     (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
-  let rallisFactor (ϑ : D.MFoldTwist) (i : ℕ) : End ℂ D.targetForms :=
+  let rallisFactor (ϑ : D.MFoldTwist) (i : ℕ) : End ℂ D.TargetForm :=
     D.rallisOnGood (D.spaceY 0) (ϑ.pow (i + 1)) (i + 1)
   let C := D.triangleFirstLiftRallisFactor false
   have hC_sum (i : ℕ) (hi : i < D.m) (ϑ : D.MFoldTwist)
@@ -186,8 +185,8 @@ lemma exists_inner_weightedChain_eq :
         (triangleGLCard false ϑ 0 *
           inner ℂ (D.triangleFirstLift false ϑ i x) (D.triangleFirstLift false ϑ i y)) :=
     (D.triangleFirstLiftRallis_spec false i hi ϑ y).2 x
-  have h_first (i : ℕ) (hi : i < D.m) (ϑ : D.MFoldTwist) (x : D.principalForms (D.spaceY 0))
-      (y : D.targetForms) :
+  have h_first (i : ℕ) (hi : i < D.m) (ϑ : D.MFoldTwist) (x : D.PrincipalForm (D.spaceY 0))
+      (y : D.TargetForm) :
       triangleGLCard false ϑ 0 *
           inner ℂ (D.triangleLift false ϑ i 0 (D.triangleNegEquiv false i x.val))
             (D.triangleLift false ϑ i 0 (D.triangleNegEquiv false i y.val.val)) =
@@ -210,19 +209,16 @@ lemma exists_inner_weightedChain_eq :
     ← inner_smul_right, ← LinearMap.smul_apply, ← h_prod]
   exact h_inner ϑ x.val y
 
-/-- The constant part of the last-level factor in the Gram form.
-Rewritten from `New.Data.exists_inner_chain_eq`. -/
+/-- The constant part of the last-level factor in the Gram form. -/
 def chainGramIndexConstant : ℂ :=
   Fintype.card (WeylIndex (D.Y D.m) D.columnsY) * D.lastLevelIndexConstant *
     (D.descentPair .one 1).chosenFactor ^ D.m
 
-/-- The last-level factor combines the fixed constant and the modulus power.
-Rewritten from `New.Data.exists_inner_chain_eq`. -/
+/-- The last-level factor combines the fixed constant and the modulus power. -/
 def chainGramIndexFactor (ϑ : D.MFoldTwist) : ℂ :=
   D.chainGramIndexConstant * Nat.card (D.twistModulus ϑ 0).ResidueRing ^ D.lastLevelIndexExponent
 
-/-- The last-level factor has absolute value given by a fixed power of the modulus norm.
-Rewritten from `New.Data.exists_inner_chain_eq`. -/
+/-- The last-level factor has absolute value given by a fixed power of the modulus norm. -/
 lemma chainGramIndexFactor_spec : D.HasAbsUpToNormPower D.chainGramIndexFactor 1 :=
   .of_norm_sq_eq_mul_card_zpow 0 (‖D.chainGramIndexConstant‖ ^ 2)
     (D.lastLevelIndexExponent * 2) fun ϑ ↦ by
@@ -240,11 +236,11 @@ for the `j`-th lift at `ϑ ^ j`. The number `c_Q = (D.descentPair ϑ 1).twistFac
 `(Nm Q) ^ (r t) ∏_{w ∈ Q} ∏_{t < i ≤ t + r} (1 - q_w ^ (-i))`, and `quotientRatio i j ϑ` is the
 product of the ratios of Hecke values of the quotient of the `j`-th and `i`-th lift characters at
 `ϑ ^ (j - i)`.
-Rewritten using `lastLevelIndexFactors`. -/
+The proof uses `lastLevelIndexFactors`. -/
 theorem exists_inner_chain_eq :
     ∃ c : D.MFoldTwist → ℂ,
       D.HasAbsUpToNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
-      ∀ (ϑ : D.MFoldTwist) (x y : D.targetForms), inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
+      ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm), inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
         c ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m * inner ℂ x (D.rallisProduct ϑ y) := by
   obtain ⟨κ, hκ, h_weighted⟩ := D.exists_inner_weightedChain_eq
   -- The index of the last level is `γ * N ^ l * gramFactor ^ m * N_m / (N_0 * N_1 ^ m)`, with `N`
@@ -303,8 +299,7 @@ lemma prod_quotientRatio_nonneg (ϑ : D.MFoldTwist) :
 /-- Let `c` satisfy `HasAbsUpToNormPower c f`, that is `‖c ϑ‖² = C (normQ ϑ)^k (f ϑ)²` with `C` and
 `k` independent of `ϑ`, where `f` is the product of the ratios of Hecke values `quotientRatio i j`
 over `1 ≤ i < j ≤ m`, and let `c 1 ≠ 0`. Then `‖c ϑ / c 1‖` is `normQ ϑ ^ (e / 2)` times the product
-of the `quotientRatio i j ϑ`, for an integer `e` independent of the twist `ϑ`.
-Rewritten from `New.Data.HasAbsUpToNormPower.exists_norm_div_eq_mul_prod_quotientRatio`. -/
+of the `quotientRatio i j ϑ`, for an integer `e` independent of the twist `ϑ`. -/
 lemma HasAbsUpToNormPower.norm_div_eq_mul_prod_quotientRatio {D : Data P}
     {c : D.MFoldTwist → ℂ}
     (h_modulus : D.HasAbsUpToNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j))
@@ -341,13 +336,13 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct (D : Data P) :
   let ratio (ϑ : D.MFoldTwist) : ℝ := ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ
   by_cases hc_one : c 1 = 0
   · have h_injective : Function.Injective (D.Θ 1) :=
-      (D.lowerChainAtLevel_injective 1).comp D.targetForms.injective_subtype
-    have h_forms_zero (y : D.targetForms) : y = 0 := by
+      (D.lowerChainAtLevel_injective 1).comp D.TargetForm.injective_subtype
+    have h_forms_zero (y : D.TargetForm) : y = 0 := by
       have h_inner : inner ℂ (D.Θ 1 y) (D.Θ 1 y) = 0 := by
         rw [h_gram, hc_one, zero_mul, zero_mul]
       have h_image : D.Θ 1 y = 0 := inner_self_eq_zero.1 h_inner
       exact (map_eq_zero_iff (D.Θ 1) h_injective).1 h_image
-    have h_end (S : End ℂ D.targetForms) : S = 0 := LinearMap.ext fun y ↦ h_forms_zero (S y)
+    have h_end (S : End ℂ D.TargetForm) : S = 0 := LinearMap.ext fun y ↦ h_forms_zero (S y)
     have h_norm (ϑ : D.MFoldTwist) :
         ‖(ratio ϑ : ℂ)‖ = 1 * ((ϑ.normQ : ℝ) ^ ((0 : ℤ) / 2 : ℝ) * ratio ϑ) := by
       rw [Complex.norm_real, Real.norm_of_nonneg (D.prod_quotientRatio_nonneg ϑ), Int.cast_zero,
@@ -361,15 +356,14 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct (D : Data P) :
         ‖c ϑ‖ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) :=
       calc ‖c ϑ‖ = ‖c 1‖ * (‖c ϑ‖ / ‖c 1‖) := (mul_div_cancel₀ ‖c ϑ‖ h_pos.ne').symm
         _ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) := by rw [← norm_div, h_div]
-    have h_inner (ϑ : D.MFoldTwist) (x y : D.targetForms) :
+    have h_inner (ϑ : D.MFoldTwist) (x y : D.TargetForm) :
         inner ℂ x (((D.Θ ϑ).adjoint ∘ₗ D.Θ ϑ) y) =
           inner ℂ x (((c ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m) • D.rallisProduct ϑ) y) := by
       rw [comp_apply, adjoint_inner_right, h_gram, LinearMap.smul_apply, inner_smul_right]
     refine ⟨‖c 1‖, e, c, h_pos, h_norm, fun ϑ ↦ ?_⟩
     exact LinearMap.ext fun y ↦ ext_inner_left ℂ fun x ↦ h_inner ϑ x y
 
-/-- Divide out the product of the single-lift constants from the chain constant.
-Rewritten from `New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant`. -/
+/-- Divide out the product of the single-lift constants from the chain constant. -/
 def chainDeterminantFactor (C : ℝ) (A : Fin D.m → ℂ) : ℝ :=
   C * ‖∏ i, A i‖⁻¹
 
@@ -500,11 +494,11 @@ lemma range_tupleIdem_le {f : MonoidAlgebra ℂ D.chosenGL →ₐ[ℂ] End ℂ U
 seal Finset.univ in
 /-- The theta lift `D.singleLift ϑ j`, for a tame character `ϑ` and `1 ≤ j ≤ m`, commutes with the
 group algebra of `D.chosenGL`, the product of the groups `GL_r` over the residue fields of the
-chosen places. An element `x` acts through `principalRep` on `principalForms`, the forms on the
+chosen places. An element `x` acts through `principalRep` on `PrincipalForm`, the forms on the
 hermitian space `W_j = D.spaceW j` fixed by the principal level at the chosen places. It acts by
 `groupAlgAction` on the forms on the larger space of `D.descentPair ϑ j`, the datum of the lift. -/
 lemma singleLift_asAlgebraHom {ϑ : D.TameChar} {j : D.LiftIndex} {x : MonoidAlgebra ℂ D.chosenGL}
-    (y : D.principalForms (D.spaceW j)) :
+    (y : D.PrincipalForm (D.spaceW j)) :
     D.singleLift ϑ j ((D.principalRep (D.spaceW j)).asAlgebraHom x y) =
       (D.descentPair ϑ j).groupAlgAction x (D.singleLift ϑ j y) := by
   -- Both sides are sums over the group, and `singleLift` commutes with each group element.
@@ -533,7 +527,7 @@ eigenspace of the Hecke operators for a system `p`. Then `N` contains the range 
 lemma range_goodLift_le {ϑ : D.TameChar} {j : D.LiftIndex}
     {N : Submodule ℂ (D.descentPair ϑ j).FormV}
     (h_eigen : ∀ p : FinPlace D.E × ℕ → ℂ,
-      ∀ y ∈ D.goodForms (D.spaceW j) ⊓ D.eigenPart (D.spaceW j) p, ∀ c ∈ D.goodTupleFamilies,
+      ∀ y ∈ D.GoodForm (D.spaceW j) ⊓ D.eigenPart (D.spaceW j) p, ∀ c ∈ D.goodTupleFamilies,
       D.singleLift ϑ j y ∈ (DescentPair.groupAlgAction (D.descentPair ϑ j)
         (tupleIdem D.RowIndex c)).range →
       D.singleLift ϑ j y ∈ N) :

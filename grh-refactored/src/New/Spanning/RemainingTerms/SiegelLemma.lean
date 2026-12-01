@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.Adelic.Reduction.LatticeCovolumes
 public import New.Spanning.Unfolding.Setup
@@ -105,8 +105,7 @@ lemma subspaceColumnBasis_spec [Fintype m] (V : Submodule k (m → k)) :
   ⟨columnBasisLeftInverse_spec V _ _ (LinearMap.leftInverse_comp_of_inj V.ker_subtype),
     (columnBasisMatrix_spec V _).2⟩
 
-/-- The additional columns of a basis of `L`, in the kernel of `A`.
-Rewritten from `New.Filling.exists_isKernelExtension`. -/
+/-- The additional columns of a basis of `L`, in the kernel of `A`. -/
 noncomputable def kernelExtensionColumns (A : Matrix σ P k) (L : Submodule k (P → k)) :
     Matrix P (Fin (finrank k ↥(L ⊓ A.mulVecLin.ker))) k :=
   subspaceColumnBasis (L ⊓ A.mulVecLin.ker)
@@ -169,8 +168,7 @@ lemma sublatticeColumns_leftInv (hLH : L * H = 1) (V : Submodule E (σ → E)) :
   simp [← L.mul_assoc, hLH, hL, ← Matrix.map_mul, Matrix.mul_assoc]
 
 open scoped Classical in
-/-- The multiplier that makes the rational columns an integral primitive frame after applying `H`.
-Rewritten from `New.Filling.exists_sublatticeBasis_eq_finAdeleMatrix_mul`. -/
+/-- The multiplier that makes the rational columns an integral primitive frame after applying `H`. -/
 noncomputable def sublatticeMultiplier (hLH : L * H = 1) (V : Submodule E (σ → E)) :
     GL (Fin (finrank E V)) (𝔸f E) :=
   let e := Fintype.equivFin P
@@ -246,8 +244,7 @@ lemma sublatticeCoordinateMatrix_det_ne_zero {V : Submodule E (σ → E)}
       _ = _ := by simp [Matrix.mul_assoc]
   exact fun h ↦ hx_det (by rw [h_gram, det_mul, h, mul_zero])
 
-/-- The transition matrix from the chosen adelic lattice basis to `x w`.
-Rewritten from `New.Filling.exists_finAdeleMatrix_mul_eq_sublatticeBasis_mul`. -/
+/-- The transition matrix from the chosen adelic lattice basis to `x w`. -/
 noncomputable def sublatticeCoordinateChange (hLH : L * H = 1) {V : Submodule E (σ → E)}
     {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) (hx_det : (xᴴ * x).det ≠ 0)
     (w : GL (Fin (finrank E V)) (𝔸f E)) : GL (Fin (finrank E V)) (𝔸f E) :=
@@ -580,8 +577,7 @@ end Steps
 variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {κ : Type} [Fintype κ]
   [DecidableEq κ]
 
-/-- Express each supplied short vector in the columns of the Hermitian complement.
-Rewritten from `New.Filling.siegel_lemma`. -/
+/-- Express each supplied short vector in the columns of the Hermitian complement. -/
 def siegelFrame {s : ℕ} (y : Matrix κ (Fin s) E) (B : Matrix (Fin s) (Fin s) E) :
     Matrix (Fin s) κ E :=
   fun i ↦ y *ᵥ B i
@@ -665,8 +661,7 @@ lemma siegel_lemma (u : Gf E κ) {T : Submodule E (κ → E)} {s : ℕ}
 
 omit [HasPrimitiveRoot5040 E] in
 seal Finset.univ in
-/-- The inverse discriminant bound for a supplied family of short lattice vectors.
-Rewritten from `New.Filling.exists_inv_sublatticeDiscriminant_pow_le_prod`. -/
+/-- The inverse discriminant bound for a supplied family of short lattice vectors. -/
 lemma inv_sublatticeDiscriminant_pow_le_prod_of_frame (u : Gf E κ)
     {T : Submodule E (κ → E)} {s : ℕ} (hs : Module.finrank E T + s = Fintype.card κ)
     {X : Matrix (Fin s) κ E}

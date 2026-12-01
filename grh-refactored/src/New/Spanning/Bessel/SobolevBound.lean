@@ -160,8 +160,7 @@ lemma New.Shape.measurableSet_fixerBall (𝔰 : Shape) (R : ℝ) : MeasurableSet
   measurableSet_le (by fun_prop) measurable_const
 
 /-- Real and imaginary entries give the standard real coordinates of a complex frame matrix.
-Extracted from the volume and operator-norm estimates.
-Rewritten to give the construction explicitly. -/
+Extracted from the volume and operator-norm estimates. -/
 noncomputable def New.RealPlace.frameCoordinates (𝔰 : Shape) :
     (𝔰.FrameCoord → ℝ) ≃L[ℝ] 𝔰.FrameMatrix :=
   (basisOneI.smulTower (A := 𝔰.FrameMatrix)
@@ -169,8 +168,7 @@ noncomputable def New.RealPlace.frameCoordinates (𝔰 : Shape) :
 
 /-- The complex matrices of size `ϱ + 1` have real linear coordinates `e` such that `x ↦ Z + e x`
 preserves Lebesgue measure and the operator norm of `e x` is at most `2 (ϱ + 1) ^ 2` times the
-supremum norm of `x`.
-Rewritten using the explicit construction. -/
+supremum norm of `x`. -/
 lemma New.RealPlace.frameCoordinates_spec {𝔰 : Shape} (Z : 𝔰.FrameMatrix) :
     let e := frameCoordinates 𝔰
     MeasurePreserving (fun x : 𝔰.FrameCoord → ℝ ↦ Z + e x) ∧
@@ -191,8 +189,7 @@ lemma New.RealPlace.frameCoordinates_spec {𝔰 : Shape} (Z : 𝔰.FrameMatrix) 
   linarith
 
 /-- The logarithmic derivative of the Gram section multiplied by `k`, evaluated at `Z`
-in the direction `Z'`.
-Rewritten from `New.RealPlace.exists_hasDerivAt_gramSection_mul_norm_le`. -/
+in the direction `Z'`. -/
 noncomputable def New.RealPlace.gramSectionMulLogDeriv {𝔰 : Shape}
     (Z Z' : 𝔰.FrameMatrix) (k : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ :=
   ((gramSection Z * k : 𝔰.G₁)⁻¹ : 𝔰.G₁) *
@@ -202,8 +199,7 @@ noncomputable def New.RealPlace.gramSectionMulLogDeriv {𝔰 : Shape}
 has operator norm at most `P ^ 2 / 4`. Let `Y = p t` be invertible with |ξ| < 1, ξ the last diagonal
 entry of `Y⁻¹` (the open cell), and with ‖Y‖, ‖Y⁻¹‖ and (1 − |ξ|²)^{−1/2} at most `P`
 (`IsBoundedInCell`). If `‖k‖ ≤ P ^ 20`, then `g s = gramSection (p s) * k` is differentiable at `t`
-and its logarithmic derivative `A = g⁻¹ g'` has norm at most `P ^ 85`.
-Rewritten from `New.RealPlace.exists_hasDerivAt_gramSection_mul_norm_le`. -/
+and its logarithmic derivative `A = g⁻¹ g'` has norm at most `P ^ 85`. -/
 lemma New.RealPlace.gramSectionMulLogDeriv_spec {𝔰 : Shape} {P t : ℝ}
     {p : ℝ → 𝔰.FrameMatrix} {p' : 𝔰.FrameMatrix} (hP : 8 ≤ P) (hp : HasDerivAt p p' t)
     (hp' : 4 * ‖p'‖ ≤ P ^ 2) (h_cell : IsBoundedInCell (p t) P)
@@ -328,8 +324,7 @@ def New.RealPlace.HasDerivWords {𝔰 : Shape} {I L : Type} [Fintype I] [Fintype
       ∃ v : EuclideanSpace ℂ I,
         HasDerivAt (fun s : ℝ ↦ V w (γ s)) v t ∧ ‖v‖ ≤ ∑ l : L, Λ * C * ‖V (l :: w) (γ t)‖
 
-/-- The derivative of a derivative word along the Gram section multiplied by `k`.
-Rewritten from `New.RealPlace.HasDerivWords.exists_hasDerivAt_gramSection_mul`. -/
+/-- The derivative of a derivative word along the Gram section multiplied by `k`. -/
 noncomputable def New.RealPlace.gramSectionWordDeriv {𝔰 : Shape} {I L : Type} [Fintype I]
     (V : List L → 𝔰.G₁ → EuclideanSpace ℂ I) (w : List L) (p : ℝ → 𝔰.FrameMatrix)
     (k : 𝔰.G₁) (t : ℝ) : EuclideanSpace ℂ I :=
@@ -343,8 +338,7 @@ noncomputable def New.RealPlace.gramSectionWordDeriv {𝔰 : Shape} {I L : Type}
 with their images. Along a curve `p` of matrices with constant derivative of operator norm at
 most `P ^ 2 / 4`, at a time `t₀` with `p t₀` within `P⁻⁶` of `Z`, the function
 `t ↦ V w (gramSection (p t) * k)` with `‖k‖ ≤ P ^ 20` is differentiable, with derivative of norm
-at most `Λ P ^ 85` times the sum of the norms of the `V (l :: w)` at `gramSection (p t₀) * k`.
-Rewritten from `New.RealPlace.HasDerivWords.exists_hasDerivAt_gramSection_mul`. -/
+at most `Λ P ^ 85` times the sum of the norms of the `V (l :: w)` at `gramSection (p t₀) * k`. -/
 lemma New.RealPlace.HasDerivWords.gramSectionWordDeriv_spec {𝔰 : Shape} {I L : Type}
     [Fintype I] [Fintype L] {P Λ t₀ : ℝ} {V : List L → 𝔰.G₁ → EuclideanSpace ℂ I}
     (hV : HasDerivWords V Λ) (hP : 8 ≤ P) {Z : 𝔰.FrameMatrix}
@@ -384,8 +378,7 @@ lemma New.RealPlace.sobolev_const_mul_le_pow {P N Λ : ℝ} (hP : 8 ≤ P) (h_no
 /-- For `P ≥ 8 r`, where `r = 𝔰.r` is the size of the matrices in `G₁`, there are real coordinates
 `x ↦ Z + e x` on the complex matrices of size `ϱ + 1`, preserving Lebesgue measure, in which the
 coordinate vectors have operator norm at most `P ^ 2 / 4` and the cube of the `x` with all
-coordinates in `[0, P⁻⁸]` lies within `P⁻⁶` of `Z`.
-Rewritten using the explicit construction. -/
+coordinates in `[0, P⁻⁸]` lies within `P⁻⁶` of `Z`. -/
 lemma New.RealPlace.frameCoordinates_mapsTo_ball {𝔰 : Shape} {P : ℝ} (hP : 8 * 𝔰.r ≤ P)
     (Z : 𝔰.FrameMatrix) :
     let e := frameCoordinates 𝔰
@@ -422,8 +415,7 @@ left `ϱ × ϱ` block of `Y`. Let `HasDerivWords V Λ` hold: along a curve in `G
 Bessel subgroup `besselS`, and let `K` bound their squared norms in `L²(𝖴∖G₁)` (`besselQuotMeasure`)
 for the words `w` of length at most `2 n ^ 2`. Then the integral of `‖V [] (γ_Z (u h)⁻¹)‖ ^ 2` over
 the `ω = (h, u)` in `U(κ) × 𝖴⁰` with `‖u‖ ≤ P ^ 20` (`fixerBall`), for Haar measure times
-`openCellConst * c ^ (|κ| - 1)` (`fixerMeasure`), is at most `P ^ (550 n ^ 2) K`.
-Rewritten using `frameCoordinates`, `frameCoordinates_mapsTo_ball`. -/
+`openCellConst * c ^ (|κ| - 1)` (`fixerMeasure`), is at most `P ^ (550 n ^ 2) K`. -/
 theorem New.RealPlace.lintegral_gramSection_le_of_hasDerivWords {𝔰 : Shape} {I L : Type}
     [Fintype I] [Fintype L] {P c Λ : ℝ} {Z : 𝔰.FrameMatrix} (hP : 8 * 𝔰.r ≤ P) (hc : 0 < c)
     (h_disc : ∀ Y ∈ ball Z (P ^ 6)⁻¹, c ≤ gramDiscReal Y)

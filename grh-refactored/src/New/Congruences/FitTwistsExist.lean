@@ -265,8 +265,7 @@ chosen places of `O`. The label of each chosen place, a polynomial over its resi
 to be `X - 1`. Then the trivial `ℓ`-adic representation of rank one satisfies `IsRepOfType`: it is
 conjugate self-dual with the parameter `1`, meets the local conditions of `IsConjSelfDualOfLevel` at
 all finite places (the level is `∅`) with the single jump `0` at each embedding of `D.E` in `ℂ`, and
-inertia at each chosen place acts through the root of the label.
-Rewritten using the local conditions at the given place. -/
+inertia at each chosen place acts through the root of the label. -/
 lemma New.Selmer.isRepOfType_one {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n] (O : DescentPair D.E Unit n) :
     IsRepOfType O (Fintype.card Unit) (fun _ : D.E →+* ℂ ↦ {0})
@@ -290,8 +289,7 @@ lemma New.Selmer.isRepOfType_one {P : Parameters} {D : Data P} {ℓ : ℕ} [TheP
   rw [← C_1, aroots_X_sub_C]
   simpa using h_kills A s
 
-/-- The representation for a main pair is the rank-one twist of the trivial representation.
-Rewritten from `New.Selmer.exists_isMainSummand_mainPair`. -/
+/-- The representation for a main pair is the rank-one twist of the trivial representation. -/
 noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
     GalRep ℓ D.E Unit :=
@@ -305,8 +303,7 @@ data `lValueData` describe the theta lift of `ν`, untwisted, from `U(1)` to `U(
 an `ℓ`-adic representation `T` of rank one that is a main summand (`IsMainSummand`) for this lift
 and the constant system `1` of Hecke eigenvalues: `T` satisfies `IsMainSummandLike`, and for every
 twist of the lift the Galois representations attached to lifted eigenforms have, up to
-normalisation, the trace of the twisted `T` plus a string of characters.
-Rewritten from `New.Selmer.exists_isMainSummand_mainPair`. -/
+normalisation, the trace of the twisted `T` plus a string of characters. -/
 lemma New.Selmer.mainPairSummandRep_spec {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     {ι : PadicIso ℓ} (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
     IsMainSummand (p.val.1.lValueData p.prop.hasLiftRank (1 : D.Twist)).descentPair 1
@@ -346,7 +343,7 @@ theorem New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial {P : Parameters
         (typeProjection (D.descentPair ϑ j) c).range ≤
           ((D.descentPair ϑ j).groupAlgAction D.e₀).range) ∧
       ∃ q : FinPlace D.E × ℕ → ℂ,
-        D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ ∧
+        D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ ∧
         (D.descentPair ϑ j).HasLiftHeckePolynomial y fun (w : FinPlace D.E) (i : ℕ) ↦
           q (w, i)} := by
   -- the space of lifts is spanned by the lifts of good eigenforms `y` on `W_j`
@@ -355,9 +352,9 @@ theorem New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial {P : Parameters
   · simp
   -- the eigensystem `q` of `y` also occurs on `W_m`
   let jmax : D.LiftIndex := ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
-  have hq : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ := fun h_bot ↦
-    hy_ne ((D.goodForms_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW jmax) h_bot).le hy)
-  obtain ⟨hy_good : y ∈ D.goodForms (D.spaceW j), hy_eigen : y ∈ D.eigenPart (D.spaceW j) q⟩ := hy
+  have hq : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ := fun h_bot ↦
+    hy_ne ((D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW jmax) h_bot).le hy)
+  obtain ⟨hy_good : y ∈ D.GoodForm (D.spaceW j), hy_eigen : y ∈ D.eigenPart (D.spaceW j) q⟩ := hy
   have h_range : D.singleLift ϑ j y ∈ (D.goodLift ϑ j).range := ⟨⟨y, hy_good⟩, rfl⟩
   have h_lifts : (D.descentPair ϑ j).HasLiftHeckePolynomial (D.singleLift ϑ j y) fun w i ↦
     q (w, i) :=
@@ -429,7 +426,7 @@ lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ
     (ι : PadicIso ℓ) {ϑ : D.Twist} (j : D.LiftIndex)
     (h_aux : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
     (h_summand : ∀ q : FinPlace D.E × ℕ → ℂ,
-      D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ →
+      D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ →
       ∃ R : GalRep ℓ D.E D.RowIndex,
         IsMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ q (w, i)) R ∧
         ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
@@ -452,12 +449,12 @@ lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ
 /-- **Denominator for the line of a main pair.** Let the modulus of the twist `ϑ` be auxiliary and
 its ramification at most `twistError ℓ D` (`IsAuxTwist`). Let `p = (ν, z)` be a main pair for `j`
 (`IsMainPair`), with `lValueData` the data of the theta lift of `ν ϑ` from `U(1)` to `U(2 z)` and
-`trivialLift` the lifted form. Let `R` be a main summand for the untwisted lift and the trivial
+`pairLift` the lifted form. Let `R` be a main summand for the untwisted lift and the trivial
 eigensystem whose twist by `ϑ⁻¹` has a short Selmer group with divisible coefficients. Then an
 operator with determinant of norm at least `ℓ ^ (-clearingBound D ℓ)` clears the denominators of the
-projection to the line of `trivialLift` on integral forms orthogonal to the false lifts for the
+projection to the line of `pairLift` on integral forms orthogonal to the false lifts for the
 idempotent of the labels `X - 1` at the chosen places (`DenominatorLe`). -/
-lemma New.Selmer.denominatorLe_span_trivialLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+lemma New.Selmer.denominatorLe_span_pairLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) {ϑ : D.Twist} {p : D.CriticalPair} {j : ℕ} (hp : p.IsMainPair j)
     (h_aux : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D)) {R : GalRep ℓ D.E Unit}
     (hR : IsMainSummand (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair 1 R)
@@ -467,18 +464,18 @@ lemma New.Selmer.denominatorLe_span_trivialLift {P : Parameters} {D : Data P} {�
     DenominatorLe ι.ιℓ (p.lValueData hp.hasLiftRank ϑ).descentPair
       (tupleIdem Unit fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦
         Polynomial.X - 1)
-      (ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).trivialLift) (clearingBound D ℓ * log ℓ) := by
+      (ℂ ∙ (p.lValueData hp.hasLiftRank ϑ).pairLift) (clearingBound D ℓ * log ℓ) := by
   have h_char : (p.lValueData hp.hasLiftRank ϑ).descentPair.u1Char =
       (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair.u1Char * ϑ.toAutChar := by
     simp [toAutChar_one_and_toTwist_one_and_Q_one]
   refine denominatorLe_clearingBound ι ϑ h_aux (span_mono (Set.singleton_subset_iff.2 ?_))
-  -- `trivialLift` has the labels `X - 1` and lifts the eigensystem `1`
+  -- `pairLift` has the labels `X - 1` and lifts the eigensystem `1`
   obtain ⟨γ, ζ, h_length⟩ := h_selmer
   refine ⟨⟨(fun _ ↦ Polynomial.X - 1), 1, R, _, γ, ζ⟩,
     mem_span_singleton_self _, ⟨?_, isLiftSetting_mainPair ϑ hp, le_rfl⟩,
-    LValueData.hasLiftHeckePolynomial_trivialLift _, hR, h_char, h_length⟩
+    LValueData.hasLiftHeckePolynomial_pairLift _, hR, h_char, h_length⟩
   -- `convert`, as the two `DecidableEq` instances on the index type agree only propositionally
-  convert trivialLift_mem_range_typeProjection ϑ hp
+  convert pairLift_mem_range_typeProjection ϑ hp
 
 /-- **A twist with few congruences at one prime.** For a prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ` there is an
 `m`-fold twist `τ` (`D.MFoldTwist`) with three properties, where `ϑ = τ ^ j` (`τ.powTwist j`) and
@@ -488,8 +485,7 @@ is nontrivial exactly at the places dividing `D.piM`, of norm `p₀ p₁`) and e
 inverse of `p.ratio ϑ s = |L(z, (ν ϑ ^ s)⁻¹)| / |L(z, ν⁻¹)|` (partial `L`-values) has norm at most
 `ℓ ^ e` under `ι.ιℓ`, where `e = twistError ℓ D = (4 f + 3) r v_ℓ(D.chosenGroupOrder) + 2 ^ (-ℓ)`.
 For each `j`, `D.HasDenominatorsLe ι.ιℓ ϑ j β` holds, with `exp β` equal to `ℓ ^ clearingBound D ℓ`
-times the `ℓ`-part of the number of classes `StdClasses` of `U(1)` at level `D.chosenLevel`.
-Rewritten by reading the four properties of each twist. -/
+times the `ℓ`-part of the number of classes `StdClasses` of `U(1)` at level `D.chosenLevel`. -/
 lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data P) {ℓ : ℕ}
     [ThePrime ℓ] (ι : PadicIso ℓ) :
     ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧
@@ -501,7 +497,7 @@ lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data 
   -- `W_m`, one for each main pair. The twisting theorem gives a twist for whose powers all of them
   -- have short Selmer groups, and these bound the denominators.
   let systems : Set (FinPlace D.E × ℕ → ℂ) :=
-    {q | D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥}
+    {q | D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥}
   have : Finite systems := D.finite_setOf_inf_eigenPart_ne_bot _ _
   have h_summands (a : D.LiftIndex × systems) : ∃ T : GalRep ℓ D.E D.RowIndex,
       IsMainSummand (D.descentPair TameChar.one a.1) (fun w i ↦ a.2.val (w, i)) T :=
@@ -528,8 +524,8 @@ lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data 
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
   refine ⟨τ, h_coprime, h_ratio, fun j ↦ ⟨?_, fun p hp Ξ Ξ' hΞ hΞ' ↦ ?_⟩⟩
   · exact (h_lifts j).clearsProjection (le_add_of_nonneg_right (by positivity))
-  · -- main pairs: the denominator for the line of `trivialLift` bounds the inner product
-    have h_line := denominatorLe_span_trivialLift ι hp (h_aux j) (hR₁ ⟨(p, j), hp⟩)
+  · -- main pairs: the denominator for the line of `pairLift` bounds the inner product
+    have h_line := denominatorLe_span_pairLift ι hp (h_aux j) (hR₁ ⟨(p, j), hp⟩)
       (h_selmer₁ j ⟨(p, j), hp⟩)
     exact h_line.norm_inner_starProjection_le _ h_free hΞ hΞ'
 

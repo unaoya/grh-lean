@@ -63,8 +63,7 @@ open Module IsLocalRing LinearMap
 
 /-! ### Tilting -/
 
-/-- The residues for which some lift has a longer tilted kernel.
-Rewritten from `New.Selmer.tilting`. -/
+/-- The residues for which some lift has a longer tilted kernel. -/
 def tiltingBadResidues {O m B : Type*} [CommRing O] [IsLocalRing O] [AddCommGroup B]
     [Module O B] {I : Ideal O} (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) :
     Set (ResidueField O) :=
@@ -72,8 +71,7 @@ def tiltingBadResidues {O m B : Type*} [CommRing O] [IsLocalRing O] [AddCommGrou
     length O ↥(C ⊓ evγ.ker ⊓ (C.map evγ).comap evφ) <
       length O ↥(C ⊓ (a • evγ - evφ).ker)}
 
-/-- Outside the bad residues the tilted kernel has length at most the comparison module.
-Rewritten from `New.Selmer.tilting`. -/
+/-- Outside the bad residues the tilted kernel has length at most the comparison module. -/
 lemma tiltingBadResidues_spec {O m B : Type*} [CommRing O] [IsLocalRing O] [AddCommGroup B]
     [Module O B] {I : Ideal O} (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) (a : O)
     (ha : residue O a ∉ tiltingBadResidues evγ evφ C) :
@@ -145,8 +143,7 @@ private lemma exists_tilting_root_list {O m B : Type*} [CommRing O] [DVR O] [Fin
     _ ≤ length O (C'.map (a • evγ - evφ)) + length O ↥(C ⊓ evγ.ker ⊓ (C.map evγ).comap evφ) :=
       add_le_add (length_mono h_map) (length_mono h_ker)
 
-/-- The bad residues occur among the roots of the characteristic polynomial of a lift.
-Rewritten from `New.Selmer.tilting`. -/
+/-- The bad residues occur among the roots of the characteristic polynomial of a lift. -/
 lemma tiltingBadResidues_finite_and_ncard_le {O m B : Type*} [CommRing O] [DVR O] [Fintype m]
     [AddCommGroup B] [Module O B] {I : Ideal O} [IsArtinian O (O ⧸ I)]
     (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) :
@@ -169,8 +166,7 @@ open Submodule Ideal
 variable {O : Type} [CommRing O] [DVR O]
 
 omit [DVR O] in
-/-- Multiplication by `c` sends multiples of `a` to zero modulo `a * c`.
-Rewritten from `New.Selmer.exists_injective_quotSpan_onto_torsion`. -/
+/-- Multiplication by `c` sends multiples of `a` to zero modulo `a * c`. -/
 lemma span_le_ker_quotSpanMul (a c : O) :
     Ideal.span {a} ≤ ker ((Ideal.span {a * c}).mkQ ∘ₗ (c • 1 : O →ₗ[O] O)) := by
   intro x hx
@@ -178,18 +174,15 @@ lemma span_le_ker_quotSpanMul (a c : O) :
   exact (Ideal.Quotient.eq_zero_iff_dvd _ _).2
     (by simpa [mul_comm c x] using mul_dvd_mul_right (Ideal.mem_span_singleton.1 hx) c)
 
-/-- Multiplication by `c` between the two quotients.
-Rewritten from `New.Selmer.exists_injective_quotSpan_onto_torsion`. -/
+/-- Multiplication by `c` between the two quotients. -/
 def quotSpanMul (a c : O) : QuotSpan a →ₗ[O] QuotSpan (a * c) :=
   (Ideal.span {a}).liftQ _ (span_le_ker_quotSpanMul a c)
 
-/-- Multiplication by `c` when the target modulus is given by an equality.
-Rewritten from `New.Selmer.exists_injective_quotSpan_onto_torsion`. -/
+/-- Multiplication by `c` when the target modulus is given by an equality. -/
 def quotSpanMulOfEq {a b c : O} (hb : b = a * c) : QuotSpan a →ₗ[O] QuotSpan b :=
   hb.symm ▸ quotSpanMul a c
 
-/-- For nonzero `a` and `c`, the map identifies `O / a` with the `a`-torsion of `O / (a * c)`.
-Rewritten from `New.Selmer.exists_injective_quotSpan_onto_torsion`. -/
+/-- For nonzero `a` and `c`, the map identifies `O / a` with the `a`-torsion of `O / (a * c)`. -/
 lemma quotSpanMul_spec {a b c : O} (ha : a ≠ 0) (hc : c ≠ 0) (hb : b = a * c) :
     Function.Injective (quotSpanMulOfEq hb) ∧
       ∀ y : QuotSpan b, a • y = 0 → y ∈ (quotSpanMulOfEq hb).range := by
@@ -221,8 +214,7 @@ end Levels
 
 open Finset Function
 
-/-- The modulus annihilates the Selmer module over its quotient.
-Rewritten from `New.Selmer.exists_length_selmerModule_pow_le`. -/
+/-- The modulus annihilates the Selmer module over its quotient. -/
 lemma selmerModule_pow_smul_eq_zero {E O n : Type} [Field E] [EmbeddedNumberField E]
     [CommRing O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O)
     (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (ϖ : O) (k : ℕ)
@@ -230,8 +222,7 @@ lemma selmerModule_pow_smul_eq_zero {E O n : Type} [Field E] [EmbeddedNumberFiel
   Subtype.ext (funext₂ fun _ _ ↦ smul_quot_eq_zero_of_dvd dvd_rfl _)
 
 open Classical in
-/-- The least exponent that annihilates the Selmer module modulo `ϖ ^ k`.
-Rewritten from `New.Selmer.exists_length_selmerModule_pow_le`. -/
+/-- The least exponent that annihilates the Selmer module modulo `ϖ ^ k`. -/
 noncomputable def selmerAnnihilatingExponent {E O n : Type} [Field E] [EmbeddedNumberField E]
     [CommRing O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O)
     (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (ϖ : O) (k : ℕ) : ℕ :=
@@ -244,8 +235,7 @@ constant cocycles `z` for `ρ` with values in `(O / ϖ ^ k) ^ n` that are unrami
 obey the relations `K`: for each finite family of matrices `f ∈ K` indexed by `Gal(Ω/E)`, the sum
 `∑ g, f g • z g` is zero. For some `i ≤ k` this module is no longer than the module modulo `ϖ ^ i`,
 and if `i ≠ 0` the latter has a member with a value with a unit coordinate, that is, a member of
-order `ϖ ^ i`.
-Rewritten from `New.Selmer.exists_length_selmerModule_pow_le`. -/
+order `ϖ ^ i`. -/
 lemma selmerAnnihilatingExponent_spec {E O n : Type} [Field E] [EmbeddedNumberField E]
     [CommRing O] [DVR O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O) {ϖ : O}
     (hϖ : Irreducible ϖ) (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (k : ℕ) :
@@ -493,15 +483,14 @@ for datum `i`: it can be added to `J` with any slope for `i`. Let `φ = l.frob`,
 units `u` outside at most `2 · rank T` (`= 2 · card n`) residue classes, adding `𝔮` with slope `u⁻¹`
 gives a tied Selmer group no longer than the part of the old group `Sel(J)` in `T.frobInTameImage`:
 the `z` whose values at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a class with the ties of `J`
-that may ramify also at `𝔮` and `𝔮̄`. Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+that may ramify also at `𝔮` and `𝔮̄`. -/
 def tiedTiltBadResidues (J : Finset (FinPlace E))
     (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (i : ι) (P : FinPlace E)
     (l : AuxPrimeData E (ℓ ^ N)) (a : O) : Set (ResidueField O) :=
   tiltingBadResidues (evalConjPair l.tameGenerator) (evalConjPair l.frob)
     (T.tiedSelmer (insert P J) J x i a)
 
-/-- The finite set of slopes to exclude before comparing tied Selmer groups.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+/-- The finite set of slopes to exclude before comparing tied Selmer groups. -/
 lemma tiedTiltBadResidues_finite_and_ncard_le
     {P : FinPlace E} (l : AuxPrimeData E (ℓ ^ N)) (ha : a ∣ ℓ ^ M) :
     (T.tiedTiltBadResidues J x i P l a).Finite ∧
@@ -513,8 +502,7 @@ lemma tiedTiltBadResidues_finite_and_ncard_le
       (evalConjPair l.tameGenerator) (evalConjPair l.frob) (T.tiedSelmer (insert P J) J x i a)
 
 open scoped Classical in
-/-- Inserting the new tie at a slope outside the bad set gives the length comparison.
-Rewritten from `New.Selmer.SelmerDatum.exists_length_tiedSelmer_insert_le`. -/
+/-- Inserting the new tie at a slope outside the bad set gives the length comparison. -/
 lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)}
     (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (ha : a ∣ ℓ ^ M)
@@ -725,8 +713,7 @@ lemma exists_isTiedPrimes_length_tiedSelmer_le [Fintype ι] {ϖ : O} (hϖ : Irre
 
 end Steps
 
-/-- The sum of the lengths without auxiliary primes.
-Rewritten from `New.Selmer.exists_totalTiedLength_le`. -/
+/-- The sum of the lengths without auxiliary primes. -/
 noncomputable def totalTiedLengthBound [Fintype ι] (ϖ : O) (e : ℕ) : ℕ :=
   (∑ p ∈ (univ : Finset ι) ×ˢ Icc 1 e,
     length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations
@@ -740,8 +727,7 @@ the cocycles with the local conditions of its datum, unramified outside its plac
 with `z(γ_v) = slope • z(φ_v)` at `v ∈ J` and `v̄`. If all slopes are `0`, the sum
 `totalTiedLength` of the lengths of these groups for all data `T i` modulo `ϖ ^ k`, `1 ≤ k ≤ e`,
 has a finite bound `b` that depends neither on `N` nor on `P₀`, `J` and `x`. The proof takes the
-sum of the lengths of the groups `Sel(∅)` without auxiliary primes.
-Rewritten from `New.Selmer.exists_totalTiedLength_le`. -/
+sum of the lengths of the groups `Sel(∅)` without auxiliary primes. -/
 lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W : Set Gal(Ω/E)) {ϖ : O}
     {e M : ℕ} (he : ϖ ^ e ∣ ℓ ^ M) :
     ∀ {N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
@@ -764,8 +750,7 @@ lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W 
 
 open IsDiscreteValuationRing in
 /-- The prime count is one plus the sum of the untied Selmer lengths at the powers of the
-maximal ideal up to the valuation of `ℓ ^ M`.
-Rewritten from `New.Selmer.exists_isTiedPrimes_card_le_and_length_le`. -/
+maximal ideal up to the valuation of `ℓ ^ M`. -/
 noncomputable def tiedPrimeCountBound [Finite ι] (M : ℕ) : ℕ :=
   letI := Fintype.ofFinite ι
   let e := (addVal O (ℓ ^ M)).toNat

@@ -366,8 +366,7 @@ matrices mod 𝔪 and the Fock vector of P, with a, b twisting the action) is c
 S⁻ is `New.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), with u the unit of O_E/𝔪 reducing
 the chosen element of norm −1 of Ô. P̄ has the conjugate coefficients, and υ is the splitting
 character of the Weil data restricted to the norm-one ideles. On the right, `New.G.neg` moves g to
-the group of S⁻.
-Rewritten from `exists_conj_modKernel_eq_mul_modKernel_neg`. -/
+the group of S⁻. -/
 lemma conj_modKernel_eq_mul_modKernel_neg :
     ‖thetaNegSourcePhase S T‖ = 1 ∧
       ∀ (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
@@ -390,8 +389,7 @@ U(1)(E)). n₊ = `negCount (-s')` and n₋ = `negCount s'` count the signs 1 and
 n₊ − n₋ is its signature. S⁻ is `New.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), where
 u = `New.Modulus.normNegOne` is the reduction mod 𝔪 of the chosen ε in Ô with ε̄ε = −1. P̄ has the
 conjugate coefficients. On the right, `New.G.neg` moves g to the group of S⁻. This is a corollary of
-`New.conj_modKernel_eq_mul_modKernel_neg`.
-Rewritten from `exists_stdKernel_neg_left`. -/
+`New.conj_modKernel_eq_mul_modKernel_neg`. -/
 lemma stdKernel_neg_left :
     ‖thetaNegSourcePhase S T‖ = 1 ∧
       ∀ (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
@@ -492,7 +490,7 @@ lemma modKernel_reindex (e : n ≃ n₁) (he : s ∘ e.symm = s₁) (e' : n' ≃
     simp [f₀, liftFn_one, schrodingerOp_boxIndicator 𝔪.isConjDisjoint_places, theta_apply,
       vacElem_apply_eq_prod_lineTheta, funext_iff]
   have h_signs : homSigns (s ∘ e.symm) (s' ∘ e'.symm) ∘ ε = homSigns s s' ⊕ᵥ 1 := by
-    simp [ε, funext_iff, pairSign]
+    simp [ε, funext_iff]
   have h_point : (S'.hom T').x.val.submatrix ε ε = fromBlocks (S.hom T).x 0 0 V₀.x := by
     simp [S', T', ε, ← ext_iff, hom, Space.reindex]
   have h_group : (G.onHom (g', h')).adeleMatrix.submatrix ε ε =

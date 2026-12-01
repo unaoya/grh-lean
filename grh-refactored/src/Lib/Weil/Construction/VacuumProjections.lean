@@ -177,14 +177,12 @@ lemma rho_integrated_realCoord (y : n → 𝔸 E) (v : Model (realHeisenberg (re
       realVec]
   · exact fun i ↦ rfl
 
-/-- The real component of a Heisenberg translate, including the inverse finite semicharacter.
-Rewritten from `exists_rho_integrated_eq`. -/
+/-- The real component of a Heisenberg translate, including the inverse finite semicharacter. -/
 def rhoIntegratedVector (y : n → 𝔸 E) (v : Model (realHeisenberg (realSigns E s))) :
     Model (realHeisenberg (realSigns E s)) :=
   (semichar (finCoord y))⁻¹ • realHeisenbergOp (realCoord y) v
 
-/-- The action on an integrated vector separates into its real and finite translates.
-Rewritten from `exists_rho_integrated_eq`. -/
+/-- The action on an integrated vector separates into its real and finite translates. -/
 lemma rhoIntegratedVector_spec (y : n → 𝔸 E) (v : Model (realHeisenberg (realSigns E s)))
     (f : 𝒮 V) :
     V.ϱ y (V.integrated v f) =
@@ -196,7 +194,7 @@ omit [Fintype n] [DecidableEq n] in
 components. -/
 lemma _root_.New.mulVec_finVec {n₁ : Type*} [Fintype n₁] (m : Matrix n n₁ (𝔸 E)) (y : n₁ → 𝔸f E) :
     m *ᵥ finVec y = finVec ((m.map fun a : 𝔸 E ↦ a.snd) *ᵥ y) := by
-  ext i <;> simp [mulVec_eq_sum, Finset.mul_sum, mul_assoc, finVec, fst_sum, snd_sum]
+  ext i <;> simp [mulVec_eq_sum, Finset.mul_sum, mul_assoc, fst_sum, snd_sum]
 
 omit [WeilData E] in
 /-- The finite components of the matrix of `g : G E s` form the matrix of its finite part. -/
@@ -279,7 +277,7 @@ lemma map_projOn {f : 𝒮 V} {F : (n → 𝔸f E) → Y}
       V.ϱ y (V.finHeisenbergOp (idem S.conjClosure • x) f) =
         V.finHeisenbergOp (idem S.conjClosure • x) (V.ϱ y f) := by
     simp [adelicHeisenberg, rho_swap _ y, dotProduct, ← mul_rotate, h_zero, finHeisenbergOp,
-      stdAddChar, stdForm, mulVec_diagonal, fst_sum, snd_sum, finVec]
+      stdAddChar, stdForm, mulVec_diagonal, fst_sum, snd_sum]
   rw [projOn_eq_integral, V.map_projOn _ fun x _ ↦ h_comm x]
 
 @[simp]
@@ -507,8 +505,7 @@ lemma projOn_finHeisenbergOp {f : 𝒮 V} (hf_fix : V.projOn S f = f) (y : n →
   refine V.map_projOn 1 fun x hx ↦ ?_
   simp [finHeisenbergOp_comm, V.finHeisenbergOp_projOn hx]
 
-/-- The real and finite Heisenberg translates of the vacuum give the adelic translate.
-Rewritten from `exists_rho_vacElem_eq_integrated`. -/
+/-- The real and finite Heisenberg translates of the vacuum give the adelic translate. -/
 lemma rho_vacElem_eq_integrated (y : n → 𝔸 E) :
     V.ϱ y V.vacElem =
       V.integrated (rhoIntegratedVector y Fock.vacVector) (V.finHeisenbergOp (finCoord y) V.vacElem) := by
@@ -877,13 +874,11 @@ lemma omega_mem_finitePart (g : Gf E n) (hf : f ∈ V.finitePart) : V.ω (1, g) 
   | add f₁ f₂ _ _ h₁ h₂ => simpa using add_mem h₁ h₂
   | smul c f₁ _ h₁ => simpa using smul_mem _ c h₁
 
-/-- The vacuum coefficient after transporting by the inverse finite point.
-Rewritten from `exists_eq_smul_omega_vacElem`. -/
+/-- The vacuum coefficient after transporting by the inverse finite point. -/
 def omegaVacuumCoefficient (g : Gf E n) (f : 𝒮 V) : ℂ :=
   V.dataInner V.vacElem (V.ω (1, g⁻¹) f)
 
-/-- In the fixed line of the transported lattice, the finite vector equals its vacuum component.
-Rewritten from `exists_eq_smul_omega_vacElem`. -/
+/-- In the fixed line of the transported lattice, the finite vector equals its vacuum component. -/
 lemma omegaVacuumCoefficient_spec {g : Gf E n} (hf : f ∈ V.finitePart)
     (h_fix : ∀ y ∈ stdLattice E n, V.finHeisenbergOp ((g : Matrix n n (𝔸f E)) *ᵥ y) f = f) :
     f = omegaVacuumCoefficient g f • V.ω (1, g) V.vacElem := by

@@ -75,8 +75,7 @@ def heisenbergCombination (S : Set (FinPlace E)) : ((n → 𝔸f E) →₀ ℂ) 
   Finsupp.lift (𝒮 V →L[ℂ] 𝒮 V) ℂ (n → 𝔸f E) fun y ↦
     V.ϱ (finVec (idem S.conjClosure • y)) ∘L V.projOn S
 
-/-- Name a function using a supplied section and retraction for the Schrödinger combinations.
-Rewritten from `New.Space.schrodingerOp`. -/
+/-- Name a function using a supplied section and retraction for the Schrödinger combinations. -/
 def schrodingerOpFromRangeSection (S : Set (FinPlace E))
     (sectionMap : (schrodingerCombination (n := n) S).range →ₗ[ℂ] (n → 𝔸f E) →₀ ℂ)
     (retraction : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] (schrodingerCombination (n := n) S).range) :
@@ -105,7 +104,7 @@ lemma commute_schrodingerOp {A : 𝒮 V →L[ℂ] 𝒮 V}
       A (V.ϱ (finVec (idem S.conjClosure • y)) f) =
         V.ϱ (finVec (idem S.conjClosure • y)) (A f) := by
     refine DFunLike.congr_fun (h_comm _ (fun _ ↦ rfl) fun i w hw ↦ ?_).eq f
-    simp [finVec, idem_of_notMem hw]
+    simp [idem_of_notMem hw]
   have h_proj (f : 𝒮 V) : A (V.projOn S f) = V.projOn S (A f) := by
     have h_mean : A (V.projOn S f) = ∫ y : n → 𝔸f E in stdLattice E n,
         V.finHeisenbergOp (idem S.conjClosure • y) (A f) ∂latticeMeasure E n :=
@@ -141,7 +140,7 @@ private lemma finVec_idem_smul_snd_eq_zero_of_disjoint {U T : Set (FinPlace E)}
     ∀ i : n, ∀ w ∈ T.conjClosure, (finVec (idem U.conjClosure • y) i).2 w = 0 := by
   intro i w hw
   have hw_not : w ∉ U.conjClosure := by grind [star_star]
-  simp [finVec, idem_of_notMem hw_not]
+  simp [idem_of_notMem hw_not]
 
 /-- If the set T of finite places is disjoint from S ∪ S̄, then Ψ ⊗ vac, named at S, with
 vac = `V.vacElem` the vacuum vector of 𝒮(V), is fixed by the projection P^T. -/
@@ -289,8 +288,7 @@ lemma schrodingerOp_schrodingerCombination (c : (n → 𝔸f E) →₀ ℂ) (f :
   refine sub_eq_zero.mp (V.eq_zero_of_dataInner_self ?_)
   grind [schrodingerOp, dataInner_heisenbergCombination, LinearMap.comp_apply]
 
-/-- On the range of the combination map the supplied splitting gives the same naming operator.
-Rewritten from `New.Space.schrodingerOp_schrodingerCombination`. -/
+/-- On the range of the combination map the supplied splitting gives the same naming operator. -/
 lemma schrodingerOpFromRangeSection_spec
     (sectionMap : (schrodingerCombination (n := n) S).range →ₗ[ℂ] (n → 𝔸f E) →₀ ℂ)
     (retraction : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] (schrodingerCombination (n := n) S).range)
@@ -435,7 +433,7 @@ lemma Space.schrodingerOp_mem_finitePart_of_mem (S : Set (FinPlace E)) (Ψ : (n 
 /-- `New.Space.schrodingerOp_mem_finitePart_of_mem`, with the membership of `f` in `V.finitePart` as
 a default argument proved by `simp`. -/
 lemma Space.schrodingerOp_mem_finitePart (S : Set (FinPlace E)) (Ψ : (n → 𝔸f E) → ℂ) {f : 𝒮 V}
-    (h : f ∈ V.finitePart := by simp [funext_iff, finVec]) :
+    (h : f ∈ V.finitePart := by simp [funext_iff]) :
     V.schrodingerOp S Ψ f ∈ V.finitePart :=
   Space.schrodingerOp_mem_finitePart_of_mem S Ψ h
 

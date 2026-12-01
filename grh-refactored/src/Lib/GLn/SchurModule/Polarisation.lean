@@ -99,7 +99,7 @@ lemma mem_span_rowSubst_unitary {f g : MatrixPoly (Σ _ : Φ, n) ℂ}
       toPoly (fun _ : Φ ↦ n) κ (conjWeylRep κ 0 x v) =
         rowSubst (fun τ : Φ ↦ (bar (x τ)).val.valᵀ) (toPoly (fun _ : Φ ↦ n) κ v) := by
     have h_rep : conjWeylRep κ 0 x v = schur κ (fun τ : Φ ↦ (bar (x τ)).val.val) *ᵥ v := by
-      simp [conjWeylRep, weylRep, bar, U.map]
+      simp [conjWeylRep, weylRep, bar]
     rw [h_rep, toPoly_schur FitsRanks.refl]
     simp [schurDetExp, detPow]
   have hw : w ∈ span ℂ (Set.range fun x : Φ → USign (1 : n → ℤˣ) ↦ conjWeylRep κ 0 x v) := by
@@ -226,8 +226,7 @@ namespace New
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n] [DecidableEq n]
 
-/-- Integrate the coefficients of the generic translate `q (uᵀ z)` with weight `w`.
-Rewritten from `New.exists_forall_map_eq_integral_translate`. -/
+/-- Integrate the coefficients of the generic translate `q (uᵀ z)` with weight `w`. -/
 noncomputable def integralTranslateMean (q : MvPolynomial (Φ × n × n) ℂ)
     (w : (Φ → USign (1 : n → ℤˣ)) → ℂ) : MvPolynomial (Φ × n × n) ℂ :=
   let Q : MvPolynomial (Φ × n × n) (MvPolynomial (Φ × n × n) ℂ) :=
@@ -236,8 +235,7 @@ noncomputable def integralTranslateMean (q : MvPolynomial (Φ × n × n) ℂ)
     aeval fun ((τ, i, j) : Φ × n × n) ↦ (u τ).val.val i j
   ∑ d ∈ Q.support, (∫ u, w u * φ u (Q.coeff d)) • monomial d 1
 
-/-- Evaluating the weighted mean by a linear form gives the integral of its values.
-Rewritten from `New.exists_forall_map_eq_integral_translate`. -/
+/-- Evaluating the weighted mean by a linear form gives the integral of its values. -/
 lemma integralTranslateMean_spec (q : MvPolynomial (Φ × n × n) ℂ)
     {w : (Φ → USign (1 : n → ℤˣ)) → ℂ} (hw : Continuous w)
     (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) :
@@ -289,15 +287,13 @@ lemma eq_smul_det_pow_of_unitary (c : Φ → ℕ) {f : MvPolynomial (Φ × n × 
   simpa [P, eval_rename, Function.comp_def] using
     zariski_dense_unitary (fun τ : Φ ↦ of fun i j : n ↦ z (τ, j, i)) P h_unitary
 
-/-- The average of `q` on transposed unitary matrices with the inverse determinant weight.
-Rewritten from `New.exists_forall_eq_mul_map_det_pow`. -/
+/-- The average of `q` on transposed unitary matrices with the inverse determinant weight. -/
 noncomputable def determinantAverageCoeff (c : Φ → ℕ) (q : MvPolynomial (Φ × n × n) ℂ) : ℂ :=
   ∫ u : Φ → USign (1 : n → ℤˣ), (∏ τ : Φ, (u⁻¹ τ).val.val.det ^ c τ) *
     aeval (fun ((τ, i, j) : Φ × n × n) ↦ (u τ).val.val j i) q
 
 /-- A linear form with determinant character on the translates of `q` factors through the
-determinant polynomial with coefficient `determinantAverageCoeff c q`.
-Rewritten from `New.exists_forall_eq_mul_map_det_pow`. -/
+determinant polynomial with coefficient `determinantAverageCoeff c q`. -/
 lemma determinantAverageCoeff_spec (c : Φ → ℕ) (q : MvPolynomial (Φ × n × n) ℂ)
     (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) (t : ℂ)
     (hM : ∀ u : Φ → USign (1 : n → ℤˣ),

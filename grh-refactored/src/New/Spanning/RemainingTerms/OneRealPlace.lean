@@ -69,7 +69,7 @@ lemma RealPlace.J₁_mulVec_eq_self {w : 𝔰.BesselIndex → ℂ}
 `-‖x top‖ ^ 2`, where `x top` is the coefficient of `z`. -/
 lemma RealPlace.form_frameCols_mulVec (x : Fin (𝔰.ϱ + 1) → ℂ) :
     star (𝔰.frameCols *ᵥ x) ⬝ᵥ 𝔰.J₁ *ᵥ 𝔰.frameCols *ᵥ x = -(‖x 𝔰.top‖ ^ 2 : ℝ) := by
-  simp [inclMatrix, dotProduct, mulVec, Matrix.mul_apply, sum_univ_castSucc, J₁_eq,
+  simp [dotProduct, mulVec, Matrix.mul_apply, sum_univ_castSucc, J₁_eq,
     RCLike.conj_mul, Matrix.one_apply]
 
 /-- For `γ ∈ G₁`, the volume `frameVolume γ` of the projection of the frame `e₁, …, e_ϱ, z` to the
@@ -155,9 +155,9 @@ lemma RealPlace.gram_definiteCols_mul_eq {m : Type} {Y : Matrix 𝔰.BesselIndex
     (𝔰.definiteColsᴴ * Y)ᴴ * (𝔰.definiteColsᴴ * Y) = Yᴴ * 𝔰.J₁ * Y := by
   obtain ⟨h_eStar, h_z⟩ :
       (∀ (a : Fin 𝔰.ϱ) (l : m), Y (eStar a) l = 0) ∧ ∀ l : m, Y 𝔰.z l = 0 := by
-    simpa [← ext_iff, inclMatrix, splitGram, middleGram, mul_apply, Matrix.one_apply,
+    simpa [← ext_iff, splitGram, middleGram, mul_apply, Matrix.one_apply,
       forall_fin_succ'] using hY
-  simp [← Matrix.ext_iff, inclMatrix, splitGram, middleGram, mul_apply, Matrix.one_apply, h_eStar,
+  simp [← Matrix.ext_iff, splitGram, middleGram, mul_apply, Matrix.one_apply, h_eStar,
     h_z]
 
 /-- The left inverse of `frameCols` that vanishes on the orthogonal complement of the negative
@@ -182,12 +182,12 @@ lemma RealPlace.frameCols_J₁_gram :
     𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols = diagonal (Pi.single 𝔰.top (-1)) := by
   ext a b
   cases a using lastCases <;> cases b using lastCases <;>
-    simp [inclMatrix, splitGram, middleGram, mul_apply, Matrix.one_apply, diagonal_apply,
+    simp [splitGram, middleGram, mul_apply, Matrix.one_apply, diagonal_apply,
       (castSucc_lt_last _).ne']
 
 lemma RealPlace.realFrameGram_eq :
     realFrameGram γ = 𝔰.frameColsᴴ * 𝔰.J₁ * (γ.val.val * 𝔰.frameCols) := by
-  simp [← Matrix.ext_iff, inclMatrix, frameGram, mul_apply, Matrix.one_apply]
+  simp [← Matrix.ext_iff, frameGram, mul_apply, Matrix.one_apply]
 
 /-- If the vector `frameCols x = γ frameCols x'` lies in the span of the frame `f` and in the span
 of `γ f`, then its products with the frame `γ f` are `(0, …, 0, -x' top)`. That is,
@@ -243,8 +243,7 @@ lemma RealPlace.J₁_mul_frameLeftInverse_conjTranspose (y : 𝔰.G₁) :
     J₁_mul_one_sub_J₁_mul, Matrix.mul_neg, Matrix.neg_mul]
 
 /-- The `-1` eigenspace `V₋` of `J₁` is spanned by the columns of `(1 - J₁) * frameCols`: a matrix
-`W` with `J₁ * W = -W` equals `(1 - J₁) * frameCols * a` for some matrix `a`.
-Rewritten from `RealPlace.exists_eq_one_sub_J₁_mul` in frame coordinates. -/
+`W` with `J₁ * W = -W` equals `(1 - J₁) * frameCols * a` for some matrix `a`. -/
 def RealPlace.negativeFrameCoords {m : Type} (W : Matrix 𝔰.BesselIndex m ℂ) : Matrix (Fin 𝔰.n) m ℂ :=
   of fun a l ↦ lastCases (W 𝔰.z l / 2) (fun b ↦ W (.inl b) l) a
 
@@ -255,12 +254,12 @@ lemma RealPlace.negativeFrameCoords_spec {m : Type} {W : Matrix 𝔰.BesselIndex
   obtain ⟨h_eStar, h_X₀, -⟩ : (∀ (b : Fin 𝔰.ϱ) (l : m), W (eStar b) l = -W (.inl b) l) ∧
       (∀ (x : 𝔰.κ) (l : m), W (𝔰.indexX₀ x) l = -W (𝔰.indexX₀ x) l) ∧
       ∀ (b : Fin 𝔰.ϱ) (l : m), W (.inl b) l = -W (eStar b) l := by
-    simpa [← ext_iff, J₁_eq, inclMatrix, mul_apply, Matrix.one_apply, sum_univ_castSucc] using hW
+    simpa [← ext_iff, J₁_eq, mul_apply, Matrix.one_apply, sum_univ_castSucc] using hW
   have h_X₀_zero (x : 𝔰.κ) (l : m) : W (.inr (.inl (.inl x))) l = 0 := self_eq_neg.1 (h_X₀ x l)
   unfold negativeFrameCoords
   ext b l
   obtain b | (b | ⟨⟩) | b := b <;>
-    simp [J₁_eq, inclMatrix, mul_apply, Matrix.one_apply, sum_univ_castSucc, h_eStar,
+    simp [J₁_eq, mul_apply, Matrix.one_apply, sum_univ_castSucc, h_eStar,
       h_X₀_zero, one_add_one_eq_two, mul_div_cancel₀]
 
 /-- A vector of the negative space `y V₋` is determined by its products for `J₁` with the frame
@@ -306,7 +305,7 @@ lemma RealPlace.norm_det_eq_norm_det_mul_inclMatrix {n m : ℕ} {e : Fin m → F
     by_cases hb : b ∈ Set.range e
     · obtain ⟨l, rfl⟩ := hb
       have h_single : Pi.single (e l) (1 : ℂ) = inclMatrix ℂ e *ᵥ Pi.single l 1 := by
-        simp [funext_iff, inclMatrix, Matrix.one_apply, Pi.single_apply]
+        simp [funext_iff, Matrix.one_apply, Pi.single_apply]
       refine ⟨Pi.single (e l) 1, Pi.single (e l) 1, ?_, by simp, by simp,
         fun a ha ↦ by simp [ha.ne']⟩
       simp only [h_single, mulVec_mulVec, M, Matrix.add_mul, Matrix.mul_assoc, hp, Matrix.one_mul,
@@ -446,7 +445,7 @@ lemma RealPlace.inclMatrix_mul_dualProducts (hδ : (subframeBlock hi Z).det ≠ 
     (inclMatrix ℂ (subframeIndex hi))ᴴ * dualProducts hi Z = 1 := by
   rw [dualProducts, ← Matrix.mul_assoc, ← mul_nonsing_inv _ hδ.isUnit]
   congr 1
-  simp [← Matrix.ext_iff, inclMatrix, mul_apply, Matrix.one_apply]
+  simp [← Matrix.ext_iff, mul_apply, Matrix.one_apply]
 
 /-- If `Z` is the matrix of the products of the two frames, the products of the frame with the
 image under `γ` of the subframe `e₁, …, e_i, z` are the columns of `Z` at its indices. -/
@@ -475,8 +474,7 @@ structure RealPlace.IsTriangularBasis (y : 𝔰.G₁) (Z : 𝔰.FrameMatrix)
 
 end Subframe
 
-/-- Multiply the frame dual by a change of basis.
-Rewritten from `New.RealPlace.exists_isTriangularBasis`. -/
+/-- Multiply the frame dual by a change of basis. -/
 noncomputable def RealPlace.triangularFrameBasis {i : ℕ} (hi_le : i ≤ 𝔰.ϱ)
     (y : 𝔰.G₁) (Z : 𝔰.FrameMatrix) (L : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ) :
     Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ :=
@@ -504,8 +502,7 @@ lemma RealPlace.triangularFrameGram_posDef {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_
   have h_inj : Function.Injective W.mulVec := HasLeftInv.injective_mulVec ⟨_, h_left⟩
   exact PosDef.conjTranspose_mul_self W h_inj
 
-/-- The lower triangular change from the dual frame to an orthonormal negative frame.
-Rewritten from `New.RealPlace.exists_triangularFrameChange`. -/
+/-- The lower triangular change from the dual frame to an orthonormal negative frame. -/
 noncomputable def RealPlace.triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
     (y : 𝔰.G₁) (hδ : (subframeBlock hi_le Z).det ≠ 0) :
     Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ :=
@@ -515,8 +512,7 @@ noncomputable def RealPlace.triangularFrameChange {i : ℕ} {Z : 𝔰.FrameMatri
 `B = subframeBlock hi_le Z` at the indices of the subframe `e₁, …, e_i, z` has nonzero determinant.
 At `y ∈ G₁`, the basis obtained with `triangularFrameChange` lies in `y V₋` and has
 `J₁`-Gram matrix `-1`. Its products with the frame are `dualProducts hi_le Z * L` for the invertible
-lower triangular matrix `L` given by Gram–Schmidt.
-Rewritten from `New.RealPlace.exists_triangularFrameChange`. -/
+lower triangular matrix `L` given by Gram–Schmidt. -/
 lemma RealPlace.triangularFrameChange_spec {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le : i ≤ 𝔰.ϱ)
     (y : 𝔰.G₁) (hδ : (subframeBlock hi_le Z).det ≠ 0) :
     let L := triangularFrameChange hi_le y hδ
@@ -747,8 +743,7 @@ lemma RealPlace.differenceX₀_eq_add (hδ : (subframeBlock hi Z).det ≠ 0) {γ
   rw [differenceX₀, differenceX₀, Matrix.mul_sub, Matrix.mul_sub, h_part, h_part, h_shift,
     Matrix.add_mul, Matrix.mul_assoc Aᴴ, h_rows, add_sub_right_comm]
 
-/-- Restrict the coefficients of a frame vector to the subframe.
-Rewritten from `New.RealPlace.exists_common_vector_of_normOnePairOccursFrom`. -/
+/-- Restrict the coefficients of a frame vector to the subframe. -/
 def RealPlace.subframeCoefficients (hi_le : i ≤ 𝔰.ϱ) (x : Fin 𝔰.n → ℂ) :
     Fin (i + 1) → ℂ :=
   x ∘ subframeIndex hi_le
@@ -775,7 +770,7 @@ lemma RealPlace.subframeCoefficients_spec (hi_le : i ≤ 𝔰.ϱ)
     ext b
     by_cases hb : b ∈ Set.range (subframeIndex hi_le)
     · obtain ⟨l, rfl⟩ := hb
-      simp [c, RealPlace.subframeCoefficients, inclMatrix, mulVec, dotProduct, Matrix.one_apply,
+      simp [c, RealPlace.subframeCoefficients, mulVec, dotProduct, Matrix.one_apply,
         (subframeIndex_injective hi_le).eq_iff]
     · obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
       simp_all [c, RealPlace.subframeCoefficients, inclMatrix, mulVec, dotProduct, eq_comm]
@@ -978,8 +973,7 @@ lemma norm_last_sq_le (h : IsTriangularBasis hi y Z ω L) (hZ : realFrameGram γ
 
 end RealPlace.IsTriangularBasis
 
-/-- The determinantal majorant associated with a triangular frame basis.
-Rewritten from `New.RealPlace.exists_majorant_volumeRatio_inv_pow`. -/
+/-- The determinantal majorant associated with a triangular frame basis. -/
 noncomputable def RealPlace.volumeRatioMajorant (hi_le : i ≤ 𝔰.ϱ) (γ₀ : 𝔰.G₁)
     (Z : 𝔰.FrameMatrix) (ω : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ)
     (L : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ) (A : Fin i → 𝔰.κ → ℂ) : ENNReal :=
@@ -997,8 +991,7 @@ frames `f` and `γ₀ f`, and let the determinant `δ` of its block of the subfr
 nonzero. There is a measurable `φ` on `X₀ ^ i` with integral at most `(2 ρ²) ^ ((i + 1) i) (2 ^
 (i + 1) θ ^ (2 (j - i))) ^ k / |δ| ^ (k + i)` such that `ν ^ (-(k + i)) ≤ φ A` whenever norm-one
 pairs occur for `γ` from level `j` with the same products `Z` and the parts in `X₀` of the images of
-the subframe under `γ` and `γ₀` differ by `Aᴴ` times the first `i` rows of the block.
-Rewritten from `New.RealPlace.exists_majorant_volumeRatio_inv_pow`. -/
+the subframe under `γ` and `γ₀` differ by `Aᴴ` times the first `i` rows of the block. -/
 theorem RealPlace.volumeRatioMajorant_spec (hi_le : i ≤ 𝔰.ϱ) {ρ θ : ℝ}
     (hρ : y ∈ frameBox ρ) (hθ : besselLength y ≤ θ) (hj : j ≤ 𝔰.n) (hij : i = min 𝔰.ϱ j)
     (hk : 7 ≤ 𝔰.k) {γ₀ : 𝔰.G₁} (hZ₀ : realFrameGram γ₀ = Z) (hγ₀ : NormOnePairOccursFrom j γ₀)
@@ -1093,7 +1086,7 @@ lemma RealPlace.frameX₀Part_unipotentOf_inv_mul (γ : 𝔰.G₁) (q : 𝔰.Uni
       𝔰.J₁ * (unipotentOf q).val.valᴴ * 𝔰.J₁ * γ.val.val := by
     simp [← h_inv]
   rw [frameX₀Part, h_coe]
-  simp [← ext_iff, inclMatrix, splitGram, middleGram, val_unipotentOf_coe, frameX₀Part,
+  simp [← ext_iff, splitGram, middleGram, val_unipotentOf_coe, frameX₀Part,
     Matrix.mul_assoc, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul,
     fromBlocks_multiply, fromCols_mul_fromRows, fromCols_mul_fromBlocks, fromBlocks_mul_fromRows,
     frameGram, Matrix.mul_apply, Matrix.one_apply]

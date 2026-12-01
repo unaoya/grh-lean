@@ -326,7 +326,7 @@ i < n − r is a root of S. Here X₀ = `O.charW.frobValue r w` is the inverse o
 Frobenius, read in ℂ. -/
 lemma isRoot_hecke_chain {O : DescentPair D.E r n}
     {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).forms (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
     (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
     {w : FinPlace D.E} {hw : star w ≠ w} {S : ℂ[X]} {i : ℕ} (hℓ : ↑ℓ ∉ w.asIdeal)
     (hS : HasHeckePolyAt f.val w hw S) (hi : i < O.rankDiff) :
@@ -353,7 +353,7 @@ lemma isRoot_hecke_chain {O : DescentPair D.E r n}
     rw [normalizingAvatar_eq_of_isFrob O hA hℓ hs_inv] at h_root_twist
     exact .of_map (by simpa using h_root_twist) ιℓ.toRingHom.injective
   have h_norm : ‖O.charW.frobValue r w‖ ^ 2 * w.q ^ O.rankDiff = w.q ^ card n := by
-    simp [AutChar.frobValue, sq, ← mul_pow, ← pow_add, O.rank_lt.le]
+    simp [AutChar.frobValue, sq, ← mul_pow, ← pow_add, O.rank_lt.le, -HeckeChar.atUniformizer_apply]
   obtain ⟨h_sph, t, h_poly, h_eig⟩ := hasHeckePolyAt_iff_localFormRep.1 hS
   exact Patching.isRoot_chain_of_norm isUnitary_localFormRep h_sph hf_ne h_poly h_eig h_root h_norm
     hi
@@ -366,7 +366,7 @@ w ∤ ℓ, of norm q, where `f` has Hecke polynomial H, and ι = `ιℓ` the fix
 ℚ̄_ℓ. Then ∏_{i<n−r}(X − q^i) divides H(ι⁻¹(χ(σ))⁻¹·X). -/
 lemma prod_X_sub_C_dvd_comp_of_hasHeckePolyAt {O : DescentPair D.E r n}
     {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).forms (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
     (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
     (y : FrobeniusDatum D.E) {hw : star y.place ≠ y.place} {H : ℂ[X]} (hℓ : ↑ℓ ∉ y.place.asIdeal)
     (hH : HasHeckePolyAt f.val y.place hw H) :
@@ -395,7 +395,7 @@ X₀ = ι⁻¹(χ(φ))⁻¹, is the chain ∏_{i<t} (X − q_w^i) times a diviso
 polynomial e with e(1) = 1 (`HasRootChain`). -/
 lemma eventually_exists_hasRootChain {O : DescentPair D.E r n}
     {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).forms (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
     (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
     (h_charpoly_int : ∀ (g : Gal(Ω/D.E)) (i : ℕ),
       ‖(normalisedRep O x.galRep g).val.charpoly.coeff i‖ ≤ 1) :
@@ -508,8 +508,8 @@ lemma le_of_isotypic_mem {P : Parameters} {D : Data P} {r n : Type} [Fintype r] 
   -- these lie in `N`.
   let S : Finset (FinPlace D.E) := Finset.univ.image O.placeAt
   have hS : (S : Set (FinPlace D.E)) = O.places := by simp [S]
-  let Z' : Submodule ℂ ((stdSpace D.E n).forms (O.columnCount, O.detExp)) := Z.map toSmoothForm
-  let τ : Representation ℂ _ ((stdSpace D.E n).forms (O.columnCount, O.detExp)) :=
+  let Z' : Submodule ℂ ((stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)) := Z.map toSmoothForm
+  let τ : Representation ℂ _ ((stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)) :=
     (stdSpace D.E n).formTranslation (O.columnCount, O.detExp)
   have h_sph : Z' ≤ levelSpace τ (stdLevel D.E n ⊓ Gf.trivialOn n S) := by
     -- An integral point `g` that is trivial at `S` lies in the level, so it fixes every form.

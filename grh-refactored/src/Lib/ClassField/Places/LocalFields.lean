@@ -255,27 +255,23 @@ lemma isUniformiser_iff_irreducible [IsDiscreteValuationRing (valRingBelow k A)]
   exact if hx : v x ≤ 1 then h_unif x hx
     else iff_of_false (fun h_lt ↦ hx h_lt.le) (fun h_le ↦ hx (h_le.trans hπ_le))
 
-/-- The product over the distinct conjugates of an element of the algebraic extension.
-Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+/-- The product over the distinct conjugates of an element of the algebraic extension. -/
 noncomputable def Cohomology.orbitProduct [IsProGalois Γ k Ω] (x : Ω) : Ω :=
   letI : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
   ∏ y : orbit Γ x, (y : Ω)
 
-/-- The product over the orbit is fixed by the group.
-Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+/-- The product over the orbit is fixed by the group. -/
 lemma Cohomology.smul_orbitProduct [IsProGalois Γ k Ω] (x : Ω) (g : Γ) :
     g • orbitProduct (Γ := Γ) (k := k) x = orbitProduct (Γ := Γ) (k := k) x := by
   let fintypeOrbit : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
   exact smul_prod'.trans (Equiv.prod_comp (toPerm g) fun y : orbit Γ x ↦ (y : Ω))
 
-/-- The orbit product belongs to the image of the base field.
-Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+/-- The orbit product belongs to the image of the base field. -/
 lemma Cohomology.orbitProduct_mem_range [G : IsProGalois Γ k Ω] (x : Ω) :
     orbitProduct (Γ := Γ) (k := k) x ∈ (algebraMap k Ω).range :=
   G.isInvariant.isInvariant _ (smul_orbitProduct (Γ := Γ) (k := k) x)
 
-/-- The algebra map of fields viewed as an equivalence onto its image.
-Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+/-- The algebra map of fields viewed as an equivalence onto its image. -/
 noncomputable def Cohomology.algebraMapRangeEquiv (k Ω : Type*) [Field k] [Field Ω] [Algebra k Ω] :
     k ≃ (algebraMap k Ω).range :=
   let f := algebraMap k Ω
@@ -283,19 +279,18 @@ noncomputable def Cohomology.algebraMapRangeEquiv (k Ω : Type*) [Field k] [Fiel
     ⟨fun _ _ h ↦ f.injective (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
 
 /-- Read the product of the conjugates in the base field by inverting the diagonal embedding onto
-its image. Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+its image. -/
 noncomputable def Cohomology.orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) : k :=
   (algebraMapRangeEquiv k Ω).symm
     ⟨orbitProduct (Γ := Γ) (k := k) x, orbitProduct_mem_range (Γ := Γ) (k := k) x⟩
 
-/-- Applying the algebra map to the base-field element gives the orbit product.
-Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+/-- Applying the algebra map to the base-field element gives the orbit product. -/
 lemma Cohomology.algebraMap_orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) :
     algebraMap k Ω (orbitProductInBase (Γ := Γ) x) = orbitProduct (Γ := Γ) (k := k) x :=
   congrArg Subtype.val ((algebraMapRangeEquiv k Ω).apply_symm_apply _)
 
 /-- If the group preserves the valuation, this product has the valuation of `x` to the power
-given by the size of the orbit. Rewritten from `New.Cohomology.exists_val_eq_pow_index`. -/
+given by the size of the orbit. -/
 lemma Cohomology.valuation_orbitProductInBase [IsProGalois Γ k Ω]
     (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A) (x : Ω) :
     valuationVia k A (orbitProductInBase (Γ := Γ) x) = A.valuation x ^ (stabilizer Γ x).index := by
@@ -334,8 +329,7 @@ lemma IsUniformiser.card_quotient_span_eq_pow (L : IsLocalGalois Γ k A) {π : k
 
 open Classical in
 /-- The normalized integer order on the local field. On the valuation ring it is `addVal`;
-outside the valuation ring it is minus `addVal` of the reciprocal.
-Rewritten from `New.IsUniformiser.exists_valuationVia_eq_zpow`. -/
+outside the valuation ring it is minus `addVal` of the reciprocal. -/
 noncomputable def localFieldOrder (L : IsLocalGalois Γ k A) (x : k) : ℤ :=
   letI := L.isDiscreteValuationRing
   if hx : x ∈ valRingBelow k A then
@@ -344,8 +338,7 @@ noncomputable def localFieldOrder (L : IsLocalGalois Γ k A) (x : k) : ℤ :=
     -((IsDiscreteValuationRing.addVal (valRingBelow k A)
       ⟨x⁻¹, ((valRingBelow k A).mem_or_inv_mem x).resolve_left hx⟩).toNat : ℤ)
 
-/-- The integer order is the exponent of the valuation of any uniformiser.
-Rewritten from `New.IsUniformiser.exists_valuationVia_eq_zpow`. -/
+/-- The integer order is the exponent of the valuation of any uniformiser. -/
 lemma IsUniformiser.valuationVia_eq_zpow_localFieldOrder (L : IsLocalGalois Γ k A) {π : kˣ}
     (h : IsUniformiser A π.val) (x : k) (hx : x ≠ 0) :
     valuationVia k A x = valuationVia k A π ^ localFieldOrder L x := by
@@ -449,8 +442,7 @@ lemma IsLocalGalois.exists_isUniformiser (L : IsLocalGalois Γ k A) :
   exact ⟨.mk0 (π : k) (by simpa using hπ.ne_zero),
     isUniformiser_iff_irreducible.mpr ⟨π.property, hπ⟩⟩
 
-/-- Elements of order zero are exactly the valuation units.
-Rewritten from `New.IsLocalGalois.ordRat_eq_zero`. -/
+/-- Elements of order zero are exactly the valuation units. -/
 lemma IsLocalGalois.ordRat_eq_zero (L : IsLocalGalois Γ k A) {x : DiscreteUnits Ω} :
     ordRat k A x = 0 ↔ A x.toMul = 1 := by
   obtain ⟨π, hπ⟩ := L.exists_isUniformiser
@@ -490,14 +482,12 @@ structure IsRamificationData (k' : Type*) [Field k'] [Algebra k' Ω] (n e f : �
   /-- The normalised additive valuations satisfy `ord' = e • ord`. -/
   ordRat_eq : ordRat k' A = e • ordRat k A
 
-/-- The residue degree is the logarithm of the larger residue cardinality to the smaller base.
-Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+/-- The residue degree is the logarithm of the larger residue cardinality to the smaller base. -/
 noncomputable def localResidueDegree (k k' : Type*) [Field k] [Field k']
     [Algebra k Ω] [Algebra k' Ω] (A : ValuationSubring Ω) : ℕ :=
   Nat.log (residueCard k A) (residueCard k' A)
 
-/-- The ramification index is the extension degree divided by the residue degree.
-Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+/-- The ramification index is the extension degree divided by the residue degree. -/
 noncomputable def localRamificationIndex (k k' : Type*) [Field k] [Field k']
     [Algebra k Ω] [Algebra k' Ω] (A : ValuationSubring Ω) (n : ℕ) : ℕ :=
   n / localResidueDegree k k' A
@@ -509,7 +499,7 @@ structure IsLocalExtension (V : Subgroup Γ) (k' : Type*) [Field k'] [Algebra k'
   /-- The field `k'` is local with group `V`. -/
   isLocalGalois : IsLocalGalois V k' A
   /-- The ramification index and residue degree multiply to `V.index`. If `V` contains inertia,
-  the ramification index is `1`. Rewritten from `New.IsLocalExtension.exists_isRamificationData`. -/
+  the ramification index is `1`. -/
   ramificationData :
     IsRamificationData k A k' V.index (localRamificationIndex k k' A V.index)
       (localResidueDegree k k' A) ∧
@@ -667,8 +657,7 @@ lemma IsLocalGalois.isLocalExtension_fixedFieldOf (V : OpenSubgroup Γ) :
   G.isLocalExtension V (fixedFieldOf (V : Subgroup Γ))
 
 /-- Over a local field `k`, an element of `Ωˣ` fixed by the inertia group has integral order,
-for the order normalised on `k`, so it equals its numerator.
-Rewritten from `New.IsLocalGalois.exists_ordRat_eq_intCast`. -/
+for the order normalised on `k`, so it equals its numerator. -/
 lemma IsLocalGalois.ordRat_eq_num {x : DiscreteUnits Ω}
     (h_fixed : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) :
     ordRat k A x = ((ordRat k A x).num : ℚ) := by
@@ -713,8 +702,7 @@ section TranslationStabilizers
 
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
 
-/-- The right translations of the first coordinate that preserve every value of `f`.
-Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+/-- The right translations of the first coordinate that preserve every value of `f`. -/
 def rightTranslationStabilizer {Y X : Type*} (f : Γ × Y → X) : Subgroup Γ where
   carrier := {u | ∀ g y, f (g * u, y) = f (g, y)}
   one_mem' := by simp
@@ -724,8 +712,7 @@ def rightTranslationStabilizer {Y X : Type*} (f : Γ × Y → X) : Subgroup Γ w
     simpa [mul_assoc] using (hu (g * u⁻¹) y).symm
 
 /-- The normal core of the translation stabilizer is open by compactness of the directions
-in which translation invariance must hold.
-Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+in which translation invariance must hold. -/
 lemma isOpen_normalCore_rightTranslationStabilizer {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
     {f : Γ × Y → X} (hf : Continuous f) :
@@ -748,16 +735,14 @@ lemma isOpen_normalCore_rightTranslationStabilizer {Y X : Type*} [IsTopologicalG
     by_contra he
     exact h ⟨(u, b, g, y), he, rfl⟩
 
-/-- The largest normal subgroup acting by translations preserving every value of `f`.
-Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+/-- The largest normal subgroup acting by translations preserving every value of `f`. -/
 def openNormalTranslationStabilizer {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
     {f : Γ × Y → X} (hf : Continuous f) : OpenNormalSubgroup Γ where
   toSubgroup := (rightTranslationStabilizer f).normalCore
   isOpen' := isOpen_normalCore_rightTranslationStabilizer hf
 
-/-- In particular a translation in the normal core preserves the slice through the identity.
-Rewritten from `New.exists_openNormalSubgroup_apply_eq`. -/
+/-- In particular a translation in the normal core preserves the slice through the identity. -/
 lemma openNormalTranslationStabilizer_spec {Y X : Type*} [IsTopologicalGroup Γ] [CompactSpace Γ]
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace X] [DiscreteTopology X]
     {f : Γ × Y → X} (hf : Continuous f) :
@@ -775,8 +760,7 @@ open Subgroup
 variable {Γ Ω k : Type*} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L : IsLocalGalois Γ k A]
 
-/-- The modulus for detecting an unramified character of order `addOrderOf r`.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- The modulus for detecting an unramified character of order `addOrderOf r`. -/
 noncomputable def unramifiedCyclotomicModulus (k : Type*) [Field k] [Algebra k Ω]
     (A : ValuationSubring Ω) [L : IsLocalGalois Γ k A] (r : QZ) : ℕ+ :=
   ⟨residueCard k A ^ addOrderOf r - 1,
@@ -784,8 +768,7 @@ noncomputable def unramifiedCyclotomicModulus (k : Type*) [Field k] [Algebra k �
     have hq : 1 < residueCard k A := Finite.one_lt_card
     by simp [hq, r.isAddTorsion]⟩
 
-/-- The modulus for the unramified character is a valuation unit.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- The modulus for the unramified character is a valuation unit. -/
 lemma valuation_unramifiedCyclotomicModulus (r : QZ) :
     A (unramifiedCyclotomicModulus (Γ := Γ) k A r) = 1 := by
   have h_fin : Finite (IsLocalRing.ResidueField (valRingBelow k A)) := L.finite_residue
@@ -794,8 +777,7 @@ lemma valuation_unramifiedCyclotomicModulus (r : QZ) :
   rw [Nat.cast_sub (one_le_pow₀ hq.le)]
   simp [Valuation.map_sub_eq_of_lt_right, pow_lt_one', r.isAddTorsion, valuation_residueCard_lt_one]
 
-/-- The cyclotomic image of Frobenius generates the image of the unramified finite action.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- The cyclotomic image of Frobenius generates the image of the unramified finite action. -/
 lemma unramifiedCyclotomicRange_generated {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
     let f : Γ →* (ZMod (unramifiedCyclotomicModulus (Γ := Γ) k A r))ˣ :=
       cyclotomicCharMod Ω (unramifiedCyclotomicModulus (Γ := Γ) k A r)
@@ -814,8 +796,7 @@ lemma unramifiedCyclotomicRange_generated {φ : Γ} (hφ : IsFrob A (residueCard
   obtain ⟨n, hn⟩ := mem_zpowers_iff.mp h_image
   exact mem_zpowers_iff.mpr ⟨n, Subtype.ext (hn.trans hg)⟩
 
-/-- The order of the Frobenius image is divisible by the order of the specified value.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- The order of the Frobenius image is divisible by the order of the specified value. -/
 lemma unramifiedCyclotomicRange_order {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
     let N := unramifiedCyclotomicModulus (Γ := Γ) k A r
     let f : Γ →* (ZMod N)ˣ := cyclotomicCharMod Ω N
@@ -835,8 +816,7 @@ lemma unramifiedCyclotomicRange_order {φ : Γ} (hφ : IsFrob A (residueCard k A
     unramifiedCyclotomicModulus] using h_mod.symm.dvd'
 
 /-- The unramified character with value `r` on the given Frobenius. It is obtained from the
-cyclotomic image by sending its generator to `r`.
-Rewritten from `New.existsUnique_unramified_char`. -/
+cyclotomic image by sending its generator to `r`. -/
 noncomputable def unramifiedChar {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) : QZChar Γ :=
   let f : Γ →* (ZMod (unramifiedCyclotomicModulus (Γ := Γ) k A r))ˣ :=
     cyclotomicCharMod Ω (unramifiedCyclotomicModulus (Γ := Γ) k A r)
@@ -846,8 +826,7 @@ noncomputable def unramifiedChar {φ : Γ} (hφ : IsFrob A (residueCard k A) φ)
     (continuous_of_discreteTopology : Continuous fun x : f.range ↦ (e x).toAdd).comp
       ((Continuous.of_isOpen_ker f Fact.out).subtype_mk _), by simp⟩
 
-/-- The unramified character is trivial on inertia and has the specified value on Frobenius.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- The unramified character is trivial on inertia and has the specified value on Frobenius. -/
 lemma unramifiedChar_spec {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :
     (∀ g ∈ inertiaGroup Γ A, (unramifiedChar hφ r).val g = 0) ∧
       (unramifiedChar hφ r).val φ = r := by
@@ -861,8 +840,7 @@ lemma unramifiedChar_spec {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : Q
   · exact congrArg Multiplicative.toAdd (monoidHomOfForallMemZpowers_apply_gen
       (unramifiedCyclotomicRange_generated hφ r) (unramifiedCyclotomicRange_order hφ r))
 
-/-- Continuous characters trivial on inertia agree if they agree on Frobenius.
-Rewritten from `New.existsUnique_unramified_char`. -/
+/-- Continuous characters trivial on inertia agree if they agree on Frobenius. -/
 lemma unramifiedChar_eq_of_eval_eq {φ : Γ} (hφ : IsFrob A (residueCard k A) φ)
     {a b : QZChar Γ} (ha : ∀ g ∈ inertiaGroup Γ A, a.val g = 0)
     (hb : ∀ g ∈ inertiaGroup Γ A, b.val g = 0) (h_eval : a.val φ = b.val φ) : a = b := by

@@ -39,8 +39,7 @@ open Matrix MvPolynomial Finset Fintype
 variable {Φ a L N : Type} [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq N] [Fintype L]
   [DecidableEq L]
 
-/-- Pair splitting over `ℂ` uses ordinary field division.
-Rewritten from `New.isValuationPair_top`. -/
+/-- Pair splitting over `ℂ` uses ordinary field division. -/
 def New.complexPairSplit : ValuationPairOps (⊤ : Subring ℂ) :=
   ValuationPairOps.ofValuationRing (fun x y : ℂ ↦ x / y) (fun x y h ↦ by
     by_cases hy : y = 0
@@ -48,28 +47,24 @@ def New.complexPairSplit : ValuationPairOps (⊤ : Subring ℂ) :=
       simp [hy]
     · rw [mul_comm, div_mul_cancel₀ _ hy])
 
-/-- Clear the first block of columns in `Zᴴ`, using the ordered blocks transported by `e`.
-Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
+/-- Clear the first block of columns in `Zᴴ`, using the ordered blocks transported by `e`. -/
 def New.detFromColsReduction (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : GL L ℂ :=
   complexPairSplit.clearColsOfOrder ((rows.map Sum.inl ++ cols.map Sum.inr).map e.symm)
     cols Zᴴ (Function.Embedding.inr.trans e.symm.toEmbedding)
 
-/-- The first block of the adjoint of the computed reduction matrix.
-Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
+/-- The first block of the adjoint of the computed reduction matrix. -/
 def New.detFromColsLeftFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : Matrix a L ℂ :=
   ((detFromColsReduction e Z rows cols).val.submatrix id e.symm).toCols₁ᴴ
 
-/-- The determinant of the fixed block divided by the determinant of the adjoint reduction.
-Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
+/-- The determinant of the fixed block divided by the determinant of the adjoint reduction. -/
 def New.detFromColsScalarFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : ℂ :=
   let V := detFromColsReduction e Z rows cols
   ((V.val.submatrix id e.symm).toCols₂ᴴ * Z).det / star V.val.det
 
-/-- The computed factors express the determinant for every first block.
-Rewritten from `New.exists_det_fromCols_eq_mul_det`. -/
+/-- The computed factors express the determinant for every first block. -/
 lemma New.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (X : Matrix L a ℂ) :

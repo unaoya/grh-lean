@@ -58,8 +58,7 @@ open Matrix Shape Unitary Units
 
 variable {P : Parameters} (D : Data P)
 
-/-- The lattice basis scaled on the string agrees with the scaled filling lattice basis.
-Rewritten from `New.Filling.Fits.exists_point_eq`. -/
+/-- The lattice basis scaled on the string agrees with the scaled filling lattice basis. -/
 private lemma gradedLatticeBasis_filling_eq :
     gradedLatticeBasis D.shape.besselIndexEquiv D.ideleA D.piNIdele (D.latticeScale 0) =
       (Unitary.toUnits (D.latticeScale 0) •

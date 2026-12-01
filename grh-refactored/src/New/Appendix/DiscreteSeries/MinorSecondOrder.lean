@@ -39,15 +39,18 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {Q A A₁ A₂ A₃ L L' M S S'
 
 /-! ### Expansion of a determinant to second order -/
 
-/-- Terms of the tail from `exists_exp_eq_add_mul`, after factoring out one copy of `A`. -/
+/-- After factoring out one copy of `A`, the tail term of degree `k + 2` is
+`((k + 3).factorial : ℂ)⁻¹ • A ^ (k + 2)`. -/
 noncomputable def matrixExponentialTailTerm (A : Matrix n n ℂ) (k : ℕ) : Matrix n n ℂ :=
   ((k + 3).factorial : ℂ)⁻¹ • A ^ (k + 2)
 
-/-- The matrix formerly supplied by `exists_exp_eq_add_mul`. Rewritten as the sum of its terms. -/
+/-- The exponential tail after factoring out one copy of `A` is
+ `∑' k, matrixExponentialTailTerm A k`. -/
 noncomputable def matrixExponentialTail (A : Matrix n n ℂ) : Matrix n n ℂ :=
   ∑' k, matrixExponentialTailTerm A k
 
-/-- The identity and norm estimate from `exists_exp_eq_add_mul`, for the explicit series. -/
+/-- The exponential is `1 + A + A * A / 2 + A * matrixExponentialTail A`,
+where `‖matrixExponentialTail A‖ ≤ ‖A‖ ^ 2` when `‖A‖ ≤ 1 / 2`. -/
 lemma matrixExponentialTail_spec (hA : ‖A‖ ≤ 1 / 2) :
     NormedSpace.exp A = 1 + A + (2 : ℂ)⁻¹ • (A * A) + A * matrixExponentialTail A ∧
       ‖matrixExponentialTail A‖ ≤ ‖A‖ ^ 2 := by
@@ -146,8 +149,7 @@ lemma IsExpansion.norm_le (h : IsExpansion Q Y L S ρ) (hρ : ρ ≤ 1 / 3) : �
 
 /-- For an orthogonal projection `Q` and `‖A‖ ≤ ρ ≤ 1 / 2` in Frobenius norm, the series
 `exp A - 1 = A + A² / 2 + ⋯` is an expansion in `ρ`: `‖A‖ ≤ ρ`, `‖exp A - 1 - A‖ ≤ ρ ^ 2`, and the
-trace of `Q` times the rest `exp A - 1 - A - A² / 2` has norm at most `ρ ^ 3`.
-Rewritten using `matrixExponentialTail`. -/
+trace of `Q` times the rest `exp A - 1 - A - A² / 2` has norm at most `ρ ^ 3`. -/
 lemma isExpansion_exp (hQ : IsStarProjection Q) (hA : ‖A‖ ≤ ρ) (hρ : ρ ≤ 1 / 2) :
     IsExpansion Q (NormedSpace.exp A - 1) A ((2 : ℂ)⁻¹ • (A * A)) ρ := by
   let R := matrixExponentialTail A
@@ -194,20 +196,21 @@ lemma IsExpansion.mul (hQ : IsStarProjection Q) (h : IsExpansion Q (Y - 1) L S �
       _ ≤ (ρ + ρ') ^ 3 := by
           nlinarith [mul_nonneg (sq_nonneg ρ) h'.nonneg, mul_nonneg h.nonneg (sq_nonneg ρ')]
 
-/-- The logarithmic trace remainder in `IsExpansion.exists_det_one_add_mul_eq_exp`. -/
+/-- The trace of `logOneAdd (Q * Y)` minus its linear and quadratic trace terms. -/
 noncomputable def traceLogTail (Q Y : Matrix n n ℂ) : ℂ :=
   (logOneAdd (Q * Y)).trace - ((Q * Y).trace - (Q * Y * (Q * Y)).trace / 2)
 
-/-- The quadratic correction in `IsExpansion.exists_det_one_add_mul_eq_exp`. -/
+/-- The quadratic trace correction from replacing `Y` by its linear term `L`. -/
 def traceSquareCorrection (Q Y L : Matrix n n ℂ) : ℂ :=
   (Q * (Y - L) * (Q * Y)).trace + (Q * L * (Q * (Y - L))).trace
 
-/-- Error in the expansion from `IsExpansion.exists_det_one_add_mul_eq_exp`,
-rewritten as the sum of its trace corrections. -/
+/-- The logarithmic determinant remainder is `traceLogTail Q Y` plus the trace of
+`Q * (Y - L - S)` minus half the quadratic trace correction. -/
 noncomputable def determinantLogRemainder (Q Y L S : Matrix n n ℂ) : ℂ :=
   traceLogTail Q Y + (Q * (Y - L - S)).trace - traceSquareCorrection Q Y L / 2
 
-/-- The identity and bound from `IsExpansion.exists_det_one_add_mul_eq_exp` for the trace formula. -/
+/-- The determinant `det (1 + Q * Y)` is the exponential of the linear and quadratic trace terms
+plus the bounded remainder `determinantLogRemainder Q Y L S`. -/
 lemma IsExpansion.determinantLogRemainder_spec (hQ : IsStarProjection Q)
     (h : IsExpansion Q Y L S ρ) (hρ : ρ ≤ 1 / 3) :
     (1 + Q * Y).det =
@@ -270,23 +273,22 @@ three and more in `log (expMinor Q A₁ A₂ A₃)`. -/
 def logMinorRemainder (Q A₁ A₂ A₃ : Matrix n n ℂ) : ℂ :=
   log (expMinor Q A₁ A₂ A₃ * cexp (-logMinorQuadratic Q A₁ A₂ A₃))
 
-/-- Linear part of the three exponential factors. Rewritten from `exists_expMinor_eq_cexp`. -/
+/-- Linear part of the three exponential factors. -/
 def minorLinearPart (A₁ A₂ A₃ : Matrix n n ℂ) := A₁ + A₂ + A₃
 
-/-- Quadratic part of the same product. Rewritten from `exists_expMinor_eq_cexp`. -/
+/-- Quadratic part of the same product. -/
 noncomputable def minorSecondPart (A₁ A₂ A₃ : Matrix n n ℂ) :=
   (2 : ℂ)⁻¹ • (A₁ * A₁) + (2 : ℂ)⁻¹ • (A₂ * A₂) + A₁ * A₂ +
     (2 : ℂ)⁻¹ • (A₃ * A₃) + (A₁ + A₂) * A₃
 
-/-- Determinant remainder for the three factors. Rewritten from `exists_expMinor_eq_cexp`. -/
+/-- Determinant remainder for the three factors. -/
 noncomputable def expMinorError (Q A₁ A₂ A₃ : Matrix n n ℂ) :=
   determinantLogRemainder Q (NormedSpace.exp A₁ * NormedSpace.exp A₂ * NormedSpace.exp A₃ - 1)
     (minorLinearPart A₁ A₂ A₃) (minorSecondPart A₁ A₂ A₃)
 
 /-- Let `Q` be an orthogonal projection and let `A₁`, `A₂`, `A₃` have Frobenius norm at most
 `ρ ≤ 1 / 10`. Then the minor `expMinor Q A₁ A₂ A₃ = det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))` is the
-exponential of `logMinorQuadratic Q A₁ A₂ A₃ + r` for some `r` with `‖r‖ ≤ 216 ρ³`.
-Rewritten using `determinantLogRemainder`. Rewritten from `exists_expMinor_eq_cexp`. -/
+exponential of `logMinorQuadratic Q A₁ A₂ A₃ + r` for some `r` with `‖r‖ ≤ 216 ρ³`. -/
 lemma expMinorError_spec (hQ : IsStarProjection Q) (hρ : ρ ≤ 1 / 10)
     (h₁ : ‖A₁‖ ≤ ρ) (h₂ : ‖A₂‖ ≤ ρ) (h₃ : ‖A₃‖ ≤ ρ) :
     let r := expMinorError Q A₁ A₂ A₃
@@ -597,7 +599,7 @@ lemma norm_logMinorRemainder_le (hQ : IsStarProjection Q) (hδ : δ ≤ 1 / 20) 
 at most `δ` and commutators with `Q` of Frobenius norm at most `ζ`. Then
 `det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))` is the exponential of
 `∑ᵢ tr Q Aᵢ + ∑'_{i ≤ j} tr Q Aᵢ (1 - Q) Aⱼ + r` with `‖r‖ ≤ 10⁴ δ ζ²`, where `∑'` halves the terms
-`i = j`; the second sum is `crossTraceSum Q A₁ A₂ A₃`. Rewritten with the explicit logarithmic remainder. -/
+`i = j`; the second sum is `crossTraceSum Q A₁ A₂ A₃`. -/
 theorem det_one_add_proj_mul_eq_exp (hQ : IsStarProjection Q) (hδ : δ ≤ 1 / 20)
     (h₁ : ‖A₁‖ ≤ δ) (h₂ : ‖A₂‖ ≤ δ) (h₃ : ‖A₃‖ ≤ δ)
     (hζ₁ : ‖⁅Q, A₁⁆‖ ≤ ζ) (hζ₂ : ‖⁅Q, A₂⁆‖ ≤ ζ) (hζ₃ : ‖⁅Q, A₃⁆‖ ≤ ζ) :

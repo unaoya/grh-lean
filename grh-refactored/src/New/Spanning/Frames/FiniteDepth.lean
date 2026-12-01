@@ -103,8 +103,7 @@ theorem stableProductWeight_unique (a : Fin 𝔰.ϱ) :
     Sum.inl.injEq]
   grind
 
-/-- Read the generator of the stable products from a supplied triangular integral frame.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_stableProducts_eq_unit_mul_integers`. -/
+/-- Read the generator of the stable products from a supplied triangular integral frame. -/
 theorem stableProducts_eq_leadingCoordinateUnit (a : Fin 𝔰.ϱ) (x y : T.G)
     (b : GL (𝔰.BesselIndex ⊕ 𝔰.BesselIndex) A)
     (hb : b.val.BlockTriangular (stableProductWeight a))
@@ -172,8 +171,7 @@ theorem stableProducts_subset {a : Fin 𝔰.ϱ} (h_near : F.IsNear (a + 1) x) :
     simpa [mul_assoc] using hξx_int.isIntMatrix.mulVec hw_int (eStar a)
   rwa [partialUnitriangularGroup_mulVec_eStar hξ a.val.lt_succ_self h_orth] at h_int
 
-/-- Integrality and the volume bound for a given stable product generator.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts`. -/
+/-- Integrality and the volume bound for a given stable product generator. -/
 theorem stableProductGenerator_spec (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
     (h_inner : ⟪Z.besselVector x, Z.besselVector z⟫_ℂ ≠ 0)
     {c : Aˣ} (hc : F.stableProducts a x y = {t : A | c⁻¹.val * t ∈ integers}) :
@@ -284,8 +282,7 @@ theorem prod_mem_of_formMajorant_ne_zero (Z : F.IntermediateGroup) {j : ℕ}
 integral. Then some unit `β` of `A` lying in `integers` is an integral multiple of each of them and
 of each `r i`, `i < j`, and the weight `finHeadWeight K j r` equals `√(genIndex β) ^ K`. Here
 `genIndex β` is the inverse of the factor by which `β` scales Haar measure, and the weight is the
-product of the numbers `√(genIndex (r 0 ⋯ r l)) ^ K` over `l < j`.
-Rewritten from `exists_unit_multiple_of_prod_mem` to give the value explicitly. -/
+product of the numbers `√(genIndex (r 0 ⋯ r l)) ^ K` over `l < j`. -/
 noncomputable def minorScalingUnit (j : ℕ) (r : ℕ → Aˣ) : Aˣ :=
   ∏ l ∈ Finset.range (j + 1), ∏ a ∈ Finset.range l, r a
 
@@ -355,16 +352,14 @@ theorem two_div_modulus_pow_le_mul_sqrt_genIndex_pow {α g β γ : Aˣ} (hg : g.
         (pow_le_pow_right₀ (one_le_mul hb_base hc_base) hE)
     _ = _ := by simp [b, c, mul_pow]
 
-/-- Scale the gauge by the level and the norm of the two minor scaling units.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_gauge_of_formMajorant_ne_zero`. -/
+/-- Scale the gauge by the level and the norm of the two minor scaling units. -/
 noncomputable def formMajorantGaugeScale (F : PlaceData ι T (m + 1))
     (j : ℕ) (p q : ℕ → Aˣ) : Aˣ :=
   let β := minorScalingUnit j p
   let γ := minorScalingUnit j q
   F.levelUnit * star (β * γ) * β * γ
 
-/-- The gauge scale is integral when the form majorant is nonzero.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.formMajorantGaugeScale_spec`. -/
+/-- The gauge scale is integral when the form majorant is nonzero. -/
 theorem formMajorantGaugeScale_mem {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
     (Z : F.IntermediateGroup) {j : ℕ} (hj : j ≤ 𝔰.ϱ) (p q : ℕ → Aˣ)
     (h_ne : ∃ x : T.G, F.formMajorant j p q Z.besselVector x ≠ 0) :
@@ -377,8 +372,7 @@ theorem formMajorantGaugeScale_mem {F : PlaceData ι T (m + 1)} [h : IsLargeLatt
     (prod_mem_of_formMajorant_ne_zero Z hj hx hl).2).1
   exact mul_mem (mul_mem (mul_mem hg (isAdelic.toIsStarStable.star_mem (mul_mem hp hq))) hp) hq
 
-/-- The scale is fixed by the involution.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.formMajorantGaugeScale_spec`. -/
+/-- The scale is fixed by the involution. -/
 theorem formMajorantGaugeScale_star {F : PlaceData ι T (m + 1)} [_h : IsLargeLatticeData F]
     (j : ℕ) (p q : ℕ → Aˣ) :
     star (formMajorantGaugeScale F j p q).val = (formMajorantGaugeScale F j p q).val := by
@@ -392,9 +386,7 @@ in `integers` and fixed by the involution, with the following properties in the 
 `α`. The inverses of the products `p 0 ⋯ p (l - 1)` and `q 0 ⋯ q (l - 1)`, `l ≤ j`, have size 1
 (`Γ.IsHead`); so have `g⁻¹` if `j ≠ 0` and `1 / p i - 1 / q i` for `i < j`; and if `4 E ≤ K`, then
 `Γ.loss ^ E` is at most `(2 / modulus g) ^ K` times the weights `New.finHeadWeight K j` of `p` and
-`q`.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_gauge_of_formMajorant_ne_zero`.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.formMajorantGaugeScale_spec`. -/
+`q`. -/
 theorem formMajorantGaugeScale_spec {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
     (Z : F.IntermediateGroup) {j : ℕ} (hj : j ≤ 𝔰.ϱ) (K : ℕ) (p q : ℕ → Aˣ)
     (h_ne : ∃ x : T.G, F.formMajorant j p q Z.besselVector x ≠ 0) :
@@ -503,8 +495,7 @@ theorem mem_positions_of_formMajorant_ne_zero {F : PlaceData ι T (m + 1)} {x : 
 
 /-- Let `d i`, `i < ϱ`, be units of `A` lying in `integers`, and let `σ ≤ 1` satisfy `σ ^ 2 ≤ |d i|`
 for `j ≤ i`. Then the `d i` with `j ≤ i` have a common multiple `C` in `integers`, a unit of `A`
-fixed by the involution, of modulus at least `σ ^ (4 n)`.
-Rewritten from `exists_star_eq_common_multiple` to give the value explicitly. -/
+fixed by the involution, of modulus at least `σ ^ (4 n)`. -/
 noncomputable def selfAdjointCommonMultiple (j : ℕ) (d : Fin 𝔰.ϱ → Aˣ) : Aˣ :=
   ∏ i : Fin 𝔰.ϱ with j ≤ i.val, d i * star (d i)
 
@@ -539,8 +530,7 @@ lemma selfAdjointCommonMultiple_spec {j : ℕ} {d : Fin 𝔰.ϱ → Aˣ}
     _ = P.modulus C := by simp [C, sq]
 
 open scoped Classical in
-/-- The frame indices from `j` on for which the volume of the stable products is at most `σ²`.
-Rewritten from `New.Floors.IntegralPlace.IsLargeLatticeData.exists_volume_stableProducts_le`. -/
+/-- The frame indices from `j` on for which the volume of the stable products is at most `σ²`. -/
 noncomputable def smallStableProductIndices (F : PlaceData ι T (m + 1)) (j : ℕ)
     (σ : ℝ≥0∞) (y x : T.G) : Finset (Fin 𝔰.ϱ) :=
   univ.filter fun i : Fin 𝔰.ϱ ↦ j ≤ i.val ∧ volume (F.stableProducts i y x) ≤ σ ^ 2
@@ -567,8 +557,7 @@ be heads of length `j ≤ ϱ` for `Γ`, and let `g⁻¹` have size 1 if `j ≠ 0
 vectors of `Z` at `y` and `y * x` are not orthogonal and that these two points, moved back by the
 Weyl elements `weylElem j p` and `weylElem j q`, are near at `j`. Then for some `i ≥ j` the set
 `F.stableProducts i y x`, the coordinates at the dual of e_i of the vectors that are stable at `y`
-and `y * x`, has volume at most `σ ^ 2`.
-Rewritten using `selfAdjointCommonMultiple`. -/
+and `y * x`, has volume at most `σ ^ 2`. -/
 theorem smallStableProductIndices_nonempty {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData F]
     {x y : T.G} (Z : F.IntermediateGroup) {j : ℕ} {p q : ℕ → Aˣ} {Γ : Gauge F} (hj : j ≤ 𝔰.ϱ)
     {α : Aˣ} {hα_mem : α.val ∈ integers} {hα_star : star α.val = α.val}

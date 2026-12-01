@@ -21,8 +21,7 @@ def hermiteColumns (cols : List k) (wt : k → ℕ) : List k :=
 def hermiteRows (rows : List n) (ι : k ↪ n) (s : Finset k) : List n :=
   rows.filter (fun i ↦ decide (i ∉ s.map ι))
 
-/-- The processed columns and the accumulated row transformation.
-Rewritten from `New.IsValuationPair.hermite`. -/
+/-- The processed columns and the accumulated row transformation. -/
 def hermiteSweep (split : ValuationPairOps R) (rows : List n) (ι : k ↪ n) (y : Matrix n k A)
     (cols : List k) : Finset k × GL n A :=
   cols.foldl (fun q a ↦
@@ -94,24 +93,21 @@ private lemma hermiteSweep_spec (split : ValuationPairOps R) (rows : List n) (hr
       · exact (not_lt_of_ge (hab.2.2 b hb a (by simp)))
           (hi b (List.mem_append_left _ hb) hbi.symm)
 
-/-- The accumulated row operation and the full matrix after performing it.
-Rewritten from `New.IsValuationPair.hermite`. -/
+/-- The accumulated row operation and the full matrix after performing it. -/
 def hermiteReductionOfOrder (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (ι : k ↪ n) (y : Matrix n k A) (wt : k → ℕ := 0) : GL n A × Matrix n k A :=
   let Q := (split.hermiteSweep rows ι y (hermiteColumns cols wt)).2
   (Q, Q.val * y)
 
 /-- Hermite factors with explicit row and column enumerations. Equal weights use the given
-column order.
-Rewritten from `New.IsValuationPair.hermite`. -/
+column order. -/
 def hermiteOfOrder (split : ValuationPairOps R) (rows : List n) (cols : List k) (ι : k ↪ n)
     (y : Matrix n k A) (wt : k → ℕ := 0) : GL n A × Matrix k k A :=
   let h := split.hermiteReductionOfOrder rows cols ι y wt
   (h.1⁻¹, h.2.submatrix ι id)
 
 /-- The computed Hermite factors have exactly the integral, triangular and product
-properties of the original factorization.
-Rewritten from `New.IsValuationPair.hermite`. -/
+properties of the original factorization. -/
 lemma hermiteOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ j, j ∈ cols) (hn : cols.Nodup) (ι : k ↪ n)
     (y : Matrix n k A) (wt : k → ℕ := 0) :
@@ -138,14 +134,12 @@ lemma hermiteOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols : L
         (Fintype.sum_of_injective ι ι.injective _ _ (by simp +contextual [hrows]) fun _ ↦ rfl).symm
   · rw [inv_inv, submatrix_mul _ _ ι id id Function.bijective_id, submatrix_id_id]
 
-/-- Hermite factors for `Fin` indices, with increasing indices breaking weight ties.
-Rewritten from `New.IsValuationPair.hermite`. -/
+/-- Hermite factors for `Fin` indices, with increasing indices breaking weight ties. -/
 def hermiteFin {m p : ℕ} (split : ValuationPairOps R) (ι : Fin p ↪ Fin m)
     (y : Matrix (Fin m) (Fin p) A) (wt : Fin p → ℕ := 0) :=
   split.hermiteOfOrder (List.finRange m) (List.finRange p) ι y wt
 
-/-- The computed finite Hermite factors give the original existence statement.
-Rewritten from `New.IsValuationPair.hermite`. -/
+/-- The computed finite Hermite factors give the original existence statement. -/
 lemma exists_hermiteFin {m p : ℕ} (split : ValuationPairOps R) (ι : Fin p ↪ Fin m)
     (y : Matrix (Fin m) (Fin p) A) (wt : Fin p → ℕ := 0) :
     ∃ᵉ (U ∈ intGL (Fin m) R) (D : Matrix (Fin p) (Fin p) A),
@@ -155,14 +149,12 @@ lemma exists_hermiteFin {m p : ℕ} (split : ValuationPairOps R) (ι : Fin p ↪
     (by simp) (by simp) (List.nodup_finRange p) ι y wt
   exact ⟨h.1, hs.1, h.2, hs.2⟩
 
-/-- Append a zero block to use Hermite reduction for primitive columns.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- Append a zero block to use Hermite reduction for primitive columns. -/
 def primitiveFactors (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (X : Matrix n k A) (wt : k → ℕ) : GL (n ⊕ k) A × Matrix k k A :=
   split.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr) cols .inr (X.fromRows 0) wt
 
-/-- The blocks of the padded Hermite factors recover the input and square factor.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- The blocks of the padded Hermite factors recover the input and square factor. -/
 lemma primitiveFactors_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (X : Matrix n k A) (wt : k → ℕ) :
@@ -178,8 +170,7 @@ lemma primitiveFactors_spec (split : ValuationPairOps R) (rows : List n) (cols :
   · simpa [primitiveFactors, toBlocks₂₁, mul_apply] using congrFun₂ hinv i j
 
 /-- Compute the triangular multiplier using the supplied left inverse. The inverse of the
-multiplier is the square factor of the padded Hermite reduction.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+multiplier is the square factor of the padded Hermite reduction. -/
 def primitiveMultiplier (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (X : Matrix n k A) (L : Matrix k n A) (hL : L * X = 1) (wt : k → ℕ := 0) : GL k A :=
@@ -189,14 +180,12 @@ def primitiveMultiplier (split : ValuationPairOps R) (rows : List n) (cols : Lis
     rw [Matrix.mul_assoc, ← (split.primitiveFactors_spec rows cols hr hc hn X wt).2.2.1, hL]
   ⟨b, h.2, hb, mul_eq_one_comm.1 hb⟩
 
-/-- The computed multiplier and the left inverse from its padded Hermite reduction.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- The computed multiplier and the left inverse from its padded Hermite reduction. -/
 def primitiveLeftInverse (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (X : Matrix n k A) (wt : k → ℕ := 0) : Matrix k n A :=
   (split.primitiveFactors rows cols X wt).1⁻¹.val.toBlocks₂₁
 
-/-- Both the normalized input and its computed left inverse are integral.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- Both the normalized input and its computed left inverse are integral. -/
 lemma primitiveMultiplier_leftInverse_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (X : Matrix n k A) (L : Matrix k n A) (hL : L * X = 1) (wt : k → ℕ := 0) :
@@ -221,8 +210,7 @@ lemma primitiveMultiplier_leftInverse_spec (split : ValuationPairOps R) (rows : 
   change h.1⁻¹.val.toBlocks₂₁ * (X * b.val) = 1
   rw [← Matrix.mul_assoc, hinv, ← hD, Units.inv_mul]
 
-/-- The computed multiplier is block triangular and makes the input primitive.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- The computed multiplier is block triangular and makes the input primitive. -/
 lemma primitiveMultiplier_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (X : Matrix n k A) (L : Matrix k n A) (hL : L * X = 1) (wt : k → ℕ := 0) :
@@ -231,14 +219,12 @@ lemma primitiveMultiplier_spec (split : ValuationPairOps R) (rows : List n) (col
   obtain ⟨ht, hX, hJ, hJX⟩ := split.primitiveMultiplier_leftInverse_spec rows cols hr hc hn X L hL wt
   exact ⟨ht, hX, split.primitiveLeftInverse rows cols X wt, hJ, hJX⟩
 
-/-- A right multiplier clearing columns outside the embedding, computed by transposition.
-Rewritten from `New.IsValuationPair.exists_mul_clear_cols`. -/
+/-- A right multiplier clearing columns outside the embedding, computed by transposition. -/
 def clearColsOfOrder (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (M : Matrix k n A) (ι : k ↪ n) : GL n A :=
   transposeGL (split.hermiteOfOrder rows cols ι Mᵀ 0).1⁻¹
 
-/-- The right multiplier is integral and clears the prescribed columns.
-Rewritten from `New.IsValuationPair.exists_mul_clear_cols`. -/
+/-- The right multiplier is integral and clears the prescribed columns. -/
 lemma clearColsOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (M : Matrix k n A) (ι : k ↪ n) :
@@ -263,8 +249,7 @@ lemma exists_fullOrder (ι : Type*) [Fintype ι] [DecidableEq ι] :
   exact ⟨l, hn, fun i ↦ List.mem_toFinset.1 (he.symm ▸ Finset.mem_univ i)⟩
 
 omit [DecidableEq k] in
-/-- The Hermite computation implies the original existence statement at any finite indices.
-Rewritten from `New.IsValuationPair.hermite`. -/
+/-- The Hermite computation implies the original existence statement at any finite indices. -/
 lemma exists_hermite (split : ValuationPairOps R) (ι : k ↪ n) (y : Matrix n k A)
     (wt : k → ℕ := 0) :
     ∃ᵉ (U ∈ intGL n R) (D : Matrix k k A),
@@ -276,8 +261,7 @@ lemma exists_hermite (split : ValuationPairOps R) (ι : k ↪ n) (y : Matrix n k
   have hs := split.hermiteOfOrder_spec rows cols hr hc hn ι y wt
   exact ⟨h.1, hs.1, h.2, hs.2⟩
 
-/-- The primitive computation recovers the original conclusion from existence of a left inverse.
-Rewritten from `New.IsValuationPair.exists_isPrimitiveMatrix_mul`. -/
+/-- The primitive computation recovers the original conclusion from existence of a left inverse. -/
 lemma exists_primitiveMultiplier (split : ValuationPairOps R) {X : Matrix n k A}
     (hX : HasLeftInv X) (wt : k → ℕ := 0) :
     ∃ b : GL k A, b.val.BlockTriangular wt ∧ IsPrimitiveMatrix R (X * b.val) := by
@@ -288,8 +272,7 @@ lemma exists_primitiveMultiplier (split : ValuationPairOps R) {X : Matrix n k A}
     split.primitiveMultiplier_spec rows cols hr hc hn X L hL wt⟩
 
 omit [DecidableEq k] in
-/-- Column clearing recovers the original existence statement for all finite indices.
-Rewritten from `New.IsValuationPair.exists_mul_clear_cols`. -/
+/-- Column clearing recovers the original existence statement for all finite indices. -/
 lemma exists_clearCols (split : ValuationPairOps R) (M : Matrix k n A) (ι : k ↪ n) :
     ∃ V ∈ intGL n R, ∀ᵉ (a : k) (j ∉ Set.range ι), (M * V.val) a j = 0 := by
   classical

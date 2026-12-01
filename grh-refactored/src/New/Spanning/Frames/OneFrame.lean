@@ -47,8 +47,7 @@ variable {R ι : Type} {𝔰 : Shape} [CommRing R] [StarRing R] [TopologicalSpac
 
 /-! ### Estimates for pairing kernels -/
 
-/-- If the kernel vanishes along the floor orbit, its pivot integral is zero.
-Rewritten from `New.Floors.PlaceData.exists_ne_zero_of_pivotL1Norm_ne_zero`. -/
+/-- If the kernel vanishes along the floor orbit, its pivot integral is zero. -/
 lemma pivotL1Norm_eq_zero_of_vanishes
     (h_zero : ∀ x ∈ floorGroup l, k (x * g) (x * y) = 0) :
     F.pivotL1Norm l k g y = 0 := by
@@ -416,8 +415,7 @@ lemma Gauge.measurable_cutSquare {k : T.G → T.G → ℂ} {d : T.G} (hK : F.IsP
   unfold cutSquare closeMass
   fun_prop
 
-/-- The two factors and lift associated to the specified translate of the near point.
-Rewritten from `New.Floors.Gauge.exists_centre_of_isNear`. -/
+/-- The two factors and lift associated to the specified translate of the near point. -/
 lemma Gauge.centre_of_nearTranslate_spec (Γ : Gauge F) (a : Fin 𝔰.ϱ) {g y n₀ ν₀ : T.G}
     {ξ : T.G} (hξ : ξ ∈ partialUnitriangularGroup (a + 1)) (h_box : ξ * g ∈ F.boxSet)
     (hn₀ : n₀ ∈ floorUnipotent a) (hν₀ : ν₀ ∈ unipotentBelow a)
@@ -565,8 +563,7 @@ lemma Gauge.lintegral_cutSquare_le (Γ : Gauge F) {k : T.G → T.G → ℂ} {d :
       ← hK.pivotL1Norm_sq_le_of_floorMassLe_one h_vol, ← hK.enorm_partialCorrelation_le]
     simp
 
-/-- Convolve the measure on the top floor with the Heisenberg measures of the indicated floors.
-Rewritten from `New.Floors.Gauge.exists_factor_cutSquare_le`. -/
+/-- Convolve the measure on the top floor with the Heisenberg measures of the indicated floors. -/
 def PlaceData.cutSquareTailMeasure (F : PlaceData ι T m) : ℕ → ℕ → Measure T.G
   | _, 0 => F.quotientMeasureFrom 0
   | l, n + 1 => heisenbergMeasure l ∗ₘ F.cutSquareTailMeasure (l + 1) n
@@ -580,8 +577,7 @@ instance [F.groupMeasure.IsHaarMeasure] (l n : ℕ) :
     have := ih (l + 1)
     infer_instance
 
-/-- The measure left after the Heisenberg measures below floor `l` have been factored out.
-Rewritten from `New.Floors.Gauge.exists_factor_cutSquare_le`. -/
+/-- The measure left after the Heisenberg measures below floor `l` have been factored out. -/
 def PlaceData.cutSquareQuotientMeasure (F : PlaceData ι T m) (l : ℕ) : Measure T.G :=
   F.cutSquareTailMeasure l (𝔰.ϱ + 1 - l)
 
@@ -593,8 +589,7 @@ the product of all costs times the squared L² norm of the kernel.
 
 The factorization is a form of Weil's quotient integral formula for the unipotent group of the
 first `l` floors, with an s-finite measure `ρ` on the group in place of the invariant measure on
-cosets.
-Rewritten from `New.Floors.Gauge.exists_factor_cutSquare_le`. -/
+cosets. -/
 lemma Gauge.cutSquareQuotientMeasure_spec (Γ : Gauge F) [F.groupMeasure.IsHaarMeasure]
     {k : T.G → T.G → ℂ} {d : T.G} {l : ℕ} (hK : F.IsPairingKernel j k d) (hjl : j ≤ l)
     (hl : l ≤ 𝔰.ϱ + 1) :

@@ -215,13 +215,13 @@ lemma vectorOfLastEntry_eq_mulVec (x : 𝔰.κ → A) :
         (x ⊕ᵥ fun _ : Unit ↦ (-(star π)⁻¹ : Aˣ) * t) := by
   -- One case for each kind of index: the `e_a`, the basis of `X₀`, the vector `z`, the `e*_a`.
   ext (a | (k | ⟨⟩) | a)
-  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct, one_apply]
-  · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct,
+  · simp [vectorOfLastEntry, besselLatticeBasis, mulVec, dotProduct, one_apply]
+  · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, mulVec, dotProduct,
     one_apply]
-  · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct,
+  · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, mulVec, dotProduct,
     one_apply,
       mul_assoc, mul_left_comm]
-  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct, one_apply]
+  · simp [vectorOfLastEntry, besselLatticeBasis, mulVec, dotProduct, one_apply]
 
 end TailBasis
 
@@ -305,7 +305,7 @@ lemma IntegralPlace.ae_vectorOfLastEntry_mem_lastVectorQuadric (hN : π * star (
     have h_ne (a : 𝔰.MiddleIndex) : i ≠ inr (inl a) := by
       rintro rfl
       cases a <;> simp [floorOf] at hi
-    simp [vectorOfLastEntry_eq_mulVec, inclMatrix, mulVec, dotProduct, one_apply, h_ne]
+    simp [vectorOfLastEntry_eq_mulVec, mulVec, dotProduct, one_apply, h_ne]
   have h_sphere : star x ⬝ᵥ x = ↑(π * star π)⁻¹ * t * star t - N := by
     rw [hx, ← hN]
     simp [lastEntrySphereIndex]

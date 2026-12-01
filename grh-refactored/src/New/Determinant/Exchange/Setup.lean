@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 
@@ -26,6 +26,11 @@ public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 | `ν`, `μ` | The automorphic character of the norm-one ideles and its integral weight at the infinite places. |
 | `halfRank` | Half the even rank in the construction at infinity. |
 | `K`, `C` | Positive multiplier of the L-value product in the exchange, and real analytic bound, respectively. Use `planeSize` for the scale in plane descent. |
+| `ρ'` | `finiteLevelPeriodWeight`: the real period weight restricted to the finite block translates of the standard level. |
+| `d₀` | `scaledPartnerDeterminant`: the determinant of the scaled basis of the column-side partner. |
+| `κ₀` | `periodVacuumFactor`: the large-to-small vacuum ratio times `√(ideleAbs d₀) ^ card n`. |
+| `R`, `ε` | The unfolding factor of `ρ'` and the row datum scalar of the adapted frame, respectively. |
+| `c`, `periodScale` | `periodExchangeCoefficient` is `R * (κ₀ * ε * ν^E(d₀) * I₀)`. `periodExchangeScale` is `‖R * κ₀‖`. |
 | `M` | Domain submodule of an equivariant linear lift. Write `naturalWeight` when a natural weight is used as a polynomial exponent. |
 -/
 

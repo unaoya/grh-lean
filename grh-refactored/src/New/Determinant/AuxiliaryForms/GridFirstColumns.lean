@@ -94,7 +94,7 @@ def triangleLevelFactor (D : Data P) (j : ℕ) : ℂ :=
 /-- Let `π_M = D.piM`, let `Q` be the product of the places of a twist `ϑ`, and put `𝔪₀ = π_M Q` and
 `𝔪 = π_M ^ D.natB * Q` (`gridModulus ϑ`). For the space `Y_j` at the node `(false, 0, j)`, the order
 `triangleGLCard false ϑ j` of `GL(Y_j)` modulo `𝔪₀` is `triangleLevelFactor D j` times
-`levelIndex ϑ false 0 j`. Rewritten with the explicit factor at every twist. -/
+`levelIndex ϑ false 0 j`. -/
 lemma triangleGLCard_eq_mul_levelIndex (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) :
     D.triangleGLCard false ϑ j = D.triangleLevelFactor j * levelIndex ϑ false 0 j := by
   let R₀ : Type := (D.triangleModulus false ϑ).ResidueRing
@@ -162,11 +162,11 @@ lemma diagonalPeriodForm_formRep (D : Data P) (ϑ : D.MFoldTwist) {j : ℕ} {hj 
   simp only [F, h_mul] -- before `Prod.mul_def` takes the product in `h_mul` apart
   simp [Prod.mul_def]
 
-/-- Let `𝔟` be `D.gridLevelGen = D.piM ^ D.natB`. A form `φ` in `D.gridLevelForms 0`, that is of
+/-- Let `𝔟` be `D.gridLevelGen = D.piM ^ D.natB`. A form `φ` in `D.GridLevelForm 0`, that is of
 level `𝔟` on `Ỹ^0_0`, is fixed under `formRep` by the block matrix
 `U.block (D.gridDiagEquiv 0) (u, 1)`, written `diag(u, 1)`, for every `u` on `Y₀` in
 `principalLevel` of `𝔟`. -/
-lemma formRep_block_one_eq_self (D : Data P) (φ : D.gridLevelForms 0)
+lemma formRep_block_one_eq_self (D : Data P) (φ : D.GridLevelForm 0)
     {u : Gf D.E (D.GridIndex false 0 0)}
     (hu : u ∈ principalLevel (D.GridIndex false 0 0) D.gridLevelGen) :
     (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true)
@@ -192,15 +192,13 @@ lemma gridKernel_zero_true_eq_star (D : Data P) :
 product. The chosen places are the prime divisors of `π_M = D.piM`, and `J_M = D.chosenLevel` is the
 group of integral points that reduce to `1` at them. The family `(D.levelPlaces ϑ).placeAt` adds the
 places of the modulus `Q` of a twist `ϑ`, so its level `levelOf … ⊥` is the level `𝔪₀ = π_M Q`. The
-space `gridLevelForms 0` consists of the forms on `Ỹ^0_0` of principal level `𝔟 = π_M ^ D.natB`. At
+space `GridLevelForm 0` consists of the forms on `Ỹ^0_0` of principal level `𝔟 = π_M ^ D.natB`. At
 a real point `g` there is a linear map `periodRepr` from it to the forms on `Y₀` of level `J_M` such
 that, for every `ϑ` and every form `y` on `Y₀` of level `𝔪₀`, the Petersson product of `y` and
-`periodRepr φ` is the period at `g` of the conjugate of `y` and `φ`.
-Rewritten from `exists_petersson_eq_diagonalPeriodForm` to give the value explicitly. -/
+`periodRepr φ` is the period at `g` of the conjugate of `y` and `φ`. -/
 noncomputable def diagonalPeterssonFunctional (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
-    D.gridLevelForms 0 →ₗ[ℂ]
-        levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) D.chosenLevel :=
+    D.GridLevelForm 0 →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
   let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
   have he_cusp : IsCuspKernel 0 (D.gridKernel false 0 0 false) :=
     (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).left
@@ -214,16 +212,16 @@ noncomputable def diagonalPeterssonFunctional (D : Data P)
   let conjPeriod := (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm he_star).flip.compr₂ₛₗ
     (starLinearEquiv ℂ).toLinearMap
   LinearMap.applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ
-      conjPeriod.domRestrict₁₂ (D.gridLevelForms 0) (levelSpace ρ D.chosenLevel)
+      conjPeriod.domRestrict₁₂ (D.GridLevelForm 0) (D.PrincipalForm (D.spaceY 0))
 
-/-- Specification of the expression from `exists_petersson_eq_diagonalPeriodForm`. -/
+/-- The diagonal Petersson functional represents the pairing with the diagonal period form. -/
 lemma diagonalPeterssonFunctional_spec (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
     let periodRepr := D.diagonalPeterssonFunctional g
-    ∀ (φ : D.gridLevelForms 0) (ϑ : D.MFoldTwist),
+    ∀ (φ : D.GridLevelForm 0) (ϑ : D.MFoldTwist),
         ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false))
           (levelOf (D.levelPlaces ϑ).placeAt ⊥),
-        (D.gridSpace 0 false 0 0).petersson y (periodRepr φ) =
+        (D.gridSpace 0 false 0 0).petersson y (periodRepr φ).val =
           diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y) φ := by
   -- `periodRepr φ` represents the functional `conjPeriod φ`, the conjugate of the period, on the
   -- finite-dimensional space of forms of level `J_M`. For `y` of level `𝔪₀`, translation by `J_M`
@@ -242,15 +240,15 @@ lemma diagonalPeterssonFunctional_spec (D : Data P)
     (starLinearEquiv ℂ).toLinearMap
   have conjPeriod_apply (φ : D.GridForm true 0 0) (y) :
       conjPeriod φ y = star (diagonalPeriodForm 1 zero_le g (conjForm he_star y) φ) := rfl
-  let periodRepr : D.gridLevelForms 0 →ₗ[ℂ] levelSpace ρ D.chosenLevel :=
+  let periodRepr : D.GridLevelForm 0 →ₗ[ℂ] levelSpace ρ D.chosenLevel :=
     LinearMap.applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ
-      conjPeriod.domRestrict₁₂ (D.gridLevelForms 0) (levelSpace ρ D.chosenLevel)
+      conjPeriod.domRestrict₁₂ (D.GridLevelForm 0) (levelSpace ρ D.chosenLevel)
   -- `periodRepr φ` is the value at `1` of the adjoint of the functional `conjPeriod φ`.
-  have h_repr (φ : D.gridLevelForms 0) (y : levelSpace ρ D.chosenLevel) :
+  have h_repr (φ : D.GridLevelForm 0) (y : levelSpace ρ D.chosenLevel) :
       innerₛₗ ℂ (periodRepr φ).1 y = conjPeriod φ y := by
     simpa [-diagonalPeriodForm] using!
       ((conjPeriod φ).domRestrict (levelSpace ρ D.chosenLevel)).adjoint_inner_left y 1
-  change ∀ (φ : D.gridLevelForms 0) (ϑ : D.MFoldTwist),
+  change ∀ (φ : D.GridLevelForm 0) (ϑ : D.MFoldTwist),
         ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false))
           (levelOf (D.levelPlaces ϑ).placeAt ⊥),
         (D.gridSpace 0 false 0 0).petersson y (periodRepr φ) =
@@ -800,8 +798,7 @@ unitary group of `Ỹ^0_0`. Move `y'` and `φ` down the first columns by the com
 `transposedChain` of transposed theta lifts, `y'` at the twist `ϑ` and `φ` at the trivial twist `1`.
 The period at `g` of the images is a constant, independent of `ϑ`, times `gridPeriod` of
 `Ψ⁰ = firstPathDatum` at `(ϑ, y', φ)`: the sum over the tuples `S` on the first path of `Ψ⁰ ϑ S`
-times the period at `g` of the images of `y'` and `φ` under the matrices of `S`.
-Rewritten with the explicit product `firstPathFactor`. -/
+times the period at `g` of the images of `y'` and `φ` under the matrices of `S`. -/
 lemma diagonalPeriodForm_transposedChain_eq
     (ϑ : D.MFoldTwist) (g : GInf D.E (D.gridSigns true 0 0 0))
     (y' : D.GridForm false 0 D.m) (φ : D.GridForm true 0 D.m) :

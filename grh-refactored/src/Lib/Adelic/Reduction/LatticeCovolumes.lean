@@ -96,7 +96,7 @@ lemma fromRows_mul_fromCols_eq_one {P : Matrix σ π A} {Q : Matrix π σ A} {n 
   simp [← fromBlocks_one, hPQ, hPn, hln, Matrix.mul_assoc, sub_eq_add_neg, Matrix.add_mul]
 
 /-- Recover the coordinates of a vector in the orthogonal complement from the first
-left inverse. Rewritten from `New.exists_mulVec_eq_of_orthogonal`. -/
+left inverse. -/
 def orthogonalCoordinates [StarRing A] (J : GL π A) (r : Matrix σ π A) (v : π → A) : σ → A :=
   (J⁻¹.val * rᴴ)ᴴ *ᵥ J.val *ᵥ v
 
@@ -162,8 +162,7 @@ lemma genIndex_det_conj_of_isIntMatrix [PolishSpace A] (hn : IsIntMatrix R n) (h
     rw [← det_comm' hnl hln, ← Matrix.mul_assoc, ← hu_eq, det_mul]
   simp [h_det, genIndex_det_eq_one ad.isOpen_isCompact.1 ad.isOpen_isCompact.2 hu]
 
-/-- Read the two diagonal units of a block upper triangular unit from its inverse.
-Rewritten from `New.exists_isPrimitiveMatrix_mul_fromBlocks`. -/
+/-- Read the two diagonal units of a block upper triangular unit from its inverse. -/
 def upperBlockUnits (b : GL (σ ⊕ τ) A) (h_lower : b.val.toBlocks₂₁ = 0) :
     GL σ A × GL τ A :=
   have h₁ : b⁻¹.val.toBlocks₁₁ * b.val.toBlocks₁₁ = 1 := by
@@ -188,8 +187,7 @@ lemma fromBlocks_upperBlockUnits (b : GL (σ ⊕ τ) A) (h_lower : b.val.toBlock
   change fromBlocks b.val.toBlocks₁₁ b.val.toBlocks₁₂ 0 b.val.toBlocks₂₂ = b.val
   rw [← h_lower, fromBlocks_toBlocks]
 
-/-- Normalize the columns by Hermite reduction and return the two diagonal units and upper block.
-Rewritten from `New.exists_isPrimitiveMatrix_mul_fromBlocks`. -/
+/-- Normalize the columns by Hermite reduction and return the two diagonal units and upper block. -/
 def primitiveBlocks (split : ValuationPairOps R) (rows : List π) (cols : List (σ ⊕ τ))
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (m : Matrix π (σ ⊕ τ) A) (L : Matrix (σ ⊕ τ) π A) (hL : L * m = 1) :
@@ -233,8 +231,7 @@ lemma preimageLattice_eq_colLattice_of_primitive (a : GL σ A)
   exact ⟨l *ᵥ m *ᵥ v, hl_int.mulVec hv, by simp [h_inv]⟩
 
 omit [StarRing A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A] ad in
-/-- The computed Hermite multiplier and its integral left inverse give the preimage lattice.
-Rewritten from `New.exists_preimageLattice_eq_colLattice`. -/
+/-- The computed Hermite multiplier and its integral left inverse give the preimage lattice. -/
 lemma primitivePreimageLattice_spec (split : ValuationPairOps R) (rows : List π) (cols : List σ)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (L : Matrix σ π A) (hL : L * m = 1) :
@@ -517,8 +514,7 @@ lemma isUnimodular [IsStarStable R] (h : IsQuotientBasis R J ι B q) (hJ : IsUni
 
 end IsQuotientBasis
 
-/-- Representatives for the quotient basis from a supplied block triangular change of basis.
-Rewritten from `New.exists_isQuotientBasis`. -/
+/-- Representatives for the quotient basis from a supplied block triangular change of basis. -/
 def quotientBasisRepresentatives (ι : Matrix π σ A) (y : Matrix π μ A)
     (z : Matrix σ μ A) (e : GL μ A) : Matrix π μ A :=
   ι * z + y * e.val
@@ -607,8 +603,7 @@ open NumberField MeasureTheory Matrix Finset Variety ZSpan MeasurableEquiv mixed
 
 variable {E n : Type _} [Field E] [CMType E] [Fintype n]
 
-/-- Translate a supplied class representative by a rational vector of trivial class.
-Rewritten from `New.existsUnique_mul_toRealVectors_add_mem`. -/
+/-- Translate a supplied class representative by a rational vector of trivial class. -/
 def classLatticeTranslate (y₀ y : n → E) : n → E := y + y₀
 
 /-- A supplied trivial-class translate of the shifted point returns the desired class. -/
@@ -648,8 +643,7 @@ lemma existsUnique_mul_toRealVectors_add_mem [DecidableEq n] {t : RealVectors E 
     congrArg Subtype.val (hl_eq ⟨_, h_mem.2 ⟨y' - y₀, by simp [hy'], rfl⟩⟩ hy'_shift)
   exact sub_eq_iff_eq_add.1 (toRealVectors_injective (ht.mul_left_cancel h_eq))
 
-/-- The parallelotope of a supplied real basis of the class lattice.
-Rewritten from `New.exists_fundamental_domain_classLattice`. -/
+/-- The parallelotope of a supplied real basis of the class lattice. -/
 noncomputable def classLatticeDomain {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℝ (RealVectors E n)) : Set (RealVectors E n) :=
   fundamentalDomain b
@@ -739,8 +733,7 @@ lemma exists_fundamental_domain_classLattice [DecidableEq n] (t : RealVectors E 
   let b : Module.Basis _ ℝ (RealVectors E n) := (Module.finBasis ℤ L).ofZLatticeBasis ℝ
   exact ⟨classLatticeDomain b, classLatticeDomain_spec t ht m b (Module.Basis.ofZLatticeBasis_span ..)⟩
 
-/-- Translate each coordinate into its domain in the supplied order.
-Rewritten from `New.Filling.existsUnique_mul_mem_box`. -/
+/-- Translate each coordinate into its domain in the supplied order. -/
 def Filling.boxTranslation {G ι : Type*} [Group G] {V : ι → Type*}
     [∀ i : ι, AddGroup (V i)] (c : G → ∀ i : ι, V i) {Γ : Subgroup G}
     {L : ∀ i : ι, AddSubmonoid (V i)} (order : List ι)
@@ -883,7 +876,7 @@ noncomputable def Filling.imSkewScale (t : InfinitePlace E → ℝ) (ι : 𝓞 E
 
 open scoped Classical in
 /-- The parallelotope of the rescaled lattice of the totally real subfield using a supplied
-imaginary unit. Rewritten from `New.Filling.exists_fundamental_domain_im_skew`. -/
+imaginary unit. -/
 noncomputable def Filling.imSkewDomain (t : InfinitePlace E → ℝ) (ι : 𝓞 E)
     (hι_sq : ι * ι = -1) (ht : ∀ v, t v ≠ 0) : Set (InfinitePlace E → ℝ) :=
   letI : Algebra.IsAlgebraic ℚ E := NumberField.isAlgebraic E
@@ -992,8 +985,7 @@ lemma volume_fundamentalDomain_basisOneI : volume (fundamentalDomain Complex.bas
     ← Complex.toBasis_orthonormalBasisOneI, OrthonormalBasis.coe_toBasis,
     OrthonormalBasis.volume_parallelepiped]
 
-/-- The fundamental domain obtained from a supplied integral basis of the lattice.
-Rewritten from `New.exists_isAddFundamentalDomain_of_integral`. -/
+/-- The fundamental domain obtained from a supplied integral basis of the lattice. -/
 noncomputable def integralLatticeDomain {V σ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [Fintype σ] (L : Submodule ℤ V) [DiscreteTopology L]
     [IsZLattice ℝ L] (b : Basis σ ℤ L) : Set V :=

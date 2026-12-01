@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.Global.ArtinMap
 public import Lib.ClassField.Places.Ideles
-public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 
 /-! # Galois characters from the norm-one torus -/
 

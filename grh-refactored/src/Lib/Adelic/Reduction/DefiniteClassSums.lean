@@ -65,8 +65,7 @@ namespace New.Space
 variable {E : Type*} [Field E] [CMType E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
 
-/-- The short-basis bound with the absolute norm of the different.
-Rewritten from `New.Space.exists_short_basis_matrix`. -/
+/-- The short-basis bound with the absolute norm of the different. -/
 noncomputable abbrev differentShortBasisConst (E : Type*) [Field E] [NumberField E]
     (n : Type*) [Fintype n] : ℕ :=
   shortBasisConst E n (Ideal.absNorm (differentIdeal ℤ (𝓞 E)))
@@ -375,8 +374,7 @@ lemma integral_quotMeasure_eq_classSum {V : Space E n 1} {F : G E (1 : n → ℤ
         rw [classSum, finsum_eq_sum_of_fintype, Finset.mul_sum]
         exact Finset.sum_congr rfl fun c _ ↦ by rw [mul_smul_comm, inv_natCast_smul_eq ℝ ℚ]
 
-/-- For a hermitian space `V` of rank zero, `∫ _ : G E t, (1 : ℂ) ∂V.quotMeasure = 1`.
-Rewritten from `New.Exchange.integral_one_quotMeasure_of_isEmpty`. -/
+/-- For a hermitian space `V` of rank zero, `∫ _ : G E t, (1 : ℂ) ∂V.quotMeasure = 1`. -/
 lemma integral_one_quotMeasure_of_isEmpty [IsEmpty n] {t : n → ℤˣ} (V : Space E n t) :
     ∫ _ : G E t, (1 : ℂ) ∂V.quotMeasure = 1 := by
   -- The space is definite, so the volume is a class sum; the group is trivial, so there is one

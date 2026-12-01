@@ -204,8 +204,7 @@ lemma IsBesselFunction.smul_of_invariant {Y : 𝔰.G₁ → EuclideanSpace ℂ I
     (toBesselH_mem _)),
       hY.map_unitary_mul]
 
-/-- A finite nonzero `q` can be scaled to any natural number by the square of a real number.
-Rewritten using the explicit construction. -/
+/-- A finite nonzero `q` can be scaled to any natural number by the square of a real number. -/
 lemma enorm_sqrt_div_sq_mul_eq {q : ℝ≥0∞} (hq_ne : q ≠ 0) (hq_fin : q ≠ ⊤) (k : ℕ) :
     ‖√(k / q.toReal)‖ₑ ^ 2 * q = k := by
   have hq_pos : 0 < q.toReal := toReal_pos hq_ne hq_fin
@@ -339,19 +338,16 @@ lemma lintegral_besselGraph_mul_eq {x : 𝔰.G₁} (φ : 𝔰.G₁ → ℝ≥0�
   simpa [mul_assoc] using lintegral_mul_right_eq_self (μ := 𝔰.besselGraphMeasure)
     (fun s ↦ φ (x⁻¹ * (s.val.fst * y))) ⟨_, h_mem⟩
 
-/-- The decay kernel integrated over the Bessel graph.
-Rewritten from `New.exists_isDecayMajorant_besselAverage`. -/
+/-- The decay kernel integrated over the Bessel graph. -/
 noncomputable def besselAverageDecayKernel (g : 𝔰.G₁) : ℝ≥0∞ :=
   .ofReal ((2 / ‖g.val.val‖) ^ (9 * 𝔰.r ^ 2))
 
-/-- The decay majorant of the normalised Bessel average.
-Rewritten from `New.exists_isDecayMajorant_besselAverage`. -/
+/-- The decay majorant of the normalised Bessel average. -/
 noncomputable def besselAverageMajorant (x : 𝔰.G₁) (c : ℝ) (y : 𝔰.G₁) : ℝ≥0∞ :=
   ‖c‖ₑ * ∫⁻ s : 𝔰.besselGraph,
     besselAverageDecayKernel (x⁻¹ * (s.val.fst * y)) ∂𝔰.besselGraphMeasure
 
-/-- The uniform bound for the decay majorant.
-Rewritten from `New.exists_isDecayMajorant_besselAverage`. -/
+/-- The uniform bound for the decay majorant. -/
 noncomputable def besselAverageMajorantBound (x : 𝔰.G₁) (c : ℝ) : ℝ≥0∞ :=
   ‖c‖ₑ * (.ofReal (16 ^ (9 * 𝔰.r ^ 2)) * besselBallVolume (ε := ε) x)
 
@@ -364,8 +360,7 @@ a unit vector `v` and a point `x` with `besselLength x ≤ b ^ (5 n)`. Suppose t
 `r + L + 1 ≤ b ^ 4`, `m ≤ 301 r ^ 2` and `3 r ^ 3 f ≤ A`. Then `F` and its cut `F♭ = besselCut b F`
 have a decay majorant (`IsDecayMajorant`): a left 𝖴H-invariant function `w ≤ a < ∞` such that
 `‖F y‖` and `‖F♭ y‖`, each multiplied by `max 1 (besselLength y / b ^ (6 n)) ^ (3 r ^ 3 f)`, are at
-most `w y`, and `a ∫ w ≤ b ^ (400 r ^ 2) * card I`.
-Rewritten from `New.exists_isDecayMajorant_besselAverage`. -/
+most `w y`, and `a ∫ w ≤ b ^ (400 r ^ 2) * card I`. -/
 lemma besselAverageMajorant_spec {f m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : EuclideanSpace ℂ I}
     (h_gap : l.HasLargeGap A) (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) (hv : ‖v‖ = 1)
     (h_volume : besselBallVolume (ε := ε) x ≤ ENNReal.ofReal (b ^ m) *
@@ -417,15 +412,13 @@ lemma besselAverageMajorant_spec {f m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : Eucl
       bound_ne_top := by finiteness [besselBallVolume_ne_top (ε := ε) x]
       bound_mul_lintegral_le := h_integral }
 
-/-- The scalar that normalises the Bessel average to squared norm `card I`.
-Rewritten from `New.exists_isCutPair_besselAverage`. -/
+/-- The scalar that normalises the Bessel average to squared norm `card I`. -/
 noncomputable def besselAverageNormalization (l : HCParam ε)
     (rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ) (x : 𝔰.G₁)
     (v : EuclideanSpace ℂ I) : ℝ :=
   √(card I / (∫⁻ y, ‖besselAverage l rep x v y‖ₑ ^ 2 ∂besselQuotMeasure).toReal)
 
-/-- The normalised Bessel average as a continuous function.
-Rewritten from `New.exists_isCutPair_besselAverage`. -/
+/-- The normalised Bessel average as a continuous function. -/
 noncomputable def normalizedBesselAverage (x : 𝔰.G₁) {v : EuclideanSpace ℂ I}
     (h_cont : Continuous rep) (hv : ‖v‖ = 1) (h_gap : l.HasLargeGap A) :
     C(𝔰.G₁, EuclideanSpace ℂ I) :=
@@ -448,8 +441,7 @@ and `3 r ^ 3 f ≤ A`. Then a real multiple `F` of `W` is fixed by convolution w
 also forms a cut pair with its cut `besselCut b F`. Here `IsCutPair` means Bessel functions, the
 first normalised, close in L², with a decay majorant. Here `r` is the size of the matrices of G₁,
 `n = ϱ + 1` with ϱ the number of hyperbolic planes, and `‖·‖₂` is the norm of L²(𝖴∖G₁), 𝖴 the Bessel
-unipotent group.
-Rewritten from `New.exists_isCutPair_besselAverage`. -/
+unipotent group. -/
 lemma normalizedBesselAverage_spec {m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : EuclideanSpace ℂ I}
     (h_gap : l.HasLargeGap A) (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) (f : ℕ) [NeZero f]
     (h_cont : Continuous rep) (hv : ‖v‖ = 1)

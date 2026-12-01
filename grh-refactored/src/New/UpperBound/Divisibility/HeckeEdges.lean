@@ -36,7 +36,7 @@ Notions from other files:
   each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
   (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
   field.
-* `New.Data.integralSourceForms`: the module of the elements of `D.SourceForm` of gauge at most `1`.
+* `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
 * `New.FrobeniusCycle`: ring maps `ι s : W → R` for `s` in `ℤ/N`, alternately even and odd, with
   `ι (s + 1) ≡ ι s ^ P` modulo `p`, where `P = p ^ frobExp` and the residue field of `W` has
   `P ^ N` elements.
@@ -861,8 +861,8 @@ lemma range_sourceFormOfValues {ρ : StdClasses (D.levelX 0) → Gf D.E (D.X 0)}
     (hρ : ∀ x : StdClasses (D.levelX 0),
       DoubleCoset.mk stdRatPoints (D.levelX 0) (ρ x) = x)
     (hρ_int : ∀ x : StdClasses (D.levelX 0), ρ x ∈ integralAbove (D.X 0) p) :
-    (sourceFormOfValues hρ).range = D.integralSourceForms := by
-  have h_mem (φ : D.SourceForm) : φ ∈ D.integralSourceForms ↔
+    (sourceFormOfValues hρ).range = D.IntegralSourceForm := by
+  have h_mem (φ : D.SourceForm) : φ ∈ D.IntegralSourceForm ↔
       ∀ g : Gf D.E (D.X 0), weylGauge D.columnCount (D.lastEntry 0) g (φ.val.val g) ≤ 1 := by
     change φ.val ∈ D.SourceForm ∧ GaugeLe 1 1 φ.val ↔ _
     simp [GaugeLe]
@@ -908,7 +908,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
       T.embedding i x = (if T.isEven i then Φ (t i).val else (Φ (t i)).comp conj) x)
     (h_exponent : heckeScalingExponent l = D.a * #{i : ZMod N | T.isEven i})
     (h_size : T.IsLargeDegree D.k D.a (D.ceilLogLifts p) θ) (j₀ : ℕ) :
-    IsOntoUpToColength (T.p : embValRing) D.integralSourceForms j₀ (hΛ.scaledHeckeOperator ⟨l, hlΛ⟩)
+    IsOntoUpToColength (T.p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hlΛ⟩)
       ((3 * T.divisorConstant D.k D.a (D.ceilLogLifts p) + θ * j₀) * Module.finrank ℂ
         D.SourceForm) := by
   -- Evaluation at representatives of the classes turns integral source forms into families of

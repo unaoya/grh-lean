@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.Unitary.RationalCoordinates
+public import Lib.Adelic.UnitaryArithmetic.RationalCoordinates
 public import Lib.DiscreteSeries.FlenstedJensen.KernelFixes
-public import Lib.Adelic.Adeles.FiniteFrameGram
+public import Lib.Adelic.Unitary.FiniteFrameGram
 
 /-!
 # Graded hermitian spaces X ⊕ J_s, Bessel subgroups, the map T, and c_λ in a frame
@@ -588,18 +588,15 @@ lemma besselProj_mem_Gamma {r : Y.besselGroup} (hr : (r : G E ε) ∈ V.Γ) :
   exact fun x y ↦ by
     simpa [adeleMatrix_besselProj] using hr (Y.indexEquiv (Sum.inl x)) (Y.indexEquiv (Sum.inl y))
 
-/-- Removing the embedded X-block of a Bessel element gives its unipotent factor.
-Rewritten from `exists_unipotent_mul_inclX`. -/
+/-- Removing the embedded X-block of a Bessel element gives its unipotent factor. -/
 def besselUnipotentFactor (r : Y.besselGroup) : G E ε :=
   (r : G E ε) * (Y.inclX (Y.besselProj r))⁻¹
 
-/-- The unipotent factor belongs to the unipotent subgroup.
-Rewritten from `exists_unipotent_mul_inclX`. -/
+/-- The unipotent factor belongs to the unipotent subgroup. -/
 lemma besselUnipotentFactor_mem (r : Y.besselGroup) : Y.besselUnipotentFactor r ∈ Y.unipotent :=
   Y.mul_inv_inclX_besselProj_mem_unipotent r
 
-/-- The unipotent factor times the embedded X-block recovers the element.
-Rewritten from `exists_unipotent_mul_inclX`. -/
+/-- The unipotent factor times the embedded X-block recovers the element. -/
 lemma besselUnipotentFactor_mul_inclX (r : Y.besselGroup) :
     Y.besselUnipotentFactor r * Y.inclX (Y.besselProj r) = (r : G E ε) :=
   inv_mul_cancel_right _ _

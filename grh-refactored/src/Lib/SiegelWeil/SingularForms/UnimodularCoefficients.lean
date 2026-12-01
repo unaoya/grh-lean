@@ -1,7 +1,7 @@
 module
 
 public import Lib.SiegelWeil.SingularForms.CentreCoefficients
-public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 public import Lib.Weil.MixedModel.AdelicInvolutions
 
 /-!

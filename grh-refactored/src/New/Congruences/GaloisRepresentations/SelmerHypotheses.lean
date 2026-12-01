@@ -167,6 +167,7 @@ lemma avatar_conjGal_mul_frob {a : AutChar D.E} {e : NumberField.InfinitePlace D
     have bc_ne : a.baseChange.atUniformizer x.place ≠ 0 := Units.ne_zero _
     have υ_cancel : υ.atUniformizer (star x.place) * υ.atUniformizer x.place = 1 := by
       rw [mul_comm, upsilon_atUniformizer_mul_star]
+    simp only [HeckeChar.atUniformizer_apply] at bc_star bc_ne υ_cancel
     simp [value, bc_star, υ_cancel, field, sq, ← mul_zpow, ← Complex.ofReal_mul]
   have cyc_eq : (cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ x.frob).val =
       (x.place.q : PadicAlgCl ℓ)⁻¹ := by
@@ -416,23 +417,20 @@ structure IsConjSelfDualOfLevel : Prop extends IsConjSelfDual t R where
     IsPlaceOver A v →
     IsFiniteTypeAt R A ∧ HasJumpsAt R A J ∧ (v ∉ placesAboveM D → GaloisRep.IsGoodAt R A)
 
-/-- The inverse conjugate of an inertia element at the conjugate place lies in inertia at `A`.
-Rewritten from `New.Selmer.exists_inertiaGroup_isInertiaSpectrum`. -/
+/-- The inverse conjugate of an inertia element at the conjugate place lies in inertia at `A`. -/
 lemma conjGal_inv_mem_inertia {D : Data P} {A : ClosurePlace} (g : inertiaGroup (AbsGal D) (conjPlace A)) :
     conjGal g.val⁻¹ ∈ inertiaGroup (AbsGal D) A := by
   simpa only [conjPlace_conjPlace] using conjGal_mem_inertiaGroup_iff.2 (inv_mem g.prop)
 
 open Classical in
-/-- Use the tame generator at a chosen place and transport it by inverse conjugation otherwise.
-Rewritten from `New.Selmer.exists_inertiaGroup_isInertiaSpectrum`. -/
+/-- Use the tame generator at a chosen place and transport it by inverse conjugation otherwise. -/
 noncomputable def levelInertiaGenerator (D : Data P) {v : FinPlace D.E}
     {A : ClosurePlace} (hA : IsPlaceOver A v) : inertiaGroup (AbsGal D) A :=
   if D.IsChosen v then hA.tameGenerator else
     ⟨conjGal hA.conjPlace_star.tameGenerator.val⁻¹,
       conjGal_inv_mem_inertia hA.conjPlace_star.tameGenerator⟩
 
-/-- The exponent that kills the tame inertia action for residue cardinality `q` and the given rank.
-Rewritten from `New.Selmer.IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le`. -/
+/-- The exponent that kills the tame inertia action for residue cardinality `q` and the given rank. -/
 def levelInertiaExponent (q rank : ℕ) : ℕ := q ^ rank.factorial - 1
 
 /-- A main summand: a conjugate self-dual representation of empty level whose jumps satisfy
@@ -445,8 +443,7 @@ structure IsMainSummandLike : Prop extends IsConjSelfDualOfLevel D t J ∅ R,
   /-- At every `A` over a place `v ∣ p₀ p₁` prime to `ℓ`, there are an inertia element `γ` and an
   integer `N` prime to `v` such that `R` is trivial on the `N`-th powers of inertia, and
   `det (R γ - 1)` and `det (R (γ^c)⁻¹ - 1)` have valuation at most `card n` times that of
-  `D.chosenGroupOrder`. If `v` is a chosen place, `γ` is the tame generator `hA.tameGenerator`.
-  Rewritten from `New.Selmer.IsMainSummandLike.inertia_above_M`. -/
+  `D.chosenGroupOrder`. If `v` is a chosen place, `γ` is the tame generator `hA.tameGenerator`. -/
   inertia_above_M_spec : ∀ v ∈ placesAboveM D \ placesDividing D.E ℓ,
     ∀ ⦃A : ClosurePlace⦄ (hA : IsPlaceOver A v),
     let γ := levelInertiaGenerator D hA
@@ -562,7 +559,7 @@ lemma normalizingAvatar_eq_of_isFrob_inv {O : DescentPair D.E r n} {w : FinPlace
   let θ := (HasWeight.inv (μ := O.charW)).toAlgebraic (-card r) 0
   have h_unif : ((θ.val.1 (locIdele w (uniformizer w)) : ℂˣ) : ℂ) = (O.charW.frobValue r w)⁻¹ := by
     -- Both sides are the same product of values of `O.charW`, `υ` and `√q_w`.
-    simp [θ, frobValue, AutChar.spaceChar, HasWeight.toAlgebraic, HeckeChar.atUniformizer]
+    simp [θ, frobValue, AutChar.spaceChar, HasWeight.toAlgebraic]
     ring
   have h_unr : CharUnramifiedAt θ.val.1 w :=
     HasWeight.charUnramifiedAt_toAlgebraic (by simp) (by simp) _ _
@@ -586,14 +583,12 @@ def scaledTypePoly (i : O.ChosenIndex) : (ResField (O.chosenPlace i))[X] :=
     (charName (faithfulChar (ResField (O.chosenPlace i))) (O.tamePart (O.chosenPlace i))⁻¹).1
 
 open Classical in
-/-- The least allowed exponent for the tame part of a lift.
-Rewritten from `New.Selmer.IsLiftSetting.exists_tamePart_eq_chiMLocal_zpow_mul`. -/
+/-- The least allowed exponent for the tame part of a lift. -/
 noncomputable def liftSettingExponent (ϑ : D.Twist) : ℕ :=
   let exponents := (Finset.Icc 1 D.m).filter fun j : ℕ ↦ O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart
   if h : exponents.Nonempty then exponents.min' h else 0
 
-/-- An admissible representation of the tame part makes the least exponent admissible.
-Rewritten from `New.Selmer.IsLiftSetting.exists_tamePart_eq_chiMLocal_zpow_mul`. -/
+/-- An admissible representation of the tame part makes the least exponent admissible. -/
 lemma liftSettingExponent_spec {P : Parameters} {D : Data P} {r n : Type} [Fintype r]
     [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n) {ϑ : D.Twist} {j : ℕ}
     (hj : j ∈ Set.Icc 1 D.m) (he : O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart) :
@@ -606,23 +601,20 @@ lemma liftSettingExponent_spec {P : Parameters} {D : Data P} {r n : Type} [Finty
   rw [liftSettingExponent, dite_eq_left h]
   exact ⟨Finset.mem_Icc.mp h_interval, h_eq⟩
 
-/-- The label index corresponding to an infinite place under the level identification.
-Rewritten from `New.Selmer.IsLiftSetting.exists_primitive_or_one`. -/
+/-- The label index corresponding to an infinite place under the level identification. -/
 noncomputable def liftSettingIndexAt {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
     (k : Fin 2) (v : D.Φ) : O.ChosenIndex :=
   cast (congrArg LevelPlaces.ChosenIndex h.symm)
     (⟨k, D.chosenEquiv k v⟩ : (D.levelPlaces ϑ).ChosenIndex)
 
 variable (D) in
-/-- The eligible label at the specified level prime.
-Rewritten from `New.Selmer.IsLiftSetting.exists_primitive_or_one`. -/
+/-- The eligible label at the specified level prime. -/
 def IsLiftSettingPrimeLabel (k : Fin 2) (i : O.ChosenIndex) : Prop :=
   ↑(D.levelPrime k) ∈ (O.chosenPlace i).1 ∧
     (card r = D.r ∧ IsPrimitivePolynomial (card r) (c i) ∨ card r = 1 ∧ c i = X - 1)
 
 open Classical in
-/-- Select the eligible label with least cyclotomic place label, if any.
-Rewritten from `New.Selmer.IsLiftSetting.exists_primitive_or_one`. -/
+/-- Select the eligible label with least cyclotomic place label, if any. -/
 noncomputable def liftSettingPrimeIndex {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
     (k : Fin 2) : O.ChosenIndex :=
   letI := D.cyclotomicPlaceOrder
@@ -631,8 +623,7 @@ noncomputable def liftSettingPrimeIndex {ϑ : D.Twist} (h : O.toLevelPlaces = D.
   liftSettingIndexAt O h k (if hc : candidates.Nonempty then candidates.min' hc else 1)
 
 omit [DecidableEq n] in
-/-- The least eligible label is eligible whenever one candidate is supplied.
-Rewritten from `New.Selmer.IsLiftSetting.exists_primitive_or_one`. -/
+/-- The least eligible label is eligible whenever one candidate is supplied. -/
 lemma liftSettingPrimeIndex_spec {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
     (k : Fin 2) {v : D.Φ} (hv : IsLiftSettingPrimeLabel D O c k (liftSettingIndexAt O h k v)) :
     IsLiftSettingPrimeLabel D O c k (liftSettingPrimeIndex O c h k) := by
@@ -654,8 +645,7 @@ type polynomial (`New.Selmer.scaledTypePoly`) does not have `1` as a root. Over 
 structure IsLiftSetting (ϑ : D.Twist) where
   /-- The places of `O` are those of `D.levelPlaces ϑ`. -/
   toLevelPlaces_eq : O.toLevelPlaces = D.levelPlaces ϑ
-  /-- The least admissible index gives the expression for the tame part.
-  Rewritten from `New.Selmer.IsLiftSetting.exists_tamePart_eq_chiMLocal_zpow_mul`. -/
+  /-- The least admissible index gives the expression for the tame part. -/
   tameExponent_spec : liftSettingExponent O ϑ ∈ Icc 1 D.m ∧
     O.tamePart = D.chiMLocal ^ (liftSettingExponent O ϑ : ℤ) * ϑ.tamePart
   /-- The rank `card r` and the number `O.rankDiff` are odd. -/
@@ -665,8 +655,7 @@ structure IsLiftSetting (ϑ : D.Twist) where
   /-- Each `c i` is a label of degree `card r`. -/
   isLabel (i : O.ChosenIndex) : IsLabel (card r) (c i)
   /-- Over each prime `D.levelPrime k` there is a place `O.chosenPlace i` where either
-  `card r = D.r` and `c i` is primitive, or `card r = 1` and `c i = X - 1`.
-  Rewritten from `New.Selmer.IsLiftSetting.exists_primitive_or_one`. -/
+  `card r = D.r` and `c i` is primitive, or `card r = 1` and `c i = X - 1`. -/
   primeIndex_spec (k : Fin 2) :
     IsLiftSettingPrimeLabel D O c k (liftSettingPrimeIndex O c toLevelPlaces_eq k)
   /-- The scaled type polynomial `New.Selmer.scaledTypePoly O c i` does not have `1` as a root. -/

@@ -67,7 +67,7 @@
 </div>
 <p>四つがどのテータ関数の jet を測るかは <a class="ref" href="sec-thetas.html#sec:thetas">8.2</a> の最後の表にある。互いの関係と、後の章での使われ方を、次に述べる。個々の評価の主張は、この後の節の冒頭にある。</p>
 <h3 id="zztok3115zz-①-と-③-は同じ-jet-を二つの側から測る"><span class="secno" data-lv="2">8.1.1</span> ① と ③ は、同じ jet を二つの側から測る</h3>
-<p>上界では、① と ③ の対象は同じである：同じ空間 <span class="math inline">\(V = \mathrm{Hom}(X_j, X_{j+1})\)</span> の、同じ整な真空の平行移動の、同じテイラー級数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L81"><code>jetSeries</code></a> の jet。違いは次のとおり。</p>
+<p>上界では、① と ③ の対象は同じである：同じ空間 <span class="math inline">\(V = \mathrm{Hom}(X_j, X_{j+1})\)</span> の、同じ整な真空の平行移動の、同じテイラー級数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/ThetaExpansions/ThetaJets.lean#L81"><code>jetSeries</code></a> の jet。違いは次のとおり。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
 <colgroup>
@@ -95,7 +95,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">微分する多項式</td>
-<td style="text-align: left;">シューア行列の成分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/ThetaJets.lean#L115"><code>schurJet</code></a>）</td>
+<td style="text-align: left;">シューア行列の成分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/ThetaExpansions/ThetaJets.lean#L115"><code>schurJet</code></a>）</td>
 <td style="text-align: left;">小行列式の積（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L120"><code>minorProd</code></a>）</td>
 </tr>
 </tbody>

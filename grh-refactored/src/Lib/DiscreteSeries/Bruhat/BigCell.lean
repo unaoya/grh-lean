@@ -162,14 +162,12 @@ lemma weylOn_mem_intGL {R : Subring A} [IsStarStable R] (hT : IsUnimodular R T.s
     by simpa [Ring.inverse_star] using IsStarStable.star_mem (hx _ h_swap.1).2,
     zero_mem R, one_mem R, zero_mem R]
 
-/-- Compute a pivot inverse from the inverse of the next leading minor.
-Rewritten from `New.Filling.exists_pivot_mul_eq_one`. -/
+/-- Compute a pivot inverse from the inverse of the next leading minor. -/
 noncomputable def bigCellPivotInverse (j : Fin 𝔰.ϱ) (p : ℕ → Aˣ) (σ : T.G) (d : A) : A :=
   leadingMinor (T.frameGram (weylElem j p * σ).val) j.castSucc.castSucc * d
 
 /-- For integral frame data and an integral inverse of the next minor, the resulting inverse of the
-pivot is integral.
-Rewritten from `New.Filling.exists_pivot_mul_eq_one`. -/
+pivot is integral. -/
 lemma bigCellPivotInverse_spec {R : Subring A} (hT : IsIntMatrix R T.splitGram) {j : Fin 𝔰.ϱ}
     (hσ : σ ∈ floorGroup j)
     (h_int : IsIntMatrix R ((weylElem j p * σ : T.G) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A))
@@ -194,8 +192,7 @@ lemma bigCellPivotInverse_spec {R : Subring A} (hT : IsIntMatrix R T.splitGram) 
   change D * d ∈ R ∧ x * (D * d) = 1
   exact ⟨mul_mem hD hd, by rwa [← mul_assoc, ← h_det]⟩
 
-/-- Compute the two Heisenberg corrections and the remaining factor for one big-cell step.
-Rewritten from `New.Filling.exists_eq_mul_floorWeyl_mul_of_mem_intGL`. -/
+/-- Compute the two Heisenberg corrections and the remaining factor for one big-cell step. -/
 noncomputable def integralBigCellStep [IsHermitianUnit T.splitGram] [TraceOne A]
     (j : Fin 𝔰.ϱ) (σ : T.G) (x : Aˣ) : T.G × T.G × T.G :=
   let a : T.G := TraceOne.heisenbergElem j (heisenbergParamsOfColumn j σ (inl j) ↑x⁻¹)
@@ -204,8 +201,7 @@ noncomputable def integralBigCellStep [IsHermitianUnit T.splitGram] [TraceOne A]
   (a, b, g⁻¹ * b)
 
 /-- The big-cell step takes an integral isometry with an integral unit pivot to integral factors,
-and its remaining factor fixes one more hyperbolic pair.
-Rewritten from `New.Filling.exists_eq_mul_floorWeyl_mul_of_mem_intGL`. -/
+and its remaining factor fixes one more hyperbolic pair. -/
 lemma integralBigCellStep_spec [IsHermitianUnit T.splitGram]
     [TraceOne A] {R : Subring A} [IsStarStable R]
     (hT : IsUnimodular R T.splitGram) {j : Fin 𝔰.ϱ} (hσ : σ ∈ floorGroup j)
@@ -256,13 +252,11 @@ lemma integralBigCellStep_spec [IsHermitianUnit T.splitGram]
     by simp [integralBigCellStep, mul_assoc], v_int, v'_int, mul_mem (inv_mem g_int) v'_int⟩
 
 /-- The pivot at floor `a` is the ratio of consecutive leading minors. The units `δ` are
-indexed starting with the order-zero minor, and pivots beyond the hyperbolic pairs are set to 1.
-Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+indexed starting with the order-zero minor, and pivots beyond the hyperbolic pairs are set to 1. -/
 def bigCellPivot (δ : Fin 𝔰.n → Aˣ) (a : ℕ) : Aˣ :=
   if ha : a < 𝔰.ϱ then δ (Fin.succ ⟨a, ha⟩) * (δ (Fin.castSucc ⟨a, ha⟩))⁻¹ else 1
 
-/-- The two unipotent factors and the isometry remaining after the first `j` floors are cleared.
-Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+/-- The two unipotent factors and the isometry remaining after the first `j` floors are cleared. -/
 noncomputable def bigCellFactors [IsHermitianUnit T.splitGram] [TraceOne A]
     (γ : T.G) (δ : Fin 𝔰.n → Aˣ) (j : Fin 𝔰.n) : T.G × T.G × T.G :=
   Fin.induction (1, 1, γ) (fun l f ↦
@@ -271,8 +265,7 @@ noncomputable def bigCellFactors [IsHermitianUnit T.splitGram] [TraceOne A]
 
 /-- If the leading minors of `γ` have inverses in the subring `R`, then the factors of an
 integral isometry on the big cell are integral. At stage `j`, the remaining isometry fixes the
-first `j` hyperbolic pairs and the first `j` pivots are units of `R`.
-Rewritten from `New.Filling.exists_integral_big_cell_decomp`. -/
+first `j` hyperbolic pairs and the first `j` pivots are units of `R`. -/
 theorem bigCellFactors_integral_spec [IsHermitianUnit T.splitGram]
     [TraceOne A] {R : Subring A} [IsStarStable R]
     (hT : IsUnimodular R T.splitGram) (hγ : γ.val ∈ intGL 𝔰.BesselIndex R)
@@ -340,15 +333,13 @@ theorem bigCellFactors_integral_spec [IsHermitianUnit T.splitGram]
       · exact x_int
       · exact p_int a (lt_of_le_of_ne (Nat.le_of_lt_succ hlt) h_ne)
 
-/-- Package the nonzero leading minors over a field as units for the big-cell construction.
-Rewritten from `New.Filling.exists_big_cell_decomp`. -/
+/-- Package the nonzero leading minors over a field as units for the big-cell construction. -/
 def bigCellMinorUnits {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A} (γ : T.G)
     (h_minor : ∀ l : Fin 𝔰.n, leadingMinor (T.frameGram γ) l.castSucc ≠ 0) :
     Fin 𝔰.n → Aˣ :=
   fun l ↦ Units.mk0 _ (h_minor l)
 
-/-- The big-cell factorization over a field when the leading minors are nonzero.
-Rewritten from `New.Filling.exists_big_cell_decomp`. -/
+/-- The big-cell factorization over a field when the leading minors are nonzero. -/
 theorem bigCellFactors_spec {A : Type} [Field A] [StarRing A] [TraceOne A] {T : 𝔰.Form A}
     [hT : IsHermitianUnit T.splitGram] {γ : T.G}
     (h_minor : ∀ l : Fin 𝔰.n, leadingMinor (T.frameGram γ) l.castSucc ≠ 0) :

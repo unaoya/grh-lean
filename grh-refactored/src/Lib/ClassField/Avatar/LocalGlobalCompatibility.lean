@@ -83,14 +83,14 @@ there is an eigenform `f` of weight `κ` on the definite unitary group of rank o
 polynomial `P w`. -/
 lemma New.GaloisRep.exists_eigenform_rank_one {E : Type} [Field E] [CMType E]
     [HasPrimitiveRoot5040 E] {w : FinPlace E} (hw : w.IsSplit) (κ : Weight E) :
-    ∃ f ∈ (stdSpace E (Fin 1)).forms κ, ∃ P : FinPlace E → ℂ[X],
+    ∃ f ∈ (stdSpace E (Fin 1)).AlgebraicForm κ, ∃ P : FinPlace E → ℂ[X],
       IsEigenform f P ∧ HasHeckePolyAt f w hw (P w) := by
   -- Take principal level at one place `v` of large norm, away from `w` and `star w`.
   obtain ⟨v, hv_star, hv_ne, hv_norm⟩ :
       ∃ v : FinPlace E, v ≠ star w ∧ v ≠ w ∧ 2 ^ Module.finrank ℚ E < v.q := by
     simpa using (((Northcott.finite_le (h := FinPlace.q (E := E)) (2 ^ Module.finrank ℚ E)).insert
       w).insert (star w)).exists_notMem
-  let M : Submodule ℂ ((stdSpace E (Fin 1)).forms κ) :=
+  let M : Submodule ℂ ((stdSpace E (Fin 1)).AlgebraicForm κ) :=
     levelSpace ((stdSpace E (Fin 1)).formTranslation κ) (levelOf ![v] ⊥)
   -- The level is free because `v.q > 2 ^ [E : ℚ]` (`classAut_eq_bot`), so a form of this level is
   -- an arbitrary family of values on the double cosets: `M` is finite-dimensional and nonzero.

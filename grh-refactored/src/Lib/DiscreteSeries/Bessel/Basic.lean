@@ -86,8 +86,7 @@ lemma toBesselH_mem (u : U (1 : Matrix 𝔰.κ 𝔰.κ A)) : toBesselH 𝔰 N u 
   case inr.inl.inl => simp at h_floor
   all_goals rcases i with a | (l | ⟨⟩) | a <;> simp [Matrix.one_apply]
 
-/-- Restrict a Bessel isometry to the matrix block on `X₀`.
-Rewritten from `New.exists_eq_toBesselH`. -/
+/-- Restrict a Bessel isometry to the matrix block on `X₀`. -/
 def besselHBlock (h : (𝔰.middleGram N).G) : Matrix 𝔰.κ 𝔰.κ A :=
   h.val.val.submatrix 𝔰.indexX₀ 𝔰.indexX₀
 
@@ -108,31 +107,27 @@ lemma besselHBlock_conjTranspose_mul {h : (𝔰.middleGram N).G}
     middleGram, splitGram, Matrix.mul_apply, Matrix.one_apply]
     using congr_fun₂ h_form (𝔰.indexX₀ a) (𝔰.indexX₀ b)
 
-/-- The unitary factor on `X₀`, with its conjugate transpose as its inverse.
-Rewritten from `New.exists_eq_toBesselH`. -/
+/-- The unitary factor on `X₀`, with its conjugate transpose as its inverse. -/
 def besselHFactor {h : (𝔰.middleGram N).G} (hh : h ∈ besselH) (hN : IsUnit N) :
     U (1 : Matrix 𝔰.κ 𝔰.κ A) :=
   ⟨⟨besselHBlock h, (besselHBlock h)ᴴ, mul_eq_one_comm.1 (besselHBlock_conjTranspose_mul hh hN),
     besselHBlock_conjTranspose_mul hh hN⟩,
     mem_U.2 (by simpa only [Matrix.mul_one] using besselHBlock_conjTranspose_mul hh hN)⟩
 
-/-- Extending the unitary factor by the identity recovers the original Bessel isometry.
-Rewritten from `New.exists_eq_toBesselH`. -/
+/-- Extending the unitary factor by the identity recovers the original Bessel isometry. -/
 lemma eq_toBesselHFactor {h : (𝔰.middleGram N).G} (hh : h ∈ besselH) (hN : IsUnit N) :
     h = toBesselH 𝔰 N (besselHFactor hh hN) := by
   ext : 2
   simp [besselHFactor, besselHBlock, apply_eq_one_apply_of_mem_floorGroup hh,
     besselH_z_row_eq_zero hh hN, ← ext_iff, Matrix.one_apply]
 
-/-- The unitary factor of a Bessel element is read from the stabilizer in its floor factorization.
-Rewritten from `New.exists_besselU_mul_toBesselH`. -/
+/-- The unitary factor of a Bessel element is read from the stabilizer in its floor factorization. -/
 def besselSUnitaryFactor [TraceOne A] [IsHermitianUnit (𝔰.middleGram N).splitGram]
     {s : (𝔰.middleGram N).G} (hs : s ∈ besselS) (hN : IsUnit N) :
     U (1 : Matrix 𝔰.κ 𝔰.κ A) :=
   besselHFactor (besselGroupFactors_spec hs).2.1 hN
 
-/-- Extending the explicit unitary factor gives the Bessel element after its unipotent factor.
-Rewritten from `New.exists_besselU_mul_toBesselH`. -/
+/-- Extending the explicit unitary factor gives the Bessel element after its unipotent factor. -/
 lemma besselSUnitaryFactor_spec [TraceOne A] [IsHermitianUnit (𝔰.middleGram N).splitGram]
     {s : (𝔰.middleGram N).G} (hs : s ∈ besselS) (hN : IsUnit N) :
     (besselGroupFactors s).1 ∈ besselU ∧
@@ -159,15 +154,13 @@ def besselRowVector {A : Type} [CommRing A] [StarRing A]
   | Sum.inr (Sum.inl (Sum.inr _)) => star (r (Fin.last 𝔰.ϱ) * ↑N⁻¹)
   | _ => 0
 
-/-- Lift a row correction to the Heisenberg group of floor `a`.
-Rewritten from `New.exists_mem_besselU_frameMatrix_eq_one_add_row`. -/
+/-- Lift a row correction to the Heisenberg group of floor `a`. -/
 def besselRowLift {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     (N : Aˣ) [IsHermitianUnit (𝔰.middleGram (N : A)).splitGram]
     (a : Fin 𝔰.ϱ) (r : Fin (𝔰.ϱ + 1) → A) : (𝔰.middleGram (N : A)).G :=
   TraceOne.heisenbergElem a (fun i ↦ besselRowVector N r i.val, 0)
 
-/-- If the row vanishes up to the diagonal, its lift is unipotent and adds that row to the identity.
-Rewritten from `New.exists_mem_besselU_frameMatrix_eq_one_add_row`. -/
+/-- If the row vanishes up to the diagonal, its lift is unipotent and adds that row to the identity. -/
 lemma besselRowLift_spec {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     (N : Aˣ) [IsHermitianUnit (𝔰.middleGram (N : A)).splitGram]
     (a : Fin 𝔰.ϱ) (r : Fin (𝔰.ϱ + 1) → A)
@@ -205,15 +198,13 @@ def besselFrameLiftFrom {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     (𝔰.middleGram (N : A)).G :=
   Fin.reverseInduction 1 (fun a u ↦ u * besselRowLift N a (M a.castSucc - Pi.single a.castSucc 1)) k
 
-/-- Lift the rows of a frame matrix in decreasing order of their indices.
-Rewritten from `New.exists_mem_besselU_frameMatrix_eq`. -/
+/-- Lift the rows of a frame matrix in decreasing order of their indices. -/
 def besselFrameLift {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     (N : Aˣ) [IsHermitianUnit (𝔰.middleGram (N : A)).splitGram]
     (M : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) A) : (𝔰.middleGram (N : A)).G :=
   besselFrameLiftFrom N M 0
 
-/-- The lift of an upper unitriangular matrix is unipotent and has the prescribed frame matrix.
-Rewritten from `New.exists_mem_besselU_frameMatrix_eq`. -/
+/-- The lift of an upper unitriangular matrix is unipotent and has the prescribed frame matrix. -/
 lemma besselFrameLift_spec {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     (N : Aˣ) [IsHermitianUnit (𝔰.middleGram (N : A)).splitGram]
     {M : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) A}
@@ -521,12 +512,12 @@ attribute [simps (attr := local simp) (rhsMd := .default) -isSimp coe_val, irred
 complement. -/
 theorem coe_embedH (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
     (embedH h).val.val = actOnCols 𝔰.definiteCols h.val.val := by
-  simp [actOnCols, val_toBesselH_apply_coe, inclMatrix, ← ext_iff, Matrix.one_apply, mul_apply]
+  simp [actOnCols, val_toBesselH_apply_coe, ← ext_iff, Matrix.one_apply, mul_apply]
 
 /-- Each explicit isometry `unipotentOf q` lies in 𝖴⁰ = `besselU0`: it is block upper unitriangular
 for the levels `New.BesselIndex.level` and fixes the frame e_0, …, e_{ϱ-1}, z. -/
 lemma unipotentOf_mem_besselU0 (q : 𝔰.UnipotentParams) : unipotentOf q ∈ besselU0 := by
-  refine mem_besselU0_iff.2 ⟨mem_besselU.2 ?_, by simp [frameMatrix, inclMatrix, ← ext_iff,
+  refine mem_besselU0_iff.2 ⟨mem_besselU.2 ?_, by simp [frameMatrix, ← ext_iff,
     Matrix.mul_apply, Matrix.one_apply, forall_fin_succ', Fin.ne_of_gt]⟩
   -- Off the diagonal the entries are nonzero only at (e_a, x_i), (x_i, e*_b) and (e_a, e*_b),
   -- and the inequalities a, b < ϱ put all three above the block diagonal.
@@ -534,7 +525,7 @@ lemma unipotentOf_mem_besselU0 (q : 𝔰.UnipotentParams) : unipotentOf q ∈ be
   case inl.inr.inl | inl.inr.inr | inr.inl.inr.inr =>
     simp [BesselIndex.level] at h_level
     lia
-  all_goals simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+  all_goals simp [Matrix.mul_apply, Matrix.one_apply]
 
 /-- For `u` in 𝖴⁰ and `h` in U(κ), the product `u * embedH h` lies in the fixer of the frame. -/
 lemma mul_embedH_mem_besselFixer {u : 𝔰.G₁} (hu : u ∈ besselU0)
@@ -548,7 +539,7 @@ theorem frameMatrix_liftUnitriangular (x : UpperEntries 𝔰.n) :
     frameMatrix (liftUnitriangular x) = unitriangularMatrix x := by
   -- No index comes after the last one, so the last row has no entry right of the diagonal.
   have h_last (i : Fin 𝔰.ϱ) : ¬ last 𝔰.ϱ < i.castSucc := (le_last _).not_gt
-  simp [h_last, frameMatrix, inclMatrix, unitriangularMatrix, ← ext_iff, Matrix.mul_apply,
+  simp [h_last, frameMatrix, unitriangularMatrix, ← ext_iff, Matrix.mul_apply,
     Matrix.one_apply, forall_fin_succ', Fin.ne_of_gt]
 
 /-- For a family x of entries above the diagonal of a matrix of size `𝔰.n` = ϱ+1, the isometry
@@ -561,7 +552,7 @@ theorem liftUnitriangular_mem_besselU (x : UpperEntries 𝔰.n) : liftUnitriangu
   -- alone.
   have h_mem : liftUnitriangular x ∈ partialUnitriangularGroup 𝔰.ϱ := by
     -- each remaining condition is about a position with contradictory levels
-    simp [mem_partialUnitriangularGroup, BesselIndex.level, inclMatrix, unitriangularMatrix,
+    simp [mem_partialUnitriangularGroup, BesselIndex.level, unitriangularMatrix,
       Matrix.mul_assoc,
       Matrix.add_mul, Matrix.mul_apply, Matrix.one_apply]
     lia
@@ -579,20 +570,18 @@ theorem liftUnitriangular_mem_besselU (x : UpperEntries 𝔰.n) : liftUnitriangu
     exact mem_partialUnitriangularGroup.1 h_mem _ _ h_level (.inl ⟨b.isLt, b.isLt⟩)
   case inr.inl.inr.inl =>
     rcases k with k | ⟨⟩ <;> rcases l with l | ⟨⟩ <;>
-      simp [inclMatrix, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_apply, Matrix.one_apply]
+      simp [Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_apply, Matrix.one_apply]
   all_goals
     simp [BesselIndex.level] at h_level -- the position is above the block diagonal
     lia
 
-/-- Read the frame-fixing unipotent parameters from the columns after translating by `s⁻¹`.
-Rewritten from `New.RealPlace.exists_mul_unipotentOf_dualCols_eq`. -/
+/-- Read the frame-fixing unipotent parameters from the columns after translating by `s⁻¹`. -/
 def dualColsCorrection (s : 𝔰.G₁) (B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) ℂ) : 𝔰.UnipotentParams :=
   let C := s⁻¹.val.val * B
   (-Cᴴ * 𝔰.definiteCols, skewCoords (skewAdjointPart ℝ C.toRows₁))
 
 /-- For isotropic columns dual to the moved frame, the corrected isometry sends the standard dual
-columns to those columns.
-Rewritten from `New.RealPlace.exists_mul_unipotentOf_dualCols_eq`. -/
+columns to those columns. -/
 theorem dualColsCorrection_spec {s : 𝔰.G₁} {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) ℂ}
     (h_dual : (s.val.val * 𝔰.frameCols)ᴴ * 𝔰.J₁ * B = inclMatrix ℂ castSucc)
     (h_isotropic : Bᴴ * 𝔰.J₁ * B = 0) :
@@ -628,21 +617,19 @@ theorem correctedFrameFixer_mem {s : 𝔰.G₁}
   have hq : (s * unipotentOf q).val.val * 𝔰.dualCols = 𝔰.dualCols := by
     apply dualColsCorrection_spec
     · rw [h_fix]
-      simp [inclMatrix, ← ext_iff, Matrix.mul_apply, Matrix.one_apply, forall_fin_succ', ne_of_gt]
-    · simp [inclMatrix, ← ext_iff, Matrix.mul_apply]
+      simp [← ext_iff, Matrix.mul_apply, Matrix.one_apply, forall_fin_succ', ne_of_gt]
+    · simp [← ext_iff, Matrix.mul_apply]
   change s * unipotentOf q ∈ besselH
   have h_frame := mem_besselFixer_of_mem_besselU0 (unipotentOf_mem_besselU0 q)
   simp_all [besselFixer, mem_floorGroup, -val_unipotentOf_coe, inclMatrix, ← ext_iff,
     Matrix.mul_apply, Matrix.one_apply, forall_fin_succ', Matrix.mul_assoc, Subgroup.mem_subgroupOf]
 
-/-- The unitary part of a frame fixer after the correction that fixes its dual columns.
-Rewritten from `New.RealPlace.exists_embedH_eq_of_fix_frameCols`. -/
+/-- The unitary part of a frame fixer after the correction that fixes its dual columns. -/
 def frameFixerFactor {s : 𝔰.G₁} (h_fix : s.val.val * 𝔰.frameCols = 𝔰.frameCols) :
     U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) :=
   besselHFactor (correctedFrameFixer_mem h_fix) isUnit_one
 
-/-- After the explicit correction, a frame fixer acts through the unitary part on `X₀`.
-Rewritten from `New.RealPlace.exists_embedH_eq_of_fix_frameCols`. -/
+/-- After the explicit correction, a frame fixer acts through the unitary part on `X₀`. -/
 theorem frameFixerFactor_spec {s : 𝔰.G₁} (h_fix : s.val.val * 𝔰.frameCols = 𝔰.frameCols) :
     s * unipotentOf (dualColsCorrection s 𝔰.dualCols) = embedH (frameFixerFactor h_fix) :=
   eq_toBesselHFactor (correctedFrameFixer_mem h_fix) isUnit_one
@@ -665,7 +652,7 @@ theorem mem_besselU0_iff_unipotentOf {u : 𝔰.G₁} :
   refine ⟨fun hu ↦ ?_, ?_⟩
   · -- `u⁻¹` fixes the frame, so `u⁻¹ * unipotentOf q = embedH h` for some `q` and `h`.
     have h_fix : u⁻¹.val.val * 𝔰.frameCols = 𝔰.frameCols := by
-      simpa [besselFixer, -inv_mem_iff, Subgroup.mem_subgroupOf, Matrix.one_apply, inclMatrix,
+      simpa [besselFixer, -inv_mem_iff, Subgroup.mem_subgroupOf, Matrix.one_apply,
         ← ext_iff, Matrix.mul_apply] using mem_besselFixer_of_mem_besselU0 (inv_mem hu)
     let q := dualColsCorrection u⁻¹ 𝔰.dualCols
     let h := frameFixerFactor h_fix

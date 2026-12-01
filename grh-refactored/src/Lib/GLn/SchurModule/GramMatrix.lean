@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Adelic.HermitianIsometries.WittTheorem
 public import Lib.GLn.SchurModule.WeylKernel
 public import Lib.General.LinearAlgebra.HermitianMatrices
 
@@ -179,13 +179,11 @@ lemma fockPairing_toPoly_toPoly :
 noncomputable def nablaFockPairingMatrix : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) ℤ :=
   of fun i j ↦ fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j)
 
-/-- The Weyl coordinates of the orthogonal projection of a tensor, scaled by the hook number.
-Rewritten from `New.exists_weylGram_mulVec_eq_hookNumber_smul`. -/
+/-- The Weyl coordinates of the orthogonal projection of a tensor, scaled by the hook number. -/
 noncomputable def hookScaledTensorCoords (v : ColumnFilling n κ → ℤ) : WeylIndexFamily n κ → ℤ :=
   nablaFockPairingMatrix *ᵥ ((fillingMatrix n κ)ᵀ *ᵥ v)
 
-/-- The scaled projection has the required pairings with every Weyl vector.
-Rewritten from `New.exists_weylGram_mulVec_eq_hookNumber_smul`. -/
+/-- The scaled projection has the required pairings with every Weyl vector. -/
 lemma hookScaledTensorCoords_spec (v : ColumnFilling n κ → ℤ) :
     weylGram n κ *ᵥ hookScaledTensorCoords v =
       hookNumber κ (rankAt n) • ((fillingMatrix n κ)ᵀ *ᵥ v) := by
@@ -339,13 +337,11 @@ lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)
   show re (star (weylEval n κ y) ⬝ᵥ weylGramOver *ᵥ weylEval n κ y) = 1
   rw [h_form, one_re]
 
-/-- The hook-scaled projection of a basis tensor, computed from its filling-matrix row.
-Rewritten from `New.GL.exists_tightFrame`. -/
+/-- The hook-scaled projection of a basis tensor, computed from its filling-matrix row. -/
 noncomputable def tightFrameVector (T : ColumnFilling n κ) : WeylIndexFamily n κ → ℤ :=
   nablaFockPairingMatrix *ᵥ fillingMatrix n κ T
 
-/-- The scaled projected basis tensors form a tight frame and satisfy the hook-number norm bound.
-Rewritten from `New.GL.exists_tightFrame`. -/
+/-- The scaled projected basis tensors form a tight frame and satisfy the hook-number norm bound. -/
 lemma tightFrameVector_spec :
     let η := tightFrameVector (n := n) (κ := κ)
     (∀ ξ : WeylIndexFamily n κ → ℂ,
@@ -411,14 +407,12 @@ lemma card_columnFilling_le {t L : ℕ} (ht : 1 ≤ t) (h_rank : ∀ τ : Φ, ra
       simp only [← pow_mul, Finset.prod_pow_eq_pow_sum, Finset.sum_range, le_refl]
     _ ≤ t ^ L := Nat.pow_le_pow_right ht h_degree
 
-/-- Pair a polynomial with each basis product of minors to obtain hook-scaled coordinates.
-Rewritten from `New.GL.exists_toPoly_eq_hookNumber_smul`. -/
+/-- Pair a polynomial with each basis product of minors to obtain hook-scaled coordinates. -/
 noncomputable def hookScaledPolyCoords (f : MatrixPoly (Sigma n) R) : WeylIndexFamily n κ → R :=
   fun i ↦ fockPairing R (nablaBasis R n κ i) f
 
 /-- For a Borel semi-invariant the polynomial of the hook-scaled coordinates is the hook number
-times the original polynomial.
-Rewritten from `New.GL.exists_toPoly_eq_hookNumber_smul`. -/
+times the original polynomial. -/
 lemma hookScaledPolyCoords_spec {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFamily R n κ) :
     toPoly n κ (hookScaledPolyCoords f) = hookNumber κ (rankAt n) • f := by
   obtain ⟨c, rfl⟩ : f ∈ (nablaCombination κ).range := range_nablaCombination.ge hf

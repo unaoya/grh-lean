@@ -624,8 +624,7 @@ variable {B A n Λ : Type*} [CommRing B] [CommRing A] [Fintype n] [DecidableEq n
 
 open Polynomial Submodule AdjoinRoot Matrix Finset Fintype Algebra Function
 
-/-- Evaluate the divided characteristic polynomial lift at the negative input.
-Rewritten from `New.exists_adjugate_of_charpoly_mem`. -/
+/-- Evaluate the divided characteristic polynomial lift at the negative input. -/
 noncomputable def adjugateOfCharpolyLift (Q : B[X]) (w : Λ) : Λ :=
   Q.divX.aeval (-w)
 
@@ -761,8 +760,7 @@ lemma isConj_diagonal_of_isRoot_charpoly {x : n ↪ ℂ} (hg : ∀ i : n, g.char
   exact ⟨h_unit.unit, by rwa [SemiconjBy, h_unit.unit_spec]⟩
 
 omit [DecidableEq n] in
-/-- List the coordinates of one sign in the supplied order.
-Rewritten from `New.exists_equiv_hyperbolicSigns`. -/
+/-- List the coordinates of one sign in the supplied order. -/
 def signCoordinateOrder (order : Fin (Fintype.card n) ≃ n) (s : n → ℤˣ) (ε : ℤˣ) :
     Fin (Fintype.card {i // s i = ε}) ≃ {i // s i = ε} :=
   let indices := Finset.univ.filter fun i : Fin (Fintype.card n) ↦ s (order i) = ε
@@ -772,8 +770,7 @@ def signCoordinateOrder (order : Fin (Fintype.card n) ≃ n) (s : n → ℤˣ) (
   (indices.orderIsoOfFin h).toEquiv.trans e
 
 omit [DecidableEq n] in
-/-- Match the coordinates one sign at a time, in the supplied order.
-Rewritten from `New.sylvester_law_of_inertia`. -/
+/-- Match the coordinates one sign at a time, in the supplied order. -/
 def signMatchingPerm (order : Fin (Fintype.card n) ≃ n) (s t : n → ℤˣ)
     (h_card : ∀ ε : ℤˣ, Fintype.card {i // t i = ε} = Fintype.card {i // s i = ε}) :
     Perm n :=

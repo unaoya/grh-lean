@@ -264,8 +264,8 @@ over the real points `x` of `U(S)`. Here `R` is right translation and
 theorem IsSharp.petersson_lift_eq_integral {S₀ : Set (FinPlace E)} {F : 𝒮 (S.hom T)}
     {J : Subgroup (Gf E n)} {c : ℂ} (hF : IsSharp b S₀ F J c) [b.HasWeight γ' ψ]
     (h_rank : 2 * card n < card m) (a : AutChar E) (γ : NumberField.InfinitePlace E → ℤ)
-    (v : PairFock E s t) {y y' : G E s → ℂ} (hy : y ∈ S.rapidFunctions)
-    (hy' : y' ∈ S.rapidFunctions) (hJ : HasLevel y J) :
+    (v : PairFock E s t) {y y' : G E s → ℂ} (hy : y ∈ S.RapidAutomorphicForm)
+    (hy' : y' ∈ S.RapidAutomorphicForm) (hJ : HasLevel y J) :
     Integrable (fun x : GInf E s ↦ fockInner v (realPairWeil γ γ' (x, 1) v) *
       S.petersson y' fun g : G E s ↦ rallisSeries (card m) b S₀ᶜ y (g * (x, 1))) ∧
     T.petersson (lift (pairThetaKer S T a b) (integrated (S.hom T) v F) y')
@@ -308,7 +308,7 @@ Fock-space vector and let `a`, `b` be characters. If the theta lift of `y` by `v
 `pairThetaKer S T a b` vanishes and `x ↦ ⟨v, Ω(x) v⟩` is integrable, then its convolution `realConv`
 with `y` is zero. Here `Ω(x) = realPairWeil γ γ' (x, 1)`, with `γ'` the weight of `b`. -/
 lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight γ' ψ]
-    (v : PairFock E s t) (hJ : HasLevel y J) (hy : y ∈ S.rapidFunctions)
+    (v : PairFock E s t) (hJ : HasLevel y J) (hy : y ∈ S.RapidAutomorphicForm)
     (h_rank : 2 * card n < card m)
     (h_lift : lift (pairThetaKer S T a b) (integrated (S.hom T) v F) y = 0)
     (γ : NumberField.InfinitePlace E → ℤ)
@@ -338,7 +338,7 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
   have z_bdd : IsBoundedMeasurable z := series_bdd y₁_aut y₁_bdd
   -- The series commutes with real translations, so by the inner product formula `z` is orthogonal
   -- to every rapidly decreasing `y'`.
-  have h_orth {y' : G E s → ℂ} (hy' : y' ∈ S.rapidFunctions) : S.petersson y' z = 0 := by
+  have h_orth {y' : G E s → ℂ} (hy' : y' ∈ S.RapidAutomorphicForm) : S.petersson y' z = 0 := by
     obtain ⟨-, h_formula⟩ := hF.petersson_lift_eq_integral h_rank a γ v hy hy' hJ
     have y'_bdd : IsBoundedMeasurable y' := .of_continuous hy'.2.bounded hy'.1.continuous
     rw [← petersson_realConv_right (series_bdd y_aut y_bdd) h_int y'_bdd,
@@ -360,14 +360,12 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
     simpa only [mul_one] using hasSum_petersson_rallisSeries (S := S) h_rank b S₀ᶜ y₁_bdd z_int 1
   simpa only [h_average, mul_zero, tsum_zero] using h_series.tsum_eq.symm
 
-/-- The real matrix-coefficient integral that occurs in Rallis' formula.
-Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+/-- The real matrix-coefficient integral that occurs in Rallis' formula. -/
 noncomputable def rallisArchimedeanFactor (γ₁ γ₂ : NumberField.InfinitePlace E → ℤ)
     (e : GInf E s → ℂ) (v : PairFock E s t) : ℂ :=
   ∫ x : GInf E s, fockInner v (realPairWeil γ₁ γ₂ (x, 1) v) * (starRingEnd ℂ (e x) / e 1)
 
-/-- The real factor multiplied by the volume of the target quotient.
-Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+/-- The real factor multiplied by the volume of the target quotient. -/
 noncomputable def rallisPeterssonFactor (T : Space E m t) (γ₁ γ₂ : NumberField.InfinitePlace E → ℤ)
     (e : GInf E s → ℂ) (v : PairFock E s t) : ℂ :=
   T.quotMeasure.real univ * rallisArchimedeanFactor γ₁ γ₂ e v
@@ -379,8 +377,7 @@ depending only on these real data and the spaces, with the following property. L
 characters of weights `γ`, `γ'`, let the finite datum `F` be sharp for `J`
 off `S₀`, of mass `c` (see `IsSharp`), and let `L` be the lift by `v ⊗ F`. On the forms `y` of type
 `e` fixed by `J` the lift is injective, and `⟨L y', L y⟩` is `C c` times the Petersson product of
-`y'` with the series `rallisSeries` of `y` off `S₀`, for all forms `y'` of type `e`.
-Rewritten from `New.SiegelWeil.exists_petersson_formLift_eq_rallisSeries`. -/
+`y'` with the series `rallisSeries` of `y` off `S₀`, for all forms `y'` of type `e`. -/
 theorem petersson_formLift_eq_rallisSeries {γ : NumberField.InfinitePlace E → ℤ}
     {v : PairFock E s t} {e : GInf E s → ℂ} {e' : GInf E t → ℂ}
     (h_edge : IsEdge (realPairWeil γ γ') e e' v) (h_rank : 2 * card n < card m) :
@@ -444,8 +441,7 @@ property. Let `a`, `b` be characters of weights `γ`, `γ'`, let the finite datu
 off `S₀`, of mass `c`, and let `L` be the lift by `v ⊗ F`. Then `L` is injective on the forms of
 type `e` fixed by `J`, and for such a form `y` and any form `y'` of type `e`, `⟨L y', L y⟩` is the
 absolutely convergent sum of `A * c` times `cosetTerm` (the vacuum coefficient at `q` times
-`⟨y', R(q) y⟩`) over the cosets `q` of the points integral off `S₀`.
-Rewritten from `New.SiegelWeil.rallis_inner_product_cosetTerm`. -/
+`⟨y', R(q) y⟩`) over the cosets `q` of the points integral off `S₀`. -/
 lemma rallis_inner_product_cosetTerm_spec {γ : NumberField.InfinitePlace E → ℤ} {v : PairFock E s t}
     {e : GInf E s → ℂ} {e' : GInf E t → ℂ} (h_edge : IsEdge (realPairWeil γ γ') e e' v)
     (h_rank : 2 * card n < card m) :
@@ -770,6 +766,7 @@ lemma vacuumCoeff_ofSplitPlace_uniformizer_zpow {l : InfinitePlace E → ℤ}
   rw [vacuumCoeff, h_det, h_mult, h_unif, hν.atUniformizer_star hψ hψ_star, q_star,
     w.coe_q_eq_sq_sqrt]
   have h_ne : υ.atUniformizer w ≠ 0 := Units.ne_zero _
+  simp only [HeckeChar.atUniformizer_apply] at h_conj h_ne
   -- For either sign of `z` the powers of `υ.atUniformizer w` cancel.
   obtain ⟨i, rfl | rfl⟩ := z.eq_nat_or_neg
   all_goals
@@ -808,6 +805,7 @@ lemma exists_hasSum_vacuumCoeff_at_place {l : InfinitePlace E → ℤ}
       -- `ν.baseChange.atUniformizer w` are both `1`.
       have h_value : ν.baseChange.atUniformizer w = 1 := by
         rw [HeckeChar.atUniformizer, hν.baseChange_finPart_locIdele_eq_one hw hψ, Units.val_one]
+      simp only [HeckeChar.atUniformizer_apply] at h_value
       simp [vacuumCoeff, finMultiplier_eq_one_of_mem, placeSign, irrefl, hw, h_value,
         hk.ne_zero, w.one_lt_q.ne', Prod.mk_one_one, sub_eq_zero]
   -- Split case: `r z` has the component `uniformizer w ^ z` at `w`.
@@ -820,11 +818,13 @@ lemma exists_hasSum_vacuumCoeff_at_place {l : InfinitePlace E → ℤ}
   refine ⟨ℤ, r, fun g ↦ by simp only [h_coset, existsUnique_eq], ?_⟩
   -- The ratios of the two geometric series.
   let ξ (u : FinPlace E) : ℂ := ν.baseChange.atUniformizer u / u.q ^ k
-  have norm_lt (u : FinPlace E) : ‖ξ u‖ < 1 := by simp [ξ, field, one_lt_pow₀, hk.ne_zero]
+  have norm_lt (u : FinPlace E) : ‖ξ u‖ < 1 := by
+    simp [ξ, field, one_lt_pow₀, hk.ne_zero, -HeckeChar.atUniformizer_apply]
   have geometric (u : FinPlace E) : HasSum (fun i : ℕ ↦ ξ u ^ i) (1 - ξ u)⁻¹ :=
     hasSum_geometric_of_norm_lt_one (norm_lt u)
   have at_star : ν.baseChange.atUniformizer (star w) = (ν.baseChange.atUniformizer w)⁻¹ :=
     hν.atUniformizer_star hψ hψ_star
+  simp only [HeckeChar.atUniformizer_apply] at at_star
   have h_coeff (z : ℤ) : vacuumCoeff (2 * k) (ν * upsilonU1 ^ k) (r z).val =
       ξ (star w) ^ z.toNat * ξ w ^ (-z).toNat :=
     vacuumCoeff_ofSplitPlace_uniformizer_zpow hν hw hψ hψ_star k z
@@ -833,6 +833,7 @@ lemma exists_hasSum_vacuumCoeff_at_place {l : InfinitePlace E → ℤ}
   have numerator : (1 - placeSign w / w.q ^ k) *
       (1 - placeSign (star w) / (star w).q ^ k) = 1 - ξ (star w) * ξ w := by
     have h_ne : ν.baseChange.atUniformizer w ≠ 0 := Units.ne_zero _
+    simp only [HeckeChar.atUniformizer_apply] at h_ne
     rw [mul_comm, q_star, div_eq_mul_inv, div_eq_mul_inv, placeSign_factor_mul hw]
     simp [ξ, at_star, q_star, field]
   have denominator : (1 - (ν.baseChange.atUniformizer w)⁻¹ / w.q ^ k) *
@@ -910,7 +911,7 @@ theorem vacuumSum_eq_L_div_eulerProd {k : ℕ} (hν : ν.HasWeight l ψ) {S : Se
     simp [loc, a, ε, heckeCoeff, Set.indicator_of_notMem hw]
   have h_loc_eq (w : FinPlace E) (hw : w ∈ Dᶜ) : loc w =
       (1 - placeSign w / w.q ^ k) / (1 - (ν.baseChange.atUniformizer w)⁻¹ / w.q ^ k) := by
-    simp [loc, a, ε, heckeCoeff, Set.indicator_of_mem hw, HeckeChar.atUniformizer, Complex.cpow_neg,
+    simp [loc, a, ε, heckeCoeff, Set.indicator_of_mem hw, Complex.cpow_neg,
       div_eq_mul_inv, mul_comm]
   have h_unram : IsUnramifiedOn (ν * upsilonU1 ^ k) Unit Dᶜ :=
     (hν.mul_upsilonU1_pow k).isUnramifiedOn fun w hw ↦ hψ_off w (hw.elim id (hD_star w).1)

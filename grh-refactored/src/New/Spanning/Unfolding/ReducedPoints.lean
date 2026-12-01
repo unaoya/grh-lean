@@ -91,7 +91,7 @@ lemma eichler_apply_eq_zero_of_level_le {m : Type} [Fintype m] {p : m → Fin �
     ∀ i j : 𝔰.BesselIndex, BesselIndex.level j ≤ BesselIndex.level i →
       (x * (uᴴ * S.ratGram) - (u + x * (τ • (uᴴ * S.ratGram * u) - s)) * (xᴴ * S.ratGram)) i j =
         0 := by
-  simp [← hx, splitGram, BesselIndex.level, inclMatrix, Matrix.mul_assoc, Matrix.mul_sub,
+  simp [← hx, splitGram, BesselIndex.level, Matrix.mul_assoc, Matrix.mul_sub,
     Matrix.add_mul, Matrix.sub_mul, Matrix.one_apply, Matrix.mul_apply, sub_eq_zero]
   grind [Finset.sum_eq_zero, star_zero]
 
@@ -129,14 +129,13 @@ lemma isIntMatrix_ideleM_inv_smul_eichler (c : S.Classes) {m : Type} [Fintype m]
   exact ((hx.mul hu.conjTranspose).sub
     ((hu.add (hx.mul h_inner)).mul hx.conjTranspose)).mul hJ
 
-/-- Correction term in the Eichler isometry for a primitive root supplied by the caller.
-Rewritten from `exists_mem_classUnipotent_eq_one_add_smul`. -/
+/-- Correction term in the Eichler isometry for a primitive root supplied by the caller. -/
 noncomputable def classEichlerCorrection (S : Filling E 𝔰) {m : Type} [Fintype m] (x u : Matrix 𝔰.BesselIndex m E)
     (s : Matrix m m E) (ζ : 𝓞 E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E :=
   let τ : E := S.M * HasPrimitiveRoot5040.quadraticPeriod ζ
   x * (uᴴ * S.ratGram) - (u + x * (τ • (uᴴ * S.ratGram * u) - s)) * (xᴴ * S.ratGram)
 
-/-- The correction preserves the Gram form. Rewritten from `exists_mem_classUnipotent_eq_one_add_smul`. -/
+/-- The correction preserves the Gram form. -/
 lemma classEichler_isometry (S : Filling E 𝔰) {m : Type} [Fintype m]
     (p : m → Fin 𝔰.ϱ) (u : Matrix 𝔰.BesselIndex m E) (s : Matrix m m E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
@@ -161,7 +160,7 @@ lemma classEichler_isometry (S : Filling E 𝔰) {m : Type} [Fintype m]
   exact conjTranspose_eichler_mul_mul IsHermitianUnit.conjTranspose_eq hxu hxx h_skew
     (star_natCast _) h_trace
 
-/-- The unitary element with the Eichler matrix. Rewritten from `exists_mem_classUnipotent_eq_one_add_smul`. -/
+/-- The unitary element with the Eichler matrix. -/
 noncomputable def classEichlerElement (S : Filling E 𝔰) {m : Type} [Fintype m]
     (p : m → Fin 𝔰.ϱ) (u : Matrix 𝔰.BesselIndex m E) (s : Matrix m m E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
@@ -170,8 +169,7 @@ noncomputable def classEichlerElement (S : Filling E 𝔰) {m : Type} [Fintype m
   U.of IsHermitianUnit.isUnit (1 + (S.M : E) • S.classEichlerCorrection x u s ζ)
     (S.classEichler_isometry p u s ζ hζ hu_zero h_skew)
 
-/-- Membership of the explicit Eichler element and its action on the distinguished frame.
-Rewritten from `exists_mem_classUnipotent_eq_one_add_smul`. -/
+/-- Membership of the explicit Eichler element and its action on the distinguished frame. -/
 lemma classEichlerElement_spec (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) (c : S.Classes) {m : Type}
     [Fintype m] (p : m → Fin 𝔰.ϱ) (u : Matrix 𝔰.BesselIndex m E) (s : Matrix m m E)
     {x : Matrix (Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) m E}
@@ -193,9 +191,9 @@ lemma classEichlerElement_spec (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) (c 
   have hγ_val : γ.val.val = 1 + (S.M : E) • A := rfl
   have hx_frame (b : m) (a : Fin (𝔰.ϱ + 1)) : (xᴴ * S.ratGram) b (𝔰.besselFrame a) = 0 := by
     induction a using Fin.lastCases <;>
-      simp [x, splitGram, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+      simp [x, splitGram, Matrix.mul_apply, Matrix.one_apply]
   have hx_int : IsIntMatrix (Ô E) (S.classCoord c * finAdeleMatrix x) := by
-    simp [x, IsIntMatrix, ↓classCoord_eq_fromBlocks, ite_mem, inclMatrix, Matrix.mul_apply,
+    simp [x, IsIntMatrix, ↓classCoord_eq_fromBlocks, ite_mem, Matrix.mul_apply,
       Matrix.one_apply]
   have hγ : γ ∈ S.classUnipotent c := by
     -- `γ` is unitriangular, and it has level `S.M` since `(S.M)⁻¹ (γ - 1) = A` is integral in the
@@ -240,8 +238,7 @@ lemma eichlerRowVector_zero (S : Filling E 𝔰) (a : Fin 𝔰.ϱ) {l : 𝔰.Bes
 lemma eichlerRowSkew (s : skewAdjoint (𝓞 E)) : (!![(s.1 : E)])ᴴ = -!![(s.1 : E)] :=
   ext (by simp [← coe_star_ringOfIntegers])
 
-/-- The Eichler correction for a given free row, skew diagonal and primitive root.
-Rewritten from `New.Filling.exists_eichler_classUnipotent`. -/
+/-- The Eichler correction for a given free row, skew diagonal and primitive root. -/
 noncomputable def classEichlerRows (S : Filling E 𝔰) (a : Fin 𝔰.ϱ)
     (l : 𝔰.BesselIndex → E) (s : skewAdjoint (𝓞 E)) (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0) : S.G E :=
@@ -307,11 +304,11 @@ lemma classEichlerRows_spec (c : S.Classes) (a : Fin 𝔰.ϱ)
   rw [← h_row]
   rw [← h_row] at hl_free
   -- read off the rows `e_b` of `γ`
-  simp [hγ_val, classEichlerCorrection, splitGram, vecMul_eq_sum, funext_iff, Matrix.one_apply, inclMatrix, Matrix.add_mul,
+  simp [hγ_val, classEichlerCorrection, splitGram, vecMul_eq_sum, funext_iff, Matrix.one_apply, Matrix.add_mul,
     Matrix.mul_assoc, Matrix.mul_apply]
   intro b b' h_case
   obtain h_ne | h_row := h_case
-  · obtain rfl | hb := eq_or_ne b a <;> simp [*, Ne.symm h_ne]
+  · obtain rfl | hb := eq_or_ne b a <;> simp [*]
   · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
     simp [h_dual, h_X₀, h_z, h_isotropic]
     aesop
@@ -362,7 +359,7 @@ lemma integralFrameRowNeighborhood_mem_nhds (c : S.Classes) (b : Fin (𝔰.ϱ + 
       (fun i : 𝔰.κ ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i)) =
       S.classCoord c (𝔰.besselFrame b) := by
     induction b using Fin.lastCases <;>
-      simp [besselFrameRow, funext_iff, classCoord_eq_fromBlocks, inclMatrix, mulVec, dotProduct,
+      simp [besselFrameRow, funext_iff, classCoord_eq_fromBlocks, mulVec, dotProduct,
         Matrix.one_apply, Pi.single_apply, eq_comm]
   have h_dual : S.classCoord c (𝔰.besselFrame b) ᵥ* (classBasis c).val =
       Pi.single (𝔰.besselFrame b) 1 := by
@@ -371,16 +368,14 @@ lemma integralFrameRowNeighborhood_mem_nhds (c : S.Classes) (b : Fin (𝔰.ϱ + 
   simp only [integralFrameRowNeighborhood, mem_ofPred_eq, h_coord, h_dual, single_mem_intVectors]
 
 /-- The rational row dual to a Bessel frame vector, with its middle coordinates rounded to the
-integral neighborhood of the adelic dual row.
-Rewritten from `New.Filling.exists_integral_form_besselFrame`. -/
+integral neighborhood of the adelic dual row. -/
 noncomputable def integralFrameForm {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) : 𝔰.BesselIndex → E :=
   besselFrameRow E b (finAdeleVectorRepresentative basis
     (fun i ↦ S.classCoord c (𝔰.besselFrame b) (𝔰.indexX₀ i))
     (integralFrameRowNeighborhood_mem_nhds c b))
 
-/-- The row is dual on the frame and integral on the class lattice.
-Rewritten from `New.Filling.exists_integral_form_besselFrame`. -/
+/-- The row is dual on the frame and integral on the class lattice. -/
 lemma integralFrameForm_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
     (∀ j ∉ range 𝔰.indexX₀, integralFrameForm basis c b j =
@@ -392,12 +387,12 @@ lemma integralFrameForm_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E
   have h_map : algebraMap E (𝔸f E) ∘ besselFrameRow E b w =
       besselFrameRow (𝔸f E) b (algebraMap E (𝔸f E) ∘ w) := by
     ext j
-    simp [besselFrameRow, inclMatrix, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply,
+    simp [besselFrameRow, mulVec, dotProduct, Matrix.one_apply, Pi.single_apply,
       apply_ite (algebraMap E (𝔸f E))]
   constructor
   · intro j hj
     have h_ne (i : 𝔰.κ) : j ≠ 𝔰.indexX₀ i := fun h ↦ hj ⟨i, h.symm⟩
-    simp [integralFrameForm, besselFrameRow, inclMatrix, mulVec, dotProduct, h_ne, Pi.single_apply]
+    simp [integralFrameForm, besselFrameRow, mulVec, dotProduct, h_ne, Pi.single_apply]
   · change (algebraMap E (𝔸f E) ∘ besselFrameRow E b w) ᵥ* (classBasis c).val ∈ _
     rw [h_map]
     exact finAdeleVectorRepresentative_spec basis z (integralFrameRowNeighborhood_mem_nhds c b)
@@ -461,16 +456,14 @@ lemma exists_classUnipotent_frameMatrix_eq [HasPrimitiveRoot5040 E] (c : S.Class
     simp [Matrix.one_apply, besselFrame_injective.eq_iff, single_apply, hl_frame _ h_range,
       h_diag, ite_and, eq_comm (a := a), eq_comm (a := b)]
 
-/-- The entry of the frame matrix divided by the level of the class unipotent subgroup.
-Rewritten from `New.Filling.exists_frameMatrix_classUnipotent_eq_mul`. -/
+/-- The entry of the frame matrix divided by the level of the class unipotent subgroup. -/
 noncomputable def classUnipotentFrameQuotient {c : S.Classes} (u : S.classUnipotent c)
     (a b : Fin (𝔰.ϱ + 1)) : E :=
   (S.M : E)⁻¹ * frameMatrix u.val a b
 
 /-- An element `u` of the congruence subgroup `𝖴_c(M) = S.classUnipotent c` acts on the frame
 `e_1, …, e_ϱ, z` by a matrix `frameMatrix u` whose entries above the diagonal are multiples of the
-level `M = S.M` by integers of `E`.
-Rewritten from `New.Filling.exists_frameMatrix_classUnipotent_eq_mul`. -/
+level `M = S.M` by integers of `E`. -/
 lemma classUnipotentFrameQuotient_spec {c : S.Classes} (u : S.classUnipotent c)
     {a b : Fin (𝔰.ϱ + 1)} (hab : a < b) :
     IsIntegral ℤ (classUnipotentFrameQuotient u a b) ∧
@@ -583,8 +576,7 @@ open NumberField Matrix Set ENNReal
 
 namespace New.Filling
 
-/-- Lift a single entry in the lattice to its elementary unitriangular matrix.
-Rewritten from `New.Filling.existsUnique_mul_unitriangular_mem`. -/
+/-- Lift a single entry in the lattice to its elementary unitriangular matrix. -/
 def unitriangularEntryLift {R : Type*} [CommRing R] {n : ℕ}
     (Γ : Subgroup (unitriangular (id : Fin n → Fin n) R)) (L : AddSubmonoid R)
     (h_onto : ∀ a b : Fin n, a < b → ∀ l ∈ L, ∃ γ : Γ,

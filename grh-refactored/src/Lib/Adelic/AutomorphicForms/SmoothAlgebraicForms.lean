@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.WeightRepresentation
 public import Lib.Adelic.Hecke.WeightsAndPolynomials
-public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.ThetaExpansions.ThetaJets
 public import Lib.Adelic.Unitary.StandardSpaces
 
 /-!
@@ -183,7 +183,7 @@ Here V is a definite hermitian space (`New.Space` with all signs 1), and Γ is t
 rational unitary group in G_f under `New.Space.embFin`. A weight κ of type `New.Weight` is a pair:
 κ.1 counts the columns of each height and κ.2 gives the powers of the determinant.
 
-* `New.Space.forms`: the functions on G_f fixed by an open subgroup under right translation that
+* `New.Space.AlgebraicForm`: the functions on G_f fixed by an open subgroup under right translation that
   transform on the left by the weight κ representation `New.Space.weightRep`.
 * `New.Space.formTranslation`: the action of G_f on forms by right translation.
 
@@ -197,14 +197,19 @@ variable {E : Type} {n : Type} [Field E] [CMType E] [Fintype n]
 
 /-- Algebraic modular forms of weight κ on a definite space V: functions f on G_f with open
 right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`. -/
-def Space.forms : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
+def Space.AlgebraicForm : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
   SmoothForm V.embFin (V.weightRep κ.1 κ.2)
+
+/-- On the standard definite space, the two presentations of the same algebraic weight
+give the same submodule of functions on the finite adelic group. -/
+lemma algForm_eq_algebraicForm :
+    AlgForm n κ.1 κ.2 = (stdSpace E n).AlgebraicForm κ := rfl
 
 /-- The representation of the finite adelic unitary group on forms of weight κ on V by right
 translation. -/
 @[simps! -fullyApplied apply_apply_coe]
-def Space.formTranslation : Representation ℂ (Gf E n) (V.forms κ) :=
-  (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)).subrepresentation (V.forms κ) fun a φ hφ ↦
+def Space.formTranslation : Representation ℂ (Gf E n) (V.AlgebraicForm κ) :=
+  (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)).subrepresentation (V.AlgebraicForm κ) fun a φ hφ ↦
     (smoothFormRep V.embFin (weightRep κ.1 κ.2 V) a ⟨φ, hφ⟩).property
 
 variable {V κ} {σ : ℂ →+* ℂ} {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ}
@@ -217,7 +222,7 @@ translation, so that `New.classIntegral` applies to it. -/
 lemma pairing_mem_smoothInvariants
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
       B (V.weightRep κ.1 κ.2 γ v) (V.weightRep κ.1 κ.2 γ v') = B v v')
-    (φ ψ : V.forms κ) :
+    (φ ψ : V.AlgebraicForm κ) :
     (fun g : Gf E n ↦ B (φ.val g) (ψ.val g)) ∈ smoothInvariants V.Γf := by
   obtain ⟨φ, hφ_smooth, hφ_equivariant⟩ := φ
   obtain ⟨ψ, hψ_smooth, hψ_equivariant⟩ := ψ
@@ -235,7 +240,7 @@ variable (B) in
 def smoothPairing
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
       B (V.weightRep κ.1 κ.2 γ v) (V.weightRep κ.1 κ.2 γ v') = B v v') :
-    V.forms κ →ₛₗ[σ] V.forms κ →ₗ[ℂ] ℂ :=
+    V.AlgebraicForm κ →ₛₗ[σ] V.AlgebraicForm κ →ₗ[ℂ] ℂ :=
   LinearMap.mk₂'ₛₗ σ (RingHom.id ℂ)
     (fun φ φ' ↦ classIntegral V.Γf (stdLevel E n) fun g ↦ B (φ.val g) (φ'.val g))
     -- The integral is additive on smooth invariant functions, so this is σ-sesquilinear.
@@ -248,7 +253,7 @@ def smoothPairing
 lemma smoothPairing_apply
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
       B (V.weightRep κ.1 κ.2 γ v) (V.weightRep κ.1 κ.2 γ v') = B v v')
-    (φ φ' : V.forms κ) :
+    (φ φ' : V.AlgebraicForm κ) :
     smoothPairing B hB φ φ' =
       classIntegral V.Γf (stdLevel E n) fun g : Gf E n ↦ B (φ.val g) (φ'.val g) :=
   rfl
@@ -259,7 +264,7 @@ the same finite adelic point `a`. -/
 lemma smoothPairing_formTranslation
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
       B (V.weightRep κ.1 κ.2 γ v) (V.weightRep κ.1 κ.2 γ v') = B v v')
-    (a : Gf E n) (φ φ' : V.forms κ) :
+    (a : Gf E n) (φ φ' : V.AlgebraicForm κ) :
     smoothPairing B hB (V.formTranslation κ a φ) (V.formTranslation κ a φ') =
       smoothPairing B hB φ φ' := by
   -- The integral over Γ\G_f does not change under right translation of the integrand.
@@ -413,8 +418,7 @@ lemma exists_decreasingPosition_eq_of_injective {a : n → ℤ} (ha : a.Injectiv
   refine ⟨f.symm ⟨q, hq⟩, ?_⟩
   simpa [f] using (decreasingPositionEquiv_spec ha (f.symm ⟨q, hq⟩)).1
 
-/-- Scan the supplied enumeration for the unique index at the requested decreasing position.
-Rewritten from `New.exists_decreasingPosition_eq_of_injective`. -/
+/-- Scan the supplied enumeration for the unique index at the requested decreasing position. -/
 def decreasingPositionIndex {a : n → ℤ} (ha : a.Injective)
     (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) : n :=
   order (Fin.find (fun j ↦ decreasingPosition a (order j) = q.val) (by
@@ -462,8 +466,7 @@ lemma IsHCParam.eq_hcParameter (h : IsHCParam κ e l) (w : Φ) (i : n) :
     exact card_bijective v hv_bij (by simp [hv, hcParameter_strictAnti.lt_iff_gt])
   rw [h_position, hv]
 
-/-- With an enumeration of the indices, evaluate the parameter entry at a specified position.
-Rewritten from `New.IsHCParam.exists_decreasingPosition_eq`. -/
+/-- With an enumeration of the indices, evaluate the parameter entry at a specified position. -/
 lemma IsHCParam.decreasingPositionIndex_spec (h : IsHCParam κ e l) (w : Φ)
     (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) :
     let i := decreasingPositionIndex (h.injective w) order q

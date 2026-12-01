@@ -70,13 +70,11 @@ lemma card_unitriangular (R : Type*) [CommRing R] :
     Nat.card (unitriangular lev R) = Nat.card R ^ Nat.card (FreeEntry lev) :=
   (Nat.card_congr (unitriangularEquiv lev R)).trans Nat.card_fun
 
-/-- The block unitriangular matrix with the given lifts of the free entries.
-Rewritten from `New.exists_unitriangular_map_eq`. -/
+/-- The block unitriangular matrix with the given lifts of the free entries. -/
 def unitriangularLift (lift : FreeEntry lev → R) : GL n R :=
   ((unitriangularEquiv lev R).symm lift).val
 
-/-- Lifting the free entries suffices to lift a family of block unitriangular matrices.
-Rewritten from `New.exists_unitriangular_map_eq`. -/
+/-- Lifting the free entries suffices to lift a family of block unitriangular matrices. -/
 lemma unitriangularLift_spec {ι : Type*} {F : ι → Type*} [∀ p : ι, CommRing (F p)]
     (f : ∀ p : ι, R →+* F p) (lift : FreeEntry lev → R)
     (s : ∀ p : ι, GL n (F p)) (hs : ∀ p : ι, s p ∈ unitriangular lev (F p))
@@ -184,7 +182,7 @@ noncomputable def splitInvAdjoint {A : Type} [CommRing A] [StarRing A] {𝔰 : S
 
 /-- Let `J = T.splitGram` be the Gram matrix of `ϱ` hyperbolic planes and a middle space with
 invertible Gram matrix `T`. A matrix `u` that is block unitriangular for `BesselIndex.level` has an
-inverse adjoint `u'`, that is `uᴴ J u' = J`, which is again block unitriangular. Rewritten for the explicit inverse adjoint. -/
+inverse adjoint `u'`, that is `uᴴ J u' = J`, which is again block unitriangular. -/
 lemma splitInvAdjoint_spec {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape}
     {T : 𝔰.Form A} (hT : IsUnit T)
     {u : GL 𝔰.BesselIndex A} (hu : u ∈ unitriangular BesselIndex.level A) :
@@ -215,8 +213,7 @@ open scoped Classical in
 /-- Let `P` be a set of chosen places of the filling data `S`. There is an idempotent `e` of the
 ring `Ô E` of integral finite adeles with `e * star e = 0`, where `star` is complex conjugation.
 Modulo the places of `P`, `e` reduces (`reduceAt`) to `1`, and modulo the other chosen places it
-reduces to `0`. `star e` reduces to `0` modulo all the chosen places.
-Rewritten from `exists_idempotent_reduceAt_eq_ite` using the characteristic idempotent of the image. -/
+reduces to `0`. `star e` reduces to `0` modulo all the chosen places. -/
 noncomputable def chosenPlaceIdempotent (P : Set (Σ i : Fin 2, S.chosenPlaces i)) : Ô E :=
   let places := (fun p : Σ i : Fin 2, S.chosenPlaces i ↦ (p.2 : FinPlace E)) '' P
   ⟨idem places, idem_mem_Ô places⟩
@@ -249,15 +246,14 @@ lemma chosenPlaceIdempotent_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i)) :
       reduceAt_idem, ite_eq_right (h_star_notMem p)]
 
 /-- Glue a matrix at the chosen places, its inverse adjoint at their conjugates, and the identity
-elsewhere. Rewritten from `New.Filling.exists_reduction_eq_of_invAdjoint`. -/
+elsewhere. -/
 noncomputable def gluedInvAdjointMatrix (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     (u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E) :=
   let e := S.chosenPlaceIdempotent P
   1 + e • (u - 1) + star e • (u' - 1)
 
-/-- The glued inverse adjoint, viewed as an element of the lattice stabilizer.
-Rewritten from `New.Filling.exists_reduction_eq_of_invAdjoint`. -/
+/-- The glued inverse adjoint, viewed as an element of the lattice stabilizer. -/
 noncomputable def glueInvAdjoint (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     {u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)}
     (h_adj : uᴴ * (S.latticeMiddle (Ô E)).splitGram * u' = (S.latticeMiddle (Ô E)).splitGram) :
@@ -274,8 +270,7 @@ open scoped Classical in
 filling data `S`, let `u` and `u'` be matrices over the integral finite adeles with `uᴴ J u' = J`,
 and let `P` be a set of chosen places. Some `k` in the stabiliser of the lattice agrees with `1` at
 every entry where `u` and `u'` do, and its reduction is that of `u` modulo the places of `P` and `1`
-modulo the other chosen places.
-Rewritten from `New.Filling.exists_reduction_eq_of_invAdjoint`. -/
+modulo the other chosen places. -/
 lemma glueInvAdjoint_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     {u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)}
     (h_adj : uᴴ * (S.latticeMiddle (Ô E)).splitGram * u' = (S.latticeMiddle (Ô E)).splitGram) :
@@ -307,8 +302,7 @@ lemma reduction_apply_eq_one_apply {k : S.latticeStabilizer} {a b : 𝔰.BesselI
 /-- Let `Ū = S.reducedImage besselU` be the reduction at the chosen places of the integral points of
 the Bessel unipotent group. An element `s` of `S.ResidueGL`, the product of the general linear
 groups over the residue fields at the chosen places, lies in `Ū` if and only if all its components
-`s i w` are block upper unitriangular for `BesselIndex.level`.
-Rewritten using the explicit split inverse adjoint. -/
+`s i w` are block upper unitriangular for `BesselIndex.level`. -/
 theorem mem_reducedImage_besselU {s : S.ResidueGL} :
     s ∈ S.reducedImage besselU ↔ ∀ (i : Fin 2) (w : S.chosenPlaces i),
       s i w ∈ unitriangular BesselIndex.level (ResField (w : FinPlace E)) := by

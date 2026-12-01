@@ -91,8 +91,7 @@ structure IsPointLift (Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeA
       inclMatrix (ResField (O.placeAt (Sum.inr i))) O.incl
 
 /-- Complete the prescribed columns at the chosen places and the prescribed rows at the twist
-places in the supplied coordinate orders.
-Rewritten from `New.Rows.exists_isPointLift`. -/
+places in the supplied coordinate orders. -/
 noncomputable def pointLiftResidueFamily {m t u : ℕ} (order : Fin m ≃ n)
     (chosenPositions : r ⊕ Fin t ≃ n) (twistPositions : r ⊕ Fin u ≃ n)
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
@@ -102,8 +101,7 @@ noncomputable def pointLiftResidueFamily {m t u : ℕ} (order : Fin m ≃ n)
     (fun i ↦ transposeGL (orderedColumnCompletion order twistPositions
       (inclMatrix_mulVecLin_injective O.incl (ResField (O.placeAt (Sum.inr i))))))
 
-/-- The completed residue matrices have the specified columns and rows.
-Rewritten from `New.Rows.exists_isPointLift`. -/
+/-- The completed residue matrices have the specified columns and rows. -/
 lemma pointLiftResidueFamily_spec {m t u : ℕ} (order : Fin m ≃ n)
     (chosenPositions : r ⊕ Fin t ≃ n) (twistPositions : r ⊕ Fin u ≃ n)
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
@@ -121,8 +119,7 @@ lemma pointLiftResidueFamily_spec {m t u : ℕ} (order : Fin m ≃ n)
       rw [transpose_transpose]
       exact orderedColumnCompletion_spec e order twistPositions hi h_twist⟩
 
-/-- Lift the completed residue family to the standard level, with the prescribed support.
-Rewritten from `New.Rows.exists_isPointLift` to use the ordered residue matrices. -/
+/-- Lift the completed residue family to the standard level, with the prescribed support. -/
 lemma exists_isPointLift {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
     (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) :
     ∃ k : stdLevel E n, IsPointLift Y e k := by
@@ -327,14 +324,13 @@ namespace New
 
 /-- The σ-conjugate pairing `New.LevelPlaces.LevelForm.innerAt σ` on forms on V is the restriction
 of a pairing `B` of all smooth forms of the same weight, semilinear for σ⁻¹ ∘ conj ∘ σ in the first
-variable, that is invariant under right translation `New.Space.formTranslation`.
-Rewritten from `exists_invariant_pairing_eq_innerAt` to give the value explicitly. -/
+variable, that is invariant under right translation `New.Space.formTranslation`. -/
 noncomputable def DescentPair.invariantFormPairing {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
     (σ : ℂ ≃+* ℂ) :
-    (stdSpace E n).forms (O.columnCount, O.detExp)
+    (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)
         →ₛₗ[(↑σ⁻¹ : ℂ →+* ℂ).comp ((starRingEnd ℂ).comp (σ : ℂ →+* ℂ))]
-        (stdSpace E n).forms (O.columnCount, O.detExp) →ₗ[ℂ] ℂ :=
+        (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp) →ₗ[ℂ] ℂ :=
   let G : (WeylIndex n O.columnCount → ℂ)
     →ₛₗ[(↑σ⁻¹ : ℂ →+* ℂ).comp ((starRingEnd ℂ).comp (σ : ℂ →+* ℂ))]
       (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ :=
@@ -349,13 +345,14 @@ noncomputable def DescentPair.invariantFormPairing {E r n : Type} [Field E] [CMT
       Matrix.mulVec, Finset.mul_sum] using gramForm_map_weightRep σ γ u v
   (stdLevelIndex O.levelGroup : ℂ) • smoothPairing (κ := (O.columnCount, O.detExp)) G hG
 
-/-- Specification of the expression from `exists_invariant_pairing_eq_innerAt`. -/
+/-- The pairing agrees with the conjugated inner product and is invariant under simultaneous
+translation. -/
 lemma DescentPair.invariantFormPairing_spec {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
     (σ : ℂ ≃+* ℂ) :
     let B := O.invariantFormPairing σ
     (∀ φ φ' : O.FormV, φ.innerAt σ φ' = B φ.toSmoothForm φ'.toSmoothForm) ∧
-      ∀ (g : Gf E n) (x y : (stdSpace E n).forms (O.columnCount, O.detExp)),
+      ∀ (g : Gf E n) (x y : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)),
         B ((stdSpace E n).formTranslation (O.columnCount, O.detExp) g x)
           ((stdSpace E n).formTranslation (O.columnCount, O.detExp) g y) = B x y := by
   -- By definition `innerAt σ` is the restriction of `smoothPairing` for the Gram form `G`, times
@@ -382,7 +379,7 @@ of M and Q and their conjugates. The operator H_w(X) = `O.heckePolyOnForms` on f
 polynomial ∑ (−X)^i q^{i(i−1)/2} T_{w,i} in the Hecke operators at w, q the norm of w. Its adjoint
 for the σ-conjugate pairing `New.LevelPlaces.LevelForm.innerAt` is H_{w̄}(X'), with
 X' = σ⁻¹(conj(σX)).
-Rewritten using `invariantFormPairing`. -/
+The proof uses `invariantFormPairing`. -/
 lemma LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     (σ : ℂ ≃+* ℂ) (φ φ' : O.FormV) {w : FinPlace E} (hw : star w ≠ w)
@@ -432,13 +429,13 @@ def IsOrthogonalToFalseLifts (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Subm
 
 open scoped Classical in
 /-- The form Ξ is integral above l (at every embedding ℂ → ℂ_l, all values of Ξ have gauge at
-most 1: `integralForms`) and orthogonal to the false lifts
+most 1: `IntegralForm`) and orthogonal to the false lifts
 (`New.DescentPair.IsOrthogonalToFalseLifts`) for e₀ and Z. Here e₀ is `tupleIdem` at X − 1, that is,
 the tensor product over w ∈ M of the idempotents `labelIdem` of GL_r(k_w) attached to the polynomial
 X − 1; for W of rank one it is the mean over ∏_{w ∈ M} GL_1(k_w). The space Z is the kernel of the
 descent `O.normalizedDescent`, the adjoint of the lift from W. -/
 def IsTestForm (l : ℕ) [Fact l.Prime] (Ξ : O.FormV) : Prop :=
-  (∀ j : PadicPlace l, Ξ ∈ integralForms j) ∧
+  (∀ j : PadicPlace l, Ξ ∈ IntegralForm j) ∧
   O.IsOrthogonalToFalseLifts (tupleIdem r fun _ : O.ChosenIndex ↦ Polynomial.X - 1)
     O.normalizedDescent.ker Ξ
 
@@ -456,16 +453,16 @@ lemma _root_.New.PadicPlace.ιₚ_ofIso {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℂ �
 is an operator `Λ` on `Z` with `log |ι (det Λ)| ≥ -dim Z * #r * β` such that, for every form `y`
 that is integral at `ι` and has `O.IsOrthogonalToFalseLifts e₀ Zᗮ y`, the form `Λ (pr y)` is
 integral at `ι`, and its inner product with every form that is integral at every embedding `ℂ → ℂ_ℓ`
-has absolute value at most 1 at `ι`. A form is integral (`integralForms`) at an embedding if all its
+has absolute value at most 1 at `ι`. A form is integral (`IntegralForm`) at an embedding if all its
 values have gauge at most 1 there. -/
 def _root_.New.Selmer.DenominatorLe {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℂ ≃+* PadicAlgCl ℓ)
     (O : DescentPair E r n) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV)
     (β : ℝ) : Prop :=
   ∃ Λ : Module.End ℂ Z, Real.exp (-(finrank ℂ Z * (Fintype.card r * β))) ≤ ‖ι Λ.det‖ ∧
-    ∀ y ∈ integralForms (PadicPlace.ofIso ι),
+    ∀ y ∈ IntegralForm (PadicPlace.ofIso ι),
       O.IsOrthogonalToFalseLifts e₀ Zᗮ y →
-        (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ integralForms (PadicPlace.ofIso ι) ∧
-        ∀ y' : O.FormV, (∀ j : PadicPlace ℓ, y' ∈ integralForms j) →
+        (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ι) ∧
+        ∀ y' : O.FormV, (∀ j : PadicPlace ℓ, y' ∈ IntegralForm j) →
           ‖ι (inner ℂ y' (Λ (Z.orthogonalProjectionOnto y) : O.FormV))‖ ≤ 1
 
 omit [WeilData E] [DecidableEq n] in
@@ -483,12 +480,12 @@ action `O.formAction` of ∏_{w ∈ M} GL_r(k_w) on forms on V, an element g act
 times right translation by an integral element that reduces at each w in M to the matrix equal to
 g_w on the indices `O.incl` and to 1 on the others, and to 1 at the places of Q. For every
 automorphism σ of ℂ this action preserves the σ-conjugate pairing: ⟨gx, gy⟩_σ = ⟨x, y⟩_σ.
-Rewritten using `invariantFormPairing`. -/
+The proof uses `invariantFormPairing`. -/
 lemma innerAt_formAction (σ : ℂ ≃+* ℂ) (g : O.ChosenGL r) (x y : O.FormV) :
     innerAt σ (O.formAction g x) (O.formAction g y) = innerAt σ x y := by
   -- `O.formAction g` is a translation `T` times a root of unity `c`.
   let c : ℂ := ∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (g i).val.det
-  let T : End ℂ ((stdSpace E n).forms (O.columnCount, O.detExp)) :=
+  let T : End ℂ ((stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)) :=
     (stdSpace E n).formTranslation (O.columnCount, O.detExp)
       (liftResidue (firstBlockHom O.toLevelPlaces O.incl g))
   have h_act (z : O.FormV) : (O.formAction g z).toSmoothForm = c • T z.toSmoothForm := rfl
@@ -559,8 +556,7 @@ noncomputable def adjointHeckePolyOnForms {w : FinPlace E} (hw : star w ≠ w)
     (σ.symm (star (σ X)))
 
 /-- The Hecke polynomial operator H_w(X) at a split place w off the level is normal for the pairing
-`innerAt σ`: it has an adjoint `A'` with which it commutes.
-Rewritten using the Hecke operator at the conjugate place. -/
+`innerAt σ`: it has an adjoint `A'` with which it commutes. -/
 lemma adjointHeckePolyOnForms_spec {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (X : ℂ) (σ : ℂ ≃+* ℂ) :
     let A' := O.adjointHeckePolyOnForms hw hw_off X σ
@@ -573,8 +569,7 @@ lemma adjointHeckePolyOnForms_spec {w : FinPlace E} (hw : star w ≠ w)
     O.heckePolyOnForms_comm hw hw_off (star_injective.ne hw) hw_star_off X _⟩
 
 /-- The image of the Hecke polynomial operator H_w(X) is orthogonal to its kernel for the pairing
-`innerAt σ`.
-Rewritten using the Hecke operator at the conjugate place. -/
+`innerAt σ`. -/
 lemma innerAt_heckePolyOnForms_eq_zero {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (X : ℂ) (σ : ℂ ≃+* ℂ) {z : O.FormV}
     (hz : O.heckePolyOnForms hw hw_off X z = 0) (v : O.FormV) :
@@ -586,8 +581,7 @@ lemma innerAt_heckePolyOnForms_eq_zero {w : FinPlace E} (hw : star w ≠ w)
     rfl
   rw [h_adj, eq_zero_of_innerAt_self σ (A' z) h_self, map_zero]
 
-/-- A form orthogonal to the image of the Hecke polynomial operator H_w(X) lies in its kernel.
-Rewritten using the Hecke operator at the conjugate place. -/
+/-- A form orthogonal to the image of the Hecke polynomial operator H_w(X) lies in its kernel. -/
 lemma orthogonal_range_heckePolyOnForms_le_ker {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (X : ℂ) :
     (O.heckePolyOnForms hw hw_off X).rangeᗮ ≤ (O.heckePolyOnForms hw hw_off X).ker := by

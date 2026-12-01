@@ -111,13 +111,11 @@ lemma PlaceData.unipotentCosets_eq_of_inv_mul_mem {w w' : F.UnipotentCosets}
     (h_mem : (w.out : T.G)⁻¹ * (w'.out : T.G) ∈ F.congruenceSubgroup) : w = w' := by
   rwa [← w.out_eq', ← w'.out_eq', QuotientGroup.eq, Subgroup.mem_subgroupOf]
 
-/-- The coset of a Bessel unipotent element modulo the principal congruence subgroup.
-Rewritten from `New.Floors.PlaceData.exists_out_inv_mul_mem`. -/
+/-- The coset of a Bessel unipotent element modulo the principal congruence subgroup. -/
 def PlaceData.unipotentCoset (F : PlaceData ι T (m + 1)) (u : T.besselU) : F.UnipotentCosets :=
   ↑u
 
-/-- The coset representative and any other element of the coset give the same congruence condition.
-Rewritten from `New.Floors.PlaceData.exists_out_inv_mul_mem`. -/
+/-- The coset representative and any other element of the coset give the same congruence condition. -/
 lemma PlaceData.unipotentCoset_spec (F : PlaceData ι T (m + 1)) (u : T.besselU) {y : T.G}
     (hy : (u : T.G)⁻¹ * y ∈ F.congruenceSubgroup) :
     ((F.unipotentCoset u).out : T.G)⁻¹ * y ∈ F.congruenceSubgroup := by

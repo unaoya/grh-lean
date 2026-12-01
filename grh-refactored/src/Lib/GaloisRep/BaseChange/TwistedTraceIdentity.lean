@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-public import Lib.Adelic.Landherr
+public import Lib.Adelic.HermitianIsometries.Landherr
 public import Lib.GaloisRep.BaseChange.GlobalRoot
 public import Lib.Shimura.TraceFormula.DefiniteTrace
 
@@ -26,7 +26,7 @@ unitary groups of `New.stdSpace`, for matching pairs of test functions. Both sid
   `δ` is the character of `κ` at the norm of `δ`.
 
 Notions from other files:
-* `New.Space.forms V κ`: the forms of weight `κ` on a space `V`, smooth functions `ψ` on the finite
+* `New.Space.AlgebraicForm V κ`: the forms of weight `κ` on a space `V`, smooth functions `ψ` on the finite
   adelic unitary group `Gf E n` (`U (1 : Matrix n n (𝔸f E))`; `U V.J` is the rational one) with
   `ψ (V.embFin γ * g) = ρ γ (ψ g)` for rational `γ`, where `ρ` is `V.weightRep κ.fst κ.snd` and
   `V.embFin` embeds the rational unitary group; `V.formTranslation κ` is right translation on them.
@@ -138,8 +138,8 @@ private lemma New.Space.compLeft_comp_funLeft_mem_forms (σ : Gf E n ≃* Gf E n
     (hτ : ∀ γ : U V.J, V.embFin (τ γ) = σ (V.embFin γ))
     (s : (WeylIndex n κ.fst → ℂ) →ₗ[ℂ] WeylIndex n κ.fst → ℂ)
     (hs : ∀ γ : U V.J, s * V.weightRep κ.fst κ.snd γ = V.weightRep κ.fst κ.snd (τ γ) * s)
-    {ψ : Gf E n → WeylIndex n κ.fst → ℂ} (hψ : ψ ∈ V.forms κ) :
-    (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) ψ ∈ V.forms κ := by
+    {ψ : Gf E n → WeylIndex n κ.fst → ℂ} (hψ : ψ ∈ V.AlgebraicForm κ) :
+    (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) ψ ∈ V.AlgebraicForm κ := by
   obtain ⟨hψ_smooth, hψ_equivariant⟩ := hψ
   refine ⟨?_, ?_⟩
   · -- the twist is fixed by the preimage under `σ⁻¹` of the right stabiliser of `ψ`, which is open
@@ -152,14 +152,14 @@ private lemma New.Space.compLeft_comp_funLeft_mem_forms (σ : Gf E n ≃* Gf E n
     refine τ.toEquiv.forall_congr_right.mp fun γ g ↦ ?_
     simp_all [DFunLike.ext_iff]
 
-/-- The twist `ψ ↦ s ∘ ψ ∘ σ⁻¹` of forms of weight `κ` (a map of `V.forms κ` by `h_forms`) maps
+/-- The twist `ψ ↦ s ∘ ψ ∘ σ⁻¹` of forms of weight `κ` (a map of `V.AlgebraicForm κ` by `h_forms`) maps
 forms fixed by `L` to forms fixed by `L`, when the automorphism `σ` maps `L` onto itself. -/
 private lemma New.Space.restrict_compLeft_comp_funLeft_mem_levelSpace {L : Subgroup (Gf E n)}
     (σ : Gf E n ≃* Gf E n) (hσ : L.comap σ = L)
     (s : (WeylIndex n κ.fst → ℂ) →ₗ[ℂ] WeylIndex n κ.fst → ℂ)
-    (h_forms : ∀ x ∈ V.forms κ,
-      (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) x ∈ V.forms κ)
-    {ψ : V.forms κ} (hψ : ψ ∈ levelSpace (V.formTranslation κ) L) :
+    (h_forms : ∀ x ∈ V.AlgebraicForm κ,
+      (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) x ∈ V.AlgebraicForm κ)
+    {ψ : V.AlgebraicForm κ} (hψ : ψ ∈ levelSpace (V.formTranslation κ) L) :
     ((s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm).restrict h_forms) ψ ∈
       levelSpace (V.formTranslation κ) L := by
   intro k
@@ -206,7 +206,7 @@ invariant under the open subgroup `L`. The factor `Submodule.pi ∅ ⊥` (no van
 the form in which `New.trace_eq_weighted_sum` takes this space. -/
 private lemma New.Space.range_domRestrict_levelSpace_eq_coindV_inf {L : Subgroup (Gf E n)}
     (hL_open : L.IsOpen) :
-    LinearMap.range ((V.forms κ).subtype.domRestrict (levelSpace (V.formTranslation κ) L)) =
+    LinearMap.range ((V.AlgebraicForm κ).subtype.domRestrict (levelSpace (V.formTranslation κ) L)) =
       (V.weightRep κ.fst κ.snd).coindV V.embFin ⊓ Submodule.pi (∅ : Set (Gf E n)) ⊥ ⊓
         levelSpace (rightRegular ℂ (Gf E n) (WeylIndex n κ.fst → ℂ)) L := by
   refine le_antisymm ?_ fun F hF ↦ ?_
@@ -230,8 +230,8 @@ lemma New.Space.isSampleTotal_twisted_trace {K L : Subgroup (Gf E n)} (σ : Gf E
     (∀ γ : U V.J, j (τ γ) = σ (j γ)) →
     ∀ s : (WeylIndex n κ.fst → ℂ) →ₗ[ℂ] WeylIndex n κ.fst → ℂ,
       (∀ γ : U V.J, s * ρ γ = ρ (τ γ) * s) →
-      ∃ c ≠ (0 : ℂ), ∃ (h : ∀ x ∈ V.forms κ,
-        (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) x ∈ V.forms κ)
+      ∃ c ≠ (0 : ℂ), ∃ (h : ∀ x ∈ V.AlgebraicForm κ,
+        (s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm) x ∈ V.AlgebraicForm κ)
         (h' : ∀ x ∈ levelSpace (V.formTranslation κ) L,
           ((s.compLeft (Gf E n) ∘ₗ funLeft ℂ (WeylIndex n κ.fst → ℂ) σ.symm).restrict h)
             x ∈ levelSpace (V.formTranslation κ) L),
@@ -290,8 +290,8 @@ lemma New.Space.isSampleTotal_twisted_trace {K L : Subgroup (Gf E n)} (σ : Gf E
       simpa [wt] using V.sum_inv_card_classAut_mul_card_eq_relIndex le_rfl (S L) (h_card L) g
     · -- `T` acts on the `L`-fixed forms through the group ring element `a`
       have h_T_val (v : levelSpace (V.formTranslation κ) L) :
-          ((T v : V.forms κ) : Gf E n → WeylIndex n κ.fst → ℂ) =
-            ((V.formTranslation κ).asAlgebraHom a v : V.forms κ) :=
+          ((T v : V.AlgebraicForm κ) : Gf E n → WeylIndex n κ.fst → ℂ) =
+            ((V.formTranslation κ).asAlgebraHom a v : V.AlgebraicForm κ) :=
         congrArg Subtype.val (hT v)
       -- `using!`: the twist of `ψ` is `g ↦ s (ψ (σ⁻¹ g))` only by unfolding `restrict`
       simpa [-map_mul, asAlgebraHom_eq_sum_support] using! h_T_val _
@@ -655,7 +655,7 @@ private lemma New.smul_charpoly_eq_of_semiconjBy {ν δ : U (1 : Matrix n n E')}
     σ • (ν : Matrix n n E').charpoly = (ν : Matrix n n E').charpoly := by
   -- `ω ν` is conjugate to `ν` by `δ`, and its matrix is that of `ν` with `σ` on the entries.
   have h_map : ((ν : Matrix n n E').map σ).charpoly = (ν : Matrix n n E').charpoly := by
-    simpa [U.map, ← mul_assoc] using
+    simpa [← mul_assoc] using
       congrArg (fun g : U (1 : Matrix n n E') ↦ ((δ⁻¹ * g : U 1) : Matrix n n E').charpoly) hν.eq
   rwa [smul_eq_map, ← charpoly_map]
 
@@ -942,9 +942,9 @@ lemma New.twisted_trace_identity {E E' n : Type} [Field E] [CMType E] [Field E']
     (hL : L ≤ K) (hL_open : L.IsOpen) (hL_σ : L.comap (galoisGf σ) = L)
     (hK_split : ∀ s ∈ K,
       twistedNorm (galoisGf σ) (finrank E E') s = 1 → ∃ t ∈ K, galoisGf σ t = s⁻¹ * t) :
-    ∃ c ≠ (0 : ℂ), ∃ t : End ℂ ((stdSpace E' n).forms κ.baseChange),
+    ∃ c ≠ (0 : ℂ), ∃ t : End ℂ ((stdSpace E' n).AlgebraicForm κ.baseChange),
       -- (a) the operator `t` on forms over `E'` turns translation by `g` into translation by `σ g`
-      (∀ (g : Gf E' n) (ψ : (stdSpace E' n).forms κ.baseChange),
+      (∀ (g : Gf E' n) (ψ : (stdSpace E' n).AlgebraicForm κ.baseChange),
         t ((stdSpace E' n).formTranslation κ.baseChange g ψ) =
           (stdSpace E' n).formTranslation κ.baseChange (galoisGf σ g) (t ψ)) ∧
       -- (b) `ht`: `t` preserves the `L`-fixed forms

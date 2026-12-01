@@ -126,14 +126,13 @@ lemma ratCoordMatrix_flipSpace : (flipSpace V).ratCoordMatrix g.neg = V.ratCoord
 
 /-! ### Compatibility of the joining map with `θ`, translations and the Weil action -/
 
-/-- The phase of the first edge in the joining map. Rewritten from `theta_arrowProduct`. -/
+/-- The phase of the first edge in the joining map. -/
 noncomputable def arrowProductPhase (V : Space E ι ε) (V' : Space E ι' ε') : ℂ :=
   pairThetaFlipPhase star_normNegOne_mul_self rfl V V' (flipSpace V) 1 1
 
 variable (V V' V'') in
 /-- There is a constant `z ≠ 0` such that the theta functional of the joined datum
-`New.Seesaw.arrowProduct f f'` is `z` times the product of the theta functionals of `f` and `f'`.
-Rewritten from `theta_arrowProduct`. -/
+`New.Seesaw.arrowProduct f f'` is `z` times the product of the theta functionals of `f` and `f'`. -/
 lemma theta_arrowProduct :
     arrowProductPhase V V' ≠ 0 ∧ ∀ (f : 𝒮 (V.hom V')) (f' : 𝒮 (V'.hom V'')),
       (V'.hom (flipSum V V'')).θ (arrowProduct f f') =

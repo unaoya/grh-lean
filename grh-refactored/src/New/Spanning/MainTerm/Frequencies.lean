@@ -45,13 +45,11 @@ lemma denominator_ne_bot (ν : E) : denominator ν ≠ ⊥ := by
   refine (Submodule.ne_bot_iff _).2 ⟨b, ?_, nonZeroDivisors.ne_zero hb⟩
   simpa [mem_denominator, mul_div_cancel₀, nonZeroDivisors.ne_zero hb] using a.isIntegral_coe
 
-/-- The integral lift of the product of `a` and `ν`.
-Rewritten from `New.exists_mem_algebraMap_eq_mul`. -/
+/-- The integral lift of the product of `a` and `ν`. -/
 def integralDenominatorMul (a : 𝓞 E) (ν : E) (h : a ∈ denominator ν) : 𝓞 E :=
   ⟨(a : E) * ν, mem_denominator.1 h⟩
 
-/-- If `(a) = 𝔟 𝔠` with `𝔟 ≠ 0` and `𝔟 ≤ denominator ν`, the integral product belongs to `𝔠`.
-Rewritten from `New.exists_mem_algebraMap_eq_mul`. -/
+/-- If `(a) = 𝔟 𝔠` with `𝔟 ≠ 0` and `𝔟 ≤ denominator ν`, the integral product belongs to `𝔠`. -/
 lemma integralDenominatorMul_spec {a : 𝓞 E} {𝔟 𝔠 : Ideal (𝓞 E)} (h𝔟 : 𝔟 ≠ ⊥)
     (h𝔠 : Ideal.span {a} = 𝔟 * 𝔠) {ν : E} (hν : 𝔟 ≤ denominator ν) :
     integralDenominatorMul a ν (hν (Ideal.dvd_span_singleton.1 ⟨𝔠, h𝔠⟩)) ∈ 𝔠 := by
@@ -68,30 +66,26 @@ lemma integralDenominatorMul_spec {a : 𝓞 E} {𝔟 𝔠 : Ideal (𝓞 E)} (h�
   have h_dvd : 𝔠 ∣ Ideal.span {x} := (mul_dvd_mul_iff_left h𝔟).1 (Ideal.dvd_iff_le.2 h_le)
   exact Ideal.dvd_span_singleton.1 h_dvd
 
-/-- The additive subgroup (a) inside the ideal `𝔠`.
-Rewritten from `New.exists_coset_label`. -/
+/-- The additive subgroup (a) inside the ideal `𝔠`. -/
 def denominatorCosetSubgroup (a : 𝓞 E) (𝔠 : Ideal (𝓞 E)) : AddSubgroup 𝔠 :=
   (Ideal.span {a}).toAddSubgroup.addSubgroupOf 𝔠.toAddSubgroup
 
 open scoped Classical in
 /-- The numerator `a * ν` in the ideal `𝔠` when the denominator contains `𝔟`.
-Use zero off this domain.
-Rewritten from `New.exists_coset_label`. -/
+Use zero off this domain. -/
 def denominatorCosetNumerator {𝔟 𝔠 : Ideal (𝓞 E)} {a : 𝓞 E} (ha : a ∈ 𝔟)
     (h𝔟 : 𝔟 ≠ ⊥) (h𝔠 : Ideal.span {a} = 𝔟 * 𝔠) (ν : E) : 𝔠 :=
   if hν : 𝔟 ≤ denominator ν then
     ⟨integralDenominatorMul a ν (hν ha), integralDenominatorMul_spec h𝔟 h𝔠 hν⟩
   else 0
 
-/-- Label a frequency by the class of its numerator modulo the principal ideal (a).
-Rewritten from `New.exists_coset_label`. -/
+/-- Label a frequency by the class of its numerator modulo the principal ideal (a). -/
 def denominatorCosetLabel {𝔟 𝔠 : Ideal (𝓞 E)} {a : 𝓞 E} (ha : a ∈ 𝔟)
     (h𝔟 : 𝔟 ≠ ⊥) (h𝔠 : Ideal.span {a} = 𝔟 * 𝔠) (ν : E) :
     𝔠 ⧸ denominatorCosetSubgroup a 𝔠 :=
   QuotientAddGroup.mk (denominatorCosetNumerator ha h𝔟 h𝔠 ν)
 
-/-- The quotient of `𝔠` by (a) has cardinality `N 𝔟` when (a) = `𝔟 * 𝔠`.
-Rewritten from `New.exists_coset_label`. -/
+/-- The quotient of `𝔠` by (a) has cardinality `N 𝔟` when (a) = `𝔟 * 𝔠`. -/
 lemma denominatorCosetSubgroup_index {a : 𝓞 E} (ha_ne : a ≠ 0)
     {𝔟 𝔠 : Ideal (𝓞 E)} (h𝔠 : Ideal.span {a} = 𝔟 * 𝔠) :
     (denominatorCosetSubgroup a 𝔠).index = Ideal.absNorm 𝔟 := by
@@ -102,8 +96,7 @@ lemma denominatorCosetSubgroup_index {a : 𝓞 E} (ha_ne : a ≠ 0)
   have h𝔠_ne : 𝔠 ≠ ⊥ := fun h_bot ↦ ha_ne (by simpa [h_bot] using h𝔠)
   simpa [h𝔠, Ideal.absNorm_eq_zero_iff, h𝔠_ne] using h_tower
 
-/-- Two frequencies in the domain with the same quotient label differ by an algebraic integer.
-Rewritten from `New.exists_coset_label`. -/
+/-- Two frequencies in the domain with the same quotient label differ by an algebraic integer. -/
 lemma isIntegral_sub_of_denominatorCosetLabel_eq {𝔟 𝔠 : Ideal (𝓞 E)} {a : 𝓞 E}
     (ha : a ∈ 𝔟) (ha_ne : a ≠ 0) (h𝔟 : 𝔟 ≠ ⊥) (h𝔠 : Ideal.span {a} = 𝔟 * 𝔠)
     {ν ν' : E} (hν : 𝔟 ≤ denominator ν) (hν' : 𝔟 ≤ denominator ν')

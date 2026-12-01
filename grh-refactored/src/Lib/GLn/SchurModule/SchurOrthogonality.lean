@@ -177,15 +177,13 @@ lemma ext_gramForm_left {ξ η : WeylIndex n κ → ℂ}
   by_contra h_ne
   exact (weylGramOver_posDef.dotProduct_mulVec_pos (sub_ne_zero.2 h_ne)).ne' h_self
 
-/-- Number indices by decreasing value of the injective vector `l`.
-Rewritten from `New.exists_equiv_decreasingPosition`. -/
+/-- Number indices by decreasing value of the injective vector `l`. -/
 def decreasingPositionEquiv {l : n → ℤ} (hl : l.Injective) : n ≃ Fin (Fintype.card n) :=
   (increasingIndexEquiv (neg_injective.comp hl)).symm
 
 omit [DecidableEq n] in
 /-- For an injective vector, the decreasing position of an index is its position under
-`decreasingPositionEquiv`. For the negated vector the position is reversed.
-Rewritten from `New.exists_equiv_decreasingPosition`. -/
+`decreasingPositionEquiv`. For the negated vector the position is reversed. -/
 lemma decreasingPositionEquiv_spec {l : n → ℤ} (hl : l.Injective) (a : n) :
     decreasingPosition l a = decreasingPositionEquiv hl a ∧
       decreasingPosition (-l) a = (decreasingPositionEquiv hl a).rev := by

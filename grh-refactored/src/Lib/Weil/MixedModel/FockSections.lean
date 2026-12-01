@@ -337,29 +337,27 @@ private lemma realHeisenberg_β_eq_fourierChar (x : p → ℂ) (b : EuclideanSpa
   exact congrArg _ (sum_congr rfl fun i _ ↦ by ring)
 
 /-- Scalar density of the prescribed slices, including the Weil multiplier and inverse vacuum
-Gaussian. Rewritten from `exists_isSchwartzVector_slice_eq`. -/
+Gaussian. -/
 noncomputable def sliceDensity (τ : (p → ℂ) → ℂ) (u : (p → ℂ) → USign ε)
     (x : EuclideanSpace ℂ p) : ℂ :=
   τ x * (star (principalMinor ((u x : GL ι ℂ) : Matrix ι ι ℂ) (ε · = -1)) * cexp (star x ⬝ᵥ x))
 
 /-- Coherent state at the image of y in the larger space, weighted by its input coefficient
-and the slice density. Rewritten from `exists_isSchwartzVector_slice_eq`. -/
+and the slice density. -/
 noncomputable def MixedModel.sliceCoherentState (τ : (p → ℂ) → ℂ) (u : (p → ℂ) → USign ε)
     (ξ : fockSpace ε) (y : ι → ℂ) (x : EuclideanSpace ℂ p) : fockSpace ε' :=
   sliceDensity τ u x • ξ y • realHeisenbergOp
     ((mulVecBilin ℝ ℝ).toContinuousBilinearMap (h.I * ((u x.ofLp : GL ι ℂ) : Matrix ι ι ℂ)) y)
     vacVector
 
-/-- Integrate the Fourier transforms of the weighted coherent states after Heisenberg translation.
-Rewritten from `exists_isSchwartzVector_slice_eq`. -/
+/-- Integrate the Fourier transforms of the weighted coherent states after Heisenberg translation. -/
 noncomputable def MixedModel.sliceSection (τ : (p → ℂ) → ℂ) (u : (p → ℂ) → USign ε)
     (ξ : fockSpace ε) : fockSpace ε' :=
   let k := ((-π * Complex.I) • h.K.toLpLin 2 ⊤).toContinuousLinearMap
   ∫ z : (ι → ℂ) × EuclideanSpace ℂ p, realHeisenbergOp (k z.2)
     (FourierTransform.fourier (h.sliceCoherentState τ u ξ z.1) z.2) ∂(normalizedVolume ι).prod volume
 
-/-- Smooth compactly supported slice data give a Schwartz section with the prescribed slices.
-Rewritten from `exists_isSchwartzVector_slice_eq`. -/
+/-- Smooth compactly supported slice data give a Schwartz section with the prescribed slices. -/
 lemma MixedModel.sliceSection_spec {τ : (p → ℂ) → ℂ} (hτ : ContDiff ℝ ∞ τ)
     (hτ_supp : HasCompactSupport τ) {u : (p → ℂ) → USign ε}
     (hu : ContDiff ℝ ∞ fun x : p → ℂ ↦ ((u x : GL ι ℂ) : Matrix ι ι ℂ)) {ξ : fockSpace ε}

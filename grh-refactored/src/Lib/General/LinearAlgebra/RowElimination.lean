@@ -13,16 +13,14 @@ open Matrix
 
 variable {A n k : Type*} [CommRing A] {R : Subring A} [Fintype n] [DecidableEq n]
 
-/-- The two transvections that place the paired generator in row `i₀` and clear row `i`.
-Rewritten from `New.IsValuationPair.exists_row_op`. -/
+/-- The two transvections that place the paired generator in row `i₀` and clear row `i`. -/
 def rowOp (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) (y : Matrix n k A)
     (a : k) : GL n A :=
   let s := split (y i₀ a) (y i a)
   transvectionGL hne.symm (-(s.z : A)) * transvectionGL hne ((s.e : A) - s.e * s.x)
 
 /-- The row operation is integral, clears the specified entry, and preserves other rows and
-columns where the two affected rows were zero.
-Rewritten from `New.IsValuationPair.exists_row_op`. -/
+columns where the two affected rows were zero. -/
 lemma rowOp_spec (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) (y : Matrix n k A)
     (a : k) :
     let W := split.rowOp hne y a
@@ -58,15 +56,13 @@ lemma rowOp_spec (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) (y
     grind [eq_or_ne r i, eq_or_ne r i₀]
 
 
-/-- Clear the rows in the supplied order, skipping the pivot row.
-Rewritten from `New.IsValuationPair.exists_clear_col`. -/
+/-- Clear the rows in the supplied order, skipping the pivot row. -/
 def clearCol (split : ValuationPairOps R) (y : Matrix n k A) (a : k) (i₀ : n)
     (rows : List n) : GL n A :=
   rows.foldl (fun W i ↦ if h : i₀ ≠ i then split.rowOp h (W.val * y) a * W else W) 1
 
 /-- A column sweep clears every listed row and keeps columns vanishing on the pivot row and
-the listed rows.
-Rewritten from `New.IsValuationPair.exists_clear_col`. -/
+the listed rows. -/
 lemma clearCol_spec (split : ValuationPairOps R) (y : Matrix n k A) (a : k) {i₀ : n}
     (rows : List n) (hp : i₀ ∉ rows) :
     let W := split.clearCol y a i₀ rows
@@ -105,8 +101,7 @@ lemma exists_finsetOrder {ι : Type*} [DecidableEq ι] (t : Finset ι) :
     obtain ⟨l, hn, ht⟩ := ih
     exact ⟨i :: l, by simpa [← List.mem_toFinset, ht] using And.intro hi hn, by simp [ht]⟩
 
-/-- The computed row operation supplies the original existence conclusion.
-Rewritten from `New.IsValuationPair.exists_row_op`. -/
+/-- The computed row operation supplies the original existence conclusion. -/
 lemma exists_rowOp (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) (y : Matrix n k A)
     (a : k) :
     ∃ W ∈ intGL n R, (W.val * y) i a = 0 ∧
@@ -114,8 +109,7 @@ lemma exists_rowOp (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) 
       ∀ (r : n) (j : k), y i₀ j = 0 → y i j = 0 → (W.val * y) r j = y r j :=
   ⟨split.rowOp hne y a, split.rowOp_spec hne y a⟩
 
-/-- The ordered sweep supplies the original conclusion for any finite set of rows.
-Rewritten from `New.IsValuationPair.exists_clear_col`. -/
+/-- The ordered sweep supplies the original conclusion for any finite set of rows. -/
 lemma exists_clearCol (split : ValuationPairOps R) (y : Matrix n k A) (a : k)
     {i₀ : n} {t : Finset n} (hp : i₀ ∉ t) :
     ∃ W ∈ intGL n R, (∀ i ∈ t, (W.val * y) i a = 0) ∧

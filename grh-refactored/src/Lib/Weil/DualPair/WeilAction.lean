@@ -2,10 +2,10 @@ module
 
 public import Lib.Adelic.AutomorphicForms.Basic
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-public import Lib.Adelic.Witt.IwasawaDecomposition
+public import Lib.Adelic.HermitianIsometries.IwasawaDecomposition
 public import Lib.Weil.Fock.OscillatorPair
 public import Lib.Weil.MixedModel.ThetaInvariance
-public import Lib.Adelic.Unitary.RationalCoordinates
+public import Lib.Adelic.UnitaryArithmetic.RationalCoordinates
 public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Lib.Adelic.Unitary.Kronecker
 public import Lib.ClassField.Local.AdelesAtPlaces
@@ -474,7 +474,7 @@ private lemma kronecker_mem_blockDiagAlg {A : Matrix n' n' ℂ} {B : Matrix n n 
     A ⊗ₖ B ∈ blockDiagAlg (homSigns s s') := by
   refine mem_blockDiagAlg.2 fun ⟨a, b⟩ ⟨i, j⟩ h_sign ↦ ?_
   by_cases h_row : s' a = s' i
-  · have h_col : s b ≠ s j := fun h_col ↦ h_sign (by simp [pairSign, h_row, h_col])
+  · have h_col : s b ≠ s j := fun h_col ↦ h_sign (by simp [h_row, h_col])
     simp [mem_blockDiagAlg.1 hB b j h_col]
   · simp [mem_blockDiagAlg.1 hA a i h_row]
 
@@ -647,21 +647,18 @@ variable {E : Type*} {n n' : Type} {s : n → ℤˣ} {s' : n' → ℤˣ} [Field 
   [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {S : Space E n s} {T : Space E n' s'} (a b : AutChar E) (f : 𝒮 (S.hom T))
 
-/-- Embed finite points of the two unitary groups with identity real components.
-Rewritten from `exists_level_pairWeil`. -/
+/-- Embed finite points of the two unitary groups with identity real components. -/
 noncomputable def finitePairEmbedding :
     Gf E n × Gf E n' →ₜ* G E s × G E s' :=
   (ContinuousMonoidHom.inr (GInf E s) (Gf E n)).prodMap
     (ContinuousMonoidHom.inr (GInf E s') (Gf E n'))
 
-/-- Restrict the pair Weil representation to the finite points of both groups.
-Rewritten from `exists_level_pairWeil`. -/
+/-- Restrict the pair Weil representation to the finite points of both groups. -/
 noncomputable def finitePairWeilRepresentation :
     Gf E n × Gf E n' →* (𝒮 (S.hom T) →L[ℂ] 𝒮 (S.hom T)) :=
   (pairWeil S T a b).comp (finitePairEmbedding (s := s) (s' := s')).toMonoidHom
 
-/-- The finite pairs that fix the datum in the Weil representation.
-Rewritten from `exists_level_pairWeil`. -/
+/-- The finite pairs that fix the datum in the Weil representation. -/
 noncomputable def finitePairWeilStabilizer : Subgroup (Gf E n × Gf E n') where
   carrier := {g | finitePairWeilRepresentation (S := S) (T := T) a b g f = f}
   one_mem' := by simp
@@ -683,8 +680,7 @@ noncomputable def finitePairWeilStabilizer : Subgroup (Gf E n × Gf E n') where
       _ = finitePairWeilRepresentation a b (g⁻¹ * g) f := by rw [map_mul]; rfl
       _ = f := by simp
 
-/-- The stabilizer is open for finite data.
-Rewritten from `exists_level_pairWeil`. -/
+/-- The stabilizer is open for finite data. -/
 lemma isOpen_finitePairWeilStabilizer (hf : f ∈ (S.hom T).finitePart) :
     IsOpen (finitePairWeilStabilizer a b f : Set (Gf E n × Gf E n')) := by
   -- Near `1` the character `pairChar a b` is trivial and the Weil representation fixes `f`; such a
@@ -711,22 +707,19 @@ lemma isOpen_finitePairWeilStabilizer (hf : f ∈ (S.hom T).finitePart) :
   change pairWeil S T a b (embed k) f = f
   rw [pairWeil_apply, hc, h_embed, G.onHom_fin k.1 k.2, ← h_embed, hk, one_smul]
 
-/-- The level on the source is the preimage of the stabilizer under the source inclusion.
-Rewritten from `exists_level_pairWeil`. -/
+/-- The level on the source is the preimage of the stabilizer under the source inclusion. -/
 noncomputable def pairWeilSourceLevel (hf : f ∈ (S.hom T).finitePart) : OpenSubgroup (Gf E n) :=
   OpenSubgroup.comap (ContinuousMonoidHom.inl (Gf E n) (Gf E n')).toMonoidHom
     (ContinuousMonoidHom.inl (Gf E n) (Gf E n')).continuous
     ⟨finitePairWeilStabilizer a b f, isOpen_finitePairWeilStabilizer a b f hf⟩
 
-/-- The level on the target is the preimage of the stabilizer under the target inclusion.
-Rewritten from `exists_level_pairWeil`. -/
+/-- The level on the target is the preimage of the stabilizer under the target inclusion. -/
 noncomputable def pairWeilTargetLevel (hf : f ∈ (S.hom T).finitePart) : OpenSubgroup (Gf E n') :=
   OpenSubgroup.comap (ContinuousMonoidHom.inr (Gf E n) (Gf E n')).toMonoidHom
     (ContinuousMonoidHom.inr (Gf E n) (Gf E n')).continuous
     ⟨finitePairWeilStabilizer a b f, isOpen_finitePairWeilStabilizer a b f hf⟩
 
-/-- The two specified levels fix the datum when acting together.
-Rewritten from `exists_level_pairWeil`. -/
+/-- The two specified levels fix the datum when acting together. -/
 lemma pairWeilLevels_spec (hf : f ∈ (S.hom T).finitePart) {k : Gf E n} {k' : Gf E n'}
     (hk : k ∈ pairWeilSourceLevel a b f hf) (hk' : k' ∈ pairWeilTargetLevel a b f hf) :
     pairWeil S T a b ((1, k), 1, k') f = f := by
@@ -803,7 +796,7 @@ lemma finCoord_homAtPoint :
     finCoord (V.homAtPoint V' x) =
       matrixToVec (A.α⁻¹.val • (V'.xFin⁻¹.val * x.map snd * V.xFin.val)) := by
   funext c
-  simp [homAtPoint, matrixToVec, xFin, mul_apply, snd_sum, ← map_inv]
+  simp [homAtPoint, xFin, mul_apply, snd_sum, ← map_inv]
 
 /-- The Heisenberg operator ϱ on 𝒮(Hom(V, V′)) at `New.Space.homAtPoint` of an adelic matrix x :
 V → V′ given in rational coordinates. -/

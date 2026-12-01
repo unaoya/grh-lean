@@ -347,15 +347,14 @@ lemma DoubleLiftData.constTerm_mul_constTerm_eq_inv_mul_zeroTerm (D : DoubleLift
       ({r : (ι ⊕ ι'') × ι' // 0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) r.1 - Y'.gradeOf r.2} → 𝔸 E) :=
     .mk' (fun a ↦ matrixToVec ((V.formAdjoint V' (vecToMatrix a.1)).fromRows (vecToMatrix a.2)) ∘
       val)
-      (by simp [funext_iff, Y.formAdjoint_apply Y', mul_add, add_mul, vecToMatrix, matrixToVec])
+      (by simp [funext_iff, Y.formAdjoint_apply Y', mul_add, add_mul])
   have h_cont : Continuous φ := by
-    simp [continuous_pi_iff, φ, Y.formAdjoint_apply Y', -continuous_prodMk, vecToMatrix,
-      matrixToVec, mul_assoc]
+    simp [continuous_pi_iff, φ, Y.formAdjoint_apply Y', -continuous_prodMk, mul_assoc]
     exact ⟨by fun_prop, by fun_prop⟩
   have h_rat : ∀ᵉ (a ∈ ratVectors E (ι' × ι)) (a' ∈ ratVectors E (ι'' × ι')),
       φ (a, a') ∈ ratVectors E _ := by
     rintro _ ⟨a, rfl⟩ _ ⟨a', rfl⟩
-    simp [mem_ratVectors, φ, Y.formAdjoint_apply Y', ← map_mul, ratAdeles, vecToMatrix, matrixToVec]
+    simp [mem_ratVectors, φ, Y.formAdjoint_apply Y', ← map_mul, ratAdeles]
   have h_onto : Function.Surjective φ := by
     intro b₀
     obtain ⟨b, rfl⟩ := val_injective.surjective_comp_right b₀
@@ -375,8 +374,8 @@ lemma DoubleLiftData.constTerm_mul_constTerm_eq_inv_mul_zeroTerm (D : DoubleLift
   -- the translation vectors agree: (a*, a') has positive degree when a and a' have
   rw [← kAdelic_mulVec D.homZeroPart.splitting rfl]
   · congr 1
-    simp +contextual [_root_.funext_iff, φ, Y.formAdjoint_apply Y', matrixToVec, vecToMatrix]
-  · simp +contextual [Y.formAdjoint_apply Y', matrixToVec, vecToMatrix, LE.le.not_gt]
+    simp +contextual [_root_.funext_iff, φ, Y.formAdjoint_apply Y']
+  · simp +contextual [Y.formAdjoint_apply Y', LE.le.not_gt]
 
 /-- The adjoint of a map (A, B) into V⁻ ⊕ V'' is (−A*, B*). -/
 lemma formAdjoint_fromRows (A : Matrix ι ι' (𝔸 E)) (B : Matrix ι'' ι' (𝔸 E)) :
@@ -441,13 +440,12 @@ lemma DoubleLiftData.stackedPositiveCoords_spec (D : DoubleLiftData X'' q Y Y' Y
             Y.hasDegreeGe_neg_one_stringMap _, add_comm]
         · exact Y'.hasDegreeGe_neg_one_stringMap i
       simp [u, σ, D.homZeroPart.incl_eq_zero, h_ne,
-        ↓h_deg.mul (Y'.mem_unipotent.mp hn) le_rfl p.1 p.2 (by omega), GradeZeroPart.splitting,
-        matrixToVec, Matrix.mul_apply, mulVec, dotProduct]
+        ↓h_deg.mul (Y'.mem_unipotent.mp hn) le_rfl p.1 p.2 (by omega), GradeZeroPart.splitting, Matrix.mul_apply, mulVec, dotProduct]
     · -- degree zero: p is a basis vector of the weight-zero part; compute the entry by
       -- `D.stackedStringMap_apply`
       simp [u, σ, planes, homZeroPart, GradeZeroPart.hom, D.stackedStringMap_apply, homTarget,
-        removePlanes, inclMatrix, sum_prod_type, apply_ite toAdele, sum_mul, sum_comm, kAdelic,
-        Matrix.mul_assoc, GradeZeroPart.splitting, Matrix.one_apply, matrixToVec, Matrix.mul_apply,
+        removePlanes, sum_prod_type, apply_ite toAdele, sum_mul, sum_comm, kAdelic,
+        Matrix.mul_assoc, GradeZeroPart.splitting, Matrix.one_apply, Matrix.mul_apply,
         mulVec, dotProduct, mul_assoc]
   -- the frame `k` returns `u`, and the frame `i` adds back what was subtracted
   change σ.kAdelic *ᵥ (u ∘ val) + _ = _
@@ -1233,7 +1231,7 @@ for every `γ` in the Bessel group `R_{2j+2}` and every archimedean point `a`. -
 lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.ramifiedSourceForms) (j : ℕ)
+    (hφ : φ ∈ D.RamifiedSourceForm) (j : ℕ)
     (hj : 2 * j + 1 + 1 ≤ 2 * D.ϱ + 1) (w : D.piNPlaces)
     (γ : (D.gradingY (2 * j + 1 + 1) hj).besselGroup)
     (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
@@ -1300,7 +1298,7 @@ archimedean point `a`. -/
 lemma unfoldStage_eq_zero_of_latticeSplitsAt (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.ramifiedSourceForms) (j : ℕ)
+    (hφ : φ ∈ D.RamifiedSourceForm) (j : ℕ)
     (hj : 2 * j + 1 + 1 ≤ 2 * D.ϱ + 1) (w : D.piNPlaces)
     (γ : (D.gradingY (2 * j + 1 + 1) hj).besselGroup)
     (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
@@ -1335,7 +1333,7 @@ generates the product of the places of `ϑ.Q`, `q̄` is its complex conjugate, `
 lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.ramifiedSourceForms)
+    (hφ : φ ∈ D.RamifiedSourceForm)
     (hy₀ : y 0 ∈ D.chosenLevel) (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1)
     (a : GInf D.E (D.signsY (k + 1))) (x : Gf D.E (D.Y (k + 1)))
     (h_ne : unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) hk) (a, x) ≠ 0)

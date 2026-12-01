@@ -272,7 +272,7 @@ private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N
       weightMinors ν ((k : Matrix n n ℂ) * (T θ.toCircle * (j : Matrix n n ℂ)⁻¹)) *
         (((θ.toCircle : ℂ) ^ (o ⬝ᵥ ν))⁻¹ * q θ.toCircle) =
       q 0 * weightMinors ν (j : Matrix n n ℂ)⁻¹ * weightMinors ν k := by
-    simpa [T, diagTorus, dotProduct, ← _root_.zpow_mul, ← zpow_sum_of_ne_zero] using
+    simpa [T, dotProduct, ← _root_.zpow_mul, ← zpow_sum_of_ne_zero] using
       h_hol.circle_mean_weightMinors ho (.inr rfl) (fun _ ↦ hν)
         (fun _ ↦ mem_maxCompactU.1 j⁻¹.property) q hq
   -- `h_circle` evaluates the mean; it remains to match its two sides with those of the goal.
@@ -303,7 +303,7 @@ private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N
       simp only [q, h_num, h_denom, h_power]
       field_simp [zpow_ne_zero, s.coe_ne_zero]
     rw [← h_integrand]
-    simp [t, t', T, diagTorus, Pi.star_def, ← s.coe_inv_eq_conj, mul_assoc]
+    simp [t, t', T, Pi.star_def, ← s.coe_inv_eq_conj, mul_assoc]
   · -- At `s = 0`, `A 0 = 1`; either `ν = Λ` or both sides vanish.
     by_cases h_eq : ν = Λ
     · simp [q, hN_zero.2 h_eq, h_eq, hy.apply_zero, hy.weightMinors_eq, weightMinors_unitary_inv]

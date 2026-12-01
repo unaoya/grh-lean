@@ -75,8 +75,7 @@ lemma New.Selmer.ker_compLeft_mkQ_eq_pPowMultiples {ℓ : ℕ} [ThePrime ℓ] {R
   simp [Algebra.smul_def, funext_iff, eq_zero_iff_mem, mem_span_singleton, Classical.skolem,
     mul_comm]
 
-/-- Equivariance modulo `ℓ ^ m` puts the coboundary in the image of multiplication by `ℓ ^ m`.
-Rewritten from `New.Selmer.exists_crysCocycles_pow_smul_eq_coboundary`. -/
+/-- Equivariance modulo `ℓ ^ m` puts the coboundary in the image of multiplication by `ℓ ^ m`. -/
 lemma New.Selmer.latticeCoboundary_mem_powRange {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
@@ -85,8 +84,7 @@ lemma New.Selmer.latticeCoboundary_mem_powRange {ℓ : ℕ} [ThePrime ℓ] {R Γ
     (Y.ρ.linHom L.ρ g q - q) y ∈ LinearMap.range (toLinearMap R L ((ℓ : ℤ_[ℓ]) ^ m)) := by
   simpa using hq g (Y.ρ g⁻¹ y)
 
-/-- Divide the linear-map coboundary by multiplication by `ℓ ^ m` on its image.
-Rewritten from `New.Selmer.exists_crysCocycles_pow_smul_eq_coboundary`. -/
+/-- Divide the linear-map coboundary by multiplication by `ℓ ^ m` on its image. -/
 noncomputable def New.Selmer.dividedLatticeCoboundary {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
@@ -95,8 +93,7 @@ noncomputable def New.Selmer.dividedLatticeCoboundary {ℓ : ℕ} [ThePrime ℓ]
   (Y.ρ.linHom L.ρ g q - q).codRestrictOfInjective (toLinearMap R L ((ℓ : ℤ_[ℓ]) ^ m))
     (smul_right_injective L NeZero.out) (latticeCoboundary_mem_powRange hq g)
 
-/-- Evaluate the divided map against the second factor of `Y ⊗ L^∨(1)`.
-Rewritten from `New.Selmer.exists_crysCocycles_pow_smul_eq_coboundary`. -/
+/-- Evaluate the divided map against the second factor of `Y ⊗ L^∨(1)`. -/
 noncomputable def New.Selmer.crystallineCoboundaryQuotient {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] [OverGp Γ ℓ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
@@ -107,8 +104,7 @@ noncomputable def New.Selmer.crystallineCoboundaryQuotient {ℓ : ℕ} [ThePrime
 /-- Let `Y` and `L` be `R`-lattices with an action of `Γ`, and let the `R`-linear map `q : Y → L` be
 equivariant modulo `ℓ ^ m L` (`pPowMultiples L m`). Let `ψ` be the form `y ⊗ φ ↦ φ (q y)` on
 `Y ⊗ L^∨(1)`. Then the coboundary `g ↦ g ψ - ψ` is `ℓ ^ m` times a crystalline cocycle of the Tate
-dual of `Y ⊗ L^∨(1)`.
-Rewritten from `New.Selmer.exists_crysCocycles_pow_smul_eq_coboundary`. -/
+dual of `Y ⊗ L^∨(1)`. -/
 lemma New.Selmer.crystallineCoboundaryQuotient_spec {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R ℓ] [Group Γ] [OverGp Γ ℓ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L} (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m) :

@@ -25,7 +25,7 @@ Notions from other files:
 * `IsOrthogonalToFalseLifts O D.e₀ Z φ` says that the form `φ` is orthogonal to the false lifts: the
   forms that satisfy the conditions on a lift from `D.e₀` and lie in `Z`, here the complement of the
   lifts.
-* `glue j ϑ` is the gluing map `glue_ϑ` from tuples of forms on `V°` (`FormTuples j`) to forms on
+* `glue j ϑ` is the gluing map `glue_ϑ` from tuples of forms on `V°` (`FormTuple j`) to forms on
   `V_j`; `periodLift j` is `twistFactor j 1` times its adjoint after the lift, at the trivial twist.
   Here `V°` is the standard definite space with basis `D.SecondFactorIndex`.
 * `heckeValueProd j ϑ` is a product of three real numbers `Exchange.lValueProd` (norms of places
@@ -126,11 +126,11 @@ lemma _root_.New.LevelPlaces.LevelForm.normSqAt_pos {E r n : Type} [Field E] [CM
 field `E` can be scaled to valuation `0` at a place `ι` (an embedding `ι.ιₚ` of `ℂ` into `ℂ_[l]`):
 there is `c ≠ 0` such that `c • φ` is integral at `ι`, and `α • c • φ` is integral only if
 `‖ι.ιₚ α‖ ≤ 1`. -/
-lemma _root_.New.DescentPair.exists_smul_mem_integralForms_maximal {E r n : Type} [Field E]
+lemma _root_.New.DescentPair.exists_smul_mem_integralForm_maximal {E r n : Type} [Field E]
     [CMType E] [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {φ : O.FormV} (hφ : φ ≠ 0) {l : ℕ} [Fact l.Prime] (ι : PadicPlace l) :
-    ∃ c : ℂ, c ≠ 0 ∧ c • φ ∈ integralForms ι ∧
-      ∀ α : ℂ, α • c • φ ∈ integralForms ι → ‖ι.ιₚ α‖ ≤ 1 := by
+    ∃ c : ℂ, c ≠ 0 ∧ c • φ ∈ IntegralForm ι ∧
+      ∀ α : ℂ, α • c • φ ∈ IntegralForm ι → ‖ι.ιₚ α‖ ≤ 1 := by
   -- Divide by a coordinate of least valuation at representatives that are integral above `l`.
   let K : Subgroup (Gf E n) := levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)
   obtain ⟨s, hs_mk, hs_int⟩ := exists_reps_integralAbove (K := K) l
@@ -170,10 +170,9 @@ section Operator
 
 variable {P : Parameters} {D : Data P}
 
-/-- Pull the untwisted comparison operator back along the good lift.
-Rewritten from `IsComparisonOperator.exists_inner_eq`. -/
+/-- Pull the untwisted comparison operator back along the good lift. -/
 noncomputable def untwistedComparison (j : D.LiftIndex)
-    (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : End ℂ (D.goodForms (D.spaceW j)) :=
+    (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : End ℂ (D.GoodForm (D.spaceW j)) :=
   (D.goodLift (1 : D.Twist) j).adjoint ∘ₗ U 1 ∘ₗ D.goodLift (1 : D.Twist) j
 
 /-- A comparison operator for the lift from `W_j`: a family of operators `U_ϑ` on the forms on `V_j`
@@ -186,11 +185,11 @@ structure IsComparisonOperator (j : D.LiftIndex)
   ratio_ne_zero (ϑ : D.Twist) : heckeValueProd j ϑ / heckeValueProd j 1 ≠ 0
   /-- `⟨Θ_ϑ y', U_ϑ Θ_ϑ y⟩` is this ratio times `⟨y', U° y⟩`, for a positive definite operator `U°`
   on the good forms that does not depend on `ϑ`. The shape of the ratio is given by
-  `heckeValueRatioFactors`. Rewritten from `IsComparisonOperator.exists_inner_eq`. -/
+  `heckeValueRatioFactors`. -/
   untwistedComparison_spec :
     let U₀ := untwistedComparison j U
-    (∀ y : D.goodForms (D.spaceW j), y ≠ 0 → 0 < inner ℂ y (U₀ y)) ∧
-    ∀ (ϑ : D.Twist) (y' y : D.goodForms (D.spaceW j)),
+    (∀ y : D.GoodForm (D.spaceW j), y ≠ 0 → 0 < inner ℂ y (U₀ y)) ∧
+    ∀ (ϑ : D.Twist) (y' y : D.GoodForm (D.spaceW j)),
       inner ℂ (D.goodLift ϑ j y') (U ϑ (D.goodLift ϑ j y)) =
         heckeValueProd j ϑ / heckeValueProd j 1 * inner ℂ y' (U₀ y)
   /-- `U_ϑ` takes lifts to forms that are orthogonal to the false lifts
@@ -199,8 +198,8 @@ structure IsComparisonOperator (j : D.LiftIndex)
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ (U ϑ z)
   /-- `U_ϑ` keeps integrality above every prime that does not divide `ϑ.normQ`, the product
   of the norms of the places in the set `Q` of `ϑ`. -/
-  mem_integralForms (ϑ : D.Twist) (l : ℕ) [Fact l.Prime] (ι : PadicPlace l)
-    (hl : l.Coprime ϑ.normQ) : ∀ φ ∈ integralForms ι, U ϑ φ ∈ integralForms ι
+  mem_integralForm (ϑ : D.Twist) (l : ℕ) [Fact l.Prime] (ι : PadicPlace l)
+    (hl : l.Coprime ϑ.normQ) : ∀ φ ∈ IntegralForm ι, U ϑ φ ∈ IntegralForm ι
   /-- `U_1` multiplies norms at every `σ` by at most `exp (3 f m b log² b)`. -/
   normSqAt_le (φ : (D.descentPair (1 : D.Twist) j).FormV) (σ : ℂ ≃+* ℂ) :
     (U 1 φ).normSqAt σ ≤ exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ
@@ -215,7 +214,7 @@ noncomputable def comparisonOp (j : D.LiftIndex) (ϑ : D.Twist) : End ℂ (D.des
 
 /-- The ratio of the twisted to the untwisted product of Hecke values (`heckeValueProd`) is
 `|c′_1|² / |c′_ϑ|²`, where `c′_ϑ = twistFactor j ϑ` is the nonzero scalar that normalises the
-series of the gluing at the twist `ϑ`. Rewritten to use the normalising factor at the trivial twist. -/
+series of the gluing at the twist `ϑ`. The normalising factor is evaluated at the trivial twist. -/
 lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) :
     heckeValueProd j ϑ / heckeValueProd j 1 =
       ‖Rows.twistFactor j 1‖ ^ 2 / ‖Rows.twistFactor j ϑ‖ ^ 2 := by
@@ -227,7 +226,7 @@ lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) :
 
 /-- The adjoint of the gluing map `glue j ϑ` takes the lift of `y` at the twist `ϑ` to
 `c′_ϑ⁻¹ Θ° y`, where `c′_ϑ = twistFactor j ϑ` and `Θ° = periodLift j`. -/
-lemma adjoint_glue_goodLift (j : D.LiftIndex) (ϑ : D.Twist) (y : D.goodForms (D.spaceW j)) :
+lemma adjoint_glue_goodLift (j : D.LiftIndex) (ϑ : D.Twist) (y : D.GoodForm (D.spaceW j)) :
     (glue j ϑ).adjoint (D.goodLift ϑ j y) = (Rows.twistFactor j ϑ)⁻¹ • periodLift j y := by
   rw [eq_inv_smul_iff₀ (twistFactor_ne_zero j ϑ)]
   exact LinearMap.congr_fun (twistFactor_smul_adjoint_glue_comp j ϑ) y
@@ -244,7 +243,7 @@ stabilisers, `hk = hookNumberMinus j` is the hook number of the weight of the fo
 `c′_ϑ = twistFactor j ϑ` is the nonzero scalar for which `c′_ϑ glue_ϑ* Θ_ϑ` does not depend on `ϑ`;
 this common map is `Θ° = periodLift j`. -/
 lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist)
-    (y' y : D.goodForms (D.spaceW j)) :
+    (y' y : D.GoodForm (D.spaceW j)) :
     inner ℂ (D.goodLift ϑ j y') (comparisonOp j ϑ (D.goodLift ϑ j y)) =
       D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖Rows.twistFactor j ϑ‖ ^ 2 *
         inner ℂ (periodLift j y') (periodLift j y) := by
@@ -290,8 +289,7 @@ abbrev TightFrameIndex (j : D.LiftIndex) : Type :=
     ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus
 
 open scoped Classical in
-/-- The integer frame moved by the conjugate action of the inverse rational unitary point.
-Rewritten from `New.Data.exists_frame_weightRep_eq_intCast`. -/
+/-- The integer frame moved by the conjugate action of the inverse rational unitary point. -/
 noncomputable def movedTightFrameVector (j : D.LiftIndex)
     (γ : U (stdSpace D.E D.SecondFactorIndex).J)
     (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
@@ -309,8 +307,7 @@ one for each filling `T` of `μ⁻` with increasing columns (`ColumnFilling`): (
 `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ`, where `hk = hookNumberMinus j` is the hook number of `μ⁻`
 and `⟨·, ·⟩ = gramForm` is the Hermitian form of the integer Gram matrix; (b) `γ` takes the complex
 conjugate of each `η T` to an integer vector; (c) each has squared norm (`weylNormSq`, for that
-form) at most `hk²` after every automorphism of `ℂ`.
-Rewritten from `New.Data.exists_frame_weightRep_eq_intCast`. -/
+form) at most `hk²` after every automorphism of `ℂ`. -/
 lemma movedTightFrameVector_spec (j : D.LiftIndex)
     (γ : U (stdSpace D.E D.SecondFactorIndex).J) :
     let η := movedTightFrameVector j γ;
@@ -363,22 +360,20 @@ lemma movedTightFrameVector_spec (j : D.LiftIndex)
     exact (Complex.ofReal_injective h_value).le.trans (h_norm T)
 
 open scoped Classical in
-/-- The moved frame vector at the designated component of a form tuple, and zero elsewhere.
-Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+/-- The moved frame vector at the designated component of a form tuple, and zero elsewhere. -/
 noncomputable def tightFrameFormTuple (j : D.LiftIndex)
     (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J)
-    (a : TightFrameIndex j) : FormTuples j :=
+    (a : TightFrameIndex j) : FormTuple j :=
   .toLp 2 (Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2))
 
 open scoped Classical in
-/-- The integral coordinates of the transported tuple are supported at its designated component.
-Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+/-- The integral coordinates of the transported tuple are supported at its designated component. -/
 noncomputable def tightFrameIntegralCoords (j : D.LiftIndex) (a : TightFrameIndex j)
     (b : ChoiceIndex j × D.SecondFactorClasses) :
     WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ :=
   if b = a.1 then GL.tightFrameVector a.2 else 0
 
-/-- A tuple (`FormTuples j`) has one form for each `i` in the finite set `ChoiceIndex j`, given by
+/-- A tuple (`FormTuple j`) has one form for each `i` in the finite set `ChoiceIndex j`, given by
 its values at the classes `c` in `D.SecondFactorClasses`, the double cosets of `U(V°)(𝔸_f)` by the
 rational points and a principal congruence subgroup. The values are coordinate vectors, indexed by
 standard fillings (`WeylIndex`), of the representation `weightRep` whose weight is the family of
@@ -386,12 +381,11 @@ Young diagrams `μ⁻ = (untwistedDescentPair j).colsMinus`. Let `δ c` be an el
 unitary group of `V°` for each class `c`. There are tuples `f a`, for `a` in `TightFrameIndex j`,
 with (a) `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all `ζ`, where `hk` is the hook number of `μ⁻`; (b) `δ c`
 takes the complex conjugate of the value of `f a` at `(i, c)` to an integer vector; (c) squared norm
-(`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`.
-Rewritten from `New.Data.exists_tight_frame_formTuples`. -/
+(`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`. -/
 lemma tightFrameFormTuple_spec (j : D.LiftIndex)
     (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J) :
     let f := tightFrameFormTuple j δ;
-      (∀ ζ : FormTuples j,
+      (∀ ζ : FormTuple j,
         ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ) ∧
       (∀ (a : TightFrameIndex j) (i : ChoiceIndex j) (c : D.SecondFactorClasses),
         (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ c)
@@ -430,8 +424,8 @@ lemma tightFrameFormTuple_spec (j : D.LiftIndex)
 satisfy `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all tuples `ζ` of forms on `V°`, with the hook number
 `hk = hookNumberMinus j`, then `U_ϑ φ = ∑ n_Aut ⟨φ′, φ⟩ φ′`. Here `n_Aut = D.chosenGroupOrder` and
 `φ′` runs over the glued forms `glue_ϑ (f a) = glue j ϑ (f a)`. -/
-lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex j → FormTuples j}
-    (h_frame : ∀ ζ : FormTuples j,
+lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex j → FormTuple j}
+    (h_frame : ∀ ζ : FormTuple j,
       ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ)
     (φ : (D.descentPair ϑ j).FormV) :
     comparisonOp j ϑ φ = ∑ a : TightFrameIndex j,
@@ -444,13 +438,13 @@ lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex 
 /-- Let `ϑ` be a twist (a tame character of `U(1)`, ramified at a finite set `Q` of places), `l` a
 prime that does not divide the product `ϑ.normQ` of the norms of the places in `Q`, and `ι` a ring
 homomorphism `ℂ → ℂ_[l]`. A form on `V_j`, the target of the `j`-th lift, is integral at `ι`
-(`integralForms ι`) if for every `g` the vector `g⁻¹ ι (φ g)` has coordinates of norm at most `1`.
+(`IntegralForm ι`) if for every `g` the vector `g⁻¹ ι (φ g)` has coordinates of norm at most `1`.
 The operator `comparisonOp j ϑ`, an integer multiple of the gluing map `glue j ϑ` after its adjoint,
 takes integral forms to integral forms. -/
-lemma comparisonOp_mem_integralForms {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} [Fact l.Prime]
+lemma comparisonOp_mem_integralForm {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} [Fact l.Prime]
     (ι : PadicPlace l) (hl : l.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
-    (hφ : φ ∈ integralForms ι) :
-    comparisonOp j ϑ φ ∈ integralForms ι := by
+    (hφ : φ ∈ IntegralForm ι) :
+    comparisonOp j ϑ φ ∈ IntegralForm ι := by
   -- Take the frame `f` at representatives that are integral above `l`. The forms `φ′ = glue (f a)`
   -- are integral at `ι` and at its conjugate, so the coefficients `n_Aut ⟨φ′, φ⟩` are integral.
   have h_exists (c : D.SecondFactorClasses) : ∃ γ : U (stdSpace D.E D.SecondFactorIndex).J,
@@ -460,19 +454,19 @@ lemma comparisonOp_mem_integralForms {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} 
   let f := tightFrameFormTuple j δ
   obtain ⟨h_frame, h_coord, -⟩ := tightFrameFormTuple_spec j δ
   have h_int (ι' : PadicPlace l) (a : TightFrameIndex j) :
-      glue j ϑ (f a) ∈ integralForms ι' := by
-    refine glue_mem_integralForms j ϑ ι' hl fun b ↦ ?_
+      glue j ϑ (f a) ∈ IntegralForm ι' := by
+    refine glue_mem_integralForm j ϑ ι' hl fun b ↦ ?_
     have hz := h_coord a b.1 b.2
     -- The gauge at a rational translate is the gauge of the translated vector.
     rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b.2), hz]
     simp [IsUltrametricDist.norm_intCast_le_one]
   rw [comparisonOp_eq_sum h_frame]
   refine sum_mem fun a _ ↦ ?_
-  have h_conj : glue j ϑ (f a) ∈ integralForms ⟨ι.ιₚ.comp conj⟩ := h_int _ a
+  have h_conj : glue j ϑ (f a) ∈ IntegralForm ⟨ι.ιₚ.comp conj⟩ := h_int _ a
   have h_coeff : ‖ι.ιₚ (D.chosenGroupOrder • inner ℂ (glue j ϑ (f a)) φ)‖ ≤ 1 :=
     (glue j ϑ (f a)).norm_nsmul_inner_le_one φ ι (D.card_classAut_dvd_chosenGroupOrder
       (card_rowIndex_sum_fin_le_two_mul_n D) levelOf_le_stdLevel) h_conj hφ
-  exact (integralForms ι).smul_mem ⟨_, h_coeff⟩ (h_int ι a)
+  exact (IntegralForm ι).smul_mem ⟨_, h_coeff⟩ (h_int ι a)
 
 /-- A tuple of forms on the definite space `V°` has one value for each pair of an index in
 `ChoiceIndex j` and a class in `D.SecondFactorClasses`. The number of these pairs, times the square
@@ -593,7 +587,7 @@ theorem isComparisonOperator_comparisonOp (j : D.LiftIndex) :
     IsComparisonOperator j (comparisonOp j) where
   ratio_ne_zero ϑ := by simp [heckeValueProd_div_eq, twistFactor_ne_zero]
   untwistedComparison_spec := by
-    have h_untwisted (y' y : D.goodForms (D.spaceW j)) :
+    have h_untwisted (y' y : D.GoodForm (D.spaceW j)) :
         inner ℂ y' (untwistedComparison j (comparisonOp j) y) =
           inner ℂ (D.goodLift (1 : D.Twist) j y') (comparisonOp j 1 (D.goodLift (1 : D.Twist) j y)) :=
       (D.goodLift (1 : D.Twist) j).adjoint_inner_right _ _
@@ -612,7 +606,7 @@ theorem isComparisonOperator_comparisonOp (j : D.LiftIndex) :
       have h_ne : (‖Rows.twistFactor j 1‖ : ℂ) ≠ 0 := by simp [twistFactor_ne_zero]
       field_simp
   isOrthogonalToFalseLifts _ := isOrthogonalToFalseLifts_comparisonOp
-  mem_integralForms ϑ l _ ι hl φ hφ := comparisonOp_mem_integralForms ι hl hφ
+  mem_integralForm ϑ l _ ι hl φ hφ := comparisonOp_mem_integralForm ι hl hφ
   normSqAt_le := normSqAt_comparisonOp_le j
 
 end Gluing
@@ -620,7 +614,7 @@ end Gluing
 /-- The lift `D.goodLift ϑ j` is injective, so the lifts have the dimension of the good forms on
 `W_j`. -/
 lemma finrank_range_goodLift (j : D.LiftIndex) (ϑ : D.Twist) :
-    finrank ℂ (D.goodLift ϑ j).range = finrank ℂ (D.goodForms (D.spaceW j)) :=
+    finrank ℂ (D.goodLift ϑ j).range = finrank ℂ (D.GoodForm (D.spaceW j)) :=
   finrank_range_of_inj (by simp [singleLift_injective])
 
 /-- For a split place `w` off the level, the lifts lie in the image of the idempotent `e₀ = D.e₀`
@@ -656,7 +650,7 @@ noncomputable def liftCompression {j : D.LiftIndex}
 
 section Comparison
 
-/-- Determinant of the untwisted pullback. Rewritten from `IsComparisonOperator.exists_normDet_sq_mul_det_eq`. -/
+/-- Determinant of the untwisted pullback. -/
 noncomputable def comparisonDet (j : D.LiftIndex)
     (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : ℂ :=
   (untwistedComparison j U).det
@@ -667,13 +661,13 @@ space `W_j = D.spaceW j`. Let `ρ_ϑ` be the ratio of the values at `ϑ` and at 
 `heckeValueProd j`. Let `U` be a comparison operator, so that `⟨Θ_ϑ y', U_ϑ Θ_ϑ y⟩ = ρ_ϑ ⟨y', U° y⟩`
 with `U°` positive definite. Then the Gram determinant `Θ_ϑ.normDet ^ 2 = det (Θ_ϑ* Θ_ϑ)`, times the
 determinant of `pr U_ϑ = liftCompression U ϑ`, is `C ρ_ϑ ^ d` for a constant `C ≠ 0` that does not
-depend on `ϑ`. Rewritten from `IsComparisonOperator.exists_normDet_sq_mul_det_eq`. -/
+depend on `ϑ`. -/
 lemma IsComparisonOperator.comparisonDet_spec {j : D.LiftIndex}
     {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV} (hU : IsComparisonOperator j U) :
     let C := comparisonDet j U
     C ≠ 0 ∧ ∀ ϑ : D.Twist,
       (D.goodLift ϑ j).normDet ^ 2 * (liftCompression U ϑ).det =
-        C * (heckeValueProd j ϑ / heckeValueProd j 1) ^ finrank ℂ (D.goodForms (D.spaceW j)) := by
+        C * (heckeValueProd j ϑ / heckeValueProd j 1) ^ finrank ℂ (D.GoodForm (D.spaceW j)) := by
   -- `U₀` is positive definite and gives the inner products `⟨Θ_ϑ y', U_ϑ Θ_ϑ y⟩` up to the ratio.
   obtain ⟨h_pos, h_inner⟩ := hU.untwistedComparison_spec
   let U₀ := untwistedComparison j U
@@ -704,20 +698,20 @@ lemma IsComparisonOperator.norm_padic_det_liftCompression_le {j : D.LiftIndex}
     (ϑ : D.Twist) (ι : PrimePadicIso) (hι : (ι.prime : ℕ).Coprime ϑ.normQ) {β : ℝ}
     (h_clears : D.ClearsProjection ι.iso ϑ j β) :
     ‖ι.iso (liftCompression U ϑ).det‖ ≤
-      exp (finrank ℂ (D.goodForms (D.spaceW j)) * (D.r * β)) := by
+      exp (finrank ℂ (D.GoodForm (D.spaceW j)) * (D.r * β)) := by
   -- If `Λ` clears the denominator of the projection, then `Λ pr U_ϑ` keeps the integral lifts, so
   -- its eigenvalues are integral.
   obtain ⟨Λ, h_det, hΛ_integral⟩ := h_clears
   have h_one : ‖ι.iso (Λ * liftCompression U ϑ).det‖ ≤ 1 ^ finrank ℂ (D.goodLift ϑ j).range := by
     refine norm_map_det_le_pow ι.iso.toRingHom _ fun α z hz ↦ ?_
     let ιp : PadicPlace ι.prime := ⟨(algebraMap _ ℂ_[ι.prime]).comp ι.iso.toRingHom⟩
-    obtain ⟨c, -, h_int, h_least⟩ : ∃ c : ℂ, c ≠ 0 ∧ c • z.1 ∈ integralForms ιp ∧
-        ∀ μ : ℂ, μ • c • z.1 ∈ integralForms ιp → ‖ιp.ιₚ μ‖ ≤ 1 :=
-      DescentPair.exists_smul_mem_integralForms_maximal (Subtype.coe_ne_coe.2 hz.2) ιp
+    obtain ⟨c, -, h_int, h_least⟩ : ∃ c : ℂ, c ≠ 0 ∧ c • z.1 ∈ IntegralForm ιp ∧
+        ∀ μ : ℂ, μ • c • z.1 ∈ IntegralForm ιp → ‖ιp.ιₚ μ‖ ≤ 1 :=
+      DescentPair.exists_smul_mem_integralForm_maximal (Subtype.coe_ne_coe.2 hz.2) ιp
     have h_image : (Λ ((D.goodLift ϑ j).range.orthogonalProjectionOnto (U ϑ (c • z.1))) :
-        (D.descentPair ϑ j).FormV) ∈ integralForms ιp :=
+        (D.descentPair ϑ j).FormV) ∈ IntegralForm ιp :=
       -- `U_ϑ (c • z)` is integral and orthogonal to the false lifts.
-      hΛ_integral _ (hU.mem_integralForms ϑ ι.prime ιp hι _ h_int)
+      hΛ_integral _ (hU.mem_integralForm ϑ ι.prime ιp hι _ h_int)
         (hU.isOrthogonalToFalseLifts ϑ (c • z))
     have h_apply : Λ ((D.goodLift ϑ j).range.orthogonalProjectionOnto (U ϑ z.1)) = α • z :=
       hz.apply_eq_smul
@@ -731,7 +725,7 @@ lemma IsComparisonOperator.norm_padic_det_liftCompression_le {j : D.LiftIndex}
     simpa using h_norm
   rw [map_mul, map_mul, norm_mul, one_pow] at h_one
   rw [finrank_range_goodLift] at h_det
-  set d : ℕ := finrank ℂ (D.goodForms (D.spaceW j))
+  set d : ℕ := finrank ℂ (D.GoodForm (D.spaceW j))
   have h_mul : exp (-(d * (D.r * β))) * ‖ι.iso (liftCompression U ϑ).det‖ ≤ 1 :=
     (mul_le_mul_of_nonneg_right h_det (norm_nonneg _)).trans h_one
   rwa [Real.exp_neg, inv_mul_le_iff₀ (exp_pos _), mul_one] at h_mul
@@ -746,7 +740,7 @@ lemma IsComparisonOperator.norm_map_det_liftCompression_le {j : D.LiftIndex}
     {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV} (hU : IsComparisonOperator j U)
     (σ : ℂ ≃+* ℂ) :
     ‖σ (liftCompression U 1).det‖ ≤
-      exp (finrank ℂ (D.goodForms (D.spaceW j)) * (3 * (D.f * D.m * D.b * D.logB ^ 2))) := by
+      exp (finrank ℂ (D.GoodForm (D.spaceW j)) * (3 * (D.f * D.m * D.b * D.logB ^ 2))) := by
   rw [exp_nat_mul, ← finrank_range_goodLift j 1]
   refine norm_map_det_le_pow σ.toRingHom _ fun α z hz ↦ ?_
   have hz_pos : 0 < normSqAt z.1 σ := normSqAt_pos (Subtype.coe_ne_coe.2 hz.2) σ
@@ -784,9 +778,9 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
   -- Hecke values.
   let β := D.regularDenominatorBound
   obtain ⟨hβ_sum, hβ_denom⟩ : D.IsDenominatorBound θ j β := hθ.denominatorBound_spec j
-  rw [D.targetDim_eq_finrank_goodForms_spaceW j]
+  rw [D.targetDim_eq_finrank_goodForm_spaceW j]
   have hU : IsComparisonOperator j (comparisonOp j) := isComparisonOperator_comparisonOp j
-  set d : ℕ := finrank ℂ (D.goodForms (D.spaceW j))
+  set d : ℕ := finrank ℂ (D.GoodForm (D.spaceW j))
   let C := comparisonDet j (comparisonOp j)
   obtain ⟨hC, h_cancel⟩ := hU.comparisonDet_spec
   set A : ℝ := D.f * D.m * D.b * D.logB ^ 2

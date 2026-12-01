@@ -31,8 +31,7 @@ section Auerbach
 
 open Module Basis
 
-/-- The primal basis dual to the supplied independent spanning evaluation forms.
-Rewritten from `New.exists_auerbach`. -/
+/-- The primal basis dual to the supplied independent spanning evaluation forms. -/
 noncomputable def New.dualFrameOfEvaluations {K U A ι : Type*} [Field K] [AddCommGroup U] [Module K U]
     [Module.Finite K U] [Fintype ι] [DecidableEq ι] (ℓ : A → Dual K U) (S : ι → A)
     (h_indep : LinearIndependent K (ℓ ∘ S))

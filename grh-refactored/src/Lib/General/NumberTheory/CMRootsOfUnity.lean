@@ -31,20 +31,19 @@ lemma star_mul_self_of_isPrimitiveRoot {n : ℕ} {y : 𝓞 E} (hn : n ≠ 0)
 
 namespace HasPrimitiveRoot5040
 
-/-- Integral primitive root of divisor order obtained by taking a power.
-Rewritten from `exists_isPrimitiveRoot_of_dvd`. -/
+/-- Integral primitive root of divisor order obtained by taking a power. -/
 def divisorRoot (ζ : 𝓞 E) (n : ℕ) : 𝓞 E := ζ ^ (5040 / n)
 
 omit [NumberField E] [IsCMField E] in
-/-- The power has precisely the specified order. Rewritten from `exists_isPrimitiveRoot_of_dvd`. -/
+/-- The power has precisely the specified order. -/
 lemma divisorRoot_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) {n : ℕ} (hn : n ∣ 5040) :
     IsPrimitiveRoot (divisorRoot ζ n) n :=
   hζ.pow (by norm_num) (Nat.div_mul_cancel hn).symm
 
-/-- Integral square root of minus one. Rewritten from `exists_mul_self_eq_neg_one`. -/
+/-- Integral square root of minus one. -/
 def fourthRoot (ζ : 𝓞 E) : 𝓞 E := divisorRoot ζ 4
 
-/-- Square and conjugation of the fourth root. Rewritten from `exists_mul_self_eq_neg_one`. -/
+/-- Square and conjugation of the fourth root. -/
 lemma fourthRoot_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
     fourthRoot ζ * fourthRoot ζ = -1 ∧ star (fourthRoot ζ) = -fourthRoot ζ := by
   let i := fourthRoot ζ
@@ -54,14 +53,12 @@ lemma fourthRoot_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
   change i * i = -1 ∧ star i = -i
   constructor <;> grind
 
-/-- Negative quadratic Gaussian period of the seventh root.
-Rewritten from `exists_add_star_eq_one_mul_star_eq_two`. -/
+/-- Negative quadratic Gaussian period of the seventh root. -/
 def quadraticPeriod (ζ : 𝓞 E) : 𝓞 E :=
   let η := divisorRoot ζ 7
   Neg.neg (η + η ^ 2 + η ^ 4)
 
-/-- Trace and norm of the quadratic period.
-Rewritten from `exists_add_star_eq_one_mul_star_eq_two`. -/
+/-- Trace and norm of the quadratic period. -/
 lemma quadraticPeriod_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
     quadraticPeriod ζ + star (quadraticPeriod ζ) = 1 ∧
       quadraticPeriod ζ * star (quadraticPeriod ζ) = 2 := by
@@ -81,10 +78,10 @@ lemma quadraticPeriod_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
   · linear_combination h_conj - h_sum
   · linear_combination -(η + η ^ 2 + η ^ 4) * h_conj + h_sum + (3 + η + η ^ 2 + η ^ 3) * h_pow
 
-/-- An integer with unit difference from its conjugate. Rewritten from `exists_isUnit_sub_star`. -/
+/-- An integer with unit difference from its conjugate. -/
 def skewUnitGenerator (ζ : 𝓞 E) : 𝓞 E := fourthRoot ζ * quadraticPeriod ζ
 
-/-- The difference is the fourth root itself. Rewritten from `exists_isUnit_sub_star`. -/
+/-- The difference is the fourth root itself. -/
 lemma skewUnitGenerator_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
     IsUnit (skewUnitGenerator ζ - star (skewUnitGenerator ζ)) := by
   obtain ⟨hi_sq, hi_star⟩ := fourthRoot_spec hζ

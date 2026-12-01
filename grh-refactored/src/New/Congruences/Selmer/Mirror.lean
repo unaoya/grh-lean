@@ -587,8 +587,7 @@ auxiliary prime `P` for datum `i` the values of `z` at `φ, φ^{-c}` are the val
 a member of the tied Selmer group with ramification also allowed at `P, P̄` (`frobInTameImage`);
 here `φ` is the Frobenius element and `γ` the tame generator at `P`. Suppose also that `z(H)` spans
 `(O / a) ^ n`. Then there is a linear map `η` from `(O / a) ^ n` to its character module with
-`η(z(h)) = y(h^c)` for `h ∈ H`.
-Rewritten from `exists_linearMap_apply_eq_dualSelmer_conj` to give the value explicitly. -/
+`η(z(h)) = y(h^c)` for `h ∈ H`. -/
 noncomputable def conjugateDualSelmerMap {hp : IsTiedPrimes ℓ S₀ V W N P₀ J x}
     {hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1} {hN : M < N} {ha : a ∣ ℓ ^ M}
     {A : ∀ v : FinPlace E, {A : ClosurePlace // IsPlaceOver A v}} {R : Finset (FinPlace E)}
@@ -706,8 +705,7 @@ Selmer group, some value of which has a unit coordinate, and ask that at every n
 `P` for datum `i` the values of `z` at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a member of the
 tied Selmer group with ramification also allowed at `P, P̄` (`frobInTameImage`); here `φ` is the
 Frobenius element and `γ` the tame generator at `P`, and `g^{-c} = (conjGal g)⁻¹` is the inverse of
-the conjugate of `g` by complex conjugation.
-Rewritten using `conjugateDualSelmerMap`. -/
+the conjugate of `g` by complex conjugation. -/
 theorem length_dualSelmer_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1) (hN : M < N) (ha : a ∣ ℓ ^ M)
     (A : ∀ v : FinPlace E, {A : ClosurePlace // IsPlaceOver A v}) (R : Finset (FinPlace E))

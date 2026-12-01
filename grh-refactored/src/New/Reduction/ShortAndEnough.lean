@@ -10,9 +10,9 @@ public import New.UpperBound.Size.ArchimedeanSize
 /-!
 # Theorem A (short forms) and Theorem B (enough forms)
 
-The source is the space `ramifiedSourceForms` of ramified source forms. It lies in the space
+The source is the space `RamifiedSourceForm` of ramified source forms. It lies in the space
 `SourceForm` of all source forms, whose dimension is written `D_X`. The target is the space
-`targetForms`, whose dimension `D.targetDim` is written `d_T`. We define the translates `s 𝔭` of the
+`TargetForm`, whose dimension `D.targetDim` is written `d_T`. We define the translates `s 𝔭` of the
 map `𝔭` from the source to the target and prove Theorems A and B: the source is spanned by integral
 forms `φ` whose images `s 𝔭 φ` have short lifts `Θ₁ s 𝔭 φ`, these images have small index, and the
 images of few translates span almost all of the target.
@@ -70,7 +70,7 @@ lemma sum_divisibilityError_mul_log_le (U : Finset ℕ) :
 Rewritten from `exists_colengthDvd_gaugeLe_divisibilityError`. -/
 noncomputable def localRamifiedSourceModule (l : ℕ) [Fact l.Prime] [PadicPlace l] :
     Submodule embValRing D.SourceForm :=
-  (D.integralSourceForms ⊓ D.ramifiedSourceForms.restrictScalars embValRing) ⊓ D.localSourceModule l
+  (D.IntegralSourceForm ⊓ D.RamifiedSourceForm.restrictScalars embValRing) ⊓ D.localSourceModule l
 
 /-- Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. Let
 `gain_l = D.gain l` be the divisibility asked of the chain of lifts at `l`, and
@@ -90,7 +90,7 @@ lemma localRamifiedSourceModule_spec (l : ℕ) [Fact l.Prime] [PadicPlace l] :
     let j := D.localSourceExponent l
     let S := D.localRamifiedSourceModule l
     j ≤ D.divisibilityError l * finrank ℂ D.SourceForm ∧
-    ColengthDvd (D.integralSourceForms ⊓ D.ramifiedSourceForms.restrictScalars embValRing) S
+    ColengthDvd (D.IntegralSourceForm ⊓ D.RamifiedSourceForm.restrictScalars embValRing) S
       (l ^ j) ∧
     ∀ (ϑ : D.Twist) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ → l.Coprime ϑ.normQ →
       ∀ φ ∈ S, GaugeLe 1 (l ^ (D.divisibilityError l - D.gain l)) (compositeLift ϑ Ψ φ) := by
@@ -98,7 +98,7 @@ lemma localRamifiedSourceModule_spec (l : ℕ) [Fact l.Prime] [PadicPlace l] :
   let S := D.localSourceModule l
   obtain ⟨hj, h_index, h_gauge⟩ := localSourceModule_spec (D := D) (p := l)
   let M : Submodule embValRing D.SourceForm :=
-    D.integralSourceForms ⊓ D.ramifiedSourceForms.restrictScalars embValRing
+    D.IntegralSourceForm ⊓ D.RamifiedSourceForm.restrictScalars embValRing
   have h_index_inf : ColengthDvd M (M ⊓ S) (l ^ j) :=
     h_index.comap .id inf_le_left fun φ hφ_M hφ_S ↦ ⟨hφ_M, hφ_S⟩
   refine ⟨hj, h_index_inf, ?_⟩
@@ -194,25 +194,25 @@ def seesawConst : ℂˣ := (D.seesaw_identity D.besselForm D.besselPoint).choose
 
 /-- The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw
 identity. -/
-def scaledInclusion : D.ramifiedSourceForms →ₗ[ℂ] D.SourceForm :=
-  (D.seesawConst⁻¹ : ℂˣ).val • D.ramifiedSourceForms.subtype
+def scaledInclusion : D.RamifiedSourceForm →ₗ[ℂ] D.SourceForm :=
+  (D.seesawConst⁻¹ : ℂˣ).val • D.RamifiedSourceForm.subtype
 
 /-- The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. Here
 `𝒫` is the Poincaré map, `Ḡ` the finite group `D.chosenGL` and `e₀` the projection to the good
 part. -/
-abbrev projectedPoincare (s : D.chosenGL) : D.ramifiedSourceForms →ₗ[ℂ] D.targetForms :=
+abbrev projectedPoincare (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm :=
   D.goodPoincare s ∘ₗ D.scaledInclusion
 
 /-- The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. It is the translate `s 𝔭` of
 `𝔭 = c_B c_ss⁻¹ #Ḡ · e₀ 𝒫`. -/
-def normalizedPoincare (s : D.chosenGL) : D.ramifiedSourceForms →ₗ[ℂ] D.targetForms :=
+def normalizedPoincare (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm :=
   (D.invGainFactor : ℂ) • D.projectedPoincare s
 
 /-- The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a
 prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). -/
-def integralRamified : Set D.ramifiedSourceForms :=
-  {φ : D.ramifiedSourceForms |
-    ∀ ι : PrimePadicIso, letI := ι.place; (φ : D.SourceForm) ∈ D.integralSourceForms}
+def integralRamified : Set D.RamifiedSourceForm :=
+  {φ : D.RamifiedSourceForm |
+    ∀ ι : PrimePadicIso, letI := ι.place; (φ : D.SourceForm) ∈ D.IntegralSourceForm}
 
 /-- The seesaw identity for `z = c_ss⁻¹ 𝒫 φ = D.poincare (D.scaledInclusion φ)`. Each twist `ϑ` has
 a chain datum `Ψ` (the data of the upper chain of lifts `B_ϑ = compositeLift ϑ Ψ`) with
@@ -220,10 +220,10 @@ a chain datum `Ψ` (the data of the upper chain of lifts `B_ϑ = compositeLift �
 lifts, from forms on `Y₀` to forms on `Y_m`, taken for the tame character `ϑ.toTameChar` underlying
 the twist. -/
 lemma exists_lowerChain_poincare_eq (ϑ : D.Twist) :
-    ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧ ∀ φ : D.ramifiedSourceForms,
+    ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧ ∀ φ : D.RamifiedSourceForm,
       D.lowerChain ϑ.toTameChar (D.poincare (D.scaledInclusion φ)) =
         compositeLift ϑ.toTameChar Ψ φ := by
-  obtain ⟨Ψ, hΨ, h_eq⟩ : ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧ ∀ φ : D.ramifiedSourceForms,
+  obtain ⟨Ψ, hΨ, h_eq⟩ : ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧ ∀ φ : D.RamifiedSourceForm,
       D.lowerChain ϑ.toTameChar (D.poincare φ) =
         (D.seesawConst : ℂ) • compositeLift ϑ.toTameChar Ψ φ :=
     (D.seesaw_identity D.besselForm D.besselPoint).choose_spec ϑ
@@ -233,7 +233,7 @@ lemma exists_lowerChain_poincare_eq (ϑ : D.Twist) :
 map `#Ḡ · e₀ s c_ss⁻¹ 𝒫` from ramified source forms to target forms. The positive rational factor
 `c_B` multiplies the squared norm `‖Θ₁ ·‖_σ²` by `exp (2 log c_B)`, for every automorphism `σ` of
 `ℂ`. -/
-lemma normSqAt_normalizedPoincare (s : D.chosenGL) (φ : D.ramifiedSourceForms) (σ : ℂ ≃+* ℂ) :
+lemma normSqAt_normalizedPoincare (s : D.chosenGL) (φ : D.RamifiedSourceForm) (σ : ℂ ≃+* ℂ) :
     (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ =
       exp (2 * log D.invGainFactor) * (D.Θ 1 (D.projectedPoincare s φ)).normSqAt σ := by
   have h_norm : ‖σ D.invGainFactor‖ ^ 2 = exp (2 * log D.invGainFactor) := by
@@ -261,14 +261,14 @@ theorem span_short_integralRamified_eq_top :
       (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤
         exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤ := by
   -- The short forms span the source, so it suffices to bound the lifts for a short form `φ`.
-  refine eq_top_mono (span_mono ?_) D.span_isShort_ramifiedSourceForms_eq_top
+  refine eq_top_mono (span_mono ?_) D.span_isShort_ramifiedSourceForm_eq_top
   rintro φ ⟨h_integral, h_size⟩
   refine ⟨fun ι ↦ ?_, fun s σ ↦ ?_⟩
   · -- A short form is integral at every `ι`.
     let : PadicPlace ι.1 := ι.place
     exact ⟨φ.val.prop, h_integral ι.1⟩
   obtain ⟨Ψ, hΨ, h_seesaw⟩ : ∃ Ψ : D.Translations →₀ ℂ,
-      IsChainDatum (1 : D.MFoldTwist).toTwist Ψ ∧ ∀ φ : D.ramifiedSourceForms,
+      IsChainDatum (1 : D.MFoldTwist).toTwist Ψ ∧ ∀ φ : D.RamifiedSourceForm,
         D.lowerChain .one (D.poincare (D.scaledInclusion φ)) = compositeLift .one Ψ φ :=
     D.exists_lowerChain_poincare_eq 1
   set β : ℝ := D.mainAmount - D.m * D.totalRemainder +
@@ -290,13 +290,13 @@ theorem span_short_integralRamified_eq_top :
   grw [D.normSqAt_normalizedPoincare, h_target, ← exp_add, exp_le_exp, β_def]
   linarith [D.log_invGainFactor_le]
 
-/-- The ramified source forms `D.ramifiedSourceForms` have at least half the dimension over `ℂ` of
-all source forms `D.SourceForm`: `finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.ramifiedSourceForms`. -/
+/-- The ramified source forms `D.RamifiedSourceForm` have at least half the dimension over `ℂ` of
+all source forms `D.SourceForm`: `finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm`. -/
 lemma finrank_sourceForm_le_two_mul :
-    finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.ramifiedSourceForms := by
+    finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm := by
   have h_small : D.f / (D.N - 1 : ℝ) ≤ 2⁻¹ := D.f_div_N_sub_one_le.trans D.le_of_hasLogBound
-  have h_half : (1 - 2⁻¹ : ℝ) * finrank ℂ D.SourceForm ≤ finrank ℂ D.ramifiedSourceForms := by
-    grw [← h_small, D.le_finrank_ramifiedSourceForms]
+  have h_half : (1 - 2⁻¹ : ℝ) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
+    grw [← h_small, D.le_finrank_ramifiedSourceForm]
   rify
   linarith
 
@@ -307,7 +307,7 @@ whose level `ϑ.normQ` is prime to `l` and every chain datum `Ψ` of `ϑ`. Then 
 `y = s 𝔭 φ = D.normalizedPoincare s φ` is integral at `ι`: its lift `Θ_ϑ y` is integral at `ι` for
 every `m`-fold twist `ϑ` of level prime to `l`. -/
 lemma normalizedPoincare_mem_integralVectors {ι : PrimePadicIso} (s : D.chosenGL)
-    {φ : D.ramifiedSourceForms}
+    {φ : D.RamifiedSourceForm}
     (hφ : ∀ (ϑ : D.Twist) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ →
       Nat.Coprime ι.1 ϑ.normQ → letI := ι.place
       GaugeLe 1 (((ι.1 : ℕ) : ℝ) ^ (D.divisibilityError ι.1 - D.gain ι.1)) (compositeLift ϑ Ψ φ)) :
@@ -315,7 +315,7 @@ lemma normalizedPoincare_mem_integralVectors {ι : PrimePadicIso} (s : D.chosenG
   let : PadicPlace ι.1 := ι.place
   refine mem_integralVectors_targetLattice.2 fun ϑ hϑ ↦ ?_
   obtain ⟨Ψ, hΨ, h_seesaw⟩ : ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ.toTwist Ψ ∧
-      ∀ φ : D.ramifiedSourceForms, D.lowerChain ϑ.toTameChar (D.poincare (D.scaledInclusion φ)) =
+      ∀ φ : D.RamifiedSourceForm, D.lowerChain ϑ.toTameChar (D.poincare (D.scaledInclusion φ)) =
         compositeLift ϑ.toTameChar Ψ φ :=
     D.exists_lowerChain_poincare_eq ϑ
   -- As `g_l ≤ gain_l - err_l`, the form `B_ϑ φ` is `l ^ g_l` times an integral form.
@@ -328,7 +328,7 @@ lemma normalizedPoincare_mem_integralVectors {ι : PrimePadicIso} (s : D.chosenG
   -- `v_ι(c_B) = -g_l`.
   have h_lift_mem :
       (D.invGainFactor : ℂ) • D.lowerChainAtLevel ϑ (D.poincare (D.scaledInclusion φ)) ∈
-        integralForms ι.place := fun g ↦ by
+        IntegralForm ι.place := fun g ↦ by
     show weylGauge D.columnsY (D.lastEntry D.m) g ((D.invGainFactor : ℂ) •
       (D.lowerChain ϑ.toTameChar (D.poincare (D.scaledInclusion φ))).val g) ≤ 1
     rw [h_seesaw φ, weylGauge_smul, h_norm, ← weylGauge_smul]
@@ -338,15 +338,15 @@ lemma normalizedPoincare_mem_integralVectors {ι : PrimePadicIso} (s : D.chosenG
       (D.invGainFactor : ℂ) • D.Θ ϑ (D.projectedPoincare s φ) :=
     (D.Θ ϑ).map_smul _ _
   rw [h_smul]
-  exact goodProjTranslate_mem_integralForms ι.place h_lift_mem s
+  exact goodProjTranslate_mem_integralForm ι.place h_lift_mem s
 
 /-- Fix `s` in the finite group `D.chosenGL`. A finite family `y` of target forms
 `s 𝔭 φ = D.normalizedPoincare s φ`, with each `φ` a ramified source form integral at every `ι`, has
 logarithmic index at most `δ = dim src · 2 · D.errorUnit` in `D.targetLattice`. Here `src` is the
-space `D.ramifiedSourceForms`, and `D.errorUnit` is the unit of loss `D.f * D.a * D.logB ^ 3`. -/
-lemma indexLe_of_mem_image_normalizedPoincare (s : D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}
+space `D.RamifiedSourceForm`, and `D.errorUnit` is the unit of loss `D.f * D.a * D.logB ^ 3`. -/
+lemma indexLe_of_mem_image_normalizedPoincare (s : D.chosenGL) {n : ℕ} {y : Fin n → D.TargetForm}
     (hy : ∀ i : Fin n, y i ∈ D.normalizedPoincare s '' D.integralRamified) :
-    D.targetLattice.IndexLe y (finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)) := by
+    D.targetLattice.IndexLe y (finrank ℂ D.RamifiedSourceForm * (2 * D.errorUnit)) := by
   -- At `ι ∣ l` the map `s 𝔭` takes a submodule of colength `j ≤ err_l D_X` to integral target
   -- forms, `D_X` being the dimension of the space of all source forms. So `e l = D_X err_l` serves,
   -- and `D_X ≤ 2 dim src`.
@@ -362,10 +362,10 @@ lemma indexLe_of_mem_image_normalizedPoincare (s : D.chosenGL) {n : ℕ} {y : Fi
   -- On `S` the chain has valuation at least `gain_l - err_l`, for all twists prime to `l`.
   let j := D.localSourceExponent ι.1
   obtain ⟨hj, h_index, h_gauge⟩ := D.localRamifiedSourceModule_spec ι.1
-  let A : D.ramifiedSourceForms →ₗ[ι.integers] D.targetForms :=
+  let A : D.RamifiedSourceForm →ₗ[ι.integers] D.TargetForm :=
     (D.normalizedPoincare s).restrictScalars _
-  let M : Submodule ι.integers D.ramifiedSourceForms :=
-    D.integralSourceForms.comap (D.ramifiedSourceForms.subtype.restrictScalars _)
+  let M : Submodule ι.integers D.RamifiedSourceForm :=
+    D.IntegralSourceForm.comap (D.RamifiedSourceForm.subtype.restrictScalars _)
   have h_source : ColengthDvd M ((D.targetLattice.integralVectors ι).comap A) (ι.1 ^ j) :=
     h_index.comap _ (fun φ hφ ↦ ⟨hφ, φ.prop⟩) fun φ _ hφ ↦
       D.normalizedPoincare_mem_integralVectors s fun ϑ Ψ hΨ hϑ ↦ h_gauge ϑ Ψ hΨ hϑ φ hφ
@@ -374,11 +374,11 @@ lemma indexLe_of_mem_image_normalizedPoincare (s : D.chosenGL) {n : ℕ} {y : Fi
     h_source.map A le_sup_left (map_comap_le A _)⟩
 
 /-- **Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with
-`s` in a set `t` of translates and `φ` in the source `src = D.ramifiedSourceForms` integral at every
+`s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every
 `ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice. -/
-theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}
+theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.TargetForm}
     (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :
-    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)) := by
+    D.targetLattice.IndexLe y (#t * finrank ℂ D.RamifiedSourceForm * (2 * D.errorUnit)) := by
   -- Sort the family by translates; indices add over a union of families.
   rw [mul_assoc]
   exact TwistedLattice.indexLe_card_mul t
@@ -387,10 +387,10 @@ theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n 
 /-! ### Theorem B -/
 
 /-- The range of `D.normalizedPoincare s` (the map `s 𝔭`) is the image of the ramified source forms
-`D.ramifiedSourceForms` under `D.goodPoincare s = #Ḡ · e₀ s 𝒫`, as the scalars `c_B` and `c_ss⁻¹` in
+`D.RamifiedSourceForm` under `D.goodPoincare s = #Ḡ · e₀ s 𝒫`, as the scalars `c_B` and `c_ss⁻¹` in
 `𝔭` do not vanish. -/
 lemma range_normalizedPoincare (s : D.chosenGL) :
-    (D.normalizedPoincare s).range = D.ramifiedSourceForms.map (D.goodPoincare s) := by
+    (D.normalizedPoincare s).range = D.RamifiedSourceForm.map (D.goodPoincare s) := by
   simp [normalizedPoincare, scaledInclusion, LinearMap.range_smul, LinearMap.range_comp,
     D.invGainFactor_pos.ne']
 
@@ -406,7 +406,7 @@ lemma five_halves_mul_one_add_log_le :
     linarith
   linarith [log_le_log (by positivity) h_le]
 
-lemma targetDim_pos : 0 < D.targetDim := D.finrank_targetForms_ne_zero.pos
+lemma targetDim_pos : 0 < D.targetDim := D.finrank_targetForm_ne_zero.pos
 
 open scoped Classical in
 /-- Among the affordable subsets in the supplied order, take one with largest span.
@@ -450,7 +450,7 @@ the spaces `s 𝔭 src`, `s ∈ t`, span at least `(1 - 4 / b²) d_T` dimensions
 `b`-places, `src` is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. -/
 theorem exists_le_finrank_iSup_range_normalizedPoincare :
     ∃ t : Finset D.chosenGL,
-      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
+      #t * finrank ℂ D.RamifiedSourceForm ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
       (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range) := by
   have : Nontrivial D.SourceForm := D.sourceFormCoords.nontrivial
   -- For `ε = (8 b²)⁻¹ < 1 / 16`, few translates of the image of all source forms span all but the
@@ -475,14 +475,14 @@ theorem exists_le_finrank_iSup_range_normalizedPoincare :
     refine h_count.trans ?_
     dsimp only [budget]
     grw [D.five_halves_mul_one_add_log_le, mul_right_comm]
-  refine ⟨t, by grw [D.ramifiedSourceForms.finrank_le, h_few], ?_⟩
+  refine ⟨t, by grw [D.RamifiedSourceForm.finrank_le, h_few], ?_⟩
   -- Passing to the ramified forms loses at most their codimension for each translate.
-  have h_codim : (finrank ℂ D.SourceForm - finrank ℂ D.ramifiedSourceForms : ℝ) ≤
-      D.f / (D.N - 1) * finrank ℂ D.SourceForm := by linarith [D.le_finrank_ramifiedSourceForms]
+  have h_codim : (finrank ℂ D.SourceForm - finrank ℂ D.RamifiedSourceForm : ℝ) ≤
+      D.f / (D.N - 1) * finrank ℂ D.SourceForm := by linarith [D.le_finrank_ramifiedSourceForm]
   have h_small : (D.b ^ 8)⁻¹ * (5 * log (1 + 2 * D.b ^ 2)) ≤ 2 / D.b ^ 2 := D.le_of_hasLogBound
-  have h_loss : #t * (finrank ℂ D.SourceForm - finrank ℂ D.ramifiedSourceForms : ℝ) ≤
+  have h_loss : #t * (finrank ℂ D.SourceForm - finrank ℂ D.RamifiedSourceForm : ℝ) ≤
       2 / D.b ^ 2 * D.targetDim :=
-    calc #t * (finrank ℂ D.SourceForm - finrank ℂ D.ramifiedSourceForms : ℝ)
+    calc #t * (finrank ℂ D.SourceForm - finrank ℂ D.RamifiedSourceForm : ℝ)
         ≤ #t * ((D.b ^ 8)⁻¹ * finrank ℂ D.SourceForm) := by grw [h_codim, D.f_div_N_sub_one_le]
       _ ≤ (D.b ^ 8)⁻¹ * (5 * D.targetDim * log (1 + 2 * D.b ^ 2)) := by grw [mul_left_comm, h_few]
       _ = (D.b ^ 8)⁻¹ * (5 * log (1 + 2 * D.b ^ 2)) * D.targetDim := by ring
@@ -490,8 +490,8 @@ theorem exists_le_finrank_iSup_range_normalizedPoincare :
   rw [iSup_congr fun s ↦ iSup_congr fun _ ↦ D.range_normalizedPoincare s]
   calc (1 - 4 / D.b ^ 2) * D.targetDim
       = (1 - 16 * (8 * D.b ^ 2)⁻¹) * D.targetDim - 2 / D.b ^ 2 * D.targetDim := by ring
-    _ ≤ (finrank ℂ ↥(⨆ s ∈ t, D.ramifiedSourceForms.map (D.goodPoincare s)) : ℝ) := by
-        linarith [finrank_biSup_range_le D.goodPoincare t D.ramifiedSourceForms, h_span, h_loss]
+    _ ≤ (finrank ℂ ↥(⨆ s ∈ t, D.RamifiedSourceForm.map (D.goodPoincare s)) : ℝ) := by
+        linarith [finrank_biSup_range_le D.goodPoincare t D.RamifiedSourceForm, h_span, h_loss]
 
 /-- **Theorem B**, the bound on the dimension spanned by few translates. The target has dimension
 `d_T = D.targetDim ≥ 1`, and there is a set `t` of elements of the finite group `D.chosenGL` with
@@ -501,7 +501,7 @@ is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. 
 theorem enough_forms :
     0 < D.targetDim ∧
     ∃ t : Finset D.chosenGL,
-      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
+      #t * finrank ℂ D.RamifiedSourceForm ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
       (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range) :=
   ⟨D.targetDim_pos, D.exists_le_finrank_iSup_range_normalizedPoincare⟩
 

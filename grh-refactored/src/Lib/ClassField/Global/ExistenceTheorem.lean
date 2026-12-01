@@ -710,14 +710,12 @@ variable (Γ : Type) {K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [Numb
   [NeZero n] (S : Set (FinPlace K)) [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
   {C : Type u_3} [Group C] [TopologicalSpace C]
 
-/-- Factor the idele character through the Artin map and the abelianization.
-Rewritten from `New.exists_comp_artinMap_of_ker_le`. -/
+/-- Factor the idele character through the Artin map and the abelianization. -/
 noncomputable def artinMapLift (θ : (𝔸f K)ˣ →* C) (h_ker : (artinMap Γ).ker ≤ θ.ker) :
     Γ →* C :=
   ((artinMap Γ).liftOfSurjective (artinMap_surjective Γ) ⟨θ, h_ker⟩).comp (mk' _)
 
-/-- The factorization is continuous and agrees with the given idele character.
-Rewritten from `New.exists_comp_artinMap_of_ker_le`. -/
+/-- The factorization is continuous and agrees with the given idele character. -/
 lemma artinMapLift_spec (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ)
     (h_ker : (artinMap Γ).ker ≤ θ.ker) :
     Continuous (artinMapLift Γ θ h_ker) ∧
@@ -893,8 +891,7 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
       exact (mem_ker_iff_val_eq_zero ψ _).mpr (hψ_rat x)
     exact (mem_ker_iff_val_eq_zero ψ _).mp hψ_a
 
-/-- An idele character trivial on principal ideles kills the Artin kernel.
-Rewritten from `New.exists_comp_artinMap`. -/
+/-- An idele character trivial on principal ideles kills the Artin kernel. -/
 lemma artinMap_ker_le_of_principal [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ →* C)
     (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
     (artinMap Γ).ker ≤ θ.ker := by
@@ -922,15 +919,13 @@ lemma artinMap_ker_le_of_principal [IsTotallyComplex K] [T1Space C] (θ : (𝔸f
   have hψ_pow : ∀ b : (𝔸f K)ˣ, toHom ψ b ^ (ker ψ).index = 1 := by
     simpa using (ker ψ).pow_index_mem
   exact QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one Γ ψ hψ_rat hψ_pow ha
-/-- The Galois character arising from an idele character trivial on principal ideles.
-Rewritten from `New.exists_comp_artinMap`. -/
+/-- The Galois character arising from an idele character trivial on principal ideles. -/
 noncomputable def artinMapLiftOfPrincipal [IsTotallyComplex K] [T1Space C]
     (θ : (𝔸f K)ˣ →* C) (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
     Γ →* C :=
   artinMapLift Γ θ (artinMap_ker_le_of_principal Γ θ hθ hθ_rat)
 
-/-- The lift is continuous and its values at Artin symbols are the idele character values.
-Rewritten from `New.exists_comp_artinMap`. -/
+/-- The lift is continuous and its values at Artin symbols are the idele character values. -/
 lemma artinMapLiftOfPrincipal_spec [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ →* C)
     (hθ : Continuous θ) (hθ_rat : ∀ x : Kˣ, θ (principalIdele x) = 1) :
     Continuous (artinMapLiftOfPrincipal Γ θ hθ hθ_rat) ∧
@@ -983,8 +978,7 @@ private lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
     _ ∣ classNumber K * N.index :=
       mul_dvd_mul h_class (h_rel.trans (relIndex_dvd_index_of_normal N _))
 
-/-- Lift the generator of one factor of a supplied cyclic decomposition.
-Rewritten from `New.OddPart.exists_detecting_points_hom`. -/
+/-- Lift the generator of one factor of a supplied cyclic decomposition. -/
 def OddPart.detectingPointFromCyclicProduct {C G ι : Type*} [Group C] [DecidableEq ι]
     {n : ι → ℕ}
     (ε : C ≃* ((i : ι) → Multiplicative (ZMod (n i)))) (lift : C → G) (i : ι) : G :=

@@ -337,14 +337,12 @@ private lemma norm_smul_mul_sum_le (N m n : ℕ) (v : fockSpace ε) (y w : ι �
       grw [hs_def, pow_mul_realVac_mul_realVac_mul_exp_le]
       simp [ENNReal.toReal_add, div_eq_mul_inv, ← mul_assoc]
 
-/-- The polynomial given by the terms below degree `n` in the reproducing kernel.
-Rewritten from `exists_tendsto_fockMoment`. -/
+/-- The polynomial given by the terms below degree `n` in the reproducing kernel. -/
 noncomputable def fockMomentPolynomial (v : fockSpace ε) (n : ℕ) : MvPolynomial ι ℂ :=
   ∑ k ∈ range n, ∑ p : Fin k → ι,
     ((k.factorial⁻¹ : ℂ) * fockInner (polyVector ε (prodX p)) v) • prodX p
 
-/-- The reproducing kernel polynomials approximate a Schwartz vector in every moment.
-Rewritten from `exists_tendsto_fockMoment`. -/
+/-- The reproducing kernel polynomials approximate a Schwartz vector in every moment. -/
 lemma tendsto_fockMomentPolynomial (hv : Exchange.IsSchwartzVector v) (N : ℕ) :
     Tendsto (fun n : ℕ ↦ fockMoment N (v - polyVector ε (fockMomentPolynomial v n)))
       atTop (nhds 0) := by
@@ -507,8 +505,7 @@ lemma New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintyp
   exact (HasDerivAt.comp_sub_const s s (by rwa [sub_self])).map_clm (realHeisenbergOp (s • y))
 
 /-- The bound for the derivatives of a translated polynomial vector, defined recursively by
-the norms of the vector and of the polynomials obtained by raising and lowering each coordinate.
-Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+the norms of the vector and of the polynomials obtained by raising and lowering each coordinate. -/
 noncomputable def New.Fock.heisenbergPolynomialBound {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) : ℕ → MvPolynomial ι ℂ → ℝ
   | 0, P => ‖polyVector ε P‖
@@ -516,8 +513,7 @@ noncomputable def New.Fock.heisenbergPolynomialBound {ι : Type*} [Fintype ι] [
       heisenbergPolynomialBound ε N (raiseOp ε i P) +
       heisenbergPolynomialBound ε N (lowerOp ε i P))) * 2 ^ N
 
-/-- The recursive bound for a polynomial vector is nonnegative.
-Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+/-- The recursive bound for a polynomial vector is nonnegative. -/
 lemma New.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) (N : ℕ) (P : MvPolynomial ι ℂ) :
     0 ≤ heisenbergPolynomialBound ε N P := by
@@ -528,8 +524,7 @@ lemma New.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [Decid
     exact mul_nonneg (Finset.sum_nonneg fun i _ ↦ by
       linarith [ih P, ih (raiseOp ε i P), ih (lowerOp ε i P)]) (by positivity)
 
-/-- Each derivative gains a factor `t` and costs a factor `1 + ‖z‖`.
-Rewritten from `exists_norm_realHeisenbergOp_polyVector_le`. -/
+/-- Each derivative gains a factor `t` and costs a factor `1 + ‖z‖`. -/
 lemma New.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (N : ℕ) (P : MvPolynomial ι ℂ) :
     ∀ (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ), 0 ≤ t → t ≤ 1 →
@@ -602,15 +597,13 @@ lemma New.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [Decidab
         simp only [m, mul_pow]
         ring
 
-/-- The bound for moments uses the recursive bound on the vacuum polynomial and the vacuum norm.
-Rewritten from `exists_enorm_le_mul_fockMoment_of_norm_sub_le`. -/
+/-- The bound for moments uses the recursive bound on the vacuum polynomial and the vacuum norm. -/
 noncomputable def New.Fock.heisenbergMomentBound {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) (N : ℕ) : NNReal :=
   ⟨heisenbergPolynomialBound ε N 1, heisenbergPolynomialBound_nonneg ε N 1⟩ +
     ‖(vacVector : fockSpace ε)‖₊
 
-/-- A functional bounded by its translation differences is controlled by the moment of its input.
-Rewritten from `exists_enorm_le_mul_fockMoment_of_norm_sub_le`. -/
+/-- A functional bounded by its translation differences is controlled by the moment of its input. -/
 lemma New.Fock.heisenbergMomentBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (N : ℕ) (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ) {v : fockSpace ε} (ht : 0 ≤ t)
     (h_diff : t < 1 → ∀ (f : fockSpace ε) (B : ℝ),

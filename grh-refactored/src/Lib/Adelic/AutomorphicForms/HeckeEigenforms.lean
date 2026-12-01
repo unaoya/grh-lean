@@ -23,7 +23,7 @@ left by a representation of a group `Γ` embedded in it, and on the right by a c
   called free (all `New.classAut` trivial), forms are arbitrary families of values, so the dimension
   is the class number times `finrank ℂ W`.
 * `New.Space.exists_isUnitary_formTranslation`: right translation `New.Space.formTranslation` on the
-  forms `New.Space.forms` of weight `κ` has an invariant positive definite scalar product.
+  forms `New.Space.AlgebraicForm` of weight `κ` has an invariant positive definite scalar product.
 * `New.Space.finite_formTranslation_levelSpace`: the eigenforms of an open level for
   `New.Space.formTranslation` form a finite-dimensional space.
 * `New.hasHeckePolyAt_iff`: a form has a Hecke polynomial at a split place exactly when it is
@@ -36,7 +36,7 @@ Notions from other files:
 * `New.Space E n ε`: a hermitian space with a point, given by a matrix J over a field E with a CM
   structure (`CMType E`) and x in GL_n(𝔸) with xᴴJx equal to diag(ε) at the infinite places and 1 at
   the finite places; the signs `ε = 1` give the definite spaces.
-* `New.Space.forms`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
+* `New.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
   with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep` for
   a weight κ : `New.Weight E`; values lie in `WeylIndex n κ.1 → ℂ`.
 * `New.HasFiniteType Γ K`: `K` is compact and open, `Γ \ G / K` is finite and every group
@@ -319,7 +319,7 @@ variable {E n : Type} [Field E] [Fintype n] [DecidableEq n] [CMType E] (V : Spac
 sesquilinear form `B` that is positive definite and invariant under right translation by the finite
 adelic unitary group (`New.IsUnitary`). -/
 lemma exists_isUnitary_formTranslation :
-    ∃ B : V.forms κ →ₗ⋆[ℂ] V.forms κ →ₗ[ℂ] ℂ, IsUnitary (V.formTranslation κ) B := by
+    ∃ B : V.AlgebraicForm κ →ₗ⋆[ℂ] V.AlgebraicForm κ →ₗ[ℂ] ℂ, IsUnitary (V.formTranslation κ) B := by
   -- The inner product is the mean over `Γ \ G_f` of the Gram pairing of the values.
   refine ⟨smoothPairing _ fun _ ↦ gramForm_conjWeylRep _, fun φ hφ ↦ ?_,
     smoothPairing_formTranslation _⟩
@@ -426,7 +426,7 @@ lemma eventually_maxCompactAt_le {K : Subgroup (Gf E n)} (hK : K.IsOpen) :
     exact supportedOn_mono (Set.singleton_subset_iff.2 hv)
   exact le_trans (inf_le_inf_left (stdLevel E n) h_trivial) hS
 
-variable {V : Space E n 1} {κ : Weight E} {S : Finset (FinPlace E)} {f : V.forms κ} {w : FinPlace E}
+variable {V : Space E n 1} {κ : Weight E} {S : Finset (FinPlace E)} {f : V.AlgebraicForm κ} {w : FinPlace E}
 
 /-- A form f has Hecke polynomial P at a split place w (`New.HasHeckePolyAt`) if and only if f is in
 `sphericalAt` at w (is fixed by the integral points K_w supported at w, w̄) and there are scalars
@@ -441,7 +441,7 @@ lemma hasHeckePolyAt_iff (hw : star w ≠ w) {P : Polynomial ℂ} :
   -- The inclusion of forms in functions commutes with the Hecke operators.
   have h_map (j : ℕ) : heckeSplit (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) hw j f.val =
       (heckeSplit (V.formTranslation κ) hw j f).val :=
-    (map_heckeSplit hw j (V.forms κ).subtype fun _ _ ↦ rfl).symm
+    (map_heckeSplit hw j (V.AlgebraicForm κ).subtype fun _ _ ↦ rfl).symm
   simp [HasHeckePolyAt, h_map, Subtype.ext_iff]
 
 /-- For a split place `w` and an open subgroup `H`, the preimage of `H` under the endomorphism of
@@ -460,7 +460,7 @@ finite-dimensional space of forms of weight `κ` on `V`. Suppose that the integr
 operators `T_{w,j} = heckeSplit _ hw j` at all split `w` with `w, w̄ ∉ S`. Then `M` is spanned by
 its elements f with `IsSphericalOff S f P` for some `P`: f is nonzero, fixed by
 `stdLevel E n ⊓ trivialOn n S`, and has a Hecke polynomial `P w` at each such `w`. -/
-lemma le_span_isSphericalOff (M : Submodule ℂ (V.forms κ))
+lemma le_span_isSphericalOff (M : Submodule ℂ (V.AlgebraicForm κ))
     (h_level : M ≤ levelSpace (V.formTranslation κ) (stdLevel E n ⊓ trivialOn n S) 1)
     [Module.Finite ℂ M]
     (h_hecke : ∀ (w : FinPlace E) (hw : w.IsSplit), w ∉ S → star w ∉ S →

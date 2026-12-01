@@ -43,7 +43,7 @@ Notions from other files:
   convolution `New.realConv` with `e` over the real points (if `e` is integrable).
 * `New.Space.firstMinimum`: the least norm of a nonzero vector of the lattice of a space, cut off at
   `1`; `V.move x` is the space `V` with its adelic frame multiplied by `x`.
-* `New.Data.principalForms`, `New.Data.gridLevelForms`: the forms fixed by `D.chosenLevel`, and the
+* `New.Data.PrincipalForm`, `New.Data.GridLevelForm`: the forms fixed by `D.chosenLevel`, and the
   forms on `Ỹ^i_0` fixed by the deep level, that is, the principal level of
   `D.gridLevelGen = D.piM ^ D.natB`, where `D.piM * star D.piM = D.M` is `M`.
 * `New.Data.spaceY`: the hermitian space `Y_j` with its adelic frame, chosen as in
@@ -630,8 +630,7 @@ theorem New.Exchange.eq_zero_of_petersson_translate_eq_zero
   exact funext fun x ↦
     norm_le_zero_iff.1 (le_of_halving hy.norm_le_formSupNorm le_rfl (fun S _ hS x ↦ .inl (half S hS x)) x)
 
-/-- Regard the supplied local points as a single archimedean point, using the target signs.
-Rewritten from `New.Exchange.exists_forall_eq_zero_of_petersson_restrict_eq_zero`. -/
+/-- Regard the supplied local points as a single archimedean point, using the target signs. -/
 def New.Exchange.peterssonRestrictPoint {t : n ⊕ Unit → ℤˣ} (h_signs : s ⊕ᵥ 1 = t)
     (ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))) : GInf D.E t :=
   h_signs ▸ ω
@@ -643,8 +642,7 @@ the size conditions of `HasDeepLevelSizes`, and that the supplied point `ω w` a
 has squared norm at most `β` and makes the pairing for `l` and `l'` large (`h_place`). Then a form
 `y` on `V` of type `l` and level `D.chosenLevel` vanishes if it is orthogonal
 to `x ↦ φ ((x ⊕ 1) g)` for all forms `φ` on `V ⊕ ⟨1⟩` of type `l'` and of the deep level
-`D.gridLevelGen`.
-Rewritten from `New.Exchange.exists_forall_eq_zero_of_petersson_restrict_eq_zero`. -/
+`D.gridLevelGen`. -/
 lemma New.Exchange.peterssonRestrictPoint_spec {t : n ⊕ Unit → ℤˣ}
     {l : NumberField.InfinitePlace D.E → HCParam s}
     {l' : NumberField.InfinitePlace D.E → HCParam t} {h_signs : s ⊕ᵥ 1 = t}
@@ -702,8 +700,7 @@ private lemma New.Data.isSteep_gridRestriction {P : Parameters} (D : Data P)
     DiscreteSeries.IsSteep l' (D.liftWeight 0 w) (D.steepNumbering true) ∧ l'.HasGap D.gap :=
   D.gridSigns_true_zero ▸ ⟨D.steepNumbering_spec true w, D.hasGap_gridParam w true 0 0 0⟩
 
-/-- The local stationary points for restriction to the first grid node.
-Rewritten from `New.Data.exists_eq_zero_of_orthogonal_gridLevelForms`. -/
+/-- The local stationary points for restriction to the first grid node. -/
 noncomputable def New.Data.gridStationaryPoints {P : Parameters} (D : Data P) :
     GInf D.E (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) :=
   fun w ↦
@@ -716,23 +713,21 @@ noncomputable def New.Data.gridStationaryPoints {P : Parameters} (D : Data P) :
       (l' := -l') (h := D.r ^ 7) (show Even (2 * D.ϱ + 2) by grind) h_steep D.le_of_hasLogBound
       ((D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
 
-/-- The real point used for restriction from the first grid node.
-Rewritten from `New.Data.exists_eq_zero_of_orthogonal_gridLevelForms`. -/
+/-- The real point used for restriction from the first grid node. -/
 noncomputable def New.Data.gridRestrictionPoint {P : Parameters} (D : Data P) :
     GInf (n := D.Y 0 ⊕ Unit) D.E (D.gridSigns true 0 0 0) :=
   New.Exchange.peterssonRestrictPoint D.gridSigns_true_zero.symm D.gridStationaryPoints
 
 /-- There is a real point `g` of `GInf D.E (D.gridSigns true 0 0 0)`, the archimedean unitary group
 on the index type `D.Y 0 ⊕ Unit`, the index type of `Ỹ^0_0 = Y₀ ⊕ ⟨1⟩`, with the following property.
-Let `y` lie in `D.principalForms`, so it is a form on `Y₀ = D.spaceY 0` of type `D.paramW` and level
+Let `y` lie in `D.PrincipalForm`, so it is a form on `Y₀ = D.spaceY 0` of type `D.paramW` and level
 `J_M = D.chosenLevel`. Then `y` vanishes if it is Petersson orthogonal to `x ↦ φ ((x ⊕ 1) g)` for
-all `φ` in `D.gridLevelForms 0`, the forms on `Ỹ^0_0` of type `D.gridKernel true 0 0 true` and of
-the principal level of `D.gridLevelGen`.
-Rewritten from `New.Data.exists_eq_zero_of_orthogonal_gridLevelForms`. -/
+all `φ` in `D.GridLevelForm 0`, the forms on `Ỹ^0_0` of type `D.gridKernel true 0 0 true` and of
+the principal level of `D.gridLevelGen`. -/
 lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
     let g := D.gridRestrictionPoint
-    ∀ y ∈ D.principalForms (D.spaceY 0),
-      (∀ φ ∈ D.gridLevelForms 0, (D.spaceY 0).petersson y.val
+    ∀ y ∈ D.PrincipalForm (D.spaceY 0),
+      (∀ φ ∈ D.GridLevelForm 0, (D.spaceY 0).petersson y.val
         (fun x : New.G D.E (D.signsY 0) ↦
           φ (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1)) * (g, 1))) =
             0) →

@@ -128,8 +128,7 @@ lemma besselLength_le_norm_mul_add_one (hs : s ∈ besselS) :
     besselLength y ≤ ‖(s * y).val.val‖ + 1 :=
   csInf_le ⟨1, Set.forall_mem_range.mpr (by simp)⟩ ⟨⟨s, hs⟩, rfl⟩
 
-/-- The inverse of the unipotent factor of `s⁻¹`.
-Rewritten from `New.RealPlace.exists_norm_le_of_besselLength_le`. -/
+/-- The inverse of the unipotent factor of `s⁻¹`. -/
 def RealPlace.besselNormUnipotent (s : (𝔰.middleGram (1 : ℂ)).besselS) : 𝔰.G₁ :=
   (Floors.FloorGroups.besselGroupFactors (s⁻¹).val).1⁻¹
 
@@ -363,8 +362,7 @@ lemma frameVector_eq_sum_orthoFrame :
   simpa [gramSchmidtMatrix, unitriangularMatrix, orthoFrame, add_comm (gramSchmidt ..), sum_ite,
     filter_gt_eq_Iio, filter_filter] using gramSchmidt_def'' ℂ (frameVector y) b
 
-/-- Lift the upper unitriangular matrix of the Gram–Schmidt decomposition to the Bessel group.
-Rewritten from `New.exists_frameVector_mul_eq_orthoFrame`. -/
+/-- Lift the upper unitriangular matrix of the Gram–Schmidt decomposition to the Bessel group. -/
 noncomputable def gramSchmidtLift (y : 𝔰.G₁) : 𝔰.G₁ :=
   letI : Floors.IsHermitianUnit (𝔰.middleGram (↑(1 : ℂˣ) : ℂ)).splitGram := by
     simpa only [Units.val_one] using
@@ -372,8 +370,7 @@ noncomputable def gramSchmidtLift (y : 𝔰.G₁) : 𝔰.G₁ :=
   besselFrameLift (𝔰 := 𝔰) (1 : ℂˣ) (gramSchmidtMatrix y)
 
 /-- The lift is unipotent, has the prescribed frame matrix, and moves the frame to its
-Gram–Schmidt frame.
-Rewritten from `New.exists_frameVector_mul_eq_orthoFrame`. -/
+Gram–Schmidt frame. -/
 lemma gramSchmidtLift_spec (y : 𝔰.G₁) :
     gramSchmidtLift y ∈ besselU ∧ frameMatrix (gramSchmidtLift y) = gramSchmidtMatrix y ∧
       frameVector (gramSchmidtLift y * y) = orthoFrame y := by
@@ -1018,20 +1015,17 @@ structure IsDecayMajorant (b : ℝ) (f : ℕ) (W : FullOrCut → C(𝔰.G₁, Eu
   bound_mul_lintegral_le :
     a * ∫⁻ y : 𝔰.G₁, A y ∂besselQuotMeasure ≤ .ofReal (b ^ (400 * 𝔰.r ^ 2)) * card I
 
-/-- The least pointwise majorant for the weighted norms of both Bessel functions.
-Rewritten from `New.IsCutPair.exists_majorant`. -/
+/-- The least pointwise majorant for the weighted norms of both Bessel functions. -/
 def cutDecayMajorant (b : ℝ) (f : ℕ) (W : FullOrCut → C(𝔰.G₁, EuclideanSpace ℂ I))
     (y : 𝔰.G₁) : ENNReal :=
   ENNReal.ofReal (scaledBesselLength y b ^ (3 * 𝔰.r ^ 3 * f)) *
     max ‖W .full y‖ₑ ‖W .cut y‖ₑ
 
-/-- The supremum of the common pointwise majorant.
-Rewritten from `New.IsCutPair.exists_majorant`. -/
+/-- The supremum of the common pointwise majorant. -/
 def cutDecayBound (b : ℝ) (f : ℕ) (W : FullOrCut → C(𝔰.G₁, EuclideanSpace ℂ I)) : ENNReal :=
   ⨆ y : 𝔰.G₁, cutDecayMajorant b f W y
 
-/-- Any admissible majorant bounds the pointwise majorant and its supremum.
-Rewritten from `New.IsCutPair.exists_majorant`. -/
+/-- Any admissible majorant bounds the pointwise majorant and its supremum. -/
 lemma IsDecayMajorant.cutDecay_spec {b : ℝ} {f : ℕ}
     {W : FullOrCut → C(𝔰.G₁, EuclideanSpace ℂ I)} {A : 𝔰.G₁ → ENNReal} {a : ENNReal}
     {rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ}
@@ -1083,8 +1077,7 @@ structure IsCutPair (b : ℝ) (f : ℕ) (rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ
   /-- The cut changes W only where the length exceeds half the radius of `InCut`. -/
   lt_besselLength_of_ne (y : 𝔰.G₁) :
     W .cut y ≠ W .full y → b ^ (6 * 𝔰.n + 2) / 2 < besselLength y
-  /-- The pointwise majorant satisfies the common decay estimate.
-  Rewritten from `New.IsCutPair.exists_majorant`. -/
+  /-- The pointwise majorant satisfies the common decay estimate. -/
   majorant_spec : IsDecayMajorant b f W (cutDecayMajorant b f W) (cutDecayBound b f W)
 
 variable (𝔰)

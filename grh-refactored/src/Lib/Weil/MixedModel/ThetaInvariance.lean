@@ -594,16 +594,14 @@ noncomputable def diagonalSplitting : (V.sum V.neg).Splitting (stdSpace E Empty)
 
 variable {m : Type*} [Fintype m] [DecidableEq m] {t : m → ℤˣ} {V' : Space E m t}
 
-/-- The mixed mean giving the scalar of the tensor-product functional.
-Rewritten from `exists_theta_boxProd_eq_mul`. -/
+/-- The mixed mean giving the scalar of the tensor-product functional. -/
 noncomputable def thetaBoxProdCoefficient (V : Space E n s) (V' : Space E m t) (y : 𝒮 V') : ℂ :=
   IsThetaFunctional.thetaCoefficient V V.rawTheta ((V.sum V').rawTheta ∘L
     (boxProd (V₁ := V) (V₂ := V') signs_comp_refl).flip y)
 
 /-- For a datum y of a second space V′, the functional f ↦ θ(f ⊠ y) is a multiple of the theta
 functional of V. Here θ is the theta functional of V ⊕ V′, and ⊠ = `New.Space.boxProd` is the
-tensor product 𝒮(V) × 𝒮(V′) → 𝒮(V ⊕ V′) for the evident splitting of the coordinates.
-Rewritten from `exists_theta_boxProd_eq_mul`. -/
+tensor product 𝒮(V) × 𝒮(V′) → 𝒮(V ⊕ V′) for the evident splitting of the coordinates. -/
 lemma thetaBoxProdCoefficient_spec (y : 𝒮 V') :
     ∀ f : 𝒮 V, (V.sum V').θ (boxProd signs_comp_refl f y) = thetaBoxProdCoefficient V V' y * V.θ f := by
   -- It is invariant under the rational `ϱ x` of `V`, which act as `ϱ (x, 0)` on `V ⊕ V'`.

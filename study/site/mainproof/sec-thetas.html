@@ -21,7 +21,7 @@
 <li><p>テイラー級数 <span class="math inline">\(\mathrm{jetSeries}_V(\mathsf{c}\cdot\mathrm{jetScale})\,\phi\)</span>：<span class="math inline">\(z \mapsto \Theta_\phi(\mathsf{c}\cdot\mathrm{jetScale}\cdot z)\)</span> の <span class="math inline">\(0\)</span> でのテイラー級数（<span class="math inline">\(\phi\)</span> が有限部分に入るとき。定義 <a class="ref" href="sec-youngjet.html#def:jets">2.5</a>）。</p></li>
 <li><p>jet：多項式 <span class="math inline">\(Q\)</span> について <span class="math inline">\(Q(\partial)\bigl(\mathrm{jetSeries}_V(\mathsf{c}\cdot\mathrm{jetScale})\,\phi\bigr)(0)\)</span>。</p></li>
 </ul>
-<p><span class="math inline">\(\phi\)</span> ごとにテータ関数が一つある。Alpöge の証明に出てくる <span class="math inline">\(\phi\)</span> は、(A4) を除いて、定義の上で<strong>有限部分</strong>（真空の、有限アデールの点による平行移動が張る部分空間。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L779"><code>finitePart</code></a>）の元である（(A4) は別の作り方で定義されていて、有限部分に入るかどうかは確かめていない。<a class="ref" href="sec-e4.html#sec:e4">8.7</a>）。出てくる <span class="math inline">\(\phi\)</span> を並べる。</p>
+<p><span class="math inline">\(\phi\)</span> ごとにテータ関数が一つある。Alpöge の証明に出てくる <span class="math inline">\(\phi\)</span> は、(A4) を除いて、定義の上で<strong>有限部分</strong>（真空の、有限アデールの点による平行移動が張る部分空間。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/Construction/VacuumProjections.lean#L776"><code>finitePart</code></a>）の元である（(A4) は別の作り方で定義されていて、有限部分に入るかどうかは確かめていない。<a class="ref" href="sec-e4.html#sec:e4">8.7</a>）。出てくる <span class="math inline">\(\phi\)</span> を並べる。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:66%;">
 <colgroup>
@@ -60,7 +60,7 @@
 <tr class="even">
 <td style="text-align: left;">(A3)</td>
 <td style="text-align: left;">ブロックのシュワルツ関数</td>
-<td style="text-align: left;">降下のデータの空間 <span class="math inline">\(W\)</span> から標準の空間 <span class="math inline">\(I_n\)</span> への <span class="math inline">\(\mathrm{Hom}(W, I_n)\)</span> の上で、レベルの素点ではブロックのシュワルツ関数、ほかの有限素点では真空（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L344"><code>blockDatum</code></a>。有限部分の元として定義されている）</td>
+<td style="text-align: left;">降下のデータの空間 <span class="math inline">\(W\)</span> から標準の空間 <span class="math inline">\(I_n\)</span> への <span class="math inline">\(\mathrm{Hom}(W, I_n)\)</span> の上で、レベルの素点ではブロックのシュワルツ関数、ほかの有限素点では真空（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L349"><code>blockDatum</code></a>。有限部分の元として定義されている）</td>
 <td style="text-align: left;">②</td>
 </tr>
 <tr class="odd">
@@ -111,7 +111,7 @@
 </dd>
 <dt>関係 3：曲線への帰着（④ のためのもの）</dt>
 <dd>
-<p>指示関数のシュワルツ関数 (A4) のテイラー係数の付値を、テータ積 <span class="math inline">\(\times\)</span> 整な級数の係数の付値に直す（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L332"><code>exists_le_norm_coeff_indicatorDatum</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L349"><span class="src">New/Derivatives/Sharpness/BoundAttained.lean:349</span></a>。定理 <a class="ref" href="sec-e4.html#e4:thm:reduce">8.44</a>）。辞書に似た形だが、別の宣言で、辞書も真空の展開も使わない。向きも逆で、辞書は与えられたシュワルツ関数を積に書き、曲線への帰着は積を、あるシュワルツ関数のテータ関数として実現する。</p>
+<p>指示関数のシュワルツ関数 (A4) のテイラー係数の付値を、テータ積 <span class="math inline">\(\times\)</span> 整な級数の係数の付値に直す（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L333"><code>exists_le_norm_coeff_indicatorDatum</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L350"><span class="src">New/Derivatives/Sharpness/BoundAttained.lean:350</span></a>。定理 <a class="ref" href="sec-e4.html#e4:thm:reduce">8.44</a>）。辞書に似た形だが、別の宣言で、辞書も真空の展開も使わない。向きも逆で、辞書は与えられたシュワルツ関数を積に書き、曲線への帰着は積を、あるシュワルツ関数のテータ関数として実現する。</p>
 </dd>
 <dt>関係 4：正規形（(B) だけについての、<span class="math inline">\(p\)</span> 進の主張。⓪）</dt>
 <dd>

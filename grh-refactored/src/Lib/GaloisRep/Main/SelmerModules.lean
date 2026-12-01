@@ -1,11 +1,11 @@
 module
 
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.ClassField.Global.CMConjugation
 public import Lib.General.Algebra.FittingIdealsAndLengths
 public import Lib.General.NumberTheory.PadicAlgebraicClosure
 public import Lib.ClassField.Places.Ideles
-public import Lib.ClassField.GaloisCohomology.SelmerModules
+public import Lib.ClassField.SelmerConditions.SelmerModules
 public import Lib.ClassField.Global.NormOneCharacters
 
 /-!

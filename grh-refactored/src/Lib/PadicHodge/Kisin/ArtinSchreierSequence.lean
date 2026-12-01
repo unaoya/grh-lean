@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.Kisin.KummerChartExistence
+public import Lib.PadicHodge.KummerCharts.KummerChartExistence
 
 /-!
 # W(𝔪^♭), the diagonal tensor module W(C^♭) ⊗ T and the Artin–Schreier sequence

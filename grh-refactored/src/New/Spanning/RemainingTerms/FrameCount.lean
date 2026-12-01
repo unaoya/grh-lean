@@ -337,16 +337,14 @@ noncomputable def sharedVectors (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ
       (frameImage γ.val.val * (paddedLeading j (S.frameProducts γ)).adjugate) (.inl a) k
     else 0
 
-/-- The standard-frame coordinates scaled by the determinant of the padded matrix.
-Rewritten from `New.Filling.HasCellRank.exists_frameImage_one_mulVec_eq`. -/
+/-- The standard-frame coordinates scaled by the determinant of the padded matrix. -/
 noncomputable def sharedAdjugateFrameCoords {S : Filling E 𝔰} (j : Fin (𝔰.ϱ + 2))
     (γ : S.G E) (k : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
   (paddedLeading j (S.frameProducts γ)).det • sharedFrameCoords j γ k
 
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`). Let `k ≥ j`. Then column `k` of `γ f · adj Y`
 lies in the span of the frame `f = frameImage 1`. Here `γ f = frameImage γ`, and `Y` is the first
-`j` rows of the matrix of products `S.frameProducts γ`, completed by rows of the identity matrix.
-Rewritten from `New.Filling.HasCellRank.exists_frameImage_one_mulVec_eq`. -/
+`j` rows of the matrix of products `S.frameProducts γ`, completed by rows of the identity matrix. -/
 lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : Filling E 𝔰} [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
@@ -666,7 +664,7 @@ lemma frameRowShearMatrix_isometry (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.�
   let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
   have hxx : xᴴ * S.ratGram * x = 0 := by
     ext b b'
-    simp [x, splitGram, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+    simp [x, splitGram, Matrix.mul_apply, Matrix.one_apply]
   let τ : E := S.M / 2
   have hτ : τ + star τ = (S.M : E) := by
     simp [τ, div_eq_mul_inv]; ring
@@ -674,8 +672,7 @@ lemma frameRowShearMatrix_isometry (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.�
     (conjTranspose_eichler_mul_mul (J := S.ratGram) Floors.IsHermitianUnit.conjTranspose_eq
       (x := x) (u := 0) (g := (S.M : E)) (by simp) hxx h_skew (by simp) hτ)
 
-/-- The unitary skew shear on the first block of rows.
-Rewritten from `New.Filling.exists_frameImage_mul_eq_add_fromRows`. -/
+/-- The unitary skew shear on the first block of rows. -/
 noncomputable def frameRowShear (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
     (h_skew : σᴴ = -σ) : S.G E :=
   U.of Floors.IsHermitianUnit.isUnit (S.frameRowShearMatrix σ) (S.frameRowShearMatrix_isometry h_skew)
@@ -703,7 +700,7 @@ lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     simpa [u, classEichlerCorrection, Matrix.mul_assoc] using hu_eq.symm
   have hr_mem : r ∈ S.classUnipotent₀ c := h_eq.symm ▸ hu (by simp)
   have h_incl (A : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E) : x * A = fromRows A 0 := by
-    ext (a | i) b <;> simp [x, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+    ext (a | i) b <;> simp [x, Matrix.mul_apply, Matrix.one_apply]
   exact ⟨hr_mem, by rw [frameImage_mul, hr_eq, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul,
     Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage, Matrix.mul_assoc, ← Matrix.mul_smul, ← Nat.cast_smul_eq_nsmul E,
     h_incl]⟩

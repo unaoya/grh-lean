@@ -128,9 +128,9 @@ lemma homSlice_integrated_of_real [IsBaseAdapted A] {x : Matrix r' Unit (𝔸 E)
       (W.hom V').integrated (realSlice A V' x v)
         ((A.homSource V').zeroTerm ((W'.hom V').projReal f)) := by
   have h_real : realCoord (matrixToVec (scaleIdele E • x)) = fun p ↦ (matrixToVec x p.2).1 p.1 := by
-    simp [funext_iff, realCoord, Units.smul_def, matrixToVec, scaleIdele_fst_apply_ne_zero]
+    simp [funext_iff, realCoord_apply, Units.smul_def, scaleIdele_fst_apply_ne_zero]
   have h_fin : (fun i ↦ ((0, (matrixToVec (scaleIdele E • x) i).2) : 𝔸 E)) = 0 := by
-    simp [funext_iff, Units.smul_def, matrixToVec, hx, Prod.mk_zero_zero]
+    simp [funext_iff, Units.smul_def, hx, Prod.mk_zero_zero]
   rw [homSlice_eq_adapted_slice, slice_integrated (isAdapted_homSource A V'), h_real,
     h_fin, mulVec_zero, slice_zero, realSlice]
 
@@ -164,9 +164,9 @@ lemma lineTermReal_true_eq_realTargetZeroTerm [IsBaseAdapted A] [IsBaseAdapted X
       (W.hom V).integrated (lineTermReal A X true a v) (D.zeroTerm ((W'.hom V').projReal f)) := by
     let y : LineIndex n r → 𝔸 E := 0 ⊕ᵥ matrixToVec (scalar Unit x)
     have h_coord : realCoord y = fun p ↦ a p.1 * p.2.isRight.toNat := by
-      ext ⟨w, i | i⟩ <;> simp [y, x, realCoord, matrixToVec, scaleIdele_fst_apply_ne_zero]
+      ext ⟨w, i | i⟩ <;> simp [y, x, realCoord_apply, scaleIdele_fst_apply_ne_zero]
     have h_fin : (fun i ↦ ((0, (y i).2) : 𝔸 E)) = 0 := by
-      simp [funext_iff, y, x, matrixToVec]
+      simp [funext_iff, y, x]
     rw [lineTerm_eq_slice, slice_integrated h_adapted, lineTermReal, h_coord, h_fin,
       mulVec_zero, slice_zero]
   have h_slice : A.homSlice V' (x • X.kAdelic) ((W'.hom V').integrated v f) =
@@ -179,15 +179,13 @@ lemma lineTermReal_true_eq_realTargetZeroTerm [IsBaseAdapted A] [IsBaseAdapted X
     zeroTerm_integrated (isAdapted_homTarget W X), ← h_vac, ← h_zero, realTargetZeroTerm]
 
 open Norms.Elementwise in
-/-- Extend a Fock vector with the slice section of a bump equal to one at the origin.
-Rewritten from `exists_realTargetZeroTerm_eq`. -/
+/-- Extend a Fock vector with the slice section of a bump equal to one at the origin. -/
 noncomputable def targetZeroSection [IsBaseAdapted X] (v : PairFock E s t) : PairFock E s t' :=
   let β : ContDiffBump (0 : InfinitePlace E × Unit × n → ℂ) := default
   (isAdapted_homTarget W X).mixedModel.sliceSection (fun x ↦ β x) (fun _ ↦ 1) v
 
 open Norms.Elementwise in
-/-- The extension is Schwartz and its real target zero term recovers the given vector.
-Rewritten from `exists_realTargetZeroTerm_eq`. -/
+/-- The extension is Schwartz and its real target zero term recovers the given vector. -/
 lemma targetZeroSection_spec [IsBaseAdapted X] {v : PairFock E s t} (hv : IsSchwartzVector v) :
     IsSchwartzVector (targetZeroSection (W := W) X v) ∧
       realTargetZeroTerm W X (targetZeroSection (W := W) X v) = v := by
@@ -245,7 +243,7 @@ lemma realSlice_realPairWeil [IsBaseAdapted A] (γ : InfinitePlace E → ℤ) (h
   -- `realSlice` reads only the real parts of the entries of its point
   have h_real : realSlice A V' x = realSlice A V' x₀ := rfl
   have h_slice : realSlice A V' (G.adeleMatrix ((h, 1) : G E t')⁻¹ * x) = realSlice A V' y₀ := by
-    simp [realSlice, y₀, x₀, matrixToVec, mul_apply, Prod.fst_sum]
+    simp [realSlice, y₀, x₀, mul_apply, Prod.fst_sum]
   have h_one : realSlice A V' x₀ (realPairWeil 1 0 (1, h) v) =
       realPairWeil 0 0 (1, h) (realSlice A V' y₀ v) := by
     refine eq_of_integrated_zeroTerm_eq (isAdapted_homSource A V') fun f ↦ ?_
@@ -265,15 +263,13 @@ lemma realSlice_realPairWeil [IsBaseAdapted A] (γ : InfinitePlace E → ℤ) (h
 /-- The component at the infinite place `w` of the vector that spans the isotropic line of `X`. -/
 def lineVector (w : InfinitePlace E) : r' → ℂ := fun i : r' ↦ (X.kAdelic i ()).1 w
 
-/-- The real part of the middle Levi block of a real frame stabilizer.
-Rewritten from `New.Exchange.exists_real_block_of_actsOnFrame`. -/
+/-- The real part of the middle Levi block of a real frame stabilizer. -/
 def realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (𝔸 E)}
     (h_frame : X.ActsOnFrame (g, 1) m) : GInf E t :=
   (X.frameLeviElement h_frame).1
 
 omit [WeilData E] in
-/-- The adelic middle block of the real stabilizer is the real Levi block with finite part one.
-Rewritten from `New.Exchange.exists_real_block_of_actsOnFrame`. -/
+/-- The adelic middle block of the real stabilizer is the real Levi block with finite part one. -/
 lemma adeleMatrix_realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (𝔸 E)}
     (h_frame : X.ActsOnFrame (g, 1) m) :
     X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) = G.adeleMatrix
@@ -293,8 +289,7 @@ lemma adeleMatrix_realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (�
   exact h_block.symm
 
 omit [WeilData E] in
-/-- Convert the action on each archimedean line into an action on the adelic frame.
-Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+/-- Convert the action on each archimedean line into an action on the adelic frame. -/
 lemma realTargetFrameAction [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,
       (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) :
@@ -304,15 +299,13 @@ lemma realTargetFrameAction [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlac
       mul_comm] using congrFun (hg w) i
   · simp [mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
 
-/-- The real Levi action on the smaller target.
-Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+/-- The real Levi action on the smaller target. -/
 def realTargetLeviElement [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,
       (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) : GInf E t :=
   realFrameLeviElement X (realTargetFrameAction X hg)
 
-/-- The phase and dilation contributed by the line in the zero term.
-Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+/-- The phase and dilation contributed by the line in the zero term. -/
 noncomputable def realTargetZeroTermFactor (n : Type) [Fintype n] (μ : InfinitePlace E → ℤ)
     (a : (InfinitePlace E → ℂ)ˣ) : ℂ :=
   (∏ w : InfinitePlace E, (a.val w / ‖a.val w‖) ^ (-2 * μ w)) *
@@ -322,8 +315,7 @@ noncomputable def realTargetZeroTermFactor (n : Type) [Fintype n] (μ : Infinite
 spanning the line `B` at each infinite place `w` by a number `a w ≠ 0`. Then there is a real point
 `h` of `U(V)` such that, under the zero term along `Hom(W, B)`, `g` with the weight
 `targetWeight n μ` (at `w`: `card n / 2 - μ w`) acts as `h` with the same weight, times the phase
-`∏ w, (a w / |a w|) ^ (-2 μ w)` and the power `card n / 2` of the idele norm of `a`.
-Rewritten from `New.Exchange.exists_realTargetZeroTerm_realPairWeil`. -/
+`∏ w, (a w / |a w|) ^ (-2 μ w)` and the power `card n / 2` of the idele norm of `a`. -/
 lemma realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card n)
     (μ : InfinitePlace E → ℤ) {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,

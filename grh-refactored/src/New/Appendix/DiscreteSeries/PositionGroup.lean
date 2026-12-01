@@ -60,7 +60,7 @@ lemma mul_initCols_eq {g : Matrix n n ℂ} {N : Matrix (Fin d) (Fin (d + 1)) ℂ
 /-- Let `g` be invertible and let `g - 1` lower the flag of the columns `v₁, …, v_{d + 1}` of `v`:
 it sends each `v_j` to a combination of `v₁, …, v_{j - 1}`, and `σ` is the sum over `j ≤ d` of the
 coefficients of `v_j` in `(g - 1) v_{j + 1}`. Then `g⁻¹ - 1` lowers the same flag, with coefficient sum
-`-σ`. Rewritten from `LowersFlag.inv`. -/
+`-σ`. -/
 lemma LowersFlag.inv_neg {g : (Matrix n n ℂ)ˣ} {σ : ℂ}
     (h_lowers : LowersFlag d v ((g : Matrix n n ℂ) - 1) σ) :
     LowersFlag d v ((↑g⁻¹ : Matrix n n ℂ) - 1) (-σ) := by
@@ -120,15 +120,14 @@ def positionGroup (ε : n → ℤˣ) (v : Matrix n (Fin (d + 1)) ℂ) : Subgroup
   inv_mem' := fun ⟨_, h⟩ ↦ ⟨_, h.inv_neg⟩
 
 /-- The sum of the coefficients of `v_j` in `g v_{j + 1}` over `j ≤ d`, where `v_j` are the columns
-of `v` and `g` lies in the group `R = positionGroup ε v`. The choice is unique if the `v_j` are
-independent, see `IsPosition.lowersFlag_unique`. Rewritten to use zero whenever it is attainable,
-and the sum over the singleton of attainable values otherwise. -/
+of `v` and `g` lies in `positionGroup ε v`. The value is zero if attainable. The sum is unique
+when the columns of `v` are independent, by `IsPosition.lowersFlag_unique`. -/
 def positionSum (g : positionGroup ε v) : ℂ :=
   ∑ᶠ z ∈ {z : ℂ | LowersFlag d v ((g : Matrix n n ℂ) - 1) z ∧
     ¬ LowersFlag d v ((g : Matrix n n ℂ) - 1) 0}, z
 
 /-- The matrix `g - 1` lowers the flag of the columns of `v`, with coefficient sum
-`positionSum g`. Rewritten by affine interpolation between two coefficient matrices. -/
+`positionSum g`. -/
 lemma lowersFlag_positionSum (g : positionGroup ε v) :
     LowersFlag d v ((g : Matrix n n ℂ) - 1) (positionSum g) := by
   classical
@@ -157,14 +156,12 @@ lemma lowersFlag_positionSum (g : positionGroup ε v) :
 
 namespace IsPosition
 
-/-- Coordinates of `(g - 1) v` in the initial columns of the position.
-Rewritten from `exists_sub_one_mul_eq_initCols_mul`. -/
+/-- Coordinates of `(g - 1) v` in the initial columns of the position. -/
 noncomputable def loweringCoordinates (ε : n → ℤˣ) (η : m → ℤˣ)
     (v : Matrix n (Fin (d + 1)) ℂ) (i₀ : Matrix n m ℂ) (g : positionGroup ε v) :=
   initFlagCoordinates ε η v i₀ * (((g : Matrix n n ℂ) - 1) * v)
 
-/-- The coordinate matrix reconstructs the action on all the columns.
-Rewritten from `exists_sub_one_mul_eq_initCols_mul`. -/
+/-- The coordinate matrix reconstructs the action on all the columns. -/
 lemma loweringCoordinates_spec (hP : IsPosition ε η d v i₀) (g : positionGroup ε v) :
     ((g : Matrix n n ℂ) - 1) * v = initCols v * loweringCoordinates ε η v i₀ g := by
   obtain ⟨N, _, hN, _⟩ := lowersFlag_positionSum g
@@ -179,8 +176,7 @@ lemma positionSum_mul (hP : IsPosition ε η d v i₀) (g₁ g₂ : positionGrou
     ((lowersFlag_positionSum g₁).mul (lowersFlag_positionSum g₂))
 
 /-- For a position `(v, i₀)`, the group `positionGroup ε v` of the `g` for which `g - 1` lowers the
-flag of the columns of `v` is closed in `U(ε)`.
-Rewritten using the initial rows of the coordinate map. -/
+flag of the columns of `v` is closed in `U(ε)`. -/
 lemma isClosed_positionGroup (hP : IsPosition ε η d v i₀) :
     IsClosed (positionGroup ε v : Set (USign ε)) := by
   -- In coordinates `Z` along `v₁, …, v_d` the matrix of `g - 1` is `Z (g - 1) v`.
@@ -219,8 +215,7 @@ lemma vec_orthogonal_sub_one_mul (hP : IsPosition ε η d v i₀) (g : positionG
 form of signs `ε` vanish except that the last has norm `±1`, `i₀` is an isometry of `(ℂ^m, η)` into
 their orthogonal complement, and `card n = card m + 2 d + 1`. Let `g` lie in `positionGroup ε v`, so
 `g` is in `U(ε)` and `g - 1` maps each column of `v` into the span of the earlier ones. Then `g`
-acts by `i₀† g i₀` on the image of `i₀` modulo the span of the first `d` columns of `v`.
-Rewritten using the position coordinate matrix. -/
+acts by `i₀† g i₀` on the image of `i₀` modulo the span of the first `d` columns of `v`. -/
 lemma inducesOn (hP : IsPosition ε η d v i₀) (g : positionGroup ε v) :
     InducesOn d v i₀ ((g : Matrix n n ℂ) - 1)
       (formAdjoint ε η i₀ * (g : Matrix n n ℂ) * i₀ - 1) := by
@@ -328,8 +323,7 @@ def periodIntegrand (hP : IsPosition ε η d v i₀) (l : HCParam ε) (k : HCPar
 form of signs `ε` vanish except that the last has norm `±1`, `i₀` is an isometry of `(ℂ^m, η)` into
 their orthogonal complement, and `card n = card m + 2 d + 1`. Every `y` in the unitary group
 `U(η) = USign η` of the form of signs `η` is the image `i₀† g i₀` of an element `g` of
-`positionGroup ε v` that acts by `y` on the image of `i₀` and fixes its orthogonal complement.
-Rewritten from `exists_inducedHom_eq` to give the value explicitly. -/
+`positionGroup ε v` that acts by `y` on the image of `i₀` and fixes its orthogonal complement. -/
 noncomputable def extendPositionUnitary (hP : IsPosition ε η d v i₀) (y : USign η) : positionGroup ε v :=
   let A (z : USign η) : Matrix n n ℂ := 1 - i₀ * (1 - (z : Matrix m m ℂ)) * formAdjoint ε η i₀
   have h_cancel (M : Matrix m n ℂ) : formAdjoint ε η i₀ * (i₀ * M) = M := by
@@ -380,8 +374,7 @@ lemma extendPositionUnitary_spec (hP : IsPosition ε η d v i₀) (y : USign η)
 end IsPosition
 
 open scoped Classical in
-/-- Extend a unitary block to the position group, taking the identity off the unitary group.
-Rewritten from `IsLaplaceDatum.exists_diagonal`. -/
+/-- Extend a unitary block to the position group, taking the identity off the unitary group. -/
 noncomputable def IsStationary.diagonalLift [Fintype X] [DecidableEq X] {l : HCParam ε} {k : HCParam η}
     {M M' : ℕ} {e : X ⊕ Fin M ≃ n} {e' : X ⊕ Fin M' ≃ m}
     (hP : IsStationary l k e e' d v i₀) (h_sign : ∀ x : X, η (e' (Sum.inl x)) = 1)
@@ -401,8 +394,7 @@ For `g` in the group `positionGroup ε v` let `g' = inducedHom g = i₀† g i�
 `g ↦ (g, g')` and `φ = σ - conj σ` satisfy the hypotheses `IsLaplaceDatum` of Laplace's method:
 `φ` is additive and imaginary and is the difference of the phases at `(g - 1, g' - 1)`, the traces
 of `g - 1` and `g' - 1` agree, the conditions above on the weights hold, and the image of the map
-contains `U(X)`, embedded diagonally.
-Rewritten using `extendPositiveUnitary`, `extendPositionUnitary`. -/
+contains `U(X)`, embedded diagonally. -/
 theorem IsStationary.isLaplaceDatum [Fintype X] [DecidableEq X] {l : HCParam ε} {k : HCParam η}
     {M M' : ℕ} {e : X ⊕ Fin M ≃ n} {e' : X ⊕ Fin M' ≃ m} {B : ℝ}
     (hP : IsStationary l k e e' d v i₀) (h_steep : IsSteep l B e)
@@ -438,7 +430,7 @@ theorem IsStationary.isLaplaceDatum [Fintype X] [DecidableEq X] {l : HCParam ε}
   have h_inc : i₀ * inclMatrix ℂ (e' ∘ Sum.inl) = inclMatrix ℂ (e ∘ Sum.inl) := by
     rw [mul_inclMatrix]
     ext i x
-    simp [inclMatrix, hP.apply_inl, one_apply]
+    simp [hP.apply_inl, one_apply]
   have h_inc_adj : (inclMatrix ℂ (e' ∘ Sum.inl))ᴴ * formAdjoint ε η i₀ =
       (inclMatrix ℂ (e ∘ Sum.inl))ᴴ := by
     rw [← formAdjoint_inclMatrix (τ := e' ∘ Sum.inl) h_sign_inl, ← formAdjoint_mul, h_inc,
@@ -686,8 +678,7 @@ lemma inducesOn_conj_inl_sub_one {v : Matrix (n ⊕ Unit) (Fin 1) ℂ} {i₀ : M
 /-- Let `(v, i₀)` be a position of `U(ε)` in `U(ε ⊕ 1)` with `d = 0`: `v` has a single column `v₁`,
 of norm `±1` for the form `ε ⊕ 1`, and `i₀` is an isometry of `(ℂ^n, ε)` into its orthogonal
 complement. Let `w = (i₀, v₁)` lie in `U(ε ⊕ 1)`. Every element `g` of `positionGroup (ε ⊕ 1) v`,
-the stabilizer of `v₁`, has the form `w (y ⊕ 1) w⁻¹` with `y` in `U(ε)`.
-Rewritten using the explicit construction. -/
+the stabilizer of `v₁`, has the form `w (y ⊕ 1) w⁻¹` with `y` in `U(ε)`. -/
 lemma IsPosition.conj_inl_inducedHom_eq {v : Matrix (n ⊕ Unit) (Fin 1) ℂ} {i₀ : Matrix (n ⊕ Unit) n ℂ}
     {w : USign (Sum.elim ε (1 : Unit → ℤˣ))} (hP : IsPosition (Sum.elim ε 1) ε 0 v i₀)
     (hw : (w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) = fromCols i₀ (replicateCol Unit (v.col 0)))
@@ -744,8 +735,7 @@ Let `M` be even and let `λ` be a Harish-Chandra parameter with gap `500 (card n
 entries of opposite signs. Then `-l'`, `-l` have a stationary position with one vector `v`: an
 isometry `i₀` of `(ℂ^n, ε)` into the orthogonal complement of `v`, the identity on `ℂ^X`, with
 `i₀† μ' i₀ = μ` for the weights `μ'`, `μ` of `-l'`, `-l` as diagonal matrices. The form of signs
-`ε ⊕ 1` has value `1` at `v`, and the entries of `v`, `i₀` have modulus at most `(6 B) ^ (M + 1)`.
-Rewritten from `IsSteep.exists_isStationary_conjTranspose_mul_mul_eq_one` for the explicit stationary matrices. -/
+`ε ⊕ 1` has value `1` at `v`, and the entries of `v`, `i₀` have modulus at most `(6 B) ^ (M + 1)`. -/
 lemma IsSteep.stationaryMatrices_even {B : ℝ} {l : HCParam ε}
     {l' : HCParam (Sum.elim ε (1 : Unit → ℤˣ))} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M) (h_steep : IsSteep l B e)
@@ -768,8 +758,7 @@ lemma IsSteep.stationaryMatrices_even {B : ℝ} {l : HCParam ε}
   exact ⟨hP, h_norm.trans hM.neg_one_pow, h_vec_le, h_isometry_le⟩
 
 open scoped Classical in
-/-- The inverse unitary matrix obtained by adjoining the stationary column to the isometry.
-Rewritten from `IsSteep.exists_volume_le_mul_norm_integral_dsCoeff`. -/
+/-- The inverse unitary matrix obtained by adjoining the stationary column to the isometry. -/
 noncomputable def IsSteep.stationaryPeriodPoint [Nonempty n] {B : ℝ} {l : HCParam ε}
     {l' : HCParam (Sum.elim ε (1 : Unit → ℤˣ))} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)
@@ -795,8 +784,7 @@ integral over the maximal compact subgroup, divided by the squared norm of the l
 measure `volume` on `U(ε)` is the Haar measure `haarU` made from Lebesgue measure by a Cayley chart,
 with the compact dual normalisation. Then some `y` in `U(ε ⊕ 1)` with `‖y‖² ≤ β` has:
 `β ^ (20 (2 n + 1)²)` times the modulus of the integral over `U(ε)` of
-`c_l g * conj (c_l' (y⁻¹ (g ⊕ 1) y))` is at least the volume of `{g | ‖g - 1‖ ≤ 1}`.
-Rewritten from `IsSteep.exists_volume_le_mul_norm_integral_dsCoeff`. -/
+`c_l g * conj (c_l' (y⁻¹ (g ⊕ 1) y))` is at least the volume of `{g | ‖g - 1‖ ≤ 1}`. -/
 theorem IsSteep.stationaryPeriodPoint_spec [Nonempty n] {B β : ℝ} {l : HCParam ε}
     {l' : HCParam (Sum.elim ε (1 : Unit → ℤˣ))} {M L h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)

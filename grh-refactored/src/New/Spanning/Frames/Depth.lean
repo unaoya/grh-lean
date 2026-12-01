@@ -544,8 +544,7 @@ lemma hasMatrixSize_mul_inv_sub_one {g x y : T.G} (hg : g ∈ F.boxSet) (hx : x 
 
 omit [TopologicalSpace A] [MeasureSpace A] [Fintype ι] [DecidableEq ι] P
   [IsHermitianUnit T.splitGram] in
-/-- The column at `eStar a` of the corrected inverse unipotent matrix.
-Rewritten from `New.Floors.Gauge.exists_lift_of_mem_closeBelow`. -/
+/-- The column at `eStar a` of the corrected inverse unipotent matrix. -/
 def closeBelowLift (a : Fin 𝔰.ϱ) (n ν : T.G) : 𝔰.BesselIndex → A :=
   ((n⁻¹ * ν⁻¹ * n⁻¹⁻¹ * n⁻¹).val.val - 1) *ᵥ Pi.single (eStar a) 1
 
@@ -554,8 +553,7 @@ y lie in the position ball (`Γ.positionsOfSize`). Let n lie in the Heisenberg g
 `floorUnipotent a` of floor a, with g⁻¹ ν n y in the position ball for some ν in `unipotentBelow a`
 (`Γ.closeBelow`). Then some vector v differs from (n⁻¹ - 1) e*_a by a combination of the e_b, b < a
 (`CongrBelow`), and all entries of `F.levelUnit⁻¹ • v`, that is v divided by the level
-`F.levelUnit`, have size 17 for the gauge Γ (`Γ.vecsOfSize 17`).
-Rewritten from `New.Floors.Gauge.exists_lift_of_mem_closeBelow`. -/
+`F.levelUnit`, have size 17 for the gauge Γ (`Γ.vecsOfSize 17`). -/
 lemma closeBelowLift_spec {g y n : T.G} (hg : g ∈ F.boxSet)
     (hy : g⁻¹ * y ∈ Γ.positionsOfSize) (hn : n ∈ floorUnipotent a)
     {ν : T.G} (hν : ν ∈ unipotentBelow a)
@@ -766,8 +764,7 @@ variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpac
 
 namespace Gauge
 
-/-- Size bounds for the floor factor of a given translate into the box.
-Rewritten from `New.Floors.Gauge.exists_hasMatrixSize_of_isNear`. -/
+/-- Size bounds for the floor factor of a given translate into the box. -/
 lemma hasMatrixSize_of_nearTranslate (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) {ξ : T.G}
     (hξ : ξ ∈ partialUnitriangularGroup j) (h_box : ξ * g ∈ F.boxSet)
     (h_near : F.IsNear j ((weylElem j p)⁻¹ * g)) :
@@ -856,8 +853,7 @@ lemma hasMatrixSize_sub_one_of_forall_stableProducts
         (mem_partialUnitriangularGroup_of_mem_besselU hv) hy ha).inducedLengthLe) fun a _ ↦ h_dual a
   exact (h_differ.hasMatrixSize_sub_one F.star_levelUnit).mono
 
-/-- The multiplier used to construct a stable product below the head.
-Rewritten from `New.Floors.Gauge.exists_unit_mem_stableProducts_of_isHead`. -/
+/-- The multiplier used to construct a stable product below the head. -/
 def stableProductUnit (Γ : Gauge F) : Aˣ := Γ.closePairUnit (8 * 𝔰.ϱ + 7)
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -866,8 +862,7 @@ seal Finset.sum in
 level `F.levelUnit` have size 1 (`Γ.ofSize 1`). Let x, x y, w_p⁻¹ x and w_q⁻¹ x y be near at j
 (`F.IsNear`), where w_p = `weylElem j p` and w_q = `weylElem j q`. Then for a < j the set
 𝔡_a = `F.stableProducts a x y` contains a unit c whose inverse has size 10 n, that is, lies in
-`Γ.ofSize (10 * 𝔰.n)`.
-Rewritten from `New.Floors.Gauge.exists_unit_mem_stableProducts_of_isHead`. -/
+`Γ.ofSize (10 * 𝔰.n)`. -/
 lemma stableProductUnit_spec {q : ℕ → Aˣ} (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p)
     (hq : Γ.IsHead j q) (hM : ↑F.levelUnit⁻¹ ∈ Γ.ofSize 1) (hx : F.IsNear j x)
     (hy : F.IsNear j (x * y)) (h_near_x : F.IsNear j ((weylElem j p)⁻¹ * x))

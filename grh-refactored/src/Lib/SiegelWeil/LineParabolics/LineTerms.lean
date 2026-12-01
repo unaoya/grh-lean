@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 
 /-!
 # Coordinates on a line parabolic and Poisson's formula for terms along lines
@@ -272,7 +272,7 @@ lemma tsum_lineTerm (β : Bool) (f : 𝒮 (W'.hom V')) :
     let _ : Unique (Unit × Unit) := Unique.mk' (Unit × Unit)
     let e : (Unit × Unit → E) ≃ E := Equiv.funUnique (Unit × Unit) E
     have h_point (ξ : E) : matrixToVec (scalar Unit (toAdele ξ)) = toAdele ∘ e.symm ξ :=
-      funext fun _ ↦ by simp [e, matrixToVec]
+      funext fun _ ↦ by simp [e]
     simp only [lineTerm_eq_comp_zeroTerm, h_point, ContinuousLinearMap.comp_apply]
     rw [← ((planeModel W V b).hasSum_theta_slice _).tsum_eq, ← e.symm.tsum_eq]
   rw [h_sum, h_sum]

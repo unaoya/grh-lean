@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.ClassField.Global.AlbertBrauerHasseNoether
 
 /-!

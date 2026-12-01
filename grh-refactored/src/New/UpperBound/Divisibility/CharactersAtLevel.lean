@@ -18,7 +18,7 @@ lifts. A chain whose data at one lift are fixed by such a scaling annihilates th
 * `New.Data.tensorChainLift_eq_zero_of_ramified`: for the chosen scaling `z_w` at a prime `w`
   dividing `π` and a tensor `t` of the data of the first `m` lifts, take `j < m` such that
   `ω(1, z_w)` on the factor of the lift from stage `j` to stage `j + 1` fixes `t`. Then the chain
-  with the data `t` vanishes on the ramified source forms (`New.Data.ramifiedSourceForms`).
+  with the data `t` vanishes on the ramified source forms (`New.Data.RamifiedSourceForm`).
 
 Notions from other files:
 * `New.Data.N`: The level: a chosen prime N ≡ 1 mod q₂² with log N ∈ [λ, λ + √(log b)], where
@@ -119,7 +119,7 @@ theorem tensorChainLift_eq_zero_of_ramified {m j : ℕ} (hj : j < m)
     (t : TensorChain (fun i : ℕ ↦ (D.homX i).finitePart) m)
     (h_fix : TensorChain.map (fun i : ℕ ↦ if i = j then
       (D.liftKernel ϑ i).ω (1, scalarFin (D.X (i + 1)) (D.scalingGenerator w)) else 1) m t = t)
-    {φ : D.SourceForm} (hφ : φ ∈ D.ramifiedSourceForms) :
+    {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     TensorChain.lift (fun i : ℕ ↦ (D.liftKernel ϑ i).lift) φ.val m t = 0 := by
   let ψ := D.scalingPrimitive w φ
   have hψ : φ.val =
@@ -145,7 +145,7 @@ theorem doubleLiftChain_eq_zero_of_ramified
     (hi : i < p)
     (h_fix : map LinearMap.id ((D.liftKernel ϑ (2 * i + 1)).ω
       (1, scalarFin (D.X (2 * i + 1 + 1)) (D.scalingGenerator w))) (τ i) = τ i)
-    {φ : D.SourceForm} (hφ : φ ∈ D.ramifiedSourceForms) :
+    {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     doubleLiftChain (D.liftKernel ϑ) τ p φ.val = 0 := by
   -- Regroup the data into `2 * p` single factors; `ω(1, z_w)` on factor `2 * i + 1` fixes them.
   have h_regrouped : TensorChain.map (fun l : ℕ ↦ if l = 2 * i + 1 then

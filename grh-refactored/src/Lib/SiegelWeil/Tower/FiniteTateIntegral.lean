@@ -144,7 +144,7 @@ lemma lineFinFactor_zero (p : LocProd 𝔠.ramifiedPlaces) : lineFinFactor 𝔠 
   simp [lineFinFactor, invOnUnits, IsIntegralUnit]
 
 /-- The finite factor shifted by the uniformizers at the ramified places is the translate by
-`ramifiedUniformizerIdele`. The inverse idele has module `∏_{w ∈ S} q_w`. Rewritten from `exists_lineFinFactor_uniformizer_eq`. -/
+`ramifiedUniformizerIdele`. The inverse idele has module `∏_{w ∈ S} q_w`. -/
 lemma lineFinFactor_uniformizer_eq :
     let c := ramifiedUniformizerIdele 𝔠
     finIdeleAbs c⁻¹ = ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ∧
@@ -275,26 +275,23 @@ lemma realIdele_mul_finIdeleIncl_ideleParts (a : (𝔸 E)ˣ) :
   Units.ext (Prod.fst_mul_snd _)
 
 variable (E) in
-/-- Relative normalization of the image of idele Haar measure in archimedean and finite coordinates.
-Rewritten from `exists_haar_ideleParts`. -/
+/-- Relative normalization of the image of idele Haar measure in archimedean and finite coordinates. -/
 noncomputable def idelePartsHaarScale (β : Bool) : NNReal :=
   haarScalarFactor (haar.map ((poissonVariable E β).trans (ideleParts E))) (haar.prod haar)
 
 variable (E) in
-/-- Finite-idele measure accompanying archimedean Haar measure in the Poisson variable.
-Rewritten from `exists_haar_ideleParts`. -/
+/-- Finite-idele measure accompanying archimedean Haar measure in the Poisson variable. -/
 noncomputable def finiteIdelePartsHaar (β : Bool) : Measure (𝔸f E)ˣ :=
   idelePartsHaarScale E β • haar
 
 variable (E) in
-/-- The finite factor is Haar. Rewritten from `exists_haar_ideleParts`. -/
+/-- The finite factor is Haar. -/
 instance finiteIdelePartsHaar_isHaarMeasure (β : Bool) : IsHaarMeasure (finiteIdelePartsHaar E β) :=
   .nnreal_smul haar (haarScalarFactor_pos_of_isHaarMeasure
     (haar.map ((poissonVariable E β).trans (ideleParts E))) (haar.prod haar)).ne'
 
 variable (E) in
-/-- The product with the finite factor is the image of idele Haar measure.
-Rewritten from `exists_haar_ideleParts`. -/
+/-- The product with the finite factor is the image of idele Haar measure. -/
 lemma measurePreserving_ideleParts (β : Bool) :
     MeasurePreserving ((poissonVariable E β).trans (ideleParts E)) haar (haar.prod (finiteIdelePartsHaar E β)) :=
   ⟨by fun_prop, (isMulLeftInvariant_eq_smul _ (haar.prod haar)).trans

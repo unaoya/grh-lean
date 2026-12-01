@@ -17,8 +17,7 @@ namespace New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
 
-/-- For admissible data the set of boxed points is measurable.
-Rewritten using `residueDomain`, `isResidueDomain_residueDomain`. -/
+/-- For admissible data the set of boxed points is measurable. -/
 lemma measurableSet_boxedPoints [S.IsAdmissible] : MeasurableSet S.boxedPoints := by
   have hD : S.IsResidueDomain S.residueDomain :=
     S.isResidueDomain_residueDomain

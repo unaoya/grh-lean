@@ -2,7 +2,7 @@ module
 
 public import Lib.Analytic.EntireLFunction
 public import Lib.SiegelWeil.Formula.WeilRange
-public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 public import Lib.SiegelWeil.Mass
 
 /-!
@@ -549,7 +549,7 @@ lemma New.SiegelWeil.exists_mixedValue_eq_gaussian_mul {E κ : Type} [Field E] [
       γ (xᵀ ()) * cosetIndicator Set.univ u z fun i ↦ (x i ()).2 by
     simpa [h_source, D, V, h_vac, mixedValue, smul_mulVec, hc, mul_assoc] using h_norm
   -- The vacuum is the indicator of `Ô` at the finite places and a Gaussian at infinity.
-  simp [ht, vacElem_apply_eq_prod_lineTheta, γ, vacuumFn, mem_integralBox, matrixToVec,
+  simp [ht, vacElem_apply_eq_prod_lineTheta, γ, vacuumFn, mem_integralBox,
     apply_ite norm,
     mul_assoc, sub_eq_add_neg, mul_pow, ne_of_gt, ← ofReal_pow, ← Real.exp_nat_mul, dotProduct,
     sum_comm (γ := κ), sum_prod_type, Unique.forall_iff, Units.smul_def, im_pos, le_of_lt, pi_pos,

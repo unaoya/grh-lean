@@ -66,8 +66,7 @@ variable {P : Parameters} (D : Data P)
 
 lemma card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
 
-/-- An orthonormal frame with the signs of `Y₀`, using the order of its initial indices.
-Rewritten using `Seesaw.gradedGramFrame`. -/
+/-- An orthonormal frame with the signs of `Y₀`, using the order of its initial indices. -/
 noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 ·) :=
   let orderX := finCongr (Fintype.card_fin (D.n 0 - 1)).symm
   have h_card : Exchange.negCount (D.signsY 0) = (2 * D.ϱ + 1 + 1) / 2 :=
@@ -84,8 +83,7 @@ noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 
     mem_unitary := ⟨hp.2 rfl, Units.inv_mul _⟩ }
 
 open scoped ComplexOrder in
-/-- The positive square root of the Weyl Gram matrix as a unit.
-Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+/-- The positive square root of the Weyl Gram matrix as a unit. -/
 noncomputable def schurGramSqrt {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)ˣ :=
   let G : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ := weylGramOver
@@ -114,8 +112,7 @@ noncomputable def schurGramConj {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
   MulSemiringAction.toAlgEquiv ℂ (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)
     (toConjAct (schurGramSqrt (𝔰 := 𝔰) w))
 
-/-- The Schur representation in coordinates orthonormal for the Weyl Gram form.
-Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+/-- The Schur representation in coordinates orthonormal for the Weyl Gram form. -/
 noncomputable def unitarySchurRep {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup (WeylIndex 𝔰.κ w) ℂ :=
   let B := schurGramSqrt (𝔰 := 𝔰) w
@@ -135,15 +132,13 @@ noncomputable def unitarySchurRep {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
       congrArg (fun A ↦ B.valᴴ⁻¹ * A * B.val⁻¹) h_form
   .mk' (fun g ↦ ⟨φ (schur w fun _ : Unit ↦ g.val.val), h_unitary g⟩) (by simp [schur_mul_left])
 
-/-- The highest vector expressed in coordinates orthonormal for the Weyl Gram form.
-Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+/-- The highest vector expressed in coordinates orthonormal for the Weyl Gram form. -/
 noncomputable def unitarySchurVector {𝔰 : Shape} (w : Unit → ℕ → ℕ)
     (u : Unit → HCParam (n := 𝔰.κ) 1) : EuclideanSpace ℂ (WeylIndex 𝔰.κ w) :=
   .toLp 2 ((schurGramSqrt (𝔰 := 𝔰) w).val *ᵥ highestVector w u)
 
 /-- The unitary Schur representation is continuous and irreducible. Its highest vector has
-diagonal coefficient `dsCoeff`.
-Rewritten from `New.Data.exists_unitary_schur_rep`. -/
+diagonal coefficient `dsCoeff`. -/
 lemma unitarySchurRep_spec {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit → HCParam (n := 𝔰.κ) 1}
     (hu : IsHCParam w 0 u) :
     let rep := unitarySchurRep (𝔰 := 𝔰) w
@@ -268,8 +263,7 @@ series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size par
 lemma abs_paramW_le (v : D.Φ) (i : D.RowIndex) : |D.paramW v i| ≤ ↑(3 * D.a) :=
   (D.abs_gridParam_le (z := false) v bot_le bot_le i).trans (mod_cast D.nat_le_of_hasLogBound)
 
-/-- The index of the largest entry of the Harish-Chandra parameter.
-Rewritten from `New.Data.exists_lowestKType_eq_ite`. -/
+/-- The index of the largest entry of the Harish-Chandra parameter. -/
 def lowestKTypeIndex {u : D.shape.κ → ℤ} (hu : u.Injective) : D.shape.κ :=
   (decreasingPositionEquiv hu).symm ⟨0, card_pos⟩
 
@@ -278,8 +272,7 @@ the weight on the compact group U(X₀) that has `D.columnCount v h` columns of 
 `h` below the rank. Then the highest weight `lowestKType` attached to `u ()` is `D.columnCount v 1`
 at one index `i` and `0` at the others, and the entries of `u ()` have absolute value at most
 `3 * D.a`. Here the natural number `D.a` is a size parameter of the data D, the product
-`D.natX * D.natB`.
-Rewritten from `New.Data.exists_lowestKType_eq_ite`. -/
+`D.natX * D.natB`. -/
 lemma lowestKTypeIndex_spec (v : D.Φ) {u : Unit → D.shape.κ → ℤ}
     (hu : IsHCParam (fun _ : Unit ↦ D.columnCount v) 0 u) :
     (∀ j : D.shape.κ, (toHCParam 1 (u ())).lowestKType j =
@@ -447,8 +440,7 @@ lemma besselAveragePoint_spec (v : D.Φ) :
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
 /-- The Bessel system at the real place `v`, formed from the normalized average at the stationary
-point and its cut.
-Rewritten from `New.Data.exists_besselSystem`. -/
+point and its cut. -/
 noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
   letI : IsHermitianInvolution D.shape.J₁ := isHermitianInvolution_J₁
   let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)

@@ -237,8 +237,7 @@ lemma tsum_classCutoff_realHomeomorph [WeilData E]
     exact h.realHomeomorph_mul (h.ratEquiv u) (x, 1)
   simp only [h_inf, tsum_classCutoff_eq_one]
 
-/-- The finite translation of the class point by the class unipotent element.
-Rewritten from `New.Filling.Fits.exists_ratEquiv_mul_classPoint`. -/
+/-- The finite translation of the class point by the class unipotent element. -/
 noncomputable def classPointCorrection (h : S.Fits V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) : Y.besselFin :=
   ⟨(h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c),
@@ -247,8 +246,7 @@ noncomputable def classPointCorrection (h : S.Fits V l kw Y η fitScale fitChang
         (h.classPoint_mem_besselFin c))⟩
 
 /-- An element `u` of `U_c` moves `(x, h_c)` to `(u_∞ x, h_c)` up to the right factor
-`h_c⁻¹ u_fin h_c` in the principal level.
-Rewritten from `New.Filling.Fits.exists_ratEquiv_mul_classPoint`. -/
+`h_c⁻¹ u_fin h_c` in the principal level. -/
 lemma classPointCorrection_spec (h : S.Fits V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) :
     (h.classPointCorrection u : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel ∧
@@ -285,8 +283,7 @@ lemma sourceFn_classSection [WeilData E] (h : S.Fits V l kw Y η fitScale fitCha
     algFormCoeff_apply, h_levi]
   simp
 
-/-- The paired Bessel integral from the supplied local average data.
-Rewritten from `New.Filling.Fits.exists_dotProduct_besselFn_eq_integral`. -/
+/-- The paired Bessel integral from the supplied local average data. -/
 theorem dotProduct_besselFn_eq_integral_of_average [WeilData E] (h : S.Fits V l kw Y η fitScale fitChange)
     (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
     (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
@@ -379,8 +376,7 @@ lemma adelicToFin_adelicEquiv_mem_besselU (h : S.Fits V l kw Y η fitScale fitCh
 
 /-- Suppose `V` fits `S` (`h`). Let `k` be a point of `Y.besselFin` that lies in the principal level
 `S.stdPrincipalLevel`. Then `(1, k) = u * Y.inclX (1, a)` for some `a` in the level `S.sourceLevel`
-and some `u` in the unipotent subgroup `Y.unipotent` of the grading with `h.besselChar u = 1`.
-Rewritten from `exists_eq_unipotent_mul_inclX` into separate component formulas. -/
+and some `u` in the unipotent subgroup `Y.unipotent` of the grading with `h.besselChar u = 1`. -/
 noncomputable def principalLeviFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : Gf E 𝔰.κ :=
   (Y.leviPart ⟨(1, k), hk⟩).2
 
@@ -432,8 +428,7 @@ lemma principalLevelFactors_spec (h : S.Fits V l kw Y η fitScale fitChange) [S.
 `c = Y.genericConst`, `M = S.M`, `ϖ = S.deltaE`. Let `t` be a linear functional and `ψ` an algebraic
 form fixed by `S.sourceLevel`. Let `𝒲 = Y.sourceFn t (algFormRep kw 0 η ψ)`, built from the
 translate of `ψ` by `η`. Then `𝒲 (r * Y.besselProdEquiv (1, k)) = 𝒲 (r)` for `r` in `Y.besselGroup`
-and `k` in `Y.besselFin` lying in the principal level `S.stdPrincipalLevel`.
-Rewritten using `principalLevelFactors`. -/
+and `k` in `Y.besselFin` lying in the principal level `S.stdPrincipalLevel`. -/
 lemma sourceFn_mul_of_mem_stdPrincipalLevel [WeilData E] (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
     (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹)
     (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ)
@@ -575,8 +570,7 @@ lemma isCutoff_sum_classWeight (h : S.Fits V l kw Y η fitScale fitChange) [S.Is
         (hι.tsum_eq fun γ hγ ↦ (h_ne γ d hγ).2).symm
     _ = 1 := by simp only [h_term, tsum_classCutoff_realHomeomorph]
 
-/-- The Haar comparison for the real and finite factors, multiplied by the finite level volume.
-Rewritten from `New.Filling.Fits.exists_integral_besselMeasure_eq_sum`. -/
+/-- The Haar comparison for the real and finite factors, multiplied by the finite level volume. -/
 noncomputable def classIntegralFactor (_h : S.Fits V l kw Y η fitScale fitChange) : ℝ :=
   let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
   letI : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
@@ -675,8 +669,7 @@ noncomputable def besselPeriodFunctional (h : S.Fits V l kw Y η fitScale fitCha
   let volJ : ℝ := volume.real S.stdPrincipalLevel.carrier
   (volJ / h.classIntegralFactor : ℂ) • h.besselAverageFunctional a u
 
-/-- The Poincaré series represents the Bessel period from the supplied local averages.
-Rewritten from `New.Filling.Fits.exists_integral_poincareSeries_eq_period`. -/
+/-- The Poincaré series represents the Bessel period from the supplied local averages. -/
 theorem integral_poincareSeries_eq_period_of_average (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
     (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
     (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
@@ -787,8 +780,7 @@ lemma besselPeriodAverage_spec (v : D.Φ) (y : D.shape.G₁) :
   exact ⟨integrable_besselIntegrand (D.besselAveragePoint v) h_cont
     (D.besselValueVector_norm v) (D.besselParameter_gap v) y, rfl⟩
 
-/-- The tuple of local Bessel points expressed in the real coordinates of the graded space.
-Rewritten from `New.Data.exists_poincareAt_eq_poincareMap_comp`. -/
+/-- The tuple of local Bessel points expressed in the real coordinates of the graded space. -/
 def besselPoint : GInf D.E (D.signsY 0) := D.filling_fits.realHomeomorph.symm D.besselAveragePoint
 
 /-- The functional of the normalized Bessel period. -/
@@ -838,7 +830,7 @@ theorem poincareAt_besselPoint_besselForm :
 /-- The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a
 source form to the form on `Y₀` that represents its Bessel period, which for this choice is the
 Poincaré series of the Bessel function. -/
-def poincare : D.SourceForm →ₗ[ℂ] D.principalForms (D.spaceY 0) :=
+def poincare : D.SourceForm →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
   D.poincareAt D.besselPoint D.besselForm
 
 /-- The Poincaré map sends a source form `φ` to the Poincaré series of the Bessel function with the

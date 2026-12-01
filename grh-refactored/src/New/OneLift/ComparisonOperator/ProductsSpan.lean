@@ -9,7 +9,7 @@ public import New.OneLift.ComparisonOperator.ThreeExchanges
 
 For admissible data D (`New.Data`) and 1 ≤ j ≤ m, let 𝖥_i = `New.Data.choiceFn j i` be the functions
 on the unitary group of W_j = `New.Data.spaceW j`, one for each choice i, and let θ° be the theta
-kernel of (W_j, V°). A good form (`New.Data.goodForms`) is a form of principal level at the chosen
+kernel of (W_j, V°). A good form (`New.Data.GoodForm`) is a form of principal level at the chosen
 places in the image of the idempotent `New.Data.e₀`. We show that a good form y on W_j with
 ∫ y(g) 𝖥_i(g) θ°(g, ·) dg = 0 for all i is zero.
 
@@ -113,8 +113,7 @@ the operator norm `maxOpNorm h`, and `c_Q = polyMatrixCoeff s s' γ e Q` for the
 of the real Weil representation at the Fock vector of `Q`. If `λ₁(g) λ₁(g') ≥ b ^ (-13)`, then for
 some function `Ψ` on matrices modulo `ϖ²` the theta kernel `modKernel` with data `Ψ`, `Q` at
 `(g h, g' h')` differs from `c_Q(h, h')` by at most
-`b ^ (-20 n_*) (|h| |h'|) ^ (6 n_*) |c_Q(1, 1)|`, for all real points `h`, `h'`.
-Rewritten from `exists_datum_norm_modKernel_sub_polyMatrixCoeff_le` for the explicit averaged kernel datum. -/
+`b ^ (-20 n_*) (|h| |h'|) ^ (6 n_*) |c_Q(1, 1)|`, for all real points `h`, `h'`. -/
 theorem averagedKernelDatum_error_le {n n' : Type} [Fintype n] [DecidableEq n]
     [Fintype n'] [DecidableEq n'] [Nonempty n] [Nonempty n'] {s : n → ℤˣ} {s' : n' → ℤˣ}
     (V : Space D.E n s) (V' : Space D.E n' s') (h_rank : card n ≤ D.t) (h_rank' : card n' ≤ D.t)
@@ -225,15 +224,15 @@ lemma polyMatrixCoeff_paddedMinorProd_ne_zero_and_bounded (γ e : D.Φ → ℤ) 
 `b = D.b` is the large scale of the data. Its variables are indexed by an infinite place, a basis
 vector of `W_j` (`D.RowIndex`) or of its padding (`PadIndex j`), and a basis vector of the space of
 signature `(2 m, m)` (`D.CarrierIndex`).
-Rewritten from `exists_eval_smul_paddedMinorProd`: sum the degrees at each place. -/
+The exponent at each place is the sum of the minor degrees there. -/
 noncomputable def paddedMinorLocalDegree (w : D.Φ) : ℕ :=
   ∑ h : Fin (D.posRank j), 2 * D.m * (untwistedDescentPair j).colsPlus w h +
     D.m * (card (DetIndex j w) + card (FirstFactorIndex j) + D.m)
 
-/-- Total degree in `exists_eval_smul_paddedMinorProd`, rewritten as a sum. -/
+/-- The total degree is the sum of the local minor degrees. -/
 noncomputable def paddedMinorDegree : ℕ := ∑ w, paddedMinorLocalDegree j w
 
-/-- Homogeneity and the bound of `exists_eval_smul_paddedMinorProd` for the explicit degree. -/
+/-- The product of padded minors is homogeneous of the specified bounded degree. -/
 lemma paddedMinorDegree_spec :
     paddedMinorDegree j ≤ D.b * √D.b ∧
     ∀ (r : ℝ) (y : D.Φ × (D.RowIndex ⊕ PadIndex j) × D.CarrierIndex → ℂ),
@@ -613,7 +612,7 @@ least `(5 b ^ 24) ^ (-1 / 2)`, some combination `F` of the `choiceFn j i` has `|
 b ^ (-19 n_*) |F₀ 1| |h| ^ (6 n_*)` for all real `h`. Here `|h| = maxOpNorm h`, `b = D.b` is the
 large scale of the data, and `n_* = nStar D = 2 f t ^ 3`, with `f` the number of infinite places and
 `t = 5 r`.
-Rewritten using `paddedMinorDegree`. -/
+The proof uses `paddedMinorDegree`. -/
 theorem exists_choiceFn_approx : ∃ (F₀ : GInf D.E (D.signsW j) → ℂ) (C : ℝ),
     F₀ 1 ≠ 0 ∧
     (∀ h : GInf D.E (D.signsW j), ‖F₀ h‖ ≤ C) ∧
@@ -753,13 +752,13 @@ doubled parameter `paramW`, fixed by the principal congruence subgroup at the ch
 the level primes, and in the image of the idempotent `e₀` of the group algebra of the finite groups
 `GL_r` over their residue fields. Then for every adelic `g` the function `h ↦ conj F(g h)` on the
 real group is holomorphic (`IsAdelicHol`). -/
-lemma isAdelicHol_star_goodForms (F : D.goodForms (D.spaceW j)) :
+lemma isAdelicHol_star_goodForm (F : D.GoodForm (D.spaceW j)) :
     IsAdelicHol (orderW j) (conjHolomorphicWeight j) fun g : New.G D.E (D.signsW j) ↦
       star ((F : New.G D.E (D.signsW j) → ℂ) g) := by
   -- The lift `L` is injective, so its adjoint composed with it is injective, hence onto in finite
   -- dimension: `F` is a descent.
-  let L : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.descentPair .one j).FormV := D.singleLift .one j
-  obtain ⟨y, lift⟩ : ∃ y : D.principalForms (D.spaceW j), L.adjoint (L y) = F.val :=
+  let L : D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair .one j).FormV := D.singleLift .one j
+  obtain ⟨y, lift⟩ : ∃ y : D.PrincipalForm (D.spaceW j), L.adjoint (L y) = F.val :=
     (L.adjoint ∘ₗ L).surjective_of_injective
       ((LinearMap.adjoint_comp_self_injective_iff L).mpr (D.singleLift_injective .one)) F.val
   have h_descent :
@@ -796,7 +795,7 @@ rational points (`quotMeasure`), vanish for all `i` and `ζ`, and that the quoti
 `m_u° = holMinorsPi _ u°` is integrable, where `u° = kernelWeight j` is the weight of that kernel on
 `W_j`. Then the integral of `F(g h) (∑ c_i F_i(g h)) m_u°(h)` over the real points `h` is zero for
 every adelic `g`. -/
-lemma integral_mul_sum_choiceFn_eq_zero (F : D.goodForms (D.spaceW j))
+lemma integral_mul_sum_choiceFn_eq_zero (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
       ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * choiceFn j i g *
@@ -873,7 +872,7 @@ choices `i` of kernel data; the integral is over the adelic group modulo its rat
 `(W_j, V°)` with a form `ζ` on `V°`. Such a form assigns to each class at level `ϖ²` a vector of the
 Weyl module, in the basis `WeylIndexFamily` indexed by the infinite places `D.Φ`, of the diagrams
 whose column counts `colsMinus` belong to the data `untwistedDescentPair j` of the `j`-th lift. -/
-theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spaceW j))
+theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
       ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * choiceFn j i g *
@@ -891,7 +890,7 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spac
   have F_level : star (F : New.G D.E (D.signsW j) → ℂ) ∈
       rapidOfLevel (D.spaceW j) (D.M * sqrtNegDInE P D.towerExp) :=
     star_mem_rapidOfLevel
-      (goodForms_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
+      (goodForm_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
   have gap_one (τ : D.Φ) : HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) 1 := fun a b ha hb ↦
     by
     have h_one : 1 ≤ 300 * nStar D := by linarith [D.nStar_pos]
@@ -901,14 +900,14 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spac
     hg.le_firstMinimum _ _ isPosFirstOrder_orderW gap_one (abs_conjHolomorphicWeight_le j)
       D.le_of_hasLogBound D.le_of_hasLogBound (by simp [star_sqrtNegDInE])
       (by simpa [NeZero.pos] using D.le_of_hasLogBound) F_level.1.1.rat_mul
-      (apply_mul_of_mem_rapidOfLevel F_level) (isAdelicHol_star_goodForms F)
+      (apply_mul_of_mem_rapidOfLevel F_level) (isAdelicHol_star_goodForm F)
   obtain ⟨g, g_peak⟩ := exists_isPeak_of_mem_rapidOfLevel F_level F_ne
   have F₀_small : ‖F₀ 1‖ ≤
       (4 * D.b ^ nStar D + 1) * (2 * (D.b ^ (19 * nStar D))⁻¹ * ‖F₀ 1‖) := by
     refine norm_apply_one_le_of_forall_isPeak h_rank isPosFirstOrder_orderW
       (isKDominant_conjHolomorphicWeight j)
       (isKDominant_kernelWeight j) (hasHolGap_conjHolomorphicWeight j) (hasHolGap_kernelWeight j)
-      (abs_conjHolomorphicWeight_le j) F.1.1.2.continuous.star (isAdelicHol_star_goodForms F) g_peak
+      (abs_conjHolomorphicWeight_le j) F.1.1.2.continuous.star (isAdelicHol_star_goodForm F) g_peak
         F₀_le
       fun x hx ↦ ?_
     obtain ⟨c, close⟩ := near x (peak_min hx)

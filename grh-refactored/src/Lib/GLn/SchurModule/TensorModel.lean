@@ -1,7 +1,7 @@
 module
 
 public import Lib.GLn.SchurModule.SchurMatrix
-public import Lib.General.LinearAlgebra.MinorProducts
+public import Lib.General.MatrixMinors.MinorProducts
 
 /-!
 # The Weyl module inside the tensors of its diagram
@@ -266,14 +266,12 @@ lemma span_fillingPoly :
     rw [h_expand]
     exact Submodule.sum_mem _ fun T _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨T, rfl⟩)
 
-/-- Express each basis tableau using the minors on increasing row sequences.
-Rewritten from `New.exists_fillingMatrix_leftInverse`. -/
+/-- Express each basis tableau using the minors on increasing row sequences. -/
 noncomputable def fillingMatrixLeftInverse : Matrix (WeylIndexFamily n κ) (ColumnFilling n κ) ℤ :=
   of fun i T ↦ ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
     ((1 : Matrix (n τ) (n τ) ℤ).submatrix ((i τ).val h j) (fillingRows T τ h j)).det
 
-/-- The row expansions split the embedding of the integral Weyl module into tensors.
-Rewritten from `New.exists_fillingMatrix_leftInverse`. -/
+/-- The row expansions split the embedding of the integral Weyl module into tensors. -/
 lemma fillingMatrixLeftInverse_spec :
     fillingMatrixLeftInverse (n := n) (κ := κ) * fillingMatrix n κ = 1 := by
   let Q := fillingMatrixLeftInverse (n := n) (κ := κ)

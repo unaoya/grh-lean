@@ -40,8 +40,7 @@ section GramSchmidt
 
 open Matrix InnerProductSpace
 
-/-- Apply ordered Gram–Schmidt to the columns of an injective matrix.
-Rewritten from `New.exists_orthonormal_mul`. -/
+/-- Apply ordered Gram–Schmidt to the columns of an injective matrix. -/
 noncomputable def New.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintype k]
     [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
     (hX : Function.Injective X.toEuclideanLin) : Matrix k k ℂ :=
@@ -222,8 +221,7 @@ section HermitianRepresentsOne
 
 open Matrix ComplexOrder
 
-/-- Rescale a supplied vector by the inverse square root of its real form value.
-Rewritten from `New.exists_mem_dotProduct_mulVec_eq_one`. -/
+/-- Rescale a supplied vector by the inverse square root of its real form value. -/
 noncomputable def New.normalizeHermitianVector {m : Type*} [Fintype m]
     (β : Matrix m m ℂ) (v : m → ℂ) : m → ℂ :=
   ((√((star v ⬝ᵥ β *ᵥ v).re))⁻¹ : ℂ) • v

@@ -345,10 +345,10 @@ character `Ξ` as label at `w` and `Ξ'` is a lift of `Ξ` (`New.Lift ℕ`), the
 (nonzero, with polynomials `P` at the places of `E'`) over `E'` of weight `κ.baseChange` is a weak
 base change of `f` off `w` and `w̄`, with label `Ξ'` at `u`. -/
 lemma exists_baseChange_hasLabel [HasPrimitiveRoot5040 E'] {κ : Weight E}
-    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ)
+    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).AlgebraicForm κ)
     (hΞ : IsChar (Ξ.evalGL (n := n))) {Ξ' : Hall (ResField u)} (h_shintani : Lift ℕ Ξ Ξ')
     (h_label : HasLabel f hw Ξ.evalGL) :
-    ∃ f' ∈ (stdSpace E' n).forms κ.baseChange, ∃ P : FinPlace E' → Polynomial ℂ,
+    ∃ f' ∈ (stdSpace E' n).AlgebraicForm κ.baseChange, ∃ P : FinPlace E' → Polynomial ℂ,
       IsEigenform f' P ∧ IsWeakBaseChange μ {w} f f' ∧ HasLabel f' hu Ξ'.evalGL := by
   -- Transfer `f` along the matching functions of `isLocalMatching_shintani`. The label of `f` gives
   -- the non-zero trace that `exists_isWeakBaseChange_of_matching` asks for; the transfer lies in

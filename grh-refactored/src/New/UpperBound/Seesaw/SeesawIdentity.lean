@@ -77,7 +77,7 @@ twist `ϑ` is the restriction `restrictToFormY hM ψ` to `Y_m` of a form `ψ` on
 then `lowerChain ϑ f = restrictToYOfEq hM ψ`. Here `lowerChain` and `restrictToYOfEq` are the same
 two maps with values in algebraic forms in place of automorphic forms. -/
 lemma lowerChain_eq_of_lowerChainUpTo_eq (hM : D.m = M) {ϑ : D.TameChar}
-    {f : D.principalForms (D.spaceY 0)}
+    {f : D.PrincipalForm (D.spaceY 0)}
     {ψ : D.FormX M} (h_lift : lowerChainUpTo ϑ M f = restrictToFormY hM ψ) :
     lowerChain ϑ f = restrictToYOfEq hM ψ := by
   subst hM
@@ -475,7 +475,7 @@ lemma lowerChainCutScale_spec
     (hs : s = 2 * D.ϱ + 1 - (k + 1)) (a : (∀ i : ℕ, GInf D.E (D.signsY i)) → ℂ) :
     ∀ (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
       (_hβ : ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (β i))
-      (ϑ : D.TameChar) (φ : D.ramifiedSourceForms) (z : D.ConjFormY (k + 1))
+      (ϑ : D.TameChar) (φ : D.RamifiedSourceForm) (z : D.ConjFormY (k + 1))
       (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℂ)
       (_h_period : ∀ (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i)),
         y 0 ∈ D.chosenLevel → y (2 * D.ϱ + 2) = 1 →
@@ -611,7 +611,7 @@ restriction to `Y_m` of the image of `φ` under the chain of lifts `X_0 → ⋯ 
 tensor of finite data `seesawDatum ϑ`. -/
 lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) :
-    ∃ c₀ : ℂ, ∀ (ϑ : D.TameChar) (φ : D.ramifiedSourceForms),
+    ∃ c₀ : ℂ, ∀ (ϑ : D.TameChar) (φ : D.RamifiedSourceForm),
       lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
         c₀ • restrictToFormY D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (seesawDatum ϑ)) := by
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
@@ -699,11 +699,11 @@ Rewritten from `New.Data.seesaw_identity`. -/
 theorem seesaw_identity_atCutScale {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0))
     (c₀ : ℂ)
-    (h_chain : ∀ (ϑ : D.TameChar) (φ : D.ramifiedSourceForms),
+    (h_chain : ∀ (ϑ : D.TameChar) (φ : D.RamifiedSourceForm),
       lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
         c₀ • restrictToFormY D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (seesawDatum ϑ))) :
     ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
-      ∀ φ : D.ramifiedSourceForms,
+      ∀ φ : D.RamifiedSourceForm,
         lowerChain ϑ (D.poincareAt g t φ) =
           (↑(D.seesawDatumNormalization c₀)⁻¹ : ℂ) • compositeLift ϑ Ψ φ := by
   have h_admissibleComb := D.gluedVacuumScale_seesawDatum_spec
@@ -713,7 +713,7 @@ theorem seesaw_identity_atCutScale {P : Parameters} {D : Data P}
   let u := D.seesawDatumNormalization c₀
   intro ϑ
   change ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
-    ∀ φ : D.ramifiedSourceForms,
+    ∀ φ : D.RamifiedSourceForm,
       lowerChain ϑ (D.poincareAt g t φ) = (↑u⁻¹ : ℂ) • compositeLift ϑ Ψ φ
   have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
       ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCount ^ (2 * D.m) : ℕ) * D.residueMatrixCount ^
@@ -757,7 +757,7 @@ Rewritten using the restriction of translations to the primes dividing the modul
 theorem seesaw_identity {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
     ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
-      ∀ φ : D.ramifiedSourceForms,
+      ∀ φ : D.RamifiedSourceForm,
         lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by
   obtain ⟨c₀, h_chain⟩ := exists_lowerChainUpTo_poincareAt_eq t g
   exact ⟨(D.seesawDatumNormalization c₀)⁻¹, seesaw_identity_atCutScale t g c₀ h_chain⟩

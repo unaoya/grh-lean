@@ -70,13 +70,11 @@ def IsTameGeneratorFor (A : ClosurePlace) (γ : G) : Prop :=
     m • y = ↑(DiscreteUnits.ofBase G Ω (Additive.ofMul π)) ∧
     unitsRep γ y - y = (rootPowHom Ω m).1 1
 
-/-- Rotate a supplied root by the fixed primitive root of unity.
-Rewritten from `New.exists_isTameGeneratorFor`. -/
+/-- Rotate a supplied root by the fixed primitive root of unity. -/
 noncomputable def tameRotatedRoot (m : ℕ) [NeZero m] (y : DiscreteUnits Ω) : DiscreteUnits Ω :=
   (rootPowHom Ω m).val 1 + y
 
-/-- An inertia element realizing this rotation is a tame generator.
-Rewritten from `New.exists_isTameGeneratorFor`. -/
+/-- An inertia element realizing this rotation is a tame generator. -/
 lemma IsTameGeneratorFor.of_rotatedRoot {γ : G} (hγ : γ ∈ inertiaGroup G B)
     {π : Kˣ} {y : DiscreteUnits Ω} (hπ : IsUniformiser B π.val)
     (hy : m • y = ↑(DiscreteUnits.ofBase G Ω (Additive.ofMul π)))

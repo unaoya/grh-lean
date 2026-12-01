@@ -32,8 +32,7 @@ General linear algebra over a discrete valuation ring (elementary divisors).
 
 open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap
 
-/-- Assemble the block rows from lifts of matrix units and the supplied relations.
-Rewritten from `New.Selmer.exists_rows_addVal_det_le`. -/
+/-- Assemble the block rows from lifts of matrix units and the supplied relations. -/
 def New.Selmer.blockRowsOfLifts {O ι A d : Type} [CommRing O] [Ring A]
     [Fintype d] [DecidableEq d] (E : Matrix d d O → A) (t : ι → d → ι → A) :
     Matrix ι ι A :=
@@ -146,8 +145,7 @@ lemma exists_divQuot_eq {a : O} (ha : a ≠ 0) {y : DivisibleQuot O} (hy : a •
   exact ⟨Ideal.Quotient.mk _ s, by simp [divQuot_mk, Algebra.smul_def, hs, ha, mul_comm _ r]⟩
 
 omit [DVR O] in
-/-- The supplied denominator of a fraction annihilates its class modulo the integral ring.
-Rewritten from `New.Selmer.exists_smul_eq_zero_divisibleQuot`. -/
+/-- The supplied denominator of a fraction annihilates its class modulo the integral ring. -/
 lemma denominator_smul_fractionQuotient (s : O) (d : nonZeroDivisors O) :
     (d : O) • (Submodule.Quotient.mk (IsLocalization.mk' (FractionRing O) s d) : DivisibleQuot O) = 0 := by
   rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, mem_one]
@@ -187,8 +185,7 @@ lemma addVal_le_length_torsionBy {X : Type} [AddCommGroup X] [Module O X] {a : O
     (LinearMap.ker_eq_bot.1 ((Ideal.span {a}).ker_liftQ_eq_bot' mulW h_ker))
 
 omit [DVR O] in
-/-- The uniformizer power used to bound a divisible quotient by its finite length.
-Rewritten from `New.Selmer.exists_rows_addVal_det_le_of_divisible`. -/
+/-- The uniformizer power used to bound a divisible quotient by its finite length. -/
 def divisibleLengthModulus (ϖ : O) (b : ℕ) : O := ϖ ^ (b + 1)
 
 /-- With a supplied uniformizer, the length comparison uses a specified quotient modulus. -/

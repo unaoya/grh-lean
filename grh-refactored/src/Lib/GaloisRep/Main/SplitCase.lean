@@ -478,7 +478,7 @@ private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a 
     {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
     (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)
     {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
-    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}
+    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).AlgebraicForm μ}
     (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}
     (hQ : IsSphericalOff U g.val Q) :
     ∃ r : GalRep ℓ E (Fin a),
@@ -518,7 +518,7 @@ private lemma New.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} 
     {s : Set.Ioi (0 : ℝ) → ℕ} {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
     {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}
     (apx : IsApproximatingMonoid s t N) {κ : Weight E}
-    {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ} (hf : f ∈ (stdSpace E (Fin a)).forms κ)
+    {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ} (hf : f ∈ (stdSpace E (Fin a)).AlgebraicForm κ)
     {P : FinPlace E → ℂ[X]} (h_eig : IsEigenform f P)
     {r : (Σ η : Set.Ioi (0 : ℝ), Fin (s η)) → GalRep ℓ E (Fin a)}
     {Q : (Σ η : Set.Ioi (0 : ℝ), Fin (s η)) → FinPlace E → ℂ[X]}

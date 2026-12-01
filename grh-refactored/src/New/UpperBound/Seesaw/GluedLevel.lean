@@ -1,6 +1,5 @@
 module
 
-public import New.Spanning.Unfolding.Climbing
 public import New.UpperBound.Objects.AdmissibleCombinations
 public import New.UpperBound.Seesaw.IntegralMatrixScaling
 

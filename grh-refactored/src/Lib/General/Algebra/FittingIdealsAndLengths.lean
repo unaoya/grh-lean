@@ -359,14 +359,12 @@ lemma OddPart.length_le_of_detecting_points {n : m → ℕ} {q : m → Γ} {Z : 
     _ ≤ addVal O D.det := length_ker_le_addVal_det D p
     _ = addVal O (∏ i, n i : ℕ) := by simp [D]
 
-/-- The matrix whose rows are the supplied lattice basis coordinates.
-Rewritten from `New.exists_matrix_addVal_det_le_length`. -/
+/-- The matrix whose rows are the supplied lattice basis coordinates. -/
 noncomputable def fittingRows (L : Submodule O (n → O)) (b : (n → O) ≃ₗ[O] L) :
     Matrix n n O :=
   (L.subtype ∘ₗ b.toLinearMap).toMatrix'ᵀ
 
-/-- The dual submodule obtained from the coordinates of multiplication by `a`.
-Rewritten from `New.exists_matrix_addVal_det_le_length`. -/
+/-- The dual submodule obtained from the coordinates of multiplication by `a`. -/
 noncomputable def fittingDual (L : Submodule O (n → O)) (a : O)
     (h_smul : ∀ v : n → O, a • v ∈ L) (b : (n → O) ≃ₗ[O] L) :
     Submodule O (n → QuotSpan a) :=
@@ -637,8 +635,7 @@ lemma fittingIdeal.mul_mem_of_smul_mem {r : R} {v : ι → R} (h_smul : r • v 
   exact Ideal.mul_mem_left _ _
     (mul_det_mem_fittingIdeal h_smul fun i ↦ hc i (Fintype.mem_piFinset.1 hs i))
 
-/-- Adjoin to `N` the span of the vectors indexed by `I`.
-Rewritten from `New.Selmer.fittingIdeal.exists_ge_mul_prod_mem`. -/
+/-- Adjoin to `N` the span of the vectors indexed by `I`. -/
 def fittingIdeal.adjoinSpan {J : Type*} (N : Submodule R (ι → R)) (I : Finset J) (v : J → ι → R) :
     Submodule R (ι → R) :=
   N ⊔ Submodule.span R (v '' (I : Set J))
@@ -736,8 +733,7 @@ lemma mem_of_forall_form_eq_zero [Fintype n] (hp : p ≠ 0) (hN : ∀ v : n → 
   exact congrFun (h_kill Ψ hΨ) ()
 
 open scoped Classical in
-/-- The exponent before the first power whose image lies in the submodule.
-Rewritten from `New.Selmer.exists_pow_smul_notMem_and_succ_mem`. -/
+/-- The exponent before the first power whose image lies in the submodule. -/
 noncomputable def beforeFirstPowerIn (Φ : (n → O) →ₗ[O] ι → R)
     (N : Submodule R (ι → R)) (ϖ : O) (v : n → O) {m : ℕ} (hm : Φ (ϖ ^ m • v) ∈ N) : ℕ :=
   Nat.find (show ∃ k, Φ (ϖ ^ k • v) ∈ N from ⟨m, hm⟩) - 1
@@ -805,8 +801,7 @@ lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] 
     _ = 0 := hΨ' h_mem
 
 omit [DVR O] in
-/-- Adjoin the images of the vectors killed by every form with values in the prescribed module.
-Rewritten from `New.Selmer.fittingIdeal.exists_addVal_le_relLength`. -/
+/-- Adjoin the images of the vectors killed by every form with values in the prescribed module. -/
 def fittingIdeal.relativeClosure (V : Submodule O (G → Unit → QuotSpan p)) :
     Submodule R (ι → R) :=
   N ⊔ span R (Φ '' {v | ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0})

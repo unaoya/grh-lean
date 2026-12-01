@@ -256,7 +256,7 @@ omit [NumberField E] [DecidableEq a] [DecidableEq p] in
 /-- At each place, `frameTorus E e z` has determinant `z⁻¹ ^ (2 * card p + card a)`. -/
 lemma det_frameTorus (z : Circle) (τ : InfinitePlace E) :
     (frameTorus E e z τ : Matrix m m ℂ).det = ((z⁻¹ : Circle) : ℂ) ^ (2 * card p + card a) := by
-  simp [frameTorus, diagTorus, reindex_equiv e, pow_add, pow_mul]
+  simp [frameTorus, reindex_equiv e, pow_add, pow_mul]
 
 omit [NumberField E] [Fintype m] in
 /-- For the standard frame `(1 0)`, the stacked determinant at `τ` is the minor of the variables in
@@ -304,7 +304,7 @@ lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
       realPairWeil weilWeight 0 (posBlockEmb σW (frameTorus E e z), fun _ ↦ diagTorus 1 (const a z⁻¹)) y
   obtain rfl : Ω = orbit y := by
     funext z
-    simp [hΩ, orbit, diagTorus, pow_mul, prod_pow_eq_pow_sum]
+    simp [hΩ, orbit, pow_mul, prod_pow_eq_pow_sum]
   let cols : a → n := σW ∘ inl ∘ e ∘ inr
   let mean (y : PairFock E (blockSigns σW) 1)
       (ℓ : {ℓ : PairFock E (blockSigns σW) 1 →L[ℂ] ℂ //
@@ -335,7 +335,7 @@ lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
       ↓coe_inv_posBlockEmb, ↓posBlockEmb_mem_blockDiagAlg, ↓principalMinor_posBlockEmb_eq_det,
       ↓principalMinor_posBlockEmb_eq_one, ↓realPairWeil_polyVector, ↓prod_pair,
       ↓Nat.card_eq_fintype_card, ↓val_posBlockEmb_apply_coe, ↓prod_ne_zero_iff,
-      GeneralLinearGroup.det_ne_zero]
+      GeneralLinearGroup.det_ne_zero, -diagTorus_val]
     -- The scalars cancel; it remains to compare the substitutions variable by variable.
     congr
     simp [cols, frameTorus, extend, reindex_equiv σW, reindex_equiv e, inv_diagonal, Ring.inverse,
@@ -365,21 +365,18 @@ lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
   simpa [mean_eq, η, stackedDet_standardFrame, stackedDetProd, det_apply', evalCols, cols,
     ↓variableMinor] using h_average.symm
 
-/-- The matrix obtained by eliminating the fixed rows of a stacked determinant.
-Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
+/-- The matrix obtained by eliminating the fixed rows of a stacked determinant. -/
 def evalStackedDetMatrix (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : m → p → ℂ :=
   of.symm (detFromColsLeftFactor e.symm (fun i k ↦ x (τ, k, i)) rows cols)ᵀ
 
-/-- The scalar obtained by eliminating the fixed rows of a stacked determinant.
-Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
+/-- The scalar obtained by eliminating the fixed rows of a stacked determinant. -/
 def evalStackedDetScalar (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : ℂ :=
   detFromColsScalarFactor e.symm (fun i k ↦ x (τ, k, i)) rows cols
 
 omit [NumberField E] in
-/-- Evaluation of a stacked determinant in terms of the computed matrix and scalar.
-Rewritten from `New.Rows.exists_eval_stackedDet_eq`. -/
+/-- Evaluation of a stacked determinant in terms of the computed matrix and scalar. -/
 lemma evalStackedDetFactors_spec (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) (ξ : Matrix p m ℂ) :
@@ -444,8 +441,7 @@ lemma exists_stackedDetProd_eq_sum_unitary (f : p ⊕ l ≃ b) (σW : m ⊕ l �
 
 /-- The determinant polynomial `signedBlockDeterminantPoly` with every archimedean row matrix equal to the
 coordinate frame `standardFrame e`. Each positive-block factor selects the rows of that frame;
-the negative-block determinant retains the exponent of `signedBlockDeterminantPoly`.
-Rewritten from `exists_mul_apply_eq_apply_matchedPoly`. -/
+the negative-block determinant retains the exponent of `signedBlockDeterminantPoly`. -/
 noncomputable def standardFrameDeterminantPoly (f : p ⊕ l ≃ b) (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
     {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)] :
     MvPolynomial (InfinitePlace E × n × b) ℂ :=
@@ -462,7 +458,8 @@ noncomputable def standardDeterminantCircleOrbit (σW : m ⊕ l ≃ n) (e : p �
     realPairWeil weilWeight 0 (posBlockEmb σW (frameTorus E e z),
       fun _ : InfinitePlace E ↦ diagTorus 1 (const a z⁻¹)) v
 
-/-- Specification of the expression from `exists_mul_apply_eq_apply_matchedPoly`. -/
+/-- The circle mean and the evaluation on matching polynomials give the same determinant
+coefficient. -/
 lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
     {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)] {weilWeight : InfinitePlace E → ℤ}
     (hγ : weilWeight = fun τ : InfinitePlace E ↦ (Fintype.card l - Fintype.card (ι τ) : ℤ))
@@ -581,8 +578,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n m a b p l : Type}
   [Fintype p] [DecidableEq p] [Fintype l] [DecidableEq l]
 
 /-- The theta functional for a modulus datum is the lift functional of the constant function
-composed with tensoring against the finite datum.
-Rewritten from `exists_clm_eq_thetaIntegral_modDatum`. -/
+composed with tensoring against the finite datum. -/
 noncomputable def modDatumThetaFunctional {s : n → ℤˣ} (S : Space E n s) (α β : AutChar E)
     {𝔪 : Modulus E} (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (g : G E s) :
     PairFock E s (1 : a → ℤˣ) →L[ℂ] ℂ :=
@@ -590,15 +586,14 @@ noncomputable def modDatumThetaFunctional {s : n → ℤˣ} (S : Space E n s) (�
   let φ := schrodingerOp (S.hom V) 𝔪.places (𝔪.liftFn (Φ ∘ vecToMatrix)) (vacElem _)
   (pairThetaKer S V α β).swap.liftFunctional (fun _ ↦ 1) g ∘L (integrated (S.hom V)).flip φ
 
-/-- Evaluating on the real datum gives the theta integral over the definite group.
-Rewritten from `exists_clm_eq_thetaIntegral_modDatum`. -/
+/-- Evaluating on the real datum gives the theta integral over the definite group. -/
 lemma modDatumThetaFunctional_apply {s : n → ℤˣ} (S : Space E n s) (α β : AutChar E)
     {𝔪 : Modulus E} (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (g : G E s)
     (w : PairFock E s (1 : a → ℤˣ)) :
     modDatumThetaFunctional S α β Φ g w =
       thetaIntegral S (stdSpace E a) α β (modDatum S (stdSpace E a) 𝔪 Φ w) g := by
-  have h_one : (fun _ : G E (1 : a → ℤˣ) ↦ (1 : ℂ)) ∈ (stdSpace E a).rapidFunctions :=
-    (isAutomorphic_const _ 1).mem_rapidFunctions fun _ _ ↦ rfl
+  have h_one : (fun _ : G E (1 : a → ℤˣ) ↦ (1 : ℂ)) ∈ (stdSpace E a).RapidAutomorphicForm :=
+    (isAutomorphic_const _ 1).mem_rapidAutomorphicForm fun _ _ ↦ rfl
   simp [modDatumThetaFunctional, ← (pairThetaKer S (stdSpace E a) α β).swap.liftFunctional_apply h_one,
     lift, thetaIntegral, modDatum, pairTheta]
 
@@ -606,8 +601,7 @@ omit [Fintype a] [DecidableEq a] in
 /-- Let `𝔪` not be the unit ideal, and let `Φ`, `Ψ` be matched functions for `χ` (`AreMatched`). Fix
 `g` in `G E t`. Integrate over the quotient of `G E s` by the rational points of `S`
 (`quotMeasure`). The integrand is the theta kernel `modKernel` of `(S, T)` at `(x, g)`, twisted by
-`α`, `β`, with data `Ψ`, `Q`. The integral is a linear form `ℓ` in the polynomial `Q`.
-Rewritten from `exists_linearMap_eq_integral_modKernel` to give the value explicitly. -/
+`α`, `β`, with data `Ψ`, `Q`. The integral is a linear form `ℓ` in the polynomial `Q`. -/
 noncomputable def modKernelIntegralForm {s : b → ℤˣ} {t : n → ℤˣ} (S : Space E b s)
     (T : Space E n t) (α β : AutChar E) {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {σ : b ⊕ a ≃ n}
     {χ : MulChar 𝔪.ResidueRing ℂ} {Φ : Matrix a n 𝔪.ResidueRing → ℂ}
@@ -624,7 +618,7 @@ noncomputable def modKernelIntegralForm {s : b → ℤˣ} {t : n → ℤˣ} (S :
     map_smul' c Q := by simp [integral_const_mul] }
 
 omit [Fintype a] [DecidableEq a] in
-/-- Specification of the expression from `exists_linearMap_eq_integral_modKernel`. -/
+/-- The functional on polynomials is integration against the kernel for the matched datum. -/
 lemma modKernelIntegralForm_spec {s : b → ℤˣ} {t : n → ℤˣ} (S : Space E b s)
     (T : Space E n t) (α β : AutChar E) {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {σ : b ⊕ a ≃ n}
     {χ : MulChar 𝔪.ResidueRing ℂ} {Φ : Matrix a n 𝔪.ResidueRing → ℂ}
@@ -702,8 +696,7 @@ the variables `a × m`, and `signedBlockDeterminantPoly f σW η` the product of
 the block of `n × b` variables with both signs `+1`, and of powers of the determinants of the blocks
 with both signs `-1`. The class sum `stdClassSum` runs over the double cosets of the finite points
 of `U(I_a)` by the rational points and the integral points `stdLevel E a`, each weighted by the
-inverse of its number of automorphisms.
-Rewritten from `exists_stdClassSum_eq_of_exchange` for `standardFrameDeterminantPoly`. -/
+inverse of its number of automorphisms. -/
 lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b (blockSigns f))
     (σ : b ⊕ a ≃ n) (e : p ⊕ a ≃ m) (σW : m ⊕ l ≃ n) (W : Space E n (blockSigns σW))
     (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] [Nonempty a] :
@@ -779,7 +772,7 @@ The equivalences `σW` and `f` identify the positive and negative blocks of `W` 
 The index `ι τ` counts the determinants at the place `τ`. The standard characters are
 `υ ^ l` on `W` and `V'`, and `1` on `I_a`, with `υ = upsilonU1`.
 
-The normalization multiplier `K` is positive. The comparison `c'` may be zero. It scales the
+The normalization multiplier `K` is positive. The comparison `κ` may be zero. It scales the
 determinant-polynomial Fock vector to the circle mean of the real exchange datum when tested against
 the invariant functionals using the displayed circle average. Every character `α` of weight
 `-card (ι τ)` that is tamely ramified exactly at the places of `𝔪 ≠ 1`, with character `χ` of the
@@ -789,11 +782,11 @@ residue ring, has a number `c` with (a) and (b). (a) `c ≠ 0` and `‖c‖² = 
 product at `z` of the base change of `ν` outside the places `S` of `𝔪` and their conjugates.
 (b) For all matrices `η`, all `g` and all matched functions `Φ`, `Ψ` for `χ⁻¹` (`AreMatched`: for
 invertible `k` modulo `𝔪` they vanish off the rows `a` of `k⁻¹` and the columns `b` of `k`
-respectively, with `Φ = χ⁻¹ (det k) Ψ` there), the number `c'` times the class sum at the level
-`stdLevel E a` over finite points `h` of `U(I_a)` of `α (det h)` times the kernel of `(W, I_a)` with
-data `Φ`, `stackedDetProd e η` (read in the variables `a × n` through `σW`) equals `c α (det g)`
-times the integral over `x` in `U(V')` of `α (det x)⁻¹` times the kernel of `(V', W)` with data `Ψ`,
-`signedBlockDeterminantPoly f σW η`. The first polynomial is the product of the determinants of `η τ k` stacked over
+respectively, with `Φ = χ⁻¹ (det k) Ψ` there), set `rankCharacter = υ ^ l * α`.
+Then `κ` times the class sum at level `stdLevel E a` of the kernel of `(W, I_a)` with characters
+`rankCharacter`, `1` and data `Φ`, `stackedDetProd e η` (in the variables `a × n` through `σW`)
+equals `c` times the integral over `U(V')` of the kernel of `(V', W)` with characters
+`rankCharacter`, `rankCharacter` and data `Ψ`, `signedBlockDeterminantPoly f σW η`. The first polynomial is the product of the determinants of `η τ k` stacked over
 the `a × m` matrix of variables; the second is the product of the `det (η τ k * y_τ)`, for `y_τ` the
 `m × p` block of variables with positive signs, and of powers of the determinants of the `l × l`
 blocks with negative signs. -/
@@ -803,11 +796,11 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
     (hs₀ : card n = 2 * card l + 2 * s₀) (hs₀_pos : 1 ≤ s₀)
     (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] :
     ∃ K > (0 : ℝ),
-      ∃ (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (c' : ℂ), IsSchwartzVector v ∧
+      ∃ (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (κ : ℂ), IsSchwartzVector v ∧
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) 0 (1, u) w) = ℓ w) →
-        c' * ℓ (posFockVector σW
+        κ * ℓ (posFockVector σW
             (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)) =
           (2 * Real.pi)⁻¹ • ∫ θ : ℝ in 0..2 * Real.pi,
             ℓ (standardDeterminantCircleOrbit σW e ι (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) v (Circle.exp θ))) ∧
@@ -821,18 +814,15 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
         ∀ (η : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ) (g : G E (blockSigns σW))
           (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
             AreMatched ⊤ σ χ⁻¹ Φ Ψ →
-          c' * stdClassSum (stdLevel E a) (fun h : Gf E a ↦
-              α.val (detFin (1 : a → ℤˣ) h) *
-                modKernelStdSpace W (upsilonU1 ^ card l) 1 𝔪 Φ
-                  (renameRowsCols id (σW ∘ Sum.inl) (stackedDetProd e η)) g h) =
-            c * α.val g.det *
-              ∫ x : G E (blockSigns f),
-                (α.val x.det : ℂ)⁻¹ *
-                  modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 Ψ
-                    (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure := by
+          κ * stdClassSum (stdLevel E a) (fun h : Gf E a ↦
+              modKernelStdSpace W (upsilonU1 ^ card l * α) 1 𝔪 Φ
+                (renameRowsCols id (σW ∘ Sum.inl) (stackedDetProd e η)) g h) =
+            c * ∫ x : G E (blockSigns f),
+              modKernel V' W (upsilonU1 ^ card l * α) (upsilonU1 ^ card l * α) 𝔪 Ψ
+                (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure := by
   -- The exchange identity for the polynomial `Q₀` gives the positive scale, the real datum
   -- `v` and coefficient `c`. The class-sum lemma moves it to the products of determinants,
-  -- at the cost of the factor `c'`.
+  -- at the cost of the factor `κ`.
   classical
   have h_card : card n = card b + card a := by rw [← card_congr σ, card_sum]
   have h_neg : negCount (blockSigns σW) = card l := by simp [negCount]
@@ -843,8 +833,8 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
     exchange_identity W (stdSpace E a) V' σ (by simp [negCount]) hd
       (μ := fun τ : InfinitePlace E ↦ card (ι τ) + s₀) ⟨by omega, fun τ ↦ by omega⟩
       fun k : ℕ ↦ fockMoment_polyVector_ne_top k Q₀
-  obtain ⟨c', h_mean, hc'⟩ := h_transfer v
-  refine ⟨K, hK, v, c', hv, h_mean, fun {𝔪 α χ} hα ↦ ?_⟩
+  obtain ⟨κ, h_mean, h_transfer_eq⟩ := h_transfer v
+  refine ⟨K, hK, v, κ, hv, h_mean, fun {𝔪 α χ} hα ↦ ?_⟩
   set ν : AutChar E := α / upsilonU1 ^ s₀ with hν
   have h_tame_inv : IsTameFor 𝔪 ν⁻¹ (fun τ : InfinitePlace E ↦ card (ι τ) + s₀) χ⁻¹ := by
     rw [hν, inv_div, div_eq_inv_mul]
@@ -866,19 +856,7 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
       thetaIntegral W (stdSpace E a) rankCharacter 1 (modDatum W (stdSpace E a) 𝔪 Φ v) y =
         c * ∫ x : G E (blockSigns f), modKernel V' W rankCharacter rankCharacter 𝔪 Ψ Q₀ x y ∂V'.quotMeasure := by
     simpa only [h_rank, modKernel] using hc 1 rankCharacter h_split Φ Ψ h_matched y
-  -- Twisting the standard characters by `α` multiplies the kernels by values of `α`.
-  have h_left (Q : MvPolynomial (InfinitePlace E × a × n) ℂ) (h : Gf E a) :
-      α.val (detFin (1 : a → ℤˣ) h) * modKernelStdSpace W (upsilonU1 ^ card l) 1 𝔪 Φ Q g h =
-        modKernelStdSpace W rankCharacter 1 𝔪 Φ Q g h := by
-    simpa using (modKernel_twist W (stdSpace E a) (upsilonU1 ^ card l) 1 𝔪 α 1 Φ Q g (1, h)).symm
-  have h_right (Q : MvPolynomial (InfinitePlace E × n × b) ℂ) (x : G E (blockSigns f)) :
-      α.val g.det * ((α.val x.det : ℂ)⁻¹ *
-          modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 Ψ Q x g) =
-        modKernel V' W rankCharacter rankCharacter 𝔪 Ψ Q x g := by
-    rw [modKernel_twist, div_eq_mul_inv, mul_assoc]
-  rw [mul_assoc c, ← integral_const_mul]
-  simp only [h_left, h_right]
-  exact hc' h_tame h_matched c h_exchange η g
+  exact h_transfer_eq h_tame h_matched c h_exchange η g
 
 /-- Exchange a multiple of the class sum for `I_a` with the integral over `[U(V')]`.
 The ranks are `n = m + l = b + a`, `m = p + a`, `b = p + l`, `a = b + 2*gap`, and
@@ -895,7 +873,8 @@ Nw) ^ (gap ^ 2) * ∏_{1 ≤ z ≤ gap} |L^S(z, ν)| ^ 2`, with `L^S` the Euler 
 `ν` outside the places `S` of `𝔪` and their conjugates. (b) Let `η`, `β`, `g` be given and let `Φ`,
 `Ψ` be matched functions for `χ⁻¹` (`AreMatched`: for invertible `k` modulo `𝔪` they vanish off the
 rows `a` of `k⁻¹` and the columns `b` of `k` respectively, with `Φ = χ⁻¹ (det k) Ψ` there). Then `c`
-times the class sum over `U(I_a)` of the kernel of `(W, I_a)` with characters `α`, `β` and data `Φ`,
+(the comparison coefficient `κ` divided by the nonzero exchange coefficient) times the class sum
+over `U(I_a)` of the kernel of `(W, I_a)` with characters `α`, `β` and data `Φ`,
 `stackedDetProd e η` equals the integral over `U(V')` of the kernel of `(V', W)` with characters
 `α / β`, `α` and data `Ψ`, `signedBlockDeterminantPoly f σW η`. -/
 lemma exists_classSum_eq_thetaIntegral_up_to_scale {s : n → ℤˣ} (W : Space E n s) (f : p ⊕ l ≃ b)
@@ -918,14 +897,14 @@ lemma exists_classSum_eq_thetaIntegral_up_to_scale {s : n → ℤˣ} (W : Space 
                 h) =
             ∫ x : G E (blockSigns f),
               modKernel V' W (α / β) α 𝔪 Ψ (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure := by
-  -- Apply `exists_twistedClassSum_comparison` to `α₀ = α / υ ^ l` and divide by `c₀`;
-  -- both kernels differ from the standard ones by values of `α₀` and by `β (det g)⁻¹`.
+  -- Apply `exists_twistedClassSum_comparison` to `α₀ = α / υ ^ l`. The character `β`
+  -- multiplies both kernels by the same factor at `g`. Divide by the nonzero `c₀`.
   subst hj
   have h_card : card n = card b + card a := by rw [← card_congr σ, card_sum]
   obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, card b + gap = s₀ + card l := ⟨card b + gap - card l, by omega⟩
-  obtain ⟨K, -, -, c', -, -, h_data⟩ :=
+  obtain ⟨K, -, -, κ, -, -, h_data⟩ :=
     exists_twistedClassSum_comparison σW W f V' σ e hd (s₀ := s₀) (by omega) (by omega) ι
-  refine ⟨‖c'‖ ^ 2 / K, fun {𝔪 α χ} hα ↦ ?_⟩
+  refine ⟨‖κ‖ ^ 2 / K, fun {𝔪 α χ} hα ↦ ?_⟩
   obtain ⟨α₀, rfl⟩ : ∃ α₀, α = upsilonU1 ^ card l * α₀ := ⟨_, (mul_inv_cancel_left _ α).symm⟩
   have h_tame : IsTameFor 𝔪 α₀ (fun τ : InfinitePlace E ↦ -card (ι τ)) χ := by
     -- Multiplying `α` by `υ ^ (-l)` lowers its weight by `l` and leaves the tame part.
@@ -936,31 +915,30 @@ lemma exists_classSum_eq_thetaIntegral_up_to_scale {s : n → ℤˣ} (W : Space 
       (α₀ / upsilonU1 ^ s₀)⁻¹ := by
     rw [hs₀, pow_add, inv_div, mul_inv, mul_comm (upsilonU1 ^ s₀), mul_mul_mul_comm,
       inv_mul_cancel, one_mul, div_eq_inv_mul]
-  refine ⟨c' / c₀, ?_, fun η Φ Ψ h_matched β g ↦ ?_⟩
+  refine ⟨κ / c₀, ?_, fun η Φ Ψ h_matched β g ↦ ?_⟩
   · rw [h_char, norm_div, div_pow, hc₀_norm]
     simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
   have h_left (Q : MvPolynomial (InfinitePlace E × a × n) ℂ) (h : Gf E a) :
       modKernelStdSpace W (upsilonU1 ^ card l * α₀) β 𝔪 Φ Q g h =
         (β.val g.det : ℂ)⁻¹ *
-          (α₀.val (detFin (1 : a → ℤˣ) h) * modKernelStdSpace W (upsilonU1 ^ card l) 1 𝔪 Φ Q g
-            h) := by
-    simpa [div_eq_inv_mul, mul_assoc] using
-      modKernel_twist W (stdSpace E a) (upsilonU1 ^ card l) 1 𝔪 α₀ β Φ Q g (1, h)
+          modKernelStdSpace W (upsilonU1 ^ card l * α₀) 1 𝔪 Φ Q g h := by
+    simpa [div_eq_mul_inv] using
+      modKernel_twist W (stdSpace E a) (upsilonU1 ^ card l * α₀) 1 𝔪 1 β Φ Q g (1, h)
   have h_right (Q : MvPolynomial (InfinitePlace E × n × b) ℂ) (x : G E (blockSigns f)) :
       modKernel V' W (upsilonU1 ^ card l * α₀ / β) (upsilonU1 ^ card l * α₀) 𝔪 Ψ Q x g =
-        (β.val g.det : ℂ)⁻¹ * α₀.val g.det * ((α₀.val x.det : ℂ)⁻¹ *
-          modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 Ψ Q x g) := by
-    rw [mul_div_assoc, modKernel_twist, div_eq_mul_inv]
-    simp [div_eq_inv_mul, mul_assoc]
+        (β.val g.det : ℂ)⁻¹ *
+          modKernel V' W (upsilonU1 ^ card l * α₀) (upsilonU1 ^ card l * α₀) 𝔪 Ψ Q x g := by
+    simpa [div_eq_mul_inv] using
+      modKernel_twist V' W (upsilonU1 ^ card l * α₀) (upsilonU1 ^ card l * α₀) 𝔪 β⁻¹ 1 Ψ Q x g
   simp only [h_left, h_right, ← mul_classSum, integral_const_mul]
-  -- By `hc₀` the class sum, times `c'`, is `c₀ α₀ (det g)` times the integral, and `c₀` cancels.
   calc
-    _ = (β.val g.det : ℂ)⁻¹ / c₀ * (c' * classSum (stdSpace E a).Γf (stdLevel E a) fun h : Gf E a ↦
-          α₀.val (detFin (1 : a → ℤˣ) h) * modKernelStdSpace W (upsilonU1 ^ card l) 1 𝔪 Φ
+    _ = (β.val g.det : ℂ)⁻¹ / c₀ * (κ * stdClassSum (stdLevel E a) fun h : Gf E a ↦
+          modKernelStdSpace W (upsilonU1 ^ card l * α₀) 1 𝔪 Φ
             (renameRowsCols id (σW ∘ Sum.inl) (stackedDetProd e η)) g h) := by ring
-    _ = (β.val g.det : ℂ)⁻¹ / c₀ * (c₀ * α₀.val g.det * ∫ x : G E (blockSigns f),
-          (α₀.val x.det : ℂ)⁻¹ * modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 Ψ
-            (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure) := by rw [hc₀ η g Φ Ψ h_matched]
+    _ = (β.val g.det : ℂ)⁻¹ / c₀ * (c₀ * ∫ x : G E (blockSigns f),
+          modKernel V' W (upsilonU1 ^ card l * α₀) (upsilonU1 ^ card l * α₀) 𝔪 Ψ
+            (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure) := by
+      rw [hc₀ η g Φ Ψ h_matched]
     _ = _ := by field_simp
 
 /-- Let `b` be empty, so that `σ` identifies `a` with `n`. The functions `χ ∘ det` on `a × n`

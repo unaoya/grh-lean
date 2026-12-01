@@ -538,8 +538,7 @@ lemma le_scaledBesselLengthProd_pow_mul (y : InfinitePlace E → 𝔰.G₁) (i :
 
 variable [HasPrimitiveRoot5040 E]
 
-/-- A uniform decay bound obtained from the suprema of the scaled Bessel norms.
-Rewritten from `New.Filling.exists_tsum_classCutoff_mul_prod_enorm_le`. -/
+/-- A uniform decay bound obtained from the suprema of the scaled Bessel norms. -/
 noncomputable def classCutoffSumBound (S : Filling E 𝔰) (side : FullOrCut) : NNReal :=
   ((∏ v : InfinitePlace E, ⨆ y : 𝔰.G₁,
     ENNReal.ofReal (scaledBesselLength y S.b ^ (3 * 𝔰.r ^ 3 * numInfPlaces E)) *
@@ -550,8 +549,7 @@ noncomputable def classCutoffSumBound (S : Filling E 𝔰) (side : FullOrCut) : 
 standing hypotheses `IsAdmissible`. Let `d` run over all classes and `γ` over the elements of `T`
 that are terms over `(c, s, d)`. Then the sum of `β_d(γ⁻¹ y) ∏_v ‖W_v((γ⁻¹ y)_v)‖` is at most a
 finite constant `C` that does not depend on the point `y` of G_∞, the product of one copy of `G₁`
-for each infinite place `v`.
-Rewritten from `New.Filling.exists_tsum_classCutoff_mul_prod_enorm_le`. -/
+for each infinite place `v`. -/
 theorem classCutoffSumBound_spec {E : Type} [Field E] [CMType E]
     [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰} {side : FullOrCut} [S.IsAdmissible]
     (T : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) :

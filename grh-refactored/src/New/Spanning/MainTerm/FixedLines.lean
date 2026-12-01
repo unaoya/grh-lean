@@ -185,8 +185,7 @@ under conjugation, and `P.integers` the ring of integers of the product `LocProd
 completions at `T`. The form `(S.latticeMiddle A).splitGram` over a ring `A` consists of `𝔰.ϱ`
 hyperbolic planes and the Gram matrix `S.latticeMiddle A` of X₀ ⊕ Ez in the lattice basis. Taking
 components at `T` (`S.toPlaces T`) maps the integral elements `S.latticeStabilizer` of the finite
-adelic unitary group of `S` onto `unitaryLevel P.integers 1`.
-Rewritten using `integralOffLift`. -/
+adelic unitary group of `S` onto `unitaryLevel P.integers 1`. -/
 theorem range_toPlaces_latticeStabilizer [WeilData E] {S : Filling E 𝔰} {T : Finset (FinPlace E)}
     [fT : T.StarStable] [P : IntegralPlace (LocProd T)] :
     ((S.toPlaces T).comp S.latticeStabilizer.subtype).range =
@@ -318,8 +317,7 @@ subgroup of elements congruent to `1` modulo `g`. Let `Z` with `K(g) ≤ Z ≤ K
 `p₀ ^ r - 1` in `K`, for the first level prime `p₀` and the size `r = 𝔰.r` of the matrices. Then
 `ϰ(Z) vol(K) b ^ (6 k) ≤ ϰ(K) vol(Z)`. Here `vol = F.groupMeasure` is a Haar measure,
 `ϰ(Z) = F.massIntegral Z` is ∫ |∫_Z χ_g(y x y⁻¹) dy|² dx for the function
-χ_g = `extendedBesselChar g`, and `k = 𝔰.k` is the rank of the block `X₀` of the shape `𝔰`.
-Rewritten using the fixed-line exponent of the shape. -/
+χ_g = `extendedBesselChar g`, and `k = 𝔰.k` is the rank of the block `X₀` of the shape `𝔰`. -/
 theorem IsFillingData.massIntegral_mul_le_of_relIndex_eq (h : S.IsFillingData T F)
     (hT : T ⊆ S.chosenPlacesAndConj) (Z : F.IntermediateGroup)
     (h_index : Z.val.relIndex (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) =
@@ -384,8 +382,7 @@ theorem IsFillingData.massIntegral_mul_le_of_relIndex_eq (h : S.IsFillingData T 
     _ = μ K ^ 2 * μ F.congruenceSubgroup * μ Z := by ring
     _ ≤ F.massIntegral K * μ Z := by grw [h_lower]
 
-/-- The subgroup fixing the selected vector on one block of places.
-Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_one_place`. -/
+/-- The subgroup fixing the selected vector on one block of places. -/
 noncomputable def onePlaceVectorFixer (Sg : Finset (S.chosenPlaces 0)) (o : Option Sg)
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     Subgroup (S.latticeMiddle (LocProd T)).G :=
@@ -401,8 +398,7 @@ place `w` of `Sg` such that `T` consists of the places of `T₀` equal to `w` or
 congruence subgroup `K(g) = F.congruenceSubgroup`, has two properties. (a) `Z` contains the
 `T`-component of every integral element whose reduction fixes `d w` for all `w ∈ Sg`. (b) With the
 mass integral `ϰ = F.massIntegral` and `vol = F.groupMeasure`, `ϰ(Z) vol(K) B ≤ ϰ(K) vol(Z)`, where
-`B` is `S.b ^ (6 * 𝔰.k)` if `o` is a place, and `1` otherwise.
-Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_one_place`. -/
+`B` is `S.b ^ (6 * 𝔰.k)` if `o` is a place, and `1` otherwise. -/
 theorem IsFillingData.onePlaceVectorFixer_spec (h : S.IsFillingData T F)
     (Sg : Finset (S.chosenPlaces 0)) (o : Option Sg)
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w)
@@ -710,8 +706,7 @@ lemma IsFillingData.levelUnit_eq_map_evalFiber (h : S.IsFillingData T F)
   rw [h.levelUnit_eq, (h' i).levelUnit_eq]
   rfl
 
-/-- The factor comparing Haar measure at `T` with the product of the Haar measures on the fibres.
-Rewritten from `New.Filling.IsFillingData.exists_massIntegral_pi_eq`. -/
+/-- The factor comparing Haar measure at `T` with the product of the Haar measures on the fibres. -/
 noncomputable def massIntegralPiFactor
     (F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
       (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5))
@@ -822,8 +817,7 @@ end Measures
 
 variable {E : Type} {𝔰 : Shape} [Field E] [CMType E]
 
-/-- Look up a finite place in the selected places above the first level prime.
-Rewritten from `New.Filling.exists_option_eq_some_iff`. -/
+/-- Look up a finite place in the selected places above the first level prime. -/
 noncomputable def selectedPlaceIndex? {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) : Option Sg :=
   letI := Classical.propDecidable
@@ -831,8 +825,7 @@ noncomputable def selectedPlaceIndex? {S : Filling E 𝔰} (Sg : Finset (S.chose
     if hs : (⟨w, hw⟩ : S.chosenPlaces 0) ∈ Sg then some ⟨⟨w, hw⟩, hs⟩ else none
   else none
 
-/-- The lookup returns an index exactly when the place is the place underlying that index.
-Rewritten from `New.Filling.exists_option_eq_some_iff`. -/
+/-- The lookup returns an index exactly when the place is the place underlying that index. -/
 lemma selectedPlaceIndex?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) (s : Sg) : selectedPlaceIndex? Sg w = some s ↔ w = s := by
   classical
@@ -845,14 +838,12 @@ lemma selectedPlaceIndex?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces
   · simp only [false_iff]
     exact fun h ↦ hw (h.symm ▸ s.val.prop)
 
-/-- Look up the block of the place and its conjugate among the selected conjugate pairs.
-Rewritten from `New.Filling.exists_option_eq_some_iff`. -/
+/-- Look up the block of the place and its conjugate among the selected conjugate pairs. -/
 noncomputable def conjugatePlaceBlock? {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) : Option Sg :=
   (selectedPlaceIndex? Sg w).or (selectedPlaceIndex? Sg (star w))
 
-/-- The block contains exactly a selected place and its conjugate.
-Rewritten from `New.Filling.exists_option_eq_some_iff`. -/
+/-- The block contains exactly a selected place and its conjugate. -/
 theorem conjugatePlaceBlock?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) (s : Sg) : conjugatePlaceBlock? Sg w = some s ↔ w = s ∨ star w = s := by
   rw [conjugatePlaceBlock?, Option.or_eq_some_iff, selectedPlaceIndex?_spec, selectedPlaceIndex?_spec]
@@ -874,8 +865,7 @@ theorem conjugatePlaceFiber_starStable {S : Filling E 𝔰} {T : Finset (FinPlac
   ⟨by simp +contextual [fT.out, conjugatePlaceBlock?_star]⟩
 
 open scoped Classical in
-/-- The product of vector fixers over the selected conjugate pairs and the remaining places.
-Rewritten from `New.Filling.IsFillingData.exists_intermediateGroup_places`. -/
+/-- The product of vector fixers over the selected conjugate pairs and the remaining places. -/
 noncomputable def vectorFixerOnPlaces [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible]
     (T : Finset (FinPlace E)) [T.StarStable] (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) : Subgroup (S.latticeMiddle (LocProd T)).G :=

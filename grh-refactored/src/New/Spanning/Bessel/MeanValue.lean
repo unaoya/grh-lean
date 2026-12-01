@@ -150,13 +150,13 @@ the first `ϱ` columns. -/
 theorem dualFrameOfGram_apply_inl (T : 𝔰.FrameMatrix) (a : Fin 𝔰.ϱ) (b : Fin (𝔰.ϱ + 1)) :
     dualFrameOfGram T (.inl a) b = (if b = 𝔰.top then 1 else 2⁻¹) * T a.castSucc b := by
   induction b using lastCases <;>
-    simp [dualFrameOfGram, inclMatrix, Matrix.mul_apply, mulVec, dotProduct, one_apply]
+    simp [dualFrameOfGram, Matrix.mul_apply, mulVec, dotProduct, one_apply]
 
 /-- The coefficient of `e*_a`, the basis vector with the index `eStar a`, in column `b` of
 `dualFrameOfGram T` is `1` if `b = a` and `0` otherwise. -/
 theorem dualFrameOfGram_apply_eStar (T : 𝔰.FrameMatrix) (a : Fin 𝔰.ϱ) (b : Fin (𝔰.ϱ + 1)) :
     dualFrameOfGram T (eStar a) b = if b = a.castSucc then 1 else 0 := by
-  induction b using lastCases <;> simp [dualFrameOfGram, inclMatrix, Matrix.mul_apply, mulVec,
+  induction b using lastCases <;> simp [dualFrameOfGram, Matrix.mul_apply, mulVec,
     dotProduct, one_apply, (castSucc_lt_last a).ne, eq_comm]
 
 /-- The coefficient of `z` in `dualFrameOfGram T` is `-1` in the last column and `0` in the
@@ -164,14 +164,14 @@ others. -/
 theorem dualFrameOfGram_apply_z (T : 𝔰.FrameMatrix) (b : Fin (𝔰.ϱ + 1)) :
     dualFrameOfGram T 𝔰.z b = if b = 𝔰.top then -1 else 0 := by
   induction b using lastCases <;>
-    simp [dualFrameOfGram, inclMatrix, Matrix.mul_apply, mulVec, dotProduct]
+    simp [dualFrameOfGram, Matrix.mul_apply, mulVec, dotProduct]
 
 /-- The part in `X₀` of `dualFrameOfGram T` is `√(1 + T_{last,last}) x_{k₀}` in the last column and
 zero in the others. Here `indexX₀ i` is the index of the basis vector `x_i` of `X₀`. -/
 theorem dualFrameOfGram_apply_indexX₀ (T : 𝔰.FrameMatrix) (b : Fin (𝔰.ϱ + 1)) (i : 𝔰.κ) :
     dualFrameOfGram T (𝔰.indexX₀ i) b =
       if b = 𝔰.top ∧ i = 𝔰.k₀ then (√(1 + (T 𝔰.top 𝔰.top).re) : ℂ) else 0 := by
-  induction b using lastCases <;> simp [dualFrameOfGram, inclMatrix, Matrix.mul_apply, mulVec,
+  induction b using lastCases <;> simp [dualFrameOfGram, Matrix.mul_apply, mulVec,
     dotProduct, one_apply, Pi.single_apply]
 
 /-- Let `T` be a hermitian `(ϱ + 1)×(ϱ + 1)` matrix (`𝔰.FrameMatrix`) with `1 + Re T_{top,top} ≥ 0`.
@@ -237,8 +237,7 @@ theorem lintegral_neg_single_add_freeCols_mulVec_eq {K : (𝔰.BesselIndex → �
           (-Pi.single 𝔰.z 1 + 𝔰.isotropicCols *ᵥ a + 𝔰.definiteCols *ᵥ x) =
         -Pi.single 𝔰.z 1 + 𝔰.isotropicCols *ᵥ (a + q.1 *ᵥ h.val.val *ᵥ x) +
           𝔰.definiteCols *ᵥ h.val.val *ᵥ x := by
-    simp [funext_iff, val_unipotentOf_coe, val_toBesselH_apply_coe, mulVec, dotProduct,
-      inclMatrix, Matrix.mul_apply, one_apply, Pi.single_apply]
+    simp [funext_iff, val_unipotentOf_coe, val_toBesselH_apply_coe, mulVec, dotProduct, Matrix.mul_apply, one_apply, Pi.single_apply]
   let translated (a : Fin 𝔰.ϱ → ℂ) (x : 𝔰.κ → ℂ) : ℝ≥0∞ :=
     K (-Pi.single 𝔰.z 1 + 𝔰.isotropicCols *ᵥ (a + q.1 *ᵥ x) + 𝔰.definiteCols *ᵥ x)
   calc
@@ -290,7 +289,7 @@ theorem lintegral_eq_lintegral_sphereMass_mul_dualFrameOfGram
   have h_split (p : Matrix (Fin 𝔰.ϱ ⊕ 𝔰.κ) (Fin 𝔰.ϱ) ℂ) (v : Fin 𝔰.ϱ ⊕ 𝔰.κ → ℂ) :
       𝔰.J₁ * 𝔰.frameCols + 𝔰.freeCols * joinCol (splitLast 𝔰.ϱ) (p, v) = joinCol (splitLast 𝔰.ϱ)
         (𝔰.dualCols + 𝔰.freeCols * p, -Pi.single 𝔰.z 1 + 𝔰.freeCols *ᵥ v) := by
-    simp [← ext_iff, forall_fin_succ', mul_joinCol, splitGram, middleGram, inclMatrix,
+    simp [← ext_iff, forall_fin_succ', mul_joinCol, splitGram, middleGram,
       Matrix.mul_apply, one_apply, Pi.single_apply]
   -- With the first `ϱ` vectors fixed, integrate over the last one; `h` fixes the first ones.
   have h_last_vector (t : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℝ) (q : 𝔰.UnipotentParams) :
@@ -380,7 +379,7 @@ the last row `ζ` of `Z⁻¹`. -/
 theorem inv_frameGram_inv_apply (Z : 𝔰.FrameMatrix) (a b : Fin (𝔰.ϱ + 1)) :
     (Z⁻¹ᴴ * (𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols) * Z⁻¹) a b =
       -(starRingEnd ℂ (Z⁻¹ 𝔰.top a) * Z⁻¹ 𝔰.top b) := by
-  simp [Matrix.mul_apply, splitGram, middleGram, inclMatrix, one_apply, sum_univ_castSucc]
+  simp [Matrix.mul_apply, splitGram, middleGram, one_apply, sum_univ_castSucc]
 
 /-- For the congruence `T` by `Z⁻¹` of the Gram matrix of the frame, `1 + T_{last,last}` is
 `oneSubNormSqInvCorner Z = 1 - |ξ|²`, with `ξ` the last diagonal entry of `Z⁻¹`. -/
@@ -434,18 +433,18 @@ theorem dualFrameOfGram_mul_eq_gramSection_mul {Z : 𝔰.FrameMatrix} (hZ : Z �
   -- the coefficient of `e_a`
   · rw [dualFrameOfGram_apply_inl, inv_frameGram_inv_apply,
       ← sectionCoeff_conjTranspose_castSucc_apply]
-    simp [Matrix.mul_apply, inclMatrix, one_apply, sum_univ_castSucc]
+    simp [Matrix.mul_apply, one_apply, sum_univ_castSucc]
   -- the coefficient of `x_i`, in either case for the last column and for the others
   · rw [dualFrameOfGram_apply_indexX₀, one_add_inv_frameGram_inv_top]
     induction b using lastCases <;>
-      simp [Matrix.mul_apply, inclMatrix, one_apply, sum_univ_castSucc, diagLast, diagonal_apply]
+      simp [Matrix.mul_apply, one_apply, sum_univ_castSucc, diagLast, diagonal_apply]
   -- the coefficient of `z`
   · rw [dualFrameOfGram_apply_z, ← sectionCoeff_conjTranspose_top_apply Z]
-    simp [Matrix.mul_apply, inclMatrix, one_apply, sum_univ_castSucc]
+    simp [Matrix.mul_apply, one_apply, sum_univ_castSucc]
   -- the coefficient of `e*_a`
   · rw [dualFrameOfGram_apply_eStar]
     induction b using lastCases <;>
-      simp [Matrix.mul_apply, inclMatrix, one_apply, sum_univ_castSucc, diagLast, diagonal_apply,
+      simp [Matrix.mul_apply, one_apply, sum_univ_castSucc, diagLast, diagonal_apply,
         eq_comm, (castSucc_lt_last _).ne]
 
 /-- The measure on `G₁` that is the law of `s γ_Z`, for `Z` in the open cell and `s` in the fixer

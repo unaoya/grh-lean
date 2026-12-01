@@ -217,8 +217,7 @@ following properties, the clauses of `LettersReadThick`. The degree `k.e * k.f` 
 `D.natB` if and only if `T (g ζ)`, and the sign `cmSign σ` of `σ` for the CM type is `s (g ζ)`; this
 holds for every `g` if `Q < ℓ`, and otherwise for the `g` at b-places. The chart is unramified with
 `7 ≤ ℓ`, or else `ℓ ≤ Q` and `s` is constant. For `ℓ ≤ Q` no three values with `T` follow one
-another at distances `≤ log_ℓ h₂³` along `z ↦ z ^ ℓ`. Rewritten to read the positive-sign
-predicate directly on letters. -/
+another at distances `≤ log_ℓ h₂³` along `z ↦ z ^ ℓ`. -/
 lemma New.Selmer.eventually_exists_lettersReadThick {P : Parameters} {D : Data P} {ℓ : ℕ}
     [hp : ThePrime ℓ] [PadicIso ℓ] {Γ : Type} [Group Γ] [𝒥 : OverGp Γ ℓ] [TopologicalSpace Γ]
     {e : D.E →+* PadicAlgCl ℓ} (h_group : IsCompletionGroup e 𝒥.toGp) :
@@ -385,8 +384,7 @@ lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) 
       field_simp
 
 open Classical in
-/-- Use the main summand if its jump is nonzero, otherwise the least character with a nonzero jump.
-Rewritten from `New.Selmer.IsSummandClass.exists_jump_ne_zero`. -/
+/-- Use the main summand if its jump is nonzero, otherwise the least character with a nonzero jump. -/
 noncomputable def New.Selmer.summandJumpIndex {ℓ : ℕ} [ThePrime ℓ] {Γ : Type}
     [Group Γ] [OverGp Γ ℓ] {O : CoeffRing ℓ} {t : ℕ}
     (L : Option (Fin t) → GalLattice O Γ) (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) : Option (Fin t) :=
@@ -394,8 +392,7 @@ noncomputable def New.Selmer.summandJumpIndex {ℓ : ℕ} [ThePrime ℓ] {Γ : T
     let candidates := Finset.univ.filter fun c : Fin t ↦ jump (L (some c)).ρ γ u ≠ 0
     if h : candidates.Nonempty then some (candidates.min' h) else none
 
-/-- When a nonzero jump exists, the distinguished index has a nonzero jump.
-Rewritten from `New.Selmer.IsSummandClass.exists_jump_ne_zero`. -/
+/-- When a nonzero jump exists, the distinguished index has a nonzero jump. -/
 lemma New.Selmer.summandJumpIndex_spec {ℓ : ℕ} [ThePrime ℓ] {Γ : Type}
     [Group Γ] [OverGp Γ ℓ] {O : CoeffRing ℓ} {t : ℕ}
     (L : Option (Fin t) → GalLattice O Γ) (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ)
@@ -430,8 +427,7 @@ structure New.Selmer.IsSummandClass {P : Parameters} (D : Data P) {ℓ : ℕ} [T
     (∃ n : Fin 2, ℓ = D.levelPrime n ∧
       ∀ s : Γ, IsWeilPair (𝒥.toGp s) 0 → IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
     (F = ⊤ ∧ K = ⊥)
-  /-- Every jump allowed by `U` is a jump at the distinguished summand index.
-  Rewritten from `New.Selmer.IsSummandClass.exists_jump_ne_zero`. -/
+  /-- Every jump allowed by `U` is a jump at the distinguished summand index. -/
   jump_spec (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) (hu : u ∈ U γ) :
     jump (L (summandJumpIndex L γ u)).ρ γ u ≠ 0
   /-- The main summand has the jumps `J`. -/

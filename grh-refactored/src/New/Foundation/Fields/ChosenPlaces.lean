@@ -3,14 +3,14 @@ module
 public import New.Reduction.Data.Magnitudes
 
 /-!
-# Chosen places, characters of given weight, finiteness of pairs and sizes of the different
+# Chosen places, characters of given weight and sizes of the different
 
 Fix admissible data `D` (`New.Data`) with primes p₀, p₁ (p_i is `D.levelPrime i`) and an integer
 `D.piMBar` of K of norm p₀p₁. The chosen places are the finite places of E that divide the complex
 conjugate of `D.piMBar`.
 
 The file defines residue characters at the chosen places, characters of U(1)(𝔸) of given weight and
-pairs, and proves that there are finitely many pairs. It also bounds the generator of the different
+chosen-place data. It also bounds the generator of the different
 of E and the root discriminant at the infinite places between `x ^ 10` and `x ^ 12`, where `log x`
 is `D.logX`.
 
@@ -26,9 +26,6 @@ is `D.logX`.
   `New.AutChar.exists_hasWeight_of_prod_eq_one` they exist because the formula of
   `New.AutChar.HasWeight` gives 1 on the integral rational points of U(1), which are q₁-th roots of
   unity (`New.Data.exists_char_hasWeight`).
-* `New.Data.CriticalPair`: a character of weight -c with tame part trivial off the chosen places,
-  and an integer z with 1 ≤ z ≤ t and z ≤ c ≤ 4b. There are finitely many
-  (`New.Data.finite_criticalPair`).
 * `New.Data.hasLogBound_deltaE`: at every infinite place the generator `New.Parameters.deltaE` of
   the different has absolute value in `[x ^ 10, x ^ 12]`.
 * `New.Data.rootDisc_mem_Icc`, `New.Data.hasLogBound_rootDisc`: so does the root discriminant
@@ -368,78 +365,7 @@ lemma chiZero_hasWeight :
 lemma chiM_hasWeight : D.chiM.HasWeight 0 D.chiMLocal := by
   simpa [chiM, Pi.zero_def] using (D.exists_char_hasWeight 0 1).choose_spec
 
-/-- A pair: an integer 1 ≤ z ≤ t and a character ν of U(1)(𝔸) of weight −c, with z ≤ c(v) ≤ 4b at
-every infinite place v and tame part supported on the chosen places. Here t = `D.t` is the natural
-number 5r, r the rank of the target, and b = `D.b` is the real scale b of the data, the weight at
-the b-places. -/
-structure CriticalPair where
-  /-- The character ν of `U(1)(𝔸)`, trivial on rational points. -/
-  character : AutChar D.E
-  /-- The function c: minus the weight of ν at each infinite place. -/
-  negWeight : D.Φ → ℕ
-  /-- The tame part ψ of ν: a character of the residue field at each finite place. -/
-  tamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ
-  /-- The integer of the pair, a lower bound for c. -/
-  z : ℕ
-  /-- ν has weight -c and tame part ψ. -/
-  hasWeight : character.HasWeight (fun v : D.Φ ↦ -negWeight v) tamePart
-  /-- The tame part is trivial off the chosen places. -/
-  tamePart_eq_one (w : New.FinPlace D.E) (hw : ¬D.IsChosen w) : tamePart w = 1
-  /-- `1 ≤ z ≤ t`. -/
-  z_mem : z ∈ Set.Icc 1 D.t
-  /-- c is at least `z` at every infinite place. -/
-  le_negWeight (v : D.Φ) : z ≤ negWeight v
-  /-- c is at most `4 b` at every infinite place. -/
-  negWeight_le (v : D.Φ) : negWeight v ≤ 4 * D.b
-
 end New.Data
-
-/-!
-## Finiteness of pairs
-
-The type `New.Data.CriticalPair` is finite. The input is the finiteness of the set of characters of
-a given weight and tame part (`New.AutChar.finite_setOf_hasWeight`).
--/
-
-section FinitePairs
-
-open Set New AutChar Data CriticalPair
-
-/-- There are finitely many pairs for the data `D`: an integer `z ∈ [1, t]` with a character of
-`U(1)(𝔸)` of weight `-c`, `z ≤ c v ≤ 4 b`, whose tame part is trivial off the chosen places. -/
-instance New.Data.finite_criticalPair {P : Parameters} {D : Data P} : Finite D.CriticalPair := by
-  -- The weight, the integer `z` and the tame part range over finite sets, and there are finitely
-  -- many characters of a given weight and tame part.
-  let S : Finset (FinPlace D.E) := D.finite_isChosen.toFinset
-  let data (p : D.CriticalPair) :
-      Iic (fun _ : D.Φ ↦ ⌊4 * D.b⌋₊) × Icc 1 D.t × ∀ w : S, MulChar (ResField w.val) ℂ :=
-    (⟨p.negWeight, fun v ↦ Nat.le_floor (p.negWeight_le v)⟩, ⟨p.z, p.z_mem⟩, S.restrict p.tamePart)
-  have h_data {p q : D.CriticalPair} (h_eq : data p = data q) :
-    p.negWeight = q.negWeight ∧ p.z = q.z ∧ p.tamePart = q.tamePart := by
-    obtain ⟨hc, hz, hψ⟩ : p.negWeight = q.negWeight ∧ p.z = q.z ∧ S.restrict p.tamePart = S.restrict
-      q.tamePart := by
-      simpa [data, Subtype.ext_iff] using h_eq
-    refine ⟨hc, hz, funext fun w ↦ ?_⟩
-    by_cases hw : D.IsChosen w
-    · exact congrFun hψ ⟨w, by simpa [S] using hw⟩
-    · rw [p.tamePart_eq_one w hw, q.tamePart_eq_one w hw]
-  rw [← finite_univ_iff]
-  refine .of_finite_fibers data (toFinite _) ?_
-  rintro _ ⟨p, -, rfl⟩
-  refine .of_finite_image (f := CriticalPair.character)
-    ((finite_setOf_hasWeight (fun v : D.Φ ↦ -p.negWeight v) p.tamePart).subset ?_) ?_
-  · rintro _ ⟨q, ⟨-, hq⟩, rfl⟩
-    obtain ⟨hc, -, hψ⟩ := h_data hq
-    rw [← hc, ← hψ]
-    exact q.hasWeight
-  · -- Two pairs with the same data and the same character agree; the other fields are proofs.
-    rintro q ⟨-, hq⟩ q' ⟨-, hq'⟩ hν
-    obtain ⟨hc, hz, hψ⟩ := h_data (hq.trans hq'.symm)
-    cases q
-    cases q'
-    congr
-
-end FinitePairs
 
 /-! ## Bounds for the different and the root discriminant at infinity -/
 

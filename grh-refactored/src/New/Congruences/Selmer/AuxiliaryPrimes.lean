@@ -111,8 +111,7 @@ open scoped Pointwise
 
 /-- A discrete logarithm at `P`: let `P.q = 1 + q * k` be prime and let the residue of the local
 unit `u` generate the units of the residue field. Then some character of `E_Pˣ` to `ℤ/q` sends `u`
-to the generator `1` and is trivial on every `t` with `t ≡ 1` or `t ^ k ≡ 1` modulo `P`.
-Rewritten from `exists_discreteLog` to give the value explicitly. -/
+to the generator `1` and is trivial on every `t` with `t ≡ 1` or `t ^ k ≡ 1` modulo `P`. -/
 noncomputable def New.Selmer.localDiscreteLog {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
     {q k : ℕ} (hk : P.q = 1 + q * k) {u : (LocField P)ˣ}
     (hu : u ∈ (LocInt P).unitGroup)
@@ -217,8 +216,7 @@ lemma New.Selmer.valuation_pow_sub_one_lt_one_of_isFrob {E : Type*} [Field E]
 
 /-- Let the principal ideles and the `T`-ideles (those that are units off `T`) generate all finite
 ideles. A continuous character `lg` of `E_Pˣ` that kills the `T`-units extends to a continuous
-character of the idele classes which on `T`-ideles is `lg` of the component at `P`.
-Rewritten from `New.Selmer.exists_ideleClassChar_of_local` to give the value explicitly. -/
+character of the idele classes which on `T`-ideles is `lg` of the component at `P`. -/
 noncomputable def New.Selmer.ideleClassCharOfLocal {E : Type*} [Field E] [NumberField E]
     {T : Set (FinPlace E)} (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) {P : FinPlace E}
     {C : Type*} [CommGroup C] {lg : (LocField P)ˣ →* C}
@@ -271,8 +269,7 @@ lemma New.Selmer.ideleClassCharOfLocal_spec {E : Type*} [Field E] [NumberField E
   exact ⟨continuous_of_continuousAt_one _
     (hθ_cont_on.continuousAt ((isOpen_idelesUnitOff T).mem_nhds (one_mem _))), hθ_rat, hθ⟩
 
-/-- The local discrete logarithm vanishes on the T-units when Frobenius fixes roots of generators.
-Rewritten from `New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots`. -/
+/-- The local discrete logarithm vanishes on the T-units when Frobenius fixes roots of generators. -/
 lemma New.Selmer.localDiscreteLog_eq_one_of_frob_fixes_roots {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q k : ℕ} [NeZero q] {T : Set (FinPlace E)}
 
@@ -299,8 +296,7 @@ lemma New.Selmer.localDiscreteLog_eq_one_of_frob_fixes_roots {E : Type} [Field E
     Submodule.eq_top_iff'.1 h_ker (Additive.ofMul ⟨x, hx⟩)
   exact hlg_unit
 
-/-- Compose the idele class character with `x ↦ x / star x` and lift it through reciprocity.
-Rewritten from `New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots`. -/
+/-- Compose the idele class character with `x ↦ x / star x` and lift it through reciprocity. -/
 noncomputable def New.Selmer.anticyclotomicLift {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
     (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) (hθ_cont : Continuous θ)
@@ -316,8 +312,7 @@ noncomputable def New.Selmer.anticyclotomicLift {E : Type} [Field E]
   have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
   artinMapLiftOfPrincipal Gal(Ω/E) θ' hθ'_cont hθ'_rat
 
-/-- The lift is continuous and evaluates on an Artin symbol by the anticyclotomic idele formula.
-Rewritten from `New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots`. -/
+/-- The lift is continuous and evaluates on an Artin symbol by the anticyclotomic idele formula. -/
 lemma New.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
     (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) (hθ_cont : Continuous θ)
@@ -337,8 +332,7 @@ lemma New.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
   exact artinMapLiftOfPrincipal_spec Gal(Ω/E) θ' hθ'_cont hθ'_rat
 
 /-- The two characters are formed from the supplied tame unit. Only the local tame unit must be
-obtained from local reciprocity.
-Rewritten from `New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots`. -/
+obtained from local reciprocity. -/
 lemma New.Selmer.anticyclotomicChar_of_frob_fixes_roots_spec {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q k : ℕ} [NeZero q] {T : Set (FinPlace E)}
     (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) {s : Finset (Additive (T.unit E))}
@@ -411,8 +405,7 @@ lemma New.Selmer.mem_ker_inf_stabilizer_of_mem_normalClosure {E : Type} [Field E
       (hA_conj.valuationVia_eq_one_iff.2 hu_unit) (by simp)
   exact U.normalCore_le (U.normalCore.normalClosure_le_normal h_ine hz_mem)
 
-/-- Correct a Frobenius by the power of the tame generator that cancels its character value.
-Rewritten from `New.Selmer.exists_isAuxPrimeDataAt`. -/
+/-- Correct a Frobenius by the power of the tame generator that cancels its character value. -/
 def New.Selmer.auxiliaryPrimeDataOfChar {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {P : FinPlace E} {A : ClosurePlace}
     (hA : IsPlaceOver A P) (σ : Gal(Ω/E)) {q : ℕ}
@@ -422,8 +415,7 @@ def New.Selmer.auxiliaryPrimeDataOfChar {E : Type} [Field E]
   frob := σ * hA.tameGenerator.1 ^ (χ σ⁻¹).toAdd.val
   character := χ
 
-/-- The corrected element is still a Frobenius and its character value is one.
-Rewritten from `New.Selmer.exists_isAuxPrimeDataAt`. -/
+/-- The corrected element is still a Frobenius and its character value is one. -/
 lemma New.Selmer.auxiliaryPrimeDataOfChar_spec {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {P : FinPlace E} {A : ClosurePlace}
     (hA : IsPlaceOver A P) {σ : Gal(Ω/E)} (hσ : IsFrob A P.q σ) {q : ℕ} [NeZero q]

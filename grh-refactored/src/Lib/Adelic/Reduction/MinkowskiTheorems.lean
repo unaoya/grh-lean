@@ -250,8 +250,7 @@ private lemma minimumLength_reached {V : Type*} {m : ℕ} (len : V → ℝ)
   let ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty (len ∘ candidates)
   ⟨i, hi.symm⟩
 
-/-- The first least-length vector in the supplied nonempty enumeration.
-Rewritten from `New.Core.exists_min_of_finite_le`. -/
+/-- The first least-length vector in the supplied nonempty enumeration. -/
 noncomputable def minimumLengthCandidate {V : Type*} {m : ℕ} (len : V → ℝ)
     (candidates : Fin (m + 1) → V) : V :=
   candidates (Fin.find
@@ -305,8 +304,7 @@ private lemma successiveMinima_snoc_spec {K V : Type*} [Field K] [AddCommGroup V
     exact fun u hu_mem hu_out ↦ hv_least u ⟨hu_mem, hu_out⟩
   | cast j => simpa [← Fin.image_castSucc_Iio, h_image] using hy_least j
 
-/-- Extend the family by the first least-length vector in the supplied enumeration.
-Rewritten from `New.Core.exists_successive_minima`. -/
+/-- Extend the family by the first least-length vector in the supplied enumeration. -/
 noncomputable def extendSuccessiveMinima {V : Type*} {k m : ℕ} (len : V → ℝ)
     (y : Fin k → V) (candidates : Fin (m + 1) → V) : Fin (k + 1) → V :=
   Fin.snoc y (minimumLengthCandidate len candidates)
@@ -584,8 +582,7 @@ lemma ideleAbs_det_mul_prod_le_of_le_frameLength (g : GL n (𝔸 E)) {ι : Type*
           ((2 * rootDiscr E) ^ numInfPlaces E) ^ card n := by gcongr
     _ = (2 * (numInfPlaces E * card n) * rootDiscr E) ^ (numInfPlaces E * card n) := by ring
 
-/-- Minkowski's upper product bound for a supplied family of successive minima.
-Rewritten from `New.Core.minkowski_second_theorem`. -/
+/-- Minkowski's upper product bound for a supplied family of successive minima. -/
 theorem successiveMinima_product_bound (z : GL n (𝔸 E)) (y : Fin (Fintype.card n) → n → E)
     (hy_indep : LinearIndependent E y) (hy_mem : ∀ j, y j ∈ frameLattice z)
     (hy_least : ∀ j : Fin (card n), ∀ v ∈ frameLattice z, v ∉ Submodule.span E (y '' Set.Iio j) →

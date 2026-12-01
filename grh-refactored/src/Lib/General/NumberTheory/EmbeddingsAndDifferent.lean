@@ -211,8 +211,7 @@ lemma volÔ_eq : (volÔ E : ℝ) = ((rootDiscr E / 2) ^ Core.numInfPlaces E)⁻�
   simp [volÔ, Int.norm_eq_abs, h_places, h_sqrt, div_pow]
 
 open scoped Classical in
-/-- Reindex the real Minkowski factor along a supplied equivalence of places.
-Rewritten from `New.exists_mixedEquiv_maximalRealSubfield`. -/
+/-- Reindex the real Minkowski factor along a supplied equivalence of places. -/
 noncomputable def mixedEquivMaximalRealSubfield {E : Type*} [Field E] [CMType E]
     (σ : InfinitePlace E ≃ {w : InfinitePlace (maximalRealSubfield E) // w.IsReal}) :
     mixedEmbedding.mixedSpace (maximalRealSubfield E) ≃ₗ[ℝ] InfinitePlace E → ℝ :=

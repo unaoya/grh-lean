@@ -196,7 +196,7 @@ theorem New.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r]
         sign_eq_of_ne_zero_of_lt (x := (u · a)) hk_fit (hu_rev a) copy.pos.ne' copy'.pos.ne' h_lt
           h_lt'
     · -- A row further out has a smaller place, so it is in the layer too.
-      have h_lt : t.1 * l' (ρ t i) < t.1 * l' a := by simpa [h_at, mul_sub, pairSign] using h_out
+      have h_lt : t.1 * l' (ρ t i) < t.1 * l' a := by simpa [h_at, mul_sub] using h_out
       have h_le : (u t.1 a : ℕ) ≤ u t.1 (ρ t i) := by
         simpa only [← hu, decreasingPosition] using card_le_card fun b ↦ by simpa using h_lt.trans
       exact ⟨⟨u t.1 a, (h_le.trans_eq (h_at t i).left).trans_lt i.is_lt⟩, (hρ t _ a).2 rfl⟩
@@ -210,7 +210,7 @@ theorem New.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r]
     refine ⟨fun t i j h_col ↦ ?_, by simp, fun t i c h_sign h_out ↦ ?_, fun c ↦ ?_⟩
     · exact Fin.ext (by rw [← (h_at t i).right.right, h_col, (h_at t j).right.right])
     · obtain ⟨-, h_sign_layer, h_place_layer⟩ := h_at t i
-      have h_lt : s c * l (κ t i) < s c * l c := by simpa [h_sign, mul_add, pairSign] using h_out
+      have h_lt : s c * l (κ t i) < s c * l c := by simpa [h_sign, mul_add] using h_out
       have h_le : o c ≤ o (κ t i) := by
         simpa only [ho] using card_le_card (monotone_filter_right _ (by grind))
       exact ⟨⟨o c, by lia⟩, (hκ t _ c).2 ⟨h_sign.trans h_sign_layer, rfl⟩⟩
@@ -221,7 +221,7 @@ theorem New.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r]
       rw [staircaseWeight, sub_eq_add_neg, h_count,
         ← sum_sigma_filter_eq_sum_mul_sum_Ioo _ k fun _ ↦ o c]
       refine congrArg _ (sum_congr rfl fun t _ ↦ ?_)
-      by_cases h_sign : s c = t.1 <;> simp [hκ, h_sign, pairSign]
+      by_cases h_sign : s c = t.1 <;> simp [hκ, h_sign]
   refine h_rows.isJointHighest_of_eq_prod_det h_cols ?_
   -- The `(i, j)` entry of the block of `t` is the variable at row `ρ t i` and column `κ t j`.
   simp_rw [staircaseBlock, ← Fin.prod_const, ← Fintype.prod_sigma', hu, ← hρ, ← hκ]
@@ -504,10 +504,10 @@ theorem lift_piTensor_integratedRep {T : InfinitePlace E → FockDualPair s t ι
   -- At each point the lift is a continuous functional `L g` of the datum, with bounded integrand.
   let L := Θ.liftFunctional y
   have hL : ∀ (ψ : 𝒮 V) (g : G E t), S.lift Θ ψ y g = L g ψ :=
-    Θ.liftFunctional_apply (hy.mem_rapidFunctions cusp)
+    Θ.liftFunctional_apply (hy.mem_rapidAutomorphicForm cusp)
   obtain ⟨C, A, hC⟩ : ∃ (C : ℝ) (A : ℕ), ∀ (ψ : 𝒮 V) (a : G E s) (g : G E t),
       ‖Θ.θ (Θ.ω (a, g) ψ) * y a‖ ≤ S'.height g ^ A * |C| * ‖ψ‖ :=
-    Θ.exists_norm_theta_mul_le (hy.mem_rapidFunctions cusp)
+    Θ.exists_norm_theta_mul_le (hy.mem_rapidAutomorphicForm cusp)
   -- The double integral converges absolutely, as `typeKernel l s x • ω (x, 1) φ` is integrable.
   have h_orbit : Integrable fun x : GInf E s ↦ typeKernel l s x • Θ.ω ((x, 1), 1) φ := by
     simpa only [ContinuousLinearMap.flip_apply, h_real] using
@@ -572,7 +572,7 @@ theorem integral_mul_lift_eq_lift_piTensor {T : InfinitePlace E → FockDualPair
     integratedRep (π w) (dsKernel (l w))
   let L := Θ.liftFunctional y
   have hL : ∀ (φ : 𝒮 V) (g : G E t), S.lift Θ φ y g = L g φ :=
-    Θ.liftFunctional_apply (hy.mem_rapidFunctions (isCuspKernel_typeKernel_neg_of_isJointHarmonic hΦ))
+    Θ.liftFunctional_apply (hy.mem_rapidAutomorphicForm (isCuspKernel_typeKernel_neg_of_isJointHarmonic hΦ))
   let pΦ : fockSpace (realSigns E η) := piTensor fun w ↦ p w (polyVector η (Φ w))
   let M (x : GInf E t) : ℂ := (∏ w, k w (x w)) * L g (V.integrated (Ω (1, x) pΦ) f)
   have h_mean : Integrable M ∧ ∫ x, M x = L g (V.integrated (piTensor fun w ↦ p w (v w)) f) := by
@@ -657,7 +657,7 @@ theorem isHalfEdge_of_oscillatorPair {T : InfinitePlace E → FockDualPair s t �
     have F_eq : realConv (typeKernel l' t) F = F := funext fun g ↦ (h_fix g).right
     rw [← F_eq]
     exact S'.isForm_realConv (isCuspKernel_typeKernel h_gap)
-      ⟨Θ.continuous_lift (hy.mem_rapidFunctions cusp), Θ.fixesLeft_lift, K, hK⟩
+      ⟨Θ.continuous_lift (hy.mem_rapidAutomorphicForm cusp), Θ.fixesLeft_lift, K, hK⟩
       fun g ↦ (h_fix g).left
   · -- local bumps `g ↦ α a w g⁻¹` carry `p Φ` to `p` of the factor `v a w` of the monomial `a`
     let v (a : InfinitePlace E × ι →₀ ℕ) (w : InfinitePlace E) : fockSpace η :=
@@ -672,7 +672,7 @@ theorem isHalfEdge_of_oscillatorPair {T : InfinitePlace E → FockDualPair s t �
       fun {V S S' y f} Θ hΘ hy ↦ funext fun g ↦ ?_⟩
     let L := Θ.liftFunctional y
     have hL : ∀ (φ : 𝒮 V) (g : G E t), S.lift Θ φ y g = L g φ :=
-      Θ.liftFunctional_apply (hy.mem_rapidFunctions cusp)
+      Θ.liftFunctional_apply (hy.mem_rapidAutomorphicForm cusp)
     let F : G E t → ℂ := S.lift Θ (V.integrated (piTensor fun w ↦ polyVector η (Φ w)) f) y
     have h_bump (a : InfinitePlace E × ι →₀ ℕ) :
         Integrable (fun x : GInf E t ↦ bumpProduct (α a) x * F (g * (x, 1))) ∧
@@ -769,13 +769,13 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Finty
 that agrees with the theta lift `New.Space.lift` whenever y is of rapid decay and its lift is such a
 form. It is built from left inverses of the inclusions of these spaces of functions. -/
 def formLift : X →ₗ[ℂ] S.Form e →ₗ[ℂ] T.Form e' :=
-  (K.liftBilin.compl₂ (S.rapidFunctions.toSubmodule.subtype.leftInverse ∘ₗ
+  (K.liftBilin.compl₂ (S.RapidAutomorphicForm.toSubmodule.subtype.leftInverse ∘ₗ
     (S.formSubmodule e).subtype)).compr₂ (T.formSubmodule e').subtype.leftInverse
 
 /-- The datum φ is an arrow e → e' for the theta kernel K: forms of type e on S are rapid, and their
 lifts by φ are forms of type e' on T. -/
 def IsArrow (φ : X) : Prop :=
-  ∀ y : S.Form e, y.val ∈ S.rapidFunctions ∧ T.IsForm e' (lift K φ y)
+  ∀ y : S.Form e, y.val ∈ S.RapidAutomorphicForm ∧ T.IsForm e' (lift K φ y)
 
 variable {K e e'}
 
@@ -821,9 +821,9 @@ lemma IsEdge.isArrow [WeilData E] {γ γ' : NumberField.InfinitePlace E → ℤ}
   have h_level_swap (y : G E t → ℂ) : HasLevel (lift Θ.swap (integrated (S.hom T) Φ f) y) U := by
     simp +contextual [Θ, h_fix, lift_mul_right, ← Prod.mk_one_one]
   constructor
-  · exact fun y ↦ ⟨y.prop.mem_rapidFunctions hΦ.isCuspKernel_source,
+  · exact fun y ↦ ⟨y.prop.mem_rapidAutomorphicForm hΦ.isCuspKernel_source,
       hΦ.isForm_lift Θ h_real y.prop U' (h_level y)⟩
-  · exact fun y ↦ ⟨y.prop.mem_rapidFunctions hΦ.swapped.isCuspKernel_source,
+  · exact fun y ↦ ⟨y.prop.mem_rapidAutomorphicForm hΦ.swapped.isCuspKernel_source,
       hΦ.swapped.isForm_lift Θ.swap h_real_swap y.prop U (h_level_swap y)⟩
 
 /-- Let Φ be an edge e → e' for `realPairWeil γ γ'`. This means Φ is a half edge from e to e', and
@@ -848,14 +848,12 @@ lemma IsEdge.isForm_star_lift_swap [WeilData E] {γ γ' : NumberField.InfinitePl
   rwa [star_star] at h_conj
 
 open CompactlySupported in
-/-- The matrix coefficient of the real convolution on the fixed Petersson type.
-Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul`. -/
+/-- The matrix coefficient of the real convolution on the fixed Petersson type. -/
 noncomputable def realConvPeterssonFactor (e' : GInf E t → ℂ) (α : C_c(GInf E t, ℂ)) : ℂ :=
   ∫ x : GInf E t, α x * (conj (e' x) / e' 1)
 
 open MvPolynomial NumberField CompactlySupported in
-/-- The linear functional obtained by integrating the supplied monomial convolvers.
-Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul`. -/
+/-- The linear functional obtained by integrating the supplied monomial convolvers. -/
 noncomputable def peterssonLiftScale (e' : GInf E t → ℂ)
     (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ)) :
     MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ :=
@@ -870,9 +868,7 @@ the vacuum), all polynomials P and all forms y, y' of types e, e'. With the thet
 `pairThetaKer S T a b`, the Petersson product of y' with the lift of y by v_P ⊗ f is κ(P) times that
 with the lift by Φ ⊗ f, and likewise for the product of ȳ with the transposed lift of ȳ'. Here v_P
 is the Fock vector of P, v ⊗ f is `integrated (S.hom T) v f`, the transposed lift is the lift for
-`K.swap`, and ȳ is the complex conjugate of y.
-Rewritten from `New.IsEdge.exists_petersson_lift_eq_mul` using supplied compactly supported
-convolution functions. -/
+`K.swap`, and ȳ is the complex conjugate of y. -/
 lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : InfinitePlace E → ℤ}
     {Φ : Fock.fockSpace (realSigns E (homSigns s t))} (hΦ : IsEdge (realPairWeil γ γ') e e' Φ)
     (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ))
@@ -899,9 +895,9 @@ lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : Infinite
   have he' : IsCuspKernel 0 e' := by simpa using hΦ.swapped.isCuspKernel_source.star
   let c (m : InfinitePlace E × n' × n →₀ ℕ) := realConvPeterssonFactor e' (α m)
   intro κ S T ψ ψ' a b _ _ f hf P y y' K φ φ₀
-  obtain ⟨hy, h_form⟩ : y.val ∈ S.rapidFunctions ∧ T.IsForm e' (lift K φ₀ y) :=
+  obtain ⟨hy, h_form⟩ : y.val ∈ S.RapidAutomorphicForm ∧ T.IsForm e' (lift K φ₀ y) :=
     (hΦ.isArrow a b hf).left y
-  have hy' : y'.val ∈ T.rapidFunctions := y'.prop.mem_rapidFunctions he'
+  have hy' : y'.val ∈ T.RapidAutomorphicForm := y'.prop.mem_rapidAutomorphicForm he'
   let L : MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ :=
     (K.isLinearMap_petersson_lift hy hy').mk' _ ∘ₗ ((integrated (S.hom T)).flip f).toLinearMap ∘ₗ
       Fock.polyVector _
@@ -926,7 +922,7 @@ lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : Infinite
   have h_transpose (χ : 𝒮 (S.hom T)) :
       S.petersson (star y.val) (lift K.swap χ (star y'.val)) = T.petersson y' (lift K χ y) := by
     simpa only [petersson, starRingEnd_apply, Pi.star_apply, star_star] using
-      (K.integral_mul_lift_eq_integral_mul_lift_swap hy (star_mem_rapidFunctions hy')).symm
+      (K.integral_mul_lift_eq_integral_mul_lift_swap hy (star_mem_rapidAutomorphicForm hy')).symm
   exact ⟨h_lift, by rw [h_transpose, h_transpose, h_lift]⟩
 
 namespace IsArrow
@@ -937,7 +933,7 @@ lemma eq_formLift_of_coe_eq (hφ : IsArrow K e e' φ) {y : S.Form e} (z : T.Form
     (hz : z.val = lift K φ' y.val) : z = formLift K e e' φ' y := by
   -- Each of the two left inverses in `formLift` undoes the inclusion of its submodule: `y` is
   -- rapid, and `z` is a form of type `e'`.
-  let R : Submodule ℂ (G E s → ℂ) := S.rapidFunctions.toSubmodule
+  let R : Submodule ℂ (G E s → ℂ) := S.RapidAutomorphicForm.toSubmodule
   have h_rapid : R.subtype.leftInverse y.val = ⟨y.val, (hφ y).left⟩ :=
     leftInverse_apply_of_inj (ker_subtype R) ⟨y.val, (hφ y).left⟩
   have h_lift : z.val = K.liftBilin φ' (R.subtype.leftInverse y.val) := by rwa [h_rapid]
@@ -984,12 +980,12 @@ lemma inner_formLift_adjoint (hφ : IsArrow K e e' φ) {ε : GInf E s → ℂ} {
     (h_swap : IsArrow K.swap ε' ε φ) (hε' : ε' = star e') (he : e = star ε) (x : T.Form e')
     (y : S.Form e) :
     ⟪formLift K e e' φ y, x⟫_ℂ = ⟪y, conjForm he (formLift K.swap ε' ε φ (conjForm hε' x))⟫_ℂ := by
-  have hx_conj : star x.val ∈ T.rapidFunctions := (h_swap (conjForm hε' x)).left
+  have hx_conj : star x.val ∈ T.RapidAutomorphicForm := (h_swap (conjForm hε' x)).left
   have h_descent : (conjForm he (formLift K.swap ε' ε φ (conjForm hε' x))).val =
       star (lift K.swap φ (star x.val)) := congrArg star (h_swap.coe_formLift (conjForm hε' x))
   rw [inner_eq_petersson, inner_eq_petersson, hφ.coe_formLift, h_descent, ← conj_petersson,
     K.petersson_lift_eq_petersson_descent (hφ y).left
-      (by simpa using star_mem_rapidFunctions hx_conj), conj_petersson]
+      (by simpa using star_mem_rapidAutomorphicForm hx_conj), conj_petersson]
 
 end IsArrow
 

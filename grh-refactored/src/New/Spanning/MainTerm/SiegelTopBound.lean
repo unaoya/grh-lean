@@ -249,9 +249,7 @@ all basis vectors outside the definite part `X₀`. Then there is a real `D > 0`
 The constant `S.scaledSiegelConst` is `D` times the number of classes times the constant
 `S.siegelConst` of Siegel's formula. The normalized mass
 `Z.massRatio = μ Z * μ K(M) / F.unipotentMass ^ 2`, where `F.unipotentMass` is the product of the
-floor volumes below `ϱ`, is at most `μ_H K(M) * (μ K(M) ^ 2 * card Z.Cosets) * D`.
-Rewritten using the explicit construction.
-Rewritten using `integralOffLift`. -/
+floor volumes below `ϱ`, is at most `μ_H K(M) * (μ K(M) ^ 2 * card Z.Cosets) * D`. -/
 lemma IsFillingData.scaledSiegelConst_eq_and_massRatio_le
     [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [P : IntegralPlace (LocProd T)]
     {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
@@ -515,8 +513,7 @@ lemma IsFillingData.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup (hF : S.
   exact ⟨hc', inv_mul_eq_one.mp <|
     eq_one_of_mem_floorGroup_inf ⟨fixes, (unipotentBelow_eq_besselU le_rfl).ge hU⟩ (by simp)⟩
 
-/-- Sum the extensions of the pairings at supplied scales and take the nonnegative real part.
-Rewritten from `New.Filling.IsFillingData.exists_step_sum_fiberPairing`. -/
+/-- Sum the extensions of the pairings at supplied scales and take the nonnegative real part. -/
 noncomputable def stepSumFiberPairing (Z : F.IntermediateGroup) {J : Type} [Fintype J]
     (R : Matrix J J ℂ) (ω : J → ℕ → (LocProd T)ˣ) (u : J → J → (LocProd T)ˣ)
     (e : 𝔰.BesselIndex → LocProd T) : ℝ≥0 :=
@@ -613,8 +610,7 @@ density be the same number `w` for all `p`. Let the integral elements `n i` (`i 
 `F.congruenceSubgroup` in `Z` and the squared volume of `F.congruenceSubgroup`, add up to at most
 `F.headSumNormSq` at `g⁻¹`, where `g = S.toPlaces T (S.translateByClassReps c c' γ)` for
 `γ ∈ floorGroup 𝔰.ϱ` whose translate is integral off `T`: the pairings of the orbital integrals
-`F.scaledOrbitalIntegral` at `T` of two heads, summed against `R`.
-Rewritten using `congruenceCoset`. -/
+`F.scaledOrbitalIntegral` at `T` of two heads, summed against `R`. -/
 lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [WeilData E]
     (hF : S.IsFillingData T F) {side : FullOrCut} {Z : F.IntermediateGroup}
     {ι J : Type} [Fintype ι] [Fintype J] {c c' : S.Classes} {γ : S.G E} (hγ : γ ∈ floorGroup 𝔰.ϱ)
@@ -908,8 +904,7 @@ every `i`, the Gram matrix of the tensors `ρ p • ∫ W(y) ⊗ W((w_p γ i)⁻
 `G = (∏ v, (‖t‖_v² - N²)) ^ (k - 1)`. Then the squared norms of the sums over `p` of
 `S.cosetAmplitude` at `w_p γ i`, times `r ^ 2`, add up to at most
 `(1 + S.b⁻⁶) * S.scaledSiegelConst` times the real part of
-`∑ p q, R p q * F.lastEntryDensity / Z.massRatio`.
-Rewritten using `scaledSiegelConst_eq_and_massRatio_le`. -/
+`∑ p q, R p q * F.lastEntryDensity / Z.massRatio`. -/
 theorem IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity
     (hT_basis : S.latticeBasis ∈ intGL 𝔰.BesselIndex (integralOff T))
     (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)

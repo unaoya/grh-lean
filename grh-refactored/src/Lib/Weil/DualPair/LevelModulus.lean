@@ -7,7 +7,7 @@ public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPair.KernelLaws
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.ComplexGaussians.GaussianIntegral
 
 /-!
 # Level moduli and residue data as Schwartz–Bruhat functions
@@ -27,9 +27,10 @@ combination of the data `New.modDatum` of indicator functions of classes.
 * `New.Rows.liftFn_eq_residueDatum`, `New.exists_modulus_places_eq`: it is the lift of a function
   modulo a modulus `New.Modulus`, an ideal prime to its conjugate, with the same set of places;
   such a modulus exists if no `w i` is conjugate to a `w j`.
-* `New.exists_rho_finVec_vacElem_eq_sum_modDatum`: if `𝔪 = (star g)` and `g x` is integral, the
+* `New.finVecModDatumPhase_spec`: if `𝔪 = (star g)` and `g x` is integral, the
   translate of the vacuum by `x` is a combination of the data `New.modDatum` of the indicator
-  functions of classes modulo `𝔪`, with values of `New.stdLattice.selfDualAddChar` as coefficients.
+  functions of classes modulo `𝔪`, with coefficients obtained by applying
+  `New.stdLattice.selfDualAddChar` to `New.finVecModDatumPhase` for a section of reduction.
 
 Notions from other files:
 * `New.Modulus.liftFn`: A function Ψ of vectors mod 𝔪, read on finite adelic vectors: Ψ of the
@@ -194,7 +195,7 @@ lemma Rows.liftFn_eq_residueDatum {𝔪 : Modulus E} (h_places : places 𝔪 = r
       modulusResidue 𝔪 hi (𝔪.reduction ⟨idem 𝔪.places * z, hz⟩) = residueOrZero (z (w i)) := by
     simp [reduceAt, ← residueOrZero_coe, RingHom.codRestrict, hi]
   simp only [liftFn_apply, residueDatum, h_int]
-  split_ifs <;> simp [h_res, map, vecToMatrix]
+  split_ifs <;> simp [h_res, map]
 
 open Space stdLattice Ideal
 
@@ -260,8 +261,7 @@ private lemma modDatum_mul_star_mem {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {s
     simpa [𝔪.reduction_eq_zero_iff, h_ideal, map_span, mem_span_singleton'] using ha
   simpa [mul_assoc] using mul_mem c.2 (star_mem_Ô (hx q))
 
-/-- The integral vector used to evaluate the residues of the phase.
-Rewritten from `New.exists_rho_finVec_vacElem_eq_sum_modDatum`. -/
+/-- The integral vector used to evaluate the residues of the phase. -/
 noncomputable def modDatumIntegralVector (𝔪 : Modulus E) (x : n' × n → 𝔸f E)
     {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {star g})
     (hx : ∀ i : n' × n, algebraMap E (𝔸f E) g * x i ∈ Ô E) : n' × n → Ô E :=
@@ -269,8 +269,7 @@ noncomputable def modDatumIntegralVector (𝔪 : Modulus E) (x : n' × n → �
     exact modDatum_mul_star_mem h_ideal hx q ⟨𝔪.generator, 𝔪.generator_spec.1⟩
       (by simp [generator_spec])⟩
 
-/-- The adelic phase of the translated vacuum, given a lift of residues.
-Rewritten from `New.exists_rho_finVec_vacElem_eq_sum_modDatum`. -/
+/-- The adelic phase of the translated vacuum, given a lift of residues. -/
 noncomputable def finVecModDatumPhase (𝔪 : Modulus E) (x : n' × n → 𝔸f E)
     {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {star g})
     (hx : ∀ i : n' × n, algebraMap E (𝔸f E) g * x i ∈ Ô E)
@@ -323,23 +322,6 @@ lemma finVecModDatumPhase_spec {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {star g
   simp only [finVecModDatumPhase, ha, Finset.smul_sum, smul_smul, semichar,
     ← AddChar.map_add_eq_mul]
   rfl
-
-/-- Let the ideal of the modulus `𝔪` be `(star g)`, and let `x` be a finite adelic vector of
-`V.hom V' = Hom(V, V')` with `g x` in `Ô E` (integral). Apply the Heisenberg operator `ϱ` of
-`New.finVec x` (finite part `α x`, where `α` is the finite idele of the Weil data; real part zero)
-to the vacuum `vacElem`. The result is `∑_T New.stdLattice.selfDualAddChar E (z T) • New.modDatum V
-V' 𝔪 (Pi.single T 1) Fock.vacVector` for some `z`, where `T` runs over the matrices modulo `𝔪`, and
-each datum has real part the Gaussian `Fock.vacVector`, equals the lift of the indicator of `T` at
-the places dividing `𝔪`, and equals the vacuum elsewhere.
-HANDOFF: use `finVecModDatumPhase` and `finVecModDatumPhase_spec` with a section of reduction. -/
-lemma exists_rho_finVec_vacElem_eq_sum_modDatum {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {star g})
-    (hx : ∀ i : n' × n, algebraMap E (𝔸f E) g * x i ∈ Ô E) :
-    ∃ z : Matrix n' n 𝔪.ResidueRing → 𝔸f E,
-      (V.hom V').ϱ (finVec x) (Space.vacElem (V.hom V')) =
-        ∑ T : Matrix n' n 𝔪.ResidueRing,
-          selfDualAddChar E (z T) • modDatum V V' 𝔪 (Pi.single T 1) Fock.vacVector := by
-  obtain ⟨lift, h_lift⟩ := 𝔪.reduction_surjective.hasRightInverse
-  exact ⟨_, finVecModDatumPhase_spec V V' h_ideal hx lift h_lift⟩
 
 end ResidueDataApi
 

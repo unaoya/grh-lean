@@ -14,7 +14,7 @@ Notions from other files:
   `G E s = GInf E s × Gf E n` of `V`; `V.quotMeasure` integrates over the quotient by the rational
   points, and `HasLevel z J` says that `z` is right invariant under `J ⊆ Gf E n`.
 * `D.SourceForm` is the space `𝒜(X₀)` of algebraic forms on the definite unitary group of `X₀`,
-  with values in a Weyl module and of level `D.levelX 0`. `D.principalForms (D.spaceY 0)` is the
+  with values in a Weyl module and of level `D.levelX 0`. `D.PrincipalForm (D.spaceY 0)` is the
   space `𝒜(Y₀)` of forms on the group `G₀` of `Y₀` whose archimedean type is the discrete series of
   doubled parameter `D.paramW` and whose level is `J_M = D.chosenLevel`, the group of integral
   finite adelic points that reduce to `1` at every prime divisor of `D.piM`.
@@ -49,14 +49,14 @@ lemma isEquivariant_sourceFn (φ : D.SourceForm) :
 /-- The Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`, linear in the source form `φ` and
 conjugate linear in the form `y` on `Y₀`. Here `g` is an archimedean point of `G₀`, and `𝒲_φ` is
 formed with the linear form `t`. -/
-def besselPeriod : D.SourceForm →ₗ[ℂ] D.principalForms (D.spaceY 0) →ₗ⋆[ℂ] ℂ :=
-  have h_int (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0)) : Integrable
+def besselPeriod : D.SourceForm →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) →ₗ⋆[ℂ] ℂ :=
+  have h_int (φ : D.SourceForm) (y : D.PrincipalForm (D.spaceY 0)) : Integrable
       (fun r : (D.gradingY 0).besselGroup ↦
         (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1))))
       (D.gradingY 0).besselMeasure :=
     (D.isEquivariant_sourceFn t φ).integrable_mul y.1.2.toIsAutomorphic.conj (g, 1)
   LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ)
-    (fun (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0)) ↦
+    (fun (φ : D.SourceForm) (y : D.PrincipalForm (D.spaceY 0)) ↦
       ∫ r : (D.gradingY 0).besselGroup, (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1)))
         ∂(D.gradingY 0).besselMeasure)
     (fun φ ψ y ↦ by
@@ -71,7 +71,7 @@ def besselPeriod : D.SourceForm →ₗ[ℂ] D.principalForms (D.spaceY 0) →ₗ
 `t` a linear form on the Weyl module of its values. Let `y` be a form on `G₀` of discrete series
 type `D.paramW` and principal level `D.chosenLevel`. Then `D.besselPeriod g t φ y = ∫_{[R₀]} 𝒲_φ (r)
 conj (y (r g)) dr`. -/
-lemma besselPeriod_apply (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0)) :
+lemma besselPeriod_apply (φ : D.SourceForm) (y : D.PrincipalForm (D.spaceY 0)) :
     D.besselPeriod g t φ y =
       ∫ r : (D.gradingY 0).besselGroup,
         (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1)))
@@ -83,7 +83,7 @@ lemma besselPeriod_apply (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0))
 another Haar measure on `R₀(𝔸)` would multiply `𝒫` by a positive constant, which can be absorbed
 in `t`. -/
 def poincareAt (g : GInf D.E (D.signsY 0)) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
-    D.SourceForm →ₗ[ℂ] D.principalForms (D.spaceY 0) :=
+    D.SourceForm →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
   rieszMap (D.besselPeriod g t)
 
 /-- The defining property of the Poincaré map `𝒫 = D.poincareAt g t`. Let `g` be an archimedean
@@ -91,7 +91,7 @@ point of the unitary group `G₀` of `Y₀`, let `φ` be a source form and `t` a
 module `ρ = conjWeylRep` of its values. Let `y` be a form on `G₀` of level `D.chosenLevel` whose
 archimedean type is the discrete series of doubled parameter `D.paramW`. Then the Petersson product
 `⟨y, 𝒫 φ⟩` is the Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`. -/
-theorem inner_poincareAt (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0)) :
+theorem inner_poincareAt (φ : D.SourceForm) (y : D.PrincipalForm (D.spaceY 0)) :
     inner ℂ y (D.poincareAt g t φ) =
       ∫ r : (D.gradingY 0).besselGroup,
         (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1)))
@@ -116,7 +116,7 @@ theorem integral_mul_poincareAt (g : GInf D.E (D.signsY 0))
   -- The conjugate `y` of the sum of the translates of `z` lies in `𝒜(Y₀)`.
   have h_trace : HasLevel (z.levelTrace J D.chosenLevel) D.chosenLevel :=
     Space.Form.hasLevel_levelTrace D.chosenLevel hz_level
-  let y : D.principalForms (D.spaceY 0) :=
+  let y : D.PrincipalForm (D.spaceY 0) :=
     ⟨conjForm (star_star _).symm (z.levelTrace J D.chosenLevel),
       Space.mem_levelSpace_formRep_iff.2 fun k hk x ↦ congrArg star (h_trace k hk x)⟩
   have hy (x : New.G D.E (D.signsY 0)) : conj (y.1 x) = z.levelTrace J D.chosenLevel x :=

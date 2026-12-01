@@ -100,7 +100,7 @@ lemma framePoint_eq_mulVec (h : D.IsAdapted 1 b) (a : InfinitePlace E × r → �
       fun ((w, i) : InfinitePlace E × ((r ⊕ r) ⊕ n')) ↦
         (vecToMatrix a w ⊕ᵥ vecToMatrix c w ⊕ᵥ vecToMatrix z w) i := by
   ext ⟨w, i⟩
-  simp [vecToMatrix, framePoint, IsAdapted.mixedModel, mulVec, dotProduct, sum_prod_type,
+  simp [framePoint, IsAdapted.mixedModel, mulVec, dotProduct, sum_prod_type,
     Splitting.frameAt, realMatrix, blockDiagonal, G.adeleMatrix_one, add_right_comm]
 
 /-- At the infinite place `w`, the point `framePoint h a z c`, which is `L a + I z + K c`, is the
@@ -132,8 +132,8 @@ lemma posProj_mulVec_framePoint (h : D.IsAdapted 1 b) (a : InfinitePlace E × r 
   have h_half : ((2⁻¹ : ℂ) • (1 + T)) *ᵥ x =
       (vecToMatrix (midpoint ℂ a c) w ⊕ᵥ vecToMatrix (midpoint ℂ a c) w) ⊕ᵥ
         vecToMatrix (posProj (realSigns E s') *ᵥ z) w := by
-    ext ((i | i) | i) <;> simp [T, x, vecToMatrix, midpoint_eq_smul_add, posProj_eq, signMatrix,
-      smul_mulVec, add_mulVec, fromBlocks_mulVec, mulVec_diagonal, mul_add, add_comm]
+    ext ((i | i) | i) <;> simp [T, x, midpoint_eq_smul_add, posProj_eq, signMatrix,
+      smul_mulVec, add_mulVec, fromBlocks_mulVec, mulVec_diagonal, add_comm]
   calc (posProj (realSigns E s) *ᵥ framePoint h a z c) (w, l)
       = ((posProj s * atRealPlace (D.frameAt 1 b) w) *ᵥ x) l := by
         rw [← mulVec_mulVec, posProj, posProj, mulVec_diagonal, mulVec_diagonal, framePoint_apply h]
@@ -167,7 +167,7 @@ lemma star_framePoint_dotProduct (h : D.IsAdapted 1 b) (a c : InfinitePlace E ×
   rw [framePoint_eq_mulVec h, framePoint_eq_mulVec h, star_mulVec_dotProduct, mulVec_mulVec,
     conjTranspose_realMatrix_mul_self _ h, one_mulVec]
   -- It remains to split the sum over the three blocks of coordinates.
-  simp [vecToMatrix, sum_prod_type, sum_add_distrib, two_mul, dotProduct]
+  simp [sum_prod_type, sum_add_distrib, two_mul, dotProduct]
 
 /-- A vector `y` in the positive coordinates (fixed by `posProj`) is a point `L c + I z + K c`
 (`framePoint`) whose middle coordinate `z` is positive. -/
@@ -333,7 +333,7 @@ lemma framePoint_lineTermSplitting_diag (β : Bool) (a : InfinitePlace E → ℂ
       -((A.kAdelic i ()).1 w * (A.kCoord () i).1 w * a w) +
         -((A.lAdelic i ()).1 w * (A.lCoord () i).1 w * a w) := by
     rw [framePoint_eq_mulVec, frameAt_lineTermSplitting]
-    cases β <;> simp [x, realMatrix, mulVec, dotProduct, blockDiagonal, sum_prod_type, vecToMatrix,
+    cases β <;> simp [x, realMatrix, mulVec, dotProduct, blockDiagonal, sum_prod_type,
       univ_eq_empty, add_comm]
   linear_combination h_value - a w * h_real
 

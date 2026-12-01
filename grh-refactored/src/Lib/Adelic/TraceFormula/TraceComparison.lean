@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Landherr
+public import Lib.Adelic.HermitianIsometries.Landherr
 public import Lib.Adelic.TraceFormula.OrbitalUnfolding
 public import Lib.DiscreteSeries.Character.FormalDegree
-public import Lib.Adelic.Adeles.FiniteFrameGram
+public import Lib.Adelic.Unitary.FiniteFrameGram
 
 /-!
 # Comparison of traces of operators on forms for different spaces and signs

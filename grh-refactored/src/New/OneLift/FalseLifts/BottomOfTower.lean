@@ -75,11 +75,11 @@ lemma inclMatrix_apply_of_notMem_range {a : n} (ha : a ∉ Set.range ι) (b : r)
 /-- The vector `inclMatrix R ι *ᵥ μ = (μ, 0)` has the entry `μ b` at the index `ι b`. -/
 lemma inclMatrix_mulVec_apply_embedding [DecidableEq r] (μ : r → R) (b : r) :
     (inclMatrix R ι *ᵥ μ) (ι b) = μ b := by
-  simp [inclMatrix, mulVec, dotProduct, one_apply]
+  simp [mulVec, dotProduct, one_apply]
 
 lemma inclMatrix_mulVec_apply_of_notMem_range (μ : r → R) {a : n} (ha : a ∉ Set.range ι) :
     (inclMatrix R ι *ᵥ μ) a = 0 := by
-  simp [mulVec, dotProduct, inclMatrix_apply_of_notMem_range ι ha]
+  simp only [mulVec, dotProduct, inclMatrix_apply_of_notMem_range ι ha, zero_mul, Finset.sum_const_zero]
 
 /-- The row `inclMatrix R ι *ᵥ μ`, which is `μ` at the indices `ι` and `0` elsewhere, times `x`
 equals `μ` times the rows `ι` of `x`, that is, `μ ᵥ* x.submatrix ι id`. -/
@@ -115,14 +115,14 @@ lemma completeColumns_apply_of_notMem [DecidableEq r]
 lemma map_completeColumns (f : R →+* R') (u : Matrix n r R) :
     (completeColumns ι u).map f = completeColumns ι (u.map f) := by
   ext a b
-  simp [completeColumns, inclMatrix, mul_apply, one_apply, apply_ite f]
+  simp [completeColumns, mul_apply, one_apply, apply_ite f]
 
 variable [Fintype n]
 
 omit [Fintype r] in
 lemma vecMul_inclMatrix (l : n → R) : l ᵥ* inclMatrix R ι = l ∘ ι := by
   ext b
-  simp [inclMatrix, vecMul, dotProduct, one_apply]
+  simp [vecMul, dotProduct, one_apply]
 
 /-- The matrix `h_v = (1 + v λ, v λ'; 0, 1)` of a column `v` and a row `l = (λ, λ')`, where `λ` has
 the entries of `l` indexed by `ι` and `λ'` has the other entries. -/
@@ -167,7 +167,7 @@ omit [Fintype n] in
 lemma map_rowShear (f : R →+* R') (v : r → R) (l : n → R) :
     (rowShear ι v l).map f = rowShear ι (f ∘ v) (f ∘ l) := by
   ext a b
-  simp [rowShear, inclMatrix, mulVec, dotProduct, vecMulVec_apply, one_apply, apply_ite f]
+  simp [rowShear, mulVec, dotProduct, vecMulVec_apply, one_apply, apply_ite f]
 
 /-- If `tᵀ e = e sᵀ` for `e = inclMatrix R ι = (1, 0)ᵀ`, the first block of `t` is `s`. -/
 lemma submatrix_eq_of_transpose_mul_inclMatrix [DecidableEq r]
@@ -182,7 +182,8 @@ lemma apply_eq_zero_of_transpose_mul_inclMatrix {ι : r ↪ n} {t : Matrix n n R
     (hts : tᵀ * inclMatrix R ι = inclMatrix R ι * sᵀ) (a : r) {b : n} (hb : b ∉ Set.range ι) :
     t (ι a) b = 0 :=
   calc t (ι a) b = (inclMatrix R ι * sᵀ) b a := by simp [← hts, mul_inclMatrix]
-    _ = 0 := by simp [mul_apply, inclMatrix_apply_of_notMem_range ι hb]
+    _ = 0 := by
+      simp only [mul_apply, inclMatrix_apply_of_notMem_range ι hb, zero_mul, Finset.sum_const_zero]
 
 end Blocks
 
@@ -293,8 +294,7 @@ omit [Fintype r] [DecidableEq r] [DecidableEq n] in
 /-- Let a row `μ` annihilate `x` and have a nonzero entry of largest modulus at an index `ι b`,
 strictly larger than the entries outside `ι` unless `chosen` holds; the modulus is the valuation
 `v` at `w`. Dividing `μ` by this entry gives an annihilating row: an integral row `l` with
-`l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless `chosen` holds.
-Rewritten from `exists_isAnnihilatingRow_of_max` to give the value explicitly. -/
+`l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless `chosen` holds. -/
 noncomputable def maximalMinorAnnihilatingRow {μ : n → LocField w} {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) (a : n) : LocInt w :=
   ⟨μ a / μ (ι b), by
@@ -302,7 +302,7 @@ noncomputable def maximalMinorAnnihilatingRow {μ : n → LocField w} {b : r}
     simp [mem_LocInt, div_le_one₀ h_pos, h_max]⟩
 
 omit [Fintype r] [DecidableEq r] [DecidableEq n] in
-/-- Specification of the expression from `exists_isAnnihilatingRow_of_max`. -/
+/-- The normalized row from a maximal pivot is an annihilating row for the matrix. -/
 lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x = 0) {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b)))
     (h_lt : ¬chosen → ∀ a : n, a ∉ Set.range ι → v (μ a) < v (μ (ι b))) :
@@ -319,16 +319,12 @@ lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x 
   · have h_small : v (l a).val < 1 := by simpa [l, div_lt_one₀ h_pos] using h_lt h_not a ha
     rw [← residueOrZero_coe, residueOrZero_eq_zero.2 h_small.ne]
 
-/-- The first column of greatest valuation in the supplied order.
-Rewritten from `exists_isAnnihilatingRow_of_det_eq_zero` and
-`exists_isAnnihilatingRow_of_one_le`. -/
+/-- The first column of greatest valuation in the supplied order. -/
 noncomputable def maximalValuationColumn (order : List r) (f : r → LocField w) (b₀ : r) : r :=
   (order.argmax fun b ↦ v (f b)).getD b₀
 
 omit [Fintype r] [DecidableEq r] in
-/-- With every column in the list, the selected column bounds all valuations.
-Rewritten from `exists_isAnnihilatingRow_of_det_eq_zero` and
-`exists_isAnnihilatingRow_of_one_le`. -/
+/-- With every column in the list, the selected column bounds all valuations. -/
 lemma maximalValuationColumn_spec (order : List r) (horder : ∀ b : r, b ∈ order)
     (f : r → LocField w) (b₀ c : r) :
     v (f c) ≤ v (f (maximalValuationColumn order f b₀)) := by
@@ -341,14 +337,12 @@ lemma maximalValuationColumn_spec (order : List r) (horder : ∀ b : r, b ∈ or
   | some b =>
       exact List.le_of_mem_argmax (f := fun b : r ↦ v (f b)) (horder c) (by simp [h])
 
-/-- The block-ratio row on the selected indices and minus one in the outside coordinate.
-Rewritten from `exists_isAnnihilatingRow_of_one_le`. -/
+/-- The block-ratio row on the selected indices and minus one in the outside coordinate. -/
 noncomputable def blockRatioAnnihilatingRow (ι : r ↪ n) (x : Matrix n r (LocField w)) (a : n) :
     n → LocField w :=
   inclMatrix (LocField w) ι *ᵥ (x * (x.submatrix ι id)⁻¹) a - Pi.single a 1
 
-/-- The block-ratio row annihilates the matrix when its square minor is invertible.
-Rewritten from `exists_isAnnihilatingRow_of_one_le`. -/
+/-- The block-ratio row annihilates the matrix when its square minor is invertible. -/
 lemma blockRatioAnnihilatingRow_spec (h_unit : IsUnit (x.submatrix ι id).det) (a : n) :
     blockRatioAnnihilatingRow ι x a ᵥ* x = 0 := by
   let y : Matrix n r (LocField w) := x * (x.submatrix ι id)⁻¹
@@ -359,7 +353,7 @@ lemma blockRatioAnnihilatingRow_spec (h_unit : IsUnit (x.submatrix ι id).det) (
 /-- If the block `x'` of the rows `ι` of `x` is singular, then `x` has an annihilating row: an
 integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless
 `chosen` holds.
-Rewritten using `maximalMinorAnnihilatingRow`. -/
+The proof uses `maximalMinorAnnihilatingRow`. -/
 lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det = 0) :
     ∃ l : n → LocInt w, IsAnnihilatingRow ι chosen x l := by
   -- Take the row `(λ, 0)` with `λ ≠ 0` and `λ x' = 0`, and an entry of `λ` of largest modulus.
@@ -387,7 +381,7 @@ lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det =
 outside `ι`, an entry of valuation `v ≥ 1` at `w`, and `v > 1` unless `chosen` holds. Then `x` has
 an annihilating row: an integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo
 `w` outside `ι` unless `chosen` holds.
-Rewritten using `maximalMinorAnnihilatingRow`. -/
+The proof uses `maximalMinorAnnihilatingRow`. -/
 lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).det) {a : n}
     (ha : a ∉ Set.range ι) {b₀ : r} (h_ge : 1 ≤ v ((x * (x.submatrix ι id)⁻¹) a b₀))
     (h_gt : ¬chosen → 1 < v ((x * (x.submatrix ι id)⁻¹) a b₀)) :
@@ -479,7 +473,7 @@ noncomputable def finiteOrbitMean {J V : Type*} [Group J] [AddCommGroup V] [Modu
 
 /-- Let a vector `f` have finitely many translates under a group `J`. There is a vector `f₁`, the
 mean of these translates, that is invariant under `J` and such that `L f₁ = c` for every linear form
-`L` with the constant value `c` on the translates. Rewritten for the explicit finite-orbit average. -/
+`L` with the constant value `c` on the translates. -/
 lemma finiteOrbitMean_spec {J V : Type*} [Group J] [AddCommGroup V]
     [Module ℂ V] (ρ : Representation ℂ J V) {f : V} (h_fin : (Set.range fun h : J ↦ ρ h f).Finite) :
     (∀ h : J, ρ h (finiteOrbitMean ρ h_fin) = finiteOrbitMean ρ h_fin) ∧
@@ -678,7 +672,7 @@ lemma leftMul_mem_integralBox_iff {S : Set (FinPlace E)} (k : stdLevel E n) {x :
     rintro ⟨a, b⟩
     have h_entry : idem S * leftMul E r n k x (a, b) =
         ∑ c : n, (k.val : Matrix n n (𝔸f E)) a c * (idem S * x (c, b)) := by
-      simp [leftMul_apply, matrixToVec, vecToMatrix, mul_apply, mul_sum, mul_left_comm]
+      simp [leftMul_apply, mul_apply, mul_sum, mul_left_comm]
     refine Set.mem_of_eq_of_mem h_entry (sum_mem (S := Ô E) fun c _ ↦ ?_)
     exact mul_mem (mem_stdLevel.1 k.prop a c) (hx (c, b))
   exact ⟨fun h ↦ by simpa using h_le k⁻¹ h, h_le k⟩
@@ -708,8 +702,7 @@ lemma cosetIndicator_leftMul_inv_of_fixed {S : Set (FinPlace E)} (t : (𝔸f E)�
 
 variable [Fintype r] [DecidableEq r] {O : DescentPair E r n}
 
-/-- Assemble the commuting local components at the places of the descent pair.
-Rewritten from `exists_atPlace_eq`. -/
+/-- Assemble the commuting local components at the places of the descent pair. -/
 noncomputable def assembleAtPlaces (O : DescentPair E r n) {m : Type*} [Fintype m] [DecidableEq m] :
     (∀ j : O.ChosenIndex ⊕ O.TwistIndex, GL m (LocField (O.placeAt j))) →* Gf E m :=
   MonoidHom.noncommPiCoprod (fun i ↦ ofSplitPlace (n := m) (O.apart.star_ne i i)) fun i j hij g h ↦
@@ -719,7 +712,7 @@ noncomputable def assembleAtPlaces (O : DescentPair E r n) {m : Type*} [Fintype 
         exact atPlace_ofSplitPlace_of_ne _ h (O.apart.injective.ne hij) (O.apart.star_ne i j))
 
 omit [DecidableEq n] in
-/-- Support and components of the assembled point. Rewritten from `exists_atPlace_eq`. -/
+/-- Support and components of the assembled point. -/
 lemma assembleAtPlaces_spec {m : Type*} [Fintype m] [DecidableEq m]
     (g : ∀ j : O.ChosenIndex ⊕ O.TwistIndex, GL m (LocField (O.placeAt j))) :
     O.assembleAtPlaces g ∈ supportedOn m O.places ∧
@@ -737,15 +730,14 @@ lemma assembleAtPlaces_spec {m : Type*} [Fintype m] [DecidableEq m]
       atPlace_ofSplitPlace_of_ne _ (g i) (O.apart.injective.ne (Finset.ne_of_mem_erase hi).symm)
         (O.apart.star_ne j i)
 
-/-- Assemble integral local components as a point of the maximal level.
-Rewritten from `exists_stdLevel_atPlace_eq`. -/
+/-- Assemble integral local components as a point of the maximal level. -/
 noncomputable def assembleStdLevel (O : DescentPair E r n)
     (τ : ∀ j : O.ChosenIndex ⊕ O.TwistIndex, GL n (LocInt (O.placeAt j))) : stdLevel E n :=
   let g j := GeneralLinearGroup.map (LocInt (O.placeAt j)).subtype (τ j)
   ⟨O.assembleAtPlaces g, (mem_stdLevel_iff_of_supportedOn (assembleAtPlaces_spec g).1).2
     (Set.forall_mem_range.2 fun j ↦ ⟨τ j, ((assembleAtPlaces_spec g).2 j).symm⟩)⟩
 
-/-- Local components of the integral assembly. Rewritten from `exists_stdLevel_atPlace_eq`. -/
+/-- Local components of the integral assembly. -/
 lemma assembleStdLevel_spec (τ : ∀ j : O.ChosenIndex ⊕ O.TwistIndex, GL n (LocInt (O.placeAt j))) :
     ∀ j, (O.assembleStdLevel τ).val.atPlace (O.placeAt j) =
       GeneralLinearGroup.map (LocInt (O.placeAt j)).subtype (τ j) :=
@@ -847,13 +839,12 @@ lemma idem_smul_eq_of_matrixAt_eq {x y : n × r → 𝔸f E}
   · rw [← matrixAt_apply, ← matrixAt_apply (x := y), h_eq j]
   · rw [idem_of_notMem hw, zero_mul, zero_mul]
 
-/-- The components of a matrix that is integral at the places of `O` are integral matrices.
-Rewritten from `exists_eq_map_of_mem_integralBox` by evaluating integral entries at the specified places. -/
+/-- The components of a matrix that is integral at the places of `O` are integral matrices. -/
 noncomputable def integralBoxEntries {x : n × r → 𝔸f E} (hx : x ∈ integralBox (n × r) O.places) :
     ∀ j : O.ChosenIndex ⊕ O.TwistIndex, Matrix n r (LocInt (O.placeAt j)) :=
   fun j a b ↦ ⟨x (a, b) (O.placeAt j), idem_mul_mem_Ô.1 (hx (a, b)) _ ⟨j, rfl⟩⟩
 
-/-- Entrywise identity from `exists_eq_map_of_mem_integralBox`. -/
+/-- The integral entries recover the local matrix under the inclusion into the local field. -/
 lemma integralBoxEntries_spec {x : n × r → 𝔸f E} (hx : x ∈ integralBox (n × r) O.places) (j : O.ChosenIndex ⊕ O.TwistIndex) :
     matrixAt (O.placeAt j) x = (integralBoxEntries hx j).map (LocInt (O.placeAt j)).subtype := rfl
 
@@ -870,7 +861,7 @@ end
 `Ψ(h x) = c Ψ(x)`, where `leftMul` is the action `x ↦ h x` and `c` is the conjugate of
 `O.levelChar h = ∏_{w ∈ Q} χ_w(det h')⁻¹`, with `h'` the block of the rows and columns `O.incl` of
 the reduction of `h` at `w`.
-Rewritten using `integralBoxEntries`. -/
+The proof uses `integralBoxEntries`. -/
 lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 𝔸f E) :
     O.translatedBlockFn A (leftMul E r n h x) = star (O.levelChar h) * O.translatedBlockFn A x := by
   -- Both sides vanish unless `u = x A` is integral at the places of `O`; then the rule holds for
@@ -904,22 +895,19 @@ lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 
   rw [residueDatum_of_eq_map _ Z hZ, residueDatum_of_eq_map _ _ h_mul, funext h_red, h_char]
   exact residueBlockDatum_mul τ₀ _
 
-/-- The matrix on the support becomes integral after right multiplication by `A`.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+/-- The matrix on the support becomes integral after right multiplication by `A`. -/
 lemma translatedBlock_integral {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) :
     matrixToVec (vecToMatrix x * (A : Matrix r r (𝔸f E))) ∈ integralBox (n × r) O.places :=
   by_contra fun h ↦ hx (residueDatum_of_notMem O.residueBlockDatum h)
 
-/-- Integral entries of the translated support point.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+/-- Integral entries of the translated support point. -/
 noncomputable def translatedBlockEntries {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) :
     ∀ j : O.ChosenIndex ⊕ O.TwistIndex, Matrix n r (LocInt (O.placeAt j)) :=
   integralBoxEntries (translatedBlock_integral hx)
 
-/-- Reductions of the support point in the chosen and twisted blocks.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+/-- Reductions of the support point in the chosen and twisted blocks. -/
 lemma translatedBlockEntries_spec {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) :
     let u := translatedBlockEntries hx
@@ -932,8 +920,7 @@ lemma translatedBlockEntries_spec {A : Gf E r} {x : n × r → 𝔸f E}
   rwa [translatedBlockFn, residueDatum_of_eq_map _ u hu, residueBlockDatum, ite_ne_right_iff,
     prod_ne_zero_iff] at hx
 
-/-- Determinant of the completed local columns on the support.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+/-- Determinant of the completed local columns on the support. -/
 lemma isUnit_completeTranslatedBlock {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) (j : O.ChosenIndex ⊕ O.TwistIndex) :
     IsUnit (completeColumns O.incl (translatedBlockEntries hx j)).det := by
@@ -945,8 +932,7 @@ lemma isUnit_completeTranslatedBlock {A : Gf E r} {x : n × r → 𝔸f E}
   · simp only [h_chosen i, submatrix_inclMatrix, det_one, isUnit_one]
   · exact MulChar.apply_ne_zero_iff.1 (h_twist i (mem_univ i))
 
-/-- Complete the local columns and assemble the matrices at the specified places.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+/-- Complete the local columns and assemble the matrices at the specified places. -/
 noncomputable def translatedBlockLevel {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) : stdLevel E n :=
   O.assembleStdLevel fun j ↦ GeneralLinearGroup.mk'' (completeColumns O.incl
@@ -955,8 +941,7 @@ noncomputable def translatedBlockLevel {A : Gf E r} {x : n × r → 𝔸f E}
 /-- If the block datum of `O`, translated on the right by `A` (`translatedBlockFn`), is nonzero at
 the finite adelic `n × r` matrix `x`, then at the places of `O` the matrix `x` equals `h ι A⁻¹` for
 some `h` in the level group of `O`. Here `ι` is the inclusion matrix of `O.incl`, and
-multiplication by `idem O.places` keeps only the components at the places of `O`.
-Rewritten from `exists_leftMul_eq_of_translatedBlockFn_ne_zero`. -/
+multiplication by `idem O.places` keeps only the components at the places of `O`. -/
 lemma translatedBlockLevel_spec {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) :
     let h := translatedBlockLevel hx
@@ -1174,10 +1159,10 @@ def descentPairing : ((n × r → 𝔸f E) → ℂ) →ₗ[ℂ] O.FormV →ₗ�
     ((O.W.hom (stdSpace E n)).integrated (polyVector (realSigns E (homSigns O.signs 1)) P) ∘L
       .apply ℂ (𝒮 (O.W.hom (stdSpace E n))) (vacElem (O.W.hom (stdSpace E n)))).toLinearMap ∘ₗ
       schrodingerOp (O.W.hom (stdSpace E n)) O.places
-  let coeff : O.FormV →ₗ⋆[ℂ] (stdSpace E n).rapidFunctions.toSubmodule :=
-    .codRestrict (stdSpace E n).rapidFunctions.toSubmodule
+  let coeff : O.FormV →ₗ⋆[ℂ] (stdSpace E n).RapidAutomorphicForm.toSubmodule :=
+    .codRestrict (stdSpace E n).RapidAutomorphicForm.toSubmodule
       ((starLinearEquiv ℂ).toLinearMap ∘ₛₗ (algFormCoeff 1 u).domRestrict _)
-      fun y : O.FormV ↦ (isAutomorphic_star_algFormCoeff u y).mem_rapidFunctions fun _ _ ↦ rfl
+      fun y : O.FormV ↦ (isAutomorphic_star_algFormCoeff u y).mem_rapidAutomorphicForm fun _ _ ↦ rfl
   (((pairThetaKer O.W (stdSpace E n) O.charW 1).swap.liftBilin ∘ₗ datum).compr₂ (.proj g)).compl₂
     coeff
 
@@ -1266,13 +1251,13 @@ twisted by the character `O.charW` of `U(1)`, on data on `Hom(W, V)`; the argume
 is the finite adelic point `A` of `U(W)`. The block datum `O.blockDatum` is `Ψ_bl ⊗ vac`, that is
 `schrodingerOp` of a function `Ψ_bl` of the components at the places of `O` applied to the vacuum
 `vacElem`. If `A` is `1` away from these places and their conjugates, it sends `Ψ_bl ⊗ vac` to a
-nonzero multiple of `Ψ_bl(· A) ⊗ vac`, with `Ψ_bl(· A) = O.translatedBlockFn A`.
-Rewritten from `exists_pairWeil_blockDatum_eq_smul` to give the value explicitly. -/
+nonzero multiple of `Ψ_bl(· A) ⊗ vac`, with `Ψ_bl(· A) = O.translatedBlockFn A`. -/
 noncomputable def blockDatumPhase (O : DescentPair E r n) (A : Gf E r) : ℂ :=
   (((1 : AutChar E).spaceChar (Fintype.card n)).val (detOn O.places A.val) : ℂ)⁻¹ *
     √(ideleAbs (detOn O.places A.val)) ^ Fintype.card n
 
-/-- Specification of the expression from `exists_pairWeil_blockDatum_eq_smul`. -/
+/-- The Weil translate of the block datum has the stated nonzero phase and translated residue
+function. -/
 lemma blockDatumPhase_spec {A : Gf E r} (hA : A ∈ supportedOn r O.places) :
     let c := blockDatumPhase O A
     c ≠ 0 ∧ pairWeil O.W (stdSpace E n) O.charW 1 ((1, A), 1, 1) O.blockDatum.val =
@@ -1298,7 +1283,7 @@ is supported on the matrices that are integral at the places of `O` and, at the 
 rows `O.incl`. Suppose that the lift for `Ψ = Ψ_bl` is zero at all points, and that the finite
 adelic point `A` of `U(W)` is `1` away from the places of `O` and their conjugates. Then
 `B(Ψ_bl(· A), y) = 0`.
-Rewritten using `blockDatumPhase`. -/
+The proof uses `blockDatumPhase`. -/
 lemma descentPairing_translatedBlockFn_eq_zero (u : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (P : MvPolynomial (InfinitePlace E × n × r) ℂ) (g : G E O.signs) {y : O.FormV}
     (h_datum : BlockDescentVanishes u P y) {A : Gf E r} (hA : A ∈ supportedOn r O.places) :
@@ -1312,7 +1297,7 @@ lemma descentPairing_translatedBlockFn_eq_zero (u : (WeylIndex n O.columnCount �
   obtain ⟨hc, h_move⟩ := spec
   let L := K.liftFunctional Y
   have hL : ∀ φ h, lift K φ Y h = L h φ :=
-    K.liftFunctional_apply ((isAutomorphic_star_algFormCoeff u y).mem_rapidFunctions fun _ _ ↦ rfl)
+    K.liftFunctional_apply ((isAutomorphic_star_algFormCoeff u y).mem_rapidAutomorphicForm fun _ _ ↦ rfl)
   have h_act : K.ω (1, (1, A)) (integrated _ v O.blockDatum.val) =
       c • integrated _ v (schrodingerOp _ O.places (O.translatedBlockFn A) (vacElem _)) := by
     change pairWeil O.W (stdSpace E n) O.charW 1 ((1, A), 1, 1) _ = _
@@ -1341,8 +1326,7 @@ the block datum `Ψ_bl ⊗ vac`. Let `z` have an integral block ratio at every p
 `z'` of the rows `O.incl` is invertible, and for the other rows `z''` the matrix `z'' z'⁻¹` is
 integral, and `≡ 0` at the chosen places. Then `B(1_C, y) = 0` for large `i`, where `1_C` is the
 indicator of the class `C` of `z` modulo `i!` at the places of `O` and `factorialIdele E i` is the
-number `i!` as a finite idele.
-Rewritten using the finite orbit mean of the coset indicator. -/
+number `i!` as a finite idele. -/
 lemma eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio
     (u : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (P : MvPolynomial (InfinitePlace E × n × r) ℂ) (g : G E O.signs) {y : O.FormV}
@@ -1487,8 +1471,7 @@ lemma sum_blockAction_eq_zero {y : O.FormV} [DecidableEq O.TwistIndex]
     rw [← sum_smul, sum_inv_det_hyperplaneGroup_eq_zero hχ hl, zero_smul]
 
 omit [DecidableEq O.ChosenIndex] in
-/-- A row shear lifting an invertible residue matrix is integral and invertible.
-Rewritten from `exists_leftMul_eq_and_blockAction_eq`. -/
+/-- A row shear lifting an invertible residue matrix is integral and invertible. -/
 lemma isUnit_rowShear_of_residue {j : O.ChosenIndex ⊕ O.TwistIndex}
     (v : r → LocInt (O.placeAt j)) (l : n → LocInt (O.placeAt j))
     {s : GL r (ResField (O.placeAt j))}
@@ -1499,8 +1482,7 @@ lemma isUnit_rowShear_of_residue {j : O.ChosenIndex ⊕ O.TwistIndex}
     rw [RingHom.map_det, RingHom.mapMatrix_apply, map_rowShear, det_rowShear, hs]
   exact (isUnit_map_iff (residue _) _).1 (h_det.trans_ne s.det_ne_zero).isUnit
 
-/-- The level element with a prescribed row shear at one place.
-Rewritten from `exists_leftMul_eq_and_blockAction_eq`. -/
+/-- The level element with a prescribed row shear at one place. -/
 noncomputable def singleShearLevel [DecidableEq O.TwistIndex] {j : O.ChosenIndex ⊕ O.TwistIndex}
     (v : r → LocInt (O.placeAt j)) (l : n → LocInt (O.placeAt j))
     (h : IsUnit (rowShear O.incl v l).det) : stdLevel E n :=
@@ -1512,7 +1494,7 @@ entries are `≡ 0` if `w ∈ Q`. Let `s = 1 + v λ` be invertible over the resi
 column `v`. Then there is an element `h` of the maximal level `stdLevel E n` such that `h z` and `z`
 have the same components at the places of `O` and right translation of `y` by `h` gives the form
 `O.blockAction s y = χ_w(det s)⁻¹ s̄ y` of `s` at `w`. Here `s̄` is `s`, acting by `O.formAction`,
-if `w` is a chosen place, and is `1` if `w ∈ Q`. Rewritten from `exists_leftMul_eq_and_blockAction_eq`. -/
+if `w` is a chosen place, and is `1` if `w ∈ Q`. -/
 lemma singleShearLevel_spec [DecidableEq O.TwistIndex] {z : n × r → 𝔸f E}
     {j : O.ChosenIndex ⊕ O.TwistIndex} {l : n → LocInt (O.placeAt j)}
     (hl : IsAnnihilatingRow O.incl j.isLeft (matrixAt (O.placeAt j) z) l)

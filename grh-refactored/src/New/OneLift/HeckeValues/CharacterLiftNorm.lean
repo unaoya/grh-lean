@@ -1,6 +1,7 @@
 module
 
 public import New.Determinant.Norms.AdjointThetaLift
+public import New.Foundation.Fields.CriticalPairs
 public import New.OneLift.HeckeValues.CharacterLift
 
 /-!
@@ -9,23 +10,23 @@ public import New.OneLift.HeckeValues.CharacterLift
 Let `p = (ν, z)` be a critical pair (`New.Data.CriticalPair`) with `z ≥ 2` and `ϑ` a tame character
 with set of places `Q`. The first section defines the lift `φ` of `ν ϑ` from `U(1)` to the definite
 `U(2 z)`, a denominator for its values, and its normalized squared norm. The second section works
-with any lift data `X` (`New.LValueData`) and the lift `X.trivialLift`, which differs from `φ` by
+with any lift data `X` (`New.LValueData`) and the lift `X.pairLift`, which differs from `φ` by
 the scales of the vacuum and of the derivatives. For even rank `2 k ≥ 4` its squared norm is an
 explicit multiple of the value at `k` of the partial Hecke `L`-function of `X.u1Char⁻¹`, where
 `X.u1Char` is the character of the data.
 
 ## Main definitions and results
 
-* `New.Data.CriticalPair.trivialLift`: the lift `φ` of `ν ϑ`, which is the lift for these data times
+* `New.Data.CriticalPair.normalizedPairLift`: the lift `φ` of `ν ϑ`, which is the lift for these data times
   `vacuumScale ^ card n` and `(π̄ * jetScale) ^ rowLengthSum`, where `π = D.piMBar`.
 * `New.Data.CriticalPair.denomBound`: a denominator `n_ν` for the values of `φ`.
 * `New.Data.CriticalPair.algPart`: the squared norm of `φ` divided by `N(Q) ^ (2 z - 1)`;
   `New.Data.CriticalPair.integralAlgebraicPart` is its multiple by
   `n_L = chosenGroupOrder * denomBound ^ 2`.
-* `New.LValueData.trivialLift_eq_smul_thetaLift`: `X.trivialLift` is the theta lift of the constant
+* `New.LValueData.pairLift_eq_smul_thetaLiftOfOne`: `X.pairLift` is the theta lift of the constant
   function `1` times the index of the level of `U(1)`.
-* `New.LValueData.hasLiftHeckePolynomial_trivialLift`: at split places off the level,
-  `X.trivialLift` is spherical, with the Hecke polynomials of a lift of the trivial system
+* `New.LValueData.hasLiftHeckePolynomial_pairLift`: at split places off the level,
+  `X.pairLift` is spherical, with the Hecke polynomials of a lift of the trivial system
   (`New.DescentPair.HasLiftHeckePolynomial`).
 * `New.LValueData.inner_thetaLift_constForm_self`: Rallis' inner product formula
   `New.SiegelWeil.IsSharp.petersson_lift_eq_integral` for the constant `1`. It gives the squared
@@ -65,17 +66,6 @@ namespace New.Data.CriticalPair
 
 variable {P : Parameters} {D : Data P} (p : D.CriticalPair) (n : Type) [Fintype n] [DecidableEq n]
 
-/-- For the pair `p = (ν, z)`, the index set `n` has `2 z` elements, and `z ≥ 2`. -/
-abbrev HasLiftRank : Prop := card n = 2 * p.z ∧ 2 ≤ p.z
-
-/-- The pair `p = (ν, z)`, with `ν` of weight `-c`, has empty row: `c τ = z` at every infinite place
-`τ`. Moreover the index set `n` has `2 z` elements, and `z ≥ 2`. -/
-abbrev HasEmptyRow : Prop := (∀ τ : D.Φ, p.negWeight τ = p.z) ∧ p.HasLiftRank n
-
-/-- The sum `∑ τ, (c τ - z)` of the row lengths of the pair `p = (ν, z)` with `ν` of weight `-c`. It
-is the total order of the derivatives in the lift. -/
-@[simp] abbrev rowLengthSum : ℕ := ∑ τ : D.Φ, (p.negWeight τ - p.z)
-
 /-- A denominator for the values of the lift: the number `n_ν = M ^ (4 f z) * (M d) ^ j`, where
 `M = D.M`, `f = D.f` is the number of infinite places, `d = P.d`, and `j = p.rowLengthSum` is the
 sum of the row lengths. -/
@@ -102,15 +92,20 @@ It is the lift for the data `lValueData H ϑ`, multiplied by `vacuumScale ^ card
 vacuum integral, and by the power `rowLengthSum` of the scale `star piMBar * jetScale` of the
 derivatives. Both scales are taken at `towerExp = D.towerExp`, the exponent that selects the field
 `D.E = P.E towerExp`. -/
-def trivialLift : (lValueData H ϑ).descentPair.FormV :=
+def normalizedPairLift : (lValueData H ϑ).descentPair.FormV :=
   (P.vacuumScale D.towerExp ^ card n *
       (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum) •
-    (lValueData H ϑ).trivialLift
+    (lValueData H ϑ).pairLift
 
 /-- The algebraic part `L^alg(z, ν ϑ) = ‖φ‖ ^ 2 / N(Q) ^ (2 z - 1)`, viewed in `ℂ`: the squared norm
-of the lift `φ = trivialLift H ϑ`, divided by a power of the product `N(Q)` of the norms of the
+of the lift `φ = normalizedPairLift H ϑ`, divided by a power of the product `N(Q)` of the norms of the
 places in the set `Q` of `ϑ`. -/
-@[simp] def algPart : ℂ := ‖trivialLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1)
+def algPart : ℂ := ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1)
+
+/-- Compute the algebraic part of the L-value from the squared norm of the normalized pair lift
+and the norm of the twist modulus. -/
+lemma algPart_eq_norm_sq_div :
+    algPart H ϑ = ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1) := rfl
 
 /-- The multiple `n_L L^alg(z, ν ϑ)` of `algPart H ϑ` by the natural number
 `n_L = chosenGroupOrder * denomBound ^ 2`. -/
@@ -123,7 +118,7 @@ end AlgebraicPartDefs
 /-!
 ## The lift of the constant function and the squared norm
 
-This section concerns the unscaled lift `New.LValueData.trivialLift` from `U(1)` to the definite
+This section concerns the unscaled lift `New.LValueData.pairLift` from `U(1)` to the definite
 `U(n)`, for lift data `X`. Here `New.AutChar.L μ S` is the `L`-function of `x ↦ μ(x / x̄)` without
 the factors at `S` and its conjugates, and `New.hookNumber` is the squared Fock norm of the highest
 vector of a weight.
@@ -157,14 +152,22 @@ lemma LValueData.isForm_const_one :
   exact isForm_ofAlgForm X.isHCParam_zero ψ
 
 /-- The constant function `1` as a form of parameter `0` on the source line of `X.descentPair`. -/
-def LValueData.constForm : X.descentPair.W.Form (typeKernel 0 X.descentPair.signs) :=
+def LValueData.constForm : X.descentPair.FormW 0 :=
   ⟨fun _ ↦ 1, X.isForm_const_one⟩
 
-/-- The lift `X.trivialLift` is the theta lift `Θ_W 1` of the constant function `1` on `U(1)`, times
+/-- The theta lift of the constant function `1` on the source line of `X.descentPair`. -/
+noncomputable def LValueData.thetaLiftOfOne [WeilData E] : X.descentPair.FormV :=
+  X.descentPair.thetaLift X.fitsParams_descentPair X.constForm
+
+/-- Evaluate the theta lift of `1` using the constant form on the source line. -/
+lemma LValueData.thetaLiftOfOne_eq [WeilData E] :
+    X.thetaLiftOfOne = X.descentPair.thetaLift X.fitsParams_descentPair X.constForm := rfl
+
+/-- The lift `X.pairLift` is the theta lift `Θ_W 1` of the constant function `1` on `U(1)`, times
 the index of the principal level at the chosen places. -/
-theorem LValueData.trivialLift_eq_smul_thetaLift [WeilData E] :
-    X.trivialLift = (stdLevelIndex X.chosenLevel : ℂ) •
-      X.descentPair.thetaLift X.fitsParams_descentPair X.constForm := by
+theorem LValueData.pairLift_eq_smul_thetaLiftOfOne [WeilData E] :
+    X.pairLift = (stdLevelIndex X.chosenLevel : ℂ) •
+      X.thetaLiftOfOne := by
   -- Pair both sides with a form `y`. As `Θ_W 1 = ∫ θ_W(g, ·) dg`, the product with `Θ_W 1` is the
   -- integral of the descent `⟨θ_W(g, ·), y⟩` of `y`, which depends only on the class of `g` at
   -- the level; so the integral is a class sum.
@@ -176,8 +179,8 @@ theorem LValueData.trivialLift_eq_smul_thetaLift [WeilData E] :
     simp [f, X.normalizedDescent_eq_inner_kernelForm]
   have h_level : X.chosenLevel ≤ rightStabilizer f :=
     X.kernelForm_invariant.2.trans fun k hk g ↦ congrArg (inner ℂ · y) (hk g)
-  have h_sum : inner ℂ X.trivialLift y = stdClassSum X.chosenLevel f := by
-    simp [f, X.inner_trivialLift 1, X.normalizedDescent_eq_inner_kernelForm]
+  have h_sum : inner ℂ X.pairLift y = stdClassSum X.chosenLevel f := by
+    simp [f, X.inner_pairLift 1, X.normalizedDescent_eq_inner_kernelForm]
   have h_lift : inner ℂ (X.descentPair.thetaLift X.fitsParams_descentPair X.constForm) y =
       (stdLevelIndex X.chosenLevel : ℂ)⁻¹ * stdClassSum X.chosenLevel f :=
     calc _ = ∫ g, X.descentPair.normalizedDescent y g ∂X.descentPair.W.quotMeasure := by
@@ -187,15 +190,15 @@ theorem LValueData.trivialLift_eq_smul_thetaLift [WeilData E] :
           simp [constForm, DescentPair.normalizedDescent_eq_inner_vectorKernelForm]
       _ = _ := integral_quotMeasure_eq_classSum h_descent.rat_mul h_avg _ h_level
         h_descent.continuous
-  rw [inner_smul_left, map_natCast, h_lift, h_sum, mul_inv_cancel_left₀ (by simp)]
+  rw [inner_smul_left, map_natCast, X.thetaLiftOfOne_eq, h_lift, h_sum, mul_inv_cancel_left₀ (by simp)]
 
-/-- The lift `X.trivialLift` has the Hecke polynomials of a lift of the trivial system of
+/-- The lift `X.pairLift` has the Hecke polynomials of a lift of the trivial system of
 eigenvalues. That is, at a split place `w` of norm `q` with neither `w` nor `w̄` among the places of
 `X`, it is spherical with Hecke polynomial `∏_{l < N - 1} (1 - q ^ l α T) * (1 - q ^ (N - 1) α β⁻¹
 T)`. Here `N = card n`, and `α`, `β` are the values `New.AutChar.frobValue` at `w` of the characters
 `charW`, `charV` of the descent datum `X.descentPair`, for the spaces of ranks `1` and `N`. -/
-lemma LValueData.hasLiftHeckePolynomial_trivialLift [WeilData E] :
-    X.descentPair.HasLiftHeckePolynomial X.trivialLift 1 := by
+lemma LValueData.hasLiftHeckePolynomial_pairLift [WeilData E] :
+    X.descentPair.HasLiftHeckePolynomial X.pairLift 1 := by
   intro w hw hw_off
   -- The constant `1` on `U(1)` has the polynomial `1 - Y`; transfer it along the theta lift.
   have h_one : HasHeckePolynomial (X.descentPair.W.formRep (typeKernel 0 X.descentPair.signs)) hw
@@ -206,15 +209,13 @@ lemma LValueData.hasLiftHeckePolynomial_trivialLift [WeilData E] :
     simp [heckePolyEval, sub_eq_add_neg, sum_range_succ]
   obtain ⟨h_fixed, h_hecke⟩ :=
     X.descentPair.hasHeckePolynomial_thetaLift X.fitsParams_descentPair hw hw_off h_one
-  have h_val : X.trivialLift.val.val = (stdLevelIndex X.chosenLevel : ℂ) •
+  have h_val : X.pairLift.val.val = (stdLevelIndex X.chosenLevel : ℂ) •
       (X.descentPair.thetaLift X.fitsParams_descentPair X.constForm).val.val :=
-    congrArg (·.val.val) X.trivialLift_eq_smul_thetaLift
+    congrArg (·.val.val) X.pairLift_eq_smul_thetaLiftOfOne
   rw [h_val]
   refine ⟨Submodule.smul_mem _ _ h_fixed, fun T ↦ ?_⟩
   simp only [map_smul, h_poly]
   rw [h_hecke, smul_comm]
-
-/-! ### Indices, masses and the real integral -/
 
 /-- Let `F` be the residue field at `w` and `i : n` the index given by the embedding
 `X.descentPair.incl : Unit ↪ n`. The subgroup `rangeParabolic` of `GL n F`, the stabiliser of the
@@ -242,7 +243,7 @@ lemma LValueData.index_stabilizer_inclMatrix_col (w : FinPlace E) :
   set A : Matrix n Unit (ResField w) := inclMatrix (ResField w) X.descentPair.incl
   have h_stab : stabilizer (GL n (ResField w)) A.col = stabilizer (GL n (ResField w)) (A.col ()) :=
     ext fun _ ↦ funext_iff.trans Unique.forall_iff
-  rw [h_stab, index_stabilizer_GL_vector (by simp [A, inclMatrix, funext_iff, Matrix.one_apply])]
+  rw [h_stab, index_stabilizer_GL_vector (by simp [A, funext_iff, Matrix.one_apply])]
 
 /-- The pairing `fockPairing ℂ P Q = P(∂) Q (0)` of two polynomials is unchanged when the variables
 are renamed along an injective map. -/
@@ -470,8 +471,8 @@ theorem LValueData.inner_thetaLift_constForm_self [WeilData E] (h_rank : 2 < Fin
     θ₁ := by
     rw [O.ofAlgForm_thetaLift, X.fitsParams_descentPair.isArrow_fockDatum.coe_formLift]
     rfl
-  have h_one : (fun _ : G E O.signs ↦ (1 : ℂ)) ∈ (stdSpace E Unit).rapidFunctions :=
-    ((stdSpace E Unit).isAutomorphic_const 1).mem_rapidFunctions fun _ _ ↦ rfl
+  have h_one : (fun _ : G E O.signs ↦ (1 : ℂ)) ∈ (stdSpace E Unit).RapidAutomorphicForm :=
+    ((stdSpace E Unit).isAutomorphic_const 1).mem_rapidAutomorphicForm fun _ _ ↦ rfl
 
   have h_rallis : (stdSpace E n).petersson θ₁ θ₁ =
       (stdSpace E n).quotMeasure.real .univ * (X.blockMeanSquare / stdLevelIndex X.chosenLevel) *
@@ -534,9 +535,9 @@ lemma LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card 
   refine congrArg _ (Finset.prod_congr rfl fun i _ ↦ ?_)
   simp [cpow_neg, placeSign_factor_mul (X.apart.star_ne i i), ← pow_mul', h_rank]
 
-/-- The squared norm of the lift `X.trivialLift`. Here `X` consists of chosen and twist places, row
+/-- The squared norm of the lift `X.pairLift`. Here `X` consists of chosen and twist places, row
 lengths, and a character `μ = X.u1Char` of `U(1)(𝔸)` of weight `-(X.rowLength τ + k)` at each
-infinite place `τ`, whose tame part is trivial off these places; `X.trivialLift` is the theta lift
+infinite place `τ`, whose tame part is trivial off these places; `X.pairLift` is the theta lift
 to the definite `U(n)` of the constant `1` on `U(1)` for these data, times the index of
 `X.chosenLevel`.
 
@@ -548,12 +549,12 @@ the product of the numbers `q - 1` of the places `X.chosenPlace`, the hook numbe
 `L = X.u1Char⁻¹.L X.places` is the `L`-function of the character `x ↦ μ(x / x̄)⁻¹` of `E`, without
 the factors at the places of `X` and their conjugates, and `N(Q)` is the product of the norms of the
 places `X.twistPlace`. -/
-lemma LValueData.inner_trivialLift_self_eq_L [WeilData E]
+lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
     {k : ℕ} (h_rank : 2 * k = card n) (hk : 1 < k) :
     let C : ℂ := (stdSpace E n).quotMeasure.real ⊤ * (stdSpace E Unit).quotMeasure.real ⊤ /
       eulerProd (K := E) placeSign (card n / 2 : ℕ)
     C ≠ 0 ∧
-    inner ℂ X.trivialLift X.trivialLift =
+    inner ℂ X.pairLift X.pairLift =
       C * (∏ i : X.ChosenIndex, ((X.chosenPlace i).q - 1) : ℕ) *
         hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
         card (WeylIndex n X.descentPair.columnCount) * X.u1Char⁻¹.L X.places k *
@@ -572,7 +573,7 @@ lemma LValueData.inner_trivialLift_self_eq_L [WeilData E]
       X.eulerProd_indicator_placeSign h_rank hk, prod_inv_distrib, ← div_div, div_eq_mul_inv]
   refine ⟨by simp [measureReal_univ_ne_zero, eulerProd_placeSign_ne_zero hk], ?_⟩
   -- The mean square, the index and the omitted factors are collected into `N(Q) ^ (2 k - 1)`.
-  rw [X.trivialLift_eq_smul_thetaLift, inner_smul_left, inner_smul_right, map_natCast,
+  rw [X.pairLift_eq_smul_thetaLiftOfOne, X.thetaLiftOfOne_eq, inner_smul_left, inner_smul_right, map_natCast,
     X.inner_thetaLift_constForm_self (by lia), h_euler, h_index,
     ← X.blockMeanSquare_mul_relIndex_mul_prod_eq_pow, Set.top_eq_univ, Set.top_eq_univ]
   field_simp

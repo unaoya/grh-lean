@@ -142,8 +142,7 @@ lemma exists_eval_eq_zero_of_monic {g : (intQpBar ℓ)[X]} (hg : g.Monic) (h_deg
     ∃ α : intQpBar ℓ, g.eval α = 0 :=
   (splits_of_monic hg).exists_eval_eq_zero h_deg
 
-/-- The polynomial whose roots realize the rational valuation `ρ`.
-Rewritten from `New.Selmer.exists_ellVal_eq`. -/
+/-- The polynomial whose roots realize the rational valuation `ρ`. -/
 def valuationRadiusPolynomial (ρ : ℚ≥0) : (intQpBar ℓ)[X] :=
   X ^ ρ.den - C ((ℓ : intQpBar ℓ) ^ ρ.num)
 
@@ -222,8 +221,7 @@ lemma gaussVal_zero_comp_C_mul_X {π : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : 
   rw [comp_C_mul_X_coeff, ellVal_val_mul, SubmonoidClass.coe_pow, ellVal_pow, hπ]
   simp [mul_comm]
 
-/-- Divide each coefficient by the specified coefficient of least valuation.
-Rewritten from `New.Selmer.exists_eq_C_mul_map_residue_ne_zero`. -/
+/-- Divide each coefficient by the specified coefficient of least valuation. -/
 def gaussNormalizedPolynomial (g : (intQpBar ℓ)[X]) (k : ℕ)
     (hk : k ∈ g.support) (h_min : ∀ i ∈ g.support, ellVal (g.coeff k).1 ≤ ellVal (g.coeff i).1) :
     (intQpBar ℓ)[X] :=
@@ -301,8 +299,7 @@ lemma exists_nonroot_residuePolynomialProduct [Fintype ι] {q : ι → (intQpBar
 
 /-- Take the first integral candidate at which every polynomial has a unit value.
 The candidates must have pairwise distinct residues, and their number must exceed the degree
-of the product of the reductions.
-Rewritten from `New.Selmer.exists_forall_isUnit_eval`. -/
+of the product of the reductions. -/
 def unitEvalPointOfCandidates [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
     {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
     (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
@@ -342,8 +339,7 @@ lemma exists_forall_isUnit_eval [Finite ι] {q : ι → (intQpBar ℓ)[X]}
     exact Fin.ext (e.injective hij)
   exact ⟨_, unitEvalPointOfCandidates_spec points h_distinct hq (Nat.lt_succ_self _)⟩
 
-/-- Rescale a point selected by finite evaluation by the supplied element of valuation `ρ`.
-Rewritten from `New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`. -/
+/-- Rescale a point selected by finite evaluation by the supplied element of valuation `ρ`. -/
 def gaussEvalPointOfCandidates [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
     (π : intQpBar ℓ) {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
     (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
@@ -516,8 +512,7 @@ theorem ellVal_eval_eq_add_sum_roots (g : (intQpBar ℓ)[X]) (y : intQpBar ℓ) 
 
 /-! ### Powers of elements near `1`, geometric sums and roots of unity -/
 
-/-- Select the first root of maximal valuation from a supplied ordered list of roots.
-Rewritten from `New.Selmer.exists_one_add_pow_eq`. -/
+/-- Select the first root of maximal valuation from a supplied ordered list of roots. -/
 noncomputable def highestValuationRoot (roots : List (intQpBar ℓ)) : intQpBar ℓ :=
   (roots.argmax fun a ↦ ellVal a.1).getD 0
 

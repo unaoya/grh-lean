@@ -229,7 +229,7 @@ end LocalOperators
 /-- A group `G` with a map `a` to the finite adelic unitary group acts on the forms of weight `κ`
 by right translation through `a`. -/
 noncomputable abbrev localFormTranslation (κ : Weight E) {G : Type*} [Group G]
-    (a : G →* Gf E n) : Representation ℂ G ((stdSpace E n).forms κ) :=
+    (a : G →* Gf E n) : Representation ℂ G ((stdSpace E n).AlgebraicForm κ) :=
   ((stdSpace E n).formTranslation κ).comp a
 
 /-- Let `w` be a place of `E` off `Z ∪ Z̄`, let `M` contain the elements trivial above `Z ∪ Z̄`, and
@@ -403,7 +403,7 @@ lemma trace_restrict_heckeFamily_ne_zero_of_hasNonzeroTraceAround {W A : Type*}
 /-- A form is fixed by `K` under the translation of forms iff its underlying function is fixed by
 `K` under right translation of functions. -/
 private lemma mem_levelSpace_formTranslation_iff {κ : Weight E} {K : Subgroup (Gf E n)}
-    {f : (stdSpace E n).forms κ} :
+    {f : (stdSpace E n).AlgebraicForm κ} :
     f ∈ levelSpace ((stdSpace E n).formTranslation κ) K ↔
       f.val ∈ levelSpace (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) K := by simp
       [mem_levelSpace, Subtype.ext_iff]
@@ -415,8 +415,8 @@ spherical: if `w` is unramified in the step, `g` is spherical at every place abo
 spherical operator at `w`, then `g` has eigenvalue `t i` for the `i`-th spherical operator at
 every split place above `w` (`h_eigen`). Then `g` is a weak base change of `f` off `Z`. -/
 lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ]
-    {κ : Weight E} {f : (stdSpace E n).forms κ}
-    {g : (stdSpace E' n).forms κ.baseChange} {Z : Set (FinPlace E)} (hZ : Z.Finite)
+    {κ : Weight E} {f : (stdSpace E n).AlgebraicForm κ}
+    {g : (stdSpace E' n).AlgebraicForm κ.baseChange} {Z : Set (FinPlace E)} (hZ : Z.Finite)
     (h_spherical : ∀ w : FinPlace E, w ∉ Z.conjClosure → IsStepUnramifiedAt E' μ w →
       f ∈ sphericalAt ((stdSpace E n).formTranslation κ) w → ∀ u : FinPlace E', u.below E = w →
         g ∈ sphericalAt ((stdSpace E' n).formTranslation κ.baseChange) u)
@@ -443,7 +443,7 @@ lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ
 For a place `w` that is unramified in the step and at which `f` is spherical, each `m u` with `u`
 above `w` or `w̄` is the maximal compact subgroup `localIntGL n u`. -/
 private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)} {κ : Weight E}
-    {f : (stdSpace E n).forms κ} {m : (u : FinPlace E') → Subgroup (GL n (LocField u))}
+    {f : (stdSpace E n).AlgebraicForm κ} {m : (u : FinPlace E') → Subgroup (GL n (LocField u))}
     (hm : IsBaseChangeLevel σ μ (rightStabilizer f.val) m) {w : FinPlace E}
     (hw_unram : IsStepUnramifiedAt E' μ w)
     (hf : f ∈ sphericalAt ((stdSpace E n).formTranslation κ) w) :
@@ -457,7 +457,7 @@ private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)
 `X` and with a subgroup `C` for the remaining places, and `𝓛 ≤ K₁ ≤ New.stdLevel E' n`; matching
 pairs above `Z` have level `K`. -/
 private structure IsTransferLevel (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) {κ : Weight E}
-    (f : (stdSpace E n).forms κ) (Z X : Set (FinPlace E)) (K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)) :
+    (f : (stdSpace E n).AlgebraicForm κ) (Z X : Set (FinPlace E)) (K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)) :
     Prop where
   /-- `K₁` consists of integral elements. -/
   le_stdLevel : K₁ ≤ stdLevel E' n
@@ -512,7 +512,7 @@ Let `L₁` be an open `σ`-stable subgroup over `E'` that contains the elements 
 split above `Z ∪ Z̄`. Then there is a level `𝓛` with the properties of `IsTransferLevel`. -/
 private lemma exists_isTransferLevel [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) {κ : Weight E}
-    (f : (stdSpace E n).forms κ) {Z : Set (FinPlace E)} {K L₁ : Subgroup (Gf E' n)}
+    (f : (stdSpace E n).AlgebraicForm κ) {Z : Set (FinPlace E)} {K L₁ : Subgroup (Gf E' n)}
     (h_off : trivialOn n (placesAbove E' Z) ≤ L₁) (hL₁_open : L₁.IsOpen)
     (hL₁_σ : ∀ k : Gf E' n, galoisGf σ k ∈ L₁ ↔ k ∈ L₁) (hL₁_le : L₁ ≤ K)
     (hK_le : K ≤ localLevel n (placesAbove E' Z))
@@ -592,7 +592,7 @@ private lemma exists_isTransferLevel [hμ : IsStep (E := E) E' μ]
 
 section TransferLevel
 
-variable {σ : Gal(E'/E)} {κ : Weight E} {f : (stdSpace E n).forms κ} {Z X : Set (FinPlace E)}
+variable {σ : Gal(E'/E)} {κ : Weight E} {f : (stdSpace E n).AlgebraicForm κ} {Z X : Set (FinPlace E)}
   {K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)}
 
 /-- A place of `E'` above a place of `X` is split. -/
@@ -703,7 +703,7 @@ operators of the `F j` commute, and so do those of the `F' j`) and a level `𝓛
 is maximal, and with the eigenvalues of `f` at `w` at every split place above a place `w ∈ X`. -/
 private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) {κ : Weight E}
-    (f : (stdSpace E n).forms κ) {Z X : Set (FinPlace E)} {K K₁ C 𝓛 : Subgroup (Gf E' n)}
+    (f : (stdSpace E n).AlgebraicForm κ) {Z X : Set (FinPlace E)} {K K₁ C 𝓛 : Subgroup (Gf E' n)}
     {G G' : Type*} [Group G] [Group G'] {a : G →* Gf E n} {a' : G' →* Gf E' n}
     {r : Gf E n →* G} {r' : Gf E' n →* G'} {L : Subgroup G} {L' : Subgroup G'} {ι J : Type}
     {P : Set J} {F : J → G → ℂ} {F' : J → G' → ℂ}
@@ -722,7 +722,7 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
     (h_trace : HasNonzeroTraceAround (localFormTranslation κ a)
       (heckeFun (localFormTranslation κ a) L (F j₀))
       (heckeGenEigenspace (localFormTranslation κ a) L (F ∘ o) θ) f) :
-    ∃ g : (stdSpace E' n).forms κ.baseChange,
+    ∃ g : (stdSpace E' n).AlgebraicForm κ.baseChange,
       g ≠ 0 ∧ g ∈ levelSpace ((stdSpace E' n).formTranslation κ.baseChange) 𝓛 ∧
       IsHeckeEigenvector (localFormTranslation κ.baseChange a') L' (F' ∘ o) θ g ∧
       g ∈ (levelSpace (localFormTranslation κ.baseChange a') L').map
@@ -738,8 +738,8 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
   -- twisted trace identity holds on a set `Q` of pairs of operators that is stable under matching
   -- generators. So `exists_eigenvector_of_trace_identity` gives an eigenvector `g` with the
   -- eigenvalues `θ` and those of `f`; the twist by `σ` carries the latter to every place above.
-  let π : Representation ℂ (Gf E n) ((stdSpace E n).forms κ) := (stdSpace E n).formTranslation κ
-  let π' : Representation ℂ (Gf E' n) ((stdSpace E' n).forms κ.baseChange) :=
+  let π : Representation ℂ (Gf E n) ((stdSpace E n).AlgebraicForm κ) := (stdSpace E n).formTranslation κ
+  let π' : Representation ℂ (Gf E' n) ((stdSpace E' n).AlgebraicForm κ.baseChange) :=
     (stdSpace E' n).formTranslation κ.baseChange
   -- `X'`: the split places of `E'` not above `Z ∪ Z̄` at which `𝓛` is maximal; it contains the
   -- places above `X`.
@@ -780,8 +780,8 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
   -- The generators: the local operators of index `o i`, and those spherical operators at places
   -- of `X` of which `f` is an eigenvector. An element of `Eig` is such an operator `op y` with its
   -- eigenvalue `ev y`.
-  let B : J ⊕ X × ℕ → End ℂ ((stdSpace E n).forms κ) := heckeFamily π a L F X_split
-  let B' : J ⊕ X' × ℕ → End ℂ ((stdSpace E' n).forms κ.baseChange) :=
+  let B : J ⊕ X × ℕ → End ℂ ((stdSpace E n).AlgebraicForm κ) := heckeFamily π a L F X_split
+  let B' : J ⊕ X' × ℕ → End ℂ ((stdSpace E' n).AlgebraicForm κ.baseChange) :=
     heckeFamily π' a' L' F' X'_split
   let T (i : J ⊕ X × ℕ) : End ℂ (levelSpace π (𝓛.comap baseChangeGf)) :=
     (B i).restrict (h_fam.heckeFamily_mem i)
@@ -813,7 +813,7 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
         hR'.spherical_mul hq' u' j (h_level.supportedOn_le_of_below_mem (U_mem w))⟩
   -- `Y`: the joint generalised eigenspace of the generators at the pulled-back level. The operator
   -- of `F j₀` preserves it and has non-zero trace on it.
-  let Y : Submodule ℂ ((stdSpace E n).forms κ) := levelSpace π (𝓛.comap baseChangeGf) ⊓
+  let Y : Submodule ℂ ((stdSpace E n).AlgebraicForm κ) := levelSpace π (𝓛.comap baseChangeGf) ⊓
     ⨅ i : ι ⊕ Eig, maxGenEigenspace (B (gen i)) (Sum.elim θ ev i)
   have Y_stable : ∀ x ∈ Y, B (.inl j₀) x ∈ Y :=
     apply_mem_inf_iInf_maxGenEigenspace_of_commute_restrict
@@ -873,7 +873,7 @@ a weak base change of `f` off `Z` (`New.IsWeakBaseChange`), fixed by `L'` with e
 `F' (o i)`, and the image under the operator of `F' j₀` of a vector fixed by `L'`. -/
 lemma exists_isWeakBaseChange_of_matching {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : IsStep (E := E) E' μ]
     [HasPrimitiveRoot5040 E'] {κ : Weight E}
-    (f : (stdSpace E n).forms κ) {Z : Set (FinPlace E)} {G G' : Type*} [Group G] [Group G']
+    (f : (stdSpace E n).AlgebraicForm κ) {Z : Set (FinPlace E)} {G G' : Type*} [Group G] [Group G']
     {a : G →* Gf E n} {a' : G' →* Gf E' n} {L : Subgroup G} {L' : Subgroup G'} {ι J : Type}
     {P : Set J} {F : J → G → ℂ} {F' : J → G' → ℂ}
     (h_match : IsLocalMatching μ Z a a' L L' P F F') (o : ι → J) (θ : ι → ℂ) (j₀ : J) (hj₀ : j₀ ∈ P)
@@ -886,7 +886,7 @@ lemma exists_isWeakBaseChange_of_matching {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : I
     (h_trace : HasNonzeroTraceAround (localFormTranslation κ a)
       (heckeFun (localFormTranslation κ a) L (F j₀))
       (heckeGenEigenspace (localFormTranslation κ a) L (F ∘ o) θ) f) :
-    ∃ (g : (stdSpace E' n).forms κ.baseChange) (H : FinPlace E' → Polynomial ℂ),
+    ∃ (g : (stdSpace E' n).AlgebraicForm κ.baseChange) (H : FinPlace E' → Polynomial ℂ),
       IsEigenform g.val H ∧
       IsWeakBaseChange μ Z f.val g.val ∧
       IsHeckeEigenvector (localFormTranslation κ.baseChange a') L' (F' ∘ o) θ g ∧

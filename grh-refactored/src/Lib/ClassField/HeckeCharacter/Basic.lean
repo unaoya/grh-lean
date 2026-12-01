@@ -90,6 +90,11 @@ finite place w. -/
 def HeckeChar.atUniformizer (χ : HeckeChar E) (w : FinPlace E) : ℂ :=
   (χ.finPart (locIdele w (uniformizer w))).val
 
+/-- The value at `w` is the finite character evaluated at the uniformizer idele. -/
+@[simp]
+lemma HeckeChar.atUniformizer_apply (χ : HeckeChar E) (w : FinPlace E) :
+    χ.atUniformizer w = (χ.finPart (locIdele w (uniformizer w))).val := rfl
+
 /-- The continuous homomorphism x ↦ x/x̄ from the units of a commutative topological monoid R
 with involution to the elements u with uū = 1. -/
 def divStar : Rˣ →ₜ* unitary R where
@@ -210,8 +215,7 @@ lemma mem_integralU1_of_snd_eq_one {S : Finset (FinPlace E)} (hu : (u : 𝔸 E).
     u ∈ integralU1 S := by
   simp [mem_integralU1_iff, reduceAt_eq_one_iff, hu]
 
-/-- A supplied finite Hilbert–90 unit gives the required finite part.
-Rewritten from `New.exists_snd_div_divStar_finIdeleIncl_eq_one`. -/
+/-- A supplied finite Hilbert–90 unit gives the required finite part. -/
 lemma snd_div_divStar_finIdeleIncl_eq_one_of_mul_star_eq {y : (𝔸f E)ˣ}
     (hy : (u : 𝔸 E).snd * star (y.val : 𝔸f E) = y.val) :
     ((u / divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).snd = 1 := by
@@ -484,16 +488,14 @@ end
 variable {E : Type*} [Field E] [CMType E] {ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
   (u : unitary (𝔸 E)) {S : Finset (FinPlace E)} {μ ν : AutChar E} {e e' : InfinitePlace E → ℤ}
 
-/-- The diagonal embedding as an equivalence onto the rational adeles.
-Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+/-- The diagonal embedding as an equivalence onto the rational adeles. -/
 noncomputable def rationalAdeleEquiv (E : Type*) [Field E] [CMType E] :
     E ≃ (toAdele (E := E)).range :=
   let f : E →+* 𝔸 E := toAdele
   Equiv.ofBijective (f.rangeRestrict : E → f.range)
     ⟨fun _ _ h ↦ f.injective (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
 
-/-- The inverse on rational adeles is unitary on rational unitary points.
-Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+/-- The inverse on rational adeles is unitary on rational unitary points. -/
 lemma rationalAdeleEquiv_symm_mem_unitary {u : unitary (𝔸 E)} (hu : u ∈ rationalU1) :
     (rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩ ∈ unitary E := by
   let y := (rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩
@@ -502,13 +504,11 @@ lemma rationalAdeleEquiv_symm_mem_unitary {u : unitary (𝔸 E)} (hu : u ∈ rat
   apply mem_iff_star_mul_self.mpr (toAdele.injective _)
   rw [map_mul, ← star_toAdele, hy, star_mul_self_of_mem u.property, map_one]
 
-/-- The rational point of the unitary group underlying a rational unitary adele.
-Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+/-- The rational point of the unitary group underlying a rational unitary adele. -/
 noncomputable def unitaryOfRationalAdele (u : unitary (𝔸 E)) (hu : u ∈ rationalU1) : unitary E :=
   ⟨(rationalAdeleEquiv E).symm ⟨(u : 𝔸 E), hu⟩, rationalAdeleEquiv_symm_mem_unitary hu⟩
 
-/-- The diagonal image of the rational point recovers the original adele.
-Rewritten from `New.exists_unitary_of_mem_rationalU1`. -/
+/-- The diagonal image of the rational point recovers the original adele. -/
 lemma toAdele_unitaryOfRationalAdele (u : unitary (𝔸 E)) (hu : u ∈ rationalU1) :
     toAdele (unitaryOfRationalAdele u hu : E) = (u : 𝔸 E) :=
   congrArg Subtype.val ((rationalAdeleEquiv E).apply_symm_apply _)
@@ -582,8 +582,7 @@ lemma HasWeight.zpow (h : μ.HasWeight e ψ) (n : ℤ) : (μ ^ n).HasWeight (n �
 /-! ### Existence and finiteness -/
 
 /-- On the whole unitary group, `χ` is continuous and has norm one if it is trivial on the
-rational points and satisfies the weight formula on integral points.
-Rewritten from `New.AutChar.exists_hasWeight`. -/
+rational points and satisfies the weight formula on integral points. -/
 lemma norm_one_and_continuous_of_weightFormula (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
     (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
@@ -613,15 +612,13 @@ lemma norm_one_and_continuous_of_weightFormula (χ : unitary (𝔸 E) →* ℂ) 
   exact ⟨h_norm, h_cont⟩
 
 /-- Restrict the codomain of a continuous homomorphism of norm one to the circle, and record
-triviality on rational points.
-Rewritten from `New.AutChar.exists_hasWeight`. -/
+triviality on rational points. -/
 def ofComplexHom (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
     (h_norm : ∀ u, ‖χ u‖ = 1) (h_cont : Continuous χ) : AutChar E :=
   ⟨⟨χ.codRestrict _ fun u ↦ mem_sphere_zero_iff_norm.mpr (h_norm u), h_cont.subtype_mk _⟩,
     fun _ hu ↦ ext (h_rat hu)⟩
 
-/-- Regard a homomorphism satisfying the integral weight formula as a unitary character.
-Rewritten from `New.AutChar.exists_hasWeight`. -/
+/-- Regard a homomorphism satisfying the integral weight formula as a unitary character. -/
 def ofWeightFormula (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
     (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
@@ -631,8 +628,7 @@ def ofWeightFormula (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.
   let h := norm_one_and_continuous_of_weightFormula χ h_rat hS hχ
   ofComplexHom χ h_rat h.1 h.2
 
-/-- The unitary character has the stated weight and agrees pointwise with the original map.
-Rewritten from `New.AutChar.exists_hasWeight`. -/
+/-- The unitary character has the stated weight and agrees pointwise with the original map. -/
 lemma ofWeightFormula_spec (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ χ.ker)
     (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
@@ -644,8 +640,7 @@ lemma ofWeightFormula_spec (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 
     S.finite_toSet.subset fun w hw ↦ by_contra fun h_notMem ↦ hw (hS w h_notMem)
   exact ⟨⟨h_finite, hχ⟩, fun _ ↦ rfl⟩
 
-/-- The local weight formula as a character of the integral unitary points.
-Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+/-- The local weight formula as a character of the integral unitary points. -/
 noncomputable def integralWeightHom (S : Finset (FinPlace E)) (e : InfinitePlace E → ℤ)
     (ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ) :
     integralU1 (∅ : Finset (FinPlace E)) →* ℂ :=
@@ -653,8 +648,7 @@ noncomputable def integralWeightHom (S : Finset (FinPlace E)) (e : InfinitePlace
     map_one' := by simp
     map_mul' := by simp [mul_zpow, Finset.prod_mul_distrib, field] }
 
-/-- A unit-valued extension of the local weight formula satisfies the complex weight formula.
-Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+/-- A unit-valued extension of the local weight formula satisfies the complex weight formula. -/
 lemma weightConditions_of_extension (χ : unitary (𝔸 E) →* ℂˣ)
     (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -669,8 +663,7 @@ lemma weightConditions_of_extension (χ : unitary (𝔸 E) →* ℂˣ)
   rw [finprod_tame_eq_prod_reduceU1 u hS hu]
   exact congrArg Units.val (hχ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)
 
-/-- The automorphic character specified by an extension of the integral weight formula.
-Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+/-- The automorphic character specified by an extension of the integral weight formula. -/
 noncomputable def ofIntegralWeightExtension (χ : unitary (𝔸 E) →* ℂˣ)
     (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -678,8 +671,7 @@ noncomputable def ofIntegralWeightExtension (χ : unitary (𝔸 E) →* ℂˣ)
   let h := weightConditions_of_extension χ h_rat hS hχ
   ofWeightFormula ((coeHom ℂ).comp χ) h.1 hS h.2
 
-/-- The supplied extension has the prescribed weight and tame part.
-Rewritten from `New.AutChar.exists_hasWeight_of_prod_eq_one`. -/
+/-- The supplied extension has the prescribed weight and tame part. -/
 lemma ofIntegralWeightExtension_spec (χ : unitary (𝔸 E) →* ℂˣ)
     (h_rat : rationalU1 ≤ χ.ker) (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (hχ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -691,7 +683,8 @@ lemma ofIntegralWeightExtension_spec (χ : unitary (𝔸 E) →* ℂˣ)
 /-- Let ψ be trivial off a finite set S. If ∏_v Φ_v(u)^{e(v)} · ∏_{w∈S} ψ_w(u mod w) = 1 for every
 integer u of E with uū = 1 (Φ_v the embedding of E chosen at v), then some character of U(1)(𝔸),
 trivial on rational points, has weight e and tame part ψ.
-HANDOFF: use `ofIntegralWeightExtension` when the unit-valued extension is supplied. -/
+The product condition lets the character on the integral subgroup descend modulo rational points.
+A supplied unit-valued extension yields the character `ofIntegralWeightExtension`. -/
 lemma exists_hasWeight_of_prod_eq_one (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (h_one : ∀ (u : unitary E) (hu : algebraMap E (𝔸f E) u ∈ Ô E),
       (∏ v : InfinitePlace E, Φ v (u : E) ^ e v) *
@@ -720,8 +713,7 @@ noncomputable def tameChars (S : Finset (FinPlace E)) :
     HasWeight μ.1 0 μ.2 ∧ ∀ w ∉ S, μ.2 w = 1} ⟨1, HasWeight.one, by simp⟩
     fun _ ⟨hμ, _⟩ _ ⟨hν, _⟩ ↦ ⟨(hμ.mul hν.inv :), by simp_all⟩
 
-/-- The tame components of a character of the residue product.
-Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+/-- The tame components of a character of the residue product. -/
 noncomputable def tamePartOfResidueExtension
     (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ) :
     ∀ w : FinPlace E, MulChar (ResField w) ℂ :=
@@ -730,7 +722,7 @@ noncomputable def tamePartOfResidueExtension
   updateFinset 1 S fun w ↦ .ofUnitHom (φ w)
 
 /-- The quotient pullback is rationally trivial and obeys the weight-zero formula of the supplied
-residue extension. Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+residue extension. -/
 lemma tameResidueExtension_conditions (χ : AdelicU1ClassGroup S →* ℂ)
     (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
     (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -756,7 +748,7 @@ lemma tameResidueExtension_conditions (χ : AdelicU1ClassGroup S →* ℂ)
   simp [e_pi, φ, ψ, tamePartOfResidueExtension, updateFinset, ← S.prod_coe_sort, Pi.monoidHomMulEquiv]
 
 /-- The weight-zero automorphic character attached to a residue extension of an idele class
-character. Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+character. -/
 noncomputable def ofTameResidueExtension (χ : AdelicU1ClassGroup S →* ℂ)
     (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
     (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -764,8 +756,7 @@ noncomputable def ofTameResidueExtension (χ : AdelicU1ClassGroup S →* ℂ)
   let h := tameResidueExtension_conditions χ θ hθ
   ofWeightFormula (e := 0) (χ.comp (mk' _)) h.1 h.2.1 h.2.2
 
-/-- The constructed character has weight zero and is the pullback of the given class character.
-Rewritten from `New.AutChar.exists_mem_tameChars`. -/
+/-- The constructed character has weight zero and is the pullback of the given class character. -/
 lemma ofTameResidueExtension_spec (χ : AdelicU1ClassGroup S →* ℂ)
     (θ : (∀ w : S, (ResField (w : FinPlace E))ˣ) →* ℂˣ)
     (hθ : ∀ u : integralU1 (∅ : Finset (FinPlace E)),
@@ -781,7 +772,8 @@ lemma ofTameResidueExtension_spec (χ : AdelicU1ClassGroup S →* ℂ)
 level `S`. Its pullback to `U(1)(𝔸)` is a continuous unitary character of weight 0 whose tame part
 is trivial outside `S`. That is, some pair `(μ, ψ)` in `New.AutChar.tameChars S` has `μ u = χ ↑u`
 for all `u`, where `↑u` is the class of `u`.
-HANDOFF: use `ofTameResidueExtension` when the character of the residue product is supplied. -/
+The proof extends the character on the image of reduction to the product of residue groups.
+A supplied character of this product yields the lift `ofTameResidueExtension`. -/
 lemma exists_mem_tameChars (χ : unitary (𝔸 E) ⧸ (rationalU1 ⊔ integralU1 S) →* ℂ) :
     -- `μ.val.fst` is the character of the pair `μ`, and `↑u` is the class of `u`
     ∃ μ : tameChars S, ∀ u : unitary (𝔸 E),
@@ -906,8 +898,7 @@ variable {E : Type*} [Field E] [CMType E]
   {μ : AutChar E} {e : NumberField.InfinitePlace E → ℤ}
   {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
 
-/-- Permute the archimedean monomial and conjugate the remaining factor.
-Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+/-- Permute the archimedean monomial and conjugate the remaining factor. -/
 noncomputable def conjugateWeightHom (μ : AutChar E) (e : NumberField.InfinitePlace E → ℤ)
     (σ : ℂ ≃+* ℂ) (p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E) :
     unitary (𝔸 E) →* ℂ :=
@@ -916,8 +907,7 @@ noncomputable def conjugateWeightHom (μ : AutChar E) (e : NumberField.InfiniteP
     map_mul' := by
       simp [mul_zpow, Finset.prod_mul_distrib, mul_div_mul_comm, mul_mul_mul_comm] }
 
-/-- The conjugated homomorphism is trivial on rational points and satisfies the permuted formula.
-Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+/-- The conjugated homomorphism is trivial on rational points and satisfies the permuted formula. -/
 lemma conjugateWeightHom_conditions (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
     (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) :
@@ -953,8 +943,7 @@ lemma conjugateWeightHom_conditions (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     simp [h.apply_eq u hu, ← norm_ne_zero_iff, MulEquivClass.map_finprod]
   exact ⟨h_rat, h_level, h_formula⟩
 
-/-- The automorphic character obtained by conjugating the finite factor and permuting the weight.
-Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+/-- The automorphic character obtained by conjugating the finite factor and permuting the weight. -/
 noncomputable def conjChar (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
     (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) : AutChar E :=
@@ -962,8 +951,7 @@ noncomputable def conjChar (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
   have hχ := h.conjugateWeightHom_conditions hσp
   ofWeightFormula (e := e ∘ p.symm) χ hχ.1 hχ.2.1 hχ.2.2
 
-/-- The conjugated character has the permuted weight and agrees with conjugation on finite points.
-Rewritten from `New.AutChar.HasWeight.exists_conj`. -/
+/-- The conjugated character has the permuted weight and agrees with conjugation on finite points. -/
 lemma conjChar_spec (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
     {p : NumberField.InfinitePlace E ≃ NumberField.InfinitePlace E}
     (hσp : ∀ (v : NumberField.InfinitePlace E) (x : E), σ (Φ v x) = Φ (p v) x) :

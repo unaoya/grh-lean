@@ -368,7 +368,7 @@ lemma gram_stringFrame_eq_signMatrix {s N : ℕ} (hN : 0 < N) :
   suffices h_entry : ∑ i : Fin s, stringFrame s N i a *
       ((if i = i.rev then -(N : ℂ) else 1) * stringFrame s N i.rev b) = if a = b then σ a else 0 by
     rw [Matrix.mul_assoc]
-    simpa [mul_apply, h_star, signMatrix, diagonal_apply, ← Fin.rev_eq_iff] using h_entry
+    simpa [mul_apply, h_star, diagonal_apply, ← Fin.rev_eq_iff] using h_entry
   by_cases ha : a = a.rev
   · simp only [h_col_mid a ha, ite_mul, zero_mul, Fintype.sum_ite_eq', ← ha, hσ_mid a ha]
     by_cases hb : b = b.rev
@@ -454,8 +454,7 @@ lemma gradedGramFrame_spec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ F
       gradedBlocks e f.symm 1 (stringFrame s N) = 1)
   constructor
   · rw [← hf, map_gradedGram, map_natCast, gradedGram]
-    simp [σ, fromBlocks_conjTranspose, fromBlocks_multiply, gram_stringFrame_eq_signMatrix hN,
-      signMatrix, ← ext_iff, reindex_equiv f.symm, diagonal_apply, one_apply]
+    simp [σ, fromBlocks_conjTranspose, fromBlocks_multiply, gram_stringFrame_eq_signMatrix hN, ← ext_iff, reindex_equiv f.symm, diagonal_apply, one_apply]
   · intro hN1
     simp [hN1, fromBlocks_conjTranspose, fromBlocks_multiply,
       conjTranspose_stringFrame_one_mul_self]

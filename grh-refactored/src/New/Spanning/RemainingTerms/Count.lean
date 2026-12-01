@@ -78,8 +78,7 @@ structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ'
   /-- The rank of the common lattice is the dimension of the subspace that the terms share. -/
   isLatticeOfRank : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')
 
-/-- The label attached to a residue block.
-Rewritten from `New.Filling.exists_isLabelledPair_of_isNearPairOverAgreeingBlock`. -/
+/-- The label attached to a residue block. -/
 noncomputable def residueBlockLabel (s : S.ResidueGL) : S.reducedImage besselS :=
   (Subgroup.groupEquivQuotientProdSubgroup s).2
 
@@ -89,8 +88,7 @@ that are near, chosen in their double cosets and of some cell rank, and lie over
 `(c, s, c')`: both `h_c⁻¹ γ h_c'` and `h_c⁻¹ γ' h_c'` are integral with the same reduction `s`,
 which agrees (`S.Agrees s`). Such a pair has a common label `t`, and the lattices `S.termLattice` of
 both terms contain their common lattice `S.pairLattice c c' γ γ'`. This is a lattice in
-`Λ ∩ X₀ = S.classLatticeX₀ c`.
-Rewritten from `New.Filling.exists_isLabelledPair_of_isNearPairOverAgreeingBlock`. -/
+`Λ ∩ X₀ = S.classLatticeX₀ c`. -/
 lemma residueBlockLabel_spec [S.IsAdmissible] {c c' : S.Classes}
     {γ γ' : S.G E} {s : S.ResidueGL}
     (h_left : S.IsNearRepresentativeAtCellRank c c' γ)

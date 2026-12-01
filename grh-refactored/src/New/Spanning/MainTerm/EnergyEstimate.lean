@@ -65,14 +65,12 @@ lemma leadingMinor_frameGram_map {R R' : Type} [CommRing R] [CommRing R'] (φ : 
     ← S.map_splitGram_latticeMiddle φ, ← Matrix.map_mul, RingHom.mapMatrix_apply, submatrix_map,
     submatrix_map]
 
-/-- The leading minor of the frame Gram matrix of the integral translate of a term.
-Rewritten from `New.Filling.exists_leadingMinor_reduceAt_eq`. -/
+/-- The leading minor of the frame Gram matrix of the integral translate of a term. -/
 noncomputable def integralFrameMinor (k : S.latticeStabilizer) (l : Fin (𝔰.n + 1)) : Ô E :=
   let integralMatrix := intGL.toMatrix ((S.GFin.subtype.subgroupComap (intGL 𝔰.BesselIndex (Ô E))) k)
   leadingMinor ((S.latticeMiddle (Ô E)).frameGram integralMatrix) l
 
-/-- A term over a block gives an integral translate in the lattice stabilizer.
-Rewritten from `New.Filling.exists_leadingMinor_reduceAt_eq`. -/
+/-- A term over a block gives an integral translate in the lattice stabilizer. -/
 noncomputable def termIntegralTranslate {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
     (hγ : γ ∈ S.termsOver c s c') : S.latticeStabilizer :=
   ⟨S.translateByClassReps c c' γ, by
@@ -82,8 +80,7 @@ noncomputable def termIntegralTranslate {c c' : S.Classes} {s : S.ResidueGL} {γ
 /-- If `γ ∈ S.termsOver c s c'`, that is, `h_c⁻¹ γ h_c'` lies in K and has reduction `s`, then for
 each `l` the leading minor of order `l` of `S.frameProducts γ` is integral. At every place `w` in
 `S.chosenPlaces i` its reduction `reduceAt w` equals the same minor of
-`(S.latticeMiddle (ResField w)).frameGram (s i w)`.
-Rewritten from `New.Filling.exists_leadingMinor_reduceAt_eq`. -/
+`(S.latticeMiddle (ResField w)).frameGram (s i w)`. -/
 lemma integralFrameMinor_spec {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
     (hγ : γ ∈ S.termsOver c s c') (l : Fin (𝔰.n + 1)) :
     (integralFrameMinor (termIntegralTranslate hγ) l).1 =

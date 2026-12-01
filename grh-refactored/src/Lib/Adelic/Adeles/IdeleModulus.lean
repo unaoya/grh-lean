@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.Places.Ideles
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.Adelic.FiniteAdeles.IdeleMaps
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.Adelic.FiniteAdeles.LocalIdeleComponents

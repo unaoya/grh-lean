@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
 public import Lib.Weil.DualPair.Defs
 public import Lib.Adelic.Reduction.FiniteVolume
 

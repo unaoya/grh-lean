@@ -738,10 +738,10 @@ lemma New.SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum {p k : ℕ}
       ((hasWeight_upsilonU1_pow p).charUnramifiedAt rfl rfl)
       (HasWeight.one.charUnramifiedAt rfl rfl) hw hf coeff (finRightRep E s) 1 equivariant
   have h_source : (upsilonU1 ^ p).frobValue n w = (√w.q : ℂ) ^ (2 * p) := by
-    simp [frobValue, AutChar.spaceChar, ← pow_mul, atUniformizer, finPart, hn, -map_inv]
+    simp [frobValue, AutChar.spaceChar, ← pow_mul, finPart, hn, -map_inv]
   have h_target : frobValue (1 : AutChar E) m w =
       (υ.atUniformizer w ^ Fintype.card m : ℂ)⁻¹ * (√w.q : ℂ) ^ Fintype.card m := by
-    simp [frobValue, AutChar.spaceChar, atUniformizer, finPart, -map_inv]
+    simp [frobValue, AutChar.spaceChar, finPart, -map_inv]
   -- On the left the Hecke polynomial is a scalar, on the right it is a sum over `U`.
   have h_norm := congrArg (‖· g‖) (h_hecke (-1))
   rw [(heckePolyOp_eq_sum hw h_sph _).2, h_source, h_target] at h_norm
@@ -772,8 +772,9 @@ lemma New.SiegelWeil.norm_transferWeight (p k : ℕ) (U : Submodule (ResField w)
     field_simp
     ring
   rw [transferWeight, norm_mul, h_hecke, ← h_ratio]
-  simp [heckePolyCoeff, card_ResField, abs_of_pos hq_pos,
-    show ‖υ.atUniformizer w‖ = 1 from Circle.norm_coe _]
+  have h_norm : ‖υ.atUniformizer w‖ = 1 := Circle.norm_coe _
+  simp only [HeckeChar.atUniformizer_apply] at h_norm
+  simp [heckePolyCoeff, card_ResField, abs_of_pos hq_pos, h_norm]
 
 omit [DecidableEq n] in
 /-- If `card n = 2 * p`, `p` and `k` are positive and `N = 2 * p + k`, the total weight
@@ -883,7 +884,7 @@ lemma New.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagr
     -- `υ` is unramified at `w`, and the determinant of `basicCosetRep U` has order `dim U`.
     obtain ⟨⟨-, h_order⟩, -⟩ := basicCosetRep_mem_and_residueKer_eq U
     simp [δ, κ, transferPoint, ← coe_singleton, detOn_eq_prod, det_kronecker, h_order,
-      (charUnramifiedAt_upsilon _).apply_locFullIdele, atUniformizer, finPart, _root_.zpow_mul]
+      (charUnramifiedAt_upsilon _).apply_locFullIdele, finPart, _root_.zpow_mul]
   have h_chi : (υ.val δ : ℂ) * starRingEnd ℂ (chiAdelic δ) = (√(ideleAbs δ))⁻¹ := by
     simp [chiAdelic, ← Circle.coe_inv_eq_conj]
   refine ⟨(√(ideleAbs δ))⁻¹ * ρ, by positivity, ?_⟩

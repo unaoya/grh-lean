@@ -224,8 +224,7 @@ lemma fractionalIdeal_count_ext {I J : (FractionalIdeal (nonZeroDivisors (𝓞 K
     ← finprod_heightOneSpectrum_factorization' K J.ne_zero]
   simp only [h_count]
 
-/-- The product of prime ideals raised to the idele orders.
-Rewritten from `New.exists_idele_divisor_hom`. -/
+/-- The product of prime ideals raised to the idele orders. -/
 noncomputable def idelePrimeProduct (a : (𝔸f K)ˣ) :
     (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ :=
   Units.mk0 (∏ᶠ w : FinPlace K,
@@ -242,19 +241,16 @@ private lemma idelePrimeProduct_eq_iff (a : (𝔸f K)ˣ)
     idelePrimeProduct a = I ↔ ∀ w : FinPlace K, (v (a.val w))⁻¹ = exp (count K w I.val) := by
   simp [New.fractionalIdeal_count_ext_iff, count_idelePrimeProduct, isUnit_iff.mp, ← exp_inj (M := ℤ)]
 
-/-- The product of prime powers is multiplicative in the idele.
-Rewritten from `New.exists_idele_divisor_hom`. -/
+/-- The product of prime powers is multiplicative in the idele. -/
 lemma idelePrimeProduct_mul (a b : (𝔸f K)ˣ) :
     idelePrimeProduct (a * b) = idelePrimeProduct a * idelePrimeProduct b := by
   simp [idelePrimeProduct_eq_iff, count_idelePrimeProduct, count_mul, isUnit_iff.mp, mul_comm]
 
-/-- Send a finite idele to the product of the prime ideals raised to its local orders.
-Rewritten from `New.exists_idele_divisor_hom`. -/
+/-- Send a finite idele to the product of the prime ideals raised to its local orders. -/
 noncomputable def ideleDivisor : (𝔸f K)ˣ →* (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ :=
   .mk' idelePrimeProduct idelePrimeProduct_mul
 
-/-- The divisor detects integrality and units and agrees with prime and principal ideals.
-Rewritten from `New.exists_idele_divisor_hom`. -/
+/-- The divisor detects integrality and units and agrees with prime and principal ideals. -/
 lemma ideleDivisor_spec :
     (∀ (a : (𝔸f K)ˣ) (w : FinPlace K), v (a.val w) ≤ 1 ↔ 0 ≤ count K w (ideleDivisor a).val) ∧
     (ideleDivisor (K := K)).ker = idelesUnitOff ∅ ∧
@@ -298,13 +294,11 @@ lemma ideleDivisor_spec :
   · -- (d) the orders of `x` are the exponents of the principal ideal `(x)`
     simpa [hd_eq, principalIdele] using h_val_principal x x.ne_zero
 
-/-- Send a finite idele to the class of its divisor.
-Rewritten from `New.exists_idele_classGroup_hom`. -/
+/-- Send a finite idele to the class of its divisor. -/
 noncomputable def ideleClassGroup : (𝔸f K)ˣ →* ClassGroup (𝓞 K) :=
   (ClassGroup.mk K).comp ideleDivisor
 
-/-- The class is trivial exactly on products of principal and everywhere-unit ideles.
-Rewritten from `New.exists_idele_classGroup_hom`. -/
+/-- The class is trivial exactly on products of principal and everywhere-unit ideles. -/
 lemma ideleClassGroup_ker : (ideleClassGroup (K := K)).ker = principalIdele.range ⊔ idelesUnitOff ∅ := by
   obtain ⟨-, hd_ker, -, hd_principal⟩ := ideleDivisor_spec (K := K)
   refine ext fun a ↦ ?_
@@ -327,15 +321,13 @@ lemma exists_valuation_eq_of_mem_sup {a : (𝔸f K)ˣ}
   obtain ⟨_, ⟨x, rfl⟩, u, hu, rfl⟩ := mem_sup.mp ha
   exact ⟨x, fun w hw ↦ by simp [mem_idelesUnitOff.mp hu w hw, principalIdele]⟩
 
-/-- Add the support of each normalized representative to the initial set of places.
-Rewritten from `New.exists_sup_idelesUnitOff_eq_top`. -/
+/-- Add the support of each normalized representative to the initial set of places. -/
 noncomputable def ideleClassSupport (R : Set (FinPlace K))
     (r : ClassGroup (𝓞 K) → (𝔸f K)ˣ) (x : ClassGroup (𝓞 K) → Kˣ) : Set (FinPlace K) :=
   R ∪ ⋃ y, {w | v (((principalIdele (x y))⁻¹ * r y).val w) ≠ 1}
 
 /-- With the supplied representatives and matching principal ideles, the added support is finite,
-avoids the prescribed places, and generates the class group.
-Rewritten from `New.exists_sup_idelesUnitOff_eq_top`. -/
+avoids the prescribed places, and generates the class group. -/
 lemma ideleClassSupport_spec (hR : R.Finite) (R' : Set (FinPlace K))
     (r : ClassGroup (𝓞 K) → (𝔸f K)ˣ)
     (hr : ∀ a, ideleClassGroup (r (ideleClassGroup a)) = ideleClassGroup a)

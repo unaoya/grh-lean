@@ -26,9 +26,9 @@ is the number of infinite places of E. Short forms span at a free level.
   explicit B.
 * `New.Data.scalingGenerator`: for w ∣ π a scaling z_w at w (`New.Data.IsScalingAt`) of order N − 1
   modulo w.
-* `New.Data.ramifiedSourceForms`: the source forms whose translates by the powers of each z_w have
-  mean 0; `New.Data.ramifiedSourceForms_eq_range`: they are the image of ∏_{w∣π} (1 − z_w).
-* `New.Data.span_isShort_ramifiedSourceForms_eq_top`: the short ramified source forms span the
+* `New.Data.RamifiedSourceForm`: the source forms whose translates by the powers of each z_w have
+  mean 0; `New.Data.ramifiedSourceForm_eq_range`: they are the image of ∏_{w∣π} (1 − z_w).
+* `New.Data.span_isShort_ramifiedSourceForm_eq_top`: the short ramified source forms span the
   ramified source forms.
 
 Notions from other files:
@@ -174,7 +174,7 @@ lemma IsShort.sub_translate {B : ℝ} {k : Gf E n} {φ : AlgForm n κ e} (hφ : 
     have translate_int : GaugeLe 1 1 (algFormRep κ e k φ) :=
       fun g ↦ by simpa [weylGauge_mul_of_mem_integralAbove, stdLevel_le_localLevel hk] using h_int p
                    (g * k)
-    have h_sub : φ - algFormRep κ e k φ ∈ integralFormsAt (p := p) ⊤ 1 :=
+    have h_sub : φ - algFormRep κ e k φ ∈ IntegralFormAt (p := p) ⊤ 1 :=
       sub_mem (Submodule.mem_inf.2 ⟨mem_top, h_int p⟩)
         (Submodule.mem_inf.2 ⟨mem_top, translate_int⟩)
     exact (Submodule.mem_inf.1 h_sub).2
@@ -761,7 +761,7 @@ the `(N - 1)`-th power of this operator is the identity. -/
 lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : ℕ}
     (w : D.piNPlaces) :
     (algFormCentralRep (D.scalingGenerator w) :
-      End ℂ (levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j))) ^ (D.N - 1) =
+      End ℂ (D.LevelFormX j)) ^ (D.N - 1) =
         1 := by
   refine LinearMap.ext fun φ ↦ Subtype.ext ?_
   have h_mem : scalarFin (D.X j) (D.scalingGenerator w) ^ (D.N - 1) ∈ D.levelX j :=
@@ -776,7 +776,7 @@ lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : 
 
 /-- The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers
 `z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. -/
-def ramifiedSourceForms {P : Parameters} (D : Data P) : Submodule ℂ D.SourceForm :=
+def RamifiedSourceForm {P : Parameters} (D : Data P) : Submodule ℂ D.SourceForm :=
   ⨅ w : D.piNPlaces, LinearMap.ker (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i)
 
 lemma cast_N_sub_one_ne_zero {P : Parameters} (D : Data P) : (↑(D.N - 1) : ℂ) ≠ 0 :=
@@ -793,16 +793,16 @@ For each prime `w` dividing `π` the chosen scaling `z_w = D.scalingGenerator w`
 by right translation by its scalar matrix. The ramified source forms, those whose translates by
 `z_w ^ i`, `0 ≤ i < N - 1`, have sum `0` for each `w`, are the image of `D.ramifyingOp univ`, the
 product of the operators `1 - z_w` over all `w` dividing `π`. -/
-lemma ramifiedSourceForms_eq_range {P : Parameters} (D : Data P) :
-    D.ramifiedSourceForms = (D.ramifyingOp univ).range :=
+lemma ramifiedSourceForm_eq_range {P : Parameters} (D : Data P) :
+    D.RamifiedSourceForm = (D.ramifyingOp univ).range :=
   iInf_ker_sum_pow_eq_range D.centralRep D.scalingGenerator D.cast_N_sub_one_ne_zero
     D.centralRep_scalingGenerator_pow_eq_one
 
 /-- Cyclic primitive of a form at the chosen scaling generator.
 Rewritten from `exists_eq_sub_scalingGenerator`. -/
 noncomputable def scalingPrimitive {P : Parameters} (D : Data P) {j : ℕ} (w : D.piNPlaces)
-    (φ : levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)) :
-    levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j) :=
+    (φ : D.LevelFormX j) :
+    D.LevelFormX j :=
   orbitPrimitive (algFormCentralRep (D.scalingGenerator w)) (D.N - 1) φ
 
 /-- Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, prime `N = D.N` and
@@ -815,13 +815,13 @@ finite idele `z_w = D.scalingGenerator w` is `1` off `w` and its conjugate, has 
 `0 ≤ i < N - 1`, have sum `0` if and only if `φ = ψ - z_w ψ` for a form `ψ` of the same weight and
 level. Rewritten from `sum_scalingGenerator_pow_eq_zero_iff_exists_eq_sub`. -/
 theorem scalingPrimitive_iff {P : Parameters} (D : Data P) {j : ℕ}
-    (w : D.piNPlaces) (φ : levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)) :
+    (w : D.piNPlaces) (φ : D.LevelFormX j) :
     ∑ i ∈ range (D.N - 1), algFormRep D.columnCount (D.lastEntry j)
         (scalarFin (D.X j) (D.scalingGenerator w) ^ i) φ.val = 0 ↔
       φ.val = (D.scalingPrimitive w φ).val - algFormRep D.columnCount (D.lastEntry j)
           (scalarFin (D.X j) (D.scalingGenerator w)) (D.scalingPrimitive w φ).val := by
   -- The operator `T` of `z_w` on the forms of this level has `T ^ (N - 1) = 1`.
-  let T : End ℂ (levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j)) :=
+  let T : End ℂ (D.LevelFormX j) :=
     algFormCentralRep (D.scalingGenerator w)
   have h_iff := orbitPrimitive_spec (T := T) D.cast_N_sub_one_ne_zero
     (D.algFormCentralRep_scalingGenerator_pow w) φ
@@ -835,7 +835,7 @@ of `X_0`, fixed by the level `D.levelX 0`. For a prime `u` dividing `π` the cho
 ramified source form: for each `u` its translates by `z_u ^ i`, `0 ≤ i < N - 1`, have sum `0`. Then
 for each prime `w` dividing `π` there is a source form `ψ` with `φ = ψ - z_w ψ`. Rewritten from `exists_eq_sub_scalingGenerator`. -/
 lemma scalingPrimitive_spec {P : Parameters} (D : Data P) (w : D.piNPlaces)
-    {φ : D.SourceForm} (hφ : φ ∈ D.ramifiedSourceForms) :
+    {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     φ.val = (D.scalingPrimitive w φ).val - algFormRep D.columnCount (D.lastEntry 0)
         (scalarFin (D.X 0) (D.scalingGenerator w)) (D.scalingPrimitive w φ).val := by
   have h_sum : (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i) φ = 0 :=
@@ -982,11 +982,11 @@ lemma finrank_ker_ramifyingOp_le {P : Parameters} (D : Data P) (s : Finset D.piN
 
 /-- The ramified source forms have dimension at least `1 - f / (N - 1)` times the dimension of all
 source forms, where `f` is the number of infinite places of `E`. -/
-lemma le_finrank_ramifiedSourceForms {P : Parameters} (D : Data P) :
-    (1 - D.f / (D.N - 1 : ℝ)) * finrank ℂ D.SourceForm ≤ finrank ℂ D.ramifiedSourceForms := by
-  have h_rank : (finrank ℂ D.ramifiedSourceForms + finrank ℂ (D.ramifyingOp univ).ker : ℝ) =
+lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : Data P) :
+    (1 - D.f / (D.N - 1 : ℝ)) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
+  have h_rank : (finrank ℂ D.RamifiedSourceForm + finrank ℂ (D.ramifyingOp univ).ker : ℝ) =
       finrank ℂ D.SourceForm := by
-    rw [ramifiedSourceForms_eq_range, ← Nat.cast_add, LinearMap.finrank_range_add_finrank_ker]
+    rw [ramifiedSourceForm_eq_range, ← Nat.cast_add, LinearMap.finrank_range_add_finrank_ker]
   have h_ker : finrank ℂ (D.ramifyingOp univ).ker ≤
       D.f / (D.N - 1 : ℝ) * finrank ℂ D.SourceForm := by
     simpa [card_piNPlaces, div_eq_mul_inv, mul_assoc] using D.finrank_ker_ramifyingOp_le univ
@@ -1037,18 +1037,18 @@ lemma span_isShort_eq_top {P : Parameters} (D : Data P) :
   rw [le_div_iff₀' (by positivity), h_const, h_rank]
   exact h_bound
 
-/-- The ramified source forms `D.ramifiedSourceForms` are spanned by those that are `B`-short for
+/-- The ramified source forms `D.RamifiedSourceForm` are spanned by those that are `B`-short for
 `B = exp D.errorUnit`: their values are `p`-adically integral for every `p`, and all conjugates of
 the values have squared norm at most `B`. -/
-lemma span_isShort_ramifiedSourceForms_eq_top {P : Parameters} (D : Data P) :
-    span ℂ {φ : D.ramifiedSourceForms | IsShort D.errorUnit.exp (φ : D.SourceForm).val} = ⊤ := by
+lemma span_isShort_ramifiedSourceForm_eq_top {P : Parameters} (D : Data P) :
+    span ℂ {φ : D.RamifiedSourceForm | IsShort D.errorUnit.exp (φ : D.SourceForm).val} = ⊤ := by
   -- The `Z`-short source forms span, and `∏ (1 - z_w)` makes them `4 ^ f Z`-short.
   let Z : ℝ := D.errorUnit.exp / 4 ^ D.f
   have h_maps : Set.MapsTo (D.ramifyingOp univ) {φ : D.SourceForm | IsShort Z φ.val}
       {φ : D.SourceForm | IsShort D.errorUnit.exp φ.val} := by
     intro φ hφ
     simpa [Z, card_piNPlaces, mul_div_cancel₀] using D.isShort_ramifyingOp univ hφ
-  exact span_setOf_mem_eq_top_of_eq_range D.ramifiedSourceForms_eq_range D.span_isShort_eq_top
+  exact span_setOf_mem_eq_top_of_eq_range D.ramifiedSourceForm_eq_range D.span_isShort_eq_top
     h_maps
 
 end Data

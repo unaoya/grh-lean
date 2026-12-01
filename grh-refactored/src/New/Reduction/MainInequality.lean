@@ -24,7 +24,7 @@ Notions from other files:
   of places of the CM field `D.E`, the `b`-places, which carry the weight `b`, and primes for the
   levels. `D.a = x b`, and `D.f` is the number of infinite places of `D.E`.
 * `D.normalizedPoincare g`: the translate `g 𝔭` by `g : D.chosenGL` of a fixed linear map `𝔭` from
-  the source `D.ramifiedSourceForms` to the target `D.targetForms`.
+  the source `D.RamifiedSourceForm` to the target `D.TargetForm`.
 * `D.integralRamified`: the source forms that are integral at every `ι : PrimePadicIso`.
 * `D.errorUnit`: the unit of loss `f a log³ b`.
 
@@ -93,22 +93,22 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   -- Choose many independent images of short integral forms, bound their covolume and index from
   -- above, and compare with the lower bound `integral_forms_long`.
   obtain ⟨h_dim_pos, t, ht_card, h_fill⟩ : 0 < D.targetDim ∧ ∃ t : Finset D.chosenGL,
-      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
+      #t * finrank ℂ D.RamifiedSourceForm ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
       (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ g ∈ t, (D.normalizedPoincare g).range) :=
     D.enough_forms
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   let logNormSq : ℝ := D.mainAmount - D.m * D.totalRemainder + loss
   let indexPerDim : ℝ := 10 * log (1 + 2 * D.b ^ 2) * D.errorUnit
-  let short : Set D.ramifiedSourceForms :=
+  let short : Set D.RamifiedSourceForm :=
     {φ ∈ D.integralRamified | ∀ (g : D.chosenGL) (σ : ℂ ≃+* ℂ),
       (D.Θ 1 (D.normalizedPoincare g φ)).normSqAt σ ≤ exp logNormSq}
   have h_span : span ℂ short = ⊤ := D.span_short_integralRamified_eq_top
   -- The family: among the forms `D.normalizedPoincare g φ` with `g ∈ t` and `φ` short, a basis of
   -- their span.
-  obtain ⟨n, y, h_indep, h_many, hy⟩ : ∃ (n : ℕ) (y : Fin n → D.targetForms),
+  obtain ⟨n, y, h_indep, h_many, hy⟩ : ∃ (n : ℕ) (y : Fin n → D.TargetForm),
       LinearIndependent ℂ y ∧ (1 - 4 / D.b ^ 2) * D.targetDim ≤ n ∧
       ∀ i : Fin n, ∃ g ∈ t, y i ∈ D.normalizedPoincare g '' short := by
-    let images : Set D.targetForms := ⋃ g ∈ t, D.normalizedPoincare g '' short
+    let images : Set D.TargetForm := ⋃ g ∈ t, D.normalizedPoincare g '' short
     have span_eq : span ℂ images = ⨆ g ∈ t, (D.normalizedPoincare g).range := by
       simp only [images, span_iUnion₂, span_image, h_span, Submodule.map_top]
     obtain ⟨y, hy_mem, -, h_indep⟩ := exists_fun_fin_finrank_span_eq ℂ images
@@ -128,7 +128,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
       obtain ⟨g, hg, φ, ⟨hφ_int, -⟩, hφ_eq⟩ := hy i
       exact ⟨g, hg, φ, hφ_int, hφ_eq⟩
     refine (D.indexLe_normalizedPoincare t hy_int).mono ?_
-    calc #t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)
+    calc #t * finrank ℂ D.RamifiedSourceForm * (2 * D.errorUnit)
         ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) * (2 * D.errorUnit) := by grw [ht_card]
       _ = D.targetDim * indexPerDim := by ring
   -- Comparison: as `mainAmount + loss ≥ 0` and `n ≤ targetDim`, the terms `targetDim · mainAmount`

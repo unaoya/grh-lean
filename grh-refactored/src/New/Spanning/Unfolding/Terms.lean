@@ -267,8 +267,7 @@ lemma mul_sum_norm_sq_frameImage_mulVec_eq {D : E}
   linear_combination (S.N : ℝ) * h_norm
 
 /-- A vector `t` without `e*`-part lies in the span of the frame `f` if, at some infinite place,
-`N` times the squared length of its `X₀`-part is at most zero.
-Rewritten from `exists_frameImage_one_mulVec_eq_of_nonpos` by restricting to the frame. -/
+`N` times the squared length of its `X₀`-part is at most zero. -/
 def nonpositiveFrameCoordinates (t : 𝔰.BesselIndex → E) : Fin (𝔰.ϱ + 1) → E := t ∘ 𝔰.besselFrame
 
 /-- Reconstruction from `exists_frameImage_one_mulVec_eq_of_nonpos` for the frame coordinates. -/
@@ -288,8 +287,7 @@ lemma nonpositiveFrameCoordinates_spec {t : 𝔰.BesselIndex → E}
 orthogonal to `e₁, …, e_ϱ` and has product `D` with `z`. Then `t` has no component along the dual
 vectors `e*₁, …, e*_ϱ`, and `-N` times its `z`-coordinate is `D`. At each infinite place, `N` times
 the squared length of the `X₀`-part of `t` is `|D|² - N² |y_z|²`, where `y_z = y 𝔰.top`; if it is at
-most zero at some place, then `t` lies in the span of `f`.
-Rewritten using `nonpositiveFrameCoordinates`. -/
+most zero at some place, then `t` lies in the span of `f`. -/
 lemma norm_sq_middle_part_eq {D : E} {t : 𝔰.BesselIndex → E}
     (h_prod : S.frameProducts γ *ᵥ y = Pi.single 𝔰.top D) (ht : frameImage γ.val.val *ᵥ y = t) :
     (∀ a : Fin 𝔰.ϱ, t (eStar a) = 0) ∧

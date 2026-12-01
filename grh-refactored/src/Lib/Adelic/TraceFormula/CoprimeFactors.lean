@@ -300,8 +300,7 @@ private lemma orderedSupportPerm_spec {m : ℕ} (order : Fin m ≃ n) (S T : Fin
   exact Subtype.property _
 
 open scoped Classical in
-/-- Match the coordinate subspace to the image using ordered Smith factors.
-Rewritten from `New.exists_columnSpace_eq_smul_coordProjector`. -/
+/-- Match the coordinate subspace to the image using ordered Smith factors. -/
 noncomputable def columnSpaceMatcher {O : Subring F} (split : ValuationPairOps O)
     {m : ℕ} (order : Fin m ≃ n) (e : Matrix n n F) (T : Finset n) (hT : T.card = e.rank) :
     GL n F :=
@@ -347,8 +346,7 @@ lemma rank_coordProjector (T : Finset n) : (coordProjector T : Matrix n n F).ran
   classical
   simp [coordProjector, rank_diagonal]
 
-/-- Compose the change of image with the radical that matches the two projections.
-Rewritten from `New.exists_mem_iwasawaSet_semiconjBy`. -/
+/-- Compose the change of image with the radical that matches the two projections. -/
 noncomputable def projectionIwasawaElement (e : Matrix n n F) (T : Finset n) (a : GL n F) : GL n F :=
   a * radicalHom (isIdempotentElem_coordProjector T)
     (ofAdd (coordProjector T - a⁻¹.val * e * a.val))

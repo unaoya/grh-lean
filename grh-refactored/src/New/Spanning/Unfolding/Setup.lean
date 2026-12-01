@@ -405,21 +405,21 @@ def levelMultiples : AddSubgroup (InfinitePlace E → ℂ) :=
   (AddMonoidHom.mk' (fun (x : 𝓞 E) (v : InfinitePlace E) ↦ Φ v (S.M * (x : E)))
     fun x y ↦ by simp [funext_iff, mul_add]).range
 
-/-- Rewritten from the fundamental-domain existence proof. In each coset keep the points
-of `B` with least image under the standard Borel embedding into the reals. -/
+/-- In each coset of `L`, keep the points of `B` with least image under the standard Borel
+embedding into the reals. -/
 noncomputable def orbitMinima {V : Type*} [AddCommGroup V] [MeasurableSpace V]
     [StandardBorelSpace V] (L : AddSubgroup V) (B : Set V) : Set V :=
   B ∩ ⋂ l : L, {w : V | l.val + w ∈ B →
     MeasureTheory.embeddingReal V w ≤ MeasureTheory.embeddingReal V (l.val + w)}
 
-/-- Representatives for the level lattice in the archimedean box. Rewritten using the
-orbit minimum in the box of radius `S.b ^ 26`. -/
+/-- The representatives for `S.levelMultiples` are the orbit minima in
+the archimedean box `{w | ∀ v, ‖w v‖ ≤ S.b ^ 26}`. -/
 noncomputable def residueDomain : Set (InfinitePlace E → ℂ) :=
   orbitMinima S.levelMultiples {w | ∀ v, ‖w v‖ ≤ S.b ^ 26}
 
 open scoped Classical in
 /-- Sum the lattice translations taking `w` into `D`. For a residue domain there is a unique such
-translation. Rewritten from `New.Filling.IsResidueDomain.existsUnique_add_mem`. -/
+translation. -/
 noncomputable def residueShift (D : Set (InfinitePlace E → ℂ)) (w : InfinitePlace E → ℂ) :
     S.levelMultiples :=
   ∑ᶠ l : S.levelMultiples, if l.val + w ∈ D then l else 0
@@ -431,8 +431,7 @@ structure IsResidueDomain (D : Set (InfinitePlace E → ℂ)) : Prop where
   measurableSet : MeasurableSet D
   /-- The points of `D` have modulus at most `b ^ 26` at every place. -/
   norm_le (w : InfinitePlace E → ℂ) (v : InfinitePlace E) : w ∈ D → ‖w v‖ ≤ S.b ^ 26
-  /-- Membership after translation is characterized by the computed shift.
-  Rewritten from `New.Filling.IsResidueDomain.existsUnique_add_mem`. -/
+  /-- Membership after translation is characterized by the computed shift. -/
   add_mem_spec (w : InfinitePlace E → ℂ) (l : S.levelMultiples) :
     l.val + w ∈ D ↔ l = S.residueShift D w
 
@@ -447,7 +446,7 @@ def ratTriangle (y : InfinitePlace E → 𝔰.G₁) (a b : Fin (𝔰.ϱ + 1)) (v
 def reducedPoints (D : Set (InfinitePlace E → ℂ)) : Set (InfinitePlace E → 𝔰.G₁) :=
   {y : InfinitePlace E → 𝔰.G₁ | ∀ a b : Fin (𝔰.ϱ + 1), a < b → S.ratTriangle y a b ∈ D}
 
-/-- The indicator of points reduced into `residueDomain`. Rewritten using the orbit minima. -/
+/-- The indicator of points reduced into `residueDomain`. -/
 def reducedIndicator : (InfinitePlace E → 𝔰.G₁) → ENNReal :=
   (S.reducedPoints S.residueDomain).indicator 1
 
@@ -665,8 +664,7 @@ lemma exists_cutoff_classUnipotent {c : S.Classes} (K : Subgroup (S.classUnipote
     _ = ∫⁻ γ : Γ, β (γ • y) ∂Measure.count := (lintegral_count _).symm
     _ = 1 := hβ_int y
 
-/-- The cutoff of the frame-fixing subgroup used in the cutoff of a class.
-Rewritten from `New.Filling.exists_classCutoff_eq_mul`. -/
+/-- The cutoff of the frame-fixing subgroup used in the cutoff of a class. -/
 def classFixerCutoff (c : S.Classes) : (InfinitePlace E → 𝔰.G₁) → ENNReal :=
   (S.exists_cutoff_classUnipotent ((S.classUnipotent₀ c).subgroupOf (S.classUnipotent c))).choose
 
@@ -681,8 +679,7 @@ def classCutoff (c : S.Classes) : (InfinitePlace E → 𝔰.G₁) → ENNReal :=
 `classCutoff c` = β · `reducedIndicator`, and with ∑ β(`ratToInf u` · y) = 1 for all y, the sum over
 u in 𝖴⁰_c(M) = `classUnipotent₀ c`. `reducedIndicator` is the indicator of the points y whose
 entries of `ratTriangle y` above the diagonal lie in the chosen set of representatives modulo M
-𝓞_E.
-Rewritten from `New.Filling.exists_classCutoff_eq_mul`. -/
+𝓞_E. -/
 lemma classFixerCutoff_spec (c : S.Classes) :
     S.classCutoff c = S.classFixerCutoff c * S.reducedIndicator ∧
       Measurable (S.classFixerCutoff c) ∧

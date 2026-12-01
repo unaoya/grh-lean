@@ -139,15 +139,13 @@ variable [PadicIso ℓ]
 
 open Classical in
 /-- The least positive degree at most `r` for which `y ^ (p ^ d - 1) = 1`.
-Returns zero when the set of such degrees is empty.
-Rewritten from `New.Selmer.IsInertiaSpectrum.exists_pow_eq_one`. -/
+Returns zero when the set of such degrees is empty. -/
 noncomputable def inertiaSpectrumDegree (p r : ℕ) (y : PadicAlgCl ℓ) : ℕ :=
   let degrees := (Finset.Icc 1 r).filter fun d ↦ y ^ (p ^ d - 1) = 1
   if h : degrees.Nonempty then degrees.min' h else 0
 
 omit [PadicIso ℓ] in
-/-- A bounded degree witnessing the power relation makes the least degree satisfy it.
-Rewritten from `New.Selmer.IsInertiaSpectrum.exists_pow_eq_one`. -/
+/-- A bounded degree witnessing the power relation makes the least degree satisfy it. -/
 lemma inertiaSpectrumDegree_spec [PadicIso ℓ] {p r d : ℕ} {y : PadicAlgCl ℓ}
     (hd : d ∈ Set.Icc 1 r) (hy : y ^ (p ^ d - 1) = 1) :
     inertiaSpectrumDegree p r y ∈ Set.Icc 1 r ∧
@@ -174,8 +172,7 @@ structure IsInertiaSpectrum (m : Type) [Fintype m] [DecidableEq m] (l : Fin 2) (
   card_eq : Multiset.card μ = card r + t
   /-- Each member of `μ` has order dividing `p ^ (card r)! - 1`, `p = D.levelPrime l`. -/
   pow_factorial_eq_one : ∀ y ∈ μ, y ^ (D.levelPrime l ^ (card r).factorial - 1) = 1
-  /-- The least bounded degree satisfies the power relation for each member of `μ`.
-  Rewritten from `New.Selmer.IsInertiaSpectrum.exists_pow_eq_one`. -/
+  /-- The least bounded degree satisfies the power relation for each member of `μ`. -/
   pow_degree_spec : ∀ y ∈ μ,
     inertiaSpectrumDegree (D.levelPrime l) D.r y ∈ Set.Icc 1 D.r ∧
       y ^ (D.levelPrime l ^ inertiaSpectrumDegree (D.levelPrime l) D.r y - 1) = 1
@@ -202,14 +199,12 @@ lemma IsInertiaSpectrum.of_conjPlace {m : Type} [Fintype m] [DecidableEq m] {l :
     polyKillsAt hR := by simpa using hμ.polyKillsAt_conjPlace hR
     polyKillsAt_conjPlace hR := hμ.polyKillsAt hR }
 
-/-- Apply the supplied tame character and the specified `ℓ`-adic isomorphism.
-Rewritten from `New.Selmer.IsRepOfType.exists_inertia_isRoot_charpoly`. -/
+/-- Apply the supplied tame character and the specified `ℓ`-adic isomorphism. -/
 noncomputable def inertiaLabelCharacter {K : Type*} [CommMonoidWithZero K] (T : MulChar K ℂ) :
     K →* PadicAlgCl ℓ :=
   ιℓ.toMonoidHom.comp T
 
-/-- Map the roots of the supplied type polynomial by the character for the tame exponent.
-Rewritten from `New.Selmer.exists_isInertiaSpectrum_chosenPlace`. -/
+/-- Map the roots of the supplied type polynomial by the character for the tame exponent. -/
 noncomputable def inertiaSpectrumFromExponent {k K : Type*} [Field k] [Field K] [Algebra k K]
     (c : k[X]) (T : MulChar K ℂ) (a : ℕ) : Multiset (PadicAlgCl ℓ) :=
   (c.aroots K).map (inertiaLabelCharacter (T ^ a))
@@ -290,8 +285,7 @@ each `s` in inertia has a multiset `μ` of `card r + t` possible eigenvalues (`I
 with `1 ∉ μ` if `t = 0` and `s = γ`. These are roots of unity of order dividing `p ^ (card r)! - 1`
 and some `p ^ d - 1`, `1 ≤ d ≤ D.r`, and the polynomial with roots `μ` kills `s` at `A`, and
 `conjGal s⁻¹` at the conjugate place, in every rank `card m` representation whose type polynomials
-are the `scaledTypePoly O c i` times `(X - 1) ^ t`.
-Rewritten from `New.Selmer.exists_inertiaGroup_isInertiaSpectrum`. -/
+are the `scaledTypePoly O c i` times `(X - 1) ^ t`. -/
 lemma levelInertiaGenerator_spec (m : Type) [Fintype m] [DecidableEq m]
     (hc : IsLiftSetting O c ϑ)
     {l : Fin 2} {v : FinPlace D.E} (hv : (D.levelPrime l : 𝓞 D.E) ∈ v.asIdeal)
@@ -325,8 +319,7 @@ in `AbsGal D = Gal(Ω/D.E)` for some `N` that is a unit at `A`. For some `γ` in
 tame generator if `v` is chosen, the `ℓ`-adic valuations of the determinants of `R γ - 1` and
 `R (conjGal γ)⁻¹ - 1` are at most `card r` times that of `D.chosenGroupOrder`, the product of the
 orders of `GL (D.r * D.t)` over the residue fields at the chosen places. Here `conjGal γ` is the
-conjugate of `γ` by the chosen complex conjugation `cmConj` of `Ω`.
-Rewritten from `New.Selmer.IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le`. -/
+conjugate of `γ` by the chosen complex conjugation `cmConj` of `Ω`. -/
 lemma IsRepOfType.levelInertiaExponent_spec (hc : IsLiftSetting O c ϑ)
     {R : GalRep ℓ D.E r} {k : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ}
     (hR : IsRepOfType (m := r) O k J (Selmer.scaledTypePoly O c) ∅ R) {v : FinPlace D.E}
@@ -392,14 +385,10 @@ structure IsCommonRootPower (i : O.ChosenIndex) (j e : ℕ)
   divides `j * x`. -/
   dvd_of_pow_eq_one (x : ℕ) (hx : y ^ x = 1) : P.q₂ D.towerExp ∣ j * x
 
-/-- The exponent in the residue-field norm from degree `rank` over a field of size `q`.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial`.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower`. -/
+/-- The exponent in the residue-field norm from degree `rank` over a field of size `q`. -/
 def commonRootExponent (q rank : ℕ) : ℕ := ∑ i ∈ Finset.range rank, q ^ i
 
-/-- The product of the roots of the scaled type polynomial.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial`.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower`. -/
+/-- The product of the roots of the scaled type polynomial. -/
 noncomputable def scaledRootProduct (O : DescentPair D.E r n)
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) (i : O.ChosenIndex) :
     AlgebraicClosure (ResField (O.chosenPlace i)) :=
@@ -414,8 +403,7 @@ primitive polynomial: monic irreducible of degree `card r` with a root of order 
 Then the roots `ξ` of the scaled type polynomial `scaledTypePoly O c i` have a common `e`-th power
 `y` such that, for every `x : ℕ`, `y ^ x = 1` forces `N ∣ j * x`; moreover (`IsCommonRootPower`)
 `ξ ^ q ^ card r = ξ`, and for each `u` the powers `(ξ ^ q ^ a) ^ ℓ ^ u`, `a < card r`, are
-distinct.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial`. -/
+distinct. -/
 lemma IsLiftSetting.commonRootExponent_primitive_spec (hc : IsLiftSetting O c ϑ)
     {i : O.ChosenIndex} (h_card : card r = D.r)
     (h_primitive : IsPrimitivePolynomial (card r) (c i)) {j : ℕ}
@@ -470,8 +458,7 @@ let `O.tamePart = D.chiMLocal ^ j * ϑ.tamePart`, where `D.chiMLocal` has order
 and `c i = X - 1`, so that `scaledTypePoly O c i` has as only root `ξ` the element naming
 `O.tamePart⁻¹`. Then some power `y = ξ ^ e` has the property that, for every `x : ℕ`, `y ^ x = 1`
 forces `N ∣ j * x`; moreover (`IsCommonRootPower`) `ξ ^ q = ξ`, the remaining condition being
-empty in rank `1`.
-Rewritten using the explicit construction. -/
+empty in rank `1`. -/
 lemma IsLiftSetting.commonRootPower_of_eq_X_sub_one (hc : IsLiftSetting O c ϑ)
     {i : O.ChosenIndex} (h_card : card r = 1) (h_eq : c i = X - 1) {j : ℕ}
     (h_tamePart : O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart) :
@@ -512,9 +499,7 @@ at the chosen places (`P`: the parameters of the data `D`). Let `c i` be primiti
 `card r = D.r`, or `X - 1` with `card r = 1`. Then the roots `ξ` of `scaledTypePoly O c i` have a
 common `e`-th power `y` such that, for every `x : ℕ`, `y ^ x = 1` forces `N ∣ j * x`; moreover
 `ξ ^ q ^ card r = ξ`, and for each `u` the powers `(ξ ^ q ^ a) ^ ℓ ^ u`, `a < card r`, are
-distinct.
-Rewritten using `commonRootPower_of_eq_X_sub_one`.
-Rewritten from `New.Selmer.IsLiftSetting.exists_isCommonRootPower`. -/
+distinct. -/
 lemma IsLiftSetting.commonRootExponent_spec (hc : IsLiftSetting O c ϑ) {i : O.ChosenIndex}
     (h_primitive_or_one :
       (card r = D.r ∧ IsPrimitivePolynomial (card r) (c i)) ∨ (card r = 1 ∧ c i = X - 1))
@@ -750,7 +735,7 @@ the form `f` has the parahoric type of `O`: block triangular integral matrices a
 the inertia group of `A`, where `a = ϑ.invAvatar` is the `ℓ`-adic avatar of `ϑ⁻¹`. -/
 lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure [DecidableEq n] [Nonempty n]
     (hc : IsLiftSetting O c ϑ) (hQ : IsAuxiliary (badPlaces D ℓ) ϑ.Q)
-    {f : (stdSpace D.E n).forms (O.columnCount, O.detExp)} {H : FinPlace D.E → ℂ[X]}
+    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} {H : FinPlace D.E → ℂ[X]}
     {R : Gal(Ω/D.E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H) (hR : Attached H R)
     (h_type : ∀ i : O.TwistIndex, HasTwistParahoricType O f.val i) {w : FinPlace D.E}
     (hwQ : w ∈ Set.conjClosure ϑ.Q) {A : ClosurePlace} (hA : IsPlaceOver A w) :
@@ -821,7 +806,7 @@ within `η` of those of `ιℓ (H w)`. Let `u = normalisedRep O R` be the twist 
 `O.charW` of the hermitian space of `O`. Then `(u g - a g) (u g - 1) = 0` for `g` in inertia above
 `ϑ.Q` and its conjugates, where `a = ϑ.invAvatar` is the `ℓ`-adic avatar of `ϑ⁻¹`. -/
 lemma normalisedRep_quadratic_on_inertia [DecidableEq n] [Nonempty n] (hc : IsLiftSetting O c ϑ)
-    (hQ : IsAuxiliary (badPlaces D ℓ) ϑ.Q) {f : (stdSpace D.E n).forms (O.columnCount, O.detExp)}
+    (hQ : IsAuxiliary (badPlaces D ℓ) ϑ.Q) {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)}
     {H : FinPlace D.E → ℂ[X]} {R : Gal(Ω/D.E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H)
     (hR : Attached H R) (h_type : ∀ i : O.TwistIndex, HasTwistParahoricType O f.val i) :
     ∀ g ∈ inertiaAbove (Set.conjClosure ϑ.Q),

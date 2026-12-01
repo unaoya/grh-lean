@@ -133,20 +133,17 @@ lemma squares_right_down_append {i j : ℕ} (q : GridPath a₀ b₀ i (j + 1))
   have h_strip : range (i + 1) ×ˢ {j} = insert (i, j) (range i ×ˢ {j}) := by grind
   simp [squares_append, squares, h_strip]
 
-/-- Remove the final step if it goes down.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- Remove the final step if it goes down. -/
 def downPrefix : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Option (GridPath a₀ b₀ a (b + 1))
   | _, _, .down q => some q
   | _, _, .nil | _, _, .right _ => none
 
-/-- A prefix returned by `downPrefix` reconstructs the original path.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- A prefix returned by `downPrefix` reconstructs the original path. -/
 lemma downPrefix_spec (p : GridPath a₀ b₀ a b) {q : GridPath a₀ b₀ a (b + 1)}
     (h : p.downPrefix = some q) : p = q.down := by
   cases p <;> simp_all [downPrefix]
 
-/-- Find and turn a down–right corner by inspecting the right steps at the end of the path.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- Find and turn a down–right corner by inspecting the right steps at the end of the path. -/
 def turnCorner : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Option ((ℕ × ℕ) × GridPath a₀ b₀ a b)
   | _, _, .nil | _, _, .down _ => none
   | _, _, @right _ _ a b p =>
@@ -154,16 +151,13 @@ def turnCorner : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Option ((ℕ × ℕ
     | some q => some ((a, b), q.right.down)
     | none => (turnCorner p).map fun (s, q) ↦ (s, q.right)
 
-/-- The square found by scanning the end of a half-path.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- The square found by scanning the end of a half-path. -/
 def cornerSquare (p : GridPath a₀ b₀ a b) : Option (ℕ × ℕ) := p.turnCorner.map Prod.fst
 
-/-- The half-path obtained by turning the corner found by `cornerSquare`.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- The half-path obtained by turning the corner found by `cornerSquare`. -/
 def cornerPath (p : GridPath a₀ b₀ a b) : Option (GridPath a₀ b₀ a b) := p.turnCorner.map Prod.snd
 
-/-- Scanning yields a corner decomposition, a down step, or a path confined to the first row.
-Rewritten from `New.GridPath.exists_corner_or_eq_down_or_eq`. -/
+/-- Scanning yields a corner decomposition, a down step, or a path confined to the first row. -/
 lemma corner_spec (p : GridPath a₀ b₀ a b) :
     (∃ (i j : ℕ) (q : GridPath a₀ b₀ i (j + 1)) (r : GridPath (i + 1) j a b),
       p.cornerSquare = some (i, j) ∧ p.cornerPath = some (q.right.down.append r) ∧
@@ -311,8 +305,7 @@ node `(i, j)` by `(i + 1, j + 1)`, where `i < j`. The turn takes place in `Γ.ha
 of `Γ` after the diagonal node `(Γ.diagonalIndex, Γ.diagonalIndex)`, read backwards from `(0, m)`.
 This half splits as a path `q` to `(i, j + 1)`, a step down, a step right and a path `r` to the
 diagonal. The path `Γ'` has these two steps exchanged, and has the same diagonal node and the same
-other half.
-Rewritten from `New.TwoGridPath.Turn.exists_corner_of_lt`. -/
+other half. -/
 lemma Turn.corner_of_lt {i j : ℕ} (h_turn : Γ.Turn (i, j) Γ') (hij : i < j)
     (P : Prop)
     (h : ∀ (q : GridPath 0 m i (j + 1))
@@ -334,8 +327,7 @@ node `(i, j)` by `(i + 1, j + 1)`, where `j < i`. The turn takes place in `Γ.ha
 of `Γ` from `(m, 0)` to the diagonal node `(Γ.diagonalIndex, Γ.diagonalIndex)`, recorded with the
 two indices exchanged, so that the node `(i, j)` appears as `(j, i)`. This half splits as a path
 `q` to `(j, i + 1)`, a step down, a step right and a path `r` to the diagonal. The path `Γ'` has
-these two steps exchanged, and has the same diagonal node and the same other half.
-Rewritten from `New.TwoGridPath.Turn.exists_half_true_eq_of_gt`. -/
+these two steps exchanged, and has the same diagonal node and the same other half. -/
 lemma Turn.corner_of_gt {i j : ℕ} (h_turn : Γ.Turn (i, j) Γ') (hji : j < i)
     (P : Prop)
     (h : ∀ (q : GridPath 0 m j (i + 1))
@@ -353,8 +345,7 @@ lemma Turn.corner_of_gt {i j : ℕ} (h_turn : Γ.Turn (i, j) Γ') (hji : j < i)
   | diagonal q => grind
 
 /-- A turn at `(j, j)` takes place on the diagonal: both halves reach `(j, j + 1)`, and their last
-step, down to `(j, j)`, is replaced by the step right to `(j + 1, j + 1)`.
-Rewritten from `New.TwoGridPath.Turn.exists_eq_down_and_eq_right`. -/
+step, down to `(j, j)`, is replaced by the step right to `(j + 1, j + 1)`. -/
 lemma Turn.diagonal_cases {j : ℕ} (h_turn : Γ.Turn (j, j) Γ')
     (P : Prop)
     (h : ∀ q : Bool → GridPath 0 m j (j + 1),
@@ -369,16 +360,14 @@ lemma Turn.diagonal_cases {j : ℕ} (h_turn : Γ.Turn (j, j) Γ')
     cases hs
     exact h q rfl rfl
 
-/-- The square at the next turn, inspecting the false half before the true half.
-Rewritten from `New.TwoGridPath.exists_turn`. -/
+/-- The square at the next turn, inspecting the false half before the true half. -/
 def nextTurnSquare (Γ : TwoGridPath m) : ℕ × ℕ :=
   match (Γ.half false).cornerSquare, (Γ.half true).cornerSquare with
   | some s, _ => s
   | none, some s => s.swap
   | none, none => (Γ.diagonalIndex, Γ.diagonalIndex)
 
-/-- Turn the first available half-path corner, or replace the two final down steps by right steps.
-Rewritten from `New.TwoGridPath.exists_turn`. -/
+/-- Turn the first available half-path corner, or replace the two final down steps by right steps. -/
 def nextTurnPath (Γ : TwoGridPath m) : TwoGridPath m :=
   match (Γ.half false).cornerPath, (Γ.half true).cornerPath with
   | some q, _ => ⟨Γ.diagonalIndex, Function.update Γ.half false q⟩
@@ -388,8 +377,7 @@ def nextTurnPath (Γ : TwoGridPath m) : TwoGridPath m :=
     | some q₀, some q₁ => ⟨Γ.diagonalIndex + 1, fun z ↦ (if z then q₁ else q₀).right⟩
     | _, _ => Γ
 
-/-- Scanning the two halves of any path short of the last produces a valid turn.
-Rewritten from `New.TwoGridPath.exists_turn`. -/
+/-- Scanning the two halves of any path short of the last produces a valid turn. -/
 lemma nextTurn_spec (hΓ : Γ ≠ last m) : Γ.Turn Γ.nextTurnSquare Γ.nextTurnPath := by
   have hm : Γ.diagonalIndex ≠ m := by
     rintro h
@@ -421,8 +409,7 @@ lemma nextTurn_spec (hΓ : Γ ≠ last m) : Γ.Turn Γ.nextTurnSquare Γ.nextTur
 `(m, m)`, and the empty set. Suppose that for each turn at `s` from `Γ` to `Γ'` and each set `T`
 without `s`, it passes from `Γ'` and `T` to `Γ` and `insert s T`. It suffices to verify this for
 the turn computed by `nextTurnSquare` and `nextTurnPath`. Then it holds for the first path through
-`(0, 0)` and the set of all `(i, j)` with `i, j < m`.
-Rewritten from `New.TwoGridPath.turn_induction` for the explicit recursion on paths. -/
+`(0, 0)` and the set of all `(i, j)` with `i, j < m`. -/
 lemma turn_induction {motive : TwoGridPath m → Finset (ℕ × ℕ) → Prop} (h_last : motive (last m) ∅)
     (h_turn : ∀ (Γ : TwoGridPath m) (T : Finset (ℕ × ℕ)),
       Γ.Turn Γ.nextTurnSquare Γ.nextTurnPath → Γ.nextTurnSquare ∉ T →

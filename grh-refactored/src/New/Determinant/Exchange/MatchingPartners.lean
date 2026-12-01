@@ -199,20 +199,18 @@ lemma exists_isCommonCosetRep : ∃ r : GL b F ⧸ intGL b O → GL b F, IsCommo
     simp only [mul_inv_iff, existsUnique_eq]
 
 variable (F b n) in
-/-- The representatives satisfying the two primitive-matrix tests.
-Rewritten from `New.exists_linearMap_eq_sum_and_isCommonCosetRep`. -/
+/-- The representatives satisfying the two primitive-matrix tests. -/
 def commonCosetRep : GL b F ⧸ intGL b O → GL b F :=
   (exists_isCommonCosetRep F b n).choose
 
 variable (F b n) in
-/-- Extend summation to all functions on the quotient and evaluate at `commonCosetRep`.
-Rewritten from `New.exists_linearMap_eq_sum_and_isCommonCosetRep`. -/
+/-- Extend summation to all functions on the quotient and evaluate at `commonCosetRep`. -/
 def commonCosetSum : (GL b F → ℂ) →ₗ[ℂ] ℂ :=
   (exists_linearMap_eq_sum (GL b F ⧸ intGL b O)).choose ∘ₗ
     LinearMap.funLeft ℂ ℂ (commonCosetRep F b n)
 
 /-- `commonCosetSum f` is the sum of the values of `f` at the representatives, when the nonzero
-values are indexed by a finite set `t` of cosets. Rewritten from `New.exists_linearMap_eq_sum_and_isCommonCosetRep`. -/
+values are indexed by a finite set `t` of cosets. -/
 lemma commonCosetSum_eq_sum (f : GL b F → ℂ) (t : Finset (GL b F ⧸ intGL b O))
     (ht : ∀ q : GL b F ⧸ intGL b O, f (commonCosetRep F b n q) ≠ 0 → q ∈ t) :
     commonCosetSum F b n f = ∑ q ∈ t, f (commonCosetRep F b n q) :=
@@ -220,7 +218,7 @@ lemma commonCosetSum_eq_sum (f : GL b F → ℂ) (t : Finset (GL b F ⧸ intGL b
 
 /-- The chosen matrices `commonCosetRep` represent the cosets of `GL_b(O)` in `GL_b(F)`. For each
 `n × b` matrix `y` with a left inverse, exactly one of them, `r`, makes `y * r` primitive, and
-exactly one makes `y * r⁻¹` primitive (`IsCommonCosetRep`). Rewritten from `New.exists_linearMap_eq_sum_and_isCommonCosetRep`. -/
+exactly one makes `y * r⁻¹` primitive (`IsCommonCosetRep`). -/
 lemma isCommonCosetRep_commonCosetRep : IsCommonCosetRep n (commonCosetRep F b n) :=
   (exists_isCommonCosetRep F b n).choose_spec
 
@@ -314,16 +312,14 @@ lemma sameSectionPairs.translate_mem (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
       _ = χ k.val.det * localSection χ (firstCols e k) fun y ↦ Ψ (g⁻¹.val * y) := by
         simp [← mul_firstCols, localSection, Pi.mul_def, Matrix.mul_assoc]
 
-/-- A character-weighted section term at a supplied primitive coset.
-Rewritten from `New.exists_isPrimitiveMatrix_localSection_eq`. -/
+/-- A character-weighted section term at a supplied primitive coset. -/
 def primitiveCosetSection (χ : MulChar F ℂ) (y : Matrix n b F)
     (q : GL b F ⧸ intGL b O) (Ψ : Matrix n b F → ℂ) : ℂ :=
   let g := commonCosetRep F b n q
   χ g.val.det * Ψ (y * g.val)
 
 /-- If the representative of `q` makes `y` primitive, only that coset contributes to
-`localSection` on functions supported on primitive matrices.
-Rewritten from `New.exists_isPrimitiveMatrix_localSection_eq`. -/
+`localSection` on functions supported on primitive matrices. -/
 lemma primitiveCosetSection_spec (χ : MulChar F ℂ) (y : Matrix n b F)
     (hy : HasLeftInv y) {q : GL b F ⧸ intGL b O}
     (hq : IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val))
@@ -421,8 +417,7 @@ lemma exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep {Φ : Matrix a n F 
   exact ⟨t, fun x hx ↦ by simpa [U] using ht hx⟩
 
 open scoped Classical in
-/-- Recover the function on primitive rows using supplied matrix completions.
-Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+/-- Recover the function on primitive rows using supplied matrix completions. -/
 def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
     (k : Matrix a n F → GL n F) :
     (Matrix n b F → ℂ) →ₗ[ℂ] Matrix a n F → ℂ :=
@@ -430,8 +425,7 @@ def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
     if IsPrimitiveMatrix O xᵀ then χ (k x).val.det • localSection χ (firstCols e (k x)) else 0
 
 /-- On pairs giving the same sections, the recovery followed by the invariant functional reads
-the value on the first member.
-Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+the value on the first member. -/
 lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
     (k : Matrix a n F → GL n F)
     (hk : ∀ x : Matrix a n F, IsPrimitiveMatrix O xᵀ → x = invLastRows e (k x))
@@ -494,8 +488,7 @@ lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X
 /-- Let `χ` be a character of `F`, and let `Λ` be a linear map on functions of `a × n` matrices with
 `χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for all `g` in `GL a F` and all locally constant `Φ` with
 compact support in the `x` such that `xᵀ` has a left inverse. Then on same-section pairs `(Φ, Ψ)`
-the value `Λ Φ` is a linear function `T` of `Ψ`.
-Rewritten from `New.Exchange.sameSectionPairs.exists_linear_factor`. -/
+the value `Λ Φ` is a linear function `T` of `Ψ`. -/
 lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
     (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
     (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,

@@ -308,7 +308,8 @@ lemma norm_le_norm_indicatorDatumMax {P : Parameters} {p : ℕ} [Fact p.Prime] [
       D.twelveSpace.ϱ (finVec (finiteImage (u i))) D.twelveSpace.vacElem =
         ∑ y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing,
           stdLattice.selfDualAddChar D.E (z y₀) • D.indicatorDatum 𝔪 y₀ := by
-    refine exists_rho_finVec_vacElem_eq_sum_modDatum _ _ h𝔪 fun k ↦ ?_
+    obtain ⟨lift, h_lift⟩ := 𝔪.reduction_surjective.hasRightInverse
+    refine ⟨_, finVecModDatumPhase_spec _ _ h𝔪 (fun k ↦ ?_) lift h_lift⟩
     change algebraMap D.E (𝔸f D.E) (algebraMap P.K D.E D.piMBar) * finiteImage (u i) k ∈ Ô D.E
     simpa [finiteImage, mul_left_comm, Algebra.smul_def] using mem_idealLattice.1 (hu i) k
   choose z hz using h_translate

@@ -418,8 +418,7 @@ congruent to that of `1` modulo `π̄`. Let `y φ` be an element of each such co
 that `L` has a finite index `i` in the lattice `saturatedLattice` of adelic points of `V` in
 `u Ô ^ κ`, `disc L` is `i` times the discriminant of that lattice, and for at most `i (N ^ f) ^ l`
 of the `φ` the form "row `𝔰.k₀` of `(y φ)⁻¹ u⁻¹`" takes values divisible by `π̄` on `L`
-(`RowVanishesModPiN`).
-Rewritten from `New.Filling.exists_saturatedLattice_encard_rowVanishesModPiN_le`. -/
+(`RowVanishesModPiN`). -/
 lemma rationalSpan_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
     {y : S.LatticeStabilizerCoset → stdLevel E 𝔰.κ}
     (hy : ∀ φ : S.LatticeStabilizerCoset, (y φ : S.LatticeStabilizerCoset) = φ) {r l : ℕ}
@@ -522,8 +521,7 @@ rational span `V`. Moreover, the sum of `(disc L) ^ (-k)` over the `φ` whose fo
 `S.piN` is at most `(N ^ f) ^ l H ^ (μ + 2) * subspaceDiscWeight u l V * i ^ (-dim V - μ)`, for any
 natural number `μ`. Here `subspaceDiscWeight u l V` is `d ^ (-k-1)` if `V` has codimension `l`, with
 `d` the discriminant of that lattice of `V`, and `0` otherwise. `N` is the prime of `S`, `H` is
-`discriminantBound` and `f` is the number of infinite places.
-Rewritten from `New.Filling.exists_sum_discWeightIfRowVanishes_le`. -/
+`discriminantBound` and `f` is the number of infinite places. -/
 lemma sum_discWeightIfRowVanishes_le_rationalSpan [Fintype S.LatticeStabilizerCoset] (u : Gf E 𝔰.κ)
     {y : S.LatticeStabilizerCoset → stdLevel E 𝔰.κ}
     (hy : ∀ φ : S.LatticeStabilizerCoset, (y φ : S.LatticeStabilizerCoset) = φ)

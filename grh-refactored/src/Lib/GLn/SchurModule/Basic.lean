@@ -49,14 +49,12 @@ namespace New
 
 variable {n : Type _} [Fintype n]
 
-/-- The ordering of the indices by their values under an injective integer vector `l`.
-Rewritten from `New.exists_equiv_fin_lt_iff`. -/
+/-- The ordering of the indices by their values under an injective integer vector `l`. -/
 def increasingIndexEquiv {l : n → ℤ} (hl : l.Injective) : Fin (Fintype.card n) ≃ n :=
   let _ : LinearOrder n := .lift' l hl
   (monoEquivOfFin n rfl).toEquiv
 
-/-- Comparing the values of two numbered indices is equivalent to comparing their positions.
-Rewritten from `New.exists_equiv_fin_lt_iff`. -/
+/-- Comparing the values of two numbered indices is equivalent to comparing their positions. -/
 theorem increasingIndexEquiv_lt_iff {l : n → ℤ} (hl : l.Injective)
     (a b : Fin (Fintype.card n)) : l (increasingIndexEquiv hl a) < l (increasingIndexEquiv hl b) ↔ a < b := by
   let _ : LinearOrder n := .lift' l hl

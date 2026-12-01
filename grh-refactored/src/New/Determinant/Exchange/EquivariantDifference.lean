@@ -215,16 +215,14 @@ lemma conjugateRamifiedThetaIntegral_mul_of_mem_stdLevel (v' : PairFock E s t')
     atPlaces_eq_one_of_mem_trivialOn,
     atPlaces_star, hk_int, hk_triv]
 
-/-- The small theta lift as a linear map from local data, given a linear theta integral.
-Rewritten from `exists_linear_conjugateRamifiedThetaIntegral`. -/
+/-- The small theta lift as a linear map from local data, given a linear theta integral. -/
 noncomputable def conjugateRamifiedThetaLinearMap (v' : PairFock E s t')
     (Λ : 𝒮 (W.hom V') →ₗ[ℂ] G E s → ℂ) :
     (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ :=
   Λ ∘ₗ IsLinearMap.mk' (fun Ψ ↦ localDatum W V' v' (fun y ↦ Ψ yᵀ) 𝔠.readsAt.star)
     ⟨by simp [localDatum, ← add_def], by simp [localDatum, ← Pi.smul_def, -smul_eq_mul]⟩
 
-/-- S linear theta integral computes the small theta lift on the admissible local functions.
-Rewritten from `exists_linear_conjugateRamifiedThetaIntegral`. -/
+/-- S linear theta integral computes the small theta lift on the admissible local functions. -/
 lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwartzVector v')
     {Λ : 𝒮 (W.hom V') →ₗ[ℂ] G E s → ℂ}
     (hΛ : ∀ {f : 𝒮 (W.hom V')}, IsTargetBounded W V' f →
@@ -288,15 +286,13 @@ lemma exists_linear_ramifiedThetaIntegral (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
   obtain ⟨⟨h_sb, -⟩, -⟩ := hp
   exact 𝔠.readsAt.isTargetBounded hv h_sb
 
-/-- The second members of the same-section pairs form the domain of the equivariant lift.
-Rewritten from `exists_equivariantLift_for_ramifiedThetaDifference`. -/
+/-- The second members of the same-section pairs form the domain of the equivariant lift. -/
 noncomputable def equivariantDifferenceDomain (σ : b ⊕ a ≃ n) :
     Submodule ℂ (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) :=
   (sameSectionPairs (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)) σ).map
     (.snd ℂ _ _)
 
-/-- The difference between the supplied linear theta lifts.
-Rewritten from `exists_equivariantLift_for_ramifiedThetaDifference`. -/
+/-- The difference between the supplied linear theta lifts. -/
 def thetaLiftDifference
     (T T' : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ) (c : ℂ) :
     (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ :=

@@ -575,26 +575,22 @@ lemma lCoord_mul_adeleMatrix {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
     _ = a⁻¹.valᴴ * D.lCoord := by
       rw [g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix, lCoord, Matrix.mul_assoc]
 
-/-- The matrix of the inverse action on the isotropic frame.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The matrix of the inverse action on the isotropic frame. -/
 noncomputable def frameActionInverse (g : G E s) : Matrix p p (𝔸 E) :=
   D.kCoord * g.adeleMatrix⁻¹ * D.kAdelic
 
-/-- The block extracted from the inverse adelic matrix is a left inverse on the frame.
-Rewritten from `New.Space.Splitting.ActsOnFrame.isUnit`. -/
+/-- The block extracted from the inverse adelic matrix is a left inverse on the frame. -/
 lemma frameActionInverse_mul (hk : D.ActsOnFrame g a) : D.frameActionInverse g * a = 1 := by
   rw [frameActionInverse, Matrix.mul_assoc, ← hk, Matrix.mul_assoc]
   simp [adeleMatrix, coord_mul_frame]
 
-/-- The action on the frame as a general linear element, with its inverse block displayed.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The action on the frame as a general linear element, with its inverse block displayed. -/
 noncomputable def frameActionGL (hk : D.ActsOnFrame g a) : GL p (𝔸 E) :=
   ⟨a, D.frameActionInverse g, _root_.mul_eq_one_comm.1 (D.frameActionInverse_mul hk),
     D.frameActionInverse_mul hk⟩
 
 /-- If an element `g` of `G E s` acts on the adelic frame `kAdelic` by a matrix `a`
-(`g k = k a`), then `a` is invertible.
-Rewritten using `frameActionGL` and `frameActionInverse`. -/
+(`g k = k a`), then `a` is invertible. -/
 lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a :=
   ⟨D.frameActionGL hk, rfl⟩
 
@@ -761,18 +757,15 @@ private lemma eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic {M N : Matrix n n 
   rw [← M.mul_one, ← N.mul_one, ← D.sum_frame_mul_coord_eq_one]
   simp only [Matrix.mul_add, ← Matrix.mul_assoc, h_k, h_i, h_l]
 
-/-- The middle diagonal block of a frame stabilizer in the splitting coordinates.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The middle diagonal block of a frame stabilizer in the splitting coordinates. -/
 def frameLeviBlock (g : G E s) : Matrix n₀ n₀ (𝔸 E) :=
   D.iCoord * g.adeleMatrix * D.iAdelic
 
-/-- The column of the unipotent factor of a frame stabilizer.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The column of the unipotent factor of a frame stabilizer. -/
 def frameRadicalColumn (g : G E s) (a : Matrix p p (𝔸 E)) : Matrix n₀ p (𝔸 E) :=
   -(D.iCoord * g.adeleMatrix) * D.lAdelic * aᴴ
 
-/-- The central block of the unipotent factor of a frame stabilizer.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The central block of the unipotent factor of a frame stabilizer. -/
 def frameRadicalCenter (g : G E s) (a : Matrix p p (𝔸 E)) : Matrix p p (𝔸 E) :=
   -toAdele (j : E) • (D.kCoord * g.adeleMatrix) * D.lAdelic * aᴴ
 
@@ -797,8 +790,7 @@ private lemma frameStabilizerMiddleGram {t : GL p (𝔸 E)} (hk : D.ActsOnFrame 
     conjTranspose_nonsing_inv] using congrArg (· * D.iAdelic) h_pres
 
 omit [WeilData E] in
-/-- The middle block of a frame stabilizer preserves the form of the smaller space.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The middle block of a frame stabilizer preserves the form of the smaller space. -/
 lemma frameLeviBlock_gram (hk : D.ActsOnFrame g a) :
     (D.frameLeviBlock g)ᴴ * stdForm E s₀ * D.frameLeviBlock g = stdForm E s₀ := by
   have h_frame : D.ActsOnFrame g (D.frameActionGL hk).val := hk
@@ -813,22 +805,19 @@ lemma frameLeviBlock_gram (hk : D.ActsOnFrame g a) :
       rw [h_form_i]
       simp [Matrix.mul_assoc, Matrix.mul_sub]
 
-/-- The Levi action on the smaller space, given by its adelic matrix block.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The Levi action on the smaller space, given by its adelic matrix block. -/
 def frameLeviElement (hk : D.ActsOnFrame g a) : G E s₀ :=
   ofMatrix (D.frameLeviBlock g) (D.frameLeviBlock_gram hk)
 
 omit [WeilData E] in
-/-- The matrix of the smaller Levi action is the middle block.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The matrix of the smaller Levi action is the middle block. -/
 lemma adeleMatrix_frameLeviElement (hk : D.ActsOnFrame g a) :
     (D.frameLeviElement hk).adeleMatrix = D.iCoord * (g.adeleMatrix * D.iAdelic) := by
   rw [frameLeviElement, G.adeleMatrix_ofMatrix, frameLeviBlock, Matrix.mul_assoc]
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
-/-- The stabilizer decomposes as the product of the explicit unipotent and Levi factors.
-Rewritten from `New.Space.Splitting.exists_eq_radicalElement_mul_levi`. -/
+/-- The stabilizer decomposes as the product of the explicit unipotent and Levi factors. -/
 lemma eq_frameRadical_mul_levi {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
     g = D.radicalElement (D.frameRadicalColumn g a.val) (D.frameRadicalCenter g a.val) *
       D.levi (a, D.frameLeviElement hk) := by
@@ -931,13 +920,11 @@ lemma gram_frameAt :
 has orthonormal columns at every infinite place and integral finite entries. -/
 def IsAdapted : Prop := IsOrthoIntegral (D.frameAt g t)
 
-/-- The columns of an adapted point before matching their signs to the target indices.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- The columns of an adapted point before matching their signs to the target indices. -/
 def adaptedFrameMatrix : Matrix n ((p ⊕ p) ⊕ n₀) (𝔸 E) :=
   D.frameAt 1 t * fromBlocks (hyperbolicSpace E p).x.val 0 0 (1 : Matrix n₀ n₀ (𝔸 E))
 
-/-- The unreordered columns have the hyperbolic and residual signs.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- The unreordered columns have the hyperbolic and residual signs. -/
 lemma adaptedFrameMatrix_gram :
     (D.adaptedFrameMatrix t)ᴴ * stdForm E s * D.adaptedFrameMatrix t =
       stdForm E (hyperbolicSigns p ⊕ᵥ s₀) := by
@@ -946,8 +933,7 @@ lemma adaptedFrameMatrix_gram :
     fromBlocks_multiply, fromBlocks_map]
 
 include D in
-/-- Sylvester inertia gives a matching of equal signs, independent of the Levi parameter.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- Sylvester inertia gives a matching of equal signs, independent of the Levi parameter. -/
 lemma exists_adaptedIndexEquiv :
     ∃ e : (p ⊕ p) ⊕ n₀ ≃ n, s ∘ e = hyperbolicSigns p ⊕ᵥ s₀ := by
   let m := D.adaptedFrameMatrix 1
@@ -970,8 +956,7 @@ lemma exists_adaptedIndexEquiv :
   let e : (p ⊕ p) ⊕ n₀ ≃ n := σ.symm.trans τ
   exact ⟨e, funext fun i ↦ by simpa [e, t₀] using hτ (σ.symm i)⟩
 
-/-- Reindexing the columns by a matching of signs gives a unitary matrix.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- Reindexing the columns by a matching of signs gives a unitary matrix. -/
 lemma adaptedFrameMatrix_reindex_gram (e : (p ⊕ p) ⊕ n₀ ≃ n)
     (he : s ∘ e = hyperbolicSigns p ⊕ᵥ s₀) :
     ((D.adaptedFrameMatrix t).reindex 1 e)ᴴ * stdForm E s * (D.adaptedFrameMatrix t).reindex 1 e =
@@ -979,13 +964,11 @@ lemma adaptedFrameMatrix_reindex_gram (e : (p ⊕ p) ⊕ n₀ ≃ n)
   refine (congrArg (Matrix.reindex e e) (D.adaptedFrameMatrix_gram t)).trans ?_
   simp [← he, stdForm, submatrix_diagonal_equiv, Function.comp_def]
 
-/-- The adapted group element is the reordered frame matrix.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- The adapted group element is the reordered frame matrix. -/
 def adaptedPoint (e : (p ⊕ p) ⊕ n₀ ≃ n) (he : s ∘ e = hyperbolicSigns p ⊕ᵥ s₀) : G E s :=
   ofMatrix ((D.adaptedFrameMatrix t).reindex 1 e) (D.adaptedFrameMatrix_reindex_gram t e he)
 
-/-- The reordered frame is adapted and its columns recover the original frame.
-Rewritten from `exists_isAdapted_and_frame_eq`. -/
+/-- The reordered frame is adapted and its columns recover the original frame. -/
 lemma adaptedPoint_spec (e : (p ⊕ p) ⊕ n₀ ≃ n) (he : s ∘ e = hyperbolicSigns p ⊕ᵥ s₀) :
     D.IsAdapted (D.adaptedPoint t e he) t ∧ D.adaptedFrameMatrix t =
       (D.adaptedPoint t e he).adeleMatrix.submatrix id e := by

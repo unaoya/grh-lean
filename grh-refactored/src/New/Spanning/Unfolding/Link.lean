@@ -141,8 +141,7 @@ lemma NormOnePairOccursFrom.inv {j : ℕ} {γ : T.G} (h_occurs : NormOnePairOccu
   · rw [mulVec_smul, mulVec_smul, hyx]
   · simp [hx_lead, mul_comm, hc]
 
-/-- Match the coefficients from index `j` up, using the given shared vectors in decreasing order.
-Rewritten from `New.Filling.exists_frameImage_eq_of_pairOccursAt`. -/
+/-- Match the coefficients from index `j` up, using the given shared vectors in decreasing order. -/
 def Filling.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
     (target : Fin (𝔰.ϱ + 1) → F)
     (shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)) :
@@ -693,22 +692,19 @@ lemma linkIsometry_linkSource {γ : S.G E} {p : 𝔰.MiddleIndex ⊕ 𝔰.Middle
   rw [← linkSourceEquiv_apply γ ⟨p, hp⟩, ← linkTargetEquiv_apply γ ⟨p, hp⟩, linkIsometry,
     LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
-/-- The pair in the link of `γ` with source `a`.
-Rewritten from `New.Filling.exists_mem_link_linkSource_eq`. -/
+/-- The pair in the link of `γ` with source `a`. -/
 def linkPairOfSource (γ : S.G E) (a : 𝔰.MiddleIndex → E) :
     𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E :=
   (linkSourceEquiv γ).symm a
 
-/-- The pair belongs to the link and has the prescribed source.
-Rewritten from `New.Filling.exists_mem_link_linkSource_eq`. -/
+/-- The pair belongs to the link and has the prescribed source. -/
 lemma linkPairOfSource_spec (γ : S.G E) (a : 𝔰.MiddleIndex → E) :
     linkPairOfSource γ a ∈ link γ ∧ linkSource E 𝔰 (linkPairOfSource γ a) = a :=
   ⟨((linkSourceEquiv γ).symm a).property,
     (linkSourceEquiv_apply γ ((linkSourceEquiv γ).symm a)).symm.trans
       ((linkSourceEquiv γ).apply_symm_apply a)⟩
 
-/-- The columns of the link with the standard coordinate vectors as sources.
-Rewritten from `New.Filling.exists_hasLeftInv_colSpan_eq`. -/
+/-- The columns of the link with the standard coordinate vectors as sources. -/
 def linkBasisMatrix (γ : S.G E) : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) 𝔰.MiddleIndex E :=
   ((link γ).subtype ∘ₗ (linkSourceEquiv γ).symm.toLinearMap).toMatrix'
 
@@ -891,14 +887,12 @@ theorem mul_dotProduct_comp_indexX₀_eq_sub {γ : S.G E} {c : Fin (𝔰.ϱ + 1)
   field_simp at h_norm
   linear_combination -h_norm
 
-/-- The coefficients of a moved frame combination along the standard frame coordinates.
-Rewritten from `New.Filling.exists_frameImage_eq_of_frameProducts_mulVec_eq_zero`. -/
+/-- The coefficients of a moved frame combination along the standard frame coordinates. -/
 def movedFrameCoords (γ : S.G E) (c : Fin (𝔰.ϱ + 1) → E) : Fin (𝔰.ϱ + 1) → E :=
   (frameImage γ *ᵥ c) ∘ 𝔰.besselFrame
 
 /-- When the products with the standard frame are supported at the last index, the coordinates
-recover the moved combination if its `X₀` component vanishes.
-Rewritten from `New.Filling.exists_frameImage_eq_of_frameProducts_mulVec_eq_zero`. -/
+recover the moved combination if its `X₀` component vanishes. -/
 lemma frameImage_movedFrameCoords {γ : S.G E} {c : Fin (𝔰.ϱ + 1) → E} {c' : E}
     (h_products : S.frameProducts γ *ᵥ c = Pi.single 𝔰.top c')
     (h_zero : (frameImage γ *ᵥ c) ∘ 𝔰.indexX₀ = 0) :
@@ -921,8 +915,7 @@ lemma exists_frameImage_eq_iff {γ : S.G E} {c : Fin (𝔰.ϱ + 1) → E} {c' : 
 
 /-- Let `f = (e_1, …, e_ϱ, z)` be the frame. If `y = frameImage γ *ᵥ c` is orthogonal to the whole
 frame `f`, that is `S.frameProducts γ *ᵥ c = 0`, then `y` equals `frameImage 1 *ᵥ x` for some `x`,
-so it is a combination of `f`.
-Rewritten from `New.Filling.exists_frameImage_eq_of_frameProducts_mulVec_eq_zero`. -/
+so it is a combination of `f`. -/
 lemma movedFrameCoords_spec {γ : S.G E} {c : Fin (𝔰.ϱ + 1) → E}
     (h_ker : S.frameProducts γ *ᵥ c = 0) :
     frameImage 1 *ᵥ movedFrameCoords γ c = frameImage γ *ᵥ c := by

@@ -1,6 +1,7 @@
 module
 
-public import New.OneLift.ComparisonOperator.DeterminantProducts
+public import New.Foundation.Fields.LevelAndTwists
+public import New.UpperBound.Kernels.Substitutions
 public import New.UpperBound.Kernels.ThetaLiftGauge
 
 /-!

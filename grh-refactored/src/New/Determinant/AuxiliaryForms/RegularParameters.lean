@@ -15,7 +15,7 @@ boxes and the power of the determinant.
 
 * `New.Exchange.boxes_le_card_mul_of_isHCParam`, `New.Exchange.natAbs_le_of_isHCParam`: a bound `β`
   on the entries of `l` bounds the number of boxes and, for nonempty `n`, the determinant power.
-* `New.Exchange.weightsOfRegularParameter`: every regular parameter comes from a weight;
+* `New.Exchange.weightsOfRegularParameter_spec`: every regular parameter comes from a weight;
   `New.Exchange.columnsFromHalves_spec` adds control of the determinant power from below.
 
 Notions from other files:
@@ -95,13 +95,13 @@ lemma natAbs_le_of_isHCParam [Nonempty n] {κ : Φ → ℕ → ℕ} {e : Φ → 
       abs_hcParameter_le_of_isHCParam hl hβ (Nat.sub_one_lt card_ne_zero)
   grind [abs_le, Fintype.card_pos (α := n)]
 
-/-- Compute column multiplicities from the increasing list of parameter entries. Rewritten
-to record the bottom gap at the current height and recurse on the remaining entries. -/
+/-- Compute column multiplicities from the increasing list of parameter entries. The recursion records the bottom gap at the current height and continues on the remaining entries. -/
 def columnGaps : List ℤ → ℤ → (ℕ → ℕ) → ℕ → ℕ
   | [], _, f => f
   | x :: xs, g, f => columnGaps xs (x + 1) (Function.update f (xs.length + 1) (x - g).toNat)
 
-/-- Rewritten generator formula for the multiplicities computed from the sorted entries. -/
+/-- The gaps between successive sorted entries determine the new column multiplicities, while
+columns above the number of entries retain their prescribed multiplicities. -/
 lemma columnGaps_spec {ι : Type} {v : ι → ℤ} (hv : v.Injective) (S : Finset ι)
     (g : ℤ) (f : ℕ → ℕ) (hg : ∀ i ∈ S, g ≤ v i) :
     let κ := columnGaps ((S.map ⟨v, hv⟩).sort) g f
@@ -137,13 +137,12 @@ lemma columnGaps_spec {ι : Type} {v : ι → ℤ} (hv : v.Injective) (S : Finse
       change _ = v a + 1 + (#S + ∑ k ∈ Ioc p #S, κ k : ℕ) at hp_eq
       grind [sum_Ioc_succ_top]
 
-/-- Rewritten construction of column multiplicities from the sorted half-entries of a
-Harish-Chandra parameter, retaining the prescribed multiplicities above the rank. -/
+/-- Compute column multiplicities from the sorted half-entries of a Harish-Chandra parameter,
+keeping the prescribed multiplicities above the rank. -/
 def columnsFromHalves (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) (l : Φ → n → ℤ) (w : Φ) : ℕ → ℕ :=
   columnGaps ((univ.image (fun i ↦ l w i / 2)).sort) (e w - Fintype.card n / 2) (κ w)
 
-/-- The sorted half-entries give a weight of the required parameter. Rewritten using the
-finite gap formula separately at each place. -/
+/-- The sorted half-entries give a weight of the required parameter. -/
 lemma columnsFromHalves_spec {s : n → ℤˣ} (κ : Φ → ℕ → ℕ) {e : Φ → ℤ} {c : ℕ} {l : Φ → n → ℤ}
     (hc : ∀ w : Φ, (toHCParam s (l w)).HasGap c)
     (he_le : ∀ (w : Φ) (i : n), e w ≤ l w i / 2 + Fintype.card n / 2) :
@@ -174,19 +173,19 @@ lemma columnsFromHalves_spec {s : n → ℤˣ} (κ : Φ → ℕ → ℕ) {e : Φ
 
 /-- If every `l w` is a parameter of gap `c` for the signs `s` (in particular, its entries are
 distinct and have the parity of `card n - 1`), then `l` is twice the Harish-Chandra parameter of
-some weight `(κ, e)`. Rewritten from `weightsOfRegularParameter` into separate component formulas. -/
+some weight `(κ, e)`. -/
 noncomputable def regularParameterMinimum (l : Φ → n → ℤ) (w : Φ) : ℤ :=
   (insert 0 (univ.image fun i : n ↦ l w i / 2 + Fintype.card n / 2)).min' (insert_nonempty ..)
 
-/-- The columns of the weight from `weightsOfRegularParameter`. -/
+/-- The column multiplicities of the weight of a regular parameter. -/
 noncomputable def regularParameterColumns (l : Φ → n → ℤ) : Φ → ℕ → ℕ :=
   columnsFromHalves 0 (regularParameterMinimum l) l
 
-/-- The determinant exponent of the weight from `weightsOfRegularParameter`. -/
+/-- The determinant exponent of the weight of a regular parameter. -/
 noncomputable def regularParameterDetExp (l : Φ → n → ℤ) (w : Φ) : ℤ :=
   regularParameterMinimum l w + regularParameterColumns l w (card n)
 
-/-- Component identities from `weightsOfRegularParameter`. -/
+/-- The columns and determinant exponent recover the regular parameter. -/
 lemma weightsOfRegularParameter_spec {s : n → ℤˣ} {c : ℕ} {l : Φ → n → ℤ}
     (hc : ∀ w : Φ, (toHCParam s (l w)).HasGap c) :
     let cols := regularParameterColumns l

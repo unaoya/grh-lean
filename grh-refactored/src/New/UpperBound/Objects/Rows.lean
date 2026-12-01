@@ -13,14 +13,14 @@ This file treats the hermitian spaces Y_j and W_j and the forms on them, for adm
 `New.Data.piM`, written π̄₀π̄₁ as one symbol, with conjugate `New.Data.piMBar` written π₀π₁. These
 are one half of the places above M = p₀p₁, and N = ππ̄ is the level. The target parameter ς
 (`New.Data.targetParameter`) is a staircase whose lower steps are at least the gap h = 2h₂ apart, so
-the spaces of forms `New.Data.principalForms` are finite-dimensional. This file also sets up the
+the spaces of forms `New.Data.PrincipalForm` are finite-dimensional. This file also sets up the
 levels and Weil representation data along the spaces Y_j, the gaps of the target parameter, and the
 Harish-Chandra parameters on the descent pairs (W_j, V_j).
 
 ## Main definitions and results
 
 * `New.Data.spaceY`: the spaces Y_j with their lattices; `New.Data.spaceW`: the diagonal spaces W_j.
-* `New.Data.goodForms`: the image of the idempotent e₀ on forms of principal level at the chosen
+* `New.Data.GoodForm`: the image of the idempotent e₀ on forms of principal level at the chosen
   places.
 * `New.Data.isCuspKernel_typeKernel_paramW`: for signs such that entries of ς at indices of opposite
   sign differ by at least h, the kernel of this parameter (`New.Data.paramW` = 2ς) is a cusp kernel
@@ -346,26 +346,33 @@ abbrev spaceW : Space D.E D.RowIndex (D.signsW j) := signedSpace D.E (D.signsW j
 /-- The forms on V of parameter ς (`New.Data.paramW` is 2ς) that are fixed by the principal level
 `levelOf D.chosenPlace ⊥` at the chosen places above p₀, p₁. The character is the trivial one,
 written as a composite with the reduction map of the level. -/
-abbrev principalForms : Submodule ℂ (V.Form (typeKernel D.paramW s)) :=
+abbrev PrincipalForm : Submodule ℂ (V.Form (typeKernel D.paramW s)) :=
   levelSpace (V.formRep (typeKernel D.paramW s)) (levelOf D.chosenPlace ⊥)
     (MonoidHom.comp 1 (levelOf.reduction D.chosenPlace ⊥))
 
+/-- The principal form space uses the chosen level and the trivial character. -/
+lemma principalForm_eq_levelSpace :
+    D.PrincipalForm V = levelSpace (V.formRep (typeKernel D.paramW s)) D.chosenLevel :=
+  congrArg (fun χ : D.chosenLevel →* ℂ ↦
+    levelSpace (V.formRep (typeKernel D.paramW s)) D.chosenLevel χ)
+    (MonoidHom.one_comp (levelOf.reduction D.chosenPlace ⊥))
+
 /-- The complex representation of 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w, on the forms on V of
 principal level: an element acts through an integral lift with the given reductions. -/
-def principalRep : Representation ℂ D.chosenGL (D.principalForms V) :=
+def principalRep : Representation ℂ D.chosenGL (D.PrincipalForm V) :=
   levelRep (V.formRep (typeKernel D.paramW s)) 1 (MonoidHom.id D.chosenGL) (by simp)
 
 /-- The good forms on V: the image of the idempotent e₀ of ℂ[𝖦] acting on forms of principal
 level at the chosen places above p₀, p₁. -/
-def goodForms : Submodule ℂ (D.principalForms V) :=
+def GoodForm : Submodule ℂ (D.PrincipalForm V) :=
   ((D.principalRep V).asAlgebraHom D.e₀).range
 
-/-- The target forms: the good forms (`New.Data.goodForms`) on the space Y₀. -/
-abbrev targetForms : Submodule ℂ (D.principalForms (D.spaceY 0)) := D.goodForms (D.spaceY 0)
+/-- The target forms: the good forms (`New.Data.GoodForm`) on the space Y₀. -/
+abbrev TargetForm : Submodule ℂ (D.PrincipalForm (D.spaceY 0)) := D.GoodForm (D.spaceY 0)
 
-/-- The complex dimension of the space of target forms (`New.Data.targetForms`), the good forms on
+/-- The complex dimension of the space of target forms (`New.Data.TargetForm`), the good forms on
 Y₀. -/
-abbrev targetDim : ℕ := Module.finrank ℂ D.targetForms
+abbrev targetDim : ℕ := Module.finrank ℂ D.TargetForm
 
 /-- The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character
 μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. The basis vectors of sign + are
@@ -573,7 +580,7 @@ theorem isCuspKernel_typeKernel_paramW [hs : ∀ v : D.Φ, (toHCParam s (D.param
 variable [∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap] in
 /-- If at each infinite place 2ς is a parameter of gap h for the signs s of V, the forms on V of
 parameter ς and principal level at the chosen places make up a finite-dimensional space. -/
-instance {V : Space D.E D.RowIndex s} : Module.Finite ℂ (D.principalForms V) :=
+instance {V : Space D.E D.RowIndex s} : Module.Finite ℂ (D.PrincipalForm V) :=
   V.finite_levelSpace D.isCuspKernel_typeKernel_paramW ⟨levelOf D.chosenPlace ⊥, isOpen_levelOf⟩
 
 end RowKernel

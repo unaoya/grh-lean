@@ -113,7 +113,7 @@ lemma DescentsVanish.of_schrodingerOp {V : Space E m 1} {A : Set (FinPlace E)}
   -- `v_P ⊗ ρ(x) vacElem` with `x` finite and supported on `Σ`.
   let L := (pairThetaKer W V a 1).swap.liftFunctional Y
   have hL : ∀ (φ : 𝒮 (W.hom V)) (k : G E s), lift (pairThetaKer W V a 1).swap φ Y k = L k φ :=
-    (pairThetaKer W V a 1).swap.liftFunctional_apply (hY.mem_rapidFunctions fun _ _ ↦ rfl)
+    (pairThetaKer W V a 1).swap.liftFunctional_apply (hY.mem_rapidAutomorphicForm fun _ _ ↦ rfl)
   rw [hL, Pi.zero_apply]
   refine map_eq_zero_of_map_integrated_eq_zero (W.hom V) hf fun P x hx ↦ ?_
   -- `ρ(x) vacElem` is a multiple of the image of `vacElem` under an operator `schrodingerOp A Ψ`.
@@ -409,7 +409,7 @@ noncomputable def frameWeight [WeilData E] (x : Matrix n n₁ (𝔸 E)) : ℝ :=
 `g₁`. -/
 lemma blockEmb_mul_firstFrame (g : G E (1 : n₁ → ℤˣ) × G E (1 : n₂ → ℤˣ)) :
     (blockEmb hs g).adeleMatrix * firstFrame E o = firstFrame E o * g.1.adeleMatrix := by
-  simp [reindex_equiv o, blockEmb, firstFrame, inclMatrix, Matrix.mul_apply, ← ext_iff,
+  simp [reindex_equiv o, blockEmb, firstFrame, Matrix.mul_apply, ← ext_iff,
     Matrix.one_apply]
 
 /-- The stabiliser of the frame `o₁` is the second block: `g` fixes the first `n₁` basis vectors if
@@ -424,7 +424,7 @@ lemma mem_range_secondBlock {g : G E (1 : n → ℤˣ)} :
     let g' : G E ((1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ)) := reindex o.symm hs g
     have h_entry (i : n) (j : n₁) :
         g.adeleMatrix i (o (.inl j)) = (1 : Matrix n n (𝔸 E)) i (o (.inl j)) := by
-      simpa [firstFrame, inclMatrix, Matrix.mul_apply, Matrix.one_apply] using congrFun₂ hg i j
+      simpa [firstFrame, Matrix.mul_apply, Matrix.one_apply] using congrFun₂ hg i j
     have h_cols : g'.adeleMatrix.toCols₁ = fromRows 1 0 := by
       ext i j : 1
       change g.adeleMatrix (o i) (o (.inl j)) = _
@@ -487,7 +487,7 @@ have integral finite part. -/
 lemma frameWeight_ne_zero_iff [WeilData E] {x : Matrix n n₁ (𝔸 E)} :
     frameWeight x ≠ 0 ↔ ∀ (a : n) (b : n₁), (x a b).2 ∈ Ô E := by
   classical
-  simp [frameWeight, vacuumFn, matrixToVec, val_scaleIdele_snd]
+  simp [frameWeight, vacuumFn, val_scaleIdele_snd]
 
 omit [Fintype n₂] [DecidableEq n₂] in
 /-- If the slice `frameWeight` of the vacuum is not zero at the frame `h⁻¹ o₁`, then this frame is
@@ -597,7 +597,7 @@ lemma mem_map_Gamma_secondBlock (k : G E (1 : n → ℤˣ)) :
   have h_fix (γ : U (stdSpace E n).J) : (stdSpace E n).ratEmbed γ ∈ (secondBlock o hs).range ↔
       (γ : Matrix n n E) * inclMatrix E (o ∘ .inl) = inclMatrix E (o ∘ .inl) := by
     rw [mem_range_secondBlock]
-    simp [adeleMatrix_ratEmbed, firstFrame, inclMatrix, Matrix.mul_apply, ← ext_iff,
+    simp [adeleMatrix_ratEmbed, firstFrame, Matrix.mul_apply, ← ext_iff,
       ← (toAdele (E := E)).injective.eq_iff]
   rw [← comap_Gamma_secondBlock o hs, map_comap_eq, mem_inf]
   constructor
@@ -980,7 +980,7 @@ lemma integral_blockEmb_eq_zero_of_descentsVanish {T : Set (FinPlace E)} {Y : G 
   have weight_ne : frameWeight (x g₀) ≠ 0 := by
     simp only [x, inv_mul_cancel]
     exact frameWeight_ne_zero_iff.2
-      (by simp [movedFrame, firstFrame, inclMatrix, Matrix.one_apply, apply_ite])
+      (by simp [movedFrame, firstFrame, Matrix.one_apply, apply_ite])
   have I_zero : I g₀ = 0 := by simpa [ρ, weight_ne] using congrFun ρ_zero g₀
   simpa [I, blockPeriod] using I_zero
 

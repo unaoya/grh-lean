@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges
-public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 public import Lib.Weil.Periods.ConstantTerm
 public import New.UpperBound.Objects.Rows
 
@@ -1038,7 +1038,7 @@ lemma _root_.New.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'
     simp [← Matrix.ext_iff, Matrix.mul_apply] at h_comm
     simp [HasDegreeGe, GradeZeroPart.splitting, GradeZeroPart.hom, ↓reindex_equiv Y'.indexEquiv,
       ← map_inv, ← sum_mul, sum_prod_type, ← mul_right_comm _ (toAdele _), apply_ite toAdele,
-      ← mul_assoc, h_comm, ratCoordMatrix_inclX, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+      ← mul_assoc, h_comm, ratCoordMatrix_inclX, Matrix.mul_apply, Matrix.one_apply]
 
 open Finset in
 /-- Let `Y`, `Y'`, `Y''` present hermitian spaces `V`, `V'`, `V''` as definite spaces on `X`, `X'`,
@@ -1140,7 +1140,7 @@ lemma finEval_arrowProduct_equivariant (D : DoubleLiftData X'' q Y Y' Y'')
   have h_point : finVec (stackedStringMapFin Y Y' Y'') = V'.homAtPoint (flipSum V V'')
       (fromRows (V.formAdjoint V' (((0, 1) : 𝔸 E) • Y.stringMap Y'))
         (((0, 1) : 𝔸 E) • Y'.stringMap Y'')) := by
-    ext <;> simp [finVec, stackedStringMapFin, homAtPoint, matrixToVec, stackedStringMap,
+    ext <;> simp [stackedStringMapFin, homAtPoint, stackedStringMap,
       formAdjoint, Prod.fst_sum, Prod.snd_sum, Matrix.mul_apply]
   rw [← leftInverse_arrowTensor (TensorProduct.map _ _ _), arrowTensor_map_liftWeilFin,
     arrowTensor_finEval _ gₐ hgₐ, h_equivariant]

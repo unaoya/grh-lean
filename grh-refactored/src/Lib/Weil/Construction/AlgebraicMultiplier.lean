@@ -51,8 +51,7 @@ lemma chiFinAlgebraic_exponent (w : InfinitePlace E) :
     chiFinAlgebraic.val.snd.toAdd (star (Φ w)) = -1 := by
   simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic]
 
-/-- Specialize the product formula to the CM type and the specified principal factor.
-Rewritten from `New.WeilData.exists_chiFin_pow_eq_prod`. -/
+/-- Specialize the product formula to the CM type and the specified principal factor. -/
 lemma chiFin_pow_eq_prod_of_principalFactor (x : (𝔸f E)ˣ) (y : Eˣ)
     (h_y : x ^ (chiFinAlgebraic (E := E)).principalUnitExponent / principalIdele y ∈
       (chiFinAlgebraic (E := E)).val.fst.ker ⊓ idelesUnitOff ∅) :

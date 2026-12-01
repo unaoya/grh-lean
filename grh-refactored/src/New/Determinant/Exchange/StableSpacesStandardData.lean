@@ -56,8 +56,7 @@ variable {F a b m n : Type} [V : SemilocalField F] [Fintype a] [Fintype b] [Deci
 
 /-- The integral basis with column blocks `L, K, I`, reindexed by `σ`. The choice of order
 here puts the block paired with `dualL` first. A frame also admits the order `K, I, L`, with
-dual rows in the corresponding order.
-Rewritten from `IntegralFrame.exists_stdRowDatum_eq_stdDatum` using the frame determinant. -/
+dual rows in the corresponding order. -/
 noncomputable def IntegralFrame.orderedBasisMatrix (A : IntegralFrame F n m b)
     (σ : b ⊕ b ⊕ m ≃ n) : Matrix n n F :=
   (A.L.fromCols (A.K.fromCols A.I)).submatrix id σ.symm
@@ -67,7 +66,7 @@ noncomputable def IntegralFrame.rowDatumScalar (A : IntegralFrame F n m b) (χ :
     (σ : b ⊕ b ⊕ m ≃ n) : ℂ :=
   χ (A.orderedBasisMatrix σ).det
 
-/-- Norm and row datum identities from `IntegralFrame.exists_stdRowDatum_eq_stdDatum`. -/
+/-- The frame determinant gives the norm factor and the scalar relating the row and frame data. -/
 lemma IntegralFrame.rowDatumScalar_spec (A : IntegralFrame F n m b) (σ : b ⊕ b ⊕ m ≃ n) :
     let c := A.rowDatumScalar χ σ
     ‖c‖ = 1 ∧ stdRowDatum σ χ A.dualL =
@@ -91,8 +90,7 @@ lemma IntegralFrame.rowDatumScalar_spec (A : IntegralFrame F n m b) (σ : b ⊕ 
     rw [invOnUnits_eq_mul_of_unit h_unit]
     simp [IntegralFrame.rowDatumScalar, IntegralFrame.orderedBasisMatrix, P, hL'K, hL'I, hL'L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
 
-/-- The least exponent giving translation invariance on integral matrices.
-Rewritten from `New.Exchange.exists_pow_smul_add_eq`. -/
+/-- The least exponent giving translation invariance on integral matrices. -/
 noncomputable def matchedTranslationExponent (Ψ : Matrix n b F → ℂ) : ℕ :=
   sInf {c : ℕ | ∀ t : Matrix n b F, IsIntMatrix O t →
     ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y}
@@ -101,8 +99,7 @@ noncomputable def matchedTranslationExponent (Ψ : Matrix n b F → ℂ) : ℕ :
 be locally constant with a matched function Φ for χ over O (`AreMatched`: for k in GL_n(O), Φ at the
 rows a of k⁻¹ is χ(det k) times Ψ at the columns b of k, in the order e, and both vanish
 elsewhere). Then for some c, the function Ψ is invariant under translation by ϖ ^ c times integral
-matrices. The exponent is specified by `matchedTranslationExponent`.
-Rewritten from `New.Exchange.exists_pow_smul_add_eq`. -/
+matrices. The exponent is specified by `matchedTranslationExponent`. -/
 lemma matchedTranslationExponent_spec (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ) :
     ∀ t : Matrix n b F, IsIntMatrix O t →
       ∀ y : Matrix n b F, Ψ (V.ϖ ^ matchedTranslationExponent Ψ • t + y) = Ψ y := by
@@ -164,8 +161,7 @@ lemma match_mul_stdColDatum_translate (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : M
   rw [hΨy, h_value]
   simp [h_norm, field]
 
-/-- The matrix that keeps `x` fixed and scales the kernel of `s`.
-Rewritten from `New.Exchange.match_mem_of_stdColDatum`. -/
+/-- The matrix that keeps `x` fixed and scales the kernel of `s`. -/
 noncomputable def matchingDatumDilationMatrix (c : ℕ) (x : Matrix n b F) (s : Matrix b n F) :
     Matrix n n F :=
   1 - x * (s - V.ϖ ^ c • s)
@@ -175,8 +171,7 @@ lemma isUnit_det_matchingDatumDilationMatrix (c : ℕ) {x : Matrix n b F}
     {s : Matrix b n F} (hsx : s * x = 1) : IsUnit (matchingDatumDilationMatrix c x s).det := by
   simp [matchingDatumDilationMatrix, ↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]
 
-/-- The dilation in the averaging argument for the standard datum.
-Rewritten from `New.Exchange.match_mem_of_stdColDatum`. -/
+/-- The dilation in the averaging argument for the standard datum. -/
 noncomputable def matchingDatumDilation (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
     (hsx : s * x = 1) : GL n F :=
   (V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (matchingDatumDilationMatrix c x s)
@@ -676,8 +671,7 @@ lemma New.Exchange.IsEquivariantLift.partialMean_shear
     simpa only [mul_assoc] using h_shift (y * y')
   exact ⟨h_mem, by simp only [partialMean, centreCoeff, h_assoc]⟩
 
-/-- Partial averaging and evaluation are linear on the domain of the equivariant lift.
-Rewritten from `New.Exchange.IsEquivariantLift.exists_linear_partialMean`. -/
+/-- Partial averaging and evaluation are linear on the domain of the equivariant lift. -/
 noncomputable def New.Exchange.IsEquivariantLift.partialMeanLinearForm
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
@@ -697,7 +691,7 @@ planes off what remains and `D` split `X` over `W₁`, and let the adelic isotro
 invariant on `M` under composition with `y ↦ y + u w l y` for all rows `w`. Here `u` and `l` are the
 components at the ramified places of `x⁻¹ A.kAdelic` (the isotropic vector of `A`) and of
 `D.lCoord x`.
-Rewritten using `partialMeanLinearForm`. -/
+The proof uses `partialMeanLinearForm`. -/
 lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}

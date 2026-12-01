@@ -10,7 +10,7 @@ public import New.Spanning.Unfolding.SeriesPeriod
 # The dimension of the target and one good translate of the Poincaré map
 
 For admissible data `D`, the finite group `Ḡ = D.chosenGL` acts on the forms on `Y₀`, and `e₀`
-projects them onto the target `D.targetForms`, the good forms, of dimension `D.targetDim`. The
+projects them onto the target `D.TargetForm`, the good forms, of dimension `D.targetDim`. The
 source `D.SourceForm` is the space of the forms that the Poincaré map `P = D.poincare` sends to
 forms on `Y₀`. This file supplies the hypotheses of the lemma on one translate,
 `New.isSpread_of_second_moment`, for `P` and draws its conclusion. The spanning theorem itself,
@@ -69,10 +69,9 @@ lemma decreasingPosition_paramW (v : D.Φ) (i : D.RowIndex) :
 
 /-- The forms of principal level on the definite space `D.spaceW D.m`, where the level is free, have
 dimension `#Ḡ · mass_r` times the product over the infinite places of the formal degrees of the
-parameter `D.paramW v` for the definite signs. Here `Ḡ = D.chosenGL` and `mass_r = mass D.E D.r`.
-Rewritten using `weightsOfRegularParameter`. -/
-lemma finrank_principalForms_spaceW :
-    (Module.finrank ℂ (D.principalForms (D.spaceW D.m)) : ℝ) =
+parameter `D.paramW v` for the definite signs. Here `Ḡ = D.chosenGL` and `mass_r = mass D.E D.r`. -/
+lemma finrank_principalForm_spaceW :
+    (Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ) =
       Nat.card D.chosenGL * mass D.E D.r * ∏ v : D.Φ, (toHCParam 1 (D.paramW v)).formalDegree := by
   -- These are algebraic forms of a free level, so their dimension is the class number times the
   -- dimension of the weight `(κ, e)`, which is the product of the compact formal degrees.
@@ -88,7 +87,7 @@ lemma finrank_principalForms_spaceW :
         (Nat.card D.chosenGL * mass D.E D.r : ℝ) := by
     rw [classSum_one_of_le levelOf_le_stdLevel, relIndex_levelOf, classSum_stdRatPoints_eq_mass,
       Subgroup.index_bot, card_rowIndex]
-  calc (Module.finrank ℂ (D.principalForms (D.spaceW D.m)) : ℝ)
+  calc (Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ)
       = Module.finrank ℂ (levelSpace (algFormRep (n := D.RowIndex) κ e) D.chosenLevel) :=
         mod_cast (Space.algFormEquiv _ h_wt _).finrank_eq.symm
     _ = _ := by
@@ -96,8 +95,7 @@ lemma finrank_principalForms_spaceW :
         h_classes, Module.finrank_pi, ← h_wt.prod_formalDegree]
 
 /-- **Dimension of the target.** For admissible data `D`, the dimension `D.targetDim` of the space
-of good forms on `Y₀` is at most `#Ḡ · deg · mass_r`.
-Rewritten using `weightsOfRegularParameter`. -/
+of good forms on `Y₀` is at most `#Ḡ · deg · mass_r`. -/
 theorem targetDim_le_card_mul_besselDegree_mul_mass :
     D.targetDim ≤ Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r := by
   -- The target has the dimension of the good forms on `D.spaceW D.m`, which are among the forms
@@ -110,11 +108,11 @@ theorem targetDim_le_card_mul_besselDegree_mul_mass :
     simp [Filling.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq,
       Orbital.harish_chandra_degree_and_orbital, h_wt.hasGap]
   calc (D.targetDim : ℝ)
-      = Module.finrank ℂ (D.goodForms (D.spaceW D.m)) :=
-        mod_cast D.targetDim_eq_finrank_goodForms_spaceW ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
-    _ ≤ Module.finrank ℂ (D.principalForms (D.spaceW D.m)) := mod_cast Submodule.finrank_le _
+      = Module.finrank ℂ (D.GoodForm (D.spaceW D.m)) :=
+        mod_cast D.targetDim_eq_finrank_goodForm_spaceW ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
+    _ ≤ Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) := mod_cast Submodule.finrank_le _
     _ = Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r := by
-      rw [D.finrank_principalForms_spaceW, h_deg, mul_right_comm]
+      rw [D.finrank_principalForm_spaceW, h_deg, mul_right_comm]
 
 end TargetDimension
 
@@ -127,13 +125,13 @@ open Module Submodule Filling Fintype
 /-- The map `#Ḡ · e₀ s P` from all source forms to the target forms. Here `Ḡ = D.chosenGL`, the map
 `P = D.poincare` is the unscaled Poincaré map and `e₀ = D.e₀` projects onto the good forms. As `e₀`
 is central, it is the translate by `s` of `#Ḡ · e₀ P`. -/
-noncomputable def goodPoincare (s : D.chosenGL) : D.SourceForm →ₗ[ℂ] D.targetForms :=
+noncomputable def goodPoincare (s : D.chosenGL) : D.SourceForm →ₗ[ℂ] D.TargetForm :=
   D.goodProjTranslate s ∘ₗ D.poincare
 
 /-- The action of the finite group `Ḡ` on the forms of principal level, with the chosen places
 sorted by the level prime below them. -/
 noncomputable def levelRepresentation :
-    Representation ℂ D.filling.ResidueGL (D.principalForms (D.spaceY 0)) :=
+    Representation ℂ D.filling.ResidueGL (D.PrincipalForm (D.spaceY 0)) :=
   .comp (D.principalRep (D.spaceY 0)) (.mk' Sigma.uncurry fun _ _ ↦ rfl)
 
 /-- The representation `D.levelRepresentation` sends an element `s` of `D.filling.ResidueGL`, the
@@ -144,7 +142,7 @@ lemma levelRepresentation_apply (s : D.filling.ResidueGL) :
   rfl
 
 /-- The representation `D.levelRepresentation` is unitary. -/
-lemma inner_levelRepresentation (s : D.filling.ResidueGL) (x y : D.principalForms (D.spaceY 0)) :
+lemma inner_levelRepresentation (s : D.filling.ResidueGL) (x y : D.PrincipalForm (D.spaceY 0)) :
     inner ℂ (D.levelRepresentation s x) (D.levelRepresentation s y) = inner ℂ x y :=
   Space.inner_formRep ..
 
@@ -162,7 +160,7 @@ lemma poincareScale_pos : 0 < D.poincareScale :=
 forms, whose standard inner product serves as the inner product of the source. -/
 noncomputable def scaledPoincare :
     EuclideanSpace ℂ (D.filling.Classes × D.filling.BesselCoord) →ₗ[ℂ]
-      D.principalForms (D.spaceY 0) :=
+      D.PrincipalForm (D.spaceY 0) :=
   (D.poincareScale : ℂ) • D.poincare ∘ₗ D.sourceFormCoords.symm.toLinearMap
 
 /-- **Unfolding.** Let `S = D.filling` and let `P = D.scaledPoincare` be the scaled Poincaré map.
@@ -314,14 +312,14 @@ lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] :
 
 /-- The target is not zero, as the almost isometry `e₀ P` from the source has a range of positive
 dimension. -/
-lemma finrank_targetForms_ne_zero : finrank ℂ D.targetForms ≠ 0 :=
+lemma finrank_targetForm_ne_zero : finrank ℂ D.TargetForm ≠ 0 :=
   (D.isNearIsometry_e₀_comp_scaledPoincare.finrank_range_pos D.lt_of_hasLogBound).ne'
 
 /-- Let `s` lie in the finite group `D.chosenGL`, let `e₀ = D.e₀` be the projector onto the target
 forms and let `P = D.scaledPoincare` be the scaled Poincaré map. A space `F` of target forms has the
 same preimage under `e₀ s P` as under `D.goodPoincare s` read in the coordinates
 `D.sourceFormCoords` of the source: the two maps differ only by nonzero factors. -/
-lemma comap_scaledPoincare_eq_comap_goodPoincare (s : D.chosenGL) (F : Submodule ℂ D.targetForms) :
+lemma comap_scaledPoincare_eq_comap_goodPoincare (s : D.chosenGL) (F : Submodule ℂ D.TargetForm) :
     F.comap (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
         D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) =
       (F.comap (D.goodPoincare s)).comap D.sourceFormCoords.symm.toLinearMap := by
@@ -329,7 +327,7 @@ lemma comap_scaledPoincare_eq_comap_goodPoincare (s : D.chosenGL) (F : Submodule
   have h_card : (Nat.card D.chosenGL : ℂ) ≠ 0 := mod_cast Nat.card_pos.ne'
   ext φ
   set e := ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict
-  let y : D.targetForms := e (D.principalRep (D.spaceY 0) s
+  let y : D.TargetForm := e (D.principalRep (D.spaceY 0) s
     (D.poincare (D.sourceFormCoords.symm φ)))
   have h_scaled : (e ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) φ =
       (D.poincareScale : ℂ) • y := by
@@ -348,8 +346,8 @@ dimension of the target, the preimage of `F` under one of them has dimension at 
 `D.bPlaces`, and `D_X` is the dimension of `D.SourceForm`. -/
 theorem isSpread_goodPoincare : IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)⁻¹) := by
   have : Fintype D.chosenGL := .ofFinite D.chosenGL
-  let ρ : Representation ℂ D.chosenGL (D.principalForms (D.spaceY 0)) := D.principalRep (D.spaceY 0)
-  have h_unitary (s : D.chosenGL) (x y : D.principalForms (D.spaceY 0)) :
+  let ρ : Representation ℂ D.chosenGL (D.PrincipalForm (D.spaceY 0)) := D.principalRep (D.spaceY 0)
+  have h_unitary (s : D.chosenGL) (x y : D.PrincipalForm (D.spaceY 0)) :
       inner ℂ (ρ s x) (ρ s y) = inner ℂ x y := Space.inner_formRep ..
   have h_comm (s : D.chosenGL) : Commute (ρ.asAlgebraHom D.e₀) (ρ s) := by
     simpa using ((D.isCentralProj_e₀.2.commute (.single s 1)).map ρ.asAlgebraHom).symm

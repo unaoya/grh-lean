@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.ComplexGaussians.GaussianIntegral
 public import Lib.General.Groups.CongruenceSubgroups
 
 /-!
@@ -173,8 +173,7 @@ lemma New.norm_det_sq_le_of_posSemidef {A B : Matrix ι ι ℂ} (h : (fromBlocks
   have h_left : ‖(A * Q⁻¹ * Aᴴ).det‖ = ‖A.det‖ ^ 2 / ‖Q.det‖ := by simp [field]
   rwa [h_left, div_le_iff₀ (norm_pos_iff.2 hQ)] at h_det
 
-/-- Normalize the reversed LDL factors to orthogonalize the basis in descending order.
-Rewritten from `New.exists_lowerTriangular_conjTranspose_mul_mul_eq_one`. -/
+/-- Normalize the reversed LDL factors to orthogonalize the basis in descending order. -/
 noncomputable def New.lowerTriangularOrthonormalizer {m : ℕ}
     {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) : Matrix (Fin m) (Fin m) ℂ :=
   let hH := hG.submatrix Fin.revPerm.injective

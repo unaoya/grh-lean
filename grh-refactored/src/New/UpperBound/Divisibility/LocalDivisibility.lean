@@ -148,7 +148,7 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises (hΨ : IsWeakChainD
     (hQ : p.Coprime ϑ.normQ) (hN : p ≠ D.N) {r : ℕ → ℝ}
     (h_raises : ∀ x ∈ Ψ.support, ∀ j : ℕ,
       D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ r j))
-    {v : D.SourceForm} (hv : v ∈ D.integralSourceForms) :
+    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) :
     GaugeLe 1 (p ^ ∑ j ∈ range D.m, r j) (restrictedChain ϑ Ψ v) := by
   exact GaugeLe.restrictToY D hN (hΨ.gaugeLe_chain hQ (t := 1) (by simp) (d := 1)
     (fun x hx j _ ↦ h_raises x hx j) hv.2)
@@ -161,7 +161,7 @@ theta lifts, sends an integral source form `v` to an integral form: in `GaugeLe 
 is the base point, the second the bound on the `p`-adic gauge. -/
 lemma IsWeakChainDatum.gaugeLe_restrictedChain_one (hΨ : IsWeakChainDatum ϑ Ψ)
     (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm}
-    (hv : v ∈ D.integralSourceForms) (hN : p ≠ D.N) (hd : p ≠ P.d) :
+    (hv : v ∈ D.IntegralSourceForm) (hN : p ≠ D.N) (hd : p ≠ P.d) :
     GaugeLe 1 1 (restrictedChain ϑ Ψ v) := by
   -- The data are standard for `δ = piMBar` and the scale is `star δ`, so each lift multiplies
   -- gauges by at most a power of `‖ιₚ d‖⁻¹ = 1`.
@@ -190,7 +190,7 @@ Here `gain p` is the divisibility asked of the chain at `p` and `loss p = f a (l
 `m` if `p ≡ ±1` modulo `m`. -/
 lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDatum ϑ Ψ)
     (hQ : p.Coprime ϑ.normQ)
-    {v : D.SourceForm} (hv : v ∈ D.integralSourceForms) (hp_small : D.IsSmallNonsplit p) :
+    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hp_small : D.IsSmallNonsplit p) :
     GaugeLe 1 (p ^ (D.m * D.collisionSum p ∅ + D.loss p - D.gain p)) (restrictedChain ϑ Ψ v) := by
   obtain ⟨hp_M, hp_N, -⟩ := hp_small.not_dvd_M_mul_N
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
@@ -221,7 +221,7 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDa
 `j_p = D.collisionExponent p = ⌈2 m f a / p⌉`, the image of `p ^ j_p • v` under the combination
 `restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - loss p`. -/
 lemma IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul (hΨ : IsWeakChainDatum ϑ Ψ)
-    (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm} (hv : v ∈ D.integralSourceForms)
+    (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm)
     (hp_small : D.IsSmallNonsplit p) :
     GaugeLe 1 (p ^ (D.loss p - D.gain p))
       (restrictedChain ϑ Ψ ((p : ℂ) ^ D.collisionExponent p • v)) := by
@@ -255,7 +255,7 @@ that is, `p`-adic gauge at most `p ^ (2 * loss p - gain p)`. Here `gain p` is th
 of the chain and `loss p = f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
 theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChainDatum ϑ Ψ)
     (hQ : p.Coprime ϑ.normQ)
-    {v : D.SourceForm} (hv : v ∈ D.integralSourceForms) (hΛ : D.IsFullMark Λ) :
+    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hΛ : D.IsFullMark Λ) :
     GaugeLe 1 (p ^ (2 * D.loss p - D.gain p))
       (restrictedChain ϑ Ψ (((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) v)) := by
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
@@ -330,14 +330,14 @@ and `M` the module of integral source forms. Then `Y ^ m`, with `m` the number o
 and the index of `Y ^ m M + p ^ j_p M` in `M` divides `p ^ c` for some natural number
 `c ≤ loss p * dim (source forms)`. -/
 theorem IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow (hΛ : D.IsMarked Λ) :
-    IsOntoUpToColength ↑p D.integralSourceForms (D.collisionExponent p)
+    IsOntoUpToColength ↑p D.IntegralSourceForm (D.collisionExponent p)
       ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m)
         (D.loss p * finrank ℂ D.SourceForm) := by
   -- Exponents add under products, and `Y ^ m` is the product over `m` copies of `Λ`.
   let L : List Λ := (List.replicate D.m Λ.attach.toList).flatten
   let cost (l : FinPlace D.E) : ℝ :=
     12 * D.heckeScalingExponent l / (D.m * p) + 1 / (D.m ^ 2 * D.f) * D.collisionExponent p
-  have h_onto : IsOntoUpToColength ↑p D.integralSourceForms (D.collisionExponent p)
+  have h_onto : IsOntoUpToColength ↑p D.IntegralSourceForm (D.collisionExponent p)
       (L.map hΛ.scaledHeckeOperator).prod (L.map fun l : Λ ↦ cost l * finrank ℂ D.SourceForm).sum :=
     IsOntoUpToColength.prod L fun l _ ↦ hΛ.isOntoUpToColength_scaledHeckeOperator
       (D.collisionExponent p) l.2
@@ -382,12 +382,12 @@ and restricts the result from `X_m` to `Y_m`. For a source form in `Y ^ m M + p 
 valuation at least `gain p - 2 * loss p`. -/
 lemma IsChainDatum.gaugeLe_compositeLift_of_isFullMark (hΨ : IsChainDatum ϑ Ψ)
     (hQ : p.Coprime ϑ.normQ) (hΛ : D.IsFullMark Λ) {φ : D.SourceForm}
-    (hφ : φ ∈ D.integralSourceForms.map ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) ⊔
-      (p : embValRing) ^ D.collisionExponent p • D.integralSourceForms) :
+    (hφ : φ ∈ D.IntegralSourceForm.map ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) ⊔
+      (p : embValRing) ^ D.collisionExponent p • D.IntegralSourceForm) :
     GaugeLe 1 (p ^ (2 * D.loss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
   have h_loss : 0 ≤ D.loss p := le_trans (by positivity) (D.le_loss p)
   obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_spec
-  obtain ⟨u, hu, v, hv, rfl⟩ : ∃ u ∈ D.integralSourceForms, ∃ v ∈ D.integralSourceForms,
+  obtain ⟨u, hu, v, hv, rfl⟩ : ∃ u ∈ D.IntegralSourceForm, ∃ v ∈ D.IntegralSourceForm,
       ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) u +
         (p : ℂ) ^ D.collisionExponent p • v = φ := by
     obtain ⟨_, ⟨u, hu, rfl⟩, _, ⟨v, hv, rfl⟩, h_sum⟩ := mem_sup.1 hφ
@@ -414,13 +414,13 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
     if he : D.IsExceptional p then
       let Λ := D.fullMark (p := p)
       let hΛ := D.fullMark_spec (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hm).1 he
-      D.integralSourceForms.map ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) ⊔
-        (p : embValRing) ^ D.collisionExponent p • D.integralSourceForms
-    else D.integralSourceForms
+      D.IntegralSourceForm.map ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m) ⊔
+        (p : embValRing) ^ D.collisionExponent p • D.IntegralSourceForm
+    else D.IntegralSourceForm
   else if hn : p = D.N then
     match p, hn, hp, pl with
-    | _, rfl, _, _ => D.upIntegralForms.comap (D.SourceForm.subtype.restrictScalars embValRing)
-  else D.integralSourceForms
+    | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
+  else D.IntegralSourceForm
 
 /-- The divisibility at one prime. There are a natural number `l ≤ allowedLoss p * dim`, where `dim`
 is the dimension of the space of source forms, and a module `S` of source forms whose integral
@@ -433,9 +433,9 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     let l := D.localSourceExponent p
     let S := D.localSourceModule p
     l ≤ D.allowedLoss p * finrank ℂ D.SourceForm ∧
-    ColengthDvd D.integralSourceForms S (p ^ l) ∧
+    ColengthDvd D.IntegralSourceForm S (p ^ l) ∧
     ∀ (ϑ : D.Twist) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ → p.Coprime ϑ.normQ →
-      ∀ φ ∈ S, φ ∈ D.ramifiedSourceForms →
+      ∀ φ ∈ S, φ ∈ D.RamifiedSourceForm →
         GaugeLe 1 (p ^ (D.allowedLoss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
   -- There are four cases: `p ≠ N` split or at least `x₁`; `p < x₁` non-split and not exceptional;
   -- `p < x₁` exceptional; and `p = N`. Away from `N`, a chain datum expands into a weak chain
@@ -475,7 +475,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     let Λ := D.fullMark (p := p)
     have hΛ : D.IsFullMark Λ :=
       D.fullMark_spec (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem).1 h_exc
-    obtain ⟨-, l, hl, h_index⟩ : IsOntoUpToColength ↑p D.integralSourceForms (D.collisionExponent p)
+    obtain ⟨-, l, hl, h_index⟩ : IsOntoUpToColength ↑p D.IntegralSourceForm (D.collisionExponent p)
         ((Λ.attach.toList.map hΛ.scaledHeckeOperator).prod ^ D.m)
           (D.loss p * finrank ℂ D.SourceForm) :=
       hΛ.isOntoUpToColength_prod_scaledHeckeOperator_pow
@@ -485,7 +485,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     exact ⟨(Nat.floor_le ((Nat.cast_nonneg l).trans hl)).trans h_le,
       h_index.of_dvd (pow_dvd_pow _ (Nat.le_floor hl)), fun ϑ Ψ hΨ hQ φ hφ _ ↦
       hΨ.gaugeLe_compositeLift_of_isFullMark hQ hΛ hφ⟩
-  · -- `p = N`: the module consists of the source forms in `upIntegralForms`, and `x₁ ≤ N` makes the
+  · -- `p = N`: the module consists of the source forms in `UpIntegralForm`, and `x₁ ≤ N` makes the
     -- gain zero.
     subst hN
     simp only [localSourceModule, localSourceExponent, allowedLoss, h_mem, ite_false,

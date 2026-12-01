@@ -65,7 +65,7 @@ characters of Γ to those of H, χ ↦ χ∘φ. -/
 def New.QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ LinearMap.id
 
 /-- The character obtained by composing the quotient map with a cyclic numbering and the
-standard character of `ZMod`. Rewritten from `New.QZChar.exists_ker_eq_of_isCyclic`. -/
+standard character of `ZMod`. -/
 noncomputable def New.QZChar.ofCyclicQuotient [U.Normal]
     (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
     ↥(QZChar Γ) :=
@@ -73,8 +73,7 @@ noncomputable def New.QZChar.ofCyclicQuotient [U.Normal]
     fun g ↦ (e (g : Γ ⧸ U.toSubgroup)).toAdd
   ofZModCocycle _ ⟨f, by fun_prop, fun g k ↦ by simp [f]⟩
 
-/-- The kernel is exactly the open normal subgroup defining the quotient.
-Rewritten from `New.QZChar.exists_ker_eq_of_isCyclic`. -/
+/-- The kernel is exactly the open normal subgroup defining the quotient. -/
 lemma New.QZChar.ofCyclicQuotient_ker [U.Normal]
     (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
     ker (QZChar.ofCyclicQuotient U e) = U.toSubgroup := by

@@ -389,7 +389,7 @@ lemma ReadsAt.isSchwartzBruhat (h_read : ReadsAt A π) (hφ : φ ∈ schwartzBru
     (fun y ↦ σ ∘ matrixToVec y) '' tsupport φ,
     hφ.2.1.image (by fun_prop [matrixToVec]), fun x hx ↦ ?_⟩
   · -- `π (idem A * a) = π (σ (π a)) = π a`.
-    simp [vecToMatrix, Matrix.map, ← h_idem, h_section]
+    simp [Matrix.map, ← h_idem, h_section]
   · exact ⟨(vecToMatrix x).map π, subset_closure hx, funext fun p ↦ h_idem (x p)⟩
 
 end
@@ -412,14 +412,12 @@ def IsTargetBounded (f : 𝒮 (S.hom T)) : Prop :=
   ∃ (B : ℕ) (C : ℝ), ∀ (α β : AutChar E) (g : G E s) (h : G E s'),
     ‖pairTheta S T α β f (g, h)‖ ≤ C * S.height g ^ B
 
-/-- Integration after evaluating the Weil kernel, given an extension of integration.
-Rewritten from `exists_linear_thetaIntegral`. -/
+/-- Integration after evaluating the Weil kernel, given an extension of integration. -/
 noncomputable def thetaIntegralOfExtension (α β : AutChar E)
     (I : (G E s' → ℂ) →ₗ[ℂ] ℂ) : 𝒮 (S.hom T) →ₗ[ℂ] G E s → ℂ :=
   .pi fun g ↦ I ∘ₗ .pi fun h ↦ θ (S.hom T) ∘L pairWeil S T α β (g, h)
 
-/-- An extension of integration evaluates the theta integral on integrable data.
-Rewritten from `exists_linear_thetaIntegral`. -/
+/-- An extension of integration evaluates the theta integral on integrable data. -/
 lemma thetaIntegralOfExtension_spec (α β : AutChar E) {I : (G E s' → ℂ) →ₗ[ℂ] ℂ}
     (hI : ∀ u : G E s' → ℂ, Integrable u T.quotMeasure → I u = ∫ h, u h ∂T.quotMeasure)
     {f : 𝒮 (S.hom T)} (hf : IsTargetBounded S T f) :

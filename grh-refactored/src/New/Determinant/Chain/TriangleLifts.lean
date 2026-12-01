@@ -329,14 +329,12 @@ lemma hasLevel_triangleNegEquiv (y : D.triangleBase z) :
 end Nodes
 
 /-- Extend an integral point at the start of the first triangle lift by the identity on the
-new block.
-Rewritten from `New.Data.exists_triangleRep_triangleLift_eq_smul`. -/
+new block. -/
 def triangleFirstLiftPoint {P : Parameters} (D : Data P) (z : Bool)
     (u : Gf D.E (D.GridIndex z 0 0)) : Gf D.E (D.GridIndex z 0 (0 + 1)) :=
   U.blockSumOne (u, 1)
 
-/-- The character factor of the pair consisting of a point and its block extension.
-Rewritten from `New.Data.exists_triangleRep_triangleLift_eq_smul`. -/
+/-- The character factor of the pair consisting of a point and its block extension. -/
 def triangleFirstLiftPointFactor {P : Parameters} (D : Data P) (z : Bool)
     (ϑ : D.MFoldTwist) (i : ℕ) (u : Gf D.E (D.GridIndex z 0 0)) : ℂ :=
   pairChar (s := D.gridSigns z i 0 0) (s' := D.gridSigns z i 0 (0 + 1))
@@ -347,8 +345,7 @@ def triangleFirstLiftPointFactor {P : Parameters} (D : Data P) (z : Bool)
 /-- Let `i < D.m`, the number of lifts of the data `D`, and let `triangleLift z ϑ i 0` be the theta
 lift, for the twist `ϑ`, from forms at the node `(i, 0)` of the triangle `z` to forms at `(i, 1)`.
 The lift intertwines right translation by an integral point `u` at `(i, 0)` with right translation
-by its block extension at `(i, 1)`, up to the character factor of absolute value `1`.
-Rewritten from `New.Data.exists_triangleRep_triangleLift_eq_smul`. -/
+by its block extension at `(i, 1)`, up to the character factor of absolute value `1`. -/
 lemma triangleFirstLiftPoint_spec {P : Parameters} (D : Data P) (z : Bool)
     (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (u : stdLevel D.E (D.GridIndex z 0 0)) :
     let g := D.triangleFirstLiftPoint z u.val;
@@ -505,9 +502,7 @@ lemma eq_zero_of_triangleFirstLift_eq_zero {P : Parameters} (D : Data P) (z : Bo
     (h_rallis _ _ (D.isSharp_pointDatum z ϑ i) _ (D.hasLevel_triangleNegEquiv z ϑ i y)).1 hy
   simpa using h_copy
 
-/-- The Rallis factor at the first edge of the indicated row of the triangle.
-Rewritten from `New.Data.exists_hasSum_triangleRallisTerm` and
-`New.Data.exists_hasSum_inner_triangleFirstLift`. -/
+/-- The Rallis factor at the first edge of the indicated row of the triangle. -/
 noncomputable def triangleFirstLiftRallisFactor {P : Parameters} (D : Data P) (z : Bool) (i : ℕ) : ℂ :=
   let γ := D.gridWeight (!z) (0 + i) (D.GridIndex z 0 0)
   let γ' := D.gridWeight (!z) (0 + i) (D.GridIndex z 0 (0 + 1))
@@ -521,8 +516,7 @@ noncomputable def triangleFirstLiftRallisFactor {P : Parameters} (D : Data P) (z
 lifts of the data `D`. There is a constant `C` such that for every twist `ϑ`, every form `y` at the
 corner fixed by the base level (`triangleBase`) and every form `x` at the corner, the series of the
 terms `C * triangleRallisTerm` converges to `triangleGLCard z ϑ 0 * ⟪a x, a y⟫`; the first factor is
-the order of the general linear group of the corner modulo `𝔪 = triangleModulus z ϑ`.
-Rewritten from `New.Data.exists_hasSum_triangleRallisTerm`. -/
+the order of the general linear group of the corner modulo `𝔪 = triangleModulus z ϑ`. -/
 lemma hasSum_triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
     (hi : i < D.m) :
     let C := D.triangleFirstLiftRallisFactor z i
@@ -559,8 +553,7 @@ satisfies `⟪v, x⟫ = ⟪a y, a x⟫` for all `x`, then `v` lies in `triangleB
 multiples of `⟪x, g y⟫`, over the cosets `TriangleCoset` of the finite points `g` modulo those
 integral off `𝔪 = triangleModulus z ϑ` and its conjugate, converges to
 `triangleGLCard z ϑ 0 * ⟪a x, a y⟫`; the first factor is the order of the general linear group of
-the corner modulo `𝔪`.
-Rewritten from `New.Data.exists_hasSum_inner_triangleFirstLift`. -/
+the corner modulo `𝔪`. -/
 theorem triangleFirstLiftRallis_spec {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
     (hi : i < D.m) :
     let C := D.triangleFirstLiftRallisFactor z i
@@ -585,8 +578,7 @@ attribute [local implicit_reducible] Data.GridIndex BlockIndex kernelPair
 
 omit [CMType E] [WeilData E] [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N'] in
 /-- Every polynomial `P` is the signed transpose `flipPoly s t` of the polynomial obtained from some
-`Q` by conjugating the coefficients.
-Rewritten using the explicit inverse polynomial. -/
+`Q` by conjugating the coefficients. -/
 lemma flipPoly_map_conj_involutive (s : N → ℤˣ) (t : N' → ℤˣ)
     (P : MvPolynomial (NumberField.InfinitePlace E × N × N') ℂ) :
     flipPoly s t (MvPolynomial.map conj (flipPoly t s (P.map conj))) = P := by

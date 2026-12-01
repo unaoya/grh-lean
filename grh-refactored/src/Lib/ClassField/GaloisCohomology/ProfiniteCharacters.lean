@@ -106,7 +106,8 @@ lemma expUnit_eq_one_iff {a : Multiplicative QZ} : expUnit a = 1 ↔ a = 1 := by
 /-- Let `A`, `B` and `W` be abelian groups with `W` divisible and `f : A →+ B` a homomorphism, not
 necessarily injective. Every homomorphism `u : A →+ W` that kills the kernel of `f` is equal to
 `v ∘ f` for some homomorphism `v : B →+ W`.
-HANDOFF: for a supplied finite character enumeration into `ZMod n`, use `QZ.finiteExtension`. -/
+Divisibility gives the existence of `v`. A finite enumeration of characters into `ZMod n`
+with an extending candidate gives the specified extension `QZ.finiteExtension`. -/
 lemma exists_extend [DivisibleBy W ℤ] (f : A →+ B) (u : A →+ W) (h_ker : f.ker ≤ u.ker) :
     ∃ v : B →+ W, ∀ a : A, v (f a) = u a := by
   -- A divisible group is injective, so the map induced by `u` on `A ⧸ ker f` extends to `B`.
@@ -161,8 +162,7 @@ lemma bijective_ofZMod_comp (h_exp : ∀ a : A, n • a = 0) :
   exact ⟨.mk' g h_add, ext hg⟩
 
 open scoped Classical in
-/-- The first extension in an ordered enumeration of characters with values in `ZMod n`.
-Rewritten from `New.QZ.exists_extend`. -/
+/-- The first extension in an ordered enumeration of characters with values in `ZMod n`. -/
 noncomputable def finiteExtension {m : ℕ} (candidates : Fin m → B →+ ZMod n)
     (f : A →+ B) (u : A →+ QZ)
     (h : ∃ i, ∀ a, ofZMod n (candidates i (f a)) = u a) : B →+ QZ :=
@@ -266,8 +266,7 @@ private lemma continuous_quotientPullback (f : G →* C) (V : OpenSubgroup G)
     simp [ψ, h_one]
   exact .of_isOpen_ker ψ (isOpen_mono h_le V.isOpen)
 
-/-- Pull a character of the supplied open quotient back to the original group.
-Rewritten from `New.QZChar.exists_apply_ne_zero_of_notMem_ker`. -/
+/-- Pull a character of the supplied open quotient back to the original group. -/
 def ofOpenQuotient (f : G →* C) (V : OpenSubgroup G)
     (u : Additive (C ⧸ V.map f) →+ QZ) : QZChar G :=
   ⟨fun g ↦ u (.ofMul (mk' (V.map f) (f g))),
@@ -280,8 +279,7 @@ def ofOpenQuotient (f : G →* C) (V : OpenSubgroup G)
   rfl
 
 omit [IsTopologicalGroup G] in
-/-- Separate the nontrivial image in an open quotient, before pulling back a character.
-Rewritten from `New.QZChar.exists_apply_ne_zero_of_notMem_ker`. -/
+/-- Separate the nontrivial image in an open quotient, before pulling back a character. -/
 lemma exists_openQuotientCharacter [NonarchimedeanGroup G] (f : G →* C) (σ : G)
     (hf : IsClosed (f.ker : Set G)) (hσ : σ ∉ f.ker) :
     ∃ (V : OpenSubgroup G) (u : Additive (C ⧸ V.map f) →+ QZ),
@@ -360,8 +358,7 @@ instance : NonarchimedeanGroup G where
 
 /-! ### Duality for profinite groups -/
 
-/-- A point lies in a closed subgroup if all the open quotient tests vanish.
-Rewritten from `New.QZChar.exists_apply_ne_zero_of_notMem_ker`. -/
+/-- A point lies in a closed subgroup if all the open quotient tests vanish. -/
 lemma mem_of_forall_openQuotientCharacter {H : Subgroup (TopologicalAbelianization G)}
     (hH : IsClosed H.carrier) (σ : TopologicalAbelianization G)
     (hσ : let π : G →* TopologicalAbelianization G ⧸ H :=
@@ -452,8 +449,7 @@ section ExtendCharacter
 
 open QuotientGroup
 
-/-- Pull a supplied extension on the quotient back to the whole group.
-Rewritten from `New.exists_monoidHom_extend`. -/
+/-- Pull a supplied extension on the quotient back to the whole group. -/
 def New.quotientCharacterPullback {G C : Type*} [CommGroup G] [Monoid C]
     (H : Subgroup G) (v : G ⧸ H →* C) : G →* C :=
   v.comp (mk' H)
@@ -471,7 +467,8 @@ lemma New.quotientCharacterPullback_spec {A G C : Type*} [CommGroup A] [CommGrou
 /-- Let `A` and `G` be commutative groups, `C` a divisible commutative group, `f : A → G` a
 homomorphism and `H` a subgroup of `G`. A homomorphism `θ : A → C` that is trivial at every `a` with
 `f a ∈ H` factors as `χ ∘ f` for some homomorphism `χ : G → C` trivial on `H`.
-HANDOFF: use `quotientCharacterPullback` with a supplied extension on the quotient. -/
+Divisibility gives an extension `v` on `G ⧸ H`. Given such a `v`,
+`quotientCharacterPullback H v` is the corresponding homomorphism on `G`. -/
 lemma New.exists_monoidHom_extend {A G C : Type*} [CommGroup A] [CommGroup G] [CommGroup C]
     [d : DivisibleBy (Additive C) ℤ] (f : A →* G) (θ : A →* C) (H : Subgroup G)
     (h_triv : ∀ a : A, f a ∈ H → θ a = 1) :

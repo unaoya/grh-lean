@@ -112,8 +112,7 @@ lemma hasLeftInv_of_areMatched {𝔪 : Modulus E} {σ : n ⊕ n' ≃ n₁ ⊕ n�
 /-- Let the character `ν` of `[U(1)]` be tame of weight `μ` for `(𝔪, χ)`: `𝔪 ≠ 1`, `ν` has weight
 `μ` at the infinite places, its tame part is nontrivial exactly at the places dividing `𝔪`, and `χ`
 is the character of the residue ring that the tame part defines. Then the inverse of
-`rankTwist ν⁻¹ N = ν⁻¹ * upsilonU1 ^ (card N / 2)` is tame for `(𝔪, χ)`, of weight `μ - ⌊N / 2⌋`.
-Rewritten using the explicit construction. -/
+`rankTwist ν⁻¹ N = ν⁻¹ * upsilonU1 ^ (card N / 2)` is tame for `(𝔪, χ)`, of weight `μ - ⌊N / 2⌋`. -/
 lemma IsTameFor.inv_rankTwist_inv {𝔪 : Modulus E} {ν : AutChar E} {μ : InfinitePlace E → ℤ}
     {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 ν μ χ) (N : Type) [Fintype N] :
     IsTameFor 𝔪 (rankTwist ν⁻¹ N)⁻¹ (-exchangeWeight (card N) μ) χ := by
@@ -159,14 +158,12 @@ noncomputable abbrev realFockMoment {ι : Type*} [Fintype ι] [DecidableEq ι]
   (fockMoment N v).toReal
 
 omit [WeilData E] in
-/-- Combine the growth bound with the two rapid-decay bounds.
-Rewritten from `New.Exchange.exists_integrable_kernel_bound`. -/
+/-- Combine the growth bound with the two rapid-decay bounds. -/
 noncomputable def integrableKernelBound (C D D' : ℝ) : ℝ :=
   |C| * |D| * D'
 
 omit [WeilData E] in
-/-- Supplied growth and decay bounds give an integrable kernel with the product bound.
-Rewritten from `New.Exchange.exists_integrable_kernel_bound`. -/
+/-- Supplied growth and decay bounds give an integrable kernel with the product bound. -/
 lemma integrableKernelBound_spec {A : Space E n' s'} {U₁ : Space E n₁ s₁}
     {U₂ : Space E n₂ s₂} {φ₁ : G E s₁ → ℂ} {φ₂ : G E s₂ → ℂ} (hφ₁_cont : Continuous φ₁)
     (hφ₂_cont : Continuous φ₂) (ν₀ : AutChar E)
@@ -206,8 +203,8 @@ variable of `A`. Let `φ₁`, `φ₂` be rapidly decreasing functions on the ade
 `U₁`, `U₂`, and `ν₀` a character of `[U(1)]`. Then `φ₁ g₁ * φ₂ g₂ * ν₀ (det g₂) * K v (g₁ ⊕ g₂) z`,
 as a function on `(U₁ × U₂) × A`, is integrable and bounded by a constant times a moment of `v`. -/
 lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s₁}
-    {U₂ : Space E n₂ s₂} {φ₁ : G E s₁ → ℂ} {φ₂ : G E s₂ → ℂ} (hφ₁ : φ₁ ∈ U₁.rapidFunctions)
-    (hφ₂ : φ₂ ∈ U₂.rapidFunctions) (ν₀ : AutChar E)
+    {U₂ : Space E n₂ s₂} {φ₁ : G E s₁ → ℂ} {φ₂ : G E s₂ → ℂ} (hφ₁ : φ₁ ∈ U₁.RapidAutomorphicForm)
+    (hφ₂ : φ₂ ∈ U₂.RapidAutomorphicForm) (ν₀ : AutChar E)
     {K : fockSpace s → G E (s₁ ⊕ᵥ s₂) → G E s' → ℂ}
     (hK_le : ∃ (B N : ℕ) (C : ℝ), ∀ (v : fockSpace s) (g : G E (s₁ ⊕ᵥ s₂)) (z : G E s'),
       fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B)
@@ -229,8 +226,7 @@ lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s�
 indexed by `n` has a Fock vector `polyVector s P`. Let numbers `Λ j v` depend on a Fock vector `v`,
 each being Lipschitz for one moment `fockMoment N v = ∫ (1 + ‖z‖) ^ N * |v z| dz`. If, for every
 polynomial `P`, the numbers `Λ j (polyVector s P)` are one multiple of given numbers `ρ j`, the same
-holds for every vector `x` whose moments are all finite.
-Rewritten from `exists_eq_mul_of_forall_polyVector`. -/
+holds for every vector `x` whose moments are all finite. -/
 lemma mem_span_of_forall_polyVector {J : Type*} {Λ : J → fockSpace s → ℂ} {ρ : J → ℂ}
     (h_lipschitz : ∀ j : J, ∃ (N : ℕ) (D : ℝ), ∀ v w : fockSpace s,
       fockMoment N v ≠ ⊤ → fockMoment N w ≠ ⊤ → fockMoment N (w - v) ≠ ⊤ →
@@ -338,16 +334,14 @@ lemma upIntegrand_sub (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ) (x : M
       upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x v - upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w := by
   rw [eq_sub_iff_add_eq, ← upIntegrand_add, sub_add_cancel]
 
-/-- The least upper bound of the weighted norm of a rapidly decreasing function.
-Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+/-- The least upper bound of the weighted norm of a rapidly decreasing function. -/
 noncomputable def rapidDecayBound (U : Space E n s) (f : G E s → ℂ) (B : ℕ) : ℝ :=
   sSup (Set.range fun g : G E s ↦ ‖f g‖ * U.height g ^ B)
 
 omit [WeilData E] in
-/-- The weighted norms lie below the specified least upper bound.
-Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+/-- The weighted norms lie below the specified least upper bound. -/
 lemma rapidDecayBound_spec (U : Space E n s) {f : G E s → ℂ}
-    (hf : f ∈ U.rapidFunctions) (B : ℕ) (g : G E s) :
+    (hf : f ∈ U.RapidAutomorphicForm) (B : ℕ) (g : G E s) :
     ‖f g‖ * U.height g ^ B ≤ rapidDecayBound U f B := by
   obtain ⟨D, hD⟩ := hf.2 B
   unfold rapidDecayBound
@@ -357,23 +351,20 @@ lemma rapidDecayBound_spec (U : Space E n s) {f : G E s → ℂ}
     exact hD z
   exact le_csSup h_bdd ⟨g, rfl⟩
 
-/-- The moment required by the upper kernel bound.
-Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+/-- The moment required by the upper kernel bound. -/
 def upIntegrandMoment : ℕ :=
   pairThetaTargetDecayMoment (U₁.sum U₂) A γ b 0
 
-/-- The product of the point-datum bound and the two weighted norms.
-Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
+/-- The product of the point-datum bound and the two weighted norms. -/
 noncomputable def upIntegrandBound (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ)
     (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) : ℝ :=
   let B := pairThetaTargetDecayHeightExponent (U₁.sum U₂) A γ b 0
   integrableKernelBound (modDatumTargetDecayBound (U₁.sum U₂) A γ b (Pi.single x 1) 0)
     (rapidDecayBound U₁ f₁ B) (rapidDecayBound U₂ f₂ B)
 
-/-- The upper integrand is integrable and bounded by the product of the given bounds.
-Rewritten from `New.Exchange.exists_upIntegrand_bound`. -/
-lemma upIntegrandBound_spec (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
-    (hf₂ : f₂ ∈ U₂.rapidFunctions) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
+/-- The upper integrand is integrable and bounded by the product of the given bounds. -/
+lemma upIntegrandBound_spec (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.RapidAutomorphicForm)
+    (hf₂ : f₂ ∈ U₂.RapidAutomorphicForm) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
     ∀ w : PairFock E (s₁ ⊕ᵥ s₂) s', fockMoment (upIntegrandMoment A U₁ U₂ γ b) w ≠ ⊤ →
       Integrable (upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w)
         ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
@@ -397,24 +388,22 @@ lemma upIntegrandBound_spec (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U�
 for `U₁`, `U₂`. Let all moments `fockMoment N w` of the Fock vector `w` be finite. Then
 `upIntegrand` at `x` and `w`, for any characters `ν₀`, `γ`, `b` of `[U(1)]`, is integrable for the
 product of the quotient measures of `U₁`, `U₂`, `A`. -/
-lemma integrable_upIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
-    (hf₂ : f₂ ∈ U₂.rapidFunctions) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ)
+lemma integrable_upIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.RapidAutomorphicForm)
+    (hf₂ : f₂ ∈ U₂.RapidAutomorphicForm) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ)
     {w : PairFock E (s₁ ⊕ᵥ s₂) s'} (hw : IsSchwartzVector w) :
     Integrable (upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w)
       ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) := by
   exact (upIntegrandBound_spec A U₁ U₂ ν₀ γ b h𝔪 hf₁ hf₂ hx w (hw _)).1
 
-/-- The bound for the difference of the upper integrals includes the product quotient volume.
-Rewritten from `New.Exchange.exists_norm_integral_upIntegrand_sub_le`. -/
+/-- The bound for the difference of the upper integrals includes the product quotient volume. -/
 noncomputable def upIntegrandIntegralBound (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ)
     (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) : ℝ :=
   upIntegrandBound A U₁ U₂ γ b f₁ f₂ x *
     ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure).real .univ
 
-/-- The change in the upper integral is bounded by the moment of the difference of the data.
-Rewritten from `New.Exchange.exists_norm_integral_upIntegrand_sub_le`. -/
+/-- The change in the upper integral is bounded by the moment of the difference of the data. -/
 lemma norm_integral_upIntegrand_sub_le (h𝔪 : Nonempty 𝔪.places)
-    (hf₁ : f₁ ∈ U₁.rapidFunctions) (hf₂ : f₂ ∈ U₂.rapidFunctions)
+    (hf₁ : f₁ ∈ U₁.RapidAutomorphicForm) (hf₂ : f₂ ∈ U₂.RapidAutomorphicForm)
     {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
     let μA : Measure ((G E s₁ × G E s₂) × G E s') :=
       (U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure
@@ -437,8 +426,8 @@ decay for `U₁`, `U₂`, and let `ν₀`, `γ`, `b` be any characters of `[U(1)
 by `(γ (det h))⁻¹ * b (det (g₁ ⊕ g₂))`, for the point datum at `y` with real part the Fock vector
 `w`. If all moments `fockMoment N w = ∫ (1 + ‖z‖) ^ N * |w z| dz` are finite, it is integrable for
 the product of the quotient measures of `U₁`, `U₂`, `A'`. -/
-lemma integrable_downIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
-    (hf₂ : f₂ ∈ U₂.rapidFunctions) {y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing} (hy : HasLeftInv y)
+lemma integrable_downIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.RapidAutomorphicForm)
+    (hf₂ : f₂ ∈ U₂.RapidAutomorphicForm) {y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing} (hy : HasLeftInv y)
     {w : PairFock E s (s₁ ⊕ᵥ s₂)} (hw : IsSchwartzVector w) :
     Integrable (downIntegrand A' U₁ U₂ ν₀ γ b f₁ f₂ y w)
       ((U₁.quotMeasure.prod U₂.quotMeasure).prod A'.quotMeasure) := by
@@ -575,9 +564,9 @@ lemma exists_integral_upIntegrand_eq_mul_integral_lift {ν₀ : I → AutChar E}
     ∫ h, pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.val.toCols₁ 1) e₁ e f₁ h *
       pairLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.val.toCols₂ 1) (star e₂) (star e) f₂ h
       ∂A.quotMeasure
-  have hf₁ (f : U₁.Form e₁) : f.val ∈ U₁.rapidFunctions := f.prop.mem_rapidFunctions h₁.isCuspKernel
-  have hf₂ (f : U₂.Form (star e₂)) : f.val ∈ U₂.rapidFunctions :=
-    f.prop.mem_rapidFunctions h₂.isCuspKernel
+  have hf₁ (f : U₁.Form e₁) : f.val ∈ U₁.RapidAutomorphicForm := f.prop.mem_rapidAutomorphicForm h₁.isCuspKernel
+  have hf₂ (f : U₂.Form (star e₂)) : f.val ∈ U₂.RapidAutomorphicForm :=
+    f.prop.mem_rapidAutomorphicForm h₂.isCuspKernel
   have h_int : ∀ (j : Case) (P : MvPolynomial (InfinitePlace E × n' × (n₁ ⊕ n₂)) ℂ),
       Integrable (F j (polyVector _ P)) μA := fun ⟨i, x, f₁, f₂⟩ P ↦
     integrable_upIntegrand A U₁ U₂ _ _ _ (h𝔪 i) (hf₁ f₁) (hf₂ f₂) x.prop
@@ -723,7 +712,7 @@ lemma integral_transposedLift_mul_transposedLift (h₁ : IsPairEdge b₁' a₁' 
 /-- Let `A'`, `U₁`, `U₂` be hermitian spaces with pairs `(A', U₁)`, `(A', U₂)` that are edges
 `star e' → star e₁`, `e' → e₂` for the characters `(b₁' i, a₁' i)`, `(b₂' i, a₂' i)` of `[U(1)]`.
 Let `b₁' i * ν₀ = b₂' i`, let `𝔪 ≠ 1`, let `Ψ'` vanish off the left invertible matrices, and let the
-forms `f₁`, `f₂` of types `e₁`, `star e₂` be rapidly decreasing (`rapidFunctions`). Here
+forms `f₁`, `f₂` of types `e₁`, `star e₂` be rapidly decreasing (`RapidAutomorphicForm`). Here
 `downIntegrand` at `y` is the theta kernel of `(A', U₁ ⊕ U₂)` for the point datum at `y` with real
 part the Fock vector of `P₁' P₂'`, the variables renamed to the two row blocks by `renameRowsCols`,
 times `f₁`, `f₂` and `ν₀ ∘ det`. The integral over `U₁ × U₂` and `A'` (quotient measures) of its sum
@@ -733,7 +722,7 @@ lemma integral_integral_sum_downIntegrand (h₁ : IsPairEdge b₁' a₁' (star e
     (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {ν₀ : AutChar E} (hb : b₁' i * ν₀ = b₂' i)
     {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ}
     (hΨ' : ∀ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing, Ψ' y ≠ 0 → HasLeftInv y) {f₁ : U₁.Form e₁}
-    {f₂ : U₂.Form (star e₂)} (hf₁ : f₁.val ∈ U₁.rapidFunctions) (hf₂ : f₂.val ∈ U₂.rapidFunctions) :
+    {f₂ : U₂.Form (star e₂)} (hf₁ : f₁.val ∈ U₁.RapidAutomorphicForm) (hf₂ : f₂.val ∈ U₂.RapidAutomorphicForm) :
     ∫ g : G E s₁ × G E s₂, ∫ h : G E s, ∑ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing,
         Ψ' y • downIntegrand A' U₁ U₂ ν₀ (a₁' i * a₂' i) (b₁' i) f₁ f₂ y
           (polyVector (realSigns E (homSigns s (s₁ ⊕ᵥ s₂)))
@@ -812,7 +801,7 @@ The normalization multiplier is positive. The comparison `κ` from
 `exists_integral_upIntegrand_eq_mul_integral_lift` scales the pairing for the polynomial lift
 through `V` to the integral for the real exchange datum. It may be zero. For each `i` there is `c` with
 `c ≠ 0` and squared norm equal to the normalization multiplier times the L-value product, such that
-`∑ Ψ' y • Θ' i y = (κ / c) • ∑ Ψ x • Θ i x` for all matched functions `Ψ`, `Ψ'` of matrices modulo
+`κ • (∑ Ψ x • Θ i x) = c • (∑ Ψ' y • Θ' i y)` for all matched functions `Ψ`, `Ψ'` of matrices modulo
 `𝔪 i`. Here `lValueProd S ν gap = ∏_{w ∈ S} q_w ^ (gap ^ 2) ∏_{1 ≤ z ≤ gap} |L^S(z, ν)| ^ 2`, with `q_w`
 the residue cardinality and `L^S(z, ν)` the Euler product of the base change of `ν` outside
 `S ∪ S̄`. Matched over the whole residue ring (`⊤`) means: as `k` runs over the invertible matrices
@@ -848,8 +837,8 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
       ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
         (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
         AreMatched ⊤ σ (χ i) Ψ Ψ' →
-          ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
-            (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x := by
+          κ • (∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x) =
+            c • (∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y) := by
   intro Θ Θ'
   obtain ⟨h_signs, h_rank, h_range, h_tame, h₁, h₂, h₁', h₂', ha, ha', hb₁, hb₂⟩ := h_square
   -- All four products of characters of `[U(1)]` are the character `rankTwist ν⁻¹` of `W`.
@@ -883,8 +872,8 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   -- Forms are determined by their pairings with the forms `f₂ = conj z` of type `ē₂`.
   refine LinearMap.ext fun f₁ ↦ ext_inner_left ℂ fun z ↦ ?_
   let f₂ : U₂.Form (star e₂) := conjForm rfl z
-  have hf₁ : f₁.val ∈ U₁.rapidFunctions := f₁.prop.mem_rapidFunctions h₁.isCuspKernel
-  have hf₂ : f₂.val ∈ U₂.rapidFunctions := f₂.prop.mem_rapidFunctions h₂.isCuspKernel
+  have hf₁ : f₁.val ∈ U₁.RapidAutomorphicForm := f₁.prop.mem_rapidAutomorphicForm h₁.isCuspKernel
+  have hf₂ : f₂.val ∈ U₂.RapidAutomorphicForm := f₂.prop.mem_rapidAutomorphicForm h₂.isCuspKernel
   have h_inner (L : U₂.Form e₂) : inner ℂ z L = ∫ g, f₂ g * L g ∂U₂.quotMeasure := rfl
   let μU : Measure (G E s₁ × G E s₂) := U₁.quotMeasure.prod U₂.quotMeasure
   let F (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : (G E s₁ × G E s₂) × G E s' → ℂ :=
@@ -925,11 +914,9 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
       exact integral_congr_ae (.of_forall h_exch_at)
     simpa only [smul_eq_mul, mul_left_comm (Ψ _), ← Finset.mul_sum] using h_eq
   calc
-    inner ℂ z ((∑ y, Ψ' y • Θ' i y) f₁) = ∑ y, Ψ' y * inner ℂ z (Θ' i y f₁) := by
-      simp
-    _ = κ / c * ∑ x, Ψ x * inner ℂ z (Θ i x f₁) := by
-      rw [div_mul_eq_mul_div, h_scalar, mul_div_cancel_left₀ _ hc]
-    _ = inner ℂ z (((κ / c) • ∑ x, Ψ x • Θ i x) f₁) := by simp
+    inner ℂ z ((κ • ∑ x, Ψ x • Θ i x) f₁) = κ * ∑ x, Ψ x * inner ℂ z (Θ i x f₁) := by simp
+    _ = c * ∑ y, Ψ' y * inner ℂ z (Θ' i y f₁) := h_scalar
+    _ = inner ℂ z ((c • ∑ y, Ψ' y • Θ' i y) f₁) := by simp
 
 /-- One square: two ways to lift forms from `U₁` to `U₂`, through `V` or through `V'`, transform by
 the same character and agree on matched functions up to a constant.
@@ -968,12 +955,13 @@ Then:
 (a) `Θ i (g x) = χ i (det g) • Θ i x` and `Θ' i (y g) = χ i (det g) • Θ' i y` for invertible `g`.
 
 (b) There are `C > 0` and a number `κ`, possibly zero, both independent of `i`, and for each `i` a
-nonzero coefficient `c` with squared norm equal to the normalization multiplier times the L-value product
-`∑ Ψ' y • Θ' i y = (κ / c) • ∑ Ψ x • Θ i x` for all matched `Ψ`, `Ψ'`. Here `S` is the set of places
+nonzero coefficient `c` whose squared norm is the normalization multiplier times the L-value
+product. For all matched `Ψ`, `Ψ'`,
+`κ • (∑ Ψ x • Θ i x) = c • (∑ Ψ' y • Θ' i y)`. Here `S` is the set of places
 dividing `𝔪 i`, and `lValueProd S ν gap = ∏_{w ∈ S} q_w ^ (gap ^ 2) ∏_{1 ≤ z ≤ gap} |L^S(z, ν)| ^ 2`, with
 `q_w` the residue cardinality and `L^S(z, ν)` the Euler product of the base change of `ν` outside
 `S ∪ S̄`.
-Rewritten using `inv_rankTwist_inv`. -/
+The proof uses `inv_rankTwist_inv`. -/
 theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [Field E] [CMType E]
     [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
@@ -1013,8 +1001,8 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
       ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
         (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
         AreMatched ⊤ σ (χ i) Ψ Ψ' →
-          ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
-            (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x := by
+          κ • (∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x) =
+            c • (∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y) := by
   intro Θ Θ'
   -- Both products of characters of `U₁` and `U₂` are the character `rankTwist ν⁻¹` of `W`, whose
   -- inverse is tame for `(𝔪, χ)`.
@@ -1056,7 +1044,9 @@ Send a form `f` from `U₁` to `U₂` through `V` (`Θ i x`: lift, then transpos
 blocks of `x` or `y`. There are `C` and `κ`, and for each `i` some `c ≠ 0` with
 `‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) gap`, such that for every functional `l` the functions
 `L x = l (Θ i x f)` and `L' y = l (Θ' i y f)` satisfy `New.Exchange.SquareLaw` with constant
-`κ / c`: both transform by `χ i ∘ det`, and `∑ Ψ' L' = (κ / c) ∑ Ψ L` for all matched `Ψ`, `Ψ'`. -/
+`κ / c`: both transform by `χ i ∘ det`, and `∑ Ψ' L' = (κ / c) ∑ Ψ L` for all matched `Ψ`, `Ψ'`.
+Dividing the comparison `κ ∑ Ψ L = c ∑ Ψ' L'` by the nonzero `c` supplies the ratio used by the
+finite Fourier identity and the transfers of periods in `ChainNorms` and `Turns`. -/
 lemma one_square_identity_of_isEdgeFamily (V' : Space E n s) (V : Space E n' s')
     (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
     {k₁ : Bool → GInf E s₁ → ℂ} {k₂ : Bool → GInf E s₂ → ℂ} {d : Bool}
@@ -1127,7 +1117,11 @@ lemma one_square_identity_of_isEdgeFamily (V' : Space E n s) (V : Space E n' s')
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
   · have h_map : Θ' i (y * g.val) = χ i g.val.det • Θ' i y := h_right i g y
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
-  · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := h_sum_eq Ψ Ψ' hΨ
+  · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := by
+      calc
+        _ = c⁻¹ • (c • ∑ y, Ψ' y • Θ' i y) := by
+          rw [smul_smul, inv_mul_cancel₀ hc, one_smul]
+        _ = _ := by rw [← h_sum_eq Ψ Ψ' hΨ, smul_smul, div_eq_inv_mul]
     simpa using congrArg (fun L ↦ l (L f)) h_map
 
 end New.Exchange

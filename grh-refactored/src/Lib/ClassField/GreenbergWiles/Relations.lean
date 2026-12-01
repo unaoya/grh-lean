@@ -514,14 +514,12 @@ lemma avoids_one : D.Avoids 1 :=
   ⟨m.coprime_one_right, fun v _ ↦ h_one v, fun v hv ↦ absurd hv (h_one v)⟩
 
 open Classical in
-/-- Extend a family on the cosets by zero off the subgroup of the relation setting.
-Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+/-- Extend a family on the cosets by zero off the subgroup of the relation setting. -/
 noncomputable def relationFromCoset (O : OpenNormalSubgroup Gal(Ω/K))
     (ν : Gal(Ω/K) ⧸ O.toSubgroup → CharacterModule M) : Gal(Ω/K) → CharacterModule M :=
   fun g ↦ if g ∈ D.subgroup then ν g else 0
 
-/-- The level places and the supplied split places support the constructed relation.
-Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+/-- The level places and the supplied split places support the constructed relation. -/
 noncomputable def relationSupport {ι : Type*} [Finite ι] (q : ℕ) [NeZero q]
     (v : ι → FinPlace K) : Finset (FinPlace K) :=
   ((finite_natCast_mem (K := K) q).union (Set.finite_range v)).toFinset
@@ -535,8 +533,7 @@ such that every linear form `ν` that kills the values at the `γ i` of the cocy
 `S` divide `q`, and an `m`-th root of a `q`-unit of the field of `U` that all `s.φ i` fix is fixed
 by `U`. The set `I` is the union of the inertia groups above the primes that are prime to `q` and
 not in the family. The proof rests on Artin's reciprocity law for Kummer characters of units, in
-place of the reciprocity law for local pairings.
-Rewritten from `New.RelationSetting.exists_splitPlaces_forall_exists_mem_relations`. -/
+place of the reciprocity law for local pairings. -/
 theorem exists_splitPlaces_relationFromCoset {p : ℕ} [NeZero p] (hp : D.Avoids p) :
     ∃ (q : ℕ) (_ : NeZero q) (O : OpenNormalSubgroup Gal(Ω/K))
       (_ : Fintype (Gal(Ω/K) ⧸ O.toSubgroup)) (I : Set Gal(Ω/K))

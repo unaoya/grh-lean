@@ -454,7 +454,7 @@ lemma constTerm_congr_rat (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
         w.1 (Y'.stringReversal b) (Y.stringReversal a) =
           w'.1 (Y'.stringReversal b) (Y.stringReversal a) :=
       neg_eq _ _ (by simpa [hd, gradeOf_stringReversal] using h)
-    simp +contextual [homBicharacter_eq, trace, mul_apply, formAdjoint_apply Y Y', hu, vecToMatrix,
+    simp +contextual [homBicharacter_eq, trace, mul_apply, formAdjoint_apply Y Y', hu,
       rev_eq]
   rw [integrand, integrand, phase]
 
@@ -520,7 +520,7 @@ lemma exists_equiv_constTerm_eq_theta_slice (hd : ∀ b : ι', d (Y'.stringRever
       P *ᵥ x = P *ᵥ y ↔ ∀ (b : ι') (a : ι), d b < Y.gradeOf a → x (b, a) = y (b, a) := by
     simp +contextual [P_eq, funext_iff, mulVec_diagonal, ite_eq_iff', not_lt_of_ge]
   have cls_eq (x y : ι' × ι → E) : cls x = cls y ↔ P *ᵥ x = P *ᵥ y := by
-    simp [proj_eq, cls, rat, nonnegMaps, eq_iff_sub_mem, HasDegreeGe, vecToMatrix, ← map_sub,
+    simp [proj_eq, cls, rat, nonnegMaps, eq_iff_sub_mem, HasDegreeGe, ← map_sub,
       sub_eq_zero]
   -- The frames `k` and `l` are dual, so `P l = J⁻¹ k` has a left inverse and `P l k† J = P`.
   have P_mul_l : P * D.l = J⁻¹ * D.k := by

@@ -245,8 +245,7 @@ lemma IsShortPair.invariant_span {ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ} {Ψ : (n' 
 
 end ShortPair
 
-/-- The mean-subtraction bound for the datum after the Schrödinger operator.
-Rewritten from `New.exists_norm_schrodingerOp_le_of_isShortPair`. -/
+/-- The mean-subtraction bound for the datum after the Schrödinger operator. -/
 noncomputable def schrodingerShortPairBound {S : Space E n s} {T : Space E n' s'}
     {P : Set (FinPlace E)}
     {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
@@ -260,8 +259,7 @@ Hom(S, T), and `l` a natural number. There is `C ≥ 0`, independent of `g`, `h`
 conditions of the decay estimate at `(g, h)` on rational matrices `d` for `T` and `c` for `S`, the
 functional `ℓ`, `Ψ` and reals `x`, `y`, `t`), every Fock-space vector `v` with finite moment
 `fockMoment l v` satisfies `‖ℓ (ω (g, h) (v ⊗ Ψ⊗ f₀))‖ ≤ C ‖ℓ ∘ ω (g, h)‖ |t| ^ l ‖v‖_l`, where
-`ω = pairWeil S T a b`, `Ψ⊗` is `schrodingerOp` and `v ⊗ ·` is `integrated`.
-Rewritten from `New.exists_norm_schrodingerOp_le_of_isShortPair`. -/
+`ω = pairWeil S T a b`, `Ψ⊗` is `schrodingerOp` and `v ⊗ ·` is `integrated`. -/
 lemma schrodingerShortPairBound_spec {S : Space E n s} {T : Space E n' s'}
     (a b : AutChar E) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P)
     (Ψ : (n' × n → 𝔸f E) → ℂ) [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
@@ -316,8 +314,7 @@ lemma schrodingerShortPairBound_spec {S : Space E n s} {T : Space E n' s'}
   rwa [_root_.sub_apply, h_zero, sub_zero, ← ContinuousLinearMap.comp_apply, ← hΛ] at h_bound
 
 /-- The decay bound from the short-pair constant, the norm of the integrated datum and the
-growth and height constants.
-Rewritten from `New.exists_norm_pairWeil_schrodingerOp_mul_pow_le`. -/
+growth and height constants. -/
 noncomputable def pairWeilSchrodingerDecayBound {S : Space E n s} {T : Space E n' s'}
     {P : Set (FinPlace E)}
     {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
@@ -334,8 +331,7 @@ following property: if ρ ≥ 1, H > 0, the moment
 ‖v‖_{N+A} = `fockMoment (N + A) v` = ∫(1+‖y‖)^{N+A}|v(y)| dy is finite, L = ℓ ∘ ω(g, h)
 (ω = `pairWeil S T a b`) satisfies ‖L f‖ ≤ Y ‖f‖ (ρH)^A for all f, and for H > 2 there are rational
 matrices d (n' × p), c (n × q) and reals x, y with `IsShortPair g h ℓ Ψ d c x y (Z ρ (2 / H))`, then
-‖L(v ⊗ Ψ ⊗ f₀)‖ H^N ≤ C ‖v‖_{N+A} ρ^{N+2A}, where v ⊗ Ψ ⊗ f₀ = ∫ v(y) ϱ(y)(Ψ⊗ f₀) dy.
-Rewritten from `New.exists_norm_pairWeil_schrodingerOp_mul_pow_le`. -/
+‖L(v ⊗ Ψ ⊗ f₀)‖ H^N ≤ C ‖v‖_{N+A} ρ^{N+2A}, where v ⊗ Ψ ⊗ f₀ = ∫ v(y) ϱ(y)(Ψ⊗ f₀) dy. -/
 lemma pairWeilSchrodingerDecayBound_spec {S : Space E n s} {T : Space E n' s'}
     (a b : AutChar E) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P) {Ψ : (n' × n → 𝔸f E) → ℂ}
     [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)} (hf₀ : f₀ ∈ finitePart (S.hom T)) (N A : ℕ)
@@ -393,20 +389,17 @@ lemma pairWeilSchrodingerDecayBound_spec {S : Space E n s} {T : Space E n' s'}
     _ = C' * |Y| * 2 ^ (N + A) * m * ρ ^ (N + 2 * A) := by
       simp [mul_pow, div_pow, pow_add, two_mul, field]
 
-/-- The height exponent in target decay at order `N`.
-Rewritten from `New.pairTheta_decay_of_onto`. -/
+/-- The height exponent in target decay at order `N`. -/
 noncomputable def pairThetaTargetDecayHeightExponent (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (N : ℕ) : ℕ :=
   N + 2 * (pairThetaKer S T a b).growthExponent
 
-/-- The Fock moment needed in target decay at order `N`.
-Rewritten from `New.pairTheta_decay_of_onto`. -/
+/-- The Fock moment needed in target decay at order `N`. -/
 noncomputable def pairThetaTargetDecayMoment (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (N : ℕ) : ℕ :=
   N + (pairThetaKer S T a b).growthExponent
 
-/-- The target decay coefficient for the vacuum at the untreated places.
-Rewritten from `New.pairTheta_decay_of_onto`. -/
+/-- The target decay coefficient for the vacuum at the untreated places. -/
 noncomputable def pairThetaTargetDecayBound (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (P : Set (FinPlace E)) (Ψ : (n' × n → 𝔸f E) → ℂ)
     [IsSchwartzBruhat P Ψ] (N : ℕ) : ℝ :=
@@ -419,8 +412,7 @@ set `P` of finite places disjoint from its conjugate. Suppose that every map `y`
 a right inverse after the ring map `φ` to a nonzero ring (for evaluation at a place `w`: `y` is
 surjective at `w`). Then the theta kernel of `v ⊗ Ψ ⊗ vac` at `(g, k)`, times the `N`-th power of
 the height of `k`, is at most a constant times a moment of `v` (`fockMoment`) times a power of the
-height of `g`.
-Rewritten from `New.pairTheta_decay_of_onto`. -/
+height of `g`. -/
 lemma pairThetaTargetDecay_spec (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
     (φ : 𝔸f E →+* R) {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P)
     {Ψ : (n' × n → 𝔸f E) → ℂ} (hΨ : IsSchwartzBruhat P Ψ)
@@ -624,8 +616,7 @@ lemma pairTheta_modDatum_decay (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueR
     𝔪.isConjDisjoint_places (𝔪.isSchwartzBruhat_liftFn (Ψ ∘ vecToMatrix)) h_inj M
   exact ⟨B, N, C, fun v h g hv ↦ h_decay v g h hv⟩
 
-/-- The target decay coefficient of a datum given modulo the ideal.
-Rewritten from `New.pairTheta_modDatum_decay_of_rightInv`. -/
+/-- The target decay coefficient of a datum given modulo the ideal. -/
 noncomputable def modDatumTargetDecayBound (a b : AutChar E)
     (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (M : ℕ) : ℝ :=
   letI := 𝔪.isSchwartzBruhat_liftFn (Ψ ∘ vecToMatrix)
@@ -638,8 +629,7 @@ left inverse), with some place dividing `𝔪`. Let `K` be the theta kernel `pai
 `Ψ` at the places dividing `𝔪`, and the vacuum at the other finite places. For each exponent `M`
 there are `B`, `N`, `C`, independent of `v`, `g`, `h`, such that for every `v` with finite moment
 `fockMoment N v` = ∫ (1 + ‖y‖)^N |v(y)| dy, we have
-`‖K (g, h)‖ T.height h ^ M ≤ C (fockMoment N v) S.height g ^ B`.
-Rewritten from `New.pairTheta_modDatum_decay_of_rightInv`. -/
+`‖K (g, h)‖ T.height h ^ M ≤ C (fockMoment N v) S.height g ^ B`. -/
 lemma modDatumTargetDecay_spec (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueRing → ℂ}
     (h_ne : Nonempty 𝔪.places) (hΨ : Ψ.support ⊆ {y : Matrix n' n 𝔪.ResidueRing | HasLeftInv yᵀ})
     (M : ℕ) :

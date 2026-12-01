@@ -78,6 +78,12 @@ abbrev frobGenericMatrix (s : ZMod N) (d : ℕ) :
 def parityCofactor (s : ZMod N) (M : Matrix (Fin k) (Fin k) R) : Matrix (Fin k) (Fin k) R :=
   if T.isEven s then M else M.adjugateᵀ
 
+omit [NeZero N] in
+/-- Both parity conventions send the identity matrix to itself. -/
+@[simp]
+lemma parityCofactor_one (s : ZMod N) : T.parityCofactor s (1 : Matrix (Fin k) (Fin k) R) = 1 := by
+  simp [parityCofactor]
+
 /-- The matrix of the letter `s` in `substitutionOperator`. Its row `b` is row `b` of
 `T.parityCofactor s` of the product `ψ s (m - 1) * ⋯ * ψ s 0`, where `m = ℓ + 1` if the variable
 `(b, s)` is deep (`T.deepIndicator r (b, s) = 1`) and `m = ℓ` if not. -/
@@ -100,6 +106,18 @@ def letterConj (h : GL (Fin k) W) (s : ZMod N) :
   toFun M := h.val.map (T.embedding s) * M * h⁻¹.val.map (T.embedding s)
   map_one' := by simp
   map_mul' := by simp [mul_assoc, ← (h.val⁻¹.map _).mul_assoc]
+
+omit [NeZero N] in
+/-- The value of the conjugation is the product `ι_s(h) * M * ι_s(h⁻¹)`. -/
+lemma letterConj_apply (h : GL (Fin k) W) (s : ZMod N) (M : Matrix (Fin k) (Fin k) O) :
+    T.letterConj h s M = h.val.map (T.embedding s) * M * h⁻¹.val.map (T.embedding s) := rfl
+
+omit [NeZero N] in
+/-- Conjugation by the identity fixes `M`. -/
+@[simp]
+lemma letterConj_one_apply (s : ZMod N) (M : Matrix (Fin k) (Fin k) O) :
+    T.letterConj (1 : GL (Fin k) W) s M = M := by
+  simp [letterConj_apply]
 
 /-- The integer vector `ρ = e_{a'} - e_a`: its entry at `a'` is `1`, at `a` it is `-1`, and the
 other entries are `0` (for `a ≠ a'`). For `a' = a + 1` it is minus the simple root
@@ -127,6 +145,26 @@ def copyWeight (ℓ : ℕ) (a a' : Fin k) (i : ZMod N) (ν : ZMod N × Fin k × 
 `New.FrobeniusCycle.indexWeight` times `P ^ m / q`. -/
 def scaledIndexWeight (ℓ : ℕ) (a a' : Fin k) (m : ℕ) (b : Fin k) : ℝ :=
   T.indexWeight ℓ a a' b * (T.P ^ m / T.q)
+
+omit [NeZero N] in
+/-- Increasing the exponent by `d` multiplies the weight by `P ^ d`. -/
+lemma scaledIndexWeight_add (ℓ : ℕ) (a a' : Fin k) (d m : ℕ) (b : Fin k) :
+    T.scaledIndexWeight ℓ a a' (d + m) b = T.P ^ d * T.scaledIndexWeight ℓ a a' m b := by
+  simp only [scaledIndexWeight, pow_add]
+  ring
+
+/-- At exponent `N`, the scale factor `P ^ N / q` is one. -/
+@[simp]
+lemma scaledIndexWeight_period (ℓ : ℕ) (a a' b : Fin k) :
+    T.scaledIndexWeight ℓ a a' N b = T.indexWeight ℓ a a' b := by
+  rw [scaledIndexWeight, ← cast_pow T.P N, div_self (zero_lt_one.trans T.one_lt_q).ne', mul_one]
+
+omit [NeZero N] in
+/-- The scaled index weights sum to zero because the two coordinate masses of a root cancel. -/
+@[simp]
+lemma sum_scaledIndexWeight (ℓ : ℕ) (a a' : Fin k) (m : ℕ) :
+    ∑ b : Fin k, T.scaledIndexWeight ℓ a a' m b = 0 := by
+  simp [scaledIndexWeight, indexWeight, rootVector, ← Finset.sum_mul, ← Finset.sum_div]
 
 /-- The weight at the copy `i` of the entry `(b, c)` of the generic matrix of the copy `j`: the
 weight of the row `b` if `j = i`, and else the difference of the scaled index weights of `b` and `c`
@@ -161,7 +199,7 @@ lemma letterMatrix_mul_parityCofactor_letterConj_mul (M : Matrix (Fin k) (Fin k)
   let A : Matrix (Fin k) (Fin k) O := h.val.map (T.embedding s)
   let B : Matrix (Fin k) (Fin k) O := h⁻¹.val.map (T.embedding s)
   have hAB : A * B = 1 := by simp [A, B, ← Matrix.map_mul]
-  rw [show T.letterConj h s M = A * M * B from rfl, parityCofactor, parityCofactor,
+  rw [letterConj_apply, parityCofactor, parityCofactor,
     letterMatrix_apply, letterMatrix_apply, inv_inv]
   split_ifs
   · calc B * (A * M * B) * A = B * A * M * (B * A) := by simp only [mul_assoc]
@@ -183,10 +221,13 @@ lemma letterMatrix_inv_apply_eq_zero (h_levi : h ∈ levi W (twoBlock k r)) {b x
     (h_depth : T.deepIndicator r (b, s) ≠ T.deepIndicator r (x, s)) :
     T.letterMatrix s h⁻¹ b x = 0 := by
   have h_ne : twoBlock k r b ≠ twoBlock k r x := by grind [deepIndicator, twoBlock]
-  rw [letterMatrix_apply]
-  split_ifs
-  · rw [map_apply, show h⁻¹.val b x = 0 from inv_mem h_levi b x h_ne, map_zero]
-  · simp [show h.val x b = 0 from h_levi x b h_ne.symm]
+  cases hs : T.isEven s with
+  | false =>
+    rw [T.letterMatrix_entry_of_not_isEven (s := s) (g := h⁻¹) hs b x, inv_inv,
+      h_levi x b h_ne.symm, map_zero]
+  | true =>
+    rw [T.letterMatrix_entry_of_isEven (s := s) (g := h⁻¹) hs b x,
+      inv_mem h_levi b x h_ne, map_zero]
 
 end
 
@@ -255,7 +296,7 @@ lemma substitutionOperator_one :
       1 := by
   have h_letter (s : ZMod N) :
       T.substitutionLetterMatrix (k := k) (R := R) r ℓ (fun _ _ ↦ 1) s = 1 :=
-    Matrix.ext fun b c ↦ by simp [substitutionLetterMatrix, parityCofactor]
+    Matrix.ext fun b c ↦ by simp [substitutionLetterMatrix]
   simp [substitutionOperator, h_letter]
 
 end
@@ -515,7 +556,7 @@ def conjFrobGenericMatrix (h : GL (Fin k) W) (s : ZMod N) (d : ℕ) :
 lemma conjFrobGenericMatrix_one :
     T.conjFrobGenericMatrix (1 : GL (Fin k) W) = T.frobGenericMatrix := by
   ext s d b c : 4
-  simp [conjFrobGenericMatrix, letterConj]
+  simp [conjFrobGenericMatrix]
 
 /-- A polynomial over `O` has level `t` (lies in `gaussFiltration (adicFiltration w) ω t`) if its
 coefficient at each monomial `μ` is divisible by `w ^ ⌈t - weight ω μ⌉₊`. If all entries of `Y` have
@@ -530,7 +571,7 @@ lemma letterConj_mem_gaussFiltration {σ : Type} {w : O} {ω : σ → ℝ} {t : 
   have h_entry : (T.map C).letterConj h s Y b c =
       ∑ j : Fin k, ∑ i : Fin k,
         C (T.embedding s (h.val b i)) * Y i j * C (T.embedding s (h⁻¹.val j c)) := by
-    simp [letterConj, map, Matrix.mul_apply, Finset.sum_mul]
+    simp [letterConj_apply, Matrix.mul_apply, Finset.sum_mul]
   rw [h_entry]
   exact sum_mem fun j _ ↦ sum_mem fun i _ ↦ by
     simpa using mul_mem_graded (mul_mem_graded (hC _) (hY i j)) (hC _)
@@ -628,21 +669,15 @@ lemma abs_scaledIndexWeight_sub_scaledIndexWeight_sub_entryWeight_le (hd : d ≤
     |T.scaledIndexWeight ℓ a a' (d + 1 + (s - (d + 1 : ℕ) - i).val) b -
         T.scaledIndexWeight ℓ a a' (d + (s - d - i).val) c -
       T.P ^ d * T.entryWeight ℓ a a' i (s - d, b, c)| ≤ 1 / T.P ^ ℓ := by
-  have h_shift (m : ℕ) (b : Fin k) :
-      T.scaledIndexWeight ℓ a a' (d + m) b = T.P ^ d * T.scaledIndexWeight ℓ a a' m b := by
-    unfold scaledIndexWeight
-    ring
   have h_succ : d + 1 + (s - (d + 1 : ℕ) - i).val =
       d + if s - d = i then N else (s - d - i).val := by
     rw [add_assoc, cast_succ, ← sub_sub, one_add_val_sub_one_sub]
   rw [h_succ, entryWeight]
   split_ifs with h_copy
   · -- Only the scaled index weight of `c` is left.
-    have h_full : T.scaledIndexWeight ℓ a a' N b = T.indexWeight ℓ a a' b := by
-      rw [scaledIndexWeight, ← cast_pow T.P N, div_self (zero_lt_one.trans T.one_lt_q).ne', mul_one]
-    simpa [h_copy, h_shift, h_full] using T.abs_scaledIndexWeight_le hd c
+    simpa [h_copy, T.scaledIndexWeight_add] using T.abs_scaledIndexWeight_le hd c
   · -- The difference of the scaled index weights is exactly the weight of the entry.
-    simp [h_shift, mul_sub]
+    simp [T.scaledIndexWeight_add, mul_sub]
 
 end
 
@@ -682,8 +717,7 @@ lemma substitutionOperator_conj_mem_gaussFiltration (ha : (a : ℕ) + 1 = (a' : 
   have hα_zero (s : ZMod N) (b : Fin k) : |α s 0 b| ≤ u :=
     h_scale (T.abs_scaledIndexWeight_le (by simpa using (ZMod.val_lt _).le) b)
   have hα_sum (s : ZMod N) (d : ℕ) : ∑ b : Fin k, α s d b = 0 := by
-    simp [α, scaledIndexWeight, indexWeight, rootVector, ← Finset.mul_sum, ← Finset.sum_mul,
-      ← Finset.sum_div]
+    simp [α, ← Finset.mul_sum]
   have h_last (b : Fin k) (s : ZMod N) :
       ((ε * (1 - 1 / T.q)) • T.defectWeight (i + ℓ) a a') (b, s) =
         (if T.isEven s then 1 else -1) * α s (ℓ + T.deepIndicator a' (b, s)) b := by
@@ -702,7 +736,9 @@ lemma substitutionOperator_conj_mem_gaussFiltration (ha : (a : ℕ) + 1 = (a' : 
       T.conjFrobGenericMatrix h s d b c ∈
         gaussFiltration (adicFiltration T.sqrtPrime) ω (α s (d + 1) b - α s d c - u) :=
     antitone (h_step s d hd b c) (T.conjFrobGenericMatrix_mem_gaussFiltration (h_small hd) b c)
-  rw [show (N * n * k * (ℓ + 2) / (2 * T.P ^ ℓ) : ℝ) = N * n * k * (ℓ + 2) * u by ring]
+  have h_normalize : (N * n * k * (ℓ + 2) / (2 * T.P ^ ℓ) : ℝ) = N * n * k * (ℓ + 2) * u := by
+    ring
+  rw [h_normalize]
   exact T.substitutionOperator_mem _ α _ u hα_zero hα_sum h_last h_factor (by positivity)
 
 /-- If `2 n ≤ T.q`, the defect `Δ` at the letter `i` along the root `(a, a')` of a monomial `β` of

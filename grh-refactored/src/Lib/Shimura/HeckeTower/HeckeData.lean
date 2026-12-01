@@ -3,7 +3,7 @@ module
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
 public import Lib.Shimura.Uniformisation.AdelicFrames
 public import Lib.Weil.Unramified.HeckeGL
-public import Lib.Adelic.Unitary.MatrixConstructions
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.Adelic.Hecke.Basic
 public import Lib.ClassField.Places.CMExtensions
 public import Lib.Adelic.Hecke.SpanProducts

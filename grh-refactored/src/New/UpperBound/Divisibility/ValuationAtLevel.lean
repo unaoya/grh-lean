@@ -460,7 +460,7 @@ noncomputable def gluedDoubleLiftChainFactor : ℂ :=
 lemma gluedDoubleLiftChainFactor_spec :
     let c := D.gluedDoubleLiftChainFactor ϑ
     ‖ιₚ c‖ ≤ D.N ^ (D.m * D.f * D.b) ∧
-    ∀ (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm), φ ∈ D.ramifiedSourceForms →
+    ∀ (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm), φ ∈ D.RamifiedSourceForm →
       doubleLiftChain (D.liftKernel ϑ)
           (D.gluedDoubleLiftDatum fun j : ℕ ↦ Space.vacuumProjFinPart (homX j) D.piNPlaces (v j))
             (D.ϱ + 1) φ =
@@ -486,7 +486,7 @@ lemma gluedDoubleLiftChainFactor_spec :
   · rw [doubleLiftChain, funext (D.liftInPairs_gluedDoubleLiftDatum ϑ v)]
     -- The direct lifts are the lifts `D.liftAtN ϑ j (v j) directDatum` by definition.
     exact compUpTo_gluedLift_eq_smul D.formRepAtN (fun j ↦ D.liftLaw_liftAtN ϑ j (v j))
-      (D.mem_ramified_of_mem_ramifiedSourceForms h_ram) (D.ϱ + 1)
+      (D.mem_ramified_of_mem_ramifiedSourceForm h_ram) (D.ϱ + 1)
 
 end ChainAtLevel
 
@@ -559,14 +559,14 @@ function on the tuples of finite adelic matrices by which the integral vacua of 
 `Hom (X_j, X_{j+1})` are translated, supported on admissible tuples that vanish at the places prime
 to `M q`, with values integral away from `q` (and bounded in size if `ϑ.Q` is empty), whose glued
 tensor is fixed by the levels of `X_0, …, X_{m-1}`. Let `φ` be a ramified source form on `X_0` in
-`upIntegralForms`: `Up ^ (m / 2) φ`, for the operator `Up = upOperator`, is a source form with
+`UpIntegralForm`: `Up ^ (m / 2) φ`, for the operator `Up = upOperator`, is a source form with
 values integral for the lattice `L_0`. The composite lift of `φ` is the chain of double lifts by the
 glued tensor of `Ψ`, restricted from `X_m` to `Y_m`. Then at every point `g` its value, moved by
 `g⁻¹`, has coordinates of `N`-adic absolute value at most `N ^ (2 m f b)`.
 Rewritten using `gluedDoubleLiftChainFactor`. -/
 lemma gaugeLe_compositeLift_at_N {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ)
-    {φ : D.SourceForm} (hφ_ramified : φ ∈ D.ramifiedSourceForms)
-    (hφ_integral : φ.val ∈ D.upIntegralForms) :
+    {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
+    (hφ_integral : φ.val ∈ D.UpIntegralForm) :
     GaugeLe (p := D.N) 1 (D.N ^ (2 * D.m * D.f * D.b)) (compositeLift ϑ Ψ φ) := by
   let ψ₀ : D.FormX 0 := (upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ
   obtain ⟨h_source, h_integral⟩ : ψ₀ ∈ D.SourceForm ∧ GaugeLe (D.diagPointN 0) 1 ψ₀ := hφ_integral

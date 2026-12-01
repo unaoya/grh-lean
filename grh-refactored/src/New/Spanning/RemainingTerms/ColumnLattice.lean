@@ -183,15 +183,13 @@ lemma span_columnLattice {E : Type} [Field E] [CMType E] {𝔰 : Shape} {ι : Ty
   rw [← Submodule.dense_iff_topologicalClosure_eq_top.1 h_dense,
     (Submodule.closed_of_finiteDimensional _).submodule_topologicalClosure_eq]
 
-/-- The integer part of the real sum of the chosen embeddings of `x`.
-Rewritten from `New.Filling.exists_int_eq_sum_re`. -/
+/-- The integer part of the real sum of the chosen embeddings of `x`. -/
 noncomputable def intSumEmbeddingRe {E : Type} [Field E] [CMType E] (x : E) : ℤ :=
   ⌊∑ v : InfinitePlace E, (Φ v x).re⌋
 
 /-- Let the CM field `E` contain a primitive root of unity of order `5040`, hence a square root of
 `-1`. For an algebraic integer `x` of `E`, the sum over the infinite places `v` of the real parts of
-the images `Φ v x` under the chosen embeddings, which is half the trace of `x`, is an integer.
-Rewritten from `New.Filling.exists_int_eq_sum_re`. -/
+the images `Φ v x` under the chosen embeddings, which is half the trace of `x`, is an integer. -/
 lemma intSumEmbeddingRe_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {x : E}
     (hx : IsIntegral ℤ x) :
     ∑ v : InfinitePlace E, (Φ v x).re = intSumEmbeddingRe x := by
@@ -271,8 +269,7 @@ noncomputable def columnLatticeIntegralBasis {E : Type} [Field E] [CMType E] {�
   (Module.Free.chooseBasis ℤ L).reindex <| equivOfCardEq <| by
     rw [← finrank_eq_card_chooseBasisIndex, ZLattice.rank ℝ L, finrank_eq_card_basis e]
 
-/-- The fundamental domain in the coordinates of an integral basis of the column lattice.
-Rewritten from `New.Filling.exists_isAddFundamentalDomain_columnLattice`. -/
+/-- The fundamental domain in the coordinates of an integral basis of the column lattice. -/
 noncomputable def columnLatticeDomain {E : Type} [Field E] [CMType E] {𝔰 : Shape}
     (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
     [HasPrimitiveRoot5040 E] [S.IsAdmissible] : Set (InfinitePlace E → ι → 𝔰.κ → ℂ) :=

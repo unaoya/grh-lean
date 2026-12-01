@@ -1,6 +1,6 @@
 module
 
-public import Lib.Shimura.CongruenceRelation.KernelReduction
+public import Lib.Shimura.TorsionReduction.KernelReduction
 public import Lib.Shimura.IntegralModel.UniversalFamily
 
 /-!

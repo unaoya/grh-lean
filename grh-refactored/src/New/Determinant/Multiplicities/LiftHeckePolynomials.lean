@@ -27,7 +27,7 @@ off the chosen places and those of the twist, the lift `D.singleLift ϑ j y` is 
 polynomial is the q-Pochhammer polynomial of rank `t` times the rank `r` polynomial of the
 eigenvalues `p (w, ·)`, both at rescaled variables. -/
 theorem hasLiftHeckePolynomial_singleLift (ϑ : D.TameChar) {j : D.LiftIndex}
-    {p : FinPlace D.E × ℕ → ℂ} {y : D.principalForms (D.spaceW j)}
+    {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm (D.spaceW j)}
     (hy : y ∈ D.eigenPart (D.spaceW j) p) :
     (D.descentPair ϑ j).HasLiftHeckePolynomial (D.singleLift ϑ j y) fun (w : FinPlace D.E) (i : ℕ) ↦
       p (w, i) := by
@@ -46,11 +46,11 @@ of `w` and `α` is the Frobenius value at `w` of the character `(D.descentPair �
 character of the pair on the side of `W_j`. -/
 theorem heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero (ϑ : D.TameChar) {j : D.LiftIndex}
     {w : FinPlace D.E} (hw : star w ≠ w) (hw_off : w ∉ (D.descentPair ϑ j).places.conjClosure)
-    (y : D.principalForms (D.spaceW j)) :
+    (y : D.PrincipalForm (D.spaceW j)) :
     (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w)
       (D.singleLift ϑ j y) = 0 := by
   -- The forms with an eigensystem span, and the lift of such a form is killed.
-  let heckeCompLift : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
+  let heckeCompLift : D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
     (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w) ∘ₗ
       D.singleLift ϑ j
   have h_eigen (p : FinPlace D.E × ℕ → ℂ) :

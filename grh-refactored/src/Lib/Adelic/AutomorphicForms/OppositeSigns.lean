@@ -21,8 +21,7 @@ attribute [mk_iff] IsForm IsAutomorphic
 
 /-- If `G.neg` takes `W.Γ` onto `S.Γ`, then `F ∘ G.neg` is a form of type `typeKernel l s`
 on `W` exactly when `F` is a form of type `typeKernel l (-s)` on `S`. The quotient integrals
-`∫ F ∂S.quotMeasure` and `∫ (F ∘ G.neg) ∂W.quotMeasure` agree.
-Rewritten from `New.Exchange.isForm_neg_iff_and_integral_neg`. -/
+`∫ F ∂S.quotMeasure` and `∫ (F ∘ G.neg) ∂W.quotMeasure` agree. -/
 lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
     (hΓ : ∀ g : G E s, G.neg g ∈ S.Γ ↔ g ∈ W.Γ) :
     (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ),

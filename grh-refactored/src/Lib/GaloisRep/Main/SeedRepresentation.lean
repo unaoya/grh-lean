@@ -4,10 +4,10 @@ public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.GaloisRep.Main.KillingPolynomials
 public import Lib.GaloisRep.Main.CuspidalTypes
-public import Lib.Shimura.Eigenspace
+public import Lib.Shimura.HeckeEigenspaces.Eigenspace
 public import Lib.Shimura.IntegralModel.PELDataExistence
 public import Lib.Shimura.IntegralModel.TowerExistence
-public import Lib.Shimura.GoodReduction.UniversalFamily
+public import Lib.Shimura.IntegralModel.UniversalFamilyExistence
 public import Lib.Shimura.Transfer.WeightOccurs
 public import Lib.GaloisRep.QuadraticDescent.QuadraticStep
 
@@ -30,7 +30,7 @@ Notions from other files:
 * `New.jumps κ N σ`: the multiset {j − 1 − λ_j} if σ is in the CM type, else {λ_j + N − j},
   1 ≤ j ≤ N, with λ the highest weight of κ at the place v of σ: λ_j = `κ.2 v` + Σ_{j ≤ h < N}
   `κ.1 v h`.
-* `New.Variety.definiteForms 𝔑 ξ`: the functions `φ` on `GL n (𝔸f E)` with `φ (y x) = ξ y (φ x)` for
+* `New.Variety.DefiniteForm 𝔑 ξ`: the functions `φ` on `GL n (𝔸f E)` with `φ (y x) = ξ y (φ x)` for
   rational `y`, zero off the definite frames, and right invariant under the level `levelGU n 𝔑`.
 * `New.Variety.IsSafe 𝔑 w`: the place of `QuadField d` below `w` satisfies `IsSplitPrimeToDisc`, and
   `𝔑` lies neither in `w` nor in any place above the conjugate of that place.
@@ -164,7 +164,7 @@ lemma New.GaloisRep.exists_frame_extension {E : Type} [Field E] [CMBase E] {n W 
 
 /-- Let `f ≠ 0` on `Gf E n` take values in a finite-dimensional `W`, let rational unitary matrices
 act on `f` through `ξ`, let `f` be invariant at the neat level `𝔑`, and let some split place `w₀`
-have `𝔑 ∉ star w₀`. Then some nonzero `ψ` in `definiteForms 𝔑 ξ` exists. This means `ψ` is left
+have `𝔑 ∉ star w₀`. Then some nonzero `ψ` in `DefiniteForm 𝔑 ξ` exists. This means `ψ` is left
 `ξ`-equivariant under `GL n E`, zero off the definite frames, and right `levelGU n 𝔑`-invariant. It
 has a central character `ω` (the finite ideles of `QuadField d` act through `centralScalar` by `ω`),
 and at each split `w` with `𝔑 ∉ star w`, its translates are the images of those of `f` under one
@@ -176,7 +176,7 @@ lemma New.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d 
     (h_rat : ∀ y ∈ U (1 : Matrix n n E), ∃ c : Gf E n,
       (∀ u : Gf E n, f (c * u) = ξ y (f u)) ∧ invTransposeGL c.val = toFinGL y)
     (h_level : ∀ u : Gf E n, invTransposeGL u.val ∈ levelGU n 𝔑 → u ∈ rightStabilizer f) :
-    ∃ ψ ∈ Variety.definiteForms 𝔑 ξ,
+    ∃ ψ ∈ Variety.DefiniteForm 𝔑 ξ,
       ψ ≠ 0 ∧
       (∃ ω : (𝔸f (QuadField d))ˣ →* ℂ, ∀ x : (𝔸f (QuadField d))ˣ,
         rightRegular ℂ (GL n (𝔸f E)) W (centralScalar x) ψ = ω x • ψ) ∧
@@ -199,7 +199,7 @@ lemma New.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d 
     have h_x : φ x = L w₀ hw₀ x f := by simpa using hL_one w₀ hw₀ x 1
     simpa [h_x] using hL w₀ hw₀ x y 1
   -- The central translates of `φ` span a nonzero subspace of the finite-dimensional space of forms.
-  have h_le : cyclicSpan ρ φ ≤ Variety.definiteForms 𝔑 ξ := by
+  have h_le : cyclicSpan ρ φ ≤ Variety.DefiniteForm 𝔑 ξ := by
     -- Each central translate `ρ x φ` is equivariant, vanishes off the definite frames and is
     -- invariant under the level.
     refine Submodule.span_le.mpr (Set.range_subset_iff.mpr fun x ↦ ⟨⟨?_, ?_⟩, ?_⟩)
@@ -208,7 +208,7 @@ lemma New.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d 
     · refine fun z hz ↦ hφ_zero _ fun h_frame ↦ hz ?_
       simpa [s, ratConj] using h_frame.mul 1 (inv_mem (centralScalar_mem_GU x).left)
     · simp +contextual [ρ, funext_iff, h_central, ← mul_assoc, hφ_level]
-  have : Module.Finite ℂ (Variety.definiteForms 𝔑 ξ) := finite_definiteForms ξ h_neat
+  have : Module.Finite ℂ (Variety.DefiniteForm 𝔑 ξ) := finite_definiteForm ξ h_neat
   have : Module.Finite ℂ (cyclicSpan ρ φ) := .of_fg (.of_le .of_finite h_le)
   have hφ_ne : φ ≠ 0 := fun h_zero ↦ hf (funext fun g ↦ by simp [← hφ g, h_zero])
   have h_ne : ¬cyclicSpan ρ φ ≤ ⊥ := fun h_bot ↦ hφ_ne (h_bot self_mem_cyclicSpan)
@@ -384,7 +384,7 @@ lemma New.GaloisRep.disjoint_iInf_primeCompl_iff {E : Type} [Field E] [NumberFie
     exact h_disj hy_notMem ((hy w).mpr rfl)
   · exact fun hG_w z hz ↦ hz w hG_w
 
-/-- Let `ψ ≠ 0` lie in `definiteForms 𝔑 ξ`, with `𝔑 ≠ 0`, and let the ideles `x` of `QuadField d`
+/-- Let `ψ ≠ 0` lie in `DefiniteForm 𝔑 ξ`, with `𝔑 ≠ 0`, and let the ideles `x` of `QuadField d`
 act on `ψ` through the central scalars by `ω x` (`hψ_cen`). Let the scalar matrix of `x̄`, for `x`
 in `(QuadField d)ˣ`, act in `ξ` by `∏ s, s x ^ (-A s)` (`hξ_centre`). Then `(ω, A)` is an algebraic
 Hecke character of `QuadField d` (a member of `algHeckeChars`), and its base change to `E` is
@@ -393,7 +393,7 @@ lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type
     [CMBase E]
     [EmbeddedNumberField E] {d : ℕ} [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n]
     [Nonempty n] [AddCommGroup W] [Module ℂ W] {ξ : Representation ℂ (GL n E) W} {𝔑 : 𝓞 E}
-    (h𝔑 : 𝔑 ≠ 0) {ψ : GL n (𝔸f E) → W} (hψ_mem : ψ ∈ Variety.definiteForms 𝔑 ξ) (hψ_ne : ψ ≠ 0)
+    (h𝔑 : 𝔑 ≠ 0) {ψ : GL n (𝔸f E) → W} (hψ_mem : ψ ∈ Variety.DefiniteForm 𝔑 ξ) (hψ_ne : ψ ≠ 0)
     {ω : (𝔸f (QuadField d))ˣ →* ℂ}
     (hψ_cen : ∀ x : (𝔸f (QuadField d))ˣ,
       rightRegular ℂ (GL n (𝔸f E)) W (centralScalar x) ψ = ω x • ψ)
@@ -475,7 +475,7 @@ weight `κ` on the unitary group, and let `ξ y` be the action of `ȳ` in weight
 `embFin (entryConj y)`, whose inverse transpose is `toFinGL y`. -/
 private lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field E] [CMType E]
     {a : ℕ} {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
-    (hf : f ∈ (stdSpace E (Fin a)).forms κ)
+    (hf : f ∈ (stdSpace E (Fin a)).AlgebraicForm κ)
     {ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)}
     (hξ : ∀ y : U (1 : Matrix (Fin a) (Fin a) E),
       (stdSpace E (Fin a)).weightRep κ.1 κ.2 (entryConj y) = ξ y.val)
@@ -647,7 +647,7 @@ private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [
     [EmbeddedNumberField E] [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n]
     [AddCommGroup W] [Module ℂ W] {𝔑 : 𝓞 E} {f : Gf E n → W}
     {ξ : Representation ℂ (GL n E) W} {ψ : GL n (𝔸f E) → W}
-    (hψ_mem : ψ ∈ Variety.definiteForms 𝔑 ξ) {ω : (𝔸f (QuadField d))ˣ →* ℂ}
+    (hψ_mem : ψ ∈ Variety.DefiniteForm 𝔑 ξ) {ω : (𝔸f (QuadField d))ˣ →* ℂ}
     (hψ_cen : ∀ x : (𝔸f (QuadField d))ˣ,
       rightRegular ℂ (GL n (𝔸f E)) W (centralScalar x) ψ = ω x • ψ)
     (L : (w : SplitFinPlace E) → 𝔑 ∉ (star w.val).asIdeal → (Gf E n → W) →ₗ[ℂ] GL n (𝔸f E) → W)
@@ -689,7 +689,7 @@ private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ :
     {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
     (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+    (hf : f ∈ (stdSpace E (Fin a)).AlgebraicForm κ) {S : Finset (FinPlace E)}
     {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
     (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
     {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
@@ -829,7 +829,7 @@ lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : �
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E]
     (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+    (hf : f ∈ (stdSpace E (Fin a)).AlgebraicForm κ) {S : Finset (FinPlace E)}
     {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
     (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
     {χ : localCongruence (Fin a) w₀ 0 →* ℂ}

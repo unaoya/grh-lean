@@ -66,8 +66,7 @@ def FloorMassLe (c : T.G → ℝ≥0∞) : Prop :=
 the measure on G that represents the quotient (U ∩ G^(j)) ∖ G^(j), where U = `besselU`. -/
 def partialCorrelation : ℂ := ∫ x : T.G, k (x * g) (x * y) ∂F.quotientMeasureFrom j
 
-/-- The least uniform bound on absolute integrals of `k` at floor `l`.
-Rewritten from `New.Floors.PlaceData.IsPairingKernel.exists_lintegral_le`. -/
+/-- The least uniform bound on absolute integrals of `k` at floor `l`. -/
 def pairingIntegralBound (l : ℕ) : ℝ≥0∞ :=
   ⨆ g : T.G, ⨆ y : T.G, ∫⁻ x : T.G, ‖k (x * g) (x * y)‖ₑ ∂F.quotientMeasureFrom l
 
@@ -91,8 +90,7 @@ structure IsPairingKernel : Prop where
         F.partialCorrelation (l + 1) k g y
   /-- The element w commutes with G^(j). -/
   conj_eq_self : ∀ s ∈ floorGroup j, w * s * w⁻¹ = s
-  /-- The supremum of the absolute integrals over both arguments is finite.
-  Rewritten from `New.Floors.PlaceData.IsPairingKernel.exists_lintegral_le`. -/
+  /-- The supremum of the absolute integrals over both arguments is finite. -/
   pairingIntegralBound_lt_top (l : ℕ) : F.pairingIntegralBound k l < ∞
   /-- If the correlation of g and y from floor l on is not zero, then g is near at l. -/
   isNear_of_partialCorrelation_ne_zero : ∀ {l : ℕ} {g y : T.G},
@@ -159,11 +157,10 @@ structure Gauge extends Size T where
   /-- For a close pair (ω₁, ω₂), the vectors ω₁ and (ω₁ - ω₂) / M have size 1. -/
   mem_vecsOfSize_of_mem_closePairs ⦃ω₁ ω₂ : 𝔰.BesselIndex → A⦄ : (ω₁, ω₂) ∈ F.closePairs →
     ω₁ ∈ toSize.vecsOfSize 1 ∧ F.levelUnit⁻¹.val • (ω₁ - ω₂) ∈ toSize.vecsOfSize 1
-  /-- The unit used to scale two vectors into a close pair.
-  Rewritten from `New.Floors.Gauge.exists_unit_smul_mem_closePairs`. -/
+  /-- The unit used to scale two vectors into a close pair. -/
   closePairUnit : ℕ → Aˣ
   /-- If 1 / M has size 1, the multiplier puts vectors of size i into a close pair and its inverse
-  has size i + 2. Rewritten from `New.Floors.Gauge.exists_unit_smul_mem_closePairs`. -/
+  has size i + 2. -/
   closePairUnit_spec (i : ℕ) : F.levelUnit⁻¹.val ∈ ofSize 1 →
     (closePairUnit i)⁻¹.val ∈ ofSize (i + 2) ∧
       ∀ ω₁ ∈ toSize.vecsOfSize i, ∀ ω₂ ∈ toSize.vecsOfSize i,

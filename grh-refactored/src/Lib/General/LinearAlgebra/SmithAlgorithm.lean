@@ -12,8 +12,7 @@ open Matrix Matrix.GeneralLinearGroup Submodule
 
 variable {A n : Type*} [CommRing A] {R : Subring A} [Fintype n] [DecidableEq n]
 
-/-- Left and right integral transformations and a matrix of coefficients of their pivot.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- Left and right integral transformations and a matrix of coefficients of their pivot. -/
 structure SmithPivot (n : Type*) (R : Type*) [CommRing R] [Fintype n] [DecidableEq n] where
   /-- The left transformation. -/
   left : GL n R
@@ -27,8 +26,7 @@ def SmithPivot.transform (q : SmithPivot n R) (y : Matrix n n A) : Matrix n n A 
   (q.left.map R.subtype).val * y * (q.right.map R.subtype).val
 
 /-- Combine two invertible matrices componentwise using an idempotent switch. Both the matrix
-and its inverse are patched entrywise.
-Rewritten from `New.IsValuationPair.directed_span_pivot`. -/
+and its inverse are patched entrywise. -/
 def smithPatch {e : R} (he : e * e = e) (a b : GL n R) : GL n R :=
   let patch (X Y : Matrix n n R) := e • Y + (1 - e) • X
   have h (X Y X' Y' : Matrix n n R) (hx : X * X' = 1) (hy : Y * Y' = 1) :
@@ -50,8 +48,7 @@ private lemma smithPatch_map {e : R} (he : e * e = e) (a b : GL n R) :
   ext i j
   simp [smithPatch]
 
-/-- Add one original matrix entry to the pivot sweep and update earlier coefficients.
-Rewritten from `New.IsValuationPair.directed_span_pivot`. -/
+/-- Add one original matrix entry to the pivot sweep and update earlier coefficients. -/
 def smithPivotStep (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (q : SmithPivot n R) (ij : n × n) : SmithPivot n R :=
   let s := split (q.transform y p p) (y ij.1 ij.2)
@@ -77,8 +74,7 @@ private lemma smithPatch_entry {e : R} (he : e * e = e)
     zero_mul, zero_add, add_zero]
   ring
 
-/-- The explicit patch supplies the original directedness of the pivot spans.
-Rewritten from `New.IsValuationPair.directed_span_pivot`. -/
+/-- The explicit patch supplies the original directedness of the pivot spans. -/
 lemma directed_smithPatch (split : ValuationPairOps R) (y : Matrix n n A) (p : n) :
     Directed (· ≤ ·) fun c : GL n R × GL n R ↦
       R ∙ ((c.1.map R.subtype).val * y * (c.2.map R.subtype).val) p p := by
@@ -116,8 +112,7 @@ private lemma smithPivotStep_pivot (split : ValuationPairOps R) (y : Matrix n n 
   rw [Matrix.mul_swap_apply_left, Matrix.swap_mul_apply_left]
   rfl
 
-/-- Sweep the supplied candidates, keeping coefficients of their original entries.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- Sweep the supplied candidates, keeping coefficients of their original entries. -/
 def smithPivotSweep (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (entries : List (n × n)) : SmithPivot n R :=
   entries.foldl (split.smithPivotStep y p) ⟨1, 1, 0⟩
@@ -146,15 +141,13 @@ private lemma smithPivotSweep_spec (split : ValuationPairOps R) (y : Matrix n n 
       rw [show (x.1, x.2) = x from Prod.eta _, ite_eq_right h, Subring.coe_mul, ← mul_assoc, ← s.left_eq]
       exact ih x hx'
 
-/-- Find a pivot and the coefficients of the transformed entries using the supplied sweep order.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- Find a pivot and the coefficients of the transformed entries using the supplied sweep order. -/
 def smithPivotOfOrder (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (entries : List (n × n)) : SmithPivot n R :=
   let q := split.smithPivotSweep y p entries
   ⟨q.left, q.right, q.left.val * q.coeff * q.right.val⟩
 
-/-- The returned table expresses every transformed entry as a multiple of the computed pivot.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- The returned table expresses every transformed entry as a multiple of the computed pivot. -/
 lemma smithPivotOfOrder_spec (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (entries : List (n × n)) (h : ∀ ij, ij ∈ entries) :
     let q := split.smithPivotOfOrder y p entries
@@ -176,14 +169,12 @@ lemma smithPivotOfOrder_spec (split : ValuationPairOps R) (y : Matrix n n A) (p 
 def smithEntries (m : ℕ) : List (Fin m × Fin m) :=
   (List.finRange m).flatMap (fun i ↦ (List.finRange m).map (fun j ↦ (i, j)))
 
-/-- Compute a pivot in lexicographic order of the original entries.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- Compute a pivot in lexicographic order of the original entries. -/
 def smithPivotFin {m : ℕ} (split : ValuationPairOps R) (y : Matrix (Fin m) (Fin m) A)
     (p : Fin m) : SmithPivot (Fin m) R :=
   split.smithPivotOfOrder y p (smithEntries m)
 
-/-- The finite pivot and coefficient table satisfy the original divisibility conclusion.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- The finite pivot and coefficient table satisfy the original divisibility conclusion. -/
 lemma smithPivotFin_spec {m : ℕ} (split : ValuationPairOps R) (y : Matrix (Fin m) (Fin m) A)
     (p : Fin m) :
     let q := split.smithPivotFin y p
@@ -214,21 +205,18 @@ def smithIndex (m : ℕ) : PUnit.{1} ⊕ Fin m ≃ Fin (m + 1) :=
 private lemma smithIndex_left (m : ℕ) (i : PUnit.{1}) : smithIndex m (.inl i) = 0 := by
   simp [smithIndex]
 
-/-- The residual block with a specified pivot and indexing equivalence.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- The residual block with a specified pivot and indexing equivalence. -/
 def smithTailOfEquiv {k : Type*} (e : PUnit.{1} ⊕ k ≃ n) (M : Matrix n n A)
     (w : Matrix n n R) : Matrix k k A :=
   let p := e (.inl PUnit.unit)
   fun i j ↦ M (e (.inr i)) (e (.inr j)) - (w (e (.inr i)) p : A) * M p (e (.inr j))
 
-/-- The residual block after eliminating the zero row and column.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- The residual block after eliminating the zero row and column. -/
 def smithTail {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) A)
     (w : Matrix (Fin (m + 1)) (Fin (m + 1)) R) : Matrix (Fin m) (Fin m) A :=
   smithTailOfEquiv (smithIndex m) M w
 
-/-- A two-sided integral diagonal factorization.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- A two-sided integral diagonal factorization. -/
 structure SmithFactors (n : Type*) (R A : Type*) [CommRing R] [Fintype n] [DecidableEq n] where
   /-- The factor left of the diagonal. -/
   left : GL n R
@@ -253,8 +241,7 @@ lemma SmithFactors.product_reindex {o : Type*} [Fintype o] [DecidableEq o]
   simp [SmithFactors.reindex, SmithFactors.product, ← submatrix_mul_equiv _ _ _ e.symm,
     submatrix_map, submatrix_diagonal_equiv]
 
-/-- Assemble the pivot and the factorization of the residual block at the given indexing split.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- Assemble the pivot and the factorization of the residual block at the given indexing split. -/
 def smithAssembleOfEquiv {k : Type*} [Fintype k] [DecidableEq k] (e : PUnit.{1} ⊕ k ≃ n)
     (M : Matrix n n A) (w : Matrix n n R) (f : SmithFactors k R A) : SmithFactors n R A :=
   let p := e (.inl PUnit.unit)
@@ -262,8 +249,7 @@ def smithAssembleOfEquiv {k : Type*} [Fintype k] [DecidableEq k] (e : PUnit.{1} 
     smithUpper (fun _ j ↦ w p (e (.inr j))) f.right,
     Sum.elim (fun _ : PUnit.{1} ↦ M p p) f.diag⟩ : SmithFactors (PUnit.{1} ⊕ k) R A).reindex e
 
-/-- The assembled factors multiply to the input matrix at the specified indexing split.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- The assembled factors multiply to the input matrix at the specified indexing split. -/
 lemma smithAssembleOfEquiv_spec {k : Type*} [Fintype k] [DecidableEq k]
     (e : PUnit.{1} ⊕ k ≃ n) (M : Matrix n n A) (w : Matrix n n R) (f : SmithFactors k R A)
     (hw : ∀ i j, (w i j : A) * M (e (.inl PUnit.unit)) (e (.inl PUnit.unit)) = M i j)
@@ -312,15 +298,13 @@ lemma smithAssembleOfEquiv_spec {k : Type*} [Fintype k] [DecidableEq k]
     rw [← hij, ← hw p (e (.inr j))]
     ring
 
-/-- Assemble at zero for `Fin` indices.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- Assemble at zero for `Fin` indices. -/
 def smithAssemble {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) A)
     (w : Matrix (Fin (m + 1)) (Fin (m + 1)) R) (f : SmithFactors (Fin m) R A) :
     SmithFactors (Fin (m + 1)) R A :=
   smithAssembleOfEquiv (smithIndex m) M w f
 
-/-- The assembled finite factors multiply to the input matrix.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- The assembled finite factors multiply to the input matrix. -/
 lemma smithAssemble_spec {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) A)
     (w : Matrix (Fin (m + 1)) (Fin (m + 1)) R) (f : SmithFactors (Fin m) R A)
     (hw : ∀ i j, (w i j : A) * M 0 0 = M i j) (ht : smithTail M w = f.product) :
@@ -328,8 +312,7 @@ lemma smithAssemble_spec {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) A)
   smithAssembleOfEquiv_spec (smithIndex m) M w f
     (by simpa only [smithIndex_left] using hw) ht
 
-/-- The block assembly supplies the old assembly conclusion for a pivot at any index.
-Rewritten from `New.exists_eq_mul_diagonal_mul_of_pivot_dvd`. -/
+/-- The block assembly supplies the old assembly conclusion for a pivot at any index. -/
 lemma exists_smithAssemble {M : Matrix n n A} {p : n} {w : n → n → R}
     (hw : ∀ i j, (w i j : A) * M p p = M i j)
     {k l : GL {i : n // i ≠ p} R} {d : {i : n // i ≠ p} → A}
@@ -352,8 +335,7 @@ lemma exists_smithAssemble {M : Matrix n n A} {p : n} {w : n → n → R}
   exact ⟨result.left, result.right, result.diag, smithAssembleOfEquiv_spec e M w f
     (by simpa only [hp] using hw) ht'⟩
 
-/-- Compute a Smith diagonal factorization by recursion on the size.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- Compute a Smith diagonal factorization by recursion on the size. -/
 def smithFin (split : ValuationPairOps R) : (m : ℕ) →
     Matrix (Fin m) (Fin m) A → SmithFactors (Fin m) R A
   | 0, _ => ⟨1, 1, 0⟩
@@ -363,8 +345,7 @@ def smithFin (split : ValuationPairOps R) : (m : ℕ) →
     let f := smithAssemble M q.coeff (smithFin split m (smithTail M q.coeff))
     ⟨q.left⁻¹ * f.left, f.right * q.right⁻¹, f.diag⟩
 
-/-- The finite Smith output factors the input. Its outer factors are over the coefficient ring.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- The finite Smith output factors the input. Its outer factors are over the coefficient ring. -/
 lemma smithFin_spec (split : ValuationPairOps R) (m : ℕ) (y : Matrix (Fin m) (Fin m) A) :
     y = (split.smithFin m y).product := by
   induction m with
@@ -386,22 +367,19 @@ lemma smithFin_spec (split : ValuationPairOps R) (m : ℕ) (y : Matrix (Fin m) (
           Matrix.mul_assoc, Units.mul_inv, mul_one]
       _ = _ := by rw [hf]; simp [a, b, SmithFactors.product, Matrix.mul_assoc]
 
-/-- Apply Smith diagonalization using a supplied indexing equivalence.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- Apply Smith diagonalization using a supplied indexing equivalence. -/
 def smithOfEquiv {m : ℕ} (split : ValuationPairOps R) (e : Fin m ≃ n) (y : Matrix n n A) :
     SmithFactors n R A :=
   let f := split.smithFin m (y.submatrix e e)
   f.reindex e
 
-/-- The factors from the supplied indexing equivalence factor the original matrix.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- The factors from the supplied indexing equivalence factor the original matrix. -/
 lemma smithOfEquiv_spec {m : ℕ} (split : ValuationPairOps R) (e : Fin m ≃ n)
     (y : Matrix n n A) : y = (split.smithOfEquiv e y).product := by
   rw [smithOfEquiv, SmithFactors.product_reindex, ← split.smithFin_spec]
   simp [reindex_apply, submatrix_submatrix]
 
-/-- The computed Smith factors imply the original existence conclusion.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+/-- The computed Smith factors imply the original existence conclusion. -/
 lemma exists_smithOfEquiv {m : ℕ} (split : ValuationPairOps R) (e : Fin m ≃ n)
     (y : Matrix n n A) :
     ∃ᵉ (k ∈ intGL n R) (k' ∈ intGL n R) (d : n → A), y = k.val * diagonal d * k'.val :=
@@ -410,14 +388,12 @@ lemma exists_smithOfEquiv {m : ℕ} (split : ValuationPairOps R) (e : Fin m ≃ 
     split.smithOfEquiv_spec e y⟩
 
 /-- The legacy Smith conclusion for arbitrary finite indices, using an enumeration
-only within the existence proof.
-Rewritten from `New.IsValuationPair.smith_normal_form`. -/
+only within the existence proof. -/
 lemma exists_smith (split : ValuationPairOps R) (y : Matrix n n A) :
     ∃ᵉ (k ∈ intGL n R) (k' ∈ intGL n R) (d : n → A), y = k.val * diagonal d * k'.val :=
   Trunc.induction_on (Fintype.truncEquivFin n) (fun e ↦ split.exists_smithOfEquiv e.symm y)
 
-/-- The legacy pivot existence conclusion, for any enumeration of all entries.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+/-- The legacy pivot existence conclusion, for any enumeration of all entries. -/
 lemma exists_smithPivotOfOrder (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (entries : List (n × n)) (h : ∀ ij, ij ∈ entries) :
     ∃ a b : GL n R, ∀ i j : n, ∃ w : R,
@@ -427,8 +403,7 @@ lemma exists_smithPivotOfOrder (split : ValuationPairOps R) (y : Matrix n n A) (
   ⟨q.left, q.right, fun i j ↦ ⟨q.coeff i j, split.smithPivotOfOrder_spec y p entries h i j⟩⟩
 
 /-- Under the coefficient operation, the pivot existence theorem requires no particular order.
-The list representative is eliminated only into the existential proposition.
-Rewritten from `New.IsValuationPair.exists_pivot_dvd`. -/
+The list representative is eliminated only into the existential proposition. -/
 lemma exists_smithPivot (split : ValuationPairOps R) (y : Matrix n n A) (p : n) :
     ∃ a b : GL n R, ∀ i j : n, ∃ w : R,
       w * ((a.map R.subtype).val * y * (b.map R.subtype).val) p p =

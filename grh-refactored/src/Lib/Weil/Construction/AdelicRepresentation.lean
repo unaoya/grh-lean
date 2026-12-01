@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.Adelic.UnitaryArithmetic.RationalPoints
 public import Lib.Weil.Construction.FiniteCocycle
 public import Lib.Weil.Fock.Basic
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
@@ -279,6 +279,13 @@ def realVec : (InfinitePlace E × n → ℂ) →+ n → 𝔸 E :=
 τ(ȷ))^{1/2}·y_{i,τ}, indexed by infinite places τ and coordinates i. -/
 def realCoord (p : InfinitePlace E × n) : ℂ := (y p.2).1 p.1 / (scaleIdele E).val.1 p.1
 
+omit [Fintype n] [DecidableEq n] in
+/-- The coordinate at `(τ, i)` is the real component of `y i` at `τ` divided by the scale idele
+at `τ`. -/
+@[simp]
+lemma realCoord_apply (p : InfinitePlace E × n) :
+    realCoord y p = (y p.2).1 p.1 / (scaleIdele E).val.1 p.1 := rfl
+
 /-- For an adelic vector y, the finite adelic vector with coordinates α⁻¹ times the finite part
 of y_i, α the finite idele of the Weil data. -/
 abbrev finCoord (i : n) : 𝔸f E := α⁻¹.val * (y i).2
@@ -288,12 +295,22 @@ for a finite adelic vector x. -/
 def finVec (x : n → 𝔸f E) (i : n) : (InfinitePlace E → ℂ) × 𝔸f E := ((0, α.val * x i) : 𝔸 E)
 
 omit [Fintype n] [DecidableEq n] in
+/-- The infinite component of the embedded finite vector is zero. -/
+@[simp]
+lemma finVec_apply_fst (x : n → 𝔸f E) (i : n) : (finVec x i).1 = 0 := rfl
+
+omit [Fintype n] [DecidableEq n] in
+/-- The finite component of the embedded vector at `i` is `α.val * x i`. -/
+@[simp]
+lemma finVec_apply_snd (x : n → 𝔸f E) (i : n) : (finVec x i).2 = α.val * x i := rfl
+
+omit [Fintype n] [DecidableEq n] in
 /-- An adelic vector `y` is the real vector of its archimedean coordinates plus its finite part. -/
 lemma realVec_realCoord_add : realVec (realCoord y) + (fun i : n ↦ (0, (y i).2)) = y := by
   -- The real part is `κ * (y / κ)` with `κ = scaleIdele E`, and `κ ≠ 0` at every infinite place.
   have h_ne (w : InfinitePlace E) : (scaleIdele E).val.1 w ≠ 0 := by
     grind [conj_scaleIdele_mul]
-  ext <;> simp [realVec, realCoord, mul_div_cancel₀ _ (h_ne _)]
+  ext <;> simp [realVec, realCoord_apply, mul_div_cancel₀ _ (h_ne _)]
 
 /-- Along `adelicSum`, real coordinates `y` with zero finite part give the adelic vector
 `realVec y`. -/
@@ -730,14 +747,12 @@ namespace IsThetaFunctional
 
 /-! ### Uniqueness of the theta functional -/
 
-/-- The mixed vacuum mean of an invariant functional and a normalized theta functional.
-Rewritten from `eq_smul`. -/
+/-- The mixed vacuum mean of an invariant functional and a normalized theta functional. -/
 noncomputable def thetaCoefficient (V : Space E n s) (θ ℓ : Model (adelicHeisenberg E s) →L[ℂ] ℂ) :
     ℂ := quotMean V.ratVectors (fun x : n → 𝔸 E ↦
       ℓ (heisenbergOp x IsVacuum.vacElem) * conj (θ (heisenbergOp x IsVacuum.vacElem)))
 
-/-- Normalization gives a test vector for proving identities of invariant functionals.
-Rewritten from `exists_eq_apply_smul`. -/
+/-- Normalization gives a test vector for proving identities of invariant functionals. -/
 lemma exists_apply_eq_one (hθ : V.IsThetaFunctional θ) :
     ∃ u : Model (adelicHeisenberg E s), θ u = 1 := by
   -- `θ` is not zero, since `|θ (heisenbergOp x vacElem)|²` has mean `1`; take `u` with `θ u = 1`.
@@ -746,8 +761,7 @@ lemma exists_apply_eq_one (hθ : V.IsThetaFunctional θ) :
     simpa [h_θ_zero] using hθ.quotMean_eq_one
   exact θ.toLinearMap.surjective_of_ne_zero h_ne 1
 
-/-- An invariant functional is the mixed vacuum mean times the theta functional.
-Rewritten from `eq_smul` and `exists_eq_apply_smul`. -/
+/-- An invariant functional is the mixed vacuum mean times the theta functional. -/
 lemma eq_smul (hθ : V.IsThetaFunctional θ) (hℓ : V.IsRatInvariant ℓ) :
     ℓ = thetaCoefficient V θ ℓ • θ := by
   obtain ⟨u, hu⟩ := hθ.exists_apply_eq_one
@@ -767,8 +781,7 @@ lemma eq_smul (hθ : V.IsThetaFunctional θ) (hℓ : V.IsRatInvariant ℓ) :
     exact (hθ.isRatInvariant.hasSum_modelInner hℓ hc u g).unique h_sum_θ
   simpa [hu] using h_apply_mul f
 
-/-- Evaluation on any normalized test vector gives the same coefficient.
-Rewritten from `exists_eq_apply_smul`. -/
+/-- Evaluation on any normalized test vector gives the same coefficient. -/
 lemma eq_apply_smul_of_apply_eq_one (hθ : V.IsThetaFunctional θ) (hℓ : V.IsRatInvariant ℓ)
     {u : Model (adelicHeisenberg E s)} (hu : θ u = 1) : ℓ = ℓ u • θ := by
   have he := hθ.eq_smul hℓ

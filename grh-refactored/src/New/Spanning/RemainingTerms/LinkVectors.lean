@@ -103,8 +103,7 @@ lemma frameImage_conjTranspose_mulVec_eq_zero_iff (γ : S.G E) (y : 𝔰.BesselI
 `NormOnePairOccursFrom j γ`, the leading minor of order `j` of the products of the frame with its
 image under `γ` is not zero, and `j` is the top index `ϱ + 1` exactly if the discriminant
 `𝗀 = S.termDisc γ` of these two frames is not zero. If `𝗀 = 0`, then `Υ_γ⁻¹ z⁺` is a multiple of
-`z⁺`.
-Rewritten from `HasCellRank.exists_linkIsometry_symm_eq_smul` using the last coordinate. -/
+`z⁺`. -/
 noncomputable def linkLastCoordinate (γ : S.G E) : E :=
   (linkIsometry γ).symm (Pi.single (inr ()) 1) (inr ())
 

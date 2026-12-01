@@ -49,18 +49,16 @@ section Subdiagonal
 
 variable {P : Parameters} (D : Data P) (j : ℕ)
 
-/-- The renumbering of the bases that identifies `Ỹ^(j+1)_j` with `Y^(j+1)_j`. Rewritten using ordered sign fibers. -/
+/-- The renumbering of the bases that identifies `Ỹ^(j+1)_j` with `Y^(j+1)_j`. -/
 def subdiagEquiv : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j :=
   orderedSubdiagonalMatching (D := D) j
 
-/-- The renumbering `subdiagEquiv` carries the signs of `Ỹ^(j+1)_j` to those of `Y^(j+1)_j`.
-Rewritten using the sign-preservation proof of the ordered matching. -/
+/-- The renumbering `subdiagEquiv` carries the signs of `Ỹ^(j+1)_j` to those of `Y^(j+1)_j`. -/
 lemma gridSigns_subdiagEquiv :
     D.gridSigns false 0 (j + 1) j ∘ (D.subdiagEquiv j).symm.symm = D.gridSigns true 0 j (j + 1) :=
   orderedSubdiagonalMatching_spec (D := D) j
 
-/-- The space `Ỹ^(j+1)_j` is the space `Y^(j+1)_j` with its basis renumbered by `subdiagEquiv`.
-Rewritten by comparing the two diagonal forms in the specified bases. -/
+/-- The space `Ỹ^(j+1)_j` is the space `Y^(j+1)_j` with its basis renumbered by `subdiagEquiv`. -/
 lemma gridSpace_subdiagEquiv : D.gridSpace 0 true j (j + 1) =
     (D.gridSpace 0 false (j + 1) j).reindex (D.subdiagEquiv j).symm (D.gridSigns_subdiagEquiv j) :=
   by cases j <;> exact signedSpace_eq_reindex _ rfl
@@ -379,8 +377,7 @@ lemma isProportional_of_columnPeriod (hj : j < D.m) {q : Bool → GridPath 0 D.m
 
 /-- Seesaw on `rightPath q`, the path through `(j + 1, j + 1)` that continues the halves `q`: if
 `IsProportional (rightPath q) Ψ Ξ` holds, i.e. the periods of `Ψ` on that path are multiples of `Ξ`
-by constants independent of the twist and the forms, then the row period belongs to the line spanned by `Ξ`.
-Rewritten from `New.Data.IsProportional.exists_rowPeriod_eq_mul`. -/
+by constants independent of the twist and the forms, then the row period belongs to the line spanned by `Ξ`. -/
 lemma IsProportional.rowPeriod_mem_span (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
     {Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
     {Ξ : D.PeriodTriple → ℂ} (h_path : IsProportional (rightPath q) Ψ Ξ)
@@ -401,16 +398,14 @@ lemma IsProportional.rowPeriod_mem_span (hj : j < D.m) {q : Bool → GridPath 0 
   exact (rowLineKernel_mul_modKernel x.1 hj (S (rowEdge true j (j + 1))) A p g g').trans
     (one_mul _).symm
 
-/-- Read the row period coefficient at a reference triple.
-Rewritten from `New.Data.IsProportional.exists_rowPeriod_eq_mul`. -/
+/-- Read the row period coefficient at a reference triple. -/
 def rowPeriodFactor (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
     (Ψ : D.GridPathDatum) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ)
     (Ξ : D.PeriodTriple → ℂ) (ref : D.PeriodTriple) : ℂ :=
   proportionalityCoeff (rowPeriod hj q Ψ z p) Ξ ref
 
-/-- At a nonzero reference value the computed coefficient gives every row period.
-Rewritten from `New.Data.IsProportional.exists_rowPeriod_eq_mul`. -/
+/-- At a nonzero reference value the computed coefficient gives every row period. -/
 lemma IsProportional.rowPeriod_eq_mul_factor (hj : j < D.m)
     {q : Bool → GridPath 0 D.m j (j + 1)} {Ψ : D.GridPathDatum} {Ξ : D.PeriodTriple → ℂ}
     (h_path : IsProportional (rightPath q) Ψ Ξ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
@@ -429,19 +424,18 @@ lemma modKernel_eq_sum_single {n n' : Type} [Fintype n] [DecidableEq n] [Fintype
       ∑ v : Matrix n' n 𝔪.ResidueRing, Ψ v * modKernel S T a b 𝔪 (Pi.single v 1) p g h := by
   simp [modKernel, pairTheta, modDatum_eq_sum _ _ Ψ]
 
-/-- Flip the polynomial between the column and row kernels along the diagonal.
-Rewritten from `New.Data.exists_columnLineKernel_eq`. -/
+/-- Flip the polynomial between the column and row kernels along the diagonal. -/
 def columnLinePolynomialFlip (D : Data P) (j : ℕ) :
     MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ →
       MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ :=
   flipPoly (E := D.E) (fun _ : Unit ↦ (-1) ^ (j + 1)) (D.gridSigns false 0 (j + 1) j)
 
-/-- Fourier character for a diagonal column. Rewritten from `exists_columnLineKernel_eq`. -/
+/-- Fourier character for a diagonal column. -/
 noncomputable def columnLineChar (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) :
     AddChar (gridModulus ϑ).ResidueRing ℂ :=
   lineFlipChar ((-1) ^ (j + 1)) (gridModulus ϑ)
 
-/-- Kernel reversal factor for a diagonal column. Rewritten from `exists_columnLineKernel_eq`. -/
+/-- Kernel reversal factor for a diagonal column. -/
 noncomputable def columnLineFactor (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) : ℂ :=
   lineFlipFactor (D.gridSpace 0 false (j + 1) j) ((-1) ^ (j + 1)) (gridModulus ϑ)
     (gridChar ϑ false j (D.GridIndex false (j + 1) j))
@@ -450,8 +444,7 @@ noncomputable def columnLineFactor (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) : 
 /-- Reversing the line: the kernel from the line `E ẽ_j = Ỹ^j_j ⊖ Y^j_j` with column `v` is, up to a
 factor `c` with `‖c‖² = (Nm 𝔪) ^ (-rk S)`, the Fourier transform of the kernels to the line
 `E ẽ_(j+1)` with rows `v'`, with respect to an additive character `ψ`. Here `𝔪 = gridModulus ϑ` and
-`S = Y^(j+1)_j`. The map `τ` of polynomials does not depend on the twist.
-Rewritten from `exists_columnLineKernel_eq`. -/
+`S = Y^(j+1)_j`. The map `τ` of polynomials does not depend on the twist. -/
 lemma columnLineFactor_spec (D : Data P) (j : ℕ) :
       (∀ ϑ : D.MFoldTwist,
         ‖D.columnLineFactor j ϑ‖ ^ 2 * card (D.GridIndex false (j + 1) j → (gridModulus ϑ).ResidueRing) = 1) ∧
@@ -626,32 +619,27 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
   rw [columnPeriod, ← h_square, mul_sum]
   simp only [f, periodPairing_columnLineKernel_eq hj (h_line _), mul_left_comm]
 
-/-- The Fourier transform and matching at a diagonal corner, using the column-line character.
-Rewritten from `New.Data.exists_transfersPeriods_diagonal`. -/
+/-- The Fourier transform and matching at a diagonal corner, using the column-line character. -/
 def diagonalTurnDatum (D : Data P) (j : ℕ) (Ψ' : D.GridPathDatum) (ϑ : D.MFoldTwist) :
     EdgeTuple ϑ → ℂ :=
   (D.diagonalCorner j).turned (D.gridSquareEquiv false j j) (D.columnLineChar j ϑ) (Ψ' ϑ)
 
-/-- The transformation of the path datum at the specified square.
-Rewritten from `New.Data.exists_transfersPeriods_of_turn`. -/
+/-- The transformation of the path datum at the specified square. -/
 def turnPathDatum (D : Data P) (s : ℕ × ℕ) : D.GridPathDatum → D.GridPathDatum :=
   if s.1 < s.2 then D.offDiagonalTurnDatum false s.1 s.2
   else if s.2 < s.1 then D.offDiagonalTurnDatum true s.2 s.1
   else D.diagonalTurnDatum s.1
 
-/-- Transfer the datum along the requested number of successive turns of the path.
-Rewritten from `New.Data.exists_transfersPeriods_first_last`. -/
+/-- Transfer the datum along the requested number of successive turns of the path. -/
 def applyPathTurns (D : Data P) : ℕ → TwoGridPath D.m → D.GridPathDatum → D.GridPathDatum
   | 0, _, Ψ => Ψ
   | k + 1, Γ, Ψ => applyPathTurns D k Γ.nextTurnPath (D.turnPathDatum Γ.nextTurnSquare Ψ)
 
-/-- The datum on the last path, computed by traversing all the squares from the first path.
-Rewritten from `New.Data.exists_transfersPeriods_first_last`. -/
+/-- The datum on the last path, computed by traversing all the squares from the first path. -/
 def firstLastPathDatum (D : Data P) : D.GridPathDatum → D.GridPathDatum :=
   D.applyPathTurns (D.m ^ 2) (.first D.m)
 
-/-- The product of the supplied factors for all the squares.
-Rewritten from `New.Data.exists_transfersPeriods_first_last`. -/
+/-- The product of the supplied factors for all the squares. -/
 def turnsPeriodFactor (D : Data P) (c : ℕ × ℕ → D.MFoldTwist → ℂˣ) : D.MFoldTwist → ℂˣ :=
   ∏ s ∈ range D.m ×ˢ range D.m, c s
 
@@ -661,7 +649,7 @@ such that the following holds for all pairs `q` of monotone paths from `(0, m)` 
 in each grid. Path data `Ψ'` on `downPath q` give path data `Ψ` on `rightPath q`, with the bound for
 the number of roots of unity in a value multiplied by `vectorCountBound = (Nm 𝔪) ^ (2 * n_m)`, where
 `𝔪 = gridModulus ϑ` and `n_m = D.n D.m`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
-Rewritten from `New.Data.exists_transfersPeriods_diagonal` using `diagonalTurnDatum`. -/
+The diagonal transfer uses the path supplied by `diagonalTurnDatum`. -/
 lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio j j) ∧
       ∀ q : Bool → GridPath 0 D.m j (j + 1),
@@ -713,7 +701,7 @@ constant and a power of `Nm Q`, with `Q` the modulus of `ϑ`, such that for ever
 path data `Ψ'` on the old path give path data `Ψ` on the new one, with the bound for the number of
 roots of unity in a value multiplied by `vectorCountBound = (Nm 𝔪) ^ (2 * n_m)`, where
 `𝔪 = gridModulus ϑ` and `n_m = D.n D.m`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
-Rewritten from `New.Data.exists_transfersPeriods_of_turn` using `turnPathDatum`. -/
+The transfer uses the path supplied by `turnPathDatum`. -/
 theorem exists_transfersPeriods_of_turn {j i : ℕ} (hi : i < D.m) (hj : j < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio i j) ∧
       ∀ Γ' Γ : TwoGridPath D.m, Γ'.Turn (i, j) Γ →
@@ -735,8 +723,7 @@ theorem exists_transfersPeriods_of_turn {j i : ℕ} (hi : i < D.m) (hj : j < D.m
     exact h_turn.corner_of_gt hij _ fun q r hΓ' hΓ ↦ hΓ.symm ▸
       (h_transfer Γ' q r hΓ').mono h_one_le
 
-/-- The recursion transfers the periods with the product of the supplied single-turn factors.
-Rewritten from `New.Data.exists_transfersPeriods_first_last`. -/
+/-- The recursion transfers the periods with the product of the supplied single-turn factors. -/
 lemma firstLastPathDatum_spec (D : Data P) {c : ℕ × ℕ → D.MFoldTwist → ℂˣ}
     (h_transfer : ∀ s ∈ range D.m ×ˢ range D.m, ∀ Γ' Γ : TwoGridPath D.m, Γ'.Turn s Γ →
       TransfersPeriods Γ' Γ vectorCountBound (c s) (D.turnPathDatum s)) :
@@ -757,7 +744,7 @@ lemma firstLastPathDatum_spec (D : Data P) {c : ℕ × ℕ → D.MFoldTwist → 
 such that path data `Ψ'` on the first path give path data `Ψ` on the last, with the bound for the
 number of roots of unity in a value multiplied by `vectorCountBound ^ m ^ 2`, and `Ψ ∝ Ξ` implies
 `Ψ' ∝ Ξ / c`.
-Rewritten from `New.Data.exists_transfersPeriods_first_last` using `firstLastPathDatum`. -/
+The transfer uses the path supplied by `firstLastPathDatum`. -/
 theorem exists_transfersPeriods_first_last (D : Data P) : ∃ c : D.MFoldTwist → ℂˣ,
     D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
       (∏ s ∈ range D.m ×ˢ range D.m, D.turnRatio s.1 s.2) ∧

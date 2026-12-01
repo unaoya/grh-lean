@@ -124,6 +124,21 @@ def map : FrobeniusCycle N W R' :=
     sqrtPrime_sq := by simp [← map_pow, sqrtPrime_sq]
     frobenius_congr s x := by simpa using map_dvd φ (T.frobenius_congr s x) }
 
+omit [NeZero N] in
+/-- The mapped embedding sends `x` to `φ (T.embedding s x)`. -/
+@[simp]
+lemma map_embedding (x : W) : (T.map φ).embedding s x = φ (T.embedding s x) := rfl
+
+omit [NeZero N] in
+/-- Mapping the coefficient ring preserves the parity `T.isEven s`. -/
+@[simp]
+lemma map_isEven : (T.map φ).isEven s = T.isEven s := rfl
+
+omit [NeZero N] in
+/-- The square root in the mapped cycle is `φ T.sqrtPrime`. -/
+@[simp]
+lemma map_sqrtPrime : (T.map φ).sqrtPrime = φ T.sqrtPrime := rfl
+
 /-- The homomorphism sending g in GL_k(W) to the matrix g_s over R: ι_s(g) if the letter s is
 even, ι_s of the inverse transpose if s is odd. -/
 @[simps -isSimp]
@@ -131,6 +146,20 @@ def letterMatrix : GL (Fin k) W →* Matrix (Fin k) (Fin k) R where
   toFun g := (if T.isEven s then ↑g else g⁻¹.1ᵀ).map (T.embedding s)
   map_one' := by simp
   map_mul' g h := by cases T.isEven s <;> simp [Matrix.map_mul]
+
+omit [NeZero N] in
+/-- The entry at an even letter is `ι_s(gᵢⱼ)`. -/
+@[simp]
+lemma letterMatrix_entry_of_isEven (hs : T.isEven s = true) (i j : Fin k) :
+    T.letterMatrix s g i j = T.embedding s (g i j) := by
+  simp [letterMatrix_apply, hs]
+
+omit [NeZero N] in
+/-- The entry at an odd letter is `ι_s((g⁻¹)ⱼᵢ)`. -/
+@[simp]
+lemma letterMatrix_entry_of_not_isEven (hs : T.isEven s = false) (i j : Fin k) :
+    T.letterMatrix s g i j = T.embedding s (g⁻¹ j i) := by
+  simp [letterMatrix_apply, hs]
 
 /-- The action of GL_k(W) on polynomials in the variables x_{bs}: g sends x_{bs} to ∑_c
 (g_s)_{cb} x_{cs}, with g_s = `New.FrobeniusCycle.letterMatrix` s g. -/
@@ -249,8 +278,7 @@ lemma p_dvd_embedding_of_mem_maximalIdeal {y : W} (hy_mem : y ∈ maximalIdeal W
 lemma p_dvd_letterMatrix_of_mem_parahoric_of_isEven {τ : Fin k → ℕ} {g : GL (Fin k) W}
     (hg : g ∈ parahoric W τ) (hs : T.isEven s = true) {i j : Fin k} (hij : τ i < τ j) :
     (T.p : R) ∣ T.letterMatrix s g i j := by
-  have h_entry : T.letterMatrix s g i j = T.embedding s (g i j) := by simp [letterMatrix_apply, hs]
-  rw [h_entry]
+  rw [T.letterMatrix_entry_of_isEven (s := s) (g := g) hs i j]
   exact T.p_dvd_embedding_of_mem_maximalIdeal s ((residue_eq_zero_iff _).1 (hg hij))
 
 /-- Let `g` lie in the parahoric subgroup of `τ`. Each letter `s` in `ℤ/N` is marked even or odd by
@@ -261,9 +289,7 @@ lemma p_dvd_letterMatrix_of_mem_parahoric_of_not_isEven {τ : Fin k → ℕ} {g 
     (hg : g ∈ parahoric W τ) (hs : T.isEven s = false) {i j : Fin k} (hji : τ j < τ i) :
     (T.p : R) ∣ T.letterMatrix s g i j := by
   -- The entry comes from the entry `(j, i)` of `g⁻¹`, which is parahoric too.
-  have h_entry : T.letterMatrix s g i j = T.embedding s (g⁻¹ j i) := by
-    simp [letterMatrix_apply, hs]
-  rw [h_entry]
+  rw [T.letterMatrix_entry_of_not_isEven (s := s) (g := g) hs i j]
   exact T.p_dvd_embedding_of_mem_maximalIdeal s ((residue_eq_zero_iff _).1 (inv_mem hg hji))
 
 /-- Let `g` lie in the parahoric subgroup of `τ`. Suppose that `τ i < τ j` if `s` is even, and

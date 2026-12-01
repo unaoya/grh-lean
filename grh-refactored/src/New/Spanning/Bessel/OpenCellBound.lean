@@ -220,7 +220,7 @@ lemma New.inv_apply_eStar_eq_sum_frameVector {𝔰 : Shape} {Z : 𝔰.FrameMatri
   have h_col : V x (eStar a) = (L * 𝔰.frameCols * Z'ᴴ⁻¹) x a.castSucc -
       (V * 𝔰.frameCols * sectionCoeff Zᴴ Z) x a.castSucc := by
     conv_lhs => rw [h_sec, h_frame]
-    simp [diagLast, eq_comm, mul_apply, diagonal, inclMatrix, one_apply, sum_univ_castSucc]
+    simp [diagLast, eq_comm, mul_apply, diagonal, one_apply, sum_univ_castSucc]
   simp [h_col, mul_inclMatrix, mul_apply, sum_univ_castSucc, sectionCoeff_castSucc_castSucc,
     sectionCoeff_last_castSucc, mul_comm]
 
@@ -523,8 +523,7 @@ noncomputable def New.RealPlace.gramSectionLeftFactor {𝔰 : Shape} {γ : 𝔰.
     (hγ : realFrameGram γ ∈ 𝔰.openCell) : 𝔰.G₁ :=
   (gramSectionTransport hγ γ rfl)⁻¹
 
-/-- The frame-fixing shift that puts the translated frame pair in Gram-section coordinates.
-Rewritten from `New.exists_mul_eq_mul_gramSection_mul`. -/
+/-- The frame-fixing shift that puts the translated frame pair in Gram-section coordinates. -/
 noncomputable def New.RealPlace.gramSectionShift {𝔰 : Shape} {γ : 𝔰.G₁}
     (hγ : realFrameGram γ ∈ 𝔰.openCell) (x : 𝔰.FixerFactors) : 𝔰.G₁ :=
   ((gramSection (realFrameGram γ))⁻¹ * gramSectionTransport hγ γ rfl * γ)⁻¹ *
@@ -546,7 +545,7 @@ lemma New.RealPlace.gramSectionShift_spec {𝔰 : Shape} {γ : 𝔰.G₁}
     rintro i j ⟨a, rfl⟩
     change u.val.val * inclMatrix ℂ 𝔰.besselFrame = inclMatrix ℂ 𝔰.besselFrame at hu
     rw [mul_inclMatrix] at hu
-    simpa [inclMatrix, Matrix.one_apply] using
+    simpa [Matrix.one_apply] using
       congrArg (fun M : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) ℂ ↦ M i a) hu
   refine ⟨mem_besselS_of_mem_besselFixer (inv_mem (mem_fixer hg)), ?_, ?_, ?_⟩
   · unfold gramSectionShift
@@ -614,20 +613,17 @@ structure New.BesselSystem.IsKernelBound {𝔰 : Shape} {B : ℝ} {f : ℕ} (X :
   ae_mem_of_besselLength_le :
     ∀ᵐ x : T ∂m, ∀ z ∈ frameBox M, besselLength (g x * z) ≤ M → z ∈ A
 
-/-- The integration domain for the kernel at scale `M`.
-Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+/-- The integration domain for the kernel at scale `M`. -/
 noncomputable def New.Shape.gramKernelDomain (𝔰 : Shape) (M : ℝ) : Set 𝔰.G₁ :=
   tubeSet ((M ^ (9 * 𝔰.n)) ^ 5)
 
-/-- The probability measure used to average the kernel shifts.
-Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+/-- The probability measure used to average the kernel shifts. -/
 noncomputable def New.Shape.gramKernelShiftMeasure (𝔰 : Shape) (M : ℝ)
     (Z : 𝔰.FrameMatrix) : Measure 𝔰.FixerFactors :=
   (ENNReal.ofReal (𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1)) •
     volume.prod 𝔰.besselHaar₀)[|.univ ×ˢ tubeBall ((M ^ (9 * 𝔰.n)) ^ 5)]
 
-/-- The weighted Haar measure that bounds the kernel in the integral over the tube.
-Rewritten from `New.BesselSystem.exists_isKernelBound_gramSection`. -/
+/-- The weighted Haar measure that bounds the kernel in the integral over the tube. -/
 noncomputable def New.BesselSystem.gramKernelBoundMeasure {𝔰 : Shape} {B : ℝ} {f : ℕ}
     (X : BesselSystem 𝔰 B f) (M : ℝ) (Z : 𝔰.FrameMatrix) : Measure 𝔰.G₁ :=
   let T := (M ^ (9 * 𝔰.n)) ^ 5
@@ -727,8 +723,7 @@ lemma New.BesselSystem.gramKernelBound_spec {𝔰 : Shape} {B M : ℝ} {f : ℕ}
       (norm_inv_mul_le_of_besselLength_le hM_eight le_rfl h_disc h_cell.norm_inv_le hs v.prop hz
         hgz)
 
-/-- The scale of the Gram kernel expressed in terms of the frame bound and Gram discriminant.
-Rewritten from `New.BesselSystem.exists_isOpenCellBound`. -/
+/-- The scale of the Gram kernel expressed in terms of the frame bound and Gram discriminant. -/
 noncomputable def New.RealPlace.openCellKernelScale {𝔰 : Shape} (γ : 𝔰.G₁) (ρ : ℝ) : ℝ :=
   ρ ^ (9 * 𝔰.n) / gramDiscReal (realFrameGram γ)
 

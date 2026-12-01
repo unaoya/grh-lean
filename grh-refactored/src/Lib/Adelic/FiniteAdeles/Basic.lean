@@ -578,8 +578,7 @@ lemma exists_natCast_smul_mem_of_isCompact {M : Type*} [AddCommMonoid M] [Module
   exact ⟨N, one_le_iff_ne_zero.1 hN, fun x hx ↦ by simpa using hN_mem x hx⟩
 
 open scoped Classical in
-/-- The least positive natural multiplier sending the compact set into the neighborhood.
-Rewritten from `New.exists_natCast_smul_mem_of_isCompact`. -/
+/-- The least positive natural multiplier sending the compact set into the neighborhood. -/
 def minimumCompactMultiplier (E : Type*) [Field E] [NumberField E]
     {M : Type*} [AddCommMonoid M] [Module (𝔸f E) M] [TopologicalSpace M] [ContinuousSMul (𝔸f E) M]
     {K U : Set M} (hK : IsCompact K) (hU : U ∈ nhds 0) : ℕ :=
@@ -612,8 +611,7 @@ lemma exists_forall_mul_mem_Ô {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) :
     (isOpen_Ô.mem_nhds (zero_mem _))
 
 open scoped Classical in
-/-- The least positive common denominator of a finite family of finite adeles.
-Rewritten from `New.exists_forall_mul_mem_Ô`. -/
+/-- The least positive common denominator of a finite family of finite adeles. -/
 def minimumCommonDenominator {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) : ℕ :=
   Nat.find (exists_forall_mul_mem_Ô x)
 
@@ -624,8 +622,7 @@ lemma minimumCommonDenominator_spec {ι : Sort*} [Finite ι] (x : ι → 𝔸f E
     N ≠ 0 ∧ ∀ i : ι, (N : 𝔸f E) * x i ∈ Ô E :=
   Nat.find_spec (exists_forall_mul_mem_Ô x)
 
-/-- Translate the integral multiples of `c` by the finite adele `y₀`.
-Rewritten from `New.exists_mem_nhds_isIntegral_sub_div`. -/
+/-- Translate the integral multiples of `c` by the finite adele `y₀`. -/
 def integralMultipleNeighborhood {E : Type*} [Field E] [NumberField E]
     (y₀ : 𝔸f E) (c : ℕ) : Set (𝔸f E) :=
   {y | ∃ z ∈ Ô E, y - y₀ = c * z}
@@ -734,8 +731,7 @@ lemma denseRange_algebraMap_finAdele : DenseRange ((↑) : E → 𝔸f E) := by
   exact (C.smul_mem_iff (cast_ne_zero.2 hN : (N : E) ≠ 0)).1
     (by simpa [cast_smul_eq_nsmul] using h_int (hx ()))
 
-/-- Divide a supplied integral numerator by the least common denominator of the adele.
-Rewritten from `New.exists_sub_mem_Ô`. -/
+/-- Divide a supplied integral numerator by the least common denominator of the adele. -/
 def finAdeleResidueOfNumerator (x : 𝔸f E) (b : 𝓞 E) : E :=
   (b : E) / minimumCommonDenominator (fun _ : Unit ↦ x)
 
@@ -758,8 +754,7 @@ lemma exists_finAdeleResidueNumerator (x : 𝔸f E) :
     rw [mul_sub, h_frac, ← neg_sub (algebraMap E (𝔸f E) (b : E)), hy', mul_neg]
   exact ⟨b, (isUnit_natCast_finAdele hN).mul_left_cancel h_eq ▸ neg_mem y.property⟩
 
-/-- Read one candidate numerator from its base-`N` digits in the supplied ordered integral basis.
-Rewritten from `New.exists_sub_mem_Ô`. -/
+/-- Read one candidate numerator from its base-`N` digits in the supplied ordered integral basis. -/
 def finAdeleResidueCandidate {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (N : ℕ)
     (i : Fin (N ^ k)) : 𝓞 E :=
   basis.equivFun.symm fun j ↦ ((finFunctionFinEquiv.symm i j).val : ℤ)
@@ -808,8 +803,7 @@ lemma finAdeleResidueCandidate_exists {k : ℕ} (basis : Module.Basis (Fin k) �
   simpa using add_mem hb (coe_mem_Ô c)
 
 open scoped Classical in
-/-- The representative with the first matching base-`N` digits in the supplied integral basis.
-Rewritten from `New.exists_sub_mem_Ô`. -/
+/-- The representative with the first matching base-`N` digits in the supplied integral basis. -/
 noncomputable def finAdeleResidueRepresentative {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (x : 𝔸f E) : E :=
   let N := minimumCommonDenominator (fun _ : Unit ↦ x)

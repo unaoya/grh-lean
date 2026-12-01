@@ -910,8 +910,7 @@ lemma oneRowBoxCount {a : ℕ} {m : Type} [Fintype m] {k : ℕ → ℕ}
     ∑ h ∈ range (card m), h * k h = a := by
   grind [sum_eq_ite 1]
 
-/-- Count how often each letter occurs in the row.
-Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+/-- Count how often each letter occurs in the row. -/
 noncomputable def oneRowMonomial {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
     [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
     (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)
@@ -919,8 +918,7 @@ noncomputable def oneRowMonomial {a : ℕ} {m σ : Type} [Fintype m] [DecidableE
   ⟨∑ h, ∑ j, ∑ s, Finsupp.single (q.symm ((i ()).val h j s)) 1,
     by simp [sum_comm (γ := σ), ← oneRowBoxCount h_card h_k_eq, sum_range, mul_comm]⟩
 
-/-- Each one-row basis polynomial is the monomial of its counts in the first column.
-Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+/-- Each one-row basis polynomial is the monomial of its counts in the first column. -/
 lemma oneRowMonomial_nablaBasis {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
     [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
     (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)
@@ -979,8 +977,7 @@ lemma oneRowMonomial_bijective {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq 
     simp [hφ, rename_bind₁, h_ne] at h_coeff
 
 /-- Identify the one-row Weyl basis with monomials. The inverse uses finite search for the unique
-basis index with the given counts.
-Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+basis index with the given counts. -/
 noncomputable def oneRowMonomialEquiv {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
     [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
     (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0) :
@@ -990,8 +987,7 @@ noncomputable def oneRowMonomialEquiv {a : ℕ} {m σ : Type} [Fintype m] [Decid
   left_inv := Fintype.leftInverse_bijInv (oneRowMonomial_bijective q h_card h_k_eq)
   right_inv := Fintype.rightInverse_bijInv (oneRowMonomial_bijective q h_card h_k_eq)
 
-/-- In the monomial numbering, the one-row Schur matrix is the transposed symmetric power.
-Rewritten from `New.exists_equiv_schur_one_row_eq_symPowMatrix`. -/
+/-- In the monomial numbering, the one-row Schur matrix is the transposed symmetric power. -/
 lemma oneRowMonomialEquiv_spec {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq m]
     [Fintype σ] [DecidableEq σ] {k : ℕ → ℕ} (q : σ ≃ m) (h_card : 1 < Fintype.card m)
     (h_k_eq : ∀ i : ℕ, i > 0 → i < Fintype.card m → k i = if i = 1 then a else 0)

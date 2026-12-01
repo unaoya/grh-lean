@@ -13,7 +13,7 @@ source forms with values integral for `L_0`.
 
 ## Main definitions and results
 
-* `New.Data.nonInducedPlaces`, `New.Data.upIntegralForms`: the places `Σ_N` and the module `𝒜'`.
+* `New.Data.nonInducedPlaces`, `New.Data.UpIntegralForm`: the places `Σ_N` and the module `𝒜'`.
 * `New.Data.upOperator_mem_sourceForm`: the operator `Up = upOperator (D.formRepAtN 0)` preserves
   the source forms `D.SourceForm`, the forms on `X_0` fixed by its level.
 
@@ -259,7 +259,7 @@ mean over the powers of the scaling `D.scalingGenerator u` is `0`. Then `φ` is 
 `ρ`: for each `w` in `Σ_N` it has the form `ψ - ρ x ψ`, with `x` an integral unit scalar matrix that
 is `1` modulo `N` at the other places of `Σ_N`.
 Rewritten using `splitScalarUnit`. -/
-lemma mem_ramified_of_mem_ramifiedSourceForms {φ : D.SourceForm} (hφ : φ ∈ D.ramifiedSourceForms) :
+lemma mem_ramified_of_mem_ramifiedSourceForm {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     φ.val ∈ ramified (D.formRepAtN 0) := by
   intro w
   -- One of `w`, `w̄` is a place `u ∣ π`, and the scaling at `u` is an integral unit scalar at `w`.
@@ -334,8 +334,8 @@ lemma upOperator_mem_sourceForm {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
 values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic
 integers. Here `Up` is the operator `upOperator` at `Σ_N` (see `upOperator_mem_sourceForm`), and
 `ϱ = D.ϱ` with `ϱ + 1 = m / 2`. The module does not depend on the twist. -/
-abbrev upIntegralForms : Submodule embValRing (D.FormX 0) :=
-  (integralFormsAt D.SourceForm (D.diagPointN 0)).comap
+abbrev UpIntegralForm : Submodule embValRing (D.FormX 0) :=
+  (IntegralFormAt D.SourceForm (D.diagPointN 0)).comap
     ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)).restrictScalars embValRing)
 
 end New.Data

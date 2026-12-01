@@ -146,7 +146,7 @@ lemma constantRows_mul_transpose_eq_mul_fromBlocks (j : D.LiftIndex) (i : D.RowC
   · -- A row that is a standard basis vector, in a block where the matrix is the identity.
     obtain z | z | z | z := z
     all_goals
-      simp [constantRows, inclMatrix, one_apply]
+      simp [constantRows, one_apply]
       split <;> simp [one_apply, eq_comm]
   · -- A row of τ(Y), supported on the block of B.
     obtain z | z | z | z := z <;> simp [constantRows, mul_apply]
@@ -575,7 +575,7 @@ lemma norm_mul_modKernelStdSpace_one_le_one {j : D.LiftIndex} {c : ℂ}
   simpa [h_inv, Prod.mk_one_one] using
     hc.norm_le_one .one hb h𝔪 hΨ (isHomogeneous_one _ _) hp (one_mem _) hγ (one_mem _)
 
-/-- Conjugation phase of the first-factor pair. Rewritten from `exists_star_leftSideSeries_eq_classSum`. -/
+/-- Conjugation phase of the first-factor pair. -/
 noncomputable def leftSidePhase (j : D.LiftIndex) : ℂ :=
   thetaNegSourcePhase (stdSpace D.E (Fin j)) (stdSpace D.E (FirstFactorIndex j))
 
@@ -591,8 +591,7 @@ are the spaces on `FirstFactorIndex j` and `AddedIndex j`, and the last two kern
 ϖ²Q. Here `Ψ x` is the conjugate, at `normNegOne • x` (a chosen element of norm −1, reduced), of the
 indicator of the matrix of the inclusion E^j → V″ (`inclMatrix`), and `b'` is the inverse of the
 character `firstFactorChar ϑ j` times the power rank V″ of `upsilonU1` (υ on the norm-one ideles).
-The scalars `c₀`, `c₁`, `c₂` and the integer `H` are arbitrary.
-Rewritten from `exists_star_leftSideSeries_eq_classSum`. -/
+The scalars `c₀`, `c₁`, `c₂` and the integer `H` are arbitrary. -/
 lemma leftSidePhase_spec (j : D.LiftIndex) :
     let c := leftSidePhase j
     ‖c‖ = 1 ∧ ∀ (c₀ c₁ c₂ : ℂ) (H : ℤ)
@@ -659,8 +658,7 @@ lemma leftSidePhase_spec (j : D.LiftIndex) :
   rw [Pi.star_apply, Pi.smul_apply, smul_eq_mul, h_scalar, h_series]
   simp [h_coord, map_classSum, θ, ← Int.cast_smul_eq_zsmul ℂ H]
 
-/-- Normalizing scalar of the left-side series, assembled from the three kernel scales.
-Rewritten from `exists_isIntegralAndSmall_leftSideSeries`. -/
+/-- Normalizing scalar of the left-side series, assembled from the three kernel scales. -/
 noncomputable def leftSideSeriesScale (j : D.LiftIndex) : ℂ :=
   let c₀ := modKernelScale (Fin D.m) D.CarrierIndex D 0
   let c₁ := modKernelScale (Fin j) (FirstFactorIndex j) D 0
@@ -674,9 +672,8 @@ does not divide `ϑ.normQ`, the product of the norms of the places in `ϑ.Q`, th
 h⁻¹ · ιₚ(y) are `p`-integral (`New.weylGauge` ≤ 1), and if `ϑ.Q = ∅`, every conjugate φ ∘ y,
 φ ∈ Aut(ℂ), has squared norm at most exp(f m b log² b), with the number f = `D.f` of infinite
 places, m = `D.m`, the weight b = `D.b` and log b = `D.logB`.
-Rewritten using `stackedMinorDegreeAndDenominator`.
-Rewritten using `modKernelScale_spec`.
-Rewritten from `exists_isIntegralAndSmall_leftSideSeries`. -/
+The proof uses `stackedMinorDegreeAndDenominator`.
+The proof uses `modKernelScale_spec`. -/
 lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
     leftSideSeriesScale j ≠ 0 ∧ ∀ (i : ChoiceIndex j) (ϑ : D.TameChar) (h : Gf D.E (FirstFactorIndex j)),
       IsIntegralAndSmall ϑ j h (star (leftSideSeriesScale j • leftSideSeries ϑ j i h)) := by

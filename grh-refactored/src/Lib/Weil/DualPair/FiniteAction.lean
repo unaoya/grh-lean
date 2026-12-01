@@ -294,8 +294,7 @@ x_T · x · x_S⁻¹ has rational entries, x_S = `S.x` and x_T = `T.x` being the
 matrices in GL(𝔸); the point of Hom(S,T) is x_T ⊗ (x_S⁻¹)ᵀ. -/
 lemma Space.mem_ratVectors_hom {x : n' × n → 𝔸 E} :
     x ∈ (S.hom T).ratVectors ↔ T.x.val * vecToMatrix x * S.x⁻¹.val ∈ ratMatrices E n' n := by
-  simp [mem_ratVectors_iff, hom, kronecker_mulVec_eq_matrixToVec, mem_ratVectors, mem_ratMatrices,
-    matrixToVec]
+  simp [mem_ratVectors_iff, hom, kronecker_mulVec_eq_matrixToVec, mem_ratVectors, mem_ratMatrices]
 
 omit [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] [Fintype n₁] [DecidableEq n₁]
   [Fintype n₂] [DecidableEq n₂] in
@@ -306,8 +305,8 @@ lemma homSigns_sum_target (hs : s ∘ e = s₁ ⊕ᵥ s₂) :
     homSigns s' s ∘ (sumProdDistrib n₁ n₂ n').symm.trans (e.prodCongr (Equiv.refl n')) =
       homSigns s' s₁ ⊕ᵥ homSigns s' s₂ := by
   ext (⟨i, j⟩ | ⟨i, j⟩) : 1
-  · simpa [pairSign] using congrFun hs (Sum.inl i)
-  · simpa [pairSign] using congrFun hs (Sum.inr i)
+  · simpa using congrFun hs (Sum.inl i)
+  · simpa using congrFun hs (Sum.inr i)
 
 omit [Fintype n'] [DecidableEq n'] [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂] in
 /-- The signs of Hom(V₁ ⊕ V₂, T), for signs `s₁`, `s₂` and `s'` of V₁, V₂ and T, split into those of
@@ -461,7 +460,7 @@ lemma pairWeil_negSource (h : G E s') (f : 𝒮 (S.hom T)) :
   -- `negSource` is a scalar map, so it intertwines the two actions on vectors, hence on data up to
   -- the ratio of the multipliers (`CoordChange.map_omega`), which `conj_weilMultiplier_of_eq_neg`
   -- computes.
-  have h_signs : homSigns (-s) s' = -homSigns s s' := by simp [funext_iff, pairSign]
+  have h_signs : homSigns (-s) s' = -homSigns s s' := by simp [funext_iff]
   have h_mat : (onHom (g.neg, h)).adeleMatrix = (onHom (g, h)).adeleMatrix := by simp [← map_inv]
   have ω_eq : negSource.map ((S.hom T).ω (onHom (g, h)) f) =
       (upsilonU1.val (onHom (g, h)).det : ℂ) •
@@ -477,7 +476,7 @@ lemma pairWeil_negSource (h : G E s') (f : 𝒮 (S.hom T)) :
 
 variable (S T)
 
-/-- Phase of conjugation on the theta functional. Rewritten from `exists_theta_negSource`. -/
+/-- Phase of conjugation on the theta functional. -/
 noncomputable def thetaNegSourcePhase : ℂ :=
   conj (negSource.thetaOmegaPhase (S.hom T) (S.neg.hom T) 1)
 
@@ -485,8 +484,7 @@ noncomputable def thetaNegSourcePhase : ℂ :=
 theta functional `θ` of `Hom(S⁻, T)` (with `S⁻ = S.neg`) at `c • negSource.map f` is the complex
 conjugate of `θ f` for `Hom(S, T)`. Here `negSource.map` is the antilinear map from data on
 `Hom(S, T)` to data on `Hom(S⁻, T)` induced by the change of coordinates x ↦ (1, u⁻¹)x, where u is
-the chosen element of Ô of norm −1.
-Rewritten from `exists_theta_negSource`. -/
+the chosen element of Ô of norm −1. -/
 lemma thetaNegSourcePhase_spec :
     ‖thetaNegSourcePhase S T‖ = 1 ∧
       ∀ f : 𝒮 (S.hom T), (S.neg.hom T).θ (thetaNegSourcePhase S T • negSource.map f) = conj ((S.hom T).θ f) := by

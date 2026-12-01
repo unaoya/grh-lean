@@ -507,8 +507,7 @@ lemma HasCellRank.paddedLeading_mul_inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ +
     paddedLeading j (S.frameProducts γ) * (paddedLeading j (S.frameProducts γ))⁻¹ = 1 := by
   simp [h.leadingMinor_ne_zero]
 
-/-- The standard-frame coordinates of the moved column of the inverse padded matrix.
-Rewritten from `New.Filling.HasCellRank.exists_shared_frame_vector`. -/
+/-- The standard-frame coordinates of the moved column of the inverse padded matrix. -/
 noncomputable def sharedFrameCoords {S : Filling E 𝔰} (j : Fin (𝔰.ϱ + 2)) (γ : S.G E)
     (b : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
   movedFrameCoords γ ((paddedLeading j (S.frameProducts γ))⁻¹.col b)
@@ -518,8 +517,7 @@ from `j` on, and the leading minor `D_j` of the matrix `Z = S.frameProducts γ` 
 with `γ f` is nonzero. The matrix `paddedLeading j Z` keeps the rows `a < j` of `Z` and has rows of
 the identity elsewhere; its determinant is `D_j`, so it is invertible. For `b ≥ j`, the combination
 of the columns `frameImage γ` of `γ f` whose coefficients form column `b` of its inverse is
-`frameImage 1 *ᵥ sharedFrameCoords j γ b`, so it lies in the span of `f`.
-Rewritten from `New.Filling.HasCellRank.exists_shared_frame_vector`. -/
+`frameImage 1 *ᵥ sharedFrameCoords j γ b`, so it lies in the span of `f`. -/
 lemma HasCellRank.sharedFrameCoords_spec {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) {b : Fin (𝔰.ϱ + 1)} (hjb : j.val ≤ b.val) :
     frameImage 1 *ᵥ sharedFrameCoords j γ b =

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.Spanning.Unfolding.Setup
 public import New.Derivatives.Vacuum.AdelicRepresentatives
@@ -117,7 +117,7 @@ lattice basis does. -/
 lemma ratToFin_mem_besselU_iff {γ : S.G E} : S.ratToFin γ ∈ besselU ↔ γ ∈ besselU := by
   have h_entry (i j : 𝔰.BesselIndex) :
       (S.toLatticeBasis.symm (S.ratToFin γ)).val i j = algebraMap E (𝔸f E) (γ.val i j) := by
-    simp [ratToFin, adelicToFin, ratToAdelic, U.map]
+    simp [ratToFin, adelicToFin, ratToAdelic]
   rw [← S.toLatticeBasis.apply_symm_apply (S.ratToFin γ), toLatticeBasis_mem_besselU]
   -- The conditions on the entries are reflected by the injective map `E → 𝔸f E`.
   have h_one (i j : 𝔰.BesselIndex) : (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)) i j =
@@ -137,8 +137,7 @@ lemma toLatticeBasis_symm_mem_besselH {x : S.GFin} (hx : x ∈ besselH) :
     S.toLatticeBasis.symm x ∈ besselH := by
   apply mul_mem (mul_mem _ hx.out) <;> aesop (add simp Matrix.one_apply)
 
-/-- Read the definite block of a finite adelic Bessel Levi element in the rational coordinates.
-Rewritten from `New.Filling.exists_besselS_mem_termsOver`. -/
+/-- Read the definite block of a finite adelic Bessel Levi element in the rational coordinates. -/
 noncomputable def besselHFinFactor {x : S.GFin} (hx : x ∈ besselH) : Gf E 𝔰.κ :=
   besselHFactor (toLatticeBasis_symm_mem_besselH hx) (by simp [← piN_mul_star])
 
@@ -222,7 +221,7 @@ lemma simpleRootSum_adelicToFin (u : S.G (𝔸 E)) :
       (S.adelicToFin u).val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
         (u.val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ)).2 := by
     cases a.succ using Fin.lastCases <;>
-      simp [adelicToFin, besselLatticeBasis, mul_apply, U.map, toLatticeBasis, Matrix.one_apply]
+      simp [adelicToFin, besselLatticeBasis, mul_apply, toLatticeBasis, Matrix.one_apply]
   simp only [simpleRootSum, snd_sum, h_entry]
 
 /-- The sum of the entries just above the diagonal on the frame commutes with the embedding of
@@ -405,14 +404,12 @@ lemma frameImage_mulVec (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) (x : F
 variable [StarRing A]
 
 /-- The vector representing a row against an invertible Hermitian matrix.
-Extracted by multiplying the row by the inverse and conjugating.
-Rewritten to give the construction explicitly. -/
+Extracted by multiplying the row by the inverse and conjugating. -/
 noncomputable def hermitianRowVector (J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A)
     [hJ : IsHermitianUnit J] (l : 𝔰.BesselIndex → A) : 𝔰.BesselIndex → A :=
   star (l ᵥ* ↑hJ.isUnit.unit⁻¹)
 
-/-- For an invertible hermitian matrix `J`, every row vector is `vᴴ J` for some `v`.
-Rewritten using the explicit construction. -/
+/-- For an invertible hermitian matrix `J`, every row vector is `vᴴ J` for some `v`. -/
 lemma hermitianRowVector_spec (J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) [hJ : IsHermitianUnit J]
     (l : 𝔰.BesselIndex → A) : star (hermitianRowVector J l) ᵥ* J = l := by
   unfold hermitianRowVector
@@ -450,8 +447,7 @@ lemma frameEichler_isometry {v : 𝔰.BesselIndex → A} [hJ : IsHermitianUnit T
   rw [← hu]
   exact u.prop
 
-/-- The Eichler map that moves the combination with coefficients `j` by the form of `v`.
-Rewritten from `New.exists_mem_besselU_eq_eichlerMap`. -/
+/-- The Eichler map that moves the combination with coefficients `j` by the form of `v`. -/
 def frameEichler {v : 𝔰.BesselIndex → A} [hJ : IsHermitianUnit T.splitGram]
     [TraceOne A] (a : Fin (𝔰.ϱ + 1)) (j : Fin (𝔰.ϱ + 1) → A) (r : A)
     (hj : ∀ b : Fin (𝔰.ϱ + 1), a ≤ b → j b = 0)
@@ -468,8 +464,7 @@ to the frame vectors of index below `a`. Let `τ = TraceOne.element` be the chos
 `τ + τ̄ = 1`, and `ς = τ h(v, v)`. Then the Eichler map `eichlerMap J x v ς : y ↦ y + h(v, y) x -
 h(x, y) (v + ς x)` is an element `u` of the unipotent group `besselU`. Its `simpleRootSum`, the sum
 of the entries just above the diagonal on the frame, is `r h(v, f j')`, where `j' = cons 0 (init j)`
-is `j` shifted by one place.
-Rewritten from `New.exists_mem_besselU_eq_eichlerMap`. -/
+is `j` shifted by one place. -/
 lemma frameEichler_spec {v : 𝔰.BesselIndex → A} [hJ : IsHermitianUnit T.splitGram]
     [TraceOne A] (a : Fin (𝔰.ϱ + 1)) (j : Fin (𝔰.ϱ + 1) → A) (r : A) {m : 𝔰.BesselIndex → A}
     (hm : star v ᵥ* T.splitGram = m) (hj : ∀ b : Fin (𝔰.ϱ + 1), a ≤ b → j b = 0)
@@ -572,8 +567,7 @@ lemma reduceAboveM_false (p : Σ i : Fin 2, S.chosenPlaces i) :
 lemma reduceAboveM_true (p : Σ i : Fin 2, S.chosenPlaces i) :
     S.reduceAboveM (p, true) = (reduceAt (p.snd : FinPlace E)).comp (starRingEnd (Ô E)) := rfl
 
-/-- The integral lift of a finite adelic isometry in the lattice stabilizer.
-Rewritten from `New.Filling.exists_map_eq_of_mem_latticeStabilizer`. -/
+/-- The integral lift of a finite adelic isometry in the lattice stabilizer. -/
 def integralUnitaryLift (k : S.latticeStabilizer) : (S.latticeMiddle (Ô E)).G :=
   let M := intGL.toMatrix ((S.GFin.subtype.subgroupComap (intGL 𝔰.BesselIndex (Ô E))) k)
   U.of isUnit M (by
@@ -583,8 +577,7 @@ def integralUnitaryLift (k : S.latticeStabilizer) : (S.latticeMiddle (Ô E)).G :
       exact k.val.prop
     exact Matrix.map_injective (Ô E).subtype_injective h_form)
 
-/-- The integral lift maps back to the original finite adelic isometry.
-Rewritten from `New.Filling.exists_map_eq_of_mem_latticeStabilizer`. -/
+/-- The integral lift maps back to the original finite adelic isometry. -/
 lemma integralUnitaryLift_spec (k : S.latticeStabilizer) :
     U.map (Ô E).subtype coe_star_Ô (S.map_splitGram_latticeMiddle (Ô E).subtype)
       (S.integralUnitaryLift k) = k.val :=
@@ -756,7 +749,7 @@ lemma New.map_heisenbergElem_finAdele {T : 𝔰.Form E} [IsHermitianUnit T] {T' 
       heisenbergElem (T := T') a (fun i ↦ (v i : 𝔸f E), skewPart (t : 𝔸f E)) := by
   -- Both sides are the same polynomial expression in `v`, `t`, `τ = 1 / 2` and the Gram matrix.
   ext
-  simp [inclMatrix, U.map, heisenbergElem, eichlerMap, ← hT, vecMulVec, vecMul, dotProduct, mulVec,
+  simp [heisenbergElem, eichlerMap, ← hT, vecMulVec, vecMul, dotProduct, mulVec,
     apply_ite (algebraMap E (𝔸f E)), apply_ite star, element, -sum_sum_type,
     -splitGram_eq_ite_oppositeIndex, Pi.single_apply, Matrix.one_apply]
 
@@ -911,15 +904,13 @@ lemma besselApproxNeighborhood_mem_nhds {x : S.GFin} (hx : x ∈ besselU) (y : S
   simp [besselApproxNeighborhood, besselWord_coordinates_top h_bessel]
 
 /-- A rational unipotent point in the prescribed congruence neighborhood, obtained from the
-finite adelic Heisenberg coordinates and a numbered integral basis.
-Rewritten from `New.Filling.exists_besselU_approx`. -/
+finite adelic Heisenberg coordinates and a numbered integral basis. -/
 noncomputable def besselUApprox {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) : S.G E :=
   besselWord (finAdeleVectorRepresentative basis (besselCoordinates (S.toLatticeBasis.symm x))
     (besselApproxNeighborhood_mem_nhds hx y)) 𝔰.ϱ
 
-/-- The approximating point is unipotent and has the required congruence.
-Rewritten from `New.Filling.exists_besselU_approx`. -/
+/-- The approximating point is unipotent and has the required congruence. -/
 lemma besselUApprox_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
     besselUApprox basis hx y ∈ besselU ∧
@@ -932,7 +923,7 @@ lemma besselUApprox_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
   have h_map (u : S.G E) : S.ratToFin u = S.toLatticeBasis (φ u) := by
     apply S.toLatticeBasis.symm.injective
     ext
-    simp [φ, ratToFin, adelicToFin, ratToAdelic, U.map]
+    simp [φ, ratToFin, adelicToFin, ratToAdelic]
   change y⁻¹ * (x⁻¹ * S.ratToFin (besselWord p 𝔰.ϱ)) * y ∈ S.principalLevel
   rw [h_map]
   have h_word := map_besselWord (S.map_splitGram_ratMiddle E (algebraMap E (𝔸f E))) p 𝔰.ϱ
@@ -1011,14 +1002,12 @@ lemma eq_and_mem_classUnipotent_of_besselS [hS : S.IsAdmissible] {c d : S.Classe
     eq_and_eq_one_of_doubleCoset_rep Quotient.out_eq h_free η h_level
   exact ⟨rfl, by simpa using hu, by simpa [translateByClassReps] using hγ_level⟩
 
-/-- Approximate a finite adelic unipotent point after conjugating by the class representative.
-Rewritten from `New.Filling.exists_rat_approx_unipotentChar_eq`. -/
+/-- Approximate a finite adelic unipotent point after conjugating by the class representative. -/
 noncomputable def classUnipotentApprox {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (c : S.Classes) {u : S.GFin} (hu : u ∈ besselU) : S.G E :=
   besselUApprox basis ((besselS_le_normalizer_besselU (classRep_mem_besselS c) u).1 hu) (S.classRep c)
 
-/-- The approximating point preserves the character as well as the congruence.
-Rewritten from `New.Filling.exists_rat_approx_unipotentChar_eq`. -/
+/-- The approximating point preserves the character as well as the congruence. -/
 lemma classUnipotentApprox_spec [_hS : S.IsAdmissible] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) {u : S.GFin} (hu : u ∈ besselU) :
     let u₀ := classUnipotentApprox basis c hu

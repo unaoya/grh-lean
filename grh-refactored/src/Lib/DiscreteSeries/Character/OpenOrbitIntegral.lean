@@ -316,14 +316,15 @@ lemma kTypeNormSq_mul_kTypeChar_eq_integral (hg : l.HasGap h) (x : n → Circle)
     weightMinors Λ (z.1⁻¹ * (signMatrix ε)⁻¹ * z.1 * z.2) * starRingEnd ℂ (weightMinors Λ z.2) /
       weightMinors (-paramAddRho l) ((z.2 : Matrix n n ℂ)ᴴ * (z.1⁻¹ * A * z.1) * z.2)
   have Φ_int : Integrable Φ ((haarK 1).prod (haarK 1)) := integrable_of_compactSpace <| by
-    fun_prop (disch := simp (disch := simp [*, GeneralLinearGroup.det_ne_zero]) [A,
-      maxCompactU.coe_inv, GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero])
+    fun_prop (disch := simp (disch := simp [*, GeneralLinearGroup.det_ne_zero, -diagTorus_val])
+      [A, maxCompactU.coe_inv, GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero,
+        -diagTorus_val])
   have expand (y : K) :
       weightMinors Λ (y⁻¹ * diagTorusK x * y).1 = (∫ k, Φ (y, k) ∂haarK 1) / Λ.kTypeNormSq := by
     -- split `y⁻¹ x y = a * z` with `a = y⁻¹ J⁻¹ y` and `z = y⁻¹ A y` accretive
     let a : Matrix n n ℂ := y⁻¹ * (signMatrix ε)⁻¹ * y
     have split : a⁻¹ * ((y⁻¹ * diagTorusK x * y : K) : Matrix n n ℂ) = y⁻¹ * A * y := by
-      simp [a, A, diagTorus, mul_assoc, Matrix.mul_inv_rev, IsHermitianInvolution.det_ne_zero]
+      simp [a, A, mul_assoc, Matrix.mul_inv_rev, IsHermitianInvolution.det_ne_zero]
     have h_acc : (a⁻¹ * ((y⁻¹ * diagTorusK x * y : K) : Matrix n n ℂ)).IsAccretive := by
       rw [split]
       simp [maxCompactU.coe_inv, hA, GeneralLinearGroup.det_ne_zero]
@@ -414,8 +415,8 @@ lemma orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) :
   have F_cont : Continuous (F · : GL n ℂ → ℂ) := by
     -- both arguments are invertible, and the denominator is a minor of an accretive matrix
     unfold F
-    fun_prop (disch := simp (disch := simp [*, GeneralLinearGroup.det_ne_zero])
-      [GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero])
+    fun_prop (disch := simp (disch := simp [*, GeneralLinearGroup.det_ne_zero, -diagTorus_val])
+      [GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero, -diagTorus_val])
   obtain ⟨F_int, F_orbit⟩ : Integrable (fun g : USign ε ↦ F g) ∧ ∫ g : USign ε, F g =
       (∫ k : USign (1 : n → ℤˣ), F k) - offOrbitIntegral l (signMatrix ε * diagTorus ε x) :=
     integral_eq_sub_setIntegral_compl_openOrbit hg.injective ε

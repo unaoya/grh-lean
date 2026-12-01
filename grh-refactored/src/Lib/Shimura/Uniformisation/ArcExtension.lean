@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Geometry.GeometricPoints
-public import Lib.Shimura.ThetaGroup
+public import Lib.Shimura.AbelianScheme.ThetaGroup
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 

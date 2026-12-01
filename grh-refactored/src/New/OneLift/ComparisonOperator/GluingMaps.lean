@@ -76,20 +76,20 @@ instance : Module.Finite ℂ (SecondFactorFormValues j) := .pi
 /-- `𝒜^⊕`: one copy of the forms on `V°` for each choice. The level `J (ϖ²)` is sufficiently small
 (all stabilisers of classes are trivial), so a form is the table of its values at representatives
 of the classes, and an inner product is a plain sum over the classes. -/
-abbrev _root_.New.Data.FormTuples : Type := PiLp 2 fun _ : ChoiceIndex j × D.SecondFactorClasses ↦
+abbrev _root_.New.Data.FormTuple : Type := PiLp 2 fun _ : ChoiceIndex j × D.SecondFactorClasses ↦
   SecondFactorFormValues j
 
 variable {j} in
 /-- A tuple of forms on `V°` is integral at the place `φ` over `l` if all its values are, that is,
 have `weylGauge` at most `1`. A matrix acts on the values by its inverse transpose, so the gauge is
 that of the conjugate vector at the conjugate place. -/
-def IsIntegralFormTuple {l : ℕ} [Fact l.Prime] (φ : PadicPlace l) (ζ : FormTuples j) : Prop :=
+def IsIntegralFormTuple {l : ℕ} [Fact l.Prime] (φ : PadicPlace l) (ζ : FormTuple j) : Prop :=
   ∀ b : ChoiceIndex j × D.SecondFactorClasses,
     weylGauge (ι := ⟨φ.ιₚ.comp conj⟩) (untwistedDescentPair j).colsMinus 0 b.2.out (star (ζ b)) ≤ 1
 
 variable {j} in
 /-- The squared norm `‖ζ‖_σ²` of a tuple of forms on `V°`: a plain sum over the classes. -/
-def formTupleNormSq (σ : ℂ ≃+* ℂ) (ζ : FormTuples j) : ℝ :=
+def formTupleNormSq (σ : ℂ ≃+* ℂ) (ζ : FormTuple j) : ℝ :=
   ∑ b : ChoiceIndex j × D.SecondFactorClasses, weylNormSq (σ ∘ ζ b)
 
 /-- The rank `r + 9 m + 1` of `V″` is at most `2 n_m`. -/
@@ -234,8 +234,7 @@ lemma isGlued_glueLattice (i : ChoiceIndex j) : (splittingV j ϑ).IsGlued i.1 (g
 
 /-- The constant `c″ ≠ 0` that makes the vectors `c″ Υ_{ϑ,i} (h)` integral away from `Q`, and small
 for `ϑ = 1`. Here `Υ_{ϑ,i}` is `leftSideSeries`, a theta kernel times a class sum of theta kernels
-formed from the choice `i`. The constant depends neither on the twist nor on the choice.
-Rewritten from `firstFactorScale`. -/
+formed from the choice `i`. The constant depends neither on the twist nor on the choice. -/
 def firstFactorScale : ℂ := leftSideSeriesScale j
 
 lemma firstFactorScale_ne_zero : firstFactorScale j ≠ 0 :=
@@ -272,19 +271,19 @@ lemma firstFactorPairing_eq_mul_thirdExchangeLeftSide (i : ChoiceIndex j) (g : G
 /-- Let `y` be a good form on the hermitian space `W_j = D.spaceW j`. The theta series
 `firstFactorPairing j ϑ i` on `U(W_j)` of a twist `ϑ` and a choice `i` is a finite combination of
 theta kernels, so its product with `y` is a rapidly decreasing automorphic function. -/
-lemma mul_firstFactorPairing_mem_rapidFunctions (y : D.goodForms (D.spaceW j)) (i : ChoiceIndex j) :
-    (y : G D.E (D.signsW j) → ℂ) * firstFactorPairing j ϑ i ∈ (D.spaceW j).rapidFunctions := by
-  obtain ⟨hy, -⟩ := goodForms_mem_rapidOfLevel y dvd_rfl
+lemma mul_firstFactorPairing_mem_rapidAutomorphicForm (y : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
+    (y : G D.E (D.signsW j) → ℂ) * firstFactorPairing j ϑ i ∈ (D.spaceW j).RapidAutomorphicForm := by
+  obtain ⟨hy, -⟩ := goodForm_mem_rapidOfLevel y dvd_rfl
   have h_tame (w : FinPlace D.E) (hw : w ∉ ((D.descentPair ϑ j).levelModulus 2).places) :
       (D.descentPair ϑ j).tamePart w = 1 :=
         (D.descentPair ϑ j).tame_eq_one w (places_levelModulus.ge.mt hw)
   -- the class sum is a finite sum of multiples of the products of `y` with a theta kernel
   simp only [firstFactorPairing, kernelClassSum, classSum, finsum_eq_sum_of_fintype, Pi.mul_def,
     Finset.mul_sum, mul_smul_comm, ← Finset.sum_fn]
-  refine (D.spaceW j).rapidFunctions.toSubmodule.sum_mem fun h _ ↦ ?_
+  refine (D.spaceW j).RapidAutomorphicForm.toSubmodule.sum_mem fun h _ ↦ ?_
   rw [← Pi.smul_def]
   exact Submodule.smul_of_tower_mem _ _
-    (mul_modKernel_mem_rapidFunctions inferInstance h_tame hy _ _ (1, h.out))
+    (mul_modKernel_mem_rapidAutomorphicForm inferInstance h_tame hy _ _ (1, h.out))
 
 /-- The theta series `firstFactorPairing j ϑ i` on `U(W_j)` depends on the twist `ϑ` only through a
 scalar: there are numbers `c ϑ` such that `c ϑ` times the series is `firstFactorScale j` times the
@@ -342,7 +341,7 @@ sum, over the classes `h` of level `J_Λ` and `h°` of level `J (ϖ²)`, of the 
 class of `(h, h°) 𝗀` formed from the product vector `φ″ (h) · ζ (h°)` (`productForm`). Here `𝗀`
 is the matrix of `glueLattice j ϑ i`, `M = D.M`, and `l₁` is
 `DividedSplitting.denominatorExponent`, the exponent that repays the denominators of `𝗀`. -/
-@[simps -isSimp] def glue : FormTuples j →ₗ[ℂ] (D.descentPair ϑ j).FormV where
+@[simps -isSimp] def glue : FormTuple j →ₗ[ℂ] (D.descentPair ϑ j).FormV where
   toFun ζ := (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ) • ∑ b :
     ChoiceIndex j × D.SecondFactorClasses,
     stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex j) ↦
@@ -362,7 +361,7 @@ the classes `c` of `U(V°)` with representative `h° = c.out` and the classes `h
 Here `φ″ = firstFactor j ϑ i`, `ε` splits the basis of `V_j` into those of `V″` and `V°`, the
 product of vectors is `cartanProduct ε 1`, the point `(h, h°)` is the block matrix
 `U.block ε (h, h°)`, and `𝗀` is the matrix of the lattice `glueLattice j ϑ i`. -/
-lemma inner_adjoint_glue (φ : (D.descentPair ϑ j).FormV) (ζ : FormTuples j) :
+lemma inner_adjoint_glue (φ : (D.descentPair ϑ j).FormV) (ζ : FormTuple j) :
     inner ℂ ζ ((glue j ϑ).adjoint φ) =
       D.M ^ (splittingV j ϑ).denominatorExponent * ∑ i : ChoiceIndex j, ∑ c : D.SecondFactorClasses,
         stdClassSum (gluingLevel j ϑ i.1) fun h : Gf D.E (FirstFactorIndex j) ↦
@@ -393,14 +392,14 @@ lemma firstFactorChar_mul_upsilonU1_zpow :
 /-- A good form on `W_j` is invariant under the lifts `liftMod 𝗎` of the elements `𝗎` of the group
 `J̄¹` (`congruenceGroup`) of matrices modulo `ϖ²` that are `1` modulo `ϖ`, since these lifts lie in
 the level `J (ϖ)` that fixes it. -/
-lemma goodForm_mul_liftMod_congruenceGroup (y : D.goodForms (D.spaceW j))
+lemma goodForm_mul_liftMod_congruenceGroup (y : D.GoodForm (D.spaceW j))
     (u : (splittingV j 1).congruenceGroup) (g : G D.E (D.signsW j)) :
     (y : G D.E (D.signsW j) → ℂ) (g * (1, (liftMod u.val : Gf D.E D.RowIndex))) =
       (y : G D.E (D.signsW j) → ℂ) g := by
   have h_level : (liftMod u.val : Gf D.E D.RowIndex) ∈ levelOf D.chosenPlace ⊥ :=
     mem_levelOf.2 ⟨(liftMod u.val).prop,
       funext ((splittingV j 1).reduceAt_liftMod_congruenceGroup u)⟩
-  exact Space.mem_levelSpace_formRep_iff.1 (y : D.principalForms (D.spaceW j)).prop _ h_level g
+  exact Space.mem_levelSpace_formRep_iff.1 (y : D.PrincipalForm (D.spaceW j)).prop _ h_level g
 
 open scoped Classical in
 /-- The descent to `U(W_j)` of the form `glue j ϑ ζ` on `V_j` glued from a tuple `ζ` of forms on
@@ -410,7 +409,7 @@ Here `M = D.M`, `l₁ = denominatorExponent`, `c` is the scalar `weilScalar` of 
 `Ξ_i` is the theta series `firstFactorPairing j ϑ i`, the last factor is the pairing
 `thetaKernelPairing` of the copy `i` of `ζ` with the theta kernel `θ°` of `W_j, V°`, and `g u` is
 `g` times the lift `liftMod u`. -/
-lemma conj_normalizedDescent_glue (ϑ' : D.Twist) (ζ : FormTuples j) (g : G D.E (D.signsW j)) :
+lemma conj_normalizedDescent_glue (ϑ' : D.Twist) (ζ : FormTuple j) (g : G D.E (D.signsW j)) :
     conj ((D.descentPair ϑ j).normalizedDescent (glue j ϑ ζ) g) =
       ∑ i : ChoiceIndex j, ∑ u : (splittingV j ϑ').congruenceGroup,
         D.M ^ (splittingV j ϑ').denominatorExponent * (glueLattice j ϑ' i).weilScalar *
@@ -452,7 +451,7 @@ and `ζ` a tuple of forms on `V°`. The inner product of `ζ` with the adjoint o
 `glue j ϑ` at the lift is the integral, over `U(W_j)` modulo its rational points (`quotMeasure`), of
 `y` against the conjugate of the descent `normalizedDescent` of `glue j ϑ ζ`, its pairing with the
 theta kernel. -/
-lemma inner_adjoint_glue_goodLift_eq_integral (y : D.goodForms (D.spaceW j)) (ζ : FormTuples j) :
+lemma inner_adjoint_glue_goodLift_eq_integral (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
     inner ℂ ζ ((glue j ϑ).adjoint (D.goodLift ϑ j y)) =
       ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g *
         conj ((D.descentPair ϑ j).normalizedDescent (glue j ϑ ζ) g) ∂(D.spaceW j).quotMeasure := by
@@ -472,15 +471,15 @@ lemma inner_adjoint_glue_goodLift_eq_integral (y : D.goodForms (D.spaceW j)) (ζ
 
 /-- The product of a good form `y` on `W_j`, the series `Ξ_i = firstFactorPairing j ϑ i` and the
 pairing `⟨ζ, θ° (g, ·)⟩` (`thetaKernelPairing`) is a rapidly decreasing automorphic function. -/
-lemma mul_mul_thetaKernelPairing_mem_rapidFunctions (y : D.goodForms (D.spaceW j))
+lemma mul_mul_thetaKernelPairing_mem_rapidAutomorphicForm (y : D.GoodForm (D.spaceW j))
     (i : ChoiceIndex j) (ζ : D.SecondFactorClasses → SecondFactorFormValues j) :
     (y : G D.E (D.signsW j) → ℂ) * firstFactorPairing j ϑ i * thetaKernelPairing j ζ ∈
-      (D.spaceW j).rapidFunctions := by
+      (D.spaceW j).RapidAutomorphicForm := by
   -- the pairing is a finite sum of theta kernels
   simp only [funext (thetaKernelPairing.eq_1 j ζ), ← Finset.sum_fn, Finset.mul_sum]
-  exact (D.spaceW j).rapidFunctions.toSubmodule.sum_mem fun c _ ↦
-    mul_modKernel_mem_rapidFunctions (hasWeight_upsilonU1_zpow _) (by simp)
-      (mul_firstFactorPairing_mem_rapidFunctions j ϑ y i) _ _ (1, c.out)
+  exact (D.spaceW j).RapidAutomorphicForm.toSubmodule.sum_mem fun c _ ↦
+    mul_modKernel_mem_rapidAutomorphicForm (hasWeight_upsilonU1_zpow _) (by simp)
+      (mul_firstFactorPairing_mem_rapidAutomorphicForm j ϑ y i) _ _ (1, c.out)
 
 /-- Let `y` be a good form on `W_j`, `D.goodLift ϑ j y` its theta lift to `V_j` at the twist `ϑ`,
 and `ζ` a tuple of forms on `V°` with one copy `ζ_i` for each choice `i`. The inner product of `ζ`
@@ -491,8 +490,8 @@ with the adjoint of the gluing map `glue j ϑ` at the lift is the sum over `i` o
 trivial twist `1`. The series `Ξ_i` is `firstFactorPairing j ϑ i`, `thetaKernelPairing` pairs with
 the theta kernel `θ°` of `W_j, V°`, and `quotMeasure` integrates over the quotient of `U(W_j)` by
 its rational points. -/
-lemma inner_adjoint_glue_goodLift_eq_sum_integral (y : D.goodForms (D.spaceW j))
-    (ζ : FormTuples j) :
+lemma inner_adjoint_glue_goodLift_eq_sum_integral (y : D.GoodForm (D.spaceW j))
+    (ζ : FormTuple j) :
     inner ℂ ζ ((glue j ϑ).adjoint (D.goodLift ϑ j y)) =
       ∑ i : ChoiceIndex j, D.M ^ (splittingV j 1).denominatorExponent *
         (glueLattice j 1 i).weilScalar *
@@ -516,7 +515,7 @@ lemma inner_adjoint_glue_goodLift_eq_sum_integral (y : D.goodForms (D.spaceW j))
   have h_same (i : ChoiceIndex j) (u : V.congruenceGroup) :
       ∫ g, f i (g * k u) ∂μ = ∫ g, f i g ∂μ ∧ Integrable (fun g ↦ f i (g * k u)) μ := by
     obtain ⟨⟨h_cont, h_rat⟩, h_rapid⟩ :=
-      mul_mul_thetaKernelPairing_mem_rapidFunctions j ϑ y i fun c ↦ ζ (i, c)
+      mul_mul_thetaKernelPairing_mem_rapidAutomorphicForm j ϑ y i fun c ↦ ζ (i, c)
     exact (Space.integral_comp_mul_right (V := D.spaceW j) (liftMod u.val) h_rat h_cont).imp_right
       fun ⟨_, h_integrable⟩ ↦ h_integrable (h_rapid.integrable h_cont)
   -- Expand the descent of the glued form; the form `y` is invariant under the points `k u`.
@@ -544,9 +543,9 @@ lemma inner_adjoint_glue_goodLift_eq_sum_integral (y : D.goodForms (D.spaceW j))
 Let `l` be a prime coprime to `ϑ.1.normQ`, the product of the norms of the places in the set Q of
 the twist `ϑ`. Let `φ` be an embedding of `ℂ` in `ℂ_l` (`PadicPlace l`). If all values of the tuple
 `ζ` are integral at `φ`, so are all values of `glue j ϑ ζ`. -/
-lemma glue_mem_integralForms {l : ℕ} [Fact l.Prime] (φ : PadicPlace l)
-    (hl : l.Coprime ϑ.1.normQ) {ζ : FormTuples j} (hζ : IsIntegralFormTuple φ ζ) :
-    glue j ϑ ζ ∈ LevelForm.integralForms φ := by
+lemma glue_mem_integralForm {l : ℕ} [Fact l.Prime] (φ : PadicPlace l)
+    (hl : l.Coprime ϑ.1.normQ) {ζ : FormTuple j} (hζ : IsIntegralFormTuple φ ζ) :
+    glue j ϑ ζ ∈ LevelForm.IntegralForm φ := by
   -- All stabilisers are trivial, so `glue ζ` is `M ^ l₁` times a plain sum of forms supported on
   -- one class, and it is enough to bound the gauge of each term.
   simp_rw [glue_apply, classSum, finsum_eq_sum_of_fintype, smul_sum]
@@ -704,7 +703,7 @@ from the product of the vectors `firstFactor j 1 i h` and `ζ p`. Let `σ` be a 
 `A² exp (f m b log² b) ‖ζ‖_σ²`. Here `‖ζ‖_σ² = formTupleNormSq σ ζ`, `A = D.chosenGroupOrder` bounds
 the orders of the stabilisers, `f` is the number of infinite places, `m` the number of lifts and `b`
 the weight `exp D.logB`. -/
-lemma weylNormSq_evalForm_productForm_le (ζ : FormTuples j) (σ : ℂ ≃+* ℂ)
+lemma weylNormSq_evalForm_productForm_le (ζ : FormTuple j) (σ : ℂ ≃+* ℂ)
     (p : ChoiceIndex j × D.SecondFactorClasses) (h : Gf D.E (FirstFactorIndex j))
     (g : Gf D.E (D.RowIndex ⊕ Fin D.t)) :
     weylNormSq (σ ∘ evalForm g ((splittingV j 1).productForm (glueLattice j 1 p.1) (h, p.2.out)
@@ -747,7 +746,7 @@ lemma piM_sq_mem_placeAt_descentPair_one
 automorphism `σ` of `ℂ`, the squared norm `normSqAt σ` of the form `glue j 1 ζ` on `V_j` is at most
 `exp (2 f m b log² b)` times `‖ζ‖_σ²` (`formTupleNormSq`). Here `f` is the number of infinite
 places, `m` the number of lifts and `b` the weight `exp D.logB`. -/
-lemma normSqAt_glue_le (ζ : FormTuples j) (σ : ℂ ≃+* ℂ) :
+lemma normSqAt_glue_le (ζ : FormTuple j) (σ : ℂ ≃+* ℂ) :
     (glue j (1 : D.Twist) ζ).normSqAt σ ≤
       exp (2 * (D.f * D.m * D.b * D.logB ^ 2)) * formTupleNormSq σ ζ := by
   -- Each value of each term of `glue ζ` has norm at most `√(chosenGroupOrder ^ 2 * S)`. The norm of
@@ -958,7 +957,7 @@ lemma thetaKernelPairing_adjoint_glue_eq_zero {w : FinPlace D.E} {hw : star w �
     star ∘ kernelVector (untwistedDescentPair j) (upsilonU1 ^ (D.m / 2 - j : ℤ))
       (D.untwistedModulus 2) (Pi.single (inclMatrix _ inl) 1) (untwistedDescentPair j).colsMinus g
       c.out
-  let η : FormTuples j := .toLp 2 fun b ↦ if b.1 = i then θ b.2 else 0
+  let η : FormTuple j := .toLp 2 fun b ↦ if b.1 = i then θ b.2 else 0
   have h_slice (i' : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) :
       ∑ c : D.SecondFactorClasses,
         gramForm (cartanProduct (splittingV j ϑ).ε 1 (firstFactor j ϑ i' h) (η (i', c)))
@@ -1004,7 +1003,7 @@ with the adjoint of the gluing map `glue j ϑ` at the theta lift of `y`, and mul
 twist `ϑ`. The result is the sum over the choices `i` of the number `glueFactor j i` times the
 integral over `U(W_j)` modulo rational points of `y`, the function `choiceFn j i` and the pairing of
 the copy `i` of `ζ` with the theta kernel of `W_j, V°`. -/
-lemma twistFactor_mul_inner_adjoint_glue (y : D.goodForms (D.spaceW j)) (ζ : FormTuples j) :
+lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
     twistFactor j ϑ * inner ℂ ζ ((glue j ϑ).adjoint (D.goodLift ϑ j y)) =
       ∑ i : ChoiceIndex j, glueFactor j i *
         ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * choiceFn j i g *
@@ -1025,12 +1024,12 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.goodForms (D.spaceW j)) (ζ : Fo
 /-- The map `Θ°` from the good forms on `W_j` to tuples of forms on `V°` whose copy `i` is
 `c°_i ∫ y (g) 𝖥_i (g) θ° (g, ·) dg` (`inner_periodLift`). It is defined as `c′_1 glue_1* Θ_{j,1}`,
 the left side of the seesaw identity at the trivial twist. -/
-def periodLift : D.goodForms (D.spaceW j) →ₗ[ℂ] FormTuples j :=
+def periodLift : D.GoodForm (D.spaceW j) →ₗ[ℂ] FormTuple j :=
   twistFactor j 1 • (glue j 1).adjoint ∘ₗ D.goodLift (1 : D.Twist) j
 
 /-- The product of `Θ° y` with a tuple `ζ` is the sum over the choices `i` of `c°_i` times the
 integral of `y 𝖥_i` against the pairing of `θ° (g, ·)` with the copy `i` of `ζ`. -/
-lemma inner_periodLift (y : D.goodForms (D.spaceW j)) (ζ : FormTuples j) :
+lemma inner_periodLift (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
     inner ℂ ζ (periodLift j y) = ∑ i : ChoiceIndex j, glueFactor j i *
       ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * choiceFn j i g *
         thetaKernelPairing j (fun c : D.SecondFactorClasses ↦ ζ (i, c)) g
@@ -1048,7 +1047,7 @@ theorem twistFactor_smul_adjoint_glue_comp :
 /-- For a good form `y` on `W_j`, the glued form `glue j ϑ (periodLift j y)` is orthogonal to the
 false lifts at every split place off the level: the forms in the image of `e₀` that are killed by
 the Hecke polynomial operator and are orthogonal to the lifts. -/
-theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.goodForms (D.spaceW j)) :
+theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ
       (glue j ϑ (periodLift j y)) := by
   intro w hw hS φ hφ
@@ -1065,7 +1064,7 @@ theorem periodLift_injective : Function.Injective (periodLift j) := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦
     eq_zero_of_integral_choiceFn_thetaKernelPairing y fun i ζ ↦ ?_
   -- Test `Θ° y = 0` against the tuple that is `ζ` in the copy `i` and zero elsewhere.
-  let η : FormTuples j := .toLp 2 fun b : ChoiceIndex j × D.SecondFactorClasses ↦
+  let η : FormTuple j := .toLp 2 fun b : ChoiceIndex j × D.SecondFactorClasses ↦
     if b.1 = i then ζ b.2 else 0
   have h_test := inner_periodLift j y η
   -- The copies other than `i` contribute nothing.
@@ -1079,11 +1078,11 @@ nonzero good form. -/
 theorem twistFactor_ne_zero : twistFactor j ϑ ≠ 0 := by
   intro h_zero
   have h_lift : periodLift j = 0 := by simp [← twistFactor_smul_adjoint_glue_comp j ϑ, h_zero]
-  exact D.finrank_targetForms_ne_zero <| (D.targetDim_eq_finrank_goodForms_spaceW j).trans <|
+  exact D.finrank_targetForm_ne_zero <| (D.targetDim_eq_finrank_goodForm_spaceW j).trans <|
     finrank_zero_iff_forall_zero.2 fun y ↦ periodLift_injective j (by simp [h_lift])
 
 /-- Squared norms of the twist factors are normalized at the trivial twist.
-Rewritten to determine the constant from its value at `1`. -/
+Evaluation at `1` determines the constant. -/
 lemma norm_twistFactor_sq_eq (j : D.LiftIndex) (ϑ : D.Twist) :
     (‖twistFactor j ϑ‖ : ℂ) ^ 2 =
       ((‖twistFactor j 1‖ : ℂ) ^ 2 * heckeValueProd j 1) / heckeValueProd j ϑ := by

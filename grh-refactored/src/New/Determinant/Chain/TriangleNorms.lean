@@ -99,16 +99,14 @@ lemma card_parabolic_blockNumber_succ (R : Type*) [CommRing R] (j : ℕ) :
         Prod.ext (Subtype.ext (Units.ext rfl)) (Prod.ext rfl (Units.ext rfl)) }
   rw [Nat.card_congr e, Nat.card_prod, Nat.card_prod]
 
-/-- Number of entries strictly above the diagonal blocks, computed one block at a time.
-Rewritten to give the construction explicitly. -/
+/-- Number of entries strictly above the diagonal blocks, computed one block at a time. -/
 def parabolicEntryCount : ℕ → ℕ
   | 0 => 0
   | j + 1 => parabolicEntryCount j + card (BlockIndex N T j) * card T
 
 /-- The group `parabolic (blockNumber j)` of invertible block upper triangular matrices with one
 diagonal block indexed by `N` and `j` diagonal blocks indexed by `T` has order
-`#GL N R * (#GL T R) ^ j * #R ^ k`, with `k` independent of the commutative ring `R`.
-Rewritten using the explicit construction. -/
+`#GL N R * (#GL T R) ^ j * #R ^ k`, with `k` independent of the commutative ring `R`. -/
 lemma card_parabolic_blockNumber.{u} (j : ℕ) :
     ∀ (R : Type u) [CommRing R],
       Nat.card (parabolic (R := R) (blockNumber (R := N) (T := T) j)) =
@@ -268,10 +266,7 @@ lemma ChainAdjoint.succ {i n : ℕ} {κ κ' : I → ℂ} (h_chain : ChainAdjoint
       rw [adjoint_d, inner_smul_right, Pi.mul_apply]
       ring
 
-/-- Multiply the supplied square coefficients along the row.
-Rewritten from `New.Exchange.IsTriangle.exists_chainAdjoint`,
-`New.Exchange.IsTriangle.exists_chainCommutes` and
-`New.Exchange.HasSquareModuli.exists_chainCommutes`. -/
+/-- Multiply the supplied square coefficients along the row. -/
 def chainSquareProduct {I : Type*} (c : ℕ → I → ℂ) (n : ℕ) : I → ℂ :=
   ∏ k ∈ range n, c k
 
@@ -287,8 +282,7 @@ private lemma exists_squareFactorFamily {I : Type*} {n : ℕ} {R : ℕ → (I �
     · simpa only [Function.update_of_ne hk.ne] using hc k hk
     · simpa only [Function.update_self] using hlast
 
-/-- Adjoints along a row use the product of its individual square factors.
-Rewritten from `New.Exchange.IsTriangle.exists_chainAdjoint`. -/
+/-- Adjoints along a row use the product of its individual square factors. -/
 lemma IsTriangle.chainAdjoint_spec (h_tri : IsTriangle m w a d j)
     (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) (c : ℕ → I → ℂ)
     (hc : ∀ k < n, M (c k) 1 ∧ SquareAdjoint a d i k (c k)) :
@@ -323,8 +317,7 @@ lemma chainCommutes_zero [∀ (t : I) (n : ℕ), NeZero (w t n)] (i : ℕ) :
   intro t y
   simp [weightedChain_zero_apply, weightedChain_succ_apply, NeZero.ne, ← div_div]
 
-/-- The product of the factors of the squares commutes the row past the descent.
-Rewritten from `New.Exchange.IsTriangle.exists_chainCommutes`. -/
+/-- The product of the factors of the squares commutes the row past the descent. -/
 lemma chainCommutes_spec [∀ (t : I) (n : ℕ), NeZero (w t n)] (i n : ℕ) (c : ℕ → I → ℂ)
     (hc : ∀ k < n, SquareCommutes w a d i k (c k)) :
     ChainCommutes w a d i n (chainSquareProduct c n) := by
@@ -346,8 +339,7 @@ lemma IsTriangle.exists_chainCommutes [∀ (t : I) (n : ℕ), NeZero (w t n)]
   obtain ⟨c, hc⟩ := exists_squareFactorFamily (n := n) (fun k hk ↦ h_tri.square_commutes i k (by lia))
   exact ⟨chainSquareProduct c n, chainCommutes_spec i n c hc⟩
 
-/-- The modulus of the commutation factor is the product of the supplied square moduli.
-Rewritten from `New.Exchange.HasSquareModuli.exists_chainCommutes`. -/
+/-- The modulus of the commutation factor is the product of the supplied square moduli. -/
 lemma HasSquareModuli.chainCommutes_spec [∀ (t : I) (n : ℕ), NeZero (w t n)]
     (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (c : ℕ → I → ℂ)
     (hc : ∀ k < n, M (c k) (L (i + 1) (i + 1 + k + 1)) ∧ SquareCommutes w a d i k (c k)) :
@@ -471,8 +463,7 @@ lemma IsTriangle.inner_weightedChain_succ [∀ (t : I) (n : ℕ), NeZero (w t n)
       rw [inner_chain_x']
       field [hβ, hw 0, hw 1, hw (n + 1)]
 
-/-- Add one row to the factor of the weighted Gram form.
-Rewritten from `New.Exchange.IsTriangle.exists_inner_weightedChain_eq`. -/
+/-- Add one row to the factor of the weighted Gram form. -/
 def weightedChainStepFactor {I : Type*} (adjoint commutation tail row : I → ℂ) : I → ℂ :=
   adjoint * commutation * tail * row
 
