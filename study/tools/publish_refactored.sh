@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 書き換えた版の、印の時点の Lean のコードとビルドに要るファイルだけを、公開用のフォルダ grh-refactored/ に
 # 取り出す（外側のリポジトリで追跡する。コミットとプッシュはしない）。
-#   study/tools/publish_refactored.sh <書き換えのリポジトリ> <印>     例： … grh-edit snap-20261129-8
+#   study/tools/publish_refactored.sh <書き換えのリポジトリ> <印>     例： … grh-export snap-20261129-8
 # 取り出すもの：src/、scripts/、元の grh/ にもある最上位のファイル（ライセンス、lakefile など）。
 # 取り出さないもの：作業の記録（NOTES_*、HANDOFF_*、PAR_*、目録など）。これらは整理してから別に公開する。
 # 取り出した後、個人が分かる文字列（手元のパス、メールアドレスなど）が無いことを確かめる。あれば止まる。
