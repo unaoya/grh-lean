@@ -779,3 +779,15 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 **77　目標の格子の「整の両立」は、条件 `IsAllowed` を使っていない。**`targetLattice` の `norm_inner_le_one` の証明は、仮定 `l.Coprime ϑ.normQ` を `_` で捨てている（類の固定群が自明なので、内積に分母が出ない）。つまり、構造体 `TwistedLattice` のフィールド `norm_inner_le_one` は、`IsAllowed` を仮定に取らない形（すべての ξ、ι について）でも、目標の格子では満たされる。`IsAllowed` が効くのは `integralVectors` の定義だけ。構造体の条件を強い形にできるか（ほかに `TwistedLattice` を作っている所があるか、使う側が仮定つきの形で足りているか）は、確かめていない。数学の中身に少し踏み込む。
 **78　座標 `coord` の全射。**`TwistedLattice` は `coord` の単射（`inner_eq` と正定値性から出る）だけを持つ。目標の格子では、類の固定群が自明なので全単射のはず（確かめていない）。全単射と分かれば、「内積の行列が有理数成分」と素直に言える。
 
+### 2026-12-01 の追記：共役な型の形式（`GridForm`、`GridLevelForm`、`ConjFormY`）。監視からの問い
+
+Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperBound/Seesaw/SeesawIdentity.lean`、`Lib/Weil/Seesaw.lean`、`Lib/Weil/Lift.lean`）。
+
+- どの空間にも、型が二つある：HC パラメータ l の型と、その複素共役（パラメータ −l）。`kernelPair l s d = typeKernel (negIf d l) s`、`negIf true l = −l`（`match` で定義。rfl）。ギャップの仮定の下で `star (typeKernel l s) = typeKernel (−l) s`（`isConjKernelPair_kernelPair`、`conj_dsKernel_neg`）。
+- 共役な型の形式が要る所は三つ：(1) 持ち上げの転置（降下）`transposedLiftY : ConjFormY (j+1) → ConjFormY j`。双線形の対 ∫ z·f についての、持ち上げの随伴（`integral_mul_liftY`）。(2) 周期の対（`periodPairing`。`IsConjKernelPair` を仮定に取る）。(3) 二つのグリッド。グリッド Ỹ では `gridParam` の符号が逆なので、「核の true の側」がふつうの形式、グリッド Y では共役な形式。`GridForm` は、その「true の側」の形式で、経路の関数（`liftMove`、`transposedMove`）が働く空間。
+- だから、三つとも新しい概念ではなく、「**HC パラメータ −l の形式の空間**」である。
+  - `GridForm z a b` = `Form (typeKernel (−gridParam z 0 a b) (gridSigns z 0 a b))`（定義を開けば同じ。rfl のはず）。`GridLevelForm` も同じ。
+  - `ConjFormY j` = `Form (star (typeKernel (paramY j) (signsY j)))`。`gridFormRep_false_zero` により、グリッド Y の第一列は Y_j なので、**`ConjFormY j` と `GridForm false 0 j` は、同じ概念を二通りに書いたもの**（一方は star、他方は −l。一致はギャップの補題による。rfl ではない）。
+
+**79　共役な型の形式を、「パラメータ −l」で一つに書く。**`GridForm`、`GridLevelForm` は `FormKernel.ofHC (−gridParam …) (gridSigns …)` で書く（恒等の略記 `ofKernel` で包まない）。`ConjFormY j` も `ofHC (−paramY j) (signsY j)` で定義し、`transposedLiftY` の核の引数を合わせる。star を使う補題（辺の入れ替え `IsEdge.swapped` が star で述べてある）には、ギャップの下での書き換え `star (typeKernel l s) = typeKernel (−l) s` を挟む。使われ方：`GridForm` 7 ファイル 60 行、`GridLevelForm` 5 ファイル 46 行、`ConjFormY` 1 ファイル 12 行（監視の数え）。前の二つは機械的、`ConjFormY` は証明の手直しが要る（量は見積もり）。置き場所は、組み替えでは AutomorphicForm（形式の空間）。
+
