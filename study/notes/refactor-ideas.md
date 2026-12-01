@@ -879,4 +879,4 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - **いまの Lean**：その主張は、`weylNormSq_restrictedChain_le` の証明の中の `have h_chain`（X_m の点 diag(y,1) での値が exp(m x^30)·exp(x^60)·R 以下）としてだけある。独立の補題ではなく、点も diag(y,1) に限ってある。
 - **案**：`h_chain` を、任意の点 g_m ∈ G_m についての補題に取り出す。主張は「弱い係数 Ψ、‖σφ‖² ≤ e^B なら、‖σ(C_Ψφ)(g_m)‖² ≤ exp(B + Σ_j rowSizeSum(j) + 2(m x^30 + x^60 + m x^50))」（または `sum_rowSizeSum_le` まで入れて chainSize の形）。`weylNormSq_restrictedChain_le` は、これと制限・`chainSize_sub_le` を合わせるだけになる。
 - **確かめたこと**：証明の本文を読んだ。`h_chain` は、g を `Pi.mulSingle m (borderU y)` に取っているが、使っているのは `chainCombination_eq_sum` と項ごとの評価だけで、点が diag(y,1) であることは使っていない（と読める。ビルドでは確かめていない）。
-- 依頼はまだ出していない。
+- 2026-12-01：依頼を出した（`refactor-handoff.md`「上の列の反復持ち上げの大きさを、一つの補題に」。段 M の後でよい、とした）。整除性の側には、対応する独立の補題 `gaugeLe_chainCombination` がもうある。

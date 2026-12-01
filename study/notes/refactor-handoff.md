@@ -523,6 +523,40 @@
 - **止まる所**：主張を変えないと置けない所が、上の二つのほかに出たら、止まって知らせる。ファイルを割ると証明が大きく壊れる所（時間切れなど）は、割らずに残して知らせる。
 - グリッド（`gridSpace`、`GridForm` など）の定義は、今の形のまま移す。定義の見直しは、別に検討している（メインで調査中）。
 
+### 依頼：上の列の反復持ち上げの大きさを、一つの補題に（候補 89。2026-12-01、人と検討中。段 M の後でよい）
+
+**目的**：定理 A(a) の新しい文書（`study/notes/theoremA.tex`）は、サブゴールを「上の列 X_0 → … → X_m の反復持ち上げの大きさ」（制限 X_m → Y_m を入れない形）に置いた。いまの Lean では、この主張は `New.Data.weylNormSq_restrictedChain_le`（`New/UpperBound/Divisibility/CompositeLiftSize.lean`）の証明の途中の `have h_chain` としてだけある。これを、独立の補題にしたい。
+
+**理由**：(1) 文書のサブゴールが、宣言一つに対応する。(2) 整除性の側には、対応する独立の補題がもうある（`gaugeLe_chainCombination`、`IsWeakChainDatum.gaugeLe_chain`。`ChainValuationBounds.lean`）。大きさの側だけ、制限と一緒の証明の中に埋まっている。(3) `weylNormSq_restrictedChain_le` の証明（約 60 行）が、「反復持ち上げ」と「制限と主な量への書き直し」の二つに分かれて読める。
+
+**案**（ビルドしていない下書き。名前と式の形は、レーンが直してよい）
+
+```lean
+/-- **Size of the chain on `X_m`.** Let `Ψ` be a weak chain datum for the trivial twist and `σ` an
+automorphism of `ℂ`. If the values of `σ φ` have squared norm at most `exp B`, then the values of
+the `σ`-conjugate of the `Ψ`-combination of the chains of `m` lifts of `φ`, a form on `X_m`, have
+squared norm at most `exp (B + ∑ j < m, rowSizeSum j + 2 (m x ^ 30 + x ^ 60 + m x ^ 50))`. -/
+lemma weylNormSq_chainCombination_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
+    (hΨ : D.IsWeakChainDatum 1 Ψ) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm} {B : ℝ}
+    (hB : ∀ g : Gf D.E (D.X 0), weylNormSq (σ ∘ (φ : D.FormX 0).val g) ≤ exp B)
+    (g : Gf D.E (D.X D.m)) :
+    weylNormSq (σ ∘
+        (chainCombination (1 : D.Twist).toTameChar Ψ D.translateDatum D.m φ).val g) ≤
+      exp (B + ∑ j ∈ range D.m, D.rowSizeSum j +
+        2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50))
+
+/-- The same with the main term `D.chainSize`: at most `exp (B + chainSize + f a log³ b)`. -/
+lemma weylNormSq_chainCombination_le_chainSize … :
+    weylNormSq (σ ∘ (chainCombination … D.m φ).val g) ≤ exp (B + D.chainSize + D.errorUnit)
+```
+
+- 一つ目の証明は、今の `h_term`、`h_coeff`、`h_count`、`h_chain` をそのまま移す。違いは、点を `Pi.mulSingle D.m (D.borderU y)` でなく `Pi.mulSingle D.m g` に取ることだけ（`h_chain` は、点が diag(y, 1) であることを使っていない、と読んだ。ビルドでは確かめていない）。今の `h_chain` は平方根と積の形（`size … ≤ exp (x ^ 30) ^ m * (exp (x ^ 60) * R)`）なので、上の指数の形に直す所で、今の calc の三行目（`simp [R, ← exp_nat_mul, …]`）にあたる書き換えが要る。平方根の形のまま補題にしてもよい（その方が移すのは楽）が、主張としては指数の形が読みやすい。
+- 二つ目は、一つ目と `sum_rowSizeSum_le`、`2 (m x ^ 30 + x ^ 60 + m x ^ 50) ≤ errorUnit / 2`（`le_of_hasLogBound`。今の `h_rest` の一部）から。文書の定理（`sub:thm:goal`）は、この形で述べてある。要らなければ、一つ目だけでよい。
+- `weylNormSq_restrictedChain_le` は、一つ目を `D.borderU y` で使い、`weylNormSq_restrictToY_le`、`sum_branchExponent`、`sum_rowSizeSum_le`、`chainSize_sub_le` と合わせる形になる。主張は変えない。
+- 置き場所：`CompositeLiftSize.lean` の中、`weylNormSq_restrictedChain_le` の前。組み替えの後なら UpperBound のまま。
+
+**確かめたこと**：`weylNormSq_restrictedChain_le` と `weylNormSq_compositeLift_le` の証明の本文、`chainCombination_eq_sum` の主張を、印 snap-20261201-4 で読んだ。**確かめていないこと**：下書きがビルドを通るか。`D.X D.m` の点の型と `borderU` の値の型（`InitIndex m ⊕ Unit` の上の U）が、補題の引数でそのまま合うか。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
