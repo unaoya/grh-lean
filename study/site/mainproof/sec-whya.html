@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-rows.html">3 長い行と短い行</a></div>
 <h2 id="sec:whya"><span class="secno" data-lv="1">3.14</span> 長い行 <span class="math inline">\(a\)</span> は、なぜ必要か</h2>
 <p><span class="anchor"></span></p>
-<p>長い行は、下界には無く（<a class="ref" href="sec-nolongrow.html#sec:nolongrow">3.13</a>）、源の側で自由に選べる。では、なぜ入れるのか。役割は四つある。rem がどう出るかを段を追ってたどる説明は <a class="ref" href="sec-rem.html#sec:rem">1.8</a> にある。ここでは、<span class="math inline">\(a\)</span> の側から見てまとめる。</p>
+<p>長い行は、下界には無く（<a class="ref" href="sec-nolongrow.html#sec:nolongrow">3.13</a>）、源の側で自由に選べる。では、なぜ入れるのか。役割は四つある。rem がどう出るかを段を追ってたどる説明は <a class="ref" href="sec-rem.html#sec:rem">1.7</a> にある。ここでは、<span class="math inline">\(a\)</span> の側から見てまとめる。</p>
 <p><strong>(1) <span class="math inline">\(a\)</span> が無ければ、主不等式は何も言わない。</strong><span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}})\)</span> は、長い行だけでできている。短い行は上界と下界に同じ形で現れて打ち消すので、素数についての情報を残さない。情報を残すのは、片側にしか無い長い行である。<strong>解釈</strong>（推測を含む）：<span class="math inline">\(a\)</span> は、証明が素数の分布を測るための探り針にあたる。</p>
 <p><strong>(2) <span class="math inline">\(a\)</span> と重さの比が、素数の和の範囲を決める。</strong></p>
 <div class="env def" data-num="3.30" id="def:abplaces"><p class="env-head"><span class="env-name">定義 3.30</span><span class="env-title">（重さ、a-place、b-place）</span></p>
@@ -27,7 +27,7 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/PrimeSums.lean#L179"><code>totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/PrimeSums.lean#L181"><span class="src">New/UpperBound/Size/PrimeSums.lean:181</span></a></p>
 <p><span class="math display">\[\mathrm{rem} \;=\; a\,\Bigl(\#\Phi_b\,\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr) .\]</span> <span class="math inline">\(R_q(y)\)</span> は、法 <span class="math inline">\(q\)</span> の算術級数の素数の和の誤差（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Zeros/PrimeError.lean#L64"><code>primeRemainder</code></a>）。</p>
 </div>
-<p>相手の素点 <span class="math inline">\(-\nu\tau\)</span> がまた a-place になる（<span class="math inline">\(\nu \equiv -1\)</span>）のが衝突（定義 <a class="ref" href="sec-sfinjet.html#def:collision">1.17</a>）で、長い行どうしがぶつかって、整除性が消える場合である。</p>
+<p>相手の素点 <span class="math inline">\(-\nu\tau\)</span> がまた a-place になる（<span class="math inline">\(\nu \equiv -1\)</span>）のが衝突（定義 <a class="ref" href="sec-sfinjet.html#def:collision">1.16</a>）で、長い行どうしがぶつかって、整除性が消える場合である。</p>
 <p><strong>(4) 長い行の大きさは、レベル <span class="math inline">\(N\)</span> が払う。</strong>長い行を入れると、反復持ち上げは大きさで <span class="math inline">\(m\,\#\Phi_a\,s_\infty(a)\)</span> だけ損をする。これを打ち消す仕組みがある。</p>
 <div class="env thm" data-num="3.32" id="thm:levelpays"><p class="env-head"><span class="env-name">定理 3.32</span><span class="env-title">（レベルが、長い行の超過を打ち消す）</span></p>
 
@@ -37,7 +37,7 @@
 <li><p><span class="math inline">\(\mathrm{chainSize} - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + 32\,f\,a\log b\)</span>（和は、<span class="math inline">\(x_1\)</span> 未満の分解しない素数 <span class="math inline">\(p\)</span> について）。</p></li>
 </ol>
 </div>
-<p>(b) はゴールの定理 <a class="ref" href="s-3-1.html#rows:thm:goal">3.1</a> の (c) と同じもの（再掲）。<span class="math inline">\(\#\Phi_a\,a\log N\)</span> は、反復持ち上げの最後に <span class="math inline">\(Y_m\)</span> へ制限するときの得である（Lean の注釈は「制限による節約」と書いている。<a class="ref" href="sec-rem.html#sec:rem">1.8</a>）。長い行の大きさ <span class="math inline">\(s_\infty(a)\)</span> は、期待値 <span class="math inline">\(s_{\mathrm{main}}\)</span> とこの得で、ほぼ相殺される。<span class="math inline">\(N\)</span> の大きさは、そうなるように選んである。残るのは「実際の整除性 <span class="math inline">\(-\)</span> 期待値」、すなわち rem だけである。</p>
+<p>(b) はゴールの定理 <a class="ref" href="s-3-1.html#rows:thm:goal">3.1</a> の (c) と同じもの（再掲）。<span class="math inline">\(\#\Phi_a\,a\log N\)</span> は、反復持ち上げの最後に <span class="math inline">\(Y_m\)</span> へ制限するときの得である（Lean の注釈は「制限による節約」と書いている。<a class="ref" href="sec-rem.html#sec:rem">1.7</a>）。長い行の大きさ <span class="math inline">\(s_\infty(a)\)</span> は、期待値 <span class="math inline">\(s_{\mathrm{main}}\)</span> とこの得で、ほぼ相殺される。<span class="math inline">\(N\)</span> の大きさは、そうなるように選んである。残るのは「実際の整除性 <span class="math inline">\(-\)</span> 期待値」、すなわち rem だけである。</p>
 <p><strong>「制限による得 <span class="math inline">\(a\log N\)</span>」の中身。</strong>反復持ち上げの最後に、<span class="math inline">\(X_m\)</span>（階数 <span class="math inline">\(n_m\)</span>）の上の形式を、<span class="math inline">\(Y_m\)</span>（階数 <span class="math inline">\(n_m - 1\)</span>）に制限する。この制限の定義に、<span class="math inline">\(N\)</span> のべきが入っている。</p>
 <div class="env def" data-num="3.33" id="def:restrictY"><p class="env-head"><span class="env-name">定義 3.33</span><span class="env-title">（分岐の指数と、<span class="math inline">\(Y_m\)</span> への制限）</span></p>
 

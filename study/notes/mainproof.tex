@@ -277,9 +277,11 @@ $C_{\mathrm{vac}}$ は整な真空の共役の上界の定数（\lean{vacuumBoun
 \item \textbf{それぞれの成分が何のためにあるか}は、HTML の節「データ $D$ の成分は、何のためにあるか」に、Lean での使われ方を数えてまとめてある。要点だけ書く。$m$、$r$、$k$、$t$ は、テータ持ち上げの列の形を決める：$m$ が列の中の持ち上げの本数、$r$ が目標の空間の階数、$k$ が源の空間の階数、$t + 1$ が隣り合う空間の階数の差（定義~\ref{def:data}、\ref{sec:spaces}）。$E$ と $\Phi$ は、すべての対象の土台。a-place は長い行を置く素点で、レベル $N$ は長い行の大きさの超過を打ち消すためにあり、どちらも上界のためのもの。b-place の三つの条件は、使い手がそれぞれ違う：類が $-1$ であることから、rem の式に法 $q_0$ の算術級数の素数の和が出る。疎であることは、jet の評価 ④ と、良いひねりの存在で使う。十分多いことは、主項が大きいことと、主不等式の後で使う。主レベル $M$ は、保型形式のレベル、指標の分岐、jet の尺度を決める。
 \end{itemize}
 
-\subsection{主要な量：main と rem}\label{sec:quantities}
+\subsection{主不等式：主要な量 main、rem と、主張}\label{sec:quantities}\label{sec:claim}
 
-主不等式に現れる量を定義する。先に、素数の和の誤差を定義する。これはデータ $D$ によらない、$d$ と法 $q$ だけで決まる量である。
+\textbf{この節のゴール}は、この文書の目標である主不等式（定理~\ref{thm:star1}）を述べることである：許容されるデータ $D$ について $m\cdot\mathrm{rem} \le fa(\log b)^5$。そのために、左辺の誤差項 rem と、証明の中で打ち消し合う主項 main を定義する。
+
+先に、素数の和の誤差を定義する。これはデータ $D$ によらない、$d$ と法 $q$ だけで決まる量である。
 
 \begin{definition}[算術級数の中の素数の和の、重みと誤差]\label{def:primerem}
 \leanhead{\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:47、New/Reduction/Zeros/PrimeError.lean:56、New/Reduction/Zeros/PrimeError.lean:64}
@@ -352,9 +354,8 @@ a-place は $\Phi\setminus\Phi_b$ に入る（類が $1$ と $-1$ で違う）�
 $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ、jet の大きさの評価 ①・② は、\ref{sec:sinfjet} で述べる。
 
 
-\subsection{主張}\label{sec:claim}
+\subsubsection{主張}
 
-この文書の目標は、次の定理の証明の形を理解することである。
 \begin{theorem}[主不等式]\label{thm:star1}
 \leanhead{\lean{star_inequality}}{New/Reduction/MainInequality.lean:91}
 パラメータ $P$ の、任意の許容されるデータ $D$（定義~\ref{def:data}）について
@@ -363,20 +364,12 @@ $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ�
 \]
 が成り立つ。ここで $m_D$、$f_D$、$a_D$、$b_D$ は $D$ の持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$ で、$\mathrm{rem}(D)$ は $D$ の誤差項（定義~\ref{def:mainrem}）である。
 \end{theorem}
-証明は \ref{sec:fourtostar} にある（四つの定理と、その組み立て）。Lean での場所は New（\src{New/Reduction/MainInequality.lean}）。文献（Lean の注釈による）：素数の和を、大きさと整除性の比べで評価する先行の仕事として、Pritsker（2005、Gelfond--Schnirelman の方法）、Granville--Stark（2000）、Bombieri（1973、Sém. Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
-
-\textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は、$D$ の成分（定義~\ref{def:data}：持ち上げの本数、無限素点の数、$a = xb$、尺度 $b$）で、$\mathrm{rem}(D)$ は、$D$ から決まる実数である（定義~\ref{def:mainrem}）。$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
-\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
-\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
-許容されるデータ $D$ について
-\[
-  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
-\]
-$R_q$ は定義~\ref{def:primerem} の誤差である。
-\end{proposition}
-証明は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ。\ref{sec:rem} の「どの素数が数えられるか」）。$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、\textbf{尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数}を通してだけである。主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。この不等式から一般リーマン予想までの議論は、別の文書「主不等式からリーマン予想まで」にある。
-
-以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。どれも $D$ に依存することは、いつも同じである。
+\begin{itemize}[leftmargin=*]
+\item \textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は $D$ の成分で、$\mathrm{rem}(D)$ は $D$ から決まる実数である。以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。
+\item \textbf{主項 main は、主張には現れない。}main は、上界と下界の両方に同じ形で現れ、比べるときに消える量である。
+\item \textbf{証明}は \ref{sec:fourtostar} にある（四つの定理と、その組み立て）。Lean での場所は New（\src{New/Reduction/MainInequality.lean}）。文献も、そこに書く。
+\item \textbf{この不等式が何を言っているか}（rem を、素数の和の誤差 $R_q$ で書く式。そこから一般リーマン予想へ）は、\ref{sec:afterstar} にまとめる。
+\end{itemize}
 
 \subsection{$s_\infty$ と jet の大きさ：名前の理由、$\Omega$、評価 ①・②}\label{sec:sinfjet}
 
@@ -1607,13 +1600,32 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 
 \textbf{文献}（Lean の注釈による。\src{New/Reduction/MainInequality.lean}）：素数の和を、大きさと整除性の比較で抑える先行の議論として、Pritsker（2005、ゲルフォント--シュニレルマンの方法）、Granville--Stark（2000）、Bombieri（1973、Sém.\ Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
 
-\subsection{主不等式の後}\label{sec:afterstar}
+\subsection{主不等式の後：誤差項の評価と、リーマン予想へ}\label{sec:afterstar}
 
-\interp 主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
+主不等式（定理~\ref{thm:star1}）が、素数の和について何を言っているかを書く。ここから先の議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
+
+\textbf{rem は、算術級数の中の素数の和の誤差である。}$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
+\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
+\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
+許容されるデータ $D$ について
 \[
-  R_{d,q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + \varepsilon_{x_1}
+  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
 \]
-である。$\varepsilon_{x_1}$ は、遠い点 $x_1$ から来る項をまとめて書いたもので、ここでは式を与えない。ここから GRH へは、データの選び方と、誤差項 $R_{d,q}$ の評価から零点の位置を出す議論で進む。これは別の文書「主不等式からリーマン予想まで」にまとめてある。rem を $R_{d,q}$ で書く恒等式（\ref{sec:rem}）は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
+$R_q$ は定義~\ref{def:primerem} の誤差である。
+\end{proposition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ。\ref{sec:rem} の「どの素数が数えられるか」）。
+\item \textbf{$D$ への依存。}$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数を通してだけである。
+\item \textbf{$x$ ごとの不等式になる。}主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。
+\end{itemize}
+
+\textbf{$m$ の選び方と、節約}（\interp）。主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
+\[
+  R_{q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + \varepsilon_{x_1}
+\]
+である。$\varepsilon_{x_1}$ は、遠い点 $x_1$ から来る項をまとめて書いたもので、ここでは式を与えない。
+
+\textbf{リーマン予想へ。}ここから GRH へは、データの選び方と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。別の文書「主不等式からリーマン予想まで」にまとめてある。命題~\ref{prop:remformula} は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
 
 \subsection{原型：整数は $1$ 以上}\label{goal:sec:proto}
 
