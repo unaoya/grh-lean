@@ -169,7 +169,7 @@ flowchart TD
 | `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:393 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダごと：`Lib.Weil.Construction`（80）、`Lib.General.NumberTheory`（55）、`Lib.Adelic.FiniteAdeles`（41）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（28）、`Lib.General.Algebra`（27）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Adelic.Unitary`（12）、`Lib.Shimura.ComplexTheta`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダごと：`Lib.General.NumberTheory`（55）、`Lib.Weil.Construction`（48）、`Lib.Adelic.FiniteAdeles`（41）、`Lib.CM.Integrality`（34）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（28）、`Lib.General.Algebra`（27）、`Lib.CM.FormalGroup`（22）、`Lib.ClassField.Places`（16）、`Lib.Shimura.ComplexTheta`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -181,11 +181,11 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダ
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 5 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 4 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 3 |
-| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:621 | 3 |
-| `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:558 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:619 | 3 |
+| `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:547 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
-| `idem_of_mem` | Lib.Adelic.FiniteAdeles.Basic:970 | 3 |
-| `idem_of_notMem` | Lib.Adelic.FiniteAdeles.Basic:973 | 3 |
+| `idem_of_mem` | Lib.Adelic.FiniteAdeles.Basic:964 | 3 |
+| `idem_of_notMem` | Lib.Adelic.FiniteAdeles.Basic:967 | 3 |
 

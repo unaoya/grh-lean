@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` | 0 | 2 | 0 | 0 | 0 |
 | ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | 72 | 120 | 0 | 0 | 76 |
-| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize` | 72 | 120 | 0 | 220 | 80 |
+| ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | 72 | 120 | 0 | 220 | 80 |
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | 67 | 120 | 0 | 0 | 76 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | 0 | 2 | 0 | 0 | 0 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | 72 | 120 | 0 | 0 | 76 |
@@ -17,8 +17,8 @@
 | A(a) | `span_short_integralRamified_eq_top` | 72 | 120 | 0 | 0 | 78 |
 | A(b) | `indexLe_normalizedPoincare` | 72 | 120 | 0 | 0 | 78 |
 | B | `enough_forms` | 72 | 120 | 0 | 180 | 80 |
-| 下界 C | `integral_forms_long` | 817 | 202 | 1839 | 710 | 84 |
-| 主不等式 | `star_inequality` | 817 | 202 | 1839 | 714 | 84 |
+| 下界 C | `integral_forms_long` | 817 | 186 | 1839 | 710 | 84 |
+| 主不等式 | `star_inequality` | 817 | 186 | 1839 | 714 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：2 本の辺
 
@@ -30,7 +30,7 @@
 - `Selmer.clearingBound`：The clearing bound `β_ℓ = loc_ℓ + (1 + 2 t) e'_ℓ + e_ℓ + v_ℓ(N)` per unit of rank of a main summand at `ℓ`, where `N = D.chosenGroupOrder`.
 - `exists_isRegularFamily`：**Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`.
 
-閉包が一番大きい入口 `exists_isRegularFamily`（閉包 17703）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
+閉包が一番大きい入口 `exists_isRegularFamily`（閉包 17722）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
 
 合同・セルマーの New のフォルダ（C の閉包の中）：`Congruences.FirstOrder`（526）、`Congruences.Selmer`（525）、`Congruences.Lifting`（465）、`Congruences.GaloisRepresentations`（194）、`Congruences.LocalLoss`（108）、`Congruences.FitTwistsExist`（20）、`Congruences.Auxiliary`（1）
 

@@ -129,7 +129,7 @@ flowchart TD
 | `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:393 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダごと：`Lib.Weil.Construction`（77）、`Lib.General.NumberTheory`（50）、`Lib.Adelic.FiniteAdeles`（39）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（13）、`Lib.CM.Integrality`（13）、`Lib.Adelic.Unitary`（12）、`Lib.Shimura.ComplexTheta`（11）、`Lib.ClassField.Places`（9）、`Lib.General.Analysis`（8）
+Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダごと：`Lib.General.NumberTheory`（50）、`Lib.Weil.Construction`（46）、`Lib.Adelic.FiniteAdeles`（39）、`Lib.Weil.ThetaExpansions`（31）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（13）、`Lib.CM.Integrality`（13）、`Lib.Shimura.ComplexTheta`（11）、`Lib.Adelic.Unitary`（10）、`Lib.ClassField.Places`（9）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -140,12 +140,12 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダ
 | `mul_mem_of_quadInt` | Lib.CM.Sigma.Basic:694 | 4 |
 | `algebraMap_mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:546 | 3 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction:165 | 3 |
 | `QuadField.mem_scaledIdeal` | Lib.CM.Integrality.GoodReduction:93 | 2 |
 | `IsTightFrame.repeat_vectors` | Lib.Weil.Construction.TightFrames:40 | 2 |
 | `isCompact_Ô` | Lib.Adelic.FiniteAdeles.Basic:519 | 2 |
-| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:621 | 2 |
+| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:619 | 2 |
 

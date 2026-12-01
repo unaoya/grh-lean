@@ -1,19 +1,19 @@
 ## grh-snapshot：④ 鋭さの部品
 
-根 `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（Derivatives.Sharpness.BoundAttained:526、14 行）。The sharpness scale at some finite point with nonzero integral vacuum.
+根 `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（Derivatives.Sharpness.BoundAttained:527、14 行）。The sharpness scale at some finite point with nonzero integral vacuum.
 
-閉包：New の宣言 771（行数 8211）、Lib の宣言 3237。
+閉包：New の宣言 771（行数 8212）、Lib の宣言 3236。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:445 | 80 | 766 | 8165 | 3235 | 612 | 874 | `Lib.Weil.MixedModel`（178）、`Lib.CM.Integrality`（169）、`Lib.CM.FormalGroup`（107）、`Lib.Weil.Construction`（75） | Sharpness. |
+| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:446 | 80 | 766 | 8166 | 3234 | 612 | 873 | `Lib.Weil.MixedModel`（178）、`Lib.CM.Integrality`（169）、`Lib.CM.FormalGroup`（107）、`Lib.Weil.Construction`（74） | Sharpness. |
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:549 | 9 | 158 | 1464 | 2363 | 4 | 2 | `Lib.Weil.Construction`（1）、`Lib.Adelic.QuotientMeasure`（1） | For a standard space `V`, there is a finite adelic vector `x` such that the integral vacuum `intVacuum V` is nonzero at the point `finVec x`. |
 
 主張の材料（直接使う定義・構造体）：`Data`、`E`、`E`、`Parameters`、`b`、`f`、`indicatorDatum`、`intVacuum`、`k`、`localPrimeSumTotal`、`m`、`piM`、`sharpnessVacuumScale`、`towerExp`、`twelveSpace`、`twelveTaylor`、`vacuumScale`、`weight`、`x`、`Φ`
 
-直接使う Lib の定理（閉包の大きい順）：`New.instIsStdProdHomStdSpace`（Weil.Construction.ThetaJets、閉包 102）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
+直接使う Lib の定理（閉包の大きい順）：`New.instIsStdProdHomStdSpace`（Weil.ThetaExpansions.ThetaJets、閉包 102）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
 
 ### 部品 `leastValLE_twelve` の部品
 
@@ -37,12 +37,12 @@
 
 ### 部品 `exists_le_norm_coeff_indicatorDatum` の部品
 
-（Derivatives.Sharpness.BoundAttained:332、57 行。閉包：New 210、Lib 2629）
+（Derivatives.Sharpness.BoundAttained:333、57 行。閉包：New 210、Lib 2628）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `exists_integral_isThetaFunction_twelveTaylor_eq` | Derivatives.Sharpness.BoundAttained:209 | 59 | 157 | 1399 | 2480 | 43 | 394 | `Lib.CM.Integrality`（165）、`Lib.CM.Sigma`（78）、`Lib.CM.KroneckerLimit`（24）、`Lib.General.NumberTheory`（22） | Let `D` be admissible data for the parameters `P`, with `K = P.K = ℚ(√-d)` and `E = D.E` the cyclotomic extension `P.E D.towerExp` of `K`; `D.Φ` is the set of its infinite places `τ`. |
-| `norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:269 | 62 | 119 | 843 | 2186 | 4 | 93 | `Lib.Weil.Construction`（48）、`Lib.Weil.DualPair`（33）、`Lib.Weil.MixedModel`（6）、`Lib.General.Analysis`（5） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
+| `norm_le_norm_indicatorDatumMax` | Derivatives.Sharpness.BoundAttained:269 | 63 | 119 | 844 | 2185 | 4 | 92 | `Lib.Weil.Construction`（42）、`Lib.Weil.DualPair`（32）、`Lib.Weil.MixedModel`（6）、`Lib.Weil.ThetaExpansions`（6） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E` over `K = P.K`, and let `F` lie in `𝒮 D.twelveSpace`, the Heisenberg model of functions on the adelic `12 × 1` matrices over `E`. |
 | `indicatorDatumMaximizer_spec` | Derivatives.Sharpness.BoundAttained:179 | 23 | 108 | 788 | 1519 | 2 | 0 |  | An order containing all residue classes gives a maximizer. |
 | `CMLattice.LeastValLE.exists_monomial` | Derivatives.Sharpness.LeastValuation:443 | 34 | 11 | 145 | 206 | 10 | 4 | `Lib.CM.Integrality`（4） | Let `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j`. |
 | `coeff_prod_rename_copyEmbedding` | Derivatives.Sharpness.BoundAttained:73 | 24 | 4 | 37 | 0 | 1 | 0 |  | The coefficient at `copyExponent α` of a product of series, each in the variables of its own copy, is the product of the coefficients at the exponents `α b` of the copies. |
@@ -56,19 +56,19 @@
 
 | フォルダ | 宣言 |
 |---|---:|
-| `Lib.Weil.Construction` | 407 |
+| `Lib.Weil.Construction` | 299 |
 | `Lib.CM.Integrality` | 275 |
 | `Lib.ClassField.Places` | 257 |
 | `Lib.Adelic.FiniteAdeles` | 187 |
 | `Lib.Weil.MixedModel` | 179 |
 | `Lib.CM.Sigma` | 152 |
-| `Lib.Adelic.Unitary` | 146 |
 | `Lib.General.NumberTheory` | 130 |
 | `Lib.Weil.HeisenbergRepresentation` | 123 |
 | `Lib.ClassField.GaloisCohomology` | 120 |
+| `Lib.Weil.ThetaExpansions` | 108 |
 | `Lib.CM.FormalGroup` | 107 |
+| `Lib.Adelic.Unitary` | 102 |
 | `Lib.General.LinearAlgebra` | 99 |
 | `Lib.ClassField.Global` | 95 |
 | `Lib.General.Algebra` | 92 |
-| `Lib.Shimura.ComplexTheta` | 86 |
 

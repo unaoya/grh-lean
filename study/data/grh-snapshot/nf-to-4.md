@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ④ 付値 ≤ s_fin（鋭さ）
 
-評価の頂点 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:526）。閉包（New の部分。正規形の存在定理と定義は箱）：684 宣言。そのうち**正規形の側** 15（箱を含む）、**ほかの入力** 669。正規形の側が直接使うほかの入力（入口）130。
+評価の頂点 `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:527）。閉包（New の部分。正規形の存在定理と定義は箱）：684 宣言。そのうち**正規形の側** 15（箱を含む）、**ほかの入力** 669。正規形の側が直接使うほかの入力（入口）130。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -107,8 +107,8 @@ flowchart TD
 | `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:199 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `HasNormalForm.rescale` | Derivatives.FormalGroup.NormalForm:225 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | 箱 | 45 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:445 | 存在定理を使う | 80 | Sharpness. |
-| `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:526 | 評価の頂点 | 14 | The sharpness scale at some finite point with nonzero integral vacuum. |
+| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:446 | 存在定理を使う | 80 | Sharpness. |
+| `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | Derivatives.Sharpness.BoundAttained:527 | 評価の頂点 | 14 | The sharpness scale at some finite point with nonzero integral vacuum. |
 | `hasNormalForm_resolutionForms_atRoot` | Derivatives.Sharpness.Cases:229 | 存在定理を使う | 34 | Let `D` be admissible data for the parameters `P` and `p` a prime that is inert in `K = ℚ(√-d)`. |
 | `leastValLE_twelve_of_lt` | Derivatives.Sharpness.Cases:537 | 存在定理を使う | 39 | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
 | `leastValLE_six_of_isNearPair` | Derivatives.Sharpness.Cases:582 | 存在定理を使う | 28 | Let `D` be admissible data for the parameters `P`, `p` a prime with `2 < p ≤ k = D.k` that does not split in `ℚ(√-d)`, `w` a tight frame of length `M = D.M` with multiplicities `c`, and `(τ, e τ)` a near pair for each `τ ∈ Φ₀`: `e τ` lies i |
@@ -134,11 +134,11 @@ flowchart TD
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `daggerForms` | Derivatives.FormalGroup.Resolution:140 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:332 | thm | 210 | sharpnessVacuumScale_spec |
+| `exists_le_norm_coeff_indicatorDatum` | Derivatives.Sharpness.BoundAttained:333 | thm | 210 | sharpnessVacuumScale_spec |
 | `indicatorDatum` | Derivatives.Sharpness.BoundAttained:150 | def | 104 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
-| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:390 | thm | 275 | sharpnessVacuumScale_spec |
+| `norm_map_mul_intVacuum_le` | Derivatives.Sharpness.BoundAttained:391 | thm | 275 | sharpnessVacuumScale_spec |
 | `norm_natCast_prod_eq_rpow_neg_sum` | Derivatives.Sharpness.BoundAttained:122 | thm | 1 | sharpnessVacuumScale_spec |
-| `sharpnessVacuumScale` | Derivatives.Sharpness.BoundAttained:438 | def | 176 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
+| `sharpnessVacuumScale` | Derivatives.Sharpness.BoundAttained:439 | def | 176 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
 | `twelveSpace` | Derivatives.Sharpness.BoundAttained:130 | def | 48 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
 | `twelveTaylor` | Derivatives.Sharpness.BoundAttained:139 | def | 108 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
 | `thetaProd_smul` | Derivatives.Sharpness.Cases:71 | thm | 4 | hasNormalForm_resolutionForms_atRoot |
@@ -210,7 +210,7 @@ flowchart TD
 | `orbitFrameIndex` | Derivatives.Vacuum.ShortVectors:490 | def | 10 | sharpnessVacuumScale_spec |
 | `orbitFramePair` | Derivatives.Vacuum.ShortVectors:498 | def | 22 | sharpnessVacuumScale_spec |
 | `pairedOrbitIndex` | Derivatives.Vacuum.ShortVectors:503 | def | 23 | sharpnessVacuumScale_spec |
-| `piM` | Foundation.Fields.ChosenPlaces:66 | def | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
+| `piM` | Foundation.Fields.ChosenPlaces:63 | def | 52 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、sharpnessVacuumScale_spec |
 | `weight_add_x_pow_le_two_mul_b` | Foundation.Fields.LevelAndTwists:76 | thm | 102 | sharpnessVacuumScale_spec |
 | `instWeilDataE` | Foundation.Fields.WeilData:446 | def | 85 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `Data` | Reduction.Data.AdmissibleData:79 | inductive | 45 | exists_rpow_neg_localPrimeSumTotal_le_norm_coeff、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |

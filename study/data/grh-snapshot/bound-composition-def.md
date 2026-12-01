@@ -6,22 +6,22 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 7684 |
-| `Data.indexLe_normalizedPoincare` | 上界 | 9243 |
-| `Data.enough_forms` | 上界 | 10078 |
-| `Data.integral_forms_long` | 下界 | 24366 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 7682 |
+| `Data.indexLe_normalizedPoincare` | 上界 | 9260 |
+| `Data.enough_forms` | 上界 | 10033 |
+| `Data.integral_forms_long` | 下界 | 24391 |
 
-上界の合併 14468、下界の合併 24366、上界だけ 2527、下界だけ 12425、共通 11941。
+上界の合併 14484、下界の合併 24391、上界だけ 2541、下界だけ 12448、共通 11943。
 
 ## 2. フォルダごと
 
 | フォルダ | `span_short_integralRamified_eq_top` | `indexLe_normalizedPoincare` | `enough_forms` | `integral_forms_long` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1154 | 1216 | 1765 | 2097 | 19 | 202 | 1895 |
+| Lib.Adelic | 1154 | 1217 | 1757 | 2099 | 19 | 204 | 1895 |
 | Lib.Analytic | 3 | 3 | 3 | 10 | 0 | 4 | 6 |
 | Lib.Base | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | Lib.CM | 434 | 609 | 19 | 635 | 0 | 14 | 621 |
-| Lib.ClassField | 640 | 651 | 659 | 1425 | 0 | 704 | 721 |
+| Lib.ClassField | 640 | 651 | 657 | 1425 | 0 | 704 | 721 |
 | Lib.Cohomology | 0 | 0 | 0 | 1061 | 0 | 1061 | 0 |
 | Lib.Cyclotomic | 0 | 0 | 0 | 147 | 0 | 147 | 0 |
 | Lib.DiscreteSeries | 696 | 696 | 1044 | 1263 | 27 | 68 | 1195 |
@@ -38,12 +38,12 @@
 | New.Appendix | 13 | 13 | 300 | 312 | 0 | 12 | 300 |
 | New.Congruences | 0 | 0 | 0 | 1823 | 0 | 1823 | 0 |
 | New.Derivatives | 96 | 409 | 16 | 592 | 85 | 252 | 340 |
-| New.Determinant | 3 | 5 | 29 | 1224 | 1 | 1192 | 32 |
-| New.Foundation | 409 | 466 | 259 | 539 | 111 | 143 | 396 |
-| New.OneLift | 0 | 0 | 0 | 856 | 0 | 856 | 0 |
-| New.Reduction | 247 | 278 | 226 | 290 | 57 | 40 | 250 |
+| New.Determinant | 3 | 5 | 29 | 1226 | 1 | 1194 | 32 |
+| New.Foundation | 410 | 466 | 250 | 555 | 111 | 158 | 397 |
+| New.OneLift | 0 | 0 | 0 | 859 | 0 | 859 | 0 |
+| New.Reduction | 247 | 278 | 225 | 290 | 57 | 40 | 250 |
 | New.Spanning | 133 | 133 | 3014 | 2546 | 469 | 1 | 2545 |
-| New.UpperBound | 847 | 1601 | 183 | 274 | 1474 | 52 | 222 |
+| New.UpperBound | 844 | 1617 | 158 | 276 | 1488 | 53 | 223 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 
@@ -51,8 +51,8 @@
 
 | フォルダ | 宣言 | 主なモジュール | 入口の数 | 主な入口（モジュール） |
 |---|---:|---|---:|---|
-| Lib.GaloisRep | 71 | Lib.GaloisRep.Hilbert90.TameActions 53、Lib.GaloisRep.Hilbert90.UnitaryGroups 17、Lib.GaloisRep.BaseChange.Defs 1 | 3 | `exists_isRootChoice`（Lib.LocalGL.Shintani.CosetRootChoice）、`exists_orthonormal_frame_Ô`（Lib.Adelic.Witt.WittTheorem）、`exists_snd_div_divStar_finIdeleIncl_eq_one`（Lib.ClassField.HeckeCharacter.Basic） |
-| Lib.Shimura | 115 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28、Lib.Shimura.Uniformisation.AdelicFrames 21、Lib.Shimura.HeckeTower.HeckeData 8 | 142 | `instIsFullRankLatticeForallProdInfinitePlaceComplexRealLattice`（Lib.Weil.Construction.ThetaDictionary）、`CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`Filling.rowCoords_fst_mem_freeLattice`（New.Spanning.Unfolding.CutoffIntegral）、`existsUnique_mul_toRealVectors_add_mem`（Lib.Adelic.Reduction.LatticeCovolumes）、`classLatticeDomain_spec`（Lib.Adelic.Reduction.LatticeCovolumes）、`Filling.exists_rowCoords_fst_eq`（New.Spanning.Unfolding.CutoffIntegral） |
+| Lib.GaloisRep | 71 | Lib.GaloisRep.Hilbert90.TameActions 53、Lib.GaloisRep.Hilbert90.UnitaryGroups 17、Lib.GaloisRep.BaseChange.Defs 1 | 3 | `exists_isRootChoice`（Lib.LocalGL.Shintani.CosetRootChoice）、`exists_orthonormal_frame_Ô`（Lib.Adelic.HermitianIsometries.WittTheorem）、`exists_snd_div_divStar_finIdeleIncl_eq_one`（Lib.ClassField.HeckeCharacter.Basic） |
+| Lib.Shimura | 115 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28、Lib.Shimura.Uniformisation.AdelicFrames 21、Lib.Shimura.HeckeTower.HeckeData 8 | 142 | `instIsFullRankLatticeForallProdInfinitePlaceComplexRealLattice`（Lib.Weil.ThetaExpansions.ThetaDictionary）、`CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`Filling.rowCoords_fst_mem_freeLattice`（New.Spanning.Unfolding.CutoffIntegral）、`existsUnique_mul_toRealVectors_add_mem`（Lib.Adelic.Reduction.LatticeCovolumes）、`classLatticeDomain_spec`（Lib.Adelic.Reduction.LatticeCovolumes）、`Filling.exists_rowCoords_fst_eq`（New.Spanning.Unfolding.CutoffIntegral） |
 | Lib.ClassField | 721 | Lib.ClassField.GaloisCohomology.ContinuousCocycles 65、Lib.ClassField.Places.ValuationSubrings 54、Lib.ClassField.Places.LocalFields 51、Lib.ClassField.Places.DecompositionCompletion 46 | 332 | `Data.norm_detCharAt_diagN_le`（New.UpperBound.Divisibility.ValuationAtLevel）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.UpperBound.Objects.AdmissibleCombinations）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.UpperBound.Divisibility.ValuationAtNonSplitPrimes）、`Parameters.irreducible_cyclotomic`（New.Reduction.Data.FieldsAndPlaces）、`SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum`（Lib.SiegelWeil.Formula.LagrangianZeroTerms）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer） |
 | Lib.CM | 621 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.Integrality.GoodReduction 53、Lib.CM.Integrality.IntegralParameter 52 | 174 | `CMLattice.rescaledThetaPolynomial_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.thetaFrobeniusRemainder_spec`（New.Derivatives.FormalGroup.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.Derivatives.Vacuum.StandardDataProducts）、`Parameters.exists_isJetConjugate_translates`（New.Derivatives.Vacuum.IntegralVacuum）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.Derivatives.Vacuum.JetIntegrality）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.Derivatives.FormalGroup.ThetaProducts） |
 

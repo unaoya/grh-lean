@@ -8,13 +8,13 @@
 - New から Lib へ出る辺 1870（Lib の宣言 409、出口の New の宣言 181）
 - New のフォルダ：New.Derivatives.Vacuum 91、New.Foundation.Fields 67、New.Reduction.Data 49、New.UpperBound.Kernels 35、New.Derivatives.FormalGroup 3
 
-### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize）
+### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize）
 
-- 閉包 5956：New 470、Lib 5486、その他 0
-- New の部分：辺 4125、高さ 38（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 10 段
-- 段ごとの幅（New）：0:1 1:50 2:90 3:74 4:80 5:60 6:53 7:34 8:16 9:9 10:3
-- New から Lib へ出る辺 4782（Lib の宣言 716、出口の New の宣言 362）
-- New のフォルダ：New.Foundation.Fields 120、New.Reduction.Data 85、New.Derivatives.Vacuum 81、New.Foundation.Objects 71、New.OneLift.HeckeValues 71、New.Determinant.Norms 27、New.UpperBound.Kernels 9、New.Derivatives.FormalGroup 3
+- 閉包 5962：New 476、Lib 5486、その他 0
+- New の部分：辺 4264、高さ 39（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 11 段
+- 段ごとの幅（New）：0:1 1:58 2:81 3:70 4:82 5:59 6:52 7:39 8:19 9:11 10:3 11:1
+- New から Lib へ出る辺 4780（Lib の宣言 716、出口の New の宣言 368）
+- New のフォルダ：New.Foundation.Fields 123、New.Reduction.Data 85、New.Derivatives.Vacuum 81、New.OneLift.HeckeValues 74、New.Foundation.Objects 72、New.Determinant.Norms 26、New.UpperBound.Kernels 9、New.Derivatives.FormalGroup 3
 
 ### `New.Parameters.hasNormalForm_atRoot`（New.Derivatives.FormalGroup.ThetaProducts）
 
@@ -42,10 +42,10 @@
 
 ### `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained）
 
-- 閉包 4017：New 773、Lib 3244、その他 0
+- 閉包 4016：New 773、Lib 3243、その他 0
 - New の部分：辺 5736、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 13 段
 - 段ごとの幅（New）：0:1 1:28 2:63 3:93 4:140 5:134 6:120 7:79 8:48 9:31 10:16 11:11 12:7 13:2
-- New から Lib へ出る辺 3478（Lib の宣言 490、出口の New の宣言 473）
+- New から Lib へ出る辺 3481（Lib の宣言 493、出口の New の宣言 473）
 - New のフォルダ：New.Derivatives.Sharpness 211、New.Reduction.Data 178、New.Derivatives.Vacuum 156、New.Derivatives.FormalGroup 146、New.Foundation.Fields 80、New.UpperBound.Size 2
 
 ### 閉包（New）の重なり：行の閉包のうち列の閉包にも入る数
@@ -53,7 +53,7 @@
 |  | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | hasNormalForm_atRoot | norm_jet_minorProd_jetSeries | mem_raises_predictedDivisibi | exists_rpow_neg_localPrimeSu |
 |---|---:|---:|---:|---:|---:|---:|
 | sqrt_weylNormSq_schurJet_le_ | 245 | 206 | 57 | 174 | 174 | 186 |
-| exists_log_norm_map_norm_sq_ | 206 | 470 | 68 | 181 | 181 | 219 |
+| exists_log_norm_map_norm_sq_ | 206 | 476 | 68 | 181 | 181 | 219 |
 | hasNormalForm_atRoot | 57 | 68 | 191 | 191 | 191 | 191 |
 | norm_jet_minorProd_jetSeries | 174 | 181 | 191 | 493 | 493 | 368 |
 | mem_raises_predictedDivisibi | 174 | 181 | 191 | 493 | 513 | 368 |

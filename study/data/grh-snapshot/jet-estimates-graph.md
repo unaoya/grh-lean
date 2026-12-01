@@ -97,9 +97,9 @@ flowchart TD
 | `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:858 | 35 | 27 |  |
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:199 | 1 | 9 |  |
 
-### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:363）
+### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.OneLift.HeckeValues.AlgebraicPartSize:429）
 
-閉包：New の宣言 470（定理 297、行数の合計 5101）、Lib の宣言 5478、New のモジュール 23。別の評価は使わない。
+閉包：New の宣言 476（定理 299、行数の合計 5163）、Lib の宣言 5479、New のモジュール 23。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -113,24 +113,24 @@ flowchart TD
   end
   subgraph f2["Determinant.Norms"]
     m4["AdjointThetaLift（17）"]
-    m5["LiftPairings（1）"]
-    m6["VectorKernel（9）"]
+    m5["VectorKernel（9）"]
   end
   subgraph f3["Foundation.Fields"]
-    m7["ChosenPlaces（19）"]
+    m6["ChosenPlaces（11）"]
+    m7["CriticalPairs（11）"]
     m8["LevelAndTwists（13）"]
     m9["PrimeDecomposition（60）"]
     m10["WeilData（28）"]
   end
   subgraph f4["Foundation.Objects"]
-    m11["AuxiliaryPair（66）"]
+    m11["AuxiliaryPair（67）"]
     m12["LabelsAndIndexTypes（2）"]
     m13["LiftChains（3）"]
   end
   subgraph f5["OneLift.HeckeValues"]
-    m14[["② AlgebraicPartSize（9）"]]
-    m15["CharacterLift（38）"]
-    m16["CharacterLiftNorm（24）"]
+    m14[["② AlgebraicPartSize（11）"]]
+    m15["CharacterLift（40）"]
+    m16["CharacterLiftNorm（23）"]
   end
   subgraph f6["Reduction.Data"]
     m17["AdmissibleData（27）"]
@@ -151,20 +151,21 @@ flowchart TD
   m2 --> m3
   m3 --> m0
   m3 --> m10
-  m4 --> m6
-  m6 --> m11
-  m7 --> m19
+  m4 --> m5
+  m5 --> m11
+  m6 --> m19
+  m7 --> m6
   m8 --> m17
   m9 --> m18
   m10 --> m9
-  m12 --> m7
+  m12 --> m6
   m13 --> m12
   m14 --> m16
   m14 --> m22
-  m15 --> m6
+  m15 --> m5
   m15 --> m20
   m16 --> m4
-  m16 --> m5
+  m16 --> m7
   m16 --> m15
   m16 --> m21
   m17 --> m2
@@ -181,13 +182,14 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_trivialLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:224 | 68 | 351 |  |
-| `CriticalPair.norm_trivialLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:200 | 23 | 300 |  |
-| `trivialLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:315 | 47 | 252 |  |
+| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | OneLift.HeckeValues.AlgebraicPartSize:339 | 21 | 355 |  |
+| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | OneLift.HeckeValues.AlgebraicPartSize:249 | 24 | 301 |  |
+| `pairLiftLogConstant_spec` | OneLift.HeckeValues.AlgebraicPartSize:381 | 47 | 254 |  |
 | `vacuumScale_ne_zero` | Derivatives.Vacuum.IntegralVacuum:465 | 2 | 155 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:189 | 1 | 50 |  |
 | `instNeZeroNatM` | Reduction.Data.AdmissibleData:243 | 1 | 50 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:189 | 1 | 48 |  |
+| `apply_Phi_eq_Phi_placePerm` | Foundation.Fields.PrimeDecomposition:59 | 11 | 28 |  |
 | `bigOmega_pos` | Reduction.Data.FieldsAndPlaces:253 | 4 | 16 |  |
 
 ### ③ jet の付値 ≥ s_fin：`norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:212）
@@ -337,9 +339,9 @@ flowchart TD
 | `instNumberFieldE` | Reduction.Data.FieldsAndPlaces:199 | 1 | 9 | ⓪、③ |
 | `instPrimeSevenModEight` | Reduction.Data.FieldsAndPlaces:85 | 6 | 6 | ⓪、③ |
 
-### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:526）
+### ④ 付値 ≤ s_fin（鋭さ）：`exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`（New.Derivatives.Sharpness.BoundAttained:527）
 
-閉包：New の宣言 771（定理 566、行数の合計 8211）、Lib の宣言 3237、New のモジュール 25。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 771（定理 566、行数の合計 8212）、Lib の宣言 3236、New のモジュール 25。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -419,7 +421,7 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:445 | 80 | 766 |  |
+| `sharpnessVacuumScale_spec` | Derivatives.Sharpness.BoundAttained:446 | 80 | 766 |  |
 | `exists_intVacuum_ne_zero` | Derivatives.Vacuum.IntegralVacuum:549 | 9 | 158 |  |
 | `instIsCMFieldE` | Reduction.Data.AdmissibleData:189 | 1 | 50 |  |
 | `instNumberFieldE` | Reduction.Data.AdmissibleData:189 | 1 | 48 |  |

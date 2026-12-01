@@ -226,23 +226,23 @@ flowchart TD
 | `hasConjugateGrowth_schurCoeffPoly` | UpperBound.Kernels.JetConjugatesAndBounds:858 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | UpperBound.Kernels.JetConjugatesAndBounds:894 | thm | 39 | Size of Schur jets. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 407。フォルダごと：`Lib.Weil.Construction`（105）、`Lib.General.NumberTheory`（52）、`Lib.Adelic.FiniteAdeles`（42）、`Lib.Adelic.Unitary`（22）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.General.Analysis`（13）、`Lib.Weil.HeisenbergRepresentation`（13）、`Lib.Shimura.ComplexTheta`（11）、`Lib.General.Algebra`（10）
+Lib の入り口：New の宣言が直接使う Lib の宣言 407。フォルダごと：`Lib.Weil.Construction`（73）、`Lib.General.NumberTheory`（52）、`Lib.Adelic.FiniteAdeles`（42）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（17）、`Lib.Weil.HeisenbergRepresentation`（13）、`Lib.Shimura.ComplexTheta`（11）、`Lib.General.Algebra`（10）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 6 |
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 5 |
-| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:800 | 5 |
+| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:797 | 5 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 5 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:67 | 4 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
-| `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:804 | 3 |
+| `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:801 | 3 |
 | `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:95 | 3 |
-| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1027 | 3 |
+| `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
 | `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:142 | 3 |
 | `algebraMap_mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:546 | 3 |
 | `toAdele_apply_snd` | Lib.Adelic.FiniteAdeles.Basic:85 | 3 |
 | `toAdele_apply_fst` | Lib.Adelic.FiniteAdeles.Basic:85 | 3 |
-| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:819 | 3 |
+| `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:816 | 3 |
 | `Heisenberg.norm_eq_one` | Lib.Weil.HeisenbergRepresentation.HeisenbergModel:95 | 3 |
 

@@ -371,7 +371,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダ
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 6 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 6 |
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:463 | 4 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 4 |
 | `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 4 |
 | `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 4 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |

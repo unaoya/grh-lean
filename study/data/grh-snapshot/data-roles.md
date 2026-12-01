@@ -8,9 +8,9 @@
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| x | `x`、`natX`、`logX` | Reduction.Data.AdmissibleData:179 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 310（88） | UpperBound 72、Reduction 47、Spanning 42、OneLift 37、Foundation 36 | ④ A(a) A(b) B C |
+| x | `x`、`natX`、`logX` | Reduction.Data.AdmissibleData:179 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 310（88） | UpperBound 72、Reduction 47、Spanning 42、OneLift 37、Foundation 37 | ④ A(a) A(b) B C |
 | x₁ | `x₁`、`natX₁`、`logX₁` | Reduction.Data.AdmissibleData:182 | 二つ目の切れ目。(1) b-place 以外の素点の重さが a/x₁。(2) 素数の和 s_fin に効くのは ν ≤ x₁ だけで、上界の例外的な素数も p < x₁。(3) 良いひねりの族で、分岐した組の L 値の比の高さの上界が x₁。(4) rem の式に R(x₁) が現れる。 | 292（59） | UpperBound 74、Reduction 44、OneLift 37、Spanning 33、Congruences 31 | ④ A(a) A(b) B C |
-| b | `b`、`natB`、`logB` | Reduction.Data.AdmissibleData:185 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 397（186） | UpperBound 69、OneLift 62、Reduction 58、Determinant 57、Spanning 48 | ② ④ A(a) A(b) B C |
+| b | `b`、`natB`、`logB` | Reduction.Data.AdmissibleData:185 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 397（186） | UpperBound 69、OneLift 62、Reduction 58、Determinant 56、Spanning 48 | ② ④ A(a) A(b) B C |
 | a = x·b | `a` | Reduction.Data.AdmissibleData:222 | 長い行の長さ（a-place の一行目）で、素数の和の範囲 1 ≤ ν ≤ a。使う宣言の半分以上が上界（UpperBound）にある。下界には長い行が無いので、下界の側では誤差の単位 f·a·(log b)^k の中にだけ現れる。 | 135（65） | UpperBound 79、Foundation 15、Reduction 14、Spanning 13、Derivatives 6 | ④ A(a) A(b) B C |
 | 尺度の条件 | `constantBound_le`、`mul_log_logB_le_logX`、`logX_le_logX₁`、`logX₁_le_logB`、`log_logX₁_le_log_logB`、`dvd_natB` | Reduction.Data.AdmissibleData:106 | 尺度の間の不等式と、b が q₁·x₁ の倍数であること。直接使う宣言はそれぞれ数個で、どれもフォルダ Reduction/Data の中。そこで HasLogBound の形に直してから、全体で使う。b が q₁·x₁ の倍数なのは、重さ a/x₁ を q₁ の倍数の自然数にするため。 | 4（0） | Reduction 3、Foundation 1 | ④ A(a) A(b) B C |
 
@@ -22,13 +22,13 @@
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| m | `m` | Reduction.Data.AdmissibleData:116 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 834（550） | Determinant 250、OneLift 228、UpperBound 187、Foundation 66、Congruences 45 | ④ A(a) A(b) B C |
-| r | `r` | Reduction.Data.AdmissibleData:118 | 目標の階数。目標の保型形式が載る空間 Y_0 と、一本ずつの持ち上げの空間 W_j の階数。r ∈ [x^5, 3x^5] で、3 の冪（奇数であることを使う）。 | 351（117） | OneLift 123、Congruences 54、Foundation 49、Determinant 38、Spanning 37 | ② ④ A(a) A(b) B C |
+| m | `m` | Reduction.Data.AdmissibleData:116 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 835（551） | Determinant 247、OneLift 228、UpperBound 188、Foundation 69、Congruences 45 | ④ A(a) A(b) B C |
+| r | `r` | Reduction.Data.AdmissibleData:118 | 目標の階数。目標の保型形式が載る空間 Y_0 と、一本ずつの持ち上げの空間 W_j の階数。r ∈ [x^5, 3x^5] で、3 の冪（奇数であることを使う）。 | 351（117） | OneLift 123、Congruences 54、Foundation 52、Spanning 37、Determinant 35 | ② ④ A(a) A(b) B C |
 | k = r + 1 − m | `k` | Reduction.Data.AdmissibleData:207 | 源の階数（X_0 の階数 n_0）。main = m·k·dir の k で、短い行が各素点に k 本あることから来る。主な組が k/2 個であることにも現れる。 | 297（120） | UpperBound 63、Foundation 61、OneLift 57、Spanning 46、Congruences 23 | ④ A(a) A(b) B C |
-| t = 5r | `t` | Reduction.Data.AdmissibleData:210 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 789（472） | UpperBound 232、OneLift 210、Determinant 158、Foundation 84、Congruences 78 | ② ④ A(a) A(b) B C |
-| n_j = k + j(t+1) | `n` | Reduction.Data.AdmissibleData:232 | 上の鎖の空間 X_j の階数。使う宣言の七割が上界（UpperBound）。 | 534（336） | UpperBound 320、OneLift 66、Foundation 47、Spanning 44、Determinant 29 | A(a) A(b) B C |
+| t = 5r | `t` | Reduction.Data.AdmissibleData:210 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 792（474） | UpperBound 233、OneLift 209、Determinant 157、Foundation 88、Congruences 78 | ② ④ A(a) A(b) B C |
+| n_j = k + j(t+1) | `n` | Reduction.Data.AdmissibleData:232 | 上の鎖の空間 X_j の階数。使う宣言の七割が上界（UpperBound）。 | 535（337） | UpperBound 321、OneLift 66、Foundation 47、Spanning 44、Determinant 29 | A(a) A(b) B C |
 | k + j − 1 | `posRank` | Reduction.Data.AdmissibleData:235 | W_j の符号（正の個数）。一本の持ち上げと比較作用素（OneLift）でだけ使う。 | 71（33） | OneLift 54、UpperBound 9、Foundation 6、Spanning 2 | A(a) A(b) B C |
-| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Reduction.Data.AdmissibleData:216 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 359（175） | OneLift 114、Foundation 93、UpperBound 57、Congruences 43、Determinant 36 | A(a) A(b) B C |
+| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Reduction.Data.AdmissibleData:216 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 359（175） | OneLift 114、Foundation 97、UpperBound 57、Congruences 43、Determinant 32 | A(a) A(b) B C |
 | m、r の条件 | `m_mem`、`r_mem`、`binaryPowerIndex_spec`、`ternaryPowerIndex_spec`、`towerExp_le` | Reduction.Data.AdmissibleData:122 | m、r の範囲と、2 の冪・3 の冪であること。m が 2 の冪であることは、体 E の決め方のほか、上界の整除性（例外的な素数でのフロベニウスの位数が m で割れる）で使う。r が 3 の冪であることは、r が奇数で t が奇数であることに使う。 | 14（0） | Reduction 8、Foundation 3、UpperBound 2、Congruences 1 | ④ A(a) A(b) B C |
 
 ### 体と無限素点：E、Φ、f、q₁
@@ -37,9 +37,9 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| s | `towerExp` | Reduction.Data.AdmissibleData:120 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2145（1774） | UpperBound 591、Determinant 515、Congruences 367、OneLift 326、Foundation 135 | ② ④ A(a) A(b) B C |
-| E = K(ζ_{q₁}) | `E` | Reduction.Data.AdmissibleData:188 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2031（1698） | UpperBound 563、Determinant 513、Congruences 366、OneLift 326、Foundation 117 | ② ④ A(a) A(b) B C |
-| Φ | `Φ` | Reduction.Data.AdmissibleData:191 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 809（605） | UpperBound 282、OneLift 152、Foundation 113、Determinant 107、Derivatives 63 | ② ④ A(a) A(b) B C |
+| s | `towerExp` | Reduction.Data.AdmissibleData:120 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2152（1781） | UpperBound 594、Determinant 513、Congruences 367、OneLift 327、Foundation 140 | ② ④ A(a) A(b) B C |
+| E = K(ζ_{q₁}) | `E` | Reduction.Data.AdmissibleData:188 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2038（1705） | UpperBound 566、Determinant 511、Congruences 366、OneLift 327、Foundation 122 | ② ④ A(a) A(b) B C |
+| Φ | `Φ` | Reduction.Data.AdmissibleData:191 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 865（671） | UpperBound 310、OneLift 149、Foundation 120、Determinant 103、Derivatives 63 | ② ④ A(a) A(b) B C |
 | f = #Φ | `f` | Reduction.Data.AdmissibleData:198 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 210（109） | UpperBound 74、OneLift 40、Spanning 25、Congruences 21、Determinant 17 | ② ④ A(a) A(b) B C |
 | q₁ | `q₁` | Reduction.Data.AdmissibleData:194 | ζ の位数。q₁ = q₀·(3·l₀·m^22)。使う宣言は Derivatives（テータ関数の体、指標の存在）と Congruences（円分指標）に集まる。 | 39（11） | Derivatives 12、Congruences 11、Reduction 6、Foundation 4、Determinant 4 | ④ A(a) A(b) B C |
 | rd_E | `rootDisc` | Reduction.Data.AdmissibleData:204 | E の根判別式。s_∞ の中の周期 Ω、レベル N の下端 N₋、定理 B の側の質量の計算（Spanning/Unfolding）に現れる。 | 13（7） | Spanning 6、Foundation 5、UpperBound 2 | A(a) A(b) B C |
@@ -78,12 +78,12 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| q₀ | `Parameters.q₀` | Reduction.Data.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 382（42） | Reduction 78、UpperBound 67、Foundation 53、Derivatives 46、Congruences 42 | ① ② ③ ④ A(a) A(b) B C |
-| d | `Parameters.d` | Reduction.Data.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 550（185） | Derivatives 133、UpperBound 110、Foundation 80、Reduction 77、OneLift 49 | ① ② ③ ④ A(a) A(b) B C |
-| K | `Parameters.K` | Reduction.Data.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 289（164） | Derivatives 82、Reduction 64、UpperBound 62、Foundation 44、OneLift 31 | ① ② ③ ④ A(a) A(b) B C |
+| q₀ | `Parameters.q₀` | Reduction.Data.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 382（42） | Reduction 78、UpperBound 67、Foundation 54、Derivatives 46、Congruences 42 | ① ② ③ ④ A(a) A(b) B C |
+| d | `Parameters.d` | Reduction.Data.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 550（185） | Derivatives 133、UpperBound 110、Foundation 81、Reduction 77、OneLift 49 | ① ② ③ ④ A(a) A(b) B C |
+| K | `Parameters.K` | Reduction.Data.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 292（167） | Derivatives 82、Reduction 64、UpperBound 62、Foundation 44、OneLift 34 | ① ② ③ ④ A(a) A(b) B C |
 | q₂ = (q₀d)^(s+6) | `Parameters.q₂` | Reduction.Data.FieldsAndPlaces:176 | レベルの素数の合同条件の法。 | 47（23） | Reduction 18、Foundation 17、Congruences 6、Spanning 5、Determinant 1 | ② ④ A(a) A(b) B C |
 | c_P | `Parameters.constantBound` | Reduction.Data.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 248（13） | UpperBound 56、OneLift 36、Spanning 33、Congruences 31、Reduction 31 | ① ② ④ A(a) A(b) B C |
-| Ω | `Parameters.bigOmega` | Reduction.Data.FieldsAndPlaces:205 | 周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。 | 28（15） | UpperBound 14、OneLift 5、Foundation 4、Derivatives 2、Reduction 2 | ① ② A(a) C |
+| Ω | `Parameters.bigOmega` | Reduction.Data.FieldsAndPlaces:205 | 周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。 | 29（16） | UpperBound 14、OneLift 6、Foundation 4、Derivatives 2、Reduction 2 | ① ② A(a) C |
 
 ### 成分は、何を通して主張に入るか
 
@@ -91,11 +91,11 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 成分 | 主張に現れる宣言 | 一緒に現れるもの | 数 |
 |---|---:|---:|---:|
-| m | 550 | 持ち上げの番号 1 ≤ j ≤ m（LiftIndex） | 139（25） |
-| m | 550 | m 重のひねり（MFoldTwist） | 139（25） |
-| m | 550 | 鎖の空間の添字（Y、X、GridIndex、PadIndex） | 316（57） |
-| m | 550 | 尺度の量（a、b、f、logB、k など。不等式の中の m） | 111（20） |
-| m | 550 | どれとも一緒でない | 71（13） |
+| m | 551 | 持ち上げの番号 1 ≤ j ≤ m（LiftIndex） | 139（25） |
+| m | 551 | m 重のひねり（MFoldTwist） | 139（25） |
+| m | 551 | 鎖の空間の添字（Y、X、GridIndex、PadIndex） | 317（58） |
+| m | 551 | 尺度の量（a、b、f、logB、k など。不等式の中の m） | 111（20） |
+| m | 551 | どれとも一緒でない | 71（13） |
 | r | 117 | 階数 r の空間の基底の添字（RowIndex） | 52（44） |
 | r | 117 | W_j と一本の持ち上げ（signsW、spaceW、descentPair、paramW） | 36（31） |
 | r | 117 | 尺度の量（不等式の中の r） | 21（18） |
@@ -104,14 +104,14 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | k = r + 1 − m | 120 | W_j の符号（posRank、signsW） | 0（0） |
 | k = r + 1 − m | 120 | 尺度の量（不等式の中の k） | 62（52） |
 | k = r + 1 − m | 120 | どれとも一緒でない | 44（37） |
-| t = 5r | 472 | Y_j の添字のブロック（Y、BlockIndex、GridIndex、spaceY） | 242（51） |
-| t = 5r | 472 | X_j の階数（n、X、InitIndex） | 126（27） |
-| t = 5r | 472 | 尺度の量（不等式の中の t） | 40（8） |
-| t = 5r | 472 | どれとも一緒でない | 180（38） |
-| E = K(ζ_{q₁}) | 1698 | ユニタリ群・エルミート空間・保型形式（Gf、Space、Form、stdSpace、Kernel、WeylIndex） | 727（43） |
-| E = K(ζ_{q₁}) | 1698 | 有限素点・剰余体・指標（FinPlace、ResField、AutChar、TameChar、Twist） | 1123（66） |
-| E = K(ζ_{q₁}) | 1698 | 無限素点（Φ） | 339（20） |
-| E = K(ζ_{q₁}) | 1698 | どれとも一緒でない | 231（14） |
+| t = 5r | 474 | Y_j の添字のブロック（Y、BlockIndex、GridIndex、spaceY） | 244（51） |
+| t = 5r | 474 | X_j の階数（n、X、InitIndex） | 126（27） |
+| t = 5r | 474 | 尺度の量（不等式の中の t） | 40（8） |
+| t = 5r | 474 | どれとも一緒でない | 180（38） |
+| E = K(ζ_{q₁}) | 1705 | ユニタリ群・エルミート空間・保型形式（Gf、Space、Form、stdSpace、Kernel、WeylIndex） | 732（43） |
+| E = K(ζ_{q₁}) | 1705 | 有限素点・剰余体・指標（FinPlace、ResField、AutChar、TameChar、Twist） | 1125（66） |
+| E = K(ζ_{q₁}) | 1705 | 無限素点（Φ） | 405（24） |
+| E = K(ζ_{q₁}) | 1705 | どれとも一緒でない | 233（14） |
 
 ### 成分 × 概念：成分を使う宣言は、どの概念の宣言か
 
@@ -123,16 +123,16 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | x₁ | 292 | 3（1） | 7（2） | 4（1） | 39（13） | 34（12） | 1（0） | 12（4） | 14（5） | 13（4） |  |  | 33（11） | 31（11） | 165（57） |
 | b | 397 | 5（1） | 11（3） | 2（1） | 50（13） | 40（10） | 3（1） | 7（2） | 19（5） | 13（3） | 1（0） |  | 48（12） | 37（9） | 239（60） |
 | a = x·b | 135 | 1（1） | 1（1） | 1（1） | 26（19） | 49（36） |  | 7（5） | 9（7） | 3（2） |  |  | 13（10） | 1（1） | 72（53） |
-| m | 834 | 17（2） | 11（1） | 2（0） | 171（21） | 87（10） | 1（0） | 10（1） | 71（9） | 17（2） | 7（1） |  | 21（3） | 45（5） | 564（68） |
+| m | 835 | 17（2） | 11（1） | 2（0） | 172（21） | 87（10） | 1（0） | 10（1） | 72（9） | 17（2） | 7（1） |  | 21（3） | 45（5） | 564（68） |
 | r | 351 |  | 1（0） | 1（0） | 46（13） | 15（4） |  | 2（1） | 5（1） | 5（1） |  |  | 37（11） | 54（15） | 212（60） |
 | k = r + 1 − m | 297 | 1（0） | 5（2） | 1（0） | 24（8） | 48（16） | 5（2） | 7（2） | 3（1） | 7（2） |  |  | 46（15） | 23（8） | 162（55） |
-| t = 5r | 789 | 16（2） | 20（3） | 1（0） | 171（22） | 109（14） |  | 9（1） | 66（8） | 9（1） | 13（2） |  | 10（1） | 78（10） | 488（62） |
-| n_j = k + j(t+1) | 534 | 32（6） | 17（3） | 3（1） | 204（38） | 235（44） |  |  | 73（14） | 7（1） | 14（3） |  | 44（8） | 6（1） | 242（45） |
+| t = 5r | 792 | 16（2） | 20（3） | 1（0） | 172（22） | 109（14） |  | 9（1） | 67（8） | 9（1） | 13（2） |  | 10（1） | 78（10） | 490（62） |
+| n_j = k + j(t+1) | 535 | 32（6） | 17（3） | 3（1） | 205（38） | 236（44） |  |  | 73（14） | 7（1） | 14（3） |  | 44（8） | 6（1） | 242（45） |
 | k + j − 1 | 71 |  |  |  | 10（14） |  |  |  |  |  |  |  | 2（3） |  | 59（83） |
 | Δ = 2r^8 | 359 | 4（1） | 6（2） | 3（1） | 41（11） | 45（13） |  |  | 7（2） | 2（1） |  |  | 12（3） | 43（12） | 235（65） |
-| s | 2145 | 42（2） | 47（2） | 11（1） | 362（17） | 229（11） | 10（0） | 8（0） | 105（5） | 78（4） | 14（1） |  | 72（3） | 367（17） | 1267（59） |
-| E = K(ζ_{q₁}) | 2031 | 42（2） | 42（2） | 11（1） | 362（18） | 229（11） | 10（0） | 8（0） | 105（5） | 78（4） | 14（1） |  | 72（4） | 366（18） | 1159（57） |
-| Φ | 809 | 30（4） | 20（2） | 6（1） | 192（24） | 174（22） | 9（1） | 2（0） | 72（9） | 28（3） | 11（1） |  | 50（6） | 29（4） | 468（58） |
+| s | 2152 | 42（2） | 47（2） | 11（1） | 364（17） | 230（11） | 10（0） | 8（0） | 106（5） | 79（4） | 14（1） |  | 72（3） | 367（17） | 1271（59） |
+| E = K(ζ_{q₁}) | 2038 | 42（2） | 42（2） | 11（1） | 364（18） | 230（11） | 10（0） | 8（0） | 106（5） | 79（4） | 14（1） |  | 72（4） | 366（18） | 1163（57） |
+| Φ | 865 | 32（4） | 20（2） | 6（1） | 248（29） | 230（27） | 9（1） | 2（0） | 83（10） | 26（3） | 14（2） |  | 58（7） | 29（3） | 470（54） |
 | f = #Φ | 210 | 8（4） | 11（5） | 1（0） | 40（19） | 38（18） | 3（1） | 7（3） | 17（8） | 11（5） | 1（0） |  | 25（12） | 21（10） | 96（46） |
 | q₁ | 39 |  | 9（23） |  | 2（5） | 1（3） | 1（3） |  |  |  |  |  |  | 11（28） | 17（44） |
 | −ν ↦ 素点 | 59 |  |  |  | 2（3） | 2（3） | 1（2） |  | 1（2） |  |  |  |  |  | 56（95） |
@@ -143,7 +143,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | N | 300 | 17（6） | 12（4） | 1（0） | 86（29） | 86（29） |  |  | 33（11） | 6（2） | 8（3） |  | 29（10） | 10（3） | 167（56） |
 | q₀ | 382 | 3（1） | 42（11） | 4（1） | 34（9） | 30（8） | 8（2） | 5（1） | 12（3） | 13（3） |  |  | 32（8） | 42（11） | 222（58） |
 | d | 550 | 7（1） | 90（16） | 27（5） | 51（9） | 39（7） | 66（12） | 5（1） | 16（3） | 17（3） |  |  | 32（6） | 42（8） | 304（55） |
-| K | 289 | 10（3） | 91（31） | 30（10） | 22（8） | 10（3） | 26（9） | 2（1） | 5（2） | 21（7） |  |  | 1（0） | 3（1） | 158（55） |
+| K | 292 | 10（3） | 91（31） | 30（10） | 22（8） | 10（3） | 26（9） | 2（1） | 5（2） | 24（8） |  |  | 1（0） | 3（1） | 158（54） |
 | q₂ = (q₀d)^(s+6) | 47 |  |  |  |  |  |  |  |  |  |  |  | 5（11） | 6（13） | 36（77） |
 | c_P | 248 | 3（1） | 10（4） | 5（2） | 35（14） | 31（12） | 1（0） | 5（2） | 12（5） | 13（5） |  |  | 33（13） | 31（12） | 129（52） |
 

@@ -6,7 +6,7 @@ New.Data.chiM._proof_1
 New.Data.chiZero._proof_1
 New.Data.cutPoints._proof_2
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
-New.Data.seesawConst._proof_2
+New.Data.seesawConst._proof_5
 New.Data.shortRows._proof_6
 New.Exchange.ReadsAt.lift._proof_1
 New.Exchange.commonCosetSum._proof_2

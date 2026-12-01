@@ -203,7 +203,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダ
 | `integralCoefficients_spec` | Lib.CM.Integrality.IntegralParameter:603 | 3 |
 | `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:928 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:463 | 3 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 2 |
 | `subst_inverseFormalParameter_mem_range` | Lib.CM.FormalGroup.FormalParameter:212 | 2 |

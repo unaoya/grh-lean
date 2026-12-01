@@ -177,7 +177,7 @@
 
 | 定義 | 選ばれる定理 | 定理の閉包 | 分類 | 経路 |
 |---|---|---:|---|---|
-| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6221 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
+| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6236 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2664 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Eq.refl）））、_private.New.Derivatives.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Exis |
 | `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1752 | 場合分け・古典（dite） |  |
 | `New.Filling.Fits.weylBesselEquiv` | `New.Filling.Fits.exists_weylBesselEquiv` | 472 | 構成：値に choose |  |
@@ -195,7 +195,7 @@
 | `New.Data.cutPoints` | `New.Data.cutPoints._proof_2` | 0 | 構成：値に choose で作る定義 | New.Data.exists_isStageCut → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：構成的）、New.Grading.exists_finite_representatives → Exists.casesOn［取り出し元：構成的、Iff.mp］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元： |
 | `New.fillingCharge` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Filling.classFixerCutoff` | `New.Filling.classFixerCutoff._proof_2` | 0 | 取り出した値から構成（取り出し元：Mathlib などの定理（Fact.out）） | New.Filling.exists_cutoff_classUnipotent → Exists.casesOn［取り出し元：Mathlib などの定理（Fact.out）］ → And.casesOn［取り出し元：取り出した値の性質］ |
-| `New.Data.seesawConst` | `New.Data.seesawConst._proof_2` | 0 | 取り出した値から構成（取り出し元：構成：値に choose） | New.Data.seesaw_identity → Exists.casesOn［取り出し元：構成：値に choose、New.Data.exists_lowerChainUpTo_poincareAt_eq → Exists.casesOn［取り出し元：Mathlib などの定理（Nat.recAux）、New.Data.stageCutoffs_exist］］ |
+| `New.Data.seesawConst` | `New.Data.seesawConst._proof_5` | 0 | 取り出した値から構成（取り出し元：構成：値に choose） | New.Data.seesaw_identity → Exists.casesOn［取り出し元：構成：値に choose、New.Data.exists_lowerChainUpTo_poincareAt_eq → Exists.casesOn［取り出し元：Mathlib などの定理（Nat.recAux）、New.Data.stageCutoffs_exist］］ |
 | `New.minorProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.columnDetProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Selmer.localChart` | `New.Selmer.localChart._proof_3` | 0 | 仮定から | New.exists_inducesPlace → Eq.ndrec |

@@ -1,5 +1,5 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 5181、右 8410、共通 4720、極大 73（表示 50）
+閉包 左 5182、右 8416、共通 4720、極大 73（表示 50）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
 | `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.UpperBound.Kernels.JetConjugatesAndBounds | thm | 3 | 4 | 3468 |

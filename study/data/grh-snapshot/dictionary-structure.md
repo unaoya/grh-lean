@@ -4,7 +4,7 @@
 
 | 部品 | モジュール | 種類 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | 役割 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts | thm | 224 | 2156 | 2676 | 65 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Adelic.Unitary`（33）、`Lib.Weil.Construction`（31）、`Lib.Adelic.Landherr`（28） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
+| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts | thm | 224 | 2156 | 2676 | 65 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
 | `IsVacuumExpansion.coprime` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
 | `IsVacuumExpansion.intVacuum_eq_sum` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |
 | `IsVacuumExpansion.isTightFrame` | Derivatives.Vacuum.StandardDataProducts | thm | 156 | 1452 | 2361 | 1 | 0 |  |  |

@@ -86,7 +86,7 @@ flowchart TD
 | `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:274 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（28）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.Construction`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（28）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.ThetaExpansions`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -104,5 +104,5 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダ�
 | `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
 | `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:131 | 1 |
 | `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:94 | 1 |
-| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:463 | 1 |
+| `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 1 |
 
