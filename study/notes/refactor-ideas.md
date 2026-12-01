@@ -727,7 +727,11 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 ### 2026-12-01 の追記：「核の成分が jet」の証明を読んで出た候補（文書の `sec:whyjet`）
 
-**68　テイラー級数の補題の置き場所。**`Space.taylor_line_eq_subst_jetSeries`（`jetSeries` が、テータ関数のテイラー級数であること）は、一般の事実だが New（`New/Derivatives/Vacuum/TightFrames.lean`）にあり、Lib の `Space.jetSeries` の注釈が、上にある New の補題を引いている。Lib の `ThetaExpansions/ThetaJets.lean` の隣（組み替えの案では ThetaFunction）へ移す候補。使っている補題（`entireTheta_eq_integral`、`projReal_eq_self_of_mem_finitePart`）の置き場所は、確かめていない。機械的。
+**68　テイラー級数の補題の置き場所。**`Space.taylor_line_eq_subst_jetSeries`（`jetSeries` が、テータ関数のテイラー級数であること）は、一般の事実だが New（`New/Derivatives/Vacuum/TightFrames.lean`）にあり、Lib の `Space.jetSeries` の注釈が、上にある New の補題を引いている。第一段（New の中の整理）では、New の ThetaFunction に置く。Lib の `ThetaExpansions/ThetaJets.lean` の隣へ移すかは、第二段（Lib も含めた整理）で決める。使っている補題（`entireTheta_eq_integral`、`projReal_eq_self_of_mem_finitePart`）の置き場所は、確かめていない。機械的。
 
 **69　`lift_ofAlgForm_eq_smul` の定数が 0 でないこと。**注釈は「possibly zero」。`jointHarmonicSchurCoeff` は式で定義してあるが、0 でないことの主張は、このファイルには無い（`IsMatch.eval_matchingPoint_ne_zero` が近い。使えるかは確かめていない）。0 でないと言えれば、「代数的な持ち上げ＝テータ持ち上げ」が、存在の `t'` を通さずに、定数倍の等式として述べられる。数学の中身に踏み込む。
 
+### 2026-12-01 の追記：整理は二段（人が決めた）
+
+- **第一段**：New の中だけを整理する（フォルダの組み替え、混ざったファイルを分ける）。Lib には触らない。それに伴って文書を書き直し、証明の構造をさらに把握する。
+- **第二段**：Lib も含めて、もう一度整理する。New にある一般の事実を Lib に移すか（候補 57 ベッセル周期、候補 68 テイラー級数の補題、Spanning の中の一般のもの）は、ここで決める。第一段の依頼には入れない。
