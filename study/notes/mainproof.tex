@@ -279,27 +279,7 @@ $C_{\mathrm{vac}}$ は整な真空の共役の上界の定数（\lean{vacuumBoun
 
 \subsection{主不等式：主要な量 main、rem と、主張}\label{sec:quantities}\label{sec:claim}
 
-\textbf{この節のゴール}は、この文書の目標である主不等式（定理~\ref{thm:star1}）を述べることである：許容されるデータ $D$ について $m\cdot\mathrm{rem} \le fa(\log b)^5$。そのために、左辺の誤差項 rem と、証明の中で打ち消し合う主項 main を定義する。
-
-先に、素数の和の誤差を定義する。これはデータ $D$ によらない、$d$ と法 $q$ だけで決まる量である。
-
-\begin{definition}[算術級数の中の素数の和の、重みと誤差]\label{def:primerem}
-\leanhead{\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:47、New/Reduction/Zeros/PrimeError.lean:56、New/Reduction/Zeros/PrimeError.lean:64}
-$d$ を素数、$\chi_K = (\cdot/d)$、$q \ge 1$ を整数とする。
-\begin{enumerate}[label=(\arabic*)]
-\item \textbf{重み} $\lambda_q : \mathbb{N} \to \mathbb{R}$：$n \equiv 1 \pmod q$ なら $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$、ほかで $0$。$\lambda_1 = \Lambda_K$ と書く。
-\item \textbf{対数微分の平均} $G_q : \mathbb{C} \to \mathbb{C}$：
-\[
-  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi}\Bigl(\frac{\widetilde L'}{\widetilde L}(s, \psi\chi_K) - \frac{\widetilde L'}{\widetilde L}(s, \psi)\Bigr) - 1\Bigr) .
-\]
-和は法 $q$ のディリクレ指標 $\psi$ にわたり、$\widetilde L(s, \psi)$ は、$\psi$ が主指標なら $(s-1)L(s, \psi)$、ほかで $L(s, \psi)$（\lean{entireL}）。$d$ が奇数で $q$ と素なら、$\mathrm{Re}\,s > 1$ で $G_q(s) = \sum_n\lambda_q(n)n^{-s} - s/(\varphi(q)(s-1))$ である（\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}）。
-\item \textbf{誤差} $R_q : \mathbb{R} \to \mathbb{R}$：$c_q = \mathrm{Re}\,G_q(1)$ と置いて
-\[
-  R_q(z) = \sum_{1 \le n \le z}\lambda_q(n)\Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q .
-\]
-\end{enumerate}
-\end{definition}
-$R_q(z)$ は、法 $q$ で $1$ の類の、$K$ で分解しない素数べきについての重みつきの和の、主要部 $\log z/\varphi(q) + c_q$ からのずれである。$d$ が奇数で $q$ と素なら、$z \to \infty$ で $R_q(z) \to 0$（\lean{tendsto_primeRemainder}。主張を読んだ）。文献（Lean の注釈による）：指標の直交性と部分和による計算で、Davenport, \emph{Multiplicative Number Theory} を引く。Lean での場所は New で、定義の場所は \src{New/Reduction/Zeros/PrimeError.lean}、極限の定理の場所は \src{New/Reduction/Zeros/PrimeNumberTheorem.lean} である。
+\textbf{この節のゴール}は、この文書の目標である主不等式（定理~\ref{thm:star1}）を述べることである：許容されるデータ $D$ について $m\cdot\mathrm{rem} \le fa(\log b)^5$。そのために、左辺の誤差項 rem と、証明の中で打ち消し合う主項 main を定義する。rem を、算術級数の中の素数の和の誤差 $R_q$ で書き直す式は、主不等式を述べるのには要らないので、\ref{sec:afterstar} に置く。
 
 \begin{definition}[主項 main と誤差項 rem]\label{def:mainrem}
 \leanhead{\lean{mainAmount}、\lean{totalRemainder}}{New/UpperBound/Size/PrimeSums.lean:66、New/UpperBound/Size/PrimeSums.lean:72}
@@ -319,7 +299,7 @@ a-place は $\Phi\setminus\Phi_b$ に入る（類が $1$ と $-1$ で違う）�
 \[
   s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\Bigl(\frac{y}{\nu} - w(-\nu\tau)\Bigr)_+
 \]
-（$\Lambda_K(\nu) = \Lambda(\nu)(1 - \chi_K(\nu))$ は定義~\ref{def:primerem} の重み、$\Lambda$ はフォン・マンゴルトの関数、$(t)_+ = \max(t, 0)$）。$\Phi$ は群 $(\mathbb{Z}/q_1)^\times$ と同一視されている（定義~\ref{def:data}）。$-\nu\tau \in \Phi$ は、$-\nu$ の類と $\tau$ の、この群での積（\textbf{相手の素点}）。$\nu$ が $q_1$ と素でないときは $\tau$ 自身とする（\lean{placeOfInt}）。
+ここで $\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$（\lean{lambdaKResidueClass} の $q = 1$ の場合）、$\Lambda$ はフォン・マンゴルトの関数、$\chi_K = (\cdot/d)$ は $K$ の二次指標、$(t)_+ = \max(t, 0)$。$\Phi$ は群 $(\mathbb{Z}/q_1)^\times$ と同一視されている（定義~\ref{def:data}）。$-\nu\tau \in \Phi$ は、$-\nu$ の類と $\tau$ の、この群での積（\textbf{相手の素点}）。$\nu$ が $q_1$ と素でないときは $\tau$ 自身とする（\lean{placeOfInt}）。
 \item \textbf{主項}（\lean{directionAmount}、\lean{mainAmount}）：
 \[
   \mathrm{dir} = \sum_{\tau \in \Phi}\Bigl(s_\infty\bigl(w(\tau)\bigr) - s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)\Bigr),\qquad
@@ -330,7 +310,11 @@ a-place は $\Phi\setminus\Phi_b$ に入る（類が $1$ と $-1$ で違う）�
 \[
   s_{\mathrm{main}} = a\Bigl(\log a - \frac{1}{f}\sum_{\tau \in \Phi}\log w(\tau) + c_1\Bigr)
 \]
-（$c_1 = \mathrm{Re}\,G_1(1)$ は $d$ だけで決まる定数。$G_q$ は定義~\ref{def:primerem}）。
+ここで $c_1$ は、$d$ だけで決まる定数
+\[
+  c_1 = \mathrm{Re}\,G_1(1),\qquad G_1(s) = \frac{L'}{L}(s, \chi_K) - \frac{\widetilde\zeta'}{\widetilde\zeta}(s) - 1,\quad \widetilde\zeta(s) = (s-1)\zeta(s)
+\]
+（\lean{logDerivMean} の $q = 1$ の場合。一般の法 $q$ の $G_q$ は定義~\ref{def:primerem}）。
 \item \textbf{誤差項}（\lean{totalRemainder}）：
 \[
   \mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr) .
@@ -774,6 +758,26 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 \subsection{主不等式の後：誤差項の評価と、リーマン予想へ}\label{sec:afterstar}
 
 主不等式（定理~\ref{thm:star1}）が、素数の和について何を言っているかを書く。ここから先の議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
+
+先に、素数の和の誤差を定義する。これはデータ $D$ によらない、$d$ と法 $q$ だけで決まる量である。
+
+\begin{definition}[算術級数の中の素数の和の、重みと誤差]\label{def:primerem}
+\leanhead{\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:47、New/Reduction/Zeros/PrimeError.lean:56、New/Reduction/Zeros/PrimeError.lean:64}
+$d$ を素数、$\chi_K = (\cdot/d)$、$q \ge 1$ を整数とする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{重み} $\lambda_q : \mathbb{N} \to \mathbb{R}$：$n \equiv 1 \pmod q$ なら $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$、ほかで $0$。$\lambda_1 = \Lambda_K$ と書く。
+\item \textbf{対数微分の平均} $G_q : \mathbb{C} \to \mathbb{C}$：
+\[
+  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi}\Bigl(\frac{\widetilde L'}{\widetilde L}(s, \psi\chi_K) - \frac{\widetilde L'}{\widetilde L}(s, \psi)\Bigr) - 1\Bigr) .
+\]
+和は法 $q$ のディリクレ指標 $\psi$ にわたり、$\widetilde L(s, \psi)$ は、$\psi$ が主指標なら $(s-1)L(s, \psi)$、ほかで $L(s, \psi)$（\lean{entireL}）。$d$ が奇数で $q$ と素なら、$\mathrm{Re}\,s > 1$ で $G_q(s) = \sum_n\lambda_q(n)n^{-s} - s/(\varphi(q)(s-1))$ である（\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}）。
+\item \textbf{誤差} $R_q : \mathbb{R} \to \mathbb{R}$：$c_q = \mathrm{Re}\,G_q(1)$ と置いて
+\[
+  R_q(z) = \sum_{1 \le n \le z}\lambda_q(n)\Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q .
+\]
+\end{enumerate}
+\end{definition}
+$R_q(z)$ は、法 $q$ で $1$ の類の、$K$ で分解しない素数べきについての重みつきの和の、主要部 $\log z/\varphi(q) + c_q$ からのずれである。$d$ が奇数で $q$ と素なら、$z \to \infty$ で $R_q(z) \to 0$（\lean{tendsto_primeRemainder}。主張を読んだ）。文献（Lean の注釈による）：指標の直交性と部分和による計算で、Davenport, \emph{Multiplicative Number Theory} を引く。Lean での場所は New で、定義の場所は \src{New/Reduction/Zeros/PrimeError.lean}、極限の定理の場所は \src{New/Reduction/Zeros/PrimeNumberTheorem.lean} である。
 
 \textbf{rem は、算術級数の中の素数の和の誤差である。}$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
 \begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
