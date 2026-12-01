@@ -624,3 +624,9 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
     - 指数は、ind(y) = Σ_p δ_p(y) log p、δ_p(y) =（ι についての上限）（行列についての、det の付値の下限）と数にできるが、「ind(y) ≤ δ ⇔ `IndexLe y δ`」には、下限が達成されることが要り、Lean に証明は無い。
     - 文書での書き方の案：(a) ind(y) ≤ δ を、Lean の命題そのものの記号として導入する（数の式は注意に書く）、(b) 数として定義し、Lean との向きの違いを断る。Lean の側の案：指数を数として定義し、同値を示す（今の証明は、どこも関係の形で足りている）。
     - **利用者：要検討。数学の中身を見ないと決められない。今は保留。**それまで、文書の指数の書き方（「指数が δ 以下」）は変えない。余体積の記号も、指数と一緒に決める。
+
+### 2026-12-01 の追記：用語（datum、chain）と、組の重さ。文書で名前を決めたことから出た候補
+
+22. **`datum` という名前が、型の違う五種類に使われている。**snap-20261201-1 で、名前に datum を含む識別子の出現は 1,500 以上。型で分けると：(1) 𝒮(Hom(S, T)) の元（`modDatum`、`datumY`、`fockDatum`、`localDatum`、`indicatorDatum`）、(2) 有限部分の元（`vacuumDatum`、`blockDatum`、`translateDatum`）、(3) 有限環の上の行列の関数（`stdColDatum`、`stdRowDatum`、`charDatum`、`directDatum`、`EdgeDatum`、`nextDatum`）、(4) 平行移動の係数についての述語（`IsChainDatum`、`IsWeakChainDatum`）、(5) 辺の行列の組の関数についての述語（`IsPathDatum`）。同じ名前 `pointDatum` が、`AlgebraicPartIntegrality.lean` では (2)、`SquareLaw.lean` では (3)。文書では、(1)(2) をシュワルツ関数、(3) を行列の関数、(4) を反復持ち上げの係数、(5) を経路の関数と呼ぶことに決めた（writing-style.md の 4a 節）。Lean も、名前を型で分ければ読みやすくなる（たとえば (1)(2) は `…Schwartz` か `…Vector`、(3) は `…Fn`、(4) は `…Coeffs`）。数が多いので、主題ごとに。まだ依頼にしていない。
+23. **`chain` は、合成した写像の名前。**文書では「反復持ち上げ」と呼ぶことに決めた（空間の列は「持ち上げの列」。Lean に、列そのものの宣言は無い）。Lean の名前は、そのままでも筋は通る（iterated lift の意味で chain）。改名の候補としては弱い。記録だけ。
+24. **`CriticalPair` の成分 `negWeight`（重さの符号を変えたもの）を、指標の重さから読む形にできるか。**文書では wt_τ(ν)（ν の、τ での重さ）と書き、negWeight(τ) = −wt_τ(ν) と対応を書いた。Lean で、成分を持たずに指標から読めるなら（`AutChar` の重さを返す関数があれば）、構造体の成分が一つ減る。組の依頼（範囲を分ける案は見送り）の続きとして検討。まだ依頼にしていない。
