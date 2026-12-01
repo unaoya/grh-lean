@@ -646,6 +646,22 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 
 **確かめていないこと**：ビルド。候補 90・91 の後の姿（ファイル名は、E が付けたものに読み替える）。
 
+### 依頼：宣言の名前は、主張の数学で付ける（全体。2026-12-02、人が決めた）
+
+`code-quality.md` の 7.5 節に項目を足した（「宣言の名前は、その宣言の主張に書いてある数学で付ける」）。New と Lib の全体に当てはまる。
+
+- **調査のレーン（A〜D）**：項目 7.5a（名前と説明は、数学として何であるか）で、「由来や使い道で付けた名前で、主張にその内容が現れていないもの」を、はっきり拾う。例：`FrobeniusCycle`（主張は、ℤ/N で番号付けた環準同型の列が p を法として P 乗でつながる、という可換環の構造。フロベニウスは定義に出てこない）、同じ理論の `letter`、`depth`、`defect`、`deepForms`、`halfway lattice`。所見には、主張から読める内容と、名前の案（あれば）を書く。
+- **書き換えのレーン（E ほか）**：フォルダやファイルを動かす時にも、動かす宣言の名前が主張と合っているかを見て、合っていないものを記録に書く。その場で直すか、後でまとめて直すかは、監視が決める。候補 92（単因子を外へ出す）では、まとまりの名前 `ElementaryDivisors` はそのままでよいが、中の `FrobeniusCycle` などの名前は、付け直しの候補として一覧にしてほしい。
+- 名前を変える時は、今までどおり、文書が引く宣言（`cited-decls.txt`）の対応を表にして知らせる。
+
+### 判断：候補 90 の 11 番の残り（`norm_invGainFactor`。2026-12-02、メイン）
+
+`norm_invGainFactor` が NumberTheory へ下ろせなかったのは、証明が `chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes`（`Divisibility/LocalDivisibility`）を使い、それが `mem_smallNonsplitPrimes_iff_isSmallNonsplit` と、5 番で Divisibility へ動かした `IsSmallNonsplit` を使うためである（依存のデータで確かめた）。**これは、5 番の分類の誤り**である：`IsSmallNonsplit`（p < x₁ かつ χ_K(p) ≠ 1）は、集合 `smallNonsplitPrimes` を定める述語で、A(b) に固有の概念ではない。
+
+- `IsSmallNonsplit`、`mem_smallNonsplitPrimes_iff_isSmallNonsplit`、`chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes` の三つを、NumberTheory の `smallNonsplitPrimes` の隣（`NumberTheory/Size/PrimeLossBounds`）へ下ろす。三つとも、Setting と NumberTheory の宣言だけで書けるはず（`IsSmallNonsplit` の定義は `D.x₁` と `chiK` だけ。後の二つは、証明を見て確かめること）。
+- そのうえで、`norm_invGainFactor` を、c_B のほかの宣言と同じ所へ下ろす。証明は書き換えない。
+- 難しければ（上の二つの補題が、Divisibility のほかの宣言を使っているなど）、`norm_invGainFactor` は Divisibility に残してよい。使うのは A(b) だけなので、層の上では困らない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
