@@ -6,7 +6,7 @@
 </head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a><ol><li><a href="sec-errors.html" class=""><span class="no">6.1</span>誤差の出どころ：側ごと</a></li><li><a href="s-6-2.html" class="cur"><span class="no">6.2</span>論点</a></li><li><a href="s-6-3.html" class=""><span class="no">6.3</span>手がかり</a></li><li><a href="s-6-4.html" class=""><span class="no">6.4</span>最初に試す所</a></li><li><a href="s-6-5.html" class=""><span class="no">6.5</span>まだ考えていないこと</a></li></ol></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-estimates.html">6 検討：不等式の議論と、パラメータの整理</a></div>
 <h2 id="s-6-2"><span class="secno" data-lv="1">6.2</span> 論点</h2>
-<p>Alpöge の証明の大部分は、不等式の議論である。最後に欲しいのは、一つの不等式（主不等式 <span class="math inline">\(m\cdot\mathrm{rem} \le f\,a\,(\log b)^5\)</span>。定理 <a class="ref" href="sec-claim.html#thm:star1">1.5</a>）で、そこから零点の実部が <span class="math inline">\(\frac12\)</span> であることを出す。途中では、大きさと整除性についての不等式を、たくさん重ねる。</p>
+<p>Alpöge の証明の大部分は、不等式の議論である。最後に欲しいのは、一つの不等式（主不等式 <span class="math inline">\(m\cdot\mathrm{rem} \le f\,a\,(\log b)^5\)</span>。定理 <a class="ref" href="sec-claim.html#thm:star1">1.6</a>）で、そこから零点の実部が <span class="math inline">\(\frac12\)</span> であることを出す。途中では、大きさと整除性についての不等式を、たくさん重ねる。</p>
 <p>その途中の主張には、<strong>具体的な数や式で書かれた誤差</strong>が、たくさん現れる。この文書で引いたものだけでも、次のようなものがある。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -23,31 +23,39 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(x^{50}\)</span></td>
-<td style="text-align: left;">持ち上げ一本の大きさ（定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.3</a>）</td>
+<td style="text-align: left;">持ち上げ一本の大きさ（定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.5</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(x^{60}\)</span></td>
-<td style="text-align: left;">低い列の本数と箱の数（定理 <a class="ref" href="sec-perliftdiv.html#thm:lowbounds">3.8</a>）</td>
+<td style="text-align: left;">低い列の本数と箱の数（定理 <a class="ref" href="sec-perliftdiv.html#thm:lowbounds">3.11</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(x^{42}\)</span></td>
-<td style="text-align: left;">主な組の行の長さ（定理 <a class="ref" href="sec-lowerdiagrams.html#thm:mainpairrow">3.16</a>）、④ の仮定（定理 <a class="ref" href="sec-sfinjet.html#thm:claim4">1.18</a>）</td>
+<td style="text-align: left;">主な組の行の長さ（定理 <a class="ref" href="sec-lowerdiagrams.html#thm:mainpairrow">3.20</a>）、④ の仮定（定理 <a class="ref" href="sec-sfinjet.html#thm:claim4">1.19</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(x^{70}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(Y_m\)</span> への制限（定理 <a class="ref" href="sec-whya.html#thm:branchexp">3.29</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(Y_m\)</span> への制限（定理 <a class="ref" href="sec-whya.html#thm:branchexp">3.34</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(r^{16}\)</span>、<span class="math inline">\(b + a/x_1\)</span></td>
-<td style="text-align: left;">行の余り（定義 <a class="ref" href="sec-perliftsize.html#def:rowsizesum">3.2</a>）</td>
+<td style="text-align: left;">行の余り（定義 <a class="ref" href="sec-perliftsize.html#def:rowsizesum">3.3</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(25\log b\)</span>、<span class="math inline">\(32\,a\log b\)</span></td>
-<td style="text-align: left;">余りの箱一つあたりの費用、レベルによる打ち消し（定理 <a class="ref" href="sec-whya.html#thm:levelpays">3.27</a>）</td>
+<td style="text-align: left;">余りの箱一つあたりの費用、レベルによる打ち消し（定理 <a class="ref" href="sec-whya.html#thm:levelpays">3.32</a>）</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(f\,a\,(\log b)^3\)</span>、<span class="math inline">\((\log b)^4\)</span>、<span class="math inline">\((\log b)^5\)</span></td>
-<td style="text-align: left;">上界、下界、主不等式の誤差</td>
+<td style="text-align: left;"><span class="math inline">\(f\,a\,(\log b)^3\)</span></td>
+<td style="text-align: left;">誤差の単位（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Data/AdmissibleData.lean#L262"><code>errorUnit</code></a>）：③ の予測からの損失の和の上界。下界の分母の予算 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/FitTwists.lean#L154"><code>denominatorBudget</code></a> は、その <span class="math inline">\(1/(mk)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f\,a\,(\log b)^4\)</span>、<span class="math inline">\(3f\,a\,(\log b)^4\)</span></td>
+<td style="text-align: left;">定理 A(a)（上界）、定理 C（下界）の誤差</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f\,a\,(\log b)^5\)</span></td>
+<td style="text-align: left;">主不等式の誤差</td>
 </tr>
 </tbody>
 </table></div>
@@ -56,7 +64,7 @@
 <p>論点は二つある。</p>
 <ol class="ol-plain">
 <li><p><strong>途中の主張から、具体的な値を外せるか。</strong>誤差を引数にして、「仮定の誤差が <span class="math inline">\(\varepsilon\)</span> なら、結論の誤差は <span class="math inline">\(\varepsilon\)</span> のこの式」という形で述べる。具体的な値を入れるのは、最後に主不等式の誤差に吸収する段だけにする。</p></li>
-<li><p><strong>パラメータの相互の関係を、数学として整理できるか。</strong>データの尺度 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span>、本数と階数 <span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、それから決まる <span class="math inline">\(a\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(\Delta\)</span>、レベル <span class="math inline">\(M\)</span>、<span class="math inline">\(N\)</span> は、互いに大きさの関係で縛られている（定義 <a class="ref" href="sec-setting.html#def:data">1.3</a>）。どの関係が、どの不等式を成り立たせるために要るのか。最後に実部 <span class="math inline">\(\frac12\)</span> が出ることと、どの関係がつながっているのか。これが見えると、証明の全体像が、具体的な数に頼らずに述べられるはずである。</p></li>
+<li><p><strong>パラメータの相互の関係を、数学として整理できるか。</strong>許容されるデータ <span class="math inline">\(D\)</span> の尺度 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span>、本数と階数 <span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、それから決まる <span class="math inline">\(a\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(\Delta\)</span>、レベル <span class="math inline">\(M\)</span>、<span class="math inline">\(N\)</span> は、互いに大きさの関係で縛られている（定義 <a class="ref" href="sec-setting.html#def:data">1.3</a>）。どの関係が、どの不等式を成り立たせるために要るのか。最後に実部 <span class="math inline">\(\frac12\)</span> が出ることと、どの関係がつながっているのか。これが見えると、証明の全体像が、具体的な数に頼らずに述べられるはずである。</p></li>
 </ol>
 
 <div class="pager"><span><a href="sec-errors.html">← 6.1 誤差の出どころ：側ごと</a></span><span><a href="s-6-3.html">6.3 手がかり →</a></span></div></main></div></body></html>
