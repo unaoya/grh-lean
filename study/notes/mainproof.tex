@@ -807,9 +807,9 @@ $R_q$ は定義~\ref{def:primerem} の誤差である。
 
 \textbf{リーマン予想へ。}ここから GRH へは、データの選び方と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。別の文書「主不等式からリーマン予想まで」にまとめてある。命題~\ref{prop:remformula} は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
 
-\subsection{四つの定理の証明の道具：テータ持ち上げ、二本の持ち上げの列、jet}\label{sec:tools}
+\subsection{四つの定理の証明の形：道具と、なぜ main が消えて rem が残るか}\label{sec:tools}
 
-ここから先は、四つの定理（\ref{sec:fourtostar}）の\textbf{証明}の形を述べるための節である。この節は、証明の道具と対象を並べる：なぜ持ち上げた先で測るか、テータ持ち上げと jet、二本の反復持ち上げ、持ち上げの列の空間、ひねり。jet の大きさと整除性の評価（①〜④）は \ref{sec:sinfjet}、\ref{sec:sfinjet}、誤差項 rem の出どころは \ref{sec:rem} で述べる。
+ここから先は、四つの定理（\ref{sec:fourtostar}）の\textbf{証明}の形を述べる節である。この節は全体像で、新しい定理は無い。順に、なぜ持ち上げた先で測るか、テータ持ち上げと jet、上界と下界の並び、main が消えて rem が残る理由を述べ、最後に、持ち上げの列の空間とひねりの定義の詳しい所を置く。評価 ①〜④ の主張は \ref{sec:sinfjet}、\ref{sec:sfinjet}、誤差項 rem の出どころは \ref{sec:rem} で述べる。
 
 \subsubsection{原型：整数は $1$ 以上}\label{goal:sec:proto}
 
@@ -836,27 +836,66 @@ Alpöge の証明では、目標の保型形式の空間 $\mathcal{T}$ を格子
 \item だから、持ち上げの前後の関係は、jet の評価に帰着する。jet は代数的な数で、無限素点での\textbf{大きさ}（すべてのガロア共役の絶対値）と、有限素点での\textbf{整除性}（$p$ 進の付値）の両方を、上からと下から評価する（\ref{ch:jets} 章の ①〜④）。$\ell$ 階の jet について、大きさの目安が $s_\infty(\ell)$、整除性の目安が素数の和 $s_{\mathrm{fin}}(\ell, \tau)$ である。
 \end{itemize}
 
-\subsubsection{二本の反復持ち上げ、長い行と短い行}
+\subsubsection{上界と下界：二本の反復持ち上げ、四つの評価}\label{sec:lbvsub}
 
-格子を定義する反復持ち上げ $Y_0 \to \cdots \to Y_m$ は、途中の群が定値でないので、積分で定義されていて、jet で直接は評価できない。上界と下界は、それぞれ別の仕方で、定値の群の上の持ち上げに持ち込む。
+格子を定義する反復持ち上げ $Y_0 \to \cdots \to Y_m$ は、途中の群が定値でないので、積分で定義されていて、jet で直接は評価できない。上界と下界は、それぞれ別の仕方で、定値の群の上の持ち上げに持ち込む。そこで使う jet の評価は、四つある。
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
 \toprule
- & 上界 & 下界 \\
+ & 無限素点（大きさ） & 有限素点（付値） \\
 \midrule
-持ち込み方 & 目標の保型形式を、別の小さな群の上の保型形式（源の保型形式）から作る。すると、反復持ち上げ $Y_0 \to \cdots \to Y_m$ の値は、定値の反復持ち上げ $X_0 \to \cdots \to X_m$ の値に等しい（シーソー恒等式。\ref{sec:seesaw}） & 反復持ち上げ（線形写像）の体積を、ひねった反復持ち上げの体積と比べる。体積の比は $L$ 値の比になり、$L$ 値は、組の持ち上げ（$U(1)$ から、小さな定値の群への持ち上げ）のノルムになる（\ref{sec:lbframe}） \\
-jet の評価 & ① 大きさは高々、③ 整除性は少なくとも & ② 大きさは等式、④ 整除性は高々 \\
-現れる行 & 短い行と、\textbf{長い行} & 短い行だけ \\
+上界の材料 & ①：大きさは\textbf{高々}これだけ & ③：付値は\textbf{少なくとも}これだけ \\
+下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
 \bottomrule
 \end{tabular}
 \end{center}
+上界は「保型形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。
+
+上界と下界を、一つの表に並べる（上界の骨組みは \ref{sec:ubframe}、下界は \ref{sec:common}、\ref{sec:lbframe}）。
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+ & 上界（A・B） & 下界（C） \\
+\midrule
+性格 & 短いベクトルを、ほぼ全次元ぶん作る（構成） & どの族についても、余体積を下から抑える（評価） \\
+定値の群への持ち込み方 & 目標の保型形式を、小さな群の上の保型形式（源の保型形式）から作る。すると、反復持ち上げ $Y_0 \to \cdots \to Y_m$ の値は、定値の反復持ち上げ $X_0 \to \cdots \to X_m$ の値に等しい（シーソー恒等式。\ref{sec:seesaw}） & 反復持ち上げ（線形写像）の体積を、ひねった反復持ち上げの体積と比べる。体積の比は $L$ 値の比になり、$L$ 値は、組の持ち上げ（$U(1)$ から、小さな定値の群への持ち上げ）のノルムになる \\
+対象 & 源の保型形式一つの、合成持ち上げの値 & 持ち上げを線形写像と見たときの体積（行列式） \\
+jet にたどり着く道 & 反復持ち上げの値を、核の行列の積の有限和に展開する（等式） & 体積 $\to$ 一本ずつの体積 $\to$ $L$ 値の比 $\to$ 組の持ち上げのノルム \\
+$m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の積に分ける \\
+無限素点 & 上から：jet の大きさ $\le s_\infty$（①） & 下から：ひねらない $L$ 値の大きさ $= s_\infty + O(f)$（②） \\
+有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
+現れる行 & 短い行と、\textbf{長い行} & 短い行だけ \\
+素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
+結果 & 長さ：$\log\|\Theta_1 y\|_\sigma^2 \le h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$（定義~\ref{goal:def:short}） & 余体積と指数：$c + 2\delta \ge d_T(\mathrm{main} - 3\,\mathrm{loss})$（定理~\ref{thm:C}） \\
+誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同、ガロア表現、セルマー群） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
+
 \begin{itemize}[leftmargin=*]
 \item \textbf{短い行}（長さが、素点の重さ $w(\tau)$ 程度の行）の jet の「大きさ $-$ 整除性」を集めたものが、\textbf{主項 main} である。上界は「高々 main」、下界は「少なくとも main」を示すので、比べると main は消える。
 \item \textbf{長い行}（一部の無限素点 a-place にだけある、長さ $a$ の行）は、上界の列にだけある。源の保型形式が、a-place で大きな値の空間を持つことから来る。長い行については、大きさを期待値までしか払わず、整除性は実際の素数の和の分だけ得る。その差が $\mathrm{rem}$ である（\ref{sec:rem}）。
 \item 長い行の整除性の式に、相手の素点の重さが入る。a-place と、重さの小さい素点（b-place）の選び方によって、ちょうど「算術級数の中の、分解しない素数の和」が取り出される。だから $\mathrm{rem}$ は、その誤差項になる。
 \end{itemize}
-比べ方は \ref{sec:fourtostar}、main が消えて rem が残る理由は \ref{sec:whycancel} にある。
+二つの結果を比べる手順は \ref{sec:fourtostar} にある。素数の和が期待値より大きいと、作った保型形式が短くなりすぎて、「整な保型形式の族は短すぎない」に反する、という議論である。
+
+\begin{remark}[main が消える理由]
+\interp
+\begin{enumerate}[leftmargin=*]
+\item \textbf{同じものを測っている。}格子（目標の保型形式と、$Y_m$ への持ち上げ）は一つで、main は、その格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）である。上界も下界も、CM 楕円曲線のテータ関数から来る jet の、大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$ を数えている。下界で jet が出るのは、ヘッケ指標の $L$ 値が階数 $1$ のテータ持ち上げのノルムで、その値がテータ関数の微分だからである。
+\item \textbf{二つの評価が、両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。無限素点の側は等式（階乗と周期）、有限素点の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。main の中にも素数の和 $s_{\mathrm{fin}}(w(\tau), \tau)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。
+\item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の列だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
+\end{enumerate}
+同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
+\end{remark}
+
+\begin{remark}[類比]
+\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
+\end{remark}
 
 \subsubsection{持ち上げの列の空間 $X_j$、$Y_j$}\label{sec:spaces}
 
@@ -1690,72 +1729,6 @@ Alpöge の証明の要点の一つは、\textbf{上の反復持ち上げの評�
 \begin{remark}[rem の精度を守る所]
 \interp (1) と (3) は数の帳簿合わせで、実質的な数学は (2) の「長い行の整除性を、式で決めた $s_{\mathrm{fin}}(a, \tau)$ どおりに、ほぼ損失なく得ること」にある。衝突で失う分と、例外的な素数の処理で失う分が、誤差の予算 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ に収まらないと、主不等式の精度が保てない。
 \end{remark}
-\subsection{なぜ main が消えて、rem が残るか}\label{sec:whycancel}
-
-四つの評価の向きを並べる。
-\begin{center}
-\small
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
-\toprule
- & 無限素点（大きさ） & 有限素点（付値） \\
-\midrule
-上界の材料 & ①：大きさは\textbf{高々}これだけ & ③：付値は\textbf{少なくとも}これだけ \\
-下界の材料 & ②：大きさは\textbf{等式で}与えられる（階乗と周期の積） & ④：付値は\textbf{高々}これだけ（③ と逆向き。鋭さ） \\
-\bottomrule
-\end{tabular}
-\end{center}
-上界は「保型形式は短い」と言いたいので、大きさは上から、整除性は下から押さえれば足りる。下界は「体積は小さくなれない」と言いたいので、逆向きの情報が要る：大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）。
-
-上界と下界を並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
-\toprule
- & 上界（A・B） & 下界（C） \\
-\midrule
-性格 & 短いベクトルを、ほぼ全次元ぶん作る（構成） & どの族についても、余体積を下から抑える（評価） \\
-対象 & 合成持ち上げの値。テータ関数の jet の積の和（シーソー恒等式の後） & 持ち上げの体積の比 $=$ $L$ 値の比 $=$ 組の持ち上げのノルムの比。その値が jet \\
-無限素点 & 上から：jet の大きさ $\le s_\infty$（①） & 下から：ひねらない $L$ 値の大きさ $= s_\infty + O(f)$（②） \\
-有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
-現れる行 & 長い行と短い行 & 短い行だけ \\
-素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
-結果 & 長さ：$\log\|\Theta_1 y\|_\sigma^2 \le h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$（定義~\ref{goal:def:short}） & 余体積と指数：$c + 2\delta \ge d_T(\mathrm{main} - 3\,\mathrm{loss})$（定理~\ref{thm:C}） \\
-誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同、ガロア表現、セルマー群） \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{remark}[main が消える理由]
-\interp
-\begin{enumerate}[leftmargin=*]
-\item \textbf{同じものを測っている。}格子（目標の保型形式と、$Y_m$ への持ち上げ）は一つで、main は、その格子に固有の量（短い行の jet の「大きさ $-$ 整除性」）である。上界も下界も、CM 楕円曲線のテータ関数から来る jet の、大きさ $s_\infty$ と整除性 $s_{\mathrm{fin}}$ を数えている。下界で jet が出るのは、ヘッケ指標の $L$ 値が階数 $1$ のテータ持ち上げのノルムで、その値がテータ関数の微分だからである。
-\item \textbf{二つの評価が、両方とも鋭い。}上界には「大きさ $\le s_\infty$、付値 $\ge s_{\mathrm{fin}}$」、下界には逆向きの「大きさ $\ge s_\infty$、付値 $\le s_{\mathrm{fin}}$」が要る。無限素点の側は等式（階乗と周期）、有限素点の側はフロベニウス合同による整除性が鋭いこと、で両向きがそろう。だから main がちょうど消える。main の中にも素数の和 $s_{\mathrm{fin}}(w(\tau), \tau)$ が入っているが、両側で同じなので、素数の分布がどうであっても消える。
-\item \textbf{非対称なのは、a-place の長い行だけ。}長い行があるのは、上界の、上の列だけ（\ref{sec:threekinds}）。そこでは、大きさをレベル $N$ で期待値 $s_{\mathrm{main}}$ にそろえるので、実際の整除性との差 rem が残る（\ref{sec:rem}）。下界にはこの行が無いので、rem が出ない。
-\end{enumerate}
-同じ道具を使うから消えるのではなく、\textbf{同じ格子の同じ量を、二つの向きから測るから消える}、と読める。「②・④ は ①・③ が鋭いことを言っている」という読み方は、主張の形と依存の事実からの解釈で、証明で確かめたものではない。
-\end{remark}
-
-\begin{remark}[類比]
-\interp ゲルフォント--シュニレルマンの方法に近い。「小さい正の整数は $1$ 以上」から $\mathrm{lcm}(1, \dots, n)$、つまり素数の分布を抑えるのと同じ型で、整数の代わりに保型形式の格子を、lcm の代わりに jet の整除性を使う。高い階数の微分の大きさ、ルジャンドル型の整除性、積公式の組み合わせは、超越数論の補助関数の議論にも似ている。
-\end{remark}
-
-\textbf{骨組みの違い。}\label{sec:lbvsub}上界（\ref{sec:ubframe}）と下界（\ref{sec:common}）の議論の骨組みを並べる。
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
-\toprule
- & 上界（\ref{sec:ubframe}） & 下界 \\
-\midrule
-対象 & 源の保型形式一つの、合成持ち上げの値 & 持ち上げを線形写像と見たときの体積（行列式） \\
-jet にたどり着く道 & 反復持ち上げの値を、核の行列の積の有限和に展開する（等式） & 体積 $\to$ 一本ずつの体積 $\to$ $L$ 値 $\to$ $L$ 値 $\to$ 組の持ち上げのノルム \\
-$m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の積に分ける \\
-jet の評価 & ①（大きさは高々）、③（付値は少なくとも） & ②（大きさは等式）、④（付値は高々） \\
-現れる行 & 長い行と短い行 & 短い行だけ \\
-誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同が少ない） \\
-\bottomrule
-\end{tabular}
-\end{center}
-
 \subsection{あとの章で使う言葉：高さ、値が短い保型形式}\label{sec:laterwords}
 
 四つの定理の主張には現れないが、その証明（下界の章、上界の章）で使う言葉を、二つ定義しておく。ひねり付きの格子、余体積、指数は \ref{sec:ubprep} にある。
@@ -1814,7 +1787,7 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 \item \textbf{この章}は、三つの部分からなる。
   \begin{itemize}[nosep]
   \item \textbf{主張と、最後の組み立て}（\ref{sec:setting}〜\ref{sec:afterstar}）：設定（パラメータ、許容されるデータ）、主要な量 main、rem と主不等式の主張、四つの定理（A(a)・A(b)・B・C）を述べるための言葉（目標の保型形式の空間 $\mathcal{T}$、分岐した源の保型形式の空間 $\mathcal{A}_X^{\mathrm{ram}}$、ひねり、ひねり付きの格子・余体積と指数、目標の格子 $\mathsf{L}_{\mathcal{T}}$、正規化したポアンカレ写像 $s\mathfrak{p}$、短い源の保型形式）、四つの定理から主不等式を出す組み立て、主不等式の後。
-  \item \textbf{四つの定理の証明の形}（\ref{sec:tools}〜\ref{sec:whycancel}）：道具（テータ持ち上げ、二本の反復持ち上げ、持ち上げの列の空間、ひねり）、組と $L$ 値、jet の大きさと評価 ①・②、素数の和と評価 ③・④（衝突を含む）、rem の出どころ、なぜ main が消えて rem が残るか。
+  \item \textbf{四つの定理の証明の形}（\ref{sec:tools}〜\ref{sec:rem}）：全体像（原型、テータ持ち上げと jet、上界と下界の並び、なぜ main が消えて rem が残るか、持ち上げの列の空間、ひねり）、組と $L$ 値、jet の大きさと評価 ①・②、素数の和と評価 ③・④（衝突を含む）、rem の出どころ。
   \item \textbf{あとの章で使う言葉}（\ref{sec:laterwords}）：高さ、値が短い保型形式。
   \end{itemize}
 \item \textbf{\ref{ch:young} 章　ヤング図形}：重さ（ヤング図形と行列式のべき）、定値と定値でない場合の保型形式の重さ、テータ持ち上げが重さを動かす規則、jet（行の長さは微分の階数）、Alpöge の証明のヤング図形 $\kappa_X$ とその形の理由、間隔 $\Delta$。

@@ -9,15 +9,14 @@
 <ul>
 <li><p><strong>短い行</strong>は、上界にも下界にも現れる。上界では「大きさは高々、整除性は少なくとも」、下界では「大きさは少なくとも、整除性は高々」と、両側から押さえられる。だから、main として両側に同じ形で現れて、打ち消す。</p></li>
 <li><p><strong>長い行</strong>は、上の列にしか無い。下界の持ち上げは行が一本で、その長さは <span class="math inline">\(w(\tau)\)</span> 程度（短い行）だからである。長い行については、「少なくともこれだけ割り切れる」という片側の評価しか無く、打ち消す相手がいない。それが rem として残る。</p></li>
-<li><p>長い行には、<strong>衝突</strong>がある（定義 <a class="ref" href="sec-sfinjet.html#def:collision">1.46</a>）。a-place の相手の素点がまた a-place だと、相手にも長い行があり、整除性が消える。衝突は長い行どうしの現象なので、短い行にも、下界にも現れない。</p></li>
+<li><p>長い行には、<strong>衝突</strong>がある（定義 <a class="ref" href="sec-sfinjet.html#def:collision">1.48</a>）。a-place の相手の素点がまた a-place だと、相手にも長い行があり、整除性が消える。衝突は長い行どうしの現象なので、短い行にも、下界にも現れない。</p></li>
 <li><p>長い行の整除性 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の中身（相手の素点の重さを引く形）から、a-place と b-place の選び方によって、算術級数の素数の和が出てくる。これが、rem が素数の分布の誤差項になる仕組みである（<a class="ref" href="sec-rem.html#sec:rem">1.12</a>）。</p></li>
 </ul>
 <div class="env ex" data-num="3.36"><p class="env-head"><span class="env-name">注意 3.36</span><span class="env-title">（確かめていない所）</span></p>
 <ul>
 <li><p>上界の側：① ③ を核に当てる所（定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.5</a>、<a class="ref" href="sec-perliftdiv.html#thm:sumdiv">3.12</a>）の証明の中身。<span class="sans-serif">JetExponent.lean</span> の補題の証明（主張だけ読んだ）。控除の項 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/NullFrames.lean#L162"><code>deductionTerm</code></a> の中身。</p></li>
 <li><p>下界の側：貼り合わせ（定理 <a class="ref" href="sec-steptoL.html#thm:glue">3.25</a>）、比較の作用素の性質 (ii)–(iv)、交換の恒等式を三回使う所、Rallis の内積公式の証明。主張と注釈だけ読んだ。</p></li>
-<li><p>定理 <a class="ref" href="sec-whya.html#thm:branchexp">3.34</a> の指数の <span class="math inline">\(fm(\Delta/2)\log N\)</span> の部分が、どこで払われるか。</p></li>
-<li><p>「使う宣言」の数と、下界のフォルダでの <code>O.columnCount</code> の数（前の版で数えたもの。この版では数え直していない）。</p></li>
+<li><p>下界のフォルダでの <code>O.columnCount</code> の数（前の版で数えたもの。この版では数え直していない）。</p></li>
 <li><p>互い違いの条件と分岐則の読み（<a class="ref" href="sec-nolongrow.html#sec:nolongrow">3.13</a>）は、解釈である。</p></li>
 </ul>
 </div>

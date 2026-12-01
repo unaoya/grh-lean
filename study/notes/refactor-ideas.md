@@ -764,3 +764,13 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 **72　「短い源の保型形式」と誤差の量に、名前を付ける。**集合 `short`（整で、すべての s、σ で ‖Θ₁(s𝔭φ)‖²_σ ≤ exp(main − m·rem + loss)）は、定理 A(a)（`span_short_integralRamified_eq_top`）の主張と、`star_inequality` の証明の中の局所的な `let` に、同じ式で二度書いてある。`loss = f·a·(log b)^4`、`indexPerDim = 10·log(1+2b²)·errorUnit` も証明の中の `let` で、定理 C の主張には `3 * (f a (log b)^4)` の形で式が直接出る。`Data.shortRamified`（集合）、`Data.loss`、`Data.shortLogNormSq` のような定義にすれば、四つの定理の主張が同じ言葉でかみ合うことが、主張から読める。機械的（定義を足して、主張を書き直す）。
 
+**72 への追加（2026-12-01、人：「名前あってもいいかな」）。**rem の定義（`mainPrimeSum`）に出る定数 c₁ = Re G₁(1) は、Lean では `(logDerivMean P.d 1 1).re` と式で直接書いてあり、名前が無い。`primeRemainder` の中の c_q = Re G_q(1) も同じ。`Parameters.primeSumConstant`（または q を引数に取る定義）のような名前を付ける候補。機械的。
+
+### 2026-12-01 の追記：文書の不揃いの直し（341 件）で出た候補（エージェントの報告による。こちらで確かめたのは最初の一つ）
+
+**73　`liftWeight` の注釈の符号。**`New/Reduction/Data/AdmissibleData.lean` の `liftWeight` の注釈は「The weight κ_j(σ) … of the character of the j-th lift」だが、`untwistedLiftChar_hasWeight` は重さが `-liftWeight j`（確かめた）。注釈を「minus the weight」に直す。機械的。
+**74　`Exchange.seesaw_periods`** の名前と置き場所（`Lib/Weil/Seesaw.lean`）が、使い道（補助の形式の `DiagonalTurns.lean` だけ）に合っていない。
+**75　`HasDenominatorsLe.mainPair`、`denominatorLe_span_pairLift`** は、正規化していない `pairLift` の直線で述べてある。`normalizedPairLift` の直線で述べると、ほかの主張（φ̂）と揃う。直線は同じなので、数学は変わらない。
+**76　`ThreeExchanges` の補題の変数 `m`（階数）**が、データの `m`（持ち上げの本数）とぶつかる。**`IsJetConjugate`** は Lib のファイルにあるのに名前空間が `New.Space`。
+**道具の側**：depgraph で、名前空間の節点（`New.Exchange.IntegralFrame`）が「使う側」として数えられ、外から使われる数が見かけで増える。`direct_inputs.py` の目印 e4 が、消えた宣言を指している（印 snap-20261201-3 の取り込みで直す）。
+

@@ -51,7 +51,7 @@
 <li><p>段 2 の定理は、「条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean#L436"><code>IsMainSummandLike</code></a> を満たす、任意の有限個のガロア表現」について述べてある。それらが保型形式から来ることは使わない。</p></li>
 <li><p>段 3 の定理は、「分岐が小さい、任意のひねり」と「主成分があって、そのひねりのセルマー群が短い」ことを仮定に取る。ひねりがどう作られたかは使わない。</p></li>
 </ul>
-<p>宣言の依存を数えた（印 <code>snap-20261129-8</code>。各段の出口の定理が使う、<span class="sans-serif">New</span> の中の宣言の数。段 3 は、二つの場合の定理を合わせたもの）。</p>
+<p>宣言の依存を数えた（印 <code>snap-20261201-2</code>。各段の出口の定理が使う、<span class="sans-serif">New</span> の中の宣言の数。段 3 は、二つの場合の定理を合わせたもの）。</p>
 <div class="center">
 <div class="tablewrap"><table>
 <thead>
@@ -64,31 +64,31 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">段 1（主成分）</td>
-<td style="text-align: right;"><span class="math inline">\(608\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(626\)</span></td>
 <td style="text-align: left;"><span class="sans-serif">GaloisRepresentations</span> <span class="math inline">\(103\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">段 2（ひねりの定理）</td>
-<td style="text-align: right;"><span class="math inline">\(1{,}717\)</span></td>
-<td style="text-align: left;"><span class="sans-serif">Selmer</span> <span class="math inline">\(472\)</span>、<span class="sans-serif">Determinant/Exchange</span> <span class="math inline">\(289\)</span>、<span class="sans-serif">Derivatives/Vacuum</span> <span class="math inline">\(191\)</span>、<span class="sans-serif">OneLift/HeckeValues</span> <span class="math inline">\(107\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}828\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">Selmer</span> <span class="math inline">\(525\)</span>、<span class="sans-serif">Determinant/Exchange</span> <span class="math inline">\(287\)</span>、<span class="sans-serif">Derivatives/Vacuum</span> <span class="math inline">\(200\)</span>、<span class="sans-serif">OneLift/HeckeValues</span> <span class="math inline">\(83\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">段 3（分母）</td>
-<td style="text-align: right;"><span class="math inline">\(1{,}987\)</span></td>
-<td style="text-align: left;"><span class="sans-serif">FirstOrder</span> <span class="math inline">\(508\)</span>、<span class="sans-serif">Lifting</span> <span class="math inline">\(458\)</span>、<span class="sans-serif">LocalLoss</span> <span class="math inline">\(113\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}041\)</span></td>
+<td style="text-align: left;"><span class="sans-serif">FirstOrder</span> <span class="math inline">\(525\)</span>、<span class="sans-serif">Lifting</span> <span class="math inline">\(465\)</span>、<span class="sans-serif">LocalLoss</span> <span class="math inline">\(105\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">定理 <a class="ref" href="sec-gt-shape.html#thm:oneprime">10.7</a></td>
-<td style="text-align: right;"><span class="math inline">\(3{,}277\)</span></td>
-<td style="text-align: left;">三つの和集合 <span class="math inline">\(3{,}248\)</span> と、つなぎの <span class="math inline">\(29\)</span> 個</td>
+<td style="text-align: right;"><span class="math inline">\(3{,}433\)</span></td>
+<td style="text-align: left;">三つの和集合 <span class="math inline">\(3{,}404\)</span> と、つなぎの <span class="math inline">\(29\)</span> 個</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <ul>
-<li><p>三つの枝のすべてに共通な宣言は <span class="math inline">\(317\)</span> 個で、中身は、データ、体と素点の定義である。二つずつの重なりは、段 1 と段 2 が <span class="math inline">\(319\)</span>、段 2 と段 3 が <span class="math inline">\(505\)</span>、段 1 と段 3 が <span class="math inline">\(557\)</span>。段 1 と段 3 の重なりが大きいのは、どちらも、持ち上げの対象（<span class="sans-serif">UpperBound/Objects</span>）と、ガロア表現についての定義（<span class="sans-serif">GaloisRepresentations</span>）を使うからである。どの段の出口の定理も、他の段の出口の定理を使わない（定理 <a class="ref" href="sec-gt-stage1.html#thm:mainsummand">10.11</a> の (c) だけは、段 3 の定理の証明の中で使う）。</p></li>
-<li><p>段 2 が、交換の恒等式（<span class="sans-serif">Determinant/Exchange</span>）、真空（<span class="sans-serif">Derivatives/Vacuum</span>）、<span class="math inline">\(L\)</span> 値（<span class="sans-serif">OneLift/HeckeValues</span>）を使うのは、条件 (ii) の <span class="math inline">\(L\)</span> 値の比を、組の持ち上げのノルムとして扱うためである（<a class="ref" href="sec-steptoL.html#sec:steptoL">3.11</a>）。</p></li>
-<li><p>p 進ホッジ理論の部分（<span class="sans-serif">Lifting</span> の <span class="math inline">\(458\)</span> 個）は、全部が段 3 の中にあり、段 1 と段 2 からは使われない。</p></li>
+<li><p>三つの枝のすべてに共通な宣言は <span class="math inline">\(319\)</span> 個で、中身は、データ、体と素点の定義である。二つずつの重なりは、段 1 と段 2 が <span class="math inline">\(321\)</span>、段 2 と段 3 が <span class="math inline">\(513\)</span>、段 1 と段 3 が <span class="math inline">\(576\)</span>。段 1 と段 3 の重なりが大きいのは、どちらも、持ち上げの対象（<span class="sans-serif">UpperBound/Objects</span>）と、ガロア表現についての定義（<span class="sans-serif">GaloisRepresentations</span>）を使うからである。どの段の出口の定理も、他の段の出口の定理を使わない（定理 <a class="ref" href="sec-gt-stage1.html#thm:mainsummand">10.11</a> の (c) だけは、段 3 の定理の証明の中で使う）。</p></li>
+<li><p>段 2 が交換の恒等式（<span class="sans-serif">Determinant/Exchange</span>）を使うのは、<span class="math inline">\(z = 1\)</span> の組の <span class="math inline">\(L\)</span> 値の比を、行列式の核の周期で補間する所（補題 <a class="ref" href="sec-gt-stage2.html#gt:lem:detperiod">10.15</a>、<a class="ref" href="sec-gt-stage2.html#gt:sec:measure">10.6.1</a>）だけである。真空（<span class="sans-serif">Derivatives/Vacuum</span>）と <span class="math inline">\(L\)</span> 値（<span class="sans-serif">OneLift/HeckeValues</span>）は、<span class="math inline">\(z \ge 2\)</span> の組で、条件 (ii) の <span class="math inline">\(L\)</span> 値の比を組の持ち上げのノルムとして扱うために使う（<a class="ref" href="sec-steptoL.html#sec:steptoL">3.11</a>）。</p></li>
+<li><p>p 進ホッジ理論の部分（<span class="sans-serif">Lifting</span> の <span class="math inline">\(465\)</span> 個）は、全部が段 3 の中にあり、段 1 と段 2 からは使われない。</p></li>
 </ul>
 
 <div class="pager"><span><a href="sec-gt-shape.html">← 10.3 証明の形：一つの素数についての定理と、素数についての和</a></span><span><a href="sec-gt-stage1.html">10.5 段 1：主成分 →</a></span></div></main></div></body></html>

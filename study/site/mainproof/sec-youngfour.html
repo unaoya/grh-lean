@@ -31,12 +31,12 @@
 <tr class="even">
 <td style="text-align: left;">大きさ</td>
 <td style="text-align: left;">長さ <span class="math inline">\(\ell\)</span> の行ごとに <span class="math inline">\(s_\infty(\ell)\)</span></td>
-<td style="text-align: left;">①（定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.40</a>）、②（定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.41</a>）</td>
+<td style="text-align: left;">①（定理 <a class="ref" href="sec-sinfjet.html#e1:thm:goal">1.42</a>）、②（定理 <a class="ref" href="sec-sinfjet.html#thm:e2">1.43</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">整除性</td>
 <td style="text-align: left;">ヤング図形の列の数と箱の数から予測 <span class="math inline">\(D_p\)</span>。行ごとに <span class="math inline">\(s_p\)</span>。長い行どうしの衝突</td>
-<td style="text-align: left;">③（定理 <a class="ref" href="sec-sfinjet.html#thm:claim2">1.45</a>）、主張 3（定理 <a class="ref" href="sec-sfinjet.html#thm:claim3">1.47</a>）、④（定理 <a class="ref" href="sec-sfinjet.html#thm:claim4">1.48</a>）</td>
+<td style="text-align: left;">③（定理 <a class="ref" href="sec-sfinjet.html#thm:claim2">1.47</a>）、主張 3（定理 <a class="ref" href="sec-sfinjet.html#thm:claim3">1.49</a>）、④（定理 <a class="ref" href="sec-sfinjet.html#thm:claim4">1.50</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ガロア表現</td>
@@ -66,6 +66,6 @@
 <li><p>主張を読んだ。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/AttachedRepresentations.lean#L95"><code>SphericalCompat</code></a> は、この主張そのものを述べた命題（定義）で、それが成り立つことが <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/AllRanks.lean#L458"><code>sphericalCompat_std</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/AllRanks.lean"><span class="src">Lib/GaloisRep/Main/AllRanks.lean</span></a>）である。ヤング図形の形についての追加の条件は無い。</p></li>
 <li><p>既知の結果の弱い類似で、Lib にある。文献は、Lean の注釈によれば Chenevier–Harris（2013）Thm 3.2.3、Labesse（2011）Cor. 5.3、Barnet-Lamb–Gee–Geraghty–Taylor（2014）Thm 2.1.1、Shin（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/BaseChange/OddRank.lean"><span class="src">Lib/GaloisRep/BaseChange/OddRank.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/GaloisRep/Main/AllRanks.lean"><span class="src">Lib/GaloisRep/Main/AllRanks.lean</span></a>）。</p></li>
 </ul>
-<p>つまり、ガロア表現の側でのヤング図形の役割は、<strong>保型形式の重さ</strong>であり、新しいのは、翻訳の先がホッジ–テイトの跳びであることである。無限素点の表現論のパラメータ（定義 <a class="ref" href="young-sec-formweight.html#def:hcparam">2.2</a>）と、<span class="math inline">\(p\)</span> 進ホッジ理論の跳びが、同じ数 <span class="math inline">\(u_i(\tau)\)</span> から出る。Alpöge の証明では、一本の持ち上げ <span class="math inline">\(W_j \to V_j\)</span> の行き先の保型形式について、跳びをパラメータから計算している（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean#L300"><code>normalisedJumps_eq_map_hcParameter</code></a>。主張を読んだ）。使うのは、良いひねりの族の存在（<a class="ref" href="sec-goodtwists.html#sec:goodtwists">12.9</a>）の側である。</p>
+<p>つまり、ガロア表現の側でのヤング図形の役割は、<strong>保型形式の重さ</strong>であり、新しいのは、翻訳の先がホッジ–テイトの跳びであることである。無限素点の表現論のパラメータ（定義 <a class="ref" href="young-sec-formweight.html#def:hcparam">2.2</a>）と、<span class="math inline">\(p\)</span> 進ホッジ理論の跳びが、同じ数 <span class="math inline">\(u_i(\tau)\)</span> から出る。Alpöge の証明では、一本の持ち上げ <span class="math inline">\(W_j \to V_j\)</span> の行き先の保型形式について、跳びをパラメータから計算している（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean#L300"><code>normalisedJumps_eq_map_hcParameter</code></a>。主張を読んだ）。使うのは、良いひねりの族の存在（<a class="ref" href="ch-goodtwists.html#ch:goodtwists">10</a> 章）の側である。</p>
 
 <div class="pager"><span><a href="sec-younggap.html">← 2.7 間隔 \(\Delta\) は何のためにあるか</a></span><span><a href="sec-younglean.html">2.9 Lean での現れ方 →</a></span></div></main></div></body></html>
