@@ -735,9 +735,12 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \noindent\textbf{Lean のファイル}（定理 A(a) だけのファイルと、$c_B$）：\src{New/UpperBound/TheoremASpanning.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
 
 \begin{proof}[定理~\ref{thm:Aa} の証明（Lean の本文を読んだ）]
-定理~\ref{thm:span} により、$\mathcal{A}_X^{\le B_0} \subset \mathcal{A}_X^{\mathrm{short}}$ を言えばよい。$\varphi \in \mathcal{A}_X^{\le B_0}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ を取る。$E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。
+$E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。定理~\ref{thm:span} により、$\mathcal{A}_X^{\le B_0} \subset \mathcal{A}_X^{\mathrm{short}}$ を言えばよい。二つの集合は、どちらも $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ の部分集合で、違うのはノルムの条件だけである。だから、\textbf{示すことは、次の一つ}である：$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
+\[
+  \|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}\quad\Longrightarrow\quad \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr) .
+\]
+以下、そういう $\varphi$、$s$、$\sigma$ を取る。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{整。}$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（$\mathcal{A}_X^{\le B_0}$ の定義）。
 \item \textbf{シーソー。}$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置くと、$\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$（部品 5）。
 \item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} を $B = E_0$ で当てる：
 \[
