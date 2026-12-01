@@ -838,7 +838,7 @@ Determinant/Twist/FitTwists.lean	Data.MFoldTwist.toTwist_one	lemma	NumberTheory	
 Determinant/Twist/FitTwists.lean	Data.toAutChar_one_and_toTwist_one_and_Q_one	lemma	NumberTheory	Foundation/Fields/LevelAndTwists.lean	自明なひねりの性質（rfl）。ひねりの定義（LevelAndTwists）のすぐ後
 Determinant/Twist/FitTwists.lean	Data.CriticalPair.ratio	def	NumberTheory	NumberTheory/LValues/TwistRatio.lean	ひねった L 値とひねらない L 値の比 ratio と、その性質（L 値だけの話）。NumberTheory の L 値へ
 Determinant/Twist/FitTwists.lean	Data.goodLift	abbrev	ThetaLift	ThetaLift/GoodLifts.lean	良い形式に制限したテータリフト goodLift と、その像がヘッケの固有空間・冪等元の像に入ること、持ち上げのヘッケ多項式。良いひねりの主張と証明が使う持ち上げの性質なので ThetaLift
-Determinant/Twist/FitTwists.lean	Data.CriticalPair.IsMainPair.isRamified	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Determinant/Twist/FitTwists.lean	Data.CriticalPair.IsMainPair.isRamified	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Determinant/Twist/FitTwists.lean	Data.denominatorBudget	abbrev	GoodTwists	GoodTwists/Statement.lean	良いひねりの存在（定理）の主張を作る定義。主張は GoodTwists で証明され、LowerBound が使う。clearingBound（GoodTwists）を使うので、GoodTwists の一番下に置く
 Determinant/Twist/FitTwists.lean	Data.ClearsProjection	def	GoodTwists	GoodTwists/Statement.lean	良いひねりの存在（定理）の主張を作る定義。主張は GoodTwists で証明され、LowerBound が使う。clearingBound（GoodTwists）を使うので、GoodTwists の一番下に置く
 Determinant/Twist/FitTwists.lean	Data.HasDenominatorsLe	structure	GoodTwists	GoodTwists/Statement.lean	良いひねりの存在（定理）の主張を作る定義。主張は GoodTwists で証明され、LowerBound が使う。clearingBound（GoodTwists）を使うので、GoodTwists の一番下に置く
@@ -908,9 +908,9 @@ Foundation/Objects/LabelsAndIndexTypes.lean	Data.paramW	def	YoungDiagram	Foundat
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.entrySign	def	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.entrySign_eq_neg_one_pow	lemma	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.signsW	def	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
-Foundation/Objects/LabelsAndIndexTypes.lean	Data.chosenPlace	def	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LabelsAndIndexTypes.lean	Data.chosenPlace	def	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.chosenGL	abbrev	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
-Foundation/Objects/LabelsAndIndexTypes.lean	Data.instFintypeChosenPlace	instance	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LabelsAndIndexTypes.lean	Data.instFintypeChosenPlace	instance	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.goodTupleFamilies	def	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.mem_goodTupleFamilies	lemma	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
 Foundation/Objects/LabelsAndIndexTypes.lean	Data.e₀	def	YoungDiagram	Foundation/Objects/LabelsAndIndexTypes.lean	残る（添字の型。YoungDiagram）
@@ -933,32 +933,32 @@ Foundation/Objects/LiftChains.lean	IsJointlyInvariant.sum_chain_eq_sum_kernelPro
 Foundation/Objects/LiftChains.lean	kernelProduct_induction	lemma	ThetaLift	Foundation/Objects/LiftChains.lean	残る（反復持ち上げ chain と、同時に不変な組合せ。ThetaLift）
 Foundation/Objects/LiftChains.lean	apply_kernelProduct_le_prod_mul	lemma	ThetaLift	Foundation/Objects/LiftChains.lean	残る（反復持ち上げ chain と、同時に不変な組合せ。ThetaLift）
 Foundation/Objects/LiftChains.lean	IsJointlyInvariant.sum_chain_mem_nsmul	lemma	ThetaLift	Foundation/Objects/LiftChains.lean	残る（反復持ち上げ chain と、同時に不変な組合せ。ThetaLift）
-Foundation/Objects/LiftChains.lean	Data.nonempty_infinitePlace_equiv_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.chosenEquiv	def	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.card_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.nonempty_infinitePlace_equiv_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.chosenEquiv	def	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.card_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.v_N_eq_exp_neg_one	lemma	NumberTheory	NumberTheory/Fields/SplitLevel.lean	NumberTheory：N の上の素点（π_N、IsSplitLevel、IsSplitSquarefree）（ChosenPlaceFacts を三つに分けた (b)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.piN_mul_star_eq_N_mul_one	lemma	NumberTheory	NumberTheory/Fields/SplitLevel.lean	NumberTheory：N の上の素点（π_N、IsSplitLevel、IsSplitSquarefree）（ChosenPlaceFacts を三つに分けた (b)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.intValuation_piN	lemma	NumberTheory	NumberTheory/Fields/SplitLevel.lean	NumberTheory：N の上の素点（π_N、IsSplitLevel、IsSplitSquarefree）（ChosenPlaceFacts を三つに分けた (b)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.intValuation_piM	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.chosenGroupOrder	def	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.instNeZeroNatChosenGroupOrder	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.prod_q_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.card_GL_resField_eq_card_GL_zmod	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.card_pi_GL_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.intValuation_piM	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.chosenGroupOrder	def	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.instNeZeroNatChosenGroupOrder	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.prod_q_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.card_GL_resField_eq_card_GL_zmod	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.card_pi_GL_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.chosenLevel	abbrev	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
-Foundation/Objects/LiftChains.lean	Data.isChosen_star_iff	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.card_GL_dvd_chosenGroupOrder	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.isConjApart_chosenPlace	instance	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.range_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.isChosen_star_iff	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.card_GL_dvd_chosenGroupOrder	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.isConjApart_chosenPlace	instance	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.range_chosenPlace	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.principalLevel_le_chosenLevel	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
 Foundation/Objects/LiftChains.lean	Data.classAut_eq_bot_of_le_levelOf_chosenPlace	theorem	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
 Foundation/Objects/LiftChains.lean	Data.classAut_eq_bot_of_le_chosenLevel	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
 Foundation/Objects/LiftChains.lean	Data.card_classAut_dvd_chosenGroupOrder	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	選んだ素点での主レベルの部分群と、レベルが自由（固定群が自明）であること。形式の空間の側なので AutomorphicForm
-Foundation/Objects/LiftChains.lean	Data.IsChosen.not_star	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.chiMLocal_zpow_ne_one_iff_isChosen	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.IsChosen.not_star	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.chiMLocal_zpow_ne_one_iff_isChosen	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LiftChains.lean	Data.instHasLogUpperCastRealQ₂TowerExpHDivLogBOfNat	instance	Setting	Foundation/Fields/Sizes.lean	パラメータ q₂ の大きさの評価。素点を使わない（確認で直した）
-Foundation/Objects/LiftChains.lean	Data.log_chosenGroupOrder_le	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
-Foundation/Objects/LiftChains.lean	Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX	instance	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.log_chosenGroupOrder_le	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+Foundation/Objects/LiftChains.lean	Data.instHasLogUpperLogCastRealChosenGroupOrderHMulOfNatLogX	instance	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 Foundation/Objects/LiftLawsModuloN.lean	_private.New.Foundation.Objects.LiftLawsModuloN.0.New.compUpTo.match_1.splitter	自動生成	ThetaLift	Foundation/Objects/LiftLawsModuloN.lean	残る（N を法とする持ち上げの法則。ThetaLift）
 Foundation/Objects/LiftLawsModuloN.lean	IsSplitLevel	class	NumberTheory	NumberTheory/Fields/SplitLevel.lean	NumberTheory：N の上の素点（π_N、IsSplitLevel、IsSplitSquarefree）（ChosenPlaceFacts を三つに分けた (b)。layout-split-review.md §3.3）
 Foundation/Objects/LiftLawsModuloN.lean	IsSplitLevel.star_notMem	構造体の欄（定理）	NumberTheory	NumberTheory/Fields/SplitLevel.lean	NumberTheory：N の上の素点（π_N、IsSplitLevel、IsSplitSquarefree）（ChosenPlaceFacts を三つに分けた (b)。layout-split-review.md §3.3）
@@ -2887,9 +2887,9 @@ Spanning/Frames/Shells.lean	Floors.Gauge.IsShell.setLIntegral_le	theorem	Poincar
 Spanning/Frames/Shells.lean	Floors.Gauge.IsShell.setLIntegral_formMajorant_le	theorem	PoincareMap	PoincareMap/LocalDensities/Places/Shells.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
 Spanning/Frames/Shells.lean	Floors.Gauge.IsShell.setLIntegral_le_inv_height	theorem	PoincareMap	PoincareMap/LocalDensities/Places/Shells.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
 Spanning/Frames/Shells.lean	Floors.Gauge.lintegral_le_of_shells	theorem	PoincareMap	PoincareMap/LocalDensities/Places/Shells.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
-Spanning/Frames/StandardLevel.lean	Floors.vectorOfLastEntry	def	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：閉包の外だが、ファイルの大部分が PoincareMap で、PoincareMap の中だけを使うので、ファイルを割らずに一緒に
-Spanning/Frames/StandardLevel.lean	Floors.form_vectorOfLastEntry	lemma	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：閉包の外だが、ファイルの大部分が PoincareMap で、PoincareMap の中だけを使うので、ファイルを割らずに一緒に
-Spanning/Frames/StandardLevel.lean	Floors.continuous_vectorOfLastEntry	lemma	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：閉包の外だが、ファイルの大部分が PoincareMap で、PoincareMap の中だけを使うので、ファイルを割らずに一緒に
+Spanning/Frames/StandardLevel.lean	Floors.vectorOfLastEntry	def	Spanning	Spanning/LocalDensities/FinitePlaces/FiberMeasures.lean	最後の成分の座標。使い手はすべて Spanning（確認で直した）
+Spanning/Frames/StandardLevel.lean	Floors.form_vectorOfLastEntry	lemma	Spanning	Spanning/LocalDensities/FinitePlaces/FiberMeasures.lean	最後の成分の座標。使い手はすべて Spanning（確認で直した）
+Spanning/Frames/StandardLevel.lean	Floors.continuous_vectorOfLastEntry	lemma	Spanning	Spanning/LocalDensities/FinitePlaces/FiberMeasures.lean	最後の成分の座標。使い手はすべて Spanning（確認で直した）
 Spanning/Frames/StandardLevel.lean	Floors.PlaceData.congruenceSubgroup	abbrev	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
 Spanning/Frames/StandardLevel.lean	Floors.IntegralPlace.congruentPairs	abbrev	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
 Spanning/Frames/StandardLevel.lean	Floors.IntegralPlace.isOpen_congruentPairs_and_isCompact_closure	lemma	PoincareMap	PoincareMap/LocalDensities/FinitePlaces/StandardLevel.lean	PoincareMap：ポアンカレ写像の構成・ほぼ等長・dim 𝒯 > 0 の閉包に入る
@@ -5109,7 +5109,7 @@ UpperBound/Divisibility/ChainValuation.lean	Data.chainCombination_eq_sum	theorem
 UpperBound/Divisibility/ChainValuation.lean	Data.IsWeakChainDatum.translateDatum_mem_standardData	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
 UpperBound/Divisibility/ChainValuation.lean	Data.gaugeLe_chainCombination	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
 UpperBound/Divisibility/ChainValuation.lean	Data.IsWeakChainDatum.gaugeLe_chain	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
-UpperBound/Divisibility/ChainValuation.lean	Data.norm_star_piMBar_le_one	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+UpperBound/Divisibility/ChainValuation.lean	Data.norm_star_piMBar_le_one	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 UpperBound/Divisibility/ChainValuation.lean	Data.GaugeLe.restrictToY_of_diag	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
 UpperBound/Divisibility/ChainValuation.lean	Data.GaugeLe.restrictToY	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
 UpperBound/Divisibility/ChainValuation.lean	Data.weylNormSq_restrictToY_le	lemma	UpperBound	UpperBound/Divisibility/ChainValuation.lean	残る（反復持ち上げの付値）
@@ -5365,7 +5365,7 @@ UpperBound/Objects/Columns.lean	Data.compositeLift	def	ThetaLift	UpperBound/Obje
 UpperBound/Objects/Columns.lean	Data.IsWeakChainDatum	structure	ThetaLift	UpperBound/Objects/Columns.lean	残る（ねじれ付きの貼り合わせ、核、平行移動、持ち上げの列のデータ）。ThetaLift
 UpperBound/Objects/Columns.lean	Data.IsWeakChainDatum.toIsAdmissibleCoeffs	structure	ThetaLift	UpperBound/Objects/Columns.lean	残る（ねじれ付きの貼り合わせ、核、平行移動、持ち上げの列のデータ）。ThetaLift
 UpperBound/Objects/Columns.lean	Data.IsWeakChainDatum.isJointlyInvariant	構造体の欄（定理）	ThetaLift	UpperBound/Objects/Columns.lean	残る（ねじれ付きの貼り合わせ、核、平行移動、持ち上げの列のデータ）。ThetaLift
-UpperBound/Objects/LiftChainIdeals.lean	Rows.span_piM	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+UpperBound/Objects/LiftChainIdeals.lean	Rows.span_piM	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 UpperBound/Objects/PoincareMap.lean	bijective_flip_innerₛₗ	lemma	AutomorphicForm	AutomorphicForm/LevelTrace.lean	AutomorphicForm：リースの写像とレベルの跡（形式の空間の道具。ファイルごと、規則のとおり）。ファイル名は、まとまり PoincareMap と重ならないように中身の名前 LevelTrace に
 UpperBound/Objects/PoincareMap.lean	rieszMap	def	AutomorphicForm	AutomorphicForm/LevelTrace.lean	AutomorphicForm：リースの写像とレベルの跡（形式の空間の道具。ファイルごと、規則のとおり）。ファイル名は、まとまり PoincareMap と重ならないように中身の名前 LevelTrace に
 UpperBound/Objects/PoincareMap.lean	inner_rieszMap	lemma	AutomorphicForm	AutomorphicForm/LevelTrace.lean	AutomorphicForm：リースの写像とレベルの跡（形式の空間の道具。ファイルごと、規則のとおり）。ファイル名は、まとまり PoincareMap と重ならないように中身の名前 LevelTrace に
@@ -5378,7 +5378,7 @@ UpperBound/Objects/PoincareMap.lean	Space.Form.integral_levelTrace_mul	lemma	Aut
 UpperBound/Objects/PoincareMap.lean	Grading.IsEquivariant.integrable_mul	lemma	AutomorphicForm	AutomorphicForm/LevelTrace.lean	AutomorphicForm：リースの写像とレベルの跡（形式の空間の道具。ファイルごと、規則のとおり）。ファイル名は、まとまり PoincareMap と重ならないように中身の名前 LevelTrace に
 UpperBound/Objects/Rows.lean	Shape.besselIndexEquiv	def	AutomorphicForm	AutomorphicForm/Spaces.lean	空間 Y_j の構成（格子の尺度、添字の対応、標準の点の存在）とその性質。空間なので AutomorphicForm
 UpperBound/Objects/Rows.lean	Data.instHasLogBoundCastRealϱHAddHDivLogXOfNatIteEqBoolTrueNeg	instance	YoungDiagram	YoungDiagram/TargetParameter.lean	目標のパラメータ ς の隙間と ϱ の大きさ。パラメータと符号だけの話なので YoungDiagram
-UpperBound/Objects/Rows.lean	Data.normQ_mem_and_notMem_of_mem_Q	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+UpperBound/Objects/Rows.lean	Data.normQ_mem_and_notMem_of_mem_Q	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 UpperBound/Objects/Rows.lean	Data.levelPlaces	def	AutomorphicForm	AutomorphicForm/Levels.lean	形式のレベル（選んだ素点と Q、Y_j の上のレベル）。形式の空間の定義が使うので AutomorphicForm
 UpperBound/Objects/Rows.lean	Data.twistModulus	abbrev	AutomorphicForm	AutomorphicForm/Levels.lean	形式のレベル（選んだ素点と Q、Y_j の上のレベル）。形式の空間の定義が使うので AutomorphicForm
 UpperBound/Objects/Rows.lean	Data.nonempty_modulus_places	lemma	AutomorphicForm	AutomorphicForm/Levels.lean	形式のレベル（選んだ素点と Q、Y_j の上のレベル）。形式の空間の定義が使うので AutomorphicForm
@@ -5588,7 +5588,7 @@ UpperBound/Size/Estimates.lean	Data.sum_localPrimeSumTotal_mul_log_le	lemma	Numb
 UpperBound/Size/Estimates.lean	Data.rowMainLength	def	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.rowSlack	def	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
 UpperBound/Size/Estimates.lean	Data.diagramWeight_le_rowMainLength_add_rowSlack	lemma	UpperBound	UpperBound/Size/Estimates.lean	残る（上界の大きさの評価）
-UpperBound/Size/Estimates.lean	Data.norm_map_star_piMBar_sq	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaces.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
+UpperBound/Size/Estimates.lean	Data.norm_map_star_piMBar_sq	lemma	NumberTheory	NumberTheory/Fields/ChosenPlaceFacts.lean	NumberTheory：選んだ素点、GL の位数、剰余の指標、π_M（前の案の寄せ集めのファイル ChosenPlaceFacts を三つに分けた (a)。layout-split-review.md §3.3）
 UpperBound/Size/Estimates.lean	Data.jetSize_le_add	lemma	NumberTheory	NumberTheory/Fields/FieldSizes.lean	NumberTheory：jet の大きさ s_∞ の上界。下界（LiftHeights）と上界が使う。jetSize_mem_Icc の隣へ
 UpperBound/Size/Estimates.lean	Data.card_stdClasses_le_exp_mul_log	lemma	AutomorphicForm	AutomorphicForm/ClassCounts.lean	標準の空間の類の数の上界。ユニタリ群の類の数なので AutomorphicForm。② が使う
 UpperBound/Size/Estimates.lean	Data.card_stdClasses_le_exp	lemma	AutomorphicForm	AutomorphicForm/ClassCounts.lean	標準の空間の類の数の上界。ユニタリ群の類の数なので AutomorphicForm。② が使う

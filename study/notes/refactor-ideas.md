@@ -848,3 +848,11 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 **84　「源の空間は 0 でない」を、名前の付いた補題にする。**いまは instance（`Filling.instNonemptyClasses`、`BesselSystem.nonempty`）と `sourceFormCoords.nontrivial` の中に埋もれている。
 **81 への補足**：`seesawConst` 一つで 851 個（うち UpperBound 607）を引き込む。定理 B を `goodPoincare` を `RamifiedSourceForm` に制限したものの像で述べれば、定理 B の閉包からこれが落ちる。`range_normalizedPoincare`（`(normalizedPoincare s).range = RamifiedSourceForm.map (goodPoincare s)`）が、すでにその言い換え。
 
+### 2026-12-01 の追記：組み替えの表の、二回めの独立な確認（`layout-split-review2.md`）
+
+抜き取り 614 個：合っている 559（91%）、判断が分かれる 52、別のほうが合う 3。直したもの：`Floors.vectorOfLastEntry` と直接の補題 2 個を Spanning へ（使い手 23 か所がすべて Spanning）。新しいファイル名 `NumberTheory/Fields/ChosenPlaces` が、今の `Foundation/Fields/ChosenPlaces` と同じパスになるので、`ChosenPlaceFacts` に改名。直した後も、順の違反・独立の違反・輪は 0（PoincareMap 3,216、Spanning 383）。仮定した辺 2 本は、定理 B の証明の最後の `rw [range_normalizedPoincare]` 一か所だけ、と確かめられた。
+
+依頼のときに伝える細かい点：宣言の無い再輸出だけのファイルが 3 つある（`Spanning/RemainingTerms/Denominators.lean`、`Spanning/Multiplicities/` の 2 つ）。消すか、import を付け替える。PoincareMap の中の下のフォルダ `SecondMoment`（ほぼ等長の部品）は、Spanning の `SecondMoment` と名前が重なるので、変えるほうがよい。同じファイル名が二つのまとまりに残る 6 つ（Basic、Count、Cut、Depth、Setup、SteepParameters）は、PoincareMap の側を改名するのがよい。
+
+**85　`BesselSystem` の欄 `hasLocalBounds` を、構造体から外す。**実素点の局所の評価（New で約 170 個）が、構造体の欄であるために、ポアンカレ写像の定義の閉包に入っている。外せば、定義が引く宣言が 169 個減る（依存の閉包で確かめた、と確認の報告）。Lean で書けるかは、確かめていない。数学の中身に少し踏み込む（定義と性質を分ける）。判断が分かれる 40 個（有限素点の床の形式の評価 19、篩の系の理論 21）を PoincareMap に寄せたままにするか Spanning に上げるかは、これと一緒に決める。いまは寄せたまま。
+
