@@ -3335,6 +3335,65 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \end{itemize}
 \textbf{そこから補助の持ち上げへ。}$R_j$ の行列式は、$Y_0$ の上では評価する手段が無い。$R_j$ はヘッケ作用素の形をしていて、固有形式には、固有値の系だけで決まる数で働く。良い形式のうち、固有値の系が $q$ のものの次元は、$Y_0$ と $W_j$ で同じである（\lean{finrank_goodForm_inf_eigenPart_eq}。階数が同じで符号が違う二つの空間についての主張。証明は読んでいない）。だから、$\det R_j$ は、$W_j$ の上で計算してよく、それが補助の持ち上げ $u_j : W_j \to V_j$ の体積である：$\det(u_j^*u_j) = (A_jc_Q)^{\dim\mathcal{T}}\det(R_j|_{\mathcal{T}})$（\lean{normDet_goodLift_sq_eq}）。$W_j$ は、三角形の節点ではない。$Y_0$ と $W_j$ は、空間として同一視されるのではなく、\textbf{同じ作用素の行列式が、同じ値になる}ことで結ばれる。
 
+\textbf{グリッドがしていること}（調査の報告 \texttt{grid-survey.md} による。定理の主張と、ファイルの注釈からの読みで、証明の本文は一部しか読まれていない。\interp を含む）。グリッドは、三角形とは別の図式で、\textbf{補助の保型形式}（定理~\ref{br:thm:aux}）のためにある。
+\begin{itemize}[leftmargin=*]
+\item \textbf{したいこと}：目標の形式 $y \in \mathcal{T}$ で、下の列の持ち上げ $\Theta_\psi y$ が（定数倍すれば）整で、$\Theta_1 y$ が大きすぎないものを、$\mathcal{T}$ を張るだけ作りたい。そのためには、$\Theta_\psi y$ を、定値の空間 $Y_m$ の上の試験の形式と対にした数（\textbf{周期}）の、分母と大きさを知りたい。しかし、下の列は定値でない空間を通るので、周期は積分で、直接は評価できない。
+\item \textbf{節点}：二種類の持ち上げを、それぞれ何回施したかを、二つの番号 $(i, j)$（$0 \le i, j \le m$）で表す。節点には、エルミート空間（$Y^i_j$。階数 $r + (i + j)t$）が載る。左の辺 $i = 0$ が、下の列 $Y_0, Y_1, \dots, Y_m$ である。負の符号の数は $j$ だけで決まり、\textbf{上の辺 $j = m$ では、空間はすべて定値}である（\lean{negCount_gridSigns}）。
+\item \textbf{経路}：右下の角 $(m, 0)$ から、左上の角 $(0, m)$ へ、辺をたどる道。周期は、経路ごとに定義される（\lean{gridPeriod}）。
+  \begin{itemize}[nosep]
+  \item \textbf{最初の経路}：下の辺を左へ進み、左の辺（下の列）を上へ進む。下の列の持ち上げとの対は、この経路の周期である。
+  \item \textbf{最後の経路}：右の辺を上へ進み、上の辺を左へ進む。上の辺は定値の空間なので、ここでは周期が、有限個の点についての和に比例する。分母と大きさを評価できる。
+  \end{itemize}
+\item \textbf{角を曲げる}：経路の角一つを、四角形一ますの反対側の角に取り替える。周期は、定数倍しか変わらない（四角形の法則。交換の恒等式の出口 1）。定数の大きさは、$L$ 値の比である。これを $m^2$ 回繰り返すと、最初の経路が、最後の経路になる（\lean{exists_transfersPeriods_first_last}）。
+\item \textbf{二つめの族 $\tilde Y$}：対角 $i = j$ を越える所では、空間を、直線を一本足した別の族 $\tilde Y$ に乗り換える（$\tilde Y^l_l = Y^l_l \oplus$（直線）。\lean{gridSpace_diag}）。図の対角より上が $Y$ の側、下が $\tilde Y$ の側である。対角を越える角の曲げ方だけは、シーソーを使う別の議論になる。
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+% grid 4x4 (m=3 schematic), cell 16mm
+\foreach \i in {0,1,2,3} \foreach \j in {0,1,2,3} \fill (16*\i,16*\j) circle (0.6);
+\foreach \i in {0,1,2,3} \draw[black!25] (16*\i,0) -- (16*\i,48);
+\foreach \j in {0,1,2,3} \draw[black!25] (0,16*\j) -- (48,16*\j);
+\draw[black!45, dashed] (0,0) -- (48,48);
+% first path
+\draw[->, very thick, blue!70] (48,-1.2) -- (-1.2,-1.2) -- (-1.2,48);
+% last path
+\draw[->, very thick, red!70] (49.2,0) -- (49.2,49.2) -- (0,49.2);
+% one square bend
+\fill[black!12] (16,16) rectangle (32,32);
+\node[anchor=north east] at (-2,-2) {$(0,0)$：$Y_0$};
+\node[anchor=north west] at (50,-2) {$(m,0)$：出発点};
+\node[anchor=south east] at (-2,50) {$(0,m)$：$Y_m$。終点};
+\node[anchor=south west] at (50,50) {$(m,m)$};
+\node[anchor=east, align=right] at (-4,24) {左の辺 $i = 0$：\\下の列 $Y_j$};
+\node[anchor=south] at (24,52) {上の辺 $j = m$：空間はすべて定値};
+\node[anchor=north, blue!70] at (24,-4) {最初の経路};
+\node[anchor=west, red!70, align=left] at (52,24) {最後の経路};
+\node at (36,10) {$\tilde Y$ の側};
+\node at (10,38) {$Y$ の側};
+\node[align=center] at (24,24) {\scriptsize 角を\\[-1pt]\scriptsize 曲げる};
+\draw[->] (56,-8) -- node[below] {$i$} (68,-8);
+\draw[->] (-22,6) -- node[left] {$j$} (-22,18);
+\end{tikzpicture}
+\caption{グリッド（$m = 3$ の場合の模式図）。節点 $(i, j)$ に、空間が一つ載る。周期を、最初の経路（青）から最後の経路（赤）へ、四角形一ますずつ（灰色）角を曲げて運ぶ。破線が対角で、そこで二つの族 $Y$、$\tilde Y$ を乗り換える。}\label{fig:grid}
+\end{figure}
+
+\textbf{三角形とグリッドの違い。}どちらも、下の列（定値でない空間を通る）を、計算できるものに直すための図式である。
+\begin{center}\small
+\begin{tabular}{@{}p{0.14\linewidth}p{0.38\linewidth}p{0.38\linewidth}@{}}
+\toprule
+ & 三角形 & グリッド \\
+\midrule
+知りたいもの & 下の列という線形写像の体積 $\det(\Theta_\psi^*\Theta_\psi)$ & 下の列で持ち上げた形式の、周期の分母と大きさ \\
+やり方 & 「持ち上げて、ほどく」を、一本ずつ外へ出す & 周期を定義する経路を、定値の空間を通る経路まで動かす \\
+一ますの法則 & ほどいてから足す $=$ 定数 $\times$ 足してからほどく & 角を曲げても、周期は定数倍 \\
+定数 & $L$ 値の比 $\rho_{ij}$ & $L$ 値の比（\lean{turnRatio}） \\
+使う定理 & 反復持ち上げのノルム（定理~\ref{thm:chainnorm}）、持ち上げの単射性 & 補助の保型形式（定理~\ref{br:thm:aux}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \subsection{図式の言葉：四角形、三角形、グリッド}\label{sec:shapes}
 
 この章と次の章には、「四角形」「三角形」「グリッド」という言葉が、何度も出てくる。どれも、\textbf{テータ持ち上げの矢印を並べた図式の形}の名前である。節点に、エルミート空間（その上の保型形式の空間）を置き、矢印に、テータ持ち上げ（または、その随伴にあたる降下）を置く。同じ言葉が、別のものを指すので、ここで並べておく（定義の形は、Lean の \lean{gridSpace}、\lean{SquareLaw} の定義と注釈で確かめた。役割の説明は、この章の後の節による）。
