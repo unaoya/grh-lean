@@ -712,6 +712,30 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 - 確かめたこと（印 snap-20261202-3。宣言の依存の閉包）：`cast_diagramWeight_columnCount` を一緒に下ろせば、9 つとも、YoungDiagram までの宣言（と、候補 95 で下りる `chainSize`）だけで書ける。ビルドはしていない。
 - **名前について（記録だけ。今回は付け替えない）**：`rowSizeSum j` は、「持ち上げ j の重さのヤング図形の、jet の大きさ」＝ Σ_τ Σ_行 `jetSize`(行の長さ) で、文書では「図形の大きさ S_j」と呼ぶことにした。`rowSizeSum`、`chainSize`、`rowMainLength`、`rowSlack` は、主張の数学（図形の大きさ、主な行の大きさの和、行の主な長さ、余り）と名前が合っているかを、名前の見直しの時に見てほしい。図形 λ についての一般の定義 s_∞(λ) = Σ_i s_∞(ℓ_i) を置き、`rowSizeSum` をそれで書く、という形もありうる。
 
+### 依頼：定理 A(a) の中の、ノルムの含意を、一つの補題に（候補 97。2026-12-02、人が決めた）
+
+**目的**：定理 A(a)（`span_short_integralRamified_eq_top`、`UpperBound/TheoremASpanning.lean`）の証明は、二つのことをしている：(1) 値が小さい形式が張ること（`span_isShort_ramifiedSourceForm_eq_top`）と、整であることの受け渡し、(2) 「φ の値が小さければ、Θ₁(s𝔭 φ) の ‖·‖_σ が小さい」というノルムの含意。(2) は、整であることを一度も使わない。これを独立の補題にして、定理 A(a) の証明を「張る」と「この含意」の二つを合わせるだけにする。利用者：「これは大事。依存関係にも関わってくる」。
+
+**案**（ビルドしていない下書き。名前はレーンが決めてよい）
+
+```lean
+/-- If the values of all conjugates of a ramified source form `φ` have squared norm at most
+`exp (f a log³ b)`, then `‖Θ₁ (s 𝔭 φ)‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for every `s` in
+`D.chosenGL` and every automorphism `σ` of `ℂ`. Integrality of `φ` is not used. -/
+lemma normSqAt_normalizedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : D.RamifiedSourceForm}
+    (h_size : ∀ g : Gf D.E (D.X 0),
+      weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g) ≤ exp D.errorUnit) :
+    (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤
+      exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)
+```
+
+- 証明は、今の定理の証明の後半（`obtain ⟨Ψ, hΨ, h_seesaw⟩` から最後まで）を、そのまま移す。`h_size σ` を使っている所は、仮定 `h_size` になる。
+- 定理 A(a) は、`eq_top_mono (span_mono ?_) D.span_isShort_ramifiedSourceForm_eq_top` の後、整の部分（今の二行）と、`fun s σ ↦ D.normSqAt_normalizedPoincare_le s σ (h_size σ)` になる。主張は変えない。
+- **置き場所**：補題は、定理 A(a) とは別のファイルにする。補題が読むのは、`NormalizedPoincare`（シーソーと s𝔭）、`Size/CompositeLiftSize`、`ThetaLift/GoodProjectionLifts`、`NumberTheory/Size/PrimeLossBounds`（c_B）、`NumberTheory/Size/PrimeSumRemainder` で、**`AutomorphicForm/RamifiedShortSpanning`（値が小さい形式が張る）と `AutomorphicForm/RamifiedSourceForms/Integrality`（整）は読まない**。定理 A(a) のファイルは、補題のファイルと、その二つを読む。こうすると、依存の上でも、「ノルムの評価」と「張る・整」が分かれる。
+- **できれば**（判断はレーンと監視に任せる）：上限ノルムを定義として置く。`IsShort`、サブゴール（`weylNormSq_chainCombination_le`）、制限した形、合成持ち上げ、この補題の仮定は、どれも「∀ g, weylNormSq (σ ∘ φ.val g) ≤ …」の形で書いてある。文書（`theoremA.tex`）では、これを上限ノルム ‖φ‖_{∞,σ} = sup_g ‖σ(φ(g))‖ として定義し、定理を「ノルムからノルムへ」の評価として書いた。Lean に同じ定義を置くと主張は揃うが、点ごとの形の方が証明で使いやすい面もある。証明が重くなるなら、置かなくてよい。置く場合は、点ごとの形との同値の補題を付ける。
+
+**確かめたこと**：`TheoremASpanning.lean` の証明の本文（印 snap-20261202-3）。整を使うのは、`refine ⟨fun ι ↦ ?_, …⟩` の最初の枝の二行だけで、後半は `h_size σ` しか使っていない。**確かめていないこと**：下書きがビルドを通るか（`set β … with β_def` や `grw` が、補題の形でもそのまま通るか）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
