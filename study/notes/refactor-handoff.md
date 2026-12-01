@@ -555,6 +555,17 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 - `weylNormSq_restrictedChain_le` は、一つ目を `D.borderU y` で使い、`weylNormSq_restrictToY_le`、`sum_branchExponent`、`sum_rowSizeSum_le`、`chainSize_sub_le` と合わせる形になる。主張は変えない。
 - 置き場所：`CompositeLiftSize.lean` の中、`weylNormSq_restrictedChain_le` の前。組み替えの後なら UpperBound のまま。
 
+**ファイル**（2026-12-01 に人が決めた：X の列だけの話をサブゴールにし、それをゴールにするファイルを一つ作る）
+
+- 新しいファイル（仮の名 `UpperBound/Size/ChainSize.lean`）。ゴールは上の補題。入れるもの（どれも A(a) だけが使い、使う側は下に書いた宣言だけ。依存のデータで確かめた）：
+  - いまの `Size/SizeEstimatesBounds` から：`rowMainLength`、`rowSlack`、`diagramWeight_le_rowMainLength_add_rowSlack`
+  - いまの `Size/ArchimedeanBounds` から：`rowMainLength_add_rowSlack_le`、`rowSizeSum`、`chainSize`、`sqrt_weylNormSq_jetMap_le`、`jetSize_zero`、`sum_range_jetSize_add_eq`、`sum_rowSizeSum_le`
+  - 新しい補題二つ（上の下書き）
+- `chainCombination_eq_sum`（値は類についての有限和）は、定義 `chainCombination` の隣へ下ろす（計画の `ThetaLift/ColumnLiftData`）。大きさの側（このファイル）と整除性の側（`gaugeLe_chainCombination`）の両方が使い、UpperBound の宣言は何も使っていない。メインの勧めで、人は反対していない。難しければ、置き場所は監視が決めてよい。
+- このファイルが import するのは、基礎のまとまり（Setting、NumberTheory、YoungDiagram、AutomorphicForm、ThetaFunction、ThetaLift、JetEstimates）だけになるはず。Seesaw、Divisibility、ElementaryDivisors は import しない。
+- ほかは動かさない：`CompositeLiftSize`（`weylNormSq_restrictedChain_le`、`weylNormSq_compositeLift_le`）は、前半が補題に抜けて短くなり、新しいファイルを import する。`chainSize_sub_le` などレベル N の書き直しは `ArchimedeanBounds` に残る（`chainSize` を使うので、新しいファイルを import する）。
+- A(b) の側の構成は、後で考える（いまは触らない）。UpperBound の全宣言を「A(a) と A(b) のどちらが使うか」で分けた表は `study/notes/layout-upperbound.tsv`（目安。概念の近さを優先してよい）。
+
 **確かめたこと**：`weylNormSq_restrictedChain_le` と `weylNormSq_compositeLift_le` の証明の本文、`chainCombination_eq_sum` の主張を、印 snap-20261201-4 で読んだ。**確かめていないこと**：下書きがビルドを通るか。`D.X D.m` の点の型と `borderU` の値の型（`InitIndex m ⊕ Unit` の上の U）が、補題の引数でそのまま合うか。
 
 ### そのほか
