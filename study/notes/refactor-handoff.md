@@ -772,6 +772,37 @@ lemma normSqAt_normalizedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ :
 
 **確かめたこと**：2 の同値は、紙の上で確かめた（三つの場合分け）。Lean では確かめていない。`ENNReal.ofReal` と `⨆` で書いた形が扱いやすいかは、レーンが判断してよい（`ℝ≥0∞` でなく `EReal` や `WithTop ℝ` の方が楽なら、それで）。
 
+### 依頼：`#Ḡ e₀ s` の補題を、同じノルムどうしの不等式に（候補 99。2026-12-02、人が決めた。調べて、できそうなら書き換えまで）
+
+**いまの形**（`normSqAt_goodProjTranslate_le`、`ThetaLift/GoodProjectionLifts.lean`）：仮定が点ごとの評価、結論が二乗和のノルム。
+```lean
+(hB : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g) ≤ exp B) :
+  (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤ exp (D.x ^ 99 + B)
+```
+証明は、(1) Ḡ の作用を右移動に直す（`lowerChain_goodProjTranslate_apply`）、(2) 冪等元の係数の評価、(3) 各点での三角不等式、(4) 類の数を掛けて二乗和のノルムへ、の四段。**「点ごとの評価から二乗和のノルムへの切り替え」と「有限群の作用の評価」が、一つの補題に混ざっている。**
+
+**目標の形**：同じノルムどうしの、直接の不等式。
+```lean
+lemma normSqAt_goodProjTranslate_le' (s : D.chosenGL) (σ : ℂ ≃+* ℂ) (z : ↥(D.PrincipalForm (D.spaceY 0))) :
+    (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
+      (Nat.card D.chosenGL : ℝ) ^ 4 * (D.lowerChainAtLevel TameChar.one z).normSqAt σ
+```
+数学の筋：Θ₁(#Ḡ e₀ s z)(h) = Σ_t #Ḡ e₀(t) Θ₁(z)(h·λ(ts))（今の (1)）。**二乗和のノルム `normSqAt` は、λ(ts) = `firstBlockLift` による右移動で変わらない**（λ(ts) は整な点で、Θ₁(z) のレベル＝選んだ素点で 1 に合同な元の群を正規化する。だから h ↦ h·λ は類の集合の置換を引き起こし、類の和は変わらない）。すると、三角不等式を二乗和のノルムのまま使えて、(#Ḡ)² 倍（二乗で (#Ḡ)⁴ 倍）。上限も類の数も出てこない。
+
+**調べること**（先に）
+1. 「`normSqAt`（あるいは `classSum`）が、レベルを正規化する元による右移動で不変」という補題が、Lib か New にあるか。無ければ、どのくらいで書けるか。要るのは：(a) `firstBlockLift ϑ s` が `lastResidueLevel` の定めるレベルを正規化すること、(b) `g ↦ weylNormSq (σ ∘ φ g)` が有理点の左作用で不変なこと（`normSqAt` が代表の取り方によらないことの中で、もう使われているはず）、(c) 右移動した形式が、同じ `LevelForm`（同じレベルと指標）に入ること。指標 `lastLevelChar` が自明でない場合（ひねり）にどうなるかも見る。ここで使うのは `TameChar.one` だけ。
+2. `normSqAt` の三角不等式（`√normSqAt` が半ノルムであること）が、いまの API にあるか。
+
+**できそうなら、書き換える**
+- 上の直接の形の補題を置く。
+- 点ごとの評価から二乗和のノルムへの切り替えを、別の補題にする：`(∀ g, weylNormSq (σ ∘ φ g) ≤ c) → φ.normSqAt σ ≤ #classes * c`（今の `classSum_le_card_mul_sq` の周り）。
+- 候補 97 で取り出した補題（`normSqAt_normalizedPoincare_le`）の証明を、「切り替え（類の数 exp(x^30)）」→「`#Ḡ e₀ s`（(#Ḡ)^4）」の二段にする。主張は変えない。誤差の合計は今と同じ（x^30 + 4 log #Ḡ ≤ x^99）。
+- 今の `normSqAt_goodProjTranslate_le` は、使う所が無くなれば消す。
+
+**難しければ**、調べた結果（何が足りないか）を記録に書いて、止める。
+
+**確かめたこと**：今の補題の証明の本文と、`firstBlockLift`・`lowerChainAtLevel`・`lastResidueLevel` の定義（印 snap-20261202-3）。**確かめていないこと**：右移動での不変性そのもの（紙の上の見立て）。Lib を名前で探したが、それらしい補題は見つからなかった（探し方が足りないかもしれない）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
