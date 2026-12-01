@@ -793,3 +793,18 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **80　`D.targetDim` という名前（人の感想：「何でも全部 D にまとめるのはどうなのか」。2026-12-01。保留）。**`targetDim` は構造体 `Data` のフィールドではなく、`Data` の名前空間に置いた略記 `Module.finrank ℂ D.TargetForm`。同じ主不等式の証明の中で、源の側は `finrank ℂ D.RamifiedSourceForm` と直接書いてあり、目標の側だけ名前がある。略記をやめて `finrank ℂ D.TargetForm` と書く（文書は dim 𝒯 と書くことにした）か、源の側にも名前を付けて揃えるか。機械的。
 
+### 2026-12-01 の追記：New の直下は 2 ファイル。四つの定理はそれぞれのまとまりの出口に。共通のものは下へ（人が決めた）
+
+**決まったこと**
+- New の直下は 2 ファイル：`MainInequality.lean`（四つの定理 → 主不等式。今の `Reduction/MainInequality.lean`、162 行）と、主不等式 → リーマン予想の 1 ファイル（`Reduction/OneSidedBound.lean` 273 行 + `Reduction/Zeros/Criterion.lean` 95 行 + `New/Main.lean` 69 行をまとめる。宣言 12 個）。その入力（許容されるデータの存在 `Reduction/Data/Existence.lean` 1,306 行、素数の和の誤差と素数定理）は NumberTheory。
+- まとまりは「A(a)・A(b) をゴールにしたもの（UpperBound）」「B をゴールにしたもの（Spanning）」「C をゴールにしたもの（LowerBound）」。A(a)・A(b)（`ShortAndEnough.lean` の 5 個）は、Main でなく UpperBound の出口に置く。
+- UpperBound と Spanning が共通に使うものは、B の証明の道具を含んでいても、**そのまとまりごと下に落とす**。
+
+**調べた結果**（印 snap-20261201-3 の依存のグラフ。`layout-split.tsv` の割り振りに、A(a)(b) を UpperBound に置く上書きを足して数えた）
+
+1. **A(a)・A(b) が Spanning から使うもの**：直接には 5 宣言（`normalizedPoincare`、`projectedPoincare`、`scaledInclusion`、`exists_lowerChain_poincare_eq`、`poincare`）。しかし `D.poincare` の定義（`poincareAt besselPoint besselForm`。点と線形形式は、ベッセル関数の存在から取る）が、Spanning と Appendix の宣言を **1,132 個**（全 3,589 個の約 3 割）引く：Appendix/DiscreteSeries 305/320、Archimedean 141/145、Bessel 186/413（Basic、LargeFunction、CutTailBound、Average、SchurBound、Orthonormality）、Frames 378/639（Levels、Lengths、Correlations、Depth、OneFrame、Densities、QuadricVolumes、Gains、Shells、TwoGauges、QuadricPlancherel）、Unfolding 118/964（Setup の一部、FillingData、PoincareSeries の一部、BesselFormula の一部、SeriesPeriod の一部）、MainTerm 4/318。RemainingTerms、SecondMoment は 0。**これが「下に落とすまとまり」＝ポアンカレ写像の構成（ベッセル関数の構成と、充填のデータ）。**
+2. **A(a)・A(b) が LowerBound から使うもの**：`targetLattice`（と `mem_integralVectors_targetLattice`）、下の反復持ち上げ `D.Θ`。主張に出る対象。引きずる LowerBound の宣言は 5 個だけ。ThetaLift（Θ）と、目標の格子の置き場所（Lattice か ThetaLift）へ下ろす。
+3. **Spanning が UpperBound から使うもの**（12 宣言）：`gradingY`（`Seesaw/EdgePairEvaluation`。13 か所から）、`RamifiedSourceForm`・`centralRep`・`le_finrank_ramifiedSourceForm`・`f_div_N_sub_one_le`（`Size/ShortColumns`）、`poincareAt`・`inner_poincareAt`（`Seesaw/PoincareMap`）、`Filling.isIntMatrix_scaleAt_…` 2 個（`Seesaw/IntegralMatrixScaling`）、`invGainFactor`・`invGainFactor_pos`、`seesaw_identity`。最後の三つは `normalizedPoincare` と `exists_lowerChain_poincare_eq` が使うもので、これらを UpperBound（定理 A の出口）に置けば消える。残りは対象の定義とその基本の性質で、AutomorphicForm（分岐した源、ベッセル周期・ポアンカレ写像 `poincareAt`、次数付け `gradingY`）へ下ろす。
+
+**案**：基礎の並びに、新しいまとまり **PoincareMap**（仮の名。ベッセル関数の構成、充填のデータ、ポアンカレ写像 `D.poincare`。約 1,130 個＋ `poincareAt` など）を足す。場所は UpperBound のすぐ下。Spanning には、第二モーメントの理論（展開、項、主項、残りの項、線形代数）約 2,450 個が残る。宣言の単位の表は、まだ作っていない（Bessel、Frames、Unfolding の中のファイルを分ける必要がある）。
+
