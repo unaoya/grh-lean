@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-upper.html">11 上界</a></div>
 <h2 id="ub:sec:finish"><span class="secno" data-lv="1">11.7</span> 段 5：仕上げ：反復持ち上げ全体の定理（ここが二つの側で違う）</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok4715zz-大きさの側数の帳簿付け"><span class="secno" data-lv="2">11.7.1</span> 大きさの側：数の帳簿付け</h3>
+<h3 id="zztok4755zz-大きさの側数の帳簿付け"><span class="secno" data-lv="2">11.7.1</span> 大きさの側：数の帳簿付け</h3>
 <p>段 3・段 4 の因子を掛け合わせると、指数は <span class="math inline">\(B + \sum_j\mathrm{rowSizeSum}(j) - \#\Phi_a\,a\log N + (\text{誤差})\)</span> になる。長い行の大きさ <span class="math inline">\(m\,s_\infty(a)\)</span> と制限の得 <span class="math inline">\(a\log N\)</span> の差を、レベル <span class="math inline">\(N\)</span> の選び方で期待値 <span class="math inline">\(m\,s_{\mathrm{main}}\)</span> にそろえるのが、定理 <a class="ref" href="sec-whya.html#thm:levelpays">3.32</a> (b)（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L317"><code>chainSize_sub_le</code></a>）： <span class="math display">\[\mathrm{chainSize} - \#\Phi_a\,a\log N \le \mathrm{main} - m\,\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .\]</span> 中身は、レベル <span class="math inline">\(N\)</span> の選び方（長い行の大きさを期待値にそろえる）と、定義を並べるだけの恒等式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanSize.lean#L155"><code>mainAmount_sub_add_two_mul_sum_gain</code></a>）の二つで、<a class="ref" href="sec-rem.html#sec:rem">1.8</a> で述べる。大きさの側の証明は、素数の分布を使っていない。</p>
 <div class="env thm" data-num="11.11" id="ub:thm:chainsize"><p class="env-head"><span class="env-name">定理 11.11</span><span class="env-title">（制限した反復持ち上げの大きさ）</span></p>
 
@@ -21,7 +21,7 @@
 <p><span class="math inline">\(\mathbf{c}\)</span> がひねり <span class="math inline">\(1\)</span> の反復持ち上げの係数なら、定理 <a class="ref" href="#ub:thm:chainsize">11.11</a> と同じ仮定のもとで、すべての <span class="math inline">\(y \in G_f(Y_m)\)</span> で <span class="math display">\[\mathrm{weylNormSq}\bigl(\sigma\circ\mathrm{compositeLift}_{1, \mathbf{c}}(\varphi)(y)\bigr) \le \exp\bigl(B + \beta\bigr) .\]</span></p>
 </div>
 <p>証明は、定理 <a class="ref" href="ub-sec-expand.html#ub:thm:expand">11.9</a> で合成持ち上げを弱い係数 <span class="math inline">\(\mathbf{c}&#39;\)</span> の制限した反復持ち上げに書き直し、定理 <a class="ref" href="#ub:thm:chainsize">11.11</a> を当てるだけ（本文を読んだ）。</p>
-<h3 id="zztok4732zz-整除性の側衝突の処理"><span class="secno" data-lv="2">11.7.2</span> 整除性の側：衝突の処理</h3>
+<h3 id="zztok4772zz-整除性の側衝突の処理"><span class="secno" data-lv="2">11.7.2</span> 整除性の側：衝突の処理</h3>
 <p>整除性の側は、衝突の処理である。ここに実質的な数学がある。衝突とは何か、いつ起きるか、例外的な素数とは何かは、<a class="ref" href="sec-sfinjet.html#sec:fourclaims">1.7.1</a>（定義 <a class="ref" href="sec-sfinjet.html#def:collision">1.17</a> の後）で述べた。まとめたものが、次の定理である。</p>
 <div class="env thm" data-num="11.13" id="ub:thm:err"><p class="env-head"><span class="env-name">定理 11.13</span><span class="env-title">（合成持ち上げの整除性）</span></p>
 

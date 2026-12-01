@@ -735,3 +735,17 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 - **第一段**：New の中だけを整理する（フォルダの組み替え、混ざったファイルを分ける）。Lib には触らない。それに伴って文書を書き直し、証明の構造をさらに把握する。
 - **第二段**：Lib も含めて、もう一度整理する。New にある一般の事実を Lib に移すか（候補 57 ベッセル周期、候補 68 テイラー級数の補題、Spanning の中の一般のもの）は、ここで決める。第一段の依頼には入れない。
+
+### 2026-12-01 の追記：New の組み替え（第一段）。宣言の単位の表と、決まったこと
+
+表は `layout-split.tsv`（49 ファイル、1,759 宣言、まとまりかファイルが変わるもの 852）、説明は `layout-split.md`、Spanning の中は `spanning-survey.md`。確かめ：`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py grh-snapshot study/notes/layout-plan.json --split study/notes/layout-split.tsv --group Exchange=JetEstimates --drop-shared-proofs`（逆向きの辺 0、ファイルの間の輪 0。こちらで走らせて確かめた。表の一行ずつは、まだ確かめていない。ビルドでは試していない）。
+
+**人が決めたこと（2026-12-01）**
+
+1. **交換の恒等式を、独立したまとまり Exchange にする**（JetEstimates のすぐ上。約 356 個）。理由：良いひねりの証明（`detPeriodComparisonConstant_spec`）が「最初の交換」を使うので、下界だけの部品ではない。
+2. **良いひねりの主張の定義**（`FitTwists.lean` の 18 個）は、GoodTwists の一番下（`GoodTwists/Statement`）に置く。
+3. **A の最後の段**（`ShortAndEnough.lean` の 5 個）は Main に残す。正規化したポアンカレ写像は Spanning に置く。
+4. **Spanning の中の切り方**（`Abstract`、`BesselFunctions`、`LocalDensities`、`Terms`、`PoincareSeries`、`RemainingTerms`、`MainTerm`、`SecondMoment`）も、この組み替えに入れる。
+
+依頼は、共通の型（と代数の模型）が入った後に出す。出す前に、表の行き先を抜き取りで確かめる。ファイル名はすべて仮。
+

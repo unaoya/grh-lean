@@ -8,7 +8,7 @@
 <h2 id="sec:gt-why"><span class="secno" data-lv="1">10.9</span> なぜガロア表現か、どこから入るか</h2>
 <p><span class="anchor"></span></p>
 <p class="note">この節は、全体が、ファイルの注釈と題と、依存の調査からの読みで、解釈を多く含む。</p>
-<div class="env ex" data-num="10.16"><p class="env-head"><span class="env-name">注意 10.16</span><span class="env-title">（なぜガロア表現か（注釈とファイルの題から））</span></p>
+<div class="env ex" data-num="10.17"><p class="env-head"><span class="env-name">注意 10.17</span><span class="env-title">（なぜガロア表現か（注釈とファイルの題から））</span></p>
 <ol class="ol-plain">
 <li><p><strong>Ribet の方法</strong>：ひねった持ち上げと、ほかの保型形式の、<span class="math inline">\(p\)</span> を法とする合同から、ガロア表現の拡大の類（セルマー群の元）が作れる。セルマー群が小さければ、合同数は小さい。そのために、保型形式に付くガロア表現と、<span class="math inline">\(p\)</span> でのクリスタリンの条件が要る（<span class="src">New/Congruences</span>）。</p></li>
 <li><p><strong>ひねりでセルマー群を小さくする</strong>：新しい素数で分岐するひねりで、<span class="math inline">\(\psi, \dots, \psi^m\)</span> のどれでもセルマー群を小さくし、<span class="math inline">\(L\)</span> 値の比も <span class="math inline">\(p\)</span> でほとんど割り切れないようにする。</p></li>
@@ -16,13 +16,13 @@
 <p><strong>解釈</strong>（推測を含む）：<span class="math inline">\(L\)</span> 値・合同数・セルマー群の結びつきは、Bloch–Kato 型である。主項は <span class="math inline">\(L\)</span> 値の比から出て、合同の分母がその得を食わないことを保証するのが、ガロア表現の役割と読める。</p>
 </div>
 <p><strong>文献</strong>（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：射影の分母がセルマー群の元を与えること、ひねりがセルマー群の階数を下げることは既知とされ、Prasanna（2006。Ribet（1976）、Wiles にならう）、Klosin（2009）、Mazur–Rubin（2010）が挙げられている（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean"><span class="src">New/Congruences/FitTwistsExist.lean</span></a>）。Lean での場所は New である。</p>
-<div class="env ex" data-num="10.17"><p class="env-head"><span class="env-name">注意 10.17</span><span class="env-title">（ガロア表現は、ここからだけ入る）</span></p>
+<div class="env ex" data-num="10.18"><p class="env-head"><span class="env-name">注意 10.18</span><span class="env-title">（ガロア表現は、ここからだけ入る）</span></p>
 <p>依存を調べると（HTML の節「ガロア表現はどこから入るか」）、ガロア表現、<span class="math inline">\(p\)</span> 進ホッジ理論、エタールコホモロジー、志村多様体の整モデル、セルマー群の Lib と New を使うのは、jet の評価 ⓪〜④ にも、上界の定理 A(a)・A(b)・B にも無く、下界の定理 C だけである。C からの入口は、実質的に <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Congruences/FitTwistsExist.lean#L532"><code>exists_isRegularFamily</code></a> 一つ（ほかの数本の辺は、素点についての小さな補題）。つまり、これらの理論は、<strong>良いひねりの族が存在することを示すためにだけ</strong>使われている。</p>
 </div>
-<div class="env ex" data-num="10.18"><p class="env-head"><span class="env-name">注意 10.18</span><span class="env-title">（使う既知の理論）</span></p>
+<div class="env ex" data-num="10.19"><p class="env-head"><span class="env-name">注意 10.19</span><span class="env-title">（使う既知の理論）</span></p>
 <p>ガロア表現（定値ユニタリ群の保型形式にガロア表現を付ける、局所大域整合性）、志村多様体（整モデル、Eichler–Shimura）、スキームのコホモロジー（エタール、底変換）、<span class="math inline">\(p\)</span> 進比較定理、<span class="math inline">\(p\)</span> 進ホッジ理論（周期環、クリスタリン表現、Kisin 加群）、ガロアコホモロジー。<strong>解釈</strong>（推測を含む）：これらは一つの塔で、志村多様体のコホモロジーから固有形式のガロア表現を切り出し、それが <span class="math inline">\(p\)</span> でクリスタリンであることを示すための土台である。</p>
 </div>
-<div class="env ex" data-num="10.19"><p class="env-head"><span class="env-name">注意 10.19</span><span class="env-title">（確かめていない所）</span></p>
+<div class="env ex" data-num="10.20"><p class="env-head"><span class="env-name">注意 10.20</span><span class="env-title">（確かめていない所）</span></p>
 <ul>
 <li><p>段 1 の証明：保型形式に付くガロア表現（Lib）から、主成分を取り出す所。ホッジ・テイトの跳びと、データの重さの関係。</p></li>
 <li><p>段 2 の証明：一般の定理（補助の素点、降下、多項式の付値、<span class="math inline">\(1\)</span> の冪根）と、<span class="math inline">\(L\)</span> 値の補間。</p></li>

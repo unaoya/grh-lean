@@ -13,7 +13,7 @@
 <li><p><strong>右の道（補助の保型形式）</strong>：補題 <a class="ref" href="sec-lbframe.html#lem:covol">12.3</a> の仮定 (c)、つまり、族 <span class="math inline">\(y\)</span> を基底に補う元のひねらない持ち上げが短いことを示すために ① へ行く。</p></li>
 </ul>
 <p>① を使う定理は、左の道の一番下（定理 <a class="ref" href="#br:thm:pointkernel">12.20</a>）と、右の道の一番下（定理 <a class="ref" href="#br:thm:lastkernel">12.26</a>）の二つである。どちらも、① を「核の値一つは、ベクトルのノルムを高々これだけ倍にする」という形で、一つの核に当てはめたものである。</p>
-<h3 id="zztok5241zz-左の道空の行を持つ組の値は大きすぎない"><span class="secno" data-lv="2">12.7.1</span> 左の道：空の行を持つ組の値は、大きすぎない</h3>
+<h3 id="zztok5281zz-左の道空の行を持つ組の値は大きすぎない"><span class="secno" data-lv="2">12.7.1</span> 左の道：空の行を持つ組の値は、大きすぎない</h3>
 <p>空の行を持つ組（定義 <a class="ref" href="sec-pairs.html#def:pairrow">1.32</a> の (2)。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/CriticalPairs.lean#L126"><code>HasEmptyRow</code></a>）<span class="math inline">\(\mathsf{q} = (\nu, z)\)</span> では、行の長さがすべて <span class="math inline">\(0\)</span> で、持ち上げの値に微分が現れない。持ち上げの行き先は、階数 <span class="math inline">\(2z \ge 4\)</span> の標準の定値空間である（<a class="ref" href="sec-general.html#sec:groups">7.1.2</a> の場合 (C)。Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/CriticalPairs.lean#L126"><code>HasEmptyRow</code></a> は、元の数が <span class="math inline">\(2z\)</span> の添字の有限集合を取る形で書いてあり、主張に現れるのはその元の数だけである）。値は <span class="math inline">\(A_{\mathsf{q}}\)</span>（定義 <a class="ref" href="sec-CtoE2.html#br:def:intalg">12.14</a>）で測る。</p>
 <div class="env thm" data-num="12.18" id="br:thm:mean"><p class="env-head"><span class="env-name">定理 12.18</span><span class="env-title">（空の行を持つ組の値の平均）</span></p>
 
@@ -42,7 +42,7 @@
 <div class="proof">
 <p><em>証明（証明の本文を読んだ）.</em> ① を、① の記号で小さい側の階数 <span class="math inline">\(1\)</span>、大きい側の階数 <span class="math inline">\(n\)</span>、<span class="math inline">\(L = 1\)</span> として当てはめる。微分の尺度の因子は <span class="math inline">\(\mathsf{c} = \pi_M\)</span>（正規化された持ち上げの尺度）だが、空の行を持つので重さは <span class="math inline">\(0\)</span>（微分は無い）で、増え方の指数 <span class="math inline">\(\mathrm{gr}\)</span> は <span class="math inline">\(\mathsf{c}\)</span> によらず <span class="math inline">\(0\)</span>。核に入れるシュワルツ関数は、ノルム <span class="math inline">\(M^f\)</span> のイデアルを法とする関数で、値は <span class="math inline">\(0\)</span> か <span class="math inline">\(1\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L499"><code>identityBlockIndicator</code></a>）。これは、係数の絶対値の和が <span class="math inline">\((M^f)^{n}\)</span> 以下の、真空の組み合わせである。① の右辺 <span class="math inline">\(\mathrm{jetSizeBound}(B, 1, 0)\)</span> に <span class="math inline">\(B = (M^f)^{n}\)</span> を入れたものが、<span class="math inline">\(C_{\mathsf{q}}\)</span> である。 ◻</p>
 </div>
-<h3 id="zztok5267zz-右の道補助の保型形式の持ち上げは短い"><span class="secno" data-lv="2">12.7.2</span> 右の道：補助の保型形式の持ち上げは、短い</h3>
+<h3 id="zztok5307zz-右の道補助の保型形式の持ち上げは短い"><span class="secno" data-lv="2">12.7.2</span> 右の道：補助の保型形式の持ち上げは、短い</h3>
 <p>補題 <a class="ref" href="sec-lbframe.html#lem:covol">12.3</a> は、族 <span class="math inline">\(y\)</span> を基底に補う元について、(b) 定数倍すればすべてのひねりで整、(c) ひねらない持ち上げが短い、を仮定する。これを与えるのが一つ目の定理 <a class="ref" href="#br:thm:aux">12.22</a> で、残りはその証明をさかのぼる。<span class="math inline">\(\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}\)</span> はひねり <span class="math inline">\(\psi\)</span> の下の反復持ち上げ、<span class="math inline">\(Q_\psi\)</span> は <span class="math inline">\(\psi\)</span> のモジュラスである。</p>
 <div class="env def" data-num="12.21" id="br:def:aux"><p class="env-head"><span class="env-name">定義 12.21</span><span class="env-title">（曲がりの比と、補助的な保型形式）</span></p>
 
@@ -117,7 +117,7 @@
 <div class="proof">
 <p><em>証明（証明の本文を読んだ）.</em> ① を <span class="math inline">\(L = 1\)</span>、<span class="math inline">\(c = 1\)</span>、<span class="math inline">\(B = 1\)</span> として当てはめる。シュワルツ関数は、行列一つの指示関数で、大きさ <span class="math inline">\(1\)</span> の真空の組み合わせである。① の右辺の増え方の指数 <span class="math inline">\(w\)</span> は、行の長さ <span class="math inline">\(\ell_{\tau,i}\)</span> についての和で、各行の長さは箱の総数以下、箱の総数は <span class="math inline">\(b\cdot r^4\)</span> 以下（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/AuxiliaryForms/LastPath.lean#L651"><code>boxes_lastPathColumns_le_natB_mul</code></a>）。これと階数の上界から、右辺は <span class="math inline">\(\exp(x^{99}b^2)\)</span> 以下になる。 ◻</p>
 </div>
-<h3 id="zztok5348zz-この部分から分かること"><span class="secno" data-lv="2">12.7.3</span> この部分から分かること</h3>
+<h3 id="zztok5388zz-この部分から分かること"><span class="secno" data-lv="2">12.7.3</span> この部分から分かること</h3>
 <ul>
 <li><p><strong>① は、下界では二か所で、同じ形で使われる。</strong>どちらも「一つの核の値は、共役を取っても、ベクトルのノルムを高々これだけ倍にする」という作用素の評価で、上界の段 2（定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.5</a>）と同じ使い方である。違うのは核とシュワルツ関数だけである。</p>
 <div class="center">

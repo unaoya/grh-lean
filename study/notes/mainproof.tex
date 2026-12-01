@@ -3550,7 +3550,7 @@ $1 \le j \le m$ とし、$A_j \in \mathbb{C}$ を、$j$ 本目の持ち上げの
 \end{itemize}
 \section{交換の恒等式}\label{ch:exchange}
 
-一つのユニタリ群へのテータ持ち上げを、階数の違う二つの空間から行うと、定数倍を除いて同じものになる。その定数の大きさは、ヘッケ $L$ 関数の値の積である。これが\textbf{交換の恒等式}で、Alpöge の証明の中で $L$ 値が出てくる所の道具である。Lean では、フォルダ \src{New/Determinant/Exchange}（$13$ ファイル、宣言 $349$ 個）にある。
+一つのユニタリ群へのテータ持ち上げを、階数の違う二つの空間から行うと、定数倍を除いて同じものになる。その定数の大きさは、ヘッケ $L$ 関数の値の積である。これが\textbf{交換の恒等式}で、Alpöge の証明の中で $L$ 値が出てくる所の道具である。使うのは、下界（定理 C。\ref{ch:lower} 章）と、良いひねりの存在（\ref{ch:goodtwists} 章。$z = 1$ の組の $L$ 値の比を補間する所。\ref{gt:sec:measure}）の両方で、どちらか一方の部品ではない。Lean では、フォルダ \src{New/Determinant/Exchange}（$13$ ファイル、宣言 $349$ 個）にある。
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}Lean の宣言は、印 \texttt{snap-20261201-2}（手元の写し grh-snapshot）のものである。このフォルダは、リファクタリングの担当が、依頼にもとづいて二度書き直した。一度目（印 \texttt{snap-20261201-1} まで）は、設定の書き方の統一、定数を主張の中で運ぶこと、段ごとの主張、名前と説明文。二度目（印 \texttt{snap-20261201-2}）は、係数 $c$ を名前の付いた定義にしたこと（定義~\ref{def:ex-coeff}）、段 1 の「$c$ があって」を式にしたこと、「積分が $0$ なら $1$ と置く」書き方をやめて、可積分性と左不変性を仮定に取る形にしたこと、述語 \texttt{RowColExchangeIdentity} をやめて主張の中に開いて書いたこと、出口 1・出口 2 を「$\kappa\cdot$ 大きい側 $= c\cdot$ 小さい側」の形にしたことである。定義と、定理・補題の主張は、印 \texttt{snap-20261201-2} の Lean の本文を読んだ。証明の本文まで読んだのは、主定理と段 5（\lean{exchange_identity}、\lean{exchange_theorem}、\lean{exchange_of_matches}）、段の合成（\lean{exists_rowColExchangeIdentity_of_even_rank}）、段 2 の補題（\lean{exists_planeExchange_size}、\lean{StandardExchangeAt.of_planeConstantTerm_eq}、\lean{removePlaneVector_spec}、\lean{exists_rowColExchangeIdentity_removing_plane}）、段 1 の補題（\lean{centreCoeff_eq_mul_of_isPeriodIdentity}、\lean{standardExchangeAt_of_periodIdentity}、\lean{rowColExchangeIdentity_of_periods}、\lean{exists_rowColExchangeIdentity_sum}、係数の大きさの補題 \lean{norm_periodExchangeCoefficient}、\lean{periodExchangeScale_pos}、重みの可積分性と左不変性 \lean{IsWittBump.integrable_and_invariant_periodWeight}）、出口 1 の定理の (b) の組み立て、出口 2 の定理の組み立てである。内側の積分の計算（\lean{exists_integral_thetaTerm_eq_of_periods} の中身）、錐の積分の中身、段 3・段 4 の証明の中身は\textbf{読んでいない}。}}
 
@@ -6649,6 +6649,37 @@ $R_a$（$a \in A$。階数 $r$）、$R_{1,b}$（$b \in B$。階数 $1$）を、�
 \item 一般の定理の証明の筋（調査の報告による。この文書の書き手は確かめていない）：補助の素点（ノルムが素数で、$p$ の高いべきを法として $1$ と合同。チェボタレフの密度定理で取る）を選び、そこで分岐する位数が $p$ べきの指標を、変数の点と見る。セルマー群の長さと $L$ 値の比は、変数の多項式の付値として書ける。補助の素点を一つずつ足しながらセルマー群を増やさないようにし（Greenberg--Wiles の不等式、共役な素点での相互法則）、多項式の付値が同時に小さい点を、$1$ の冪根の点の中に見つける。$L$ 値の比は、Stickelberger 型の元で補間する。
 \end{itemize}
 
+
+\subsubsection{$L$ 値の比を補間する測度と、交換の恒等式}\label{gt:sec:measure}
+
+定理~\ref{thm:twisting} の (3) は、$L$ 値の比 $\mathrm{ratio}_{\mathsf{p}}(\psi)$ を、ひねり $\psi$ の関数として抑える。そのために、比を、整な係数の有限和（\textbf{測度}）で補間する。その補間に、\textbf{交換の恒等式}（\ref{ch:exchange} 章）が使われる。良いひねりの証明が、下界の側の道具を使うのは、ここである。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{読んだ範囲。}補題~\ref{gt:lem:detperiod} は、主張と証明の本文を読んだ（\src{New/Congruences/Selmer/ClassSums.lean}）。最初の交換（\lean{Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one}）は、主張と、証明の冒頭の注釈を読んだ。測度の定理（\lean{isTwistMeasure_detPeriodMeasure}、\lean{criticalTwistMeasure_spec}）は、主張だけ。そこから定理~\ref{thm:twisting} までの経路は、宣言の依存のグラフ（印 \texttt{snap-20261201-2}）による。}}
+
+組 $\mathsf{p} = (\nu, z)$ ごとに、ひねりの関数 $F_{\mathsf{p}}$（\lean{criticalTwistMeasure}）を取る。$F_{\mathsf{p}}$ は、各モジュラスで整な測度で、ひねり $\psi$ での値が $F_{\mathsf{p}}(1)\cdot\mathrm{normQ}(\psi)\cdot\mathrm{ratio}_{\mathsf{p}}(\psi)^{2}$ の形になる（\lean{IsTwistMeasure}。$z = 1$ の場合の主張を読んだ）。$F_{\mathsf{p}}$ の作り方は、$z$ で分かれる。
+\begin{itemize}[leftmargin=*]
+\item $z \ge 2$：組の持ち上げの代数的な部分 $L^{\mathrm{alg}}$（\lean{integralAlgebraicPart}。\ref{sec:pairs}）。$L$ 値との関係は、内積の公式から来る。
+\item $z = 1$：組の持ち上げが定義されない（$z \ge 2$ が要る）。代わりに、階数 $2$ の標準の空間 $E^2$ とそれ自身の組の、\textbf{行列式の核の周期}（\lean{detPeriod}）を使う。
+\end{itemize}
+
+\begin{lemma}[$z = 1$：行列式の核の周期と、$L(1)$]\label{gt:lem:detperiod}
+\leanhead{\lean{CriticalPair.detPeriodComparisonConstant}、\lean{CriticalPair.detPeriodComparisonConstant_spec}}{New/Congruences/Selmer/ClassSums.lean:162、New/Congruences/Selmer/ClassSums.lean:171}
+$\mathsf{p} = (\nu, z)$ を、選んだ素点でちょうど分岐する組（\lean{IsRamified}）とする（組の条件から、$-\mathrm{wt}_\tau(\nu) \ge z \ge 1$）。ひねり $\psi$（モジュラス $Q$）について、$\Lambda_\psi$ を、指標 $\nu\psi\upsilon$、無限素点 $\tau$ での $\det$ のべき $-\mathrm{wt}_\tau(\nu) - 1$、法 $\mathfrak{m}_\psi$（\lean{twistModulus}~$\psi$~$2$）、穏やかな部分 $\nu^\flat\psi^\flat$ の、行列式の核の周期とする。$\upsilon$ は、固定した分裂ヘッケ指標の、ノルム $1$ のイデールへの制限（\lean{upsilonU1}）。$S_\psi = \{w : w \text{ は選んだ素点}\}\cup Q$ とする。このとき、$\psi$ によらない実数 $C_{\mathsf{p}} \ne 0$ があって、すべてのひねり $\psi$ で
+\[
+  \Lambda_\psi \ne 0,\qquad
+  C_{\mathsf{p}}\cdot|\Lambda_\psi|^2 \;=\; \mathrm{lValueProd}\bigl(S_\psi,\ (\nu\psi)^{-1},\ 1\bigr) .
+\]
+右辺は、$S_\psi$ の素点のノルムの積と、$S_\psi$ でのオイラー因子を除いた $|L(1, (\nu\psi)^{-1})|^2$ にあたる量（\lean{Exchange.lValueProd}。定義~\ref{def:ex-terms}）。
+\end{lemma}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$C_{\mathsf{p}}$ は式で与えられている}：自明なひねり $\psi = 1$ での、右辺と $|\Lambda_1|^2$ の比（\lean{detPeriodComparisonConstant}）。
+\item \textbf{証明}（本文を読んだ）：\textbf{最初の交換}（\lean{Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one}）を、階数 $m = 2$ で使う。最初の交換は、定数 $C$ と、指標ごとの $\gamma$ を与えて、$\gamma\cdot\Lambda = 1$、$|\gamma|^2 = C/\mathrm{lValueProd}$ とする。ここから $\Lambda \ne 0$ と $C\cdot|\Lambda|^2 = \mathrm{lValueProd}$ が出る。$C$ は $\psi$ によらないので、$\psi = 1$ と比べて $C = C_{\mathsf{p}}$。
+\item \textbf{最初の交換とは}：交換の恒等式の出口 2（定理~\ref{thm:ex-explicit}。\lean{Exchange.exists_classSum_eq_thetaIntegral_up_to_scale}）を、$W = E^m$、相手の空間を $0$ にした場合に当てたもの（証明の冒頭の注釈による）。下界の、偽の持ち上げの周期の比較（\src{New/OneLift/ComparisonOperator/ThreeExchanges.lean}）のために用意された補題で、同じファイルにある。
+\item \textbf{定理~\ref{thm:twisting} までの経路}（依存のグラフ）：この補題 $\to$ \lean{isTwistMeasure_detPeriodMeasure}（$z = 1$ の測度）$\to$ \lean{criticalTwistMeasure_spec} $\to$ Stickelberger 型の系（\lean{Selmer.exists_stickelbergerSystem_ellVal_ratio_le}）$\to$ 定理~\ref{thm:twisting}。
+\end{itemize}
+
+\textbf{証明の構造にとっての意味。}\textsf{New/Congruences}（良いひねり）の宣言が、交換の恒等式と偽の持ち上げの周期のフォルダの宣言を直接使うのは、この補題の一か所だけである（依存のグラフで数えた）。しかし、最初の交換は、交換の恒等式の道具（約 $330$ 個の宣言）を引く。だから、\textbf{交換の恒等式は、下界（定理 C）だけの部品ではなく、下界と良いひねりの両方が使う共通の道具}である。良いひねりは下界の入力なので（定理~\ref{br:thm:single}）、依存の向きは「交換の恒等式 $\to$ 良いひねり $\to$ 下界」と、「交換の恒等式 $\to$ 下界」の二本になる。$z \ge 2$ の側も、組の持ち上げと $L$ 値を結ぶ内積の公式を通して、下界と同じ道具を使う（\ref{sec:gt-stages} の表の、段 2 が使うフォルダ）。
+
 \subsection{段 3：セルマー群から、射影の分母へ}\label{sec:gt-stage3}
 
 \begin{theorem}[段 3 の出口：持ち上げの空間への射影の分母]\label{thm:denominator}
@@ -7994,6 +8025,8 @@ $\gamma_{\mathrm{tr}}$、$\beta_0$ を、定理~\ref{br:thm:shortspan} の写し
 
 良いひねりの族の定義（定義~\ref{def:regular}）と、その存在（定理~\ref{thm:regular}）は、\ref{ch:goodtwists} 章で述べた。
 \textbf{数論の理論（ガロア表現など）の出口は、この定理一つである。}定理 C の側からは、定理~\ref{br:thm:single} が、この定理で族を取る。下界のもう一つの柱である。
+
+\textbf{逆向きの依存は無いが、共通の道具がある。}良いひねりの存在の証明は、下界の定理は使わないが、下界と同じ道具である交換の恒等式を使う（\ref{gt:sec:measure}）。「下界の証明の中に、良いひねりが独立な箱として入る」のではなく、「交換の恒等式と組の持ち上げという共通の土台の上に、良いひねりがあり、その上に下界がある」という形である。
 なぜガロア表現が要るか、ガロア表現が証明のどこから入るか、使う既知の理論は、\ref{sec:gt-why} に置いた。
 
 \subsection{まだ書いていない所}
